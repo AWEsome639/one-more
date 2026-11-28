@@ -1362,6 +1362,9 @@ struct Splash {
       }
     })
     .focusable(Tv.on())
+    // ★ 2026-11-29（a11y）：整屏点按跳过动画，补读屏标签
+    .accessibilityText(this.t('开场动画，点按跳过', 'Intro animation, tap to skip'))
+    .accessibilityLevel('yes')
     .onClick(() => {
       this.boost();
     })
