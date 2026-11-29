@@ -341,7 +341,8 @@ export struct GShellGame {
         .onBlur(() => { if (this.tvFocus === 'L321') { this.tvFocus = ''; } })
         .outline(Tv.focusOutline(this.tvFocus === 'L321'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); })
-      Text(TG('判定：连中 5 关通关；每过一关多洗 2 次'))
+      // ★ 2026-11-29：连中关数随难度 4/5/7，文案写死 5 是错的。
+  Text(TG2('判定：连中 {0} 关通关；每过一关多洗 2 次', Digits(String(this.diffTotal), this.langCode)))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).textAlign(TextAlign.Center).width('100%')
     }
     .onTouch((e: TouchEvent) => {

@@ -523,7 +523,9 @@ export struct GMirrorTracing {
           .onBlur(() => { if (this.tvFocus === 'L496') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L496'))
           .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); })
-        Text(TG('判定：3 关全部对齐通关 · 每关 8 笔（擦掉也算一笔）'))
+        // ★ 2026-11-29：关数随难度 2/3/4，文案写死 3 是错的。
+  Text(TG2('判定：{0} 关全部对齐通关 · 每关 {1} 笔（擦掉也算一笔）',
+    Digits(String(this.diffTotal), this.langCode), Digits(String(BUDGET), this.langCode)))
           .fontSize(FontSize.xxs)
           .fontColor(this.theme.inkFaint)
           .width('100%')
