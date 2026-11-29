@@ -1256,21 +1256,37 @@ build() {
   accentChip(o: AccentOption) {
     Column({ space: 2 }) {
       Stack({ alignContent: Alignment.Center }) {
-        Row()
+        if (o.id === 'system') {
+          // ★ 2026-11-29（视觉审计 #20）：'跟随系统' 原来和 '靛蓝' 几乎同色。
+          //   上深下浅双色圆 = 「随系统变」，不与任何纯色重复。
+          Column() {
+            Row().width('100%').height('50%').backgroundColor(this.theme().ink)
+            Row().width('100%').height('50%').backgroundColor(this.theme().lineSoft)
+          }
           .width(Space.xxl)
           .height(Space.xxl)
-          // ★ 判据 1829：圆的尺寸是**视觉主角**，绝不能被 flex 压扁
           .flexShrink(0)
-          .backgroundColor(Accent.color(o.id))
           .borderRadius(Radius.full)
+          .clip(true)
           .borderWidth(this.isAccent(o.id) ? 3 : 0)
           .borderColor(this.theme().ink)
+        } else {
+          Row()
+            .width(Space.xxl)
+            .height(Space.xxl)
+            // ★ 判据 1829：圆的尺寸是视觉主角，不能被 flex 压扁
+            .flexShrink(0)
+            .backgroundColor(Accent.color(o.id))
+            .borderRadius(Radius.full)
+            .borderWidth(this.isAccent(o.id) ? 3 : 0)
+            .borderColor(this.theme().ink)
+        }
         if (this.isAccent(o.id)) {
           Text('✓')
             .accessibilityLevel('no')
             .fontSize(FontSize.md)
             .fontWeight(FontWeight.Bold)
-            .fontColor(Color.White)
+            .fontColor(o.id === 'system' ? this.theme().ink : Color.White)
         }
       }
       .scale({
