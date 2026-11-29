@@ -10,7 +10,7 @@
  */
 
 import { Bp } from '../core/Bp';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -872,7 +872,7 @@ export struct GSokoban {
     Button(label)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
       .fontSize(FontSize.lg)
-      .fontColor(this.pressed === key ? Color.White : this.theme.ink)
+      .fontColor(this.pressed === key ? Accent.inkOn(this.pressed === key ? Palette.primary : this.theme.surfaceAlt) : this.theme.ink)
       .backgroundColor(this.pressed === key ? Palette.primary : this.theme.surfaceAlt)
       .borderRadius(Radius.md)
       .width(80)

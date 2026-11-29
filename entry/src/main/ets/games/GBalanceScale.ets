@@ -526,7 +526,7 @@ export struct GBalanceScale {
       Text(String(this.weights[i]))
         .fontSize(FontSize.xl)
         .fontWeight(FontWeight.Bold)
-        .fontColor(this.used[i] ? '#FFFFFF' : this.theme.ink)
+        .fontColor(this.used[i] ? Accent.inkOn(this.used[i] ? Palette.primary : this.theme.surface) : this.theme.ink)
     }
     .layoutWeight(1)
     .height(CHIP_H)

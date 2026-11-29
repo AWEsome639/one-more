@@ -7,7 +7,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -355,7 +355,7 @@ export struct GCrossword {
       Row({ space: Space.xs }) {
         Text((0) < this.bank.length ? this.bank[(0)] : '')
         .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-        .fontColor(this.isUsed((0)) ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.isUsed((0)) ? this.theme.inkFaint : Accent.inkOn(this.isUsed((0)) ? this.theme.surfaceAlt : Palette.primary))
         .layoutWeight(1).height(Cell.of(42)).borderRadius(Radius.sm).shadow(Shadow.card)
         .backgroundColor(this.isUsed((0)) ? this.theme.surfaceAlt : Palette.primary)
         .focusable(Tv.on())
@@ -366,7 +366,7 @@ export struct GCrossword {
         .onClick(() => { Haptics.tick(); this.place((0)); })
         Text((1) < this.bank.length ? this.bank[(1)] : '')
         .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-        .fontColor(this.isUsed((1)) ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.isUsed((1)) ? this.theme.inkFaint : Accent.inkOn(this.isUsed((1)) ? this.theme.surfaceAlt : Palette.primary))
         .layoutWeight(1).height(Cell.of(42)).borderRadius(Radius.sm).shadow(Shadow.card)
         .backgroundColor(this.isUsed((1)) ? this.theme.surfaceAlt : Palette.primary)
         .focusable(Tv.on())
@@ -377,7 +377,7 @@ export struct GCrossword {
         .onClick(() => { Haptics.tick(); this.place((1)); })
         Text((2) < this.bank.length ? this.bank[(2)] : '')
         .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-        .fontColor(this.isUsed((2)) ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.isUsed((2)) ? this.theme.inkFaint : Accent.inkOn(this.isUsed((2)) ? this.theme.surfaceAlt : Palette.primary))
         .layoutWeight(1).height(Cell.of(42)).borderRadius(Radius.sm).shadow(Shadow.card)
         .backgroundColor(this.isUsed((2)) ? this.theme.surfaceAlt : Palette.primary)
         .focusable(Tv.on())
@@ -388,7 +388,7 @@ export struct GCrossword {
         .onClick(() => { Haptics.tick(); this.place((2)); })
         Text((3) < this.bank.length ? this.bank[(3)] : '')
         .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-        .fontColor(this.isUsed((3)) ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.isUsed((3)) ? this.theme.inkFaint : Accent.inkOn(this.isUsed((3)) ? this.theme.surfaceAlt : Palette.primary))
         .layoutWeight(1).height(Cell.of(42)).borderRadius(Radius.sm).shadow(Shadow.card)
         .backgroundColor(this.isUsed((3)) ? this.theme.surfaceAlt : Palette.primary)
         .focusable(Tv.on())
@@ -402,7 +402,7 @@ export struct GCrossword {
       Row({ space: Space.xs }) {
         Text((4) < this.bank.length ? this.bank[(4)] : '')
         .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-        .fontColor(this.isUsed((4)) ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.isUsed((4)) ? this.theme.inkFaint : Accent.inkOn(this.isUsed((4)) ? this.theme.surfaceAlt : Palette.primary))
         .layoutWeight(1).height(Cell.of(42)).borderRadius(Radius.sm).shadow(Shadow.card)
         .backgroundColor(this.isUsed((4)) ? this.theme.surfaceAlt : Palette.primary)
         .focusable(Tv.on())
@@ -413,7 +413,7 @@ export struct GCrossword {
         .onClick(() => { Haptics.tick(); this.place((4)); })
         Text((5) < this.bank.length ? this.bank[(5)] : '')
         .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-        .fontColor(this.isUsed((5)) ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.isUsed((5)) ? this.theme.inkFaint : Accent.inkOn(this.isUsed((5)) ? this.theme.surfaceAlt : Palette.primary))
         .layoutWeight(1).height(Cell.of(42)).borderRadius(Radius.sm).shadow(Shadow.card)
         .backgroundColor(this.isUsed((5)) ? this.theme.surfaceAlt : Palette.primary)
         .focusable(Tv.on())
@@ -424,7 +424,7 @@ export struct GCrossword {
         .onClick(() => { Haptics.tick(); this.place((5)); })
         Text((6) < this.bank.length ? this.bank[(6)] : '')
         .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-        .fontColor(this.isUsed((6)) ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.isUsed((6)) ? this.theme.inkFaint : Accent.inkOn(this.isUsed((6)) ? this.theme.surfaceAlt : Palette.primary))
         .layoutWeight(1).height(Cell.of(42)).borderRadius(Radius.sm).shadow(Shadow.card)
         .backgroundColor(this.isUsed((6)) ? this.theme.surfaceAlt : Palette.primary)
         .focusable(Tv.on())

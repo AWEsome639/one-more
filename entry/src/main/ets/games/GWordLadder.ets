@@ -2,7 +2,7 @@
  * 单词阶梯 —— 每次只换一个字母，把起点词一步步走成目标词（词库里都是真实单词）
  * 胜负：步数上限内到达目标词通关｜步数用尽未到失败｜进度：步数 / 剩余 / 目标
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -360,7 +360,7 @@ export struct GWordLadder {
         }.layoutWeight(1).padding(Space.xs).backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
       }.width('100%')
       Row({ space: Space.sm }) {
-        ForEach([0, 1, 2, 3], (i: number) => { Text(this.word.length > (i) ? this.word.charAt((i)) : '').fontSize(FontSize.xxxl).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center).fontColor(this.pick === (i) ? '#FFFFFF' : this.theme.ink).layoutWeight(1).height(Cell.of(Bp.isShort() ? 48 : 60)).backgroundColor(this.pick === (i) ? Palette.primary : this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() }).onClick(() => { Haptics.tick(); this.tapPos((i)); })
+        ForEach([0, 1, 2, 3], (i: number) => { Text(this.word.length > (i) ? this.word.charAt((i)) : '').fontSize(FontSize.xxxl).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center).fontColor(this.pick === (i) ? Accent.inkOn(this.pick === (i) ? Palette.primary : this.theme.surface) : this.theme.ink).layoutWeight(1).height(Cell.of(Bp.isShort() ? 48 : 60)).backgroundColor(this.pick === (i) ? Palette.primary : this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() }).onClick(() => { Haptics.tick(); this.tapPos((i)); })
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L356'; })
         .onBlur(() => { if (this.tvFocus === 'L356') { this.tvFocus = ''; } })

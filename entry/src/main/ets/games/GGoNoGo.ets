@@ -2,7 +2,7 @@
  * 去或停（Go / No-Go）—— 绿灯要快点，红灯要忍住
  * 胜负：20 试里正确 ≥ 17 且误点 ≤ 1 ⇒ 通关；进度：试次 / 正确 / 误点
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -342,7 +342,7 @@ export struct GGoNoGo {
       .borderRadius(Radius.lg).shadow(Shadow.card)
       .animation({ duration: Motion.fast, curve: Motion.snap() })
 
-      Text(TG('点！')).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
+      Text(TG('点！')).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.live && this.kind === 0 ? Palette.emerald : Palette.primary))
         .textAlign(TextAlign.Center).width('100%').height(Space.xxxl * 2)
         .backgroundColor(this.live && this.kind === 0 ? Palette.emerald : Palette.primary)
         .borderRadius(Radius.lg).opacity(this.live ? 1 : 0.5)

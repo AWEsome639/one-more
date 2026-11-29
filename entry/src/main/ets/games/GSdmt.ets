@@ -5,7 +5,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -289,7 +289,7 @@ export struct GSdmt {
       Column({ space: Bp.height < 600 ? Space.xxs : Space.sm }) {
         Row({ space: Space.sm }) {
           ForEach([1, 2, 3], (d: number) => {
-            Text(String((d))).fontSize(FontSize.xl).fontColor('#FFFFFF').textAlign(TextAlign.Center)
+            Text(String((d))).fontSize(FontSize.xl).fontColor(Accent.inkOn(this.tapped === (d) ? (this.ok ? Palette.emerald : Palette.rose) : Palette.primary)).textAlign(TextAlign.Center)
             .layoutWeight(1).height(Cell.of(Bp.height < 600 ? 38 : 48)).borderRadius(Radius.md)
             .backgroundColor(this.tapped === (d) ? (this.ok ? Palette.emerald : Palette.rose) : Palette.primary)
             .scale({ x: this.tapped === (d) ? Motion.pressScale : 1, y: this.tapped === (d) ? Motion.pressScale : 1 })
@@ -304,7 +304,7 @@ export struct GSdmt {
         }.width('100%')
         Row({ space: Space.sm }) {
           ForEach([4, 5, 6], (d: number) => {
-            Text(String((d))).fontSize(FontSize.xl).fontColor('#FFFFFF').textAlign(TextAlign.Center)
+            Text(String((d))).fontSize(FontSize.xl).fontColor(Accent.inkOn(this.tapped === (d) ? (this.ok ? Palette.emerald : Palette.rose) : Palette.primary)).textAlign(TextAlign.Center)
             .layoutWeight(1).height(Cell.of(Bp.height < 600 ? 38 : 48)).borderRadius(Radius.md)
             .backgroundColor(this.tapped === (d) ? (this.ok ? Palette.emerald : Palette.rose) : Palette.primary)
             .scale({ x: this.tapped === (d) ? Motion.pressScale : 1, y: this.tapped === (d) ? Motion.pressScale : 1 })
@@ -319,7 +319,7 @@ export struct GSdmt {
         }.width('100%')
         Row({ space: Space.sm }) {
           ForEach([7, 8, 9], (d: number) => {
-            Text(String((d))).fontSize(FontSize.xl).fontColor('#FFFFFF').textAlign(TextAlign.Center)
+            Text(String((d))).fontSize(FontSize.xl).fontColor(Accent.inkOn(this.tapped === (d) ? (this.ok ? Palette.emerald : Palette.rose) : Palette.primary)).textAlign(TextAlign.Center)
             .layoutWeight(1).height(Cell.of(Bp.height < 600 ? 38 : 48)).borderRadius(Radius.md)
             .backgroundColor(this.tapped === (d) ? (this.ok ? Palette.emerald : Palette.rose) : Palette.primary)
             .scale({ x: this.tapped === (d) ? Motion.pressScale : 1, y: this.tapped === (d) ? Motion.pressScale : 1 })

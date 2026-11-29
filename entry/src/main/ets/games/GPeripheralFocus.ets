@@ -3,7 +3,7 @@
  * 胜负：14 次答对 ≥ 10 ⇒ 通关　｜　进度：试次 / 答对 / 得分
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -321,7 +321,7 @@ export struct GPeripheralFocus {
       }.columnsTemplate('1fr 1fr 1fr').rowsGap(Space.sm).columnsGap(Space.sm).width('100%').height(Math.min(258, Bp.height * 0.35))
       Row({ space: Space.sm }) {
         ForEach(OPTS, (i: number) => { Button(this.opts.length > (i) ? this.opts[(i)] : '?')
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xxl).fontColor('#FFFFFF').backgroundColor(this.pick === this.opts[(i)] ? Palette.cyan : Palette.primary)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xxl).fontColor(Accent.inkOn(this.pick === this.opts[(i)] ? Palette.cyan : Palette.primary)).backgroundColor(this.pick === this.opts[(i)] ? Palette.cyan : Palette.primary)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(60)).enabled(this.phase === 1).onClick(() => { Haptics.tap(); this.answer(this.opts[(i)]); })
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L319'; })

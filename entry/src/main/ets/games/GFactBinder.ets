@@ -7,7 +7,7 @@ import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
 import { Bp } from '../core/Bp';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -344,7 +344,7 @@ export struct GFactBinder {
     Stack() {
       Text(this.done[i] ? '✅ ' + PAIRS[i].ans : PAIRS[i].ask)
         .fontSize(FontSize.sm).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
-        .fontColor(this.done[i] ? '#FFFFFF' : this.theme.ink)
+        .fontColor(this.done[i] ? Accent.inkOn(this.done[i] ? Palette.emerald : (this.pickL === i ? Palette.primary : this.theme.surface)) : this.theme.ink)
     }
     .width('100%').height(Space.xxxl)
     .backgroundColor(this.done[i] ? Palette.emerald : (this.pickL === i ? Palette.primary : this.theme.surface))
@@ -363,7 +363,7 @@ export struct GFactBinder {
     Stack() {
       Text(this.done[i] ? '✅ ' + PAIRS[i].ans : PAIRS[i].ans)
         .fontSize(FontSize.sm).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
-        .fontColor(this.done[i] ? '#FFFFFF' : this.theme.ink)
+        .fontColor(this.done[i] ? Accent.inkOn(this.done[i] ? Palette.emerald : (this.pickR === i ? Palette.primary : this.theme.surface)) : this.theme.ink)
     }
     .width('100%').height(Space.xxxl)
     .backgroundColor(this.done[i] ? Palette.emerald : (this.pickR === i ? Palette.primary : this.theme.surface))

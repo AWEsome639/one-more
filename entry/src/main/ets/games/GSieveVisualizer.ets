@@ -6,7 +6,7 @@
  * 结算：筛完 ⇒ 通关，积分按找出的素数个数给。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -463,7 +463,7 @@ export struct GSieveVisualizer {
         Button(this.running ? TG('暂停') : TG('开始'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(this.running ? Palette.amber : Palette.primary))
           .backgroundColor(this.running ? Palette.amber : Palette.primary)
           .borderRadius(Radius.md)
           .layoutWeight(1)

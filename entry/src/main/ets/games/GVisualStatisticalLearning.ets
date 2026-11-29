@@ -1,7 +1,7 @@
 /** 统计学习 📐（id: visual_statistical_learning）
  * 一串图形逐个闪过，其中某三个总是连着出现；看完后从四个组合里挑出那一组；
  * 3 轮答对 ≥2 ⇒ 通关，否则失败。 */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -358,7 +358,7 @@ export struct GVisualStatisticalLearning {
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md)
-        .fontColor('#FFFFFF').borderRadius(Radius.md).width('100%').height(Cell.of(46))
+        .fontColor(Accent.inkOn(this.won ? Palette.emerald : Palette.primary)).borderRadius(Radius.md).width('100%').height(Cell.of(46))
         .backgroundColor(this.won ? Palette.emerald : Palette.primary)
         .onClick(() => { Haptics.tap(); this.reset(); })
         .focusable(Tv.on())

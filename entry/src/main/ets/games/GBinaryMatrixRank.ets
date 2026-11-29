@@ -550,7 +550,7 @@ export struct GBinaryMatrixRank {
       .fontSize(FontSize.xl)
       .fontWeight(FontWeight.Bold)
       .textAlign(TextAlign.Center)
-      .fontColor(this.m[i] === 1 ? '#FFFFFF' : this.theme.inkFaint)
+      .fontColor(this.m[i] === 1 ? Accent.inkOn(this.m[i] === 1 ? Palette.primary : this.theme.surface) : this.theme.inkFaint)
       .layoutWeight(1)
       .height(Cell.of(38))
       .backgroundColor(this.m[i] === 1 ? Palette.primary : this.theme.surface)

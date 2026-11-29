@@ -2,7 +2,7 @@
  * 矩阵秩进阶 —— 6×6 的 0/1 矩阵，求它在模 2 下的秩；点一行选中、再点另一行 = 后者异或前者
  * （秩不变；同样两行再点一遍即复原）　胜负：6 题答对 ≥4 通关　进度：题号 / 答对 / 得分
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -353,7 +353,7 @@ export struct GBinaryMatrixRankAll {
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor('#FFFFFF').borderRadius(Radius.md).width('100%').height(Cell.of(46))
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.primary)).borderRadius(Radius.md).width('100%').height(Cell.of(46))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.primary).focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L323'; })
         .onBlur(() => { if (this.tvFocus === 'L323') { this.tvFocus = ''; } })

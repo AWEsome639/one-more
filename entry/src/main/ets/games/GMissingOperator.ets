@@ -3,7 +3,7 @@
  * 玩法：等式里缺一个 + − × ÷，选出能让等式成立的那一个。
  * 胜负：60 秒内答对 10 题 ⇒ 通关；时间归零 ⇒ 失败。
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -397,7 +397,7 @@ export struct GMissingOperator {
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
         .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md).fontColor('#FFFFFF').borderRadius(Radius.md).width('100%').height(Cell.of(46))
+          .fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.primary)).borderRadius(Radius.md).width('100%').height(Cell.of(46))
           .backgroundColor(this.over && !this.won ? Palette.rose : Palette.primary)
           .onClick(() => { Haptics.tap(); this.reset(); })
           .focusable(Tv.on())

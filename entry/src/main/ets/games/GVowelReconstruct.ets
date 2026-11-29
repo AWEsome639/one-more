@@ -7,7 +7,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -375,7 +375,7 @@ export struct GVowelReconstruct {
   @Builder
   letterTile(ch: string, i: number) {
     Text(ch).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-      .fontColor(isVowel(ch) ? '#FFFFFF' : this.theme.inkFaint)
+      .fontColor(isVowel(ch) ? Accent.inkOn(isVowel(ch) ? Palette.primary : this.theme.surfaceAlt) : this.theme.inkFaint)
       .layoutWeight(1).height(Cell.of(46)).borderRadius(Radius.sm)
       .backgroundColor(isVowel(ch) ? Palette.primary : this.theme.surfaceAlt)
       .scale({ x: this.pressed === i ? Motion.pressScale : 1, y: this.pressed === i ? Motion.pressScale : 1 })

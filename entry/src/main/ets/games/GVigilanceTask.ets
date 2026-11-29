@@ -5,7 +5,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -315,7 +315,7 @@ export struct GVigilanceTask {
 
       Button(this.over ? TG('已结束') : TG2('看到 {0} 就点我', TARGET))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.lg).fontColor('#FFFFFF').enabled(!this.over)
+        .fontSize(FontSize.lg).fontColor(Accent.inkOn(this.over ? this.theme.lineSoft : Palette.primary)).enabled(!this.over)
         .backgroundColor(this.over ? this.theme.lineSoft : Palette.primary)
         .borderRadius(Radius.md).width('100%').height(Cell.of(64))
         .onTouch((e: TouchEvent) => { this.pressing = e.type === TouchType.Down; })

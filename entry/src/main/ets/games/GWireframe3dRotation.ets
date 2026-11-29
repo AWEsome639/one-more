@@ -1,7 +1,7 @@
 /** 线框旋转 🔄（id: wireframe_3d_rotation）
  * 题面是 4 块方块搭成的立体形状，四个点阵里只有一个是它「转了个方向」的正交投影；
  * 4 题答对 ≥3 ⇒ 通关，否则失败。 */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -306,7 +306,7 @@ export struct GWireframe3dRotation {
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md)
-        .fontColor('#FFFFFF').borderRadius(Radius.md).width('100%').height(Cell.of(46))
+        .fontColor(Accent.inkOn(this.win() ? Palette.emerald : Palette.primary)).borderRadius(Radius.md).width('100%').height(Cell.of(46))
         .backgroundColor(this.win() ? Palette.emerald : Palette.primary)
         .onClick(() => { Haptics.tap(); this.reset(); })
         .focusable(Tv.on())

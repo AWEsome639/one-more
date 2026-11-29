@@ -6,7 +6,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -328,7 +328,7 @@ export struct GContinuousRecognition {
 
       Row({ space: Space.sm }) {
         Button((TG('🆕 第一次见')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn((false) ? Palette.primary : Palette.sky))
         .backgroundColor((false) ? Palette.primary : Palette.sky).animation({ duration: Motion.fast, curve: Motion.snap() })
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(52)).enabled(!this.over)
         .focusable(Tv.on())
@@ -338,7 +338,7 @@ export struct GContinuousRecognition {
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer((false)); }); })
         .onClick(() => { Haptics.tap(); this.answer((false)); })
         Button((TG('🔁 见过')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn((true) ? Palette.primary : Palette.sky))
         .backgroundColor((true) ? Palette.primary : Palette.sky)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(52)).enabled(!this.over)
         .focusable(Tv.on())

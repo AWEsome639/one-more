@@ -6,7 +6,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -320,7 +320,7 @@ export struct GTemporalOrder {
       Column({ space: Space.sm }) {
         ForEach([0, 1, 2, 3], (i: number) => {
           Row({ space: Space.md }) {
-          Text(this.badge((i))).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
+          Text(this.badge((i))).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.badge((i)) === '·' ? this.theme.lineSoft : Palette.primary))
           .textAlign(TextAlign.Center).width(32).height(Cell.of(32))
           .backgroundColor(this.badge((i)) === '·' ? this.theme.lineSoft : Palette.primary).borderRadius(Radius.full)
           Text(this.opts[(i)].e).fontSize(FontSize.xxl)
