@@ -386,9 +386,12 @@ export class Accent {
     if (hex.length !== 7 || hex.charAt(0) !== '#') {
       return Palette.primaryDeep;
     }
-    const r: number = Math.round(Number.parseInt(hex.substring(1, 3), 16) * 0.84);
-    const g: number = Math.round(Number.parseInt(hex.substring(3, 5), 16) * 0.84);
-    const b: number = Math.round(Number.parseInt(hex.substring(5, 7), 16) * 0.84);
+    // ★ 2026-11-30：亮色档（黄/绿/青/橙/天蓝）只乘 0.84 仍是浅底，白字对比不足；
+    //   对这类色压到 0.50，使 primaryDeep 实色底上的白字达到可读区间。
+    const k: number = Accent.inkOn(hex) === '#FFFFFF' ? 0.84 : 0.50;
+    const r: number = Math.round(Number.parseInt(hex.substring(1, 3), 16) * k);
+    const g: number = Math.round(Number.parseInt(hex.substring(3, 5), 16) * k);
+    const b: number = Math.round(Number.parseInt(hex.substring(5, 7), 16) * k);
     return '#' + Accent.pad2(r) + Accent.pad2(g) + Accent.pad2(b);
   }
 
