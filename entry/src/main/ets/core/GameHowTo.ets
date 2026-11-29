@@ -222,7 +222,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '平均低于 900ms 且答错不超过 1 次算通关'
     ],
     en: [
-      'When a number appears, decide at once whether it is odd or even and press 奇 or 偶',
+      'When a number appears, decide at once whether it is odd or even and press Odd or Even',
       'Ten rounds in total; your average reaction time is tracked',
       'Clear it with an average under 900 ms and at most one wrong answer'
     ]
