@@ -322,7 +322,7 @@ export struct GLetterBridge {
       Column({ space: Space.xs }) {
         Text(TG('补上缺的字母')).fontSize(FontSize.xs).fontColor(this.theme.inkFaint)
         Row({ space: Space.xs }) {
-          Text((Palette.primaryInk)).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).padding(Space.sm).backgroundColor((this.theme.surfaceAlt)).borderRadius(Radius.sm)
+          Text(('#FFFFFF')).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).padding(Space.sm).backgroundColor((this.theme.surfaceAlt)).borderRadius(Radius.sm)
           Text(TG('桥')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Palette.primary)
           Text((this.cur().right)).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).padding(Space.sm).backgroundColor((this.theme.surfaceAlt)).borderRadius(Radius.sm)
         }.justifyContent(FlexAlign.Center).width('100%')
