@@ -81,6 +81,15 @@ export struct GConnectFour {
   private rows: number[] = range(this.diffTotal);
   private cols: number[] = range(COLS);
 
+  /** 棋盘实际宽度（vp）：宽度受父容器与 maxHeight 双重约束，三角行必须跟它同宽。 */
+  private boardW(): number {
+    const rows: number = Math.max(1, this.diffTotal);
+    const ratio: number = COLS / rows;
+    const avail: number = Math.max(120, Bp.width - Space.lg * 2);
+    const maxH: number = Math.max(140, Bp.height - 420);
+    return Math.min(avail, maxH * ratio);
+  }
+
   aboutToAppear(): void {
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     // ★ 联机对局：对方走 AI 那一方 —— 收到列号就当成「电脑的那一步」应用
@@ -625,26 +634,34 @@ export struct GConnectFour {
       .width('100%')
 
       // 落子按钮行
-      Row({ space: 2 }) {
-        ForEach(this.cols, (c: number) => {
-          Text('▼')
-            .accessibilityLevel('no')
-            .fontSize(FontSize.sm)
-            .fontColor(this.theme.inkFaint)
-            .textAlign(TextAlign.Center)
-            .layoutWeight(1)
-            .focusable(Tv.on())
-            .onFocus(() => { this.tvFocus = 'L634'; })
-            .onBlur(() => { if (this.tvFocus === 'L634') { this.tvFocus = ''; } })
-            .outline(Tv.focusOutline(this.tvFocus === 'L634'))
-            .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.tap(c); }); })
-            .onClick(() => {
-              Haptics.tick();
-              this.tap(c);
-            })
-        }, (c: number) => 't' + c)
+      // ★ 2026-11-29（视觉审计 #1）：三角按「内容整宽」均分，而棋盘被 maxHeight 限宽
+      //   ⇒ 折叠屏/横屏上 7 个 ▼ 与棋盘 7 列错位（最外侧悬在棋盘外）。
+      //   修法：给三角行套一个与棋盘同宽的容器（maxWidth = 棋盘推出来的宽），再按列等分。
+      Column() {
+        Row({ space: 2 }) {
+          ForEach(this.cols, (c: number) => {
+            Text('▼')
+              .accessibilityLevel('no')
+              .fontSize(FontSize.sm)
+              .fontColor(this.theme.inkFaint)
+              .textAlign(TextAlign.Center)
+              .layoutWeight(1)
+              .focusable(Tv.on())
+              .onFocus(() => { this.tvFocus = 'L634'; })
+              .onBlur(() => { if (this.tvFocus === 'L634') { this.tvFocus = ''; } })
+              .outline(Tv.focusOutline(this.tvFocus === 'L634'))
+              .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.tap(c); }); })
+              .onClick(() => {
+                Haptics.tick();
+                this.tap(c);
+              })
+          }, (c: number) => 't' + c)
+        }
+        .width('100%')
+        .padding({ left: Space.xs, right: Space.xs })
       }
       .width('100%')
+      .constraintSize({ maxWidth: this.boardW() })
 
       Column({ space: 2 }) {
         ForEach(this.rowIdx(), (r: number) => {
