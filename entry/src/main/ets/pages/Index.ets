@@ -522,6 +522,9 @@ pageTransition() {
         .fontColor(this.theme().ink)
         .backgroundColor(this.theme().surfaceAlt)
         .borderRadius(Radius.md)
+        // ★ 2026-11-29（视觉审计 #10）：surfaceAlt 与弹窗白底对比仅 1.03:1，
+        //   不描边时「查看全文」像一行浮字；1px 细线让它读成按钮。
+        .border({ width: 1, color: this.theme().line })
         .accessibilityText(this.t('查看全文', 'Read policy'))
         .onClick(() => { Haptics.tap(); this.openPrivacy(); })
       Button(this.t('同意并继续', 'Agree and continue'))

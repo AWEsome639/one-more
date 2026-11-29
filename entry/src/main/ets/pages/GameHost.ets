@@ -3759,6 +3759,8 @@ struct GameHost {
               .fontColor(this.theme().ink)
               .backgroundColor(this.theme().surfaceAlt)
               .borderRadius(Radius.md)
+              // ★ 视觉审计 #10：次级按钮与弹窗底几乎同色，加 1px 描边
+              .border({ width: 1, color: this.theme().line })
               .layoutWeight(1).height(this.tinyScreen() ? 40 : 46)
               .onClick(() => {
                 Haptics.tap();   // ★ 2026-10-19 按压反馈
@@ -3793,6 +3795,8 @@ struct GameHost {
               .fontColor(this.theme().inkSoft)
               .backgroundColor(this.theme().surfaceAlt)
               .borderRadius(Radius.md)
+              // ★ 视觉审计 #10：次级按钮与弹窗底几乎同色，加 1px 描边
+              .border({ width: 1, color: this.theme().line })
               .layoutWeight(1).height(this.tinyScreen() ? 40 : 46)
               .onClick(() => {
                 Haptics.tap();   // ★ 2026-11-03（第 899 轮）补：这一处原来**没有按压反馈**
