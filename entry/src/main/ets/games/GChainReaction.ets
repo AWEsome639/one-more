@@ -43,7 +43,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -556,7 +556,7 @@ export struct GChainReaction {
           .onBlur(() => { if (this.tvFocus === 'L543') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L543')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.undo(); }); }).onClick(() => { Haptics.tap(); this.undo(); })
         Button(TG('提示'))
-          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).layoutWeight(1).height(Cell.of(42)).fontSize(FontSize.sm).fontColor(Palette.primaryInk).backgroundColor(Palette.cyan).borderRadius(Radius.md).focusable(Tv.on())
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).layoutWeight(1).height(Cell.of(42)).fontSize(FontSize.sm).fontColor(Accent.inkOn(Palette.cyan)).backgroundColor(Palette.cyan).borderRadius(Radius.md).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L545'; })
           .onBlur(() => { if (this.tvFocus === 'L545') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L545')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.askHint(); }); }).onClick(() => { Haptics.tap(); this.askHint(); })

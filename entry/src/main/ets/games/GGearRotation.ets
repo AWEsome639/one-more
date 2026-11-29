@@ -4,7 +4,7 @@
  * 口诀：啮合反向、皮带同向。
  * 胜负：8 题全过 = 通关；答错 3 题 = 失败。
  */
-import { FontSize, Space, Radius, Palette, Theme, Shadow, Motion, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Theme, Shadow, Motion, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -342,7 +342,7 @@ export struct GGearRotation {
           .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer(true); }); })
           .onClick(() => { Haptics.tap(); this.answer(true); })
         Button(TG('↺ 逆时针'))
-          .fontSize(FontSize.md).fontColor(Palette.primaryInk).backgroundColor(Palette.violet)
+          .fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.violet)).backgroundColor(Palette.violet)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(48))
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L342'; })

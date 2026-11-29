@@ -7,7 +7,7 @@ import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
 import { Bp } from '../core/Bp';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -317,7 +317,7 @@ export struct GGeometricVision {
           .onBlur(() => { if (this.tvFocus === 'L292') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L292')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer(0); }); }).onClick(() => { Haptics.tap(); this.answer(0); })
         Button(TG('B 更多'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.sm).fontColor(Palette.primaryInk).backgroundColor(Palette.sky)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.sm).fontColor(Accent.inkOn(Palette.sky)).backgroundColor(Palette.sky)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(48)).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L295'; })
           .onBlur(() => { if (this.tvFocus === 'L295') { this.tvFocus = ''; } })

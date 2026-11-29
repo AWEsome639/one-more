@@ -40,6 +40,12 @@ for dirpath, _, files in os.walk(ROOT):
                 if 'surface' in near and '?' not in near:
                     warns.append((rel, i + 1, 'W2 primaryInk 压在 surface 上'))
 
+            # W3：backgroundColor(...) 表达式里含 Palette.primary（非 primaryDeep），附近仍有白字
+            if '.backgroundColor(' in line and 'Palette.primary' in line and 'Palette.primaryDeep' not in line:
+                window = '\n'.join(lines[max(0, i - 8):i + 8])
+                if any(w in window for w in ('Color.White', "'#FFFFFF'", 'Overlay.onColor')):
+                    warns.append((rel, i + 1, 'W3 条件主色底附近仍有白字'))
+
 for e in errs:
     print('ERROR %s:%d %s' % e)
 for w in warns:
