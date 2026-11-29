@@ -1587,60 +1587,60 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '8 张牌两两成对，每一对是两个等值的分数（比如 1/2 和 2/4）',
       '每次翻两张，配成就锁定',
-      '60 秒内配齐 4 对算通关；超时就失败'
+      '限时内配齐 4 对算通关（时限随难度变化）；超时就失败'
     ],
     en: [
       'Eight cards form four pairs — each pair is two fractions of equal value, like 1/2 and 2/4',
       'Flip two at a time; a match locks in',
-      'Match all 4 pairs within 60 seconds to clear it; run over and you fail'
+      'Match all 4 pairs before time runs out (the time limit scales with difficulty); run over and you fail'
     ]
   },
   'inequality_dash': {
     zh: [
       '屏幕上一个不等式 ax + c ⋚ k',
       '把它解成 x 的范围，四选一',
-      '60 秒内答对 8 题算通关；时间到还没达标就失败'
+      '限时内答对 8 题算通关（时限随难度变化）；时间到还没达标就失败'
     ],
     en: [
       'An inequality ax + c ⋚ k appears',
       'Solve it into a range for x and pick one of four answers',
-      'Get 8 right within 60 seconds to clear it; run out of time short of that and you fail'
+      'Get 8 right before time runs out (the time limit scales with difficulty); short of that when it does, you fail'
     ]
   },
   'magic_squares': {
     zh: [
       '3×3 的幻方挖掉了 4 格，要从托盘里选数字填回去',
       '填满后会校验八条线（3 行 + 3 列 + 2 条对角线）的和是否都相等',
-      '120 秒内过 3 关算通关；超时或错满 4 次就失败'
+      '限时内过 3 关算通关（时限随难度变化）；超时或错满 4 次就失败'
     ],
     en: [
       'Four cells are missing from a 3×3 magic square — pick numbers from the tray to fill them',
       'Once full, all eight lines (three rows, three columns, two diagonals) must share the same sum',
-      'Clear 3 levels within 120 seconds; timing out or four mistakes means failure'
+      'Clear 3 levels before time runs out (the time limit scales with difficulty); timing out or four mistakes means failure'
     ]
   },
   'mental_abacus': {
     zh: [
       '屏幕上一串数连着加减（像算盘上的珠子那样罗列）',
       '五个数的连加连减，心算最终结果',
-      '四选一作答；60 秒内答对 8 题算通关'
+      '四选一作答；限时内答对 8 题算通关（时限随难度变化）'
     ],
     en: [
       'A chain of numbers is added and subtracted in a row, laid out like abacus beads',
       'Work out the final result of the five-term sum in your head',
-      'Pick one of four answers; get 8 right within 60 seconds to clear it'
+      'Pick one of four answers; get 8 right before time runs out (the time limit scales with difficulty)'
     ]
   },
   'mental_calendar': {
     zh: [
       '给一个日期（1995 到 2035 年之间的任意一天）',
       '从七个星期里选出它真实是星期几',
-      '90 秒内答对 6 题算通关'
+      '限时内答对 6 题算通关（时限随难度变化）'
     ],
     en: [
       'Any date between 1995 and 2035 appears',
       'Pick the weekday it really fell on from the seven',
-      'Get 6 right within 90 seconds to clear it'
+      'Get 6 right before time runs out (the time limit scales with difficulty)'
     ]
   },
   'modulo_clock': {
@@ -1681,12 +1681,12 @@ export const HOW_TO: Record<string, HowTo> = {
   },
   'percentage_peak': {
     zh: [
-      '45 秒内连答百分比题：求百分之几、或者求占比',
+      '限时内连答百分比题：求百分之几、或者求占比（时限随难度变化）',
       '四选一作答',
       '答对 12 题算通关；时间归零还没达标就失败'
     ],
     en: [
-      'Answer percentage questions nonstop for 45 seconds — find a percentage, or find the share',
+      'Answer percentage questions nonstop before time runs out — find a percentage, or find the share (the time limit scales with difficulty)',
       'Four choices each time',
       'Get 12 right to clear it; when the clock runs out short of that, you fail'
     ]
@@ -1731,12 +1731,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '右盘只有 1、2、4、8、16、32、64 各一枚砝码',
       '每枚「放 = 1、不放 = 0」，把开关拨到加起来刚好等于物体重量',
-      '连过 6 关算通关；任何一关超重，天平立刻翻，直接失败'
+      '连过本档关数（4 / 6 / 8 关）算通关；任何一关超重，天平立刻翻，直接失败'
     ],
     en: [
       'The right pan has one weight each of 1, 2, 4, 8, 16, 32 and 64',
       'Each is “in = 1, out = 0”; set the switches so the total matches the object exactly',
-      'Clear 6 rounds in a row; overload any one of them and the scale tips and you fail at once'
+      'Clear the level quota in a row (4 / 6 / 8 rounds depending on difficulty); overload any one of them and the scale tips and you fail at once'
     ]
   },
   'common_denominator': {
@@ -1791,36 +1791,36 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '给两个 2×2 矩阵 A 和 B',
       '求乘积 C 的指定元素 —— A 的那一行和 B 的那一列会高亮出来',
-      '60 秒内答对 8 题算通关；时间归零就失败'
+      '限时内答对 8 题算通关（时限随难度变化）；时间归零就失败'
     ],
     en: [
       'Two 2×2 matrices A and B are shown',
       'Find one specified entry of the product C — the relevant row of A and column of B are highlighted',
-      'Get 8 right within 60 seconds to clear it; when the clock hits zero you fail'
+      'Get 8 right before time runs out (the time limit scales with difficulty); when the clock hits zero you fail'
     ]
   },
   'matrix_multiplier_match': {
     zh: [
       '左边 3 个「A × B」算式，下边 3 个打乱顺序的乘积矩阵',
       '左边点一个、右边点一个，配对正确就锁定',
-      '90 秒内完成 3 块题板（每块 3 对）算通关'
+      '限时内完成 3 块题板（每块 3 对）算通关（时限随难度变化）'
     ],
     en: [
       'Three “A × B” expressions sit on the left, three shuffled product matrices below',
       'Tap one on each side — a correct pairing locks in',
-      'Finish three boards of three pairs each within 90 seconds to clear it'
+      'Finish three boards of three pairs each before time runs out (the time limit scales with difficulty)'
     ]
   },
   'matrix_reasoning': {
     zh: [
       '一个 3×3 的数阵，其中一格被挖掉',
       '每一行的第三个数，都是由前两个按同一个规律算出来的',
-      '找出这个规律，补上缺的那格；60 秒内答对 8 题算通关'
+      '找出这个规律，补上缺的那格；限时内答对 8 题算通关（时限随难度变化）'
     ],
     en: [
       'A 3×3 number grid with one cell removed',
       'In every row the third number comes from the first two by the same rule',
-      'Find the rule and fill the gap; get 8 right within 60 seconds to clear it'
+      'Find the rule and fill the gap; get 8 right before time runs out (the time limit scales with difficulty)'
     ]
   },
   'modular_clock_arithmetic': {
@@ -1911,12 +1911,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '一个 5×5 的数字阵',
       '把里面所有素数都点掉，注意别误点合数',
-      '3 关里猎到 2 关算通关'
+      '猎到 2 关即通关（关数随难度变化：2 / 3 / 4 关）'
     ],
     en: [
       'A 5×5 grid of numbers',
       'Tap away every prime in it, and take care not to hit a composite',
-      'Clear 2 of the 3 rounds to pass'
+      'Clear 2 rounds to pass (the round count scales with difficulty: 2 / 3 / 4)'
     ]
   },
   'pythagorean_triple_builder': {
@@ -1959,12 +1959,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '屏幕上前五项排成一列',
       '找出它们背后的规律，推出第六项',
-      '一共 8 题，答对 6 题以上算通关'
+      '题数随难度变化（普通 8 题），答对约七成算通关'
     ],
     en: [
       'The first five terms of a sequence are laid out',
       'Spot the rule behind them and work out the sixth',
-      'Eight questions in all; get at least 6 right to clear it'
+      'The number of questions scales with difficulty (8 on Normal); get about seven in ten right to clear it'
     ]
   },
   'sequence_stack': {
@@ -2007,12 +2007,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '4×5 的数字格',
       '点两块相加正好是 10 的牌，把它们消掉',
-      '75 秒内全部消完算通关；时间到还剩牌就失败'
+      '限时内全部消完算通关（时限随难度变化）；时间到还剩牌就失败'
     ],
     en: [
       'A 4×5 grid of numbers',
       'Tap two tiles that add up to exactly 10 to clear them',
-      'Clear them all within 75 seconds to win; any left when time runs out and you fail'
+      'Clear them all before time runs out to win (the time limit scales with difficulty); any left when it does and you fail'
     ]
   },
   'unit_converter_pro': {
@@ -2055,12 +2055,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '给出两个平面向量',
       '算出 a ± b，从四个候选里选出正确的分量',
-      '8 题里拿到 600 分以上算通关'
+      '题数随难度变化（普通 8 题），拿到 600 分以上算通关'
     ],
     en: [
       'Two plane vectors are given',
       'Compute a ± b and pick the correct components from four candidates',
-      'Score above 600 across the 8 questions to clear it'
+      'The number of questions scales with difficulty (8 on Normal); score above 600 to clear it'
     ]
   },
   'venn_numbers': {
@@ -2079,12 +2079,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '屏幕给出一个词',
       '从四个词里挑出跟它成对的那个（联想关系，比如「笔」对「纸」）',
-      '8 题里拿到 600 分以上算通关'
+      '题数随难度变化（普通 8 题），拿到 600 分以上算通关'
     ],
     en: [
       'One word appears on screen',
       'Pick the word among four that pairs with it — an associative link, like pen with paper',
-      'Score above 600 across the 8 questions to clear it'
+      'The number of questions scales with difficulty (8 on Normal); score above 600 to clear it'
     ]
   },
   'attentional_blink': {
@@ -2127,12 +2127,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '要在一个颜色与形状都混杂的场里找出目标',
       '颜色和形状两个特征都要对上，不能只看其中一个',
-      '连过 6 关算通关；点错 3 次就判负'
+      '连过本档关数（4 / 6 / 8 关）算通关；点错 3 次就判负'
     ],
     en: [
       'Find the target in a field where both colour and shape vary',
       'Both features must match — watching only one will mislead you',
-      'Clear 6 rounds in a row; three wrong taps and you lose'
+      'Clear the level quota in a row (4 / 6 / 8 rounds depending on difficulty); three wrong taps and you lose'
     ]
   },
   'corsi_blocks': {
@@ -2163,12 +2163,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '划消测验：在一屏字符里点出所有「带正好两个小撇的 d」',
       '撇数不对或者字母不对都不能点',
-      '30 秒内找齐 6 个目标算通关；时间到就判负'
+      '限时内找齐 6 个目标算通关（时限随难度变化）；时间到就判负'
     ],
     en: [
       'A cancellation test: tap every “d” carrying exactly two small marks',
       'Wrong mark count or wrong letter must be left alone',
-      'Find all 6 targets within 30 seconds to clear it; when time runs out you fail'
+      'Find all 6 targets before time runs out (the time limit scales with difficulty); when it does, you fail'
     ]
   },
   'delayed_match_sample': {
