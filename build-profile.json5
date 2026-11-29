@@ -5,13 +5,13 @@
         "name": "default",
         "type": "HarmonyOS",
         "material": {
-          "certpath": "C:/Users/Administrator/.ohos/config/onemore_release.cer",
-          "keyAlias": "onemorerelease",
-          "keyPassword": "0000003A37FB2291DEF1F49AF893A1C41076DB9AECE685A7DE57D36F8D96D57BA5EC1E82A1065488F84022BD8C15EB216C5F8849F994C6C738BF8FCF716A8F444BFE0FC90F60469DC330",
-          "profile": "C:/Users/Administrator/.ohos/config/onemore_release.p7b",
+          "certpath": "C:/Users/Administrator/.ohos/config/default_yiju_idccQ4E-StrEQ9N-tzcD6S3wj_cPRTd_Pnc4S7SOPIk=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B73CF10E7A55570F1B69D0DC10FC44AECC0EBE6CBB274599DB1A9359F22C7E357B6EFAA0C9618FE",
+          "profile": "C:/Users/Administrator/.ohos/config/default_yiju_idccQ4E-StrEQ9N-tzcD6S3wj_cPRTd_Pnc4S7SOPIk=.p7b",
           "signAlg": "SHA256withECDSA",
-          "storeFile": "C:/Users/Administrator/.ohos/config/onemore.p12",
-          "storePassword": "0000003AB0A3B626F558EA6F4E5180B41A37225B80B5045F2330A4C0746545906EAD74D3B7A23BBA1F75A232B4C3AA9F7F3CD94A7CBF6090A449BA46BB65A3F0F6576CD551428A533B7F"
+          "storeFile": "C:/Users/Administrator/.ohos/config/default_yiju_idccQ4E-StrEQ9N-tzcD6S3wj_cPRTd_Pnc4S7SOPIk=.p12",
+          "storePassword": "0000001BD90BF35A34CE6B7F1AE39B1696568E6ADABCE4606F8BA57EFF3BFD5A7EF1026CA6945A7AF5A142"
         }
       }
     ],
