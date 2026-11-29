@@ -317,14 +317,14 @@ export struct GGrammarPolice {
 
       Row({ space: Space.sm }) {
         Button(TG('无错误 ✅'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.orange).borderRadius(Radius.md).layoutWeight(1).height(Cell.of(48)).enabled(!this.over).focusable(Tv.on())
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Palette.primaryInk).backgroundColor(Palette.orange).borderRadius(Radius.md).layoutWeight(1).height(Cell.of(48)).enabled(!this.over).focusable(Tv.on())
       .onFocus(() => { this.tvFocus = 'L309'; })
       .onBlur(() => { if (this.tvFocus === 'L309') { this.tvFocus = ''; } })
       .outline(Tv.focusOutline(this.tvFocus === 'L309')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.pick(''); }); }).onClick(() => { Haptics.tap(); this.pick(''); })
         Button(TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.primary).borderRadius(Radius.md).layoutWeight(1).height(Cell.of(48)).focusable(Tv.on())
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Palette.primaryInk).backgroundColor(Palette.primary).borderRadius(Radius.md).layoutWeight(1).height(Cell.of(48)).focusable(Tv.on())
       .onFocus(() => { this.tvFocus = 'L311'; })
       .onBlur(() => { if (this.tvFocus === 'L311') { this.tvFocus = ''; } })
       .outline(Tv.focusOutline(this.tvFocus === 'L311')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); }).onClick(() => { Haptics.tap(); this.reset(); })

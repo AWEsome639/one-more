@@ -161,6 +161,9 @@ export class Palette {
   /** 主题色的深色版（按下态、强调边），随 primary 一起派生 */
   static primaryDeep: string = '#4F46E5';
 
+  /** ★ 2026-11-30：主题色实色底上该用的字色（亮色档自动变深墨）。Accent.apply 会同步改写。 */
+  static primaryInk: string = '#FFFFFF';
+
   /**
    * ★★★ 2026-11-08（UI 一致性审计 · ② 颜色收口）**主题色 + 透明度**
    *
@@ -337,6 +340,7 @@ export class Accent {
     const hex: string = Accent.color(id);
     Palette.primary = hex;
     Palette.primaryDeep = Accent.deep(hex);
+    Palette.primaryInk = Accent.inkOn(hex);
   }
 
   /** 用户点色块：落盘 + 生效（一条路走完，别再各写各的） */

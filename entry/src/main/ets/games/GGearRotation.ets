@@ -333,7 +333,7 @@ export struct GGearRotation {
               pressed: { .scale({ x: 0.95, y: 0.95 }) },
               normal: { .scale({ x: 1, y: 1 }) }
             })
-          .fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.primary)
+          .fontSize(FontSize.md).fontColor(Palette.primaryInk).backgroundColor(Palette.primary)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(48))
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L335'; })
@@ -342,7 +342,7 @@ export struct GGearRotation {
           .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer(true); }); })
           .onClick(() => { Haptics.tap(); this.answer(true); })
         Button(TG('↺ 逆时针'))
-          .fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.violet)
+          .fontSize(FontSize.md).fontColor(Palette.primaryInk).backgroundColor(Palette.violet)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(48))
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L342'; })
@@ -354,7 +354,7 @@ export struct GGearRotation {
       Button(TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-        .fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.primaryDeep)
+        .fontSize(FontSize.md).fontColor(Palette.primaryInk).backgroundColor(Palette.primaryDeep)
         .borderRadius(Radius.md).width('100%').height(Cell.tap(44))
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L350'; })

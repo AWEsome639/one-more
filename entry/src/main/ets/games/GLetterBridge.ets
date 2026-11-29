@@ -322,7 +322,7 @@ export struct GLetterBridge {
       Column({ space: Space.xs }) {
         Text(TG('补上缺的字母')).fontSize(FontSize.xs).fontColor(this.theme.inkFaint)
         Row({ space: Space.xs }) {
-          Text(('#FFFFFF')).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).padding(Space.sm).backgroundColor((this.theme.surfaceAlt)).borderRadius(Radius.sm)
+          Text((Palette.primaryInk)).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).padding(Space.sm).backgroundColor((this.theme.surfaceAlt)).borderRadius(Radius.sm)
           Text(TG('桥')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Palette.primary)
           Text((this.cur().right)).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).padding(Space.sm).backgroundColor((this.theme.surfaceAlt)).borderRadius(Radius.sm)
         }.justifyContent(FlexAlign.Center).width('100%')
@@ -332,7 +332,7 @@ export struct GLetterBridge {
       Row({ space: Space.sm }) {
         ForEach([0, 1, 2, 3], (i: number) => {
           Button(this.cur().opts[(i)])
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF').backgroundColor(Palette.primary).borderRadius(Radius.md).layoutWeight(1).height(Cell.of(52)).enabled(!this.over).focusable(Tv.on())
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Palette.primaryInk).backgroundColor(Palette.primary).borderRadius(Radius.md).layoutWeight(1).height(Cell.of(52)).enabled(!this.over).focusable(Tv.on())
       .onFocus(() => { this.tvFocus = 'L307'; })
       .onBlur(() => { if (this.tvFocus === 'L307') { this.tvFocus = ''; } })
       .outline(Tv.focusOutline(this.tvFocus === 'L307')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.pick(this.cur().opts[(i)]); }); }).onClick(() => { Haptics.tap(); this.pick(this.cur().opts[(i)]); })
@@ -344,7 +344,7 @@ export struct GLetterBridge {
       Button(TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.primary).borderRadius(Radius.md).width('100%').height(Cell.of(46)).focusable(Tv.on())
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Palette.primaryInk).backgroundColor(Palette.primary).borderRadius(Radius.md).width('100%').height(Cell.of(46)).focusable(Tv.on())
       .onFocus(() => { this.tvFocus = 'L314'; })
       .onBlur(() => { if (this.tvFocus === 'L314') { this.tvFocus = ''; } })
       .outline(Tv.focusOutline(this.tvFocus === 'L314')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); }).onClick(() => { Haptics.tap(); this.reset(); })

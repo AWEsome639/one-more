@@ -448,7 +448,7 @@ export struct GCompassMaze {
  }, (r: number) => 'r' + r) }.width('100%')
  Row({ space: 2 }) {
  ForEach([0, 1, 2, 3, 4, 5, 6, 7], (i: number) => {
- Text(ARROW[this.cmds[(this.idx + i) % this.cmds.length]]).fontSize(FontSize.sm).fontColor(i === 0 ? '#FFFFFF' : this.theme.inkSoft).textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(30)).backgroundColor(i === 0 ? Palette.amber : this.theme.surface).borderRadius(Radius.xs).animation({ duration: Motion.fast, curve: Motion.snap() })
+ Text(ARROW[this.cmds[(this.idx + i) % this.cmds.length]]).fontSize(FontSize.sm).fontColor(i === 0 ? Palette.primaryInk : this.theme.inkSoft).textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(30)).backgroundColor(i === 0 ? Palette.amber : this.theme.surface).borderRadius(Radius.xs).animation({ duration: Motion.fast, curve: Motion.snap() })
  }, (i: number) => 'm' + i) }.width('100%')
  Text(this.note).fontSize(FontSize.sm)
         // ★ 通关庆祝
@@ -456,7 +456,7 @@ export struct GCompassMaze {
         .animation({ duration: Motion.slow, curve: Motion.spring() }).fontColor(this.theme.inkSoft).width('100%').textAlign(TextAlign.Center)
  Row({ space: Space.xs }) {
  Button(TG2('走一步 {0}', ARROW[this.cmds[this.idx]]))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).layoutWeight(2).height(Cell.of(46)).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.primary).borderRadius(Radius.md).focusable(Tv.on())
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).layoutWeight(2).height(Cell.of(46)).fontSize(FontSize.md).fontColor(Palette.primaryInk).backgroundColor(Palette.primary).borderRadius(Radius.md).focusable(Tv.on())
       .onFocus(() => { this.tvFocus = 'L434'; })
       .onBlur(() => { if (this.tvFocus === 'L434') { this.tvFocus = ''; } })
       .outline(Tv.focusOutline(this.tvFocus === 'L434')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.follow(); }); }).onClick(() => { Haptics.tap(); this.follow(); })

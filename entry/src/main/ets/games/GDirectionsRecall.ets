@@ -345,7 +345,7 @@ export struct GDirectionsRecall {
       
       Button(this.phase === 'done' ? TG('下一关…') : TG('重开'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .height(Cell.tap(44)).fontSize(FontSize.md).fontColor('#FFFFFF')
+        .height(Cell.tap(44)).fontSize(FontSize.md).fontColor(Palette.primaryInk)
         .backgroundColor(Palette.primary).borderRadius(Radius.md).width('100%')
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L332'; })

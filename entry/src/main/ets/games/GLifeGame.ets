@@ -493,7 +493,7 @@ export struct GLifeGame {
       Row({ space: Space.md }) {
         Button(TG('随机一局'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md).fontColor(Color.White)
+          .fontSize(FontSize.md).fontColor(Palette.primaryInk)
           .backgroundColor(Palette.primary).borderRadius(Radius.md)
           .layoutWeight(1).height(Cell.tap(44))
           .focusable(Tv.on())

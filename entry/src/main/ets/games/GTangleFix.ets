@@ -621,7 +621,7 @@ export struct GTangleFix {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor('#FFFFFF')
+          .fontColor(Palette.primaryInk)
           .backgroundColor(Palette.primaryDeep)
           .borderRadius(Radius.md)
           .layoutWeight(1)

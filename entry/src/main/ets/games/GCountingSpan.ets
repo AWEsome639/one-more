@@ -417,7 +417,7 @@ export struct GCountingSpan {
         Row({ space: Space.xs }) {
           ForEach([1, 2, 3, 4, 5], (k: number) => {
             Button(String((k)))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF').backgroundColor(Palette.primary)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Palette.primaryInk).backgroundColor(Palette.primary)
             .borderRadius(Radius.sm).layoutWeight(1).height(Cell.of(52)).enabled(this.phase === 1)
             .focusable(Tv.on())
             .onFocus(() => { this.tvFocus = 'L367'; })
@@ -435,7 +435,7 @@ export struct GCountingSpan {
       Button(TG('重开'))
       // ★ 2026-11-09：矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859）——`Visibility.None` 不占布局
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.primary)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Palette.primaryInk).backgroundColor(Palette.primary)
         .borderRadius(Radius.md).width('100%').height(Cell.of(46)).focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L379'; })
         .onBlur(() => { if (this.tvFocus === 'L379') { this.tvFocus = ''; } })

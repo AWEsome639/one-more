@@ -460,7 +460,7 @@ export struct GColorMazeNav {
  Button(TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).layoutWeight(1).height(Bp.isShort() ? Cell.of(32) : Cell.tap(32)).fontSize(FontSize.sm).fontColor('#FFFFFF').backgroundColor(Palette.primary).borderRadius(Radius.sm).focusable(Tv.on())
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).layoutWeight(1).height(Bp.isShort() ? Cell.of(32) : Cell.tap(32)).fontSize(FontSize.sm).fontColor(Palette.primaryInk).backgroundColor(Palette.primary).borderRadius(Radius.sm).focusable(Tv.on())
       .onFocus(() => { this.tvFocus = 'L393'; })
       .onBlur(() => { if (this.tvFocus === 'L393') { this.tvFocus = ''; } })
       .outline(Tv.focusOutline(this.tvFocus === 'L393', Radius.sm)).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); }).onClick(() => { Haptics.tap(); this.reset(); })

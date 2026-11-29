@@ -351,7 +351,7 @@ export struct GContextClues {
         .fontColor(this.over ? (this.won ? Palette.emerald : Palette.rose) : this.theme.inkSoft).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
       Row({ space: Space.sm }) {
         Button(this.picked < 0 ? TG('选一个释义') : TG('下一题 →'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Palette.primaryInk)
           .backgroundColor(Palette.primary).borderRadius(Radius.md).layoutWeight(1).height(Bp.isShort() ? Cell.of(32) : Cell.tap(32))
           .enabled(this.picked >= 0).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L341'; })

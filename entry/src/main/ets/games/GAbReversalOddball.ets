@@ -322,14 +322,14 @@ export struct GAbReversalOddball {
 
       Stack() {
         Text(this.sym).fontSize(FontSize.hero).fontWeight(FontWeight.Bold)
-          .fontColor(this.flash.length > 0 ? '#FFFFFF' : this.theme.ink)
+          .fontColor(this.flash.length > 0 ? Palette.primaryInk : this.theme.ink)
       }
       .width('100%').height(Bp.isShort() ? 120 : 160)
       .backgroundColor(this.boxColor()).borderRadius(Radius.lg).shadow(Shadow.lifted)
       .animation({ duration: Motion.fast, curve: Motion.snap() })
 
       Button(TG('反转！'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor('#FFFFFF').backgroundColor(Palette.primaryDeep)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor(Palette.primaryInk).backgroundColor(Palette.primaryDeep)
         .borderRadius(Radius.md).width('100%').height(Cell.of(64)).focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L301'; })
         .onBlur(() => { if (this.tvFocus === 'L301') { this.tvFocus = ''; } })
@@ -343,7 +343,7 @@ export struct GAbReversalOddball {
         Button(TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.primary)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Palette.primaryInk).backgroundColor(Palette.primary)
           .borderRadius(Radius.md).width(96).height(Cell.tap(38)).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L310'; })
           .onBlur(() => { if (this.tvFocus === 'L310') { this.tvFocus = ''; } })

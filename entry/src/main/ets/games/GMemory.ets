@@ -465,7 +465,7 @@ export struct GMemory {
 
       Button(TG('重新开始'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor(Color.White)
+        .fontSize(FontSize.md).fontColor(Palette.primaryInk)
         .backgroundColor(Palette.primary).borderRadius(Radius.md)
         .width('100%').height(Cell.of(46))
         // ★ 2026-11-19（判据 3058）：**矮屏不渲染这个按钮** —— 页头的 ↻ 是同一个动作
