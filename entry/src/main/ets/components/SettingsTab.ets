@@ -718,7 +718,7 @@ build() {
     Text(label)
       .fontSize(FontSize.xs)
       .fontWeight(this.lang === code ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.lang === code ? Color.White : this.theme().inkSoft)
+      .fontColor(this.lang === code ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
       .textAlign(TextAlign.Center)
       .padding({ left: Space.md, right: Space.md, top: Space.tiny, bottom: Space.tiny })
       .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(6), bottom: Space.xs })
@@ -855,7 +855,7 @@ build() {
             .fontSize(FontSize.sm).fontColor(this.theme().inkSoft).layoutWeight(1)
             .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
           Text(this.t('复制', 'Copy'))
-            .fontSize(FontSize.xs).fontColor(Color.White)
+            .fontSize(FontSize.xs).fontColor(Accent.inkOn(this.accentColor()))
             .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
             .backgroundColor(this.accentColor()).borderRadius(Radius.full)
             .focusable(Tv.on())
@@ -929,7 +929,7 @@ build() {
       Text(icon).fontSize(FontSize.xs)
       Text(this.t(zh, en)).fontSize(FontSize.xs)
         .fontWeight(this.mode === m ? FontWeight.Bold : FontWeight.Normal)
-        .fontColor(this.mode === m ? Color.White : this.theme().inkSoft)
+        .fontColor(this.mode === m ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
     }
     .layoutWeight(1)
     .justifyContent(FlexAlign.Center)
@@ -1133,7 +1133,7 @@ build() {
         Text(this.t('开始 ›', 'Start ›'))
           .fontSize(FontSize.xs)
           .fontWeight(FontWeight.Bold)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(this.accentColor()))
           .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
           .backgroundColor(this.accentColor())
           .borderRadius(Radius.full)
@@ -1191,18 +1191,18 @@ build() {
                 Text(this.t(UiModeMgr.labelOf(m), UiModeMgr.labelEnOf(m)))
                   .fontSize(FontSize.sm)
                   .fontWeight(this.uiMode === m ? FontWeight.Bold : FontWeight.Normal)
-                  .fontColor(this.uiMode === m ? Color.White : this.theme().inkSoft)
+                  .fontColor(this.uiMode === m ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
                 if (this.uiMode === m) {
                   Text('✓')
                     .accessibilityLevel('no')
                     .fontSize(FontSize.sm)
                     .fontWeight(FontWeight.Bold)
-                    .fontColor(Color.White)
+                    .fontColor(Accent.inkOn(this.accentColor()))
                 }
               }
               Text(this.t(UiModeMgr.descOf(m), UiModeMgr.descEnOf(m)))
                 .fontSize(FontSize.micro)
-                .fontColor(this.uiMode === m ? Color.White : this.theme().inkFaint)
+                .fontColor(this.uiMode === m ? Accent.inkOn(this.accentColor()) : this.theme().inkFaint)
                 .maxLines(1)
                 // ★ 2026-10-14 同类全扫：maxLines(1) 必须配 textOverflow，否则溢出会被硬切
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -1286,7 +1286,7 @@ build() {
             .accessibilityLevel('no')
             .fontSize(FontSize.md)
             .fontWeight(FontWeight.Bold)
-            .fontColor(o.id === 'system' ? this.theme().ink : Color.White)
+            .fontColor(o.id === 'system' ? this.theme().ink : Accent.inkOn(o.hex))
         }
       }
       .scale({

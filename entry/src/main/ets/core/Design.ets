@@ -317,6 +317,21 @@ export class Accent {
     return (id.length === 7 && id.charAt(0) === '#') ? id : Accent.DEFAULT;
   }
 
+  /** 某个主题色上该用什么字色：亮色（黄/绿/青/橙）用深墨，暗色用白。
+   *  ★ 2026-11-30 真机：黄色主题下「开始」「预设」白字对比度只有 ~1.8:1，几乎读不清。 */
+  static inkOn(hex: string): string {
+    const h: string = (hex.length === 7 && hex.charAt(0) === '#') ? hex : Accent.DEFAULT;
+    const r: number = Accent.lin(parseInt(h.substring(1, 3), 16) / 255);
+    const g: number = Accent.lin(parseInt(h.substring(3, 5), 16) / 255);
+    const b: number = Accent.lin(parseInt(h.substring(5, 7), 16) / 255);
+    const L: number = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    return L > 0.30 ? '#1F2937' : '#FFFFFF';
+  }
+
+  private static lin(c: number): number {
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }
+
   /** 把主题色写进 Palette（全项目所有 `Palette.primary` 立刻读到新值） */
   static apply(id: string): void {
     const hex: string = Accent.color(id);
