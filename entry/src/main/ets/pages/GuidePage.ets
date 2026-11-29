@@ -345,7 +345,7 @@ struct GuidePage {
     .shadow(Shadow.card)
 
     Button(this.t('开始玩', 'Start playing'))
-      .fontSize(FontSize.md).fontColor(Color.White)
+      .fontSize(FontSize.md).fontColor(Accent.inkOn(this.accentColor()))
       .backgroundColor(this.accentColor()).borderRadius(Radius.md)
       .width('100%').height(46)
       .accessibilityGroup(true)

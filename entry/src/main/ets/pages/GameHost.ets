@@ -3723,7 +3723,7 @@ struct GameHost {
               'Next game: start another game right away'))
             .accessibilityLevel('yes')
             .fontSize(this.tinyScreen() ? FontSize.sm : FontSize.md)
-            .fontColor(Color.White)
+            .fontColor(Accent.inkOn(this.accentColor()))
             .backgroundColor(this.accentColor())
             .borderRadius(Radius.md)
             .width('100%').constraintSize({ minHeight: this.tinyScreen() ? 40 : Cell.of(46) })

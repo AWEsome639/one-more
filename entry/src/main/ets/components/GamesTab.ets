@@ -1909,17 +1909,17 @@ build() {
           .fontSize(FontSize.sm)
           .width(22).height(22).textAlign(TextAlign.Center)
         Text(this.t('今天这一局', 'Today'))
-          .fontSize(FontSize.xxs).fontColor(Overlay.onColorSoft).maxLines(1)
+          .fontSize(FontSize.xxs).fontColor(Accent.inkOn(this.accentColor())).maxLines(1)
           // ★★★ 2026-11-07 溢出审计：这里原来只写 `.maxLines(1)`、没配 textOverflow，
           //   而紧挨着的下一行（`dailyName()`）是配了的 ⇒ 明显漏写。
           //   德语「Die Runde heute」15 字符 @fs12 ≈99vp，窄卡里会被硬切。
           .textOverflow({ overflow: TextOverflow.Ellipsis })
         Text(this.dailyName())
-          .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(Overlay.onColor)
+          .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.accentColor()))
           .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
           .layoutWeight(1)
         Text(this.dailyDone ? this.t('再看看', 'View') : this.t('开始 ›', 'Play ›'))
-          .fontSize(FontSize.xxs).fontWeight(FontWeight.Bold).fontColor(Overlay.onColor)
+          .fontSize(FontSize.xxs).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.accentColor()))
           .padding({ left: Space.tiny, right: Space.tiny, top: 3, bottom: 3 })
           .backgroundColor(Overlay.chip)
           .borderRadius(Radius.full)
@@ -1959,7 +1959,7 @@ build() {
           .borderRadius(Radius.md)
         Column({ space: 3 }) {
           Row({ space: 6 }) {
-            Text(this.t('今天这一局', 'Today\'s pick')).fontSize(FontSize.xxs).fontColor(Overlay.onColorSoft)
+            Text(this.t('今天这一局', 'Today\'s pick')).fontSize(FontSize.xxs).fontColor(Accent.inkOn(this.accentColor()))
             Text(this.dailyDone ? this.t('今天已完成', 'Done today') : this.t('通关 +50 经验', 'Clear it: +50 XP'))
               .fontSize(FontSize.xxs).fontWeight(FontWeight.Bold)
               .fontColor(this.dailyDone ? '#A7F3D0' : '#FDE68A')
@@ -1969,7 +1969,7 @@ build() {
           }
           Text(this.dailyName())
             .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-            .fontColor(Overlay.onColor).maxLines(1)
+            .fontColor(Accent.inkOn(this.accentColor())).maxLines(1)
             // ★★★ 2026-10-16 实拍西语抓到 BUG：只有 maxLines(1) 没有 textOverflow
             //   ⇒ 长文案被卡片边缘【硬切】（西语「Encuentra la palabra · Encuentra la」）
             //   ⇒ 修：加 Ellipsis ⇒ 变成「Encuentra la palabra · Encuen…」
@@ -1980,7 +1980,7 @@ build() {
         .layoutWeight(1)
 
         Text(this.dailyDone ? this.t('再看看', 'View') : this.t('开始 ›', 'Play ›'))
-          .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(Overlay.onColor)
+          .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.accentColor()))
           .padding({ left: Space.snug, right: Space.snug, top: 7, bottom: 7 })
           .backgroundColor(Overlay.chip)
           .borderRadius(Radius.full)
@@ -2880,7 +2880,7 @@ build() {
         //   ⇒ 改用 `Button`（点击区域/命中测试更可靠），文字用 label
         Button(this.t('找', 'Go'))
           .fontSize(FontSize.sm)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(this.accentColor()))
           .backgroundColor(this.accentColor())
           .borderRadius(Radius.md)
           .height(Cell.of(40))

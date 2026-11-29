@@ -286,6 +286,7 @@ struct LanLobby {
         // ★ 2026-10-19 自查 A3：开房按钮写死 48vp，大字模式会裁
         .width('100%').constraintSize({ minHeight: Cell.of(48) })
         .backgroundColor(this.accentColor())
+            .fontColor(Accent.inkOn(this.accentColor()))
         .accessibilityGroup(true)
         .accessibilityText(Bp.tinyScreen() || Bp.isWatch()
           ? TG('开个房间')

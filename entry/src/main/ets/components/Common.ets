@@ -1463,7 +1463,7 @@ build() {
           .minFontSize(11)
           .maxFontSize(Bp.tinyWatch() ? FontSize.sm : FontSize.md)
           .fontWeight(FontWeight.Bold)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(this.cardColor()))
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
 
@@ -1480,7 +1480,7 @@ build() {
           //   副标题在着色卡片上只有 2.51–3.16（最低的 lime 连 3.0 都不到）
           //   ⇒ 改纯白，3.09–4.10，+23%
           //   ⓘ 仍不到正文 4.5：那要把卡片从「实色底」改成「浅色底+深字」，属设计改动，留待真机看过
-          .fontColor(Overlay.onColor)
+          .fontColor(Accent.inkOn(this.cardColor()))
           // ★★★ 2026-11-03（第 920 轮）**窄屏降级：副标题让位给徽章**
           //   440×744（真机实测）：「交换消宝石」+「🔥 1 天」**都完整、不重叠** ✅
           //   但 360vp 宽的手机（真实存在）上：
@@ -1622,7 +1622,7 @@ build() {
           //   判据：**可读文字 > 装饰数字**。只有 🏆+分数、或只有分数+🔥 的组合不受影响。
           if (this.bestText().length > 0 && !this.hasThreeBadges()) {
             Text(this.bestText())
-              .fontSize(FontSize.micro).fontColor(Color.White).fontWeight(FontWeight.Bold)
+              .fontSize(FontSize.micro).fontColor(Accent.inkOn(this.cardColor())).fontWeight(FontWeight.Bold)
               .accessibilityLevel('no')
           }
           if (this.streakNow() > 0) {
@@ -1630,7 +1630,7 @@ build() {
               .width(12).height(14).textAlign(TextAlign.Center)
               .accessibilityLevel('no')
             Text(this.tn('{n} 天', '{n} d', this.streakNow(), '{n} день', '{n} дня', '{n} дней'))
-              .fontSize(FontSize.micro).fontColor(Color.White).fontWeight(FontWeight.Bold)
+              .fontSize(FontSize.micro).fontColor(Accent.inkOn(this.cardColor())).fontWeight(FontWeight.Bold)
           }
         }
         .padding({ left: 7, right: 7, top: Space.xxs, bottom: Space.xxs })
