@@ -52,6 +52,11 @@ export struct GRelationalMemory {
   // ★ 2026-11-28（第六批）：POOL 只有 12 个符号，困难档 8 对需要 16 个 ⇒ sideB 出现 undefined。
   //   配对数上限 = POOL/2 = 6。
   @State private diffTotal: number = Math.min(GameDiff.sizeNow(PAIRS), POOL.length / 2);
+
+  /** 通关线：按题数 5/6 折算（4→3、6→5），避免简单档「4 题要 5 对」的死局。 */
+  private needN(): number {
+    return Math.max(1, Math.round(this.diffTotal * 5 / 6));
+  }
   onFinish: (r: GameResult) => void = () => {};
   @State private sideA: string[] = [];
   @State private sideB: string[] = [];
@@ -262,7 +267,9 @@ export struct GRelationalMemory {
   private end(): void {
     if (this.done) { return; }
     this.clearTo();
-    this.done = true; this.over = true; this.phase = 'done'; this.won = this.hits >= 5;
+    this.done = true; this.over = true; this.phase = 'done';
+        // ★ 2026-11-29：原来写死 hits>=5，而题数随难度是 4/6/6 ⇒ 简单档 4 题永远不可能通关。
+        this.won = this.hits >= this.needN();
     this.msg = TG2(this.won ? '🎉 通关 · 答对 {0}/{1}' : '💤 结束 · 答对 {0}/{1}',Digits(String(this.hits), this.langCode),Digits(String(this.diffTotal), this.langCode));
     const r: GameResult = {
       gameId: 'relational_memory', solved: this.won, score: this.hits * 100,
@@ -339,7 +346,8 @@ export struct GRelationalMemory {
         .onBlur(() => { if (this.tvFocus === 'L319') { this.tvFocus = ''; } })
         .outline(Tv.focusOutline(this.tvFocus === 'L319'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); })
-      Text(TG('判定：6 题答对 ≥ 5 通关；看 5 秒后开始答题'))
+      Text(TG2('判定：{0} 题答对 ≥ {1} 通关；看 5 秒后开始答题',
+        Digits(String(this.diffTotal), this.langCode), Digits(String(this.needN()), this.langCode)))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).textAlign(TextAlign.Center).width('100%')
     }
     .onTouch((e: TouchEvent) => {
