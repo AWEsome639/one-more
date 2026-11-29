@@ -218,6 +218,18 @@ else
   printf "     %-42s %6s / %d\n" "check_content_tables.py（双语表）" "ALL PASS" "0"
 fi
 
+# ★ 2026-11-30：颜色对比度静态检查（E1 = 把字色常量当文本内容，历史事故）
+COLOR_OUT=$(python3 "$(dirname "$0")/../tools/check_color_ink.py" 2>&1)
+COLOR_RC=$?
+COLOR_E=$(printf '%s' "${COLOR_OUT}" | grep -oE "错误 [0-9]+" | grep -oE "[0-9]+" | head -1)
+case "${COLOR_E}" in ''|*[!0-9]*) COLOR_E=1 ;; esac
+if [ "${COLOR_RC}" -ne 0 ] || [ "${COLOR_E}" -gt 0 ]; then
+FAIL=$((FAIL + 1))
+printf "     %-42s %6s / %d\n" "check_color_ink.py（颜色对比度）" "FAIL" "${COLOR_E}"
+else
+printf "     %-42s %6s / %d\n" "check_color_ink.py（颜色对比度）" "-" "0"
+fi
+
 # ★ 2026-10-31 基线变更：200342 → 200359（+17）
 #   原因：新增 `check_layout_guard.py`（17 处宽驱动 aspectRatio 的静态守卫）。
 #   ⚠️ 这是**加了一条尺子**，不是"断言变多了所以变好"。
