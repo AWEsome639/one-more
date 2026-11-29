@@ -337,7 +337,8 @@ export class Accent {
     if (isDark) {
       return hex;
     }
-    return Accent.inkOn(hex) === '#FFFFFF' ? hex : Accent.deep(hex);
+    // 浅色背景：一律取深一档（暗色档也能从 3.5–4.4 提到 4.5+）
+    return Accent.deep(hex);
   }
 
   private static lin(c: number): number {
