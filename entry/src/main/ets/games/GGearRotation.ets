@@ -354,7 +354,7 @@ export struct GGearRotation {
       Button(TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-        .fontSize(FontSize.md).fontColor(Palette.primaryInk).backgroundColor(Palette.primaryDeep)
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.primaryDeep)).backgroundColor(Palette.primaryDeep)
         .borderRadius(Radius.md).width('100%').height(Cell.tap(44))
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L350'; })

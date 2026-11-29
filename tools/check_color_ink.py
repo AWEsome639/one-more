@@ -40,6 +40,16 @@ for dirpath, _, files in os.walk(ROOT):
                 if 'surface' in near and '?' not in near:
                     warns.append((rel, i + 1, 'W2 primaryInk 压在 surface 上'))
 
+            # W4：primaryInk（亮主题色下是深墨）压在 primaryDeep（加深后是深底）上
+            if 'Palette.primaryInk' in line and 'fontColor' in line:
+                near = ''
+                for k in range(i, max(0, i - 8), -1):
+                    if '.backgroundColor(' in lines[k]:
+                        near = lines[k]
+                        break
+                if 'primaryDeep' in near:
+                    warns.append((rel, i + 1, 'W4 primaryInk 压在 primaryDeep 上'))
+
             # W3：backgroundColor(...) 表达式里含 Palette.primary（非 primaryDeep），附近仍有白字
             if '.backgroundColor(' in line and 'Palette.primary' in line and 'Palette.primaryDeep' not in line:
                 window = '\n'.join(lines[max(0, i - 8):i + 8])
