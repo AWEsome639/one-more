@@ -18,7 +18,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -650,7 +650,7 @@ export struct GBreakout {
         Button(this.mainLabel())
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(this.paused ? Palette.emerald : Palette.primary))
           .backgroundColor(this.paused ? Palette.emerald : Palette.primary)
           .borderRadius(Radius.md)
           .layoutWeight(1)

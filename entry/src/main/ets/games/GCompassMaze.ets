@@ -7,7 +7,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -448,7 +448,7 @@ export struct GCompassMaze {
  }, (r: number) => 'r' + r) }.width('100%')
  Row({ space: 2 }) {
  ForEach([0, 1, 2, 3, 4, 5, 6, 7], (i: number) => {
- Text(ARROW[this.cmds[(this.idx + i) % this.cmds.length]]).fontSize(FontSize.sm).fontColor(i === 0 ? Palette.primaryInk : this.theme.inkSoft).textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(30)).backgroundColor(i === 0 ? Palette.amber : this.theme.surface).borderRadius(Radius.xs).animation({ duration: Motion.fast, curve: Motion.snap() })
+ Text(ARROW[this.cmds[(this.idx + i) % this.cmds.length]]).fontSize(FontSize.sm).fontColor(i === 0 ? Accent.inkOn(Palette.amber) : this.theme.inkSoft).textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(30)).backgroundColor(i === 0 ? Palette.amber : this.theme.surface).borderRadius(Radius.xs).animation({ duration: Motion.fast, curve: Motion.snap() })
  }, (i: number) => 'm' + i) }.width('100%')
  Text(this.note).fontSize(FontSize.sm)
         // ★ 通关庆祝
