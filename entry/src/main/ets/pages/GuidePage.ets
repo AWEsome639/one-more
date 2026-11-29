@@ -11,6 +11,7 @@
  */
 
 import { TG } from '../core/GameI18n';
+import { toTrad } from '../core/I18n';
 import { router } from '@kit.ArkUI';
 import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { Haptics } from '../core/Haptics';
@@ -367,9 +368,13 @@ struct GuidePage {
     //   ⇒ 没条目的游戏自动降级到「通用玩法」，不显示空白。
     const h: HowTo | null = howToOf(m.id);
     if (h !== null) {
-      const arr: string[] = (this.langCode === 'zh' || this.langCode === 'zh-Hant') ? h.zh : h.en;
+      const isZh: boolean = this.langCode === 'zh' || this.langCode === 'zh-Hant';
+      // ★ 2026-11-29：玩法要点只有 zh/en 两套；繁中用户原来拿到简体。
+      //   复用既有 简→繁 转换器（与界面同一套表），让 355 条要点在繁中下也是繁体。
+      const isHant: boolean = this.langCode === 'zh-Hant';
+      const arr: string[] = isZh ? h.zh : h.en;
       for (let i = 0; i < arr.length; i++) {
-        out.push(arr[i]);
+        out.push(isHant ? toTrad(arr[i]) : arr[i]);
       }
       const note0: string = colorVisionNote(m.id, !(this.langCode === 'zh' || this.langCode === 'zh-Hant'));
       if (note0.length > 0) {
