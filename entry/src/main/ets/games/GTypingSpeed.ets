@@ -309,7 +309,10 @@ export struct GTypingSpeed {
           + this.acc + TG2('%　剩余 {0}s', (this.leftMs / 1000).toFixed(1)))
           .fontSize(FontSize.xs).fontColor(this.theme.inkSoft).layoutWeight(1)
         .scale({ x: this.k, y: this.k })
-        Text(Digits(String(this.doneRounds), this.langCode)).fontSize(FontSize.xl).fontWeight(FontWeight.Bold).fontColor(Palette.amber)
+        // ★ 2026-11-29（视觉审计 #11）：右侧只有一个橙色数字、没有标签
+        //   ⇒ 补「通关」二字，读者才知道 0 是「通关句数」而不是得分。
+        Text(TG('通关') + ' ' + Digits(String(this.doneRounds), this.langCode))
+          .fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Palette.amber)
       }.width('100%').padding(Space.sm).backgroundColor(this.theme.surface)
         .borderRadius(Radius.md).shadow(Shadow.card)
       Column({ space: Space.xs }) {
