@@ -2481,6 +2481,10 @@ build() {
 
   /** 空态标题（走字典，12 语言；繁体由 L() 内部转换） */
   private emptyTitle(): string {
+    // ★ 2026-11-29：搜索无结果却提示「换个分类」，文案与场景不符。
+    if (this.searchText.trim().length > 0) {
+      return this.t('没有找到相关游戏', 'No games found');
+    }
     if (this.picked.length > 0) {
       return this.t('没有同时满足这些条件的游戏', 'No game matches all those filters');
     }
@@ -2495,6 +2499,9 @@ build() {
 
   /** 空态提示 */
   private emptyHint(): string {
+    if (this.searchText.trim().length > 0) {
+      return this.t('换个关键词试试', 'Try another keyword');
+    }
     if (this.picked.length > 0) {
       return this.t('少挑几个条件试试？', 'Try picking fewer filters');
     }
