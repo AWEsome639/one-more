@@ -722,7 +722,9 @@ export struct GTennerGrid {
           .fontColor('#FFFFFF')
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
-          .width(96)
+          // ★ 2026-11-29（视觉审计 #13）：原来固定 96vp，与「提示」形成 6:1 的窄条。
+          //   两个都是次操作 ⇒ 等宽；窄屏（195）上各约 80vp，「AI 代打」仍放得下。
+          .layoutWeight(1)
           .height(Bp.isShort() ? Cell.of(34) : Cell.tap(38))
           .onClick(() => {
             this.askAuto();
