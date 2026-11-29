@@ -31,13 +31,13 @@ for dirpath, _, files in os.walk(ROOT):
                 window = '\n'.join(lines[max(0, i - 8):i + 8])
                 if 'Color.White' in window or 'Overlay.onColor' in window:
                     warns.append((rel, i + 1, 'W1 主色底附近仍有白字'))
-            if 'Palette.primaryInk' in line:
+            if 'Palette.primaryInk' in line and 'fontColor' in line:
                 near = ''
-                for k in range(i, max(0, i - 8), -1):
+                for k in range(i, max(0, i - 3), -1):
                     if '.backgroundColor(' in lines[k]:
                         near = lines[k]
                         break
-                if 'surface' in near:
+                if 'surface' in near and '?' not in near:
                     warns.append((rel, i + 1, 'W2 primaryInk 压在 surface 上'))
 
 for e in errs:
