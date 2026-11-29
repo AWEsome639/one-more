@@ -145,14 +145,14 @@ export const HOW_TO: Record<string, HowTo> = {
   },
   'continuous_paired_associate': {
     zh: [
-      '先看 4 组配对（左侧和右侧各自对应），记牢后点「记住了」开始答题',
-      '之后连出 8 题：给出左边那一项，从 4 个右项里挑出刚才配对的它',
-      '中途错满 3 题就失败；答完 8 题算通关'
+      '先看本档配对（普通 4 组；左侧和右侧各自对应），记牢后点「记住了」开始答题',
+      '之后连出本档题数（普通 8 题）：给出左边那一项，从 4 个右项里挑出刚才配对的它',
+      '中途错满 3 题就失败；答完本档题数（普通 8 题）算通关'
     ],
     en: [
-      'First you see 4 pairs (each left item matched to a right one); memorise them, then tap “got it” to start',
-      'Then 8 questions come in a row: you are shown the left item and must pick its partner from 4 right items',
-      'Three wrong answers and you fail; answer all 8 to clear it'
+      'First you see this round’s pairs (4 on Normal; each left item matched to a right one); memorise them, then tap “got it” to start',
+      'Then the round’s questions come in a row (8 on Normal): you are shown the left item and must pick its partner from 4 right items',
+      'Three wrong answers and you fail; answer the whole round (8 on Normal) to clear it'
     ]
   },
   'double_trouble': {
@@ -483,12 +483,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '环形轨道上排着 12 个落脚点，目标 🛰️ 每 1.1 秒跳到别处',
       '点中一次 +1，点空会计数',
-      '25 秒内点中 10 次算通关；时间耗尽就失败'
+      '限时内点中 10 次算通关（时限随难度变化）；时间耗尽就失败'
     ],
     en: [
       'Twelve points sit on a ring and the 🛰️ target hops somewhere else every 1.1 seconds',
       'Each hit is +1, and misses are counted',
-      'Clear it with 10 hits inside 25 seconds; when time runs out you fail'
+      'Clear it with 10 hits before time runs out (the time limit scales with difficulty); when it does, you fail'
     ]
   },
   'game24': {
@@ -1479,12 +1479,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '加减乘除心算，一题接一题',
       '四选一作答；答对连击加分，答错扣 3 秒',
-      '60 秒内答对 15 题算通关；时间归零还没达标就失败'
+      '限时内答对 15 题算通关（时限随难度变化）；时间归零还没达标就失败'
     ],
     en: [
       'Mental arithmetic — add, subtract, multiply, divide — one question after another',
       'Pick one of four answers; right answers build a combo, wrong ones cost 3 seconds',
-      'Get 15 right within 60 seconds to clear it; when the clock runs out short of that, you fail'
+      'Get 15 right before time runs out (the time limit scales with difficulty); short of that when it does, you fail'
     ]
   },
   'collatz': {
@@ -1695,12 +1695,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '屏幕上一个一元一次不等式',
       '算出它的解集，从 4 个解集里点出正确的一个',
-      '一共 10 题，答对 7 题以上算通关'
+      '题数随难度变化（普通 10 题）；答对约七成算通关'
     ],
     en: [
       'A one-variable linear inequality appears',
       'Work out its solution set and pick the right one from four',
-      'Ten questions in all — get at least seven right to clear it'
+      'The number of questions scales with difficulty (10 on Normal); get about seven in ten right to clear it'
     ]
   },
   'base_shift': {
@@ -2343,12 +2343,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '彩格会亮起 2 秒然后熄灭',
       '凭记忆把亮过的格子全部点回来',
-      '连过 4 关算通关；错一次就判负'
+      '连过本档关数（3 / 4 / 5 关）算通关；错一次就判负'
     ],
     en: [
       'Coloured cells light up for 2 seconds, then go dark',
       'Tap back every cell that was lit, from memory',
-      'Clear 4 rounds in a row to win; a single mistake and you lose'
+      'Clear the level quota in a row (3 / 4 / 5 rounds depending on difficulty); a single mistake and you lose'
     ]
   },
   'memory_matrix': {
@@ -2943,12 +2943,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '屏幕给出四个词',
       '挑出那个「词根不属于同一族」的异类',
-      '8 轮答对 5 轮以上算通关'
+      '轮数随难度变化（普通 8 轮）；答对约六成算通关'
     ],
     en: [
       'Four words appear',
       'Pick the odd one out — the one whose root belongs to a different family',
-      'Get at least 5 of 8 rounds right to clear it'
+      'The number of rounds scales with difficulty (8 on Normal); get about six in ten right to clear it'
     ]
   },
   'find_word': {
@@ -3111,12 +3111,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '屏幕给出一个目标词',
       '四选一，挑出跟它押韵的那个词',
-      '8 题答对 6 题以上算通关'
+      '题数随难度变化（普通 8 题）；答对约七成五算通关'
     ],
     en: [
       'A target word appears',
       'Pick the word among four that rhymes with it',
-      'Get at least 6 of 8 right to clear it'
+      'The number of questions scales with difficulty (8 on Normal); get about three quarters right to clear it'
     ]
   },
   'semantic_association': {
@@ -3327,12 +3327,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '一个 5 字母的单词藏着，你要猜出来',
       '每次猜完逐格给反馈：位置对 / 字母在但位置不对 / 都没有',
-      '7 次之内猜中算通关；次数用完还没中就失败'
+      '次数随难度变化（普通 7 次），猜中算通关；次数用完还没中就失败'
     ],
     en: [
       'A five-letter word is hidden and you must guess it',
       'After each guess every cell reports: right spot, right letter wrong spot, or absent',
-      'Guess it within 7 tries to clear it; run out and you fail'
+      'The number of tries scales with difficulty (7 on Normal); guess it to clear, run out and you fail'
     ]
   },
   'word_scramble': {
@@ -3831,12 +3831,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '屏幕上一个机器人依次做几个动作',
       '看清顺序，然后按同样的顺序把动作点一遍',
-      '6 关全过算通关；错 3 次就失败'
+      '过完本档关数（4 / 6 / 8 关）算通关；错 3 次就失败'
     ],
     en: [
       'A robot performs a few actions in sequence',
       'Watch the order, then tap those same actions back in that order',
-      'Clear all 6 rounds to win; three mistakes and you fail'
+      'Clear the level quota (4 / 6 / 8 rounds depending on difficulty); three mistakes and you fail'
     ]
   },
   'binary_matrix_rank_all': {
@@ -4107,12 +4107,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '屏幕上下各有一间房间',
       '下面那间有 3 处摆设和上面不一样',
-      '把 3 处都点出来算通关；错点 3 次或超过 60 秒就失败'
+      '把 3 处都点出来算通关；错点 3 次或超过时限就失败（时限随难度变化）'
     ],
     en: [
       'Two rooms are shown, one above the other',
       'The lower room has 3 items arranged differently',
-      'Spot all 3 to clear it; three wrong taps or more than 60 seconds and you fail'
+      'Spot all 3 to clear it; three wrong taps or running past the time limit (which scales with difficulty) and you fail'
     ]
   },
   'rotating_maze': {
