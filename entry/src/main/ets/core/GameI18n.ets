@@ -1980,9 +1980,9 @@ const DICT: Record<string, Record<string, string>> = {
   /** ★★ 2026-10-24 明灯求解器提示 */
   "第 {0} 行第 {1} 列可以放灯（求解器算出来的完整解里就有这一盏）": { "en": "Row {0}, column {1} takes a lamp (it appears in the full solution)", "ja": "{0}行{1}列に灯を置けます（完全解に含まれています）", "ko": "{0}행 {1}열에 램프를 놓을 수 있어요 (완전해에 포함)", "es": "Fila {0}, columna {1} admite una lámpara (está en la solución completa)", "fr": "Ligne {0}, colonne {1} accepte une lampe (présente dans la solution complète)", "de": "Zeile {0}, Spalte {1} nimmt eine Lampe auf (in der vollständigen Lösung)", "pt": "Linha {0}, coluna {1} aceita uma lâmpada (está na solução completa)", "ru": "Строка {0}, столбец {1} — можно лампу (есть в полном решении)", "it": "Riga {0}, colonna {1} accetta una lampada (è nella soluzione completa)", "ar": "الصف {0} والعمود {1} يقبل مصباحًا (ضمن الحل الكامل)" },
   /** ★★ 2026-10-24 AI 代打 */
-  "AI 代打": { "en": "AI plays", "ja": "AI 代打", "ko": "AI 대타", "es": "IA juega", "fr": "IA joue", "de": "KI spielt", "pt": "IA joga", "ru": "ИИ играет", "it": "IA gioca", "ar": "الذكاء الاصطناعي يلعب" },
+  "AI 代打": { "en": "AI plays", "ja": "AI プレイ", "ko": "AI 플레이", "es": "IA juega", "fr": "IA joue", "de": "KI spielt", "pt": "IA joga", "ru": "ИИ играет", "it": "IA gioca", "ar": "الذكاء الاصطناعي يلعب" },
   /** ★★ 2026-10-24 AI 代打 */
-  "停代打": { "en": "Stop AI", "ja": "AI 停止", "ko": "AI 중지", "es": "Parar IA", "fr": "Arrêter IA", "de": "KI stoppen", "pt": "Parar IA", "ru": "Стоп ИИ", "it": "Ferma IA", "ar": "إيقاف الذكاء الاصطناعي" },
+  "停代打": { "en": "Stop AI", "ja": "AI プレイ停止", "ko": "AI 플레이 중지", "es": "Parar IA", "fr": "Arrêter IA", "de": "KI stoppen", "pt": "Parar IA", "ru": "Стоп ИИ", "it": "Ferma IA", "ar": "إيقاف الذكاء الاصطناعي" },
   /** ★★ 2026-10-24 AI 代打 */
   "AI 开始代打…": { "en": "AI is playing…", "ja": "AI が代打開始…", "ko": "AI가 대타 시작…", "es": "La IA empieza a jugar…", "fr": "L IA commence à jouer…", "de": "KI spielt jetzt…", "pt": "A IA começa a jogar…", "ru": "ИИ начинает играть…", "it": "L IA inizia a giocare…", "ar": "الذكاء الاصطناعي يبدأ اللعب…" },
   /** ★★ 2026-10-24 AI 代打 */
@@ -11138,7 +11138,7 @@ const DICT: Record<string, Record<string, string>> = {
   "看，别点": { "en": "Watch — do not tap", "ja": "見るだけ。押さないで", "ko": "보기만 하세요", "es": "Mira, no toques", "fr": "Regarde, ne touche pas", "de": "Nur ansehen, nicht tippen", "pt": "Olhe, não toque", "ru": "Смотрите, не нажимайте", "it": "Guarda, non toccare", "ar": "راقب ولا تلمس" },
   "示范": { "en": "Demo", "ja": "お手本", "ko": "시범", "es": "Demostración", "fr": "Démo", "de": "Vorführung", "pt": "Demonstração", "ru": "Показ", "it": "Dimostrazione", "ar": "عرض" },
   "穿过": { "en": "Pass through", "ja": "通り抜け", "ko": "통과", "es": "Atravesar", "fr": "Traverser", "de": "Durchqueren", "pt": "Atravessar", "ru": "Пройти", "it": "Attraversa", "ar": "اعبر" },
-  "等级": { "en": "Level", "ja": "レベル", "ko": "등급", "es": "Nivel", "fr": "Niveau", "de": "Stufe", "pt": "Nível", "ru": "Уровень", "it": "Livello", "ar": "الرتبة" },
+  "等级": { "en": "Level", "ja": "レベル", "ko": "레벨", "es": "Nivel", "fr": "Niveau", "de": "Stufe", "pt": "Nível", "ru": "Уровень", "it": "Livello", "ar": "الرتبة" },
   "答探针": { "en": "Probe", "ja": "プローブ", "ko": "탐침", "es": "Sonda", "fr": "Sonde", "de": "Sonde", "pt": "Sonda", "ru": "Зонд", "it": "Sonda", "ar": "مسبار" },
   "答数字": { "en": "Number", "ja": "数字", "ko": "숫자", "es": "Número", "fr": "Nombre", "de": "Zahl", "pt": "Número", "ru": "Число", "it": "Numero", "ar": "رقم" },
   "答题": { "en": "Answer", "ja": "解答", "ko": "답하기", "es": "Responder", "fr": "Répondre", "de": "Antworten", "pt": "Responder", "ru": "Ответьте", "it": "Rispondi", "ar": "أجب" },
@@ -12090,7 +12090,7 @@ const DICT: Record<string, Record<string, string>> = {
   "我记住了": { "en": "Got it", "ja": "覚えました", "ko": "기억했어요", "es": "Lo tengo", "fr": "C'est noté", "de": "Gemerkt", "pt": "Memorizei", "ru": "Запомнил", "it": "Memorizzato", "ar": "حفظت" },
 
   "重开": { "en": "Restart", "ja": "リスタート", "ko": "재시작", "es": "Reiniciar", "fr": "Redémarrer", "de": "Neustart", "pt": "Reiniciar", "ru": "Перезапустить", "it": "Ricomincia", "ar": "إعادة اللعب" },
-  "再来一局": { "en": "Play Again", "ja": "もう一度プレイ", "ko": "다시 한게", "es": "Jugar de nuevo", "fr": "Rejouer", "de": "Nochmal spielen", "pt": "Jogar Novamente", "ru": "Еще раз", "it": "Gioca di nuovo", "ar": "إلعب مرة أخرى" },
+  "再来一局": { "en": "Play Again", "ja": "もう一度プレイ", "ko": "다시 한 판", "es": "Jugar de nuevo", "fr": "Rejouer", "de": "Nochmal spielen", "pt": "Jogar Novamente", "ru": "Еще раз", "it": "Gioca di nuovo", "ar": "إلعب مرة أخرى" },
   "得分": { "en": "Score", "ja": "スコア", "ko": "점수", "es": "Puntuación", "fr": "Score", "de": "Punkte", "pt": "Pontuação", "ru": "Счет", "it": "Punteggio", "ar": "الحصول على النقاط" },
   "答对": { "en": "Correct", "ja": "正解", "ko": "정답", "es": "Correcto", "fr": "Correct", "de": "Richtig", "pt": "Correto", "ru": "Правильно", "it": "Giusto", "ar": "الإجابة الصحيحة" },
   "答对 ": { "en": "Correct ", "ja": "正解 ", "ko": "정답 ", "es": "Correcto ", "fr": "Correct ", "de": "Richtig ", "pt": "Correto ", "ru": "Правильно ", "it": "Giusto ", "ar": "الإجابة الصحيحة " },
@@ -12137,7 +12137,7 @@ const DICT: Record<string, Record<string, string>> = {
   "答错": { "en": "Wrong", "ja": "不正解", "ko": "오답", "es": "Incorrecto", "fr": "Erreur", "de": "Falsch", "pt": "Errado", "ru": "Ошибка", "it": "Sbagliato", "ar": "خطأ" },
   " 通关": { "en": " cleared", "ja": " クリア", "ko": " Clear", "es": " aprobado", "fr": " terminé", "de": " Durchgegangen", "pt": " passou", "ru": " Пройдено", "it": " Passato", "ar": " الية لسين" },
   "🎉 通关！": { "en": "🎉 Cleared!", "ja": "🎉 クリア！", "ko": "🎉 Clear!", "es": "¡Aprobado! 🎉", "fr": "🎉 Terminé !", "de": "🎉 Durchgegangen!", "pt": "🎉 Passou!", "ru": "🎉 Пройдено!", "it": "🎉 Passato!", "ar": "🎉 تمّ الإنجاز!" },
-  "重新开始": { "en": "Start Over", "ja": "やり直し", "ko": "Reinicio", "es": "Empezar de nuevo", "fr": "Recommencer", "de": "Neu beginnen", "pt": "Começar de Novo", "ru": "Начать заново", "it": "Ricomincia da capo", "ar": "الية لسين" },
+  "重新开始": { "en": "Start Over", "ja": "やり直し", "ko": "Reinicio", "es": "Empezar de nuevo", "fr": "Recommencer", "de": "Neu beginnen", "pt": "Começar de Novo", "ru": "Начать заново", "it": "Ricomincia da capo", "ar": "البدء من جديد" },
   "换一题": { "en": "New Puzzle", "ja": "別の問題", "ko": "새 문제", "es": "Nuevo acertijo", "fr": "Changer de casse-tête", "de": "Neues Rätsel", "pt": "Nova Questão", "ru": "Новая головоломка", "it": "Cambia enigma", "ar": "جريف جرطية" },
   "已填": { "en": "Filled", "ja": "埋めました", "ko": "AlreadyFilled", "es": "Rellenado", "fr": "Rempli", "de": "Gefüllt", "pt": "Preenchido", "ru": "Заполнено", "it": "Compilati", "ar": "شية" },
   "提交": { "en": "Submit", "ja": "提出", "ko": "제출", "es": "Enviar", "fr": "Soumettre", "de": "Absenden", "pt": "Enviar", "ru": "Подтвердить", "it": "Invia", "ar": "شارات" },
@@ -12154,7 +12154,7 @@ const DICT: Record<string, Record<string, string>> = {
   "命中": { "en": "Hits", "ja": "ヒット", "ko": "조기 허용", "es": "Impactos", "fr": "Tirs réussis", "de": "Treffer", "pt": "Acertos", "ru": "Попадания", "it": "Colpiti", "ar": "المطابقات" },
   "铅笔": { "en": "Pencil", "ja": "鉛筆", "ko": "연필", "es": "Lápiz", "fr": "Crayon", "de": "Stift", "pt": "Lápis", "ru": "Карандаш", "it": "Matita", "ar": "رمح" },
   "暂停": { "en": "Pause", "ja": "一時停止", "ko": "일시중지", "es": "Pausa", "fr": "Pause", "de": "Pause", "pt": "Pausa", "ru": "Пауза", "it": "Pausa", "ar": "إيقاف" },
-  "提示": { "en": "Hint", "ja": "ヒント", "ko": "힌트", "es": "Indicio", "fr": "Indice", "de": "Hinweis", "pt": "Dica", "ru": "Подсказка", "it": "Suggerimento", "ar": "إفراز" },
+  "提示": { "en": "Hint", "ja": "ヒント", "ko": "힌트", "es": "Pista", "fr": "Indice", "de": "Hinweis", "pt": "Dica", "ru": "Подсказка", "it": "Suggerimento", "ar": "تلميح" },
   "苹果": { "en": "Apple", "ja": "りんご", "ko": "사과", "es": "Manzana", "fr": "Pomme", "de": "Apfel", "pt": "Maçã", "ru": "Яблоко", "it": "Mela", "ar": "Pearا" },
   "🎉 已通关": { "en": "🎉 Cleared", "ja": "🎉 クリア済み", "ko": "🎉 통과", "es": "🎉 Aprobado", "fr": "🎉 Niveau terminé", "de": "🎉 Schon durchgekommen", "pt": "🎉 Passou", "ru": "🎉 Пройдено", "it": "🎉 Livello completato", "ar": "🎉 تم الإنجاز" },
   " 个字母": { "en": " letters", "ja": " 文字", "ko": " حرف", "es": " letras", "fr": " lettres", "de": " Buchstaben", "pt": " letras", "ru": " Букв", "it": " lettere", "ar": " حروف" },
