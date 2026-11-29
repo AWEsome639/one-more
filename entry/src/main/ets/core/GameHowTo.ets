@@ -2187,12 +2187,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '左右两路符号会同时跳变',
       '哪一边出现了 🎯 就点哪一边',
-      '12 拍里命中 7 次以上、且误报不超过 2 次算通关'
+      '命中 7 次以上、且误报不超过 2 次算通关（拍数随难度变化）'
     ],
     en: [
       'Two streams of symbols change at once, left and right',
       'Whichever side shows a 🎯 is the side to tap',
-      'Clear it with at least 7 hits across 12 beats and no more than 2 false alarms'
+      'Clear it with at least 7 hits and no more than 2 false alarms (the number of beats scales with difficulty)'
     ]
   },
   'dnms': {
@@ -2247,12 +2247,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '几个事件会按顺序逐个登场',
       '之后它们被打乱，你要照原来的顺序点回来',
-      '3 轮里答对 2 轮以上算通关 —— 一轮里 4 个事件全对才算这轮对'
+      '轮数随难度变化（普通 3 轮）；答对 2 轮以上算通关 —— 一轮里 4 个事件全对才算这轮对'
     ],
     en: [
       'Several events appear in order, one after another',
       'Then they are shuffled and you must tap them back in the original order',
-      'Clear it with at least 2 of 3 rounds right — and a round only counts if all 4 events are in order'
+      'The number of rounds scales with difficulty (3 on Normal); get 2+ rounds right — a round only counts if all 4 events are in order'
     ]
   },
   'face_name_association': {
@@ -2331,12 +2331,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '先记住一份购物清单',
       '之后逐题判断「这件东西在单子上吗」',
-      '3 轮里答对 75% 以上算通关'
+      '轮数随难度变化（普通 3 轮）；答对 75% 以上算通关'
     ],
     en: [
       'First memorise a grocery list',
       'Then answer one question at a time: was this item on the list?',
-      'Get at least 75% right across 3 rounds to clear it'
+      'The number of rounds scales with difficulty (3 on Normal); get at least 75% right to clear it'
     ]
   },
   'mandala_recall': {
@@ -2451,12 +2451,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '眼睛盯住屏幕中心的 ➕ 不要移开',
       '用余光辨认周边一闪而过的符号',
-      '14 次里答对 10 次以上算通关'
+      '次数随难度变化（普通 14 次）；答对约七成算通关'
     ],
     en: [
       'Keep your eyes fixed on the ➕ in the centre',
       'Identify the symbol flashing in your peripheral vision without looking at it',
-      'Get at least 10 of 14 right to clear it'
+      'The number of trials scales with difficulty (14 on Normal); get about seven in ten right to clear it'
     ]
   },
   'posner_spatial_cueing': {
@@ -2485,14 +2485,14 @@ export const HOW_TO: Record<string, HowTo> = {
   },
   'relational_memory': {
     zh: [
-      '先记住 6 组配对',
+      '先记住本档配对（普通 6 组）',
       '之后给出其中一半，凭记忆点出正确的那一半',
-      '6 题答对 5 题以上算通关'
+      '题数随难度变化（普通 6 题）；答对约八成算通关'
     ],
     en: [
-      'First memorise six pairs',
+      'First memorise this round’s pairs (6 on Normal)',
       'Then you are shown one half of each and must tap the matching half from memory',
-      'Get at least 5 of 6 right to clear it'
+      'The number of questions scales with difficulty (6 on Normal); get about eight in ten right to clear it'
     ]
   },
   'rhythm_master': {
@@ -2511,12 +2511,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '一串字符快速闪过，其中有一个数字（T1）',
       '要回答两件事：那个数字是几？它之后有没有闪过一个「探针 ✦」？',
-      '4 轮共 8 分，拿到 6 分以上算通关'
+      '轮数随难度变化（普通 4 轮共 8 分）；拿到约 75% 分数算通关'
     ],
     en: [
       'A stream of characters flashes past, containing one digit (T1)',
       'Two questions: what was that digit, and did a ✦ probe flash after it?',
-      'Four rounds worth 8 points in all — score at least 6 to clear it'
+      'The number of rounds scales with difficulty (4 rounds, 8 points on Normal); score about 75% to clear it'
     ]
   },
   'corsi_backward_span': {
@@ -2547,12 +2547,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '3 件物品会被摆进 9 个格子里，你先记住位置',
       '它们熄灭后，凭位置回忆',
-      '3 轮共 9 问，答对 7 问以上算通关'
+      '轮数随难度变化（普通 3 轮共 9 问）；答对约 75% 算通关'
     ],
     en: [
       'Three objects are placed into nine cells — memorise where',
       'They disappear, and you recall their positions',
-      'Three rounds of nine questions; get at least 7 right to clear it'
+      'The number of rounds scales with difficulty (3 rounds, 9 questions on Normal); get about 75% right to clear it'
     ]
   },
   'rule_switcher': {
@@ -2583,24 +2583,24 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '屏幕上方有一张图例：每个符号对应一个数字',
       '照着图例把符号换成数字，一题接一题',
-      '90 秒内答对 25 题算通关'
+      '限时内答对 25 题算通关（时限随难度变化）'
     ],
     en: [
       'A key sits at the top of the screen pairing each symbol with a digit',
       'Use it to convert symbols into digits, one after another',
-      'Get 25 right within 90 seconds to clear it'
+      'Get 25 right before time runs out (the time limit scales with difficulty)'
     ]
   },
   'sopt': {
     zh: [
       '9 个方格上随机布着 1 到 9 的数字',
       '按 1→9 的顺序依次点，每轮序号都会重新打乱',
-      '撑过 3 轮算通关；点错 3 次就失败'
+      '撑过本档轮数（2 / 3 / 4 轮）算通关；点错 3 次就失败'
     ],
     en: [
       'The digits 1 to 9 are scattered across nine squares',
       'Tap them in order from 1 to 9, and the layout is reshuffled each round',
-      'Survive 3 rounds to clear it; three wrong taps and you fail'
+      'Survive the level quota (2 / 3 / 4 rounds depending on difficulty); three wrong taps and you fail'
     ]
   },
   'spatial_cabinet_memory': {
@@ -2619,12 +2619,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '一块亮斑在 4×5 的网格里来回移动',
       '停下后点出它最后落脚的格子',
-      '8 轮答对 6 轮以上算通关；轮次越高它挪得越多'
+      '轮数随难度变化（普通 8 轮）；答对约七成算通关；轮次越高它挪得越多'
     ],
     en: [
       'A bright spot moves around a 4×5 grid',
       'When it stops, tap the cell it ended on',
-      'Get at least 6 of 8 rounds right to clear it, and it moves more each round'
+      'The number of rounds scales with difficulty (8 on Normal); get about seven in ten right to clear it, and it moves more each round'
     ]
   },
   'staircase_memory': {
@@ -2667,12 +2667,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '屏幕上方有对照表：每个符号对应一个数字',
       '给一个符号，选出它对应的数字',
-      '12 题答对 9 题以上算通关'
+      '题数随难度变化（普通 12 题）；答对约七成五算通关'
     ],
     en: [
       'A key at the top of the screen pairs each symbol with a digit',
       'A symbol appears — pick the digit it maps to',
-      'Get at least 9 of 12 right to clear it'
+      'The number of questions scales with difficulty (12 on Normal); get about three quarters right to clear it'
     ]
   },
   'symbol_logic': {
@@ -2835,12 +2835,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '数字会出现在不同位置上，你先点 1',
       '点下 1 之后所有数字全部隐藏，但你仍要按升序把它们点完',
-      '连过 7 关（数字从 4 个加到 10 个）算通关；点错扣一条命，命尽即失败'
+      '连过本档关数（5 / 7 / 9 关，数字从 4 个加起）算通关；点错扣一条命，命尽即失败'
     ],
     en: [
       'Numbers appear scattered around — start by tapping 1',
       'The moment you tap 1 every number is hidden, yet you must still finish them in ascending order',
-      'Clear 7 rounds (growing from 4 numbers to 10) to win; a wrong tap costs a life, and losing them all fails you'
+      'Clear the level quota (5 / 7 / 9 rounds depending on difficulty, starting from 4 numbers) to win; a wrong tap costs a life, and losing them all fails you'
     ]
   },
   'cognate_catch': {
