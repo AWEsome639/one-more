@@ -3195,12 +3195,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '首音互换（Spoonerism）：把两个词的开头辅音对调',
       '挑出互换之后得到的那一对词',
-      '6 题答对 4 题以上算通关'
+      '题数随难度变化（普通 6 题）；答对约七成算通关'
     ],
     en: [
       'A spoonerism swaps the opening sounds of two words',
       'Pick the pair you get after the swap',
-      'Get at least 4 of 6 right to clear it'
+      'The number of questions scales with difficulty (6 on Normal); get about seven in ten right to clear it'
     ]
   },
   'story_builder': {
@@ -3315,12 +3315,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '每题给出四个候选词',
       '挑出那个「只改一个字母、而且本身是真实单词」的',
-      '10 题内生命不耗尽算通关；生命耗尽就失败'
+      '题数随难度变化（普通 10 题），生命不耗尽算通关；生命耗尽就失败'
     ],
     en: [
       'Four candidate words appear',
       'Pick the one that differs by a single letter and is itself a real word',
-      'Survive 10 questions without losing your lives to clear it'
+      'The number of questions scales with difficulty (10 on Normal); survive without losing your lives to clear it'
     ]
   },
   'word_mastermind': {
@@ -3411,12 +3411,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '题目给一个多边形，其中几个角的度数已知',
       '用内角和公式 (n−2)×180° 减去已知角，求出最后一个角',
-      '8 题答对 6 题以上算通关'
+      '题数随难度变化（普通 8 题）；答对约七成五算通关'
     ],
     en: [
       'A polygon appears with several of its angles given',
       'Use the interior-sum formula (n−2)×180° and subtract the known angles to find the last one',
-      'Get at least 6 of 8 right to clear it'
+      'The number of questions scales with difficulty (8 on Normal); get about three quarters right to clear it'
     ]
   },
   'area_perimeter_match': {
@@ -3435,12 +3435,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '3×3 的底座上叠着高度不等的方块塔',
       '数出一共有多少块 —— 每根塔的高度相加就是总数',
-      '8 题答对 6 题以上算通关'
+      '题数随难度变化（普通 8 题）；答对约七成五算通关'
     ],
     en: [
       'Towers of different heights stand on a 3×3 base',
       'Count how many blocks there are in all — add up the height of every tower',
-      'Get at least 6 of 8 right to clear it'
+      'The number of questions scales with difficulty (8 on Normal); get about three quarters right to clear it'
     ]
   },
   'box_completion': {
@@ -3519,24 +3519,24 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       'A 是主动轮，转向已经给出；B 是你要判断的那个轮',
       '看 A 和 B 之间是「啮合」（齿轮直接咬合）还是「皮带相连」',
-      '口诀：啮合反向、皮带同向；8 题全过算通关，答错 3 题就失败'
+      '口诀：啮合反向、皮带同向；过完本档题数（普通 8 题）算通关，答错 3 题就失败'
     ],
     en: [
       'Gear A is the driver and its direction is given; B is the one you must judge',
       'Check whether A and B are meshed directly or joined by a belt',
-      'The rule: meshed turns opposite, belted turns the same way; clear all 8 to win, three wrong answers and you fail'
+      'The rule: meshed turns opposite, belted turns the same way; clear every question in the round (8 on Normal), three wrong answers and you fail'
     ]
   },
   'grid_displacement': {
     zh: [
       '屏幕给出一个起点和一串位移指令（上/下/左/右各几步）',
       '在脑子里执行这串指令，算出最后落在哪一格',
-      '点出那个格子；6 题答对 4 题以上算通关'
+      '点出那个格子；题数随难度变化（普通 6 题），答对约七成算通关'
     ],
     en: [
       'A starting cell and a series of displacement steps appear — so many up, down, left or right',
       'Run those steps through your head to work out the final cell',
-      'Tap that cell; get at least 4 of 6 right to clear it'
+      'Tap that cell; the number of questions scales with difficulty (6 on Normal), get about seven in ten right to clear it'
     ]
   },
   'hue_sort': {
@@ -3987,24 +3987,24 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '一串齿轮首尾相接',
       '看每个连接处是啮合（反向）还是皮带（同向）',
-      '一段段推理下去，判断末端那个齿轮的转向；8 题全过算通关，答错 3 题就失败'
+      '一段段推理下去，判断末端那个齿轮的转向；过完本档题数（普通 8 题）算通关，答错 3 题就失败'
     ],
     en: [
       'A train of gears joins end to end',
       'Check whether each link is meshed (reverses) or belted (same direction)',
-      'Reason along the chain to the last gear’s direction; clear all 8 to win, three wrong answers and you fail'
+      'Reason along the chain to the last gear’s direction; clear every question in the round (8 on Normal), three wrong answers and you fail'
     ]
   },
   'geometric_vision': {
     zh: [
       'A、B 两块图形，各自由 12 个小方格里的若干格拼成',
       '比一比哪一块占的格子更多',
-      '10 题全过算通关；答错 3 题就失败'
+      '题数随难度变化（普通 10 题）；全过算通关，答错 3 题就失败'
     ],
     en: [
       'Two shapes A and B, each assembled from some of the cells in a 12-cell grid',
       'Decide which one covers more cells',
-      'Clear all 10 to win; three wrong answers and you fail'
+      'The number of questions scales with difficulty (10 on Normal); clear them all to win, three wrong answers and you fail'
     ]
   },
   'graph_coordinate_plot': {
@@ -4035,12 +4035,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '给出两个前提和一个结论',
       '判断这个推理是否站得住（结论是不是真的能从前提推出来）',
-      '6 题答对 4 题以上算通关'
+      '题数随难度变化（普通 6 题）；答对约七成算通关'
     ],
     en: [
       'Two premises and a conclusion are given',
       'Decide whether the reasoning holds — does the conclusion really follow from the premises?',
-      'Get at least 4 of 6 right to clear it'
+      'The number of questions scales with difficulty (6 on Normal); get about seven in ten right to clear it'
     ]
   },
   'maze_nav_3d': {
@@ -4239,24 +4239,24 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '题目给出三句「谁比谁高」',
       '从三句里挑出唯一说得通的「从高到低」排序',
-      '6 题答对 4 题以上算通关'
+      '题数随难度变化（普通 6 题）；答对约七成算通关'
     ],
     en: [
       'Three statements about who is taller than whom are given',
       'Pick the one ordering from tallest to shortest that fits all of them',
-      'Get at least 4 of 6 right to clear it'
+      'The number of questions scales with difficulty (6 on Normal); get about seven in ten right to clear it'
     ]
   },
   'visual_search_all': {
     zh: [
       '满屏相似的水果里混着若干 🍎',
       '把每一个 🍎 都点掉，点错会扣 2 秒',
-      '每过一轮目标更多、时间重置；3 轮全找完算通关，任一环超时就失败'
+      '轮数随难度变化（普通 3 轮）；每过一轮目标更多、时间重置；全找完算通关，任一环超时就失败'
     ],
     en: [
       'A screenful of similar fruit hides several 🍎',
       'Tap every one of them; a wrong tap costs 2 seconds',
-      'Each round has more targets with the clock reset; finish all 3 rounds to clear it, but timing out anywhere fails you'
+      'The number of rounds scales with difficulty (3 on Normal); each round has more targets with the clock reset; finish them all to clear it, but timing out anywhere fails you'
     ]
   },
   'visual_statistical_learning': {
