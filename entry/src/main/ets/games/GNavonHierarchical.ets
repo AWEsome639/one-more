@@ -532,7 +532,8 @@ export struct GNavonHierarchical {
           .onBlur(() => { if (this.tvFocus === 'L512') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L512'))
           .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); })
-        Text(TG('判定：12 题里两问全对 ≥ 8 题 · 90 秒内完成'))
+        Text(TG2('判定：12 题里两问全对 ≥ 8 题 · {0} 秒内完成',
+        Digits(String(this.total), this.langCode)))
           .fontSize(FontSize.xxs)
           .fontColor(this.theme.inkFaint)
           .width('100%')

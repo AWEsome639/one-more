@@ -83,7 +83,7 @@ export struct GSdmt {
     this.cur = Math.floor(Math.random() * SYMS.length);
     this.right = 0; this.wrong = 0; this.left = this.total; this.tapped = -1;
     this.over = false; this.won = false; this.done = false; this.startAt = Date.now();
-    this.msg = TG('照图例点数字，90 秒冲 25 个');
+    this.msg = TG2('照图例点数字，{0} 秒冲 25 个', String(this.total));
     this.ivId = setInterval(() => {
       if (AppClock.isPaused()) { return; }
       this.left = this.left - 1;
@@ -346,7 +346,8 @@ export struct GSdmt {
         .onBlur(() => { if (this.tvFocus === 'L333') { this.tvFocus = ''; } })
         .outline(Tv.focusOutline(this.tvFocus === 'L333'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); })
-      Text(TG('判定：90 秒内答对 ≥ 25 个通关（答错只影响分数）'))
+      Text(TG2('判定：{0} 秒内答对 ≥ 25 个通关（答错只影响分数）',
+        Digits(String(this.total), this.langCode)))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).textAlign(TextAlign.Center).width('100%')
     }
     .onTouch((e: TouchEvent) => {

@@ -89,7 +89,7 @@ export struct GQuickMath {
   @State private wrong: number = 0;
   @State private combo: number = 0;
   @State private best: number = 0;
-  @State private flash: string = TG('60 秒，能答多少答多少');
+  @State private flash: string = TG2('{0} 秒，能答多少答多少', String(Math.round(GameDiff.timeNow(LIMIT))));
   @State private over: boolean = false;
   private startAt: number = 0;
   private tick: number = -1;
@@ -121,7 +121,8 @@ export struct GQuickMath {
     this.combo = 0;
     this.best = 0;
     this.over = false;
-    this.flash = TG('60 秒，能答多少答多少');
+    // ★ 用 timeNow(LIMIT) 现算：this.total 在首帧可能还没初始化（真机曾显示 0 秒）。
+    this.flash = TG2('{0} 秒，能答多少答多少', String(Math.round(GameDiff.timeNow(LIMIT))));
     this.next();
   }
 
