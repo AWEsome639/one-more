@@ -110,12 +110,12 @@ export const HOW_TO: Record<string, HowTo> = {
   'continuous_recognition': {
     zh: [
       '屏幕上一个接一个出现图形，你要判断「它刚才出现过没有」',
-      '一共 24 题，答对 17 题以上算通关',
+      '题数与通关线随难度变化；答对率达标即通关',
       '累计答错 6 题就判负'
     ],
     en: [
       'Shapes appear one after another; decide whether you have just seen this one before',
-      'There are 24 in total — get at least 17 right to clear it',
+      'The question count and pass line scale with difficulty; clear it by hitting the required accuracy',
       'Six wrong answers and you lose'
     ]
   },
@@ -218,12 +218,12 @@ export const HOW_TO: Record<string, HowTo> = {
   'choice_reaction_time': {
     zh: [
       '数字一亮就立刻判断它是奇数还是偶数，按「奇」或「偶」',
-      '一共 10 题，会算你的平均反应时',
+      '题数随难度变化；会算你的平均反应时',
       '平均低于 900ms 且答错不超过 1 次算通关'
     ],
     en: [
       'When a number appears, decide at once whether it is odd or even and press Odd or Even',
-      'Ten rounds in total; your average reaction time is tracked',
+      'The number of rounds scales with difficulty; your average reaction time is tracked',
       'Clear it with an average under 900 ms and at most one wrong answer'
     ]
   },
@@ -267,12 +267,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '符号一个接一个闪现，只有看到 ◆ 才点按钮',
       '看到别的符号必须忍住 —— 点了就是误报',
-      '40 个刺激里命中 6 次以上、误报不超过 3 次算通关'
+      '命中够多、误报够少即通关（刺激数与通关线随难度变化）'
     ],
     en: [
       'Symbols flash one after another; tap only when you see ◆',
       'For any other symbol you must hold back — tapping is a false alarm',
-      'Clear it with at least 6 hits out of 40 stimuli and no more than 3 false alarms'
+      'Clear it with enough hits and few false alarms (stimulus count and pass line scale with difficulty)'
     ]
   },
   'stroop_test': {
@@ -315,24 +315,24 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '斯特鲁普式的「词义 vs 墨色」判断，两种问法会交替出现',
       '看清题目问的是「字」还是「墨色」，再看选项',
-      '一共 24 题，答对 16 题以上算通关；错满 6 题判负'
+      '题数与通关线随难度变化；错满 6 题判负'
     ],
     en: [
       'Stroop-style judging of word meaning versus ink colour, and the question alternates between the two',
       'Read carefully whether the prompt asks about the word or the ink, then choose',
-      'Twenty-four rounds in all — at least 16 right to clear it; six wrong and you fail'
+      'The round count and pass line scale with difficulty; six wrong and you fail'
     ]
   },
   'dynamic_salience': {
     zh: [
       '一屏方块里有一个会发亮，点它就得分',
       '点掉之后它会自己换个位置再亮起来',
-      '20 秒内命中 10 次以上算通关；点错不扣时间，但会计误点'
+      '命中够多次数即通关（时限与目标次数随难度变化）；点错不扣时间，但会计误点'
     ],
     en: [
       'One square among many lights up — tap it to score',
       'After you hit it, it moves somewhere else and lights up again',
-      'Clear it with at least 10 hits inside 20 seconds; wrong taps cost no time but are counted'
+      'Clear it with enough hits (the time limit and hit target scale with difficulty); wrong taps cost no time but are counted'
     ]
   },
   'blink_detector': {
@@ -387,12 +387,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '给出发音提示（比如 /aɪ/），从四个词里挑出与它同音的那个',
       '同一题会混进拼写相近但读音不同的词',
-      '10 题答对 6 题以上算通关；点错罚 2 秒'
+      '答对足够多题即通关（题数与时限随难度变化）；点错罚 2 秒'
     ],
     en: [
       'You are shown a sound like /aɪ/ and must pick the word from four that shares it',
       'Look-alike words with a different sound are mixed in on purpose',
-      'Clear it with at least 6 correct out of 10; a wrong tap costs 2 seconds'
+      'Get enough right to clear it (question count and time limit scale with difficulty); a wrong tap costs 2 seconds'
     ]
   },
   'math_guess': {
@@ -409,12 +409,12 @@ export const HOW_TO: Record<string, HowTo> = {
   },
   'quick_math': {
     zh: [
-      '60 秒限时心算抢答，一题接一题',
+      '限时心算抢答，一题接一题（时限随难度变化）',
       '答对加分、答错扣时间，节奏越快分越高',
       '拿到 100 分算过关'
     ],
     en: [
-      'Sixty seconds of rapid-fire mental arithmetic, one question after another',
+      'Rapid-fire mental arithmetic against the clock; the time limit scales with difficulty',
       'Right answers score, wrong ones cost time — the faster you go the higher you climb',
       'Reach 100 points to clear it'
     ]
@@ -434,13 +434,13 @@ export const HOW_TO: Record<string, HowTo> = {
   'missing_operator': {
     zh: [
       '等式里缺了一个 + − × ÷，挑出能让它成立的那个',
-      '一共 60 秒，答得越快题数越多',
-      '60 秒内答对 10 题算通关；时间归零就失败'
+      '限时作答，答得越快题数越多（时限随难度变化）',
+      '答对足够多题即通关（题数与时限随难度变化）；时间归零就失败'
     ],
     en: [
       'An equation is missing one of + − × ÷ — pick the one that makes it true',
-      'You have 60 seconds, and the faster you answer the more questions you see',
-      'Get 10 right within 60 seconds to clear it; when the clock hits zero you fail'
+      'Answer against the clock — the faster you go the more questions you see (the time limit scales with difficulty)',
+      'Get enough right to clear it (question count and time limit scale with difficulty); when the clock hits zero you fail'
     ]
   },
   'digit_span_reverse': {
@@ -459,12 +459,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '数字一位一位闪现，闪完之后问你「第 k 位是几」',
       '用屏幕键盘答出来，答对就加长一位继续',
-      '从 3 位一路答到 8 位算通关；中途答错就失败'
+      '位数上限随难度变化（普通 8 位）；中途答错就失败'
     ],
     en: [
       'Digits flash one at a time; once they are gone you are asked “what was the k-th digit?”',
       'Type it on the keypad — a correct answer adds one more digit',
-      'Clear it by going from 3 digits all the way to 8; one wrong answer ends the run'
+      'The maximum digit span scales with difficulty (8 on Normal); one wrong answer ends the run'
     ]
   },
   'shell_game': {
@@ -1443,12 +1443,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '十进制和二进制、八进制、十六进制之间互相换算',
       '四选一作答；答对连击加分，答错扣 3 秒',
-      '60 秒内答对 10 题算通关；时间归零还没达标就失败'
+      '答对足够多题即通关（题数与时限随难度变化）；时间归零还没达标就失败'
     ],
     en: [
       'Convert between decimal and binary, octal or hexadecimal',
       'Pick one of four answers; right answers build a combo, wrong ones cost 3 seconds',
-      'Get 10 right within 60 seconds to clear it; when the clock hits zero short of that, you fail'
+      'Get enough right to clear it (question count and time limit scale with difficulty); running out of time short of the goal fails you'
     ]
   },
   'binary_code': {
@@ -1827,12 +1827,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '钟面指着某个点',
       '往前或往后拨若干小时，选出最后落在哪个钟点上（按模 12 算）',
-      '60 秒内答对 10 题算通关；时间归零就失败'
+      '答对足够多题即通关（题数与时限随难度变化）；时间归零就失败'
     ],
     en: [
       'A clock face points at some hour',
       'Wind it forward or back a given number of hours and pick where it lands, modulo 12',
-      'Get 10 right within 60 seconds to clear it; when the clock hits zero you fail'
+      'Get enough right to clear it (question count and time limit scale with difficulty); when the clock hits zero you fail'
     ]
   },
   'modulo_path': {
