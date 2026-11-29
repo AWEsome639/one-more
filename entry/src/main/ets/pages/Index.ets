@@ -681,9 +681,16 @@ build() {
         this.barHover = isHover ? idx : -1;
       });
     })
+    // ★ 2026-11-29（视觉审计 #12）：选中态原来只有图标放大 + 文字变色。
+    //   试过整格铺 10% 主题色 ⇒ 一大块淡紫、比原状更丑，已弃；
+    //   改为底部 2px 主题色细条（只占一条线，不抢卡片）。
     .backgroundColor(this.barHover === idx && this.current !== idx
       ? this.theme().surfaceAlt : Color.Transparent)
     .borderRadius(Radius.sm)
+    .border({
+      width: { bottom: this.current === idx ? 2 : 0 },
+      color: this.accentColor()
+    })
     // ★★★ 2026-10-29（项目 F 阶段 2）：智慧屏焦点
     //   电视上没有触摸 ⇒ 用遥控器方向键在三个页签间移动，OK 键切换
     //   `this.current = idx` 就是 Tabs 的受控索引，和点击 tabBar 的效果一致
