@@ -415,7 +415,9 @@ pageTransition() {
         this.privacyFootStack()
       }
     }
-    .width('88%')
+    // ★ 2026-11-29（视觉审计 #19）：ArkUI 里 width 优先于 constraintSize.maxWidth
+    //   ⇒ 直接把宽度算成 min(88% 屏宽, 560)，折叠屏不再拉成 860vp。
+    .width(Math.min(Bp.width * 0.88, 560))
     // ★★★ 2026-11-04（第 1173 轮）**上限给"够用"而不是"满屏"**
     //   第 1172 轮用了 `maxHeight: '100%'`（判据 522 的方案）——
     //   在 195（内容刚好占满）上效果完美，但在 960×540 上**卡片被撑到屏高 87%**，
@@ -474,7 +476,7 @@ pageTransition() {
           this.showWelcome = false;
         })
     }
-    .width('86%')
+    .width(Math.min(Bp.width * 0.86, 560))
     .padding(Space.lg)
     .backgroundColor(this.theme().surface)
     .borderRadius(Radius.lg)
