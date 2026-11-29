@@ -441,7 +441,9 @@ export struct GCountingSpan {
         .onBlur(() => { if (this.tvFocus === 'L379') { this.tvFocus = ''; } })
         .outline(Tv.focusOutline(this.tvFocus === 'L379')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); }).onClick(() => { Haptics.tap(); this.reset(); })
 
-      Text(TG2('张数升到 {0} 即通关；黄点 1~5 个不等',Digits(String(WIN_SPAN), this.langCode)))
+      // ★ 2026-11-29：maxCount() 随难度是 4/5/6，文案写死 1~5 是错的 ⇒ 用 {1} 传当前上限。
+    Text(TG2('张数升到 {0} 即通关；每张卡黄点 1~{1} 个',Digits(String(WIN_SPAN), this.langCode),
+      Digits(String(this.maxCount()), this.langCode)))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
     }
     .onTouch((e: TouchEvent) => {
