@@ -446,12 +446,12 @@ export const HOW_TO: Record<string, HowTo> = {
   'digit_span_reverse': {
     zh: [
       '数字一个接一个闪现，闪完凭记忆倒序点回去（正着是 1 2 3，你要点 3 2 1）',
-      '一共 6 轮，每两轮位数加长一位',
+      '轮数随难度变化（普通 6 轮），每两轮位数加长一位',
       '普通档：答对 5 轮以上算通关；题数与通关线随难度变化'
     ],
     en: [
       'Digits flash one after another; afterwards tap them back in reverse order (1 2 3 becomes 3 2 1)',
-      'Six rounds in all, with one more digit added every two rounds',
+      'The number of rounds scales with difficulty (6 on Normal); one more digit is added every two rounds',
       'Normal: Clear it with at least 5 rounds right; the question count and pass line scale with difficulty'
     ]
   },
@@ -553,12 +553,12 @@ export const HOW_TO: Record<string, HowTo> = {
   },
   'mastermind': {
     zh: [
-      '4 个位置、6 种颜色，颜色可以重复；每轮摆出一组猜的组合',
+      '位置数随难度变化（普通 4 位）、6 种颜色，颜色可重复；每轮摆出一组猜的组合',
       '提交后给反馈：● 位置和颜色都对，○ 颜色对但位置不对',
       '10 次之内猜中算通关；用完 10 次还没中就失败'
     ],
     en: [
-      'Four positions, six colours, repeats allowed — set down a guess each round',
+      'The number of positions scales with difficulty (4 on Normal); six colours, repeats allowed — set down a guess each round',
       'After you submit you get feedback: ● right colour and right spot, ○ right colour but wrong spot',
       'Guess it within 10 tries to clear; run out and you fail'
     ]
@@ -830,12 +830,12 @@ export const HOW_TO: Record<string, HowTo> = {
   'phonetic_guess': {
     zh: [
       '给一个国际音标，从 4 个单词里选出对应的那一个',
-      '一共 8 题',
+      '题数随难度变化（普通 8 题）',
       '答对 6 题以上算通关'
     ],
     en: [
       'You are shown a phonetic transcription — pick the matching word from four',
-      'There are 8 questions in total',
+      'The number of questions scales with difficulty (8 on Normal)',
       'Clear it with at least 6 correct'
     ]
   },
@@ -1431,12 +1431,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '左盘放着要称的物体，重量已经标出来了',
       '右盘自己挑砝码 —— 点一下放上，再点一下拿回',
-      '右盘砝码刚好等于物体重量就过关，连过 5 关算通关；任何一关右盘超重，天平立刻翻，直接失败'
+      '右盘砝码刚好等于物体重量就过关，连过本档关数（4 / 5 / 7 关）算通关；任何一关右盘超重，天平立刻翻，直接失败'
     ],
     en: [
       'The object to weigh sits on the left pan with its weight shown',
       'Load the right pan with weights yourself — tap to add one, tap again to take it back',
-      'Match the weight exactly to pass; clear 5 rounds in a row, but overload the pan even once and the scale tips and you fail on the spot'
+      'Match the weight exactly to pass; clear the level quota (4 / 5 / 7 rounds depending on difficulty), but overload the pan even once and the scale tips and you fail on the spot'
     ]
   },
   'base_conversion_run': {
@@ -1455,12 +1455,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '给出一个目标数（十进制 1~255）',
       '点亮 8 个位开关拼出它 —— 每个开关就是一个二进制位',
-      '拼对自动进下一关；60 秒内拼对 6 关算通关'
+      '拼对自动进下一关；限时内拼对 6 关算通关（时限随难度变化）'
     ],
     en: [
       'A target number appears, from 1 to 255 in decimal',
       'Light up the eight bit switches to build it — each switch is one binary digit',
-      'A correct total advances you automatically; clear 6 rounds within 60 seconds to pass'
+      'A correct total advances you automatically; clear 6 rounds before time runs out (the time limit scales with difficulty)'
     ]
   },
   'binomial_match': {
@@ -1503,12 +1503,12 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '点一个数字 → 点一个运算符 → 再点一个数字，一步步算出目标数',
       '目标数显示在屏幕上方；中间结果会保留下来继续运算',
-      '90 秒内解出 3 题以上算通关'
+      '限时内解出 3 题以上算通关（时限随难度变化）'
     ],
     en: [
       'Tap a number, then an operator, then another number — build your way to the target',
       'The target sits at the top of the screen, and intermediate results carry over for the next operation',
-      'Solve at least 3 within 90 seconds to clear it'
+      'Solve at least 3 before time runs out (the time limit scales with difficulty)'
     ]
   },
   'crypto_arithmetic': {
@@ -1527,24 +1527,24 @@ export const HOW_TO: Record<string, HowTo> = {
     zh: [
       '屏幕上是几个「被交换了数字」的错误等式',
       '点两个数字块就能交换它们的位置',
-      '把等式改对；60 秒内改对 5 个以上算通关'
+      '把等式改对；限时内改对 5 个以上算通关（时限随难度变化）'
     ],
     en: [
       'Several equations sit on screen with digits swapped into the wrong places',
       'Tap two digit tiles to swap their positions',
-      'Fix the equations — get at least 5 right within 60 seconds to clear it'
+      'Fix the equations — get at least 5 right before time runs out (the time limit scales with difficulty)'
     ]
   },
   'divisibility_dash': {
     zh: [
       '屏幕上一个数和一个除数',
       '快速判断「能整除」还是「不能整除」',
-      '45 秒内答对 12 题以上算通关'
+      '限时内答对 12 题以上算通关（时限随难度变化）'
     ],
     en: [
       'A number and a divisor appear together',
       'Quickly decide whether the division comes out exact',
-      'Get at least 12 right within 45 seconds to clear it'
+      'Get at least 12 right before time runs out (the time limit scales with difficulty)'
     ]
   },
   'exponent_tower': {
