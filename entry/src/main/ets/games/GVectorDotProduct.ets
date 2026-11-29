@@ -322,7 +322,7 @@ export struct GVectorDotProduct {
         .justifyContent(FlexAlign.SpaceBetween)
       }.width('100%')
       Column({ space: Space.xs }) {
-        Text(TG('➡️ 点积')).fontSize(FontSize.sm).fontColor(Palette.primary)
+        Text(TG('➡️ 点积')).fontSize(FontSize.sm).fontColor(Accent.textOn(this.theme.isDark, Palette.primary))
         Text(vecText('u', this.u)).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
         Text(vecText('v', this.v)).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
         Text(this.u.length === 2 ? 'u · v = u₁v₁ + u₂v₂' : 'u · v = u₁v₁ + u₂v₂ + u₃v₃').fontSize(FontSize.xs)

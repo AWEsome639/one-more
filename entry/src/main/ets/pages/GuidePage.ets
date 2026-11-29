@@ -272,7 +272,7 @@ struct GuidePage {
           .fontColor(this.theme().ink)
         // ★ BUG #26：分类原来显示【中文原文】⇒ 走 L() + catLabelEn()
         Text(this.meta ? L(this.catOf(), catLabelEn(this.catOf())) : '')
-          .fontSize(FontSize.xs).fontColor(this.accentColor())
+          .fontSize(FontSize.xs).fontColor(Accent.textOn(this.theme().isDark, this.accentColor()))
           .padding({ left: Space.tiny, right: Space.tiny, top: Space.xxs, bottom: Space.xxs })
           .backgroundColor(Palette.tint('1A'))
           .borderRadius(Radius.full)
@@ -463,7 +463,7 @@ struct GuidePage {
    */
   kv(kZh: string, kEn: string, vZh: string, vEn: string) {
     Row({ space: Space.sm }) {
-      Text(this.t(kZh, kEn)).fontSize(FontSize.xs).fontColor(this.accentColor()).width(88)
+      Text(this.t(kZh, kEn)).fontSize(FontSize.xs).fontColor(Accent.textOn(this.theme().isDark, this.accentColor())).width(88)
       Text(this.t(vZh, vEn)).fontSize(FontSize.sm).fontColor(this.theme().inkSoft).layoutWeight(1)
     }
     .width('100%')

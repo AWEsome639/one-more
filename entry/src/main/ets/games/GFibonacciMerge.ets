@@ -337,7 +337,7 @@ export struct GFibonacciMerge {
       }.width('100%')
       Column({ space: Space.xs }) {
         // ★ 2026-11-09：删 '🌀'（24vp）—— 真机实测「重开」按钮到 1600（屏底），压上方元素（判据 1850 之外，属 1826）
-        Text(TG('把相邻两数合成斐波那契数')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Palette.primary).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+        Text(TG('把相邻两数合成斐波那契数')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.primary)).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
       }.width('100%').padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card)
       Row({ space: Space.xs }) {
         ForEach(this.slots, (i: number) => {

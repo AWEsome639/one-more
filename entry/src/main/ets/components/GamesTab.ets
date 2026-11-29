@@ -1693,7 +1693,7 @@ build() {
       //   ① 徽标显示**当前**语言；② 只在「当前语言 ⇄ English」之间走，回程恢复原来那门语言。
       Text(this.langBadge())
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-        .fontColor(this.isEN() ? this.accentColor() : this.theme().inkSoft)
+        .fontColor(this.isEN() ? Accent.textOn(this.theme().isDark, this.accentColor()) : this.theme().inkSoft)
         .width(Layout.touchMin).height(Layout.touchMin).textAlign(TextAlign.Center)
         .backgroundColor(this.theme().surface).borderRadius(Radius.full)
         .shadow(Shadow.card)
@@ -1827,7 +1827,7 @@ build() {
             .fontSize(FontSize.xxs).fontColor(this.theme().inkSoft)
           Blank()
           Text(Digits(this.levelPct() + '%', this.langCode))
-            .fontSize(FontSize.xxs).fontColor(this.accentColor()).fontWeight(FontWeight.Bold)
+            .fontSize(FontSize.xxs).fontColor(Accent.textOn(this.theme().isDark, this.accentColor())).fontWeight(FontWeight.Bold)
         }
         .width('100%')
         Stack({ alignContent: Alignment.Start }) {
@@ -2067,7 +2067,7 @@ build() {
         ? this.t('按喜好挑游戏', 'Pick by taste')
         : this.t('已选 {n} 个条件', '{n} filters on').replace('{n}', String(this.picked.length)))
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-        .fontColor(this.picked.length > 0 ? this.accentColor() : this.theme().ink)
+        .fontColor(this.picked.length > 0 ? Accent.textOn(this.theme().isDark, this.accentColor()) : this.theme().ink)
       Blank()
       if (this.picked.length > 0) {
         Text(this.t('清空', 'Clear'))
@@ -2710,7 +2710,7 @@ build() {
     Row({ space: Space.xs }) {
       Text(letter)
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-        .fontColor(this.accentColor())
+        .fontColor(Accent.textOn(this.theme().isDark, this.accentColor()))
       Text(this.tn('{n} 款', '{n} games', count, '{n} игра', '{n} игры', '{n} игр'))
         .fontSize(FontSize.micro).fontColor(this.theme().inkFaint)
     }

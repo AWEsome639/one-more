@@ -293,7 +293,7 @@ export struct GSemanticDistance {
 
       Column({ space: Space.xs }) {
         Text(TG('📖 锚点词')).fontSize(FontSize.xs).fontColor(this.theme.inkFaint)
-        Text(this.anchor).fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Palette.primary)
+        Text(this.anchor).fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.primary))
       }.width('100%').padding(Space.lg).backgroundColor(this.theme.surface)
       .borderRadius(Radius.lg).shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() })
 

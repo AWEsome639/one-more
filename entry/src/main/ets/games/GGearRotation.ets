@@ -302,7 +302,7 @@ export struct GGearRotation {
             .rotate({ angle: this.gearA })
             // ★ 2026-10-15 补动画：没有 .animation() 时 rotate 是【瞬变】= 硬切
             .animation({ duration: Motion.slow, curve: Curve.Linear })
-          Text(spinText(this.aCw)).fontSize(FontSize.sm).fontColor(Palette.primary)
+          Text(spinText(this.aCw)).fontSize(FontSize.sm).fontColor(Accent.textOn(this.theme.isDark, Palette.primary))
         }.layoutWeight(1)
         Column({ space: Space.xs }) {
           Text(this.meshed ? '⛓' : '🪢').fontSize(FontSize.xl)

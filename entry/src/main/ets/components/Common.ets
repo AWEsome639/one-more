@@ -777,7 +777,7 @@ export struct LevelHeader {
         //   （我在 StatsTab 里改的是另一处 ⇒ 实拍不变 ⇒ 靠「代码对但界面不变」定位到真凶）
         Text(Digits(String(Math.round(this.progress() * 100)), this.langCode) + '%')
             .fontSize(FontSize.xxs)
-            .fontColor(this.accentColor())
+            .fontColor(Accent.textOn(this.theme.isDark, this.accentColor()))
             .fontWeight(FontWeight.Bold)
         }
         .width('100%')

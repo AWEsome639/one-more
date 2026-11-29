@@ -660,7 +660,7 @@ build() {
         Text(this.t(zh, en))
         .fontSize(FontSize.xxs)
         .fontWeight(this.current === idx ? FontWeight.Bold : FontWeight.Normal)
-        .fontColor(this.current === idx ? this.accentColor() : this.theme().inkFaint)
+        .fontColor(this.current === idx ? Accent.textOn(this.theme().isDark, this.accentColor()) : this.theme().inkFaint)
         .animation({ duration: Motion.fast, curve: Motion.spring() })
     }
     .width('100%')

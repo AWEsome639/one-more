@@ -1022,7 +1022,7 @@ build() {
         Blank()
         Text(Digits(String(this.unlockedIds().length), this.langCode) + ' / ' +
           Digits(String(ProgressStore.achievementList().length), this.langCode))
-          .fontSize(FontSize.xs).fontColor(this.accentColor()).fontWeight(FontWeight.Bold)
+          .fontSize(FontSize.xs).fontColor(Accent.textOn(this.theme().isDark, this.accentColor())).fontWeight(FontWeight.Bold)
       }
       .width('100%')
 
@@ -1043,8 +1043,8 @@ build() {
         //   ⇒ 剥掉字典里自带的尾部箭头，只留组件画的那一个（方向随展开态）。
         Text(this.stripArrow(this.achvExpanded ? this.t('收起', 'Less')
             : this.tn('看全部 {n} 个', 'See all {n}', ProgressStore.achievementList().length)))
-          .fontSize(FontSize.xxs).fontColor(this.accentColor()).fontWeight(FontWeight.Bold)
-        Text(this.achvExpanded ? '▲' : '▼').fontSize(FontSize.micro).fontColor(this.accentColor())
+          .fontSize(FontSize.xxs).fontColor(Accent.textOn(this.theme().isDark, this.accentColor())).fontWeight(FontWeight.Bold)
+        Text(this.achvExpanded ? '▲' : '▼').fontSize(FontSize.micro).fontColor(Accent.textOn(this.theme().isDark, this.accentColor()))
       }
       .width('100%')
       .justifyContent(FlexAlign.Center)

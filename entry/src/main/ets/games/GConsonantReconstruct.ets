@@ -6,7 +6,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Theme, Shadow, Motion, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Theme, Shadow, Motion, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -334,7 +334,7 @@ export struct GConsonantReconstruct {
       Column({ space: Space.sm }) {
         Text(this.cur().hint).fontSize(FontSize.md).fontColor(this.theme.inkSoft)
         Text(this.skelText).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold)
-          .fontColor(Palette.primary)
+          .fontColor(Accent.textOn(this.theme.isDark, Palette.primary))
         Text(TG2("共 {0}", this.cur().w.length)).fontSize(FontSize.xxs)
           .fontColor(this.theme.inkFaint)
       }

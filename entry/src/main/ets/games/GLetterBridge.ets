@@ -5,7 +5,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -323,7 +323,7 @@ export struct GLetterBridge {
         Text(TG('补上缺的字母')).fontSize(FontSize.xs).fontColor(this.theme.inkFaint)
         Row({ space: Space.xs }) {
           Text(('#FFFFFF')).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).padding(Space.sm).backgroundColor((this.theme.surfaceAlt)).borderRadius(Radius.sm)
-          Text(TG('桥')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Palette.primary)
+          Text(TG('桥')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.primary))
           Text((this.cur().right)).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).padding(Space.sm).backgroundColor((this.theme.surfaceAlt)).borderRadius(Radius.sm)
         }.justifyContent(FlexAlign.Center).width('100%')
         Text(TG2('释义：{0}', this.cur().cn)).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })

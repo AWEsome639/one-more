@@ -344,7 +344,7 @@ export struct GCognateCatch {
         Text(this.cur().a).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
         Text('↔').accessibilityText(TG('对应')).fontSize(FontSize.xl).fontColor(this.theme.inkFaint)
           .accessibilityLevel('no')
-        Text(this.cur().b).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.primary)
+        Text(this.cur().b).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.primary))
       }
       .width('100%').padding(Space.lg).backgroundColor(this.theme.surface)
       .borderRadius(Radius.lg).shadow(Shadow.card)

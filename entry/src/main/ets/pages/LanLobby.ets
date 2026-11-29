@@ -140,7 +140,7 @@ struct LanLobby {
           })
         Text(this.t('局域网对战', 'LAN Play')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
           .fontColor(this.theme().ink).layoutWeight(1)
-        Text(TG('重扫')).fontSize(FontSize.xs).fontColor(this.accentColor())
+        Text(TG('重扫')).fontSize(FontSize.xs).fontColor(Accent.textOn(this.theme().isDark, this.accentColor()))
           .padding(Space.sm)
           // ★★★ 2026-11-07 交互死角：Text + onClick 默认不可聚焦 ⇒ TV/键盘选不中。
           //   补焦点三件套（同 GamesTab:1674-1688）+ 读屏文案。
@@ -198,7 +198,7 @@ struct LanLobby {
               Text(sc.nick + (sc.me ? TG('（我）') : ''))
                 .fontSize(FontSize.sm).fontColor(this.theme().ink).layoutWeight(1)
               Text(Digits((sc.ms / 1000).toFixed(1), this.langCode) + ' ' + this.t('秒', 's'))
-                .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.accentColor())
+                .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme().isDark, this.accentColor()))
             }
             .width('100%')
           }, (sc: RaceScore, i: number) => sc.nick + '-' + String(this.raceTick))

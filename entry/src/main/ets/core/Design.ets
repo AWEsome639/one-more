@@ -331,6 +331,15 @@ export class Accent {
     return L > 0.30 ? '#1F2937' : '#FFFFFF';
   }
 
+  /** 主题色当「文字色」时的取法：深色背景直接用主题色；浅色背景上亮色档压深，
+   *  否则黄字白底只有 1.9:1。 */
+  static textOn(isDark: boolean, hex: string): string {
+    if (isDark) {
+      return hex;
+    }
+    return Accent.inkOn(hex) === '#FFFFFF' ? hex : Accent.deep(hex);
+  }
+
   private static lin(c: number): number {
     return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
   }

@@ -877,7 +877,7 @@ build() {
         .width('100%')
 
         if (this.copyHint.length > 0) {
-          Text(this.copyHint).fontSize(FontSize.xs).fontColor(this.accentColor())
+          Text(this.copyHint).fontSize(FontSize.xs).fontColor(Accent.textOn(this.theme().isDark, this.accentColor()))
         }
 
         // ★ 2026-10-13 AGC 上架【硬要求】：应用内必须有隐私政策入口

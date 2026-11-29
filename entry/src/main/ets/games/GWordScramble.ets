@@ -2,7 +2,7 @@
  * 单词重排 —— 打乱的字母按正确顺序点回去，中文释义给线索
  * 胜负：150 秒内拼对 8 个词通关｜超时失败｜进度：第几个 / 拼对 / 剩余时间
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -353,7 +353,7 @@ export struct GWordScramble {
       }.width('100%')
       Column({ space: Space.xs }) {
         Text('「' + this.hint() + '」').fontSize(FontSize.xl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
-        Text(this.typed.length > 0 ? this.typed.join(' ') : '· · ·').fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.primary)
+        Text(this.typed.length > 0 ? this.typed.join(' ') : '· · ·').fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.primary))
       }.width('100%').padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card)
       Text(this.msg).fontSize(FontSize.sm) .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
         // ★ 通关庆祝

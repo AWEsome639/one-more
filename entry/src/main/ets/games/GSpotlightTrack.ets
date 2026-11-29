@@ -304,7 +304,7 @@ export struct GSpotlightTrack {
       })
       Row() {
         Text(TG2("轮次 {0}/{1}",Digits(String(this.round), this.langCode),Digits(String(this.diffTotal), this.langCode))).fontSize(FontSize.sm).fontColor(this.theme.ink).scale({ x: this.pulse, y: this.pulse }).animation({ duration: Motion.fast, curve: Motion.snap() })
-        Text(TG2('答对 {0}', String(this.hit))).fontSize(FontSize.sm).fontColor(Palette.primary)
+        Text(TG2('答对 {0}', String(this.hit))).fontSize(FontSize.sm).fontColor(Accent.textOn(this.theme.isDark, Palette.primary))
         Text(TG2('连对 {0}', String(this.streak))).fontSize(FontSize.sm).fontColor(this.theme.ink)
         Text(TG2('得分 {0}', String(this.score))).fontSize(FontSize.sm).fontColor(this.theme.ink)
       }
