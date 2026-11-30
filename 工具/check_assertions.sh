@@ -218,6 +218,18 @@ else
   printf "     %-42s %6s / %d\n" "check_content_tables.py（双语表）" "ALL PASS" "0"
 fi
 
+# ★ 2026-11-30：主题色对比度矩阵（12 档 × 5 条用色路径）
+MATRIX_OUT=$(python3 "$(dirname "$0")/../tools/check_accent_matrix.py" 2>&1)
+MATRIX_RC=$?
+MATRIX_N=$(printf '%s' "${MATRIX_OUT}" | grep -oE "失败 [0-9]+" | grep -oE "[0-9]+" | tail -1)
+case "${MATRIX_N}" in ''|*[!0-9]*) MATRIX_N=1 ;; esac
+if [ "${MATRIX_RC}" -ne 0 ] || [ "${MATRIX_N}" -gt 0 ]; then
+FAIL=$((FAIL + 1))
+printf "     %-42s %6s / %d\n" "check_accent_matrix.py（主题色矩阵）" "FAIL" "${MATRIX_N}"
+else
+printf "     %-42s %6s / %d\n" "check_accent_matrix.py（主题色矩阵）" "-" "0"
+fi
+
 # ★ 2026-11-30：颜色对比度静态检查（E1 = 把字色常量当文本内容，历史事故）
 COLOR_OUT=$(python3 "$(dirname "$0")/../tools/check_color_ink.py" 2>&1)
 COLOR_RC=$?
