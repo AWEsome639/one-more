@@ -215,7 +215,7 @@ struct LanLobby {
             Text(this.gameName(gid))
               .fontSize(FontSize.xs)
               .fontWeight(this.picked === gid ? FontWeight.Bold : FontWeight.Normal)
-              .fontColor(this.picked === gid ? Color.White : this.theme().inkSoft)
+              .fontColor(this.picked === gid ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
               .padding({ left: Space.md, right: Space.md, top: 7, bottom: 7 })
               .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(6), bottom: Space.xs })
               .backgroundColor(this.picked === gid ? this.accentColor() : this.theme().surfaceAlt)

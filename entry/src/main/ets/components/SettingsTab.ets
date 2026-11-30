@@ -824,7 +824,7 @@ build() {
             .fontSize(FontSize.sm).fontColor(this.theme().inkSoft).layoutWeight(1)
             .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
           Text(this.t('复制', 'Copy'))
-            .fontSize(FontSize.xs).fontColor(Color.White)
+            .fontSize(FontSize.xs).fontColor(Accent.inkOn(this.theme().inkFaint))
             .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
             .backgroundColor(this.theme().inkFaint).borderRadius(Radius.full)
             .focusable(Tv.on())

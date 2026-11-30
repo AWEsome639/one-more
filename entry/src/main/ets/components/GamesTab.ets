@@ -1814,8 +1814,8 @@ build() {
       Stack() {
         Circle({ width: 38, height: 38 }).fill(this.accentColor())
         Column() {
-          Text('LV').fontSize(FontSize.badge).fontColor(Overlay.onColorSoft)
-          Text(Digits(String(this.level), this.langCode)).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(Color.White)
+          Text('LV').fontSize(FontSize.badge).fontColor(Accent.inkOn(this.accentColor()))
+          Text(Digits(String(this.level), this.langCode)).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.accentColor()))
         }
       }
       .width(38).height(38)
@@ -2188,7 +2188,7 @@ build() {
     Text(t.icon + ' ' + L(t.label, t.enLabel) + ' ' + this.tagCountIn(t.id))   // ★ 繁體走 toTrad
       .fontSize(FontSize.xxs)
       .fontWeight(this.picked.indexOf(t.id) >= 0 ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.picked.indexOf(t.id) >= 0 ? Color.White : this.theme().inkSoft)
+      .fontColor(this.picked.indexOf(t.id) >= 0 ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
       .padding({ left: Space.sm, right: Space.sm, top: 5, bottom: 5 })
       .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(6), bottom: Space.xs })
       .backgroundColor(this.picked.indexOf(t.id) >= 0 ? this.accentColor() : this.theme().surfaceAlt)
@@ -2237,7 +2237,7 @@ build() {
     Text(TG(zh))
       .fontSize(FontSize.xs)
       .fontWeight(this.seg === s ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.seg === s ? Color.White : this.theme().inkSoft)
+      .fontColor(this.seg === s ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
       .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
       .backgroundColor(this.seg === s ? this.accentColor() : this.theme().surface)
       .borderRadius(Radius.full)
@@ -2432,7 +2432,7 @@ build() {
     Text(icon + ' ' + this.t(zh, en))
       .fontSize(FontSize.xxs)
       .fontWeight(this.viewMode === mode ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.viewMode === mode ? Color.White : this.theme().inkSoft)
+      .fontColor(this.viewMode === mode ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
       .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
       .backgroundColor(this.viewMode === mode ? this.accentColor() : this.theme().surfaceAlt)
       .border({ width: 1, color: this.viewMode === mode ? this.accentColor() : this.theme().line })

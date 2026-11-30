@@ -1942,7 +1942,7 @@ export struct CategoryBar {
           Text(this.catLabel(it.cat) + ' ' + Digits(String(it.count), this.langCode))
             .fontSize(FontSize.sm)
             .fontWeight(this.selected === it.cat ? FontWeight.Bold : FontWeight.Normal)
-            .fontColor(this.selected === it.cat ? Color.White : this.theme.inkSoft)
+            .fontColor(this.selected === it.cat ? Accent.inkOn(this.accentColor()) : this.theme.inkSoft)
             .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
             // ★ 2026-10-13 奥森：「间隔宽度应该比较统一」
             //   原来宽度随内容走（「经典 46」比「逻辑 44」宽）⇒ 看着不齐

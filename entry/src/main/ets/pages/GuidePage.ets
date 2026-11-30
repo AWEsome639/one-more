@@ -309,7 +309,7 @@ struct GuidePage {
       ForEach(this.tips(), (t: string, i: number) => {
         Row({ space: Space.sm }) {
           Text(Digits(String(i + 1), this.langCode))
-            .fontSize(FontSize.xs).fontColor(Color.White)
+            .fontSize(FontSize.xs).fontColor(Accent.inkOn(this.accentColor()))
             .width(20).height(20).textAlign(TextAlign.Center)
             .backgroundColor(this.accentColor())
             .borderRadius(Radius.full)
