@@ -298,6 +298,18 @@ export struct GamesTab {
    * 顶栏语言徽标（显示**当前**语言，不是固定的「中/EN」）
    * 2026-10-13（P4）：旧版在繁体/日语下也显示「中」，一点就把语言打回简体。
    */
+  /** 首页副标题：窄屏在逗号后断行（避免「不用联/网也能玩」的断词），宽屏拼版本号 */
+  private hdrSub(): string {
+    let s: string = Digits(this.tn('{n} 款小游戏，不用联网也能玩', '{n} games. No Wi-Fi needed.', GAMES.length,
+      '{n} мини-игра без интернета', '{n} мини-игры без интернета', '{n} мини-игр без интернета'), this.langCode);
+    if (Bp.width > 0 && Bp.width < 420) {
+      s = s.replace('，', '，\n').replace(', ', ',\n');
+    } else {
+      s = s + '  ·  ' + 'v' + About.VERSION;
+    }
+    return s;
+  }
+
   private langBadge(): string {
     const c: string = this.langCode;   // ← 依赖声明
     if (c === 'zh') {
@@ -1650,9 +1662,7 @@ build() {
         //   ⚠️ 也不用 Ellipsis —— 奥森明确不要「…」。
         //   版本号是"确认装的是哪一版"的水印，**设置页底部也有一份**（SettingsTab:478）
         //   ⇒ 首页窄屏不显示不丢信息。
-        Text(Digits(this.tn('{n} 款小游戏，不用联网也能玩', '{n} games. No Wi-Fi needed.', GAMES.length,
-                '{n} мини-игра без интернета', '{n} мини-игры без интернета', '{n} мини-игр без интернета'), this.langCode)
-          + (Bp.width > 0 && Bp.width < 420 ? '' : '  ·  ' + 'v' + About.VERSION))
+        Text(this.hdrSub())
           .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
       }
       .alignItems(HorizontalAlign.Start)

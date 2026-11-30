@@ -1332,19 +1332,22 @@ export struct GameCard {
     //   ⇒ **三样全亮时放弃分数**（只留 🏆 + 🔥 N 天）⇒ 胶囊 → ~64vp ⇒ 可用宽 25.3 → 44.9
     //      （另两样：只分数 26.0 / 只有🔥 41.0 都正常，所以只压缩三样全亮这一种）。
     const narrowCard: boolean = Bp.width < 480;
-    if (narrowCard) {
-      return 48;
-    }
-    if (this.showCrown() && this.bestText().length > 0 && this.streakNow() > 0) {
-      // 三样全亮：角标只画 🏆 + 🔥（分数让位给副标题 —— 判据：可读文字 > 装饰数字）
-      return 64;
-    }
+    // ★★★ 2026-11-30 竖屏 1080×2340 实测：窄屏分支原来**无条件返回 48**
+    //   ⇒ 没有任何角标的卡也留 48vp，副标题只剩 ~2 字（「交换」/「消…」）。
+    //   ⇒ 改为「先按真实角标算 p，再按屏宽封顶」：无角标 = Space.xs。
     let p: number = this.streakNow() > 0 ? 48 : Space.xs;
     if (this.showCrown()) {
       p += 18;
     }
     if (this.bestText().length > 0) {
       p += Bp.width < 420 ? 28 : 42;      // 窄卡片用缩写，占位也小
+    }
+    if (narrowCard) {
+      return Math.min(p, 48);
+    }
+    if (this.showCrown() && this.bestText().length > 0 && this.streakNow() > 0) {
+      // 三样全亮：角标只画 🏆 + 🔥（分数让位给副标题 —— 判据：可读文字 > 装饰数字）
+      return 64;
     }
     // ★★★ 2026-11-07 奥森报「首页图标文字错位」——真机截图：「交换消宝石」被挤成竖排
     //   「交换」、「跳过吃子」→「跳过」。根因：三个角标全亮时 p 最大 = 48+18+42 = **108vp**，
