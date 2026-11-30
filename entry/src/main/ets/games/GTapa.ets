@@ -676,7 +676,7 @@ export struct GTapa {
               Text(this.clueText[(r * this.diffTotal + c)])
               .fontSize(FontSize.sm)
               .fontWeight(FontWeight.Bold)
-              .fontColor(this.cells[(r * this.diffTotal + c)] === 1 ? '#FFFFFF' : Accent.textOn(this.theme.isDark, Palette.primaryDeep))
+              .fontColor(this.cells[(r * this.diffTotal + c)] === 1 ? Accent.inkOn(this.theme.isDark ? '#E8E8E8' : '#1F2937') : (this.theme.isDark ? '#FFFFFF' : Palette.primaryDeep))
               }
               .layoutWeight(1)
               .aspectRatio(1)
