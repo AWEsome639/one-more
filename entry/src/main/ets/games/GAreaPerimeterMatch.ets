@@ -324,7 +324,7 @@ export struct GAreaPerimeterMatch {
         ForEach(this.slots, (i: number) => {
           Text(CHOICES()[(i)]).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
           .fontColor(this.picked >= 0 && ((i) === this.ansIdx || (i) === this.picked) ? Accent.inkOn(this.picked < 0 ? this.theme.surface : ((i) === this.ansIdx ? Palette.emerald : ((i) === this.picked ? Palette.rose : this.theme.surface))) : this.theme.ink)
-          .layoutWeight(1).height(Cell.of(54))
+          .layoutWeight(1).height(Cell.of(50))
           .backgroundColor(this.picked < 0 ? this.theme.surface
           : ((i) === this.ansIdx ? Palette.emerald : ((i) === this.picked ? Palette.rose : this.theme.surface)))
           .borderRadius(Radius.md).shadow(Shadow.card)
