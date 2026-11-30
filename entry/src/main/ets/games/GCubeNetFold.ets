@@ -3,7 +3,7 @@
  * 玩法：点格子选面（A/B/C 循环），把配对的字母放进正确的格；全部正确即通关
  * 胜负：6 关过 ≥4 关通关　进度：关号 / 过关数 / 错放次数
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -348,7 +348,7 @@ export struct GCubeNetFold {
       })
       Row({ space: Space.md }) {
         Text(TG2("第 {0}/{1}", Math.min(this.round + 1, this.diffTotal), this.diffTotal)).fontSize(FontSize.md).fontColor(this.theme.ink).layoutWeight(1)
-        Text(TG2('过关 {0}',Digits(String(this.wins), this.langCode))).fontSize(FontSize.md).fontColor(Palette.emerald).layoutWeight(1)
+        Text(TG2('过关 {0}',Digits(String(this.wins), this.langCode))).fontSize(FontSize.md).fontColor(Accent.textOn(this.theme.isDark, Palette.emerald)).layoutWeight(1)
         Text(TG2('配错 {0}', this.wrong)).fontSize(FontSize.md).fontColor(Palette.rose).layoutWeight(1)
       }.width('100%')
 

@@ -300,7 +300,7 @@ export struct GComplexFoldingNets {
       })
       Row({ space: Space.md }) {
         Text(TG2("第 {0}/{1}", (this.qi + 1), this.diffTotal)).fontSize(FontSize.md).fontColor(this.theme.ink).layoutWeight(1)
-        Text(TG2('答对 {0}', String(this.right))).fontSize(FontSize.md).fontColor(Palette.emerald).layoutWeight(1)
+        Text(TG2('答对 {0}', String(this.right))).fontSize(FontSize.md).fontColor(Accent.textOn(this.theme.isDark, Palette.emerald)).layoutWeight(1)
         Text(TG2('得分 {0}', String(this.score))).fontSize(FontSize.md).fontColor(this.theme.inkSoft).layoutWeight(1)
       }.width('100%')
 

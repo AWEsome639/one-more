@@ -296,12 +296,12 @@ export struct GGeometricVision {
         .animation({ duration: Motion.fast, curve: Motion.snap() })
       Row({ space: Space.sm }) {
         Column({ space: Space.xs }) {
-          Text(TG('A 图形')).fontSize(FontSize.xxs).fontColor(Palette.emerald)
+          Text(TG('A 图形')).fontSize(FontSize.xxs).fontColor(Accent.textOn(this.theme.isDark, Palette.emerald))
           this.gridA()
         }.layoutWeight(1)
         Text('VS').fontSize(FontSize.sm).fontColor(this.theme.inkFaint)
         Column({ space: Space.xs }) {
-          Text(TG('B 图形')).fontSize(FontSize.xxs).fontColor(Palette.sky)
+          Text(TG('B 图形')).fontSize(FontSize.xxs).fontColor(Accent.textOn(this.theme.isDark, Palette.sky))
           this.gridB()
         }.layoutWeight(1)
       }.width('100%')

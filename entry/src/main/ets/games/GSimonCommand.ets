@@ -285,7 +285,7 @@ export struct GSimonCommand {
       Column({ space: Space.xs }) {
         Row({ space: Space.xs }) {
           if (this.hasWord) {
-            Text(TG('西蒙说')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Palette.emerald)
+            Text(TG('西蒙说')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.emerald))
           }
           Text(TG2('点「{0}」', PAD_NAMES[this.color])).fontSize(FontSize.lg)
             .fontWeight(FontWeight.Bold).fontColor(this.theme.ink)

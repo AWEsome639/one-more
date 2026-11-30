@@ -408,8 +408,8 @@ export struct GEinsteinRiddle {
       })
       Row({ space: Space.md }) {
         Text(TG2("步数 {0}",Digits(String(this.tries), this.langCode))).fontSize(FontSize.md).fontColor(this.theme.ink).layoutWeight(1)
-        Text(TG2('线索 {0} 条', this.lines.length)).fontSize(FontSize.md).fontColor(Palette.sky).layoutWeight(1)
-        Text(this.over ? TG('已解开 🎉') : TG('唯一解')).fontSize(FontSize.md).fontColor(Palette.emerald).layoutWeight(1)
+        Text(TG2('线索 {0} 条', this.lines.length)).fontSize(FontSize.md).fontColor(Accent.textOn(this.theme.isDark, Palette.sky)).layoutWeight(1)
+        Text(this.over ? TG('已解开 🎉') : TG('唯一解')).fontSize(FontSize.md).fontColor(Accent.textOn(this.theme.isDark, Palette.emerald)).layoutWeight(1)
       }.width('100%')
 
       Text(TG('❓ 三栋排屋住着三个国籍的人，各养一种宠物 —— 按线索推出唯一的排法'))

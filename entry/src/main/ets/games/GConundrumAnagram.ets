@@ -313,7 +313,7 @@ export struct GConundrumAnagram {
         Text(TG('🤔 谜面')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(1).minFontSize(8).maxFontSize(FontSize.xxs)
         Text(this.cur().q).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).width('100%')
           .fontColor(this.theme.ink)
-        Text(TG2('线索：{0}', this.cur().hint)).fontSize(FontSize.sm).fontColor(Palette.emerald)
+        Text(TG2('线索：{0}', this.cur().hint)).fontSize(FontSize.sm).fontColor(Accent.textOn(this.theme.isDark, Palette.emerald))
         Text(TG2("谜底 {0} 个字母", this.cur().a.length)).fontSize(FontSize.xxs)
           .fontColor(this.theme.inkFaint)
       }

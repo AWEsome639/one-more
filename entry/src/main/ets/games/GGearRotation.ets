@@ -315,7 +315,7 @@ export struct GGearRotation {
             .rotate({ angle: this.gearB })
             // ★ 2026-10-15 补动画：同上
             .animation({ duration: Motion.slow, curve: Curve.Linear })
-          Text('?').accessibilityText(TG('待求')).fontSize(FontSize.lg).fontColor(Palette.amber)
+          Text('?').accessibilityText(TG('待求')).fontSize(FontSize.lg).fontColor(Accent.textOn(this.theme.isDark, Palette.amber))
         }.layoutWeight(1)
       }
       .width('100%').padding(Space.md)
