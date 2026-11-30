@@ -6,7 +6,7 @@
  * 进度：黑格数 ／ 剩余秒数 ／ 得分
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -676,7 +676,7 @@ export struct GTapa {
               Text(this.clueText[(r * this.diffTotal + c)])
               .fontSize(FontSize.sm)
               .fontWeight(FontWeight.Bold)
-              .fontColor(this.cells[(r * this.diffTotal + c)] === 1 ? '#FFFFFF' : Palette.primaryDeep)
+              .fontColor(this.cells[(r * this.diffTotal + c)] === 1 ? '#FFFFFF' : Accent.textOn(this.theme.isDark, Palette.primaryDeep))
               }
               .layoutWeight(1)
               .aspectRatio(1)

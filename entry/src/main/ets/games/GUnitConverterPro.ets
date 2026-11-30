@@ -356,7 +356,7 @@ export struct GUnitConverterPro {
         .shadow(Shadow.card)
       }.width('100%')
       Column({ space: Space.sm }) {
-        Text('📏 ' + this.group).fontSize(FontSize.sm).fontColor(Palette.primaryDeep)
+        Text('📏 ' + this.group).fontSize(FontSize.sm).fontColor(Accent.textOn(this.theme.isDark, Palette.primaryDeep))
         Text(this.q).fontSize(FontSize.xxxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
         Text(TG('1 个『大单位』= 若干『小单位』；大换小乘，小换大除')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
       }.width('100%').padding(Space.lg).backgroundColor(this.theme.surface).borderRadius(Radius.lg)

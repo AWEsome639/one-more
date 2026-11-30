@@ -376,7 +376,7 @@ export struct GDualTaskMemory {
       }.width('100%')
       Stack() {
         if (this.phase === 0) {
-          Text(this.digits.join(' ')).fontSize(FontSize.xxxl).fontWeight(FontWeight.Bold).fontColor(Palette.primaryDeep)
+          Text(this.digits.join(' ')).fontSize(FontSize.xxxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.primaryDeep))
         } else if (this.phase === 1) {
           Column({ space: Space.xs }) {
             Text(this.qs.length > 0 ? this.qs[this.qIdx].text : '').fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)

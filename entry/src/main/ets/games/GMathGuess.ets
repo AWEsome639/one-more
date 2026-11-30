@@ -300,7 +300,7 @@ export struct GMathGuess {
         .backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
       Column({ space: Space.xs }) {
         Text(String(Math.round(this.guess)))
-          .fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Palette.primaryDeep)
+          .fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.primaryDeep))
           // ★ 动效：猜数一变就弹一下（原来是硬切）
           .scale({ x: this.bump, y: this.bump })
           .animation({ duration: Motion.fast, curve: Motion.spring() })

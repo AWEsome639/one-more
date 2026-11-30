@@ -9,7 +9,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -550,7 +550,7 @@ export struct GTangleFix {
           Text(LABELS[this.order[(p)]])
           .fontSize(FontSize.lg)
           .fontWeight(FontWeight.Bold)
-          .fontColor(Palette.primaryDeep)
+          .fontColor(Accent.textOn(this.theme.isDark, Palette.primaryDeep))
           }
           // ★ 2026-11-09：原来 `layoutWeight(1)+aspectRatio(1)` ⇒ 每个圆直径 = 行宽/6 ≈ 139vp
           //   （判据 1822 的乘法形态）⇒ 把下方「彩色横条」面板整行挤出屏。改成固定 56vp。
