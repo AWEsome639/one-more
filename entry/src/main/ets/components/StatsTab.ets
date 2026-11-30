@@ -1088,14 +1088,14 @@ build() {
                 .borderRadius(Radius.sm)
               Column({ space: 1 }) {
                 Text(this.t(a[2], a.length >= 6 ? a[4] : a[2]))
-                  .fontSize(FontSize.xs)
+                  .fontSize(FontSize.xs).minFontSize(8).maxFontSize(FontSize.xs)
                   .fontWeight(ProgressStore.isUnlocked(a[0]) ? FontWeight.Bold : FontWeight.Normal)
                   .fontColor(ProgressStore.isUnlocked(a[0]) ? this.theme().ink : this.theme().inkSoft)
                   .maxLines(1)
                   // ★ 2026-10-14 同类全扫：maxLines(1) 必须配 textOverflow，否则溢出会被硬切
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
                 Text(this.t(a[3], a.length >= 6 ? a[5] : a[3]))
-                  .fontSize(FontSize.micro).fontColor(this.theme().inkFaint).maxLines(1)
+                  .fontSize(FontSize.micro).minFontSize(8).maxFontSize(FontSize.micro).fontColor(this.theme().inkFaint).maxLines(2)
                   // ★ 2026-10-14 同类全扫：maxLines(1) 必须配 textOverflow，否则溢出会被硬切
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
               }
