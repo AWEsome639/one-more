@@ -435,6 +435,15 @@ struct GameHost {
 
   /** 取当前语言的文案（必须读 langCode 建立 ArkUI 依赖，否则不重渲染） */
   /** 副标题：窄屏只取逗号前的核心短语（避免「合并数字…」被省略号截断） */
+  /** 窄屏 + 长名：标题允许两行、副标题让位（否则只剩 "Conti…" / "Remem…"） */
+  private narrowLongTitle(): boolean {
+    if (!(Bp.width > 0 && Bp.width < 420)) {
+      return false;
+    }
+    const n: string = this.meta ? displayName(this.meta) : '';
+    return n.length > 12;
+  }
+
   private subTagline(): string {
     let s: string = this.meta ? displayTagline(this.meta) : '';
     if (Bp.width > 0 && Bp.width < 420) {
@@ -1118,13 +1127,17 @@ struct GameHost {
               Text(this.meta ? displayName(this.meta) : '')
                 // ★★ 2026-11-01 真机（手表 195×195）：标题原来没限行，窄屏上被压成
                 //   **一字一行**的竖排（截图拍到「缺/运/算/符」竖着摞）。⇒ 单行 + 省略号。
-                .fontSize(this.tinyScreen() ? FontSize.md : FontSize.xl)
+                // ★★★ 2026-12-01 真机（780 英文 Continuous Recognition）：可用宽仅 ~60vp，
+                //   标题只剩 "Conti…"、副标题 "Remem…" ⇒ 窄屏长名改两行、副标题让位。
+                .fontSize(this.narrowLongTitle() ? FontSize.md : (this.tinyScreen() ? FontSize.md : FontSize.xl))
+                .minFontSize(10)
+                .maxFontSize(this.tinyScreen() ? FontSize.md : FontSize.xl)
                 .fontWeight(FontWeight.Bold)
                 .fontColor(this.theme().ink)
-                .maxLines(1)
+                .maxLines(this.narrowLongTitle() ? 2 : 1)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
-              // 副标题：极小屏直接不显示（让位给演示条/棋盘）
-              if (!Bp.hideGameTitle()) {
+              // 副标题：极小屏直接不显示（让位给演示条/棋盘）；窄屏长名也让位
+              if (!Bp.hideGameTitle() && !this.narrowLongTitle()) {
                 Text(this.subTagline())
                   .fontSize(FontSize.xs)
                   .fontColor(this.theme().inkFaint)
