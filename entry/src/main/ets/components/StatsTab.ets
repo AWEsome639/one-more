@@ -1090,7 +1090,7 @@ build() {
                 Text(this.t(a[2], a.length >= 6 ? a[4] : a[2]))
                   .fontSize(FontSize.xs)
                   .fontWeight(ProgressStore.isUnlocked(a[0]) ? FontWeight.Bold : FontWeight.Normal)
-                  .fontColor(ProgressStore.isUnlocked(a[0]) ? this.theme().ink : this.theme().inkFaint)
+                  .fontColor(ProgressStore.isUnlocked(a[0]) ? this.theme().ink : this.theme().inkSoft)
                   .maxLines(1)
                   // ★ 2026-10-14 同类全扫：maxLines(1) 必须配 textOverflow，否则溢出会被硬切
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -1107,7 +1107,7 @@ build() {
             .padding({ left: Space.xs, right: Space.xs })
             .backgroundColor(this.theme().surfaceAlt)
             .borderRadius(Radius.sm)
-            .opacity(ProgressStore.isUnlocked(a[0]) ? 1 : 0.55)
+            .opacity(ProgressStore.isUnlocked(a[0]) ? 1 : 0.85)
           }
         }, (a: string[]) => a[0])
       }
@@ -1263,7 +1263,7 @@ build() {
         Text(this.t(a[2], a.length >= 6 ? a[4] : a[2]))
           .fontSize(FontSize.xs)
           .fontWeight(ProgressStore.isUnlocked(a[0]) ? FontWeight.Bold : FontWeight.Normal)
-          .fontColor(ProgressStore.isUnlocked(a[0]) ? this.theme().ink : this.theme().inkFaint)
+          .fontColor(ProgressStore.isUnlocked(a[0]) ? this.theme().ink : this.theme().inkSoft)
           .maxLines(1)
           // ★ 2026-10-14 同类全扫：maxLines(1) 必须配 textOverflow，否则溢出会被硬切
           .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -1281,7 +1281,7 @@ build() {
     .padding({ left: Space.xs, right: Space.xs })
     .backgroundColor(this.theme().surfaceAlt)
     .borderRadius(Radius.sm)
-    .opacity(ProgressStore.isUnlocked(a[0]) ? 1 : 0.55)
+    .opacity(ProgressStore.isUnlocked(a[0]) ? 1 : 0.85)
   }
 
   /**
