@@ -612,11 +612,11 @@ export struct LevelHeader {
                 .fill(this.accentColor())
                 .shadow(Shadow.card)
               Column() {
-                Text('LV').fontSize(FontSize.xxs).fontColor(Overlay.onColorSoft)
+                Text('LV').fontSize(FontSize.xxs).fontColor(Accent.inkOn(this.accentColor()))
                 Text(Digits(String(this.level), this.langCode))
                   .fontSize(FontSize.sm)
                   .fontWeight(FontWeight.Bold)
-                  .fontColor(Color.White)
+                  .fontColor(Accent.inkOn(this.accentColor()))
               }
             }
             .width(40).height(40)
@@ -663,11 +663,11 @@ export struct LevelHeader {
                 .fill(this.accentColor())
                 .shadow(Shadow.card)
               Column() {
-                Text('LV').fontSize(FontSize.xxs).fontColor(Overlay.onColorSoft)
+                Text('LV').fontSize(FontSize.xxs).fontColor(Accent.inkOn(this.accentColor()))
                 Text(Digits(String(this.level), this.langCode))
                   .fontSize(FontSize.xl)
                   .fontWeight(FontWeight.Bold)
-                  .fontColor(Color.White)
+                  .fontColor(Accent.inkOn(this.accentColor()))
               }
             }
             .width(Cell.of(56)).height(Cell.of(56))
@@ -710,11 +710,11 @@ export struct LevelHeader {
                 .fill(this.accentColor())
                 .shadow(Shadow.card)
               Column() {
-                Text('LV').fontSize(FontSize.xxs).fontColor(Overlay.onColorSoft)
+                Text('LV').fontSize(FontSize.xxs).fontColor(Accent.inkOn(this.accentColor()))
                 Text(Digits(String(this.level), this.langCode))
                   .fontSize(FontSize.xl)
                   .fontWeight(FontWeight.Bold)
-                  .fontColor(Color.White)
+                  .fontColor(Accent.inkOn(this.accentColor()))
               }
             }
             .width(Cell.of(56)).height(Cell.of(56))

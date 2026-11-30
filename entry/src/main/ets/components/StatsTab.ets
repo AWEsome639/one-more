@@ -921,12 +921,12 @@ build() {
           if (it.best > 0) {
             Text(this.tn('最高 {n}', 'Best {n}', it.best))
               .fontSize(FontSize.xxs)
-              .fontColor(Palette.sky)
+              .fontColor(Accent.textOn(this.theme().isDark, Palette.sky))
           }
           if (it.streak > 0) {
             Text('🔥 ' + this.tn('{n} 天', '{n} days', it.streak, '{n} день', '{n} дня', '{n} дней'))
               .fontSize(FontSize.xxs)
-              .fontColor(Palette.orange)
+              .fontColor(Accent.textOn(this.theme().isDark, Palette.orange))
           }
         }
       }
@@ -1155,7 +1155,7 @@ build() {
         Blank()
         Text(Digits(String(ProgressStore.tierTotal()), this.langCode) + ' / ' +
               Digits(String(GAMES.length * 4), this.langCode))
-          .fontSize(FontSize.xs).fontColor(Palette.emerald).fontWeight(FontWeight.Bold)
+          .fontSize(FontSize.xs).fontColor(Accent.textOn(this.theme().isDark, Palette.emerald)).fontWeight(FontWeight.Bold)
       }
       .width('100%')
 
