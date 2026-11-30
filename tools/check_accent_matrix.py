@@ -61,7 +61,14 @@ def text_on_dark(h):
     return h
 
 
+# 语义色（Palette.*）当实底 + 白字：全部要求 >= 4.5
+PALETTE = {
+    'emerald': '#04875E', 'amber': '#B26205', 'teal': '#0C857A', 'violet': '#8558EC',
+    'sky': '#027CBB', 'rose': '#D73753', 'orange': '#C94C0A', 'cyan': '#07809D',
+}
+
 fails = []
+
 rows = []
 for name, h in ACCENTS:
     d = deep(h)
@@ -81,6 +88,11 @@ print('%-6s %-8s %-8s %6s %6s %6s %6s %6s' % ('色', 'primary', 'deep', 'A', 'B'
 for r in rows:
     fmt = lambda v: ('%.2f' % v) if v is not None else '-'
     print('%-6s %-8s %-8s %6s %6s %6s %6s %6s' % (r[0], r[1], r[2], fmt(r[3]), fmt(r[4]), fmt(r[5]), fmt(r[6]), fmt(r[7])))
+for name, h in PALETTE.items():
+    c = contrast(WHITE, h)
+    if c < 4.5:
+        fails.append('palette %s 白字 %.2f < 4.5' % (name, c))
+
 for f in fails:
     print('FAIL', f)
 print('主题色矩阵：%d 档，失败 %d' % (len(ACCENTS), len(fails)))

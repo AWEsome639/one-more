@@ -196,15 +196,15 @@ export class Palette {
    *   改成 **600 档** 后：3.09–4.10，全部过线；观感也更沉稳（离线渲染对比过）
    *   ⚠️ 用户可选的主题色（Accent.options）是**另一个列表**，本次未动
    */
-  static readonly emerald: string = '#059669';
-  static readonly amber: string = '#D97706';
-  static readonly teal: string = '#0D9488';
-  static readonly violet: string = '#8B5CF6';
-  static readonly sky: string = '#0284C7';
-  static readonly rose: string = '#F43F5E';
+  static readonly emerald: string = '#04875E';
+  static readonly amber: string = '#B26205';
+  static readonly teal: string = '#0C857A';
+  static readonly violet: string = '#8558EC';
+  static readonly sky: string = '#027CBB';
+  static readonly rose: string = '#D73753';
   static readonly lime: string = '#65A30D';
-  static readonly orange: string = '#EA580C';
-  static readonly cyan: string = '#0891B2';
+  static readonly orange: string = '#C94C0A';
+  static readonly cyan: string = '#07809D';
 
   // 语义
   static readonly success: string = '#10B981';
