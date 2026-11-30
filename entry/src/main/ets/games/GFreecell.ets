@@ -89,9 +89,9 @@ export struct GFreecell {
     for (let i = 0; i < this.cols.length; i++) {
       if (this.cols[i].length > n) { n = this.cols[i].length; }
     }
-    const avail: number = Math.max(120, Bp.height * (Bp.isShort() ? 0.42 : 0.50));
+    const avail: number = Math.max(120, Bp.height * (Bp.isShort() ? 0.24 : 0.50));
     const fit: number = Math.floor((avail - (n - 1) * 2 - 8) / n);
-    return Math.max(Cell.of(14), Math.min(Cell.of(30), fit));
+    return Math.max(Cell.of(14), Math.min(Bp.isShort() ? Cell.of(22) : Cell.of(30), fit));
   }
 
   @State private frees: Card[] = [];
@@ -775,6 +775,13 @@ export struct GFreecell {
     this.onFinish(r);
   }
 
+  /** 自由格/归位格边长：受宽与高双重约束（横屏不再撑成巨型方块） */
+  private freeW(): number {
+    const byW: number = (Bp.width - 5 * Space.xs - 2 * Space.md) / 6;
+    const byH: number = Bp.height * (Bp.isShort() ? 0.10 : 0.12);
+    return Math.max(Cell.of(36), Math.min(Cell.of(56), Math.min(byW, byH)));
+  }
+
   build() {
     Column({ space: Space.xxs }) {
       // ★ 演示条（共用组件；未演示时高度为 0，不占位）
@@ -820,7 +827,7 @@ export struct GFreecell {
           .fontColor(isBlank(this.frees[(i)]) ? this.theme.inkFaint
           : (this.frees[(i)].suit === 0 ? this.theme.ink : Palette.rose))
           }
-          .layoutWeight(1)
+          .width(this.freeW())
           .aspectRatio(1)
           .backgroundColor(this.sel === (i) ? Palette.tint('22') : this.theme.surfaceAlt)
           .borderRadius(Radius.sm)
@@ -843,7 +850,7 @@ export struct GFreecell {
           .fontWeight(FontWeight.Bold)
           .fontColor(this.found[(s)] === TOP ? Palette.emerald : this.theme.inkSoft)
           }
-          .layoutWeight(1)
+          .width(this.freeW())
           .aspectRatio(1)
           .backgroundColor(this.theme.surface)
           .borderRadius(Radius.sm)
