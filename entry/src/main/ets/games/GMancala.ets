@@ -568,6 +568,22 @@ export struct GMancala {
     this.onFinish(r);
   }
 
+  /**
+   * 每个坑的直径（vp）——同时受宽度与可用高度约束。
+   *
+   * 2026-12-01 用户报「播棋好像存在很多问题」后实测：坑原来是
+   * `.layoutWeight(1).aspectRatio(1)` ⇒ **纯宽度驱动**；横屏 2560×1600
+   * 上简单档 4 坑 ⇒ 每坑 ~450px，两行 900px + HUD ⇒ 底排被屏底裁掉、
+   * 提示行压在坑上。改为按 min(可用宽/坑数, 可用高/2) 定直径。
+   */
+  private pitD(): number {
+    const n: number = Math.max(2, this.diffTotal);
+    const wAvailable: number = Bp.width - 2 * 56 - 2 * Space.md - (n - 1) * Space.sm;
+    const hAvailable: number = (Bp.height - 380) / 2 - Space.sm;
+    const d: number = Math.min(wAvailable / n, hAvailable);
+    return Math.max(24, Math.floor(d));
+  }
+
   build() {
     Column({ space: Bp.isShort() ? Space.sm : Space.md }) {
       // ★ 演示条（共用组件；未演示时高度为 0，不占位）
@@ -626,7 +642,7 @@ export struct GMancala {
               .fontSize(FontSize.xxs)
               .fontColor(false ? Palette.emerald : Palette.orange)
               }
-              .layoutWeight(1)
+              .width(this.pitD())
               .aspectRatio(1)
               .justifyContent(FlexAlign.Center)
               .backgroundColor(false && this.turn === 0 && !this.over && this.pits[(i)] > 0
@@ -648,6 +664,7 @@ export struct GMancala {
             }, (i: number) => 'a' + i)
           }
           .width('100%')
+          .justifyContent(FlexAlign.Center)
 
           Row({ space: Space.sm }) {
             ForEach(this.rowIdx(), (i: number) => {
@@ -659,7 +676,7 @@ export struct GMancala {
               .fontSize(FontSize.xxs)
               .fontColor(true ? Palette.emerald : Palette.orange)
               }
-              .layoutWeight(1)
+              .width(this.pitD())
               .aspectRatio(1)
               .justifyContent(FlexAlign.Center)
               .backgroundColor(true && this.turn === 0 && !this.over && this.pits[(i)] > 0
@@ -681,8 +698,8 @@ export struct GMancala {
             }, (i: number) => 'p' + i)
           }
           .width('100%')
+          .justifyContent(FlexAlign.Center)
         }
-        .layoutWeight(1)
         .justifyContent(FlexAlign.Center)
 
         // 我方的库（在右）
@@ -699,6 +716,7 @@ export struct GMancala {
       }
       .width('100%')
       .layoutWeight(1)
+      .justifyContent(FlexAlign.Center)
 
       Text(this.over ? (this.won ? TG('🎉 你的库更多，赢了！') : TG('这局输了，再来一局')) :
         (this.turn === 0 ? TG('轮到你：点一个自己的坑撒石子')
