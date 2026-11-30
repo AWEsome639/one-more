@@ -434,6 +434,21 @@ struct GameHost {
   }
 
   /** 取当前语言的文案（必须读 langCode 建立 ArkUI 依赖，否则不重渲染） */
+  /** 副标题：窄屏只取逗号前的核心短语（避免「合并数字…」被省略号截断） */
+  private subTagline(): string {
+    let s: string = this.meta ? displayTagline(this.meta) : '';
+    if (Bp.width > 0 && Bp.width < 420) {
+      const cut: number = s.indexOf('，');
+      const cut2: number = s.indexOf(', ');
+      if (cut > 0) {
+        s = s.substring(0, cut);
+      } else if (cut2 > 0) {
+        s = s.substring(0, cut2);
+      }
+    }
+    return s;
+  }
+
   private t(zh: string, en: string): string {
     const observed: string = this.langCode;
     // ★ 2026-10-13（P4）：这里原来是中英二元式 `observed === 'en' ? en : zh` ——
@@ -930,7 +945,7 @@ struct GameHost {
         .fontColor(this.theme().ink)
       Text(this.meta ? displayName(this.meta) : '')   // ★ 繁體/其它语言都要走 displayName（2026-10-13 模拟器抓到）
         .fontSize(FontSize.sm).fontColor(this.theme().inkSoft)
-      Text(TG('玩法：') + (this.meta ? displayTagline(this.meta) : ''))
+      Text(TG('玩法：') + this.subTagline())
         .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
         .textAlign(TextAlign.Center)
       Text(TG('换一款玩玩？')).fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
@@ -1110,7 +1125,7 @@ struct GameHost {
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
               // 副标题：极小屏直接不显示（让位给演示条/棋盘）
               if (!Bp.hideGameTitle()) {
-                Text(this.meta ? displayTagline(this.meta) : '')
+                Text(this.subTagline())
                   .fontSize(FontSize.xs)
                   .fontColor(this.theme().inkFaint)
                   .maxLines(1)
