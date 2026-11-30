@@ -79,7 +79,7 @@ export const HOW_TO: Record<string, HowTo> = {
     ],
     en: [
       'Tap any column of the bubble wall — the loaded bubble flies up that column',
-      'It stops just below the lowest bubble there; three or more touching of the same colour pop together',
+      'It stops just below the lowest bubble there; three or more touching bubbles of the same colour pop together',
       'Each popped bubble is 10 points, plus 50 for the cluster; run out of shots before clearing the wall and you lose'
     ]
   },
@@ -355,7 +355,7 @@ export const HOW_TO: Record<string, HowTo> = {
     ],
     en: [
       'On a 5×5 dark board only the cells inside a central “tunnel” are lit, and the 🎯 is always inside that glow',
-      'Each time you find it the tunnel narrows a ring, so the surrounding distractors get dimmer',
+      'Each time you find it the tunnel narrows by one ring, so the surrounding distractors get dimmer',
       'Find 6 targets to clear it; three wrong taps and you fail'
     ]
   },
@@ -390,7 +390,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '答对足够多题即通关（题数与时限随难度变化）；点错罚 2 秒'
     ],
     en: [
-      'You are shown a sound like /aɪ/ and must pick the word from four that shares it',
+      'You are shown a sound like /aɪ/ and must pick the one word of four that shares that sound',
       'Look-alike words with a different sound are mixed in on purpose',
       'Get enough right to clear it (question count and time limit scale with difficulty); a wrong tap costs 2 seconds'
     ]
@@ -452,7 +452,7 @@ export const HOW_TO: Record<string, HowTo> = {
     en: [
       'Digits flash one after another; afterwards tap them back in reverse order (1 2 3 becomes 3 2 1)',
       'The number of rounds scales with difficulty (6 on Normal); one more digit is added every two rounds',
-      'Normal: Clear it with at least 5 rounds right; the question count and pass line scale with difficulty'
+      'Normal: Get at least 5 rounds right to clear it; the question count and pass line scale with difficulty'
     ]
   },
   'probe_digit_span': {
@@ -488,7 +488,7 @@ export const HOW_TO: Record<string, HowTo> = {
     en: [
       'Twelve points sit on a ring and the 🛰️ target hops somewhere else every 1.1 seconds',
       'Each hit is +1, and misses are counted',
-      'Clear it with 10 hits before time runs out (the time limit scales with difficulty); when it does, you fail'
+      'Clear it with 10 hits before time runs out (the time limit scales with difficulty); when time runs out, you fail'
     ]
   },
   'game24': {
@@ -643,7 +643,7 @@ export const HOW_TO: Record<string, HowTo> = {
     ],
     en: [
       'Tap a peg to select it, then tap an empty hole two steps away in the same line',
-      'The peg jumps over, and the peg it jumped is removed',
+      'The peg hops over the peg next to it, and the peg it hopped over is removed',
       'The game settles when no jump remains; finish with exactly one peg to clear it'
     ]
   },
@@ -896,7 +896,7 @@ export const HOW_TO: Record<string, HowTo> = {
     en: [
       'A lamp lights its own cell and shines straight up, down, left and right until a black wall blocks it',
       'Two lamps may never see each other — a wall must sit between them',
-      'A wall’s number must equal exactly how many lamps touch it; light every empty cell and satisfy every number to clear it, eight violations and you fail'
+      'A wall’s number must equal exactly how many lamps touch it; light every empty cell and satisfy every number to clear it; eight violations and you fail'
     ]
   },
   'binary_puzzle': {
@@ -1484,7 +1484,7 @@ export const HOW_TO: Record<string, HowTo> = {
     en: [
       'Mental arithmetic — add, subtract, multiply, divide — one question after another',
       'Pick one of four answers; right answers build a combo, wrong ones cost 3 seconds',
-      'Get 15 right before time runs out (the time limit scales with difficulty); short of that when it does, you fail'
+      'Get 15 right before time runs out (the time limit scales with difficulty); if you are short when time runs out, you fail'
     ]
   },
   'collatz': {
@@ -1543,7 +1543,7 @@ export const HOW_TO: Record<string, HowTo> = {
     ],
     en: [
       'A number and a divisor appear together',
-      'Quickly decide whether the division comes out exact',
+      'Quickly decide whether it divides evenly',
       'Get at least 12 right before time runs out (the time limit scales with difficulty)'
     ]
   },
@@ -1604,7 +1604,7 @@ export const HOW_TO: Record<string, HowTo> = {
     en: [
       'An inequality ax + c ⋚ k appears',
       'Solve it into a range for x and pick one of four answers',
-      'Get 8 right before time runs out (the time limit scales with difficulty); short of that when it does, you fail'
+      'Get 8 right before time runs out (the time limit scales with difficulty); if you are short when time runs out, you fail'
     ]
   },
   'magic_squares': {
@@ -2012,7 +2012,7 @@ export const HOW_TO: Record<string, HowTo> = {
     en: [
       'A 4×5 grid of numbers',
       'Tap two tiles that add up to exactly 10 to clear them',
-      'Clear them all before time runs out to win (the time limit scales with difficulty); any left when it does and you fail'
+      'Clear them all before time runs out to win (the time limit scales with difficulty); if any are left when time runs out, you fail'
     ]
   },
   'unit_converter_pro': {
@@ -2167,8 +2167,8 @@ export const HOW_TO: Record<string, HowTo> = {
     ],
     en: [
       'A cancellation test: tap every “d” carrying exactly two small marks',
-      'Wrong mark count or wrong letter must be left alone',
-      'Find all 6 targets before time runs out (the time limit scales with difficulty); when it does, you fail'
+      'Leave alone any letter with the wrong number of marks or the wrong letter',
+      'Find all 6 targets before time runs out (the time limit scales with difficulty); when time runs out, you fail'
     ]
   },
   'delayed_match_sample': {
@@ -3272,7 +3272,7 @@ export const HOW_TO: Record<string, HowTo> = {
     en: [
       'Every vowel has been rotated a fixed number of places around AEIOU',
       'Tap a vowel to turn it back one step at a time',
-      'Rounds depend on difficulty (4 easy, 6 normal, 8 hard); restore the pass line of 3, 5 or 7 to clear it'
+      'Rounds depend on difficulty (4 easy, 6 normal, 8 hard); restore 3, 5 or 7 of them to clear it'
     ]
   },
   'word_association_recall': {
@@ -3595,7 +3595,7 @@ export const HOW_TO: Record<string, HowTo> = {
     ],
     en: [
       'Several landmarks light up on a 3×3 grid — memorise where, then they vanish',
-      'You are then asked which direction it is from A to B',
+      'You are then asked which direction to go from A to B',
       'Tap that direction from memory'
     ]
   },
@@ -4160,7 +4160,7 @@ export const HOW_TO: Record<string, HowTo> = {
     en: [
       'Six numbered cells light up in sequence',
       'Tap them back in the order they lit',
-      'Each round adds one more step; reach a length of 8 to clear it, one wrong tap and you fail'
+      'Each round adds one more step; reach a length of 8 to clear it; one wrong tap and you fail'
     ]
   },
   'source_monitoring': {
