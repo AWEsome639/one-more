@@ -1228,7 +1228,7 @@ struct GameHost {
               })) { e.stopPropagation(); }
             })
             .fontSize(FontSize.xxs).fontWeight(FontWeight.Bold)
-            .fontColor(this.diffColor())
+            .fontColor(Accent.textOn(this.theme().isDark, this.diffColor()))
             .height(Layout.touchMin)
             .textAlign(TextAlign.Center)
             .padding({ left: Space.snug, right: Space.snug })
