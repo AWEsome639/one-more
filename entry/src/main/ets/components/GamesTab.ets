@@ -2403,7 +2403,7 @@ build() {
       //   ⇒ 让「计数」成为**唯一可伸缩项**（layoutWeight + 单行省略），其余按钮永不被挤出屏幕。
       //   判据：可点区域优先于文案完整 —— 按钮少一个像素都点不准，计数截断只是少几个字。
       Text(this.countLabel())
-        .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+        .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint).minFontSize(8).maxFontSize(FontSize.xxs)
         .layoutWeight(1)
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
