@@ -2879,7 +2879,7 @@ build() {
   chatPanel() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
-        TextInput({ text: $$this.chatText, placeholder: this.t('想玩点什么样的？', 'What are you in the mood for?') })
+        TextInput({ text: $$this.chatText, placeholder: this.t('想玩点什么样的？', "What's your mood?") })
           .layoutWeight(1)
           .fontSize(FontSize.sm)
           .backgroundColor(this.theme().surface)
