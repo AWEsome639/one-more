@@ -292,19 +292,19 @@ export struct GSchulte {
         Text((TG('目标'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
         Text(Digits(String(this.next), this.langCode)).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
         }
-        .layoutWeight(1).padding(Space.sm)
+        .layoutWeight(1).padding(Space.xs)
         .backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
         Column({ space: 2 }) {
         Text((TG('用时'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
         Text(((this.elapsed / 1000).toFixed(1) + Sec())).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
         }
-        .layoutWeight(1).padding(Space.sm)
+        .layoutWeight(1).padding(Space.xs)
         .backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
         Column({ space: 2 }) {
         Text((TG('进度'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
         Text((this.next - 1 + '/' + this.diffTotal * this.diffTotal)).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
         }
-        .layoutWeight(1).padding(Space.sm)
+        .layoutWeight(1).padding(Space.xs)
         .backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
       }
       .width('100%')
