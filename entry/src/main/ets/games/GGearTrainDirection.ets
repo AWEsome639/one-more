@@ -4,7 +4,7 @@
  * 已知 1 号齿轮转向，逐级推到最后一级该怎么转。
  * 胜负：8 题全过 = 通关；答错 3 题 = 失败。
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -292,7 +292,7 @@ export struct GGearTrainDirection {
         .width('100%').textAlign(TextAlign.Center)
       Row({ space: Space.sm }) {
         Button(TG('↻ 顺时针'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.berry)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.berry)).backgroundColor(Palette.berry)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(48))
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L294'; })
@@ -301,7 +301,7 @@ export struct GGearTrainDirection {
           .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer(true); }); })
           .onClick(() => { Haptics.tap(); this.answer(true); })
         Button(TG('↺ 逆时针'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.violet)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.violet)).backgroundColor(Palette.violet)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(48))
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L301'; })

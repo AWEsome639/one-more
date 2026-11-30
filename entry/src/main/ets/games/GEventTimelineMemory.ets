@@ -376,7 +376,7 @@ export struct GEventTimelineMemory {
       Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).width('100%').textAlign(TextAlign.Center).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
       if (this.phase === 0) {
         Button(TG('打乱作答 ▶'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.berry)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.berry)).backgroundColor(Palette.berry)
           .borderRadius(Radius.md).width('100%').height(Bp.isShort() ? Cell.of(40) : Cell.tap(40)).enabled(this.shown >= LEN)
           .opacity(this.shown >= LEN ? 1 : 0.5).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L361'; })

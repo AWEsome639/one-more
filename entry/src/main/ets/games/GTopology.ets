@@ -4,7 +4,7 @@
  */
 
 import { Bp } from '../core/Bp';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -293,7 +293,7 @@ export struct GTopology {
         Button(Bp.tinyScreen() || Bp.isWatch()
           ? TG('等价')
           : TG('等价（洞数相同）'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.sm).fontColor('#FFFFFF').backgroundColor((true) ? Palette.teal : Palette.rose)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.sm).fontColor(Accent.inkOn((true) ? Palette.teal : Palette.rose)).backgroundColor((true) ? Palette.teal : Palette.rose)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(54)).enabled(!this.revealed && !this.over)
         .onClick(() => { Haptics.tap(); this.answer((true)); })
         .focusable(Tv.on())
@@ -302,7 +302,7 @@ export struct GTopology {
         .outline(Tv.focusOutline(this.tvFocus === 'L293'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer((true)); }); })
         Button((TG('不等价')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.sm).fontColor('#FFFFFF').backgroundColor((false) ? Palette.teal : Palette.rose)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.sm).fontColor(Accent.inkOn((false) ? Palette.teal : Palette.rose)).backgroundColor((false) ? Palette.teal : Palette.rose)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(54)).enabled(!this.revealed && !this.over)
         .onClick(() => { Haptics.tap(); this.answer((false)); })
         .focusable(Tv.on())

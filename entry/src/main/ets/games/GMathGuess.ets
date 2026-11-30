@@ -315,7 +315,7 @@ export struct GMathGuess {
           .onBlur(() => { if (this.tvFocus === 'L294') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L294')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.nudge(-1); }); }).onClick(() => { Haptics.tap(); this.nudge(-1); })
         Button(TG('中位'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.violet)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.violet)).backgroundColor(Palette.violet)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.tap(44)).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L297'; })
           .onBlur(() => { if (this.tvFocus === 'L297') { this.tvFocus = ''; } })

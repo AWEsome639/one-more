@@ -386,7 +386,7 @@ export struct GOperationSpan {
             Row({ space: Space.sm }) {
               ForEach(COLS, (col: number) => {
                 if (row * 3 + col < this.pool.length) { Button(this.pool[(row * 3 + col)])
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor('#FFFFFF').backgroundColor(this.pool[(row * 3 + col)] === '✔' ? Palette.lime : Palette.teal)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor(Accent.inkOn(this.pool[(row * 3 + col)] === '✔' ? Palette.lime : Palette.teal)).backgroundColor(this.pool[(row * 3 + col)] === '✔' ? Palette.lime : Palette.teal)
                 .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(52)).enabled(this.pool[(row * 3 + col)] !== '✔').onClick(() => { Haptics.tap(); this.pickPool((row * 3 + col)); })
                 .focusable(Tv.on())
                 .onFocus(() => { this.tvFocus = 'L386'; })

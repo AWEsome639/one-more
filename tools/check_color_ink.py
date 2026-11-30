@@ -40,6 +40,11 @@ for dirpath, _, files in os.walk(ROOT):
                 if 'surface' in near and '?' not in near:
                     warns.append((rel, i + 1, 'W2 primaryInk 压在 surface 上'))
 
+            # W5：固定亮色 Palette（amber/emerald/...）+ 白字
+            m5 = re.search(r'backgroundColor\(Palette\.(emerald|amber|cyan|orange|sky|lime|teal|yellow)\)', line)
+            if m5 and any(w in line for w in ('Color.White', "'#FFFFFF'", 'Overlay.onColor')):
+                warns.append((rel, i + 1, 'W5 固定亮色底 + 白字（%s）' % m5.group(1)))
+
             # W4：primaryInk（亮主题色下是深墨）压在 primaryDeep（加深后是深底）上
             if 'Palette.primaryInk' in line and 'fontColor' in line:
                 near = ''

@@ -7,7 +7,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -377,7 +377,7 @@ export struct GReadingSpan {
       if (this.phase === 0) {
         Row({ space: Space.sm }) {
           Button((TG('✔ 通顺')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF').backgroundColor((true) ? Palette.emerald : Palette.rose)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Accent.inkOn((true) ? Palette.emerald : Palette.rose)).backgroundColor((true) ? Palette.emerald : Palette.rose)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56)).enabled(this.phase === 0).onClick(() => { Haptics.tap(); this.judge((true)); })
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L346'; })
@@ -385,7 +385,7 @@ export struct GReadingSpan {
           .outline(Tv.focusOutline(this.tvFocus === 'L346'))
           .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.judge((true)); }); })
           Button((TG('✖ 不通')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF').backgroundColor((false) ? Palette.emerald : Palette.rose)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Accent.inkOn((false) ? Palette.emerald : Palette.rose)).backgroundColor((false) ? Palette.emerald : Palette.rose)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56)).enabled(this.phase === 0).onClick(() => { Haptics.tap(); this.judge((false)); })
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L352'; })
@@ -399,7 +399,7 @@ export struct GReadingSpan {
             Row({ space: Space.sm }) {
               ForEach(COLS, (col: number) => {
                 if (row * 3 + col < this.pool.length) { Button(this.pool[(row * 3 + col)])
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(this.pool[(row * 3 + col)] === '✔' ? Palette.lime : Palette.berry)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(this.pool[(row * 3 + col)] === '✔' ? Palette.lime : Palette.berry)).backgroundColor(this.pool[(row * 3 + col)] === '✔' ? Palette.lime : Palette.berry)
                 .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(52)).enabled(this.pool[(row * 3 + col)] !== '✔').onClick(() => { Haptics.tap(); this.pickPool((row * 3 + col)); })
                 .focusable(Tv.on())
                 .onFocus(() => { this.tvFocus = 'L364'; })

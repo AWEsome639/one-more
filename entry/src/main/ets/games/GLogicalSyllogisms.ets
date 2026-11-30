@@ -335,7 +335,7 @@ export struct GLogicalSyllogisms {
           .onBlur(() => { if (this.tvFocus === 'L328') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L328')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.judge(true, ''); }); }).onClick(() => { Haptics.tap(); this.judge(true, ''); })
         Button(TG('推理无效 ✗'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.rose)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.rose)).backgroundColor(Palette.rose)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(46)).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L331'; })
           .onBlur(() => { if (this.tvFocus === 'L331') { this.tvFocus = ''; } })

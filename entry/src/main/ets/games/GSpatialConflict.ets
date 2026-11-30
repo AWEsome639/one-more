@@ -3,7 +3,7 @@
  * 胜负：12 题答对 ≥ 9 ⇒ 通关　｜　进度：题号 / 答对 / 得分
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -294,7 +294,7 @@ export struct GSpatialConflict {
       //   ⇒ 这张卡再让 20vp（140 → 120）。**这行不能隐藏**（是对错反馈）
       Row({ space: Space.sm }) {
         Button((TG('⬅️ 左')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF').backgroundColor(true ? Palette.sky : Palette.violet)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Accent.inkOn(true ? Palette.sky : Palette.violet)).backgroundColor(true ? Palette.sky : Palette.violet)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56)).onClick(() => { Haptics.tap(); this.answer((0)); })
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L290'; })
@@ -302,7 +302,7 @@ export struct GSpatialConflict {
         .outline(Tv.focusOutline(this.tvFocus === 'L290'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer((0)); }); })
         Button((TG('右 ➡️')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF').backgroundColor(false ? Palette.sky : Palette.violet)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Accent.inkOn(false ? Palette.sky : Palette.violet)).backgroundColor(false ? Palette.sky : Palette.violet)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56)).onClick(() => { Haptics.tap(); this.answer((1)); })
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L296'; })

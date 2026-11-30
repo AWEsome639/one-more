@@ -3,7 +3,7 @@
  * 胜负：10 次答对 ≥ 7 ⇒ 通关（越快分越高）　｜　进度：试次 / 答对 / 得分
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -329,7 +329,7 @@ export struct GSternbergTask {
         .borderRadius(Radius.lg).shadow(Shadow.card)
       Row({ space: Space.sm }) {
         Button((TG('出现过 ✅')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor((true) ? Palette.emerald : Palette.rose)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn((true) ? Palette.emerald : Palette.rose)).backgroundColor((true) ? Palette.emerald : Palette.rose)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(54)).enabled(this.phase === 1).onClick(() => { Haptics.tap(); this.answer((true)); })
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L310'; })
@@ -337,7 +337,7 @@ export struct GSternbergTask {
         .outline(Tv.focusOutline(this.tvFocus === 'L310'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer((true)); }); })
         Button((TG('没出现 ❌')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor((false) ? Palette.emerald : Palette.rose)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn((false) ? Palette.emerald : Palette.rose)).backgroundColor((false) ? Palette.emerald : Palette.rose)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(54)).enabled(this.phase === 1).onClick(() => { Haptics.tap(); this.answer((false)); })
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L316'; })

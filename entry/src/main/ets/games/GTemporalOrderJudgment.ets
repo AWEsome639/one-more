@@ -3,7 +3,7 @@
  * 胜负：10 次答对 ≥ 7 ⇒ 通关（越快分越高）　｜　进度：试次 / 答对 / 得分
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -327,7 +327,7 @@ export struct GTemporalOrderJudgment {
       Row({ space: Space.sm }) {
         Button((true ? '⬅️ ' : '➡️ ') + this.embAt((0)) + (true ? TG(' 左边先') : TG(' 右边先')))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.sm).fontColor('#FFFFFF').backgroundColor(true ? Palette.sky : Palette.violet)
+        .fontSize(FontSize.sm).fontColor(Accent.inkOn(true ? Palette.sky : Palette.violet)).backgroundColor(true ? Palette.sky : Palette.violet)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(54)).enabled(this.phase === 3 && !this.over)
         .onClick(() => { Haptics.tap(); this.answer((0)); })
         .focusable(Tv.on())
@@ -337,7 +337,7 @@ export struct GTemporalOrderJudgment {
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer((0)); }); })
         Button((false ? '⬅️ ' : '➡️ ') + this.embAt((1)) + (false ? TG(' 左边先') : TG(' 右边先')))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.sm).fontColor('#FFFFFF').backgroundColor(false ? Palette.sky : Palette.violet)
+        .fontSize(FontSize.sm).fontColor(Accent.inkOn(false ? Palette.sky : Palette.violet)).backgroundColor(false ? Palette.sky : Palette.violet)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(54)).enabled(this.phase === 3 && !this.over)
         .onClick(() => { Haptics.tap(); this.answer((1)); })
         .focusable(Tv.on())

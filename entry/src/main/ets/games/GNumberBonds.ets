@@ -395,8 +395,8 @@ export struct GNumberBonds {
           .accessibilityLevel('no')
           .fontSize(FontSize.lg).fontColor(this.theme.inkFaint)
         Row({ space: Space.lg }) {
-          Text((this.hideFirst) ? '?' : String((this.shown))).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor((this.hideFirst) ? '#FFFFFF' : this.theme.ink).textAlign(TextAlign.Center).width(84).height(Cell.of(52)).backgroundColor((this.hideFirst) ? Palette.teal : this.theme.surfaceAlt).borderRadius(Radius.md)
-          Text((!this.hideFirst) ? '?' : String((this.shown))).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor((!this.hideFirst) ? '#FFFFFF' : this.theme.ink).textAlign(TextAlign.Center).width(84).height(Cell.of(52)).backgroundColor((!this.hideFirst) ? Palette.teal : this.theme.surfaceAlt).borderRadius(Radius.md)
+          Text((this.hideFirst) ? '?' : String((this.shown))).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor((this.hideFirst) ? Accent.inkOn((this.hideFirst) ? Palette.teal : this.theme.surfaceAlt) : this.theme.ink).textAlign(TextAlign.Center).width(84).height(Cell.of(52)).backgroundColor((this.hideFirst) ? Palette.teal : this.theme.surfaceAlt).borderRadius(Radius.md)
+          Text((!this.hideFirst) ? '?' : String((this.shown))).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor((!this.hideFirst) ? Accent.inkOn((!this.hideFirst) ? Palette.teal : this.theme.surfaceAlt) : this.theme.ink).textAlign(TextAlign.Center).width(84).height(Cell.of(52)).backgroundColor((!this.hideFirst) ? Palette.teal : this.theme.surfaceAlt).borderRadius(Radius.md)
         }.width('100%').justifyContent(FlexAlign.Center)
       }.width('100%').padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card)
 

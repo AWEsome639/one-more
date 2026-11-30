@@ -2,7 +2,7 @@
  * 找词 —— 在 6×6 字母盘里按顺序连点，拼出词库中的单词
  * 胜负：60 秒内找出 ≥5 个通关｜进度：已找到 / 目标 / 倒计时
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -329,7 +329,7 @@ export struct GFindWord {
         ForEach([0, 1, 2, 3, 4, 5], (r: number) => {
           Row({ space: Space.xs }) {
             ForEach([0, 1, 2, 3, 4, 5], (c: number) => {
-              Text(this.g.length > (r * N + c) ? this.g[(r * N + c)] : '').fontSize(Bp.isShort() ? FontSize.md : FontSize.lg).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center).fontColor(this.path.indexOf((r * N + c)) >= 0 ? '#FFFFFF' : this.theme.ink).layoutWeight(1).aspectRatio(1).backgroundColor(this.path.indexOf((r * N + c)) >= 0 ? Palette.lime : this.theme.surface).borderRadius(Radius.sm).shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() }).focusable(Tv.on())
+              Text(this.g.length > (r * N + c) ? this.g[(r * N + c)] : '').fontSize(Bp.isShort() ? FontSize.md : FontSize.lg).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center).fontColor(this.path.indexOf((r * N + c)) >= 0 ? Accent.inkOn(this.path.indexOf((r * N + c)) >= 0 ? Palette.lime : this.theme.surface) : this.theme.ink).layoutWeight(1).aspectRatio(1).backgroundColor(this.path.indexOf((r * N + c)) >= 0 ? Palette.lime : this.theme.surface).borderRadius(Radius.sm).shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() }).focusable(Tv.on())
               .onFocus(() => { this.tvFocus = 'L327'; })
               .onBlur(() => { if (this.tvFocus === 'L327') { this.tvFocus = ''; } })
               .outline(Tv.focusOutline(this.tvFocus === 'L327', Radius.sm)).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.tap((r * N + c)); }); }).onClick(() => { Haptics.tick(); this.tap((r * N + c)); })
