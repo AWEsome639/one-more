@@ -323,7 +323,7 @@ export struct GPathRecall {
         ForEach(this.rowIdx(), (r: number) => {
           Row({ space: Space.sm }) {
             ForEach(this.rowIdx(), (c: number) => { Stack() {
-            Text(this.lit((r * this.diffTotal + c)) ? '●' : '').fontSize(FontSize.md).fontColor('#FFFFFF')
+            Text(this.lit((r * this.diffTotal + c)) ? '●' : '').fontSize(FontSize.md).fontColor(Accent.inkOn(this.lit((r * this.diffTotal + c)) ? Palette.sky : this.theme.surfaceAlt))
             }.layoutWeight(1).aspectRatio(1)
             .backgroundColor(this.lit((r * this.diffTotal + c)) ? Palette.sky : this.theme.surfaceAlt)
             .borderRadius(Radius.md)

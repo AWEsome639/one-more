@@ -368,7 +368,7 @@ export struct GSequenceStack {
             .layoutWeight(1).height(Cell.of(48)).backgroundColor((this.theme.surfaceAlt)).borderRadius(Radius.sm)
             .animation({ duration: Motion.fast, curve: Motion.snap() })
           }, (v: number, i: number) => 't' + i + '_' + v)
-          Text(('?')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(('#FFFFFF')).textAlign(TextAlign.Center)
+          Text(('?')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor((Accent.inkOn((Palette.sky)))).textAlign(TextAlign.Center)
           .layoutWeight(1).height(Cell.of(48)).backgroundColor((Palette.sky)).borderRadius(Radius.sm)
           .animation({ duration: Motion.fast, curve: Motion.snap() })
         }.width('100%')

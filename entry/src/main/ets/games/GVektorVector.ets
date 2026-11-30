@@ -338,12 +338,12 @@ export struct GVektorVector {
       Column({ space: Space.sm }) {
         Text(this.plus ? 'a + b = ?' : 'a − b = ?').fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.emerald)
         Row({ space: Space.sm }) {
-        Text(('a')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
+        Text(('a')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn((Palette.emerald)))
         .width(34).height(Cell.of(34)).textAlign(TextAlign.Center).backgroundColor((Palette.emerald)).borderRadius(Radius.sm)
         Text('(' + fmt((this.cur.ax)) + ', ' + fmt((this.cur.ay)) + ')').fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
         }.width('100%')
         Row({ space: Space.sm }) {
-        Text(('b')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
+        Text(('b')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn((Palette.amber)))
         .width(34).height(Cell.of(34)).textAlign(TextAlign.Center).backgroundColor((Palette.amber)).borderRadius(Radius.sm)
         Text('(' + fmt((this.cur.bx)) + ', ' + fmt((this.cur.by)) + ')').fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
         }.width('100%')

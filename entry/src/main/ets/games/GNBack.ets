@@ -358,7 +358,7 @@ export struct GNBack {
   }
   @Builder
   ansBtn(label: string, same: boolean) {
-    Text(label).fontSize(FontSize.md).fontColor('#FFFFFF').textAlign(TextAlign.Center)
+    Text(label).fontSize(FontSize.md).fontColor(Accent.inkOn(same ? Palette.amber : Palette.inkSoft)).textAlign(TextAlign.Center)
       .layoutWeight(1).height(Cell.of(52)).backgroundColor(same ? Palette.amber : Palette.inkSoft).borderRadius(Radius.md)
       .opacity(!this.warm() && this.pick < 0 && !this.over ? 1 : 0.4).shadow(Shadow.card)
       .animation({ duration: Motion.fast, curve: Motion.snap() })

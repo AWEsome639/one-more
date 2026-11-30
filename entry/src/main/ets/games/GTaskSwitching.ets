@@ -303,7 +303,7 @@ export struct GTaskSwitching {
       Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).width('100%').textAlign(TextAlign.Center).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
 
       Row({ space: Space.sm }) {
-        Text(this.optName((0))).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.pick === (0) ? '#FFFFFF' : this.theme.ink)
+        Text(this.optName((0))).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.pick === (0) ? Accent.inkOn(this.pick === (0) ? Palette.cyan : this.theme.surfaceAlt) : this.theme.ink)
         .textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(64)).backgroundColor(this.pick === (0) ? Palette.cyan : this.theme.surfaceAlt)
         .borderRadius(Radius.md).shadow(Shadow.card).scale({ x: this.pick === (0) ? Motion.pressScale : 1, y: this.pick === (0) ? Motion.pressScale : 1 })
         .animation({ duration: Motion.fast, curve: Motion.snap() })
@@ -313,7 +313,7 @@ export struct GTaskSwitching {
         .onBlur(() => { if (this.tvFocus === 'L307') { this.tvFocus = ''; } })
         .outline(Tv.focusOutline(this.tvFocus === 'L307'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.answer((0)); }); })
-        Text(this.optName((1))).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.pick === (1) ? '#FFFFFF' : this.theme.ink)
+        Text(this.optName((1))).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.pick === (1) ? Accent.inkOn(this.pick === (1) ? Palette.cyan : this.theme.surfaceAlt) : this.theme.ink)
         .textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(64)).backgroundColor(this.pick === (1) ? Palette.cyan : this.theme.surfaceAlt)
         .borderRadius(Radius.md).shadow(Shadow.card).scale({ x: this.pick === (1) ? Motion.pressScale : 1, y: this.pick === (1) ? Motion.pressScale : 1 })
         .animation({ duration: Motion.fast, curve: Motion.snap() })

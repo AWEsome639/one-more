@@ -315,7 +315,7 @@ export struct GPatternSequenceDraw {
               Stack() {
               Column({ space: 2 }) {
               Text(String((r * SIDE + c + 1))).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(this.rank((r * SIDE + c + 1)) >= 0 ? '#FFFFFF' : this.theme.ink)
-              Text(this.rank((r * SIDE + c + 1)) >= 0 ? TG2('第{0}笔', this.rank((r * SIDE + c + 1)) + 1) : '').fontSize(FontSize.xxs).fontColor('#FFFFFF')
+              Text(this.rank((r * SIDE + c + 1)) >= 0 ? TG2('第{0}笔', this.rank((r * SIDE + c + 1)) + 1) : '').fontSize(FontSize.xxs).fontColor(Accent.inkOn(this.rank((r * SIDE + c + 1)) >= 0 ? Palette.rose : this.theme.surface))
               }
               }.width(PS_CELL).height(PS_CELL).backgroundColor(this.rank((r * SIDE + c + 1)) >= 0 ? Palette.rose : this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() }).onClick(() => {
               Haptics.tick();

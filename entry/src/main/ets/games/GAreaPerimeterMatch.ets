@@ -285,7 +285,7 @@ export struct GAreaPerimeterMatch {
         Column({ space: Space.xs }) {
         Column() {
         Stack() {
-        Text((this.w1) + '×' + (this.h1)).fontSize(FontSize.xxs).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
+        Text((this.w1) + '×' + (this.h1)).fontSize(FontSize.xxs).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn((Palette.emerald)))
         }
         .width(this.pct((this.w1))).height(this.pct((this.h1))).backgroundColor((Palette.emerald)).borderRadius(Radius.xs)
         .animation({ duration: Motion.fast, curve: Motion.snap() })
@@ -300,7 +300,7 @@ export struct GAreaPerimeterMatch {
         Column({ space: Space.xs }) {
         Column() {
         Stack() {
-        Text((this.w2) + '×' + (this.h2)).fontSize(FontSize.xxs).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
+        Text((this.w2) + '×' + (this.h2)).fontSize(FontSize.xxs).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn((Palette.sky)))
         }
         .width(this.pct((this.w2))).height(this.pct((this.h2))).backgroundColor((Palette.sky)).borderRadius(Radius.xs)
         .animation({ duration: Motion.fast, curve: Motion.snap() })

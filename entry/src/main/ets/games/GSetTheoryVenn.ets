@@ -297,16 +297,16 @@ export struct GSetTheoryVenn {
           .fontColor(this.theme.ink)
         Row({ space: Space.xs }) {
           Column({ space: 2 }) {
-          Text(('🔵 A')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
-          Text((String(this.setA.length) + TG(' 个'))).fontSize(FontSize.xxs).fontColor('#FFFFFF')
+          Text(('🔵 A')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn((Palette.sky)))
+          Text((String(this.setA.length) + TG(' 个'))).fontSize(FontSize.xxs).fontColor(Accent.inkOn(Palette.sky))
           }.layoutWeight(1).padding(Space.sm).backgroundColor((Palette.sky)).borderRadius(Radius.lg).shadow(Shadow.card)
           Column({ space: 2 }) {
-          Text(('🟣 A∩B')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
-          Text((TG('重叠区'))).fontSize(FontSize.xxs).fontColor('#FFFFFF')
+          Text(('🟣 A∩B')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn((Palette.violet)))
+          Text((TG('重叠区'))).fontSize(FontSize.xxs).fontColor(Accent.inkOn(Palette.violet))
           }.layoutWeight(1).padding(Space.sm).backgroundColor((Palette.violet)).borderRadius(Radius.lg).shadow(Shadow.card)
           Column({ space: 2 }) {
-          Text(('🔴 B')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
-          Text((String(this.setB.length) + TG(' 个'))).fontSize(FontSize.xxs).fontColor('#FFFFFF')
+          Text(('🔴 B')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn((Palette.rose)))
+          Text((String(this.setB.length) + TG(' 个'))).fontSize(FontSize.xxs).fontColor(Accent.inkOn(Palette.rose))
           }.layoutWeight(1).padding(Space.sm).backgroundColor((Palette.rose)).borderRadius(Radius.lg).shadow(Shadow.card)
         }.width('100%')
         // ★ 2026-11-09：矮屏不渲染「A={…}/B={…}」两行（次要参照，判据 1853）——

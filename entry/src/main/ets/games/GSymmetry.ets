@@ -355,7 +355,7 @@ export struct GSymmetry {
           Row({ space: Space.xs }) {
             ForEach(this.rowIdx(), (c: number) => {
               Stack() {
-              Text(this.grid[(r * this.diffTotal + c)] === 1 ? '▪' : '').fontSize(FontSize.md).fontColor('#FFFFFF')
+              Text(this.grid[(r * this.diffTotal + c)] === 1 ? '▪' : '').fontSize(FontSize.md).fontColor(Accent.inkOn(this.grid[(r * this.diffTotal + c)] === 1 ? (this.revealed && this.pick !== this.axis ? Palette.rose : Palette.teal) : this.theme.surfaceAlt))
               }.layoutWeight(1).aspectRatio(1).borderRadius(Radius.xs)
               .backgroundColor(this.grid[(r * this.diffTotal + c)] === 1 ? (this.revealed && this.pick !== this.axis ? Palette.rose : Palette.teal) : this.theme.surfaceAlt)
               .animation({ duration: Motion.fast, curve: Motion.snap() })

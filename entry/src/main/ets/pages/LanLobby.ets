@@ -311,7 +311,7 @@ struct LanLobby {
               .fontColor(this.theme().inkFaint)
           }
           .alignItems(HorizontalAlign.Start).layoutWeight(1)
-          Text(TG('加入')).fontSize(FontSize.xs).fontColor(Color.White)
+          Text(TG('加入')).fontSize(FontSize.xs).fontColor(Accent.inkOn(Palette.emerald))
             .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
             .backgroundColor(Palette.emerald).borderRadius(Radius.full)
         }

@@ -17,7 +17,7 @@ import { Bp } from '../core/Bp';
 import { Tv } from '../core/Tv';
 import { LanRace } from '../core/LanRace';
 import { TG } from '../core/GameI18n';
-import { FontSize, Space, Radius, Palette } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Accent } from '../core/Design';
 import { HintCost } from '../core/HintCost';
 
 @Component
@@ -107,7 +107,7 @@ export struct HintBar {
           .responseRegion({ x: 0, y: -3, width: '100%', height: 44 })
           .fontSize(FontSize.sm)
           .backgroundColor(this.disabled ? Palette.lineSoft : Palette.cyan)
-          .fontColor(this.disabled ? Palette.inkFaint : Color.White)
+          .fontColor(this.disabled ? Palette.inkFaint : Accent.inkOn(this.disabled ? Palette.lineSoft : Palette.cyan))
           .enabled(!this.disabled)
           .borderRadius(Radius.md)
           // ★★★ 2026-11-03（第 1118 轮）**无障碍：按钮要有"点了会做什么"，不只是"提示"两个字**

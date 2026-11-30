@@ -320,7 +320,7 @@ export struct GDoubleNBack {
             Row({ space: Space.xs }) {
               ForEach([0, 1, 2], (c: number) => {
                 Stack() {
-                Text(this.posSeq.length > 0 && (r * 3 + c) === this.posSeq[this.idx] ? '●' : '').fontSize(FontSize.lg).fontColor('#FFFFFF')
+                Text(this.posSeq.length > 0 && (r * 3 + c) === this.posSeq[this.idx] ? '●' : '').fontSize(FontSize.lg).fontColor(Accent.inkOn(this.posSeq.length > 0 && (r * 3 + c) === this.posSeq[this.idx] ? Palette.orange : this.theme.surfaceAlt))
                 }.layoutWeight(1).aspectRatio(1).backgroundColor(this.posSeq.length > 0 && (r * 3 + c) === this.posSeq[this.idx] ? Palette.orange : this.theme.surfaceAlt)
                 .borderRadius(Radius.sm).animation({ duration: Motion.fast, curve: Motion.snap() })
               }, (c: number) => 'nc' + c)

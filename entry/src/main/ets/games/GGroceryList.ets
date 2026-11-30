@@ -355,7 +355,7 @@ export struct GGroceryList {
 
   @Builder
   ansBtn(label: string, yes: boolean) {
-    Text(label).fontSize(FontSize.md).fontColor('#FFFFFF').textAlign(TextAlign.Center)
+    Text(label).fontSize(FontSize.md).fontColor(Accent.inkOn(yes ? Palette.cyan : Palette.inkSoft)).textAlign(TextAlign.Center)
       .layoutWeight(1).height(Cell.of(52)).backgroundColor(yes ? Palette.cyan : Palette.inkSoft).borderRadius(Radius.md)
       .opacity(this.phase === 1 && this.pick < 0 ? 1 : 0.5).shadow(Shadow.card)
       .animation({ duration: Motion.fast, curve: Motion.snap() })

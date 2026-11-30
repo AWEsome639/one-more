@@ -319,7 +319,7 @@ export struct GSimonSequence {
       }.width('100%')
       Row({ space: Space.sm }) {
         ForEach(ROW_A, (i: number) => { Stack() {
-        Text(PAD_NUM[(i)]).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
+        Text(PAD_NUM[(i)]).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.lit === (i) ? Palette.amber : PAD_COLORS[(i)]))
         }.layoutWeight(1).aspectRatio(1).borderRadius(Radius.lg)
         .backgroundColor(this.lit === (i) ? Palette.amber : PAD_COLORS[(i)])
         .shadow(this.lit === (i) ? Shadow.lifted : Shadow.card)
@@ -343,7 +343,7 @@ export struct GSimonSequence {
         .width('100%').textAlign(TextAlign.Center)
       Row({ space: Space.sm }) {
         ForEach(ROW_B, (i: number) => { Stack() {
-        Text(PAD_NUM[(i)]).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
+        Text(PAD_NUM[(i)]).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.lit === (i) ? Palette.amber : PAD_COLORS[(i)]))
         }.layoutWeight(1).aspectRatio(1).borderRadius(Radius.lg)
         .backgroundColor(this.lit === (i) ? Palette.amber : PAD_COLORS[(i)])
         .shadow(this.lit === (i) ? Shadow.lifted : Shadow.card)

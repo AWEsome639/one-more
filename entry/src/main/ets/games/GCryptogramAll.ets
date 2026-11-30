@@ -301,7 +301,7 @@ export struct GCryptogramAll {
       Row({ space: Space.xs }) {
         ForEach(this.cipher.split(''), (ch: string, i: number) => {
           Stack() {
-          Text((ch)).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
+          Text((ch)).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(Palette.violet))
           }
           .layoutWeight(1).height(Cell.of(46)).backgroundColor(Palette.violet).borderRadius(Radius.sm)
         }, (ch: string, i: number) => 'cc' + i)
