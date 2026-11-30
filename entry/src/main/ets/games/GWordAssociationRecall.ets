@@ -2,7 +2,7 @@
  * 词汇联想 —— 先记 6 组「词—关联词」，再凭记忆把每个词和它的关联词配回来
  * 胜负：6 题里回忆对 ≥ 4 题通关 ｜ 进度：第几题 / 回忆对数 / 剩余秒 / 得分
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -423,7 +423,7 @@ export struct GWordAssociationRecall {
   @Builder
   option(o: Opt, i: number) {
     Text(o.text).fontSize(FontSize.md).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-      .fontColor(this.locked && (this.picked === i || o.ok) ? '#FFFFFF' : this.theme.ink)
+      .fontColor(this.locked && (this.picked === i || o.ok) ? Accent.inkOn(this.locked && o.ok ? Palette.emerald : (this.locked && this.picked === i ? Palette.rose : this.theme.surface)) : this.theme.ink)
       .width('100%').height(Bp.isShort() ? Cell.of(42) : Cell.of(48)).borderRadius(Radius.md).shadow(Shadow.card)
       .backgroundColor(this.locked && o.ok
         ? Palette.emerald : (this.locked && this.picked === i ? Palette.rose : this.theme.surface))

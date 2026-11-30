@@ -2,7 +2,7 @@
  * 多轨计数（id: multi_track_counter）—— 三条轨道各自在涨，凭眼力报总数 📐
  * 3 轮，每轮 +1 轮速；误差 ≤ 2 通关。进度：第几轮 / 题数 / 总分
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -383,7 +383,7 @@ export struct GMultiTrackCounter {
         Button((-1) > 0 ? '+' + String((-1)) : String((-1)))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.lg)
-        .fontColor('#FFFFFF')
+        .fontColor(Accent.inkOn((-1) > 0 ? Palette.amber : Palette.rose))
         .backgroundColor((-1) > 0 ? Palette.amber : Palette.rose)
         .borderRadius(Radius.md)
         .layoutWeight(1)
@@ -398,7 +398,7 @@ export struct GMultiTrackCounter {
         Button((1) > 0 ? '+' + String((1)) : String((1)))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.lg)
-        .fontColor('#FFFFFF')
+        .fontColor(Accent.inkOn((1) > 0 ? Palette.amber : Palette.rose))
         .backgroundColor((1) > 0 ? Palette.amber : Palette.rose)
         .borderRadius(Radius.md)
         .layoutWeight(1)
@@ -413,7 +413,7 @@ export struct GMultiTrackCounter {
         Button((5) > 0 ? '+' + String((5)) : String((5)))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.lg)
-        .fontColor('#FFFFFF')
+        .fontColor(Accent.inkOn((5) > 0 ? Palette.amber : Palette.rose))
         .backgroundColor((5) > 0 ? Palette.amber : Palette.rose)
         .borderRadius(Radius.md)
         .layoutWeight(1)
@@ -430,7 +430,7 @@ export struct GMultiTrackCounter {
       Button(TG2('报数：共 {0} 下', this.answer))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.md)
-        .fontColor('#FFFFFF')
+        .fontColor(Accent.inkOn(this.over ? (this.won ? Palette.emerald : Palette.rose) : Palette.sky))
         .backgroundColor(this.over ? (this.won ? Palette.emerald : Palette.rose) : Palette.sky)
         .borderRadius(Radius.md)
         .width('100%')

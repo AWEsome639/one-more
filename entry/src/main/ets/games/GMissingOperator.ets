@@ -370,7 +370,7 @@ export struct GMissingOperator {
             Text(OPS[kind])
               .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
               .fontColor(this.picked < 0 ? this.theme.ink
-                : (kind === this.ansKind ? '#FFFFFF' : (kind === this.picked ? '#FFFFFF' : this.theme.inkFaint)))
+                : (kind === this.ansKind ? Accent.inkOn(this.picked < 0 ? this.theme.surface : (kind === this.ansKind ? Palette.emerald : (kind === this.picked ? Palette.rose : this.theme.surface))) : (kind === this.picked ? '#FFFFFF' : this.theme.inkFaint)))
               .layoutWeight(1).height(Cell.of(64)).borderRadius(Radius.md).shadow(Shadow.card)
               .backgroundColor(this.picked < 0 ? this.theme.surface
                 : (kind === this.ansKind ? Palette.emerald : (kind === this.picked ? Palette.rose : this.theme.surface)))

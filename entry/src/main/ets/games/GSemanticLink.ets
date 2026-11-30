@@ -1,5 +1,5 @@
 /** 语义连接 —— 沿语义链一环扣一环往下接｜胜负：接通整条 6 词链通关，生命耗尽即失败 */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -345,7 +345,7 @@ export struct GSemanticLink {
 
       Row({ space: Space.sm }) {
         Button(this.opts.length > (0) ? this.opts[(0)] : '')
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Accent.inkOn(this.picked < 0 ? Palette.berry : ((0) === this.ans ? Palette.emerald : ((0) === this.picked ? Palette.rose : this.theme.lineSoft))))
         .backgroundColor(this.picked < 0 ? Palette.berry
         : ((0) === this.ans ? Palette.emerald : ((0) === this.picked ? Palette.rose : this.theme.lineSoft)))
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56))
@@ -357,7 +357,7 @@ export struct GSemanticLink {
         .outline(Tv.focusOutline(this.tvFocus === 'L310'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.pick((0)); }); })
         Button(this.opts.length > (1) ? this.opts[(1)] : '')
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Accent.inkOn(this.picked < 0 ? Palette.berry : ((1) === this.ans ? Palette.emerald : ((1) === this.picked ? Palette.rose : this.theme.lineSoft))))
         .backgroundColor(this.picked < 0 ? Palette.berry
         : ((1) === this.ans ? Palette.emerald : ((1) === this.picked ? Palette.rose : this.theme.lineSoft)))
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56))
@@ -380,7 +380,7 @@ export struct GSemanticLink {
         .width('100%').textAlign(TextAlign.Center)
       Row({ space: Space.sm }) {
         Button(this.opts.length > (2) ? this.opts[(2)] : '')
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Accent.inkOn(this.picked < 0 ? Palette.berry : ((2) === this.ans ? Palette.emerald : ((2) === this.picked ? Palette.rose : this.theme.lineSoft))))
         .backgroundColor(this.picked < 0 ? Palette.berry
         : ((2) === this.ans ? Palette.emerald : ((2) === this.picked ? Palette.rose : this.theme.lineSoft)))
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56))
@@ -392,7 +392,7 @@ export struct GSemanticLink {
         .outline(Tv.focusOutline(this.tvFocus === 'L332'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.pick((2)); }); })
         Button(this.opts.length > (3) ? this.opts[(3)] : '')
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Accent.inkOn(this.picked < 0 ? Palette.berry : ((3) === this.ans ? Palette.emerald : ((3) === this.picked ? Palette.rose : this.theme.lineSoft))))
         .backgroundColor(this.picked < 0 ? Palette.berry
         : ((3) === this.ans ? Palette.emerald : ((3) === this.picked ? Palette.rose : this.theme.lineSoft)))
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56))

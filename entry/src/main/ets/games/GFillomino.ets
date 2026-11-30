@@ -6,7 +6,7 @@
  * 胜负：全部填满且每块大小都对 = 通关；步数用尽 = 失败。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { DemoBar } from '../components/DemoBar';
 import { Demo } from '../core/Demo';
 // ★ 2026-10-30 布局 bug ① 修复：棋盘边长要用 Bp（当前窗口宽/高）反算，不再依赖 aspectRatio
@@ -568,7 +568,7 @@ export struct GFillomino {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
         .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
             .fontSize(FontSize.md)
-            .fontColor('#FFFFFF')
+            .fontColor(Accent.inkOn(Palette.cyan))
             .backgroundColor(Palette.cyan)
             .borderRadius(Radius.md)
             .width(96)

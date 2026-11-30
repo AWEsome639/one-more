@@ -315,7 +315,7 @@ export struct GChalkAndTalk {
           .fontWeight(FontWeight.Bold).fontColor(this.theme.ink).width('100%').textAlign(TextAlign.Center)
         Row({ space: Space.sm }) {
           Button((TG('是')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Accent.inkOn((true) ? Palette.emerald : Palette.rose))
           .backgroundColor((true) ? Palette.emerald : Palette.rose)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.tap(44))
           .enabled(!this.over && !this.sayLock).focusable(Tv.on())
@@ -323,7 +323,7 @@ export struct GChalkAndTalk {
           .onBlur(() => { if (this.tvFocus === 'L308') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L308')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.say((true)); }); }).onClick(() => { Haptics.tap(); this.say((true)); })
           Button((TG('否')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Accent.inkOn((false) ? Palette.emerald : Palette.rose))
           .backgroundColor((false) ? Palette.emerald : Palette.rose)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.tap(44))
           .enabled(!this.over && !this.sayLock).focusable(Tv.on())

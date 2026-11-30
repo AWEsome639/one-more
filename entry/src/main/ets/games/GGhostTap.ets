@@ -5,7 +5,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -359,7 +359,7 @@ export struct GGhostTap {
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor('#FFFFFF')
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.lime))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.lime)
         .borderRadius(Radius.md).width('100%').height(Space.xxxl)
         .focusable(Tv.on())

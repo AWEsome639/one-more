@@ -8,7 +8,7 @@
  * 胜负：三条全满足 = 通关；步数用尽 = 失败。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { DemoBar } from '../components/DemoBar';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
@@ -702,7 +702,7 @@ export struct GHitori {
           .enabled(false)
         Button(TG('提示'))
           .fontSize(FontSize.sm)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
           .width(64)
@@ -739,7 +739,7 @@ export struct GHitori {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
           .width(96)

@@ -2,7 +2,7 @@
  * 乱序解码 —— 每个词只保留首尾字母，中间打乱；靠语感读出原句，再选出正确的一句
  * 胜负：6 句里读对 ≥ 4 句通关 ｜ 进度：第几句 / 读对数 / 得分
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -352,7 +352,7 @@ export struct GTypoglycemiaDecoder {
   @Builder
   option(text: string, i: number) {
     Text(text).fontSize(FontSize.sm).textAlign(TextAlign.Start).maxLines(3).textOverflow({ overflow: TextOverflow.Ellipsis })
-      .fontColor(this.locked && (this.picked === i || this.opts[i] === this.cur().text) ? '#FFFFFF' : this.theme.ink)
+      .fontColor(this.locked && (this.picked === i || this.opts[i] === this.cur().text) ? Accent.inkOn(this.locked && this.opts[i] === this.cur().text ? Palette.emerald : (this.locked && this.picked === i ? Palette.rose : this.theme.surface)) : this.theme.ink)
       .width('100%').padding(Space.sm).borderRadius(Radius.md).shadow(Shadow.card)
       .backgroundColor(this.locked && this.opts[i] === this.cur().text
         ? Palette.emerald : (this.locked && this.picked === i ? Palette.rose : this.theme.surface))

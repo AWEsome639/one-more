@@ -6,7 +6,7 @@
  * 进度：已填 x/100 ／ 冲突 x/3 ／ 得分
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { DemoBar } from '../components/DemoBar';
 import { Demo } from '../core/Demo';
@@ -702,7 +702,7 @@ export struct GTennerGrid {
       Row({ space: Space.md }) {
         Button(TG('提示'))
           .fontSize(FontSize.sm)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
           .layoutWeight(1)
@@ -719,7 +719,7 @@ export struct GTennerGrid {
           : (this.demoId >= 0 ? TG('演示中…') : (this.autoId >= 0 ? TG('停代打') : TG('AI 代打'))))
           .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
           // ★ 2026-11-29（视觉审计 #13）：原来固定 96vp，与「提示」形成 6:1 的窄条。
@@ -742,7 +742,7 @@ export struct GTennerGrid {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.berry))
           .backgroundColor(Palette.berry)
           .borderRadius(Radius.md)
           .layoutWeight(1)

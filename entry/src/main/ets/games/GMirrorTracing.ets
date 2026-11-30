@@ -3,7 +3,7 @@
  * 胜负：3 关全部画完 ⇒ 通关；笔数耗尽 ⇒ 失败（可以「擦掉」反悔）
  * 进度：第几关 / 点中格数 / 剩余笔数
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -512,7 +512,7 @@ export struct GMirrorTracing {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
         .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.violet))
           .backgroundColor(this.over && !this.won ? Palette.rose : Palette.violet)
           .borderRadius(Radius.md)
           .width('100%')

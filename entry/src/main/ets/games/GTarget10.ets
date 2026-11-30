@@ -328,7 +328,7 @@ export struct GTarget10 {
             ForEach([0, 1, 2, 3], (c: number) => {
               Stack() {
               Text(this.tiles[(r * COLS + c)] === 0 ? '' : String(this.tiles[(r * COLS + c)])).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold)
-              .fontColor(this.sel === (r * COLS + c) ? '#FFFFFF' : this.theme.ink)
+              .fontColor(this.sel === (r * COLS + c) ? Accent.inkOn(this.tiles[(r * COLS + c)] === 0 ? this.theme.bg : (this.sel === (r * COLS + c) ? Palette.orange : this.theme.surfaceAlt)) : this.theme.ink)
               }.layoutWeight(1).aspectRatio(1).backgroundColor(this.tiles[(r * COLS + c)] === 0
               ? this.theme.bg
               : (this.sel === (r * COLS + c) ? Palette.orange : this.theme.surfaceAlt))

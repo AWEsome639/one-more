@@ -344,7 +344,7 @@ export struct GBlockCount3d {
       Row({ space: Space.sm }) {
         ForEach(this.optIdx, (i: number) => {
           Text(LETTERS[(i)] + '. ' + this.opts[(i)]).fontSize(FontSize.md).fontWeight(FontWeight.Bold)
-          .fontColor(this.picked >= 0 && ((i) === this.ansIdx || (i) === this.picked) ? '#FFFFFF' : this.theme.ink)
+          .fontColor(this.picked >= 0 && ((i) === this.ansIdx || (i) === this.picked) ? Accent.inkOn(this.picked < 0 ? this.theme.surface : ((i) === this.ansIdx ? Palette.emerald : ((i) === this.picked ? Palette.rose : this.theme.surface))) : this.theme.ink)
           .textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(56))
           .backgroundColor(this.picked < 0 ? this.theme.surface
           : ((i) === this.ansIdx ? Palette.emerald : ((i) === this.picked ? Palette.rose : this.theme.surface)))

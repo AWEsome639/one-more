@@ -8,7 +8,7 @@
  * 操作：点第一格 → 点对角格圈出矩形；点已圈好的格子即撤销该矩形
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
@@ -816,7 +816,7 @@ export struct GShikaku {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.violet))
           .backgroundColor(Palette.violet)
           .borderRadius(Radius.md)
           .width(96)

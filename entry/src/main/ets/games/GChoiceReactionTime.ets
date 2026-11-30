@@ -2,7 +2,7 @@
  * 选择反应 —— 数字一亮就按「奇」或「偶」，测平均反应时
  * 胜负：10 题平均 < 900ms 且答错不超过 1 次 ⇒ 通关；进度：题号 / 平均 / 最快
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -303,7 +303,7 @@ export struct GChoiceReactionTime {
         // ★ 演示条（共用组件；未演示时高度为 0，不占位）
 
         Button(TG('奇'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xxl).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xxl).fontColor(Accent.inkOn(this.pick === 0 ? Palette.primaryDeep : Palette.orange))
           .backgroundColor(this.pick === 0 ? Palette.primaryDeep : Palette.orange)
           .borderRadius(Radius.lg).layoutWeight(1).height(Cell.of(78)).opacity(this.live ? 1 : 0.55)
           .scale({ x: this.pick === 0 ? Motion.pressScale : 1, y: this.pick === 0 ? Motion.pressScale : 1 })
@@ -315,7 +315,7 @@ export struct GChoiceReactionTime {
           .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer(false); }); })
           .onClick(() => { Haptics.tap(); this.answer(false); })
         Button(TG('偶'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xxl).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xxl).fontColor(Accent.inkOn(this.pick === 1 ? Palette.primaryDeep : Palette.sky))
           .backgroundColor(this.pick === 1 ? Palette.primaryDeep : Palette.sky)
           .borderRadius(Radius.lg).layoutWeight(1).height(Cell.of(78)).opacity(this.live ? 1 : 0.55)
           .scale({ x: this.pick === 1 ? Motion.pressScale : 1, y: this.pick === 1 ? Motion.pressScale : 1 })
@@ -330,7 +330,7 @@ export struct GChoiceReactionTime {
       Button(this.over ? TG('再来一局') : TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.orange))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.orange)
         .borderRadius(Radius.md).width('100%').height(Bp.isShort() ? Cell.of(40) : Cell.tap(40)).focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L326'; })

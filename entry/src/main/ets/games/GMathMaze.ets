@@ -7,7 +7,7 @@
  * 出题：先随机开一条通路，把通路上的数字之和当目标 ⇒ 保证一定有解。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -672,7 +672,7 @@ export struct GMathMaze {
         Button(this.over ? (this.won ? TG('已通关 🎉') : TG('已结束')) : TG('重开一题'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(Palette.orange))
           .backgroundColor(Palette.orange)
           .borderRadius(Radius.md)
           .layoutWeight(1)

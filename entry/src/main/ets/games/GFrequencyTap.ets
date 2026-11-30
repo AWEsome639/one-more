@@ -6,7 +6,7 @@ import { Hint, HintResult } from '../ai/Hint';
 import { Bp } from '../core/Bp';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -363,7 +363,7 @@ export struct GFrequencyTap {
 
       Button(this.phase === 0 ? TG('开始') : (this.phase === 2 ? TG('再来一局') : TG('重开')))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor('#FFFFFF')
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.berry))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.berry)
         .borderRadius(Radius.md).width('100%').height(Space.xxxl)
         .focusable(Tv.on())

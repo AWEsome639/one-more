@@ -3,7 +3,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -300,7 +300,7 @@ export struct GLetterGridSwapper {
             ForEach(this.rowIdx(), (c: number) => {
               Text(this.tiles.length > (r * this.diffTotal + c) ? this.tiles[(r * this.diffTotal + c)] : '')
               .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-              .fontColor(this.sel === (r * this.diffTotal + c) ? '#FFFFFF' : this.theme.ink).layoutWeight(1).aspectRatio(1)
+              .fontColor(this.sel === (r * this.diffTotal + c) ? Accent.inkOn(this.sel === (r * this.diffTotal + c) ? Palette.amber : this.theme.surface) : this.theme.ink).layoutWeight(1).aspectRatio(1)
               .backgroundColor(this.sel === (r * this.diffTotal + c) ? Palette.amber : this.theme.surface)
               .borderRadius(Radius.md).shadow(Shadow.card)
               .scale({ x: this.pressed === (r * this.diffTotal + c) ? Motion.pressScale : 1, y: this.pressed === (r * this.diffTotal + c) ? Motion.pressScale : 1 })

@@ -6,7 +6,7 @@
  * 算理：末尾添一个 0 = 乘一次 b；添 k 个 = 乘 b^k。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -528,7 +528,7 @@ export struct GBaseShift {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.md)
-        .fontColor(Color.White)
+        .fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.cyan))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.cyan).animation({ duration: Motion.fast, curve: Motion.snap() })
         .borderRadius(Radius.md)
         .width('100%')

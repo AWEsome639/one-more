@@ -2,7 +2,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -329,7 +329,7 @@ export struct GNegativeSpaceDetection {
       // ★ 2026-11-09：矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor('#FFFFFF').borderRadius(Radius.md).width('100%').height(Bp.isShort() ? Cell.of(40) : Cell.tap(40))
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.violet)).borderRadius(Radius.md).width('100%').height(Bp.isShort() ? Cell.of(40) : Cell.tap(40))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.violet)
         .onClick(() => { Haptics.tap(); this.reset(); })
         .focusable(Tv.on())
@@ -359,7 +359,7 @@ export struct GNegativeSpaceDetection {
   optBtn(k: number) {
     Text(this.opts.length > k ? this.opts[k].icon + ' ' + this.opts[k].name : '')
       .fontSize(FontSize.md).textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(48))
-      .fontColor(this.pick === k ? '#FFFFFF' : this.theme.ink)
+      .fontColor(this.pick === k ? Accent.inkOn(this.pick === k ? Palette.violet : this.theme.surface) : this.theme.ink)
       .backgroundColor(this.pick === k ? Palette.violet : this.theme.surface).borderRadius(Radius.md)
       .opacity(this.pick >= 0 && this.pick !== k ? 0.45 : 1).shadow(Shadow.card)
       .animation({ duration: Motion.fast, curve: Motion.snap() })

@@ -526,7 +526,7 @@ export struct GCountdownMath {
         ForEach([0, 1, 2, 3], (i: number) => {
           Stack() {
           Text(this.used[(i)] ? '·' : String(this.round.nums[(i)] ?? 0)).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold)
-          .fontColor(this.used[(i)] ? this.theme.inkFaint : (this.sel === (i) ? '#FFFFFF' : this.theme.ink))
+          .fontColor(this.used[(i)] ? this.theme.inkFaint : (this.sel === (i) ? Accent.inkOn(this.sel === (i) ? Palette.sky : this.theme.surfaceAlt) : this.theme.ink))
           }.layoutWeight(1).aspectRatio(1).backgroundColor(this.sel === (i) ? Palette.sky : this.theme.surfaceAlt)
           .borderRadius(Radius.md).animation({ duration: Motion.fast, curve: Motion.snap() })
           .focusable(Tv.on())
@@ -545,7 +545,7 @@ export struct GCountdownMath {
 
       Row({ space: Space.sm }) {
         Button(('+'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor(this.opSign === ('+') ? '#FFFFFF' : this.theme.ink)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor(this.opSign === ('+') ? Accent.inkOn(this.opSign === ('+') ? Palette.violet : this.theme.surface) : this.theme.ink)
         .backgroundColor(this.opSign === ('+') ? Palette.violet : this.theme.surface).borderRadius(Radius.md)
         .layoutWeight(1).height(Bp.isShort() ? Cell.of(30) : Cell.of(52))   // ★ 2026-11-18（判据 2907/2916）：矮屏下 44vp→25vp，让出约 57px
         //   给底部操作条（实测占 y=1501..1600、提示按钮被手势条盖）。.enabled(!this.over).focusable(Tv.on())
@@ -561,7 +561,7 @@ export struct GCountdownMath {
         this.tip = TG2('运算符 {0}，再点一个数字', ('+'));
         })
         Button(('-'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor(this.opSign === ('-') ? '#FFFFFF' : this.theme.ink)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor(this.opSign === ('-') ? Accent.inkOn(this.opSign === ('-') ? Palette.violet : this.theme.surface) : this.theme.ink)
         .backgroundColor(this.opSign === ('-') ? Palette.violet : this.theme.surface).borderRadius(Radius.md)
         .layoutWeight(1).height(Bp.isShort() ? Cell.of(30) : Cell.of(52)).enabled(!this.over).focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L547'; })
@@ -576,7 +576,7 @@ export struct GCountdownMath {
         this.tip = TG2('运算符 {0}，再点一个数字', ('-'));
         })
         Button(('x'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor(this.opSign === ('x') ? '#FFFFFF' : this.theme.ink)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor(this.opSign === ('x') ? Accent.inkOn(this.opSign === ('x') ? Palette.violet : this.theme.surface) : this.theme.ink)
         .backgroundColor(this.opSign === ('x') ? Palette.violet : this.theme.surface).borderRadius(Radius.md)
         .layoutWeight(1).height(Bp.isShort() ? Cell.of(30) : Cell.of(52)).enabled(!this.over).focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L559'; })
@@ -591,7 +591,7 @@ export struct GCountdownMath {
         this.tip = TG2('运算符 {0}，再点一个数字', ('x'));
         })
         Button(('/'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor(this.opSign === ('/') ? '#FFFFFF' : this.theme.ink)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor(this.opSign === ('/') ? Accent.inkOn(this.opSign === ('/') ? Palette.violet : this.theme.surface) : this.theme.ink)
         .backgroundColor(this.opSign === ('/') ? Palette.violet : this.theme.surface).borderRadius(Radius.md)
         .layoutWeight(1).height(Bp.isShort() ? Cell.of(30) : Cell.of(52)).enabled(!this.over).focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L571'; })

@@ -6,7 +6,7 @@
  * 进度：已放 x/总 ／ 违规 x/3 ／ 得分
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -700,7 +700,7 @@ export struct GTentsAndTrees {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.md)
-        .fontColor('#FFFFFF')
+        .fontColor(Accent.inkOn(Palette.emerald))
         .backgroundColor(Palette.emerald)
         .borderRadius(Radius.md)
         .width('100%')

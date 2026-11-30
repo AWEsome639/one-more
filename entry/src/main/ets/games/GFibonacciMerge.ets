@@ -343,7 +343,7 @@ export struct GFibonacciMerge {
         ForEach(this.slots, (i: number) => {
           Stack() {
           Text(String(this.cells[(i)])).fontSize(FontSize.xl).fontWeight(FontWeight.Bold)
-          .fontColor(this.sel === (i) ? '#FFFFFF' : this.theme.ink)
+          .fontColor(this.sel === (i) ? Accent.inkOn(this.sel === (i) ? Palette.violet : this.theme.surface) : this.theme.ink)
           }.layoutWeight(1).height(Cell.of(72)).backgroundColor(this.sel === (i) ? Palette.violet : this.theme.surface)
           .borderRadius(Radius.md).shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() })
           // ★ 2026-10-15 补动画：ForEach 重建的元素加 transition（否则是硬切）

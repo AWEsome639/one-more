@@ -3,7 +3,7 @@
  * 胜负：24 题答对 ≥ 16 通关，错满 6 题判负　｜　进度：题号 / 答对 / 错误
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -301,7 +301,7 @@ export struct GColorWordMatchUp {
 
       Row({ space: Space.sm }) {
         Button((TG('✅ 一致')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn((true) ? Palette.emerald : Palette.sky))
         .backgroundColor((true) ? Palette.emerald : Palette.sky)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(52)).enabled(!this.over)
         .focusable(Tv.on())
@@ -311,7 +311,7 @@ export struct GColorWordMatchUp {
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer((true)); }); })
         .onClick(() => { Haptics.tap(); this.answer((true)); })
         Button((TG('❌ 不一致')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn((false) ? Palette.emerald : Palette.sky))
         .backgroundColor((false) ? Palette.emerald : Palette.sky)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(52)).enabled(!this.over)
         .focusable(Tv.on())

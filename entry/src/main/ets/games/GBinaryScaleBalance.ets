@@ -10,7 +10,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -422,7 +422,7 @@ export struct GBinaryScaleBalance {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.md)
-        .fontColor(Color.White)
+        .fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.berry))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.berry)
         .borderRadius(Radius.md)
         .width('100%')
@@ -503,7 +503,7 @@ export struct GBinaryScaleBalance {
         .fontColor(this.on[i] ? '#FFFFFF' : this.theme.inkFaint)
       Text(String(WEIGHTS[i]))
         .fontSize(FontSize.sm)
-        .fontColor(this.on[i] ? '#FFFFFF' : this.theme.ink)
+        .fontColor(this.on[i] ? Accent.inkOn(this.on[i] ? Palette.berry : this.theme.surface) : this.theme.ink)
     }
     .layoutWeight(1)
     .justifyContent(FlexAlign.Center)

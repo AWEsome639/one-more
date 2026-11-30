@@ -311,7 +311,7 @@ export struct GBinaryMatrixRankAll {
           ForEach(this.rowIdx(), (c: number) => {
           Text(String(this.m[((r)) * this.diffTotal + (c)])).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
           .textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(30))
-          .fontColor(this.m[((r)) * this.diffTotal + (c)] === 1 ? '#FFFFFF' : this.theme.inkFaint)
+          .fontColor(this.m[((r)) * this.diffTotal + (c)] === 1 ? Accent.inkOn(this.m[((r)) * this.diffTotal + (c)] === 1 ? Palette.amber : this.theme.surface) : this.theme.inkFaint)
           .backgroundColor(this.m[((r)) * this.diffTotal + (c)] === 1 ? Palette.amber : this.theme.surface)
           .borderRadius(Radius.xs).animation({ duration: Motion.fast, curve: Motion.snap() })
           }, (c: number) => 'mc' + (r) + '-' + c)
@@ -336,7 +336,7 @@ export struct GBinaryMatrixRankAll {
       Row({ space: Space.xs }) {
         ForEach(this.ranks, (v: number) => {
           Text(String((v))).fontSize(FontSize.md).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-          .fontColor(this.picked >= 0 && ((v) === this.realRank || (v) === this.picked) ? '#FFFFFF' : this.theme.ink)
+          .fontColor(this.picked >= 0 && ((v) === this.realRank || (v) === this.picked) ? Accent.inkOn(this.picked < 0 ? this.theme.surface : ((v) === this.realRank ? Palette.emerald : ((v) === this.picked ? Palette.rose : this.theme.surface))) : this.theme.ink)
           .layoutWeight(1).height(Cell.of(48))
           .backgroundColor(this.picked < 0 ? this.theme.surface
           : ((v) === this.realRank ? Palette.emerald : ((v) === this.picked ? Palette.rose : this.theme.surface)))

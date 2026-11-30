@@ -2,7 +2,7 @@
  * 符号逻辑（symbol_logic）—— 符号代数：由两条线索推出第一个符号是几（加/减题型）
  * 胜负：8 题答对 ≥6 ⇒ 通关；进度：题号 / 答对 / 题型
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -323,7 +323,7 @@ export struct GSymbolLogic {
       Row({ space: Space.sm }) {
         ForEach(OPT4, (i: number) => {
           Text(String(this.opts[(i)])).fontSize(FontSize.xl).fontWeight(FontWeight.Bold)
-          .fontColor(this.pick === (i) ? '#FFFFFF' : this.theme.ink)
+          .fontColor(this.pick === (i) ? Accent.inkOn(this.pick === (i) ? Palette.lime : this.theme.surfaceAlt) : this.theme.ink)
           .textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(60)).backgroundColor(this.pick === (i) ? Palette.lime : this.theme.surfaceAlt)
           .borderRadius(Radius.md).shadow(Shadow.card).scale({ x: this.pick === (i) ? Motion.pressScale : 1, y: this.pick === (i) ? Motion.pressScale : 1 })
           .animation({ duration: Motion.fast, curve: Motion.snap() }).onClick(() => { Haptics.tick(); this.answer((i)); })
@@ -342,7 +342,7 @@ export struct GSymbolLogic {
       Button(this.over ? TG('再来一局') : TG('重开'))
       // ★ 2026-11-09：矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.lime))
         .backgroundColor(Palette.lime).borderRadius(Radius.md).width('100%').height(Cell.of(46)).onClick(() => { Haptics.tap(); this.reset(); })
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L326'; })

@@ -2,7 +2,7 @@
  *  玩法：点两个数字块交换它们。过关判据：60 秒内改对 ≥ 5 个等式
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -425,7 +425,7 @@ export struct GDigitSwapEq {
             Text((this.puz.tokens[i]).ch).fontSize(FontSize.xxl).fontColor(this.theme.inkSoft).width(Space.xxl).textAlign(TextAlign.Center)
             } else {
             Text((this.puz.tokens[i]).ch).fontSize(FontSize.xl).fontWeight(FontWeight.Bold)
-            .fontColor(this.pickA === (this.puz.tokens[i]).pos ? '#FFFFFF' : this.theme.ink).textAlign(TextAlign.Center)
+            .fontColor(this.pickA === (this.puz.tokens[i]).pos ? Accent.inkOn(this.pickA === (this.puz.tokens[i]).pos ? Palette.lime : this.theme.surfaceAlt) : this.theme.ink).textAlign(TextAlign.Center)
             .width(Space.xxxl).height(Space.xxxl)
             .backgroundColor(this.pickA === (this.puz.tokens[i]).pos ? Palette.lime : this.theme.surfaceAlt).borderRadius(Radius.xs)
             .animation({ duration: Motion.fast, curve: Motion.snap() }).focusable(Tv.on())
@@ -459,7 +459,7 @@ export struct GDigitSwapEq {
         Button(TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.lime))
           .backgroundColor(Palette.lime).borderRadius(Radius.md).width(120).height(Cell.tap(44)).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L449'; })
           .onBlur(() => { if (this.tvFocus === 'L449') { this.tvFocus = ''; } })

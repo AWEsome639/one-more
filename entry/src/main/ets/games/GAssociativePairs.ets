@@ -2,7 +2,7 @@
  * 联想配对 —— 给出一个词，从四个词里挑出跟它成对的那个
  * 胜负：8 题拿满 600 分以上 ⇒ 通关；进度：题号 / 连对 / 用时
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -334,7 +334,7 @@ export struct GAssociativePairs {
         Text(this.stem.a).fontSize(FontSize.xxxl).fontWeight(FontWeight.Bold).fontColor(Palette.teal)
       }.width('100%').padding(Space.lg).backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card)
       Column({ space: Space.sm }) { Text(this.opts[(0)].w).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-      .fontColor(this.pick === (0) ? '#FFFFFF' : this.theme.ink).textAlign(TextAlign.Center)
+      .fontColor(this.pick === (0) ? Accent.inkOn(this.pick === (0) ? (this.opts[(0)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt) : this.theme.ink).textAlign(TextAlign.Center)
       .width('100%').height(Bp.isShort() ? Cell.of(28) : Cell.tap(32))
       .backgroundColor(this.pick === (0) ? (this.opts[(0)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt)
       .borderRadius(Radius.md).shadow(Shadow.card)
@@ -346,7 +346,7 @@ export struct GAssociativePairs {
       .outline(Tv.focusOutline(this.tvFocus === 'L336'))
       .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.answer((0)); }); })
       .onClick(() => { Haptics.tick(); this.answer((0)); }); Text(this.opts[(1)].w).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-      .fontColor(this.pick === (1) ? '#FFFFFF' : this.theme.ink).textAlign(TextAlign.Center)
+      .fontColor(this.pick === (1) ? Accent.inkOn(this.pick === (1) ? (this.opts[(1)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt) : this.theme.ink).textAlign(TextAlign.Center)
       .width('100%').height(Bp.isShort() ? Cell.of(28) : Cell.tap(32))
       .backgroundColor(this.pick === (1) ? (this.opts[(1)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt)
       .borderRadius(Radius.md).shadow(Shadow.card)
@@ -358,7 +358,7 @@ export struct GAssociativePairs {
       .outline(Tv.focusOutline(this.tvFocus === 'L346'))
       .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.answer((1)); }); })
       .onClick(() => { Haptics.tick(); this.answer((1)); }); Text(this.opts[(2)].w).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-      .fontColor(this.pick === (2) ? '#FFFFFF' : this.theme.ink).textAlign(TextAlign.Center)
+      .fontColor(this.pick === (2) ? Accent.inkOn(this.pick === (2) ? (this.opts[(2)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt) : this.theme.ink).textAlign(TextAlign.Center)
       .width('100%').height(Bp.isShort() ? Cell.of(28) : Cell.tap(32))
       .backgroundColor(this.pick === (2) ? (this.opts[(2)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt)
       .borderRadius(Radius.md).shadow(Shadow.card)
@@ -370,7 +370,7 @@ export struct GAssociativePairs {
       .outline(Tv.focusOutline(this.tvFocus === 'L356'))
       .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.answer((2)); }); })
       .onClick(() => { Haptics.tick(); this.answer((2)); }); Text(this.opts[(3)].w).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-      .fontColor(this.pick === (3) ? '#FFFFFF' : this.theme.ink).textAlign(TextAlign.Center)
+      .fontColor(this.pick === (3) ? Accent.inkOn(this.pick === (3) ? (this.opts[(3)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt) : this.theme.ink).textAlign(TextAlign.Center)
       .width('100%').height(Bp.isShort() ? Cell.of(28) : Cell.tap(32))
       .backgroundColor(this.pick === (3) ? (this.opts[(3)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt)
       .borderRadius(Radius.md).shadow(Shadow.card)
@@ -388,7 +388,7 @@ export struct GAssociativePairs {
       Button(this.over ? TG('再来一局') : TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.teal))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.teal)
         .borderRadius(Radius.md).width('100%').height(Bp.isShort() ? Cell.of(28) : Cell.tap(32)).focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L375'; })

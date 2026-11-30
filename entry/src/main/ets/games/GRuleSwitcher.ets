@@ -2,7 +2,7 @@
  * 规则切换器 —— 🧠 规则每 3 题在「奇偶」与「大小」之间换一次，快速判断（id: rule_switcher）
  * 胜负：15 题答对 ≥ 12 且平均 < 1600ms ⇒ 通关；进度：题号/15 · 答对 · 平均
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -291,7 +291,7 @@ export struct GRuleSwitcher {
         }.layoutWeight(1).padding(Space.xs).backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
       }.width('100%')
       Text(this.rule === 0 ? TG('规则：看奇偶') : TG('规则：比 50 大小')).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
-        .fontSize(FontSize.md).minFontSize(11).maxFontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor('#FFFFFF').textAlign(TextAlign.Center)
+        .fontSize(FontSize.md).minFontSize(11).maxFontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.rule === 0 ? Palette.sky : Palette.violet)).textAlign(TextAlign.Center)
         .width('100%').height(Cell.of(40)).borderRadius(Radius.full)
         .backgroundColor(this.rule === 0 ? Palette.sky : Palette.violet)
         .animation({ duration: Motion.base, curve: Motion.snap() })
@@ -302,7 +302,7 @@ export struct GRuleSwitcher {
         .backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card)
       Row({ space: Space.md }) {
         Button((this.rule === 0 ? TG('奇') : TG('大')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xxl).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xxl).fontColor(Accent.inkOn(this.pick === (0) && (0) !== this.need() ? Palette.primaryDeep : Palette.sky))
         .backgroundColor(this.pick === (0) && (0) !== this.need() ? Palette.primaryDeep : Palette.sky)
         .borderRadius(Radius.lg).layoutWeight(1).height(Cell.of(80))
         .scale({ x: this.pick === (0) ? Motion.pressScale : 1, y: this.pick === (0) ? Motion.pressScale : 1 })
@@ -314,7 +314,7 @@ export struct GRuleSwitcher {
         .outline(Tv.focusOutline(this.tvFocus === 'L307', Radius.lg))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer((0)); }); })
         Button((this.rule === 0 ? TG('偶') : TG('小')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xxl).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xxl).fontColor(Accent.inkOn(this.pick === (1) && (1) !== this.need() ? Palette.primaryDeep : Palette.sky))
         .backgroundColor(this.pick === (1) && (1) !== this.need() ? Palette.primaryDeep : Palette.sky)
         .borderRadius(Radius.lg).layoutWeight(1).height(Cell.of(80))
         .scale({ x: this.pick === (1) ? Motion.pressScale : 1, y: this.pick === (1) ? Motion.pressScale : 1 })
@@ -331,7 +331,7 @@ export struct GRuleSwitcher {
       Button(this.over ? TG('再来一局') : TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.sky))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.sky)
         .borderRadius(Radius.md).width('100%').height(Bp.isShort() ? Cell.of(40) : Cell.tap(40)).onClick(() => { Haptics.tap(); this.reset(); })
         .focusable(Tv.on())

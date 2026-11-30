@@ -6,7 +6,7 @@
  * 胜负：8 题答对 ≥ 5 题 = 通关
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -420,7 +420,7 @@ export struct GMandelbrot {
         Row({ space: Space.md }) {
           Button(TG('在集合内'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-            .fontSize(FontSize.md).fontColor(Color.White)
+            .fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.violet))
             .backgroundColor(Palette.violet).borderRadius(Radius.md)
             .layoutWeight(1).height(Cell.tap(44))
             .enabled(!this.over)
@@ -435,7 +435,7 @@ export struct GMandelbrot {
             })
           Button(TG('在集合外'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-            .fontSize(FontSize.md).fontColor(Color.White)
+            .fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.orange))
             .backgroundColor(Palette.orange).borderRadius(Radius.md)
             .layoutWeight(1).height(Cell.tap(44))
             .enabled(!this.over)

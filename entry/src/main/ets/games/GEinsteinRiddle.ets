@@ -4,7 +4,7 @@
  * 线索每局随机生成（都真实成立），并用穷举求解器保证"有且只有一个解"
  * 胜负：解开 1 题即通关（看提示扣 100 分）　进度：步数 / 线索条数
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -379,7 +379,7 @@ export struct GEinsteinRiddle {
     Stack() {
       Text(this.grid[i] < 0 ? '?' : PETS[this.grid[i]])
         .fontSize(this.grid[i] < 0 ? FontSize.xl : FontSize.xxl)
-        .fontColor(this.grid[i] < 0 ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.grid[i] < 0 ? this.theme.inkFaint : Accent.inkOn(this.grid[i] < 0 ? this.theme.surfaceAlt : Palette.orange))
     }
     .layoutWeight(1).height(Cell.of(56))
     .backgroundColor(this.grid[i] < 0 ? this.theme.surfaceAlt : Palette.orange)

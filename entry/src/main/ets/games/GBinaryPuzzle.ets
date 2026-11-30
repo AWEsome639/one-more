@@ -10,7 +10,7 @@
  * 契约：@Prop theme / @Prop @Watch('onRestart') restartToken / onFinish(r)
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { Sec } from '../core/I18n';
 import { DemoBar } from '../components/DemoBar';
 import { Demo } from '../core/Demo';
@@ -801,7 +801,7 @@ export struct GBinaryPuzzle {
           // ★ 2026-11-09：矮屏不渲染页内「提示」（`HintBar` 已有同名入口，判据 1859/1867）
           .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
           .fontSize(FontSize.sm)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
           .height(44)
@@ -862,7 +862,7 @@ export struct GBinaryPuzzle {
         Button(TG('换一题'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.sm)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
           .layoutWeight(1)

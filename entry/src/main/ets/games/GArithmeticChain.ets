@@ -2,7 +2,7 @@
  *  玩法：从起始数出发依次点运算符，≤ 4 步落到目标数。过关判据：5 关过 4 关
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { DemoBar } from '../components/DemoBar';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
@@ -478,7 +478,7 @@ export struct GArithmeticChain {
       Row({ space: Space.sm }) {
         Button(TG('提示'))
           .fontSize(FontSize.sm)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
           // ★ 2026-11-21（判据 3109）：竖屏横向溢出 —— 这一行是「提示 + AI 代打(96) + 重开(120)」，
@@ -500,7 +500,7 @@ export struct GArithmeticChain {
           : (this.demoId >= 0 ? TG('演示中…') : (this.autoId >= 0 ? TG('停代打') : TG('AI 代打'))))
           .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
           .width(96)
@@ -519,7 +519,7 @@ export struct GArithmeticChain {
         Button(TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.rose))
           .backgroundColor(Palette.rose).borderRadius(Radius.md).width(120).height(Cell.of(Bp.height < 600 ? 36 : 44)).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L476'; })
           .onBlur(() => { if (this.tvFocus === 'L476') { this.tvFocus = ''; } })

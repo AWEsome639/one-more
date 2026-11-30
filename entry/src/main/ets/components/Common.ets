@@ -1426,7 +1426,7 @@ build() {
             Text('✓')
               .accessibilityLevel('no')
               .fontSize(FontSize.micro)
-              .fontColor(Color.White)
+              .fontColor(Accent.inkOn(Palette.emerald))
               .backgroundColor(Palette.emerald)
               .borderRadius(Radius.full)
               .width(16).height(16)

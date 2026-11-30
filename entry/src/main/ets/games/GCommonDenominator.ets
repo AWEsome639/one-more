@@ -6,7 +6,7 @@
  * 胜负：8 题里答对 ≥6 ⇒ 通关；否则失败。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -467,7 +467,7 @@ export struct GCommonDenominator {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.md)
-        .fontColor(Color.White)
+        .fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.violet))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.violet).animation({ duration: Motion.fast, curve: Motion.snap() })
         .borderRadius(Radius.md)
         .width('100%')

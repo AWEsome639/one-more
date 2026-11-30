@@ -9,7 +9,7 @@
  * 胜负：三条全部满足 ⇒ 通关；步数用尽 ⇒ 失败。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -744,7 +744,7 @@ export struct GKurodoko {
       Button(this.over ? (this.won ? TG('已通关 🎉') : TG('已结束')) : TG('重开一题'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.md)
-        .fontColor(Color.White)
+        .fontColor(Accent.inkOn(Palette.teal))
         .backgroundColor(Palette.teal)
         .borderRadius(Radius.md)
         .width('100%')

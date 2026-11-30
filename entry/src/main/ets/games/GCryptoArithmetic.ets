@@ -5,7 +5,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -429,7 +429,7 @@ export struct GCryptoArithmetic {
         Row({ space: Space.xs }) {
           Stack() {
           Text(this.slots[(0)] < 0 ? this.letterAt((0)) : String(this.slots[(0)])).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold)
-          .fontColor(this.slots[(0)] < 0 ? this.theme.inkFaint : (this.sel === (0) ? '#FFFFFF' : this.theme.ink))
+          .fontColor(this.slots[(0)] < 0 ? this.theme.inkFaint : (this.sel === (0) ? Accent.inkOn(this.sel === (0) ? Palette.violet : this.theme.surfaceAlt) : this.theme.ink))
           }.layoutWeight(1).height(Cell.of(52)).backgroundColor(this.sel === (0) ? Palette.violet : this.theme.surfaceAlt)
           .borderRadius(Radius.md).animation({ duration: Motion.fast, curve: Motion.snap() })
           .focusable(Tv.on())
@@ -440,7 +440,7 @@ export struct GCryptoArithmetic {
           .onClick(() => { Haptics.tick(); if (!this.over) { this.sel = (0); this.tip = TG2('给 {0} 选数字', this.letterAt((0))); } })
           Stack() {
           Text(this.slots[(1)] < 0 ? this.letterAt((1)) : String(this.slots[(1)])).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold)
-          .fontColor(this.slots[(1)] < 0 ? this.theme.inkFaint : (this.sel === (1) ? '#FFFFFF' : this.theme.ink))
+          .fontColor(this.slots[(1)] < 0 ? this.theme.inkFaint : (this.sel === (1) ? Accent.inkOn(this.sel === (1) ? Palette.violet : this.theme.surfaceAlt) : this.theme.ink))
           }.layoutWeight(1).height(Cell.of(52)).backgroundColor(this.sel === (1) ? Palette.violet : this.theme.surfaceAlt)
           .borderRadius(Radius.md).animation({ duration: Motion.fast, curve: Motion.snap() })
           .focusable(Tv.on())
@@ -453,7 +453,7 @@ export struct GCryptoArithmetic {
             .fontSize(FontSize.xxl).fontColor(this.theme.inkSoft).width(Space.xl).textAlign(TextAlign.Center)
           Stack() {
           Text(this.slots[(2)] < 0 ? this.letterAt((2)) : String(this.slots[(2)])).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold)
-          .fontColor(this.slots[(2)] < 0 ? this.theme.inkFaint : (this.sel === (2) ? '#FFFFFF' : this.theme.ink))
+          .fontColor(this.slots[(2)] < 0 ? this.theme.inkFaint : (this.sel === (2) ? Accent.inkOn(this.sel === (2) ? Palette.violet : this.theme.surfaceAlt) : this.theme.ink))
           }.layoutWeight(1).height(Cell.of(52)).backgroundColor(this.sel === (2) ? Palette.violet : this.theme.surfaceAlt)
           .borderRadius(Radius.md).animation({ duration: Motion.fast, curve: Motion.snap() })
           .focusable(Tv.on())
@@ -466,7 +466,7 @@ export struct GCryptoArithmetic {
             .accessibilityLevel('no')
           Stack() {
           Text(this.slots[(3)] < 0 ? this.letterAt((3)) : String(this.slots[(3)])).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold)
-          .fontColor(this.slots[(3)] < 0 ? this.theme.inkFaint : (this.sel === (3) ? '#FFFFFF' : this.theme.ink))
+          .fontColor(this.slots[(3)] < 0 ? this.theme.inkFaint : (this.sel === (3) ? Accent.inkOn(this.sel === (3) ? Palette.violet : this.theme.surfaceAlt) : this.theme.ink))
           }.layoutWeight(1).height(Cell.of(52)).backgroundColor(this.sel === (3) ? Palette.violet : this.theme.surfaceAlt)
           .borderRadius(Radius.md).animation({ duration: Motion.fast, curve: Motion.snap() })
           .focusable(Tv.on())
@@ -477,7 +477,7 @@ export struct GCryptoArithmetic {
           .onClick(() => { Haptics.tick(); if (!this.over) { this.sel = (3); this.tip = TG2('给 {0} 选数字', this.letterAt((3))); } })
           Stack() {
           Text(this.slots[(4)] < 0 ? this.letterAt((4)) : String(this.slots[(4)])).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold)
-          .fontColor(this.slots[(4)] < 0 ? this.theme.inkFaint : (this.sel === (4) ? '#FFFFFF' : this.theme.ink))
+          .fontColor(this.slots[(4)] < 0 ? this.theme.inkFaint : (this.sel === (4) ? Accent.inkOn(this.sel === (4) ? Palette.violet : this.theme.surfaceAlt) : this.theme.ink))
           }.layoutWeight(1).height(Cell.of(52)).backgroundColor(this.sel === (4) ? Palette.violet : this.theme.surfaceAlt)
           .borderRadius(Radius.md).animation({ duration: Motion.fast, curve: Motion.snap() })
           .focusable(Tv.on())
@@ -520,7 +520,7 @@ export struct GCryptoArithmetic {
         Button(TG('重开'))
       // ★ 2026-11-09：矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.rose))
           .backgroundColor(Palette.rose).borderRadius(Radius.md).width(120).height(Cell.of(Bp.height < 600 ? 36 : 44)).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L437'; })
           .onBlur(() => { if (this.tvFocus === 'L437') { this.tvFocus = ''; } })

@@ -8,7 +8,7 @@
  * 胜负：8 块磁铁都成一正一负 且 行列正极数全部对上 ⇒ 通关；步数用尽 ⇒ 失败。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { DemoBar } from '../components/DemoBar';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
@@ -548,7 +548,7 @@ export struct GMagnets {
 
           .fontSize(FontSize.sm)
 
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.cyan))
 
           .backgroundColor(Palette.cyan)
 
@@ -598,7 +598,7 @@ export struct GMagnets {
         Button(this.over ? (this.won ? TG('已通关 🎉') : TG('已结束')) : TG('重开一题'))
         .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(Palette.rose))
           .backgroundColor(Palette.rose)
           .borderRadius(Radius.md)
           .layoutWeight(1)

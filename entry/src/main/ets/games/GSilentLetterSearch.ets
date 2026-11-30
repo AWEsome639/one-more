@@ -2,7 +2,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -321,7 +321,7 @@ export struct GSilentLetterSearch {
           ForEach(this.letters, (c: string, i: number) => {
             Text(this.letters.length > (i) ? this.letters[(i)] : '')
             .fontSize(FontSize.lg).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-            .fontColor(this.picked === (i) ? '#FFFFFF' : this.theme.ink)
+            .fontColor(this.picked === (i) ? Accent.inkOn(this.picked < 0 ? this.theme.surfaceAlt : ((i) === this.ansIdx() ? Palette.emerald : ((i) === this.picked ? Palette.rose : this.theme.surfaceAlt))) : this.theme.ink)
             .backgroundColor(this.picked < 0 ? this.theme.surfaceAlt
             : ((i) === this.ansIdx() ? Palette.emerald : ((i) === this.picked ? Palette.rose : this.theme.surfaceAlt)))
             .borderRadius(Radius.sm).layoutWeight(1).height(Cell.of(50))

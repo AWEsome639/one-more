@@ -1,5 +1,5 @@
 /** 找因数 —— 点亮 n 的全部因数；玩法：12 格候选里点出 n 的所有因数；踩到非因数扣一条命；胜负：3 条命内闯完 4 关 ⇒ 通关；命用完 ⇒ 失败 */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -361,7 +361,7 @@ export struct GFactorFinder {
       Button(this.over ? (this.won ? TG('已通关 🎉') : TG('再来一局')) : TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Color.White)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.primaryDeep))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.primaryDeep)
         .borderRadius(Radius.md).width('100%').height(Cell.of(46)).focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L344'; })

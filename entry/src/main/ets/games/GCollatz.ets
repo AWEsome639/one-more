@@ -6,7 +6,7 @@
  * 胜负：推到 1 ⇒ 通关；错满 3 次 ⇒ 失败。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -485,7 +485,7 @@ export struct GCollatz {
       Button(this.over ? (this.won ? TG('已通关 🎉') : TG('再来一局')) : TG('换个数'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.md)
-        .fontColor(Color.White)
+        .fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.teal))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.teal).animation({ duration: Motion.fast, curve: Motion.snap() })
         .borderRadius(Radius.md)
         .width('100%')

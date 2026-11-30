@@ -318,7 +318,7 @@ export struct GAngleFinder {
         ForEach(this.rows, (r: number) => {
           Row({ space: Space.sm }) {
             Text(LETTERS[(r * 2)] + '. ' + this.opts[(r * 2)] + '°').fontSize(FontSize.md).fontWeight(FontWeight.Bold)
-            .fontColor(this.picked >= 0 && ((r * 2) === this.ansIdx || (r * 2) === this.picked) ? '#FFFFFF' : this.theme.ink)
+            .fontColor(this.picked >= 0 && ((r * 2) === this.ansIdx || (r * 2) === this.picked) ? Accent.inkOn(this.picked < 0 ? this.theme.surface : ((r * 2) === this.ansIdx ? Palette.emerald : ((r * 2) === this.picked ? Palette.rose : this.theme.surface))) : this.theme.ink)
             .textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(56))
             .backgroundColor(this.picked < 0 ? this.theme.surface
             : ((r * 2) === this.ansIdx ? Palette.emerald : ((r * 2) === this.picked ? Palette.rose : this.theme.surface)))
@@ -328,7 +328,7 @@ export struct GAngleFinder {
             .onBlur(() => { if (this.tvFocus === 'L294') { this.tvFocus = ''; } })
             .outline(Tv.focusOutline(this.tvFocus === 'L294')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.pick((r * 2)); }); }).onClick(() => { Haptics.tick(); this.pick((r * 2)); })
             Text(LETTERS[(r * 2 + 1)] + '. ' + this.opts[(r * 2 + 1)] + '°').fontSize(FontSize.md).fontWeight(FontWeight.Bold)
-            .fontColor(this.picked >= 0 && ((r * 2 + 1) === this.ansIdx || (r * 2 + 1) === this.picked) ? '#FFFFFF' : this.theme.ink)
+            .fontColor(this.picked >= 0 && ((r * 2 + 1) === this.ansIdx || (r * 2 + 1) === this.picked) ? Accent.inkOn(this.picked < 0 ? this.theme.surface : ((r * 2 + 1) === this.ansIdx ? Palette.emerald : ((r * 2 + 1) === this.picked ? Palette.rose : this.theme.surface))) : this.theme.ink)
             .textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(56))
             .backgroundColor(this.picked < 0 ? this.theme.surface
             : ((r * 2 + 1) === this.ansIdx ? Palette.emerald : ((r * 2 + 1) === this.picked ? Palette.rose : this.theme.surface)))

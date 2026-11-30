@@ -2,7 +2,7 @@
  * 旋转异类（id: odd_rotation）—— 只有一格转了 90°，其余都停在同一角度 🔄
  * 10 题，答对 ≥ 8 通关；进度：题号 / 答对 / 点错次数
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -394,7 +394,7 @@ export struct GOddRotation {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.md)
-        .fontColor('#FFFFFF')
+        .fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.orange))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.orange)
         .borderRadius(Radius.md)
         .width('100%')

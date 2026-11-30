@@ -2,7 +2,7 @@
  * 词语类比 —— A 比 B 等于 C 比 ?，从四个候选里挑出关系对得上的那个
  * 胜负：8 题里答对 ≥ 6 通关；答错 3 次失败 ｜ 进度：第几题 / 答对数 / 生命 / 得分
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -344,7 +344,7 @@ export struct GVerbalAnalogies {
   @Builder
   option(o: Opt, i: number) {
     Text(o.text).fontSize(FontSize.md).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-      .fontColor(this.locked && (this.picked === i || o.ok) ? '#FFFFFF' : this.theme.ink)
+      .fontColor(this.locked && (this.picked === i || o.ok) ? Accent.inkOn(this.locked && o.ok ? Palette.emerald : (this.locked && this.picked === i ? Palette.rose : this.theme.surface)) : this.theme.ink)
       .width('100%').height(// ★ 2026-11-16（判据 2782/2785）：dump 实测 4 个选项各 138px、第二条提示只剩 22px（需 49）⇒ 缺口 27px。
                 //   Cell.of(48)=138px ⇒ Cell.of(44)≈126px、四个选项省 48px。
                 Cell.of(44)).borderRadius(Radius.md).shadow(Shadow.card)

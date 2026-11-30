@@ -6,7 +6,7 @@ import { Hint, HintResult } from '../ai/Hint';
 import { Ms } from '../core/I18n';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -344,7 +344,7 @@ export struct GStopSignal {
       .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.tap(); }); })
       Button(this.kind === 2 ? TG('🛑 忍住') : TG('⚡ 冲'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.xxl).fontColor('#FFFFFF')
+        .fontSize(FontSize.xxl).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : (this.kind === 2 ? Palette.danger : Palette.emerald)))
         .backgroundColor(this.over && !this.won ? Palette.rose : (this.kind === 2 ? Palette.danger : Palette.emerald))
         .borderRadius(Radius.lg).width('100%').height(Cell.of(84))
         .scale({ x: this.kind === 3 ? Motion.pressScale : 1, y: this.kind === 3 ? Motion.pressScale : 1 })
@@ -360,7 +360,7 @@ export struct GStopSignal {
       // ★ 2026-11-09：矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md).fontColor('#FFFFFF')
+          .fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.rose))
           .backgroundColor(Palette.rose)
           .borderRadius(Radius.md).width('100%').height(Bp.isShort() ? Cell.of(40) : Cell.tap(40))
           .onClick(() => { Haptics.tap(); this.reset(); })

@@ -3,7 +3,7 @@
  * 玩法：5 个数的连加连减（算珠式罗列），心算最终结果，四选一。
  * 胜负：60 秒内答对 8 题 ⇒ 通关；时间归零 ⇒ 失败。
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -371,7 +371,7 @@ export struct GMentalAbacus {
           ForEach(this.chips, (c: string, i: number) => {
             Text(c)
               .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-              .fontColor(i === 0 ? '#FFFFFF' : this.theme.ink)
+              .fontColor(i === 0 ? Accent.inkOn(i === 0 ? Palette.cyan : this.theme.surfaceAlt) : this.theme.ink)
               .layoutWeight(1).height(Cell.of(40)).borderRadius(Radius.sm)
               .backgroundColor(i === 0 ? Palette.cyan : this.theme.surfaceAlt)
               .animation({ duration: Motion.fast, curve: Motion.snap() })
@@ -394,7 +394,7 @@ export struct GMentalAbacus {
         ForEach(OPT_IDX, (i: number) => { Text(String(this.opts[(i)]))
         .fontSize(FontSize.xl).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
         .fontColor(this.picked < 0 ? this.theme.ink
-        : ((i) === this.ans ? '#FFFFFF' : ((i) === this.picked ? '#FFFFFF' : this.theme.inkFaint)))
+        : ((i) === this.ans ? Accent.inkOn(this.picked < 0 ? this.theme.surface : ((i) === this.ans ? Palette.emerald : ((i) === this.picked ? Palette.rose : this.theme.surface))) : ((i) === this.picked ? '#FFFFFF' : this.theme.inkFaint)))
         .layoutWeight(1).height(Cell.of(64)).borderRadius(Radius.md).shadow(Shadow.card)
         .backgroundColor(this.picked < 0 ? this.theme.surface
         : ((i) === this.ans ? Palette.emerald : ((i) === this.picked ? Palette.rose : this.theme.surface)))
@@ -428,7 +428,7 @@ export struct GMentalAbacus {
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor('#FFFFFF').borderRadius(Radius.md).width('100%').height(Cell.of(46))
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.cyan)).borderRadius(Radius.md).width('100%').height(Cell.of(46))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.cyan)
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L380'; })

@@ -2,7 +2,7 @@
  * 特征回忆 —— 4×4 里亮起 6 格，遮蔽后要把这 6 格「全部」点回来
  * 胜负：6 格完全正确 ⇒ 通关；进度：倒计时 / 已选 n/6 / 点对数
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -371,7 +371,7 @@ export struct GFeatureMatrixRecallAll {
 
       Button(this.phase === 2 ? TG('再来一局') : TG('提交'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor('#FFFFFF')
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.violet))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.violet)
         .borderRadius(Radius.md).width('100%').height(Space.xxxl)
         .enabled(this.phase === 1 && this.pickCount() === LIT)

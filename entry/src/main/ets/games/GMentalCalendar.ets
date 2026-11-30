@@ -3,7 +3,7 @@
  * 玩法：给出任意日期（1995–2035），从七个星期里选出它真实是星期几。
  * 胜负：90 秒内答对 6 题 ⇒ 通关；时间归零 ⇒ 失败。
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -351,7 +351,7 @@ export struct GMentalCalendar {
           ForEach(W1, (w: number) => { Text(TG(WEEK[(w)]))
           .fontSize(FontSize.md).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
           .fontColor(this.pickedW < 0 ? this.theme.ink
-          : ((w) === this.ansW ? '#FFFFFF' : ((w) === this.pickedW ? '#FFFFFF' : this.theme.inkFaint)))
+          : ((w) === this.ansW ? Accent.inkOn(this.pickedW < 0 ? this.theme.surface : ((w) === this.ansW ? Palette.emerald : ((w) === this.pickedW ? Palette.rose : this.theme.surface))) : ((w) === this.pickedW ? '#FFFFFF' : this.theme.inkFaint)))
           .layoutWeight(1).height(Cell.of(52)).borderRadius(Radius.md).shadow(Shadow.card)
           .backgroundColor(this.pickedW < 0 ? this.theme.surface
           : ((w) === this.ansW ? Palette.emerald : ((w) === this.pickedW ? Palette.rose : this.theme.surface)))
@@ -373,7 +373,7 @@ export struct GMentalCalendar {
           ForEach(W2, (w: number) => { Text(TG(WEEK[(w)]))
           .fontSize(FontSize.md).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
           .fontColor(this.pickedW < 0 ? this.theme.ink
-          : ((w) === this.ansW ? '#FFFFFF' : ((w) === this.pickedW ? '#FFFFFF' : this.theme.inkFaint)))
+          : ((w) === this.ansW ? Accent.inkOn(this.pickedW < 0 ? this.theme.surface : ((w) === this.ansW ? Palette.emerald : ((w) === this.pickedW ? Palette.rose : this.theme.surface))) : ((w) === this.pickedW ? '#FFFFFF' : this.theme.inkFaint)))
           .layoutWeight(1).height(Cell.of(52)).borderRadius(Radius.md).shadow(Shadow.card)
           .backgroundColor(this.pickedW < 0 ? this.theme.surface
           : ((w) === this.ansW ? Palette.emerald : ((w) === this.pickedW ? Palette.rose : this.theme.surface)))
@@ -408,7 +408,7 @@ export struct GMentalCalendar {
       // ★ 2026-11-09：矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859）——`Visibility.None` 不占布局
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor('#FFFFFF').borderRadius(Radius.md).width('100%').height(Cell.of(46))
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.primaryDeep)).borderRadius(Radius.md).width('100%').height(Cell.of(46))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.primaryDeep)
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L385'; })

@@ -7,7 +7,7 @@ import { Bp } from '../core/Bp';
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -302,7 +302,7 @@ export struct GChimpTest {
               Stack() {
               Text((this.cells[r * N + c]) === 0 ? '' : ((this.cells[r * N + c]) < 0 ? String(-(this.cells[r * N + c])) : (this.hidden ? '' : String((this.cells[r * N + c])))))
               .fontSize(FontSize.xl).fontWeight(FontWeight.Bold)
-              .fontColor((this.cells[r * N + c]) < 0 ? '#FFFFFF' : this.theme.ink)
+              .fontColor((this.cells[r * N + c]) < 0 ? Accent.inkOn((this.cells[r * N + c]) < 0 ? Palette.emerald : ((this.cells[r * N + c]) === 0 ? this.theme.surfaceAlt : this.theme.surface)) : this.theme.ink)
               }
               .width(this.gs()).height(this.gs()).borderRadius(Radius.sm)
               .backgroundColor((this.cells[r * N + c]) < 0 ? Palette.emerald : ((this.cells[r * N + c]) === 0 ? this.theme.surfaceAlt : this.theme.surface))

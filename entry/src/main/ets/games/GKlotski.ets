@@ -6,7 +6,7 @@
  * 胜负：曹操左上角走到 (1,3)（即底部出口那一块）⇒ 通关；步数超过上限 ⇒ 失败。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -600,7 +600,7 @@ export struct GKlotski {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
             .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
             .fontSize(FontSize.sm)
-            .fontColor(Color.White)
+            .fontColor(Accent.inkOn(Palette.amber))
             .backgroundColor(Palette.amber)
             .borderRadius(Radius.md)
             .height(Cell.tap(44))
@@ -631,7 +631,7 @@ export struct GKlotski {
       Button(this.over ? (this.won ? TG('已通关 🎉') : TG('已结束')) : TG('重开'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.md)
-        .fontColor(Color.White)
+        .fontColor(Accent.inkOn(Palette.amber))
         .backgroundColor(Palette.amber)
         .borderRadius(Radius.md)
         .width('100%')

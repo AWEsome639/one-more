@@ -2,7 +2,7 @@
  * 符号数字（symbol_digit_assoc）—— 看上方对照表，给符号选对应数字（SDMT 玩法）
  * 胜负：12 题答对 ≥9 ⇒ 通关；进度：题号 / 答对 / 用时
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -314,7 +314,7 @@ export struct GSymbolDigitAssoc {
           Row({ space: Space.sm }) {
             ForEach(COLS, (c: number) => {
               Text(String((r * 3 + c) + 1)).fontSize(FontSize.xl).fontWeight(FontWeight.Bold)
-              .fontColor(this.pick >= 0 ? '#FFFFFF' : this.theme.ink)
+              .fontColor(this.pick >= 0 ? Accent.inkOn(this.pick === (r * 3 + c) ? Palette.rose : this.theme.surfaceAlt) : this.theme.ink)
               .textAlign(TextAlign.Center).layoutWeight(1).height(Bp.isShort() ? Cell.of(32) : Cell.tap(32))
               .backgroundColor(this.pick === (r * 3 + c) ? Palette.rose : this.theme.surfaceAlt)
               .borderRadius(Radius.md).shadow(Shadow.card)
@@ -334,7 +334,7 @@ export struct GSymbolDigitAssoc {
       Button(this.over ? TG('再来一局') : TG('重开'))
       // ★ 2026-11-09：矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.rose))
         .backgroundColor(Palette.rose).borderRadius(Radius.md).width('100%').height(Bp.isShort() ? Cell.of(32) : Cell.tap(32)).onClick(() => { Haptics.tap(); this.reset(); })
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L314'; })

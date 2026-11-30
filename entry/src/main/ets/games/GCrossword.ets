@@ -317,7 +317,7 @@ export struct GCrossword {
               Stack() {
               Text(this.rows[(r)].length > (c) ? this.rows[(r)].charAt((c)) : '')
               .fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-              .fontColor((r) === this.cur && !this.over ? '#FFFFFF' : this.theme.ink)
+              .fontColor((r) === this.cur && !this.over ? Accent.inkOn((r) === this.cur && !this.over ? Palette.amber : this.theme.surface) : this.theme.ink)
               }
               .layoutWeight(1).aspectRatio(1).borderRadius(Radius.xs)
               .backgroundColor((r) === this.cur && !this.over ? Palette.amber : this.theme.surface)

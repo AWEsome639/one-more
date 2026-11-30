@@ -6,7 +6,7 @@
  * 胜负：皇冠放满且所有约束满足 = 通关；步数用尽 = 失败。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -616,7 +616,7 @@ export struct GCrown {
       Row({ space: Space.sm }) {
         Text((TG('👑 放皇冠'))).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
         .fontSize(FontSize.sm).minFontSize(10).maxFontSize(FontSize.sm)
-        .fontColor(this.mode === (1) ? '#FFFFFF' : this.theme.inkSoft)
+        .fontColor(this.mode === (1) ? Accent.inkOn(this.mode === (1) ? Palette.teal : this.theme.surface) : this.theme.inkSoft)
         .textAlign(TextAlign.Center)
         .layoutWeight(1)
         .height(Cell.tap(44))
@@ -634,7 +634,7 @@ export struct GCrown {
         })
         Text((TG('✕ 标排除'))).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
         .fontSize(FontSize.sm).minFontSize(10).maxFontSize(FontSize.sm)
-        .fontColor(this.mode === (2) ? '#FFFFFF' : this.theme.inkSoft)
+        .fontColor(this.mode === (2) ? Accent.inkOn(this.mode === (2) ? Palette.teal : this.theme.surface) : this.theme.inkSoft)
         .textAlign(TextAlign.Center)
         .layoutWeight(1)
         .height(Cell.tap(44))

@@ -5,7 +5,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -334,7 +334,7 @@ export struct GSubitizingRush {
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor('#FFFFFF')
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.violet))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.violet)
         .borderRadius(Radius.md).width('100%').height(Cell.of(46)).onClick(() => { Haptics.tap(); this.reset(); })
         .focusable(Tv.on())
@@ -366,7 +366,7 @@ export struct GSubitizingRush {
   optBtn(k: number) {
     Button(String(this.option(k)))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-      .fontSize(FontSize.xl).fontColor('#FFFFFF')
+      .fontSize(FontSize.xl).fontColor(Accent.inkOn(this.pick === this.option(k) ? Palette.primaryDeep : Palette.violet))
       .backgroundColor(this.pick === this.option(k) ? Palette.primaryDeep : Palette.violet)
       .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56))
       .opacity(this.shown ? 0.45 : 1)

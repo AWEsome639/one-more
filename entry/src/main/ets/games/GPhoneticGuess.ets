@@ -5,7 +5,7 @@
  * 结算：答对 ≥ 6 题 ⇒ 通关；否则失败。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
@@ -539,7 +539,7 @@ export struct GPhoneticGuess {
         Button(TG('重新开始'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(Palette.teal))
           .backgroundColor(Palette.teal)
           .borderRadius(Radius.md)
           .layoutWeight(1)

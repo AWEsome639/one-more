@@ -2,7 +2,7 @@
  * 任务切换（switch_task）—— 同一数字，按提示在「比大小」与「判奇偶」间来回切
  * 胜负：12 轮答对 ≥9 ⇒ 通关；进度：轮次 / 答对 / 本轮规则
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -304,7 +304,7 @@ export struct GSwitchTask {
 
       Row({ space: Space.sm }) {
         Text(this.optName((0))).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-        .fontColor(this.pick === (0) ? '#FFFFFF' : this.theme.ink)
+        .fontColor(this.pick === (0) ? Accent.inkOn(this.pick === (0) ? Palette.sky : this.theme.surfaceAlt) : this.theme.ink)
         .textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(64))
         .backgroundColor(this.pick === (0) ? Palette.sky : this.theme.surfaceAlt)
         .borderRadius(Radius.md).shadow(Shadow.card)
@@ -317,7 +317,7 @@ export struct GSwitchTask {
         .outline(Tv.focusOutline(this.tvFocus === 'L310'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.answer((0)); }); })
         Text(this.optName((1))).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-        .fontColor(this.pick === (1) ? '#FFFFFF' : this.theme.ink)
+        .fontColor(this.pick === (1) ? Accent.inkOn(this.pick === (1) ? Palette.sky : this.theme.surfaceAlt) : this.theme.ink)
         .textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(64))
         .backgroundColor(this.pick === (1) ? Palette.sky : this.theme.surfaceAlt)
         .borderRadius(Radius.md).shadow(Shadow.card)
@@ -335,7 +335,7 @@ export struct GSwitchTask {
       Button(this.over ? TG('再来一局') : TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.sky))
         .backgroundColor(Palette.sky).borderRadius(Radius.md).width('100%').height(Cell.of(46))
         .onTouch((e: TouchEvent) => { this.pressed = e.type === TouchType.Down; })
         .scale({ x: this.pressed ? Motion.pressScale : 1, y: this.pressed ? Motion.pressScale : 1 })

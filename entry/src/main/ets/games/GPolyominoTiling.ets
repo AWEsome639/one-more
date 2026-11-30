@@ -366,7 +366,7 @@ export struct GPolyominoTiling {
         ForEach(IDXS, (s: number) => { Column({ space: 2 }) {
         Text(SHAPES[(s)].name).fontSize(FontSize.lg).fontColor(this.sel === (s) ? '#FFFFFF' : this.theme.ink)
         Text(TG2("{0}格", String(SHAPES[(s)].dr.length))).fontSize(FontSize.xxs)
-        .fontColor(this.sel === (s) ? '#FFFFFF' : this.theme.inkFaint)
+        .fontColor(this.sel === (s) ? Accent.inkOn(this.sel === (s) ? Palette.teal : this.theme.surface) : this.theme.inkFaint)
         }.layoutWeight(1).padding({ top: Space.xs, bottom: Space.xs })
         .backgroundColor(this.sel === (s) ? Palette.teal : this.theme.surface)
         .borderRadius(Radius.sm).borderWidth(2)

@@ -615,7 +615,7 @@ export struct GSnake3D {
         Button(TG('重新开始'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(Palette.emerald))
           .backgroundColor(Palette.emerald)
           .borderRadius(Radius.md)
           .layoutWeight(1)

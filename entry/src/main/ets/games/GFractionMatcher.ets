@@ -1,5 +1,5 @@
 /** 分数匹配 —— 找相等分数；玩法：给出一个分数，从四个分数里选出与它等值的那个；胜负：8 题答对 ≥6 ⇒ 通关；否则失败 */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -382,7 +382,7 @@ export struct GFractionMatcher {
       Button(this.over ? (this.won ? TG('已通关 🎉') : TG('再来一局')) : TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Color.White)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.emerald))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.emerald)
         .borderRadius(Radius.md).width('100%').height(Cell.of(46)).focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L326'; })

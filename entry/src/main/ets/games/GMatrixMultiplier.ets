@@ -368,7 +368,7 @@ export struct GMatrixMultiplier {
           ForEach(ROWS, (cc: number) => {
           Text(String((true) ? this.ma[rr * SIZE + cc] : this.mb[rr * SIZE + cc]))
           .fontSize(FontSize.md).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-          .fontColor(this.hot((true), rr, cc) ? '#FFFFFF' : this.theme.ink)
+          .fontColor(this.hot((true), rr, cc) ? Accent.inkOn(this.hot((true), rr, cc) ? Palette.rose : this.theme.surfaceAlt) : this.theme.ink)
           .layoutWeight(1).aspectRatio(1).borderRadius(Radius.xs)
           .backgroundColor(this.hot((true), rr, cc) ? Palette.rose : this.theme.surfaceAlt)
           .animation({ duration: Motion.fast, curve: Motion.snap() })
@@ -383,7 +383,7 @@ export struct GMatrixMultiplier {
           ForEach(ROWS, (cc: number) => {
           Text(String((false) ? this.ma[rr * SIZE + cc] : this.mb[rr * SIZE + cc]))
           .fontSize(FontSize.md).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-          .fontColor(this.hot((false), rr, cc) ? '#FFFFFF' : this.theme.ink)
+          .fontColor(this.hot((false), rr, cc) ? Accent.inkOn(this.hot((false), rr, cc) ? Palette.rose : this.theme.surfaceAlt) : this.theme.ink)
           .layoutWeight(1).aspectRatio(1).borderRadius(Radius.xs)
           .backgroundColor(this.hot((false), rr, cc) ? Palette.rose : this.theme.surfaceAlt)
           .animation({ duration: Motion.fast, curve: Motion.snap() })
@@ -412,7 +412,7 @@ export struct GMatrixMultiplier {
         ForEach(OPT_IDX, (i: number) => { Text(String(this.opts[(i)]))
         .fontSize(FontSize.xl).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
         .fontColor(this.picked < 0 ? this.theme.ink
-        : ((i) === this.ans ? '#FFFFFF' : ((i) === this.picked ? '#FFFFFF' : this.theme.inkFaint)))
+        : ((i) === this.ans ? Accent.inkOn(this.picked < 0 ? this.theme.surface : ((i) === this.ans ? Palette.emerald : ((i) === this.picked ? Palette.rose : this.theme.surface))) : ((i) === this.picked ? '#FFFFFF' : this.theme.inkFaint)))
         .layoutWeight(1).height(Cell.of(64)).borderRadius(Radius.md).shadow(Shadow.card)
         .backgroundColor(this.picked < 0 ? this.theme.surface
         : ((i) === this.ans ? Palette.emerald : ((i) === this.picked ? Palette.rose : this.theme.surface)))

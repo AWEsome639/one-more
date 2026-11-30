@@ -326,7 +326,7 @@ export struct GFractionalPizza {
       }.width('100%').height(Cell.of(64))
       Button(this.checked ? (this.ok ? TG('✅ 对了') : TG2('❌ 应是 {0}/{1}', this.n, this.d)) : TG('确认'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor(Color.White)
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(this.checked ? (this.ok ? Palette.emerald : Palette.rose) : Palette.amber))
         .backgroundColor(this.checked ? (this.ok ? Palette.emerald : Palette.rose) : Palette.amber)
         .borderRadius(Radius.md).width('100%').height(Cell.of(46)).focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L324'; })

@@ -3,7 +3,7 @@
  * 玩法：钟面指着某点，往前/往后拨若干小时，选出落在哪个钟点上（mod 12）。
  * 胜负：60 秒内答对 10 题 ⇒ 通关；时间归零 ⇒ 失败。
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -377,7 +377,7 @@ export struct GModularClockArithmetic {
         ForEach(OPT_IDX, (i: number) => { Text(String(this.opts[(i)]) + TG(' 点'))
         .fontSize(FontSize.lg).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
         .fontColor(this.picked < 0 ? this.theme.ink
-        : ((i) === this.ans ? '#FFFFFF' : ((i) === this.picked ? '#FFFFFF' : this.theme.inkFaint)))
+        : ((i) === this.ans ? Accent.inkOn(this.picked < 0 ? this.theme.surface : ((i) === this.ans ? Palette.emerald : ((i) === this.picked ? Palette.rose : this.theme.surface))) : ((i) === this.picked ? '#FFFFFF' : this.theme.inkFaint)))
         .layoutWeight(1).height(Cell.of(64)).borderRadius(Radius.md).shadow(Shadow.card)
         .backgroundColor(this.picked < 0 ? this.theme.surface
         : ((i) === this.ans ? Palette.emerald : ((i) === this.picked ? Palette.rose : this.theme.surface)))
@@ -411,7 +411,7 @@ export struct GModularClockArithmetic {
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor('#FFFFFF').borderRadius(Radius.md).width('100%').height(Cell.of(46))
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.berry)).borderRadius(Radius.md).width('100%').height(Cell.of(46))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.berry)
         .onClick(() => { Haptics.tap(); this.reset(); })
         .focusable(Tv.on())

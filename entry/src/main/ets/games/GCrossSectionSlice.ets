@@ -6,7 +6,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -312,7 +312,7 @@ export struct GCrossSectionSlice {
       Row({ space: Space.sm }) {
         Button((this.opts[0]) + TG(' 个'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .layoutWeight(1).height(Cell.of(50)).fontSize(FontSize.md).fontColor('#FFFFFF')
+        .layoutWeight(1).height(Cell.of(50)).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.teal))
         .backgroundColor(Palette.teal).borderRadius(Radius.md).shadow(Shadow.card)
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L310'; })
@@ -322,7 +322,7 @@ export struct GCrossSectionSlice {
         .onClick(() => { Haptics.tap(); this.pick((this.opts[0])); })
         Button((this.opts[1]) + TG(' 个'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .layoutWeight(1).height(Cell.of(50)).fontSize(FontSize.md).fontColor('#FFFFFF')
+        .layoutWeight(1).height(Cell.of(50)).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.teal))
         .backgroundColor(Palette.teal).borderRadius(Radius.md).shadow(Shadow.card)
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L318'; })
@@ -334,7 +334,7 @@ export struct GCrossSectionSlice {
       Row({ space: Space.sm }) {
         Button((this.opts[2]) + TG(' 个'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .layoutWeight(1).height(Cell.of(50)).fontSize(FontSize.md).fontColor('#FFFFFF')
+        .layoutWeight(1).height(Cell.of(50)).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.teal))
         .backgroundColor(Palette.teal).borderRadius(Radius.md).shadow(Shadow.card)
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L328'; })
@@ -344,7 +344,7 @@ export struct GCrossSectionSlice {
         .onClick(() => { Haptics.tap(); this.pick((this.opts[2])); })
         Button((this.opts[3]) + TG(' 个'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .layoutWeight(1).height(Cell.of(50)).fontSize(FontSize.md).fontColor('#FFFFFF')
+        .layoutWeight(1).height(Cell.of(50)).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.teal))
         .backgroundColor(Palette.teal).borderRadius(Radius.md).shadow(Shadow.card)
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L336'; })

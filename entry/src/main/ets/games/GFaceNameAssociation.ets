@@ -2,7 +2,7 @@
  * 人名配对 —— 先记 6 张脸的名字，再逐一配对
  * 胜负：6 题答对 ≥ 5 ⇒ 通关；进度：记脸倒计时 / 题号 / 答对数
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -389,7 +389,7 @@ export struct GFaceNameAssociation {
         .backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card)
         Column({ space: Space.sm }) { Text(this.opts[(0)].label)
         .fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-        .fontColor(this.pick === (0) ? '#FFFFFF' : this.theme.ink)
+        .fontColor(this.pick === (0) ? Accent.inkOn(this.pick === (0) ? (this.opts[(0)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt) : this.theme.ink)
         .textAlign(TextAlign.Center).width('100%').height(Space.xxxl)
         .backgroundColor(this.pick === (0) ? (this.opts[(0)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt)
         .borderRadius(Radius.md).shadow(Shadow.card)
@@ -402,7 +402,7 @@ export struct GFaceNameAssociation {
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.answer((0)); }); })
         .onClick(() => { Haptics.tick(); this.answer((0)); }); Text(this.opts[(1)].label)
         .fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-        .fontColor(this.pick === (1) ? '#FFFFFF' : this.theme.ink)
+        .fontColor(this.pick === (1) ? Accent.inkOn(this.pick === (1) ? (this.opts[(1)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt) : this.theme.ink)
         .textAlign(TextAlign.Center).width('100%').height(Space.xxxl)
         .backgroundColor(this.pick === (1) ? (this.opts[(1)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt)
         .borderRadius(Radius.md).shadow(Shadow.card)
@@ -415,7 +415,7 @@ export struct GFaceNameAssociation {
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.answer((1)); }); })
         .onClick(() => { Haptics.tick(); this.answer((1)); }); Text(this.opts[(2)].label)
         .fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-        .fontColor(this.pick === (2) ? '#FFFFFF' : this.theme.ink)
+        .fontColor(this.pick === (2) ? Accent.inkOn(this.pick === (2) ? (this.opts[(2)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt) : this.theme.ink)
         .textAlign(TextAlign.Center).width('100%').height(Space.xxxl)
         .backgroundColor(this.pick === (2) ? (this.opts[(2)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt)
         .borderRadius(Radius.md).shadow(Shadow.card)
@@ -428,7 +428,7 @@ export struct GFaceNameAssociation {
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.answer((2)); }); })
         .onClick(() => { Haptics.tick(); this.answer((2)); }); Text(this.opts[(3)].label)
         .fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-        .fontColor(this.pick === (3) ? '#FFFFFF' : this.theme.ink)
+        .fontColor(this.pick === (3) ? Accent.inkOn(this.pick === (3) ? (this.opts[(3)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt) : this.theme.ink)
         .textAlign(TextAlign.Center).width('100%').height(Space.xxxl)
         .backgroundColor(this.pick === (3) ? (this.opts[(3)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt)
         .borderRadius(Radius.md).shadow(Shadow.card)
@@ -456,7 +456,7 @@ export struct GFaceNameAssociation {
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor('#FFFFFF')
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.emerald))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.emerald)
         .borderRadius(Radius.md).width('100%').height(Space.xxxl)
         .focusable(Tv.on())

@@ -11,7 +11,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -886,7 +886,7 @@ export struct GSolitaire {
         Button(TG('自动收牌'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.sm)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(Palette.emerald))
           .backgroundColor(Palette.emerald)
           .borderRadius(Radius.md)
           .layoutWeight(1)
@@ -904,7 +904,7 @@ export struct GSolitaire {
         Button(TG('重新开始'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.sm)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(Palette.emerald))
           .backgroundColor(Palette.emerald)
           .borderRadius(Radius.md)
           .layoutWeight(1)

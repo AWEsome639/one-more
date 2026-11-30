@@ -11,7 +11,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Theme, Shadow, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -743,7 +743,7 @@ export struct GPong {
         Button(this.running ? TG('暂停') : TG('继续'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(this.running ? Palette.sky : Palette.emerald))
           .backgroundColor(this.running ? Palette.sky : Palette.emerald)
           .borderRadius(Radius.md)
           .layoutWeight(1)
@@ -761,7 +761,7 @@ export struct GPong {
         Button(TG('重新开始'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(Palette.violet))
           .backgroundColor(Palette.violet)
           .borderRadius(Radius.md)
           .layoutWeight(1)

@@ -1,5 +1,5 @@
 /** 押韵大师 —— 四选一挑出与目标词押韵的词｜胜负：8 题答对 ≥6 通关 */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -293,7 +293,7 @@ export struct GRhymeMaster {
 
       Row({ space: Space.sm }) {
         Button(this.opts.length > (0) ? this.opts[(0)] : '')
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(this.picked < 0 ? Palette.cyan : ((0) === this.ans ? Palette.emerald : ((0) === this.picked ? Palette.rose : this.theme.lineSoft))))
         .backgroundColor(this.picked < 0 ? Palette.cyan
         : ((0) === this.ans ? Palette.emerald : ((0) === this.picked ? Palette.rose : this.theme.lineSoft)))
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56))
@@ -305,7 +305,7 @@ export struct GRhymeMaster {
         .outline(Tv.focusOutline(this.tvFocus === 'L299'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.pick((0)); }); })
         Button(this.opts.length > (1) ? this.opts[(1)] : '')
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(this.picked < 0 ? Palette.cyan : ((1) === this.ans ? Palette.emerald : ((1) === this.picked ? Palette.rose : this.theme.lineSoft))))
         .backgroundColor(this.picked < 0 ? Palette.cyan
         : ((1) === this.ans ? Palette.emerald : ((1) === this.picked ? Palette.rose : this.theme.lineSoft)))
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56))
@@ -319,7 +319,7 @@ export struct GRhymeMaster {
       }.width('100%')
       Row({ space: Space.sm }) {
         Button(this.opts.length > (2) ? this.opts[(2)] : '')
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(this.picked < 0 ? Palette.cyan : ((2) === this.ans ? Palette.emerald : ((2) === this.picked ? Palette.rose : this.theme.lineSoft))))
         .backgroundColor(this.picked < 0 ? Palette.cyan
         : ((2) === this.ans ? Palette.emerald : ((2) === this.picked ? Palette.rose : this.theme.lineSoft)))
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56))
@@ -331,7 +331,7 @@ export struct GRhymeMaster {
         .outline(Tv.focusOutline(this.tvFocus === 'L321'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.pick((2)); }); })
         Button(this.opts.length > (3) ? this.opts[(3)] : '')
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(this.picked < 0 ? Palette.cyan : ((3) === this.ans ? Palette.emerald : ((3) === this.picked ? Palette.rose : this.theme.lineSoft))))
         .backgroundColor(this.picked < 0 ? Palette.cyan
         : ((3) === this.ans ? Palette.emerald : ((3) === this.picked ? Palette.rose : this.theme.lineSoft)))
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56))

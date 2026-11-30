@@ -2,7 +2,7 @@
  * 节奏大师 —— 🥁 先看 4 下示范拍，再照同样的间隔自己敲 4 下（id: rhythm_master）
  * 胜负：平均间隔误差 ≤ 150ms ⇒ 通关；进度：阶段 · 已敲 x/4 · 误差
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Ms } from '../core/I18n';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
@@ -353,7 +353,7 @@ export struct GRhythmMaster {
       }.width('100%').height(140).justifyContent(FlexAlign.Center)
         .backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card)
       Button(TG('敲一下'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor(Accent.inkOn(this.phase === 'tap' ? Palette.violet : this.theme.lineSoft))
         .backgroundColor(this.phase === 'tap' ? Palette.violet : this.theme.lineSoft)
         .borderRadius(Radius.lg).width('100%').height(Cell.of(84))
         .onClick(() => { Haptics.tap(); this.tapBeat(); })
@@ -367,7 +367,7 @@ export struct GRhythmMaster {
       Button(this.over ? TG('再来一局') : TG('重开'))
       // ★ 2026-11-09：矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.violet))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.violet)
         .borderRadius(Radius.md).width('100%').height(Bp.isShort() ? Cell.of(40) : Cell.tap(40)).onClick(() => { Haptics.tap(); this.reset(); })
         .focusable(Tv.on())

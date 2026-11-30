@@ -2,7 +2,7 @@
  * 数字大小 —— 字号故意捣乱：只看数字本身，比 5 大还是小
  * 胜负：12 题答对 ≥10 题通关
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -287,7 +287,7 @@ export struct GStroopNumberSize {
       Row({ space: Space.md }) {
         Button(TG('比 5 大'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.lg).fontColor('#FFFFFF')
+          .fontSize(FontSize.lg).fontColor(Accent.inkOn(this.pick === 0 ? Palette.primaryDeep : Palette.amber))
           .backgroundColor(this.pick === 0 ? Palette.primaryDeep : Palette.amber)
           .borderRadius(Radius.lg).layoutWeight(1).height(Cell.of(72))
           .scale({ x: this.pick === 0 ? Motion.pressScale : 1, y: this.pick === 0 ? Motion.pressScale : 1 })
@@ -300,7 +300,7 @@ export struct GStroopNumberSize {
           .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer(true); }); })
         Button(TG('比 5 小'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.lg).fontColor('#FFFFFF')
+          .fontSize(FontSize.lg).fontColor(Accent.inkOn(this.pick === 1 ? Palette.primaryDeep : Palette.sky))
           .backgroundColor(this.pick === 1 ? Palette.primaryDeep : Palette.sky)
           .borderRadius(Radius.lg).layoutWeight(1).height(Cell.of(72))
           .scale({ x: this.pick === 1 ? Motion.pressScale : 1, y: this.pick === 1 ? Motion.pressScale : 1 })
@@ -316,7 +316,7 @@ export struct GStroopNumberSize {
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor('#FFFFFF')
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.amber))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.amber)
         .borderRadius(Radius.md).width('100%').height(Cell.of(46)).onClick(() => { Haptics.tap(); this.reset(); })
         .focusable(Tv.on())

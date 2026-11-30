@@ -385,7 +385,7 @@ export struct GSequenceStack {
         ForEach([0, 1, 2, 3], (i: number) => {
           Button(this.opts.length > (i) ? String(this.opts[(i)]) : '—')
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg)
-          .fontColor(this.opts.length > (i) && this.opts[(i)] === this.pick ? '#FFFFFF' : this.theme.ink)
+          .fontColor(this.opts.length > (i) && this.opts[(i)] === this.pick ? Accent.inkOn(this.opts.length > (i) && this.opts[(i)] === this.pick ? (this.opts[(i)] === this.answer ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt) : this.theme.ink)
           .backgroundColor(this.opts.length > (i) && this.opts[(i)] === this.pick
           ? (this.opts[(i)] === this.answer ? Palette.emerald : Palette.rose)
           : this.theme.surfaceAlt)

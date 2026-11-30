@@ -8,7 +8,7 @@
  * 位掩码：1 上 ／ 2 右 ／ 4 下 ／ 8 左
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -590,7 +590,7 @@ export struct GPipes {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.teal))
           .backgroundColor(Palette.teal)
           .borderRadius(Radius.md)
           .width(96)

@@ -3,7 +3,7 @@
  * 共 5 关，长度 3→7；点错即本关失败、自动进下一关（回放不扣分）
  * 胜负：5 关过 ≥3 关通关　进度：关号 / 长度 / 得分
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -279,7 +279,7 @@ export struct GDirectionsRecall {
   slot(i: number) {
     Stack() {
       Text(this.flash === i ? ARROW[this.seq[i]] : (i < this.input.length ? ARROW[this.input[i]] : ''))
-        .fontSize(FontSize.xl).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
+        .fontSize(FontSize.xl).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.flash === i ? Palette.rose : (i < this.input.length ? Palette.sky : this.theme.surfaceAlt)))
     }
     .layoutWeight(1).height(Cell.of(52))
     .backgroundColor(this.flash === i ? Palette.rose : (i < this.input.length ? Palette.sky : this.theme.surfaceAlt))

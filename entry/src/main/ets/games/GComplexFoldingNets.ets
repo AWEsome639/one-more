@@ -6,7 +6,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -310,7 +310,7 @@ export struct GComplexFoldingNets {
       Row({ space: Space.xs }) {
         ForEach(this.folds, (f: number, i: number) => {
           Text(TG2('折{0} {1}%', ((i) + 1), ((f) * 100).toFixed(0))).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
-          .fontSize(FontSize.sm).fontColor('#FFFFFF').textAlign(TextAlign.Center)
+          .fontSize(FontSize.sm).fontColor(Accent.inkOn(Palette.emerald)).textAlign(TextAlign.Center)
           .layoutWeight(1).height(Cell.of(34)).backgroundColor(Palette.emerald).borderRadius(Radius.sm)
         }, (f: number, i: number) => 'f' + i)
       }.width('100%')

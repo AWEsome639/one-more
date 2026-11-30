@@ -1,5 +1,5 @@
 /** 混合词拆分 —— 合成词由哪两个词拼成？（6 题答对 ≥4 通关 ｜ 进度：题号/答对/倒计时） */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -315,7 +315,7 @@ export struct GPortmanteauSplit {
       Row({ space: Space.sm }) {
         Text(this.q.opts.length > (0) ? this.q.opts[(0)] : '')
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-        .fontColor(this.sel.indexOf((0)) >= 0 ? '#FFFFFF' : this.theme.ink).layoutWeight(1).height(Cell.of(58))
+        .fontColor(this.sel.indexOf((0)) >= 0 ? Accent.inkOn(this.sel.indexOf((0)) >= 0 ? Palette.orange : this.theme.surface) : this.theme.ink).layoutWeight(1).height(Cell.of(58))
         .backgroundColor(this.sel.indexOf((0)) >= 0 ? Palette.orange : this.theme.surface)
         .borderRadius(Radius.md).shadow(Shadow.card)
         .scale({ x: this.pressed === (0) ? Motion.pressScale : 1, y: this.pressed === (0) ? Motion.pressScale : 1 })
@@ -331,7 +331,7 @@ export struct GPortmanteauSplit {
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.tap((0)); }); })
         Text(this.q.opts.length > (1) ? this.q.opts[(1)] : '')
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-        .fontColor(this.sel.indexOf((1)) >= 0 ? '#FFFFFF' : this.theme.ink).layoutWeight(1).height(Cell.of(58))
+        .fontColor(this.sel.indexOf((1)) >= 0 ? Accent.inkOn(this.sel.indexOf((1)) >= 0 ? Palette.orange : this.theme.surface) : this.theme.ink).layoutWeight(1).height(Cell.of(58))
         .backgroundColor(this.sel.indexOf((1)) >= 0 ? Palette.orange : this.theme.surface)
         .borderRadius(Radius.md).shadow(Shadow.card)
         .scale({ x: this.pressed === (1) ? Motion.pressScale : 1, y: this.pressed === (1) ? Motion.pressScale : 1 })
@@ -349,7 +349,7 @@ export struct GPortmanteauSplit {
       Row({ space: Space.sm }) {
         Text(this.q.opts.length > (2) ? this.q.opts[(2)] : '')
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-        .fontColor(this.sel.indexOf((2)) >= 0 ? '#FFFFFF' : this.theme.ink).layoutWeight(1).height(Cell.of(58))
+        .fontColor(this.sel.indexOf((2)) >= 0 ? Accent.inkOn(this.sel.indexOf((2)) >= 0 ? Palette.orange : this.theme.surface) : this.theme.ink).layoutWeight(1).height(Cell.of(58))
         .backgroundColor(this.sel.indexOf((2)) >= 0 ? Palette.orange : this.theme.surface)
         .borderRadius(Radius.md).shadow(Shadow.card)
         .scale({ x: this.pressed === (2) ? Motion.pressScale : 1, y: this.pressed === (2) ? Motion.pressScale : 1 })
@@ -365,7 +365,7 @@ export struct GPortmanteauSplit {
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.tap((2)); }); })
         Text(this.q.opts.length > (3) ? this.q.opts[(3)] : '')
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-        .fontColor(this.sel.indexOf((3)) >= 0 ? '#FFFFFF' : this.theme.ink).layoutWeight(1).height(Cell.of(58))
+        .fontColor(this.sel.indexOf((3)) >= 0 ? Accent.inkOn(this.sel.indexOf((3)) >= 0 ? Palette.orange : this.theme.surface) : this.theme.ink).layoutWeight(1).height(Cell.of(58))
         .backgroundColor(this.sel.indexOf((3)) >= 0 ? Palette.orange : this.theme.surface)
         .borderRadius(Radius.md).shadow(Shadow.card)
         .scale({ x: this.pressed === (3) ? Motion.pressScale : 1, y: this.pressed === (3) ? Motion.pressScale : 1 })

@@ -2,7 +2,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -308,7 +308,7 @@ export struct GPangramSprint {
         Row({ space: Space.xs }) {
           ForEach(row, (i: number) => {
             Text(ALPHA[(i)]).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-            .fontColor(this.sel.indexOf((i)) >= 0 ? '#FFFFFF' : this.theme.ink).layoutWeight(1).height(Bp.isShort() ? Cell.of(32) : Cell.tap(32))
+            .fontColor(this.sel.indexOf((i)) >= 0 ? Accent.inkOn(this.sel.indexOf((i)) >= 0 ? Palette.lime : this.theme.surface) : this.theme.ink).layoutWeight(1).height(Bp.isShort() ? Cell.of(32) : Cell.tap(32))
             .backgroundColor(this.sel.indexOf((i)) >= 0 ? Palette.lime : this.theme.surface)
             .borderRadius(Radius.xs).shadow(Shadow.card)
             .scale({ x: this.pressed === (i) ? Motion.pressScale : 1, y: this.pressed === (i) ? Motion.pressScale : 1 })

@@ -11,7 +11,7 @@
  * 契约：@Prop theme / @Prop @Watch('onRestart') restartToken / onFinish(r)
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
@@ -700,7 +700,7 @@ export struct GMinesweeper {
           Button(this.flagMode ? TG('🚩 插旗模式：开') : TG('🚩 插旗模式：关'))
         .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
             .fontSize(FontSize.sm)
-            .fontColor(this.flagMode ? Color.White : this.theme.ink)
+            .fontColor(this.flagMode ? Accent.inkOn(this.flagMode ? Palette.berry : this.theme.surfaceAlt) : this.theme.ink)
             .backgroundColor(this.flagMode ? Palette.berry : this.theme.surfaceAlt)
             .borderRadius(Radius.md)
             .layoutWeight(1)

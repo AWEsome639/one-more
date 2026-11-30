@@ -3,7 +3,7 @@
  * 胜负：18 题答对 ≥ 13 ⇒ 通关　｜　进度：题号 / 答对 / 得分
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -279,7 +279,7 @@ export struct GOddEvenFlash {
       }.width('100%').layoutWeight(1).backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() })
       Row({ space: Space.sm }) {
         Button((TG('奇数')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Accent.inkOn((true) ? Palette.violet : Palette.sky))
         .backgroundColor((true) ? Palette.violet : Palette.sky)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56))
         .enabled(this.canAnswer && !this.locked && !this.over)
@@ -290,7 +290,7 @@ export struct GOddEvenFlash {
         .outline(Tv.focusOutline(this.tvFocus === 'L284'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.answer((true)); }); })
         Button((TG('偶数')))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.lg).fontColor(Accent.inkOn((false) ? Palette.violet : Palette.sky))
         .backgroundColor((false) ? Palette.violet : Palette.sky)
         .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56))
         .enabled(this.canAnswer && !this.locked && !this.over)

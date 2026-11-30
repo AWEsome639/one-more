@@ -820,7 +820,7 @@ export struct GSokoban {
         Button(TG('下一关'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.sm)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(this.solvedNow ? Palette.emerald : this.theme.lineSoft))
           .backgroundColor(this.solvedNow ? Palette.emerald : this.theme.lineSoft)
           .borderRadius(Radius.md)
           .layoutWeight(1)

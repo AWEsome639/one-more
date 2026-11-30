@@ -2,7 +2,7 @@
  * 符号侧抑制（symbolic_flanker）—— 只看正中间那个箭头的方向，两侧一律是干扰项
  * 胜负：16 轮答对 ≥13 ⇒ 通关；进度：轮次 / 答对 / 答错 / 两侧是否同向
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -305,7 +305,7 @@ export struct GSymbolicFlanker {
 
       Row({ space: Space.sm }) {
         Text((TG('◀ 向左'))).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
-        .fontColor(this.pick === (0) ? '#FFFFFF' : this.theme.ink)
+        .fontColor(this.pick === (0) ? Accent.inkOn(this.pick === (0) ? Palette.orange : this.theme.surfaceAlt) : this.theme.ink)
         .textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(64))
         .backgroundColor(this.pick === (0) ? Palette.orange : this.theme.surfaceAlt)
         .borderRadius(Radius.md).shadow(Shadow.card)
@@ -318,7 +318,7 @@ export struct GSymbolicFlanker {
         .outline(Tv.focusOutline(this.tvFocus === 'L311'))
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.answer((0)); }); })
         Text((TG('向右 ▶'))).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
-        .fontColor(this.pick === (1) ? '#FFFFFF' : this.theme.ink)
+        .fontColor(this.pick === (1) ? Accent.inkOn(this.pick === (1) ? Palette.orange : this.theme.surfaceAlt) : this.theme.ink)
         .textAlign(TextAlign.Center).layoutWeight(1).height(Cell.of(64))
         .backgroundColor(this.pick === (1) ? Palette.orange : this.theme.surfaceAlt)
         .borderRadius(Radius.md).shadow(Shadow.card)
@@ -336,7 +336,7 @@ export struct GSymbolicFlanker {
       Button(this.over ? TG('再来一局') : TG('重开'))
       // ★ 2026-11-09：矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.orange))
         .backgroundColor(Palette.orange).borderRadius(Radius.md).width('100%').height(Cell.of(46))
         .onClick(() => { Haptics.tap(); this.reset(); })
         .focusable(Tv.on())

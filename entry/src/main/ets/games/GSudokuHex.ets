@@ -8,7 +8,7 @@
  * 契约：@Prop theme / @Prop @Watch('onRestart') restartToken / onFinish(r)
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { DemoBar } from '../components/DemoBar';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
@@ -692,7 +692,7 @@ export struct GSudokuHex {
           Button(String(v))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
             .fontSize(FontSize.lg)
-            .fontColor(Color.White)
+            .fontColor(Accent.inkOn(Palette.violet))
             .backgroundColor(Palette.violet)
             .borderRadius(Radius.sm)
             .layoutWeight(1)
@@ -765,7 +765,7 @@ export struct GSudokuHex {
         Button(TG('换一题'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.sm)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
           .layoutWeight(1)

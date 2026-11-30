@@ -4,7 +4,7 @@
  * 胜负：N=2，20 个判断里正确 ≥15 ⇒ 通关
  * 进度：题号 / 正确数 / 判断数 / 当前 N
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -358,7 +358,7 @@ export struct GDoubleNBack {
       }.width('100%')
       Row({ space: Space.sm }) {
         Button(this.idx >= this.diffTotal - 1 ? TG('提交结算') : TG('下一题 ▶'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF')
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.orange))
           .backgroundColor(Palette.orange).borderRadius(Radius.md).layoutWeight(1).height(Cell.of(46)).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L328'; })
           .onBlur(() => { if (this.tvFocus === 'L328') { this.tvFocus = ''; } })

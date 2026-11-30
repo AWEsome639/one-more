@@ -6,7 +6,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -470,7 +470,7 @@ export struct GMagicSquares {
       Row({ space: Space.sm }) {
         ForEach(this.pool, (v: number, i: number) => { Text(String((v)))
         .fontSize(FontSize.xl).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-        .fontColor(this.sel === (i) ? '#FFFFFF' : this.theme.ink)
+        .fontColor(this.sel === (i) ? Accent.inkOn(this.sel === (i) ? Palette.sky : this.theme.surface) : this.theme.ink)
         .layoutWeight(1).height(Cell.of(56)).borderRadius(Radius.md).shadow(Shadow.card)
         .backgroundColor(this.sel === (i) ? Palette.sky : this.theme.surface)
         .scale({ x: this.sel === (i) ? 1.06 : 1, y: this.sel === (i) ? 1.06 : 1 })
@@ -487,7 +487,7 @@ export struct GMagicSquares {
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor('#FFFFFF').borderRadius(Radius.md).width('100%').height(Cell.of(46))
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.sky)).borderRadius(Radius.md).width('100%').height(Cell.of(46))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.sky)
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L475'; })

@@ -2,7 +2,7 @@
  * 镜像（id: mirror_image）—— 右边是不是左边沿中轴翻转出来的真镜像？
  * 胜负：10 题答对 ≥ 8 题通关；进度：题号 / 答对 / 已判对局数
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -410,7 +410,7 @@ export struct GMirrorImage {
         Button((TG('是镜像')))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.md)
-        .fontColor('#FFFFFF')
+        .fontColor(Accent.inkOn(this.picked === (1) ? Palette.primaryDeep : (true ? Palette.teal : Palette.sky)))
         .backgroundColor(this.picked === (1) ? Palette.primaryDeep : (true ? Palette.teal : Palette.sky))
         .borderRadius(Radius.lg)
         .layoutWeight(1)
@@ -426,7 +426,7 @@ export struct GMirrorImage {
         Button((TG('不是')))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.md)
-        .fontColor('#FFFFFF')
+        .fontColor(Accent.inkOn(this.picked === (0) ? Palette.primaryDeep : (false ? Palette.teal : Palette.sky)))
         .backgroundColor(this.picked === (0) ? Palette.primaryDeep : (false ? Palette.teal : Palette.sky))
         .borderRadius(Radius.lg)
         .layoutWeight(1)
@@ -446,7 +446,7 @@ export struct GMirrorImage {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.md)
-        .fontColor('#FFFFFF')
+        .fontColor(Accent.inkOn(this.over && !this.won ? Palette.rose : Palette.amber))
         .backgroundColor(this.over && !this.won ? Palette.rose : Palette.amber)
         .borderRadius(Radius.md)
         .width('100%')

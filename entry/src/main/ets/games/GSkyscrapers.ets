@@ -6,7 +6,7 @@
  * 进度：已填格数 ／ 错手 ／ 当前选中的数字
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -762,7 +762,7 @@ export struct GSkyscrapers {
           Text(String(v))
             .fontSize(FontSize.lg)
             .fontWeight(FontWeight.Bold)
-            .fontColor(this.pick === v ? '#FFFFFF' : this.theme.ink)
+            .fontColor(this.pick === v ? Accent.inkOn(this.pick === v ? Palette.sky : this.theme.surface) : this.theme.ink)
             .textAlign(TextAlign.Center)
             .layoutWeight(1)
             .height(Cell.tap(44))
@@ -809,7 +809,7 @@ export struct GSkyscrapers {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.sky))
           .backgroundColor(Palette.sky)
           .borderRadius(Radius.md)
           .width(96)

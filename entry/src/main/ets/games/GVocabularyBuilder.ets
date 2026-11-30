@@ -2,7 +2,7 @@
  * 词汇构建 —— 看中文释义与词性，在同一词根的派生词里挑出对的那个（前缀/后缀辨析）
  * 胜负：8 题里答对 ≥ 6 通关；答错 3 次失败 ｜ 进度：第几题 / 答对数 / 生命 / 得分
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -346,7 +346,7 @@ export struct GVocabularyBuilder {
   @Builder
   option(o: Opt, i: number) {
     Text(o.text).fontSize(FontSize.md).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-      .fontColor(this.locked && (this.picked === i || o.ok) ? '#FFFFFF' : this.theme.ink)
+      .fontColor(this.locked && (this.picked === i || o.ok) ? Accent.inkOn(this.locked && o.ok ? Palette.emerald : (this.locked && this.picked === i ? Palette.rose : this.theme.surface)) : this.theme.ink)
       .width('100%').height(Cell.of(28)).borderRadius(Radius.md).shadow(Shadow.card)
       .backgroundColor(this.locked && o.ok
         ? Palette.emerald : (this.locked && this.picked === i ? Palette.rose : this.theme.surface))

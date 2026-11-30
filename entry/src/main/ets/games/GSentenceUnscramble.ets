@@ -2,7 +2,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -331,7 +331,7 @@ export struct GSentenceUnscramble {
       Row({ space: Space.sm }) {
         Text(this.tiles.length > (0) ? this.tiles[(0)] : '')
         .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).textAlign(TextAlign.Center)
-        .fontColor(this.usedAt((0)) ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.usedAt((0)) ? this.theme.inkFaint : Accent.inkOn(this.usedAt((0)) ? this.theme.lineSoft : Palette.emerald))
         .backgroundColor(this.usedAt((0)) ? this.theme.lineSoft : Palette.emerald)
         .borderRadius(Radius.sm).layoutWeight(1).height(Cell.tap(38))
         .animation({ duration: Motion.fast, curve: Motion.snap() })
@@ -343,7 +343,7 @@ export struct GSentenceUnscramble {
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.pick((0)); }); })
         Text(this.tiles.length > (1) ? this.tiles[(1)] : '')
         .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).textAlign(TextAlign.Center)
-        .fontColor(this.usedAt((1)) ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.usedAt((1)) ? this.theme.inkFaint : Accent.inkOn(this.usedAt((1)) ? this.theme.lineSoft : Palette.emerald))
         .backgroundColor(this.usedAt((1)) ? this.theme.lineSoft : Palette.emerald)
         .borderRadius(Radius.sm).layoutWeight(1).height(Cell.tap(38))
         .animation({ duration: Motion.fast, curve: Motion.snap() })
@@ -355,7 +355,7 @@ export struct GSentenceUnscramble {
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.pick((1)); }); })
         Text(this.tiles.length > (2) ? this.tiles[(2)] : '')
         .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).textAlign(TextAlign.Center)
-        .fontColor(this.usedAt((2)) ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.usedAt((2)) ? this.theme.inkFaint : Accent.inkOn(this.usedAt((2)) ? this.theme.lineSoft : Palette.emerald))
         .backgroundColor(this.usedAt((2)) ? this.theme.lineSoft : Palette.emerald)
         .borderRadius(Radius.sm).layoutWeight(1).height(Cell.tap(38))
         .animation({ duration: Motion.fast, curve: Motion.snap() })
@@ -375,7 +375,7 @@ export struct GSentenceUnscramble {
       Row({ space: Space.sm }) {
         Text(this.tiles.length > (3) ? this.tiles[(3)] : '')
         .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).textAlign(TextAlign.Center)
-        .fontColor(this.usedAt((3)) ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.usedAt((3)) ? this.theme.inkFaint : Accent.inkOn(this.usedAt((3)) ? this.theme.lineSoft : Palette.emerald))
         .backgroundColor(this.usedAt((3)) ? this.theme.lineSoft : Palette.emerald)
         .borderRadius(Radius.sm).layoutWeight(1).height(Cell.tap(38))
         .animation({ duration: Motion.fast, curve: Motion.snap() })
@@ -387,7 +387,7 @@ export struct GSentenceUnscramble {
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.pick((3)); }); })
         Text(this.tiles.length > (4) ? this.tiles[(4)] : '')
         .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).textAlign(TextAlign.Center)
-        .fontColor(this.usedAt((4)) ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.usedAt((4)) ? this.theme.inkFaint : Accent.inkOn(this.usedAt((4)) ? this.theme.lineSoft : Palette.emerald))
         .backgroundColor(this.usedAt((4)) ? this.theme.lineSoft : Palette.emerald)
         .borderRadius(Radius.sm).layoutWeight(1).height(Cell.tap(38))
         .animation({ duration: Motion.fast, curve: Motion.snap() })
@@ -399,7 +399,7 @@ export struct GSentenceUnscramble {
         .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tick(); this.pick((4)); }); })
         Text(this.tiles.length > (5) ? this.tiles[(5)] : '')
         .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).textAlign(TextAlign.Center)
-        .fontColor(this.usedAt((5)) ? this.theme.inkFaint : '#FFFFFF')
+        .fontColor(this.usedAt((5)) ? this.theme.inkFaint : Accent.inkOn(this.usedAt((5)) ? this.theme.lineSoft : Palette.emerald))
         .backgroundColor(this.usedAt((5)) ? this.theme.lineSoft : Palette.emerald)
         .borderRadius(Radius.sm).layoutWeight(1).height(Cell.tap(38))
         .animation({ duration: Motion.fast, curve: Motion.snap() })

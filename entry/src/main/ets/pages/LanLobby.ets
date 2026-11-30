@@ -258,7 +258,7 @@ struct LanLobby {
             .backgroundColor(this.theme().surfaceAlt).borderRadius(Radius.sm)
             .onChange((v: string) => { this.manualPort = v; })
           Text(TG('连接'))
-            .fontSize(FontSize.xs).fontColor(Color.White)
+            .fontSize(FontSize.xs).fontColor(Accent.inkOn(Palette.emerald))
             .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
             .backgroundColor(Palette.emerald).borderRadius(Radius.full)
             // ★★★ 2026-11-07 交互死角：同上 —— TV 上「连不上房间」有一半原因是根本选不中这个按钮。

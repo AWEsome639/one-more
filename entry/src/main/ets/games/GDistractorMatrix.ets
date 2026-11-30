@@ -6,7 +6,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -347,7 +347,7 @@ export struct GDistractorMatrix {
       Row({ space: Space.sm }) {
         Button(String((this.opts[0])))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .layoutWeight(1).height(Cell.of(48)).fontSize(FontSize.lg).fontColor('#FFFFFF')
+        .layoutWeight(1).height(Cell.of(48)).fontSize(FontSize.lg).fontColor(Accent.inkOn(Palette.lime))
         .backgroundColor(Palette.lime).borderRadius(Radius.md).shadow(Shadow.card)
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L342'; })
@@ -357,7 +357,7 @@ export struct GDistractorMatrix {
         .onClick(() => { Haptics.tap(); this.judge((this.opts[0])); })
         Button(String((this.opts[1])))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .layoutWeight(1).height(Cell.of(48)).fontSize(FontSize.lg).fontColor('#FFFFFF')
+        .layoutWeight(1).height(Cell.of(48)).fontSize(FontSize.lg).fontColor(Accent.inkOn(Palette.lime))
         .backgroundColor(Palette.lime).borderRadius(Radius.md).shadow(Shadow.card)
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L350'; })
@@ -369,7 +369,7 @@ export struct GDistractorMatrix {
       Row({ space: Space.sm }) {
         Button(String((this.opts[2])))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .layoutWeight(1).height(Cell.of(48)).fontSize(FontSize.lg).fontColor('#FFFFFF')
+        .layoutWeight(1).height(Cell.of(48)).fontSize(FontSize.lg).fontColor(Accent.inkOn(Palette.lime))
         .backgroundColor(Palette.lime).borderRadius(Radius.md).shadow(Shadow.card)
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L360'; })
@@ -379,7 +379,7 @@ export struct GDistractorMatrix {
         .onClick(() => { Haptics.tap(); this.judge((this.opts[2])); })
         Button(String((this.opts[3])))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .layoutWeight(1).height(Cell.of(48)).fontSize(FontSize.lg).fontColor('#FFFFFF')
+        .layoutWeight(1).height(Cell.of(48)).fontSize(FontSize.lg).fontColor(Accent.inkOn(Palette.lime))
         .backgroundColor(Palette.lime).borderRadius(Radius.md).shadow(Shadow.card)
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L368'; })

@@ -6,7 +6,7 @@
  * 胜负：行列合法 且 所有笼都满足 ⇒ 通关（solved=true）；步数用尽 ⇒ 失败。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { DemoBar } from '../components/DemoBar';
 import { Demo } from '../core/Demo';
@@ -759,7 +759,7 @@ export struct GKenken {
           Text(String((d)))
           .fontSize(FontSize.lg)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.cyan))
           .textAlign(TextAlign.Center)
           .layoutWeight(1)
           .height(Cell.tap(44))
@@ -807,7 +807,7 @@ export struct GKenken {
       Button(this.over ? (this.won ? TG('已通关 🎉') : TG('已结束')) : TG('重开一题'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
         .fontSize(FontSize.md)
-        .fontColor(Color.White)
+        .fontColor(Accent.inkOn(Palette.emerald))
         .backgroundColor(Palette.emerald)
         .borderRadius(Radius.md)
         .width('100%')

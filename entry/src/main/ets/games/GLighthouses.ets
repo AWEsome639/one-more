@@ -9,7 +9,7 @@
  * 出题：随机撒礁石与船，再用回溯搜索确认这盘一定有解。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 // ★ 2026-11-21（判据 3109）：本文件原来没导 Bp，加竖屏宽限时要用
 import { Bp } from '../core/Bp';
 import { DemoBar } from '../components/DemoBar';
@@ -537,7 +537,7 @@ export struct GLighthouses {
         Button(this.over ? (this.won ? TG('已通关 🎉') : TG('已结束')) : TG('重开一题'))
         .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
-          .fontColor(Color.White)
+          .fontColor(Accent.inkOn(Palette.violet))
           .backgroundColor(Palette.violet)
           .borderRadius(Radius.md)
           .layoutWeight(1)
