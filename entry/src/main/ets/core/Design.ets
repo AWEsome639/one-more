@@ -335,10 +335,44 @@ export class Accent {
    *  否则黄字白底只有 1.9:1。 */
   static textOn(isDark: boolean, hex: string): string {
     if (isDark) {
-      return hex;
+      // 深色背景：石墨/系统蓝直接当文字色只有 3.8–4.4，往白里提一档
+      return Accent.inkOn(hex) === '#FFFFFF' && Accent.contrastWith(hex, '#000000') < 4.5
+        ? Accent.lighten(hex) : hex;
     }
     // 浅色背景：一律取深一档（暗色档也能从 3.5–4.4 提到 4.5+）
     return Accent.deep(hex);
+  }
+
+  /** 与某底色（#RRGGBB）的对比度，供阈值判断用 */
+  static contrastWith(hex: string, base: string): number {
+    const a: number = Accent.lumOf(hex) + 0.05;
+    const b: number = Accent.lumOf(base) + 0.05;
+    return a > b ? a / b : b / a;
+  }
+
+  /** 往白里提 45%（深色主题下当文字色用） */
+  static lighten(hex: string): string {
+    if (hex.length !== 7 || hex.charAt(0) !== '#') {
+      return hex;
+    }
+    const mix = (v: number): number => Math.round(v * 0.55 + 255 * 0.45);
+    const r: number = mix(Number.parseInt(hex.substring(1, 3), 16));
+    const g: number = mix(Number.parseInt(hex.substring(3, 5), 16));
+    const b: number = mix(Number.parseInt(hex.substring(5, 7), 16));
+    return '#' + Accent.pad2(r) + Accent.pad2(g) + Accent.pad2(b);
+  }
+
+  /** 相对亮度（0–1） */
+  static lumOf(hex: string): number {
+    if (hex.length !== 7 || hex.charAt(0) !== '#') {
+      return 0.5;
+    }
+    const r: number = Accent.lin(Number.parseInt(hex.substring(1, 3), 16) / 255);
+    const g: number = Number.parseInt(hex.substring(3, 5), 16) / 255;
+    const gl: number = g <= 0.03928 ? g / 12.92 : Math.pow((g + 0.055) / 1.055, 2.4);
+    const b: number = Number.parseInt(hex.substring(5, 7), 16) / 255;
+    const bl: number = b <= 0.03928 ? b / 12.92 : Math.pow((b + 0.055) / 1.055, 2.4);
+    return 0.2126 * r + 0.7152 * gl + 0.0722 * bl;
   }
 
   private static lin(c: number): number {
