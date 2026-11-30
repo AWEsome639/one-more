@@ -558,7 +558,7 @@ export struct GLighthouses {
           //   用 ArkUI 平台默认色（蓝），与全项目 339 款 HintBar 的 Palette.cyan 不一致。
           //   ⇒ 补上，与其他提示按钮统一。
           .backgroundColor(Palette.cyan)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.cyan))
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L630'; })
           .onBlur(() => { if (this.tvFocus === 'L630') { this.tvFocus = ''; } })
@@ -573,7 +573,7 @@ export struct GLighthouses {
           .height(Cell.of(38))
           // ★★★ 2026-10-31：原来**没有 backgroundColor** ⇒ 用平台默认蓝，与 HintBar 的 cyan 不一致
           .backgroundColor(Palette.cyan)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.cyan))
                     // ★★★ 2026-11-01 奥森硬约束：**AI 代打在联机对战中不能启用**
           //   这 16 款是自绘按钮行，HintBar 那套保护没走到它们身上
           .enabled(!LanRace.isRacing())

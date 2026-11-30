@@ -656,7 +656,7 @@ export struct GKakuro {
           // ★★★ 2026-10-31：这个「提示」按钮原来**没有 backgroundColor** ⇒
           //   用 ArkUI 平台默认色，与全项目 HintBar 的 Palette.cyan 不一致。
           .backgroundColor(Palette.cyan)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.cyan))
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L547'; })
           .onBlur(() => { if (this.tvFocus === 'L547') { this.tvFocus = ''; } })

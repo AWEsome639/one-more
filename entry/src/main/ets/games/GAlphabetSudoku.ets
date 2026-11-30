@@ -772,7 +772,7 @@ export struct GAlphabetSudoku {
           // ★★★ 2026-10-31（按 Button 分块修）：这个「AI 代打」按钮**没有 backgroundColor**
           //   ⇒ 用 ArkUI 平台默认蓝，与 HintBar 的 Palette.cyan 不一致。
           .backgroundColor(Palette.cyan)
-          .fontColor('#FFFFFF')
+          .fontColor(Accent.inkOn(Palette.cyan))
                     // ★★★ 2026-11-01 奥森硬约束：**AI 代打在联机对战中不能启用**
           //   这 16 款是自绘按钮行，HintBar 那套保护没走到它们身上
           .enabled(!LanRace.isRacing())
