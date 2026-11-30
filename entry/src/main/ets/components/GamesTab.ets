@@ -1925,7 +1925,7 @@ build() {
           //   德语「Die Runde heute」15 字符 @fs12 ≈99vp，窄卡里会被硬切。
           .textOverflow({ overflow: TextOverflow.Ellipsis })
         Text(this.dailyName())
-          .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.accentColor()))
+          .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.accentColor())).minFontSize(9).maxFontSize(FontSize.xs)
           .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
           .layoutWeight(1)
         Text(this.dailyDone ? this.t('再看看', 'View') : this.t('开始 ›', 'Play ›'))
@@ -1990,7 +1990,7 @@ build() {
         .layoutWeight(1)
 
         Text(this.dailyDone ? this.t('再看看', 'View') : this.t('开始 ›', 'Play ›'))
-          .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.accentColor()))
+          .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn(this.accentColor())).minFontSize(9).maxFontSize(FontSize.xs)
           .padding({ left: Space.snug, right: Space.snug, top: 7, bottom: 7 })
           .backgroundColor(Overlay.chip)
           .borderRadius(Radius.full)
