@@ -576,12 +576,27 @@ export struct GMancala {
    * 上简单档 4 坑 ⇒ 每坑 ~450px，两行 900px + HUD ⇒ 底排被屏底裁掉、
    * 提示行压在坑上。改为按 min(可用宽/坑数, 可用高/2) 定直径。
    */
+  /** 窄屏（手机竖屏）库条收窄，给 8 个坑留空间 */
+  private storeW(): number {
+    return Bp.width > 0 && Bp.width < 420 ? 44 : 56;
+  }
+
+  /** 坑间距：窄屏 2vp，宽屏 Space.sm（10vp） */
+  private gap(): number {
+    return Bp.width > 0 && Bp.width < 420 ? Space.xxs : Space.sm;
+  }
+
   private pitD(): number {
     const n: number = Math.max(2, this.diffTotal);
-    const wAvailable: number = Bp.width - 2 * 56 - 2 * Space.md - (n - 1) * Space.sm;
-    const hAvailable: number = (Bp.height - 380) / 2 - Space.sm;
+    const wAvailable: number = Bp.width - 2 * this.storeW() - 2 * Space.sm - (n - 1) * this.gap() - 2 * Space.lg;
+    const hAvailable: number = (Bp.height - 380) / 2 - this.gap();
     const d: number = Math.min(wAvailable / n, hAvailable);
-    return Math.max(24, Math.floor(d));
+    return Math.max(14, Math.floor(d));
+  }
+
+  /** 两排坑 + 中间间距的总高（库条高度也用它） */
+  private boardH(): number {
+    return this.pitD() * 2 + this.gap();
   }
 
   build() {
@@ -625,8 +640,8 @@ export struct GMancala {
           Text(String(this.pits.length > 0 ? this.pits[this.oppStore()] : 0))
             .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.orange))
         }
-        .width(56)
-        .height('100%')
+        .width(this.storeW())
+        .height(this.boardH())
         .justifyContent(FlexAlign.Center)
         .backgroundColor(this.theme.surfaceAlt)
         .borderRadius(Radius.lg)
@@ -636,7 +651,7 @@ export struct GMancala {
             ForEach(this.oppRow(), (i: number) => {
               Column({ space: 2 }) {
               Text(String(this.pits.length > 0 ? this.pits[(i)] : 0))
-              .fontSize(FontSize.xl).fontWeight(FontWeight.Bold)
+              .fontSize(this.pitD() < 28 ? FontSize.sm : FontSize.xl).fontWeight(FontWeight.Bold)
               .fontColor(this.theme.ink)
               Text(this.pits.length > 0 && this.pits[(i)] > 0 ? '●' : '·')
               .fontSize(FontSize.xxs)
@@ -666,7 +681,7 @@ export struct GMancala {
           .width('100%')
           .justifyContent(FlexAlign.Center)
 
-          Row({ space: Space.sm }) {
+          Row({ space: this.gap() }) {
             ForEach(this.rowIdx(), (i: number) => {
               Column({ space: 2 }) {
               Text(String(this.pits.length > 0 ? this.pits[(i)] : 0))
@@ -700,6 +715,7 @@ export struct GMancala {
           .width('100%')
           .justifyContent(FlexAlign.Center)
         }
+        .width(this.pitD() * this.diffTotal + (this.diffTotal - 1) * this.gap())
         .justifyContent(FlexAlign.Center)
 
         // 我方的库（在右）
@@ -708,8 +724,8 @@ export struct GMancala {
           Text(String(this.pits.length > 0 ? this.pits[this.myStore()] : 0))
             .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.emerald))
         }
-        .width(56)
-        .height('100%')
+        .width(this.storeW())
+        .height(this.boardH())
         .justifyContent(FlexAlign.Center)
         .backgroundColor(this.theme.surfaceAlt)
         .borderRadius(Radius.lg)
