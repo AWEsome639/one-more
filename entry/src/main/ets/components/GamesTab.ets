@@ -1978,7 +1978,7 @@ build() {
               .borderRadius(Radius.full)
           }
           Text(this.dailyName())
-            .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
+            .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).minFontSize(9).maxFontSize(FontSize.sm)
             .fontColor(Accent.inkOn(this.accentColor())).maxLines(1)
             // ★★★ 2026-10-16 实拍西语抓到 BUG：只有 maxLines(1) 没有 textOverflow
             //   ⇒ 长文案被卡片边缘【硬切】（西语「Encuentra la palabra · Encuentra la」）
