@@ -1,6 +1,6 @@
 /** 矛盾修辞 —— 四个搭配里挑出「自相矛盾」的那一个
  *  胜负：6 题答对 ≥4 ⇒ 通关 ｜ 进度：题号 / 答对 / 每题倒计时 */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -296,7 +296,7 @@ export struct GOxymoronHunt {
         .borderRadius(Radius.md).shadow(Shadow.card)
       }.width('100%')
       Column({ space: Space.xs }) {
-        Text(TG('矛盾修辞')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Palette.sky).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+        Text(TG('矛盾修辞')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.sky)).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
         Text(TG('两个词互相打架，才叫矛盾修辞')).fontSize(FontSize.xs).fontColor(this.theme.inkFaint).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
       }.width('100%').padding(Space.md).backgroundColor(this.theme.surface)
         .borderRadius(Radius.lg).shadow(Shadow.card)

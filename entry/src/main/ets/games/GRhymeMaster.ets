@@ -287,7 +287,7 @@ export struct GRhymeMaster {
 
       Column({ space: Space.xs }) {
         Text(TG('🎵 与它押韵的是？')).fontSize(FontSize.xs).fontColor(this.theme.inkFaint)
-        Text(this.target).fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Palette.cyan)
+        Text(this.target).fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.cyan))
       }.width('100%').padding(Space.lg).backgroundColor(this.theme.surface)
       .borderRadius(Radius.lg).shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() })
 

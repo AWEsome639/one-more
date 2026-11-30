@@ -850,7 +850,7 @@ export struct GAlphabetSudoku {
     if (this.bad(i)) {
       return Palette.danger;
     }
-    return this.isFixed(i) ? this.theme.ink : Palette.teal;
+    return this.isFixed(i) ? this.theme.ink : Accent.textOn(this.theme.isDark, Palette.teal);
   }
 
   private cellBg(i: number): string {

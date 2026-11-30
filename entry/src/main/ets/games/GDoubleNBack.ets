@@ -328,7 +328,7 @@ export struct GDoubleNBack {
           }, (r: number) => 'nr' + r)
         }.layoutWeight(2)
         Text(this.letSeq.length > 0 ? this.letSeq[this.idx] : '·').fontSize(FontSize.hero)
-          .fontWeight(FontWeight.Bold).fontColor(Palette.orange).textAlign(TextAlign.Center).layoutWeight(1)
+          .fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.orange)).textAlign(TextAlign.Center).layoutWeight(1)
           .height(120).backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card)
       }.width('100%')
       Text(this.msg).fontSize(FontSize.xs).fontColor(this.theme.inkSoft).width('100%').textAlign(TextAlign.Center).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })

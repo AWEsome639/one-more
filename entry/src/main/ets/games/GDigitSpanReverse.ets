@@ -303,7 +303,7 @@ export struct GDigitSpanReverse {
       }.width('100%')
       Stack() {
         Text(this.cursor >= 0 && this.flash ? String(this.seq[this.cursor]) : (this.cursor === ASK ? '？' : '·'))
-          .fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Palette.sky)
+          .fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.sky))
       }.width('100%').height(110).backgroundColor(this.theme.surface).borderRadius(Radius.lg)
       .shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() })
       Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).width('100%').textAlign(TextAlign.Center).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })

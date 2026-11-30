@@ -7,7 +7,7 @@
  */
 
 import { Bp } from '../core/Bp';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -595,7 +595,7 @@ export struct GGokigenNaname {
               } else if ((r) % 2 === 1 && (c) % 2 === 1) {
               Text(this.cellChar((r), (c)))
               .fontSize(FontSize.xl)
-              .fontColor(Palette.sky)
+              .fontColor(Accent.textOn(this.theme.isDark, Palette.sky))
               }
               }
               .layoutWeight(1)

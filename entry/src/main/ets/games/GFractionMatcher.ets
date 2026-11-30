@@ -342,9 +342,9 @@ export struct GFractionMatcher {
         Text('½').fontSize(Bp.isShort() ? FontSize.lg : FontSize.xxl)
         Row({ space: Space.sm }) {
           Column({ space: 2 }) {
-            Text(Digits(String(this.a), this.langCode)).fontSize(Bp.isShort() ? FontSize.xxl : FontSize.xxxl).fontWeight(FontWeight.Bold).fontColor(Palette.emerald)
+            Text(Digits(String(this.a), this.langCode)).fontSize(Bp.isShort() ? FontSize.xxl : FontSize.xxxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.emerald))
             Row().width(48).height(2).backgroundColor(this.theme.lineSoft)
-            Text(Digits(String(this.b), this.langCode)).fontSize(Bp.isShort() ? FontSize.xxl : FontSize.xxxl).fontWeight(FontWeight.Bold).fontColor(Palette.emerald)
+            Text(Digits(String(this.b), this.langCode)).fontSize(Bp.isShort() ? FontSize.xxl : FontSize.xxxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.emerald))
           }.alignItems(HorizontalAlign.Center)
           Text('= ?')          // ★ 2026-11-03（第 1119 轮）**装饰性元素从无障碍树摘掉**
           //   「= ?」是题目版式的一部分（题目本身由 q 表达），

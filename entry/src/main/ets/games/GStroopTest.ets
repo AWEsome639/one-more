@@ -264,7 +264,7 @@ export struct GStroopTest {
       })
       Row() {
         Text(TG2("题号 {0}/{1}", String(this.round), String(this.diffTotal))).fontSize(FontSize.sm).fontColor(this.theme.ink).scale({ x: this.pulse, y: this.pulse }).animation({ duration: Motion.fast, curve: Motion.snap() })
-        Text(TG2('答对 {0}', String(this.right))).fontSize(FontSize.sm).fontColor(Palette.teal)
+        Text(TG2('答对 {0}', String(this.right))).fontSize(FontSize.sm).fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
         Text(TG2('通关线 {0}', String(Math.max(1, Math.round(10 * this.diffTotal / ROUNDS))))).fontSize(FontSize.sm).fontColor(this.theme.ink)
       }
       .width('100%').padding(Space.sm).backgroundColor(this.theme.surface)

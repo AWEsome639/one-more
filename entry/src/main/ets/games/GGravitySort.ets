@@ -5,7 +5,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -309,7 +309,7 @@ export struct GGravitySort {
         .fontColor(this.moves >= this.diffTotal - 3 ? Palette.rose : this.theme.inkSoft)
         .visibility(Bp.tinyScreen() || Bp.isWatch() ? Visibility.None : Visibility.Visible)
       Text(TG2("已消 {0}/{1}", (ROWS * COLS - this.remain()), (ROWS * COLS)))
-        .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Palette.teal)
+        .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
         .width('100%').textAlign(TextAlign.Center).padding(Space.sm)
         .backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
       Column({ space: Space.xs }) {
@@ -332,7 +332,7 @@ export struct GGravitySort {
       .backgroundColor(this.theme.isDark ? '#141414' : '#EEF2F7').borderRadius(Radius.lg)
       Row({ space: Space.xs }) {
         ForEach(R5, (c: number) => {
-          Text('⬇').fontSize(FontSize.lg).textAlign(TextAlign.Center).fontColor(Palette.teal).scale({ x: this.pulse, y: this.pulse }).animation({ duration: Motion.fast, curve: Motion.snap() })
+          Text('⬇').fontSize(FontSize.lg).textAlign(TextAlign.Center).fontColor(Accent.textOn(this.theme.isDark, Palette.teal)).scale({ x: this.pulse, y: this.pulse }).animation({ duration: Motion.fast, curve: Motion.snap() })
             .accessibilityLevel('no')
             .layoutWeight(1).height(Cell.of(40)).backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.sm)
             .focusable(Tv.on())

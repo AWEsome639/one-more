@@ -557,7 +557,7 @@ export struct GBaseConversionRun {
           //   矮屏把算式从 `xxxl(28)` 降到 `xl(20)`，卡高约省 `12vp ≈ 36px`。
           .fontSize(Bp.isShort() ? FontSize.xl : FontSize.xxxl)
           .fontWeight(FontWeight.Bold)
-          .fontColor(Palette.orange)
+          .fontColor(Accent.textOn(this.theme.isDark, Palette.orange))
         Text(TG2("第 {0} 题 · 目标答对 {1} 题", String(this.right + this.wrong + 1), String(GOAL)))
           .fontSize(FontSize.xxs)
           // ★ 错误抖动

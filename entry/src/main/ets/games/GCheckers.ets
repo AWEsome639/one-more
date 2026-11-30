@@ -7,7 +7,7 @@
  * 胜负：对方无子或无子可动 ⇒ 你赢（solved=true）；你无子或无子可动 ⇒ 你输（solved=false）
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -959,7 +959,7 @@ export struct GCheckers {
                 })
                 .shadow(Shadow.card)
                 if (this.board[(this.idx(r, c))] === P_KING || this.board[(this.idx(r, c))] === A_KING) {
-                Text('♛').accessibilityLevel('no').fontSize(FontSize.sm).fontColor(Palette.amber)
+                Text('♛').accessibilityLevel('no').fontSize(FontSize.sm).fontColor(Accent.textOn(this.theme.isDark, Palette.amber))
                 }
                 } else if (this.targets.indexOf((this.idx(r, c))) >= 0) {
                 Row()

@@ -1,7 +1,7 @@
 /** 激光连线 —— 旋转镜子导光，把两束激光折进各自的探头　胜负：14 步内点亮全部探头 ⇒ 通关｜进度：已亮/总数 + 剩余步数
  *  造局：随机镜位 → 随机「解态」朝向 → 光束射出棋盘的那格即探头 ⇒ **每局必定可解**；
  *  开局给随机朝向且保证还没点亮 ⇒ 必须先转镜子。／ 右→上、上→右；＼ 右→下、下→右。 */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -387,7 +387,7 @@ export struct GLaserLink {
         .fontColor(this.moves >= MAX - 3 ? Palette.rose : this.theme.inkSoft)
         .visibility(Bp.tinyScreen() || Bp.isWatch() ? Visibility.None : Visibility.Visible)
       Text(TG2("已亮 {0}/{1}", this.lit, this.dets.length))
-        .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Palette.lime)
+        .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.lime))
         .width('100%').textAlign(TextAlign.Center).padding(Space.sm)
         .backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
       Column({ space: 3 }) {

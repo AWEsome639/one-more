@@ -298,7 +298,7 @@ export struct GPangramSprint {
         }.layoutWeight(1).padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
       }.width('100%')
       Column({ space: Space.xs }) {
-        Text(TG('全字母句')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Palette.lime)
+        Text(TG('全字母句')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.lime))
         Text(this.q.text).fontSize(FontSize.md).fontColor(this.theme.ink).width('100%')
         Text(TG2("已选 {0}/{1} 个", String(this.sel.length), String(this.need())))
           .fontSize(FontSize.xs).fontColor(this.theme.inkFaint)

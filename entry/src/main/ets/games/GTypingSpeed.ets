@@ -2,7 +2,7 @@
  * 打字速度 —— 照抄屏幕上的一句话，实时统计 WPM 与正确率
  * 胜负：5 句都在本档时限内打完且正确率 ≥ 90% 通关 ｜ 进度：第几句 / WPM / 正确率 / 剩余秒
  */
-import { FontSize, Space, Radius, Palette, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -312,7 +312,7 @@ export struct GTypingSpeed {
         // ★ 2026-11-29（视觉审计 #11）：右侧只有一个橙色数字、没有标签
         //   ⇒ 补「通关」二字，读者才知道 0 是「通关句数」而不是得分。
         Text(TG('通关') + ' ' + Digits(String(this.doneRounds), this.langCode))
-          .fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Palette.amber)
+          .fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.amber))
       }.width('100%').padding(Space.sm).backgroundColor(this.theme.surface)
         .borderRadius(Radius.md).shadow(Shadow.card)
       Column({ space: Space.xs }) {

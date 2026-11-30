@@ -462,7 +462,7 @@ export struct GPhoneticGuess {
         Text(this.cur().ipa)
           .fontSize(FontSize.xxl)
           .fontWeight(FontWeight.Bold)
-          .fontColor(Palette.teal)
+          .fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
         Text(this.hint ? TG2('释义：{0}', this.cur().cn) : TG('点「提示」看中文释义'))
           .fontSize(FontSize.sm)
           .fontColor(this.theme.inkSoft)

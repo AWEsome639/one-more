@@ -306,7 +306,7 @@ export struct GDnms {
         }.layoutWeight(1).padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
       }.width('100%')
       Stack() {
-        Text(this.face()).fontSize(this.phase === 0 ? FontSize.xl : FontSize.hero).fontColor(Palette.lime)
+        Text(this.face()).fontSize(this.phase === 0 ? FontSize.xl : FontSize.hero).fontColor(Accent.textOn(this.theme.isDark, Palette.lime))
       }.width('100%').height(110).backgroundColor(this.theme.surface).borderRadius(Radius.lg)
       .shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() })
       Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).width('100%').textAlign(TextAlign.Center).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })

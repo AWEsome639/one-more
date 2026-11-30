@@ -378,7 +378,7 @@ export struct GMentalAbacus {
           }, (c: string, i: number) => 'ab' + i)
         }.width('100%')
         Text(this.quiz + ' = ?')
-          .fontSize(FontSize.xl).fontWeight(FontWeight.Bold).fontColor(Palette.cyan)
+          .fontSize(FontSize.xl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.cyan))
           .textAlign(TextAlign.Center).width('100%')
       }
       .width('100%').padding(Space.md).backgroundColor(this.theme.surface)

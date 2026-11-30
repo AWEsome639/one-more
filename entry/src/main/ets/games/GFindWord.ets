@@ -321,7 +321,7 @@ export struct GFindWord {
       }.width('100%')
 
       Column({ space: Space.xs }) {
-        Text(this.guess().length > 0 ? this.guess() : '· · ·').fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.lime)
+        Text(this.guess().length > 0 ? this.guess() : '· · ·').fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.lime))
         Text(TG('当前拼：先点首字母')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
       }.width('100%').padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card)
 

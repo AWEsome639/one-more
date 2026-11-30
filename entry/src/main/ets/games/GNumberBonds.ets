@@ -390,7 +390,7 @@ export struct GNumberBonds {
       }.width('100%')
 
       Column({ space: Space.xs }) {
-        Text(Digits(String(this.target), this.langCode)).fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Palette.teal)
+        Text(Digits(String(this.target), this.langCode)).fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
         Text('╱  ╲')          // ★ 2026-11-03（第 1119 轮）装饰性连线符号从无障碍树摘掉
           .accessibilityLevel('no')
           .fontSize(FontSize.lg).fontColor(this.theme.inkFaint)

@@ -467,7 +467,7 @@ export struct GBaseShift {
         Text(this.quiz)
           .fontSize(FontSize.xl)
           .fontWeight(FontWeight.Bold)
-          .fontColor(Palette.cyan)
+          .fontColor(Accent.textOn(this.theme.isDark, Palette.cyan))
           .textAlign(TextAlign.Center)
         Text(TG2("第 {0}/{1} 题 · 生命 {2}",Digits(String(this.round), this.langCode),Digits(String(this.diffTotal), this.langCode), this.hearts()))
           .fontSize(FontSize.xxs)

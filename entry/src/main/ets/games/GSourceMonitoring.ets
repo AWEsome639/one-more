@@ -280,7 +280,7 @@ export struct GSourceMonitoring {
       if (this.phase === 'study') {
         ForEach(Q_IDX, (i: number) => {
           Row({ space: Space.sm }) {
-            Text(SOURCES[this.srcs.length > i ? this.srcs[i] : 0]).fontSize(FontSize.xs).fontColor(Palette.teal)
+            Text(SOURCES[this.srcs.length > i ? this.srcs[i] : 0]).fontSize(FontSize.xs).fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
             Text(CLAIMS()[this.claims.length > i ? this.claims[i] : 0]).fontSize(FontSize.sm)
               .fontColor(this.theme.ink).layoutWeight(1).maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis })

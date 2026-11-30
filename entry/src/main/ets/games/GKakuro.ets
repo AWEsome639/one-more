@@ -602,11 +602,11 @@ export struct GKakuro {
               Text(this.colClue[((r * N + c))] > 0 ? '↓' + String(this.colClue[((r * N + c))]) : '')
               .fontSize(FontSize.xs)
               .fontWeight(FontWeight.Bold)
-              .fontColor(Palette.teal)
+              .fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
               Text(this.rowClue[((r * N + c))] > 0 ? String(this.rowClue[((r * N + c))]) + '→' : '')
               .fontSize(FontSize.xs)
               .fontWeight(FontWeight.Bold)
-              .fontColor(Palette.teal)
+              .fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
               }
               .layoutWeight(1)
               .aspectRatio(1)

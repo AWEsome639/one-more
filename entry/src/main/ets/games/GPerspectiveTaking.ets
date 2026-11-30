@@ -364,7 +364,7 @@ export struct GPerspectiveTaking {
         Column({ space: Space.xs }) {
           Text(TG('他在哪')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
           Text(TG2('面朝 {0}', FACING[this.face])).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-            .fontColor(Palette.emerald)
+            .fontColor(Accent.textOn(this.theme.isDark, Palette.emerald))
           Text(TG2('{0}的是哪一件？', ASK[this.ask])).fontSize(FontSize.md).fontColor(this.theme.ink)
         }.layoutWeight(1).alignItems(HorizontalAlign.Start)
       }.width('100%').alignItems(VerticalAlign.Center).layoutWeight(1)

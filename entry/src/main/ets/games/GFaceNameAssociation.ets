@@ -367,7 +367,7 @@ export struct GFaceNameAssociation {
       if (this.phase === 0) {
         Column({ space: Space.sm }) {
           Text(TG2('⏳ {0} 秒后开始提问',Digits(String(this.secLeft), this.langCode)))
-            .fontSize(FontSize.sm).fontColor(Palette.amber).width('100%').textAlign(TextAlign.Center)
+            .fontSize(FontSize.sm).fontColor(Accent.textOn(this.theme.isDark, Palette.amber)).width('100%').textAlign(TextAlign.Center)
           ForEach([0, 1], (row: number) => {
             Row({ space: Space.sm }) {
               ForEach([0, 1, 2], (col: number) => {

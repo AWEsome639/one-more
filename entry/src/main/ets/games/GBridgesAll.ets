@@ -10,7 +10,7 @@
  * 契约：@Prop theme / @Prop @Watch('onRestart') restartToken / onFinish(r)
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -1041,7 +1041,7 @@ export struct GBridgesAll {
       } else if (this.glyphOf(cell) !== '') {
         Text(this.glyphOf(cell))
           .fontSize(FontSize.md)
-          .fontColor(Palette.emerald)
+          .fontColor(Accent.textOn(this.theme.isDark, Palette.emerald))
       }
     }
     .layoutWeight(1)

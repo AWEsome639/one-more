@@ -339,9 +339,9 @@ export struct GCryptogram {
       .width('100%')
       Column({ space: Space.sm }) {
         Text(TG('密文')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(1).minFontSize(8).maxFontSize(FontSize.xxs)
-        Text(this.cipher.split('').join(' ')).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.teal)
+        Text(this.cipher.split('').join(' ')).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
         Text(TG2('线索：{0}', this.cur().hint)).fontSize(FontSize.sm).fontColor(this.theme.inkSoft)
-        Text(TG2('已知映射：{0}', this.mapText())).fontSize(FontSize.sm).width('100%').textAlign(TextAlign.Center).fontColor(Palette.emerald)
+        Text(TG2('已知映射：{0}', this.mapText())).fontSize(FontSize.sm).width('100%').textAlign(TextAlign.Center).fontColor(Accent.textOn(this.theme.isDark, Palette.emerald))
       }
       .width('100%').padding(Space.md).backgroundColor(this.theme.surface)
       .borderRadius(Radius.lg).shadow(Shadow.card)

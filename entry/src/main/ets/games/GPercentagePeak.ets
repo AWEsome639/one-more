@@ -488,7 +488,7 @@ export struct GPercentagePeak {
         Text(this.quiz)
         // 2026-11-13 真机截图：选项 `4 60` 底部被切 + 提示行被切
         //   按判据 1886：动上方题卡字号（xxl 24 → 矮屏 lg 18）
-        .fontSize(Bp.isShort() ? FontSize.lg : FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.lime).textAlign(TextAlign.Center)
+        .fontSize(Bp.isShort() ? FontSize.lg : FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.lime)).textAlign(TextAlign.Center)
         Text(TG2("连击 ×{0} · 已答 {1} 题", this.combo, (this.right + this.wrong))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
         // ★ 错误抖动
         .translate({ x: this.shakeX })

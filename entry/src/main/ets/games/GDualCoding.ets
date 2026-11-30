@@ -361,7 +361,7 @@ export struct GDualCoding {
       } else {
         Column({ space: Space.sm }) {
           Text(this.quiz.length > 0 ? this.quiz[this.qNo].word : '').fontSize(FontSize.xxl)
-            .fontWeight(FontWeight.Bold).fontColor(Palette.cyan).textAlign(TextAlign.Center).width('100%')
+            .fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.cyan)).textAlign(TextAlign.Center).width('100%')
             .height(Cell.of(56)).backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
           ForEach([0, 1], (r: number) => {
             Row({ space: Space.sm }) {

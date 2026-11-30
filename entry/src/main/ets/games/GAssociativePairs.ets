@@ -331,7 +331,7 @@ export struct GAssociativePairs {
       }.layoutWeight(1).padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card) }.width('100%')
       Column({ space: Space.xs }) {
         Text(TG('与它最相配的是？')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(2).minFontSize(8).maxFontSize(FontSize.xxs).textOverflow({ overflow: TextOverflow.Ellipsis })
-        Text(this.stem.a).fontSize(FontSize.xxxl).fontWeight(FontWeight.Bold).fontColor(Palette.teal)
+        Text(this.stem.a).fontSize(FontSize.xxxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
       }.width('100%').padding(Space.lg).backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card)
       Column({ space: Space.sm }) { Text(this.opts[(0)].w).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
       .fontColor(this.pick === (0) ? Accent.inkOn(this.pick === (0) ? (this.opts[(0)].ok ? Palette.emerald : Palette.rose) : this.theme.surfaceAlt) : this.theme.ink).textAlign(TextAlign.Center)

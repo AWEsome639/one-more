@@ -296,7 +296,7 @@ export struct GTaskSwitching {
       }.width('100%')
 
       Column({ space: Space.xs }) {
-        Text(TG2("本轮规则：{0}{1}", this.ruleName(), (this.switched ? ' 🔀' : ' ↻'))).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(Palette.cyan)
+        Text(TG2("本轮规则：{0}{1}", this.ruleName(), (this.switched ? ' 🔀' : ' ↻'))).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.cyan))
         Text(this.shape === 0 ? '●' : '■').fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(this.hue === 0 ? Palette.rose : Palette.sky)
       }.width('100%').height(136).justifyContent(FlexAlign.Center).backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() })
 
@@ -327,7 +327,7 @@ export struct GTaskSwitching {
 
       Text(TG2('重复 {0}ms · 切换 {1}ms · 代价 ', String(this.avgRep()), String(this.avgSw()))
         + String(this.cost()) + Ms())
-        .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Palette.cyan).width('100%').textAlign(TextAlign.Center).padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+        .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.cyan)).width('100%').textAlign(TextAlign.Center).padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
 
       Button(this.over ? TG('再来一局') : TG('重开'))
       // ★ 2026-11-09：矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）

@@ -307,7 +307,7 @@ export struct GInequalityBalanceOps {
       }.width('100%')
       Row({ space: Space.sm }) {
         Column({ space: 2 }) {
-        Text(true ? this.exprL : this.exprR).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Palette.teal)
+        Text(true ? this.exprL : this.exprR).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
         Text(this.picked < 0 ? '？' : String(true ? this.panL : this.panR)).fontSize(FontSize.xl).fontColor(this.theme.ink)
         }.layoutWeight(1)
         Column({ space: 2 }) {
@@ -317,7 +317,7 @@ export struct GInequalityBalanceOps {
             .fontColor(this.picked < 0 ? this.theme.inkFaint : Palette.emerald)
         }
         Column({ space: 2 }) {
-        Text(false ? this.exprL : this.exprR).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Palette.teal)
+        Text(false ? this.exprL : this.exprR).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
         Text(this.picked < 0 ? '？' : String(false ? this.panL : this.panR)).fontSize(FontSize.xl).fontColor(this.theme.ink)
         }.layoutWeight(1)
       }.width('100%').padding(Bp.isShort() ? Space.sm : Space.md).backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card)

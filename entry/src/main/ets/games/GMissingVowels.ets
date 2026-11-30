@@ -1,5 +1,5 @@
 /** 缺元音 —— 元音被挖空，按顺序补回去（6 题答对 ≥4 通关 ｜ 进度：题号/答对/倒计时） */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -318,7 +318,7 @@ export struct GMissingVowels {
       Column({ space: Space.sm }) {
         Text(this.qIndex < QN ? BANK[this.queue[this.qIndex]].def : '')
           .fontSize(FontSize.xl).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
-        Text(this.fill(true)).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.teal)
+        Text(this.fill(true)).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
           .textAlign(TextAlign.Center).width('100%')
         Text(TG2('缺 {0} 个元音', String(this.blanks()))).fontSize(FontSize.xs).fontColor(this.theme.inkFaint).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
       }.width('100%').padding(Space.md).backgroundColor(this.theme.surface)

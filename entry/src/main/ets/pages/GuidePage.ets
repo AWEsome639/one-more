@@ -418,7 +418,7 @@ struct GuidePage {
         // ★ BUG #25 同源：档位进度数字没走 Digits ⇒ 阿语下是西文
         Text(Digits(String(ProgressStore.tierOf(gid)), this.langCode) + ' / ' +
           Digits('4', this.langCode))
-          .fontSize(FontSize.xs).fontColor(Palette.amber).fontWeight(FontWeight.Bold)
+          .fontSize(FontSize.xs).fontColor(Accent.textOn(this.theme().isDark, Palette.amber)).fontWeight(FontWeight.Bold)
       }
       .width('100%')
       Row({ space: Space.sm }) {

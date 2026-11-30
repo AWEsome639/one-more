@@ -358,7 +358,7 @@ export struct GMultiTrackCounter {
           Text(String(this.vals[(i)]))
           .fontSize(FontSize.xxl)
           .fontWeight(FontWeight.Bold)
-          .fontColor(Palette.sky)
+          .fontColor(Accent.textOn(this.theme.isDark, Palette.sky))
           Text(TG2('每 {0} 格跳一次', String(this.rounds[(i)])))
           .fontSize(FontSize.xxs)
           .fontColor(this.theme.inkFaint)

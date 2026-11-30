@@ -295,7 +295,7 @@ export struct GSwitchTask {
       }.width('100%')
 
       Column({ space: Space.xs }) {
-        Text(TG2('本轮规则：{0}', this.ruleName())).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(Palette.sky)
+        Text(TG2('本轮规则：{0}', this.ruleName())).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.sky))
         Text(Digits(String(this.digit), this.langCode)).fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
       }.width('100%').height(146).justifyContent(FlexAlign.Center).backgroundColor(this.theme.surface)
       .borderRadius(Radius.lg).shadow(Shadow.card)

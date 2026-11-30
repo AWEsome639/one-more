@@ -306,7 +306,7 @@ export struct GPrimeFactorTrees {
           .fontColor(this.rest > 1 ? this.theme.ink : Palette.emerald)
         Text(TG2('目标数 {0}', String(this.target))).fontSize(FontSize.xs).fontColor(this.theme.inkFaint)
         Text(this.chain.length > 0 ? this.chain.join(' × ') + (this.rest > 1 ? ' × …' : '') : TG('还没有拆下任何因子'))
-          .fontSize(FontSize.lg).fontColor(Palette.cyan)
+          .fontSize(FontSize.lg).fontColor(Accent.textOn(this.theme.isDark, Palette.cyan))
       }.width('100%').padding(Space.md).backgroundColor(this.theme.surface)
       .borderRadius(Radius.lg).shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() })
       Text(this.tip).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })

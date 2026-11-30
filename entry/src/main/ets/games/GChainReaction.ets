@@ -536,7 +536,7 @@ export struct GChainReaction {
           Row({ space: Space.xs }) {
             ForEach(this.rowIdx(), (c: number) => {
               Stack() {
-                Text(this.orbs(r * this.diffTotal + c)).fontSize(FontSize.xl).fontColor(Palette.amber)
+                Text(this.orbs(r * this.diffTotal + c)).fontSize(FontSize.xl).fontColor(Accent.textOn(this.theme.isDark, Palette.amber))
                 Text(String(this.cells[r * this.diffTotal + c])).fontSize(FontSize.xs).fontColor(this.theme.inkFaint).offset({ x: 0, y: 20 })
               }.layoutWeight(1).height(Cell.of(72)).backgroundColor(this.tip === r * this.diffTotal + c ? Palette.violet : this.theme.surface).borderRadius(Radius.md).borderWidth(2).borderColor(this.cells[r * this.diffTotal + c] >= capOf(r * this.diffTotal + c, this.diffTotal)
                 ? Palette.danger : this.theme.line).animation({ duration: Motion.fast, curve: Motion.snap() }).focusable(Tv.on())

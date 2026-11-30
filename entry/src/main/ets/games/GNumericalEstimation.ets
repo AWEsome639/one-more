@@ -446,7 +446,7 @@ export struct GNumericalEstimation {
       }.width('100%')
 
       Column({ space: Space.xs }) {
-        Text(this.quiz).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.sky).textAlign(TextAlign.Center)
+        Text(this.quiz).fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.sky)).textAlign(TextAlign.Center)
         Text(TG('≈ 是"大约"，选最接近的')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
       }.width('100%').padding(Space.lg).backgroundColor(this.theme.surface).borderRadius(Radius.lg).shadow(Shadow.card)
 

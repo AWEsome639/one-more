@@ -607,7 +607,7 @@ export struct GMancala {
         Column({ space: Space.xs }) {
           Text(LanMatch.isActive() ? TG('对手') : 'AI').fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(1).minFontSize(8).maxFontSize(FontSize.xxs).textOverflow({ overflow: TextOverflow.Ellipsis })
           Text(String(this.pits.length > 0 ? this.pits[this.oppStore()] : 0))
-            .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.orange)
+            .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.orange))
         }
         .width(56)
         .height('100%')
@@ -689,7 +689,7 @@ export struct GMancala {
         Column({ space: Space.xs }) {
           Text(TG('我')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
           Text(String(this.pits.length > 0 ? this.pits[this.myStore()] : 0))
-            .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.emerald)
+            .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.emerald))
         }
         .width(56)
         .height('100%')

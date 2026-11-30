@@ -3559,7 +3559,7 @@ struct GameHost {
               ForEach(this.newAch, (a: string) => {
                 Text(TG('🏆 解锁成就 ') + a)
                   .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-                  .fontColor(Palette.amber)
+                  .fontColor(Accent.textOn(this.theme().isDark, Palette.amber))
               }, (a: string) => a)
             }
             .width('100%')
@@ -3583,7 +3583,7 @@ struct GameHost {
               Text(TG('升到 LV ') + Digits(String(this.levelUpTo), this.langCode) + ' · '
                  + TG(ProgressStore.titleOf(this.levelUpTo)))
                 .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-                .fontColor(Palette.amber)
+                .fontColor(Accent.textOn(this.theme().isDark, Palette.amber))
             }
             .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
             .backgroundColor('#1AF59E0B')
@@ -3674,7 +3674,7 @@ struct GameHost {
             Column({ space: 2 }) {
               Text('+' + Digits(String(this.gainShown), this.langCode))
                 .fontSize(this.tinyScreen() ? FontSize.md : FontSize.lg).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).fontWeight(FontWeight.Bold)
-                .fontColor(Palette.emerald)
+                .fontColor(Accent.textOn(this.theme().isDark, Palette.emerald))
               Text(TG('经验')).fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
             }.layoutWeight(1)
             .opacity(this.pop ? 1 : 0).translate({ y: this.pop ? 0 : 10 })
@@ -3701,7 +3701,7 @@ struct GameHost {
                 : TG('新纪录！'))
                 .fontSize(FontSize.sm)
                 .fontWeight(FontWeight.Medium)
-                .fontColor(Palette.emerald)
+                .fontColor(Accent.textOn(this.theme().isDark, Palette.emerald))
             }
             .opacity(this.pop ? 1 : 0)
             .translate({ y: this.pop ? 0 : 8 })

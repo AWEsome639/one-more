@@ -307,7 +307,7 @@ export struct GPortmanteauSplit {
         }.layoutWeight(1).padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
       }.width('100%')
       Column({ space: Space.xs }) {
-        Text(this.q.word).fontSize(FontSize.xxxl).fontWeight(FontWeight.Bold).fontColor(Palette.orange)
+        Text(this.q.word).fontSize(FontSize.xxxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.orange))
         Text(this.q.def).fontSize(FontSize.md).fontColor(this.theme.inkSoft)
         Text(TG2('已选 {0}/2', String(this.sel.length))).fontSize(FontSize.xs).fontColor(this.theme.inkFaint).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
       }.width('100%').padding(Space.md).backgroundColor(this.theme.surface)

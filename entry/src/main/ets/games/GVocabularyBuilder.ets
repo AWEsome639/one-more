@@ -306,7 +306,7 @@ export struct GVocabularyBuilder {
         Text('❤×' + Digits(String(this.life), this.langCode)).fontSize(FontSize.xs)
           .fontColor(this.life <= 1 ? Palette.rose : this.theme.inkSoft).layoutWeight(1)
         Text(TG2("题 {0}/{1}", Math.min(this.qi + 1, ROUNDS), ROUNDS)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft).layoutWeight(1).scale({ x: this.pulse, y: this.pulse }).animation({ duration: Motion.fast, curve: Motion.snap() })
-        Text(Digits(String(this.score), this.langCode)).fontSize(FontSize.xl).fontWeight(FontWeight.Bold).fontColor(Palette.amber)
+        Text(Digits(String(this.score), this.langCode)).fontSize(FontSize.xl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.amber))
       }.width('100%').padding(Space.sm).backgroundColor(this.theme.surface)
         .borderRadius(Radius.md).shadow(Shadow.card)
       Column({ space: Space.xs }) {

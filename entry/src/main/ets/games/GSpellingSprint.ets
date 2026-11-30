@@ -325,7 +325,7 @@ export struct GSpellingSprint {
       Column({ space: Space.xs }) {
         Text(TG('📖 看释义拼写')).fontSize(FontSize.xs).fontColor(this.theme.inkFaint)
         Text(this.over ? TG('本局结束') : this.cur().zh)
-          .fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Palette.teal)
+          .fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
         Text(TG2("首字母 {0} · 共 {1} 个字母", this.cur().w.charAt(0), this.cur().w.length))
           .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
       }.width('100%').padding(Space.lg).backgroundColor(this.theme.surface)

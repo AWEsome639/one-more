@@ -2,7 +2,7 @@
  * 音节堆叠 —— 看中文提示，把打乱的音节按正确顺序叠成一个英文单词
  * 胜负：6 个词全部叠对通关；错叠 3 次失败 ｜ 进度：第几词 / 已叠对 / 生命 / 得分
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -316,7 +316,7 @@ export struct GSyllableStack {
         Text(Digits(String(this.score), this.langCode)).fontSize(FontSize.xl)
         // ★ 得分跳动
         .scale({ x: this.scorePulse, y: this.scorePulse })
-        .animation({ duration: Motion.fast, curve: Motion.spring() }).fontWeight(FontWeight.Bold).fontColor(Palette.amber)
+        .animation({ duration: Motion.fast, curve: Motion.spring() }).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.amber))
       }.width('100%').padding(Space.sm).backgroundColor(this.theme.surface)
         .borderRadius(Radius.md).shadow(Shadow.card)
       Column({ space: Space.xs }) {

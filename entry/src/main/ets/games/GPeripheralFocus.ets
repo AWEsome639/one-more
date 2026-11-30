@@ -304,7 +304,7 @@ export struct GPeripheralFocus {
         } else if (this.phase === 0 && (i) === this.at) {
         Text(this.target).fontSize(FontSize.xxl)
         } else if (this.phase === 2 && (i) === this.at) {
-        Text(this.target).fontSize(FontSize.xxl).fontColor(Palette.amber)
+        Text(this.target).fontSize(FontSize.xxl).fontColor(Accent.textOn(this.theme.isDark, Palette.amber))
         } else {
         Text('·').fontSize(FontSize.lg).fontColor(this.theme.inkFaint)
           .accessibilityLevel('no')

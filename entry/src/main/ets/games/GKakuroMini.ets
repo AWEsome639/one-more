@@ -664,7 +664,7 @@ export struct GKakuroMini {
     Column({ space: 2 }) {
       Text('↓' + String(this.colT[c]))
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-        .fontColor(Palette.teal)
+        .fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
       Text(String(this.colCur(c)))
         .fontSize(FontSize.xxs)
         .fontColor(this.colOk(c) ? Palette.emerald : this.theme.inkFaint)
@@ -680,7 +680,7 @@ export struct GKakuroMini {
     Column({ space: 2 }) {
       Text(String(this.rowT[r]) + '→')
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-        .fontColor(Palette.teal)
+        .fontColor(Accent.textOn(this.theme.isDark, Palette.teal))
       Text(String(this.rowCur(r)))
         .fontSize(FontSize.xxs)
         .fontColor(this.rowOk(r) ? Palette.emerald : this.theme.inkFaint)

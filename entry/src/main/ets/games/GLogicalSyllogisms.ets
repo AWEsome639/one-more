@@ -313,7 +313,7 @@ export struct GLogicalSyllogisms {
         autoOn: this.autoId >= 0
       })
       Text(TG2("题 {0}/{1}", Math.min(this.qIndex + 1, QN), QN))
-        .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Palette.cyan)
+        .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.cyan))
         .width('100%').textAlign(TextAlign.Center).padding(Space.sm)
         .backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
       .scale({ x: this.k, y: this.k })
@@ -324,7 +324,7 @@ export struct GLogicalSyllogisms {
           .fontSize(FontSize.md).fontColor(this.theme.ink).width('100%')
         Divider().color(this.theme.line)
         Text(this.qIndex >= QN ? '' : TG2('结论：{0}', this.cur().concl)).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
-          .fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(Palette.cyan).width('100%')
+          .fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.cyan)).width('100%')
       }
       .width('100%').padding(Space.md).backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.lg)
       Row({ space: Space.sm }) {

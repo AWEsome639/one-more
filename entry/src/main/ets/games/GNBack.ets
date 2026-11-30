@@ -313,7 +313,7 @@ export struct GNBack {
 
       Stack() {
         Text(this.seq.length > 0 ? this.seq[this.idx] : '·')
-          .fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Palette.amber)
+          .fontSize(FontSize.hero).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.amber))
       }
       .width('100%').layoutWeight(1).backgroundColor(this.theme.surface).borderRadius(Radius.lg)
       .shadow(Shadow.card).animation({ duration: Motion.fast, curve: Motion.snap() })

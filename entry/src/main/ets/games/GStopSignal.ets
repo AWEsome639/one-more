@@ -322,7 +322,7 @@ export struct GStopSignal {
       })
       Row() {
         Text(TG2('回合 {0}/{1}', String(this.round), String(this.diffTotal))).fontSize(FontSize.sm).fontColor(this.theme.ink)
-        Text(TG2('正确 {0}', String(this.right))).fontSize(FontSize.sm).fontColor(Palette.emerald)
+        Text(TG2('正确 {0}', String(this.right))).fontSize(FontSize.sm).fontColor(Accent.textOn(this.theme.isDark, Palette.emerald))
         Text(TG2("冲均值 {0}", (this.goes > 0 ? String(this.avg()) + Ms() : '—'))).fontSize(FontSize.sm).fontColor(this.theme.ink)
       }
       .width('100%').padding(Space.sm).backgroundColor(this.theme.surface)

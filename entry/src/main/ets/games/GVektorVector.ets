@@ -336,7 +336,7 @@ export struct GVektorVector {
       Text((TG('用时'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(1).minFontSize(8).maxFontSize(FontSize.xxs); Text((this.clock + Sec())).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
       }.layoutWeight(1).padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card) }.width('100%')
       Column({ space: Space.sm }) {
-        Text(this.plus ? 'a + b = ?' : 'a − b = ?').fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.emerald)
+        Text(this.plus ? 'a + b = ?' : 'a − b = ?').fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.emerald))
         Row({ space: Space.sm }) {
         Text(('a')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Accent.inkOn((Palette.emerald)))
         .width(34).height(Cell.of(34)).textAlign(TextAlign.Center).backgroundColor((Palette.emerald)).borderRadius(Radius.sm)

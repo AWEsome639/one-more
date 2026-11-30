@@ -2,7 +2,7 @@
  * 故事拼装 —— 打乱的句子按「事情发生的先后」一段段接回完整故事
  * 胜负：接完 3 段故事通关；错接 3 次失败 ｜ 进度：第几段 / 已接句数 / 生命 / 得分
  */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -272,7 +272,7 @@ export struct GStoryBuilder {
         Text(TG2('段 {0}/{1}　已接 {2}', String(Math.min(this.si + 1, STORIES)), String(STORIES), String(this.placed))
           + TG2('/{0}　生命 {1}', String(LINES),Digits(String(this.life), this.langCode)))
           .fontSize(FontSize.xs).fontColor(this.theme.inkSoft).layoutWeight(1)
-        Text(Digits(String(this.score), this.langCode)).fontSize(FontSize.xl).fontWeight(FontWeight.Bold).fontColor(Palette.amber)
+        Text(Digits(String(this.score), this.langCode)).fontSize(FontSize.xl).fontWeight(FontWeight.Bold).fontColor(Accent.textOn(this.theme.isDark, Palette.amber))
       }.width('100%').padding(Space.sm).backgroundColor(this.theme.surface)
         .borderRadius(Radius.md).shadow(Shadow.card)
       Column({ space: Space.xs }) {
