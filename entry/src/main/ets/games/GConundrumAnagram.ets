@@ -3,7 +3,7 @@
  * 胜负：6 则谜语猜中 ≥5 则通关，错 3 次或一直放弃即失败　进度：题号 / 猜中 / 生命 / 得分
  */
 import { Bp } from '../core/Bp';
-import { FontSize, Space, Radius, Palette, Theme, Shadow, Motion, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Theme, Shadow, Motion, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
@@ -327,7 +327,7 @@ export struct GConundrumAnagram {
           .padding({ left: Space.sm, right: Space.sm })
           .onChange((v: string) => { this.input = v; }).onSubmit(() => { this.submit(); })
         Button(TG('提交'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.emerald)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.emerald)).backgroundColor(Palette.emerald)
           .borderRadius(Radius.md).width(84).height(Cell.of(46)).enabled(!this.over)
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L328'; })

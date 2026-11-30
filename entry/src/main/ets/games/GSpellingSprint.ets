@@ -1,5 +1,5 @@
 /** 拼写冲刺 —— 60 秒内看着中文释义把英文单词敲出来｜胜负：答对 ≥8 通关，超时或错满 3 次失败 */
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -340,7 +340,7 @@ export struct GSpellingSprint {
           .onChange((v: string) => { this.input = v; })
           .onSubmit(() => { this.submit(); })
         Button(TG('提交'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.teal)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.teal)).backgroundColor(Palette.teal)
           .borderRadius(Radius.md).width(84).height(Cell.of(46)).enabled(!this.over)
           .onClick(() => { Haptics.tap(); this.submit(); })
           .focusable(Tv.on())

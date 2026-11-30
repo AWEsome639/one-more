@@ -6,7 +6,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -405,7 +405,7 @@ export struct GCountingSpan {
       if (this.phase === 0) {
         Button(TG2('数好了，下一张（{0} / {1}）', (this.cardIdx + 1), this.span))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.amber)
+          .fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.amber)).backgroundColor(Palette.amber)
           .borderRadius(Radius.md).width('100%').height(Cell.of(48))
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L357'; })

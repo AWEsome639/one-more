@@ -363,7 +363,7 @@ export struct GCognateCatch {
       } else {
         Row({ space: Space.md }) {
           Button(TG('同源 ✅'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.emerald)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.emerald)).backgroundColor(Palette.emerald)
             .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(46)).focusable(Tv.on())
             .onFocus(() => { this.tvFocus = 'L323'; })
             .onBlur(() => { if (this.tvFocus === 'L323') { this.tvFocus = ''; } })

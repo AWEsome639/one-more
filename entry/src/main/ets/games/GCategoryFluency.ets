@@ -2,7 +2,7 @@
  * 类别流畅 —— 限时列举同类词：打字回车提交，重复与词库外的都不算分
  * 胜负：4 个类别共列出 ≥8 个有效词 ⇒ 通关｜进度：类别 / 已列 / 剩余秒数
  */
-import { FontSize, Space, Radius, Palette, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -356,7 +356,7 @@ export struct GCategoryFluency {
           .onChange((v: string) => { this.input = v; })
           .onSubmit(() => { this.submit(); })
         Button(TG('提交'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.lime)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.lime)).backgroundColor(Palette.lime)
           .borderRadius(Radius.md).width(84).height(Bp.isShort() ? Cell.of(40) : Cell.tap(40))
           .enabled(!this.over).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L323'; })

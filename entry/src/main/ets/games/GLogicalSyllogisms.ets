@@ -5,7 +5,7 @@
 import { Hint, HintResult } from '../ai/Hint';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Theme, Shadow, Cell, Motion } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Theme, Shadow, Cell, Motion, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -329,7 +329,7 @@ export struct GLogicalSyllogisms {
       .width('100%').padding(Space.md).backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.lg)
       Row({ space: Space.sm }) {
         Button(TG('推理有效 ✓'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.emerald)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.emerald)).backgroundColor(Palette.emerald)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(46)).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L328'; })
           .onBlur(() => { if (this.tvFocus === 'L328') { this.tvFocus = ''; } })

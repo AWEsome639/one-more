@@ -348,7 +348,7 @@ export struct GConsonantReconstruct {
           .padding({ left: Space.sm, right: Space.sm })
           .onChange((v: string) => { this.input = v; }).onSubmit(() => { this.submit(); })
         Button(TG('提交'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.emerald)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.emerald)).backgroundColor(Palette.emerald)
           .borderRadius(Radius.md).width(84).height(Bp.isShort() ? Cell.of(40) : Cell.tap(40)).enabled(!this.over)
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L323'; })

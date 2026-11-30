@@ -383,7 +383,7 @@ export struct GDualCoding {
       Row({ space: Space.sm }) {
         if (this.phase === 0) {
           Button(TG('我记住了 ▶'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.cyan)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.cyan)).backgroundColor(Palette.cyan)
             .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(46)).focusable(Tv.on())
             .onFocus(() => { this.tvFocus = 'L354'; })
             .onBlur(() => { if (this.tvFocus === 'L354') { this.tvFocus = ''; } })

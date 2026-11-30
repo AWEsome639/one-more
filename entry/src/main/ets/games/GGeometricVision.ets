@@ -311,7 +311,7 @@ export struct GGeometricVision {
         .animation({ duration: Motion.slow, curve: Motion.spring() }).fontColor(this.theme.inkFaint).width('100%').textAlign(TextAlign.Center)
       Row({ space: Space.sm }) {
         Button(TG('A 更多'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.sm).fontColor('#FFFFFF').backgroundColor(Palette.emerald)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.sm).fontColor(Accent.inkOn(Palette.emerald)).backgroundColor(Palette.emerald)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(48)).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L292'; })
           .onBlur(() => { if (this.tvFocus === 'L292') { this.tvFocus = ''; } })

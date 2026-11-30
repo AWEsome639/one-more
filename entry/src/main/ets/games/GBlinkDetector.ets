@@ -363,7 +363,7 @@ export struct GBlinkDetector {
       .animation({ duration: Motion.fast, curve: Motion.snap() })
 
       Button(TG('眨眼了！'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor('#FFFFFF').backgroundColor(Palette.teal)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor(Accent.inkOn(Palette.teal)).backgroundColor(Palette.teal)
         .borderRadius(Radius.md).width('100%').height(Cell.of(64)).focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'L333'; })
         .onBlur(() => { if (this.tvFocus === 'L333') { this.tvFocus = ''; } })

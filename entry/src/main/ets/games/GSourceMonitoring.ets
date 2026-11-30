@@ -288,7 +288,7 @@ export struct GSourceMonitoring {
             .borderRadius(Radius.sm).shadow(Shadow.card)
         }, (i: number) => 'st' + i)
         Button(TG('我记好了 ▶'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor('#FFFFFF').backgroundColor(Palette.teal)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.teal)).backgroundColor(Palette.teal)
           .borderRadius(Radius.md).width('100%').height(Cell.of(46)).onClick(() => { Haptics.tap(); this.toQuiz(); })
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L281'; })

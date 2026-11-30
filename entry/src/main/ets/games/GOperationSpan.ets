@@ -4,7 +4,7 @@
  * 进度：组长度 / 已记住 / 得分
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell, Accent } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -372,7 +372,7 @@ export struct GOperationSpan {
       if (this.phase === 0) {
         Row({ space: Space.sm }) {
           ForEach(OPT_IDX, (i: number) => { Button(String(this.opts.length > (i) ? this.opts[(i)] : 0))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor('#FFFFFF').backgroundColor(Palette.orange)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.xl).fontColor(Accent.inkOn(Palette.orange)).backgroundColor(Palette.orange)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.of(56)).enabled(this.phase === 0).onClick(() => { Haptics.tap(); this.pickOpt(this.opts[(i)]); })
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L374'; })
