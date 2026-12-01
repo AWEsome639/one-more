@@ -1486,7 +1486,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The number of questions scales with difficulty (8 on Normal)',
       'Clear it with at least 6 correct'
     ]
-  },
+  ,
+    de: [
+      'Du siehst eine Lautschrift (IPA) – wähle aus 4 Wörtern das passende aus',
+      'Die Zahl der Aufgaben hängt vom Schwierigkeitsgrad ab (normal 8)',
+      'Schaffe mindestens 6 richtige Antworten, um das Level abzuschließen'
+    ],
+    fr: [
+      'Une transcription phonétique vous est donnée : choisissez le mot correspondant parmi 4 mots',
+      'Le nombre de questions varie selon la difficulté (8 en mode Normal)',
+      'Répondez correctement à au moins 6 questions pour valider le niveau'
+    ]},
   'sieve_visualizer': {
     zh: [
       '看埃拉托斯特尼筛怎么把素数筛出来',
@@ -1498,7 +1508,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Find the smallest unmarked number p (that is a prime), then cross out its multiples from p² upward',
       'Stop once p² passes 100; finishing clears it, and your score counts the primes found'
     ]
-  },
+  ,
+    de: [
+      'Sieh zu, wie das Sieb des Eratosthenes die Primzahlen herausfiltert',
+      'Finde die kleinste noch nicht durchgestrichene Zahl p (sie ist eine Primzahl) und streiche ihre Vielfachen ab p² einzeln durch',
+      'Ist p² größer als 100, ist Schluss; wer fertig siebt, schließt das Level ab, und die Punktzahl richtet sich nach der Zahl der gefundenen Primzahlen'
+    ],
+    fr: [
+      'Voyez comment le crible d\'Ératosthène fait apparaître les nombres premiers',
+      'Trouvez le plus petit nombre non barré p (c\'est un nombre premier), puis barrez ses multiples à partir de p²',
+      'Arrêtez-vous dès que p² dépasse 100 ; terminer le crible valide le niveau, et votre score correspond au nombre de nombres premiers trouvés'
+    ]},
   'snake_3d': {
     zh: [
       '3 层 × 4×4 共 48 格的立体盒子，用上下左右移动，另有「升层 / 降层」两个键',
@@ -1510,7 +1530,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Eating food makes you longer',
       'Reach 8 segments to clear it; hitting a wall or yourself ends the run'
     ]
-  },
+  ,
+    de: [
+      'Ein räumlicher Kasten aus 3 Ebenen × 4×4, also 48 Feldern; bewegt wird mit oben/unten/links/rechts, dazu kommen zwei Tasten zum Auf- und Absteigen einer Ebene',
+      'Frisst du Futter, wird der Körper länger',
+      'Erreiche 8 Segmente, um das Level abzuschließen; ein Stoß gegen die Wand oder in den eigenen Körper beendet den Durchlauf'
+    ],
+    fr: [
+      'Une boîte 3D de 3 couches × 4×4, soit 48 cases ; déplacez-vous avec haut, bas, gauche, droite, plus deux touches pour monter ou descendre d\'une couche',
+      'Manger de la nourriture allonge votre corps',
+      'Atteignez 8 segments pour valider le niveau ; toucher un mur ou vous mordre met fin à la partie'
+    ]},
   'sorting_visualizer': {
     zh: [
       '12 根柱子随机高低，选一个算法（冒泡 / 插入 / 选择 / 快速）',
@@ -1522,7 +1552,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Play back each comparison and swap, automatically or step by step; orange is being compared, green is sorted',
       'Fully sorted clears it, and fewer comparisons and swaps score higher'
     ]
-  },
+  ,
+    de: [
+      '12 Balken in zufälliger Höhe – wähle einen Algorithmus (Bubble / Insertion / Selection / Quick)',
+      'Jeder Vergleich und jeder Tausch wird abgespielt, automatisch oder Schritt für Schritt – orange heißt gerade im Vergleich, grün heißt schon sortiert',
+      'Ist die ganze Reihe sortiert, ist das Level abgeschlossen; je weniger Vergleiche und Tauschvorgänge, desto höher die Punktzahl'
+    ],
+    fr: [
+      '12 barres de hauteurs aléatoires : choisissez un algorithme (bulles, insertion, sélection ou rapide)',
+      'Rejouez chaque comparaison et chaque échange, en automatique ou pas à pas — l\'orange signale une comparaison en cours, le vert une barre déjà triée',
+      'Tout trier valide le niveau ; moins il y a de comparaisons et d\'échanges, plus le score est élevé'
+    ]},
   'spider_solitaire': {
     zh: [
       '8 副黑桃 A~K 共 104 张牌，铺成 10 列',
@@ -1534,7 +1574,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Move any run of descending face-up cards onto one rank higher; an empty column takes anything',
       'A complete K→A run is collected automatically — collect the required number of runs to clear it'
     ]
-  },
+  ,
+    de: [
+      '8 Spaten-Decks von A bis K, also 104 Karten, in 10 Spalten ausgelegt',
+      'Ein ganzer Stapel absteigender offener Karten lässt sich als Block auf eine um eins höhere Karte legen; auf eine leere Spalte passt jede Karte',
+      'Eine vollständige Folge K→A wird automatisch eingesammelt; sammle die für diese Stufe nötige Zahl an Folgen ein, um das Level abzuschließen'
+    ],
+    fr: [
+      '8 jeux de pique, de A~K, soit 104 cartes étalées en 10 colonnes',
+      'Vous pouvez déplacer une suite de cartes face visible en ordre décroissant sur une carte d\'un rang supérieur ; une colonne vide accepte n\'importe quelle carte',
+      'Une suite complète K→A est ramassée automatiquement ; ramassez le nombre de suites demandé pour valider le niveau'
+    ]},
   'akari': {
     zh: [
       '灯的照亮范围是自己所在格，并向上下左右直照，遇到黑墙就停',
@@ -1546,7 +1596,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Two lamps may never see each other — a wall must sit between them',
       'A wall’s number must equal exactly how many lamps touch it; light every empty cell and satisfy every number to clear it; eight violations and you fail'
     ]
-  },
+  ,
+    de: [
+      'Eine Lampe leuchtet ihr eigenes Feld und strahlt gerade nach oben, unten, links und rechts, bis eine schwarze Wand sie stoppt',
+      'Zwei Lampen dürfen sich nie gegenseitig anleuchten (zwischen ihnen muss eine Wand stehen)',
+      'Eine Zahl an einer Wand gibt an, wie viele Lampen direkt daran angrenzen, und muss genau stimmen; sind alle leeren Felder beleuchtet und alle Zahlen erfüllt, ist das Level abgeschlossen; nach 8 Regelverstößen ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Une lampe éclaire sa propre case et projette sa lumière tout droit vers le haut, le bas, la gauche et la droite, jusqu\'à ce qu\'un mur noir l\'arrête',
+      'Deux lampes ne peuvent jamais se voir — un mur doit les séparer',
+      'Le nombre inscrit sur un mur indique combien de lampes le touchent et doit être exactement respecté ; éclairez toutes les cases vides et respectez tous les nombres pour valider le niveau ; 8 infractions et vous échouez'
+    ]},
   'binary_puzzle': {
     zh: [
       '6×6 的盘，每格填 0 或 1',
@@ -1558,7 +1618,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Each row and column must contain exactly three 0s and three 1s',
       'No row or column may contain three identical digits in a row'
     ]
-  },
+  ,
+    de: [
+      'Ein 6×6 Spielfeld, in jedes Feld kommt eine 0 oder eine 1',
+      'Jede Zeile und jede Spalte muss genau 3-mal 0 und 3-mal 1 enthalten',
+      'In keiner Zeile und keiner Spalte dürfen drei gleiche Ziffern direkt hintereinander stehen'
+    ],
+    fr: [
+      'Un plateau 6×6 où chaque case contient 0 ou 1',
+      'Chaque ligne et chaque colonne doivent contenir exactement 3 zéros et 3 uns',
+      'Aucune ligne ni colonne ne peut contenir 3 chiffres identiques consécutifs'
+    ]},
   'bridges': {
     zh: [
       '同一行或同一列上的两个岛才能连桥，中间不能有别的岛',
@@ -1570,7 +1640,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'At most two bridges may join a pair, and bridges never cross',
       'An island’s number must equal exactly how many bridges reach it; satisfy all of them and keep every island connected to clear it'
     ]
-  },
+  ,
+    de: [
+      'Nur zwei Inseln in derselben Zeile oder Spalte lassen sich mit einer Brücke verbinden, und dazwischen darf keine andere Insel liegen',
+      'Zwischen zwei Inseln passen höchstens 2 Brücken, und Brücken dürfen sich nicht kreuzen',
+      'Die Zahl auf einer Insel nennt ihre Brückenzahl und muss genau stimmen; sind alle erfüllt und hängen alle Inseln zusammen, ist das Level abgeschlossen'
+    ],
+    fr: [
+      'Seules deux îles situées sur la même ligne ou la même colonne peuvent être reliées, sans autre île entre elles',
+      'Au maximum 2 ponts entre deux îles, et les ponts ne se croisent jamais',
+      'Le nombre sur une île donne le nombre de ponts qui la rejoignent et doit être exactement respecté ; satisfaites-les tous et gardez toutes les îles reliées pour valider le niveau'
+    ]},
   'color_flood': {
     zh: [
       '左上角是「洪水」起点，每步选一种颜色',
@@ -1582,7 +1662,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Everything connected to the top-left region turns that colour',
       'Unify the whole board within the move limit to clear it; run out of moves and you fail'
     ]
-  },
+  ,
+    de: [
+      'Oben links startet die „Flut“, und in jedem Zug wählst du eine Farbe',
+      'Der ganze mit oben links verbundene Block wird in dieser Farbe eingefärbt',
+      'Färbe das ganze Spielfeld innerhalb des Zuglimits einfarbig, um das Level abzuschließen; sind die Züge aufgebraucht und ist es noch nicht einfarbig, ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Le coin supérieur gauche est le point de départ de « l\'inondation » ; à chaque coup, choisissez une couleur',
+      'Toute la zone reliée au coin supérieur gauche prend cette couleur',
+      'Unifiez tout le plateau en une seule couleur dans la limite de coups pour valider le niveau ; si vous épuisez vos coups sans y parvenir, vous échouez'
+    ]},
   'crown': {
     zh: [
       '每行、每列、每个同色分区里都各放恰好一个皇冠',
@@ -1594,7 +1684,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'No two crowns may touch, not even diagonally',
       'Satisfy all of it to clear the board'
     ]
-  },
+  ,
+    de: [
+      'In jede Zeile, jede Spalte und jede gleichfarbige Region kommt genau eine Krone',
+      'Zwei Kronen dürfen nie nebeneinander liegen – nicht waagerecht, nicht senkrecht und nicht diagonal',
+      'Sind alle Vorgaben erfüllt, ist das Level abgeschlossen'
+    ],
+    fr: [
+      'Chaque ligne, chaque colonne et chaque région de couleur contient exactement une couronne',
+      'Deux couronnes ne peuvent jamais se toucher, ni par un côté ni en diagonale',
+      'Respectez toutes ces conditions pour valider le niveau'
+    ]},
   'dominosa': {
     zh: [
       '点两个相邻的格子，把它们配成一块骨牌',
@@ -1606,7 +1706,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Each number pair (0-0 through 3-3, ten kinds in all) may be used only once',
       'Cover the board using all ten different pairs to clear it; run out of moves and you fail'
     ]
-  },
+  ,
+    de: [
+      'Tippe zwei benachbarte Felder an, um sie zu einem Dominostein zu paaren',
+      'Jede Zahlenkombination (0-0 bis 3-3, insgesamt 10 Arten) darf nur einmal vorkommen',
+      'Bedecke das ganze Spielfeld mit 10 verschiedenen Steinen, um das Level abzuschließen; sind die Züge aufgebraucht, ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Touchez deux cases adjacentes pour les associer en un domino',
+      'Chaque combinaison de nombres (de 0-0 à 3-3, 10 en tout) ne peut servir qu\'une seule fois',
+      'Couvrez le plateau avec les 10 paires différentes pour valider le niveau ; si vous épuisez vos coups, vous échouez'
+    ]},
   'futoshiki': {
     zh: [
       '5×5 每行、每列都要填 1~5 且不重复',
@@ -1618,7 +1728,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The inequality signs between cells must hold as well',
       'Fill it with no repeats and every sign satisfied to clear it; run out of moves and you fail'
     ]
-  },
+  ,
+    de: [
+      'In einem 5×5 Spielfeld enthält jede Zeile und jede Spalte 1–5 ohne Wiederholung',
+      'Zusätzlich müssen die zwischen den Feldern markierten Ungleichheitszeichen gelten',
+      'Ist das Feld vollständig gefüllt, ohne Wiederholung in Zeilen und Spalten, und gelten alle Ungleichheitszeichen, ist das Level abgeschlossen; sind die Züge aufgebraucht, ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Un plateau 5×5 où chaque ligne et chaque colonne contiennent 1~5 sans répétition',
+      'Il faut aussi respecter les signes d\'inégalité marqués entre les cases',
+      'Remplissez la grille sans répétition dans les lignes et les colonnes et avec tous les signes respectés pour valider le niveau ; si vous épuisez vos coups, vous échouez'
+    ]},
   'gokigen_naname': {
     zh: [
       '每个方格里画一条斜线（╲ 或 ╱）',
@@ -1630,7 +1750,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The number on each dot equals how many diagonals meet at that point',
       'The diagonals must never form a closed loop; satisfy everything to clear it'
     ]
-  },
+  ,
+    de: [
+      'In jedes Kästchen kommt eine Diagonale (╲ oder ╱)',
+      'Die Zahl an jedem Punkt = die Zahl der Diagonalen, die sich in diesem Punkt treffen',
+      'Die Diagonalen dürfen keinen geschlossenen Rundweg bilden; sind alle Vorgaben erfüllt, ist das Level abgeschlossen'
+    ],
+    fr: [
+      'Tracez une diagonale dans chaque carré (╲ ou ╱)',
+      'Le nombre sur chaque point indique combien de diagonales s\'y croisent',
+      'Les diagonales ne doivent jamais former de boucle fermée ; respectez tout pour valider le niveau'
+    ]},
   'heyawake': {
     zh: [
       '涂黑一些格子：每个分区里的黑格数要等于角上标的数字',
@@ -1642,7 +1772,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Black cells may not touch edge-to-edge, and all white cells must stay connected',
       'A run of white cells in any row or column may not cross more than one region border'
     ]
-  },
+  ,
+    de: [
+      'Schwärze einige Felder: In jeder Region muss die Zahl der schwarzen Felder der in der Ecke angegebenen Zahl entsprechen',
+      'Schwarze Felder dürfen nicht waagerecht oder senkrecht aneinanderstoßen; alle weißen Felder müssen zusammenhängen',
+      'Eine Folge weißer Felder in einer Zeile oder Spalte darf höchstens eine Regionsgrenze überschreiten'
+    ],
+    fr: [
+      'Noircissez des cases : chaque région doit contenir autant de cases noires que le nombre indiqué dans son coin',
+      'Les cases noires ne peuvent pas se toucher par un côté, et toutes les cases blanches doivent rester reliées',
+      'Une suite de cases blanches dans une ligne ou une colonne ne peut franchir plus d\'une frontière de région'
+    ]},
   'hitori': {
     zh: [
       '涂黑一些格子，使每行每列没被涂黑的数字都不重复',
@@ -1654,7 +1794,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Black cells may not touch edge-to-edge',
       'Every white cell must stay connected — satisfy all three to clear it'
     ]
-  },
+  ,
+    de: [
+      'Schwärze einige Felder, sodass in jeder Zeile und jeder Spalte die nicht geschwärzten Zahlen ohne Wiederholung bleiben',
+      'Geschwärzte Felder dürfen nicht waagerecht oder senkrecht aneinandergrenzen',
+      'Alle nicht geschwärzten Felder müssen zusammenhängen; sind alle drei Bedingungen erfüllt, ist das Level abgeschlossen'
+    ],
+    fr: [
+      'Noircissez des cases pour que, dans chaque ligne et chaque colonne, les nombres non noircis ne se répètent jamais',
+      'Les cases noircies ne peuvent pas se toucher par un côté',
+      'Toutes les cases non noircies doivent rester reliées ; respectez les trois règles pour valider le niveau'
+    ]},
   'kakurasu_sums': {
     zh: [
       '每格可以涂黑或留白，行列号都从 1 数起',
@@ -1666,7 +1816,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The number left of row r is the sum of the column numbers of that row’s black cells',
       'The number above column c is the sum of the row numbers of that column’s black cells'
     ]
-  },
+  ,
+    de: [
+      'Jedes Feld darf geschwärzt oder weiß gelassen werden; Zeilen und Spalten werden ab 1 gezählt',
+      'Die Zahl links von Zeile r = die Summe der Spaltennummern der schwarzen Felder dieser Zeile',
+      'Die Zahl über Spalte c = die Summe der Zeilennummern der schwarzen Felder dieser Spalte'
+    ],
+    fr: [
+      'Chaque case peut être noircie ou laissée blanche ; les lignes et les colonnes sont numérotées à partir de 1',
+      'Le nombre à gauche de la ligne r est la somme des numéros de colonne des cases noires de cette ligne',
+      'Le nombre au-dessus de la colonne c est la somme des numéros de ligne des cases noires de cette colonne'
+    ]},
   'kakuro': {
     zh: [
       '4×4 的十字盘，白格里填 1~9，黑格是提示位',
@@ -1678,7 +1838,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Within each horizontal or vertical run the digits never repeat, and they add up to the clue at its start',
       'Satisfy all four runs to clear it; run out of moves and you fail'
     ]
-  },
+  ,
+    de: [
+      'Ein 4×4 Kreuzwort-Spielfeld – in die weißen Felder kommen 1–9, die schwarzen Felder tragen die Hinweise',
+      'In jeder waagerechten oder senkrechten Folge dürfen sich die Ziffern nicht wiederholen, und ihre Summe muss dem Hinweis am Anfang der Folge entsprechen',
+      'Sind alle vier Folgen erfüllt, ist das Level abgeschlossen; sind die Züge aufgebraucht, ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Un plateau 4×4 façon mots croisés : remplissez les cases blanches avec 1~9, les cases noires portent les indices',
+      'Dans chaque suite horizontale ou verticale, les chiffres ne se répètent pas et leur somme doit égaler l\'indice placé en tête de la suite',
+      'Respectez les 4 suites pour valider le niveau ; si vous épuisez vos coups, vous échouez'
+    ]},
   'kenken': {
     zh: [
       '4×4 的盘，每行、每列都要出现 1~4 各一次',
@@ -1690,7 +1860,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Each coloured cage of adjacent cells must reach its target using the operation shown in its corner',
       'A one-cell cage simply holds that number; satisfy the rows, columns and every cage to clear it'
     ]
-  },
+  ,
+    de: [
+      'Ein 4×4 Spielfeld, in dem jede Zeile und jede Spalte 1–4 je einmal enthält',
+      'Die Zahlen in jedem gleichfarbigen „Käfig“ (eine Gruppe benachbarter Felder) müssen mit der oben links angegebenen Rechenart den Zielwert ergeben',
+      'Ein Käfig aus einem einzigen Feld enthält einfach diese Zahl; sind Zeilen und Spalten gültig und alle Käfige erfüllt, ist das Level abgeschlossen'
+    ],
+    fr: [
+      'Un plateau 4×4 où chaque ligne et chaque colonne contiennent 1~4 une fois chacun',
+      'Dans chaque « cage » de couleur (un groupe de cases adjacentes), les nombres doivent atteindre la valeur objectif avec l\'opération indiquée dans le coin',
+      'Une cage d\'une seule case contient simplement ce nombre ; validez les lignes, les colonnes et toutes les cages pour terminer le niveau'
+    ]},
   'klotski': {
     zh: [
       '经典的「横刀立马」布局：曹操 2×2 在上中，四员大将竖在两侧，关羽横在中间，四卒守底',
@@ -1702,7 +1882,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap a block to select it, then press a direction key to slide it into the neighbouring empty space, one step at a time',
       'Move Cao Cao’s top-left corner to the bottom-centre gap to clear it; exceed the move limit and you fail'
     ]
-  },
+  ,
+    de: [
+      'Das klassische Klotski-Layout: der 2×2 große Cao Cao sitzt oben in der Mitte, vier Generäle stehen hochkant an den Seiten, Guan Yu liegt quer in der Mitte, und vier Soldaten sichern den unteren Rand',
+      'Tippe einen Block an, um ihn auszuwählen, und drücke dann eine Richtungstaste, um ihn in das benachbarte leere Feld zu schieben (jeweils ein Feld)',
+      'Bringe die linke obere Ecke von Cao Cao in das Feld in der unteren Mitte, um das Level abzuschließen; wird das Zuglimit überschritten, ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'La disposition classique du Klotski : la pièce 2×2 de Cao Cao en haut au centre, quatre généraux debout sur les côtés, Guan Yu couché au milieu, quatre soldats en bas',
+      'Touchez une pièce pour la sélectionner, puis appuyez sur une flèche pour la glisser dans la case vide voisine, une case à la fois',
+      'Amenez le coin supérieur gauche de Cao Cao sur la case du bas au centre pour valider le niveau ; si vous dépassez la limite de coups, vous échouez'
+    ]},
   'kurodoko': {
     zh: [
       '每格可涂黑或留白；带数字的格子一定是白格',
@@ -1714,7 +1904,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The number counts the black cells visible from that cell in all four directions, stopping at the first black one',
       'Black cells may not touch edge-to-edge, and every white cell must stay connected'
     ]
-  },
+  ,
+    de: [
+      'Jedes Feld darf geschwärzt oder weiß bleiben; ein Feld mit Zahl ist immer weiß',
+      'Die Zahl gibt an, wie viele schwarze Felder von diesem Feld aus nach oben, unten, links und rechts zu sehen sind (der Blick endet am ersten schwarzen Feld)',
+      'Zwei schwarze Felder dürfen nicht waagerecht oder senkrecht aneinandergrenzen, und alle weißen Felder müssen zusammenhängen'
+    ],
+    fr: [
+      'Chaque case peut être noircie ou laissée blanche ; une case portant un nombre est toujours blanche',
+      'Le nombre indique combien de cases noires sont visibles depuis cette case dans les quatre directions (la vue s\'arrête à la première case noire)',
+      'Deux cases noires ne peuvent pas se toucher par un côté, et toutes les cases blanches doivent rester reliées'
+    ]},
   'lighthouses': {
     zh: [
       '海面上散布着礁石 🪨 和船只 🚢，要在空水格里放灯塔 💡',
@@ -1726,7 +1926,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Every ship must be lit by at least one lighthouse, whose beam runs straight until a reef blocks it',
       'No two lighthouses may see each other; light every ship with lighthouses that never meet to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Meer liegen Riffe 🪨 und Schiffe 🚢 verstreut; in die leeren Wasserfelder setzt du Leuchttürme 💡',
+      'Jedes Schiff muss von mindestens einem Leuchtturm angestrahlt werden (der Strahl läuft gerade nach oben, unten, links und rechts und wird von Riffen blockiert)',
+      'Zwei Leuchttürme dürfen sich nicht gegenseitig anstrahlen; leuchten alle Schiffe und sehen sich die Leuchttürme nicht, ist das Level abgeschlossen'
+    ],
+    fr: [
+      'Des récifs 🪨 et des navires 🚢 sont dispersés sur la mer : placez des phares 💡 dans les cases d\'eau vides',
+      'Chaque navire doit être éclairé par au moins un phare (le faisceau va tout droit dans les quatre directions et s\'arrête sur un récif)',
+      'Deux phares ne peuvent jamais se voir ; éclairez tous les navires avec des phares qui ne se croisent jamais pour valider le niveau'
+    ]},
   'lights_out': {
     zh: [
       '5×5 的灯盘，点一格会让它自己和上下左右四格一起「亮 ↔ 灭」翻转',
@@ -1738,7 +1948,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Every tap flips exactly those five cells at once',
       'Switch everything off to clear it; run out of moves and you fail'
     ]
-  },
+  ,
+    de: [
+      'Auf einem 5×5 Lampenbrett schaltet ein Tipp ein Feld und seine vier Nachbarn oben, unten, links und rechts gemeinsam um (an ↔ aus)',
+      'Jeder Tipp kippt genau diese fünf Felder gleichzeitig, ohne Ausnahme',
+      'Ist alles ausgeschaltet, ist das Level abgeschlossen; sind die Züge aufgebraucht, ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Sur un plateau 5×5, toucher une case fait basculer entre allumé et éteint la case elle-même et ses quatre voisines',
+      'Chaque appui bascule exactement ces cinq cases en même temps',
+      'Éteignez tout le plateau pour valider le niveau ; si vous épuisez vos coups, vous échouez'
+    ]},
   'magnets': {
     zh: [
       '棋盘被切成 8 组横向相邻的两格，每一组就是一块磁铁的两端',
@@ -1750,7 +1970,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Every magnet must have one ＋ pole and one － pole; both ends can never be the same',
       'The rightmost column counts the ＋ poles in that row, and the bottom row counts them in that column'
     ]
-  },
+  ,
+    de: [
+      'Das Spielfeld ist in 8 waagerecht benachbarte Zweierpaare geschnitten, und jedes Paar bildet die beiden Enden eines Magneten',
+      'Jeder Magnet muss an einem Ende einen Pluspol ＋ und am anderen einen Minuspol － haben; beide Enden dürfen nie gleich sein',
+      'Die Zahlen in der rechten Spalte = die Zahl der Pluspole in dieser Zeile, die Zahlen in der unteren Zeile = die Zahl der Pluspole in dieser Spalte'
+    ],
+    fr: [
+      'Le plateau est découpé en 8 paires de cases adjacentes horizontalement ; chaque paire forme les deux pôles d\'un aimant',
+      'Chaque aimant doit avoir un pôle ＋ et un pôle － ; les deux extrémités ne peuvent jamais être identiques',
+      'Le nombre de la colonne de droite indique combien de pôles ＋ compte cette ligne, et celui de la ligne du bas combien en compte cette colonne'
+    ]},
   'masyu': {
     zh: [
       '用一条不交叉、不自交的闭合回路穿过所有圆圈',
@@ -1762,7 +1992,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'At a ⚫ black circle the loop must turn, with the two neighbouring cells perpendicular to each other',
       'At a ⚪ white circle it must run straight; close the loop with every circle rule satisfied to clear it'
     ]
-  },
+  ,
+    de: [
+      'Fädle einen geschlossenen Rundweg durch alle Kreise – ohne Kreuzungen und ohne Selbstberührung',
+      'Am schwarzen Kreis ⚫ muss der Weg abbiegen (die beiden Felder davor und dahinter liegen senkrecht zueinander)',
+      'Am weißen Kreis ⚪ muss er gerade durchlaufen (die beiden Felder davor und dahinter liegen auf einer Linie); ist der Rundweg geschlossen und jede Kreisregel erfüllt, ist das Level abgeschlossen'
+    ],
+    fr: [
+      'Tracez une boucle fermée qui traverse tous les cercles, sans croisement ni auto-intersection',
+      'Sur un cercle ⚫ noir, la boucle doit tourner (les deux cases voisines sont perpendiculaires entre elles)',
+      'Sur un cercle ⚪ blanc, elle doit aller tout droit (les deux cases voisines sont alignées) ; fermez la boucle en respectant la règle de chaque cercle pour valider le niveau'
+    ]},
   'math_maze': {
     zh: [
       '从左上角走到右下角 🏁，只能上下左右走，而且不能走回头路',
@@ -1774,7 +2014,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The digits of every cell you cross are added up along the way',
       'Your total must equal the target exactly when you arrive; overshooting, running out of moves, or arriving with the wrong sum all fail'
     ]
-  },
+  ,
+    de: [
+      'Geh von oben links zum 🏁 unten rechts, nur nach oben, unten, links oder rechts, und nie denselben Weg zurück',
+      'Die Ziffern aller durchlaufenen Felder werden aufsummiert',
+      'Beim Ankommen muss die Gesamtsumme des Weges genau dem Zielwert entsprechen; wer ihn vorher überschreitet, die Züge aufbraucht oder mit falscher Summe ankommt, scheitert'
+    ],
+    fr: [
+      'Allez du coin supérieur gauche à l\'arrivée 🏁 en bas à droite, uniquement vers le haut, le bas, la gauche ou la droite, sans revenir sur vos pas',
+      'Les chiffres de toutes les cases traversées s\'additionnent en chemin',
+      'En arrivant, votre total doit être exactement égal à l\'objectif ; dépasser la cible, épuiser vos coups ou arriver avec une somme fausse vous fait échouer'
+    ]},
   'nurikabe': {
     zh: [
       '每个数字是一块「岛」，岛的格数必须恰好等于那个数字',
@@ -1786,7 +2036,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Every other cell is blackened, and all black cells must form one connected wall',
       'The wall may never contain a solid 2×2 block; three irreversible mistakes and you fail'
     ]
-  },
+  ,
+    de: [
+      'Jede Zahl setzt eine „Insel“, deren Feldzahl genau dieser Zahl entsprechen muss',
+      'Alle übrigen Felder werden geschwärzt, und alle schwarzen Felder müssen eine einzige zusammenhängende Mauer bilden',
+      'In der Mauer darf kein volles 2×2 aus schwarzen Feldern auftauchen; nach 3 nicht mehr rückgängig zu machenden Fehlzügen ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Chaque nombre est une « île » dont le nombre de cases doit être exactement égal à ce nombre',
+      'Toutes les autres cases sont noircies, et l\'ensemble des cases noires doit former un seul mur relié',
+      'Le mur ne peut jamais contenir un bloc 2×2 entièrement noir ; 3 erreurs irréversibles et vous échouez'
+    ]},
   'norinori': {
     zh: [
       '每块区域里恰好放 2 个黑格',
@@ -1798,7 +2058,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'All black cells must pair up into dominoes — each pair adjacent horizontally or vertically',
       'Two black cells in every region with all of them paired clears it; five illegal placements and you fail'
     ]
-  },
+  ,
+    de: [
+      'In jeder Region liegen genau 2 schwarze Felder',
+      'Alle schwarzen Felder müssen sich paarweise zu Dominosteinen zusammenfügen (jedes Paar waagerecht oder senkrecht benachbart)',
+      'Sind in jeder der 4 Regionen genau 2 schwarze Felder und alle schwarzen Felder paarweise verbunden, ist das Level abgeschlossen; nach 5 unerlaubten Zügen ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Chaque région contient exactement 2 cases noires',
+      'Toutes les cases noires doivent s\'apparier en dominos (chaque paire adjacente horizontalement ou verticalement)',
+      '2 cases noires dans chacune des 4 régions, toutes par paires, valident le niveau ; 5 placements illégaux et vous échouez'
+    ]},
   'shikaku': {
     zh: [
       '把整盘切成若干个矩形',
@@ -1810,7 +2080,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Each rectangle must contain exactly one number, and its cell count must equal that number',
       'Cover all 25 cells with legal rectangles to clear it; three illegal attempts and you fail'
     ]
-  },
+  ,
+    de: [
+      'Zerteile das ganze Spielfeld in mehrere Rechtecke',
+      'Jedes Rechteck enthält genau eine Zahl, und seine Feldzahl muss dieser Zahl entsprechen',
+      'Sind alle 25 Felder von gültigen Rechtecken bedeckt, ist das Level abgeschlossen; nach 3 unerlaubten Versuchen ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Découpez tout le plateau en rectangles',
+      'Chaque rectangle contient exactement un nombre, et son nombre de cases doit être égal à ce nombre',
+      'Couvrez les 25 cases avec des rectangles valides pour valider le niveau ; 3 tentatives illégales et vous échouez'
+    ]},
   'alphabet_sudoku': {
     zh: [
       '6×6 的盘，用 A~F 代替数字，3 行 × 2 列为一宫',
@@ -1822,7 +2102,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap a cell then a letter below to fill it, or ✕ to erase',
       'Fill all 36 cells with no repeats in any row, column or box to clear it; five mistakes and you fail'
     ]
-  },
+  ,
+    de: [
+      'Ein 6×6 Spielfeld, in dem A–F die Ziffern ersetzen, mit 3 Zeilen × 2 Spalten pro Block',
+      'Tippe ein Feld an, um es auszuwählen, und dann unten den passenden Buchstaben A–F zum Füllen; mit „✕“ löschst du wieder',
+      'Sind alle 36 Felder gefüllt und wiederholt sich in keiner Zeile, keiner Spalte und keinem Block etwas, ist das Level abgeschlossen; nach 5 Fehlern ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Un plateau 6×6 où les lettres A~F remplacent les chiffres, avec des blocs de 3 lignes × 2 colonnes',
+      'Touchez une case vide pour la sélectionner, puis une lettre A~F en bas pour la remplir ; touchez « ✕ » pour effacer',
+      'Remplissez les 36 cases sans répétition dans aucune ligne, colonne ou bloc pour valider le niveau ; 5 erreurs et vous échouez'
+    ]},
   'bridges_all': {
     zh: [
       '7×7 的大棋盘、11 座岛，规则和「桥梁」一样，只是更密',
@@ -1834,7 +2124,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Only islands sharing a row or column with nothing between them can connect; at most two bridges per pair, never crossing',
       'An island’s number must equal its bridge count; satisfy all of them and keep every island connected to clear it'
     ]
-  },
+  ,
+    de: [
+      'Ein größeres 7×7 Spielfeld mit 11 Inseln – dieselben Regeln wie bei „Brücken“, nur dichter',
+      'Verbinden lassen sich nur Inseln in derselben Zeile oder Spalte ohne andere Insel dazwischen; höchstens 2 Brücken pro Paar, und Brücken kreuzen sich nie',
+      'Die Zahl auf einer Insel = ihre Brückenzahl; sind alle erfüllt und hängen alle Inseln zusammen, ist das Level abgeschlossen'
+    ],
+    fr: [
+      'Un grand plateau 7×7 avec 11 îles : mêmes règles que « Ponts », en plus dense',
+      'Seules des îles partageant une ligne ou une colonne sans rien entre elles peuvent être reliées ; au maximum 2 ponts par paire, et les ponts ne se croisent jamais',
+      'Le nombre sur une île donne son nombre de ponts ; satisfaites-les tous et gardez toutes les îles reliées pour valider le niveau'
+    ]},
   'fillomino': {
     zh: [
       '把空格都填上数字',
@@ -1846,7 +2146,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'A connected block of identical numbers must contain exactly that many cells',
       'So a 4 can only live inside a block of four connected cells'
     ]
-  },
+  ,
+    de: [
+      'Fülle alle leeren Felder mit einer Zahl',
+      'Ein zusammenhängender Block gleicher Zahlen muss genau so viele Felder haben, wie die Zahl angibt',
+      'Eine 4 darf also nur in einem Block aus 4 zusammenhängenden Feldern stehen'
+    ],
+    fr: [
+      'Remplissez toutes les cases vides avec un nombre',
+      'Un bloc relié de nombres identiques doit contenir exactement autant de cases que ce nombre',
+      'Par exemple, un 4 ne peut apparaître que dans un bloc de 4 cases reliées'
+    ]},
   'hitori_all': {
     zh: [
       '8×8 的进阶版数壹，规则与 5×5 相同',
@@ -1858,7 +2168,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'After blackening, the remaining numbers in every row and column must be unique',
       'Black cells may not touch edge-to-edge, and every white cell must stay connected'
     ]
-  },
+  ,
+    de: [
+      'Eine 8×8 Fortgeschrittenen-Version von Hitori mit denselben Regeln wie beim 5×5 Feld',
+      'Nach dem Schwärzen wiederholt sich in jeder Zeile und jeder Spalte keine der verbliebenen Zahlen',
+      'Schwarze Felder dürfen nicht waagerecht oder senkrecht aneinandergrenzen, und alle weißen Felder müssen zusammenhängen'
+    ],
+    fr: [
+      'Une version avancée de Hitori en 8×8, avec les mêmes règles que le 5×5',
+      'Après noircissement, les nombres restants de chaque ligne et de chaque colonne doivent être uniques',
+      'Les cases noires ne peuvent pas se toucher par un côté, et toutes les cases blanches doivent rester reliées'
+    ]},
   'math_path': {
     zh: [
       '4×4 的格子里是数字或运算符（＋ － ×）',
@@ -1870,7 +2190,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Start anywhere and tap neighbouring cells one after another to build a path',
       'The path must alternate strictly: number → operator → number → … → number'
     ]
-  },
+  ,
+    de: [
+      'In einem 4×4 Spielfeld stehen Zahlen oder Rechenzeichen (＋ － ×)',
+      'Starte in einem beliebigen Feld und tippe nacheinander benachbarte Felder an, um einen Weg zu bilden',
+      'Der Weg muss streng abwechseln: Zahl → Rechenzeichen → Zahl → … → Zahl'
+    ],
+    fr: [
+      'Une grille 4×4 contenant des nombres ou des opérateurs (＋ － ×)',
+      'Partez de n\'importe quelle case et touchez des cases voisines l\'une après l\'autre pour former un chemin',
+      'Le chemin doit alterner strictement : nombre → opérateur → nombre → … → nombre'
+    ]},
   'nonogram': {
     zh: [
       '5×5 的格子，行首和列首给出数字线索',
@@ -1882,7 +2212,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'A clue gives the lengths of consecutive filled runs in that line (so “2 1” means two filled, a gap, then one)',
       'Satisfy every clue to reveal the picture and clear it; three wrong fills and you fail'
     ]
-  },
+  ,
+    de: [
+      'Ein 5×5 Raster mit Zahlenhinweisen am Zeilen- und Spaltenanfang',
+      'Ein Hinweis gibt die Längen der zusammenhängenden geschwärzten Abschnitte in dieser Zeile/Spalte an („2 1“ heißt also: 2 Felder füllen, Lücke, dann 1 Feld)',
+      'Sind alle Zeilen- und Spaltenhinweise erfüllt und das Bild herausgearbeitet, ist das Level abgeschlossen; nach 3 falschen Markierungen ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Une grille 5×5 avec des indices numériques en haut et à gauche',
+      'Un indice donne la longueur des séries de cases noires consécutives de cette ligne (par exemple « 2 1 » = 2 cases noires, un espace, puis 1 case noire)',
+      'Respectez tous les indices pour révéler le dessin et valider le niveau ; 3 erreurs de remplissage et vous échouez'
+    ]},
   'path_finder': {
     zh: [
       '7×7 的迷宫，从左上角走到右下角',
@@ -1894,7 +2234,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap neighbouring cells to step along',
       'Reach the goal to clear it; exceed the move limit and you fail'
     ]
-  },
+  ,
+    de: [
+      'Ein 7×7 Labyrinth – geh von oben links nach unten rechts',
+      'Tippe benachbarte Felder an, um Schritt für Schritt zu ziehen',
+      'Erreiche das Ziel, um das Level abzuschließen; wird das Zuglimit überschritten, ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Un labyrinthe 7×7 : allez du coin supérieur gauche au coin inférieur droit',
+      'Touchez les cases voisines pour avancer pas à pas',
+      'Atteignez l\'arrivée pour valider le niveau ; si vous dépassez la limite de coups, vous échouez'
+    ]},
   'path_intersect': {
     zh: [
       '5×5 的盘上有 4 组同色端点',
@@ -1906,7 +2256,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Connect each pair with a line',
       'Lines may never share a cell — get all four pairs connected to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf einem 5×5 Spielfeld liegen 4 Paare gleichfarbiger Endpunkte',
+      'Verbinde die beiden Enden jedes Paares mit einer Linie',
+      'Linien dürfen kein Feld gemeinsam nutzen (sich also nicht kreuzen); sind alle 4 Paare verbunden, ist das Level abgeschlossen'
+    ],
+    fr: [
+      'Sur un plateau 5×5 se trouvent 4 paires d\'extrémités de même couleur',
+      'Reliez les deux extrémités de chaque paire par un trait',
+      'Les traits ne peuvent jamais partager une case (ni se croiser) ; reliez les 4 paires pour valider le niveau'
+    ]},
   'pipes': {
     zh: [
       '5×5 的管道，点格子会把它旋转 90°',
@@ -1918,7 +2278,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Your goal is to join every connector',
       'Every opening must meet its partner with no leak to clear it; run out of moves and you fail'
     ]
-  },
+  ,
+    de: [
+      '5×5 Rohre – ein Tipp auf ein Feld dreht es um 90°',
+      'Das Ziel ist, alle Anschlüsse aneinanderzustecken',
+      'Sind alle Öffnungen paarweise verbunden und läuft kein Wasser aus, ist das Level abgeschlossen; sind die Züge aufgebraucht, ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Un réseau de tuyaux 5×5 : toucher une case la fait pivoter de 90°',
+      'L\'objectif est de raccorder tous les embouts',
+      'Toutes les ouvertures doivent se raccorder deux à deux, sans fuite, pour valider le niveau ; si vous épuisez vos coups, vous échouez'
+    ]},
   'skyscrapers': {
     zh: [
       '4×4 的盘，每行每列都要填 1~4 且不重复',
@@ -1930,7 +2300,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The numbers outside the grid count the buildings visible from that direction, since taller ones hide shorter ones',
       'A valid Latin square with every edge clue satisfied clears it; five mistakes and you fail'
     ]
-  },
+  ,
+    de: [
+      'Ein 4×4 Spielfeld, in dem jede Zeile und jede Spalte 1–4 ohne Wiederholung enthält',
+      'Die Zahlen außerhalb des Spielfelds geben an, wie viele Gebäude man aus dieser Richtung sieht (höhere verdecken niedrigere)',
+      'Gilt das lateinische Quadrat und stimmen alle Hinweise an den vier Rändern, ist das Level abgeschlossen; nach 5 Fehlzügen ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Un plateau 4×4 où chaque ligne et chaque colonne contiennent 1~4 sans répétition',
+      'Les nombres à l\'extérieur du plateau indiquent combien d\'immeubles sont visibles depuis cette direction, les plus hauts cachant les plus bas',
+      'Un carré latin valide avec tous les indices des bords respectés valide le niveau ; 5 erreurs et vous échouez'
+    ]},
   'slide_puzzle': {
     zh: [
       '3×3 的八数码，1~8 打乱摆放，右下角留空',
@@ -1942,7 +2322,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap a tile next to the gap to slide it in',
       'Get 1–8 back in order to clear it; run out of moves and you fail'
     ]
-  },
+  ,
+    de: [
+      'Ein 3×3 Schiebepuzzle mit den Kacheln 1–8 in zufälliger Reihenfolge und einer Lücke unten rechts',
+      'Tippe eine Kachel neben der Lücke an, um sie in das leere Feld zu schieben',
+      'Sind die Kacheln 1–8 wieder in der richtigen Reihenfolge, ist das Level abgeschlossen; sind die Züge aufgebraucht, ist der Durchlauf vorbei'
+    ],
+    fr: [
+      'Un taquin 3×3 avec les tuiles 1~8 mélangées et la case en bas à droite vide',
+      'Touchez une tuile voisine de la case vide pour la faire glisser dedans',
+      'Remettez 1~8 dans l\'ordre pour valider le niveau ; si vous épuisez vos coups, vous échouez'
+    ]},
   'slitherlink': {
     zh: [
       '5×5 的盘，在格子边上画线，拼成一条闭合回路',
@@ -1954,7 +2344,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'A number inside a cell says how many of its four edges carry a line',
       'Match every clue and close a single loop to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf einem 5×5 Spielfeld zeichnest du Linien auf den Kanten der Felder und bildest daraus einen geschlossenen Rundweg',
+      'Die Zahl in einem Feld = die Zahl seiner vier Kanten, auf denen eine Linie liegt',
+      'Stimmen alle Hinweise und ist der Rundweg geschlossen und besteht aus genau einer Schleife, ist das Level abgeschlossen'
+    ],
+    fr: [
+      'Sur un plateau 5×5, tracez des traits le long des bords des cases pour former une boucle fermée',
+      'Le nombre dans une case indique combien de ses quatre côtés portent un trait',
+      'Respectez tous les indices et fermez une boucle unique pour valider le niveau'
+    ]},
   'sudoku': {
     zh: [
       '9×9 的数独，每行、每列都要出现 1~9 且不重复',
