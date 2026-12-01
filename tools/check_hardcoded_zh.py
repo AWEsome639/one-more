@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""扫描 games/*.ets 里直接传给 UI 的中文硬编码（未走 TG/t）。忽略注释。"""
+"""扫描 entry 下所有 .ets 直接传给 UI 的中文硬编码（未走 TG/t）。忽略注释。"""
 import glob
 import io
 import re
 
 pat = re.compile(r"(Text|Button|Label)\(\s*'([^']*[\u4e00-\u9fff][^']*)'")
 hits = {}
-for p in sorted(glob.glob(r'entry/src/main/ets/games/*.ets')):
+for p in sorted(glob.glob(r'entry/src/main/ets/**/*.ets', recursive=True)):
     t = io.open(p, encoding='utf-8').read()
     # 去掉块注释与行注释（简单处理，足够扫 UI 字面量）
     t = re.sub(r'/\*.*?\*/', '', t, flags=re.S)
