@@ -86,7 +86,12 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deux tuiles de même valeur qui se rencontrent fusionnent et doublent',
       'Après chaque déplacement valide, un 2 ou un 4 apparaît dans une case vide au hasard'
     ]
-  },
+  ,
+    de: [
+      'Wische nach oben, unten, links oder rechts – alle Kacheln rutschen gleichzeitig in diese Richtung',
+      'Zwei Kacheln mit gleicher Zahl, die zusammenstoßen, verschmelzen und verdoppeln sich',
+      'Nach jedem gültigen Zug erscheint zufällig eine neue 2 oder 4 in einer freien Zelle'
+    ]},
   'breakout': {
     zh: [
       '手指按住屏幕横向拖动，挡板跟着手指走',
@@ -142,7 +147,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'To finish you must satisfy both conditions at once: the digits along the path add up to the target, and the step count stays within the limit',
       'Tap the last cell again to undo one step; you get at most 5 failed attempts per round'
     ]
-  },
+  ,
+    fr: [
+      'Partez du coin supérieur gauche et touchez des cases voisines pour prolonger le trait (uniquement haut, bas, gauche ou droite depuis son extrémité)',
+      'Pour finir, deux conditions à la fois : la somme des chiffres du chemin = la valeur cible, et le nombre de pas reste sous la limite',
+      'Touchez à nouveau la dernière case pour annuler un pas ; vous avez au plus 5 essais ratés par manche'
+    ],
+    de: [
+      'Starte oben links und tippe benachbarte Felder an, um den Pfad zu verlängern (nur hoch, runter, links oder rechts vom Ende aus)',
+      'Zum Abschluss müssen beide Bedingungen gleichzeitig erfüllt sein: Die Ziffernsumme auf dem Pfad entspricht dem Zielwert und die Schrittzahl bleibt im Limit',
+      'Tippe die letzte Zelle erneut an, um einen Schritt zurückzunehmen; pro Runde hast du höchstens 5 Fehlversuche'
+    ]},
   'connect_four': {
     zh: [
       '点任意一列，你的 🔴 就落到该列最底下的空位',
@@ -154,7 +169,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The computer answers immediately with a 🟡; you take turns',
       'Whoever first lines up four — across, down or diagonally — wins; if the board fills with no four, you lose'
     ]
-  },
+  ,
+    fr: [
+      'Touchez une colonne : votre 🔴 tombe dans la case vide la plus basse',
+      'L\'ordinateur répond aussitôt avec un 🟡 ; vous jouez chacun votre tour',
+      'Le premier à aligner quatre (horizontal, vertical ou diagonal) gagne ; si le plateau se remplit sans alignement, c\'est perdu'
+    ],
+    de: [
+      'Tippe eine Spalte an – dein 🔴 fällt auf das unterste freie Feld dieser Spalte',
+      'Der Computer antwortet sofort mit einem 🟡; ihr seid abwechselnd dran',
+      'Wer zuerst vier in einer Reihe hat (waagerecht, senkrecht oder diagonal), gewinnt; ist das Brett voll ohne Vierer, hast du verloren'
+    ]},
   'continuous_recognition': {
     zh: [
       '屏幕上一个接一个出现图形，你要判断「它刚才出现过没有」',
@@ -5006,7 +5031,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Each distractor matches only one of the two, so watching a single feature misleads you',
       'Normal: Clear at least 5 of 6 rounds; each gives 9 seconds, and a wrong tap costs 1.5; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Das Ziel muss bei beiden Merkmalen gleichzeitig passen: Form und Farbe',
+      'Jeder Ablenker erfüllt nur eines von beiden – achtest du nur auf eins, greifst du daneben',
+      'Auf Normal: mindestens 5 von 6 Runden richtig, dann ist das Level geschafft; jede Runde gibt 9 Sekunden, ein Fehltipp kostet 1.5 Sekunden; Fragenzahl und Bestehensgrenze richten sich nach dem Schwierigkeitsgrad'
+    ],
+    fr: [
+      'L\'objectif : réunir « forme + couleur », les deux traits à la fois',
+      'Chaque distracteur ne partage qu\'un seul des deux traits — s\'en tenir à un seul vous fait tromper de cible',
+      'Normal : réussir au moins 5 manches sur 6 pour valider ; 9 secondes par manche, une erreur coûte 1.5 seconde ; le nombre de questions et le seuil de réussite varient selon le niveau'
+    ]},
   'wisconsin_card_sorting': {
     zh: [
       '按一条隐藏的规则把卡片归堆',
@@ -5018,7 +5053,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The rule is one of colour, shape or number, and the three reference piles each show one of them',
       'After four correct in a row the rule silently changes — you must follow it'
     ]
-  },
+  ,
+    de: [
+      'Sortiere die Karten nach einer versteckten Regel in Stapel',
+      'Die Regel steckt in einem von drei Merkmalen – Farbe, Form oder Anzahl –, und die drei Referenzstapel zeigen genau je eines davon',
+      'Nach 4 richtigen Antworten in Folge wechselt die Regel still und leise – du musst mitgehen'
+    ],
+    fr: [
+      'Triez les cartes en piles selon une règle cachée',
+      'La règle est l\'une des trois — couleur, forme ou nombre — et les trois piles de référence en montrent chacune une',
+      'Après 4 bonnes réponses d\'affilée, la règle change sans prévenir — il faut suivre'
+    ]},
   'word_pair_associate_memory': {
     zh: [
       '先记住 6 组词对',
@@ -5030,7 +5075,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Then a word appears, and you pick its partner from memory',
       'Normal: Get at least 5 of 6 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Merke dir zuerst 6 Wortpaare',
+      'Danach erscheint ein Wort, und du wählst seinen Partner aus dem Gedächtnis',
+      'Auf Normal: mindestens 5 von 6 richtig, dann ist das Level geschafft; Fragenzahl und Bestehensgrenze richten sich nach dem Schwierigkeitsgrad'
+    ],
+    fr: [
+      'Mémorisez d\'abord 6 paires de mots',
+      'Ensuite un mot s\'affiche : choisissez son partenaire de mémoire',
+      'Normal : au moins 5 bonnes réponses sur 6 pour valider ; le nombre de questions et le seuil de réussite varient selon le niveau'
+    ]},
   'affix_factory': {
     zh: [
       '屏幕给出一个词根，还有中文释义',
@@ -5042,7 +5097,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Attach the right affix — prefix or suffix — to build the word that matches the meaning',
       'Normal: Get at least 6 of 8 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheint eine Wortwurzel samt chinesischer Bedeutung',
+      'Setze die richtige Wortbildungseinheit an die Wurzel – Präfix oder Suffix – und bilde so das Wort, das zur Bedeutung passt',
+      'Auf Normal: mindestens 6 von 8 richtig, dann ist das Level geschafft; Fragenzahl und Bestehensgrenze richten sich nach dem Schwierigkeitsgrad'
+    ],
+    fr: [
+      'L\'écran affiche une racine, plus sa définition en chinois',
+      'Ajoutez la bonne affixe — préfixe ou suffixe — pour former le mot qui correspond à la définition',
+      'Normal : au moins 6 bonnes réponses sur 8 pour valider ; le nombre de questions et le seuil de réussite varient selon le niveau'
+    ]},
   'anagram_definition': {
     zh: [
       '屏幕给出一个中文释义',
@@ -5054,7 +5119,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap the letters in order to spell the matching word',
       'Get at least 4 of 6 right to clear it; each has a timer and a wrong tap costs 3 seconds'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheint eine chinesische Bedeutung',
+      'Tippe die Buchstaben der Reihe nach an und buchstabiere so das passende Wort',
+      'Mit mindestens 4 von 6 richtig ist das Level geschafft; jede Frage hat einen Countdown, ein Fehltipp kostet 3 Sekunden'
+    ],
+    fr: [
+      'L\'écran affiche une définition en chinois',
+      'Touchez les lettres dans l\'ordre pour épeler le mot correspondant',
+      'Au moins 4 bonnes réponses sur 6 pour valider ; chaque question a un compte à rebours et une erreur coûte 3 secondes'
+    ]},
   'category_fluency': {
     zh: [
       '限时列举同一类别的词',
@@ -5066,7 +5141,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Type each one and press enter — duplicates and words outside the list do not count',
       'List at least 8 valid words across 4 categories to clear it'
     ]
-  },
+  ,
+    de: [
+      'Zähle gegen die Uhr Wörter einer und derselben Kategorie auf',
+      'Tippe jedes ein und bestätige mit Enter – Doppelte und Wörter außerhalb des Wortschatzes zählen nicht',
+      'Mindestens 8 gültige Wörter über 4 Kategorien hinweg, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Citez des mots d\'une même catégorie avant la fin du temps',
+      'Tapez chaque mot puis appuyez sur Entrée — les doublons et les mots hors liste ne comptent pas',
+      'Au moins 8 mots valides répartis sur 4 catégories pour valider'
+    ]},
   'chalk_and_talk': {
     zh: [
       '双任务：一边判断词语的类别（说出来），一边等光标踩中 ✦ 时落笔（写下来）',
@@ -5078,7 +5163,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Right judgment +2, wrong −2; well-placed write +1, mistimed −1',
       'Clear it with a score reaching this difficulty level’s target (8 / 12 / 16) and at least 3 successful writes'
     ]
-  },
+  ,
+    de: [
+      'Zwei Aufgaben zugleich: die Kategorie jedes Wortes beurteilen (das „Sagen“) und schreiben, wenn der Zeiger das ✦ trifft (die „Kreide“)',
+      'Richtig beurteilt +2, falsch −2; sauber geschrieben +1, daneben −1',
+      'Geschafft ist das Level, wenn deine Punktzahl die Grenze dieser Stufe erreicht (je nach Schwierigkeit 8 / 12 / 16) und du mindestens 3-mal erfolgreich geschrieben hast'
+    ],
+    fr: [
+      'Double tâche : juger la catégorie de chaque mot (le « dire ») tout en écrivant au moment où le curseur croise ✦ (la « craie »)',
+      'Bonne réponse +2, erreur −2 ; tracé juste +1, tracé raté −1',
+      'Validez avec un score atteignant le seuil de ce niveau (8 / 12 / 16) et au moins 3 tracés réussis'
+    ]},
   'chimp_test': {
     zh: [
       '数字会出现在不同位置上，你先点 1',
@@ -5090,7 +5185,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The moment you tap 1 every number is hidden, yet you must still finish them in ascending order',
       'Clear the level quota (5 / 7 / 9 rounds depending on difficulty, starting from 4 numbers) to win; a wrong tap costs a life, and losing them all fails you'
     ]
-  },
+  ,
+    de: [
+      'Die Zahlen erscheinen an verschiedenen Stellen – fang mit der 1 an',
+      'Sobald du die 1 antippst, werden alle Zahlen verdeckt, doch du musst sie trotzdem in aufsteigender Reihenfolge antippen',
+      'Schaffst du die Runden dieser Stufe in Folge (5 / 7 / 9, beginnend mit 4 Zahlen), ist das Level geschafft; ein Fehltipp kostet ein Leben, sind alle weg, ist das Level verloren'
+    ],
+    fr: [
+      'Les chiffres apparaissent à des endroits différents — commencez par toucher 1',
+      'Dès que vous touchez 1, tous les chiffres sont masqués, mais vous devez encore les toucher dans l\'ordre croissant',
+      'Réussissez le quota de manches de ce niveau (5 / 7 / 9 manches, en partant de 4 chiffres) pour valider ; une erreur coûte une vie, et à court de vies c\'est perdu'
+    ]},
   'cognate_catch': {
     zh: [
       '屏幕给出一对词',
@@ -5102,7 +5207,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Decide whether they are cognates — descended from the same ancient root',
       'Normal: Get at least 8 of 12 right to clear it, and each answer comes with a short etymology note; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheint ein Wortpaar',
+      'Entscheide, ob die beiden urverwandt sind – ob sie aus derselben alten Wurzel stammen',
+      'Auf Normal: mindestens 8 von 12 richtig, dann ist das Level geschafft; nach jeder Antwort gibt es einen kurzen Hinweis zur Herkunft; Fragenzahl und Bestehensgrenze richten sich nach dem Schwierigkeitsgrad'
+    ],
+    fr: [
+      'L\'écran affiche une paire de mots',
+      'Décidez s\'ils sont apparentés — s\'ils viennent de la même racine ancienne',
+      'Normal : au moins 8 bonnes réponses sur 12 pour valider ; chaque réponse s\'accompagne d\'une courte note étymologique ; le nombre de questions et le seuil de réussite varient selon le niveau'
+    ]},
   'consonant_reconstruct': {
     zh: [
       '单词里的元音全部被挖成下划线',
@@ -5114,7 +5229,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Use the consonant skeleton and the Chinese hint to rebuild the whole word',
       'Restore all 6 words to clear it; a wrong answer or a skip costs a life, and losing them all fails you'
     ]
-  },
+  ,
+    de: [
+      'Alle Vokale des Wortes sind zu Unterstrichen ausgehöhlt',
+      'Baue aus dem übrigen Konsonantengerüst und dem chinesischen Hinweis das ganze Wort wieder auf',
+      'Alle 6 Wörter wiederherstellen, dann ist das Level geschafft; eine falsche Antwort oder ein Überspringen kostet ein Leben, sind alle weg, ist das Level verloren'
+    ],
+    fr: [
+      'Toutes les voyelles du mot sont remplacées par des tirets bas',
+      'À l\'aide du squelette de consonnes et de l\'indice en chinois, reconstituez le mot entier',
+      'Reconstituez les 6 mots pour valider ; une erreur ou un passage coûte une vie, et à court de vies c\'est perdu'
+    ]},
   'context_clues': {
     zh: [
       '读一句英文例句',
@@ -5126,7 +5251,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Infer the meaning of the unfamiliar word from context — four choices',
       'Normal: Get at least 8 of 10 right to clear it; three wrong answers and you fail; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Lies einen englischen Beispielsatz',
+      'Erschließe aus dem Kontext die Bedeutung des unbekannten Wortes – vier Möglichkeiten',
+      'Auf Normal: mindestens 8 von 10 richtig, dann ist das Level geschafft; 3 Fehler und es ist verloren; Fragenzahl und Bestehensgrenze richten sich nach dem Schwierigkeitsgrad'
+    ],
+    fr: [
+      'Lisez une phrase d\'exemple en anglais',
+      'Déduisez le sens du mot inconnu d\'après le contexte — quatre choix',
+      'Normal : au moins 8 bonnes réponses sur 10 pour valider ; 3 erreurs et c\'est perdu ; le nombre de questions et le seuil de réussite varient selon le niveau'
+    ]},
   'conundrum_anagram': {
     zh: [
       '读一则英文谜面，猜出一个单词',
@@ -5138,7 +5273,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Stuck? Reveal the anagram as a hint',
       'Normal: Solve at least 5 of 6 riddles to clear it; three mistakes or giving up repeatedly fails you; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Lies ein englisches Rätsel und errate das gesuchte Wort',
+      'Hängst du fest, kannst du die Buchstabenverdrehung (Anagramm) als Hinweis zeigen lassen',
+      'Auf Normal: mindestens 5 von 6 Rätseln lösen, dann ist das Level geschafft; 3 Fehler oder ständiges Aufgeben und es ist verloren; Fragenzahl und Bestehensgrenze richten sich nach dem Schwierigkeitsgrad'
+    ],
+    fr: [
+      'Lisez une devinette en anglais et trouvez le mot qu\'elle décrit',
+      'Bloqué ? Révélez l\'anagramme comme indice',
+      'Normal : au moins 5 devinettes résolues sur 6 pour valider ; 3 erreurs ou abandonner sans arrêt et c\'est perdu ; le nombre de questions et le seuil de réussite varient selon le niveau'
+    ]},
   'crossword': {
     zh: [
       '5×5 的迷你填字，按线索从词库里挑词',
@@ -5150,7 +5295,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fill the rows one at a time',
       'The secret: the first five words read as words both across and down, forming a word square'
     ]
-  },
+  ,
+    de: [
+      'Ein Mini-Kreuzworträtsel 5×5 – wähle die Wörter aus dem Vorrat passend zu den Hinweisen',
+      'Fülle die Zeilen eine nach der anderen',
+      'Das Geheimnis: Die ersten fünf Wörter ergeben waagerecht und senkrecht jeweils Wörter (ein Wortquadrat)'
+    ],
+    fr: [
+      'Un mini mots croisés 5×5 — choisissez les mots de la réserve pour correspondre aux indices',
+      'Remplissez les lignes une par une',
+      'Le secret : les cinq premiers mots se lisent à l\'horizontale comme à la verticale et forment un carré de mots'
+    ]},
   'cryptogram': {
     zh: [
       '整段文字被凯撒位移加密（每个字母平移若干位）',
@@ -5162,7 +5317,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Use the plaintext mappings you have already found to decode the rest',
       'Normal: Solve at least 6 of 8 rounds to clear it; three mistakes fail you, and each revealed cipher-to-plain pair costs 30 points; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Der ganze Text ist mit einer Cäsar-Verschiebung verschlüsselt – jeder Buchstabe ist um dieselbe Zahl im Alphabet gerückt',
+      'Nutze die schon aufgedeckten Klartext-Zuordnungen, um den Rest des Geheimtextes zu entschlüsseln',
+      'Auf Normal: mindestens 6 von 8 Runden lösen, dann ist das Level geschafft; 3 Fehler und es ist verloren; jede aufgedeckte Zuordnung „Geheimtext→Klartext“ kostet 30 Punkte; Fragenzahl und Bestehensgrenze richten sich nach dem Schwierigkeitsgrad'
+    ],
+    fr: [
+      'Le texte est chiffré par décalage de César — chaque lettre est déplacée du même nombre de rangs',
+      'Utilisez les correspondances déjà déchiffrées pour décoder le reste',
+      'Normal : au moins 6 manches résolues sur 8 pour valider ; 3 erreurs et c\'est perdu ; chaque correspondance « chiffré → clair » révélée coûte 30 points ; le nombre de questions et le seuil de réussite varient selon le niveau'
+    ]},
   'definition_dash': {
     zh: [
       '限时选释义，整局 60 秒',
@@ -5174,7 +5339,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The faster you answer the more you score, and the next question comes straight away',
       'Normal: Get at least 8 right to clear it; three mistakes or running out of time fails you; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Wähle die richtige Bedeutung gegen die Uhr – die ganze Runde dauert 60 Sekunden',
+      'Je schneller du antwortest, desto mehr Punkte; ist eine Frage durch, kommt sofort die nächste',
+      'Auf Normal: mindestens 8 richtig, dann ist das Level geschafft; 3 Fehler oder abgelaufene Zeit und es ist verloren; Fragenzahl und Bestehensgrenze richten sich nach dem Schwierigkeitsgrad'
+    ],
+    fr: [
+      'Choisissez la bonne définition contre une horloge de 60 secondes',
+      'Plus vous répondez vite, plus vous marquez de points, et la question suivante enchaîne aussitôt',
+      'Normal : au moins 8 bonnes réponses pour valider ; 3 erreurs ou le temps écoulé et c\'est perdu ; le nombre de questions et le seuil de réussite varient selon le niveau'
+    ]},
   'etymology_origin': {
     zh: [
       '屏幕给出一个英语单词',
@@ -5186,7 +5361,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Guess which language it was borrowed from',
       'Get at least 8 right within 60 seconds; a wrong answer costs 3 seconds, and four of them fail you'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheint ein englisches Wort',
+      'Rate, aus welcher Sprache es ursprünglich entlehnt wurde',
+      'Mindestens 8 richtige innerhalb von 60 Sekunden, dann ist das Level geschafft; eine falsche Antwort kostet 3 Sekunden, 4 Fehler und du verlierst'
+    ],
+    fr: [
+      'L\'écran affiche un mot anglais',
+      'Devinez de quelle langue il a été emprunté à l\'origine',
+      'Au moins 8 bonnes réponses en 60 secondes pour valider ; une erreur coûte 3 secondes, et 4 erreurs font perdre'
+    ]},
   'etymon_oddball': {
     zh: [
       '屏幕给出四个词',
@@ -5198,7 +5383,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the odd one out — the one whose root belongs to a different family',
       'The number of rounds scales with difficulty (8 on Normal); get about six in ten right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheinen vier Wörter',
+      'Finde den Ausreißer – das Wort, dessen Wurzel nicht zur selben Familie gehört',
+      'Die Rundenzahl hängt vom Schwierigkeitsgrad ab (auf Normal 8); etwa sechs von zehn richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'L\'écran affiche quatre mots',
+      'Repérez l\'intrus — celui dont la racine n\'appartient pas à la même famille',
+      'Le nombre de manches varie selon le niveau (8 en normal) ; environ six bonnes réponses sur dix pour valider'
+    ]},
   'find_word': {
     zh: [
       '6×6 的字母盘里藏着词库中的单词',
@@ -5210,7 +5405,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap letters in sequence to spell them out',
       'Find at least 5 within 60 seconds to clear it'
     ]
-  },
+  ,
+    de: [
+      'Im 6×6-Buchstabenfeld verstecken sich Wörter aus dem Vorrat',
+      'Tippe die Buchstaben der Reihe nach an und buchstabiere sie so aus',
+      'Mindestens 5 innerhalb von 60 Sekunden finden, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Des mots de la réserve sont cachés dans une grille de lettres 6×6',
+      'Touchez les lettres dans l\'ordre pour les épeler',
+      'Trouvez au moins 5 mots en 60 secondes pour valider'
+    ]},
   'grammar_police': {
     zh: [
       '每句里有一个词用错了',
@@ -5222,7 +5427,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick it out — or tap “no error” if the sentence is actually fine',
       'Get at least 5 of 8 right to clear it; a wrong tap costs 3 seconds'
     ]
-  },
+  ,
+    de: [
+      'In jedem Satz ist ein Wort falsch verwendet',
+      'Finde es heraus; wenn der Satz selbst in Ordnung ist, tippe auf „Kein Fehler“',
+      'Mindestens 5 von 8 richtig, dann ist das Level geschafft; ein Fehltipp kostet 3 Sekunden'
+    ],
+    fr: [
+      'Chaque phrase contient un mot mal employé',
+      'Repérez-le — ou touchez « aucune erreur » si la phrase est correcte',
+      'Au moins 5 bonnes réponses sur 8 pour valider ; une erreur coûte 3 secondes'
+    ]},
   'grammar_sort': {
     zh: [
       '给出一批单词',
@@ -5234,7 +5449,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sort each into one of four buckets: noun, verb, adjective or adverb',
       'Normal: Classify at least 12 of the 16 correctly to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Eine Reihe von Wörtern erscheint',
+      'Sortiere sie in vier Eimer: Substantiv / Verb / Adjektiv / Adverb',
+      'Auf Normal: mindestens 12 von 16 richtig einordnen, dann ist das Level geschafft; Fragenzahl und Bestehensgrenze richten sich nach dem Schwierigkeitsgrad'
+    ],
+    fr: [
+      'Une série de mots s\'affiche',
+      'Classez chacun dans l\'un des quatre bacs : nom, verbe, adjectif ou adverbe',
+      'Normal : au moins 12 mots bien classés sur 16 pour valider ; le nombre de questions et le seuil de réussite varient selon le niveau'
+    ]},
   'letter_bridge': {
     zh: [
       '单词缺了一个字母',
@@ -5246,7 +5471,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the missing letter from four candidates',
       'Get at least 5 of 8 right to clear it; a wrong tap costs 2 seconds'
     ]
-  },
+  ,
+    de: [
+      'Einem Wort fehlt ein Buchstabe',
+      'Wähle den fehlenden aus vier Kandidaten',
+      'Mindestens 5 von 8 richtig, dann ist das Level geschafft; ein Fehltipp kostet 2 Sekunden'
+    ],
+    fr: [
+      'Il manque une lettre à un mot',
+      'Choisissez la lettre manquante parmi quatre candidats',
+      'Au moins 5 bonnes réponses sur 8 pour valider ; une erreur coûte 2 secondes'
+    ]},
   'letter_cancellation': {
     zh: [
       '字母盘里散布着指定的目标字母',
@@ -5258,7 +5493,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cross them out one by one; missed ones drain your clock and a wrong tap costs 3 seconds outright',
       'Complete 3 grids to clear it'
     ]
-  },
+  ,
+    de: [
+      'Im Buchstabenfeld sind die gesuchten Zielbuchstaben verstreut',
+      'Streiche sie einen nach dem anderen weg; Übersehene zehren an der Restzeit, ein Fehltipp kostet glatt 3 Sekunden',
+      '3 Felder vollständig abstreichen, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Les lettres cibles sont dispersées dans une grille de lettres',
+      'Rayez-les une par une ; ce que vous manquez entame le temps restant et un mauvais toucher coûte 3 secondes',
+      'Complétez 3 grilles pour valider'
+    ]},
   'letter_frequency_scan': {
     zh: [
       '屏幕上一串字母',
@@ -5270,7 +5515,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Count how many times a particular letter occurs in it',
       'Get at least 5 of 8 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm steht eine Reihe von Buchstaben',
+      'Zähle, wie oft ein bestimmter Buchstabe darin vorkommt',
+      'Mindestens 5 von 8 richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Une suite de lettres s\'affiche',
+      'Comptez combien de fois une lettre donnée y apparaît',
+      'Au moins 5 bonnes réponses sur 8 pour valider'
+    ]},
   'letter_grid_swapper': {
     zh: [
       '3×3 的格子里排着一组字母',
@@ -5282,7 +5537,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap two letters to swap their positions',
       'Arrange every row into the target word to clear it; run out of moves and you fail'
     ]
-  },
+  ,
+    de: [
+      'In einem 3×3-Raster stehen Buchstaben',
+      'Tippe zwei Buchstaben an, um ihre Plätze zu tauschen',
+      'Bringe jede Zeile in das Zielwort, dann ist das Level geschafft; sind die Züge aufgebraucht, ist es verloren'
+    ],
+    fr: [
+      'Une grille 3×3 contient un jeu de lettres',
+      'Touchez deux lettres pour échanger leurs positions',
+      'Rangez chaque ligne en mot cible pour valider ; à court de coups, c\'est perdu'
+    ]},
   'missing_vowels': {
     zh: [
       '单词里的元音全部被挖空',
@@ -5294,7 +5559,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Put them back in the right order',
       'The question count and pass line scale with difficulty (about 70%)'
     ]
-  },
+  ,
+    de: [
+      'Alle Vokale des Wortes sind herausgenommen',
+      'Setze sie in der richtigen Reihenfolge wieder ein',
+      'Fragenzahl und Bestehensgrenze richten sich nach dem Schwierigkeitsgrad (etwa sieben von zehn), dann ist das Level geschafft'
+    ],
+    fr: [
+      'Toutes les voyelles du mot ont été retirées',
+      'Remettez-les dans le bon ordre',
+      'Le nombre de questions et le seuil de réussite varient selon le niveau (environ 70 %)'
+    ]},
   'one_letter_shift': {
     zh: [
       '两个单词只差一个字母',
@@ -5306,7 +5581,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap the position that needs changing before time runs out',
       'Get at least 5 of 8 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Zwei Wörter unterscheiden sich in genau einem Buchstaben',
+      'Tippe gegen die Uhr die Stelle an, die ausgetauscht werden muss',
+      'Mindestens 5 von 8 richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Deux mots ne diffèrent que par une seule lettre',
+      'Touchez la position à changer avant la fin du temps',
+      'Au moins 5 bonnes réponses sur 8 pour valider'
+    ]},
   'oxymoron_hunt': {
     zh: [
       '屏幕给出四个搭配',
@@ -5318,7 +5603,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the self-contradictory one — like “deafening silence”',
       'Get at least 4 of 6 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheinen vier Wortverbindungen',
+      'Wähle die in sich widersprüchliche – etwa „ohrenbetäubende Stille“',
+      'Mindestens 4 von 6 richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Quatre expressions s\'affichent',
+      'Repérez celle qui se contredit — comme « un silence assourdissant »',
+      'Au moins 4 bonnes réponses sur 6 pour valider'
+    ]},
   'palindrome_builder': {
     zh: [
       '屏幕给出一组字母',
@@ -5330,7 +5625,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Arrange them into a palindrome — one that reads the same backwards',
       'Solve at least 4 of 6 to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheint ein Satz Buchstaben',
+      'Lege daraus ein Palindrom – vorwärts wie rückwärts gelesen dasselbe',
+      'Mindestens 4 von 6 lösen, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Un jeu de lettres est donné',
+      'Disposez-les pour former un palindrome — qui se lit pareil dans les deux sens',
+      'Au moins 4 bonnes réponses sur 6 pour valider'
+    ]},
   'pangram_sprint': {
     zh: [
       '一个全字母句被抠掉了几个字母',
@@ -5342,7 +5647,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the missing ones from A to Z to restore it',
       'Get at least 4 of 6 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Aus einem Pangram (einem Satz mit allen Buchstaben) wurden einige Buchstaben herausgenommen',
+      'Wähle die fehlenden von A bis Z und setze sie wieder ein',
+      'Mindestens 4 von 6 richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Un pangramme a perdu plusieurs lettres',
+      'Choisissez les lettres manquantes de A à Z pour le restaurer',
+      'Au moins 4 bonnes réponses sur 6 pour valider'
+    ]},
   'portmanteau_split': {
     zh: [
       '屏幕给出一个混合词（比如 brunch）',
@@ -5354,7 +5669,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the two words it was blended from',
       'Get at least 4 of 6 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheint ein Kofferwort (etwa brunch)',
+      'Wähle die zwei Wörter, aus denen es zusammengesetzt ist',
+      'Mindestens 4 von 6 richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Un mot-valise s\'affiche, par exemple brunch',
+      'Choisissez les deux mots dont il est formé',
+      'Au moins 4 bonnes réponses sur 6 pour valider'
+    ]},
   'rhyme_master': {
     zh: [
       '屏幕给出一个目标词',
@@ -5366,7 +5691,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the word among four that rhymes with it',
       'The number of questions scales with difficulty (8 on Normal); get about three quarters right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheint ein Zielwort',
+      'Wähle aus vier das Wort, das sich darauf reimt',
+      'Die Fragenzahl hängt vom Schwierigkeitsgrad ab (auf Normal 8); etwa drei Viertel richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Un mot cible s\'affiche',
+      'Parmi quatre propositions, choisissez le mot qui rime avec lui',
+      'Le nombre de questions varie selon le niveau (8 en normal) ; environ trois quarts de bonnes réponses pour valider'
+    ]},
   'semantic_association': {
     zh: [
       '屏幕给出一个线索词',
@@ -5378,7 +5713,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the candidate most tightly associated with it',
       'The question count depends on difficulty (7 / 10 / 13); get about 70% right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheint ein Hinweiswort',
+      'Wähle aus den Kandidaten das Partnerwort, das am engsten damit verbunden ist',
+      'Die Fragenzahl hängt vom Schwierigkeitsgrad ab (7 / 10 / 13); etwa sieben von zehn richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Un mot indice s\'affiche',
+      'Choisissez parmi les candidats le mot le plus étroitement associé',
+      'Le nombre de questions dépend du niveau (7 / 10 / 13) ; environ 70 % de bonnes réponses pour valider'
+    ]},
   'semantic_distance': {
     zh: [
       '屏幕给出一个锚点词和两个候选词',
@@ -5390,7 +5735,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Decide which candidate is closer in meaning to the anchor',
       'Get at least 7 of 10 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheinen ein Ankerwort und zwei Kandidaten',
+      'Entscheide, welcher der beiden dem Ankerwort in der Bedeutung näher liegt',
+      'Die Fragenzahl hängt vom Schwierigkeitsgrad ab (7 / 10 / 13); etwa sieben von zehn richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Un mot d\'ancrage et deux candidats s\'affichent',
+      'Décidez lequel est le plus proche du mot d\'ancrage par le sens',
+      'Le nombre de questions varie selon le niveau (7 / 10 / 13) ; environ 70 % de bonnes réponses pour valider'
+    ]},
   'semantic_link': {
     zh: [
       '一条语义链一环扣一环',
@@ -5402,7 +5757,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Each time pick the word that connects to the next link',
       'Complete the whole six-word chain to clear it; lose all your lives and you fail'
     ]
-  },
+  ,
+    de: [
+      'Eine semantische Kette hängt Glied an Glied',
+      'Wähle jedes Mal das Wort, das an das nächste Glied anschließt',
+      'Die ganze Kette aus 6 Wörtern verbinden, dann ist das Level geschafft; sind die Leben aufgebraucht, ist es verloren'
+    ],
+    fr: [
+      'Une chaîne sémantique se construit maillon par maillon',
+      'À chaque fois, choisissez le mot qui raccorde au maillon suivant',
+      'Reliez toute la chaîne de 6 mots pour valider ; à court de vies, c\'est perdu'
+    ]},
   'sentence_unscramble': {
     zh: [
       '6 个单词被打乱了顺序',
@@ -5414,7 +5779,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap them back into the correct sentence order',
       'Normal: Get at least 4 of 5 sentences right to clear it; three mistakes and you fail; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      '6 Wörter liegen in falscher Reihenfolge vor',
+      'Tippe sie nacheinander in der richtigen Satzstellung wieder auf',
+      'Auf Normal: mindestens 4 von 5 Sätzen richtig, dann ist das Level geschafft; 3 Fehler und es ist verloren; Fragenzahl und Bestehensgrenze richten sich nach dem Schwierigkeitsgrad'
+    ],
+    fr: [
+      '6 mots arrivent dans le désordre',
+      'Touchez-les pour les remettre dans l\'ordre correct de la phrase',
+      'Normal : au moins 4 bonnes phrases sur 5 pour valider ; 3 erreurs et c\'est perdu ; le nombre de questions et le seuil de réussite varient selon le niveau'
+    ]},
   'silent_letter_search': {
     zh: [
       '一个字母格里藏着一个不发音的字母',
@@ -5426,7 +5801,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap the letter that is not pronounced',
       'Normal: Get at least 7 of 10 right to clear it; three mistakes and you fail; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'In einem Buchstabenraster versteckt sich ein stummer Buchstabe',
+      'Tippe den Buchstaben an, der nicht gesprochen wird',
+      'Auf Normal: mindestens 7 von 10 richtig, dann ist das Level geschafft; 3 Fehler und es ist verloren; Fragenzahl und Bestehensgrenze richten sich nach dem Schwierigkeitsgrad'
+    ],
+    fr: [
+      'Une lettre muette se cache dans une grille de lettres',
+      'Touchez la lettre qui ne se prononce pas',
+      'Normal : au moins 7 bonnes réponses sur 10 pour valider ; 3 erreurs et c\'est perdu ; le nombre de questions et le seuil de réussite varient selon le niveau'
+    ]},
   'spelling_sprint': {
     zh: [
       '看着中文释义',
@@ -5438,7 +5823,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Type out the matching English word within 60 seconds',
       'Normal: Get at least 8 right to clear it; running out of time or three mistakes fails you; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Du siehst eine chinesische Bedeutung',
+      'Tippe innerhalb von 60 Sekunden das passende englische Wort aus',
+      'Auf Normal: mindestens 8 richtig, dann ist das Level geschafft; Zeitablauf oder 3 Fehler und es ist verloren; Fragenzahl und Bestehensgrenze richten sich nach dem Schwierigkeitsgrad'
+    ],
+    fr: [
+      'Une définition en chinois s\'affiche',
+      'Tapez le mot anglais correspondant en 60 secondes',
+      'Normal : au moins 8 bonnes réponses pour valider ; le temps écoulé ou 3 erreurs et c\'est perdu ; le nombre de questions et le seuil de réussite varient selon le niveau'
+    ]},
   'spoonerism_solver': {
     zh: [
       '首音互换（Spoonerism）：把两个词的开头辅音对调',
@@ -5450,7 +5845,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the pair you get after the swap',
       'The number of questions scales with difficulty (6 on Normal); get about seven in ten right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Schüttelreim (Spoonerismus): die Anfangskonsonanten zweier Wörter werden vertauscht',
+      'Wähle das Wortpaar, das nach dem Tausch herauskommt',
+      'Die Fragenzahl hängt vom Schwierigkeitsgrad ab (auf Normal 6); etwa sieben von zehn richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Spoonerism : on échange les consonnes initiales de deux mots',
+      'Choisissez la paire de mots obtenue après l\'échange',
+      'Le nombre de questions varie selon le niveau (6 en normal) ; environ sept bonnes réponses sur dix pour valider'
+    ]},
   'story_builder': {
     zh: [
       '几个句子被打乱，讲的是同一件事',
@@ -5462,7 +5867,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Reorder them by when things happened to rebuild the whole story',
       'Assemble 3 stories to clear it; three wrong connections and you fail'
     ]
-  },
+  ,
+    de: [
+      'Mehrere Sätze liegen durcheinander, sie erzählen dieselbe Sache',
+      'Setze sie nach der zeitlichen Reihenfolge des Geschehens Stück für Stück zur ganzen Geschichte zusammen',
+      '3 Geschichten zusammensetzen, dann ist das Level geschafft; 3 falsche Anschlüsse und es ist verloren'
+    ],
+    fr: [
+      'Plusieurs phrases d\'une même histoire arrivent dans le désordre',
+      'Remettez-les dans l\'ordre des événements pour reconstituer l\'histoire',
+      'Reconstituez 3 histoires pour valider ; 3 raccordements erronés et c\'est perdu'
+    ]},
   'syllable_stack': {
     zh: [
       '屏幕给出中文提示和一组打乱的音节',
@@ -5474,7 +5889,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Stack the syllables in the right order to build the English word',
       'Build all 6 words correctly to clear it; three wrong stacks and you fail'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheinen ein chinesischer Hinweis und durcheinandergewürfelte Silben',
+      'Stapel die Silben in der richtigen Reihenfolge zu einem englischen Wort',
+      'Alle 6 Wörter richtig stapeln, dann ist das Level geschafft; 3 Fehlstapel und es ist verloren'
+    ],
+    fr: [
+      'Un indice en chinois et un jeu de syllabes mélangées s\'affichent',
+      'Empilez les syllabes dans le bon ordre pour former le mot anglais',
+      'Formez les 6 mots correctement pour valider ; 3 empilements erronés et c\'est perdu'
+    ]},
   'typing_speed': {
     zh: [
       '屏幕上一句话，照着它打一遍',
@@ -5486,7 +5911,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Your words per minute and accuracy are tracked live',
       'Finish all 5 sentences within 25 seconds each at 90% accuracy or better to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm steht ein Satz – tippe ihn genau ab',
+      'Das System zählt laufend deine WPM (Wörter pro Minute) und deine Trefferquote mit',
+      'Alle 5 Sätze in je 25 Sekunden tippen und dabei mindestens 90% Trefferquote, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Une phrase s\'affiche — tapez-la exactement',
+      'Votre MPM (mots par minute) et votre précision sont mesurés en direct',
+      'Terminez les 5 phrases en 25 secondes chacune avec au moins 90 % de précision pour valider'
+    ]},
   'verbal_analogies': {
     zh: [
       '题目是「A 比 B，等于 C 比 ?」',
@@ -5498,7 +5933,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the candidate that completes the relationship',
       'Get at least 6 of 8 right to clear it; three wrong answers and you fail'
     ]
-  },
+  ,
+    de: [
+      'Die Aufgabe lautet „A verhält sich zu B wie C zu ?“',
+      'Wähle aus vier Kandidaten den, bei dem die Beziehung stimmt',
+      'Mindestens 6 von 8 richtig, dann ist das Level geschafft; 3 falsche Antworten und es ist verloren'
+    ],
+    fr: [
+      'L\'énoncé se lit « A est à B ce que C est à ? »',
+      'Choisissez parmi quatre candidats celui qui complète la relation',
+      'Au moins 6 bonnes réponses sur 8 pour valider ; 3 erreurs et c\'est perdu'
+    ]},
   'vocabulary_builder': {
     zh: [
       '给出中文释义和词性',
@@ -5510,7 +5955,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the right derivative of the same root — you must tell the prefixes and suffixes apart',
       'Get at least 6 of 8 right to clear it; three wrong answers and you fail'
     ]
-  },
+  ,
+    de: [
+      'Angezeigt werden eine chinesische Bedeutung und die Wortart',
+      'Wähle unter den Ableitungen derselben Wurzel die richtige – du musst Präfixe und Suffixe auseinanderhalten',
+      'Mindestens 6 von 8 richtig, dann ist das Level geschafft; 3 falsche Antworten und es ist verloren'
+    ],
+    fr: [
+      'Une définition en chinois et la nature grammaticale s\'affichent',
+      'Choisissez le bon dérivé de la même racine — il faut distinguer préfixes et suffixes',
+      'Au moins 6 bonnes réponses sur 8 pour valider ; 3 erreurs et c\'est perdu'
+    ]},
   'vowel_reconstruct': {
     zh: [
       '单词里的元音在 AEIOU 里被整体挪了若干格',
@@ -5522,7 +5977,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap a vowel to turn it back one step at a time',
       'Rounds depend on difficulty (4 easy, 6 normal, 8 hard); restore 3, 5 or 7 of them to clear it'
     ]
-  },
+  ,
+    de: [
+      'Die Vokale des Wortes sind innerhalb von AEIOU um eine feste Zahl von Plätzen verschoben',
+      'Tippe einen Vokal an und dreh ihn Schritt für Schritt an die richtige Stelle zurück',
+      'Die Rundenzahl hängt vom Schwierigkeitsgrad ab (leicht 4 / normal 6 / schwer 8); 3 / 5 / 7 davon wiederherstellen, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Les voyelles du mot ont toutes été décalées de plusieurs rangs dans AEIOU',
+      'Touchez une voyelle pour la faire revenir cran par cran à sa position correcte',
+      'Le nombre de questions dépend du niveau (4 en facile, 6 en normal, 8 en difficile) ; restaurez 3, 5 ou 7 mots pour valider'
+    ]},
   'word_association_recall': {
     zh: [
       '先记住 6 组「词 — 关联词」',
@@ -5534,7 +5999,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Then pair each word back with its associate from memory',
       'Recall at least 4 of 6 correctly to clear it'
     ]
-  },
+  ,
+    de: [
+      'Merke dir zuerst 6 Paare aus „Wort – Bezugswort“',
+      'Ordne danach aus dem Gedächtnis jedem Wort sein Bezugswort wieder zu',
+      'Mindestens 4 von 6 richtig erinnern, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Mémorisez d\'abord 6 paires « mot — mot associé »',
+      'Ensuite, associez de mémoire chaque mot à son mot associé',
+      'Au moins 4 rappels corrects sur 6 pour valider'
+    ]},
   'word_grid_connection': {
     zh: [
       '4×4 的词格里散布着若干词',
@@ -5546,7 +6021,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap two words with similar meaning to link them into a pair',
       'Link all 8 pairs to clear it; five wrong links and you fail'
     ]
-  },
+  ,
+    de: [
+      'In einem 4×4-Wortfeld liegen verstreut mehrere Wörter',
+      'Tippe zwei bedeutungsähnliche Wörter an, um sie zu einem Paar zu verbinden',
+      'Alle 8 Paare verbinden, dann ist das Level geschafft; 5 falsche Verbindungen und es ist verloren'
+    ],
+    fr: [
+      'Des mots sont dispersés dans une grille 4×4',
+      'Touchez deux mots de sens proche pour les relier en paire',
+      'Reliez les 8 paires pour valider ; 5 liaisons erronées et c\'est perdu'
+    ]},
   'word_ladder': {
     zh: [
       '从起点词走到目标词',
@@ -5558,7 +6043,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Each step changes exactly one letter, and the result must be a real word',
       'Reach the target within the move limit to clear it; run out of moves and you fail'
     ]
-  },
+  ,
+    de: [
+      'Geh vom Startwort zum Zielwort',
+      'Jeder Schritt ändert nur einen Buchstaben, und danach muss ein echtes Wort aus dem Wortschatz dastehen',
+      'Erreiche das Zielwort innerhalb der erlaubten Züge, dann ist das Level geschafft; sind die Züge aufgebraucht und du bist noch nicht da, ist es verloren'
+    ],
+    fr: [
+      'Allez du mot de départ au mot cible',
+      'Chaque étape ne change qu\'une seule lettre, et le résultat doit être un vrai mot du lexique',
+      'Atteignez le mot cible dans la limite de coups pour valider ; à court de coups, c\'est perdu'
+    ]},
   'word_ladder_step': {
     zh: [
       '每题给出四个候选词',
@@ -5570,7 +6065,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the one that differs by a single letter and is itself a real word',
       'The number of questions scales with difficulty (10 on Normal); survive without losing your lives to clear it'
     ]
-  },
+  ,
+    de: [
+      'Jede Aufgabe zeigt vier Kandidatenwörter',
+      'Wähle das, das sich in nur einem Buchstaben unterscheidet und selbst ein echtes Wort ist',
+      'Die Fragenzahl hängt vom Schwierigkeitsgrad ab (auf Normal 10); kommst du durch, ohne die Leben zu verlieren, ist das Level geschafft; sind sie weg, ist es verloren'
+    ],
+    fr: [
+      'Quatre mots candidats s\'affichent',
+      'Choisissez celui qui ne diffère que d\'une seule lettre et qui est lui-même un vrai mot',
+      'Le nombre de questions varie selon le niveau (10 en normal) ; survivez sans épuiser vos vies pour valider'
+    ]},
   'word_mastermind': {
     zh: [
       '一个 5 字母的单词藏着，你要猜出来',
@@ -5582,7 +6087,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'After each guess every cell reports: right spot, right letter wrong spot, or absent',
       'The number of tries scales with difficulty (7 on Normal); guess it to clear, run out and you fail'
     ]
-  },
+  ,
+    de: [
+      'Ein Wort aus 5 Buchstaben ist versteckt, du musst es erraten',
+      'Nach jedem Versuch gibt es Kachel für Kachel Rückmeldung: richtige Stelle / Buchstabe vorhanden, aber falsche Stelle / beides nicht',
+      'Die Versuchszahl hängt vom Schwierigkeitsgrad ab (auf Normal 7); errätst du es, ist das Level geschafft; sind die Versuche aufgebraucht und du hast es nicht, ist es verloren'
+    ],
+    fr: [
+      'Un mot de 5 lettres est caché : à vous de le deviner',
+      'Après chaque essai, chaque case donne son retour : bonne position / lettre présente mais mal placée / absente',
+      'Le nombre d\'essais varie selon le niveau (7 en normal) ; trouvez le mot pour valider ; à court d\'essais, c\'est perdu'
+    ]},
   'word_scramble': {
     zh: [
       '字母被打乱了，中文释义给出线索',
@@ -5594,7 +6109,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap the letters back in order to spell the word',
       'Build 8 words correctly within 150 seconds to clear it'
     ]
-  },
+  ,
+    de: [
+      'Die Buchstaben sind durcheinandergewürfelt, eine chinesische Bedeutung gibt den Hinweis',
+      'Tippe die Buchstaben in der richtigen Reihenfolge an und setze so das Wort zusammen',
+      '8 Wörter innerhalb von 150 Sekunden richtig bauen, dann ist das Level geschafft; Zeitablauf und es ist verloren'
+    ],
+    fr: [
+      'Les lettres sont mélangées et une définition en chinois donne l\'indice',
+      'Touchez les lettres dans le bon ordre pour former le mot',
+      'Formez correctement 8 mots en 150 secondes pour valider ; le temps écoulé et c\'est perdu'
+    ]},
   'word_search': {
     zh: [
       '8×8 的字母阵里藏着 4 个单词',
@@ -5606,7 +6131,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap the first and last cell of each word to circle it',
       'Find all 4 within 90 seconds to clear it'
     ]
-  },
+  ,
+    de: [
+      'Im 8×8-Buchstabenfeld verstecken sich 4 Wörter',
+      'Tippe die erste und die letzte Kachel jedes Wortes an, um es einzukreisen',
+      'Alle 4 innerhalb von 90 Sekunden finden, dann ist das Level geschafft; Zeitablauf und es ist verloren'
+    ],
+    fr: [
+      '4 mots sont cachés dans une grille de lettres 8×8',
+      'Touchez la première et la dernière case de chaque mot pour l\'entourer',
+      'Trouvez les 4 en 90 secondes pour valider ; le temps écoulé et c\'est perdu'
+    ]},
   'word_snake_trail': {
     zh: [
       '用方向键操纵小蛇在格子里移动',
@@ -5618,7 +6153,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Eat the letters in the right order to spell the target word',
       'Spell 3 words to clear it; losing all lives — wrong letter, wall or your own tail — fails you'
     ]
-  },
+  ,
+    de: [
+      'Steuere eine kleine Schlange mit den Pfeiltasten über das Spielfeld',
+      'Friss die Buchstaben in der richtigen Reihenfolge und bilde so das Zielwort',
+      '3 Wörter fertig buchstabieren, dann ist das Level geschafft; sind die Leben weg (falscher Buchstabe, Wand oder eigener Schwanz), ist es verloren'
+    ],
+    fr: [
+      'Pilotez un serpent dans la grille avec les flèches',
+      'Mangez les lettres dans le bon ordre pour former le mot cible',
+      'Formez 3 mots pour valider ; à court de vies (mauvaise lettre, mur ou votre propre queue), c\'est perdu'
+    ]},
   'word_surge': {
     zh: [
       '60 秒内按中文释义抢答英文单词',
@@ -5630,7 +6175,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The faster you answer and the longer your streak, the higher you score',
       'Get 12 right to clear it; running out of time fails you'
     ]
-  },
+  ,
+    de: [
+      'Antworte 60 Sekunden lang mit englischen Wörtern auf chinesische Bedeutungen',
+      'Je schneller du antwortest und je länger die Serie, desto höher die Punktzahl',
+      '12 richtig, dann ist das Level geschafft; läuft die Zeit ab, ist es verloren'
+    ],
+    fr: [
+      'Répondez à des définitions en chinois par le mot anglais, en 60 secondes',
+      'Plus vous répondez vite et plus votre série est longue, plus le score monte',
+      '12 bonnes réponses pour valider ; le temps écoulé et c\'est perdu'
+    ]},
   'word_wheel': {
     zh: [
       '从 6 个字母里拼出英文单词',
@@ -5642,7 +6197,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Each letter may be used only once per round',
       'Find all 5 words to clear it; three wrong attempts and you fail'
     ]
-  },
+  ,
+    de: [
+      'Bilde englische Wörter aus 6 Buchstaben',
+      'Jeder Buchstabe darf pro Runde nur einmal verwendet werden',
+      'Alle 5 Wörter finden, dann ist das Level geschafft; 3 Fehlversuche und es ist verloren'
+    ],
+    fr: [
+      'Formez des mots anglais à partir de 6 lettres',
+      'Chaque lettre ne peut servir qu\'une fois par manche',
+      'Trouvez les 5 mots pour valider ; 3 tentatives erronées et c\'est perdu'
+    ]},
   'ab_reversal_oddball': {
     zh: [
       '圆和菱形会交替出现，偶尔会连续两次相同 —— 那就是「反转」',
@@ -5654,7 +6219,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap “reversal!” the moment you spot one; on normal alternation do not tap — tapping then counts as a false alarm',
       'Clear it with at least 4 hits across 24 frames and no more than 2 false alarms'
     ]
-  },
+  ,
+    de: [
+      'Kreise und Rauten wechseln sich ab, gelegentlich erscheint dasselbe zweimal hintereinander – das ist die „Umkehr“',
+      'Tippe bei einer Umkehr sofort auf „Umkehr!“; beim normalen Wechsel tippe nicht – das zählt als Fehlalarm',
+      'Mindestens 4 Treffer in 24 Bildern und höchstens 2 Fehlalarme, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Cercles et losanges alternent, et parfois le même revient deux fois de suite — c\'est une inversion',
+      'Touchez « inversion ! » dès que vous en repérez une ; en alternance normale, ne touchez pas — sinon c\'est une fausse alerte',
+      'Validez avec au moins 4 bons repérages en 24 images, avec 2 fausses alertes au maximum'
+    ]},
   'angle_finder': {
     zh: [
       '题目给一个多边形，其中几个角的度数已知',
@@ -5666,7 +6241,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Use the interior-sum formula (n−2)×180° and subtract the known angles to find the last one',
       'The number of questions scales with difficulty (8 on Normal); get about three quarters right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Die Aufgabe zeigt ein Vieleck, bei dem einige Winkel bekannt sind',
+      'Ziehe mit der Innenwinkelsumme (n−2)×180° die bekannten Winkel ab und bestimme so den letzten',
+      'Die Fragenzahl hängt vom Schwierigkeitsgrad ab (auf Normal 8); etwa drei Viertel richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Un polygone s\'affiche avec plusieurs de ses angles donnés',
+      'Utilisez la formule de la somme des angles intérieurs (n−2)×180° et retranchez les angles connus pour trouver le dernier',
+      'Le nombre de questions varie selon le niveau (8 en normal) ; environ trois quarts de bonnes réponses pour valider'
+    ]},
   'area_perimeter_match': {
     zh: [
       '屏幕上有两个矩形，长宽按真实比例画出，可以直接目测',
@@ -5678,7 +6263,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The prompt randomly asks you to compare areas (length × width) or perimeters (2 × (length + width))',
       'Get at least 7 of 10 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm stehen zwei Rechtecke, maßstabsgetreu gezeichnet, sodass du sie direkt mit dem Auge vergleichen kannst',
+      'Die Aufgabe fragt mal nach der Fläche (Länge×Breite), mal nach dem Umfang (2×(Länge+Breite))',
+      'Mindestens 7 von 10 richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Deux rectangles sont dessinés à l\'échelle réelle : vous pouvez juger à l\'œil',
+      'La question demande au hasard de comparer les aires (longueur × largeur) ou les périmètres (2 × (longueur + largeur))',
+      'Au moins 7 bonnes réponses sur 10 pour valider'
+    ]},
   'block_count_3d': {
     zh: [
       '3×3 的底座上叠着高度不等的方块塔',
@@ -5690,7 +6285,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Count how many blocks there are in all — add up the height of every tower',
       'The number of questions scales with difficulty (8 on Normal); get about three quarters right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf einer 3×3-Grundfläche stapeln sich unterschiedlich hohe Blocktürme',
+      'Zähle, wie viele Blöcke es insgesamt sind – die Höhen aller Türme zusammengezählt ergeben die Gesamtzahl',
+      'Die Fragenzahl hängt vom Schwierigkeitsgrad ab (auf Normal 8); etwa drei Viertel richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Des tours de blocs de hauteurs différentes s\'empilent sur une base 3×3',
+      'Comptez combien de blocs en tout — additionnez la hauteur de chaque tour',
+      'Le nombre de questions varie selon le niveau (8 en normal) ; environ trois quarts de bonnes réponses pour valider'
+    ]},
   'box_completion': {
     zh: [
       '盘上零散分布着一些格子，其中恰好 12 格能拼成一个矩形的边框',
@@ -5702,7 +6307,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Light up cells to complete that outline',
       'Clear it by lighting exactly 12 cells all on one rectangle’s border; going past 12 fails you'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Spielfeld liegen verstreute Kacheln, von denen genau 12 den Rand eines Rechtecks bilden',
+      'Aktiviere Kacheln, um den Rand zu vervollständigen',
+      'Genau 12 Kacheln aktivieren, alle auf dem Rand desselben Rechtecks, dann ist das Level geschafft; mehr als 12 und es ist verloren'
+    ],
+    fr: [
+      'Des cases sont dispersées sur le plateau, et exactement 12 d\'entre elles dessinent le contour d\'un rectangle',
+      'Allumez des cases pour compléter ce contour',
+      'Validez en allumant exactement 12 cases toutes sur le bord d\'un même rectangle ; au-delà de 12, c\'est perdu'
+    ]},
   'circuit_connect': {
     zh: [
       '元件盘随难度为 3×3 / 4×4 / 5×5，点一下就把该元件顺时针转 90°',
@@ -5714,7 +6329,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Power enters from the left edge of the top-left cell; your goal is to carry it to the bottom-right cell',
       'Clear it when current reaches the bottom-right cell and exits rightward; run out of moves and you fail'
     ]
-  },
+  ,
+    de: [
+      'Das Bauteilfeld ist je nach Schwierigkeitsgrad 3×3 / 4×4 / 5×5; ein Tipp dreht das Bauteil um 90° im Uhrzeigersinn',
+      'Der Strom kommt am linken Rand der oberen linken Kachel herein; dein Ziel ist, ihn zur unteren rechten Kachel zu leiten',
+      'Geschafft ist das Level, wenn der Strom die untere rechte Kachel erreicht und nach rechts austritt; sind die Züge aufgebraucht und es ist noch nicht verbunden, ist es verloren'
+    ],
+    fr: [
+      'Le plateau fait 3×3 / 4×4 / 5×5 selon le niveau — chaque toucher fait pivoter la pièce de 90° dans le sens horaire',
+      'Le courant entre par le bord gauche de la case en haut à gauche ; l\'objectif est de l\'amener jusqu\'à la case en bas à droite',
+      'Validez quand le courant atteint la case en bas à droite et sort vers la droite ; à court de coups, c\'est perdu'
+    ]},
   'classic_maze': {
     zh: [
       '9×9 的迷宫，只有唯一一条通路',
@@ -5726,7 +6351,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Swipe or use the arrow keys to move the ball; walking into a wall leaves you in place',
       'Reach the exit in the bottom-right corner to clear it; exceeding the move limit fails you'
     ]
-  },
+  ,
+    de: [
+      'Ein Labyrinth 9×9, durch das genau ein einziger Weg führt',
+      'Wische über den Bildschirm oder nutze die Pfeiltasten, um die Kugel zu bewegen; gegen eine Wand stößt sie nicht durch',
+      'Erreiche den Ausgang unten rechts, dann ist das Level geschafft; überschreitest du die Zugzahl, ist es verloren'
+    ],
+    fr: [
+      'Un labyrinthe 9×9 avec un seul chemin possible',
+      'Glissez sur l\'écran ou utilisez les flèches pour déplacer la bille ; un mur vous laisse sur place',
+      'Atteignez la sortie en bas à droite pour valider ; dépasser la limite de coups fait perdre'
+    ]},
   'color_maze_nav': {
     zh: [
       '6×6 的彩砖盘，起点随机',
@@ -5738,7 +6373,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'You may only step onto a neighbouring tile of the SAME colour as the one you stand on, and the colour baseline changes with every step',
       'Reach the 🏁 exit to clear it; exceeding the move limit fails you'
     ]
-  },
+  ,
+    de: [
+      'Ein 6×6-Feld aus farbigen Kacheln, der Start liegt zufällig',
+      'Du darfst nur auf eine der benachbarten Kacheln oben, unten, links oder rechts treten, die dieselbe Farbe hat wie die unter deinen Füßen – mit jedem Schritt wird die neue Kachel zur Farbvorgabe',
+      'Tritt auf das Ziel 🏁, dann ist das Level geschafft; überschreitest du die Zugzahl, ist es verloren'
+    ],
+    fr: [
+      'Un plateau de tuiles colorées 6×6, avec un départ aléatoire',
+      'Vous ne pouvez avancer que sur une tuile voisine de la même couleur que celle où vous êtes — et la couleur de référence change à chaque pas',
+      'Atteignez l\'arrivée 🏁 pour valider ; dépasser la limite de coups fait perdre'
+    ]},
   'compass_maze': {
     zh: [
       '7×7 的迷宫，保证有路可走',
@@ -5750,7 +6395,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'A compass ribbon runs along the bottom: tap “step” to move in the direction it currently shows, and a wall still costs you the step',
       'Tap ⇄ to reverse the whole ribbon (for untangling it — costs no steps); reach the bottom-right exit to clear it, or run out of steps and fail'
     ]
-  },
+  ,
+    de: [
+      'Ein Labyrinth 7×7, das garantiert einen Weg hat',
+      'Unten läuft ein Kompassband mit Anweisungen: Tippe auf „Schritt“, um in die gerade angezeigte Richtung zu gehen, gegen eine Wand kostet der Schritt trotzdem',
+      'Mit ⇄ drehst du das ganze Band um (zum Entwirren, kostet keine Züge); erreichst du den Ausgang unten rechts, ist das Level geschafft, sind die Züge aufgebraucht, ist es verloren'
+    ],
+    fr: [
+      'Un labyrinthe 7×7 dont le chemin est garanti',
+      'Un ruban de boussole défile en bas : touchez « avancer » et vous allez dans la direction indiquée ; un mur vous coûte quand même le pas',
+      'Touchez ⇄ pour inverser tout le ruban (pour le démêler, sans coût en pas) ; atteignez la sortie en bas à droite pour valider, ou à court de pas c\'est perdu'
+    ]},
   'cube_net_fold': {
     zh: [
       '一个立方体的展开图，六个面两两成对',
@@ -5762,7 +6417,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap a cell to cycle its letter between A, B and C, placing matching letters in the right cells',
       'Get every placement right to pass a round; the number of rounds depends on difficulty (4 / 6 / 8), clear about 70% to win overall'
     ]
-  },
+  ,
+    de: [
+      'Das Netz eines Würfels, seine sechs Flächen sind paarweise einander zugeordnet',
+      'Tippe eine Kachel an, um zwischen A / B / C durchzuschalten, und setze die passenden Buchstaben in die richtigen Kacheln',
+      'Alles richtig gesetzt, dann ist die Runde bestanden; die Rundenzahl hängt vom Schwierigkeitsgrad ab (4 / 6 / 8), etwa sieben von zehn bestanden und das Level ist geschafft'
+    ],
+    fr: [
+      'Un cube est déplié à plat, ses six faces allant deux par deux',
+      'Touchez une case pour faire défiler A / B / C et placer les lettres appariées dans les bonnes cases',
+      'Tout placer correctement valide une manche ; le nombre de manches dépend du niveau (4 / 6 / 8), environ 70 % suffisent pour valider'
+    ]},
   'gear_rotation': {
     zh: [
       'A 是主动轮，转向已经给出；B 是你要判断的那个轮',
@@ -5774,7 +6439,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Check whether A and B are meshed directly or joined by a belt',
       'The rule: meshed turns opposite, belted turns the same way; clear every question in the round (8 on Normal), three wrong answers and you fail'
     ]
-  },
+  ,
+    de: [
+      'A ist das Antriebszahnrad, seine Drehrichtung ist vorgegeben; B ist das Rad, das du beurteilen musst',
+      'Schau, ob A und B direkt ineinandergreifen (verzahnt) oder über einen Riemen verbunden sind',
+      'Die Regel: verzahnt gegenläufig, per Riemen gleichläufig; die Fragen dieser Stufe durchspielen (auf Normal 8), dann ist das Level geschafft, 3 falsche Antworten und es ist verloren'
+    ],
+    fr: [
+      'A est la roue dentée motrice, son sens est donné ; B est celle que vous devez juger',
+      'Regardez si A et B sont « en prise directe » (les dents s\'engrènent) ou « reliées par une courroie »',
+      'La règle : en prise, elles tournent en sens inverse ; par courroie, dans le même sens ; terminez toutes les questions de la manche (8 en normal) pour valider, 3 erreurs et c\'est perdu'
+    ]},
   'grid_displacement': {
     zh: [
       '屏幕给出一个起点和一串位移指令（上/下/左/右各几步）',
@@ -5786,7 +6461,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Run those steps through your head to work out the final cell',
       'Tap that cell; the number of questions scales with difficulty (6 on Normal), get about seven in ten right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheinen ein Startfeld und eine Reihe von Verschiebe-Befehlen (so viele Schritte nach oben/unten/links/rechts)',
+      'Führe diese Befehle im Kopf aus und rechne aus, auf welchem Feld du am Ende landest',
+      'Tippe dieses Feld an; die Zahl der Aufgaben hängt vom Schwierigkeitsgrad ab (6 auf Normal), etwa siebzig Prozent richtig genügen zum Bestehen'
+    ],
+    fr: [
+      'L\'écran affiche une case de départ et une suite d\'instructions de déplacement (tant de cases vers le haut, le bas, la gauche ou la droite)',
+      'Exécutez cette suite dans votre tête et calculez sur quelle case vous arrivez',
+      'Touchez cette case ; le nombre de questions varie selon la difficulté (6 en normal) ; environ sept bonnes réponses sur dix pour valider le niveau'
+    ]},
   'hue_sort': {
     zh: [
       '16 个色块被打乱排在一格里',
@@ -5798,7 +6483,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap two cells to swap their contents',
       'Arrange them into a strictly ascending rainbow within the move limit (27 easy, 18 normal, 15 hard) to clear it'
     ]
-  },
+  ,
+    de: [
+      '16 Farbkacheln liegen durcheinander in einem Raster',
+      'Tippe zwei Felder an, um ihre Inhalte zu tauschen',
+      'Ordne sie innerhalb des Zuglimits zu einem streng ansteigenden Regenbogen nach Farbton, dann ist das Level geschafft (27 Züge leicht / 18 normal / 15 schwer)'
+    ],
+    fr: [
+      '16 tuiles de couleur sont mélangées dans une grille',
+      'Touchez deux cases pour échanger leur contenu',
+      'Classez-les en un arc-en-ciel strictement croissant par teinte dans la limite de coups pour valider le niveau (27 coups en facile, 18 en normal, 15 en difficile)'
+    ]},
   'interlock_puzzle': {
     zh: [
       '几块卡榫互相咬住，压在一起',
@@ -5810,7 +6505,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'You may only pull out a part that nothing else is pressing on',
       'Extract every part within the move budget to clear it (12 easy, 8 normal, 6 hard)'
     ]
-  },
+  ,
+    de: [
+      'Mehrere ineinandergreifende Teile stecken verkeilt zusammen',
+      'Du darfst nur ein Teil herausziehen, auf dem nichts anderes liegt',
+      'Zieh alle Teile innerhalb des Zugbudgets heraus, dann ist das Level geschafft (12 Züge leicht / 8 normal / 6 schwer)'
+    ],
+    fr: [
+      'Plusieurs pièces de bois emboîtées se bloquent les unes les autres en se superposant',
+      'Vous ne pouvez retirer que la pièce sur laquelle aucune autre n\'appuie',
+      'Retirez toutes les pièces dans le budget de coups pour valider le niveau (12 en facile, 8 en normal, 6 en difficile)'
+    ]},
   'laser_link': {
     zh: [
       '棋盘上摆着镜子和两束激光',
@@ -5822,7 +6527,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap a mirror to rotate it and steer each beam into its own receiver (／ turns right to up and up to right; ＼ turns right to down and down to right)',
       'Light every receiver within 14 moves to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Spielfeld stehen Spiegel und zwei Laserstrahlen',
+      'Tippe einen Spiegel an, um ihn zu drehen, und lenke jeden Strahl in seinen eigenen Empfänger (／: rechts→oben, oben→rechts; ＼: rechts→unten, unten→rechts)',
+      'Bring alle Empfänger innerhalb von 14 Zügen zum Leuchten, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Des miroirs et deux faisceaux laser sont disposés sur le plateau',
+      'Touchez un miroir pour le faire pivoter et dévier chaque faisceau vers son récepteur (／ transforme la droite en haut et le haut en droite ; ＼ transforme la droite en bas et le bas en droite)',
+      'Allumez tous les récepteurs en 14 coups pour valider le niveau'
+    ]},
   'laser_reflect': {
     zh: [
       '这一版光路更长更绕，需要用六块镜子导两束光',
@@ -5834,7 +6549,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap mirrors to rotate them and bend both beams into their receivers',
       'Light every receiver within 18 moves to clear it'
     ]
-  },
+  ,
+    de: [
+      'In dieser Version sind die Lichtwege länger und verwinkelter — sechs Spiegel lenken zwei Strahlen',
+      'Tippe die Spiegel an, um sie zu drehen, und lenke beide Strahlen in ihre Empfänger',
+      'Bring alle Empfänger innerhalb von 18 Zügen zum Leuchten, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Cette version a des trajets plus longs et plus sinueux : six miroirs guident deux faisceaux',
+      'Touchez les miroirs pour les faire pivoter et amener les deux faisceaux dans leurs récepteurs',
+      'Allumez tous les récepteurs en 18 coups pour valider le niveau'
+    ]},
   'mental_mapping': {
     zh: [
       '屏幕先亮出几个地点（emoji）在九宫格上的位置，记住后它们会隐去',
@@ -5846,7 +6571,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'You are then asked which direction to go from A to B',
       'Tap that direction from memory'
     ]
-  },
+  ,
+    de: [
+      'Mehrere Orte (Emojis) leuchten auf einem 3×3-Raster auf — merke dir, wo, dann verschwinden sie',
+      'Danach wirst du gefragt, in welche Richtung du von A nach B gehst',
+      'Tippe diese Richtung aus dem Gedächtnis an'
+    ],
+    fr: [
+      'Plusieurs lieux (emoji) s\'allument sur une grille 3×3 : mémorisez-les, puis ils disparaissent',
+      'On vous demande ensuite dans quelle direction aller de A vers B',
+      'Touchez cette direction de mémoire'
+    ]},
   'mental_rotation': {
     zh: [
       '左边是一组图形，右边是另一组',
@@ -5858,7 +6593,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Decide whether the right one is a pure rotation of the left, or has been secretly mirrored',
       'Normal: Get at least 8 of 10 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Links steht eine Figur, rechts eine andere',
+      'Entscheide, ob die rechte eine reine Drehung der linken ist oder heimlich gespiegelt wurde',
+      'Normal: Mindestens 8 von 10 richtig genügen zum Bestehen; Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab'
+    ],
+    fr: [
+      'Une figure à gauche, une autre à droite',
+      'Décidez si celle de droite est une simple rotation de celle de gauche, ou si elle a été discrètement mise en miroir',
+      'Normal : au moins 8 bonnes réponses sur 10 pour valider le niveau ; le nombre de questions et le seuil varient selon la difficulté'
+    ]},
   'mirror_image': {
     zh: [
       '左边一个图形，右边一个图形',
@@ -5870,7 +6615,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Decide whether the right one is a true mirror image of the left, flipped across the axis',
       'Normal: Get at least 8 of 10 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Eine Figur links, eine Figur rechts',
+      'Entscheide, ob die rechte ein echtes Spiegelbild der linken ist, an der Mittelachse gekippt',
+      'Normal: Mindestens 8 von 10 richtig genügen zum Bestehen; Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab'
+    ],
+    fr: [
+      'Une figure à gauche, une figure à droite',
+      'Décidez si celle de droite est la vraie image miroir de celle de gauche, reflétée le long de l\'axe',
+      'Normal : au moins 8 bonnes réponses sur 10 pour valider le niveau ; le nombre de questions et le seuil varient selon la difficulté'
+    ]},
   'mirror_maze': {
     zh: [
       '屏幕是镜中的世界 —— 世界左右颠倒',
@@ -5882,7 +6637,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'So pressing “left” actually goes right, and “right” goes left',
       'Reach the 🏁 to clear it; run out of steps and you fail'
     ]
-  },
+  ,
+    de: [
+      'Der Bildschirm zeigt eine Spiegelwelt — links und rechts sind vertauscht',
+      'Ein Tipp auf „links“ geht also nach rechts, und „rechts“ geht nach links',
+      'Erreiche die 🏁, dann ist das Level geschafft; sind die Züge aufgebraucht, hast du verloren'
+    ],
+    fr: [
+      'L\'écran montre un monde en miroir : la gauche et la droite sont inversées',
+      'Ainsi, appuyer sur « gauche » vous fait aller à droite, et « droite » vous fait aller à gauche',
+      'Atteignez le 🏁 pour valider le niveau ; si vous épuisez vos coups, vous échouez'
+    ]},
   'mirror_tracing': {
     zh: [
       '你在一面镜子上描线 —— 点左边，画出来的却在右边',
@@ -5894,7 +6659,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trace your way around the target shape',
       'Clear every round — the count depends on difficulty (2 / 3 / 4); run out of strokes and you fail (you can erase to undo)'
     ]
-  },
+  ,
+    de: [
+      'Du zeichnest auf einem Spiegel — tippe links, und die Linie erscheint rechts',
+      'Zeichne dich Stück für Stück an der Zielform entlang',
+      'Die Zahl der Level hängt vom Schwierigkeitsgrad ab (2 / 3 / 4); zeichne alle fertig, dann ist das Level geschafft; sind die Striche aufgebraucht, hast du verloren (mit „Radieren“ kannst du zurücknehmen)'
+    ],
+    fr: [
+      'Vous tracez sur un miroir : touchez à gauche et le trait apparaît à droite',
+      'Suivez le contour de la forme cible petit à petit',
+      'Le nombre de niveaux varie selon la difficulté (2 / 3 / 4) ; terminez-les tous pour valider le niveau ; si vous épuisez vos traits, vous échouez (vous pouvez « effacer » pour revenir en arrière)'
+    ]},
   'navon_hierarchical': {
     zh: [
       '一张图里，大图形是一个字母，而构成它的小图形又是另一个字母',
@@ -5906,7 +6681,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Each question asks both: what is the big letter, and what is the small one?',
       'A question only scores if both answers are right; score 8 of 12 to clear it (the time limit depends on difficulty)'
     ]
-  },
+  ,
+    de: [
+      'In einem Bild ist die große Figur ein Buchstabe, und die kleinen Figuren, aus denen sie besteht, bilden einen anderen',
+      'Jede Aufgabe fragt beides: Welcher Buchstabe ist der große, welcher der kleine?',
+      'Eine Aufgabe zählt nur, wenn beide Antworten stimmen; 8 von 12 genügen zum Bestehen (das Zeitlimit hängt vom Schwierigkeitsgrad ab)'
+    ],
+    fr: [
+      'Dans une même image, la grande figure est une lettre, et les petites figures qui la composent en forment une autre',
+      'Chaque question en demande deux : quelle est la grande lettre ? quelle est la petite ?',
+      'Une question ne compte que si les deux réponses sont justes ; au moins 8 bonnes réponses sur 12 pour valider le niveau (la limite de temps varie selon la difficulté)'
+    ]},
   'odd_one_out': {
     zh: [
       '一格里密密麻麻排着一堆相同字符',
@@ -5918,7 +6703,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'One different character is hidden among them',
       'Normal: Tap it out; get at least 8 of 10 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Ein Raster ist dicht mit gleichen Zeichen gefüllt',
+      'Ein einziges anderes Zeichen ist darunter versteckt',
+      'Normal: Tippe es an; mindestens 8 von 10 richtig genügen zum Bestehen; Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab'
+    ],
+    fr: [
+      'Une grille est remplie de caractères identiques, serrés les uns contre les autres',
+      'Un seul caractère différent s\'y est glissé',
+      'Normal : touchez-le ; au moins 8 bonnes réponses sur 10 pour valider le niveau ; le nombre de questions et le seuil varient selon la difficulté'
+    ]},
   'paper_folding': {
     zh: [
       '纸被对折了两次，所以你看到的是左上角那四分之一',
@@ -5930,7 +6725,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Punch holes into the folded paper',
       'When unfolded each hole mirrors into four — match the target exactly to clear it, or run out of moves and fail'
     ]
-  },
+  ,
+    de: [
+      'Das Papier ist zweimal gefaltet, du siehst also nur das obere linke Viertel',
+      'Stanze Löcher in das gefaltete Papier',
+      'Beim Auffalten wird jedes Loch zu vier gespiegelten — triff das Zielmuster genau, dann ist das Level geschafft; gehen dir die Züge aus, hast du verloren'
+    ],
+    fr: [
+      'Le papier a été plié deux fois : vous ne voyez donc que le quart supérieur gauche',
+      'Perforez le papier plié',
+      'Une fois déplié, chaque trou se reflète en quatre ; reproduisez exactement le motif cible pour valider le niveau, sinon vous échouez quand vos coups sont épuisés'
+    ]},
   'perspective_taking': {
     zh: [
       '房间里站着一位观察者，箭头表示他面朝的方向',
@@ -5942,7 +6747,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Answer from HIS point of view, not yours',
       'Pick the object in his view; get at least 6 of 8 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Im Raum steht ein Beobachter, ein Pfeil zeigt, wohin er blickt',
+      'Antworte aus seiner Sicht, nicht aus deiner',
+      'Wähle den Gegenstand in seinem Blickfeld; mindestens 6 von 8 richtig genügen zum Bestehen'
+    ],
+    fr: [
+      'Un observateur se tient dans la pièce, une flèche indique la direction de son regard',
+      'Répondez selon SON point de vue, pas le vôtre',
+      'Choisissez l\'objet qui se trouve dans son champ de vision ; au moins 6 bonnes réponses sur 8 pour valider le niveau'
+    ]},
   'pixel_mimic': {
     zh: [
       '左边是一张目标像素图',
@@ -5954,7 +6769,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap cells on the right to reproduce it — tapping again erases',
       'Match all 64 cells to clear it; run out of moves before you do and you fail'
     ]
-  },
+  ,
+    de: [
+      'Links siehst du das Ziel als Pixelbild',
+      'Tippe rechts die Felder an und male dasselbe Muster (erneutes Tippen radiert)',
+      'Alle 64 Felder müssen stimmen, dann ist das Level geschafft; gehen dir vorher die Züge aus, hast du verloren'
+    ],
+    fr: [
+      'Une image pixel cible est affichée à gauche',
+      'Touchez les cases de droite pour la reproduire (touchez à nouveau pour effacer)',
+      'Reproduisez les 64 cases pour valider le niveau ; si vos coups s\'épuisent avant, vous échouez'
+    ]},
   'polyomino_tiling': {
     zh: [
       '挑一块骨牌，再点棋盘把它放下（点已经铺好的格子能拿起来）',
@@ -5966,7 +6791,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Grey cells are walls and cannot be used',
       'Cover every empty cell to clear it; run out of moves before that and you fail'
     ]
-  },
+  ,
+    de: [
+      'Wähle einen Polyomino und tippe aufs Spielfeld, um ihn zu setzen (ein Tipp auf ein gesetztes Teil nimmt es wieder auf)',
+      'Graue Felder sind Wände und nicht belegbar',
+      'Decke alle leeren Felder ab, dann ist das Level geschafft; gehen dir vorher die Züge aus, hast du verloren'
+    ],
+    fr: [
+      'Choisissez un polyomino, puis touchez le plateau pour le poser (toucher une pièce déjà posée la reprend)',
+      'Les cases grises sont des murs : impossible d\'y poser quoi que ce soit',
+      'Couvrez toutes les cases vides pour valider le niveau ; si vos coups s\'épuisent avant, vous échouez'
+    ]},
   'shadow_pivot': {
     zh: [
       '给出一个原形，以及光源转过的角度',
@@ -5978,7 +6813,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the shadow among four that shows exactly that rotation',
       'Get at least 4 of 6 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Gegeben sind eine Ausgangsform und der Winkel, um den die Lichtquelle gedreht wurde',
+      'Wähle unter 4 Silhouetten die, die genau um diesen Winkel gedreht ist',
+      'Mindestens 4 von 6 richtig genügen zum Bestehen'
+    ],
+    fr: [
+      'Une forme d\'origine est donnée, avec l\'angle dont la source lumineuse a tourné',
+      'Parmi 4 ombres, choisissez celle qui correspond exactement à cette rotation',
+      'Au moins 4 bonnes réponses sur 6 pour valider le niveau'
+    ]},
   'shape_shifter': {
     zh: [
       '依次给出 4 个方格图',
@@ -5990,7 +6835,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Work out the transformation between them — each step rotates 90°, shifts right one, or grows by one?',
       'Pick the fifth; get at least 4 of 6 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Vier Rasterfiguren erscheinen nacheinander',
+      'Finde die Regel zwischen ihnen — dreht sich jeder Schritt um 90°, verschiebt er sich ein Feld nach rechts, wächst er um eins?',
+      'Wähle das fünfte; mindestens 4 von 6 richtig genügen zum Bestehen'
+    ],
+    fr: [
+      'Quatre figures sur grille s\'affichent l\'une après l\'autre',
+      'Trouvez la transformation entre elles (rotation de 90° à chaque étape ? décalage d\'une case à droite ? une case de plus ?)',
+      'Choisissez la 5e ; au moins 4 bonnes réponses sur 6 pour valider le niveau'
+    ]},
   'silhouette_match': {
     zh: [
       '积木的颜色和花纹都不算数',
@@ -6002,7 +6857,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Only the outline matters — pick the silhouette whose shape matches exactly (a rotated one does not count)',
       'Get at least 4 of 6 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Farbe und Muster der Bausteine zählen nicht',
+      'Bei der Silhouette zählt nur der Umriss — wähle die, deren Form genau passt (eine gedrehte zählt nicht)',
+      'Mindestens 4 von 6 richtig genügen zum Bestehen'
+    ],
+    fr: [
+      'La couleur et le motif des pièces ne comptent pas',
+      'Seul le contour compte : choisissez la silhouette dont la forme est identique (une forme tournée ne compte pas)',
+      'Au moins 4 bonnes réponses sur 6 pour valider le niveau'
+    ]},
   'symmetry': {
     zh: [
       '屏幕上一个 4×4 的图案',
@@ -6014,7 +6879,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Decide which axis it is symmetrical about',
       'Each question has exactly one right answer; get at least 6 of 8 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheint ein 4×4-Muster',
+      'Entscheide, zu welcher Achse es symmetrisch ist',
+      'Jede Aufgabe hat genau eine richtige Antwort; mindestens 6 von 8 richtig genügen zum Bestehen'
+    ],
+    fr: [
+      'Un motif 4×4 s\'affiche à l\'écran',
+      'Déterminez par rapport à quel axe il est symétrique',
+      'Chaque question n\'a qu\'une bonne réponse ; au moins 6 bonnes réponses sur 8 pour valider le niveau'
+    ]},
   'tangram': {
     zh: [
       '用 4 块砖把阴影严丝合缝地铺满',
@@ -6026,7 +6901,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap a placed tile to take it back and reposition it',
       'Cover it completely to clear it; run out of your 12 attempts and you fail'
     ]
-  },
+  ,
+    de: [
+      'Fülle den Schatten mit 4 Kacheln ohne Lücke',
+      'Ein Tipp auf eine gesetzte Kachel nimmt sie zurück, damit du sie neu setzt',
+      'Vollständig bedeckt ist das Level geschafft; sind deine 12 Versuche aufgebraucht, hast du verloren'
+    ],
+    fr: [
+      'Placez 4 pièces pour remplir exactement la silhouette, sans le moindre vide',
+      'Touchez une pièce posée pour la reprendre et la replacer',
+      'Remplissez-la complètement pour valider le niveau ; si vos 12 essais s\'épuisent avant, vous échouez'
+    ]},
   'topology': {
     zh: [
       '不看形状，只看「洞」',
@@ -6038,7 +6923,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Two figures with the same number of holes are topologically equivalent — one can be stretched into the other',
       'The question count and pass line scale with difficulty (about 70%)'
     ]
-  },
+  ,
+    de: [
+      'Ignoriere die Form und zähle die Löcher',
+      'Zwei Figuren mit gleich vielen Löchern sind topologisch gleichwertig — eine lässt sich zur anderen verformen',
+      'Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab (etwa siebzig Prozent)'
+    ],
+    fr: [
+      'Ignorez la forme et ne comptez que les « trous »',
+      'Deux figures qui ont le même nombre de trous sont topologiquement équivalentes : on peut étirer l\'une pour obtenir l\'autre',
+      'Le nombre de questions et le seuil varient selon la difficulté (environ 70 %) pour valider le niveau'
+    ]},
   'tower_of_hanoi': {
     zh: [
       '把整摞盘子从最左边的柱子搬到最右边那根',
@@ -6050,7 +6945,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'A larger disc may never sit on a smaller one, and you move one at a time',
       'Finish the move to clear it; if 40 steps are not enough, you fail'
     ]
-  },
+  ,
+    de: [
+      'Bringe den ganzen Scheibenstapel vom linken Stab auf den rechten',
+      'Eine größere Scheibe darf nie auf einer kleineren liegen, und du bewegst immer nur eine',
+      'Ist der Stapel umgezogen, ist das Level geschafft; reichen 40 Züge nicht, hast du verloren'
+    ],
+    fr: [
+      'Déplacez toute la pile de disques du montant de gauche vers celui de droite',
+      'Un grand disque ne peut jamais reposer sur un plus petit, et on ne déplace qu\'un disque à la fois',
+      'Terminez le déménagement pour valider le niveau ; s\'il faut plus de 40 coups, vous échouez'
+    ]},
   'tower_of_london': {
     zh: [
       '一次搬一个球，而且大球不许压小球',
@@ -6062,7 +6967,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Arrange the three balls to match the goal',
       'Match it to clear it; exceed the minimum number of moves plus 5 and you fail'
     ]
-  },
+  ,
+    de: [
+      'Bewege jeweils eine Kugel, und eine größere darf nie auf einer kleineren liegen',
+      'Bringe die drei Kugeln in die Zielanordnung',
+      'Ist sie erreicht, ist das Level geschafft; brauchst du mehr als die Mindestzüge + 5, hast du verloren'
+    ],
+    fr: [
+      'Déplacez une bille à la fois, et une grosse bille ne peut jamais reposer sur une plus petite',
+      'Disposez les trois billes comme sur le modèle cible',
+      'Reproduisez la cible pour valider le niveau ; au-delà du nombre minimal de coups + 5, vous échouez'
+    ]},
   'trace_path': {
     zh: [
       '先看一遍亮起的路线，然后它会灭掉',
@@ -6074,7 +6989,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Starting from the 🚩, tap the route back cell by cell; a wrong tap breaks the line and restarts it',
       'Trace all 3 routes to clear it; four breaks and you fail'
     ]
-  },
+  ,
+    de: [
+      'Sieh dir die aufleuchtende Route einmal an, danach erlischt sie',
+      'Starte bei 🚩 und tippe die Route Feld für Feld nach; ein Fehltipp bricht die Linie und du beginnst neu',
+      'Zeichne alle 3 Routen nach, dann ist das Level geschafft; vier Abbrüche und du hast verloren'
+    ],
+    fr: [
+      'Regardez une fois le trajet s\'allumer, puis il s\'éteint',
+      'Partez du 🚩 et retouchez le trajet case par case ; une erreur casse la ligne et la relance',
+      'Tracez les 3 trajets pour valider le niveau ; à la 4e rupture, vous échouez'
+    ]},
   'action_sequence_recall': {
     zh: [
       '屏幕上一个机器人依次做几个动作',
@@ -6086,7 +7011,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Watch the order, then tap those same actions back in that order',
       'Clear the level quota (4 / 6 / 8 rounds depending on difficulty); three mistakes and you fail'
     ]
-  },
+  ,
+    de: [
+      'Ein Roboter führt nacheinander mehrere Aktionen aus',
+      'Merke dir die Reihenfolge und tippe dieselben Aktionen in derselben Reihenfolge an',
+      'Schaffe das Runden-Soll dieser Stufe (4 / 6 / 8 Runden), dann ist das Level geschafft; drei Fehler und du hast verloren'
+    ],
+    fr: [
+      'Un robot enchaîne plusieurs actions à l\'écran',
+      'Observez l\'ordre, puis rejouez ces mêmes actions dans le même ordre',
+      'Enchaînez le quota de manches de la difficulté (4 / 6 / 8) pour valider le niveau ; 3 erreurs et vous échouez'
+    ]},
   'binary_matrix_rank_all': {
     zh: [
       '一个 6×6 的 0/1 矩阵',
@@ -6098,7 +7033,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap one row to select it, then another to XOR it into that one — the rank is unchanged, and repeating the same two rows restores it',
       'Use that to find the matrix rank over GF(2); get at least 4 of 6 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Eine 6×6-Matrix aus Nullen und Einsen',
+      'Tippe eine Zeile an, um sie zu wählen, dann eine weitere, um sie darauf zu XORen — der Rang bleibt gleich, und dieselben zwei Zeilen noch einmal stellen alles wieder her',
+      'Bestimme so den Rang der Matrix modulo 2; mindestens 4 von 6 richtig genügen zum Bestehen'
+    ],
+    fr: [
+      'Une matrice 6×6 de 0 et de 1',
+      'Touchez une ligne pour la sélectionner, puis une autre pour y ajouter la première par XOR (le rang ne change pas ; les deux mêmes lignes une seconde fois et tout revient)',
+      'Trouvez ainsi le rang de la matrice sur GF(2) ; au moins 4 bonnes réponses sur 6 pour valider le niveau'
+    ]},
   'block_stacking_physics': {
     zh: [
       '三根柱子，各有自己的内宽和限高',
@@ -6110,7 +7055,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'A block only fits where its width exactly matches the column’s inner width — no overhanging edges',
       'Place every block on the list to clear it; if any column is overloaded and topples, you fail'
     ]
-  },
+  ,
+    de: [
+      'Drei Säulen, jede mit eigener Innenbreite und Höhenbegrenzung',
+      'Ein Klotz passt nur hinein, wenn seine Breite genau der Innenbreite der Säule entspricht — nichts darf überstehen',
+      'Setze alle Klötze von der Liste, dann ist das Level geschafft; kippt eine Säule wegen Überhöhe um, hast du verloren'
+    ],
+    fr: [
+      'Trois colonnes, chacune avec sa largeur intérieure et sa hauteur limite',
+      'Un bloc n\'entre que si sa largeur correspond exactement à la largeur intérieure de la colonne : aucun bord ne peut dépasser',
+      'Posez tous les blocs de la liste pour valider le niveau ; si une colonne est surchargée et bascule, vous échouez'
+    ]},
   'chain_reaction': {
     zh: [
       '棋盘每格有自己的容量（等于它的邻居数）',
@@ -6122,7 +7077,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'A tap adds one light to that cell; once it exceeds capacity it bursts — the cell empties and each neighbour gains one, which can chain',
       'Clear it with a single tap that sets the whole board bursting; run out of moves and you fail'
     ]
-  },
+  ,
+    de: [
+      'Jedes Feld des Spielfelds hat eine Kapazität, die seiner Zahl an Nachbarn entspricht',
+      'Ein Tipp fügt einem Feld einen Lichtpunkt hinzu; überschreitet es seine Kapazität, platzt es — das Feld leert sich, jeder Nachbar bekommt +1, und das kann sich ketten',
+      'Ein einziger Tipp, der das ganze Spielfeld platzen lässt, schafft das Level; sind die Züge aufgebraucht, hast du verloren'
+    ],
+    fr: [
+      'Chaque case du plateau a sa propre capacité (égale à son nombre de voisines)',
+      'Un appui ajoute un point lumineux dans une case ; dès qu\'elle dépasse sa capacité, elle « explose » : la case se vide et chacune de ses voisines gagne 1, ce qui peut enchaîner',
+      'Faites exploser toutes les cases du plateau en un seul appui pour valider le niveau ; si vous épuisez vos coups, vous échouez'
+    ]},
   'color_match': {
     zh: [
       '5×5 的彩盘',
@@ -6134,7 +7099,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'If the tapped cell touches a neighbour of the same colour, that whole connected patch clears together',
       'The rest collapses, empty columns shift left and new colours drop in; hit the target score within the move limit to clear it'
     ]
-  },
+  ,
+    de: [
+      'Ein Spielfeld mit 5×5 Farben',
+      'Wenn das angetippte Feld einen Nachbarn gleicher Farbe hat, verschwindet die ganze zusammenhängende Fläche dieser Farbe',
+      'Der Rest rutscht nach, leere Spalten wandern nach links, oben kommen neue Farben nach; erreiche die Zielpunktzahl innerhalb des Zuglimits, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Un plateau de couleurs en 5×5',
+      'Si la case touchée a une voisine de la même couleur, toute cette zone de couleur reliée disparaît d\'un coup',
+      'Le reste s\'effondre, les colonnes vides se décalent vers la gauche et de nouvelles couleurs tombent du haut ; atteignez le score objectif dans la limite de coups pour valider le niveau'
+    ]},
   'complex_folding_nets': {
     zh: [
       '一条纸条沿标线依次对折（折痕可能在中间或四分之一处）',
@@ -6146,7 +7121,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Each fold doubles up the layers of paper',
       'Say how many layers sit at the marked point; the question count and pass line scale with difficulty (about 70%)'
     ]
-  },
+  ,
+    de: [
+      'Ein Papierstreifen wird nacheinander an markierten Linien gefaltet — in der Mitte oder beim Viertel',
+      'Jede Faltung verdoppelt die Papierlagen',
+      'Sag, wie viele Lagen an der markierten Stelle liegen; Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab (etwa siebzig Prozent)'
+    ],
+    fr: [
+      'Une bande de papier est pliée le long de lignes marquées, l\'une après l\'autre (au milieu ou au quart)',
+      'Chaque pli fait s\'empiler les couches de papier',
+      'Dites combien de couches s\'empilent au point marqué ; le nombre de questions et le seuil varient selon la difficulté (environ 70 %)'
+    ]},
   'counting_sheep': {
     zh: [
       '狼披着羊皮混进了羊圈：一只羊 🐑 占 1 格，一头狼 🐺 占 2 格',
@@ -6158,7 +7143,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'One question type asks how many cells are occupied; the other asks how many actual sheep there are',
       'Normal: Get at least 7 of 10 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Wölfe stecken im Schafspelz: ein Schaf 🐑 belegt 1 Feld, ein Wolf 🐺 belegt 2',
+      'Ein Aufgabentyp fragt, wie viele Felder belegt sind; der andere, wie viele echte Schafe es sind',
+      'Normal: Mindestens 7 von 10 richtig genügen zum Bestehen; Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab'
+    ],
+    fr: [
+      'Des loups déguisés se cachent parmi les moutons : un mouton 🐑 occupe 1 case, un loup 🐺 en occupe 2',
+      'Un type de question demande combien de cases sont occupées au total ; l\'autre, combien il y a de vrais moutons',
+      'Normal : au moins 7 bonnes réponses sur 10 pour valider le niveau ; le nombre de questions et le seuil varient selon la difficulté'
+    ]},
   'cross_section_slice': {
     zh: [
       '5×5×5 的方块堆，只画出第 h 层的平面图（黑格有方块、灰格是空的）',
@@ -6170,7 +7165,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deduce from that plan how many blocks are on this layer',
       'Normal: Get at least 6 of 8 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Ein Klötzchenstapel aus 5×5×5, gezeichnet ist nur der Grundriss der Schicht h (schwarze Felder tragen Klötze, graue sind leer)',
+      'Leite aus diesem Grundriss ab, wie viele Klötze auf dieser Schicht liegen',
+      'Normal: Mindestens 6 von 8 richtig genügen zum Bestehen; Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab'
+    ],
+    fr: [
+      'Un empilement de blocs 5×5×5, dont seule la couche h est dessinée en vue de dessus (cases noires = blocs, cases grises = vide)',
+      'Déduisez de ce plan combien de blocs se trouvent sur cette couche',
+      'Normal : au moins 6 bonnes réponses sur 8 pour valider le niveau ; le nombre de questions et le seuil varient selon la difficulté'
+    ]},
   'cryptogram_all': {
     zh: [
       '一段凯撒移位密文 —— 每个字母都被整体平移了 k 位',
@@ -6182,7 +7187,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Only a few key letters are revealed — recover the rest by working back from four candidate words',
       'Recover the original word; the question count and pass line scale with difficulty (about 70%)'
     ]
-  },
+  ,
+    de: [
+      'Ein Caesar-Chiffrat, in dem jeder Buchstabe um k Stellen verschoben ist',
+      'Nur einige Stellen des Schlüssels sind aufgedeckt, den Rest erschließt du über vier Auswahlwörter',
+      'Finde das ursprüngliche Wort; Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab (etwa siebzig Prozent)'
+    ],
+    fr: [
+      'Un texte chiffré par décalage de César : chaque lettre a été décalée de k rangs',
+      'Seules quelques lettres de la clé sont révélées ; retrouvez le reste en remontant depuis quatre mots candidats',
+      'Retrouvez le mot d\'origine ; le nombre de questions et le seuil varient selon la difficulté (environ 70 %) pour valider le niveau'
+    ]},
   'directions_recall': {
     zh: [
       '一串箭头依次闪出',
@@ -6194,7 +7209,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap them back in the original order from memory',
       'Five rounds growing from 3 arrows to 7; a wrong tap fails that round and moves you on (replays cost nothing)'
     ]
-  },
+  ,
+    de: [
+      'Eine Reihe Pfeile leuchtet nacheinander auf',
+      'Tippe sie aus dem Gedächtnis in der ursprünglichen Reihenfolge nach',
+      '5 Runden mit wachsender Länge von 3 auf 7; ein Fehltipp lässt die Runde scheitern, und du gehst automatisch weiter (Wiederholungen kosten nichts)'
+    ],
+    fr: [
+      'Une suite de flèches clignote l\'une après l\'autre',
+      'Retouchez-les de mémoire dans l\'ordre d\'origine',
+      '5 manches en tout, la longueur passant de 3 à 7 ; une erreur fait échouer la manche et vous passez automatiquement à la suivante (les relectures ne coûtent rien)'
+    ]},
   'distractor_matrix': {
     zh: [
       '4×4 的符号矩阵里混着两种符号',
@@ -6206,7 +7231,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Count how many of the target kind there are, against the clock',
       'Distractors increase as you go; the question count and pass line scale with difficulty (about 70%)'
     ]
-  },
+  ,
+    de: [
+      'In einer 4×4-Matrix sind zwei Sorten Zeichen gemischt',
+      'Zähle gegen die Uhr, wie viele es vom Zielzeichen sind',
+      'Die Störzeichen werden mehr; Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab (etwa siebzig Prozent)'
+    ],
+    fr: [
+      'Deux sortes de symboles sont mêlées dans une matrice 4×4',
+      'Comptez combien il y a de symboles du type demandé, contre la montre',
+      'Les distracteurs augmentent au fil des questions ; le nombre de questions et le seuil varient selon la difficulté (environ 70 %)'
+    ]},
   'einstein_riddle': {
     zh: [
       '三栋排屋、三种宠物，谜面给出若干线索',
@@ -6218,7 +7253,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Together the clues admit exactly one arrangement',
       'Tap a cell to cycle its pet (🐱🐟🐦, no repeats); fill all three correctly to clear it'
     ]
-  },
+  ,
+    de: [
+      'Drei Reihenhäuser, drei Haustiere, dazu einige Hinweise',
+      'Zusammen lassen die Hinweise nur genau eine Anordnung zu',
+      'Tippe ein Feld an, um das Tier durchzuschalten (🐱🐟🐦, keine Dopplung); alle drei richtig gesetzt, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Trois maisons alignées, trois animaux, et quelques indices',
+      'Pris ensemble, les indices n\'admettent qu\'une seule solution',
+      'Touchez une case pour faire défiler les animaux (🐱🐟🐦, sans répétition) ; remplissez correctement les trois pour valider le niveau'
+    ]},
   'fact_binder': {
     zh: [
       '左栏 5 条事实，右栏 5 个答案（已经打乱）',
@@ -6230,7 +7275,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap one on each side to bind them; a correct pairing turns green',
       'Bind all 5 pairs to clear it; three mistakes and you fail'
     ]
-  },
+  ,
+    de: [
+      'Fünf Fakten links, ihre fünf Antworten rechts — durcheinandergewürfelt',
+      'Tippe links und rechts je eins an, um sie zu verbinden; ein richtiges Paar wird grün',
+      'Verbinde alle 5 Paare, dann ist das Level geschafft; drei Fehler und du hast verloren'
+    ],
+    fr: [
+      'Cinq faits à gauche, leurs cinq réponses mélangées à droite',
+      'Touchez un élément de chaque côté pour former une paire ; une paire correcte passe au vert',
+      'Associez les 5 paires pour valider le niveau ; 3 erreurs et vous échouez'
+    ]},
   'gear_train_direction': {
     zh: [
       '一串齿轮首尾相接',
@@ -6242,7 +7297,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Check whether each link is meshed (reverses) or belted (same direction)',
       'Reason along the chain to the last gear’s direction; clear every question in the round (8 on Normal), three wrong answers and you fail'
     ]
-  },
+  ,
+    de: [
+      'Eine Kette von Zahnrädern greift Ende an Ende ineinander',
+      'Achte darauf, ob eine Verbindung kämmt (gegenläufig) oder über einen Riemen läuft (gleichläufig)',
+      'Schließe dich Glied für Glied vor und bestimme die Drehrichtung des letzten Zahnrads; schaffe alle Aufgaben der Stufe (8 auf Normal), dann ist das Level geschafft — drei falsche Antworten und du hast verloren'
+    ],
+    fr: [
+      'Une chaîne d\'engrenages reliés bout à bout',
+      'Regardez si chaque liaison est un engrenage (sens inverse) ou une courroie (même sens)',
+      'Raisonnez de proche en proche jusqu\'au sens de rotation du dernier engrenage ; terminez toutes les questions de la manche (8 en normal) pour valider le niveau ; 3 mauvaises réponses et vous échouez'
+    ]},
   'geometric_vision': {
     zh: [
       'A、B 两块图形，各自由 12 个小方格里的若干格拼成',
@@ -6254,7 +7319,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Decide which one covers more cells',
       'The number of questions scales with difficulty (10 on Normal); clear them all to win, three wrong answers and you fail'
     ]
-  },
+  ,
+    de: [
+      'Zwei Figuren A und B, jede aus einigen der Zellen eines Rasters mit 12 Feldern gebildet',
+      'Vergleiche, welche von beiden mehr Felder belegt',
+      'Die Zahl der Aufgaben hängt vom Schwierigkeitsgrad ab (10 auf Normal); schaffe sie alle, dann ist das Level geschafft — drei falsche Antworten und du hast verloren'
+    ],
+    fr: [
+      'Deux figures A et B, chacune composée de certaines cases d\'une grille de 12 cases',
+      'Déterminez laquelle couvre le plus de cases',
+      'Le nombre de questions varie selon la difficulté (10 en normal) ; répondez à toutes pour valider le niveau, 3 mauvaises réponses et vous échouez'
+    ]},
   'graph_coordinate_plot': {
     zh: [
       '网格是一张 5×5 的画布',
@@ -6266,7 +7341,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap the cells in the coordinate order given',
       'Light all 8 in sequence and a diamond takes shape; plot them all to clear it, three wrong taps and you fail'
     ]
-  },
+  ,
+    de: [
+      'Das Raster ist eine 5×5-Leinwand',
+      'Tippe die Felder in der angegebenen Koordinaten-Reihenfolge an',
+      'Leuchten alle 8 Punkte der Reihe nach auf, entsteht eine Raute; setze alle, dann ist das Level geschafft — drei Fehltipps und du hast verloren'
+    ],
+    fr: [
+      'La grille est une toile de 5×5',
+      'Touchez les cases dans l\'ordre des coordonnées données',
+      'Allumez les 8 points dans l\'ordre et un losange se dessine ; posez-les tous pour valider le niveau, 3 mauvaises touches et vous échouez'
+    ]},
   'gravity_sort': {
     zh: [
       '点一列，整列会按重力塌落下来',
@@ -6278,7 +7363,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Same colours landing together are cleared away',
       'Empty the board within 22 moves to clear it'
     ]
-  },
+  ,
+    de: [
+      'Tippe eine Spalte an, und sie stürzt unter der Schwerkraft zusammen',
+      'Gleiche Farben, die aufeinandertreffen, verschwinden',
+      'Räume das Spielfeld innerhalb von 22 Zügen leer, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Touchez une colonne : elle s\'effondre sous la gravité',
+      'Les blocs de même couleur qui se rejoignent disparaissent',
+      'Videz le plateau en 22 coups pour valider le niveau'
+    ]},
   'logical_syllogisms': {
     zh: [
       '给出两个前提和一个结论',
@@ -6290,7 +7385,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Decide whether the reasoning holds — does the conclusion really follow from the premises?',
       'The number of questions scales with difficulty (6 on Normal); get about seven in ten right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Gegeben sind zwei Prämissen und eine Schlussfolgerung',
+      'Entscheide, ob der Schluss trägt — folgt die Konklusion wirklich aus den Prämissen?',
+      'Die Zahl der Aufgaben hängt vom Schwierigkeitsgrad ab (6 auf Normal); etwa siebzig Prozent richtig genügen zum Bestehen'
+    ],
+    fr: [
+      'Deux prémisses et une conclusion vous sont données',
+      'Décidez si ce raisonnement tient : la conclusion découle-t-elle vraiment des prémisses ?',
+      'Le nombre de questions varie selon la difficulté (6 en normal) ; environ sept bonnes réponses sur dix pour valider le niveau'
+    ]},
   'maze_nav_3d': {
     zh: [
       '一个 5×5×3 的立体迷宫',
@@ -6302,7 +7407,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Use the arrow keys to move within a level and the ↑↓ buttons to change floors',
       'Get from start to finish to clear it; fewer steps scores higher'
     ]
-  },
+  ,
+    de: [
+      'Ein dreidimensionales Labyrinth mit 5×5×3',
+      'Bewege dich mit den Pfeiltasten in der Ebene und wechsle mit den ↑↓-Tasten die Etage',
+      'Komme vom Start ins Ziel, dann ist das Level geschafft; weniger Züge geben mehr Punktzahl'
+    ],
+    fr: [
+      'Un labyrinthe en 3D de 5×5×3',
+      'Déplacez-vous avec les flèches sur le plan horizontal et changez d\'étage avec les boutons ↑↓',
+      'Allez du départ à l\'arrivée pour valider le niveau ; moins vous faites de coups, plus le score est élevé'
+    ]},
   'multi_track_counter': {
     zh: [
       '三条轨道上各有东西在持续增加',
@@ -6314,7 +7429,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'You cannot count them one by one — track all three at once and report the total',
       'Three rounds, each a little faster; finish within an error of 2 to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf drei getrennten Bahnen wächst laufend etwas heran',
+      'Zähl sie nicht einzeln ab — behalte alle drei gleichzeitig im Auge und nenne die Gesamtzahl',
+      '3 Runden, jede etwas schneller; höchstens 2 daneben, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Des objets s\'accumulent sans arrêt sur trois pistes',
+      'Impossible de les compter un par un : suivez les trois pistes à la fois du regard et annoncez le total',
+      '3 manches, avec +1 de vitesse à chaque manche ; une erreur de 2 au maximum pour valider le niveau'
+    ]},
   'odd_rotation': {
     zh: [
       '一格里排着一堆相同图形',
@@ -6326,7 +7451,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Exactly one of them is rotated 90° while the rest sit at the same angle',
       'Normal: Tap the rotated one; get at least 8 of 10 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Ein Raster voller gleicher Formen',
+      'Genau eine ist um 90° gedreht, alle anderen stehen im selben Winkel',
+      'Normal: Tippe die gedrehte an; mindestens 8 von 10 richtig genügen zum Bestehen; Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab'
+    ],
+    fr: [
+      'Une grille est remplie de figures identiques',
+      'Une seule a tourné de 90°, toutes les autres sont au même angle',
+      'Normal : touchez celle qui a tourné ; au moins 8 bonnes réponses sur 10 pour valider le niveau ; le nombre de questions et le seuil varient selon la difficulté'
+    ]},
   'path_recall': {
     zh: [
       '格子会依次亮起，连成一条路径',
@@ -6338,7 +7473,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Afterwards, tap that path back in the same order',
       'Clear 6 rounds (paths growing from 3 cells to 8) to win; one wrong cell and you fail'
     ]
-  },
+  ,
+    de: [
+      'Die Felder leuchten nacheinander auf und bilden einen Pfad',
+      'Tippe den Pfad danach in derselben Reihenfolge nach',
+      'Schaffe 6 Runden (der Pfad wächst von 3 auf 8 Felder), dann ist das Level geschafft; ein falsches Feld und du hast verloren'
+    ],
+    fr: [
+      'Des cases s\'allument l\'une après l\'autre et dessinent un chemin',
+      'Ensuite, retouchez ce chemin dans le même ordre',
+      'Enchaînez 6 manches (le chemin passe de 3 à 8 cases) pour valider le niveau ; une seule case fausse et vous échouez'
+    ]},
   'perspective_shift_view': {
     zh: [
       '给一张俯视图，以及一个观察方向',
@@ -6350,7 +7495,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the arrangement you would see looking in from that side',
       'The question count and pass line scale with difficulty (about 70%)'
     ]
-  },
+  ,
+    de: [
+      'Gegeben sind eine Draufsicht und eine Blickrichtung',
+      'Wähle die Anordnung, die du von dieser Seite aus siehst',
+      'Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab (etwa siebzig Prozent)'
+    ],
+    fr: [
+      'Une vue de dessus vous est donnée, avec une direction d\'observation',
+      'Choisissez la disposition que vous verriez en regardant depuis ce côté',
+      'Le nombre de questions et le seuil varient selon la difficulté (environ 70 %) pour valider le niveau'
+    ]},
   'room_inspector': {
     zh: [
       '屏幕上下各有一间房间',
@@ -6362,7 +7517,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The lower room has 3 items arranged differently',
       'Spot all 3 to clear it; three wrong taps or running past the time limit (which scales with difficulty) and you fail'
     ]
-  },
+  ,
+    de: [
+      'Zwei Zimmer sind übereinander zu sehen',
+      'Im unteren sind 3 Dinge anders angeordnet als im oberen',
+      'Finde alle 3, dann ist das Level geschafft; drei Fehltipps oder über dem Zeitlimit (das vom Schwierigkeitsgrad abhängt), und du hast verloren'
+    ],
+    fr: [
+      'Deux pièces sont affichées, l\'une au-dessus de l\'autre',
+      'Dans celle du bas, 3 objets sont disposés autrement',
+      'Repérez les 3 pour valider le niveau ; 3 mauvaises touches ou un dépassement de la limite de temps (qui varie selon la difficulté) et vous échouez'
+    ]},
   'rotating_maze': {
     zh: [
       '7×7 的迷宫，但你每走 2 步，整个迷宫会顺时针转 90°',
@@ -6374,7 +7539,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'So the route you just memorised turns away beneath you',
       'Reach the 🏁 exit to clear it; run out of steps and you fail'
     ]
-  },
+  ,
+    de: [
+      'Ein 7×7-Labyrinth — doch alle 2 Züge dreht sich das ganze Labyrinth um 90° im Uhrzeigersinn',
+      'Die Route, die du gerade im Kopf hattest, dreht sich also unter dir weg',
+      'Erreiche den Ausgang 🏁, dann ist das Level geschafft; sind die Züge aufgebraucht, hast du verloren'
+    ],
+    fr: [
+      'Un labyrinthe 7×7, mais tous les 2 pas, tout le labyrinthe tourne de 90° dans le sens horaire',
+      'Le chemin que vous venez de mémoriser tourne donc sous vos pieds',
+      'Atteignez la sortie 🏁 pour valider le niveau ; si vous épuisez vos coups, vous échouez'
+    ]},
   'silhouette_match_ortho': {
     zh: [
       '三层 3×3 的方块叠在一起',
@@ -6386,7 +7561,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Which silhouette do you get looking straight down from above? A cell counts if any layer has a block there',
       'The question count and pass line scale with difficulty (about 70%)'
     ]
-  },
+  ,
+    de: [
+      'Drei 3×3-Schichten Klötze sind übereinander gestapelt',
+      'Welche Silhouette ergibt sich von direkt oben (Orthogonalprojektion)? Ein Feld zählt, sobald in irgendeiner Schicht ein Klotz darauf liegt',
+      'Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab (etwa siebzig Prozent)'
+    ],
+    fr: [
+      'Trois couches de blocs 3×3 sont empilées',
+      'Quelle silhouette obtient-on en regardant droit d\'en haut (projection orthogonale) ? Une case compte dès qu\'une couche y a un bloc',
+      'Le nombre de questions et le seuil varient selon la difficulté (environ 70 %) pour valider le niveau'
+    ]},
   'simon_command': {
     zh: [
       '屏幕陆续给出指令',
@@ -6398,7 +7583,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Obey only those starting with “Simon says”; if it is absent you must tap “do nothing ✋”',
       'Each has a 2.2-second limit; the pass count scales with difficulty (about 70%); three mistakes and you fail'
     ]
-  },
+  ,
+    de: [
+      'Nacheinander erscheinen Anweisungen',
+      'Befolge nur die, die mit „Simon sagt“ beginnen; fehlt der Satz, musst du „nichts tun ✋“ antippen',
+      'Pro Aufgabe 2,2 Sekunden; die nötige Trefferzahl hängt vom Schwierigkeitsgrad ab (etwa siebzig Prozent); drei Fehler und du hast verloren'
+    ],
+    fr: [
+      'Des instructions apparaissent l\'une après l\'autre',
+      'N\'obéissez qu\'à celles qui commencent par « Simon dit » ; sans cette formule, vous devez toucher « ne rien faire ✋ »',
+      'Chaque question est limitée à 2.2 secondes ; le nombre de questions à réussir varie selon la difficulté (environ 70 %) ; 3 erreurs et vous échouez'
+    ]},
   'simon_sequence': {
     zh: [
       '6 个数字格会按顺序亮起',
@@ -6410,7 +7605,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap them back in the order they lit',
       'Each round adds one more step; reach a length of 8 to clear it; one wrong tap and you fail'
     ]
-  },
+  ,
+    de: [
+      'Sechs nummerierte Felder leuchten nacheinander auf',
+      'Tippe sie in der Reihenfolge des Aufleuchtens nach',
+      'Jede Runde kommt ein Schritt dazu; halte eine Länge von 8 durch, dann ist das Level geschafft — ein Fehltipp und du hast verloren'
+    ],
+    fr: [
+      '6 cases numérotées s\'allument dans un ordre précis',
+      'Retouchez-les dans l\'ordre où elles se sont allumées',
+      'Chaque manche allonge la séquence d\'un pas ; atteignez une longueur de 8 pour valider le niveau ; une seule erreur et vous échouez'
+    ]},
   'source_monitoring': {
     zh: [
       '先记住 5 条消息各自是谁说的（限时 8 秒）',
@@ -6422,7 +7627,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Each message then appears and you are asked who said it',
       'The question count and pass line scale with difficulty (about 70%)'
     ]
-  },
+  ,
+    de: [
+      'Merke dir in 8 Sekunden, wer welche der 5 Nachrichten gesagt hat',
+      'Danach erscheint jede Nachricht einzeln, und du wirst gefragt, von wem sie stammt',
+      'Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab (etwa siebzig Prozent)'
+    ],
+    fr: [
+      'Mémorisez d\'abord qui a dit chacun des 5 messages (8 secondes)',
+      'Ensuite chaque message s\'affiche et l\'on vous demande qui l\'a dit',
+      'Le nombre de questions et le seuil varient selon la difficulté (environ 70 %) pour valider le niveau'
+    ]},
   'sternberg_task': {
     zh: [
       '先记住一组 4 个水果',
@@ -6434,7 +7649,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'A probe fruit then appears — decide whether it was in your set',
       'Normal: Get at least 7 of 10 right to clear it, and faster scores higher; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Merke dir eine Gruppe aus 4 Früchten',
+      'Dann erscheint eine Testfrucht — entscheide, ob sie in deiner Gruppe war',
+      'Normal: Mindestens 7 von 10 richtig genügen zum Bestehen, und schneller gibt mehr Punktzahl; Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab'
+    ],
+    fr: [
+      'Mémorisez d\'abord une série de 4 fruits',
+      'Un fruit test apparaît alors : dites s\'il faisait partie de la série mémorisée',
+      'Normal : au moins 7 bonnes réponses sur 10 pour valider le niveau (plus c\'est rapide, plus le score est élevé) ; le nombre de questions et le seuil varient selon la difficulté'
+    ]},
   'symmetry_span': {
     zh: [
       '一个左右对称的图案',
@@ -6446,7 +7671,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memorise the four lit cells, then restore them from memory',
       'Get at least 4 of 6 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Ein links-rechts-symmetrisches Muster erscheint',
+      'Merke dir die vier hellen Felder und stelle sie danach aus dem Gedächtnis wieder her',
+      'Mindestens 4 von 6 richtig genügen zum Bestehen'
+    ],
+    fr: [
+      'Un motif symétrique de gauche à droite',
+      'Mémorisez d\'abord les 4 cases allumées, puis restaurez-les de mémoire',
+      'Au moins 4 restaurations justes sur 6 pour valider le niveau'
+    ]},
   'temporal_order': {
     zh: [
       '4 件事被打乱了顺序',
@@ -6458,7 +7693,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap them in the sequence they happened',
       'The question count and pass line scale with difficulty (about 70%)'
     ]
-  },
+  ,
+    de: [
+      'Vier Ereignisse erscheinen in falscher Reihenfolge',
+      'Tippe sie in der Reihenfolge an, in der sie passiert sind',
+      'Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab (etwa siebzig Prozent)'
+    ],
+    fr: [
+      '4 événements sont présentés dans le désordre',
+      'Touchez-les dans l\'ordre où ils se sont produits',
+      'Le nombre de questions et le seuil varient selon la difficulté (environ 70 %) pour valider le niveau'
+    ]},
   'temporal_order_judgment': {
     zh: [
       '左右两侧会先后各亮起一个图形',
@@ -6470,7 +7715,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Decide which one appeared first',
       'Normal: Get at least 7 of 10 right to clear it, and faster scores higher; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Links und rechts leuchtet nacheinander je eine Figur auf',
+      'Entscheide, welche zuerst da war',
+      'Normal: Mindestens 7 von 10 richtig genügen zum Bestehen, und schneller gibt mehr Punktzahl; Aufgabenzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab'
+    ],
+    fr: [
+      'Une figure s\'allume à gauche, puis une autre à droite',
+      'Décidez laquelle est apparue en premier',
+      'Normal : au moins 7 bonnes réponses sur 10 pour valider le niveau (plus c\'est rapide, plus le score est élevé) ; le nombre de questions et le seuil varient selon la difficulté'
+    ]},
   'triple_sequence': {
     zh: [
       '三行光点各自按自己的固定节拍循环（周期 2 / 3 / 4 不等）',
@@ -6482,7 +7737,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'You must guess the next position on all three rows at once',
       'Get at least 11 of the 15 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Drei Reihen Lichtpunkte laufen im eigenen festen Takt um (Perioden 2 / 3 / 4)',
+      'Du musst auf allen drei Reihen gleichzeitig die nächste Position erraten',
+      'In 5 Takten mindestens 11 von 15 richtig, dann ist das Level geschafft'
+    ],
+    fr: [
+      'Trois rangées de lumières tournent chacune à son propre rythme fixe (périodes de 2, 3 ou 4)',
+      'Vous devez deviner d\'un coup la prochaine position sur les trois rangées',
+      'Sur 5 temps (3 rangées à chaque fois, soit 15 réponses), au moins 11 justes pour valider le niveau'
+    ]},
   'triplets_logic': {
     zh: [
       '题目给出三句「谁比谁高」',
@@ -6494,7 +7759,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the one ordering from tallest to shortest that fits all of them',
       'The number of questions scales with difficulty (6 on Normal); get about seven in ten right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Drei Aussagen der Art „wer ist größer als wer“ sind gegeben',
+      'Wähle die einzige Reihenfolge vom Größten zum Kleinsten, die zu allen dreien passt',
+      'Die Zahl der Aufgaben hängt vom Schwierigkeitsgrad ab (6 auf Normal); etwa siebzig Prozent richtig genügen zum Bestehen'
+    ],
+    fr: [
+      'Trois affirmations du type « qui est plus grand que qui » vous sont données',
+      'Trouvez le seul classement du plus grand au plus petit compatible avec les trois',
+      'Le nombre de questions varie selon la difficulté (6 en normal) ; environ sept bonnes réponses sur dix pour valider le niveau'
+    ]},
   'visual_search_all': {
     zh: [
       '满屏相似的水果里混着若干 🍎',
@@ -6506,7 +7781,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap every one of them; a wrong tap costs 2 seconds',
       'The number of rounds scales with difficulty (3 on Normal); each round has more targets with the clock reset; finish them all to clear it, but timing out anywhere fails you'
     ]
-  },
+  ,
+    de: [
+      'Ein Bildschirm voller ähnlicher Früchte, dazwischen einige 🍎',
+      'Tippe jedes einzelne 🍎 an; ein Fehltipp kostet 2 Sekunden',
+      'Die Zahl der Runden hängt vom Schwierigkeitsgrad ab (3 auf Normal); jede Runde hat mehr Ziele und die Uhr startet neu; finde alle, dann ist das Level geschafft — läuft dir irgendwo die Zeit ab, hast du verloren'
+    ],
+    fr: [
+      'Un écran rempli de fruits semblables cache plusieurs 🍎',
+      'Touchez-les tous ; une mauvaise touche coûte 2 secondes',
+      'Le nombre de manches varie selon la difficulté (3 en normal) ; chaque manche ajoute des cibles et remet le chrono à zéro ; trouvez-les toutes pour valider le niveau, un dépassement de temps à n\'importe quel moment et vous échouez'
+    ]},
   'visual_statistical_learning': {
     zh: [
       '一串图形逐个闪过',
@@ -6518,7 +7803,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Three of them always appear together in a row',
       'Afterwards pick that trio from four options; get at least 2 of 3 rounds right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Figuren blitzen eine nach der anderen vorbei',
+      'Drei von ihnen treten immer zusammen auf',
+      'Wähle danach dieses Trio aus vier Möglichkeiten; mindestens 2 von 3 Runden richtig genügen zum Bestehen'
+    ],
+    fr: [
+      'Des figures défilent une par une',
+      'Trois d\'entre elles apparaissent toujours ensemble, à la suite',
+      'Ensuite, choisissez ce trio parmi quatre propositions ; au moins 2 manches justes sur 3 pour valider le niveau'
+    ]},
   'wireframe_3d_rotation': {
     zh: [
       '题面是 4 块方块搭成的立体形状',
@@ -6530,7 +7825,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Only one of four dot patterns is its orthographic projection after a rotation',
       'Get at least 3 of 4 right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Gezeigt wird ein Körper aus vier Klötzen',
+      'Nur eines von vier Punktmustern ist seine Orthogonalprojektion nach einer Drehung',
+      'Mindestens 3 von 4 richtig genügen zum Bestehen'
+    ],
+    fr: [
+      'Un solide construit avec 4 blocs est présenté',
+      'Parmi quatre motifs de points, un seul est sa projection orthogonale après une rotation',
+      'Au moins 3 bonnes réponses sur 4 pour valider le niveau'
+    ]},
   'checkers': {
     zh: [
       '点自己的棋子，再点高亮的可走格 —— 斜走一格',
@@ -6544,7 +7849,19 @@ export const HOW_TO: Record<string, HowTo> = {
       'If a capture is available you must take it; reach the far edge to become a king, which can move backwards',
       'You win when your opponent has no pieces or no legal move'
     ]
-  }
+  ,
+    de: [
+      'Tippe deine Figur an, dann ein hervorgehobenes Feld — du ziehst ein Feld diagonal',
+      'Springst du über eine gegnerische Figur in das leere Feld dahinter, schlägst du sie; kannst du weiterspringen, spring weiter',
+      'Ist ein Schlag möglich, musst du schlagen; erreichst du die gegnerische Grundlinie, wird die Figur zur Dame, und die darf auch zurückziehen',
+      'Dein Gegner hat keine Figur mehr oder keinen legalen Zug — du gewinnst'
+    ],
+    fr: [
+      'Touchez l\'une de vos pièces, puis une case mise en évidence : vous avancez d\'une case en diagonale',
+      'Sautez par-dessus une pièce adverse pour atterrir sur la case vide derrière elle et la capturer ; si vous pouvez enchaîner, continuez',
+      'Si une capture est possible, vous êtes obligé de la faire ; atteignez la dernière rangée adverse pour devenir dame, et la dame peut reculer',
+      'Vous gagnez quand l\'adversaire n\'a plus de pièces ou plus aucun coup légal'
+    ]}
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */
