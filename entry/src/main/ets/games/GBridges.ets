@@ -999,8 +999,10 @@ export struct GBridges {
 
       Row({ space: Space.sm }) {
         Button(TG('拆光重来'))
+          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.sm)
+          .fontSize(10)
+          .padding({ left: 2, right: 2 })
           .fontColor(this.theme.ink)
           .backgroundColor(this.theme.surfaceAlt)
           .borderRadius(Radius.md)
@@ -1023,8 +1025,10 @@ export struct GBridges {
             this.status = TG('桥都拆了，重新来');
           })
         Button(TG('提示'))
+          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.sm)
+          .fontSize(10)
+          .padding({ left: 2, right: 2 })
           .fontColor(this.theme.ink)
           .backgroundColor(this.theme.surfaceAlt)
           .borderRadius(Radius.md)
@@ -1039,8 +1043,10 @@ export struct GBridges {
             this.askHint();
           })
         Button(TG('换一题'))
+          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.sm)
+          .fontSize(10)
+          .padding({ left: 2, right: 2 })
           .fontColor(Palette.primaryInk)
           .backgroundColor(Palette.primary)
           .borderRadius(Radius.md)
@@ -1056,8 +1062,10 @@ export struct GBridges {
             this.reset();
           })
         Button(TG('放弃'))
+          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.sm)
+          .fontSize(10)
+          .padding({ left: 2, right: 2 })
           .fontColor(this.theme.inkSoft)
           .backgroundColor(this.theme.surfaceAlt)
           .borderRadius(Radius.md)

@@ -798,9 +798,11 @@ export struct GBinaryPuzzle {
 
       Row({ space: Space.sm }) {
         Button(TG('提示'))
+          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
           // ★ 2026-11-09：矮屏不渲染页内「提示」（`HintBar` 已有同名入口，判据 1859/1867）
           .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-          .fontSize(FontSize.sm)
+          .fontSize(10)
+          .padding({ left: 2, right: 2 })
           .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
@@ -814,8 +816,10 @@ export struct GBinaryPuzzle {
             this.askHint();
           })
         Button(TG('清空'))
+          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.sm)
+          .fontSize(10)
+          .padding({ left: 2, right: 2 })
           .fontColor(this.theme.ink)
           .backgroundColor(this.theme.surfaceAlt)
           .borderRadius(Radius.md)
@@ -860,8 +864,10 @@ export struct GBinaryPuzzle {
             this.askAuto();
           })
         Button(TG('换一题'))
+          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.sm)
+          .fontSize(10)
+          .padding({ left: 2, right: 2 })
           .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
@@ -877,8 +883,10 @@ export struct GBinaryPuzzle {
             this.reset();
           })
         Button(TG('交卷'))
+          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.sm)
+          .fontSize(10)
+          .padding({ left: 2, right: 2 })
           .fontColor(this.theme.inkSoft)
           .backgroundColor(this.theme.surfaceAlt)
           .borderRadius(Radius.md)

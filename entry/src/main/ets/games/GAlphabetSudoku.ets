@@ -734,7 +734,9 @@ export struct GAlphabetSudoku {
 
       Row({ space: Space.sm }) {
         Button(TG('提示'))
-          .fontSize(FontSize.sm)
+          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
+          .fontSize(10)
+          .padding({ left: 2, right: 2 })
           .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
@@ -749,8 +751,10 @@ export struct GAlphabetSudoku {
             this.askHint();
           })
         Button(TG('✕ 擦除'))
+          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.sm)
+          .fontSize(10)
+          .padding({ left: 2, right: 2 })
           .fontColor(this.theme.ink)
           .backgroundColor(this.theme.surfaceAlt)
           .borderRadius(Radius.md)
@@ -785,8 +789,10 @@ export struct GAlphabetSudoku {
             this.askAuto();
           })
         Button(TG('换一题'))
+          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.sm)
+          .fontSize(10)
+          .padding({ left: 2, right: 2 })
           .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
@@ -802,8 +808,10 @@ export struct GAlphabetSudoku {
             this.reset();
           })
         Button(TG('放弃'))
+          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.sm)
+          .fontSize(10)
+          .padding({ left: 2, right: 2 })
           .fontColor(this.theme.inkSoft)
           .backgroundColor(this.theme.surfaceAlt)
           .borderRadius(Radius.md)
