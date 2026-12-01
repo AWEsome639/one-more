@@ -353,7 +353,7 @@ export struct GMagicSquares {
     const p3: number[] = this.pool.slice();
     b3[i] = put; p3.splice(this.sel, 1);
     this.board = b3; this.pool = p3; this.sel = -1;
-    if (p3.length === 0) { this.check(); } else { this.msg = TG('还差 ') + String(p3.length) + ' 个数字'; }
+    if (p3.length === 0) { this.check(); } else { this.msg = TG2('还差 {0} 个数字', String(p3.length)); }
   }
 
   private check(): void {

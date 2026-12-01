@@ -278,7 +278,7 @@ export struct GWordSurge {
       this.score = this.score + 100 + this.streak * 20;
       this.msg = TG2('✅ {0} = {1}（连击 {2}）', this.answer, this.hint, this.streak);
       if (this.hits >= TARGET) {
-        this.over = true; this.won = true; this.msg = TG('🎉 答对 ') + TARGET + ' 个，通关！';
+        this.over = true; this.won = true; this.msg = TG2('🎉 答对 {0} 个，通关！', String(TARGET));
         this.winK = 1.18; setTimeout(() => { this.winK = 1; }, 320); this.finish(true); return;
       }
     } else {

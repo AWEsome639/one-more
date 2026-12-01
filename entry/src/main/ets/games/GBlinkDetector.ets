@@ -305,7 +305,7 @@ export struct GBlinkDetector {
     if (this.timer >= 0) { clearInterval(this.timer); this.timer = -1; }
     this.eye = false; this.over = true;
     this.won = this.hits >= NEED_HIT && this.fa <= MAX_FA;
-    this.msg = this.won ? '🎉 抓到 ' + this.hits + '/' + BLINKS + ' 次、误报 ' + this.fa + TG('，通关！')
+    this.msg = this.won ? TG2('🎉 抓到 {0}/{1} 次、误报 {2}，通关！', String(this.hits), String(BLINKS), String(this.fa))
       : TG2('💤 只抓到 {0}/{1} 次（误报 {2}）',Digits(String(this.hits), this.langCode), NEED_HIT,Digits(String(this.fa), this.langCode));
     if (this.finished) { return; }
     this.finished = true;

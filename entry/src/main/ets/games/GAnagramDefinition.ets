@@ -337,7 +337,7 @@ export struct GAnagramDefinition {
     this.onFinish(r);
   }
   private bar(): string {
-    return TG('题 ') + Math.min(this.qIndex + 1, QN) + '/' + QN + TG('　答对 ') + this.right + '　剩余 ' + (this.leftMs / 1000).toFixed(1) + Sec();
+    return TG('题 ') + Math.min(this.qIndex + 1, QN) + '/' + QN + TG('　答对 ') + this.right + TG('　剩余 ') + (this.leftMs / 1000).toFixed(1) + Sec();
   }
   private answerText(): string {
     const w: string = this.curWord(); const parts: string[] = [];
