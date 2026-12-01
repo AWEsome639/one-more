@@ -704,6 +704,9 @@ export struct GBlockEscape {
               }, (c: number) => 'c' + c)
             }
             .width('100%')
+            // ★★★ 2026-12-01 阿语真机：格子行被 RTL 镜像 ⇒ 逻辑列 0 显示在最右，
+            //   左右推块与画面相反。棋盘是空间内容，钉 LTR。
+            .direction(Direction.Ltr)
           }, (r: number) => 'r' + r)
         }
         // ★ 2026-10-30：宽高都从「可用高度」反推（见 boardPx 注释），不再让 aspectRatio 决定高度
@@ -721,6 +724,8 @@ export struct GBlockEscape {
           this.dirBtn('→', 1)
         }
         .width('100%')
+        // ★★★ 2026-12-01 阿语真机：方向键顺序同样会镜像 ⇒ 钉 LTR。
+        .direction(Direction.Ltr)
 
         // ★ 2026-10-28：提示 + 代打走通用组件（父容器是 Row、每个按钮 layoutWeight(1)）
         // ★ 演示条（共用组件；未演示时高度为 0，不占位）
