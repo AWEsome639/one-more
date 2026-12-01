@@ -46,4 +46,4 @@
 
 - 上架截图：`上架材料/截图-1080x2340/`（5 张，RGB 1080×2340）
 - 图标：`上架材料/图标与截图/One More-图标-1024.png`（RGB）
-- 签名包：`release/onemore-2.0.1-release-signed-20261202-2000.app`
+- 签名包：`release/onemore-2.0.1-release-signed-20261202-2200.app`
