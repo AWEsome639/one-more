@@ -2027,9 +2027,14 @@ build() {
       Text('🎲').fontSize(FontSize.md).width(22).height(22).textAlign(TextAlign.Center)
         .accessibilityLevel('no')
       Text(this.t('随机来一局', 'Surprise me')).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-        .fontColor(this.theme().ink)
-      Blank()
+        .fontColor(this.theme().ink).maxLines(1)
+      // ★★★ 2026-12-01 俄语真机：「Не выбрать? Доверьтесь удаче」硬裁在屏幕右缘。
+      //   把 Blank() 换成副标题 layoutWeight(1) + 右对齐 + 省略号（同样视觉，但有宽可省）。
       Text(this.t('挑不出来？交给运气', 'Can\'t decide? Let luck pick')).fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+        .layoutWeight(1).textAlign(TextAlign.End).maxLines(1)
+        .minFontSize(8).maxFontSize(FontSize.xxs)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+        .margin({ left: Space.xs, right: Space.xs })
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
