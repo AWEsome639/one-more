@@ -932,14 +932,16 @@ build() {
         //   让文字占剩余宽（layoutWeight），再缩字号/省略号 —— 硬裁比「…」更像 bug。
         .layoutWeight(1)
         .textAlign(TextAlign.Center)
-        .minFontSize(9).maxFontSize(FontSize.xs).maxLines(1)
+        // ★★★ 2026-12-01 俄语真机：12sp 的「Как в системе」正好顶到胶囊右缘（贴边=像被裁）。
+        //   上限降到 10sp（可缩到 9）＋胶囊左右留 2vp，整词能落在圆角内。
+        .minFontSize(9).maxFontSize(FontSize.sm).maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .fontWeight(this.mode === m ? FontWeight.Bold : FontWeight.Normal)
         .fontColor(this.mode === m ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
     }
     .layoutWeight(1)
     .justifyContent(FlexAlign.Center)
-    .padding({ top: Space.tiny, bottom: Space.tiny })
+    .padding({ left: Space.xxs, right: Space.xxs, top: Space.tiny, bottom: Space.tiny })
     .backgroundColor(this.mode === m ? this.accentColor() : this.theme().surfaceAlt)
     .borderRadius(Radius.full)
     .animation({ duration: Motion.fast, curve: Motion.spring() })
