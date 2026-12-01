@@ -30,6 +30,7 @@ if missing:
     raise SystemExit('条目不存在: ' + ', '.join(missing))
 
 inserted = 0
+skipped = []
 for r in rows:
     gid = r['id']
     arr = r.get(lang)
@@ -53,7 +54,8 @@ for r in rows:
         raise SystemExit(gid + ': 找不到条目结束')
     block = t[b:end]
     if ('\n    ' + lang + ': [') in block:
-        raise SystemExit(gid + f': 已有 {lang}，拒绝覆盖')
+        skipped.append(gid)
+        continue
     # zh 条数
     zh_i = block.find('zh: [')
     zh_end = block.find(']', zh_i)
@@ -67,4 +69,4 @@ for r in rows:
     inserted += 1
 
 io.open(SRC, 'w', encoding='utf-8', newline='\n').write(t)
-print(f'{lang}: merged {inserted} entries from {path}')
+print(f'{lang}: merged {inserted} entries, skipped {len(skipped)} existing: {skipped}')
