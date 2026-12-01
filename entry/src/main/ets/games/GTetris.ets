@@ -610,6 +610,9 @@ export struct GTetris {
             }, (c: number) => 'c' + c)
           }
           .width('100%')
+          // ★★★ 2026-12-01 阿语真机：棋盘格子行也被 RTL 镜像 ⇒ 逻辑列 0 显示在最右，
+          //   左右移动与画面相反。棋盘是空间内容，钉 LTR。
+          .direction(Direction.Ltr)
         }, (r: number) => 'r' + r)
       }
       .width('100%')
@@ -631,6 +634,9 @@ export struct GTetris {
         this.ctl(TG('⤓ 落'), 3)
       }
       .width('100%')
+      // ★★★ 2026-12-01 阿语真机：RTL 会把操作键顺序镜像成「落 → ↻ ←」，
+      //   键义不变 ⇒ 空间控件钉 LTR（同 G2048/迷宫）。
+      .direction(Direction.Ltr)
 
       Row({ space: Space.sm }) {
         Button(TG('重开'))
