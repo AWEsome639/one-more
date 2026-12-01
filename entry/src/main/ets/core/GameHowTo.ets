@@ -166,7 +166,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The question count and pass line scale with difficulty; clear it by hitting the required accuracy',
       'Six wrong answers and you lose'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm erscheinen nacheinander Formen – du entscheidest, ob du genau diese gerade schon gesehen hast',
+      'Anzahl der Aufgaben und Bestehensgrenze hängen vom Schwierigkeitsgrad ab; bestanden ist das Level, wenn deine Trefferquote die Vorgabe erreicht',
+      'Bei 6 falschen Antworten hast du verloren'
+    ],
+    fr: [
+      'Des formes apparaissent l\'une après l\'autre ; dites si vous venez de la voir',
+      'Le nombre de questions et le seuil de réussite varient selon le niveau ; atteignez le taux de bonnes réponses demandé pour réussir',
+      '6 mauvaises réponses et vous perdez'
+    ]},
   'doodle_jump': {
     zh: [
       '踩到平台就会自动弹起来，不用点跳',
@@ -178,7 +188,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Use the ◀ ▶ buttons to slide left and right and line up the next platform',
       'Reach the GOAL height to clear it; fall off the bottom of the screen and it is over'
     ]
-  },
+  ,
+    de: [
+      'Landest du auf einer Plattform, wirst du automatisch nach oben geschleudert – einen Sprungknopf gibt es nicht',
+      'Mit den ◀ ▶ Tasten am Bildschirm bewegst du dich nach links und rechts, um die nächste Plattform anzuvisieren',
+      'Erreichst du die mit GOAL markierte Höhe, ist das Level bestanden; fällst du unten aus dem Bild, ist es vorbei'
+    ],
+    fr: [
+      'Atterrir sur une plateforme vous fait rebondir tout seul, aucun bouton pour sauter',
+      'Utilisez les ◀ ▶ à l\'écran pour vous décaler à gauche ou à droite et viser la plateforme suivante',
+      'Atteignez la hauteur marquée GOAL pour réussir ; si vous tombez sous l\'écran, c\'est fini'
+    ]},
   'block_escape': {
     zh: [
       '先点一个方块选中它，再用 ← ↑ ↓ → 沿它自己的方向推一格（车只能顺着车身走）',
@@ -190,7 +210,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Your goal is to slide the 🚗 out through the exit on the right edge',
       'Too many moves and you can restart; “give up” also ends the round'
     ]
-  },
+  ,
+    de: [
+      'Tippe zuerst auf eine Kachel, um sie auszuwählen, und schiebe sie dann mit ← ↑ ↓ → einen Schritt in ihre eigene Richtung (ein Auto lässt sich nur längs verschieben)',
+      'Ziel ist es, das 🚗 zum Ausgang am rechten Rand hinauszuschieben',
+      'Sind es zu viele Züge, kannst du einfach neu starten; auch „Aufgeben“ beendet die Runde'
+    ],
+    fr: [
+      'Touchez un bloc pour le sélectionner, puis appuyez sur ← ↑ ↓ → pour le pousser d\'une case dans son propre axe (une voiture ne bouge que sur sa longueur)',
+      'Le but est de faire sortir la 🚗 par la sortie tout à droite',
+      'Trop de coups ? Vous pouvez recommencer ; « abandonner » met aussi fin à la partie'
+    ]},
   'continuous_paired_associate': {
     zh: [
       '先看本档配对（普通 4 组；左侧和右侧各自对应），记牢后点「记住了」开始答题',
@@ -202,7 +232,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Then the round’s questions come in a row (8 on Normal): you are shown the left item and must pick its partner from 4 right items',
       'Three wrong answers and you fail; answer the whole round (8 on Normal) to clear it'
     ]
-  },
+  ,
+    de: [
+      'Zuerst siehst du die Paare dieser Stufe (auf Normal 4 Paare; je ein linker und ein rechter Eintrag gehören zusammen). Präg sie dir ein und tippe dann auf „Gemerkt“, um zu starten',
+      'Danach kommen die Aufgaben dieser Stufe nacheinander (auf Normal 8 Fragen): Gezeigt wird der linke Eintrag, und du wählst aus den 4 rechten Einträgen seinen Partner',
+      '3 Fehler unterwegs und du bist raus; wenn du alle Aufgaben der Stufe beantwortet hast (auf Normal 8), ist das Level bestanden'
+    ],
+    fr: [
+      'Regardez d\'abord les paires de ce niveau (4 en normal ; chaque élément de gauche va avec un élément de droite), mémorisez-les puis touchez « compris » pour commencer',
+      'Ensuite les questions du niveau s\'enchaînent (8 en normal) : on vous montre l\'élément de gauche et vous devez retrouver son partenaire parmi 4 éléments de droite',
+      '3 erreurs en cours de route et vous échouez ; répondez à toutes les questions du niveau (8 en normal) pour réussir'
+    ]},
   'double_trouble': {
     zh: [
       '一屏同时出两个任务：左边算算术，右边认颜色',
@@ -214,7 +254,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The colour task shows a word whose meaning fights its ink (say “red” printed in green) — tap the ink colour, not the word',
       'Both must be right to pass a round; three mistakes cost you all your lives, and surviving 8 rounds clears it'
     ]
-  },
+  ,
+    de: [
+      'Zwei Aufgaben gleichzeitig auf einem Bildschirm: links Rechnen, rechts Farben erkennen',
+      'In der Farbaufgabe steht ein Wort, dessen Bedeutung nicht zur Farbe passt (zum Beispiel „Rot“ in grüner Tinte) – du tippst auf die Farbe der Tinte, nicht auf das Wort',
+      'Eine Runde zählt nur, wenn beide Aufgaben richtig sind; 3 Fehler kosten dich alle Leben, und überstehst du 8 Runden, ist das Level bestanden'
+    ],
+    fr: [
+      'Deux tâches à la fois sur un seul écran : du calcul à gauche, des couleurs à droite',
+      'Pour les couleurs, le mot contredit sa couleur (par exemple « rouge » écrit à l\'encre verte) : il faut toucher la couleur de l\'encre, pas le mot',
+      'Les deux réponses doivent être justes pour valider un tour ; 3 erreurs épuisent vos vies, et tenir 8 tours fait réussir'
+    ]},
   'dual_mirror': {
     zh: [
       '两块 4×4 灯板，点一下会让两块同时翻转，而且左右是镜像位置',
@@ -226,7 +276,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap a cell on the left board and it flips together with its mirror on the right board; the reverse also holds',
       'Your goal is to switch every light off on both boards; run out of moves before that and you lose'
     ]
-  },
+  ,
+    de: [
+      'Zwei 4×4-Leuchttafeln; ein Tipp schaltet auf beiden Tafeln zugleich ein Feld um, und zwar an zueinander gespiegelten Positionen',
+      'Tippst du auf der linken Tafel auf ein Feld, schalten dieses Feld und sein Spiegelbild auf der rechten Tafel zusammen um; umgekehrt gilt dasselbe',
+      'Ziel ist es, alle Lichter auf beiden Tafeln auszuschalten; sind die Züge aufgebraucht und es leuchtet noch etwas, hast du verloren'
+    ],
+    fr: [
+      'Deux plateaux lumineux 4×4 : un seul toucher bascule une case sur les deux plateaux à la fois, à des positions en miroir',
+      'Touchez une case du plateau de gauche : elle bascule en même temps que son miroir sur le plateau de droite ; l\'inverse marche aussi',
+      'Le but est d\'éteindre toutes les lumières des deux plateaux ; si vous n\'avez plus de coups avant, vous perdez'
+    ]},
   'flappy': {
     zh: [
       '每点一下给一个向上的冲力，不点就一直往下掉',
@@ -238,7 +298,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fly through the pipes; touching a pipe or the ground ends the run',
       'Pass the required number of pipes to clear it'
     ]
-  },
+  ,
+    de: [
+      'Jeder Tipp gibt einen Schub nach oben – tippst du nicht, fällst du immer weiter',
+      'Flieg durch die Röhren; berührst du eine Röhre oder den Boden, ist der Lauf vorbei',
+      'Hast du die geforderte Zahl an Röhren passiert, ist das Level bestanden'
+    ],
+    fr: [
+      'Chaque toucher vous donne une poussée vers le haut ; si vous ne touchez plus, vous tombez',
+      'Traversez les tuyaux un par un ; toucher un tuyau ou le sol met fin à la partie',
+      'Passez le nombre de tuyaux demandé pour réussir'
+    ]},
   'freecell': {
     zh: [
       '两门花色各 A~8 共 16 张牌，右上角的「家」按 A→8 的顺序收牌',
@@ -250,7 +320,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Within a column a card may only sit on one exactly one rank higher (black and red alternate naturally); the 4 free cells each hold one card',
       'Get both suits fully home to clear it; if nothing can move any more, you lose'
     ]
-  },
+  ,
+    de: [
+      'Zwei Farben mit je A bis 8, also 16 Karten; die „Heim“-Felder oben rechts nehmen sie in der Reihenfolge A→8 auf',
+      'In einer Spalte darf eine Karte nur auf einer Karte liegen, die genau einen Rang höher ist (Schwarz und Rot wechseln sich dabei von selbst ab); die 4 freien Zellen nehmen je eine Karte auf',
+      'Sind beide Farben komplett zu Hause, ist das Level bestanden; geht nichts mehr, hast du verloren'
+    ],
+    fr: [
+      'Deux couleurs, de l\'A au 8, soit 16 cartes ; les emplacements « maison » en haut à droite les rangent dans l\'ordre A→8',
+      'Dans une colonne, une carte ne peut se poser que sur une carte juste un cran au-dessus (noir et rouge alternent d\'eux-mêmes) ; les 4 cases libres gardent 1 carte chacune',
+      'Ramenez les deux couleurs entièrement à la maison pour réussir ; si plus rien ne peut bouger, vous perdez'
+    ]},
   'reflex_tap': {
     zh: [
       '屏幕上一个圆点亮起来时，立刻去点它',
@@ -262,7 +342,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The number of rounds depends on difficulty (6 / 8 / 10); your average and fastest reaction are tracked',
       'Clear it with an average under 550 ms and no more than 2 misses'
     ]
-  },
+  ,
+    de: [
+      'Sobald ein Punkt auf dem Bildschirm aufleuchtet, tippst du sofort darauf',
+      'Die Anzahl hängt vom Schwierigkeitsgrad ab (6 / 8 / 10 Durchgänge); deine durchschnittliche Reaktionszeit und dein schnellster Wert werden gemessen',
+      'Bestanden ist das Level mit einem Durchschnitt unter 550 ms und höchstens 2 Fehltipps'
+    ],
+    fr: [
+      'Dès qu\'un point s\'allume à l\'écran, touchez-le tout de suite',
+      'Le nombre d\'essais dépend du niveau (6 / 8 / 10) ; votre temps de réaction moyen et votre meilleur temps sont mesurés',
+      'Réussissez avec une moyenne sous 550 ms et 2 ratés au maximum'
+    ]},
   'choice_reaction_time': {
     zh: [
       '数字一亮就立刻判断它是奇数还是偶数，按「奇」或「偶」',
@@ -274,7 +364,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The number of rounds scales with difficulty; your average reaction time is tracked',
       'Clear it with an average under 900 ms and at most one wrong answer'
     ]
-  },
+  ,
+    de: [
+      'Sobald eine Zahl erscheint, entscheidest du sofort, ob sie ungerade oder gerade ist, und tippst auf „Ungerade“ oder „Gerade“',
+      'Die Anzahl der Aufgaben hängt vom Schwierigkeitsgrad ab; deine durchschnittliche Reaktionszeit wird gemessen',
+      'Bestanden ist das Level mit einem Durchschnitt unter 900 ms und höchstens 1 falscher Antwort'
+    ],
+    fr: [
+      'Dès qu\'un nombre s\'affiche, dites tout de suite s\'il est impair ou pair et appuyez sur « impair » ou « pair »',
+      'Le nombre de questions varie selon le niveau ; votre temps de réaction moyen est mesuré',
+      'Réussissez avec une moyenne sous 900 ms et 1 erreur au maximum'
+    ]},
   'odd_even_flash': {
     zh: [
       '数字在屏幕上一闪就消失，你要判断它刚才是奇数还是偶数',
@@ -286,7 +386,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The flash gets shorter and shorter as you go, so later rounds are harder to catch',
       'Normal: Eighteen rounds in all — get at least 13 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Eine Zahl blitzt kurz auf und verschwindet – du entscheidest, ob sie ungerade oder gerade war',
+      'Die Einblendung wird immer kürzer, später ist es also immer schwerer zu erkennen',
+      'Normal: insgesamt 18 Aufgaben – mindestens 13 richtig und das Level ist bestanden; Anzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab'
+    ],
+    fr: [
+      'Un nombre clignote puis disparaît ; à vous de dire s\'il était impair ou pair',
+      'Le temps d\'affichage raccourcit de plus en plus, donc les dernières questions sont plus dures à attraper',
+      'Normal : 18 questions en tout, au moins 13 justes pour réussir ; le nombre de questions et le seuil varient selon le niveau'
+    ]},
   'go_no_go': {
     zh: [
       '绿灯出现就快点，红灯出现要忍住不点',
@@ -298,7 +408,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tapping on red is a false alarm and counts against you',
       'Normal: Clear it with at least 17 correct out of 20 trials and no more than 1 false alarm; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Bei Grün tippst du schnell, bei Rot hältst du dich zurück und tippst nicht',
+      'Ein Tipp bei Rot ist ein Fehlalarm und kostet Punkte',
+      'Normal: mindestens 17 von 20 Versuchen richtig und höchstens 1 Fehlalarm – damit ist das Level bestanden; Anzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab'
+    ],
+    fr: [
+      'Touchez quand le feu passe au vert ; quand il est rouge, retenez-vous et ne touchez pas',
+      'Toucher sur rouge est une fausse alerte et compte contre vous',
+      'Normal : au moins 17 réussites sur 20 essais et 1 fausse alerte au maximum ; le nombre d\'essais et le seuil varient selon le niveau'
+    ]},
   'stop_signal': {
     zh: [
       '大多数回合是「冲」—— 看到就立刻点',
@@ -310,7 +430,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Now and then a red stop signal appears; tapping then is an error',
       'The round count and pass line scale with difficulty (8/12/16 rounds, about 70%), with an average go-reaction under 800 ms'
     ]
-  },
+  ,
+    de: [
+      'Die meisten Durchgänge heißen „Los“ – du tippst, sobald du es siehst',
+      'Ab und zu kommt ein rotes Stoppsignal; wer dann tippt, macht einen Fehler',
+      'Anzahl der Durchgänge und Bestehensgrenze hängen vom Schwierigkeitsgrad ab (8/12/16 Durchgänge, etwa 70 %); bestanden ist das Level, wenn zusätzlich deine mittlere Reaktion auf „Los“ unter 800 ms liegt'
+    ],
+    fr: [
+      'La plupart des manches sont des « go » : touchez dès que vous le voyez',
+      'Parfois un feu rouge s\'allume ; appuyer à ce moment-là compte comme une erreur',
+      'Le nombre de manches et le seuil varient selon le niveau (8/12/16 manches, environ 70 %), avec une réaction moyenne sous 800 ms sur les « go »'
+    ]},
   'vigilance_task': {
     zh: [
       '符号一个接一个闪现，只有看到 ◆ 才点按钮',
@@ -322,7 +452,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'For any other symbol you must hold back — tapping is a false alarm',
       'Clear it with enough hits and few false alarms (stimulus count and pass line scale with difficulty)'
     ]
-  },
+  ,
+    de: [
+      'Symbole blitzen nacheinander auf – tippe nur, wenn du ◆ siehst',
+      'Bei jedem anderen Symbol musst du dich zurückhalten – ein Tipp wäre ein Fehlalarm',
+      'Bestanden ist das Level mit genug Treffern und wenigen Fehlalarmen (Anzahl der Reize und Bestehensgrenze hängen vom Schwierigkeitsgrad ab)'
+    ],
+    fr: [
+      'Des symboles clignotent l\'un après l\'autre ; ne touchez le bouton que quand vous voyez ◆',
+      'Pour tout autre symbole, vous devez vous retenir : toucher compte comme une fausse alerte',
+      'Réussissez avec assez de détections et peu de fausses alertes (le nombre de stimuli et le seuil varient selon le niveau)'
+    ]},
   'stroop_test': {
     zh: [
       '屏幕上是一个颜色词，却用另一种颜色印出来（比如“红”字印成绿色）',
@@ -334,7 +474,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Answer with the INK colour, not the word',
       'Normal: Clear it with at least 10 correct out of 12; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm steht ein Farbwort, das in einer anderen Farbe gedruckt ist (etwa „Rot“ in Grün)',
+      'Du antwortest mit der Farbe der Tinte, nicht mit dem, was das Wort sagt',
+      'Normal: mindestens 10 von 12 Aufgaben richtig und das Level ist bestanden; Anzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab'
+    ],
+    fr: [
+      'Un mot de couleur s\'affiche, mais imprimé dans une autre couleur (par exemple « rouge » écrit en vert)',
+      'Répondez avec la couleur de l\'encre, pas avec ce que dit le mot',
+      'Normal : au moins 10 bonnes réponses sur 12 pour réussir ; le nombre de questions et le seuil varient selon le niveau'
+    ]},
   'reverse_stroop': {
     zh: [
       '同样是「字义与墨色不符」的字，但这一次反过来',
@@ -346,7 +496,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Answer with what the word SAYS, not the ink colour',
       'Normal: Clear it with at least 10 correct out of 12 and an average under 1800 ms; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Wieder ein Wort, dessen Bedeutung nicht zur Tintenfarbe passt – diesmal aber genau andersherum',
+      'Du antwortest mit dem, was das Wort sagt, nicht mit der Farbe der Tinte',
+      'Normal: mindestens 10 von 12 richtig und ein Durchschnitt unter 1800 ms – damit ist das Level bestanden; Anzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab'
+    ],
+    fr: [
+      'Même genre de mot, où le sens et l\'encre ne collent pas, mais cette fois c\'est l\'inverse',
+      'Répondez avec ce que dit le mot, pas avec la couleur de l\'encre',
+      'Normal : au moins 10 bonnes réponses sur 12 et une moyenne sous 1800 ms ; le nombre de questions et le seuil varient selon le niveau'
+    ]},
   'stroop_number_size': {
     zh: [
       '一个数字出现，但它的字号大小故意捣乱（小的印得大、大的印得小）',
@@ -358,7 +518,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ignore the size — just judge the value: is it bigger or smaller than 5?',
       'Normal: Clear it with at least 10 correct out of 12; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Eine Ziffer erscheint, aber ihre Schriftgröße legt dich absichtlich rein (kleine Werte riesig gedruckt, große Werte winzig)',
+      'Achte nur auf die Ziffer selbst – ist sie größer oder kleiner als 5?',
+      'Normal: mindestens 10 von 12 Aufgaben richtig und das Level ist bestanden; Anzahl und Bestehensgrenze hängen vom Schwierigkeitsgrad ab'
+    ],
+    fr: [
+      'Un chiffre apparaît, mais sa taille de police brouille exprès les pistes (les petites valeurs écrites en grand, les grandes en petit)',
+      'Regardez seulement le chiffre : est-il plus grand ou plus petit que 5 ?',
+      'Normal : au moins 10 bonnes réponses sur 12 pour réussir ; le nombre de questions et le seuil varient selon le niveau'
+    ]},
   'color_word_match_up': {
     zh: [
       '斯特鲁普式的「词义 vs 墨色」判断，两种问法会交替出现',
@@ -370,7 +540,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Read carefully whether the prompt asks about the word or the ink, then choose',
       'The round count and pass line scale with difficulty; six wrong and you fail'
     ]
-  },
+  ,
+    de: [
+      'Stroop-artige Entscheidungen zwischen Wortbedeutung und Tintenfarbe – die beiden Frageformen wechseln sich ab',
+      'Lies genau, ob nach dem Wort oder nach der Tintenfarbe gefragt ist, und wähle dann die Antwort',
+      'Anzahl der Aufgaben und Bestehensgrenze hängen vom Schwierigkeitsgrad ab; bei 6 Fehlern hast du verloren'
+    ],
+    fr: [
+      'Des jugements à la Stroop, sens du mot contre couleur de l\'encre, avec deux consignes qui alternent',
+      'Lisez bien si la consigne porte sur le mot ou sur l\'encre, puis regardez les réponses proposées',
+      'Le nombre de questions et le seuil varient selon le niveau ; 6 erreurs et c\'est perdu'
+    ]},
   'dynamic_salience': {
     zh: [
       '一屏方块里有一个会发亮，点它就得分',
@@ -382,7 +562,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'After you hit it, it moves somewhere else and lights up again',
       'Clear it with enough hits (the time limit and hit target scale with difficulty); wrong taps cost no time but are counted'
     ]
-  },
+  ,
+    de: [
+      'Unter vielen Kacheln auf dem Bildschirm leuchtet eine auf – ein Tipp darauf bringt Punkte',
+      'Hast du sie erwischt, sucht sie sich eine neue Position und leuchtet dort wieder auf',
+      'Bestanden ist das Level mit genug Treffern (Zeitlimit und Trefferziel hängen vom Schwierigkeitsgrad ab); Fehltipps kosten keine Zeit, werden aber gezählt'
+    ],
+    fr: [
+      'Parmi les carrés de l\'écran, un s\'allume : touchez-le pour marquer',
+      'Une fois touché, il change de place et se rallume ailleurs',
+      'Réussissez avec assez de touches réussies (la limite de temps et l\'objectif varient selon le niveau) ; les erreurs ne coûtent pas de temps mais sont comptées'
+    ]},
   'blink_detector': {
     zh: [
       '屏幕上的眼睛偶尔会很快眨一下（大约 0.2 秒）',
@@ -394,7 +584,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap as soon as you catch a blink; hold back when there is none',
       'Clear it with at least 6 hits across 10 blinks and no more than 3 false alarms'
     ]
-  },
+  ,
+    de: [
+      'Die Augen auf dem Bildschirm blinzeln ab und zu ganz kurz (etwa 0,2 Sekunden)',
+      'Tippe sofort auf den Knopf, wenn du ein Blinzeln siehst – blinzelt es nicht, tippst du nicht',
+      'Bestanden ist das Level mit mindestens 6 Treffern bei 10 Blinzeln und höchstens 3 Fehlalarmen'
+    ],
+    fr: [
+      'Les yeux à l\'écran clignent parfois très vite (environ 0,2 seconde)',
+      'Touchez le bouton dès que vous repérez un clignement, et pas quand il n\'y en a pas',
+      'Réussissez avec au moins 6 détections sur 10 clignements et 3 fausses alertes au maximum'
+    ]},
   'focus_tunnel': {
     zh: [
       '5×5 的暗场里只有中央「隧道」半径内的格子是亮的，目标 🎯 一定藏在亮区里',
