@@ -476,6 +476,9 @@ export struct GClassicMaze {
       .onBlur(() => { if (this.tvFocus === 'L392') { this.tvFocus = ''; } })
       .outline(Tv.focusOutline(this.tvFocus === 'L392', Radius.sm)).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); }).onClick(() => { Haptics.tap(); this.reset(); })
  }
+    // ★★★ 2026-12-01 阿语真机：RTL 把方向键顺序镜像成「重开 → ← ↓ ↑」，
+    //   但每个键的方向含义没变 ⇒ 空间控件必须钉 LTR（与 G2048/GBreakout 同判据）。
+    .direction(Direction.Ltr)
     .onTouch((e: TouchEvent) => {
       // ★ 演示：玩家一碰就停（不吞掉这次点击，事件照常往下传）
       if (this.demoId >= 0 && e.type === TouchType.Down) { this.demoStop(); }
