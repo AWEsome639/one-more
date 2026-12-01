@@ -2388,7 +2388,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The numbers along its path add up as it grows',
       'Hit the target exactly to clear it; overshoot and it bursts, since all numbers are positive and you can only back up'
     ]
-  },
+  ,
+    de: [
+      'Auf einem 4×4-Spielfeld liegt eine Schlange, die vom Kopf aus durch benachbarte Felder wächst',
+      'Die Zahlen auf ihrem Weg werden dabei zusammengezählt',
+      'Triff die Zielsumme genau, dann hast du es geschafft; gehst du darüber, platzt die Schlange und du verlierst — alle Zahlen sind positiv, du kannst nur zurück'
+    ],
+    fr: [
+      'Un serpent part de sa tête sur un plateau 4×4 et s\'étend à travers les cases voisines',
+      'Les nombres le long de son chemin s\'additionnent à mesure qu\'il grandit',
+      'Atteignez exactement l\'objectif pour valider ; dépassez-le et il éclate, car tous les nombres sont positifs et vous ne pouvez que reculer'
+    ]},
   'tangle_fix': {
     zh: [
       '六个节点排成一行，中间有很多连线互相交叉',
@@ -2400,7 +2410,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap two nodes to swap their positions',
       'Reduce the crossings to zero to clear it; run out of moves with any crossing left and you fail'
     ]
-  },
+  ,
+    de: [
+      'Sechs Knoten stehen in einer Reihe, dazwischen kreuzen sich viele Linien',
+      'Tippe zwei Knoten an, um ihre Plätze zu tauschen',
+      'Bringe die Zahl der Kreuzungen auf 0, dann hast du es geschafft; sind die Züge aufgebraucht und es kreuzt sich noch etwas, verlierst du'
+    ],
+    fr: [
+      '6 nœuds alignés, avec de nombreuses lignes qui se croisent entre eux',
+      'Touchez 2 nœuds pour échanger leurs positions',
+      'Ramenez les croisements à 0 pour valider ; si vous épuisez vos coups avec des croisements restants, c\'est perdu'
+    ]},
   'tapa': {
     zh: [
       '5×5 的盘，涂黑一些格子',
@@ -2412,7 +2432,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Around each clue cell the black cells must form runs matching its digits (so “1 2” means a run of one, a gap, then a run of two)',
       'Black cells must stay connected with no 2×2 block, and clue cells stay white; the 180-second timer running out means failure'
     ]
-  },
+  ,
+    de: [
+      'Auf einem 5×5-Spielfeld schwärzt du einige Felder',
+      'Rund um jedes Zahlenfeld müssen die schwarzen Felder passend zu den Ziffern zusammenhängende Streifen bilden (z. B. „1 2“ = ein Streifen aus 1 Feld, eine Lücke, dann ein Streifen aus 2 Feldern)',
+      'Die schwarzen Felder müssen zusammenhängen, kein 2×2-Block darf schwarz sein und Zahlenfelder bleiben weiß; läuft der 180-Sekunden-Countdown ab, verlierst du'
+    ],
+    fr: [
+      'Noircissez certaines cases d\'un plateau 5×5',
+      'Dans les 8 cases voisines de chaque case indice, les cases noires doivent former des segments correspondant à ses chiffres (ainsi « 1 2 » = un segment de 1 case, une séparation, puis un segment de 2 cases)',
+      'Les cases noires doivent rester connectées, sans bloc 2×2, et les cases indice restent blanches ; si le compte à rebours de 180 secondes atteint 0, c\'est perdu'
+    ]},
   'tenner_grid': {
     zh: [
       '盘面随难度 7×7 / 10×10 / 13×13；每行、每列都要含 0 到 N-1 各一次',
@@ -2424,7 +2454,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap a cell then a digit to fill it; tapping the same digit again erases',
       'Normal: Fill every cell of this board with no conflict to clear it; three conflicts and you fail — a conflicting digit never lands; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Das Spielfeld ist je nach Schwierigkeit 7×7 / 10×10 / 13×13; jede Zeile und jede Spalte muss 0 bis N-1 je genau einmal enthalten',
+      'Tippe ein leeres Feld an, um es auszuwählen, dann eine Ziffer im Ziffernblock zum Eintragen; tippst du dieselbe Ziffer noch einmal an, wird sie gelöscht',
+      'Normal: Füllst du alle Felder dieses Spielfelds ohne Konflikt, hast du es geschafft; 3 Konflikte und du verlierst (eine kollidierende Ziffer wird nie gesetzt); Fragenzahl und Bestehensgrenze variieren mit der Schwierigkeit'
+    ],
+    fr: [
+      'La grille fait 7×7 / 10×10 / 13×13 selon la difficulté ; chaque ligne et chaque colonne doit contenir 0 à N-1 exactement une fois',
+      'Touchez une case puis un chiffre pour la remplir ; touchez à nouveau le même chiffre pour effacer',
+      'Normal : remplissez toutes les cases de la grille sans conflit pour valider ; 3 conflits et c\'est perdu — un chiffre en conflit n\'est jamais posé ; le nombre de questions et le seuil de réussite varient avec la difficulté'
+    ]},
   'tents_and_trees': {
     zh: [
       '6×6 的盘上，每棵树旁边要放恰好一顶帐篷',
@@ -2436,7 +2476,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tents may never touch, not even diagonally',
       'The numbers outside count tents in that row or column; satisfy everything to clear it, and three illegal placements mean failure'
     ]
-  },
+  ,
+    de: [
+      'Auf einem 6×6-Spielfeld braucht jeder Baum genau ein Zelt daneben',
+      'Zelte dürfen sich nicht berühren — weder waagerecht, senkrecht noch diagonal',
+      'Die Zahlen am Rand geben die Zelte in dieser Zeile bzw. Spalte an; erfüllst du alles, hast du es geschafft — 3 regelwidrige Platzierungen und du verlierst'
+    ],
+    fr: [
+      'Sur un plateau 6×6, chaque arbre a besoin d\'exactement 1 tente à côté de lui',
+      'Les tentes ne peuvent jamais se toucher, pas même en diagonale',
+      'Les nombres à l\'extérieur comptent les tentes de cette ligne/cette colonne ; satisfaites toutes les contraintes pour valider, et 3 placements illégaux signifient la défaite'
+    ]},
   'water_sort': {
     zh: [
       '试管里的颜色一层层叠着',
@@ -2448,7 +2498,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap a tube to select it, then tap another to pour the top layer across — only onto the same colour or an empty tube',
       'Get every tube down to a single colour to clear it; if nothing can move, you fail'
     ]
-  },
+  ,
+    de: [
+      'In den Reagenzgläsern stapeln sich die Farben in Schichten',
+      'Tippe ein Glas an, um es auszuwählen, dann ein anderes, um die oberste Schicht umzugießen — nur auf gleiche Farbe oder in ein leeres Glas',
+      'Hat jedes Glas am Ende nur noch eine Farbe, hast du es geschafft; geht kein Zug mehr, verlierst du'
+    ],
+    fr: [
+      'Les éprouvettes contiennent des couches de liquide coloré',
+      'Touchez une éprouvette pour la sélectionner, puis une autre pour verser la couche du dessus — uniquement sur la même couleur ou sur une éprouvette vide',
+      'Amenez chaque éprouvette à une seule couleur pour valider ; si plus rien ne peut bouger, c\'est perdu'
+    ]},
   'yajilin': {
     zh: [
       '点白格把它涂黑',
@@ -2460,7 +2520,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Arrow clues cannot be cancelled — each tells how many black cells lie in that direction',
       'Complete all four puzzles as valid loops to clear it'
     ]
-  },
+  ,
+    de: [
+      'Tippe weiße Felder an, um sie zu schwärzen',
+      'Hinweisfelder mit Pfeil lassen sich nicht aufheben — sie sagen dir, wie viele schwarze Felder in dieser Richtung liegen',
+      'Löst du alle 4 Rätsel als gültige geschlossene Schleife, hast du es geschafft'
+    ],
+    fr: [
+      'Touchez des cases blanches pour les noircir',
+      'Les cases indice à flèche ne peuvent pas être annulées — chacune indique combien de cases noires se trouvent dans cette direction',
+      'Résolvez les 4 grilles sous forme de boucles valides pour valider'
+    ]},
   'algebraic_balance': {
     zh: [
       '屏幕上一个一元一次方程，形如 a·x + b = c（也可能出现减号）',
@@ -2472,7 +2542,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Solve for x and tap it among four candidates',
       'Normal: Ten questions in all — get at least seven right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm steht eine lineare Gleichung der Form a·x + b = c (auch mit Minuszeichen möglich)',
+      'Tippe unter den 4 Kandidaten die Lösung für x an',
+      'Normal: insgesamt 10 Fragen; mindestens 7 richtig, dann hast du es geschafft; Fragenzahl und Bestehensgrenze variieren mit der Schwierigkeit'
+    ],
+    fr: [
+      'Une équation linéaire à une inconnue s\'affiche, de la forme a·x + b = c (le signe peut aussi être un moins)',
+      'Résolvez pour x et touchez la bonne réponse parmi 4 candidates',
+      'Normal : 10 questions au total — au moins 7 bonnes réponses pour valider ; le nombre de questions et le seuil de réussite varient avec la difficulté'
+    ]},
   'arithmetic_chain': {
     zh: [
       '从一个起始数出发，依次点运算符，最多 4 步',
@@ -2484,7 +2564,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Each operator you tap transforms the running value',
       'Normal: Land exactly on the target; clear 4 of the 5 stages to pass; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Starte bei einer Ausgangszahl und tippe nacheinander Operatoren an, höchstens 4 Schritte',
+      'Jeder angetippte Operator verwandelt den aktuellen Wert einmal',
+      'Normal: Lande genau auf der Zielzahl; schaffst du 4 von 5 Runden, hast du es geschafft; Fragenzahl und Bestehensgrenze variieren mit der Schwierigkeit'
+    ],
+    fr: [
+      'Partez d\'un nombre de départ et touchez les opérateurs l\'un après l\'autre, 4 étapes au maximum',
+      'Chaque opérateur touché transforme la valeur courante',
+      'Normal : tombez exactement sur le nombre cible ; réussissez 4 des 5 niveaux pour valider ; le nombre de questions et le seuil de réussite varient avec la difficulté'
+    ]},
   'balance_scale': {
     zh: [
       '左盘放着要称的物体，重量已经标出来了',
@@ -2496,7 +2586,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Load the right pan with weights yourself — tap to add one, tap again to take it back',
       'Match the weight exactly to pass; clear the level quota (4 / 5 / 7 rounds depending on difficulty), but overload the pan even once and the scale tips and you fail on the spot'
     ]
-  },
+  ,
+    de: [
+      'Auf der linken Waagschale liegt das Objekt, sein Gewicht steht bereits dabei',
+      'Die rechte Schale belegst du selbst mit Gewichten — einmal tippen legt eins auf, noch einmal tippen nimmt es zurück',
+      'Stimmt das Gewicht rechts genau mit dem Objekt überein, ist die Runde bestanden; schaffst du die Runden dieser Stufe in Folge (4 / 5 / 7 Runden), hast du es geschafft; ist die rechte Schale auch nur einmal zu schwer, kippt die Waage sofort und du verlierst direkt'
+    ],
+    fr: [
+      'L\'objet à peser est sur le plateau de gauche, son poids est indiqué',
+      'Chargez vous-même le plateau de droite — touchez pour ajouter un poids, touchez à nouveau pour le retirer',
+      'Faites correspondre le poids exactement pour réussir ; validez le quota de niveaux (4 / 5 / 7 manches selon la difficulté), mais surchargez le plateau une seule fois et la balance bascule : c\'est perdu sur-le-champ'
+    ]},
   'base_conversion_run': {
     zh: [
       '十进制和二进制、八进制、十六进制之间互相换算',
@@ -2508,7 +2608,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick one of four answers; right answers build a combo, wrong ones cost 3 seconds',
       'Get enough right to clear it (question count and time limit scale with difficulty); running out of time short of the goal fails you'
     ]
-  },
+  ,
+    de: [
+      'Rechne zwischen Dezimal und Binär, Oktal oder Hexadezimal um',
+      'Wähle eine von vier Antworten; richtige Antworten erhöhen die Punktzahl (Combo), falsche kosten 3 Sekunden',
+      'Genug richtige Antworten schaffen es (Fragenzahl und Zeitlimit variieren mit der Schwierigkeit); läuft die Zeit ab, bevor du das Ziel erreichst, verlierst du'
+    ],
+    fr: [
+      'Convertissez entre décimal et binaire, octal ou hexadécimal',
+      'Choisissez une réponse parmi 4 ; les bonnes réponses enchaînent un combo, les mauvaises coûtent 3 secondes',
+      'Obtenez assez de bonnes réponses pour valider (le nombre de questions et la limite de temps varient avec la difficulté) ; si le temps s\'épuise avant l\'objectif, c\'est perdu'
+    ]},
   'binary_code': {
     zh: [
       '给出一个目标数（十进制 1~255）',
@@ -2520,7 +2630,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Light up the eight bit switches to build it — each switch is one binary digit',
       'A correct total advances you automatically; clear 6 rounds before time runs out (the time limit scales with difficulty)'
     ]
-  },
+  ,
+    de: [
+      'Ein Ziel wird vorgegeben (dezimal 1–255)',
+      'Schalte die 8 Bitschalter ein, um sie zu bilden — jeder Schalter ist genau ein Binärbit',
+      'Stimmt die Summe, geht es automatisch weiter; schaffst du 6 Runden im Zeitlimit, hast du es geschafft (das Zeitlimit variiert mit der Schwierigkeit)'
+    ],
+    fr: [
+      'Un nombre cible apparaît, de 1 à 255 en décimal',
+      'Allumez les 8 interrupteurs pour le composer — chaque interrupteur est un bit',
+      'Un total correct vous fait avancer automatiquement ; validez 6 manches avant la fin du temps (la limite de temps varie avec la difficulté)'
+    ]},
   'binomial_match': {
     zh: [
       '给定 (a+b)ⁿ，左列是 4 个展开项 aᵏb^(n−k)，右列是打乱的 4 个系数',
@@ -2532,7 +2652,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap one on each side — a correct pairing locks in',
       'Match all four to clear it; three mistakes and you fail'
     ]
-  },
+  ,
+    de: [
+      'Gegeben ist (a+b)ⁿ: links stehen 4 Entwicklungsterme aᵏb^(n−k), rechts die 4 zugehörigen Koeffizienten in gemischter Reihenfolge',
+      'Tippe links einen und rechts einen an — passt das Paar, rastet es ein',
+      'Bringst du alle 4 Paare zusammen, hast du es geschafft; 3 Fehler und du verlierst'
+    ],
+    fr: [
+      'Avec (a+b)ⁿ, la colonne de gauche contient 4 termes du développement aᵏb^(n−k) et celle de droite leurs 4 coefficients, mélangés',
+      'Touchez un élément de chaque côté — une paire correcte se verrouille',
+      'Associez les 4 paires pour valider ; 3 erreurs et c\'est perdu'
+    ]},
   'calculation_sprint': {
     zh: [
       '加减乘除心算，一题接一题',
@@ -2544,7 +2674,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick one of four answers; right answers build a combo, wrong ones cost 3 seconds',
       'Get 15 right before time runs out (the time limit scales with difficulty); if you are short when time runs out, you fail'
     ]
-  },
+  ,
+    de: [
+      'Kopfrechnen mit Plus, Minus, Mal und Geteilt — eine Aufgabe nach der anderen',
+      'Wähle eine von vier Antworten; richtige Antworten erhöhen die Punktzahl (Combo), falsche kosten 3 Sekunden',
+      'Schaffst du 15 richtige Antworten im Zeitlimit, hast du es geschafft (das Zeitlimit variiert mit der Schwierigkeit); läuft die Zeit ab, bevor du das Ziel erreichst, verlierst du'
+    ],
+    fr: [
+      'Calcul mental — additions, soustractions, multiplications, divisions — une question après l\'autre',
+      'Choisissez une réponse parmi 4 ; les bonnes réponses enchaînent un combo, les mauvaises coûtent 3 secondes',
+      'Obtenez 15 bonnes réponses avant la fin du temps (la limite varie avec la difficulté) ; si vous êtes en dessous à l\'expiration, c\'est perdu'
+    ]},
   'collatz': {
     zh: [
       '从随机起点出发，每一步从 4 个候选里选出正确的下一项',
@@ -2556,7 +2696,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The rule is simple: halve an even number, or triple an odd one and add 1',
       'Reach 1 to clear it; three mistakes and you fail'
     ]
-  },
+  ,
+    de: [
+      'Starte bei einer zufälligen Zahl und wähle bei jedem Schritt aus 4 Kandidaten den richtigen nächsten Term',
+      'Die Regel ist einfach: eine gerade Zahl durch 2 teilen, eine ungerade mal 3 nehmen und 1 addieren',
+      'Arbeitest du dich bis zur 1 durch, hast du es geschafft; 3 Fehler und du verlierst'
+    ],
+    fr: [
+      'Partez d\'un nombre aléatoire et choisissez à chaque étape le bon terme suivant parmi 4 candidats',
+      'La règle est simple : divisez un nombre pair par 2, ou triples un nombre impair et ajoutez 1',
+      'Atteignez 1 pour valider ; 3 erreurs et c\'est perdu'
+    ]},
   'countdown_math': {
     zh: [
       '点一个数字 → 点一个运算符 → 再点一个数字，一步步算出目标数',
@@ -2568,7 +2718,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'The target sits at the top of the screen, and intermediate results carry over for the next operation',
       'Solve at least 3 before time runs out (the time limit scales with difficulty)'
     ]
-  },
+  ,
+    de: [
+      'Tippe eine Zahl an → dann einen Operator → dann noch eine Zahl, und rechne dich Schritt für Schritt zur Zielzahl',
+      'Die Zielzahl steht oben auf dem Bildschirm; Zwischenergebnisse bleiben erhalten und werden weiterverrechnet',
+      'Löst du mindestens 3 Aufgaben im Zeitlimit, hast du es geschafft (das Zeitlimit variiert mit der Schwierigkeit)'
+    ],
+    fr: [
+      'Touchez un nombre, puis un opérateur, puis un autre nombre — construisez votre chemin vers la cible',
+      'La cible est affichée en haut de l\'écran, et les résultats intermédiaires sont conservés pour l\'opération suivante',
+      'Résolvez au moins 3 avant la fin du temps (la limite varie avec la difficulté)'
+    ]},
   'crypto_arithmetic': {
     zh: [
       '一个竖式里几个字母各代表一个数字，同一个字母代表同一个数字',
@@ -2580,7 +2740,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Assign five distinct digits to the letters, keeping in mind a multi-digit number cannot start with 0',
       'Normal: Solve at least 4 of the 5 puzzles to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'In einer schriftlichen Rechnung steht jeder Buchstabe für eine Ziffer, und derselbe Buchstabe steht immer für dieselbe Ziffer',
+      'Vergib fünf verschiedene Ziffern an die fünf Buchstaben, wobei eine mehrstellige Zahl nicht mit 0 beginnen darf',
+      'Normal: löst du mindestens 4 der 5 Rätsel, hast du es geschafft; Fragenzahl und Bestehensgrenze variieren mit der Schwierigkeit'
+    ],
+    fr: [
+      'Dans une addition posée, chaque lettre représente un chiffre, et la même lettre est toujours le même chiffre',
+      'Attribuez 5 chiffres distincts aux lettres, en sachant qu\'un nombre à plusieurs chiffres ne peut pas commencer par 0',
+      'Normal : résolvez au moins 4 des 5 grilles pour valider ; le nombre de questions et le seuil de réussite varient avec la difficulté'
+    ]},
   'digit_swap_eq': {
     zh: [
       '屏幕上是几个「被交换了数字」的错误等式',
@@ -2592,7 +2762,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap two digit tiles to swap their positions',
       'Fix the equations — get at least 5 right before time runs out (the time limit scales with difficulty)'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm stehen mehrere falsche Gleichungen mit vertauschten Ziffern',
+      'Tippe zwei Ziffern-Kacheln an, um ihre Plätze zu tauschen',
+      'Mach die Gleichungen richtig; korrigierst du mindestens 5 im Zeitlimit, hast du es geschafft (das Zeitlimit variiert mit der Schwierigkeit)'
+    ],
+    fr: [
+      'Plusieurs équations fausses s\'affichent, avec des chiffres échangés',
+      'Touchez 2 tuiles de chiffres pour échanger leurs positions',
+      'Corrigez au moins 5 équations avant la fin du temps (la limite varie avec la difficulté)'
+    ]},
   'divisibility_dash': {
     zh: [
       '屏幕上一个数和一个除数',
@@ -2604,7 +2784,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Quickly decide whether it divides evenly',
       'Get at least 12 right before time runs out (the time limit scales with difficulty)'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm stehen eine Zahl und ein Divisor',
+      'Entscheide schnell, ob die Zahl ohne Rest teilbar ist oder nicht',
+      'Beantwortest du mindestens 12 im Zeitlimit richtig, hast du es geschafft (das Zeitlimit variiert mit der Schwierigkeit)'
+    ],
+    fr: [
+      'Un nombre et un diviseur apparaissent ensemble',
+      'Décidez rapidement s\'il se divise exactement',
+      'Obtenez au moins 12 bonnes réponses avant la fin du temps (la limite varie avec la difficulté)'
+    ]},
   'exponent_tower': {
     zh: [
       '屏幕上一个幂塔 a^(b^c)',
@@ -2616,7 +2806,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Work out its value and pick from four candidates',
       'Normal: Remember it stacks upward: compute b^c first, then raise a to that. Get at least 6 of 8 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm steht ein Potenzturm a^(b^c)',
+      'Berechne seinen Wert und wähle einen von 4 Kandidaten',
+      'Normal: Achte darauf, von oben nach unten zu rechnen — erst b^c, dann a mit diesem Wert potenzieren. Mindestens 6 von 8 richtig, dann hast du es geschafft; Fragenzahl und Bestehensgrenze variieren mit der Schwierigkeit'
+    ],
+    fr: [
+      'Une tour de puissances a^(b^c) s\'affiche à l\'écran',
+      'Calculez sa valeur et choisissez parmi 4 propositions',
+      'Normal : rappelez-vous qu\'elle se lit de haut en bas — calculez d\'abord b^c, puis élevez a à cette puissance. Au moins 6 bonnes réponses sur 8 pour valider ; le nombre de questions et le seuil de réussite varient avec la difficulté'
+    ]},
   'factor_finder': {
     zh: [
       '屏幕上有一个数 n，下面 12 格候选数',
@@ -2628,7 +2828,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap every factor of n; touching a non-factor costs one life',
       'Clear all 4 levels without losing your 3 lives to pass'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm steht eine Zahl n, darunter 12 Kandidaten',
+      'Tippe alle Teiler von n an; ein Nicht-Teiler kostet ein Leben',
+      'Schaffst du alle 4 Level, ohne deine 3 Leben zu verlieren, hast du es geschafft'
+    ],
+    fr: [
+      'Un nombre n s\'affiche avec 12 valeurs candidates en dessous',
+      'Touchez tous les diviseurs de n ; toucher un non-diviseur coûte une vie',
+      'Terminez les 4 niveaux sans perdre vos 3 vies pour valider'
+    ]},
   'fibonacci_merge': {
     zh: [
       '点两个相邻的格子',
@@ -2640,7 +2850,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'If their sum is also a Fibonacci number they merge into it, and a fresh number takes the other cell',
       'Merge your way up to 21 to clear it; three mistakes and you fail'
     ]
-  },
+  ,
+    de: [
+      'Tippe zwei benachbarte Felder an',
+      'Ist ihre Summe ebenfalls eine Fibonacci-Zahl, verschmelzen sie zu dieser Summe und im anderen Feld erscheint eine neue Zahl',
+      'Kombinierst du dich bis zur 21 hoch, hast du es geschafft; 3 Fehler und du verlierst'
+    ],
+    fr: [
+      'Touchez 2 cases voisines',
+      'Si leur somme est aussi un nombre de Fibonacci, elles fusionnent en cette somme et une nouvelle valeur remplit l\'autre case',
+      'Fusionnez jusqu\'à 21 pour valider ; 3 erreurs et c\'est perdu'
+    ]},
   'fraction_match': {
     zh: [
       '8 张牌两两成对，每一对是两个等值的分数（比如 1/2 和 2/4）',
@@ -2652,7 +2872,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flip two at a time; a match locks in',
       'Match all 4 pairs before time runs out (the time limit scales with difficulty); run over and you fail'
     ]
-  },
+  ,
+    de: [
+      '8 Karten bilden 4 Paare — jedes Paar sind zwei gleichwertige Brüche (z. B. 1/2 und 2/4)',
+      'Decke jeweils zwei auf; passt es, rastet das Paar ein',
+      'Findest du alle 4 Paare im Zeitlimit, hast du es geschafft (das Zeitlimit variiert mit der Schwierigkeit); läuft die Zeit ab, verlierst du'
+    ],
+    fr: [
+      '8 cartes forment 4 paires — chaque paire réunit deux fractions de même valeur, comme 1/2 et 2/4',
+      'Retournez 2 cartes à la fois ; une paire correcte se verrouille',
+      'Associez les 4 paires avant la fin du temps (la limite varie avec la difficulté) ; si le temps est écoulé, c\'est perdu'
+    ]},
   'inequality_dash': {
     zh: [
       '屏幕上一个不等式 ax + c ⋚ k',
@@ -2664,7 +2894,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Solve it into a range for x and pick one of four answers',
       'Get 8 right before time runs out (the time limit scales with difficulty); if you are short when time runs out, you fail'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm steht eine Ungleichung ax + c ⋚ k',
+      'Löse sie auf den Bereich für x hin und wähle eine von vier Antworten',
+      'Beantwortest du 8 im Zeitlimit richtig, hast du es geschafft (das Zeitlimit variiert mit der Schwierigkeit); liegst du bei Zeitablauf noch darunter, verlierst du'
+    ],
+    fr: [
+      'Une inéquation ax + c ⋚ k s\'affiche',
+      'Résolvez-la en un intervalle pour x et choisissez une réponse parmi 4',
+      'Obtenez 8 bonnes réponses avant la fin du temps (la limite varie avec la difficulté) ; si vous êtes en dessous à l\'expiration, c\'est perdu'
+    ]},
   'magic_squares': {
     zh: [
       '3×3 的幻方挖掉了 4 格，要从托盘里选数字填回去',
@@ -2676,7 +2916,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Once full, all eight lines (three rows, three columns, two diagonals) must share the same sum',
       'Clear 3 levels before time runs out (the time limit scales with difficulty); timing out or four mistakes means failure'
     ]
-  },
+  ,
+    de: [
+      'Aus einem 3×3-magischen Quadrat fehlen 4 Felder — wähle Zahlen aus der Ablage und fülle sie zurück',
+      'Ist es voll, wird geprüft, ob alle acht Linien (3 Zeilen + 3 Spalten + 2 Diagonalen) dieselbe Summe haben',
+      'Schaffst du 3 Level im Zeitlimit, hast du es geschafft (das Zeitlimit variiert mit der Schwierigkeit); Zeitablauf oder 4 Fehler und du verlierst'
+    ],
+    fr: [
+      '4 cases manquent à un carré magique 3×3 — choisissez des nombres dans la réserve pour les remplir',
+      'Une fois la grille complète, les 8 lignes (3 lignes + 3 colonnes + 2 diagonales) doivent avoir la même somme',
+      'Validez 3 niveaux avant la fin du temps (la limite varie avec la difficulté) ; un dépassement de temps ou 4 erreurs signifient la défaite'
+    ]},
   'mental_abacus': {
     zh: [
       '屏幕上一串数连着加减（像算盘上的珠子那样罗列）',
@@ -2688,7 +2938,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Work out the final result of the five-term sum in your head',
       'Pick one of four answers; get 8 right before time runs out (the time limit scales with difficulty)'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm werden Zahlen in einer Reihe addiert und subtrahiert (aufgereiht wie Perlen am Abakus)',
+      'Rechne das Endergebnis der fünf Terme im Kopf aus',
+      'Wähle eine von vier Antworten; 8 richtige im Zeitlimit, dann hast du es geschafft (das Zeitlimit variiert mit der Schwierigkeit)'
+    ],
+    fr: [
+      'Une suite de nombres s\'additionne et se soustrait d\'affilée, disposée comme les boules d\'un boulier',
+      'Calculez de tête le résultat final de cette somme de 5 termes',
+      'Choisissez une réponse parmi 4 ; obtenez 8 bonnes réponses avant la fin du temps (la limite varie avec la difficulté)'
+    ]},
   'mental_calendar': {
     zh: [
       '给一个日期（1995 到 2035 年之间的任意一天）',
@@ -2700,7 +2960,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the weekday it really fell on from the seven',
       'Get 6 right before time runs out (the time limit scales with difficulty)'
     ]
-  },
+  ,
+    de: [
+      'Ein Datum wird vorgegeben (irgendein Tag zwischen 1995 und 2035)',
+      'Wähle aus den sieben Wochentagen den, auf den es wirklich fiel',
+      'Beantwortest du 6 im Zeitlimit richtig, hast du es geschafft (das Zeitlimit variiert mit der Schwierigkeit)'
+    ],
+    fr: [
+      'Une date quelconque entre 1995 et 2035 s\'affiche',
+      'Choisissez parmi les 7 jours celui où elle tombait réellement',
+      'Obtenez 6 bonnes réponses avant la fin du temps (la limite varie avec la difficulté)'
+    ]},
   'modulo_clock': {
     zh: [
       '现在是 N 点，再过 M 小时（或者 M 小时前）是几点？',
@@ -2712,7 +2982,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Work modulo 12, so the clock wraps around',
       'Normal: Eight questions with four choices each; get at least 6 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Es ist N Uhr — wie viel Uhr ist es in M Stunden (oder vor M Stunden)?',
+      'Rechne modulo 12 — nach der 12 geht es wieder von vorn los',
+      'Normal: 8 Fragen mit je 4 Antworten; mindestens 6 richtig, dann hast du es geschafft; Fragenzahl und Bestehensgrenze variieren mit der Schwierigkeit'
+    ],
+    fr: [
+      'Il est N heures — quelle heure sera-t-il dans M heures (ou il y a M heures) ?',
+      'Calculez modulo 12 : l\'horloge revient à zéro après 12',
+      'Normal : 8 questions à 4 choix ; au moins 6 bonnes réponses pour valider ; le nombre de questions et le seuil de réussite varient avec la difficulté'
+    ]},
   'number_bonds': {
     zh: [
       '一个目标数要拆成两部分',
@@ -2724,7 +3004,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'One part is given — pick the missing part from four options',
       'Normal: Ten questions in all; get at least 8 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Eine Zielzahl muss in zwei Teile zerlegt werden',
+      'Ein Teil ist schon vorgegeben — wähle den fehlenden Teil aus vier Optionen',
+      'Normal: insgesamt 10 Fragen; mindestens 8 richtig, dann hast du es geschafft; Fragenzahl und Bestehensgrenze variieren mit der Schwierigkeit'
+    ],
+    fr: [
+      'Un nombre cible doit se décomposer en deux parties',
+      'Une partie est donnée — choisissez la partie manquante parmi 4 options',
+      'Normal : 10 questions au total ; au moins 8 bonnes réponses pour valider ; le nombre de questions et le seuil de réussite varient avec la difficulté'
+    ]},
   'numerical_estimation': {
     zh: [
       '给一个乘法、除法或百分数的算式',
@@ -2736,7 +3026,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'No need for the exact value — pick the closest estimate from four options',
       'The question count depends on difficulty (6 / 8 / 10); get about 70% right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Ein Ausdruck mit Mal, Geteilt oder Prozent wird gezeigt',
+      'Der exakte Wert ist nicht nötig — wähle aus vier Optionen die nächstliegende Schätzung',
+      'Die Fragenzahl hängt von der Schwierigkeit ab (6 / 8 / 10); etwa 70 % richtig, dann hast du es geschafft'
+    ],
+    fr: [
+      'Une expression de multiplication, de division ou de pourcentage s\'affiche',
+      'Pas besoin de la valeur exacte — choisissez l\'estimation la plus proche parmi 4 options',
+      'Le nombre de questions dépend de la difficulté (6 / 8 / 10) ; environ 70 % de bonnes réponses pour valider'
+    ]},
   'percentage_peak': {
     zh: [
       '限时内连答百分比题：求百分之几、或者求占比（时限随难度变化）',
@@ -2748,7 +3048,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Four choices each time',
       'Get 12 right to clear it; when the clock runs out short of that, you fail'
     ]
-  },
+  ,
+    de: [
+      'Beantworte im Zeitlimit fortlaufend Prozentaufgaben: einen Prozentsatz berechnen oder den Anteil ermitteln (das Zeitlimit variiert mit der Schwierigkeit)',
+      'Jeweils eine von vier Antworten',
+      '12 richtige Antworten, dann hast du es geschafft; läuft die Zeit ab, bevor du das Ziel erreichst, verlierst du'
+    ],
+    fr: [
+      'Enchaînez les questions de pourcentage avant la fin du temps — trouvez un pourcentage, ou trouvez la part (la limite varie avec la difficulté)',
+      '4 choix à chaque fois',
+      'Obtenez 12 bonnes réponses pour valider ; si le temps s\'épuise avant, c\'est perdu'
+    ]},
   'algebraic_inequality_solver': {
     zh: [
       '屏幕上一个一元一次不等式',
@@ -2760,7 +3070,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Work out its solution set and pick the right one from four',
       'The number of questions scales with difficulty (10 on Normal); get about seven in ten right to clear it'
     ]
-  },
+  ,
+    de: [
+      'Auf dem Bildschirm steht eine lineare Ungleichung',
+      'Bestimme ihre Lösungsmenge und tippe die richtige der 4 Lösungsmengen an',
+      'Die Fragenzahl variiert mit der Schwierigkeit (normal 10); etwa 70 % richtig, dann hast du es geschafft'
+    ],
+    fr: [
+      'Une inéquation linéaire à une inconnue s\'affiche',
+      'Calculez son ensemble de solutions et touchez le bon parmi 4',
+      'Le nombre de questions varie avec la difficulté (10 en normal) ; environ 7 bonnes réponses sur 10 pour valider'
+    ]},
   'base_shift': {
     zh: [
       'b 进制下把一个数「左移 k 位」，也就是末尾添上 k 个 0',
@@ -2772,7 +3092,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick its decimal value: appending k zeros multiplies it by b to the k-th power',
       'Normal: Four choices, ten questions; get at least 7 right to clear it, but three wrong answers and you fail; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Im System zur Basis b wird eine Zahl „um k Stellen nach links verschoben“, also werden am Ende k Nullen (0) angehängt',
+      'Wähle ihren Dezimalwert — k angehängte Nullen (0) bedeuten Multiplikation mit b hoch k',
+      'Normal: vier Antworten, 10 Fragen; mindestens 7 richtig, dann hast du es geschafft; aber 3 falsche Antworten und du verlierst; Fragenzahl und Bestehensgrenze variieren mit der Schwierigkeit'
+    ],
+    fr: [
+      'Un nombre en base b est décalé de k positions vers la gauche — on ajoute k 0 à la fin',
+      'Choisissez sa valeur décimale : ajouter k 0 revient à multiplier par b puissance k',
+      'Normal : 4 choix, 10 questions ; au moins 7 bonnes réponses pour valider, mais 3 erreurs et c\'est perdu ; le nombre de questions et le seuil de réussite varient avec la difficulté'
+    ]},
   'binary_matrix_rank': {
     zh: [
       '给一个 4×4 的 0/1 矩阵',
@@ -2784,7 +3114,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Find its rank over GF(2) — the number of non-zero rows after Gaussian elimination',
       'Normal: Over GF(2) elimination is just bitwise XOR; four choices, eight questions, get at least 6 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Eine 4×4-Matrix aus 0 und 1 wird gezeigt',
+      'Bestimme ihren Rang über GF(2) (mod 2) — die Zahl der Nicht-Null-Zeilen nach dem Gauß-Verfahren',
+      'Normal: Über GF(2) ist das Eliminieren entlang einer Spalte einfach bitweises XOR; vier Antworten, 8 Fragen, mindestens 6 richtig, dann hast du es geschafft; Fragenzahl und Bestehensgrenze variieren mit der Schwierigkeit'
+    ],
+    fr: [
+      'Une matrice 4×4 de 0/1 s\'affiche',
+      'Trouvez son rang modulo 2 (GF(2)) — le nombre de lignes non nulles après élimination de Gauss',
+      'Normal : modulo 2, l\'élimination n\'est qu\'un XOR bit à bit ; 4 choix, 8 questions, au moins 6 bonnes réponses pour valider ; le nombre de questions et le seuil de réussite varient avec la difficulté'
+    ]},
   'binary_scale_balance': {
     zh: [
       '右盘只有 1、2、4、8、16、32、64 各一枚砝码',
@@ -2796,7 +3136,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Each is “in = 1, out = 0”; set the switches so the total matches the object exactly',
       'Clear the level quota in a row (4 / 6 / 8 rounds depending on difficulty); overload any one of them and the scale tips and you fail at once'
     ]
-  },
+  ,
+    de: [
+      'Auf der rechten Schale liegt je ein Gewicht von 1, 2, 4, 8, 16, 32 und 64',
+      'Jedes gilt als „drin = 1, draußen = 0“ — stelle die Schalter so, dass die Summe genau dem Objektgewicht entspricht',
+      'Schaffst du die Runden dieser Stufe in Folge (4 / 6 / 8 Runden), hast du es geschafft; ist auch nur eine davon zu schwer, kippt die Waage sofort und du verlierst direkt'
+    ],
+    fr: [
+      'Le plateau de droite ne contient qu\'un poids de chaque : 1, 2, 4, 8, 16, 32 et 64',
+      'Chacun « posé = 1, absent = 0 » ; basculez les interrupteurs pour que le total corresponde exactement à l\'objet',
+      'Validez le quota de niveaux d\'affilée (4 / 6 / 8 manches selon la difficulté) ; surchargez-en un seul et la balance bascule, c\'est perdu immédiatement'
+    ]},
   'common_denominator': {
     zh: [
       '给两个分数',
@@ -2808,7 +3158,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick their least common denominator — the lcm, which is the two denominators multiplied and divided by their gcd',
       'Normal: Four choices, and the converted fractions are shown afterwards; get at least 6 of 8 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Zwei Brüche werden gezeigt',
+      'Wähle ihren kleinsten gemeinsamen Nenner — das kgV, also beide Nenner multipliziert und durch den ggT geteilt',
+      'Normal: vier Antworten, danach werden die erweiterten Brüche gleich mit angezeigt; mindestens 6 von 8 richtig, dann hast du es geschafft; Fragenzahl und Bestehensgrenze variieren mit der Schwierigkeit'
+    ],
+    fr: [
+      'Deux fractions s\'affichent',
+      'Choisissez leur plus petit dénominateur commun (le PPCM = le produit des deux dénominateurs ÷ leur PGCD)',
+      'Normal : 4 choix, et les fractions converties s\'affichent ensuite ; au moins 6 bonnes réponses sur 8 pour valider ; le nombre de questions et le seuil de réussite varient avec la difficulté'
+    ]},
   'fraction_matcher': {
     zh: [
       '给出一个分数',
@@ -2820,7 +3180,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pick the fraction among four that equals it, like 1/2 and 2/4',
       'Normal: Eight questions in all; get at least 6 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Ein Bruch wird vorgegeben',
+      'Wähle unter vier Brüchen den gleichwertigen (z. B. 1/2 und 2/4)',
+      'Normal: insgesamt 8 Fragen; mindestens 6 richtig, dann hast du es geschafft; Fragenzahl und Bestehensgrenze variieren mit der Schwierigkeit'
+    ],
+    fr: [
+      'Une fraction s\'affiche',
+      'Parmi 4 fractions, choisissez celle qui lui est égale, comme 1/2 et 2/4',
+      'Normal : 8 questions au total ; au moins 6 bonnes réponses pour valider ; le nombre de questions et le seuil de réussite varient avec la difficulté'
+    ]},
   'fractional_pizza': {
     zh: [
       '题目给出一个分数',
@@ -2832,7 +3202,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Light up that many pizza slices and press confirm to check',
       'The number of rounds depends on difficulty (4 easy, 6 normal, 8 hard) — reach the pass line of 3, 5 or 7 to clear it'
     ]
-  },
+  ,
+    de: [
+      'Eine Aufgabe gibt einen Bruch vor',
+      'Zünde entsprechend viele Pizzastücke an und tippe zur Prüfung auf „Bestätigen“',
+      'Die Rundenzahl hängt von der Schwierigkeit ab (leicht 4 / normal 6 / schwer 8); erreichst du die Bestehensgrenze (3 / 5 / 7), hast du es geschafft'
+    ],
+    fr: [
+      'Une fraction est donnée',
+      'Allumez autant de parts de pizza que cette fraction l\'indique, puis appuyez sur « confirmer » pour valider',
+      'Le nombre de manches dépend de la difficulté (4 en facile / 6 en normal / 8 en difficile) — atteignez le seuil de réussite de 3, 5 ou 7 pour valider'
+    ]},
   'inequality_balance_ops': {
     zh: [
       '天平两边各是一个算式',
@@ -2844,7 +3224,17 @@ export const HOW_TO: Record<string, HowTo> = {
       'Compare them and pick the correct <, = or >',
       'Normal: Eight questions in all; get at least 6 right to clear it; the question count and pass line scale with difficulty'
     ]
-  },
+  ,
+    de: [
+      'Auf jeder Seite der Waage steht ein Ausdruck',
+      'Vergleiche sie und wähle das richtige <, = oder >',
+      'Normal: insgesamt 8 Fragen; mindestens 6 richtig, dann hast du es geschafft; Fragenzahl und Bestehensgrenze variieren mit der Schwierigkeit'
+    ],
+    fr: [
+      'Chaque plateau de la balance porte une expression',
+      'Comparez-les et choisissez le bon signe <, = ou >',
+      'Normal : 8 questions au total ; au moins 6 bonnes réponses pour valider ; le nombre de questions et le seuil de réussite varient avec la difficulté'
+    ]},
   'matrix_multiplier': {
     zh: [
       '给两个 2×2 矩阵 A 和 B',
