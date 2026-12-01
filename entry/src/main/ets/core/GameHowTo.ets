@@ -73,6 +73,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca una gema y luego una de sus vecinas: las dos intercambian su sitio',
       'Si tras el cambio se alinean 3 o más del mismo color, desaparecen; cada gema son +10 y las cadenas suben el multiplicador',
       'Consigue 600 puntos en 20 jugadas (Normal) para superar el nivel'
+    ],
+    it: [
+      'Tocca una gemma, poi una che le sta accanto: le due si scambiano di posto',
+      'Dopo lo scambio, 3 o più gemme dello stesso colore in fila spariscono; ogni gemma vale +10 e più concateni, più il moltiplicatore sale',
+      'Superi il livello arrivando a 600 punti entro 20 mosse (difficoltà Normale)'
+    ],
+    pt: [
+      'Toque em uma gema e depois em uma gema vizinha: as duas trocam de lugar',
+      'Depois da troca, 3 ou mais gemas da mesma cor alinhadas somem; cada gema eliminada vale +10 e sequências encadeadas multiplicam',
+      'Atingir 600 pontos em 20 jogadas (dificuldade Normal) conclui o nível'
     ]},
   'g2048': {
     zh: [
@@ -101,6 +111,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Desliza el tablero en las cuatro direcciones: todas las fichas numéricas se desplazan a la vez hacia allí',
       'Dos fichas con el mismo número se fusionan en una al chocar y doblan su valor',
       'Después de cada jugada válida aparece un 2 o un 4 en una casilla vacía al azar'
+    ],
+    it: [
+      'Scorri il tabellone in una delle quattro direzioni: tutte le tessere scivolano insieme da quella parte',
+      'Quando due tessere con lo stesso numero si scontrano si fondono in una sola, raddoppiando il valore',
+      'Dopo ogni mossa valida compare un nuovo 2 o 4 in una casella vuota a caso'
+    ],
+    pt: [
+      'Deslize o dedo nas quatro direções sobre o tabuleiro: todas as peças numéricas se movem juntas para esse lado',
+      'Quando duas peças com o mesmo número se encontram, elas viram uma só e o número dobra',
+      'Depois de cada jogada válida, surge um 2 ou um 4 numa casa vazia aleatória'
     ]},
   'breakout': {
     zh: [
@@ -128,6 +148,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mantén el dedo en la pantalla y arrastra en horizontal: la paleta sigue tu dedo',
       'El punto de la paleta donde golpea la bola decide el ángulo con que rebota',
       'Rompe los 40 ladrillos (5 filas × 8 columnas) para ganar; si la bola cae por debajo, pierdes'
+    ],
+    it: [
+      'Tieni il dito sullo schermo e trascina di lato: la racchetta segue il dito',
+      'Il punto in cui la palla colpisce la racchetta decide l\'angolo con cui rimbalza',
+      'Vinci svuotando tutti i 40 mattoni (5 righe × 8 colonne); se la palla cade in fondo, perdi'
+    ],
+    pt: [
+      'Mantenha o dedo na tela e arraste para os lados: a raquete acompanha o seu dedo',
+      'O ponto em que a bola bate na raquete define o ângulo com que ela volta',
+      'Destruir os 40 tijolos (5 linhas × 8 colunas) é a vitória; se a bola cair até o fundo, você perde'
     ]},
   'bubble_shooter': {
     zh: [
@@ -155,6 +185,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca cualquier columna del muro de burbujas y la burbuja cargada sube por esa columna',
       'Se detiene justo debajo de la burbuja más baja de allí; si junta 3 o más del mismo color, estallan juntas',
       'Cada burbuja son 10 puntos y un grupo entero suma +50 extra; si te quedas sin disparos antes de vaciar el muro, pierdes'
+    ],
+    it: [
+      'Tocca una qualsiasi colonna della parete di bolle: la bolla caricata in basso sale lungo quella colonna',
+      'Si ferma subito sotto la bolla più bassa di lì; se attorno al punto di arrivo si toccano 3 o più bolle dello stesso colore, scoppiano insieme',
+      'Ogni bolla scoppiata vale 10 punti, più 50 per il gruppo; se finisci i tiri prima di svuotare la parete, perdi'
+    ],
+    pt: [
+      'Toque em qualquer coluna da parede de bolhas: a bolha carregada na base sobe por essa coluna',
+      'Ela para logo abaixo da bolha mais baixa dali; se 3 ou mais bolhas da mesma cor se encostarem no ponto de parada, estouram juntas',
+      'Cada bolha vale 10 pontos e um grupo estourado rende +50; se os disparos acabarem antes de limpar a parede, você perde'
     ]},
   'compound_connect': {
     zh: [
@@ -182,6 +222,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Empieza en la esquina superior izquierda y toca casillas vecinas para alargar la línea (solo arriba, abajo, izquierda o derecha desde su extremo)',
       'Para llegar al final hay que cumplir las dos condiciones a la vez: los números del camino suman el objetivo y las jugadas no pasan del límite',
       'Toca la última casilla otra vez para deshacer una jugada; tienes un máximo de 5 intentos fallidos por partida'
+    ],
+    it: [
+      'Parti dall\'angolo in alto a sinistra e tocca le caselle vicine per allungare la linea (puoi solo proseguire in su, in giù, a sinistra o a destra dalla sua estremità)',
+      'Per arrivare in fondo devi soddisfare due condizioni insieme: la somma delle cifre lungo il percorso deve dare il valore obiettivo e il numero di mosse deve restare entro il limite',
+      'Tocca di nuovo l\'ultima casella per annullare una mossa; hai al massimo 5 tentativi falliti per partita'
+    ],
+    pt: [
+      'Comece no canto superior esquerdo e toque em casas vizinhas para esticar a linha (só para cima, para baixo, para a esquerda ou para a direita da ponta atual)',
+      'Para chegar ao fim é preciso cumprir duas condições ao mesmo tempo: a soma dos números do caminho tem de dar o valor-alvo e o número de jogadas não pode passar do limite',
+      'Toque de novo na última casa para desfazer uma jogada; você tem no máximo 5 tentativas falhas por rodada'
     ]},
   'connect_four': {
     zh: [
@@ -209,6 +259,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca cualquier columna y tu 🔴 cae en el hueco libre más bajo de esa columna',
       'La máquina responde al instante con un 🟡; jugáis por turnos',
       'Gana quien alinee cuatro primero (en horizontal, vertical o diagonal); si el tablero se llena sin un cuatro, pierdes'
+    ],
+    it: [
+      'Tocca una colonna qualsiasi e il tuo 🔴 cade nello spazio libero più in basso di quella colonna',
+      'Poi il computer risponde subito con un 🟡; si gioca a turni',
+      'Vince chi allinea per primo quattro pedine (in orizzontale, in verticale o in diagonale); se il tabellone si riempie senza quattro in fila, perdi tu'
+    ],
+    pt: [
+      'Toque em qualquer coluna e o seu 🔴 cai na casa vazia mais baixa dela',
+      'O computador responde na hora com um 🟡; vocês jogam alternadamente',
+      'Ganha quem primeiro alinhar quatro (na horizontal, na vertical ou na diagonal); se o tabuleiro encher sem quatro em linha, o empate conta como derrota'
     ]},
   'continuous_recognition': {
     zh: [
@@ -236,6 +296,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Van apareciendo figuras una tras otra; decide si ya la habías visto antes',
       'El número de preguntas y la marca para superar el nivel cambian con la dificultad; supéralo alcanzando la precisión exigida',
       'Con 6 fallos acumulados pierdes'
+    ],
+    it: [
+      'Le figure compaiono una dopo l\'altra: devi capire se quella appena vista è già comparsa prima',
+      'Il numero di domande e la soglia di superamento cambiano con la difficoltà; passi il livello raggiungendo la precisione richiesta',
+      'Dopo 6 risposte sbagliate in totale hai perso'
+    ],
+    pt: [
+      'As formas aparecem uma após outra na tela: você decide se aquela já tinha aparecido há pouco',
+      'O número de perguntas e a meta de aprovação variam com a dificuldade; acertar dentro da taxa exigida conclui o nível',
+      '6 respostas erradas acumuladas e você perde'
     ]},
   'doodle_jump': {
     zh: [
@@ -263,6 +333,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Al caer sobre una plataforma rebotas solo, sin botón de salto',
       'Usa los botones ◀ ▶ de la pantalla para desplazarte a los lados y buscar la siguiente plataforma',
       'Llega a la altura marcada con GOAL para superar el nivel; si caes por debajo de la pantalla, se acaba'
+    ],
+    it: [
+      'Appena tocchi una piattaforma vieni rimbalzato in alto da solo, non serve premere per saltare',
+      'Usa ◀ ▶ sullo schermo per spostarti a destra e a sinistra e cercare la piattaforma successiva',
+      'Passi il livello arrivando all\'altezza segnata GOAL; se cadi oltre il bordo inferiore dello schermo, è finita'
+    ],
+    pt: [
+      'Pousar numa plataforma faz você quicar sozinho: não existe botão de pular',
+      'Use os botões ◀ ▶ da tela para deslizar para os lados e alcançar a próxima plataforma',
+      'Chegar à altura marcada com GOAL conclui o nível; cair pela parte de baixo da tela encerra a partida'
     ]},
   'block_escape': {
     zh: [
@@ -290,6 +370,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca un bloque para seleccionarlo y luego pulsa ← ↑ ↓ → para empujarlo una casilla en su propio eje (el coche solo avanza a lo largo)',
       'El objetivo es sacar el 🚗 por la salida del borde derecho',
       'Si llevas demasiadas jugadas puedes reiniciar; «rendirse» también termina la partida'
+    ],
+    it: [
+      'Prima tocca un blocco per selezionarlo, poi usa ← ↑ ↓ → per spingerlo di una casella lungo il suo asse (l\'auto si muove solo nel senso della lunghezza)',
+      'L\'obiettivo è portare la 🚗 fuori dall\'uscita sul bordo destro',
+      'Se hai fatto troppe mosse puoi ricominciare; anche «arrenditi» chiude la partita'
+    ],
+    pt: [
+      'Toque num bloco para selecioná-lo e use ← ↑ ↓ → para empurrá-lo uma casa no próprio eixo (o carro só anda no sentido do comprimento)',
+      'O objetivo é levar o 🚗 até a saída na borda direita',
+      'Se as jogadas se acumularem, você pode recomeçar; “Desistir” também encerra a partida'
     ]},
   'continuous_paired_associate': {
     zh: [
@@ -317,6 +407,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Primero ves las parejas de esta ronda (4 en Normal; cada elemento de la izquierda va con uno de la derecha); memorízalas y toca «memorizado» para empezar',
       'Después llegan las preguntas de la ronda seguidas (8 en Normal): te muestran el elemento de la izquierda y eliges su pareja entre 4 de la derecha',
       'Con 3 fallos pierdes; responde toda la ronda (8 en Normal) para superar el nivel'
+    ],
+    it: [
+      'Prima vedi le coppie di questo livello (4 in Normale; ogni elemento di sinistra ha il suo abbinato a destra): memorizzale, poi tocca «ho capito» per iniziare',
+      'Poi arrivano tutte di fila le domande del livello (8 in Normale): ti viene mostrato l\'elemento di sinistra e devi sceglierne l\'abbinato tra 4 elementi di destra',
+      'Con 3 risposte sbagliate durante la prova fallisci; rispondi a tutte le domande del livello (8 in Normale) per superarlo'
+    ],
+    pt: [
+      'Primeiro você vê os pares desta rodada (4 no Normal, cada item da esquerda ligado a um da direita); memorize e toque em “memorizei” para começar',
+      'Depois vêm as perguntas da rodada (8 no Normal): mostram o item da esquerda e você escolhe, entre 4 itens da direita, o que formava o par',
+      '3 erros e você falha; responder a rodada inteira (8 no Normal) conclui o nível'
     ]},
   'double_trouble': {
     zh: [
@@ -344,6 +444,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dos tareas a la vez en una pantalla: a la izquierda aritmética, a la derecha nombrar colores',
       'La tarea de color muestra una palabra cuyo significado no coincide con la tinta (por ejemplo «rojo» escrito en verde): toca el color de la tinta, no la palabra',
       'Hay que acertar las dos para pasar cada ronda; con 3 fallos pierdes todas las vidas y aguantar 8 rondas supera el nivel'
+    ],
+    it: [
+      'Due compiti insieme sullo stesso schermo: l\'aritmetica a sinistra, i colori a destra',
+      'Nel compito sui colori compare una parola il cui significato non torna con l\'inchiostro (per esempio «rosso» scritto in verde): devi toccare il colore dell\'inchiostro, non la parola',
+      'Bisogna azzeccarli entrambi per superare un round; 3 errori e le vite finiscono, sopravvivi a 8 round per superare il livello'
+    ],
+    pt: [
+      'Duas tarefas ao mesmo tempo na mesma tela: contas à esquerda, cores à direita',
+      'A tarefa de cor mostra uma palavra cujo sentido briga com a tinta (por exemplo “vermelho” escrito em verde): você toca na cor da tinta, não na palavra',
+      'Só passa a rodada quem acerta as duas; 3 erros acabam com as vidas, e aguentar 8 rodadas conclui o nível'
     ]},
   'dual_mirror': {
     zh: [
@@ -371,6 +481,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dos tableros de luces de 4×4: un toque cambia una casilla en los dos tableros, en posiciones simétricas',
       'Si tocas la casilla (fila, columna) del tablero izquierdo, cambian a la vez esa casilla y su reflejo en el derecho; al revés pasa lo mismo',
       'El objetivo es apagar todas las luces de los dos tableros; si te quedas sin jugadas antes, pierdes'
+    ],
+    it: [
+      'Due pannelli di luci 4×4: un tocco inverte una casella su entrambi i pannelli, in posizioni speculari',
+      'Tocchi una casella del pannello sinistro e si inverte insieme alla sua speculare sul pannello destro; vale anche al contrario',
+      'L\'obiettivo è spegnere tutte le luci di entrambi i pannelli; se finisci le mosse prima, perdi'
+    ],
+    pt: [
+      'Dois painéis de luz 4×4: cada toque alterna uma casa nos dois painéis ao mesmo tempo, em posições espelhadas',
+      'Tocar na casa (linha, coluna) do painel da esquerda alterna essa casa e a casa espelhada no painel da direita; o contrário vale igual',
+      'O objetivo é apagar todas as luzes dos dois painéis; se as jogadas acabarem antes disso, você perde'
     ]},
   'flappy': {
     zh: [
@@ -398,6 +518,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cada toque da un impulso hacia arriba; si dejas de tocar, caes',
       'Pasa entre los tubos; si tocas uno o el suelo, se acaba',
       'Supera el número de tubos indicado para pasar el nivel'
+    ],
+    it: [
+      'Ogni tocco dà una spinta verso l\'alto; se non tocchi continui a cadere',
+      'Passa tra i tubi: toccare un tubo o il suolo chiude la partita',
+      'Passi il livello attraversando il numero di tubi richiesto'
+    ],
+    pt: [
+      'Cada toque dá um impulso para cima; sem tocar, você cai sem parar',
+      'Passe pelos canos um a um; encostar num cano ou no chão encerra a partida',
+      'Atravessar o número exigido de canos conclui o nível'
     ]},
   'freecell': {
     zh: [
@@ -425,6 +555,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dos palos, del A al 8, 16 cartas en total; los huecos de «casa» de arriba a la derecha las recogen en orden A→8',
       'En una columna solo puede ir una carta justo una unidad mayor (negro y rojo alternan solos); las 4 celdas libres guardan 1 carta cada una',
       'Pon los dos palos en su sitio para superar el nivel; si ya no se puede mover nada, pierdes'
+    ],
+    it: [
+      'Due semi, dall\'A all\'8, 16 carte in tutto; gli slot «casa» in alto a destra le raccolgono in ordine A→8',
+      'In colonna una carta può stare solo su una che sia esattamente di un grado più alta (nero e rosso si alternano da soli); le 4 celle libere tengono 1 carta ciascuna',
+      'Porta entrambi i semi a casa per superare il livello; se non si può più muovere niente, hai perso'
+    ],
+    pt: [
+      'Dois naipes, de A a 8, 16 cartas ao todo; as casas “lar” no canto superior direito recolhem as cartas na ordem A→8',
+      'Nas colunas, uma carta só pode ficar sobre outra exatamente um valor maior (preto e vermelho se alternam naturalmente); as 4 casas livres guardam 1 carta cada',
+      'Recolher os dois naipes completos conclui o nível; se nenhuma jogada sobrar, você perde'
     ]},
   'reflex_tap': {
     zh: [
@@ -452,6 +592,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En cuanto se ilumine un punto en la pantalla, tócalo al instante',
       'El número de rondas depende de la dificultad (6 / 8 / 10); se registran tu media de reacción y tu mejor tiempo',
       'Supera el nivel con una media por debajo de 550 ms y como máximo 2 toques fallidos'
+    ],
+    it: [
+      'Appena un puntino si accende sullo schermo, toccalo subito',
+      'Il numero di round dipende dalla difficoltà (6 / 8 / 10); vengono calcolati il tempo di reazione medio e il migliore',
+      'Superi il livello con una media sotto 550ms e non più di 2 tocchi a vuoto'
+    ],
+    pt: [
+      'Assim que um ponto acender na tela, toque nele na hora',
+      'O número de rodadas depende da dificuldade (6 / 8 / 10), e o seu tempo médio e o melhor tempo são registrados',
+      'Tempo médio abaixo de 550ms e no máximo 2 toques fora concluem o nível'
     ]},
   'choice_reaction_time': {
     zh: [
@@ -479,6 +629,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En cuanto aparezca un número, decide si es impar o par y pulsa «Impar» o «Par»',
       'El número de preguntas cambia con la dificultad; se registra tu tiempo medio de reacción',
       'Supera el nivel con una media por debajo de 900 ms y como máximo 1 fallo'
+    ],
+    it: [
+      'Appena compare un numero, decidi subito se è pari o dispari e premi «pari» o «dispari»',
+      'Il numero di domande cambia con la difficoltà; viene calcolato il tempo di reazione medio',
+      'Superi il livello con una media sotto 900ms e non più di 1 risposta sbagliata'
+    ],
+    pt: [
+      'Assim que um número aparecer, decida na hora se ele é ímpar ou par e toque em Ímpar ou Par',
+      'O número de rodadas varia com a dificuldade; o seu tempo médio de reação é registrado',
+      'Média abaixo de 900ms e no máximo 1 erro concluem o nível'
     ]},
   'odd_even_flash': {
     zh: [
@@ -506,6 +666,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un número parpadea y desaparece; decide si era impar o par',
       'El destello dura cada vez menos, así que las rondas tardías cuestan más',
       'Normal: 18 preguntas en total; con 13 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Il numero lampeggia sullo schermo e sparisce: devi capire se era pari o dispari',
+      'Il lampo dura sempre meno, quindi più vai avanti più diventa difficile vederlo',
+      'Livello Normale: 18 domande in tutto, superi con almeno 13 risposte giuste; il numero di domande e la soglia di superamento cambiano con la difficoltà'
+    ],
+    pt: [
+      'O número pisca na tela e some: você decide se ele era ímpar ou par',
+      'O tempo de exibição encurta cada vez mais, e no fim fica difícil enxergar',
+      'No Normal: 18 perguntas ao todo, e pelo menos 13 certas concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'go_no_go': {
     zh: [
@@ -533,6 +703,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca cuando la luz esté en verde; con el rojo aguanta y no toques',
       'Tocar en rojo es una falsa alarma y resta',
       'Normal: supera el nivel con 17 o más aciertos de 20 intentos y como máximo 1 falsa alarma; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Quando compare la luce verde tocca in fretta; quando compare la rossa devi trattenerti e non toccare',
+      'Toccare sul rosso è un falso allarme e ti penalizza',
+      'Livello Normale: superi con almeno 17 risposte giuste su 20 prove e non più di 1 falso allarme; il numero di prove e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Toque quando a luz verde aparecer; no vermelho, segure a mão e não toque',
+      'Tocar no vermelho é toque errado e desconta pontos',
+      'No Normal: pelo menos 17 acertos em 20 tentativas e no máximo 1 toque errado concluem o nível; o número de provas e a meta variam com a dificuldade'
     ]},
   'stop_signal': {
     zh: [
@@ -560,6 +740,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Casi todas las rondas dicen «ya»: toca en cuanto lo veas',
       'De vez en cuando aparece una señal roja de stop, y tocar ahí es un error',
       'El número de rondas y la marca cambian con la dificultad (8/12/16 rondas, unas siete de cada diez), y hace falta una media de reacción en las de «ya» por debajo de 800 ms'
+    ],
+    it: [
+      'La maggior parte dei round è «via»: tocca appena lo vedi',
+      'Ogni tanto compare il segnale rosso di stop: in quel momento premere è un errore',
+      'Il numero di round e la soglia cambiano con la difficoltà (8/12/16 round, circa il 70%), e serve un tempo di reazione medio ai «via» sotto 800ms'
+    ],
+    pt: [
+      'Na maioria das rodadas o sinal é “vai”: toque assim que aparecer',
+      'De vez em quando acende o vermelho, e tocar nesse momento é erro',
+      'O número de rodadas e a meta variam com a dificuldade (8/12/16 rodadas, cerca de 70%), e a reação média nas de “vai” precisa ficar abaixo de 800ms'
     ]},
   'vigilance_task': {
     zh: [
@@ -587,6 +777,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Los símbolos parpadean uno tras otro; toca el botón solo cuando veas ◆',
       'Con cualquier otro símbolo tienes que aguantarte: si tocas, es una falsa alarma',
       'Superas el nivel con bastantes aciertos y pocas falsas alarmas (el número de estímulos y la marca cambian con la dificultad)'
+    ],
+    it: [
+      'I simboli lampeggiano uno dopo l\'altro; tocca il pulsante solo quando vedi ◆',
+      'Con gli altri simboli devi trattenerti: toccare è un falso allarme',
+      'Superi il livello con abbastanza centri e pochi falsi allarmi (il numero di stimoli e la soglia cambiano con la difficoltà)'
+    ],
+    pt: [
+      'Os símbolos piscam um após outro; só toque no botão quando aparecer ◆',
+      'Com qualquer outro símbolo, segure a mão: tocar conta como alarme falso',
+      'Acertos suficientes e poucos alarmes falsos concluem o nível (o número de estímulos e a meta variam com a dificuldade)'
     ]},
   'stroop_test': {
     zh: [
@@ -614,6 +814,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparece una palabra de color impresa en otro color (por ejemplo «rojo» escrito en verde)',
       'Hay que responder por el color de la tinta, no por lo que dice la palabra',
       'Normal: supera el nivel con 10 o más aciertos de 12; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Sullo schermo compare una parola di colore, stampata però in un altro colore (per esempio la parola «rosso» stampata in verde)',
+      'Devi rispondere con il colore dell\'inchiostro, non con quello che c\'è scritto',
+      'Livello Normale: 12 domande, superi con almeno 10 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Na tela aparece uma palavra de cor impressa em outra cor (por exemplo “vermelho” em tinta verde)',
+      'Responda pela cor da tinta, não pelo que a palavra diz',
+      'No Normal: pelo menos 10 acertos em 12 perguntas concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'reverse_stroop': {
     zh: [
@@ -641,6 +851,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El mismo tipo de palabra, con significado y tinta en desacuerdo, pero esta vez al revés',
       'Hay que responder por lo que dice la palabra, no por el color de la tinta',
       'Normal: supera el nivel con 10 o más aciertos de 12 y una media por debajo de 1800 ms; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Sempre parole in cui significato e inchiostro non coincidono, ma questa volta al contrario',
+      'Devi rispondere con quello che dice la parola, non con il colore dell\'inchiostro',
+      'Livello Normale: 12 domande, superi con almeno 10 risposte giuste e una media sotto 1800ms; il numero di domande e la soglia variano con la difficoltà'
+    ],
+    pt: [
+      'O mesmo tipo de palavra, com sentido e tinta em conflito, mas agora ao contrário',
+      'Responda pelo que a palavra diz, não pela cor da tinta',
+      'No Normal: pelo menos 10 acertos em 12 e média abaixo de 1800ms concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'stroop_number_size': {
     zh: [
@@ -668,6 +888,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparece un número, pero el tamaño de la letra despista a propósito (los pequeños enormes y los grandes diminutos)',
       'Fíjate solo en el número: ¿es mayor o menor que 5?',
       'Normal: supera el nivel con 10 o más aciertos de 12; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Compare una cifra, ma la sua dimensione è fatta apposta per confonderti (i valori piccoli stampati grandi, i grandi stampati piccoli)',
+      'Guarda solo il numero: è maggiore o minore di 5?',
+      'Livello Normale: 12 domande, superi con almeno 10 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Um número aparece, mas o tamanho da fonte atrapalha de propósito (valores pequenos enormes, valores grandes minúsculos)',
+      'Ignore o tamanho: julgue só o valor, se ele é maior ou menor que 5',
+      'No Normal: pelo menos 10 acertos em 12 perguntas concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'color_word_match_up': {
     zh: [
@@ -695,6 +925,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Juicio tipo Stroop entre significado y color de la tinta, y la pregunta alterna entre las dos cosas',
       'Lee bien si te preguntan por la palabra o por la tinta, y luego mira las opciones',
       'El número de preguntas y la marca cambian con la dificultad; con 6 fallos pierdes'
+    ],
+    it: [
+      'Giudizi tipo Stroop su significato contro colore dell\'inchiostro, con le due domande che si alternano',
+      'Leggi bene se la domanda chiede la parola o l\'inchiostro, poi scegli',
+      'Il numero di domande e la soglia cambiano con la difficoltà; con 6 errori hai perso'
+    ],
+    pt: [
+      'Julgamento estilo Stroop entre o sentido da palavra e a cor da tinta, com as duas perguntas se alternando',
+      'Leia com atenção se a pergunta é sobre a palavra ou sobre a tinta, e só então olhe as opções',
+      'O número de perguntas e a meta variam com a dificuldade; 6 erros e você perde'
     ]},
   'dynamic_salience': {
     zh: [
@@ -722,6 +962,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Entre muchos cuadrados de la pantalla uno se ilumina; tócalo para sumar',
       'Cuando lo aciertas, se cambia de sitio y vuelve a iluminarse',
       'Superas el nivel con suficientes aciertos (el tiempo límite y el número de aciertos exigido cambian con la dificultad); los toques equivocados no quitan tiempo, pero se cuentan'
+    ],
+    it: [
+      'Tra tanti quadrati sullo schermo uno si illumina: toccalo per fare punti',
+      'Dopo che l\'hai colpito si sposta altrove e si riaccende',
+      'Superi il livello con abbastanza centri (il tempo limite e il numero di centri richiesto cambiano con la difficoltà); i tocchi sbagliati non tolgono tempo ma vengono contati'
+    ],
+    pt: [
+      'Entre os quadrados da tela um acende: toque nele para pontuar',
+      'Depois do acerto ele muda de lugar e acende de novo',
+      'Acertos suficientes concluem o nível (o tempo limite e a meta variam com a dificuldade); toque errado não desconta tempo, mas é contado'
     ]},
   'blink_detector': {
     zh: [
@@ -749,6 +999,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Los ojos de la pantalla parpadean muy rápido de vez en cuando (unos 0,2 segundos)',
       'En cuanto veas un parpadeo, toca el botón; si no hay, no toques',
       'Supera el nivel con 6 o más aciertos en 10 parpadeos y como máximo 3 falsas alarmas'
+    ],
+    it: [
+      'Gli occhi sullo schermo ogni tanto fanno un battito di ciglia in fretta (circa 0.2 secondi)',
+      'Appena vedi un battito di ciglia tocca il pulsante; se non c\'è stato, non toccare',
+      'Superi il livello con almeno 6 centri su 10 battiti di ciglia e non più di 3 falsi allarmi'
+    ],
+    pt: [
+      'Os olhos na tela piscam rápido de vez em quando, por cerca de 0.2 segundo',
+      'Toque no botão assim que perceber um piscar; sem piscar, não toque',
+      'Pelo menos 6 acertos em 10 piscadas e no máximo 3 alarmes falsos concluem o nível'
     ]},
   'focus_tunnel': {
     zh: [
@@ -776,6 +1036,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En un tablero oscuro de 5×5 solo están iluminadas las casillas dentro del «túnel» central, y el 🎯 siempre está en esa zona de luz',
       'Cada vez que lo encuentras el túnel se estrecha un anillo y los señuelos de alrededor se apagan más',
       'Encuentra 6 objetivos para superar el nivel; con 3 toques equivocados pierdes'
+    ],
+    it: [
+      'In un campo scuro 5×5 solo le caselle dentro il «tunnel» centrale sono illuminate, e l\'obiettivo 🎯 sta sempre dentro la zona illuminata',
+      'Ogni volta che lo trovi il tunnel si restringe di un anello e i distrattori intorno si fanno più scuri',
+      'Trova 6 obiettivi per superare il livello; con 3 tocchi sbagliati fallisci'
+    ],
+    pt: [
+      'Num tabuleiro 5×5 no escuro só as casas dentro do “túnel” central ficam acesas, e o 🎯 está sempre na área iluminada',
+      'A cada alvo encontrado o túnel encolhe um anel e os distratores ao redor ficam mais apagados',
+      'Encontrar 6 alvos conclui o nível; 3 toques errados e você falha'
     ]},
   'spatial_conflict': {
     zh: [
@@ -803,6 +1073,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una flecha te despista por tres lados a la vez: hacia dónde apunta, qué dice su texto y dónde está',
       'Sigue solo la dirección real de la flecha e ignora lo que ponga escrito',
       'Normal: supera el nivel con 9 o más aciertos de 12; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'La freccia ti confonde su tre fronti insieme: dove punta, cosa dice la sua etichetta e dove si trova',
+      'Segui la direzione reale della freccia e ignora l\'etichetta',
+      'Livello Normale: 12 domande, superi con almeno 9 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'A seta confunde você em três frentes ao mesmo tempo: para onde aponta, o que diz o texto e onde ela está (por exemplo, escrito “esquerda”, apontando para a direita e posicionada em cima)',
+      'Siga apenas a direção real da seta e ignore o rótulo',
+      'No Normal: pelo menos 9 acertos em 12 perguntas concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'typoglycemia_decoder': {
     zh: [
@@ -830,6 +1110,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cada palabra conserva la primera y la última letra con el medio desordenado (tipo tihs)',
       'Lee la frase de oído y elige la opción que corresponde',
       'Normal: supera el nivel acertando 4 o más de 6 frases; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Ogni parola tiene solo la prima e l\'ultima lettera, il resto è mescolato (tipo tihs)',
+      'Leggi la frase a orecchio, poi scegli l\'opzione giusta',
+      'Livello Normale: superi leggendo bene almeno 4 frasi su 6; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Cada palavra mantém só a primeira e a última letra, com o meio todo embaralhado (tipo tihs)',
+      'Leia a frase pelo feeling e escolha a opção que corresponde a ela',
+      'No Normal: pelo menos 4 acertos em 6 frases concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'homophone_hunt': {
     zh: [
@@ -857,6 +1147,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Te dan una pista de sonido (por ejemplo /aɪ/) y tienes que elegir entre cuatro palabras la que suena igual',
       'En la misma pregunta se cuelan palabras de grafía parecida pero sonido distinto',
       'Superas el nivel con suficientes aciertos (el número de preguntas y el tiempo límite cambian con la dificultad); cada toque equivocado cuesta 2 segundos'
+    ],
+    it: [
+      'Ti viene dato un suono come /aɪ/: scegli tra quattro parole quella che ha lo stesso suono',
+      'Nella stessa domanda vengono mescolate parole simili nella grafia ma dal suono diverso',
+      'Superi il livello con abbastanza risposte giuste (il numero di domande e il tempo limite cambiano con la difficoltà); un tocco sbagliato costa 2 secondi'
+    ],
+    pt: [
+      'Aparece uma dica de som (como /aɪ/) e você escolhe, entre quatro palavras, a que tem esse som',
+      'Palavras parecidas na escrita mas com som diferente entram de propósito',
+      'Acertos suficientes concluem o nível (o número de perguntas e o tempo limite variam com a dificuldade); toque errado custa 2 segundos'
     ]},
   'math_guess': {
     zh: [
@@ -884,6 +1184,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El número secreto está entre 1 y 100 y tienes 7 intentos',
       'Después de cada intento te dicen si te has pasado o te has quedado corto: afina como en una búsqueda binaria',
       'Aciértalo en 7 intentos para superar el nivel; si se agotan, fallas'
+    ],
+    it: [
+      'Il numero segreto sta tra 1 e 100 e hai 7 tentativi',
+      'Dopo ogni tentativo scopri se sei andato troppo in alto o troppo in basso: restringi con una ricerca binaria',
+      'Indovinalo entro 7 tentativi per superare il livello; se finisci i tentativi fallisci'
+    ],
+    pt: [
+      'O número secreto está entre 1 e 100 e você tem 7 tentativas',
+      'A cada palpite você fica sabendo se passou para cima ou para baixo: vá estreitando como numa busca binária',
+      'Acertar dentro de 7 tentativas conclui o nível; se elas acabarem, você falha'
     ]},
   'quick_math': {
     zh: [
@@ -911,6 +1221,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cálculo mental rápido contra el reloj, una pregunta tras otra (el tiempo límite cambia con la dificultad)',
       'Los aciertos suman y los fallos cuestan tiempo: cuanto más rápido, más subes',
       'Llega a 100 puntos para pasar'
+    ],
+    it: [
+      'Calcolo mentale a raffica contro il tempo, una domanda dopo l\'altra (il tempo limite cambia con la difficoltà)',
+      'Le risposte giuste danno punti, quelle sbagliate tolgono tempo: più vai veloce e più sali',
+      'Arriva a 100 punti per superare il livello'
+    ],
+    pt: [
+      'Contas de cabeça contra o relógio, uma pergunta atrás da outra (o tempo limite varia com a dificuldade)',
+      'Acerto soma pontos, erro custa tempo: quanto mais rápido o ritmo, mais alto você chega',
+      'Chegar a 100 pontos conclui o nível'
     ]},
   'target_number': {
     zh: [
@@ -938,6 +1258,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Te dan tres números y un valor objetivo, y abajo 4 expresiones',
       'Elige la expresión cuyo resultado sea exactamente el objetivo',
       'Normal: supera el nivel con 5 o más aciertos de 6; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Ti vengono dati tre numeri e un valore obiettivo, con 4 espressioni qui sotto',
+      'Scegli l\'espressione il cui risultato è esattamente il valore obiettivo',
+      'Livello Normale: 6 domande, superi con almeno 5 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Você recebe três números e um valor-alvo, com 4 expressões embaixo',
+      'Escolha a expressão cujo resultado dá exatamente o valor-alvo',
+      'No Normal: pelo menos 5 acertos em 6 perguntas concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'missing_operator': {
     zh: [
@@ -965,6 +1295,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'A una igualdad le falta un + − × ÷: elige el que la hace cierta',
       'Contra el reloj: cuanto más rápido respondes, más preguntas ves (el tiempo límite cambia con la dificultad)',
       'Superas el nivel con suficientes aciertos (el número de preguntas y el tiempo límite cambian con la dificultad); si el reloj llega a cero, fallas'
+    ],
+    it: [
+      'All\'equazione manca uno tra + − × ÷: scegli quello che la rende vera',
+      'Rispondi contro il tempo: più sei veloce, più domande vedi (il tempo limite cambia con la difficoltà)',
+      'Superi il livello con abbastanza risposte giuste (il numero di domande e il tempo limite cambiano con la difficoltà); quando il tempo va a zero fallisci'
+    ],
+    pt: [
+      'Falta um dos operadores + − × ÷ na equação: escolha o que a torna verdadeira',
+      'Responda contra o relógio: quanto mais rápido, mais perguntas você vê (o tempo limite varia com a dificuldade)',
+      'Acertos suficientes concluem o nível (o número de perguntas e o tempo limite variam com a dificuldade); quando o relógio zera, você falha'
     ]},
   'digit_span_reverse': {
     zh: [
@@ -992,6 +1332,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Los dígitos parpadean uno tras otro; después tócalos en orden inverso (si viste 1 2 3, tocas 3 2 1)',
       'El número de rondas cambia con la dificultad (6 en Normal) y cada dos rondas se añade un dígito',
       'Normal: supera el nivel acertando 5 rondas o más; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Le cifre lampeggiano una dopo l\'altra; poi toccale a memoria in ordine inverso (1 2 3 diventa 3 2 1)',
+      'Il numero di round cambia con la difficoltà (6 in Normale), e ogni due round si aggiunge una cifra',
+      'Livello Normale: superi con almeno 5 round azzeccati; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Os números piscam um depois do outro; depois toque neles em ordem inversa, de memória (se foi 1 2 3, toque 3 2 1)',
+      'O número de rodadas varia com a dificuldade (6 no Normal), e a cada duas rodadas entra mais um dígito',
+      'No Normal: pelo menos 5 rodadas certas concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'probe_digit_span': {
     zh: [
@@ -1019,6 +1369,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Los dígitos parpadean de uno en uno; cuando desaparecen te preguntan «¿cuál era el dígito k?»',
       'Responde en el teclado de la pantalla: si aciertas, se añade un dígito más',
       'El máximo de dígitos cambia con la dificultad (8 en Normal); un fallo y se acaba'
+    ],
+    it: [
+      'Le cifre lampeggiano una alla volta; quando spariscono ti viene chiesto «qual era la k-esima cifra?»',
+      'Scrivila sul tastierino sullo schermo: se è giusto si aggiunge un\'altra cifra e si continua',
+      'Lo span massimo di cifre cambia con la difficoltà (8 in Normale); una risposta sbagliata chiude la partita'
+    ],
+    pt: [
+      'Os dígitos piscam um por vez e, no fim, você é perguntado “qual era o dígito número k?”',
+      'Responda no teclado da tela: acertar acrescenta mais um dígito para continuar',
+      'O limite de dígitos varia com a dificuldade (8 no Normal); um erro no meio encerra a partida'
     ]},
   'shell_game': {
     zh: [
@@ -1046,6 +1406,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Primero fíjate bien bajo qué vaso está la bola',
       'Luego los vasos empiezan a barajar; cuando paren, toca dónde está la bola',
       'Encadena los aciertos que pide tu dificultad (4 / 5 / 7) para superar el nivel, y cada acierto añade 2 barajados más'
+    ],
+    it: [
+      'Prima guarda bene sotto quale bicchiere si trova la pallina',
+      'Poi i bicchieri iniziano a mescolarsi: quando si fermano tocca la posizione della pallina',
+      'Superi il livello azzeccando di fila i round previsti dalla difficoltà (4 / 5 / 7), con 2 mescolamenti in più a ogni round superato'
+    ],
+    pt: [
+      'Primeiro veja com atenção em que copo a bola está',
+      'Depois os copos começam a embaralhar; quando param, toque no lugar da bola',
+      'Acertar todas as rodadas desta dificuldade (4 / 5 / 7) conclui o nível, e a cada uma delas entram 2 embaralhamentos a mais'
     ]},
   'orbit_tap': {
     zh: [
@@ -1073,6 +1443,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '12 puntos forman un anillo y el objetivo 🛰️ salta a otro sitio cada 1,1 segundos',
       'Cada acierto son +1 y los toques en vacío se cuentan',
       'Supera el nivel con 10 aciertos antes de que se acabe el tiempo (el tiempo límite cambia con la dificultad); si se agota, fallas'
+    ],
+    it: [
+      'Su un\'orbita circolare ci sono 12 punti e l\'obiettivo 🛰️ salta altrove ogni 1.1 secondi',
+      'Ogni centro vale +1, i tocchi a vuoto vengono contati',
+      'Superi il livello con 10 centri entro il tempo limite (il tempo limite cambia con la difficoltà); se il tempo finisce fallisci'
+    ],
+    pt: [
+      '12 pontos ficam num anel e o alvo 🛰️ salta para outro lugar a cada 1.1 segundos',
+      'Cada acerto vale +1, e os toques em vazio são contados',
+      '10 acertos dentro do tempo limite concluem o nível (o tempo limite varia com a dificuldade); se o tempo acabar, você falha'
     ]},
   'game24': {
     zh: [
@@ -1100,6 +1480,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Al empezar te dan 4 números: combínalos todos con ＋ − × ÷ para llegar justo a 24',
       'Toca un número, luego otro y al final un operador: los dos se funden en un resultado',
       'Cada partida está comprobada por fuerza bruta, así que siempre hay solución'
+    ],
+    it: [
+      'All\'inizio ricevi 4 numeri: usali tutti con ＋ − × ÷ per arrivare esattamente a 24',
+      'Tocca un numero, poi un altro, poi un operatore: i due numeri si fondono in un unico risultato',
+      'Ogni partita è verificata per esaustione, quindi una soluzione esiste sempre'
+    ],
+    pt: [
+      'Você começa com 4 números e precisa usar todos eles com ＋ − × ÷ para chegar exatamente a 24',
+      'Toque num número, depois em outro e por fim no operador: os dois se juntam num único resultado',
+      'Cada partida já foi verificada por busca exaustiva, então sempre existe solução'
     ]},
   'gomoku': {
     zh: [
@@ -1127,6 +1517,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El tablero es 11×11 / 15×15 / 20×20 según la dificultad; llevas negras y sales tú, con el objetivo de alinear cinco fichas (en horizontal, vertical o diagonal)',
       'El ordenador puntúa heurísticamente: si puede hacer cinco, gana directamente, y si tú amenazas, te bloquea',
       'Gana quien haga cinco primero'
+    ],
+    it: [
+      'Il tabellone è 11×11 / 15×15 / 20×20 secondo la difficoltà; giochi col nero e inizi tu: devi allineare cinque pezzi (in orizzontale, in verticale o in diagonale)',
+      'Il computer usa un punteggio euristico: se può fare cinque vince subito, e se puoi farlo tu ti blocca',
+      'Vince chi allinea cinque per primo'
+    ],
+    pt: [
+      'O tabuleiro é 11×11 / 15×15 / 20×20 conforme a dificuldade; você joga com as pretas e começa, alinhando cinco peças em qualquer direção',
+      'O computador pontua por heurística: se puder fechar cinco, ele fecha; se você puder, ele bloqueia',
+      'Quem alinhar cinco primeiro vence'
     ]},
   'hanoi': {
     zh: [
@@ -1154,6 +1554,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Solo puedes mover un disco a la vez, y un disco grande nunca puede ir sobre uno pequeño',
       'El objetivo es llevar todos los discos del poste de la izquierda al de la derecha',
       'Superas el nivel cuando el poste derecho tiene todos los discos'
+    ],
+    it: [
+      'Si sposta un disco alla volta e un disco grande non può mai stare sopra uno piccolo',
+      'L\'obiettivo è portare tutti i dischi dal piolo più a sinistra a quello più a destra',
+      'Superi il livello quando il piolo di destra tiene tutti i dischi'
+    ],
+    pt: [
+      'Mova um disco por vez, e um disco maior nunca pode ficar sobre um menor',
+      'O objetivo é levar todos os discos do pino mais à esquerda para o pino mais à direita',
+      'Quando o pino da direita tiver todos os discos, o nível está concluído'
     ]},
   'mahjong_solitaire': {
     zh: [
@@ -1181,6 +1591,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '16 fichas en una cuadrícula de 4×4 (del 1 al 4 de dos palos, dos de cada); toca dos fichas iguales para emparejarlas',
       'Solo se eliminan si las une un camino de dos giros como máximo que pase por huecos vacíos',
       'Elimínalas todas para superar el nivel; si tras varios rebarajes sigues sin salida, fallas'
+    ],
+    it: [
+      '16 tessere in una griglia 4×4 (1~4 di due semi, due tessere per valore): tocca due tessere uguali per abbinarle',
+      'Spariscono solo se un percorso le unisce con al massimo due curve, passando sopra spazi vuoti',
+      'Svuota tutte le tessere per superare il livello; se dopo vari rimescolamenti resti bloccato, hai perso'
+    ],
+    pt: [
+      '16 peças num tabuleiro 4×4 (1 a 4 de dois naipes, duas de cada); toque em duas peças iguais para formar par',
+      'Elas só somem se houver um caminho entre as duas com no máximo duas curvas, passando apenas por espaços vazios',
+      'Limpar todas as peças conclui o nível; se os remanejamentos não resolverem, você falha'
     ]},
   'mancala': {
     zh: [
@@ -1208,6 +1628,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En tu turno elige una de tus casillas y siembra sus piedras una a una en las siguientes (saltando el almacén del rival)',
       'Si la última piedra cae en tu almacén, repites turno',
       'Si cae en una casilla tuya vacía, te llevas también las piedras de la casilla de enfrente del rival'
+    ],
+    it: [
+      'Al tuo turno scegli una delle tue buche e semini le sue pietre una a una nelle buche successive, saltando il deposito dell\'avversario',
+      'Se l\'ultima pietra cade nel tuo deposito, giochi di nuovo',
+      'Se cade in una tua buca vuota, catturi anche le pietre della buca dell\'avversario esattamente di fronte'
+    ],
+    pt: [
+      'Na sua vez, escolha um dos seus poços e distribua as pedras uma a uma nos poços seguintes, pulando o depósito do adversário',
+      'Se a última pedra cair no seu próprio depósito, você joga de novo',
+      'Se ela cair num poço seu que estava vazio, você também recolhe as pedras do poço do adversário bem em frente'
     ]},
   'mastermind': {
     zh: [
@@ -1235,6 +1665,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El número de posiciones cambia con la dificultad (4 en Normal), hay 6 colores y se pueden repetir; cada ronda colocas una combinación',
       'Al enviarla recibes la pista: ● color y posición correctos, ○ color correcto en posición equivocada',
       'Aciértala en 10 intentos para superar el nivel; si gastas los 10 sin dar con ella, fallas'
+    ],
+    it: [
+      'Il numero di posizioni cambia con la difficoltà (4 in Normale), con 6 colori che possono ripetersi: a ogni round disponi una combinazione da indovinare',
+      'Dopo l\'invio ricevi il feedback: ● colore e posizione giusti, ○ colore giusto ma posizione sbagliata',
+      'Indovinalo entro 10 tentativi per superare il livello; se li finisci senza riuscirci, fallisci'
+    ],
+    pt: [
+      'O número de posições varia com a dificuldade (4 no Normal), são 6 cores e elas podem repetir; a cada rodada você monta um palpite',
+      'Depois de enviar vem o retorno: ● cor e posição certas, ○ cor certa mas posição errada',
+      'Acertar dentro de 10 tentativas conclui o nível; se as 10 acabarem sem acerto, você falha'
     ]},
   'kakuro_mini': {
     zh: [
@@ -1262,6 +1702,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rellena una cuadrícula de 3×3 con números del 1 al 9, sin repetir en ninguna fila ni columna',
       'La suma de cada fila y de cada columna tiene que coincidir con la pista que hay al lado',
       'Superas el nivel cuando las seis líneas (3 filas y 3 columnas) cuadran; si pasas de 40 jugadas sin resolverlo, fallas'
+    ],
+    it: [
+      'Riempi ogni casella di una griglia 3×3 con 1~9; i numeri non possono ripetersi in una riga o in una colonna',
+      'La somma di ogni riga e di ogni colonna deve dare il numero indizio scritto accanto',
+      'Superi il livello soddisfacendo tutte e sei le linee (3 righe e 3 colonne); se passi 40 mosse senza risolverlo, fallisci'
+    ],
+    pt: [
+      'Preencha um tabuleiro 3×3 com 1 a 9, sem repetir número em nenhuma linha nem coluna',
+      'A soma dos números de cada linha e de cada coluna tem de dar a dica mostrada ao lado',
+      'Cumprir as seis linhas (3 linhas e 3 colunas) conclui o nível; passar de 40 jogadas sem resolver e você falha'
     ]},
   'life_game': {
     zh: [
@@ -1289,6 +1739,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cada célula mira sus 8 casillas vecinas: una viva con 2 o 3 vecinas vivas sigue viva, y una muerta con exactamente 3 nace',
       'Puedes tocar casillas en cualquier momento para intervenir a mano: poner o quitar una célula',
       'Aguanta 60 generaciones sin extinguirte para superar el nivel; si todo muere antes, fallas'
+    ],
+    it: [
+      'Ogni cellula guarda le sue 8 vicine: una cellula viva con 2~3 vicine vive sopravvive, una morta con esattamente 3 vicine vive nasce',
+      'Tocca le caselle quando vuoi per intervenire a mano: aggiungi o togli una cellula',
+      'Superi il livello sopravvivendo 60 generazioni senza estinguerti; se muoiono tutte prima, fallisci'
+    ],
+    pt: [
+      'Cada célula olha as suas 8 casas vizinhas: uma célula viva com 2 a 3 vizinhas vivas continua viva, e uma célula morta com exatamente 3 vizinhas vivas nasce',
+      'Toque nas casas a qualquer momento para interferir à mão, acrescentando ou tirando uma célula',
+      'Aguentar 60 gerações sem se extinguir conclui o nível; se tudo morrer no meio, você falha'
     ]},
   'lock_pattern': {
     zh: [
@@ -1316,6 +1776,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nueve puntos en una cuadrícula de 3×3: el juego te muestra un patrón y luego lo dibujas igual',
       'Hay que unirlos en el mismo orden; un punto equivocado y se acaba',
       'Supera 5 rondas seguidas y el patrón irá creciendo de 3 puntos hasta 7'
+    ],
+    it: [
+      'Nove punti in una griglia 3×3: il sistema fa lampeggiare un motivo, poi devi disegnare lo stesso',
+      'Segui lo stesso ordine: un punto sbagliato chiude la partita',
+      'Superi il livello azzeccandone 5 di fila, con il motivo che cresce da 3 punti fino a 7'
+    ],
+    pt: [
+      'São nove pontos num tabuleiro 3×3: o jogo pisca um padrão e depois você desenha o mesmo padrão',
+      'É preciso ligar na mesma ordem; um ponto errado encerra a partida',
+      'Acertar 5 rodadas seguidas conclui o nível, com o padrão crescendo de 3 até 7 pontos'
     ]},
   'mandelbrot': {
     zh: [
@@ -1343,6 +1813,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cada ronda muestra un trozo ampliado del fractal; el ＋ del centro marca el punto que hay que juzgar',
       'Decide si ese punto pertenece al conjunto de Mandelbrot (sí, si la iteración nunca escapa)',
       'Fíjate en la trama de los bordes: cuanto más cerca del límite, más difícil'
+    ],
+    it: [
+      'Ogni domanda mostra un ingrandimento locale del frattale: il ＋ al centro esatto dello schermo è il punto da giudicare',
+      'Decidi se quel punto appartiene all\'insieme di Mandelbrot (sì, se l\'iterazione non fugge)',
+      'Giudica dalla trama attorno ai bordi: più sei vicino al confine, più è difficile'
+    ],
+    pt: [
+      'A cada rodada aparece um recorte ampliado do fractal, e o ＋ bem no centro marca o ponto em questão',
+      'Decida se esse ponto pertence ao conjunto de Mandelbrot (pertence se a iteração nunca escapa)',
+      'Julgue pelo desenho das bordas: quanto mais perto da fronteira, mais difícil fica'
     ]},
   'match3': {
     zh: [
@@ -1370,6 +1850,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca una fruta y luego una de sus vecinas de arriba, abajo, izquierda o derecha: las dos cambian de sitio',
       'El cambio solo vale si alinea 3 o más del mismo color; si no, vuelven a su lugar',
       'Las frutas de arriba caen para rellenar, y cuantas más cadenas encadenas, más puntos'
+    ],
+    it: [
+      'Tocca un frutto, poi uno dei suoi vicini in alto, in basso, a sinistra o a destra: i due si scambiano di posto',
+      'Lo scambio vale solo se allinea 3 o più frutti dello stesso colore, altrimenti tornano indietro',
+      'I frutti eliminati lasciano cadere quelli sopra e ne arrivano di nuovi: più lunga è la catena, più alto è il punteggio'
+    ],
+    pt: [
+      'Toque num fruto e depois num vizinho acima, abaixo, à esquerda ou à direita: os dois trocam de lugar',
+      'A troca só vale se alinhar 3 ou mais da mesma cor, que então somem; se não valer, eles voltam ao lugar',
+      'Os frutos de cima caem e preenchem os espaços, e quanto mais combos em cadeia, maior a pontuação'
     ]},
   'minesweeper': {
     zh: [
@@ -1397,6 +1887,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '10 minas se esconden en un campo de 9×9: toca una casilla para abrirla',
       'El primer toque siempre es seguro y despeja de golpe una zona alrededor',
       'El número indica cuántas de sus 8 vecinas son minas; con eso deduces dónde están las demás'
+    ],
+    it: [
+      '10 mine sono nascoste in un campo 9×9: tocca una casella per aprirla',
+      'Il primo tocco è sempre sicuro e apre da solo un\'area vuota attorno',
+      'Un numero indica quante delle sue 8 vicine sono mine: da lì deduci dove stanno le altre'
+    ],
+    pt: [
+      '10 minas se escondem num campo 9×9: toque numa casa para abri-la',
+      'O primeiro toque é sempre seguro e abre automaticamente uma área em volta',
+      'O número indica quantas das 8 casas vizinhas têm mina; deduza onde estão as restantes'
     ]},
   'peg_solitaire': {
     zh: [
@@ -1424,6 +1924,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca una ficha para seleccionarla y luego un hueco vacío dos pasos más allá en la misma línea',
       'Salta por encima de la ficha de al lado y esa ficha se retira',
       'La partida se resuelve cuando ya no queda ningún salto; termina con 1 sola ficha para superar el nivel'
+    ],
+    it: [
+      'Tocca un pezzo per selezionarlo, poi tocca una buca vuota due passi più avanti sulla stessa linea',
+      'Il pezzo salta sopra quello accanto e il pezzo scavalcato viene tolto',
+      'La partita si chiude quando non resta nessun salto; finisci con 1 solo pezzo per superare il livello'
+    ],
+    pt: [
+      'Toque num pino para selecioná-lo e depois numa casa vazia duas casas adiante na mesma linha',
+      'O pino salta por cima do vizinho, e o pino saltado é retirado',
+      'A partida termina quando não sobrar nenhum salto; terminar com exatamente 1 pino conclui o nível'
     ]},
   'go9': {
     zh: [
@@ -1451,6 +1961,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se juega en las intersecciones de un 9×9 (no en las casillas); llevas negras y sales tú, la IA juega blancas',
       'Las libertades son los puntos vacíos que tocan una piedra; un grupo sin libertades se captura',
       'Se cuenta con reglas chinas: gana quien domine más territorio'
+    ],
+    it: [
+      'Si gioca sulle intersezioni 9×9 (non nelle caselle); prendi il nero e inizi tu, l\'AI gioca il bianco',
+      'Le libertà sono i punti vuoti adiacenti a un pezzo; un gruppo senza libertà viene catturato',
+      'Il conteggio segue le regole cinesi: vince chi controlla più territorio'
+    ],
+    pt: [
+      'Jogue nas interseções do tabuleiro 9×9 (não dentro das casas): você joga com as pretas e começa, a IA com as brancas',
+      'Liberdades são os pontos vazios ao redor de uma pedra; um grupo sem liberdades é capturado',
+      'A contagem segue as regras chinesas: quem ocupa mais território vence'
     ]},
   'tetris': {
     zh: [
@@ -1478,6 +1998,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '← → mueve a los lados, ↻ gira, ⤓ baja rápido; la pieza se fija al tocar el fondo',
       'Una fila completa desaparece: elimina 10 filas para pasar',
       'Cuanto más alto el nivel, más rápido caen; si la pila llega arriba, fallas'
+    ],
+    it: [
+      '← → spostano di lato, ↻ ruota, ⤓ fa cadere subito; il pezzo si blocca quando atterra',
+      'Una riga piena sparisce: svuota 10 righe per superare il livello',
+      'Più il livello è alto, più i pezzi cadono in fretta; se la pila arriva in cima fallisci'
+    ],
+    pt: [
+      '← → movem para os lados, ↻ gira, ⤓ desce rápido; a peça se fixa ao encostar',
+      'Uma linha completamente preenchida some; limpar 10 linhas conclui o nível',
+      'Quanto mais alto o nível, mais rápido a peça cai; se a pilha chegar ao topo, você falha'
     ]},
   'snake': {
     zh: [
@@ -1505,6 +2035,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La serpiente avanza una casilla cada 200 ms: desliza el tablero o toca las flechas para girar',
       'Comer hace que crezca una casilla',
       'Come el número de alimentos indicado para superar el nivel; si chocas con el muro o contigo misma, se acaba'
+    ],
+    it: [
+      'Il serpente avanza di una casella ogni 200ms: scorri sul tabellone o tocca le frecce per girare',
+      'Mangiando il cibo il corpo si allunga di una casella',
+      'Mangia il numero di cibi richiesto per superare il livello; sbattere contro il muro o mordersi la coda chiude la partita'
+    ],
+    pt: [
+      'A cobra anda uma casa a cada 200ms: deslize no tabuleiro ou toque numa seta para virar',
+      'Comer uma fruta faz o corpo crescer uma casa',
+      'Comer a quantidade exigida de frutas conclui o nível; bater na parede ou no próprio corpo encerra a partida'
     ]},
   'pong': {
     zh: [
@@ -1532,6 +2072,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Arrastra el dedo arriba y abajo por la pista para mover tu pala de la izquierda',
       'La pala de la derecha la controla el ordenador y sigue la bola',
       'Supera el nivel si llegas primero a 5 puntos; si el ordenador llega antes a 5, fallas'
+    ],
+    it: [
+      'Trascina su e giù sul campo per muovere la racchetta di sinistra',
+      'La racchetta di destra è controllata dal computer e segue la palla',
+      'Superi il livello arrivando tu per primo a 5 punti; se il computer arriva prima a 5, fallisci'
+    ],
+    pt: [
+      'Arraste para cima e para baixo na quadra para mover a raquete da esquerda',
+      'A raquete da direita é controlada pelo computador e acompanha a bola',
+      'Chegar a 5 pontos primeiro conclui o nível; se o computador chegar a 5 antes, você falha'
     ]},
   'tic_tac_toe': {
     zh: [
@@ -1559,6 +2109,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tú juegas con ✕ y sales primero, el ordenador con ○: toca una casilla vacía para poner',
       'El ordenador responde con minimax, así que no comete errores',
       'Supera el nivel si alineas tres primero; si gana el ordenador o hay empate, esta partida no cuenta como victoria'
+    ],
+    it: [
+      'Giochi con ✕ e inizi tu, il computer ha ○: tocca una casella vuota',
+      'Il computer risponde con l\'algoritmo minimax, quindi non sbaglia mai',
+      'Allinea tre per primo per superare il livello; se vince il computer o si pareggia, la partita è persa'
+    ],
+    pt: [
+      'Você joga com ✕ e começa, o computador com ○; toque numa casa vazia',
+      'O computador responde com minimax, então nunca erra',
+      'Alinhar três primeiro conclui o nível; vitória do computador ou empate contam como derrota nesta partida'
     ]},
   'slide15': {
     zh: [
@@ -1586,6 +2146,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '15 fichas numeradas del 1 al 15 ocupan una cuadrícula de 4×4 y la esquina inferior derecha queda vacía',
       'Toca una ficha junto al hueco para deslizarla al espacio',
       'Coloca del 1 al 15 en orden con el hueco aún en la esquina y superas el nivel'
+    ],
+    it: [
+      'Le tessere da 1~15 stanno in una griglia 4×4 con l\'angolo in basso a destra vuoto',
+      'Tocca una tessera accanto allo spazio vuoto per farla scivolare dentro',
+      'Rimetti 1~15 in ordine con lo spazio ancora nell\'angolo per superare il livello'
+    ],
+    pt: [
+      'Um tabuleiro 4×4 com as peças de 1 a 15 e o canto inferior direito vazio',
+      'Toque numa peça ao lado do espaço para deslizá-la para a casa vazia',
+      'Colocar de 1 a 15 em ordem, com o espaço ainda no canto, conclui o nível'
     ]},
   'sokoban': {
     zh: [
@@ -1613,6 +2183,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Las cajas solo se empujan, nunca se tiran: acércate a una y camina hacia ella para empujarla una casilla',
       'El objetivo es llevar todas las cajas a las marcas',
       'Cuando todas las cajas queden en su sitio, el nivel está resuelto y pasas al siguiente'
+    ],
+    it: [
+      'Le casse si spingono soltanto, non si tirano: avvicinati a una e facci un passo contro per spingerla di una casella',
+      'L\'obiettivo è portare tutte le casse sui punti segnati',
+      'Metti tutte le casse al loro posto e la tappa è finita; puoi passare a quella successiva'
+    ],
+    pt: [
+      'As caixas só podem ser empurradas, nunca puxadas: chegue ao lado de uma e ande na direção dela para empurrar uma casa',
+      'O objetivo é levar todas as caixas até as casas marcadas',
+      'Com todas as caixas no lugar, a fase está concluída e a próxima começa'
     ]},
   'reversi': {
     zh: [
@@ -1640,6 +2220,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Llevas negras y sales tú; tras poner, todas las blancas atrapadas en una línea se vuelven negras',
       'Solo puedes poner donde atrapes algo; si no tienes jugada legal, pasas turno',
       'Cuando ninguno de los dos puede jugar (o el tablero se llena) se cuenta: con más negras superas el nivel'
+    ],
+    it: [
+      'Giochi col nero e inizi tu; una mossa gira tutti i pezzi bianchi che restano chiusi in linea tra i tuoi',
+      'Puoi giocare solo dove intrappoli qualcosa: se non hai mosse legali passi',
+      'Quando nessuno dei due può muovere (o il tabellone è pieno) si conta: se hai più nero, il livello è superato'
+    ],
+    pt: [
+      'Você joga com as pretas e começa; cada jogada vira as peças brancas que ficarem presas na mesma linha entre as suas',
+      'Só vale jogar onde você prenda peças do adversário; se não houver jogada, você passa a vez',
+      'Quando nenhum dos lados puder jogar (ou o tabuleiro encher), faça a contagem: mais pretas conclui o nível'
     ]},
   'sudoku_hex': {
     zh: [
@@ -1667,6 +2257,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La cuadrícula es 4×4 / 6×6 / 8×8 según la dificultad; cada fila y cada columna deben tener del 1 al N sin repetir',
       'Tampoco se puede repetir un número dentro de cada caja de líneas gruesas',
       'Toca una casilla, toca un número de abajo y lo rellenas; con ✕ borras; con 5 fallos pierdes'
+    ],
+    it: [
+      'La griglia è 4×4 / 6×6 / 8×8 secondo la difficoltà; ogni riga e ogni colonna devono contenere 1~N senza ripetizioni',
+      'Anche ogni riquadro delimitato dalle linee spesse deve contenere le cifre senza ripetizioni',
+      'Tocca una casella e poi una cifra qui sotto per riempirla, o ✕ per cancellare; con 5 errori fallisci'
+    ],
+    pt: [
+      'O tabuleiro é 4×4 / 6×6 / 8×8 conforme a dificuldade; cada linha e cada coluna deve conter de 1 a N sem repetir',
+      'Cada bloco de contorno grosso também tem de conter os números sem repetição',
+      'Toque numa casa e depois num número embaixo para preencher, ou em ✕ para apagar; 5 erros e você falha'
     ]},
   'wordle': {
     zh: [
@@ -1694,6 +2294,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Adivina una palabra inglesa de 5 letras, con 5 intentos en total',
       'Escríbela en el teclado de la pantalla y pulsa ⏎ para enviarla',
       'Verde = letra y posición correctas, amarillo = letra correcta en posición equivocada, gris = esa letra no está en la palabra'
+    ],
+    it: [
+      'Indovina una parola inglese di 5 lettere, hai 5 tentativi in tutto',
+      'Scrivila con la tastiera sullo schermo e tocca ⏎ per inviare',
+      'Verde = lettera e posizione giuste, giallo = lettera giusta ma posizione sbagliata, grigio = la parola non contiene quella lettera'
+    ],
+    pt: [
+      'Adivinhe uma palavra em inglês de 5 letras, com 5 tentativas ao todo',
+      'Digite no teclado da tela e toque em ⏎ para enviar',
+      'Verde = letra e posição certas, amarelo = letra certa na posição errada, cinza = a palavra não tem essa letra'
     ]},
   'schulte': {
     zh: [
@@ -1721,6 +2331,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Los números del 1 al 25 están desordenados en una cuadrícula; tócalos en orden del 1 al 25',
       'Un toque equivocado parpadea en rojo y se registra tu tiempo',
       'Toca el último número para superar el nivel'
+    ],
+    it: [
+      'I numeri 1~25 sono sparsi in una griglia: toccali in ordine da 1 a 25',
+      'Un tocco sbagliato lampeggia in rosso e il tempo viene registrato',
+      'Tocca l\'ultimo numero per superare il livello'
+    ],
+    pt: [
+      'Os números de 1 a 25 estão espalhados numa grade; toque em ordem, de 1 a 25',
+      'Toque errado pisca em vermelho, e o seu tempo é registrado',
+      'Tocar no último número conclui o nível'
     ]},
   'simon_says': {
     zh: [
@@ -1748,6 +2368,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cuatro pastillas de color se encienden una tras otra: tócalas de vuelta en el mismo orden',
       'Cada ronda superada añade un paso más a la secuencia',
       'Un toque equivocado termina la partida; aguanta hasta la ronda 12 para superar el nivel'
+    ],
+    it: [
+      'Quattro riquadri colorati si accendono uno dopo l\'altro: toccali di nuovo nello stesso ordine',
+      'A ogni round superato la sequenza si allunga di un passo',
+      'Un tocco sbagliato chiude la partita; arriva al round 12 per superare il livello'
+    ],
+    pt: [
+      'Quatro blocos coloridos acendem em sequência: toque neles de volta na mesma ordem',
+      'A cada rodada passada a sequência ganha mais um passo',
+      'Um toque errado encerra a partida; chegar à rodada 12 conclui o nível'
     ]},
   'solitaire': {
     zh: [
@@ -1775,6 +2405,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Las 7 columnas se construyen hacia abajo alternando colores',
       'Solo un K puede ocupar una columna vacía',
       'Sube las 52 cartas a las bases para superar el nivel; si no puedes ni girar ni mover, fallas'
+    ],
+    it: [
+      'Le 7 colonne si costruiscono in discesa alternando i colori',
+      'Solo un K può entrare in una colonna vuota',
+      'Porta tutte le 52 carte sulle basi per superare il livello; se non puoi né girare né muovere, hai perso'
+    ],
+    pt: [
+      'As 7 colunas são montadas descendo em cores alternadas',
+      'Só um K pode entrar numa coluna vazia',
+      'Levar as 52 cartas para as pilhas base conclui o nível; se não puder virar nem mover, você falha'
     ]},
   'memory': {
     zh: [
@@ -1802,6 +2442,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Voltea dos cartas a la vez; las caras son emoji',
       'Las parejas iguales se quedan boca arriba y las que no coinciden se vuelven a girar',
       'Empareja todas las cartas para superar el nivel'
+    ],
+    it: [
+      'Gira due carte alla volta; le facce sono emoji',
+      'Le coppie uguali restano scoperte, quelle diverse si rigirano',
+      'Abbina tutte le carte per superare il livello'
+    ],
+    pt: [
+      'Vire duas cartas por vez; as faces são emoji',
+      'Pares iguais continuam abertos, pares diferentes são virados de novo',
+      'Formar todos os pares conclui o nível'
     ]},
   'nim': {
     zh: [
@@ -1829,6 +2479,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tres montones de 3, 5 y 7 piedras; por turnos quitas las que quieras de un solo montón',
       'Tocar la piedra k-ésima = quitar k piedras de ese montón',
       'Quien se lleve la última piedra pierde: haz que la IA se la lleve para superar la ronda'
+    ],
+    it: [
+      'Tre pile da 3, 5 e 7 pietre: a turno togli quante pietre vuoi da una sola pila',
+      'Toccare la k-esima pietra significa prendere k pietre da quella pila',
+      'Chi prende l\'ultima pietra perde: fai prendere l\'ultima all\'AI per superare il round'
+    ],
+    pt: [
+      'Três pilhas com 3, 5 e 7 pedras; alternadamente, você tira quantas quiser de uma única pilha',
+      'Tocar na k-ésima pedra tira k pedras daquela pilha',
+      'Quem tira a última pedra perde: faça a IA tirar a última para concluir a rodada'
     ]},
   'phonetic_guess': {
     zh: [
@@ -1856,6 +2516,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Te muestran una transcripción fonética: elige la palabra que corresponde entre 4',
       'El número de preguntas cambia con la dificultad (8 en Normal)',
       'Supera el nivel con 6 o más aciertos'
+    ],
+    it: [
+      'Ti viene mostrata una trascrizione fonetica: scegli tra 4 parole quella che corrisponde',
+      'Il numero di domande cambia con la difficoltà (8 in Normale)',
+      'Superi il livello con almeno 6 risposte giuste'
+    ],
+    pt: [
+      'Aparece uma transcrição fonética: escolha a palavra correspondente entre 4',
+      'O número de perguntas varia com a dificuldade (8 no Normal)',
+      'Pelo menos 6 acertos concluem o nível'
     ]},
   'sieve_visualizer': {
     zh: [
@@ -1883,6 +2553,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mira cómo la criba de Eratóstenes va sacando los primos',
       'Encuentra el menor número sin tachar p (ese es primo) y tacha sus múltiplos desde p² en adelante',
       'Se para cuando p² pasa de 100; al terminar la criba superas el nivel y la puntuación cuenta los primos hallados'
+    ],
+    it: [
+      'Guarda come il crivello di Eratostene fa emergere i numeri primi',
+      'Trova il più piccolo numero non ancora barrato p (quello è primo), poi barra i suoi multipli da p² in poi',
+      'Ti fermi quando p² supera 100; completare il crivello supera il livello e il punteggio conta i primi trovati'
+    ],
+    pt: [
+      'Veja o Crivo de Eratóstenes revelando os primos',
+      'Ache o menor número não marcado p (ele é primo) e risque os múltiplos dele a partir de p²',
+      'Pare quando p² passar de 100; terminar conclui o nível, e a pontuação conta os primos encontrados'
     ]},
   'snake_3d': {
     zh: [
@@ -1910,6 +2590,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una caja 3D de 3 capas × 4×4, 48 casillas; se mueve con arriba/abajo/izquierda/derecha y hay dos teclas más para subir o bajar de capa',
       'Comer hace que la serpiente crezca',
       'Llega a 8 segmentos para superar el nivel; si chocas con el muro o contigo misma, fallas'
+    ],
+    it: [
+      'Una scatola tridimensionale di 3 strati × 4×4 (48 caselle): muoviti con su/giù/sinistra/destra più due tasti per salire o scendere di strato',
+      'Mangiando il cibo il corpo si allunga',
+      'Arriva a 8 segmenti per superare il livello; sbattere contro il muro o su te stesso chiude la partita'
+    ],
+    pt: [
+      'Uma caixa 3D com 3 camadas × 4×4, 48 casas; mova com cima/baixo/esquerda/direita e mais duas teclas para subir ou descer de camada',
+      'Comer a fruta faz o corpo crescer',
+      'Chegar a 8 segmentos conclui o nível; bater na parede ou no próprio corpo encerra a partida'
     ]},
   'sorting_visualizer': {
     zh: [
@@ -1937,6 +2627,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '12 columnas de alturas al azar: elige un algoritmo (burbuja, inserción, selección o rápida)',
       'Reproduce cada comparación e intercambio, automático o paso a paso: naranja es lo que se compara, verde lo ya ordenado',
       'Con toda la fila ordenada superas el nivel, y cuantas menos comparaciones e intercambios, más puntos'
+    ],
+    it: [
+      '12 colonne di altezza casuale: scegli un algoritmo (bubble, insertion, selection o quick)',
+      'Riproduci ogni confronto e ogni scambio, in automatico o passo passo: arancione sta confrontando, verde è già ordinato',
+      'Ordinare tutto supera il livello; meno confronti e scambi fai, più alto è il punteggio'
+    ],
+    pt: [
+      '12 barras de alturas aleatórias: escolha um algoritmo (bolha, inserção, seleção ou rápida)',
+      'Assista a cada comparação e troca, no automático ou passo a passo: laranja está sendo comparado, verde já está ordenado',
+      'A coluna toda ordenada conclui o nível, e quanto menos comparações e trocas, maior a pontuação'
     ]},
   'spider_solitaire': {
     zh: [
@@ -1964,6 +2664,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 barajas de picas, del A al K, 104 cartas repartidas en 10 columnas',
       'Puedes mover una secuencia descendente de cartas boca arriba sobre una carta una unidad mayor; en una columna vacía cabe cualquier carta',
       'Cuando juntas un grupo completo de K→A se recoge solo; reúne los grupos que pide tu dificultad para superar el nivel'
+    ],
+    it: [
+      '8 mazzi di picche, dall\'A al K, 104 carte disposte in 10 colonne',
+      'Puoi spostare qualsiasi sequenza discendente di carte scoperte su una carta di un grado più alta; una colonna vuota accetta qualsiasi carta',
+      'Una sequenza completa K→A viene ritirata da sola: raccogli il numero di sequenze richiesto per superare il livello'
+    ],
+    pt: [
+      '8 baralhos de espadas, de A a K — 104 cartas em 10 colunas',
+      'Você pode mover sequências decrescentes de cartas abertas para uma carta um valor maior; coluna vazia aceita qualquer carta',
+      'Um grupo completo de K→A é recolhido sozinho; recolher o número de grupos da dificuldade conclui o nível'
     ]},
   'akari': {
     zh: [
@@ -1991,6 +2701,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una lámpara ilumina su propia casilla y brilla en línea recta hacia arriba, abajo, izquierda y derecha hasta que la corta un muro negro',
       'Dos lámparas no pueden verse entre sí: tiene que haber un muro en medio',
       'El número del muro es el número exacto de lámparas que lo tocan; ilumina todas las casillas vacías y cumple todos los números para superar el nivel; con 8 infracciones pierdes'
+    ],
+    it: [
+      'Una lampada illumina la propria casella e spara dritto in su, in giù, a sinistra e a destra finché un muro nero la blocca',
+      'Due lampade non possono mai vedersi: tra loro ci deve stare un muro',
+      'Il numero su un muro deve essere esattamente quante lampade lo toccano; illumina ogni casella vuota e soddisfa ogni numero per superare il livello; con 8 violazioni fallisci'
+    ],
+    pt: [
+      'Uma lâmpada ilumina a própria casa e brilha em linha reta para cima, para baixo, para a esquerda e para a direita até bater numa parede preta',
+      'Duas lâmpadas nunca podem se ver: é preciso uma parede entre elas',
+      'O número numa parede tem de ser exatamente igual à quantidade de lâmpadas encostadas nela; iluminar todas as casas vazias e cumprir todos os números conclui o nível, e 8 violações fazem você falhar'
     ]},
   'binary_puzzle': {
     zh: [
@@ -2018,6 +2738,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una cuadrícula de 6×6 donde cada casilla lleva un 0 o un 1',
       'Cada fila y cada columna deben tener exactamente 3 «0» y 3 «1»',
       'Ninguna fila ni columna puede tener 3 dígitos iguales seguidos'
+    ],
+    it: [
+      'Una griglia 6×6 in cui ogni casella contiene 0 o 1',
+      'Ogni riga e ogni colonna devono avere esattamente 3 «0» e 3 «1»',
+      'Nessuna riga o colonna può contenere tre cifre uguali di fila'
+    ],
+    pt: [
+      'Um tabuleiro 6×6 em que cada casa recebe 0 ou 1',
+      'Cada linha e cada coluna precisa ter exatamente 3 casas com 0 e 3 casas com 1',
+      'Nenhuma linha ou coluna pode ter três números iguais seguidos'
     ]},
   'bridges': {
     zh: [
@@ -2045,6 +2775,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Solo se pueden tender puentes entre dos islas de la misma fila o columna, sin otra isla en medio',
       'Entre dos islas caben como mucho 2 puentes, y los puentes no se cruzan',
       'El número de una isla es el número exacto de puentes que llegan a ella; cumple todos y deja todas las islas conectadas para superar el nivel'
+    ],
+    it: [
+      'Si possono collegare con un ponte solo due isole sulla stessa riga o colonna, senza altre isole in mezzo',
+      'Tra due isole ci vanno al massimo 2 ponti, e i ponti non si incrociano',
+      'Il numero su un\'isola deve essere esattamente quanti ponti la toccano; soddisfa tutti i numeri e tieni tutte le isole collegate per superare il livello'
+    ],
+    pt: [
+      'Só duas ilhas na mesma linha ou coluna podem ser ligadas por ponte, sem outra ilha no meio',
+      'No máximo 2 pontes ligam um par, e as pontes nunca se cruzam',
+      'O número de uma ilha tem de ser exatamente igual à quantidade de pontes que chegam nela; cumprir tudo e manter todas as ilhas ligadas conclui o nível'
     ]},
   'color_flood': {
     zh: [
@@ -2072,6 +2812,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La inundación arranca en la esquina superior izquierda y en cada jugada eliges un color',
       'Todo el bloque conectado con la esquina superior izquierda se tiñe de ese color',
       'Unifica el tablero entero en un solo color dentro del límite de jugadas para superar el nivel; si se agotan, fallas'
+    ],
+    it: [
+      'L\'«alluvione» parte dall\'angolo in alto a sinistra; a ogni mossa scegli un colore',
+      'Tutto ciò che è collegato alla regione in alto a sinistra prende quel colore',
+      'Unifica tutto il tabellone entro il limite di mosse per superare il livello; se finisci le mosse senza averlo unito, fallisci'
+    ],
+    pt: [
+      'A inundação começa no canto superior esquerdo, e a cada jogada você escolhe uma cor',
+      'Tudo o que estiver ligado à região do canto superior esquerdo passa a ter essa cor',
+      'Unificar o tabuleiro inteiro dentro do limite de jogadas conclui o nível; se as jogadas acabarem antes, você falha'
     ]},
   'crown': {
     zh: [
@@ -2099,6 +2849,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cada fila, cada columna y cada región de color llevan exactamente una corona',
       'Dos coronas no pueden tocarse: ni en vertical, ni en horizontal, ni en diagonal',
       'Cumple todo para superar el nivel'
+    ],
+    it: [
+      'Ogni riga, ogni colonna e ogni regione dello stesso colore contengono esattamente una corona',
+      'Due corone non possono mai toccarsi, nemmeno in diagonale',
+      'Soddisfa tutti i requisiti per superare il livello'
+    ],
+    pt: [
+      'Cada linha, cada coluna e cada região colorida recebe exatamente uma coroa',
+      'Duas coroas nunca podem se tocar: nem em cima/embaixo/lados, nem na diagonal',
+      'Cumprir tudo isso conclui o nível'
     ]},
   'dominosa': {
     zh: [
@@ -2126,6 +2886,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca dos casillas contiguas para emparejarlas en una ficha de dominó',
       'Cada combinación de números (de 0-0 a 3-3, 10 en total) solo se puede usar una vez',
       'Cubre el tablero con las 10 fichas, todas distintas, para superar el nivel; si se te acaban las jugadas, fallas'
+    ],
+    it: [
+      'Tocca due caselle adiacenti per abbinarle in un domino',
+      'Ogni combinazione di valori (da 0-0 a 3-3, 10 in tutto) si può usare una sola volta',
+      'Copri il tabellone usando tutte e 10 le combinazioni diverse per superare il livello; se finisci le mosse fallisci'
+    ],
+    pt: [
+      'Toque em duas casas vizinhas para formar uma peça de dominó',
+      'Cada combinação de números (de 0-0 a 3-3, 10 tipos ao todo) só pode ser usada uma vez',
+      'Cobrir o tabuleiro com os 10 tipos diferentes conclui o nível; se as jogadas acabarem, você falha'
     ]},
   'futoshiki': {
     zh: [
@@ -2153,6 +2923,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una cuadrícula de 5×5 donde cada fila y cada columna llevan del 1 al 5 sin repetir',
       'También hay que respetar los signos de desigualdad marcados entre casillas',
       'Rellénalo sin repetir en filas y columnas y con todos los signos ciertos para superar el nivel; si te quedas sin jugadas, fallas'
+    ],
+    it: [
+      'Una griglia 5×5 in cui ogni riga e ogni colonna contengono 1~5 senza ripetizioni',
+      'Vanno rispettati anche i segni di disuguaglianza tra le caselle',
+      'Riempi tutto senza ripetizioni e con ogni segno rispettato per superare il livello; se finisci le mosse fallisci'
+    ],
+    pt: [
+      'Um tabuleiro 5×5 em que cada linha e cada coluna recebe de 1 a 5 sem repetir',
+      'Também é preciso respeitar os sinais de desigualdade marcados entre as casas',
+      'Preencher sem repetir e com todos os sinais válidos conclui o nível; se as jogadas acabarem, você falha'
     ]},
   'gokigen_naname': {
     zh: [
@@ -2180,6 +2960,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dibuja una diagonal en cada casilla (╲ o ╱)',
       'El número de cada punto es cuántas diagonales se cruzan en él',
       'Las diagonales no pueden formar ningún bucle cerrado; cumple todo para superar el nivel'
+    ],
+    it: [
+      'Disegna una diagonale in ogni quadrato, ╲ oppure ╱',
+      'Il numero su ogni punto indica quante diagonali si incontrano in quel punto',
+      'Le diagonali non possono mai formare un anello chiuso; soddisfa tutto per superare il livello'
+    ],
+    pt: [
+      'Desenhe uma diagonal em cada quadrado, ╲ ou ╱',
+      'O número em cada ponto é a quantidade de diagonais que se encontram nele',
+      'As diagonais nunca podem formar um circuito fechado; cumprir tudo conclui o nível'
     ]},
   'heyawake': {
     zh: [
@@ -2207,6 +2997,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pinta de negro algunas casillas: cada región debe tener exactamente el número de casillas negras que marca su esquina',
       'Las casillas negras no pueden tocarse de lado, y todas las blancas deben quedar conectadas',
       'Una tirada de casillas blancas en una fila o columna no puede cruzar más de un borde de región'
+    ],
+    it: [
+      'Annerisci alcune caselle: ogni regione deve contenere esattamente il numero di caselle nere scritto nel suo angolo',
+      'Le caselle nere non possono toccarsi di lato, e tutte le caselle bianche devono restare collegate',
+      'In una riga o colonna una serie di caselle bianche non può attraversare più di un confine di regione'
+    ],
+    pt: [
+      'Pinte algumas casas de preto, de modo que cada região tenha exatamente a quantidade de casas pretas indicada no canto',
+      'Casas pretas não podem se tocar em cima/embaixo/lados, e todas as casas brancas precisam ficar ligadas',
+      'Uma sequência de casas brancas, numa linha ou coluna, não pode atravessar mais de uma divisa de região'
     ]},
   'hitori': {
     zh: [
@@ -2234,6 +3034,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pinta de negro algunas casillas para que los números no pintados no se repitan en ninguna fila ni columna',
       'Las casillas negras no pueden tocarse de lado',
       'Todas las casillas blancas deben quedar conectadas; cumple las tres cosas para superar el nivel'
+    ],
+    it: [
+      'Annerisci alcune caselle in modo che, in ogni riga e in ogni colonna, i numeri non anneriti non si ripetano',
+      'Le caselle nere non possono toccarsi di lato',
+      'Tutte le caselle bianche devono restare collegate; soddisfa le tre regole per superare il livello'
+    ],
+    pt: [
+      'Pinte algumas casas de preto para que os números não pintados não se repitam em nenhuma linha nem coluna',
+      'As casas pretas não podem se tocar em cima/embaixo/lados',
+      'Todas as casas não pintadas precisam ficar ligadas; cumprir as três regras conclui o nível'
     ]},
   'kakurasu_sums': {
     zh: [
@@ -2261,6 +3071,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Puedes pintar cada casilla de negro o dejarla en blanco; filas y columnas se numeran desde 1',
       'El número a la izquierda de la fila r es la suma de los números de columna de las casillas negras de esa fila',
       'El número encima de la columna c es la suma de los números de fila de las casillas negras de esa columna'
+    ],
+    it: [
+      'Ogni casella può essere annerita o lasciata bianca; righe e colonne si numerano da 1',
+      'Il numero a sinistra della riga r è la somma dei numeri di colonna in cui la riga r ha caselle nere',
+      'Il numero sopra la colonna c è la somma dei numeri di riga in cui la colonna c ha caselle nere'
+    ],
+    pt: [
+      'Cada casa pode ser pintada de preto ou deixada em branco; linhas e colunas são numeradas a partir de 1',
+      'O número à esquerda da linha r é a soma dos números das colunas em que essa linha tem casas pretas',
+      'O número acima da coluna c é a soma dos números das linhas em que essa coluna tem casas pretas'
     ]},
   'kakuro': {
     zh: [
@@ -2288,6 +3108,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un tablero de crucigrama de 4×4: rellena las casillas blancas con 1–9 y las negras son las pistas',
       'Dentro de cada tirada horizontal o vertical los dígitos no se repiten y suman la pista de su inicio',
       'Cumple las cuatro tiradas para superar el nivel; si te quedas sin jugadas, fallas'
+    ],
+    it: [
+      'Una griglia a croce 4×4: riempi le caselle bianche con 1~9, quelle nere portano gli indizi',
+      'In ogni serie orizzontale o verticale le cifre non si ripetono e la loro somma deve dare l\'indizio all\'inizio della serie',
+      'Soddisfa tutte e quattro le serie per superare il livello; se finisci le mosse fallisci'
+    ],
+    pt: [
+      'Um tabuleiro estilo palavras cruzadas 4×4: preencha as casas brancas com 1 a 9, e as pretas guardam as dicas',
+      'Em cada sequência horizontal ou vertical os números não se repetem e somam a dica do início da sequência',
+      'Cumprir as quatro sequências conclui o nível; se as jogadas acabarem, você falha'
     ]},
   'kenken': {
     zh: [
@@ -2315,6 +3145,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una cuadrícula de 4×4 donde cada fila y cada columna llevan 1–4 exactamente una vez',
       'Cada jaula de color (un grupo de casillas contiguas) debe alcanzar su objetivo con la operación que marca su esquina',
       'Una jaula de una sola casilla vale ese número; con filas y columnas legales y todas las jaulas cumplidas, superas el nivel'
+    ],
+    it: [
+      'Una griglia 4×4 in cui ogni riga e ogni colonna contengono 1~4 una sola volta',
+      'Ogni «gabbia» dello stesso colore (un gruppo di caselle adiacenti) deve raggiungere il valore obiettivo con l\'operazione indicata nell\'angolo',
+      'Una gabbia di una sola casella contiene semplicemente quel numero; soddisfa righe, colonne e ogni gabbia per superare il livello'
+    ],
+    pt: [
+      'Um tabuleiro 4×4 em que cada linha e cada coluna tem de 1 a 4, cada número uma vez',
+      'Cada «gaiola» de mesma cor (um grupo de casas vizinhas) precisa chegar ao alvo usando a operação indicada no canto',
+      'Numa gaiola de uma casa só, basta o número; linhas e colunas válidas e todas as gaiolas cumpridas concluem o nível'
     ]},
   'klotski': {
     zh: [
@@ -2342,6 +3182,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El clásico diseño de Klotski: Cao Cao (2×2) arriba en el centro, cuatro generales de pie a los lados, Guan Yu tumbado en medio y cuatro soldados abajo',
       'Toca un bloque para seleccionarlo y luego pulsa una flecha para deslizarlo al hueco contiguo (una casilla cada vez)',
       'Lleva la esquina superior izquierda de Cao Cao al hueco central de abajo para superar el nivel; si pasas del límite de jugadas, fallas'
+    ],
+    it: [
+      'Il classico schema Klotski: il 2×2 Cao Cao sta in alto al centro, quattro generali in piedi sui lati, Guan Yu sdraiato in mezzo, quattro soldati a guardia del fondo',
+      'Tocca un blocco per selezionarlo, poi premi un tasto di direzione per farlo scivolare nello spazio vuoto accanto, una casella alla volta',
+      'Porta l\'angolo in alto a sinistra di Cao Cao sulla casella in basso al centro per superare il livello; se superi il limite di mosse fallisci'
+    ],
+    pt: [
+      'O layout clássico do Klotski: o 2×2 de Cao Cao no alto do centro, quatro generais em pé nas laterais, Guan Yu deitado no meio e quatro soldados guardando a base',
+      'Toque num bloco para selecioná-lo e depois numa tecla de direção para deslizá-lo para a casa vazia vizinha, uma casa por vez',
+      'Levar o canto superior esquerdo de Cao Cao até a casa vazia no centro da base conclui o nível; passar do limite de jogadas e você falha'
     ]},
   'kurodoko': {
     zh: [
@@ -2369,6 +3219,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Puedes pintar cada casilla de negro o dejarla en blanco; cualquier casilla con número es siempre blanca',
       'El número cuenta las casillas negras que se ven desde esa casilla en las cuatro direcciones, parando en la primera negra',
       'Dos casillas negras no pueden tocarse de lado y todas las blancas deben quedar conectadas'
+    ],
+    it: [
+      'Ogni casella può essere annerita o lasciata bianca; le caselle con un numero sono sempre bianche',
+      'Il numero indica quante caselle nere si vedono da quella casella nelle quattro direzioni, fermandosi alla prima nera',
+      'Due caselle nere non possono toccarsi di lato, e tutte le caselle bianche devono restare collegate'
+    ],
+    pt: [
+      'Cada casa pode ser pintada de preto ou deixada em branco; casa com número é sempre branca',
+      'O número conta as casas pretas visíveis a partir dessa casa nas quatro direções, parando na primeira casa preta',
+      'Duas casas pretas não podem se tocar em cima/embaixo/lados, e todas as casas brancas precisam ficar ligadas'
     ]},
   'lighthouses': {
     zh: [
@@ -2396,6 +3256,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Entre arrecifes 🪨 y barcos 🚢 repartidos por el mar, hay que colocar faros 💡 en las casillas de agua vacías',
       'Cada barco debe quedar iluminado por al menos un faro, cuya luz va en línea recta hasta que un arrecife la corta',
       'Dos faros no pueden verse entre sí; ilumina todos los barcos con faros que no se vean y superas el nivel'
+    ],
+    it: [
+      'Sul mare sono sparsi scogli 🪨 e navi 🚢: metti i fari 💡 nelle caselle d\'acqua vuote',
+      'Ogni nave deve essere illuminata da almeno un faro, il cui raggio corre dritto finché uno scoglio non lo blocca',
+      'Due fari non possono vedersi; illumina tutte le navi con fari che non si vedono mai per superare il livello'
+    ],
+    pt: [
+      'Recifes 🪨 e navios 🚢 se espalham pelo mar: coloque faróis 💡 nas casas de água vazias',
+      'Cada navio precisa ser iluminado por pelo menos um farol, cujo feixe corre em linha reta até bater num recife',
+      'Dois faróis não podem se ver; iluminar todos os navios com faróis que nunca se cruzam conclui o nível'
     ]},
   'lights_out': {
     zh: [
@@ -2423,6 +3293,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En un tablero de 5×5 luces, tocar una casilla alterna entre encendida y apagada a ella misma y a sus cuatro vecinas de lado',
       'Cada toque cambia exactamente esas cinco casillas, sin excepciones',
       'Apágalas todas para superar el nivel; si te quedas sin jugadas, fallas'
+    ],
+    it: [
+      'Su un tabellone 5×5 toccare una casella commuta tra acceso e spento lei e le quattro adiacenti',
+      'Ogni tocco inverte esattamente quelle cinque caselle, senza eccezioni',
+      'Spegni tutto per superare il livello; se finisci le mosse fallisci'
+    ],
+    pt: [
+      'Num tabuleiro 5×5, tocar numa casa alterna entre acesa e apagada ela mesma e as quatro casas vizinhas',
+      'Cada toque vira exatamente essas cinco casas ao mesmo tempo, sem exceção',
+      'Apagar tudo conclui o nível; se as jogadas acabarem, você falha'
     ]},
   'magnets': {
     zh: [
@@ -2450,6 +3330,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El tablero se corta en 8 parejas de casillas contiguas en horizontal: cada pareja son los dos polos de un imán',
       'Cada imán debe tener un polo ＋ y otro －; nunca los dos extremos iguales',
       'Los números de la columna de la derecha son los polos ＋ de cada fila, y los de la fila de abajo, los de cada columna'
+    ],
+    it: [
+      'Il tabellone è tagliato in 8 coppie orizzontali adiacenti: ogni coppia è una calamita con i suoi due poli',
+      'Ogni calamita deve avere un polo ＋ e un polo －, mai due poli uguali',
+      'La colonna più a destra conta i poli ＋ di quella riga, la riga in fondo conta i poli ＋ di quella colonna'
+    ],
+    pt: [
+      'O tabuleiro é cortado em 8 pares horizontais vizinhos, e cada par forma os dois polos de um ímã',
+      'Cada ímã tem de ter um polo positivo ＋ e um polo negativo －, nunca dois iguais',
+      'A coluna da direita conta os polos ＋ daquela linha, e a linha de baixo conta os polos ＋ daquela coluna'
     ]},
   'masyu': {
     zh: [
@@ -2477,6 +3367,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Traza un único bucle cerrado que pase por todos los círculos, sin cruces ni autointersecciones',
       'En un círculo ⚫ negro el bucle debe girar (las dos casillas vecinas quedan perpendiculares)',
       'En un círculo ⚪ blanco debe seguir recto; cierra el bucle con todas las reglas de los círculos cumplidas para superar el nivel'
+    ],
+    it: [
+      'Traccia un unico anello chiuso che passi per tutti i cerchi, senza incroci né autointersezioni',
+      'Sul cerchio nero ⚫ l\'anello deve girare (le due caselle vicine stanno su direzioni perpendicolari)',
+      'Sul cerchio bianco ⚪ deve andare dritto (le due caselle vicine sulla stessa linea); chiudi l\'anello rispettando tutte le regole dei cerchi per superare il livello'
+    ],
+    pt: [
+      'Passe um único circuito fechado por todos os círculos, sem cruzamentos nem autointerseções',
+      'No círculo ⚫ preto o circuito tem de virar, com as duas casas vizinhas perpendiculares entre si',
+      'No círculo ⚪ branco ele tem de seguir reto; fechar o circuito com todas as regras dos círculos cumpridas conclui o nível'
     ]},
   'math_maze': {
     zh: [
@@ -2504,6 +3404,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ve de la esquina superior izquierda al 🏁 de la inferior derecha moviéndote solo arriba, abajo, izquierda o derecha, sin volver sobre tus pasos',
       'Los números de todas las casillas por las que pasas se van sumando',
       'Tu total tiene que dar exactamente el número objetivo al llegar; pasarte, quedarte sin jugadas o llegar con la suma equivocada cuenta como fallo'
+    ],
+    it: [
+      'Vai dall\'angolo in alto a sinistra al 🏁 in basso a destra muovendoti solo su, giù, a sinistra o a destra, senza tornare indietro',
+      'Le cifre di ogni casella che attraversi si sommano lungo il percorso',
+      'Quando arrivi il totale deve essere esattamente il numero obiettivo; sforare, finire le mosse o arrivare con la somma sbagliata significa fallire'
+    ],
+    pt: [
+      'Vá do canto superior esquerdo até o 🏁 no canto inferior direito, andando só para cima, para baixo, para a esquerda ou para a direita, sem voltar pelo caminho',
+      'Os números das casas por onde você passa vão sendo somados',
+      'Na chegada a soma total tem de ser exatamente o número-alvo; passar do alvo, ficar sem jogadas ou chegar com a soma errada contam como falha'
     ]},
   'nurikabe': {
     zh: [
@@ -2531,6 +3441,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cada número siembra una «isla» cuyo tamaño debe ser exactamente ese número',
       'El resto de casillas se pintan de negro, y todas las negras deben formar un único muro conectado',
       'El muro nunca puede contener un bloque macizo de 2×2; con 3 errores irreversibles fallas'
+    ],
+    it: [
+      'Ogni numero dà origine a un\'isola la cui dimensione deve essere esattamente quel numero',
+      'Tutte le altre caselle vengono annerite, e le caselle nere devono formare un unico muro collegato',
+      'Il muro non può mai contenere un blocco pieno 2×2; con 3 errori irreversibili fallisci'
+    ],
+    pt: [
+      'Cada número é uma «ilha», e a quantidade de casas da ilha tem de ser exatamente esse número',
+      'As outras casas são pintadas de preto, e todas as casas pretas precisam formar um único muro ligado',
+      'O muro não pode conter nenhum bloco 2×2 todo preto; 3 erros irreversíveis e você falha'
     ]},
   'norinori': {
     zh: [
@@ -2558,6 +3478,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cada región lleva exactamente 2 casillas negras',
       'Todas las casillas negras deben emparejarse en dominós (cada pareja contigua en horizontal o vertical)',
       'Con 2 negras en cada una de las 4 regiones y todas emparejadas superas el nivel; con 5 colocaciones ilegales fallas'
+    ],
+    it: [
+      'Ogni regione contiene esattamente 2 caselle nere',
+      'Tutte le caselle nere devono abbinarsi in domino, ogni coppia adiacente in orizzontale o in verticale',
+      '2 caselle nere in ciascuna delle 4 regioni, tutte in coppie: così superi il livello; con 5 piazzamenti illegali fallisci'
+    ],
+    pt: [
+      'Cada região recebe exatamente 2 casas pretas',
+      'Todas as casas pretas precisam formar pares de dominó (cada par vizinho na horizontal ou na vertical)',
+      '2 casas pretas em cada uma das 4 regiões, todas em par, conclui o nível; 5 colocações ilegais e você falha'
     ]},
   'shikaku': {
     zh: [
@@ -2585,6 +3515,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Corta el tablero entero en rectángulos',
       'Cada rectángulo debe contener exactamente un número, y su número de casillas tiene que ser ese número',
       'Cubre las 25 casillas con rectángulos válidos para superar el nivel; con 3 intentos ilegales fallas'
+    ],
+    it: [
+      'Taglia tutto il tabellone in rettangoli',
+      'Ogni rettangolo deve contenere esattamente un numero, e il suo numero di caselle deve essere esattamente quel numero',
+      'Copri tutte le 25 caselle con rettangoli legali per superare il livello; con 3 tentativi illegali fallisci'
+    ],
+    pt: [
+      'Corte o tabuleiro inteiro em retângulos',
+      'Cada retângulo tem exatamente um número, e a quantidade de casas do retângulo tem de ser igual a esse número',
+      'Cobrir as 25 casas com retângulos válidos conclui o nível; 3 tentativas ilegais e você falha'
     ]},
   'alphabet_sudoku': {
     zh: [
@@ -2612,6 +3552,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una cuadrícula de 6×6 con letras de la A a la F en vez de números, en cajas de 3 filas × 2 columnas',
       'Toca una casilla para seleccionarla y luego una letra de abajo para rellenarla; con ✕ borras',
       'Rellena las 36 casillas sin repetir en filas, columnas ni cajas para superar el nivel; con 5 fallos pierdes'
+    ],
+    it: [
+      'Una griglia 6×6 che usa A~F al posto delle cifre, con riquadri 3×2',
+      'Tocca una casella e poi una lettera qui sotto per riempirla; ✕ per cancellare',
+      'Riempi tutte le 36 caselle senza ripetizioni in ogni riga, colonna e riquadro per superare il livello; con 5 errori fallisci'
+    ],
+    pt: [
+      'Um tabuleiro 6×6 com as letras A a F no lugar dos números, em blocos de 3 linhas × 2 colunas',
+      'Toque numa casa e depois numa letra embaixo para preencher; toque em ✕ para apagar',
+      'Preencher as 36 casas sem repetir em nenhuma linha, coluna ou bloco conclui o nível; 5 erros e você falha'
     ]},
   'bridges_all': {
     zh: [
@@ -2639,6 +3589,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un tablero mayor de 7×7 con 11 islas: las mismas reglas que en «Puentes», solo que más denso',
       'Solo se conectan islas de la misma fila o columna sin nada en medio; como mucho 2 puentes por pareja y nunca se cruzan',
       'El número de una isla es su número de puentes; cumple todos y deja todas las islas conectadas para superar el nivel'
+    ],
+    it: [
+      'Un tabellone più grande 7×7 con 11 isole: stesse regole di «Ponti», solo più fitto',
+      'Si collegano solo isole sulla stessa riga o colonna con niente in mezzo; al massimo 2 ponti per coppia, mai incrociati',
+      'Il numero su un\'isola deve essere il suo numero di ponti; soddisfa tutti i numeri e tieni tutte le isole collegate per superare il livello'
+    ],
+    pt: [
+      'Um tabuleiro maior 7×7 com 11 ilhas: as regras são as de «Pontes», só que mais densas',
+      'Só se ligam ilhas na mesma linha ou coluna, sem outra no meio; no máximo 2 pontes por par, e elas não se cruzam',
+      'O número de uma ilha é igual às pontes que chegam nela; cumprir tudo e manter todas as ilhas ligadas conclui o nível'
     ]},
   'fillomino': {
     zh: [
@@ -2666,6 +3626,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rellena con números todas las casillas vacías',
       'Un bloque conectado de números iguales debe tener exactamente esa cantidad de casillas',
       'Por ejemplo, un 4 solo puede estar dentro de un bloque de 4 casillas conectadas'
+    ],
+    it: [
+      'Riempi ogni casella vuota con un numero',
+      'Un blocco collegato di numeri uguali deve contenere esattamente quel numero di caselle',
+      'Per esempio un 4 può stare solo dentro un blocco di 4 caselle collegate'
+    ],
+    pt: [
+      'Preencha todas as casas vazias com um número',
+      'Um bloco ligado de números iguais tem de ter exatamente aquela quantidade de casas',
+      'Por exemplo, um 4 só pode estar dentro de um bloco de 4 casas ligadas'
     ]},
   'hitori_all': {
     zh: [
@@ -2693,6 +3663,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La versión avanzada de Hitori en 8×8, con las mismas reglas que la de 5×5',
       'Tras pintar, los números que quedan sin pintar no se repiten en ninguna fila ni columna',
       'Las casillas negras no pueden tocarse de lado y todas las blancas deben quedar conectadas'
+    ],
+    it: [
+      'Versione avanzata 8×8 di Hitori, con le stesse regole del tabellone 5×5',
+      'Dopo aver annerito, i numeri rimasti in ogni riga e in ogni colonna devono essere tutti diversi',
+      'Le caselle nere non possono toccarsi di lato, e tutte le caselle bianche devono restare collegate'
+    ],
+    pt: [
+      'Versão avançada do Hitori, num tabuleiro 8×8, com as mesmas regras do 5×5',
+      'Depois de pintar, os números restantes não podem se repetir em nenhuma linha nem coluna',
+      'Casas pretas não podem se tocar em cima/embaixo/lados, e todas as casas brancas precisam ficar ligadas'
     ]},
   'math_path': {
     zh: [
@@ -2720,6 +3700,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una cuadrícula de 4×4 hay números u operadores (＋ － ×)',
       'Empieza en cualquier casilla y ve tocando casillas contiguas para trazar un camino',
       'El camino debe alternar estrictamente: número → operador → número → … → número'
+    ],
+    it: [
+      'Una griglia 4×4 con dentro numeri o operatori (＋ － ×)',
+      'Parti da una casella qualsiasi e tocca le caselle vicine una dopo l\'altra per costruire un percorso',
+      'Il percorso deve alternarsi strettamente: numero → operatore → numero → … → numero'
+    ],
+    pt: [
+      'Num tabuleiro 4×4 há números ou operadores (＋ － ×)',
+      'Comece em qualquer casa e toque em casas vizinhas em sequência para montar um caminho',
+      'O caminho precisa alternar: número → operador → número → … → número'
     ]},
   'nonogram': {
     zh: [
@@ -2747,6 +3737,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una cuadrícula de 5×5 con pistas numéricas arriba y a la izquierda',
       'La pista da las longitudes de las tiradas rellenas de esa línea (por ejemplo «2 1» = 2 rellenas, un hueco y luego 1)',
       'Cumple todas las pistas para revelar el dibujo y superar el nivel; con 3 rellenos equivocados fallas'
+    ],
+    it: [
+      'Una griglia 5×5 con gli indizi numerici in cima e a sinistra',
+      'Un indizio dà le lunghezze delle serie consecutive riempite in quella linea (per esempio «2 1» = due piene, uno spazio, poi una)',
+      'Soddisfa ogni indizio per far comparire il disegno e superare il livello; con 3 riempimenti sbagliati fallisci'
+    ],
+    pt: [
+      'Um tabuleiro 5×5 com dicas numéricas no topo e à esquerda',
+      'Cada dica dá o tamanho dos trechos seguidos de casas pintadas naquela linha (por exemplo, «2 1» = 2 casas pintadas, um espaço e depois 1 casa)',
+      'Cumprir todas as dicas e revelar o desenho conclui o nível; 3 pinturas erradas e você falha'
     ]},
   'path_finder': {
     zh: [
@@ -2774,6 +3774,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un laberinto de 7×7: ve de la esquina superior izquierda a la inferior derecha',
       'Toca casillas contiguas para avanzar paso a paso',
       'Llega a la meta para superar el nivel; si pasas del límite de jugadas, fallas'
+    ],
+    it: [
+      'Un labirinto 7×7: vai dall\'angolo in alto a sinistra a quello in basso a destra',
+      'Tocca le caselle vicine per avanzare passo passo',
+      'Raggiungi il traguardo per superare il livello; se superi il limite di mosse fallisci'
+    ],
+    pt: [
+      'Um labirinto 7×7: vá do canto superior esquerdo até o canto inferior direito',
+      'Toque em casas vizinhas para andar passo a passo',
+      'Chegar ao fim conclui o nível; passar do limite de jogadas e você falha'
     ]},
   'path_intersect': {
     zh: [
@@ -2801,6 +3811,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En un tablero de 5×5 hay 4 parejas de extremos del mismo color',
       'Une con una línea los dos extremos de cada pareja',
       'Las líneas no pueden compartir casillas (nada de cruces); conecta las 4 parejas para superar el nivel'
+    ],
+    it: [
+      'Sul tabellone 5×5 ci sono 4 coppie di estremità dello stesso colore',
+      'Collega con una linea le due estremità di ogni coppia',
+      'Le linee non possono condividere caselle (niente incroci): collega tutte e 4 le coppie per superare il livello'
+    ],
+    pt: [
+      'Num tabuleiro 5×5 há 4 pares de pontas da mesma cor',
+      'Ligue as duas pontas de cada par com uma linha',
+      'As linhas não podem compartilhar casas (sem cruzamentos); ligar os 4 pares conclui o nível'
     ]},
   'pipes': {
     zh: [
@@ -2828,6 +3848,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una red de tuberías de 5×5: tocar una casilla la gira 90°',
       'El objetivo es empalmar todas las conexiones',
       'Cada boca debe encajar con su pareja sin fugas para superar el nivel; si se acaban las jugadas, fallas'
+    ],
+    it: [
+      'Una griglia di tubi 5×5: toccare una casella la ruota di 90°',
+      'L\'obiettivo è far combaciare tutti gli innesti',
+      'Ogni apertura deve incontrare la sua gemella senza perdite per superare il livello; se finisci le mosse fallisci'
+    ],
+    pt: [
+      'Um tabuleiro de canos 5×5: tocar numa casa gira ela em 90°',
+      'O objetivo é encaixar todas as conexões',
+      'Todas as aberturas têm de se encontrar aos pares, sem vazamento, para concluir o nível; se as jogadas acabarem, você falha'
     ]},
   'skyscrapers': {
     zh: [
@@ -2855,6 +3885,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un tablero de 4×4 donde cada fila y cada columna llevan del 1 al 4 sin repetir',
       'Los números de fuera cuentan los edificios visibles desde esa dirección (los altos tapan a los bajos)',
       'Con el cuadrado latino válido y las cuatro pistas de fuera acertadas superas el nivel; con 5 errores fallas'
+    ],
+    it: [
+      'Una griglia 4×4 in cui ogni riga e ogni colonna contengono 1~4 senza ripetizioni',
+      'I numeri fuori dalla griglia contano i palazzi visibili da quella direzione, perché quelli alti nascondono i bassi',
+      'Un quadrato latino valido con tutti gli indizi sui bordi supera il livello; con 5 errori fallisci'
+    ],
+    pt: [
+      'Um tabuleiro 4×4 em que cada linha e cada coluna recebe de 1 a 4 sem repetir',
+      'Os números de fora contam os prédios visíveis daquele lado, já que os altos escondem os baixos',
+      'Um quadrado latino válido com todas as dicas das bordas certas conclui o nível; 5 erros e você falha'
     ]},
   'slide_puzzle': {
     zh: [
@@ -2882,6 +3922,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El puzle deslizante de 3×3, con las fichas del 1 al 8 desordenadas y la esquina inferior derecha vacía',
       'Toca una ficha junto al hueco para deslizarla al espacio',
       'Coloca del 1 al 8 en orden para superar el nivel; si se acaban las jugadas, fallas'
+    ],
+    it: [
+      'Un puzzle scorrevole 3×3 con le tessere 1~8 mescolate e l\'angolo in basso a destra vuoto',
+      'Tocca una tessera accanto allo spazio vuoto per farla scivolare dentro',
+      'Rimetti 1~8 in ordine per superare il livello; se finisci le mosse fallisci'
+    ],
+    pt: [
+      'Um quebra-cabeça deslizante 3×3 com as peças de 1 a 8 embaralhadas e o canto inferior direito vazio',
+      'Toque numa peça ao lado do espaço para deslizá-la para dentro dele',
+      'Colocar de 1 a 8 em ordem conclui o nível; se as jogadas acabarem, você falha'
     ]},
   'slitherlink': {
     zh: [
@@ -2909,6 +3959,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En un tablero de 5×5, dibuja líneas por los bordes de las casillas hasta formar un único bucle cerrado',
       'El número de cada casilla dice cuántos de sus cuatro bordes llevan línea',
       'Acierta todas las pistas y cierra un solo bucle para superar el nivel'
+    ],
+    it: [
+      'Traccia linee lungo i bordi delle caselle di un tabellone 5×5 per formare un unico anello chiuso',
+      'Il numero dentro una casella dice quanti dei suoi quattro lati hanno una linea',
+      'Rispetta tutti gli indizi e chiudi un solo anello per superare il livello'
+    ],
+    pt: [
+      'Desenhe sobre as arestas das casas de um tabuleiro 5×5 para formar um único circuito fechado',
+      'O número dentro de uma casa diz quantas das suas quatro arestas têm linha',
+      'Acertar todas as dicas e fechar um único circuito conclui o nível'
     ]},
   'sudoku': {
     zh: [
@@ -2936,6 +3996,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sudoku clásico de 9×9: cada fila y cada columna deben llevar del 1 al 9 exactamente una vez',
       'Cada caja de 3×3 también tiene que llevar del 1 al 9 una sola vez',
       'Rellena el tablero sin conflictos en filas, columnas ni cajas para superar el nivel'
+    ],
+    it: [
+      'Sudoku classico 9×9: ogni riga e ogni colonna devono contenere 1~9 una sola volta',
+      'Anche ogni riquadro 3×3 deve contenere 1~9 una sola volta',
+      'Riempi tutto senza conflitti in righe, colonne e riquadri per superare il livello'
+    ],
+    pt: [
+      'Sudoku clássico 9×9: cada linha e cada coluna deve conter de 1 a 9, cada número uma vez',
+      'Cada bloco 3×3 também precisa ter de 1 a 9 uma vez só',
+      'Preencher sem conflitos em nenhuma linha, coluna ou bloco conclui o nível'
     ]},
   'sum_snake': {
     zh: [
@@ -2963,6 +4033,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En un tablero de 4×4 una serpiente parte de su cabeza y se alarga por casillas contiguas',
       'Los números por los que pasa se van sumando',
       'Da exactamente con el objetivo para superar el nivel; si te pasas revienta, porque todos los números son positivos y solo puedes retroceder'
+    ],
+    it: [
+      'Su un tabellone 4×4 un serpente parte dalla testa e si allunga nelle caselle vicine',
+      'I numeri lungo il percorso si sommano man mano che cresce',
+      'Raggiungi esattamente l\'obiettivo per superare il livello; se sfori scoppia, perché i numeri sono tutti positivi e puoi solo tornare indietro'
+    ],
+    pt: [
+      'Uma cobra começa na cabeça, num tabuleiro 4×4, e se estica por casas vizinhas',
+      'Os números do caminho vão somando conforme ela cresce',
+      'Chegar exatamente ao alvo conclui o nível; passar do alvo estoura a cobra, já que todos os números são positivos e você só pode recuar'
     ]},
   'tangle_fix': {
     zh: [
@@ -2990,6 +4070,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Seis nodos en fila con muchas líneas cruzándose entre ellos',
       'Toca dos nodos para intercambiar sus posiciones',
       'Reduce los cruces a 0 para superar el nivel; si se acaban las jugadas y aún queda algún cruce, fallas'
+    ],
+    it: [
+      'Sei nodi in fila con molte linee che si incrociano tra loro',
+      'Tocca due nodi per scambiarne la posizione',
+      'Porta gli incroci a 0 per superare il livello; se finisci le mosse con ancora degli incroci fallisci'
+    ],
+    pt: [
+      'Seis nós enfileirados, com várias linhas se cruzando entre eles',
+      'Toque em dois nós para trocar as posições deles',
+      'Reduzir os cruzamentos a 0 conclui o nível; se as jogadas acabarem e sobrar cruzamento, você falha'
     ]},
   'tapa': {
     zh: [
@@ -3017,6 +4107,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En un tablero de 5×5, pinta de negro algunas casillas',
       'Alrededor de cada casilla con número, las negras deben formar las tiradas que indican sus dígitos (por ejemplo «1 2» = una de 1, un hueco y otra de 2)',
       'Las negras deben quedar conectadas, sin ningún bloque de 2×2, y las casillas con número no se pintan; si la cuenta atrás de 180 segundos llega a cero, fallas'
+    ],
+    it: [
+      'Annerisci alcune caselle su un tabellone 5×5',
+      'Intorno a ogni casella con un indizio le caselle nere devono formare serie che corrispondono alle cifre (per esempio «1 2» = una serie di 1, uno spazio, poi una serie di 2)',
+      'Le caselle nere devono restare collegate senza blocchi 2×2 e le caselle indizio restano bianche; se il timer di 180 secondi arriva a zero fallisci'
+    ],
+    pt: [
+      'Um tabuleiro 5×5: pinte algumas casas de preto',
+      'Ao redor de cada casa com número, as casas pretas precisam formar trechos que batem com os dígitos (por exemplo, «1 2» = um trecho de 1, um espaço e depois um trecho de 2)',
+      'As casas pretas têm de ficar ligadas, sem nenhum bloco 2×2 preto, e as casas com número nunca são pintadas; se o contador de 180 segundos zerar, você falha'
     ]},
   'tenner_grid': {
     zh: [
@@ -3044,6 +4144,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El tablero es 7×7 / 10×10 / 13×13 según la dificultad; cada fila y cada columna deben llevar del 0 al N-1 una sola vez',
       'Toca una casilla para seleccionarla y luego un número del teclado para rellenarla; tocar el mismo número otra vez lo borra',
       'Normal: rellena todas las casillas de este tablero sin conflictos para superar el nivel; con 3 conflictos fallas (el número en conflicto no llega a colocarse). El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Il tabellone è 7×7 / 10×10 / 13×13 secondo la difficoltà; ogni riga e ogni colonna devono contenere da 0 a N-1 una sola volta',
+      'Tocca una casella e poi una cifra per riempirla; toccando di nuovo la stessa cifra la cancelli',
+      'Normale: riempi tutte le caselle di questo tabellone senza conflitti per superare il livello; con 3 conflitti fallisci (la cifra in conflitto non viene piazzata); il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'O tabuleiro é 7×7 / 10×10 / 13×13 conforme a dificuldade; cada linha e cada coluna deve conter de 0 a N-1 uma vez só',
+      'Toque numa casa e depois num dígito para preencher; tocar de novo no mesmo dígito apaga',
+      'No Normal: preencher todas as casas deste tabuleiro sem conflito conclui o nível; 3 conflitos e você falha (o dígito em conflito não entra no tabuleiro); o número de perguntas e a meta variam com a dificuldade'
     ]},
   'tents_and_trees': {
     zh: [
@@ -3071,6 +4181,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En un tablero de 6×6, cada árbol necesita exactamente una tienda al lado',
       'Las tiendas no pueden tocarse: ni de lado ni en diagonal',
       'Los números de fuera cuentan las tiendas de esa fila o columna; cumple todo para superar el nivel, y con 3 colocaciones ilegales fallas'
+    ],
+    it: [
+      'Su un tabellone 6×6 ogni albero ha bisogno di esattamente una tenda accanto',
+      'Le tende non possono mai toccarsi, nemmeno in diagonale',
+      'I numeri fuori contano le tende di quella riga o colonna; soddisfa tutto per superare il livello, e con 3 piazzamenti illegali fallisci'
+    ],
+    pt: [
+      'Num tabuleiro 6×6, cada árvore precisa de exatamente uma barraca ao lado',
+      'Barracas nunca podem se tocar: nem em cima/embaixo/lados, nem na diagonal',
+      'Os números das bordas são o total de barracas daquela linha ou coluna; cumprir tudo conclui o nível, e 3 colocações ilegais fazem você falhar'
     ]},
   'water_sort': {
     zh: [
@@ -3098,6 +4218,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Los tubos de ensayo guardan capas de líquido de colores',
       'Toca un tubo para seleccionarlo y luego otro para verter la capa de arriba; solo se admite sobre el mismo color o en un tubo vacío',
       'Deja cada tubo con un solo color para superar el nivel; si no se puede mover nada, fallas'
+    ],
+    it: [
+      'Le provette tengono strati di liquido colorato',
+      'Tocca una provetta per selezionarla, poi toccane un\'altra per versarci lo strato in cima (solo sopra lo stesso colore o in una provetta vuota)',
+      'Riduci ogni provetta a un solo colore per superare il livello; se non puoi più muovere niente fallisci'
+    ],
+    pt: [
+      'Os tubos de ensaio guardam camadas de cores',
+      'Toque num tubo para selecioná-lo e depois em outro para despejar a camada de cima, que só é aceita na mesma cor ou num tubo vazio',
+      'Deixar cada tubo com uma única cor conclui o nível; se nenhuma jogada sobrar, você falha'
     ]},
   'yajilin': {
     zh: [
@@ -3125,6 +4255,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca casillas blancas para pintarlas de negro',
       'Las casillas con flecha no se pueden cancelar: cada una te dice cuántas negras hay en esa dirección',
       'Resuelve los 4 puzles como bucles válidos para superar el nivel'
+    ],
+    it: [
+      'Tocca le caselle bianche per annerirle',
+      'Le caselle con la freccia non si possono annullare: ognuna dice quante caselle nere ci sono in quella direzione',
+      'Completa tutti e 4 i puzzle come anelli validi per superare il livello'
+    ],
+    pt: [
+      'Toque nas casas brancas para pintá-las de preto',
+      'As casas de dica com seta não podem ser canceladas, e cada uma diz quantas casas pretas existem naquela direção',
+      'Resolver os 4 quadros como circuitos válidos conclui o nível'
     ]},
   'algebraic_balance': {
     zh: [
@@ -3152,6 +4292,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparece una ecuación lineal de una incógnita con la forma a·x + b = c (el signo también puede ser menos)',
       'Despeja x y tócalo entre los 4 valores candidatos',
       'Normal: 10 preguntas en total; con 7 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Sullo schermo compare un\'equazione lineare a un\'incognita, del tipo a·x + b = c (il segno può anche essere meno)',
+      'Risolvi per x e toccalo tra 4 valori candidati',
+      'Normale: 10 domande in tutto, superi con almeno 7 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Na tela aparece uma equação linear de uma incógnita, no formato a·x + b = c (o sinal também pode ser menos)',
+      'Resolva para x e toque na resposta entre 4 candidatos',
+      'No Normal: 10 perguntas ao todo, e pelo menos 7 acertos concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'arithmetic_chain': {
     zh: [
@@ -3179,6 +4329,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Parte de un número inicial y toca operadores seguidos, con 4 pasos como máximo',
       'Cada operador que tocas transforma el valor actual',
       'Normal: deja el resultado justo en el número objetivo y supera 4 de las 5 rondas; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Parti da un numero iniziale e tocca gli operatori uno dopo l\'altro, al massimo 4 passi',
+      'Ogni operatore che tocchi trasforma il valore corrente',
+      'Normale: porta il risultato esattamente sul numero obiettivo; superi il livello passando 4 delle 5 tappe; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Comece num número inicial e toque nos operadores em sequência, no máximo 4 passos',
+      'Cada operador tocado transforma o valor atual',
+      'No Normal: faça o resultado cair exatamente no alvo; passar 4 dos 5 estágios conclui o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'balance_scale': {
     zh: [
@@ -3206,6 +4366,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El objeto que hay que pesar está en el plato izquierdo, con su peso ya indicado',
       'Tú cargas el plato derecho: toca un peso para ponerlo y toca otra vez para retirarlo',
       'Iguala el peso exactamente para pasar cada ronda y supera la cuota de tu dificultad (4 / 5 / 7 rondas); si el plato se pasa de peso aunque sea una vez, la balanza vuelca y fallas al instante'
+    ],
+    it: [
+      'L\'oggetto da pesare sta sul piatto sinistro con il peso già indicato',
+      'Carica tu il piatto destro con i pesi: tocca per aggiungerne uno, tocca di nuovo per riprenderlo',
+      'Azzecca il peso esatto per passare la tappa; superi il livello completando la quota della difficoltà (4 / 5 / 7 tappe), ma basta un piatto destro sovraccarico perché la bilancia si ribalti e tu fallisca subito'
+    ],
+    pt: [
+      'O objeto a pesar fica no prato esquerdo, com o peso já indicado',
+      'Você mesmo carrega o prato direito com pesos: toque para colocar um, toque de novo para tirar',
+      'Acertar o peso exatamente passa a rodada, e cumprir a cota da dificuldade (4 / 5 / 7 rodadas) conclui o nível; se o prato direito passar do peso em qualquer rodada, a balança tomba e você falha na hora'
     ]},
   'base_conversion_run': {
     zh: [
@@ -3233,6 +4403,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Convierte entre decimal y binario, octal o hexadecimal',
       'Elige una de las cuatro respuestas; los aciertos encadenan combo y los fallos cuestan 3 segundos',
       'Superas el nivel con suficientes aciertos (el número de preguntas y el tiempo límite cambian con la dificultad); si el tiempo llega a cero sin alcanzar la marca, fallas'
+    ],
+    it: [
+      'Converti tra decimale e binario, ottale o esadecimale',
+      'Scegli una delle quattro risposte; le risposte giuste costruiscono una combo, quelle sbagliate costano 3 secondi',
+      'Superi il livello con abbastanza risposte giuste (il numero di domande e il tempo limite cambiano con la difficoltà); se il tempo finisce prima di raggiungere l\'obiettivo fallisci'
+    ],
+    pt: [
+      'Converta entre decimal e binário, octal ou hexadecimal',
+      'Escolha uma das quatro respostas; acertos seguidos somam combo, e erro custa 3 segundos',
+      'Acertos suficientes concluem o nível (o número de perguntas e o tempo limite variam com a dificuldade); se o tempo zerar antes da meta, você falha'
     ]},
   'binary_code': {
     zh: [
@@ -3260,6 +4440,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparece un número objetivo (del 1 al 255 en decimal)',
       'Enciende los 8 interruptores de bit para componerlo: cada interruptor es un dígito binario',
       'Si aciertas pasas solo a la siguiente ronda; supera 6 rondas antes de que se acabe el tiempo (el tiempo límite cambia con la dificultad)'
+    ],
+    it: [
+      'Compare un numero obiettivo (da 1 a 255 in decimale)',
+      'Accendi gli 8 interruttori dei bit per comporlo: ogni interruttore è una cifra binaria',
+      'Un totale giusto ti fa passare subito avanti; supera 6 round entro il tempo limite (il tempo limite cambia con la difficoltà)'
+    ],
+    pt: [
+      'Aparece um número-alvo (de 1 a 255 em decimal)',
+      'Acenda os 8 interruptores de bit para montar esse número: cada interruptor é um dígito binário',
+      'Um total certo avança sozinho; acertar 6 rodadas antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade)'
     ]},
   'binomial_match': {
     zh: [
@@ -3287,6 +4477,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dado (a+b)ⁿ, la columna izquierda tiene 4 términos del desarrollo aᵏb^(n−k) y la derecha sus 4 coeficientes, desordenados',
       'Toca uno a la izquierda y uno a la derecha: la pareja correcta queda fijada',
       'Empareja las 4 para superar el nivel; con 3 fallos pierdes'
+    ],
+    it: [
+      'Dato (a+b)ⁿ, la colonna di sinistra ha 4 termini dello sviluppo aᵏb^(n−k) e quella di destra i loro 4 coefficienti, mescolati',
+      'Tocca uno a sinistra e uno a destra: un abbinamento giusto si blocca',
+      'Abbina tutte e 4 le coppie per superare il livello; con 3 errori fallisci'
+    ],
+    pt: [
+      'Dado (a+b)ⁿ, a coluna da esquerda traz 4 termos da expansão aᵏb^(n−k) e a da direita os 4 coeficientes embaralhados',
+      'Toque num de cada lado: o par certo fica travado',
+      'Formar os 4 pares conclui o nível; 3 erros e você falha'
     ]},
   'calculation_sprint': {
     zh: [
@@ -3314,6 +4514,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cálculo mental —sumar, restar, multiplicar y dividir— una pregunta tras otra',
       'Elige una de las cuatro respuestas; los aciertos encadenan combo y los fallos cuestan 3 segundos',
       'Supera el nivel acertando 15 antes de que se acabe el tiempo (el tiempo límite cambia con la dificultad); si el tiempo llega a cero sin alcanzarlo, fallas'
+    ],
+    it: [
+      'Aritmetica mentale — addizioni, sottrazioni, moltiplicazioni e divisioni — una domanda dopo l\'altra',
+      'Scegli una delle quattro risposte; le risposte giuste costruiscono una combo, quelle sbagliate costano 3 secondi',
+      'Superi il livello con 15 risposte giuste entro il tempo limite (il tempo limite cambia con la difficoltà); se il tempo va a zero senza averlo raggiunto, fallisci'
+    ],
+    pt: [
+      'Contas de cabeça com soma, subtração, multiplicação e divisão, uma pergunta atrás da outra',
+      'Escolha uma das quatro respostas; acertos seguidos somam combo, e erro custa 3 segundos',
+      'Acertar 15 antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade); se o tempo zerar antes da meta, você falha'
     ]},
   'collatz': {
     zh: [
@@ -3341,6 +4551,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Parte de un número al azar y en cada paso elige el siguiente término correcto entre 4 candidatos',
       'La regla es simple: si es par, divide entre 2; si es impar, multiplícalo por 3 y suma 1',
       'Llega hasta 1 para superar el nivel; con 3 fallos pierdes'
+    ],
+    it: [
+      'Parti da un numero casuale e a ogni passo scegli tra 4 candidati il termine successivo giusto',
+      'La regola è semplice: un numero pari si divide per 2, uno dispari si moltiplica per 3 e si somma 1',
+      'Arriva a 1 per superare il livello; con 3 errori fallisci'
+    ],
+    pt: [
+      'Comece num número aleatório e, a cada passo, escolha o próximo termo correto entre 4 candidatos',
+      'A regra é simples: número par divide por 2, número ímpar multiplica por 3 e soma 1',
+      'Chegar a 1 conclui o nível; 3 erros e você falha'
     ]},
   'countdown_math': {
     zh: [
@@ -3368,6 +4588,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca un número → toca un operador → toca otro número, paso a paso, para llegar al objetivo',
       'El objetivo se muestra arriba de la pantalla y los resultados intermedios se conservan para la siguiente operación',
       'Resuelve 3 o más antes de que se acabe el tiempo para superar el nivel (el tiempo límite cambia con la dificultad)'
+    ],
+    it: [
+      'Tocca un numero → poi un operatore → poi un altro numero: così costruisci il numero obiettivo passo dopo passo',
+      'Il numero obiettivo sta in cima allo schermo; i risultati intermedi restano e si continua a calcolare su quelli',
+      'Superi il livello risolvendo almeno 3 entro il tempo limite (il tempo limite cambia con la difficoltà)'
+    ],
+    pt: [
+      'Toque num número → num operador → em outro número, construindo o caminho até o alvo',
+      'O alvo aparece no alto da tela, e os resultados intermediários continuam valendo para a próxima operação',
+      'Resolver pelo menos 3 antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade)'
     ]},
   'crypto_arithmetic': {
     zh: [
@@ -3395,6 +4625,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una suma en columna cada letra representa un dígito, y la misma letra es siempre el mismo dígito',
       'Asigna cinco dígitos distintos a las letras, teniendo en cuenta que un número de varias cifras no puede empezar por 0',
       'Normal: resuelve 4 o más de los 5 puzles para superar el nivel; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'In un\'addizione in colonna ogni lettera sta per una cifra, e la stessa lettera è sempre la stessa cifra',
+      'Assegna alle cinque lettere cifre tutte diverse, ricordando che un numero a più cifre non può iniziare con 0',
+      'Normale: superi il livello risolvendo almeno 4 dei 5 puzzle; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Numa soma em pé, cada letra representa um dígito, e a mesma letra é sempre o mesmo dígito',
+      'Atribua cinco dígitos diferentes às letras, lembrando que número de vários dígitos não pode começar com 0',
+      'No Normal: resolver pelo menos 4 dos 5 quadros conclui o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'digit_swap_eq': {
     zh: [
@@ -3422,6 +4662,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En pantalla hay varias ecuaciones malas con las cifras cambiadas de sitio',
       'Toca dos fichas de número para intercambiar sus posiciones',
       'Corrige las ecuaciones: acierta 5 o más antes de que se acabe el tiempo para superar el nivel (el tiempo límite cambia con la dificultad)'
+    ],
+    it: [
+      'Sullo schermo ci sono equazioni sbagliate perché delle cifre sono state scambiate',
+      'Tocca due tessere con le cifre per scambiarle di posto',
+      'Correggi le equazioni: superi il livello correggendone almeno 5 entro il tempo limite (il tempo limite cambia con la difficoltà)'
+    ],
+    pt: [
+      'Na tela há várias equações erradas porque os dígitos foram trocados de lugar',
+      'Toque em duas peças de dígito para trocar as posições delas',
+      'Conserte as equações; acertar pelo menos 5 antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade)'
     ]},
   'divisibility_dash': {
     zh: [
@@ -3449,6 +4699,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparecen juntos un número y un divisor',
       'Decide rápido si la división es exacta o no',
       'Acierta 12 o más antes de que se acabe el tiempo para superar el nivel (el tiempo límite cambia con la dificultad)'
+    ],
+    it: [
+      'Insieme compaiono un numero e un divisore',
+      'Decidi in fretta se la divisione è esatta oppure no',
+      'Superi il livello con almeno 12 risposte giuste entro il tempo limite (il tempo limite cambia con la difficoltà)'
+    ],
+    pt: [
+      'Na tela aparecem um número e um divisor',
+      'Decida rápido se a divisão é exata ou não é exata',
+      'Acertar pelo menos 12 antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade)'
     ]},
   'exponent_tower': {
     zh: [
@@ -3476,6 +4736,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En pantalla aparece una torre de potencias a^(b^c)',
       'Calcula su valor y elige entre los 4 candidatos',
       'Normal: ojo, se calcula de arriba abajo, primero b^c y luego a elevado a eso. Acierta 6 o más de 8 para superar el nivel; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Sullo schermo compare una torre di potenze a^(b^c)',
+      'Calcolane il valore e scegli tra 4 candidati',
+      'Normale: ricorda che si procede dall\'alto verso il basso, prima si calcola b^c, poi si eleva a alla potenza trovata. Superi il livello con almeno 6 risposte giuste su 8; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Uma torre de potências a^(b^c) aparece na tela',
+      'Calcule o valor dela e escolha entre 4 candidatos',
+      'No Normal: lembre que ela se resolve de cima — primeiro b^c, depois a elevado a esse resultado. Pelo menos 6 acertos em 8 perguntas concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'factor_finder': {
     zh: [
@@ -3503,6 +4773,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparece un número n con 12 candidatos debajo',
       'Toca todos los divisores de n; si tocas uno que no lo es, pierdes una vida',
       'Supera los 4 niveles sin gastar tus 3 vidas para pasar'
+    ],
+    it: [
+      'Sullo schermo compare un numero n con 12 valori candidati qui sotto',
+      'Tocca tutti i divisori di n; toccare un valore che non lo divide costa una vita',
+      'Supera tutte e 4 le tappe senza perdere le tue 3 vite per passare'
+    ],
+    pt: [
+      'Na tela aparece um número n, com 12 candidatos embaixo',
+      'Toque em todos os divisores de n; encostar num número que não é divisor custa uma vida',
+      'Passar as 4 fases sem perder as 3 vidas conclui o nível'
     ]},
   'fibonacci_merge': {
     zh: [
@@ -3530,6 +4810,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca dos casillas contiguas',
       'Si su suma también es un número de Fibonacci, se funden en ella y en la otra casilla aparece un número nuevo',
       'Fusiona hasta llegar a 21 para superar el nivel; con 3 fallos pierdes'
+    ],
+    it: [
+      'Tocca due caselle vicine',
+      'Se la loro somma è anch\'essa un numero di Fibonacci si fondono in quella somma, e nell\'altra casella arriva un numero nuovo',
+      'Fondendo arriva a 21 per superare il livello; con 3 errori fallisci'
+    ],
+    pt: [
+      'Toque em duas casas vizinhas',
+      'Se a soma dos dois também for um número de Fibonacci, eles se juntam nessa soma e a outra casa recebe um número novo',
+      'Chegar a 21 nas fusões conclui o nível; 3 erros e você falha'
     ]},
   'fraction_match': {
     zh: [
@@ -3557,6 +4847,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 cartas forman 4 parejas: cada pareja son dos fracciones de igual valor, como 1/2 y 2/4',
       'Voltea dos cada vez; la pareja correcta queda fijada',
       'Empareja las 4 parejas antes de que se acabe el tiempo para superar el nivel (el tiempo límite cambia con la dificultad); si se pasa, fallas'
+    ],
+    it: [
+      '8 carte formano 4 coppie, e ogni coppia è fatta di due frazioni equivalenti (per esempio 1/2 e 2/4)',
+      'Gira due carte alla volta: un abbinamento si blocca',
+      'Abbina tutte e 4 le coppie entro il tempo limite (il tempo limite cambia con la difficoltà); se il tempo scade fallisci'
+    ],
+    pt: [
+      '8 cartas formam pares, e cada par são duas frações de mesmo valor (como 1/2 e 2/4)',
+      'Vire duas por vez; o par certo fica travado',
+      'Formar os 4 pares antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade); se o tempo acabar, você falha'
     ]},
   'inequality_dash': {
     zh: [
@@ -3584,6 +4884,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En pantalla aparece una inecuación ax + c ⋚ k',
       'Resuélvela en un rango para x y elige una de las cuatro respuestas',
       'Acierta 8 antes de que se acabe el tiempo para superar el nivel (el tiempo límite cambia con la dificultad); si se agota sin alcanzar la marca, fallas'
+    ],
+    it: [
+      'Sullo schermo compare una disuguaglianza ax + c ⋚ k',
+      'Risolvila in un intervallo per x e scegli una delle quattro risposte',
+      'Superi il livello con 8 risposte giuste entro il tempo limite (il tempo limite cambia con la difficoltà); se il tempo finisce prima di arrivarci fallisci'
+    ],
+    pt: [
+      'Na tela aparece uma inequação ax + c ⋚ k',
+      'Resolva para a faixa de x e escolha uma das quatro respostas',
+      'Acertar 8 antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade); se o tempo acabar antes da meta, você falha'
     ]},
   'magic_squares': {
     zh: [
@@ -3611,6 +4921,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'A un cuadrado mágico de 3×3 le faltan 4 casillas: elige números de la bandeja para rellenarlas',
       'Al completarlo se comprueban las ocho líneas (3 filas, 3 columnas y 2 diagonales) para ver si todas suman lo mismo',
       'Antes de que se acabe el tiempo tienes que pasar 3 niveles (el tiempo límite cambia con la dificultad); si se agota el tiempo o acumulas 4 fallos, fallas'
+    ],
+    it: [
+      'In un quadrato magico 3×3 mancano 4 caselle: scegli i numeri dal vassoio per riempirle',
+      'Una volta riempito, le otto linee (3 righe + 3 colonne + 2 diagonali) devono avere tutte la stessa somma',
+      'Supera 3 tappe entro il tempo limite (il tempo limite cambia con la difficoltà); se il tempo scade o fai 4 errori fallisci'
+    ],
+    pt: [
+      'Faltam 4 casas num quadrado mágico 3×3: escolha números da bandeja para preencher',
+      'Ao completar, as oito linhas (3 linhas, 3 colunas e 2 diagonais) precisam ter a mesma soma',
+      'Passar 3 fases antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade); se o tempo acabar ou houver 4 erros, você falha'
     ]},
   'mental_abacus': {
     zh: [
@@ -3638,6 +4958,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En pantalla se van sumando y restando números en cadena, alineados como las cuentas de un ábaco',
       'Calcula mentalmente el resultado final de esa suma y resta de cinco números',
       'Elige una de las cuatro respuestas; acierta 8 antes de que se acabe el tiempo para superar el nivel (el tiempo límite cambia con la dificultad)'
+    ],
+    it: [
+      'Sullo schermo una serie di numeri da sommare e sottrarre di seguito (elencati come le pietre di un abaco)',
+      'Calcola a mente il risultato finale della somma algebrica di cinque numeri',
+      'Scegli una delle quattro risposte; superi il livello con 8 risposte giuste entro il tempo limite (il tempo limite cambia con la difficoltà)'
+    ],
+    pt: [
+      'Na tela uma sequência de números é somada e subtraída em fila, como contas de ábaco enfileiradas',
+      'Faça de cabeça o resultado final da soma e subtração de cinco números',
+      'Escolha uma das quatro respostas; acertar 8 antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade)'
     ]},
   'mental_calendar': {
     zh: [
@@ -3665,6 +4995,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparece una fecha (cualquier día entre 1995 y 2035)',
       'Elige entre los siete días de la semana cuál fue de verdad',
       'Acierta 6 antes de que se acabe el tiempo para superar el nivel (el tiempo límite cambia con la dificultad)'
+    ],
+    it: [
+      'Compare una data (un giorno qualsiasi tra il 1995 e il 2035)',
+      'Scegli tra i sette giorni della settimana quello in cui è caduta davvero',
+      'Superi il livello con 6 risposte giuste entro il tempo limite (il tempo limite cambia con la difficoltà)'
+    ],
+    pt: [
+      'Aparece uma data (qualquer dia entre 1995 e 2035)',
+      'Escolha, entre os sete dias da semana, em que dia ela realmente caiu',
+      'Acertar 6 antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade)'
     ]},
   'modulo_clock': {
     zh: [
@@ -3692,6 +5032,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Son las N en punto: ¿qué hora será dentro de M horas (o hace M horas)?',
       'Se calcula módulo 12, así que al pasar de las 12 vuelve a empezar',
       'Normal: cuatro opciones y 8 preguntas en total; con 6 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Sono le N in punto: che ora sarà tra M ore (o com\'era M ore fa)?',
+      'Si calcola modulo 12: passate le 12 l\'orologio ricomincia da capo',
+      'Normale: quattro risposte tra cui scegliere, 8 domande in tutto; superi il livello con almeno 6 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'São N horas: que horas serão daqui a M horas (ou M horas atrás)?',
+      'Calcule módulo 12: passando das 12 horas, o relógio dá a volta',
+      'No Normal: 8 perguntas com quatro opções cada; pelo menos 6 acertos concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'number_bonds': {
     zh: [
@@ -3719,6 +5069,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un número objetivo hay que descomponerlo en dos partes',
       'Una parte ya está dada: elige la otra entre las cuatro opciones',
       'Normal: 10 preguntas en total; con 8 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Un numero obiettivo va spezzato in due parti',
+      'Una parte è già data: scegli l\'altra tra quattro opzioni',
+      'Normale: 10 domande in tutto, superi con almeno 8 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Um número-alvo precisa ser dividido em duas partes',
+      'Uma das partes já está dada: complete a outra escolhendo entre 4 opções',
+      'No Normal: 10 perguntas ao todo, e pelo menos 8 acertos concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'numerical_estimation': {
     zh: [
@@ -3746,6 +5106,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparece una multiplicación, una división o un porcentaje',
       'No hace falta el valor exacto: elige la estimación más cercana entre las cuatro opciones',
       'El número de preguntas depende de la dificultad (6 / 8 / 10); con unas siete de cada diez acertadas superas el nivel'
+    ],
+    it: [
+      'Compare un\'espressione di moltiplicazione, divisione o percentuale',
+      'Non serve il valore esatto: scegli tra quattro opzioni la stima più vicina',
+      'Il numero di domande dipende dalla difficoltà (6 / 8 / 10); superi il livello con circa il 70% di risposte giuste'
+    ],
+    pt: [
+      'Aparece uma conta de multiplicação, de divisão ou de porcentagem',
+      'Não precisa do valor exato: escolha entre 4 opções a estimativa mais próxima',
+      'O número de perguntas depende da dificuldade (6 / 8 / 10), e acertar cerca de 70% conclui o nível'
     ]},
   'percentage_peak': {
     zh: [
@@ -3773,6 +5143,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Responde porcentajes sin parar antes de que se acabe el tiempo: calcular un tanto por ciento o una proporción (el tiempo límite cambia con la dificultad)',
       'Cuatro opciones cada vez',
       'Acierta 12 para superar el nivel; si el tiempo llega a cero sin alcanzarlo, fallas'
+    ],
+    it: [
+      'Rispondi di fila a domande sulle percentuali entro il tempo limite: calcola una percentuale o trova la quota (il tempo limite cambia con la difficoltà)',
+      'Quattro risposte tra cui scegliere',
+      'Superi il livello con 12 risposte giuste; se il tempo va a zero senza arrivarci, fallisci'
+    ],
+    pt: [
+      'Responda porcentagens sem parar antes do tempo acabar: achar a porcentagem ou a fatia (o tempo limite varia com a dificuldade)',
+      'Quatro opções em cada pergunta',
+      'Acertar 12 conclui o nível; se o tempo zerar antes da meta, você falha'
     ]},
   'algebraic_inequality_solver': {
     zh: [
@@ -3800,6 +5180,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En pantalla aparece una inecuación lineal de una incógnita',
       'Calcula su conjunto solución y toca el correcto entre los 4',
       'El número de preguntas cambia con la dificultad (10 en Normal); con unas siete de cada diez acertadas superas el nivel'
+    ],
+    it: [
+      'Sullo schermo compare una disuguaglianza lineare a un\'incognita',
+      'Calcola il suo insieme di soluzioni e tocca quello giusto tra 4',
+      'Il numero di domande cambia con la difficoltà (10 in Normale); superi il livello con circa il 70% di risposte giuste'
+    ],
+    pt: [
+      'Na tela aparece uma inequação linear de uma incógnita',
+      'Calcule o conjunto-solução e toque no correto entre 4 conjuntos',
+      'O número de perguntas varia com a dificuldade (10 no Normal); acertar cerca de 70% conclui o nível'
     ]},
   'base_shift': {
     zh: [
@@ -3827,6 +5217,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un número en base b se desplaza k posiciones a la izquierda, es decir, se le añaden k «0» al final',
       'Elige su valor en decimal: añadir k «0» equivale a multiplicar por b elevado a k',
       'Normal: cuatro opciones y 10 preguntas; con 7 o más aciertos superas el nivel, pero con 3 fallos pierdes. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Un numero in base b viene «spostato a sinistra di k posizioni», cioè aggiungendo k 0 in fondo',
+      'Scegline il valore decimale: aggiungere k 0 in fondo equivale a moltiplicare per b elevato alla k',
+      'Normale: quattro risposte, 10 domande e almeno 7 giuste per superare il livello, ma con 3 risposte sbagliate fallisci; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Um número na base b é deslocado k casas para a esquerda, o que acrescenta k dígitos 0 no fim',
+      'Escolha o valor decimal correspondente: acrescentar k dígitos 0 equivale a multiplicar por b elevado a k',
+      'No Normal: quatro opções, 10 perguntas e pelo menos 7 acertos concluem o nível, mas 3 erros já fazem você falhar; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'binary_matrix_rank': {
     zh: [
@@ -3854,6 +5254,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparece una matriz de 0 y 1 de 4×4',
       'Calcula su rango módulo 2 (GF(2)), es decir, el número de filas no nulas tras la eliminación gaussiana',
       'Normal: sobre GF(2) «cancelar en la misma columna» es simplemente un XOR bit a bit; cuatro opciones, 8 preguntas y con 6 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Compare una matrice 4×4 di 0 e 1',
+      'Trova il suo rango su GF(2), cioè il numero di righe non nulle dopo l\'eliminazione di Gauss',
+      'Normale: su GF(2) eliminare per colonne è solo XOR bit a bit; quattro risposte, 8 domande e almeno 6 giuste per superare il livello; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Aparece uma matriz 4×4 de 0 e 1',
+      'Ache o posto dela em GF(2), ou seja, o número de linhas não nulas depois da eliminação de Gauss',
+      'No Normal: em GF(2) a eliminação é só XOR bit a bit; quatro opções, 8 perguntas e pelo menos 6 acertos concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'binary_scale_balance': {
     zh: [
@@ -3881,6 +5291,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El plato derecho solo tiene una pesa de cada: 1, 2, 4, 8, 16, 32 y 64',
       'Cada una es «puesta = 1, fuera = 0»: mueve los interruptores para que la suma cuadre exactamente con el peso del objeto',
       'Encadena las rondas que pide tu dificultad (4 / 6 / 8) para superar el nivel; si el plato se pasa de peso en cualquiera, la balanza vuelca y fallas al instante'
+    ],
+    it: [
+      'Il piatto destro ha un solo peso per ciascuno di 1, 2, 4, 8, 16, 32 e 64',
+      'Ognuno vale «dentro = 1, fuori = 0»: metti gli interruttori in modo che il totale dia esattamente il peso dell\'oggetto',
+      'Superi il livello completando di fila la quota della difficoltà (4 / 6 / 8 tappe); se sovraccarichi anche una sola, la bilancia si ribalta e fallisci sul posto'
+    ],
+    pt: [
+      'O prato direito só tem um peso de cada: 1, 2, 4, 8, 16, 32 e 64',
+      'Cada um vale «dentro = 1, fora = 0»: ajuste os interruptores até a soma dar exatamente o peso do objeto',
+      'Cumprir a cota da dificuldade sem errar nenhuma rodada (4 / 6 / 8) conclui o nível; se o prato passar do peso em qualquer rodada, a balança tomba e você falha na hora'
     ]},
   'common_denominator': {
     zh: [
@@ -3908,6 +5328,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparecen dos fracciones',
       'Elige su mínimo común denominador (el mcm, que es el producto de los denominadores dividido entre su mcd)',
       'Normal: cuatro opciones y después se muestra la conversión a común denominador; con 6 o más aciertos de 8 superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Compaiono due frazioni',
+      'Scegli il loro minimo comun denominatore (il mcm = prodotto dei denominatori ÷ massimo comune divisore)',
+      'Normale: quattro risposte, e dopo la scelta vedi anche le frazioni portate a comune denominatore; superi il livello con almeno 6 risposte giuste su 8; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Aparecem duas frações',
+      'Escolha o menor denominador comum delas (o mmc = os dois denominadores multiplicados ÷ o mdc)',
+      'No Normal: quatro opções, e as frações convertidas aparecem depois; pelo menos 6 acertos em 8 concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'fraction_matcher': {
     zh: [
@@ -3935,6 +5365,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se muestra una fracción',
       'Elige entre cuatro fracciones la que vale lo mismo (por ejemplo 1/2 y 2/4)',
       'Normal: 8 preguntas en total; con 6 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Ti viene mostrata una frazione',
+      'Scegli tra quattro frazioni quella equivalente (per esempio 1/2 e 2/4)',
+      'Normale: 8 domande in tutto, superi con almeno 6 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Aparece uma fração',
+      'Escolha entre quatro frações a que tem o mesmo valor (como 1/2 e 2/4)',
+      'No Normal: 8 perguntas ao todo, e pelo menos 6 acertos concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'fractional_pizza': {
     zh: [
@@ -3962,6 +5402,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El enunciado da una fracción',
       'Enciende tantas porciones de pizza como esa fracción y pulsa «confirmar» para comprobarlo',
       'El número de rondas depende de la dificultad (4 en Fácil, 6 en Normal, 8 en Difícil); alcanza la marca de 3 / 5 / 7 para superar el nivel'
+    ],
+    it: [
+      'La domanda dà una frazione',
+      'Illumina lo stesso numero di fette di pizza indicate dalla frazione e tocca «conferma» per verificare',
+      'Il numero di round dipende dalla difficoltà (4 facile / 6 normale / 8 difficile): raggiungi la soglia (3 / 5 / 7) per superare il livello'
+    ],
+    pt: [
+      'A tarefa mostra uma fração',
+      'Acenda a mesma quantidade de fatias de pizza indicada por ela e toque em confirmar para checar',
+      'O número de rodadas depende da dificuldade (4 fácil, 6 normal, 8 difícil), e chegar à meta (3 / 5 / 7) conclui o nível'
     ]},
   'inequality_balance_ops': {
     zh: [
@@ -3989,6 +5439,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cada plato de la balanza lleva una expresión',
       'Compáralas y elige el < , = o > correcto',
       'Normal: 8 preguntas en total; con 6 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Su ogni piatto della bilancia c\'è un\'espressione',
+      'Confrontale e scegli il segno giusto tra <, = e >',
+      'Normale: 8 domande in tutto, superi con almeno 6 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Cada prato da balança tem uma expressão',
+      'Compare as duas e escolha o sinal correto: <, = ou >',
+      'No Normal: 8 perguntas ao todo, e pelo menos 6 acertos concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'matrix_multiplier': {
     zh: [
@@ -4016,6 +5476,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se muestran dos matrices 2×2, A y B',
       'Halla un elemento concreto del producto C: se resaltan la fila de A y la columna de B que hacen falta',
       'Acierta 8 antes de que se acabe el tiempo para superar el nivel (el tiempo límite cambia con la dificultad); si el reloj llega a cero, fallas'
+    ],
+    it: [
+      'Ti vengono date due matrici 2×2 A e B',
+      'Trova un elemento specifico del prodotto C: la riga di A e la colonna di B che servono vengono evidenziate',
+      'Superi il livello con 8 risposte giuste entro il tempo limite (il tempo limite cambia con la difficoltà); quando il tempo va a zero fallisci'
+    ],
+    pt: [
+      'Aparecem duas matrizes 2×2, A e B',
+      'Calcule o elemento pedido do produto C: a linha de A e a coluna de B envolvidas ficam destacadas',
+      'Acertar 8 antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade); quando o relógio zera, você falha'
     ]},
   'matrix_multiplier_match': {
     zh: [
@@ -4043,6 +5513,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'A la izquierda hay 3 expresiones «A × B» y abajo 3 matrices producto desordenadas',
       'Toca una a la izquierda y una a la derecha: la pareja correcta queda fijada',
       'Completa 3 tableros (3 parejas cada uno) antes de que se acabe el tiempo para superar el nivel (el tiempo límite cambia con la dificultad)'
+    ],
+    it: [
+      'A sinistra 3 espressioni «A × B», in basso 3 matrici prodotto mescolate',
+      'Tocca una a sinistra e una a destra: un abbinamento giusto si blocca',
+      'Completa 3 tabelloni (3 coppie ciascuno) entro il tempo limite (il tempo limite cambia con la difficoltà)'
+    ],
+    pt: [
+      'À esquerda ficam 3 contas «A × B» e embaixo 3 matrizes produto fora de ordem',
+      'Toque num de cada lado: o par certo fica travado',
+      'Completar 3 pranchas (cada uma com 3 pares) antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade)'
     ]},
   'matrix_reasoning': {
     zh: [
@@ -4070,6 +5550,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una matriz de números de 3×3 a la que le falta una casilla',
       'En cada fila el tercer número sale de los dos primeros con la misma regla',
       'Descubre la regla y rellena el hueco; acierta 8 antes de que se acabe el tiempo para superar el nivel (el tiempo límite cambia con la dificultad)'
+    ],
+    it: [
+      'Una griglia di numeri 3×3 con una casella tolta',
+      'In ogni riga il terzo numero si ottiene dai primi due con la stessa regola',
+      'Trova la regola e riempi la casella mancante; superi il livello con 8 risposte giuste entro il tempo limite (il tempo limite cambia con la difficoltà)'
+    ],
+    pt: [
+      'Uma grade 3×3 de números, com uma casa apagada',
+      'Em cada linha, o terceiro número sai dos dois primeiros pela mesma regra',
+      'Descubra a regra e preencha a casa que falta; acertar 8 antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade)'
     ]},
   'modular_clock_arithmetic': {
     zh: [
@@ -4097,6 +5587,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La esfera del reloj marca una hora',
       'Avánzala o atrásala un número de horas y elige en qué hora acaba (módulo 12)',
       'Superas el nivel con suficientes aciertos (el número de preguntas y el tiempo límite cambian con la dificultad); si el reloj llega a cero, fallas'
+    ],
+    it: [
+      'Il quadrante dell\'orologio indica una certa ora',
+      'Spostalo avanti o indietro di un certo numero di ore e scegli dove finisce, modulo 12',
+      'Superi il livello con abbastanza risposte giuste (il numero di domande e il tempo limite cambiano con la difficoltà); quando il tempo va a zero fallisci'
+    ],
+    pt: [
+      'Um mostrador de relógio aponta para certa hora',
+      'Gire para a frente ou para trás o número de horas dado e escolha onde ele para, módulo 12',
+      'Acertos suficientes concluem o nível (o número de perguntas e o tempo limite variam com a dificuldade); quando o relógio zera, você falha'
     ]},
   'modulo_path': {
     zh: [
@@ -4124,6 +5624,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un camino oculto cruza una cuadrícula de 5×5 y el punto de salida ya viene dado',
       'Solo puedes pasar a una casilla contigua cuyo valor sea exactamente 1 más (y del 8 se vuelve al 0)',
       'Recorre el camino entero: con 6 casillas superas el nivel, y con 3 pasos equivocados fallas'
+    ],
+    it: [
+      'In una griglia 5×5 è nascosto un percorso, con la partenza già indicata',
+      'Puoi solo passare a una casella vicina di lato il cui valore è esattamente +1 (dopo 8 si torna a 0)',
+      'Percorri tutto il cammino: 6 caselle superano il livello, con 3 passi sbagliati fallisci'
+    ],
+    pt: [
+      'Um caminho escondido atravessa uma grade 5×5, com o início já marcado',
+      'Só se pode ir para uma casa vizinha em cima, embaixo, à esquerda ou à direita cujo valor seja exatamente 1 maior, voltando do 8 para o 0',
+      'Percorra o caminho todo: 6 casas concluem o nível, e 3 passos errados fazem você falhar'
     ]},
   'number_bonds_all': {
     zh: [
@@ -4151,6 +5661,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El objetivo es n, y en el tablero cada número del 1 al n aparece dos veces',
       'Toca dos fichas a la vez: si suman n, forman pareja y ambas se retiran',
       'Encuentra todas las parejas para superar el nivel; con 3 toques equivocados fallas'
+    ],
+    it: [
+      'Il numero obiettivo è n, e sul tabellone ogni numero da 1 a n compare due volte',
+      'Tocca due tessere: se la loro somma fa n formano una coppia e le due spariscono',
+      'Trova tutte le coppie possibili per superare il livello; con 3 tocchi sbagliati fallisci'
+    ],
+    pt: [
+      'O alvo é n, e cada número de 1 a n aparece duas vezes no tabuleiro',
+      'Toque em duas peças: se a soma delas der n, elas formam um par e as duas saem do jogo',
+      'Encontrar todos os pares conclui o nível; 3 toques errados e você falha'
     ]},
   'pattern_sequence_draw': {
     zh: [
@@ -4178,6 +5698,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una cuadrícula de 3×3 numerada del 1 al 9',
       'Empieza en el 1 y avanza k casillas cada vez (al pasar del 9 vuelves al 1): toca las casillas en ese orden',
       'Enciende las 9 en orden para superar el nivel; con 3 toques equivocados fallas'
+    ],
+    it: [
+      'Una griglia 3×3 numerata da 1 a 9',
+      'Parti da 1 e ogni volta avanza di k caselle (dopo il 9 si torna a 1): tocca le caselle in quest\'ordine',
+      'Illumina tutte e 9 in sequenza per superare il livello; con 3 tocchi sbagliati fallisci'
+    ],
+    pt: [
+      'Uma grade 3×3 numerada de 1 a 9',
+      'Comece no 1 e avance k casas de cada vez (passando do 9 volta ao 1), tocando nas casas nessa ordem',
+      'Acender as 9 em sequência conclui o nível; 3 toques errados e você falha'
     ]},
   'percentage_shopping': {
     zh: [
@@ -4205,6 +5735,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparecen el precio original de un artículo y un descuento',
       'Calcula el precio rebajado y elígelo entre las 4 opciones',
       'Normal: 6 artículos en total; con 5 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Sullo schermo compaiono il prezzo pieno di un articolo e uno sconto',
+      'Calcola il prezzo scontato e sceglilo tra 4 opzioni',
+      'Normale: 6 articoli in tutto, superi con almeno 5 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Na tela aparecem o preço original de um produto e um desconto',
+      'Calcule o preço com desconto e escolha entre as 4 opções',
+      'No Normal: 6 produtos ao todo, e pelo menos 5 acertos concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'prime_factor_trees': {
     zh: [
@@ -4232,6 +5772,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparece un número compuesto que hay que descomponer hasta los factores primos',
       'En cada paso elige un primo que lo divida y sigue hasta el final',
       'Normal: descompón bien 4 de los 5 árboles de factores para superar el nivel; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Sullo schermo compare un numero composto: va scomposto fino ai fattori primi',
+      'Ogni volta scegli un primo che lo divide e continui fino in fondo',
+      'Normale: superi il livello scomponendo bene 4 alberi su 5; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Na tela um número composto precisa ser decomposto em fatores primos',
+      'A cada passo escolha um primo que divida o número e siga até o fim',
+      'No Normal: decompor 4 das 5 árvores de fatores corretamente conclui o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'prime_gap_hunt': {
     zh: [
@@ -4259,6 +5809,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Halla la diferencia entre dos primos consecutivos',
       'Por ejemplo, entre 7 y 11 hay 4',
       'Normal: 10 preguntas en total; con 7 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Trova la differenza tra due numeri primi consecutivi',
+      'Per esempio tra 7 e 11 ci sono 4',
+      'Normale: 10 domande in tutto, superi con almeno 7 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Encontre a diferença entre dois primos vizinhos',
+      'Por exemplo, entre 7 e 11 a diferença é 4',
+      'No Normal: 10 perguntas ao todo, e pelo menos 7 acertos concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'prime_hunter': {
     zh: [
@@ -4286,6 +5846,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una cuadrícula de 5×5 con números',
       'Toca todos los primos que haya, con cuidado de no tocar un compuesto',
       'Caza 2 rondas para pasar (el número de rondas cambia con la dificultad: 2 / 3 / 4)'
+    ],
+    it: [
+      'Una griglia di numeri 5×5',
+      'Tocca tutti i numeri primi per eliminarli, attento a non toccare un composto',
+      'Supera 2 round per passare (il numero di round cambia con la difficoltà: 2 / 3 / 4)'
+    ],
+    pt: [
+      'Uma grade 5×5 de números',
+      'Toque em todos os primos dela, com cuidado para não acertar um composto',
+      'Passar 2 rodadas conclui o nível (o número de rodadas varia com a dificuldade: 2 / 3 / 4)'
     ]},
   'pythagorean_triple_builder': {
     zh: [
@@ -4313,6 +5883,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hay que construir una terna pitagórica (tres lados que cumplan a² + b² = c²)',
       'Junta las longitudes de los tres lados que pide el puzle',
       'Las rondas dependen de la dificultad (4 en Fácil, 6 en Normal, 8 en Difícil); llega a la marca de 3 / 5 / 7 para superar el nivel'
+    ],
+    it: [
+      'Devi costruire una terna pitagorica (tre lati che soddisfano a² + b² = c²)',
+      'Componi le lunghezze dei tre lati come chiede la domanda',
+      'I round dipendono dalla difficoltà (4 facile / 6 normale / 8 difficile): raggiungi la soglia (3 / 5 / 7) per superare il livello'
+    ],
+    pt: [
+      'É preciso montar um terno pitagórico: três lados que satisfazem a² + b² = c²',
+      'Monte os comprimentos de lado que o desafio pede',
+      'O número de rodadas depende da dificuldade (4 fácil, 6 normal, 8 difícil), e chegar à meta (3 / 5 / 7) conclui o nível'
     ]},
   'radical_roots': {
     zh: [
@@ -4340,6 +5920,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Simplifica un radical √n a la forma a√b',
       'Hay que sacar de n todos los factores que sean cuadrados perfectos',
       'Normal: 8 preguntas en total; con 6 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Semplifica un radicale √n nella forma a√b',
+      'Devi estrarre da n tutti i fattori quadrati',
+      'Normale: 8 domande in tutto, superi con almeno 6 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Simplifique um radical √n para a forma a√b',
+      'Tire de n todos os fatores que são quadrados perfeitos',
+      'No Normal: 8 perguntas ao todo, e pelo menos 6 acertos concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'roman_arithmetic': {
     zh: [
@@ -4367,6 +5957,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En pantalla hay una operación escrita en números romanos',
       'Calcula el resultado o elige la respuesta correcta en números romanos',
       'Normal: 8 preguntas en total; con 6 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Sullo schermo c\'è un\'operazione scritta in numeri romani',
+      'Calcola il risultato, oppure scegli la risposta corretta in numeri romani',
+      'Normale: 8 domande in tutto, superi con almeno 6 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Na tela uma conta escrita em algarismos romanos',
+      'Calcule o resultado ou escolha a resposta correta em algarismos romanos',
+      'No Normal: 8 perguntas ao todo, e pelo menos 6 acertos concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'sequence_sleuth': {
     zh: [
@@ -4394,6 +5994,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Los primeros cinco términos de una sucesión aparecen en fila',
       'Descubre la regla que hay detrás y calcula el sexto',
       'El número de preguntas cambia con la dificultad (8 en Normal); con unas siete de cada diez acertadas superas el nivel'
+    ],
+    it: [
+      'I primi cinque termini di una sequenza sono disposti in fila',
+      'Trova la regola che li lega e ricava il sesto termine',
+      'Il numero di domande cambia con la difficoltà (8 in Normale); superi il livello con circa il 70% di risposte giuste'
+    ],
+    pt: [
+      'Os cinco primeiros termos de uma sequência aparecem em fila',
+      'Descubra a regra por trás deles e deduza o sexto termo',
+      'O número de perguntas varia com a dificuldade (8 no Normal); acertar cerca de 70% conclui o nível'
     ]},
   'sequence_stack': {
     zh: [
@@ -4421,6 +6031,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se muestra una sucesión ya apilada',
       'Elige el siguiente término entre 4 candidatos (la regla es aritmética o geométrica)',
       'Completa las 8 capas para superar el nivel; con 3 fallos pierdes'
+    ],
+    it: [
+      'Sullo schermo compare una sequenza già impilata',
+      'Scegli tra 4 candidati il termine successivo (la regola è aritmetica o geometrica)',
+      'Riempi tutte e 8 le pile per superare il livello; con 3 errori fallisci'
+    ],
+    pt: [
+      'Na tela uma sequência já vem empilhada',
+      'Escolha o próximo termo entre 4 candidatos (a regra é aritmética ou geométrica)',
+      'Empilhar as 8 camadas conclui o nível; 3 erros e você falha'
     ]},
   'set_theory_venn': {
     zh: [
@@ -4448,6 +6068,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se dan dos conjuntos, A y B, y un número',
       'Decide en qué región cae: solo en A, solo en B, en los dos o en ninguno',
       'Normal: 8 preguntas en total; con 6 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Ti vengono dati gli insiemi A, B e un numero',
+      'Decidi in quale zona cade: solo in A, solo in B, in entrambi, in nessuno',
+      'Normale: 8 domande in tutto, superi con almeno 6 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Receba os conjuntos A e B e um número',
+      'Decida em que região ele cai: só em A, só em B, nos dois ou em nenhum',
+      'No Normal: 8 perguntas ao todo, e pelo menos 6 acertos concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'sum_pyramid': {
     zh: [
@@ -4475,6 +6105,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La fila de abajo, con 4 números, ya viene dada',
       'Rellena la pirámide hacia arriba: cada casilla es la suma de las dos que tiene debajo',
       'Rellena bien las 6 casillas para superar el nivel; con 3 fallos pierdes'
+    ],
+    it: [
+      'La riga in fondo con 4 numeri è già data',
+      'Riempi la piramide dal basso verso l\'alto: ogni casella è la somma delle due caselle che stanno subito sotto di lei',
+      'Riempi bene tutte e 6 le caselle per superare il livello; con 3 errori fallisci'
+    ],
+    pt: [
+      'A base tem 4 números já dados',
+      'Preencha a pirâmide de baixo para cima: cada casa é a soma das duas que estão abaixo',
+      'Preencher as 6 casas corretamente conclui o nível; 3 erros e você falha'
     ]},
   'target_10': {
     zh: [
@@ -4502,6 +6142,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una cuadrícula de números de 4×5',
       'Toca dos fichas que sumen exactamente 10 para eliminarlas',
       'Elimínalas todas antes de que se acabe el tiempo para superar el nivel (el tiempo límite cambia con la dificultad); si queda alguna ficha al acabar, fallas'
+    ],
+    it: [
+      'Una griglia di numeri 4×5',
+      'Tocca due tessere la cui somma fa esattamente 10 per eliminarle',
+      'Svuota tutto entro il tempo limite per superare il livello (il tempo limite cambia con la difficoltà); se il tempo scade con tessere ancora in campo, fallisci'
+    ],
+    pt: [
+      'Uma grade 4×5 de números',
+      'Toque em duas peças cuja soma dê exatamente 10 para eliminá-las',
+      'Eliminar todas antes do tempo acabar conclui o nível (o tempo limite varia com a dificuldade); se sobrarem peças quando o tempo acabar, você falha'
     ]},
   'unit_converter_pro': {
     zh: [
@@ -4529,6 +6179,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Llega un valor con su unidad',
       'Elige el resultado correcto de la conversión entre las 4 opciones',
       'Normal: 10 preguntas en total; con 8 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Arriva un valore con la sua unità di misura',
+      'Scegli tra 4 opzioni il risultato convertito giusto',
+      'Normale: 10 domande in tutto, superi con almeno 8 risposte giuste; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Chega um valor com a sua unidade',
+      'Escolha entre 4 opções o resultado correto da conversão',
+      'No Normal: 10 perguntas ao todo, e pelo menos 8 acertos concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'vector_dot_product': {
     zh: [
@@ -4556,6 +6216,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se dan dos vectores (de 2 o de 3 dimensiones)',
       'Calcula su producto escalar',
       'Normal: elige entre 4 opciones; 8 preguntas y con 6 o más aciertos superas el nivel. El número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Ti vengono dati due vettori (2D o 3D)',
+      'Calcola il loro prodotto scalare',
+      'Normale: scegli tra 4 opzioni; 8 domande in tutto e almeno 6 giuste per superare il livello; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'São dados dois vetores (2D ou 3D)',
+      'Calcule o produto escalar entre eles',
+      'No Normal: escolha entre 4 opções; 8 perguntas ao todo e pelo menos 6 acertos concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'vector_grid_alignment': {
     zh: [
@@ -4583,6 +6253,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una cuadrícula se marcan una casilla de salida y otra de destino',
       'Avanza el vector (dx, dy) que toque, paso a paso, hasta meter el punto en la casilla de destino',
       'Alinea los 5 vectores para superar el nivel; si a una ronda se le acaban los pasos sin alinear, fallas'
+    ],
+    it: [
+      'Sulla griglia sono segnati il punto di partenza e la casella obiettivo',
+      'Muoviti con le frecce del vettore (dx, dy) finché il punto entra nella casella obiettivo',
+      'Allinea tutti e 5 i vettori per superare il livello; se in un round le mosse finiscono prima che tu ci riesca, fallisci'
+    ],
+    pt: [
+      'Na grade são marcados um ponto de partida e uma casa-alvo',
+      'Ande pelo vetor (dx, dy) em passos, até o ponto entrar na casa-alvo',
+      'Alinhar os 5 vetores conclui o nível; se numa rodada as jogadas acabarem antes do alinhamento, você falha'
     ]},
   'vektor_vector': {
     zh: [
@@ -4610,6 +6290,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se dan dos vectores del plano',
       'Calcula a ± b y elige los componentes correctos entre los cuatro candidatos',
       'El número de preguntas cambia con la dificultad (8 en Normal); con más de 600 puntos superas el nivel'
+    ],
+    it: [
+      'Ti vengono dati due vettori nel piano',
+      'Calcola a ± b e scegli tra quattro candidati le componenti giuste',
+      'Il numero di domande cambia con la difficoltà (8 in Normale); con più di 600 punti superi il livello'
+    ],
+    pt: [
+      'São dados dois vetores no plano',
+      'Calcule a ± b e escolha entre quatro candidatos as componentes corretas',
+      'O número de perguntas varia com a dificuldade (8 no Normal); passar de 600 pontos conclui o nível'
     ]},
   'venn_numbers': {
     zh: [
@@ -4637,6 +6327,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dos conjuntos: A son los múltiplos de 3 y B los números pares',
       'Coloca cada número en la región que le toca',
       'Con los 6 números en su sitio y como máximo 3 fallos superas el nivel'
+    ],
+    it: [
+      'Due insiemi: A sono i multipli di 3, B i numeri pari',
+      'Tocca ogni numero per metterlo nella zona che gli spetta',
+      'Metti tutti e 6 i numeri al posto giusto con non più di 3 errori per superare il livello'
+    ],
+    pt: [
+      'Dois conjuntos: A são os múltiplos de 3, B são os números pares',
+      'Toque em cada número para colocá-lo na região a que ele pertence',
+      'Colocar os 6 números no lugar certo, com no máximo 3 erros, conclui o nível'
     ]},
   'associative_pairs': {
     zh: [
@@ -4664,6 +6364,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En pantalla aparece una palabra',
       'Elige entre cuatro la que forma pareja con ella (una relación asociativa, como «lápiz» con «papel»)',
       'El número de preguntas cambia con la dificultad (8 en Normal); con más de 600 puntos superas el nivel'
+    ],
+    it: [
+      'Sullo schermo compare una parola',
+      'Scegli tra quattro parole quella che si abbina a essa (un legame associativo, per esempio «penna» con «carta»)',
+      'Il numero di domande cambia con la difficoltà (8 in Normale); con più di 600 punti superi il livello'
+    ],
+    pt: [
+      'Uma palavra aparece na tela',
+      'Escolha entre quatro palavras a que forma par com ela (uma ligação associativa, como «caneta» com «papel»)',
+      'O número de perguntas varia com a dificuldade (8 no Normal); passar de 600 pontos conclui o nível'
     ]},
   'attentional_blink': {
     zh: [
@@ -4691,6 +6401,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una ristra de caracteres pasa a toda velocidad uno tras otro',
       'Solo uno de ellos es un dígito: averigua cuál',
       'Normal: acierta 4 o más de 5 rondas para superar el nivel, y cada ronda llega 40 ms más rápido; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Una sequenza di caratteri lampeggia via uno dopo l\'altro',
+      'Uno solo di loro è una cifra: devi capire quale',
+      'Normale: superi il livello con almeno 4 round azzeccati su 5, con ogni round che arriva 40ms più veloce; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Uma sequência de caracteres passa piscando bem rápido, um por vez',
+      'Exatamente um deles é um dígito: descubra qual é',
+      'No Normal: pelo menos 4 acertos em 5 rodadas concluem o nível, e cada rodada vem 40ms mais rápida; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'card_counting_memory': {
     zh: [
@@ -4718,6 +6438,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 cartas pasan rápido de una vez y una de ellas aparece dos veces',
       'Cuando terminen, toca la carta que se repitió',
       'Normal: acierta 6 o más de 8 rondas para superar el nivel; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      '8 carte lampeggiano via in fretta, e una di loro compare due volte',
+      'Quando sono passate, tocca la carta ripetuta',
+      'Normale: superi il livello con almeno 6 round azzeccati su 8; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      '8 cartas passam rapidamente, e uma delas aparece duas vezes',
+      'Depois do flash, toque na carta que se repetiu',
+      'No Normal: pelo menos 6 acertos em 8 rodadas concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'change_blindness': {
     zh: [
@@ -4745,6 +6475,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una cuadrícula de 3×3 parpadea 1,3 segundos para que la memorices',
       'Cuando la pantalla se da la vuelta y vuelve a mostrarse, una casilla ha cambiado sin avisar',
       'Normal: señala qué casilla cambió; acierta 4 o más de 6 rondas para superar el nivel; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Una griglia 3×3 lampeggia per 1.3 secondi perché tu la memorizzi',
+      'Dopo che lo schermo si è rigirato, alla seconda presentazione una casella viene cambiata di nascosto',
+      'Normale: indica quale casella è cambiata; superi il livello con almeno 4 round azzeccati su 6; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Uma grade 3×3 pisca por 1.3 segundos para você memorizar',
+      'Depois que a tela vira, uma das casas volta trocada na segunda apresentação',
+      'No Normal: aponte qual casa mudou; pelo menos 4 acertos em 6 rodadas concluem o nível; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'conjunction_search': {
     zh: [
@@ -4772,6 +6512,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hay que encontrar el objetivo en un campo donde se mezclan colores y formas',
       'Tienen que coincidir las dos cosas, color y forma: fijarte solo en una te engaña',
       'Encadena las rondas que pide tu dificultad (4 / 6 / 8) para superar el nivel; con 3 toques equivocados pierdes'
+    ],
+    it: [
+      'Devi trovare l\'obiettivo in un campo dove colore e forma variano entrambi',
+      'Devono combaciare entrambi i tratti: guardarne solo uno ti inganna',
+      'Superi il livello completando di fila la quota della difficoltà (4 / 6 / 8 tappe); con 3 tocchi sbagliati hai perso'
+    ],
+    pt: [
+      'É preciso achar o alvo num campo onde cor e forma se misturam',
+      'As duas características têm de bater ao mesmo tempo: olhar só uma delas engana',
+      'Cumprir a cota da dificuldade sem errar nenhuma rodada (4 / 6 / 8) conclui o nível; 3 toques errados e você perde'
     ]},
   'corsi_blocks': {
     zh: [
@@ -4799,6 +6549,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Los bloques se van encendiendo uno tras otro',
       'Tócalos de vuelta en el mismo orden (de principio a fin, sin invertirlo)',
       'Acierta una ronda de longitud 6 para superar el nivel; si gastas las 2 vidas, pierdes'
+    ],
+    it: [
+      'I blocchi si accendono uno dopo l\'altro',
+      'Toccali di nuovo nello stesso ordine (in avanti, senza invertire)',
+      'Superi il livello ripetendo bene una sequenza di 6; se finisci le 2 vite hai perso'
+    ],
+    pt: [
+      'Os blocos acendem um após outro',
+      'Toque neles de volta na mesma ordem (na ordem direta, sem inverter)',
+      'Repetir corretamente uma rodada de comprimento 6 conclui o nível; se as 2 vidas acabarem, você perde'
     ]},
   'counting_span': {
     zh: [
@@ -4826,6 +6586,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cuenta y recuerda a la vez: cada tarjeta tiene varios puntos amarillos, primero cuéntalos',
       'Cuando terminen todas, recuerda en orden la cantidad de cada tarjeta',
       'Normal: con todo acertado y hasta 5 tarjetas superas el nivel; si gastas las 2 vidas, pierdes; el número de preguntas y la marca cambian con la dificultad'
+    ],
+    it: [
+      'Conta e ricorda insieme: ogni carta ha dei puntini gialli, prima contali',
+      'Quando tutte le carte sono finite, ricorda in ordine la quantità di ognuna',
+      'Normale: superi il livello rispondendo tutto giusto fino a 5 carte; se finisci le 2 vite hai perso; il numero di domande e la soglia cambiano con la difficoltà'
+    ],
+    pt: [
+      'Conte e memorize ao mesmo tempo: cada carta tem alguns pontos amarelos, conte-os primeiro',
+      'Quando todas as cartas passarem, recorde em ordem a quantidade de cada uma',
+      'No Normal: acertar tudo até 5 cartas conclui o nível; se as 2 vidas acabarem, você perde; o número de perguntas e a meta variam com a dificuldade'
     ]},
   'd2_attention': {
     zh: [
@@ -4853,6 +6623,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Prueba de cancelación: toca todas las «d» que lleven exactamente dos marquitas',
       'No toques las que tengan otro número de marcas ni las que sean otra letra',
       'Encuentra los 6 objetivos antes de que se acabe el tiempo para superar el nivel (el tiempo límite cambia con la dificultad); si se acaba, pierdes'
+    ],
+    it: [
+      'Prova di cancellazione: sullo schermo pieno di caratteri tocca tutte le «d» con esattamente due piccoli trattini',
+      'Non vanno toccate né quelle con il numero sbagliato di trattini né le lettere sbagliate',
+      'Trova tutti e 6 gli obiettivi entro il tempo limite per superare il livello; se il tempo scade hai perso'
+    ],
+    pt: [
+      'Teste de cancelamento: toque em todos os «d» que têm exatamente dois tracinhos',
+      'Letra com quantidade errada de tracinhos ou letra errada não pode ser tocada',
+      'Achar os 6 alvos dentro do tempo limite conclui o nível (o tempo limite varia com a dificuldade); se o tempo acabar, você perde'
     ]},
   'delayed_match_sample': {
     zh: [
@@ -4880,6 +6660,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mira un momento la figura de ejemplo',
       'Tras una breve pausa, elige entre 4 figuras la que acabas de ver',
       'En Normal: superas el nivel si aciertas al menos 6 de 8 preguntas; si fallas 3, pierdes; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Dai un’occhiata a una figura di esempio',
+      'Dopo un breve intervallo, scegli quella stessa figura tra le 4 proposte',
+      'In Normale: superi il livello con almeno 6 risposte giuste su 8; con 3 errori sei fuori; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Dê uma olhada rápida na forma de exemplo',
+      'Depois de uma pequena pausa, escolha essa mesma forma entre 4',
+      'No Normal: acerte pelo menos 6 de 8 questões para concluir; 3 erros e você perde; o número de questões e a meta sobem com a dificuldade'
     ]},
   'divided_attention': {
     zh: [
@@ -4907,6 +6697,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Los símbolos de las dos bandas, izquierda y derecha, cambian a la vez',
       'Toca el lado en el que aparezca 🎯',
       'Superas el nivel con al menos 7 aciertos y no más de 2 falsas alarmas (el número de pulsos cambia con la dificultad)'
+    ],
+    it: [
+      'Due flussi di simboli cambiano nello stesso momento, a sinistra e a destra',
+      'Tocca il lato dove compare 🎯',
+      'Si supera con almeno 7 centri e non più di 2 falsi allarmi (il numero di battiti cambia con la difficoltà)'
+    ],
+    pt: [
+      'Duas faixas de símbolos mudam ao mesmo tempo, à esquerda e à direita',
+      'Toque no lado em que aparecer o 🎯',
+      'Conclua com pelo menos 7 acertos e no máximo 2 falsos alarmes (as batidas sobem com a dificuldade)'
     ]},
   'dnms': {
     zh: [
@@ -4934,6 +6734,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memoriza primero un conjunto de figuras de ejemplo',
       'Después, entre las opciones, elige la que «no hayas visto antes»',
       'En Normal: superas el nivel si aciertas al menos 5 de 6 rondas; cada ronda añade más figuras de ejemplo; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Memorizza prima una serie di figure di esempio',
+      'Poi, tra le opzioni, scegli quella che non hai appena visto',
+      'In Normale: almeno 5 manche giuste su 6 per superarlo; le figure di esempio aumentano manche dopo manche; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Primeiro memorize um conjunto de formas de exemplo',
+      'Depois escolha entre as opções a que «você ainda não viu»',
+      'No Normal: acerte pelo menos 5 de 6 rodadas para concluir; o número de exemplos cresce a cada rodada; o número de questões e a meta sobem com a dificuldade'
     ]},
   'double_n_back': {
     zh: [
@@ -4961,6 +6771,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sigue a la vez dos canales: la posición y la letra',
       'En cada canal, compáralo con el de N pasos atrás para ver si coincide',
       'Con N = 2, superas el nivel si aciertas al menos 15 de 20 juicios'
+    ],
+    it: [
+      'Due canali vanno avanti insieme: uno per le posizioni, uno per le lettere',
+      'Ognuno va confrontato con quello di N passi prima, per vedere se è identico',
+      'Con N = 2, almeno 15 giudizi giusti su 20 per superarlo'
+    ],
+    pt: [
+      'Acompanhe dois canais ao mesmo tempo: posição e letra',
+      'Em cada um, compare com o que apareceu N passos antes e veja se é igual',
+      'Com N = 2, acerte pelo menos 15 dos 20 julgamentos para concluir'
     ]},
   'dual_coding': {
     zh: [
@@ -4988,6 +6808,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Verás a la vez una palabra y una imagen; memoriza los dos canales',
       'Después, para cada palabra, encuentra la imagen que le corresponde',
       'Hay 6 preguntas en total; superas el nivel si aciertas al menos 5'
+    ],
+    it: [
+      'Parole e immagini compaiono insieme: devi ricordare entrambi i canali',
+      'Poi, data una parola, trova l’immagine che le corrisponde',
+      '6 domande in tutto: almeno 5 giuste per superarlo'
+    ],
+    pt: [
+      'Palavras e imagens aparecem juntas; memorize os dois canais',
+      'Depois, para cada palavra, encontre a imagem correspondente',
+      'São 6 questões; acerte pelo menos 5 para concluir'
     ]},
   'dual_task_memory': {
     zh: [
@@ -5015,6 +6845,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memoriza primero 4 dígitos',
       'En medio aparecerá un cálculo mental; hazlo sin perder de vista esos 4 dígitos',
       'En Normal: al final recuerdas los dígitos; son 12 dígitos en 3 rondas y superas el nivel si aciertas al menos 9; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Memorizza prima un numero di 4 cifre',
+      'Nel mezzo si inserisce un calcolo mentale: devi calcolare e intanto tenere a mente quelle 4 cifre',
+      'In Normale: alla fine ricordi le cifre; 3 manche da 12 cifre in totale, almeno 9 cifre giuste per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Primeiro memorize 4 dígitos',
+      'No meio do caminho entra um cálculo mental: você faz a conta e segura os 4 dígitos',
+      'No Normal: no fim, lembre os dígitos; em 3 rodadas são 12 dígitos, acerte pelo menos 9 para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'event_timeline_memory': {
     zh: [
@@ -5042,6 +6882,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varios acontecimientos aparecen uno a uno en orden',
       'Después se desordenan; tócalos en el orden original',
       'El número de rondas cambia con la dificultad (3 en Normal); superas el nivel si aciertas al menos 2 rondas. Una ronda solo cuenta si aciertas los 4 acontecimientos'
+    ],
+    it: [
+      'Alcuni eventi compaiono uno dopo l’altro, in ordine',
+      'Poi vengono mescolati e devi ritoccarli nell’ordine originale',
+      'Il numero di manche cambia con la difficoltà (3 in Normale); almeno 2 manche giuste per superarlo — una manche conta solo se tutti e 4 gli eventi sono in ordine'
+    ],
+    pt: [
+      'Vários eventos aparecem um a um, em ordem',
+      'Depois eles são embaralhados e você toca de volta na ordem original',
+      'O número de rodadas varia com a dificuldade (Normal: 3); acerte pelo menos 2 rodadas para concluir — uma rodada só conta se os 4 eventos estiverem certos'
     ]},
   'face_name_association': {
     zh: [
@@ -5069,6 +6919,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memoriza el nombre de cada una de las 6 caras',
       'Después verás las caras una a una y tendrás que asignarles el nombre correcto',
       'Superas el nivel si aciertas al menos 5 de 6 preguntas'
+    ],
+    it: [
+      'Memorizza prima il nome associato a 6 volti',
+      'Poi i volti compaiono uno alla volta: abbinali al nome giusto',
+      '6 domande: almeno 5 giuste per superarlo'
+    ],
+    pt: [
+      'Primeiro memorize o nome de cada uma das 6 faces',
+      'Depois as faces aparecem uma a uma e você escolhe o nome certo',
+      'Acerte pelo menos 5 de 6 para concluir'
     ]},
   'face_trait_association': {
     zh: [
@@ -5096,6 +6956,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memoriza el «rasgo» de cada una de las 6 caras (por ejemplo, una etiqueta de profesión o afición)',
       'Después, al ver cada cara, recuerda cuál le corresponde',
       'Superas el nivel si aciertas al menos 5 de 6 preguntas'
+    ],
+    it: [
+      'Memorizza prima il «tratto» di ciascuno dei 6 volti (per esempio un’etichetta di professione o di hobby)',
+      'Poi, guardando il volto, ricorda a quale tratto corrisponde',
+      '6 domande: almeno 5 giuste per superarlo'
+    ],
+    pt: [
+      'Primeiro memorize o «traço» de cada uma das 6 faces (por exemplo, uma etiqueta de profissão ou hobby)',
+      'Depois, olhando a face, lembre a qual traço ela corresponde',
+      'Acerte pelo menos 5 de 6 para concluir'
     ]},
   'feature_matrix_recall': {
     zh: [
@@ -5123,6 +6993,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una cuadrícula de 4×4 se iluminan 3 casillas rojas y 3 azules',
       'Cuando se oculten, toca solo las casillas del color que se te indique',
       'Superas el nivel si aciertas las 3 casillas que toques'
+    ],
+    it: [
+      'Su una griglia 4×4 si accendono 3 caselle rosse e 3 blu',
+      'Quando vengono coperte, tocca solo il colore che ti è stato chiesto',
+      'Si supera se tutte e 3 le caselle che scegli sono giuste'
+    ],
+    pt: [
+      'Em uma grade 4×4 acendem 3 casas vermelhas e 3 azuis',
+      'Depois que a grade é coberta, toque apenas as da cor pedida',
+      'Conclua acertando as 3 casas escolhidas'
     ]},
   'flanker_test': {
     zh: [
@@ -5150,6 +7030,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparece una fila de flechas; solo la del centro es el objetivo',
       'Las flechas de los lados pueden apuntar en el mismo sentido o en el contrario: ignóralas',
       'En Normal: superas el nivel si aciertas al menos 11 de 12 preguntas y tu tiempo de reacción medio es inferior a 900 ms; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Compare una fila di frecce: solo quella al centro è l’obiettivo',
+      'Le frecce ai lati possono puntare nello stesso verso o in quello opposto — ignorale',
+      'In Normale: almeno 11 risposte giuste su 12 e un tempo di reazione medio sotto 900 ms per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Aparece uma fileira de setas; só a do meio é o objetivo',
+      'As setas dos lados podem apontar no mesmo sentido ou no contrário — ignore-as',
+      'No Normal: acerte pelo menos 11 de 12 questões e fique com reação média abaixo de 900ms para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'frequency_tap': {
     zh: [
@@ -5177,6 +7067,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca el disco al ritmo de 100 BPM',
       'Intenta caer justo en cada pulso; el sistema registra el error de cada toque',
       'En Normal: superas el nivel si aciertas al menos 16 de 20 pulsos; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Tocca il disco a tempo con un battito da 100 BPM',
+      'Cerca di cadere sul battito: il sistema registra l’errore di ogni tuo tocco',
+      'In Normale: almeno 16 battiti centrati su 20 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Toque o disco no ritmo de 100 BPM',
+      'Tente cair exatamente na batida; o sistema registra o seu erro a cada toque',
+      'No Normal: acerte pelo menos 16 de 20 batidas para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'ghost_tap': {
     zh: [
@@ -5204,6 +7104,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una cuadrícula de 4×4 aparece un fantasma que se desvanece al instante',
       'Tócalo mientras siga visible; cuanto más avanzas, más rápido parpadea',
       'El total de fantasmas cambia con la dificultad (11 / 15 / 20); superas el nivel si atrapas alrededor del 80 %'
+    ],
+    it: [
+      'Su una griglia 4×4 un fantasma lampeggia per un attimo e sparisce',
+      'Toccalo finché è ancora lì; più si va avanti, più lampeggia rapido',
+      'Il numero di fantasmi dipende dalla difficoltà (11 / 15 / 20); catturane circa l’80% per superarlo'
+    ],
+    pt: [
+      'Em uma grade 4×4 um fantasma pisca e já desaparece',
+      'Toque nele enquanto ainda está lá; quanto mais avança, mais rápido ele pisca',
+      'O total de fantasmas varia com a dificuldade (11 / 15 / 20); pegue cerca de oitenta por cento para concluir'
     ]},
   'grocery_list': {
     zh: [
@@ -5231,6 +7141,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memoriza primero una lista de la compra',
       'Después responde, pregunta a pregunta, «¿esto estaba en la lista?»',
       'El número de rondas cambia con la dificultad (3 en Normal); superas el nivel si aciertas al menos el 75 %'
+    ],
+    it: [
+      'Memorizza prima una lista della spesa',
+      'Poi rispondi una domanda alla volta: «questo oggetto era nella lista?»',
+      'Il numero di manche cambia con la difficoltà (3 in Normale); almeno il 75% di risposte giuste per superarlo'
+    ],
+    pt: [
+      'Primeiro memorize uma lista de compras',
+      'Depois, questão a questão, decida «este item está na lista?»',
+      'O número de rodadas varia com a dificuldade (Normal: 3); acerte 75% ou mais para concluir'
     ]},
   'mandala_recall': {
     zh: [
@@ -5258,6 +7178,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Las casillas de colores se iluminan durante 2 segundos y luego se apagan',
       'De memoria, toca todas las casillas que se iluminaron',
       'Superas el nivel si completas todos los niveles de esta dificultad (3 / 4 / 5); un solo fallo y pierdes'
+    ],
+    it: [
+      'Le caselle colorate si accendono per 2 secondi, poi si spengono',
+      'Ritocca a memoria tutte le caselle che erano accese',
+      'Si supera completando di fila le manche del proprio livello (3 / 4 / 5 a seconda della difficoltà); un solo errore e hai perso'
+    ],
+    pt: [
+      'As casas coloridas acendem por 2 segundos e apagam',
+      'De memória, toque de volta todas as casas que acenderam',
+      'Conclua passando os níveis desta dificuldade (3 / 4 / 5); um erro e você perde'
     ]},
   'memory_matrix': {
     zh: [
@@ -5285,6 +7215,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un grupo de casillas parpadea un instante',
       'Tócalas todas de memoria',
       'Superas el nivel si completas 5 niveles; si fallas 3 veces, pierdes'
+    ],
+    it: [
+      'Un gruppo di caselle lampeggia una volta sola',
+      'Ritoccale tutte a memoria',
+      'Completa 5 manche per superarlo; 3 tocchi sbagliati e hai perso'
+    ],
+    pt: [
+      'Um conjunto de casas pisca rapidamente',
+      'Toque todas elas de memória',
+      'Passe 5 níveis para concluir; 3 toques errados e você falha'
     ]},
   'multiple_object_tracking': {
     zh: [
@@ -5312,6 +7252,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varios puntos se iluminan un momento: esos son los objetivos que debes seguir',
       'Cuando se apaga el resaltado, se mezclan con los demás puntos y se mueven todos juntos',
       'En Normal: cuando se detengan, señala los objetivos que seguiste; superas el nivel si aciertas al menos 2 de 3 rondas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Alcuni punti si illuminano per un attimo: sono gli obiettivi da tenere d’occhio',
+      'Quando l’evidenziazione svanisce, si mescolano agli altri punti e si muovono tutti insieme',
+      'In Normale: a fermo immagine indica gli obiettivi iniziali; almeno 2 manche su 3 del tutto giuste per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Alguns pontos brilham primeiro — são os objetivos que você deve seguir',
+      'Quando o brilho some, eles se misturam aos outros pontos e todos se movem',
+      'No Normal: quando pararem, aponte aqueles objetivos; acerte pelo menos 2 de 3 rodadas para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'n_back': {
     zh: [
@@ -5339,6 +7289,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Las letras aparecen una a una',
       'En cada caso, decide si la letra actual es igual a la de 2 pasos atrás',
       'En Normal: son 12 ensayos y superas el nivel si aciertas al menos 9; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Le lettere compaiono una alla volta',
+      'Ogni volta decidi: questa lettera è identica a quella di 2 passi prima?',
+      'In Normale: 12 prove in tutto, almeno 9 giuste per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'As letras aparecem uma a uma',
+      'A cada letra, julgue: é igual à que apareceu 2 passos antes?',
+      'No Normal: são 12 tentativas; acerte pelo menos 9 para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'narrative_recall': {
     zh: [
@@ -5366,6 +7326,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Lee un relato muy breve',
       'Al terminar, responde de memoria preguntas de detalle (3 por relato)',
       'La dificultad fija el mínimo para superar: 4 preguntas en Fácil / 5 en Normal / 6 en Difícil (hay 6 preguntas en total)'
+    ],
+    it: [
+      'Leggi una storia molto breve',
+      'Finito di leggere, rispondi a memoria a domande di dettaglio (3 per storia)',
+      'La difficoltà decide la soglia per superarlo: 4 in Facile / 5 in Normale / 6 in Difficile (in tutto si possono rispondere a 6 domande)'
+    ],
+    pt: [
+      'Leia uma historinha bem curta',
+      'Depois de ler, responda de memória perguntas de detalhe (3 por história)',
+      'A dificuldade define a meta: Fácil 4 / Normal 5 / Difícil 6 acertos (são 6 questões no total)'
     ]},
   'negative_space_detection': {
     zh: [
@@ -5393,6 +7363,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla se llena de bloques de color, pero el espacio en blanco forma una figura',
       'Identifica cuál es esa forma en «negativo»',
       'El número de niveles depende de la dificultad (Fácil 4 / Normal 6 / Difícil 8); superas el nivel si aciertas al menos el mínimo exigido (3 / 5 / 7)'
+    ],
+    it: [
+      'Lo schermo è pieno di blocchi colorati, ma gli spazi vuoti compongono una forma',
+      'Riconosci quale forma crea questo «spazio negativo»',
+      'Le manche dipendono dalla difficoltà (4 in Facile / 6 in Normale / 8 in Difficile); tocca la soglia di 3 / 5 / 7 per superarlo'
+    ],
+    pt: [
+      'A tela está cheia de blocos de cor, mas o espaço vazio forma uma figura',
+      'Identifique qual é essa figura de «espaço negativo»',
+      'Os níveis variam com a dificuldade (Fácil 4 / Normal 6 / Difícil 8); chegue à meta de acertos (3 / 5 / 7) para concluir'
     ]},
   'object_displacement': {
     zh: [
@@ -5420,6 +7400,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hay 5 objetos colocados en 6 casillas',
       'Tras ocultarse un instante, uno de ellos cambia de casilla sin que lo veas',
       'En Normal: señala cuál se movió; superas el nivel si aciertas al menos 6 de 8 rondas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      '5 oggetti sono disposti in 6 caselle',
+      'La copertura lampeggia, e uno di loro si sposta di nascosto in un’altra casella',
+      'In Normale: indica chi si è mosso; almeno 6 manche giuste su 8 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      '6 casas abrigam 5 objetos',
+      'Uma cobertura pisca e um deles troca de casa escondido',
+      'No Normal: aponte quem se moveu; acerte pelo menos 6 de 8 rodadas para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'object_shuffle': {
     zh: [
@@ -5447,6 +7437,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fíjate bien bajo cuál de las cajas está 💎',
       'Las cajas empiezan a intercambiarse de dos en dos; no pierdas de vista dónde acaba',
       'En Normal: superas el nivel si aciertas al menos 6 de 8 rondas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Guarda prima sotto quale scatola si trova 💎',
+      'Le scatole iniziano a scambiarsi a due a due: tieni lo sguardo su dove finisce',
+      'In Normale: almeno 6 manche indovinate su 8 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Primeiro veja bem debaixo de qual caixa está o 💎',
+      'As caixas começam a trocar de lugar duas a duas; acompanhe onde ele para',
+      'No Normal: acerte pelo menos 6 de 8 rodadas para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'operation_span': {
     zh: [
@@ -5474,6 +7474,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparece una serie de operaciones en orden; resuélvelas una a una',
       'Memoriza cada resultado',
       'Cuando terminen, recuerda esos resultados en el orden original; superas el nivel si completas las series de 2 → 3 → 4'
+    ],
+    it: [
+      'Un gruppo di piccoli calcoli compare in ordine: risolvili uno per uno',
+      'Ricorda ogni risultato man mano che lo ottieni',
+      'Finiti tutti, richiama quei risultati nell’ordine originale; si supera passando da gruppi di 2 → 3 → 4'
+    ],
+    pt: [
+      'Um conjunto de continhas aparece em ordem; resolva uma a uma',
+      'Memorize cada resultado',
+      'Quando as contas acabarem, lembre os resultados na ordem original; conclua passando todos os tamanhos 2 → 3 → 4'
     ]},
   'peripheral_focus': {
     zh: [
@@ -5501,6 +7511,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mantén la mirada en el ➕ del centro de la pantalla, sin apartarla',
       'Con la visión periférica, identifica los símbolos que parpadean alrededor',
       'El número de veces cambia con la dificultad (14 en Normal); superas el nivel si aciertas alrededor del 70 %'
+    ],
+    it: [
+      'Tieni gli occhi fissi sul ➕ al centro dello schermo, non spostarli',
+      'Riconosci con la coda dell’occhio il simbolo che lampeggia ai margini',
+      'Il numero di prove cambia con la difficoltà (14 in Normale); circa sette giuste su dieci per superarlo'
+    ],
+    pt: [
+      'Fixe os olhos no ➕ no centro da tela e não desvie',
+      'Com a visão periférica, identifique os símbolos que passam rápido em volta',
+      'O número de vezes varia com a dificuldade (Normal: 14); acerte cerca de setenta por cento para concluir'
     ]},
   'posner_spatial_cueing': {
     zh: [
@@ -5528,6 +7548,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fija la mirada en el punto central',
       'Después aparece una pista de dirección y, a continuación, el objetivo',
       'En Normal: toca cuanto antes el lado donde aparezca el objetivo; superas el nivel si aciertas al menos 12 de 16 (cuanto más rápido, más puntos); el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Fissa prima il punto di fissazione al centro',
+      'Poi compare un indizio di direzione, subito dopo arriva l’obiettivo',
+      'In Normale: tocca il prima possibile il lato dove è comparso l’obiettivo; almeno 12 giuste su 16 per superarlo (più sei rapido, più punteggio fai); il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Primeiro fixe o ponto central',
+      'Depois aparece uma dica de direção e, em seguida, o objetivo',
+      'No Normal: toque o mais rápido possível no lado onde o objetivo aparece; acerte pelo menos 12 de 16 para concluir (quanto mais rápido, maior a pontuação); o número de questões e a meta sobem com a dificuldade'
     ]},
   'reading_span': {
     zh: [
@@ -5555,6 +7585,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Lee las frases una a una y decide si cada una tiene sentido',
       'Al terminar la serie, recuerda en orden la palabra clave de cada frase',
       'Superas el nivel si completas las series de 2 → 3 → 4; si te equivocas en un juicio o en el orden al recordar, pierdes'
+    ],
+    it: [
+      'Leggi una frase alla volta e decidi se ha senso',
+      'Finito il gruppo, richiama in ordine la parola chiave di ogni frase',
+      'Si supera passando da gruppi di 2 → 3 → 4; un giudizio sbagliato o un ordine di richiamo errato ti fa perdere'
+    ],
+    pt: [
+      'Leia frase por frase e julgue se cada uma faz sentido',
+      'Ao terminar um conjunto, lembre de memória a palavra-chave de cada frase, em ordem',
+      'Conclua passando todos os tamanhos 2 → 3 → 4; errar um julgamento ou a ordem da lembrança é falha'
     ]},
   'relational_memory': {
     zh: [
@@ -5582,6 +7622,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memoriza primero las parejas de esta dificultad (6 en Normal)',
       'Después te muestran la mitad y, de memoria, tocas la pareja correcta',
       'El número de preguntas cambia con la dificultad (6 en Normal); superas el nivel si aciertas alrededor del 80 %'
+    ],
+    it: [
+      'Memorizza prima le coppie di questa manche (6 in Normale)',
+      'Poi te ne viene mostrata una metà per volta: tocca a memoria la metà giusta',
+      'Il numero di domande cambia con la difficoltà (6 in Normale); circa otto giuste su dieci per superarlo'
+    ],
+    pt: [
+      'Primeiro memorize os pares desta dificuldade (Normal: 6 pares)',
+      'Depois é dada metade de cada par e você toca de memória a outra metade',
+      'O número de questões varia com a dificuldade (Normal: 6); acerte cerca de oitenta por cento para concluir'
     ]},
   'rhythm_master': {
     zh: [
@@ -5609,6 +7659,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Escucha primero 4 pulsos de ejemplo y fíjate en el intervalo',
       'Luego marca 4 pulsos con el mismo intervalo',
       'Superas el nivel si el error medio del intervalo no supera los 150 ms'
+    ],
+    it: [
+      'Guarda prima 4 battiti di esempio e nota l’intervallo tra loro',
+      'Poi batti tu 4 colpi con lo stesso intervallo',
+      'Si supera se l’errore medio sull’intervallo resta entro 150 ms'
+    ],
+    pt: [
+      'Primeiro ouça 4 batidas de demonstração e note o intervalo entre elas',
+      'Depois dê 4 batidas suas com o mesmo intervalo',
+      'Conclua com erro médio de intervalo de no máximo 150ms'
     ]},
   'attentional_blink_probe': {
     zh: [
@@ -5636,6 +7696,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pasan rápidamente una serie de caracteres; entre ellos hay un número (T1)',
       'Debes responder dos cosas: ¿qué número era? ¿Y apareció después una «sonda ✦»?',
       'El número de rondas cambia con la dificultad (4 rondas y 8 puntos en Normal); superas el nivel si consigues alrededor del 75 % de la puntuación'
+    ],
+    it: [
+      'Una serie di caratteri sfreccia via: dentro c’è una cifra (T1)',
+      'Due cose da dire: che cifra era? E dopo è lampeggiata una «sonda ✦»?',
+      'Il numero di manche cambia con la difficoltà (4 manche, 8 punti in Normale); porta a casa circa il 75% dei punti per superarlo'
+    ],
+    pt: [
+      'Uma sequência de caracteres passa rápido, com um número no meio (T1)',
+      'Responda duas coisas: que número era? E depois dele passou uma «sonda ✦»?',
+      'O número de rodadas varia com a dificuldade (Normal: 4 rodadas, 8 pontos no total); faça cerca de 75% dos pontos para concluir'
     ]},
   'corsi_backward_span': {
     zh: [
@@ -5663,6 +7733,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Los bloques se iluminan uno tras otro',
       'Esta vez tócalos en orden inverso (de atrás hacia delante, no hacia delante)',
       'Superas el nivel si aciertas una ronda de longitud 5; si pierdes las 2 vidas, quedas eliminado'
+    ],
+    it: [
+      'I blocchi si illuminano uno dopo l’altro',
+      'Questa volta ritoccali in ordine inverso (all’indietro, non in avanti)',
+      'Indovina una sequenza di lunghezza 5 e lo superi; finite le 2 vite hai perso'
+    ],
+    pt: [
+      'Os blocos acendem em sequência',
+      'Desta vez toque de volta na ordem inversa (de trás para frente, não na ordem)',
+      'Conclua acertando uma rodada de comprimento 5; com as 2 vidas gastas, você perde'
     ]},
   'feature_matrix_recall_all': {
     zh: [
@@ -5690,6 +7770,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una cuadrícula de 4×4 se iluminan 6 casillas',
       'Cuando se oculten, toca «todas» esas 6 casillas',
       'Superas el nivel si aciertas las 6 casillas'
+    ],
+    it: [
+      'Su una griglia 4×4 si accendono 6 caselle',
+      'Quando vengono coperte, devi ritoccare «tutte e sei»',
+      'Tutte e 6 devono essere esatte per superarlo'
+    ],
+    pt: [
+      'Em uma grade 4×4 acendem 6 casas',
+      'Depois que a grade é coberta, toque «todas» estas 6 casas de volta',
+      'Conclua com as 6 casas totalmente corretas'
     ]},
   'memory_palace': {
     zh: [
@@ -5717,6 +7807,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se colocan 3 objetos en 9 casillas; memoriza sus posiciones',
       'Cuando se apaguen, recuérdalos por su posición',
       'El número de rondas cambia con la dificultad (3 rondas y 9 preguntas en Normal); superas el nivel si aciertas alrededor del 75 %'
+    ],
+    it: [
+      'Tre oggetti vengono sistemati in 9 caselle: memorizza dove sono',
+      'Quando scompaiono, ricordane le posizioni',
+      'Il numero di manche cambia con la difficoltà (3 manche, 9 domande in Normale); circa il 75% di risposte giuste per superarlo'
+    ],
+    pt: [
+      '3 objetos são colocados em 9 casas; primeiro memorize as posições',
+      'Depois que eles apagam, lembre pela posição',
+      'O número de rodadas varia com a dificuldade (Normal: 3 rodadas, 9 perguntas no total); acerte cerca de 75% para concluir'
     ]},
   'rule_switcher': {
     zh: [
@@ -5744,6 +7844,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La regla cambia cada 3 preguntas: alterna entre «par o impar» y «comparar magnitudes»',
       'Fíjate en qué regla se aplica en cada momento antes de responder',
       'En Normal: superas el nivel si aciertas al menos 12 de 15 preguntas y tu tiempo de reacción medio es inferior a 1600 ms; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'La regola cambia ogni 3 domande, alternando «pari o dispari» e «maggiore o minore»',
+      'Guarda quale regola è in vigore prima di rispondere',
+      'In Normale: almeno 12 risposte giuste su 15 e un tempo di reazione medio sotto 1600 ms per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'A regra muda a cada 3 questões: alterne entre «par ou ímpar» e «comparar tamanho»',
+      'Veja bem qual regra está valendo antes de responder',
+      'No Normal: acerte pelo menos 12 de 15 questões e fique com reação média abaixo de 1600ms para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'running_memory_span': {
     zh: [
@@ -5771,6 +7881,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Los números pasan uno tras otro; sigue la serie todo el tiempo',
       'Al final solo tienes que tocar en orden los «últimos N»',
       'Superas el nivel si completas las amplitudes 3 → 4 → 5'
+    ],
+    it: [
+      'Le cifre sfrecciano una dopo l’altra e devi seguirle per tutta la durata',
+      'Alla fine tocca solo le ULTIME N, in ordine',
+      'Si supera passando dalle ampiezze 3 → 4 → 5'
+    ],
+    pt: [
+      'Os números passam um a um; acompanhe o tempo inteiro',
+      'No fim, basta tocar «os últimos N» em ordem',
+      'Conclua passando os três níveis de amplitude 3 → 4 → 5'
     ]},
   'sdmt': {
     zh: [
@@ -5798,6 +7918,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En la parte superior hay una leyenda: cada símbolo corresponde a un número',
       'Siguiendo la leyenda, sustituye cada símbolo por su número, pregunta tras pregunta',
       'Superas el nivel si aciertas 25 preguntas dentro del tiempo límite (el tiempo cambia con la dificultad)'
+    ],
+    it: [
+      'In alto c’è una legenda: ogni simbolo corrisponde a una cifra',
+      'Usa la legenda per convertire i simboli in cifre, una domanda dopo l’altra',
+      '25 risposte giuste prima che scada il tempo per superarlo (il limite di tempo cambia con la difficoltà)'
+    ],
+    pt: [
+      'Na parte de cima da tela há uma legenda: cada símbolo corresponde a um número',
+      'Seguindo a legenda, troque símbolos por números, questão após questão',
+      'Conclua acertando 25 questões dentro do tempo (o tempo varia com a dificuldade)'
     ]},
   'sopt': {
     zh: [
@@ -5825,6 +7955,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En 9 casillas se reparten al azar los números del 1 al 9',
       'Tócalos en orden 1 → 9; en cada ronda se vuelven a desordenar',
       'Superas el nivel si aguantas todas las rondas de esta dificultad (2 / 3 / 4); si fallas 3 veces, pierdes'
+    ],
+    it: [
+      'Le cifre da 1 a 9 sono sparse su nove quadrati',
+      'Toccale in ordine da 1 a 9; a ogni manche la disposizione viene rimescolata',
+      'Si supera resistendo alle manche del proprio livello (2 / 3 / 4 a seconda della difficoltà); 3 tocchi sbagliati e hai perso'
+    ],
+    pt: [
+      'Números de 1 a 9 estão espalhados em 9 casas',
+      'Toque em ordem 1→9; a cada rodada a posição é embaralhada de novo',
+      'Conclua aguentando as rodadas desta dificuldade (2 / 3 / 4); 3 toques errados e você falha'
     ]},
   'spatial_cabinet_memory': {
     zh: [
@@ -5852,6 +7992,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En seis casillas se iluminan varios objetos durante 1,5 segundos',
       'Luego se ocultan y te preguntan «¿en qué casilla está tal objeto?»',
       'Superas el nivel si aciertas al menos 5 de 6 rondas'
+    ],
+    it: [
+      'Alcuni oggetti compaiono in sei caselle e restano 1.5 secondi',
+      'Poi vengono coperti e ti si chiede in quale casella stava un certo oggetto',
+      'Almeno 5 manche giuste su 6 per superarlo'
+    ],
+    pt: [
+      'Em seis casas acendem alguns objetos, por 1.5 segundos',
+      'Depois eles se escondem e perguntam «em qual casa está tal objeto»',
+      'Acerte pelo menos 5 de 6 rodadas para concluir'
     ]},
   'spotlight_track': {
     zh: [
@@ -5879,6 +8029,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un punto de luz se mueve de un lado a otro por una cuadrícula de 4×5',
       'Cuando se detenga, toca la casilla donde acabó',
       'El número de rondas cambia con la dificultad (8 en Normal); superas el nivel si aciertas alrededor del 70 %; cuanto más avanzas, más se desplaza'
+    ],
+    it: [
+      'Una macchia luminosa si muove avanti e indietro su una griglia 4×5',
+      'Quando si ferma, tocca la casella su cui è finita',
+      'Il numero di manche cambia con la difficoltà (8 in Normale); circa sette giuste su dieci per superarlo; più si va avanti, più si sposta'
+    ],
+    pt: [
+      'Um foco de luz se move de um lado para o outro numa grade 4×5',
+      'Quando ele para, toque a casa onde parou',
+      'O número de rodadas varia com a dificuldade (Normal: 8); acerte cerca de setenta por cento para concluir; quanto mais avançam as rodadas, mais ele se desloca'
     ]},
   'staircase_memory': {
     zh: [
@@ -5906,6 +8066,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Los escalones se iluminan uno a uno y forman una ruta ascendente (de 3 a 7 escalones según la dificultad)',
       'Cuando se apaguen, tócalos en el mismo orden',
       'El número de niveles y de escalones aumenta con la dificultad; superas el nivel si los completas todos; un solo escalón mal y pierdes'
+    ],
+    it: [
+      'I gradini si accendono uno alla volta, tracciando un percorso in salita (il numero cambia con la difficoltà, 3–7)',
+      'Quando si spengono, ritoccali in quell’ordine',
+      'Sia le manche sia il numero di gradini crescono con la difficoltà: superale tutte; un gradino sbagliato e hai perso'
+    ],
+    pt: [
+      'Os degraus acendem um a um, formando uma escada em ordem crescente (de 3 a 7 degraus conforme a dificuldade)',
+      'Depois que escurecem, toque de volta na mesma ordem',
+      'Os níveis e o número de degraus crescem com a dificuldade; passe todos para concluir; errar um degrau é falha'
     ]},
   'subitizing_rush': {
     zh: [
@@ -5933,6 +8103,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un grupo de puntos se ilumina solo 420 ms',
       'No hay tiempo de contarlos uno a uno: tienes que «ver de un vistazo» cuántos hay',
       'En Normal: superas el nivel si aciertas al menos 8 de 10 preguntas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Un gruppo di punti resta visibile solo 420 ms',
+      'Troppo veloce per contarli uno a uno: devi «vedere a colpo d’occhio» quanti sono',
+      'In Normale: almeno 8 risposte giuste su 10 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Um bolo de pontos brilha por só 420 milissegundos',
+      'Não dá tempo de contar um a um — só «ver de relance» quantos são',
+      'No Normal: acerte pelo menos 8 de 10 questões para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'switch_task': {
     zh: [
@@ -5960,6 +8140,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Con el mismo número, decide cómo responder según la pista en pantalla',
       'La pista alterna entre «comparar magnitudes» y «par o impar»',
       'En Normal: superas el nivel si aciertas al menos 9 de 12 rondas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Compare sempre lo stesso numero: è l’indicazione sullo schermo a decidere come rispondere',
+      'L’indicazione alterna tra «maggiore o minore» e «pari o dispari»',
+      'In Normale: almeno 9 manche giuste su 12 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'O mesmo número: a dica na tela decide como responder',
+      'A dica alterna entre «comparar tamanho» e «par ou ímpar»',
+      'No Normal: acerte pelo menos 9 de 12 rodadas para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'symbol_digit_assoc': {
     zh: [
@@ -5987,6 +8177,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En la parte superior hay una tabla de correspondencias: cada símbolo corresponde a un número',
       'Te dan un símbolo; elige el número que le corresponde',
       'El número de preguntas cambia con la dificultad (12 en Normal); superas el nivel si aciertas alrededor del 75 %'
+    ],
+    it: [
+      'In alto c’è una tabella di corrispondenze: ogni simbolo corrisponde a una cifra',
+      'Compare un simbolo: scegli la cifra a cui corrisponde',
+      'Il numero di domande cambia con la difficoltà (12 in Normale); circa tre quarti di risposte giuste per superarlo'
+    ],
+    pt: [
+      'Na parte de cima há uma tabela: cada símbolo corresponde a um número',
+      'Dado um símbolo, escolha o número correspondente',
+      'O número de questões varia com a dificuldade (Normal: 12); acerte cerca de setenta e cinco por cento para concluir'
     ]},
   'symbol_logic': {
     zh: [
@@ -6014,6 +8214,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Problemas de álgebra en los que los símbolos sustituyen a los números',
       'Con las dos pistas dadas, deduce cuánto vale el primer símbolo (sumas o restas)',
       'El número de preguntas y el mínimo para superar cambian con la dificultad; necesitas alrededor del 70 % para superar el nivel'
+    ],
+    it: [
+      'Algebra in cui i simboli sostituiscono i numeri',
+      'Dalle due tracce fornite ricava quanto vale il primo simbolo (addizione o sottrazione)',
+      'Il numero di domande e la soglia per superarlo cambiano con la difficoltà (circa il 70%)'
+    ],
+    pt: [
+      'Contas algébricas com símbolos no lugar dos números',
+      'Com as duas pistas dadas, descubra quanto vale o primeiro símbolo (contas de soma ou subtração)',
+      'O número de questões e a meta variam com a dificuldade (cerca de setenta por cento de acertos para concluir)'
     ]},
   'symbolic_flanker': {
     zh: [
@@ -6041,6 +8251,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Aparece una fila de flechas; fíjate solo en la dirección de la del centro',
       'Las flechas de los lados son siempre distractores, apunten hacia donde apunten',
       'En Normal: superas el nivel si aciertas al menos 13 de 16 rondas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Compare una fila di frecce: guarda solo il verso di quella al centro',
+      'Le frecce ai lati sono solo disturbo, da qualunque parte puntino',
+      'In Normale: almeno 13 manche giuste su 16 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Aparece uma fileira de setas; olhe só a direção da do meio',
+      'As setas dos lados são sempre distratores, não importa para onde apontem',
+      'No Normal: acerte pelo menos 13 de 16 rodadas para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'task_switching': {
     zh: [
@@ -6068,6 +8288,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Con el mismo estímulo, cambia según la pista entre «juzgar la forma» y «juzgar el color»',
       'El sistema compara tu tiempo de reacción entre «repetir la misma regla» y «acabar de cambiar»',
       'En Normal: superas el nivel si aciertas al menos 12 de 16 rondas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Un unico stimolo: l’indicazione ti fa passare tra «giudica la forma» e «giudica il colore»',
+      'Il gioco confronta i tempi di reazione tra quando la regola si ripete e quando è appena cambiata',
+      'In Normale: almeno 12 manche giuste su 16 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'O mesmo estímulo: a dica alterna entre «julgar a forma» e «julgar a cor»',
+      'O sistema compara o tempo de reação entre «repetir a mesma regra» e «acabou de trocar»',
+      'No Normal: acerte pelo menos 12 de 16 rodadas para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'trail_making': {
     zh: [
@@ -6095,6 +8325,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca las casillas siguiendo el orden alterno «1 → A → 2 → B → …»',
       'Continúa hasta el 13 y la L',
       'Superas el nivel si conectas las 25 sin más de 4 errores; al 5.º error, pierdes de inmediato'
+    ],
+    it: [
+      'Tocca le caselle alternando numeri e lettere: 1 → A → 2 → B e così via',
+      'Continua fino a 13 e L',
+      'Collega tutti e 25 con non più di 4 errori per superarlo; al 5° errore finisce subito'
+    ],
+    pt: [
+      'Toque as casas alternando números e letras: «1 → A → 2 → B → …»',
+      'Siga até 13 e L',
+      'Conclua ligando as 25 casas com no máximo 4 erros; o 5º erro elimina na hora'
     ]},
   'visual_crowding_acuity': {
     zh: [
@@ -6122,6 +8362,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Responde solo qué letra hay justo en el centro',
       'Las letras distractoras de los lados se van juntando cada vez más, y cuanto más juntas, más difícil es distinguirlas',
       'En Normal: superas el nivel si aciertas al menos 6 de 8 preguntas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Rispondi solo a questo: qual è la lettera al centro?',
+      'Le lettere ai lati si stringono sempre più vicine e diventa sempre più difficile leggerle',
+      'In Normale: almeno 6 risposte giuste su 8 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Responda só qual é a letra bem no meio',
+      'As letras distratoras dos lados se juntam cada vez mais, e fica mais difícil de ler',
+      'No Normal: acerte pelo menos 6 de 8 questões para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'visual_search': {
     zh: [
@@ -6149,6 +8399,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una pantalla llena de distractores hay uno diferente de los demás',
       'Encúentralo de un vistazo y tócalo',
       'En Normal: superas el nivel si encuentras el objetivo en al menos 6 de 8 rondas; cada ronda dura 8 segundos y un toque erróneo resta 1,2 segundos; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'In una schermata piena di distrattori uno è diverso dagli altri',
+      'Individualo e toccalo',
+      'In Normale: almeno 6 manche riuscite su 8 per superarlo; ogni manche dà 8 secondi e un tocco sbagliato ne fa perdere 1.2; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Numa tela cheia de distratores há um que é diferente dos outros',
+      'Ache-o de relance e toque nele',
+      'No Normal: ache pelo menos 6 em 8 rodadas para concluir; 8 segundos por rodada, erro custa 1.2 segundos; o número de questões e a meta sobem com a dificuldade'
     ]},
   'visual_search_conjunction': {
     zh: [
@@ -6176,6 +8436,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El objetivo debe coincidir en «forma + color» a la vez',
       'Los distractores solo comparten una de las dos características, así que si miras solo una, te equivocarás',
       'En Normal: superas el nivel si aciertas al menos 5 de 6 rondas; cada ronda dura 9 segundos y un toque erróneo resta 1,5 segundos; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'L’obiettivo deve corrispondere per «forma + colore», entrambi i tratti insieme',
+      'Ogni distrattore ne rispetta solo uno dei due — così, guardandone uno solo, sbagli',
+      'In Normale: almeno 5 manche riuscite su 6 per superarlo; ogni manche dà 9 secondi e un tocco sbagliato ne fa perdere 1.5; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'O objetivo precisa combinar «forma + cor» ao mesmo tempo',
+      'Cada distrator tem só uma das duas — então olhar só uma característica leva ao erro',
+      'No Normal: acerte pelo menos 5 de 6 rodadas para concluir; 9 segundos por rodada, erro custa 1.5 segundos; o número de questões e a meta sobem com a dificuldade'
     ]},
   'wisconsin_card_sorting': {
     zh: [
@@ -6203,6 +8473,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Clasifica las cartas en montones según una regla oculta',
       'La regla es una de estas tres: «color / forma / cantidad»; los tres rasgos de los montones de referencia corresponden justo a tres cartas',
       'Tras 4 aciertos seguidos, la regla cambia sin avisar: adáptate'
+    ],
+    it: [
+      'Ordina le carte in pile seguendo una regola nascosta',
+      'La regola è una tra «colore / forma / quantità», e le tre pile di riferimento mostrano proprio uno di questi tre tratti',
+      'Dopo 4 risposte giuste di fila la regola cambia di nascosto — devi adeguarti'
+    ],
+    pt: [
+      'Separe as cartas em pilhas segundo uma regra escondida',
+      'A regra é uma entre «cor / forma / quantidade», e as três pilhas de referência correspondem exatamente a três cartas',
+      'Depois de 4 acertos seguidos a regra muda sem aviso — acompanhe a troca'
     ]},
   'word_pair_associate_memory': {
     zh: [
@@ -6230,6 +8510,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memoriza primero 6 parejas de palabras',
       'Después te dan una palabra; elige de memoria su pareja',
       'En Normal: superas el nivel si aciertas al menos 5 de 6 preguntas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Memorizza prima 6 coppie di parole',
+      'Poi compare una parola: scegli a memoria il suo compagno',
+      'In Normale: almeno 5 risposte giuste su 6 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Primeiro memorize 6 pares de palavras',
+      'Depois é dada uma palavra e você escolhe o par dela de memória',
+      'No Normal: acerte pelo menos 5 de 6 questões para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'affix_factory': {
     zh: [
@@ -6257,6 +8547,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra una raíz y su significado en chino',
       'Añade a la raíz el afijo correcto (prefijo o sufijo) para formar la palabra que corresponde al significado',
       'En Normal: superas el nivel si aciertas al menos 6 de 8 preguntas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Sullo schermo compaiono una radice e la sua spiegazione in cinese',
+      'Aggiungi alla radice l’affisso giusto (prefisso o suffisso) per formare la parola che corrisponde al significato',
+      'In Normale: almeno 6 risposte giuste su 8 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'A tela mostra uma raiz e o significado em chinês',
+      'Junte à raiz o afixo certo (prefixo ou sufixo) para formar a palavra que bate com o significado',
+      'No Normal: acerte pelo menos 6 de 8 questões para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'anagram_definition': {
     zh: [
@@ -6284,6 +8584,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra el significado en chino de una palabra',
       'Toca las letras en orden para escribir la palabra correspondiente',
       'Superas el nivel si aciertas al menos 4 de 6 preguntas; cada pregunta tiene cuenta atrás y un toque erróneo resta 3 segundos'
+    ],
+    it: [
+      'Sullo schermo compare una definizione in cinese',
+      'Tocca le lettere in ordine e componi la parola corrispondente',
+      '6 domande: almeno 4 giuste per superarlo; ognuna ha un conto alla rovescia e un tocco sbagliato costa 3 secondi'
+    ],
+    pt: [
+      'A tela mostra um significado em chinês',
+      'Toque as letras em ordem para montar a palavra correspondente',
+      'Acerte pelo menos 4 de 6 para concluir; cada questão tem contagem regressiva, e erro custa 3 segundos'
     ]},
   'category_fluency': {
     zh: [
@@ -6311,6 +8621,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Enumera palabras de una misma categoría dentro del tiempo límite',
       'Escríbelas y pulsa Intro para enviarlas; las repetidas y las que no están en el diccionario no puntúan',
       'Superas el nivel si reúnes al menos 8 palabras válidas en total entre las 4 categorías'
+    ],
+    it: [
+      'Elenca parole della stessa categoria prima che scada il tempo',
+      'Scrivile e premi invio — i doppioni e le parole fuori elenco non danno punti',
+      'Elenca almeno 8 parole valide in 4 categorie per superarlo'
+    ],
+    pt: [
+      'Liste palavras da mesma categoria dentro do tempo',
+      'Digite e pressione Enter para enviar — repetidas e palavras fora do dicionário não contam',
+      'Conclua listando pelo menos 8 palavras válidas nas 4 categorias'
     ]},
   'chalk_and_talk': {
     zh: [
@@ -6338,6 +8658,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Doble tarea: di en voz alta la categoría de cada palabra y, cuando el cursor pise ✦, escribe la palabra',
       'Si aciertas al decirlo, +2; si fallas, −2; si escribes en el momento justo, +1; si te desfasas, −1',
       'Superas el nivel si alcanzas el umbral de esta dificultad (8 / 12 / 16) y escribes bien al menos 3 veces'
+    ],
+    it: [
+      'Doppio compito: giudica la categoria della parola (a voce) e scrivi quando il cursore centra ✦',
+      'Giudizio giusto +2, sbagliato −2; scrittura a segno +1, fuori tempo −1',
+      'Si supera raggiungendo la soglia di punteggio di questo livello (8 / 12 / 16 a seconda della difficoltà) con almeno 3 scritture riuscite'
+    ],
+    pt: [
+      'Tarefa dupla: julgue a categoria da palavra (falando) e, quando o cursor acertar o ✦, escreva (anotando)',
+      'Acerto falado +2, erro falado −2; acerto escrito +1, erro escrito −1',
+      'Conclua atingindo a pontuação mínima desta dificuldade (8 / 12 / 16 conforme a dificuldade) e escrevendo pelo menos 3 vezes'
     ]},
   'chimp_test': {
     zh: [
@@ -6365,6 +8695,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Los números aparecen en posiciones distintas; toca primero el 1',
       'En cuanto toques el 1, todos los números se ocultan, pero aun así debes tocarlos en orden ascendente',
       'Superas el nivel si completas todos los niveles de esta dificultad (5 / 7 / 9 niveles, empezando con 4 números); un fallo te quita una vida y, si te quedas sin vidas, pierdes'
+    ],
+    it: [
+      'I numeri compaiono sparsi in punti diversi: inizia toccando 1',
+      'Appena tocchi 1 tutti i numeri si nascondono, ma devi comunque completarli in ordine crescente',
+      'Si supera completando le manche del proprio livello (5 / 7 / 9 a seconda della difficoltà, partendo da 4 numeri); un tocco sbagliato costa una vita e, finite le vite, hai perso'
+    ],
+    pt: [
+      'Os números aparecem em posições diferentes; você começa tocando o 1',
+      'Ao tocar o 1, todos os números somem — mesmo assim, toque todos em ordem crescente',
+      'Conclua passando os níveis desta dificuldade (5 / 7 / 9, começando com 4 números); erro custa uma vida, e sem vidas você falha'
     ]},
   'cognate_catch': {
     zh: [
@@ -6392,6 +8732,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra un par de palabras',
       'Decide si son cognadas, es decir, si vienen de la misma raíz antigua',
       'En Normal: superas el nivel si aciertas al menos 8 de 12 preguntas; tras cada respuesta verás una breve nota etimológica; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Compare una coppia di parole',
+      'Decidi se sono imparentate (se derivano dalla stessa radice antica)',
+      'In Normale: almeno 8 risposte giuste su 12 per superarlo, e dopo ogni risposta arriva una breve nota etimologica; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'A tela mostra um par de palavras',
+      'Julgue se são cognatas (se vêm da mesma raiz antiga)',
+      'No Normal: acerte pelo menos 8 de 12 questões para concluir; depois de cada resposta aparece uma nota sobre a etimologia; o número de questões e a meta sobem com a dificuldade'
     ]},
   'consonant_reconstruct': {
     zh: [
@@ -6419,6 +8769,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Las vocales de la palabra se sustituyen por guiones bajos',
       'Con el esqueleto de consonantes que queda y una pista en chino, reconstruye la palabra completa',
       'Superas el nivel si reconstruyes las 6 palabras; cada error o salto te quita una vida y, si te quedas sin vidas, pierdes'
+    ],
+    it: [
+      'Tutte le vocali della parola sono sostituite da un underscore',
+      'Con lo scheletro consonantico e l’indizio in cinese ricostruisci la parola intera',
+      'Ripristina tutte e 6 le parole per superarlo; una risposta sbagliata o un salto costa una vita e, finite le vite, hai perso'
+    ],
+    pt: [
+      'Todas as vogais da palavra viraram sublinhados',
+      'Com o esqueleto de consoantes que sobra e a dica em chinês, reconstrua a palavra inteira',
+      'Conclua reconstruindo as 6 palavras; erro ou pular custa uma vida, e sem vidas você falha'
     ]},
   'context_clues': {
     zh: [
@@ -6446,6 +8806,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Lee una frase de ejemplo en inglés',
       'Deduce por el contexto el significado de la palabra desconocida; elige una de las cuatro opciones',
       'En Normal: superas el nivel si aciertas al menos 8 de 10 preguntas; si fallas 3, pierdes; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Leggi una frase di esempio in inglese',
+      'Deduci dal contesto il significato della parola sconosciuta: quattro opzioni',
+      'In Normale: almeno 8 risposte giuste su 10 per superarlo; con 3 errori hai perso; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Leia uma frase de exemplo em inglês',
+      'Deduza pelo contexto o sentido da palavra desconhecida, entre quatro opções',
+      'No Normal: acerte pelo menos 8 de 10 questões para concluir; 3 erros e você falha; o número de questões e a meta sobem com a dificuldade'
     ]},
   'conundrum_anagram': {
     zh: [
@@ -6473,6 +8843,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Lee un acertijo en inglés y adivina una palabra',
       'Si te atascas, puedes ver las letras desordenadas (anagrama) como pista',
       'En Normal: superas el nivel si aciertas al menos 5 de 6 acertijos; si fallas 3 veces o te rindes repetidamente, pierdes; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Leggi un indovinello in inglese e indovina la parola che descrive',
+      'Se ti blocchi puoi sbirciare l’anagramma come aiuto',
+      'In Normale: almeno 5 indovinelli risolti su 6 per superarlo; 3 errori o ripetute rinunce e hai perso; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Leia uma charada em inglês e adivinhe uma palavra',
+      'Se travar, pode ver as letras embaralhadas (anagrama) como dica',
+      'No Normal: acerte pelo menos 5 de 6 charadas para concluir; 3 erros ou desistir repetidamente e você falha; o número de questões e a meta sobem com a dificuldade'
     ]},
   'crossword': {
     zh: [
@@ -6500,6 +8880,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un minicrucigrama de 5×5; elige palabras del diccionario según las pistas',
       'Rellena cada fila una a una',
       'El secreto: las cinco primeras palabras se leen tanto en horizontal como en vertical (un cuadrado de palabras)'
+    ],
+    it: [
+      'Un mini cruciverba 5×5: scegli le parole dall’elenco in base alle definizioni',
+      'Riempi le righe una alla volta',
+      'Il segreto: le prime cinque parole valgono sia in orizzontale sia in verticale (un quadrato di parole)'
+    ],
+    pt: [
+      'Palavras cruzadas mini 5×5: escolha palavras do banco pelas pistas',
+      'Preencha linha por linha até completar',
+      'O segredo: as cinco primeiras palavras formam palavras tanto na horizontal quanto na vertical (um quadrado de palavras)'
     ]},
   'cryptogram': {
     zh: [
@@ -6527,6 +8917,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Todo el texto está cifrado con un desplazamiento César (cada letra se mueve varias posiciones)',
       'Usando las correspondencias ya reveladas entre texto cifrado y texto claro, descifra el resto',
       'En Normal: superas el nivel si resuelves al menos 6 de 8 niveles; si fallas 3, pierdes; cada correspondencia «cifrado → claro» que reveles resta 30 puntos; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Tutto il testo è cifrato con uno scarto di Cesare (ogni lettera si sposta di un certo numero di posizioni)',
+      'Sfrutta le corrispondenze già svelate per decifrare il resto',
+      'In Normale: almeno 6 manche risolte su 8 per superarlo; con 3 errori hai perso; ogni corrispondenza «cifrato→chiaro» svelata costa 30 punti; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'O texto inteiro está cifrado com deslocamento de César (cada letra anda algumas posições)',
+      'Usando o mapa de texto claro já revelado, decifre o resto do texto cifrado',
+      'No Normal: resolva pelo menos 6 de 8 níveis para concluir; 3 erros e você falha; cada mapa «cifra→claro» revelado custa 30 pontos; o número de questões e a meta sobem com a dificuldade'
     ]},
   'definition_dash': {
     zh: [
@@ -6554,6 +8954,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Elige la definición contrarreloj: la partida entera dura 60 segundos',
       'Cuanto más rápido respondas, más puntos; al responder pasa de inmediato a la siguiente pregunta',
       'En Normal: superas el nivel si aciertas al menos 8 preguntas; si fallas 3 o se acaba el tiempo, pierdes; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Scegli la definizione giusta contro un cronometro da 60 secondi',
+      'Più rispondi in fretta, più fai punteggio; appena risposto arriva la domanda successiva',
+      'In Normale: almeno 8 risposte giuste per superarlo; con 3 errori o col tempo esaurito hai perso; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Escolha o significado dentro do tempo; a partida inteira tem 60 segundos',
+      'Quanto mais rápido, mais pontos; ao responder, a próxima questão já entra',
+      'No Normal: acerte pelo menos 8 questões para concluir; 3 erros ou tempo esgotado e você falha; o número de questões e a meta sobem com a dificuldade'
     ]},
   'etymology_origin': {
     zh: [
@@ -6581,6 +8991,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra una palabra en inglés',
       'Adivina de qué lengua se tomó prestada',
       'Superas el nivel si aciertas al menos 8 preguntas en 60 segundos; cada error resta 3 segundos y con 4 errores pierdes'
+    ],
+    it: [
+      'Compare una parola inglese',
+      'Indovina da quale lingua è stata presa in prestito',
+      'Almeno 8 risposte giuste entro 60 secondi per superarlo; una risposta sbagliata costa 3 secondi e con 4 errori hai perso'
+    ],
+    pt: [
+      'A tela mostra uma palavra em inglês',
+      'Adivinhe de qual língua ela foi emprestada',
+      'Conclua acertando pelo menos 8 questões em 60 segundos; erro custa 3 segundos, e 4 erros eliminam'
     ]},
   'etymon_oddball': {
     zh: [
@@ -6608,6 +9028,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra cuatro palabras',
       'Elige la que no pertenece a la misma familia de raíces',
       'El número de rondas cambia con la dificultad (8 en Normal); superas el nivel si aciertas alrededor del 60 %'
+    ],
+    it: [
+      'Compaiono quattro parole',
+      'Trova l’intruso: quello la cui radice non appartiene alla stessa famiglia',
+      'Il numero di manche cambia con la difficoltà (8 in Normale); circa sei giuste su dieci per superarlo'
+    ],
+    pt: [
+      'A tela mostra quatro palavras',
+      'Escolha a intrusa, a que «não é da mesma família de raiz»',
+      'O número de rodadas varia com a dificuldade (Normal: 8); acerte cerca de sessenta por cento para concluir'
     ]},
   'find_word': {
     zh: [
@@ -6635,6 +9065,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En un tablero de letras de 6×6 hay palabras escondidas del diccionario',
       'Toca las letras en orden para formarlas',
       'Superas el nivel si encuentras al menos 5 en 60 segundos'
+    ],
+    it: [
+      'Nella griglia di lettere 6×6 sono nascoste le parole dell’elenco',
+      'Tocca le lettere in sequenza e componile',
+      'Trova almeno 5 parole entro 60 secondi per superarlo'
+    ],
+    pt: [
+      'Um quadro de letras 6×6 esconde palavras do banco',
+      'Toque as letras em ordem para montá-las',
+      'Conclua achando pelo menos 5 em 60 segundos'
     ]},
   'grammar_police': {
     zh: [
@@ -6662,6 +9102,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cada frase tiene una palabra mal usada',
       'Señálala; si la frase no tiene ningún error, toca «Sin errores»',
       'Superas el nivel si aciertas al menos 5 de 8 preguntas; un toque erróneo resta 3 segundos'
+    ],
+    it: [
+      'Ogni frase contiene una parola usata in modo sbagliato',
+      'Individua quella parola; se la frase invece è corretta, tocca «nessun errore»',
+      '8 domande: almeno 5 giuste per superarlo; un tocco sbagliato costa 3 secondi'
+    ],
+    pt: [
+      'Em cada frase há uma palavra usada errado',
+      'Aponte-a; se a frase estiver certa, toque em «sem erro»',
+      'Conclua acertando pelo menos 5 de 8; erro custa 3 segundos'
     ]},
   'grammar_sort': {
     zh: [
@@ -6689,6 +9139,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Te dan un grupo de palabras',
       'Clasifícalas en cuatro cajas: «sustantivo / verbo / adjetivo / adverbio»',
       'En Normal: superas el nivel si clasificas bien al menos 12 de 16 palabras; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Compare un gruppo di parole',
+      'Smistale in quattro contenitori: «nome / verbo / aggettivo / avverbio»',
+      'In Normale: almeno 12 parole classificate bene su 16 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'É dado um conjunto de palavras',
+      'Separe-as em quatro caixas: «substantivo / verbo / adjetivo / advérbio»',
+      'No Normal: classifique corretamente pelo menos 12 de 16 palavras para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'letter_bridge': {
     zh: [
@@ -6716,6 +9176,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'A una palabra le falta una letra',
       'Elige entre las cuatro opciones la letra que falta',
       'Superas el nivel si aciertas al menos 5 de 8 preguntas; un toque erróneo resta 2 segundos'
+    ],
+    it: [
+      'A una parola manca una lettera',
+      'Scegli tra le quattro candidate quella che manca',
+      '8 domande: almeno 5 giuste per superarlo; un tocco sbagliato costa 2 secondi'
+    ],
+    pt: [
+      'Falta uma letra na palavra',
+      'Complete a que falta entre as quatro opções',
+      'Conclua acertando pelo menos 5 de 8; erro custa 2 segundos'
     ]},
   'letter_cancellation': {
     zh: [
@@ -6743,6 +9213,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En el tablero de letras hay letras objetivo repartidas',
       'Táchalas una a una; si se te pasa alguna, pierdes tiempo restante, y un toque erróneo resta 3 segundos',
       'Superas el nivel si completas 3 tableros'
+    ],
+    it: [
+      'Nella griglia di lettere sono sparse le lettere bersaglio indicate',
+      'Cancellale una per una; quelle mancate ti erodono il tempo rimasto, un tocco sbagliato costa 3 secondi netti',
+      'Completa 3 tabelloni per superarlo'
+    ],
+    pt: [
+      'No quadro de letras estão espalhadas as letras-objetivo indicadas',
+      'Risque uma a uma; as esquecidas descontam do tempo restante, e erro custa 3 segundos na hora',
+      'Conclua riscando 3 quadros inteiros'
     ]},
   'letter_frequency_scan': {
     zh: [
@@ -6770,6 +9250,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En la pantalla hay una serie de letras',
       'Cuenta cuántas veces aparece una letra concreta',
       'Superas el nivel si aciertas al menos 5 de 8 preguntas'
+    ],
+    it: [
+      'Sullo schermo compare una serie di lettere',
+      'Conta quante volte compare una certa lettera',
+      '8 domande: almeno 5 giuste per superarlo'
+    ],
+    pt: [
+      'Uma sequência de letras na tela',
+      'Conte quantas vezes uma certa letra aparece',
+      'Conclua acertando pelo menos 5 de 8'
     ]},
   'letter_grid_swapper': {
     zh: [
@@ -6797,6 +9287,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una cuadrícula de 3×3 hay un grupo de letras',
       'Toca dos letras para intercambiar sus posiciones',
       'Superas el nivel si ordenas cada fila para formar la palabra objetivo; si te quedas sin jugadas, pierdes'
+    ],
+    it: [
+      'In una griglia 3×3 è disposto un gruppo di lettere',
+      'Tocca due lettere per scambiarle di posto',
+      'Metti ogni riga nella parola obiettivo per superarlo; finite le mosse hai perso'
+    ],
+    pt: [
+      'Uma grade 3×3 traz um conjunto de letras',
+      'Toque duas letras para trocá-las de lugar',
+      'Conclua deixando cada linha com a palavra-alvo; se as jogadas acabarem, você falha'
     ]},
   'missing_vowels': {
     zh: [
@@ -6824,6 +9324,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Las vocales de la palabra han desaparecido',
       'Rellénalas en orden',
       'El número de preguntas y el mínimo para superar cambian con la dificultad; necesitas alrededor del 70 % para superar el nivel'
+    ],
+    it: [
+      'Tutte le vocali della parola sono state tolte',
+      'Rimettile al loro posto, nell’ordine giusto',
+      'Il numero di domande e la soglia per superarlo cambiano con la difficoltà (circa il 70%)'
+    ],
+    pt: [
+      'As vogais da palavra foram todas esvaziadas',
+      'Reponha-as em ordem',
+      'O número de questões e a meta variam com a dificuldade (cerca de setenta por cento de acertos para concluir)'
     ]},
   'one_letter_shift': {
     zh: [
@@ -6851,6 +9361,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dos palabras se diferencian en una sola letra',
       'Señala contrarreloj la posición que hay que cambiar',
       'Superas el nivel si aciertas al menos 5 de 8 preguntas'
+    ],
+    it: [
+      'Due parole differiscono per una sola lettera',
+      'Individua entro il tempo la posizione che va cambiata',
+      '8 domande: almeno 5 giuste per superarlo'
+    ],
+    pt: [
+      'Duas palavras diferem em só uma letra',
+      'Toque a posição que precisa ser trocada, dentro do tempo',
+      'Conclua acertando pelo menos 5 de 8'
     ]},
   'oxymoron_hunt': {
     zh: [
@@ -6878,6 +9398,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra cuatro combinaciones de palabras',
       'Elige la que es contradictoria en sí misma (por ejemplo, «silencio ensordecedor»)',
       'Superas el nivel si aciertas al menos 4 de 6 preguntas'
+    ],
+    it: [
+      'Compaiono quattro espressioni',
+      'Scegli quella che si contraddice (per esempio «silenzio assordante»)',
+      '6 domande: almeno 4 giuste per superarlo'
+    ],
+    pt: [
+      'A tela mostra quatro combinações',
+      'Escolha a que se contradiz (por exemplo, «silêncio ensurdecedor»)',
+      'Conclua acertando pelo menos 4 de 6'
     ]},
   'palindrome_builder': {
     zh: [
@@ -6905,6 +9435,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra un grupo de letras',
       'Con ellas forma un palíndromo (que se lee igual al derecho y al revés)',
       'Superas el nivel si resuelves al menos 4 de 6 preguntas'
+    ],
+    it: [
+      'Viene dato un gruppo di lettere',
+      'Disponile a formare un palindromo (che si legge uguale da destra e da sinistra)',
+      'Risolvi almeno 4 domande su 6 per superarlo'
+    ],
+    pt: [
+      'A tela mostra um conjunto de letras',
+      'Com elas, monte um palíndromo (que se lê igual de trás para frente)',
+      'Conclua resolvendo pelo menos 4 de 6'
     ]},
   'pangram_sprint': {
     zh: [
@@ -6932,6 +9472,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'A un pangrama le faltan varias letras',
       'Elige de la A a la Z las que faltan y colócalas',
       'Superas el nivel si aciertas al menos 4 de 6 preguntas'
+    ],
+    it: [
+      'A un pangramma sono state tolte alcune lettere',
+      'Scegli tra la A e la Z quelle che mancano e rimettile a posto',
+      '6 domande: almeno 4 giuste per superarlo'
+    ],
+    pt: [
+      'Faltam algumas letras num pangrama',
+      'Escolha de A a Z as que faltam e reponha',
+      'Conclua acertando pelo menos 4 de 6'
     ]},
   'portmanteau_split': {
     zh: [
@@ -6959,6 +9509,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra una palabra fusionada (por ejemplo, brunch)',
       'Elige de qué dos palabras está formada',
       'Superas el nivel si aciertas al menos 4 de 6 preguntas'
+    ],
+    it: [
+      'Compare una parola macedonia (per esempio brunch)',
+      'Scegli da quali due parole è nata',
+      '6 domande: almeno 4 giuste per superarlo'
+    ],
+    pt: [
+      'A tela mostra uma palavra-mistura (por exemplo, brunch)',
+      'Escolha de quais duas palavras ela é feita',
+      'Conclua acertando pelo menos 4 de 6'
     ]},
   'rhyme_master': {
     zh: [
@@ -6986,6 +9546,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra una palabra objetivo',
       'Elige entre cuatro la palabra que rima con ella',
       'El número de preguntas cambia con la dificultad (8 en Normal); superas el nivel si aciertas alrededor del 75 %'
+    ],
+    it: [
+      'Compare una parola bersaglio',
+      'Su quattro, scegli quella che fa rima con lei',
+      'Il numero di domande cambia con la difficoltà (8 in Normale); circa tre quarti di risposte giuste per superarlo'
+    ],
+    pt: [
+      'A tela mostra uma palavra-alvo',
+      'Entre quatro opções, escolha a que rima com ela',
+      'O número de questões varia com a dificuldade (Normal: 8); acerte cerca de setenta e cinco por cento para concluir'
     ]},
   'semantic_association': {
     zh: [
@@ -7013,6 +9583,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra una palabra pista',
       'Elige entre las opciones la palabra asociada más cercana',
       'El número de preguntas cambia con la dificultad (7 / 10 / 13); superas el nivel si aciertas alrededor del 70 %'
+    ],
+    it: [
+      'Compare una parola indizio',
+      'Tra i candidati scegli il compagno legato a lei più strettamente',
+      'Il numero di domande dipende dalla difficoltà (7 / 10 / 13); circa il 70% di risposte giuste per superarlo'
+    ],
+    pt: [
+      'A tela mostra uma palavra-chave',
+      'Entre as opções, escolha a palavra parceira mais ligada a ela',
+      'O número de questões varia com a dificuldade (7 / 10 / 13); acerte cerca de setenta por cento para concluir'
     ]},
   'semantic_distance': {
     zh: [
@@ -7040,6 +9620,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra una palabra ancla y dos palabras candidatas',
       'Decide cuál está más cerca de la palabra ancla en significado',
       'El número de preguntas cambia con la dificultad (7 / 10 / 13); superas el nivel si aciertas alrededor del 70 %'
+    ],
+    it: [
+      'Compaiono una parola ancora e due parole candidate',
+      'Decidi quale delle due si avvicina di più all’ancora come significato',
+      'Il numero di domande dipende dalla difficoltà (7 / 10 / 13); circa il 70% di risposte giuste per superarlo'
+    ],
+    pt: [
+      'A tela mostra uma palavra-âncora e duas candidatas',
+      'Julgue qual delas está mais perto da âncora em sentido',
+      'O número de questões varia com a dificuldade (7 / 10 / 13); acerte cerca de setenta por cento para concluir'
     ]},
   'semantic_link': {
     zh: [
@@ -7067,6 +9657,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una cadena semántica en la que cada eslabón encaja con el siguiente',
       'En cada paso, elige la palabra que continúa la cadena',
       'Superas el nivel si completas toda la cadena de 6 palabras; si te quedas sin vidas, pierdes'
+    ],
+    it: [
+      'Una catena semantica procede anello dopo anello',
+      'Ogni volta scegli la parola che aggancia l’anello successivo',
+      'Completa tutta la catena di 6 parole per superarlo; esaurite le vite hai perso'
+    ],
+    pt: [
+      'Uma corrente semântica em que cada elo puxa o outro',
+      'A cada passo escolha a palavra que encaixa no elo seguinte',
+      'Conclua ligando a corrente inteira de 6 palavras; se as vidas acabarem, você falha'
     ]},
   'sentence_unscramble': {
     zh: [
@@ -7094,6 +9694,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 palabras aparecen desordenadas',
       'Tócalas una a una en el orden correcto de la frase',
       'En Normal: superas el nivel si aciertas al menos 4 de 5 frases; si fallas 3, pierdes; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      '6 parole arrivano in ordine sparso',
+      'Toccale una dopo l’altra per rimetterle nell’ordine giusto della frase',
+      'In Normale: almeno 4 frasi giuste su 5 per superarlo; con 3 errori hai perso; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      '6 palavras estão fora de ordem',
+      'Toque-as de volta uma a uma na ordem correta',
+      'No Normal: acerte pelo menos 4 de 5 frases para concluir; 3 erros e você falha; o número de questões e a meta sobem com a dificuldade'
     ]},
   'silent_letter_search': {
     zh: [
@@ -7121,6 +9731,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una cuadrícula de letras se esconde una letra muda',
       'Toca esa letra muda',
       'En Normal: superas el nivel si aciertas al menos 7 de 10 preguntas; si fallas 3, pierdes; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'In una griglia di lettere si nasconde una lettera muta',
+      'Tocca la lettera che non si pronuncia',
+      'In Normale: almeno 7 risposte giuste su 10 per superarlo; con 3 errori hai perso; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Um quadro de letras esconde uma letra muda',
+      'Toque essa letra muda',
+      'No Normal: acerte pelo menos 7 de 10 questões para concluir; 3 erros e você falha; o número de questões e a meta sobem com a dificuldade'
     ]},
   'spelling_sprint': {
     zh: [
@@ -7148,6 +9768,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mira el significado en chino',
       'Escribe en 60 segundos la palabra en inglés correspondiente',
       'En Normal: superas el nivel si aciertas al menos 8 preguntas; si se acaba el tiempo o fallas 3, pierdes; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Guarda la definizione in cinese',
+      'Scrivi la parola inglese corrispondente entro 60 secondi',
+      'In Normale: almeno 8 risposte giuste per superarlo; si perde anche col tempo scaduto o con 3 errori; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Olhando o significado em chinês',
+      'Digite a palavra em inglês correspondente em 60 segundos',
+      'No Normal: acerte pelo menos 8 questões para concluir; tempo esgotado ou 3 erros e você falha; o número de questões e a meta sobem com a dificuldade'
     ]},
   'spoonerism_solver': {
     zh: [
@@ -7175,6 +9805,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spoonerismo: intercambia las consonantes iniciales de dos palabras',
       'Elige el par de palabras que resulta de ese intercambio',
       'El número de preguntas cambia con la dificultad (6 en Normal); superas el nivel si aciertas alrededor del 70 %'
+    ],
+    it: [
+      'Spoonerismo: si scambiano i suoni iniziali di due parole',
+      'Scegli la coppia che si ottiene dopo lo scambio',
+      'Il numero di domande cambia con la difficoltà (6 in Normale); circa sette giuste su dieci per superarlo'
+    ],
+    pt: [
+      'Spoonerismo: troque as consoantes iniciais de duas palavras',
+      'Escolha o par de palavras que resulta da troca',
+      'O número de questões varia com a dificuldade (Normal: 6); acerte cerca de setenta por cento para concluir'
     ]},
   'story_builder': {
     zh: [
@@ -7202,6 +9842,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varias frases desordenadas hablan de lo mismo',
       'Reconstruye la historia completa ordenando los fragmentos según «lo que ocurrió antes y después»',
       'Superas el nivel si completas 3 historias; si fallas 3 veces, pierdes'
+    ],
+    it: [
+      'Alcune frasi della stessa storia arrivano in ordine sparso',
+      'Ricollegale sezione per sezione, secondo l’ordine in cui sono accadute le cose, fino alla storia completa',
+      'Ricostruisci 3 storie per superarlo; 3 collegamenti sbagliati e hai perso'
+    ],
+    pt: [
+      'Várias frases foram embaralhadas; todas falam da mesma história',
+      'Reencaixe os trechos pela «ordem em que aconteceram» até a história ficar completa',
+      'Conclua montando 3 histórias; 3 encaixes errados e você falha'
     ]},
   'syllable_stack': {
     zh: [
@@ -7229,6 +9879,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra una pista en chino y un grupo de sílabas desordenadas',
       'Apila las sílabas en el orden correcto para formar una palabra en inglés',
       'Superas el nivel si aciertas las 6 palabras; si fallas 3 veces, pierdes'
+    ],
+    it: [
+      'Compaiono un indizio in cinese e una serie di sillabe mescolate',
+      'Impila le sillabe nell’ordine giusto per comporre la parola inglese',
+      'Componi tutte e 6 le parole per superarlo; 3 impilamenti sbagliati e hai perso'
+    ],
+    pt: [
+      'A tela mostra uma dica em chinês e um conjunto de sílabas embaralhadas',
+      'Empilhe as sílabas na ordem certa para formar uma palavra em inglês',
+      'Conclua acertando as 6 palavras; 3 empilhamentos errados e você falha'
     ]},
   'typing_speed': {
     zh: [
@@ -7256,6 +9916,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En la pantalla hay una frase; cópiala',
       'El sistema calcula en tiempo real tus WPM (palabras por minuto) y tu precisión',
       'Superas el nivel si escribes las 5 frases en menos de 25 segundos cada una y tu precisión supera el 90 %'
+    ],
+    it: [
+      'Sullo schermo compare una frase: ricopiala esattamente',
+      'Il sistema conta in tempo reale le tue WPM (parole al minuto) e la precisione',
+      'Si supera completando tutte e 5 le frasi entro 25 secondi l’una con una precisione del 90% o più'
+    ],
+    pt: [
+      'Uma frase na tela; digite copiando exatamente',
+      'O sistema mede em tempo real seu WPM (palavras por minuto) e a precisão',
+      'Conclua datilografando as 5 frases em até 25 segundos cada e com precisão acima de 90%'
     ]},
   'verbal_analogies': {
     zh: [
@@ -7283,6 +9953,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pregunta es «A es a B como C es a ?»',
       'Elige entre las cuatro opciones la que mantiene la misma relación',
       'Superas el nivel si aciertas al menos 6 de 8 preguntas; si fallas 3, pierdes'
+    ],
+    it: [
+      'La traccia è «A sta a B come C sta a ?»',
+      'Tra quattro candidati scegli quello che chiude bene la relazione',
+      '8 domande: almeno 6 giuste per superarlo; con 3 errori hai perso'
+    ],
+    pt: [
+      'A questão é «A está para B assim como C está para ?»',
+      'Entre quatro opções, escolha a que mantém a mesma relação',
+      'Conclua acertando pelo menos 6 de 8; 3 erros e você falha'
     ]},
   'vocabulary_builder': {
     zh: [
@@ -7310,6 +9990,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Te dan el significado en chino y la categoría gramatical',
       'Entre las palabras derivadas de la misma raíz, elige la correcta (fíjate en prefijos y sufijos)',
       'Superas el nivel si aciertas al menos 6 de 8 preguntas; si fallas 3, pierdes'
+    ],
+    it: [
+      'Compaiono una definizione in cinese e la parte del discorso',
+      'Tra i derivati della stessa radice scegli quello giusto (devi distinguere prefissi e suffissi)',
+      '8 domande: almeno 6 giuste per superarlo; con 3 errori hai perso'
+    ],
+    pt: [
+      'É dado o significado em chinês e a classe gramatical',
+      'Entre os derivados da mesma raiz, escolha a palavra certa (é preciso distinguir prefixo e sufixo)',
+      'Conclua acertando pelo menos 6 de 8; 3 erros e você falha'
     ]},
   'vowel_reconstruct': {
     zh: [
@@ -7337,6 +10027,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Las vocales de la palabra se han desplazado varias posiciones dentro de AEIOU',
       'Activa las vocales y gíralas posición a posición hasta devolverlas a su sitio',
       'El número de preguntas depende de la dificultad (Fácil 4 / Normal 6 / Difícil 8); superas el nivel si restauras al menos el mínimo exigido (3 / 5 / 7) palabras'
+    ],
+    it: [
+      'Le vocali della parola sono state spostate tutte di un certo numero di posti dentro AEIOU',
+      'Tocca una vocale per farla tornare indietro un passo alla volta',
+      'Le manche dipendono dalla difficoltà (4 in Facile / 6 in Normale / 8 in Difficile); ripristinane 3 / 5 / 7 per superarlo'
+    ],
+    pt: [
+      'As vogais da palavra foram todas deslocadas algumas casas dentro de AEIOU',
+      'Acenda as vogais e gire cada uma casa por casa até a posição certa',
+      'O número de questões varia com a dificuldade (Fácil 4 / Normal 6 / Difícil 8); conclua restaurando até a meta (3 / 5 / 7)'
     ]},
   'word_association_recall': {
     zh: [
@@ -7364,6 +10064,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memoriza primero 6 pares de «palabra — palabra asociada»',
       'Después, de memoria, empareja cada palabra con su asociada',
       'Superas el nivel si recuerdas bien al menos 4 de 6'
+    ],
+    it: [
+      'Memorizza prima 6 coppie «parola — associato»',
+      'Poi, a memoria, riabbina ogni parola al suo associato',
+      'Almeno 4 risposte corrette su 6 per superarlo'
+    ],
+    pt: [
+      'Primeiro memorize 6 pares «palavra — palavra associada»',
+      'Depois, de memória, recase cada palavra com a sua associada',
+      'Conclua lembrando pelo menos 4 dos 6 pares'
     ]},
   'word_grid_connection': {
     zh: [
@@ -7391,6 +10101,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una cuadrícula de palabras de 4×4 hay varias palabras repartidas',
       'Toca dos palabras de significado parecido para formar una pareja',
       'Superas el nivel si completas 8 parejas; si fallas 5 veces, pierdes'
+    ],
+    it: [
+      'In una griglia di parole 4×4 sono sparse diverse parole',
+      'Tocca due parole di significato vicino per collegarle in coppia',
+      'Collega tutte le 8 coppie per superarlo; con 5 collegamenti sbagliati hai perso'
+    ],
+    pt: [
+      'Uma grade 4×4 de palavras traz várias palavras espalhadas',
+      'Toque duas palavras de sentido próximo para formar um par',
+      'Conclua ligando 8 pares; 5 ligações erradas e você falha'
     ]},
   'word_ladder': {
     zh: [
@@ -7418,6 +10138,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ve de la palabra inicial a la palabra objetivo',
       'En cada paso solo puedes cambiar una letra, y la palabra resultante debe existir en el diccionario',
       'Superas el nivel si llegas a la palabra objetivo dentro del límite de jugadas; si se te acaban las jugadas sin llegar, pierdes'
+    ],
+    it: [
+      'Vai dalla parola di partenza a quella di arrivo',
+      'A ogni passo puoi cambiare una sola lettera, e il risultato deve essere una parola vera del dizionario',
+      'Raggiungi la parola obiettivo entro il limite di mosse per superarlo; finite le mosse senza arrivarci, hai perso'
+    ],
+    pt: [
+      'Vá da palavra de partida até a palavra-alvo',
+      'A cada passo só pode trocar uma letra, e o resultado precisa ser uma palavra real do dicionário',
+      'Conclua chegando ao alvo dentro do limite de jogadas; se elas acabarem antes, você falha'
     ]},
   'word_ladder_step': {
     zh: [
@@ -7445,6 +10175,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cada pregunta muestra cuatro palabras candidatas',
       'Elige la que «solo cambia una letra y además es una palabra real»',
       'El número de preguntas cambia con la dificultad (10 en Normal); superas el nivel si no te quedas sin vidas; si te quedas sin vidas, pierdes'
+    ],
+    it: [
+      'Ogni domanda propone quattro parole candidate',
+      'Scegli quella che «cambia una sola lettera ed è essa stessa una parola reale»',
+      'Il numero di domande cambia con la difficoltà (10 in Normale); si supera senza esaurire le vite; esaurite le vite hai perso'
+    ],
+    pt: [
+      'Cada questão dá quatro palavras candidatas',
+      'Escolha a que «muda só uma letra e é uma palavra de verdade»',
+      'O número de questões varia com a dificuldade (Normal: 10); conclua sem gastar as vidas; se elas acabarem, você falha'
     ]},
   'word_mastermind': {
     zh: [
@@ -7472,6 +10212,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hay escondida una palabra de 5 letras; tienes que adivinarla',
       'Tras cada intento recibes una pista posición a posición: letra correcta en el lugar correcto / letra presente pero mal colocada / ninguna',
       'El número de intentos cambia con la dificultad (7 en Normal); superas el nivel si aciertas la palabra; si se acaban los intentos sin acertar, pierdes'
+    ],
+    it: [
+      'Una parola di 5 lettere resta nascosta e devi indovinarla',
+      'Dopo ogni tentativo ogni casella ti dà un riscontro: posizione giusta / lettera presente ma fuori posto / assente',
+      'I tentativi cambiano con la difficoltà (7 in Normale); se la indovini la superi; finiti i tentativi senza trovarla, hai perso'
+    ],
+    pt: [
+      'Uma palavra de 5 letras está escondida; você precisa adivinhar',
+      'A cada palpite vem um retorno casa por casa: posição certa / letra existe mas em outra posição / não existe',
+      'O número de tentativas varia com a dificuldade (Normal: 7); conclua acertando; se as tentativas acabarem sem acerto, você falha'
     ]},
   'word_scramble': {
     zh: [
@@ -7499,6 +10249,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Las letras están desordenadas y el significado en chino da la pista',
       'Toca las letras en el orden correcto para formar la palabra',
       'Superas el nivel si aciertas 8 palabras en 150 segundos; si se acaba el tiempo, pierdes'
+    ],
+    it: [
+      'Le lettere sono in disordine e la definizione in cinese fa da indizio',
+      'Rimetti le lettere nell’ordine giusto e componi la parola',
+      'Componi correttamente 8 parole entro 150 secondi per superarlo; col tempo scaduto hai perso'
+    ],
+    pt: [
+      'As letras estão embaralhadas e o significado em chinês dá a dica',
+      'Toque as letras de volta na ordem certa para montar a palavra',
+      'Conclua montando 8 palavras em 150 segundos; se o tempo acabar, você falha'
     ]},
   'word_search': {
     zh: [
@@ -7526,6 +10286,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una sopa de letras de 8×8 hay 4 palabras escondidas',
       'Toca la primera y la última casilla de cada palabra para rodearla',
       'Superas el nivel si encuentras las 4 en 90 segundos; si se acaba el tiempo, pierdes'
+    ],
+    it: [
+      'Nella griglia di lettere 8×8 sono nascoste 4 parole',
+      'Tocca la prima e l’ultima casella di ogni parola per cerchiarla',
+      'Trova tutte e 4 entro 90 secondi per superarlo; col tempo scaduto hai perso'
+    ],
+    pt: [
+      'Uma matriz de letras 8×8 esconde 4 palavras',
+      'Toque a primeira e a última casa de cada palavra para circulá-la',
+      'Conclua achando as 4 em 90 segundos; se o tempo acabar, você falha'
     ]},
   'word_snake_trail': {
     zh: [
@@ -7553,6 +10323,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Usa las flechas para mover una serpiente por las casillas',
       'Come las letras en orden para formar la palabra objetivo',
       'Superas el nivel si completas 3 palabras; si te quedas sin vidas (comes mal, chocas contra la pared o te muerdes), pierdes'
+    ],
+    it: [
+      'Guida un serpentello nella griglia con i tasti freccia',
+      'Mangia le lettere in ordine per comporre la parola obiettivo',
+      'Componi 3 parole per superarlo; se esaurisci le vite (lettera sbagliata, muro o la tua stessa coda) hai perso'
+    ],
+    pt: [
+      'Use as setas para mover a cobrinha pelas casas',
+      'Coma as letras em ordem para montar a palavra-alvo',
+      'Conclua montando 3 palavras; se as vidas acabarem (comer errado / bater na parede / morder o próprio corpo), você falha'
     ]},
   'word_surge': {
     zh: [
@@ -7580,6 +10360,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Responde con palabras en inglés a partir del significado en chino en 60 segundos',
       'Cuanto más rápido respondas y más larga sea la racha, más puntos',
       'Superas el nivel si aciertas 12; si se acaba el tiempo, pierdes'
+    ],
+    it: [
+      'Per 60 secondi rispondi con la parola inglese partendo dalla definizione in cinese',
+      'Più rispondi in fretta e più lunga è la serie, più punteggio fai',
+      '12 risposte giuste per superarlo; col tempo esaurito hai perso'
+    ],
+    pt: [
+      'Em 60 segundos, responda a palavra em inglês pelo significado em chinês',
+      'Quanto mais rápido e mais longa a sequência de acertos, maior a pontuação',
+      'Conclua acertando 12; se o tempo acabar, você falha'
     ]},
   'word_wheel': {
     zh: [
@@ -7607,6 +10397,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Forma palabras en inglés con 6 letras',
       'Cada letra solo se puede usar una vez por ronda',
       'Superas el nivel si encuentras las 5 palabras; si fallas 3 veces, pierdes'
+    ],
+    it: [
+      'Componi parole inglesi partendo da 6 lettere',
+      'Ogni lettera si può usare una sola volta per manche',
+      'Trova tutte le 5 parole per superarlo; con 3 tentativi sbagliati hai perso'
+    ],
+    pt: [
+      'Monte palavras em inglês com as 6 letras',
+      'Cada letra só pode ser usada uma vez por rodada',
+      'Conclua achando 5 palavras; 3 montagens erradas e você falha'
     ]},
   'ab_reversal_oddball': {
     zh: [
@@ -7634,6 +10434,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un círculo y un rombo aparecen alternándose; de vez en cuando se repite el mismo dos veces seguidas: eso es una «inversión»',
       'En cuanto veas una inversión, toca «¡Inversión!»; no toques cuando la alternancia sea normal (si tocas, cuenta como falsa alarma)',
       'Superas el nivel si aciertas al menos 4 veces en 24 fotogramas y no más de 2 falsas alarmas'
+    ],
+    it: [
+      'Cerchi e rombi si alternano, e ogni tanto esce due volte di fila lo stesso — quella è l’«inversione»',
+      'Appena vedi un’inversione tocca «Inversione!»; quando l’alternanza è normale non toccare (se tocchi conta come falso allarme)',
+      'Si supera con almeno 4 centri su 24 frame e non più di 2 falsi allarmi'
+    ],
+    pt: [
+      'Círculos e losangos se alternam, mas às vezes repetem duas vezes seguidas — essa é a «reversão»',
+      'Ao ver a reversão, toque «Reversão!» na hora; na alternância normal não toque (tocar conta como falso alarme)',
+      'Conclua com pelo menos 4 acertos em 24 quadros e no máximo 2 falsos alarmes'
     ]},
   'angle_finder': {
     zh: [
@@ -7661,6 +10471,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El problema muestra un polígono con varios ángulos conocidos',
       'Usa la fórmula de la suma de ángulos interiores, (n−2)×180°, resta los ángulos conocidos y halla el último',
       'El número de preguntas cambia con la dificultad (8 en Normal); superas el nivel si aciertas alrededor del 75 %'
+    ],
+    it: [
+      'La domanda dà un poligono di cui alcuni angoli sono noti in gradi',
+      'Con la formula della somma degli angoli interni (n−2)×180° togli gli angoli noti e trovi l’ultimo',
+      'Il numero di domande cambia con la difficoltà (8 in Normale); circa tre quarti di risposte giuste per superarlo'
+    ],
+    pt: [
+      'A questão dá um polígono com alguns ângulos conhecidos',
+      'Use a soma dos ângulos internos (n−2)×180° e subtraia os conhecidos para achar o ângulo que falta',
+      'O número de questões varia com a dificuldade (Normal: 8); acerte cerca de setenta e cinco por cento para concluir'
     ]},
   'area_perimeter_match': {
     zh: [
@@ -7688,6 +10508,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En la pantalla hay dos rectángulos dibujados a escala real, así que puedes compararlos a ojo',
       'La pregunta pide al azar comparar áreas (largo×ancho) o perímetros (2×(largo+ancho))',
       'Superas el nivel si aciertas al menos 7 de 10 preguntas'
+    ],
+    it: [
+      'Sullo schermo ci sono due rettangoli, disegnati in scala reale: puoi valutarli a occhio',
+      'La domanda chiede a caso di confrontare le aree (lunghezza × larghezza) o i perimetri (2 × (lunghezza + larghezza))',
+      'Almeno 7 risposte giuste su 10 per superarlo'
+    ],
+    pt: [
+      'A tela mostra dois retângulos desenhados na proporção real, dá para estimar a olho',
+      'A questão sorteia comparar área (base×altura) ou perímetro (2×(base+altura))',
+      'Conclua acertando pelo menos 7 de 10'
     ]},
   'block_count_3d': {
     zh: [
@@ -7715,6 +10545,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sobre una base de 3×3 se apilan torres de bloques de alturas distintas',
       'Cuenta cuántos bloques hay en total: suma la altura de cada torre',
       'El número de preguntas cambia con la dificultad (8 en Normal); superas el nivel si aciertas alrededor del 75 %'
+    ],
+    it: [
+      'Su una base 3×3 si alzano torri di blocchi di altezza diversa',
+      'Conta quanti blocchi ci sono in tutto — la somma delle altezze di ogni torre dà il totale',
+      'Il numero di domande cambia con la difficoltà (8 in Normale); circa tre quarti di risposte giuste per superarlo'
+    ],
+    pt: [
+      'Sobre uma base 3×3 se empilham torres de blocos com alturas diferentes',
+      'Conte quantos blocos há no total — some a altura de cada torre',
+      'O número de questões varia com a dificuldade (Normal: 8); acerte cerca de setenta e cinco por cento para concluir'
     ]},
   'box_completion': {
     zh: [
@@ -7742,6 +10582,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En el tablero hay casillas dispersas y exactamente 12 de ellas pueden formar el borde de un rectángulo',
       'Ilumina casillas vacías para completar el borde',
       'Superas el nivel si iluminas exactamente 12 casillas y todas quedan en el borde de un mismo rectángulo; si iluminas más de 12, pierdes'
+    ],
+    it: [
+      'Sul tabellone sono sparse alcune caselle, e esattamente 12 di loro compongono il bordo di un rettangolo',
+      'Accendi le caselle vuote per completare quel bordo',
+      'Si supera accendendo esattamente 12 caselle tutte sul bordo di un solo rettangolo; se passi le 12 hai perso'
+    ],
+    pt: [
+      'Algumas casas estão espalhadas pelo tabuleiro, e exatamente 12 delas formam a borda de um retângulo',
+      'Acenda as casas vazias para completar a borda',
+      'Conclua acendendo exatamente 12 casas, todas na borda do mesmo retângulo; passar de 12 é falha'
     ]},
   'circuit_connect': {
     zh: [
@@ -7769,6 +10619,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El tablero de componentes cambia con la dificultad: 3×3 / 4×4 / 5×5; cada toque gira el componente 90° en sentido horario',
       'La corriente entra por el lado izquierdo de la casilla superior izquierda; el objetivo es llevarla hasta la casilla de la esquina inferior derecha',
       'Superas el nivel si la corriente llega a la esquina inferior derecha y sale hacia la derecha; si se te acaban las jugadas sin conectar, pierdes'
+    ],
+    it: [
+      'Il tabellone è 3×3 / 4×4 / 5×5 a seconda della difficoltà: ogni tocco ruota quel componente di 90° in senso orario',
+      'La corrente entra dal bordo sinistro della casella in alto a sinistra; l’obiettivo è portarla fino alla casella in basso a destra',
+      'Si supera quando la corrente arriva in basso a destra ed esce verso destra; finite le mosse senza collegare, hai perso'
+    ],
+    pt: [
+      'O tabuleiro de componentes varia com a dificuldade: 3×3 / 4×4 / 5×5; um toque gira a peça 90° no sentido horário',
+      'A energia entra pela esquerda da casa de cima à esquerda; o objetivo é levar a corrente até a casa de baixo à direita',
+      'Conclua levando a corrente até a casa de baixo à direita e saindo para a direita; se as jogadas acabarem sem ligar, você falha'
     ]},
   'classic_maze': {
     zh: [
@@ -7796,6 +10656,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un laberinto de 9×9 con un único camino posible',
       'Desliza el dedo por la pantalla o usa las flechas para mover la bola; si chocas contra una pared, no te mueves',
       'Superas el nivel si llegas a la salida de la esquina inferior derecha; si superas el límite de jugadas, pierdes'
+    ],
+    it: [
+      'Un labirinto 9×9 con un unico percorso possibile',
+      'Scorri lo schermo o usa i tasti freccia per muovere la pallina; contro il muro resti fermo',
+      'Raggiungi l’uscita in basso a destra per superarlo; superato il limite di mosse hai perso'
+    ],
+    pt: [
+      'Um labirinto 9×9 com um único caminho',
+      'Deslize na tela ou use as setas para mover a bolinha; bater na parede não move',
+      'Conclua chegando à saída de baixo à direita; passar do limite de jogadas é falha'
     ]},
   'color_maze_nav': {
     zh: [
@@ -7823,6 +10693,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un tablero de 6×6 de baldosas de colores; el inicio es aleatorio',
       'Solo puedes entrar en las baldosas de arriba, abajo, izquierda o derecha que sean del mismo color que la que pisas; con cada paso, el color de referencia pasa a ser el de la nueva baldosa',
       'Superas el nivel si llegas a la meta 🏁; si superas el límite de jugadas, pierdes'
+    ],
+    it: [
+      'Un tabellone 6×6 di tessere colorate, con partenza casuale',
+      'Puoi entrare solo in una tessera vicina «dello stesso colore di quella su cui sei» — a ogni passo il colore di riferimento diventa quello appena calpestato',
+      'Calpesta l’uscita 🏁 per superarlo; superato il limite di mosse hai perso'
+    ],
+    pt: [
+      'Um tabuleiro 6×6 de ladrilhos coloridos, com início aleatório',
+      'Só pode entrar em casa vizinha (cima/baixo/esquerda/direita) «da mesma cor que a de baixo dos pés» — a cada passo a cor de referência vira a da casa nova',
+      'Conclua pisando no 🏁; passar do limite de jogadas é falha'
     ]},
   'compass_maze': {
     zh: [
@@ -7850,6 +10730,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un laberinto de 7×7 con un camino garantizado',
       'Abajo hay una cinta de instrucciones de brújula: al tocar «avanzar una casilla» avanzas en la dirección de la instrucción actual, y si chocas contra una pared también gastas la jugada',
       'Toca ⇄ para invertir toda la cinta de instrucciones (sirve para corregir el rumbo y no gasta jugadas); superas el nivel si llegas a la salida inferior derecha, y si te quedas sin jugadas, pierdes'
+    ],
+    it: [
+      'Un labirinto 7×7, con la garanzia che una strada esista',
+      'In basso corre un nastro di istruzioni con la bussola: tocchi «un passo» e vai nella direzione che mostra in quel momento, e anche contro il muro il passo lo perdi',
+      'Tocca ⇄ per invertire tutto il nastro (serve a districarti, non costa mosse); raggiungi l’uscita in basso a destra per superarlo, oppure esaurisci le mosse e hai perso'
+    ],
+    pt: [
+      'Um labirinto 7×7 que sempre tem caminho',
+      'Embaixo há uma fita de comandos de bússola: toque «andar um» e você anda na direção do comando atual — bater na parede também gasta uma jogada',
+      'Toque ⇄ para inverter a fita inteira (para corrigir a rota, sem gastar jogadas); conclua chegando à saída de baixo à direita; se as jogadas acabarem, você falha'
     ]},
   'cube_net_fold': {
     zh: [
@@ -7877,6 +10767,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El desarrollo de un cubo, con las seis caras emparejadas de dos en dos',
       'Toca las casillas para alternar A / B / C y coloca cada letra en la casilla correcta',
       'Superas el nivel si colocas todas las letras bien; el número de niveles cambia con la dificultad (4 / 6 / 8) y necesitas superar alrededor del 70 % de los niveles'
+    ],
+    it: [
+      'Lo sviluppo piano di un cubo, con le sei facce appaiate',
+      'Tocca le caselle per far scorrere la lettera tra A / B / C e metti la lettera giusta in ogni casella',
+      'Tutte giuste per passare la manche; le manche dipendono dalla difficoltà (4 / 6 / 8), superane circa il 70% per vincere'
+    ],
+    pt: [
+      'A planificação de um cubo, com as seis faces em três pares',
+      'Toque uma casa para alternar A / B / C e coloque as letras-pares nas casas certas',
+      'Conclua acertando tudo; os níveis variam com a dificuldade (4 / 6 / 8), e passar cerca de setenta por cento é concluir'
     ]},
   'gear_rotation': {
     zh: [
@@ -7904,6 +10804,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'A es el engranaje motriz y su sentido de giro ya está indicado; B es el que debes determinar',
       'Fíjate en si A y B están «engranados» (los dientes se tocan directamente) o «conectados por una correa»',
       'Regla: los engranajes acoplados directamente giran en sentido contrario y los unidos por correa, en el mismo sentido; superas el nivel si completas todas las preguntas de esta dificultad (8 en Normal), y si fallas 3, pierdes'
+    ],
+    it: [
+      'A è la ruota motrice e il suo verso è dato; B è quella che devi giudicare',
+      'Guarda se tra A e B c’è un «ingranaggio» (denti a contatto diretto) o una «cinghia»',
+      'Regola: ingranaggio gira al contrario, cinghia nello stesso verso; completa tutte le domande del livello (8 in Normale) per superarlo, con 3 errori hai perso'
+    ],
+    pt: [
+      'A é a roda motriz e o sentido dela já está dado; B é a que você deve julgar',
+      'Veja se A e B estão «engrenadas» (dentes encaixados) ou «ligadas por correia»',
+      'Regra de bolso: engrenagem inverte, correia mantém; conclua terminando as questões desta dificuldade (Normal: 8); 3 erros e você falha'
     ]},
   'grid_displacement': {
     zh: [
@@ -7931,6 +10841,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra un punto de partida y una serie de instrucciones de desplazamiento (arriba/abajo/izquierda/derecha, cada una con varios pasos)',
       'Ejecuta esas instrucciones mentalmente y calcula en qué casilla acabas',
       'Toca esa casilla; el número de preguntas cambia con la dificultad (6 en Normal) y superas el nivel si aciertas alrededor del 70 %'
+    ],
+    it: [
+      'Compaiono una casella di partenza e una serie di istruzioni di spostamento (quante caselle su / giù / a sinistra / a destra)',
+      'Esegui la serie a mente e calcola in quale casella finisci',
+      'Tocca quella casella; il numero di domande cambia con la difficoltà (6 in Normale), circa sette giuste su dieci per superarlo'
+    ],
+    pt: [
+      'A tela dá um ponto de partida e uma sequência de comandos de deslocamento (quantas casas para cima/baixo/esquerda/direita)',
+      'Execute a sequência na cabeça e descubra em qual casa você termina',
+      'Toque essa casa; o número de questões varia com a dificuldade (Normal: 6); acerte cerca de setenta por cento para concluir'
     ]},
   'hue_sort': {
     zh: [
@@ -7958,6 +10878,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '16 bloques de color están desordenados en una cuadrícula',
       'Toca dos casillas para intercambiar sus posiciones',
       'Superas el nivel si ordenas los bloques por tono formando un arcoíris con tonos estrictamente crecientes dentro del límite de jugadas (Fácil 27 / Normal 18 / Difícil 15)'
+    ],
+    it: [
+      '16 tessere colorate stanno in disordine in una griglia',
+      'Tocca due caselle per scambiarle di posto',
+      'Metti le tessere in un arcobaleno strettamente crescente per tonalità entro il limite di mosse (27 Facile / 18 Normale / 15 Difficile)'
+    ],
+    pt: [
+      '16 blocos de cor estão embaralhados numa moldura',
+      'Toque duas casas para trocá-las de lugar',
+      'Conclua ordenando os blocos por matiz num arco-íris estritamente crescente dentro do limite de jogadas (Fácil 27 jogadas / Normal 18 / Difícil 15)'
     ]},
   'interlock_puzzle': {
     zh: [
@@ -7985,6 +10915,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varias piezas encajan entre sí y están apretadas',
       'Solo puedes sacar primero la pieza que no esté bloqueada por ninguna otra',
       'Superas el nivel si sacas todas dentro del presupuesto de jugadas (Fácil 12 / Normal 8 / Difícil 6)'
+    ],
+    it: [
+      'Diversi pezzi a incastro si tengono a vicenda, premuti insieme',
+      'Puoi sfilare solo il pezzo che nessun altro sta premendo',
+      'Sfila tutti i pezzi entro il budget di mosse per superarlo (12 mosse Facile / 8 Normale / 6 Difficile)'
+    ],
+    pt: [
+      'Várias peças de encaixe se prendem umas nas outras, todas prensadas juntas',
+      'Só se pode tirar a peça que «não está sendo pressionada» por outra',
+      'Conclua tirando todas dentro do orçamento de jogadas (Fácil 12 / Normal 8 / Difícil 6)'
     ]},
   'laser_link': {
     zh: [
@@ -8012,6 +10952,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En el tablero hay espejos y dos haces de láser',
       'Toca los espejos para girarlos y desviar cada láser hacia su receptor (／ derecha→arriba, arriba→derecha; ＼ derecha→abajo, abajo→derecha)',
       'Superas el nivel si iluminas todos los receptores en 14 jugadas'
+    ],
+    it: [
+      'Sul tabellone stanno specchi e due raggi laser',
+      'Tocca uno specchio per farlo ruotare e piega ciascun raggio nel suo ricevitore (／ destra→su, su→destra; ＼ destra→giù, giù→destra)',
+      'Accendi tutti i ricevitori entro 14 mosse per superarlo'
+    ],
+    pt: [
+      'No tabuleiro há espelhos e dois feixes de laser',
+      'Toque um espelho para girá-lo e desviar o laser para o sensor certo (／ direita→cima, cima→direita; ＼ direita→baixo, baixo→direita)',
+      'Conclua acendendo todos os sensores em até 14 jogadas'
     ]},
   'laser_reflect': {
     zh: [
@@ -8039,6 +10989,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En esta versión el recorrido es más largo y sinuoso: necesitas seis espejos para guiar dos haces',
       'Toca los espejos para girarlos y desviar ambos láseres hacia sus receptores',
       'Superas el nivel si iluminas todos los receptores en 18 jugadas'
+    ],
+    it: [
+      'In questa versione il percorso è più lungo e tortuoso: servono sei specchi per guidare due raggi',
+      'Tocca gli specchi per ruotarli e piega entrambi i raggi nei ricevitori',
+      'Accendi tutti i ricevitori entro 18 mosse per superarlo'
+    ],
+    pt: [
+      'Nesta versão o caminho da luz é mais longo e tortuoso: são seis espelhos para guiar dois feixes',
+      'Toque os espelhos para girá-los e desviar os dois lasers para os sensores',
+      'Conclua acendendo todos os sensores em até 18 jogadas'
     ]},
   'mental_mapping': {
     zh: [
@@ -8066,6 +11026,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla muestra primero la posición de varios lugares (emoji) en una cuadrícula de 3×3; memorízalos y desaparecerán',
       'Después te preguntan «para ir de A a B, ¿en qué dirección hay que moverse?»',
       'Toca esa dirección de memoria'
+    ],
+    it: [
+      'Prima si illuminano alcuni luoghi (emoji) sulla griglia 3×3: memorizza dove sono, poi svaniscono',
+      'Poi la domanda chiede «da A verso quale direzione si va per arrivare a B»',
+      'Tocca quella direzione a memoria'
+    ],
+    pt: [
+      'A tela mostra alguns lugares (emoji) no tabuleiro de nove casas; memorize e eles somem',
+      'Depois a questão pergunta «de A até B, para que lado ir»',
+      'Toque essa direção de memória'
     ]},
   'mental_rotation': {
     zh: [
@@ -8093,6 +11063,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'A la izquierda hay un grupo de figuras y a la derecha otro',
       'Decide si el grupo de la derecha es una «rotación pura» del de la izquierda o si lo han reflejado a escondidas',
       'En Normal: superas el nivel si aciertas al menos 8 de 10 preguntas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'A sinistra c’è una figura, a destra un’altra',
+      'Decidi se quella a destra è una «pura rotazione» di quella a sinistra oppure è stata specchiata di nascosto',
+      'In Normale: almeno 8 risposte giuste su 10 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'À esquerda há um conjunto de figuras; à direita, outro',
+      'Julgue se o da direita é uma «rotação pura» do da esquerda ou se foi espelhado escondido',
+      'No Normal: acerte pelo menos 8 de 10 questões para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'mirror_image': {
     zh: [
@@ -8120,6 +11100,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'A la izquierda hay una figura y a la derecha otra',
       'Decide si la de la derecha es un reflejo auténtico de la izquierda respecto al eje central',
       'En Normal: superas el nivel si aciertas al menos 8 de 10 preguntas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Una figura a sinistra, una a destra',
+      'Decidi se quella a destra è un vero riflesso a specchio di quella a sinistra, ribaltata lungo l’asse',
+      'In Normale: almeno 8 risposte giuste su 10 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Uma figura à esquerda, outra à direita',
+      'Julgue se a da direita é o espelho verdadeiro da da esquerda, refletida no eixo central',
+      'No Normal: acerte pelo menos 8 de 10 questões para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'mirror_maze': {
     zh: [
@@ -8147,6 +11137,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla es un mundo en el espejo: el mundo está invertido de izquierda a derecha',
       'Así que si pulsas «izquierda» en realidad vas a la derecha, y «derecha» te lleva a la izquierda',
       'Superas el nivel si llegas a 🏁; si te quedas sin jugadas, pierdes'
+    ],
+    it: [
+      'Lo schermo è un mondo allo specchio: destra e sinistra sono scambiate',
+      'Così, premendo «sinistra», in realtà vai a destra, e «destra» va a sinistra',
+      'Raggiungi 🏁 per superarlo; esaurite le mosse hai perso'
+    ],
+    pt: [
+      'A tela é um mundo no espelho — o mundo está invertido na horizontal',
+      'Então apertar «esquerda» na verdade vai para a direita, e «direita» vai para a esquerda',
+      'Conclua chegando ao 🏁; se as jogadas acabarem, você falha'
     ]},
   'mirror_tracing': {
     zh: [
@@ -8174,6 +11174,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Estás trazando una línea sobre un espejo: tocas a la izquierda y el trazo aparece a la derecha',
       'Repasa la figura objetivo poco a poco',
       'El número de niveles cambia con la dificultad (2 / 3 / 4); superas el nivel si completas todos; si te quedas sin trazos, pierdes (puedes «borrar» y rectificar)'
+    ],
+    it: [
+      'Tracci una linea su uno specchio: tocchi a sinistra e la linea esce a destra',
+      'Segui il contorno della forma obiettivo tratto per tratto',
+      'Le manche dipendono dalla difficoltà (2 / 3 / 4): completale tutte per superarlo; esaurite le pennellate hai perso (puoi «cancellare» per tornare indietro)'
+    ],
+    pt: [
+      'Você desenha sobre um espelho — toca à esquerda e o traço sai à direita',
+      'Percorra pouco a pouco a forma-alvo',
+      'Os níveis variam com a dificuldade (2 / 3 / 4); conclua desenhando tudo; se os traços acabarem, você falha (pode «apagar» para voltar atrás)'
     ]},
   'navon_hierarchical': {
     zh: [
@@ -8201,6 +11211,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una imagen, la figura grande es una letra y las figuras pequeñas que la forman son otra letra',
       'Cada pregunta tiene dos partes: ¿qué letra es la grande? ¿Y la pequeña?',
       'En 12 preguntas, cada pregunta solo cuenta si aciertas las dos partes; superas el nivel si aciertas al menos 8 (el tiempo límite cambia con la dificultad)'
+    ],
+    it: [
+      'In un’immagine la figura grande è una certa lettera, mentre le figure piccole che la compongono ne formano un’altra',
+      'Ogni domanda chiede due cose: qual è la lettera grande? E qual è quella piccola?',
+      'Una domanda conta solo se entrambe le risposte sono giuste; almeno 8 domande su 12 per superarlo (il limite di tempo dipende dalla difficoltà)'
+    ],
+    pt: [
+      'Numa imagem, a figura grande é uma letra, e as figuras pequenas que a compõem são outra letra',
+      'Responda as duas perguntas de cada questão: qual é a figura grande? qual é a pequena?',
+      'Das 12 questões, só pontua a que tiver as duas respostas certas; conclua acertando pelo menos 8 (o tempo varia com a dificuldade)'
     ]},
   'odd_one_out': {
     zh: [
@@ -8228,6 +11248,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una cuadrícula hay un montón de caracteres iguales apretados',
       'Entre ellos se ha colado un «carácter diferente»',
       'En Normal: tócalo; superas el nivel si aciertas al menos 8 de 10 preguntas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Una griglia è stipata di caratteri tutti uguali',
+      'Tra loro se n’è nascosto uno «diverso»',
+      'In Normale: toccalo; almeno 8 risposte giuste su 10 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Numa casa há uma multidão de caracteres iguais bem juntos',
+      'Um «caractere diferente» se misturou ali',
+      'No Normal: toque nele; acerte pelo menos 8 de 10 questões para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'paper_folding': {
     zh: [
@@ -8255,6 +11285,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El papel se ha doblado dos veces, así que ves el cuarto superior izquierdo de la hoja',
       'Haz agujeros en el papel doblado',
       'Al desplegarlo, los agujeros se reflejan cuatro veces; superas el nivel si coinciden exactamente con el patrón objetivo; si se te acaban las jugadas sin conseguirlo, pierdes'
+    ],
+    it: [
+      'La carta è piegata due volte, quindi vedi solo il quarto in alto a sinistra',
+      'Bucherella la carta piegata',
+      'Una volta aperta ogni foro si riflette in quattro: si supera se il motivo coincide esattamente con l’obiettivo; se esaurisci le mosse senza allinearlo, hai perso'
+    ],
+    pt: [
+      'O papel foi dobrado duas vezes, então você vê só o quarto de cima à esquerda',
+      'Faça furos no papel dobrado',
+      'Ao desdobrar, os furos se multiplicam em quatro por espelho; conclua igualando exatamente o padrão-alvo, e se as jogadas acabarem sem casar, você falha'
     ]},
   'perspective_taking': {
     zh: [
@@ -8282,6 +11322,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En la habitación hay un observador y una flecha indica hacia dónde mira',
       'Debes elegir según la posición que él ve, no la tuya',
       'Elige el objeto que corresponde a su campo de visión; superas el nivel si aciertas al menos 6 de 8 preguntas'
+    ],
+    it: [
+      'Nella stanza sta un osservatore, e una freccia indica la direzione in cui guarda',
+      'Rispondi dal SUO punto di vista, non dal tuo',
+      'Scegli l’oggetto che rientra nel suo campo visivo; almeno 6 risposte giuste su 8 per superarlo'
+    ],
+    pt: [
+      'Na sala está um observador, e a seta mostra para onde ele olha',
+      'Escolha pela posição que ele vê, não pela sua',
+      'Escolha o objeto correspondente no campo de visão dele; conclua acertando pelo menos 6 de 8'
     ]},
   'pixel_mimic': {
     zh: [
@@ -8309,6 +11359,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'A la izquierda hay una imagen de píxeles objetivo',
       'A la derecha, toca las casillas para dibujar el mismo patrón (toca otra vez para borrar)',
       'Superas el nivel si aciertas las 64 casillas; si se te acaban las jugadas sin lograrlo, pierdes'
+    ],
+    it: [
+      'A sinistra c’è un’immagine pixel di riferimento',
+      'Tocca le caselle a destra e ricrea lo stesso disegno (toccando di nuovo cancelli)',
+      'Tutte e 64 le caselle devono combaciare per superarlo; se esaurisci le mosse senza riuscirci, hai perso'
+    ],
+    pt: [
+      'À esquerda há a imagem-alvo em pixels',
+      'Toque as casas à direita para desenhar o mesmo padrão (tocar de novo apaga)',
+      'Conclua com as 64 casas iguais; se as jogadas acabarem sem acertar, você falha'
     ]},
   'polyomino_tiling': {
     zh: [
@@ -8336,6 +11396,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Elige una pieza y toca el tablero para colocarla (toca una casilla ya ocupada para recogerla)',
       'Las casillas grises son muros y no se pueden ocupar',
       'Superas el nivel si cubres todas las casillas vacías; si se te acaban las jugadas sin cubrirlas, pierdes'
+    ],
+    it: [
+      'Scegli un pezzo e tocca il tabellone per posarlo (toccando una casella già coperta lo riprendi)',
+      'Le caselle grigie sono muri e non si possono usare',
+      'Copri tutte le caselle vuote per superarlo; se esaurisci le mosse senza riempire tutto, hai perso'
+    ],
+    pt: [
+      'Escolha uma peça e toque o tabuleiro para colocá-la (tocar numa casa já preenchida pega a peça de volta)',
+      'As casas cinzas são parede e não aceitam peça',
+      'Conclua cobrindo todas as casas vazias; se as jogadas acabarem sem cobrir, você falha'
     ]},
   'shadow_pivot': {
     zh: [
@@ -8363,6 +11433,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Te dan una figura original y el ángulo que ha girado la fuente de luz',
       'Elige entre 4 siluetas la que corresponde «exactamente a ese giro»',
       'Superas el nivel si aciertas al menos 4 de 6 preguntas'
+    ],
+    it: [
+      'Vengono dati una forma originale e l’angolo di cui è ruotata la sorgente luminosa',
+      'Tra 4 silhouette scegli quella che mostra «esattamente quella rotazione»',
+      '6 domande: almeno 4 giuste per superarlo'
+    ],
+    pt: [
+      'É dada uma forma original e o ângulo que a fonte de luz girou',
+      'Entre 4 silhuetas, escolha a que «girou exatamente esse ângulo»',
+      'Conclua acertando pelo menos 4 de 6'
     ]},
   'shape_shifter': {
     zh: [
@@ -8390,6 +11470,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Te muestran 4 cuadrículas de figuras en orden',
       'Descubre la regla de transformación entre ellas (¿gira 90° cada vez? ¿se mueve una casilla a la derecha? ¿se alarga una casilla?)',
       'Elige la 5.ª; superas el nivel si aciertas al menos 4 de 6 preguntas'
+    ],
+    it: [
+      'Compaiono in fila 4 figure a griglia',
+      'Trova la regola di trasformazione tra loro (ogni passo ruota di 90°? si sposta di una casella a destra? cresce di una?)',
+      'Scegli la 5ª figura; 6 domande: almeno 4 giuste per superarlo'
+    ],
+    pt: [
+      'São dadas 4 figuras quadriculadas, uma após a outra',
+      'Descubra a regra de transformação entre elas (gira 90° a cada passo? anda uma casa para a direita? fica uma casa mais comprida?)',
+      'Escolha a 5ª; conclua acertando pelo menos 4 de 6'
     ]},
   'silhouette_match': {
     zh: [
@@ -8417,6 +11507,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El color y el estampado de las piezas no cuentan',
       'En la silueta solo importa el contorno: elige la que tenga exactamente el mismo contorno (las giradas no cuentan)',
       'Superas el nivel si aciertas al menos 4 de 6 preguntas'
+    ],
+    it: [
+      'Qui il colore e la trama non contano',
+      'Delle silhouette conta solo il contorno: scegli quella con la sagoma identica (una ruotata non vale)',
+      '6 domande: almeno 4 giuste per superarlo'
+    ],
+    pt: [
+      'A cor e o padrão dos blocos não contam',
+      'A silhueta olha só o contorno — escolha a de contorno idêntico (girada não vale)',
+      'Conclua acertando pelo menos 4 de 6'
     ]},
   'symmetry': {
     zh: [
@@ -8444,6 +11544,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En la pantalla hay un patrón de 4×4',
       'Decide respecto a qué eje es simétrico',
       'Cada pregunta tiene una sola respuesta correcta; superas el nivel si aciertas al menos 6 de 8'
+    ],
+    it: [
+      'Sullo schermo compare un motivo 4×4',
+      'Decidi rispetto a quale asse è simmetrico',
+      'Ogni domanda ha una sola risposta giusta; almeno 6 risposte giuste su 8 per superarlo'
+    ],
+    pt: [
+      'Uma figura 4×4 na tela',
+      'Julgue em relação a qual eixo ela é simétrica',
+      'Cada questão tem só uma resposta certa; conclua acertando pelo menos 6 de 8'
     ]},
   'tangram': {
     zh: [
@@ -8471,6 +11581,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cubre la sombra con 4 piezas sin dejar huecos',
       'Toca una pieza ya colocada para recogerla y volver a ponerla',
       'Superas el nivel si la cubres; si se te acaban las 12 oportunidades sin cubrirla, pierdes'
+    ],
+    it: [
+      'Incastra 4 pezzi nella sagoma senza lasciare spazi',
+      'Tocca un pezzo già posato per riprenderlo e riposizionarlo',
+      'Copri tutto per superarlo; esaurite le 12 possibilità senza riempirla, hai perso'
+    ],
+    pt: [
+      'Cubra a sombra sem folga usando 4 peças',
+      'Toque uma peça já colocada para pegá-la e reposicionar',
+      'Conclua cobrindo tudo; se as 12 chances acabarem sem cobrir, você falha'
     ]},
   'topology': {
     zh: [
@@ -8498,6 +11618,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'No mires la forma, mira los «agujeros»',
       'Si dos figuras tienen el mismo número de agujeros, son topológicamente equivalentes (puedes estirarlas hasta transformar una en otra)',
       'El número de preguntas y el mínimo para superar cambian con la dificultad; necesitas alrededor del 70 % para superar el nivel'
+    ],
+    it: [
+      'Dimentica la forma e guarda solo «i buchi»',
+      'Due figure con lo stesso numero di buchi sono topologicamente equivalenti (una si può deformare nell’altra)',
+      'Il numero di domande e la soglia per superarlo cambiano con la difficoltà (circa il 70%)'
+    ],
+    pt: [
+      'Não olhe a forma, olhe os «buracos»',
+      'Duas figuras com o mesmo número de buracos são topologicamente equivalentes (dá para deformar uma na outra)',
+      'O número de questões e a meta variam com a dificuldade (cerca de setenta por cento de acertos para concluir)'
     ]},
   'tower_of_hanoi': {
     zh: [
@@ -8525,6 +11655,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mueve toda la pila de discos del poste de más a la izquierda al de más a la derecha',
       'Un disco grande no puede quedar encima de uno pequeño y solo puedes mover uno a la vez',
       'Superas el nivel si terminas; si a las 40 jugadas aún no has terminado, pierdes'
+    ],
+    it: [
+      'Sposta l’intera pila di dischi dal piolo più a sinistra a quello più a destra',
+      'Un disco grande non può mai stare sopra uno piccolo, e si sposta un disco alla volta',
+      'Portato a termine lo spostamento lo superi; se 40 mosse non bastano, hai perso'
+    ],
+    pt: [
+      'Leve a pilha inteira de discos do poste da esquerda para o da direita',
+      'Disco grande não pode ficar sobre pequeno, e só se move um por vez',
+      'Conclua terminando a mudança; se não terminar em 40 jogadas, você falha'
     ]},
   'tower_of_london': {
     zh: [
@@ -8552,6 +11692,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mueve una bola a la vez y las grandes no pueden quedar encima de las pequeñas',
       'Coloca las tres bolas como en el objetivo',
       'Superas el nivel si lo logras; si superas «el mínimo de jugadas + 5», pierdes'
+    ],
+    it: [
+      'Muovi una pallina alla volta, e una grande non può stare sopra una piccola',
+      'Metti le tre palline come nel modello obiettivo',
+      'Raggiunta la configurazione lo superi; se vai oltre «mosse minime + 5» hai perso'
+    ],
+    pt: [
+      'Mova uma bola por vez, e bola grande não pode ficar sobre pequena',
+      'Deixe as três bolas na configuração-alvo',
+      'Conclua montando; se passar de «mínimo de jogadas + 5», você falha'
     ]},
   'trace_path': {
     zh: [
@@ -8579,6 +11729,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Observa primero la ruta que se ilumina; después se apagará',
       'Desde 🚩, toca las casillas de la ruta original una a una; si fallas, se corta y vuelves a empezar',
       'Superas el nivel si trazas las 3 rutas; si se corta 4 veces, pierdes'
+    ],
+    it: [
+      'Guarda una volta il percorso che si illumina, poi si spegne',
+      'Partendo da 🚩 tocca il percorso casella per casella; un tocco sbagliato interrompe la linea e si ricomincia',
+      'Traccia tutti e 3 i percorsi per superarlo; con 4 interruzioni hai perso'
+    ],
+    pt: [
+      'Primeiro veja a rota que acende e depois apaga',
+      'Saindo do 🚩, toque casa por casa seguindo a rota original; errar corta o traço e recomeça',
+      'Conclua traçando as 3 rotas; se o traço cortar 4 vezes, você falha'
     ]},
   'action_sequence_recall': {
     zh: [
@@ -8606,6 +11766,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un robot hace varias acciones en orden en la pantalla',
       'Fíjate en el orden y repite las acciones en el mismo orden',
       'Superas el nivel si completas todos los niveles de esta dificultad (4 / 6 / 8); si fallas 3 veces, pierdes'
+    ],
+    it: [
+      'Sullo schermo un robot esegue alcune azioni in sequenza',
+      'Osserva l’ordine, poi tocca le stesse azioni nello stesso ordine',
+      'Si supera completando le manche del proprio livello (4 / 6 / 8 a seconda della difficoltà); con 3 errori hai perso'
+    ],
+    pt: [
+      'Na tela, um robô faz alguns movimentos em sequência',
+      'Veja bem a ordem e depois toque os movimentos na mesma ordem',
+      'Conclua passando os níveis desta dificuldade (4 / 6 / 8); 3 erros e você falha'
     ]},
   'binary_matrix_rank_all': {
     zh: [
@@ -8633,6 +11803,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una matriz de 0/1 de 6×6',
       'Toca una fila para seleccionarla y luego otra: la segunda se convierte en el XOR de ambas (el rango no cambia; si tocas las mismas dos filas otra vez, se restaura)',
       'Con este método, calcula el rango de la matriz en módulo 2; superas el nivel si aciertas al menos 4 de 6 preguntas'
+    ],
+    it: [
+      'Una matrice 6×6 di 0 e 1',
+      'Tocca una riga per selezionarla, poi un’altra: la seconda viene messa in XOR con la prima (il rango non cambia; ripetendo lo stesso paio di righe si torna com’era)',
+      'Con questo metodo calcola il rango della matrice in modulo 2; almeno 4 risposte giuste su 6 per superarlo'
+    ],
+    pt: [
+      'Uma matriz 6×6 de 0/1',
+      'Toque uma linha para selecioná-la e outra linha para somar (XOR) a primeira nela (o posto não muda; tocar as mesmas duas de novo desfaz)',
+      'Descubra assim o posto da matriz em módulo 2; conclua acertando pelo menos 4 de 6'
     ]},
   'block_stacking_physics': {
     zh: [
@@ -8660,6 +11840,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tres postes, cada uno con su propio ancho interior y altura máxima',
       'El ancho del bloque debe ser exactamente igual al ancho interior del poste para entrar: no puede sobresalir ni quedar en el aire',
       'Superas el nivel si colocas todos los bloques de la lista; si un poste se sobrecarga y pierde el equilibrio, pierdes'
+    ],
+    it: [
+      'Tre colonne, ognuna con la propria larghezza interna e il proprio limite di altezza',
+      'Un blocco entra solo dove la sua larghezza coincide esattamente con quella interna della colonna: niente sporgenze',
+      'Posiziona tutti i blocchi della lista per superarlo; se una colonna si sovraccarica e crolla, hai perso'
+    ],
+    pt: [
+      'Três postes, cada um com sua largura interna e altura máxima',
+      'A largura do bloco tem de ser exatamente igual à largura interna do poste para entrar — nada de ficar pendurado na borda',
+      'Conclua colocando todos os blocos da lista; se algum poste passar da altura e desequilibrar, você falha'
     ]},
   'chain_reaction': {
     zh: [
@@ -8687,6 +11877,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cada casilla del tablero tiene su propia capacidad (igual al número de vecinos)',
       'Toca para añadir un punto de luz a una casilla; si supera su capacidad, «explota»: la casilla se vacía, cada vecino recibe +1 y la reacción puede encadenarse',
       'Superas el nivel si consigues que todas las casillas del tablero exploten con un solo toque; si se te acaban las jugadas, pierdes'
+    ],
+    it: [
+      'Ogni casella del tabellone ha una capacità pari al numero dei suoi vicini',
+      'Un tocco aggiunge un punto luce a una casella; appena supera la capacità «esplode»: la casella si svuota e i quattro vicini guadagnano 1, e la reazione può continuare a catena',
+      'Si supera con un solo tocco che fa esplodere ogni casella del tabellone; esaurite le mosse hai perso'
+    ],
+    pt: [
+      'Cada casa do tabuleiro tem sua capacidade (igual ao número de vizinhos)',
+      'Toque para somar um ponto de luz a uma casa; ao passar da capacidade ela «explode» — a casa esvazia, os quatro vizinhos ganham +1, e pode encadear',
+      'Conclua fazendo, num único toque, todas as casas do tabuleiro explodirem; se as jogadas acabarem, você falha'
     ]},
   'color_match': {
     zh: [
@@ -8714,6 +11914,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un tablero de colores de 5×5',
       'Si la casilla que tocas comparte color con alguna vecina, se elimina junto con toda esa zona del mismo color',
       'Al eliminar, las piezas caen, las columnas vacías se desplazan a la izquierda y entran nuevos colores por arriba; superas el nivel si alcanzas la puntuación objetivo dentro del límite de jugadas'
+    ],
+    it: [
+      'Un tabellone colorato 5×5',
+      'Se la casella toccata confina con una dello stesso colore, sparisce insieme a tutta quella macchia',
+      'Poi tutto crolla, le colonne vuote scorrono a sinistra e dall’alto scendono nuovi colori; raggiungi il punteggio obiettivo entro le mosse per superarlo'
+    ],
+    pt: [
+      'Um tabuleiro colorido 5×5',
+      'Se a casa tocada tiver vizinhos da mesma cor, ela some junto com toda aquela mancha da mesma cor',
+      'Depois de sumir as peças caem, as colunas vazias vão para a esquerda e o topo recebe cores novas; conclua atingindo a pontuação-objetivo dentro das jogadas'
     ]},
   'complex_folding_nets': {
     zh: [
@@ -8741,6 +11951,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una tira de papel se dobla sucesivamente por las marcas (los pliegues pueden estar en el centro o a una cuarta parte)',
       'Cada doblez hace que las capas de papel se apilen',
       'Te preguntan cuántas capas hay en total en la marca; el número de preguntas y el mínimo para superar cambian con la dificultad (alrededor del 70 %)'
+    ],
+    it: [
+      'Una striscia di carta viene piegata via via lungo le linee segnate (le pieghe possono cadere a metà o a un quarto)',
+      'Ogni piega sovrappone gli strati di carta',
+      'Quanti strati si sovrappongono nel punto segnato? Il numero di domande e la soglia per superarlo cambiano con la difficoltà (circa il 70%)'
+    ],
+    pt: [
+      'Uma tira de papel é dobrada em sequência pelas marcas (a dobra pode ser no meio ou em um quarto)',
+      'Cada dobra empilha as camadas de papel',
+      'Pergunta-se quantas camadas se acumulam na marca; o número de questões e a meta variam com a dificuldade (cerca de setenta por cento de acertos)'
     ]},
   'counting_sheep': {
     zh: [
@@ -8768,6 +11988,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un lobo se ha disfrazado con piel de oveja y se ha colado en el corral: una oveja 🐑 ocupa 1 casilla y un lobo 🐺 ocupa 2',
       'Tipo 1, «por número de casillas»: ¿cuántas casillas ocupan en total? Tipo 2, «por número de animales»: ¿cuántas ovejas de verdad hay?',
       'En Normal: superas el nivel si aciertas al menos 7 de 10 preguntas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Dei lupi travestiti da pecore si sono infilati nel recinto: una pecora 🐑 occupa 1 casella, un lupo 🐺 ne occupa 2',
+      'Un tipo di domanda chiede quante caselle sono occupate; l’altro quante pecore vere ci sono',
+      'In Normale: almeno 7 risposte giuste su 10 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Um lobo vestido de ovelha entrou no curral: uma ovelha 🐑 ocupa 1 casa e um lobo 🐺 ocupa 2 casas',
+      'Primeiro tipo «por casas»: quantas casas no total; segundo tipo «por cabeças»: quantas ovelhas de verdade',
+      'No Normal: acerte pelo menos 7 de 10 questões para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'cross_section_slice': {
     zh: [
@@ -8795,6 +12025,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una pila de bloques de 5×5×5, pero solo se dibuja la planta de la capa h (las casillas negras tienen bloques y las grises están vacías)',
       'A partir de esa planta, deduce cuántos bloques hay en esa capa',
       'En Normal: superas el nivel si aciertas al menos 6 de 8 preguntas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Un blocco di 5×5×5, di cui è disegnata solo la pianta del livello h (caselle nere = c’è un blocco, grigie = vuote)',
+      'Devi risalire da quella pianta a quanti blocchi ci sono in questo livello',
+      'In Normale: almeno 6 risposte giuste su 8 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Um bloco 5×5×5, e só se desenha a planta da camada h (casa preta tem bloco, cinza está vazia)',
+      'Use essa planta para deduzir quantos blocos há nessa camada',
+      'No Normal: acerte pelo menos 6 de 8 questões para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'cryptogram_all': {
     zh: [
@@ -8822,6 +12062,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un texto cifrado con César: cada letra se ha desplazado k posiciones',
       'Solo se revelan algunas letras de la clave; el resto hay que deducirlo con las cuatro palabras candidatas',
       'Deduce las palabras originales; el número de preguntas y el mínimo para superar cambian con la dificultad (alrededor del 70 %)'
+    ],
+    it: [
+      'Un testo cifrato con lo scarto di Cesare: ogni lettera è stata spostata di k posizioni',
+      'Della chiave si vedono solo alcune lettere, il resto va dedotto da quattro parole candidate',
+      'Ricava la parola originale; il numero di domande e la soglia per superarlo cambiano con la difficoltà (circa il 70%)'
+    ],
+    pt: [
+      'Um texto cifrado com deslocamento de César — cada letra foi deslocada k posições',
+      'Só algumas posições da chave aparecem; o resto você deduz pelas quatro palavras candidatas',
+      'Descubra a palavra original; o número de questões e a meta variam com a dificuldade (cerca de setenta por cento para concluir)'
     ]},
   'directions_recall': {
     zh: [
@@ -8849,6 +12099,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una serie de flechas parpadea en orden',
       'De memoria, tócalas en el mismo orden',
       'Son 5 niveles y la longitud va de 3 a 7; si fallas un nivel, lo pierdes y pasas automáticamente al siguiente (repetir no resta puntos)'
+    ],
+    it: [
+      'Una serie di frecce lampeggia in ordine',
+      'Ritoccale a memoria nell’ordine originale',
+      '5 manche in tutto, con lunghezza da 3 a 7; un tocco sbagliato fa fallire quella manche e passi alla successiva (i replay non costano nulla)'
+    ],
+    pt: [
+      'Uma sequência de setas pisca uma após a outra',
+      'Toque-as de volta na ordem original, de memória',
+      'São 5 níveis, com comprimento de 3 até 7; errar derruba o nível na hora e avança automaticamente para o próximo (repetir não desconta)'
     ]},
   'distractor_matrix': {
     zh: [
@@ -8876,6 +12136,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una matriz de símbolos de 4×4 hay dos tipos de símbolos mezclados',
       'Cuenta cuántos hay del tipo objetivo dentro del tiempo límite',
       'Los distractores van aumentando; el número de preguntas y el mínimo para superar cambian con la dificultad (alrededor del 70 %)'
+    ],
+    it: [
+      'In una matrice di simboli 4×4 sono mescolati due tipi di simbolo',
+      'Conta quanti ce ne sono del tipo bersaglio, contro il tempo',
+      'I distrattori crescono man mano; il numero di domande e la soglia per superarlo cambiano con la difficoltà (circa il 70%)'
+    ],
+    pt: [
+      'Numa matriz 4×4 de símbolos, dois tipos se misturam',
+      'Conte quantos símbolos do tipo-objetivo há dentro do tempo',
+      'Os distratores aumentam cada vez mais; o número de questões e a meta variam com a dificuldade (cerca de setenta por cento)'
     ]},
   'einstein_riddle': {
     zh: [
@@ -8903,6 +12173,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tres casas adosadas y tres mascotas; el acertijo da varias pistas',
       'Todas las pistas juntas permiten deducir una única respuesta',
       'Toca las casillas para cambiar de mascota (🐱🐟🐦, sin repetir); superas el nivel si aciertas las tres'
+    ],
+    it: [
+      'Tre villette in fila e tre animali, con una serie di indizi',
+      'Presi insieme, gli indizi ammettono una sola soluzione',
+      'Tocca una casella per far scorrere l’animale (🐱🐟🐦, senza ripetizioni); tutte e tre giuste per superarlo'
+    ],
+    pt: [
+      'Três casas enfileiradas, três bichos, e o enigma dá algumas pistas',
+      'Todas as pistas juntas levam a uma única resposta possível',
+      'Toque uma casa para alternar o bicho (🐱🐟🐦, sem repetir); conclua acertando as três'
     ]},
   'fact_binder': {
     zh: [
@@ -8930,6 +12210,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '5 hechos en la columna izquierda y 5 respuestas en la derecha (ya desordenadas)',
       'Toca uno de cada lado para completar una pareja; si es correcta, se pone verde',
       'Superas el nivel si emparejas los 5 pares; si acumulas 3 fallos, pierdes'
+    ],
+    it: [
+      'Cinque fatti nella colonna di sinistra, le loro cinque risposte in disordine a destra',
+      'Tocca uno per lato e l’abbinamento è fatto: se è corretto l’accoppiata diventa verde',
+      'Unisci tutte e 5 le coppie per superarlo; con 3 errori hai perso'
+    ],
+    pt: [
+      'Na coluna da esquerda, 5 fatos; na da direita, 5 respostas (já embaralhadas)',
+      'Toque uma de cada lado para fazer uma ligação; se estiver certa, ela fica verde',
+      'Conclua ligando todos os 5 pares; 3 falhas e você perde'
     ]},
   'gear_train_direction': {
     zh: [
@@ -8957,6 +12247,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una cadena de engranajes conectados uno tras otro',
       'Mira si cada conexión es por engranaje (sentido contrario) o por correa (mismo sentido)',
       'Razona tramo a tramo y determina el sentido de giro del último engranaje; superas el nivel si completas todas las preguntas de esta dificultad (8 en Normal), y si fallas 3, pierdes'
+    ],
+    it: [
+      'Una catena di ingranaggi collegati uno in fila all’altro',
+      'Guarda per ogni giunzione se è a ingranaggio (inverte) o a cinghia (stesso verso)',
+      'Ragiona passo dopo passo e decidi il verso dell’ultimo ingranaggio; completa tutte le domande del livello (8 in Normale) per superarlo, con 3 errori hai perso'
+    ],
+    pt: [
+      'Uma fila de engrenagens encaixadas uma na outra',
+      'Veja cada conexão: engrenagem (inverte) ou correia (mantém)?',
+      'Raciocine trecho por trecho até o sentido da engrenagem da ponta; conclua terminando as questões desta dificuldade (Normal: 8); 3 erros e você falha'
     ]},
   'geometric_vision': {
     zh: [
@@ -8984,6 +12284,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dos figuras, A y B, cada una formada por varias de las 12 casillas pequeñas',
       'Compara cuál de las dos ocupa más casillas',
       'El número de preguntas cambia con la dificultad (10 en Normal); superas el nivel si las completas todas, y si fallas 3 preguntas, pierdes'
+    ],
+    it: [
+      'Le forme A e B, ciascuna composta da alcune caselle di una griglia da 12',
+      'Confronta quale delle due occupa più caselle',
+      'Il numero di domande cambia con la difficoltà (10 in Normale); completale tutte per superarlo, con 3 errori hai perso'
+    ],
+    pt: [
+      'As figuras A e B são montadas a partir de algumas das 12 casinhas de uma grade',
+      'Compare qual delas ocupa mais casas',
+      'O número de questões varia com a dificuldade (Normal: 10); conclua acertando todas; 3 erros e você falha'
     ]},
   'graph_coordinate_plot': {
     zh: [
@@ -9011,6 +12321,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La cuadrícula es un lienzo de 5×5',
       'Toca las casillas en el orden de las coordenadas indicadas',
       'Si iluminas los 8 puntos en orden, formarán un rombo; superas el nivel si los tocas todos, y si fallas 3 veces, pierdes'
+    ],
+    it: [
+      'La griglia è una tela 5×5',
+      'Tocca le caselle nell’ordine di coordinate indicato',
+      'Se accendi tutti e 8 i punti in ordine si forma un rombo; con tutti i punti accesi lo superi, con 3 tocchi sbagliati hai perso'
+    ],
+    pt: [
+      'A grade é uma tela 5×5',
+      'Toque as casas na ordem das coordenadas dadas',
+      'Conclua acendendo os 8 pontos em ordem — eles desenham um losango; acerte todos para concluir, e 3 erros eliminam'
     ]},
   'gravity_sort': {
     zh: [
@@ -9038,6 +12358,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toca una columna y toda la columna cae por la gravedad',
       'Las piezas del mismo color que quedan juntas se eliminan',
       'Superas el nivel si vacías el tablero en 22 jugadas'
+    ],
+    it: [
+      'Tocca una colonna e la colonna crolla tutta per gravità',
+      'I pezzi dello stesso colore che finiscono vicini vengono eliminati',
+      'Svuota il tabellone entro 22 mosse per superarlo'
+    ],
+    pt: [
+      'Toque uma coluna e ela inteira desce pela gravidade',
+      'Peças da mesma cor empilhadas somem juntas',
+      'Conclua limpando o tabuleiro em até 22 jogadas'
     ]},
   'logical_syllogisms': {
     zh: [
@@ -9065,6 +12395,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Te dan dos premisas y una conclusión',
       'Decide si el razonamiento se sostiene (si la conclusión se deduce de verdad de las premisas)',
       'El número de preguntas cambia con la dificultad (6 en Normal); superas el nivel si aciertas alrededor del 70 %'
+    ],
+    it: [
+      'Vengono date due premesse e una conclusione',
+      'Decidi se il ragionamento regge (se la conclusione deriva davvero dalle premesse)',
+      'Il numero di domande cambia con la difficoltà (6 in Normale); circa il 70% di risposte giuste per superarlo'
+    ],
+    pt: [
+      'São dadas duas premissas e uma conclusão',
+      'Julgue se o raciocínio se sustenta (se a conclusão realmente decorre das premissas)',
+      'O número de questões varia com a dificuldade (Normal: 6); acerte cerca de setenta por cento para concluir'
     ]},
   'maze_nav_3d': {
     zh: [
@@ -9092,6 +12432,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un laberinto tridimensional de 5×5×3',
       'Muévete por el plano horizontal con las flechas y cambia de capa con los botones ↑↓',
       'Superas el nivel si vas del inicio a la meta; cuantas menos jugadas, más puntos'
+    ],
+    it: [
+      'Un labirinto tridimensionale 5×5×3',
+      'Usa i tasti freccia per muoverti sul piano e i pulsanti ↑↓ per cambiare piano',
+      'Vai dalla partenza all’arrivo per superarlo; meno mosse fai, più punteggio prendi'
+    ],
+    pt: [
+      'Um labirinto tridimensional 5×5×3',
+      'Use as setas para andar no plano e os botões ↑↓ para trocar de camada',
+      'Conclua indo do início ao fim; quanto menos jogadas, mais pontos'
     ]},
   'multi_track_counter': {
     zh: [
@@ -9119,6 +12469,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En tres pistas hay cosas que aumentan sin parar',
       'No puedes contarlas una a una: tienes que seguir las tres a la vez con la vista y decir el total',
       '3 rondas, y la velocidad sube +1 en cada una; superas el nivel si el error no supera 2'
+    ],
+    it: [
+      'Su tre binari qualcosa continua ad aumentare',
+      'Non puoi contarli uno per uno: devi seguire le tre vie insieme e dire il totale',
+      '3 manche, ognuna con la velocità +1; si supera con un errore non superiore a 2'
+    ],
+    pt: [
+      'Nas três pistas há coisas aumentando sem parar',
+      'Não dá para contar uma a uma — acompanhe as três de olho ao mesmo tempo e diga o total',
+      'São 3 rodadas, e a velocidade sobe +1 a cada uma; conclua com erro de no máximo 2'
     ]},
   'odd_rotation': {
     zh: [
@@ -9146,6 +12506,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En una cuadrícula hay muchas figuras iguales',
       'Solo una ha girado 90°; las demás están en el mismo ángulo',
       'En Normal: señala la que ha girado; superas el nivel si aciertas al menos 8 de 10 preguntas; el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Una griglia è piena di figure identiche',
+      'Solo una è ruotata di 90°, le altre stanno tutte allo stesso angolo',
+      'In Normale: tocca quella ruotata; almeno 8 risposte giuste su 10 per superarlo; il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Numa casa há um monte de figuras iguais',
+      'Só uma girou 90°; as outras estão no mesmo ângulo',
+      'No Normal: toque a que girou; acerte pelo menos 8 de 10 questões para concluir; o número de questões e a meta sobem com a dificuldade'
     ]},
   'path_recall': {
     zh: [
@@ -9173,6 +12543,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Las casillas se iluminan en orden y forman un camino',
       'Cuando terminen, toca el camino en el mismo orden',
       'Superas el nivel si completas 6 rondas (el camino va de 3 a 8 casillas); si fallas una casilla, pierdes'
+    ],
+    it: [
+      'Le caselle si illuminano una dopo l’altra, tracciando un percorso',
+      'Finito lo spettacolo, tocca lo stesso percorso nello stesso ordine',
+      'Si supera con 6 manche di fila (il percorso cresce da 3 caselle a 8); una casella sbagliata e hai perso'
+    ],
+    pt: [
+      'As casas acendem em sequência, formando um caminho',
+      'Depois de ver, toque esse caminho na mesma ordem',
+      'Conclua passando 6 rodadas (o caminho vai de 3 a 8 casas); errar uma casa é falha'
     ]},
   'perspective_shift_view': {
     zh: [
@@ -9200,6 +12580,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Te dan una vista desde arriba y una dirección de observación',
       'Elige la disposición que se vería «desde ese lado»',
       'El número de preguntas y el mínimo para superar cambian con la dificultad (alrededor del 70 %)'
+    ],
+    it: [
+      'Vengono date una vista dall’alto e una direzione di osservazione',
+      'Scegli la disposizione che vedresti «guardando da quel lato»',
+      'Il numero di domande e la soglia per superarlo cambiano con la difficoltà (circa il 70%)'
+    ],
+    pt: [
+      'É dada uma vista de cima e uma direção de observação',
+      'Escolha o arranjo que se vê «daquele lado»',
+      'O número de questões e a meta variam com a dificuldade (cerca de setenta por cento de acertos para concluir)'
     ]},
   'room_inspector': {
     zh: [
@@ -9227,6 +12617,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En la pantalla hay una habitación arriba y otra abajo',
       'En la de abajo hay 3 detalles distintos de la de arriba',
       'Superas el nivel si señalas los 3; si fallas 3 toques o se acaba el tiempo, pierdes (el tiempo cambia con la dificultad)'
+    ],
+    it: [
+      'Sullo schermo ci sono due stanze, una sopra e una sotto',
+      'In quella sotto ci sono 3 dettagli disposti diversamente da quella sopra',
+      'Indica tutti e 3 per superarlo; con 3 tocchi sbagliati o oltre il tempo massimo hai perso (il tempo massimo cambia con la difficoltà)'
+    ],
+    pt: [
+      'A tela mostra um quarto em cima e outro embaixo',
+      'O de baixo tem 3 detalhes diferentes do de cima',
+      'Conclua apontando os 3; 3 toques errados ou passar do tempo e você falha (o tempo varia com a dificuldade)'
     ]},
   'rotating_maze': {
     zh: [
@@ -9254,6 +12654,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un laberinto de 7×7, pero cada 2 jugadas todo el laberinto gira 90° en sentido horario',
       'Así que el camino que acabas de memorizar gira bajo tus pies',
       'Superas el nivel si llegas a la salida 🏁; si te quedas sin jugadas, pierdes'
+    ],
+    it: [
+      'Un labirinto 7×7, ma ogni 2 passi l’intero labirinto ruota di 90° in senso orario',
+      'Così la strada che avevi appena memorizzato ti gira sotto ai piedi',
+      'Raggiungi l’uscita 🏁 per superarlo; esaurite le mosse hai perso'
+    ],
+    pt: [
+      'Um labirinto 7×7, mas a cada 2 jogadas o labirinto inteiro gira 90° no sentido horário',
+      'Então o caminho que você acabou de decorar gira sob os seus pés',
+      'Conclua chegando à saída 🏁; se as jogadas acabarem, você falha'
     ]},
   'silhouette_match_ortho': {
     zh: [
@@ -9281,6 +12691,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tres capas de bloques de 3×3 apiladas',
       '¿Qué silueta se obtiene al mirar justo desde arriba (proyección ortogonal)? Basta con que haya un bloque en esa casilla',
       'El número de preguntas y el mínimo para superar cambian con la dificultad (alrededor del 70 %)'
+    ],
+    it: [
+      'Tre strati 3×3 di blocchi sovrapposti',
+      'Quale silhouette ottieni guardando dritto dall’alto (proiezione ortogonale)? Basta che una casella abbia un blocco in uno qualsiasi degli strati',
+      'Il numero di domande e la soglia per superarlo cambiano con la difficoltà (circa il 70%)'
+    ],
+    pt: [
+      'Três camadas 3×3 de blocos empilhadas',
+      'Olhando de cima (projeção ortogonal), qual silhueta aparece? Vale a casa que tiver bloco',
+      'O número de questões e a meta variam com a dificuldade (cerca de setenta por cento de acertos para concluir)'
     ]},
   'simon_command': {
     zh: [
@@ -9308,6 +12728,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'La pantalla va dando instrucciones',
       'Solo obedece las que empiecen por «Simón dice»; si no aparece esa frase, debes tocar «No hacer nada ✋»',
       'Cada pregunta tiene un límite de 2,2 segundos; el número de preguntas necesarias para superar cambia con la dificultad (alrededor del 70 %), y si fallas 3, pierdes'
+    ],
+    it: [
+      'Le istruzioni arrivano una dopo l’altra',
+      'Esegui solo quelle che iniziano con «Simon dice»; se quella frase non c’è devi toccare «non faccio nulla ✋»',
+      'Ogni domanda ha un limite di 2.2 secondi; il numero di domande per superarlo cambia con la difficoltà (circa il 70%), con 3 errori hai perso'
+    ],
+    pt: [
+      'A tela dá instruções, uma após a outra',
+      'Só obedeça às que começam com «Simon diz»; sem essa frase, toque em «sem ação ✋»',
+      'Cada questão tem 2.2 segundos; a quantidade para concluir varia com a dificuldade (cerca de setenta por cento), e 3 falhas eliminam'
     ]},
   'simon_sequence': {
     zh: [
@@ -9335,6 +12765,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 casillas numeradas se iluminan en orden',
       'Tócalas en el mismo orden en que se iluminaron',
       'Cada nivel alarga la secuencia una posición; superas el nivel si llegas a longitud 8, y si fallas, pierdes'
+    ],
+    it: [
+      '6 caselle numerate si accendono in sequenza',
+      'Ritoccale nell’ordine in cui si sono accese',
+      'A ogni manche la sequenza si allunga di un passo; arriva a lunghezza 8 per superarlo; un tocco sbagliato e hai perso'
+    ],
+    pt: [
+      '6 casas numeradas acendem em sequência',
+      'Toque de volta na ordem em que acenderam',
+      'A cada nível a sequência cresce uma casa; conclua chegando a 8 de comprimento, e errar é falha'
     ]},
   'source_monitoring': {
     zh: [
@@ -9362,6 +12802,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memoriza primero quién dijo cada uno de los 5 mensajes (8 segundos de límite)',
       'Después te dan los mensajes uno a uno y te preguntan «¿quién dijo esto?»',
       'El número de preguntas y el mínimo para superar cambian con la dificultad (alrededor del 70 %)'
+    ],
+    it: [
+      'Memorizza prima chi ha detto ciascuno dei 5 messaggi (8 secondi di tempo)',
+      'Poi i messaggi arrivano uno alla volta e ti si chiede «chi lo ha detto?»',
+      'Il numero di domande e la soglia per superarlo cambiano con la difficoltà (circa il 70%)'
+    ],
+    pt: [
+      'Primeiro memorize quem disse cada uma das 5 mensagens (8 segundos)',
+      'Depois as mensagens aparecem uma a uma e perguntam «quem disse isso»',
+      'O número de questões e a meta variam com a dificuldade (cerca de setenta por cento de acertos para concluir)'
     ]},
   'sternberg_task': {
     zh: [
@@ -9389,6 +12839,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memoriza primero un grupo de 4 frutas',
       'Después mira una fruta de prueba y decide si estaba en el grupo que memorizaste',
       'En Normal: superas el nivel si aciertas al menos 7 de 10 (cuanto más rápido, más puntos); el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'Memorizza prima un gruppo di 4 frutti',
+      'Poi vedi un frutto sonda: decidi se era nel gruppo che hai memorizzato',
+      'In Normale: almeno 7 risposte giuste su 10 per superarlo (più sei rapido, più punteggio fai); il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Primeiro memorize um conjunto de 4 frutas',
+      'Depois aparece uma fruta-sonda: julgue se ela está no conjunto que você memorizou',
+      'No Normal: acerte pelo menos 7 de 10 (quanto mais rápido, maior a pontuação); o número de questões e a meta sobem com a dificuldade'
     ]},
   'symmetry_span': {
     zh: [
@@ -9416,6 +12876,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Un patrón simétrico de izquierda a derecha',
       'Memoriza primero 4 casillas iluminadas y luego recupéralas de memoria',
       'Superas el nivel si recuerdas bien al menos 4 de 6 preguntas'
+    ],
+    it: [
+      'Un motivo simmetrico a specchio, a destra e a sinistra',
+      'Memorizza prima le 4 caselle accese, poi ricostruiscile a memoria',
+      'Almeno 4 ricostruzioni giuste su 6 per superarlo'
+    ],
+    pt: [
+      'Uma figura simétrica em relação ao eixo vertical',
+      'Primeiro memorize 4 casas acesas e depois as reconstrua de memória',
+      'Conclua restaurando pelo menos 4 de 6'
     ]},
   'temporal_order': {
     zh: [
@@ -9443,6 +12913,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 acontecimientos aparecen desordenados',
       'Tócalos en el orden en que ocurrieron',
       'El número de preguntas y el mínimo para superar cambian con la dificultad (alrededor del 70 %)'
+    ],
+    it: [
+      '4 eventi arrivano in ordine sparso',
+      'Toccali nell’ordine in cui sono accaduti',
+      'Il numero di domande e la soglia per superarlo cambiano con la difficoltà (circa il 70%)'
+    ],
+    pt: [
+      'Os 4 acontecimentos estão fora de ordem',
+      'Toque-os um a um na «ordem em que aconteceram»',
+      'O número de questões e a meta variam com a dificuldade (cerca de setenta por cento de acertos para concluir)'
     ]},
   'temporal_order_judgment': {
     zh: [
@@ -9470,6 +12950,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'A la izquierda y a la derecha se ilumina primero una figura y luego otra',
       'Decide cuál apareció antes',
       'En Normal: superas el nivel si aciertas al menos 7 de 10 (cuanto más rápido, más puntos); el número de preguntas y el mínimo para superar cambian con la dificultad'
+    ],
+    it: [
+      'A sinistra e a destra si accende una figura, una dopo l’altra',
+      'Decidi quale è comparsa prima',
+      'In Normale: almeno 7 risposte giuste su 10 per superarlo (più sei rapido, più punteggio fai); il numero di domande e la soglia per superarlo cambiano con la difficoltà'
+    ],
+    pt: [
+      'Uma figura acende de cada lado, uma depois da outra',
+      'Julgue qual apareceu primeiro',
+      'No Normal: acerte pelo menos 7 de 10 (quanto mais rápido, maior a pontuação); o número de questões e a meta sobem com a dificuldade'
     ]},
   'triple_sequence': {
     zh: [
@@ -9497,6 +12987,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tres filas de puntos de luz parpadean, cada una con su propio ritmo fijo (periodos de 2 / 3 / 4)',
       'En cada tanda debes adivinar la siguiente posición de las tres filas',
       'Superas el nivel si aciertas al menos 11 en 5 tandas'
+    ],
+    it: [
+      'Tre file di punti luminosi ripetono ciascuna il proprio ritmo fisso (periodo 2 / 3 / 4)',
+      'In un colpo solo devi indovinare la posizione del battito successivo su tutte e tre le file',
+      'Si gioca su 5 battiti (15 giudizi in tutto): indovinane almeno 11 per superarlo'
+    ],
+    pt: [
+      'Três fileiras de pontos de luz circulam, cada uma no seu ritmo fixo (períodos 2 / 3 / 4, diferentes)',
+      'De uma vez, você tem de adivinhar a próxima posição de cada fileira',
+      'Em 5 rodadas de palpite, acerte pelo menos 11 para concluir'
     ]},
   'triplets_logic': {
     zh: [
@@ -9524,6 +13024,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El problema da tres frases de «quién es más alto que quién»',
       'De las tres, elige la única ordenación «de mayor a menor» que sea coherente',
       'El número de preguntas cambia con la dificultad (6 en Normal); superas el nivel si aciertas alrededor del 70 %'
+    ],
+    it: [
+      'La domanda dà tre frasi «chi è più alto di chi»',
+      'Dalle tre frasi scegli l’unico ordinamento «dal più alto al più basso» che regge',
+      'Il numero di domande cambia con la difficoltà (6 in Normale); circa il 70% di risposte giuste per superarlo'
+    ],
+    pt: [
+      'A questão dá três frases de «quem é mais alto que quem»',
+      'Entre as três, escolha a única ordenação «do mais alto ao mais baixo» que faz sentido',
+      'O número de questões varia com a dificuldade (Normal: 6); acerte cerca de setenta por cento para concluir'
     ]},
   'visual_search_all': {
     zh: [
@@ -9551,6 +13061,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Entre frutas parecidas que llenan la pantalla hay varias 🍎',
       'Toca todas las 🍎; un fallo resta 2 segundos',
       'El número de rondas cambia con la dificultad (3 en Normal); en cada ronda hay más objetivos y el tiempo se reinicia; superas el nivel si las encuentras todas, y si se acaba el tiempo en cualquier ronda, pierdes'
+    ],
+    it: [
+      'In una schermata piena di frutti simili si nascondono diverse 🍎',
+      'Toccale tutte, una per una; un tocco sbagliato costa 2 secondi',
+      'Il numero di manche cambia con la difficoltà (3 in Normale); a ogni manche i bersagli aumentano e il tempo si azzera; trovale tutte per superarlo, ma se in un punto qualsiasi il tempo scade hai perso'
+    ],
+    pt: [
+      'Numa tela cheia de frutas parecidas há alguns 🍎 misturados',
+      'Toque todos os 🍎; erro desconta 2 segundos',
+      'O número de rodadas varia com a dificuldade (Normal: 3); a cada rodada há mais objetivos e o tempo reinicia; conclua achando tudo, e passar do tempo em qualquer rodada é falha'
     ]},
   'visual_statistical_learning': {
     zh: [
@@ -9578,6 +13098,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Una serie de figuras pasan una tras otra',
       'Tres de ellas aparecen siempre juntas',
       'Al terminar, elige esa combinación entre cuatro; superas el nivel si aciertas al menos 2 de 3 rondas'
+    ],
+    it: [
+      'Una serie di figure sfila una alla volta',
+      'Tre di loro compaiono sempre di fila, tutte insieme',
+      'Finito, scegli quel terzetto tra quattro opzioni; almeno 2 manche giuste su 3 per superarlo'
+    ],
+    pt: [
+      'Uma sequência de figuras pisca uma a uma',
+      'Três figuras sempre aparecem juntas em sequência',
+      'Depois de ver, escolha esse trio entre quatro combinações; conclua acertando pelo menos 2 de 3 rodadas'
     ]},
   'wireframe_3d_rotation': {
     zh: [
@@ -9605,6 +13135,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'El enunciado muestra una figura tridimensional formada por 4 bloques',
       'De las cuatro matrices de puntos, solo una es la proyección ortogonal de la figura «girada en una dirección»',
       'Superas el nivel si aciertas al menos 3 de 4 preguntas'
+    ],
+    it: [
+      'La traccia mostra un solido costruito con 4 blocchi',
+      'Tra quattro griglie di punti, solo una è la sua proiezione ortogonale «dopo una rotazione»',
+      'Almeno 3 risposte giuste su 4 per superarlo'
+    ],
+    pt: [
+      'A questão mostra um sólido montado com 4 blocos',
+      'Dos quatro conjuntos de pontos, só um é a projeção ortogonal dele «depois de girado»',
+      'Conclua acertando pelo menos 3 de 4'
     ]},
   'checkers': {
     zh: [
@@ -9637,6 +13177,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Salta por encima de una ficha rival y cae en la casilla vacía de detrás para comerla; si puedes seguir saltando, sigue',
       'Si puedes comer, estás obligado a hacerlo; si llegas al fondo del rival, asciendes a dama, y la dama puede moverse hacia atrás',
       'Ganas cuando el rival no tiene fichas o no puede mover ninguna'
+    ],
+    it: [
+      'Tocca una tua pedina e poi una casella evidenziata — ti muovi di una diagonale',
+      'Saltando sopra una pedina avversaria e atterrando nella casella vuota oltre la mangi; se puoi continuare a saltare, continua',
+      'Se una cattura è possibile sei obbligato a farla; arrivando all’ultima traversa (la linea di fondo avversaria) la pedina diventa dama, e la dama può muoversi all’indietro',
+      'Vinci quando l’avversario non ha più pedine o non ha mosse legali'
+    ],
+    pt: [
+      'Toque sua peça e depois uma casa destacada — você anda uma casa na diagonal',
+      'Pule a peça do adversário e caia na casa vazia atrás dela para capturá-la; se puder continuar pulando, continue',
+      'Se houver captura, você é obrigado a capturar; chegue à última fileira para virar dama, e a dama pode voltar',
+      'Você ganha quando o adversário fica sem peças ou sem peça que possa mover'
     ]}
 };
 
