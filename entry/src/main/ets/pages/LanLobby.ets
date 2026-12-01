@@ -254,7 +254,7 @@ struct LanLobby {
             .backgroundColor(this.theme().surfaceAlt).borderRadius(Radius.sm)
             .onChange((v: string) => { this.manualIp = v; })
           TextInput({ text: this.manualPort, placeholder: '41235' })
-            .fontSize(FontSize.sm).layoutWeight(1).height(40)
+            .fontSize(FontSize.sm).layoutWeight(1).constraintSize({ minWidth: 84 }).height(40)
             .backgroundColor(this.theme().surfaceAlt).borderRadius(Radius.sm)
             .onChange((v: string) => { this.manualPort = v; })
           Text(TG('连接'))
