@@ -57,6 +57,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap one gem, then a neighbour — the two swap places',
       'Three or more of the same colour in a line clear away; each gem is +10, chains multiply',
       'Reach 600 points within 20 moves (Normal) to clear it'
+    ],
+    fr: [
+      'Touchez une gemme puis une gemme voisine : elles s\'échangent',
+      'Trois gemmes ou plus de même couleur alignées disparaissent ; chaque gemme +10, les combos multiplient',
+      'Atteignez 600 points en 20 coups (normal) pour réussir'
+    ],
+    de: [
+      'Tippe einen Edelstein und dann einen Nachbarn an – die beiden tauschen die Plätze',
+      'Drei oder mehr gleiche Farben in einer Reihe verschwinden; jeder Stein +10, Ketten multiplizieren',
+      'Erreiche 600 Punkte in 20 Zügen (Normal), um die Runde zu schaffen'
     ]
   },
   'g2048': {
@@ -87,6 +97,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hold and drag sideways — the paddle follows your finger',
       'Where the ball hits the paddle decides the angle it bounces back',
       'Clear all 40 bricks (5 rows × 8) to win; if the ball falls past you, you lose'
+    ],
+    fr: [
+      'Maintenez et faites glisser horizontalement : la raquette suit votre doigt',
+      'L\'endroit où la balle frappe la raquette détermine son angle de rebond',
+      'Détruisez les 40 briques (5 rangées × 8) pour gagner ; si la balle tombe, vous perdez'
+    ],
+    de: [
+      'Halte und ziehe seitwärts – das Paddle folgt deinem Finger',
+      'Wo der Ball das Paddle trifft, bestimmt seinen Rückschlagwinkel',
+      'Zerstöre alle 40 Steine (5 Reihen × 8), um zu gewinnen; fällt der Ball ins Aus, verlierst du'
     ]
   },
   'bubble_shooter': {
@@ -99,6 +119,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tap any column of the bubble wall — the loaded bubble flies up that column',
       'It stops just below the lowest bubble there; three or more touching bubbles of the same colour pop together',
       'Each popped bubble is 10 points, plus 50 for the cluster; run out of shots before clearing the wall and you lose'
+    ],
+    fr: [
+      'Touchez une colonne de la muraille : la bulle chargée monte le long de cette colonne',
+      'Elle s\'arrête juste sous la bulle la plus basse ; trois bulles de même couleur ou plus qui se touchent éclatent',
+      'Chaque bulle = 10 points, +50 par groupe ; si vous n\'avez plus de tirs avant d\'avoir tout nettoyé, vous perdez'
+    ],
+    de: [
+      'Tippe eine Spalte der Blasenwand an – die geladene Blase fliegt diese Spalte hinauf',
+      'Sie bleibt direkt unter der untersten Blase stehen; drei oder mehr gleichfarbige Blasen, die sich berühren, platzen',
+      'Jede Blase = 10 Punkte, +50 pro Gruppe; sind die Schüsse aufgebraucht, bevor die Wand leer ist, verlierst du'
     ]
   },
   'compound_connect': {
@@ -651,6 +681,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ten mines hide in a 9×9 field — tap a cell to open it',
       'Your first tap is always safe and automatically clears an opening area around it',
       'A number tells how many of its 8 neighbours are mines; deduce where the rest sit'
+    ],
+    fr: [
+      'Dix mines se cachent dans un champ 9×9 — touchez une case pour l\'ouvrir',
+      'Votre premier toucher est toujours sûr et dégage automatiquement une zone autour',
+      'Un chiffre indique combien de ses 8 voisines sont des mines ; déduisez où sont les autres'
+    ],
+    de: [
+      'Zehn Minen verstecken sich in einem 9×9-Feld – tippe eine Zelle an, um sie zu öffnen',
+      'Dein erster Tipp ist immer sicher und legt automatisch ein Umfeld frei',
+      'Eine Zahl zeigt, wie viele der 8 Nachbarn Minen sind; schließe daraus auf die übrigen'
     ]
   },
   'peg_solitaire': {
@@ -1335,6 +1375,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Classic 9×9 sudoku — every row and column must contain 1–9 exactly once',
       'Each 3×3 box must also hold 1–9 exactly once',
       'Fill the board with no conflicts in any row, column or box to clear it'
+    ],
+    fr: [
+      'Sudoku 9×9 classique — chaque ligne et chaque colonne doivent contenir 1–9 une seule fois',
+      'Chaque bloc 3×3 doit aussi contenir 1–9 une seule fois',
+      'Remplissez la grille sans conflit de ligne, colonne ou bloc pour réussir'
+    ],
+    de: [
+      'Klassisches 9×9-Sudoku – jede Zeile und jede Spalte muss 1–9 genau einmal enthalten',
+      'Jeder 3×3-Block muss ebenfalls 1–9 genau einmal enthalten',
+      'Fülle das Gitter ohne Konflikt in Zeile, Spalte oder Block, um zu bestehen'
     ]
   },
   'sum_snake': {
