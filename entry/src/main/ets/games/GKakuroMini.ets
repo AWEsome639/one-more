@@ -598,7 +598,7 @@ export struct GKakuroMini {
       Row({ space: Space.md }) {
         Button(TG('换一题'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.teal))
+          .fontSize(14).padding({ left: 2, right: 2 }).fontColor(Accent.inkOn(Palette.teal))
           .backgroundColor(Palette.teal).borderRadius(Radius.md)
           .layoutWeight(1).height(Cell.tap(44))
           .focusable(Tv.on())
