@@ -270,13 +270,13 @@ export struct GGravitySort {
     const left: number = this.remain();
     if (left === 0) {
       this.over = true; this.won = true;
-      this.msg = '🎉 全部归位！用了 ' + this.moves + TG(' 步');
+      this.msg = TG2('🎉 全部归位！用了 {0} 步', String(this.moves));
       this.finish(true);
       return;
     }
     if (this.moves >= this.diffTotal) {
       this.over = true;
-      this.msg = '💤 步数用尽，还剩 ' + left + TG(' 块');
+      this.msg = TG2('💤 步数用尽，还剩 {0} 块', String(left));
       this.finish(false);
       return;
     }

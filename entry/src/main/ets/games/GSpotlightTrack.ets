@@ -94,7 +94,7 @@ export struct GSpotlightTrack {
     this.trails = [];
     this.chasing = true;
     this.left = 2 + this.round;
-    this.msg = '盯住亮斑，它会走 ' + String(this.left) + TG(' 步');
+    this.msg = TG2('盯住亮斑，它会走 {0} 步', String(this.left));
     this.moveId = setInterval(() => { this.step(); }, 520);
   }
 
@@ -262,7 +262,7 @@ export struct GSpotlightTrack {
       this.msg = TG2('✅ 对！连对 {0}', String(this.streak));
     } else {
       this.streak = 0;
-      this.msg = '❌ 它停在第 ' + String(this.at + 1) + TG(' 格');
+      this.msg = TG2('❌ 它停在第 {0} 格', String(this.at + 1));
     }
     this.nextTo = setTimeout(() => { this.nextTo = -1; this.advance(); }, 760);
   }

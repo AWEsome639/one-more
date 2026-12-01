@@ -263,9 +263,9 @@ export struct GSubitizingRush {
     this.pick = v;
     if (v === truth) {
       this.right = this.right + 1; this.pulse = 1.045; setTimeout(() => { this.pulse = 1; }, 110);
-      this.msg = '✅ 就是 ' + String(truth) + TG(' 个');
+      this.msg = TG2('✅ 就是 {0} 个', String(truth));
     } else {
-      this.msg = '❌ 其实是 ' + String(truth) + TG(' 个');
+      this.msg = TG2('❌ 其实是 {0} 个', String(truth));
     }
     this.nextTo = setTimeout(() => { this.nextTo = -1; this.advance(); }, 680);
   }

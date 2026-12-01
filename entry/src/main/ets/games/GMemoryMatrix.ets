@@ -304,11 +304,11 @@ export struct GMemoryMatrix {
     this.lives = this.lives - 1;
     if (this.lives <= 0) {
       this.phase = 2; this.over = true; this.won = false;
-      this.msg = '❌ 生命耗尽，止步第 ' + String(this.level) + TG(' 关');
+      this.msg = TG2('❌ 生命耗尽，止步第 {0} 关', String(this.level));
       this.finish(false);
       return;
     }
-    this.msg = '❌ 这格没亮过，还剩 ' + String(this.lives) + TG(' 条命');
+    this.msg = TG2('❌ 这格没亮过，还剩 {0} 条命', String(this.lives));
   }
 
   private finish(solved: boolean): void {
