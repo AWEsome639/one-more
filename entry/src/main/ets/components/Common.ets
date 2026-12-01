@@ -733,7 +733,9 @@ export struct LevelHeader {
                 .fontSize(FontSize.xs)
                 .fontColor(this.theme.inkFaint)
                 .width('100%')
-                .maxLines(1)
+                // ★ 2026-12-02：德语「0 Runden geschafft」在常规布局下被卡片分栏
+                //   压到 ~114vp 宽、单行只显示「0 Runden ...」⇒ 允许两行（19 字符可分行放下）。
+                .maxLines(2)
                 // ★★★ 2026-11-07 溢出审计：同上，maxLines 必须有 textOverflow
                 //   （德语 20 字符 ≈143vp；俄语 ≈161vp）
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
