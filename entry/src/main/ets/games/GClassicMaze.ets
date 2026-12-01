@@ -417,6 +417,9 @@ export struct GClassicMaze {
  .transition(TransitionEffect.OPACITY.animation({ duration: Motion.fast, curve: Motion.snap() })
    .combine(TransitionEffect.scale({ x: 0.85, y: 0.85 })))
  }, (c: number) => 'c' + c) }.width('100%')
+ // ★★★ 2026-12-01 阿语真机：RTL 会镜像迷宫格子行 ⇒ 逻辑列 0 显示在最右，
+ //   左右方向与起点/出口都会与逻辑相反。棋盘是空间内容，钉 LTR。
+ .direction(Direction.Ltr)
  }, (r: number) => 'r' + r)
  }.width('100%').gesture(
  SwipeGesture({ fingers: 1, direction: SwipeDirection.All, speed: 20 }).onAction((e: GestureEvent) => {
