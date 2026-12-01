@@ -685,6 +685,9 @@ export struct GSokoban {
             }, (x: number) => 'sk' + y + '-' + x)
           }
           .width('100%')
+          // ★★★ 2026-12-01 阿语真机：格子行被 RTL 镜像 ⇒ 逻辑列 0 显示在最右，
+          //   左右移动与画面相反。棋盘是空间内容，钉 LTR。
+          .direction(Direction.Ltr)
         }, (y: number) => 'skr' + y)
       }
       .width('100%')
@@ -758,6 +761,8 @@ export struct GSokoban {
           this.padBtn('▶', 'R', 1, 0)
         }
         .width(Cell.of(340))
+        // ★★★ 2026-12-01 阿语真机：方向键顺序同样会镜像 ⇒ 钉 LTR。
+        .direction(Direction.Ltr)
       }
       .width('100%')
 
