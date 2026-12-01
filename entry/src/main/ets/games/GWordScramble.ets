@@ -20,12 +20,12 @@ const ROUNDS: number = 8; const LIMIT_MS: number = 150000;
 const TICK_MS: number = 100; const FEED_MS: number = 900;
 interface Entry { w: string; hint: string }
 const BANK: Entry[] = [
-  { w: 'APPLE', hint: TG('苹果') }, { w: 'BANANA', hint: TG('香蕉') }, { w: 'ORANGE', hint: '橙子' },
-  { w: 'GRAPE', hint: '葡萄' }, { w: 'TIGER', hint: TG('老虎') }, { w: 'RABBIT', hint: '兔子' },
-  { w: 'PENCIL', hint: TG('铅笔') }, { w: 'FLOWER', hint: '花朵' }, { w: 'WINDOW', hint: '窗户' },
-  { w: 'GARDEN', hint: TG('花园') }, { w: 'SUMMER', hint: '夏天' }, { w: 'WINTER', hint: TG('冬天') },
-  { w: 'MUSIC', hint: '音乐' }, { w: 'RIVER', hint: TG('河流') }, { w: 'CANDLE', hint: '蜡烛' },
-  { w: 'KITCHEN', hint: TG('厨房') }, { w: 'MORNING', hint: '早晨' }, { w: 'MONKEY', hint: TG('猴子') }
+  { w: 'APPLE', hint: TG('苹果') }, { w: 'BANANA', hint: TG('香蕉') }, { w: 'ORANGE', hint: TG('橙子') },
+  { w: 'GRAPE', hint: TG('葡萄') }, { w: 'TIGER', hint: TG('老虎') }, { w: 'RABBIT', hint: TG('兔子') },
+  { w: 'PENCIL', hint: TG('铅笔') }, { w: 'FLOWER', hint: TG('花朵') }, { w: 'WINDOW', hint: TG('窗户') },
+  { w: 'GARDEN', hint: TG('花园') }, { w: 'SUMMER', hint: TG('夏天') }, { w: 'WINTER', hint: TG('冬天') },
+  { w: 'MUSIC', hint: TG('音乐') }, { w: 'RIVER', hint: TG('河流') }, { w: 'CANDLE', hint: TG('蜡烛') },
+  { w: 'KITCHEN', hint: TG('厨房') }, { w: 'MORNING', hint: TG('早晨') }, { w: 'MONKEY', hint: TG('猴子') }
 ];
 function mixEntries(src: Entry[]): Entry[] {
   const out: Entry[] = src.slice();

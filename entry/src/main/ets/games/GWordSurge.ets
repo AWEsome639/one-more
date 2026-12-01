@@ -20,14 +20,14 @@ const LIMIT_MS: number = 60000; const TICK_MS: number = 100;
 const TARGET: number = 12; const PENALTY_MS: number = 3000; const FEED_MS: number = 900;
 interface Quiz { w: string; hint: string }
 const BANK: Quiz[] = [
-  { w: 'APPLE', hint: TG('苹果') }, { w: 'BRIDGE', hint: TG('桥') }, { w: 'CANDLE', hint: '蜡烛' },
-  { w: 'DOCTOR', hint: TG('医生') }, { w: 'ENGINE', hint: '发动机' }, { w: 'FOREST', hint: TG('森林') },
-  { w: 'GARDEN', hint: TG('花园') }, { w: 'HARBOR', hint: '港口' }, { w: 'ISLAND', hint: '岛屿' },
-  { w: 'JUNGLE', hint: '丛林' }, { w: 'KITCHEN', hint: TG('厨房') }, { w: 'LADDER', hint: '梯子' },
-  { w: 'MARKET', hint: TG('市场') }, { w: 'NEEDLE', hint: '针' }, { w: 'ORCHID', hint: '兰花' },
+  { w: 'APPLE', hint: TG('苹果') }, { w: 'BRIDGE', hint: TG('桥') }, { w: 'CANDLE', hint: TG('蜡烛') },
+  { w: 'DOCTOR', hint: TG('医生') }, { w: 'ENGINE', hint: TG('发动机') }, { w: 'FOREST', hint: TG('森林') },
+  { w: 'GARDEN', hint: TG('花园') }, { w: 'HARBOR', hint: TG('港口') }, { w: 'ISLAND', hint: TG('岛屿') },
+  { w: 'JUNGLE', hint: TG('丛林') }, { w: 'KITCHEN', hint: TG('厨房') }, { w: 'LADDER', hint: TG('梯子') },
+  { w: 'MARKET', hint: TG('市场') }, { w: 'NEEDLE', hint: TG('针') }, { w: 'ORCHID', hint: TG('兰花') },
   { w: 'POCKET', hint: TG('口袋') }, { w: 'QUARTZ', hint: TG('石英') }, { w: 'RIBBON', hint: TG('丝带') },
-  { w: 'SILVER', hint: '银' }, { w: 'TEMPLE', hint: '庙宇' }, { w: 'UMBRELLA', hint: TG('雨伞') },
-  { w: 'VILLAGE', hint: '村庄' }, { w: 'WHISPER', hint: '低语' }, { w: 'YELLOW', hint: TG('黄色') }
+  { w: 'SILVER', hint: TG('银') }, { w: 'TEMPLE', hint: TG('庙宇') }, { w: 'UMBRELLA', hint: TG('雨伞') },
+  { w: 'VILLAGE', hint: TG('村庄') }, { w: 'WHISPER', hint: TG('低语') }, { w: 'YELLOW', hint: TG('黄色') }
 ];
 function mixQuiz(src: Quiz[]): Quiz[] {
   const out: Quiz[] = src.slice();
