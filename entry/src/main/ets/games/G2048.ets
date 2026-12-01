@@ -868,8 +868,13 @@ export struct G2048 {
             this.dirBtn('↓', 2)
             this.dirBtn('→', 1)
           }
+          .direction(Direction.Ltr)
         }
         .width('100%')
+        // ★★★ 2026-12-01 阿语真机：RTL 把方向键顺序镜像成「→ ↓ ←」，
+        //   但每个键的方向含义没变 ⇒ 玩家看到的箭头与动作相反。方向键属于**空间控件**，
+        //   必须钉成 LTR（与 GBreakout 球场同一条判据）。
+        .direction(Direction.Ltr)
 
         // ★★★ 2026-10-23 路线 C：提示文字
         //   ⚠️ 我第一版只加了 hintText 状态和 askHint() 方法，**忘了在界面上渲染它**
