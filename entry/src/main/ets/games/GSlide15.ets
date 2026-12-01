@@ -677,6 +677,9 @@ export struct GSlide15 {
             }, (c: number) => 's15c' + r + '-' + c)
           }
           .width('100%')
+          // ★★★ 2026-12-01 阿语真机：数字盘格子行被 RTL 镜像 ⇒ 左右滑动与画面相反。
+          //   棋盘是空间内容，钉 LTR。
+          .direction(Direction.Ltr)
         }, (r: number) => 's15r' + r)
       }
       .width(Math.min(Bp.width - 2 * Space.lg, Math.max(140, Bp.height - 360)))

@@ -585,6 +585,9 @@ export struct GSnake {
             }
             .width('100%')
             .layoutWeight(1)
+            // ★★★ 2026-12-01 阿语真机：格子行被 RTL 镜像 ⇒ 左右转向与画面相反。
+            //   棋盘是空间内容，钉 LTR（同 G2048/Tetris/迷宫/推箱子）。
+            .direction(Direction.Ltr)
           }, (r: number) => 'r' + r)
         }
         .width('100%')
@@ -637,6 +640,8 @@ export struct GSnake {
         this.dirBtn('→', 1, 'r')
       }
       .width('100%')
+      // ★★★ 2026-12-01 阿语真机：方向键顺序被 RTL 镜像成「→ ↓ ↑ ←」⇒ 钉 LTR。
+      .direction(Direction.Ltr)
 
       // 暂停 / 重开
       Row({ space: Space.md }) {
