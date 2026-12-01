@@ -462,9 +462,12 @@ struct GuidePage {
    *   `@Builder` 的参数会被 ArkUI 记忆化，传算好的字符串时换语言不重建。
    */
   kv(kZh: string, kEn: string, vZh: string, vEn: string) {
+    // ★★★ 2026-12-02 法语真机：调用点传入的已经是 TG() 译好的串（GameI18n 10 语言），
+    //   这里再 this.t() 一次会因为「法文串不是 I18n 的中文 key」而**退回英文**
+    //   ⇒ 直接渲染传入值；语言切换时 build 重跑、TG 值变化，Builder 参数随之变化会重建。
     Row({ space: Space.sm }) {
-      Text(this.t(kZh, kEn)).fontSize(FontSize.xs).fontColor(Accent.textOn(this.theme().isDark, this.accentColor())).width(88)
-      Text(this.t(vZh, vEn)).fontSize(FontSize.sm).fontColor(this.theme().inkSoft).layoutWeight(1)
+      Text(kZh).fontSize(FontSize.xs).fontColor(Accent.textOn(this.theme().isDark, this.accentColor())).width(88)
+      Text(vZh).fontSize(FontSize.sm).fontColor(this.theme().inkSoft).layoutWeight(1)
     }
     .width('100%')
   }
