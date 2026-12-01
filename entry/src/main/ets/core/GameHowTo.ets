@@ -28,6 +28,18 @@ export interface HowTo {
   zh: string[];
   /** 英文要点（与 zh 一一对应） */
   en: string[];
+  // ★★★ 2026-12-02：多语言槽位（与 zh 一一对应，条数必须一致）。
+  //   未填时 GuidePage 回退 en —— 这样翻译可以按语言/按游戏增量填，
+  //   不需要一次性改 355 条；导出/合并脚本见 tools/export_howto_jsonl.py。
+  ja?: string[];
+  ko?: string[];
+  es?: string[];
+  fr?: string[];
+  de?: string[];
+  pt?: string[];
+  ru?: string[];
+  it?: string[];
+  ar?: string[];
 }
 
 /**
@@ -57,6 +69,12 @@ export const HOW_TO: Record<string, HowTo> = {
       'Swipe up, down, left or right — every tile slides that way at once',
       'Two tiles with the same number merge into one, doubling the value',
       'After each valid move a new 2 or 4 appears in a random empty cell'
+    ],
+    // ★ 2026-12-02 第一条真实译文（证明增量翻译链路）：法语
+    fr: [
+      'Faites glisser le plateau dans une direction : toutes les tuiles glissent en même temps',
+      'Deux tuiles de même valeur qui se rencontrent fusionnent et doublent',
+      'Après chaque déplacement valide, un 2 ou un 4 apparaît dans une case vide au hasard'
     ]
   },
   'breakout': {

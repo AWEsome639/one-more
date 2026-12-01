@@ -357,6 +357,35 @@ struct GuidePage {
       })
   }
 
+  /** 当前语言的多语言要点；没填或条数不一致 ⇒ null（调用方回退 en） */
+  private tipsForLang(h: HowTo): string[] | null {
+    const lang: string = this.langCode;
+    let arr: string[] | undefined = undefined;
+    if (lang === 'ja') {
+      arr = h.ja;
+    } else if (lang === 'ko') {
+      arr = h.ko;
+    } else if (lang === 'es') {
+      arr = h.es;
+    } else if (lang === 'fr') {
+      arr = h.fr;
+    } else if (lang === 'de') {
+      arr = h.de;
+    } else if (lang === 'pt') {
+      arr = h.pt;
+    } else if (lang === 'ru') {
+      arr = h.ru;
+    } else if (lang === 'it') {
+      arr = h.it;
+    } else if (lang === 'ar') {
+      arr = h.ar;
+    }
+    if (arr === undefined || arr.length !== h.zh.length) {
+      return null;
+    }
+    return arr;
+  }
+
   private tips(): string[] {
     const m: GameMeta | undefined = this.meta;
     if (m === undefined) {
@@ -372,7 +401,10 @@ struct GuidePage {
       // ★ 2026-11-29：玩法要点只有 zh/en 两套；繁中用户原来拿到简体。
       //   复用既有 简→繁 转换器（与界面同一套表），让 355 条要点在繁中下也是繁体。
       const isHant: boolean = this.langCode === 'zh-Hant';
-      const arr: string[] = isZh ? h.zh : h.en;
+      // ★★★ 2026-12-02：新增 9 语言槽位——当前语言有译文就用它，没有才回退 en。
+      //   （翻译可按语言/按游戏增量填，见 docs/翻译-355款-方案.md）
+      const localized: string[] | null = this.tipsForLang(h);
+      const arr: string[] = isZh ? h.zh : (localized !== null ? localized : h.en);
       for (let i = 0; i < arr.length; i++) {
         out.push(isHant ? toTrad(arr[i]) : arr[i]);
       }
