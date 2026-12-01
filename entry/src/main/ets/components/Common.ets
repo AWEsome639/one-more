@@ -1463,7 +1463,7 @@ build() {
           //       ② 游戏名是**专有名词**，缩写会失真（"Составная линия" ≠ "Составная"）
           //       ③ 隔壁副标题 20 行前就是这么做的（minFontSize(8)），概念一致、无新机制
           //       ④ 一行、可逆；真要再挤不下，下一步才是"宽屏改 3 列"（布局改动，另议）
-          .minFontSize(11)
+          .minFontSize(9)
           .maxFontSize(Bp.tinyWatch() ? FontSize.sm : FontSize.md)
           .fontWeight(FontWeight.Bold)
           .fontColor(Accent.inkOn(this.cardColor()))
