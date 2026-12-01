@@ -843,7 +843,7 @@ export struct GAkari {
 
       Row({ space: Space.sm }) {
         Button(TG('换一题'))
-          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
+          .labelStyle({ maxLines: 3, overflow: TextOverflow.Ellipsis })
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(9)
           .padding({ left: 2, right: 2 })
@@ -862,7 +862,7 @@ export struct GAkari {
             this.reset();
           })
         Button(TG('提示'))
-          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
+          .labelStyle({ maxLines: 3, overflow: TextOverflow.Ellipsis })
           .fontSize(9)
           .padding({ left: 2, right: 2 })
           .fontColor(Accent.inkOn(Palette.cyan))
@@ -880,7 +880,7 @@ export struct GAkari {
           })
         Button(LanRace.isRacing() ? TG('联机禁用')
           : (this.demoId >= 0 ? TG('演示中…') : (this.autoId >= 0 ? TG('停代打') : TG('AI 代打'))))
-          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
+          .labelStyle({ maxLines: 3, overflow: TextOverflow.Ellipsis })
           .fontSize(9)
           .padding({ left: 2, right: 2 })
           .layoutWeight(1)
@@ -901,7 +901,7 @@ export struct GAkari {
             this.askAuto();
           })
         Button(TG('清空灯'))
-          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
+          .labelStyle({ maxLines: 3, overflow: TextOverflow.Ellipsis })
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(9)
           .padding({ left: 2, right: 2 })
@@ -923,7 +923,7 @@ export struct GAkari {
             }
           })
         Button(TG('放弃'))
-          .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
+          .labelStyle({ maxLines: 3, overflow: TextOverflow.Ellipsis })
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(9)
           .padding({ left: 2, right: 2 })
