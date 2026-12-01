@@ -1831,11 +1831,15 @@ build() {
       .width(38).height(38)
 
       Column({ space: 4 }) {
-        Row() {
+        Row({ space: Space.xs }) {
+          // ★★★ 2026-12-02 法语真机：「100 XP avant le niveau suivant0%」——长文案把 Blank 挤成 0，
+          //   百分比贴着文字。改成文字 layoutWeight(1)（可缩到 9sp/省略）+ Row 自带间隔，
+          //   百分比永远与文字隔开；空间不够时先缩字，再省略。
           Text(Digits(this.tn('再攒 {n} 点经验就升级', '{n} XP to next level', this.xpToNext(),
                  'Ещё {n} опыт до уровня', 'Ещё {n} опыта до уровня', 'Ещё {n} опыта до уровня'), this.langCode))
+            .layoutWeight(1).maxLines(1).minFontSize(9).maxFontSize(FontSize.xxs)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
             .fontSize(FontSize.xxs).fontColor(this.theme().inkSoft)
-          Blank()
           Text(Digits(this.levelPct() + '%', this.langCode))
             .fontSize(FontSize.xxs).fontColor(Accent.textOn(this.theme().isDark, this.accentColor())).fontWeight(FontWeight.Bold)
         }
