@@ -928,6 +928,12 @@ build() {
     Row({ space: 4 }) {
       Text(icon).fontSize(FontSize.xs)
       Text(this.t(zh, en)).fontSize(FontSize.xs)
+        // ★★★ 2026-12-01 阿语/德语真机：三枚胶囊等宽，「System folgen」会被硬裁在卡片边缘。
+        //   让文字占剩余宽（layoutWeight），再缩字号/省略号 —— 硬裁比「…」更像 bug。
+        .layoutWeight(1)
+        .textAlign(TextAlign.Center)
+        .minFontSize(9).maxFontSize(FontSize.xs).maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
         .fontWeight(this.mode === m ? FontWeight.Bold : FontWeight.Normal)
         .fontColor(this.mode === m ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
     }
