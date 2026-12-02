@@ -165,8 +165,8 @@ export struct GChess {
     empty();
     this.board[this.idx(7, 7)] = K;
     this.board[this.idx(0, 0)] = -K;
-    this.board[this.idx(0, 1)] = R;
-    this.board[this.idx(1, 0)] = R;
+    this.board[this.idx(0, 7)] = R;
+    this.board[this.idx(1, 7)] = R;
     this.turn = BLACK;
     const bm: CMove[] = this.allLegal(BLACK);
     console.log('CHESSTEST mate=' + (bm.length === 0 && this.inCheck(BLACK) ? 'PASS' : 'FAIL'));
@@ -631,6 +631,89 @@ export struct GChess {
 
   // ───────────────────── 绘制 ─────────────────────
 
+  /** 画棋子：圆牌 + 棋子剪影（王/后/车/象/马/兵形状不同，黑白底色对比强） */
+  private drawPiece(p: number, x: number, y: number, c: number): void {
+    const ctx: CanvasRenderingContext2D = this.ctx;
+    const isW: boolean = sideOf(p) === WHITE;
+    const t: number = typeOf(p);
+    const sk = Skin.def();
+    const fill: string = isW ? sk.pieceWhite : sk.pieceBlack;
+    const ink: string = isW ? '#1E1A14' : '#F7F2E6';
+    const rim: string = isW ? '#2A241C' : '#F7F2E6';
+    // 圆牌
+    ctx.beginPath();
+    ctx.arc(x, y, c * 0.40, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = rim;
+    ctx.lineWidth = Math.max(1.5, c * 0.045);
+    ctx.stroke();
+    // 剪影
+    ctx.fillStyle = ink;
+    ctx.strokeStyle = ink;
+    const r = c * 1.0;
+    ctx.beginPath();
+    if (t === P) {
+      ctx.arc(x, y - 0.10 * r, 0.14 * r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(x - 0.05 * r, y, 0.10 * r, 0.16 * r);
+      ctx.fillRect(x - 0.18 * r, y + 0.16 * r, 0.36 * r, 0.08 * r);
+    } else if (t === R) {
+      ctx.fillRect(x - 0.20 * r, y - 0.12 * r, 0.40 * r, 0.30 * r);
+      ctx.fillRect(x - 0.20 * r, y - 0.26 * r, 0.10 * r, 0.14 * r);
+      ctx.fillRect(x - 0.05 * r, y - 0.26 * r, 0.10 * r, 0.14 * r);
+      ctx.fillRect(x + 0.10 * r, y - 0.26 * r, 0.10 * r, 0.14 * r);
+    } else if (t === B) {
+      ctx.moveTo(x, y - 0.30 * r);
+      ctx.lineTo(x + 0.20 * r, y + 0.14 * r);
+      ctx.lineTo(x - 0.20 * r, y + 0.14 * r);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(x, y - 0.34 * r);
+      ctx.lineTo(x, y - 0.24 * r);
+      ctx.lineWidth = Math.max(1.5, c * 0.04);
+      ctx.stroke();
+    } else if (t === N) {
+      ctx.moveTo(x - 0.22 * r, y + 0.18 * r);
+      ctx.lineTo(x - 0.20 * r, y - 0.06 * r);
+      ctx.lineTo(x - 0.04 * r, y - 0.28 * r);
+      ctx.lineTo(x + 0.04 * r, y - 0.16 * r);
+      ctx.lineTo(x + 0.18 * r, y - 0.22 * r);
+      ctx.lineTo(x + 0.22 * r, y - 0.02 * r);
+      ctx.lineTo(x + 0.10 * r, y + 0.18 * r);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x + 0.02 * r, y - 0.14 * r, 0.035 * r, 0, Math.PI * 2);
+      ctx.fillStyle = rim;
+      ctx.fill();
+    } else if (t === Q) {
+      ctx.moveTo(x - 0.24 * r, y + 0.16 * r);
+      ctx.lineTo(x - 0.28 * r, y - 0.16 * r);
+      ctx.lineTo(x - 0.10 * r, y - 0.04 * r);
+      ctx.lineTo(x, y - 0.28 * r);
+      ctx.lineTo(x + 0.10 * r, y - 0.04 * r);
+      ctx.lineTo(x + 0.28 * r, y - 0.16 * r);
+      ctx.lineTo(x + 0.24 * r, y + 0.16 * r);
+      ctx.closePath();
+      ctx.fill();
+    } else if (t === K) {
+      ctx.fillRect(x - 0.045 * r, y - 0.34 * r, 0.09 * r, 0.18 * r);
+      ctx.fillRect(x - 0.15 * r, y - 0.28 * r, 0.30 * r, 0.08 * r);
+      ctx.beginPath();
+      ctx.moveTo(x - 0.20 * r, y + 0.16 * r);
+      ctx.lineTo(x - 0.18 * r, y - 0.10 * r);
+      ctx.lineTo(x, y - 0.18 * r);
+      ctx.lineTo(x + 0.18 * r, y - 0.10 * r);
+      ctx.lineTo(x + 0.20 * r, y + 0.16 * r);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // 底座
+    ctx.fillRect(x - 0.20 * r, y + 0.16 * r, 0.40 * r, 0.08 * r);
+  }
+
   private draw(): void {
     const ctx: CanvasRenderingContext2D = this.ctx;
     const s: number = this.boardSize;
@@ -666,28 +749,16 @@ export struct GChess {
       ctx.fillStyle = 'rgba(31, 111, 235, 0.45)';
       ctx.fill();
     }
-    // 棋子：圆牌 + 字母（Unicode 棋子字形在鸿蒙上太小，改成可读的字母牌）
-    const letters: string[] = ['', 'P', 'N', 'B', 'Q', 'R', 'K'];
+    // 棋子：圆牌 + 剪影（王/后/车/象/马/兵形状不同）
     for (let i = 0; i < 64; i++) {
       const p: number = this.board[i];
       if (p === EMPTY) { continue; }
       const x: number = (i % 8) * c + c / 2;
       const y: number = Math.floor(i / 8) * c + c / 2;
-      const isW: boolean = sideOf(p) === WHITE;
-      ctx.beginPath();
-      ctx.arc(x, y, c * 0.38, 0, Math.PI * 2);
-      ctx.fillStyle = isW ? '#FFFDF5' : '#23262D';
-      ctx.fill();
-      ctx.strokeStyle = isW ? '#5A4A38' : '#EFEFEF';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.font = 'bold ' + (c * 0.42) + 'px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = isW ? '#23262D' : '#FFFDF5';
-      ctx.fillText(letters[typeOf(p)], x, y + 1);
+      this.drawPiece(p, x, y, c);
     }
   }
+
 
   build() {
     Column({ space: Space.sm }) {
