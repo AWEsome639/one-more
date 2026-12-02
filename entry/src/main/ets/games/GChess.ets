@@ -149,7 +149,7 @@ export struct GChess {
     // ④ 升变四种
     empty();
     this.board[this.idx(3, 7)] = K;
-    this.board[this.idx(4, 0)] = -K;
+    this.board[this.idx(0, 0)] = -K;
     this.board[this.idx(4, 1)] = P;
     ms = this.legalMoves(this.idx(4, 1));
     let promos: number = 0;
@@ -163,10 +163,10 @@ export struct GChess {
     console.log('CHESSTEST check=' + (this.inCheck(BLACK) ? 'PASS' : 'FAIL'));
     // ⑥ 将死（黑王被车闷杀，白王护住）
     empty();
-    this.board[this.idx(3, 7)] = K;
-    this.board[this.idx(4, 0)] = -K;
-    this.board[this.idx(4, 1)] = R;
-    this.board[this.idx(5, 7)] = K;
+    this.board[this.idx(7, 7)] = K;
+    this.board[this.idx(0, 0)] = -K;
+    this.board[this.idx(0, 1)] = R;
+    this.board[this.idx(1, 0)] = R;
     this.turn = BLACK;
     const bm: CMove[] = this.allLegal(BLACK);
     console.log('CHESSTEST mate=' + (bm.length === 0 && this.inCheck(BLACK) ? 'PASS' : 'FAIL'));
