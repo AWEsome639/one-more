@@ -3490,6 +3490,74 @@ export const HOW_TO: Record<string, HowTo> = {
       'يجب رد الكش؛ الكش مات أو الجمود خسارة'
     ]
   },
+  'draughts': {
+    zh: [
+      '你执白先行：点自己的棋子，再点蓝点',
+      '兵斜走一格向前；吃子可以向前或向后跳',
+      '有吃子必须吃，且必须选吃子最多的走法',
+      '兵到底线升王，王可沿斜线任意距离走/吃；吃光或困死对方即胜'
+    ],
+    en: [
+      'You play white: tap a piece, then a blue dot',
+      'Men move one step diagonally forward; captures jump forward or backward',
+      'Captures are forced, and you must choose the sequence taking the most pieces',
+      'Men crown on the last rank; kings fly along diagonals; win by capturing or blocking all'
+    ],
+    fr: [
+      'Vous jouez blanc : touchez un pion puis un point bleu',
+      'Les pions avancent d’une case en diagonale ; les prises sautent avant ou arrière',
+      'La prise est obligatoire et doit être la plus longue',
+      'Les pions couronnent ; les dames vont à volonté sur les diagonales'
+    ],
+    de: [
+      'Du spielst Weiß: Stein antippen, dann blauen Punkt',
+      'Steine ziehen einen Schritt diagonal; Schlagen springt vorwärts oder rückwärts',
+      'Schlagen ist Pflicht und muss die meisten Steine nehmen',
+      'Auf der letzten Reihe wird zur Dame; Damen ziehen beliebig diagonal'
+    ],
+    es: [
+      'Juegas blancas: toca una pieza y luego un punto azul',
+      'Las damas simples avanzan una diagonal; capturan saltando adelante o atrás',
+      'La captura es obligatoria y debe ser la más larga',
+      'Coronan en la última fila; las reinas vuelan por diagonales'
+    ],
+    it: [
+      'Giochi bianco: tocca un pezzo, poi un punto blu',
+      'Le pedine avanzano di una diagonale; catturano saltando avanti o indietro',
+      'La cattura è obbligatoria e deve essere la più lunga',
+      'Le pedine coronano; le dame volano sulle diagonali'
+    ],
+    pt: [
+      'Você joga de brancas: toque numa peça e depois num ponto azul',
+      'As pedras andam uma diagonal; capturam saltando à frente ou atrás',
+      'A captura é obrigatória e deve ser a mais longa',
+      'Pedras coroam na última fila; damas voam nas diagonais'
+    ],
+    ru: [
+      'Вы играете белыми: коснитесь шашки, затем синей точки',
+      'Простые шашки идут на одну диагональ; бьют вперёд и назад',
+      'Бить обязательно, и выбирать надо самый длинный бой',
+      'На последней линии шашка становится дамкой; дамки ходят по диагонали'
+    ],
+    ja: [
+      'あなたは白番：駒をタップして青い点へ',
+      'ポーンは斜め前へ1マス、取りは前後どちらにも跳べる',
+      '取れるときは必ず取り、最も多く取る手を選ぶ',
+      '最終段でキングに昇格、キングは斜めに自由に動ける'
+    ],
+    ko: [
+      '당신은 백색: 말을 누르고 파란 점으로',
+      '폰은 대각선 앞으로 한 칸, 잡기는 앞뒤 모두 가능',
+      '잡을 수 있으면 반드시 잡고, 가장 많이 잡는 수를 선택',
+      '마지막 줄에서 킹으로 승급, 킹은 대각선 자유 이동'
+    ],
+    ar: [
+      'تلعب بالأبيض: المس قطعة ثم نقطة زرقاء',
+      'الجنود تتحرك قطرية خطوة، والأكل يقفز أمامًا وخلفًا',
+      'الأكل إلزامي ويجب اختيار أطول سلسلة',
+      'الترقية إلى ملكة في الصف الأخير، والملكة تتحرك قطريًا بحرية'
+    ]
+  },
   'jungle': {
     zh: [
       '你执红先行：点自己的兽，再点蓝点',

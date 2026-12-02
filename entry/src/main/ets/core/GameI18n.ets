@@ -23,6 +23,8 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "国际跳棋": { "en": "Draughts" },
+
   "提示：": { "en": "Hint: " },
   "出子占中心": { "en": "develop toward the centre" },
   "可以吃子": { "en": "you can win a piece" },

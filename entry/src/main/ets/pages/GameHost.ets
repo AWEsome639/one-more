@@ -77,6 +77,7 @@ import { GCategoryFluency } from '../games/GCategoryFluency';
 import { GChainReaction } from '../games/GChainReaction';
 import { GChalkAndTalk } from '../games/GChalkAndTalk';
 import { GChangeBlindness } from '../games/GChangeBlindness';
+import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
 import { GChess } from '../games/GChess';
 import { GCheckers } from '../games/GCheckers';
@@ -1581,6 +1582,12 @@ struct GameHost {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             } else {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            }
+          } else if (this.gameId === 'draughts') {
+            if (this.diffTick % 2 === 0) {
+              GDraughts({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            } else {
+              GDraughts({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
           } else if (this.gameId === 'jungle') {
             if (this.diffTick % 2 === 0) {
