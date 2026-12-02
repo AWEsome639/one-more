@@ -267,7 +267,7 @@ export struct GDraughts {
 
   private tap(x: number, y: number): void {
     if (this.over || this.turn !== 1) { return; }
-    const c: number = this.boardSize * Bp.scale() / 10;
+    const c: number = this.boardSize / 10;
     const ix: number = Math.floor(x / c);
     const iy: number = Math.floor(y / c);
     if (ix < 0 || ix >= W || iy < 0 || iy >= H) { return; }
@@ -275,21 +275,22 @@ export struct GDraughts {
     const p: number = this.board[i];
     if (p > 0) {
       this.selected = i;
-      const ms: DMove[] = this.movesFor(i);
+      const all: DMove[] = this.legalMoves(1);
       const ts: number[] = [];
-      for (let k = 0; k < ms.length; k++) {
-        if (ts.indexOf(ms[k].tos[0]) < 0) { ts.push(ms[k].tos[0]); }
+      for (let k = 0; k < all.length; k++) {
+        if (all[k].from === i && ts.indexOf(all[k].tos[0]) < 0) { ts.push(all[k].tos[0]); }
       }
       this.targets = ts;
+      console.log('TAPD sel=' + i + ' moves=' + all.length + ' targets=' + ts.length);
       this.scheduleDraw();
       return;
     }
     if (this.selected < 0) { return; }
-    const ms: DMove[] = this.movesFor(this.selected);
+    const all: DMove[] = this.legalMoves(1);
     let best: DMove | undefined = undefined;
-    for (let k = 0; k < ms.length; k++) {
-      if (ms[k].tos[0] === i) {
-        if (best === undefined || ms[k].caps.length > best.caps.length) { best = ms[k]; }
+    for (let k = 0; k < all.length; k++) {
+      if (all[k].from === this.selected && all[k].tos[0] === i) {
+        if (best === undefined || all[k].caps.length > best.caps.length) { best = all[k]; }
       }
     }
     if (best === undefined) { return; }
