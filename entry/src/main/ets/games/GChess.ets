@@ -82,6 +82,7 @@ export struct GChess {
   aboutToAppear(): void {
     this.boardSize = this.calcBoard();
     this.reset();
+    this.runSelfTest();
   }
 
   aboutToDisappear(): void {
@@ -97,6 +98,80 @@ export struct GChess {
     const h: number = Bp.height - 340;
     const s: number = Math.min(w, h);
     return s > 200 ? s : 200;
+  }
+
+  /** 纯规则自测：结果打 hilog（前缀 CHESSTEST） */
+  private runSelfTest(): void {
+    const saved: number[] = this.board;
+    const savedCastle: number = this.castling;
+    const savedEp: number = this.ep;
+    const empty = (): void => {
+      const b: number[] = [];
+      for (let i = 0; i < 64; i++) { b.push(EMPTY); }
+      this.board = b;
+      this.castling = 0;
+      this.ep = -1;
+    };
+    // ① 短易位可用
+    empty();
+    this.board[this.idx(4, 7)] = K;
+    this.board[this.idx(7, 7)] = R;
+    this.board[this.idx(4, 0)] = -K;
+    this.castling = 15;
+    let ms: CMove[] = this.legalMoves(this.idx(4, 7));
+    let ok: boolean = false;
+    for (let k = 0; k < ms.length; k++) { if (ms[k].to === this.idx(6, 7) && ms[k].flag === 1) { ok = true; } }
+    console.log('CHESSTEST castleShort=' + (ok ? 'PASS' : 'FAIL'));
+    // ② 中间有子不能易位
+    empty();
+    this.board[this.idx(4, 7)] = K;
+    this.board[this.idx(7, 7)] = R;
+    this.board[this.idx(5, 7)] = B;
+    this.board[this.idx(4, 0)] = -K;
+    this.castling = 15;
+    ms = this.legalMoves(this.idx(4, 7));
+    ok = false;
+    for (let k = 0; k < ms.length; k++) { if (ms[k].flag === 1) { ok = true; } }
+    console.log('CHESSTEST castleBlocked=' + (!ok ? 'PASS' : 'FAIL'));
+    // ③ 吃过路兵
+    empty();
+    this.board[this.idx(4, 7)] = K;
+    this.board[this.idx(4, 0)] = -K;
+    this.board[this.idx(4, 3)] = P;
+    this.board[this.idx(3, 3)] = -P;
+    this.ep = this.idx(3, 2);
+    this.turn = WHITE;
+    ms = this.legalMoves(this.idx(4, 3));
+    ok = false;
+    for (let k = 0; k < ms.length; k++) { if (ms[k].to === this.idx(3, 2) && ms[k].flag === 2) { ok = true; } }
+    console.log('CHESSTEST enPassant=' + (ok ? 'PASS' : 'FAIL'));
+    // ④ 升变四种
+    empty();
+    this.board[this.idx(3, 7)] = K;
+    this.board[this.idx(4, 0)] = -K;
+    this.board[this.idx(4, 1)] = P;
+    ms = this.legalMoves(this.idx(4, 1));
+    let promos: number = 0;
+    for (let k = 0; k < ms.length; k++) { if (ms[k].flag === 3) { promos++; } }
+    console.log('CHESSTEST promotion=' + (promos === 4 ? 'PASS' : 'FAIL'));
+    // ⑤ 被将军
+    empty();
+    this.board[this.idx(3, 7)] = K;
+    this.board[this.idx(4, 0)] = -K;
+    this.board[this.idx(4, 5)] = R;
+    console.log('CHESSTEST check=' + (this.inCheck(BLACK) ? 'PASS' : 'FAIL'));
+    // ⑥ 将死（黑王被车闷杀，白王护住）
+    empty();
+    this.board[this.idx(3, 7)] = K;
+    this.board[this.idx(4, 0)] = -K;
+    this.board[this.idx(4, 1)] = R;
+    this.board[this.idx(5, 7)] = K;
+    this.turn = BLACK;
+    const bm: CMove[] = this.allLegal(BLACK);
+    console.log('CHESSTEST mate=' + (bm.length === 0 && this.inCheck(BLACK) ? 'PASS' : 'FAIL'));
+    this.board = saved;
+    this.castling = savedCastle;
+    this.ep = savedEp;
   }
 
   private reset(): void {
