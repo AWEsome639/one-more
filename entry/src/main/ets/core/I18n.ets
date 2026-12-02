@@ -1127,7 +1127,7 @@ const GAME_NAME: Record<string, Record<string, string>> = {
   "sokoban": { "ja": "倉庫番", "ko": "소코반", "fr": "Sokoban", "de": "Sokoban", "es": "Sokoban", "ru": "Сокобан", "ar": "سوكوبان", "pt": "Sokoban", "it": "Sokoban" },
   "solitaire": { "ja": "クロンダイク", "ko": "클론다이크", "fr": "Klondike", "de": "Klondike", "es": "Klondike", "ru": "Клондайк", "ar": "كلوندايك", "pt": "Klondike", "it": "Klondike" },
   "mahjong_solitaire": { "ja": "上海麻雀", "ko": "마작 솔리테어", "fr": "Mahjong Solitaire", "de": "Mahjong Solitaire", "es": "Mahjong Solitaire", "ru": "Маджонг", "ar": "ماهجونغ", "pt": "Mahjong Solitaire", "it": "Mahjong Solitaire" },
-  "lock_pattern": { "ja": "パターンロック", "ko": "패턴 잠금", "fr": "Verrouillage par motif", "de": "Mustersperre", "es": "Patrón de desbloqueo", "ru": "Ключ-узор", "ar": "نمط القفل", "pt": "Padrão de desbloqueio", "it": "Sequenza di sblocco" },
+  "lock_pattern": { "ja": "パターンロック", "ko": "패턴 잠금", "fr": "Motif verrou", "de": "Mustersperre", "es": "Patrón-clave", "ru": "Ключ-узор", "ar": "نمط القفل", "pt": "Padrão-chave", "it": "Segno-sblocco" },
   "life": { "ja": "ライフゲーム", "ko": "라이프 게임", "fr": "Jeu de la vie", "de": "Game of Life", "es": "Juego de la vida", "ru": "Игра «Жизнь»", "ar": "لعبة الحياة", "pt": "Jogo da Vida", "it": "Gioco della vita" },
   "sieve": { "ja": "エラトステネスの篩", "ko": "에라토스테네스의 체", "fr": "Crible d’Ératosthène", "de": "Sieb des Eratosthenes", "es": "Criba de Eratóstenes", "ru": "Решето Эратосфена", "ar": "غربال إراتوستينس", "pt": "Crivo de Eratóstenes", "it": "Crivello di Eratostene" },
   "kakuro_mini": { "ja": "ミニ数谜", "ko": "미니 카쿠로", "fr": "Kakuro mini", "de": "Kakuro mini", "es": "Kakuro mini", "ru": "Мини-какуро", "ar": "كاكورو مصغّر", "pt": "Kakuro mini", "it": "Kakuro mini" },
