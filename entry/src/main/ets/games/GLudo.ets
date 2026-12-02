@@ -78,6 +78,7 @@ export struct GLudo {
   @State private ranks: number[] = [];
   @State private round: number = 0;
   @State private boardSize: number = 320;
+  @State private autoAll: boolean = false;
 
   private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
   private ready: boolean = false;
@@ -134,7 +135,7 @@ export struct GLudo {
     this.startedAt = Date.now();
     this.msg = TG('掷骰子开始') + ' · P1';
     this.scheduleDraw();
-    if (this.turn !== 0) { this.scheduleAi(); }
+    if (this.turn !== 0 || this.autoAll) { this.scheduleAi(); }
   }
 
   /** 这一方是否已全部到家 */
@@ -219,7 +220,7 @@ export struct GLudo {
       this.later(() => { this.applyMove(seat, moves[0], d); }, 450);
       return;
     }
-    if (seat === 0) {
+    if (seat === 0 && !this.autoAll) {
       this.movable = moves;
       this.phase = 1;
       this.msg = TG('选一架飞机');
@@ -241,7 +242,7 @@ export struct GLudo {
 
   private scheduleAi(): void {
     if (this.phase === 3 || this.done(this.turn)) { return; }
-    if (this.turn === 0) { return; }
+    if (this.turn === 0 && !this.autoAll) { return; }
     this.later(() => { this.roll(); }, 550);
   }
 
@@ -298,7 +299,7 @@ export struct GLudo {
     this.phase = 0;
     this.msg = this.turn === 0 ? TG('轮到你了 · 掷骰子') : TG('P{n} 掷骰子').replace('{n}', String(this.turn + 1));
     this.scheduleDraw();
-    if (this.turn !== 0) { this.scheduleAi(); }
+    if (this.turn !== 0 || this.autoAll) { this.scheduleAi(); }
   }
 
   private endTurn(d: number): void {
@@ -328,6 +329,63 @@ export struct GLudo {
       durationMs: Date.now() - this.startedAt
     };
     this.onFinish(r);
+  }
+
+  /** 纯规则落子（不排定时器、不重绘）：返回 true 表示整局结束 */
+  private simApply(seat: number, idx: number, d: number): boolean {
+    const key: number = seat * 4 + idx;
+    const p: number = this.planes[key];
+    const target: number = p < 0 ? 0 : p + d;
+    this.planes[key] = target;
+    if (target <= TRACK_MAX) {
+      const abs: number = this.absOf(seat, target);
+      if (!this.isSafeAbs(abs)) {
+        for (let s = 0; s < this.seatCount; s++) {
+          if (s === seat) { continue; }
+          for (let j = 0; j < 4; j++) {
+            const op: number = this.planes[s * 4 + j];
+            if (op >= 0 && op <= TRACK_MAX && this.absOf(s, op) === abs) {
+              this.planes[s * 4 + j] = -1;
+            }
+          }
+        }
+      }
+    }
+    if (this.done(seat)) {
+      this.ranks.push(seat);
+      if (this.ranks.length >= this.seatCount - 1) {
+        this.finishGame();
+        return true;
+      }
+      this.nextSeat();
+      return false;
+    }
+    if (d !== 6) { this.nextSeat(); }
+    return false;
+  }
+
+  /** 快速自动演示：一秒钟内把一整局 AI 对 AI 跑完（也用于规则自测） */
+  private fastDemo(): void {
+    this.startGame(2);
+    this.autoAll = true;
+    let steps: number = 0;
+    while (this.phase !== 3 && steps < 4000) {
+      steps++;
+      const seat: number = this.turn;
+      const d: number = 1 + Math.floor(Math.random() * 6);
+      const moves: number[] = this.legal(seat, d);
+      if (moves.length === 0) {
+        this.nextSeat();
+        continue;
+      }
+      const idx: number = moves.length === 1 ? moves[0] : this.aiPick(seat, d, moves);
+      if (this.simApply(seat, idx, d)) { break; }
+    }
+    if (this.phase !== 3) {
+      this.msg = TG('演示中止');
+      this.phase = 3;
+    }
+    this.scheduleDraw();
   }
 
   /** AI 评分：吃子 > 到家 > 进归航道 > 起飞 > 推进；再扣「落在对手身后 1–6 格」的风险 */
@@ -509,7 +567,7 @@ export struct GLudo {
         ctx.arc(cx, cy, rad, 0, Math.PI * 2);
         ctx.fillStyle = SEAT_COLORS[seat];
         ctx.fill();
-        const isMovable: boolean = this.turn === 0 && this.movable.indexOf(i) >= 0;
+        const isMovable: boolean = this.turn === 0 && seat === 0 && this.movable.indexOf(i) >= 0;
         ctx.lineWidth = isMovable ? 3 : 1.5;
         ctx.strokeStyle = isMovable ? '#111111' : '#FFFFFF';
         ctx.stroke();
@@ -539,6 +597,16 @@ export struct GLudo {
           .width(44).height(44).textAlign(TextAlign.Center)
           .backgroundColor(this.theme.surfaceAlt)
           .borderRadius(Radius.md)
+        Text(TG('演示'))
+          .fontSize(FontSize.xxs)
+          .fontColor(this.autoAll ? Accent.inkOn(Palette.primary) : this.theme.inkSoft)
+          .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
+          .backgroundColor(this.autoAll ? Palette.primary : this.theme.surfaceAlt)
+          .borderRadius(Radius.full)
+          .onClick(() => {
+            Haptics.tap();
+            this.fastDemo();
+          })
       }
       .width('100%')
 
