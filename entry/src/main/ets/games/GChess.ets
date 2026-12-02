@@ -43,7 +43,7 @@ interface CMove {
 }
 
 function sideOf(p: number): number {
-  return p > 0 ? WHITE : (p < 0 ? BLACK : 0);
+  return p > 0 ? 1 : (p < 0 ? -1 : 0);
 }
 
 function typeOf(p: number): number {
@@ -58,7 +58,7 @@ export struct GChess {
   onFinish: (r: GameResult) => void = () => {};
 
   @State private board: number[] = [];
-  @State private turn: number = WHITE;
+  @State private turn: number = 1;
   @State private selected: number = -1;
   @State private targets: number[] = [];
   @State private msg: string = '';
@@ -104,6 +104,7 @@ export struct GChess {
   /** 纯规则自测：结果打 hilog（前缀 CHESSTEST） */
   private runSelfTest(): void {
     const saved: number[] = this.board;
+    const savedTurn: number = this.turn;
     const savedCastle: number = this.castling;
     const savedEp: number = this.ep;
     const empty = (): void => {
@@ -141,7 +142,7 @@ export struct GChess {
     this.board[this.idx(4, 3)] = P;
     this.board[this.idx(3, 3)] = -P;
     this.ep = this.idx(3, 2);
-    this.turn = WHITE;
+    this.turn = 1;
     ms = this.legalMoves(this.idx(4, 3));
     ok = false;
     for (let k = 0; k < ms.length; k++) { if (ms[k].to === this.idx(3, 2) && ms[k].flag === 2) { ok = true; } }
@@ -171,6 +172,7 @@ export struct GChess {
     const bm: CMove[] = this.allLegal(BLACK);
     console.log('CHESSTEST mate=' + (bm.length === 0 && this.inCheck(BLACK) ? 'PASS' : 'FAIL'));
     this.board = saved;
+    this.turn = savedTurn;
     this.castling = savedCastle;
     this.ep = savedEp;
   }
@@ -189,7 +191,7 @@ export struct GChess {
       b[48 + x] = P;
     }
     this.board = b;
-    this.turn = WHITE;
+    this.turn = 1;
     this.selected = -1;
     this.targets = [];
     this.over = false;
@@ -514,10 +516,10 @@ export struct GChess {
       return;
     }
     if (this.halfmove >= 100) { this.endGame(false, TG('50 回合和棋')); return; }
-    this.msg = this.turn === WHITE ? TG('白方走') : TG('黑方走');
+    this.msg = this.turn > 0 ? TG('白方走') : TG('黑方走');
     if (this.inCheck(this.turn)) { this.msg = TG('将军！'); }
     this.scheduleDraw();
-    if (this.turn === BLACK) {
+    if (this.turn < 0) {
       this.timer = setTimeout(() => { this.timer = -1; this.aiMove(); }, 900);
     }
   }
@@ -560,8 +562,9 @@ export struct GChess {
 
   /** 提示：给白方找一步「吃子优先 + 子力/中心」最好的着法，并说明理由 */
   private hint(): void {
-    if (this.over || this.turn !== WHITE) { return; }
-    const moves: CMove[] = this.allLegal(WHITE);
+    if (this.over) { return; }
+    const side: number = this.turn < 0 ? -1 : 1;
+    const moves: CMove[] = this.allLegal(side);
     if (moves.length === 0) { return; }
     let best: CMove = moves[0];
     let bestSc: number = -1e9;
@@ -569,7 +572,7 @@ export struct GChess {
     for (let k = 0; k < moves.length; k++) {
       const mv: CMove = moves[k];
       const cap: number = this.applyRaw(mv);
-      let sc: number = this.evaluate(WHITE);
+      let sc: number = this.evaluate(side);
       if (cap !== EMPTY) { sc += VAL[typeOf(cap)] * 0.9; }
       this.undoRaw(mv, cap);
       if (sc > bestSc) { bestSc = sc; best = mv; bestCap = cap; }
@@ -587,7 +590,7 @@ export struct GChess {
 
   private aiMove(): void {
     if (this.over) { return; }
-    const moves: CMove[] = this.allLegal(BLACK);
+    const moves: CMove[] = this.allLegal(-1);
     if (moves.length === 0) { this.endGame(true); return; }
     moves.sort((a: CMove, b: CMove): number => {
       const ca: number = this.board[a.to] === EMPTY ? 0 : VAL[typeOf(this.board[a.to])];
@@ -599,7 +602,7 @@ export struct GChess {
     for (let k = 0; k < moves.length; k++) {
       const mv: CMove = moves[k];
       const cap: number = this.applyRaw(mv);
-      let sc: number = this.evaluate(BLACK);
+      let sc: number = this.evaluate(-1);
       if (cap !== EMPTY) { sc += VAL[typeOf(cap)] * 0.8; }
       this.undoRaw(mv, cap);
       if (sc > bestSc) { bestSc = sc; best = mv; }
@@ -661,7 +664,7 @@ export struct GChess {
   /** 画棋子：圆牌 + 棋子剪影（王/后/车/象/马/兵形状不同，黑白底色对比强） */
   private drawPiece(p: number, x: number, y: number, c: number): void {
     const ctx: CanvasRenderingContext2D = this.ctx;
-    const isW: boolean = sideOf(p) === WHITE;
+    const isW: boolean = p > 0;
     const t: number = typeOf(p);
     const sk = Skin.def();
     const fill: string = isW ? sk.pieceWhite : sk.pieceBlack;
@@ -790,7 +793,7 @@ export struct GChess {
   build() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
-        if (!this.over && this.turn === WHITE) {
+        if (!this.over) {
           Text(TG('提示'))
             .fontSize(FontSize.xs)
             .fontColor(Accent.inkOn(Palette.primary))

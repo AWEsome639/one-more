@@ -308,8 +308,8 @@ export struct GJungle {
 
   /** 提示：红方最优一步（吃子优先 + 逼近黑穴） */
   private hint(): void {
-    if (this.over || this.turn !== RED) { return; }
-    const moves: number[][] = this.allMoves(RED);
+    if (this.over) { return; }
+    const moves: number[][] = this.allMoves(1);
     if (moves.length === 0) { return; }
     let best: number[] = moves[0];
     let bestSc: number = -1e9;
@@ -354,7 +354,7 @@ export struct GJungle {
   }
 
   private tap(x: number, y: number): void {
-    if (this.over || this.turn !== RED) { return; }
+    if (this.over || this.turn < 0) { return; }
     const c: number = this.boardSize * Bp.scale() / 7;
     const ix: number = Math.floor(x / c);
     const iy: number = Math.floor(y / c);
@@ -449,7 +449,7 @@ export struct GJungle {
   build() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
-        if (!this.over && this.turn === RED) {
+        if (!this.over) {
           Text(TG('提示'))
             .fontSize(FontSize.xs)
             .fontColor(Accent.inkOn(Palette.primary))

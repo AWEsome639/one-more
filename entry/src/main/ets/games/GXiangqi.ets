@@ -105,6 +105,7 @@ export struct GXiangqi {
   /** 纯规则自测：不依赖 UI，结果打到 hilog（前缀 XQTEST） */
   private runSelfTest(): void {
     const saved: number[] = this.board;
+    const savedTurn: number = this.turn;
     const empty = (): void => {
       const b: number[] = [];
       for (let i = 0; i < W * H; i++) { b.push(EMPTY); }
@@ -155,6 +156,7 @@ export struct GXiangqi {
     this.board[this.idx(4, 7)] = R;
     console.log('XQTEST check=' + (this.inCheck(BLACK) ? 'PASS' : 'FAIL'));
     this.board = saved;
+    this.turn = savedTurn;
   }
 
   private reset(): void {
@@ -575,10 +577,10 @@ export struct GXiangqi {
 
   /** 提示：红方最优一步（吃子加权 + 子力/过河），显示理由 */
   private hint(): void {
-    if (this.over || this.turn !== RED) { return; }
-    const moves: number[][] = this.allLegal(RED);
+    if (this.over) { return; }
+    const moves: number[][] = this.allLegal(1);
     if (moves.length === 0) { return; }
-    const best: number[] = this.chooseAi(moves, RED);
+    const best: number[] = this.chooseAi(moves, 1);
     const cap: number = this.board[best[1]];
     this.selected = best[0];
     const ts: number[] = [];
@@ -618,7 +620,7 @@ export struct GXiangqi {
   // ───────────────────── 交互 ─────────────────────
 
   private tap(x: number, y: number): void {
-    if (this.over || this.turn !== RED) { return; }
+    if (this.over || this.turn < 0) { return; }
     const c: number = this.boardSize * Bp.scale() / 9;
     const ix: number = Math.round((x - c * 0.5) / c);
     const iy: number = Math.round((y - c * 0.5) / c);
@@ -737,7 +739,7 @@ export struct GXiangqi {
   build() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
-        if (!this.over && this.turn === RED) {
+        if (!this.over) {
           Text(TG('提示'))
             .fontSize(FontSize.xs)
             .fontColor(Accent.inkOn(Palette.primary))
