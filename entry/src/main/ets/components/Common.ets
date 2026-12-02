@@ -1456,7 +1456,8 @@ build() {
           //     手表上一直按 `uiMode==='elder' ? 2 : 1` 走 ⇒ 只有 1 行
           //     （而 802-803 行的注释明确说"允许两行"，设计意图是相反的）。
           //   ⇒ 合并成一个条件：**任一条件成立就给两行**。
-          .maxLines((Bp.tinyWatch() || this.uiMode === 'elder' || (Bp.height >= 800 && this.gameTitle().length > 12)) ? 2 : 1)
+          .maxLines((Bp.tinyWatch() || this.uiMode === 'elder' || (this.gameTitle().length > 12 && !Bp.isWatch())) ? 2 : 1)
+          .wordBreak(WordBreak.NORMAL)
           // ★★★ 2026-11-08（真机验收抓到的）：**俄语卡片标题被省略号截断**
           //   实测：「Составная …」「Непрерывн…」（4 列布局，每卡 ~500px 仍不够）
           //   修法选择：**先缩字号再省略**（与下一条副标题同一套机制），
@@ -1523,7 +1524,7 @@ build() {
           //   ⇒ **长 tagline 给 3 行，短的给 2 行**（中文 9 字仍 2 行，竖排不复发）。
           // ★ 2026-11-24：宽屏（≥700vp，横屏手机/平板）中文 tagline 只占一行就能放下，
           //   原来给它 2 行 ⇒ 末尾单字孤行（实测「一板一球，清空全场」第二行只有「场」）。窄屏仍 2 行。
-          .maxLines(this.taglineText().length > 24 ? 3 : (((I18n.current() === 'zh' || I18n.current() === 'zh-Hant') && Bp.width >= 700) ? 1 : 2))
+          .maxLines(this.gameTitle().length > 12 ? 1 : (this.taglineText().length > 24 ? 3 : (((I18n.current() === 'zh' || I18n.current() === 'zh-Hant') && Bp.width >= 700) ? 1 : 2)))
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
           // ★ 真机实测（2026-10-13 模拟器 1320px）：长副标题（「一板一球，清空全场」）
