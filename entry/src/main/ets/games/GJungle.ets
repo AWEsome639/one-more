@@ -1,0 +1,413 @@
+/**
+ * 斗兽棋（Jungle Chess / 野兽棋）—— 人执红（下方）先手，AI 执蓝
+ *
+ * 规则：
+ *  · 7×9 棋盘；中央两片河（x1-2、x4-5，y3-5）；兽穴 (3,0)/(3,8)；陷阱 (2,0)(4,0)(3,1)/(2,8)(4,8)(3,7)；
+ *  · 8 子：象8 狮7 虎6 豹5 狼4 狗3 猫2 鼠1；
+ *  · 大吃小、同级可互吃；**鼠可吃象**，象不能吃鼠；
+ *  · 只有鼠能下水；鼠在水里不能吃岸上的子、岸上的子也不能吃水里的鼠（鼠对鼠除外）；
+ *  · 狮/虎可横竖跳过河：河中有鼠则不能跳；落点必须是岸上格，可顺带吃子；
+ *  · 陷阱：对方棋子进入我方陷阱后战力为 0（任何子可吃）；
+ *  · 进入对方兽穴即胜；吃光对方或对方无子可动亦胜。
+ */
+
+import { FontSize, Space, Radius, Palette, Theme, Accent } from '../core/Design';
+import { Bp } from '../core/Bp';
+import { Haptics } from '../core/Haptics';
+import { TG } from '../core/GameI18n';
+import { GameResult } from '../core/GameRegistry';
+import { Skin } from '../core/Skin';
+
+const W: number = 7;
+const H: number = 9;
+const RED: number = 1;
+const BLACK: number = -1;
+const EMPTY: number = 0;
+
+const RAT: number = 1;
+const CAT: number = 2;
+const DOG: number = 3;
+const WOLF: number = 4;
+const LEOPARD: number = 5;
+const TIGER: number = 6;
+const LION: number = 7;
+const ELEPHANT: number = 8;
+
+const CH_RED: string[] = ['', '鼠', '猫', '狗', '狼', '豹', '虎', '狮', '象'];
+const CH_BLACK: string[] = ['', '鼠', '猫', '狗', '狼', '豹', '虎', '狮', '象'];
+
+const WATER: boolean[] = (() => {
+  const a: boolean[] = [];
+  for (let i = 0; i < W * H; i++) { a.push(false); }
+  const ys: number[] = [3, 4, 5];
+  const xs: number[] = [1, 2, 4, 5];
+  for (let i = 0; i < ys.length; i++) {
+    for (let j = 0; j < xs.length; j++) { a[ys[i] * W + xs[j]] = true; }
+  }
+  return a;
+})();
+
+@Component
+export struct GJungle {
+  @StorageProp('lang') langCode: string = 'zh';
+  @Prop theme: Theme = Theme.light();
+  @Prop @Watch('onRestart') restartToken: number = 0;
+  onFinish: (r: GameResult) => void = () => {};
+
+  @State private board: number[] = [];
+  @State private turn: number = RED;
+  @State private selected: number = -1;
+  @State private targets: number[] = [];
+  @State private msg: string = '';
+  @State private over: boolean = false;
+  @State private boardSize: number = 300;
+  @State private lastFrom: number = -1;
+  @State private lastTo: number = -1;
+
+  private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
+  private ready: boolean = false;
+  private timer: number = -1;
+  private startedAt: number = 0;
+
+  aboutToAppear(): void {
+    this.boardSize = this.calcBoard();
+    this.reset();
+  }
+
+  aboutToDisappear(): void {
+    if (this.timer >= 0) { clearTimeout(this.timer); }
+  }
+
+  onRestart(): void {
+    this.reset();
+  }
+
+  private calcBoard(): number {
+    const w: number = Bp.width - Space.md * 2;
+    const h: number = Bp.height - 340;
+    const byH: number = h * 7 / 9;
+    const s: number = Math.min(w, byH);
+    return s > 200 ? s : 200;
+  }
+
+  private reset(): void {
+    if (this.timer >= 0) { clearTimeout(this.timer); this.timer = -1; }
+    const b: number[] = [];
+    for (let i = 0; i < W * H; i++) { b.push(EMPTY); }
+    // 黑方（上）
+    b[0] = -LION;
+    b[6] = -TIGER;
+    b[1 * W + 1] = -DOG;
+    b[1 * W + 5] = -CAT;
+    b[2 * W + 0] = -RAT;
+    b[2 * W + 2] = -LEOPARD;
+    b[2 * W + 4] = -WOLF;
+    b[2 * W + 6] = -ELEPHANT;
+    // 红方（下）
+    b[8 * W + 0] = LION;
+    b[8 * W + 6] = TIGER;
+    b[7 * W + 1] = DOG;
+    b[7 * W + 5] = CAT;
+    b[6 * W + 0] = RAT;
+    b[6 * W + 2] = LEOPARD;
+    b[6 * W + 4] = WOLF;
+    b[6 * W + 6] = ELEPHANT;
+    this.board = b;
+    this.turn = RED;
+    this.selected = -1;
+    this.targets = [];
+    this.over = false;
+    this.lastFrom = -1;
+    this.lastTo = -1;
+    this.msg = TG('你执红先行');
+    this.startedAt = Date.now();
+    this.scheduleDraw();
+  }
+
+  private xOf(i: number): number { return i % W; }
+  private yOf(i: number): number { return Math.floor(i / W); }
+  private idx(x: number, y: number): number { return y * W + x; }
+  private sideOf(p: number): number { return p > 0 ? RED : (p < 0 ? BLACK : 0); }
+  private rankOf(p: number): number { return p > 0 ? p : -p; }
+
+  private isDen(i: number, side: number): boolean {
+    return i === (side === RED ? 0 : 0) ? false : (i === this.idx(3, side === RED ? 8 : 0));
+  }
+
+  private inTrap(i: number, owner: number): boolean {
+    const x: number = this.xOf(i);
+    const y: number = this.yOf(i);
+    if (owner === RED) { return (y === 8 && (x === 2 || x === 4)) || (y === 7 && x === 3); }
+    return (y === 0 && (x === 2 || x === 4)) || (y === 1 && x === 3);
+  }
+
+  private inDen(i: number, side: number): boolean {
+    return i === this.idx(3, side === RED ? 8 : 0);
+  }
+
+  /** 某方某子的有效战力（含陷阱归零） */
+  private power(p: number, at: number): number {
+    const side: number = this.sideOf(p);
+    if (this.inTrap(at, -side)) { return 0; }
+    return this.rankOf(p);
+  }
+
+  /** 攻击方能否吃目标（target 格） */
+  private canCapture(attacker: number, from: number, target: number): boolean {
+    const t: number = this.board[target];
+    if (t === EMPTY) { return true; }
+    if (this.sideOf(t) === this.sideOf(attacker)) { return false; }
+    const atkWater: boolean = WATER[from];
+    const tgtWater: boolean = WATER[target];
+    if (atkWater && !tgtWater) { return false; }
+    if (!atkWater && tgtWater) { return false; }
+    const a: number = this.power(attacker, from);
+    const d: number = this.power(t, target);
+    const ra: number = this.rankOf(attacker);
+    const rd: number = this.rankOf(t);
+    if (ra === RAT && rd === ELEPHANT) { return true; }
+    if (ra === ELEPHANT && rd === RAT) { return false; }
+    return a >= d;
+  }
+
+  /** 伪合法着法 */
+  private movesFor(i: number): number[] {
+    const p: number = this.board[i];
+    const out: number[] = [];
+    if (p === EMPTY) { return out; }
+    const side: number = this.sideOf(p);
+    const x: number = this.xOf(i);
+    const y: number = this.yOf(i);
+    const dirs: number[][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    for (let k = 0; k < 4; k++) {
+      let nx: number = x + dirs[k][0];
+      let ny: number = y + dirs[k][1];
+      if (nx < 0 || nx >= W || ny < 0 || ny >= H) { continue; }
+      let j: number = this.idx(nx, ny);
+      if (this.inDen(j, side)) { continue; }
+      // 狮虎跳河
+      if (WATER[j] && (this.rankOf(p) === LION || this.rankOf(p) === TIGER)) {
+        let blocked: boolean = false;
+        let sx: number = nx;
+        let sy: number = ny;
+        while (sx >= 0 && sx < W && sy >= 0 && sy < H && WATER[this.idx(sx, sy)]) {
+          const q: number = this.board[this.idx(sx, sy)];
+          if (q !== EMPTY && this.rankOf(q) === RAT) { blocked = true; }
+          sx += dirs[k][0];
+          sy += dirs[k][1];
+        }
+        if (blocked || sx < 0 || sx >= W || sy < 0 || sy >= H) { continue; }
+        j = this.idx(sx, sy);
+        if (this.inDen(j, side)) { continue; }
+        if (this.canCapture(p, i, j)) { out.push(j); }
+        continue;
+      }
+      if (WATER[j] && this.rankOf(p) !== RAT) { continue; }
+      if (this.canCapture(p, i, j)) { out.push(j); }
+    }
+    return out;
+  }
+
+  private allMoves(side: number): number[][] {
+    const out: number[][] = [];
+    for (let i = 0; i < this.board.length; i++) {
+      if (this.sideOf(this.board[i]) !== side) { continue; }
+      const ms: number[] = this.movesFor(i);
+      for (let k = 0; k < ms.length; k++) { out.push([i, ms[k]]); }
+    }
+    return out;
+  }
+
+  private doMove(from: number, to: number): void {
+    const p: number = this.board[from];
+    const cap: number = this.board[to];
+    this.board[to] = p;
+    this.board[from] = EMPTY;
+    this.lastFrom = from;
+    this.lastTo = to;
+    // 进对方兽穴即胜
+    if (this.inDen(to, -this.sideOf(p))) {
+      this.endGame(this.sideOf(p) === RED);
+      return;
+    }
+    this.turn = -this.turn;
+    this.selected = -1;
+    this.targets = [];
+    // 对方无子 / 无着法
+    let alive: number = 0;
+    for (let i = 0; i < this.board.length; i++) {
+      if (this.sideOf(this.board[i]) === this.turn) { alive++; }
+    }
+    if (alive === 0) { this.endGame(this.sideOf(p) === RED); return; }
+    if (this.allMoves(this.turn).length === 0) { this.endGame(this.sideOf(p) === RED); return; }
+    this.msg = this.turn === RED ? TG('红方走') : TG('蓝方走');
+    this.scheduleDraw();
+    if (this.turn === BLACK) {
+      this.timer = setTimeout(() => { this.timer = -1; this.aiMove(); }, 900);
+    }
+  }
+
+  private endGame(redWin: boolean): void {
+    this.over = true;
+    this.msg = redWin ? TG('你赢了') : TG('你输了');
+    this.scheduleDraw();
+    const r: GameResult = {
+      gameId: 'jungle',
+      solved: redWin,
+      score: redWin ? 320 : 30,
+      durationMs: Date.now() - this.startedAt
+    };
+    this.onFinish(r);
+  }
+
+  private aiMove(): void {
+    if (this.over) { return; }
+    const moves: number[][] = this.allMoves(BLACK);
+    if (moves.length === 0) { this.endGame(true); return; }
+    let best: number[] = moves[0];
+    let bestSc: number = -1e9;
+    for (let k = 0; k < moves.length; k++) {
+      const to: number = moves[k][1];
+      const cap: number = this.board[to];
+      let sc: number = 0;
+      if (cap !== EMPTY) { sc += this.rankOf(cap) * 10; }
+      // 靠近红方兽穴（3,8）
+      const dx: number = Math.abs(this.xOf(to) - 3);
+      const dy: number = Math.abs(this.yOf(to) - 8);
+      sc -= (dx + dy) * 2;
+      if (this.inDen(to, RED)) { sc += 10000; }
+      if (sc > bestSc) { bestSc = sc; best = moves[k]; }
+    }
+    this.doMove(best[0], best[1]);
+  }
+
+  private tap(x: number, y: number): void {
+    if (this.over || this.turn !== RED) { return; }
+    const c: number = this.boardSize * Bp.scale() / 7;
+    const ix: number = Math.floor(x / c);
+    const iy: number = Math.floor(y / c);
+    if (ix < 0 || ix >= W || iy < 0 || iy >= H) { return; }
+    const i: number = this.idx(ix, iy);
+    const p: number = this.board[i];
+    if (p !== EMPTY && this.sideOf(p) === RED) {
+      this.selected = i;
+      this.targets = this.movesFor(i);
+      this.scheduleDraw();
+      return;
+    }
+    if (this.selected >= 0 && this.targets.indexOf(i) >= 0) {
+      Haptics.tap();
+      this.doMove(this.selected, i);
+    }
+  }
+
+  private scheduleDraw(): void {
+    if (this.ready) { this.draw(); }
+  }
+
+  private draw(): void {
+    const ctx = this.ctx;
+    const s: number = this.boardSize;
+    const c: number = s / 7;
+    const sk = Skin.def();
+    ctx.clearRect(0, 0, s, s);
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const i: number = this.idx(x, y);
+        const water: boolean = WATER[i];
+        ctx.fillStyle = water ? '#CFE6F3' : sk.boardLight;
+        ctx.fillRect(x * c, y * c, c, c);
+        ctx.strokeStyle = sk.boardLine;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x * c + 0.5, y * c + 0.5, c - 1, c - 1);
+        // 兽穴
+        if (i === this.idx(3, 0) || i === this.idx(3, 8)) {
+          ctx.fillStyle = 'rgba(60,60,60,0.18)';
+          ctx.fillRect(x * c + c * 0.2, y * c + c * 0.2, c * 0.6, c * 0.6);
+          ctx.fillStyle = '#3A3F4A';
+          ctx.font = (c * 0.4) + 'px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('穴', x * c + c / 2, y * c + c / 2);
+        }
+        // 陷阱
+        if (this.inTrap(i, RED) || this.inTrap(i, BLACK)) {
+          ctx.strokeStyle = 'rgba(200,80,60,0.5)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x * c + c * 0.15, y * c + c * 0.15, c * 0.7, c * 0.7);
+        }
+      }
+    }
+    // 最后一步
+    if (this.lastFrom >= 0) {
+      ctx.fillStyle = 'rgba(255,215,0,0.3)';
+      ctx.fillRect((this.lastFrom % W) * c, Math.floor(this.lastFrom / W) * c, c, c);
+      ctx.fillRect((this.lastTo % W) * c, Math.floor(this.lastTo / W) * c, c, c);
+    }
+    // 棋子
+    for (let i = 0; i < this.board.length; i++) {
+      const p: number = this.board[i];
+      if (p === EMPTY) { continue; }
+      const x: number = (i % W) * c + c / 2;
+      const y: number = Math.floor(i / W) * c + c / 2;
+      const red: boolean = p > 0;
+      ctx.beginPath();
+      ctx.arc(x, y, c * 0.40, 0, Math.PI * 2);
+      ctx.fillStyle = red ? '#FFF3ED' : '#2A3240';
+      ctx.fill();
+      ctx.lineWidth = i === this.selected ? 3 : 2;
+      ctx.strokeStyle = i === this.selected ? '#1F6FEB' : (red ? '#C0392B' : '#DDE6F2');
+      ctx.stroke();
+      ctx.fillStyle = red ? '#C0392B' : '#F3F7FF';
+      ctx.font = 'bold ' + (c * 0.44) + 'px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(red ? CH_RED[Math.abs(p)] : CH_BLACK[Math.abs(p)], x, y + 1);
+    }
+    // 可走点
+    for (let k = 0; k < this.targets.length; k++) {
+      const t: number = this.targets[k];
+      ctx.beginPath();
+      ctx.arc((t % W) * c + c / 2, Math.floor(t / W) * c + c / 2, c * 0.12, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(31,111,235,0.45)';
+      ctx.fill();
+    }
+  }
+
+  build() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.sm }) {
+        Text(this.msg)
+          .fontSize(FontSize.sm).fontColor(this.theme.ink)
+          .fontWeight(FontWeight.Medium).layoutWeight(1).maxLines(2)
+        if (this.over) {
+          Text(TG('再来一局'))
+            .fontSize(FontSize.xs)
+            .fontColor(Accent.inkOn(Palette.primary))
+            .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+            .backgroundColor(Palette.primary).borderRadius(Radius.full)
+            .onClick(() => { Haptics.tap(); this.reset(); })
+        }
+      }
+      .width('100%')
+      Canvas(this.ctx)
+        .width(this.boardSize)
+        .height(this.boardSize * 9 / 7)
+        .backgroundColor(Skin.def().boardLight)
+        .borderRadius(Radius.sm)
+        .border({ width: 1, color: this.theme.line })
+        .onReady(() => { this.ready = true; this.draw(); })
+        .onTouch((e: TouchEvent) => {
+          if (e.type === TouchType.Up && e.changedTouches.length > 0) {
+            this.tap(e.changedTouches[0].x, e.changedTouches[0].y);
+          }
+        })
+      Text(this.over ? this.msg : TG('点自己的棋子，再点蓝点落子'))
+        .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
+        .width('100%').textAlign(TextAlign.Center)
+    }
+    .width('100%')
+    .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
+    .alignItems(HorizontalAlign.Center)
+  }
+}

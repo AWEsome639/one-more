@@ -409,6 +409,8 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "jungle": { "ja": "ネズミは象に勝つ、巣穴へ", "ko": "쥐가 코끼리를 이긴다, 굴로", "fr": "Le rat bat l’éléphant, atteins le repaire", "de": "Maus schlägt Elefant, ab in die Höhle", "es": "La rata vence al elefante, llega a la guarida", "ru": "Крыса бьёт слона — займи логово", "ar": "الفأر يهزم الفيل، اصل إلى العرين", "pt": "O rato vence o elefante, chegue ao covil", "it": "Il topo batte l’elefante, raggiungi la tana" },
+
   "chess": { "ja": "王を詰ませ", "ko": "왕을 체크메이트", "fr": "Échec et mat", "de": "Schachmatt", "es": "Jaque mate", "ru": "Поставьте мат", "ar": "كش مات", "pt": "Xeque-mate", "it": "Scacco matto" },
 
   "xiangqi": { "ja": "相手の将を詰ませ", "ko": "상대 장을 체크메이트", "fr": "Échec et mat du général", "de": "Schachmatt den General", "es": "Jaque mate al general", "ru": "Поставьте мат генералу", "ar": "كش مات للجنرال", "pt": "Xeque-mate no general", "it": "Scacco matto al generale" },
@@ -786,6 +788,8 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "jungle": { "ja": "ジャングルチェス", "ko": "정글 체스", "fr": "Échecs de la jungle", "de": "Dschungelschach", "es": "Ajedrez de la jungla", "ru": "Джунгли", "ar": "شطرنج الأدغال", "pt": "Xadrez da selva", "it": "Scacchi della giungla" },
+
   "chess": { "ja": "チェス", "ko": "체스", "fr": "Échecs", "de": "Schach", "es": "Ajedrez", "ru": "Шахматы", "ar": "شطرنج", "pt": "Xadrez", "it": "Scacchi" },
 
   "xiangqi": { "ja": "シャンチー", "ko": "샹치", "fr": "Xiangqi", "de": "Xiangqi", "es": "Xiangqi", "ru": "Сянци", "ar": "شيانغتشي", "pt": "Xiangqi", "it": "Xiangqi" },

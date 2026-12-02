@@ -23,6 +23,9 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "斗兽棋": { "en": "Jungle" },
+  "蓝方走": { "en": "Blue to move" },
+
   "国际象棋": { "en": "Chess", "ja": "チェス", "ko": "체스", "fr": "Échecs", "de": "Schach", "es": "Ajedrez", "pt": "Xadrez", "it": "Scacchi", "ru": "Шахматы", "ar": "الشطرنج"},
   "你执白先行": { "en": "You play white and move first", "ja": "あなたは白番で先手です", "ko": "당신은 백을 잡고 먼저 둡니다", "fr": "Vous jouez les blancs et commencez", "de": "Du spielst Weiß und beginnst", "es": "Juegas con blancas y mueves primero", "pt": "Você joga de brancas e começa", "it": "Giochi con il bianco e inizi tu", "ru": "Вы играете белыми и ходите первыми", "ar": "تلعب بالأبيض وتبدأ أولاً"},
   "白方走": { "en": "White to move", "ja": "白の番", "ko": "백 차례", "fr": "Aux blancs", "de": "Weiß am Zug", "es": "Juegan blancas", "pt": "Brancas jogam", "it": "Muove il bianco", "ru": "Ход белых", "ar": "الدور للأبيض"},

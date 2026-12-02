@@ -3490,6 +3490,74 @@ export const HOW_TO: Record<string, HowTo> = {
       'يجب رد الكش؛ الكش مات أو الجمود خسارة'
     ]
   },
+  'jungle': {
+    zh: [
+      '你执红先行：点自己的兽，再点蓝点',
+      '大吃小、同级互吃；鼠能吃象，象不能吃鼠',
+      '只有鼠能下水；鼠在水里不能吃岸上的子',
+      '狮/虎可跳过河（河里有鼠则不能跳）；进对方兽穴即胜'
+    ],
+    en: [
+      'You play red: tap a beast, then a blue dot',
+      'Higher rank captures lower; rat beats elephant but not vice versa',
+      'Only the rat may enter water; a rat in water cannot capture on land',
+      'Lion/tiger may jump the river (blocked by a rat); reach the enemy den to win'
+    ],
+    fr: [
+      'Vous jouez rouge : touchez une bête puis un point bleu',
+      'Le plus fort mange le plus faible ; le rat bat l’éléphant, pas l’inverse',
+      'Seul le rat entre dans l’eau ; dans l’eau il ne capture pas sur terre',
+      'Lion/tigre sautent la rivière (bloqués par un rat) ; atteignez le repaire adverse'
+    ],
+    de: [
+      'Du spielst Rot: Tier antippen, dann blauen Punkt',
+      'Stärker schlägt schwächer; Maus schlägt Elefant, nicht umgekehrt',
+      'Nur die Maus darf ins Wasser; dort schlägt sie nichts an Land',
+      'Löwe/Tiger springen über den Fluss (Maus blockiert); erreiche die feindliche Höhle'
+    ],
+    es: [
+      'Juegas rojo: toca una bestia y luego un punto azul',
+      'El más fuerte come al más débil; la rata vence al elefante, no al revés',
+      'Solo la rata entra al agua; allí no captura en tierra',
+      'León/tigre saltan el río (la rata bloquea); llega a la guarida rival'
+    ],
+    it: [
+      'Giochi rosso: tocca una bestia, poi un punto blu',
+      'Il più forte mangia il più debole; il topo batte l’elefante, non viceversa',
+      'Solo il topo entra in acqua; lì non cattura a terra',
+      'Leone/tigre saltano il fiume (il topo blocca); raggiungi la tana nemica'
+    ],
+    pt: [
+      'Você joga de vermelho: toque numa fera e depois num ponto azul',
+      'O mais forte come o mais fraco; o rato vence o elefante, não o contrário',
+      'Só o rato entra na água; lá não captura em terra',
+      'Leão/tigre saltam o rio (o rato bloqueia); chegue ao covil inimigo'
+    ],
+    ru: [
+      'Вы играете красными: коснитесь зверя, затем синей точки',
+      'Сильный бьёт слабого; крыса бьёт слона, но не наоборот',
+      'В воду входит только крыса; в воде она не бьёт на суше',
+      'Лев/тигр перепрыгивают реку (крыса мешает); дойдите до логова врага'
+    ],
+    ja: [
+      'あなたは赤番：獣をタップして青い点へ',
+      '強い方が弱い方を取る。ネズミは象を取れるが、象はネズミを取れない',
+      '水に入れるのはネズミだけ。水中から陸の駒は取れない',
+      'ライオン/トラは川を跳べる（ネズミがいると不可）。相手の巣穴に入れば勝ち'
+    ],
+    ko: [
+      '당신은 홍색: 짐승을 누르고 파란 점으로',
+      '강한 쪽이 약한 쪽을 잡는다. 쥐는 코끼리를 잡지만 반대는 안 된다',
+      '물에 들어갈 수 있는 것은 쥐뿐. 물속에서는 땅의 말을 잡지 못한다',
+      '사자/호랑이는 강을 뛰어넘는다(쥐가 있으면 불가). 상대 굴에 들어가면 승리'
+    ],
+    ar: [
+      'تلعب بالأحمر: المس وحشًا ثم نقطة زرقاء',
+      'الأقوى يأكل الأضعف؛ الفأر يهزم الفيل وليس العكس',
+      'الفأر فقط يدخل الماء، وفي الماء لا يأكل على البر',
+      'الأسد/النمر يقفزان النهر (الفأر يمنع)؛ اصل إلى عرين الخصم'
+    ]
+  },
   'chess': {
     zh: [
       '你执白先行：点自己的棋子，再点蓝点落子',
