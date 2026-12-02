@@ -23,6 +23,15 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "国际象棋": { "en": "Chess", "ja": "チェス", "ko": "체스", "fr": "Échecs", "de": "Schach", "es": "Ajedrez", "pt": "Xadrez", "it": "Scacchi", "ru": "Шахматы", "ar": "الشطرنج"},
+  "你执白先行": { "en": "You play white and move first", "ja": "あなたは白番で先手です", "ko": "당신은 백을 잡고 먼저 둡니다", "fr": "Vous jouez les blancs et commencez", "de": "Du spielst Weiß und beginnst", "es": "Juegas con blancas y mueves primero", "pt": "Você joga de brancas e começa", "it": "Giochi con il bianco e inizi tu", "ru": "Вы играете белыми и ходите первыми", "ar": "تلعب بالأبيض وتبدأ أولاً"},
+  "白方走": { "en": "White to move", "ja": "白の番", "ko": "백 차례", "fr": "Aux blancs", "de": "Weiß am Zug", "es": "Juegan blancas", "pt": "Brancas jogam", "it": "Muove il bianco", "ru": "Ход белых", "ar": "الدور للأبيض"},
+  "将军！": { "en": "Check!", "ja": "チェック！", "ko": "체크!", "fr": "Échec !", "de": "Schach!", "es": "¡Jaque!", "pt": "Xeque!", "it": "Scacco!", "ru": "Шах!", "ar": "كش!"},
+  "将死！你赢了": { "en": "Checkmate! You win", "ja": "チェックメイト！あなたの勝ち", "ko": "체크메이트! 당신의 승리", "fr": "Échec et mat ! Vous gagnez", "de": "Schachmatt! Du gewinnst", "es": "¡Jaque mate! Ganas", "pt": "Xeque-mate! Você venceu", "it": "Scacco matto! Hai vinto", "ru": "Мат! Вы победили", "ar": "كش ملك! لقد فزت"},
+  "逼和": { "en": "Stalemate", "ja": "ステイルメイト", "ko": "스테일메이트", "fr": "Pat", "de": "Patt", "es": "Ahogado", "pt": "Afogado", "it": "Stallo", "ru": "Пат", "ar": "الجمود"},
+  "50 回合和棋": { "en": "Draw by 50-move rule", "ja": "50手ルールで引き分け", "ko": "50수 규칙으로 무승부", "fr": "Nulle par la règle des 50 coups", "de": "Remis durch 50-Züge-Regel", "es": "Tablas por la regla de 50 jugadas", "pt": "Empate pela regra dos 50 movimentos", "it": "Patta per la regola delle 50 mosse", "ru": "Ничья по правилу 50 ходов", "ar": "تعادل بقاعدة 50 نقلة"},
+  "升变为：": { "en": "Promote to:", "ja": "昇格：", "ko": "승격:", "fr": "Promotion :", "de": "Umwandlung in:", "es": "Coronar a:", "pt": "Promover para:", "it": "Promuovi in:", "ru": "Превращение в:", "ar": "الترقية إلى:"},
+
   "中国象棋": { "en": "Xiangqi", "ja": "シャンチー", "ko": "샹치", "fr": "Xiangqi", "de": "Xiangqi", "es": "Xiangqi", "pt": "Xiangqi", "it": "Xiangqi", "ru": "Сянци", "ar": "شطرنج صيني"},
   "你执红先行": { "en": "You play red and move first", "ja": "あなたは赤で先手", "ko": "홍으로 선수", "fr": "Vous jouez rouge et commencez", "de": "Du spielst Rot und beginnst", "es": "Juegas rojo y mueves primero", "pt": "Você joga de vermelho e começa", "it": "Giochi col rosso e inizi tu", "ru": "Вы играете красными и ходите первым", "ar": "تلعب بالأحمر وتبدأ"},
   "将军！红方应将": { "en": "Check! Red must respond", "ja": "王手！赤は応手", "ko": "장군! 홍은 응수", "fr": "Échec ! Rouge doit répondre", "de": "Schach! Rot muss antworten", "es": "¡Jaque! Rojo debe responder", "pt": "Xeque! Vermelho responde", "it": "Scacco! Il rosso risponde", "ru": "Шах! Красные отвечают", "ar": "كش! على الأحمر الرد"},

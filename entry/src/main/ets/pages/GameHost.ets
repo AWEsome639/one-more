@@ -77,6 +77,7 @@ import { GCategoryFluency } from '../games/GCategoryFluency';
 import { GChainReaction } from '../games/GChainReaction';
 import { GChalkAndTalk } from '../games/GChalkAndTalk';
 import { GChangeBlindness } from '../games/GChangeBlindness';
+import { GChess } from '../games/GChess';
 import { GCheckers } from '../games/GCheckers';
 import { GChimpTest } from '../games/GChimpTest';
 import { GChoiceReactionTime } from '../games/GChoiceReactionTime';
@@ -1579,6 +1580,12 @@ struct GameHost {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             } else {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            }
+          } else if (this.gameId === 'chess') {
+            if (this.diffTick % 2 === 0) {
+              GChess({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            } else {
+              GChess({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
           } else if (this.gameId === 'xiangqi') {
             if (this.diffTick % 2 === 0) {

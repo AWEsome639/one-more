@@ -3490,6 +3490,74 @@ export const HOW_TO: Record<string, HowTo> = {
       'يجب رد الكش؛ الكش مات أو الجمود خسارة'
     ]
   },
+  'chess': {
+    zh: [
+      '你执白先行：点自己的棋子，再点蓝点落子',
+      '马走日、象走斜线、车走直线、后两者皆可、王走一格',
+      '王车易位：王与车都未动、中间无子且王不经过被攻击格',
+      '兵到底线可升变；被将军必须应将，将死即胜'
+    ],
+    en: [
+      'You play white: tap a piece, then a blue dot',
+      'Knight jumps, bishops go diagonal, rooks straight, queens both, kings one step',
+      'Castling needs unmoved king and rook, empty squares, and no attacked square for the king',
+      'Pawns promote on the last rank; answer check or be checkmated'
+    ],
+    fr: [
+      'Vous jouez blanc : touchez une pièce, puis un point bleu',
+      'Cavalier saute, fous en diagonale, tours en ligne, dames les deux, roi d’une case',
+      'Le roque exige roi et tour non bougés, cases vides et aucune case attaquée pour le roi',
+      'Les pions promeuvent ; répondez à l’échec ou mat'
+    ],
+    de: [
+      'Du spielst Weiß: Figur antippen, dann blauen Punkt',
+      'Springer springt, Läufer diagonal, Türme gerade, Damen beides, König ein Feld',
+      'Rochade braucht unberührten König/Turm, freie Felder und kein bedrohtes Königsfeld',
+      'Bauern wandeln um; auf Schach antworten oder matt werden'
+    ],
+    es: [
+      'Juegas blancas: toca una pieza y luego un punto azul',
+      'El caballo salta, los alfiles van en diagonal, las torres recto, las damas ambas, el rey un paso',
+      'El enroque exige rey y torre sin mover, casillas libres y ninguna atacada para el rey',
+      'Los peones coronan; responde al jaque o es mate'
+    ],
+    it: [
+      'Giochi bianco: tocca un pezzo, poi un punto blu',
+      'Il cavallo salta, gli alfieri in diagonale, le torri dritte, le donne entrambe, il re un passo',
+      'L’arrocco richiede re e torre fermi, case libere e nessuna casa attaccata per il re',
+      'I pedoni promuovono; rispondi allo scacco o è matto'
+    ],
+    pt: [
+      'Você joga de brancas: toque numa peça e depois num ponto azul',
+      'O cavalo salta, os bispos na diagonal, as torres em linha, as damas ambos, o rei um passo',
+      'O roque exige rei e torre parados, casas livres e nenhuma casa atacada para o rei',
+      'Peões promovem; responda ao xeque ou é mate'
+    ],
+    ru: [
+      'Вы играете белыми: коснитесь фигуры, затем синей точки',
+      'Конь прыгает, слоны по диагонали, ладьи по прямой, ферзи и так и так, король на клетку',
+      'Рокировка требует неподвижных короля и ладьи, пустых полей и безопасных полей короля',
+      'Пешки превращаются; отвечайте на шах или мат'
+    ],
+    ja: [
+      'あなたは白番：駒をタップして青い点へ',
+      'ナイトは跳び、ビショップは斜め、ルークは直線、クイーンは両方、キングは1マス',
+      'キャスリングは王とルークが未移動、間が空き、王が攻撃マスを通らないこと',
+      'ポーンは最終段で昇格。王手は必ず受ける'
+    ],
+    ko: [
+      '당신은 백색: 기물을 누르고 파란 점으로',
+      '나이트는 점프, 비숍은 대각, 룩은 직선, 퀸은 둘 다, 킹은 한 칸',
+      '캐슬링은 킹과 룩이 안 움직였고 사이가 비었으며 킹이 공격당하지 않아야 합니다',
+      '폰은 마지막 줄에서 승급. 장군은 반드시 막아야 합니다'
+    ],
+    ar: [
+      'تلعب بالأبيض: المس قطعة ثم نقطة زرقاء',
+      'الحصان يقفز، الفيل قطريًا، الرخ مستقيمًا، الوزير كليهما، الملك خطوة',
+      'التبييت يشترط عدم تحرك الملك والرخ وخلو المربعات وألا يتعرض الملك للهجوم',
+      'الجنود تترقى في الصف الأخير؛ رد على الكش أو تُهزم'
+    ]
+  },
   'reversi': {
     zh: [
       '你执黑先行，落子后把同一条线上被夹住的全部白子翻成黑子',
