@@ -2910,7 +2910,8 @@ build() {
           //   输入框虽然有 `layoutWeight(1)`，但长 placeholder 按 min-content 撑住，
           //   按钮没有自己的宽度 ⇒ 被压到 12vp。
           //   ⇒ 给按钮定宽 + 禁止收缩（用户侧 bug，verifier-eng2 报、lead 批准改这一处）。
-          .width(Cell.of(56))
+          .padding({ left: Space.sm, right: Space.sm })
+          .constraintSize({ minWidth: Cell.of(56) })
           .flexShrink(0)
           .accessibilityGroup(true)
           .accessibilityText(this.t('找', 'Go'))
@@ -2937,7 +2938,7 @@ build() {
             Text(p.game.icon).fontSize(FontSize.lg)
           }
           Column({ space: 1 }) {
-            Text(this.t(p.game.name, p.game.enName))
+            Text(displayName(p.game))
               .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme().ink)
               .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
             Text(p.why).fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
