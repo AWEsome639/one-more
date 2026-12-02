@@ -306,6 +306,32 @@ export struct GJungle {
     this.onFinish(r);
   }
 
+  /** 提示：红方最优一步（吃子优先 + 逼近黑穴） */
+  private hint(): void {
+    if (this.over || this.turn !== RED) { return; }
+    const moves: number[][] = this.allMoves(RED);
+    if (moves.length === 0) { return; }
+    let best: number[] = moves[0];
+    let bestSc: number = -1e9;
+    for (let k = 0; k < moves.length; k++) {
+      const to: number = moves[k][1];
+      const cap: number = this.board[to];
+      let sc: number = 0;
+      if (cap !== EMPTY) { sc += this.rankOf(cap) * 10; }
+      const dx: number = Math.abs(this.xOf(to) - 3);
+      const dy: number = Math.abs(this.yOf(to) - 0);
+      sc -= (dx + dy) * 2;
+      if (sc > bestSc) { bestSc = sc; best = moves[k]; }
+    }
+    const cap: number = this.board[best[1]];
+    this.selected = best[0];
+    this.targets = [best[1]];
+    this.lastFrom = best[0];
+    this.lastTo = best[1];
+    this.msg = cap !== EMPTY ? TG('提示：可以吃子') : TG('提示：占好位置');
+    this.scheduleDraw();
+  }
+
   private aiMove(): void {
     if (this.over) { return; }
     const moves: number[][] = this.allMoves(BLACK);
@@ -423,6 +449,16 @@ export struct GJungle {
   build() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
+        if (!this.over && this.turn === RED) {
+          Text(TG('提示'))
+            .fontSize(FontSize.xs)
+            .fontColor(Accent.inkOn(Palette.primary))
+            .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
+            .backgroundColor(Palette.primary)
+            .borderRadius(Radius.full)
+            .onClick(() => { Haptics.tap(); this.hint(); })
+        }
+
         Text(this.msg)
           .fontSize(FontSize.sm).fontColor(this.theme.ink)
           .fontWeight(FontWeight.Medium).layoutWeight(1).maxLines(2)

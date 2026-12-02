@@ -23,6 +23,12 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "提示：": { "en": "Hint: " },
+  "出子占中心": { "en": "develop toward the centre" },
+  "可以吃子": { "en": "you can win a piece" },
+  "提示：可以吃子": { "en": "Hint: you can win a piece" },
+  "提示：占好位置": { "en": "Hint: improve your position" },
+
   "斗兽棋": { "en": "Jungle" },
   "蓝方走": { "en": "Blue to move" },
 

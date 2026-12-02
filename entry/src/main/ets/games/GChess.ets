@@ -558,6 +558,33 @@ export struct GChess {
     return sc;
   }
 
+  /** 提示：给白方找一步「吃子优先 + 子力/中心」最好的着法，并说明理由 */
+  private hint(): void {
+    if (this.over || this.turn !== WHITE) { return; }
+    const moves: CMove[] = this.allLegal(WHITE);
+    if (moves.length === 0) { return; }
+    let best: CMove = moves[0];
+    let bestSc: number = -1e9;
+    let bestCap: number = EMPTY;
+    for (let k = 0; k < moves.length; k++) {
+      const mv: CMove = moves[k];
+      const cap: number = this.applyRaw(mv);
+      let sc: number = this.evaluate(WHITE);
+      if (cap !== EMPTY) { sc += VAL[typeOf(cap)] * 0.9; }
+      this.undoRaw(mv, cap);
+      if (sc > bestSc) { bestSc = sc; best = mv; bestCap = cap; }
+    }
+    this.selected = best.from;
+    this.targets = [best.to];
+    this.lastFrom = best.from;
+    this.lastTo = best.to;
+    const names: string[] = ['', '兵', '马', '象', '后', '车', '王'];
+    let why: string = TG('出子占中心');
+    if (bestCap !== EMPTY) { why = TG('可以吃子'); }
+    this.msg = TG('提示：') + names[typeOf(this.board[best.from])] + ' ' + why;
+    this.scheduleDraw();
+  }
+
   private aiMove(): void {
     if (this.over) { return; }
     const moves: CMove[] = this.allLegal(BLACK);
@@ -763,6 +790,16 @@ export struct GChess {
   build() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
+        if (!this.over && this.turn === WHITE) {
+          Text(TG('提示'))
+            .fontSize(FontSize.xs)
+            .fontColor(Accent.inkOn(Palette.primary))
+            .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
+            .backgroundColor(Palette.primary)
+            .borderRadius(Radius.full)
+            .onClick(() => { Haptics.tap(); this.hint(); })
+        }
+
         Text(this.msg)
           .fontSize(FontSize.sm)
           .fontColor(this.theme.ink)

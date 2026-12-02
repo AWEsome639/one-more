@@ -504,7 +504,7 @@ export struct GXiangqi {
   }
 
   /** 从合法着法里挑黑方最优（1 层评估 + 吃子加权） */
-  private chooseAi(moves: number[][]): number[] {
+  private chooseAi(moves: number[][], side: number): number[] {
     moves.sort((a: number[], b: number[]): number => {
       const ca: number = this.board[a[1]] === EMPTY ? 0 : VAL[typeOf(this.board[a[1]])];
       const cb: number = this.board[b[1]] === EMPTY ? 0 : VAL[typeOf(this.board[b[1]])];
@@ -519,7 +519,7 @@ export struct GXiangqi {
       const cap: number = this.board[to];
       this.board[to] = p;
       this.board[from] = EMPTY;
-      let sc: number = this.evaluate(BLACK);
+      let sc: number = this.evaluate(side);
       if (cap !== EMPTY) { sc += VAL[typeOf(cap)] * 0.8; }
       this.board[from] = p;
       this.board[to] = cap;
@@ -550,7 +550,7 @@ export struct GXiangqi {
       const moves: number[][] = this.allLegal(side);
       if (moves.length === 0) { this.simEnded = 'noMoves'; break; }
       let mv: number[] = moves[Math.floor(Math.random() * moves.length)];
-      if (side === BLACK) { mv = this.chooseAi(moves); }
+      if (side === BLACK) { mv = this.chooseAi(moves, BLACK); }
       let legal: boolean = false;
       for (let q = 0; q < moves.length; q++) {
         if (moves[q][0] === mv[0] && moves[q][1] === mv[1]) { legal = true; break; }
@@ -573,6 +573,23 @@ export struct GXiangqi {
     this.simTimer = setTimeout(() => { this.simTimer = -1; this.stepSelfPlay(); }, 160);
   }
 
+  /** 提示：红方最优一步（吃子加权 + 子力/过河），显示理由 */
+  private hint(): void {
+    if (this.over || this.turn !== RED) { return; }
+    const moves: number[][] = this.allLegal(RED);
+    if (moves.length === 0) { return; }
+    const best: number[] = this.chooseAi(moves, RED);
+    const cap: number = this.board[best[1]];
+    this.selected = best[0];
+    const ts: number[] = [];
+    ts.push(best[1]);
+    this.targets = ts;
+    this.lastFrom = best[0];
+    this.lastTo = best[1];
+    this.msg = cap !== EMPTY ? TG('提示：可以吃子') : TG('提示：占好位置');
+    this.scheduleDraw();
+  }
+
   private aiMove(): void {
     if (this.over) { return; }
     const side: number = BLACK;
@@ -581,7 +598,7 @@ export struct GXiangqi {
       this.endGame(true);
       return;
     }
-    const best: number[] = this.chooseAi(moves);
+    const best: number[] = this.chooseAi(moves, BLACK);
     this.board[best[1]] = this.board[best[0]];
     this.board[best[0]] = EMPTY;
     this.lastFrom = best[0];
@@ -720,6 +737,16 @@ export struct GXiangqi {
   build() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
+        if (!this.over && this.turn === RED) {
+          Text(TG('提示'))
+            .fontSize(FontSize.xs)
+            .fontColor(Accent.inkOn(Palette.primary))
+            .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
+            .backgroundColor(Palette.primary)
+            .borderRadius(Radius.full)
+            .onClick(() => { Haptics.tap(); this.hint(); })
+        }
+
         Text(this.msg)
           .fontSize(FontSize.sm)
           .fontColor(this.theme.ink)
