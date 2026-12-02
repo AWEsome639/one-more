@@ -409,6 +409,8 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "junqi": { "ja": "軍旗を奪え", "ko": "군기를 빼앗아라", "fr": "Emparez-vous du drapeau", "de": "Erobere die Flagge", "es": "Captura la bandera", "ru": "Захватите флаг", "ar": "استول على العلم", "pt": "Capture a bandeira", "it": "Cattura la bandiera" },
+
   "draughts": { "ja": "連続取りで王に", "ko": "연속 잡기로 왕이 되세요", "fr": "Enchaînez les prises et couronnez", "de": "Mehrfachschlag und Dame werden", "es": "Encadena capturas y corona", "ru": "Бейте цепочкой и станьте дамкой", "ar": "سلسلة أكل وترقية إلى ملكة", "pt": "Encadeie capturas e coroe", "it": "Incatena le prese e diventa dama" },
 
   "jungle": { "ja": "ネズミは象に勝つ、巣穴へ", "ko": "쥐가 코끼리를 이긴다, 굴로", "fr": "Le rat bat l’éléphant, atteins le repaire", "de": "Maus schlägt Elefant, ab in die Höhle", "es": "La rata vence al elefante, llega a la guarida", "ru": "Крыса бьёт слона — займи логово", "ar": "الفأر يهزم الفيل، اصل إلى العرين", "pt": "O rato vence o elefante, chegue ao covil", "it": "Il topo batte l’elefante, raggiungi la tana" },
@@ -790,6 +792,8 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "junqi": { "ja": "軍棋", "ko": "군기", "fr": "Junqi", "de": "Junqi", "es": "Junqi", "ru": "Цзюньци", "ar": "جون تشي", "pt": "Junqi", "it": "Junqi" },
+
   "draughts": { "ja": "チェッカー", "ko": "드라우츠", "fr": "Dames internationales", "de": "Internationale Dame", "es": "Damas internacionales", "ru": "Международные шашки", "ar": "الضامة الدولية", "pt": "Damas internacionais", "it": "Dama internazionale" },
 
   "jungle": { "ja": "ジャングルチェス", "ko": "정글 체스", "fr": "Échecs de la jungle", "de": "Dschungelschach", "es": "Ajedrez de la jungla", "ru": "Джунгли", "ar": "شطرنج الأدغال", "pt": "Xadrez da selva", "it": "Scacchi della giungla" },

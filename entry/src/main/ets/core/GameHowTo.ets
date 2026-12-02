@@ -3490,6 +3490,74 @@ export const HOW_TO: Record<string, HowTo> = {
       'يجب رد الكش؛ الكش مات أو الجمود خسارة'
     ]
   },
+  'junqi': {
+    zh: [
+      '明棋版：双方棋子面朝上，你执红先行',
+      '大吃小、同级同归于尽；炸弹与任何子同归于尽',
+      '地雷不能动，只有工兵能挖；其他子碰地雷同归于尽',
+      '铁路可直线滑行（工兵能拐弯）；行营内的子不能被攻击；吃掉军旗即胜'
+    ],
+    en: [
+      'Open variant: all pieces face up, you play red',
+      'Higher rank wins; equal ranks both die; bombs kill both',
+      'Mines cannot move and only engineers clear them; others die trying',
+      'Railways allow sliding (engineers may turn); camps are safe; capture the flag to win'
+    ],
+    fr: [
+      'Variante ouverte : pièces visibles, vous jouez rouge',
+      'Le plus gradé gagne ; égalité = les deux meurent ; bombe = les deux',
+      'Les mines ne bougent pas, seul le génie les enlève',
+      'Les voies ferrées permettent de glisser (le génie tourne) ; les camps protègent ; prenez le drapeau'
+    ],
+    de: [
+      'Offene Variante: alle Figuren sichtbar, du spielst Rot',
+      'Höherer Rang gewinnt; Gleichstand tötet beide; Bombe tötet beide',
+      'Minen bewegen sich nicht, nur Pioniere räumen sie',
+      'Eisenbahnen erlauben Gleiten (Pioniere dürfen abbiegen); Lager schützen; erobere die Flagge'
+    ],
+    es: [
+      'Variante abierta: piezas boca arriba, juegas rojo',
+      'Gana el de mayor rango; empate mueren ambos; bomba mata a ambos',
+      'Las minas no se mueven, solo los ingenieros las retiran',
+      'Los ferrocarriles permiten deslizarse (los ingenieros giran); los campamentos protegen; captura la bandera'
+    ],
+    it: [
+      'Variante aperta: pezzi scoperti, giochi rosso',
+      'Vince il grado più alto; pari grado muoiono entrambi; la bomba uccide entrambi',
+      'Le mine non si muovono, solo il genio le rimuove',
+      'Le ferrovie permettono di scorrere (il genio può girare); i campi proteggono; cattura la bandiera'
+    ],
+    pt: [
+      'Variante aberta: peças à vista, você joga de vermelho',
+      'Vence o de maior posto; iguais morrem ambos; bomba mata os dois',
+      'Minas não se movem, só engenheiros as removem',
+      'Ferrovias permitem deslizar (engenheiros viram); acampamentos protegem; capture a bandeira'
+    ],
+    ru: [
+      'Открытый вариант: фигуры открыты, вы играете красными',
+      'Старший по званию побеждает; равные погибают оба; бомба убивает обоих',
+      'Мины не двигаются, обезвредить может только сапёр',
+      'По железной дороге можно скользить (сапёр поворачивает); лагеря защищают; захватите флаг'
+    ],
+    ja: [
+      'オープン版：駒はすべて表向き、あなたは赤番',
+      '階級が上なら勝ち、同階級は相打ち、爆弾は相打ち',
+      '地雷は動けず、工兵だけが処理できる',
+      '鉄道は直線移動（工兵は曲がれる）、行営は安全、軍旗を取れば勝ち'
+    ],
+    ko: [
+      '오픈 변형: 모든 말이 앞면, 당신은 홍색',
+      '계급이 높으면 승리, 같은 계급은 동반 사망, 폭탄은 동반 사망',
+      '지뢰는 움직이지 못하고 공병만 제거 가능',
+      '철도는 직선 이동(공병은 회전 가능), 행영은 안전, 군기를 잡으면 승리'
+    ],
+    ar: [
+      'نسخة مفتوحة: كل القطع مكشوفة، تلعب بالأحمر',
+      'الأعلى رتبة يفوز؛ المتساويان يموتان؛ القنبلة تقتل الاثنين',
+      'الألغام لا تتحرك، والمهندس فقط يزيلها',
+      'السكك تسمح بالانزلاق (المهندس يستدير)؛ المعسكرات آمنة؛ خذ العلم لتفوز'
+    ]
+  },
   'draughts': {
     zh: [
       '你执白先行：点自己的棋子，再点蓝点',

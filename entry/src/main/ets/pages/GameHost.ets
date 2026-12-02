@@ -77,6 +77,7 @@ import { GCategoryFluency } from '../games/GCategoryFluency';
 import { GChainReaction } from '../games/GChainReaction';
 import { GChalkAndTalk } from '../games/GChalkAndTalk';
 import { GChangeBlindness } from '../games/GChangeBlindness';
+import { GJungqi } from '../games/GJunqi';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
 import { GChess } from '../games/GChess';
@@ -1582,6 +1583,12 @@ struct GameHost {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             } else {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            }
+          } else if (this.gameId === 'junqi') {
+            if (this.diffTick % 2 === 0) {
+              GJungqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            } else {
+              GJungqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
           } else if (this.gameId === 'draughts') {
             if (this.diffTick % 2 === 0) {
