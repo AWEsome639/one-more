@@ -123,7 +123,7 @@ struct Index {
    *   ⇒ 照抄那 6 行。
    */
   private openPrivacy(): void {
-    const url: string = this.langCode === 'en' ? About.PRIVACY_URL_EN : About.PRIVACY_URL;
+    const url: string = (this.langCode === 'zh' || this.langCode === 'zh-Hant') ? About.PRIVACY_URL : About.PRIVACY_URL_EN;
     const ctx = getContext(this) as common.UIAbilityContext;
     ctx.startAbility({
       action: 'ohos.want.action.viewData',

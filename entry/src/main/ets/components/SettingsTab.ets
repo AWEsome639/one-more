@@ -988,7 +988,7 @@ build() {
 
   /** ★ 2026-11-07：隐私政策外链（与 openStar 同一套兜底；点击/遥控器 OK 共用） */
   private openPrivacyUrl(): void {
-    const url: string = this.lang === 'en' ? About.PRIVACY_URL_EN : About.PRIVACY_URL;
+    const url: string = (this.lang === 'zh' || this.lang === 'zh-Hant') ? About.PRIVACY_URL : About.PRIVACY_URL_EN;
     try {
       const ctx = getContext(this) as common.UIAbilityContext;
       ctx.startAbility({ action: 'ohos.want.action.viewData', uri: url }).catch(() => {
