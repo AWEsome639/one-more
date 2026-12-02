@@ -81,6 +81,7 @@ export struct GXiangqi {
   aboutToAppear(): void {
     this.boardSize = this.calcBoard();
     this.reset();
+    this.runSelfTest();
   }
 
   aboutToDisappear(): void {
@@ -98,6 +99,61 @@ export struct GXiangqi {
     const byH: number = h * 9 / 10;
     const s: number = Math.min(byW, byH);
     return s > 200 ? s : 200;
+  }
+
+  /** 纯规则自测：不依赖 UI，结果打到 hilog（前缀 XQTEST） */
+  private runSelfTest(): void {
+    const saved: number[] = this.board;
+    const empty = (): void => {
+      const b: number[] = [];
+      for (let i = 0; i < W * H; i++) { b.push(EMPTY); }
+      this.board = b;
+    };
+    // ① 飞将：双方将帅同列无子
+    empty();
+    this.board[this.idx(4, 9)] = K;
+    this.board[this.idx(4, 0)] = -K;
+    console.log('XQTEST flying=' + (this.inCheck(RED) ? 'PASS' : 'FAIL'));
+    // ② 炮无架不能吃
+    empty();
+    this.board[this.idx(3, 9)] = K;
+    this.board[this.idx(5, 0)] = -K;
+    this.board[this.idx(4, 2)] = -C;
+    this.board[this.idx(4, 7)] = C;
+    const noScreen: number[] = this.pseudo(4, 2);
+    console.log('XQTEST cannonNoScreen=' + (noScreen.indexOf(this.idx(4, 7)) < 0 ? 'PASS' : 'FAIL'));
+    // ③ 炮有架可以吃
+    empty();
+    this.board[this.idx(3, 9)] = K;
+    this.board[this.idx(5, 0)] = -K;
+    this.board[this.idx(4, 2)] = -C;
+    this.board[this.idx(4, 5)] = P;     // 炮架
+    this.board[this.idx(4, 7)] = C;
+    const withScreen: number[] = this.pseudo(4, 2);
+    console.log('XQTEST cannonScreen=' + (withScreen.indexOf(this.idx(4, 7)) >= 0 ? 'PASS' : 'FAIL'));
+    // ④ 马腿被压
+    empty();
+    this.board[this.idx(3, 9)] = K;
+    this.board[this.idx(5, 0)] = -K;
+    this.board[this.idx(4, 5)] = N;
+    this.board[this.idx(4, 4)] = P;
+    const horse: number[] = this.pseudo(4, 5);
+    console.log('XQTEST horseLeg=' + (horse.indexOf(this.idx(5, 3)) < 0 && horse.indexOf(this.idx(3, 3)) < 0 ? 'PASS' : 'FAIL'));
+    // ⑤ 象眼被塞
+    empty();
+    this.board[this.idx(3, 9)] = K;
+    this.board[this.idx(5, 0)] = -K;
+    this.board[this.idx(4, 7)] = B;
+    this.board[this.idx(3, 6)] = P;
+    const ele: number[] = this.pseudo(4, 7);
+    console.log('XQTEST elephantEye=' + (ele.indexOf(this.idx(2, 5)) < 0 ? 'PASS' : 'FAIL'));
+    // ⑥ 被将军检测
+    empty();
+    this.board[this.idx(3, 9)] = K;
+    this.board[this.idx(4, 0)] = -K;
+    this.board[this.idx(4, 7)] = R;
+    console.log('XQTEST check=' + (this.inCheck(BLACK) ? 'PASS' : 'FAIL'));
+    this.board = saved;
   }
 
   private reset(): void {
