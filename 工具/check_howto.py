@@ -31,11 +31,35 @@ def load_howto():
     src = io.open(HOWTO, encoding='utf-8').read()
     ids = re.findall(r"^  '([a-z0-9_]+)': \{", src, re.M)
     # 逐条检查 zh / en 各几条
+    # ★ 2026-12-02：条目现在带 9 种语言（en 后面还有 de/fr/…），旧的正则要求
+    #   en 数组后紧接 `}`，会跨条目吞掉几千条 ⇒ 误报 bejeweled(3, 2097)。
+    #   改成按大括号深度切块，再在块内按 `zh: [` / `en: [` 取数组。
     out = {}
-    for m in re.finditer(r"^  '([a-z0-9_]+)': \{\n    zh: \[(.*?)\],\n    en: \[(.*?)\]\n  \}", src, re.S | re.M):
+    str_re = re.compile(r"'((?:[^'\\]|\\.)*)'")
+    for m in re.finditer(r"^  '([a-z0-9_]+)': \{", src, re.M):
         gid = m.group(1)
-        zh = len(re.findall(r"'[^']+'", m.group(2)))
-        en = len(re.findall(r"'[^']+'", m.group(3)))
+        b = src.find('{', m.start())
+        depth = 0
+        end = -1
+        for j in range(b, len(src)):
+            if src[j] == '{':
+                depth += 1
+            elif src[j] == '}':
+                depth -= 1
+                if depth == 0:
+                    end = j
+                    break
+        if end < 0:
+            continue
+        block = src[b:end]
+        zi = block.find('zh: [')
+        ze = block.find(']', zi)
+        ei = block.find('en: [')
+        ee = block.find(']', ei)
+        if zi < 0 or ze < 0 or ei < 0 or ee < 0:
+            continue
+        zh = len(str_re.findall(block[zi:ze]))
+        en = len(str_re.findall(block[ei:ee]))
         out[gid] = (zh, en)
     return out, ids
 

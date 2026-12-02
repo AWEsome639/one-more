@@ -13,7 +13,7 @@
  *       四个起点偏移 0/13/26/39，归航道各 6 格，终点为中央 (7,7)。
  */
 
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
@@ -548,7 +548,7 @@ export struct GLudo {
           Text(TG('{n} 人').replace('{n}', String(n)))
             .fontSize(FontSize.xs)
             .fontWeight(this.seatCount === n ? FontWeight.Bold : FontWeight.Normal)
-            .fontColor(this.seatCount === n ? '#FFFFFF' : this.theme.inkSoft)
+            .fontColor(this.seatCount === n ? Accent.inkOn(Palette.primary) : this.theme.inkSoft)
             .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
             .backgroundColor(this.seatCount === n ? Palette.primary : this.theme.surfaceAlt)
             .borderRadius(Radius.full)
@@ -561,7 +561,7 @@ export struct GLudo {
         Blank()
         if (this.phase === 3) {
           Text(TG('再来一局'))
-            .fontSize(FontSize.xs).fontColor('#FFFFFF')
+            .fontSize(FontSize.xs).fontColor(Accent.inkOn(Palette.primary))
             .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
             .backgroundColor(Palette.primary).borderRadius(Radius.full)
             .onClick(() => { Haptics.tap(); this.startGame(this.seatCount); })
@@ -587,7 +587,7 @@ export struct GLudo {
       // 掷骰子
       Button(TG('掷骰子') + (this.dice > 0 ? ' · ' + String(this.dice) : ''))
         .fontSize(FontSize.md)
-        .fontColor('#FFFFFF')
+        .fontColor(Accent.inkOn(Palette.primary))
         .backgroundColor(Palette.primary)
         .borderRadius(Radius.full)
         .height(46)
