@@ -502,20 +502,13 @@ export struct GXiangqi {
     return best;
   }
 
-  private aiMove(): void {
-    if (this.over) { return; }
-    const side: number = BLACK;
-    const moves: number[][] = this.allLegal(side);
-    if (moves.length === 0) {
-      this.endGame(true);
-      return;
-    }
+  /** 从合法着法里挑黑方最优（1 层评估 + 吃子加权） */
+  private chooseAi(moves: number[][]): number[] {
     moves.sort((a: number[], b: number[]): number => {
       const ca: number = this.board[a[1]] === EMPTY ? 0 : VAL[typeOf(this.board[a[1]])];
       const cb: number = this.board[b[1]] === EMPTY ? 0 : VAL[typeOf(this.board[b[1]])];
       return cb - ca;
     });
-    this.nodes = 0;
     let best: number[] = moves[0];
     let bestSc: number = -100000;
     for (let i = 0; i < moves.length; i++) {
@@ -525,17 +518,69 @@ export struct GXiangqi {
       const cap: number = this.board[to];
       this.board[to] = p;
       this.board[from] = EMPTY;
-      let sc: number = 0;
-      if (typeOf(cap) === K) {
-        sc = -90000;
-      } else {
-        sc = this.evaluate(BLACK);
-        if (cap !== EMPTY) { sc += VAL[typeOf(cap)] * 0.8; }
-      }
+      let sc: number = this.evaluate(BLACK);
+      if (cap !== EMPTY) { sc += VAL[typeOf(cap)] * 0.8; }
       this.board[from] = p;
       this.board[to] = cap;
       if (sc > bestSc) { bestSc = sc; best = moves[i]; }
     }
+    return best;
+  }
+
+  // ── AI 自对弈（分片跑，避免主线程卡死）──
+  private simPlies: number = 0;
+  private simAnomalies: number = 0;
+  private simEnded: string = '';
+  private simTimer: number = -1;
+
+  private startSelfPlay(): void {
+    if (this.simTimer >= 0) { clearTimeout(this.simTimer); this.simTimer = -1; }
+    this.reset();
+    this.simPlies = 0;
+    this.simAnomalies = 0;
+    this.simEnded = '';
+    this.stepSelfPlay();
+  }
+
+  private stepSelfPlay(): void {
+    for (let k = 0; k < 10; k++) {
+      if (this.simPlies >= 400 || this.simEnded.length > 0) { break; }
+      const side: number = this.turn;
+      const moves: number[][] = this.allLegal(side);
+      if (moves.length === 0) { this.simEnded = 'noMoves'; break; }
+      let mv: number[] = moves[Math.floor(Math.random() * moves.length)];
+      if (side === BLACK) { mv = this.chooseAi(moves); }
+      let legal: boolean = false;
+      for (let q = 0; q < moves.length; q++) {
+        if (moves[q][0] === mv[0] && moves[q][1] === mv[1]) { legal = true; break; }
+      }
+      if (!legal) { this.simAnomalies++; }
+      const cap: number = this.board[mv[1]];
+      this.board[mv[1]] = this.board[mv[0]];
+      this.board[mv[0]] = EMPTY;
+      if (typeOf(cap) === K) { this.simEnded = 'capture'; break; }
+      this.turn = -this.turn;
+      this.simPlies++;
+    }
+    if (this.simPlies >= 400) { this.simEnded = 'limit'; }
+    if (this.simEnded.length > 0) {
+      console.log('XQSIM plies=' + this.simPlies + ' end=' + this.simEnded + ' anomalies=' + this.simAnomalies);
+      this.simTimer = -1;
+      this.reset();
+      return;
+    }
+    this.simTimer = setTimeout(() => { this.simTimer = -1; this.stepSelfPlay(); }, 1);
+  }
+
+  private aiMove(): void {
+    if (this.over) { return; }
+    const side: number = BLACK;
+    const moves: number[][] = this.allLegal(side);
+    if (moves.length === 0) {
+      this.endGame(true);
+      return;
+    }
+    const best: number[] = this.chooseAi(moves);
     this.board[best[1]] = this.board[best[0]];
     this.board[best[0]] = EMPTY;
     this.lastFrom = best[0];
@@ -679,6 +724,13 @@ export struct GXiangqi {
           .fontWeight(FontWeight.Medium)
           .layoutWeight(1)
           .maxLines(2)
+        Text(TG('演示'))
+          .fontSize(FontSize.xs)
+          .fontColor(this.theme.inkSoft)
+          .padding({ left: Space.sm, right: Space.sm, top: Space.xs, bottom: Space.xs })
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.full)
+          .onClick(() => { Haptics.tap(); this.startSelfPlay(); })
         if (this.over) {
           Text(TG('再来一局'))
             .fontSize(FontSize.xs)
