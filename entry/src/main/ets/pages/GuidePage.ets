@@ -537,7 +537,7 @@ struct GuidePage {
 
     this.sec('七、合规声明', '7. Compliance', '本应用为个人开发者独立开发的休闲益智游戏合集：\n· 全部代码为原创编写（ArkTS / ArkUI 原生开发）\n· 玩法均为公有领域的经典益智玩法\n· 未复制、未改编任何第三方项目的代码、美术资源或名称\n· 未使用任何第三方依赖库\n· 图标与界面视觉均为原创设计', 'This is a casual puzzle collection independently developed by a solo developer:\n· All code is originally written (native ArkTS / ArkUI)\n· All gameplay comes from classic puzzles in the public domain\n· No code, artwork or name from any third-party project has been copied or adapted\n· No third-party dependency libraries are used\n· The icon and all interface visuals are original designs')
 
-    Text(TG('最后更新：2026 年 10 月 10 日'))
+    Text(TG('最后更新：2026 年 10 月 13 日'))
       .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
       .width('100%').textAlign(TextAlign.Center)
       .margin({ top: Space.md })
