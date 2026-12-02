@@ -72,6 +72,7 @@ export struct GJungle {
   aboutToAppear(): void {
     this.boardSize = this.calcBoard();
     this.reset();
+    this.runSelfTest();
   }
 
   aboutToDisappear(): void {
@@ -88,6 +89,51 @@ export struct GJungle {
     const byH: number = h * 7 / 9;
     const s: number = Math.min(w, byH);
     return s > 200 ? s : 200;
+  }
+
+  /** 纯规则自测：结果打 hilog（JUNGLETEST） */
+  private runSelfTest(): void {
+    const saved: number[] = this.board;
+    const empty = (): void => {
+      const b: number[] = [];
+      for (let i = 0; i < W * H; i++) { b.push(EMPTY); }
+      this.board = b;
+    };
+    const has = (ms: number[], j: number): boolean => ms.indexOf(j) >= 0;
+    // ① 鼠吃象
+    empty();
+    this.board[this.idx(0, 5)] = RAT;
+    this.board[this.idx(0, 4)] = -ELEPHANT;
+    console.log('JUNGLETEST ratEatsElephant=' + (has(this.movesFor(this.idx(0, 5)), this.idx(0, 4)) ? 'PASS' : 'FAIL'));
+    // ② 象不能吃鼠
+    empty();
+    this.board[this.idx(0, 5)] = ELEPHANT;
+    this.board[this.idx(0, 4)] = -RAT;
+    console.log('JUNGLETEST elephantNoRat=' + (!has(this.movesFor(this.idx(0, 5)), this.idx(0, 4)) ? 'PASS' : 'FAIL'));
+    // ③ 只有鼠能下水
+    empty();
+    this.board[this.idx(0, 3)] = LION;
+    console.log('JUNGLETEST lionNoWater=' + (!has(this.movesFor(this.idx(0, 3)), this.idx(1, 3)) ? 'PASS' : 'FAIL'));
+    // ④ 水里的鼠不能咬岸
+    empty();
+    this.board[this.idx(1, 4)] = RAT;
+    this.board[this.idx(0, 4)] = -DOG;
+    console.log('JUNGLETEST ratWaterNoLand=' + (!has(this.movesFor(this.idx(1, 4)), this.idx(0, 4)) ? 'PASS' : 'FAIL'));
+    // ⑤ 狮跳河
+    empty();
+    this.board[this.idx(0, 3)] = LION;
+    console.log('JUNGLETEST lionJump=' + (has(this.movesFor(this.idx(0, 3)), this.idx(3, 3)) ? 'PASS' : 'FAIL'));
+    // ⑥ 河里有鼠，狮不能跳
+    empty();
+    this.board[this.idx(0, 3)] = LION;
+    this.board[this.idx(1, 3)] = -RAT;
+    console.log('JUNGLETEST jumpBlocked=' + (!has(this.movesFor(this.idx(0, 3)), this.idx(3, 3)) ? 'PASS' : 'FAIL'));
+    // ⑦ 陷阱里的敌子可被小吃
+    empty();
+    this.board[this.idx(3, 7)] = -LION;   // 红方陷阱
+    this.board[this.idx(3, 6)] = DOG;
+    console.log('JUNGLETEST trap=' + (has(this.movesFor(this.idx(3, 6)), this.idx(3, 7)) ? 'PASS' : 'FAIL'));
+    this.board = saved;
   }
 
   private reset(): void {
