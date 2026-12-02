@@ -211,13 +211,13 @@ export struct GLudo {
       this.msg = TG('掷出 {n} · 无子可动').replace('{n}', String(d));
       this.phase = 2;
       this.scheduleDraw();
-      this.later(() => { this.endTurn(d); }, 700);
+      this.later(() => { this.endTurn(d); }, 1200);
       return;
     }
     if (moves.length === 1) {
       this.phase = 2;
       this.scheduleDraw();
-      this.later(() => { this.applyMove(seat, moves[0], d); }, 450);
+      this.later(() => { this.applyMove(seat, moves[0], d); }, 950);
       return;
     }
     if (seat === 0 && !this.autoAll) {
@@ -228,7 +228,7 @@ export struct GLudo {
     } else {
       this.phase = 2;
       this.scheduleDraw();
-      this.later(() => { this.applyMove(seat, this.aiPick(seat, d, moves), d); }, 520);
+      this.later(() => { this.applyMove(seat, this.aiPick(seat, d, moves), d); }, 1100);
     }
   }
 
@@ -243,7 +243,7 @@ export struct GLudo {
   private scheduleAi(): void {
     if (this.phase === 3 || this.done(this.turn)) { return; }
     if (this.turn === 0 && !this.autoAll) { return; }
-    this.later(() => { this.roll(); }, 550);
+    this.later(() => { this.roll(); }, 1200);
   }
 
   private applyMove(seat: number, idx: number, d: number): void {
@@ -286,7 +286,7 @@ export struct GLudo {
       this.later(() => { this.afterTurn(false); }, 500);
       return;
     }
-    this.later(() => { this.afterTurn(extra); }, 420);
+    this.later(() => { this.afterTurn(extra); }, 900);
   }
 
   private afterTurn(extra: boolean): void {

@@ -42,6 +42,7 @@ import { router } from '@kit.ArkUI';
 import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent, AccentOption } from '../core/Design';
 import { BUILD_TAG, GAMES } from '../core/GameRegistry';
 import { ProgressStore } from '../core/ProgressStore';
+import { Skin, SkinDef } from '../core/Skin';
 // ★★★ 2026-10-23 路线 E：游玩记录导出
 import { GameLog } from '../core/GameLog';
 import { Haptics } from '../core/Haptics';
@@ -465,6 +466,7 @@ build() {
           router.pushUrl({ url: 'pages/LanLobby' });
         })
         this.accentPicker()
+        this.skinPicker()
         this.uiModePicker()
         this.diffSelfCheck()
 
@@ -1097,6 +1099,59 @@ build() {
    * ★ "跟随系统"存的是 id `'system'`，落色时由 `Accent.color()` 解析成系统品牌色，
    *   **绝不能把 id 直接当颜色用**。
    */
+  /** 皮肤：与深浅色/主题色正交，选的是「材质感」 */
+  @Builder
+  skinPicker() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.md }) {
+        Text('🎨')
+          .accessibilityLevel('no')
+          .fontSize(FontSize.xl)
+          .width(Space.xxl)
+          .textAlign(TextAlign.Center)
+        Column({ space: 2 }) {
+          Text(this.t('皮肤', 'Skin'))
+            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(this.theme().ink)
+          Text(this.t('棋盘、卡片、背景的整体材质', 'Material for boards, cards and background'))
+            .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
+            .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+        .alignItems(HorizontalAlign.Start).layoutWeight(1)
+      }
+      .width('100%')
+
+      Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
+        ForEach(Skin.DEFS, (d: SkinDef) => {
+          Column({ space: 4 }) {
+            Row()
+              .width(44).height(44)
+              .backgroundColor(d.bg)
+              .borderRadius(Radius.md)
+              .border({ width: Skin.current() === d.id ? 3 : 1, color: Skin.current() === d.id ? Palette.primary : d.line })
+            Text(this.t(d.nameZh, d.nameEn))
+              .fontSize(FontSize.xxs)
+              .fontColor(this.theme().inkSoft)
+          }
+          .width('31%')
+          .padding({ top: Space.xs, bottom: Space.xs })
+          .onClick(() => {
+            Haptics.tap();
+            Skin.set(d.id);
+            ProgressStore.saveSkin(d.id);
+            this.renderRev = this.renderRev + 1;
+          })
+        }, (d: SkinDef) => d.id)
+      }
+      .width('100%')
+    }
+    .width('100%')
+    .alignItems(HorizontalAlign.Start)
+    .padding(Space.md)
+    .backgroundColor(this.theme().surface)
+    .borderRadius(Radius.lg)
+    .shadow(Shadow.card)
+  }
+
   @Builder
   accentPicker() {
     Column({ space: Space.sm }) {

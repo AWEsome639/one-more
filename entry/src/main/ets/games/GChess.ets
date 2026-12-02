@@ -14,6 +14,7 @@
 
 import { FontSize, Space, Radius, Palette, Theme, Accent } from '../core/Design';
 import { Bp } from '../core/Bp';
+import { Skin } from '../core/Skin';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
@@ -517,7 +518,7 @@ export struct GChess {
     if (this.inCheck(this.turn)) { this.msg = TG('将军！'); }
     this.scheduleDraw();
     if (this.turn === BLACK) {
-      this.timer = setTimeout(() => { this.timer = -1; this.aiMove(); }, 380);
+      this.timer = setTimeout(() => { this.timer = -1; this.aiMove(); }, 900);
     }
   }
 
@@ -638,7 +639,8 @@ export struct GChess {
     for (let y = 0; y < 8; y++) {
       for (let x = 0; x < 8; x++) {
         const light: boolean = (x + y) % 2 === 0;
-        ctx.fillStyle = light ? '#F0D9B5' : '#B58863';
+        const sk = Skin.def();
+        ctx.fillStyle = light ? sk.boardLight : sk.boardDark;
         ctx.fillRect(x * c, y * c, c, c);
       }
     }
@@ -711,7 +713,7 @@ export struct GChess {
       Canvas(this.ctx)
         .width(this.boardSize)
         .height(this.boardSize)
-        .backgroundColor('#F0D9B5')
+        .backgroundColor(Skin.def().boardLight)
         .borderRadius(Radius.sm)
         .border({ width: 1, color: this.theme.line })
         .onReady(() => {

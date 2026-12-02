@@ -21,6 +21,7 @@ import { HintCost } from './HintCost';
 import { GAME_IDS_BY_CAT } from './GameRegistry';
 import { I18n, toTrad } from './I18n';
 import { Accent } from './Design';
+import { Skin } from './Skin';
 // ★★★ 2026-11-08（成就体系巡检 P0-1）：**等级曲线单一真相源**（桌面卡片也引它）
 import { LevelCurve } from './LevelCurve';
 import { preferences } from '@kit.ArkData';
@@ -297,6 +298,10 @@ export class ProgressStore {
       const savedAccent: string = p.getSync('accent', '') as string;
       if (savedAccent.length > 0) {
         Accent.set(savedAccent);
+      }
+      const savedSkin: string = p.getSync('skin', '') as string;
+      if (savedSkin.length > 0) {
+        Skin.set(savedSkin);
       }
       ProgressStore.ready = true;
     } catch (e) {
@@ -1438,6 +1443,10 @@ export class ProgressStore {
    *   而且它启动时会把文件覆盖回默认值。改成吃本类这条 preferences 通道（存进度用的同一条），
    *   由 `ProgressStore.init()` 在 UI 起来之前恢复。
    */
+  static saveSkin(id: string): void {
+    ProgressStore.putString('skin', id);
+  }
+
   static saveLang(lang: string): void {
     ProgressStore.putString('lang', lang);
   }

@@ -18,6 +18,7 @@
 
 import { FontSize, Space, Radius, Palette, Motion, Theme, Accent } from '../core/Design';
 import { Bp } from '../core/Bp';
+import { Skin } from '../core/Skin';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
@@ -37,7 +38,7 @@ const BLACK: number = -1;    // 负数
 
 const W: number = 9;
 const H: number = 10;
-const AI_DELAY: number = 380;
+const AI_DELAY: number = 900;
 
 /** 红方棋子字 */
 const RED_CH: string[] = ['', '帅', '仕', '相', '马', '车', '炮', '兵'];
@@ -543,7 +544,7 @@ export struct GXiangqi {
   }
 
   private stepSelfPlay(): void {
-    for (let k = 0; k < 10; k++) {
+    for (let k = 0; k < 4; k++) {
       if (this.simPlies >= 400 || this.simEnded.length > 0) { break; }
       const side: number = this.turn;
       const moves: number[][] = this.allLegal(side);
@@ -569,7 +570,7 @@ export struct GXiangqi {
       this.reset();
       return;
     }
-    this.simTimer = setTimeout(() => { this.simTimer = -1; this.stepSelfPlay(); }, 1);
+    this.simTimer = setTimeout(() => { this.simTimer = -1; this.stepSelfPlay(); }, 160);
   }
 
   private aiMove(): void {
@@ -632,10 +633,11 @@ export struct GXiangqi {
     const top: number = c * 0.5;
     const bx: number = c * 0.5;
     ctx.clearRect(0, 0, s, s);
-    ctx.fillStyle = '#F7EFE2';
+    const sk = Skin.def();
+    ctx.fillStyle = sk.boardLight;
     ctx.fillRect(0, 0, s, s);
     // 横线 10 条
-    ctx.strokeStyle = '#8B6B4A';
+    ctx.strokeStyle = sk.boardLine;
     ctx.lineWidth = 1.2;
     for (let y = 0; y < H; y++) {
       ctx.beginPath();
@@ -665,7 +667,7 @@ export struct GXiangqi {
     ctx.moveTo(bx + 5 * c, top + 7 * c); ctx.lineTo(bx + 3 * c, top + 9 * c);
     ctx.stroke();
     // 楚河
-    ctx.fillStyle = '#8B6B4A';
+    ctx.fillStyle = sk.boardLine;
     ctx.font = (c * 0.42) + 'px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -746,7 +748,7 @@ export struct GXiangqi {
       Canvas(this.ctx)
         .width(this.boardSize)
         .height(this.boardSize * 10 / 9)
-        .backgroundColor('#F7EFE2')
+        .backgroundColor(Skin.def().boardLight)
         .borderRadius(Radius.md)
         .border({ width: 1, color: this.theme.line })
         .onReady(() => {
