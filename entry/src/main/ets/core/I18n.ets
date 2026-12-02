@@ -409,6 +409,8 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "ludo": { "ja": "6 を出して出発、先に家へ", "ko": "6을 내고 출발, 먼저 집으로", "fr": "Un 6 pour décoller, rentre le premier", "de": "Mit einer 6 starten, zuerst zu Hause", "es": "Con un 6 despegas, llega primero", "ru": "Выпало 6 — взлетай и лети домой", "ar": "ارمِ ٦ لتقلع واسبق للبيت", "pt": "Tire 6 para decolar e chegue primeiro", "it": "Tira 6 per decollare e arriva primo" },
+
   "navon_hierarchical": { "ja": "大きな図と小さな図がぶつかる", "ko": "큰 그림과 작은 그림 충돌", "fr": "Grande et petite figure en conflit", "de": "Großes und kleines Bild im Konflikt", "es": "Figura grande y pequeña en conflicto", "ru": "Большая и малая фигура спорят", "ar": "الشكل الكبير والصغير متعارضان", "pt": "Figura grande e pequena em conflito", "it": "Figura grande e piccola in conflitto" },
   "odd_one_out": { "ja": "仲間はずれを探せ", "ko": "다른 것 찾기", "fr": "Trouvez l’intrus", "de": "Finde den Ausreißer", "es": "Encuentra al intruso", "ru": "Найди лишнее", "ar": "ابحث عن المختلف", "pt": "Encontre o intruso", "it": "Trova l’intruso" },
   "odd_rotation": { "ja": "回転が違うものを探せ", "ko": "회전이 다른 것 찾기", "fr": "Trouvez la rotation différente", "de": "Finde die andere Drehung", "es": "Encuentra la rotación distinta", "ru": "Найди другой поворот", "ar": "ابحث عن الدوران المختلف", "pt": "Ache a rotação diferente", "it": "Trova la rotazione diversa" },
@@ -780,6 +782,8 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "ludo": { "ja": "ルード", "ko": "루도", "fr": "Ludo", "de": "Ludo", "es": "Ludo", "ru": "Лудо", "ar": "لودو", "pt": "Ludo", "it": "Ludo" },
+
   "ab_reversal_oddball": { "ja": "AB 反転", "ko": "AB 역전", "fr": "Inversion AB", "de": "AB-Umkehr", "es": "Inversión AB", "ru": "Обращение AB", "ar": "انعكاس AB", "pt": "Inversão AB", "it": "Inversione AB" },
   "action_sequence_recall": { "ja": "動作系列", "ko": "동작 순서", "fr": "Séquence d’actions", "de": "Handlungsfolge", "es": "Secuencia de acciones", "ru": "Последовательность действий", "ar": "تسلسل الحركات", "pt": "Sequência de ações", "it": "Sequenza di azioni" },
   "angle_finder": { "ja": "角度を探せ", "ko": "각도 찾기", "fr": "Trouve l’angle", "de": "Winkel finden", "es": "Encuentra el ángulo", "ru": "Найди угол", "ar": "ابحث عن الزاوية", "pt": "Ache o ângulo", "it": "Trova l’angolo" },

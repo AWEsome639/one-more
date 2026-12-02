@@ -3354,6 +3354,74 @@ export const HOW_TO: Record<string, HowTo> = {
       'هدفك أن تدفع كل الصناديق إلى النقاط المعلَّمة',
       'إذا استقرت كل الصناديق في مواضعها انتهت المرحلة، وتنتقل إلى التالية'
     ]},
+  'ludo': {
+    zh: [
+      '掷出 6 才能起飞；掷 6 可再掷一次',
+      '落到对手飞机格（安全格除外）会把对手撞回机场',
+      '走满 51 格后进入归航道，必须精确点数进终点',
+      '4 架全部到家即完成，先完成者胜'
+    ],
+    en: [
+      'Roll a 6 to launch a plane; a 6 also grants another roll',
+      'Landing on an opponent (except on a safe cell) sends it back to base',
+      'After 51 steps you enter your home lane; the final step must be exact',
+      'Finish all 4 planes to win the race'
+    ],
+    fr: [
+      'Un 6 pour décoller ; un 6 offre un lancer supplémentaire',
+      'Atterrir sur une pièce adverse (hors case sûre) la renvoie au hangar',
+      'Après 51 cases vous entrez dans votre couloir : le dernier pas doit être exact',
+      'Ramenez vos 4 avions pour gagner'
+    ],
+    de: [
+      'Eine 6 startet ein Flugzeug; eine 6 gibt einen weiteren Wurf',
+      'Auf einem Gegner landen (außer auf Sicherheitsfeldern) schickt ihn zurück',
+      'Nach 51 Feldern geht es in die Heimbahn; der letzte Schritt muss exakt sein',
+      'Alle 4 Flugzeuge zu Hause gewinnen'
+    ],
+    es: [
+      'Con un 6 despegas; un 6 da otro lanzamiento',
+      'Aterrizar sobre una ficha rival (salvo casilla segura) la devuelve al hangar',
+      'Tras 51 casillas entras en tu pasillo: el último paso debe ser exacto',
+      'Lleva tus 4 aviones a casa para ganar'
+    ],
+    it: [
+      'Con un 6 decolli; un 6 dà un altro tiro',
+      'Atterrare su un avversario (tranne su caselle sicure) lo rimanda in hangar',
+      'Dopo 51 caselle entri nel tuo corridoio: l’ultimo passo deve essere esatto',
+      'Porta tutti e 4 gli aerei a casa per vincere'
+    ],
+    pt: [
+      'Tire 6 para decolar; um 6 dá outro lançamento',
+      'Aterrissar sobre uma peça rival (exceto casa segura) manda-a de volta ao hangar',
+      'Após 51 casas você entra no seu corredor: o último passo deve ser exato',
+      'Leve os 4 aviões para casa para vencer'
+    ],
+    ru: [
+      'Выпало 6 — самолёт взлетает; 6 даёт дополнительный бросок',
+      'Приземление на фишку соперника (кроме безопасных клеток) отправляет её на базу',
+      'После 51 клетки вход в свою дорожку; последний шаг должен быть точным',
+      'Приведите все 4 самолёта домой — и победа'
+    ],
+    ja: [
+      '6 を出すと出発、6 ならもう一度振れる',
+      '安全マス以外で相手のコマに止まると相手は基地へ戻る',
+      '51 マス進むと自分の帰還路へ。最後はちょうどの数で上がる',
+      '4 機すべてを家に戻せば勝ち'
+    ],
+    ko: [
+      '6이 나와야 출발, 6이면 한 번 더 굴린다',
+      '안전 칸이 아니면 상대 말 위에 멈출 때 상대를 기지로 보낸다',
+      '51칸을 지나면 자기 귀환로로 들어가고 마지막은 정확한 수여야 한다',
+      '비행기 4대를 모두 집으로 보내면 승리'
+    ],
+    ar: [
+      'ارمِ ٦ لتقلع؛ والـ٦ تمنحك رمية أخرى',
+      'الهبوط على قطعة خصم (ما عدا الخلايا الآمنة) يعيدها إلى القاعدة',
+      'بعد ٥١ خطوة تدخل ممرك، والخطوة الأخيرة يجب أن تكون دقيقة',
+      'أعد الطائرات الأربع إلى البيت لتفوز'
+    ]
+  },
   'reversi': {
     zh: [
       '你执黑先行，落子后把同一条线上被夹住的全部白子翻成黑子',

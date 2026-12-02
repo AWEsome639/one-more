@@ -160,6 +160,7 @@ import { GGhostTap } from '../games/GGhostTap';
 import { GGo9 } from '../games/GGo9';
 import { GGoNoGo } from '../games/GGoNoGo';
 import { GGokigenNaname } from '../games/GGokigenNaname';
+import { GLudo } from '../games/GLudo';
 import { GGomoku } from '../games/GGomoku';
 import { GGrammarPolice } from '../games/GGrammarPolice';
 import { GGrammarSort } from '../games/GGrammarSort';
@@ -1577,6 +1578,12 @@ struct GameHost {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             } else {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            }
+          } else if (this.gameId === 'ludo') {
+            if (this.diffTick % 2 === 0) {
+              GLudo({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            } else {
+              GLudo({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
           } else if (this.gameId === 'checkers') {
             if (this.diffTick % 2 === 0) {
