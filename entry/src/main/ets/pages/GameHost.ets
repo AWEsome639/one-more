@@ -160,6 +160,7 @@ import { GGhostTap } from '../games/GGhostTap';
 import { GGo9 } from '../games/GGo9';
 import { GGoNoGo } from '../games/GGoNoGo';
 import { GGokigenNaname } from '../games/GGokigenNaname';
+import { GXiangqi } from '../games/GXiangqi';
 import { GLudo } from '../games/GLudo';
 import { GGomoku } from '../games/GGomoku';
 import { GGrammarPolice } from '../games/GGrammarPolice';
@@ -1578,6 +1579,12 @@ struct GameHost {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             } else {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            }
+          } else if (this.gameId === 'xiangqi') {
+            if (this.diffTick % 2 === 0) {
+              GXiangqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            } else {
+              GXiangqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
           } else if (this.gameId === 'ludo') {
             if (this.diffTick % 2 === 0) {

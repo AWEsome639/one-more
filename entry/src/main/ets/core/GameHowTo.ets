@@ -3422,6 +3422,74 @@ export const HOW_TO: Record<string, HowTo> = {
       'أعد الطائرات الأربع إلى البيت لتفوز'
     ]
   },
+  'xiangqi': {
+    zh: [
+      '你执红先行，点自己的棋子，再点蓝点落子',
+      '马走日、象走田、炮隔子吃；兵过河可横走',
+      '将/帅不能与对方将帅在同一列无子相对（飞将）',
+      '被将军必须应将；将死或困毙即负'
+    ],
+    en: [
+      'You play red and move first: tap a piece, then a blue dot',
+      'Horse jumps, elephant flies 2 diagonally, cannon captures over one screen; pawns may sidestep after the river',
+      'The two generals may never face each other on an open file',
+      'You must answer a check; checkmate or stalemate loses'
+    ],
+    fr: [
+      'Vous jouez rouge : touchez une pièce, puis un point bleu',
+      'Le cheval saute, l’éléphant se déplace de 2 en diagonale, le canon capture par-dessus un pion ; les soldats peuvent aller de côté après la rivière',
+      'Les deux généraux ne peuvent jamais se faire face sur une colonne vide',
+      'Il faut répondre à un échec ; mat ou pat = défaite'
+    ],
+    de: [
+      'Du spielst Rot: Figur antippen, dann blauen Punkt',
+      'Pferd springt, Elefant zieht 2 diagonal, Kanone schlägt über eine Figur; Soldaten dürfen nach dem Fluss seitwärts',
+      'Die beiden Generäle dürfen nie frei auf einer Linie stehen',
+      'Auf Schach muss geantwortet werden; Matt oder Patt verliert'
+    ],
+    es: [
+      'Juegas rojo: toca una pieza y luego un punto azul',
+      'El caballo salta, el elefante mueve 2 en diagonal, el cañón captura saltando una pieza; los peones pueden ir de lado tras el río',
+      'Los dos generales nunca pueden mirarse en una columna despejada',
+      'Hay que responder al jaque; mate o ahogado pierde'
+    ],
+    it: [
+      'Giochi rosso: tocca un pezzo, poi un punto blu',
+      'Il cavallo salta, l’elefante muove 2 in diagonale, il cannone cattura oltre un pezzo; i pedoni dopo il fiume possono andare di lato',
+      'I due generali non possono mai guardarsi su una colonna libera',
+      'Bisogna rispondere allo scacco; matto o stallo perdono'
+    ],
+    pt: [
+      'Você joga de vermelho: toque numa peça e depois num ponto azul',
+      'O cavalo salta, o elefante anda 2 na diagonal, o canhão captura por cima de uma peça; peões podem andar de lado após o rio',
+      'Os dois generais nunca podem ficar frente a frente na mesma coluna vazia',
+      'É preciso responder ao xeque; mate ou afogamento perde'
+    ],
+    ru: [
+      'Вы играете красными: коснитесь фигуры, затем синей точки',
+      'Конь прыгает, слон идёт на 2 по диагонали, пушка бьёт через фигуру; пешки после реки могут ходить вбок',
+      'Генералы не могут стоять друг напротив друга на пустой линии',
+      'От шаха нужно защищаться; мат или пат — поражение'
+    ],
+    ja: [
+      'あなたは赤番：駒をタップして青い点へ',
+      '馬は跳び、象は斜め2マス、砲は駒を1つ越えて取る。兵は河を渡ると横にも動ける',
+      '双方の将は同じ列で向かい合えない（飛将）',
+      '王手は必ず受ける。詰み・行き詰まりは負け'
+    ],
+    ko: [
+      '당신은 홍색: 기물을 누르고 파란 점으로',
+      '마는 뛰고, 상은 대각 2칸, 포는 하나를 넘어 잡는다. 졸은 강을 건너면 옆으로도',
+      '두 장은 같은 열에서 마주 볼 수 없다',
+      '장군은 반드시 막아야 하며, 외통수/교착은 패배'
+    ],
+    ar: [
+      'تلعب بالأحمر: المس قطعة ثم نقطة زرقاء',
+      'الحصان يقفز، الفيل يتحرك قطريًا مربعين، المدفع يأكل فوق قطعة، والجندي يعبر النهر ثم يتحرك جانبيًا',
+      'لا يمكن للجنرالين أن يتقابلا على عمود خالٍ',
+      'يجب رد الكش؛ الكش مات أو الجمود خسارة'
+    ]
+  },
   'reversi': {
     zh: [
       '你执黑先行，落子后把同一条线上被夹住的全部白子翻成黑子',

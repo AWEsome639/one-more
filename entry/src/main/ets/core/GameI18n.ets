@@ -23,6 +23,17 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "中国象棋": { "en": "Xiangqi", "ja": "シャンチー", "ko": "샹치", "fr": "Xiangqi", "de": "Xiangqi", "es": "Xiangqi", "pt": "Xiangqi", "it": "Xiangqi", "ru": "Сянци", "ar": "شطرنج صيني"},
+  "你执红先行": { "en": "You play red and move first", "ja": "あなたは赤で先手", "ko": "홍으로 선수", "fr": "Vous jouez rouge et commencez", "de": "Du spielst Rot und beginnst", "es": "Juegas rojo y mueves primero", "pt": "Você joga de vermelho e começa", "it": "Giochi col rosso e inizi tu", "ru": "Вы играете красными и ходите первым", "ar": "تلعب بالأحمر وتبدأ"},
+  "将军！红方应将": { "en": "Check! Red must respond", "ja": "王手！赤は応手", "ko": "장군! 홍은 응수", "fr": "Échec ! Rouge doit répondre", "de": "Schach! Rot muss antworten", "es": "¡Jaque! Rojo debe responder", "pt": "Xeque! Vermelho responde", "it": "Scacco! Il rosso risponde", "ru": "Шах! Красные отвечают", "ar": "كش! على الأحمر الرد"},
+  "将军！黑方应将": { "en": "Check! Black must respond", "ja": "王手！黒は応手", "ko": "장군! 흑은 응수", "fr": "Échec ! Noir doit répondre", "de": "Schach! Schwarz muss antworten", "es": "¡Jaque! Negro debe responder", "pt": "Xeque! Preto responde", "it": "Scacco! Il nero risponde", "ru": "Шах! Чёрные отвечают", "ar": "كش! على الأسود الرد"},
+  "将军！请应将": { "en": "Check! Respond", "ja": "王手！応手して", "ko": "장군! 응수하세요", "fr": "Échec ! À vous de répondre", "de": "Schach! Bitte antworten", "es": "¡Jaque! Responde", "pt": "Xeque! Responda", "it": "Scacco! Rispondi", "ru": "Шах! Ответьте", "ar": "كش! ردّ"},
+  "黑方走": { "en": "Black to move", "ja": "黒の番", "ko": "흑 차례", "fr": "Au tour des Noirs", "de": "Schwarz am Zug", "es": "Juegan negras", "pt": "Vez das negras", "it": "Tocca al nero", "ru": "Ход чёрных", "ar": "دور الأسود"},
+  "红方走": { "en": "Red to move", "ja": "赤の番", "ko": "홍 차례", "fr": "Au tour des Rouges", "de": "Rot am Zug", "es": "Juegan rojas", "pt": "Vez das vermelhas", "it": "Tocca al rosso", "ru": "Ход красных", "ar": "دور الأحمر"},
+  "你赢了": { "en": "You win", "ja": "あなたの勝ち", "ko": "당신의 승리", "fr": "Vous gagnez", "de": "Du gewinnst", "es": "Ganaste", "pt": "Você venceu", "it": "Hai vinto", "ru": "Вы победили", "ar": "لقد فزت"},
+  "你输了": { "en": "You lose", "ja": "あなたの負け", "ko": "당신의 패배", "fr": "Vous perdez", "de": "Du verlierst", "es": "Perdiste", "pt": "Você perdeu", "it": "Hai perso", "ru": "Вы проиграли", "ar": "لقد خسرت"},
+  "点自己的棋子，再点蓝点落子": { "en": "Tap your piece, then a blue dot", "ja": "自分の駒をタップ、青い点で移動", "ko": "내 기물을 누른 뒤 파란 점을 누르세요", "fr": "Touchez votre pièce, puis un point bleu", "de": "Tippe deine Figur an, dann den blauen Punkt", "es": "Toca tu pieza y luego un punto azul", "pt": "Toque sua peça e depois um ponto azul", "it": "Tocca il tuo pezzo, poi un punto blu", "ru": "Коснитесь своей фигуры, затем синей точки", "ar": "اضغط قطعتك ثم النقطة الزرقاء"},
+
   "飞行棋": { "en": "Ludo", "ja": "ルード", "ko": "루도", "fr": "Ludo", "de": "Ludo", "es": "Ludo", "ru": "Лудо", "ar": "لودو", "pt": "Ludo", "it": "Ludo"},
   "掷骰子开始": { "en": "Roll to start", "ja": "サイコロを振ってスタート", "ko": "주사위를 굴려 시작", "fr": "Lancez pour commencer", "de": "Würfeln zum Start", "es": "Tira para empezar", "pt": "Role para começar", "it": "Tira per iniziare", "ru": "Бросьте кубик, чтобы начать", "ar": "ارموا النرد للبدء"},
   "掷出 {n}": { "en": "Rolled {n}", "ja": "{n} が出た", "ko": "{n} 나옴", "fr": "{n} obtenu", "de": "{n} gewürfelt", "es": "Sacaste {n}", "pt": "Tirou {n}", "it": "Hai fatto {n}", "ru": "Выпало {n}", "ar": "حصلت على {n}"},

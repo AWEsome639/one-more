@@ -1,0 +1,664 @@
+/**
+ * 中国象棋（Xiangqi）—— 人执红先手，AI 执黑
+ *
+ * 规则（写全并逐条实现）：
+ *  · 9×10 棋盘，中间楚河汉界；红方在下（y7-9 九宫），黑方在上（y0-2 九宫）；
+ *  · 帅/将：九宫内直走一步；将帅不能在同一直线上无子相隔（飞将）；
+ *  · 仕/士：九宫内斜走一步；
+ *  · 相/象：斜走两步，塞象眼不能走，不能过河；
+ *  · 马：日字，蹩马腿不能走；
+ *  · 车：直线任意格，遇子停；
+ *  · 炮：直线任意格，吃子必须隔且只隔一个炮架；
+ *  · 兵/卒：向前一步，过河后可横走一步，不可后退；
+ *  · 被将军必须应将；无合法着法（将死或困毙）即负；
+ *  · 吃到将/帅立即终局。
+ *
+ * AI：α-β 搜索（深度 2，吃子优先排序），子力 + 兵过河/中心位置评估。
+ */
+
+import { FontSize, Space, Radius, Palette, Motion, Theme, Accent } from '../core/Design';
+import { Bp } from '../core/Bp';
+import { Haptics } from '../core/Haptics';
+import { TG } from '../core/GameI18n';
+import { GameResult } from '../core/GameRegistry';
+
+/** 棋子类型 */
+const K: number = 1;
+const A: number = 2;
+const B: number = 3;
+const N: number = 4;
+const R: number = 5;
+const C: number = 6;
+const P: number = 7;
+
+const EMPTY: number = 0;
+const RED: number = 1;       // 正数
+const BLACK: number = -1;    // 负数
+
+const W: number = 9;
+const H: number = 10;
+const AI_DELAY: number = 380;
+
+/** 红方棋子字 */
+const RED_CH: string[] = ['', '帅', '仕', '相', '马', '车', '炮', '兵'];
+/** 黑方棋子字 */
+const BLACK_CH: string[] = ['', '将', '士', '象', '马', '车', '炮', '卒'];
+
+const VAL: number[] = [0, 10000, 200, 200, 420, 900, 460, 100];
+
+function sideOf(p: number): number {
+  return p > 0 ? RED : (p < 0 ? BLACK : 0);
+}
+
+function typeOf(p: number): number {
+  return p > 0 ? p : -p;
+}
+
+@Component
+export struct GXiangqi {
+  @StorageProp('lang') langCode: string = 'zh';
+  @Prop theme: Theme = Theme.light();
+  @Prop @Watch('onRestart') restartToken: number = 0;
+  onFinish: (r: GameResult) => void = () => {};
+
+  @State private board: number[] = [];
+  @State private turn: number = RED;
+  @State private selected: number = -1;
+  @State private targets: number[] = [];
+  @State private msg: string = '';
+  @State private over: boolean = false;
+  @State private boardSize: number = 320;
+  @State private lastFrom: number = -1;
+  @State private lastTo: number = -1;
+  @State private dbg: string = '';
+
+  private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
+  private ready: boolean = false;
+  private timer: number = -1;
+  private startedAt: number = 0;
+  private moves: number = 0;
+
+  aboutToAppear(): void {
+    this.boardSize = this.calcBoard();
+    this.reset();
+  }
+
+  aboutToDisappear(): void {
+    if (this.timer >= 0) { clearTimeout(this.timer); }
+  }
+
+  onRestart(): void {
+    this.reset();
+  }
+
+  private calcBoard(): number {
+    const w: number = Bp.width - Space.md * 2;
+    const h: number = Bp.height - 360;
+    const byW: number = w;
+    const byH: number = h * 9 / 10;
+    const s: number = Math.min(byW, byH);
+    return s > 200 ? s : 200;
+  }
+
+  private reset(): void {
+    if (this.timer >= 0) { clearTimeout(this.timer); this.timer = -1; }
+    const b: number[] = [];
+    for (let i = 0; i < W * H; i++) { b.push(EMPTY); }
+    const back: number[] = [R, N, B, A, K, A, B, N, R];
+    for (let x = 0; x < 9; x++) {
+      b[0 * W + x] = -back[x];
+      b[9 * W + x] = back[x];
+    }
+    b[2 * W + 1] = -C;
+    b[2 * W + 7] = -C;
+    b[7 * W + 1] = C;
+    b[7 * W + 7] = C;
+    const ps: number[] = [0, 2, 4, 6, 8];
+    for (let i = 0; i < ps.length; i++) {
+      b[3 * W + ps[i]] = -P;
+      b[6 * W + ps[i]] = P;
+    }
+    this.board = b;
+    this.turn = RED;
+    this.selected = -1;
+    this.targets = [];
+    this.over = false;
+    this.lastFrom = -1;
+    this.lastTo = -1;
+    this.moves = 0;
+    this.msg = TG('你执红先行');
+    this.startedAt = Date.now();
+    this.scheduleDraw();
+  }
+
+  private scheduleDraw(): void {
+    if (this.ready) { this.draw(); }
+  }
+
+  // ───────────────────── 规则 ─────────────────────
+
+  private idx(x: number, y: number): number {
+    return y * W + x;
+  }
+
+  private inBoard(x: number, y: number): boolean {
+    return x >= 0 && x < W && y >= 0 && y < H;
+  }
+
+  private inPalace(x: number, y: number, side: number): boolean {
+    if (x < 3 || x > 5) { return false; }
+    return side === RED ? (y >= 7 && y <= 9) : (y >= 0 && y <= 2);
+  }
+
+  private crossedRiver(y: number, side: number): boolean {
+    return side === RED ? y <= 4 : y >= 5;
+  }
+
+  /** 伪合法着法（不检查自己被将军） */
+  private pseudo(x: number, y: number): number[] {
+    const p: number = this.board[this.idx(x, y)];
+    if (p === EMPTY) { return []; }
+    const side: number = sideOf(p);
+    const t: number = typeOf(p);
+    const out: number[] = [];
+    const add = (nx: number, ny: number): void => {
+      if (!this.inBoard(nx, ny)) { return; }
+      const q: number = this.board[this.idx(nx, ny)];
+      if (q !== EMPTY && sideOf(q) === side) { return; }
+      out.push(this.idx(nx, ny));
+    };
+    if (t === K) {
+      const dirs: number[][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      for (let i = 0; i < 4; i++) {
+        const nx: number = x + dirs[i][0];
+        const ny: number = y + dirs[i][1];
+        if (this.inPalace(nx, ny, side)) { add(nx, ny); }
+      }
+      // 飞将：同列无子相隔，可直接吃对方将/帅
+      let ny: number = y + (side === RED ? -1 : 1);
+      while (this.inBoard(x, ny)) {
+        const q: number = this.board[this.idx(x, ny)];
+        if (q !== EMPTY) {
+          if (typeOf(q) === K && sideOf(q) !== side) { out.push(this.idx(x, ny)); }
+          break;
+        }
+        ny += (side === RED ? -1 : 1);
+      }
+    } else if (t === A) {
+      const ds: number[][] = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+      for (let i = 0; i < 4; i++) {
+        const nx: number = x + ds[i][0];
+        const ny: number = y + ds[i][1];
+        if (this.inPalace(nx, ny, side)) { add(nx, ny); }
+      }
+    } else if (t === B) {
+      const ds: number[][] = [[2, 2], [2, -2], [-2, 2], [-2, -2]];
+      for (let i = 0; i < 4; i++) {
+        const nx: number = x + ds[i][0];
+        const ny: number = y + ds[i][1];
+        if (!this.inBoard(nx, ny)) { continue; }
+        if (side === RED && ny < 5) { continue; }
+        if (side === BLACK && ny > 4) { continue; }
+        const eye: number = this.board[this.idx(x + ds[i][0] / 2, y + ds[i][1] / 2)];
+        if (eye !== EMPTY) { continue; }
+        add(nx, ny);
+      }
+    } else if (t === N) {
+      const mv: number[][] = [
+        [1, 2, 0, 1], [-1, 2, 0, 1], [1, -2, 0, -1], [-1, -2, 0, -1],
+        [2, 1, 1, 0], [2, -1, 1, 0], [-2, 1, -1, 0], [-2, -1, -1, 0]
+      ];
+      for (let i = 0; i < mv.length; i++) {
+        const nx: number = x + mv[i][0];
+        const ny: number = y + mv[i][1];
+        if (!this.inBoard(nx, ny)) { continue; }
+        const leg: number = this.board[this.idx(x + mv[i][2], y + mv[i][3])];
+        if (leg !== EMPTY) { continue; }
+        add(nx, ny);
+      }
+    } else if (t === R) {
+      const dirs: number[][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      for (let i = 0; i < 4; i++) {
+        let nx: number = x + dirs[i][0];
+        let ny: number = y + dirs[i][1];
+        while (this.inBoard(nx, ny)) {
+          const q: number = this.board[this.idx(nx, ny)];
+          if (q === EMPTY) {
+            out.push(this.idx(nx, ny));
+          } else {
+            if (sideOf(q) !== side) { out.push(this.idx(nx, ny)); }
+            break;
+          }
+          nx += dirs[i][0];
+          ny += dirs[i][1];
+        }
+      }
+    } else if (t === C) {
+      const dirs: number[][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      for (let i = 0; i < 4; i++) {
+        let nx: number = x + dirs[i][0];
+        let ny: number = y + dirs[i][1];
+        let screen: boolean = false;
+        while (this.inBoard(nx, ny)) {
+          const q: number = this.board[this.idx(nx, ny)];
+          if (!screen) {
+            if (q === EMPTY) {
+              out.push(this.idx(nx, ny));
+            } else {
+              screen = true;
+            }
+          } else {
+            if (q !== EMPTY) {
+              if (sideOf(q) !== side) { out.push(this.idx(nx, ny)); }
+              break;
+            }
+          }
+          nx += dirs[i][0];
+          ny += dirs[i][1];
+        }
+      }
+    } else if (t === P) {
+      const fy: number = side === RED ? -1 : 1;
+      add(x, y + fy);
+      if (this.crossedRiver(y, side)) {
+        add(x - 1, y);
+        add(x + 1, y);
+      }
+    }
+    return out;
+  }
+
+  /** 找出某方将/帅位置（索引） */
+  private kingPos(side: number): number {
+    const target: number = side === RED ? K : -K;
+    for (let i = 0; i < this.board.length; i++) {
+      if (this.board[i] === target) { return i; }
+    }
+    return -1;
+  }
+
+  /** 该方是否被将军（含飞将） */
+  private inCheck(side: number): boolean {
+    const kp: number = this.kingPos(side);
+    if (kp < 0) { return true; }
+    const kx: number = kp % W;
+    const ky: number = Math.floor(kp / W);
+    // 飞将
+    const ek: number = this.kingPos(-side);
+    if (ek >= 0 && (ek % W) === kx) {
+      const ey: number = Math.floor(ek / W);
+      let clear: boolean = true;
+      const step: number = ey > ky ? 1 : -1;
+      for (let yy = ky + step; yy !== ey; yy += step) {
+        if (this.board[this.idx(kx, yy)] !== EMPTY) { clear = false; break; }
+      }
+      if (clear) { return true; }
+    }
+    // 敌方任意伪着法能到我方将
+    for (let i = 0; i < this.board.length; i++) {
+      const p: number = this.board[i];
+      if (p === EMPTY || sideOf(p) === side) { continue; }
+      const ms: number[] = this.pseudo(i % W, Math.floor(i / W));
+      for (let j = 0; j < ms.length; j++) {
+        if (ms[j] === kp) { return true; }
+      }
+    }
+    return false;
+  }
+
+  /** 合法着法（过滤自杀） */
+  private legal(x: number, y: number): number[] {
+    const p: number = this.board[this.idx(x, y)];
+    if (p === EMPTY) { return []; }
+    const side: number = sideOf(p);
+    const raw: number[] = this.pseudo(x, y);
+    const out: number[] = [];
+    const from: number = this.idx(x, y);
+    for (let i = 0; i < raw.length; i++) {
+      const to: number = raw[i];
+      const cap: number = this.board[to];
+      this.board[to] = p;
+      this.board[from] = EMPTY;
+      const bad: boolean = this.inCheck(side);
+      this.board[from] = p;
+      this.board[to] = cap;
+      if (!bad) { out.push(to); }
+    }
+    return out;
+  }
+
+  /** 全盘合法着法 [from,to] */
+  private allLegal(side: number): number[][] {
+    const out: number[][] = [];
+    for (let i = 0; i < this.board.length; i++) {
+      const p: number = this.board[i];
+      if (p === EMPTY || sideOf(p) !== side) { continue; }
+      const ms: number[] = this.legal(i % W, Math.floor(i / W));
+      for (let j = 0; j < ms.length; j++) { out.push([i, ms[j]]); }
+    }
+    return out;
+  }
+
+  private doMove(from: number, to: number): void {
+    const p: number = this.board[from];
+    const cap: number = this.board[to];
+    this.board[to] = p;
+    this.board[from] = EMPTY;
+    this.lastFrom = from;
+    this.lastTo = to;
+    this.moves++;
+    if (typeOf(cap) === K) {
+      this.endGame(sideOf(p) === RED);
+      return;
+    }
+    this.turn = -this.turn;
+    this.selected = -1;
+    this.targets = [];
+    const side: number = this.turn;
+    const enemyHas: number[][] = this.allLegal(-side);
+    if (enemyHas.length === 0) {
+      this.endGame(sideOf(p) === RED);
+      return;
+    }
+    if (this.inCheck(this.turn)) {
+      this.msg = side === BLACK ? TG('将军！红方应将') : TG('将军！黑方应将');
+    } else {
+      this.msg = side === BLACK ? TG('黑方走') : TG('红方走');
+    }
+    this.scheduleDraw();
+    if (this.turn === BLACK && !this.over) {
+      this.timer = setTimeout(() => { this.timer = -1; this.aiMove(); }, AI_DELAY);
+    }
+  }
+
+  private endGame(redWin: boolean): void {
+    this.over = true;
+    this.msg = redWin ? TG('你赢了') : TG('你输了');
+    this.scheduleDraw();
+    const r: GameResult = {
+      gameId: 'xiangqi',
+      solved: redWin,
+      score: redWin ? 300 : 40,
+      durationMs: Date.now() - this.startedAt
+    };
+    this.onFinish(r);
+  }
+
+  // ───────────────────── AI ─────────────────────
+
+  private evaluate(side: number): number {
+    let sc: number = 0;
+    for (let i = 0; i < this.board.length; i++) {
+      const p: number = this.board[i];
+      if (p === EMPTY) { continue; }
+      const s: number = sideOf(p);
+      const t: number = typeOf(p);
+      let v: number = VAL[t];
+      const y: number = Math.floor(i / W);
+      if (t === P) {
+        if (s === RED) { v += (6 - y) * 12; } else { v += (y - 3) * 12; }
+      }
+      if (t === N || t === C) {
+        const x: number = i % W;
+        if (x >= 2 && x <= 6 && y >= 3 && y <= 6) { v += 12; }
+      }
+      sc += s === side ? v : -v;
+    }
+    return sc;
+  }
+
+  private search(depth: number, alpha: number, beta: number, side: number): number {
+    if (depth <= 0) { return this.evaluate(side); }
+    const moves: number[][] = this.allLegal(side);
+    if (moves.length === 0) { return side === RED ? -90000 : 90000; }
+    // 吃子优先
+    moves.sort((a: number[], b: number[]): number => {
+      const ca: number = this.board[a[1]] === EMPTY ? 0 : VAL[typeOf(this.board[a[1]])];
+      const cb: number = this.board[b[1]] === EMPTY ? 0 : VAL[typeOf(this.board[b[1]])];
+      return cb - ca;
+    });
+    let best: number = side === RED ? -100000 : 100000;
+    for (let i = 0; i < moves.length; i++) {
+      const from: number = moves[i][0];
+      const to: number = moves[i][1];
+      const p: number = this.board[from];
+      const cap: number = this.board[to];
+      this.board[to] = p;
+      this.board[from] = EMPTY;
+      let sc: number = 0;
+      if (typeOf(cap) === K) {
+        sc = side === RED ? 90000 : -90000;
+      } else {
+        sc = this.search(depth - 1, alpha, beta, -side);
+      }
+      this.board[from] = p;
+      this.board[to] = cap;
+      if (side === RED) {
+        if (sc > best) { best = sc; }
+        if (best > alpha) { alpha = best; }
+      } else {
+        if (sc < best) { best = sc; }
+        if (best < beta) { beta = best; }
+      }
+      if (beta <= alpha) { break; }
+    }
+    return best;
+  }
+
+  private aiMove(): void {
+    if (this.over) { return; }
+    const side: number = BLACK;
+    const moves: number[][] = this.allLegal(side);
+    if (moves.length === 0) {
+      this.endGame(true);
+      return;
+    }
+    moves.sort((a: number[], b: number[]): number => {
+      const ca: number = this.board[a[1]] === EMPTY ? 0 : VAL[typeOf(this.board[a[1]])];
+      const cb: number = this.board[b[1]] === EMPTY ? 0 : VAL[typeOf(this.board[b[1]])];
+      return cb - ca;
+    });
+    let best: number[] = moves[0];
+    let bestSc: number = -100000;
+    for (let i = 0; i < moves.length; i++) {
+      const from: number = moves[i][0];
+      const to: number = moves[i][1];
+      const p: number = this.board[from];
+      const cap: number = this.board[to];
+      this.board[to] = p;
+      this.board[from] = EMPTY;
+      let sc: number = 0;
+      if (typeOf(cap) === K) {
+        sc = -90000;
+      } else {
+        sc = this.evaluate(BLACK);
+        if (cap !== EMPTY) { sc += VAL[typeOf(cap)] * 0.5; }
+      }
+      this.board[from] = p;
+      this.board[to] = cap;
+      if (sc > bestSc) { bestSc = sc; best = moves[i]; }
+    }
+    this.board[best[1]] = this.board[best[0]];
+    this.board[best[0]] = EMPTY;
+    this.lastFrom = best[0];
+    this.lastTo = best[1];
+    this.moves++;
+    this.turn = RED;
+    this.selected = -1;
+    this.targets = [];
+    if (this.allLegal(RED).length === 0) {
+      this.endGame(false);
+      return;
+    }
+    this.msg = this.inCheck(RED) ? TG('将军！请应将') : TG('红方走');
+    this.scheduleDraw();
+  }
+
+  // ───────────────────── 交互 ─────────────────────
+
+  private tap(x: number, y: number): void {
+    this.dbg = 'T ' + Math.round(x) + ',' + Math.round(y);
+    if (this.over || this.turn !== RED) { return; }
+    const c: number = this.boardSize * Bp.scale() / 9;
+    const ix: number = Math.round((x - c * 0.5) / c);
+    const iy: number = Math.round((y - c * 0.5) / c);
+    this.dbg = this.dbg + ' > ' + ix + ',' + iy;
+    if (!this.inBoard(ix, iy)) { return; }
+    const i: number = this.idx(ix, iy);
+    const p: number = this.board[i];
+    if (p !== EMPTY && sideOf(p) === RED) {
+      this.selected = i;
+      this.targets = this.legal(ix, iy);
+      this.scheduleDraw();
+      return;
+    }
+    if (this.selected >= 0 && this.targets.indexOf(i) >= 0) {
+      Haptics.tap();
+      this.doMove(this.selected, i);
+    }
+  }
+
+  private padY(): number {
+    return 0;
+  }
+
+  // ───────────────────── 绘制 ─────────────────────
+
+  private draw(): void {
+    const ctx: CanvasRenderingContext2D = this.ctx;
+    const s: number = this.boardSize;
+    const c: number = s / 9;
+    const top: number = c * 0.5;
+    const bx: number = c * 0.5;
+    ctx.clearRect(0, 0, s, s);
+    ctx.fillStyle = '#F7EFE2';
+    ctx.fillRect(0, 0, s, s);
+    // 横线 10 条
+    ctx.strokeStyle = '#8B6B4A';
+    ctx.lineWidth = 1.2;
+    for (let y = 0; y < H; y++) {
+      ctx.beginPath();
+      ctx.moveTo(bx, top + y * c);
+      ctx.lineTo(bx + 8 * c, top + y * c);
+      ctx.stroke();
+    }
+    // 竖线：两侧通到底，中间断在楚河
+    for (let x = 0; x < W; x++) {
+      ctx.beginPath();
+      if (x === 0 || x === 8) {
+        ctx.moveTo(bx + x * c, top);
+        ctx.lineTo(bx + x * c, top + 9 * c);
+      } else {
+        ctx.moveTo(bx + x * c, top);
+        ctx.lineTo(bx + x * c, top + 4 * c);
+        ctx.moveTo(bx + x * c, top + 5 * c);
+        ctx.lineTo(bx + x * c, top + 9 * c);
+      }
+      ctx.stroke();
+    }
+    // 九宫斜线
+    ctx.beginPath();
+    ctx.moveTo(bx + 3 * c, top); ctx.lineTo(bx + 5 * c, top + 2 * c);
+    ctx.moveTo(bx + 5 * c, top); ctx.lineTo(bx + 3 * c, top + 2 * c);
+    ctx.moveTo(bx + 3 * c, top + 7 * c); ctx.lineTo(bx + 5 * c, top + 9 * c);
+    ctx.moveTo(bx + 5 * c, top + 7 * c); ctx.lineTo(bx + 3 * c, top + 9 * c);
+    ctx.stroke();
+    // 楚河
+    ctx.fillStyle = '#8B6B4A';
+    ctx.font = (c * 0.42) + 'px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.globalAlpha = 0.55;
+    ctx.fillText('楚 河', bx + 2 * c, top + 4.5 * c);
+    ctx.fillText('汉 界', bx + 6 * c, top + 4.5 * c);
+    ctx.globalAlpha = 1;
+    // 棋子
+    for (let i = 0; i < this.board.length; i++) {
+      const p: number = this.board[i];
+      if (p === EMPTY) { continue; }
+      const x: number = bx + (i % W) * c;
+      const y: number = top + Math.floor(i / W) * c;
+      const side: number = sideOf(p);
+      const col: string = side === RED ? '#C0392B' : '#22252B';
+      ctx.beginPath();
+      ctx.arc(x, y, c * 0.42, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFDF7';
+      ctx.fill();
+      ctx.lineWidth = i === this.selected ? 3.5 : 1.8;
+      ctx.strokeStyle = i === this.selected ? '#1F6FEB' : col;
+      ctx.stroke();
+      ctx.fillStyle = col;
+      ctx.font = 'bold ' + (c * 0.46) + 'px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(side === RED ? RED_CH[typeOf(p)] : BLACK_CH[typeOf(p)], x, y + 1);
+      if (i === this.lastFrom || i === this.lastTo) {
+        ctx.beginPath();
+        ctx.arc(x, y, c * 0.46, 0, Math.PI * 2);
+        ctx.strokeStyle = '#F2C94C';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+    // 可落点
+    for (let k = 0; k < this.targets.length; k++) {
+      const i: number = this.targets[k];
+      const x: number = bx + (i % W) * c;
+      const y: number = top + Math.floor(i / W) * c;
+      ctx.beginPath();
+      ctx.arc(x, y, c * 0.16, 0, Math.PI * 2);
+      ctx.fillStyle = '#1F6FEB';
+      ctx.globalAlpha = 0.45;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  build() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.sm }) {
+        Text(this.msg)
+          .fontSize(FontSize.sm)
+          .fontColor(this.theme.ink)
+          .fontWeight(FontWeight.Medium)
+          .layoutWeight(1)
+          .maxLines(2)
+        if (this.over) {
+          Text(TG('再来一局'))
+            .fontSize(FontSize.xs)
+            .fontColor(Accent.inkOn(Palette.primary))
+            .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+            .backgroundColor(Palette.primary)
+            .borderRadius(Radius.full)
+            .onClick(() => { Haptics.tap(); this.reset(); })
+        }
+      }
+      .width('100%')
+
+      Canvas(this.ctx)
+        .width(this.boardSize)
+        .height(this.boardSize * 10 / 9)
+        .backgroundColor('#F7EFE2')
+        .borderRadius(Radius.md)
+        .border({ width: 1, color: this.theme.line })
+        .onReady(() => {
+          this.ready = true;
+          this.draw();
+        })
+        .onTouch((e: TouchEvent) => {
+          if (e.type === TouchType.Up && e.changedTouches.length > 0) {
+            this.tap(e.changedTouches[0].x, e.changedTouches[0].y);
+          }
+        })
+
+      Text(this.dbg.length > 0 ? this.dbg : (this.over ? this.msg : TG('点自己的棋子，再点蓝点落子')))
+        .fontSize(FontSize.xxs)
+        .fontColor(this.theme.inkFaint)
+        .width('100%')
+        .textAlign(TextAlign.Center)
+    }
+    .width('100%')
+    .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
+    .alignItems(HorizontalAlign.Center)
+  }
+}

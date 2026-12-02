@@ -433,7 +433,7 @@ export struct GLudo {
   /** 玩家点棋盘：点到自己的可动飞机就移动 */
   private tapBoard(x: number, y: number): void {
     if (this.phase !== 1 || this.turn !== 0) { return; }
-    const cell: number = this.boardSize / 15;
+    const cell: number = this.boardSize * Bp.scale() / 15;
     const col: number = Math.floor(x / cell);
     const row: number = Math.floor(y / cell);
     for (let k = 0; k < this.movable.length; k++) {
@@ -648,8 +648,10 @@ export struct GLudo {
           this.ready = true;
           this.draw();
         })
-        .onClick((e: ClickEvent) => {
-          this.tapBoard(e.x, e.y);
+        .onTouch((e: TouchEvent) => {
+          if (e.type === TouchType.Up && e.changedTouches.length > 0) {
+            this.tapBoard(e.changedTouches[0].x, e.changedTouches[0].y);
+          }
         })
 
       // 掷骰子
