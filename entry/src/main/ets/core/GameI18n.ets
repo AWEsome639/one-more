@@ -23,18 +23,24 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
-  "军棋": { "en": "Junqi" },
+  "兵": { "ja": "ポーン", "ko": "폰", "fr": "Pion", "de": "Bauer", "es": "Peón", "pt": "Peão", "it": "Pedone", "ru": "Пешка", "ar": "بيدق" },
+  "象": { "ja": "ビショップ", "ko": "비숍", "fr": "Fou", "de": "Läufer", "es": "Alfil", "pt": "Bispo", "it": "Alfiere", "ru": "Слон", "ar": "فيل" },
+  "后": { "ja": "クイーン", "ko": "퀸", "fr": "Dame", "de": "Dame", "es": "Dama", "pt": "Dama", "it": "Donna", "ru": "Ферзь", "ar": "وزير" },
+  "车": { "ja": "ルーク", "ko": "룩", "fr": "Tour", "de": "Turm", "es": "Torre", "pt": "Torre", "it": "Torre", "ru": "Ладья", "ar": "رخ" },
+  "王": { "ja": "キング", "ko": "킹", "fr": "Roi", "de": "König", "es": "Rey", "pt": "Rei", "it": "Re", "ru": "Король", "ar": "ملك" },
 
-  "国际跳棋": { "en": "Draughts" },
+  "军棋": { "en": "Junqi", "ja": "軍棋", "ko": "군기", "fr": "Junqi", "de": "Junqi", "es": "Junqi", "pt": "Junqi", "it": "Junqi", "ru": "Цзюньци", "ar": "جون تشي"},
 
-  "提示：": { "en": "Hint: " },
-  "出子占中心": { "en": "develop toward the centre" },
-  "可以吃子": { "en": "you can win a piece" },
-  "提示：可以吃子": { "en": "Hint: you can win a piece" },
-  "提示：占好位置": { "en": "Hint: improve your position" },
+  "国际跳棋": { "en": "Draughts", "ja": "チェッカー", "ko": "드라우츠", "fr": "Dames internationales", "de": "Internationale Dame", "es": "Damas internacionales", "pt": "Damas internacionais", "it": "Dama internazionale", "ru": "Международные шашки", "ar": "الضامة الدولية"},
 
-  "斗兽棋": { "en": "Jungle" },
-  "蓝方走": { "en": "Blue to move" },
+  "提示：": { "en": "Hint: ", "ja": "ヒント：", "ko": "힌트: ", "fr": "Indice : ", "de": "Hinweis: ", "es": "Pista: ", "pt": "Dica: ", "it": "Suggerimento: ", "ru": "Подсказка: ", "ar": "تلميح: "},
+  "出子占中心": { "en": "develop toward the centre", "ja": "中央へ駒を進める", "ko": "중앙으로 전개", "fr": "Développez vers le centre", "de": "Richtung Zentrum entwickeln", "es": "Desarrolla hacia el centro", "pt": "Desenvolva para o centro", "it": "Sviluppa verso il centro", "ru": "Развивайтесь к центру", "ar": "طوّر نحو المركز"},
+  "可以吃子": { "en": "you can win a piece", "ja": "駒が取れます", "ko": "기물을 잡을 수 있습니다", "fr": "Vous pouvez gagner une pièce", "de": "Du kannst eine Figur gewinnen", "es": "Puedes ganar una pieza", "pt": "Pode ganhar uma peça", "it": "Puoi guadagnare un pezzo", "ru": "Можно выиграть фигуру", "ar": "يمكنك كسب قطعة"},
+  "提示：可以吃子": { "en": "Hint: you can win a piece", "ja": "ヒント：駒が取れます", "ko": "힌트: 기물을 잡을 수 있습니다", "fr": "Indice : vous pouvez gagner une pièce", "de": "Hinweis: Du kannst eine Figur gewinnen", "es": "Pista: puedes ganar una pieza", "pt": "Dica: pode ganhar uma peça", "it": "Suggerimento: puoi guadagnare un pezzo", "ru": "Подсказка: можно выиграть фигуру", "ar": "تلميح: يمكنك كسب قطعة"},
+  "提示：占好位置": { "en": "Hint: improve your position", "ja": "ヒント：良い位置へ", "ko": "힌트: 좋은 위치로", "fr": "Indice : améliorez votre position", "de": "Hinweis: Verbessere deine Stellung", "es": "Pista: mejora tu posición", "pt": "Dica: melhore sua posição", "it": "Suggerimento: migliora la posizione", "ru": "Подсказка: улучшите позицию", "ar": "تلميح: حسّن وضعك"},
+
+  "斗兽棋": { "en": "Jungle", "ja": "ジャングルチェス", "ko": "정글 체스", "fr": "Échecs de la jungle", "de": "Dschungelschach", "es": "Ajedrez de la jungla", "pt": "Xadrez da selva", "it": "Scacchi della giungla", "ru": "Джунгли", "ar": "شطرنج الأدغال"},
+  "蓝方走": { "en": "Blue to move", "ja": "青の番", "ko": "청 차례", "fr": "Aux bleus", "de": "Blau am Zug", "es": "Juegan azules", "pt": "Azuis jogam", "it": "Muove il blu", "ru": "Ход синих", "ar": "الدور للأزرق"},
 
   "国际象棋": { "en": "Chess", "ja": "チェス", "ko": "체스", "fr": "Échecs", "de": "Schach", "es": "Ajedrez", "pt": "Xadrez", "it": "Scacchi", "ru": "Шахматы", "ar": "الشطرنج"},
   "你执白先行": { "en": "You play white and move first", "ja": "あなたは白番で先手です", "ko": "당신은 백을 잡고 먼저 둡니다", "fr": "Vous jouez les blancs et commencez", "de": "Du spielst Weiß und beginnst", "es": "Juegas con blancas y mueves primero", "pt": "Você joga de brancas e começa", "it": "Giochi con il bianco e inizi tu", "ru": "Вы играете белыми и ходите первыми", "ar": "تلعب بالأبيض وتبدأ أولاً"},

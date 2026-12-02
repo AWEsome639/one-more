@@ -581,7 +581,7 @@ export struct GChess {
     this.targets = [best.to];
     this.lastFrom = best.from;
     this.lastTo = best.to;
-    const names: string[] = ['', '兵', '马', '象', '后', '车', '王'];
+    const names: string[] = ['', TG('兵'), TG('马'), TG('象'), TG('后'), TG('车'), TG('王')];
     let why: string = TG('出子占中心');
     if (bestCap !== EMPTY) { why = TG('可以吃子'); }
     this.msg = TG('提示：') + names[typeOf(this.board[best.from])] + ' ' + why;
