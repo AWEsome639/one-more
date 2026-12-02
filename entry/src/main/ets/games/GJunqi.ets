@@ -61,6 +61,7 @@ export struct GJungqi {
   @State private over: boolean = false;
   @State private boardSize: number = 300;
   @State private selectedName: string = '';
+  @State private revealed: boolean[] = [];
 
   private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
   private ready: boolean = false;
@@ -131,6 +132,9 @@ export struct GJungqi {
       }
     }
     this.board = b;
+    const rv: boolean[] = [];
+    for (let i = 0; i < W * H; i++) { rv.push(false); }
+    this.revealed = rv;
     this.turn = 1;
     this.selected = -1;
     this.targets = [];
@@ -280,6 +284,11 @@ export struct GJungqi {
       this.board[to] = EMPTY;
       this.board[from] = EMPTY;
     }
+    // 裁判：存活下来的参战子翻开（双方都向对方暴露）
+    const rv: boolean[] = this.revealed;
+    rv[from] = true;
+    rv[to] = true;
+    this.revealed = rv;
     return capturedFlag;
   }
 
@@ -335,9 +344,15 @@ export struct GJungqi {
       const q: number = this.board[to];
       let sc: number = 0;
       if (q !== EMPTY) {
-        if (typeOf(q) === FLAG) { sc += 100000; }
-        else if (POWERS[typeOf(this.board[from])] > POWERS[typeOf(q)]) { sc += POWERS[typeOf(q)] * 10; }
-        else { sc -= 30; }
+        if (!this.revealed[to]) {
+          sc += 6;                 // 未知敌子：谨慎试探，不偷看
+        } else if (typeOf(q) === FLAG) {
+          sc += 100000;
+        } else if (POWERS[typeOf(this.board[from])] > POWERS[typeOf(q)]) {
+          sc += POWERS[typeOf(q)] * 10;
+        } else {
+          sc -= 30;
+        }
       }
       // 向红方底线推进
       sc += (this.yOf(to) - this.yOf(from)) * 3;
@@ -421,7 +436,8 @@ export struct GJungqi {
       ctx.font = 'bold ' + (Math.min(cw, ch) * 0.34) + 'px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(NAMES[typeOf(p)], cx, cy + 1);
+      const hidden: boolean = !red && !this.revealed[i];
+      ctx.fillText(hidden ? '军' : NAMES[typeOf(p)], cx, cy + 1);
     }
     // 选中与落点
     if (this.selected >= 0) {
@@ -442,6 +458,7 @@ export struct GJungqi {
   private runSelfTest(): void {
     const saved: number[] = this.board;
     const savedTurn: number = this.turn;
+    const savedRevealed: boolean[] = this.revealed;
     const empty = (): void => {
       const b: number[] = [];
       for (let i = 0; i < W * H; i++) { b.push(EMPTY); }
@@ -469,8 +486,14 @@ export struct GJungqi {
     empty();
     this.board[this.idx(1, 5)] = MINE;
     console.log('JUNQITEST mineNoMove=' + (this.movesFor(this.idx(1, 5)).length === 0 ? 'PASS' : 'FAIL'));
+    empty();
+    this.board[this.idx(1, 5)] = PLATOON;
+    this.board[this.idx(1, 4)] = -COMMANDER;
+    this.doMove(this.idx(1, 5), this.idx(1, 4));
+    console.log('JUNQITEST reveal=' + (this.board[this.idx(1, 4)] === -COMMANDER && this.revealed[this.idx(1, 4)] ? 'PASS' : 'FAIL'));
     this.board = saved;
     this.turn = savedTurn;
+    this.revealed = savedRevealed;
   }
 
   build() {
