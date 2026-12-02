@@ -70,13 +70,13 @@ export struct GXiangqi {
   @State private boardSize: number = 320;
   @State private lastFrom: number = -1;
   @State private lastTo: number = -1;
-  @State private dbg: string = '';
 
   private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
   private ready: boolean = false;
   private timer: number = -1;
   private startedAt: number = 0;
   private moves: number = 0;
+  private nodes: number = 0;
 
   aboutToAppear(): void {
     this.boardSize = this.calcBoard();
@@ -408,7 +408,8 @@ export struct GXiangqi {
   }
 
   private search(depth: number, alpha: number, beta: number, side: number): number {
-    if (depth <= 0) { return this.evaluate(side); }
+    this.nodes++;
+    if (depth <= 0 || this.nodes > 2500) { return this.evaluate(side); }
     const moves: number[][] = this.allLegal(side);
     if (moves.length === 0) { return side === RED ? -90000 : 90000; }
     // 吃子优先
@@ -458,6 +459,7 @@ export struct GXiangqi {
       const cb: number = this.board[b[1]] === EMPTY ? 0 : VAL[typeOf(this.board[b[1]])];
       return cb - ca;
     });
+    this.nodes = 0;
     let best: number[] = moves[0];
     let bestSc: number = -100000;
     for (let i = 0; i < moves.length; i++) {
@@ -472,7 +474,7 @@ export struct GXiangqi {
         sc = -90000;
       } else {
         sc = this.evaluate(BLACK);
-        if (cap !== EMPTY) { sc += VAL[typeOf(cap)] * 0.5; }
+        if (cap !== EMPTY) { sc += VAL[typeOf(cap)] * 0.8; }
       }
       this.board[from] = p;
       this.board[to] = cap;
@@ -497,12 +499,10 @@ export struct GXiangqi {
   // ───────────────────── 交互 ─────────────────────
 
   private tap(x: number, y: number): void {
-    this.dbg = 'T ' + Math.round(x) + ',' + Math.round(y);
     if (this.over || this.turn !== RED) { return; }
     const c: number = this.boardSize * Bp.scale() / 9;
     const ix: number = Math.round((x - c * 0.5) / c);
     const iy: number = Math.round((y - c * 0.5) / c);
-    this.dbg = this.dbg + ' > ' + ix + ',' + iy;
     if (!this.inBoard(ix, iy)) { return; }
     const i: number = this.idx(ix, iy);
     const p: number = this.board[i];
@@ -651,7 +651,7 @@ export struct GXiangqi {
           }
         })
 
-      Text(this.dbg.length > 0 ? this.dbg : (this.over ? this.msg : TG('点自己的棋子，再点蓝点落子')))
+      Text(this.over ? this.msg : TG('点自己的棋子，再点蓝点落子'))
         .fontSize(FontSize.xxs)
         .fontColor(this.theme.inkFaint)
         .width('100%')
