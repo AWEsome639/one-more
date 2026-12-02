@@ -974,8 +974,10 @@ export struct GamesTab {
     if (observed === 'zh' || observed === 'zh-Hant') {
       return m.enName;
     }
-    // 非中文语言：主名就是 enName ⇒ 副名用中文原名，方便对照
-    return m.name;
+    // 非中文语言：主名是 enName（A-Z 分节按它排）⇒ 副名用**当前语言的本地名**，
+    // 不再显示中文原名（德语/俄语等用户不需要汉字对照；见 2026-12-02 A-Z 实拍）。
+    const loc: string = displayName(m);
+    return loc === m.enName ? '' : loc;
   }
 
     /** 整句模板（读语言字段建立 ArkUI 依赖）—— 例：tn('{n} 局', '{n} games', 3) */
