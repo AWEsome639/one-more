@@ -15,6 +15,7 @@
 
 import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
 import { Bp } from '../core/Bp';
+import { Skin } from '../core/Skin';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
@@ -459,9 +460,10 @@ export struct GLudo {
     const c: number = s / 15;
     ctx.clearRect(0, 0, s, s);
     // 底板
-    ctx.fillStyle = '#FFFFFF';
+    const sk = Skin.def();
+    ctx.fillStyle = sk.surface;
     ctx.fillRect(0, 0, s, s);
-    ctx.strokeStyle = '#D9DCE3';
+    ctx.strokeStyle = sk.line;
     ctx.lineWidth = 1;
     ctx.strokeRect(0.5, 0.5, s - 1, s - 1);
     // 15×15 全网格（十字盘面 + 四角机场都先铺白格）
@@ -502,7 +504,7 @@ export struct GLudo {
     for (let i = 0; i < TRACK.length; i++) {
       const p: number[] = TRACK[i];
       const safe: boolean = this.isSafeAbs(i);
-      ctx.fillStyle = safe ? '#E8ECF4' : '#F7F8FB';
+      ctx.fillStyle = safe ? sk.boardLight : sk.surface;
       ctx.fillRect(p[0] * c + 1, p[1] * c + 1, c - 2, c - 2);
       ctx.strokeStyle = '#C9CED9';
       ctx.lineWidth = 1;
@@ -641,7 +643,7 @@ export struct GLudo {
       Canvas(this.ctx)
         .width(this.boardSize)
         .height(this.boardSize)
-        .backgroundColor('#FFFFFF')
+        .backgroundColor(Skin.def().surface)
         .borderRadius(Radius.md)
         .border({ width: 1, color: this.theme.line })
         .onReady(() => {
