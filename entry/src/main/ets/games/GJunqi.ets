@@ -19,6 +19,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
+import { GameDiff } from '../core/GameDiff';
 
 const W: number = 5;
 const H: number = 12;
@@ -334,9 +335,11 @@ export struct GJungqi {
 
   private aiMove(): void {
     if (this.over) { return; }
+    const diff: number = GameDiff.of('junqi');
+    console.log('AIDIFF junqi ' + diff);
     const moves: number[][] = this.allMoves(-1);
     if (moves.length === 0) { this.endGame(true); return; }
-    let best: number[] = moves[0];
+    let best: number[] = diff === 0 ? moves[Math.floor(Math.random() * moves.length)] : moves[0];
     let bestSc: number = -1e9;
     for (let k = 0; k < moves.length; k++) {
       const from: number = moves[k][0];

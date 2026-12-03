@@ -19,6 +19,7 @@
 import { FontSize, Space, Radius, Palette, Motion, Theme, Accent } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { Skin } from '../core/Skin';
+import { GameDiff } from '../core/GameDiff';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
@@ -600,7 +601,11 @@ export struct GXiangqi {
       this.endGame(true);
       return;
     }
-    const best: number[] = this.chooseAi(moves, BLACK);
+    const diff: number = GameDiff.of('xiangqi');
+    console.log('AIDIFF xiangqi ' + diff);
+    const best: number[] = diff === 0
+      ? moves[Math.floor(Math.random() * moves.length)]
+      : this.chooseAi(moves, BLACK);
     this.board[best[1]] = this.board[best[0]];
     this.board[best[0]] = EMPTY;
     this.lastFrom = best[0];

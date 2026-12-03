@@ -15,6 +15,7 @@
 import { FontSize, Space, Radius, Palette, Theme, Accent } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { Skin } from '../core/Skin';
+import { GameDiff } from '../core/GameDiff';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
@@ -590,6 +591,14 @@ export struct GChess {
 
   private aiMove(): void {
     if (this.over) { return; }
+    const diff: number = GameDiff.of('chess');
+    console.log('AIDIFF chess ' + diff);
+    if (diff === 0) {
+      const randomMoves: CMove[] = this.allLegal(-1);
+      if (randomMoves.length === 0) { this.endGame(true); return; }
+      this.doAi(randomMoves[Math.floor(Math.random() * randomMoves.length)]);
+      return;
+    }
     const moves: CMove[] = this.allLegal(-1);
     if (moves.length === 0) { this.endGame(true); return; }
     moves.sort((a: CMove, b: CMove): number => {

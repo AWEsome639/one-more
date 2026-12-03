@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
+import { GameDiff } from '../core/GameDiff';
 
 const W: number = 10;
 const H: number = 10;
@@ -249,9 +250,11 @@ export struct GDraughts {
 
   private aiMove(): void {
     if (this.over) { return; }
+    const diff: number = GameDiff.of('draughts');
+    console.log('AIDIFF draughts ' + diff);
     const ms: DMove[] = this.legalMoves(BLACK);
     if (ms.length === 0) { this.endGame(true); return; }
-    let best: DMove = ms[0];
+    let best: DMove = diff === 0 ? ms[Math.floor(Math.random() * ms.length)] : ms[0];
     let bestSc: number = -1e9;
     for (let k = 0; k < ms.length; k++) {
       let sc: number = ms[k].caps.length * 100;

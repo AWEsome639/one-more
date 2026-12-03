@@ -17,6 +17,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
+import { GameDiff } from '../core/GameDiff';
 
 const W: number = 7;
 const H: number = 9;
@@ -334,9 +335,11 @@ export struct GJungle {
 
   private aiMove(): void {
     if (this.over) { return; }
+    const diff: number = GameDiff.of('jungle');
+    console.log('AIDIFF jungle ' + diff);
     const moves: number[][] = this.allMoves(BLACK);
     if (moves.length === 0) { this.endGame(true); return; }
-    let best: number[] = moves[0];
+    let best: number[] = diff === 0 ? moves[Math.floor(Math.random() * moves.length)] : moves[0];
     let bestSc: number = -1e9;
     for (let k = 0; k < moves.length; k++) {
       const to: number = moves[k][1];
