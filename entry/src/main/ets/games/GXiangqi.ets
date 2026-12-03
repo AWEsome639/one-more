@@ -24,6 +24,8 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 
+const MATE_XQ: number = 1000000;
+
 /** 棋子类型 */
 const K: number = 1;
 const A: number = 2;
@@ -507,6 +509,44 @@ export struct GXiangqi {
   }
 
   /** 从合法着法里挑黑方最优（1 层评估 + 吃子加权） */
+  /** 困难档：两层（我方走→对方最佳应手），用于象棋 */
+  private search2(moves: number[][], side: number): number[] {
+    const start: number = Date.now();
+    let best: number[] = moves[0];
+    let bestSc: number = -MATE_XQ;
+    for (let k = 0; k < moves.length; k++) {
+      const from: number = moves[k][0];
+      const to: number = moves[k][1];
+      const p: number = this.board[from];
+      const cap: number = this.board[to];
+      this.board[to] = p;
+      this.board[from] = EMPTY;
+      const reps: number[][] = this.allLegal(-side);
+      let worst: number = MATE_XQ;
+      if (reps.length === 0) {
+        worst = this.inCheck(-side) ? MATE_XQ - 10 : 0;
+      } else {
+        for (let q = 0; q < reps.length; q++) {
+          const rf: number = reps[q][0];
+          const rt: number = reps[q][1];
+          const rp: number = this.board[rf];
+          const rc: number = this.board[rt];
+          this.board[rt] = rp;
+          this.board[rf] = EMPTY;
+          const sc: number = this.evaluate(side);
+          this.board[rf] = rp;
+          this.board[rt] = rc;
+          if (sc < worst) { worst = sc; }
+        }
+      }
+      this.board[from] = p;
+      this.board[to] = cap;
+      if (worst > bestSc) { bestSc = worst; best = moves[k]; }
+    }
+    console.log('AISEARCH xiangqi depth=2 ms=' + (Date.now() - start) + ' score=' + bestSc);
+    return best;
+  }
+
   private chooseAi(moves: number[][], side: number): number[] {
     moves.sort((a: number[], b: number[]): number => {
       const ca: number = this.board[a[1]] === EMPTY ? 0 : VAL[typeOf(this.board[a[1]])];
@@ -605,7 +645,7 @@ export struct GXiangqi {
     console.log('AIDIFF xiangqi ' + diff);
     const best: number[] = diff === 0
       ? moves[Math.floor(Math.random() * moves.length)]
-      : this.chooseAi(moves, BLACK);
+      : (diff === 2 ? this.search2(moves, BLACK) : this.chooseAi(moves, BLACK));
     this.board[best[1]] = this.board[best[0]];
     this.board[best[0]] = EMPTY;
     this.lastFrom = best[0];
