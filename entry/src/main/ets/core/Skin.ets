@@ -83,7 +83,13 @@ export class Skin {
     return Skin.DEFS[0];
   }
 
+  private static revNum: number = 0;
+
+  /** 每次切皮肤 +1；首页三个 Tab 用它翻转 key，强制用新皮肤重建 */
+  static rev(): number { return Skin.revNum; }
+
   static set(id: string): void {
+    Skin.revNum++;
     AppStorage.setOrCreate('skin', id);
   }
 

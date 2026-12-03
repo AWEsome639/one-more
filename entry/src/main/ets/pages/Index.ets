@@ -557,7 +557,7 @@ build() {
     Column() {
       Tabs({ barPosition: BarPosition.End, index: this.current }) {
         TabContent() {
-          if (this.uiRev % 2 === 0) { GamesTab() } else { GamesTab() }
+          if ((this.uiRev + Skin.rev()) % 2 === 0) { GamesTab() } else { GamesTab() }
         }
         .tabBar(this.barItem(0, '🎮', '游戏', 'Games'))   // ★ 2026-11-08：**不能再套 TG()** ——
         //   barItem 内部会用 this.t(zh, en) 取词；外面套 TG() 会先把 '游戏' 翻成当前语言，
@@ -565,12 +565,12 @@ build() {
         //   真机证据：阿语下底部三标签显示 Games / Stats / Settings。（判据 1801：三层取词）
 
         TabContent() {
-          if (((this.uiRev + this.statsUiRev) % 2) === 0) { StatsTab() } else { StatsTab() }
+          if (((this.uiRev + this.statsUiRev + Skin.rev()) % 2) === 0) { StatsTab() } else { StatsTab() }
         }
         .tabBar(this.barItem(1, '📊', '统计', 'Stats'))
 
         TabContent() {
-          if (this.uiRev % 2 === 0) { SettingsTab() } else { SettingsTab() }
+          if ((this.uiRev + Skin.rev()) % 2 === 0) { SettingsTab() } else { SettingsTab() }
         }
         .tabBar(this.barItem(2, '⚙️', '设置', 'Settings'))
       }
