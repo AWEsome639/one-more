@@ -86,4 +86,23 @@ export class Skin {
   static set(id: string): void {
     AppStorage.setOrCreate('skin', id);
   }
+
+  /** 深色主题（亮度 < 0.42）：皮肤不覆盖页面底，避免与深色模式打架 */
+  static isDarkBg(hex: string): boolean {
+    if (hex.length < 7) { return false; }
+    const r: number = parseInt(hex.substring(1, 3), 16);
+    const g: number = parseInt(hex.substring(3, 5), 16);
+    const b: number = parseInt(hex.substring(5, 7), 16);
+    return (r * 0.299 + g * 0.587 + b * 0.114) / 255 < 0.42;
+  }
+
+  static pageBg(themeBg: string): string {
+    if (Skin.isDarkBg(themeBg)) { return themeBg; }
+    return Skin.def().bg;
+  }
+
+  static barBg(themeBg: string): string {
+    if (Skin.isDarkBg(themeBg)) { return themeBg; }
+    return Skin.def().surface;
+  }
 }

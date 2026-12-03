@@ -12,6 +12,7 @@
  */
 
 import { TG } from '../core/GameI18n';
+import { Skin } from '../core/Skin';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { Bp } from '../core/Bp';
 import { Tv } from '../core/Tv';
@@ -32,6 +33,7 @@ import { LocalLLM } from '../core/LocalLLM';
 @Entry
 @Component
 struct Index {
+  @StorageProp('skin') private skinRev: string = 'classic';
   @StorageProp('lang') langCode: string = 'zh';
   /** ★ 2026-10-13（P5）：主题色观察源 —— 设置页改色，本页立刻跟 */
   @StorageProp('accent') accentId: string = Palette.primary;
@@ -579,7 +581,7 @@ build() {
       //   否则 60vp 页签 + 顶栏会把列表挤没（实测 195vp 下一张卡都放不下）
       .barHeight(Bp.isWatch() || Bp.tinyScreen() ? 36 : 60)
       .barMode(BarMode.Fixed)
-      .barBackgroundColor(this.theme().surface)
+      .barBackgroundColor(Skin.barBg(this.theme().surface))
       .scrollable(true)
       .animationDuration(Motion.base)
       .divider({ strokeWidth: 0 })
@@ -598,7 +600,7 @@ build() {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(this.theme().bg)
+    .backgroundColor(Skin.pageBg(this.theme().bg))
     .opacity(this.entered ? 1 : 0)
     .translate({ y: this.entered ? 0 : 10 })
     .animation({ duration: Motion.slow, curve: Motion.spring() })

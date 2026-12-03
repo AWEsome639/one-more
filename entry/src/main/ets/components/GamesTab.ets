@@ -10,6 +10,7 @@
  */
 
 import { LengthMetrics } from '@kit.ArkUI';
+import { Skin } from '../core/Skin';
 import { ChatFinder, Intent, Suggestion } from '../core/ChatFinder';
 import { TG } from '../core/GameI18n';
 import { hilog } from '@kit.PerformanceAnalysisKit';
@@ -62,6 +63,7 @@ class AzSection {
 
 @Component
 export struct GamesTab {
+  @StorageProp('skin') private skinRev: string = 'classic';
   @StorageProp('themeDark') dark: boolean = false;
   @StorageProp('totalSolved') totalSolved: number = 0;
   @StorageProp('superStreak') streak: number = 0;
@@ -2737,7 +2739,7 @@ build() {
     }
     .width('100%')
     .padding({ left: Space.lg, right: Space.lg, top: Space.xs, bottom: Space.xxs })
-    .backgroundColor(this.theme().bg)
+    .backgroundColor(Skin.pageBg(this.theme().bg))
     .opacity(enterIdx >= 0 ? (this.azShown ? 1 : 0) : 1)   // ★ azShown 是 boolean ⇒ opacity 要 number（编译期就报 No overload）
     .animation({ duration: Motion.base, curve: Motion.enter(),
                  delay: enterIdx >= 0 ? Motion.stagger(enterIdx) : 0 })

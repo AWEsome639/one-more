@@ -137,6 +137,7 @@ interface GuideParams {
 
 @Component
 export struct SettingsTab {
+  @StorageProp('skin') private skinRev: string = 'classic';
   @State renderRev: number = 0;
   // ── 外观 / 偏好（AppStorage 响应式）──
   @StorageProp('themeDark') dark: boolean = false;
@@ -577,7 +578,7 @@ build() {
     .height('100%')
     .scrollBar(BarState.Off)
     .edgeEffect(EdgeEffect.Spring)
-    .backgroundColor(this.theme().bg)
+    .backgroundColor(Skin.pageBg(this.theme().bg))
   }
 
   /** 页头 */

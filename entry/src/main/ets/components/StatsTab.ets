@@ -15,6 +15,7 @@
  */
 
 import { LengthMetrics } from '@kit.ArkUI';
+import { Skin } from '../core/Skin';
 import { TG } from '../core/GameI18n';
 import { router } from '@kit.ArkUI';
 import { Digits } from '../core/I18n';   // ★ 2026-10-16 数字本地化
@@ -88,6 +89,7 @@ interface WeekStat {
 
 @Component
 export struct StatsTab {
+  @StorageProp('skin') private skinRev: string = 'classic';
   @StorageProp('lang') langCode: string = 'zh';
 
   /**
@@ -546,7 +548,7 @@ build() {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(this.theme().bg)
+    .backgroundColor(Skin.pageBg(this.theme().bg))
     .scrollBar(BarState.Off)
     .edgeEffect(EdgeEffect.Spring)
     // ★★★ 2026-11-08 RTL：**必须在每个 Tab 的根上加** —— 实测 `direction` 不会从
