@@ -117,7 +117,7 @@ export struct GShogi {
       b[72 + x] = rear[x];
     }
     b[10] = -HI; b[16] = -KA;
-    b[64] = HI; b[70] = KA;
+    b[70] = HI; b[64] = KA;
     for (let x = 0; x < 9; x++) {
       b[18 + x] = -FU;
       b[54 + x] = FU;
@@ -248,8 +248,12 @@ export struct GShogi {
     }
   }
 
-  /** 合法着法：走子（可升变则两种）+ 打入 */
   private legalMoves(side: number): number[][] {
+    return this.generate(side, true);
+  }
+
+  /** 合法着法：走子（可升变则两种）+ 打入 */
+  private generate(side: number, drops: boolean): number[][] {
     const out: number[][] = [];
     for (let i = 0; i < W * H; i++) {
       const p: number = this.board[i];
@@ -276,6 +280,7 @@ export struct GShogi {
         }
       }
     }
+    if (!drops) { return out; }
     const hand: number[] = side === 1 ? this.handRed : this.handBlue;
     for (let bt = 1; bt <= 7; bt++) {
       if (hand[bt] <= 0) { continue; }
@@ -295,11 +300,18 @@ export struct GShogi {
           }
           if (nifu) { continue; }
         }
-        // 打入后自己不能处将
+        // 打入后自己不能处将；打ち歩詰め：歩打入直接闷死对方非法
         this.board[to] = side * bt;
         const bad: boolean = this.inCheck(side);
+        let illegal: boolean = bad;
+        if (!illegal && bt === FU) {
+          const enemy: number = -side;
+          if (this.inCheck(enemy) && this.generate(enemy, false).length === 0) {
+            illegal = true;
+          }
+        }
         this.board[to] = EMPTY;
-        if (bad) { continue; }
+        if (illegal) { continue; }
         out.push([-(bt), to, 0]);
       }
     }
