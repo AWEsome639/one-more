@@ -300,7 +300,6 @@ export struct GDraughts {
         if (all[k].from === i && ts.indexOf(all[k].tos[0]) < 0) { ts.push(all[k].tos[0]); }
       }
       this.targets = ts;
-      console.log('TAPD sel=' + i + ' moves=' + all.length + ' targets=' + ts.length);
       this.scheduleDraw();
       return;
     }
