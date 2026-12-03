@@ -411,7 +411,7 @@ export function TZ(zh: string): string {
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
   "shogi": { "ja": "取って打ち、王を詰ませ", "ko": "잡아서 두고 왕을 몰아라", "fr": "Capturez, posez, matez", "de": "Schlagen, setzen, mattsetzen", "es": "Captura, coloca, da mate", "ru": "Бейте, ставьте, матуйте", "ar": "اسر، أنزل، أمِت", "pt": "Capture, coloque, dê mate", "it": "Cattura, inserisci, matta" },
 
-  "chinese_checkers": { "ja": "連続ジャンプで向こうの星へ", "ko": "연속 점프로 반대편 별에", "fr": "Enchaînez les sauts vers l’étoile opposée", "de": "Ziel", "es": "Encadena saltos a la estrella opuesta", "ru": "Прыгайте к дальней звезде", "ar": "اقفز إلى النجمة المقابلة", "pt": "Salte até a estrela oposta", "it": "Salta verso la stella opposta" },
+  "chinese_checkers": { "ja": "連続ジャンプで向こうの星へ", "ko": "연속 점프로 반대편 별에", "fr": "Enchaînez les sauts vers l’étoile opposée", "de": "Springe zum Ziel", "es": "Encadena saltos a la estrella opuesta", "ru": "Прыгайте к дальней звезде", "ar": "اقفز إلى النجمة المقابلة", "pt": "Salte até a estrela oposta", "it": "Salta verso la stella opposta" },
 
   "junqi": { "ja": "軍旗を奪え", "ko": "군기를 빼앗아라", "fr": "Emparez-vous du drapeau", "de": "Erobere die Flagge", "es": "Captura la bandera", "ru": "Захватите флаг", "ar": "استول على العلم", "pt": "Capture a bandeira", "it": "Cattura la bandiera" },
 
