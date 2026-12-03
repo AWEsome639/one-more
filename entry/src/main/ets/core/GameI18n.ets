@@ -23,6 +23,8 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "提示：打入这里": { "en": "Hint: drop here", "ja": "ヒント：ここに打つ", "ko": "힌트: 여기에 두기", "fr": "Astuce : poser ici", "de": "Hinweis: hier einsetzen", "es": "Pista: colocar aquí", "pt": "Dica: colocar aqui", "it": "Suggerimento: posiziona qui", "ru": "Подсказка: поставить сюда", "ar": "تلميح: ضع هنا" },
+
   "司令": { "en": "Gen", "ja": "司令", "ko": "사령", "fr": "Gal", "de": "Gen", "es": "Gen", "pt": "Gen", "it": "Gen", "ru": "Ген", "ar": "جنرال" },
   "军长": { "en": "LtGen", "ja": "軍長", "ko": "군단", "fr": "GalC", "de": "GenLt", "es": "TenGen", "pt": "TenGen", "it": "TenGen", "ru": "Ген-лт", "ar": "فريق" },
   "师长": { "en": "MajGen", "ja": "師長", "ko": "사단", "fr": "GalD", "de": "GenMaj", "es": "GenDiv", "pt": "GenDiv", "it": "GenDiv", "ru": "Ген-м", "ar": "لواء" },
