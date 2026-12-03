@@ -397,6 +397,41 @@ export struct GShogi {
     return h[bt];
   }
 
+  /** 提示：给红方找一步（吃子/升变/推进），并高亮 */
+  private hint(): void {
+    if (this.over || this.turn !== 1) { return; }
+    const ms: number[][] = this.legalMoves(1);
+    if (ms.length === 0) { return; }
+    let best: number[] = ms[0];
+    let bestSc: number = -1e9;
+    for (let k = 0; k < ms.length; k++) {
+      const mv: number[] = ms[k];
+      let sc: number = 0;
+      if (mv[0] < 0) {
+        sc += 2;
+      } else {
+        const cap: number = this.board[mv[1]];
+        if (cap !== EMPTY) { sc += typeOf(cap) * 3; }
+        if (mv[2] === 1) { sc += 5; }
+        sc -= Math.abs(this.yOf(mv[1]) - 3) * 0.2;
+      }
+      if (sc > bestSc) { bestSc = sc; best = mv; }
+    }
+    if (best[0] < 0) {
+      // 打入：高亮空位即可，保持手牌选择
+      this.handPick = -best[0];
+      this.msg = TG('提示：打入这里');
+      this.targets = [best[1]];
+      this.scheduleDraw();
+      return;
+    }
+    this.selected = best[0];
+    this.targets = [best[1]];
+    const cap: number = this.board[best[1]];
+    this.msg = cap !== EMPTY ? TG('提示：可以吃子') : TG('提示：占好位置');
+    this.scheduleDraw();
+  }
+
   private containsMove(list: number[][], mv: number[]): boolean {
     for (let k = 0; k < list.length; k++) {
       if (list[k][0] === mv[0] && list[k][1] === mv[1]) { return true; }
@@ -533,6 +568,15 @@ export struct GShogi {
   build() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
+        if (!this.over && this.turn === 1) {
+          Text(TG('提示'))
+            .fontSize(FontSize.xs)
+            .fontColor(Accent.inkOn(Palette.primary))
+            .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
+            .backgroundColor(Palette.primary)
+            .borderRadius(Radius.full)
+            .onClick(() => { Haptics.tap(); this.hint(); })
+        }
         Text(this.msg)
           .fontSize(FontSize.sm).fontColor(this.theme.ink)
           .fontWeight(FontWeight.Medium).layoutWeight(1).maxLines(1)
