@@ -3490,6 +3490,74 @@ export const HOW_TO: Record<string, HowTo> = {
       'يجب رد الكش؛ الكش مات أو الجمود خسارة'
     ]
   },
+  'chinese_checkers': {
+    zh: [
+      '你执红；可 2/3/4/6 人，其余座位由 AI 补齐',
+      '走到相邻空孔，或跳过相邻任意一子落到后面空孔',
+      '可以连续跳，中途也能停；跳过的子不拿走',
+      '先把 10 子全部走进正对面的星角者胜'
+    ],
+    en: [
+      'You play red; 2/3/4/6 players, AI fills the other seats',
+      'Move to an adjacent hole, or jump over one neighbouring piece',
+      'Chain jumps as far as you like, and you may stop midway; jumped pieces stay',
+      'First to fill the opposite star point with all 10 pieces wins'
+    ],
+    fr: [
+      'Vous jouez rouge ; 2/3/4/6 joueurs, l’IA remplit les autres places',
+      'Avancez vers un trou voisin ou sautez par-dessus une pièce voisine',
+      'Enchaînez les sauts et arrêtez-vous quand vous voulez ; les pièces sautées restent',
+      'Le premier à remplir la pointe opposée gagne'
+    ],
+    de: [
+      'Du spielst Rot; 2/3/4/6 Spieler, die KI füllt die anderen Plätze',
+      'Ziehe zu einem Nachbarfeld oder springe über eine Nachbarfigur',
+      'Springer beliebig oft weiter, auch mit Stopp; übersprungene Figuren bleiben',
+      'Wer zuerst die gegenüberliegende Spitze füllt, gewinnt'
+    ],
+    es: [
+      'Juegas rojo; 2/3/4/6 jugadores, la IA ocupa el resto',
+      'Muévete a un hueco vecino o salta sobre una pieza vecina',
+      'Encadena saltos y puedes parar; las piezas saltadas no se comen',
+      'Gana quien llene primero la punta opuesta'
+    ],
+    it: [
+      'Giochi rosso; 2/3/4/6 giocatori, l’IA riempie gli altri posti',
+      'Muovi su una buca vicina o salta sopra un pezzo vicino',
+      'Incatena i salti e puoi fermarti; i pezzi saltati restano',
+      'Vince chi riempie per primo la punta opposta'
+    ],
+    pt: [
+      'Você joga de vermelho; 2/3/4/6 jogadores, a IA ocupa o resto',
+      'Vá para um buraco vizinho ou salte sobre uma peça vizinha',
+      'Encadeie saltos e pode parar; as peças saltadas ficam',
+      'Ganha quem encher primeiro a ponta oposta'
+    ],
+    ru: [
+      'Вы играете красными; 2/3/4/6 игроков, ИИ занимает остальные места',
+      'Идите на соседнее поле или прыгайте через соседнюю фигуру',
+      'Прыгайте цепочкой и можете остановиться; перепрыгнутые фигуры остаются',
+      'Побеждает тот, кто первым заполнит противоположный луч'
+    ],
+    ja: [
+      'あなたは赤番。2/3/4/6 人で遊べ、他の席は AI が埋めます',
+      '隣の空き穴へ進むか、隣の駒を1つ跳び越えてその先の空き穴へ',
+      '連続で跳べ、途中で止めてもよい。跳ばれた駒は取らない',
+      '先に反対側の星の角を10個で埋めた人が勝ち'
+    ],
+    ko: [
+      '당신은 홍색. 2/3/4/6인, 나머지 자리는 AI가 채웁니다',
+      '이웃한 빈 구멍으로 가거나 이웃한 말 하나를 뛰어넘어 그 너머로',
+      '연속으로 뛸 수 있고 중간에 멈춰도 됩니다. 뛰어넘은 말은 그대로',
+      '반대편 별 끝을 10개로 먼저 채우면 승리'
+    ],
+    ar: [
+      'تلعب بالأحمر؛ 2/3/4/6 لاعبين والذكاء الاصطناعي يملأ البقية',
+      'انتقل إلى حفرة مجاورة أو اقفز فوق قطعة مجاورة',
+      'يمكنك القفز المتسلسل والتوقف متى شئت؛ القطع المقفوزة تبقى',
+      'من يملأ النجمة المقابلة أولاً يفوز'
+    ]
+  },
   'junqi': {
     zh: [
       '明棋版：双方棋子面朝上，你执红先行',

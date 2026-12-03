@@ -409,6 +409,8 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "chinese_checkers": { "ja": "連続ジャンプで向こうの星へ", "ko": "연속 점프로 반대편 별에", "fr": "Enchaînez les sauts vers l’étoile opposée", "de": "Springe zur gegenüberliegenden Spitze", "es": "Encadena saltos a la estrella opuesta", "ru": "Прыгайте к дальней звезде", "ar": "اقفز إلى النجمة المقابلة", "pt": "Salte até a estrela oposta", "it": "Salta verso la stella opposta" },
+
   "junqi": { "ja": "軍旗を奪え", "ko": "군기를 빼앗아라", "fr": "Emparez-vous du drapeau", "de": "Erobere die Flagge", "es": "Captura la bandera", "ru": "Захватите флаг", "ar": "استول على العلم", "pt": "Capture a bandeira", "it": "Cattura la bandiera" },
 
   "draughts": { "ja": "連続取りで王に", "ko": "연속 잡기로 왕이 되세요", "fr": "Enchaînez les prises et couronnez", "de": "Mehrfachschlag und Dame werden", "es": "Encadena capturas y corona", "ru": "Бейте цепочкой и станьте дамкой", "ar": "سلسلة أكل وترقية إلى ملكة", "pt": "Encadeie capturas e coroe", "it": "Incatena le prese e diventa dama" },
@@ -792,6 +794,8 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "chinese_checkers": { "ja": "中国チェッカー", "ko": "중국 체커", "fr": "Dames chinoises", "de": "Chinesische Dame", "es": "Damas chinas", "ru": "Китайские шашки", "ar": "الضامة الصينية", "pt": "Damas chinesas", "it": "Dama cinese" },
+
   "junqi": { "ja": "軍棋", "ko": "군기", "fr": "Junqi", "de": "Junqi", "es": "Junqi", "ru": "Цзюньци", "ar": "جون تشي", "pt": "Junqi", "it": "Junqi" },
 
   "draughts": { "ja": "チェッカー", "ko": "드라우츠", "fr": "Dames internationales", "de": "Internationale Dame", "es": "Damas internacionales", "ru": "Международные шашки", "ar": "الضامة الدولية", "pt": "Damas internacionais", "it": "Dama internazionale" },

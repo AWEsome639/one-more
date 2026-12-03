@@ -23,6 +23,12 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "中国跳棋": { "en": "Chinese Checkers" },
+  "你执红先走": { "en": "You play red and move first" },
+  "你执红": { "en": "You play red" },
+  "AI 走子": { "en": "AI is moving" },
+  "人": { "en": "players" },
+
   "兵": { "ja": "ポーン", "ko": "폰", "fr": "Pion", "de": "Bauer", "es": "Peón", "pt": "Peão", "it": "Pedone", "ru": "Пешка", "ar": "بيدق" },
   "象": { "ja": "ビショップ", "ko": "비숍", "fr": "Fou", "de": "Läufer", "es": "Alfil", "pt": "Bispo", "it": "Alfiere", "ru": "Слон", "ar": "فيل" },
   "后": { "ja": "クイーン", "ko": "퀸", "fr": "Dame", "de": "Dame", "es": "Dama", "pt": "Dama", "it": "Donna", "ru": "Ферзь", "ar": "وزير" },

@@ -77,6 +77,7 @@ import { GCategoryFluency } from '../games/GCategoryFluency';
 import { GChainReaction } from '../games/GChainReaction';
 import { GChalkAndTalk } from '../games/GChalkAndTalk';
 import { GChangeBlindness } from '../games/GChangeBlindness';
+import { GChineseCheckers } from '../games/GChineseCheckers';
 import { GJungqi } from '../games/GJunqi';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
@@ -1583,6 +1584,12 @@ struct GameHost {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             } else {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            }
+          } else if (this.gameId === 'chinese_checkers') {
+            if (this.diffTick % 2 === 0) {
+              GChineseCheckers({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            } else {
+              GChineseCheckers({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
           } else if (this.gameId === 'junqi') {
             if (this.diffTick % 2 === 0) {
