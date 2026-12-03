@@ -23,6 +23,19 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "司令": { "en": "Gen", "ja": "司令", "ko": "사령", "fr": "Gal", "de": "Gen", "es": "Gen", "pt": "Gen", "it": "Gen", "ru": "Ген", "ar": "جنرال" },
+  "军长": { "en": "LtGen", "ja": "軍長", "ko": "군단", "fr": "GalC", "de": "GenLt", "es": "TenGen", "pt": "TenGen", "it": "TenGen", "ru": "Ген-лт", "ar": "فريق" },
+  "师长": { "en": "MajGen", "ja": "師長", "ko": "사단", "fr": "GalD", "de": "GenMaj", "es": "GenDiv", "pt": "GenDiv", "it": "GenDiv", "ru": "Ген-м", "ar": "لواء" },
+  "旅长": { "en": "Brig", "ja": "旅長", "ko": "여단", "fr": "GalB", "de": "Brig", "es": "GenBri", "pt": "GenBri", "it": "GenBri", "ru": "Бриг", "ar": "عميد" },
+  "团长": { "en": "Col", "ja": "団長", "ko": "연대", "fr": "Col", "de": "Oberst", "es": "Col", "pt": "Cel", "it": "Col", "ru": "Полк", "ar": "عقيد" },
+  "营长": { "en": "Maj", "ja": "営長", "ko": "대대", "fr": "Cdt", "de": "Major", "es": "Cte", "pt": "Maj", "it": "Magg", "ru": "Майор", "ar": "رائد" },
+  "连长": { "en": "Capt", "ja": "連長", "ko": "중대", "fr": "Cne", "de": "Hptm", "es": "Cap", "pt": "Cap", "it": "Cap", "ru": "Кап", "ar": "نقيب" },
+  "排长": { "en": "Lt", "ja": "排長", "ko": "소대", "fr": "Lt", "de": "Lt", "es": "Tte", "pt": "Ten", "it": "Ten", "ru": "Лейт", "ar": "ملازم" },
+  "工兵": { "en": "Eng", "ja": "工兵", "ko": "공병", "fr": "Sap", "de": "Pion", "es": "Zap", "pt": "Sap", "it": "Geniere", "ru": "Сапёр", "ar": "مهندس" },
+  "炸弹": { "en": "Bomb", "ja": "爆弾", "ko": "폭탄", "fr": "Bombe", "de": "Bombe", "es": "Bomba", "pt": "Bomba", "it": "Bomba", "ru": "Бомба", "ar": "قنبلة" },
+  "地雷": { "en": "Mine", "ja": "地雷", "ko": "지뢰", "fr": "Mine", "de": "Mine", "es": "Mina", "pt": "Mina", "it": "Mina", "ru": "Мина", "ar": "لغم" },
+  "军旗": { "en": "Flag", "ja": "軍旗", "ko": "군기", "fr": "Drap", "de": "Flagge", "es": "Bandera", "pt": "Bandeira", "it": "Bandiera", "ru": "Флаг", "ar": "علم" },
+
   "狮": { "en": "Lion", "ja": "ライオン", "ko": "사자", "fr": "Lion", "de": "Löwe", "es": "León", "pt": "Leão", "it": "Leone", "ru": "Лев", "ar": "أسد" },
   "虎": { "en": "Tiger", "ja": "トラ", "ko": "호랑이", "fr": "Tigre", "de": "Tiger", "es": "Tigre", "pt": "Tigre", "it": "Tigre", "ru": "Тигр", "ar": "نمر" },
   "狗": { "en": "Dog", "ja": "犬", "ko": "개", "fr": "Chien", "de": "Hund", "es": "Perro", "pt": "Cão", "it": "Cane", "ru": "Собака", "ar": "كلب" },

@@ -485,7 +485,7 @@ export struct GJungqi {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       const hidden: boolean = !red && !this.revealed[i];
-      ctx.fillText(hidden ? '军' : NAMES[typeOf(p)], cx, cy + 1);
+      ctx.fillText(hidden ? '?' : TG(NAMES[typeOf(p)]), cx, cy + 1);
     }
     // 选中与落点
     if (this.selected >= 0) {
