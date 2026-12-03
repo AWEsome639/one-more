@@ -664,8 +664,21 @@ export struct GChess {
   /** 困难档：alpha-beta（深度 2 + 吃子静态延伸），每节点复制棋盘，避免 undo 写坏 */
   private searchBest(depth: number, timeMs: number): CMove {
     const start: number = Date.now();
-    const ms: CMove[] = this.allLegal(-1);
-    if (ms.length === 0) { return { from: -1, to: -1, promo: 0, flag: 0 }; }
+    const all: CMove[] = this.allLegal(-1);
+    if (all.length === 0) { return { from: -1, to: -1, promo: 0, flag: 0 }; }
+    // 开局前 6 个半回合：不选边兵（a/b/g/h）的纯推进，优先中心兵/轻子
+    const ms: CMove[] = [];
+    for (let k = 0; k < all.length; k++) {
+      const mv: CMove = all[k];
+      const p2: number = this.board[mv.from];
+      const fx: number = mv.from % 8;
+      const flank: boolean = (fx === 0 || fx === 1 || fx === 6 || fx === 7);
+      if (this.plies <= 6 && typeOf(p2) === P && flank && this.board[mv.to] === EMPTY) {
+        continue;
+      }
+      ms.push(mv);
+    }
+    if (ms.length === 0) { for (let k = 0; k < all.length; k++) { ms.push(all[k]); } }
     ms.sort((a: CMove, b: CMove): number => {
       const ca: number = this.board[a.to] === EMPTY ? 0 : VAL[typeOf(this.board[a.to])];
       const cb: number = this.board[b.to] === EMPTY ? 0 : VAL[typeOf(this.board[b.to])];
@@ -764,6 +777,7 @@ export struct GChess {
       for (let k = 0; k < book.length; k++) {
         for (let q = 0; q < legalNow.length; q++) {
           if (legalNow[q].from === book[k].from && legalNow[q].to === book[k].to) {
+            console.log('AIBEST book ' + book[k].from + '-' + book[k].to);
             this.doAi(book[k]);
             return;
           }
@@ -800,6 +814,7 @@ export struct GChess {
       this.undoRaw(mv, cap);
       if (sc > bestSc) { bestSc = sc; best = mv; }
     }
+    console.log('AIBEST search ' + best.from + '-' + best.to + ' plies=' + this.plies);
     this.doAi(best);
   }
 
