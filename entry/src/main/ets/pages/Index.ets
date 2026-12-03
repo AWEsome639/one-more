@@ -559,6 +559,7 @@ build() {
         TabContent() {
           if ((this.uiRev + Skin.rev()) % 2 === 0) { GamesTab() } else { GamesTab() }
         }
+        .backgroundColor(Skin.pageBg(this.theme().bg))
         .tabBar(this.barItem(0, '🎮', '游戏', 'Games'))   // ★ 2026-11-08：**不能再套 TG()** ——
         //   barItem 内部会用 this.t(zh, en) 取词；外面套 TG() 会先把 '游戏' 翻成当前语言，
         //   再当 zh 传进去 ⇒ 拿阿语/俄语去查字典 ⇒ 查不到 ⇒ **退英文**。
@@ -567,11 +568,13 @@ build() {
         TabContent() {
           if (((this.uiRev + this.statsUiRev + Skin.rev()) % 2) === 0) { StatsTab() } else { StatsTab() }
         }
+        .backgroundColor(Skin.pageBg(this.theme().bg))
         .tabBar(this.barItem(1, '📊', '统计', 'Stats'))
 
         TabContent() {
           if ((this.uiRev + Skin.rev()) % 2 === 0) { SettingsTab() } else { SettingsTab() }
         }
+        .backgroundColor(Skin.pageBg(this.theme().bg))
         .tabBar(this.barItem(2, '⚙️', '设置', 'Settings'))
       }
       // ★ 2026-10-29（六设备·手表实测）：233×233 vp 上 60vp 的页签占掉 1/4 屏
