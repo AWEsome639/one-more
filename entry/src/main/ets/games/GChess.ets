@@ -173,6 +173,32 @@ export struct GChess {
     this.turn = BLACK;
     const bm: CMove[] = this.allLegal(BLACK);
     console.log('CHESSTEST mate=' + (bm.length === 0 && this.inCheck(BLACK) ? 'PASS' : 'FAIL'));
+    // ⑦ applyRaw/undoRaw 往返：所有合法着法还原后棋盘逐格一致
+    empty();
+    this.board[this.idx(4, 7)] = K;
+    this.board[this.idx(7, 7)] = R;
+    this.board[this.idx(0, 7)] = R;
+    this.board[this.idx(3, 7)] = Q;
+    this.board[this.idx(4, 1)] = P;
+    this.board[this.idx(3, 1)] = P;
+    this.board[this.idx(4, 0)] = -K;
+    this.board[this.idx(0, 0)] = -R;
+    this.castling = 15;
+    this.ep = -1;
+    this.turn = WHITE;
+    const snap: number[] = [];
+    for (let i = 0; i < 64; i++) { snap.push(this.board[i]); }
+    const allRW: CMove[] = this.allLegal(WHITE);
+    let badRW: number = 0;
+    for (let k = 0; k < allRW.length; k++) {
+      const mv: CMove = allRW[k];
+      const cap: number = this.applyRaw(mv);
+      this.undoRaw(mv, cap);
+      for (let i = 0; i < 64; i++) {
+        if (this.board[i] !== snap[i]) { badRW++; break; }
+      }
+    }
+    console.log('CHESSTEST rawundo=' + (badRW === 0 ? 'PASS' : ('FAIL(' + badRW + ')')));
     this.board = saved;
     this.turn = savedTurn;
     this.castling = savedCastle;
@@ -614,6 +640,15 @@ export struct GChess {
       const cap: number = this.applyRaw(mv);
       let sc: number = this.evaluate(-1);
       if (cap !== EMPTY) { sc += VAL[typeOf(cap)] * 0.8; }
+      if (diff === 2) {
+        // 困难档：只做**纯函数**的落点受攻检查（不再嵌套 legalMoves ——
+        // 嵌套 apply/undo 在吃过路兵位置会写坏棋盘，2026-12-03 真机抓到过）。
+        const mover: number = this.board[mv.to];
+        if (mover !== EMPTY && this.attacked(mv.to, 1)) {
+          const v: number = VAL[typeOf(mover)];
+          sc -= v * (cap === EMPTY ? 0.7 : 0.35);
+        }
+      }
       this.undoRaw(mv, cap);
       if (sc > bestSc) { bestSc = sc; best = mv; }
     }
