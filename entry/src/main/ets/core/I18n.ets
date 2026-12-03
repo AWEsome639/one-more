@@ -423,7 +423,7 @@ const GAME_TAGLINE: Record<string, Record<string, string>> = {
 
   "xiangqi": { "ja": "相手の将を詰ませ", "ko": "상대 장을 체크메이트", "fr": "Échec et mat du général", "de": "Schachmatt den General", "es": "Jaque mate al general", "ru": "Поставьте мат генералу", "ar": "كش مات للجنرال", "pt": "Xeque-mate no general", "it": "Scacco matto al generale" },
 
-  "ludo": { "ja": "6 を出して出発、先に家へ", "ko": "6을 내고 출발, 먼저 집으로", "fr": "Un 6 pour décoller, rentre le premier", "de": "Mit einer 6 starten, zuerst zu Hause", "es": "Con un 6 despegas, llega primero", "ru": "Выпало 6 — взлетай и лети домой", "ar": "ارمِ ٦ لتقلع واسبق للبيت", "pt": "Tire 6 para decolar e chegue primeiro", "it": "Tira 6 per decollare e arriva primo" },
+  "ludo": { "ja": "6 を出して出発、先に家へ", "ko": "6을 내고 출발, 먼저 집으로", "fr": "Un 6 pour décoller, rentre le premier", "de": "Würfeln & los", "es": "Con un 6 despegas, llega primero", "ru": "Выпало 6 — взлетай и лети домой", "ar": "ارمِ ٦ لتقلع واسبق للبيت", "pt": "Tire 6 para decolar e chegue primeiro", "it": "Tira 6 per decollare e arriva primo" },
 
   "navon_hierarchical": { "ja": "大きな図と小さな図がぶつかる", "ko": "큰 그림과 작은 그림 충돌", "fr": "Grande et petite figure en conflit", "de": "Großes und kleines Bild im Konflikt", "es": "Figura grande y pequeña en conflicto", "ru": "Большая и малая фигура спорят", "ar": "الشكل الكبير والصغير متعارضان", "pt": "Figura grande e pequena em conflito", "it": "Figura grande e piccola in conflitto" },
   "odd_one_out": { "ja": "仲間はずれを探せ", "ko": "다른 것 찾기", "fr": "Trouvez l’intrus", "de": "Finde den Ausreißer", "es": "Encuentra al intruso", "ru": "Найди лишнее", "ar": "ابحث عن المختلف", "pt": "Encontre o intruso", "it": "Trova l’intruso" },
