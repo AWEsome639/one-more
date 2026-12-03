@@ -236,6 +236,22 @@ export struct GChess {
     }
     console.log('CHESSTEST perft2=' + (p2 === 400 ? 'PASS' : ('FAIL(' + p2 + ')')) +
       ' restore=' + (badP === 0 ? 'PASS' : ('FAIL(' + badP + ')')));
+    // ⑩ 开局禁边兵：1.e4 e5 2.Nf3 后，搜索不能选边兵纯推进
+    const openB: number[] = startB.slice();
+    this.board = openB;
+    this.castling = 15;
+    this.ep = -1;
+    this.turn = WHITE;
+    this.applyRaw({ from: 52, to: 36, promo: 0, flag: 0 });
+    this.applyRaw({ from: 12, to: 28, promo: 0, flag: 0 });
+    this.applyRaw({ from: 62, to: 45, promo: 0, flag: 0 });
+    this.plies = 3;
+    const mvO: CMove = this.searchBest(2, 2000);
+    const pO: number = this.board[mvO.from];
+    const fxO: number = mvO.from % 8;
+    const flankO: boolean = (fxO === 0 || fxO === 1 || fxO === 6 || fxO === 7);
+    const badO: boolean = typeOf(pO) === P && flankO && this.board[mvO.to] === EMPTY;
+    console.log('CHESSTEST openingFilter=' + (!badO ? 'PASS' : ('FAIL(' + mvO.from + '-' + mvO.to + ')')));
     this.board = saved;
     this.turn = savedTurn;
     this.castling = savedCastle;
