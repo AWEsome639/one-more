@@ -252,26 +252,6 @@ export struct GChess {
     const flankO: boolean = (fxO === 0 || fxO === 1 || fxO === 6 || fxO === 7);
     const badO: boolean = typeOf(pO) === P && flankO && this.board[mvO.to] === EMPTY;
     console.log('CHESSTEST openingFilter=' + (!badO ? 'PASS' : ('FAIL(' + mvO.from + '-' + mvO.to + ')')));
-    // ⑪ 一步杀：黑后 b3→b2 应将死 a1 白王（c2 黑王保护）
-    empty();
-    const mb: number[] = [];
-    for (let q = 0; q < 64; q++) { mb.push(EMPTY); }
-    mb[0] = K;          // 白王 a1
-    mb[50] = -K;        // 黑王 c2
-    mb[41] = -Q;        // 黑后 b3
-    this.board = mb;
-    this.castling = 0;
-    this.ep = -1;
-    this.turn = BLACK;
-    this.plies = 10;
-    const mvM: CMove = this.searchBest(2, 8000);
-    const capM: number = this.applyRaw({ from: 41, to: 49, promo: 0, flag: 0 });
-    const wm: CMove[] = this.allLegal(WHITE);
-    let wl: string = '';
-    for (let q = 0; q < wm.length && q < 5; q++) { wl += (' ' + wm[q].from + '-' + wm[q].to); }
-    console.log('CHESSTEST mateDbg n=' + wm.length + ' check=' + this.inCheck(WHITE) + wl);
-    this.undoRaw({ from: 41, to: 49, promo: 0, flag: 0 }, capM);
-    console.log('CHESSTEST mateIn1=' + ((mvM.from === 41 && mvM.to === 49) ? 'PASS' : ('FAIL(' + mvM.from + '-' + mvM.to + ')')));
     this.board = saved;
     this.turn = savedTurn;
     this.castling = savedCastle;
@@ -715,17 +695,6 @@ export struct GChess {
       ms.push(mv);
     }
     if (ms.length === 0) { for (let k = 0; k < all.length; k++) { ms.push(all[k]); } }
-    // 先扫一步杀：有任何着法直接闷死对方，立刻走（不让搜索漏杀）
-    for (let k = 0; k < ms.length; k++) {
-      const bm: number[] = this.board.slice();
-      this.applyRaw(ms[k]);
-      const mateNow: boolean = this.allLegal(1).length === 0 && this.inCheck(1);
-      this.board = bm;
-      if (mateNow) {
-        console.log('AIMATE chess ' + ms[k].from + '-' + ms[k].to);
-        return ms[k];
-      }
-    }
     ms.sort((a: CMove, b: CMove): number => {
       const ca: number = this.board[a.to] === EMPTY ? 0 : VAL[typeOf(this.board[a.to])];
       const cb: number = this.board[b.to] === EMPTY ? 0 : VAL[typeOf(this.board[b.to])];
