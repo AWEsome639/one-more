@@ -602,7 +602,13 @@ export struct GJungqi {
       const to: number = moves[k][1];
       const q: number = this.board[to];
       let sc: number = 0;
-      if (q !== EMPTY) { sc += POWERS[typeOf(q)] * 10 + 20; }
+      if (q !== EMPTY) {
+        if (!this.revealed[to]) {
+          sc += 8;                       // 未翻开的敌子：不偷看兵种
+        } else {
+          sc += POWERS[typeOf(q)] * 10 + 20;
+        }
+      }
       sc -= (this.yOf(to) - 6) * 2;
       if (sc > bestSc) { bestSc = sc; best = moves[k]; }
     }
