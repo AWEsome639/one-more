@@ -39,6 +39,8 @@ const NGI: number = 12;
 const UMA: number = 13;
 const RYU: number = 14;
 
+const MATE_SHOGI: number = 1000000;
+
 const NAMES: string[] = ['', '歩', '香', '桂', '銀', '金', '角', '飛', '玉', 'と', '杏', '圭', '全', '馬', '龍'];
 
 function sideOf(p: number): number { return p > 0 ? 1 : (p < 0 ? -1 : 0); }
@@ -439,6 +441,99 @@ export struct GShogi {
     return false;
   }
 
+  /** 棋子价值（含成棋） */
+  private valOf(tp: number): number {
+    const v: number[] = [0, 1, 2, 3, 4, 5, 8, 9, 1000, 6, 7, 6, 8, 11, 12];
+    return tp >= 1 && tp <= 14 ? v[tp] : 0;
+  }
+
+  private evalSide(side: number): number {
+    let sc: number = 0;
+    for (let i = 0; i < W * H; i++) {
+      const p: number = this.board[i];
+      if (p === EMPTY) { continue; }
+      const v: number = this.valOf(typeOf(p));
+      sc += sideOf(p) === side ? v : -v;
+    }
+    const hr: number[] = this.handRed;
+    const hb: number[] = this.handBlue;
+    let rh: number = 0;
+    let bh: number = 0;
+    for (let t2 = 1; t2 <= 7; t2++) {
+      rh += hr[t2] * this.valOf(t2);
+      bh += hb[t2] * this.valOf(t2);
+    }
+    return sc + (side === RED ? rh - bh : bh - rh);
+  }
+
+  /** 困难档：两层（蓝走→红最佳应手），着法/打入都显式还原 */
+  private search2(ms: number[][], side: number): number[] {
+    const start: number = Date.now();
+    let best: number[] = ms[0];
+    let bestSc: number = -MATE_SHOGI;
+    for (let k = 0; k < ms.length; k++) {
+      const mv: number[] = ms[k];
+      let before: number = 0;
+      let cap: number = 0;
+      const isDrop: boolean = mv[0] < 0;
+      const bt: number = isDrop ? -mv[0] : 0;
+      if (isDrop) {
+        const h: number[] = this.handBlue;
+        h[bt] = h[bt] - 1;
+        this.handBlue = h;
+        this.board[mv[1]] = -bt;
+      } else {
+        before = this.board[mv[0]];
+        cap = this.board[mv[1]];
+        this.applyMove(mv[0], mv[1], mv[2] === 1);
+      }
+      const reps: number[][] = this.legalMoves(-side);
+      let worst: number = MATE_SHOGI;
+      if (reps.length === 0) {
+        worst = this.inCheck(-side) ? MATE_SHOGI - 10 : 0;
+      } else {
+        for (let q = 0; q < reps.length; q++) {
+          const rp: number[] = reps[q];
+          let rBefore: number = 0;
+          let rCap: number = 0;
+          const rDrop: boolean = rp[0] < 0;
+          const rbt: number = rDrop ? -rp[0] : 0;
+          if (rDrop) {
+            const h2: number[] = this.handRed;
+            h2[rbt] = h2[rbt] - 1;
+            this.handRed = h2;
+            this.board[rp[1]] = rbt;
+          } else {
+            rBefore = this.board[rp[0]];
+            rCap = this.board[rp[1]];
+            this.applyMove(rp[0], rp[1], rp[2] === 1);
+          }
+          const sc: number = this.evalSide(side);
+          if (sc < worst) { worst = sc; }
+          if (rDrop) {
+            this.board[rp[1]] = EMPTY;
+            const h3: number[] = this.handRed;
+            h3[rbt] = h3[rbt] + 1;
+            this.handRed = h3;
+          } else {
+            this.restore(rp[0], rp[1], rBefore, rCap, rp[2] === 1);
+          }
+        }
+      }
+      if (isDrop) {
+        this.board[mv[1]] = EMPTY;
+        const h4: number[] = this.handBlue;
+        h4[bt] = h4[bt] + 1;
+        this.handBlue = h4;
+      } else {
+        this.restore(mv[0], mv[1], before, cap, mv[2] === 1);
+      }
+      if (worst > bestSc) { bestSc = worst; best = mv; }
+    }
+    console.log('AISEARCH shogi depth=2 ms=' + (Date.now() - start) + ' score=' + bestSc);
+    return best;
+  }
+
   private aiMove(): void {
     if (this.over) { return; }
     const ms: number[][] = this.legalMoves(-1);
@@ -446,7 +541,9 @@ export struct GShogi {
     const diff: number = GameDiff.of('shogi');
     console.log('AIDIFF shogi ' + diff);
     let best: number[] = ms[Math.floor(Math.random() * ms.length)];
-    if (diff > 0) {
+    if (diff === 2) {
+      best = this.search2(ms, BLACK);
+    } else if (diff > 0) {
       let bestSc: number = -1e9;
       for (let k = 0; k < ms.length; k++) {
         const mv: number[] = ms[k];
