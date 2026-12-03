@@ -449,11 +449,11 @@ export struct GShogi {
     const sk = Skin.def();
     ctx.clearRect(0, 0, this.boardSize, this.boardSize);
     // 木盘
-    ctx.fillStyle = '#E8C98F';
+    ctx.fillStyle = sk.boardLight;
     ctx.fillRect(0, 0, this.boardSize, this.boardSize);
     for (let y = 0; y < 9; y++) {
       for (let x = 0; x < 9; x++) {
-        ctx.strokeStyle = '#6B4A2A';
+        ctx.strokeStyle = sk.boardLine;
         ctx.lineWidth = 1;
         ctx.strokeRect(x * c, y * c, c, c);
       }
@@ -478,12 +478,12 @@ export struct GShogi {
       ctx.lineTo(cx - c * 0.34, cy + c * 0.34);
       ctx.lineTo(cx - c * 0.34, cy - c * 0.18);
       ctx.closePath();
-      ctx.fillStyle = red ? '#F7E9D0' : '#2A2118';
+      ctx.fillStyle = red ? sk.pieceWhite : sk.pieceBlack;
       ctx.fill();
-      ctx.strokeStyle = red ? '#8A5A2B' : '#E8C98F';
+      ctx.strokeStyle = red ? '#8A5A2B' : sk.boardLight;
       ctx.lineWidth = 1.5;
       ctx.stroke();
-      ctx.fillStyle = red ? '#4A2A12' : '#F7E9D0';
+      ctx.fillStyle = red ? '#4A2A12' : sk.pieceWhite;
       ctx.font = 'bold ' + (c * 0.52) + 'px serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
