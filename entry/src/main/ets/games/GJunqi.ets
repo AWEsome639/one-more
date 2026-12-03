@@ -427,7 +427,7 @@ export struct GJungqi {
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
         const i: number = this.idx(x, y);
-        ctx.fillStyle = this.isHQ(i) ? '#E8D9C0' : (this.isCamp(i) ? '#F3E6C8' : sk.boardLight);
+        ctx.fillStyle = this.isHQ(i) ? sk.boardDark : sk.boardLight;
         ctx.fillRect(x * cw, y * ch, cw, ch);
         ctx.strokeStyle = sk.boardLine;
         ctx.lineWidth = 1;
@@ -475,7 +475,7 @@ export struct GJungqi {
       const red: boolean = p > 0;
       ctx.beginPath();
       ctx.arc(cx, cy, Math.min(cw, ch) * 0.38, 0, Math.PI * 2);
-      ctx.fillStyle = red ? '#FFF1EA' : '#28303E';
+      ctx.fillStyle = red ? sk.pieceWhite : sk.pieceBlack;
       ctx.fill();
       ctx.lineWidth = 2;
       ctx.strokeStyle = red ? '#C0392B' : '#DDE6F2';

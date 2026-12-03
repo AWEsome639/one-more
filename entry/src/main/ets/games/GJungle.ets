@@ -446,7 +446,7 @@ export struct GJungle {
       const red: boolean = p > 0;
       ctx.beginPath();
       ctx.arc(x, y, c * 0.40, 0, Math.PI * 2);
-      ctx.fillStyle = red ? '#FFF3ED' : '#2A3240';
+      ctx.fillStyle = red ? sk.pieceWhite : sk.pieceBlack;
       ctx.fill();
       ctx.lineWidth = i === this.selected ? 3 : 2;
       ctx.strokeStyle = i === this.selected ? '#1F6FEB' : (red ? '#C0392B' : '#DDE6F2');
