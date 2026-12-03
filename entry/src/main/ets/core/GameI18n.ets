@@ -49,19 +49,19 @@ const DICT: Record<string, Record<string, string>> = {
   "楚 河": { "en": "Chu", "ja": "楚", "ko": "초", "fr": "Tchou", "de": "Chu", "es": "Chu", "pt": "Chu", "it": "Chu", "ru": "Чу", "ar": "تشو" },
   "汉 界": { "en": "Han", "ja": "漢", "ko": "한", "fr": "Han", "de": "Han", "es": "Han", "pt": "Han", "it": "Han", "ru": "Хань", "ar": "هان" },
 
-  "将棋": { "en": "Shogi" },
+  "将棋": { "en": "Shogi", "ja": "将棋", "ko": "쇼기", "fr": "Shogi", "de": "Shogi", "es": "Shogi", "pt": "Shogi", "it": "Shogi", "ru": "Сёги", "ar": "شوغي" },
 
-  "中国跳棋": { "en": "Chinese Checkers" },
-  "你执红先走": { "en": "You play red and move first" },
-  "你执红": { "en": "You play red" },
-  "AI 走子": { "en": "AI is moving" },
-  "人": { "en": "players" },
+  "中国跳棋": { "en": "Chinese Checkers", "ja": "中国チェッカー", "ko": "중국 체커", "fr": "Dames chinoises", "de": "Chinesische Dame", "es": "Damas chinas", "pt": "Damas chinesas", "it": "Dama cinese", "ru": "Китайские шашки", "ar": "الضامة الصينية" },
+  "你执红先走": { "en": "You play red and move first", "ja": "あなたは赤番で先手です", "ko": "당신은 홍색으로 먼저 둡니다", "fr": "Vous jouez rouge et commencez", "de": "Du spielst Rot und beginnst", "es": "Juegas rojo y empiezas", "pt": "Você joga de vermelho e começa", "it": "Giochi rosso e inizi", "ru": "Вы играете красными и начинаете", "ar": "تلعب بالأحمر وتبدأ" },
+  "你执红": { "en": "You play red", "ja": "あなたは赤番", "ko": "당신은 홍색", "fr": "Vous jouez rouge", "de": "Du spielst Rot", "es": "Juegas rojo", "pt": "Você joga de vermelho", "it": "Giochi rosso", "ru": "Вы играете красными", "ar": "تلعب بالأحمر" },
+  "AI 走子": { "en": "AI is moving", "ja": "AI が指します", "ko": "AI가 둡니다", "fr": "L’IA joue", "de": "KI zieht", "es": "La IA mueve", "pt": "A IA joga", "it": "L’IA muove", "ru": "ИИ ходит", "ar": "الذكاء الاصطناعي يلعب" },
+  "人": { "en": "players", "ja": "人", "ko": "인", "fr": "joueurs", "de": "Spieler", "es": "jugadores", "pt": "jogadores", "it": "giocatori", "ru": "игроков", "ar": "لاعبين" },
 
-  "兵": { "ja": "ポーン", "ko": "폰", "fr": "Pion", "de": "Bauer", "es": "Peón", "pt": "Peão", "it": "Pedone", "ru": "Пешка", "ar": "بيدق" },
-  "象": { "ja": "ビショップ", "ko": "비숍", "fr": "Fou", "de": "Läufer", "es": "Alfil", "pt": "Bispo", "it": "Alfiere", "ru": "Слон", "ar": "فيل" },
-  "后": { "ja": "クイーン", "ko": "퀸", "fr": "Dame", "de": "Dame", "es": "Dama", "pt": "Dama", "it": "Donna", "ru": "Ферзь", "ar": "وزير" },
-  "车": { "ja": "ルーク", "ko": "룩", "fr": "Tour", "de": "Turm", "es": "Torre", "pt": "Torre", "it": "Torre", "ru": "Ладья", "ar": "رخ" },
-  "王": { "ja": "キング", "ko": "킹", "fr": "Roi", "de": "König", "es": "Rey", "pt": "Rei", "it": "Re", "ru": "Король", "ar": "ملك" },
+  "兵": { "en": "Pawn", "ja": "ポーン", "ko": "폰", "fr": "Pion", "de": "Bauer", "es": "Peón", "pt": "Peão", "it": "Pedone", "ru": "Пешка", "ar": "بيدق" },
+  "象": { "en": "Bishop", "ja": "ビショップ", "ko": "비숍", "fr": "Fou", "de": "Läufer", "es": "Alfil", "pt": "Bispo", "it": "Alfiere", "ru": "Слон", "ar": "فيل" },
+  "后": { "en": "Queen", "ja": "クイーン", "ko": "퀸", "fr": "Dame", "de": "Dame", "es": "Dama", "pt": "Dama", "it": "Donna", "ru": "Ферзь", "ar": "وزير" },
+  "车": { "en": "Rook", "ja": "ルーク", "ko": "룩", "fr": "Tour", "de": "Turm", "es": "Torre", "pt": "Torre", "it": "Torre", "ru": "Ладья", "ar": "رخ" },
+  "王": { "en": "King", "ja": "キング", "ko": "킹", "fr": "Roi", "de": "König", "es": "Rey", "pt": "Rei", "it": "Re", "ru": "Король", "ar": "ملك" },
 
   "军棋": { "en": "Junqi", "ja": "軍棋", "ko": "군기", "fr": "Junqi", "de": "Junqi", "es": "Junqi", "pt": "Junqi", "it": "Junqi", "ru": "Цзюньци", "ar": "جون تشي"},
 
