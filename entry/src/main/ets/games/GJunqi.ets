@@ -112,24 +112,69 @@ export struct GJungqi {
     return false;
   }
 
+  /** 随机布局：军旗占一个大本营；地雷只在后两行；其余子随机填满 6 行（留 5 空） */
+  private randomHalf(top: boolean): number[] {
+    const pool: number[] = [
+      COMMANDER, ARMY, DIVISION, DIVISION, BRIGADE, BRIGADE, REGIMENT, REGIMENT,
+      BATTALION, BATTALION, COMPANY, COMPANY, COMPANY, PLATOON, PLATOON, PLATOON,
+      ENGINEER, ENGINEER, ENGINEER, BOMB, BOMB
+    ];
+    const half: number[] = [];
+    for (let i = 0; i < 30; i++) { half.push(EMPTY); }
+    const idx = (x: number, y: number): number => y * 5 + x;
+    const hqs: number[] = [idx(1, 0), idx(3, 0)];
+    const flagAt: number = hqs[Math.floor(Math.random() * 2)];
+    half[flagAt] = FLAG;
+    let mines: number = 0;
+    let guard: number = 0;
+    while (mines < 3 && guard < 200) {
+      guard++;
+      const x: number = Math.floor(Math.random() * 5);
+      const y: number = Math.floor(Math.random() * 2);
+      const j: number = idx(x, y);
+      if (half[j] === EMPTY) { half[j] = MINE; mines++; }
+    }
+    const cells: number[] = [];
+    for (let i = 0; i < 30; i++) { if (half[i] === EMPTY) { cells.push(i); } }
+    for (let i = cells.length - 1; i > 0; i--) {
+      const j: number = Math.floor(Math.random() * (i + 1));
+      const tmp: number = cells[i]; cells[i] = cells[j]; cells[j] = tmp;
+    }
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j: number = Math.floor(Math.random() * (i + 1));
+      const tmp: number = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    for (let i = 0; i < pool.length && i < cells.length; i++) {
+      half[cells[i]] = pool[i];
+    }
+    // 翻成实际行：上半直接用；下半镜像
+    const out: number[] = [];
+    for (let i = 0; i < 30; i++) { out.push(half[i]); }
+    if (!top) {
+      const rev: number[] = [];
+      for (let i = 0; i < 30; i++) { rev.push(EMPTY); }
+      for (let y = 0; y < 6; y++) {
+        for (let x = 0; x < 5; x++) {
+          rev[idx(x, 5 - y)] = out[idx(x, y)];
+        }
+      }
+      return rev;
+    }
+    return out;
+  }
+
   private reset(): void {
     if (this.timer >= 0) { clearTimeout(this.timer); this.timer = -1; }
     const b: number[] = [];
     for (let i = 0; i < W * H; i++) { b.push(EMPTY); }
-    // 蓝方（上）布局，行 0-5
-    const layout: number[][] = [
-      [MINE, FLAG, MINE, ARMY, MINE],
-      [COMMANDER, DIVISION, BRIGADE, DIVISION, BRIGADE],
-      [REGIMENT, BATTALION, COMPANY, BATTALION, REGIMENT],
-      [COMPANY, PLATOON, ENGINEER, PLATOON, COMPANY],
-      [ENGINEER, BOMB, PLATOON, BOMB, ENGINEER],
-      [0, 0, 0, 0, 0]
-    ];
+    const topHalf: number[] = this.randomHalf(true);
+    const botHalf: number[] = this.randomHalf(false);
     for (let y = 0; y < 6; y++) {
-      for (let x = 0; x < 5; x++) {
-        const t: number = layout[y][x];
-        if (t > 0) { b[this.idx(x, y)] = -t; }
-        if (t > 0) { b[this.idx(x, 11 - y)] = t; }
+      for (let x = 0; x < W; x++) {
+        const tv: number = topHalf[y * 5 + x];
+        if (tv !== EMPTY) { b[this.idx(x, y)] = -tv; }
+        const bv: number = botHalf[y * 5 + x];
+        if (bv !== EMPTY) { b[this.idx(x, 6 + y)] = bv; }
       }
     }
     this.board = b;
@@ -461,7 +506,7 @@ export struct GJungqi {
   private runSelfTest(): void {
     const saved: number[] = this.board;
     const savedTurn: number = this.turn;
-    const savedRevealed: boolean[] = this.revealed;
+    const savedRevealed: boolean[] = this.revealed.slice();
     const empty = (): void => {
       const b: number[] = [];
       for (let i = 0; i < W * H; i++) { b.push(EMPTY); }
