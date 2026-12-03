@@ -1149,7 +1149,7 @@ struct GameHost {
                 Text(this.subTagline())
                   .fontSize(FontSize.xs)
                   .fontColor(this.theme().inkFaint)
-                  .maxLines(1)
+                  .maxLines(2)
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
               }
             }
