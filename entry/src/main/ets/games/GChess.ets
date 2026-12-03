@@ -13,12 +13,15 @@
  */
 
 import { FontSize, Space, Radius, Palette, Theme, Accent } from '../core/Design';
+
 import { Bp } from '../core/Bp';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
+
+const MATE_CHESS: number = 100000;
 
 const P: number = 1;
 const N: number = 2;
@@ -81,6 +84,7 @@ export struct GChess {
   private ep: number = -1;
   private halfmove: number = 0;
   private nodes: number = 0;
+  private plies: number = 0;
 
   aboutToAppear(): void {
     this.boardSize = this.calcBoard();
@@ -199,6 +203,39 @@ export struct GChess {
       }
     }
     console.log('CHESSTEST rawundo=' + (badRW === 0 ? 'PASS' : ('FAIL(' + badRW + ')')));
+    // ⑧ perft：起始局面 depth1=20、depth2=400（走子生成 + apply/undo 往返）
+    empty();
+    const startB: number[] = [
+      -R, -N, -B, -Q, -K, -B, -N, -R,
+      -P, -P, -P, -P, -P, -P, -P, -P,
+      0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0, 0, 0, 0,
+      P, P, P, P, P, P, P, P,
+      R, N, B, Q, K, B, N, R
+    ];
+    this.board = startB;
+    this.castling = 15;
+    this.ep = -1;
+    this.turn = WHITE;
+    const p1: number = this.allLegal(WHITE).length;
+    console.log('CHESSTEST perft1=' + (p1 === 20 ? 'PASS' : ('FAIL(' + p1 + ')')));
+    const snapP: number[] = this.board.slice();
+    let p2: number = 0;
+    let badP: number = 0;
+    const wms: CMove[] = this.allLegal(WHITE);
+    for (let k = 0; k < wms.length; k++) {
+      const mv: CMove = wms[k];
+      const cap: number = this.applyRaw(mv);
+      p2 += this.allLegal(BLACK).length;
+      this.undoRaw(mv, cap);
+      for (let q = 0; q < 64; q++) {
+        if (this.board[q] !== snapP[q]) { badP++; break; }
+      }
+    }
+    console.log('CHESSTEST perft2=' + (p2 === 400 ? 'PASS' : ('FAIL(' + p2 + ')')) +
+      ' restore=' + (badP === 0 ? 'PASS' : ('FAIL(' + badP + ')')));
     this.board = saved;
     this.turn = savedTurn;
     this.castling = savedCastle;
@@ -206,6 +243,7 @@ export struct GChess {
   }
 
   private reset(): void {
+    this.plies = 0;
     if (this.timer >= 0) { clearTimeout(this.timer); this.timer = -1; }
     const b: number[] = [];
     for (let i = 0; i < 64; i++) { b.push(EMPTY); }
@@ -489,6 +527,7 @@ export struct GChess {
 
   /** 执行一步（含吃子/易位/过路兵/升变），并推进回合 */
   private doMove(mv: CMove): void {
+    this.plies++;
     const p: number = this.board[mv.from];
     const cap: number = this.board[mv.to];
     this.board[mv.to] = p;
@@ -579,9 +618,15 @@ export struct GChess {
       const y: number = Math.floor(i / 8);
       if (t === P) {
         v += (s === WHITE ? (6 - y) : (y - 1)) * 8;
+        // 中心兵优先：d/e 线 +6；边兵早推 -6（避免 a5/b5 这类弱着）
+        if (x === 3 || x === 4) { v += 6; }
+        if (x === 0 || x === 7) { v -= 6; }
+        else if (x === 1 || x === 6) { v -= 3; }
       }
       if (t === N || t === B) {
         if (x >= 2 && x <= 5 && y >= 2 && y <= 5) { v += 10; }
+        // 未出动的轻子：-4，鼓励开局发展
+        if ((s === WHITE && y === 7) || (s === BLACK && y === 0)) { v -= 4; }
       }
       sc += s === side ? v : -v;
     }
@@ -616,6 +661,88 @@ export struct GChess {
     this.scheduleDraw();
   }
 
+  /** 困难档：alpha-beta（深度 2 + 吃子静态延伸），每节点复制棋盘，避免 undo 写坏 */
+  private searchBest(depth: number, timeMs: number): CMove {
+    const start: number = Date.now();
+    const ms: CMove[] = this.allLegal(-1);
+    if (ms.length === 0) { return { from: -1, to: -1, promo: 0, flag: 0 }; }
+    ms.sort((a: CMove, b: CMove): number => {
+      const ca: number = this.board[a.to] === EMPTY ? 0 : VAL[typeOf(this.board[a.to])];
+      const cb: number = this.board[b.to] === EMPTY ? 0 : VAL[typeOf(this.board[b.to])];
+      return cb - ca;
+    });
+    let best: CMove = ms[0];
+    let bestSc: number = -MATE_CHESS;
+    for (let k = 0; k < ms.length; k++) {
+      if (Date.now() - start > timeMs) { break; }
+      const mv: CMove = ms[k];
+      const b: number[] = this.board.slice();
+      this.applyRaw(mv);
+      const sc: number = -this.negamax(1, depth - 1, -MATE_CHESS, MATE_CHESS, start, timeMs);
+      this.board = b;
+      if (k < 8) { console.log('AIS mv ' + mv.from + '-' + mv.to + '=' + sc); }
+      if (sc > bestSc) { bestSc = sc; best = mv; }
+    }
+    console.log('AISEARCH chess depth=' + depth + ' ms=' + (Date.now() - start) + ' score=' + bestSc);
+    return best;
+  }
+
+  private negamax(side: number, depth: number, alpha0: number, beta: number,
+                  start: number, timeMs: number): number {
+    if (Date.now() - start > timeMs) { return this.evaluate(side); }
+    const ms: CMove[] = this.allLegal(side);
+    if (ms.length === 0) {
+      return this.inCheck(side) ? -(MATE_CHESS - depth * 10) : 0;
+    }
+    if (depth <= 0) { return this.evaluate(side); }
+    ms.sort((a: CMove, b: CMove): number => {
+      const ca: number = this.board[a.to] === EMPTY ? 0 : VAL[typeOf(this.board[a.to])];
+      const cb: number = this.board[b.to] === EMPTY ? 0 : VAL[typeOf(this.board[b.to])];
+      return cb - ca;
+    });
+    let alpha: number = alpha0;
+    let best: number = -MATE_CHESS;
+    for (let k = 0; k < ms.length; k++) {
+      if (Date.now() - start > timeMs) { break; }
+      const mv: CMove = ms[k];
+      const b: number[] = this.board.slice();
+      this.applyRaw(mv);
+      const sc: number = -this.negamax(-side, depth - 1, -beta, -alpha, start, timeMs);
+      this.board = b;
+      if (sc > best) { best = sc; }
+      if (best > alpha) { alpha = best; }
+      if (alpha >= beta) { break; }
+    }
+    return best;
+  }
+
+  /** 吃子静态延伸（最多 3 层），避免叶子里白送 */
+  private quiesce(side: number, alpha0: number, beta: number, qd: number,
+                  start: number, timeMs: number): number {
+    const stand: number = this.evaluate(side);
+    if (qd >= 3) { return stand; }
+    let alpha: number = Math.max(alpha0, stand);
+    if (alpha >= beta) { return stand; }
+    const all: CMove[] = this.allLegal(side);
+    const caps: CMove[] = [];
+    for (let k = 0; k < all.length; k++) {
+      if (this.board[all[k].to] !== EMPTY) { caps.push(all[k]); }
+    }
+    caps.sort((a: CMove, b: CMove): number => {
+      return VAL[typeOf(this.board[b.to])] - VAL[typeOf(this.board[a.to])];
+    });
+    for (let k = 0; k < caps.length; k++) {
+      if (Date.now() - start > timeMs) { break; }
+      const b: number[] = this.board.slice();
+      this.applyRaw(caps[k]);
+      const sc: number = -this.quiesce(-side, -beta, -alpha, qd + 1, start, timeMs);
+      this.board = b;
+      if (sc > alpha) { alpha = sc; }
+      if (alpha >= beta) { break; }
+    }
+    return alpha;
+  }
+
   private aiMove(): void {
     if (this.over) { return; }
     const diff: number = GameDiff.of('chess');
@@ -625,6 +752,27 @@ export struct GChess {
       if (randomMoves.length === 0) { this.endGame(true); return; }
       this.doAi(randomMoves[Math.floor(Math.random() * randomMoves.length)]);
       return;
+    }
+    if (this.plies <= 1) {
+      // 开局库：黑方第一手走王前兵/后前兵/马，避免搜索选出边兵
+      const book: CMove[] = [
+        { from: 12, to: 28, promo: 0, flag: 0 },
+        { from: 11, to: 27, promo: 0, flag: 0 },
+        { from: 1, to: 18, promo: 0, flag: 0 }
+      ];
+      const legalNow: CMove[] = this.allLegal(-1);
+      for (let k = 0; k < book.length; k++) {
+        for (let q = 0; q < legalNow.length; q++) {
+          if (legalNow[q].from === book[k].from && legalNow[q].to === book[k].to) {
+            this.doAi(book[k]);
+            return;
+          }
+        }
+      }
+    }
+    if (diff === 2) {
+      const bestSearch: CMove = this.searchBest(2, 8000);
+      if (bestSearch.from >= 0) { this.doAi(bestSearch); return; }
     }
     const moves: CMove[] = this.allLegal(-1);
     if (moves.length === 0) { this.endGame(true); return; }
