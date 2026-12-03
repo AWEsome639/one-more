@@ -80,6 +80,7 @@ export struct GChess {
   /** 吃过路兵目标格（-1 无） */
   private ep: number = -1;
   private halfmove: number = 0;
+  private nodes: number = 0;
 
   aboutToAppear(): void {
     this.boardSize = this.calcBoard();

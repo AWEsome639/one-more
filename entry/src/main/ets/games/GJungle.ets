@@ -342,6 +342,24 @@ export struct GJungle {
     let best: number[] = diff === 0 ? moves[Math.floor(Math.random() * moves.length)] : moves[0];
     let bestSc: number = -1e9;
     for (let k = 0; k < moves.length; k++) {
+      if (diff === 2) {
+        const saved: number[] = this.board.slice();
+        const pc: number = this.board[moves[k][0]];
+        this.board[moves[k][1]] = pc;
+        this.board[moves[k][0]] = EMPTY;
+        const opp: number[][] = this.allMoves(1);
+        let risk: number = 0;
+        for (let q = 0; q < opp.length; q++) {
+          const tgt: number = this.board[opp[q][1]];
+          if (tgt !== EMPTY && this.rankOf(tgt) > risk) { risk = this.rankOf(tgt); }
+        }
+        this.board = saved;
+        let sc2: number = -risk * 8;
+        const cap2: number = this.board[moves[k][1]];
+        if (cap2 !== EMPTY) { sc2 += this.rankOf(cap2) * 10; }
+        if (sc2 > bestSc) { bestSc = sc2; best = moves[k]; }
+        continue;
+      }
       const to: number = moves[k][1];
       const cap: number = this.board[to];
       let sc: number = 0;

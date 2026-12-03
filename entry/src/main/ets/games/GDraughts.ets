@@ -257,6 +257,22 @@ export struct GDraughts {
     let best: DMove = diff === 0 ? ms[Math.floor(Math.random() * ms.length)] : ms[0];
     let bestSc: number = -1e9;
     for (let k = 0; k < ms.length; k++) {
+      if (diff === 2) {
+        const saved: number[] = this.board.slice();
+        let pc: number = this.board[ms[k].from];
+        this.board[ms[k].from] = EMPTY;
+        for (let q = 0; q < ms[k].caps.length; q++) {
+          this.board[ms[k].caps[q]] = EMPTY;
+          this.board[ms[k].tos[q]] = pc;
+        }
+        const opp: DMove[] = this.legalMoves(1);
+        let risk: number = 0;
+        for (let q = 0; q < opp.length; q++) { if (opp[q].caps.length > risk) { risk = opp[q].caps.length; } }
+        this.board = saved;
+        const sc2: number = ms[k].caps.length * 10 - risk * 7;
+        if (sc2 > bestSc) { bestSc = sc2; best = ms[k]; }
+        continue;
+      }
       let sc: number = ms[k].caps.length * 100;
       for (let q = 0; q < ms[k].caps.length; q++) {
         sc += typeOf(this.board[ms[k].caps[q]]) === KING ? 60 : 10;
