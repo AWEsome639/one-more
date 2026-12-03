@@ -510,6 +510,36 @@ struct GameHost {
   @State lastGain: number = 0;
   /** ★ 本局新解锁的成就（结算面板要展示并庆祝） */
   @State newAch: string[] = [];
+
+  /** 成就 id → 本地化名称（此前结算里直接显示 first_play 这种内部 id） */
+  private achTitle(id: string): string {
+    const all: string[][] = ProgressStore.achievementList();
+    for (let i = 0; i < all.length; i++) {
+      if (all[i][0] === id) { return this.t(all[i][2], all[i][4]); }
+    }
+    return id;
+  }
+
+  /** 成就点评：按类别给一句，不联网、可复算 */
+  private achComment(id: string): string {
+    if (id.indexOf('streak') >= 0 || id.indexOf('days') >= 0) {
+      return this.t('连着来的日子，有重量', 'Showing up again — that weighs something');
+    }
+    if (id.indexOf('level') >= 0) {
+      return this.t('等级只是刻度，手感才是真的', 'Levels are just marks; the feel is what counts');
+    }
+    if (id.indexOf('hour') >= 0) {
+      return this.t('时间花在了会回响的地方', 'Time spent where it echoes');
+    }
+    if (id.indexOf('solve') >= 0 || id.indexOf('clear') >= 0) {
+      return this.t('这一局，干净利落', 'Clean finish, no loose ends');
+    }
+    if (id.indexOf('kind') >= 0 || id.indexOf('play') >= 0) {
+      return this.t('你把「玩」慢慢变成了习惯', 'Play is turning into a habit');
+    }
+    return this.t('值得记一笔', 'Worth a note');
+  }
+
   /**
    * ★★★ 2026-11-05（第 1393 轮）**本局用过几次提示**
    *
@@ -3641,9 +3671,13 @@ struct GameHost {
           if (this.newAch.length > 0) {
             Column({ space: 4 }) {
               ForEach(this.newAch, (a: string) => {
-                Text(TG('🏆 解锁成就 ') + a)
+                Text('🏆 ' + this.t('解锁成就', 'Unlocked') + ' · ' + this.achTitle(a))
                   .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
                   .fontColor(Accent.textOn(this.theme().isDark, Palette.amber))
+                Text(this.achComment(a))
+                  .fontSize(FontSize.xxs)
+                  .fontColor(Accent.textOn(this.theme().isDark, Palette.amber))
+                  .opacity(0.85)
               }, (a: string) => a)
             }
             .width('100%')
