@@ -252,6 +252,20 @@ export struct GChess {
     const flankO: boolean = (fxO === 0 || fxO === 1 || fxO === 6 || fxO === 7);
     const badO: boolean = typeOf(pO) === P && flankO && this.board[mvO.to] === EMPTY;
     console.log('CHESSTEST openingFilter=' + (!badO ? 'PASS' : ('FAIL(' + mvO.from + '-' + mvO.to + ')')));
+    // ⑪ 一步杀：黑后 b3→b2 应将死 a1 白王（c2 黑王保护）
+    empty();
+    const mb: number[] = [];
+    for (let q = 0; q < 64; q++) { mb.push(EMPTY); }
+    mb[0] = K;          // 白王 a1
+    mb[50] = -K;        // 黑王 c2
+    mb[41] = -Q;        // 黑后 b3
+    this.board = mb;
+    this.castling = 0;
+    this.ep = -1;
+    this.turn = BLACK;
+    this.plies = 10;
+    const mvM: CMove = this.searchBest(2, 2000);
+    console.log('CHESSTEST mateIn1=' + ((mvM.from === 41 && mvM.to === 49) ? 'PASS' : ('FAIL(' + mvM.from + '-' + mvM.to + ')')));
     this.board = saved;
     this.turn = savedTurn;
     this.castling = savedCastle;
