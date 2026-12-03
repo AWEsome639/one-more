@@ -23,6 +23,13 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "狮": { "en": "Lion", "ja": "ライオン", "ko": "사자", "fr": "Lion", "de": "Löwe", "es": "León", "pt": "Leão", "it": "Leone", "ru": "Лев", "ar": "أسد" },
+  "虎": { "en": "Tiger", "ja": "トラ", "ko": "호랑이", "fr": "Tigre", "de": "Tiger", "es": "Tigre", "pt": "Tigre", "it": "Tigre", "ru": "Тигр", "ar": "نمر" },
+  "狗": { "en": "Dog", "ja": "犬", "ko": "개", "fr": "Chien", "de": "Hund", "es": "Perro", "pt": "Cão", "it": "Cane", "ru": "Собака", "ar": "كلب" },
+  "鼠": { "en": "Rat", "ja": "ネズミ", "ko": "쥐", "fr": "Rat", "de": "Maus", "es": "Rata", "pt": "Rato", "it": "Topo", "ru": "Крыса", "ar": "فأر" },
+  "豹": { "en": "Leopard", "ja": "ヒョウ", "ko": "표범", "fr": "Léopard", "de": "Leopard", "es": "Leopardo", "pt": "Leopardo", "it": "Leopardo", "ru": "Леопард", "ar": "فهد" },
+  "狼": { "en": "Wolf", "ja": "オオカミ", "ko": "늑대", "fr": "Loup", "de": "Wolf", "es": "Lobo", "pt": "Lobo", "it": "Lupo", "ru": "Волк", "ar": "ذئب" },
+
   "演示中止": { "en": "Demo stopped", "ja": "デモ中止", "ko": "데모 중지", "fr": "Démo arrêtée", "de": "Demo beendet", "es": "Demo detenida", "pt": "Demo parada", "it": "Demo fermata", "ru": "Демо остановлено", "ar": "أُوقف العرض" },
   "穴": { "en": "Den", "ja": "巣", "ko": "굴", "fr": "Antre", "de": "Höhle", "es": "Guarida", "pt": "Covil", "it": "Tana", "ru": "Логово", "ar": "عرين" },
   "营": { "en": "Camp", "ja": "陣地", "ko": "진영", "fr": "Camp", "de": "Lager", "es": "Campamento", "pt": "Acampamento", "it": "Campo", "ru": "Лагерь", "ar": "معسكر" },

@@ -802,9 +802,9 @@ const GAME_NAME: Record<string, Record<string, string>> = {
 
   "junqi": { "ja": "軍棋", "ko": "군기", "fr": "Junqi", "de": "Junqi", "es": "Junqi", "ru": "Цзюньци", "ar": "جون تشي", "pt": "Junqi", "it": "Junqi" },
 
-  "draughts": { "ja": "チェッカー", "ko": "드라우츠", "fr": "Dames internationales", "de": "Internationale Dame", "es": "Damas internacionales", "ru": "Международные шашки", "ar": "الضامة الدولية", "pt": "Damas internacionais", "it": "Dama internazionale" },
+  "draughts": { "ja": "チェッカー", "ko": "드라우츠", "fr": "Dames internationales", "de": "Dame", "es": "Damas internacionales", "ru": "Международные шашки", "ar": "الضامة الدولية", "pt": "Damas internacionais", "it": "Dama internazionale" },
 
-  "jungle": { "ja": "ジャングルチェス", "ko": "정글 체스", "fr": "Échecs de la jungle", "de": "Dschungelschach", "es": "Ajedrez de la jungla", "ru": "Джунгли", "ar": "شطرنج الأدغال", "pt": "Xadrez da selva", "it": "Scacchi della giungla" },
+  "jungle": { "ja": "ジャングルチェス", "ko": "정글 체스", "fr": "Échecs de la jungle", "de": "Dschungel", "es": "Ajedrez de la jungla", "ru": "Джунгли", "ar": "شطرنج الأدغال", "pt": "Xadrez da selva", "it": "Scacchi della giungla" },
 
   "chess": { "ja": "チェス", "ko": "체스", "fr": "Échecs", "de": "Schach", "es": "Ajedrez", "ru": "Шахматы", "ar": "شطرنج", "pt": "Xadrez", "it": "Scacchi" },
 
