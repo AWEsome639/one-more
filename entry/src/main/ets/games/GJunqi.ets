@@ -405,6 +405,21 @@ export struct GJungqi {
       // 向红方底线推进
       sc += (this.yOf(to) - this.yOf(from)) * 3;
       if (this.isCamp(to)) { sc += 4; }
+      if (diff === 2) {
+        // 困难档：目的地四周有**已翻开**且不弱的敌子 ⇒ 扣分（不偷看暗子）
+        const myPow: number = POWERS[typeOf(this.board[from])];
+        const dirs: number[][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        for (let d = 0; d < 4; d++) {
+          const nx: number = this.xOf(to) + dirs[d][0];
+          const ny: number = this.yOf(to) + dirs[d][1];
+          if (nx < 0 || nx >= W || ny < 0 || ny >= H) { continue; }
+          const ni: number = this.idx(nx, ny);
+          const np: number = this.board[ni];
+          if (np !== EMPTY && sideOf(np) === -1 && this.revealed[ni]) {
+            if (POWERS[typeOf(np)] >= myPow) { sc -= 30; }
+          }
+        }
+      }
       if (sc > bestSc) { bestSc = sc; best = moves[k]; }
     }
     const flag: boolean = this.doMove(best[0], best[1]);
