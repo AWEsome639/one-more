@@ -1421,6 +1421,7 @@ build() {
     }
     .width('100%')
     .height('100%')
+    .backgroundColor(Skin.pageBg(this.theme().bg))
 
     // ═══ 2026-10-30（PC / 2in1）：右键菜单 ═══
     //   为什么不直接弹系统菜单：ArkUI 的 `bindContextMenu` 绑定在组件上，
