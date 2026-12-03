@@ -520,7 +520,7 @@ build() {
         }
         Text(TG('记录只存在你手机里，不上传、不联网也能看'))
           .fontSize(FontSize.xxs)
-          .fontColor(this.theme().inkFaint)
+          .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           .width('100%')
           .textAlign(TextAlign.Center)
       }
@@ -579,13 +579,13 @@ build() {
         Text(this.tn('一共攒了 {n} 点经验', '{n} XP earned', this.xp,
           '{n} очко опыта заработано', '{n} очка опыта заработано', '{n} очков опыта заработано'))
           .fontSize(FontSize.xxs)
-          .fontColor(this.theme().inkFaint)
+          .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
         Blank()
         Text(this.nextLevelText())
           .fontSize(FontSize.xxs)
-          .fontColor(this.theme().inkFaint)
+          .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           .maxLines(1)
       }
       .width('100%')
@@ -603,7 +603,7 @@ build() {
     }
     .width('100%')
     .padding(Space.md)
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.lg)
     .shadow(Shadow.card)
   }
@@ -623,7 +623,7 @@ build() {
         .fontSize(FontSize.xs)
       Text(this.tn(zh, en, n, f1, f2, f5))
         .fontSize(FontSize.xxs)
-        .fontColor(this.theme().inkSoft)
+        .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
     }
     .padding({ left: Space.sm, right: Space.sm, top: Space.xs, bottom: Space.xs })
     .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(Space.xs), top: Space.xs })
@@ -673,7 +673,7 @@ build() {
 
         Text(this.t(labelZh, labelEn))
           .fontSize(FontSize.xxs)
-          .fontColor(this.theme().inkFaint)
+          .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
       }
       .width('100%')
 
@@ -682,13 +682,13 @@ build() {
         Text(value)
           .fontSize(FontSize.xl)
           .fontWeight(FontWeight.Bold)
-          .fontColor(this.theme().ink)
+          .fontColor(Skin.inkColor(this.theme().ink))
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
         if (this.t(unitZh, unitEn).length > 0) {
           Text(this.t(unitZh, unitEn))
             .fontSize(FontSize.xxs)
-            .fontColor(this.theme().inkFaint)
+            .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
             .margin({ bottom: Space.xs })
         }
       }
@@ -697,7 +697,7 @@ build() {
     }
     .alignItems(HorizontalAlign.Start)
     .padding(Space.md)
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.lg)
     .shadow(Shadow.card)
     .layoutWeight(1)
@@ -725,32 +725,32 @@ build() {
           Text('📊 ' + this.t('近 7 天', 'Last 7 days'))   // ★ 2026-11-08 判据 1805：这 key 在 EXTRA 不在 DICT
             .fontSize(FontSize.md)
             .fontWeight(FontWeight.Bold)
-            .fontColor(this.theme().ink)
+            .fontColor(Skin.inkColor(this.theme().ink))
           Blank()
           // 窗口内的局数（0 就不显示，免得空状态里还挂一个「0 局」）
           Text(this.weekStat().total > 0
             ? this.tn('{n} 局', '{n} rounds', this.weekStat().total, '{n} игра', '{n} игры', '{n} игр') : '')
             .fontSize(FontSize.xxs)
-            .fontColor(this.theme().inkFaint)
+            .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         }
         .width('100%')
 
         if (Bp.tinyScreen() || Bp.isWatch()) {
           Text(this.weekLineText())
             .fontSize(FontSize.xxs)
-            .fontColor(this.theme().inkSoft)
+            .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .width('100%')
             .padding(Space.sm)
-            .backgroundColor(this.theme().surface)
+            .backgroundColor(Skin.surfaceBg(this.theme().surface))
             .borderRadius(Radius.md)
         } else {
           Column({ space: Space.sm }) {
             if (this.weekStat().total === 0) {
               Text(this.t('还没有记录 —— 玩一局就有了', 'No records yet — play a round'))   // ★ 同上
                 .fontSize(FontSize.xs)
-                .fontColor(this.theme().inkFaint)
+                .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
                 .width('100%')
             } else {
               this.recentRow('⏱️', TG('今日'), 'Today', this.todayPlaytimeText(), Palette.emerald)
@@ -760,7 +760,7 @@ build() {
           }
           .width('100%')
           .padding(Space.md)
-          .backgroundColor(this.theme().surface)
+          .backgroundColor(Skin.surfaceBg(this.theme().surface))
           .borderRadius(Radius.lg)
           .shadow(Shadow.card)
         }
@@ -783,7 +783,7 @@ build() {
       .borderRadius(Radius.xs)
       Text(this.t(labelZh, labelEn))
         .fontSize(FontSize.xs)
-        .fontColor(this.theme().inkSoft)
+        .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
         // ★★★ 2026-11-07 溢出审计（S-08）：这里原来只有 layoutWeight(1)，没有 maxLines/截断
         //   ⇒ 德语「Am meisten gespielt」≈122vp、法语「Le plus joué」≈72vp、西语「Más jugado」≈70vp，
         //     而标签可用宽 = 卡内 288 − 图标 22 − 两个间距 20 − 值（≤58%≈167）= **≥79vp**
@@ -795,7 +795,7 @@ build() {
       Text(value)
         .fontSize(FontSize.xs)
         .fontWeight(FontWeight.Bold)
-        .fontColor(this.theme().ink)
+        .fontColor(Skin.inkColor(this.theme().ink))
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .constraintSize({ maxWidth: '58%' })
@@ -841,14 +841,14 @@ build() {
 
       Text(displayName(g))
         .fontSize(FontSize.xxs)
-        .fontColor(this.theme().ink)
+        .fontColor(Skin.inkColor(this.theme().ink))
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .width(RECENT_BOX)
 
       Text(this.tn('{n} 局', '{n} rounds', ProgressStore.playsOf(g.id), '{n} игра', '{n} игры', '{n} игр'))
         .fontSize(FontSize.xxs)
-        .fontColor(this.theme().inkFaint)
+        .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
     }
     .alignItems(HorizontalAlign.Center)
     // ★★★ 2026-10-19 全面自查 A6：统计页「最近玩的」这张卡点开就进游戏，
@@ -894,7 +894,7 @@ build() {
       Text(Digits(String(rank + 1), this.langCode))
         .fontSize(FontSize.sm)
         .fontWeight(FontWeight.Bold)
-        .fontColor(rank < MEDAL_RANKS ? Palette.amber : this.theme().inkFaint)
+        .fontColor(rank < MEDAL_RANKS ? Palette.amber : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         .width(RANK_W)
         .textAlign(TextAlign.Center)
 
@@ -911,7 +911,7 @@ build() {
         Text(displayName(it.meta))
           .fontSize(FontSize.sm)
           .fontWeight(FontWeight.Bold)
-          .fontColor(this.theme().ink)
+          .fontColor(Skin.inkColor(this.theme().ink))
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
 
@@ -919,7 +919,7 @@ build() {
           Text(this.tn('玩过 {n} 次', 'Played {n} times', it.plays,
             'Играл {n} раз', 'Играл {n} раза', 'Играл {n} раз'))
             .fontSize(FontSize.xxs)
-            .fontColor(this.theme().inkFaint)
+            .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           if (it.best > 0) {
             Text(this.tn('最高 {n}', 'Best {n}', it.best))
               .fontSize(FontSize.xxs)
@@ -937,7 +937,7 @@ build() {
     }
     .width('100%')
     .padding(Space.md)
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
     .focusable(Tv.on())
@@ -964,11 +964,11 @@ build() {
       Text(icon + ' ' + this.t(titleZh, titleEn))
         .fontSize(FontSize.md)
         .fontWeight(FontWeight.Bold)
-        .fontColor(this.theme().ink)
+        .fontColor(Skin.inkColor(this.theme().ink))
       Blank()
       Text(this.t(rightZh, rightEn))
         .fontSize(FontSize.xxs)
-        .fontColor(this.theme().inkFaint)
+        .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
     }
     .width('100%')
   }
@@ -1020,7 +1020,7 @@ build() {
     Column({ space: Space.md }) {
       Row() {
         Text(TG('🏅 成就')).fontSize(FontSize.md).fontWeight(FontWeight.Bold)
-          .fontColor(this.theme().ink)
+          .fontColor(Skin.inkColor(this.theme().ink))
         Blank()
         Text(Digits(String(this.unlockedIds().length), this.langCode) + ' / ' +
           Digits(String(ProgressStore.achievementList().length), this.langCode))
@@ -1030,7 +1030,7 @@ build() {
 
       // 总进度条
       Stack({ alignContent: Alignment.Start }) {
-        Row().width('100%').height(5).backgroundColor(this.theme().line).borderRadius(Layout.hairline)
+        Row().width('100%').height(5).backgroundColor(Skin.lineColor(this.theme().line)).borderRadius(Layout.hairline)
         Row()
           .width(this.achvPct() + '%').height(5)
           .backgroundColor(Palette.amber).borderRadius(Layout.hairline)
@@ -1086,18 +1086,18 @@ build() {
               Text(ProgressStore.isUnlocked(a[0]) ? a[1] : '🔒')
                 .fontSize(FontSize.xl)
                 .width(30).height(30).textAlign(TextAlign.Center)
-                .backgroundColor(ProgressStore.isUnlocked(a[0]) ? Palette.tint('1A') : this.theme().surfaceAlt)
+                .backgroundColor(ProgressStore.isUnlocked(a[0]) ? Palette.tint('1A') : Skin.altBg(this.theme().surfaceAlt))
                 .borderRadius(Radius.sm)
               Column({ space: 1 }) {
                 Text(this.t(a[2], a.length >= 6 ? a[4] : a[2]))
                   .fontSize(FontSize.xs).minFontSize(8).maxFontSize(FontSize.xs)
                   .fontWeight(ProgressStore.isUnlocked(a[0]) ? FontWeight.Bold : FontWeight.Normal)
-                  .fontColor(ProgressStore.isUnlocked(a[0]) ? this.theme().ink : this.theme().inkSoft)
+                  .fontColor(ProgressStore.isUnlocked(a[0]) ? Skin.inkColor(this.theme().ink) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
                   .maxLines(1)
                   // ★ 2026-10-14 同类全扫：maxLines(1) 必须配 textOverflow，否则溢出会被硬切
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
                 Text(this.t(a[3], a.length >= 6 ? a[5] : a[3]))
-                  .fontSize(FontSize.micro).minFontSize(8).maxFontSize(FontSize.micro).fontColor(this.theme().inkFaint).maxLines(2)
+                  .fontSize(FontSize.micro).minFontSize(8).maxFontSize(FontSize.micro).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint))).maxLines(2)
                   // ★ 2026-10-14 同类全扫：maxLines(1) 必须配 textOverflow，否则溢出会被硬切
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
               }
@@ -1107,7 +1107,7 @@ build() {
             .width('100%')
             .constraintSize({ minHeight: Cell.of(70) })
             .padding({ left: Space.xs, right: Space.xs })
-            .backgroundColor(this.theme().surfaceAlt)
+            .backgroundColor(Skin.altBg(this.theme().surfaceAlt))
             .borderRadius(Radius.sm)
             .opacity(ProgressStore.isUnlocked(a[0]) ? 1 : 0.85)
           }
@@ -1124,7 +1124,7 @@ build() {
     }
     .width('100%')
     .padding(Space.md)
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.lg)
     .shadow(Shadow.card)
   }
@@ -1153,7 +1153,7 @@ build() {
     Column({ space: Space.md }) {
       Row() {
         Text(TG('🎖️ 游戏徽章')).fontSize(FontSize.md).fontWeight(FontWeight.Bold)
-          .fontColor(this.theme().ink)
+          .fontColor(Skin.inkColor(this.theme().ink))
         Blank()
         Text(Digits(String(ProgressStore.tierTotal()), this.langCode) + ' / ' +
               Digits(String(GAMES.length * 4), this.langCode))
@@ -1162,10 +1162,10 @@ build() {
       .width('100%')
 
       Text(TG('每款游戏 4 档：首通 · 熟练 10 次 · 精通 50 次 · 大师 100 次'))
-        .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+        .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
 
       Stack({ alignContent: Alignment.Start }) {
-        Row().width('100%').height(5).backgroundColor(this.theme().line).borderRadius(Layout.hairline)
+        Row().width('100%').height(5).backgroundColor(Skin.lineColor(this.theme().line)).borderRadius(Layout.hairline)
         Row()
           .width(this.badgePct() + '%').height(5)
           .backgroundColor(Palette.emerald).borderRadius(Layout.hairline)
@@ -1178,24 +1178,24 @@ build() {
           ForEach(this.litBadges(), (g: GameMeta) => {
             Row({ space: 4 }) {
               Text(g.icon).fontSize(FontSize.sm)
-              Text(displayName(g)).fontSize(FontSize.xxs).fontColor(this.theme().ink)
+              Text(displayName(g)).fontSize(FontSize.xxs).fontColor(Skin.inkColor(this.theme().ink))
             }
             .padding({ left: Space.tiny, right: Space.tiny, top: 4, bottom: 4 })
             .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(6), bottom: Space.xs })
-            .backgroundColor(this.theme().surfaceAlt)
+            .backgroundColor(Skin.altBg(this.theme().surfaceAlt))
             .borderRadius(Radius.full)
           }, (g: GameMeta) => g.id)
         }
         .width('100%')
       } else {
         Text(TG('还没有徽章——通关任意一局就点亮'))
-          .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
+          .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           .padding({ top: Space.sm, bottom: Space.sm })
       }
     }
     .width('100%')
     .padding(Space.md)
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.lg)
     .shadow(Shadow.card)
   }
@@ -1259,17 +1259,17 @@ build() {
       Text(ProgressStore.isUnlocked(a[0]) ? a[1] : '🔒')
         .fontSize(FontSize.xl)
         .width(36).height(36).textAlign(TextAlign.Center)
-        .backgroundColor(ProgressStore.isUnlocked(a[0]) ? Palette.tint('1A') : this.theme().surfaceAlt)
+        .backgroundColor(ProgressStore.isUnlocked(a[0]) ? Palette.tint('1A') : Skin.altBg(this.theme().surfaceAlt))
         .borderRadius(Radius.sm)
       Column({ space: 1 }) {
         Text(this.t(a[2], a.length >= 6 ? a[4] : a[2]))
           .fontSize(FontSize.xs)
           .fontWeight(ProgressStore.isUnlocked(a[0]) ? FontWeight.Bold : FontWeight.Normal)
-          .fontColor(ProgressStore.isUnlocked(a[0]) ? this.theme().ink : this.theme().inkSoft)
+          .fontColor(ProgressStore.isUnlocked(a[0]) ? Skin.inkColor(this.theme().ink) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
           .maxLines(1)
           // ★ 2026-10-14 同类全扫：maxLines(1) 必须配 textOverflow，否则溢出会被硬切
           .textOverflow({ overflow: TextOverflow.Ellipsis })
-        Text(this.t(a[3], a.length >= 6 ? a[5] : a[3])).fontSize(FontSize.micro).fontColor(this.theme().inkFaint).maxLines(1)
+        Text(this.t(a[3], a.length >= 6 ? a[5] : a[3])).fontSize(FontSize.micro).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint))).maxLines(1)
         // ★ 2026-10-14 同类全扫：maxLines(1) 必须配 textOverflow，否则溢出会被硬切
         .textOverflow({ overflow: TextOverflow.Ellipsis })
       }
@@ -1281,7 +1281,7 @@ build() {
     //   大字模式字号 +25~42% ⇒ 会被裁 ⇒ 改最小高度（可长高）
     .constraintSize({ minHeight: Cell.of(70) })
     .padding({ left: Space.xs, right: Space.xs })
-    .backgroundColor(this.theme().surfaceAlt)
+    .backgroundColor(Skin.altBg(this.theme().surfaceAlt))
     .borderRadius(Radius.sm)
     .opacity(ProgressStore.isUnlocked(a[0]) ? 1 : 0.85)
   }
@@ -1310,20 +1310,20 @@ build() {
           Column({ space: 2 }) {
             Text(displayName(g))
               .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-              .fontColor(this.theme().ink).maxLines(1)
+              .fontColor(Skin.inkColor(this.theme().ink)).maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
             Text(displayTagline(g))
-              .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint).maxLines(1)
+              .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint))).maxLines(1)
               .textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
           }
           .alignItems(HorizontalAlign.Start)
           .layoutWeight(1)
-          Text(this.rtl() ? '‹' : '›').fontSize(FontSize.lg).fontColor(this.theme().inkFaint)
+          Text(this.rtl() ? '‹' : '›').fontSize(FontSize.lg).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
             .accessibilityLevel('no')
         }
         .width('100%')
         .padding(Space.md)
-        .backgroundColor(this.theme().surface)
+        .backgroundColor(Skin.surfaceBg(this.theme().surface))
         .borderRadius(Radius.md)
         .shadow(Shadow.card)
         .focusable(Tv.on())
@@ -1356,16 +1356,16 @@ build() {
       Text(TG('这里还空着'))
         .fontSize(FontSize.md)
         .fontWeight(FontWeight.Bold)
-        .fontColor(this.theme().ink)
+        .fontColor(Skin.inkColor(this.theme().ink))
       Text(this.t('回「游戏」页随便开一局 ——\n通关、时长、连胜都会记在这一页',
                   'Open a game from the Games tab — clears, time and streaks all land here'))
         .fontSize(FontSize.xs)
-        .fontColor(this.theme().inkFaint)
+        .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         .textAlign(TextAlign.Center)
     }
     .width('100%')
     .padding(Space.xl)
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.lg)
     .shadow(Shadow.card)
     .alignItems(HorizontalAlign.Center)

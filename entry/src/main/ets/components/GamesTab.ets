@@ -1146,11 +1146,11 @@ build() {
           Row({ space: 4 }) {
             Text('One More')
               .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-              .fontColor(this.theme().ink)
+              .fontColor(Skin.inkColor(this.theme().ink))
               .layoutWeight(1)
             // ★ 2026-11-08：裸 String() ⇒ 阿语下是西文数字（同屏另有 ٣٥٥），过 Digits 统一
        Text(Digits(String(this.list().length), this.langCode) + this.t(' 款', this.list().length === 1 ? ' game' : ' games'))
-              .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+              .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           }
           .width('100%')
           .padding({ left: Space.xs, right: Space.xs, top: Space.xxs, bottom: Space.xxs })
@@ -1452,7 +1452,7 @@ build() {
         })
       }
       .padding(Space.xs)
-      .backgroundColor(this.theme().surface)
+      .backgroundColor(Skin.surfaceBg(this.theme().surface))
       .borderRadius(Radius.md)
       .shadow(Shadow.card)
       // 边界收敛：菜单宽 168、高约 132 ⇒ 贴边时往回收
@@ -1500,7 +1500,7 @@ build() {
   menuItem(icon: string, text: string, act: () => void) {
     Row({ space: Space.sm }) {
       Text(icon).fontSize(FontSize.sm).accessibilityLevel('no')
-      Text(text).fontSize(FontSize.sm).fontColor(this.theme().ink)
+      Text(text).fontSize(FontSize.sm).fontColor(Skin.inkColor(this.theme().ink))
       Blank()
     }
     .width(168)
@@ -1548,20 +1548,20 @@ build() {
     Row({ space: 4 }) {
       Text(this.collapseLabel())
         .fontSize(FontSize.xxs)
-        .fontColor(this.theme().inkFaint)
+        .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
       Text('⌄')
         .accessibilityLevel('no')
         .fontSize(FontSize.md)
-        .fontColor(this.theme().inkFaint)
+        .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         // ★★★ 切换小动画（奥森：「配置要拉满」）：收起态朝下(0°)、展开态朝上(180°)
         //   450ms + 弹簧 ⇒ 原地翻转有回弹，观感更好（原来 240ms 太快）
         .rotate({ angle: this.topCollapsed ? 0 : 180 })
         .animation({ duration: 520, curve: Motion.spring() })
     }
     .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
-    .backgroundColor(this.theme().surfaceAlt)
+    .backgroundColor(Skin.altBg(this.theme().surfaceAlt))
     .borderRadius(Radius.full)
     .focusable(Tv.on())
     .onFocus(() => { this.tvFocus = 'GT1309'; })
@@ -1621,7 +1621,7 @@ build() {
         ? L(this.category, catLabelEn(this.category))
         : Digits(String(this.list().length) + this.t(' 款', this.list().length === 1 ? ' game' : ' games'), this.langCode))
         .fontSize(FontSize.xs)
-        .fontColor(this.topCollapsed ? this.theme().ink : this.theme().inkFaint)
+        .fontColor(this.topCollapsed ? Skin.inkColor(this.theme().ink) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         .fontWeight(this.topCollapsed ? FontWeight.Medium : FontWeight.Normal)
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -1652,7 +1652,7 @@ build() {
       Column({ space: 2 }) {
         Text('One More')
           .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold)
-          .fontColor(this.theme().ink)
+          .fontColor(Skin.inkColor(this.theme().ink))
         // ★ 2026-10-13：加了 9 路围棋后写死的 354 就露馅了 ⇒ 改成动态（同页 SettingsTab 已是动态）
         // ★★★ 2026-10-14 加构建水印（奥森连说三次"还是闪现"而我看不到他的屏）：
         //   目的：他能一眼看出模拟器/真机里装的是【哪一版】⇒ 不再"版本不确定"
@@ -1667,7 +1667,7 @@ build() {
         //   版本号是"确认装的是哪一版"的水印，**设置页底部也有一份**（SettingsTab:478）
         //   ⇒ 首页窄屏不显示不丢信息。
         Text(this.hdrSub())
-          .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+          .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
       }
       .alignItems(HorizontalAlign.Start)
       .layoutWeight(1)
@@ -1675,7 +1675,7 @@ build() {
       Row({ space: Space.xs }) {
       Text(this.dark ? '🌙' : '☀️')
         .fontSize(FontSize.lg).width(Layout.touchMin).height(Layout.touchMin).textAlign(TextAlign.Center)
-        .backgroundColor(this.theme().surface).borderRadius(Radius.full)
+        .backgroundColor(Skin.surfaceBg(this.theme().surface)).borderRadius(Radius.full)
         .shadow(Shadow.card)
         // ★ item ④：按下弹一下（1 → 1.08 → 1），松手弹回
         .scale({ x: this.darkPressed ? IconPress.scale : 1, y: this.darkPressed ? IconPress.scale : 1 })
@@ -1707,9 +1707,9 @@ build() {
       //   ① 徽标显示**当前**语言；② 只在「当前语言 ⇄ English」之间走，回程恢复原来那门语言。
       Text(this.langBadge())
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-        .fontColor(this.isEN() ? Accent.textOn(this.theme().isDark, this.accentColor()) : this.theme().inkSoft)
+        .fontColor(this.isEN() ? Accent.textOn(this.theme().isDark, this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
         .width(Layout.touchMin).height(Layout.touchMin).textAlign(TextAlign.Center)
-        .backgroundColor(this.theme().surface).borderRadius(Radius.full)
+        .backgroundColor(Skin.surfaceBg(this.theme().surface)).borderRadius(Radius.full)
         .shadow(Shadow.card)
         .margin({ start: LengthMetrics.vp(Space.xs) })
         .scale({ x: this.langPressed ? IconPress.scale : 1, y: this.langPressed ? IconPress.scale : 1 })
@@ -1770,7 +1770,7 @@ build() {
           //      不能判断方向与幅度（判据 305 明写了：像素测量证明不了视觉重心）。
           .offset({ y: -1 })
           .fontSize(FontSize.lg).width(Layout.touchMin).height(Layout.touchMin).textAlign(TextAlign.Center)
-          .backgroundColor(this.searchOpen ? Palette.primary : this.theme().surface)
+          .backgroundColor(this.searchOpen ? Palette.primary : Skin.surfaceBg(this.theme().surface))
           .borderRadius(Radius.full)
           .shadow(Shadow.card)
           .focusable(Tv.on())
@@ -1795,7 +1795,7 @@ build() {
           .accessibilityLevel('yes')
           .offset({ y: -1 })
           .fontSize(FontSize.lg).width(Layout.touchMin).height(Layout.touchMin).textAlign(TextAlign.Center)
-          .backgroundColor(this.chatOpen ? Palette.primary : this.theme().surface)
+          .backgroundColor(this.chatOpen ? Palette.primary : Skin.surfaceBg(this.theme().surface))
           .borderRadius(Radius.full)
           .shadow(Shadow.card)
           .focusable(Tv.on())
@@ -1843,13 +1843,13 @@ build() {
                  'Ещё {n} опыт до уровня', 'Ещё {n} опыта до уровня', 'Ещё {n} опыта до уровня'), this.langCode))
             .layoutWeight(1).maxLines(1).minFontSize(9).maxFontSize(FontSize.xxs)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
-            .fontSize(FontSize.xxs).fontColor(this.theme().inkSoft)
+            .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
           Text(Digits(this.levelPct() + '%', this.langCode))
             .fontSize(FontSize.xxs).fontColor(Accent.textOn(this.theme().isDark, this.accentColor())).fontWeight(FontWeight.Bold)
         }
         .width('100%')
         Stack({ alignContent: Alignment.Start }) {
-          Row().width('100%').height(4).backgroundColor(this.theme().line).borderRadius(Layout.hairline)
+          Row().width('100%').height(4).backgroundColor(Skin.lineColor(this.theme().line)).borderRadius(Layout.hairline)
           Row().width(this.levelPct() + '%').height(4).backgroundColor(this.accentColor()).borderRadius(Layout.hairline)
         }
         .width('100%').height(4)
@@ -1861,16 +1861,16 @@ build() {
           .width(19).height(19).textAlign(TextAlign.Center)
           .accessibilityLevel('no')
         Text(Digits(this.tn('{n} 天', '{n} d', this.streak, '{n} день', '{n} дня', '{n} дней'), this.langCode)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
-          .fontColor(this.streak > 0 ? Palette.amber : this.theme().inkFaint)
+          .fontColor(this.streak > 0 ? Palette.amber : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
       }
       .padding({ left: Space.tiny, right: Space.tiny, top: 4, bottom: 4 })
-      .backgroundColor(this.playedTodayAll ? '#1AF59E0B' : this.theme().surfaceAlt)
+      .backgroundColor(this.playedTodayAll ? '#1AF59E0B' : Skin.altBg(this.theme().surfaceAlt))
       .borderRadius(Radius.full)
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
     .margin({ left: Space.lg, right: Space.lg })
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
   }
@@ -1885,11 +1885,11 @@ build() {
     Row({ space: 4 }) {
       Text('One More')
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-        .fontColor(this.theme().ink)
+        .fontColor(Skin.inkColor(this.theme().ink))
         .layoutWeight(1)
       // ★ 2026-11-08：裸 String() ⇒ 阿语下是西文数字（同屏另有 ٣٥٥），过 Digits 统一
        Text(Digits(String(this.list().length), this.langCode) + this.t(' 款', this.list().length === 1 ? ' game' : ' games'))
-        .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+        .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
     }
     .width('100%')
     .padding({ left: Space.xs, right: Space.xs, top: Space.xxs, bottom: Space.xxs })
@@ -2035,10 +2035,10 @@ build() {
       Text('🎲').fontSize(FontSize.md).width(22).height(22).textAlign(TextAlign.Center)
         .accessibilityLevel('no')
       Text(this.t('随机来一局', 'Surprise me')).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-        .fontColor(this.theme().ink).maxLines(1)
+        .fontColor(Skin.inkColor(this.theme().ink)).maxLines(1)
       // ★★★ 2026-12-01 俄语真机：「Не выбрать? Доверьтесь удаче」硬裁在屏幕右缘。
       //   把 Blank() 换成副标题 layoutWeight(1) + 右对齐 + 省略号（同样视觉，但有宽可省）。
-      Text(this.t('挑不出来？交给运气', 'Can\'t decide? Let luck pick')).fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+      Text(this.t('挑不出来？交给运气', 'Can\'t decide? Let luck pick')).fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         .layoutWeight(1).textAlign(TextAlign.End).maxLines(1)
         .minFontSize(8).maxFontSize(FontSize.xxs)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -2047,7 +2047,7 @@ build() {
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
     .margin({ left: Space.lg, right: Space.lg, top: Space.xs })
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
     // ★★★ 2026-10-29（项目 F 阶段 2）：智慧屏焦点
@@ -2090,13 +2090,13 @@ build() {
         ? this.t('按喜好挑游戏', 'Pick by taste')
         : this.t('已选 {n} 个条件', '{n} filters on').replace('{n}', String(this.picked.length)))
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-        .fontColor(this.picked.length > 0 ? Accent.textOn(this.theme().isDark, this.accentColor()) : this.theme().ink)
+        .fontColor(this.picked.length > 0 ? Accent.textOn(this.theme().isDark, this.accentColor()) : Skin.inkColor(this.theme().ink))
       Blank()
       if (this.picked.length > 0) {
         Text(this.t('清空', 'Clear'))
-          .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+          .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           .padding({ left: Space.tiny, right: Space.tiny, top: 3, bottom: 3 })
-          .backgroundColor(this.theme().surfaceAlt)
+          .backgroundColor(Skin.altBg(this.theme().surfaceAlt))
           .borderRadius(Radius.full)
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'GT1718'; })
@@ -2118,12 +2118,12 @@ build() {
           })
       }
       Text(this.showFilter ? this.t('收起 ▲', 'Less ▲') : this.t('展开 ▼', 'More ▼'))
-        .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+        .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
     .margin({ left: Space.lg, right: Space.lg, top: Space.xs })
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
     .focusable(Tv.on())
@@ -2158,7 +2158,7 @@ build() {
       ForEach(tagsByGroup(), (grp: string) => {
         Column({ space: 6 }) {
           Text(L(grp, tagsIn(grp).length > 0 ? tagsIn(grp)[0].enGroup : grp))   // ★ 繁體走 toTrad
-            .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+            .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
             .width('100%')
           Flex({ wrap: FlexWrap.Wrap }) {
             ForEach(tagsIn(grp), (t: GameTag) => {
@@ -2199,7 +2199,7 @@ build() {
     //   ⇒ 给内容加底部 padding，让第 3 行能滚进视口。
     .constraintSize({ maxHeight: Math.max(60, Math.min(300, Bp.height - 160 - 117)) })
     .margin({ left: Space.lg, right: Space.lg, top: Space.xs })
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
     .scrollBar(BarState.Off)
@@ -2211,10 +2211,10 @@ build() {
     Text(t.icon + ' ' + L(t.label, t.enLabel) + ' ' + this.tagCountIn(t.id))   // ★ 繁體走 toTrad
       .fontSize(FontSize.xxs)
       .fontWeight(this.picked.indexOf(t.id) >= 0 ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.picked.indexOf(t.id) >= 0 ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
+      .fontColor(this.picked.indexOf(t.id) >= 0 ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
       .padding({ left: Space.sm, right: Space.sm, top: 5, bottom: 5 })
       .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(6), bottom: Space.xs })
-      .backgroundColor(this.picked.indexOf(t.id) >= 0 ? this.accentColor() : this.theme().surfaceAlt)
+      .backgroundColor(this.picked.indexOf(t.id) >= 0 ? this.accentColor() : Skin.altBg(this.theme().surfaceAlt))
       .borderRadius(Radius.full)
       .animation({ duration: Motion.fast, curve: Motion.spring() })
       .focusable(Tv.on())
@@ -2260,9 +2260,9 @@ build() {
     Text(TG(zh))
       .fontSize(FontSize.xs)
       .fontWeight(this.seg === s ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.seg === s ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
+      .fontColor(this.seg === s ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
       .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
-      .backgroundColor(this.seg === s ? this.accentColor() : this.theme().surface)
+      .backgroundColor(this.seg === s ? this.accentColor() : Skin.surfaceBg(this.theme().surface))
       .borderRadius(Radius.full)
       .shadow(Shadow.card)
       .animation({ duration: Motion.fast, curve: Motion.spring() })
@@ -2416,7 +2416,7 @@ build() {
       //   ⇒ 让「计数」成为**唯一可伸缩项**（layoutWeight + 单行省略），其余按钮永不被挤出屏幕。
       //   判据：可点区域优先于文案完整 —— 按钮少一个像素都点不准，计数截断只是少几个字。
       Text(this.countLabel())
-        .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint).minFontSize(8).maxFontSize(FontSize.xxs)
+        .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint))).minFontSize(8).maxFontSize(FontSize.xxs)
         .layoutWeight(1)
         .maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -2431,7 +2431,7 @@ build() {
       //   ⚠️ Bp.width 首帧可能是 0（EntryAbility 还没 update）⇒ 按「未知时显示」处理，避免先消失再出现的闪烁。
       if (Bp.width === 0 || Bp.width >= Bp.SM) {
         Text(this.tn('通关 {n} 局', 'Cleared {n}', this.totalSolved))
-          .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+          .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
       }
@@ -2455,10 +2455,10 @@ build() {
     Text(icon + ' ' + this.t(zh, en))
       .fontSize(FontSize.xxs)
       .fontWeight(this.viewMode === mode ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.viewMode === mode ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
+      .fontColor(this.viewMode === mode ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
       .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
-      .backgroundColor(this.viewMode === mode ? this.accentColor() : this.theme().surfaceAlt)
-      .border({ width: 1, color: this.viewMode === mode ? this.accentColor() : this.theme().line })
+      .backgroundColor(this.viewMode === mode ? this.accentColor() : Skin.altBg(this.theme().surfaceAlt))
+      .border({ width: 1, color: this.viewMode === mode ? this.accentColor() : Skin.lineColor(this.theme().line) })
       .borderRadius(Radius.full)
       .animation({ duration: Motion.fast, curve: Motion.spring() })
       .focusable(Tv.on())
@@ -2631,8 +2631,8 @@ build() {
           .fontWeight(i === this.azCurrent ? FontWeight.Bold : FontWeight.Normal)
           // 空组 → 最淡（置灰）；当前段 → 主题色；其余 → 次要色
           .fontColor(this.azCounts()[i] === 0
-            ? this.theme().lineSoft
-            : (i === this.azCurrent ? this.accentColor() : this.theme().inkFaint))
+            ? Skin.inkSoftColor(this.theme().inkFaint)
+            : (i === this.azCurrent ? this.accentColor() : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint))))
           // ★ 空组 `enabled(false)`：不可点、不参与触摸 —— 与"置灰"视觉配套
           .enabled(this.azCounts()[i] > 0)
           // ★★ 2026-10-13 真机 BUG 修复（奥森报「A-Z 后面的字母根本不显示」）：
@@ -2651,7 +2651,7 @@ build() {
           .textOverflow({ overflow: TextOverflow.Clip })
           .textAlign(TextAlign.Center)
           .borderRadius(Radius.xs)
-          .backgroundColor(i === this.azCurrent ? this.theme().surfaceAlt : Color.Transparent)
+          .backgroundColor(i === this.azCurrent ? Skin.altBg(this.theme().surfaceAlt) : Color.Transparent)
           .animation({ duration: Motion.fast, curve: Motion.spring() })
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'GT2251'; })
@@ -2683,14 +2683,14 @@ build() {
           .fontSize(9)
           .fontWeight((i0 + 14) === this.azCurrent ? FontWeight.Bold : FontWeight.Normal)
           .fontColor(this.azCounts()[i0 + 14] === 0
-            ? this.theme().lineSoft
-            : ((i0 + 14) === this.azCurrent ? this.accentColor() : this.theme().inkFaint))
+            ? Skin.inkSoftColor(this.theme().inkFaint)
+            : ((i0 + 14) === this.azCurrent ? this.accentColor() : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint))))
           .enabled(this.azCounts()[i0 + 14] > 0)
           .width(18).height(11).maxLines(1)
           .textOverflow({ overflow: TextOverflow.Clip })
           .textAlign(TextAlign.Center)
           .borderRadius(Radius.xs)
-          .backgroundColor((i0 + 14) === this.azCurrent ? this.theme().surfaceAlt : Color.Transparent)
+          .backgroundColor((i0 + 14) === this.azCurrent ? Skin.altBg(this.theme().surfaceAlt) : Color.Transparent)
           .animation({ duration: Motion.fast, curve: Motion.spring() })
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'GT2275-' + letter; })
@@ -2735,7 +2735,7 @@ build() {
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
         .fontColor(Accent.textOn(this.theme().isDark, this.accentColor()))
       Text(this.tn('{n} 款', '{n} games', count, '{n} игра', '{n} игры', '{n} игр'))
-        .fontSize(FontSize.micro).fontColor(this.theme().inkFaint)
+        .fontSize(FontSize.micro).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
     }
     .width('100%')
     .padding({ left: Space.lg, right: Space.lg, top: Space.xs, bottom: Space.xxs })
@@ -2768,11 +2768,11 @@ build() {
       Column({ space: 2 }) {
         Text(this.azZhName(m))
           .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-          .fontColor(this.theme().ink)
+          .fontColor(Skin.inkColor(this.theme().ink))
           .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
         Text(this.azEnName(m))
-          .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+          .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
       }
@@ -2784,7 +2784,7 @@ build() {
           Text('🔥').fontSize(FontSize.micro)
             .width(12).height(14).textAlign(TextAlign.Center)
             .accessibilityLevel('no')
-          Text(Digits(String(ProgressStore.streakOf(m.id)), this.langCode)).fontSize(FontSize.micro).fontColor(this.theme().inkSoft)
+          Text(Digits(String(ProgressStore.streakOf(m.id)), this.langCode)).fontSize(FontSize.micro).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
         }
       }
     }
@@ -2829,13 +2829,13 @@ build() {
   searchBar() {
     Column() {
       Row({ space: Space.xs }) {
-        Text('🔍').fontSize(FontSize.sm).fontColor(this.theme().inkFaint).width(19).height(19).textAlign(TextAlign.Center)
+        Text('🔍').fontSize(FontSize.sm).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint))).width(19).height(19).textAlign(TextAlign.Center)
         TextInput({ text: this.searchText, placeholder: this.t('搜游戏名或玩法', 'Search games') })
           .layoutWeight(1)
           .height(Cell.of(38))
           .fontSize(FontSize.sm)
           .backgroundColor(Color.Transparent)
-          .placeholderColor(this.theme().inkFaint)
+          .placeholderColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           .onChange((v: string) => {
             this.setSearch(v, false);
           })
@@ -2850,7 +2850,7 @@ build() {
           })
         if (this.searchText.length > 0) {
           Text('✕')
-            .fontSize(FontSize.sm).fontColor(this.theme().inkFaint)
+            .fontSize(FontSize.sm).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
             .width(Cell.of(32)).height(Cell.of(32)).textAlign(TextAlign.Center)
             .focusable(Tv.on())
             .onFocus(() => { this.tvFocus = 'GT2398'; })
@@ -2872,7 +2872,7 @@ build() {
       }
       .width('100%')
       .padding({ left: Space.md, right: Space.xs })
-      .backgroundColor(this.theme().surface)
+      .backgroundColor(Skin.surfaceBg(this.theme().surface))
       .borderRadius(Radius.full)
       .shadow(Shadow.card)
     }
@@ -2895,7 +2895,7 @@ build() {
         TextInput({ text: $$this.chatText, placeholder: this.t('想玩点什么样的？', "What's your mood?") })
           .layoutWeight(1)
           .fontSize(FontSize.sm)
-          .backgroundColor(this.theme().surface)
+          .backgroundColor(Skin.surfaceBg(this.theme().surface))
           .borderRadius(Radius.md)
           .onChange((v: string) => { this.chatText = v; })
           .onSubmit(() => { this.askChat(); })
@@ -2926,7 +2926,7 @@ build() {
 
       if (this.chatAnswer.length > 0) {
         Text(this.chatAnswer)
-          .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
+          .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           .width('100%').textAlign(TextAlign.Start).maxLines(2)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
       }
@@ -2941,16 +2941,16 @@ build() {
           }
           Column({ space: 1 }) {
             Text(displayName(p.game))
-              .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme().ink)
+              .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Skin.inkColor(this.theme().ink))
               .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
-            Text(p.why).fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+            Text(p.why).fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
               .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
           }
           .alignItems(HorizontalAlign.Start).layoutWeight(1)
-          Text(this.rtl() ? '‹' : '›').fontSize(FontSize.lg).fontColor(this.theme().inkFaint)
+          Text(this.rtl() ? '‹' : '›').fontSize(FontSize.lg).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         }
         .width('100%').padding(Space.sm)
-        .backgroundColor(this.theme().surface).borderRadius(Radius.md)
+        .backgroundColor(Skin.surfaceBg(this.theme().surface)).borderRadius(Radius.md)
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'GT2468'; })
         .onBlur(() => { if (this.tvFocus === 'GT2468') { this.tvFocus = ''; } })
@@ -2975,7 +2975,7 @@ build() {
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.lg)
     .shadow(Shadow.card)
   }
@@ -2988,9 +2988,9 @@ build() {
         .fontSize(FontSize.hero)
       Text(this.emptyTitle())
         .fontSize(FontSize.md).fontWeight(FontWeight.Bold)
-        .fontColor(this.theme().ink)
+        .fontColor(Skin.inkColor(this.theme().ink))
       Text(this.emptyHint())
-        .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
+        .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         .textAlign(TextAlign.Center)
     }
     .width('100%')

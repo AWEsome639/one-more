@@ -105,4 +105,29 @@ export class Skin {
     if (Skin.isDarkBg(themeBg)) { return themeBg; }
     return Skin.def().surface;
   }
+
+  static surfaceBg(themeSurface: string): string {
+    if (Skin.isDarkBg(themeSurface)) { return themeSurface; }
+    return Skin.def().surface;
+  }
+
+  static altBg(themeAlt: string): string {
+    if (Skin.isDarkBg(themeAlt)) { return themeAlt; }
+    return Skin.def().bg;
+  }
+
+  static inkColor(themeInk: string): string {
+    if (Skin.isDarkBg(themeInk)) { return Skin.def().ink; }
+    return themeInk;
+  }
+
+  static inkSoftColor(themeInk: string): string {
+    if (Skin.isDarkBg(themeInk)) { return Skin.def().inkSoft; }
+    return themeInk;
+  }
+
+  static lineColor(themeLine: string): string {
+    if (Skin.isDarkBg(themeLine)) { return Skin.def().line; }
+    return themeLine;
+  }
 }

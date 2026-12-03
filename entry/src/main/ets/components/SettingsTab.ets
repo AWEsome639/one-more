@@ -325,15 +325,15 @@ export struct SettingsTab {
           .accessibilityLevel('no')
         Column({ space: 2 }) {
           Text(this.t('在 GitHub 上标星', 'Star it on GitHub'))
-            .fontSize(FontSize.sm).fontColor(this.theme().ink).fontWeight(FontWeight.Medium)
+            .fontSize(FontSize.sm).fontColor(Skin.inkColor(this.theme().ink)).fontWeight(FontWeight.Medium)
           Text(this.t('喜欢的话给它一颗星 · 开源、无广告、不采集',
                       'Enjoying it? Give it a star · open source, no ads, no tracking'))
-            .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+            .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
             .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
         }
         .alignItems(HorizontalAlign.Start)
         .layoutWeight(1)
-        Text('↗').fontSize(FontSize.sm).fontColor(this.theme().inkFaint)
+        Text('↗').fontSize(FontSize.sm).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           .accessibilityLevel('no')
       }
       .width('100%')
@@ -348,7 +348,7 @@ export struct SettingsTab {
     }
     .width('100%')
     .padding(Space.md)
-    .backgroundColor(this.theme().surfaceAlt)
+    .backgroundColor(Skin.altBg(this.theme().surfaceAlt))
     .borderRadius(Radius.lg)
     .margin({ top: Space.sm })
     .focusable(Tv.on())
@@ -440,17 +440,17 @@ build() {
             .accessibilityLevel('no')
           Column({ space: 2 }) {
             Text(this.t('局域网对战', 'LAN Play')).fontSize(FontSize.sm)
-              .fontWeight(FontWeight.Bold).fontColor(this.theme().ink)
+              .fontWeight(FontWeight.Bold).fontColor(Skin.inkColor(this.theme().ink))
             Text(this.t('同一 Wi-Fi 下两台设备直接对局，没有服务器',
                         'Two devices on the same Wi-Fi. No server.'))
-              .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+              .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           }
           .alignItems(HorizontalAlign.Start).layoutWeight(1)
-          Text(this.rtl() ? '‹' : '›').fontSize(FontSize.lg).fontColor(this.theme().inkFaint)
+          Text(this.rtl() ? '‹' : '›').fontSize(FontSize.lg).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
             .accessibilityLevel('no')
         }
         .width('100%').height(64).padding(Space.md)   // ★ 判据 1757 试修：显式高度，防嵌套 Column 塌陷
-        .backgroundColor(this.theme().surface).borderRadius(Radius.md).shadow(Shadow.card)
+        .backgroundColor(Skin.surfaceBg(this.theme().surface)).borderRadius(Radius.md).shadow(Shadow.card)
         .focusable(Tv.on())
         .onFocus(() => { this.tvFocus = 'S400'; })
         .onBlur(() => { if (this.tvFocus === 'S400') { this.tvFocus = ''; } })
@@ -501,7 +501,7 @@ build() {
             .width('100%')
             .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
             .margin({ left: Space.lg, right: Space.lg })
-            .backgroundColor(this.theme().surfaceAlt)
+            .backgroundColor(Skin.altBg(this.theme().surfaceAlt))
             .borderRadius(Radius.sm)
         }
         this.sectionTitle(TG('数据'), 'Your data')
@@ -551,7 +551,7 @@ build() {
         Text('One More · ' + this.tn('{n} 款小游戏，不用联网也能玩', '{n} mini games, playable offline', GAMES.length,
           '{n} мини-игра без интернета', '{n} мини-игры без интернета', '{n} мини-игр без интернета'))
           .fontSize(FontSize.xxs)
-          .fontColor(this.theme().inkFaint)
+          .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           .width('100%')
           .textAlign(TextAlign.Center)
           .margin({ top: Space.lg, bottom: Space.xxxl })
@@ -588,10 +588,10 @@ build() {
       Text(this.t('设置', 'Settings'))
         .fontSize(FontSize.xxl)
         .fontWeight(FontWeight.Bold)
-        .fontColor(this.theme().ink)
+        .fontColor(Skin.inkColor(this.theme().ink))
       Text(this.t('调成你顺手的样子，随时都能改', 'Make it yours — change anytime'))
         .fontSize(FontSize.xxs)
-        .fontColor(this.theme().inkFaint)
+        .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
     }
     .alignItems(HorizontalAlign.Start)
     .width('100%')
@@ -617,7 +617,7 @@ build() {
       Text(this.t(zh, en))
         .fontSize(FontSize.sm)
         .fontWeight(FontWeight.Bold)
-        .fontColor(this.theme().inkSoft)
+        .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
     }
     .width('100%')
     .padding({ left: Space.lg, right: Space.lg, top: Space.md })
@@ -640,10 +640,10 @@ build() {
         Text(this.t(cfg.zh, cfg.en))
           .fontSize(FontSize.md)
           .fontWeight(FontWeight.Medium)
-          .fontColor(this.theme().ink)
+          .fontColor(Skin.inkColor(this.theme().ink))
         Text(this.t(cfg.subZh, cfg.subEn))
           .fontSize(FontSize.xxs)
-          .fontColor(this.theme().inkFaint)
+          .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
       }
@@ -677,7 +677,7 @@ build() {
     .width('100%')
     .padding(Space.md)
     .margin({ left: Space.lg, right: Space.lg })
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
   }
@@ -693,9 +693,9 @@ build() {
           .accessibilityLevel('no')
         Column({ space: 2 }) {
           Text(this.t('语言', 'Language')).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-            .fontColor(this.theme().ink)
+            .fontColor(Skin.inkColor(this.theme().ink))
           Text(this.t('切换后界面立刻变，游戏名也会跟着换', 'Switches instantly, game names too'))
-            .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+            .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         }
         .alignItems(HorizontalAlign.Start)
         .layoutWeight(1)
@@ -711,7 +711,7 @@ build() {
     }
     .width('100%')
     .padding(Space.md)
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
   }
@@ -721,11 +721,11 @@ build() {
     Text(label)
       .fontSize(FontSize.xs)
       .fontWeight(this.lang === code ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.lang === code ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
+      .fontColor(this.lang === code ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
       .textAlign(TextAlign.Center)
       .padding({ left: Space.md, right: Space.md, top: Space.tiny, bottom: Space.tiny })
       .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(6), bottom: Space.xs })
-      .backgroundColor(this.lang === code ? this.accentColor() : this.theme().surfaceAlt)
+      .backgroundColor(this.lang === code ? this.accentColor() : Skin.altBg(this.theme().surfaceAlt))
       .borderRadius(Radius.full)
       .animation({ duration: Motion.fast, curve: Motion.spring() })
       .focusable(Tv.on())
@@ -761,9 +761,9 @@ build() {
           .accessibilityLevel('no')
       Column({ space: 2 }) {
           Text(this.t('外观模式', 'Theme')).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-            .fontColor(this.theme().ink)
+            .fontColor(Skin.inkColor(this.theme().ink))
           Text(this.modeSub())
-            .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+            .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         }
         .alignItems(HorizontalAlign.Start)
         .layoutWeight(1)
@@ -786,7 +786,7 @@ build() {
     }
     .width('100%')
     .padding(Space.md)
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
   }
@@ -807,9 +807,9 @@ build() {
             .accessibilityLevel('no')
           Column({ space: 2 }) {
             Text(this.t('反馈与关于', 'Feedback & about'))
-              .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(this.theme().ink)
+              .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
             Text(this.t('有问题、想加游戏、发现 bug —— 写信给我', 'Bugs, ideas, new games — write to me'))
-              .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
+              .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           }
           .alignItems(HorizontalAlign.Start).layoutWeight(1)
         }
@@ -824,12 +824,12 @@ build() {
           Text(About.SHAJIA_EMAIL)
             .minFontSize(9)
             .maxFontSize(FontSize.sm)
-            .fontSize(FontSize.sm).fontColor(this.theme().inkSoft).layoutWeight(1)
+            .fontSize(FontSize.sm).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft))).layoutWeight(1)
             .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
           Text(this.t('复制', 'Copy'))
-            .fontSize(FontSize.xs).fontColor(Accent.inkOn(this.theme().inkFaint))
+            .fontSize(FontSize.xs).fontColor(Accent.inkOn(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint))))
             .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
-            .backgroundColor(this.theme().inkFaint).borderRadius(Radius.full)
+            .backgroundColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint))).borderRadius(Radius.full)
             .focusable(Tv.on())
             .onFocus(() => { this.tvFocus = 'S720'; })
             .onBlur(() => { if (this.tvFocus === 'S720') { this.tvFocus = ''; } })
@@ -855,7 +855,7 @@ build() {
           //   ⇒ 加 minFontSize/maxFontSize（与游戏卡副标题同一套机制）：先缩字号，真缩不下才省略
           .minFontSize(9)
           .maxFontSize(FontSize.sm)
-            .fontSize(FontSize.sm).fontColor(this.theme().inkSoft).layoutWeight(1)
+            .fontSize(FontSize.sm).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft))).layoutWeight(1)
             .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
           Text(this.t('复制', 'Copy'))
             .fontSize(FontSize.xs).fontColor(Accent.inkOn(this.accentColor()))
@@ -884,14 +884,14 @@ build() {
         }
 
         // ★ 2026-10-13 AGC 上架【硬要求】：应用内必须有隐私政策入口
-        Divider().color(this.theme().line).margin({ top: Space.xs, bottom: Space.xs })
+        Divider().color(Skin.lineColor(this.theme().line)).margin({ top: Space.xs, bottom: Space.xs })
 
         Row({ space: Space.sm }) {
           Text('🔒').fontSize(FontSize.md).width(IconSize.of(FontSize.md)).height(IconSize.of(FontSize.md)).textAlign(TextAlign.Center)
             .accessibilityLevel('no')
           Text(this.t(About.PRIVACY_TITLE_CN, About.PRIVACY_TITLE_EN))
-            .fontSize(FontSize.sm).fontColor(this.theme().ink).layoutWeight(1)
-          Text(this.rtl() ? '‹' : '›').fontSize(FontSize.md).fontColor(this.theme().inkFaint)
+            .fontSize(FontSize.sm).fontColor(Skin.inkColor(this.theme().ink)).layoutWeight(1)
+          Text(this.rtl() ? '‹' : '›').fontSize(FontSize.md).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
             .accessibilityLevel('no')
         }
         .width('100%')
@@ -913,14 +913,14 @@ build() {
         })
 
         Text(this.t('不收集任何信息 · 记录只在你手机里', 'No data collected · Everything stays on your device'))
-          .fontSize(FontSize.micro).fontColor(this.theme().inkFaint)
+          .fontSize(FontSize.micro).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
 
         Text(this.t('作者 ', 'By ') + About.AUTHOR_CN + ' · v' + About.VERSION + ' · ' + About.YEAR)
-          .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
+          .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
       }
       .width('100%')
       .padding(Space.md)
-      .backgroundColor(this.theme().surface)
+      .backgroundColor(Skin.surfaceBg(this.theme().surface))
       .borderRadius(Radius.lg)
       .margin({ bottom: Space.md })
   }
@@ -940,12 +940,12 @@ build() {
         .minFontSize(9).maxFontSize(FontSize.sm).maxLines(1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
         .fontWeight(this.mode === m ? FontWeight.Bold : FontWeight.Normal)
-        .fontColor(this.mode === m ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
+        .fontColor(this.mode === m ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
     }
     .layoutWeight(1)
     .justifyContent(FlexAlign.Center)
     .padding({ left: Space.xxs, right: Space.xxs, top: Space.tiny, bottom: Space.tiny })
-    .backgroundColor(this.mode === m ? this.accentColor() : this.theme().surfaceAlt)
+    .backgroundColor(this.mode === m ? this.accentColor() : Skin.altBg(this.theme().surfaceAlt))
     .borderRadius(Radius.full)
     .animation({ duration: Motion.fast, curve: Motion.spring() })
     .focusable(Tv.on())
@@ -1026,20 +1026,20 @@ build() {
     Column({ space: 6 }) {
       Row() {
         Text(this.t('🔍 难度自证', '🔍 Difficulty check'))
-          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme().ink)
+          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Skin.inkColor(this.theme().ink))
         Blank()
         Text(this.tn('{n} 款已记录', '{n} games logged', GameDiff.readLog().length))
-          .fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+          .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
       }
       .width('100%')
 
       Text(this.t('进过的游戏会记在这里 —— 看"实际"一列是否随难度变化',
                   'Games you have opened show up here. Watch the "actual" column change with difficulty.'))
-        .fontSize(FontSize.micro).fontColor(this.theme().inkFaint)
+        .fontSize(FontSize.micro).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
 
       ForEach(GameDiff.readLog().slice(-8), (line: string) => {
         Row({ space: Space.sm }) {
-          Text(this.logName(line)).fontSize(FontSize.xxs).fontColor(this.theme().ink)
+          Text(this.logName(line)).fontSize(FontSize.xxs).fontColor(Skin.inkColor(this.theme().ink))
             .layoutWeight(1).maxLines(1)
             // ★ 2026-10-14 同类全扫：maxLines(1) 必须配 textOverflow，否则溢出会被硬切
             .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -1050,7 +1050,7 @@ build() {
       }, (line: string) => line)
     }
     .width('100%').padding(Space.md)
-    .backgroundColor(this.theme().surface).borderRadius(Radius.md).shadow(Shadow.card)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface)).borderRadius(Radius.md).shadow(Shadow.card)
   }
 
   private logName(line: string): string {
@@ -1112,9 +1112,9 @@ build() {
           .textAlign(TextAlign.Center)
         Column({ space: 2 }) {
           Text(this.t('皮肤', 'Skin'))
-            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(this.theme().ink)
+            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
           Text(this.t('棋盘、卡片、背景的整体材质', 'Material for boards, cards and background'))
-            .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
+            .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
             .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
         }
         .alignItems(HorizontalAlign.Start).layoutWeight(1)
@@ -1131,7 +1131,7 @@ build() {
               .border({ width: Skin.current() === d.id ? 3 : 1, color: Skin.current() === d.id ? Palette.primary : d.line })
             Text(this.t(d.nameZh, d.nameEn))
               .fontSize(FontSize.xxs)
-              .fontColor(this.theme().inkSoft)
+              .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
           }
           .width('31%')
           .padding({ top: Space.xs, bottom: Space.xs })
@@ -1148,7 +1148,7 @@ build() {
     .width('100%')
     .alignItems(HorizontalAlign.Start)
     .padding(Space.md)
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.lg)
     .shadow(Shadow.card)
   }
@@ -1171,9 +1171,9 @@ build() {
         //     色板 `ForEach(ACCENTS)` 一直都在（1173 行那次 grep 漏看），不是"丢失"。
         Column({ space: 2 }) {
           Text(this.t('主题色', 'Accent colour'))
-            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(this.theme().ink)
+            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
           Text(this.t('按钮和高亮都跟着换成这个颜色', 'Buttons and highlights follow this colour'))
-            .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
+            .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
             .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
         }
         .alignItems(HorizontalAlign.Start).layoutWeight(1)
@@ -1192,7 +1192,7 @@ build() {
       Row({ space: Space.sm }) {
         Text(this.accentName())
           .fontSize(FontSize.xxs)
-          .fontColor(this.theme().inkFaint)
+          .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         Blank()
         Text(this.t('开始 ›', 'Start ›'))
           .fontSize(FontSize.xs)
@@ -1209,7 +1209,7 @@ build() {
     .width('100%')
     .padding(Space.md)
     .margin({ left: Space.lg, right: Space.lg })
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
   }
@@ -1234,9 +1234,9 @@ build() {
             .accessibilityLevel('no')
           Column({ space: 2 }) {
             Text(this.t('界面模式', 'Layout scale'))
-              .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(this.theme().ink)
+              .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
             Text(this.t('字大还是紧凑，一按就变', 'Bigger text or denser — one tap'))
-              .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
+              .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           }
           .alignItems(HorizontalAlign.Start).layoutWeight(1)
         }
@@ -1255,7 +1255,7 @@ build() {
                 Text(this.t(UiModeMgr.labelOf(m), UiModeMgr.labelEnOf(m)))
                   .fontSize(FontSize.sm)
                   .fontWeight(this.uiMode === m ? FontWeight.Bold : FontWeight.Normal)
-                  .fontColor(this.uiMode === m ? Accent.inkOn(this.accentColor()) : this.theme().inkSoft)
+                  .fontColor(this.uiMode === m ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
                 if (this.uiMode === m) {
                   Text('✓')
                     .accessibilityLevel('no')
@@ -1266,15 +1266,15 @@ build() {
               }
               Text(this.t(UiModeMgr.descOf(m), UiModeMgr.descEnOf(m)))
                 .fontSize(FontSize.micro)
-                .fontColor(this.uiMode === m ? Accent.inkOn(this.accentColor()) : this.theme().inkFaint)
+                .fontColor(this.uiMode === m ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
                 .maxLines(1)
                 // ★ 2026-10-14 同类全扫：maxLines(1) 必须配 textOverflow，否则溢出会被硬切
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
             }
             .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
             .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(Space.sm), bottom: Space.xs })   // ★ Flex wrap 靠 margin 拉开间距
-            .backgroundColor(this.uiMode === m ? this.accentColor() : this.theme().surfaceAlt)
-            .border({ width: 1, color: this.uiMode === m ? this.accentColor() : this.theme().line })
+            .backgroundColor(this.uiMode === m ? this.accentColor() : Skin.altBg(this.theme().surfaceAlt))
+            .border({ width: 1, color: this.uiMode === m ? this.accentColor() : Skin.lineColor(this.theme().line) })
             .borderRadius(Radius.md)
             .focusable(Tv.on())
             .onFocus(() => { this.tvFocus = 'S979'; })
@@ -1299,7 +1299,7 @@ build() {
       }
       .width('100%')
       .padding(Space.md)
-      .backgroundColor(this.theme().surface)
+      .backgroundColor(Skin.surfaceBg(this.theme().surface))
       .borderRadius(Radius.lg)
       .margin({ bottom: Space.md })
   }
@@ -1324,8 +1324,8 @@ build() {
           // ★ 2026-11-29（视觉审计 #20）：'跟随系统' 原来和 '靛蓝' 几乎同色。
           //   上深下浅双色圆 = 「随系统变」，不与任何纯色重复。
           Column() {
-            Row().width('100%').height('50%').backgroundColor(this.theme().ink)
-            Row().width('100%').height('50%').backgroundColor(this.theme().lineSoft)
+            Row().width('100%').height('50%').backgroundColor(Skin.inkColor(this.theme().ink))
+            Row().width('100%').height('50%').backgroundColor(Skin.inkSoftColor(this.theme().inkFaint))
           }
           .width(Space.xxl)
           .height(Space.xxl)
@@ -1333,7 +1333,7 @@ build() {
           .borderRadius(Radius.full)
           .clip(true)
           .borderWidth(this.isAccent(o.id) ? 3 : 0)
-          .borderColor(this.theme().ink)
+          .borderColor(Skin.inkColor(this.theme().ink))
         } else {
           Row()
             .width(Space.xxl)
@@ -1343,14 +1343,14 @@ build() {
             .backgroundColor(Accent.color(o.id))
             .borderRadius(Radius.full)
             .borderWidth(this.isAccent(o.id) ? 3 : 0)
-            .borderColor(this.theme().ink)
+            .borderColor(Skin.inkColor(this.theme().ink))
         }
         if (this.isAccent(o.id)) {
           Text('✓')
             .accessibilityLevel('no')
             .fontSize(FontSize.md)
             .fontWeight(FontWeight.Bold)
-            .fontColor(o.id === 'system' ? this.theme().ink : Accent.inkOn(o.hex))
+            .fontColor(o.id === 'system' ? Skin.inkColor(this.theme().ink) : Accent.inkOn(o.hex))
         }
       }
       .scale({
@@ -1372,7 +1372,7 @@ build() {
         //   ⚠️ 同样**本机验不到**（853vp ⇒ 条件恒 false），是按下表推算的（见报告 §4）。
         .maxLines(Bp.width < 420 && this.uiMode === 'elder' ? 2 : 1)
         .textOverflow({ overflow: TextOverflow.Ellipsis })
-        .fontColor(this.isAccent(o.id) ? this.theme().ink : this.theme().inkFaint)
+        .fontColor(this.isAccent(o.id) ? Skin.inkColor(this.theme().ink) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
     }
     // ★★★ 判据 1829：**色块必须"固定尺寸 + 不参与压缩"**。
     //   23% 是"四列一行"的宽度基准；`flexShrink(0)` 保证 Flex 换行时它不会被压成椭圆/细条
@@ -1435,12 +1435,12 @@ build() {
       Text(this.t('一共玩了', 'Played') + ' ' + this.tn('{n} 局', '{n} games', this.totalPlays, '{n} партия', '{n} партии', '{n} партий')
            + ' · ' + this.tn('{n} 分钟', '{n} min', this.playedMinutes()))
         .fontSize(FontSize.xxs)
-        .fontColor(this.theme().inkFaint)
+        .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
     }
     .width('100%')
     .padding(Space.md)
     .margin({ left: Space.lg, right: Space.lg })
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
   }
@@ -1464,17 +1464,17 @@ build() {
         Text(cfg.icon).fontSize(FontSize.sm)
         Text(this.t(cfg.zh, cfg.en))
           .fontSize(FontSize.xxs)
-          .fontColor(this.theme().inkFaint)
+          .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
       }
       Text(this.statValue(cfg.kind, cfg.num))
         .fontSize(FontSize.xl)
         .fontWeight(FontWeight.Bold)
-        .fontColor(this.theme().ink)
+        .fontColor(Skin.inkColor(this.theme().ink))
     }
     .alignItems(HorizontalAlign.Start)
     .layoutWeight(1)
     .padding(Space.sm)
-    .backgroundColor(this.theme().surfaceAlt)
+    .backgroundColor(Skin.altBg(this.theme().surfaceAlt))
     .borderRadius(Radius.sm)
   }
 
@@ -1491,10 +1491,10 @@ build() {
         Text(this.t(cfg.zh, cfg.en))
           .fontSize(FontSize.md)
           .fontWeight(FontWeight.Medium)
-          .fontColor(cfg.danger ? Palette.danger : this.theme().ink)
+          .fontColor(cfg.danger ? Palette.danger : Skin.inkColor(this.theme().ink))
         Text(this.t(cfg.subZh, cfg.subEn))
           .fontSize(FontSize.xxs)
-          .fontColor(this.theme().inkFaint)
+          .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
       }
       .alignItems(HorizontalAlign.Start)
       .layoutWeight(1)
@@ -1502,12 +1502,12 @@ build() {
       Text(this.rtl() ? '‹' : '›')
         .accessibilityLevel('no')
         .fontSize(FontSize.xl)
-        .fontColor(this.theme().inkFaint)
+        .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
     }
     .width('100%')
     .padding(Space.md)
     .margin({ left: Space.lg, right: Space.lg })
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
     // ★★★ 2026-10-19 全面自查 A6：这一处 navRow 被【6 个入口】复用（隐私政策 / 局域网 /
@@ -1551,16 +1551,16 @@ build() {
       Text(this.t('等级、通关记录、玩过的游戏、收藏和统计都会归零，删了就找不回来了。',
                  'Level, clears, played games, saves and stats all go back to zero. This cannot be undone.'))
         .fontSize(FontSize.xxs)
-        .fontColor(this.theme().inkSoft)
+        .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
 
       Row({ space: Space.sm }) {
         Text(this.t('再想想', 'Not now'))
           .fontSize(FontSize.sm)
-          .fontColor(this.theme().inkSoft)
+          .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
           .textAlign(TextAlign.Center)
           .layoutWeight(1)
           .padding({ top: Space.sm, bottom: Space.sm })
-          .backgroundColor(this.theme().surface)
+          .backgroundColor(Skin.surfaceBg(this.theme().surface))
           .borderRadius(Radius.sm)
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'S1226'; })
@@ -1607,7 +1607,7 @@ build() {
     .width('100%')
     .padding(Space.md)
     .margin({ left: Space.lg, right: Space.lg })
-    .backgroundColor(this.theme().surfaceAlt)
+    .backgroundColor(Skin.altBg(this.theme().surfaceAlt))
     .borderRadius(Radius.md)
   }
 
@@ -1626,10 +1626,10 @@ build() {
           Text('One More')
             .fontSize(FontSize.lg)
             .fontWeight(FontWeight.Bold)
-            .fontColor(this.theme().ink)
+            .fontColor(Skin.inkColor(this.theme().ink))
           Text('v' + APP_VERSION + ' · ' + this.tn('共 {n} 款游戏', '{n} games in total', GAMES.length) + '  ·  ' + BUILD_TAG)
             .fontSize(FontSize.xxs)
-            .fontColor(this.theme().inkFaint)
+            .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         }
         .alignItems(HorizontalAlign.Start)
         .layoutWeight(1)
@@ -1664,7 +1664,7 @@ build() {
     .width('100%')
     .padding(Space.md)
     .margin({ left: Space.lg, right: Space.lg })
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
   }
@@ -1681,10 +1681,10 @@ build() {
         Text(this.t(cfg.zh, cfg.en))
           .fontSize(FontSize.sm)
           .fontWeight(FontWeight.Medium)
-          .fontColor(this.theme().ink)
+          .fontColor(Skin.inkColor(this.theme().ink))
         Text(this.t(cfg.subZh, cfg.subEn))
           .fontSize(FontSize.xxs)
-          .fontColor(this.theme().inkFaint)
+          .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
       }
       .alignItems(HorizontalAlign.Start)
       .layoutWeight(1)
@@ -1761,12 +1761,12 @@ export struct AiDiagCard {
   row(zh: string, en: string, value: string) {
     Row({ space: Space.sm }) {
       Text(this.t(zh, en))
-        .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
+        .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         .width(AiDiagCard.LABEL_W)
         .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
         .flexShrink(0)
       Text(value)
-        .fontSize(FontSize.xs).fontColor(this.theme().ink)
+        .fontSize(FontSize.xs).fontColor(Skin.inkColor(this.theme().ink))
         .fontWeight(FontWeight.Medium)
         .layoutWeight(1)
         .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -1788,9 +1788,9 @@ export struct AiDiagCard {
           .flexShrink(0)
         Column({ space: 2 }) {
           Text(this.t('AI 诊断', 'AI diagnostics'))
-            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(this.theme().ink)
+            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
           Text(this.t('点一下刷新', 'Tap to refresh'))
-            .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
+            .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
         }
         .alignItems(HorizontalAlign.Start).layoutWeight(1)
       }
@@ -1804,7 +1804,7 @@ export struct AiDiagCard {
       // 失败态才显示的自愈提示
       if (!this.readyV) {
         Text(this.t('装好系统模型后，点这里重试', 'After installing the system model, tap here to retry'))
-          .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
+          .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           .width('100%').maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
       }
       Row({ space: Space.sm }) {
@@ -1823,7 +1823,7 @@ export struct AiDiagCard {
     .width('100%')
     .padding(Space.md)
     .margin({ left: Space.lg, right: Space.lg })
-    .backgroundColor(this.theme().surface)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
     .accessibilityGroup(true)
