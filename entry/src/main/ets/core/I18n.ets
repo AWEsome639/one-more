@@ -798,7 +798,7 @@ export function gameTagline(id: string, zh: string, en: string): string {
 const GAME_NAME: Record<string, Record<string, string>> = {
   "shogi": { "ja": "将棋", "ko": "쇼기", "fr": "Shogi", "de": "Shogi", "es": "Shogi", "ru": "Сёги", "ar": "شوغي", "pt": "Shogi", "it": "Shogi" },
 
-  "chinese_checkers": { "ja": "中国チェッカー", "ko": "중국 체커", "fr": "Dames chinoises", "de": "Chinesische Dame", "es": "Damas chinas", "ru": "Китайские шашки", "ar": "الضامة الصينية", "pt": "Damas chinesas", "it": "Dama cinese" },
+  "chinese_checkers": { "ja": "中国チェッカー", "ko": "중국 체커", "fr": "Dames chinoises", "de": "Chin. Dame", "es": "Damas chinas", "ru": "Китайские шашки", "ar": "الضامة الصينية", "pt": "Damas chinesas", "it": "Dama cinese" },
 
   "junqi": { "ja": "軍棋", "ko": "군기", "fr": "Junqi", "de": "Junqi", "es": "Junqi", "ru": "Цзюньци", "ar": "جون تشي", "pt": "Junqi", "it": "Junqi" },
 
