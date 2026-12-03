@@ -77,6 +77,7 @@ import { GCategoryFluency } from '../games/GCategoryFluency';
 import { GChainReaction } from '../games/GChainReaction';
 import { GChalkAndTalk } from '../games/GChalkAndTalk';
 import { GChangeBlindness } from '../games/GChangeBlindness';
+import { GShogi } from '../games/GShogi';
 import { GChineseCheckers } from '../games/GChineseCheckers';
 import { GJungqi } from '../games/GJunqi';
 import { GDraughts } from '../games/GDraughts';
@@ -1584,6 +1585,12 @@ struct GameHost {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             } else {
               GChangeBlindness({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            }
+          } else if (this.gameId === 'shogi') {
+            if (this.diffTick % 2 === 0) {
+              GShogi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+            } else {
+              GShogi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
           } else if (this.gameId === 'chinese_checkers') {
             if (this.diffTick % 2 === 0) {

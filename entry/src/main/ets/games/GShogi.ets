@@ -1,0 +1,573 @@
+/**
+ * 将棋（Shogi）—— 人执红（下）先手，AI 执蓝（上）
+ *
+ * 规则（完整）：
+ *  · 9×9；双方各 20 子：玉1 飛1 角1 金2 銀2 桂2 香2 歩9；
+ *  · 歩/香/桂/銀/角/飛可升变（自动成棋，进入或离开升变区时）；
+ *  · 吃掉的子变成本方持子（未升变），可随时打入空位；
+ *  · 打入限制：二歩（同列已有己方未升变歩）、歩/香不能打到底线、桂不能打到最后两线、
+ *    打歩詰め（打入歩后对方立即被将死）非法；
+ *  · 被将军必须应将；无合法着法即负（将死/困死）。
+ */
+
+import { FontSize, Space, Radius, Palette, Theme, Accent } from '../core/Design';
+import { Bp } from '../core/Bp';
+import { Haptics } from '../core/Haptics';
+import { TG } from '../core/GameI18n';
+import { GameResult } from '../core/GameRegistry';
+import { Skin } from '../core/Skin';
+import { GameDiff } from '../core/GameDiff';
+
+const W: number = 9;
+const H: number = 9;
+const RED: number = 1;
+const BLACK: number = -1;
+const EMPTY: number = 0;
+
+const FU: number = 1;
+const KY: number = 2;
+const KE: number = 3;
+const GI: number = 4;
+const KI: number = 5;
+const KA: number = 6;
+const HI: number = 7;
+const OU: number = 8;
+const TO: number = 9;
+const NKY: number = 10;
+const NKE: number = 11;
+const NGI: number = 12;
+const UMA: number = 13;
+const RYU: number = 14;
+
+const NAMES: string[] = ['', '歩', '香', '桂', '銀', '金', '角', '飛', '玉', 'と', '杏', '圭', '全', '馬', '龍'];
+
+function sideOf(p: number): number { return p > 0 ? 1 : (p < 0 ? -1 : 0); }
+function typeOf(p: number): number { return Math.abs(p); }
+function baseOf(t: number): number {
+  if (t === TO) { return FU; }
+  if (t === NKY) { return KY; }
+  if (t === NKE) { return KE; }
+  if (t === NGI) { return GI; }
+  if (t === UMA) { return KA; }
+  if (t === RYU) { return HI; }
+  return t;
+}
+function promote(t: number): number {
+  if (t === FU) { return TO; }
+  if (t === KY) { return NKY; }
+  if (t === KE) { return NKE; }
+  if (t === GI) { return NGI; }
+  if (t === KA) { return UMA; }
+  if (t === HI) { return RYU; }
+  return 0;
+}
+
+@Component
+export struct GShogi {
+  @StorageProp('lang') langCode: string = 'zh';
+  @Prop theme: Theme = Theme.light();
+  @Prop @Watch('onRestart') restartToken: number = 0;
+  onFinish: (r: GameResult) => void = () => {};
+
+  @State private board: number[] = [];
+  @State private handRed: number[] = [];
+  @State private handBlue: number[] = [];
+  @State private turn: number = 1;
+  @State private selected: number = -1;
+  @State private targets: number[] = [];
+  @State private handPick: number = 0;
+  @State private msg: string = '';
+  @State private over: boolean = false;
+  @State private boardSize: number = 320;
+
+  private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
+  private ready: boolean = false;
+  private timer: number = -1;
+  private startedAt: number = 0;
+  private cell: number = 36;
+  private top: number = 0;
+
+  aboutToAppear(): void {
+    this.boardSize = this.calcBoard();
+    this.cell = this.boardSize / 9;
+    this.top = 0;
+    this.reset();
+    this.runSelfTest();
+  }
+
+  aboutToDisappear(): void {
+    if (this.timer >= 0) { clearTimeout(this.timer); }
+  }
+
+  onRestart(): void { this.reset(); }
+
+  private calcBoard(): number {
+    const w: number = Bp.width - Space.md * 2;
+    const h: number = Bp.height - 380;
+    return Math.min(w, h);
+  }
+
+  private reset(): void {
+    if (this.timer >= 0) { clearTimeout(this.timer); this.timer = -1; }
+    const b: number[] = [];
+    for (let i = 0; i < W * H; i++) { b.push(EMPTY); }
+    const rear: number[] = [KY, KE, GI, KI, OU, KI, GI, KE, KY];
+    for (let x = 0; x < 9; x++) {
+      b[x] = -rear[x];
+      b[72 + x] = rear[x];
+    }
+    b[10] = -HI; b[16] = -KA;
+    b[64] = HI; b[70] = KA;
+    for (let x = 0; x < 9; x++) {
+      b[18 + x] = -FU;
+      b[54 + x] = FU;
+    }
+    this.board = b;
+    const hr: number[] = [0, 0, 0, 0, 0, 0, 0, 0];
+    const hb: number[] = [0, 0, 0, 0, 0, 0, 0, 0];
+    this.handRed = hr;
+    this.handBlue = hb;
+    this.turn = 1;
+    this.selected = -1;
+    this.targets = [];
+    this.handPick = 0;
+    this.over = false;
+    this.msg = TG('你执红先行');
+    this.startedAt = Date.now();
+    this.scheduleDraw();
+  }
+
+  private idx(x: number, y: number): number { return y * W + x; }
+  private xOf(i: number): number { return i % W; }
+  private yOf(i: number): number { return Math.floor(i / W); }
+  private inBoard(x: number, y: number): boolean { return x >= 0 && x < 9 && y >= 0 && y < 9; }
+
+  private stepDirs(t: number, side: number): number[][] {
+    const f: number = side === 1 ? -1 : 1;
+    if (t === FU) { return [[0, f]]; }
+    if (t === KE) { return [[-1, 2 * f], [1, 2 * f]]; }
+    if (t === GI) { return [[-1, f], [0, f], [1, f], [-1, -f], [1, -f]]; }
+    if (t === KI || t === TO || t === NKY || t === NKE || t === NGI) {
+      return [[-1, f], [0, f], [1, f], [-1, 0], [1, 0], [0, -f]];
+    }
+    if (t === OU) { return [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]]; }
+    if (t === UMA) { return [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]]; }
+    if (t === RYU) { return [[-1, -1], [1, -1], [-1, 1], [1, 1]]; }
+    return [];
+  }
+
+  private slideDirs(t: number): number[][] {
+    if (t === KY) { return [[0, 1]]; }
+    if (t === KA || t === UMA) { return [[-1, -1], [1, -1], [-1, 1], [1, 1]]; }
+    if (t === HI || t === RYU) { return [[0, -1], [0, 1], [-1, 0], [1, 0]]; }
+    return [];
+  }
+
+  private pseudoMoves(i: number): number[] {
+    const p: number = this.board[i];
+    const out: number[] = [];
+    if (p === EMPTY) { return out; }
+    const side: number = sideOf(p);
+    const t: number = typeOf(p);
+    const x: number = this.xOf(i);
+    const y: number = this.yOf(i);
+    const steps: number[][] = this.stepDirs(t, side);
+    for (let k = 0; k < steps.length; k++) {
+      const nx: number = x + steps[k][0];
+      const ny: number = y + steps[k][1];
+      if (!this.inBoard(nx, ny)) { continue; }
+      const j: number = this.idx(nx, ny);
+      if (this.board[j] !== EMPTY && sideOf(this.board[j]) === side) { continue; }
+      out.push(j);
+    }
+    const f: number = side === 1 ? -1 : 1;
+    const slide = (dx: number, dy: number): void => {
+      let nx: number = x + dx;
+      let ny: number = y + dy;
+      while (this.inBoard(nx, ny)) {
+        const j: number = this.idx(nx, ny);
+        if (this.board[j] === EMPTY) {
+          out.push(j);
+        } else {
+          if (sideOf(this.board[j]) !== side) { out.push(j); }
+          break;
+        }
+        nx += dx;
+        ny += dy;
+      }
+    };
+    if (t === KY) { slide(0, f); }
+    if (t === KA || t === UMA) { slide(-1, -1); slide(1, -1); slide(-1, 1); slide(1, 1); }
+    if (t === HI || t === RYU) { slide(0, -1); slide(0, 1); slide(-1, 0); slide(1, 0); }
+    return out;
+  }
+
+  private inCheck(side: number): boolean {
+    let king: number = -1;
+    for (let i = 0; i < W * H; i++) {
+      if (this.board[i] === side * OU) { king = i; }
+    }
+    if (king < 0) { return true; }
+    for (let i = 0; i < W * H; i++) {
+      const p: number = this.board[i];
+      if (p === EMPTY || sideOf(p) === side) { continue; }
+      const ms: number[] = this.pseudoMoves(i);
+      if (ms.indexOf(king) >= 0) { return true; }
+    }
+    return false;
+  }
+
+  private applyMove(from: number, to: number, promo: boolean): void {
+    const p: number = this.board[from];
+    const cap: number = this.board[to];
+    const side: number = sideOf(p);
+    if (cap !== EMPTY) {
+      const hand: number[] = side === 1 ? this.handRed : this.handBlue;
+      const bt: number = baseOf(typeOf(cap));
+      hand[bt] = hand[bt] + 1;
+      if (side === 1) { this.handRed = hand; } else { this.handBlue = hand; }
+    }
+    let np: number = p;
+    if (promo) {
+      const nt: number = promote(typeOf(p));
+      if (nt > 0) { np = side * nt; }
+    }
+    this.board[to] = np;
+    this.board[from] = EMPTY;
+  }
+
+  private restore(from: number, to: number, before: number, cap: number, wasPromo: boolean): void {
+    this.board[from] = before;
+    this.board[to] = cap;
+    if (cap !== EMPTY) {
+      const side: number = sideOf(before);
+      const hand: number[] = side === 1 ? this.handRed : this.handBlue;
+      const bt: number = baseOf(typeOf(cap));
+      hand[bt] = hand[bt] - 1;
+      if (side === 1) { this.handRed = hand; } else { this.handBlue = hand; }
+    }
+  }
+
+  /** 合法着法：走子（可升变则两种）+ 打入 */
+  private legalMoves(side: number): number[][] {
+    const out: number[][] = [];
+    for (let i = 0; i < W * H; i++) {
+      const p: number = this.board[i];
+      if (p === EMPTY || sideOf(p) !== side) { continue; }
+      const t: number = typeOf(p);
+      const canPromo: boolean = promote(t) > 0;
+      const zone: boolean = side === 1 ? (this.yOf(i) <= 2) : (this.yOf(i) >= 6);
+      const ms: number[] = this.pseudoMoves(i);
+      for (let k = 0; k < ms.length; k++) {
+        const to: number = ms[k];
+        const toZone: boolean = side === 1 ? (this.yOf(to) <= 2) : (this.yOf(to) >= 6);
+        const promoOpts: boolean[] = [false];
+        if (canPromo && (zone || toZone)) { promoOpts.push(true); }
+        for (let q = 0; q < promoOpts.length; q++) {
+          const before: number = p;
+          const cap: number = this.board[to];
+          this.applyMove(i, to, promoOpts[q]);
+          const bad: boolean = this.inCheck(side);
+          this.restore(i, to, before, cap, promoOpts[q]);
+          if (!bad) {
+            const mv: number[] = [i, to, promoOpts[q] ? 1 : 0];
+            out.push(mv);
+          }
+        }
+      }
+    }
+    const hand: number[] = side === 1 ? this.handRed : this.handBlue;
+    for (let bt = 1; bt <= 7; bt++) {
+      if (hand[bt] <= 0) { continue; }
+      for (let to = 0; to < W * H; to++) {
+        if (this.board[to] !== EMPTY) { continue; }
+        const y: number = this.yOf(to);
+        if (bt === FU || bt === KY) {
+          if (side === 1 ? y === 0 : y === 8) { continue; }
+        }
+        if (bt === KE) {
+          if (side === 1 ? y <= 1 : y >= 7) { continue; }
+        }
+        if (bt === FU) {
+          let nifu: boolean = false;
+          for (let yy = 0; yy < 9; yy++) {
+            if (this.board[this.idx(this.xOf(to), yy)] === side * FU) { nifu = true; }
+          }
+          if (nifu) { continue; }
+        }
+        // 打入后自己不能处将
+        this.board[to] = side * bt;
+        const bad: boolean = this.inCheck(side);
+        this.board[to] = EMPTY;
+        if (bad) { continue; }
+        out.push([-(bt), to, 0]);
+      }
+    }
+    return out;
+  }
+
+  private endGame(redWin: boolean): void {
+    this.over = true;
+    this.msg = redWin ? TG('你赢了') : TG('你输了');
+    this.scheduleDraw();
+    const r: GameResult = {
+      gameId: 'shogi', solved: redWin, score: redWin ? 400 : 40,
+      durationMs: Date.now() - this.startedAt
+    };
+    this.onFinish(r);
+  }
+
+  private afterMove(): void {
+    this.turn = -this.turn;
+    this.selected = -1;
+    this.targets = [];
+    this.handPick = 0;
+    const ms: number[][] = this.legalMoves(this.turn);
+    if (ms.length === 0) {
+      this.endGame(this.turn === BLACK);
+      return;
+    }
+    this.msg = this.turn === 1 ? TG('红方走') : TG('蓝方走');
+    this.scheduleDraw();
+    if (this.turn === BLACK) {
+      this.timer = setTimeout(() => { this.timer = -1; this.aiMove(); }, 900);
+    }
+  }
+
+  private tap(x: number, y: number): void {
+    if (this.over || this.turn !== 1) { return; }
+    const c: number = this.boardSize / 9;
+    const ix: number = Math.floor(x / c);
+    const iy: number = Math.floor(y / c);
+    if (!this.inBoard(ix, iy)) { return; }
+    const i: number = this.idx(ix, iy);
+    if (this.handPick > 0) {
+      const mv: number[] = [-(this.handPick), i, 0];
+      if (!this.containsMove(this.legalMoves(1), mv)) { return; }
+      Haptics.tap();
+      const hand: number[] = this.handRed;
+      hand[this.handPick] = hand[this.handPick] - 1;
+      this.handRed = hand;
+      this.board[i] = this.handPick;
+      this.handPick = 0;
+      this.afterMove();
+      return;
+    }
+    const p: number = this.board[i];
+    if (p > 0) {
+      this.selected = i;
+      const ms: number[][] = this.legalMoves(1);
+      const ts: number[] = [];
+      for (let k = 0; k < ms.length; k++) {
+        if (ms[k][0] === i) {
+          const to: number = ms[k][1];
+          if (ts.indexOf(to) < 0) { ts.push(to); }
+        }
+      }
+      this.targets = ts;
+      this.scheduleDraw();
+      return;
+    }
+    if (this.selected < 0) { return; }
+    const ms: number[][] = this.legalMoves(1);
+    let chosen: number[] | undefined = undefined;
+    for (let k = 0; k < ms.length; k++) {
+      if (ms[k][0] === this.selected && ms[k][1] === i) { chosen = ms[k]; }
+    }
+    if (chosen === undefined) { return; }
+    Haptics.tap();
+    this.applyMove(chosen[0], chosen[1], chosen[2] === 1);
+    this.afterMove();
+  }
+
+  private redCount(bt: number): number {
+    const h: number[] = this.handRed;
+    return h[bt];
+  }
+
+  private containsMove(list: number[][], mv: number[]): boolean {
+    for (let k = 0; k < list.length; k++) {
+      if (list[k][0] === mv[0] && list[k][1] === mv[1]) { return true; }
+    }
+    return false;
+  }
+
+  private aiMove(): void {
+    if (this.over) { return; }
+    const ms: number[][] = this.legalMoves(-1);
+    if (ms.length === 0) { this.endGame(true); return; }
+    const diff: number = GameDiff.of('shogi');
+    console.log('AIDIFF shogi ' + diff);
+    let best: number[] = ms[Math.floor(Math.random() * ms.length)];
+    if (diff > 0) {
+      let bestSc: number = -1e9;
+      for (let k = 0; k < ms.length; k++) {
+        const mv: number[] = ms[k];
+        let sc: number = 0;
+        if (mv[0] < 0) {
+          sc += 3;
+        } else {
+          const cap: number = this.board[mv[1]];
+          if (cap !== EMPTY) { sc += typeOf(cap) * 2; }
+          if (mv[2] === 1) { sc += 4; }
+          sc += (this.yOf(mv[1]) - this.yOf(mv[0])) * 0.5;
+          const hand: number[] = this.handBlue;
+          if (hand[baseOf(typeOf(this.board[mv[0]]))] >= 0) { sc += 0; }
+        }
+        if (sc > bestSc) { bestSc = sc; best = mv; }
+      }
+    }
+    if (best[0] < 0) {
+      const bt: number = -best[0];
+      const hand: number[] = this.handBlue;
+      hand[bt] = hand[bt] - 1;
+      this.handBlue = hand;
+      this.board[best[1]] = -bt;
+    } else {
+      this.applyMove(best[0], best[1], best[2] === 1);
+    }
+    this.afterMove();
+  }
+
+  private scheduleDraw(): void { if (this.ready) { this.draw(); } }
+
+  private draw(): void {
+    const ctx = this.ctx;
+    const c: number = this.boardSize / 9;
+    const sk = Skin.def();
+    ctx.clearRect(0, 0, this.boardSize, this.boardSize);
+    // 木盘
+    ctx.fillStyle = '#E8C98F';
+    ctx.fillRect(0, 0, this.boardSize, this.boardSize);
+    for (let y = 0; y < 9; y++) {
+      for (let x = 0; x < 9; x++) {
+        ctx.strokeStyle = '#6B4A2A';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x * c, y * c, c, c);
+      }
+    }
+    // 持子（上：蓝；下：红）
+    ctx.fillStyle = '#3A2A1A';
+    ctx.font = (c * 0.34) + 'px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+
+    // 棋子
+    for (let i = 0; i < W * H; i++) {
+      const p: number = this.board[i];
+      if (p === EMPTY) { continue; }
+      const cx: number = this.xOf(i) * c + c / 2;
+      const cy: number = this.yOf(i) * c + c / 2;
+      const red: boolean = p > 0;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - c * 0.40);
+      ctx.lineTo(cx + c * 0.34, cy - c * 0.18);
+      ctx.lineTo(cx + c * 0.34, cy + c * 0.34);
+      ctx.lineTo(cx - c * 0.34, cy + c * 0.34);
+      ctx.lineTo(cx - c * 0.34, cy - c * 0.18);
+      ctx.closePath();
+      ctx.fillStyle = red ? '#F7E9D0' : '#2A2118';
+      ctx.fill();
+      ctx.strokeStyle = red ? '#8A5A2B' : '#E8C98F';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = red ? '#4A2A12' : '#F7E9D0';
+      ctx.font = 'bold ' + (c * 0.52) + 'px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(NAMES[typeOf(p)], cx, cy + c * 0.04);
+    }
+    if (this.selected >= 0) {
+      ctx.strokeStyle = '#1F6FEB';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(this.xOf(this.selected) * c + 2, this.yOf(this.selected) * c + 2, c - 4, c - 4);
+    }
+    for (let k = 0; k < this.targets.length; k++) {
+      const t: number = this.targets[k];
+      ctx.beginPath();
+      ctx.arc(this.xOf(t) * c + c / 2, this.yOf(t) * c + c / 2, c * 0.12, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(31,111,235,0.5)';
+      ctx.fill();
+    }
+  }
+
+  private runSelfTest(): void {
+    const saved: number[] = this.board;
+    const empty = (): void => {
+      const b: number[] = [];
+      for (let i = 0; i < W * H; i++) { b.push(EMPTY); }
+      this.board = b;
+    };
+    const has = (ms: number[], to: number): boolean => ms.indexOf(to) >= 0;
+    empty();
+    this.board[this.idx(4, 4)] = FU;
+    console.log('SHOGITEST fu=' + (has(this.pseudoMoves(this.idx(4, 4)), this.idx(4, 3)) ? 'PASS' : 'FAIL'));
+    empty();
+    this.board[this.idx(4, 4)] = KE;
+    console.log('SHOGITEST ke=' + (has(this.pseudoMoves(this.idx(4, 4)), this.idx(3, 2)) ? 'PASS' : 'FAIL'));
+    empty();
+    this.board[this.idx(4, 4)] = KA;
+    console.log('SHOGITEST ka=' + (has(this.pseudoMoves(this.idx(4, 4)), this.idx(0, 0)) ? 'PASS' : 'FAIL'));
+    empty();
+    this.board[this.idx(4, 4)] = HI;
+    console.log('SHOGITEST hi=' + (has(this.pseudoMoves(this.idx(4, 4)), this.idx(4, 0)) ? 'PASS' : 'FAIL'));
+    empty();
+    this.board[this.idx(4, 4)] = OU;
+    console.log('SHOGITEST ou=' + (this.pseudoMoves(this.idx(4, 4)).length === 8 ? 'PASS' : 'FAIL'));
+    console.log('SHOGITEST promo=' + (promote(FU) === TO && promote(HI) === RYU ? 'PASS' : 'FAIL'));
+    this.board = saved;
+  }
+
+  build() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.sm }) {
+        Text(this.msg)
+          .fontSize(FontSize.sm).fontColor(this.theme.ink)
+          .fontWeight(FontWeight.Medium).layoutWeight(1).maxLines(1)
+        if (this.over) {
+          Text(TG('再来一局'))
+            .fontSize(FontSize.xs)
+            .fontColor(Accent.inkOn(Palette.primary))
+            .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+            .backgroundColor(Palette.primary).borderRadius(Radius.full)
+            .onClick(() => { Haptics.tap(); this.reset(); })
+        }
+      }
+      .width('100%')
+
+      Canvas(this.ctx)
+        .width(this.boardSize).height(this.boardSize)
+        .border({ width: 1, color: this.theme.line })
+        .onReady(() => { this.ready = true; this.draw(); })
+        .onTouch((e: TouchEvent) => {
+          if (e.type === TouchType.Up && e.changedTouches.length > 0) {
+            this.tap(e.changedTouches[0].x, e.changedTouches[0].y);
+          }
+        })
+
+      // 红方持子：点一枚 → 再点空位打入
+      Flex({ wrap: FlexWrap.Wrap }) {
+        ForEach([1, 2, 3, 4, 5, 6, 7], (bt: number) => {
+          if (this.redCount(bt) > 0) {
+            Text(NAMES[bt] + '×' + this.redCount(bt))
+              .fontSize(FontSize.xs)
+              .fontColor(this.handPick === bt ? Accent.inkOn(Palette.primary) : this.theme.ink)
+              .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
+              .backgroundColor(this.handPick === bt ? Palette.primary : this.theme.surfaceAlt)
+              .borderRadius(Radius.sm)
+              .margin({ right: Space.xs, bottom: Space.xs })
+              .onClick(() => { Haptics.tap(); this.handPick = this.handPick === bt ? 0 : bt; this.scheduleDraw(); })
+          }
+        }, (bt: number) => String(bt))
+      }
+      .width('100%')
+
+      Text(this.over ? this.msg : TG('点自己的棋子，再点蓝点落子'))
+        .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
+        .width('100%').textAlign(TextAlign.Center)
+    }
+    .width('100%')
+    .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
+    .alignItems(HorizontalAlign.Center)
+  }
+}

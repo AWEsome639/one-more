@@ -3490,6 +3490,74 @@ export const HOW_TO: Record<string, HowTo> = {
       'يجب رد الكش؛ الكش مات أو الجمود خسارة'
     ]
   },
+  'shogi': {
+    zh: [
+      '你执红先行；9×9 棋盘，双方各 20 子',
+      '歩香桂銀角飛进入升变区会成棋（这里自动成）',
+      '吃掉的子变成持子，可打入任意空位',
+      '打入限制：二歩、歩香不能打到底线、桂不能打到最后两线；被将军必须应将'
+    ],
+    en: [
+      'You play red; 9×9 board with 20 pieces each',
+      'Pawn/lance/knight/silver/bishop/rook promote in the last three ranks (auto here)',
+      'Captured pieces go to your hand and may be dropped on any empty square',
+      'Drop limits: no two pawns on a file, no pawn/lance on the last rank, no knight on the last two; answer check'
+    ],
+    fr: [
+      'Vous jouez rouge ; plateau 9×9, 20 pièces chacun',
+      'Pion/lance/cavalier/argent/fou/tour promeuvent dans les trois dernières rangées (auto ici)',
+      'Les pièces capturées vont en main et peuvent être posées sur une case vide',
+      'Limites : pas deux pions sur une colonne, pas de pion/lance au dernier rang, pas de cavalier aux deux derniers ; répondez à l’échec'
+    ],
+    de: [
+      'Du spielst Rot; 9×9, je 20 Steine',
+      'Bauer/Lanze/Springer/Silber/Läufer/Turm wandeln in den letzten drei Reihen um (hier automatisch)',
+      'Geschlagene Steine kommen in die Hand und dürfen auf freie Felder gesetzt werden',
+      'Grenzen: kein Doppelbauer, kein Bauer/Turm auf der letzten Reihe, kein Springer auf den letzten zwei; auf Schach antworten'
+    ],
+    es: [
+      'Juegas rojo; tablero 9×9, 20 piezas cada uno',
+      'Peón/lanza/caballo/plata/alfil/torre coronan en las tres últimas filas (aquí automático)',
+      'Las piezas capturadas van a la mano y pueden colocarse en casillas vacías',
+      'Límites: no dos peones en columna, peón/lanza no en la última fila, caballo no en las dos últimas; responde al jaque'
+    ],
+    it: [
+      'Giochi rosso; 9×9, 20 pezzi ciascuno',
+      'Pedone/lancia/cavallo/argento/alfiere/torre promuovono nelle ultime tre traverse (qui automatico)',
+      'I pezzi catturati vanno in mano e si possono posare su case vuote',
+      'Limiti: no due pedoni sulla colonna, pedone/lancia non all’ultima traversa, cavallo non nelle ultime due; rispondi allo scacco'
+    ],
+    pt: [
+      'Você joga de vermelho; tabuleiro 9×9, 20 peças cada',
+      'Peão/lança/cavalo/prata/bispo/torre promovem nas três últimas filas (aqui automático)',
+      'Peças capturadas vão para a mão e podem ser colocadas em casas vazias',
+      'Limites: sem dois peões na coluna, peão/lança não na última fila, cavalo não nas duas últimas; responda ao xeque'
+    ],
+    ru: [
+      'Вы играете красными; 9×9, по 20 фигур',
+      'Пешка/копьё/конь/серебро/слон/ладья превращаются в последних трёх рядах (здесь авто)',
+      'Побитые фигуры идут в руку и ставятся на пустые поля',
+      'Ограничения: нельзя две пешки на файле, пешку/копьё на последний ряд, коня на два последних; отвечайте на шах'
+    ],
+    ja: [
+      'あなたは赤番。9×9、各20枚',
+      '歩香桂銀角飛は三段目以内で成ります（ここでは自動）',
+      '取った駒は持ち駒になり、空きマスに打てます',
+      '二歩、歩香の最終段、桂の最後二段への打ちは禁止。王手は必ず受けます'
+    ],
+    ko: [
+      '당신은 홍색. 9×9, 각 20개',
+      '보/향/계/은/각/비는 마지막 3줄에서 승격합니다(여기서는 자동)',
+      '잡은 말은 손패가 되어 빈 칸에 놓을 수 있습니다',
+      '두 보 같은 줄 금지, 보/향은 마지막 줄, 계는 마지막 두 줄에 놓을 수 없습니다. 장군은 반드시 막습니다'
+    ],
+    ar: [
+      'تلعب بالأحمر؛ 9×9 و20 قطعة لكل لاعب',
+      'البيدق/الرمح/الحصان/الفضة/الفيل/الرخ تترقى في آخر ثلاثة صفوف (تلقائي هنا)',
+      'القطع المأسورة تدخل يدك ويمكن إنزالها على مربع فارغ',
+      'القيود: لا بيدقان في عمود، لا بيدق/رمح في الصف الأخير، لا حصان في الأخيرين؛ رد على الكش'
+    ]
+  },
   'chinese_checkers': {
     zh: [
       '你执红；可 2/3/4/6 人，其余座位由 AI 补齐',

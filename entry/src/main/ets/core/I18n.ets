@@ -409,6 +409,8 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "shogi": { "ja": "取って打ち、王を詰ませ", "ko": "잡아서 두고 왕을 몰아라", "fr": "Capturez, posez, matez", "de": "Schlagen, setzen, mattsetzen", "es": "Captura, coloca, da mate", "ru": "Бейте, ставьте, матуйте", "ar": "اسر، أنزل، أمِت", "pt": "Capture, coloque, dê mate", "it": "Cattura, inserisci, matta" },
+
   "chinese_checkers": { "ja": "連続ジャンプで向こうの星へ", "ko": "연속 점프로 반대편 별에", "fr": "Enchaînez les sauts vers l’étoile opposée", "de": "Springe zur gegenüberliegenden Spitze", "es": "Encadena saltos a la estrella opuesta", "ru": "Прыгайте к дальней звезде", "ar": "اقفز إلى النجمة المقابلة", "pt": "Salte até a estrela oposta", "it": "Salta verso la stella opposta" },
 
   "junqi": { "ja": "軍旗を奪え", "ko": "군기를 빼앗아라", "fr": "Emparez-vous du drapeau", "de": "Erobere die Flagge", "es": "Captura la bandera", "ru": "Захватите флаг", "ar": "استول على العلم", "pt": "Capture a bandeira", "it": "Cattura la bandiera" },
@@ -794,6 +796,8 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "shogi": { "ja": "将棋", "ko": "쇼기", "fr": "Shogi", "de": "Shogi", "es": "Shogi", "ru": "Сёги", "ar": "شوغي", "pt": "Shogi", "it": "Shogi" },
+
   "chinese_checkers": { "ja": "中国チェッカー", "ko": "중국 체커", "fr": "Dames chinoises", "de": "Chinesische Dame", "es": "Damas chinas", "ru": "Китайские шашки", "ar": "الضامة الصينية", "pt": "Damas chinesas", "it": "Dama cinese" },
 
   "junqi": { "ja": "軍棋", "ko": "군기", "fr": "Junqi", "de": "Junqi", "es": "Junqi", "ru": "Цзюньци", "ar": "جون تشي", "pt": "Junqi", "it": "Junqi" },
