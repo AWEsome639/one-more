@@ -22,7 +22,7 @@ import { ProgressStore } from '../core/ProgressStore';
 import { About } from '../core/About';
 import { common, Want } from '@kit.AbilityKit';
 import { Haptics } from '../core/Haptics';
-import { L, I18n } from '../core/I18n';
+import { L, I18n, Digits } from '../core/I18n';
 import { GamesTab } from '../components/GamesTab';
 import { GAMES } from '../core/GameRegistry';
 import { StatsTab } from '../components/StatsTab';
@@ -451,7 +451,7 @@ pageTransition() {
       Text('👋').fontSize(38)
       Text(TG('欢迎来到 One More'))
         .fontSize(FontSize.xl).fontWeight(FontWeight.Bold).fontColor(this.theme().ink)
-      Text(TG('355 款小游戏，每一款都能：'))
+      Text(Digits(String(GAMES.length), this.langCode) + TG('款小游戏，每一款都能：'))
         .fontSize(FontSize.sm).fontColor(this.theme().inkSoft)
       Column({ space: 7 }) {
         Text(TG('💡 提示 — 卡住时给下一步'))

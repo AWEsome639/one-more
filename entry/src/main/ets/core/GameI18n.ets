@@ -23,6 +23,8 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "款小游戏，每一款都能：": { "en": " mini games, each one can:", "ja": " 本のミニゲーム、どれも：", "ko": "개 미니 게임, 모두:", "fr": " mini-jeux, chacun peut :", "de": " Mini-Spiele, jedes kann:", "es": " minijuegos, cada uno puede:", "pt": " minijogos, cada um pode:", "it": " minigiochi, ognuno può:", "ru": " мини-игр, каждая умеет:", "ar": " لعبة صغيرة، كل منها يمكنها:" },
+
   "提示：打入这里": { "en": "Hint: drop here", "ja": "ヒント：ここに打つ", "ko": "힌트: 여기에 두기", "fr": "Astuce : poser ici", "de": "Hinweis: hier einsetzen", "es": "Pista: colocar aquí", "pt": "Dica: colocar aqui", "it": "Suggerimento: posiziona qui", "ru": "Подсказка: поставить сюда", "ar": "تلميح: ضع هنا" },
 
   "司令": { "en": "Gen", "ja": "司令", "ko": "사령", "fr": "Gal", "de": "Gen", "es": "Gen", "pt": "Gen", "it": "Gen", "ru": "Ген", "ar": "جنرال" },
