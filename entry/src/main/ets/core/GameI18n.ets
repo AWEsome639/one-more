@@ -23,6 +23,12 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "演示中止": { "en": "Demo stopped", "ja": "デモ中止", "ko": "데모 중지", "fr": "Démo arrêtée", "de": "Demo beendet", "es": "Demo detenida", "pt": "Demo parada", "it": "Demo fermata", "ru": "Демо остановлено", "ar": "أُوقف العرض" },
+  "穴": { "en": "Den", "ja": "巣", "ko": "굴", "fr": "Antre", "de": "Höhle", "es": "Guarida", "pt": "Covil", "it": "Tana", "ru": "Логово", "ar": "عرين" },
+  "营": { "en": "Camp", "ja": "陣地", "ko": "진영", "fr": "Camp", "de": "Lager", "es": "Campamento", "pt": "Acampamento", "it": "Campo", "ru": "Лагерь", "ar": "معسكر" },
+  "楚 河": { "en": "Chu", "ja": "楚", "ko": "초", "fr": "Tchou", "de": "Chu", "es": "Chu", "pt": "Chu", "it": "Chu", "ru": "Чу", "ar": "تشو" },
+  "汉 界": { "en": "Han", "ja": "漢", "ko": "한", "fr": "Han", "de": "Han", "es": "Han", "pt": "Han", "it": "Han", "ru": "Хань", "ar": "هان" },
+
   "将棋": { "en": "Shogi" },
 
   "中国跳棋": { "en": "Chinese Checkers" },

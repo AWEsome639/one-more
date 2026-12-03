@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-HarmonyOS%20Next-0A59F7?style=for-the-badge&logo=harmonyos&logoColor=white" alt="HarmonyOS">
   <img src="https://img.shields.io/badge/Language-ArkTS-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="ArkTS">
-  <img src="https://img.shields.io/badge/Games-355-FF6B6B?style=for-the-badge" alt="356 games">
+  <img src="https://img.shields.io/badge/Games-363-FF6B6B?style=for-the-badge" alt="363 games">
   <img src="https://img.shields.io/badge/Offline-100%25-2EA043?style=for-the-badge" alt="Offline">
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT">
 </p>
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <b>356 款小游戏，不用联网也能玩。</b><br>
+  <b>363 款小游戏，不用联网也能玩。</b><br>
   碎片时间，来一局。
 </p>
 
@@ -27,7 +27,7 @@
 ## 这是什么
 
 **One More** 是一套为 HarmonyOS（鸿蒙）原生开发的**单机小游戏合集** ——
-356 款游戏，覆盖数字、逻辑、文字、记忆、反应、棋类六大类型，
+363 款游戏，覆盖数字、逻辑、文字、记忆、反应、棋类六大类型，
 全部**离线运行**，**不采集任何个人信息**，**没有广告、没有内购**。
 
 一款用 ArkTS / ArkUI 从零写出的应用。第一次把「想法 → 代码 → 装进自己手机」这条路完整走完
@@ -37,12 +37,12 @@
 
 | | |
 |---|---|
-| 🎮 **356 款游戏** | 数字 / 逻辑 / 文字 / 记忆 / 反应 / 棋类，一局一个 |
-| 📴 **完全离线** | 356 款游戏都不用联网也能玩。网络权限只用于两件事：同一 Wi-Fi 下的局域网对战，与华为游戏服务的账号校验 |
+| 🎮 **363 款游戏** | 数字 / 逻辑 / 文字 / 记忆 / 反应 / 棋类，一局一个 |
+| 📴 **完全离线** | 363 款游戏都不用联网也能玩。网络权限只用于两件事：同一 Wi-Fi 下的局域网对战，与华为游戏服务的账号校验 |
 | 🌍 **12 种语言** | 简体/繁体中文、英、日、韩、法、德、俄、西、葡、意、阿拉伯 |
 | 🔒 **零采集** | 不收集、不上传任何信息；游戏记录只存在你自己的手机上 |
 | 🌗 **深色模式** | 跟随系统 / 手动切换，运行时切换不重启 |
-| 🏆 **成长系统** | 经验值、等级、连续天数、成就徽章、356 款通关进度 |
+| 🏆 **成长系统** | 经验值、等级、连续天数、成就徽章、363 款通关进度 |
 | 📊 **统计** | 每款游戏的游玩次数、最佳成绩、完成度 |
 
 ## 技术栈
@@ -58,7 +58,7 @@
 entry/src/main/ets/
 ├── entryability/      应用入口（含游戏服务初始化）
 ├── core/              核心层
-│   ├── GameRegistry   356 款游戏的元数据注册表
+│   ├── GameRegistry   363 款游戏的元数据注册表
 │   ├── ProgressStore  进度/统计持久化
 │   ├── I18n           12 语言字典 + 系统语言检测
 │   ├── AppClock       全局前台时钟（切后台暂停计时）

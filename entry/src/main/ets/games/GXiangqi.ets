@@ -696,8 +696,8 @@ export struct GXiangqi {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.globalAlpha = 0.55;
-    ctx.fillText('楚 河', bx + 2 * c, top + 4.5 * c);
-    ctx.fillText('汉 界', bx + 6 * c, top + 4.5 * c);
+    ctx.fillText(TG('楚 河'), bx + 2 * c, top + 4.5 * c);
+    ctx.fillText(TG('汉 界'), bx + 6 * c, top + 4.5 * c);
     ctx.globalAlpha = 1;
     // 棋子
     for (let i = 0; i < this.board.length; i++) {

@@ -421,7 +421,7 @@ export struct GJungle {
           ctx.font = (c * 0.4) + 'px sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText('穴', x * c + c / 2, y * c + c / 2);
+          ctx.fillText(TG('穴'), x * c + c / 2, y * c + c / 2);
         }
         // 陷阱
         if (this.inTrap(i, RED) || this.inTrap(i, BLACK)) {

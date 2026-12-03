@@ -398,7 +398,7 @@ export struct GJungqi {
           ctx.font = (cw * 0.32) + 'px sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText('营', x * cw + cw / 2, y * ch + ch / 2);
+          ctx.fillText(TG('营'), x * cw + cw / 2, y * ch + ch / 2);
         }
       }
     }
