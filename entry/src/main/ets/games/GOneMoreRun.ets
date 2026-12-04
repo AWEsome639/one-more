@@ -242,7 +242,7 @@ export struct GOneMoreRun {
       this.timer = -1;
       if (this.phase === 'play' && this.kind === KIND_MEMORY) {
         this.seqShow = false;
-        this.startClock(this.baseTime() + 2600);
+        this.startClock(this.baseTime() + 3000);
       }
     }, 1400 + this.baseTime());
   }
