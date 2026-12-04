@@ -655,6 +655,7 @@ export class ProgressStore {
       // ── 入门 ──
       ['first_play', '🌱', '初次开局', '玩出你的第一局', 'First Game', 'Play your very first game'],
       ['first_solve', '🎉', '首次通关', '第一次通关', 'First Win', 'Clear a game for the first time'],
+      ['junqi4_win', '🚩', '四国夺旗', '在四国军棋里夺下敌方两面军旗', 'Four-Player Champion', 'Capture both enemy flags in four-player Junqi'],
       ['ten_plays', '🕹️', '手熟', '玩满 10 局', 'Getting Warm', 'Play 10 games'],
       ['fifty_plays', '🎮', '常客', '玩满 50 局', 'Regular', 'Play 50 games'],
       ['two_hundred_plays', '🕹', '老玩家', '玩满 200 局', 'Veteran', 'Play 200 games'],
@@ -773,6 +774,7 @@ export class ProgressStore {
 
     const rules: string[][] = [
       ['first_play', plays >= 1 ? '1' : '0'],
+      ['junqi4_win', cleared.indexOf('junqi4') >= 0 ? '1' : '0'],
       ['first_solve', solved >= 1 ? '1' : '0'],
       ['ten_plays', plays >= 10 ? '1' : '0'],
       ['fifty_plays', plays >= 50 ? '1' : '0'],

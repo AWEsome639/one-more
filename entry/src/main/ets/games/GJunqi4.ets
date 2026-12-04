@@ -466,6 +466,26 @@ export struct GJunqi4 {
           if (J4_POW[jType(np)] >= J4_POW[jType(p)] && jType(np) !== T_FLAG) { sc -= 8; }
         }
       }
+      // 只依据「已翻开」的敌子，评估落点是否会被反吃（不偷看暗子）
+      const s3: number[] = this.board.slice();
+      this.board = s3;
+      const self: number = this.board[from];
+      this.board[to] = self;
+      this.board[from] = EMPTY;
+      let risk: number = 0;
+      for (let e = 0; e < 4; e++) {
+        if (e === seat) { continue; }
+        for (let i2 = 0; i2 < W * H; i2++) {
+          const ep: number = this.board[i2];
+          if (ep === EMPTY || jOwner(ep) !== e || !this.revealed[i2]) { continue; }
+          if (this.movesFor(i2).indexOf(to) < 0) { continue; }
+          const rr: number = this.resolve(jType(ep), jType(self));
+          if (rr === 1) { risk += J4_POW[jType(ep)]; }
+          else if (rr === 3) { risk += 2; }
+        }
+      }
+      this.board = s3;
+      sc -= risk * 3;
       if (sc > bestSc) { bestSc = sc; best = ms[k]; }
     }
     this.doMove(best[0], best[1]);
