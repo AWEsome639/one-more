@@ -64,6 +64,28 @@ export struct GOneMoreRun {
 
   aboutToAppear(): void {
     this.runSelfTest();
+    this.runFlowTest();
+  }
+
+  /** 流程自测：记忆答对 → 强化 → 下一关，不依赖真实计时 */
+  private runFlowTest(): void {
+    this.startRun();
+    this.cancelTimer();
+    this.seqShow = false;
+    const ans: string = this.memAnswer;
+    this.pickSeq(ans);
+    let ok: boolean = this.phase === 'upgrade' && this.stage === 2;
+    this.pickUpgrade('shield');
+    this.cancelTimer();
+    ok = ok && this.shields === 1 && this.phase === 'play' && this.stage === 2;
+    this.phase = 'idle';
+    this.stage = 1;
+    this.score = 0;
+    this.shields = 0;
+    this.slowMs = 0;
+    this.skips = 0;
+    this.msg = '';
+    console.log('OMRTEST flow=' + (ok ? 'PASS' : 'FAIL'));
   }
 
   onRestart(): void {
@@ -187,9 +209,9 @@ export struct GOneMoreRun {
       this.timer = -1;
       if (this.phase === 'play' && this.kind === KIND_REFLEX) {
         this.targetOn = true;
-        this.startClock(this.baseTime() - 300);
+        this.startClock(this.baseTime());
       }
-    }, 350);
+    }, 500);
   }
 
   private hitTarget(): void {
@@ -220,9 +242,9 @@ export struct GOneMoreRun {
       this.timer = -1;
       if (this.phase === 'play' && this.kind === KIND_MEMORY) {
         this.seqShow = false;
-        this.startClock(this.baseTime() + 800);
+        this.startClock(this.baseTime() + 2600);
       }
-    }, 900 + this.baseTime());
+    }, 1400 + this.baseTime());
   }
 
   private pickSeq(s: string): void {
@@ -248,7 +270,7 @@ export struct GOneMoreRun {
     }
     opts.sort(() => Math.random() - 0.5);
     this.mathChoices = opts.map((n: number) => String(n));
-    this.startClock(this.baseTime() + 1200);
+    this.startClock(this.baseTime() + 1600);
   }
 
   private pickMath(s: string): void {
@@ -396,6 +418,7 @@ export struct GOneMoreRun {
       }
     }
     .width('100%')
+    .height('100%')
     .padding({ left: Space.md, right: Space.md })
     .backgroundColor(Skin.pageBg(this.theme.bg))
   }
