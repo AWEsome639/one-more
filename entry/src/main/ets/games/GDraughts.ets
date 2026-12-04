@@ -248,12 +248,71 @@ export struct GDraughts {
     this.onFinish(r);
   }
 
+  /** 把着法应用到给定棋盘副本（不碰 this.board） */
+  private applyOn(b: number[], mv: DMove): void {
+    const pc: number = b[mv.from];
+    b[mv.from] = EMPTY;
+    for (let q = 0; q < mv.caps.length; q++) { b[mv.caps[q]] = EMPTY; }
+    const last: number = mv.tos[mv.tos.length - 1];
+    let np: number = pc;
+    if (typeOf(pc) !== KING && this.yOf(last) === (sideOf(pc) === 1 ? 0 : 9)) {
+      np = sideOf(pc) * KING;
+    }
+    b[last] = np;
+  }
+
+  private evalBoard(b: number[], side: number): number {
+    let sc: number = 0;
+    for (let i = 0; i < b.length; i++) {
+      const p: number = b[i];
+      if (p === EMPTY) { continue; }
+      const v: number = typeOf(p) === KING ? 3 : 1;
+      sc += sideOf(p) === side ? v : -v;
+    }
+    return sc;
+  }
+
+  /** 困难档：两层（黑走→红最佳应手），棋盘副本还原 */
+  private search2(ms: DMove[]): DMove {
+    const start: number = Date.now();
+    const orig: number[] = this.board;
+    let best: DMove = ms[0];
+    let bestSc: number = -100000;
+    for (let k = 0; k < ms.length; k++) {
+      const b1: number[] = orig.slice();
+      this.applyOn(b1, ms[k]);
+      this.board = b1;
+      const reps: DMove[] = this.legalMoves(1);
+      let worst: number = 100000;
+      if (reps.length === 0) {
+        worst = 50000;
+      } else {
+        for (let q = 0; q < reps.length; q++) {
+          const b2: number[] = b1.slice();
+          this.applyOn(b2, reps[q]);
+          const sc: number = this.evalBoard(b2, BLACK);
+          if (sc < worst) { worst = sc; }
+        }
+      }
+      this.board = orig;
+      const gain: number = ms[k].caps.length * 0.05;
+      if (worst + gain > bestSc) { bestSc = worst + gain; best = ms[k]; }
+    }
+    console.log('AISEARCH draughts depth=2 ms=' + (Date.now() - start) + ' score=' + bestSc);
+    return best;
+  }
+
   private aiMove(): void {
     if (this.over) { return; }
     const diff: number = GameDiff.of('draughts');
     console.log('AIDIFF draughts ' + diff);
     const ms: DMove[] = this.legalMoves(BLACK);
     if (ms.length === 0) { this.endGame(true); return; }
+    if (diff === 2) {
+      const b2: DMove = this.search2(ms);
+      this.applyMove(b2);
+      return;
+    }
     let best: DMove = diff === 0 ? ms[Math.floor(Math.random() * ms.length)] : ms[0];
     let bestSc: number = -1e9;
     for (let k = 0; k < ms.length; k++) {
