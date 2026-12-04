@@ -997,6 +997,11 @@ build() {
     //   修法：主内容 Column 用 **Top** 对齐；底部弹层（右键菜单/长按提示）
     //     各自有 `.position()` / 显式定位，不依赖 Stack 的 Bottom。
     Stack({ alignContent: Alignment.Top }) {
+    // 皮肤底：整页先铺一层 skin 底色，避免搜索态露出系统浅灰
+    Column()
+      .width('100%')
+      .height('100%')
+      .backgroundColor(Skin.pageBg(this.theme().bg))
     // ★ 判据 1766：`chatPanel()` 从嵌套 else 分支**提到 Stack 直接子级**（试修）
     if (this.chatOpen) {
       // ★ 判据 1768 的第二层根因：面板渲染了，但 **`Column` 在 Stack 里后渲染、盖住了它**
@@ -1417,6 +1422,7 @@ build() {
       //      快速甩动不易甩出缓存；而 20（=80 张）等于把刚省下的节点又建回去，**12 已省 40%**。
       //   ④ 换 3 列/2 列（手机/手表）时预建量按 ×列数 自动下降，**不用另调**。
       .cachedCount(12)
+      .backgroundColor(Skin.pageBg(this.theme().bg))
       }
     }
     .width('100%')
