@@ -424,11 +424,9 @@ export struct GJunqi4 {
     }
   }
 
-  private aiTurn(): void {
-    if (this.over || this.cur === 0) { return; }
-    const seat: number = this.cur;
+  private chooseAi(seat: number): number[] {
     const ms: number[][] = this.allMoves(seat);
-    if (ms.length === 0) { this.advanceTurn(); return; }
+    if (ms.length === 0) { return [-1, -1]; }
     let best: number[] = ms[0];
     let bestSc: number = -1e9;
     for (let k = 0; k < ms.length; k++) {
@@ -467,11 +465,12 @@ export struct GJunqi4 {
         }
       }
       // 只依据「已翻开」的敌子，评估落点是否会被反吃（不偷看暗子）
-      const s3: number[] = this.board.slice();
-      this.board = s3;
-      const self: number = this.board[from];
-      this.board[to] = self;
-      this.board[from] = EMPTY;
+      const orig: number[] = this.board;
+      const sim: number[] = orig.slice();
+      this.board = sim;
+      const self: number = sim[from];
+      sim[to] = self;
+      sim[from] = EMPTY;
       let risk: number = 0;
       for (let e = 0; e < 4; e++) {
         if (e === seat) { continue; }
@@ -484,13 +483,31 @@ export struct GJunqi4 {
           else if (rr === 3) { risk += 2; }
         }
       }
-      this.board = s3;
+      this.board = orig;
       sc -= risk * 3;
       if (sc > bestSc) { bestSc = sc; best = ms[k]; }
     }
-    this.doMove(best[0], best[1]);
+    return best;
+  }
+
+  private aiTurn(): void {
+    if (this.over || this.cur === 0) { return; }
+    const pick: number[] = this.chooseAi(this.cur);
+    if (pick[0] < 0) { this.advanceTurn(); return; }
+    this.doMove(pick[0], pick[1]);
     if (this.checkOver()) { return; }
     this.advanceTurn();
+  }
+
+  private hint(): void {
+    if (this.over || this.cur !== 0) { return; }
+    const pick: number[] = this.chooseAi(this.cur);
+    if (pick[0] < 0) { this.msg = TG('没有可走的棋'); this.scheduleDraw(); return; }
+    this.selected = pick[0];
+    this.targets = [pick[1]];
+    this.msg = TG('提示：这样走');
+    Haptics.tap();
+    this.scheduleDraw();
   }
 
   private advanceScore(seat: number, from: number, to: number): number {
@@ -632,6 +649,18 @@ export struct GJunqi4 {
       .width('100%')
       .justifyContent(FlexAlign.Center)
 
+      Row() {
+        Text(TG('提示'))
+          .fontSize(FontSize.xs)
+          .fontColor(this.theme.ink)
+          .padding({ left: Space.md, right: Space.md, top: 4, bottom: 4 })
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.full)
+          .onClick(() => { this.hint(); })
+      }
+      .width('100%')
+      .justifyContent(FlexAlign.Center)
+
       Text(this.msg)
         .fontSize(FontSize.sm)
         .fontColor(Skin.inkColor(this.theme.ink))
@@ -708,5 +737,8 @@ export struct GJunqi4 {
     this.revealed = oldR;
     this.out = oldOut;
     this.cur = oldCur;
+    const hp: number[] = this.chooseAi(0);
+    const hintOk: boolean = hp[0] >= 0 && hp[1] >= 0 && this.board[hp[0]] !== EMPTY;
+    console.log('J4TEST hint=' + (hintOk ? 'PASS' : 'FAIL') + ' hp=' + hp[0] + '-' + hp[1] + ' mv=' + this.allMoves(0).length);
   }
 }

@@ -23,6 +23,8 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "提示：这样走": { "en": "Hint: this move", "ja": "ヒント：この一手", "ko": "힌트: 이 수", "fr": "Indice : ce coup", "de": "Tipp: dieser Zug", "es": "Pista: este movimiento", "pt": "Dica: este lance", "it": "Suggerimento: questa mossa", "ru": "Подсказка: этот ход", "ar": "تلميح: هذه الحركة" },
+  "没有可走的棋": { "en": "No moves left", "ja": "指せる手がない", "ko": "둘 수가 없음", "fr": "Aucun coup possible", "de": "Keine Züge mehr", "es": "Sin movimientos", "pt": "Sem jogadas", "it": "Nessuna mossa", "ru": "Ходов нет", "ar": "لا حركات متاحة" },
   "1人 + AI": { "en": "1 person + AI", "ja": "1人 + AI", "ko": "1인 + AI", "fr": "1 + IA", "de": "1 + KI", "es": "1 + IA", "pt": "1 + IA", "it": "1 + IA", "ru": "1 + ИИ", "ar": "لاعب + ذكاء" },
   "4人热座": { "en": "4-player hot-seat", "ja": "4人ホットシート", "ko": "4인 핫시트", "fr": "4 sur place", "de": "4 am Gerät", "es": "4 en local", "pt": "4 no local", "it": "4 in locale", "ru": "4 на месте", "ar": "4 على الجهاز" },
   "轮到你": { "en": "Your turn", "ja": "あなたの番", "ko": "당신 차례", "fr": "À vous", "de": "Du bist dran", "es": "Tu turno", "pt": "Sua vez", "it": "Tocca a te", "ru": "Ваш ход", "ar": "دورك" },
