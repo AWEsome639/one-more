@@ -333,12 +333,57 @@ export struct GJungle {
     this.scheduleDraw();
   }
 
+  /** 困难档：两层（黑走→红最佳应手），用棋盘副本，无 undo */
+  private search2(moves: number[][]): number[] {
+    const start: number = Date.now();
+    let best: number[] = moves[0];
+    let bestSc: number = -1000000;
+    for (let k = 0; k < moves.length; k++) {
+      const saved: number[] = this.board.slice();
+      const pc: number = this.board[moves[k][0]];
+      this.board[moves[k][1]] = pc;
+      this.board[moves[k][0]] = EMPTY;
+      const reps: number[][] = this.allMoves(1);
+      let worst: number = 1000000;
+      if (reps.length === 0) {
+        worst = 500000;
+      } else {
+        for (let q = 0; q < reps.length; q++) {
+          const s2: number[] = this.board.slice();
+          const qc: number = this.board[reps[q][0]];
+          this.board[reps[q][1]] = qc;
+          this.board[reps[q][0]] = EMPTY;
+          let sc: number = 0;
+          for (let i2 = 0; i2 < this.board.length; i2++) {
+            const p2: number = this.board[i2];
+            if (p2 === EMPTY) { continue; }
+            sc += p2 > 0 ? -this.rankOf(p2) : this.rankOf(p2);
+          }
+          if (reps[q][1] === this.idx(3, 0)) { sc = -500000; }
+          this.board = s2;
+          if (sc < worst) { worst = sc; }
+        }
+      }
+      this.board = saved;
+      const myRank: number = this.rankOf(pc);
+      worst += myRank * 0.01;
+      if (worst > bestSc) { bestSc = worst; best = moves[k]; }
+    }
+    console.log('AISEARCH jungle depth=2 ms=' + (Date.now() - start) + ' score=' + bestSc);
+    return best;
+  }
+
   private aiMove(): void {
     if (this.over) { return; }
     const diff: number = GameDiff.of('jungle');
     console.log('AIDIFF jungle ' + diff);
     const moves: number[][] = this.allMoves(BLACK);
     if (moves.length === 0) { this.endGame(true); return; }
+    if (diff === 2) {
+      const b2: number[] = this.search2(moves);
+      this.doMove(b2[0], b2[1]);
+      return;
+    }
     let best: number[] = diff === 0 ? moves[Math.floor(Math.random() * moves.length)] : moves[0];
     let bestSc: number = -1e9;
     for (let k = 0; k < moves.length; k++) {
