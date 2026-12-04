@@ -275,6 +275,39 @@ export struct GChineseCheckers {
     this.onFinish(r);
   }
 
+  /** 纯选着：返回 [from,to]；无着法 [-1,-1]。供 aiTurn 与自测共用 */
+  private chooseAiMove(seat: number): number[] {
+    const tip: number[] = this.targetTip(seat);
+    let tcx: number = 0;
+    let tcy: number = 0;
+    for (let i2 = 0; i2 < tip.length; i2++) { tcx += this.cellX[tip[i2]]; tcy += this.cellY[tip[i2]]; }
+    tcx /= tip.length;
+    tcy /= tip.length;
+    const distTo = (cell: number): number => {
+      const dx: number = this.cellX[cell] - tcx;
+      const dy: number = this.cellY[cell] - tcy;
+      return dx * dx + dy * dy;
+    };
+    let myPieces: number[] = [];
+    for (let i2 = 0; i2 < this.cells.length; i2++) {
+      if (this.pieces[i2] === seat + 1) { myPieces.push(i2); }
+    }
+    let bestFrom: number = -1;
+    let bestTo: number = -1;
+    let bestSc: number = -1e18;
+    for (let pi = 0; pi < myPieces.length; pi++) {
+      const i: number = myPieces[pi];
+      const ms: number[] = this.movesFor(i);
+      for (let k = 0; k < ms.length; k++) {
+        const j2: number = ms[k];
+        let sc: number = distTo(i) - distTo(j2);
+        if (this.pieces[j2] === 0 && tip.indexOf(j2) >= 0) { sc += 40; }
+        if (sc > bestSc) { bestSc = sc; bestFrom = i; bestTo = j2; }
+      }
+    }
+    return [bestFrom, bestTo];
+  }
+
   private aiTurn(): void {
     if (this.over) { return; }
     if (this.current >= this.seats.length) { this.current = 0; }
@@ -284,30 +317,9 @@ export struct GChineseCheckers {
       this.scheduleDraw();
       return;
     }
-    const tip: number[] = this.targetTip(seat);
-    let tcx: number = 0;
-    let tcy: number = 0;
-    for (let i = 0; i < tip.length; i++) { tcx += this.cellX[tip[i]]; tcy += this.cellY[tip[i]]; }
-    tcx /= tip.length;
-    tcy /= tip.length;
-    let bestFrom: number = -1;
-    let bestTo: number = -1;
-    let bestSc: number = -1e9;
-    for (let i = 0; i < this.cells.length; i++) {
-      if (this.pieces[i] !== seat + 1) { continue; }
-      const ms: number[] = this.movesFor(i);
-      for (let k = 0; k < ms.length; k++) {
-        const j: number = ms[k];
-        const dx: number = this.cellX[j] - tcx;
-        const dy: number = this.cellY[j] - tcy;
-        let sc: number = -(dx * dx + dy * dy);
-        const sx: number = this.cellX[i] - tcx;
-        const sy: number = this.cellY[i] - tcy;
-        sc += (sx * sx + sy * sy) * 0.15;
-        if (this.tipOfSeat(seat) >= 0) { sc += 0; }
-        if (sc > bestSc) { bestSc = sc; bestFrom = i; bestTo = j; }
-      }
-    }
+    const pick: number[] = this.chooseAiMove(seat);
+    const bestFrom: number = pick[0];
+    const bestTo: number = pick[1];
     if (bestFrom >= 0) {
       this.pieces[bestFrom] = 0;
       this.pieces[bestTo] = seat + 1;
@@ -392,6 +404,9 @@ export struct GChineseCheckers {
     console.log('CCTEST cells=' + (this.cells.length === 121 ? 'PASS' : 'FAIL'));
     console.log('CCTEST tips=' + (this.tips.length === 6 && this.tips[0].length === 10 ? 'PASS' : 'FAIL'));
     console.log('CCTEST neighbors=' + (this.movesFor(this.tips[0][0]).length > 0 ? 'PASS' : 'FAIL'));
+    const mvAi: number[] = this.chooseAiMove(1);
+    const okAi: boolean = mvAi[0] >= 0 && mvAi[1] >= 0 && this.pieces[mvAi[0]] === 2;
+    console.log('CCTEST aiMove=' + (okAi ? 'PASS' : 'FAIL'));
   }
 
   build() {
