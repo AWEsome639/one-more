@@ -1173,12 +1173,12 @@ struct GameHost {
                 //   **一字一行**的竖排（截图拍到「缺/运/算/符」竖着摞）。⇒ 单行 + 省略号。
                 // ★★★ 2026-12-01 真机（780 英文 Continuous Recognition）：可用宽仅 ~60vp，
                 //   标题只剩 "Conti…"、副标题 "Remem…" ⇒ 窄屏长名改两行、副标题让位。
-                .fontSize(this.narrowLongTitle() ? FontSize.md : (this.tinyScreen() ? FontSize.md : FontSize.xl))
+                .fontSize(this.gameId === 'one_more_run' ? FontSize.md : (this.narrowLongTitle() ? FontSize.md : (this.tinyScreen() ? FontSize.md : FontSize.xl)))
                 .minFontSize(10)
                 .maxFontSize(this.tinyScreen() ? FontSize.md : FontSize.xl)
                 .fontWeight(FontWeight.Bold)
                 .fontColor(this.skinPageOn() ? Skin.inkColor(this.theme().ink) : this.theme().ink)
-                .maxLines(this.narrowLongTitle() ? 2 : 1)
+                .maxLines(this.gameId === 'one_more_run' ? 2 : (this.narrowLongTitle() ? 2 : 1))
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
               // 副标题：极小屏直接不显示（让位给演示条/棋盘）；窄屏长名也让位
               if (!Bp.hideGameTitle() && !this.narrowLongTitle()) {
