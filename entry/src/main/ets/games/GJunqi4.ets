@@ -634,7 +634,7 @@ export struct GJunqi4 {
 
       Text(this.msg)
         .fontSize(FontSize.sm)
-        .fontColor(this.theme.ink)
+        .fontColor(Skin.inkColor(this.theme.ink))
         .width('100%')
         .textAlign(TextAlign.Center)
         .maxLines(1)
@@ -646,6 +646,7 @@ export struct GJunqi4 {
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md })
+    .backgroundColor(Skin.pageBg(this.theme.bg))
   }
 
   // ───────────── 自测 ─────────────

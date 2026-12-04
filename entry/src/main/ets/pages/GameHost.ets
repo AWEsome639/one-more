@@ -14,6 +14,7 @@
 import { LengthMetrics } from '@kit.ArkUI';
 import { TG } from '../core/GameI18n'
 import { TN } from '../core/I18n';
+import { Skin } from '../core/Skin';
 import { Hint } from '../ai/Hint';
 import { Demo } from '../core/Demo';
 import { Tv } from '../core/Tv';
@@ -1172,14 +1173,14 @@ struct GameHost {
                 .minFontSize(10)
                 .maxFontSize(this.tinyScreen() ? FontSize.md : FontSize.xl)
                 .fontWeight(FontWeight.Bold)
-                .fontColor(this.theme().ink)
+                .fontColor(this.gameId === 'junqi4' ? Skin.inkColor(this.theme().ink) : this.theme().ink)
                 .maxLines(this.narrowLongTitle() ? 2 : 1)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
               // 副标题：极小屏直接不显示（让位给演示条/棋盘）；窄屏长名也让位
               if (!Bp.hideGameTitle() && !this.narrowLongTitle()) {
                 Text(this.subTagline())
                   .fontSize(FontSize.xs)
-                  .fontColor(this.theme().inkFaint)
+                  .fontColor(this.gameId === 'junqi4' ? Skin.inkSoftColor(this.theme().inkSoft) : this.theme().inkFaint)
                   .maxLines(2)
                   .textOverflow({ overflow: TextOverflow.Ellipsis })
               }
@@ -3978,7 +3979,7 @@ struct GameHost {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(this.theme().bg)
+    .backgroundColor(this.gameId === 'junqi4' ? Skin.pageBg(this.theme().bg) : this.theme().bg)
     // ★★★ 2026-10-29（PC/2in1，项目 F 阶段 1）：**键盘快捷键**
     //   · ESC ⇒ 返回游戏列表（等于点左上角那个 ‹）
     //   · 只在桌面/大屏上生效（`Tv.desktopKeys()`）⇒ 手机/平板零影响
