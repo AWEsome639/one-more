@@ -47,14 +47,14 @@ export class Skin {
     {
       id: 'paper', nameZh: '纸张', nameEn: 'Paper',
       bg: '#F4EFE6', surface: '#FFFDF8', ink: '#2F2A24', inkSoft: '#6E6458', line: '#D9CFC0',
-      boardLight: '#FBF3E2', boardDark: '#C9B79B', boardLine: '#7A6A55',
+      boardLight: '#FBF3E2', boardDark: '#8C775A', boardLine: '#7A6A55',
       pieceWhite: '#FFFFFF', pieceBlack: '#2A241C'
     },
     {
       id: 'neon', nameZh: '霓虹', nameEn: 'Neon',
       bg: '#0B0F1A', surface: '#141B2D', ink: '#E8F1FF', inkSoft: '#9FB2D6', line: '#2A3A5C',
       boardLight: '#1E2A44', boardDark: '#2E3E63', boardLine: '#4C6FFF',
-      pieceWhite: '#EAF2FF', pieceBlack: '#0A1020'
+      pieceWhite: '#EAF2FF', pieceBlack: '#7C9BFF'
     },
     {
       id: 'pixel', nameZh: '像素', nameEn: 'Pixel',
@@ -65,7 +65,7 @@ export class Skin {
     {
       id: 'eyecare', nameZh: '护眼', nameEn: 'Eye care',
       bg: '#E9F1E4', surface: '#F7FBF3', ink: '#2C3A2A', inkSoft: '#5F6F5A', line: '#CBD8C3',
-      boardLight: '#F1E9CF', boardDark: '#A9B98A', boardLine: '#6C7A55',
+      boardLight: '#F1E9CF', boardDark: '#6B7B52', boardLine: '#6C7A55',
       pieceWhite: '#FFFDF2', pieceBlack: '#2E3A2A'
     }
   ];
