@@ -73,6 +73,7 @@ export struct GJunqi4 {
   @State private msg: string = '';
   @State private over: boolean = false;
   @State private uiTick: number = 0;
+  @State private hotSeat: boolean = false;
 
   aboutToAppear(): void {
     this.boardSize = this.calcBoard();
@@ -411,7 +412,7 @@ export struct GJunqi4 {
     this.selected = -1;
     this.targets = [];
     this.uiTick = this.uiTick + 1;
-    if (n === 0) {
+    if (n === 0 || this.hotSeat) {
       this.msg = TG('轮到你');
       this.scheduleDraw();
     } else {
@@ -509,7 +510,7 @@ export struct GJunqi4 {
       this.scheduleDraw();
       return;
     }
-    if (p !== EMPTY && jOwner(p) === 0) {
+    if (p !== EMPTY && jOwner(p) === this.cur && (this.hotSeat || this.cur === 0)) {
       this.selected = i;
       this.targets = this.movesFor(i);
       Haptics.tap();
@@ -583,13 +584,33 @@ export struct GJunqi4 {
       ctx.font = `${Math.round(c * 0.38)}px sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      const hidden: boolean = seat !== 0 && !this.revealed[i];
+      const showSeat: number = this.hotSeat ? this.cur : 0;
+      const hidden: boolean = seat !== showSeat && !this.revealed[i];
       ctx.fillText(hidden ? '?' : J4_NAMES[t], cx, cy);
     }
   }
 
   build() {
     Column({ space: Space.sm }) {
+      Row({ space: Space.xs }) {
+        Text('1P + AI')
+          .fontSize(FontSize.xs)
+          .fontColor(this.hotSeat ? this.theme.inkSoft : Accent.inkOn(Palette.primary))
+          .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
+          .backgroundColor(this.hotSeat ? this.theme.surfaceAlt : Palette.primary)
+          .borderRadius(Radius.full)
+          .onClick(() => { Haptics.tap(); this.hotSeat = false; this.reset(); })
+        Text('4P')
+          .fontSize(FontSize.xs)
+          .fontColor(this.hotSeat ? Accent.inkOn(Palette.primary) : this.theme.inkSoft)
+          .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
+          .backgroundColor(this.hotSeat ? Palette.primary : this.theme.surfaceAlt)
+          .borderRadius(Radius.full)
+          .onClick(() => { Haptics.tap(); this.hotSeat = true; this.reset(); })
+      }
+      .width('100%')
+      .justifyContent(FlexAlign.Center)
+
       Text(this.msg)
         .fontSize(FontSize.sm)
         .fontColor(this.theme.ink)
