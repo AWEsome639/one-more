@@ -588,6 +588,7 @@ build() {
       .scrollable(true)
       .animationDuration(Motion.base)
       .divider({ strokeWidth: 0 })
+      .backgroundColor(Skin.pageBg(this.theme().bg))
       .onChange((i: number) => {
         Haptics.tick();   // ★ 手感：切页给最轻的一下
 
