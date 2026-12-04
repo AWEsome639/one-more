@@ -593,14 +593,14 @@ export struct GJunqi4 {
   build() {
     Column({ space: Space.sm }) {
       Row({ space: Space.xs }) {
-        Text('1P + AI')
+        Text(TG('1人 + AI'))
           .fontSize(FontSize.xs)
           .fontColor(this.hotSeat ? this.theme.inkSoft : Accent.inkOn(Palette.primary))
           .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
           .backgroundColor(this.hotSeat ? this.theme.surfaceAlt : Palette.primary)
           .borderRadius(Radius.full)
           .onClick(() => { Haptics.tap(); this.hotSeat = false; this.reset(); })
-        Text('4P')
+        Text(TG('4人热座'))
           .fontSize(FontSize.xs)
           .fontColor(this.hotSeat ? Accent.inkOn(Palette.primary) : this.theme.inkSoft)
           .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
