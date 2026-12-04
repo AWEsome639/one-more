@@ -203,15 +203,9 @@ export struct GOneMoreRun {
   private beginReflex(): void {
     this.targetX = 12 + Math.floor(Math.random() * 76);
     this.targetY = 18 + Math.floor(Math.random() * 64);
-    this.targetOn = false;
+    this.targetOn = true;
     this.cancelTimer();
-    this.timer = setTimeout(() => {
-      this.timer = -1;
-      if (this.phase === 'play' && this.kind === KIND_REFLEX) {
-        this.targetOn = true;
-        this.startClock(this.baseTime() + 400);
-      }
-    }, 500);
+    this.startClock(this.baseTime() + 800);
   }
 
   private hitTarget(): void {
@@ -320,6 +314,11 @@ export struct GOneMoreRun {
     this.kind = KIND_MATH;
     this.beginMath();
     if (this.mathChoices.indexOf(String(this.mathAnswer)) < 0) { ok = false; }
+    // 反应：靶子应立即出现且有时限
+    this.kind = KIND_REFLEX;
+    this.beginReflex();
+    if (!this.targetOn || this.timeLeft <= 0) { ok = false; }
+    this.cancelTimer();
     // 强化（只测数值，不触发 beginStage / 计时器）
     const s0: number = this.shields;
     this.shields = this.shields + 1;
