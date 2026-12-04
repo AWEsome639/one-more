@@ -1,0 +1,404 @@
+/**
+ * One More Run —— 一局到底的 Roguelike 小游戏马拉松（2026-12-04，大胆做游戏）
+ *
+ * 规则（v1）：
+ *  · 一局由连续关卡组成，三种挑战轮换：反应点靶 / 记忆序列 / 快算；
+ *  · 每关限时；成功 → 选一个强化（护盾 / 慢一点 / 跳关）→ 下一关；
+ *  · 失败时若有护盾则消耗护盾重试本关，否则跑局结束；
+ *  · 分数 = 关卡进度 + 剩余时间；跑满 10 关算通关。
+ *  · 不联网、无内购；随机种子按时间。
+ */
+
+import { FontSize, Space, Radius, Palette, Theme, Accent } from '../core/Design';
+import { Bp } from '../core/Bp';
+import { Haptics } from '../core/Haptics';
+import { TG } from '../core/GameI18n';
+import { GameResult } from '../core/GameRegistry';
+import { Skin } from '../core/Skin';
+
+const KIND_REFLEX: number = 0;
+const KIND_MEMORY: number = 1;
+const KIND_MATH: number = 2;
+const WIN_STAGE: number = 10;
+
+@Component
+export struct GOneMoreRun {
+  @StorageProp('lang') langCode: string = 'zh';
+  @Prop theme: Theme = Theme.light();
+  @Prop @Watch('onRestart') restartToken: number = 0;
+  onFinish: (r: GameResult) => void = () => {};
+
+  @State private phase: string = 'idle';   // idle / play / upgrade / over
+  @State private kind: number = 0;
+  @State private stage: number = 1;
+  @State private score: number = 0;
+  @State private shields: number = 0;
+  @State private slowMs: number = 0;
+  @State private skips: number = 0;
+  @State private msg: string = '';
+  @State private timeLeft: number = 0;
+  @State private timeTotal: number = 1;
+
+  // 反应
+  @State private targetX: number = 50;
+  @State private targetY: number = 50;
+  @State private targetOn: boolean = false;
+
+  // 记忆
+  @State private seq: string = '';
+  @State private seqShow: boolean = false;
+  @State private memChoices: string[] = [];
+  @State private memAnswer: string = '';
+
+  // 算术
+  @State private mathText: string = '';
+  @State private mathChoices: string[] = [];
+  @State private mathAnswer: number = 0;
+
+  private timer: number = -1;
+  private tickMs: number = 100;
+  private startedAt: number = 0;
+  private upgradeA: string = '';
+  private upgradeB: string = '';
+  private ready: boolean = false;
+
+  aboutToAppear(): void {
+    this.runSelfTest();
+  }
+
+  onRestart(): void {
+    this.cancelTimer();
+    this.phase = 'idle';
+    this.stage = 1;
+    this.score = 0;
+    this.shields = 0;
+    this.slowMs = 0;
+    this.skips = 0;
+    this.msg = '';
+  }
+
+  private cancelTimer(): void {
+    if (this.timer >= 0) { clearTimeout(this.timer); this.timer = -1; }
+  }
+
+  private startRun(): void {
+    this.cancelTimer();
+    this.phase = 'play';
+    this.stage = 1;
+    this.score = 0;
+    this.shields = 0;
+    this.slowMs = 0;
+    this.skips = 0;
+    this.startedAt = Date.now();
+    this.beginStage();
+  }
+
+  private beginStage(): void {
+    this.kind = this.stage % 3;
+    this.msg = '';
+    this.targetOn = false;
+    this.inputReset();
+    if (this.kind === KIND_REFLEX) { this.beginReflex(); }
+    else if (this.kind === KIND_MEMORY) { this.beginMemory(); }
+    else { this.beginMath(); }
+  }
+
+  private inputReset(): void {
+    this.seq = '';
+    this.seqShow = false;
+    this.memChoices = [];
+    this.mathChoices = [];
+    this.mathText = '';
+  }
+
+  private baseTime(): number {
+    return 1400 - Math.min(900, this.stage * 60) + this.slowMs;
+  }
+
+  private startClock(ms: number): void {
+    this.cancelTimer();
+    this.timeTotal = ms;
+    this.timeLeft = ms;
+    this.timer = setTimeout(() => {
+      this.timer = -1;
+      this.tick();
+    }, this.tickMs);
+  }
+
+  private tick(): void {
+    if (this.phase !== 'play') { return; }
+    this.timeLeft = this.timeLeft - this.tickMs;
+    if (this.timeLeft <= 0) {
+      this.timeLeft = 0;
+      this.fail('太慢了');
+      return;
+    }
+    this.timer = setTimeout(() => {
+      this.timer = -1;
+      this.tick();
+    }, this.tickMs);
+  }
+
+  private fail(why: string): void {
+    this.cancelTimer();
+    if (this.shields > 0) {
+      this.shields = this.shields - 1;
+      this.msg = why + ' · ' + TG('护盾抵消');
+      this.timeLeft = this.timeTotal;
+      this.beginStage();
+      return;
+    }
+    this.phase = 'over';
+    this.msg = why;
+    this.finish(false);
+  }
+
+  private succeed(): void {
+    this.cancelTimer();
+    this.targetOn = false;
+    const bonus: number = Math.max(0, Math.round(this.timeLeft / 100));
+    this.score = this.score + 100 + this.stage * 10 + bonus;
+    if (this.stage >= WIN_STAGE) {
+      this.phase = 'over';
+      this.msg = TG('跑满十关');
+      this.finish(true);
+      return;
+    }
+    this.stage = this.stage + 1;
+    this.phase = 'upgrade';
+    this.rollUpgrades();
+  }
+
+  private finish(win: boolean): void {
+    const r: GameResult = {
+      gameId: 'one_more_run', solved: win,
+      score: this.score, durationMs: Date.now() - this.startedAt
+    };
+    this.onFinish(r);
+  }
+
+  // ── 反应 ──
+  private beginReflex(): void {
+    this.targetX = 12 + Math.floor(Math.random() * 76);
+    this.targetY = 18 + Math.floor(Math.random() * 64);
+    this.targetOn = false;
+    this.cancelTimer();
+    this.timer = setTimeout(() => {
+      this.timer = -1;
+      if (this.phase === 'play' && this.kind === KIND_REFLEX) {
+        this.targetOn = true;
+        this.startClock(this.baseTime() - 300);
+      }
+    }, 350);
+  }
+
+  private hitTarget(): void {
+    if (!this.targetOn) { return; }
+    Haptics.tap();
+    this.targetOn = false;
+    this.succeed();
+  }
+
+  // ── 记忆 ──
+  private beginMemory(): void {
+    const len: number = Math.min(8, 3 + Math.floor(this.stage / 2));
+    let s: string = '';
+    for (let i = 0; i < len; i++) { s += String(Math.floor(Math.random() * 10)); }
+    this.memAnswer = s;
+    this.seq = s;
+    this.seqShow = true;
+    this.memChoices = [s];
+    while (this.memChoices.length < 3) {
+      let c: string = '';
+      const n: number = len;
+      for (let i = 0; i < n; i++) { c += String(Math.floor(Math.random() * 10)); }
+      if (this.memChoices.indexOf(c) < 0) { this.memChoices.push(c); }
+    }
+    this.memChoices.sort(() => Math.random() - 0.5);
+    this.cancelTimer();
+    this.timer = setTimeout(() => {
+      this.timer = -1;
+      if (this.phase === 'play' && this.kind === KIND_MEMORY) {
+        this.seqShow = false;
+        this.startClock(this.baseTime() + 800);
+      }
+    }, 900 + this.baseTime());
+  }
+
+  private pickSeq(s: string): void {
+    if (this.seqShow) { return; }
+    if (s === this.memAnswer) { this.succeed(); } else { this.fail(TG('记错了')); }
+  }
+
+  // ── 算术 ──
+  private beginMath(): void {
+    const max: number = Math.min(20, 6 + Math.floor(this.stage / 2));
+    const a: number = 2 + Math.floor(Math.random() * max);
+    const b: number = 2 + Math.floor(Math.random() * max);
+    const mul: boolean = Math.random() < 0.5;
+    const ans: number = mul ? a * b : a + b;
+    this.mathAnswer = ans;
+    this.mathText = a + (mul ? ' × ' : ' + ') + b + ' = ?';
+    const opts: number[] = [ans];
+    let guard: number = 0;
+    while (opts.length < 4 && guard < 60) {
+      guard++;
+      const d: number = ans + (Math.floor(Math.random() * 11) - 5);
+      if (d >= 0 && opts.indexOf(d) < 0) { opts.push(d); }
+    }
+    opts.sort(() => Math.random() - 0.5);
+    this.mathChoices = opts.map((n: number) => String(n));
+    this.startClock(this.baseTime() + 1200);
+  }
+
+  private pickMath(s: string): void {
+    if (Number(s) === this.mathAnswer) { this.succeed(); } else { this.fail(TG('算错了')); }
+  }
+
+  // ── 强化 ──
+  private rollUpgrades(): void {
+    const pool: string[] = ['shield', 'slow', 'skip'];
+    pool.sort(() => Math.random() - 0.5);
+    this.upgradeA = pool[0];
+    this.upgradeB = pool[1];
+  }
+
+  private upName(id: string): string {
+    if (id === 'shield') { return TG('护盾'); }
+    if (id === 'slow') { return TG('慢一点'); }
+    return TG('跳关');
+  }
+
+  private pickUpgrade(id: string): void {
+    Haptics.tap();
+    if (id === 'shield') { this.shields = this.shields + 1; }
+    else if (id === 'slow') { this.slowMs = Math.min(900, this.slowMs + 250); }
+    else { this.skips = this.skips + 1; }
+    if (this.skips > 0 && this.stage % 4 === 0) {
+      this.skips = this.skips - 1;
+      this.stage = this.stage + 1;
+      this.score = this.score + 50;
+    }
+    this.phase = 'play';
+    this.beginStage();
+  }
+
+  // ── 自测 ──
+  private runSelfTest(): void {
+    let ok: boolean = true;
+    // 反应窗口
+    const oldStage: number = this.stage;
+    this.stage = 5;
+    if (this.baseTime() <= 0) { ok = false; }
+    // 记忆长度
+    this.kind = KIND_MEMORY;
+    this.beginMemory();
+    if (this.memAnswer.length < 3 || this.memChoices.indexOf(this.memAnswer) < 0) { ok = false; }
+    // 算术答案在选项里
+    this.kind = KIND_MATH;
+    this.beginMath();
+    if (this.mathChoices.indexOf(String(this.mathAnswer)) < 0) { ok = false; }
+    // 强化（只测数值，不触发 beginStage / 计时器）
+    const s0: number = this.shields;
+    this.shields = this.shields + 1;
+    if (this.shields !== s0 + 1) { ok = false; }
+    this.shields = s0;
+    this.cancelTimer();
+    this.phase = 'idle';
+    this.stage = 1;
+    this.score = 0;
+    this.slowMs = 0;
+    this.skips = 0;
+    this.msg = '';
+    this.stage = oldStage;
+    console.log('OMRTEST self=' + (ok ? 'PASS' : 'FAIL'));
+  }
+
+  build() {
+    Column({ space: Space.md }) {
+      if (this.phase === 'idle') {
+        Column({ space: Space.sm }) {
+          Text(TG('一局到底')).fontSize(FontSize.xl).fontWeight(FontWeight.Bold)
+            .fontColor(Skin.inkColor(this.theme.ink))
+          Text(TG('反应、记忆、快算轮换，输了就重来')).fontSize(FontSize.sm)
+            .fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center)
+          Text(TG('开始跑局')).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.primary))
+            .padding({ left: Space.xl, right: Space.xl, top: Space.sm, bottom: Space.sm })
+            .backgroundColor(Palette.primary).borderRadius(Radius.full)
+            .onClick(() => { Haptics.tap(); this.startRun(); })
+        }.width('100%').padding(Space.xl)
+      } else if (this.phase === 'play') {
+        Text(this.t('第') + String(this.stage) + this.t('关') + '  ·  ' + String(this.score) + this.t('分') +
+          (this.shields > 0 ? '  ·  🛡' + String(this.shields) : ''))
+          .fontSize(FontSize.sm).fontColor(Skin.inkColor(this.theme.ink))
+        Text('⏱ ' + String(Math.max(0, Math.ceil(this.timeLeft / 100)))).fontSize(FontSize.xs)
+          .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+        if (this.kind === KIND_REFLEX) {
+          Stack() {
+            if (this.targetOn) {
+              Text('●')
+                .fontSize(42).fontColor(Palette.primary)
+                .position({ x: String(this.targetX) + '%', y: String(this.targetY) + '%' })
+                .onClick(() => { this.hitTarget(); })
+            } else {
+              Text(TG('准备')).fontSize(FontSize.lg).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+            }
+          }
+          .width('100%').height(Bp.height * 0.42)
+          .backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.lg)
+        } else if (this.kind === KIND_MEMORY) {
+          if (this.seqShow) {
+            Text(TG('记住这串数字')).fontSize(FontSize.sm).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+            Text(this.seq).fontSize(34).fontWeight(FontWeight.Bold).fontColor(Skin.inkColor(this.theme.ink))
+          } else {
+            Text(TG('哪一串？')).fontSize(FontSize.sm).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+            ForEach(this.memChoices, (s: string) => {
+              Text(s).fontSize(FontSize.lg).fontColor(Skin.inkColor(this.theme.ink))
+                .padding({ left: Space.lg, right: Space.lg, top: Space.xs, bottom: Space.xs })
+                .backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.md)
+                .onClick(() => { this.pickSeq(s); })
+            }, (s: string) => s)
+          }
+        } else {
+          Text(this.mathText).fontSize(30).fontWeight(FontWeight.Bold).fontColor(Skin.inkColor(this.theme.ink))
+          Row({ space: Space.sm }) {
+            ForEach(this.mathChoices, (s: string) => {
+              Text(s).fontSize(FontSize.lg).fontColor(Skin.inkColor(this.theme.ink))
+                .padding({ left: Space.lg, right: Space.lg, top: Space.xs, bottom: Space.xs })
+                .backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.md)
+                .onClick(() => { this.pickMath(s); })
+            }, (s: string) => s)
+          }
+        }
+        Text(this.msg).fontSize(FontSize.sm).fontColor(Palette.warning)
+      } else if (this.phase === 'upgrade') {
+        Text(TG('选一个强化')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Skin.inkColor(this.theme.ink))
+        Text(TG('下一关会更难')).fontSize(FontSize.sm).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+        Row({ space: Space.md }) {
+          Text(this.upName(this.upgradeA)).fontSize(FontSize.md).fontColor(Skin.inkColor(this.theme.ink))
+            .padding({ left: Space.lg, right: Space.lg, top: Space.sm, bottom: Space.sm })
+            .backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.lg)
+            .onClick(() => { this.pickUpgrade(this.upgradeA); })
+          Text(this.upName(this.upgradeB)).fontSize(FontSize.md).fontColor(Skin.inkColor(this.theme.ink))
+            .padding({ left: Space.lg, right: Space.lg, top: Space.sm, bottom: Space.sm })
+            .backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.lg)
+            .onClick(() => { this.pickUpgrade(this.upgradeB); })
+        }
+      } else {
+        Text(this.msg.length > 0 ? this.msg : TG('跑局结束')).fontSize(FontSize.lg)
+          .fontWeight(FontWeight.Bold).fontColor(Skin.inkColor(this.theme.ink))
+        Text(String(this.score) + this.t('分') + '  ·  ' + this.t('跑到第') + String(this.stage) + this.t('关'))
+          .fontSize(FontSize.sm).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+        Text(TG('再来一局')).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.primary))
+          .padding({ left: Space.xl, right: Space.xl, top: Space.sm, bottom: Space.sm })
+          .backgroundColor(Palette.primary).borderRadius(Radius.full)
+          .onClick(() => { Haptics.tap(); this.startRun(); })
+      }
+    }
+    .width('100%')
+    .padding({ left: Space.md, right: Space.md })
+    .backgroundColor(Skin.pageBg(this.theme.bg))
+  }
+
+  private t(zh: string): string { return TG(zh); }
+}

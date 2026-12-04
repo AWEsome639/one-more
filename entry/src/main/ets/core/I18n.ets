@@ -415,6 +415,7 @@ const GAME_TAGLINE: Record<string, Record<string, string>> = {
 
   "junqi": { "ja": "軍旗を奪え", "ko": "군기를 빼앗아라", "fr": "Emparez-vous du drapeau", "de": "Erobere die Flagge", "es": "Captura la bandera", "ru": "Захватите флаг", "ar": "استول على العلم", "pt": "Capture a bandeira", "it": "Cattura la bandiera" },
   "junqi4": { "ja": "四人二チーム、旗を奪え", "ko": "4인 2팀, 깃발을 빼앗아라", "fr": "Quatre joueurs, deux équipes", "de": "Vier Spieler, zwei Teams", "es": "Cuatro jugadores, dos equipos", "ru": "Четверо, две команды", "ar": "أربعة لاعبين وفريقان", "pt": "Quatro jogadores, duas equipes", "it": "Quattro giocatori, due squadre" },
+  "one_more_run": { "ja": "一気に走り切れ", "ko": "끝까지 달려라", "fr": "Une course sans fin", "de": "Ein Lauf, kein Ende", "es": "Una carrera sin fin", "ru": "Один забег без конца", "ar": "سباق بلا نهاية", "pt": "Uma corrida sem fim", "it": "Una corsa senza fine" },
 
   "draughts": { "ja": "連続取りで王に", "ko": "연속 잡기로 왕이 되세요", "fr": "Enchaînez les prises et couronnez", "de": "Mehrfachschlag und Dame werden", "es": "Encadena capturas y corona", "ru": "Бейте цепочкой и станьте дамкой", "ar": "سلسلة أكل وترقية إلى ملكة", "pt": "Encadeie capturas e coroe", "it": "Incatena le prese e diventa dama" },
 

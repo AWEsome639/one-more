@@ -1446,6 +1446,7 @@ export class ProgressStore {
    *   由 `ProgressStore.init()` 在 UI 起来之前恢复。
    */
   static saveSkin(id: string): void {
+    console.log('SKINSAVE ' + id);
     ProgressStore.putString('skin', id);
   }
 

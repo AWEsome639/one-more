@@ -89,6 +89,7 @@ export class Skin {
   static rev(): number { return Skin.revNum; }
 
   static set(id: string): void {
+    console.log('SKINSET ' + id);
     Skin.revNum++;
     AppStorage.setOrCreate('skin', id);
   }

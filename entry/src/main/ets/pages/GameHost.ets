@@ -82,6 +82,7 @@ import { GShogi } from '../games/GShogi';
 import { GChineseCheckers } from '../games/GChineseCheckers';
 import { GJungqi } from '../games/GJunqi';
 import { GJunqi4 } from '../games/GJunqi4';
+import { GOneMoreRun } from '../games/GOneMoreRun';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
 import { GChess } from '../games/GChess';
@@ -1639,6 +1640,8 @@ struct GameHost {
             } else {
               GJungqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'one_more_run') {
+            GOneMoreRun({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'junqi4') {
             GJunqi4({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'draughts') {
