@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
+import { ProgressStore } from '../core/ProgressStore';
 
 const KIND_REFLEX: number = 0;
 const KIND_MEMORY: number = 1;
@@ -335,6 +336,11 @@ export struct GOneMoreRun {
     console.log('OMRTEST self=' + (ok ? 'PASS' : 'FAIL'));
   }
 
+  private bestLine(): string {
+    const b: number = ProgressStore.bestOf('one_more_run');
+    return b > 0 ? (TG('最佳') + ' ' + String(b) + TG('分')) : TG('还没有纪录');
+  }
+
   build() {
     Column({ space: Space.md }) {
       if (this.phase === 'idle') {
@@ -343,6 +349,7 @@ export struct GOneMoreRun {
             .fontColor(Skin.inkColor(this.theme.ink))
           Text(TG('反应、记忆、快算轮换，输了就重来')).fontSize(FontSize.sm)
             .fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center)
+          Text(this.bestLine()).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
           Text(TG('开始跑局')).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.primary))
             .padding({ left: Space.xl, right: Space.xl, top: Space.sm, bottom: Space.sm })
             .backgroundColor(Palette.primary).borderRadius(Radius.full)

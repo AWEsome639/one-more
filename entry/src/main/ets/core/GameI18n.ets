@@ -23,6 +23,8 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "最佳": { "en": "Best", "ja": "ベスト", "ko": "최고", "fr": "Record", "de": "Bestes", "es": "Mejor", "pt": "Melhor", "it": "Record", "ru": "Рекорд", "ar": "الأفضل" },
+  "还没有纪录": { "en": "No record yet", "ja": "記録なし", "ko": "기록 없음", "fr": "Pas encore de record", "de": "Noch kein Rekord", "es": "Sin récord aún", "pt": "Sem recorde ainda", "it": "Nessun record", "ru": "Рекорда нет", "ar": "لا يوجد رقم بعد" },
   "一局到底": { "en": "One run", "ja": "一気に走る", "ko": "한 번에 달리기", "fr": "Une course", "de": "Ein Lauf", "es": "Una carrera", "pt": "Uma corrida", "it": "Una corsa", "ru": "Один забег", "ar": "جولة واحدة" },
   "反应、记忆、快算轮换，输了就重来": { "en": "Reflex, memory, math — lose and start over", "ja": "反応・記憶・暗算の交代、負けたら最初から", "ko": "반응·기억·암산 교대, 지면 처음부터", "fr": "Réflexe, mémoire, calcul — perdu, on recommence", "de": "Reaktion, Gedächtnis, Rechnen — verloren, neu starten", "es": "Reflejos, memoria, cálculo: pierdes y reinicias", "pt": "Reflexo, memória, cálculo: perdeu, recomeça", "it": "Riflessi, memoria, calcolo: perso, si riparte", "ru": "Реакция, память, счёт — проиграл и заново", "ar": "رد فعل وذاكرة وحساب — خسرت فابدأ من جديد" },
   "开始跑局": { "en": "Start the run", "ja": "走り出す", "ko": "달리기 시작", "fr": "Lancer la course", "de": "Lauf starten", "es": "Empezar la carrera", "pt": "Começar a corrida", "it": "Inizia la corsa", "ru": "Начать забег", "ar": "ابدأ الجولة" },
