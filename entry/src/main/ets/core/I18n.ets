@@ -1188,8 +1188,8 @@ export function gameName(id: string, zh: string, en: string): string {
 }
 
 const EXTRA: Record<string, Record<string, string>> = {
-  "1人 + AI": { "ja": "1人 + AI", "ko": "1인 + AI", "es": "1 + IA", "fr": "1 + IA", "de": "1 + KI", "pt": "1 + IA", "ru": "1 + ИИ", "it": "1 + IA", "ar": "لاعب + ذكاء", "zh-Hant": "1人 + AI" },
-  "4人热座": { "ja": "4人ホットシート", "ko": "4인 핫시트", "es": "4 en local", "fr": "4 sur place", "de": "4 am Gerät", "pt": "4 no local", "ru": "4 на месте", "it": "4 in locale", "ar": "4 على الجهاز", "zh-Hant": "4人熱座" },
+  "1人 + AI": { "en": "1 person + AI", "ja": "1人 + AI", "ko": "1인 + AI", "es": "1 + IA", "fr": "1 + IA", "de": "1 + KI", "pt": "1 + IA", "ru": "1 + ИИ", "it": "1 + IA", "ar": "لاعب + ذكاء", "zh-Hant": "1人 + AI" },
+  "4人热座": { "en": "4-player hot-seat", "ja": "4人ホットシート", "ko": "4인 핫시트", "es": "4 en local", "fr": "4 sur place", "de": "4 am Gerät", "pt": "4 no local", "ru": "4 на месте", "it": "4 in locale", "ar": "4 على الجهاز", "zh-Hant": "4人熱座" },
   "轮到你": { "ja": "あなたの番", "ko": "당신 차례", "es": "Tu turno", "fr": "À vous", "de": "Du bist dran", "pt": "Sua vez", "ru": "Ваш ход", "it": "Tocca a te", "ar": "دورك", "zh-Hant": "輪到你" },
   "对方走棋": { "ja": "相手の番", "ko": "상대 차례", "es": "Turno rival", "fr": "Tour adverse", "de": "Gegner zieht", "pt": "Vez do oponente", "ru": "Ход соперника", "it": "Muove l'avversario", "ar": "دور الخصم", "zh-Hant": "對方走棋" },
   "连着来的日子，有重量": { "ja": "続けて来た日々には重みがある", "ko": "이어진 날들에는 무게가 있다", "es": "Los días seguidos pesan", "fr": "Les jours enchaînés ont du poids", "de": "Aufeinanderfolgende Tage haben Gewicht", "pt": "Os dias seguidos têm peso", "ru": "Дни подряд имеют вес", "it": "I giorni di fila pesano", "ar": "الأيام المتتالية لها وزن", "zh-Hant": "連著來的日子，有重量" },

@@ -23,6 +23,10 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "1人 + AI": { "en": "1 person + AI", "ja": "1人 + AI", "ko": "1인 + AI", "fr": "1 + IA", "de": "1 + KI", "es": "1 + IA", "pt": "1 + IA", "it": "1 + IA", "ru": "1 + ИИ", "ar": "لاعب + ذكاء" },
+  "4人热座": { "en": "4-player hot-seat", "ja": "4人ホットシート", "ko": "4인 핫시트", "fr": "4 sur place", "de": "4 am Gerät", "es": "4 en local", "pt": "4 no local", "it": "4 in locale", "ru": "4 на месте", "ar": "4 على الجهاز" },
+  "轮到你": { "en": "Your turn", "ja": "あなたの番", "ko": "당신 차례", "fr": "À vous", "de": "Du bist dran", "es": "Tu turno", "pt": "Sua vez", "it": "Tocca a te", "ru": "Ваш ход", "ar": "دورك" },
+  "对方走棋": { "en": "Opponent moves", "ja": "相手の番", "ko": "상대 차례", "fr": "Tour adverse", "de": "Gegner zieht", "es": "Turno rival", "pt": "Vez do oponente", "it": "Muove l\'avversario", "ru": "Ход соперника", "ar": "دور الخصم" },
   "款小游戏，每一款都能：": { "en": " mini games, each one can:", "ja": " 本のミニゲーム、どれも：", "ko": "개 미니 게임, 모두:", "fr": " mini-jeux, chacun peut :", "de": " Mini-Spiele, jedes kann:", "es": " minijuegos, cada uno puede:", "pt": " minijogos, cada um pode:", "it": " minigiochi, ognuno può:", "ru": " мини-игр, каждая умеет:", "ar": " لعبة صغيرة، كل منها يمكنها:" },
 
   "提示：打入这里": { "en": "Hint: drop here", "ja": "ヒント：ここに打つ", "ko": "힌트: 여기에 두기", "fr": "Astuce : poser ici", "de": "Hinweis: hier einsetzen", "es": "Pista: colocar aquí", "pt": "Dica: colocar aqui", "it": "Suggerimento: posiziona qui", "ru": "Подсказка: поставить сюда", "ar": "تلميح: ضع هنا" },

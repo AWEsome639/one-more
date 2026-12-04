@@ -16,6 +16,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
+import { I18n, Lang } from '../core/I18n';
 
 const W: number = 17;
 const H: number = 17;
@@ -675,6 +676,11 @@ export struct GJunqi4 {
     this.out = [false, false, false, true];
     this.cur = 0;
     this.advanceTurn();
+    const oldLang: string = I18n.current();
+    I18n.set(Lang.EN);
+    const i18nOk: boolean = TG('1人 + AI') === '1 person + AI' && TG('4人热座') === '4-player hot-seat';
+    I18n.set(oldLang);
+    console.log('J4TEST i18n=' + (i18nOk ? 'PASS' : 'FAIL'));
     console.log('J4TEST skip=' + (this.cur === 1 ? 'PASS' : ('FAIL(' + this.cur + ')')));
     if (this.timer >= 0) { clearTimeout(this.timer); this.timer = -1; }
     this.board = oldB;
