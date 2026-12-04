@@ -3694,6 +3694,71 @@ export const HOW_TO: Record<string, HowTo> = {
       'السكك تسمح بالانزلاق (المهندس يستدير)؛ المعسكرات آمنة؛ خذ العلم لتفوز'
     ]
   },
+  'junqi4': {
+    zh: [
+      '四人两队：你执红（下），对面是队友，左右是敌方',
+      '每方 25 子，军旗在大本营；行营内的子不能被攻击，大本营内棋子不能动',
+      '相邻一格或沿铁路直线滑行；工兵可以沿空格任意拐弯',
+      '大吃小、同级同归于尽；炸弹同归于尽；地雷只让工兵挖；夺得军旗该方出局',
+      '把两个敌方军旗都夺下即获胜'
+    ],
+    en: [
+      'Four players, two teams: you are red (bottom), opposite is your ally, left/right are enemies',
+      'Each side has 25 pieces; the flag sits in a HQ; camps protect; HQ pieces cannot move',
+      'Move one step or slide along railways; engineers may turn corners through empty cells',
+      'Higher rank wins; equal ranks both die; bombs kill both; only engineers clear mines; capture a flag to eliminate that side',
+      'Capture both enemy flags to win'
+    ],
+    de: [
+      'Vier Spieler, zwei Teams: du bist Rot (unten), gegenüber ist dein Verbündeter',
+      'Jede Seite hat 25 Figuren; die Flagge steht im Hauptquartier; Lager schützen; HQ-Figuren bewegen sich nicht',
+      'Ein Schritt oder entlang Eisenbahnen gleiten; Pioniere dürfen um Ecken ziehen',
+      'Höherer Rang gewinnt; Gleichstand tötet beide; Bomben töten beide; nur Pioniere räumen Minen; Flaggeneroberung schaltet eine Seite aus',
+      'Erobere beide feindlichen Flaggen zum Sieg'
+    ],
+    fr: [
+      'Quatre joueurs, deux équipes : vous êtes rouge (en bas), en face votre allié',
+      'Chaque camp a 25 pièces ; le drapeau est au QG ; les camps protègent ; les pièces du QG ne bougent pas',
+      'Un pas ou glisser sur les voies ferrées ; le génie peut tourner dans les cases vides',
+      'Le plus gradé gagne ; égalité = les deux meurent ; bombe = les deux ; seul le génie enlève les mines ; prendre un drapeau élimine ce camp',
+      'Prenez les deux drapeaux ennemis pour gagner'
+    ],
+    es: [
+      'Cuatro jugadores, dos equipos: juegas rojo (abajo), enfrente tu aliado',
+      'Cada bando tiene 25 piezas; la bandera está en el cuartel; los campamentos protegen; las piezas del cuartel no se mueven',
+      'Un paso o deslizarse por ferrocarriles; los ingenieros pueden girar por casillas vacías',
+      'Gana el de mayor rango; empate mueren ambos; bomba mata a ambos; solo los ingenieros retiran minas; capturar una bandera elimina a ese bando',
+      'Captura las dos banderas enemigas para ganar'
+    ],
+    it: [
+      'Quattro giocatori, due squadre: giochi rosso (in basso), di fronte il tuo alleato',
+      'Ogni parte ha 25 pezzi; la bandiera è nel quartier generale; i campi proteggono; i pezzi nel QG non si muovono',
+      'Un passo o scorrere sulle ferrovie; il genio può girare nelle caselle vuote',
+      'Vince il grado più alto; pari grado muoiono entrambi; la bomba uccide entrambi; solo il genio rimuove le mine; catturare una bandiera elimina quella parte',
+      'Cattura entrambe le bandiere nemiche per vincere'
+    ],
+    pt: [
+      'Quatro jogadores, dois times: você é vermelho (embaixo), à frente seu aliado',
+      'Cada lado tem 25 peças; a bandeira fica no quartel; acampamentos protegem; peças do quartel não se movem',
+      'Um passo ou deslizar nas ferrovias; engenheiros podem virar em casas vazias',
+      'Vence o de maior posto; iguais morrem ambos; bomba mata os dois; só engenheiros removem minas; capturar uma bandeira elimina aquele lado',
+      'Capture as duas bandeiras inimigas para vencer'
+    ],
+    ru: [
+      'Четверо, две команды: вы красные (внизу), напротив союзник',
+      'У каждой стороны 25 фигур; флаг в штабе; лагеря защищают; фигуры в штабе не ходят',
+      'Шаг или скольжение по железным дорогам; сапёры могут поворачивать через пустые клетки',
+      'Старший по званию побеждает; равные гибнут оба; бомба убивает обоих; мины снимают только сапёры; захват флага выбивает сторону',
+      'Захватите оба вражеских флага для победы'
+    ],
+    ar: [
+      'أربعة لاعبين وفريقان: أنت الأحمر (أسفل)، والمقابل حليفك',
+      'لكل طرف 25 قطعة؛ العلم في القيادة؛ المخيمات تحمي؛ قطع القيادة لا تتحرك',
+      'خطوة أو انزلاق على السكك؛ المهندسون يستطيعون الالتفاف في الخلايا الفارغة',
+      'الأعلى رتبة يفوز؛ المتساويان يموتان؛ القنبلة تقتل الاثنين؛ المهندسون فقط يزيلون الألغام؛ أسر علم يخرج ذلك الطرف',
+      'اسر العلمين المعاديين للفوز'
+    ]
+  },
   'draughts': {
     zh: [
       '你执白先行：点自己的棋子，再点蓝点',

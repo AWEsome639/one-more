@@ -414,6 +414,7 @@ const GAME_TAGLINE: Record<string, Record<string, string>> = {
   "chinese_checkers": { "ja": "連続ジャンプで向こうの星へ", "ko": "연속 점프로 반대편 별에", "fr": "Enchaînez les sauts vers l’étoile opposée", "de": "Springe zum Ziel", "es": "Encadena saltos a la estrella opuesta", "ru": "Прыгайте к дальней звезде", "ar": "اقفز إلى النجمة المقابلة", "pt": "Salte até a estrela oposta", "it": "Salta verso la stella opposta" },
 
   "junqi": { "ja": "軍旗を奪え", "ko": "군기를 빼앗아라", "fr": "Emparez-vous du drapeau", "de": "Erobere die Flagge", "es": "Captura la bandera", "ru": "Захватите флаг", "ar": "استول على العلم", "pt": "Capture a bandeira", "it": "Cattura la bandiera" },
+  "junqi4": { "ja": "四人二チーム、旗を奪え", "ko": "4인 2팀, 깃발을 빼앗아라", "fr": "Quatre joueurs, deux équipes", "de": "Vier Spieler, zwei Teams", "es": "Cuatro jugadores, dos equipos", "ru": "Четверо, две команды", "ar": "أربعة لاعبين وفريقان", "pt": "Quatro jogadores, duas equipes", "it": "Quattro giocatori, due squadre" },
 
   "draughts": { "ja": "連続取りで王に", "ko": "연속 잡기로 왕이 되세요", "fr": "Enchaînez les prises et couronnez", "de": "Mehrfachschlag und Dame werden", "es": "Encadena capturas y corona", "ru": "Бейте цепочкой и станьте дамкой", "ar": "سلسلة أكل وترقية إلى ملكة", "pt": "Encadeie capturas e coroe", "it": "Incatena le prese e diventa dama" },
 
@@ -801,6 +802,7 @@ const GAME_NAME: Record<string, Record<string, string>> = {
   "chinese_checkers": { "ja": "中国チェッカー", "ko": "중국 체커", "fr": "Dames chinoises", "de": "Chin. Dame", "es": "Damas chinas", "ru": "Китайские шашки", "ar": "الضامة الصينية", "pt": "Damas chinesas", "it": "Dama cinese" },
 
   "junqi": { "ja": "軍棋", "ko": "군기", "fr": "Junqi", "de": "Junqi", "es": "Junqi", "ru": "Цзюньци", "ar": "جون تشي", "pt": "Junqi", "it": "Junqi" },
+  "junqi4": { "ja": "四国軍棋", "ko": "사국군기", "fr": "Junqi à quatre", "de": "Vierer-Junqi", "es": "Junqi de cuatro", "ru": "Цзюньци на четверых", "ar": "جون تشي رباعي", "pt": "Junqi de quatro", "it": "Junqi a quattro" },
 
   "draughts": { "ja": "チェッカー", "ko": "드라우츠", "fr": "Dames internationales", "de": "Dame", "es": "Damas internacionales", "ru": "Международные шашки", "ar": "الضامة الدولية", "pt": "Damas internacionais", "it": "Dama internazionale" },
 
@@ -1186,6 +1188,8 @@ export function gameName(id: string, zh: string, en: string): string {
 }
 
 const EXTRA: Record<string, Record<string, string>> = {
+  "轮到你": { "ja": "あなたの番", "ko": "당신 차례", "es": "Tu turno", "fr": "À vous", "de": "Du bist dran", "pt": "Sua vez", "ru": "Ваш ход", "it": "Tocca a te", "ar": "دورك", "zh-Hant": "輪到你" },
+  "对方走棋": { "ja": "相手の番", "ko": "상대 차례", "es": "Turno rival", "fr": "Tour adverse", "de": "Gegner zieht", "pt": "Vez do oponente", "ru": "Ход соперника", "it": "Muove l'avversario", "ar": "دور الخصم", "zh-Hant": "對方走棋" },
   "连着来的日子，有重量": { "ja": "続けて来た日々には重みがある", "ko": "이어진 날들에는 무게가 있다", "es": "Los días seguidos pesan", "fr": "Les jours enchaînés ont du poids", "de": "Aufeinanderfolgende Tage haben Gewicht", "pt": "Os dias seguidos têm peso", "ru": "Дни подряд имеют вес", "it": "I giorni di fila pesano", "ar": "الأيام المتتالية لها وزن", "zh-Hant": "連著來的日子，有重量" },
   "等级只是刻度，手感才是真的": { "ja": "レベルは目盛り、手触りが本物", "ko": "레벨은 눈금, 감각이 진짜", "es": "El nivel es una marca; lo real es la sensación", "fr": "Le niveau est une marque ; le ressenti est réel", "de": "Level sind nur Marken; das Gefühl zählt", "pt": "O nível é só uma marca; o toque é real", "ru": "Уровень — лишь отметка, важно ощущение", "it": "Il livello è solo un segno; conta la sensazione", "ar": "المستوى مجرد علامة، الإحساس هو الحقيقي", "zh-Hant": "等級只是刻度，手感才是真的" },
   "时间花在了会回响的地方": { "ja": "時間は響く場所に使った", "ko": "시간은 울리는 곳에 썼다", "es": "Tiempo invertido donde resuena", "fr": "Du temps investi là où ça résonne", "de": "Zeit, die nachklingt", "pt": "Tempo investido onde ecoa", "ru": "Время вложено туда, где отзывается", "it": "Tempo speso dove risuona", "ar": "وقت أُنفق حيث يتردد صداه", "zh-Hant": "時間花在了會回響的地方" },
