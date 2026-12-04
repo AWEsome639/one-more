@@ -519,7 +519,12 @@ export struct GJunqi4 {
     if (pick[0] < 0) { this.msg = TG('没有可走的棋'); this.scheduleDraw(); return; }
     this.selected = pick[0];
     this.targets = [pick[1]];
-    this.msg = TG('提示：这样走');
+    const tgt: number = this.board[pick[1]];
+    let why: string = TG('逼近敌旗');
+    if (tgt !== EMPTY && jType(tgt) === T_FLAG) { why = TG('夺旗'); }
+    else if (tgt !== EMPTY) { why = TG('吃子'); }
+    else if (this.camp[pick[1]]) { why = TG('进营'); }
+    this.msg = TG('提示：这样走') + ' · ' + why;
     Haptics.tap();
     this.scheduleDraw();
   }

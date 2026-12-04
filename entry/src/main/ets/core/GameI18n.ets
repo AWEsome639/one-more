@@ -23,6 +23,10 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "夺旗": { "en": "take the flag", "ja": "軍旗を取る", "ko": "군기 탈취", "fr": "prendre le drapeau", "de": "Flagge erobern", "es": "tomar la bandera", "pt": "tomar a bandeira", "it": "prendi la bandiera", "ru": "взять флаг", "ar": "خذ العلم" },
+  "吃子": { "en": "capture", "ja": "駒を取る", "ko": "기물 잡기", "fr": "capturer", "de": "schlagen", "es": "capturar", "pt": "capturar", "it": "cattura", "ru": "взять фигуру", "ar": "أسر قطعة" },
+  "进营": { "en": "enter camp", "ja": "陣地に入る", "ko": "진영 진입", "fr": "entrer au camp", "de": "ins Lager", "es": "entrar al campamento", "pt": "entrar no acampamento", "it": "entra nel campo", "ru": "войти в лагерь", "ar": "ادخل المخيم" },
+  "逼近敌旗": { "en": "approach the flag", "ja": "敵旗に迫る", "ko": "적 군기에 접근", "fr": "approcher du drapeau", "de": "Flagge annähern", "es": "acercarse a la bandera", "pt": "aproximar da bandeira", "it": "avvicinati alla bandiera", "ru": "приблизиться к флагу", "ar": "اقترب من العلم" },
   "提示：这样走": { "en": "Hint: this move", "ja": "ヒント：この一手", "ko": "힌트: 이 수", "fr": "Indice : ce coup", "de": "Tipp: dieser Zug", "es": "Pista: este movimiento", "pt": "Dica: este lance", "it": "Suggerimento: questa mossa", "ru": "Подсказка: этот ход", "ar": "تلميح: هذه الحركة" },
   "没有可走的棋": { "en": "No moves left", "ja": "指せる手がない", "ko": "둘 수가 없음", "fr": "Aucun coup possible", "de": "Keine Züge mehr", "es": "Sin movimientos", "pt": "Sem jogadas", "it": "Nessuna mossa", "ru": "Ходов нет", "ar": "لا حركات متاحة" },
   "1人 + AI": { "en": "1 person + AI", "ja": "1人 + AI", "ko": "1인 + AI", "fr": "1 + IA", "de": "1 + KI", "es": "1 + IA", "pt": "1 + IA", "it": "1 + IA", "ru": "1 + ИИ", "ar": "لاعب + ذكاء" },
