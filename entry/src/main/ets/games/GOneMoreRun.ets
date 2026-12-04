@@ -134,7 +134,7 @@ export struct GOneMoreRun {
   }
 
   private baseTime(): number {
-    return 1400 - Math.min(900, this.stage * 60) + this.slowMs;
+    return Math.max(1200, 1400 - Math.min(760, this.stage * 40)) + this.slowMs;
   }
 
   private startClock(ms: number): void {
@@ -209,7 +209,7 @@ export struct GOneMoreRun {
       this.timer = -1;
       if (this.phase === 'play' && this.kind === KIND_REFLEX) {
         this.targetOn = true;
-        this.startClock(this.baseTime());
+        this.startClock(this.baseTime() + 400);
       }
     }, 500);
   }
