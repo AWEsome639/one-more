@@ -252,6 +252,22 @@ export struct GChess {
     const flankO: boolean = (fxO === 0 || fxO === 1 || fxO === 6 || fxO === 7);
     const badO: boolean = typeOf(pO) === P && flankO && this.board[mvO.to] === EMPTY;
     console.log('CHESSTEST openingFilter=' + (!badO ? 'PASS' : ('FAIL(' + mvO.from + '-' + mvO.to + ')')));
+    // ⑪ 一步杀（接受任一杀着）：白王 a1、黑王 c2、黑后 b3、黑先；搜索后所走之着应成杀
+    const mb: number[] = [];
+    for (let q = 0; q < 64; q++) { mb.push(EMPTY); }
+    mb[56] = K;
+    mb[50] = -K;
+    mb[41] = -Q;
+    this.board = mb;
+    this.castling = 0;
+    this.ep = -1;
+    this.turn = BLACK;
+    this.plies = 10;
+    const mvM: CMove = this.searchBest(2, 8000);
+    const capM: number = this.applyRaw(mvM);
+    const mateOk: boolean = this.allLegal(WHITE).length === 0 && this.inCheck(WHITE);
+    this.undoRaw(mvM, capM);
+    console.log('CHESSTEST mateIn1=' + (mateOk ? 'PASS' : ('FAIL(' + mvM.from + '-' + mvM.to + ')')));
     this.board = saved;
     this.turn = savedTurn;
     this.castling = savedCastle;
