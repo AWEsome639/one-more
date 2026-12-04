@@ -17,6 +17,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { I18n, Lang } from '../core/I18n';
+import { GameDiff } from '../core/GameDiff';
 
 const W: number = 17;
 const H: number = 17;
@@ -424,7 +425,7 @@ export struct GJunqi4 {
     }
   }
 
-  private chooseAi(seat: number): number[] {
+  private chooseAi(seat: number, hard: boolean): number[] {
     const ms: number[][] = this.allMoves(seat);
     if (ms.length === 0) { return [-1, -1]; }
     let best: number[] = ms[0];
@@ -465,6 +466,7 @@ export struct GJunqi4 {
         }
       }
       // 只依据「已翻开」的敌子，评估落点是否会被反吃（不偷看暗子）
+      if (hard) {
       const orig: number[] = this.board;
       const sim: number[] = orig.slice();
       this.board = sim;
@@ -485,6 +487,7 @@ export struct GJunqi4 {
       }
       this.board = orig;
       sc -= risk * 3;
+      }
       if (sc > bestSc) { bestSc = sc; best = ms[k]; }
     }
     return best;
@@ -492,7 +495,18 @@ export struct GJunqi4 {
 
   private aiTurn(): void {
     if (this.over || this.cur === 0) { return; }
-    const pick: number[] = this.chooseAi(this.cur);
+    const diff: number = GameDiff.of('junqi4');
+    console.log('AIDIFF junqi4 ' + diff);
+    if (diff === 0) {
+      const rms: number[][] = this.allMoves(this.cur);
+      if (rms.length === 0) { this.advanceTurn(); return; }
+      const rv: number[] = rms[Math.floor(Math.random() * rms.length)];
+      this.doMove(rv[0], rv[1]);
+      if (this.checkOver()) { return; }
+      this.advanceTurn();
+      return;
+    }
+    const pick: number[] = this.chooseAi(this.cur, diff === 2);
     if (pick[0] < 0) { this.advanceTurn(); return; }
     this.doMove(pick[0], pick[1]);
     if (this.checkOver()) { return; }
@@ -501,7 +515,7 @@ export struct GJunqi4 {
 
   private hint(): void {
     if (this.over || this.cur !== 0) { return; }
-    const pick: number[] = this.chooseAi(this.cur);
+    const pick: number[] = this.chooseAi(this.cur, true);
     if (pick[0] < 0) { this.msg = TG('没有可走的棋'); this.scheduleDraw(); return; }
     this.selected = pick[0];
     this.targets = [pick[1]];
@@ -737,7 +751,7 @@ export struct GJunqi4 {
     this.revealed = oldR;
     this.out = oldOut;
     this.cur = oldCur;
-    const hp: number[] = this.chooseAi(0);
+    const hp: number[] = this.chooseAi(0, true);
     const hintOk: boolean = hp[0] >= 0 && hp[1] >= 0 && this.board[hp[0]] !== EMPTY;
     console.log('J4TEST hint=' + (hintOk ? 'PASS' : 'FAIL') + ' hp=' + hp[0] + '-' + hp[1] + ' mv=' + this.allMoves(0).length);
   }
