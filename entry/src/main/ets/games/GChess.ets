@@ -1045,7 +1045,7 @@ export struct GChess {
 
         Text(this.msg)
           .fontSize(FontSize.sm)
-          .fontColor(this.theme.ink)
+          .fontColor(Skin.inkColor(this.theme.ink))
           .fontWeight(FontWeight.Medium)
           .layoutWeight(1)
           .maxLines(2)
@@ -1080,7 +1080,7 @@ export struct GChess {
       if (this.promoOpen) {
         Row({ space: Space.sm }) {
           Text(TG('升变为：'))
-            .fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+            .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
           ForEach([Q, R, B, N], (t: number) => {
             Text(t === Q ? '♕' : (t === R ? '♖' : (t === B ? '♗' : '♘')))
               .fontSize(FontSize.xxl)
@@ -1094,7 +1094,7 @@ export struct GChess {
 
       Text(this.over ? this.msg : TG('点自己的棋子，再点蓝点落子'))
         .fontSize(FontSize.xxs)
-        .fontColor(this.theme.inkFaint)
+        .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
         .width('100%')
         .textAlign(TextAlign.Center)
     }
