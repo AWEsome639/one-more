@@ -205,7 +205,7 @@ export struct GOneMoreRun {
     this.targetY = 18 + Math.floor(Math.random() * 64);
     this.targetOn = true;
     this.cancelTimer();
-    this.startClock(this.baseTime() + 800);
+    this.startClock(this.baseTime() + 1800);
   }
 
   private hitTarget(): void {
@@ -264,7 +264,7 @@ export struct GOneMoreRun {
     }
     opts.sort(() => Math.random() - 0.5);
     this.mathChoices = opts.map((n: number) => String(n));
-    this.startClock(this.baseTime() + 1600);
+    this.startClock(this.baseTime() + 2800);
   }
 
   private pickMath(s: string): void {
