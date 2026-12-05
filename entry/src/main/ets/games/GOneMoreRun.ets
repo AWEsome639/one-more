@@ -60,12 +60,17 @@ export struct GOneMoreRun {
   // 节奏
   @State private beatPhase: string = 'wait';
 
+  // 今日挑战
+  @State private daily: boolean = false;
+  @State private dailyBest: number = 0;
+
   private timer: number = -1;
   private tickMs: number = 100;
   private startedAt: number = 0;
   private upgradeA: string = '';
   private upgradeB: string = '';
   private ready: boolean = false;
+  private seedState: number = 0;
 
   aboutToAppear(): void {
     this.runSelfTest();
@@ -74,7 +79,7 @@ export struct GOneMoreRun {
 
   /** 流程自测：记忆答对 → 强化 → 下一关，不依赖真实计时 */
   private runFlowTest(): void {
-    this.startRun();
+    this.startRun(false);
     this.cancelTimer();
     this.seqShow = false;
     const ans: string = this.memAnswer;
@@ -108,8 +113,33 @@ export struct GOneMoreRun {
     if (this.timer >= 0) { clearTimeout(this.timer); this.timer = -1; }
   }
 
-  private startRun(): void {
+  private dayKey(): string {
+    const d = new Date();
+    const m: number = d.getMonth() + 1;
+    const dd: number = d.getDate();
+    return String(d.getFullYear()) + (m < 10 ? '0' : '') + String(m) + (dd < 10 ? '0' : '') + String(dd);
+  }
+
+  private seedFor(daily: boolean): number {
+    if (daily) {
+      const k: string = this.dayKey();
+      let h: number = 2166136261;
+      for (let i = 0; i < k.length; i++) { h = (h ^ k.charCodeAt(i)) * 16777619; }
+      return Math.abs(h) & 0x7fffffff;
+    }
+    return (Date.now() & 0x7fffffff);
+  }
+
+  private rnd(): number {
+    this.seedState = (this.seedState * 1103515245 + 12345) & 0x7fffffff;
+    return this.seedState / 0x7fffffff;
+  }
+
+  private startRun(daily: boolean): void {
     this.cancelTimer();
+    this.daily = daily;
+    this.seedState = this.seedFor(daily);
+    this.dailyBest = ProgressStore.omrDailyBest(this.dayKey());
     this.phase = 'play';
     this.stage = 1;
     this.score = 0;
@@ -198,6 +228,10 @@ export struct GOneMoreRun {
   }
 
   private finish(win: boolean): void {
+    if (this.daily) {
+      ProgressStore.saveOmrDaily(this.dayKey(), this.score);
+      this.dailyBest = ProgressStore.omrDailyBest(this.dayKey());
+    }
     const r: GameResult = {
       gameId: 'one_more_run', solved: win,
       score: this.score, durationMs: Date.now() - this.startedAt
@@ -207,8 +241,8 @@ export struct GOneMoreRun {
 
   // ── 反应 ──
   private beginReflex(): void {
-    this.targetX = 12 + Math.floor(Math.random() * 76);
-    this.targetY = 18 + Math.floor(Math.random() * 64);
+    this.targetX = 12 + Math.floor(this.rnd() * 76);
+    this.targetY = 18 + Math.floor(this.rnd() * 64);
     this.targetOn = true;
     this.cancelTimer();
     this.startClock(this.baseTime() + 1800);
@@ -225,7 +259,7 @@ export struct GOneMoreRun {
   private beginMemory(): void {
     const len: number = Math.min(8, 3 + Math.floor(this.stage / 2));
     let s: string = '';
-    for (let i = 0; i < len; i++) { s += String(Math.floor(Math.random() * 10)); }
+    for (let i = 0; i < len; i++) { s += String(Math.floor(this.rnd() * 10)); }
     this.memAnswer = s;
     this.seq = s;
     this.seqShow = true;
@@ -233,10 +267,10 @@ export struct GOneMoreRun {
     while (this.memChoices.length < 3) {
       let c: string = '';
       const n: number = len;
-      for (let i = 0; i < n; i++) { c += String(Math.floor(Math.random() * 10)); }
+      for (let i = 0; i < n; i++) { c += String(Math.floor(this.rnd() * 10)); }
       if (this.memChoices.indexOf(c) < 0) { this.memChoices.push(c); }
     }
-    this.memChoices.sort(() => Math.random() - 0.5);
+    this.memChoices.sort(() => this.rnd() - 0.5);
     this.cancelTimer();
     this.timer = setTimeout(() => {
       this.timer = -1;
@@ -255,9 +289,9 @@ export struct GOneMoreRun {
   // ── 算术 ──
   private beginMath(): void {
     const max: number = Math.min(20, 6 + Math.floor(this.stage / 2));
-    const a: number = 2 + Math.floor(Math.random() * max);
-    const b: number = 2 + Math.floor(Math.random() * max);
-    const mul: boolean = Math.random() < 0.5;
+    const a: number = 2 + Math.floor(this.rnd() * max);
+    const b: number = 2 + Math.floor(this.rnd() * max);
+    const mul: boolean = this.rnd() < 0.5;
     const ans: number = mul ? a * b : a + b;
     this.mathAnswer = ans;
     this.mathText = a + (mul ? ' × ' : ' + ') + b + ' = ?';
@@ -265,10 +299,10 @@ export struct GOneMoreRun {
     let guard: number = 0;
     while (opts.length < 4 && guard < 60) {
       guard++;
-      const d: number = ans + (Math.floor(Math.random() * 11) - 5);
+      const d: number = ans + (Math.floor(this.rnd() * 11) - 5);
       if (d >= 0 && opts.indexOf(d) < 0) { opts.push(d); }
     }
-    opts.sort(() => Math.random() - 0.5);
+    opts.sort(() => this.rnd() - 0.5);
     this.mathChoices = opts.map((n: number) => String(n));
     this.startClock(this.baseTime() + 2800);
   }
@@ -287,7 +321,7 @@ export struct GOneMoreRun {
         this.beatPhase = 'go';
         this.startClock(this.baseTime() + 500);
       }
-    }, 600 + Math.floor(Math.random() * 500));
+    }, 600 + Math.floor(this.rnd() * 500));
   }
 
   private tapBeat(): void {
@@ -299,7 +333,7 @@ export struct GOneMoreRun {
   // ── 强化 ──
   private rollUpgrades(): void {
     const pool: string[] = ['shield', 'slow', 'skip'];
-    pool.sort(() => Math.random() - 0.5);
+    pool.sort(() => this.rnd() - 0.5);
     this.upgradeA = pool[0];
     this.upgradeB = pool[1];
   }
@@ -344,6 +378,14 @@ export struct GOneMoreRun {
     this.beginReflex();
     if (!this.targetOn || this.timeLeft <= 0) { ok = false; }
     this.cancelTimer();
+    // 每日挑战：同一天种子应产生同一随机序列；今日最佳可读写
+    this.seedState = this.seedFor(true);
+    const r1: number = this.rnd();
+    this.seedState = this.seedFor(true);
+    const r2: number = this.rnd();
+    if (r1 !== r2) { ok = false; }
+    ProgressStore.saveOmrDaily('19990101', 7);
+    if (ProgressStore.omrDailyBest('19990101') !== 7) { ok = false; }
     // 节奏：进关处于等待拍点，点太早判负
     this.kind = KIND_RHYTHM;
     this.beginRhythm();
@@ -379,10 +421,20 @@ export struct GOneMoreRun {
           Text(TG('反应、记忆、快算轮换，输了就重来')).fontSize(FontSize.sm)
             .fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center)
           Text(this.bestLine()).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
-          Text(TG('开始跑局')).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.primary))
-            .padding({ left: Space.xl, right: Space.xl, top: Space.sm, bottom: Space.sm })
-            .backgroundColor(Palette.primary).borderRadius(Radius.full)
-            .onClick(() => { Haptics.tap(); this.startRun(); })
+          if (this.dailyBest > 0) {
+            Text(TG('今日最佳') + ' ' + String(this.dailyBest) + TG('分'))
+              .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+          }
+          Row({ space: Space.md }) {
+            Text(TG('开始跑局')).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.primary))
+              .padding({ left: Space.lg, right: Space.lg, top: Space.sm, bottom: Space.sm })
+              .backgroundColor(Palette.primary).borderRadius(Radius.full)
+              .onClick(() => { Haptics.tap(); this.startRun(false); })
+            Text(TG('今日挑战')).fontSize(FontSize.md).fontColor(this.theme.ink)
+              .padding({ left: Space.lg, right: Space.lg, top: Space.sm, bottom: Space.sm })
+              .backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.full)
+              .onClick(() => { Haptics.tap(); this.startRun(true); })
+          }
         }.width('100%').padding(Space.xl)
       } else if (this.phase === 'play') {
         Text(this.t('第') + String(this.stage) + this.t('关') + '  ·  ' + String(this.score) + this.t('分') +
@@ -456,7 +508,7 @@ export struct GOneMoreRun {
         Text(TG('再来一局')).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.primary))
           .padding({ left: Space.xl, right: Space.xl, top: Space.sm, bottom: Space.sm })
           .backgroundColor(Palette.primary).borderRadius(Radius.full)
-          .onClick(() => { Haptics.tap(); this.startRun(); })
+          .onClick(() => { Haptics.tap(); this.startRun(false); })
       }
     }
     .width('100%')

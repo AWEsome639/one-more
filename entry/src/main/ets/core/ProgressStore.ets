@@ -255,6 +255,10 @@ export class ProgressStore {
       // ★★★ 2026-11-05（第 1348 轮）：**`dailyPick` 原来完全没恢复**
       //   ⇒ 重启后 `dailyPick()` 返回 `''` ⇒ `markDaily` 的匹配检查永远失败
       //   ⇒ 「今日挑战」永远完不成（判据 918 的另一半）
+      const omrDayRaw: string = p.getSync('omrDailyDay', '') as string;
+      AppStorage.setOrCreate('omrDailyDay', omrDayRaw);
+      const omrScoreRaw: string = p.getSync('omrDailyScore', '0') as string;
+      AppStorage.setOrCreate('omrDailyScore', omrScoreRaw);
       const dailyPickRaw: string = p.getSync('dailyPick', '') as string;
       AppStorage.setOrCreate('dailyPick', dailyPickRaw);
       const dailyBonusRaw: number = p.getSync(Keys.dailyBonus, 0) as number;
@@ -1447,6 +1451,23 @@ export class ProgressStore {
    *   而且它启动时会把文件覆盖回默认值。改成吃本类这条 preferences 通道（存进度用的同一条），
    *   由 `ProgressStore.init()` 在 UI 起来之前恢复。
    */
+  /** 再来一局：今日挑战最佳（按日期单条） */
+  static omrDailyBest(day: string): number {
+    const d: string = AppStorage.get<string>('omrDailyDay') ?? '';
+    if (d !== day) { return 0; }
+    const s: string = AppStorage.get<string>('omrDailyScore') ?? '0';
+    return parseInt(s, 10) || 0;
+  }
+
+  static saveOmrDaily(day: string, score: number): void {
+    const old: number = ProgressStore.omrDailyBest(day);
+    if (score <= old) { return; }
+    AppStorage.setOrCreate('omrDailyDay', day);
+    AppStorage.setOrCreate('omrDailyScore', String(score));
+    ProgressStore.putString('omrDailyDay', day);
+    ProgressStore.putString('omrDailyScore', String(score));
+  }
+
   static saveSkin(id: string): void {
     console.log('SKINSAVE ' + id);
     ProgressStore.putString('skin', id);
