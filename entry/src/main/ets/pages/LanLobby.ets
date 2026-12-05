@@ -29,7 +29,8 @@ const LAN_GAMES: string[] = [
   'mancala',      // 播棋（P12 新增：连走用空过包 'P' 补偿）
   'gomoku',       // 五子棋（P12 新增：绝对坐标，直接传下标）
   'checkers',      // 跳棋（P12 新增：180° 旋转映射 + 连吃用 'P' 补偿）
-  'go9'           // 9 路围棋（2026-10-13 新增：'P' 是真·停一手，重开翻手单独用 'F'）
+  'go9',          // 9 路围棋（2026-10-13 新增：'P' 是真·停一手，重开翻手单独用 'F'）
+  'tidal_four'    // 潮汐四连（2026-12-06：d列 / p行,方向 两种动作）
 ];
 
 @Entry
@@ -169,8 +170,8 @@ struct LanLobby {
           Text(this.raceMode ? TG('竞速模式') : TG('回合制对战'))
             .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme().ink)
           Text(this.raceMode
-            ? TG('同一款游戏一起开，谁先完成谁赢；355 款全都能比')
-            : TG('井字棋 / 五子棋 / 围棋 等 8 款轮流下'))
+            ? TG('同一款游戏一起开，谁先完成谁赢；367 款全都能比')
+            : TG('井字棋 / 五子棋 / 围棋 / 潮汐四连 等 9 款轮流下'))
             .fontSize(FontSize.micro).fontColor(this.theme().inkFaint)
         }
         .alignItems(HorizontalAlign.Start).layoutWeight(1)

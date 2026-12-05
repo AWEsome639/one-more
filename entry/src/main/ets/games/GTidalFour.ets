@@ -18,6 +18,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 7;
 const RED: number = 1;
@@ -45,7 +46,9 @@ export struct GTidalFour {
   aboutToAppear(): void {
     this.cell = Math.min((Bp.width - 136) / N, Bp.width > 500 ? 60 : 40);
     this.startedAt = Date.now();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.runSelfTest();
   }
 
@@ -154,7 +157,7 @@ export struct GTidalFour {
     this.turn = 3 - mover;
     this.msg = this.turn === RED ? TG('轮到红方') : TG('轮到黄方');
     this.tick = this.tick + 1;
-    if (!this.hotSeat && this.turn === YELLOW) { this.scheduleAi(); }
+    if (!this.hotSeat && !LanMatch.isActive() && this.turn === YELLOW) { this.scheduleAi(); }
   }
 
   private endGame(winner: number, why: string): void {
@@ -177,16 +180,34 @@ export struct GTidalFour {
 
   private humanDrop(col: number): void {
     if (this.over || (!this.hotSeat && this.turn !== RED)) { return; }
+    if (LanMatch.isActive() && !LanMatch.myTurn()) { this.msg = TG('等对手落子'); this.tick++; return; }
     Haptics.tap();
     if (!this.drop(col)) { this.msg = TG('这一列满了'); this.tick++; return; }
+    if (LanMatch.isActive()) { LanMatch.record('d' + String(col)); }
     this.settle(this.turn);
   }
 
   private humanPush(row: number, dir: number): void {
     if (this.over || (!this.hotSeat && this.turn !== RED)) { return; }
+    if (LanMatch.isActive() && !LanMatch.myTurn()) { this.msg = TG('等对手落子'); this.tick++; return; }
     if (!this.canPush(row, dir)) { this.msg = TG('这一侧被堵住，推不动'); this.tick++; return; }
     Haptics.tap();
     this.pushRow(row, dir);
+    if (LanMatch.isActive()) { LanMatch.record('p' + String(row) + ',' + String(dir)); }
+    this.settle(this.turn);
+  }
+
+  /** 远端落子：房主=红、加入方=黄 */
+  private applyRemote(d: string): void {
+    if (this.over || d.length < 2) { return; }
+    this.turn = LanMatch.mySide() === Side.HOST ? YELLOW : RED;
+    const tag: string = d.substring(0, 1);
+    if (tag === 'd') {
+      this.drop(Number.parseInt(d.substring(1), 10));
+    } else if (tag === 'p') {
+      const parts: string[] = d.substring(1).split(',');
+      if (parts.length === 2) { this.pushRow(Number.parseInt(parts[0], 10), Number.parseInt(parts[1], 10)); }
+    }
     this.settle(this.turn);
   }
 
@@ -370,7 +391,11 @@ export struct GTidalFour {
           .fontSize(FontSize.xs).fontColor(Accent.inkOn(Palette.primary))
           .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
           .backgroundColor(Palette.primary).borderRadius(Radius.full)
-          .onClick(() => { Haptics.tap(); this.reset(); })
+          .onClick(() => {
+            Haptics.tap();
+            if (LanMatch.isActive()) { LanMatch.requestRestart(); }
+            this.reset();
+          })
       }
     }
     .width('100%')

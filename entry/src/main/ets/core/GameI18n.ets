@@ -23,6 +23,7 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "井字棋 / 五子棋 / 围棋 / 潮汐四连 等 9 款轮流下": { "en": "9 games take turns: tic-tac-toe, gomoku, Go and more", "ja": "三目並べ・五目・囲碁など9種を交互に", "ko": "틱택토·오목·바둑 등 9종 교대", "fr": "9 jeux à tour de rôle : morpion, gomoku, go…", "de": "9 Spiele abwechselnd: Tic-Tac-Toe, Gomoku, Go…", "es": "9 juegos por turnos: tres en raya, gomoku, go…", "pt": "9 jogos em turnos: jogo da velha, gomoku, go…", "it": "9 giochi a turni: tris, gomoku, go…", "ru": "9 игр по очереди: крестики-нолики, гомоку, го…", "ar": "9 ألعاب بالتناوب: إكس-أو، غوموكو، غو…" },
   "双人热座": { "en": "Two players", "ja": "二人対戦", "ko": "2인 대전", "fr": "Deux joueurs", "de": "Zwei Spieler", "es": "Dos jugadores", "ru": "Двое", "ar": "لاعبان", "pt": "Dois jogadores", "it": "Due giocatori" },
   "潮汐四连": { "en": "Tidal Four", "ja": "タイダル四目", "ko": "타이달 사목", "fr": "Tidal Four", "de": "Tidal Four", "es": "Tidal Four", "pt": "Tidal Four", "it": "Tidal Four", "ru": "Tidal Four", "ar": "تايدال فور" },
   "红先：落子或推潮": { "en": "Red first: drop or push", "ja": "赤先：落とすか押す", "ko": "빨강 선공: 놓기 또는 밀기", "fr": "Rouge : poser ou pousser", "de": "Rot beginnt: setzen oder schieben", "es": "Rojo: colocar o empujar", "pt": "Vermelho: colocar ou empurrar", "it": "Rosso: posa o spingi", "ru": "Красные: ставь или сдвигай", "ar": "الأحمر يبدأ: ضع أو ادفع" },
