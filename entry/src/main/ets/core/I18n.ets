@@ -409,7 +409,7 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
-  "nine_morris": { "ja": "三並べで取る定番盤上棋", "ko": "세 개를 이어 잡는 클래식", "fr": "Alignez trois pour capturer", "de": "Drei in einer Reihe zum Schlagen", "es": "Alinea tres para capturar", "ru": "Три в ряд — и забирай", "ar": "اصطف ثلاثاً لتأسر", "pt": "Alinhe três para capturar", "it": "Allinea tre per catturare" },
+  "nine_morris": { "ja": "三並べで取る定番盤上棋", "ko": "세 개를 이어 잡는 클래식", "fr": "Alignez trois pour capturer", "de": "Drei in einer Reihe", "es": "Alinea tres para capturar", "ru": "Три в ряд — и забирай", "ar": "اصطف ثلاثاً لتأسر", "pt": "Alinhe três para capturar", "it": "Allinea tre per catturare" },
   "tidal_four": { "ja": "石を落とすか列を押して四目", "ko": "두거나 줄을 밀어 네 개", "fr": "Posez ou poussez une rangée pour aligner quatre", "de": "Setze oder schiebe", "es": "Coloca o empuja una fila para alinear cuatro", "ru": "Ставь или двигай ряд ради четырёх", "ar": "ضع أو ادفع صفاً لأربع", "pt": "Coloque ou empurre uma linha para quatro", "it": "Posiziona o spingi una riga per quattro" },
   "one_line": { "ja": "一筆で全線をなぞる", "ko": "한 번에 모든 선을", "fr": "Tout tracer d'un trait", "de": "Alle Linien in einem Zug", "es": "Recorre todas las líneas de un trazo", "ru": "Пройди все линии одним росчерком", "ar": "ارسم كل الخطوط بخط واحد", "pt": "Passe todas as linhas de uma vez", "it": "Traccia tutte le linee in un tratto" },
   "shogi": { "ja": "取って打ち、王を詰ませ", "ko": "잡아서 두고 왕을 몰아라", "fr": "Capturez, posez, matez", "de": "Schlagen, setzen, mattsetzen", "es": "Captura, coloca, da mate", "ru": "Бейте, ставьте, матуйте", "ar": "اسر، أنزل، أمِت", "pt": "Capture, coloque, dê mate", "it": "Cattura, inserisci, matta" },
@@ -1196,6 +1196,8 @@ export function gameName(id: string, zh: string, en: string): string {
 }
 
 const EXTRA: Record<string, Record<string, string>> = {
+  "背景音乐": { "zh-Hant": "背景音樂", "ja": "BGM", "ko": "배경 음악", "fr": "Musique de fond", "de": "Hintergrundmusik", "es": "Música de fondo", "pt": "Música de fundo", "ru": "Фоновая музыка", "it": "Musica di sottofondo", "ar": "موسيقى خلفية" },
+  "沉浸的循环环境音乐（会占包体）": { "zh-Hant": "沉浸的循環環境音樂（會佔包體）", "ja": "没入するループ環境音（容量を使用）", "ko": "몰입형 루프 환경음(용량 사용)", "fr": "Musique d’ambiance en boucle (occupe l’espace)", "de": "Loopende Ambient-Musik (belegt Speicher)", "es": "Música ambiental en bucle (ocupa espacio)", "pt": "Música ambiente em loop (ocupa espaço)", "ru": "Циклическая эмбиент-музыка (занимает место)", "it": "Musica ambient in loop (occupa spazio)", "ar": "موسيقى محيطة متكررة (تشغل مساحة)" },
   "1人 + AI": { "en": "1 person + AI", "ja": "1人 + AI", "ko": "1인 + AI", "es": "1 + IA", "fr": "1 + IA", "de": "1 + KI", "pt": "1 + IA", "ru": "1 + ИИ", "it": "1 + IA", "ar": "لاعب + ذكاء", "zh-Hant": "1人 + AI" },
   "4人热座": { "en": "4-player hot-seat", "ja": "4人ホットシート", "ko": "4인 핫시트", "es": "4 en local", "fr": "4 sur place", "de": "4 am Gerät", "pt": "4 no local", "ru": "4 на месте", "it": "4 in locale", "ar": "4 على الجهاز", "zh-Hant": "4人熱座" },
   "轮到你": { "ja": "あなたの番", "ko": "당신 차례", "es": "Tu turno", "fr": "À vous", "de": "Du bist dran", "pt": "Sua vez", "ru": "Ваш ход", "it": "Tocca a te", "ar": "دورك", "zh-Hant": "輪到你" },

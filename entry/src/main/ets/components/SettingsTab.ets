@@ -266,6 +266,8 @@ export struct SettingsTab {
   private setPref(storeKey: string, v: boolean): void {
     if (storeKey === 'themeDark') {
       ProgressStore.setThemeDark(v);
+    } else if (storeKey === 'bgmOn') {
+      ProgressStore.setBgm(v);
     } else {
       AppStorage.setOrCreate(storeKey, v);
     }

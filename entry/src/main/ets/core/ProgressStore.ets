@@ -252,6 +252,8 @@ export class ProgressStore {
       // ★★★ 2026-11-05（第 1348 轮）：**`dailyPick` 原来完全没恢复**
       //   ⇒ 重启后 `dailyPick()` 返回 `''` ⇒ `markDaily` 的匹配检查永远失败
       //   ⇒ 「今日挑战」永远完不成（判据 918 的另一半）
+      const bgmRaw: string = p.getSync('bgmOn', '0') as string;
+      AppStorage.setOrCreate('bgmOn', bgmRaw === '1');
       const omrDayRaw: string = p.getSync('omrDailyDay', '') as string;
       const omrHistRaw: string = p.getSync('omrDailyHistory', '') as string;
       let omrScoreRaw: string = p.getSync('omrDailyScore', '0') as string;
@@ -1796,6 +1798,12 @@ export class ProgressStore {
   }
 
   /** 兼容旧接口：直接切深浅 = 选 light/dark 那一态 */
+  /** 背景音乐开关（持久化） */
+  static setBgm(v: boolean): void {
+    AppStorage.setOrCreate('bgmOn', v);
+    ProgressStore.putString('bgmOn', v ? '1' : '0');
+  }
+
   static setThemeDark(dark: boolean): void {
     ProgressStore.setThemeMode(dark ? 'dark' : 'light');
   }
