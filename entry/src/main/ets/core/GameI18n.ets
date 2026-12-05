@@ -23,6 +23,12 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "联机对局：等对手": { "en": "LAN game: waiting for rival", "ja": "通信対局：相手待ち", "ko": "LAN 대전: 상대 대기", "fr": "Partie réseau : attente", "de": "LAN-Partie: warte", "es": "Partida LAN: esperando", "pt": "Partida LAN: à espera", "it": "Partita LAN: attesa", "ru": "Сетевая партия: ждём", "ar": "مباراة شبكة: انتظار" },
+  "等对手落子": { "en": "Waiting for rival", "ja": "相手の手を待つ", "ko": "상대 수 대기", "fr": "En attente du rival", "de": "Warte auf Gegner", "es": "Esperando al rival", "pt": "À espera do rival", "it": "Attesa del rivale", "ru": "Ждём соперника", "ar": "انتظار الخصم" },
+  "提示：落第": { "en": "Hint: drop column", "ja": "ヒント：列に置く", "ko": "힌트: 열에 놓기", "fr": "Indice : poser colonne", "de": "Tipp: Spalte setzen", "es": "Pista: columna", "pt": "Dica: coluna", "it": "Suggerimento: colonna", "ru": "Подсказка: столбец", "ar": "تلميح: عمود" },
+  "列": { "en": "column", "ja": "列", "ko": "열", "fr": "colonne", "de": "Spalte", "es": "columna", "pt": "coluna", "it": "colonna", "ru": "столбец", "ar": "عمود" },
+  "提示：推第": { "en": "Hint: push row", "ja": "ヒント：行を押す", "ko": "힌트: 줄 밀기", "fr": "Indice : pousser ligne", "de": "Tipp: Reihe schieben", "es": "Pista: fila", "pt": "Dica: linha", "it": "Suggerimento: riga", "ru": "Подсказка: ряд", "ar": "تلميح: صف" },
+  "行": { "en": "row", "ja": "行", "ko": "줄", "fr": "ligne", "de": "Reihe", "es": "fila", "pt": "linha", "it": "riga", "ru": "ряд", "ar": "صف" },
   "井字棋 / 五子棋 / 围棋 / 潮汐四连 等 9 款轮流下": { "en": "9 games take turns: tic-tac-toe, gomoku, Go and more", "ja": "三目並べ・五目・囲碁など9種を交互に", "ko": "틱택토·오목·바둑 등 9종 교대", "fr": "9 jeux à tour de rôle : morpion, gomoku, go…", "de": "9 Spiele abwechselnd: Tic-Tac-Toe, Gomoku, Go…", "es": "9 juegos por turnos: tres en raya, gomoku, go…", "pt": "9 jogos em turnos: jogo da velha, gomoku, go…", "it": "9 giochi a turni: tris, gomoku, go…", "ru": "9 игр по очереди: крестики-нолики, гомоку, го…", "ar": "9 ألعاب بالتناوب: إكس-أو، غوموكو، غو…" },
   "双人热座": { "en": "Two players", "ja": "二人対戦", "ko": "2인 대전", "fr": "Deux joueurs", "de": "Zwei Spieler", "es": "Dos jugadores", "ru": "Двое", "ar": "لاعبان", "pt": "Dois jogadores", "it": "Due giocatori" },
   "潮汐四连": { "en": "Tidal Four", "ja": "タイダル四目", "ko": "타이달 사목", "fr": "Tidal Four", "de": "Tidal Four", "es": "Tidal Four", "pt": "Tidal Four", "it": "Tidal Four", "ru": "Tidal Four", "ar": "تايدال فور" },

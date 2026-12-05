@@ -19,6 +19,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { LanMatch, Side } from '../core/LanMatch';
+import { GameDiff } from '../core/GameDiff';
 
 const N: number = 7;
 const RED: number = 1;
@@ -245,32 +246,68 @@ export struct GTidalFour {
     return s;
   }
 
-  private aiMove(): void {
+  /** 为某一方选动作：0 简单=随机，1 普通=一层，2 困难=两层（防对手一步四连） */
+  private chooseFor(p: number): number[] {
     const acts: number[][] = [];
-    for (let c = 0; c < N; c++) { acts.push([0, c]); }
+    for (let c = 0; c < N; c++) { if (this.at(0, c) === 0) { acts.push([0, c]); } }
     for (let r = 0; r < N; r++) {
       if (this.canPush(r, 1)) { acts.push([1, r, 1]); }
       if (this.canPush(r, -1)) { acts.push([2, r, -1]); }
     }
+    if (acts.length === 0) { return [0, 3]; }
+    const diff: number = GameDiff.of('tidal_four');
+    if (diff === 0) { return acts[Math.floor(Math.random() * acts.length)]; }
+    const snapshot: number[] = this.cells.slice();
     let best: number[] = acts[0];
     let bestSc: number = -1e9;
-    const snapshot: number[] = this.cells.slice();
     for (let i = 0; i < acts.length; i++) {
       this.cells = snapshot.slice();
       const a: number[] = acts[i];
       if (a[0] === 0) { if (!this.drop(a[1])) { continue; } }
       else { if (!this.pushRow(a[1], a[2])) { continue; } }
-      let sc: number = 0;
-      if (this.hasFour(YELLOW)) { sc += 10000; }
-      if (this.hasFour(RED)) { sc -= 8000; }
-      sc += this.scoreFor(YELLOW) - this.scoreFor(RED);
+      let sc: number = this.scoreFor(p) - this.scoreFor(3 - p);
+      if (this.hasFour(p)) { sc += 10000; }
+      if (this.hasFour(3 - p)) { sc -= 9000; }
+      if (diff >= 2 && !this.hasFour(p) && !this.full()) {
+        // 两层：对手下一步若能成四，则此手重罚
+        const mine: number[] = this.cells.slice();
+        let oppBest: number = 0;
+        for (let c = 0; c < N; c++) {
+          if (this.at(0, c) !== 0) { continue; }
+          this.cells = mine.slice();
+          this.drop(c);
+          if (this.hasFour(3 - p)) { oppBest = 9000; }
+          else { oppBest = Math.max(oppBest, this.scoreFor(3 - p) - this.scoreFor(p)); }
+        }
+        this.cells = mine.slice();
+        sc -= oppBest * 0.8;
+      }
       if (sc > bestSc) { bestSc = sc; best = a; }
     }
     this.cells = snapshot.slice();
-    if (best[0] === 0) { this.drop(best[1]); }
-    else { this.pushRow(best[1], best[2]); }
-    if (this.testing) { return; }   // ★ 自测只验走子结果，不触发结算/onFinish
+    return best;
+  }
+
+  private applyAction(a: number[]): void {
+    if (a[0] === 0) { this.drop(a[1]); }
+    else { this.pushRow(a[1], a[2]); }
+  }
+
+  private aiMove(): void {
+    const best: number[] = this.chooseFor(YELLOW);
+    this.applyAction(best);
+    if (this.testing) { return; }
     this.settle(YELLOW);
+  }
+
+  /** 提示：给人类一方找一手，只显示不落子 */
+  private hint(): void {
+    if (this.over || LanMatch.isActive()) { return; }
+    if (!this.hotSeat && this.turn !== RED) { return; }
+    const a: number[] = this.chooseFor(this.turn);
+    if (a[0] === 0) { this.msg = TG('提示：落第') + ' ' + String(a[1] + 1) + ' ' + TG('列'); }
+    else { this.msg = TG('提示：推第') + ' ' + String(a[1] + 1) + ' ' + TG('行') + (a[2] > 0 ? ' →' : ' ←'); }
+    this.tick = this.tick + 1;
   }
 
   // ── 自测 ──
@@ -304,6 +341,14 @@ export struct GTidalFour {
     this.runAiOnCopy();
     if (!this.hasFour(YELLOW)) { ok = false; }
     this.testing = false;
+    // 6) 困难 AI：红三连时提示/选点必须能成四
+    this.reset();
+    this.turn = RED;
+    for (let c = 0; c < 3; c++) { this.put(N - 1, c, RED); }
+    const winAct: number[] = this.chooseFor(RED);
+    this.applyAction(winAct);
+    if (!this.hasFour(RED)) { ok = false; }
+    this.reset();
     if (!this.runSelfPlay()) { ok = false; }
     this.reset();
     console.log('TIDALTEST self=' + (ok ? 'PASS' : 'FAIL'));
@@ -372,6 +417,13 @@ export struct GTidalFour {
           .backgroundColor(this.hotSeat ? Palette.primary : this.theme.surfaceAlt)
           .borderRadius(Radius.full)
           .onClick(() => { if (!this.hotSeat) { this.hotSeat = true; this.reset(); } })
+      }
+      Row({ space: Space.sm }) {
+        Text(TG('提示'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.ink)
+          .padding({ left: Space.md, right: Space.md, top: 4, bottom: 4 })
+          .backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.full)
+          .onClick(() => { Haptics.tap(); this.hint(); })
       }
       Row({ space: 4 }) {
         Column({ space: 2 }) {
