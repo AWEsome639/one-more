@@ -12,6 +12,7 @@
  */
 
 import { TG } from '../core/GameI18n';
+import { LanSelfTest } from '../core/LanRoom';
 import { Skin } from '../core/Skin';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { Bp } from '../core/Bp';
@@ -189,6 +190,7 @@ struct Index {
   }
 
   aboutToAppear(): void {
+    LanSelfTest.run();
     UiModeMgr.apply(UiModeMgr.current());
     // ★ 2026-11-08：端侧 LLM 启动探针（`Diag.llmProbe`，验完置 false）
     //   为什么要在这里：对话入口的「找」按钮在 853×533 上被挤出屏幕、Enter 也不触发
