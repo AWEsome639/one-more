@@ -3694,6 +3694,19 @@ export const HOW_TO: Record<string, HowTo> = {
       'السكك تسمح بالانزلاق (المهندس يستدير)؛ المعسكرات آمنة؛ خذ العلم لتفوز'
     ]
   },
+  'nine_morris': {
+    zh: ['24 个点、每方 9 子；先轮流落子，再沿相邻线走子', '成三（三子一线）立刻吃对方 1 子；对方所有子都在三连里才可拆三连', '一方只剩 3 子时可飞到任意空点，叫“飞子”', '把对方打到不足三子或无路可走即胜；连续 50 手无吃子为和局'],
+    en: ['24 points, 9 pieces each; place all first, then move along lines', 'Three in a line (mill) captures one enemy; only if all enemy pieces are in mills may you break one', 'With only 3 pieces you may fly to any empty point', 'Win by reducing the rival below 3 pieces or blocking all moves; 50 moves without capture = draw'],
+    de: ['24 Punkte, je 9 Steine; erst setzen, dann entlang der Linien ziehen', 'Drei in einer Reihe (Mühle) schlägt einen Gegner; erst wenn alle Gegner in Mühlen stehen, darf eine Mühle gebrochen werden', 'Mit nur 3 Steinen darf man fliegen', 'Sieg bei unter 3 Gegnersteinen oder blockierten Zügen; 50 Züge ohne Schlag = Remis'],
+    fr: ['24 points, 9 pions chacun ; on place puis on se déplace le long des lignes', 'Un alignement de trois (moulin) capture un pion ; on ne casse un moulin que si tous les pions adverses sont en moulin', 'Avec 3 pions, on peut voler vers n’importe quel point vide', 'Gagnez en réduisant l’adversaire à moins de 3 pions ou en le bloquant ; 50 coups sans capture = nul'],
+    es: ['24 puntos, 9 fichas cada uno; primero se colocan y luego se mueven por las líneas', 'Tres en línea (molino) captura una ficha; solo se rompe un molino si todas las fichas rivales están en molinos', 'Con solo 3 fichas puedes volar a cualquier punto vacío', 'Gana si el rival baja de 3 fichas o no puede mover; 50 movimientos sin captura = tablas'],
+    it: ['24 punti, 9 pedine a testa; prima si posa, poi si muove lungo le linee', 'Tre in fila (mulino) cattura una pedina; si rompe un mulino solo se tutte le pedine avversarie sono in mulini', 'Con 3 pedine puoi volare su qualsiasi punto vuoto', 'Vinci se il rivale scende sotto 3 pedine o resta bloccato; 50 mosse senza catture = patta'],
+    pt: ['24 pontos, 9 peças cada; primeiro colocam-se, depois movem-se pelas linhas', 'Três em linha (moinho) captura uma peça; só se desfaz um moinho se todas as peças rivais estiverem em moinhos', 'Com apenas 3 peças podes voar para qualquer ponto vazio', 'Vence se o rival ficar com menos de 3 peças ou sem jogadas; 50 jogadas sem captura = empate'],
+    ru: ['24 точки, по 9 фишек; сначала расставляют, затем ходят по линиям', 'Три в ряд (мельница) снимает фишку; ломать мельницу можно, только если все фишки соперника в мельницах', 'С 3 фишками можно летать на любую пустую точку', 'Победа, если у соперника меньше 3 фишек или нет ходов; 50 ходов без взятия — ничья'],
+    ar: ['24 نقطة، 9 قطع لكل لاعب؛ يوضع الجميع ثم يتحرك على الخطوط', 'ثلاثة على خط (طاحونة) تأسر قطعة؛ لا تُكسر الطاحونة إلا إذا كانت كل قطع الخصم في طواحين', 'بثلاث قطع فقط يمكن الطيران إلى أي نقطة فارغة', 'تفوز إذا نزل الخصم دون 3 قطع أو انسدّت حركته؛ 50 نقلة بلا أسر = تعادل'],
+    ja: ['24 点、各 9 石；まず置き、次に線に沿って動かす', '三つ並び（ミル）で相手の石を1つ取る；相手の全石がミルにあるときだけミルを崩せる', '石が3つだけになると任意の空点へ飛べる', '相手を3石未満にするか動けなくすれば勝ち；50手駒取りなしで引き分け'],
+    ko: ['24개 점, 각 9개 돌; 먼저 놓고 선을 따라 이동', '세 개 일렬(밀)이면 상대 돌 하나를 잡음; 상대 모든 돌이 밀에 있을 때만 밀을 깰 수 있음', '돌이 3개만 남으면 어느 빈 점으로든 날 수 있음', '상대를 3개 미만으로 만들거나 이동 불가로 만들면 승리; 50수 무잡기 무승부']
+  },
   'tidal_four': {
     zh: [
       '7×7 棋盘，红先黄后；每回合落一子或推一行',

@@ -409,6 +409,7 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "nine_morris": { "ja": "三並べで取る定番盤上棋", "ko": "세 개를 이어 잡는 클래식", "fr": "Alignez trois pour capturer", "de": "Drei in einer Reihe zum Schlagen", "es": "Alinea tres para capturar", "ru": "Три в ряд — и забирай", "ar": "اصطف ثلاثاً لتأسر", "pt": "Alinhe três para capturar", "it": "Allinea tre per catturare" },
   "tidal_four": { "ja": "石を落とすか列を押して四目", "ko": "두거나 줄을 밀어 네 개", "fr": "Posez ou poussez une rangée pour aligner quatre", "de": "Setze oder schiebe", "es": "Coloca o empuja una fila para alinear cuatro", "ru": "Ставь или двигай ряд ради четырёх", "ar": "ضع أو ادفع صفاً لأربع", "pt": "Coloque ou empurre uma linha para quatro", "it": "Posiziona o spingi una riga per quattro" },
   "one_line": { "ja": "一筆で全線をなぞる", "ko": "한 번에 모든 선을", "fr": "Tout tracer d'un trait", "de": "Alle Linien in einem Zug", "es": "Recorre todas las líneas de un trazo", "ru": "Пройди все линии одним росчерком", "ar": "ارسم كل الخطوط بخط واحد", "pt": "Passe todas as linhas de uma vez", "it": "Traccia tutte le linee in un tratto" },
   "shogi": { "ja": "取って打ち、王を詰ませ", "ko": "잡아서 두고 왕을 몰아라", "fr": "Capturez, posez, matez", "de": "Schlagen, setzen, mattsetzen", "es": "Captura, coloca, da mate", "ru": "Бейте, ставьте, матуйте", "ar": "اسر، أنزل، أمِت", "pt": "Capture, coloque, dê mate", "it": "Cattura, inserisci, matta" },
@@ -800,6 +801,7 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "nine_morris": { "ja": "ナインメンズ・モリス", "ko": "나인 멘스 모리스", "fr": "Marelle", "de": "Mühle", "es": "Molino", "ru": "Мельница", "ar": "طاحونة", "pt": "Moinho", "it": "Mulino" },
   "tidal_four": { "ja": "タイダル四目", "ko": "타이달 사목", "fr": "Tidal Four", "de": "Tidal Four", "es": "Tidal Four", "ru": "Tidal Four", "ar": "تايدال فور", "pt": "Tidal Four", "it": "Tidal Four" },
   "one_more_run": { "ja": "もう一回ラン", "ko": "한 번 더 런", "fr": "One More Run", "de": "One More Run", "es": "Una vuelta más", "ru": "Ещё один забег", "ar": "جولة أخرى", "pt": "Mais uma corrida", "it": "Un'altra corsa" },
   "one_line": { "ja": "一筆書き", "ko": "한붓그리기", "fr": "Un trait", "de": "Ein Zug", "es": "Un trazo", "ru": "Одна линия", "ar": "خط واحد", "pt": "Um traço", "it": "Un tratto" },
