@@ -23,6 +23,8 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "提示：放这个点": { "en": "Hint: place here", "ja": "ヒント：ここに置く", "ko": "힌트: 여기에 놓기", "fr": "Indice : posez ici", "de": "Tipp: hier setzen", "es": "Pista: coloca aquí", "pt": "Dica: coloque aqui", "it": "Suggerimento: qui", "ru": "Подсказка: сюда", "ar": "تلميح: ضع هنا" },
+  "提示：这枚子走到高亮点": { "en": "Hint: move this piece to the highlighted point", "ja": "ヒント：この石を光る点へ", "ko": "힌트: 이 돌을 빛나는 점으로", "fr": "Indice : déplacez ce pion vers le point surligné", "de": "Tipp: diesen Stein zum markierten Punkt ziehen", "es": "Pista: mueve esta ficha al punto resaltado", "pt": "Dica: mova esta peça ao ponto destacado", "it": "Suggerimento: muovi qui la pedina", "ru": "Подсказка: переместите фишку в подсвеченную точку", "ar": "تلميح: حرّك القطعة إلى النقطة المضيئة" },
   "九子棋": { "en": "Nine Men\'s Morris", "ja": "ナインメンズ・モリス", "ko": "나인 멘스 모리스", "fr": "Marelle", "de": "Mühle", "es": "Molino", "pt": "Moinho", "it": "Mulino", "ru": "Мельница", "ar": "طاحونة" },
   "落子：先放满 9 子": { "en": "Place all 9 pieces first", "ja": "まず9石を置く", "ko": "먼저 9개를 놓으세요", "fr": "Placez d’abord les 9 pions", "de": "Erst alle 9 Steine setzen", "es": "Coloca primero las 9 fichas", "pt": "Coloque primeiro as 9 peças", "it": "Posiziona prima le 9 pedine", "ru": "Сначала расставьте 9 фишек", "ar": "ضع القطع التسع أولاً" },
   "对方不足三子": { "en": "Rival has fewer than three", "ja": "相手が3石未満", "ko": "상대가 3개 미만", "fr": "L’adversaire a moins de trois pions", "de": "Gegner hat weniger als drei", "es": "El rival tiene menos de tres", "pt": "O rival tem menos de três", "it": "Il rivale ha meno di tre", "ru": "У соперника меньше трёх", "ar": "الخصم أقل من ثلاث" },

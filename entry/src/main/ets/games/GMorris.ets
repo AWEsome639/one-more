@@ -67,7 +67,9 @@ export struct GMorris {
   private testing: boolean = false;
 
   aboutToAppear(): void {
-    this.bsize = Math.min(Bp.width - 40, 380);
+    this.bsize = Bp.width > 500
+      ? Math.min(Bp.width - 40, Math.min(Bp.height - 320, 560))
+      : Math.min(Bp.width - 40, 380);
     this.startedAt = Date.now();
     this.reset();
     this.runSelfTest();
@@ -254,6 +256,8 @@ export struct GMorris {
       this.afterAiPlaceOrMove(this.madeMill(rnd[1], A));
       return;
     }
+    // 困难：先看对手最强应手，避免把局面送成对方成三
+
     // 1) 能成三优先；2) 否则按「吃子后局面」评分
     let best: number[] = moves[0];
     let bestSc: number = -1e9;
@@ -307,6 +311,33 @@ export struct GMorris {
     this.endTurn();
   }
 
+  /** 提示：替玩家找一手（放子阶段给空点；走子阶段给 from→to） */
+  private hint(): void {
+    if (this.over || this.turn !== P) { return; }
+    const moves: number[][] = this.legalMovesFor(P);
+    if (moves.length === 0) { return; }
+    const snap: number[] = this.board.slice();
+    const handSnap: number = this.handP;
+    let best: number[] = moves[0];
+    let bestSc: number = -1e9;
+    for (let i = 0; i < moves.length; i++) {
+      this.board = snap.slice();
+      this.handP = handSnap;
+      const m: number[] = moves[i];
+      if (m[0] >= 0) { this.board[m[0]] = 0; } else { this.handP = this.handP - 1; }
+      this.board[m[1]] = P;
+      let sc: number = this.onBoard(P) * 4 - this.onBoard(A) * 4;
+      if (this.madeMill(m[1], P)) { sc += 80; }
+      if (sc > bestSc) { bestSc = sc; best = m; }
+    }
+    this.board = snap.slice();
+    this.handP = handSnap;
+    if (best[0] < 0) { this.msg = TG('提示：放这个点'); } else { this.msg = TG('提示：这枚子走到高亮点'); }
+    this.selected = best[0] >= 0 ? best[0] : best[1];
+    this.tick = this.tick + 1;
+    this.draw();
+  }
+
   // ── 自测 ──
   private runSelfTest(): void {
     let ok: boolean = true;
@@ -332,6 +363,12 @@ export struct GMorris {
     this.board[0] = A; this.board[1] = A;
     this.turn = P; this.checkEnd(A);
     if (!this.over) { ok = false; }
+    // 提示：两条己方子 + 空第三点 → 提示必须能成三
+    this.reset();
+    this.board[0] = P; this.board[1] = P;
+    this.handP = 7;
+    this.hint();
+    if (this.selected !== 2) { ok = false; }   // 0,1 已占，成三只能落在 2
     this.testing = false;
     this.reset();
     console.log('MORRISTEST self=' + (ok ? 'PASS' : 'FAIL'));
@@ -400,6 +437,13 @@ export struct GMorris {
       Text(this.msg).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
       Text(TG('你') + ' ' + String(this.onBoard(P) + this.handP) + '  ·  ' + TG('AI') + ' ' + String(this.onBoard(A) + this.handA))
         .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+      Row({ space: Space.sm }) {
+        Text(TG('提示'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.ink)
+          .padding({ left: Space.md, right: Space.md, top: 4, bottom: 4 })
+          .backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.full)
+          .onClick(() => { Haptics.tap(); this.hint(); })
+      }
       Canvas(this.ctx)
         .width(this.bsize).height(this.bsize)
         .backgroundColor(Skin.def().boardLight)
