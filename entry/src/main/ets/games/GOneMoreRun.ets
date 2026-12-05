@@ -403,6 +403,7 @@ export struct GOneMoreRun {
     if (r1 !== r2) { ok = false; }
     ProgressStore.saveOmrDaily('19990101', 7);
     if (ProgressStore.omrDailyBest('19990101') !== 7) { ok = false; }
+    if (ProgressStore.omrDailyHistory().indexOf('19990101:7') < 0) { ok = false; }
     // 节奏：进关处于等待拍点，点太早判负
     this.kind = KIND_RHYTHM;
     this.beginRhythm();
@@ -438,6 +439,24 @@ export struct GOneMoreRun {
     return TG('标准跑');
   }
 
+  private historyLine(): string {
+    const raw: string = ProgressStore.omrDailyHistory();
+    if (raw.length === 0) { return ''; }
+    const parts: string[] = raw.split(',');
+    const vals: string[] = [];
+    for (let i = 0; i < parts.length; i++) {
+      const idx: number = parts[i].indexOf(':');
+      if (idx > 0) {
+        const day: string = parts[i].substring(0, idx);
+        // 自测用 19990101 写历史，展示时过滤掉测试日期
+        if (parseInt(day.substring(0, 4), 10) >= 2000) {
+          vals.push(parts[i].substring(idx + 1));
+        }
+      }
+    }
+    return TG('近7日') + ' ' + vals.join(' · ');
+  }
+
   private bestLine(): string {
     const b: number = ProgressStore.bestOf('one_more_run');
     return b > 0 ? (TG('最佳') + ' ' + String(b) + TG('分')) : TG('还没有纪录');
@@ -451,6 +470,10 @@ export struct GOneMoreRun {
             .fontColor(Skin.inkColor(this.theme.ink))
           Text(TG('反应、记忆、快算轮换，输了就重来')).fontSize(FontSize.sm)
             .fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center)
+          if (this.historyLine().length > 0) {
+            Text(this.historyLine()).fontSize(FontSize.xxs)
+              .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+          }
           Text(this.bestLine()).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
           if (this.dailyBest > 0) {
             Text(TG('今日最佳') + ' ' + String(this.dailyBest) + TG('分'))

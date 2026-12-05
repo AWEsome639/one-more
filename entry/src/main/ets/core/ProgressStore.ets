@@ -257,6 +257,8 @@ export class ProgressStore {
       //   ⇒ 「今日挑战」永远完不成（判据 918 的另一半）
       const omrDayRaw: string = p.getSync('omrDailyDay', '') as string;
       AppStorage.setOrCreate('omrDailyDay', omrDayRaw);
+      const omrHistRaw: string = p.getSync('omrDailyHistory', '') as string;
+      AppStorage.setOrCreate('omrDailyHistory', omrHistRaw);
       const omrScoreRaw: string = p.getSync('omrDailyScore', '0') as string;
       AppStorage.setOrCreate('omrDailyScore', omrScoreRaw);
       const dailyPickRaw: string = p.getSync('dailyPick', '') as string;
@@ -1451,6 +1453,27 @@ export class ProgressStore {
    *   而且它启动时会把文件覆盖回默认值。改成吃本类这条 preferences 通道（存进度用的同一条），
    *   由 `ProgressStore.init()` 在 UI 起来之前恢复。
    */
+  /** 再来一局：近 7 日挑战记录（day:score 逗号分隔） */
+  static omrDailyHistory(): string {
+    return AppStorage.get<string>('omrDailyHistory') ?? '';
+  }
+
+  private static appendOmrHistory(day: string, score: number): void {
+    const raw: string = ProgressStore.omrDailyHistory();
+    const parts: string[] = raw.length > 0 ? raw.split(',') : [];
+    const kept: string[] = [];
+    for (let i = 0; i < parts.length; i++) {
+      const seg: string = parts[i];
+      const idx: number = seg.indexOf(':');
+      if (idx > 0 && seg.substring(0, idx) !== day) { kept.push(seg); }
+    }
+    kept.push(day + ':' + String(score));
+    while (kept.length > 7) { kept.shift(); }
+    const joined: string = kept.join(',');
+    AppStorage.setOrCreate('omrDailyHistory', joined);
+    ProgressStore.putString('omrDailyHistory', joined);
+  }
+
   /** 再来一局：今日挑战最佳（按日期单条） */
   static omrDailyBest(day: string): number {
     const d: string = AppStorage.get<string>('omrDailyDay') ?? '';
@@ -1460,6 +1483,7 @@ export class ProgressStore {
   }
 
   static saveOmrDaily(day: string, score: number): void {
+    ProgressStore.appendOmrHistory(day, score);
     const old: number = ProgressStore.omrDailyBest(day);
     if (score <= old) { return; }
     AppStorage.setOrCreate('omrDailyDay', day);

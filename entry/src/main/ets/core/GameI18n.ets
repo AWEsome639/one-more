@@ -23,6 +23,7 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "近7日": { "en": "Last 7 days", "ja": "直近7日", "ko": "최근 7일", "fr": "7 derniers jours", "de": "Letzte 7 Tage", "es": "Últimos 7 días", "pt": "Últimos 7 dias", "it": "Ultimi 7 giorni", "ru": "Последние 7 дней", "ar": "آخر 7 أيام" },
   "变体": { "en": "Modifier", "ja": "変異", "ko": "변형", "fr": "Variante", "de": "Variante", "es": "Variante", "pt": "Variante", "it": "Variante", "ru": "Вариант", "ar": "نمط" },
   "标准跑": { "en": "Standard", "ja": "標準", "ko": "표준", "fr": "Standard", "de": "Standard", "es": "Estándar", "pt": "Padrão", "it": "Standard", "ru": "Стандарт", "ar": "عادي" },
   "疾风": { "en": "Gale", "ja": "疾風", "ko": "질풍", "fr": "Bourrasque", "de": "Sturm", "es": "Vendaval", "pt": "Vendaval", "it": "Raffica", "ru": "Шквал", "ar": "عاصفة" },
