@@ -35,6 +35,7 @@
 import { LengthMetrics } from '@kit.ArkUI';
 import { TG } from '../core/GameI18n';
 import { Sound } from '../core/Sound';
+import { Ambient } from '../core/Ambient';
 import { Bp } from '../core/Bp';
 // ★★★ 2026-11-09：**AI 诊断卡**读 `LocalLLM.stat`（纯静态、零副作用；读它不会触发模型加载）
 import { LocalLLM } from '../core/LocalLLM';
@@ -181,6 +182,7 @@ export struct SettingsTab {
     return I18n.isRTL();
   }
   @StorageProp('soundOn') soundOn: boolean = true;
+  @StorageProp('bgmOn') bgmOn: boolean = false;
   @StorageProp('hapticsOn') hapticsOn: boolean = true;
   @StorageProp('keepAwake') keepAwake: boolean = true;
 
@@ -479,6 +481,11 @@ build() {
           on: this.soundOn, storeKey: 'soundOn'
         })
         this.switchRow({
+          icon: '🎵', zh: '背景音乐', en: 'Background music',
+          subZh: '沉浸的循环环境音乐（会占包体）', subEn: 'Looping ambient music (uses package space)',
+          on: this.bgmOn, storeKey: 'bgmOn'
+        })
+        this.switchRow({
           icon: '📳', zh: '振动反馈', en: 'Haptics',
           subZh: '答对时轻轻震一下', subEn: 'A tiny buzz when you get it right',
           on: this.hapticsOn, storeKey: 'hapticsOn'
@@ -671,6 +678,9 @@ build() {
           //   · 只对 soundOn 这一个开关生效（别的开关不乱响）
           if (cfg.storeKey === 'soundOn' && v) {
             Sound.tap();
+          }
+          if (cfg.storeKey === 'bgmOn') {
+            Ambient.set(getContext(this) as common.UIAbilityContext, v);
           }
         })
     }
