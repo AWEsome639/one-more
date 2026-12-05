@@ -13,7 +13,9 @@ import { common } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 const TAG: string = 'AMBIENT';
-const RAW: string = 'ambient_calm.wav';
+const RAW_DAY: string = 'ambient_calm.wav';
+const RAW_NIGHT: string = 'ambient_night.wav';
+const RAW_DUSK: string = 'ambient_focus.wav';
 
 export class Ambient {
   private static player: media.AVPlayer | null = null;
@@ -33,7 +35,10 @@ export class Ambient {
     if (Ambient.busy) { return; }
     Ambient.busy = true;
     try {
-      const fd = await ctx.resourceManager.getRawFd(RAW);
+      const h: number = new Date().getHours();
+      const track: string = (h >= 22 || h < 6) ? RAW_NIGHT : (h >= 18 ? RAW_DUSK : RAW_DAY);
+      const fd = await ctx.resourceManager.getRawFd(track);
+      hilog.info(0x0000, TAG, 'AMBIENT track=%{public}s', track);
       const p: media.AVPlayer = await media.createAVPlayer();
       Ambient.player = p;
       p.on('stateChange', (state: string) => {
@@ -58,6 +63,22 @@ export class Ambient {
     } finally {
       Ambient.busy = false;
     }
+  }
+
+
+  /** 自检：三条音轨都能从 rawfile 取到，并打印字节数（不播放） */
+  static async probe(ctx: common.UIAbilityContext): Promise<void> {
+    const names: string[] = [RAW_DAY, RAW_NIGHT, RAW_DUSK];
+    let out: string = '';
+    for (let i = 0; i < names.length; i++) {
+      try {
+        const fd = await ctx.resourceManager.getRawFd(names[i]);
+        out += names[i] + '=' + String(fd.length) + ' ';
+      } catch (e) {
+        out += names[i] + '=ERR ';
+      }
+    }
+    hilog.info(0x0000, TAG, 'AMBIENTTRACKS %{public}s', out);
   }
 
   static stop(): void {
