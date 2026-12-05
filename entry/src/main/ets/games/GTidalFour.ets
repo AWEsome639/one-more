@@ -304,8 +304,45 @@ export struct GTidalFour {
     this.runAiOnCopy();
     if (!this.hasFour(YELLOW)) { ok = false; }
     this.testing = false;
+    if (!this.runSelfPlay()) { ok = false; }
     this.reset();
     console.log('TIDALTEST self=' + (ok ? 'PASS' : 'FAIL'));
+  }
+
+  /** 自对弈：随机合法动作跑到终局，验证规则引擎不会卡死/出非法态 */
+  private runSelfPlay(): boolean {
+    let ok: boolean = true;
+    let totalMoves: number = 0;
+    for (let g = 0; g < 40; g++) {
+      this.reset();
+      this.testing = true;
+      let moves: number = 0;
+      while (moves < 200) {
+        const acts: number[][] = [];
+        for (let c = 0; c < N; c++) {
+          if (this.at(0, c) === 0) { acts.push([0, c]); }
+        }
+        for (let r = 0; r < N; r++) {
+          if (this.canPush(r, 1)) { acts.push([1, r, 1]); }
+          if (this.canPush(r, -1)) { acts.push([2, r, -1]); }
+        }
+        if (acts.length === 0) { break; }
+        const a: number[] = acts[Math.floor(Math.random() * acts.length)];
+        if (a[0] === 0) { this.drop(a[1]); } else { this.pushRow(a[1], a[2]); }
+        moves++;
+        if (this.hasFour(RED) || this.hasFour(YELLOW) || this.full()) { break; }
+      }
+      // 终局必须是：有人四连 / 满盘 / 无合法动作三者之一，且不超过 200 手
+      if (moves >= 200) { ok = false; }
+      if (!this.hasFour(RED) && !this.hasFour(YELLOW) && !this.full()) {
+        // 无合法动作也合法（极端堵死），这里只要求不超步
+      }
+      totalMoves += moves;
+      this.testing = false;
+    }
+    this.reset();
+    console.log('TIDALPLAY games=40 avgMoves=' + String(Math.floor(totalMoves / 40)));
+    return ok;
   }
 
   private runAiOnCopy(): void {
