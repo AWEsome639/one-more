@@ -409,7 +409,7 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
-  "tidal_four": { "ja": "石を落とすか列を押して四目", "ko": "두거나 줄을 밀어 네 개", "fr": "Posez ou poussez une rangée pour aligner quatre", "de": "Setze oder schiebe eine Reihe für vier", "es": "Coloca o empuja una fila para alinear cuatro", "ru": "Ставь или двигай ряд ради четырёх", "ar": "ضع أو ادفع صفاً لأربع", "pt": "Coloque ou empurre uma linha para quatro", "it": "Posiziona o spingi una riga per quattro" },
+  "tidal_four": { "ja": "石を落とすか列を押して四目", "ko": "두거나 줄을 밀어 네 개", "fr": "Posez ou poussez une rangée pour aligner quatre", "de": "Setze oder schiebe", "es": "Coloca o empuja una fila para alinear cuatro", "ru": "Ставь или двигай ряд ради четырёх", "ar": "ضع أو ادفع صفاً لأربع", "pt": "Coloque ou empurre uma linha para quatro", "it": "Posiziona o spingi una riga per quattro" },
   "one_line": { "ja": "一筆で全線をなぞる", "ko": "한 번에 모든 선을", "fr": "Tout tracer d'un trait", "de": "Alle Linien in einem Zug", "es": "Recorre todas las líneas de un trazo", "ru": "Пройди все линии одним росчерком", "ar": "ارسم كل الخطوط بخط واحد", "pt": "Passe todas as linhas de uma vez", "it": "Traccia tutte le linee in un tratto" },
   "shogi": { "ja": "取って打ち、王を詰ませ", "ko": "잡아서 두고 왕을 몰아라", "fr": "Capturez, posez, matez", "de": "Schlagen, setzen, mattsetzen", "es": "Captura, coloca, da mate", "ru": "Бейте, ставьте, матуйте", "ar": "اسر، أنزل، أمِت", "pt": "Capture, coloque, dê mate", "it": "Cattura, inserisci, matta" },
 

@@ -43,7 +43,7 @@ export struct GTidalFour {
   private testing: boolean = false;
 
   aboutToAppear(): void {
-    this.cell = Math.min((Bp.width - 136) / N, 40);
+    this.cell = Math.min((Bp.width - 136) / N, Bp.width > 500 ? 60 : 40);
     this.startedAt = Date.now();
     this.reset();
     this.runSelfTest();
