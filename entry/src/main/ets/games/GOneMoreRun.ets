@@ -218,10 +218,7 @@ export struct GOneMoreRun {
     this.cancelTimer();
     this.targetOn = false;
     const bonus: number = Math.max(0, Math.round(this.timeLeft / 100));
-    let gain: number = 100 + this.stage * 10 + bonus;
-    if (this.mod === 1) { gain = Math.round(gain * 1.4); }
-    else if (this.mod === 2) { gain = Math.round(gain * 1.3); }
-    else if (this.mod === 3) { gain = Math.round(gain * 0.85); }
+    let gain: number = Math.round((100 + this.stage * 10 + bonus) * this.gainMul());
     this.score = this.score + gain;
     if (this.stage >= WIN_STAGE) {
       this.phase = 'over';
@@ -392,6 +389,11 @@ export struct GOneMoreRun {
     if (this.upgradeA === 'shield' || this.upgradeB === 'shield') { ok = false; }
     this.mod = 0;
     if (this.modName().length === 0) { ok = false; }
+    const g0: number = Math.round(100 * this.gainMul());
+    this.mod = 1;
+    if (Math.round(100 * this.gainMul()) <= g0) { ok = false; }
+    this.mod = 3;
+    if (Math.round(100 * this.gainMul()) >= g0) { ok = false; }
     this.mod = oldMod;
     // 每日挑战：同一天种子应产生同一随机序列；今日最佳可读写
     this.seedState = this.seedFor(true);
@@ -420,6 +422,13 @@ export struct GOneMoreRun {
     this.msg = '';
     this.stage = oldStage;
     console.log('OMRTEST self=' + (ok ? 'PASS' : 'FAIL'));
+  }
+
+  private gainMul(): number {
+    if (this.mod === 1) { return 1.4; }
+    if (this.mod === 2) { return 1.3; }
+    if (this.mod === 3) { return 0.85; }
+    return 1;
   }
 
   private modName(): string {
