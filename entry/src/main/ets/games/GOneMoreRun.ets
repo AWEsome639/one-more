@@ -20,6 +20,7 @@ import { ProgressStore } from '../core/ProgressStore';
 const KIND_REFLEX: number = 0;
 const KIND_MEMORY: number = 1;
 const KIND_MATH: number = 2;
+const KIND_RHYTHM: number = 3;
 const WIN_STAGE: number = 10;
 
 @Component
@@ -55,6 +56,9 @@ export struct GOneMoreRun {
   @State private mathText: string = '';
   @State private mathChoices: string[] = [];
   @State private mathAnswer: number = 0;
+
+  // 节奏
+  @State private beatPhase: string = 'wait';
 
   private timer: number = -1;
   private tickMs: number = 100;
@@ -117,12 +121,13 @@ export struct GOneMoreRun {
   }
 
   private beginStage(): void {
-    this.kind = this.stage % 3;
+    this.kind = this.stage % 4;
     this.msg = '';
     this.targetOn = false;
     this.inputReset();
     if (this.kind === KIND_REFLEX) { this.beginReflex(); }
     else if (this.kind === KIND_MEMORY) { this.beginMemory(); }
+    else if (this.kind === KIND_RHYTHM) { this.beginRhythm(); }
     else { this.beginMath(); }
   }
 
@@ -272,6 +277,25 @@ export struct GOneMoreRun {
     if (Number(s) === this.mathAnswer) { this.succeed(); } else { this.fail(TG('算错了')); }
   }
 
+  // ── 节奏 ──
+  private beginRhythm(): void {
+    this.beatPhase = 'wait';
+    this.cancelTimer();
+    this.timer = setTimeout(() => {
+      this.timer = -1;
+      if (this.phase === 'play' && this.kind === KIND_RHYTHM) {
+        this.beatPhase = 'go';
+        this.startClock(this.baseTime() + 500);
+      }
+    }, 600 + Math.floor(Math.random() * 500));
+  }
+
+  private tapBeat(): void {
+    if (this.phase !== 'play' || this.kind !== KIND_RHYTHM) { return; }
+    if (this.beatPhase === 'wait') { this.fail(TG('太早了')); return; }
+    if (this.beatPhase === 'go') { this.succeed(); }
+  }
+
   // ── 强化 ──
   private rollUpgrades(): void {
     const pool: string[] = ['shield', 'slow', 'skip'];
@@ -319,6 +343,11 @@ export struct GOneMoreRun {
     this.kind = KIND_REFLEX;
     this.beginReflex();
     if (!this.targetOn || this.timeLeft <= 0) { ok = false; }
+    this.cancelTimer();
+    // 节奏：进关处于等待拍点，点太早判负
+    this.kind = KIND_RHYTHM;
+    this.beginRhythm();
+    if (this.beatPhase !== 'wait') { ok = false; }
     this.cancelTimer();
     // 强化（只测数值，不触发 beginStage / 计时器）
     const s0: number = this.shields;
@@ -387,6 +416,13 @@ export struct GOneMoreRun {
                 .onClick(() => { this.pickSeq(s); })
             }, (s: string) => s)
           }
+        } else if (this.kind === KIND_RHYTHM) {
+          Text(this.beatPhase === 'wait' ? TG('等待节拍') : TG('点！'))
+            .fontSize(this.beatPhase === 'wait' ? FontSize.lg : 40)
+            .fontWeight(FontWeight.Bold)
+            .fontColor(this.beatPhase === 'wait' ? Skin.inkSoftColor(this.theme.inkSoft) : Palette.primary)
+          Text('●').fontSize(48).fontColor(this.beatPhase === 'wait' ? this.theme.surfaceAlt : Palette.primary)
+            .onClick(() => { this.tapBeat(); })
         } else {
           Text(this.mathText).fontSize(30).fontWeight(FontWeight.Bold).fontColor(Skin.inkColor(this.theme.ink))
           Row({ space: Space.sm }) {

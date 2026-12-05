@@ -23,6 +23,8 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "等待节拍": { "en": "Wait for the beat", "ja": "拍を待つ", "ko": "박자를 기다려", "fr": "Attendez le tempo", "de": "Warte auf den Schlag", "es": "Espera el ritmo", "pt": "Espere a batida", "it": "Aspetta il battito", "ru": "Жди ритм", "ar": "انتظر الإيقاع" },
+  "太早了": { "en": "Too early", "ja": "早すぎ", "ko": "너무 빨라", "fr": "Trop tôt", "de": "Zu früh", "es": "Demasiado pronto", "pt": "Muito cedo", "it": "Troppo presto", "ru": "Слишком рано", "ar": "مبكر جداً" },
   "最佳": { "en": "Best", "ja": "ベスト", "ko": "최고", "fr": "Record", "de": "Bestes", "es": "Mejor", "pt": "Melhor", "it": "Record", "ru": "Рекорд", "ar": "الأفضل" },
   "还没有纪录": { "en": "No record yet", "ja": "記録なし", "ko": "기록 없음", "fr": "Pas encore de record", "de": "Noch kein Rekord", "es": "Sin récord aún", "pt": "Sem recorde ainda", "it": "Nessun record", "ru": "Рекорда нет", "ar": "لا يوجد رقم بعد" },
   "一局到底": { "en": "One run", "ja": "一気に走る", "ko": "한 번에 달리기", "fr": "Une course", "de": "Ein Lauf", "es": "Una carrera", "pt": "Uma corrida", "it": "Una corsa", "ru": "Один забег", "ar": "جولة واحدة" },
