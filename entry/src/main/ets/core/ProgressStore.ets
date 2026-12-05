@@ -256,10 +256,31 @@ export class ProgressStore {
       //   ⇒ 重启后 `dailyPick()` 返回 `''` ⇒ `markDaily` 的匹配检查永远失败
       //   ⇒ 「今日挑战」永远完不成（判据 918 的另一半）
       const omrDayRaw: string = p.getSync('omrDailyDay', '') as string;
-      AppStorage.setOrCreate('omrDailyDay', omrDayRaw);
       const omrHistRaw: string = p.getSync('omrDailyHistory', '') as string;
+      let omrScoreRaw: string = p.getSync('omrDailyScore', '0') as string;
+      let omrDayClean: string = omrDayRaw;
+      // 旧版自测把 19990101/7 写进真实键 ⇒ 用历史里最近一次真实日期恢复
+      if (omrDayRaw.indexOf('1999') === 0) {
+        omrDayClean = '';
+        omrScoreRaw = '0';
+        const hparts: string[] = omrHistRaw.length > 0 ? omrHistRaw.split(',') : [];
+        for (let hi = 0; hi < hparts.length; hi++) {
+          const seg: string = hparts[hi];
+          const ci: number = seg.indexOf(':');
+          if (ci > 0 && seg.substring(0, ci).indexOf('1999') !== 0) {
+            omrDayClean = seg.substring(0, ci);
+            omrScoreRaw = seg.substring(ci + 1);
+          }
+        }
+        try {
+          p.putSync('omrDailyDay', omrDayClean);
+          p.putSync('omrDailyScore', omrScoreRaw);
+          p.flush();
+        } catch (e) {
+        }
+      }
+      AppStorage.setOrCreate('omrDailyDay', omrDayClean);
       AppStorage.setOrCreate('omrDailyHistory', omrHistRaw);
-      const omrScoreRaw: string = p.getSync('omrDailyScore', '0') as string;
       AppStorage.setOrCreate('omrDailyScore', omrScoreRaw);
       const dailyPickRaw: string = p.getSync('dailyPick', '') as string;
       AppStorage.setOrCreate('dailyPick', dailyPickRaw);
