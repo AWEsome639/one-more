@@ -3694,6 +3694,74 @@ export const HOW_TO: Record<string, HowTo> = {
       'السكك تسمح بالانزلاق (المهندس يستدير)؛ المعسكرات آمنة؛ خذ العلم لتفوز'
     ]
   },
+  'tidal_four': {
+    zh: [
+      '7×7 棋盘，红先黄后；每回合落一子或推一行',
+      '落子：选一列，棋子落在该列最低的空格',
+      '推潮：整行平移一格，只有被推出一侧为空才合法；推潮不触发重力，棋子可悬空',
+      '行动后立刻判四连：只有你成四你胜；把对手推成四算你输；双方同时四连和局'
+    ],
+    en: [
+      '7×7 board, red first; each turn drop a piece or push a row',
+      'Drop: choose a column, the piece falls to its lowest empty cell',
+      'Push: shift a whole row one cell; legal only if the far edge is empty; no gravity after a push',
+      'Check four-in-a-row at once: only your four wins; pushing your rival into four loses; both four = draw'
+    ],
+    de: [
+      '7×7-Brett, Rot beginnt; pro Zug setzen oder eine Reihe schieben',
+      'Setzen: Spalte wählen, Stein fällt auf das tiefste leere Feld',
+      'Schieben: ganze Reihe um eins verschieben, nur wenn die Gegenseite leer ist; kein Gravitationsfall',
+      'Sofort Viererlinie prüfen: nur deine Vier gewinnt; den Gegner in Vier schieben verliert; beide Vier = Remis'
+    ],
+    fr: [
+      'Plateau 7×7, rouge commence ; chaque tour poser ou pousser une rangée',
+      'Poser : choisir une colonne, la pièce tombe sur la case vide la plus basse',
+      'Pousser : décaler toute la rangée d’une case, seulement si le bord opposé est vide ; pas de gravité',
+      'Vérifier aussitôt l’alignement de quatre : seul ton quatre gagne ; pousser l’adversaire en quatre perd ; les deux = nul'
+    ],
+    es: [
+      'Tablero 7×7, rojo empieza; cada turno colocar o empujar una fila',
+      'Colocar: elige columna, la ficha cae a la casilla vacía más baja',
+      'Empujar: mueve la fila entera una casilla, solo si el borde opuesto está vacío; sin gravedad',
+      'Comprueba el cuatro en línea: solo tu cuatro gana; empujar al rival a cuatro pierde; ambos = tablas'
+    ],
+    it: [
+      'Tavola 7×7, rosso inizia; ogni turno posa o spingi una riga',
+      'Posa: scegli una colonna, il pezzo cade nella casella vuota più bassa',
+      'Spingi: sposta l’intera riga di una casella, solo se il bordo opposto è vuoto; niente gravità',
+      'Controlla subito il quattro in fila: solo il tuo quattro vince; spingere l’avversario a quattro perde; entrambi = patta'
+    ],
+    pt: [
+      'Tabuleiro 7×7, vermelho começa; cada turno colocar ou empurrar uma linha',
+      'Colocar: escolha a coluna, a peça cai na casa vazia mais baixa',
+      'Empurrar: desloca a linha inteira uma casa, só se a borda oposta estiver vazia; sem gravidade',
+      'Verifique o quatro em linha: só o seu quatro vence; empurrar o rival para quatro perde; ambos = empate'
+    ],
+    ru: [
+      'Поле 7×7, красные начинают; за ход поставить или сдвинуть ряд',
+      'Поставить: выбери столбец, фишка падает в самую нижнюю пустую клетку',
+      'Сдвиг: весь ряд на одну клетку, только если дальний край пуст; гравитации нет',
+      'Сразу проверь четыре в ряд: только твоя четвёрка побеждает; столкнуть соперника в четыре — поражение; у обоих — ничья'
+    ],
+    ar: [
+      'لوحة 7×7، الأحمر يبدأ؛ كل دور ضع قطعة أو ادفع صفاً',
+      'ضع: اختر عموداً، تسقط القطعة في أدنى خانة فارغة',
+      'ادفع: حرّك الصف كله خانة واحدة، فقط إذا كانت الحافة المقابلة فارغة؛ لا جذب بعد الدفع',
+      'افحص الأربعة فوراً: أربعتك فقط تفوز؛ دفع الخصم إلى أربعة يخسّرك؛ كلاهما = تعادل'
+    ],
+    ja: [
+      '7×7 盤、赤先；各手番は石を落とすか一行を押す',
+      '落とす：列を選び、その列の一番下の空きに落ちる',
+      '押す：一行を1マスずらす。反対側の端が空いているときだけ合法；押した後に重力は働かない',
+      '行動後に四目を判定：自分の四目だけ勝ち；相手を四目に押し込むと負け；両者四目は引き分け'
+    ],
+    ko: [
+      '7×7 판, 빨강 선공; 매 턴 돌을 놓거나 한 줄을 민다',
+      '놓기: 열을 골라 그 열의 가장 아래 빈 칸에 놓는다',
+      '밀기: 한 줄을 한 칸 이동, 반대쪽 끝이 비었을 때만 가능; 민 뒤 중력 없음',
+      '행동 후 바로 네 개 판정: 내 네 개만 승리; 상대를 네 개로 밀면 패배; 둘 다 네 개면 무승부'
+    ]
+  },
   'one_line': {
     zh: [
       '棋盘是一张网格图，边随机生成，保证存在一笔走完的路径',

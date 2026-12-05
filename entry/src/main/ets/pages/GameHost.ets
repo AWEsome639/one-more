@@ -84,6 +84,7 @@ import { GJungqi } from '../games/GJunqi';
 import { GJunqi4 } from '../games/GJunqi4';
 import { GOneMoreRun } from '../games/GOneMoreRun';
 import { GOneLine } from '../games/GOneLine';
+import { GTidalFour } from '../games/GTidalFour';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
 import { GChess } from '../games/GChess';
@@ -1649,6 +1650,8 @@ struct GameHost {
             } else {
               GJungqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'tidal_four') {
+            GTidalFour({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'one_line') {
             GOneLine({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'one_more_run') {
