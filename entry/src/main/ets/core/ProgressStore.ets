@@ -663,6 +663,7 @@ export class ProgressStore {
       ['first_solve', '🎉', '首次通关', '第一次通关', 'First Win', 'Clear a game for the first time'],
       ['junqi4_win', '🚩', '四国夺旗', '在四国军棋里夺下敌方两面军旗', 'Four-Player Champion', 'Capture both enemy flags in four-player Junqi'],
       ['omr_win', '🏃', '一局到底', '在再来一局里跑满十关', 'One More Run Champion', 'Clear ten stages in One More Run'],
+      ['oneline_win', '✏️', '一笔通关', '在一笔画里一笔走完全部线', 'One Line Master', 'Trace every line of a One Line puzzle'],
       ['ten_plays', '🕹️', '手熟', '玩满 10 局', 'Getting Warm', 'Play 10 games'],
       ['fifty_plays', '🎮', '常客', '玩满 50 局', 'Regular', 'Play 50 games'],
       ['two_hundred_plays', '🕹', '老玩家', '玩满 200 局', 'Veteran', 'Play 200 games'],
@@ -783,6 +784,7 @@ export class ProgressStore {
       ['first_play', plays >= 1 ? '1' : '0'],
       ['junqi4_win', cleared.indexOf('junqi4') >= 0 ? '1' : '0'],
       ['omr_win', cleared.indexOf('one_more_run') >= 0 ? '1' : '0'],
+      ['oneline_win', cleared.indexOf('one_line') >= 0 ? '1' : '0'],
       ['first_solve', solved >= 1 ? '1' : '0'],
       ['ten_plays', plays >= 10 ? '1' : '0'],
       ['fifty_plays', plays >= 50 ? '1' : '0'],
@@ -1453,6 +1455,14 @@ export class ProgressStore {
    *   而且它启动时会把文件覆盖回默认值。改成吃本类这条 preferences 通道（存进度用的同一条），
    *   由 `ProgressStore.init()` 在 UI 起来之前恢复。
    */
+  /** 仅自测用：把今日最佳键恢复成测试前的值，避免自测污染真实纪录 */
+  static restoreOmrDaily(day: string, score: number): void {
+    AppStorage.setOrCreate('omrDailyDay', day);
+    AppStorage.setOrCreate('omrDailyScore', String(score));
+    ProgressStore.putString('omrDailyDay', day);
+    ProgressStore.putString('omrDailyScore', String(score));
+  }
+
   /** 再来一局：近 7 日挑战记录（day:score 逗号分隔） */
   static omrDailyHistory(): string {
     return AppStorage.get<string>('omrDailyHistory') ?? '';

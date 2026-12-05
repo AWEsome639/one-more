@@ -23,6 +23,14 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "一笔画": { "en": "One Line", "ja": "一筆書き", "ko": "한붓그리기", "fr": "Un trait", "de": "Ein Zug", "es": "Un trazo", "pt": "Um traço", "it": "Un tratto", "ru": "Одна линия", "ar": "خط واحد" },
+  "从起点出发，一笔走完所有线": { "en": "Start at the dot and trace every line once", "ja": "起点から一筆で全線をなぞる", "ko": "시작점에서 모든 선을 한 번에", "fr": "Partez du point et tracez chaque ligne une fois", "de": "Starte am Punkt und zeichne jede Linie einmal", "es": "Empieza en el punto y recorre cada línea una vez", "pt": "Comece no ponto e passe cada linha uma vez", "it": "Parti dal punto e traccia ogni linea una volta", "ru": "Начни с точки и пройди каждую линию один раз", "ar": "ابدأ من النقطة وارسم كل خط مرة واحدة" },
+  "只能走相邻的线": { "en": "Only adjacent lines", "ja": "隣の線だけ", "ko": "인접한 선만", "fr": "Seulement les lignes adjacentes", "de": "Nur benachbarte Linien", "es": "Solo líneas adyacentes", "pt": "Apenas linhas adjacentes", "it": "Solo linee adiacenti", "ru": "Только соседние линии", "ar": "الخطوط المجاورة فقط" },
+  "这条线已经走过": { "en": "That line is already used", "ja": "その線はもう通った", "ko": "이미 지난 선", "fr": "Cette ligne est déjà prise", "de": "Diese Linie ist schon benutzt", "es": "Esa línea ya está usada", "pt": "Essa linha já foi usada", "it": "Quella linea è già usata", "ru": "Эта линия уже пройдена", "ar": "هذا الخط مستخدم" },
+  "好，继续": { "en": "Good, keep going", "ja": "よし、続けて", "ko": "좋아, 계속", "fr": "Bien, continuez", "de": "Gut, weiter", "es": "Bien, sigue", "pt": "Bom, continue", "it": "Bene, continua", "ru": "Хорошо, продолжай", "ar": "جيد، تابع" },
+  "撤回一步": { "en": "One step back", "ja": "一手戻した", "ko": "한 수 되돌림", "fr": "Un pas en arrière", "de": "Einen Schritt zurück", "es": "Un paso atrás", "pt": "Um passo atrás", "it": "Un passo indietro", "ru": "Шаг назад", "ar": "خطوة للخلف" },
+  "一笔完成": { "en": "One stroke done", "ja": "一筆完成", "ko": "한붓 완성", "fr": "Tracé d\'un trait", "de": "In einem Zug geschafft", "es": "Trazo completo", "pt": "Traço completo", "it": "Tratto completo", "ru": "Одним росчерком", "ar": "اكتمل بخط واحد" },
+  "已走": { "en": "Traced", "ja": "通過", "ko": "지난 선", "fr": "Tracé", "de": "Gezeichnet", "es": "Trazado", "pt": "Traçado", "it": "Tracciato", "ru": "Пройдено", "ar": "تم" },
   "近7日": { "en": "Last 7 days", "ja": "直近7日", "ko": "최근 7일", "fr": "7 derniers jours", "de": "Letzte 7 Tage", "es": "Últimos 7 días", "pt": "Últimos 7 dias", "it": "Ultimi 7 giorni", "ru": "Последние 7 дней", "ar": "آخر 7 أيام" },
   "变体": { "en": "Modifier", "ja": "変異", "ko": "변형", "fr": "Variante", "de": "Variante", "es": "Variante", "pt": "Variante", "it": "Variante", "ru": "Вариант", "ar": "نمط" },
   "标准跑": { "en": "Standard", "ja": "標準", "ko": "표준", "fr": "Standard", "de": "Standard", "es": "Estándar", "pt": "Padrão", "it": "Standard", "ru": "Стандарт", "ar": "عادي" },

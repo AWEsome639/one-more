@@ -401,9 +401,12 @@ export struct GOneMoreRun {
     this.seedState = this.seedFor(true);
     const r2: number = this.rnd();
     if (r1 !== r2) { ok = false; }
+    const dSave: string = AppStorage.get<string>('omrDailyDay') ?? '';
+    const sSave: string = AppStorage.get<string>('omrDailyScore') ?? '0';
     ProgressStore.saveOmrDaily('19990101', 7);
     if (ProgressStore.omrDailyBest('19990101') !== 7) { ok = false; }
     if (ProgressStore.omrDailyHistory().indexOf('19990101:7') < 0) { ok = false; }
+    ProgressStore.restoreOmrDaily(dSave, parseInt(sSave, 10) || 0);
     // 节奏：进关处于等待拍点，点太早判负
     this.kind = KIND_RHYTHM;
     this.beginRhythm();

@@ -409,6 +409,7 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "one_line": { "ja": "一筆で全線をなぞる", "ko": "한 번에 모든 선을", "fr": "Tout tracer d'un trait", "de": "Alle Linien in einem Zug", "es": "Recorre todas las líneas de un trazo", "ru": "Пройди все линии одним росчерком", "ar": "ارسم كل الخطوط بخط واحد", "pt": "Passe todas as linhas de uma vez", "it": "Traccia tutte le linee in un tratto" },
   "shogi": { "ja": "取って打ち、王を詰ませ", "ko": "잡아서 두고 왕을 몰아라", "fr": "Capturez, posez, matez", "de": "Schlagen, setzen, mattsetzen", "es": "Captura, coloca, da mate", "ru": "Бейте, ставьте, матуйте", "ar": "اسر، أنزل، أمِت", "pt": "Capture, coloque, dê mate", "it": "Cattura, inserisci, matta" },
 
   "chinese_checkers": { "ja": "連続ジャンプで向こうの星へ", "ko": "연속 점프로 반대편 별에", "fr": "Enchaînez les sauts vers l’étoile opposée", "de": "Springe zum Ziel", "es": "Encadena saltos a la estrella opuesta", "ru": "Прыгайте к дальней звезде", "ar": "اقفز إلى النجمة المقابلة", "pt": "Salte até a estrela oposta", "it": "Salta verso la stella opposta" },
@@ -798,6 +799,7 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "one_line": { "ja": "一筆書き", "ko": "한붓그리기", "fr": "Un trait", "de": "Ein Zug", "es": "Un trazo", "ru": "Одна линия", "ar": "خط واحد", "pt": "Um traço", "it": "Un tratto" },
   "shogi": { "ja": "将棋", "ko": "쇼기", "fr": "Shogi", "de": "Shogi", "es": "Shogi", "ru": "Сёги", "ar": "شوغي", "pt": "Shogi", "it": "Shogi" },
 
   "chinese_checkers": { "ja": "中国チェッカー", "ko": "중국 체커", "fr": "Dames chinoises", "de": "Chin. Dame", "es": "Damas chinas", "ru": "Китайские шашки", "ar": "الضامة الصينية", "pt": "Damas chinesas", "it": "Dama cinese" },

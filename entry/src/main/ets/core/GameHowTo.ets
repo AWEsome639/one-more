@@ -3694,6 +3694,74 @@ export const HOW_TO: Record<string, HowTo> = {
       'السكك تسمح بالانزلاق (المهندس يستدير)؛ المعسكرات آمنة؛ خذ العلم لتفوز'
     ]
   },
+  'one_line': {
+    zh: [
+      '棋盘是一张网格图，边随机生成，保证存在一笔走完的路径',
+      '从高亮起点出发，只能走相邻且没走过的边',
+      '点节点前进；走错可撤销，换一题会生成新图',
+      '走完全部边即通关，分数按边数计算'
+    ],
+    en: [
+      'The board is a grid graph whose edges always hide a one-stroke path',
+      'Start from the highlighted node; move only along unused edges',
+      'Tap nodes to advance; undo a step or roll a new puzzle anytime',
+      'Cover every edge to clear; score scales with edge count'
+    ],
+    de: [
+      'Das Brett ist ein Gittergraph, dessen Kanten immer einen Ein-Strich-Weg haben',
+      'Starte am markierten Knoten; gehe nur über unbenutzte Kanten',
+      'Knoten antippen; Schritt zurücknehmen oder neues Rätsel möglich',
+      'Alle Kanten abdecken = geschafft; Punkte nach Kantenzahl'
+    ],
+    fr: [
+      'Le plateau est un graphe en grille dont les arêtes cachent toujours un tracé d’un trait',
+      'Partez du nœud surligné ; avancez uniquement sur des arêtes inutilisées',
+      'Touchez les nœuds ; annulez un pas ou changez de puzzle',
+      'Couvrez toutes les arêtes pour gagner ; score selon leur nombre'
+    ],
+    es: [
+      'El tablero es un grafo de rejilla cuyas aristas siempre esconden un trazo continuo',
+      'Empieza en el nodo resaltado; avanza solo por aristas sin usar',
+      'Toca los nodos; deshaz un paso o cambia de puzle',
+      'Cubre todas las aristas para ganar; puntos según cuántas haya'
+    ],
+    it: [
+      'La tavola è un grafo a griglia le cui linee nascondono sempre un tracciato unico',
+      'Parti dal nodo evidenziato; muoviti solo su linee non usate',
+      'Tocca i nodi; annulla un passo o cambia enigma',
+      'Copri tutte le linee per vincere; punti in base al numero di linee'
+    ],
+    pt: [
+      'O tabuleiro é um grafo em grade cujas arestas sempre escondem um traço único',
+      'Comece no nó destacado; ande apenas por arestas não usadas',
+      'Toque nos nós; desfaça um passo ou troque o desafio',
+      'Cubra todas as arestas para vencer; pontos pelo número de arestas'
+    ],
+    ru: [
+      'Доска — сеточный граф, в котором всегда спрятан путь одним росчерком',
+      'Стартуйте с подсвеченного узла; идите только по неиспользованным рёбрам',
+      'Нажимайте узлы; шаг можно отменить или сменить задачу',
+      'Пройдите все рёбра — победа; очки зависят от их числа'
+    ],
+    ar: [
+      'اللوحة رسم شبكي تخفي حتماً مساراً بخط واحد',
+      'ابدأ من العقدة المضيئة وامشِ فقط على الحواف غير المستخدمة',
+      'اضغط العقد؛ يمكنك التراجع أو تبديل اللغز',
+      'غطِّ كل الحواف للفوز؛ النقاط حسب عددها'
+    ],
+    ja: [
+      '盤面は格子グラフで、必ず一筆書きの道が隠れている',
+      '光った起点から、未使用の辺だけをたどる',
+      'ノードをタップして進む；一手戻す／別の問題も可',
+      'すべての辺を通ればクリア；辺の数で得点'
+    ],
+    ko: [
+      '판은 격자 그래프이며 항상 한붓그리기 경로가 숨어 있다',
+      '빛나는 시작점에서 사용하지 않은 선만 따라간다',
+      '노드를 탭해 전진; 한 수 되돌리기/새 문제 가능',
+      '모든 선을 지나면 클리어; 선 수만큼 점수'
+    ]
+  },
   'one_more_run': {
     zh: [
       '一局到底：反应点靶、记忆序列、快算三关轮换',
