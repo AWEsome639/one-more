@@ -799,6 +799,7 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "one_more_run": { "ja": "もう一回ラン", "ko": "한 번 더 런", "fr": "One More Run", "de": "One More Run", "es": "Una vuelta más", "ru": "Ещё один забег", "ar": "جولة أخرى", "pt": "Mais uma corrida", "it": "Un'altra corsa" },
   "one_line": { "ja": "一筆書き", "ko": "한붓그리기", "fr": "Un trait", "de": "Ein Zug", "es": "Un trazo", "ru": "Одна линия", "ar": "خط واحد", "pt": "Um traço", "it": "Un tratto" },
   "shogi": { "ja": "将棋", "ko": "쇼기", "fr": "Shogi", "de": "Shogi", "es": "Shogi", "ru": "Сёги", "ar": "شوغي", "pt": "Shogi", "it": "Shogi" },
 

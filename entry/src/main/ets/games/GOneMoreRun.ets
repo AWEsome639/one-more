@@ -16,6 +16,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { ProgressStore } from '../core/ProgressStore';
+import { AppClock } from '../core/AppClock';
 
 const KIND_REFLEX: number = 0;
 const KIND_MEMORY: number = 1;
@@ -72,10 +73,20 @@ export struct GOneMoreRun {
   private upgradeB: string = '';
   private ready: boolean = false;
   private seedState: number = 0;
+  private stageAt: number = 0;
+  private dailyKey: string = '';
 
   aboutToAppear(): void {
+    this.dailyKey = this.dayKey();
+    this.dailyBest = ProgressStore.omrDailyBest(this.dailyKey);
     this.runSelfTest();
     this.runFlowTest();
+  }
+
+  aboutToDisappear(): void {
+    // ★ 宿主销毁组件时 tick 链还活着：不取消会在几秒后 fail→finish，把一局没结束的跑局结算掉
+    this.cancelTimer();
+    this.phase = 'idle';
   }
 
   /** 流程自测：记忆答对 → 强化 → 下一关，不依赖真实计时 */
@@ -86,9 +97,10 @@ export struct GOneMoreRun {
     const ans: string = this.memAnswer;
     this.pickSeq(ans);
     let ok: boolean = this.phase === 'upgrade' && this.stage === 2;
+    const shBefore: number = this.shields;   // 富饶开局自带 1 盾，不能用固定值断言
     this.pickUpgrade('shield');
     this.cancelTimer();
-    ok = ok && this.shields === 1 && this.phase === 'play' && this.stage === 2;
+    ok = ok && this.shields === shBefore + 1 && this.phase === 'play' && this.stage === 2;
     this.phase = 'idle';
     this.stage = 1;
     this.score = 0;
@@ -139,9 +151,10 @@ export struct GOneMoreRun {
   private startRun(daily: boolean): void {
     this.cancelTimer();
     this.daily = daily;
+    this.dailyKey = this.dayKey();
     this.seedState = this.seedFor(daily);
     this.mod = Math.floor(this.rnd() * 4);
-    this.dailyBest = ProgressStore.omrDailyBest(this.dayKey());
+    this.dailyBest = ProgressStore.omrDailyBest(this.dailyKey);
     this.phase = 'play';
     this.stage = 1;
     this.score = 0;
@@ -180,6 +193,7 @@ export struct GOneMoreRun {
     this.cancelTimer();
     this.timeTotal = ms;
     this.timeLeft = ms;
+    this.stageAt = AppClock.netNow();
     this.timer = setTimeout(() => {
       this.timer = -1;
       this.tick();
@@ -188,7 +202,11 @@ export struct GOneMoreRun {
 
   private tick(): void {
     if (this.phase !== 'play') { return; }
-    this.timeLeft = this.timeLeft - this.tickMs;
+    if (AppClock.isPaused()) {
+      this.timer = setTimeout(() => { this.timer = -1; this.tick(); }, this.tickMs);
+      return;
+    }
+    this.timeLeft = this.timeTotal - (AppClock.netNow() - this.stageAt);
     if (this.timeLeft <= 0) {
       this.timeLeft = 0;
       this.fail('太慢了');
@@ -204,9 +222,9 @@ export struct GOneMoreRun {
     this.cancelTimer();
     if (this.shields > 0) {
       this.shields = this.shields - 1;
-      this.msg = why + ' · ' + TG('护盾抵消');
       this.timeLeft = this.timeTotal;
       this.beginStage();
+      this.msg = why + ' · ' + TG('护盾抵消');
       return;
     }
     this.phase = 'over';
@@ -233,7 +251,7 @@ export struct GOneMoreRun {
 
   private finish(win: boolean): void {
     if (this.daily) {
-      ProgressStore.saveOmrDaily(this.dayKey(), this.score);
+      ProgressStore.saveOmrDaily(this.dailyKey, this.score);
       this.dailyBest = ProgressStore.omrDailyBest(this.dayKey());
     }
     const r: GameResult = {
@@ -353,7 +371,8 @@ export struct GOneMoreRun {
     if (id === 'shield') { this.shields = this.shields + 1; }
     else if (id === 'slow') { this.slowMs = Math.min(900, this.slowMs + 250); }
     else { this.skips = this.skips + 1; }
-    if (this.skips > 0 && this.stage % 4 === 0) {
+    // ★ 只有「选跳关」才消费押存的跳关；选护盾/慢一点不能顺手烧掉
+    if (id === 'skip' && this.skips > 0 && this.stage % 4 === 0) {
       this.skips = this.skips - 1;
       this.stage = this.stage + 1;
       this.score = this.score + 50;
@@ -368,7 +387,7 @@ export struct GOneMoreRun {
     // 反应窗口
     const oldStage: number = this.stage;
     this.stage = 5;
-    if (this.baseTime() <= 0) { ok = false; }
+    if (this.baseTime() < 1200) { ok = false; }
     // 记忆长度
     this.kind = KIND_MEMORY;
     this.beginMemory();
@@ -403,20 +422,25 @@ export struct GOneMoreRun {
     if (r1 !== r2) { ok = false; }
     const dSave: string = AppStorage.get<string>('omrDailyDay') ?? '';
     const sSave: string = AppStorage.get<string>('omrDailyScore') ?? '0';
+    const hSave: string = ProgressStore.omrDailyHistory();
     ProgressStore.saveOmrDaily('19990101', 7);
     if (ProgressStore.omrDailyBest('19990101') !== 7) { ok = false; }
     if (ProgressStore.omrDailyHistory().indexOf('19990101:7') < 0) { ok = false; }
     ProgressStore.restoreOmrDaily(dSave, parseInt(sSave, 10) || 0);
+    ProgressStore.restoreOmrHistory(hSave);
     // 节奏：进关处于等待拍点，点太早判负
     this.kind = KIND_RHYTHM;
     this.beginRhythm();
     if (this.beatPhase !== 'wait') { ok = false; }
     this.cancelTimer();
-    // 强化（只测数值，不触发 beginStage / 计时器）
-    const s0: number = this.shields;
-    this.shields = this.shields + 1;
-    if (this.shields !== s0 + 1) { ok = false; }
-    this.shields = s0;
+    // ★ 真测试：第 4 关押着 1 个跳关时选护盾，跳关必须还在（旧代码会失败）
+    const sk0: number = this.skips;
+    const sh0: number = this.shields;
+    this.stage = 4; this.skips = 1; this.shields = 0; this.phase = 'upgrade';
+    this.pickUpgrade('shield');
+    if (this.skips !== 1) { ok = false; }
+    this.cancelTimer(); this.phase = 'idle'; this.stage = 1;
+    this.skips = sk0; this.shields = sh0;
     this.cancelTimer();
     this.phase = 'idle';
     this.stage = 1;
@@ -572,6 +596,7 @@ export struct GOneMoreRun {
     }
     .width('100%')
     .height('100%')
+    .justifyContent(FlexAlign.Center)
     .padding({ left: Space.md, right: Space.md })
     .backgroundColor(Skin.pageBg(this.theme.bg))
   }

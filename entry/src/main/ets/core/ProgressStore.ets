@@ -18,7 +18,7 @@
  */
 
 import { HintCost } from './HintCost';
-import { GAME_IDS_BY_CAT } from './GameRegistry';
+import { GAME_IDS_BY_CAT, GAMES } from './GameRegistry';
 import { I18n, toTrad } from './I18n';
 import { Accent } from './Design';
 import { Skin } from './Skin';
@@ -102,11 +102,8 @@ export class ProgressStore {
    *  ★ 判据：**"总数"这类数字，全项目只能有一个来源** —— 这里就是 `GAMES.length`。
    */
   static totalGames(): number {
-    let n: number = 0;
-    for (let i = 0; i < GAME_IDS_BY_CAT.length; i++) {
-      n += GAME_IDS_BY_CAT[i].length;
-    }
-    return n;
+    // ★ 唯一来源：注册表 GAMES；GAME_IDS_BY_CAT 只是分类索引，漏了 11 款棋类
+    return GAMES.length;
   }
 
   static lastWasBest: boolean = false;
@@ -1476,6 +1473,12 @@ export class ProgressStore {
    *   而且它启动时会把文件覆盖回默认值。改成吃本类这条 preferences 通道（存进度用的同一条），
    *   由 `ProgressStore.init()` 在 UI 起来之前恢复。
    */
+  /** 仅自测用：整块恢复历史，避免测试项把真实一天挤出 7 条环 */
+  static restoreOmrHistory(raw: string): void {
+    AppStorage.setOrCreate('omrDailyHistory', raw);
+    ProgressStore.putString('omrDailyHistory', raw);
+  }
+
   /** 仅自测用：把今日最佳键恢复成测试前的值，避免自测污染真实纪录 */
   static restoreOmrDaily(day: string, score: number): void {
     AppStorage.setOrCreate('omrDailyDay', day);

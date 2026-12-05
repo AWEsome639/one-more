@@ -1092,6 +1092,14 @@ struct GameHost {
   /** 已接入整页皮肤的棋类 */
   private skinPageOn(): boolean { return this.gameId === 'junqi4' || this.gameId === 'chess'; }
 
+  /** 内容容易超过可用高的游戏：保持顶部对齐，避免居中后上下被切 */
+  private contentTall(): boolean {
+    return this.gameId === 'word_search' || this.gameId === 'crossword' || this.gameId === 'sudoku'
+      || this.gameId === 'nonogram' || this.gameId === 'solitaire' || this.gameId === 'spider_solitaire'
+      || this.gameId === 'freecell' || this.gameId === 'mahjong_solitaire' || this.gameId === 'hitori'
+      || this.gameId === 'kakuro' || this.gameId === 'kenken';
+  }
+
   build() {
     // ★★★ 2026-11-03（第 927 轮）**判据 273 的落地：主容器不能用 Bottom 对齐**
     //   同一个 bug 在首页已经修过一次（`GamesTab.ets:799`，见第 926 轮）：
@@ -3612,6 +3620,9 @@ struct GameHost {
         //                     ② 游戏区包 `Scroll`（一处覆盖全部，但 355 个 if 分支要重构）
         //   本轮的 `constraintSize` 保留（对 `layoutWeight` 驱动的棋盘有效：2048/LaserLink 已验证）。
         .padding({ left: Space.lg, right: Space.lg, bottom: Space.lg })
+        // ★ 2026-12-05（奥森：很多界面内容顶在最上、下面大片空白）：
+        //   游戏区在剩余高度里垂直居中；只有内容超过可用高时才回落到顶部滚动
+        .justifyContent(this.contentTall() ? FlexAlign.Start : FlexAlign.Center)
         // ═══ 棋盘键盘接收层：**第 10 次尝试，已回滚（第 683 轮）** ═══
         //   做法：在游戏区坐标叠一个 `.position({0,0})` 的可聚焦 Column `boardkey`，
         //        收到方向键后通过 @Prop 转发给游戏，让游戏移动自己的 tvFocus 光标。

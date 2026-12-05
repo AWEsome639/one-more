@@ -71,6 +71,7 @@ export struct GOneLine {
   }
 
   private reset(): void {
+    this.startedAt = Date.now();   // ★ 换一题也重置，否则时长从进游戏开始累计
     this.n = this.level <= 2 ? 4 : 5;
     this.boardSize = Math.min(Bp.width - 48, 420);
     const nn: number = this.n * this.n;
@@ -228,7 +229,14 @@ export struct GOneLine {
         if (this.edges[ei] !== 1) { valid = false; break; }
       }
       if (!valid) { ok = false; }
-      // 起点解序列长度覆盖
+      // ★ 真覆盖率：边不重复、且数量等于总边数
+      const seen: number[] = [];
+      for (let i = 1; i < this.sol.length; i++) {
+        const key: number = this.eIdx(this.sol[i - 1], this.sol[i]);
+        if (seen.indexOf(key) >= 0) { valid = false; break; }
+        seen.push(key);
+      }
+      if (seen.length !== total) { ok = false; }
       if (this.sol[0] !== this.start) { ok = false; }
     }
     this.level = oldLevel;
@@ -324,6 +332,8 @@ export struct GOneLine {
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
+    .height('100%')
     .alignItems(HorizontalAlign.Center)
+    .justifyContent(FlexAlign.Center)
   }
 }
