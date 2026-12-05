@@ -63,6 +63,7 @@ export struct GOneMoreRun {
   // 今日挑战
   @State private daily: boolean = false;
   @State private dailyBest: number = 0;
+  @State private mod: number = 0;
 
   private timer: number = -1;
   private tickMs: number = 100;
@@ -139,11 +140,12 @@ export struct GOneMoreRun {
     this.cancelTimer();
     this.daily = daily;
     this.seedState = this.seedFor(daily);
+    this.mod = Math.floor(this.rnd() * 4);
     this.dailyBest = ProgressStore.omrDailyBest(this.dayKey());
     this.phase = 'play';
     this.stage = 1;
     this.score = 0;
-    this.shields = 0;
+    this.shields = this.mod === 3 ? 1 : 0;
     this.slowMs = 0;
     this.skips = 0;
     this.startedAt = Date.now();
@@ -170,7 +172,8 @@ export struct GOneMoreRun {
   }
 
   private baseTime(): number {
-    return Math.max(1200, 1400 - Math.min(760, this.stage * 40)) + this.slowMs;
+    const base: number = Math.max(1200, 1400 - Math.min(760, this.stage * 40)) + this.slowMs;
+    return this.mod === 1 ? Math.round(base * 0.78) : base;
   }
 
   private startClock(ms: number): void {
@@ -215,7 +218,11 @@ export struct GOneMoreRun {
     this.cancelTimer();
     this.targetOn = false;
     const bonus: number = Math.max(0, Math.round(this.timeLeft / 100));
-    this.score = this.score + 100 + this.stage * 10 + bonus;
+    let gain: number = 100 + this.stage * 10 + bonus;
+    if (this.mod === 1) { gain = Math.round(gain * 1.4); }
+    else if (this.mod === 2) { gain = Math.round(gain * 1.3); }
+    else if (this.mod === 3) { gain = Math.round(gain * 0.85); }
+    this.score = this.score + gain;
     if (this.stage >= WIN_STAGE) {
       this.phase = 'over';
       this.msg = TG('跑满十关');
@@ -332,7 +339,7 @@ export struct GOneMoreRun {
 
   // ── 强化 ──
   private rollUpgrades(): void {
-    const pool: string[] = ['shield', 'slow', 'skip'];
+    const pool: string[] = this.mod === 2 ? ['slow', 'skip'] : ['shield', 'slow', 'skip'];
     pool.sort(() => this.rnd() - 0.5);
     this.upgradeA = pool[0];
     this.upgradeB = pool[1];
@@ -378,6 +385,14 @@ export struct GOneMoreRun {
     this.beginReflex();
     if (!this.targetOn || this.timeLeft <= 0) { ok = false; }
     this.cancelTimer();
+    // 变体：名称非空；铁人强化池不含护盾
+    const oldMod: number = this.mod;
+    this.mod = 2;
+    this.rollUpgrades();
+    if (this.upgradeA === 'shield' || this.upgradeB === 'shield') { ok = false; }
+    this.mod = 0;
+    if (this.modName().length === 0) { ok = false; }
+    this.mod = oldMod;
     // 每日挑战：同一天种子应产生同一随机序列；今日最佳可读写
     this.seedState = this.seedFor(true);
     const r1: number = this.rnd();
@@ -405,6 +420,13 @@ export struct GOneMoreRun {
     this.msg = '';
     this.stage = oldStage;
     console.log('OMRTEST self=' + (ok ? 'PASS' : 'FAIL'));
+  }
+
+  private modName(): string {
+    if (this.mod === 1) { return TG('疾风'); }
+    if (this.mod === 2) { return TG('铁人'); }
+    if (this.mod === 3) { return TG('富饶'); }
+    return TG('标准跑');
   }
 
   private bestLine(): string {
@@ -440,6 +462,8 @@ export struct GOneMoreRun {
         Text(this.t('第') + String(this.stage) + this.t('关') + '  ·  ' + String(this.score) + this.t('分') +
           (this.shields > 0 ? '  ·  🛡' + String(this.shields) : ''))
           .fontSize(FontSize.sm).fontColor(Skin.inkColor(this.theme.ink))
+        Text(TG('变体') + ' · ' + this.modName()).fontSize(FontSize.xxs)
+          .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
         Text('⏱ ' + String(Math.max(0, Math.ceil(this.timeLeft / 100)))).fontSize(FontSize.xs)
           .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
         if (this.kind === KIND_REFLEX) {

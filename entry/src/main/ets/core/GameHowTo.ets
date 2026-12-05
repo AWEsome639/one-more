@@ -3699,67 +3699,78 @@ export const HOW_TO: Record<string, HowTo> = {
       '一局到底：反应点靶、记忆序列、快算三关轮换',
       '每关限时；成功选强化：护盾 / 慢一点 / 跳关',
       '失败有护盾可重试，否则跑局结束；跑满 10 关通关',
-      '分数 = 关卡 + 剩余时间，越往后越快'
+      '分数 = 关卡 + 剩余时间，越往后越快',
+      '每局随机变体：标准 / 疾风 / 铁人 / 富饶'
     ],
     en: [
       'One run: reflex targets, memory sequences and quick math rotate',
       'Each stage is timed; clear it to pick an upgrade: shield, slow, skip',
       'A shield saves one failure; otherwise the run ends; reach stage 10 to win',
-      'Score = stage progress + time left; it speeds up as you go'
+      'Score = stage progress + time left; it speeds up as you go',
+      'Each run rolls a modifier: Standard, Gale, Ironman or Bounty'
     ],
     de: [
       'Ein Lauf: Reaktion, Gedächtnis und Kopfrechnen wechseln sich ab',
       'Jede Stufe ist zeitlich begrenzt; danach ein Upgrade: Schild, Langsamer, Überspringen',
       'Ein Schild rettet einen Fehler; sonst endet der Lauf; Stufe 10 gewinnt',
-      'Punkte = Stufen + Restzeit; es wird schneller'
+      'Punkte = Stufen + Restzeit; es wird schneller',
+      'Jeder Lauf hat eine Variante: Standard, Sturm, Eisenmann oder Fülle'
     ],
     fr: [
       'Une course : cibles de réflexe, séquences mémoire et calcul mental',
       'Chaque étape est chronométrée ; puis une amélioration : bouclier, ralenti, saut',
       'Un bouclier sauve un échec ; sinon la course s’arrête ; étape 10 = victoire',
-      'Score = étapes + temps restant ; ça accélère'
+      'Score = étapes + temps restant ; ça accélère',
+      'Chaque course tire une variante : Standard, Bourrasque, Fer ou Abondance'
     ],
     es: [
       'Una carrera: reflejos, secuencias de memoria y cálculo rápido',
       'Cada etapa tiene tiempo; luego mejora: escudo, lento, salto',
       'Un escudo salva un fallo; si no, la carrera termina; etapa 10 gana',
-      'Puntos = etapas + tiempo restante; se acelera'
+      'Puntos = etapas + tiempo restante; se acelera',
+      'Cada carrera tiene una variante: Estándar, Vendaval, Hierro o Abundancia'
     ],
     it: [
       'Una corsa: riflessi, sequenze di memoria e calcolo rapido',
       'Ogni tappa ha un tempo; poi un potenziamento: scudo, lento, salto',
       'Lo scudo salva un errore; altrimenti la corsa finisce; tappa 10 vince',
-      'Punti = tappe + tempo rimasto; accelera'
+      'Punti = tappe + tempo rimasto; accelera',
+      'Ogni corsa ha una variante: Standard, Raffica, Acciaio o Abbondanza'
     ],
     pt: [
       'Uma corrida: reflexos, sequências de memória e cálculo rápido',
       'Cada etapa tem tempo; depois uma melhoria: escudo, lento, pular',
       'O escudo salva um erro; senão a corrida acaba; etapa 10 vence',
-      'Pontos = etapas + tempo restante; acelera'
+      'Pontos = etapas + tempo restante; acelera',
+      'Cada corrida tem uma variante: Padrão, Vendaval, Ferro ou Abundância'
     ],
     ru: [
       'Один забег: реакция, память и быстрый счёт сменяются',
       'Каждый этап на время; затем улучшение: щит, замедление, пропуск',
       'Щит спасает от одной ошибки; иначе забег кончается; 10-й этап — победа',
-      'Очки = этапы + оставшееся время; темп растёт'
+      'Очки = этапы + оставшееся время; темп растёт',
+      'Каждый забег получает вариант: Стандарт, Шквал, Железный или Изобилие'
     ],
     ar: [
       'جولة واحدة: أهداف رد الفعل وتسلسل الذاكرة والحساب السريع',
       'كل مرحلة بوقت؛ ثم ترقية: درع أو إبطاء أو تخطي',
       'الدرع ينقذ خطأً واحداً؛ وإلا تنتهي الجولة؛ المرحلة 10 للفوز',
-      'النقاط = المراحل + الوقت المتبقي؛ وتزداد السرعة'
+      'النقاط = المراحل + الوقت المتبقي؛ وتزداد السرعة',
+      'كل جولة لها نمط: عادي أو عاصفة أو حديدي أو وفرة'
     ],
     ja: [
       '一気に走る：反応ターゲット、記憶シーケンス、暗算が交代',
       '各ステージは時間制；突破したら強化を選択：シールド／スロー／スキップ',
       'シールドがあれば一度失敗を回避；なければ終了；10 ステージで勝利',
-      'スコア = ステージ + 残り時間；進むほど速くなる'
+      'スコア = ステージ + 残り時間；進むほど速くなる',
+      '毎回ランダムな変異：標準／疾風／鉄人／豊穣'
     ],
     ko: [
       '한 번에 달리기: 반응 표적, 기억 순서, 암산이 번갈아',
       '각 스테이지는 제한 시간; 통과하면 강화 선택: 보호막/느리게/건너뛰기',
       '보호막은 실패 한 번을 막음; 없으면 종료; 10 스테이지 승리',
-      '점수 = 스테이지 + 남은 시간; 갈수록 빨라짐'
+      '점수 = 스테이지 + 남은 시간; 갈수록 빨라짐',
+      '매 런마다 변형: 표준/질풍/철인/풍요'
     ]
   },
   'junqi4': {

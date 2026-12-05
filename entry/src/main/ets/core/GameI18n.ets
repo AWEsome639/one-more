@@ -23,6 +23,11 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "变体": { "en": "Modifier", "ja": "変異", "ko": "변형", "fr": "Variante", "de": "Variante", "es": "Variante", "pt": "Variante", "it": "Variante", "ru": "Вариант", "ar": "نمط" },
+  "标准跑": { "en": "Standard", "ja": "標準", "ko": "표준", "fr": "Standard", "de": "Standard", "es": "Estándar", "pt": "Padrão", "it": "Standard", "ru": "Стандарт", "ar": "عادي" },
+  "疾风": { "en": "Gale", "ja": "疾風", "ko": "질풍", "fr": "Bourrasque", "de": "Sturm", "es": "Vendaval", "pt": "Vendaval", "it": "Raffica", "ru": "Шквал", "ar": "عاصفة" },
+  "铁人": { "en": "Ironman", "ja": "鉄人", "ko": "철인", "fr": "Fer", "de": "Eisenmann", "es": "Hombre de hierro", "pt": "Homem de ferro", "it": "Uomo d\'acciaio", "ru": "Железный", "ar": "حديدي" },
+  "富饶": { "en": "Bounty", "ja": "豊穣", "ko": "풍요", "fr": "Abondance", "de": "Fülle", "es": "Abundancia", "pt": "Abundância", "it": "Abbondanza", "ru": "Изобилие", "ar": "وفرة" },
   "今日挑战": { "en": "Daily run", "ja": "今日の挑戦", "ko": "오늘의 도전", "fr": "Défi du jour", "de": "Tageslauf", "es": "Reto diario", "pt": "Desafio diário", "it": "Sfida del giorno", "ru": "Вызов дня", "ar": "تحدي اليوم" },
   "今日最佳": { "en": "Today best", "ja": "今日のベスト", "ko": "오늘 최고", "fr": "Record du jour", "de": "Heute bestes", "es": "Mejor de hoy", "pt": "Melhor de hoje", "it": "Migliore di oggi", "ru": "Лучший сегодня", "ar": "أفضل اليوم" },
   "等待节拍": { "en": "Wait for the beat", "ja": "拍を待つ", "ko": "박자를 기다려", "fr": "Attendez le tempo", "de": "Warte auf den Schlag", "es": "Espera el ritmo", "pt": "Espere a batida", "it": "Aspetta il battito", "ru": "Жди ритм", "ar": "انتظر الإيقاع" },
