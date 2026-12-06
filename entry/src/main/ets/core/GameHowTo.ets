@@ -3694,6 +3694,19 @@ export const HOW_TO: Record<string, HowTo> = {
       'السكك تسمح بالانزلاق (المهندس يستدير)؛ المعسكرات آمنة؛ خذ العلم لتفوز'
     ]
   },
+  'the_green': {
+    zh: ['7×7 每格有数字 1–3，约 8% 是沙坑；发球台 S 固定，洞 H 离 S 至少 5 格', '点落点：方向八选一，必须恰好走「脚下数字」格，路径与落点都不能过沙', '必须正好落在洞上才算进洞；每洞 par = 最短杆数，预算 par+3', '9 洞至少过 7 洞通关；每洞 100 分，剩余预算每杆 +10'],
+    en: ['7×7 grid with numbers 1–3, ~8% sand; tee S fixed, hole H at least 5 cells away', 'Tap a target: pick one of 8 directions and fly exactly your current number; sand blocks path and landing', 'You must land exactly on the hole; par = shortest strokes, budget = par+3', 'Clear 7 of 9 holes to win; 100 per hole plus 10 per unused stroke'],
+    de: ['7×7-Feld mit Zahlen 1–3, ~8% Sand; Abschlag S fest, Loch H mindestens 5 Felder entfernt', 'Ziel antippen: eine von 8 Richtungen, genau deine Zahl weit; Sand blockiert Weg und Landung', 'Nur exakt auf dem Loch ist eingelocht; Par = kürzeste Schläge, Budget = Par+3', '7 von 9 Löchern schaffen; 100 pro Loch, +10 pro übrigem Schlag'],
+    fr: ['Grille 7×7 avec des chiffres 1–3, ~8% de sable ; départ S fixe, trou H à au moins 5 cases', 'Touchez une cible : une des 8 directions, exactement votre chiffre ; le sable bloque', 'Il faut atterrir exactement sur le trou ; par = coups minimum, budget = par+3', 'Réussissez 7 trous sur 9 ; 100 par trou, +10 par coup restant'],
+    es: ['Rejilla 7×7 con números 1–3, ~8% de arena; salida S fija, hoyo H a 5 celdas o más', 'Toca un destino: una de 8 direcciones, exactamente tu número; la arena bloquea', 'Debes caer exactamente en el hoyo; par = golpes mínimos, presupuesto = par+3', 'Pasa 7 de 9 hoyos; 100 por hoyo y +10 por golpe sobrante'],
+    it: ['Griglia 7×7 con numeri 1–3, ~8% sabbia; tee S fisso, buca H ad almeno 5 caselle', 'Tocca una meta: una delle 8 direzioni, esattamente il tuo numero; la sabbia blocca', 'Devi atterrare esattamente sulla buca; par = colpi minimi, budget = par+3', 'Passa 7 buche su 9; 100 a buca e +10 per colpo risparmiato'],
+    pt: ['Grelha 7×7 com números 1–3, ~8% de areia; tee S fixo, buraco H a 5 casas ou mais', 'Toque num destino: uma das 8 direções, exatamente o seu número; a areia bloqueia', 'Tens de cair exatamente no buraco; par = tacadas mínimas, orçamento = par+3', 'Passa 7 de 9 buracos; 100 por buraco e +10 por tacada poupada'],
+    ru: ['Сетка 7×7 с числами 1–3, ~8% песка; ти S фиксирован, лунка H не ближе 5 клеток', 'Нажми цель: одно из 8 направлений, ровно на своё число; песок блокирует', 'Нужно попасть точно в лунку; пар = минимум ударов, бюджет = пар+3', 'Пройди 7 из 9 лунок; 100 за лунку и +10 за сэкономленный удар'],
+    ar: ['شبكة 7×7 بأرقام 1–3 و~8% رمل؛ نقطة البداية S ثابتة والحفرة H على 5 خانات', 'اضغط هدفاً: أحد 8 اتجاهات، بمسافة رقمك تماماً؛ الرمل يمنع', 'يجب الهبوط على الحفرة تماماً؛ المعيار = أقل ضربات، الميزانية = المعيار+3', 'أكمل 7 من 9 حفر؛ 100 لكل حفرة و+10 لكل ضربة موفرة'],
+    ja: ['7×7 に数字1–3、約8%が砂；ティーS固定、ホールHは5マス以上', '着点をタップ：8方向の一つ、足元の数字ちょうど；砂は通過も着地も不可', 'ホールにちょうど止まればイン；パー=最短打数、予算=パー+3', '9ホール中7つでクリア；1ホール100点＋余り1打10点'],
+    ko: ['7×7에 숫자 1–3, 약 8% 모래; 티 S 고정, 홀 H는 5칸 이상', '목표를 탭: 8방향 중 하나, 발밑 숫자만큼; 모래는 통과·착지 불가', '홀에 정확히 멈춰야 인; 파=최소 타수, 예산=파+3', '9홀 중 7홀 클리어; 홀당 100점 + 남은 타당 10점']
+  },
   'curb_kiss': {
     zh: ['按住蓄力，松手后小车按初速度滑行、摩擦减速直到停下', '赛道末端有多条得分带，越靠后分越高（50/100/200/300）', '最后一条带外沿是悬崖线：停在红线外本回合 0 分；没到第一条带只有 10 分', '一局 5 回合累计总分；距红线越近越刺激'],
     en: ['Hold to charge; on release the car glides and friction slows it to a stop', 'Score bands near the end are worth more (50/100/200/300)', 'Past the last band is the cliff: 0 points; before the first band only 10', 'Five rounds per run; the closer to the line, the better'],
