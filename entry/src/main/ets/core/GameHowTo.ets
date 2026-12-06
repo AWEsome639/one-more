@@ -43,6 +43,7 @@ export interface HowTo {
   tr?: string[];
   vi?: string[];
   id?: string[];
+  hi?: string[];
 }
 
 /**
