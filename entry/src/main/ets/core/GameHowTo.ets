@@ -3694,6 +3694,19 @@ export const HOW_TO: Record<string, HowTo> = {
       'السكك تسمح بالانزلاق (المهندس يستدير)؛ المعسكرات آمنة؛ خذ العلم لتفوز'
     ]
   },
+  'curb_kiss': {
+    zh: ['按住蓄力，松手后小车按初速度滑行、摩擦减速直到停下', '赛道末端有多条得分带，越靠后分越高（50/100/200/300）', '最后一条带外沿是悬崖线：停在红线外本回合 0 分；没到第一条带只有 10 分', '一局 5 回合累计总分；距红线越近越刺激'],
+    en: ['Hold to charge; on release the car glides and friction slows it to a stop', 'Score bands near the end are worth more (50/100/200/300)', 'Past the last band is the cliff: 0 points; before the first band only 10', 'Five rounds per run; the closer to the line, the better'],
+    de: ['Halten zum Laden; beim Loslassen gleitet das Auto und bremst bis zum Stillstand', 'Die Zonen am Ende sind mehr wert (50/100/200/300)', 'Hinter der letzten Zone ist die Klippe: 0 Punkte; vor der ersten nur 10', 'Fünf Runden pro Lauf; je näher an der Linie, desto besser'],
+    fr: ['Maintenez pour charger ; au relâchement la voiture glisse et s’arrête', 'Les zones près de la fin valent plus (50/100/200/300)', 'Au-delà de la dernière zone : 0 point ; avant la première : 10', 'Cinq manches par partie ; plus près de la ligne, mieux c’est'],
+    es: ['Mantén para cargar; al soltar el coche desliza y frena', 'Las bandas del final valen más (50/100/200/300)', 'Pasada la última banda: 0 puntos; antes de la primera: 10', 'Cinco rondas por partida; cuanto más cerca de la línea, mejor'],
+    it: ['Tieni premuto per caricare; al rilascio l’auto scivola e si ferma', 'Le zone finali valgono di più (50/100/200/300)', 'Oltre l’ultima zona: 0 punti; prima della prima: 10', 'Cinque round per partita; più vicino alla linea, meglio è'],
+    pt: ['Segure para carregar; ao soltar o carro desliza e para', 'As faixas finais valem mais (50/100/200/300)', 'Depois da última faixa: 0 pontos; antes da primeira: 10', 'Cinco rondas por partida; mais perto da linha, melhor'],
+    ru: ['Держите для заряда; после отпускания машина скользит и тормозит', 'Зоны ближе к концу дают больше (50/100/200/300)', 'За последней зоной — обрыв: 0 очков; до первой — 10', 'Пять раундов за заезд; чем ближе к линии, тем лучше'],
+    ar: ['اضغط للشحن؛ عند الإفلات تنزلق السيارة وتتوقف', 'المناطق الأخيرة تساوي أكثر (50/100/200/300)', 'بعد آخر منطقة: 0 نقاط؛ قبل الأولى: 10', 'خمس جولات؛ الأقرب إلى الخط أفضل'],
+    ja: ['押して溜め、離すと車が滑って止まる', '終盤の帯ほど高得点（50/100/200/300）', '最後の帯の外は崖：0点；最初の帯未満は10点', '1局5ラウンド；線に近いほど良い'],
+    ko: ['길게 눌러 충전, 놓으면 차가 미끄러져 정지', '끝쪽 띠일수록 고득점(50/100/200/300)', '마지막 띠 밖은 절벽: 0점; 첫 띠 전은 10점', '한 판 5라운드; 선에 가까울수록 좋음']
+  },
   'pentago': {
     zh: ['6×6 棋盘分四个 3×3 象限；每回合先落一子，再转一个象限 90°（必须转）', '旋转顺时针/逆时针都行；旋转会同时改变双方棋子位置', '两步都完成后判五连（横/竖/斜 ≥5）；只有行动方成五即胜', '若旋转后双方都成五，行动方胜；棋盘下满无人五连为和局'],
     en: ['6×6 board in four 3×3 quadrants; each turn place a marble, then rotate one quadrant 90° (mandatory)', 'Rotate clockwise or counter-clockwise; rotation moves both sides’ marbles', 'Check five-in-a-row after both steps; only the mover’s five wins', 'If both have five after rotation, the mover wins; full board without five = draw'],

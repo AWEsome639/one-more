@@ -409,6 +409,7 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "curb_kiss": { "ja": "溜めて滑り、線に止める", "ko": "충전해 미끄러져 선에 멈추기", "fr": "Chargez, glissez, arrêtez-vous sur la ligne", "de": "Laden, gleiten, auf der Linie halten", "es": "Carga, desliza y frena en la línea", "ru": "Заряди, скользи и остановись на линии", "ar": "اشحن وانزلق وتوقف على الخط", "pt": "Carregue, deslize e pare na linha", "it": "Carica, scivola e fermati sulla linea" },
   "pentago": { "ja": "置いて回して五並べ", "ko": "놓고 돌려 다섯 개", "fr": "Posez, tournez, alignez cinq", "de": "Setzen, drehen, fünf in Reihe", "es": "Coloca, gira, cinco en línea", "ru": "Поставь, поверни, пять в ряд", "ar": "ضع وأدر وخمسة على خط", "pt": "Coloque, gire, cinco em linha", "it": "Posa, ruota, cinque in fila" },
   "banqi": { "ja": "めくって色を決め、取り切る", "ko": "뒤집어 색을 정하고 모두 잡기", "fr": "Retournez, capturez, videz le plateau", "de": "Umdrehen, schlagen, leer räumen", "es": "Voltea, captura y despeja", "ru": "Переворачивай и забирай", "ar": "اقلب واختطف حتى النهاية", "pt": "Vire, capture e limpe", "it": "Gira, cattura e svuota" },
   "nine_morris": { "ja": "三並べで取る定番盤上棋", "ko": "세 개를 이어 잡는 클래식", "fr": "Alignez trois pour capturer", "de": "Drei in einer Reihe", "es": "Alinea tres para capturar", "ru": "Три в ряд — и забирай", "ar": "اصطف ثلاثاً لتأسر", "pt": "Alinhe três para capturar", "it": "Allinea tre per catturare" },
@@ -803,6 +804,7 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "curb_kiss": { "ja": "カーブキス", "ko": "커브 키스", "fr": "Curb Kiss", "de": "Curb Kiss", "es": "Curb Kiss", "ru": "Curb Kiss", "ar": "كيرب كيس", "pt": "Curb Kiss", "it": "Curb Kiss" },
   "pentago": { "ja": "ペンタゴ", "ko": "펜타고", "fr": "Pentago", "de": "Pentago", "es": "Pentago", "ru": "Пентаго", "ar": "بنتاغو", "pt": "Pentago", "it": "Pentago" },
   "banqi": { "ja": "暗棋", "ko": "암기", "fr": "Banqi", "de": "Banqi", "es": "Banqi", "ru": "Баньци", "ar": "بانتشي", "pt": "Banqi", "it": "Banqi" },
   "nine_morris": { "ja": "ナインメンズ・モリス", "ko": "나인 멘스 모리스", "fr": "Marelle", "de": "Mühle", "es": "Molino", "ru": "Мельница", "ar": "طاحونة", "pt": "Moinho", "it": "Mulino" },

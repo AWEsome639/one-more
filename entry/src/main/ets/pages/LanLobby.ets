@@ -44,6 +44,8 @@ struct LanLobby {
   @State private rooms: LanRoom[] = [];
   @State private picked: string = 'tic_tac_toe';
   @State private status: string = '';
+  @State private connected: boolean = false;
+  @State private chat: string = '';
   @State private manualIp: string = '';
   @State private manualPort: string = '';   // ★ 留空 —— 有默认值时输入会追加在后面，清不掉
   // ★ 竞速模式（奥森 2026-10-13：「所有游戏都可以比速度」）
@@ -162,6 +164,20 @@ struct LanLobby {
         .fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
         .padding({ left: Space.lg, right: Space.lg })
 
+      if (this.connected) {
+        Row({ space: Space.sm }) {
+          ForEach(['😀', '😂', '👍', '😮'], (e: string) => {
+            Text(e).fontSize(FontSize.lg)
+              .padding({ left: 10, right: 10, top: 4, bottom: 4 })
+              .backgroundColor(this.theme().surfaceAlt).borderRadius(Radius.full)
+              .onClick(() => { Haptics.tap(); Lan.send({ t: 'emote', d: e }); })
+          }, (e: string) => e)
+          Text(this.chat.length > 0 ? this.chat : TG('点表情发给对手'))
+            .fontSize(FontSize.xs).fontColor(this.theme().inkSoft)
+        }
+        .padding({ left: Space.lg, right: Space.lg })
+      }
+
       // 选游戏
       // ★ 竞速模式开关（2026-10-13 · 奥森：「所有游戏都可以比速度」）
       Row({ space: Space.sm }) {
@@ -170,7 +186,7 @@ struct LanLobby {
           Text(this.raceMode ? TG('竞速模式') : TG('回合制对战'))
             .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme().ink)
           Text(this.raceMode
-            ? TG('同一款游戏一起开，谁先完成谁赢；367 款全都能比')
+            ? TG('同一款游戏一起开，谁先完成谁赢；370 款全都能比')
             : TG('井字棋 / 五子棋 / 围棋 / 潮汐四连 等 9 款轮流下'))
             .fontSize(FontSize.micro).fontColor(this.theme().inkFaint)
         }
@@ -386,6 +402,7 @@ struct LanLobby {
     this.status = TG('正在开房…');
     const port: number = await Lan.host(this.picked, (m: LanMsg) => {
       LanRace.receive(m);
+      this.onPeer(m);
       if (m.t === 'hello') {
         this.status = TG('有人来了！');
       }
@@ -394,6 +411,7 @@ struct LanLobby {
       this.status = TG('开房失败');
       return;
     }
+    this.connected = true;
     await LanRace.hostStart(this.picked);
     this.status = TG('竞速开始！谁先完成谁赢');
     Haptics.success();
@@ -410,6 +428,7 @@ struct LanLobby {
       this.status = TG('连不上，检查同一 Wi-Fi');
       return;
     }
+    this.connected = true;
     await LanRace.ask();
     this.status = TG('已加入，等房主开始');
     Haptics.success();
@@ -427,6 +446,7 @@ struct LanLobby {
     const port: number = await Lan.host(this.picked, (m: LanMsg) => {
       LanMatch.receive(m);
       LanRace.receive(m);      // ★ 竞速模式（P-race）：和回合制并列，互不干扰
+      this.onPeer(m);
       if (m.t === 'hello') {
         // ★ 对手来了 ⇒ 先把我的难度告诉他，保证两边棋盘一致
         LanMatch.broadcastDiff(this.picked);
@@ -435,9 +455,15 @@ struct LanLobby {
         router.pushUrl({ url: 'pages/GameHost', params: { id: this.picked } });
       }
     });
+    this.connected = port > 0;
     this.status = port > 0
       ? TG('房间已开（端口 {n}）—— 等对手加入').replace('{n}', String(port))
       : TG('开房失败，检查 Wi-Fi');
+  }
+
+  /** 联机互动：收到表情/喊话就显示在最上方一行 */
+  private onPeer(m: LanMsg): void {
+    if (m.t === 'emote' && m.d.length > 0) { this.chat = m.d; }
   }
 
   /** 手动输 IP 直连（绕开 UDP 发现） */
@@ -458,12 +484,14 @@ struct LanLobby {
     const ok: boolean = await Lan.join(room, (m: LanMsg) => {
       LanMatch.receive(m);
       LanRace.receive(m);      // ★ 竞速模式（P-race）：和回合制并列，互不干扰
+      this.onPeer(m);
       if (m.t === 'ack') {
         this.status = this.t('已连上房主，开局…', 'Connected! Starting…');
         // ★ 握手完成 ⇒ 直接进游戏（加入方后手）
         router.pushUrl({ url: 'pages/GameHost', params: { id: this.picked } });
       }
     });
+    this.connected = ok;
     this.status = ok
       ? TG('连上了！等对手开局')
       : TG('连不上 —— 检查 IP 和 Wi-Fi');
@@ -477,12 +505,14 @@ struct LanLobby {
     const ok: boolean = await Lan.join(r, (m: LanMsg) => {
       LanMatch.receive(m);
       LanRace.receive(m);      // ★ 竞速模式（P-race）：和回合制并列，互不干扰
+      this.onPeer(m);
       if (m.t === 'ack') {
         this.status = this.t('已连上房主，开局…', 'Connected! Starting…');
         // ★ 握手完成 ⇒ 直接进游戏（加入方后手）
         router.pushUrl({ url: 'pages/GameHost', params: { id: r.gameId } });
       }
     });
+    this.connected = ok;
     this.status = ok ? TG('连上了！') : TG('连不上，可能房主退出了');
   }
 }
