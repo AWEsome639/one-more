@@ -23,6 +23,7 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "（能成三）": { "en": " (makes three)", "ja": "（三つ並ぶ）", "ko": " (세 개 완성)", "fr": " (fait trois)", "de": " (macht Drei)", "es": " (hace tres)", "pt": " (faz três)", "it": " (fa tre)", "ru": " (собирает три)", "ar": " (يصنع ثلاثة)", "tr": " (üç yapar)", "vi": " (tạo ba)", "id": " (membuat tiga)", "hi": " (तीन बनाता है)", "nl": " (maakt drie)", "pl": " (tworzy trzy)" },
   "（能连成四子）": { "en": " (makes four)", "ja": "（四つ並ぶ）", "ko": " (네 개 완성)", "fr": " (fait quatre)", "de": " (macht Vier)", "es": " (hace cuatro)", "pt": " (faz quatro)", "it": " (fa quattro)", "ru": " (собирает четыре)", "ar": " (يصنع أربعة)" , "tr": " (dört yapar)", "vi": " (tạo bốn)", "id": " (membuat empat)", "hi": " (चार बनाता है)", "nl": " (maakt vier)", "pl": " (tworzy cztery)" },
   "（能做出双重威胁）": { "en": " (creates a double threat)", "ja": "（二重の脅威）", "ko": " (이중 위협)", "fr": " (double menace)", "de": " (Doppeldrohung)", "es": " (doble amenaza)", "pt": " (ameaça dupla)", "it": " (doppia minaccia)", "ru": " (двойная угроза)", "ar": " (تهديد مزدوج)" , "tr": " (çifte tehdit)", "vi": " (tạo đe dọa kép)", "id": " (ancaman ganda)", "hi": " (दोहरी धमकी)", "nl": " (dubbele dreiging)", "pl": " (podwójne zagrożenie)" },
   "鼎足": { "en": "Tripod", "ja": "トライポッド", "ko": "트라이포드", "fr": "Tripod", "de": "Tripod", "es": "Tripod", "pt": "Tripod", "it": "Tripod", "ru": "Трипод", "ar": "ترايبود", "tr": "Tripod" },

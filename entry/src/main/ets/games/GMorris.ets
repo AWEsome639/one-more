@@ -320,6 +320,7 @@ export struct GMorris {
     const handSnap: number = this.handP;
     let best: number[] = moves[0];
     let bestSc: number = -1e9;
+    let bestMill: boolean = false;
     for (let i = 0; i < moves.length; i++) {
       this.board = snap.slice();
       this.handP = handSnap;
@@ -327,12 +328,14 @@ export struct GMorris {
       if (m[0] >= 0) { this.board[m[0]] = 0; } else { this.handP = this.handP - 1; }
       this.board[m[1]] = P;
       let sc: number = this.onBoard(P) * 4 - this.onBoard(A) * 4;
-      if (this.madeMill(m[1], P)) { sc += 80; }
-      if (sc > bestSc) { bestSc = sc; best = m; }
+      const mill: boolean = this.madeMill(m[1], P);
+      if (mill) { sc += 80; }
+      if (sc > bestSc) { bestSc = sc; best = m; bestMill = mill; }
     }
     this.board = snap.slice();
     this.handP = handSnap;
-    if (best[0] < 0) { this.msg = TG('提示：放这个点'); } else { this.msg = TG('提示：这枚子走到高亮点'); }
+    const why: string = bestMill ? TG('（能成三）') : '';
+    if (best[0] < 0) { this.msg = TG('提示：放这个点') + why; } else { this.msg = TG('提示：这枚子走到高亮点') + why; }
     this.selected = best[0] >= 0 ? best[0] : best[1];
     this.tick = this.tick + 1;
     this.draw();
@@ -369,6 +372,8 @@ export struct GMorris {
     this.handP = 7;
     this.hint();
     if (this.selected !== 2) { ok = false; }   // 0,1 已占，成三只能落在 2
+    if (this.msg.indexOf(TG('（能成三）')) < 0) { ok = false; }
+    console.log('MORRISHINTTEST self=' + (this.msg.indexOf(TG('（能成三）')) >= 0 ? 'PASS' : 'FAIL'));
     this.testing = false;
     this.reset();
     console.log('MORRISTEST self=' + (ok ? 'PASS' : 'FAIL'));
