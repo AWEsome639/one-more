@@ -94,6 +94,7 @@ import { GTheGreen } from '../games/GTheGreen';
 import { GMuster } from '../games/GMuster';
 import { GHaul } from '../games/GHaul';
 import { GTripod } from '../games/GTripod';
+import { GDotsBoxes } from '../games/GDotsBoxes';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
 import { GChess } from '../games/GChess';
@@ -1672,6 +1673,8 @@ struct GameHost {
             } else {
               GJungqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'dots_boxes') {
+            GDotsBoxes({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'tripod') {
             GTripod({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'haul') {

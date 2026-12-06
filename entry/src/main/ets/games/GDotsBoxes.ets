@@ -1,0 +1,343 @@
+/**
+ * 点格棋 / Dots and Boxes —— 5×5 格、6×6 点（2026-12-07，第 376 款）
+ *
+ * 规则：
+ *  · 6×6 个点，相邻点之间可画一条边；共 60 条边（横 30 + 竖 30）；
+ *  · 双方轮流画一条未画的边；补上格子第 4 条边者得 1 格，并立刻再走一回合；
+ *  · 所有边画完后格子多者胜；25 格为奇数，不会平局；
+ *  · AI：优先补格；否则避免送出第 3 条边；再否则随机。
+ */
+
+import { FontSize, Space, Radius, Palette, Theme, Accent } from '../core/Design';
+import { Bp } from '../core/Bp';
+import { Haptics } from '../core/Haptics';
+import { TG } from '../core/GameI18n';
+import { GameResult } from '../core/GameRegistry';
+import { Skin } from '../core/Skin';
+
+const DOT: number = 6;
+const BOX: number = 5;
+const HEDGES: number = BOX * DOT;   // 30
+const VEDGES: number = DOT * BOX;   // 30
+
+@Component
+export struct GDotsBoxes {
+  @StorageProp('lang') langCode: string = 'zh';
+  @Prop theme: Theme = Theme.light();
+  @Prop @Watch('onRestart') restartToken: number = 0;
+  onFinish: (r: GameResult) => void = () => {};
+
+  @State private h: boolean[] = [];     // 横边 r∈0..5, c∈0..4 → r*5+c
+  @State private v: boolean[] = [];     // 竖边 r∈0..4, c∈0..5 → r*6+c
+  @State private owner: number[] = [];   // 25 格：0 无 / 1 红 / 2 黄
+  @State private turn: number = 1;
+  @State private scoreR: number = 0;
+  @State private scoreY: number = 0;
+  @State private over: boolean = false;
+  @State private msg: string = '';
+
+  private cs: number = 52;
+  private startedAt: number = 0;
+  private aiTimer: number = -1;
+  private testing: boolean = false;
+
+  aboutToAppear(): void {
+    this.cs = Math.min((Bp.width - 40) / DOT, (Bp.height - 330) / DOT, 60);
+    this.startedAt = Date.now();
+    this.reset();
+    this.runSelfTest();
+  }
+
+  onRestart(): void { this.cancelAi(); this.startedAt = Date.now(); this.reset(); }
+  aboutToDisappear(): void { this.cancelAi(); }
+
+  private cancelAi(): void {
+    if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
+  }
+
+  private reset(): void {
+    const h: boolean[] = []; for (let i = 0; i < HEDGES; i++) { h.push(false); }
+    const v: boolean[] = []; for (let i = 0; i < VEDGES; i++) { v.push(false); }
+    const o: number[] = []; for (let i = 0; i < BOX * BOX; i++) { o.push(0); }
+    this.h = h; this.v = v; this.owner = o;
+    this.turn = 1; this.scoreR = 0; this.scoreY = 0; this.over = false;
+    this.msg = TG('点最近的一条边；补上第 4 边得格并再走一次');
+    this.tick++;
+    this.draw();
+  }
+
+  private tick: number = 0;
+
+  private boxComplete(r: number, c: number): boolean {
+    return this.h[r * BOX + c] && this.h[(r + 1) * BOX + c] &&
+      this.v[r * DOT + c] && this.v[r * DOT + c + 1];
+  }
+
+  private completeCount(): number {
+    let n = 0;
+    for (let r = 0; r < BOX; r++) { for (let c = 0; c < BOX; c++) { if (this.boxComplete(r, c)) { n++; } } }
+    return n;
+  }
+
+  /** 返回本次补到的格数（0..2，一画最多补 2 格） */
+  private place(isH: boolean, r: number, c: number, side: number): number {
+    let gained = 0;
+    if (isH) {
+      if (this.h[r * BOX + c]) { return -1; }
+      const h: boolean[] = this.h.slice(); h[r * BOX + c] = true; this.h = h;
+      const rows: number[] = r > 0 ? [r - 1, r] : [r];
+      for (let k = 0; k < rows.length; k++) {
+        const rr = rows[k];
+        if (rr >= 0 && rr < BOX && !this.owner[rr * BOX + c] && this.boxComplete(rr, c)) {
+          const o: number[] = this.owner.slice(); o[rr * BOX + c] = side; this.owner = o;
+          gained++;
+        }
+      }
+    } else {
+      if (this.v[r * DOT + c]) { return -1; }
+      const v: boolean[] = this.v.slice(); v[r * DOT + c] = true; this.v = v;
+      const cols: number[] = c > 0 ? [c - 1, c] : [c];
+      for (let k = 0; k < cols.length; k++) {
+        const cc = cols[k];
+        if (cc >= 0 && cc < BOX && !this.owner[r * BOX + cc] && this.boxComplete(r, cc)) {
+          const o: number[] = this.owner.slice(); o[r * BOX + cc] = side; this.owner = o;
+          gained++;
+        }
+      }
+    }
+    return gained;
+  }
+
+  private edgesLeft(): boolean {
+    for (let i = 0; i < HEDGES; i++) { if (!this.h[i]) { return true; } }
+    for (let i = 0; i < VEDGES; i++) { if (!this.v[i]) { return true; } }
+    return false;
+  }
+
+  private tapEdge(isH: boolean, r: number, c: number): void {
+    if (this.over || this.turn !== 1) { return; }
+    const g: number = this.place(isH, r, c, 1);
+    if (g < 0) { return; }
+    Haptics.tap();
+    if (g > 0) { this.scoreR = this.scoreR + g; this.msg = TG('补到') + ' ' + String(g) + ' ' + TG('格，再走一次'); }
+    else { this.turn = 2; this.msg = TG('黄方回合'); }
+    this.tick++;
+    this.draw();
+    this.afterMove(g > 0, 2);
+  }
+
+  private afterMove(extra: boolean, side: number): void {
+    if (this.finishIfDone()) { return; }
+    if (this.turn === 2) { this.scheduleAi(); }
+  }
+
+  private finishIfDone(): boolean {
+    if (this.edgesLeft()) { return false; }
+    const r: number = this.scoreR;
+    const y: number = this.scoreY;
+    const winner: number = r > y ? 1 : (y > r ? 2 : 0);
+    this.over = true;
+    this.msg = TG('结束') + ' ' + String(r) + ':' + String(y);
+    this.tick++;
+    this.draw();
+    const res: GameResult = {
+      gameId: 'dots_boxes', solved: winner === 1,
+      score: (winner === 1 ? 400 : (winner === 0 ? 200 : 100)) + r * 20,
+      durationMs: Date.now() - this.startedAt
+    };
+    if (this.testing) { return true; }
+    this.onFinish(res);
+    return true;
+  }
+
+  private scheduleAi(): void {
+    this.cancelAi();
+    this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(); }, 420);
+  }
+
+  private aiMove(): void {
+    if (this.over || this.turn !== 2) { return; }
+    const acts: number[][] = [];
+    for (let r = 0; r < DOT; r++) { for (let c = 0; c < BOX; c++) { if (!this.h[r * BOX + c]) { acts.push([1, r, c]); } } }
+    for (let r = 0; r < BOX; r++) { for (let c = 0; c < DOT; c++) { if (!this.v[r * DOT + c]) { acts.push([0, r, c]); } } }
+    if (acts.length === 0) { return; }
+    let best: number[] = acts[Math.floor(Math.random() * acts.length)];
+    let bestSc: number = -1e9;
+    const snapH: boolean[] = this.h.slice();
+    const snapV: boolean[] = this.v.slice();
+    const snapO: number[] = this.owner.slice();
+    for (let i = 0; i < acts.length; i++) {
+      this.h = snapH.slice(); this.v = snapV.slice(); this.owner = snapO.slice();
+      const g: number = this.place(acts[i][0] === 1, acts[i][1], acts[i][2], 2);
+      if (g < 0) { continue; }
+      let sc: number = g * 100;
+      if (g === 0) { sc -= this.giftScore(2) * 30; }
+      if (sc > bestSc) { bestSc = sc; best = acts[i]; }
+    }
+    this.h = snapH; this.v = snapV; this.owner = snapO;
+    const gained: number = this.place(best[0] === 1, best[1], best[2], 2);
+    if (gained > 0) {
+      this.scoreY = this.scoreY + gained;
+      this.msg = TG('黄方补到') + ' ' + String(gained) + ' ' + TG('格');
+      this.tick++;
+      this.draw();
+      if (this.finishIfDone()) { return; }
+      this.scheduleAi();
+      return;
+    }
+    this.turn = 1;
+    this.msg = TG('红方回合');
+    this.tick++;
+    this.draw();
+    this.finishIfDone();
+  }
+
+  /** 估算对手下一手能补几格（用于避免送礼） */
+  private giftScore(side: number): number {
+    let best = 0;
+    const opp = 3 - side;
+    for (let r = 0; r < DOT; r++) {
+      for (let c = 0; c < BOX; c++) {
+        if (!this.h[r * BOX + c]) {
+          this.h[r * BOX + c] = true;
+          let n = 0;
+          if (this.boxComplete(r, c)) { n++; }
+          this.h[r * BOX + c] = false;
+          if (n > best) { best = n; }
+        }
+      }
+    }
+    for (let r = 0; r < BOX; r++) {
+      for (let c = 0; c < DOT; c++) {
+        if (!this.v[r * DOT + c]) {
+          this.v[r * DOT + c] = true;
+          let n = 0;
+          if (c < BOX && this.boxComplete(r, c)) { n++; }
+          if (c > 0 && this.boxComplete(r, c - 1)) { n++; }
+          this.v[r * DOT + c] = false;
+          if (n > best) { best = n; }
+        }
+      }
+    }
+    return best;
+  }
+
+  private runSelfTest(): void {
+    let ok: boolean = true;
+    this.testing = true;
+    this.reset();
+    if (this.h.length !== 30 || this.v.length !== 30 || this.owner.length !== 25) { ok = false; }
+    // 补一格：红方画 (0,0) 的四条边；最后一条应得 1 格且 owner=1
+    this.place(true, 0, 0, 1);
+    this.place(false, 0, 0, 1);
+    this.place(false, 0, 1, 1);
+    const g: number = this.place(true, 1, 0, 1);
+    if (g !== 1 || this.owner[0] !== 1) { ok = false; }
+    // 同一格不能再得分
+    if (this.completeCount() !== 1) { ok = false; }
+    this.testing = false;
+    this.reset();
+    console.log('DOTSTEST self=' + (ok ? 'PASS' : 'FAIL'));
+  }
+
+  private off: number = 10;
+  private xs(c: number): number { return this.off + c * this.cs; }
+  private ys(r: number): number { return this.off + r * this.cs; }
+
+  private draw(): void {
+    if (!this.ready) { return; }
+    const ctx = this.ctx;
+    const sk = Skin.def();
+    const W: number = this.cs * DOT + this.off * 2;
+    ctx.clearRect(0, 0, W, W);
+    // 格子归属
+    for (let r = 0; r < BOX; r++) {
+      for (let c = 0; c < BOX; c++) {
+        if (this.owner[r * BOX + c] !== 0) {
+          ctx.fillStyle = this.owner[r * BOX + c] === 1 ? Palette.rose : Palette.amber;
+          ctx.globalAlpha = 0.22;
+          ctx.fillRect(this.xs(c), this.ys(r), this.cs, this.cs);
+          ctx.globalAlpha = 1;
+        }
+      }
+    }
+    // 边
+    ctx.strokeStyle = '#5A4632';
+    ctx.lineWidth = 4;
+    for (let r = 0; r < DOT; r++) {
+      for (let c = 0; c < BOX; c++) {
+        if (this.h[r * BOX + c]) {
+          ctx.beginPath(); ctx.moveTo(this.xs(c), this.ys(r)); ctx.lineTo(this.xs(c + 1), this.ys(r)); ctx.stroke();
+        }
+      }
+    }
+    for (let r = 0; r < BOX; r++) {
+      for (let c = 0; c < DOT; c++) {
+        if (this.v[r * DOT + c]) {
+          ctx.beginPath(); ctx.moveTo(this.xs(c), this.ys(r)); ctx.lineTo(this.xs(c), this.ys(r + 1)); ctx.stroke();
+        }
+      }
+    }
+    // 点
+    ctx.fillStyle = '#5A4632';
+    for (let r = 0; r < DOT; r++) {
+      for (let c = 0; c < DOT; c++) {
+        ctx.beginPath(); ctx.arc(this.xs(c), this.ys(r), 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+
+  private ready: boolean = false;
+  private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
+
+  private hit(x: number, y: number): number[] {
+    let best: number[] = [-1, 0, 0];
+    let bd: number = 1e9;
+    for (let r = 0; r < DOT; r++) {
+      for (let c = 0; c < BOX; c++) {
+        const d: number = Math.abs(y - this.ys(r)) + Math.abs(x - (this.xs(c) + this.cs / 2));
+        if (d < bd && Math.abs(y - this.ys(r)) < this.cs * 0.3) { bd = d; best = [1, r, c]; }
+      }
+    }
+    for (let r = 0; r < BOX; r++) {
+      for (let c = 0; c < DOT; c++) {
+        const d: number = Math.abs(x - this.xs(c)) + Math.abs(y - (this.ys(r) + this.cs / 2));
+        if (d < bd && Math.abs(x - this.xs(c)) < this.cs * 0.3) { bd = d; best = [0, r, c]; }
+      }
+    }
+    return best;
+  }
+
+  build() {
+    Column({ space: Space.sm }) {
+      Text(TG('点格棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
+        .fontColor(Skin.inkColor(this.theme.ink))
+      Text(this.msg).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center)
+      Text(TG('红') + ' ' + String(this.scoreR) + ' : ' + String(this.scoreY) + ' ' + TG('黄'))
+        .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
+      Canvas(this.ctx)
+        .width(this.cs * DOT + this.off * 2).height(this.cs * DOT + this.off * 2)
+        .backgroundColor(Skin.def().boardLight)
+        .borderRadius(Radius.sm)
+        .border({ width: 1, color: this.theme.line })
+        .onReady(() => { this.ready = true; this.draw(); })
+        .onTouch((e: TouchEvent) => {
+          if (e.type !== TouchType.Up || e.changedTouches.length === 0) { return; }
+          const a: number[] = this.hit(e.changedTouches[0].x - this.off, e.changedTouches[0].y - this.off);
+          if (a[0] >= 0) { this.tapEdge(a[0] === 1, a[1], a[2]); }
+        })
+      Text(TG('点最近的一条边；补上第 4 边得格并再走一次。'))
+        .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center)
+      if (this.over) {
+        Text(TG('再来一局')).fontSize(FontSize.xs).fontColor(Accent.inkOn(Palette.primary))
+          .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+          .backgroundColor(Palette.primary).borderRadius(Radius.full)
+          .onClick(() => { Haptics.tap(); this.reset(); })
+      }
+    }
+    .width('100%').height('100%')
+    .justifyContent(FlexAlign.Center)
+    .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
+    .alignItems(HorizontalAlign.Center)
+  }
+}

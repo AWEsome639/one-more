@@ -421,6 +421,7 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "dots_boxes": { "ja": "線を引いて箱を取れ", "ko": "선을 그어 상자를 차지", "fr": "Tracez, capturez les cases", "de": "Linien ziehen, Kästen holen", "es": "Dibuja líneas y gana cajas", "ru": "Черти линии, забирай квадраты", "ar": "ارسم الخطوط واكسب الصناديق", "pt": "Desenhe linhas e ganhe caixas", "it": "Traccia linee e prendi caselle", "tr": "Çizgi çiz, kutuları kap" },
   "tripod": { "ja": "三つ巴、首位を狙え", "ko": "삼파전, 선두를 노려라", "fr": "Bagarre à trois, chassez le leader", "de": "Dreierkampf, jagt den Führenden", "es": "Pelea a tres, caza al líder", "ru": "Тройная схватка, охота на лидера", "ar": "ثلاثي، اصطد المتصدر", "pt": "Briga a três, caça ao líder", "it": "Rissa a tre, caccia il leader", "tr": "Üçlü kapışma, lideri avla" },
   "haul": { "ja": "ナイトが箱を押す", "ko": "나이트가 상자를 민다", "fr": "Un cavalier qui pousse des caisses", "de": "Ein Springer schiebt Kisten", "es": "Un caballo que empuja cajas", "ru": "Конь толкает ящики", "ar": "حصان يدفع الصناديق", "pt": "Um cavalo que empurra caixas", "it": "Un cavallo che spinge casse", "tr": "Kutu iten at" },
   "muster": { "ja": "カードが動かす駒を決める", "ko": "카드가 움직일 말을 정한다", "fr": "La carte décide quelle pièce bouge", "de": "Karte bestimmt Figur", "es": "La carta decide qué pieza mueve", "ru": "Карта решает, какая фигура ходит", "ar": "البطاقة تحدد القطعة", "pt": "A carta decide a peça", "it": "La carta decide il pezzo" , "vi": "Giá bài quyết định lượt này đi quân nào" , "id": "Rak kartu menentukan pion mana yang bergerak di ronde ini" , "hi": "टाइल रैक तय करता है कि इस बारी में कौन सा मोहरा चलेगा" , "tr": "Taşlık bu turda hangi birimin oynayacağını belirler" , "nl": "De kaartenhouder bepaalt welk stuk deze ronde speelt" , "pl": "Stojak na karty decyduje, który pionek rusza w tej turze" },
@@ -820,6 +821,7 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "dots_boxes": { "ja": "ドット＆ボックス", "ko": "점과 상자", "fr": "Points et cases", "de": "Punkte und Kästen", "es": "Puntos y cajas", "ru": "Точки и квадраты", "ar": "نقاط وصناديق", "pt": "Pontos e caixas", "it": "Punti e caselle", "tr": "Noktalar ve kutular" },
   "tripod": { "ja": "トライポッド", "ko": "트라이포드", "fr": "Tripod", "de": "Tripod", "es": "Tripod", "ru": "Трипод", "ar": "ترايبود", "pt": "Tripod", "it": "Tripod", "tr": "Tripod" },
   "haul": { "ja": "ハウル", "ko": "하울", "fr": "Haul", "de": "Haul", "es": "Haul", "ru": "Хаул", "ar": "هاول", "pt": "Haul", "it": "Haul", "tr": "Haul" },
   "muster": { "ja": "マスター", "ko": "머스터", "fr": "Muster", "de": "Muster", "es": "Muster", "ru": "Мастер", "ar": "ماستر", "pt": "Muster", "it": "Muster" , "tr": "Muster" , "vi": "Muster" , "id": "Muster" , "hi": "Muster" , "nl": "Muster" , "pl": "Muster" },

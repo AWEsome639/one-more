@@ -4036,6 +4036,19 @@ export const HOW_TO: Record<string, HowTo> = {
       'السكك تسمح بالانزلاق (المهندس يستدير)؛ المعسكرات آمنة؛ خذ العلم لتفوز'
     ]
   },
+  'dots_boxes': {
+    zh: ['6×6 个点，相邻点之间画边；共 60 条边', '双方轮流画一条未画的边；补上某格第 4 条边得 1 格，并立刻再走一回合', '25 格全部有主后结束；格多者胜（25 为奇数，不会平局）', 'AI：优先补格，其次避免给对手送出第 3 条边'],
+    en: ['6×6 dots; draw edges between adjacent dots; 60 edges total', 'Players alternate drawing an unclaimed edge; completing a box’s 4th edge claims it and grants another turn', 'Ends when all 25 boxes are claimed; most boxes wins (25 is odd, so no draw)', 'AI: takes boxes first, otherwise avoids handing over a third edge'],
+    de: ['6×6 Punkte; Kanten zwischen Nachbarpunkten; insgesamt 60 Kanten', 'Abwechselnd eine freie Kante ziehen; die 4. Kante eines Kastens gibt den Kasten und einen Extra-Zug', 'Ende, wenn alle 25 Kästen vergeben sind; die meisten Kästen gewinnen (25 ist ungerade)', 'KI: nimmt Kästen zuerst, vermeidet sonst die dritte Kante zu schenken'],
+    fr: ['6×6 points ; on trace des segments entre points voisins ; 60 segments', 'Chacun trace un segment libre ; le 4e côté d’une case la gagne et rejoue', 'Fin quand les 25 cases sont prises ; le plus de cases gagne (25 impair, pas de nul)', 'IA : prend les cases d’abord, sinon évite d’offrir un 3e côté'],
+    es: ['6×6 puntos; se trazan lados entre puntos vecinos; 60 lados', 'Por turnos se traza un lado libre; el 4.º lado de una caja la gana y da otro turno', 'Termina cuando las 25 cajas tienen dueño; gana quien tenga más (25 impar, sin empate)', 'IA: toma cajas primero; si no, evita regalar un tercer lado'],
+    it: ['6×6 punti; si tracciano lati tra punti vicini; 60 lati', 'A turno si traccia un lato libero; il 4° lato di una casella la conquista e dà un altro turno', 'Finisce quando tutte le 25 caselle sono assegnate; vince chi ne ha di più (25 dispari, niente patta)', 'IA: prende le caselle, altrimenti evita di regalare il terzo lato'],
+    pt: ['6×6 pontos; traçam-se lados entre pontos vizinhos; 60 lados', 'Alternam-se lados livres; o 4.º lado de uma caixa conquista-a e dá outra vez', 'Termina quando as 25 caixas têm dono; ganha quem tiver mais (25 ímpar, sem empate)', 'IA: apanha caixas primeiro; senão evita dar o terceiro lado'],
+    ru: ['Поле 6×6 точек; проводятся стороны между соседними точками; всего 60', 'По очереди проводят свободную сторону; 4-я сторона квадрата забирает его и даёт ещё ход', 'Конец, когда все 25 квадратов заняты; больше квадратов — победа (25 нечётно)', 'ИИ: сначала берёт квадраты, иначе не дарит третью сторону'],
+    ar: ['شبكة 6×6 نقاط؛ تُرسم أضلاع بين النقاط المتجاورة؛ 60 ضلعاً', 'بالتبادل يرسم كل لاعب ضلعاً حراً؛ الضلع الرابع لأي مربع يمنحه المربع ودوراً إضافياً', 'تنتهي عندما تُنسب المربعات الـ25؛ الأكثر مربعات يفوز (25 فردي)', 'الذكاء: يأخذ المربعات أولاً، وإلا يتجنب إهداء الضلع الثالث'],
+    ja: ['6×6の点、隣り合う点の間に辺を引く；辺は全部で60本', '交互に空き辺を1本引く；四角形の4本目を引くとその箱を得て、もう一度手番', '25個の箱が全部埋まったら終了；箱が多い方の勝ち（25は奇数で引き分けなし）', 'AI：まず箱を取る、無理なら相手に3本目を渡さない'],
+    ko: ['6×6 점, 인접한 점 사이에 선을 그림; 총 60개', '번갈아 빈 선을 하나 그림; 상자의 네 번째 선을 그으면 상자를 얻고 한 번 더', '25칸이 모두 주인이 되면 종료; 더 많은 칸을 가진 쪽 승리(25는 홀수)', 'AI: 상자를 먼저 먹고, 아니면 상대에게 세 번째 선을 주지 않음']
+  },
   'tripod': {
     zh: ['三角盘 28 格；三方各 3 子，A→B→C 轮转；六向相邻', '每回合：走一格到相邻空格，或跳过相邻敌子落在同方向第 2 格（须为空）', '被跳过的敌子移出；吃子 +1；若被吃者当时是仍在场唯一最高分，再 +1 赏金', '先到 4 分胜；只剩一家有子也胜；72 手后比分数→比场上子数→仍同则和局'],
     hi: ['त्रिकोण बोर्ड 28 खाने; तीनों पक्षों में 3-3 मोहरे, A→B→C क्रम में बारी-बारी; छह दिशाओं में पड़ोसी', 'हर बारी: एक खाने से खाली पड़ोसी खाने में चलें, या पड़ोसी दुश्मन मोहरे को कूदकर उसी दिशा में दूसरे खाने में गिरें (खाली होना चाहिए)', 'कूदा गया दुश्मन मोहरा हटाया जाए; मोहरा खाने पर +1; यदि खाया गया मोहरा उस समय मैदान पर मौजूद एकमात्र सबसे अधिक अंक वाला था, तो +1 इनाम', 'पहले 4 अंक पाने वाला जीते; केवल एक पक्ष के मोहरे बचे तो भी जीत; 72 चालों के बाद अंकों की तुलना → मैदान पर मोहरों की संख्या → फिर भी बराबर हो तो ड्रॉ'],
