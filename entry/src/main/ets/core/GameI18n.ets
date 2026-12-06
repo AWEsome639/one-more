@@ -23,6 +23,8 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "双人": { "en": "2 players", "ja": "2人", "ko": "2인", "fr": "2 joueurs", "de": "2 Spieler", "es": "2 jugadores", "pt": "2 jogadores", "it": "2 giocatori", "ru": "2 игрока", "ar": "لاعبان", "tr": "2 oyuncu" },
+  "1 人 + AI": { "en": "1P + AI", "ja": "1人 + AI", "ko": "1인 + AI", "fr": "1 j + IA", "de": "1 S + KI", "es": "1 J + IA", "pt": "1 J + IA", "it": "1 G + IA", "ru": "1 игрок + ИИ", "ar": "لاعب + ذكاء", "tr": "1 O + YZ" },
   "格": { "en": " box(es)", "ja": "箱", "ko": "칸", "fr": " case(s)", "de": " Kasten", "es": " caja(s)", "pt": " caixa(s)", "it": " casella/e", "ru": " квадрат(а)", "ar": " مربع", "tr": " kutu" },
   "点格棋": { "en": "Dots and Boxes", "ja": "ドット＆ボックス", "ko": "점과 상자", "fr": "Points et cases", "de": "Punkte und Kästen", "es": "Puntos y cajas", "pt": "Pontos e caixas", "it": "Punti e caselle", "ru": "Точки и квадраты", "ar": "نقاط وصناديق", "tr": "Noktalar ve kutular" },
   "点最近的一条边；补上第 4 边得格并再走一次": { "en": "Tap the nearest edge; the 4th side claims a box and grants another turn", "ja": "一番近い辺をタップ；4本目で箱を獲得しもう一度", "ko": "가장 가까운 선을 탭; 네 번째 선이면 상자를 얻고 한 번 더", "fr": "Touchez le segment le plus proche ; le 4e côté gagne la case et rejoue", "de": "Nächste Kante tippen; die 4. Kante gibt den Kasten und einen Extra-Zug", "es": "Toca el lado más cercano; el 4.º gana la caja y otro turno", "pt": "Toque no lado mais próximo; o 4.º ganha a caixa e outra vez", "it": "Tocca il lato più vicino; il 4° prende la casella e un altro turno", "ru": "Нажми ближайшую сторону; 4-я забирает квадрат и даёт ход", "ar": "اضغط أقرب ضلع؛ الرابع يمنح المربع ودوراً", "tr": "En yakın kenara dokun; 4. kenar kutuyu verir ve tekrar oynatır" },

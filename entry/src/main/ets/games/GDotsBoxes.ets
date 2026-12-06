@@ -35,6 +35,7 @@ export struct GDotsBoxes {
   @State private scoreY: number = 0;
   @State private over: boolean = false;
   @State private msg: string = '';
+  @State private hotSeat: boolean = false;
 
   private cs: number = 52;
   private startedAt: number = 0;
@@ -116,7 +117,8 @@ export struct GDotsBoxes {
   }
 
   private tapEdge(isH: boolean, r: number, c: number): void {
-    if (this.over || this.turn !== 1) { return; }
+    if (this.over) { return; }
+    if (!this.hotSeat && this.turn !== 1) { return; }
     const g: number = this.place(isH, r, c, 1);
     if (g < 0) { return; }
     Haptics.tap();
@@ -129,7 +131,7 @@ export struct GDotsBoxes {
 
   private afterMove(extra: boolean, side: number): void {
     if (this.finishIfDone()) { return; }
-    if (this.turn === 2) { this.scheduleAi(); }
+    if (!this.hotSeat && this.turn === 2) { this.scheduleAi(); }
   }
 
   private finishIfDone(): boolean {
@@ -236,6 +238,12 @@ export struct GDotsBoxes {
     if (g !== 1 || this.owner[0] !== 1) { ok = false; }
     // 同一格不能再得分
     if (this.completeCount() !== 1) { ok = false; }
+    // 热座：红落子后轮到黄（不排 AI）
+    this.reset();
+    this.hotSeat = true;
+    this.tapEdge(true, 0, 0);
+    if (this.turn !== 2) { ok = false; }
+    this.hotSeat = false;
     this.testing = false;
     this.reset();
     console.log('DOTSTEST self=' + (ok ? 'PASS' : 'FAIL'));
@@ -314,8 +322,15 @@ export struct GDotsBoxes {
       Text(TG('点格棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
         .fontColor(Skin.inkColor(this.theme.ink))
       Text(this.msg).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center)
-      Text(TG('红') + ' ' + String(this.scoreR) + ' : ' + String(this.scoreY) + ' ' + TG('黄'))
-        .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
+      Row({ space: Space.sm }) {
+        Text(TG('红') + ' ' + String(this.scoreR) + ' : ' + String(this.scoreY) + ' ' + TG('黄'))
+          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
+        Text(this.hotSeat ? TG('双人') : TG('1 人 + AI'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.ink)
+          .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
+          .backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.full)
+          .onClick(() => { Haptics.tap(); this.hotSeat = !this.hotSeat; this.reset(); })
+      }.alignItems(VerticalAlign.Center)
       Canvas(this.ctx)
         .width(this.cs * DOT + this.off * 2).height(this.cs * DOT + this.off * 2)
         .backgroundColor(Skin.def().boardLight)
