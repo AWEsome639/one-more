@@ -70,7 +70,7 @@ export struct GCurbKiss {
 
   private bandOf(d: number): number {
     if (d >= CLIFF) { return -1; }          // 悬崖
-    if (d >= 600) { return 300; }
+    if (d >= 590) { return 300; }
     if (d >= 560) { return 200; }
     if (d >= 520) { return 100; }
     if (d >= 480) { return 50; }
@@ -134,6 +134,7 @@ export struct GCurbKiss {
     if (this.bandOf(520) !== 100) { ok = false; }
     if (this.bandOf(560) !== 200) { ok = false; }
     if (this.bandOf(600) !== 300) { ok = false; }
+    if (this.bandOf(589) !== 200) { ok = false; }
     if (this.bandOf(CLIFF) !== -1) { ok = false; }
     if (this.bandOf(CLIFF - 1) !== 300) { ok = false; }
     this.testing = false;
@@ -152,7 +153,7 @@ export struct GCurbKiss {
     ctx.fillStyle = sk.boardLight;
     ctx.fillRect(0, 0, w, h);
     // 得分带
-    const bands: number[][] = [[480, 520, 50], [520, 560, 100], [560, 600, 200], [600, CLIFF, 300]];
+    const bands: number[][] = [[480, 520, 50], [520, 560, 100], [560, 590, 200], [590, CLIFF, 300]];
     for (let i = 0; i < bands.length; i++) {
       const a: number = bands[i][0] / TRACK * w;
       const b: number = bands[i][1] / TRACK * w;
@@ -165,11 +166,12 @@ export struct GCurbKiss {
     }
     // 分数标注
     for (let i = 0; i < bands.length; i++) {
-      const mid: number = (bands[i][0] + bands[i][1]) / 2 / TRACK * w;
+      let mid: number = (bands[i][0] + bands[i][1]) / 2 / TRACK * w;
+
       ctx.fillStyle = '#3B2F24';
       ctx.font = 'bold 12px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(String(bands[i][2]), mid, 34);
+      ctx.fillText(String(bands[i][2]), mid, i === 3 ? 58 : 34);
     }
     // 悬崖线
     ctx.fillStyle = Palette.rose;
