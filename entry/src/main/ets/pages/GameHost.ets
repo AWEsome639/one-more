@@ -14,6 +14,7 @@
 import { LengthMetrics } from '@kit.ArkUI';
 import { TG } from '../core/GameI18n'
 import { TN } from '../core/I18n';
+import { Commentary, CommResult } from '../core/Commentary';
 import { Skin } from '../core/Skin';
 import { Hint } from '../ai/Hint';
 import { Demo } from '../core/Demo';
@@ -514,6 +515,7 @@ struct GameHost {
   //     （StatsTab / SettingsTab / GamesTab / LanLobby / Index 都是这么写的）
   @StorageProp('themeDark') dark: boolean = false;
   @State showResult: boolean = false;
+  @State aiComment: string = '';
   @State lastGain: number = 0;
   /** ★ 本局新解锁的成就（结算面板要展示并庆祝） */
   @State newAch: string[] = [];
@@ -595,6 +597,7 @@ struct GameHost {
     //   （伦敦塔实测：步数 0 · 对位 1/3 却显示「这一局拿下！」）。
     //   修法：进页就清干净这四项 —— 结算弹窗必须由**本局**的 finish 才能打开。
     this.showResult = false;
+    this.aiComment = '';
     this.lastSolved = false;
     this.lastScore = 0;
     this.lastMs = 0;
@@ -846,6 +849,17 @@ struct GameHost {
     animateTo({ duration: Motion.sheet, curve: Motion.spring() }, () => {
       this.showResult = true;
     });
+    // ★ 赛后一句 AI 点评：本地模型优先，失败走规则模板；不阻塞结算
+    const cr: CommResult = {
+      gameId: r.gameId, score: r.score, best: ProgressStore.prevBest,
+      solved: r.solved, durationMs: r.durationMs,
+      levelReached: r.levelReached === undefined ? 0 : r.levelReached
+    };
+    // ★ 先同步给出规则版，模型若有结果再替换（界面永远不空、不卡「生成中」）
+    this.aiComment = Commentary.fallback(cr);
+    Commentary.generate(cr, (s: string) => { this.aiComment = s; }).then((s: string) => {
+      if (s.length > 0) { this.aiComment = s; }
+    }).catch(() => { });
     // ★★★「动画拉满」胜利粒子：只在通关时放，和 pop（300ms）同一拍起飞
     //   失败不放 —— 失败的情绪应该是"沉"，不是"散"
     if (r.solved) {
@@ -3700,6 +3714,11 @@ struct GameHost {
             // ★ 2026-11-03（第 894 轮）：195 上 xl(20) → md(16)，再省约 6vp
             .fontSize(Bp.tinyWatch() ? FontSize.md : FontSize.xl).fontWeight(FontWeight.Bold)
             .fontColor(this.theme().ink)
+          if (this.aiComment.length > 0 && !Bp.tinyWatch()) {
+            Text(this.aiComment)
+              .fontSize(FontSize.xxs).fontColor(this.theme().inkSoft)
+              .maxLines(2).textAlign(TextAlign.Center)
+          }
           // ★ 手感：刚解锁的成就**当场亮出来** + 三连庆祝（大时刻）
           if (this.newAch.length > 0) {
             Column({ space: 4 }) {
