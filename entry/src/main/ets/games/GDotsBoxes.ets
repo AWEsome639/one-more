@@ -15,6 +15,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { LanMatch, Side } from '../core/LanMatch';
+import { GameDiff } from '../core/GameDiff';
 
 const DOT: number = 6;
 const BOX: number = 5;
@@ -163,26 +164,35 @@ export struct GDotsBoxes {
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(); }, 420);
   }
 
-  private aiMove(): void {
-    if (this.over || this.turn !== 2) { return; }
+  /** 选点：难度 0 随机、1 贪婪（补格优先）、2 两层（避开送礼） */
+  private bestMove(side: number): number[] {
     const acts: number[][] = [];
     for (let r = 0; r < DOT; r++) { for (let c = 0; c < BOX; c++) { if (!this.h[r * BOX + c]) { acts.push([1, r, c]); } } }
     for (let r = 0; r < BOX; r++) { for (let c = 0; c < DOT; c++) { if (!this.v[r * DOT + c]) { acts.push([0, r, c]); } } }
-    if (acts.length === 0) { return; }
-    let best: number[] = acts[Math.floor(Math.random() * acts.length)];
+    if (acts.length === 0) { return [-1, 0, 0]; }
+    const diff: number = GameDiff.of('dots_boxes');
+    if (diff === 0) { return acts[Math.floor(Math.random() * acts.length)]; }
+    let best: number[] = acts[0];
     let bestSc: number = -1e9;
     const snapH: boolean[] = this.h.slice();
     const snapV: boolean[] = this.v.slice();
     const snapO: number[] = this.owner.slice();
     for (let i = 0; i < acts.length; i++) {
       this.h = snapH.slice(); this.v = snapV.slice(); this.owner = snapO.slice();
-      const g: number = this.place(acts[i][0] === 1, acts[i][1], acts[i][2], 2);
+      const g: number = this.place(acts[i][0] === 1, acts[i][1], acts[i][2], side);
       if (g < 0) { continue; }
       let sc: number = g * 100;
-      if (g === 0) { sc -= this.giftScore(2) * 30; }
+      if (g === 0) { sc -= this.giftScore(side) * (diff >= 2 ? 60 : 30); }
       if (sc > bestSc) { bestSc = sc; best = acts[i]; }
     }
     this.h = snapH; this.v = snapV; this.owner = snapO;
+    return best;
+  }
+
+  private aiMove(): void {
+    if (this.over || this.turn !== 2) { return; }
+    const best: number[] = this.bestMove(2);
+    if (best[0] < 0) { return; }
     const gained: number = this.place(best[0] === 1, best[1], best[2], 2);
     if (gained > 0) {
       this.scoreY = this.scoreY + gained;
@@ -248,6 +258,12 @@ export struct GDotsBoxes {
     this.hotSeat = true;
     this.tapEdge(true, 0, 0);
     if (this.turn !== 2) { ok = false; }
+    // 难度 2 时必须先补格
+    this.reset();
+    this.place(true, 0, 0, 1); this.place(false, 0, 0, 1); this.place(false, 0, 1, 1);
+    const bm: number[] = this.bestMove(2);
+    if (!(bm[0] === 1 && bm[1] === 1 && bm[2] === 0)) { ok = false; }
+    console.log('DOTSAITEST self=' + (ok ? 'PASS' : 'FAIL'));
     this.hotSeat = false;
     this.testing = false;
     this.reset();
@@ -269,6 +285,18 @@ export struct GDotsBoxes {
     }
     const lum: number = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
     return lum > 0.55 ? '#5A4632' : '#EDE4D3';
+  }
+
+  private hint(): void {
+    if (this.over) { return; }
+    const side: number = this.hotSeat ? this.turn : 1;
+    if (!this.hotSeat && this.turn !== 1) { return; }
+    if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+    const b: number[] = this.bestMove(side);
+    if (b[0] < 0) { return; }
+    this.msg = TG('建议：') + (b[0] === 1 ? TG('横') : TG('竖')) + ' ' + String(b[1] + 1) + ',' + String(b[2] + 1);
+    this.tick++;
+    this.draw();
   }
 
   private applyRemote(d: string): void {
@@ -368,6 +396,11 @@ export struct GDotsBoxes {
           .backgroundColor(Skin.altBg(this.theme.surfaceAlt)).borderRadius(Radius.full)
           .onClick(() => { Haptics.tap(); this.hotSeat = !this.hotSeat; this.reset(); })
       }.alignItems(VerticalAlign.Center)
+      Text(TG('提示'))
+        .fontSize(FontSize.xxs).fontColor(Skin.inkColor(this.theme.ink))
+        .padding({ left: Space.md, right: Space.md, top: 4, bottom: 4 })
+        .backgroundColor(Skin.altBg(this.theme.surfaceAlt)).borderRadius(Radius.full)
+        .onClick(() => { Haptics.tap(); this.hint(); })
       Canvas(this.ctx)
         .width(this.cs * DOT + this.off * 2).height(this.cs * DOT + this.off * 2)
         .backgroundColor(Skin.def().boardLight)
