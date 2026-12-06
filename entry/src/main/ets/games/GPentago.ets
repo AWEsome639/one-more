@@ -40,7 +40,9 @@ export struct GPentago {
   private aiTimer: number = -1;
 
   aboutToAppear(): void {
-    this.cell = Math.min((Bp.width - 40) / N, (Bp.height - 300) / N, 62);
+    this.cell = Bp.width > 500
+      ? Math.min((Bp.width - 40) / N, (Bp.height - 380) / N, 92)
+      : Math.min((Bp.width - 40) / N, (Bp.height - 300) / N, 62);
     this.startedAt = Date.now();
     this.reset();
     this.runSelfTest();
