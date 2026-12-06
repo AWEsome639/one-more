@@ -163,9 +163,17 @@ export struct GCurbKiss {
       ctx.fillStyle = sk.line;
       ctx.fillRect(a, 20, 1, h - 40);
     }
+    // 分数标注
+    for (let i = 0; i < bands.length; i++) {
+      const mid: number = (bands[i][0] + bands[i][1]) / 2 / TRACK * w;
+      ctx.fillStyle = '#3B2F24';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(bands[i][2]), mid, 34);
+    }
     // 悬崖线
     ctx.fillStyle = Palette.rose;
-    ctx.fillRect(CLIFF / TRACK * w, 0, 4, h);
+    ctx.fillRect(CLIFF / TRACK * w, 0, 6, h);
     // 车
     const cx: number = this.carX / TRACK * w;
     ctx.fillStyle = Palette.primaryDeep;

@@ -172,10 +172,11 @@ struct LanLobby {
               .backgroundColor(this.theme().surfaceAlt).borderRadius(Radius.full)
               .onClick(() => { Haptics.tap(); Lan.send({ t: 'emote', d: e }); })
           }, (e: string) => e)
-          Text(this.chat.length > 0 ? this.chat : TG('点表情发给对手'))
-            .fontSize(FontSize.xs).fontColor(this.theme().inkSoft)
         }
         .padding({ left: Space.lg, right: Space.lg })
+        Text(this.chat.length > 0 ? this.chat : TG('点表情发给对手'))
+          .fontSize(FontSize.xs).fontColor(this.theme().inkSoft)
+          .width('100%').padding({ left: Space.lg, right: Space.lg })
       }
 
       // 选游戏
