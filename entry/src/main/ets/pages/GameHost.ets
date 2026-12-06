@@ -88,6 +88,7 @@ import { GOneLine } from '../games/GOneLine';
 import { GTidalFour } from '../games/GTidalFour';
 import { GMorris } from '../games/GMorris';
 import { GBanqi } from '../games/GBanqi';
+import { GPentago } from '../games/GPentago';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
 import { GChess } from '../games/GChess';
@@ -1666,6 +1667,8 @@ struct GameHost {
             } else {
               GJungqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'pentago') {
+            GPentago({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'banqi') {
             GBanqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'nine_morris') {

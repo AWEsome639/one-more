@@ -3694,6 +3694,19 @@ export const HOW_TO: Record<string, HowTo> = {
       'السكك تسمح بالانزلاق (المهندس يستدير)؛ المعسكرات آمنة؛ خذ العلم لتفوز'
     ]
   },
+  'pentago': {
+    zh: ['6×6 棋盘分四个 3×3 象限；每回合先落一子，再转一个象限 90°（必须转）', '旋转顺时针/逆时针都行；旋转会同时改变双方棋子位置', '两步都完成后判五连（横/竖/斜 ≥5）；只有行动方成五即胜', '若旋转后双方都成五，行动方胜；棋盘下满无人五连为和局'],
+    en: ['6×6 board in four 3×3 quadrants; each turn place a marble, then rotate one quadrant 90° (mandatory)', 'Rotate clockwise or counter-clockwise; rotation moves both sides’ marbles', 'Check five-in-a-row after both steps; only the mover’s five wins', 'If both have five after rotation, the mover wins; full board without five = draw'],
+    de: ['6×6-Brett, vier 3×3-Quadranten; pro Zug setzen, dann einen Quadranten 90° drehen (Pflicht)', 'Drehen im oder gegen den Uhrzeigersinn; beide Seiten bewegen sich mit', 'Nach beiden Schritten Fünferlinie prüfen; nur die eigene Fünf gewinnt', 'Haben beide eine Fünf, gewinnt der Ziehende; volles Brett ohne Fünf = Remis'],
+    fr: ['Plateau 6×6 en quatre quadrants 3×3 ; chaque tour poser puis tourner un quadrant de 90° (obligatoire)', 'Rotation horaire ou anti-horaire ; les deux camps bougent', 'Vérifier l’alignement de cinq après les deux étapes ; seul le cinq du joueur compte', 'Si les deux ont cinq, le joueur actif gagne ; plateau plein sans cinq = nul'],
+    es: ['Tablero 6×6 en cuatro cuadrantes 3×3; cada turno colocar y girar un cuadrante 90° (obligatorio)', 'Gira en sentido horario o antihorario; ambos bandos se mueven', 'Comprueba el cinco en línea tras los dos pasos; solo el cinco del que mueve gana', 'Si ambos tienen cinco, gana quien mueve; tablero lleno sin cinco = tablas'],
+    it: ['Tavola 6×6 in quattro quadranti 3×3; ogni turno posa e ruota un quadrante di 90° (obbligatorio)', 'Ruota in senso orario o antiorario; si muovono entrambi i colori', 'Controlla il cinque in fila dopo i due passi; conta solo il cinque di chi muove', 'Se entrambi hanno cinque, vince chi muove; tavola piena senza cinque = patta'],
+    pt: ['Tabuleiro 6×6 em quatro quadrantes 3×3; cada turno colocar e girar um quadrante 90° (obrigatório)', 'Gire no sentido horário ou anti-horário; ambos os lados se movem', 'Verifique o cinco em linha após os dois passos; só o cinco de quem joga ganha', 'Se ambos têm cinco, ganha quem jogou; tabuleiro cheio sem cinco = empate'],
+    ru: ['Поле 6×6 из четырёх квадрантов 3×3; за ход поставь шарик и поверни квадрант на 90° (обязательно)', 'Поворот по или против часовой; двигаются оба цвета', 'После двух шагов проверь пять в ряд; засчитывается пять сделавшего ход', 'Если пять у обоих — победа сделавшего ход; полное поле без пяти — ничья'],
+    ar: ['لوحة 6×6 بأربعة أرباع 3×3؛ كل دور ضع كرة ثم أدر ربعاً 90° (إلزامي)', 'أدر مع أو عكس عقارب الساعة؛ يتحرك الجانبان', 'افحص خمسة على خط بعد الخطوتين؛ تُحتسب خمسة اللاعب فقط', 'إذا كان الخمسة للطرفين يفوز المتحرك؛ لوحة ممتلئة بلا خمسة = تعادل'],
+    ja: ['6×6 を3×3の四象限に分割；毎手まず置き、次にどこか一象限を90°回す（必須）', '時計回り・反時計回りどちらでも可；双方の石が動く', '二段階の後に五並びを判定；手番側の五並びのみ勝ち', '回転後に双方が五並びなら手番側の勝ち；満盤で五並びなしは引き分け'],
+    ko: ['6×6 판을 3×3 네 사분면으로; 매 턴 놓은 뒤 한 사분면을 90° 회전(필수)', '시계/반시계 모두 가능; 양쪽 말이 함께 움직임', '두 단계 후 다섯 개를 판정; 둔 쪽의 다섯만 승리', '회전 후 둘 다 다섯이면 둔 쪽 승; 가득 차고 다섯 없으면 무승부']
+  },
   'banqi': {
     zh: ['4×8 棋盘、32 枚象棋棋子全部背面朝下；红黑各 16 子', '先手翻一枚定颜色；之后每回合可翻一枚暗子、走一格、或吃相邻敌子', '等级：將>士>象>車>馬>炮>兵；兵可吃將，將不能吃兵；炮隔恰好一个子跳吃，不能吃相邻', '暗子必须先翻才能吃；把对方吃到 0 子即胜，连续 60 手无吃子为和局'],
     en: ['4×8 board, all 32 pieces face down; 16 each', 'First flip decides colours; then flip, step one square, or capture an adjacent enemy', 'Rank: General > Advisor > Elephant > Chariot > Horse > Cannon > Soldier; Soldier beats General, General cannot beat Soldier; Cannon jumps exactly one screen', 'Face-down pieces cannot be captured; clear the rival to win; 60 moves without capture = draw'],

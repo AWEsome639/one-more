@@ -409,6 +409,7 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "pentago": { "ja": "置いて回して五並べ", "ko": "놓고 돌려 다섯 개", "fr": "Posez, tournez, alignez cinq", "de": "Setzen, drehen, fünf in Reihe", "es": "Coloca, gira, cinco en línea", "ru": "Поставь, поверни, пять в ряд", "ar": "ضع وأدر وخمسة على خط", "pt": "Coloque, gire, cinco em linha", "it": "Posa, ruota, cinque in fila" },
   "banqi": { "ja": "めくって色を決め、取り切る", "ko": "뒤집어 색을 정하고 모두 잡기", "fr": "Retournez, capturez, videz le plateau", "de": "Umdrehen, schlagen, leer räumen", "es": "Voltea, captura y despeja", "ru": "Переворачивай и забирай", "ar": "اقلب واختطف حتى النهاية", "pt": "Vire, capture e limpe", "it": "Gira, cattura e svuota" },
   "nine_morris": { "ja": "三並べで取る定番盤上棋", "ko": "세 개를 이어 잡는 클래식", "fr": "Alignez trois pour capturer", "de": "Drei in einer Reihe", "es": "Alinea tres para capturar", "ru": "Три в ряд — и забирай", "ar": "اصطف ثلاثاً لتأسر", "pt": "Alinhe três para capturar", "it": "Allinea tre per catturare" },
   "tidal_four": { "ja": "石を落とすか列を押して四目", "ko": "두거나 줄을 밀어 네 개", "fr": "Posez ou poussez une rangée pour aligner quatre", "de": "Setze oder schiebe", "es": "Coloca o empuja una fila para alinear cuatro", "ru": "Ставь или двигай ряд ради четырёх", "ar": "ضع أو ادفع صفاً لأربع", "pt": "Coloque ou empurre uma linha para quatro", "it": "Posiziona o spingi una riga per quattro" },
@@ -802,6 +803,7 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "pentago": { "ja": "ペンタゴ", "ko": "펜타고", "fr": "Pentago", "de": "Pentago", "es": "Pentago", "ru": "Пентаго", "ar": "بنتاغو", "pt": "Pentago", "it": "Pentago" },
   "banqi": { "ja": "暗棋", "ko": "암기", "fr": "Banqi", "de": "Banqi", "es": "Banqi", "ru": "Баньци", "ar": "بانتشي", "pt": "Banqi", "it": "Banqi" },
   "nine_morris": { "ja": "ナインメンズ・モリス", "ko": "나인 멘스 모리스", "fr": "Marelle", "de": "Mühle", "es": "Molino", "ru": "Мельница", "ar": "طاحونة", "pt": "Moinho", "it": "Mulino" },
   "tidal_four": { "ja": "タイダル四目", "ko": "타이달 사목", "fr": "Tidal Four", "de": "Tidal Four", "es": "Tidal Four", "ru": "Tidal Four", "ar": "تايدال فور", "pt": "Tidal Four", "it": "Tidal Four" },
@@ -1198,6 +1200,13 @@ export function gameName(id: string, zh: string, en: string): string {
 }
 
 const EXTRA: Record<string, Record<string, string>> = {
+  "生成中…": { "zh-Hant": "生成中…", "ja": "生成中…", "ko": "생성 중…", "fr": "Génération…", "de": "Wird erzeugt…", "es": "Generando…", "pt": "A gerar…", "ru": "Генерация…", "it": "Generazione…", "ar": "جارٍ التوليد…" },
+  "AI 点评预览": { "zh-Hant": "AI 點評預覽", "ja": "AI講評プレビュー", "ko": "AI 평론 미리보기", "fr": "Aperçu du commentaire IA", "de": "KI-Kommentar-Vorschau", "es": "Vista del comentario IA", "pt": "Prévia do comentário IA", "ru": "Предпросмотр ИИ-комментария", "it": "Anteprima commento IA", "ar": "معاينة تعليق الذكاء" },
+  "点一下，用最近一次成绩试生成一句点评": { "zh-Hant": "點一下，用最近一次成績試生成一句點評", "ja": "タップで直近の成績から講評を試作", "ko": "눌러 최근 성적으로 평론 생성", "fr": "Touchez pour générer un commentaire", "de": "Tippen für einen Kommentar", "es": "Toca para generar un comentario", "pt": "Toque para gerar um comentário", "ru": "Нажмите для комментария", "it": "Tocca per generare un commento", "ar": "اضغط لتوليد تعليق" },
+  "试一句": { "zh-Hant": "試一句", "ja": "試す", "ko": "한마디", "fr": "Essayer", "de": "Probieren", "es": "Probar", "pt": "Experimentar", "ru": "Попробовать", "it": "Prova", "ar": "جرّب" },
+  "差一点。下一局先稳一手，别急着抢分。": { "zh-Hant": "差一點。下一局先穩一手，別急著搶分。", "ja": "あと少し。次は一手穩かに。", "ko": "아깝다. 다음엔 한 수 신중하게.", "fr": "Presque. Stabilisez un coup.", "de": "Fast. Erst sichern, dann punkten.", "es": "Casi. Asegura un movimiento.", "pt": "Quase. Segure um lance.", "ru": "Почти. Сначала стабильность.", "it": "Quasi. Prima stabilizza.", "ar": "قريب. ثبّت نقلة أولاً." },
+  "新高！这一局的手感记住，下一局照着打。": { "zh-Hant": "新高！記住這局手感，下一局照著打。", "ja": "自己最高！この感覚を次も。", "ko": "최고! 이 감각을 기억하세요.", "fr": "Record ! Retenez ce run.", "de": "Neuer Rekord! Diesen Lauf merken.", "es": "¡Récord! Recuerda esta partida.", "pt": "Recorde! Lembre esta partida.", "ru": "Рекорд! Запомните этот забег.", "it": "Record! Ricorda questa partita.", "ar": "رقم جديد! تذكّر هذا الشوط." },
+  "这局不错，再来一局试试更高的分。": { "zh-Hant": "這局不錯，再來一局試試更高分。", "ja": "いい走り。もう一局で更高得点を。", "ko": "좋았어요. 한 판 더 높은 점수로.", "fr": "Bien joué. Encore pour plus de points.", "de": "Gut. Nochmal für mehr Punkte.", "es": "Bien. Otra para más puntos.", "pt": "Bom. Outra para mais pontos.", "ru": "Хорошо. Ещё раз за очками.", "it": "Bene. Ancora per più punti.", "ar": "جيد. جولة أخرى لنتيجة أعلى." },
   "背景音乐": { "zh-Hant": "背景音樂", "ja": "BGM", "ko": "배경 음악", "fr": "Musique de fond", "de": "Hintergrundmusik", "es": "Música de fondo", "pt": "Música de fundo", "ru": "Фоновая музыка", "it": "Musica di sottofondo", "ar": "موسيقى خلفية" },
   "沉浸的循环环境音乐（会占包体）": { "zh-Hant": "沉浸的循環環境音樂（會佔包體）", "ja": "没入するループ環境音（容量を使用）", "ko": "몰입형 루프 환경음(용량 사용)", "fr": "Musique d’ambiance en boucle (occupe l’espace)", "de": "Loopende Ambient-Musik (belegt Speicher)", "es": "Música ambiental en bucle (ocupa espacio)", "pt": "Música ambiente em loop (ocupa espaço)", "ru": "Циклическая эмбиент-музыка (занимает место)", "it": "Musica ambient in loop (occupa spazio)", "ar": "موسيقى محيطة متكررة (تشغل مساحة)" },
   "1人 + AI": { "en": "1 person + AI", "ja": "1人 + AI", "ko": "1인 + AI", "es": "1 + IA", "fr": "1 + IA", "de": "1 + KI", "pt": "1 + IA", "ru": "1 + ИИ", "it": "1 + IA", "ar": "لاعب + ذكاء", "zh-Hant": "1人 + AI" },
