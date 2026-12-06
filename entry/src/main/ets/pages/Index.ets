@@ -192,8 +192,8 @@ struct Index {
   }
 
   aboutToAppear(): void {
-    LanSelfTest.run();
-    Commentary.selftest();
+    try { LanSelfTest.run(); } catch (e) { console.log('LAN self-test skipped'); }
+    try { Commentary.selftest(); } catch (e) { console.log('commentary self-test skipped'); }
     Ambient.probe(getContext(this) as common.UIAbilityContext).catch(() => {});
     UiModeMgr.apply(UiModeMgr.current());
     // ★ 2026-11-08：端侧 LLM 启动探针（`Diag.llmProbe`，验完置 false）

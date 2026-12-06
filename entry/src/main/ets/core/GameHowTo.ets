@@ -40,6 +40,7 @@ export interface HowTo {
   ru?: string[];
   it?: string[];
   ar?: string[];
+  tr?: string[];
 }
 
 /**
@@ -53,6 +54,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '交换后 3 颗以上同色连成直线就会消掉；每消一颗 +10，一次连消越多倍率越高',
       '20 步（普通难度）内拿到 600 分算通关'
     ],
+    tr: ['Bir mücevhere dokun, ardından komşusuna dokun, ikisi yer değiştirir', 'Değişimden sonra 3 veya daha fazla aynı renk yan yana gelirse yok olur; her yok oluş +10, tek seferde ne kadar çok yok edersen çarpan o kadar artar', '20 hamlede (normal zorluk) 600 puan alırsan bölümü geçersin'],
     en: [
       'Tap one gem, then a neighbour — the two swap places',
       'Three or more of the same colour in a line clear away; each gem is +10, chains multiply',
@@ -110,6 +112,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '两块数字相同且相撞时合并成一块，数字翻倍',
       '每次有效移动后，空位里随机长出一个 2 或 4'
     ],
+    tr: ['Dört yöne kaydırarak tüm sayı bloklarını o yöne sıkıştır', 'Aynı sayıya sahip iki blok çarpışınca birleşir ve sayı ikiye katlanır', 'Her geçerli hamleden sonra boş bir hücrede rastgele 2 veya 4 oluşur'],
     en: [
       'Swipe up, down, left or right — every tile slides that way at once',
       'Two tiles with the same number merge into one, doubling the value',
@@ -168,6 +171,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '球打在挡板的哪个位置，决定它往回弹的角度',
       '清空 5 行 × 8 列共 40 块砖算赢；球落到底就输'
     ],
+    tr: ['Parmağını ekranda yatay sürükle, çubuk parmağını takip eder', 'Topun çubuğa çarptığı yer, geri sekme açısını belirler', '5 satır × 8 sütun toplam 40 tuğlayı temizle = kazanç; top alta düşerse kayıp'],
     en: [
       'Hold and drag sideways — the paddle follows your finger',
       'Where the ball hits the paddle decides the angle it bounces back',
@@ -225,6 +229,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '它停在最下面那颗泡泡的下方；落点周围同色相连 3 颗以上就一起炸掉',
       '每颗 10 分，一炸一团再额外 +50；发射次数用完还没清空就算输'
     ],
+    tr: ['Bubble duvarının herhangi bir sütununa dokun, alttaki fırlatılmayı bekleyen balon o sütun boyunca yukarı çıkar', 'En alttaki balonun hemen altına durur; iniş noktası çevresinde aynı renkten 3 veya daha fazla bağlantılı balon varsa hepsi birlikte patlar', 'Her balon 10 puan, tek patlamada bir grup +50 ekstra; atış hakkı bitmeden alan temizlenmezse kaybedersin'],
     en: [
       'Tap any column of the bubble wall — the loaded bubble flies up that column',
       'It stops just below the lowest bubble there; three or more touching bubbles of the same colour pop together',
@@ -282,6 +287,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要同时满足两个条件才算到终点：路径上数字的和 = 目标值，且步数 ≤ 上限',
       '点一下末端那格可以回退一步；一局最多失败 5 次'
     ],
+    tr: ['Yukarıdan aşağı sol köşeden başla, komşu hücreye dokunarak çizgiyi uzat (sadece yukarı/aşağı/sağ/sol, mevcut uca bağlan)', 'Hedefe ulaşmak için iki şart aynı anda sağlanmalı: yol üzerindeki sayıların toplamı = hedef değer, ve adım sayısı ≤ üst sınır', 'Uçtaki hücreye bir kez dokunmak bir adım geri alır; bir oyunda en fazla 5 kez başarısız olabilirsin'],
     en: [
       'Start at the top-left corner and tap neighbouring cells to extend the line (only up, down, left or right from its end)',
       'To finish you must satisfy both conditions at once: the digits along the path add up to the target, and the step count stays within the limit',
@@ -339,6 +345,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后电脑立刻回一手 🟡；双方轮流',
       '先连成四个（横、竖、斜都算）的人赢；棋盘填满还没连成就是和局算你输'
     ],
+    tr: ['İstediğin sütuna dokun, 🔴’n o sütundaki en alt boşluğa düşer', 'Sonra bilgisayar hemen bir 🟡 oynar; sırayla devam edersiniz', 'Dört taneyi yan yana (yatay, dikey veya çapraz) ilk bağlayan kazanır', 'Tahta dolduğunda kimse bağlayamazsa berabere sayılır ve sen kaybedersin'],
     en: [
       'Tap any column and your 🔴 drops to the lowest empty slot there',
       'The computer answers immediately with a 🟡; you take turns',
@@ -396,6 +403,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '题数与通关线随难度变化；答对率达标即通关',
       '累计答错 6 题就判负'
     ],
+    tr: ['Ekranda birbiri ardına şekiller belirir, sen "daha önce görünüp görünmediğini" tahmin etmelisin', 'Soru sayısı ve geçme çizgisi zorluğa göre değişir; doğru cevap oranı hedefe ulaşırsa geçersin', 'Toplam 6 yanlış cevap biriktirirsen kaybedersin'],
     en: [
       'Shapes appear one after another; decide whether you have just seen this one before',
       'The question count and pass line scale with difficulty; clear it by hitting the required accuracy',
@@ -453,6 +461,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '用屏幕上的 ◀ ▶ 左右平移，去找下一块平台',
       '爬到标着 GOAL 的高度就算通关；掉出屏幕底部就结束'
     ],
+    tr: ['Platforma basınca otomatik zıplarsın, ayrıca zıplamana gerek yok', 'Ekrandaki ◀ ▶ ile sağa sola hareket edip bir sonraki platformu bul', 'GOAL yazan yüksekliğe ulaşırsan bölümü geçersin; ekranın altından düşersen oyun biter'],
     en: [
       'Landing on a platform bounces you up automatically — there is no jump button',
       'Use the ◀ ▶ buttons to slide left and right and line up the next platform',
@@ -567,6 +576,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后连出本档题数（普通 8 题）：给出左边那一项，从 4 个右项里挑出刚才配对的它',
       '中途错满 3 题就失败；答完本档题数（普通 8 题）算通关'
     ],
+    tr: ['Önce bu turdaki eşleşmeleri gör (normalde 4 grup; sol ve sağ taraflar birbirine karşılık gelir), ezberledikten sonra "hatırladım"a tıkla ve sorulara başla', 'Sonra bu turdaki soru sayısı kadar soru çıkar (normalde 8 soru): soldaki öğe verilir, sağdaki 4 seçenekten az önce eşleştirdiğini seç', 'Arada 3 yanlış yaparsan başarısız olursun; bu turdaki soru sayısını (normalde 8 soru) bitirirsen turu geçersin'],
     en: [
       'First you see this round’s pairs (4 on Normal; each left item matched to a right one); memorise them, then tap “got it” to start',
       'Then the round’s questions come in a row (8 on Normal): you are shown the left item and must pick its partner from 4 right items',
@@ -738,6 +748,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '穿过一根根管道，碰管道或撞地就结束',
       '穿过指定根数的管道就算通关'
     ],
+    tr: ['Her dokunuş yukarı doğru bir itki verir, dokunmazsan sürekli düşersin', 'Boruların arasından geç, boruya veya yere çarparsan oyun biter', 'Belirlenen sayıda boruyu geçersen seviyeyi tamamlarsın'],
     en: [
       'Each tap gives an upward kick — stop tapping and you fall',
       'Fly through the pipes; touching a pipe or the ground ends the run',
@@ -795,6 +806,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '列内只能压「刚好小一点」的牌（黑红天然交替），4 个自由格各能暂存 1 张',
       '两门花色全部归位算通关；再也走不动就输了'
     ],
+    tr: ['İki renkten her biri A~8 olmak üzere toplam 16 kart var', 'Sağ üstteki "ev" kartları A→8 sırasıyla toplar', 'Sütunda sadece "tam bir küçük" kart üstüne konabilir (siyah-kırmızı doğal dönüşümlü), 4 boş hücre her biri 1 kart saklayabilir', 'İki rengin tamamı yerine dizilirse oyun kazanılır; daha fazla hamle yapılamazsa kaybedilir'],
     en: [
       'Two suits, A to 8, 16 cards in all; the “home” slots at the top right collect them in A→8 order',
       'Within a column a card may only sit on one exactly one rank higher (black and red alternate naturally); the 4 free cells each hold one card',
@@ -852,6 +864,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '次数随难度（6 / 8 / 10 次），会算你的平均反应时和最快一次',
       '平均反应低于 550ms 且点偏不超过 2 次算通关'
     ],
+    tr: ['Ekranda bir nokta yandığında hemen ona dokun | Tur sayısı zorluğa göre değişir (6 / 8 / 10 kez), ortalama tepki süren ve en hızlı turun hesaplanır | Ortalama tepki 550ms altındaysa ve en fazla 2 kez ıskaladıysan turu geçersin'],
     en: [
       'As soon as a dot lights up on screen, tap it right away',
       'The number of rounds depends on difficulty (6 / 8 / 10); your average and fastest reaction are tracked',
@@ -966,6 +979,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '闪现的时间会越来越短，越往后越看不清',
       '普通档：一共 18 题，答对 13 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Ekranda sayı bir an görünüp kaybolur, az önce tek mi çift mi olduğunu tahmin etmen gerekir', 'Görünme süresi giderek kısalır, ilerledikçe iyice seçilmez hale gelir', 'Normal seviye: toplam 18 soru, 13 veya daha fazlasını doğru bilirsen geçersin; soru sayısı ve geçme barajı zorluğa göre değişir'],
     en: [
       'A number flashes and vanishes; decide whether it was odd or even',
       'The flash gets shorter and shorter as you go, so later rounds are harder to catch',
@@ -1023,6 +1037,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点红灯就是误点，会扣分',
       '普通档：20 试里答对 17 次以上、误点不超过 1 次算通关；题数与通关线随难度变化'
     ],
+    tr: ['Yeşil ışık çıkınca hızlıca bas | Kırmızı ışık çıkınca basmamaya dayan | Kırmızıya basmak hatalı sayılır, puan düşer | Normal seviye: 20 denemede 17+ doğru, hata ≤1 ise geçer; soru sayısı ve geçme sınırı zorluğa göre değişir'],
     en: [
       'Tap when the light is green; hold back and do not tap on red',
       'Tapping on red is a false alarm and counts against you',
@@ -1080,6 +1095,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '偶尔会亮红灯，那时候按下去就算错',
       '回合数与通关线随难度变化（8/12/16 回合，约七成），且「冲」的平均反应低于 800ms 算通关'
     ],
+    tr: ['Çoğu tur "atak"tır — gördüğün an hemen tıkla', 'Ara sıra kırmızı ışık yanar, o zaman basarsan hata sayılır', 'Tur sayısı ve geçme çizgisi zorluğa göre değişir (8/12/16 tur, yaklaşık %70) ve "atak" ortalama tepkisi 800ms altındaysa geçilir'],
     en: [
       'Most rounds say go — tap as soon as you see it',
       'Now and then a red stop signal appears; tapping then is an error',
@@ -1137,6 +1153,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看到别的符号必须忍住 —— 点了就是误报',
       '命中够多、误报够少即通关（刺激数与通关线随难度变化）'
     ],
+    tr: ['Semboller birer birer yanıp söner, sadece ◆ görünce butona bas', 'Başka bir sembol görürsen kendini tut — basarsan yanlış alarm sayılır', 'Yeterince isabet, az yanlış alarm ile geçersin (hedef sayısı ve geçme çizgisi zorluğa göre değişir)'],
     en: [
       'Symbols flash one after another; tap only when you see ◆',
       'For any other symbol you must hold back — tapping is a false alarm',
@@ -1194,6 +1211,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要答的是它的墨色，不是字写的是什么',
       '普通档：12 题答对 10 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Ekranda bir renk kelimesi var, ama başka bir renkle basılmış (örneğin “kırmızı” yazısı yeşil renkte)', 'Cevap verilmesi gereken şey mürekkep rengi, yazının ne yazdığı değil', 'Normal seviye: 12 sorudan 10 veya daha fazlasını doğru cevaplarsan geçersin; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'A colour word appears, printed in a different colour (the word “red” in green ink, say)',
       'Answer with the INK colour, not the word',
@@ -1251,6 +1269,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要答的是字写的是什么，不是它的墨色',
       '普通档：12 题答对 10 题以上、且平均反应低于 1800ms 算通关；题数与通关线随难度变化'
     ],
+    tr: ['Aynı "anlam ile mürekkep rengi uyuşmaz" kelimeler, ama bu sefer tersi', 'cevaplanması gereken kelimenin ne yazdığı, mürekkep rengi değil', 'Normal seviye: 12 soruda 10 veya daha fazla doğru ve ortalama tepki 1800ms altında ise geçilir; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Same kind of word — meaning and ink disagree — but this time it is the other way round',
       'Answer with what the word SAYS, not the ink colour',
@@ -1308,6 +1327,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只看数字本身 —— 它比 5 大还是小',
       '普通档：12 题答对 10 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Bir sayı görünür ama punto boyu bilerek kafa karıştırır (küçük olan büyük, büyük olan küçük basılır)', 'Sadece sayının kendisine bak — 5’ten büyük mü küçük mü', 'Normal seviye: 12 sorudan 10 veya daha fazlasını doğru bilirsen geçersin; soru sayısı ve geçme barı zorluğa göre değişir', 'Zorluk arttıkça soru sayısı ve geçme eşiği değişir'],
     en: [
       'A digit appears, but its font size is deliberately misleading (small values huge, large values tiny)',
       'Ignore the size — just judge the value: is it bigger or smaller than 5?',
@@ -1365,6 +1385,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看清题目问的是「字」还是「墨色」，再看选项',
       '题数与通关线随难度变化；错满 6 题判负'
     ],
+    tr: ['Kelime anlamı vs mürekkep rengi (Stroop) karşılaştırması, iki soru türü dönüşümlü gelir', 'Sorunun "kelime" mi yoksa "mürekkep rengi" mi olduğuna dikkat et, sonra seçeneklere bak', 'Soru sayısı ve geçme çizgisi zorluğa göre değişir; 6 hata yaparsan kaybedersin'],
     en: [
       'Stroop-style judging of word meaning versus ink colour, and the question alternates between the two',
       'Read carefully whether the prompt asks about the word or the ink, then choose',
@@ -1422,6 +1443,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点掉之后它会自己换个位置再亮起来',
       '命中够多次数即通关（时限与目标次数随难度变化）；点错不扣时间，但会计误点'
     ],
+    tr: ['Ekrandaki bloklardan biri parlar, ona dokununca puan kazanırsın', 'Dokununca kendiliğinden başka bir yere geçip tekrar parlar', 'Yeterli sayıda vurursan seviye geçilir (süre ve hedef sayı zorluğa göre değişir); yanlış dokunma süre kaybettirmez ama hata sayılır'],
     en: [
       'One square among many lights up — tap it to score',
       'After you hit it, it moves somewhere else and lights up again',
@@ -1479,6 +1501,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看到眨眼就立刻点按钮，没眨就别点',
       '10 次眨眼内命中 6 次以上、误报不超过 3 次算通关'
     ],
+    tr: ['Ekrandaki göz bazen çok hızlı kırpışır (yaklaşık 0.2 saniye)', 'Kırpışmayı görünce hemen butona bas, kırpışma yoksa basma', '10 kırpışma içinde 6 veya daha fazla isabet, 3 veya daha az yanlış basım başarılı sayılır'],
     en: [
       'The eyes on screen blink quickly now and then — about 0.2 seconds',
       'Tap as soon as you catch a blink; hold back when there is none',
@@ -1536,6 +1559,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每找到一次，隧道就收窄一圈，周围干扰项越来越暗',
       '找到 6 个目标算通关；点错 3 次就失败'
     ],
+    tr: ['5×5\'lik karanlık alanda yalnızca merkezdeki "tünel" yarıçapı içindeki kareler aydınlıktır, hedef 🎯 kesinlikle aydınlık bölgede gizlidir', 'Her buluşta tünel bir halka daralır, çevredeki dikkat dağıtıcılar giderek kararır', '6 hedef bulmak turu tamamlar; 3 kez yanlış tıklama başarısızlık sayılır'],
     en: [
       'On a 5×5 dark board only the cells inside a central “tunnel” are lit, and the 🎯 is always inside that glow',
       'Each time you find it the tunnel narrows by one ring, so the surrounding distractors get dimmer',
@@ -1593,6 +1617,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只准跟箭头的实际指向走，别管它写的什么字',
       '普通档：12 题答对 9 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Okunun "yönü / yazısı / konumu" üçü birbirine karışıyor (ör. sol yazıyor, sağ çiziyor, konum üstte)', 'Sadece okun gerçek yönünü takip et, üzerinde yazanı dikkate alma', 'Normal seviye: 12 sorudan 9 veya daha fazlasını doğru bilirsen geçersin; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'An arrow messes with you three ways at once: where it points, what its label says, and where it sits',
       'Follow the arrow’s actual direction and ignore the label',
@@ -1764,6 +1789,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次猜完会告诉你偏大还是偏小，用二分法收窄范围',
       '7 次内猜中算通关；次数用尽就失败'
     ],
+    tr: ['Gizli sayı 1 ile 100 arasındadır, 7 hakkın var', 'Her tahminden sonra büyük mü küçük mü söylenir, aralığı ikiye bölerek daralt', '7 hakkın içinde bilirsen başarılı olursun; haklar biterse başarısız olursun'],
     en: [
       'A secret number sits between 1 and 100 and you get 7 guesses',
       'After each guess you learn whether you went too high or too low — narrow it like a binary search',
@@ -1821,6 +1847,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '答对加分、答错扣时间，节奏越快分越高',
       '拿到 100 分算过关'
     ],
+    tr: ['Zaman sınırlı zihinsel aritmetik hızlı cevap, bir soru ardına (süre zorluğa göre değişir)', 'Doğru cevap puan ekler, yanlış cevap süre düşer, tempo ne kadar hızlıysa puan o kadar yüksek', '100 puana ulaşmak geçmek sayılır'],
     en: [
       'Rapid-fire mental arithmetic against the clock; the time limit scales with difficulty',
       'Right answers score, wrong ones cost time — the faster you go the higher you climb',
@@ -1878,6 +1905,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '挑出结果正好等于目标值的那个式子',
       '普通档：6 题答对 5 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Sana üç sayı ve bir hedef değer verilir | Aşağıda 4 işlem vardır | Sonucu hedef değere tam eşit olan işlemi seç | Normal zorluk: 6 sorudan 5\'ini doğru yaparsan geçersin; soru sayısı ve geçme sınırı zorluğa göre değişir'],
     en: [
       'You get three numbers and a target value, plus four expressions below',
       'Pick the expression whose result is exactly the target',
@@ -1935,6 +1963,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '限时作答，答得越快题数越多（时限随难度变化）',
       '答对足够多题即通关（题数与时限随难度变化）；时间归零就失败'
     ],
+    tr: ['Eşitlikte bir + − × ÷ eksik, onu doğru seç | Zaman sınırıyla cevapla, ne kadar hızlıysan o kadar çok soru (süre zorluğa göre değişir) | Yeterince doğru cevap verirsen geçersin (soru sayısı ve süre zorluğa göre değişir); süre sıfırlanırsa başarısız olursun'],
     en: [
       'An equation is missing one of + − × ÷ — pick the one that makes it true',
       'Answer against the clock — the faster you go the more questions you see (the time limit scales with difficulty)',
@@ -1992,6 +2021,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '轮数随难度变化（普通 6 轮），每两轮位数加长一位',
       '普通档：答对 5 轮以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Sayılar birer birer yanıp söner, bitince hafızadan ters sırayla tıklarsın (normalde 1 2 3, sen 3 2 1 tıklarsın)', 'Tur sayısı zorluğa göre değişir (normal 6 tur), her iki turda bir basamak sayısı bir artar', 'Normal seviye: 5 turdan fazla doğru cevap başarılı sayılır; soru sayısı ve başarı çizgisi zorluğa göre değişir'],
     en: [
       'Digits flash one after another; afterwards tap them back in reverse order (1 2 3 becomes 3 2 1)',
       'The number of rounds scales with difficulty (6 on Normal); one more digit is added every two rounds',
@@ -2106,6 +2136,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后碗开始洗牌，停下来后点出球的位置',
       '连中本档关数（4 / 5 / 7 关）算通关，每过一关多洗 2 次'
     ],
+    tr: ['Önce topun hangi kâsenin altında olduğunu gör | Sonra kâseler karışmaya başlar, durunca topun yerini işaretle | Üst üste bu seviyedeki tur sayısını (4 / 5 / 7 tur) bilirsen geçersin, her tur geçtikçe 2 kez daha fazla karıştırılır'],
     en: [
       'First watch which cup the ball is under',
       'Then the cups shuffle; when they stop, tap where the ball is',
@@ -2220,6 +2251,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一个数、再点另一个数、最后点运算符，两个数就合并成一个结果',
       '每一局都穷举校验过，保证一定有解'
     ],
+    tr: ['Başlangıçta sana 4 sayı verilir, ＋ − × ÷ kullanarak hepsini kullanıp 24 elde et | Bir sayıya, sonra diğerine, en son operatöre dokun, iki sayı bir sonuca birleşir | Her turda tüm olasılıklar doğrulanmıştır, çözümün kesin olduğu garanti edilir'],
     en: [
       'You get four numbers — combine all of them with + − × ÷ to reach exactly 24',
       'Tap one number, then another, then an operator, and the two merge into one result',
@@ -2277,6 +2309,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '电脑会用启发式评分：能成五就直接赢，你要成五就先堵',
       '谁先连成五颗谁赢'
     ],
+    tr: ['11×11 / 15×15 / 20×20 boyutunda tahta, zorluğa göre değişir; sen siyah taşlarla başlarsın, hedef beş taşı yatay, dikey veya çapraz olarak sıraya dizmektir', 'Bilgisayar sezgisel puanlama kullanır: beş yapabiliyorsa direkt kazanır, sen beş yapacaksan önce seni engeller', 'Kim önce beş taşı sıralarsa kazanır'],
     en: [
       'The board is 11×11 / 15×15 / 20×20 depending on difficulty; you play black and move first — line up five in a row, any direction',
       'The computer scores heuristically: it wins immediately if it can, and blocks you if you can',
@@ -2448,6 +2481,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '最后一颗落进自己的库，就能再来一次',
       '最后一颗落进自己的空坑，就把对家正对那个坑的石子一起收走'
     ],
+    tr: ['Sıra sana geldiğinde kendi çukurlarından birini seç, içindeki taşları tek tek sonraki çukurlara dağıt (rakibin hazinesini atla).', 'Son taş kendi haznesine düşerse, bir kez daha oynayabilirsin.', 'Son taş kendi boş çukuruna düştüğünde, karşıdakinin tam karşısındaki çukurdaki taşları da birlikte topla.'],
     en: [
       'On your turn pick one of your pits and sow its stones one by one into the following pits, skipping your opponent’s store',
       'If the last stone lands in your own store, you get another turn',
@@ -2904,6 +2938,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '跳过去之后，被跳过的那颗棋子就拿掉',
       '全盘没有任何可跳的走法时结算；只剩 1 颗算通关'
     ],
+    tr: ['Bir taş seçmek için dokun, sonra aynı düz çizgide bir kare boşlukta olan yere dokun.', 'Atladıktan sonra, atlanan taş oyun dışı kalır.', 'Tüm tahtada atlanacak hamle kalmadığında sonuçlanır; sadece 1 taş kaldığında tur geçilmiş sayılır.'],
     en: [
       'Tap a peg to select it, then tap an empty hole two steps away in the same line',
       'The peg hops over the peg next to it, and the peg it hopped over is removed',
@@ -3075,6 +3110,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '吃到食物身体就变长一格',
       '吃满目标个数的食物算通关；撞墙或咬到自己就结束'
     ],
+    tr: ['Yılan her 200ms\'de bir kare otomatik ilerler, tahtayı kaydırarak veya ok tuşlarına basarak yön değiştirin.', 'Yemek yediğinde vücudun bir birim uzar.', 'Hedeflenen sayıda yiyeceği yiyerek turu tamamla; duvara çarparsan veya kendini ısırırsan oyun biter.'],
     en: [
       'The snake advances one cell every 200 ms — swipe the board or tap an arrow to turn',
       'Eating food makes it one segment longer',
@@ -3722,6 +3758,7 @@ export const HOW_TO: Record<string, HowTo> = {
   },
   'curb_kiss': {
     zh: ['按住蓄力，松手后小车按初速度滑行、摩擦减速直到停下', '赛道末端有多条得分带，越靠后分越高（50/100/200/300）', '最后一条带外沿是悬崖线：停在红线外本回合 0 分；没到第一条带只有 10 分', '一局 5 回合累计总分；距红线越近越刺激'],
+    tr: ['Basılı tutarak güç topla, bırakınca araba ilk hızla kayar ve sürtünme ile yavaşlayıp durur', 'Pistin sonunda birden fazla puan şeridi var, geridekiler daha yüksek puan (50/100/200/300)', 'Son şeridin dış kenarı uçurum çizgisi: kırmızı çizginin dışında durursan bu tur 0 puan; ilk şeride ulaşamazsan sadece 10 puan', 'Bir oyun 5 tur toplam puan; kırmızı çizgiye ne kadar yakınsan o kadar heyecanlı'],
     en: ['Hold to charge; on release the car glides and friction slows it to a stop', 'Score bands near the end are worth more (50/100/200/300)', 'Past the last band is the cliff: 0 points; before the first band only 10', 'Five rounds per run; the closer to the line, the better'],
     de: ['Halten zum Laden; beim Loslassen gleitet das Auto und bremst bis zum Stillstand', 'Die Zonen am Ende sind mehr wert (50/100/200/300)', 'Hinter der letzten Zone ist die Klippe: 0 Punkte; vor der ersten nur 10', 'Fünf Runden pro Lauf; je näher an der Linie, desto besser'],
     fr: ['Maintenez pour charger ; au relâchement la voiture glisse et s’arrête', 'Les zones près de la fin valent plus (50/100/200/300)', 'Au-delà de la dernière zone : 0 point ; avant la première : 10', 'Cinq manches par partie ; plus près de la ligne, mieux c’est'],
@@ -3735,6 +3772,7 @@ export const HOW_TO: Record<string, HowTo> = {
   },
   'pentago': {
     zh: ['6×6 棋盘分四个 3×3 象限；每回合先落一子，再转一个象限 90°（必须转）', '旋转顺时针/逆时针都行；旋转会同时改变双方棋子位置', '两步都完成后判五连（横/竖/斜 ≥5）；只有行动方成五即胜', '若旋转后双方都成五，行动方胜；棋盘下满无人五连为和局'],
+    tr: ['6×6 tahta dört adet 3×3 çeyreğe bölünmüştür; her turda önce bir taş koyulur, sonra bir çeyrek 90° döndürülür (döndürmek zorunludur)', 'Döndürme saat yönünde veya tersi olabilir; döndürme her iki tarafın taşlarının konumunu da değiştirir', 'Her iki adım tamamlandıktan sonra beşli kontrol edilir (yatay/dikey/çapraz ≥5); sadece hamle yapan taraf beş yaparsa kazanır', 'Döndürme sonrası her iki taraf da beş yaparsa hamle yapan kazanır; tahta dolup kimse beş yapamazsa berabere'],
     en: ['6×6 board in four 3×3 quadrants; each turn place a marble, then rotate one quadrant 90° (mandatory)', 'Rotate clockwise or counter-clockwise; rotation moves both sides’ marbles', 'Check five-in-a-row after both steps; only the mover’s five wins', 'If both have five after rotation, the mover wins; full board without five = draw'],
     de: ['6×6-Brett, vier 3×3-Quadranten; pro Zug setzen, dann einen Quadranten 90° drehen (Pflicht)', 'Drehen im oder gegen den Uhrzeigersinn; beide Seiten bewegen sich mit', 'Nach beiden Schritten Fünferlinie prüfen; nur die eigene Fünf gewinnt', 'Haben beide eine Fünf, gewinnt der Ziehende; volles Brett ohne Fünf = Remis'],
     fr: ['Plateau 6×6 en quatre quadrants 3×3 ; chaque tour poser puis tourner un quadrant de 90° (obligatoire)', 'Rotation horaire ou anti-horaire ; les deux camps bougent', 'Vérifier l’alignement de cinq après les deux étapes ; seul le cinq du joueur compte', 'Si les deux ont cinq, le joueur actif gagne ; plateau plein sans cinq = nul'],
@@ -3761,6 +3799,7 @@ export const HOW_TO: Record<string, HowTo> = {
   },
   'nine_morris': {
     zh: ['24 个点、每方 9 子；先轮流落子，再沿相邻线走子', '成三（三子一线）立刻吃对方 1 子；对方所有子都在三连里才可拆三连', '一方只剩 3 子时可飞到任意空点，叫“飞子”', '把对方打到不足三子或无路可走即胜；连续 50 手无吃子为和局'],
+    tr: ['24 nokta, her tarafta 9 taş', 'Önce sırayla taş koyulur, sonra komşu çizgiler boyunca taş hareket ettirilir', 'Üçleme (üç taş aynı çizgide) yapılınca hemen rakibin 1 taşı alınır; rakibin tüm taşları üçlemedeyse üçleme bozulabilir', 'Bir taraf sadece 3 taşa kalırsa boş herhangi bir noktaya uçabilir, buna "uçan taş" denir', 'Rakibi 3 taştan aza indirgemek veya hamlesiz bırakmak kazanır; art arda 50 hamle taş alınmazsa berabere'],
     en: ['24 points, 9 pieces each; place all first, then move along lines', 'Three in a line (mill) captures one enemy; only if all enemy pieces are in mills may you break one', 'With only 3 pieces you may fly to any empty point', 'Win by reducing the rival below 3 pieces or blocking all moves; 50 moves without capture = draw'],
     de: ['24 Punkte, je 9 Steine; erst setzen, dann entlang der Linien ziehen', 'Drei in einer Reihe (Mühle) schlägt einen Gegner; erst wenn alle Gegner in Mühlen stehen, darf eine Mühle gebrochen werden', 'Mit nur 3 Steinen darf man fliegen', 'Sieg bei unter 3 Gegnersteinen oder blockierten Zügen; 50 Züge ohne Schlag = Remis'],
     fr: ['24 points, 9 pions chacun ; on place puis on se déplace le long des lignes', 'Un alignement de trois (moulin) capture un pion ; on ne casse un moulin que si tous les pions adverses sont en moulin', 'Avec 3 pions, on peut voler vers n’importe quel point vide', 'Gagnez en réduisant l’adversaire à moins de 3 pions ou en le bloquant ; 50 coups sans capture = nul'],
@@ -3779,6 +3818,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '推潮：整行平移一格，只有被推出一侧为空才合法；推潮不触发重力，棋子可悬空',
       '行动后立刻判四连：只有你成四你胜；把对手推成四算你输；双方同时四连和局'
     ],
+    tr: ['7×7 tahta, kırmızı başlar sarı sonra oynar; her turda bir taş koy veya bir satırı it', 'Taş koy: bir sütun seç, taş o sütundaki en alttaki boş kareye düşer', 'İtme: tüm satırı bir kare kaydır, yalnızca itilen taraftaki kare boşsa geçerlidir; itme yerçekimini tetiklemez, taşlar havada kalabilir', 'Hamleden hemen sonra dörtlü kontrolü: yalnızca senin dörtlün olursa kazanırsın; rakibini dörtlü yaparsan kaybedersin; ikiniz de aynı anda dörtlü yaparsanız berabere'],
     en: [
       '7×7 board, red first; each turn drop a piece or push a row',
       'Drop: choose a column, the piece falls to its lowest empty cell',
@@ -3847,6 +3887,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点节点前进；走错可撤销，换一题会生成新图',
       '走完全部边即通关，分数按边数计算'
     ],
+    tr: ['Tahta bir ızgara grafiğidir, kenarlar rastgele oluşturulur ve tek çizgide tamamlanabilen bir yolun var olduğu garantilidir', 'Vurgulanan başlangıç noktasından yola çıkılır, yalnızca komşu ve daha önce geçilmemiş kenarlardan ilerlenir', 'Düğümden düğüme ilerlenir; hata yapılırsa geri alınabilir, soru değiştirilirse yeni bir grafik oluşturulur', 'Tüm kenarlar geçildiğinde tur tamamlanır, puan kenar sayısına göre hesaplanır'],
     en: [
       'The board is a grid graph whose edges always hide a one-stroke path',
       'Start from the highlighted node; move only along unused edges',
@@ -3916,6 +3957,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '分数 = 关卡 + 剩余时间，越往后越快',
       '每局随机变体：标准 / 疾风 / 铁人 / 富饶'
     ],
+    tr: ['Tek oyun sonuna kadar: tepki hedefi, hafıza dizisi, hızlı hesap üç tur dönüşümlü', 'Her turda süre sınırı; başarıda güçlendirme seç: kalkan / yavaşlat / tur atla', 'Başarısızlıkta kalkan varsa tekrar dene, yoksa koşu biter; 10 turu tamamlarsa zafer', 'Puan = tur + kalan süre, ilerledikçe hızlanır', 'Her oyunda rastgele varyant: standart / rüzgar / demir / zengin'],
     en: [
       'One run: reflex targets, memory sequences and quick math rotate',
       'Each stage is timed; clear it to pick an upgrade: shield, slow, skip',
@@ -4074,6 +4116,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '有吃子必须吃，且必须选吃子最多的走法',
       '兵到底线升王，王可沿斜线任意距离走/吃；吃光或困死对方即胜'
     ],
+    tr: ['Sen beyazla başlarsın: kendi taşına, sonra mavi noktaya tıkla', 'Piyon çapraz bir kare ileri gider; taş alırken ileri veya geri zıplayabilir', 'Taş almak zorunludur ve en çok taş alan hamle seçilmelidir', 'Piyon son sıraya ulaşınca vezir olur, vezir çaprazda istenilen mesafe gider/taş alır; tüm taşları yok et veya rakibi kilitle, kazanırsın'],
     en: [
       'You play white: tap a piece, then a blue dot',
       'Men move one step diagonally forward; captures jump forward or backward',
@@ -4142,6 +4185,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只有鼠能下水；鼠在水里不能吃岸上的子',
       '狮/虎可跳过河（河里有鼠则不能跳）；进对方兽穴即胜'
     ],
+    tr: ['Kırmızı ile başlarsın: kendi hayvanına tıkla, sonra mavi noktaya tıkla', 'Büyük küçüğü yer, aynı seviye birbirini yer; fare fili yiyebilir, fil fareyi yiyemez', 'Sadece fare suya girebilir; fare sudayken kıyıdaki taşları yiyemez', 'Aslan/kaplan nehri atlayabilir (nehirde fare varsa atlayamaz); rakibin inine girersen kazanırsın'],
     en: [
       'You play red: tap a beast, then a blue dot',
       'Higher rank captures lower; rat beats elephant but not vice versa',
@@ -4210,6 +4254,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '王车易位：王与车都未动、中间无子且王不经过被攻击格',
       '兵到底线可升变；被将军必须应将，将死即胜'
     ],
+    tr: ['Sen beyazla başlarsın: kendi taşına dokun, sonra mavi noktaya taşı | At L şeklinde, fil çapraz, kale düz, vezir ikisi de, şah bir kare gider | Rok: şah ve kale hiç oynamamış, arada taş yok ve şah saldırılan kareden geçmiyor | Piyon son sıraya ulaşınca terfi eder; şah çekilince savunmak zorunlu, mat olunca kazanırsın'],
     en: [
       'You play white: tap a piece, then a blue dot',
       'Knight jumps, bishops go diagonal, rooks straight, queens both, kings one step',
@@ -4277,6 +4322,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '必须能夹住对方的子才能落，无处可下就自动跳过',
       '双方都无处可下（或棋盘下满）时数子，黑多算通关'
     ],
+    tr: ['Sen siyahla başlarsın, taş koyduğunda aynı hatta sıkıştırılan tüm beyaz taşlar siyaha döner', 'Rakibin taşını sıkıştırabiliyorsan taş koyabilirsin, oynayacak yer yoksa otomatik geçilir', 'İki taraf da oynayamazsa (veya tahta dolarsa) taşlar sayılır, siyah fazlaysa tur geçilir'],
     en: [
       'You play black and move first; a move flips every white piece caught in a line between yours',
       'You may only play where you trap something — if you have no legal move, you pass',
@@ -4334,6 +4380,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每个粗线宫里的数字也不能重复',
       '点空格选中再点下方数字填入，点「✕」擦除；失误满 5 次就失败'
     ],
+    tr: ['Izgara zorluğa göre 4×4 / 6×6 / 8×8; her satır ve her sütunda 1~N sayıları bir kez görünmeli ve tekrar etmemeli', 'Her kalın çizgili kutuda da sayılar tekrar edemez', 'Boş hücreyi seçip alttaki sayıya dokunarak doldurun, «✕» ile silin; 5 hata yaparsanız oyun biter'],
     en: [
       'The grid is 4×4 / 6×6 / 8×8 depending on difficulty; every row and column must contain 1–N with no repeats',
       'Each thick-lined box must also contain the digits without repeats',
@@ -4391,6 +4438,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '用屏幕键盘输入后点 ⏎ 提交',
       '绿色 = 字母和位置都对，黄色 = 字母对但位置错，灰色 = 这个词里没有它'
     ],
+    tr: ['5 harfli bir İngilizce kelime tahmin et, toplam 5 hakkın var', 'Ekran klavyesiyle yazıp ⏎ tuşuna basarak gönder', 'Yeşil = harf ve konum doğru, sarı = harf doğru ama konum yanlış, gri = bu kelimede yok', 'Her tahminden sonra renkler ipucu verir, 5 denemede kelimeyi bulmaya çalış'],
     en: [
       'Guess a five-letter English word, with five tries in total',
       'Type it on the on-screen keyboard and press ⏎',
@@ -4448,6 +4496,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点错会闪红，用时会被记录',
       '点完最后一个数算通关'
     ],
+    tr: ['1\'den 25\'e kadar karışık sayılar bir karede dizilidir | 1\'den 25\'e sırayla tıklamalısın | Yanlış tıklarsan kırmızı yanıp söner, süre kaydedilir | Son sayıya tıklayınca tur tamamlanır'],
     en: [
       'The numbers 1–25 are scattered across a grid; tap them in order from 1 to 25',
       'A wrong tap flashes red, and your time is recorded',
@@ -4505,6 +4554,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每过一关，序列就加长一位',
       '按错一次就失败；撑到第 12 关算通关'
     ],
+    tr: ['Dört renk bloğu sırayla yanar, sen de aynı sırayla geri tıklamalısın', 'Her geçilen turda dizi bir adım uzar', 'Bir kez yanlış basarsan başarısız olursun; 12. tura kadar dayanırsan oyunu geçersin'],
     en: [
       'Four coloured pads light up one after another — tap them back in the same order',
       'Each round you pass adds one more step to the sequence',
@@ -4562,6 +4612,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '空出来的列只能放 K',
       '52 张牌全部进基础堆算通关；没牌可翻又无处可放就失败'
     ],
+    tr: ['7 sütunlu kart destesi «renkleri zıt, sayıları azalan» şekilde dizilir', 'Boşalan sütuna sadece K konabilir', '52 kartın tamamı temel destelere girerse oyun kazanılır; açılacak kart kalmaz ve yer bulunamazsa kaybedilir'],
     en: [
       'The seven columns build down in alternating colours',
       'Only a King may move into an empty column',
@@ -4676,6 +4727,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点第 k 颗石子 = 从这一堆拿走 k 颗',
       '谁拿走最后一颗谁就输 —— 让 AI 拿走最后一颗算通关'
     ],
+    tr: ['3 taş yığını: sırasıyla 3, 5, 7 taş', 'sırayla herhangi bir yığından istediğiniz kadar taş alın', 'k. taşa dokunmak = o yığından k taş almak', 'son taşı alan kaybeder — AI’ın son taşı alması = geçiş'],
     en: [
       'Three piles of 3, 5 and 7 stones; take turns removing any number from any single pile',
       'Tapping the k-th stone takes k stones from that pile',
@@ -4733,6 +4785,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '题数随难度变化（普通 8 题）',
       '答对 6 题以上算通关'
     ],
+    tr: ['Bir IPA sembolü verilir, 4 kelimeden doğru olanı seç | Soru sayısı zorluğa göre değişir (normal 8 soru) | 6 sorudan fazlasını doğru bilmek geçiş sayılır'],
     en: [
       'You are shown a phonetic transcription — pick the matching word from four',
       'The number of questions scales with difficulty (8 on Normal)',
@@ -4790,6 +4843,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '找到最小的未划掉数 p（它就是素数），把从 p² 起的倍数一个个划掉',
       'p² 超过 100 就收工；筛完算通关，积分按找出的素数个数给'
     ],
+    tr: ['En küçük işaretlenmemiş sayıyı bul (o asaldır), p²\'den başlayarak katlarını tek tek sil', 'p² 100\'ü geçince iş biter; eleme tamamlanınca seviye geçilir, puan bulunan asal sayı adedine göre verilir', 'Eratosthenes eleğinin asalları nasıl ayıkladığını izle'],
     en: [
       'Watch the Sieve of Eratosthenes uncover the primes',
       'Find the smallest unmarked number p (that is a prime), then cross out its multiples from p² upward',
@@ -4847,6 +4901,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '吃到食物身体变长',
       '长到 8 节算通关；撞墙或咬到自己就失败'
     ],
+    tr: ['3 kat × 4×4 toplam 48 hücreli 3D kutu, yukarı/aşağı/sağ/sol hareket + "kat çık / kat in" tuşları', 'Yemek yiyince vücut uzar', '8 bölüme ulaşınca seviye geçilir; duvara çarpınca veya kendini ısırınca oyun biter'],
     en: [
       'A 3D box of 3 layers × 4×4 (48 cells); move with up/down/left/right plus two extra keys to rise or drop a layer',
       'Eating food makes you longer',
@@ -4904,6 +4959,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '自动或单步播放每一次「比较」与「交换」—— 橙色是正在比，绿色是已排好',
       '整列排好算通关；比较和交换次数越少分越高'
     ],
+    tr: ['12 rastgele yükseklikte sütun, bir algoritma seç (Kabarcık / Ekleme / Seçim / Hızlı)', 'Her "karşılaştırma" ve "takas" otomatik veya adım adım oynatılır — turuncu karşılaştırılıyor, yeşil sıralanmış', 'Tüm sütun sıralanınca tur tamamlanır; karşılaştırma ve takas sayısı ne kadar azsa puan o kadar yüksek'],
     en: [
       'Twelve bars of random height — pick an algorithm (bubble, insertion, selection or quick)',
       'Play back each comparison and swap, automatically or step by step; orange is being compared, green is sorted',
@@ -4961,6 +5017,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '可以整段搬「点数递减」的正面牌，放到比它大一点的牌上；空列能放任意牌',
       '集齐 K→A 一整组就自动收走；收满本档组数算通关'
     ],
+    tr: ['8 deste maça A~K toplam 104 kart, 10 sütuna dizilir', '"sayı değeri azalan" açık kartları bir bütün olarak taşıyabilirsin, kendisinden bir büyük kartın üstüne koy; boş sütuna herhangi bir kart konabilir', 'K→A tam bir set toplanınca otomatik kaldırılır; bu seviyedeki set sayısını tamamlarsan geçersin'],
     en: [
       'Eight decks of spades, A to K, 104 cards laid out in 10 columns',
       'Move any run of descending face-up cards onto one rank higher; an empty column takes anything',
@@ -5018,6 +5075,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '两盏灯不能互相照到（中间必须有墙挡着）',
       '墙上的数字 = 紧挨着它的灯数，必须刚好相等；所有空格都被照亮、数字全满足算通关，违规满 8 次失败'
     ],
+    tr: ['Lamba bulunduğu hücreyi ve yukarı/aşağı/sağ/sol yönlerde duvara çarpana kadar aydınlatır', 'İki lamba birbirini göremez (aralarında mutlaka duvar olmalı)', 'Duvardaki sayı = hemen yanındaki lamba sayısı, tam olarak eşit olmalı; tüm boş hücreler aydınlanıp tüm sayılar sağlanırsa tur geçilir, 8 kez kural ihlali yapılırsa başarısız olunur'],
     en: [
       'A lamp lights its own cell and shines straight up, down, left and right until a black wall blocks it',
       'Two lamps may never see each other — a wall must sit between them',
@@ -5360,6 +5418,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '还要满足格与格之间标出的不等号',
       '填满且行列不重复、所有不等号成立算通关；步数用尽就失败'
     ],
+    tr: ['5×5 her satır ve her sütuna 1~5 yazılacak ve tekrar etmeyecek.', 'Ayrıca kutular arasında belirtilen eşitsizlik işaretlerini de sağlamalıdır.', 'Tabloyu doldurup satır ve sütunlarda tekrar olmaması ve tüm eşitsizlik işaretlerinin sağlanmasıyla geçilir; hamleler biterse kaybedilir.'],
     en: [
       'A 5×5 grid where every row and column holds 1–5 with no repeats',
       'The inequality signs between cells must hold as well',
@@ -5474,6 +5533,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '黑格之间不能上下左右相邻；所有白格必须连成一片',
       '一行或一列里连续的白格不能跨越两条以上分区边界'
     ],
+    tr: ['Bazı hücreleri karalayın: her bölgedeki siyah hücre sayısı köşede yazan sayıya eşit olmalıdır.', 'Siyah hücreler birbirine üst, alt, sağ veya sol komşu olamaz; tüm beyaz hücreler tek bir parça halinde bağlı olmalıdır.', 'Bir satır veya sütundaki ardışık beyaz kareler, ikiden fazla bölge sınırını geçemez.'],
     en: [
       'Blacken some cells so that each region holds exactly the number of black cells shown in its corner',
       'Black cells may not touch edge-to-edge, and all white cells must stay connected',
@@ -5531,6 +5591,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '涂黑的格子不能上下左右相邻',
       '所有没涂黑的格子要连成一片；三条全满足算通关'
     ],
+    tr: ['Bazı hücreleri karalayın, öyle ki her satır ve her sütunda karalanmamış sayılar tekrar etmesin.', 'Siyah boyalı hücreler yukarı, aşağı, sağ ve sol yönlerde birbirine komşu olamaz.', 'Tüm boyanmamış kareler tek parça olmalı; üç koşulun tamamı sağlanırsa geçilir.'],
     en: [
       'Blacken cells so that the unblackened numbers in every row and column never repeat',
       'Black cells may not touch edge-to-edge',
@@ -5759,6 +5820,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一个方块选中，再点方向键把它推进相邻的空格（一次一格）',
       '曹操的左上角走到最底部中央那格算通关；步数超过上限就失败'
     ],
+    tr: ['Klasik "Heng Dao Li Ma" düzeni: Cao Cao 2×2 üst ortada, dört general dikey olarak iki yanda, Guan Yu yatay ortada, dört asker altta | Bir kareye tıklayıp seçin, sonra ok tuşuyla boş komşu kareye itin (her seferinde bir kare) | Cao Cao\'nun sol üst köşesi en alt orta kareye ulaşırsa geçilir; hamle sayısı limiti aşarsa başarısız'],
     en: [
       'The classic Klotski layout: the 2×2 Cao Cao sits top-centre, four generals stand upright on the sides, Guan Yu lies across the middle, four soldiers guard the bottom',
       'Tap a block to select it, then press a direction key to slide it into the neighbouring empty space, one step at a time',
@@ -5816,6 +5878,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '数字 = 从这个格子朝上下左右看出去能看见的黑格数（视线撞到第一个黑格就停）',
       '两个黑格不能上下左右相邻，而且所有白格必须连成一片'
     ],
+    tr: ['Her kare siyaha boyanabilir veya boş bırakılabilir; sayı içeren kareler kesinlikle beyazdır | Sayı = bu kareden yukarı, aşağı, sol ve sağa bakıldığında görülen siyah kare sayısı (görüş ilk siyah kareye çarpınca durur) | İki siyah kare yan yana (dikey veya yatay) olamaz ve tüm beyaz kareler bağlantılı olmalıdır'],
     en: [
       'Blacken or leave each cell blank; any cell with a number is always white',
       'The number counts the black cells visible from that cell in all four directions, stopping at the first black one',
@@ -5873,6 +5936,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每艘船都必须被至少一座灯塔照到（灯光沿上下左右直射，遇礁石被挡）',
       '两座灯塔不能互相照到；船全亮且灯塔互不照算通关'
     ],
+    tr: ['Deniz yüzeyinde kayalar 🪨 ve gemiler 🚢 dağılmıştır; boş su karelerine deniz feneri 💡 yerleştirin | Her gemi en az bir deniz feneri tarafından aydınlatılmalıdır (ışık yukarı, aşağı, sol ve sağa düz gider, kayaya çarpınca durur) | İki deniz feneri birbirini aydınlatamaz; tüm gemiler aydınlanmış ve fenerler birbirini aydınlatmıyorsa geçilir'],
     en: [
       'Reefs 🪨 and ships 🚢 dot the sea — place lighthouses 💡 in the empty water cells',
       'Every ship must be lit by at least one lighthouse, whose beam runs straight until a reef blocks it',
@@ -6158,6 +6222,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '其余格子涂黑，全部黑格要连成一整片墙',
       '墙里不能出现 2×2 的整块黑格；不可逆的错手满 3 次就失败'
     ],
+    tr: ['Her rakam bir "ada"dır ve adanın hücre sayısı tam olarak o rakama eşit olmalıdır.', 'Kalan hücreler siyaha boyanacak ve tüm siyah hücreler tek bir duvar oluşturacak şekilde birbirine bağlanmalı.', 'Duvarda 2×2 boyutunda tamamen siyah bir blok bulunamaz; geri alınamaz hatalar 3 kez olursa başarısız olursun.'],
     en: [
       'Each number seeds an island whose size must equal that number exactly',
       'Every other cell is blackened, and all black cells must form one connected wall',
@@ -6671,6 +6736,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点相邻的格子一步步移动',
       '走到终点算通关；步数超过上限就失败'
     ],
+    tr: ['7×7 labirent, sol üst köşeden sağ alt köşeye git | Komşu hücrelere dokunarak adım adım ilerle | Bitişe ulaşmak geçiş sayılır; adım sayısı limiti aşarsa başarısız olursun'],
     en: [
       'A 7×7 maze — travel from the top-left corner to the bottom-right',
       'Tap neighbouring cells to step along',
@@ -6728,6 +6794,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把每一组的两端用线连起来',
       '线不许共用格子（不能交叉），4 组全部连通算通关'
     ],
+    tr: ['5×5\'lik tahtada 4 grup aynı renk uç nokta var', 'Her grubun iki ucunu bir çizgiyle birleştir', 'Çizgiler aynı kareyi paylaşamaz (kesişemez), 4 grubun tamamı bağlanırsa tur tamamlanır'],
     en: [
       'Four pairs of matching endpoints sit on a 5×5 board',
       'Connect each pair with a line',
@@ -6785,6 +6852,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '目标是把所有接口都对接上',
       '所有开口两两对接、水不漏算通关；步数用完就失败'
     ],
+    tr: ['5×5\'lik boru hattı, kareye tıklayınca 90° döner', 'Amaç tüm bağlantı noktalarını eşleştirmek', 'Tüm açıklıklar çift çift birleşir, su sızmazsa geçilir; adım biterse başarısız olunur'],
     en: [
       'A 5×5 pipe grid — tapping a cell rotates it 90°',
       'Your goal is to join every connector',
@@ -6842,6 +6910,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '盘外的数字，是从那个方向看过去能看见的楼数（高的会挡住矮的）',
       '拉丁方成立且四边提示全对算通关；错手 5 次就失败'
     ],
+    tr: ['4×4\'lük bir tahta, her satır ve her sütuna 1~4 yazılmalı ve tekrar etmemeli', 'Tahtanın dışındaki sayılar, o yönden bakıldığında görülebilen bina sayısıdır (yüksek olan alçak olanı kapatır)', 'Latin karesi sağlanır ve dört kenardaki ipuçlarının tamamı doğruysa geçilir; 5 hatalı hamlede başarısız olunur'],
     en: [
       'A 4×4 grid where every row and column holds 1–4 with no repeats',
       'The numbers outside the grid count the buildings visible from that direction, since taller ones hide shorter ones',
@@ -6899,6 +6968,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点空格旁边的一块就能把它滑进空位',
       '1~8 依次归位算通关；步数用完就失败'
     ],
+    tr: ['3×3 sekiz bulmaca, 1~8 karışık dizilir, sağ alt köşe boş kalır', 'Boşluğun yanındaki bir taşa dokununca o taş boşluğa kayar', '1~8 sırayla yerine oturursa oyun kazanılır; hamleler biterse kaybedilir'],
     en: [
       'A 3×3 sliding puzzle with tiles 1–8 shuffled and the bottom-right corner empty',
       'Tap a tile next to the gap to slide it in',
@@ -6956,6 +7026,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每格里的数字 = 这一格四条边中被画上的边数',
       '线索全对且回路闭合、只有一个环算通关'
     ],
+    tr: ['5×5\'lik tahta, hücre kenarlarına çizgi çizerek kapalı bir döngü oluştur', 'Her hücredeki sayı = o hücrenin dört kenarından çizilen kenar sayısı', 'Tüm ipuçları doğru ve döngü kapalı, tek bir halka varsa geçilir'],
     en: [
       'Draw along cell edges on a 5×5 board to form one closed loop',
       'A number inside a cell says how many of its four edges carry a line',
@@ -7013,6 +7084,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '3×3 为一宫，每一宫里也要 1~9 各一次',
       '填满且行列宫都不冲突算通关'
     ],
+    tr: ['9×9 Sudoku, her satır ve sütunda 1~9 rakamları birer kez bulunmalı ve tekrar etmemeli', '3×3 bir kutu oluşturur, her kutuda da 1~9 rakamları birer kez yer almalı', 'Tüm hücreler doldurulup satır, sütun ve kutularda çakışma olmazsa oyun tamamlanır'],
     en: [
       'Classic 9×9 sudoku — every row and column must contain 1–9 exactly once',
       'Each 3×3 box must also hold 1–9 exactly once',
@@ -7070,6 +7142,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '路径上经过的数字会累加',
       '和正好等于目标算通关；超过目标就撑爆失败（数字全为正，只能回退）'
     ],
+    tr: ['4×4\'lük bir tahtada bir yılan var, baştan başlayarak komşu hücreler boyunca uzanır', 'Yol üzerinde geçilen sayılar birikir', 'Toplam tam olarak hedefe eşitse seviye geçilir; hedefi aşarsa patlar ve başarısız olur (tüm sayılar pozitiftir, sadece geri gidilebilir)'],
     en: [
       'A snake starts at its head on a 4×4 board and extends through neighbouring cells',
       'The numbers along its path add up as it grows',
@@ -7127,6 +7200,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点两个节点就能交换它们的位置',
       '把交叉数降到 0 算通关；步数用完还有交叉就失败'
     ],
+    tr: ['Altı düğüm bir sıra halinde dizilidir, arada birbirini kesen birçok çizgi vardır', 'İki düğüme tıklayarak yerlerini değiştirebilirsiniz', 'Kesişme sayısını 0’a indirirseniz seviye geçilir; hamleler bitip hâlâ kesişme varsa başarısız olursunuz'],
     en: [
       'Six nodes sit in a row with many lines crossing between them',
       'Tap two nodes to swap their positions',
@@ -7184,6 +7258,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每个数字格的八邻域里，黑格要按数字连成相应段数（比如「1 2」= 一段 1 格、隔开、再一段 2 格）',
       '黑格连成一片、不许出现 2×2 黑块、数字格本身不能涂黑；180 秒倒计时归零就失败'
     ],
+    tr: ['5×5\'lik bir tahta, bazı hücreleri siyaha boya', 'Her sayı hücresinin sekiz komşusunda, siyah hücreler sayıya göre ilgili parça sayısında bitişik olmalı (ör. «1 2» = 1 hücrelik bir parça, arayla, sonra 2 hücrelik bir parça)', 'Siyah hücreler tek bir bağlı alan oluşturmalı, 2×2 siyah blok yasak, sayı hücreleri boyanamaz; 180 saniyelik geri sayım sıfıra ulaşırsa kaybedersin'],
     en: [
       'Blacken some cells on a 5×5 board',
       'Around each clue cell the black cells must form runs matching its digits (so “1 2” means a run of one, a gap, then a run of two)',
@@ -7298,6 +7373,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '帐篷之间不能相邻 —— 上下左右和斜角都不行',
       '行列边上的数字是该行/该列的帐篷总数；全部满足算通关，违规摆放 3 次就失败'
     ],
+    tr: ['6×6\'lık alanda, her ağacın yanına tam olarak bir çadır yerleştirilmeli', 'Çadırlar birbirine komşu olamaz — üst, alt, sağ, sol ve çapraz dahil', 'Kenarlardaki sayılar o satır/sütundaki toplam çadır sayısını gösterir; hepsi sağlanırsa tur geçilir, kural dışı yerleştirme 3 kez olursa başarısız olunur'],
     en: [
       'On a 6×6 board each tree needs exactly one tent beside it',
       'Tents may never touch, not even diagonally',
@@ -7355,6 +7431,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一根试管选中，再点另一根把最上面那层倒过去（同色或空管才收）',
       '每根试管都只剩一种颜色算通关；一步都走不动就失败'
     ],
+    tr: ['Tüpteki renkler katman katman dizilidir', 'Bir tüpe dokunarak seç, sonra diğerine dokunarak en üstteki katmanı aktar (aynı renk veya boş tüp ise kabul edilir)', 'Her tüpte yalnızca tek bir renk kalırsa bölüm tamamlanır; hiç hamle yapılamazsa başarısız olursun'],
     en: [
       'Test tubes hold layers of coloured liquid',
       'Tap a tube to select it, then tap another to pour the top layer across — only onto the same colour or an empty tube',
@@ -7412,6 +7489,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '带箭头的线索格不能取消，它告诉你那个方向上有几个黑格',
       '4 道题全部做成合法的环算通关'
     ],
+    tr: ['Beyaz kareye dokunup siyaha boya', 'Ok işaretli ipucu kareleri iptal edilemez, o yönde kaç siyah kare olduğunu söyler', '4 bulmacanın tamamını geçerli bir halka yaparak bitir', 'Geçiş için tüm kuralları uygula'],
     en: [
       'Tap white cells to blacken them',
       'Arrow clues cannot be cancelled — each tells how many black cells lie in that direction',
@@ -7469,6 +7547,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 4 个候选值里点出 x 的解',
       '普通档：一共 10 题，答对 7 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Ekranda bir bilinmeyenli bir denklem görünür, a·x + b = c biçiminde (eksi işareti de olabilir)', '4 aday değer arasından x\'in çözümüne tıkla', 'Normal seviye: toplam 10 soru, 7 veya daha fazlasını doğru yaparsan geçersin; soru sayısı ve geçme sınırı zorluğa göre değişir'],
     en: [
       'A one-variable linear equation appears, shaped like a·x + b = c (the sign may be a minus too)',
       'Solve for x and tap it among four candidates',
@@ -7583,6 +7662,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '右盘自己挑砝码 —— 点一下放上，再点一下拿回',
       '右盘砝码刚好等于物体重量就过关，连过本档关数（4 / 5 / 7 关）算通关；任何一关右盘超重，天平立刻翻，直接失败'
     ],
+    tr: ['Sol kefede tartılacak nesne var, ağırlığı zaten yazılıyor', 'Sağ kefeye kendi ağırlıklarını seç — bir kez tıkla koy, tekrar tıkla geri al', 'Sağ kefedeki ağırlıklar nesnenin ağırlığına tam eşit olursa geçersin, bu seviyedeki turları (4 / 5 / 7 tur) art arda geçersen oyunu tamamlarsın', 'Herhangi bir turda sağ kefe fazla ağır gelirse terazi anında devrilir, doğrudan başarısız olursun'],
     en: [
       'The object to weigh sits on the left pan with its weight shown',
       'Load the right pan with weights yourself — tap to add one, tap again to take it back',
@@ -7640,6 +7720,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '四选一作答；答对连击加分，答错扣 3 秒',
       '答对足够多题即通关（题数与时限随难度变化）；时间归零还没达标就失败'
     ],
+    tr: ['Ondalık, ikili, sekizli ve onaltılı sistemler arasında dönüşüm yap | Dört şıktan birini seç; doğru cevap seri bonusu verir, yanlış cevap 3 saniye kaybettirir | Yeterince doğru cevap verirsen seviyeyi geçersin (soru sayısı ve süre zorluğa göre değişir) | Süre sıfırlanırsa ve hedefe ulaşılamazsa oyun kaybedilir'],
     en: [
       'Convert between decimal and binary, octal or hexadecimal',
       'Pick one of four answers; right answers build a combo, wrong ones cost 3 seconds',
@@ -7697,6 +7778,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点亮 8 个位开关拼出它 —— 每个开关就是一个二进制位',
       '拼对自动进下一关；限时内拼对 6 关算通关（时限随难度变化）'
     ],
+    tr: ['Hedef sayıyı ver (ondalık 1~255)', '8 bit anahtarını yakarak onu oluştur — her anahtar bir ikili basamaktır', 'Doğru kurulursa otomatik olarak sonraki seviyeye geç; süre içinde 6 seviyeyi doğru kurarsan turu geçersin (süre zorluğa göre değişir)'],
     en: [
       'A target number appears, from 1 to 255 in decimal',
       'Light up the eight bit switches to build it — each switch is one binary digit',
@@ -7754,6 +7836,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '左边点一个、右边点一个，配对正确就锁定',
       '4 组全配对算通关；错满 3 次就失败'
     ],
+    tr: ['(a+b)ⁿ için sol sütunda 4 açılım terimi aᵏb^(n−k), sağ sütunda karışık 4 katsayı var', 'soldan birine, sağdan birine tıkla, eşleşme doğruysa kilitlenir', '4 grubun tamamı eşleşirse tur tamamlanır', '3 kez yanlış yaparsan başarısız olursun'],
     en: [
       'Given (a+b)ⁿ, the left column holds four expansion terms aᵏb^(n−k) and the right column their four coefficients, shuffled',
       'Tap one on each side — a correct pairing locks in',
@@ -7811,6 +7894,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '四选一作答；答对连击加分，答错扣 3 秒',
       '限时内答对 15 题算通关（时限随难度变化）；时间归零还没达标就失败'
     ],
+    tr: ['Toplama, çıkarma, çarpma ve bölme zihinden işlem, soru üstüne soru', 'Dört şıktan birini seçerek cevapla; doğru cevap seri bonusu, yanlış cevap 3 saniye kaybettirir', 'Süre içinde 15 soru doğru bilirsen geçersin (süre zorluğa göre değişir)', 'Süre sıfırlanıp hedefe ulaşamazsan başarısız olursun'],
     en: [
       'Mental arithmetic — add, subtract, multiply, divide — one question after another',
       'Pick one of four answers; right answers build a combo, wrong ones cost 3 seconds',
@@ -7868,6 +7952,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '规则很简单：偶数除以 2，奇数乘 3 加 1',
       '一路推到 1 算通关；错满 3 次就失败'
     ],
+    tr: ['Rastgele bir başlangıç noktasından yola çık, her adımda 4 adaydan doğru olan bir sonraki terimi seç', 'Kural basit: çift sayıyı 2’ye böl, tek sayıyı 3 ile çarpıp 1 ekle', '1’e ulaşana kadar devam et; bu seviyeyi geçmek demektir', '3 kez yanlış yaparsan oyun biter'],
     en: [
       'Start from a random number and pick the correct next term from four candidates each step',
       'The rule is simple: halve an even number, or triple an odd one and add 1',
@@ -7925,6 +8010,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '目标数显示在屏幕上方；中间结果会保留下来继续运算',
       '限时内解出 3 题以上算通关（时限随难度变化）'
     ],
+    tr: ['Bir sayıya dokun → bir operatöre dokun → başka bir sayıya dokun, adım adım hedef sayıyı hesapla', 'Hedef sayı ekranın üstünde gösterilir; ara sonuçlar korunup işleme devam edilir', 'Süre içinde 3’ten fazla soru çözersen geçersin (süre zorluğa göre değişir)'],
     en: [
       'Tap a number, then an operator, then another number — build your way to the target',
       'The target sits at the top of the screen, and intermediate results carry over for the next operation',
@@ -7982,6 +8068,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '给五个字母指派互不相同的数字，而且多位数首位不能是 0',
       '普通档：5 题里解出 4 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Bir dikey işlemde birkaç harf her biri bir rakamı temsil eder, aynı harf aynı rakamı temsil eder', 'Beş harfe birbirinden farklı rakamlar atanır ve çok basamaklı sayıların başı 0 olamaz', 'Normal seviye: 5 sorudan 4 veya daha fazlasını çözmek geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir'],
     en: [
       'In a column sum each letter stands for one digit, and the same letter is always the same digit',
       'Assign five distinct digits to the letters, keeping in mind a multi-digit number cannot start with 0',
@@ -8153,6 +8240,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要算出它的值，从 4 个候选里选一个',
       '普通档：注意是从上往下算：先算 b^c，再拿它当指数。8 题答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Ekranda bir kuvvet kulesi a^(b^c)', 'Değerini hesaplamak için 4 adaydan birini seç.', 'Normal seviye: Dikkat, yukarıdan aşağıya hesaplanır: önce b^c hesaplanır, sonra bu üs olarak kullanılır. 8 sorudan 6 veya daha fazlasını doğru cevaplamak geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir.'],
     en: [
       'A power tower a^(b^c) appears on screen',
       'Work out its value and pick from four candidates',
@@ -8210,6 +8298,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点出 n 的所有因数；踩到非因数就扣一条命',
       '3 条命内闯完 4 关算通关'
     ],
+    tr: ['Ekranda bir n sayısı var, altında 12 kutu aday sayı var.', 'n\'in tüm çarpanlarını göster; çarpan olmayana basarsan bir can kaybedersin.', '3 can içinde 4 bölümü bitirmek geçme sayılır'],
     en: [
       'A number n appears with twelve candidate values below it',
       'Tap every factor of n; touching a non-factor costs one life',
@@ -8381,6 +8470,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把它解成 x 的范围，四选一',
       '限时内答对 8 题算通关（时限随难度变化）；时间到还没达标就失败'
     ],
+    tr: ['Ekranda bir eşitsizlik ax + c ⋚ k görünür | Bunu x aralığına çöz, dört şıktan birini seç | Süre içinde 8 doğru cevap verirsen geçersin (süre zorluğa göre değişir); süre dolduğunda hedefe ulaşamazsan başarısız olursun', 'magic_squares: 3×3 sihirli karede 4 hücre boş bırakılmış, tepsiye dizilmiş sayılardan seçip doldur | Doldurduktan sonra sekiz çizgi (3 satır + 3 sütun + 2 köşegen) toplamlarının eşit olup olmadığı kontrol edilir | Süre içinde 3 turu geçersen başarılı olursun (süre zorluğa göre değişir); süre aşımı veya 4 kez hata yaparsan başarısız olursun', 'mental_abacus: Ekranda bir dizi sayı artı ve eksi işaretleriyle sıralanır (abaküs boncukları gibi) | Beş sayının ardışık toplama ve çıkarması, sonucu zihinden hesapla | Dört şıktan birini seç; süre içinde 8 doğru cevap verirsen geçersin (süre zorluğa göre değişir)'],
     en: [
       'An inequality ax + c ⋚ k appears',
       'Solve it into a range for x and pick one of four answers',
@@ -9065,6 +9155,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '选出它们的最小公分母（最小公倍数 = 两分母相乘 ÷ 最大公因数）',
       '普通档：四选一，选完会顺带显示通分结果；8 题答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['İki kesir verilir | En küçük ortak paydayı seçin (en küçük ortak kat = paydaların çarpımı ÷ en büyük ortak bölen) | Normal seviye: dört şıktan biri seçilir, seçim sonrası genişletilmiş sonuç gösterilir; 8 sorudan 6 veya daha fazlasını doğru yaparsanız geçersiniz; soru sayısı ve geçme çizgisi zorluğa göre değişir', 'Bir kesir verilir | Dört kesirden ona eşit olanı seçin (örneğin 1/2 ile 2/4) | Normal seviye: toplam 8 soru, 6 veya daha fazlasını doğru yaparsanız geçersiniz; soru sayısı ve geçme çizgisi zorluğa göre değişir', 'Soruda bir kesir verilir | O kesre göre aynı sayıda pizza dilimini işaretleyin, «Onayla» ile değerlendirilir | Soru sayısı zorluğa göre (kolay 4 / normal 6 / zor 8), geçme çizgisine (3 / 5 / 7) ulaşırsanız geçersiniz'],
     en: [
       'Two fractions appear',
       'Pick their least common denominator — the lcm, which is the two denominators multiplied and divided by their gcd',
@@ -9407,6 +9498,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每一行的第三个数，都是由前两个按同一个规律算出来的',
       '找出这个规律，补上缺的那格；限时内答对 8 题算通关（时限随难度变化）'
     ],
+    tr: ['3x3 bir sayı matrisi, bir hücresi boş bırakılmış | Her satırdaki üçüncü sayı, ilk iki sayıdan aynı kurala göre hesaplanır | Bu kuralı bulup eksik hücreyi doldur; süre içinde 8 soru doğru cevaplarsan geçersin (süre zorluğa göre değişir)', 'modüler saat aritmetiği: Saat yüzü bir noktayı gösteriyor | İleri veya geri belirli saatler kaydır, sonucun hangi saat noktasına denk geldiğini seç (mod 12\'ye göre) | Yeterince soru doğru cevaplarsan geçersin (soru sayısı ve süre zorluğa göre değişir); süre sıfırlanırsa başarısız olursun', 'sayı eşleştirme: Hedef sayı n, tahtada 1\'den n\'ye kadar her sayı iki kez görünür | Her seferinde iki hücre seç, toplamları n ise bir çift çıkarılır ve bu hücreler geçersiz olur | Tüm eşleştirmeleri bulursan geçersin; 3 kez yanlış seçim yaparsan başarısız olursun'],
     en: [
       'A 3×3 number grid with one cell removed',
       'In every row the third number comes from the first two by the same rule',
@@ -9521,6 +9613,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次只能走到上下左右相邻、并且数值恰好 +1 的格子（满 8 就归 0）',
       '把整条路走出来；走满 6 格算通关，踩错 3 次就失败'
     ],
+    tr: ['5×5\'lik ızgaranın içinde bir yol gizli, başlangıç noktası zaten verilmiş', 'Her seferinde yalnızca yukarı, aşağı, sol ve sağdaki komşu hücrelere ve değeri tam olarak +1 olan hücrelere gidebilirsiniz (8’e ulaşınca 0’a döner).', 'Tüm yolu yürü; 6 kareyi tamamla, 3 kez yanlış yaparsan başarısız olursun.'],
     en: [
       'A hidden path runs through a 5×5 grid, with its start given',
       'You may only step to an edge-neighbour whose value is exactly one higher, wrapping from 8 back to 0',
@@ -9749,6 +9842,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次都选能整除它的质数，拆到底',
       '普通档：5 棵质因数树里拆对 4 棵算通关；题数与通关线随难度变化'
     ],
+    tr: ['Ekranda bir bileşik sayı var, onu asal çarpanlarına kadar parçala', 'Her seferinde onu bölebilen bir asal sayı seç, sonuna kadar böl', 'Normal seviye: 5 asal çarpan ağacından 4\'ünü doğru parçalarsan geçersin; soru sayısı ve geçme sınırı zorluğa göre değişir'],
     en: [
       'A composite number must be broken down into prime factors',
       'Each time pick a prime that divides it and keep going to the bottom',
@@ -9863,6 +9957,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把里面所有素数都点掉，注意别误点合数',
       '猎到 2 关即通关（关数随难度变化：2 / 3 / 4 关）'
     ],
+    tr: ['5×5\'lik bir sayı matrisi', 'İçindeki tüm asal sayılara tıkla, bileşik sayılara yanlışlıkla dokunma', '2 seviyeyi avla ve geç (seviye sayısı zorluğa göre değişir: 2 / 3 / 4 seviye)'],
     en: [
       'A 5×5 grid of numbers',
       'Tap away every prime in it, and take care not to hit a composite',
@@ -9920,6 +10015,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按题目要求凑出三条边的长度',
       '关数按难度（简单 4 / 普通 6 / 困难 8），解出到通关线（3 / 5 / 7）算通关'
     ],
+    tr: ['Pisagor üçlüsü oluştur (üç kenar a² + b² = c² şartını sağlasın)', 'Soruda istenene göre üç kenarın uzunluğunu tamamla', 'Bölümler zorluğa göre (Kolay 4 / Normal 6 / Zor 8), çözüm sayısı geçiş çizgisine (3 / 5 / 7) ulaşınca bölüm geçilir'],
     en: [
       'Build a Pythagorean triple — three sides satisfying a² + b² = c²',
       'Assemble the side lengths the puzzle asks for',
@@ -9977,6 +10073,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要把 n 里所有平方因子都提出来',
       '普通档：一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['√n ifadesini a√b biçimine dönüştür | n içindeki tüm kare çarpanları dışarı çıkar | Normal seviye: toplam 8 soru, 6 veya daha fazla doğru cevap geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir'],
     en: [
       'Simplify a radical √n into the form a√b',
       'Pull every perfect-square factor out of n',
@@ -10034,6 +10131,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算出结果，或者选出正确的罗马数字答案',
       '普通档：一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Ekranda Roma rakamlarıyla yazılmış işlem var | Sonucu hesapla ya da doğru Roma rakamı cevabı seç | Normal seviye: toplam 8 soru, 6 veya daha fazla doğru yaparsan geçersin; soru sayısı ve geçme sınırı zorluğa göre değişir'],
     en: [
       'An arithmetic problem written in Roman numerals',
       'Work out the result, or pick the correct Roman numeral answer',
@@ -10091,6 +10189,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '找出它们背后的规律，推出第六项',
       '题数随难度变化（普通 8 题），答对约七成算通关'
     ],
+    tr: ['Ekrandaki ilk beş terim bir sıra hâlinde dizilidir', 'Arkalarındaki kuralı bulup altıncı terimi çıkarın', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', 'Yaklaşık %70 doğru cevap verirseniz bölümü geçersiniz'],
     en: [
       'The first five terms of a sequence are laid out',
       'Spot the rule behind them and work out the sixth',
@@ -10148,6 +10247,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 4 个候选里选出下一项（规律是等差或等比）',
       '堆满 8 层算通关；错 3 次就失败'
     ],
+    tr: ['Ekranda dizilmiş sayı dizisi gösterilir | 4 adaydan bir sonraki terimi seç (kural aritmetik veya geometrik) | 8 katmanı doldurursan başarılı olursun; 3 kez yanlış yaparsan başarısız olursun'],
     en: [
       'A sequence is shown already stacked up',
       'Pick the next term from four candidates — the rule is arithmetic or geometric',
@@ -10205,6 +10305,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断这个数字落在哪个区域：只在 A、只在 B、都在、都不在',
       '普通档：一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['A ve B kümeleri ve bir sayı verilir | Bu sayının hangi bölgede olduğunu belirle: yalnızca A, yalnızca B, her ikisi, hiçbiri | Normal seviye: toplam 8 soru, 6 veya daha fazla doğru cevap geçmeyi sağlar; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Two sets A and B are given along with a number',
       'Decide where it lands: only in A, only in B, in both, or in neither',
@@ -10262,6 +10363,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '自下而上把金字塔填满 —— 每个格子是它下面相邻两数之和',
       '6 格全部填对算通关；错 3 次就失败'
     ],
+    tr: ['Alttaki 4 sayı verilmiştir', 'Piramidi aşağıdan yukarıya doldurun — her hücre, altındaki iki komşu sayının toplamıdır', '6 hücrenin tamamı doğru doldurulursa tur geçilir; 3 kez yanlış yapılırsa başarısız olunur'],
     en: [
       'The bottom row of four numbers is given',
       'Fill the pyramid upward — each cell is the sum of the two below it',
@@ -10319,6 +10421,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点两块相加正好是 10 的牌，把它们消掉',
       '限时内全部消完算通关（时限随难度变化）；时间到还剩牌就失败'
     ],
+    tr: ['4×5 sayı ızgarası', 'Toplamı tam olarak 10 olan iki taşa dokun, onları yok et', 'Süre dolmadan hepsini yok edersen geçersin (süre zorluğa göre değişir); süre bitince taş kalırsa başarısız olursun'],
     en: [
       'A 4×5 grid of numbers',
       'Tap two tiles that add up to exactly 10 to clear them',
@@ -10376,6 +10479,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 4 个选项里选出换算后的正确结果',
       '普通档：一共 10 题，答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Birimli bir değer verilir', '4 seçenek arasından dönüştürülmüş doğru sonucu seç', 'Normal seviye: toplam 10 soru, 8\'den fazla doğru cevap geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir'],
     en: [
       'A value arrives with its unit',
       'Pick the correctly converted result from four options',
@@ -10433,6 +10537,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算出它们的点积',
       '普通档：从 4 个选项里选；一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['İki vektör verilir (2 veya 3 boyutlu)', 'Nokta çarpımlarını hesapla', 'Normal seviye: 4 seçenekten seç; toplam 8 soru, 6 veya daha fazla doğru yaparsan geçersin; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Two vectors are given, either 2D or 3D',
       'Compute their dot product',
@@ -10490,6 +10595,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按方向键走「向量 (dx, dy)」那么多步，把点走进目标格里',
       '5 个向量全部对齐算通关；某一回合步数用尽还没对齐就失败'
     ],
+    tr: ['Izgara üzerinde başlangıç ve hedef kare verilir', 'Ok tuşlarıyla «vektör (dx, dy)» kadar adım atılır, nokta hedef kareye getirilir', '5 vektörün tamamı hizalanırsa tur geçilir; bir turda adımlar bitip hizalanamazsa kaybedilir'],
     en: [
       'A start and a target cell are marked on a grid',
       'Step by the vector (dx, dy) to move the point into the target',
@@ -10547,6 +10653,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算出 a ± b，从四个候选里选出正确的分量',
       '题数随难度变化（普通 8 题），拿到 600 分以上算通关'
     ],
+    tr: ['İki düzlem vektörü verilir | a ± b\'yi hesapla, dört seçenekten doğru bileşenleri seç | soru sayısı zorluğa göre değişir (normal 8 soru) | 600 puan üzeri alırsan turu geçersin'],
     en: [
       'Two plane vectors are given',
       'Compute a ± b and pick the correct components from four candidates',
@@ -10604,6 +10711,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把每个数字点进它该在的区域',
       '6 个数字全部归位、且答错不超过 3 次算通关'
     ],
+    tr: ['A kümesi: 3’ün katları, B kümesi: çift sayılar', 'Her sayıyı ait olduğu bölgeye tıkla', '6 sayının tamamı doğru yerleşmeli ve en fazla 3 yanlış hakkın var', 'Başarıyla tamamlamak için bu koşulları sağla'],
     en: [
       'Two sets: A holds multiples of 3, B holds even numbers',
       'Drag each number into the region it belongs to',
@@ -10661,6 +10769,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从四个词里挑出跟它成对的那个（联想关系，比如「笔」对「纸」）',
       '题数随难度变化（普通 8 题），拿到 600 分以上算通关'
     ],
+    tr: ['Ekranda bir kelime görünür', 'Dört kelime arasından onunla eşleşeni seç (çağrışım ilişkisi, örn. «kalem» → «kâğıt»)', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', '600 puan üzeri alırsan turu geçersin'],
     en: [
       'One word appears on screen',
       'Pick the word among four that pairs with it — an associative link, like pen with paper',
@@ -10718,6 +10827,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '其中有一个是数字，你要找出它是几',
       '普通档：5 轮里答对 4 轮以上算通关，每一轮间隔会再快 40ms；题数与通关线随难度变化'
     ],
+    tr: ['Bir karakter dizisi hızlıca art arda geçer', 'içlerinden biri sayıdır, hangisi olduğunu bulman gerekir', 'normal seviye: 5 turda 4 veya daha fazla doğru cevap = geçme, her tur arası 40ms daha hızlı olur', 'soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'A stream of characters flashes past one at a time',
       'Exactly one of them is a digit — work out which',
@@ -10775,6 +10885,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '闪完之后点出那张重复的牌',
       '普通档：8 轮里答对 6 轮以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['8 kart hızlıca bir kez gösterilir, içlerinden biri iki kez görünür', 'Gösterim bittikten sonra tekrar eden kartı işaretle', 'Normal seviye: 8 turda 6 veya daha fazla doğru cevap = geçme; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Eight cards flash past quickly, and one of them appears twice',
       'Afterwards, tap the card that repeated',
@@ -10889,6 +11000,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '颜色和形状两个特征都要对上，不能只看其中一个',
       '连过本档关数（4 / 6 / 8 关）算通关；点错 3 次就判负'
     ],
+    tr: ['Renk ve şeklin karışık olduğu bir alanda hedefi bul | Hem renk hem şekil özelliği eşleşmeli, sadece birine bakılmaz | Bu bölümün tur sayısını (4 / 6 / 8 tur) geçmek başarıdır; 3 kez yanlış tıklama kayıp sayılır'],
     en: [
       'Find the target in a field where both colour and shape vary',
       'Both features must match — watching only one will mislead you',
@@ -11117,6 +11229,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '隔一小会儿之后，从 4 个图形里挑出刚才那个',
       '普通档：8 题答对 6 题以上算通关；错满 3 题就判负；题数与通关线随难度变化'
     ],
+    tr: ['Önce örnek grafiğe bir göz at.', 'Kısa bir süre sonra, 4 şeklin içinden az önceki o şekli seç.', 'Normal seviye: 8 sorudan 6 veya daha fazlasını doğru cevaplarsan geçersin; 3 soru yanlış yaparsan kaybedersin; soru sayısı ve geçme çizgisi zorluğa göre değişir.'],
     en: [
       'Study a sample shape for a moment',
       'After a short delay, pick that same shape out of four',
@@ -11231,6 +11344,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后从选项里挑出那个「你刚才没见过」的',
       '普通档：6 轮答对 5 轮以上算通关；样例数会一轮比一轮多；题数与通关线随难度变化'
     ],
+    tr: ['Önce bir grup örnek şekli ezberle.', 'Sonra seçeneklerden "az önce görmediğin" olanı seç.', 'Normal seviye: 6 turda 5 turdan fazla doğru cevap verirsen geçersin; örnek sayısı her turda artar; soru sayısı ve geçme çizgisi zorluğa göre değişir.'],
     en: [
       'Memorise a set of sample shapes',
       'Then pick the one among the options that you have not just seen',
@@ -11687,6 +11801,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '两侧的箭头可能跟它同向也可能反向 —— 要忽略它们',
       '普通档：12 题答对 11 题以上、且平均反应低于 900ms 算通关；题数与通关线随难度变化'
     ],
+    tr: ['Bir sıra ok belirdi, yalnızca ortadaki hedef.', 'İki taraftaki oklar onunla aynı yönde olabilir ya da ters yönde olabilir — bunları görmezden gelmek gerekir.', 'Normal seviye: 12 sorudan 11 veya daha fazlasını doğru cevaplama ve ortalama tepki süresinin 900ms altında olması geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir.'],
     en: [
       'A row of arrows appears; only the middle one is your target',
       'The flanking arrows may agree with it or point the other way — ignore them',
@@ -11744,6 +11859,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要尽量踩在拍点上，系统会记录你每次的误差',
       '普通档：20 拍命中 16 拍以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['100 BPM ritmine uyarak diske dokun', 'Mümkün olduğunca ritmin üzerine basmalısın, sistem her seferindeki hatanı kaydedecek.', 'Normal seviye: 20 vuruşta 16 vuruştan fazlası geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir.'],
     en: [
       'Tap the disc in time with a 100 BPM beat',
       'Aim for the beat itself — your timing error is recorded on every tap',
@@ -12086,6 +12202,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次判断：当前这个字母，和 2 步之前的那个是否相同',
       '普通档：一共 12 个试次，答对 9 个以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Harfler tek tek görünür', 'Her seferinde karar ver: şu anki harf, 2 adım öncekiyle aynı mı', 'Normal seviye: toplam 12 deneme, 9 veya daha fazla doğru cevap geçmek demektir; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Letters appear one at a time',
       'Each time, decide whether the current letter matches the one from 2 steps back',
@@ -12143,6 +12260,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '读完后凭记忆回答细节题（每篇 3 题）',
       '难度决定通关线：简单 4 题 / 普通 5 题 / 困难 6 题（全场可答 6 题）'
     ],
+    tr: ['Kısa bir hikaye oku', 'Okuduktan sonra hafızandan detay sorularını cevapla (her hikaye için 3 soru)', 'Zorluk, geçiş çizgisini belirler: Kolay 4 soru / Normal 5 soru / Zor 6 soru (toplamda 6 soru cevaplanabilir)'],
     en: [
       'Read a very short story',
       'Then answer detailed questions from memory — three per story',
@@ -12200,6 +12318,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要认出这个「负空间」形状是哪一个',
       '关数按难度（简单 4 / 普通 6 / 困难 8），答对到通关线（3 / 5 / 7）算通关'
     ],
+    tr: ['Ekran tamamen renk bloklarıyla dolu, ama boş kalan kısım bir şekil oluşturuyor', 'Bu "negatif alan" şeklinin hangisi olduğunu tanıman gerekiyor', 'Zorluk seviyesine göre tur sayısı (Kolay 4 / Normal 6 / Zor 8), doğru cevapla geçiş çizgisine (3 / 5 / 7) ulaşınca tur tamamlanır'],
     en: [
       'The screen is filled with colour blocks, but the gaps between them outline a shape',
       'Recognise which shape that negative space forms',
@@ -12257,6 +12376,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '遮罩一闪之后，其中一个偷偷换了格子',
       '普通档：指出是谁动了；8 轮答对 6 轮以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['6 hücrede 5 nesne bulunur', 'Maske bir an parlar ve içlerinden biri gizlice yer değiştirir', 'Normal seviye: hangisinin hareket ettiğini söyle; 8 turda 6 veya daha fazla doğru cevap başarı sayılır', 'Soru sayısı ve başarı çizgisi zorluğa göre değişir'],
     en: [
       'Five objects sit in six cells',
       'A cover flashes, and one of them sneaks to a different cell',
@@ -12371,6 +12491,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算完的每个结果都要记住',
       '题目全部结束后，按原来的顺序把这些结果回忆出来；组长度从 2 → 3 → 4 全部走通算通关'
     ],
+    tr: ['Bir grup küçük soru sırayla görünecek, hepsini tek tek hesaplamalısın', 'Hesapladığın her sonucu aklında tutmalısın', 'Tüm sorular bitince, bu sonuçları aynı sırayla hatırlamalısın; grup uzunluğu 2 → 3 → 4 hepsini tamamlarsan oyunu geçersin'],
     en: [
       'A set of small problems appears in order — work each one out',
       'Remember every result as you go',
@@ -12428,6 +12549,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '用余光辨认周边一闪而过的符号',
       '次数随难度变化（普通 14 次）；答对约七成算通关'
     ],
+    tr: ['Gözlerini ekranın ortasındaki ➕ işaretinden ayırma | Çevrede bir an görünüp kaybolan sembolleri çevresel görüşle tanı | Deneme sayısı zorluğa göre değişir (normal 14 kez) | Yaklaşık %70 doğru cevap verirsen seviyeyi geçersin'],
     en: [
       'Keep your eyes fixed on the ➕ in the centre',
       'Identify the symbol flashing in your peripheral vision without looking at it',
@@ -12713,6 +12835,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要回答两件事：那个数字是几？它之后有没有闪过一个「探针 ✦」？',
       '轮数随难度变化（普通 4 轮共 8 分）；拿到约 75% 分数算通关'
     ],
+    tr: ['Bir dizi karakter hızla geçer, içinde bir sayı (T1) vardır | İki şeyi cevaplamanız gerekir: o sayı kaçtı? Ardından bir "probe ✦" geçti mi? | Tur sayısı zorluğa göre değişir (normal 4 tur, toplam 8 puan); yaklaşık %75 puan almak geçmek sayılır'],
     en: [
       'A stream of characters flashes past, containing one digit (T1)',
       'Two questions: what was that digit, and did a ✦ probe flash after it?',
@@ -12770,6 +12893,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '这次要按相反的顺序点回来（倒背，不是正着点）',
       '答对长度为 5 的一轮算通关；2 条命用完就判负'
     ],
+    tr: ['Bloklar sırayla yanar', 'Bu sefer ters sırayla tıklaman gerekir (tersten, düz değil)', '5 uzunluğunda bir turu doğru yaparsan geçersin; 2 can bitince kaybedersin'],
     en: [
       'Blocks light up one after another',
       'This time tap them back in REVERSE order — backwards, not forwards',
@@ -12827,6 +12951,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '遮蔽之后，要把这 6 格「全部」点回来',
       '6 格完全正确算通关'
     ],
+    tr: ['4×4’lük ızgarada 6 hücre yanar', 'Kapatıldıktan sonra bu 6 hücrenin “tamamını” geri işaretlemelisin', '6 hücre tamamen doğruysa bölümü geçersin'],
     en: [
       'Six cells light up on a 4×4 grid',
       'Once they are hidden, tap back ALL six of them',
@@ -12998,6 +13123,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '最后只需按顺序点出「最后 N 个」',
       '连过广度 3 → 4 → 5 三关算通关'
     ],
+    tr: ['Sayılar birer birer geçer, tüm süre boyunca takip et', 'Sonda sadece sırayla «son N» tanesine dokun', 'Genişlik 3 → 4 → 5 seviyelerini üst üste geçince oyunu bitir'],
     en: [
       'Digits flash past one after another and you must track them the whole way',
       'At the end, tap back only the LAST N of them, in order',
@@ -13055,6 +13181,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '照着图例把符号换成数字，一题接一题',
       '限时内答对 25 题算通关（时限随难度变化）'
     ],
+    tr: ['Ekranın üstünde bir lejant var: her sembol bir sayıya karşılık gelir', 'Lejanta bakarak sembolleri sayılara çevir, soru üstüne soru', 'Süre içinde 25 soruyu doğru cevaplarsan geçersin (süre zorluğa göre değişir)'],
     en: [
       'A key sits at the top of the screen pairing each symbol with a digit',
       'Use it to convert symbols into digits, one after another',
@@ -13112,6 +13239,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按 1→9 的顺序依次点，每轮序号都会重新打乱',
       '撑过本档轮数（2 / 3 / 4 轮）算通关；点错 3 次就失败'
     ],
+    tr: ['9 karede 1\'den 9\'a kadar sayılar rastgele dizilir', '1→9 sırasıyla sırayla tıkla, her turda sıra yeniden karışır', 'Bu seviyedeki tur sayısını (2 / 3 / 4 tur) geçersen başarılı olursun; 3 kez yanlış tıklarsan başarısız olursun'],
     en: [
       'The digits 1 to 9 are scattered across nine squares',
       'Tap them in order from 1 to 9, and the layout is reshuffled each round',
@@ -13169,6 +13297,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后收起，然后问你「某件物品在哪一格」',
       '6 轮答对 5 轮以上算通关'
     ],
+    tr: ['Altı hücrede birkaç nesne görünür, 1.5 saniye kalır', 'Sonra kapanır ve size “şu nesne hangi hücrede” diye sorulur', '6 turda 5’ten fazla doğru cevap verirseniz geçersiniz'],
     en: [
       'Several objects appear in six cells for 1.5 seconds',
       'They are then hidden, and you are asked which cell a given object was in',
@@ -13226,6 +13355,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '停下后点出它最后落脚的格子',
       '轮数随难度变化（普通 8 轮）；答对约七成算通关；轮次越高它挪得越多'
     ],
+    tr: ['Parlak bir leke 4×5’lik bir ızgarada ileri geri hareket eder', 'Durduğunda son indiği hücreyi işaretle', 'Tur sayısı zorluğa göre değişir (normal 8 tur); yaklaşık %70 doğru cevap geçmek için yeterlidir', 'Tur arttıkça leke daha fazla hareket eder'],
     en: [
       'A bright spot moves around a 4×5 grid',
       'When it stops, tap the cell it ended on',
@@ -13283,6 +13413,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '暗下之后，照着顺序点回来',
       '关卡与级数都随难度增加，全过算通关；错一级就失败'
     ],
+    tr: ['Basamaklar tek tek yanarak artan sırada bir yol oluşturur (basamak sayısı zorluğa göre 3~7)', 'Söndükten sonra aynı sırayla geri dokun', 'Bölüm ve basamak sayısı zorlukla artar, hepsini geçmek turu tamamlar; bir basamakta hata yaparsan başarısız olursun'],
     en: [
       'The steps light up one by one, tracing an ascending route (the count scales with difficulty, 3–7)',
       'Once they go dark, tap the steps back in that order',
@@ -13340,6 +13471,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '来不及一个个数，只能「一眼看出」有几个',
       '普通档：10 题答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Bir grup nokta yalnızca 420 ms yanar', 'Tek tek saymaya vakit yok, sadece "bir bakışta" kaç tane olduğunu görmek gerekir', 'Normal seviye: 10 sorudan 8 veya daha fazlasını doğru bilen geçer; soru sayısı ve geçme barajı zorluğa göre değişir'],
     en: [
       'A cluster of dots shows for only 420 ms',
       'Too fast to count one by one — you have to just see how many there are',
@@ -13397,6 +13529,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '提示会在「比大小」和「判奇偶」之间来回切换',
       '普通档：12 轮答对 9 轮以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Aynı sayı, ekrandaki ipucuna göre nasıl cevap vereceğine karar ver', 'İpucu "büyük-küçük karşılaştırma" ile "tek-çift tespiti" arasında geçiş yapar', 'Normal seviye: 12 turda 9 veya daha fazla doğru cevap = geçme; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'The same number appears, and the on-screen prompt decides how to answer',
       'The prompt switches back and forth between bigger-or-smaller and odd-or-even',
@@ -13454,6 +13587,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '给一个符号，选出它对应的数字',
       '题数随难度变化（普通 12 题）；答对约七成五算通关'
     ],
+    tr: ['Ekranın üstünde karşılaştırma tablosu var: her sembol bir sayıya karşılık gelir', 'Bir sembol verilir, karşılık gelen sayıyı seçin', 'Soru sayısı zorluğa göre değişir (normal 12 soru)', 'Doğru cevapların yaklaşık %75’i geçmek için yeterlidir'],
     en: [
       'A key at the top of the screen pairs each symbol with a digit',
       'A symbol appears — pick the digit it maps to',
@@ -13682,6 +13816,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '一直连到 13 和 L',
       '25 个全部连上、错误不超过 4 次算通关；错第 5 次立即失败'
     ],
+    tr: ['1 → A → 2 → B → … şeklinde sayı ve harf sırayla değişerek kutulara tıklanmalı', '13 ve L\'ye kadar kesintisiz bağlanmalı', '25\'in tamamı bağlanıp, hata 4\'ü geçmezse tur geçilir', '5. hata anında başarısız olunur'],
     en: [
       'Tap the cells alternating between numbers and letters: 1 → A → 2 → B and so on',
       'Keep going all the way to 13 and L',
@@ -13739,6 +13874,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '两侧的干扰字母会越挤越近，越挤越难认',
       '普通档：8 题答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Sadece tam ortadaki harfin ne olduğunu söyle', 'Yanlardaki karıştırıcı harfler giderek yaklaşır, yaklaştıkça tanıması zorlaşır', 'Normal seviye: 8 sorudan 6 veya daha fazlasını doğru bilirsen geçersin; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Answer only what the middle letter is',
       'Flanking letters crowd in closer and closer, making it harder to read',
@@ -13796,6 +13932,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '一眼把它找出来点掉',
       '普通档：8 局里找出 6 个以上算通关；每局 8 秒，点错罚 1.2 秒；题数与通关线随难度变化'
     ],
+    tr: ['Tam ekran karıştırıcılar arasında, diğerlerinden farklı olan bir tane var', 'Onu bir bakışta bul ve tıkla', 'Normal seviye: 8 turda 6 veya daha fazlasını bulursan geçersin; her tur 8 saniye, yanlış tıklama 1.2 saniye ceza; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Among a screenful of distractors, one stands out',
       'Spot it and tap it',
@@ -13853,6 +13990,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '干扰项各自只占其中一个 —— 所以只看一样会找错',
       '普通档：6 局里找对 5 局以上算通关；每局 9 秒，点错罚 1.5 秒；题数与通关线随难度变化'
     ],
+    tr: ['Amaç: «şekil + renk» iki özelliğin aynı anda eşleşmesi | Çeldiriciler her biri yalnızca birini taşır — bu yüzden sadece birine bakarsan yanlış bulursun | Normal seviye: 6 turda 5 veya daha fazlasını doğru bulursan geçersin; her tur 9 saniye, yanlış tıklama 1.5 saniye ceza; tur sayısı ve geçme barı zorluğa göre değişir'],
     en: [
       'The target must match on BOTH shape and colour',
       'Each distractor matches only one of the two, so watching a single feature misleads you',
@@ -13910,6 +14048,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '规则藏在「颜色 / 形状 / 数量」三者之一，参考堆的三个特征正好对应三张卡片',
       '连续答对 4 次之后，规则会悄悄换掉 —— 要跟着改'
     ],
+    tr: ['Kartları gizli bir kurala göre gruplara ayır | Kural «renk / şekil / sayı» üçlüsünden birinde saklıdır, referans grubunun üç özelliği tam olarak üç karta karşılık gelir | 4 kez üst üste doğru cevap verdikten sonra kural sessizce değişir — buna göre uyum sağlaman gerekir'],
     en: [
       'Sort cards into piles following a hidden rule',
       'The rule is one of colour, shape or number, and the three reference piles each show one of them',
@@ -14024,6 +14163,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '给词根接上正确的词缀（前缀或后缀），造出符合释义的那个单词',
       '普通档：8 题答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Ekranda bir kök kelime ve Çince anlamı verilir', 'Köke doğru eki (ön ek veya son ek) ekleyerek anlama uygun kelimeyi oluştur', 'Normal seviye: 8 sorudan 6 veya daha fazlasını doğru bilirsen geçersin; soru sayısı ve geçme çizgisi zorluk seviyesine göre değişir'],
     en: [
       'A root and its Chinese meaning appear',
       'Attach the right affix — prefix or suffix — to build the word that matches the meaning',
@@ -14081,6 +14221,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按顺序点字母，把对应的单词拼出来',
       '6 题答对 4 题以上算通关；每题有倒计时，点错罚 3 秒'
     ],
+    tr: ['Ekranda bir Çince anlam verilir', 'Harflere sırayla dokunarak karşılık gelen kelimeyi hecele', '6 sorudan 4’ünden fazlasını doğru yaparsan geçersin; her soruda geri sayım vardır, yanlış dokunma 3 saniye ceza getirir'],
     en: [
       'A Chinese definition appears',
       'Tap the letters in order to spell the matching word',
@@ -14195,6 +14336,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '说对 +2、说错 −2；写对 +1、写歪 −1',
       '得分达到本档门槛（随难度 8 / 12 / 16）且成功落笔 3 次以上算通关'
     ],
+    tr: ['Çift görev: bir yandan kelimenin türünü söyle, bir yandan imleç ✦ üzerine geldiğinde kalemi bırak (yaz)', 'Doğru söyle +2, yanlış söyle −2; doğru yaz +1, yanlış yaz −1', 'Puan bu seviyenin eşiğine (zorluğa göre 8 / 12 / 16) ulaşırsa ve 3 kez başarılı kalem bırakılırsa tur tamamlanır'],
     en: [
       'Two tasks at once: judging each word’s category (the “talk”), and writing when the cursor crosses the ✦ (the “chalk”)',
       'Right judgment +2, wrong −2; well-placed write +1, mistimed −1',
@@ -14309,6 +14451,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断它们是否同源（是否来自同一个古词根）',
       '普通档：12 题答对 8 题以上算通关；每题答完会给一句词源小注；题数与通关线随难度变化'
     ],
+    tr: ['Ekranda bir çift kelime gösterilir', 'Aynı kökten gelip gelmediklerini (aynı eski kök kelimeden türeyip türemediklerini) belirleyin', 'Normal seviye: 12 sorudan 8 veya daha fazlasını doğru bilirseniz geçersiniz; her sorudan sonra kısa bir etimoloji notu verilir', 'Soru sayısı ve geçme barajı zorluk seviyesine göre değişir'],
     en: [
       'A pair of words appears',
       'Decide whether they are cognates — descended from the same ancient root',
@@ -14366,6 +14509,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '靠剩下的辅音骨架加上中文提示，把整个词还原出来',
       '6 个词全部还原算通关；答错或跳过扣一条命，命尽即失败'
     ],
+    tr: ['Kelimedeki tüm sesli harfler alt çizgiye dönüştürüldü', 'Kalan ünsüz iskeleti ve Çince ipuçlarıyla kelimenin tamamını geri getir', '6 kelimenin tamamını geri getirirsen turu geçersin; yanlış cevap veya atlama bir can kaybettirir, can biterse oyun biter'],
     en: [
       'Every vowel in the word is replaced by an underscore',
       'Use the consonant skeleton and the Chinese hint to rebuild the whole word',
@@ -14423,6 +14567,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从语境推断其中生词的意思，四选一',
       '普通档：10 题答对 8 题以上算通关；错 3 次即失败；题数与通关线随难度变化'
     ],
+    tr: ['Bir İngilizce örnek cümle oku | Bağlamdan bilinmeyen kelimenin anlamını çıkar, dört şıktan birini seç | Normal seviye: 10 sorudan 8 veya daha fazlasını doğru yaparsan geçersin; 3 yanlışta başarısız olursun | Soru sayısı ve geçme sınırı zorluk seviyesine göre değişir'],
     en: [
       'Read an English example sentence',
       'Infer the meaning of the unfamiliar word from context — four choices',
@@ -14480,6 +14625,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '卡住可以看字母乱序（anagram）当提示',
       '普通档：6 则谜语猜中 5 则以上算通关；错 3 次或一直放弃即失败；题数与通关线随难度变化'
     ],
+    tr: ['İngilizce bir bilmece okuyup bir kelime tahmin et', 'Takılırsan harf karışığı (anagram) ipucuna bakabilirsin', 'Normal seviye: 6 bilmecenin en az 5\'ini bilirsen geçersin; 3 yanlış ya da sürekli vazgeçme = başarısızlık', 'Soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Read an English riddle and guess the word it describes',
       'Stuck? Reveal the anagram as a hint',
@@ -14537,6 +14683,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '逐个填满每一行',
       '秘密在于：前五个词横着和竖着都成词（词方阵）'
     ],
+    tr: ['5×5 mini bulmaca, ipuçlarına göre kelime havuzundan kelime seç', 'her satırı tek tek doldur', 'sır şu: ilk beş kelime hem yatay hem dikey olarak kelime oluşturur (kelime karesi)'],
     en: [
       'A 5×5 mini crossword — pick words from the bank to match the clues',
       'Fill the rows one at a time',
@@ -14594,6 +14741,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '靠已经揭出来的明文映射，把剩下的密文还原',
       '普通档：8 关解出 6 关以上算通关；错 3 次即失败；每揭一条「密文→明文」映射扣 30 分；题数与通关线随难度变化'
     ],
+    tr: ['Tüm metin Sezar kaydırmasıyla şifrelenmiştir (her harf birkaç basamak kaydırılır)', 'Açığa çıkarılmış düz metin eşleşmelerine dayanarak kalan şifreli metni çöz', 'Normal seviye: 8 bölümden 6 veya daha fazlasını çözmek geçer; 3 hata = başarısızlık; her açılan "şifreli metin → düz metin" eşleşmesi 30 puan düşürür; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'The text is Caesar-shifted — every letter moved along the alphabet by the same amount',
       'Use the plaintext mappings you have already found to decode the rest',
@@ -14651,6 +14799,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '答得越快分越高，答完立刻换下一题',
       '普通档：答对 8 题以上算通关；错 3 次或时间耗尽即失败；题数与通关线随难度变化'
     ],
+    tr: ['Zaman sınırlı anlam seçimi, toplam 60 saniye', 'Ne kadar hızlı cevap verirsen puan o kadar yüksek, cevap verince hemen sonraki soruya geç', 'Normal seviye: 8+ doğru cevap = geçme; 3 yanlış veya süre biterse başarısız', 'Soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Pick the right definition against a 60-second clock',
       'The faster you answer the more you score, and the next question comes straight away',
@@ -14708,6 +14857,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '猜它当初借自哪一门语言',
       '60 秒内答对 8 题以上算通关；答错扣 3 秒，错满 4 次判负'
     ],
+    tr: ['Ekranda bir İngilizce kelime görünür', 'onun hangi dilden ödünç alındığını tahmin et', '60 saniye içinde 8\'den fazla doğru cevap verirsen geçersin; yanlış cevap 3 saniye kaybettirir, 4 yanlışta oyun biter'],
     en: [
       'An English word appears',
       'Guess which language it was borrowed from',
@@ -14822,6 +14972,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按顺序连点字母，把它们拼出来',
       '60 秒内找出 5 个以上算通关'
     ],
+    tr: ['6×6\'lık harf tahtasında sözlükteki kelimeler gizlidir', 'Harfleri sırayla birleştirip kelimeleri oluştur', '60 saniye içinde 5\'ten fazla bulursan geçersin'],
     en: [
       'Words from the bank are hidden in a 6×6 letter grid',
       'Tap letters in sequence to spell them out',
@@ -16418,6 +16569,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点两个意思相近的词，把它们连成一对',
       '连完 8 对算通关；连错 5 次就失败'
     ],
+    tr: ['4×4 kelime ızgarasında çeşitli kelimeler dağılmıştır', 'Anlamca yakın iki kelimeye dokunup onları bir çift olarak bağlayın', '8 çifti bağlarsanız turu geçersiniz; 5 kez yanlış bağlarsanız başarısız olursunuz'],
     en: [
       'Words are scattered through a 4×4 grid',
       'Tap two words with similar meaning to link them into a pair',
@@ -16532,6 +16684,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '挑出那个「只改一个字母、而且本身是真实单词」的',
       '题数随难度变化（普通 10 题），生命不耗尽算通关；生命耗尽就失败'
     ],
+    tr: ['Her soruda dört aday kelime verilir', 'Sadece bir harfi değişen ve gerçek bir kelime olanı seç', 'Soru sayısı zorluğa göre değişir (normal 10 soru)', 'Can bitmeden bitirirsen geçersin; can biterse başarısız olursun'],
     en: [
       'Four candidate words appear',
       'Pick the one that differs by a single letter and is itself a real word',
@@ -16589,6 +16742,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次猜完逐格给反馈：位置对 / 字母在但位置不对 / 都没有',
       '次数随难度变化（普通 7 次），猜中算通关；次数用完还没中就失败'
     ],
+    tr: ['5 harfli bir kelime gizlidir, onu tahmin etmelisin', 'Her tahminden sonra kutu kutu geri bildirim verilir: doğru konum / harf var ama konum yanlış / hiçbiri', 'Hak sayısı zorluğa göre değişir (normal 7), bilirsen geçersin; haklar biterse ve bilemezsen kaybedersin'],
     en: [
       'A five-letter word is hidden and you must guess it',
       'After each guess every cell reports: right spot, right letter wrong spot, or absent',
@@ -16646,6 +16800,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把字母按正确顺序点回去，拼成单词',
       '150 秒内拼对 8 个词算通关；超时就失败'
     ],
+    tr: ['Harfler karıştırıldı, Çince anlamı ipucu veriyor', 'Harfleri doğru sırayla tıklayarak kelimeyi oluştur', '150 saniye içinde 8 kelimeyi doğru bilirsen geçersin; süre biterse başarısız olursun'],
     en: [
       'The letters are scrambled and a Chinese definition gives the clue',
       'Tap the letters back in order to spell the word',
@@ -16703,6 +16858,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点每个词的首尾两格，把它圈出来',
       '90 秒内找齐 4 个算通关；超时就失败'
     ],
+    tr: ['8×8 harf matrisinde 4 kelime gizli', 'Her kelimenin ilk ve son hücresine dokunarak onu daire içine al', '90 saniye içinde 4’ünü de bulursan geçersin; süre dolarsa başarısız olursun'],
     en: [
       'Four words hide in an 8×8 letter grid',
       'Tap the first and last cell of each word to circle it',
@@ -16760,6 +16916,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按顺序去吃字母，拼出目标单词',
       '拼完 3 个词算通关；生命用完（吃错/撞墙/咬自己）就失败'
     ],
+    tr: ['Yön tuşlarıyla yılanı karelerde hareket ettir', 'Harfleri sırayla yiyerek hedef kelimeyi oluştur', '3 kelime tamamlayınca tur geçilir; can biterse (yanlış yeme/duvara çarpma/kendini ısırma) oyun kaybedilir'],
     en: [
       'Steer a snake around the grid with the arrow keys',
       'Eat the letters in the right order to spell the target word',
@@ -16817,6 +16974,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '答得越快、连击越长，分越高',
       '答对 12 个算通关；时间耗尽就失败'
     ],
+    tr: ['60 saniye içinde Çince anlama göre İngilizce kelimeyi kapışarak cevapla', 'ne kadar hızlı cevap verirsen, combo o kadar uzun olur, puan o kadar yüksek', '12 doğru cevap = turu geçme; süre biterse başarısız olursun'],
     en: [
       'Answer English words from their Chinese definitions for 60 seconds',
       'The faster you answer and the longer your streak, the higher you score',
@@ -16874,6 +17032,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每个字母在每一轮里只能用一次',
       '找齐 5 个词算通关；拼错 3 次就失败'
     ],
+    tr: ['6 harften İngilizce kelime türet', 'Her harf her turda yalnızca bir kez kullanılabilir', '5 kelime bulursan turu geçersin; 3 kez yanlış yaparsan kaybedersin'],
     en: [
       'Build English words from six letters',
       'Each letter may be used only once per round',
@@ -16931,6 +17090,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看到反转立刻点「反转！」；正常交替时不要点（点了算误报）',
       '24 帧内命中 4 次以上、且误报不超过 2 次算通关'
     ],
+    tr: ['Daire ve eşkenar dörtgen dönüşümlü görünür, bazen aynı şekil iki kez üst üste gelir — bu “tersine dönüş”tür', 'Tersine dönüşü görünce hemen “Tersine Dönüş!” butonuna bas; normal dönüşümde basma (basarsan yanlış alarm sayılır)', '24 kare içinde 4 veya daha fazla isabet, ve en fazla 2 yanlış alarm', 'Bu koşulları sağlarsan turu geçersin'],
     en: [
       'Circles and diamonds alternate, and now and then the same one appears twice in a row — that is the reversal',
       'Tap “reversal!” the moment you spot one; on normal alternation do not tap — tapping then counts as a false alarm',
@@ -16988,6 +17148,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '用内角和公式 (n−2)×180° 减去已知角，求出最后一个角',
       '题数随难度变化（普通 8 题）；答对约七成五算通关'
     ],
+    tr: ['Çokgenin birkaç açısının ölçüsü verilir', 'İç açılar toplamı formülü (n−2)×180° ile bilinen açıları çıkarıp son açıyı bul', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', 'Yaklaşık %75 doğru cevap geçmek için yeterlidir'],
     en: [
       'A polygon appears with several of its angles given',
       'Use the interior-sum formula (n−2)×180° and subtract the known angles to find the last one',
@@ -17045,6 +17206,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '题目随机问比面积（长×宽）还是比周长（2×(长+宽)）',
       '10 题答对 7 题以上算通关'
     ],
+    tr: ['Ekranda iki dikdörtgen var, uzunluk ve genişlik gerçek oranlarla çizilir, doğrudan gözle ölçülebilir', 'Soru rastgele alan (uzunluk×genişlik) mı yoksa çevre (2×(uzunluk+genişlik)) mi karşılaştırılacağını sorar', '10 sorudan 7 veya daha fazlasını doğru cevaplarsan geçersin', 'Başarı için 10 soruda en az 7 doğru gereklidir'],
     en: [
       'Two rectangles are drawn to true scale, so you can judge by eye',
       'The prompt randomly asks you to compare areas (length × width) or perimeters (2 × (length + width))',
@@ -17102,6 +17264,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '数出一共有多少块 —— 每根塔的高度相加就是总数',
       '题数随难度变化（普通 8 题）；答对约七成五算通关'
     ],
+    tr: ['3×3\'lük tabanda farklı yüksekliklerde blok kuleleri istiflenir', 'Toplam kaç blok olduğunu say — her kulenin yüksekliğini toplarsan toplamı bulursun', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', 'Doğru cevapların yaklaşık %75\'i geçmek için yeterlidir'],
     en: [
       'Towers of different heights stand on a 3×3 base',
       'Count how many blocks there are in all — add up the height of every tower',
@@ -17159,6 +17322,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点亮空格把边框补齐',
       '恰好点亮 12 格、而且全落在同一个矩形边框上算通关；超过 12 格就失败'
     ],
+    tr: ['Tahtada dağınık halde bazı kareler bulunur, bunlardan tam 12 tanesi bir dikdörtgenin çerçevesini oluşturabilir', 'Boş kareleri aydınlatarak çerçeveyi tamamla', 'Tam 12 kareyi aydınlat ve hepsi aynı dikdörtgen çerçevesi üzerinde olsun; bu durumda bölüm geçilir', '12’den fazla kare aydınlatılırsa başarısız olursun'],
     en: [
       'Scattered cells sit on the board, and exactly 12 of them outline one rectangle',
       'Light up cells to complete that outline',
@@ -17273,6 +17437,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '滑动屏幕或用方向键走球，撞墙就不动',
       '走到右下角的出口算通关；步数超过上限就失败'
     ],
+    tr: ['9×9 labirent, yalnızca tek bir geçiş yolu var', 'Ekranı kaydır veya ok tuşlarıyla topu hareket ettir, duvara çarparsa hareket etmez', 'Sağ alt köşedeki çıkışa ulaşırsan turu geçersin; adım sınırını aşarsan başarısız olursun'],
     en: [
       'A 9×9 maze with exactly one path through',
       'Swipe or use the arrow keys to move the ball; walking into a wall leaves you in place',
@@ -17330,6 +17495,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只能走进「与脚下同色」的上下左右相邻砖 —— 每走一步，颜色基准就换成新踩的那块',
       '踩到终点 🏁 算通关；步数超过上限就失败'
     ],
+    tr: ['6×6 renkli tuğla tahtası, başlangıç rastgele', 'Sadece “ayağının altındakiyle aynı renkte” olan üst, alt, sol, sağ komşu tuğlalara gidebilirsin — her adımda renk referansı yeni bastığın tuğla olur', 'Bitişe 🏁 basarsan geçersin; adım sınırını aşarsan kaybedersin'],
     en: [
       'A 6×6 board of coloured tiles, with a random start',
       'You may only step onto a neighbouring tile of the SAME colour as the one you stand on, and the colour baseline changes with every step',
@@ -17387,6 +17553,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '底部是一条指南针指令带：点「走一步」就按当前指令的方向走，撞墙也会白扣一步',
       '点 ⇄ 可以反转整条指令带（用来排错，不扣步数）；走到右下角出口算通关，步数用尽就失败'
     ],
+    tr: ['7×7 labirent, yolun olduğu garanti | Altta bir pusula komut şeridi var: “bir adım at”a basınca mevcut komutun yönünde ilerlenir, duvara çarpmak da bir adımı boşa harcatır | ⇄ tuşuna basmak tüm komut şeridini ters çevirir (hata ayıklamak için, adım harcatmaz); sağ alt köşedeki çıkışa ulaşmak başarı, adımlar biterse başarısızlık'],
     en: [
       'A 7×7 maze that is guaranteed solvable',
       'A compass ribbon runs along the bottom: tap “step” to move in the direction it currently shows, and a wall still costs you the step',
@@ -17444,6 +17611,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点格子循环切换 A / B / C，把配对的字母放进正确的格子里',
       '全部放对算过关；关卡数随难度（4 / 6 / 8 关），过约七成算通关'
     ],
+    tr: ['Bir küpün açılımı, altı yüz ikişerli çift oluşturur', 'Kareye tıklayarak A / B / C arasında döngüsel geçiş yap, eşleşen harfleri doğru karelere yerleştir', 'Hepsini doğru yerleştirirsen seviye geçilir; seviye sayısı zorluğa göre değişir (4 / 6 / 8 seviye)', 'Yaklaşık %70’ini geçersen oyunu tamamlarsın'],
     en: [
       'A cube is unfolded flat, with its six faces paired up',
       'Tap a cell to cycle its letter between A, B and C, placing matching letters in the right cells',
@@ -17501,6 +17669,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看 A 和 B 之间是「啮合」（齿轮直接咬合）还是「皮带相连」',
       '口诀：啮合反向、皮带同向；过完本档题数（普通 8 题）算通关，答错 3 题就失败'
     ],
+    tr: ['A aktif dişlidir, yönü verilmiştir; B ise senin tahmin etmen gereken dişlidir', 'A ile B arasında "kavrama" (dişliler doğrudan birbirine geçer) mı yoksa "kayış bağlantısı" mı olduğuna bak', 'Kural: kavrama ters yön, kayış aynı yön; bu seviyedeki soru sayısını (normal 8 soru) bitirince geçersin, 3 soru yanlış yaparsan başarısız olursun'],
     en: [
       'Gear A is the driver and its direction is given; B is the one you must judge',
       'Check whether A and B are meshed directly or joined by a belt',
@@ -19154,6 +19323,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一下给某格加一个光点；一旦超过容量就「炸」—— 那格清空，四邻各 +1，可以连锁下去',
       '一次点击让全盘每一格都炸开算通关；步数用尽就失败'
     ],
+    tr: ['Her karenin kendi kapasitesi vardır (komşu sayısına eşittir)', 'Bir kareye dokunmak ona bir ışık noktası ekler; kapasite aşılınca "patlar" — o kare boşalır, dört komşusuna +1 eklenir ve zincirleme devam edebilir', 'Tek bir tıklama ile tüm tahtadaki her karenin patlaması seviyeyi geçer; hamleler biterse başarısız olursun'],
     en: [
       'Each cell has a capacity equal to its number of neighbours',
       'A tap adds one light to that cell; once it exceeds capacity it bursts — the cell empties and each neighbour gains one, which can chain',
@@ -19211,6 +19381,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点中的格子如果和四邻有同色，就连同那一整片同色一起消掉',
       '消完会塌落、空列左移、顶部补新色；在步数内达到目标分算通关'
     ],
+    tr: ['5×5 renkli panel', 'Tıklanan hücre, dört komşusuyla aynı renkteyse, o bütün aynı renkli bölgeyle birlikte silinir', 'Silme sonrası çökme olur, boş sütun sola kayar, üstten yeni renkler gelir', 'Adım sayısı içinde hedef puana ulaşılırsa bölüm geçilir'],
     en: [
       'A 5×5 board of colours',
       'If the tapped cell touches a neighbour of the same colour, that whole connected patch clears together',
@@ -19268,6 +19439,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每一次对折都会让纸层叠起来',
       '问标记处一共叠了几层；题数与通关线随难度变化（约七成）'
     ],
+    tr: ['Kağıt şeridi işaretli çizgiler boyunca sırayla katlanır (kat izleri ortada veya çeyrekte olabilir)', 'Her katlama kağıt katmanlarını üst üste getirir', 'İşaretli noktada toplam kaç katman oluştuğu sorulur; soru sayısı ve geçme çizgisi zorluğa göre değişir (yaklaşık %70)'],
     en: [
       'A strip of paper is folded along marked lines one after another, at the middle or the quarter mark',
       'Each fold doubles up the layers of paper',
@@ -19325,6 +19497,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '题型一「按格数」：一共占了几格；题型二「按只数」：真正的羊有几只',
       '普通档：10 题答对 7 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Koyun postuna bürünmüş kurt ağıla karıştı: bir koyun 🐑 1 kare, bir kurt 🐺 2 kare yer kaplar | Soru tipi 1 "kare sayısına göre": toplam kaç kare; Soru tipi 2 "adet sayısına göre": gerçek koyun kaç tane | Normal seviye: 10 sorudan 7 veya daha fazlasını doğru bilirsen geçersin; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Wolves are hiding among the sheep: each sheep 🐑 takes one cell, each wolf 🐺 takes two',
       'One question type asks how many cells are occupied; the other asks how many actual sheep there are',
@@ -19382,6 +19555,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要靠这张平面图逆推这一层一共有几个方块',
       '普通档：8 题答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['5×5×5 blok yığını, yalnızca h. katmanın düzlemi çizilir (siyah kareler blok var, gri kareler boş)', 'Bu düzlemden geriye doğru bu katmanda toplam kaç blok olduğunu çıkar', 'Normal seviye: 8 sorudan 6 veya daha fazlasını doğru yaparsan geçersin; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'A 5×5×5 stack of blocks, with only layer h drawn as a plan view (black cells hold blocks, grey are empty)',
       'Deduce from that plan how many blocks are on this layer',
@@ -19439,6 +19613,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '密钥只露出其中几位，其余要靠四个候选词反推',
       '推出原词；题数与通关线随难度变化（约七成）算通关'
     ],
+    tr: ['Bir Caesar kaydırma şifresi — her harf topluca k konum kaydırılmıştır', 'Anahtarın yalnızca birkaç hanesi görünür, gerisi dört aday kelimeden geri çıkarılmalıdır', 'Orijinal kelimeyi bulun; soru sayısı ve geçiş çizgisi zorluğa göre değişir (yaklaşık %70) geçiş sayılır'],
     en: [
       'A Caesar-shifted ciphertext where every letter has been moved by k places',
       'Only a few key letters are revealed — recover the rest by working back from four candidate words',
@@ -19496,6 +19671,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '凭记忆按原来的顺序把它们点回来',
       '共 5 关，长度从 3 加到 7；点错本关就失败，自动进下一关（回放不扣分）'
     ],
+    tr: ['Bir dizi ok sırayla yanıp söner', 'Hafızandan onları aynı sırayla geri tıkla', 'Toplam 5 seviye, uzunluk 3’ten 7’ye çıkar; yanlış tıklarsan bu seviye başarısız olur, otomatik olarak sonraki seviyeye geçer (tekrar izleme puan düşürmez)'],
     en: [
       'A string of arrows flashes past in order',
       'Tap them back in the original order from memory',
@@ -19553,6 +19729,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要在限时内数出目标那一种的个数',
       '干扰项会越来越多；题数与通关线随难度变化（约七成）'
     ],
+    tr: ['4×4 sembol matrisinde iki tür sembol karışıktır | hedef sembolün sayısını süre dolmadan sayman gerekir | dikkat dağıtan öğeler giderek artar; soru sayısı ve geçme çizgisi zorluğa göre değişir (yaklaşık %70)'],
     en: [
       'Two kinds of symbol are mixed in a 4×4 matrix',
       'Count how many of the target kind there are, against the clock',
@@ -19610,6 +19787,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '所有线索合起来只能推出唯一答案',
       '点格子循环切换宠物（🐱🐟🐦，不能重复）；三项都填对算通关'
     ],
+    tr: ['Üç sıra ev, üç tür evcil hayvan, ipuçları birkaç satır verilir', 'Tüm ipuçları birleştiğinde yalnızca tek bir cevap çıkar', 'Karelere tıklayarak evcil hayvanları döngüsel değiştir (🐱🐟🐦, tekrar edemez)', 'Üçü de doğru doldurulursa seviye geçilir'],
     en: [
       'Three houses in a row and three pets, with a handful of clues',
       'Together the clues admit exactly one arrangement',
@@ -19667,6 +19845,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '左右各点一个就完成一次配对，配对正确会变绿',
       '5 组全部绑定算通关；失误满 3 次就失败'
     ],
+    tr: ['Sol sütunda 5 gerçek, sağ sütunda 5 cevap (karıştırılmış)', 'Her iki taraftan birer tane tıklayınca bir eşleşme yapılır, doğru eşleşme yeşile döner', '5 grubun tamamı eşleşirse tur geçilir; 3 hata olursa başarısız olunur'],
     en: [
       'Five facts on the left, their five answers shuffled on the right',
       'Tap one on each side to bind them; a correct pairing turns green',
@@ -19724,6 +19903,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看每个连接处是啮合（反向）还是皮带（同向）',
       '一段段推理下去，判断末端那个齿轮的转向；过完本档题数（普通 8 题）算通关，答错 3 题就失败'
     ],
+    tr: ['Bir dişli zinciri uç uca bağlıdır', 'Her bağlantı noktasında kavrama (ters yön) mı yoksa kayış (aynı yön) mı olduğuna bak', 'Adım adım mantık yürüterek en sondaki dişlinin dönüş yönünü bul; bu seviyedeki soru sayısını (normal 8 soru) bitirince geçersin, 3 yanlışta başarısız olursun'],
     en: [
       'A train of gears joins end to end',
       'Check whether each link is meshed (reverses) or belted (same direction)',
@@ -19781,6 +19961,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '比一比哪一块占的格子更多',
       '题数随难度变化（普通 10 题）；全过算通关，答错 3 题就失败'
     ],
+    tr: ['A、B iki şekil, her biri 12 küçük kareden oluşan birkaç kareyle yapılır', 'Hangisinin daha fazla kare kapladığını karşılaştır', 'Soru sayısı zorluğa göre değişir (normal 10 soru)', 'Hepsini geçersen turu tamamlarsın, 3 soruda yanlış yaparsan başarısız olursun'],
     en: [
       'Two shapes A and B, each assembled from some of the cells in a 12-cell grid',
       'Decide which one covers more cells',
@@ -19838,6 +20019,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按给出的坐标顺序依次点格子',
       '8 个点全部按顺序点亮，会围出一个菱形；全部点上算通关，点错 3 次就失败'
     ],
+    tr: ['Izgara 5×5\'lik bir tuvaldir', 'Verilen koordinat sırasına göre karelere sırayla dokun', '8 noktanın tamamı sırayla ışıklandığında bir eşkenar dörtgen oluşur; tüm noktalar işaretlenirse geçilir, 3 kez yanlış dokunulursa başarısız olunur'],
     en: [
       'The grid is a 5×5 canvas',
       'Tap the cells in the coordinate order given',
@@ -19895,6 +20077,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '同色叠在一起就会被消掉',
       '22 步内清空棋盘算通关'
     ],
+    tr: ['Bir sütuna dokun, tüm sütun yerçekimiyle çöker', 'Aynı renk üst üste gelirse yok edilir', '22 hamle içinde tahtayı boşaltırsan seviye geçilir'],
     en: [
       'Tap a column and it collapses under gravity',
       'Same colours landing together are cleared away',
@@ -19952,6 +20135,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断这个推理是否站得住（结论是不是真的能从前提推出来）',
       '题数随难度变化（普通 6 题）；答对约七成算通关'
     ],
+    tr: ['İki öncül ve bir sonuç verilir', 'Bu çıkarımın geçerli olup olmadığını değerlendir (sonuç gerçekten öncüllerden çıkar mı)', 'Soru sayısı zorluğa göre değişir (normal 6 soru)', 'Yaklaşık %70 doğru cevap başarı sayılır'],
     en: [
       'Two premises and a conclusion are given',
       'Decide whether the reasoning holds — does the conclusion really follow from the premises?',
@@ -20009,6 +20193,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '用方向键在水平面上移动，用 ↑↓ 按钮换一层',
       '从起点走到终点算通关；步数越少分越高'
     ],
+    tr: ['5×5×3 boyutunda bir 3D labirent', 'Yatay düzlemde ok tuşlarıyla hareket et, ↑↓ butonlarıyla kat değiştir', 'Başlangıçtan bitişe ulaşmak geçiş sayılır', 'Adım sayısı ne kadar azsa puan o kadar yüksek olur'],
     en: [
       'A 5×5×3 three-dimensional maze',
       'Use the arrow keys to move within a level and the ↑↓ buttons to change floors',
@@ -20066,6 +20251,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '你不能一条条数完 —— 要凭眼力同时跟住三路，报出总数',
       '3 轮，每轮速度 +1；误差不超过 2 算通关'
     ],
+    tr: ['Üç ray üzerinde sürekli artan şeyler var | Tek tek sayamazsın — gözünle aynı anda üç hattı takip edip toplamı söylemelisin | 3 tur, her turda hız +1; hata payı 2’yi geçmezse geçiş sayılır'],
     en: [
       'Things keep growing along three separate tracks',
       'You cannot count them one by one — track all three at once and report the total',
@@ -20123,6 +20309,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '其中只有一个转了 90°，其余都停在同一角度',
       '普通档：把转过的那个点出来；10 题答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    tr: ['Bir hücrede aynı şekillerden bir yığın var', 'içlerinden yalnızca biri 90° dönmüş, diğerleri aynı açıda duruyor', 'normal seviye: dönen olanı işaretle; 10 sorudan 8\'ini doğru bilirsen geçersin', 'soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'A grid is filled with identical shapes',
       'Exactly one of them is rotated 90° while the rest sit at the same angle',
@@ -20180,6 +20367,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看完之后，按同样的顺序把这条路径点出来',
       '连过 6 轮（路径从 3 格加到 8 格）算通关；点错一格就失败'
     ],
+    tr: ['Kutular sırayla yanıp bir yol oluşturacak', 'İzledikten sonra aynı sırayla bu yolu işaretle', '6 turu geç (yol 3 kareden 8 kareye çıkar) başarılı sayılır; bir kareyi yanlış işaretlersen başarısız olursun'],
     en: [
       'Cells light up one after another, tracing a path',
       'Afterwards, tap that path back in the same order',
@@ -20237,6 +20425,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '选出「从那一侧看过去」会看到的排列',
       '题数与通关线随难度变化（约七成）算通关'
     ],
+    tr: ['Kuşbakışı bir görünüm ve bir gözlem yönü verilir', 'O yönden bakıldığında görülecek dizilimi seç', 'Soru sayısı ve geçme çizgisi zorluğa göre değişir (yaklaşık %70) geçme sayılır'],
     en: [
       'A top-down view is shown along with a viewing direction',
       'Pick the arrangement you would see looking in from that side',

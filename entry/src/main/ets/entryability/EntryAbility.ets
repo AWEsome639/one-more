@@ -16,7 +16,7 @@
 import { Diag } from '../core/Diag';
 import { Sound } from '../core/Sound';
 import { Bp, BpDev } from '../core/Bp';
-import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
+import { AbilityConstant, ConfigurationConstant, UIAbility, Want, errorManager } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { BusinessError, deviceInfo } from '@kit.BasicServicesKit';
 import { window } from '@kit.ArkUI';
@@ -42,6 +42,16 @@ const STORE_NAME: string = 'onemore_progress';
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+    // ★ 崩溃可观测：注册 JS 错误观察（不阻止崩溃，但留下可查日志）
+    try {
+      errorManager.on('error', {
+        onUnhandledException: (errMsg: string) => {
+          hilog.error(DOMAIN, 'JSCRASH', 'observed: %{public}s', errMsg);
+        }
+      });
+    } catch (e) {
+      hilog.warn(DOMAIN, 'JSCRASH', 'observe register failed');
+    }
     try {
       this.context.getApplicationContext().setColorMode(ConfigurationConstant.ColorMode.COLOR_MODE_NOT_SET);
     // ★ 把系统当前深浅写进 AppStorage —— ProgressStore 是静态类拿不到 context，
