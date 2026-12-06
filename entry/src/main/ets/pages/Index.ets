@@ -14,6 +14,7 @@
 import { TG } from '../core/GameI18n';
 import { LanSelfTest } from '../core/LanRoom';
 import { Ambient } from '../core/Ambient';
+import { Commentary } from '../core/Commentary';
 import { Skin } from '../core/Skin';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { Bp } from '../core/Bp';
@@ -192,6 +193,7 @@ struct Index {
 
   aboutToAppear(): void {
     LanSelfTest.run();
+    Commentary.selftest();
     Ambient.probe(getContext(this) as common.UIAbilityContext).catch(() => {});
     UiModeMgr.apply(UiModeMgr.current());
     // ★ 2026-11-08：端侧 LLM 启动探针（`Diag.llmProbe`，验完置 false）

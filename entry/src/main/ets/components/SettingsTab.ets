@@ -36,6 +36,7 @@ import { LengthMetrics } from '@kit.ArkUI';
 import { TG } from '../core/GameI18n';
 import { Sound } from '../core/Sound';
 import { Ambient } from '../core/Ambient';
+import { Commentary, CommResult } from '../core/Commentary';
 import { Bp } from '../core/Bp';
 // ★★★ 2026-11-09：**AI 诊断卡**读 `LocalLLM.stat`（纯静态、零副作用；读它不会触发模型加载）
 import { LocalLLM } from '../core/LocalLLM';
@@ -183,6 +184,7 @@ export struct SettingsTab {
   }
   @StorageProp('soundOn') soundOn: boolean = true;
   @StorageProp('bgmOn') bgmOn: boolean = false;
+  @State aiNote: string = '';
   @StorageProp('hapticsOn') hapticsOn: boolean = true;
   @StorageProp('keepAwake') keepAwake: boolean = true;
 
@@ -263,6 +265,19 @@ export struct SettingsTab {
   }
 
   /** 存一项开关偏好：深色模式走 ProgressStore（落盘），其余四项只存 AppStorage */
+  private previewAi(): void {
+    this.aiNote = L('生成中…', 'Generating…');
+    const r: CommResult = {
+      gameId: 'tidal_four', score: 1785, best: 1722, solved: true,
+      durationMs: 48600, levelReached: 10
+    };
+    Commentary.generate(r, (s: string) => { this.aiNote = s; }).then((s: string) => {
+      if (s.length > 0) { this.aiNote = s; }
+    }).catch(() => {
+      this.aiNote = Commentary.fallback(r);
+    });
+  }
+
   private setPref(storeKey: string, v: boolean): void {
     if (storeKey === 'themeDark') {
       ProgressStore.setThemeDark(v);
@@ -497,6 +512,7 @@ build() {
           subZh: '玩的时候屏幕不会自己黑掉', subEn: 'Screen will not dim while you play',
           on: this.keepAwake, storeKey: 'keepAwake'
         })
+        this.aiPreviewRow()
 
         // ───────── 数据 ─────────
         // ★★★ 2026-10-23 真机抓到的显示问题：
@@ -634,6 +650,36 @@ build() {
 
 
   /** 卡片行：emoji + 标题 + 副标题 + 开关 */
+  /** AI 点评预览：优先系统本地模型，失败走规则模板 */
+  @Builder
+  aiPreviewRow() {
+    Column({ space: Space.xs }) {
+      Row({ space: Space.sm }) {
+        Text('🤖').fontSize(FontSize.md).width(26).textAlign(TextAlign.Center)
+          .accessibilityLevel('no')
+        Column({ space: 2 }) {
+          Text(L('AI 点评预览', 'AI commentary preview')).fontSize(FontSize.md).fontWeight(FontWeight.Medium)
+            .fontColor(Skin.inkColor(this.theme().ink))
+          Text(this.aiNote.length > 0 ? this.aiNote
+            : L('点一下，用最近一次成绩试生成一句点评', 'Tap to generate a line from a sample result'))
+            .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(this.theme().inkSoft))
+        }
+        .alignItems(HorizontalAlign.Start).layoutWeight(1)
+        Text(L('试一句', 'Try')).fontSize(FontSize.xs).fontColor(this.accentColor())
+          .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
+          .borderRadius(Radius.full)
+          .backgroundColor(this.theme().surfaceAlt)
+          .onClick(() => { this.previewAi(); })
+      }
+      .width('100%')
+    }
+    .width('100%').padding(Space.md)
+    .margin({ left: Space.lg, right: Space.lg })
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
+    .borderRadius(Radius.md)
+    .shadow(Shadow.card)
+  }
+
   @Builder
   switchRow(cfg: SwitchCfg) {
     Row({ space: Space.md }) {
