@@ -91,6 +91,7 @@ import { GBanqi } from '../games/GBanqi';
 import { GPentago } from '../games/GPentago';
 import { GCurbKiss } from '../games/GCurbKiss';
 import { GTheGreen } from '../games/GTheGreen';
+import { GMuster } from '../games/GMuster';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
 import { GChess } from '../games/GChess';
@@ -1669,6 +1670,8 @@ struct GameHost {
             } else {
               GJungqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'muster') {
+            GMuster({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'the_green') {
             GTheGreen({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'curb_kiss') {

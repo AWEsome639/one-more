@@ -409,6 +409,7 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "muster": { "ja": "カードが動かす駒を決める", "ko": "카드가 움직일 말을 정한다", "fr": "La carte décide quelle pièce bouge", "de": "Karte bestimmt Figur", "es": "La carta decide qué pieza mueve", "ru": "Карта решает, какая фигура ходит", "ar": "البطاقة تحدد القطعة", "pt": "A carta decide a peça", "it": "La carta decide il pezzo" },
   "the_green": { "ja": "足元の数字が一打の距離", "ko": "발밑 숫자가 한 타 거리", "fr": "Votre chiffre est la distance du coup", "de": "Deine Zahl ist die Schlagweite", "es": "Tu número es la distancia del golpe", "ru": "Число под ногами — длина удара", "ar": "رقمك هو مسافة الضربة", "pt": "O seu número é a distância da tacada", "it": "Il tuo numero è la distanza del colpo" },
   "curb_kiss": { "ja": "溜めて滑り、線に止める", "ko": "충전해 미끄러져 선에 멈추기", "fr": "Chargez, glissez, arrêtez-vous sur la ligne", "de": "Laden, gleiten, auf der Linie halten", "es": "Carga, desliza y frena en la línea", "ru": "Заряди, скользи и остановись на линии", "ar": "اشحن وانزلق وتوقف على الخط", "pt": "Carregue, deslize e pare na linha", "it": "Carica, scivola e fermati sulla linea" },
   "pentago": { "ja": "置いて回して五並べ", "ko": "놓고 돌려 다섯 개", "fr": "Posez, tournez, alignez cinq", "de": "Setzen, drehen, fünf in Reihe", "es": "Coloca, gira, cinco en línea", "ru": "Поставь, поверни, пять в ряд", "ar": "ضع وأدر وخمسة على خط", "pt": "Coloque, gire, cinco em linha", "it": "Posa, ruota, cinque in fila" },
@@ -805,6 +806,7 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "muster": { "ja": "マスター", "ko": "머스터", "fr": "Muster", "de": "Muster", "es": "Muster", "ru": "Мастер", "ar": "ماستر", "pt": "Muster", "it": "Muster" },
   "the_green": { "ja": "ザ・グリーン", "ko": "더 그린", "fr": "Le Green", "de": "The Green", "es": "El Green", "ru": "Грин", "ar": "الغرين", "pt": "O Green", "it": "Il Green" },
   "curb_kiss": { "ja": "カーブキス", "ko": "커브 키스", "fr": "Curb Kiss", "de": "Curb Kiss", "es": "Curb Kiss", "ru": "Curb Kiss", "ar": "كيرب كيس", "pt": "Curb Kiss", "it": "Curb Kiss" },
   "pentago": { "ja": "ペンタゴ", "ko": "펜타고", "fr": "Pentago", "de": "Pentago", "es": "Pentago", "ru": "Пентаго", "ar": "بنتاغو", "pt": "Pentago", "it": "Pentago" },
