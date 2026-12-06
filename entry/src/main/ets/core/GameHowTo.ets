@@ -20854,6 +20854,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看清顺序，然后按同样的顺序把动作点一遍',
       '过完本档关数（4 / 6 / 8 关）算通关；错 3 次就失败'
     ],
+    pl: ['Na ekranie robot wykonuje po kolei kilka ruchów | Zapamiętaj kolejność, a następnie kliknij ruchy w tej samej kolejności | Ukończenie wszystkich poziomów w tej rundzie (4 / 6 / 8 poziomów) oznacza zaliczenie; 3 błędy oznaczają porażkę'],
     nl: ['Een robot op het scherm voert achtereenvolgens een paar acties uit | Onthoud de volgorde en tik de acties in dezelfde volgorde na | Slaag als je het aantal rondes van dit niveau haalt (4 / 6 / 8); faal na 3 fouten'],
     tr: ['Ekranda bir robot sırayla birkaç hareket yapıyor | Sırayı izle, sonra aynı sırayla hareketleri tekrarla | Bu bölümün seviyelerini (4 / 6 / 8 seviye) bitirirsen geçersin; 3 hata yaparsan kaybedersin'],
     hi: ['स्क्रीन पर एक रोबोट क्रम से कुछ क्रियाएं करता है', 'क्रम ध्यान से देखें, फिर उसी क्रम में क्रियाएं क्लिक करें', 'इस स्तर की सभी (4 / 6 / 8) चरणों को पूरा करना पास; 3 गलतियों पर फेल'],
@@ -20916,6 +20917,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一行选中、再点另一行，就把后者异或上前者（秩不变；同样两行再点一遍即复原）',
       '用这个办法算出矩阵在模 2 下的秩；6 题答对 4 题以上算通关'
     ],
+    pl: ['Macierz 6×6 złożona z 0/1 | Kliknij wiersz, aby go zaznaczyć, a następnie kliknij inny wiersz, aby wykonać na nim operację XOR z pierwszym (rząd się nie zmienia; kliknięcie tych samych dwóch wierszy ponownie przywraca stan) | Użyj tej metody, aby obliczyć rząd macierzy modulo 2; zaliczenie wymaga poprawnych odpowiedzi na co najmniej 4 z 6 pytań'],
     nl: ['Een 6×6 0/1-matrix | Tik op een rij om deze te selecteren, tik daarna op een andere rij om die te XOR-en met de eerste (rang blijft gelijk; tik dezelfde twee rijen nog eens aan om te herstellen) | Gebruik dit om de rang van de matrix modulo 2 te berekenen; slaag als je 4 van de 6 vragen goed hebt'],
     tr: ['6×6’lık bir 0/1 matrisi var | Bir satıra dokunup seç, sonra başka bir satıra dokun; ikinci satır birinciyle XOR’lanır (rank değişmez; aynı iki satıra tekrar dokunursan eski hâline döner) | Bu yöntemle matrisin mod 2’deki rankını hesapla; 6 sorudan 4’ünü doğru yaparsan geçersin'],
     hi: ['एक 6×6 का 0/1 मैट्रिक्स', 'एक पंक्ति पर क्लिक करके चुनें, फिर दूसरी पंक्ति पर क्लिक करें, तो दूसरी पंक्ति पहली के साथ XOR हो जाती है (रैंक अपरिवर्तित; उन्हीं दो पंक्तियों पर फिर क्लिक करने पर वापस आ जाता है)', 'इस विधि से मैट्रिक्स की रैंक मॉड 2 में निकालें; 6 में से 4 से अधिक सही होने पर पास'],
@@ -21041,6 +21043,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一下给某格加一个光点；一旦超过容量就「炸」—— 那格清空，四邻各 +1，可以连锁下去',
       '一次点击让全盘每一格都炸开算通关；步数用尽就失败'
     ],
+    pl: ['Każde pole na planszy ma swoją pojemność (równą liczbie sąsiadów) | Kliknięcie dodaje jeden punkt świetlny do pola; gdy przekroczy pojemność, następuje „eksplozja” – pole jest czyszczone, a czterej sąsiedzi otrzymują +1, co może wywołać reakcję łańcuchową | Zaliczenie następuje, gdy jedno kliknięcie spowoduje eksplozję wszystkich pól na planszy; brak ruchów oznacza porażkę'],
     id: ['Setiap kotak di papan memiliki kapasitas sendiri (sama dengan jumlah tetangganya) | Sentuh sekali untuk menambah satu titik cahaya pada kotak; jika melebihi kapasitas maka \'meledak\' — kotak itu kosong, keempat tetangganya masing-masing +1, bisa berantai | Satu sentuhan membuat semua kotak di papan meledak dianggap lulus; langkah habis dianggap gagal'],
     nl: ['Elk vakje op het bord heeft zijn eigen capaciteit (gelijk aan het aantal buren) | Tik op een vakje om er een lichtpunt aan toe te voegen; zodra het boven de capaciteit komt, \'ontploft\' het – dat vakje wordt leeg en de vier buren krijgen elk +1, dit kan een kettingreactie veroorzaken | Eén tik zorgt ervoor dat elk vakje op het bord ontploft om te winnen; als de zetten op zijn, faal je'],
     hi: ['बोर्ड के हर कोशिका की अपनी क्षमता है (उसके पड़ोसियों की संख्या के बराबर)', 'एक बार टैप करने पर उस कोशिका में एक रोशनी जुड़ती है; क्षमता से ज़्यादा होते ही \'विस्फोट\' — वह कोशिका खाली, चारों पड़ोसियों में +1, और यह श्रृंखला जारी रह सकती है', 'एक टैप से पूरे बोर्ड की हर कोशिका फट जाए तो पास; चालें खत्म होने पर फेल'],
@@ -21103,6 +21106,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点中的格子如果和四邻有同色，就连同那一整片同色一起消掉',
       '消完会塌落、空列左移、顶部补新色；在步数内达到目标分算通关'
     ],
+    pl: ['Kolorowa plansza 5×5 | Kliknięte pole, jeśli ma sąsiadów tego samego koloru, zostaje usunięte wraz z całą połączoną grupą tego samego koloru | Po usunięciu pola opadają, puste kolumny przesuwają się w lewo, a góra jest uzupełniana nowymi kolorami; osiągnięcie celu punktowego w limicie ruchów oznacza zaliczenie'],
     id: ['Papan warna 5×5 | Jika kotak yang diklik memiliki warna yang sama dengan tetangganya, seluruh area dengan warna yang sama ikut terhapus | Setelah terhapus, kotak jatuh, kolom kosong bergeser ke kiri, dan warna baru muncul di atas; capai skor target dalam batas langkah untuk menang'],
     nl: ['Een 5×5 kleurenbord | Tik op een vakje; als het dezelfde kleur heeft als een buur, verdwijnt dat hele aaneengesloten stuk van die kleur | Na het verdwijnen vallen blokken naar beneden, lege kolommen schuiven naar links en bovenin komen nieuwe kleuren; behaal het doelpuntenaantal binnen het aantal zetten om te winnen'],
     hi: ['5×5 का रंगीन बोर्ड', 'टैप की गई कोशिका अगर पड़ोसियों से एक ही रंग की है, तो उस पूरे रंग के समूह के साथ हट जाती है', 'हटाने के बाद नीचे गिरता है, खाली कॉलम बाएँ खिसकता है, ऊपर नए रंग आते हैं; चालों के भीतर लक्ष्य स्कोर पाने पर पास'],
@@ -21165,6 +21169,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每一次对折都会让纸层叠起来',
       '问标记处一共叠了几层；题数与通关线随难度变化（约七成）'
     ],
+    pl: ['Pasek papieru jest składany po kolei wzdłuż zaznaczonych linii (zagięcia mogą być na środku lub w ćwiartce) | Każde złożenie powoduje nakładanie się warstw papieru | Pytanie brzmi, ile warstw znajduje się w zaznaczonym miejscu; liczba pytań i próg zaliczenia zmieniają się wraz z poziomem trudności (około 70%)'],
     id: ['Selembar kertas dilipat berurutan mengikuti garis yang ditandai (lipatan bisa di tengah atau di seperempat) | Setiap lipatan menumpuk lapisan kertas | Tanyakan berapa total lapisan di titik yang ditandai; jumlah soal dan batas kelulusan bervariasi sesuai tingkat kesulitan (sekitar 70%)'],
     nl: ['Een strook papier wordt langs gemarkeerde lijnen achtereenvolgens gevouwen (de vouw kan in het midden of op een kwart liggen) | Elke vouw stapelt de lagen papier op elkaar | Vraag: hoeveel lagen liggen er op de gemarkeerde plek; het aantal vragen en de slagingsgrens variëren met de moeilijkheidsgraad (ongeveer 70%)'],
     hi: ['एक कागज़ की पट्टी निशानों के साथ क्रम से मोड़ी जाती है (तह बीच में या चौथाई हिस्से पर हो सकती है)', 'हर मोड़ पर परतें जुड़ती हैं', 'पूछा जाता है कि निशान पर कुल कितनी परतें हैं; प्रश्नों की संख्या और पास लाइन कठिनाई के साथ बदलती है (लगभग सत्तर प्रतिशत)'],
@@ -21227,6 +21232,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '题型一「按格数」：一共占了几格；题型二「按只数」：真正的羊有几只',
       '普通档：10 题答对 7 题以上算通关；题数与通关线随难度变化'
     ],
+    pl: ['Wilk w owczej skórze wkradł się do owczarni: jedna owca 🐑 zajmuje 1 pole, jeden wilk 🐺 zajmuje 2 pola | Typ 1 „według pól”: ile pól jest zajętych; Typ 2 „według sztuk”: ile jest prawdziwych owiec | Poziom zwykły: zaliczenie wymaga co najmniej 7 poprawnych odpowiedzi na 10 pytań; liczba pytań i próg zaliczenia zmieniają się wraz z poziomem trudności'],
     id: ['Serigala menyamar sebagai domba masuk ke kandang: satu domba 🐑 menempati 1 kotak, satu serigala 🐺 menempati 2 kotak | Tipe 1 "berdasarkan kotak": total berapa kotak yang terisi; Tipe 2 "berdasarkan ekor": berapa jumlah domba asli | Level normal: 10 soal, benar 7 atau lebih untuk lulus; jumlah soal dan batas kelulusan bervariasi sesuai tingkat kesulitan'],
     nl: ['Een wolf verkleed als schaap is de kudde binnengedrongen: een schaap 🐑 neemt 1 vakje in, een wolf 🐺 neemt 2 vakjes in | Type 1 \'op vakjes\': hoeveel vakjes zijn er bezet; Type 2 \'op aantal\': hoeveel echte schapen zijn er | Normaal niveau: 10 vragen, 7 of meer goed om te slagen; het aantal vragen en de slagingsgrens variëren met de moeilijkheidsgraad'],
     hi: ['भेड़ की खाल में भेड़िया भेड़शाला में घुसा: एक भेड़ 🐑 1 खाना लेती है, एक भेड़िया 🐺 2 खाने लेता है', 'प्रकार एक \'खानों के हिसाब से\': कुल कितने खाने; प्रकार दो \'गिनती के हिसाब से\': असली भेड़ें कितनी हैं', 'सामान्य स्तर: 10 प्रश्नों में 7 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास लाइन कठिनाई के साथ बदलती है'],
