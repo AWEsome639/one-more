@@ -41,6 +41,7 @@ export interface HowTo {
   it?: string[];
   ar?: string[];
   tr?: string[];
+  vi?: string[];
 }
 
 /**
@@ -1211,6 +1212,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要答的是它的墨色，不是字写的是什么',
       '普通档：12 题答对 10 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Màn hình hiển thị một từ màu sắc, nhưng lại được in bằng một màu khác (ví dụ chữ “đỏ” in màu xanh lá)', 'Cần trả lời màu mực của chữ, không phải nội dung chữ viết', 'Mức thường: 12 câu trả lời đúng từ 10 câu trở lên là qua màn; số câu và ngưỡng qua màn thay đổi theo độ khó'],
     tr: ['Ekranda bir renk kelimesi var, ama başka bir renkle basılmış (örneğin “kırmızı” yazısı yeşil renkte)', 'Cevap verilmesi gereken şey mürekkep rengi, yazının ne yazdığı değil', 'Normal seviye: 12 sorudan 10 veya daha fazlasını doğru cevaplarsan geçersin; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'A colour word appears, printed in a different colour (the word “red” in green ink, say)',
@@ -1269,6 +1271,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要答的是字写的是什么，不是它的墨色',
       '普通档：12 题答对 10 题以上、且平均反应低于 1800ms 算通关；题数与通关线随难度变化'
     ],
+    vi: ['Cũng là chữ “nghĩa và màu mực không khớp”, nhưng lần này ngược lại', 'Cần trả lời nội dung chữ viết, không phải màu mực', 'Mức thường: 12 câu trả lời đúng từ 10 câu trở lên và thời gian phản ứng trung bình dưới 1800ms là qua màn; số câu và ngưỡng qua màn thay đổi theo độ khó'],
     tr: ['Aynı "anlam ile mürekkep rengi uyuşmaz" kelimeler, ama bu sefer tersi', 'cevaplanması gereken kelimenin ne yazdığı, mürekkep rengi değil', 'Normal seviye: 12 soruda 10 veya daha fazla doğru ve ortalama tepki 1800ms altında ise geçilir; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Same kind of word — meaning and ink disagree — but this time it is the other way round',
@@ -1327,6 +1330,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只看数字本身 —— 它比 5 大还是小',
       '普通档：12 题答对 10 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Một con số xuất hiện, nhưng kích thước chữ cố tình gây rối (số nhỏ in to, số to in nhỏ)', 'Chỉ nhìn vào bản thân con số — nó lớn hơn hay nhỏ hơn 5', 'Mức thường: 12 câu trả lời đúng từ 10 câu trở lên là qua màn; số câu và ngưỡng qua màn thay đổi theo độ khó'],
     tr: ['Bir sayı görünür ama punto boyu bilerek kafa karıştırır (küçük olan büyük, büyük olan küçük basılır)', 'Sadece sayının kendisine bak — 5’ten büyük mü küçük mü', 'Normal seviye: 12 sorudan 10 veya daha fazlasını doğru bilirsen geçersin; soru sayısı ve geçme barı zorluğa göre değişir', 'Zorluk arttıkça soru sayısı ve geçme eşiği değişir'],
     en: [
       'A digit appears, but its font size is deliberately misleading (small values huge, large values tiny)',
@@ -1385,6 +1389,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看清题目问的是「字」还是「墨色」，再看选项',
       '题数与通关线随难度变化；错满 6 题判负'
     ],
+    vi: ['Kiểu Stroop “nghĩa từ vs màu mực”, hai dạng câu hỏi xen kẽ xuất hiện', 'Xem kỹ câu hỏi hỏi “chữ” hay “màu mực”, rồi mới xem đáp án', 'Số câu và ngưỡng qua màn thay đổi theo độ khó; sai đủ 6 câu là thua'],
     tr: ['Kelime anlamı vs mürekkep rengi (Stroop) karşılaştırması, iki soru türü dönüşümlü gelir', 'Sorunun "kelime" mi yoksa "mürekkep rengi" mi olduğuna dikkat et, sonra seçeneklere bak', 'Soru sayısı ve geçme çizgisi zorluğa göre değişir; 6 hata yaparsan kaybedersin'],
     en: [
       'Stroop-style judging of word meaning versus ink colour, and the question alternates between the two',
@@ -1443,6 +1448,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点掉之后它会自己换个位置再亮起来',
       '命中够多次数即通关（时限与目标次数随难度变化）；点错不扣时间，但会计误点'
     ],
+    vi: ['Trong một màn hình các khối, có một khối phát sáng, chạm vào nó để ghi điểm', 'Sau khi chạm, nó tự đổi vị trí và phát sáng tiếp', 'Đạt đủ số lần trúng là qua màn (thời gian và số mục tiêu thay đổi theo độ khó); chạm sai không trừ thời gian, nhưng sẽ tính là chạm nhầm'],
     tr: ['Ekrandaki bloklardan biri parlar, ona dokununca puan kazanırsın', 'Dokununca kendiliğinden başka bir yere geçip tekrar parlar', 'Yeterli sayıda vurursan seviye geçilir (süre ve hedef sayı zorluğa göre değişir); yanlış dokunma süre kaybettirmez ama hata sayılır'],
     en: [
       'One square among many lights up — tap it to score',
@@ -1501,6 +1507,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看到眨眼就立刻点按钮，没眨就别点',
       '10 次眨眼内命中 6 次以上、误报不超过 3 次算通关'
     ],
+    vi: ['Mắt trên màn hình thỉnh thoảng sẽ chớp rất nhanh (khoảng 0,2 giây)', 'Thấy chớp mắt là bấm nút ngay, không chớp thì đừng bấm', 'Trong 10 lần chớp, trúng trên 6 lần và báo nhầm không quá 3 lần là qua'],
     tr: ['Ekrandaki göz bazen çok hızlı kırpışır (yaklaşık 0.2 saniye)', 'Kırpışmayı görünce hemen butona bas, kırpışma yoksa basma', '10 kırpışma içinde 6 veya daha fazla isabet, 3 veya daha az yanlış basım başarılı sayılır'],
     en: [
       'The eyes on screen blink quickly now and then — about 0.2 seconds',
@@ -1559,6 +1566,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每找到一次，隧道就收窄一圈，周围干扰项越来越暗',
       '找到 6 个目标算通关；点错 3 次就失败'
     ],
+    vi: ['Trong trường tối 5×5, chỉ các ô trong bán kính đường hầm trung tâm là sáng, mục tiêu 🎯 luôn nằm trong vùng sáng', 'Mỗi lần tìm thấy, đường hầm thu hẹp một vòng, các yếu tố gây nhiễu xung quanh tối dần', 'Tìm đủ 6 mục tiêu là qua; bấm sai 3 lần là thua'],
     tr: ['5×5\'lik karanlık alanda yalnızca merkezdeki "tünel" yarıçapı içindeki kareler aydınlıktır, hedef 🎯 kesinlikle aydınlık bölgede gizlidir', 'Her buluşta tünel bir halka daralır, çevredeki dikkat dağıtıcılar giderek kararır', '6 hedef bulmak turu tamamlar; 3 kez yanlış tıklama başarısızlık sayılır'],
     en: [
       'On a 5×5 dark board only the cells inside a central “tunnel” are lit, and the 🎯 is always inside that glow',
@@ -1617,6 +1625,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只准跟箭头的实际指向走，别管它写的什么字',
       '普通档：12 题答对 9 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Ba yếu tố \'hướng mũi tên / chữ / vị trí\' gây rối lẫn nhau (ví dụ ghi trái, vẽ phải, vị trí ở trên)', 'Chỉ được đi theo hướng thực tế của mũi tên, đừng quan tâm chữ viết là gì', 'Cấp thường: 12 câu trả lời đúng từ 9 câu trở lên là qua; số câu và mức qua thay đổi theo độ khó'],
     tr: ['Okunun "yönü / yazısı / konumu" üçü birbirine karışıyor (ör. sol yazıyor, sağ çiziyor, konum üstte)', 'Sadece okun gerçek yönünü takip et, üzerinde yazanı dikkate alma', 'Normal seviye: 12 sorudan 9 veya daha fazlasını doğru bilirsen geçersin; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'An arrow messes with you three ways at once: where it points, what its label says, and where it sits',
@@ -1675,6 +1684,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '靠语感把整句读出来，再从选项里挑出正确的那一句',
       '普通档：6 句里读对 4 句以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Mỗi từ chỉ giữ lại chữ cái đầu và cuối, phần giữa bị đảo hết (ví dụ kiểu \'tihs\')', 'Dựa vào cảm giác ngôn ngữ đọc ra cả câu, rồi chọn đúng câu trong các lựa chọn', 'Cấp thường: đọc đúng từ 4 câu trở lên trong 6 câu là qua; số câu và mức qua thay đổi theo độ khó'],
     en: [
       'Each word keeps its first and last letter with the middle shuffled (like tihs)',
       'Read the sentence by feel, then pick the matching option',
@@ -1732,6 +1742,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '同一题会混进拼写相近但读音不同的词',
       '答对足够多题即通关（题数与时限随难度变化）；点错罚 2 秒'
     ],
+    vi: ['Đưa ra gợi ý phát âm (ví dụ /aɪ/), chọn từ có cùng âm trong bốn từ', 'Cùng một câu sẽ trộn các từ có cách viết gần giống nhưng phát âm khác', 'Trả lời đúng đủ số câu là qua (số câu và thời gian thay đổi theo độ khó); bấm sai bị phạt 2 giây'],
     en: [
       'You are shown a sound like /aɪ/ and must pick the one word of four that shares that sound',
       'Look-alike words with a different sound are mixed in on purpose',
@@ -1789,6 +1800,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次猜完会告诉你偏大还是偏小，用二分法收窄范围',
       '7 次内猜中算通关；次数用尽就失败'
     ],
+    vi: ['Số bí mật nằm trong khoảng 1 đến 100, bạn có 7 cơ hội', 'Mỗi lần đoán xong sẽ báo lớn hơn hay nhỏ hơn, dùng phương pháp chia đôi để thu hẹp phạm vi', 'Đoán trúng trong 7 lần là qua; hết lượt là thua'],
     tr: ['Gizli sayı 1 ile 100 arasındadır, 7 hakkın var', 'Her tahminden sonra büyük mü küçük mü söylenir, aralığı ikiye bölerek daralt', '7 hakkın içinde bilirsen başarılı olursun; haklar biterse başarısız olursun'],
     en: [
       'A secret number sits between 1 and 100 and you get 7 guesses',
@@ -1847,6 +1859,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '答对加分、答错扣时间，节奏越快分越高',
       '拿到 100 分算过关'
     ],
+    vi: ['Tính nhẩm trả lời nhanh trong thời gian giới hạn, hết câu này đến câu khác (thời gian thay đổi theo độ khó)', 'Trả lời đúng được cộng điểm, sai bị trừ thời gian, nhịp càng nhanh điểm càng cao', 'Đạt 100 điểm là qua'],
     tr: ['Zaman sınırlı zihinsel aritmetik hızlı cevap, bir soru ardına (süre zorluğa göre değişir)', 'Doğru cevap puan ekler, yanlış cevap süre düşer, tempo ne kadar hızlıysa puan o kadar yüksek', '100 puana ulaşmak geçmek sayılır'],
     en: [
       'Rapid-fire mental arithmetic against the clock; the time limit scales with difficulty',
@@ -1905,6 +1918,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '挑出结果正好等于目标值的那个式子',
       '普通档：6 题答对 5 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Cho ba số và một giá trị mục tiêu, bên dưới có 4 biểu thức', 'Chọn biểu thức có kết quả đúng bằng giá trị mục tiêu', 'Cấp thường: 6 câu trả lời đúng từ 5 câu trở lên là qua; số câu và mức qua thay đổi theo độ khó'],
     tr: ['Sana üç sayı ve bir hedef değer verilir | Aşağıda 4 işlem vardır | Sonucu hedef değere tam eşit olan işlemi seç | Normal zorluk: 6 sorudan 5\'ini doğru yaparsan geçersin; soru sayısı ve geçme sınırı zorluğa göre değişir'],
     en: [
       'You get three numbers and a target value, plus four expressions below',
@@ -1963,6 +1977,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '限时作答，答得越快题数越多（时限随难度变化）',
       '答对足够多题即通关（题数与时限随难度变化）；时间归零就失败'
     ],
+    vi: ['Trong đẳng thức thiếu một dấu + − × ÷, chọn dấu làm cho đẳng thức đúng', 'Làm trong thời gian giới hạn, trả lời càng nhanh càng được nhiều câu (thời gian thay đổi theo độ khó)', 'Trả lời đúng đủ số câu là qua (số câu và thời gian thay đổi theo độ khó); hết giờ là thua'],
     tr: ['Eşitlikte bir + − × ÷ eksik, onu doğru seç | Zaman sınırıyla cevapla, ne kadar hızlıysan o kadar çok soru (süre zorluğa göre değişir) | Yeterince doğru cevap verirsen geçersin (soru sayısı ve süre zorluğa göre değişir); süre sıfırlanırsa başarısız olursun'],
     en: [
       'An equation is missing one of + − × ÷ — pick the one that makes it true',
@@ -2021,6 +2036,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '轮数随难度变化（普通 6 轮），每两轮位数加长一位',
       '普通档：答对 5 轮以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Các số hiện ra liên tiếp, hiện xong phải nhớ và bấm ngược lại (thuận là 1 2 3, bạn phải bấm 3 2 1)', 'Số vòng thay đổi theo độ khó (thường 6 vòng), cứ hai vòng thì số chữ số tăng thêm một', 'Cấp thường: trả lời đúng trên 5 vòng là qua; số câu và mức qua thay đổi theo độ khó'],
     tr: ['Sayılar birer birer yanıp söner, bitince hafızadan ters sırayla tıklarsın (normalde 1 2 3, sen 3 2 1 tıklarsın)', 'Tur sayısı zorluğa göre değişir (normal 6 tur), her iki turda bir basamak sayısı bir artar', 'Normal seviye: 5 turdan fazla doğru cevap başarılı sayılır; soru sayısı ve başarı çizgisi zorluğa göre değişir'],
     en: [
       'Digits flash one after another; afterwards tap them back in reverse order (1 2 3 becomes 3 2 1)',
@@ -2079,6 +2095,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '用屏幕键盘答出来，答对就加长一位继续',
       '位数上限随难度变化（普通 8 位）；中途答错就失败'
     ],
+    vi: ['Các số hiện ra từng chữ số một, hiện xong hỏi \'chữ số thứ k là mấy\'', 'Dùng bàn phím trên màn hình trả lời, đúng thì tăng thêm một chữ số và tiếp tục', 'Giới hạn số chữ số thay đổi theo độ khó (thường 8 chữ số); trả lời sai giữa chừng là thua'],
     en: [
       'Digits flash one at a time; once they are gone you are asked “what was the k-th digit?”',
       'Type it on the keypad — a correct answer adds one more digit',
@@ -2136,6 +2153,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后碗开始洗牌，停下来后点出球的位置',
       '连中本档关数（4 / 5 / 7 关）算通关，每过一关多洗 2 次'
     ],
+    vi: ['Đầu tiên nhìn rõ quả bóng nằm dưới bát nào', 'Sau đó các bát bắt đầu xào bài, dừng lại rồi bấm vào vị trí quả bóng', 'Trúng liên tiếp số màn của cấp (4 / 5 / 7 màn) là qua, mỗi màn qua thêm bị xào thêm 2 lần'],
     tr: ['Önce topun hangi kâsenin altında olduğunu gör | Sonra kâseler karışmaya başlar, durunca topun yerini işaretle | Üst üste bu seviyedeki tur sayısını (4 / 5 / 7 tur) bilirsen geçersin, her tur geçtikçe 2 kez daha fazla karıştırılır'],
     en: [
       'First watch which cup the ball is under',
@@ -2194,6 +2212,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点中一次 +1，点空会计数',
       '限时内点中 10 次算通关（时限随难度变化）；时间耗尽就失败'
     ],
+    vi: ['Trên đường ray hình tròn có 12 điểm dừng, mục tiêu 🛰️ cứ mỗi 1,1 giây nhảy sang chỗ khác', 'Bấm trúng một lần +1, bấm trượt sẽ bị tính', 'Trong thời gian giới hạn bấm trúng 10 lần là qua (thời gian thay đổi theo độ khó); hết giờ là thua'],
     en: [
       'Twelve points sit on a ring and the 🛰️ target hops somewhere else every 1.1 seconds',
       'Each hit is +1, and misses are counted',
@@ -2251,6 +2270,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一个数、再点另一个数、最后点运算符，两个数就合并成一个结果',
       '每一局都穷举校验过，保证一定有解'
     ],
+    vi: ['Bắt đầu cho 4 số, dùng ＋ − × ÷ dùng hết tất cả để tạo ra 24', 'Bấm một số, rồi bấm số khác, cuối cùng bấm phép toán, hai số sẽ gộp thành một kết quả', 'Mỗi ván đều được kiểm tra vét cạn, đảm bảo luôn có lời giải'],
     tr: ['Başlangıçta sana 4 sayı verilir, ＋ − × ÷ kullanarak hepsini kullanıp 24 elde et | Bir sayıya, sonra diğerine, en son operatöre dokun, iki sayı bir sonuca birleşir | Her turda tüm olasılıklar doğrulanmıştır, çözümün kesin olduğu garanti edilir'],
     en: [
       'You get four numbers — combine all of them with + − × ÷ to reach exactly 24',
@@ -2309,6 +2329,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '电脑会用启发式评分：能成五就直接赢，你要成五就先堵',
       '谁先连成五颗谁赢'
     ],
+    vi: ['Bàn cờ theo độ khó là 11×11 / 15×15 / 20×20, bạn cầm quân đen đi trước, mục tiêu là nối năm quân thành một đường (ngang dọc chéo đều tính)', 'Máy tính dùng điểm đánh giá heuristic: có thể thành năm thì thắng ngay, bạn sắp thành năm thì chặn trước', 'Ai nối được năm quân trước thì thắng'],
     tr: ['11×11 / 15×15 / 20×20 boyutunda tahta, zorluğa göre değişir; sen siyah taşlarla başlarsın, hedef beş taşı yatay, dikey veya çapraz olarak sıraya dizmektir', 'Bilgisayar sezgisel puanlama kullanır: beş yapabiliyorsa direkt kazanır, sen beş yapacaksan önce seni engeller', 'Kim önce beş taşı sıralarsa kazanır'],
     en: [
       'The board is 11×11 / 15×15 / 20×20 depending on difficulty; you play black and move first — line up five in a row, any direction',
@@ -2367,6 +2388,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '目标是把所有盘子从最左边的柱子搬到最右边那根',
       '右边柱子上的盘数等于总数时通关'
     ],
+    vi: ['Mỗi lần chỉ được di chuyển một đĩa, và đĩa lớn không được đặt lên đĩa nhỏ', 'Mục tiêu là chuyển tất cả đĩa từ cột ngoài cùng bên trái sang cột ngoài cùng bên phải', 'Khi số đĩa trên cột bên phải bằng tổng số thì qua'],
     en: [
       'Move one disc at a time, and a larger disc may never sit on a smaller one',
       'Your goal is to move every disc from the leftmost peg to the rightmost peg',
@@ -2424,6 +2446,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '两张牌之间要能用不超过两个拐弯、且只经过空格的路连起来才能消',
       '全部消完算通关；重排多次仍无解就失败'
     ],
+    vi: ['4×4 tổng cộng 16 lá bài (mỗi loại Vạn/Trục từ 1~4 mỗi loại hai lá), bấm hai lá giống nhau để ghép cặp', 'Giữa hai lá phải có đường đi không quá hai khúc cua, và chỉ đi qua ô trống mới có thể loại bỏ', 'Loại hết tất cả là qua; xáo lại nhiều lần vẫn không giải được là thua'],
     en: [
       'Sixteen tiles in a 4×4 grid (1–4 of two suits, two of each); tap two matching tiles to pair them',
       'They clear only if a path connects them with at most two turns, passing over empty spaces',
@@ -2481,6 +2504,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '最后一颗落进自己的库，就能再来一次',
       '最后一颗落进自己的空坑，就把对家正对那个坑的石子一起收走'
     ],
+    vi: ['Đến lượt mình chọn một ô của mình, rải từng viên sỏi vào các ô phía sau (bỏ qua kho chứa của đối thủ)', 'Viên cuối rơi vào kho của mình thì được đi thêm một lượt', 'Viên cuối rơi vào ô trống của mình thì thu luôn số sỏi ở ô đối diện của đối phương'],
     tr: ['Sıra sana geldiğinde kendi çukurlarından birini seç, içindeki taşları tek tek sonraki çukurlara dağıt (rakibin hazinesini atla).', 'Son taş kendi haznesine düşerse, bir kez daha oynayabilirsin.', 'Son taş kendi boş çukuruna düştüğünde, karşıdakinin tam karşısındaki çukurdaki taşları da birlikte topla.'],
     en: [
       'On your turn pick one of your pits and sow its stones one by one into the following pits, skipping your opponent’s store',
@@ -2539,6 +2563,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '提交后给反馈：● 位置和颜色都对，○ 颜色对但位置不对',
       '10 次之内猜中算通关；用完 10 次还没中就失败'
     ],
+    vi: ['Số vị trí thay đổi theo độ khó (thường 4 vị trí), 6 màu, màu có thể lặp lại; mỗi vòng đưa ra một tổ hợp đoán', 'Sau khi gửi sẽ có phản hồi: ● đúng vị trí và màu, ○ đúng màu nhưng sai vị trí', 'Đoán trúng trong 10 lần là qua; dùng hết 10 lần chưa trúng là thua'],
     en: [
       'The number of positions scales with difficulty (4 on Normal); six colours, repeats allowed — set down a guess each round',
       'After you submit you get feedback: ● right colour and right spot, ○ right colour but wrong spot',
@@ -2596,6 +2621,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每一行、每一列的数字和必须等于旁边给出的提示数',
       '六条线（3 行 3 列）全部满足算通关；超过 40 步还没解出就失败'
     ],
+    vi: ['3×3 mỗi ô điền 1~9, mỗi hàng, mỗi cột không được trùng số', 'Tổng mỗi hàng, mỗi cột phải bằng số gợi ý bên cạnh', 'Sáu đường (3 hàng 3 cột) đều thỏa mãn là qua; quá 40 bước chưa giải ra là thua'],
     en: [
       'Fill a 3×3 grid with 1–9, no repeats within any row or column',
       'Each row and column must add up to the clue shown beside it',
@@ -2653,6 +2679,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点格子可以随时人工干预，加上或拿掉一个细胞',
       '撑满 60 代不灭绝算通关；中途全部死光就失败'
     ],
+    vi: ['Mỗi tế bào nhìn 8 ô xung quanh: tế bào sống có 2~3 hàng xóm sống thì tiếp tục sống, tế bào chết có đúng 3 hàng xóm sống thì sinh ra', 'Bấm vào ô có thể can thiệp bất cứ lúc nào, thêm hoặc bỏ một tế bào', 'Trụ được 60 thế hệ không tuyệt chủng là qua; chết hết giữa chừng là thua'],
     en: [
       'Each cell looks at its 8 neighbours: a live cell with 2–3 live neighbours survives, a dead cell with exactly 3 is born',
       'Tap cells any time to interfere by hand — add one or remove one',
@@ -2710,6 +2737,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '必须按同样的顺序连，点错一个就结束',
       '连对 5 关算通关，图案会从 3 个点一路加到 7 个点'
     ],
+    vi: ['3×3 tổng cộng chín điểm, hệ thống hiện một mẫu trước, sau đó bạn vẽ lại mẫu giống hệt', 'Phải nối theo đúng thứ tự, bấm sai một điểm là kết thúc', 'Nối đúng 5 màn là qua, mẫu sẽ tăng từ 3 điểm lên đến 7 điểm'],
     en: [
       'Nine dots in a 3×3 grid; the game flashes a pattern, then you draw the same one',
       'Follow the same order — one wrong dot ends the run',
@@ -2767,6 +2795,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断这个点是否属于曼德博集合（迭代不逃逸就属于）',
       '凭图形边缘的纹路判断 —— 越靠近边界越难'
     ],
+    vi: ['Mỗi câu đưa một hình phóng to cục bộ của fractal, dấu ＋ ở giữa màn hình chính là điểm cần xác định', 'Xác định điểm này có thuộc tập Mandelbrot hay không (lặp không thoát ra là thuộc)', 'Dựa vào vân ở mép hình để phán đoán — càng gần biên càng khó'],
     en: [
       'Each round shows a magnified slice of the fractal; the ＋ at the very centre marks the point in question',
       'Decide whether that point belongs to the Mandelbrot set (it does if the iteration never escapes)',
@@ -2824,6 +2853,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '交换后能连成 3 个以上同色才会生效并消掉，否则会换回去',
       '消掉后上方的果子落下补新，一次连消越多得分越高'
     ],
+    vi: ['Bấm một quả, rồi bấm một quả liền kề trên dưới trái phải, hai quả đổi chỗ cho nhau', 'Sau khi đổi, nếu tạo thành 3 quả cùng màu trở lên thì có hiệu lực và biến mất, nếu không thì đổi lại', 'Sau khi biến mất, quả phía trên rơi xuống bổ sung quả mới, một lần tiêu liên tiếp càng nhiều điểm càng cao'],
     en: [
       'Tap one fruit, then a neighbour above, below, left or right — the two swap places',
       'The swap only counts if it lines up three or more of a colour; otherwise it swaps back',
@@ -2881,6 +2911,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '第一次点击一定安全，而且周围会自动留出一片空白',
       '数字表示它周围 8 格里有几颗雷，据此推断剩下的雷在哪'
     ],
+    vi: ['Trong khu mìn 9×9 chôn 10 quả mìn, bấm ô để lật', 'Lần bấm đầu tiên chắc chắn an toàn, và xung quanh tự động để lại một vùng trống', 'Số hiển thị cho biết xung quanh 8 ô có bao nhiêu mìn, dựa vào đó suy ra vị trí các quả mìn còn lại'],
     en: [
       'Ten mines hide in a 9×9 field — tap a cell to open it',
       'Your first tap is always safe and automatically clears an opening area around it',
@@ -2938,6 +2969,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '跳过去之后，被跳过的那颗棋子就拿掉',
       '全盘没有任何可跳的走法时结算；只剩 1 颗算通关'
     ],
+    vi: ['Chạm một quân cờ để chọn, rồi chạm vào ô trống cách một ô trên cùng một đường thẳng', 'Sau khi nhảy qua, quân cờ bị nhảy qua sẽ bị gỡ bỏ', 'Khi toàn bàn không còn nước nhảy nào thì tính điểm; chỉ còn 1 quân là qua màn'],
     tr: ['Bir taş seçmek için dokun, sonra aynı düz çizgide bir kare boşlukta olan yere dokun.', 'Atladıktan sonra, atlanan taş oyun dışı kalır.', 'Tüm tahtada atlanacak hamle kalmadığında sonuçlanır; sadece 1 taş kaldığında tur geçilmiş sayılır.'],
     en: [
       'Tap a peg to select it, then tap an empty hole two steps away in the same line',
@@ -2996,6 +3028,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '气就是上下左右相邻的空点；一块棋没气就会被提掉',
       '按中国规则数子，占地多的一方赢'
     ],
+    vi: ['Đặt quân trên các giao điểm 9×9 (không phải trong ô), bạn đi đen trước, AI đi trắng', 'Khí là các điểm trống liền kề trên dưới trái phải; một nhóm quân hết khí sẽ bị nhấc lên', 'Tính theo luật Trung Quốc đếm quân, bên chiếm nhiều đất hơn sẽ thắng'],
     en: [
       'Play on the 9×9 intersections (not the squares); you take black and move first, the AI plays white',
       'Liberties are the empty points next to a stone; a group with no liberties is captured',
@@ -3053,6 +3086,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '一整行填满就会被消掉，消满 10 行算通关',
       '等级越高落得越快；方块堆到顶就失败'
     ],
+    vi: ['← → di chuyển trái phải, ↻ xoay, ⤓ rơi nhanh; khối rơi xuống đáy thì cố định lại', 'Một hàng đầy sẽ bị xóa, xóa đủ 10 hàng là qua màn', 'Cấp càng cao rơi càng nhanh; khối chất lên tới đỉnh là thua'],
     en: [
       '← → move sideways, ↻ rotates, ⤓ drops fast; a piece locks once it lands',
       'A completely filled row clears away — clear 10 rows to pass',
@@ -3110,6 +3144,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '吃到食物身体就变长一格',
       '吃满目标个数的食物算通关；撞墙或咬到自己就结束'
     ],
+    vi: ['Rắn tự động đi một ô mỗi 200ms, trượt trên bàn cờ hoặc chạm phím mũi tên để đổi hướng', 'Ăn thức ăn thì thân rắn dài thêm một ô', 'Ăn đủ số thức ăn mục tiêu là qua màn; đụng tường hoặc cắn phải mình là kết thúc'],
     tr: ['Yılan her 200ms\'de bir kare otomatik ilerler, tahtayı kaydırarak veya ok tuşlarına basarak yön değiştirin.', 'Yemek yediğinde vücudun bir birim uzar.', 'Hedeflenen sayıda yiyeceği yiyerek turu tamamla; duvara çarparsan veya kendini ısırırsan oyun biter.'],
     en: [
       'The snake advances one cell every 200 ms — swipe the board or tap an arrow to turn',
@@ -3168,6 +3203,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '右边的球拍由电脑控制，它会跟着球走',
       '你先拿到 5 分算通关；电脑先到 5 分就失败'
     ],
+    vi: ['Ngón tay kéo lên xuống trên sân để di chuyển vợt bên trái', 'Vợt bên phải do máy tính điều khiển, nó sẽ theo bóng', 'Bạn đạt 5 điểm trước là qua màn; máy tính đạt 5 điểm trước là thua'],
     en: [
       'Drag up and down on the court to move your left paddle',
       'The right paddle is computer-controlled and tracks the ball',
@@ -3771,6 +3807,7 @@ export const HOW_TO: Record<string, HowTo> = {
   },
   'curb_kiss': {
     zh: ['按住蓄力，松手后小车按初速度滑行、摩擦减速直到停下', '赛道末端有多条得分带，越靠后分越高（50/100/200/300）', '最后一条带外沿是悬崖线：停在红线外本回合 0 分；没到第一条带只有 10 分', '一局 5 回合累计总分；距红线越近越刺激'],
+    vi: ['Nhấn giữ để tích lực, thả tay ra xe trượt theo vận tốc ban đầu, ma sát giảm dần cho đến khi dừng lại', 'Cuối đường đua có nhiều dải tính điểm, càng về sau điểm càng cao (50/100/200/300)', 'Ngoài mép dải cuối là vạch vực: dừng ngoài vạch đỏ vòng này 0 điểm; chưa tới dải đầu chỉ được 10 điểm', 'Một ván 5 lượt cộng tổng điểm; càng gần vạch đỏ càng kịch tính'],
     tr: ['Basılı tutarak güç topla, bırakınca araba ilk hızla kayar ve sürtünme ile yavaşlayıp durur', 'Pistin sonunda birden fazla puan şeridi var, geridekiler daha yüksek puan (50/100/200/300)', 'Son şeridin dış kenarı uçurum çizgisi: kırmızı çizginin dışında durursan bu tur 0 puan; ilk şeride ulaşamazsan sadece 10 puan', 'Bir oyun 5 tur toplam puan; kırmızı çizgiye ne kadar yakınsan o kadar heyecanlı'],
     en: ['Hold to charge; on release the car glides and friction slows it to a stop', 'Score bands near the end are worth more (50/100/200/300)', 'Past the last band is the cliff: 0 points; before the first band only 10', 'Five rounds per run; the closer to the line, the better'],
     de: ['Halten zum Laden; beim Loslassen gleitet das Auto und bremst bis zum Stillstand', 'Die Zonen am Ende sind mehr wert (50/100/200/300)', 'Hinter der letzten Zone ist die Klippe: 0 Punkte; vor der ersten nur 10', 'Fünf Runden pro Lauf; je näher an der Linie, desto besser'],
@@ -3785,6 +3822,7 @@ export const HOW_TO: Record<string, HowTo> = {
   },
   'pentago': {
     zh: ['6×6 棋盘分四个 3×3 象限；每回合先落一子，再转一个象限 90°（必须转）', '旋转顺时针/逆时针都行；旋转会同时改变双方棋子位置', '两步都完成后判五连（横/竖/斜 ≥5）；只有行动方成五即胜', '若旋转后双方都成五，行动方胜；棋盘下满无人五连为和局'],
+    vi: ['Bàn cờ 6×6 chia thành bốn góc 3×3; mỗi lượt đặt một quân trước, sau đó xoay một góc 90° (bắt buộc phải xoay)', 'Xoay theo chiều kim đồng hồ hoặc ngược chiều đều được; việc xoay sẽ đồng thời thay đổi vị trí quân của cả hai bên', 'Sau khi hoàn thành cả hai bước, xét thắng 5 liên tiếp (ngang/dọc/chéo ≥5); chỉ bên vừa đi có 5 liên tiếp thì thắng', 'Nếu sau khi xoay cả hai bên đều có 5 liên tiếp, bên vừa đi thắng; bàn cờ lấp đầy mà không ai có 5 liên tiếp là hòa'],
     tr: ['6×6 tahta dört adet 3×3 çeyreğe bölünmüştür; her turda önce bir taş koyulur, sonra bir çeyrek 90° döndürülür (döndürmek zorunludur)', 'Döndürme saat yönünde veya tersi olabilir; döndürme her iki tarafın taşlarının konumunu da değiştirir', 'Her iki adım tamamlandıktan sonra beşli kontrol edilir (yatay/dikey/çapraz ≥5); sadece hamle yapan taraf beş yaparsa kazanır', 'Döndürme sonrası her iki taraf da beş yaparsa hamle yapan kazanır; tahta dolup kimse beş yapamazsa berabere'],
     en: ['6×6 board in four 3×3 quadrants; each turn place a marble, then rotate one quadrant 90° (mandatory)', 'Rotate clockwise or counter-clockwise; rotation moves both sides’ marbles', 'Check five-in-a-row after both steps; only the mover’s five wins', 'If both have five after rotation, the mover wins; full board without five = draw'],
     de: ['6×6-Brett, vier 3×3-Quadranten; pro Zug setzen, dann einen Quadranten 90° drehen (Pflicht)', 'Drehen im oder gegen den Uhrzeigersinn; beide Seiten bewegen sich mit', 'Nach beiden Schritten Fünferlinie prüfen; nur die eigene Fünf gewinnt', 'Haben beide eine Fünf, gewinnt der Ziehende; volles Brett ohne Fünf = Remis'],
@@ -3799,6 +3837,7 @@ export const HOW_TO: Record<string, HowTo> = {
   },
   'banqi': {
     zh: ['4×8 棋盘、32 枚象棋棋子全部背面朝下；红黑各 16 子', '先手翻一枚定颜色；之后每回合可翻一枚暗子、走一格、或吃相邻敌子', '等级：將>士>象>車>馬>炮>兵；兵可吃將，將不能吃兵；炮隔恰好一个子跳吃，不能吃相邻', '暗子必须先翻才能吃；把对方吃到 0 子即胜，连续 60 手无吃子为和局'],
+    vi: ['Bàn cờ 4×8, 32 quân cờ tướng đều úp mặt xuống; mỗi bên đỏ và đen 16 quân', 'Người đi trước lật một quân để xác định màu; sau đó mỗi lượt có thể lật một quân úp, đi một ô, hoặc ăn quân địch liền kề', 'Cấp bậc: Tướng > Sĩ > Tượng > Xe > Mã > Pháo > Tốt; Tốt có thể ăn Tướng, Tướng không ăn được Tốt; Pháo nhảy qua đúng một quân để ăn, không ăn được quân liền kề', 'Quân úp phải lật trước mới ăn được; ăn đến khi đối phương hết quân thì thắng, liên tục 60 nước không ăn quân là hòa'],
     en: ['4×8 board, all 32 pieces face down; 16 each', 'First flip decides colours; then flip, step one square, or capture an adjacent enemy', 'Rank: General > Advisor > Elephant > Chariot > Horse > Cannon > Soldier; Soldier beats General, General cannot beat Soldier; Cannon jumps exactly one screen', 'Face-down pieces cannot be captured; clear the rival to win; 60 moves without capture = draw'],
     de: ['4×8-Brett, alle 32 Steine verdeckt; je 16', 'Erstes Umdrehen bestimmt die Farben; dann umdrehen, ein Feld ziehen oder nachbart schlagen', 'Rang: General > Berater > Elefant > Wagen > Pferd > Kanone > Soldat; Soldat schlägt General, General nicht Soldat; Kanone springt über genau einen Stein', 'Verdeckte Steine sind nicht schlagbar; Gegner leer räumen = Sieg; 60 Züge ohne Schlag = Remis'],
     fr: ['Plateau 4×8, 32 pièces face cachée ; 16 chacun', 'Le premier retournement fixe les couleurs ; puis retourner, avancer d’une case ou capturer un voisin', 'Rang : Général > Conseiller > Éléphant > Char > Cheval > Canon > Soldat ; le Soldat bat le Général, l’inverse est faux ; le Canon saute exactement un obstacle', 'Une pièce cachée ne se capture pas ; videz l’adversaire ; 60 coups sans capture = nul'],
@@ -3812,6 +3851,7 @@ export const HOW_TO: Record<string, HowTo> = {
   },
   'nine_morris': {
     zh: ['24 个点、每方 9 子；先轮流落子，再沿相邻线走子', '成三（三子一线）立刻吃对方 1 子；对方所有子都在三连里才可拆三连', '一方只剩 3 子时可飞到任意空点，叫“飞子”', '把对方打到不足三子或无路可走即胜；连续 50 手无吃子为和局'],
+    vi: ['24 điểm, mỗi bên 9 quân; đầu tiên lần lượt đặt quân, sau đó đi theo các đường kề nhau', 'Tạo thành bộ ba (ba quân thẳng hàng) lập tức ăn 1 quân của đối phương; chỉ khi tất cả quân đối phương đều nằm trong bộ ba mới được phá bộ ba', 'Khi một bên chỉ còn 3 quân có thể bay đến bất kỳ điểm trống nào, gọi là \'bay quân\'', 'Đánh cho đối phương còn dưới ba quân hoặc hết đường đi thì thắng; liên tục 50 nước không ăn quân là hòa'],
     tr: ['24 nokta, her tarafta 9 taş', 'Önce sırayla taş koyulur, sonra komşu çizgiler boyunca taş hareket ettirilir', 'Üçleme (üç taş aynı çizgide) yapılınca hemen rakibin 1 taşı alınır; rakibin tüm taşları üçlemedeyse üçleme bozulabilir', 'Bir taraf sadece 3 taşa kalırsa boş herhangi bir noktaya uçabilir, buna "uçan taş" denir', 'Rakibi 3 taştan aza indirgemek veya hamlesiz bırakmak kazanır; art arda 50 hamle taş alınmazsa berabere'],
     en: ['24 points, 9 pieces each; place all first, then move along lines', 'Three in a line (mill) captures one enemy; only if all enemy pieces are in mills may you break one', 'With only 3 pieces you may fly to any empty point', 'Win by reducing the rival below 3 pieces or blocking all moves; 50 moves without capture = draw'],
     de: ['24 Punkte, je 9 Steine; erst setzen, dann entlang der Linien ziehen', 'Drei in einer Reihe (Mühle) schlägt einen Gegner; erst wenn alle Gegner in Mühlen stehen, darf eine Mühle gebrochen werden', 'Mit nur 3 Steinen darf man fliegen', 'Sieg bei unter 3 Gegnersteinen oder blockierten Zügen; 50 Züge ohne Schlag = Remis'],
@@ -3831,6 +3871,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '推潮：整行平移一格，只有被推出一侧为空才合法；推潮不触发重力，棋子可悬空',
       '行动后立刻判四连：只有你成四你胜；把对手推成四算你输；双方同时四连和局'
     ],
+    vi: ['Bàn cờ 7×7, đỏ đi trước vàng đi sau; mỗi lượt đặt một quân hoặc đẩy một hàng', 'Đặt quân: chọn một cột, quân rơi vào ô trống thấp nhất của cột đó', 'Đẩy sóng: dịch chuyển cả hàng một ô, chỉ hợp lệ khi bên bị đẩy ra ngoài là ô trống; đẩy sóng không kích hoạt trọng lực, quân có thể lơ lửng', 'Sau khi hành động lập tức xét thắng 4 liên tiếp: chỉ bạn có 4 liên tiếp thì bạn thắng; đẩy khiến đối phương thành 4 liên tiếp thì bạn thua; cả hai cùng 4 liên tiếp là hòa'],
     tr: ['7×7 tahta, kırmızı başlar sarı sonra oynar; her turda bir taş koy veya bir satırı it', 'Taş koy: bir sütun seç, taş o sütundaki en alttaki boş kareye düşer', 'İtme: tüm satırı bir kare kaydır, yalnızca itilen taraftaki kare boşsa geçerlidir; itme yerçekimini tetiklemez, taşlar havada kalabilir', 'Hamleden hemen sonra dörtlü kontrolü: yalnızca senin dörtlün olursa kazanırsın; rakibini dörtlü yaparsan kaybedersin; ikiniz de aynı anda dörtlü yaparsanız berabere'],
     en: [
       '7×7 board, red first; each turn drop a piece or push a row',
@@ -3900,6 +3941,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点节点前进；走错可撤销，换一题会生成新图',
       '走完全部边即通关，分数按边数计算'
     ],
+    vi: ['Bàn cờ là một lưới đồ thị, các cạnh được tạo ngẫu nhiên, đảm bảo tồn tại một đường đi vẽ toàn bộ', 'Xuất phát từ điểm sáng, chỉ được đi qua các cạnh liền kề chưa đi qua', 'Đi qua các điểm nút; đi sai có thể hoàn tác, đổi đề sẽ tạo lưới mới', 'Đi hết tất cả các cạnh là hoàn thành, điểm tính theo số cạnh'],
     tr: ['Tahta bir ızgara grafiğidir, kenarlar rastgele oluşturulur ve tek çizgide tamamlanabilen bir yolun var olduğu garantilidir', 'Vurgulanan başlangıç noktasından yola çıkılır, yalnızca komşu ve daha önce geçilmemiş kenarlardan ilerlenir', 'Düğümden düğüme ilerlenir; hata yapılırsa geri alınabilir, soru değiştirilirse yeni bir grafik oluşturulur', 'Tüm kenarlar geçildiğinde tur tamamlanır, puan kenar sayısına göre hesaplanır'],
     en: [
       'The board is a grid graph whose edges always hide a one-stroke path',
@@ -3970,6 +4012,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '分数 = 关卡 + 剩余时间，越往后越快',
       '每局随机变体：标准 / 疾风 / 铁人 / 富饶'
     ],
+    vi: ['Chơi liên tục một mạch: bắn điểm phản xạ, ghi nhớ dãy số, tính nhanh ba môn luân phiên', 'Mỗi môn có giới hạn thời gian; thành công chọn tăng cường: khiên / chậm lại / bỏ qua môn', 'Thất bại có khiên thì thử lại, không thì kết thúc ván; chạy đủ 10 môn là hoàn thành', 'Điểm = số môn + thời gian còn lại, càng về sau càng nhanh', 'Mỗi ván có biến thể ngẫu nhiên: tiêu chuẩn / gió lốc / sắt thép / phú nhiêu'],
     tr: ['Tek oyun sonuna kadar: tepki hedefi, hafıza dizisi, hızlı hesap üç tur dönüşümlü', 'Her turda süre sınırı; başarıda güçlendirme seç: kalkan / yavaşlat / tur atla', 'Başarısızlıkta kalkan varsa tekrar dene, yoksa koşu biter; 10 turu tamamlarsa zafer', 'Puan = tur + kalan süre, ilerledikçe hızlanır', 'Her oyunda rastgele varyant: standart / rüzgar / demir / zengin'],
     en: [
       'One run: reflex targets, memory sequences and quick math rotate',
@@ -4050,6 +4093,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '大吃小、同级同归于尽；炸弹同归于尽；地雷只让工兵挖；夺得军旗该方出局',
       '把两个敌方军旗都夺下即获胜'
     ],
+    vi: ['Bốn người hai đội: bạn cầm đỏ (dưới), đối diện là đồng đội, trái phải là địch', 'Mỗi bên 25 quân, quân kỳ ở đại bản doanh; quân trong hành doanh không thể bị tấn công, quân trong đại bản doanh không thể di chuyển', 'Đi liền kề một ô hoặc trượt thẳng dọc đường ray; công binh có thể rẽ bất kỳ hướng nào trên ô trống', 'Lớn ăn nhỏ, cùng cấp cùng hy sinh; bom cùng hy sinh; mìn chỉ công binh gỡ được; đoạt được quân kỳ thì bên đó bị loại', 'Đoạt được cả hai quân kỳ của địch thì thắng'],
     en: [
       'Four players, two teams: you are red (bottom), opposite is your ally, left/right are enemies',
       'Each side has 25 pieces; the flag sits in a HQ; camps protect; HQ pieces cannot move',
@@ -4129,6 +4173,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '有吃子必须吃，且必须选吃子最多的走法',
       '兵到底线升王，王可沿斜线任意距离走/吃；吃光或困死对方即胜'
     ],
+    vi: ['Bạn cầm trắng đi trước: chấm quân của mình, sau đó chấm điểm xanh', 'Tốt đi chéo một ô về phía trước; ăn quân có thể nhảy về phía trước hoặc phía sau', 'Có quân ăn thì phải ăn, và phải chọn nước ăn nhiều quân nhất', 'Tốt đến cuối bàn phong Vua, Vua có thể đi/ăn theo đường chéo khoảng cách tùy ý; ăn hết hoặc làm đối phương hết nước đi thì thắng'],
     tr: ['Sen beyazla başlarsın: kendi taşına, sonra mavi noktaya tıkla', 'Piyon çapraz bir kare ileri gider; taş alırken ileri veya geri zıplayabilir', 'Taş almak zorunludur ve en çok taş alan hamle seçilmelidir', 'Piyon son sıraya ulaşınca vezir olur, vezir çaprazda istenilen mesafe gider/taş alır; tüm taşları yok et veya rakibi kilitle, kazanırsın'],
     en: [
       'You play white: tap a piece, then a blue dot',
@@ -4198,6 +4243,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只有鼠能下水；鼠在水里不能吃岸上的子',
       '狮/虎可跳过河（河里有鼠则不能跳）；进对方兽穴即胜'
     ],
+    vi: ['Bạn cầm đỏ đi trước: chấm thú của mình, sau đó chấm điểm xanh', 'Lớn ăn nhỏ, cùng cấp ăn nhau; chuột ăn được voi, voi không ăn được chuột', 'Chỉ chuột xuống nước được; chuột ở dưới nước không ăn được quân trên bờ', 'Sư tử/hổ có thể nhảy qua sông (nếu dưới sông có chuột thì không nhảy được); vào hang đối phương thì thắng'],
     tr: ['Kırmızı ile başlarsın: kendi hayvanına tıkla, sonra mavi noktaya tıkla', 'Büyük küçüğü yer, aynı seviye birbirini yer; fare fili yiyebilir, fil fareyi yiyemez', 'Sadece fare suya girebilir; fare sudayken kıyıdaki taşları yiyemez', 'Aslan/kaplan nehri atlayabilir (nehirde fare varsa atlayamaz); rakibin inine girersen kazanırsın'],
     en: [
       'You play red: tap a beast, then a blue dot',
@@ -4267,6 +4313,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '王车易位：王与车都未动、中间无子且王不经过被攻击格',
       '兵到底线可升变；被将军必须应将，将死即胜'
     ],
+    vi: ['Bạn cầm quân trắng đi trước: chạm quân của mình, rồi chạm chấm xanh để đặt quân | Mã đi chữ nhật, tượng đi chéo, xe đi thẳng, hậu đi cả hai, vua đi một ô | Nhập thành: vua và xe chưa di chuyển, giữa không có quân và vua không đi qua ô bị chiếu | Tốt xuống cuối bàn có thể phong cấp; bị chiếu phải ứng chiếu, chiếu hết là thắng', 'Bạn cầm quân đen đi trước, sau khi đặt quân thì lật tất cả quân trắng bị kẹp trên cùng một đường thành quân đen | Phải kẹp được quân đối phương mới được đặt, không còn nước thì tự động bỏ lượt | Cả hai bên đều hết nước (hoặc bàn cờ đầy) thì đếm quân, đen nhiều hơn là qua màn', 'Lưới tùy độ khó 4×4 / 6×6 / 8×8; mỗi hàng, mỗi cột phải có đủ 1~N và không trùng | Số trong mỗi cung kẻ đậm cũng không được trùng | Chạm ô trống rồi chạm số bên dưới để điền, chạm «✕» để xóa; sai đủ 5 lần là thua', 'Đoán một từ tiếng Anh có 5 chữ cái, tổng cộng 5 cơ hội | Dùng bàn phím trên màn hình nhập rồi chạm ⏎ để nộp | Xanh lá = đúng chữ và đúng vị trí, vàng = đúng chữ nhưng sai vị trí, xám = từ này không có chữ đó', 'Một ô vuông xếp ngẫu nhiên các số 1~25, bạn phải chạm theo thứ tự từ 1 đến 25 | Chạm sai sẽ nháy đỏ, thời gian được ghi lại | Chạm xong số cuối cùng là qua màn', 'Bốn khối màu sẽ sáng lên lần lượt, bạn phải chạm lại theo đúng thứ tự | Mỗi màn qua, dãy lại dài thêm một bước | Chạm sai một lần là thua; trụ đến màn 12 là qua màn', '7 cột bài phải xếp theo kiểu «ngược màu, giảm điểm số» | Cột trống chỉ được đặt K | Cả 52 lá bài vào hết cột nền là qua màn; hết bài để lật mà không xếp được là thua', 'Mỗi lần lật hai lá bài, mặt bài hiển thị bằng emoji | Hai lá giống nhau thì giữ nguyên úp lên, khác nhau thì lật lại | Ghép hết tất cả các cặp là qua màn', 'Ba đống đá, lần lượt có 3, 5, 7 viên; thay phiên nhau bốc số lượng bất kỳ từ một đống bất kỳ | Chạm vào viên đá thứ k = bốc k viên từ đống đó | Ai bốc viên cuối cùng thì thua — để AI bốc viên cuối cùng là qua màn', 'Cho một ký hiệu ngữ âm quốc tế, chọn từ đúng trong 4 từ | Số câu thay đổi theo độ khó (thường là 8 câu) | Trả lời đúng từ 6 câu trở lên là qua màn', 'Xem sàng Eratosthenes lọc ra số nguyên tố như thế nào | Tìm số nhỏ nhất chưa bị gạch p (đó là số nguyên tố), gạch lần lượt các bội số từ p² trở đi | p² vượt quá 100 thì xong; lọc xong là qua màn, điểm tính theo số nguyên tố tìm được', 'Hộp lập phương 3 tầng × 4×4 tổng cộng 48 ô, di chuyển lên xuống trái phải, có thêm hai phím «lên tầng / xuống tầng» | Ăn thức ăn thì thân rắn dài ra | Dài đến 8 đốt là qua màn; đụng tường hoặc cắn phải mình là thua', '12 cột có chiều cao ngẫu nhiên, chọn một thuật toán (nổi bọt / chèn / chọn / nhanh) | Tự động hoặc từng bước phát lại mỗi lần «so sánh» và «hoán đổi» — cam là đang so sánh, xanh lá là đã sắp xong | Toàn bộ cột sắp xếp xong là qua màn; số lần so sánh và hoán đổi càng ít điểm càng cao', '8 bộ bài Bích A~K tổng cộng 104 lá, xếp thành 10 cột | Có thể di chuyển cả đoạn bài ngửa «giảm điểm số», đặt lên lá bài lớn hơn nó một bậc; cột trống có thể đặt lá bất kỳ | Gom đủ một bộ K→A thì tự động thu đi; thu đủ số bộ của màn này là qua màn', 'Đèn chiếu sáng ô chứa nó, và chiếu thẳng lên xuống trái phải, gặp tường đen thì dừng | Hai ngọn đèn không được chiếu vào nhau (giữa phải có tường chắn) | Số trên tường = số đèn kề sát nó, phải khớp chính xác; tất cả ô trống đều được chiếu sáng, mọi số đều thỏa là qua màn, vi phạm đủ 8 lần là thua', 'Bàn 6×6, mỗi ô điền 0 hoặc 1 | Mỗi hàng, mỗi cột phải có đúng 3 số 0 và 3 số 1 | Bất kỳ hàng hay cột nào cũng không được xuất hiện ba số giống nhau liên tiếp', 'Hai hòn đảo trên cùng một hàng hoặc cùng một cột mới nối được cầu, giữa không được có đảo khác | Giữa hai đảo tối đa 2 cây cầu, cầu cũng không được cắt nhau | Số trên đảo = số cầu nối vào nó, phải khớp chính xác; tất cả thỏa mãn và mọi đảo liên thông với nhau là qua màn', 'Góc trên bên trái là điểm khởi đầu của «lũ lụt», mỗi bước chọn một màu | Toàn bộ khối liền với góc trên trái sẽ được nhuộm thành màu đó | Trong giới hạn số bước, nhuộm toàn bàn thành một màu là qua màn; hết bước mà chưa đồng nhất là thua', 'Mỗi hàng, mỗi cột, mỗi vùng cùng màu đều đặt đúng một vương miện | Bất kỳ hai vương miện nào không được kề nhau — cả trên dưới trái phải lẫn chéo đều không được | Tất cả yêu cầu thỏa mãn là qua màn', 'Chạm hai ô kề nhau, ghép chúng thành một quân domino | Mỗi tổ hợp điểm (0-0 đến 3-3, tổng cộng 10 loại) chỉ dùng một lần | Phủ kín bàn cờ và 10 quân domino đều khác nhau là qua màn; hết bước là thua', '5×5 mỗi hàng, mỗi cột phải điền 1~5 và không trùng | Còn phải thỏa mãn các dấu bất đẳng thức được đánh dấu giữa các ô | Điền đủ, hàng cột không trùng, mọi dấu bất đẳng thức đều đúng là qua màn; hết bước là thua', 'Mỗi ô vẽ một đường chéo (╲ hoặc ╱) | Số trên mỗi chấm tròn = số đường chéo giao nhau tại điểm đó | Tất cả đường chéo không được tạo thành bất kỳ vòng khép kín nào; thỏa mãn hết là qua màn', 'Tô đen một số ô: số ô đen trong mỗi vùng phải bằng số ghi ở góc | Các ô đen không được kề nhau trên dưới trái phải; tất cả ô trắng phải liên thông | Trong một hàng hoặc một cột, chuỗi ô trắng liên tiếp không được vượt qua hơn hai ranh giới vùng', 'Tô đen một số ô, sao cho mỗi hàng mỗi cột các số không bị tô đen đều không trùng | Các ô tô đen không được kề nhau trên dưới trái phải | Tất cả ô không tô đen phải liên thông; thỏa mãn cả ba điều là qua màn', 'Mỗi ô có thể tô đen hoặc để trắng, số hàng và cột đều đếm từ 1 | Số bên trái hàng thứ r = tổng số cột của các ô đen trong hàng đó | Số phía trên cột thứ c = tổng số hàng của các ô đen trong cột đó'],
     tr: ['Sen beyazla başlarsın: kendi taşına dokun, sonra mavi noktaya taşı | At L şeklinde, fil çapraz, kale düz, vezir ikisi de, şah bir kare gider | Rok: şah ve kale hiç oynamamış, arada taş yok ve şah saldırılan kareden geçmiyor | Piyon son sıraya ulaşınca terfi eder; şah çekilince savunmak zorunlu, mat olunca kazanırsın'],
     en: [
       'You play white: tap a piece, then a blue dot',
@@ -4335,6 +4382,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '必须能夹住对方的子才能落，无处可下就自动跳过',
       '双方都无处可下（或棋盘下满）时数子，黑多算通关'
     ],
+    vi: ['Bạn đi trước với quân đen, sau khi đặt quân, lật tất cả quân trắng bị kẹp trên cùng một hàng thành quân đen', 'Phải kẹp được quân đối phương mới được đặt, nếu không còn nước đi thì tự động bỏ lượt', 'Khi cả hai bên đều không đi được (hoặc bàn cờ đầy) thì đếm quân, đen nhiều hơn là qua ải'],
     tr: ['Sen siyahla başlarsın, taş koyduğunda aynı hatta sıkıştırılan tüm beyaz taşlar siyaha döner', 'Rakibin taşını sıkıştırabiliyorsan taş koyabilirsin, oynayacak yer yoksa otomatik geçilir', 'İki taraf da oynayamazsa (veya tahta dolarsa) taşlar sayılır, siyah fazlaysa tur geçilir'],
     en: [
       'You play black and move first; a move flips every white piece caught in a line between yours',
@@ -4393,6 +4441,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每个粗线宫里的数字也不能重复',
       '点空格选中再点下方数字填入，点「✕」擦除；失误满 5 次就失败'
     ],
+    vi: ['Lưới tùy độ khó 4×4 / 6×6 / 8×8; mỗi hàng, mỗi cột phải có đủ 1~N và không trùng', 'Số trong mỗi cung viền đậm cũng không được trùng', 'Chạm ô trống rồi chạm số bên dưới để điền, chạm «✕» để xóa; sai đủ 5 lần là thất bại'],
     tr: ['Izgara zorluğa göre 4×4 / 6×6 / 8×8; her satır ve her sütunda 1~N sayıları bir kez görünmeli ve tekrar etmemeli', 'Her kalın çizgili kutuda da sayılar tekrar edemez', 'Boş hücreyi seçip alttaki sayıya dokunarak doldurun, «✕» ile silin; 5 hata yaparsanız oyun biter'],
     en: [
       'The grid is 4×4 / 6×6 / 8×8 depending on difficulty; every row and column must contain 1–N with no repeats',
@@ -4451,6 +4500,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '用屏幕键盘输入后点 ⏎ 提交',
       '绿色 = 字母和位置都对，黄色 = 字母对但位置错，灰色 = 这个词里没有它'
     ],
+    vi: ['Đoán một từ tiếng Anh gồm 5 chữ cái, tổng cộng 5 cơ hội', 'Nhập bằng bàn phím trên màn hình rồi chạm ⏎ để gửi', 'Xanh = đúng chữ và đúng vị trí, vàng = đúng chữ nhưng sai vị trí, xám = từ này không có chữ đó'],
     tr: ['5 harfli bir İngilizce kelime tahmin et, toplam 5 hakkın var', 'Ekran klavyesiyle yazıp ⏎ tuşuna basarak gönder', 'Yeşil = harf ve konum doğru, sarı = harf doğru ama konum yanlış, gri = bu kelimede yok', 'Her tahminden sonra renkler ipucu verir, 5 denemede kelimeyi bulmaya çalış'],
     en: [
       'Guess a five-letter English word, with five tries in total',
@@ -4509,6 +4559,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点错会闪红，用时会被记录',
       '点完最后一个数算通关'
     ],
+    vi: ['Trong một ô vuông có các số 1~25 bị xáo trộn, bạn phải chạm theo thứ tự từ 1 đến 25', 'Chạm sai sẽ nhấp nháy đỏ, thời gian được ghi lại', 'Chạm xong số cuối cùng là qua ải'],
     tr: ['1\'den 25\'e kadar karışık sayılar bir karede dizilidir | 1\'den 25\'e sırayla tıklamalısın | Yanlış tıklarsan kırmızı yanıp söner, süre kaydedilir | Son sayıya tıklayınca tur tamamlanır'],
     en: [
       'The numbers 1–25 are scattered across a grid; tap them in order from 1 to 25',
@@ -4567,6 +4618,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每过一关，序列就加长一位',
       '按错一次就失败；撑到第 12 关算通关'
     ],
+    vi: ['Bốn khối màu sẽ sáng lên theo thứ tự, bạn phải chạm lại theo đúng thứ tự đó', 'Mỗi lần qua màn, chuỗi dài thêm một bước', 'Chạm sai một lần là thất bại; trụ đến màn 12 là qua ải'],
     tr: ['Dört renk bloğu sırayla yanar, sen de aynı sırayla geri tıklamalısın', 'Her geçilen turda dizi bir adım uzar', 'Bir kez yanlış basarsan başarısız olursun; 12. tura kadar dayanırsan oyunu geçersin'],
     en: [
       'Four coloured pads light up one after another — tap them back in the same order',
@@ -4625,6 +4677,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '空出来的列只能放 K',
       '52 张牌全部进基础堆算通关；没牌可翻又无处可放就失败'
     ],
+    vi: ['7 cột bài phải xếp theo kiểu «ngược màu, giảm điểm số»', 'Cột trống chỉ được đặt K', '52 lá bài vào hết cột nền là qua ải; hết bài để lật mà không xếp được là thất bại'],
     tr: ['7 sütunlu kart destesi «renkleri zıt, sayıları azalan» şekilde dizilir', 'Boşalan sütuna sadece K konabilir', '52 kartın tamamı temel destelere girerse oyun kazanılır; açılacak kart kalmaz ve yer bulunamazsa kaybedilir'],
     en: [
       'The seven columns build down in alternating colours',
@@ -4683,6 +4736,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '两张图案相同就保留翻开，不同就翻回去',
       '全部配成对算通关'
     ],
+    vi: ['Mỗi lần lật hai lá bài, mặt bài hiển thị bằng emoji', 'Hai lá giống nhau thì giữ nguyên mở, khác nhau thì lật lại', 'Ghép hết tất cả các cặp là qua ải'],
     en: [
       'Flip two cards at a time; the faces are emoji',
       'Matching pairs stay face up, mismatches flip back',
@@ -4740,6 +4794,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点第 k 颗石子 = 从这一堆拿走 k 颗',
       '谁拿走最后一颗谁就输 —— 让 AI 拿走最后一颗算通关'
     ],
+    vi: ['Ba đống đá, lần lượt có 3, 5, 7 viên; thay phiên nhau bốc từ một đống bất kỳ với số lượng tùy ý', 'Chạm vào viên đá thứ k = bốc k viên từ đống đó', 'Ai bốc viên cuối cùng thì thua — để AI bốc viên cuối cùng là qua ải'],
     tr: ['3 taş yığını: sırasıyla 3, 5, 7 taş', 'sırayla herhangi bir yığından istediğiniz kadar taş alın', 'k. taşa dokunmak = o yığından k taş almak', 'son taşı alan kaybeder — AI’ın son taşı alması = geçiş'],
     en: [
       'Three piles of 3, 5 and 7 stones; take turns removing any number from any single pile',
@@ -4798,6 +4853,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '题数随难度变化（普通 8 题）',
       '答对 6 题以上算通关'
     ],
+    vi: ['Cho một ký hiệu ngữ âm quốc tế, chọn từ đúng trong 4 từ', 'Số câu thay đổi theo độ khó (thường là 8 câu)', 'Trả lời đúng từ 6 câu trở lên là qua ải'],
     tr: ['Bir IPA sembolü verilir, 4 kelimeden doğru olanı seç | Soru sayısı zorluğa göre değişir (normal 8 soru) | 6 sorudan fazlasını doğru bilmek geçiş sayılır'],
     en: [
       'You are shown a phonetic transcription — pick the matching word from four',
@@ -4856,6 +4912,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '找到最小的未划掉数 p（它就是素数），把从 p² 起的倍数一个个划掉',
       'p² 超过 100 就收工；筛完算通关，积分按找出的素数个数给'
     ],
+    vi: ['Xem sàng Eratosthenes sàng ra số nguyên tố như thế nào', 'Tìm số nhỏ nhất chưa bị gạch p (đó là số nguyên tố), gạch lần lượt các bội số từ p² trở đi', 'Khi p² vượt quá 100 thì dừng; sàng xong là qua ải, điểm tính theo số nguyên tố tìm được'],
     tr: ['En küçük işaretlenmemiş sayıyı bul (o asaldır), p²\'den başlayarak katlarını tek tek sil', 'p² 100\'ü geçince iş biter; eleme tamamlanınca seviye geçilir, puan bulunan asal sayı adedine göre verilir', 'Eratosthenes eleğinin asalları nasıl ayıkladığını izle'],
     en: [
       'Watch the Sieve of Eratosthenes uncover the primes',
@@ -4914,6 +4971,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '吃到食物身体变长',
       '长到 8 节算通关；撞墙或咬到自己就失败'
     ],
+    vi: ['Hộp lập phương 3 tầng × 4×4 gồm 48 ô, di chuyển lên xuống trái phải, có thêm hai phím “lên tầng / xuống tầng”', 'Ăn thức ăn thì thân rắn dài ra', 'Dài đến 8 đốt là qua màn; đụng tường hoặc cắn phải mình là thua'],
     tr: ['3 kat × 4×4 toplam 48 hücreli 3D kutu, yukarı/aşağı/sağ/sol hareket + "kat çık / kat in" tuşları', 'Yemek yiyince vücut uzar', '8 bölüme ulaşınca seviye geçilir; duvara çarpınca veya kendini ısırınca oyun biter'],
     en: [
       'A 3D box of 3 layers × 4×4 (48 cells); move with up/down/left/right plus two extra keys to rise or drop a layer',
@@ -4972,6 +5030,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '自动或单步播放每一次「比较」与「交换」—— 橙色是正在比，绿色是已排好',
       '整列排好算通关；比较和交换次数越少分越高'
     ],
+    vi: ['12 cây cột với độ cao ngẫu nhiên, chọn một thuật toán (nổi bọt / chèn / chọn / nhanh)', 'Tự động hoặc phát từng bước mỗi lần “so sánh” và “hoán đổi” — màu cam là đang so sánh, màu xanh lá là đã sắp xếp xong', 'Sắp xếp toàn bộ cột là qua màn; số lần so sánh và hoán đổi càng ít thì điểm càng cao'],
     tr: ['12 rastgele yükseklikte sütun, bir algoritma seç (Kabarcık / Ekleme / Seçim / Hızlı)', 'Her "karşılaştırma" ve "takas" otomatik veya adım adım oynatılır — turuncu karşılaştırılıyor, yeşil sıralanmış', 'Tüm sütun sıralanınca tur tamamlanır; karşılaştırma ve takas sayısı ne kadar azsa puan o kadar yüksek'],
     en: [
       'Twelve bars of random height — pick an algorithm (bubble, insertion, selection or quick)',
@@ -5030,6 +5089,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '可以整段搬「点数递减」的正面牌，放到比它大一点的牌上；空列能放任意牌',
       '集齐 K→A 一整组就自动收走；收满本档组数算通关'
     ],
+    vi: ['8 bộ bài Bích A~K tổng cộng 104 lá, xếp thành 10 cột', 'Có thể di chuyển cả đoạn bài ngửa có “số giảm dần” lên lá bài lớn hơn nó một bậc; cột trống có thể đặt bất kỳ lá bài nào', 'Gom đủ một bộ K→A thì tự động thu hồi; thu đủ số bộ theo màn là qua'],
     tr: ['8 deste maça A~K toplam 104 kart, 10 sütuna dizilir', '"sayı değeri azalan" açık kartları bir bütün olarak taşıyabilirsin, kendisinden bir büyük kartın üstüne koy; boş sütuna herhangi bir kart konabilir', 'K→A tam bir set toplanınca otomatik kaldırılır; bu seviyedeki set sayısını tamamlarsan geçersin'],
     en: [
       'Eight decks of spades, A to K, 104 cards laid out in 10 columns',
@@ -5088,6 +5148,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '两盏灯不能互相照到（中间必须有墙挡着）',
       '墙上的数字 = 紧挨着它的灯数，必须刚好相等；所有空格都被照亮、数字全满足算通关，违规满 8 次失败'
     ],
+    vi: ['Đèn chiếu sáng ô đang đứng và chiếu thẳng lên xuống trái phải, gặp tường đen thì dừng', 'Hai ngọn đèn không được chiếu vào nhau (giữa phải có tường chắn)', 'Số trên tường = số đèn kề sát nó, phải khớp chính xác; tất cả ô trống được chiếu sáng và các số đều thỏa mãn là qua màn, vi phạm đủ 8 lần là thua'],
     tr: ['Lamba bulunduğu hücreyi ve yukarı/aşağı/sağ/sol yönlerde duvara çarpana kadar aydınlatır', 'İki lamba birbirini göremez (aralarında mutlaka duvar olmalı)', 'Duvardaki sayı = hemen yanındaki lamba sayısı, tam olarak eşit olmalı; tüm boş hücreler aydınlanıp tüm sayılar sağlanırsa tur geçilir, 8 kez kural ihlali yapılırsa başarısız olunur'],
     en: [
       'A lamp lights its own cell and shines straight up, down, left and right until a black wall blocks it',
@@ -5146,6 +5207,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每行、每列都要正好有 3 个 0 和 3 个 1',
       '任何一行或一列都不能出现连续三个相同的数'
     ],
+    vi: ['Bàn cờ 6×6, mỗi ô điền 0 hoặc 1', 'Mỗi hàng, mỗi cột phải có đúng 3 số 0 và 3 số 1', 'Bất kỳ hàng hoặc cột nào cũng không được xuất hiện ba số giống nhau liên tiếp'],
     en: [
       'A 6×6 grid where every cell holds a 0 or a 1',
       'Each row and column must contain exactly three 0s and three 1s',
@@ -5203,6 +5265,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '两座岛之间最多 2 座桥，桥也不能交叉',
       '岛上的数字 = 连到它的桥数，必须刚好相等；全部满足且所有岛连成一片算通关'
     ],
+    vi: ['Chỉ hai hòn đảo trên cùng một hàng hoặc cùng một cột mới có thể nối cầu, giữa không được có đảo khác', 'Giữa hai hòn đảo tối đa 2 cây cầu, cầu cũng không được bắt chéo nhau', 'Số trên đảo = số cầu nối tới nó, phải khớp chính xác; tất cả thỏa mãn và các đảo liên thông thành một khối là qua màn'],
     en: [
       'Only two islands in the same row or column can be bridged, with no other island between them',
       'At most two bridges may join a pair, and bridges never cross',
@@ -5260,6 +5323,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '与左上角连通的一整块会被染成那个颜色',
       '在步数上限内把整盘染成同一个颜色算通关；步数用尽还没统一就失败'
     ],
+    vi: ['Góc trên bên trái là điểm khởi đầu của “lũ”, mỗi bước chọn một màu', 'Toàn bộ khối liền với góc trên bên trái sẽ được nhuộm thành màu đó', 'Trong giới hạn số bước cho phép, nhuộm toàn bộ bàn cờ thành một màu là qua màn; hết bước mà chưa đồng nhất là thua'],
     en: [
       'The flood starts in the top-left corner; each move you pick a colour',
       'Everything connected to the top-left region turns that colour',
@@ -5317,6 +5381,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '任意两个皇冠不能相邻 —— 上下左右和斜角都不行',
       '全部要求满足算通关'
     ],
+    vi: ['Mỗi hàng, mỗi cột, mỗi vùng cùng màu đều đặt đúng một chiếc vương miện', 'Bất kỳ hai vương miện nào không được đứng cạnh nhau — lên xuống trái phải và chéo đều không được', 'Tất cả yêu cầu thỏa mãn là qua màn'],
     en: [
       'Every row, every column and every coloured region holds exactly one crown',
       'No two crowns may touch, not even diagonally',
@@ -5374,6 +5439,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每种点数组合（0-0 到 3-3，共 10 种）只能用一次',
       '铺满棋盘且 10 种骨牌各不相同算通关；步数用尽就失败'
     ],
+    vi: ['Chạm vào hai ô cạnh nhau để ghép chúng thành một quân domino', 'Mỗi tổ hợp điểm (0-0 đến 3-3, tổng cộng 10 loại) chỉ được dùng một lần', 'Phủ kín bàn cờ và 10 quân domino đều khác nhau là qua màn; hết bước là thua'],
     en: [
       'Tap two adjacent cells to pair them into a domino',
       'Each number pair (0-0 through 3-3, ten kinds in all) may be used only once',
@@ -5431,6 +5497,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '还要满足格与格之间标出的不等号',
       '填满且行列不重复、所有不等号成立算通关；步数用尽就失败'
     ],
+    vi: ['5×5 mỗi hàng, mỗi cột đều phải điền 1~5 và không trùng lặp', 'Còn phải thỏa mãn các dấu bất đẳng thức được đánh dấu giữa các ô', 'Điền đầy đủ, hàng cột không trùng và tất cả dấu bất đẳng thức đều đúng là qua màn; hết bước là thua'],
     tr: ['5×5 her satır ve her sütuna 1~5 yazılacak ve tekrar etmeyecek.', 'Ayrıca kutular arasında belirtilen eşitsizlik işaretlerini de sağlamalıdır.', 'Tabloyu doldurup satır ve sütunlarda tekrar olmaması ve tüm eşitsizlik işaretlerinin sağlanmasıyla geçilir; hamleler biterse kaybedilir.'],
     en: [
       'A 5×5 grid where every row and column holds 1–5 with no repeats',
@@ -5489,6 +5556,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每个圆点上的数字 = 交汇在这个点的斜线条数',
       '所有斜线不能围成任何闭合回路；全部满足算通关'
     ],
+    vi: ['Mỗi ô vẽ một đường chéo (╲ hoặc ╱)', 'Số tại mỗi chấm tròn = số đường chéo giao tại điểm đó', 'Tất cả các đường chéo không được tạo thành bất kỳ vòng khép kín nào; thỏa mãn tất cả thì qua màn'],
     en: [
       'Draw one diagonal in every square, either ╲ or ╱',
       'The number on each dot equals how many diagonals meet at that point',
@@ -5546,6 +5614,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '黑格之间不能上下左右相邻；所有白格必须连成一片',
       '一行或一列里连续的白格不能跨越两条以上分区边界'
     ],
+    vi: ['Tô đen một số ô: số ô đen trong mỗi vùng phải bằng số ghi ở góc', 'Các ô đen không được chạm nhau theo chiều ngang hoặc dọc; tất cả ô trắng phải liền thành một khối', 'Trong một hàng hoặc một cột, chuỗi ô trắng liên tiếp không được vượt qua hơn hai ranh giới vùng'],
     tr: ['Bazı hücreleri karalayın: her bölgedeki siyah hücre sayısı köşede yazan sayıya eşit olmalıdır.', 'Siyah hücreler birbirine üst, alt, sağ veya sol komşu olamaz; tüm beyaz hücreler tek bir parça halinde bağlı olmalıdır.', 'Bir satır veya sütundaki ardışık beyaz kareler, ikiden fazla bölge sınırını geçemez.'],
     en: [
       'Blacken some cells so that each region holds exactly the number of black cells shown in its corner',
@@ -5604,6 +5673,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '涂黑的格子不能上下左右相邻',
       '所有没涂黑的格子要连成一片；三条全满足算通关'
     ],
+    vi: ['Tô đen một số ô sao cho mỗi hàng và mỗi cột, các số không bị tô đen không trùng lặp', 'Các ô đen không được chạm nhau theo chiều ngang hoặc dọc', 'Tất cả các ô không bị tô đen phải liền thành một khối; thỏa mãn cả ba điều thì qua màn'],
     tr: ['Bazı hücreleri karalayın, öyle ki her satır ve her sütunda karalanmamış sayılar tekrar etmesin.', 'Siyah boyalı hücreler yukarı, aşağı, sağ ve sol yönlerde birbirine komşu olamaz.', 'Tüm boyanmamış kareler tek parça olmalı; üç koşulun tamamı sağlanırsa geçilir.'],
     en: [
       'Blacken cells so that the unblackened numbers in every row and column never repeat',
@@ -5662,6 +5732,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '第 r 行左边的数字 = 这一行黑格所在列号之和',
       '第 c 列上边的数字 = 这一列黑格所在行号之和'
     ],
+    vi: ['Mỗi ô có thể tô đen hoặc để trắng, số hàng và số cột đều đếm từ 1', 'Số bên trái hàng r = tổng số cột của các ô đen trong hàng đó', 'Số phía trên cột c = tổng số hàng của các ô đen trong cột đó'],
     en: [
       'Blacken or leave each cell blank; rows and columns are numbered from 1',
       'The number left of row r is the sum of the column numbers of that row’s black cells',
@@ -5719,6 +5790,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每条横向或竖向的连续串里数字不能重复，且和要等于串首那个提示数',
       '四条串全部满足算通关；步数用尽就失败'
     ],
+    vi: ['Bàn cờ hình chữ thập 4×4, ô trắng điền số 1~9, ô đen là ô gợi ý', 'Trong mỗi chuỗi liên tiếp theo chiều ngang hoặc dọc, các số không được trùng lặp và tổng phải bằng số gợi ý ở đầu chuỗi', 'Thỏa mãn cả bốn chuỗi thì qua màn; hết số bước thì thất bại'],
     en: [
       'A 4×4 crossword-style grid — fill the white cells with 1–9, the black cells hold the clues',
       'Within each horizontal or vertical run the digits never repeat, and they add up to the clue at its start',
@@ -5776,6 +5848,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每个同色的「笼」（一组相邻格）里的数字用左上角标出的运算算出目标值',
       '单格笼就是这个数字本身；行列合法且所有笼都满足算通关'
     ],
+    vi: ['Bàn cờ 4×4, mỗi hàng và mỗi cột phải có các số 1~4 mỗi số một lần', 'Trong mỗi "lồng" cùng màu (một nhóm ô liền kề), các số phải dùng phép tính ghi ở góc trên bên trái để ra giá trị mục tiêu', 'Lồng một ô chính là số đó; hàng cột hợp lệ và tất cả lồng thỏa mãn thì qua màn'],
     en: [
       'A 4×4 grid where every row and column contains 1–4 exactly once',
       'Each coloured cage of adjacent cells must reach its target using the operation shown in its corner',
@@ -5833,6 +5906,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一个方块选中，再点方向键把它推进相邻的空格（一次一格）',
       '曹操的左上角走到最底部中央那格算通关；步数超过上限就失败'
     ],
+    vi: ['Bố cục kinh điển "hoành đao lập mã": Tào Tháo 2×2 ở giữa trên, bốn đại tướng dọc ở hai bên, Quan Vũ ngang ở giữa, bốn tốt giữ đáy', 'Chạm vào một khối để chọn, rồi chạm phím mũi tên để đẩy nó vào ô trống liền kề (mỗi lần một ô)', 'Góc trên bên trái của Tào Tháo đi đến ô trung tâm phía dưới cùng thì qua màn; vượt quá số bước giới hạn thì thất bại'],
     tr: ['Klasik "Heng Dao Li Ma" düzeni: Cao Cao 2×2 üst ortada, dört general dikey olarak iki yanda, Guan Yu yatay ortada, dört asker altta | Bir kareye tıklayıp seçin, sonra ok tuşuyla boş komşu kareye itin (her seferinde bir kare) | Cao Cao\'nun sol üst köşesi en alt orta kareye ulaşırsa geçilir; hamle sayısı limiti aşarsa başarısız'],
     en: [
       'The classic Klotski layout: the 2×2 Cao Cao sits top-centre, four generals stand upright on the sides, Guan Yu lies across the middle, four soldiers guard the bottom',
@@ -5891,6 +5965,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '数字 = 从这个格子朝上下左右看出去能看见的黑格数（视线撞到第一个黑格就停）',
       '两个黑格不能上下左右相邻，而且所有白格必须连成一片'
     ],
+    vi: ['Mỗi ô có thể tô đen hoặc để trắng; ô có số chắc chắn là ô trắng', 'Số = số ô đen nhìn thấy từ ô đó theo bốn hướng lên, xuống, trái, phải (tầm nhìn dừng lại khi gặp ô đen đầu tiên)', 'Hai ô đen không được chạm nhau theo chiều ngang hoặc dọc, và tất cả ô trắng phải liền thành một khối'],
     tr: ['Her kare siyaha boyanabilir veya boş bırakılabilir; sayı içeren kareler kesinlikle beyazdır | Sayı = bu kareden yukarı, aşağı, sol ve sağa bakıldığında görülen siyah kare sayısı (görüş ilk siyah kareye çarpınca durur) | İki siyah kare yan yana (dikey veya yatay) olamaz ve tüm beyaz kareler bağlantılı olmalıdır'],
     en: [
       'Blacken or leave each cell blank; any cell with a number is always white',
@@ -5949,6 +6024,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每艘船都必须被至少一座灯塔照到（灯光沿上下左右直射，遇礁石被挡）',
       '两座灯塔不能互相照到；船全亮且灯塔互不照算通关'
     ],
+    vi: ['Trên biển rải rác đá ngầm 🪨 và tàu 🚢, cần đặt đèn hải đăng 💡 vào các ô nước trống', 'Mỗi tàu phải được chiếu sáng bởi ít nhất một ngọn đèn (ánh sáng chiếu thẳng theo bốn hướng, bị đá ngầm chặn lại)', 'Hai ngọn đèn không được chiếu vào nhau; tàu đều sáng và đèn không chiếu nhau thì qua màn'],
     tr: ['Deniz yüzeyinde kayalar 🪨 ve gemiler 🚢 dağılmıştır; boş su karelerine deniz feneri 💡 yerleştirin | Her gemi en az bir deniz feneri tarafından aydınlatılmalıdır (ışık yukarı, aşağı, sol ve sağa düz gider, kayaya çarpınca durur) | İki deniz feneri birbirini aydınlatamaz; tüm gemiler aydınlanmış ve fenerler birbirini aydınlatmıyorsa geçilir'],
     en: [
       'Reefs 🪨 and ships 🚢 dot the sea — place lighthouses 💡 in the empty water cells',
@@ -6007,6 +6083,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每点一下都是这五格同时翻转，没有例外',
       '全盘熄灭算通关；步数用尽就失败'
     ],
+    vi: ['Bàn đèn 5×5, chạm vào một ô sẽ làm ô đó và bốn ô trên dưới trái phải cùng "sáng ↔ tắt" đảo trạng thái', 'Mỗi lần chạm đều là năm ô này đồng thời đảo trạng thái, không có ngoại lệ', 'Toàn bàn tắt hết thì qua màn; hết số bước thì thất bại'],
     en: [
       'On a 5×5 board, tapping a cell toggles it and its four edge-neighbours between lit and dark',
       'Every tap flips exactly those five cells at once',
@@ -6064,6 +6141,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每块磁铁必须一端是正极 ＋、另一端是负极 －，不能两端同极',
       '最右一列数字 = 该行的正极个数，最下一行数字 = 该列的正极个数'
     ],
+    vi: ['Bàn cờ được chia thành 8 nhóm gồm 2 ô liền nhau theo chiều ngang, mỗi nhóm là hai đầu của một cục nam châm', 'Mỗi cục nam châm phải có một đầu là cực dương ＋ và đầu kia là cực âm －, không được cùng cực', 'Cột ngoài cùng bên phải ghi số = số cực dương của hàng đó, hàng dưới cùng ghi số = số cực dương của cột đó'],
     en: [
       'The board is cut into eight horizontal pairs — each pair is the two poles of one magnet',
       'Every magnet must have one ＋ pole and one － pole; both ends can never be the same',
@@ -6121,6 +6199,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '⚫ 黑圈处必须拐弯（前后两格在它的垂直方向上）',
       '⚪ 白圈处必须直行（前后两格在同一直线上）；回路闭合且所有圆圈规则都满足算通关'
     ],
+    vi: ['Dùng một đường khép kín không cắt nhau, không tự chồng chéo đi qua tất cả các vòng tròn', '⚫ Tại vòng đen phải rẽ (hai ô trước và sau nằm theo hướng vuông góc với nó)', '⚪ Tại vòng trắng phải đi thẳng (hai ô trước và sau nằm trên cùng một đường thẳng); đường khép kín và tất cả quy tắc vòng tròn đều thỏa mãn là qua màn'],
     en: [
       'Thread one closed loop through every circle — no crossings, no self-intersections',
       'At a ⚫ black circle the loop must turn, with the two neighbouring cells perpendicular to each other',
@@ -6178,6 +6257,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '走过的格子数字会全部累加',
       '到达终点时总路径和必须恰好等于目标数；中途超出、步数用尽、或到了终点但和不对都算失败'
     ],
+    vi: ['Đi từ góc trên bên trái đến góc dưới bên phải 🏁, chỉ được đi lên, xuống, trái, phải và không được đi lại đường cũ', 'Các số trên ô đã đi sẽ được cộng dồn', 'Khi đến đích, tổng đường đi phải đúng bằng số mục tiêu; nếu vượt quá giữa chừng, hết bước đi, hoặc đến đích mà tổng không đúng đều tính là thất bại'],
     en: [
       'Travel from the top-left corner to the 🏁 bottom-right, moving only up, down, left or right, without retracing',
       'The digits of every cell you cross are added up along the way',
@@ -6235,6 +6315,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '其余格子涂黑，全部黑格要连成一整片墙',
       '墙里不能出现 2×2 的整块黑格；不可逆的错手满 3 次就失败'
     ],
+    vi: ['Mỗi con số là một "hòn đảo", số ô của đảo phải đúng bằng con số đó', 'Các ô còn lại tô đen, tất cả ô đen phải liền thành một mảng tường duy nhất', 'Trong tường không được xuất hiện khối 2×2 toàn ô đen; nếu sai lầm không thể sửa đủ 3 lần thì thất bại'],
     tr: ['Her rakam bir "ada"dır ve adanın hücre sayısı tam olarak o rakama eşit olmalıdır.', 'Kalan hücreler siyaha boyanacak ve tüm siyah hücreler tek bir duvar oluşturacak şekilde birbirine bağlanmalı.', 'Duvarda 2×2 boyutunda tamamen siyah bir blok bulunamaz; geri alınamaz hatalar 3 kez olursa başarısız olursun.'],
     en: [
       'Each number seeds an island whose size must equal that number exactly',
@@ -6293,6 +6374,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '所有黑格必须两两拼成多米诺（每对横向或竖向相邻）',
       '4 块区域各 2 个黑格、黑格全部成对算通关；非法落子满 5 次就失败'
     ],
+    vi: ['Mỗi vùng chứa đúng 2 ô đen', 'Tất cả ô đen phải ghép thành từng cặp domino (mỗi cặp nằm cạnh nhau theo chiều ngang hoặc dọc)', '4 vùng mỗi vùng 2 ô đen, tất cả ô đen đều thành cặp là qua màn; đặt sai 5 lần thì thất bại'],
     en: [
       'Each region holds exactly two black cells',
       'All black cells must pair up into dominoes — each pair adjacent horizontally or vertically',
@@ -6350,6 +6432,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每块矩形里恰好有一个数字，而且矩形的格数要等于那个数字',
       '25 格全部被合法矩形覆盖算通关；非法尝试满 3 次就失败'
     ],
+    vi: ['Chia toàn bộ bàn cờ thành nhiều hình chữ nhật', 'Mỗi hình chữ nhật chứa đúng một con số và số ô của hình chữ nhật phải bằng con số đó', '25 ô đều được phủ bởi các hình chữ nhật hợp lệ là qua màn; thao tác sai 3 lần thì thất bại'],
     en: [
       'Cut the whole board into rectangles',
       'Each rectangle must contain exactly one number, and its cell count must equal that number',
@@ -6407,6 +6490,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点空格选中，再点下方 A~F 填入；点「✕」擦除',
       '36 格填满且行、列、宫都不重复算通关；失误满 5 次就失败'
     ],
+    vi: ['Bàn cờ 6×6, dùng A~F thay cho số, mỗi cung gồm 3 hàng × 2 cột', 'Chạm vào ô trống để chọn, rồi chạm A~F bên dưới để điền; chạm "✕" để xóa', 'Điền đủ 36 ô và không trùng ở hàng, cột, cung là qua màn; sai 5 lần thì thất bại'],
     en: [
       'A 6×6 grid using A–F instead of digits, with 3×2 boxes',
       'Tap a cell then a letter below to fill it, or ✕ to erase',
@@ -6464,6 +6548,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '同一行或同一列、中间没有别的岛才能连；两岛之间最多 2 座桥，桥不交叉',
       '岛上的数字 = 连到它的桥数；全部满足且所有岛连成一片算通关'
     ],
+    vi: ['Bàn cờ lớn 7×7, 11 hòn đảo, quy tắc giống "Cầu nối", chỉ khác là dày hơn', 'Cùng hàng hoặc cùng cột, giữa không có đảo khác mới nối được; giữa hai đảo tối đa 2 cây cầu, cầu không được cắt nhau', 'Số trên đảo = số cầu nối vào nó; tất cả thỏa mãn và các đảo liên thông với nhau là qua màn'],
     en: [
       'A bigger 7×7 board with eleven islands — same rules as Bridges, just denser',
       'Only islands sharing a row or column with nothing between them can connect; at most two bridges per pair, never crossing',
@@ -6521,6 +6606,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '同数字的连通块，格数必须恰好等于那个数字',
       '例如数字 4 只能出现在由 4 格连成的一块里'
     ],
+    vi: ['Điền số vào tất cả ô trống', 'Các khối liên thông có cùng số phải có số ô đúng bằng con số đó', 'Ví dụ số 4 chỉ xuất hiện trong một khối gồm 4 ô liền nhau'],
     en: [
       'Fill every empty cell with a number',
       'A connected block of identical numbers must contain exactly that many cells',
@@ -6578,6 +6664,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '涂黑后每行、每列没被涂黑的数字都不重复',
       '黑格不能上下左右相邻，而且所有白格必须连成一片'
     ],
+    vi: ['Phiên bản nâng cao 8×8 của Number One, quy tắc giống bản 5×5', 'Sau khi tô đen, các số không bị tô ở mỗi hàng và mỗi cột đều không trùng nhau', 'Các ô đen không được cạnh nhau theo chiều ngang hoặc dọc, và tất cả ô trắng phải liền thành một mảng'],
     en: [
       'An 8×8 version of Hitori with the same rules as the smaller board',
       'After blackening, the remaining numbers in every row and column must be unique',
@@ -7213,6 +7300,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点两个节点就能交换它们的位置',
       '把交叉数降到 0 算通关；步数用完还有交叉就失败'
     ],
+    vi: ['Sáu nút xếp thành một hàng, ở giữa có nhiều đường nối chéo nhau | Chạm vào hai nút để hoán đổi vị trí của chúng | Giảm số giao điểm về 0 là qua màn; hết số bước mà vẫn còn giao điểm thì thất bại'],
     tr: ['Altı düğüm bir sıra halinde dizilidir, arada birbirini kesen birçok çizgi vardır', 'İki düğüme tıklayarak yerlerini değiştirebilirsiniz', 'Kesişme sayısını 0’a indirirseniz seviye geçilir; hamleler bitip hâlâ kesişme varsa başarısız olursunuz'],
     en: [
       'Six nodes sit in a row with many lines crossing between them',
@@ -7271,6 +7359,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每个数字格的八邻域里，黑格要按数字连成相应段数（比如「1 2」= 一段 1 格、隔开、再一段 2 格）',
       '黑格连成一片、不许出现 2×2 黑块、数字格本身不能涂黑；180 秒倒计时归零就失败'
     ],
+    vi: ['Bàn cờ 5×5, tô đen một số ô | Trong tám ô xung quanh mỗi ô số, các ô đen phải nối thành số đoạn tương ứng (ví dụ «1 2» = một đoạn 1 ô, cách ra, rồi một đoạn 2 ô) | Các ô đen nối liền thành một khối, không được xuất hiện khối đen 2×2, bản thân ô số không được tô đen; đếm ngược 180 giây về 0 là thất bại'],
     tr: ['5×5\'lik bir tahta, bazı hücreleri siyaha boya', 'Her sayı hücresinin sekiz komşusunda, siyah hücreler sayıya göre ilgili parça sayısında bitişik olmalı (ör. «1 2» = 1 hücrelik bir parça, arayla, sonra 2 hücrelik bir parça)', 'Siyah hücreler tek bir bağlı alan oluşturmalı, 2×2 siyah blok yasak, sayı hücreleri boyanamaz; 180 saniyelik geri sayım sıfıra ulaşırsa kaybedersin'],
     en: [
       'Blacken some cells on a 5×5 board',
@@ -7329,6 +7418,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点空格选中，再点数字键盘填入；再点同一个数字就是擦掉',
       '普通档：填满本档所有格子且无冲突算通关；冲突满 3 次就失败（冲突的数不会落盘）；题数与通关线随难度变化'
     ],
+    vi: ['Kích thước bàn cờ thay đổi theo độ khó 7×7 / 10×10 / 13×13; mỗi hàng, mỗi cột đều phải chứa các số từ 0 đến N-1 mỗi số đúng một lần | Chạm vào ô trống để chọn, rồi chạm vào bàn phím số để điền; chạm lại vào cùng một số là xóa đi | Chế độ thường: điền đầy tất cả các ô của màn này mà không có xung đột là qua màn; xung đột đủ 3 lần là thất bại (số xung đột sẽ không được ghi vào bàn); số câu và số màn qua thay đổi theo độ khó'],
     en: [
       'The grid is 7×7 / 10×10 / 13×13 depending on difficulty; every row and column must contain 0 to N-1 exactly once',
       'Tap a cell then a digit to fill it; tapping the same digit again erases',
@@ -7386,6 +7476,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '帐篷之间不能相邻 —— 上下左右和斜角都不行',
       '行列边上的数字是该行/该列的帐篷总数；全部满足算通关，违规摆放 3 次就失败'
     ],
+    vi: ['Trên bàn cờ 6×6, mỗi cái cây phải đặt đúng một cái lều bên cạnh | Các lều không được liền kề nhau — cả trên dưới trái phải lẫn chéo đều không được | Các số ở mép hàng/cột là tổng số lều trong hàng/cột đó; thỏa mãn tất cả là qua màn, đặt sai quy cách 3 lần là thất bại'],
     tr: ['6×6\'lık alanda, her ağacın yanına tam olarak bir çadır yerleştirilmeli', 'Çadırlar birbirine komşu olamaz — üst, alt, sağ, sol ve çapraz dahil', 'Kenarlardaki sayılar o satır/sütundaki toplam çadır sayısını gösterir; hepsi sağlanırsa tur geçilir, kural dışı yerleştirme 3 kez olursa başarısız olunur'],
     en: [
       'On a 6×6 board each tree needs exactly one tent beside it',
@@ -7444,6 +7535,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一根试管选中，再点另一根把最上面那层倒过去（同色或空管才收）',
       '每根试管都只剩一种颜色算通关；一步都走不动就失败'
     ],
+    vi: ['Màu trong ống nghiệm xếp thành từng lớp chồng lên nhau | Chạm vào một ống để chọn, rồi chạm vào ống khác để đổ lớp trên cùng sang (chỉ nhận khi cùng màu hoặc ống rỗng) | Mỗi ống chỉ còn một màu là qua màn; không đi được bước nào nữa là thất bại'],
     tr: ['Tüpteki renkler katman katman dizilidir', 'Bir tüpe dokunarak seç, sonra diğerine dokunarak en üstteki katmanı aktar (aynı renk veya boş tüp ise kabul edilir)', 'Her tüpte yalnızca tek bir renk kalırsa bölüm tamamlanır; hiç hamle yapılamazsa başarısız olursun'],
     en: [
       'Test tubes hold layers of coloured liquid',
@@ -7502,6 +7594,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '带箭头的线索格不能取消，它告诉你那个方向上有几个黑格',
       '4 道题全部做成合法的环算通关'
     ],
+    vi: ['Chạm vào ô trắng để tô đen | Các ô gợi ý có mũi tên không thể bỏ, chúng cho biết theo hướng đó có bao nhiêu ô đen | Hoàn thành cả 4 câu thành các vòng hợp lệ là qua màn'],
     tr: ['Beyaz kareye dokunup siyaha boya', 'Ok işaretli ipucu kareleri iptal edilemez, o yönde kaç siyah kare olduğunu söyler', '4 bulmacanın tamamını geçerli bir halka yaparak bitir', 'Geçiş için tüm kuralları uygula'],
     en: [
       'Tap white cells to blacken them',
@@ -7560,6 +7653,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 4 个候选值里点出 x 的解',
       '普通档：一共 10 题，答对 7 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Trên màn hình có một phương trình bậc nhất một ẩn, dạng a·x + b = c (cũng có thể có dấu trừ) | Chọn nghiệm x từ 4 giá trị ứng viên | Chế độ thường: tổng cộng 10 câu, trả lời đúng từ 7 câu trở lên là qua màn; số câu và số màn qua thay đổi theo độ khó'],
     tr: ['Ekranda bir bilinmeyenli bir denklem görünür, a·x + b = c biçiminde (eksi işareti de olabilir)', '4 aday değer arasından x\'in çözümüne tıkla', 'Normal seviye: toplam 10 soru, 7 veya daha fazlasını doğru yaparsan geçersin; soru sayısı ve geçme sınırı zorluğa göre değişir'],
     en: [
       'A one-variable linear equation appears, shaped like a·x + b = c (the sign may be a minus too)',
@@ -7618,6 +7712,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每点一个运算符，当前数就按它变一次',
       '普通档：让结果正好落到目标数上；5 关过 4 关算通关；题数与通关线随难度变化'
     ],
+    vi: ['Xuất phát từ một số ban đầu, lần lượt chọn các phép toán, tối đa 4 bước | Mỗi lần chọn một phép toán, số hiện tại sẽ biến đổi theo phép đó | Chế độ thường: làm cho kết quả rơi đúng vào số mục tiêu; qua 4 trong 5 màn là thắng; số câu và số màn qua thay đổi theo độ khó'],
     en: [
       'Start from a given number and tap operators one after another, at most four steps',
       'Each operator you tap transforms the running value',
@@ -7675,6 +7770,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '右盘自己挑砝码 —— 点一下放上，再点一下拿回',
       '右盘砝码刚好等于物体重量就过关，连过本档关数（4 / 5 / 7 关）算通关；任何一关右盘超重，天平立刻翻，直接失败'
     ],
+    vi: ['Đĩa trái đặt vật cần cân, trọng lượng đã được ghi sẵn | Đĩa phải tự chọn quả cân — chạm một cái để đặt lên, chạm lại để lấy về | Quả cân bên phải vừa đúng bằng trọng lượng vật là qua màn, liên tiếp qua đủ số màn của chế độ (4 / 5 / 7 màn) là thắng; nếu ở bất kỳ màn nào đĩa phải bị quá tải, cái cân lập tức lật đổ, thất bại ngay'],
     tr: ['Sol kefede tartılacak nesne var, ağırlığı zaten yazılıyor', 'Sağ kefeye kendi ağırlıklarını seç — bir kez tıkla koy, tekrar tıkla geri al', 'Sağ kefedeki ağırlıklar nesnenin ağırlığına tam eşit olursa geçersin, bu seviyedeki turları (4 / 5 / 7 tur) art arda geçersen oyunu tamamlarsın', 'Herhangi bir turda sağ kefe fazla ağır gelirse terazi anında devrilir, doğrudan başarısız olursun'],
     en: [
       'The object to weigh sits on the left pan with its weight shown',
@@ -7733,6 +7829,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '四选一作答；答对连击加分，答错扣 3 秒',
       '答对足够多题即通关（题数与时限随难度变化）；时间归零还没达标就失败'
     ],
+    vi: ['Chuyển đổi giữa hệ thập phân và nhị phân, bát phân, thập lục phân | Trả lời 4 chọn 1; trả lời đúng liên tiếp được cộng điểm, trả lời sai bị trừ 3 giây | Trả lời đúng đủ số câu là qua màn (số câu và thời gian thay đổi theo độ khó); hết giờ mà chưa đạt thì thất bại'],
     tr: ['Ondalık, ikili, sekizli ve onaltılı sistemler arasında dönüşüm yap | Dört şıktan birini seç; doğru cevap seri bonusu verir, yanlış cevap 3 saniye kaybettirir | Yeterince doğru cevap verirsen seviyeyi geçersin (soru sayısı ve süre zorluğa göre değişir) | Süre sıfırlanırsa ve hedefe ulaşılamazsa oyun kaybedilir'],
     en: [
       'Convert between decimal and binary, octal or hexadecimal',
@@ -7849,6 +7946,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '左边点一个、右边点一个，配对正确就锁定',
       '4 组全配对算通关；错满 3 次就失败'
     ],
+    vi: ['Cho (a+b)ⁿ, cột trái là 4 số hạng khai triển aᵏb^(n−k), cột phải là 4 hệ số bị xáo trộn', 'Chạm một ô bên trái và một ô bên phải, nếu ghép đúng thì khóa lại', 'Ghép đúng cả 4 cặp là qua màn; sai 3 lần là thất bại'],
     tr: ['(a+b)ⁿ için sol sütunda 4 açılım terimi aᵏb^(n−k), sağ sütunda karışık 4 katsayı var', 'soldan birine, sağdan birine tıkla, eşleşme doğruysa kilitlenir', '4 grubun tamamı eşleşirse tur tamamlanır', '3 kez yanlış yaparsan başarısız olursun'],
     en: [
       'Given (a+b)ⁿ, the left column holds four expansion terms aᵏb^(n−k) and the right column their four coefficients, shuffled',
@@ -7907,6 +8005,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '四选一作答；答对连击加分，答错扣 3 秒',
       '限时内答对 15 题算通关（时限随难度变化）；时间归零还没达标就失败'
     ],
+    vi: ['Tính nhẩm cộng trừ nhân chia, hết bài này đến bài khác', 'Chọn 1 trong 4 đáp án; trả lời đúng được cộng điểm liên tiếp, sai bị trừ 3 giây', 'Trong thời gian giới hạn trả lời đúng 15 câu là qua màn (thời gian thay đổi theo độ khó); hết giờ chưa đạt là thất bại'],
     tr: ['Toplama, çıkarma, çarpma ve bölme zihinden işlem, soru üstüne soru', 'Dört şıktan birini seçerek cevapla; doğru cevap seri bonusu, yanlış cevap 3 saniye kaybettirir', 'Süre içinde 15 soru doğru bilirsen geçersin (süre zorluğa göre değişir)', 'Süre sıfırlanıp hedefe ulaşamazsan başarısız olursun'],
     en: [
       'Mental arithmetic — add, subtract, multiply, divide — one question after another',
@@ -7965,6 +8064,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '规则很简单：偶数除以 2，奇数乘 3 加 1',
       '一路推到 1 算通关；错满 3 次就失败'
     ],
+    vi: ['Bắt đầu từ một điểm ngẫu nhiên, mỗi bước chọn đáp án đúng tiếp theo từ 4 lựa chọn', 'Quy tắc đơn giản: số chẵn chia cho 2, số lẻ nhân 3 cộng 1', 'Cứ thế đưa về 1 là qua màn; sai 3 lần là thất bại'],
     tr: ['Rastgele bir başlangıç noktasından yola çık, her adımda 4 adaydan doğru olan bir sonraki terimi seç', 'Kural basit: çift sayıyı 2’ye böl, tek sayıyı 3 ile çarpıp 1 ekle', '1’e ulaşana kadar devam et; bu seviyeyi geçmek demektir', '3 kez yanlış yaparsan oyun biter'],
     en: [
       'Start from a random number and pick the correct next term from four candidates each step',
@@ -8023,6 +8123,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '目标数显示在屏幕上方；中间结果会保留下来继续运算',
       '限时内解出 3 题以上算通关（时限随难度变化）'
     ],
+    vi: ['Chạm một số → chạm một phép toán → chạm một số nữa, từng bước tính ra số mục tiêu', 'Số mục tiêu hiển thị ở đầu màn hình; kết quả trung gian được giữ lại để tiếp tục tính', 'Trong thời gian giới hạn giải được 3 bài trở lên là qua màn (thời gian thay đổi theo độ khó)'],
     tr: ['Bir sayıya dokun → bir operatöre dokun → başka bir sayıya dokun, adım adım hedef sayıyı hesapla', 'Hedef sayı ekranın üstünde gösterilir; ara sonuçlar korunup işleme devam edilir', 'Süre içinde 3’ten fazla soru çözersen geçersin (süre zorluğa göre değişir)'],
     en: [
       'Tap a number, then an operator, then another number — build your way to the target',
@@ -8081,6 +8182,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '给五个字母指派互不相同的数字，而且多位数首位不能是 0',
       '普通档：5 题里解出 4 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Trong một phép tính dọc, mỗi chữ cái đại diện cho một chữ số, cùng một chữ cái là cùng một chữ số', 'Gán cho năm chữ cái các chữ số khác nhau, và chữ số đầu của số nhiều chữ số không được là 0', 'Mức thường: giải đúng 4/5 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     tr: ['Bir dikey işlemde birkaç harf her biri bir rakamı temsil eder, aynı harf aynı rakamı temsil eder', 'Beş harfe birbirinden farklı rakamlar atanır ve çok basamaklı sayıların başı 0 olamaz', 'Normal seviye: 5 sorudan 4 veya daha fazlasını çözmek geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir'],
     en: [
       'In a column sum each letter stands for one digit, and the same letter is always the same digit',
@@ -8139,6 +8241,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点两个数字块就能交换它们的位置',
       '把等式改对；限时内改对 5 个以上算通关（时限随难度变化）'
     ],
+    vi: ['Trên màn hình là các đẳng thức sai do các chữ số bị hoán đổi', 'Chạm vào hai khối số để hoán đổi vị trí của chúng', 'Sửa cho đẳng thức đúng; trong thời gian giới hạn sửa đúng 5 bài trở lên là qua màn (thời gian thay đổi theo độ khó)'],
     en: [
       'Several equations sit on screen with digits swapped into the wrong places',
       'Tap two digit tiles to swap their positions',
@@ -8196,6 +8299,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '快速判断「能整除」还是「不能整除」',
       '限时内答对 12 题以上算通关（时限随难度变化）'
     ],
+    vi: ['Trên màn hình có một số và một số chia', 'Nhanh chóng xác định \'chia hết\' hay \'không chia hết\'', 'Trong thời gian giới hạn trả lời đúng 12 bài trở lên là qua màn (thời gian thay đổi theo độ khó)'],
     en: [
       'A number and a divisor appear together',
       'Quickly decide whether it divides evenly',
@@ -8253,6 +8357,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要算出它的值，从 4 个候选里选一个',
       '普通档：注意是从上往下算：先算 b^c，再拿它当指数。8 题答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Trên màn hình có tháp lũy thừa a^(b^c)', 'Cần tính giá trị của nó, chọn một trong 4 đáp án', 'Mức thường: chú ý tính từ trên xuống: tính b^c trước, rồi dùng kết quả đó làm số mũ. 8 bài trả lời đúng 6 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     tr: ['Ekranda bir kuvvet kulesi a^(b^c)', 'Değerini hesaplamak için 4 adaydan birini seç.', 'Normal seviye: Dikkat, yukarıdan aşağıya hesaplanır: önce b^c hesaplanır, sonra bu üs olarak kullanılır. 8 sorudan 6 veya daha fazlasını doğru cevaplamak geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir.'],
     en: [
       'A power tower a^(b^c) appears on screen',
@@ -8311,6 +8416,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点出 n 的所有因数；踩到非因数就扣一条命',
       '3 条命内闯完 4 关算通关'
     ],
+    vi: ['Trên màn hình có số n, bên dưới là 12 ô số ứng viên', 'Chạm vào tất cả các ước của n; chạm vào số không phải ước sẽ bị trừ một mạng', 'Trong 3 mạng vượt qua 4 màn là qua màn'],
     tr: ['Ekranda bir n sayısı var, altında 12 kutu aday sayı var.', 'n\'in tüm çarpanlarını göster; çarpan olmayana basarsan bir can kaybedersin.', '3 can içinde 4 bölümü bitirmek geçme sayılır'],
     en: [
       'A number n appears with twelve candidate values below it',
@@ -8369,6 +8475,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '如果两数之和也是斐波那契数，它们就合并成那个和，另一格补一个新数',
       '合出 21 算通关；错 3 次就失败'
     ],
+    vi: ['Chạm vào hai ô liền kề', 'Nếu tổng của hai số cũng là số Fibonacci, chúng sẽ hợp nhất thành tổng đó, ô còn lại sẽ được thay bằng một số mới', 'Hợp thành 21 là qua màn; sai 3 lần là thất bại'],
     en: [
       'Tap two neighbouring cells',
       'If their sum is also a Fibonacci number they merge into it, and a fresh number takes the other cell',
@@ -8426,6 +8533,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次翻两张，配成就锁定',
       '限时内配齐 4 对算通关（时限随难度变化）；超时就失败'
     ],
+    vi: ['8 lá bài tạo thành 4 cặp, mỗi cặp là hai phân số bằng nhau (ví dụ 1/2 và 2/4)', 'Mỗi lần lật hai lá, nếu khớp thì khóa lại', 'Trong thời gian giới hạn ghép đủ 4 cặp là qua màn (thời gian thay đổi theo độ khó); quá giờ là thất bại'],
     en: [
       'Eight cards form four pairs — each pair is two fractions of equal value, like 1/2 and 2/4',
       'Flip two at a time; a match locks in',
@@ -8483,6 +8591,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把它解成 x 的范围，四选一',
       '限时内答对 8 题算通关（时限随难度变化）；时间到还没达标就失败'
     ],
+    vi: ['Trên màn hình có bất đẳng thức ax + c ⋚ k', 'Giải ra khoảng giá trị của x, chọn 1 trong 4 đáp án', 'Trong thời gian giới hạn trả lời đúng 8 bài là qua màn (thời gian thay đổi theo độ khó); hết giờ chưa đạt là thất bại'],
     tr: ['Ekranda bir eşitsizlik ax + c ⋚ k görünür | Bunu x aralığına çöz, dört şıktan birini seç | Süre içinde 8 doğru cevap verirsen geçersin (süre zorluğa göre değişir); süre dolduğunda hedefe ulaşamazsan başarısız olursun', 'magic_squares: 3×3 sihirli karede 4 hücre boş bırakılmış, tepsiye dizilmiş sayılardan seçip doldur | Doldurduktan sonra sekiz çizgi (3 satır + 3 sütun + 2 köşegen) toplamlarının eşit olup olmadığı kontrol edilir | Süre içinde 3 turu geçersen başarılı olursun (süre zorluğa göre değişir); süre aşımı veya 4 kez hata yaparsan başarısız olursun', 'mental_abacus: Ekranda bir dizi sayı artı ve eksi işaretleriyle sıralanır (abaküs boncukları gibi) | Beş sayının ardışık toplama ve çıkarması, sonucu zihinden hesapla | Dört şıktan birini seç; süre içinde 8 doğru cevap verirsen geçersin (süre zorluğa göre değişir)'],
     en: [
       'An inequality ax + c ⋚ k appears',
@@ -8541,6 +8650,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '填满后会校验八条线（3 行 + 3 列 + 2 条对角线）的和是否都相等',
       '限时内过 3 关算通关（时限随难度变化）；超时或错满 4 次就失败'
     ],
+    vi: ['Ma phương 3×3 bị khuyết 4 ô, cần chọn số từ khay để điền vào', 'Sau khi điền đầy sẽ kiểm tra tổng của 8 đường (3 hàng + 3 cột + 2 đường chéo) có bằng nhau không', 'Trong thời gian giới hạn vượt qua 3 màn là qua màn (thời gian thay đổi theo độ khó); quá giờ hoặc sai 4 lần là thất bại'],
     en: [
       'Four cells are missing from a 3×3 magic square — pick numbers from the tray to fill them',
       'Once full, all eight lines (three rows, three columns, two diagonals) must share the same sum',
@@ -8598,6 +8708,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '五个数的连加连减，心算最终结果',
       '四选一作答；限时内答对 8 题算通关（时限随难度变化）'
     ],
+    vi: ['Trên màn hình là một dãy số liên tiếp cộng trừ (liệt kê như hạt trên bàn tính)', 'Tính nhẩm kết quả cuối cùng của phép cộng trừ liên tiếp năm số', 'Chọn 1 trong 4 đáp án; trong thời gian giới hạn trả lời đúng 8 bài là qua màn (thời gian thay đổi theo độ khó)'],
     en: [
       'A chain of numbers is added and subtracted in a row, laid out like abacus beads',
       'Work out the final result of the five-term sum in your head',
@@ -8655,6 +8766,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从七个星期里选出它真实是星期几',
       '限时内答对 6 题算通关（时限随难度变化）'
     ],
+    vi: ['Cho một ngày (bất kỳ ngày nào từ 1995 đến 2035)', 'Chọn thứ thực sự của ngày đó trong bảy thứ', 'Trong thời gian giới hạn trả lời đúng 6 bài là qua màn (thời gian thay đổi theo độ khó)'],
     en: [
       'Any date between 1995 and 2035 appears',
       'Pick the weekday it really fell on from the seven',
@@ -8712,6 +8824,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按模 12 算 —— 过了 12 点就绕回来',
       '普通档：四选一作答，一共 8 题；答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Bây giờ là N giờ, sau M giờ nữa (hoặc M giờ trước) là mấy giờ?', 'Tính theo mod 12 — qua 12 giờ thì quay vòng lại', 'Mức thường: chọn 1 trong 4 đáp án, tổng cộng 8 bài; trả lời đúng 6 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
       'It is N o’clock — what time will it be in M hours (or M hours ago)?',
       'Work modulo 12, so the clock wraps around',
@@ -8769,6 +8882,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '其中一部分已经给出，从四个选项里补上另一部分',
       '普通档：一共 10 题，答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Một số mục tiêu cần được tách thành hai phần', 'Một phần đã được cho sẵn, chọn phần còn lại từ bốn lựa chọn', 'Mức thường: tổng cộng 10 bài, trả lời đúng 8 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
       'A target number must split into two parts',
       'One part is given — pick the missing part from four options',
@@ -8826,6 +8940,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '不用算精确值 —— 从四个选项里挑出最接近的估算结果',
       '题数随难度（6 / 8 / 10 题），答对约七成算通关'
     ],
+    vi: ['Cho một phép tính nhân, chia hoặc phần trăm', 'Không cần tính giá trị chính xác — chọn kết quả ước lượng gần đúng nhất từ bốn lựa chọn', 'Số bài thay đổi theo độ khó (6 / 8 / 10 bài), trả lời đúng khoảng 70% là qua màn'],
     en: [
       'A multiplication, division or percentage expression appears',
       'No need for the exact value — pick the closest estimate from four options',
@@ -8883,6 +8998,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '四选一作答',
       '答对 12 题算通关；时间归零还没达标就失败'
     ],
+    vi: ['Trong thời gian giới hạn trả lời liên tiếp các bài phần trăm: tìm phần trăm của một số, hoặc tìm tỉ lệ phần trăm (thời gian thay đổi theo độ khó)', 'Chọn 1 trong 4 đáp án', 'Trả lời đúng 12 bài là qua màn; hết giờ chưa đạt là thất bại'],
     en: [
       'Answer percentage questions nonstop before time runs out — find a percentage, or find the share (the time limit scales with difficulty)',
       'Four choices each time',
@@ -8940,6 +9056,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算出它的解集，从 4 个解集里点出正确的一个',
       '题数随难度变化（普通 10 题）；答对约七成算通关'
     ],
+    vi: ['Trên màn hình có bất phương trình bậc nhất một ẩn', 'Tính tập nghiệm của nó, chọn đáp án đúng trong 4 tập nghiệm', 'Số bài thay đổi theo độ khó (mức thường 10 bài); trả lời đúng khoảng 70% là qua màn'],
     en: [
       'A one-variable linear inequality appears',
       'Work out its solution set and pick the right one from four',
@@ -8997,6 +9114,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '选出它对应的十进制值 —— 添 k 个 0 相当于乘以 b 的 k 次方',
       '普通档：四选一，10 题答对 7 题以上算通关；答错 3 次就失败；题数与通关线随难度变化'
     ],
+    vi: ['Trong hệ cơ số b, dịch trái một số \'k\' chữ số, tức là thêm k chữ số 0 vào cuối', 'Chọn giá trị thập phân tương ứng — thêm k chữ số 0 tương đương với nhân với b mũ k', 'Mức thường: chọn 1 trong 4, 10 bài trả lời đúng 7 bài trở lên là qua màn; sai 3 lần là thất bại; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
       'A number in base b is shifted left by k places — k zeros appended',
       'Pick its decimal value: appending k zeros multiplies it by b to the k-th power',
@@ -9054,6 +9172,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算它在模 2（GF(2)）下的秩，也就是高斯消元后非零行的个数',
       '普通档：模 2 下「同列相消」就是按位异或；四选一，8 题答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Cho ma trận 4×4 gồm các số 0/1', 'Tính hạng của nó trong mod 2 (GF(2)), tức là số hàng khác không sau khi khử Gauss', 'Mức thường: trong mod 2, \'cộng cùng cột\' chính là phép XOR; chọn 1 trong 4, 8 bài trả lời đúng 6 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
       'A 4×4 matrix of zeros and ones appears',
       'Find its rank over GF(2) — the number of non-zero rows after Gaussian elimination',
@@ -9111,6 +9230,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每枚「放 = 1、不放 = 0」，把开关拨到加起来刚好等于物体重量',
       '连过本档关数（4 / 6 / 8 关）算通关；任何一关超重，天平立刻翻，直接失败'
     ],
+    vi: ['Đĩa bên phải chỉ có các quả cân 1, 2, 4, 8, 16, 32, 64, mỗi loại một quả', 'Mỗi quả \'đặt = 1, không đặt = 0\', bật công tắc sao cho tổng đúng bằng trọng lượng vật', 'Vượt qua số màn của mức này (4 / 6 / 8 màn) là qua màn; bất kỳ màn nào vượt quá trọng lượng, cân lật ngay, thất bại ngay lập tức'],
     en: [
       'The right pan has one weight each of 1, 2, 4, 8, 16, 32 and 64',
       'Each is “in = 1, out = 0”; set the switches so the total matches the object exactly',
@@ -9168,6 +9288,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '选出它们的最小公分母（最小公倍数 = 两分母相乘 ÷ 最大公因数）',
       '普通档：四选一，选完会顺带显示通分结果；8 题答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Cho hai phân số', 'Chọn mẫu số chung nhỏ nhất của chúng (bội chung nhỏ nhất = tích hai mẫu số ÷ ước chung lớn nhất)', 'Mức thường: chọn 1 trong 4, sau khi chọn sẽ hiển thị kết quả quy đồng; 8 bài trả lời đúng 6 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     tr: ['İki kesir verilir | En küçük ortak paydayı seçin (en küçük ortak kat = paydaların çarpımı ÷ en büyük ortak bölen) | Normal seviye: dört şıktan biri seçilir, seçim sonrası genişletilmiş sonuç gösterilir; 8 sorudan 6 veya daha fazlasını doğru yaparsanız geçersiniz; soru sayısı ve geçme çizgisi zorluğa göre değişir', 'Bir kesir verilir | Dört kesirden ona eşit olanı seçin (örneğin 1/2 ile 2/4) | Normal seviye: toplam 8 soru, 6 veya daha fazlasını doğru yaparsanız geçersiniz; soru sayısı ve geçme çizgisi zorluğa göre değişir', 'Soruda bir kesir verilir | O kesre göre aynı sayıda pizza dilimini işaretleyin, «Onayla» ile değerlendirilir | Soru sayısı zorluğa göre (kolay 4 / normal 6 / zor 8), geçme çizgisine (3 / 5 / 7) ulaşırsanız geçersiniz'],
     en: [
       'Two fractions appear',
@@ -9226,6 +9347,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从四个分数里选出与它等值的那个（比如 1/2 与 2/4）',
       '普通档：一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Cho một phân số', 'Chọn phân số bằng giá trị với nó từ bốn phân số (ví dụ 1/2 và 2/4)', 'Mức thường: tổng cộng 8 bài, trả lời đúng 6 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
       'One fraction is shown',
       'Pick the fraction among four that equals it, like 1/2 and 2/4',
@@ -9283,6 +9405,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按那个分数点亮同样多的披萨片，点「确认」判定',
       '题数按难度（简单 4 / 普通 6 / 困难 8），答对到通关线（3 / 5 / 7）算通关'
     ],
+    vi: ['Đề bài cho một phân số | Hãy tô sáng số miếng pizza tương ứng với phân số đó, nhấn Xác nhận để chấm điểm | Số câu theo độ khó (Dễ 4 / Thường 6 / Khó 8), trả lời đúng đến mức vượt ải (3 / 5 / 7) là hoàn thành'],
     en: [
       'A fraction is given',
       'Light up that many pizza slices and press confirm to check',
@@ -9340,6 +9463,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '比较它们的大小，选出正确的 < 、= 或 >',
       '普通档：一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Hai bên cân mỗi bên là một phép tính | So sánh giá trị của chúng, chọn đúng dấu <, = hoặc > | Mức thường: tổng cộng 8 câu, trả lời đúng từ 6 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     en: [
       'Each side of the balance holds an expression',
       'Compare them and pick the correct <, = or >',
@@ -9397,6 +9521,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '求乘积 C 的指定元素 —— A 的那一行和 B 的那一列会高亮出来',
       '限时内答对 8 题算通关（时限随难度变化）；时间归零就失败'
     ],
+    vi: ['Cho hai ma trận 2×2 A và B | Tìm phần tử chỉ định của tích C — hàng của A và cột của B sẽ được tô sáng | Trong thời gian giới hạn trả lời đúng 8 câu là vượt ải (thời gian thay đổi theo độ khó); hết giờ là thất bại'],
     en: [
       'Two 2×2 matrices A and B are shown',
       'Find one specified entry of the product C — the relevant row of A and column of B are highlighted',
@@ -9454,6 +9579,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '左边点一个、右边点一个，配对正确就锁定',
       '限时内完成 3 块题板（每块 3 对）算通关（时限随难度变化）'
     ],
+    vi: ['Bên trái có 3 phép tính A × B, bên dưới có 3 ma trận tích bị xáo trộn thứ tự | Chọn một bên trái, một bên phải, ghép đúng thì khóa lại | Hoàn thành 3 bảng (mỗi bảng 3 cặp) trong thời gian giới hạn là vượt ải (thời gian thay đổi theo độ khó)'],
     en: [
       'Three “A × B” expressions sit on the left, three shuffled product matrices below',
       'Tap one on each side — a correct pairing locks in',
@@ -9511,6 +9637,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每一行的第三个数，都是由前两个按同一个规律算出来的',
       '找出这个规律，补上缺的那格；限时内答对 8 题算通关（时限随难度变化）'
     ],
+    vi: ['Một bảng số 3×3, trong đó một ô bị khuyết | Số thứ ba của mỗi hàng được tính từ hai số đầu theo cùng một quy luật | Tìm ra quy luật đó, điền vào ô còn thiếu; trả lời đúng 8 câu trong thời gian giới hạn là vượt ải (thời gian thay đổi theo độ khó)'],
     tr: ['3x3 bir sayı matrisi, bir hücresi boş bırakılmış | Her satırdaki üçüncü sayı, ilk iki sayıdan aynı kurala göre hesaplanır | Bu kuralı bulup eksik hücreyi doldur; süre içinde 8 soru doğru cevaplarsan geçersin (süre zorluğa göre değişir)', 'modüler saat aritmetiği: Saat yüzü bir noktayı gösteriyor | İleri veya geri belirli saatler kaydır, sonucun hangi saat noktasına denk geldiğini seç (mod 12\'ye göre) | Yeterince soru doğru cevaplarsan geçersin (soru sayısı ve süre zorluğa göre değişir); süre sıfırlanırsa başarısız olursun', 'sayı eşleştirme: Hedef sayı n, tahtada 1\'den n\'ye kadar her sayı iki kez görünür | Her seferinde iki hücre seç, toplamları n ise bir çift çıkarılır ve bu hücreler geçersiz olur | Tüm eşleştirmeleri bulursan geçersin; 3 kez yanlış seçim yaparsan başarısız olursun'],
     en: [
       'A 3×3 number grid with one cell removed',
@@ -9569,6 +9696,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '往前或往后拨若干小时，选出最后落在哪个钟点上（按模 12 算）',
       '答对足够多题即通关（题数与时限随难度变化）；时间归零就失败'
     ],
+    vi: ['Mặt đồng hồ chỉ một thời điểm nào đó | Quay tiến hoặc lùi một số giờ nhất định, chọn xem cuối cùng kim chỉ vào số nào (tính theo mod 12) | Trả lời đúng đủ số câu là vượt ải (số câu và thời gian thay đổi theo độ khó); hết giờ là thất bại'],
     en: [
       'A clock face points at some hour',
       'Wind it forward or back a given number of hours and pick where it lands, modulo 12',
@@ -9626,6 +9754,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次只能走到上下左右相邻、并且数值恰好 +1 的格子（满 8 就归 0）',
       '把整条路走出来；走满 6 格算通关，踩错 3 次就失败'
     ],
+    vi: ['Trong lưới 5×5 có giấu một con đường, điểm xuất phát đã cho | Mỗi bước chỉ được đi đến ô liền kề trên dưới trái phải và có giá trị đúng bằng +1 (khi đủ 8 thì quay về 0) | Đi hết toàn bộ con đường; đi đủ 6 ô là vượt ải, bước sai 3 lần là thất bại'],
     tr: ['5×5\'lik ızgaranın içinde bir yol gizli, başlangıç noktası zaten verilmiş', 'Her seferinde yalnızca yukarı, aşağı, sol ve sağdaki komşu hücrelere ve değeri tam olarak +1 olan hücrelere gidebilirsiniz (8’e ulaşınca 0’a döner).', 'Tüm yolu yürü; 6 kareyi tamamla, 3 kez yanlış yaparsan başarısız olursun.'],
     en: [
       'A hidden path runs through a 5×5 grid, with its start given',
@@ -9684,6 +9813,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次点两块，只要两块之和 = n 就拆出一组，这两块随即作废',
       '把所有拆法找齐算通关；点错 3 次就失败'
     ],
+    vi: ['Số mục tiêu là n, trên bàn cờ mỗi số từ 1 đến n xuất hiện hai lần | Mỗi lần chọn hai ô, nếu tổng của chúng bằng n thì tách thành một cặp, hai ô đó lập tức bị loại | Tìm hết tất cả các cặp là vượt ải; chọn sai 3 lần là thất bại'],
     en: [
       'The target is n, and every number from 1 to n appears twice on the board',
       'Tap two tiles — if they add up to n they form a pair and both are removed',
@@ -9741,6 +9871,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 1 出发，每次前进 k 格（数到 9 就回到 1），按这个规律依次点格子',
       '9 格全部按顺序点亮算通关；点错 3 次就失败'
     ],
+    vi: ['Lưới 3×3 được đánh số từ 1 đến 9 | Bắt đầu từ số 1, mỗi lần tiến k ô (đếm đến 9 thì quay về 1), theo quy luật này lần lượt chọn các ô | Chọn đủ 9 ô theo đúng thứ tự là vượt ải; chọn sai 3 lần là thất bại'],
     en: [
       'A 3×3 grid numbered 1 through 9',
       'Start at 1 and each time advance k cells, wrapping past 9 back to 1 — tap them in that order',
@@ -9798,6 +9929,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 4 个选项里算出折后价',
       '普通档：一共 6 件商品，答对 5 件以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Trên màn hình hiển thị giá gốc và mức giảm giá của một món hàng | Tính giá sau khi giảm từ 4 lựa chọn | Mức thường: tổng cộng 6 món hàng, trả lời đúng từ 5 món trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     en: [
       'An item’s original price and a discount appear',
       'Work out the sale price and pick it from four options',
@@ -9855,6 +9987,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次都选能整除它的质数，拆到底',
       '普通档：5 棵质因数树里拆对 4 棵算通关；题数与通关线随难度变化'
     ],
+    vi: ['Trên màn hình hiển thị một hợp số, cần phân tích nó thành các thừa số nguyên tố | Mỗi lần chọn một số nguyên tố chia hết cho nó, phân tích đến cùng | Mức thường: trong 5 cây thừa số nguyên tố, phân tích đúng 4 cây là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     tr: ['Ekranda bir bileşik sayı var, onu asal çarpanlarına kadar parçala', 'Her seferinde onu bölebilen bir asal sayı seç, sonuna kadar böl', 'Normal seviye: 5 asal çarpan ağacından 4\'ünü doğru parçalarsan geçersin; soru sayısı ve geçme sınırı zorluğa göre değişir'],
     en: [
       'A composite number must be broken down into prime factors',
@@ -9913,6 +10046,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '比如 7 和 11 之间隔 4',
       '普通档：一共 10 题，答对 7 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Tìm hiệu giữa hai số nguyên tố liên tiếp | Ví dụ: giữa 7 và 11 cách nhau 4 | Mức thường: tổng cộng 10 câu, trả lời đúng từ 7 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     en: [
       'Find the gap between two neighbouring primes',
       'For example 7 and 11 are 4 apart',
@@ -9970,6 +10104,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把里面所有素数都点掉，注意别误点合数',
       '猎到 2 关即通关（关数随难度变化：2 / 3 / 4 关）'
     ],
+    vi: ['Một bảng số 5×5 | Chọn hết tất cả các số nguyên tố trong đó, cẩn thận đừng chọn nhầm hợp số | Vượt qua 2 màn là hoàn thành (số màn thay đổi theo độ khó: 2 / 3 / 4 màn)'],
     tr: ['5×5\'lik bir sayı matrisi', 'İçindeki tüm asal sayılara tıkla, bileşik sayılara yanlışlıkla dokunma', '2 seviyeyi avla ve geç (seviye sayısı zorluğa göre değişir: 2 / 3 / 4 seviye)'],
     en: [
       'A 5×5 grid of numbers',
@@ -10028,6 +10163,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按题目要求凑出三条边的长度',
       '关数按难度（简单 4 / 普通 6 / 困难 8），解出到通关线（3 / 5 / 7）算通关'
     ],
+    vi: ['Cần tạo ra một bộ ba số Pythagore (ba cạnh thỏa mãn a² + b² = c²) | Theo yêu cầu đề bài, ghép ra độ dài ba cạnh | Số màn theo độ khó (Dễ 4 / Thường 6 / Khó 8), giải đúng đến mức vượt ải (3 / 5 / 7) là hoàn thành'],
     tr: ['Pisagor üçlüsü oluştur (üç kenar a² + b² = c² şartını sağlasın)', 'Soruda istenene göre üç kenarın uzunluğunu tamamla', 'Bölümler zorluğa göre (Kolay 4 / Normal 6 / Zor 8), çözüm sayısı geçiş çizgisine (3 / 5 / 7) ulaşınca bölüm geçilir'],
     en: [
       'Build a Pythagorean triple — three sides satisfying a² + b² = c²',
@@ -10086,6 +10222,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要把 n 里所有平方因子都提出来',
       '普通档：一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Biến đổi một căn thức √n thành dạng a√b | Cần đưa tất cả các thừa số chính phương trong n ra ngoài | Mức thường: tổng cộng 8 câu, trả lời đúng từ 6 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     tr: ['√n ifadesini a√b biçimine dönüştür | n içindeki tüm kare çarpanları dışarı çıkar | Normal seviye: toplam 8 soru, 6 veya daha fazla doğru cevap geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir'],
     en: [
       'Simplify a radical √n into the form a√b',
@@ -10144,6 +10281,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算出结果，或者选出正确的罗马数字答案',
       '普通档：一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Trên màn hình hiển thị một phép tính viết bằng số La Mã | Tính ra kết quả, hoặc chọn đáp án số La Mã đúng | Mức thường: tổng cộng 8 câu, trả lời đúng từ 6 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     tr: ['Ekranda Roma rakamlarıyla yazılmış işlem var | Sonucu hesapla ya da doğru Roma rakamı cevabı seç | Normal seviye: toplam 8 soru, 6 veya daha fazla doğru yaparsan geçersin; soru sayısı ve geçme sınırı zorluğa göre değişir'],
     en: [
       'An arithmetic problem written in Roman numerals',
@@ -10202,6 +10340,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '找出它们背后的规律，推出第六项',
       '题数随难度变化（普通 8 题），答对约七成算通关'
     ],
+    vi: ['Trên màn hình hiển thị năm số hạng đầu tiên thành một dãy | Tìm ra quy luật đằng sau chúng, suy ra số hạng thứ sáu | Số câu thay đổi theo độ khó (thường 8 câu), trả lời đúng khoảng bảy phần mười là vượt ải'],
     tr: ['Ekrandaki ilk beş terim bir sıra hâlinde dizilidir', 'Arkalarındaki kuralı bulup altıncı terimi çıkarın', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', 'Yaklaşık %70 doğru cevap verirseniz bölümü geçersiniz'],
     en: [
       'The first five terms of a sequence are laid out',
@@ -10260,6 +10399,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 4 个候选里选出下一项（规律是等差或等比）',
       '堆满 8 层算通关；错 3 次就失败'
     ],
+    vi: ['Trên màn hình hiển thị dãy số đã được xếp sẵn | Chọn số hạng tiếp theo từ 4 lựa chọn (quy luật là cấp số cộng hoặc cấp số nhân) | Xếp đủ 8 tầng là vượt ải; sai 3 lần là thất bại'],
     tr: ['Ekranda dizilmiş sayı dizisi gösterilir | 4 adaydan bir sonraki terimi seç (kural aritmetik veya geometrik) | 8 katmanı doldurursan başarılı olursun; 3 kez yanlış yaparsan başarısız olursun'],
     en: [
       'A sequence is shown already stacked up',
@@ -10318,6 +10458,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断这个数字落在哪个区域：只在 A、只在 B、都在、都不在',
       '普通档：一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Cho tập hợp A, B và một số | Xác định số đó nằm trong vùng nào: chỉ trong A, chỉ trong B, trong cả hai, không trong cả hai | Mức thường: tổng cộng 8 câu, trả lời đúng từ 6 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     tr: ['A ve B kümeleri ve bir sayı verilir | Bu sayının hangi bölgede olduğunu belirle: yalnızca A, yalnızca B, her ikisi, hiçbiri | Normal seviye: toplam 8 soru, 6 veya daha fazla doğru cevap geçmeyi sağlar; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Two sets A and B are given along with a number',
@@ -10376,6 +10517,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '自下而上把金字塔填满 —— 每个格子是它下面相邻两数之和',
       '6 格全部填对算通关；错 3 次就失败'
     ],
+    vi: ['Bốn số ở tầng dưới cùng đã được cho | Từ dưới lên trên điền đầy kim tự tháp — mỗi ô là tổng của hai ô liền kề bên dưới nó | Điền đúng cả 6 ô là vượt ải; sai 3 lần là thất bại'],
     tr: ['Alttaki 4 sayı verilmiştir', 'Piramidi aşağıdan yukarıya doldurun — her hücre, altındaki iki komşu sayının toplamıdır', '6 hücrenin tamamı doğru doldurulursa tur geçilir; 3 kez yanlış yapılırsa başarısız olunur'],
     en: [
       'The bottom row of four numbers is given',
@@ -10434,6 +10576,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点两块相加正好是 10 的牌，把它们消掉',
       '限时内全部消完算通关（时限随难度变化）；时间到还剩牌就失败'
     ],
+    vi: ['Lưới số 4×5 | Chọn hai quân bài có tổng đúng bằng 10 để loại bỏ chúng | Trong thời gian giới hạn loại hết tất cả là vượt ải (thời gian thay đổi theo độ khó); hết giờ mà còn bài là thất bại'],
     tr: ['4×5 sayı ızgarası', 'Toplamı tam olarak 10 olan iki taşa dokun, onları yok et', 'Süre dolmadan hepsini yok edersen geçersin (süre zorluğa göre değişir); süre bitince taş kalırsa başarısız olursun'],
     en: [
       'A 4×5 grid of numbers',
@@ -10492,6 +10635,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 4 个选项里选出换算后的正确结果',
       '普通档：一共 10 题，答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Cho một giá trị kèm đơn vị | Chọn kết quả quy đổi đúng từ 4 lựa chọn | Mức thường: tổng cộng 10 câu, trả lời đúng từ 8 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     tr: ['Birimli bir değer verilir', '4 seçenek arasından dönüştürülmüş doğru sonucu seç', 'Normal seviye: toplam 10 soru, 8\'den fazla doğru cevap geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir'],
     en: [
       'A value arrives with its unit',
@@ -10550,6 +10694,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算出它们的点积',
       '普通档：从 4 个选项里选；一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Cho hai vectơ (2 chiều hoặc 3 chiều) | Tính tích vô hướng của chúng | Mức thường: chọn từ 4 lựa chọn; tổng cộng 8 câu, trả lời đúng từ 6 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     tr: ['İki vektör verilir (2 veya 3 boyutlu)', 'Nokta çarpımlarını hesapla', 'Normal seviye: 4 seçenekten seç; toplam 8 soru, 6 veya daha fazla doğru yaparsan geçersin; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Two vectors are given, either 2D or 3D',
@@ -10608,6 +10753,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按方向键走「向量 (dx, dy)」那么多步，把点走进目标格里',
       '5 个向量全部对齐算通关；某一回合步数用尽还没对齐就失败'
     ],
+    vi: ['Trên lưới cho điểm xuất phát và ô đích | Dùng phím mũi tên đi theo vectơ (dx, dy) số bước đó, đưa điểm vào ô đích | Cả 5 vectơ đều khớp là vượt ải; nếu một lượt nào đó hết số bước mà chưa khớp là thất bại'],
     tr: ['Izgara üzerinde başlangıç ve hedef kare verilir', 'Ok tuşlarıyla «vektör (dx, dy)» kadar adım atılır, nokta hedef kareye getirilir', '5 vektörün tamamı hizalanırsa tur geçilir; bir turda adımlar bitip hizalanamazsa kaybedilir'],
     en: [
       'A start and a target cell are marked on a grid',
@@ -10666,6 +10812,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算出 a ± b，从四个候选里选出正确的分量',
       '题数随难度变化（普通 8 题），拿到 600 分以上算通关'
     ],
+    vi: ['Cho hai vectơ trong mặt phẳng | Tính a ± b, chọn thành phần đúng từ bốn lựa chọn | Số câu thay đổi theo độ khó (thường 8 câu), đạt trên 600 điểm là vượt ải'],
     tr: ['İki düzlem vektörü verilir | a ± b\'yi hesapla, dört seçenekten doğru bileşenleri seç | soru sayısı zorluğa göre değişir (normal 8 soru) | 600 puan üzeri alırsan turu geçersin'],
     en: [
       'Two plane vectors are given',
@@ -10724,6 +10871,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把每个数字点进它该在的区域',
       '6 个数字全部归位、且答错不超过 3 次算通关'
     ],
+    vi: ['Hai tập hợp: A là bội số của 3, B là số chẵn', 'Chấm từng số vào đúng vùng của nó', 'Hoàn thành khi cả 6 số được đặt đúng chỗ và trả lời sai không quá 3 lần'],
     tr: ['A kümesi: 3’ün katları, B kümesi: çift sayılar', 'Her sayıyı ait olduğu bölgeye tıkla', '6 sayının tamamı doğru yerleşmeli ve en fazla 3 yanlış hakkın var', 'Başarıyla tamamlamak için bu koşulları sağla'],
     en: [
       'Two sets: A holds multiples of 3, B holds even numbers',
@@ -10782,6 +10930,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从四个词里挑出跟它成对的那个（联想关系，比如「笔」对「纸」）',
       '题数随难度变化（普通 8 题），拿到 600 分以上算通关'
     ],
+    vi: ['Màn hình hiện ra một từ', 'Chọn từ đi cùng cặp với nó trong bốn từ (quan hệ liên tưởng, ví dụ \'bút\' với \'giấy\')', 'Số câu thay đổi theo độ khó (thường là 8 câu), đạt trên 600 điểm là qua màn'],
     tr: ['Ekranda bir kelime görünür', 'Dört kelime arasından onunla eşleşeni seç (çağrışım ilişkisi, örn. «kalem» → «kâğıt»)', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', '600 puan üzeri alırsan turu geçersin'],
     en: [
       'One word appears on screen',
@@ -10840,6 +10989,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '其中有一个是数字，你要找出它是几',
       '普通档：5 轮里答对 4 轮以上算通关，每一轮间隔会再快 40ms；题数与通关线随难度变化'
     ],
+    vi: ['Một chuỗi ký tự lướt qua nhanh từng cái một', 'Trong đó có một chữ số, bạn phải tìm ra nó là số mấy', 'Mức thường: trả lời đúng 4/5 lượt trở lên là qua, mỗi lượt khoảng cách nhanh hơn 40ms; số câu và ngưỡng qua thay đổi theo độ khó'],
     tr: ['Bir karakter dizisi hızlıca art arda geçer', 'içlerinden biri sayıdır, hangisi olduğunu bulman gerekir', 'normal seviye: 5 turda 4 veya daha fazla doğru cevap = geçme, her tur arası 40ms daha hızlı olur', 'soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'A stream of characters flashes past one at a time',
@@ -10898,6 +11048,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '闪完之后点出那张重复的牌',
       '普通档：8 轮里答对 6 轮以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['8 lá bài lướt qua nhanh một lượt, trong đó có một lá xuất hiện hai lần', 'Sau khi lướt xong, chấm vào lá bài bị lặp đó', 'Mức thường: đúng 6/8 lượt trở lên là qua; số câu và ngưỡng qua thay đổi theo độ khó'],
     tr: ['8 kart hızlıca bir kez gösterilir, içlerinden biri iki kez görünür', 'Gösterim bittikten sonra tekrar eden kartı işaretle', 'Normal seviye: 8 turda 6 veya daha fazla doğru cevap = geçme; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Eight cards flash past quickly, and one of them appears twice',
@@ -10956,6 +11107,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '画面翻动后第二次呈现时，会悄悄换掉其中一格',
       '普通档：指出是哪一格被换了；6 轮答对 4 轮以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Lưới 3x3 hiện ra trong 1,3 giây để bạn ghi nhớ', 'Khi lật và hiện lại lần hai, một ô sẽ bị đổi âm thầm', 'Mức thường: chỉ ra ô nào bị đổi; đúng 4/6 lượt trở lên là qua; số câu và ngưỡng qua thay đổi theo độ khó'],
     en: [
       'A 3×3 grid flashes for 1.3 seconds to memorise',
       'After the screen flips, one cell comes back changed',
@@ -11013,6 +11165,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '颜色和形状两个特征都要对上，不能只看其中一个',
       '连过本档关数（4 / 6 / 8 关）算通关；点错 3 次就判负'
     ],
+    vi: ['Phải tìm mục tiêu trong một khu vực lẫn lộn cả màu sắc lẫn hình dạng', 'Cả hai đặc điểm màu và hình phải khớp, không được chỉ nhìn một trong hai', 'Qua liên tiếp số màn của cấp độ (4/6/8 màn) là qua; chấm sai 3 lần là thua'],
     tr: ['Renk ve şeklin karışık olduğu bir alanda hedefi bul | Hem renk hem şekil özelliği eşleşmeli, sadece birine bakılmaz | Bu bölümün tur sayısını (4 / 6 / 8 tur) geçmek başarıdır; 3 kez yanlış tıklama kayıp sayılır'],
     en: [
       'Find the target in a field where both colour and shape vary',
@@ -11071,6 +11224,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按同样的顺序点回来（正着点，不用倒过来）',
       '答对长度为 6 的一轮算通关；2 条命用完就判负'
     ],
+    vi: ['Các khối sẽ sáng lên lần lượt', 'Chấm lại theo đúng thứ tự đó (chấm xuôi, không cần đảo ngược)', 'Qua một lượt có độ dài 6 là thắng; dùng hết 2 mạng là thua'],
     en: [
       'Blocks light up one after another',
       'Tap them back in the same order — forwards, no reversing',
@@ -11128,6 +11282,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '全部数完之后，再按顺序回忆每张卡的数目',
       '普通档：全对且张数到 5 算通关；2 条命用完就判负；题数与通关线随难度变化'
     ],
+    vi: ['Vừa đếm vừa nhớ: mỗi lá bài có một số chấm vàng, đếm trước', 'Sau khi đếm hết, nhớ lại số chấm của từng lá theo thứ tự', 'Mức thường: đúng hết và đạt 5 lá là qua; hết 2 mạng là thua; số câu và ngưỡng qua thay đổi theo độ khó'],
     en: [
       'Count and remember at once: each card holds some yellow dots — count them first',
       'When all the cards are done, recall each count in order',
@@ -11185,6 +11340,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '撇数不对或者字母不对都不能点',
       '限时内找齐 6 个目标算通关（时限随难度变化）；时间到就判负'
     ],
+    vi: ['Bài gạch bỏ: trong một màn ký tự, chấm tất cả các chữ \'d có đúng hai dấu phẩy\'', 'Nếu số dấu sai hoặc sai chữ cái thì không được chấm', 'Tìm đủ 6 mục tiêu trong thời gian giới hạn là qua (thời gian thay đổi theo độ khó); hết giờ là thua'],
     en: [
       'A cancellation test: tap every “d” carrying exactly two small marks',
       'Leave alone any letter with the wrong number of marks or the wrong letter',
@@ -11242,6 +11398,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '隔一小会儿之后，从 4 个图形里挑出刚才那个',
       '普通档：8 题答对 6 题以上算通关；错满 3 题就判负；题数与通关线随难度变化'
     ],
+    vi: ['Nhìn mẫu hình trước', 'Sau một lúc, chọn ra đúng hình vừa thấy trong 4 hình', 'Mức thường: đúng 6/8 câu trở lên là qua; sai đủ 3 câu là thua; số câu và ngưỡng qua thay đổi theo độ khó'],
     tr: ['Önce örnek grafiğe bir göz at.', 'Kısa bir süre sonra, 4 şeklin içinden az önceki o şekli seç.', 'Normal seviye: 8 sorudan 6 veya daha fazlasını doğru cevaplarsan geçersin; 3 soru yanlış yaparsan kaybedersin; soru sayısı ve geçme çizgisi zorluğa göre değişir.'],
     en: [
       'Study a sample shape for a moment',
@@ -11300,6 +11457,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '哪一边出现了 🎯 就点哪一边',
       '命中 7 次以上、且误报不超过 2 次算通关（拍数随难度变化）'
     ],
+    vi: ['Hai bên trái phải các ký hiệu nhảy đổi cùng lúc', 'Bên nào xuất hiện 🎯 thì chấm bên đó', 'Trúng trên 7 lần và báo nhầm không quá 2 lần là qua (số nhịp thay đổi theo độ khó)'],
     en: [
       'Two streams of symbols change at once, left and right',
       'Whichever side shows a 🎯 is the side to tap',
@@ -11357,6 +11515,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后从选项里挑出那个「你刚才没见过」的',
       '普通档：6 轮答对 5 轮以上算通关；样例数会一轮比一轮多；题数与通关线随难度变化'
     ],
+    vi: ['Nhớ một nhóm hình mẫu trước', 'Sau đó chọn ra hình \'bạn chưa từng thấy\' trong các lựa chọn', 'Mức thường: đúng 5/6 lượt trở lên là qua; số hình mẫu tăng dần theo từng lượt; số câu và ngưỡng qua thay đổi theo độ khó'],
     tr: ['Önce bir grup örnek şekli ezberle.', 'Sonra seçeneklerden "az önce görmediğin" olanı seç.', 'Normal seviye: 6 turda 5 turdan fazla doğru cevap verirsen geçersin; örnek sayısı her turda artar; soru sayısı ve geçme çizgisi zorluğa göre değişir.'],
     en: [
       'Memorise a set of sample shapes',
@@ -11415,6 +11574,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每一条都要和 N 步之前的那个比，看是否相同',
       'N = 2，20 个判断里答对 15 个以上算通关'
     ],
+    vi: ['Hai kênh vị trí và chữ cái cùng chạy song song', 'Mỗi kênh phải so sánh với cái cách đó N bước trước, xem có giống không', 'N = 2, đúng trên 15/20 phán đoán là qua'],
     en: [
       'Two channels run at once — one for positions, one for letters',
       'Each must be compared with what it was N steps back',
@@ -11472,6 +11632,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后按词找出它对应的那张图',
       '一共 6 题，答对 5 题以上算通关'
     ],
+    vi: ['Từ và hình ảnh hiện ra cùng nhau, bạn phải nhớ cả hai kênh', 'Sau đó theo từ tìm ra hình tương ứng', 'Tổng 6 câu, đúng trên 5 câu là qua'],
     en: [
       'Words come paired with pictures — remember both channels at once',
       'Afterwards you are given a word and must find its picture',
@@ -11529,6 +11690,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '中途会插入一段心算，你要边算边守住那 4 位',
       '普通档：最后回忆数字；3 轮共 12 位，答对 9 位以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Nhớ số có 4 chữ số trước', 'Giữa chừng có một đoạn tính nhẩm, bạn vừa tính vừa giữ 4 chữ số đó', 'Mức thường: cuối cùng nhớ lại số; 3 lượt tổng 12 chữ số, đúng trên 9 chữ số là qua; số câu và ngưỡng qua thay đổi theo độ khó'],
     en: [
       'Memorise four digits first',
       'Then mental arithmetic interrupts — must hold those digits while you calculate',
@@ -11586,6 +11748,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后它们被打乱，你要照原来的顺序点回来',
       '轮数随难度变化（普通 3 轮）；答对 2 轮以上算通关 —— 一轮里 4 个事件全对才算这轮对'
     ],
+    vi: ['Một số sự kiện xuất hiện lần lượt theo thứ tự', 'Sau đó chúng bị xáo trộn, bạn phải chấm lại theo thứ tự ban đầu', 'Số lượt thay đổi theo độ khó (thường 3 lượt); đúng trên 2 lượt là qua — trong một lượt phải đúng cả 4 sự kiện mới tính là lượt đó đúng'],
     en: [
       'Several events appear in order, one after another',
       'Then they are shuffled and you must tap them back in the original order',
@@ -11643,6 +11806,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后会逐一给出脸，让你配上正确的名字',
       '6 题答对 5 题以上算通关'
     ],
+    vi: ['Nhớ tên của 6 khuôn mặt trước', 'Sau đó từng khuôn mặt được đưa ra, bạn phải gán đúng tên', 'Đúng trên 5/6 câu là qua'],
     en: [
       'First memorise the names attached to six faces',
       'Then each face appears and you must pair it with the right name',
@@ -11700,6 +11864,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后凭脸回想它对应的是哪一个',
       '6 题答对 5 题以上算通关'
     ],
+    vi: ['Nhớ \'đặc điểm\' của 6 khuôn mặt (ví dụ nhãn nghề nghiệp hoặc sở thích)', 'Sau đó dựa vào khuôn mặt nhớ lại nó tương ứng với cái nào', 'Đúng trên 5/6 câu là qua'],
     en: [
       'First memorise the trait attached to each of six faces — a job or hobby label, say',
       'Then look at a face and recall which trait belongs to it',
@@ -11757,6 +11922,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '遮蔽之后，只点出被指定的那一种颜色',
       '选中的 3 格全对算通关'
     ],
+    vi: ['Trong lưới 4×4 sẽ sáng lên 3 ô đỏ và 3 ô xanh', 'Sau khi che đi, chỉ chấm những ô màu được chỉ định', 'Chọn đúng cả 3 ô là qua'],
     en: [
       'Three red and three blue cells light up on a 4×4 grid',
       'Once they are hidden, tap only the colour you were asked for',
@@ -11814,6 +11980,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '两侧的箭头可能跟它同向也可能反向 —— 要忽略它们',
       '普通档：12 题答对 11 题以上、且平均反应低于 900ms 算通关；题数与通关线随难度变化'
     ],
+    vi: ['Một hàng mũi tên hiện ra, chỉ mũi tên ở giữa mới là mục tiêu', 'Hai bên có thể cùng chiều hoặc ngược chiều — phải bỏ qua chúng', 'Mức thường: đúng trên 11/12 câu và phản ứng trung bình dưới 900ms là qua; số câu và ngưỡng qua thay đổi theo độ khó'],
     tr: ['Bir sıra ok belirdi, yalnızca ortadaki hedef.', 'İki taraftaki oklar onunla aynı yönde olabilir ya da ters yönde olabilir — bunları görmezden gelmek gerekir.', 'Normal seviye: 12 sorudan 11 veya daha fazlasını doğru cevaplama ve ortalama tepki süresinin 900ms altında olması geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir.'],
     en: [
       'A row of arrows appears; only the middle one is your target',
@@ -11872,6 +12039,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要尽量踩在拍点上，系统会记录你每次的误差',
       '普通档：20 拍命中 16 拍以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Chấm vào đĩa theo nhịp 100 BPM', 'Cố gắng chấm đúng vào phách, hệ thống ghi lại độ lệch mỗi lần', 'Mức thường: trúng trên 16/20 nhịp là qua; số câu và ngưỡng qua thay đổi theo độ khó'],
     tr: ['100 BPM ritmine uyarak diske dokun', 'Mümkün olduğunca ritmin üzerine basmalısın, sistem her seferindeki hatanı kaydedecek.', 'Normal seviye: 20 vuruşta 16 vuruştan fazlası geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir.'],
     en: [
       'Tap the disc in time with a 100 BPM beat',
@@ -11930,6 +12098,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '趁它还在的时候点中它；越往后它闪得越快',
       '幽灵总数随难度（11 / 15 / 20 只），抓到约八成算通关'
     ],
+    vi: ['Trong lưới 4×4 có bóng ma lóe lên rồi biến mất', 'Chấm trúng nó khi nó còn hiện; càng về sau nó lóe càng nhanh', 'Tổng số ma thay đổi theo độ khó (11/15/20 con), bắt được khoảng 80% là qua'],
     en: [
       'A ghost flashes briefly somewhere on a 4×4 grid',
       'Tap it while it is still there — and it gets faster as you go',
@@ -11987,6 +12156,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后逐题判断「这件东西在单子上吗」',
       '轮数随难度变化（普通 3 轮）；答对 75% 以上算通关'
     ],
+    vi: ['Nhớ danh sách mua sắm trước', 'Sau đó từng câu phán đoán \'món này có trong danh sách không\'', 'Số lượt thay đổi theo độ khó (thường 3 lượt); đúng trên 75% là qua'],
     en: [
       'First memorise a grocery list',
       'Then answer one question at a time: was this item on the list?',
@@ -12044,6 +12214,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '凭记忆把亮过的格子全部点回来',
       '连过本档关数（3 / 4 / 5 关）算通关；错一次就判负'
     ],
+    vi: ['Các ô màu sáng lên trong 2 giây rồi tắt', 'Dựa vào trí nhớ chấm lại tất cả các ô đã sáng', 'Qua liên tiếp số màn của cấp độ (3/4/5 màn) là qua; sai một lần là thua'],
     en: [
       'Coloured cells light up for 2 seconds, then go dark',
       'Tap back every cell that was lit, from memory',
@@ -12101,6 +12272,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '凭记忆把它们全部点出来',
       '过 5 关算通关；点错 3 次就失败'
     ],
+    vi: ['Một nhóm ô lóe lên một lần', 'Dựa vào trí nhớ chấm ra tất cả', 'Qua 5 màn là thắng; chấm sai 3 lần là thua'],
     en: [
       'A set of cells flashes once',
       'Tap all of them back from memory',
@@ -12158,6 +12330,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '高亮消失后它们混进其他圆点里一起移动',
       '普通档：停下后指出刚才那几个目标；3 轮里全对 2 轮以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Một vài chấm tròn sẽ sáng lên trước, đó chính là mục tiêu cần theo dõi', 'Sau khi ánh sáng biến mất, chúng trộn lẫn vào các chấm tròn khác và di chuyển cùng nhau', 'Mức thường: sau khi dừng lại, chỉ ra các mục tiêu vừa nãy; trong 3 vòng, đúng từ 2 vòng trở lên là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     en: [
       'A few dots light up briefly — those are the targets to watch',
       'The highlight fades and they move around among all the other dots',
@@ -12215,6 +12388,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次判断：当前这个字母，和 2 步之前的那个是否相同',
       '普通档：一共 12 个试次，答对 9 个以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Các chữ cái xuất hiện lần lượt từng cái một', 'Mỗi lần phán đoán: chữ cái hiện tại có giống với chữ cái cách đó 2 bước trước hay không', 'Mức thường: tổng cộng 12 lượt thử, trả lời đúng từ 9 lượt trở lên là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     tr: ['Harfler tek tek görünür', 'Her seferinde karar ver: şu anki harf, 2 adım öncekiyle aynı mı', 'Normal seviye: toplam 12 deneme, 9 veya daha fazla doğru cevap geçmek demektir; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Letters appear one at a time',
@@ -12273,6 +12447,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '读完后凭记忆回答细节题（每篇 3 题）',
       '难度决定通关线：简单 4 题 / 普通 5 题 / 困难 6 题（全场可答 6 题）'
     ],
+    vi: ['Đọc một câu chuyện ngắn', 'Sau khi đọc xong, dựa vào trí nhớ trả lời các câu hỏi chi tiết (mỗi bài 3 câu)', 'Độ khó quyết định mức qua ải: dễ 4 câu / thường 5 câu / khó 6 câu (cả trận có thể trả lời 6 câu)'],
     tr: ['Kısa bir hikaye oku', 'Okuduktan sonra hafızandan detay sorularını cevapla (her hikaye için 3 soru)', 'Zorluk, geçiş çizgisini belirler: Kolay 4 soru / Normal 5 soru / Zor 6 soru (toplamda 6 soru cevaplanabilir)'],
     en: [
       'Read a very short story',
@@ -12331,6 +12506,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要认出这个「负空间」形状是哪一个',
       '关数按难度（简单 4 / 普通 6 / 困难 8），答对到通关线（3 / 5 / 7）算通关'
     ],
+    vi: ['Màn hình đầy các khối màu, nhưng phần để trống tạo thành một hình dạng', 'Cần nhận ra hình dạng \'không gian âm\' này là hình nào', 'Số màn theo độ khó (dễ 4 / thường 6 / khó 8), trả lời đúng đến mức qua ải (3 / 5 / 7) là qua ải'],
     tr: ['Ekran tamamen renk bloklarıyla dolu, ama boş kalan kısım bir şekil oluşturuyor', 'Bu "negatif alan" şeklinin hangisi olduğunu tanıman gerekiyor', 'Zorluk seviyesine göre tur sayısı (Kolay 4 / Normal 6 / Zor 8), doğru cevapla geçiş çizgisine (3 / 5 / 7) ulaşınca tur tamamlanır'],
     en: [
       'The screen is filled with colour blocks, but the gaps between them outline a shape',
@@ -12389,6 +12565,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '遮罩一闪之后，其中一个偷偷换了格子',
       '普通档：指出是谁动了；8 轮答对 6 轮以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['6 ô chứa 5 vật thể', 'Sau khi lớp che lóe lên một cái, một trong số đó lén đổi ô', 'Mức thường: chỉ ra vật nào đã di chuyển; 8 vòng trả lời đúng từ 6 vòng trở lên là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     tr: ['6 hücrede 5 nesne bulunur', 'Maske bir an parlar ve içlerinden biri gizlice yer değiştirir', 'Normal seviye: hangisinin hareket ettiğini söyle; 8 turda 6 veya daha fazla doğru cevap başarı sayılır', 'Soru sayısı ve başarı çizgisi zorluğa göre değişir'],
     en: [
       'Five objects sit in six cells',
@@ -12447,6 +12624,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '盒子开始两两换位，你要一直盯住它的落点',
       '普通档：8 轮里猜中 6 轮以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Đầu tiên nhìn rõ 💎 nằm dưới hộp nào', 'Các hộp bắt đầu đổi chỗ từng cặp, bạn phải luôn theo dõi điểm rơi của nó', 'Mức thường: trong 8 vòng đoán đúng từ 6 vòng trở lên là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     en: [
       'First watch which box the 💎 is under',
       'The boxes start swapping in pairs — keep your eye on where it ends up',
@@ -12504,6 +12682,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算完的每个结果都要记住',
       '题目全部结束后，按原来的顺序把这些结果回忆出来；组长度从 2 → 3 → 4 全部走通算通关'
     ],
+    vi: ['Một nhóm bài nhỏ sẽ xuất hiện theo thứ tự, bạn cần tính từng bài một', 'Phải nhớ mọi kết quả đã tính', 'Sau khi tất cả bài kết thúc, nhớ lại các kết quả này theo đúng thứ tự ban đầu; độ dài nhóm từ 2 → 3 → 4 đi hết tất cả là qua ải'],
     tr: ['Bir grup küçük soru sırayla görünecek, hepsini tek tek hesaplamalısın', 'Hesapladığın her sonucu aklında tutmalısın', 'Tüm sorular bitince, bu sonuçları aynı sırayla hatırlamalısın; grup uzunluğu 2 → 3 → 4 hepsini tamamlarsan oyunu geçersin'],
     en: [
       'A set of small problems appears in order — work each one out',
@@ -12562,6 +12741,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '用余光辨认周边一闪而过的符号',
       '次数随难度变化（普通 14 次）；答对约七成算通关'
     ],
+    vi: ['Mắt nhìn chằm chằm vào ➕ ở giữa màn hình, không rời đi', 'Dùng khóe mắt nhận biết các ký hiệu lóe qua xung quanh', 'Số lần thay đổi theo độ khó (thường 14 lần); trả lời đúng khoảng bảy phần là qua ải'],
     tr: ['Gözlerini ekranın ortasındaki ➕ işaretinden ayırma | Çevrede bir an görünüp kaybolan sembolleri çevresel görüşle tanı | Deneme sayısı zorluğa göre değişir (normal 14 kez) | Yaklaşık %70 doğru cevap verirsen seviyeyi geçersin'],
     en: [
       'Keep your eyes fixed on the ➕ in the centre',
@@ -12620,6 +12800,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后会给出一个方位提示，接着目标出现',
       '普通档：尽快点目标所在的那一侧；16 次答对 12 次以上算通关（越快分越高）；题数与通关线随难度变化'
     ],
+    vi: ['Đầu tiên nhìn chằm chằm vào điểm cố định ở giữa', 'Sau đó sẽ có một gợi ý về hướng, rồi mục tiêu xuất hiện', 'Mức thường: nhanh chóng nhấn vào phía có mục tiêu; 16 lần trả lời đúng từ 12 lần trở lên là qua ải (càng nhanh điểm càng cao); số câu và mức qua ải thay đổi theo độ khó'],
     en: [
       'Fix your gaze on the centre point',
       'A directional cue appears, then the target does',
@@ -12677,6 +12858,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '一组读完，要按顺序回忆每句的关键词',
       '组长度从 2 → 3 → 4 全部走通算通关；判断错或回忆顺序错都算失败'
     ],
+    vi: ['Đọc từng câu một, mỗi câu phán đoán xem nó có trôi chảy hay không', 'Đọc xong một nhóm, phải nhớ lại từ khóa của mỗi câu theo thứ tự', 'Độ dài nhóm từ 2 → 3 → 4 đi hết tất cả là qua ải; phán đoán sai hoặc nhớ sai thứ tự đều tính là thất bại'],
     en: [
       'Read sentences one at a time, judging whether each makes sense',
       'After the set, recall the key word of each sentence in order',
@@ -12734,6 +12916,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后给出其中一半，凭记忆点出正确的那一半',
       '题数随难度变化（普通 6 题）；答对约八成算通关'
     ],
+    vi: ['Đầu tiên ghi nhớ cặp đôi của màn này (thường 6 cặp)', 'Sau đó đưa ra một nửa trong số đó, dựa vào trí nhớ nhấn đúng nửa còn lại', 'Số câu thay đổi theo độ khó (thường 6 câu); trả lời đúng khoảng tám phần là qua ải'],
     en: [
       'First memorise this round’s pairs (6 on Normal)',
       'Then you are shown one half of each and must tap the matching half from memory',
@@ -12791,6 +12974,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后照同样的间隔自己敲 4 下',
       '平均间隔误差不超过 150ms 算通关'
     ],
+    vi: ['Đầu tiên xem 4 nhịp gõ mẫu, chú ý khoảng cách giữa chúng', 'Sau đó tự gõ 4 nhịp theo cùng khoảng cách đó', 'Sai số khoảng cách trung bình không quá 150ms là qua ải'],
     en: [
       'Watch four demonstration beats and note the interval between them',
       'Then tap four beats yourself at the same interval',
@@ -12848,6 +13032,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要回答两件事：那个数字是几？它之后有没有闪过一个「探针 ✦」？',
       '轮数随难度变化（普通 4 轮共 8 分）；拿到约 75% 分数算通关'
     ],
+    vi: ['Một chuỗi ký tự lóe qua nhanh, trong đó có một chữ số (T1)', 'Cần trả lời hai việc: chữ số đó là mấy? Sau nó có lóe qua một \'dấu dò ✦\' hay không?', 'Số vòng thay đổi theo độ khó (thường 4 vòng tổng 8 điểm); đạt khoảng 75% điểm là qua ải'],
     tr: ['Bir dizi karakter hızla geçer, içinde bir sayı (T1) vardır | İki şeyi cevaplamanız gerekir: o sayı kaçtı? Ardından bir "probe ✦" geçti mi? | Tur sayısı zorluğa göre değişir (normal 4 tur, toplam 8 puan); yaklaşık %75 puan almak geçmek sayılır'],
     en: [
       'A stream of characters flashes past, containing one digit (T1)',
@@ -12906,6 +13091,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '这次要按相反的顺序点回来（倒背，不是正着点）',
       '答对长度为 5 的一轮算通关；2 条命用完就判负'
     ],
+    vi: ['Các khối sẽ sáng lên lần lượt', 'Lần này phải nhấn lại theo thứ tự ngược lại (đọc ngược, không phải đọc xuôi)', 'Trả lời đúng một vòng có độ dài 5 là qua ải; dùng hết 2 mạng thì tính thua'],
     tr: ['Bloklar sırayla yanar', 'Bu sefer ters sırayla tıklaman gerekir (tersten, düz değil)', '5 uzunluğunda bir turu doğru yaparsan geçersin; 2 can bitince kaybedersin'],
     en: [
       'Blocks light up one after another',
@@ -12964,6 +13150,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '遮蔽之后，要把这 6 格「全部」点回来',
       '6 格完全正确算通关'
     ],
+    vi: ['Trong lưới 4×4 sẽ sáng lên 6 ô', 'Sau khi bị che, phải nhấn lại \'tất cả\' 6 ô này', '6 ô hoàn toàn chính xác là qua ải'],
     tr: ['4×4’lük ızgarada 6 hücre yanar', 'Kapatıldıktan sonra bu 6 hücrenin “tamamını” geri işaretlemelisin', '6 hücre tamamen doğruysa bölümü geçersin'],
     en: [
       'Six cells light up on a 4×4 grid',
@@ -13022,6 +13209,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '它们熄灭后，凭位置回忆',
       '轮数随难度变化（普通 3 轮共 9 问）；答对约 75% 算通关'
     ],
+    vi: ['3 vật thể sẽ được đặt vào 9 ô, bạn nhớ vị trí trước', 'Sau khi chúng tắt, dựa vào vị trí để nhớ lại', 'Số vòng thay đổi theo độ khó (thường 3 vòng tổng 9 câu hỏi); trả lời đúng khoảng 75% là qua ải'],
     en: [
       'Three objects are placed into nine cells — memorise where',
       'They disappear, and you recall their positions',
@@ -13079,6 +13267,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要看清当前用的是哪条规则再作答',
       '普通档：15 题答对 12 题以上、且平均反应低于 1600ms 算通关；题数与通关线随难度变化'
     ],
+    vi: ['Quy tắc thay đổi mỗi 3 câu: luân phiên giữa \'xét chẵn lẻ\' và \'so sánh lớn nhỏ\'', 'Cần nhìn rõ hiện tại đang dùng quy tắc nào rồi mới trả lời', 'Mức thường: 15 câu trả lời đúng từ 12 câu trở lên, và phản ứng trung bình dưới 1600ms là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     en: [
       'The rule flips every three questions, alternating between odd-or-even and bigger-or-smaller',
       'Check which rule is in force before answering',
@@ -13136,6 +13325,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '最后只需按顺序点出「最后 N 个」',
       '连过广度 3 → 4 → 5 三关算通关'
     ],
+    vi: ['Các con số lóe qua liên tiếp, phải theo dõi suốt quá trình', 'Cuối cùng chỉ cần nhấn theo thứ tự \'N số cuối cùng\'', 'Vượt qua độ rộng 3 → 4 → 5 cả ba màn là qua ải'],
     tr: ['Sayılar birer birer geçer, tüm süre boyunca takip et', 'Sonda sadece sırayla «son N» tanesine dokun', 'Genişlik 3 → 4 → 5 seviyelerini üst üste geçince oyunu bitir'],
     en: [
       'Digits flash past one after another and you must track them the whole way',
@@ -13194,6 +13384,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '照着图例把符号换成数字，一题接一题',
       '限时内答对 25 题算通关（时限随难度变化）'
     ],
+    vi: ['Phía trên màn hình có một bảng chú giải: mỗi ký hiệu tương ứng với một con số', 'Dựa vào bảng chú giải đổi ký hiệu thành số, hết câu này đến câu khác', 'Trong thời gian giới hạn trả lời đúng 25 câu là qua ải (thời gian giới hạn thay đổi theo độ khó)'],
     tr: ['Ekranın üstünde bir lejant var: her sembol bir sayıya karşılık gelir', 'Lejanta bakarak sembolleri sayılara çevir, soru üstüne soru', 'Süre içinde 25 soruyu doğru cevaplarsan geçersin (süre zorluğa göre değişir)'],
     en: [
       'A key sits at the top of the screen pairing each symbol with a digit',
@@ -13252,6 +13443,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按 1→9 的顺序依次点，每轮序号都会重新打乱',
       '撑过本档轮数（2 / 3 / 4 轮）算通关；点错 3 次就失败'
     ],
+    vi: ['9 ô vuông được xếp ngẫu nhiên các số từ 1 đến 9', 'Nhấn theo thứ tự 1→9, mỗi vòng thứ tự đều bị xáo trộn lại', 'Vượt qua số vòng của màn này (2 / 3 / 4 vòng) là qua ải; nhấn sai 3 lần là thua'],
     tr: ['9 karede 1\'den 9\'a kadar sayılar rastgele dizilir', '1→9 sırasıyla sırayla tıkla, her turda sıra yeniden karışır', 'Bu seviyedeki tur sayısını (2 / 3 / 4 tur) geçersen başarılı olursun; 3 kez yanlış tıklarsan başarısız olursun'],
     en: [
       'The digits 1 to 9 are scattered across nine squares',
@@ -13310,6 +13502,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后收起，然后问你「某件物品在哪一格」',
       '6 轮答对 5 轮以上算通关'
     ],
+    vi: ['Sáu ô sẽ sáng lên vài vật thể, dừng lại 1,5 giây', 'Sau đó thu lại, rồi hỏi bạn \'vật nào đó nằm ở ô nào\'', '6 vòng trả lời đúng từ 5 vòng trở lên là qua ải'],
     tr: ['Altı hücrede birkaç nesne görünür, 1.5 saniye kalır', 'Sonra kapanır ve size “şu nesne hangi hücrede” diye sorulur', '6 turda 5’ten fazla doğru cevap verirseniz geçersiniz'],
     en: [
       'Several objects appear in six cells for 1.5 seconds',
@@ -13368,6 +13561,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '停下后点出它最后落脚的格子',
       '轮数随难度变化（普通 8 轮）；答对约七成算通关；轮次越高它挪得越多'
     ],
+    vi: ['Một đốm sáng di chuyển qua lại trong lưới 4×5', 'Sau khi dừng lại, nhấn vào ô cuối cùng nó đáp xuống', 'Số vòng thay đổi theo độ khó (thường 8 vòng); trả lời đúng khoảng bảy phần là qua ải; vòng càng cao thì nó di chuyển càng nhiều'],
     tr: ['Parlak bir leke 4×5’lik bir ızgarada ileri geri hareket eder', 'Durduğunda son indiği hücreyi işaretle', 'Tur sayısı zorluğa göre değişir (normal 8 tur); yaklaşık %70 doğru cevap geçmek için yeterlidir', 'Tur arttıkça leke daha fazla hareket eder'],
     en: [
       'A bright spot moves around a 4×5 grid',
@@ -13426,6 +13620,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '暗下之后，照着顺序点回来',
       '关卡与级数都随难度增加，全过算通关；错一级就失败'
     ],
+    vi: ['Các bậc thang sẽ sáng lên từng bậc, tạo thành một đường đi theo thứ tự tăng dần (số bậc theo độ khó 3~7)', 'Sau khi tối đi, nhấn lại theo đúng thứ tự', 'Màn và số bậc đều tăng theo độ khó, qua hết tất cả là qua ải; sai một bậc là thua'],
     tr: ['Basamaklar tek tek yanarak artan sırada bir yol oluşturur (basamak sayısı zorluğa göre 3~7)', 'Söndükten sonra aynı sırayla geri dokun', 'Bölüm ve basamak sayısı zorlukla artar, hepsini geçmek turu tamamlar; bir basamakta hata yaparsan başarısız olursun'],
     en: [
       'The steps light up one by one, tracing an ascending route (the count scales with difficulty, 3–7)',
@@ -13484,6 +13679,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '来不及一个个数，只能「一眼看出」有几个',
       '普通档：10 题答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Một đám chấm tròn chỉ sáng trong 420 mili giây', 'Không kịp đếm từng cái, chỉ có thể \'nhìn một cái là biết\' có bao nhiêu', 'Mức thường: 10 câu trả lời đúng từ 8 câu trở lên là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     tr: ['Bir grup nokta yalnızca 420 ms yanar', 'Tek tek saymaya vakit yok, sadece "bir bakışta" kaç tane olduğunu görmek gerekir', 'Normal seviye: 10 sorudan 8 veya daha fazlasını doğru bilen geçer; soru sayısı ve geçme barajı zorluğa göre değişir'],
     en: [
       'A cluster of dots shows for only 420 ms',
@@ -13542,6 +13738,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '提示会在「比大小」和「判奇偶」之间来回切换',
       '普通档：12 轮答对 9 轮以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Cùng một con số, dựa vào gợi ý trên màn hình để quyết định cách trả lời', 'Gợi ý sẽ luân phiên giữa \'so sánh lớn nhỏ\' và \'xét chẵn lẻ\'', 'Mức thường: 12 vòng trả lời đúng từ 9 vòng trở lên là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     tr: ['Aynı sayı, ekrandaki ipucuna göre nasıl cevap vereceğine karar ver', 'İpucu "büyük-küçük karşılaştırma" ile "tek-çift tespiti" arasında geçiş yapar', 'Normal seviye: 12 turda 9 veya daha fazla doğru cevap = geçme; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'The same number appears, and the on-screen prompt decides how to answer',
@@ -14696,6 +14893,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '逐个填满每一行',
       '秘密在于：前五个词横着和竖着都成词（词方阵）'
     ],
+    vi: ['5×5 ô chữ mini, chọn từ theo gợi ý từ kho từ vựng', 'Điền lần lượt từng hàng', 'Bí mật nằm ở chỗ: năm từ đầu tiên theo hàng ngang và hàng dọc đều tạo thành từ (ô vuông từ)'],
     tr: ['5×5 mini bulmaca, ipuçlarına göre kelime havuzundan kelime seç', 'her satırı tek tek doldur', 'sır şu: ilk beş kelime hem yatay hem dikey olarak kelime oluşturur (kelime karesi)'],
     en: [
       'A 5×5 mini crossword — pick words from the bank to match the clues',
@@ -14754,6 +14952,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '靠已经揭出来的明文映射，把剩下的密文还原',
       '普通档：8 关解出 6 关以上算通关；错 3 次即失败；每揭一条「密文→明文」映射扣 30 分；题数与通关线随难度变化'
     ],
+    vi: ['Toàn bộ đoạn văn bị mã hóa bằng dịch chuyển Caesar (mỗi chữ cái dịch chuyển một số vị trí)', 'Dựa vào ánh xạ bản rõ đã lộ ra để khôi phục phần mật mã còn lại', 'Chế độ thường: 8 màn giải được 6 màn trở lên là qua; sai 3 lần là thua; mỗi lần lộ ánh xạ "mật mã → bản rõ" trừ 30 điểm; số câu và ngưỡng qua thay đổi theo độ khó'],
     tr: ['Tüm metin Sezar kaydırmasıyla şifrelenmiştir (her harf birkaç basamak kaydırılır)', 'Açığa çıkarılmış düz metin eşleşmelerine dayanarak kalan şifreli metni çöz', 'Normal seviye: 8 bölümden 6 veya daha fazlasını çözmek geçer; 3 hata = başarısızlık; her açılan "şifreli metin → düz metin" eşleşmesi 30 puan düşürür; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'The text is Caesar-shifted — every letter moved along the alphabet by the same amount',
@@ -14870,6 +15069,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '猜它当初借自哪一门语言',
       '60 秒内答对 8 题以上算通关；答错扣 3 秒，错满 4 次判负'
     ],
+    vi: ['Màn hình hiện một từ tiếng Anh', 'Đoán xem từ đó ban đầu được vay mượn từ ngôn ngữ nào', 'Trong 60 giây trả lời đúng 8 câu trở lên là qua; trả lời sai trừ 3 giây, sai đủ 4 lần là thua'],
     tr: ['Ekranda bir İngilizce kelime görünür', 'onun hangi dilden ödünç alındığını tahmin et', '60 saniye içinde 8\'den fazla doğru cevap verirsen geçersin; yanlış cevap 3 saniye kaybettirir, 4 yanlışta oyun biter'],
     en: [
       'An English word appears',
@@ -14928,6 +15128,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '挑出那个「词根不属于同一族」的异类',
       '轮数随难度变化（普通 8 轮）；答对约六成算通关'
     ],
+    vi: ['Màn hình hiện bốn từ', 'Chọn ra từ "không cùng gốc" khác biệt', 'Số vòng thay đổi theo độ khó (thường 8 vòng); trả lời đúng khoảng sáu phần là qua'],
     en: [
       'Four words appear',
       'Pick the odd one out — the one whose root belongs to a different family',
@@ -14985,6 +15186,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按顺序连点字母，把它们拼出来',
       '60 秒内找出 5 个以上算通关'
     ],
+    vi: ['Bảng chữ cái 6×6 chứa các từ trong kho từ vựng', 'Nối các chữ cái theo thứ tự để ghép thành từ', 'Trong 60 giây tìm ra 5 từ trở lên là qua'],
     tr: ['6×6\'lık harf tahtasında sözlükteki kelimeler gizlidir', 'Harfleri sırayla birleştirip kelimeleri oluştur', '60 saniye içinde 5\'ten fazla bulursan geçersin'],
     en: [
       'Words from the bank are hidden in a 6×6 letter grid',
@@ -15043,6 +15245,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把它挑出来；如果这句话本身没错，就点「无错误」',
       '8 题答对 5 题以上算通关；点错罚 3 秒'
     ],
+    vi: ['Mỗi câu có một từ dùng sai', 'Hãy chọn ra từ đó; nếu câu không sai thì bấm "không có lỗi"', '8 câu trả lời đúng 5 câu trở lên là qua; bấm sai bị phạt 3 giây'],
     en: [
       'Each sentence contains one wrongly used word',
       'Pick it out — or tap “no error” if the sentence is actually fine',
@@ -15100,6 +15303,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把它们分进「名词 / 动词 / 形容词 / 副词」四个桶里',
       '普通档：16 个词里正确分类 12 个以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Đưa ra một loạt từ', 'Phân loại chúng vào bốn nhóm "danh từ / động từ / tính từ / trạng từ"', 'Chế độ thường: trong 16 từ phân loại đúng 12 từ trở lên là qua; số câu và ngưỡng qua thay đổi theo độ khó'],
     en: [
       'A batch of words appears',
       'Sort each into one of four buckets: noun, verb, adjective or adverb',
@@ -15157,6 +15361,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从四个候选里把缺的那个补上',
       '8 题答对 5 题以上算通关；点错罚 2 秒'
     ],
+    vi: ['Từ bị thiếu một chữ cái', 'Chọn chữ cái còn thiếu từ bốn lựa chọn', '8 câu trả lời đúng 5 câu trở lên là qua; bấm sai bị phạt 2 giây'],
     en: [
       'A word is missing one letter',
       'Pick the missing letter from four candidates',
@@ -15214,6 +15419,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把它们一个个划掉；漏点会扣剩余时间，点错直接罚 3 秒',
       '划满 3 盘算通关'
     ],
+    vi: ['Trên bảng chữ cái rải rác các chữ cái mục tiêu được chỉ định', 'Gạch bỏ từng chữ cái một; bỏ sót sẽ bị trừ thời gian còn lại, bấm sai bị phạt 3 giây', 'Gạch đủ 3 bảng là qua'],
     en: [
       'Target letters are scattered through a letter grid',
       'Cross them out one by one; missed ones drain your clock and a wrong tap costs 3 seconds outright',
@@ -16640,6 +16846,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每步只能换一个字母，而且换完必须是词库里的真实单词',
       '在步数上限内到达目标词算通关；步数用尽还没到就失败'
     ],
+    vi: ['Từ điểm xuất phát đi đến từ đích', 'Mỗi bước chỉ đổi một chữ cái, và sau khi đổi phải là từ thật có trong từ điển', 'Trong số bước giới hạn đến được từ đích là qua; dùng hết bước chưa tới là thua'],
     en: [
       'Travel from the start word to the target word',
       'Each step changes exactly one letter, and the result must be a real word',
@@ -16697,6 +16904,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '挑出那个「只改一个字母、而且本身是真实单词」的',
       '题数随难度变化（普通 10 题），生命不耗尽算通关；生命耗尽就失败'
     ],
+    vi: ['Mỗi câu đưa ra bốn từ ứng viên', 'Chọn ra từ "chỉ đổi một chữ cái, và bản thân nó là từ thật"', 'Số câu thay đổi theo độ khó (thường 10 câu), không hết mạng là qua; hết mạng là thua'],
     tr: ['Her soruda dört aday kelime verilir', 'Sadece bir harfi değişen ve gerçek bir kelime olanı seç', 'Soru sayısı zorluğa göre değişir (normal 10 soru)', 'Can bitmeden bitirirsen geçersin; can biterse başarısız olursun'],
     en: [
       'Four candidate words appear',
@@ -16755,6 +16963,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次猜完逐格给反馈：位置对 / 字母在但位置不对 / 都没有',
       '次数随难度变化（普通 7 次），猜中算通关；次数用完还没中就失败'
     ],
+    vi: ['Một từ 5 chữ cái đang ẩn, bạn phải đoán ra', 'Mỗi lần đoán xong phản hồi từng ô: đúng vị trí / có chữ nhưng sai vị trí / không có', 'Số lần thay đổi theo độ khó (thường 7 lần), đoán trúng là qua; hết lượt chưa ra là thua'],
     tr: ['5 harfli bir kelime gizlidir, onu tahmin etmelisin', 'Her tahminden sonra kutu kutu geri bildirim verilir: doğru konum / harf var ama konum yanlış / hiçbiri', 'Hak sayısı zorluğa göre değişir (normal 7), bilirsen geçersin; haklar biterse ve bilemezsen kaybedersin'],
     en: [
       'A five-letter word is hidden and you must guess it',
@@ -16813,6 +17022,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把字母按正确顺序点回去，拼成单词',
       '150 秒内拼对 8 个词算通关；超时就失败'
     ],
+    vi: ['Các chữ cái bị xáo trộn, nghĩa tiếng Việt cho gợi ý', 'Nhấn các chữ cái theo đúng thứ tự để xếp lại thành từ', 'Trong 150 giây xếp đúng 8 từ là qua; quá giờ là thua'],
     tr: ['Harfler karıştırıldı, Çince anlamı ipucu veriyor', 'Harfleri doğru sırayla tıklayarak kelimeyi oluştur', '150 saniye içinde 8 kelimeyi doğru bilirsen geçersin; süre biterse başarısız olursun'],
     en: [
       'The letters are scrambled and a Chinese definition gives the clue',
@@ -16871,6 +17081,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点每个词的首尾两格，把它圈出来',
       '90 秒内找齐 4 个算通关；超时就失败'
     ],
+    vi: ['Trong bảng chữ 8×8 ẩn 4 từ', 'Nhấn ô đầu và ô cuối của mỗi từ để khoanh nó lại', 'Trong 90 giây tìm đủ 4 từ là qua; quá giờ là thua'],
     tr: ['8×8 harf matrisinde 4 kelime gizli', 'Her kelimenin ilk ve son hücresine dokunarak onu daire içine al', '90 saniye içinde 4’ünü de bulursan geçersin; süre dolarsa başarısız olursun'],
     en: [
       'Four words hide in an 8×8 letter grid',
@@ -16929,6 +17140,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按顺序去吃字母，拼出目标单词',
       '拼完 3 个词算通关；生命用完（吃错/撞墙/咬自己）就失败'
     ],
+    vi: ['Dùng phím mũi tên điều khiển con rắn di chuyển trong lưới', 'Đi theo thứ tự ăn các chữ cái để ghép thành từ đích', 'Ghép xong 3 từ là qua; hết mạng (ăn sai/đụng tường/cắn đuôi) là thua'],
     tr: ['Yön tuşlarıyla yılanı karelerde hareket ettir', 'Harfleri sırayla yiyerek hedef kelimeyi oluştur', '3 kelime tamamlayınca tur geçilir; can biterse (yanlış yeme/duvara çarpma/kendini ısırma) oyun kaybedilir'],
     en: [
       'Steer a snake around the grid with the arrow keys',
@@ -16987,6 +17199,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '答得越快、连击越长，分越高',
       '答对 12 个算通关；时间耗尽就失败'
     ],
+    vi: ['Trong 60 giây trả lời nhanh từ tiếng Anh theo nghĩa tiếng Việt', 'Trả lời càng nhanh, chuỗi liên tiếp càng dài, điểm càng cao', 'Trả lời đúng 12 từ là qua; hết giờ là thua'],
     tr: ['60 saniye içinde Çince anlama göre İngilizce kelimeyi kapışarak cevapla', 'ne kadar hızlı cevap verirsen, combo o kadar uzun olur, puan o kadar yüksek', '12 doğru cevap = turu geçme; süre biterse başarısız olursun'],
     en: [
       'Answer English words from their Chinese definitions for 60 seconds',
@@ -17045,6 +17258,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每个字母在每一轮里只能用一次',
       '找齐 5 个词算通关；拼错 3 次就失败'
     ],
+    vi: ['Từ 6 chữ cái ghép thành từ tiếng Anh', 'Mỗi chữ cái trong mỗi vòng chỉ dùng một lần', 'Tìm đủ 5 từ là qua; ghép sai 3 lần là thua'],
     tr: ['6 harften İngilizce kelime türet', 'Her harf her turda yalnızca bir kez kullanılabilir', '5 kelime bulursan turu geçersin; 3 kez yanlış yaparsan kaybedersin'],
     en: [
       'Build English words from six letters',
@@ -17103,6 +17317,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看到反转立刻点「反转！」；正常交替时不要点（点了算误报）',
       '24 帧内命中 4 次以上、且误报不超过 2 次算通关'
     ],
+    vi: ['Hình tròn và hình thoi xen kẽ xuất hiện, thỉnh thoảng hai lần liên tiếp giống nhau — đó là "đảo chiều"', 'Khi thấy đảo chiều hãy nhấn ngay "Đảo chiều!"; khi xen kẽ bình thường đừng nhấn (nhấn là báo nhầm)', 'Trong 24 khung hình trúng 4 lần trở lên và báo nhầm không quá 2 lần là qua'],
     tr: ['Daire ve eşkenar dörtgen dönüşümlü görünür, bazen aynı şekil iki kez üst üste gelir — bu “tersine dönüş”tür', 'Tersine dönüşü görünce hemen “Tersine Dönüş!” butonuna bas; normal dönüşümde basma (basarsan yanlış alarm sayılır)', '24 kare içinde 4 veya daha fazla isabet, ve en fazla 2 yanlış alarm', 'Bu koşulları sağlarsan turu geçersin'],
     en: [
       'Circles and diamonds alternate, and now and then the same one appears twice in a row — that is the reversal',
@@ -17161,6 +17376,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '用内角和公式 (n−2)×180° 减去已知角，求出最后一个角',
       '题数随难度变化（普通 8 题）；答对约七成五算通关'
     ],
+    vi: ['Đề bài cho một đa giác, trong đó vài góc đã biết số đo', 'Dùng công thức tổng góc trong (n−2)×180° trừ đi các góc đã biết để tìm góc cuối', 'Số câu thay đổi theo độ khó (thường 8 câu); trả lời đúng khoảng 75% là qua'],
     tr: ['Çokgenin birkaç açısının ölçüsü verilir', 'İç açılar toplamı formülü (n−2)×180° ile bilinen açıları çıkarıp son açıyı bul', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', 'Yaklaşık %75 doğru cevap geçmek için yeterlidir'],
     en: [
       'A polygon appears with several of its angles given',
@@ -17219,6 +17435,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '题目随机问比面积（长×宽）还是比周长（2×(长+宽)）',
       '10 题答对 7 题以上算通关'
     ],
+    vi: ['Trên màn hình có hai hình chữ nhật, chiều dài rộng vẽ theo tỉ lệ thật, có thể ước lượng trực tiếp', 'Đề bài ngẫu nhiên hỏi so sánh diện tích (dài×rộng) hay chu vi (2×(dài+rộng))', '10 câu trả lời đúng 7 câu trở lên là qua'],
     tr: ['Ekranda iki dikdörtgen var, uzunluk ve genişlik gerçek oranlarla çizilir, doğrudan gözle ölçülebilir', 'Soru rastgele alan (uzunluk×genişlik) mı yoksa çevre (2×(uzunluk+genişlik)) mi karşılaştırılacağını sorar', '10 sorudan 7 veya daha fazlasını doğru cevaplarsan geçersin', 'Başarı için 10 soruda en az 7 doğru gereklidir'],
     en: [
       'Two rectangles are drawn to true scale, so you can judge by eye',
@@ -17277,6 +17494,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '数出一共有多少块 —— 每根塔的高度相加就是总数',
       '题数随难度变化（普通 8 题）；答对约七成五算通关'
     ],
+    vi: ['Trên đế 3×3 xếp các tháp khối có độ cao khác nhau', 'Đếm xem có tất cả bao nhiêu khối — chiều cao mỗi tháp cộng lại là tổng số', 'Số câu thay đổi theo độ khó (thường 8 câu); trả lời đúng khoảng 75% là qua'],
     tr: ['3×3\'lük tabanda farklı yüksekliklerde blok kuleleri istiflenir', 'Toplam kaç blok olduğunu say — her kulenin yüksekliğini toplarsan toplamı bulursun', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', 'Doğru cevapların yaklaşık %75\'i geçmek için yeterlidir'],
     en: [
       'Towers of different heights stand on a 3×3 base',
@@ -17335,6 +17553,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点亮空格把边框补齐',
       '恰好点亮 12 格、而且全落在同一个矩形边框上算通关；超过 12 格就失败'
     ],
+    vi: ['Trên bàn cờ rải rác một số ô, trong đó có đúng 12 ô ghép thành viền của một hình chữ nhật', 'Nhấn vào các ô trống để bổ sung cho đủ viền', 'Nhấn đúng 12 ô và tất cả nằm trên cùng một viền hình chữ nhật là qua; quá 12 ô là thua'],
     tr: ['Tahtada dağınık halde bazı kareler bulunur, bunlardan tam 12 tanesi bir dikdörtgenin çerçevesini oluşturabilir', 'Boş kareleri aydınlatarak çerçeveyi tamamla', 'Tam 12 kareyi aydınlat ve hepsi aynı dikdörtgen çerçevesi üzerinde olsun; bu durumda bölüm geçilir', '12’den fazla kare aydınlatılırsa başarısız olursun'],
     en: [
       'Scattered cells sit on the board, and exactly 12 of them outline one rectangle',
@@ -17393,6 +17612,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '电源从左上角的左边进入，目标是让电流通到右下角那一格',
       '电流通到右下角、并且朝右出去算通关；步数用尽还没接通就失败'
     ],
+    vi: ['Bảng linh kiện theo độ khó là 3×3 / 4×4 / 5×5, nhấn một cái thì linh kiện đó xoay 90° theo chiều kim đồng hồ', 'Nguồn điện đi vào từ bên trái ô góc trên bên trái, mục tiêu là cho dòng điện chạy tới ô góc dưới bên phải', 'Dòng điện tới góc dưới bên phải và đi ra theo hướng phải là qua; hết bước chưa nối được là thua'],
     en: [
       'The board is 3×3 / 4×4 / 5×5 depending on difficulty — each tap rotates that component 90° clockwise',
       'Power enters from the left edge of the top-left cell; your goal is to carry it to the bottom-right cell',
@@ -17450,6 +17670,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '滑动屏幕或用方向键走球，撞墙就不动',
       '走到右下角的出口算通关；步数超过上限就失败'
     ],
+    vi: ['Mê cung 9×9, chỉ có một đường đi duy nhất', 'Trượt màn hình hoặc dùng phím mũi tên để lăn bóng, đụng tường thì không đi được', 'Đi tới lối ra góc dưới bên phải là qua; vượt quá số bước giới hạn là thua'],
     tr: ['9×9 labirent, yalnızca tek bir geçiş yolu var', 'Ekranı kaydır veya ok tuşlarıyla topu hareket ettir, duvara çarparsa hareket etmez', 'Sağ alt köşedeki çıkışa ulaşırsan turu geçersin; adım sınırını aşarsan başarısız olursun'],
     en: [
       'A 9×9 maze with exactly one path through',
@@ -17508,6 +17729,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只能走进「与脚下同色」的上下左右相邻砖 —— 每走一步，颜色基准就换成新踩的那块',
       '踩到终点 🏁 算通关；步数超过上限就失败'
     ],
+    vi: ['Bàn gạch màu 6×6, điểm xuất phát ngẫu nhiên', 'Chỉ được đi vào ô liền kề trên/dưới/trái/phải "cùng màu với ô đang đứng" — mỗi bước đi, màu chuẩn sẽ đổi sang màu ô mới đạp lên', 'Đạp tới đích 🏁 là qua; vượt quá số bước giới hạn là thua'],
     tr: ['6×6 renkli tuğla tahtası, başlangıç rastgele', 'Sadece “ayağının altındakiyle aynı renkte” olan üst, alt, sol, sağ komşu tuğlalara gidebilirsin — her adımda renk referansı yeni bastığın tuğla olur', 'Bitişe 🏁 basarsan geçersin; adım sınırını aşarsan kaybedersin'],
     en: [
       'A 6×6 board of coloured tiles, with a random start',
@@ -17566,6 +17788,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '底部是一条指南针指令带：点「走一步」就按当前指令的方向走，撞墙也会白扣一步',
       '点 ⇄ 可以反转整条指令带（用来排错，不扣步数）；走到右下角出口算通关，步数用尽就失败'
     ],
+    vi: ['Mê cung 7×7, đảm bảo có đường đi', 'Phía dưới là dải lệnh la bàn: nhấn "đi một bước" thì đi theo hướng của lệnh hiện tại, đụng tường cũng vẫn mất một bước', 'Nhấn ⇄ để đảo ngược toàn bộ dải lệnh (dùng để sửa sai, không mất bước); đi tới lối ra góc dưới bên phải là qua, hết bước là thua'],
     tr: ['7×7 labirent, yolun olduğu garanti | Altta bir pusula komut şeridi var: “bir adım at”a basınca mevcut komutun yönünde ilerlenir, duvara çarpmak da bir adımı boşa harcatır | ⇄ tuşuna basmak tüm komut şeridini ters çevirir (hata ayıklamak için, adım harcatmaz); sağ alt köşedeki çıkışa ulaşmak başarı, adımlar biterse başarısızlık'],
     en: [
       'A 7×7 maze that is guaranteed solvable',
@@ -17624,6 +17847,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点格子循环切换 A / B / C，把配对的字母放进正确的格子里',
       '全部放对算过关；关卡数随难度（4 / 6 / 8 关），过约七成算通关'
     ],
+    vi: ['Hình khai triển của một khối lập phương, sáu mặt chia thành từng cặp', 'Nhấn vào ô để chuyển vòng A / B / C, đặt các chữ cái được ghép cặp vào đúng ô', 'Đặt đúng hết là qua; số màn thay đổi theo độ khó (4 / 6 / 8 màn), qua khoảng 70% là thắng'],
     tr: ['Bir küpün açılımı, altı yüz ikişerli çift oluşturur', 'Kareye tıklayarak A / B / C arasında döngüsel geçiş yap, eşleşen harfleri doğru karelere yerleştir', 'Hepsini doğru yerleştirirsen seviye geçilir; seviye sayısı zorluğa göre değişir (4 / 6 / 8 seviye)', 'Yaklaşık %70’ini geçersen oyunu tamamlarsın'],
     en: [
       'A cube is unfolded flat, with its six faces paired up',
@@ -17682,6 +17906,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看 A 和 B 之间是「啮合」（齿轮直接咬合）还是「皮带相连」',
       '口诀：啮合反向、皮带同向；过完本档题数（普通 8 题）算通关，答错 3 题就失败'
     ],
+    vi: ['A là bánh chủ động, chiều quay đã cho; B là bánh bạn cần xác định', 'Xem giữa A và B là "ăn khớp" (bánh răng cắn trực tiếp) hay "nối bằng dây đai"', 'Mẹo: ăn khớp thì ngược chiều, dây đai thì cùng chiều; làm hết số câu của màn (thường 8 câu) là qua, sai 3 câu là thua'],
     tr: ['A aktif dişlidir, yönü verilmiştir; B ise senin tahmin etmen gereken dişlidir', 'A ile B arasında "kavrama" (dişliler doğrudan birbirine geçer) mı yoksa "kayış bağlantısı" mı olduğuna bak', 'Kural: kavrama ters yön, kayış aynı yön; bu seviyedeki soru sayısını (normal 8 soru) bitirince geçersin, 3 soru yanlış yaparsan başarısız olursun'],
     en: [
       'Gear A is the driver and its direction is given; B is the one you must judge',
@@ -17740,6 +17965,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '在脑子里执行这串指令，算出最后落在哪一格',
       '点出那个格子；题数随难度变化（普通 6 题），答对约七成算通关'
     ],
+    vi: ['Màn hình cho một điểm xuất phát và một chuỗi lệnh di chuyển (lên/xuống/trái/phải mỗi hướng mấy bước)', 'Tính nhẩm chuỗi lệnh này để biết cuối cùng rơi vào ô nào', 'Nhấn vào ô đó; số câu thay đổi theo độ khó (thường 6 câu), trả lời đúng khoảng 70% là qua'],
     en: [
       'A starting cell and a series of displacement steps appear — so many up, down, left or right',
       'Run those steps through your head to work out the final cell',
@@ -17797,6 +18023,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点两个格子就能交换它们的位置',
       '在步数上限内把色块按色相排成一道严格递增的彩虹算通关（简单 27 步 / 普通 18 / 困难 15）'
     ],
+    vi: ['16 khối màu bị xáo trộn xếp trong một lưới', 'Nhấn hai ô để hoán đổi vị trí của chúng', 'Trong số bước giới hạn xếp các khối màu theo sắc độ thành một dải cầu vồng tăng dần là qua (dễ 27 bước / thường 18 / khó 15)'],
     en: [
       'Sixteen colour tiles sit scrambled in a grid',
       'Tap two cells to swap their contents',
@@ -17854,6 +18081,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只能先抽出「没有被别人压着」的那一块',
       '在步数预算内全部抽出来算通关（简单 12 步 / 普通 8 / 困难 6）'
     ],
+    vi: ['Mấy miếng khớp móc vào nhau, ép chồng lên nhau', 'Chỉ được rút ra miếng "không bị miếng khác đè lên" trước', 'Trong ngân sách bước rút ra hết tất cả là qua (dễ 12 bước / thường 8 / khó 6)'],
     en: [
       'Several interlocking parts are wedged together',
       'You may only pull out a part that nothing else is pressing on',
@@ -17911,6 +18139,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点镜子让它旋转，把激光折进各自的探头（／ 右→上、上→右；＼ 右→下、下→右）',
       '14 步内点亮全部探头算通关'
     ],
+    vi: ['Trên bàn cờ đặt gương và hai tia laser', 'Nhấn gương để xoay, bẻ tia laser vào đầu thu tương ứng (／ phải→trên, trên→phải; ＼ phải→dưới, dưới→phải)', 'Trong 14 bước sáng hết tất cả đầu thu là qua'],
     en: [
       'Mirrors and two laser beams sit on the board',
       'Tap a mirror to rotate it and steer each beam into its own receiver (／ turns right to up and up to right; ＼ turns right to down and down to right)',
@@ -17968,6 +18197,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点镜子旋转，把两束激光都折进探头',
       '18 步内点亮全部探头算通关'
     ],
+    vi: ['Phiên bản này đường quang dài hơn và quanh co hơn, cần dùng sáu gương để dẫn hai tia sáng', 'Nhấn gương xoay để bẻ cả hai tia laser vào đầu thu', 'Trong 18 bước sáng hết tất cả đầu thu là qua'],
     en: [
       'This version has longer, twistier paths — six mirrors steer two beams',
       'Tap mirrors to rotate them and bend both beams into their receivers',
@@ -18025,6 +18255,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后题目会问「从 A 走到 B 要往哪个方向」',
       '凭记忆点出那个方向'
     ],
+    vi: ['Màn hình hiện ra vị trí của vài địa điểm (emoji) trên lưới 3×3, nhớ rồi thì chúng sẽ ẩn đi', 'Sau đó đề bài hỏi "đi từ A đến B thì đi hướng nào"', 'Dựa vào trí nhớ nhấn ra hướng đó'],
     en: [
       'Several landmarks light up on a 3×3 grid — memorise where, then they vanish',
       'You are then asked which direction to go from A to B',
@@ -18082,6 +18313,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断右边那组是左边的「纯旋转」，还是被偷偷镜像过了',
       '普通档：10 题答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Bên trái là một nhóm hình, bên phải là một nhóm khác', 'Hãy xác định nhóm bên phải là \'xoay thuần túy\' của nhóm bên trái, hay đã bị lật ảnh một cách kín đáo', 'Mức thường: 10 câu trả lời đúng từ 8 câu trở lên là qua màn; số câu và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
       'A shape sits on the left, another on the right',
       'Decide whether the right one is a pure rotation of the left, or has been secretly mirrored',
@@ -18139,6 +18371,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断右边是不是左边沿中轴翻转出来的真镜像',
       '普通档：10 题答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Bên trái một hình, bên phải một hình', 'Hãy xác định hình bên phải có phải là ảnh phản chiếu thật sự của hình bên trái khi lật theo trục giữa hay không', 'Mức thường: 10 câu trả lời đúng từ 8 câu trở lên là qua màn; số câu và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
       'One shape on the left, one on the right',
       'Decide whether the right one is a true mirror image of the left, flipped across the axis',
@@ -18196,6 +18429,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '所以按「左」其实会往右走，「右」其实往左',
       '走到 🏁 算通关；步数耗尽就失败'
     ],
+    vi: ['Màn hình là thế giới trong gương — thế giới bị đảo ngược trái phải', 'Vì vậy nhấn \'trái\' thực ra sẽ đi sang phải, \'phải\' thực ra đi sang trái', 'Đi đến 🏁 là qua màn; hết số bước là thất bại'],
     en: [
       'The screen shows a mirrored world — left and right are swapped',
       'So pressing “left” actually goes right, and “right” goes left',
@@ -18253,6 +18487,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '沿着目标形状一点点描过去',
       '关卡数随难度（2 / 3 / 4 关），全部画完算通关；笔数耗尽就失败（可以「擦掉」反悔）'
     ],
+    vi: ['Bạn đang vẽ trên một tấm gương — chạm vào bên trái, nhưng nét vẽ lại xuất hiện bên phải', 'Hãy vẽ theo hình mục tiêu từng chút một', 'Số màn thay đổi theo độ khó (2 / 3 / 4 màn), vẽ xong tất cả là qua màn; hết số nét vẽ là thất bại (có thể \'tẩy\' để làm lại)'],
     en: [
       'You are tracing on a mirror — tap on the left and the line appears on the right',
       'Trace your way around the target shape',
@@ -18310,6 +18545,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每题两问都要答：大图是什么？小图是什么？',
       '12 题里每题两问全对才算这一题得分；答对 8 题以上算通关（时限随难度）'
     ],
+    vi: ['Trong một bức tranh, hình lớn là một chữ cái, còn các hình nhỏ tạo nên nó lại là một chữ cái khác', 'Mỗi câu phải trả lời cả hai: hình lớn là gì? Hình nhỏ là gì?', '12 câu, mỗi câu phải đúng cả hai mới tính điểm; trả lời đúng từ 8 câu trở lên là qua màn (thời gian thay đổi theo độ khó)'],
     en: [
       'In one image the large shape is one letter, while the small shapes composing it spell another',
       'Each question asks both: what is the big letter, and what is the small one?',
@@ -18367,6 +18603,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '其中混进了一个「不一样的字符」',
       '普通档：把它点出来；10 题答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    vi: ['Trong một ô có rất nhiều ký tự giống nhau xếp dày đặc', 'Trong đó có lẫn một \'ký tự khác biệt\'', 'Mức thường: hãy chạm vào nó; 10 câu trả lời đúng từ 8 câu trở lên là qua màn; số câu và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
       'A grid is packed with identical characters',
       'One different character is hidden among them',
@@ -18424,6 +18661,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '在折好的纸上打孔',
       '展开后孔会镜像成四份；与目标图案完全一致算通关，步数用尽还没对上就失败'
     ],
+    vi: ['Tờ giấy được gấp đôi hai lần, vì vậy bạn thấy phần một phần tư ở góc trên bên trái', 'Đục lỗ trên tờ giấy đã gấp', 'Khi mở ra, các lỗ sẽ phản chiếu thành bốn phần; khớp hoàn toàn với hình mục tiêu là qua màn, hết số bước mà chưa khớp là thất bại'],
     en: [
       'The paper is folded twice, so you only see the top-left quarter',
       'Punch holes into the folded paper',
@@ -18481,6 +18719,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要按他看到的方位来选，不是按你的',
       '选出他视野里对应的那个物品；8 题答对 6 题以上算通关'
     ],
+    vi: ['Trong phòng có một người quan sát, mũi tên chỉ hướng anh ta đang đối mặt', 'Phải chọn theo hướng nhìn của anh ta, không phải theo hướng của bạn', 'Chọn đồ vật tương ứng trong tầm nhìn của anh ta; 8 câu trả lời đúng từ 6 câu trở lên là qua màn'],
     en: [
       'An observer stands in the room, with an arrow showing which way he faces',
       'Answer from HIS point of view, not yours',
@@ -18538,6 +18777,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '在右边点格子，画出一样的图案（再点一次可以擦掉）',
       '64 格全部对上算通关；步数用尽还没画对就失败'
     ],
+    vi: ['Bên trái là một hình ảnh pixel mục tiêu', 'Ở bên phải, chạm vào các ô để vẽ ra hình giống hệt (chạm lại lần nữa có thể tẩy)', '64 ô khớp hoàn toàn là qua màn; hết số bước mà chưa vẽ đúng là thất bại'],
     en: [
       'A target pixel image sits on the left',
       'Tap cells on the right to reproduce it — tapping again erases',
@@ -18595,6 +18835,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '灰色的格子是墙，放不了',
       '把所有空格都铺满算通关；步数用尽还没铺满就失败'
     ],
+    vi: ['Chọn một quân domino, rồi chạm vào bàn cờ để đặt nó xuống (chạm vào ô đã đặt có thể nhấc lên)', 'Các ô màu xám là tường, không đặt được', 'Lấp kín tất cả các ô trống là qua màn; hết số bước mà chưa lấp kín là thất bại'],
     en: [
       'Pick a polyomino and tap the board to place it; tapping a placed piece picks it back up',
       'Grey cells are walls and cannot be used',
@@ -18652,6 +18893,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 4 张剪影里挑出「正好转过这个角度」的那一张',
       '6 题答对 4 题以上算通关'
     ],
+    vi: ['Cho một hình gốc, cùng góc mà nguồn sáng đã xoay', 'Chọn từ 4 hình bóng một hình \'xoay đúng góc đó\'', '6 câu trả lời đúng từ 4 câu trở lên là qua màn'],
     en: [
       'An original shape is shown, along with the angle the light source has turned',
       'Pick the shadow among four that shows exactly that rotation',
@@ -18709,6 +18951,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '找出它们之间的变换规律（每步转 90°？右移一格？多长一格？）',
       '挑出第 5 个；6 题答对 4 题以上算通关'
     ],
+    vi: ['Lần lượt cho 4 hình vuông ô lưới', 'Tìm ra quy luật biến đổi giữa chúng (mỗi bước xoay 90°? dịch phải 1 ô? dài thêm 1 ô?)', 'Chọn ra hình thứ 5; 6 câu trả lời đúng từ 4 câu trở lên là qua màn'],
     en: [
       'Four grid figures appear in sequence',
       'Work out the transformation between them — each step rotates 90°, shifts right one, or grows by one?',
@@ -18766,6 +19009,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '剪影只看轮廓 —— 挑出轮廓完全相同的那一张（转过的不算）',
       '6 题答对 4 题以上算通关'
     ],
+    vi: ['Màu sắc và hoa văn của các khối gỗ không được tính', 'Hình bóng chỉ nhìn đường viền — chọn hình có đường viền hoàn toàn giống hệt (hình đã xoay không tính)', '6 câu trả lời đúng từ 4 câu trở lên là qua màn'],
     en: [
       'Colour and pattern do not count here',
       'Only the outline matters — pick the silhouette whose shape matches exactly (a rotated one does not count)',
@@ -18823,6 +19067,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断它关于哪一条轴对称',
       '每题正确答案只有一条；8 题答对 6 题以上算通关'
     ],
+    vi: ['Trên màn hình có một hình 4×4', 'Hãy xác định nó đối xứng qua trục nào', 'Mỗi câu chỉ có một đáp án đúng; 8 câu trả lời đúng từ 6 câu trở lên là qua màn'],
     en: [
       'A 4×4 pattern appears',
       'Decide which axis it is symmetrical about',
@@ -18880,6 +19125,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点已经铺好的砖可以把它取回来重放',
       '铺满算通关；12 次机会用完还没铺满就失败'
     ],
+    vi: ['Dùng 4 viên gạch để lát kín vùng bóng mờ một cách khít khao', 'Chạm vào viên gạch đã đặt có thể lấy lại để đặt lại', 'Lát kín là qua màn; dùng hết 12 lượt mà chưa lát kín là thất bại'],
     en: [
       'Fit four tiles into the silhouette with no gaps',
       'Tap a placed tile to take it back and reposition it',
@@ -18937,6 +19183,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '两张图的洞数相同，就是拓扑等价（可以互相拉伸变过去）',
       '题数与通关线随难度变化（约七成）算通关'
     ],
+    vi: ['Không nhìn hình dạng, chỉ nhìn \'lỗ\'', 'Hai hình có số lỗ bằng nhau thì tương đương topo (có thể kéo giãn biến đổi qua lại)', 'Số câu và ngưỡng qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm) là qua màn'],
     en: [
       'Ignore the shape and count the holes',
       'Two figures with the same number of holes are topologically equivalent — one can be stretched into the other',
@@ -18994,6 +19241,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '大盘不能压在小盘上面，一次只能搬一个',
       '搬完算通关；40 步还搬不完就失败'
     ],
+    vi: ['Chuyển cả chồng đĩa từ cột ngoài cùng bên trái sang cột ngoài cùng bên phải', 'Đĩa lớn không được đè lên đĩa nhỏ, mỗi lần chỉ chuyển một cái', 'Chuyển xong là qua màn; 40 bước mà chưa chuyển xong là thất bại'],
     en: [
       'Move the whole stack of discs from the leftmost peg to the rightmost one',
       'A larger disc may never sit on a smaller one, and you move one at a time',
@@ -19051,6 +19299,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把三个球摆成目标的样子',
       '摆成算通关；步数超过「最少步数 + 5」就失败'
     ],
+    vi: ['Mỗi lần chuyển một quả bóng, và bóng lớn không được đè lên bóng nhỏ', 'Xếp ba quả bóng thành đúng hình mục tiêu', 'Xếp đúng là qua màn; số bước vượt quá \'số bước tối thiểu + 5\' là thất bại'],
     en: [
       'Move one ball at a time, and a larger ball may never sit on a smaller one',
       'Arrange the three balls to match the goal',
@@ -19108,6 +19357,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 🚩 出发，按原来的路线一格一格点下去；点错就断线重来',
       '3 条路线全部描完算通关；断线 4 次就失败'
     ],
+    vi: ['Xem trước một lần đường đi được sáng lên, sau đó nó sẽ tắt', 'Xuất phát từ 🚩, chạm từng ô theo đúng đường đi ban đầu; chạm sai là đứt đoạn phải làm lại', 'Vẽ xong cả 3 đường là qua màn; đứt đoạn 4 lần là thất bại'],
     en: [
       'Watch a route light up once, then it goes dark',
       'Starting from the 🚩, tap the route back cell by cell; a wrong tap breaks the line and restarts it',
@@ -19165,6 +19415,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看清顺序，然后按同样的顺序把动作点一遍',
       '过完本档关数（4 / 6 / 8 关）算通关；错 3 次就失败'
     ],
+    vi: ['Trên màn hình có một robot lần lượt thực hiện vài động tác', 'Nhìn rõ thứ tự, rồi chạm lại các động tác theo đúng thứ tự đó', 'Vượt qua số màn của cấp độ (4 / 6 / 8 màn) là qua màn; sai 3 lần là thất bại'],
     en: [
       'A robot performs a few actions in sequence',
       'Watch the order, then tap those same actions back in that order',
@@ -19222,6 +19473,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一行选中、再点另一行，就把后者异或上前者（秩不变；同样两行再点一遍即复原）',
       '用这个办法算出矩阵在模 2 下的秩；6 题答对 4 题以上算通关'
     ],
+    vi: ['Một ma trận 0/1 kích thước 6×6', 'Chạm vào một hàng để chọn, rồi chạm vào hàng khác, hàng sau sẽ được XOR với hàng trước (hạng không đổi; chạm lại hai hàng đó lần nữa sẽ khôi phục)', 'Dùng cách này để tính hạng của ma trận trong mô đun 2; 6 câu trả lời đúng từ 4 câu trở lên là qua màn'],
     en: [
       'A 6×6 matrix of zeros and ones',
       'Tap one row to select it, then another to XOR it into that one — the rank is unchanged, and repeating the same two rows restores it',
@@ -19279,6 +19531,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '方块的宽度必须与柱子的内宽完全相等才塞得进 —— 不许悬空压边',
       '把清单上的方块全部放完算通关；某一根柱超高失衡就失败'
     ],
+    vi: ['Ba cột, mỗi cột có chiều rộng trong và chiều cao giới hạn riêng', 'Chiều rộng của khối phải hoàn toàn bằng chiều rộng trong của cột mới nhét vừa — không được treo lơ lửng hay đè lên cạnh', 'Đặt hết tất cả các khối trong danh sách là qua màn; một cột nào đó quá cao mất cân bằng là thất bại'],
     en: [
       'Three columns, each with its own inner width and height limit',
       'A block only fits where its width exactly matches the column’s inner width — no overhanging edges',
@@ -19336,6 +19589,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一下给某格加一个光点；一旦超过容量就「炸」—— 那格清空，四邻各 +1，可以连锁下去',
       '一次点击让全盘每一格都炸开算通关；步数用尽就失败'
     ],
+    vi: ['Mỗi ô trên bàn cờ có sức chứa riêng (bằng số ô lân cận của nó)', 'Chạm một lần để thêm một chấm sáng vào một ô; khi vượt quá sức chứa thì \'nổ\' — ô đó trống, bốn ô lân cận mỗi ô +1, có thể dây chuyền tiếp', 'Một lần chạm làm cho mọi ô trên bàn đều nổ là qua màn; hết số bước là thất bại'],
     tr: ['Her karenin kendi kapasitesi vardır (komşu sayısına eşittir)', 'Bir kareye dokunmak ona bir ışık noktası ekler; kapasite aşılınca "patlar" — o kare boşalır, dört komşusuna +1 eklenir ve zincirleme devam edebilir', 'Tek bir tıklama ile tüm tahtadaki her karenin patlaması seviyeyi geçer; hamleler biterse başarısız olursun'],
     en: [
       'Each cell has a capacity equal to its number of neighbours',
@@ -19394,6 +19648,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点中的格子如果和四邻有同色，就连同那一整片同色一起消掉',
       '消完会塌落、空列左移、顶部补新色；在步数内达到目标分算通关'
     ],
+    vi: ['Bàn màu 5×5', 'Chạm vào ô nào nếu có cùng màu với các ô lân cận, thì sẽ xóa cả cụm màu đó cùng một lúc', 'Sau khi xóa, các ô rơi xuống, cột trống dịch sang trái, trên cùng bổ sung màu mới; đạt điểm mục tiêu trong số bước cho phép là qua màn'],
     tr: ['5×5 renkli panel', 'Tıklanan hücre, dört komşusuyla aynı renkteyse, o bütün aynı renkli bölgeyle birlikte silinir', 'Silme sonrası çökme olur, boş sütun sola kayar, üstten yeni renkler gelir', 'Adım sayısı içinde hedef puana ulaşılırsa bölüm geçilir'],
     en: [
       'A 5×5 board of colours',
@@ -19452,6 +19707,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每一次对折都会让纸层叠起来',
       '问标记处一共叠了几层；题数与通关线随难度变化（约七成）'
     ],
+    vi: ['Một dải giấy được gấp lần lượt theo các đường đánh dấu (nếp gấp có thể ở giữa hoặc ở một phần tư)', 'Mỗi lần gấp làm các lớp giấy chồng lên nhau', 'Hỏi vị trí đánh dấu có tổng cộng bao nhiêu lớp; số câu và ngưỡng qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm)'],
     tr: ['Kağıt şeridi işaretli çizgiler boyunca sırayla katlanır (kat izleri ortada veya çeyrekte olabilir)', 'Her katlama kağıt katmanlarını üst üste getirir', 'İşaretli noktada toplam kaç katman oluştuğu sorulur; soru sayısı ve geçme çizgisi zorluğa göre değişir (yaklaşık %70)'],
     en: [
       'A strip of paper is folded along marked lines one after another, at the middle or the quarter mark',
@@ -20438,6 +20694,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '选出「从那一侧看过去」会看到的排列',
       '题数与通关线随难度变化（约七成）算通关'
     ],
+    vi: ['Cho một bản nhìn từ trên xuống, cùng một hướng quan sát', 'Chọn cách sắp xếp sẽ thấy khi nhìn từ hướng đó', 'Số câu và ngưỡng qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm) tính là qua màn'],
     tr: ['Kuşbakışı bir görünüm ve bir gözlem yönü verilir', 'O yönden bakıldığında görülecek dizilimi seç', 'Soru sayısı ve geçme çizgisi zorluğa göre değişir (yaklaşık %70) geçme sayılır'],
     en: [
       'A top-down view is shown along with a viewing direction',
@@ -20496,6 +20753,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '下面那间有 3 处摆设和上面不一样',
       '把 3 处都点出来算通关；错点 3 次或超过时限就失败（时限随难度变化）'
     ],
+    vi: ['Màn hình trên và dưới mỗi nơi có một căn phòng', 'Căn phòng bên dưới có 3 chỗ bài trí khác với bên trên', 'Chỉ ra đủ 3 chỗ là qua màn; chọn sai 3 lần hoặc quá thời gian là thất bại (thời gian thay đổi theo độ khó)'],
     en: [
       'Two rooms are shown, one above the other',
       'The lower room has 3 items arranged differently',
@@ -20553,6 +20811,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '所以刚记住的路会在脚下转走',
       '走到出口 🏁 算通关；步数用尽就失败'
     ],
+    vi: ['Mê cung 7×7, nhưng mỗi khi bạn đi 2 bước, toàn bộ mê cung sẽ xoay 90° theo chiều kim đồng hồ', 'Vì vậy con đường vừa nhớ sẽ bị xoay đi dưới chân bạn', 'Đi đến lối ra 🏁 là qua màn; hết số bước là thất bại'],
     en: [
       'A 7×7 maze — but every 2 steps the whole maze rotates 90° clockwise',
       'So the route you just memorised turns away beneath you',
@@ -20610,6 +20869,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从正上方看下去（正投影）会得到哪个剪影？只要那一格有方块就算',
       '题数与通关线随难度变化（约七成）算通关'
     ],
+    vi: ['Ba lớp khối 3×3 chồng lên nhau', 'Nhìn từ trên xuống (hình chiếu thẳng) sẽ thấy hình bóng nào? Chỉ cần ô đó có khối là tính', 'Số câu và ngưỡng qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm) tính là qua màn'],
     en: [
       'Three 3×3 layers of blocks are stacked',
       'Which silhouette do you get looking straight down from above? A cell counts if any layer has a block there',
@@ -20667,6 +20927,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只有以「西蒙说」开头的才照做；没有这句话就必须点「不做动作 ✋」',
       '每题限时 2.2 秒；通关题数随难度变化（约七成），失误 3 次就失败'
     ],
+    vi: ['Màn hình lần lượt đưa ra mệnh lệnh', 'Chỉ làm theo mệnh lệnh bắt đầu bằng «Simon nói»; nếu không có câu đó thì phải chọn «không làm gì ✋»', 'Mỗi câu giới hạn 2,2 giây; số câu qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm), sai 3 lần là thất bại'],
     en: [
       'Instructions appear one after another',
       'Obey only those starting with “Simon says”; if it is absent you must tap “do nothing ✋”',
@@ -20724,6 +20985,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '照着亮起的顺序点回去',
       '每过一关序列就加长一位；长度撑到 8 算通关，点错就失败'
     ],
+    vi: ['6 ô số sẽ sáng lên theo thứ tự', 'Nhấn lại theo đúng thứ tự sáng lên', 'Mỗi màn vượt qua chuỗi sẽ dài thêm một số; đạt độ dài 8 là qua màn, nhấn sai là thất bại'],
     en: [
       'Six numbered cells light up in sequence',
       'Tap them back in the order they lit',
@@ -20781,6 +21043,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后逐条给出消息，问你「这话是谁说的」',
       '题数与通关线随难度变化（约七成）算通关'
     ],
+    vi: ['Đầu tiên nhớ 5 tin nhắn mỗi tin là của ai (giới hạn 8 giây)', 'Sau đó lần lượt đưa ra tin nhắn, hỏi bạn «tin này là của ai nói»', 'Số câu và ngưỡng qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm) tính là qua màn'],
     en: [
       'Memorise who said each of 5 messages, in 8 seconds',
       'Each message then appears and you are asked who said it',
@@ -20838,6 +21101,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后看一个探针水果，判断它是否在你记住的那组里',
       '普通档：10 次答对 7 次以上算通关（越快分越高）；题数与通关线随难度变化'
     ],
+    vi: ['Đầu tiên nhớ một bộ 4 loại trái cây', 'Sau đó xem một trái cây thăm dò, xác định xem nó có nằm trong bộ bạn đã nhớ không', 'Mức thường: trả lời đúng 7 lần trở lên trong 10 lần là qua màn (càng nhanh điểm càng cao); số câu và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
       'Memorise a set of four fruits',
       'A probe fruit then appears — decide whether it was in your set',
@@ -20895,6 +21159,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '先记住其中 4 格亮块，然后凭记忆把它们复原',
       '6 题复原对 4 题以上算通关'
     ],
+    vi: ['Một hình đối xứng trái phải', 'Đầu tiên nhớ 4 ô sáng, sau đó dựa vào trí nhớ khôi phục lại chúng', '6 câu khôi phục đúng 4 câu trở lên là qua màn'],
     en: [
       'A left-right symmetrical pattern appears',
       'Memorise the four lit cells, then restore them from memory',
@@ -20952,6 +21217,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按它们「发生的先后」依次点出来',
       '题数与通关线随难度变化（约七成）算通关'
     ],
+    vi: ['4 sự việc bị xáo trộn thứ tự', 'Nhấn theo đúng thứ tự «xảy ra trước sau» của chúng', 'Số câu và ngưỡng qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm) tính là qua màn'],
     en: [
       'Four events appear out of order',
       'Tap them in the sequence they happened',
