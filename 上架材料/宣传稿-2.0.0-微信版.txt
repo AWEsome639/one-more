@@ -140,7 +140,8 @@ Español、Français、Deutsch、Português
 第二步
 点这个链接下载
 
-https://appgallery.huawei.com/link/invite-test-wap?taskId=7223f95abf982e0e03c0505895ce52a0
+https://appgallery.huawei.com/link/invite-test-wap?taskId=6015c5dac999306b10b5e65f91a2cb33
+邀请码：AXPTF9ogTrD（打开链接后按提示填，可自助加入）
 
 注意
 系统必须是 HarmonyOS 6.0 及以上
@@ -152,7 +153,7 @@ https://appgallery.huawei.com/link/invite-test-wap?taskId=7223f95abf982e0e03c050
 
 ━━━━━━━━━━
 
-测试期到 2027-02-18
+测试期到 2027-03-03
 
 玩到问题
 觉得哪里别扭
