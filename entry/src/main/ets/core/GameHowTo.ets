@@ -6202,6 +6202,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每艘船都必须被至少一座灯塔照到（灯光沿上下左右直射，遇礁石被挡）',
       '两座灯塔不能互相照到；船全亮且灯塔互不照算通关'
     ],
+    hi: ['समुद्र की सतह पर चट्टानें 🪨 और जहाज 🚢 बिखरे हैं, खाली पानी के खानों में लाइटहाउस 💡 रखें', 'हर जहाज को कम से कम एक लाइटहाउस से रोशन होना चाहिए (रोशनी ऊपर-नीचे-बाएँ-दाएँ सीधी जाती है, चट्टान से रुक जाती है)', 'दो लाइटहाउस एक-दूसरे को रोशन नहीं कर सकते; सभी जहाज रोशन हों और लाइटहाउस आपस में न टकराएँ तो पास', '| 1: 5×5 की लाइट बोर्ड, एक खाने पर क्लिक करने से वह और उसके ऊपर-नीचे-बाएँ-दाएँ चार खाने एक साथ \'जलें ↔ बुझें\' पलटते हैं', 'हर क्लिक पर ये पाँच खाने एक साथ पलटते हैं, कोई अपवाद नहीं', 'पूरी बोर्ड बुझ जाए तो पास; चालें खत्म हों तो हार', '| 2: बोर्ड को 8 क्षैतिज जोड़ों में काटा गया है, हर जोड़ा एक चुंबक के दो सिरे हैं', 'हर चुंबक का एक सिरा धनात्मक ＋ और दूसरा ऋणात्मक － होना चाहिए, दोनों सिरे एक जैसे नहीं हो सकते', 'सबसे दाईं कॉलम की संख्या = उस पंक्ति में धनात्मक सिरों की संख्या, सबसे नीचे की पंक्ति की संख्या = उस कॉलम में धनात्मक सिरों की संख्या', '| 3: एक ऐसा बंद रास्ता बनाएँ जो न काटे और न खुद से टकराए, सभी गोलों से होकर गुज़रे', '⚫ काले गोले पर मुड़ना ज़रूरी है (आगे-पीछे के दो खाने उसके लंबवत दिशा में हों)', '⚪ सफेद गोले पर सीधा जाना ज़रूरी है (आगे-पीछे के दो खाने एक ही सीध में हों); रास्ता बंद हो और सभी गोलों के नियम पूरे हों तो पास', '| 4: ऊपर बाएँ से नीचे दाएँ 🏁 तक जाएँ, केवल ऊपर-नीचे-बाएँ-दाएँ चलें, और पीछे न हटें', 'जिन खानों से गुज़रें उनकी संख्याएँ जोड़ते जाएँ', 'अंत तक पहुँचने पर कुल योग बिल्कुल लक्ष्य संख्या के बराबर होना चाहिए; बीच में ज़्यादा हो जाए, चालें खत्म हों, या अंत पर पहुँचें पर योग सही न हो तो हार', '| 5: हर संख्या एक \'द्वीप\' है, द्वीप के खानों की संख्या बिल्कुल उस संख्या के बराबर होनी चाहिए', 'बाकी खाने काले करें, सभी काले खाने एक पूरी दीवार बनाएँ', 'दीवार में 2×2 का पूरा काला ब्लॉक नहीं हो सकता; अपरिवर्तनीय गलतियाँ 3 बार हों तो हार', '| 6: हर क्षेत्र में बिल्कुल 2 काले खाने रखें', 'सभी काले खाने जोड़े में डोमिनो बनाएँ (हर जोड़ा क्षैतिज या लंबवत सटा हो)', '4 क्षेत्रों में 2-2 काले खाने और सभी काले जोड़े बनें तो पास; गलत चाल 5 बार हों तो हार', '| 7: पूरी बोर्ड को कई आयतों में काटें', 'हर आयत में बिल्कुल एक संख्या हो, और आयत के खानों की संख्या उस संख्या के बराबर हो', '25 खाने सभी सही आयतों से ढँक जाएँ तो पास; गलत प्रयास 3 बार हों तो हार'],
     id: ['Di permukaan laut tersebar karang 🪨 dan kapal 🚢, tempatkan mercusuar 💡 di sel air kosong', 'Setiap kapal harus diterangi oleh setidaknya satu mercusuar (cahaya menyebar lurus ke atas, bawah, kiri, dan kanan, terhalang oleh karang)', 'Dua mercusuar tidak boleh saling menerangi; semua kapal menyala dan mercusuar tidak saling menerangi dianggap menang'],
     vi: ['Trên biển rải rác đá ngầm 🪨 và tàu 🚢, cần đặt đèn hải đăng 💡 vào các ô nước trống', 'Mỗi tàu phải được chiếu sáng bởi ít nhất một ngọn đèn (ánh sáng chiếu thẳng theo bốn hướng, bị đá ngầm chặn lại)', 'Hai ngọn đèn không được chiếu vào nhau; tàu đều sáng và đèn không chiếu nhau thì qua màn'],
     tr: ['Deniz yüzeyinde kayalar 🪨 ve gemiler 🚢 dağılmıştır; boş su karelerine deniz feneri 💡 yerleştirin | Her gemi en az bir deniz feneri tarafından aydınlatılmalıdır (ışık yukarı, aşağı, sol ve sağa düz gider, kayaya çarpınca durur) | İki deniz feneri birbirini aydınlatamaz; tüm gemiler aydınlanmış ve fenerler birbirini aydınlatmıyorsa geçilir'],
@@ -6676,6 +6677,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点空格选中，再点下方 A~F 填入；点「✕」擦除',
       '36 格填满且行、列、宫都不重复算通关；失误满 5 次就失败'
     ],
+    hi: ['6×6 की बोर्ड, A~F अंकों की जगह, 3 पंक्तियाँ × 2 स्तंभ एक बॉक्स', 'खाली सेल चुनें, फिर नीचे A~F भरें; \'✕\' दबाकर मिटाएँ', '36 सेल भरें और पंक्ति, स्तंभ, बॉक्स में कोई दोहराव न हो तो जीत; 5 गलतियाँ होने पर हार'],
     id: ['Papan 6×6, gunakan A~F sebagai pengganti angka, 3 baris × 2 kolom menjadi satu kotak | Klik sel kosong untuk memilih, lalu klik A~F di bawah untuk mengisi; klik «✕» untuk menghapus | 36 sel terisi penuh dan baris, kolom, serta kotak tidak ada yang berulang dianggap menang; jika salah mencapai 5 kali maka kalah'],
     vi: ['Bàn cờ 6×6, dùng A~F thay cho số, mỗi cung gồm 3 hàng × 2 cột', 'Chạm vào ô trống để chọn, rồi chạm A~F bên dưới để điền; chạm "✕" để xóa', 'Điền đủ 36 ô và không trùng ở hàng, cột, cung là qua màn; sai 5 lần thì thất bại'],
     en: [
@@ -6735,6 +6737,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '同一行或同一列、中间没有别的岛才能连；两岛之间最多 2 座桥，桥不交叉',
       '岛上的数字 = 连到它的桥数；全部满足且所有岛连成一片算通关'
     ],
+    hi: ['7×7 का बड़ा बोर्ड, 11 द्वीप, नियम \'ब्रिज\' जैसे, बस अधिक घने', 'एक ही पंक्ति या स्तंभ में, बीच में कोई और द्वीप न हो तभी जोड़ें; दो द्वीपों के बीच अधिकतम 2 पुल, पुल क्रॉस न करें', 'द्वीप पर संख्या = उससे जुड़े पुलों की संख्या; सब पूरा हो और सभी द्वीप एक साथ जुड़ें तो जीत'],
     id: ['Papan besar 7×7, 11 pulau, aturannya sama seperti «Jembatan», hanya lebih padat | Baris atau kolom yang sama, jika tidak ada pulau lain di antaranya baru bisa dihubungkan; antara dua pulau maksimal 2 jembatan, jembatan tidak boleh bersilangan | Angka di pulau = jumlah jembatan yang terhubung ke pulau itu; semua terpenuhi dan semua pulau terhubung menjadi satu kesatuan dianggap menang'],
     vi: ['Bàn cờ lớn 7×7, 11 hòn đảo, quy tắc giống "Cầu nối", chỉ khác là dày hơn', 'Cùng hàng hoặc cùng cột, giữa không có đảo khác mới nối được; giữa hai đảo tối đa 2 cây cầu, cầu không được cắt nhau', 'Số trên đảo = số cầu nối vào nó; tất cả thỏa mãn và các đảo liên thông với nhau là qua màn'],
     en: [
@@ -6794,6 +6797,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '同数字的连通块，格数必须恰好等于那个数字',
       '例如数字 4 只能出现在由 4 格连成的一块里'
     ],
+    hi: ['सभी खाली सेल में संख्या भरें', 'समान संख्या के जुड़े हुए ब्लॉक, सेलों की संख्या उस संख्या के बराबर होनी चाहिए', 'जैसे संख्या 4 केवल 4 सेलों के जुड़े ब्लॉक में हो सकती है'],
     id: ['Isi semua sel kosong dengan angka | Blok yang terhubung dengan angka yang sama, jumlah selnya harus tepat sama dengan angka tersebut | Contoh: angka 4 hanya boleh muncul dalam satu blok yang terdiri dari 4 sel yang terhubung'],
     vi: ['Điền số vào tất cả ô trống', 'Các khối liên thông có cùng số phải có số ô đúng bằng con số đó', 'Ví dụ số 4 chỉ xuất hiện trong một khối gồm 4 ô liền nhau'],
     en: [
@@ -6853,6 +6857,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '涂黑后每行、每列没被涂黑的数字都不重复',
       '黑格不能上下左右相邻，而且所有白格必须连成一片'
     ],
+    hi: ['8×8 का उन्नत संस्करण, नियम 5×5 जैसे', 'काले करने के बाद हर पंक्ति, स्तंभ में बिना काले अंक दोहराएँ नहीं', 'काले सेल ऊपर-नीचे-बाएँ-दाएँ सटे न हों, और सभी सफेद सेल एक साथ जुड़े हों'],
     id: ['Versi lanjutan 8×8 dari Number One, aturannya sama dengan 5×5 | Setelah dihitamkan, angka yang tidak dihitamkan di setiap baris dan kolom tidak boleh berulang | Sel hitam tidak boleh bersebelahan atas-bawah-kiri-kanan, dan semua sel putih harus terhubung menjadi satu kesatuan'],
     vi: ['Phiên bản nâng cao 8×8 của Number One, quy tắc giống bản 5×5', 'Sau khi tô đen, các số không bị tô ở mỗi hàng và mỗi cột đều không trùng nhau', 'Các ô đen không được cạnh nhau theo chiều ngang hoặc dọc, và tất cả ô trắng phải liền thành một mảng'],
     en: [
@@ -6912,6 +6917,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从任意格出发，依次点相邻的格子拼出一条路径',
       '路径必须是「数字 → 运算符 → 数字 → … → 数字」这样交替'
     ],
+    hi: ['4×4 के सेल में संख्या या ऑपरेटर (＋ － ×)', 'किसी भी सेल से शुरू करें, क्रम से पड़ोसी सेल चुनकर रास्ता बनाएँ', 'रास्ता \'संख्या → ऑपरेटर → संख्या → … → संख्या\' ऐसे बदलता हो'],
     id: ['Dalam kotak 4×4 berisi angka atau operator (＋ － ×) | Mulai dari sel mana pun, klik sel yang bersebelahan secara berurutan untuk membentuk jalur | Jalur harus bergantian «angka → operator → angka → … → angka»'],
     vi: ['Bàn 4×4 chứa số hoặc phép toán (＋ － ×)', 'Xuất phát từ ô bất kỳ, lần lượt chọn các ô liền kề để tạo thành một đường đi', 'Đường đi phải xen kẽ theo thứ tự: số → phép toán → số → … → số'],
     en: [
@@ -6971,6 +6977,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '线索表示这一行/列里连续涂黑的段长（比如「2 1」= 先涂 2 格、隔开、再涂 1 格）',
       '行列线索全部满足、涂出图案算通关；错涂满 3 次就失败'
     ],
+    hi: ['5×5 के सेल, पंक्ति और स्तंभ की शुरुआत में संख्या संकेत', 'संकेत बताता है कि इस पंक्ति/स्तंभ में लगातार काले खंडों की लंबाई (जैसे \'2 1\' = पहले 2 सेल, फिर अलग, फिर 1 सेल)', 'पंक्ति-स्तंभ संकेत सब पूरे हों और पैटर्न बने तो जीत; 3 गलतियाँ होने पर हार'],
     id: ['Kotak 5×5, di awal baris dan awal kolom diberikan petunjuk angka | Petunjuk menunjukkan panjang segmen yang dihitamkan secara berurutan dalam baris/kolom tersebut (misalnya «2 1» = hitamkan 2 sel, beri jarak, lalu hitamkan 1 sel) | Semua petunjuk baris dan kolom terpenuhi, dan pola tergambar dianggap menang; jika salah hitam mencapai 3 kali maka kalah'],
     vi: ['Bàn 5×5, đầu hàng và đầu cột cho manh mối số', 'Manh mối biểu thị độ dài các đoạn tô liên tiếp trong hàng/cột đó (ví dụ: «2 1» = tô 2 ô, cách ra, rồi tô 1 ô)', 'Thỏa mãn tất cả manh mối hàng và cột, tô thành hình là qua; tô sai đủ 3 lần là thất bại'],
     en: [
@@ -7030,6 +7037,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点相邻的格子一步步移动',
       '走到终点算通关；步数超过上限就失败'
     ],
+    hi: ['7×7 की भूलभुलैया, ऊपर बाएँ से नीचे दाएँ जाएँ', 'पड़ोसी सेल पर क्लिक करके कदम-दर-कदम चलें', 'अंत तक पहुँचें तो जीत; कदम सीमा से अधिक होने पर हार'],
     id: ['Labirin 7×7, berjalan dari pojok kiri atas ke pojok kanan bawah | Klik sel yang bersebelahan untuk bergerak selangkah demi selangkah | Sampai di titik akhir dianggap menang; jika langkah melebihi batas maksimal maka kalah'],
     tr: ['7×7 labirent, sol üst köşeden sağ alt köşeye git | Komşu hücrelere dokunarak adım adım ilerle | Bitişe ulaşmak geçiş sayılır; adım sayısı limiti aşarsa başarısız olursun'],
     en: [
@@ -7089,6 +7097,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把每一组的两端用线连起来',
       '线不许共用格子（不能交叉），4 组全部连通算通关'
     ],
+    hi: ['5×5 की बोर्ड पर 4 जोड़े समान रंग के छोर', 'हर जोड़े के दोनों छोर को रेखा से जोड़ें', 'रेखाएँ एक ही सेल साझा न करें (क्रॉस न करें), सभी 4 जोड़े जुड़ें तो जीत'],
     id: ['Di papan 5×5 ada 4 pasang titik ujung dengan warna yang sama | Hubungkan kedua ujung dari setiap pasangan dengan garis | Garis tidak boleh berbagi sel (tidak boleh bersilangan), keempat pasangan semuanya terhubung dianggap menang'],
     tr: ['5×5\'lik tahtada 4 grup aynı renk uç nokta var', 'Her grubun iki ucunu bir çizgiyle birleştir', 'Çizgiler aynı kareyi paylaşamaz (kesişemez), 4 grubun tamamı bağlanırsa tur tamamlanır'],
     en: [
@@ -7148,6 +7157,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '目标是把所有接口都对接上',
       '所有开口两两对接、水不漏算通关；步数用完就失败'
     ],
+    hi: ['5×5 की पाइपलाइन, सेल पर क्लिक करने से वह 90° घूम जाती है', 'लक्ष्य सभी कनेक्शनों को जोड़ना है', 'सभी खुले सिरे जोड़े में मिलें, पानी न लीके तो पास; कदम खत्म होने पर हार'],
     id: ['Pipa 5×5, klik kotak untuk memutarnya 90° | Tujuan: sambungkan semua konektor | Semua lubang tersambung berpasangan, air tidak bocor = menang; langkah habis = kalah'],
     tr: ['5×5\'lik boru hattı, kareye tıklayınca 90° döner', 'Amaç tüm bağlantı noktalarını eşleştirmek', 'Tüm açıklıklar çift çift birleşir, su sızmazsa geçilir; adım biterse başarısız olunur'],
     en: [
@@ -7207,6 +7217,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '盘外的数字，是从那个方向看过去能看见的楼数（高的会挡住矮的）',
       '拉丁方成立且四边提示全对算通关；错手 5 次就失败'
     ],
+    hi: ['4×4 की बोर्ड, हर पंक्ति और कॉलम में 1~4 भरें बिना दोहराव', 'बोर्ड के बाहर के अंक, उस दिशा से दिखने वाली इमारतों की संख्या (ऊँची नीची को छिपाती है)', 'लैटिन वर्ग सही और चारों ओर के संकेत सही हों तो पास; 5 गलतियों पर हार'],
     id: ['Papan 4×4, setiap baris dan kolom diisi 1~4 tanpa berulang | Angka di luar papan menunjukkan jumlah gedung yang terlihat dari arah itu (gedung tinggi menghalangi yang rendah) | Latin square valid dan semua petunjuk tepi benar = menang; salah 5 kali = kalah'],
     tr: ['4×4\'lük bir tahta, her satır ve her sütuna 1~4 yazılmalı ve tekrar etmemeli', 'Tahtanın dışındaki sayılar, o yönden bakıldığında görülebilen bina sayısıdır (yüksek olan alçak olanı kapatır)', 'Latin karesi sağlanır ve dört kenardaki ipuçlarının tamamı doğruysa geçilir; 5 hatalı hamlede başarısız olunur'],
     en: [
@@ -7266,6 +7277,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点空格旁边的一块就能把它滑进空位',
       '1~8 依次归位算通关；步数用完就失败'
     ],
+    hi: ['3×3 की आठ-पहेली, 1~8 बिखरे हुए, नीचे दाएँ कोने में खाली', 'खाली के बगल वाले टुकड़े पर क्लिक करें तो वह खाली में सरक जाता है', '1~8 क्रम से जगह पर आएँ तो पास; कदम खत्म होने पर हार'],
     id: ['8-puzzle 3×3, angka 1~8 diacak, pojok kanan bawah kosong | Klik balok di samping ruang kosong untuk menggesernya ke ruang kosong | 1~8 berurutan kembali ke posisi = menang; langkah habis = kalah'],
     tr: ['3×3 sekiz bulmaca, 1~8 karışık dizilir, sağ alt köşe boş kalır', 'Boşluğun yanındaki bir taşa dokununca o taş boşluğa kayar', '1~8 sırayla yerine oturursa oyun kazanılır; hamleler biterse kaybedilir'],
     en: [
@@ -7325,6 +7337,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每格里的数字 = 这一格四条边中被画上的边数',
       '线索全对且回路闭合、只有一个环算通关'
     ],
+    hi: ['5×5 की बोर्ड, किनारों पर रेखाएँ खींचकर एक बंद लूप बनाएँ', 'हर सेल में अंक = उस सेल के चार किनारों में से खींचे गए किनारों की संख्या', 'संकेत सही और लूप बंद, केवल एक ही घेरा हो तो पास'],
     id: ['Papan 5×5, gambar garis di tepi kotak untuk membentuk satu jalur tertutup | Angka di setiap kotak = jumlah tepi kotak itu yang digambar | Semua petunjuk benar, jalur tertutup, dan hanya satu lingkaran = menang'],
     tr: ['5×5\'lik tahta, hücre kenarlarına çizgi çizerek kapalı bir döngü oluştur', 'Her hücredeki sayı = o hücrenin dört kenarından çizilen kenar sayısı', 'Tüm ipuçları doğru ve döngü kapalı, tek bir halka varsa geçilir'],
     en: [
@@ -7384,6 +7397,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '3×3 为一宫，每一宫里也要 1~9 各一次',
       '填满且行列宫都不冲突算通关'
     ],
+    hi: ['9×9 की सुडोकू, हर पंक्ति और कॉलम में 1~9 आएँ बिना दोहराव', '3×3 का एक ब्लॉक, हर ब्लॉक में भी 1~9 एक-एक बार', 'भरा हुआ और पंक्ति-कॉलम-ब्लॉक में कोई टकराव न हो तो पास'],
     id: ['Sudoku 9×9, setiap baris dan kolom harus berisi 1~9 tanpa berulang | Setiap 3×3 adalah satu blok, setiap blok juga harus berisi 1~9 masing-masing sekali | Terisi penuh dan tidak ada konflik di baris, kolom, atau blok = menang'],
     tr: ['9×9 Sudoku, her satır ve sütunda 1~9 rakamları birer kez bulunmalı ve tekrar etmemeli', '3×3 bir kutu oluşturur, her kutuda da 1~9 rakamları birer kez yer almalı', 'Tüm hücreler doldurulup satır, sütun ve kutularda çakışma olmazsa oyun tamamlanır'],
     en: [
@@ -7443,6 +7457,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '路径上经过的数字会累加',
       '和正好等于目标算通关；超过目标就撑爆失败（数字全为正，只能回退）'
     ],
+    hi: ['4×4 की बोर्ड पर एक साँप, सिर से शुरू होकर पड़ोसी सेल में बढ़ता है', 'रास्ते में आने वाले अंक जुड़ते जाते हैं', 'योग बिल्कुल लक्ष्य के बराबर हो तो पास; लक्ष्य से ज़्यादा होने पर फटकर हार (सभी अंक सकारात्मक, केवल पीछे हट सकते हैं)'],
     id: ['Ada ular di papan 4×4, mulai dari kepala ular memanjang ke kotak yang bersebelahan | Angka yang dilalui akan dijumlahkan | Jumlahnya tepat sama dengan target = menang; melebihi target = gagal (semua angka positif, hanya bisa mundur)'],
     tr: ['4×4\'lük bir tahtada bir yılan var, baştan başlayarak komşu hücreler boyunca uzanır', 'Yol üzerinde geçilen sayılar birikir', 'Toplam tam olarak hedefe eşitse seviye geçilir; hedefi aşarsa patlar ve başarısız olur (tüm sayılar pozitiftir, sadece geri gidilebilir)'],
     en: [
@@ -7502,6 +7517,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点两个节点就能交换它们的位置',
       '把交叉数降到 0 算通关；步数用完还有交叉就失败'
     ],
+    hi: ['छह नोड एक पंक्ति में, बीच में कई रेखाएँ आपस में कटती हैं', 'दो नोड पर क्लिक करें तो उनकी जगह बदल जाती है', 'कटों की संख्या 0 करें तो पास; कदम खत्म होने पर भी कट बचे तो हार'],
     id: ['Enam simpul berjajar, banyak garis saling bersilangan di tengah | Klik dua simpul untuk menukar posisinya | Kurangi jumlah persilangan menjadi 0 = menang; langkah habis dan masih ada persilangan = kalah'],
     vi: ['Sáu nút xếp thành một hàng, ở giữa có nhiều đường nối chéo nhau | Chạm vào hai nút để hoán đổi vị trí của chúng | Giảm số giao điểm về 0 là qua màn; hết số bước mà vẫn còn giao điểm thì thất bại'],
     tr: ['Altı düğüm bir sıra halinde dizilidir, arada birbirini kesen birçok çizgi vardır', 'İki düğüme tıklayarak yerlerini değiştirebilirsiniz', 'Kesişme sayısını 0’a indirirseniz seviye geçilir; hamleler bitip hâlâ kesişme varsa başarısız olursunuz'],
@@ -7562,6 +7578,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每个数字格的八邻域里，黑格要按数字连成相应段数（比如「1 2」= 一段 1 格、隔开、再一段 2 格）',
       '黑格连成一片、不许出现 2×2 黑块、数字格本身不能涂黑；180 秒倒计时归零就失败'
     ],
+    hi: ['5×5 की बोर्ड, कुछ सेल काले करें', 'हर अंक वाले सेल के आठ पड़ोसियों में, काले सेल अंक के अनुसार खंडों में जुड़े हों (जैसे «1 2» = एक खंड 1 सेल, फिर अलग, फिर खंड 2 सेल)', 'काले सेल एक साथ जुड़े हों, 2×2 काला ब्लॉक न हो, अंक वाले सेल काले न हों; 180 सेकंड की उल्टी गिनती खत्म होने पर हार'],
     id: ['Papan 5×5, hitamkan beberapa kotak | Di sekitar 8 arah setiap kotak angka, kotak hitam harus membentuk segmen sesuai angka (misal «1 2» = satu segmen 1 kotak, dipisah, lalu satu segmen 2 kotak) | Kotak hitam menyambung menjadi satu area, tidak boleh ada blok hitam 2×2, kotak angka tidak boleh dihitamkan; waktu 180 detik habis = kalah'],
     vi: ['Bàn cờ 5×5, tô đen một số ô | Trong tám ô xung quanh mỗi ô số, các ô đen phải nối thành số đoạn tương ứng (ví dụ «1 2» = một đoạn 1 ô, cách ra, rồi một đoạn 2 ô) | Các ô đen nối liền thành một khối, không được xuất hiện khối đen 2×2, bản thân ô số không được tô đen; đếm ngược 180 giây về 0 là thất bại'],
     tr: ['5×5\'lik bir tahta, bazı hücreleri siyaha boya', 'Her sayı hücresinin sekiz komşusunda, siyah hücreler sayıya göre ilgili parça sayısında bitişik olmalı (ör. «1 2» = 1 hücrelik bir parça, arayla, sonra 2 hücrelik bir parça)', 'Siyah hücreler tek bir bağlı alan oluşturmalı, 2×2 siyah blok yasak, sayı hücreleri boyanamaz; 180 saniyelik geri sayım sıfıra ulaşırsa kaybedersin'],
@@ -7622,6 +7639,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点空格选中，再点数字键盘填入；再点同一个数字就是擦掉',
       '普通档：填满本档所有格子且无冲突算通关；冲突满 3 次就失败（冲突的数不会落盘）；题数与通关线随难度变化'
     ],
+    hi: ['बोर्ड का आकार कठिनाई के अनुसार 7×7 / 10×10 / 13×13; हर पंक्ति और हर कॉलम में 0 से N-1 तक एक-एक बार होना चाहिए', 'खाली सेल चुनें, फिर नंबर कीपैड से भरें; उसी नंबर को फिर से दबाने पर मिट जाता है', 'सामान्य स्तर: इस स्तर के सभी सेल भरें और कोई टकराव न हो तो पास; 3 बार टकराव होने पर असफल (टकराव वाला नंबर बोर्ड पर नहीं आता); प्रश्नों की संख्या और पास लाइन कठिनाई के अनुसार बदलती है'],
     id: ['Papan berukuran 7×7 / 10×10 / 13×13 sesuai tingkat kesulitan; setiap baris dan kolom harus berisi angka 0 sampai N-1 masing-masing sekali', 'Ketuk kotak kosong untuk memilih, lalu ketuk papan angka untuk mengisi; ketuk angka yang sama lagi untuk menghapusnya', 'Mode normal: isi semua kotak di level ini tanpa konflik untuk menang; jika konflik mencapai 3 kali maka gagal (angka yang konflik tidak akan masuk ke papan); jumlah soal dan garis kemenangan berubah sesuai tingkat kesulitan'],
     vi: ['Kích thước bàn cờ thay đổi theo độ khó 7×7 / 10×10 / 13×13; mỗi hàng, mỗi cột đều phải chứa các số từ 0 đến N-1 mỗi số đúng một lần | Chạm vào ô trống để chọn, rồi chạm vào bàn phím số để điền; chạm lại vào cùng một số là xóa đi | Chế độ thường: điền đầy tất cả các ô của màn này mà không có xung đột là qua màn; xung đột đủ 3 lần là thất bại (số xung đột sẽ không được ghi vào bàn); số câu và số màn qua thay đổi theo độ khó'],
     en: [
@@ -7681,6 +7699,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '帐篷之间不能相邻 —— 上下左右和斜角都不行',
       '行列边上的数字是该行/该列的帐篷总数；全部满足算通关，违规摆放 3 次就失败'
     ],
+    hi: ['6×6 बोर्ड पर, हर पेड़ के बगल में ठीक एक तम्बू रखना है', 'तम्बू आपस में सटे नहीं होने चाहिए — ऊपर-नीचे, बाएँ-दाएँ और तिरछे भी नहीं', 'किनारे पर लिखे नंबर उस पंक्ति/कॉलम में कुल तम्बुओं की संख्या हैं; सब संतुष्ट होने पर पास, 3 बार गलत जगह रखने पर असफल'],
     id: ['Di papan 6×6, setiap pohon harus diberi tepat satu tenda di sebelahnya', 'Tenda tidak boleh bersebelahan — atas, bawah, kiri, kanan, dan diagonal tidak boleh', 'Angka di tepi baris/kolom adalah jumlah total tenda di baris/kolom tersebut; semua terpenuhi berarti menang, penempatan yang salah 3 kali maka gagal'],
     vi: ['Trên bàn cờ 6×6, mỗi cái cây phải đặt đúng một cái lều bên cạnh | Các lều không được liền kề nhau — cả trên dưới trái phải lẫn chéo đều không được | Các số ở mép hàng/cột là tổng số lều trong hàng/cột đó; thỏa mãn tất cả là qua màn, đặt sai quy cách 3 lần là thất bại'],
     tr: ['6×6\'lık alanda, her ağacın yanına tam olarak bir çadır yerleştirilmeli', 'Çadırlar birbirine komşu olamaz — üst, alt, sağ, sol ve çapraz dahil', 'Kenarlardaki sayılar o satır/sütundaki toplam çadır sayısını gösterir; hepsi sağlanırsa tur geçilir, kural dışı yerleştirme 3 kez olursa başarısız olunur'],
@@ -7741,6 +7760,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一根试管选中，再点另一根把最上面那层倒过去（同色或空管才收）',
       '每根试管都只剩一种颜色算通关；一步都走不动就失败'
     ],
+    hi: ['टेस्ट ट्यूब में रंग परत-दर-परत ऊपर रहते हैं', 'एक ट्यूब चुनें, फिर दूसरी पर क्लिक करें और सबसे ऊपर वाली परत डालें (समान रंग या खाली ट्यूब में ही जाएगा)', 'हर ट्यूब में सिर्फ एक रंग बचे तो पास; एक भी कदम न चल पाए तो असफल'],
     id: ['Warna dalam tabung reaksi tersusun berlapis-lapis', 'Ketuk satu tabung untuk memilih, lalu ketuk tabung lain untuk menuangkan lapisan paling atas (hanya diterima jika warnanya sama atau tabung kosong)', 'Setiap tabung hanya berisi satu warna berarti menang; jika tidak bisa melangkah sama sekali maka gagal'],
     vi: ['Màu trong ống nghiệm xếp thành từng lớp chồng lên nhau | Chạm vào một ống để chọn, rồi chạm vào ống khác để đổ lớp trên cùng sang (chỉ nhận khi cùng màu hoặc ống rỗng) | Mỗi ống chỉ còn một màu là qua màn; không đi được bước nào nữa là thất bại'],
     tr: ['Tüpteki renkler katman katman dizilidir', 'Bir tüpe dokunarak seç, sonra diğerine dokunarak en üstteki katmanı aktar (aynı renk veya boş tüp ise kabul edilir)', 'Her tüpte yalnızca tek bir renk kalırsa bölüm tamamlanır; hiç hamle yapılamazsa başarısız olursun'],
@@ -7801,6 +7821,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '带箭头的线索格不能取消，它告诉你那个方向上有几个黑格',
       '4 道题全部做成合法的环算通关'
     ],
+    hi: ['सफेद सेल पर क्लिक करके उसे काला करें', 'तीर वाले क्लू सेल को हटाया नहीं जा सकता, वह बताता है कि उस दिशा में कितने काले सेल हैं', '4 पहेलियाँ सभी सही तरीके से बनें तो पास'],
     id: ['Ketuk kotak putih untuk menghitamkannya', 'Kotak petunjuk dengan panah tidak bisa dibatalkan, itu memberi tahu berapa banyak kotak hitam di arah tersebut', '4 soal semuanya menjadi jalur yang valid berarti menang'],
     vi: ['Chạm vào ô trắng để tô đen | Các ô gợi ý có mũi tên không thể bỏ, chúng cho biết theo hướng đó có bao nhiêu ô đen | Hoàn thành cả 4 câu thành các vòng hợp lệ là qua màn'],
     tr: ['Beyaz kareye dokunup siyaha boya', 'Ok işaretli ipucu kareleri iptal edilemez, o yönde kaç siyah kare olduğunu söyler', '4 bulmacanın tamamını geçerli bir halka yaparak bitir', 'Geçiş için tüm kuralları uygula'],
@@ -7861,6 +7882,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 4 个候选值里点出 x 的解',
       '普通档：一共 10 题，答对 7 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['स्क्रीन पर एक रैखिक समीकरण, जैसे a·x + b = c (घटाव चिह्न भी हो सकता है)', '4 विकल्पों में से x का हल चुनें', 'सामान्य स्तर: कुल 10 प्रश्न, 7 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास लाइन कठिनाई के अनुसार बदलती है'],
     id: ['Di layar ada persamaan linear satu variabel, seperti a·x + b = c (bisa juga ada tanda minus)', 'Pilih solusi x dari 4 pilihan nilai', 'Mode normal: total 10 soal, menjawab benar 7 soal atau lebih berarti menang; jumlah soal dan garis kemenangan berubah sesuai tingkat kesulitan'],
     vi: ['Trên màn hình có một phương trình bậc nhất một ẩn, dạng a·x + b = c (cũng có thể có dấu trừ) | Chọn nghiệm x từ 4 giá trị ứng viên | Chế độ thường: tổng cộng 10 câu, trả lời đúng từ 7 câu trở lên là qua màn; số câu và số màn qua thay đổi theo độ khó'],
     tr: ['Ekranda bir bilinmeyenli bir denklem görünür, a·x + b = c biçiminde (eksi işareti de olabilir)', '4 aday değer arasından x\'in çözümüne tıkla', 'Normal seviye: toplam 10 soru, 7 veya daha fazlasını doğru yaparsan geçersin; soru sayısı ve geçme sınırı zorluğa göre değişir'],
@@ -7921,6 +7943,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每点一个运算符，当前数就按它变一次',
       '普通档：让结果正好落到目标数上；5 关过 4 关算通关；题数与通关线随难度变化'
     ],
+    hi: ['एक शुरुआती संख्या से चलें, क्रम से ऑपरेटर चुनें, अधिकतम 4 कदम', 'हर ऑपरेटर पर क्लिक करने पर वर्तमान संख्या उसी हिसाब से बदलती है', 'सामान्य स्तर: परिणाम ठीक लक्ष्य संख्या पर पहुँचे; 5 में से 4 पास करें तो पास; प्रश्नों की संख्या और पास लाइन कठिनाई के अनुसार बदलती है'],
     id: ['Mulai dari angka awal, ketuk operator secara berurutan, maksimal 4 langkah', 'Setiap kali mengetuk operator, angka saat ini berubah sesuai operator tersebut', 'Mode normal: buat hasilnya tepat mengenai angka target; 5 level lulus 4 level berarti menang; jumlah soal dan garis kemenangan berubah sesuai tingkat kesulitan'],
     vi: ['Xuất phát từ một số ban đầu, lần lượt chọn các phép toán, tối đa 4 bước | Mỗi lần chọn một phép toán, số hiện tại sẽ biến đổi theo phép đó | Chế độ thường: làm cho kết quả rơi đúng vào số mục tiêu; qua 4 trong 5 màn là thắng; số câu và số màn qua thay đổi theo độ khó'],
     en: [
@@ -7980,6 +8003,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '右盘自己挑砝码 —— 点一下放上，再点一下拿回',
       '右盘砝码刚好等于物体重量就过关，连过本档关数（4 / 5 / 7 关）算通关；任何一关右盘超重，天平立刻翻，直接失败'
     ],
+    hi: ['बाएँ पैन में तौलने वाली वस्तु रखी है, उसका वज़न लिखा है', 'दाएँ पैन में खुद बाट चुनें — क्लिक करने पर रखें, फिर क्लिक करने पर हटाएँ', 'दाएँ पैन का बाट ठीक वस्तु के वज़न के बराबर हो तो पास, इस स्तर के सभी चरण (4 / 5 / 7) पास करें तो पास; किसी भी चरण में दाएँ पैन का वज़न ज़्यादा हुआ तो तराजू तुरंत पलटेगा और सीधे असफल'],
     id: ['Di piring kiri ada benda yang ditimbang, beratnya sudah ditandai', 'Di piring kanan pilih sendiri anak timbangan — ketuk untuk menaruh, ketuk lagi untuk mengambil kembali', 'Jika anak timbangan di piring kanan tepat sama dengan berat benda maka lulus level, melewati jumlah level di mode ini (4 / 5 / 7 level) berarti menang; jika di level mana pun piring kanan kelebihan berat, timbangan langsung terbalik dan langsung gagal'],
     vi: ['Đĩa trái đặt vật cần cân, trọng lượng đã được ghi sẵn | Đĩa phải tự chọn quả cân — chạm một cái để đặt lên, chạm lại để lấy về | Quả cân bên phải vừa đúng bằng trọng lượng vật là qua màn, liên tiếp qua đủ số màn của chế độ (4 / 5 / 7 màn) là thắng; nếu ở bất kỳ màn nào đĩa phải bị quá tải, cái cân lập tức lật đổ, thất bại ngay'],
     tr: ['Sol kefede tartılacak nesne var, ağırlığı zaten yazılıyor', 'Sağ kefeye kendi ağırlıklarını seç — bir kez tıkla koy, tekrar tıkla geri al', 'Sağ kefedeki ağırlıklar nesnenin ağırlığına tam eşit olursa geçersin, bu seviyedeki turları (4 / 5 / 7 tur) art arda geçersen oyunu tamamlarsın', 'Herhangi bir turda sağ kefe fazla ağır gelirse terazi anında devrilir, doğrudan başarısız olursun'],
@@ -8040,6 +8064,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '四选一作答；答对连击加分，答错扣 3 秒',
       '答对足够多题即通关（题数与时限随难度变化）；时间归零还没达标就失败'
     ],
+    hi: ['दशमलव और बाइनरी, ऑक्टल, हेक्साडेसिमल के बीच आपसी रूपांतरण', 'चार विकल्पों में से उत्तर दें; सही उत्तर पर लगातार अंक बढ़ते हैं, गलत पर 3 सेकंड कटते हैं', 'पर्याप्त प्रश्न सही करें तो पास (प्रश्नों की संख्या और समय सीमा कठिनाई के अनुसार बदलती है); समय खत्म होने पर भी लक्ष्य पूरा न हो तो असफल'],
     id: ['Konversi antara desimal dan biner, oktal, heksadesimal', 'Jawab pilihan ganda dari 4 opsi; jawaban benar memberi kombo tambahan poin, jawaban salah mengurangi 3 detik', 'Menjawab benar cukup banyak soal berarti menang (jumlah soal dan batas waktu berubah sesuai tingkat kesulitan); jika waktu habis dan belum mencapai target maka gagal'],
     vi: ['Chuyển đổi giữa hệ thập phân và nhị phân, bát phân, thập lục phân | Trả lời 4 chọn 1; trả lời đúng liên tiếp được cộng điểm, trả lời sai bị trừ 3 giây | Trả lời đúng đủ số câu là qua màn (số câu và thời gian thay đổi theo độ khó); hết giờ mà chưa đạt thì thất bại'],
     tr: ['Ondalık, ikili, sekizli ve onaltılı sistemler arasında dönüşüm yap | Dört şıktan birini seç; doğru cevap seri bonusu verir, yanlış cevap 3 saniye kaybettirir | Yeterince doğru cevap verirsen seviyeyi geçersin (soru sayısı ve süre zorluğa göre değişir) | Süre sıfırlanırsa ve hedefe ulaşılamazsa oyun kaybedilir'],
@@ -8100,6 +8125,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点亮 8 个位开关拼出它 —— 每个开关就是一个二进制位',
       '拼对自动进下一关；限时内拼对 6 关算通关（时限随难度变化）'
     ],
+    hi: ['एक लक्ष्य संख्या दी जाती है (दशमलव 1~255)', '8 बिट स्विच जलाकर उसे बनाएं — हर स्विच एक बाइनरी बिट है', 'सही बनाने पर अपने आप अगला स्तर खुल जाता है; समय सीमा में 6 स्तर सही करने पर पास (समय सीमा कठिनाई के अनुसार बदलती है)'],
     vi: ['Đưa ra một số mục tiêu (hệ thập phân 1~255)', 'Bật 8 công tắc bit để ghép ra nó — mỗi công tắc là một bit nhị phân', 'Ghép đúng tự động sang màn tiếp theo; trong thời gian giới hạn ghép đúng 6 màn tính là vượt ải (thời gian giới hạn thay đổi theo độ khó)'],
     tr: ['Hedef sayıyı ver (ondalık 1~255)', '8 bit anahtarını yakarak onu oluştur — her anahtar bir ikili basamaktır', 'Doğru kurulursa otomatik olarak sonraki seviyeye geç; süre içinde 6 seviyeyi doğru kurarsan turu geçersin (süre zorluğa göre değişir)'],
     en: [
@@ -8159,6 +8185,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '左边点一个、右边点一个，配对正确就锁定',
       '4 组全配对算通关；错满 3 次就失败'
     ],
+    hi: ['(a+b)ⁿ दिया जाता है, बाएँ कॉलम में 4 विस्तार पद aᵏb^(n−k) हैं, दाएँ कॉलम में उलटे-पलटे 4 गुणांक हैं', 'बाएँ से एक और दाएँ से एक चुनें, सही मिलान होने पर लॉक हो जाता है', '4 जोड़े सही करने पर पास; 3 गलतियाँ होने पर हार'],
     vi: ['Cho (a+b)ⁿ, cột trái là 4 số hạng khai triển aᵏb^(n−k), cột phải là 4 hệ số bị xáo trộn', 'Chạm một ô bên trái và một ô bên phải, nếu ghép đúng thì khóa lại', 'Ghép đúng cả 4 cặp là qua màn; sai 3 lần là thất bại'],
     tr: ['(a+b)ⁿ için sol sütunda 4 açılım terimi aᵏb^(n−k), sağ sütunda karışık 4 katsayı var', 'soldan birine, sağdan birine tıkla, eşleşme doğruysa kilitlenir', '4 grubun tamamı eşleşirse tur tamamlanır', '3 kez yanlış yaparsan başarısız olursun'],
     en: [
@@ -8218,6 +8245,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '四选一作答；答对连击加分，答错扣 3 秒',
       '限时内答对 15 题算通关（时限随难度变化）；时间归零还没达标就失败'
     ],
+    hi: ['जोड़, घटाव, गुणा, भाग का मानसिक हिसाब, एक के बाद एक सवाल', 'चार विकल्पों में से एक चुनें; सही उत्तर पर लगातार अंक मिलते हैं, गलत पर 3 सेकंड कटते हैं', 'समय सीमा में 15 सवाल सही करने पर पास (समय सीमा कठिनाई के अनुसार बदलती है); समय खत्म होने पर भी लक्ष्य पूरा न हो तो हार'],
     vi: ['Tính nhẩm cộng trừ nhân chia, hết bài này đến bài khác', 'Chọn 1 trong 4 đáp án; trả lời đúng được cộng điểm liên tiếp, sai bị trừ 3 giây', 'Trong thời gian giới hạn trả lời đúng 15 câu là qua màn (thời gian thay đổi theo độ khó); hết giờ chưa đạt là thất bại'],
     tr: ['Toplama, çıkarma, çarpma ve bölme zihinden işlem, soru üstüne soru', 'Dört şıktan birini seçerek cevapla; doğru cevap seri bonusu, yanlış cevap 3 saniye kaybettirir', 'Süre içinde 15 soru doğru bilirsen geçersin (süre zorluğa göre değişir)', 'Süre sıfırlanıp hedefe ulaşamazsan başarısız olursun'],
     en: [
@@ -8277,6 +8305,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '规则很简单：偶数除以 2，奇数乘 3 加 1',
       '一路推到 1 算通关；错满 3 次就失败'
     ],
+    hi: ['यादृच्छिक शुरुआती बिंदु से चलें, हर कदम पर 4 विकल्पों में से सही अगला पद चुनें', 'नियम सरल है: सम संख्या को 2 से भाग दें, विषम संख्या को 3 से गुणा करके 1 जोड़ें', 'इसी तरह 1 तक पहुँचने पर पास; 3 गलतियाँ होने पर हार'],
     vi: ['Bắt đầu từ một điểm ngẫu nhiên, mỗi bước chọn đáp án đúng tiếp theo từ 4 lựa chọn', 'Quy tắc đơn giản: số chẵn chia cho 2, số lẻ nhân 3 cộng 1', 'Cứ thế đưa về 1 là qua màn; sai 3 lần là thất bại'],
     tr: ['Rastgele bir başlangıç noktasından yola çık, her adımda 4 adaydan doğru olan bir sonraki terimi seç', 'Kural basit: çift sayıyı 2’ye böl, tek sayıyı 3 ile çarpıp 1 ekle', '1’e ulaşana kadar devam et; bu seviyeyi geçmek demektir', '3 kez yanlış yaparsan oyun biter'],
     en: [
@@ -8336,6 +8365,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '目标数显示在屏幕上方；中间结果会保留下来继续运算',
       '限时内解出 3 题以上算通关（时限随难度变化）'
     ],
+    hi: ['एक संख्या चुनें → एक ऑपरेटर चुनें → फिर एक संख्या चुनें, चरण-दर-चरण लक्ष्य संख्या बनाएं', 'लक्ष्य संख्या स्क्रीन के ऊपर दिखती है; बीच का परिणाम बना रहता है और आगे उसी से गणना होती है', 'समय सीमा में 3 से अधिक सवाल हल करने पर पास (समय सीमा कठिनाई के अनुसार बदलती है)'],
     vi: ['Chạm một số → chạm một phép toán → chạm một số nữa, từng bước tính ra số mục tiêu', 'Số mục tiêu hiển thị ở đầu màn hình; kết quả trung gian được giữ lại để tiếp tục tính', 'Trong thời gian giới hạn giải được 3 bài trở lên là qua màn (thời gian thay đổi theo độ khó)'],
     tr: ['Bir sayıya dokun → bir operatöre dokun → başka bir sayıya dokun, adım adım hedef sayıyı hesapla', 'Hedef sayı ekranın üstünde gösterilir; ara sonuçlar korunup işleme devam edilir', 'Süre içinde 3’ten fazla soru çözersen geçersin (süre zorluğa göre değişir)'],
     en: [
@@ -8395,6 +8425,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '给五个字母指派互不相同的数字，而且多位数首位不能是 0',
       '普通档：5 题里解出 4 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['एक ऊर्ध्व गणित में कुछ अक्षर हर एक एक संख्या दर्शाते हैं, एक ही अक्षर एक ही संख्या दर्शाता है', 'पाँच अक्षरों को अलग-अलग संख्याएँ दें, और बहु-अंकीय संख्या का पहला अंक 0 नहीं हो सकता', 'सामान्य स्तर: 5 सवालों में से 4 से अधिक सही करने पर पास; सवालों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     vi: ['Trong một phép tính dọc, mỗi chữ cái đại diện cho một chữ số, cùng một chữ cái là cùng một chữ số', 'Gán cho năm chữ cái các chữ số khác nhau, và chữ số đầu của số nhiều chữ số không được là 0', 'Mức thường: giải đúng 4/5 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     tr: ['Bir dikey işlemde birkaç harf her biri bir rakamı temsil eder, aynı harf aynı rakamı temsil eder', 'Beş harfe birbirinden farklı rakamlar atanır ve çok basamaklı sayıların başı 0 olamaz', 'Normal seviye: 5 sorudan 4 veya daha fazlasını çözmek geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir'],
     en: [
@@ -8454,6 +8485,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点两个数字块就能交换它们的位置',
       '把等式改对；限时内改对 5 个以上算通关（时限随难度变化）'
     ],
+    hi: ['स्क्रीन पर कुछ गलत समीकरण हैं जिनमें अंक आपस में बदले गए हैं', 'दो अंकों के ब्लॉक पर क्लिक करके उनकी जगह बदलें', 'समीकरण सही करें; समय सीमा में 5 से अधिक सही करने पर पास (समय सीमा कठिनाई के अनुसार बदलती है)'],
     vi: ['Trên màn hình là các đẳng thức sai do các chữ số bị hoán đổi', 'Chạm vào hai khối số để hoán đổi vị trí của chúng', 'Sửa cho đẳng thức đúng; trong thời gian giới hạn sửa đúng 5 bài trở lên là qua màn (thời gian thay đổi theo độ khó)'],
     en: [
       'Several equations sit on screen with digits swapped into the wrong places',
@@ -8512,6 +8544,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '快速判断「能整除」还是「不能整除」',
       '限时内答对 12 题以上算通关（时限随难度变化）'
     ],
+    hi: ['स्क्रीन पर एक संख्या और एक भाजक दिखता है', 'जल्दी बताएं कि \'पूरा विभाजित होता है\' या \'नहीं होता\'', 'समय सीमा में 12 से अधिक सही उत्तर देने पर पास (समय सीमा कठिनाई के अनुसार बदलती है)'],
     vi: ['Trên màn hình có một số và một số chia', 'Nhanh chóng xác định \'chia hết\' hay \'không chia hết\'', 'Trong thời gian giới hạn trả lời đúng 12 bài trở lên là qua màn (thời gian thay đổi theo độ khó)'],
     en: [
       'A number and a divisor appear together',
@@ -8570,6 +8603,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要算出它的值，从 4 个候选里选一个',
       '普通档：注意是从上往下算：先算 b^c，再拿它当指数。8 题答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['स्क्रीन पर एक पावर टॉवर a^(b^c)', 'इसका मान निकालना है, 4 विकल्पों में से एक चुनें', 'सामान्य स्तर: ध्यान दें ऊपर से नीचे गणना करें: पहले b^c, फिर उसे घातांक बनाएं। 8 प्रश्नों में 6 से अधिक सही होने पर पास; प्रश्न संख्या और पास सीमा कठिनाई के साथ बदलती है'],
     id: ['Sebuah menara pangkat a^(b^c) di layar', 'Hitung nilainya, pilih satu dari 4 kandidat', 'Level normal: perhatikan hitung dari atas ke bawah: hitung b^c dulu, lalu jadikan eksponen. 8 soal benar 6 atau lebih dianggap lulus; jumlah soal dan garis lulus berubah sesuai kesulitan'],
     vi: ['Trên màn hình có tháp lũy thừa a^(b^c)', 'Cần tính giá trị của nó, chọn một trong 4 đáp án', 'Mức thường: chú ý tính từ trên xuống: tính b^c trước, rồi dùng kết quả đó làm số mũ. 8 bài trả lời đúng 6 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     tr: ['Ekranda bir kuvvet kulesi a^(b^c)', 'Değerini hesaplamak için 4 adaydan birini seç.', 'Normal seviye: Dikkat, yukarıdan aşağıya hesaplanır: önce b^c hesaplanır, sonra bu üs olarak kullanılır. 8 sorudan 6 veya daha fazlasını doğru cevaplamak geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir.'],
@@ -8630,6 +8664,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点出 n 的所有因数；踩到非因数就扣一条命',
       '3 条命内闯完 4 关算通关'
     ],
+    hi: ['स्क्रीन पर एक संख्या n, नीचे 12 खानों में विकल्प', 'n के सभी गुणनखंड चुनें; गैर-गुणनखंड पर क्लिक करने पर एक जीवन कटता है', '3 जीवन में 4 स्तर पूरे करने पर पास'],
     id: ['Ada angka n di layar, 12 kotak kandidat di bawahnya', 'Klik semua faktor dari n; jika menginjak non-faktor, nyawa berkurang satu', 'Dalam 3 nyawa selesaikan 4 level dianggap lulus'],
     vi: ['Trên màn hình có số n, bên dưới là 12 ô số ứng viên', 'Chạm vào tất cả các ước của n; chạm vào số không phải ước sẽ bị trừ một mạng', 'Trong 3 mạng vượt qua 4 màn là qua màn'],
     tr: ['Ekranda bir n sayısı var, altında 12 kutu aday sayı var.', 'n\'in tüm çarpanlarını göster; çarpan olmayana basarsan bir can kaybedersin.', '3 can içinde 4 bölümü bitirmek geçme sayılır'],
@@ -8690,6 +8725,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '如果两数之和也是斐波那契数，它们就合并成那个和，另一格补一个新数',
       '合出 21 算通关；错 3 次就失败'
     ],
+    hi: ['दो आसन्न खाने चुनें', 'यदि दोनों का योग भी फिबोनाची संख्या है, तो वे उस योग में मिल जाते हैं, दूसरे खाने में नई संख्या आती है', '21 बनाने पर पास; 3 गलतियों पर असफल'],
     id: ['Klik dua kotak yang bersebelahan', 'Jika jumlah kedua angka juga merupakan bilangan Fibonacci, keduanya bergabung menjadi jumlah itu, kotak lain diisi angka baru', 'Gabungkan menjadi 21 dianggap lulus; salah 3 kali gagal'],
     vi: ['Chạm vào hai ô liền kề', 'Nếu tổng của hai số cũng là số Fibonacci, chúng sẽ hợp nhất thành tổng đó, ô còn lại sẽ được thay bằng một số mới', 'Hợp thành 21 là qua màn; sai 3 lần là thất bại'],
     en: [
@@ -8749,6 +8785,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次翻两张，配成就锁定',
       '限时内配齐 4 对算通关（时限随难度变化）；超时就失败'
     ],
+    hi: ['8 पत्ते जोड़ियों में, हर जोड़ी दो बराबर भिन्न (जैसे 1/2 और 2/4)', 'हर बार दो पलटें, मिलान होने पर लॉक', 'समय सीमा में 4 जोड़ियाँ पूरी करने पर पास (समय कठिनाई के साथ बदलता है); समय समाप्त होने पर असफल'],
     id: ['8 kartu berpasangan dua-dua, setiap pasangan adalah dua pecahan yang setara (misalnya 1/2 dan 2/4)', 'Setiap kali buka dua kartu, jika cocok terkunci', 'Dalam batas waktu pasangkan 4 pasang dianggap lulus (batas waktu berubah sesuai kesulitan); jika habis waktu gagal'],
     vi: ['8 lá bài tạo thành 4 cặp, mỗi cặp là hai phân số bằng nhau (ví dụ 1/2 và 2/4)', 'Mỗi lần lật hai lá, nếu khớp thì khóa lại', 'Trong thời gian giới hạn ghép đủ 4 cặp là qua màn (thời gian thay đổi theo độ khó); quá giờ là thất bại'],
     en: [
@@ -8808,6 +8845,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把它解成 x 的范围，四选一',
       '限时内答对 8 题算通关（时限随难度变化）；时间到还没达标就失败'
     ],
+    hi: ['स्क्रीन पर एक असमिका ax + c ⋚ k', 'इसे x की सीमा में हल करें, चार विकल्पों में से एक', 'समय सीमा में 8 सही उत्तर देने पर पास (समय कठिनाई के साथ बदलता है); समय समाप्त होने पर असफल'],
     id: ['Sebuah pertidaksamaan ax + c ⋚ k di layar', 'Selesaikan menjadi rentang x, pilih satu dari empat', 'Dalam batas waktu jawab benar 8 soal dianggap lulus (batas waktu berubah sesuai kesulitan); jika waktu habis belum mencapai target gagal'],
     vi: ['Trên màn hình có bất đẳng thức ax + c ⋚ k', 'Giải ra khoảng giá trị của x, chọn 1 trong 4 đáp án', 'Trong thời gian giới hạn trả lời đúng 8 bài là qua màn (thời gian thay đổi theo độ khó); hết giờ chưa đạt là thất bại'],
     tr: ['Ekranda bir eşitsizlik ax + c ⋚ k görünür | Bunu x aralığına çöz, dört şıktan birini seç | Süre içinde 8 doğru cevap verirsen geçersin (süre zorluğa göre değişir); süre dolduğunda hedefe ulaşamazsan başarısız olursun', 'magic_squares: 3×3 sihirli karede 4 hücre boş bırakılmış, tepsiye dizilmiş sayılardan seçip doldur | Doldurduktan sonra sekiz çizgi (3 satır + 3 sütun + 2 köşegen) toplamlarının eşit olup olmadığı kontrol edilir | Süre içinde 3 turu geçersen başarılı olursun (süre zorluğa göre değişir); süre aşımı veya 4 kez hata yaparsan başarısız olursun', 'mental_abacus: Ekranda bir dizi sayı artı ve eksi işaretleriyle sıralanır (abaküs boncukları gibi) | Beş sayının ardışık toplama ve çıkarması, sonucu zihinden hesapla | Dört şıktan birini seç; süre içinde 8 doğru cevap verirsen geçersin (süre zorluğa göre değişir)'],
@@ -8868,6 +8906,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '填满后会校验八条线（3 行 + 3 列 + 2 条对角线）的和是否都相等',
       '限时内过 3 关算通关（时限随难度变化）；超时或错满 4 次就失败'
     ],
+    hi: ['3×3 जादुई वर्ग में 4 खाने खाली हैं, ट्रे से संख्या चुनकर भरें', 'भरने के बाद आठ रेखाओं (3 पंक्तियाँ + 3 स्तंभ + 2 विकर्ण) के योग समान हैं या नहीं जाँचें', 'समय सीमा में 3 स्तर पार करने पर पास (समय कठिनाई के साथ बदलता है); समय समाप्त या 4 गलतियों पर असफल'],
     id: ['Kotak ajaib 3×3 yang 4 kotaknya hilang, isi dari angka di baki', 'Setelah terisi, periksa apakah jumlah delapan garis (3 baris + 3 kolom + 2 diagonal) semuanya sama', 'Dalam batas waktu lewati 3 level dianggap lulus (batas waktu berubah sesuai kesulitan); jika habis waktu atau salah 4 kali gagal'],
     vi: ['Ma phương 3×3 bị khuyết 4 ô, cần chọn số từ khay để điền vào', 'Sau khi điền đầy sẽ kiểm tra tổng của 8 đường (3 hàng + 3 cột + 2 đường chéo) có bằng nhau không', 'Trong thời gian giới hạn vượt qua 3 màn là qua màn (thời gian thay đổi theo độ khó); quá giờ hoặc sai 4 lần là thất bại'],
     en: [
@@ -8927,6 +8966,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '五个数的连加连减，心算最终结果',
       '四选一作答；限时内答对 8 题算通关（时限随难度变化）'
     ],
+    hi: ['स्क्रीन पर संख्याओं की श्रृंखला जोड़-घटाव (अबेकस मोतियों की तरह)', 'पाँच संख्याओं का क्रमिक जोड़-घटाव, मानसिक गणना करें', 'चार विकल्पों में से उत्तर; समय सीमा में 8 सही उत्तर देने पर पास (समय कठिनाई के साथ बदलता है)'],
     id: ['Serangkaian angka di layar dengan tambah dan kurang berurutan (seperti manik-manik sempoa)', 'Hitung hasil akhir dari penjumlahan dan pengurangan lima angka', 'Jawab pilih satu dari empat; dalam batas waktu jawab benar 8 soal dianggap lulus (batas waktu berubah sesuai kesulitan)'],
     vi: ['Trên màn hình là một dãy số liên tiếp cộng trừ (liệt kê như hạt trên bàn tính)', 'Tính nhẩm kết quả cuối cùng của phép cộng trừ liên tiếp năm số', 'Chọn 1 trong 4 đáp án; trong thời gian giới hạn trả lời đúng 8 bài là qua màn (thời gian thay đổi theo độ khó)'],
     en: [
@@ -8986,6 +9026,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从七个星期里选出它真实是星期几',
       '限时内答对 6 题算通关（时限随难度变化）'
     ],
+    hi: ['एक तारीख दी गई (1995 से 2035 के बीच कोई भी दिन)', 'सात दिनों में से उसका वास्तविक दिन चुनें', 'समय सीमा में 6 सही उत्तर देने पर पास (समय कठिनाई के साथ बदलता है)'],
     id: ['Diberikan sebuah tanggal (hari apa pun antara 1995 dan 2035)', 'Pilih dari tujuh hari dalam seminggu hari sebenarnya', 'Dalam batas waktu jawab benar 6 soal dianggap lulus (batas waktu berubah sesuai kesulitan)'],
     vi: ['Cho một ngày (bất kỳ ngày nào từ 1995 đến 2035)', 'Chọn thứ thực sự của ngày đó trong bảy thứ', 'Trong thời gian giới hạn trả lời đúng 6 bài là qua màn (thời gian thay đổi theo độ khó)'],
     en: [
@@ -9045,6 +9086,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按模 12 算 —— 过了 12 点就绕回来',
       '普通档：四选一作答，一共 8 题；答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['अभी N बजे हैं, M घंटे बाद (या M घंटे पहले) कितने बजे होंगे?', 'मॉड 12 के अनुसार — 12 बजे के बाद घूमकर वापस आ जाता है', 'सामान्य स्तर: चार विकल्पों में से उत्तर दें, कुल 8 प्रश्न; 6 से अधिक सही उत्तर देने पर पास; प्रश्नों की संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Sekarang pukul N, M jam lagi (atau M jam yang lalu) pukul berapa?', 'Hitung modulo 12 — setelah lewat 12 jam kembali lagi', 'Level normal: pilih satu dari empat, total 8 soal; benar 6 soal atau lebih dianggap lulus; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Bây giờ là N giờ, sau M giờ nữa (hoặc M giờ trước) là mấy giờ?', 'Tính theo mod 12 — qua 12 giờ thì quay vòng lại', 'Mức thường: chọn 1 trong 4 đáp án, tổng cộng 8 bài; trả lời đúng 6 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
@@ -9104,6 +9146,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '其中一部分已经给出，从四个选项里补上另一部分',
       '普通档：一共 10 题，答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['एक लक्ष्य संख्या को दो भागों में बाँटना है', 'एक भाग पहले से दिया गया है, चार विकल्पों में से दूसरा भाग चुनें', 'सामान्य स्तर: कुल 10 प्रश्न, 8 से अधिक सही उत्तर देने पर पास; प्रश्नों की संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Sebuah angka target harus dipecah menjadi dua bagian', 'Salah satu bagian sudah diberikan, pilih bagian lainnya dari empat opsi', 'Level normal: total 10 soal, benar 8 soal atau lebih dianggap lulus; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Một số mục tiêu cần được tách thành hai phần', 'Một phần đã được cho sẵn, chọn phần còn lại từ bốn lựa chọn', 'Mức thường: tổng cộng 10 bài, trả lời đúng 8 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
@@ -9163,6 +9206,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '不用算精确值 —— 从四个选项里挑出最接近的估算结果',
       '题数随难度（6 / 8 / 10 题），答对约七成算通关'
     ],
+    hi: ['एक गुणा, भाग या प्रतिशत का व्यंजक दिया गया है', 'सटीक मान निकालने की ज़रूरत नहीं — चार विकल्पों में से सबसे नज़दीकी अनुमानित परिणाम चुनें', 'प्रश्नों की संख्या कठिनाई के अनुसार (6 / 8 / 10 प्रश्न), लगभग सत्तर प्रतिशत सही उत्तर देने पर पास'],
     id: ['Diberikan operasi perkalian, pembagian, atau persen', 'Tidak perlu menghitung nilai pasti — pilih perkiraan terdekat dari empat opsi', 'Jumlah soal sesuai tingkat kesulitan (6 / 8 / 10 soal), benar sekitar tujuh puluh persen dianggap lulus'],
     vi: ['Cho một phép tính nhân, chia hoặc phần trăm', 'Không cần tính giá trị chính xác — chọn kết quả ước lượng gần đúng nhất từ bốn lựa chọn', 'Số bài thay đổi theo độ khó (6 / 8 / 10 bài), trả lời đúng khoảng 70% là qua màn'],
     en: [
@@ -9222,6 +9266,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '四选一作答',
       '答对 12 题算通关；时间归零还没达标就失败'
     ],
+    hi: ['समय सीमा के भीतर लगातार प्रतिशत प्रश्नों के उत्तर दें: प्रतिशत निकालें या अनुपात ज्ञात करें (समय सीमा कठिनाई के अनुसार बदलती है)', 'चार विकल्पों में से उत्तर दें', '12 सही उत्तर देने पर पास; समय खत्म होने से पहले लक्ष्य पूरा न करने पर असफल'],
     id: ['Dalam batas waktu jawab soal persen berturut-turut: cari persentase, atau cari proporsi (batas waktu berubah sesuai tingkat kesulitan)', 'Pilih satu dari empat', 'Benar 12 soal dianggap lulus; waktu habis sebelum mencapai target berarti gagal'],
     vi: ['Trong thời gian giới hạn trả lời liên tiếp các bài phần trăm: tìm phần trăm của một số, hoặc tìm tỉ lệ phần trăm (thời gian thay đổi theo độ khó)', 'Chọn 1 trong 4 đáp án', 'Trả lời đúng 12 bài là qua màn; hết giờ chưa đạt là thất bại'],
     en: [
@@ -9281,6 +9326,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算出它的解集，从 4 个解集里点出正确的一个',
       '题数随难度变化（普通 10 题）；答对约七成算通关'
     ],
+    hi: ['स्क्रीन पर एक चर वाला रैखिक असमिका', 'उसका हल समुच्चय निकालें, 4 हल समुच्चयों में से सही एक पर क्लिक करें', 'प्रश्नों की संख्या कठिनाई के अनुसार बदलती है (सामान्य 10 प्रश्न); लगभग सत्तर प्रतिशत सही उत्तर देने पर पास'],
     id: ['Di layar ada pertidaksamaan linear satu variabel', 'Hitung himpunan penyelesaiannya, pilih yang benar dari 4 himpunan penyelesaian', 'Jumlah soal berubah sesuai tingkat kesulitan (normal 10 soal); benar sekitar tujuh puluh persen dianggap lulus'],
     vi: ['Trên màn hình có bất phương trình bậc nhất một ẩn', 'Tính tập nghiệm của nó, chọn đáp án đúng trong 4 tập nghiệm', 'Số bài thay đổi theo độ khó (mức thường 10 bài); trả lời đúng khoảng 70% là qua màn'],
     en: [
@@ -9340,6 +9386,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '选出它对应的十进制值 —— 添 k 个 0 相当于乘以 b 的 k 次方',
       '普通档：四选一，10 题答对 7 题以上算通关；答错 3 次就失败；题数与通关线随难度变化'
     ],
+    hi: ['b आधार में किसी संख्या को \'k स्थान बाएँ खिसकाएँ\', यानी अंत में k शून्य जोड़ें', 'उसका दशमलव मान चुनें — k शून्य जोड़ना b की k घात से गुणा करने के बराबर है', 'सामान्य स्तर: चार विकल्प, 10 प्रश्नों में 7 से अधिक सही उत्तर देने पर पास; 3 गलत उत्तर देने पर असफल; प्रश्नों की संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Dalam basis b, geser angka ke kiri k bit, artinya tambahkan k angka 0 di belakang', 'Pilih nilai desimalnya — menambah k angka 0 sama dengan mengalikan dengan b pangkat k', 'Level normal: pilih satu dari empat, 10 soal benar 7 soal atau lebih dianggap lulus; salah 3 kali langsung gagal; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Trong hệ cơ số b, dịch trái một số \'k\' chữ số, tức là thêm k chữ số 0 vào cuối', 'Chọn giá trị thập phân tương ứng — thêm k chữ số 0 tương đương với nhân với b mũ k', 'Mức thường: chọn 1 trong 4, 10 bài trả lời đúng 7 bài trở lên là qua màn; sai 3 lần là thất bại; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
@@ -9399,6 +9446,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算它在模 2（GF(2)）下的秩，也就是高斯消元后非零行的个数',
       '普通档：模 2 下「同列相消」就是按位异或；四选一，8 题答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['एक 4×4 का 0/1 मैट्रिक्स दिया गया है', 'मॉड 2 (GF(2)) में उसकी रैंक निकालें, यानी गॉसियन विलोपन के बाद गैर-शून्य पंक्तियों की संख्या', 'सामान्य स्तर: मॉड 2 में \'समान स्तंभों को घटाना\' बिटवाइज़ XOR है; चार विकल्प, 8 प्रश्नों में 6 से अधिक सही उत्तर देने पर पास; प्रश्नों की संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Diberikan matriks 4×4 berisi 0/1', 'Hitung rank-nya dalam modulo 2 (GF(2)), yaitu jumlah baris tak nol setelah eliminasi Gauss', 'Level normal: dalam modulo 2, \'eliminasi kolom yang sama\' berarti XOR bitwise; pilih satu dari empat, 8 soal benar 6 soal atau lebih dianggap lulus; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Cho ma trận 4×4 gồm các số 0/1', 'Tính hạng của nó trong mod 2 (GF(2)), tức là số hàng khác không sau khi khử Gauss', 'Mức thường: trong mod 2, \'cộng cùng cột\' chính là phép XOR; chọn 1 trong 4, 8 bài trả lời đúng 6 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
@@ -9458,6 +9506,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每枚「放 = 1、不放 = 0」，把开关拨到加起来刚好等于物体重量',
       '连过本档关数（4 / 6 / 8 关）算通关；任何一关超重，天平立刻翻，直接失败'
     ],
+    hi: ['दाईं तरफ केवल 1, 2, 4, 8, 16, 32, 64 के एक-एक बाट हैं', 'हर बाट के लिए \'रखना = 1, न रखना = 0\', स्विच को ऐसे घुमाएँ कि जोड़ वस्तु के वज़न के बराबर हो', 'इस स्तर की सभी चरणों (4 / 6 / 8 चरण) को पार करने पर पास; किसी भी चरण में अधिक वज़न होने पर तराजू तुरंत पलट जाता है और सीधे असफल'],
     id: ['Di piring kanan hanya ada anak timbangan 1, 2, 4, 8, 16, 32, 64 masing-masing satu', 'Setiap anak timbangan \'dipakai = 1, tidak dipakai = 0\', atur saklar sampai jumlahnya tepat sama dengan berat benda', 'Melewati jumlah level di babak ini (4 / 6 / 8 level) dianggap lulus; jika ada satu level saja yang kelebihan berat, timbangan langsung terbalik dan langsung gagal'],
     vi: ['Đĩa bên phải chỉ có các quả cân 1, 2, 4, 8, 16, 32, 64, mỗi loại một quả', 'Mỗi quả \'đặt = 1, không đặt = 0\', bật công tắc sao cho tổng đúng bằng trọng lượng vật', 'Vượt qua số màn của mức này (4 / 6 / 8 màn) là qua màn; bất kỳ màn nào vượt quá trọng lượng, cân lật ngay, thất bại ngay lập tức'],
     en: [
@@ -9517,6 +9566,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '选出它们的最小公分母（最小公倍数 = 两分母相乘 ÷ 最大公因数）',
       '普通档：四选一，选完会顺带显示通分结果；8 题答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['दो भिन्न दिए जाते हैं', 'उनका लघुत्तम समापवर्त्य (LCM = दोनों हरों का गुणनफल ÷ महत्तम समापवर्तक) चुनें', 'सामान्य स्तर: चार विकल्पों में से एक चुनें, चुनने पर समतुल्य भिन्नों में बदलने का परिणाम भी दिखेगा; 8 प्रश्नों में से 6 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Berikan dua pecahan', 'Pilih penyebut terkecilnya (kelipatan persekutuan terkecil = perkalian kedua penyebut ÷ faktor persekutuan terbesar)', 'Level normal: pilih satu dari empat, setelah memilih akan langsung ditampilkan hasil penyamaan penyebut; 8 soal, menjawab benar 6 soal atau lebih dianggap lulus; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan', 'Berikan satu pecahan', 'Pilih dari empat pecahan yang nilainya sama (contoh 1/2 dan 2/4)', 'Level normal: total 8 soal, menjawab benar 6 soal atau lebih dianggap lulus; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan', 'Soal memberikan satu pecahan', 'Nyalakan potongan pizza sebanyak nilai pecahan tersebut, tekan "Konfirmasi" untuk menilai', 'Jumlah soal sesuai tingkat kesulitan (mudah 4 / normal 6 / sulit 8), menjawab benar sampai batas kelulusan (3 / 5 / 7) dianggap lulus', 'Kedua sisi timbangan masing-masing berisi satu operasi hitung', 'Bandingkan besarnya, pilih < , = , atau > yang benar', 'Level normal: total 8 soal, menjawab benar 6 soal atau lebih dianggap lulus; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan', 'Berikan dua matriks 2×2 A dan B', 'Cari elemen tertentu dari hasil kali C — baris dari A dan kolom dari B akan disorot', 'Dalam batas waktu menjawab benar 8 soal dianggap lulus (batas waktu berubah sesuai tingkat kesulitan); waktu habis berarti gagal', 'Di kiri ada 3 operasi "A × B", di bawah ada 3 matriks hasil kali yang urutannya diacak', 'Klik satu di kiri, satu di kanan, jika pasangan benar maka terkunci', 'Dalam batas waktu menyelesaikan 3 papan soal (setiap papan 3 pasang) dianggap lulus (batas waktu berubah sesuai tingkat kesulitan)', 'Sebuah susunan angka 3×3, satu kotak dihilangkan', 'Setiap baris, angka ketiga dihitung dari dua angka pertama dengan pola yang sama', 'Temukan pola tersebut, isi kotak yang hilang; dalam batas waktu menjawab benar 8 soal dianggap lulus (batas waktu berubah sesuai tingkat kesulitan)', 'Jarum jam menunjuk suatu waktu', 'Putar maju atau mundur beberapa jam, pilih waktu akhir yang benar (dihitung modulo 12)', 'Menjawab benar cukup banyak soal dianggap lulus (jumlah soal dan batas waktu berubah sesuai tingkat kesulitan); waktu habis berarti gagal'],
     vi: ['Cho hai phân số', 'Chọn mẫu số chung nhỏ nhất của chúng (bội chung nhỏ nhất = tích hai mẫu số ÷ ước chung lớn nhất)', 'Mức thường: chọn 1 trong 4, sau khi chọn sẽ hiển thị kết quả quy đồng; 8 bài trả lời đúng 6 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     tr: ['İki kesir verilir | En küçük ortak paydayı seçin (en küçük ortak kat = paydaların çarpımı ÷ en büyük ortak bölen) | Normal seviye: dört şıktan biri seçilir, seçim sonrası genişletilmiş sonuç gösterilir; 8 sorudan 6 veya daha fazlasını doğru yaparsanız geçersiniz; soru sayısı ve geçme çizgisi zorluğa göre değişir', 'Bir kesir verilir | Dört kesirden ona eşit olanı seçin (örneğin 1/2 ile 2/4) | Normal seviye: toplam 8 soru, 6 veya daha fazlasını doğru yaparsanız geçersiniz; soru sayısı ve geçme çizgisi zorluğa göre değişir', 'Soruda bir kesir verilir | O kesre göre aynı sayıda pizza dilimini işaretleyin, «Onayla» ile değerlendirilir | Soru sayısı zorluğa göre (kolay 4 / normal 6 / zor 8), geçme çizgisine (3 / 5 / 7) ulaşırsanız geçersiniz'],
@@ -9577,6 +9627,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从四个分数里选出与它等值的那个（比如 1/2 与 2/4）',
       '普通档：一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['एक भिन्न दिया जाता है', 'चार भिन्नों में से वह चुनें जो उसके बराबर हो (जैसे 1/2 और 2/4)', 'सामान्य स्तर: कुल 8 प्रश्न, 6 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Berikan sebuah pecahan | Pilih pecahan yang senilai dari empat pilihan (contoh 1/2 dan 2/4) | Level normal: total 8 soal, menjawab benar 6 soal atau lebih dianggap lulus; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan', '1: Soal memberikan sebuah pecahan | Nyalakan irisan pizza sebanyak nilai pecahan tersebut, tekan "Konfirmasi" untuk menilai | Jumlah soal sesuai tingkat kesulitan (mudah 4 / normal 6 / sulit 8), menjawab benar sampai garis kelulusan (3 / 5 / 7) dianggap lulus', '2: Kedua sisi timbangan masing-masing berisi sebuah operasi hitung | Bandingkan besar keduanya, pilih < , = , atau > yang benar | Level normal: total 8 soal, menjawab benar 6 soal atau lebih dianggap lulus; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan', '3: Diberikan dua matriks 2×2 A dan B | Cari elemen tertentu dari hasil kali C — baris A dan kolom B akan disorot | Dalam batas waktu menjawab benar 8 soal dianggap lulus (batas waktu berubah sesuai tingkat kesulitan); waktu habis berarti gagal', '4: Di kiri ada 3 operasi "A × B", di bawah ada 3 matriks hasil kali yang urutannya diacak | Klik satu di kiri, satu di kanan, jika pasangan benar maka terkunci | Dalam batas waktu menyelesaikan 3 papan soal (masing-masing 3 pasang) dianggap lulus (batas waktu berubah sesuai tingkat kesulitan)', '5: Sebuah susunan angka 3×3, satu kotak dihilangkan | Angka ketiga di setiap baris dihitung dari dua angka pertama dengan pola yang sama | Temukan pola tersebut, isi kotak yang hilang; dalam batas waktu menjawab benar 8 soal dianggap lulus (batas waktu berubah sesuai tingkat kesulitan)', '6: Jarum jam menunjuk suatu waktu | Putar maju atau mundur beberapa jam, pilih waktu akhir yang benar (dihitung modulo 12) | Menjawab benar cukup banyak soal dianggap lulus (jumlah soal dan batas waktu berubah sesuai tingkat kesulitan); waktu habis berarti gagal', '7: Temukan target di area yang warna dan bentuknya tercampur | Dua ciri yaitu warna dan bentuk harus cocok, tidak boleh hanya melihat salah satunya | Melewati jumlah level pada mode ini (4 / 6 / 8 level) dianggap lulus; salah klik 3 kali dianggap kalah'],
     vi: ['Cho một phân số', 'Chọn phân số bằng giá trị với nó từ bốn phân số (ví dụ 1/2 và 2/4)', 'Mức thường: tổng cộng 8 bài, trả lời đúng 6 bài trở lên là qua màn; số bài và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
@@ -9636,6 +9687,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按那个分数点亮同样多的披萨片，点「确认」判定',
       '题数按难度（简单 4 / 普通 6 / 困难 8），答对到通关线（3 / 5 / 7）算通关'
     ],
+    hi: ['प्रश्न में एक भिन्न दिया जाता है', 'उस भिन्न के अनुसार उतने ही पिज़्ज़ा टुकड़े चुनें, फिर \'पुष्टि करें\' दबाएँ', 'प्रश्नों की संख्या कठिनाई के अनुसार (आसान 4 / सामान्य 6 / कठिन 8), पास सीमा (3 / 5 / 7) तक सही होने पर पास'],
     vi: ['Đề bài cho một phân số | Hãy tô sáng số miếng pizza tương ứng với phân số đó, nhấn Xác nhận để chấm điểm | Số câu theo độ khó (Dễ 4 / Thường 6 / Khó 8), trả lời đúng đến mức vượt ải (3 / 5 / 7) là hoàn thành'],
     en: [
       'A fraction is given',
@@ -9694,6 +9746,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '比较它们的大小，选出正确的 < 、= 或 >',
       '普通档：一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['तराजू के दोनों पलड़ों पर एक-एक गणितीय व्यंजक होता है', 'उनकी तुलना करके सही <, = या > चुनें', 'सामान्य स्तर: कुल 8 प्रश्न, 6 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     vi: ['Hai bên cân mỗi bên là một phép tính | So sánh giá trị của chúng, chọn đúng dấu <, = hoặc > | Mức thường: tổng cộng 8 câu, trả lời đúng từ 6 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     en: [
       'Each side of the balance holds an expression',
@@ -9752,6 +9805,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '求乘积 C 的指定元素 —— A 的那一行和 B 的那一列会高亮出来',
       '限时内答对 8 题算通关（时限随难度变化）；时间归零就失败'
     ],
+    hi: ['दो 2×2 मैट्रिक्स A और B दिए जाते हैं', 'गुणनफल C का निर्दिष्ट अवयव निकालें — A की पंक्ति और B का स्तंभ हाइलाइट होगा', 'निर्धारित समय में 8 प्रश्न सही करने पर पास (समय सीमा कठिनाई के अनुसार बदलती है); समय समाप्त होने पर असफल'],
     vi: ['Cho hai ma trận 2×2 A và B | Tìm phần tử chỉ định của tích C — hàng của A và cột của B sẽ được tô sáng | Trong thời gian giới hạn trả lời đúng 8 câu là vượt ải (thời gian thay đổi theo độ khó); hết giờ là thất bại'],
     en: [
       'Two 2×2 matrices A and B are shown',
@@ -9810,6 +9864,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '左边点一个、右边点一个，配对正确就锁定',
       '限时内完成 3 块题板（每块 3 对）算通关（时限随难度变化）'
     ],
+    hi: ['बाईं ओर 3 \'A × B\' व्यंजक, नीचे 3 अव्यवस्थित गुणनफल मैट्रिक्स', 'बाईं ओर एक और दाईं ओर एक चुनें, सही मिलान होने पर लॉक हो जाता है', 'निर्धारित समय में 3 बोर्ड (प्रत्येक में 3 जोड़े) पूरे करने पर पास (समय सीमा कठिनाई के अनुसार बदलती है)'],
     vi: ['Bên trái có 3 phép tính A × B, bên dưới có 3 ma trận tích bị xáo trộn thứ tự | Chọn một bên trái, một bên phải, ghép đúng thì khóa lại | Hoàn thành 3 bảng (mỗi bảng 3 cặp) trong thời gian giới hạn là vượt ải (thời gian thay đổi theo độ khó)'],
     en: [
       'Three “A × B” expressions sit on the left, three shuffled product matrices below',
@@ -9868,6 +9923,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每一行的第三个数，都是由前两个按同一个规律算出来的',
       '找出这个规律，补上缺的那格；限时内答对 8 题算通关（时限随难度变化）'
     ],
+    hi: ['एक 3×3 संख्या तालिका, जिसमें एक कोशिका खाली है', 'प्रत्येक पंक्ति की तीसरी संख्या, पहली दो से एक ही नियम से बनती है', 'वह नियम खोजें और खाली जगह भरें; निर्धारित समय में 8 प्रश्न सही करने पर पास (समय सीमा कठिनाई के अनुसार बदलती है)'],
     vi: ['Một bảng số 3×3, trong đó một ô bị khuyết | Số thứ ba của mỗi hàng được tính từ hai số đầu theo cùng một quy luật | Tìm ra quy luật đó, điền vào ô còn thiếu; trả lời đúng 8 câu trong thời gian giới hạn là vượt ải (thời gian thay đổi theo độ khó)'],
     tr: ['3x3 bir sayı matrisi, bir hücresi boş bırakılmış | Her satırdaki üçüncü sayı, ilk iki sayıdan aynı kurala göre hesaplanır | Bu kuralı bulup eksik hücreyi doldur; süre içinde 8 soru doğru cevaplarsan geçersin (süre zorluğa göre değişir)', 'modüler saat aritmetiği: Saat yüzü bir noktayı gösteriyor | İleri veya geri belirli saatler kaydır, sonucun hangi saat noktasına denk geldiğini seç (mod 12\'ye göre) | Yeterince soru doğru cevaplarsan geçersin (soru sayısı ve süre zorluğa göre değişir); süre sıfırlanırsa başarısız olursun', 'sayı eşleştirme: Hedef sayı n, tahtada 1\'den n\'ye kadar her sayı iki kez görünür | Her seferinde iki hücre seç, toplamları n ise bir çift çıkarılır ve bu hücreler geçersiz olur | Tüm eşleştirmeleri bulursan geçersin; 3 kez yanlış seçim yaparsan başarısız olursun'],
     en: [
@@ -9927,6 +9983,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '往前或往后拨若干小时，选出最后落在哪个钟点上（按模 12 算）',
       '答对足够多题即通关（题数与时限随难度变化）；时间归零就失败'
     ],
+    hi: ['घड़ी का मुख किसी समय की ओर इशारा करता है', 'कुछ घंटे आगे या पीछे बढ़ाएँ, और बताएँ कि अंत में कौन सा समय होगा (मॉड्यूलो 12)', 'पर्याप्त प्रश्न सही करने पर पास (प्रश्नों की संख्या और समय सीमा कठिनाई के अनुसार बदलती है); समय समाप्त होने पर असफल'],
     vi: ['Mặt đồng hồ chỉ một thời điểm nào đó | Quay tiến hoặc lùi một số giờ nhất định, chọn xem cuối cùng kim chỉ vào số nào (tính theo mod 12) | Trả lời đúng đủ số câu là vượt ải (số câu và thời gian thay đổi theo độ khó); hết giờ là thất bại'],
     en: [
       'A clock face points at some hour',
@@ -9985,6 +10042,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次只能走到上下左右相邻、并且数值恰好 +1 的格子（满 8 就归 0）',
       '把整条路走出来；走满 6 格算通关，踩错 3 次就失败'
     ],
+    hi: ['5×5 के ग्रिड में एक रास्ता छिपा है, शुरुआती बिंदु पहले से दिया गया है', 'हर बार केवल ऊपर-नीचे-बाएँ-दाएँ पड़ोसी और ठीक +1 मान वाले खाने पर जा सकते हैं (8 पूरा होने पर 0 पर लौटें)', 'पूरा रास्ता निकालें; 6 खाने पूरे करने पर पास, 3 बार गलती करने पर फेल'],
     id: ['Di dalam kotak 5×5 tersembunyi sebuah jalan, titik awal sudah diberikan', 'Setiap langkah hanya bisa ke kotak atas-bawah-kiri-kanan yang bersebelahan, dan nilainya harus tepat +1 (jika sudah 8 kembali ke 0)', 'Telusuri seluruh jalan; mencapai 6 kotak dianggap menang, salah langkah 3 kali dianggap gagal'],
     vi: ['Trong lưới 5×5 có giấu một con đường, điểm xuất phát đã cho | Mỗi bước chỉ được đi đến ô liền kề trên dưới trái phải và có giá trị đúng bằng +1 (khi đủ 8 thì quay về 0) | Đi hết toàn bộ con đường; đi đủ 6 ô là vượt ải, bước sai 3 lần là thất bại'],
     tr: ['5×5\'lik ızgaranın içinde bir yol gizli, başlangıç noktası zaten verilmiş', 'Her seferinde yalnızca yukarı, aşağı, sol ve sağdaki komşu hücrelere ve değeri tam olarak +1 olan hücrelere gidebilirsiniz (8’e ulaşınca 0’a döner).', 'Tüm yolu yürü; 6 kareyi tamamla, 3 kez yanlış yaparsan başarısız olursun.'],
@@ -10045,6 +10103,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次点两块，只要两块之和 = n 就拆出一组，这两块随即作废',
       '把所有拆法找齐算通关；点错 3 次就失败'
     ],
+    hi: ['लक्ष्य संख्या n है, बोर्ड पर 1 से n तक हर संख्या दो बार आती है', 'हर बार दो खाने चुनें, यदि दोनों का योग = n हो तो एक जोड़ी हट जाती है, ये दोनों खाने तुरंत अमान्य हो जाते हैं', 'सभी जोड़ियाँ ढूँढने पर पास; 3 बार गलती करने पर फेल'],
     id: ['Angka target adalah n, di papan setiap angka dari 1 sampai n muncul dua kali', 'Setiap kali klik dua kotak, jika jumlah keduanya = n maka satu pasang terpecahkan, kedua kotak itu langsung hangus', 'Temukan semua pasangan untuk menang; salah klik 3 kali dianggap gagal'],
     vi: ['Số mục tiêu là n, trên bàn cờ mỗi số từ 1 đến n xuất hiện hai lần | Mỗi lần chọn hai ô, nếu tổng của chúng bằng n thì tách thành một cặp, hai ô đó lập tức bị loại | Tìm hết tất cả các cặp là vượt ải; chọn sai 3 lần là thất bại'],
     en: [
@@ -10104,6 +10163,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 1 出发，每次前进 k 格（数到 9 就回到 1），按这个规律依次点格子',
       '9 格全部按顺序点亮算通关；点错 3 次就失败'
     ],
+    hi: ['3×3 के खाने 1 से 9 तक क्रमांकित हैं', '1 से शुरू करके, हर बार k खाने आगे बढ़ें (9 पर पहुँचकर 1 पर लौटें), इसी क्रम से खाने चुनें', 'सभी 9 खाने क्रम से चमकाने पर पास; 3 बार गलती करने पर फेल'],
     id: ['Kotak 3×3 diberi nomor 1 sampai 9', 'Mulai dari 1, setiap langkah maju k kotak (jika hitung sampai 9 kembali ke 1), ikuti pola ini untuk mengklik kotak secara berurutan', 'Semua 9 kotak menyala berurutan dianggap menang; salah klik 3 kali dianggap gagal'],
     vi: ['Lưới 3×3 được đánh số từ 1 đến 9 | Bắt đầu từ số 1, mỗi lần tiến k ô (đếm đến 9 thì quay về 1), theo quy luật này lần lượt chọn các ô | Chọn đủ 9 ô theo đúng thứ tự là vượt ải; chọn sai 3 lần là thất bại'],
     en: [
@@ -10163,6 +10223,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 4 个选项里算出折后价',
       '普通档：一共 6 件商品，答对 5 件以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['स्क्रीन पर एक वस्तु का मूल मूल्य और छूट', '4 विकल्पों में से छूट के बाद का मूल्य निकालें', 'सामान्य स्तर: कुल 6 वस्तुएँ, 5 या अधिक सही करने पर पास; प्रश्न संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Di layar ada harga asli dan diskon suatu barang', 'Hitung harga setelah diskon dari 4 pilihan', 'Level biasa: total 6 barang, menjawab benar 5 atau lebih dianggap menang; jumlah soal dan garis menang berubah sesuai kesulitan'],
     vi: ['Trên màn hình hiển thị giá gốc và mức giảm giá của một món hàng | Tính giá sau khi giảm từ 4 lựa chọn | Mức thường: tổng cộng 6 món hàng, trả lời đúng từ 5 món trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     en: [
@@ -10222,6 +10283,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次都选能整除它的质数，拆到底',
       '普通档：5 棵质因数树里拆对 4 棵算通关；题数与通关线随难度变化'
     ],
+    hi: ['स्क्रीन पर एक भाज्य संख्या है, उसे पूरी तरह अभाज्य गुणनखंडों में तोड़ना है', 'हर बार ऐसी अभाज्य संख्या चुनें जो उसे पूरा विभाजित करे, अंत तक तोड़ें', 'सामान्य स्तर: 5 अभाज्य गुणनखंड वृक्षों में से 4 सही करने पर पास; प्रश्न संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Di layar ada bilangan komposit, harus dipecah terus menjadi faktor prima', 'Setiap kali pilih bilangan prima yang bisa membaginya, pecah sampai habis', 'Level biasa: dari 5 pohon faktor prima, memecah benar 4 dianggap menang; jumlah soal dan garis menang berubah sesuai kesulitan'],
     vi: ['Trên màn hình hiển thị một hợp số, cần phân tích nó thành các thừa số nguyên tố | Mỗi lần chọn một số nguyên tố chia hết cho nó, phân tích đến cùng | Mức thường: trong 5 cây thừa số nguyên tố, phân tích đúng 4 cây là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     tr: ['Ekranda bir bileşik sayı var, onu asal çarpanlarına kadar parçala', 'Her seferinde onu bölebilen bir asal sayı seç, sonuna kadar böl', 'Normal seviye: 5 asal çarpan ağacından 4\'ünü doğru parçalarsan geçersin; soru sayısı ve geçme sınırı zorluğa göre değişir'],
@@ -10282,6 +10344,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '比如 7 和 11 之间隔 4',
       '普通档：一共 10 题，答对 7 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['दो क्रमागत अभाज्य संख्याओं के बीच का अंतर खोजें', 'जैसे 7 और 11 के बीच 4 का अंतर है', 'सामान्य स्तर: कुल 10 प्रश्न, 7 या अधिक सही करने पर पास; प्रश्न संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Temukan selisih antara dua bilangan prima yang berurutan', 'Contoh: antara 7 dan 11 selisihnya 4', 'Level biasa: total 10 soal, menjawab benar 7 atau lebih dianggap menang; jumlah soal dan garis menang berubah sesuai kesulitan'],
     vi: ['Tìm hiệu giữa hai số nguyên tố liên tiếp | Ví dụ: giữa 7 và 11 cách nhau 4 | Mức thường: tổng cộng 10 câu, trả lời đúng từ 7 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     en: [
@@ -10341,6 +10404,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把里面所有素数都点掉，注意别误点合数',
       '猎到 2 关即通关（关数随难度变化：2 / 3 / 4 关）'
     ],
+    hi: ['एक 5×5 की संख्या पंक्ति है', 'इसमें से सभी अभाज्य संख्याएँ चुनें, ध्यान रखें कि भाज्य संख्या गलती से न चुनें', '2 स्तर पार करने पर पास (स्तर संख्या कठिनाई के अनुसार बदलती है: 2 / 3 / 4 स्तर)'],
     id: ['Sebuah susunan angka 5×5', 'Klik semua bilangan prima di dalamnya, hati-hati jangan salah klik bilangan komposit', 'Berburu 2 level dianggap menang (jumlah level berubah sesuai kesulitan: 2 / 3 / 4 level)'],
     vi: ['Một bảng số 5×5 | Chọn hết tất cả các số nguyên tố trong đó, cẩn thận đừng chọn nhầm hợp số | Vượt qua 2 màn là hoàn thành (số màn thay đổi theo độ khó: 2 / 3 / 4 màn)'],
     tr: ['5×5\'lik bir sayı matrisi', 'İçindeki tüm asal sayılara tıkla, bileşik sayılara yanlışlıkla dokunma', '2 seviyeyi avla ve geç (seviye sayısı zorluğa göre değişir: 2 / 3 / 4 seviye)'],
@@ -10401,6 +10465,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按题目要求凑出三条边的长度',
       '关数按难度（简单 4 / 普通 6 / 困难 8），解出到通关线（3 / 5 / 7）算通关'
     ],
+    hi: ['एक पाइथागोरस त्रिक बनाना है (तीन भुजाएँ जहाँ a² + b² = c²)', 'प्रश्न के अनुसार तीनों भुजाओं की लंबाई मिलाएँ', 'स्तर कठिनाई के अनुसार (सरल 4 / सामान्य 6 / कठिन 8), पास सीमा तक हल करें (3 / 5 / 7) तो पास'],
     id: ['Harus menyusun satu tripel Pythagoras (tiga sisi memenuhi a² + b² = c²)', 'Sesuai permintaan soal, susun panjang ketiga sisi', 'Jumlah level sesuai kesulitan (mudah 4 / biasa 6 / sulit 8), selesaikan sampai garis menang (3 / 5 / 7) dianggap menang'],
     vi: ['Cần tạo ra một bộ ba số Pythagore (ba cạnh thỏa mãn a² + b² = c²) | Theo yêu cầu đề bài, ghép ra độ dài ba cạnh | Số màn theo độ khó (Dễ 4 / Thường 6 / Khó 8), giải đúng đến mức vượt ải (3 / 5 / 7) là hoàn thành'],
     tr: ['Pisagor üçlüsü oluştur (üç kenar a² + b² = c² şartını sağlasın)', 'Soruda istenene göre üç kenarın uzunluğunu tamamla', 'Bölümler zorluğa göre (Kolay 4 / Normal 6 / Zor 8), çözüm sayısı geçiş çizgisine (3 / 5 / 7) ulaşınca bölüm geçilir'],
@@ -10461,6 +10526,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要把 n 里所有平方因子都提出来',
       '普通档：一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['किसी मूल √n को a√b के रूप में बदलें', 'n के सभी वर्ग गुणनखंड बाहर निकालें', 'सामान्य स्तर: कुल 8 प्रश्न, 6 से अधिक सही होने पर पास; प्रश्न संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Mengubah bentuk akar √n menjadi a√b', 'Semua faktor kuadrat dalam n harus dikeluarkan', 'Level normal: total 8 soal, menjawab benar 6 soal atau lebih dianggap lulus; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Biến đổi một căn thức √n thành dạng a√b | Cần đưa tất cả các thừa số chính phương trong n ra ngoài | Mức thường: tổng cộng 8 câu, trả lời đúng từ 6 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     tr: ['√n ifadesini a√b biçimine dönüştür | n içindeki tüm kare çarpanları dışarı çıkar | Normal seviye: toplam 8 soru, 6 veya daha fazla doğru cevap geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir'],
@@ -10521,6 +10587,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算出结果，或者选出正确的罗马数字答案',
       '普通档：一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['स्क्रीन पर रोमन अंकों में समीकरण है', 'परिणाम निकालें, या सही रोमन अंक वाला उत्तर चुनें', 'सामान्य स्तर: कुल 8 प्रश्न, 6 से अधिक सही होने पर पास; प्रश्न संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Di layar terdapat operasi hitung yang ditulis dengan angka Romawi', 'Hitung hasilnya, atau pilih jawaban angka Romawi yang benar', 'Level normal: total 8 soal, menjawab benar 6 soal atau lebih dianggap lulus; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Trên màn hình hiển thị một phép tính viết bằng số La Mã | Tính ra kết quả, hoặc chọn đáp án số La Mã đúng | Mức thường: tổng cộng 8 câu, trả lời đúng từ 6 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     tr: ['Ekranda Roma rakamlarıyla yazılmış işlem var | Sonucu hesapla ya da doğru Roma rakamı cevabı seç | Normal seviye: toplam 8 soru, 6 veya daha fazla doğru yaparsan geçersin; soru sayısı ve geçme sınırı zorluğa göre değişir'],
@@ -10581,6 +10648,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '找出它们背后的规律，推出第六项',
       '题数随难度变化（普通 8 题），答对约七成算通关'
     ],
+    hi: ['स्क्रीन पर पहले पाँच पद एक पंक्ति में हैं', 'उनके पीछे का नियम खोजें और छठा पद निकालें', 'प्रश्न संख्या कठिनाई के अनुसार बदलती है (सामान्य 8 प्रश्न), लगभग 70% सही होने पर पास'],
     id: ['Lima suku pertama di layar tersusun dalam satu baris', 'Temukan pola di baliknya, lalu tentukan suku keenam', 'Jumlah soal berubah sesuai tingkat kesulitan (normal 8 soal), menjawab benar sekitar tujuh puluh persen dianggap lulus'],
     vi: ['Trên màn hình hiển thị năm số hạng đầu tiên thành một dãy | Tìm ra quy luật đằng sau chúng, suy ra số hạng thứ sáu | Số câu thay đổi theo độ khó (thường 8 câu), trả lời đúng khoảng bảy phần mười là vượt ải'],
     tr: ['Ekrandaki ilk beş terim bir sıra hâlinde dizilidir', 'Arkalarındaki kuralı bulup altıncı terimi çıkarın', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', 'Yaklaşık %70 doğru cevap verirseniz bölümü geçersiniz'],
@@ -10641,6 +10709,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 4 个候选里选出下一项（规律是等差或等比）',
       '堆满 8 层算通关；错 3 次就失败'
     ],
+    hi: ['स्क्रीन पर पहले से बनी श्रेणी दिखाई गई है', '4 विकल्पों में से अगला पद चुनें (नियम समांतर या गुणोत्तर है)', '8 स्तर भरने पर पास; 3 गलतियों पर असफल'],
     id: ['Layar menampilkan barisan bilangan yang sudah tersusun', 'Pilih suku berikutnya dari 4 pilihan (polanya aritmetika atau geometri)', 'Mengisi penuh 8 lapis dianggap lulus; salah 3 kali langsung gagal'],
     vi: ['Trên màn hình hiển thị dãy số đã được xếp sẵn | Chọn số hạng tiếp theo từ 4 lựa chọn (quy luật là cấp số cộng hoặc cấp số nhân) | Xếp đủ 8 tầng là vượt ải; sai 3 lần là thất bại'],
     tr: ['Ekranda dizilmiş sayı dizisi gösterilir | 4 adaydan bir sonraki terimi seç (kural aritmetik veya geometrik) | 8 katmanı doldurursan başarılı olursun; 3 kez yanlış yaparsan başarısız olursun'],
@@ -10701,6 +10770,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断这个数字落在哪个区域：只在 A、只在 B、都在、都不在',
       '普通档：一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['समुच्चय A, B और एक संख्या दी गई है', 'पता करें कि संख्या किस क्षेत्र में है: केवल A में, केवल B में, दोनों में, या किसी में नहीं', 'सामान्य स्तर: कुल 8 प्रश्न, 6 से अधिक सही होने पर पास; प्रश्न संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Diberikan himpunan A, B, dan sebuah angka', 'Tentukan angka tersebut berada di daerah mana: hanya di A, hanya di B, di keduanya, atau tidak di keduanya', 'Level normal: total 8 soal, menjawab benar 6 soal atau lebih dianggap lulus; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Cho tập hợp A, B và một số | Xác định số đó nằm trong vùng nào: chỉ trong A, chỉ trong B, trong cả hai, không trong cả hai | Mức thường: tổng cộng 8 câu, trả lời đúng từ 6 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     tr: ['A ve B kümeleri ve bir sayı verilir | Bu sayının hangi bölgede olduğunu belirle: yalnızca A, yalnızca B, her ikisi, hiçbiri | Normal seviye: toplam 8 soru, 6 veya daha fazla doğru cevap geçmeyi sağlar; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
@@ -10761,6 +10831,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '自下而上把金字塔填满 —— 每个格子是它下面相邻两数之和',
       '6 格全部填对算通关；错 3 次就失败'
     ],
+    hi: ['नीचे की 4 संख्याएँ दी गई हैं', 'नीचे से ऊपर पिरामिड भरें — हर कोष्ठक उसके नीचे के दो पड़ोसी कोष्ठकों का योग है', 'सभी 6 कोष्ठक सही भरने पर पास; 3 गलतियों पर असफल'],
     id: ['4 angka di lapisan bawah sudah diberikan', 'Isi piramida dari bawah ke atas — setiap kotak adalah jumlah dari dua kotak yang bersebelahan di bawahnya', 'Semua 6 kotak terisi benar dianggap lulus; salah 3 kali langsung gagal'],
     vi: ['Bốn số ở tầng dưới cùng đã được cho | Từ dưới lên trên điền đầy kim tự tháp — mỗi ô là tổng của hai ô liền kề bên dưới nó | Điền đúng cả 6 ô là vượt ải; sai 3 lần là thất bại'],
     tr: ['Alttaki 4 sayı verilmiştir', 'Piramidi aşağıdan yukarıya doldurun — her hücre, altındaki iki komşu sayının toplamıdır', '6 hücrenin tamamı doğru doldurulursa tur geçilir; 3 kez yanlış yapılırsa başarısız olunur'],
@@ -10821,6 +10892,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点两块相加正好是 10 的牌，把它们消掉',
       '限时内全部消完算通关（时限随难度变化）；时间到还剩牌就失败'
     ],
+    hi: ['4×5 की संख्या ग्रिड', 'दो टाइलें चुनें जिनका योग ठीक 10 हो, उन्हें हटाएँ', 'समय सीमा के भीतर सभी हटाने पर पास (समय कठिनाई के अनुसार बदलता है); समय समाप्त होने पर शेष टाइलें रहने पर असफल'],
     id: ['Grid angka 4×5', 'Ketuk dua kartu yang jumlahnya tepat 10 untuk menghilangkannya', 'Menghilangkan semua kartu dalam batas waktu dianggap lulus (batas waktu berubah sesuai tingkat kesulitan); jika waktu habis dan masih ada kartu, dianggap gagal'],
     vi: ['Lưới số 4×5 | Chọn hai quân bài có tổng đúng bằng 10 để loại bỏ chúng | Trong thời gian giới hạn loại hết tất cả là vượt ải (thời gian thay đổi theo độ khó); hết giờ mà còn bài là thất bại'],
     tr: ['4×5 sayı ızgarası', 'Toplamı tam olarak 10 olan iki taşa dokun, onları yok et', 'Süre dolmadan hepsini yok edersen geçersin (süre zorluğa göre değişir); süre bitince taş kalırsa başarısız olursun'],
@@ -10881,6 +10953,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 4 个选项里选出换算后的正确结果',
       '普通档：一共 10 题，答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['एक मान इकाई के साथ दिया गया है', '4 विकल्पों में से सही रूपांतरण परिणाम चुनें', 'सामान्य स्तर: कुल 10 प्रश्न, 8 से अधिक सही होने पर पास; प्रश्न संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Diberikan nilai dengan satuan', 'Pilih hasil konversi yang benar dari 4 pilihan', 'Level normal: total 10 soal, menjawab benar 8 soal atau lebih dianggap lulus; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Cho một giá trị kèm đơn vị | Chọn kết quả quy đổi đúng từ 4 lựa chọn | Mức thường: tổng cộng 10 câu, trả lời đúng từ 8 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     tr: ['Birimli bir değer verilir', '4 seçenek arasından dönüştürülmüş doğru sonucu seç', 'Normal seviye: toplam 10 soru, 8\'den fazla doğru cevap geçiş sayılır; soru sayısı ve geçiş çizgisi zorluğa göre değişir'],
@@ -10941,6 +11014,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算出它们的点积',
       '普通档：从 4 个选项里选；一共 8 题，答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['दो वेक्टर दिए गए हैं (2-आयामी या 3-आयामी)', 'उनका डॉट प्रोडक्ट निकालें', 'सामान्य स्तर: 4 विकल्पों में से चुनें; कुल 8 प्रश्न, 6 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास लाइन कठिनाई के अनुसार बदलती है'],
     id: ['Berikan dua vektor (2 dimensi atau 3 dimensi)', 'Hitung perkalian titiknya', 'Level normal: pilih dari 4 opsi; total 8 soal, menjawab benar 6 soal atau lebih dianggap lulus; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan', 'Level normal: pilih dari 4 opsi; total 8 soal, menjawab benar 6 soal atau lebih dianggap lulus; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Cho hai vectơ (2 chiều hoặc 3 chiều) | Tính tích vô hướng của chúng | Mức thường: chọn từ 4 lựa chọn; tổng cộng 8 câu, trả lời đúng từ 6 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     tr: ['İki vektör verilir (2 veya 3 boyutlu)', 'Nokta çarpımlarını hesapla', 'Normal seviye: 4 seçenekten seç; toplam 8 soru, 6 veya daha fazla doğru yaparsan geçersin; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
@@ -11001,6 +11075,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按方向键走「向量 (dx, dy)」那么多步，把点走进目标格里',
       '5 个向量全部对齐算通关；某一回合步数用尽还没对齐就失败'
     ],
+    hi: ['ग्रिड पर शुरुआत और लक्ष्य कोशिका दी गई है', 'तीर कुंजियों से \'वेक्टर (dx, dy)\' के अनुसार कदम बढ़ाएं, बिंदु को लक्ष्य कोशिका में ले जाएं', '5 वेक्टर सभी संरेखित होने पर पास; किसी चरण में कदम खत्म होने से पहले संरेखित न होने पर असफल'],
     id: ['Pada grid diberikan titik awal dan kotak tujuan', 'Tekan tombol arah untuk bergerak sesuai vektor (dx, dy) sebanyak langkah tersebut, bawa titik ke dalam kotak tujuan', '5 vektor semuanya sejajar dianggap lulus; jika pada suatu ronde langkah habis dan belum sejajar maka gagal'],
     vi: ['Trên lưới cho điểm xuất phát và ô đích | Dùng phím mũi tên đi theo vectơ (dx, dy) số bước đó, đưa điểm vào ô đích | Cả 5 vectơ đều khớp là vượt ải; nếu một lượt nào đó hết số bước mà chưa khớp là thất bại'],
     tr: ['Izgara üzerinde başlangıç ve hedef kare verilir', 'Ok tuşlarıyla «vektör (dx, dy)» kadar adım atılır, nokta hedef kareye getirilir', '5 vektörün tamamı hizalanırsa tur geçilir; bir turda adımlar bitip hizalanamazsa kaybedilir'],
@@ -11061,6 +11136,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算出 a ± b，从四个候选里选出正确的分量',
       '题数随难度变化（普通 8 题），拿到 600 分以上算通关'
     ],
+    hi: ['दो समतल वेक्टर दिए गए हैं', 'a ± b निकालें, चार विकल्पों में से सही घटक चुनें', 'प्रश्नों की संख्या कठिनाई के अनुसार बदलती है (सामान्य 8 प्रश्न), 600 से अधिक अंक पाने पर पास'],
     id: ['Berikan dua vektor bidang', 'Hitung a ± b, pilih komponen yang benar dari empat kandidat', 'Jumlah soal berubah sesuai tingkat kesulitan (normal 8 soal), mendapat skor di atas 600 dianggap lulus'],
     vi: ['Cho hai vectơ trong mặt phẳng | Tính a ± b, chọn thành phần đúng từ bốn lựa chọn | Số câu thay đổi theo độ khó (thường 8 câu), đạt trên 600 điểm là vượt ải'],
     tr: ['İki düzlem vektörü verilir | a ± b\'yi hesapla, dört seçenekten doğru bileşenleri seç | soru sayısı zorluğa göre değişir (normal 8 soru) | 600 puan üzeri alırsan turu geçersin'],
@@ -11121,6 +11197,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把每个数字点进它该在的区域',
       '6 个数字全部归位、且答错不超过 3 次算通关'
     ],
+    hi: ['दो सेट: A 3 के गुणक हैं, B सम संख्याएँ हैं', 'हर संख्या को उसके सही क्षेत्र में रखें', '6 संख्याएँ सही जगह पर और 3 से अधिक गलत न होने पर पास'],
     id: ['Dua himpunan: A adalah kelipatan 3, B adalah bilangan genap', 'Klik setiap angka ke area yang seharusnya', '6 angka semuanya ditempatkan dengan benar, dan salah menjawab tidak lebih dari 3 kali dianggap lulus'],
     vi: ['Hai tập hợp: A là bội số của 3, B là số chẵn', 'Chấm từng số vào đúng vùng của nó', 'Hoàn thành khi cả 6 số được đặt đúng chỗ và trả lời sai không quá 3 lần'],
     tr: ['A kümesi: 3’ün katları, B kümesi: çift sayılar', 'Her sayıyı ait olduğu bölgeye tıkla', '6 sayının tamamı doğru yerleşmeli ve en fazla 3 yanlış hakkın var', 'Başarıyla tamamlamak için bu koşulları sağla'],
@@ -11181,6 +11258,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从四个词里挑出跟它成对的那个（联想关系，比如「笔」对「纸」）',
       '题数随难度变化（普通 8 题），拿到 600 分以上算通关'
     ],
+    hi: ['स्क्रीन पर एक शब्द दिखता है', 'चार शब्दों में से उसका जोड़ा चुनें (संबंध, जैसे \'कलम\' का \'कागज\')', 'प्रश्नों की संख्या कठिनाई के अनुसार बदलती है (सामान्य 8 प्रश्न), 600 से अधिक अंक पाने पर पास'],
     id: ['Layar menampilkan sebuah kata', 'Pilih dari empat kata yang berpasangan dengannya (hubungan asosiasi, misalnya \'pena\' dengan \'kertas\')', 'Jumlah soal berubah sesuai tingkat kesulitan (normal 8 soal), mendapat skor di atas 600 dianggap lulus'],
     vi: ['Màn hình hiện ra một từ', 'Chọn từ đi cùng cặp với nó trong bốn từ (quan hệ liên tưởng, ví dụ \'bút\' với \'giấy\')', 'Số câu thay đổi theo độ khó (thường là 8 câu), đạt trên 600 điểm là qua màn'],
     tr: ['Ekranda bir kelime görünür', 'Dört kelime arasından onunla eşleşeni seç (çağrışım ilişkisi, örn. «kalem» → «kâğıt»)', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', '600 puan üzeri alırsan turu geçersin'],
@@ -11241,6 +11319,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '其中有一个是数字，你要找出它是几',
       '普通档：5 轮里答对 4 轮以上算通关，每一轮间隔会再快 40ms；题数与通关线随难度变化'
     ],
+    hi: ['एक के बाद एक अक्षर तेज़ी से दिखते हैं', 'उनमें से एक संख्या है, उसे पहचानें', 'सामान्य स्तर: 5 राउंड में 4 से अधिक सही होने पर पास, हर राउंड का अंतराल 40ms और तेज़; प्रश्नों की संख्या और पास लाइन कठिनाई के अनुसार बदलती है'],
     id: ['Serangkaian karakter lewat cepat satu per satu', 'Salah satunya adalah angka, Anda harus menemukan angka tersebut', 'Level normal: dalam 5 ronde menjawab benar 4 ronde atau lebih dianggap lulus, setiap ronde intervalnya lebih cepat 40ms; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Một chuỗi ký tự lướt qua nhanh từng cái một', 'Trong đó có một chữ số, bạn phải tìm ra nó là số mấy', 'Mức thường: trả lời đúng 4/5 lượt trở lên là qua, mỗi lượt khoảng cách nhanh hơn 40ms; số câu và ngưỡng qua thay đổi theo độ khó'],
     tr: ['Bir karakter dizisi hızlıca art arda geçer', 'içlerinden biri sayıdır, hangisi olduğunu bulman gerekir', 'normal seviye: 5 turda 4 veya daha fazla doğru cevap = geçme, her tur arası 40ms daha hızlı olur', 'soru sayısı ve geçme çizgisi zorluğa göre değişir'],
@@ -11301,6 +11380,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '闪完之后点出那张重复的牌',
       '普通档：8 轮里答对 6 轮以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['8 पत्ते तेज़ी से दिखते हैं, उनमें से एक दो बार आता है', 'दिखने के बाद उस दोहराए गए पत्ते को चुनें', 'सामान्य स्तर: 8 राउंड में 6 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास लाइन कठिनाई के अनुसार बदलती है'],
     id: ['8 kartu lewat cepat sekali, salah satunya muncul dua kali', 'Setelah lewat, klik kartu yang berulang tersebut', 'Level normal: dalam 8 ronde menjawab benar 6 ronde atau lebih dianggap lulus; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['8 lá bài lướt qua nhanh một lượt, trong đó có một lá xuất hiện hai lần', 'Sau khi lướt xong, chấm vào lá bài bị lặp đó', 'Mức thường: đúng 6/8 lượt trở lên là qua; số câu và ngưỡng qua thay đổi theo độ khó'],
     tr: ['8 kart hızlıca bir kez gösterilir, içlerinden biri iki kez görünür', 'Gösterim bittikten sonra tekrar eden kartı işaretle', 'Normal seviye: 8 turda 6 veya daha fazla doğru cevap = geçme; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
@@ -11361,6 +11441,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '画面翻动后第二次呈现时，会悄悄换掉其中一格',
       '普通档：指出是哪一格被换了；6 轮答对 4 轮以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['नौ ग्रिड पहले 1.3 सेकंड के लिए दिखता है, याद रखें', 'पलटने के बाद दूसरी बार दिखने पर एक कोशिका बदल जाती है', 'सामान्य स्तर: बताएं कौन सी कोशिका बदली गई; 6 राउंड में 4 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास लाइन कठिनाई के अनुसार बदलती है'],
     id: ['Grid 3x3 pertama-tama berkedip selama 1,3 detik untuk diingat', 'Setelah tampilan dibalik dan ditampilkan kedua kalinya, satu kotak diam-diam diganti', 'Level normal: tunjukkan kotak mana yang diganti; dalam 6 ronde menjawab benar 4 ronde atau lebih dianggap lulus; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Lưới 3x3 hiện ra trong 1,3 giây để bạn ghi nhớ', 'Khi lật và hiện lại lần hai, một ô sẽ bị đổi âm thầm', 'Mức thường: chỉ ra ô nào bị đổi; đúng 4/6 lượt trở lên là qua; số câu và ngưỡng qua thay đổi theo độ khó'],
     en: [
@@ -11420,6 +11501,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '颜色和形状两个特征都要对上，不能只看其中一个',
       '连过本档关数（4 / 6 / 8 关）算通关；点错 3 次就判负'
     ],
+    hi: ['एक ऐसे क्षेत्र में लक्ष्य खोजें जहाँ रंग और आकार दोनों मिश्रित हों', 'रंग और आकार दोनों विशेषताएँ मेल खानी चाहिए, केवल एक को नहीं देख सकते', 'इस स्तर की निर्धारित संख्या (4 / 6 / 8 स्तर) पार करना जीत है; 3 बार गलत दबाने पर हार'],
     vi: ['Phải tìm mục tiêu trong một khu vực lẫn lộn cả màu sắc lẫn hình dạng', 'Cả hai đặc điểm màu và hình phải khớp, không được chỉ nhìn một trong hai', 'Qua liên tiếp số màn của cấp độ (4/6/8 màn) là qua; chấm sai 3 lần là thua'],
     tr: ['Renk ve şeklin karışık olduğu bir alanda hedefi bul | Hem renk hem şekil özelliği eşleşmeli, sadece birine bakılmaz | Bu bölümün tur sayısını (4 / 6 / 8 tur) geçmek başarıdır; 3 kez yanlış tıklama kayıp sayılır'],
     en: [
@@ -11479,6 +11561,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按同样的顺序点回来（正着点，不用倒过来）',
       '答对长度为 6 的一轮算通关；2 条命用完就判负'
     ],
+    hi: ['ब्लॉक क्रम से चमकेंगे', 'उसी क्रम में वापस दबाएँ (सीधे क्रम में, उल्टा नहीं)', 'लंबाई 6 का एक सही दौर जीत है; 2 जीवन समाप्त होने पर हार'],
     vi: ['Các khối sẽ sáng lên lần lượt', 'Chấm lại theo đúng thứ tự đó (chấm xuôi, không cần đảo ngược)', 'Qua một lượt có độ dài 6 là thắng; dùng hết 2 mạng là thua'],
     en: [
       'Blocks light up one after another',
@@ -11537,6 +11620,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '全部数完之后，再按顺序回忆每张卡的数目',
       '普通档：全对且张数到 5 算通关；2 条命用完就判负；题数与通关线随难度变化'
     ],
+    hi: ['गिनते हुए याद रखें: हर कार्ड पर कुछ पीले बिंदु हैं, पहले गिनें', 'सब गिनने के बाद, क्रम से हर कार्ड की संख्या याद करें', 'सामान्य स्तर: सब सही और कार्ड संख्या 5 तक पहुँचना जीत है; 2 जीवन समाप्त होने पर हार; प्रश्न संख्या और जीत सीमा कठिनाई के अनुसार बदलती है'],
     vi: ['Vừa đếm vừa nhớ: mỗi lá bài có một số chấm vàng, đếm trước', 'Sau khi đếm hết, nhớ lại số chấm của từng lá theo thứ tự', 'Mức thường: đúng hết và đạt 5 lá là qua; hết 2 mạng là thua; số câu và ngưỡng qua thay đổi theo độ khó'],
     en: [
       'Count and remember at once: each card holds some yellow dots — count them first',
@@ -11595,6 +11679,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '撇数不对或者字母不对都不能点',
       '限时内找齐 6 个目标算通关（时限随难度变化）；时间到就判负'
     ],
+    hi: ['काट-मिटाने का परीक्षण: एक स्क्रीन के अक्षरों में सभी \'ठीक दो छोटी पूँछ वाले d\' चिह्नित करें', 'पूँछ की संख्या गलत या अक्षर गलत होने पर न दबाएँ', 'समय सीमा के भीतर 6 लक्ष्य खोजना जीत है (समय सीमा कठिनाई के अनुसार बदलती है); समय समाप्त होने पर हार'],
     vi: ['Bài gạch bỏ: trong một màn ký tự, chấm tất cả các chữ \'d có đúng hai dấu phẩy\'', 'Nếu số dấu sai hoặc sai chữ cái thì không được chấm', 'Tìm đủ 6 mục tiêu trong thời gian giới hạn là qua (thời gian thay đổi theo độ khó); hết giờ là thua'],
     en: [
       'A cancellation test: tap every “d” carrying exactly two small marks',
@@ -11653,6 +11738,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '隔一小会儿之后，从 4 个图形里挑出刚才那个',
       '普通档：8 题答对 6 题以上算通关；错满 3 题就判负；题数与通关线随难度变化'
     ],
+    hi: ['पहले नमूना आकृति देखें', 'थोड़ी देर बाद, 4 आकृतियों में से वही चुनें', 'सामान्य स्तर: 8 प्रश्नों में 6 से अधिक सही जीत है; 3 गलत होने पर हार; प्रश्न संख्या और जीत सीमा कठिनाई के अनुसार बदलती है'],
     vi: ['Nhìn mẫu hình trước', 'Sau một lúc, chọn ra đúng hình vừa thấy trong 4 hình', 'Mức thường: đúng 6/8 câu trở lên là qua; sai đủ 3 câu là thua; số câu và ngưỡng qua thay đổi theo độ khó'],
     tr: ['Önce örnek grafiğe bir göz at.', 'Kısa bir süre sonra, 4 şeklin içinden az önceki o şekli seç.', 'Normal seviye: 8 sorudan 6 veya daha fazlasını doğru cevaplarsan geçersin; 3 soru yanlış yaparsan kaybedersin; soru sayısı ve geçme çizgisi zorluğa göre değişir.'],
     en: [
@@ -11712,6 +11798,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '哪一边出现了 🎯 就点哪一边',
       '命中 7 次以上、且误报不超过 2 次算通关（拍数随难度变化）'
     ],
+    hi: ['बाएँ और दाएँ दोनों पंक्तियों के प्रतीक एक साथ बदलते हैं', 'जिस तरफ 🎯 दिखे, उस तरफ दबाएँ', '7 से अधिक सही और 2 से अधिक गलत अलार्म नहीं होने पर जीत (ताल संख्या कठिनाई के अनुसार बदलती है)'],
     vi: ['Hai bên trái phải các ký hiệu nhảy đổi cùng lúc', 'Bên nào xuất hiện 🎯 thì chấm bên đó', 'Trúng trên 7 lần và báo nhầm không quá 2 lần là qua (số nhịp thay đổi theo độ khó)'],
     en: [
       'Two streams of symbols change at once, left and right',
@@ -11770,6 +11857,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后从选项里挑出那个「你刚才没见过」的',
       '普通档：6 轮答对 5 轮以上算通关；样例数会一轮比一轮多；题数与通关线随难度变化'
     ],
+    hi: ['पहले नमूना आकृतियों का एक समूह याद करें', 'फिर विकल्पों में से वह चुनें जो \'आपने अभी नहीं देखा\'', 'सामान्य स्तर: 6 दौर में 5 से अधिक सही जीत है; नमूना संख्या हर दौर में बढ़ती है; प्रश्न संख्या और जीत सीमा कठिनाई के अनुसार बदलती है'],
     vi: ['Nhớ một nhóm hình mẫu trước', 'Sau đó chọn ra hình \'bạn chưa từng thấy\' trong các lựa chọn', 'Mức thường: đúng 5/6 lượt trở lên là qua; số hình mẫu tăng dần theo từng lượt; số câu và ngưỡng qua thay đổi theo độ khó'],
     tr: ['Önce bir grup örnek şekli ezberle.', 'Sonra seçeneklerden "az önce görmediğin" olanı seç.', 'Normal seviye: 6 turda 5 turdan fazla doğru cevap verirsen geçersin; örnek sayısı her turda artar; soru sayısı ve geçme çizgisi zorluğa göre değişir.'],
     en: [
@@ -11829,6 +11917,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每一条都要和 N 步之前的那个比，看是否相同',
       'N = 2，20 个判断里答对 15 个以上算通关'
     ],
+    hi: ['स्थिति और अक्षर दो चैनल एक साथ चलते हैं', 'हर एक की तुलना N कदम पहले वाले से करें, देखें कि समान है या नहीं', 'N = 2, 20 निर्णयों में 15 से अधिक सही होने पर जीत'],
     vi: ['Hai kênh vị trí và chữ cái cùng chạy song song', 'Mỗi kênh phải so sánh với cái cách đó N bước trước, xem có giống không', 'N = 2, đúng trên 15/20 phán đoán là qua'],
     en: [
       'Two channels run at once — one for positions, one for letters',
@@ -12354,6 +12443,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '趁它还在的时候点中它；越往后它闪得越快',
       '幽灵总数随难度（11 / 15 / 20 只），抓到约八成算通关'
     ],
+    hi: ['4×4 के ग्रिड में भूत एक पल के लिए दिखाई देगा और गायब हो जाएगा', 'जब तक वह दिखे, उस पर क्लिक करें; आगे जितना जाएंगे, वह उतनी तेजी से चमकेगा', 'भूतों की कुल संख्या कठिनाई के अनुसार (11 / 15 / 20) होती है, लगभग 80% पकड़ने पर पास माना जाता है'],
     id: ['Di dalam kotak 4×4 akan ada hantu yang muncul sekilas lalu menghilang', 'Klik hantu itu selagi masih ada; semakin lama semakin cepat ia muncul dan menghilang', 'Jumlah hantu tergantung tingkat kesulitan (11 / 15 / 20 ekor), menangkap sekitar 80% dianggap lulus'],
     vi: ['Trong lưới 4×4 có bóng ma lóe lên rồi biến mất', 'Chấm trúng nó khi nó còn hiện; càng về sau nó lóe càng nhanh', 'Tổng số ma thay đổi theo độ khó (11/15/20 con), bắt được khoảng 80% là qua'],
     en: [
@@ -12413,6 +12503,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后逐题判断「这件东西在单子上吗」',
       '轮数随难度变化（普通 3 轮）；答对 75% 以上算通关'
     ],
+    hi: ['पहले एक खरीदारी सूची याद करें', 'फिर हर सवाल में तय करें कि \'यह चीज़ सूची में है या नहीं\'', 'राउंड की संख्या कठिनाई के अनुसार बदलती है (सामान्य 3 राउंड); 75% से अधिक सही होने पर पास'],
     id: ['Pertama hafalkan daftar belanja', 'Setelah itu jawab setiap soal: apakah barang ini ada di daftar?', 'Jumlah ronde berubah sesuai tingkat kesulitan (normal 3 ronde); menjawab benar lebih dari 75% dianggap lulus'],
     vi: ['Nhớ danh sách mua sắm trước', 'Sau đó từng câu phán đoán \'món này có trong danh sách không\'', 'Số lượt thay đổi theo độ khó (thường 3 lượt); đúng trên 75% là qua'],
     en: [
@@ -12472,6 +12563,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '凭记忆把亮过的格子全部点回来',
       '连过本档关数（3 / 4 / 5 关）算通关；错一次就判负'
     ],
+    hi: ['रंगीन कोशिकाएँ 2 सेकंड के लिए चमकेंगी और फिर बुझ जाएँगी', 'याद करके सभी चमकी हुई कोशिकाओं को वापस चुनें', 'इस स्तर की सारी पारियाँ (3 / 4 / 5) पार करने पर पास; एक गलती पर हार'],
     id: ['Kotak berwarna akan menyala selama 2 detik lalu padam', 'Dari ingatan, klik kembali semua kotak yang sempat menyala', 'Melewati semua level pada tingkat ini (3 / 4 / 5 level) dianggap lulus; salah sekali langsung kalah'],
     vi: ['Các ô màu sáng lên trong 2 giây rồi tắt', 'Dựa vào trí nhớ chấm lại tất cả các ô đã sáng', 'Qua liên tiếp số màn của cấp độ (3/4/5 màn) là qua; sai một lần là thua'],
     en: [
@@ -12531,6 +12623,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '凭记忆把它们全部点出来',
       '过 5 关算通关；点错 3 次就失败'
     ],
+    hi: ['कोशिकाओं का एक समूह एक बार चमकेगा', 'याद करके उन सभी को चुनें', '5 पारियाँ पार करने पर पास; 3 गलतियों पर हार'],
     id: ['Sekelompok kotak akan berkedip sekali', 'Dari ingatan, klik semuanya', 'Melewati 5 level dianggap lulus; salah 3 kali dianggap gagal'],
     vi: ['Một nhóm ô lóe lên một lần', 'Dựa vào trí nhớ chấm ra tất cả', 'Qua 5 màn là thắng; chấm sai 3 lần là thua'],
     en: [
@@ -12590,6 +12683,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '高亮消失后它们混进其他圆点里一起移动',
       '普通档：停下后指出刚才那几个目标；3 轮里全对 2 轮以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['कुछ बिंदु पहले हाइलाइट होंगे, वही लक्ष्य हैं जिन पर ध्यान देना है', 'हाइलाइट हटने के बाद वे दूसरे बिंदुओं में मिलकर चलते हैं', 'सामान्य स्तर: रुकने पर उन लक्ष्यों को इंगित करें; 3 राउंड में 2 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Beberapa titik akan menyala lebih dulu, itulah target yang harus diperhatikan', 'Setelah menyala hilang, titik-titik itu bercampur dengan titik lain dan bergerak bersama', 'Tingkat normal: setelah berhenti, tunjukkan target tadi; dalam 3 ronde benar 2 ronde atau lebih dianggap lulus; jumlah soal dan garis lulus berubah sesuai tingkat kesulitan'],
     vi: ['Một vài chấm tròn sẽ sáng lên trước, đó chính là mục tiêu cần theo dõi', 'Sau khi ánh sáng biến mất, chúng trộn lẫn vào các chấm tròn khác và di chuyển cùng nhau', 'Mức thường: sau khi dừng lại, chỉ ra các mục tiêu vừa nãy; trong 3 vòng, đúng từ 2 vòng trở lên là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     en: [
@@ -12649,6 +12743,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次判断：当前这个字母，和 2 步之前的那个是否相同',
       '普通档：一共 12 个试次，答对 9 个以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['अक्षर एक-एक करके आते हैं', 'हर बार तय करें: क्या यह अक्षर 2 कदम पहले वाले अक्षर के समान है', 'सामान्य स्तर: कुल 12 परीक्षण, 9 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Huruf muncul satu per satu', 'Setiap kali tentukan: apakah huruf saat ini sama dengan huruf 2 langkah sebelumnya?', 'Tingkat normal: total 12 percobaan, menjawab benar 9 atau lebih dianggap lulus; jumlah soal dan garis lulus berubah sesuai tingkat kesulitan'],
     vi: ['Các chữ cái xuất hiện lần lượt từng cái một', 'Mỗi lần phán đoán: chữ cái hiện tại có giống với chữ cái cách đó 2 bước trước hay không', 'Mức thường: tổng cộng 12 lượt thử, trả lời đúng từ 9 lượt trở lên là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     tr: ['Harfler tek tek görünür', 'Her seferinde karar ver: şu anki harf, 2 adım öncekiyle aynı mı', 'Normal seviye: toplam 12 deneme, 9 veya daha fazla doğru cevap geçmek demektir; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
@@ -12709,6 +12804,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '读完后凭记忆回答细节题（每篇 3 题）',
       '难度决定通关线：简单 4 题 / 普通 5 题 / 困难 6 题（全场可答 6 题）'
     ],
+    hi: ['एक बहुत छोटी कहानी पढ़ें', 'पढ़ने के बाद याद से विवरण के सवालों के जवाब दें (हर कहानी में 3 सवाल)', 'कठिनाई पास की सीमा तय करती है: आसान 4 / सामान्य 5 / कठिन 6 (पूरे खेल में 6 सवाल)'],
     id: ['Baca sebuah cerita pendek', 'Setelah selesai baca, jawab pertanyaan detail dari ingatan (3 soal per cerita)', 'Tingkat kesulitan menentukan garis lulus: mudah 4 soal / normal 5 soal / sulit 6 soal (total bisa menjawab 6 soal)'],
     vi: ['Đọc một câu chuyện ngắn', 'Sau khi đọc xong, dựa vào trí nhớ trả lời các câu hỏi chi tiết (mỗi bài 3 câu)', 'Độ khó quyết định mức qua ải: dễ 4 câu / thường 5 câu / khó 6 câu (cả trận có thể trả lời 6 câu)'],
     tr: ['Kısa bir hikaye oku', 'Okuduktan sonra hafızandan detay sorularını cevapla (her hikaye için 3 soru)', 'Zorluk, geçiş çizgisini belirler: Kolay 4 soru / Normal 5 soru / Zor 6 soru (toplamda 6 soru cevaplanabilir)'],
@@ -12769,6 +12865,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要认出这个「负空间」形状是哪一个',
       '关数按难度（简单 4 / 普通 6 / 困难 8），答对到通关线（3 / 5 / 7）算通关'
     ],
+    hi: ['पूरी स्क्रीन रंगीन ब्लॉकों से भरी है, लेकिन खाली हिस्सा एक आकार बनाता है', 'पहचानें कि यह \'नेगेटिव स्पेस\' आकार कौन सा है', 'पारियों की संख्या कठिनाई के अनुसार (आसान 4 / सामान्य 6 / कठिन 8), पास की सीमा (3 / 5 / 7) तक सही होने पर पास'],
     id: ['Layar penuh dengan blok warna, tetapi bagian kosong membentuk sebuah bentuk', 'Kenali bentuk ruang negatif itu yang mana', 'Jumlah level sesuai tingkat kesulitan (mudah 4 / normal 6 / sulit 8), menjawab benar sampai garis lulus (3 / 5 / 7) dianggap lulus'],
     vi: ['Màn hình đầy các khối màu, nhưng phần để trống tạo thành một hình dạng', 'Cần nhận ra hình dạng \'không gian âm\' này là hình nào', 'Số màn theo độ khó (dễ 4 / thường 6 / khó 8), trả lời đúng đến mức qua ải (3 / 5 / 7) là qua ải'],
     tr: ['Ekran tamamen renk bloklarıyla dolu, ama boş kalan kısım bir şekil oluşturuyor', 'Bu "negatif alan" şeklinin hangisi olduğunu tanıman gerekiyor', 'Zorluk seviyesine göre tur sayısı (Kolay 4 / Normal 6 / Zor 8), doğru cevapla geçiş çizgisine (3 / 5 / 7) ulaşınca tur tamamlanır'],
@@ -12829,6 +12926,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '遮罩一闪之后，其中一个偷偷换了格子',
       '普通档：指出是谁动了；8 轮答对 6 轮以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['6 खानों में 5 वस्तुएँ रखी हैं', 'झिलमिलाहट के बाद, उनमें से एक चुपके से खाना बदल देती है', 'सामान्य स्तर: बताओ किसने हिलाया; 8 राउंड में 6 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     vi: ['6 ô chứa 5 vật thể', 'Sau khi lớp che lóe lên một cái, một trong số đó lén đổi ô', 'Mức thường: chỉ ra vật nào đã di chuyển; 8 vòng trả lời đúng từ 6 vòng trở lên là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     tr: ['6 hücrede 5 nesne bulunur', 'Maske bir an parlar ve içlerinden biri gizlice yer değiştirir', 'Normal seviye: hangisinin hareket ettiğini söyle; 8 turda 6 veya daha fazla doğru cevap başarı sayılır', 'Soru sayısı ve başarı çizgisi zorluğa göre değişir'],
     en: [
@@ -12888,6 +12986,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '盒子开始两两换位，你要一直盯住它的落点',
       '普通档：8 轮里猜中 6 轮以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['पहले देखो 💎 किस डिब्बे के नीचे है', 'डिब्बे जोड़ों में बदलने लगते हैं, तुम्हें उसकी जगह पर नज़र रखनी है', 'सामान्य स्तर: 8 राउंड में 6 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     vi: ['Đầu tiên nhìn rõ 💎 nằm dưới hộp nào', 'Các hộp bắt đầu đổi chỗ từng cặp, bạn phải luôn theo dõi điểm rơi của nó', 'Mức thường: trong 8 vòng đoán đúng từ 6 vòng trở lên là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     en: [
       'First watch which box the 💎 is under',
@@ -12946,6 +13045,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '算完的每个结果都要记住',
       '题目全部结束后，按原来的顺序把这些结果回忆出来；组长度从 2 → 3 → 4 全部走通算通关'
     ],
+    hi: ['छोटे प्रश्न क्रम से आएँगे, तुम्हें एक-एक करके हल करने हैं', 'हर हल किया गया परिणाम याद रखना है', 'सभी प्रश्न खत्म होने के बाद, उन परिणामों को मूल क्रम में याद करके बताओ; समूह की लंबाई 2 → 3 → 4 तक पूरी करने पर पास'],
     vi: ['Một nhóm bài nhỏ sẽ xuất hiện theo thứ tự, bạn cần tính từng bài một', 'Phải nhớ mọi kết quả đã tính', 'Sau khi tất cả bài kết thúc, nhớ lại các kết quả này theo đúng thứ tự ban đầu; độ dài nhóm từ 2 → 3 → 4 đi hết tất cả là qua ải'],
     tr: ['Bir grup küçük soru sırayla görünecek, hepsini tek tek hesaplamalısın', 'Hesapladığın her sonucu aklında tutmalısın', 'Tüm sorular bitince, bu sonuçları aynı sırayla hatırlamalısın; grup uzunluğu 2 → 3 → 4 hepsini tamamlarsan oyunu geçersin'],
     en: [
@@ -13005,6 +13105,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '用余光辨认周边一闪而过的符号',
       '次数随难度变化（普通 14 次）；答对约七成算通关'
     ],
+    hi: ['आँखें स्क्रीन के केंद्र के ➕ पर टिकाओ, हटाओ मत', 'बगल की नज़र से चारों ओर झिलमिलाते प्रतीकों को पहचानो', 'संख्या कठिनाई के अनुसार बदलती है (सामान्य 14 बार); लगभग सत्तर प्रतिशत सही होने पर पास'],
     vi: ['Mắt nhìn chằm chằm vào ➕ ở giữa màn hình, không rời đi', 'Dùng khóe mắt nhận biết các ký hiệu lóe qua xung quanh', 'Số lần thay đổi theo độ khó (thường 14 lần); trả lời đúng khoảng bảy phần là qua ải'],
     tr: ['Gözlerini ekranın ortasındaki ➕ işaretinden ayırma | Çevrede bir an görünüp kaybolan sembolleri çevresel görüşle tanı | Deneme sayısı zorluğa göre değişir (normal 14 kez) | Yaklaşık %70 doğru cevap verirsen seviyeyi geçersin'],
     en: [
@@ -13064,6 +13165,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后会给出一个方位提示，接着目标出现',
       '普通档：尽快点目标所在的那一侧；16 次答对 12 次以上算通关（越快分越高）；题数与通关线随难度变化'
     ],
+    hi: ['पहले केंद्र के बिंदु पर नज़र टिकाओ', 'फिर दिशा का संकेत दिया जाएगा, उसके बाद लक्ष्य दिखेगा', 'सामान्य स्तर: जल्दी से लक्ष्य वाली तरफ दबाओ; 16 बार में 12 से अधिक सही होने पर पास (जितनी जल्दी, उतने अधिक अंक); प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     vi: ['Đầu tiên nhìn chằm chằm vào điểm cố định ở giữa', 'Sau đó sẽ có một gợi ý về hướng, rồi mục tiêu xuất hiện', 'Mức thường: nhanh chóng nhấn vào phía có mục tiêu; 16 lần trả lời đúng từ 12 lần trở lên là qua ải (càng nhanh điểm càng cao); số câu và mức qua ải thay đổi theo độ khó'],
     en: [
       'Fix your gaze on the centre point',
@@ -13122,6 +13224,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '一组读完，要按顺序回忆每句的关键词',
       '组长度从 2 → 3 → 4 全部走通算通关；判断错或回忆顺序错都算失败'
     ],
+    hi: ['एक-एक वाक्य पढ़ो, हर एक का तय करो कि वह सही है या नहीं', 'एक समूह पढ़ने के बाद, हर वाक्य का मुख्य शब्द क्रम से याद करके बताओ', 'समूह की लंबाई 2 → 3 → 4 तक पूरी करने पर पास; गलत निर्णय या गलत क्रम याद करना असफलता है'],
     vi: ['Đọc từng câu một, mỗi câu phán đoán xem nó có trôi chảy hay không', 'Đọc xong một nhóm, phải nhớ lại từ khóa của mỗi câu theo thứ tự', 'Độ dài nhóm từ 2 → 3 → 4 đi hết tất cả là qua ải; phán đoán sai hoặc nhớ sai thứ tự đều tính là thất bại'],
     en: [
       'Read sentences one at a time, judging whether each makes sense',
@@ -13180,6 +13283,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后给出其中一半，凭记忆点出正确的那一半',
       '题数随难度变化（普通 6 题）；答对约八成算通关'
     ],
+    hi: ['पहले इस स्तर के जोड़े याद करो (सामान्य 6 जोड़े)', 'फिर उनमें से आधे दिए जाएँगे, याद करके सही आधे पर दबाओ', 'प्रश्नों की संख्या कठिनाई के अनुसार बदलती है (सामान्य 6 प्रश्न); लगभग अस्सी प्रतिशत सही होने पर पास'],
     vi: ['Đầu tiên ghi nhớ cặp đôi của màn này (thường 6 cặp)', 'Sau đó đưa ra một nửa trong số đó, dựa vào trí nhớ nhấn đúng nửa còn lại', 'Số câu thay đổi theo độ khó (thường 6 câu); trả lời đúng khoảng tám phần là qua ải'],
     en: [
       'First memorise this round’s pairs (6 on Normal)',
@@ -13238,6 +13342,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后照同样的间隔自己敲 4 下',
       '平均间隔误差不超过 150ms 算通关'
     ],
+    hi: ['पहले 4 बार का प्रदर्शन देखो, उनके अंतराल पर ध्यान दो', 'फिर उसी अंतराल के साथ खुद 4 बार बजाओ', 'औसत अंतराल की त्रुटि 150ms से कम होने पर पास'],
     vi: ['Đầu tiên xem 4 nhịp gõ mẫu, chú ý khoảng cách giữa chúng', 'Sau đó tự gõ 4 nhịp theo cùng khoảng cách đó', 'Sai số khoảng cách trung bình không quá 150ms là qua ải'],
     en: [
       'Watch four demonstration beats and note the interval between them',
@@ -13296,6 +13401,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要回答两件事：那个数字是几？它之后有没有闪过一个「探针 ✦」？',
       '轮数随难度变化（普通 4 轮共 8 分）；拿到约 75% 分数算通关'
     ],
+    hi: ['एक तार अक्षर तेजी से गुजरता है, जिसमें एक संख्या (T1) होती है', 'दो चीजों का जवाब देना है: वह संख्या क्या है? क्या उसके बाद एक \'प्रोब ✦\' गुजरा?', 'राउंड कठिनाई के अनुसार बदलते हैं (सामान्य 4 राउंड कुल 8 अंक); लगभग 75% अंक पाने पर पास माना जाता है'],
     vi: ['Một chuỗi ký tự lóe qua nhanh, trong đó có một chữ số (T1)', 'Cần trả lời hai việc: chữ số đó là mấy? Sau nó có lóe qua một \'dấu dò ✦\' hay không?', 'Số vòng thay đổi theo độ khó (thường 4 vòng tổng 8 điểm); đạt khoảng 75% điểm là qua ải'],
     tr: ['Bir dizi karakter hızla geçer, içinde bir sayı (T1) vardır | İki şeyi cevaplamanız gerekir: o sayı kaçtı? Ardından bir "probe ✦" geçti mi? | Tur sayısı zorluğa göre değişir (normal 4 tur, toplam 8 puan); yaklaşık %75 puan almak geçmek sayılır'],
     en: [
@@ -13355,6 +13461,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '这次要按相反的顺序点回来（倒背，不是正着点）',
       '答对长度为 5 的一轮算通关；2 条命用完就判负'
     ],
+    hi: ['ब्लॉक क्रम से चमकेंगे', 'इस बार उल्टे क्रम में दबाना है (पीछे से, सीधे नहीं)', 'लंबाई 5 के एक राउंड को सही करने पर पास; 2 जीवन खत्म होने पर हार'],
     vi: ['Các khối sẽ sáng lên lần lượt', 'Lần này phải nhấn lại theo thứ tự ngược lại (đọc ngược, không phải đọc xuôi)', 'Trả lời đúng một vòng có độ dài 5 là qua ải; dùng hết 2 mạng thì tính thua'],
     tr: ['Bloklar sırayla yanar', 'Bu sefer ters sırayla tıklaman gerekir (tersten, düz değil)', '5 uzunluğunda bir turu doğru yaparsan geçersin; 2 can bitince kaybedersin'],
     en: [
@@ -13414,6 +13521,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '遮蔽之后，要把这 6 格「全部」点回来',
       '6 格完全正确算通关'
     ],
+    hi: ['4×4 के ग्रिड में 6 सेल चमकेंगे', 'छिपने के बाद, इन 6 सेल को \'सभी\' दबाना है', '6 सेल पूरी तरह सही होने पर पास'],
     vi: ['Trong lưới 4×4 sẽ sáng lên 6 ô', 'Sau khi bị che, phải nhấn lại \'tất cả\' 6 ô này', '6 ô hoàn toàn chính xác là qua ải'],
     tr: ['4×4’lük ızgarada 6 hücre yanar', 'Kapatıldıktan sonra bu 6 hücrenin “tamamını” geri işaretlemelisin', '6 hücre tamamen doğruysa bölümü geçersin'],
     en: [
@@ -13473,6 +13581,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '它们熄灭后，凭位置回忆',
       '轮数随难度变化（普通 3 轮共 9 问）；答对约 75% 算通关'
     ],
+    hi: ['3 वस्तुएं 9 सेल में रखी जाएंगी, पहले स्थान याद करें', 'वे बुझने के बाद, स्थान से याद करें', 'राउंड कठिनाई के अनुसार बदलते हैं (सामान्य 3 राउंड कुल 9 प्रश्न); लगभग 75% सही करने पर पास'],
     vi: ['3 vật thể sẽ được đặt vào 9 ô, bạn nhớ vị trí trước', 'Sau khi chúng tắt, dựa vào vị trí để nhớ lại', 'Số vòng thay đổi theo độ khó (thường 3 vòng tổng 9 câu hỏi); trả lời đúng khoảng 75% là qua ải'],
     en: [
       'Three objects are placed into nine cells — memorise where',
@@ -13531,6 +13640,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要看清当前用的是哪条规则再作答',
       '普通档：15 题答对 12 题以上、且平均反应低于 1600ms 算通关；题数与通关线随难度变化'
     ],
+    hi: ['नियम हर 3 प्रश्नों में बदलता है: \'सम/विषम\' और \'बड़ा/छोटा\' के बीच बारी-बारी से', 'वर्तमान नियम को देखकर ही उत्तर दें', 'सामान्य स्तर: 15 प्रश्नों में 12+ सही, और औसत प्रतिक्रिया 1600ms से कम होने पर पास; प्रश्न संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     vi: ['Quy tắc thay đổi mỗi 3 câu: luân phiên giữa \'xét chẵn lẻ\' và \'so sánh lớn nhỏ\'', 'Cần nhìn rõ hiện tại đang dùng quy tắc nào rồi mới trả lời', 'Mức thường: 15 câu trả lời đúng từ 12 câu trở lên, và phản ứng trung bình dưới 1600ms là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     en: [
       'The rule flips every three questions, alternating between odd-or-even and bigger-or-smaller',
@@ -13589,6 +13699,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '最后只需按顺序点出「最后 N 个」',
       '连过广度 3 → 4 → 5 三关算通关'
     ],
+    hi: ['संख्या एक के बाद एक गुजरती है, पूरे समय ध्यान रखें', 'अंत में केवल \'अंतिम N\' को क्रम से दबाना है', 'चौड़ाई 3 → 4 → 5 तीनों स्तरों को पार करने पर पास'],
     vi: ['Các con số lóe qua liên tiếp, phải theo dõi suốt quá trình', 'Cuối cùng chỉ cần nhấn theo thứ tự \'N số cuối cùng\'', 'Vượt qua độ rộng 3 → 4 → 5 cả ba màn là qua ải'],
     tr: ['Sayılar birer birer geçer, tüm süre boyunca takip et', 'Sonda sadece sırayla «son N» tanesine dokun', 'Genişlik 3 → 4 → 5 seviyelerini üst üste geçince oyunu bitir'],
     en: [
@@ -13648,6 +13759,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '照着图例把符号换成数字，一题接一题',
       '限时内答对 25 题算通关（时限随难度变化）'
     ],
+    hi: ['स्क्रीन के ऊपर एक लेजेंड है: हर प्रतीक एक संख्या से मेल खाता है', 'लेजेंड के अनुसार प्रतीकों को संख्याओं में बदलें, एक के बाद एक', 'समय सीमा में 25 प्रश्न सही करने पर पास (समय सीमा कठिनाई के अनुसार बदलती है)'],
     vi: ['Phía trên màn hình có một bảng chú giải: mỗi ký hiệu tương ứng với một con số', 'Dựa vào bảng chú giải đổi ký hiệu thành số, hết câu này đến câu khác', 'Trong thời gian giới hạn trả lời đúng 25 câu là qua ải (thời gian giới hạn thay đổi theo độ khó)'],
     tr: ['Ekranın üstünde bir lejant var: her sembol bir sayıya karşılık gelir', 'Lejanta bakarak sembolleri sayılara çevir, soru üstüne soru', 'Süre içinde 25 soruyu doğru cevaplarsan geçersin (süre zorluğa göre değişir)'],
     en: [
@@ -13707,6 +13819,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按 1→9 的顺序依次点，每轮序号都会重新打乱',
       '撑过本档轮数（2 / 3 / 4 轮）算通关；点错 3 次就失败'
     ],
+    hi: ['9 वर्गों में 1 से 9 तक की संख्याएं बेतरतीब रखी हैं', '1→9 के क्रम में दबाएं, हर राउंड में क्रम फिर से बदलता है', 'इस स्तर के राउंड (2 / 3 / 4) पार करने पर पास; 3 बार गलत दबाने पर हार'],
     vi: ['9 ô vuông được xếp ngẫu nhiên các số từ 1 đến 9', 'Nhấn theo thứ tự 1→9, mỗi vòng thứ tự đều bị xáo trộn lại', 'Vượt qua số vòng của màn này (2 / 3 / 4 vòng) là qua ải; nhấn sai 3 lần là thua'],
     tr: ['9 karede 1\'den 9\'a kadar sayılar rastgele dizilir', '1→9 sırasıyla sırayla tıkla, her turda sıra yeniden karışır', 'Bu seviyedeki tur sayısını (2 / 3 / 4 tur) geçersen başarılı olursun; 3 kez yanlış tıklarsan başarısız olursun'],
     en: [
@@ -13766,6 +13879,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后收起，然后问你「某件物品在哪一格」',
       '6 轮答对 5 轮以上算通关'
     ],
+    hi: ['छह खानों में कुछ वस्तुएँ दिखाई देंगी, 1.5 सेकंड रुकेंगी', 'फिर छिप जाएँगी, और पूछा जाएगा «वह वस्तु किस खाने में है»', '6 राउंड में 5 से अधिक सही होने पर पास माना जाएगा'],
     id: ['Enam kotak akan menampilkan beberapa benda, berhenti selama 1,5 detik', 'Setelah itu ditutup, lalu ditanyakan "benda tertentu ada di kotak mana"', '6 ronde menjawab benar lebih dari 5 ronde dianggap lulus'],
     vi: ['Sáu ô sẽ sáng lên vài vật thể, dừng lại 1,5 giây', 'Sau đó thu lại, rồi hỏi bạn \'vật nào đó nằm ở ô nào\'', '6 vòng trả lời đúng từ 5 vòng trở lên là qua ải'],
     tr: ['Altı hücrede birkaç nesne görünür, 1.5 saniye kalır', 'Sonra kapanır ve size “şu nesne hangi hücrede” diye sorulur', '6 turda 5’ten fazla doğru cevap verirseniz geçersiniz'],
@@ -13826,6 +13940,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '停下后点出它最后落脚的格子',
       '轮数随难度变化（普通 8 轮）；答对约七成算通关；轮次越高它挪得越多'
     ],
+    hi: ['एक चमकता धब्बा 4×5 ग्रिड में आगे-पीछे घूमता है', 'रुकने पर उस आखिरी खाने पर क्लिक करें', 'राउंड कठिनाई के अनुसार बदलते हैं (सामान्य 8 राउंड); लगभग सत्तर प्रतिशत सही होने पर पास; जितने अधिक राउंड, उतनी अधिक हलचल'],
     id: ['Sebuah titik terang bergerak bolak-balik di dalam kotak 4×5', 'Setelah berhenti, klik kotak tempat terakhirnya berhenti', 'Jumlah ronde berubah sesuai tingkat kesulitan (normal 8 ronde); menjawab benar sekitar tujuh puluh persen dianggap lulus; semakin tinggi ronde, semakin banyak pergerakannya'],
     vi: ['Một đốm sáng di chuyển qua lại trong lưới 4×5', 'Sau khi dừng lại, nhấn vào ô cuối cùng nó đáp xuống', 'Số vòng thay đổi theo độ khó (thường 8 vòng); trả lời đúng khoảng bảy phần là qua ải; vòng càng cao thì nó di chuyển càng nhiều'],
     tr: ['Parlak bir leke 4×5’lik bir ızgarada ileri geri hareket eder', 'Durduğunda son indiği hücreyi işaretle', 'Tur sayısı zorluğa göre değişir (normal 8 tur); yaklaşık %70 doğru cevap geçmek için yeterlidir', 'Tur arttıkça leke daha fazla hareket eder'],
@@ -13886,6 +14001,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '暗下之后，照着顺序点回来',
       '关卡与级数都随难度增加，全过算通关；错一级就失败'
     ],
+    hi: ['सीढ़ियाँ एक-एक करके जलती हैं, एक बढ़ते क्रम का रास्ता बनाती हैं (कठिनाई के अनुसार 3~7 स्तर)', 'अंधेरा होने पर, उसी क्रम में वापस क्लिक करें', 'स्तर और कठिनाई दोनों बढ़ते हैं, सभी पार करने पर पास; एक स्तर गलत होने पर असफल'],
     id: ['Anak tangga akan menyala satu per satu, membentuk jalur urutan naik (jumlah tingkat sesuai kesulitan 3~7)', 'Setelah gelap, klik kembali sesuai urutan', 'Level dan jumlah tingkat bertambah sesuai kesulitan, semua selesai dianggap lulus; salah satu tingkat langsung gagal'],
     vi: ['Các bậc thang sẽ sáng lên từng bậc, tạo thành một đường đi theo thứ tự tăng dần (số bậc theo độ khó 3~7)', 'Sau khi tối đi, nhấn lại theo đúng thứ tự', 'Màn và số bậc đều tăng theo độ khó, qua hết tất cả là qua ải; sai một bậc là thua'],
     tr: ['Basamaklar tek tek yanarak artan sırada bir yol oluşturur (basamak sayısı zorluğa göre 3~7)', 'Söndükten sonra aynı sırayla geri dokun', 'Bölüm ve basamak sayısı zorlukla artar, hepsini geçmek turu tamamlar; bir basamakta hata yaparsan başarısız olursun'],
@@ -13946,6 +14062,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '来不及一个个数，只能「一眼看出」有几个',
       '普通档：10 题答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['एक गोल बिंदु समूह केवल 420 मिलीसेकंड जलता है', 'एक-एक करके गिनने का समय नहीं, बस «एक नज़र में» बताना है', 'सामान्य: 10 प्रश्नों में 8 से अधिक सही होने पर पास; प्रश्न संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Sekelompok titik hanya menyala selama 420 milidetik', 'Tidak sempat menghitung satu per satu, hanya bisa "langsung terlihat" ada berapa', 'Tingkat normal: 10 soal menjawab benar 8 soal atau lebih dianggap lulus; jumlah soal dan garis lulus berubah sesuai kesulitan'],
     vi: ['Một đám chấm tròn chỉ sáng trong 420 mili giây', 'Không kịp đếm từng cái, chỉ có thể \'nhìn một cái là biết\' có bao nhiêu', 'Mức thường: 10 câu trả lời đúng từ 8 câu trở lên là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     tr: ['Bir grup nokta yalnızca 420 ms yanar', 'Tek tek saymaya vakit yok, sadece "bir bakışta" kaç tane olduğunu görmek gerekir', 'Normal seviye: 10 sorudan 8 veya daha fazlasını doğru bilen geçer; soru sayısı ve geçme barajı zorluğa göre değişir'],
@@ -14006,6 +14123,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '提示会在「比大小」和「判奇偶」之间来回切换',
       '普通档：12 轮答对 9 轮以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['एक ही संख्या, स्क्रीन के निर्देश के अनुसार उत्तर देना है', 'निर्देश «बड़ा-छोटा» और «सम-विषम» के बीच बदलता रहता है', 'सामान्य: 12 राउंड में 9 से अधिक सही होने पर पास; प्रश्न संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Angka yang sama, jawab sesuai petunjuk di layar', 'Petunjuk berganti-ganti antara "bandingkan besar kecil" dan "tentukan ganjil genap"', 'Tingkat normal: 12 ronde menjawab benar 9 ronde atau lebih dianggap lulus; jumlah soal dan garis lulus berubah sesuai kesulitan'],
     vi: ['Cùng một con số, dựa vào gợi ý trên màn hình để quyết định cách trả lời', 'Gợi ý sẽ luân phiên giữa \'so sánh lớn nhỏ\' và \'xét chẵn lẻ\'', 'Mức thường: 12 vòng trả lời đúng từ 9 vòng trở lên là qua ải; số câu và mức qua ải thay đổi theo độ khó'],
     tr: ['Aynı sayı, ekrandaki ipucuna göre nasıl cevap vereceğine karar ver', 'İpucu "büyük-küçük karşılaştırma" ile "tek-çift tespiti" arasında geçiş yapar', 'Normal seviye: 12 turda 9 veya daha fazla doğru cevap = geçme; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
@@ -14066,6 +14184,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '给一个符号，选出它对应的数字',
       '题数随难度变化（普通 12 题）；答对约七成五算通关'
     ],
+    hi: ['स्क्रीन के ऊपर तुलना तालिका: हर प्रतीक एक संख्या से मेल खाता है', 'एक प्रतीक दिया जाए, उसकी संख्या चुनें', 'प्रश्न संख्या कठिनाई के अनुसार बदलती है (सामान्य 12 प्रश्न); लगभग पचहत्तर प्रतिशत सही होने पर पास'],
     id: ['Di atas layar ada tabel perbandingan: setiap simbol berhubungan dengan satu angka', 'Diberikan sebuah simbol, pilih angka yang sesuai', 'Jumlah soal berubah sesuai kesulitan (normal 12 soal); menjawab benar sekitar tujuh puluh lima persen dianggap lulus'],
     vi: ['Phía trên màn hình có bảng đối chiếu: mỗi ký hiệu tương ứng với một chữ số', 'Đưa ra một ký hiệu, chọn chữ số tương ứng với nó', 'Số câu thay đổi theo độ khó (thường 12 câu); trả lời đúng khoảng bảy mươi lăm phần trăm tính là vượt ải'],
     tr: ['Ekranın üstünde karşılaştırma tablosu var: her sembol bir sayıya karşılık gelir', 'Bir sembol verilir, karşılık gelen sayıyı seçin', 'Soru sayısı zorluğa göre değişir (normal 12 soru)', 'Doğru cevapların yaklaşık %75’i geçmek için yeterlidir'],
@@ -14126,6 +14245,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '由给出的两条线索，推出第一个符号是几（加或减的题型）',
       '题数与通关线随难度变化（约七成）算通关'
     ],
+    hi: ['प्रतीकों से संख्याओं को बदलने वाला बीजगणित प्रश्न', 'दिए गए दो सुरागों से पता लगाएँ कि पहला प्रतीक कौन सी संख्या है (जोड़ या घटाव का प्रकार)', 'प्रश्न संख्या और पास सीमा कठिनाई के अनुसार बदलती है (लगभग सत्तर प्रतिशत) पास'],
     id: ['Soal aljabar yang menggunakan simbol sebagai pengganti angka', 'Dari dua petunjuk yang diberikan, cari tahu simbol pertama bernilai berapa (jenis soal penjumlahan atau pengurangan)', 'Jumlah soal dan garis lulus berubah sesuai kesulitan (sekitar tujuh puluh persen) dianggap lulus'],
     vi: ['Bài toán đại số dùng ký hiệu thay cho chữ số', 'Từ hai manh mối được đưa ra, suy ra ký hiệu đầu tiên là số mấy (dạng cộng hoặc trừ)', 'Số câu và mức vượt ải thay đổi theo độ khó (khoảng bảy mươi phần trăm) tính là vượt ải'],
     en: [
@@ -14185,6 +14305,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '两侧的箭头一律是干扰项，不管它们朝哪边',
       '普通档：16 轮答对 13 轮以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['तीरों की एक पंक्ति दिखती है, केवल बीच वाले की दिशा देखें', 'दोनों ओर के तीर हमेशा व्यवधान हैं, चाहे वे किसी भी दिशा में हों', 'सामान्य: 16 राउंड में 13 से अधिक सही होने पर पास; प्रश्न संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Sederet panah muncul, hanya lihat arah panah yang paling tengah', 'Panah di kedua sisi hanyalah pengganggu, abaikan ke mana pun arahnya', 'Tingkat normal: 16 ronde menjawab benar 13 ronde atau lebih dianggap lulus; jumlah soal dan garis lulus berubah sesuai kesulitan'],
     vi: ['Một hàng mũi tên xuất hiện, chỉ nhìn hướng của mũi tên ở chính giữa', 'Các mũi tên hai bên đều là yếu tố gây nhiễu, không cần quan tâm chúng chỉ hướng nào', 'Mức thường: 16 lượt trả lời đúng từ 13 lượt trở lên tính là vượt ải; số lượt và mức vượt ải thay đổi theo độ khó'],
     en: [
@@ -14717,6 +14838,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按顺序点字母，把对应的单词拼出来',
       '6 题答对 4 题以上算通关；每题有倒计时，点错罚 3 秒'
     ],
+    hi: ['स्क्रीन पर एक चीनी अर्थ दिखाई देता है', 'क्रम से अक्षरों पर क्लिक करें और संबंधित शब्द बनाएं', '6 प्रश्नों में से 4 से अधिक सही होने पर पास; हर प्रश्न में उलटी गिनती होती है, गलत क्लिक पर 3 सेकंड का जुर्माना'],
     id: ['Layar menampilkan arti dalam bahasa Mandarin', 'Ketuk huruf secara berurutan untuk mengeja kata yang sesuai', '6 soal, menjawab benar 4 atau lebih dianggap lulus; setiap soal ada hitung mundur, salah ketuk dikenai penalti 3 detik'],
     tr: ['Ekranda bir Çince anlam verilir', 'Harflere sırayla dokunarak karşılık gelen kelimeyi hecele', '6 sorudan 4’ünden fazlasını doğru yaparsan geçersin; her soruda geri sayım vardır, yanlış dokunma 3 saniye ceza getirir'],
     en: [
@@ -14776,6 +14898,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '打字输入后回车提交 —— 重复的和词库外的不算分',
       '4 个类别一共列出 8 个有效词以上算通关'
     ],
+    hi: ['समय सीमा में एक ही श्रेणी के शब्द बताएं', 'टाइप करके एंटर दबाएं — दोहराए गए और शब्दकोश से बाहर के शब्दों के अंक नहीं मिलते', '4 श्रेणियों में कुल 8 से अधिक मान्य शब्द बताने पर पास'],
     id: ['Sebutkan kata-kata dalam kategori yang sama dengan batas waktu', 'Ketik lalu tekan enter untuk mengirim — kata yang berulang dan di luar kosakata tidak dihitung', '4 kategori, total menyebutkan 8 kata valid atau lebih dianggap lulus'],
     en: [
       'List words from a given category before time runs out',
@@ -14834,6 +14957,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '说对 +2、说错 −2；写对 +1、写歪 −1',
       '得分达到本档门槛（随难度 8 / 12 / 16）且成功落笔 3 次以上算通关'
     ],
+    hi: ['दोहरा कार्य: एक तरफ शब्द की श्रेणी बताएं (मौखिक), दूसरी तरफ कर्सर के ✦ पर पहुंचने पर लिखें', 'सही बोलने पर +2, गलत बोलने पर −2; सही लिखने पर +1, गलत लिखने पर −1', 'अंक इस स्तर की सीमा (कठिनाई के अनुसार 8 / 12 / 16) तक पहुंचें और 3 बार से अधिक सफलतापूर्वक लिखें तो पास'],
     id: ['Tugas ganda: sambil menilai kategori kata (ucapkan), sambil menunggu kursor menginjak ✦ untuk menulis (tuliskan)', 'Benar mengucapkan +2, salah mengucapkan −2; benar menulis +1, miring menulis −1', 'Skor mencapai ambang level ini (sesuai kesulitan 8 / 12 / 16) dan berhasil menulis 3 kali atau lebih dianggap lulus'],
     tr: ['Çift görev: bir yandan kelimenin türünü söyle, bir yandan imleç ✦ üzerine geldiğinde kalemi bırak (yaz)', 'Doğru söyle +2, yanlış söyle −2; doğru yaz +1, yanlış yaz −1', 'Puan bu seviyenin eşiğine (zorluğa göre 8 / 12 / 16) ulaşırsa ve 3 kez başarılı kalem bırakılırsa tur tamamlanır'],
     en: [
@@ -14893,6 +15017,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点下 1 之后所有数字全部隐藏，但你仍要按升序把它们点完',
       '连过本档关数（5 / 7 / 9 关，数字从 4 个加起）算通关；点错扣一条命，命尽即失败'
     ],
+    hi: ['संख्या अलग-अलग स्थानों पर दिखाई देती है, पहले 1 पर क्लिक करें', '1 पर क्लिक करने के बाद सभी संख्याएं छिप जाती हैं, लेकिन आपको फिर भी बढ़ते क्रम में उन्हें क्लिक करना है', 'इस स्तर की लगातार पास करने वाली संख्या (5 / 7 / 9 स्तर, संख्या 4 से शुरू होकर बढ़ती है) पूरी करने पर पास; गलत क्लिक पर एक जान कटती है, जान खत्म होने पर असफल'],
     id: ['Angka muncul di posisi berbeda, kamu ketuk 1 dulu', 'Setelah mengetuk 1, semua angka disembunyikan, tetapi kamu tetap harus mengetuknya secara berurutan naik', 'Melewati jumlah level ini (5 / 7 / 9 level, angka mulai dari 4 dan bertambah) dianggap lulus; salah ketuk mengurangi satu nyawa, nyawa habis berarti gagal'],
     en: [
       'Numbers appear scattered around — start by tapping 1',
@@ -14951,6 +15076,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断它们是否同源（是否来自同一个古词根）',
       '普通档：12 题答对 8 题以上算通关；每题答完会给一句词源小注；题数与通关线随难度变化'
     ],
+    hi: ['स्क्रीन पर एक जोड़ी शब्द दिखाई देती है', 'निर्धारित करें कि वे एक ही मूल के हैं या नहीं (क्या वे एक ही प्राचीन शब्द मूल से आए हैं)', 'सामान्य स्तर: 12 प्रश्नों में से 8 से अधिक सही होने पर पास; हर प्रश्न के बाद एक छोटी व्युत्पत्ति टिप्पणी दी जाती है; प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Layar menampilkan sepasang kata', 'Tentukan apakah keduanya serumpun (berasal dari akar kata kuno yang sama)', 'Level biasa: 12 soal, menjawab benar 8 atau lebih dianggap lulus; setiap soal selesai dijawab diberi catatan kecil etimologi; jumlah soal dan garis lulus berubah sesuai kesulitan'],
     tr: ['Ekranda bir çift kelime gösterilir', 'Aynı kökten gelip gelmediklerini (aynı eski kök kelimeden türeyip türemediklerini) belirleyin', 'Normal seviye: 12 sorudan 8 veya daha fazlasını doğru bilirseniz geçersiniz; her sorudan sonra kısa bir etimoloji notu verilir', 'Soru sayısı ve geçme barajı zorluk seviyesine göre değişir'],
     en: [
@@ -15010,6 +15136,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '靠剩下的辅音骨架加上中文提示，把整个词还原出来',
       '6 个词全部还原算通关；答错或跳过扣一条命，命尽即失败'
     ],
+    hi: ['शब्द के सभी स्वर अंडरलाइन में बदल दिए गए हैं', 'बचे हुए व्यंजन ढांचे और चीनी संकेत की मदद से पूरा शब्द पहचानें', '6 शब्द सभी पहचानने पर पास; गलत उत्तर या छोड़ने पर एक जान कटती है, जान खत्म होने पर असफल'],
     id: ['Semua vokal dalam kata diubah menjadi garis bawah', 'Andalkan kerangka konsonan yang tersisa ditambah petunjuk bahasa Mandarin untuk mengembalikan seluruh kata', '6 kata semuanya berhasil dikembalikan dianggap lulus; salah menjawab atau melewati mengurangi satu nyawa, nyawa habis berarti gagal'],
     tr: ['Kelimedeki tüm sesli harfler alt çizgiye dönüştürüldü', 'Kalan ünsüz iskeleti ve Çince ipuçlarıyla kelimenin tamamını geri getir', '6 kelimenin tamamını geri getirirsen turu geçersin; yanlış cevap veya atlama bir can kaybettirir, can biterse oyun biter'],
     en: [
@@ -15069,6 +15196,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从语境推断其中生词的意思，四选一',
       '普通档：10 题答对 8 题以上算通关；错 3 次即失败；题数与通关线随难度变化'
     ],
+    hi: ['एक अंग्रेजी उदाहरण वाक्य पढ़ें', 'संदर्भ से उसमें अज्ञात शब्द का अर्थ अनुमान लगाएं, चार विकल्पों में से एक चुनें', 'सामान्य स्तर: 10 प्रश्नों में से 8 से अधिक सही होने पर पास; 3 बार गलत होने पर असफल; प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Baca satu kalimat contoh bahasa Inggris', 'Simpulkan arti kata asing dari konteks, pilih satu dari empat opsi', 'Level biasa: 10 soal, menjawab benar 8 atau lebih dianggap lulus; salah 3 kali langsung gagal; jumlah soal dan garis lulus berubah sesuai kesulitan'],
     tr: ['Bir İngilizce örnek cümle oku | Bağlamdan bilinmeyen kelimenin anlamını çıkar, dört şıktan birini seç | Normal seviye: 10 sorudan 8 veya daha fazlasını doğru yaparsan geçersin; 3 yanlışta başarısız olursun | Soru sayısı ve geçme sınırı zorluk seviyesine göre değişir'],
     en: [
@@ -15128,6 +15256,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '卡住可以看字母乱序（anagram）当提示',
       '普通档：6 则谜语猜中 5 则以上算通关；错 3 次或一直放弃即失败；题数与通关线随难度变化'
     ],
+    hi: ['एक अंग्रेजी पहेली पढ़ें और एक शब्द का अनुमान लगाएं', 'अटकने पर अक्षरों का क्रम बदला हुआ (anagram) संकेत के रूप में देख सकते हैं', 'सामान्य स्तर: 6 पहेलियों में से 5 से अधिक सही होने पर पास; 3 बार गलत या हमेशा छोड़ने पर असफल; प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Baca satu teka-teki bahasa Inggris, tebak satu kata', 'Jika buntu bisa melihat huruf acak (anagram) sebagai petunjuk', 'Level biasa: 6 teka-teki, menebak benar 5 atau lebih dianggap lulus; salah 3 kali atau terus menyerah langsung gagal; jumlah soal dan garis lulus berubah sesuai kesulitan'],
     tr: ['İngilizce bir bilmece okuyup bir kelime tahmin et', 'Takılırsan harf karışığı (anagram) ipucuna bakabilirsin', 'Normal seviye: 6 bilmecenin en az 5\'ini bilirsen geçersin; 3 yanlış ya da sürekli vazgeçme = başarısızlık', 'Soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
@@ -15187,6 +15316,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '逐个填满每一行',
       '秘密在于：前五个词横着和竖着都成词（词方阵）'
     ],
+    hi: ['5×5 का लघु वर्ग-पहेली, सुरागों के अनुसार शब्दकोष से शब्द चुनें', 'एक-एक करके हर पंक्ति भरें', 'रहस्य यह है: पहले पाँच शब्द क्षैतिज और ऊर्ध्वाधर दोनों में शब्द बनते हैं (शब्द-वर्ग)'],
     id: ['Teka-teki silang mini 5×5, pilih kata dari bank kata berdasarkan petunjuk | Isi setiap baris satu per satu | Rahasianya: lima kata pertama membentuk kata baik secara horizontal maupun vertikal (kotak kata)'],
     vi: ['5×5 ô chữ mini, chọn từ theo gợi ý từ kho từ vựng', 'Điền lần lượt từng hàng', 'Bí mật nằm ở chỗ: năm từ đầu tiên theo hàng ngang và hàng dọc đều tạo thành từ (ô vuông từ)'],
     tr: ['5×5 mini bulmaca, ipuçlarına göre kelime havuzundan kelime seç', 'her satırı tek tek doldur', 'sır şu: ilk beş kelime hem yatay hem dikey olarak kelime oluşturur (kelime karesi)'],
@@ -15247,6 +15377,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '靠已经揭出来的明文映射，把剩下的密文还原',
       '普通档：8 关解出 6 关以上算通关；错 3 次即失败；每揭一条「密文→明文」映射扣 30 分；题数与通关线随难度变化'
     ],
+    hi: ['पूरा पाठ सीज़र सिफर से एन्क्रिप्ट किया गया है (हर अक्षर कुछ स्थान आगे बढ़ा हुआ)', 'पहले से खुले हुए स्पष्ट-पाठ मैपिंग की मदद से बाकी सिफर-पाठ को पुनर्स्थापित करें', 'सामान्य स्तर: 8 में से 6 से अधिक स्तर पार करने पर जीत; 3 गलतियों पर हार; हर \'सिफर→स्पष्ट\' मैपिंग खोलने पर 30 अंक कटते हैं; प्रश्नों की संख्या और जीत-सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Seluruh teks dienkripsi dengan pergeseran Caesar (setiap huruf digeser beberapa posisi) | Gunakan pemetaan teks terang yang sudah terungkap untuk mengembalikan sisa sandi | Level normal: 8 level, selesaikan 6 level atau lebih untuk lulus; salah 3 kali langsung gagal; setiap mengungkap satu pemetaan \'sandi → teks terang\' dikurangi 30 poin; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Toàn bộ đoạn văn bị mã hóa bằng dịch chuyển Caesar (mỗi chữ cái dịch chuyển một số vị trí)', 'Dựa vào ánh xạ bản rõ đã lộ ra để khôi phục phần mật mã còn lại', 'Chế độ thường: 8 màn giải được 6 màn trở lên là qua; sai 3 lần là thua; mỗi lần lộ ánh xạ "mật mã → bản rõ" trừ 30 điểm; số câu và ngưỡng qua thay đổi theo độ khó'],
     tr: ['Tüm metin Sezar kaydırmasıyla şifrelenmiştir (her harf birkaç basamak kaydırılır)', 'Açığa çıkarılmış düz metin eşleşmelerine dayanarak kalan şifreli metni çöz', 'Normal seviye: 8 bölümden 6 veya daha fazlasını çözmek geçer; 3 hata = başarısızlık; her açılan "şifreli metin → düz metin" eşleşmesi 30 puan düşürür; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
@@ -15307,6 +15438,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '答得越快分越高，答完立刻换下一题',
       '普通档：答对 8 题以上算通关；错 3 次或时间耗尽即失败；题数与通关线随难度变化'
     ],
+    hi: ['समय-सीमा में अर्थ चुनें, पूरे खेल में 60 सेकंड', 'जितनी तेज़ी से सही उत्तर, उतने अधिक अंक; उत्तर देते ही अगला प्रश्न', 'सामान्य स्तर: 8 से अधिक सही उत्तरों पर जीत; 3 गलतियों या समय समाप्त होने पर हार; प्रश्नों की संख्या और जीत-सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Pilih arti kata dengan batas waktu, total 60 detik | Semakin cepat menjawab semakin tinggi skor, setelah menjawab langsung pindah ke soal berikutnya | Level normal: jawab benar 8 soal atau lebih untuk lulus; salah 3 kali atau waktu habis langsung gagal; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan'],
     tr: ['Zaman sınırlı anlam seçimi, toplam 60 saniye', 'Ne kadar hızlı cevap verirsen puan o kadar yüksek, cevap verince hemen sonraki soruya geç', 'Normal seviye: 8+ doğru cevap = geçme; 3 yanlış veya süre biterse başarısız', 'Soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
@@ -15366,6 +15498,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '猜它当初借自哪一门语言',
       '60 秒内答对 8 题以上算通关；答错扣 3 秒，错满 4 次判负'
     ],
+    hi: ['स्क्रीन पर एक अंग्रेज़ी शब्द दिखता है', 'अनुमान लगाएँ कि यह मूल रूप से किस भाषा से लिया गया है', '60 सेकंड में 8 से अधिक सही उत्तरों पर जीत; गलत उत्तर पर 3 सेकंड कटते हैं, 4 गलतियों पर हार'],
     id: ['Layar menampilkan sebuah kata bahasa Inggris | Tebak dari bahasa mana kata itu awalnya dipinjam | Dalam 60 detik jawab benar 8 soal atau lebih untuk lulus; jawab salah dikurangi 3 detik, salah 4 kali dinyatakan kalah'],
     vi: ['Màn hình hiện một từ tiếng Anh', 'Đoán xem từ đó ban đầu được vay mượn từ ngôn ngữ nào', 'Trong 60 giây trả lời đúng 8 câu trở lên là qua; trả lời sai trừ 3 giây, sai đủ 4 lần là thua'],
     tr: ['Ekranda bir İngilizce kelime görünür', 'onun hangi dilden ödünç alındığını tahmin et', '60 saniye içinde 8\'den fazla doğru cevap verirsen geçersin; yanlış cevap 3 saniye kaybettirir, 4 yanlışta oyun biter'],
@@ -15426,6 +15559,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '挑出那个「词根不属于同一族」的异类',
       '轮数随难度变化（普通 8 轮）；答对约六成算通关'
     ],
+    hi: ['स्क्रीन पर चार शब्द दिखते हैं', 'उस शब्द को चुनें जिसका मूल (रूट) बाकियों से अलग है', 'राउंड की संख्या कठिनाई के अनुसार बदलती है (सामान्य 8 राउंड); लगभग 60% सही उत्तरों पर जीत'],
     id: ['Layar menampilkan empat kata | Pilih kata yang \'akar katanya tidak berasal dari keluarga yang sama\' | Jumlah ronde berubah sesuai tingkat kesulitan (normal 8 ronde); jawab benar sekitar enam puluh persen untuk lulus'],
     vi: ['Màn hình hiện bốn từ', 'Chọn ra từ "không cùng gốc" khác biệt', 'Số vòng thay đổi theo độ khó (thường 8 vòng); trả lời đúng khoảng sáu phần là qua'],
     en: [
@@ -15485,6 +15619,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按顺序连点字母，把它们拼出来',
       '60 秒内找出 5 个以上算通关'
     ],
+    hi: ['6×6 के अक्षर-बोर्ड में शब्दकोष के शब्द छिपे हैं', 'क्रम से अक्षरों पर टैप करके उन्हें जोड़ें', '60 सेकंड में 5 से अधिक शब्द खोजने पर जीत'],
     id: ['Di papan huruf 6×6 tersembunyi kata-kata dari bank kata | Hubungkan huruf-huruf secara berurutan untuk membentuk kata-kata tersebut | Temukan 5 kata atau lebih dalam 60 detik untuk lulus'],
     vi: ['Bảng chữ cái 6×6 chứa các từ trong kho từ vựng', 'Nối các chữ cái theo thứ tự để ghép thành từ', 'Trong 60 giây tìm ra 5 từ trở lên là qua'],
     tr: ['6×6\'lık harf tahtasında sözlükteki kelimeler gizlidir', 'Harfleri sırayla birleştirip kelimeleri oluştur', '60 saniye içinde 5\'ten fazla bulursan geçersin'],
@@ -15545,6 +15680,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把它挑出来；如果这句话本身没错，就点「无错误」',
       '8 题答对 5 题以上算通关；点错罚 3 秒'
     ],
+    hi: ['हर वाक्य में एक शब्द गलत इस्तेमाल हुआ है', 'उसे चुनें; अगर वाक्य में कोई गलती नहीं है, तो \'कोई गलती नहीं\' पर टैप करें', '8 में से 5 से अधिक सही उत्तरों पर जीत; गलत चुनाव पर 3 सेकंड का जुर्माना'],
     id: ['Setiap kalimat memiliki satu kata yang digunakan dengan salah | Pilih kata itu; jika kalimatnya benar, klik \'tidak ada kesalahan\' | 8 soal jawab benar 5 atau lebih untuk lulus; salah klik dikenai penalti 3 detik'],
     vi: ['Mỗi câu có một từ dùng sai', 'Hãy chọn ra từ đó; nếu câu không sai thì bấm "không có lỗi"', '8 câu trả lời đúng 5 câu trở lên là qua; bấm sai bị phạt 3 giây'],
     en: [
@@ -15604,6 +15740,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把它们分进「名词 / 动词 / 形容词 / 副词」四个桶里',
       '普通档：16 个词里正确分类 12 个以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['कुछ शब्द दिए जाते हैं', 'उन्हें चार श्रेणियों में बाँटें: \'संज्ञा / क्रिया / विशेषण / क्रिया-विशेषण\'', 'सामान्य स्तर: 16 में से 12 से अधिक सही वर्गीकरण पर जीत; प्रश्नों की संख्या और जीत-सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Diberikan sejumlah kata | Kelompokkan ke dalam empat kategori: \'kata benda / kata kerja / kata sifat / kata keterangan\' | Level normal: dari 16 kata, klasifikasi benar 12 atau lebih untuk lulus; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Đưa ra một loạt từ', 'Phân loại chúng vào bốn nhóm "danh từ / động từ / tính từ / trạng từ"', 'Chế độ thường: trong 16 từ phân loại đúng 12 từ trở lên là qua; số câu và ngưỡng qua thay đổi theo độ khó'],
     en: [
@@ -15663,6 +15800,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从四个候选里把缺的那个补上',
       '8 题答对 5 题以上算通关；点错罚 2 秒'
     ],
+    hi: ['शब्द में एक अक्षर गायब है', 'चार विकल्पों में से गायब अक्षर चुनें', '8 में से 5 से अधिक सही होने पर पास; गलती पर 2 सेकंड का जुर्माना'],
     id: ['Sebuah kata kehilangan satu huruf | Pilih huruf yang hilang dari empat pilihan | 8 soal, benar 5 soal atau lebih dianggap lulus; salah klik dikenai penalti 2 detik'],
     vi: ['Từ bị thiếu một chữ cái', 'Chọn chữ cái còn thiếu từ bốn lựa chọn', '8 câu trả lời đúng 5 câu trở lên là qua; bấm sai bị phạt 2 giây'],
     en: [
@@ -15722,6 +15860,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把它们一个个划掉；漏点会扣剩余时间，点错直接罚 3 秒',
       '划满 3 盘算通关'
     ],
+    hi: ['अक्षर बोर्ड पर लक्षित अक्षर बिखरे हैं', 'उन्हें एक-एक करके काटें; छूटने पर शेष समय कटेगा, गलती पर 3 सेकंड का जुर्माना', '3 बोर्ड पूरे करने पर पास'],
     id: ['Di papan huruf tersebar huruf target yang ditentukan | Coret satu per satu; jika terlewat akan mengurangi waktu tersisa, jika salah langsung kena penalti 3 detik | Coret penuh 3 papan dianggap lulus'],
     vi: ['Trên bảng chữ cái rải rác các chữ cái mục tiêu được chỉ định', 'Gạch bỏ từng chữ cái một; bỏ sót sẽ bị trừ thời gian còn lại, bấm sai bị phạt 3 giây', 'Gạch đủ 3 bảng là qua'],
     en: [
@@ -15781,6 +15920,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '数出某个字母在其中出现了几次',
       '8 题答对 5 题以上算通关'
     ],
+    hi: ['स्क्रीन पर अक्षरों की एक श्रृंखला है', 'गिनें कि कोई अक्षर उसमें कितनी बार आया है', '8 में से 5 से अधिक सही होने पर पास'],
     id: ['Sederet huruf di layar | Hitung berapa kali sebuah huruf tertentu muncul di dalamnya | 8 soal, menjawab benar 5 atau lebih dianggap lulus'],
     en: [
       'A string of letters appears',
@@ -15839,6 +15979,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点两个字母就能交换它们的位置',
       '把每一行都排成目标单词算通关；步数用尽就失败'
     ],
+    hi: ['3×3 के ग्रिड में अक्षरों का समूह है', 'दो अक्षरों पर टैप करके उनकी जगह बदलें', 'हर पंक्ति को लक्ष्य शब्द में बदलने पर पास; चालें खत्म होने पर हार'],
     id: ['Di kotak 3×3 tersusun sekelompok huruf | Sentuh dua huruf untuk menukar posisinya | Susun setiap baris menjadi kata target untuk lulus; jika langkah habis maka gagal'],
     en: [
       'A 3×3 grid holds a set of letters',
@@ -15897,6 +16038,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按顺序把它们补回去',
       '题数与通关线随难度变化（约七成）算通关'
     ],
+    hi: ['शब्द के सभी स्वर हटा दिए गए हैं', 'उन्हें क्रम से वापस भरें', 'प्रश्न संख्या और पास सीमा कठिनाई के अनुसार बदलती है (लगभग सत्तर प्रतिशत) पर पास'],
     id: ['Semua vokal dalam kata telah dikosongkan | Isi kembali secara berurutan | Jumlah soal dan garis lulus berubah sesuai tingkat kesulitan (sekitar tujuh puluh persen) dianggap lulus'],
     en: [
       'Every vowel in the word has been removed',
@@ -15955,6 +16097,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '限时点出需要换掉的那一位',
       '8 题答对 5 题以上算通关'
     ],
+    hi: ['दो शब्दों में केवल एक अक्षर का अंतर है', 'समय सीमा में बदलने वाले अक्षर पर टैप करें', '8 में से 5 से अधिक सही होने पर पास'],
     id: ['Dua kata hanya berbeda satu huruf | Dalam batas waktu, sentuh huruf yang perlu diganti | 8 soal, menjawab benar 5 atau lebih dianggap lulus'],
     vi: ['Hai từ chỉ khác nhau một chữ cái', 'Trong thời gian giới hạn, chỉ ra chữ cái cần thay', 'Hoàn thành khi trả lời đúng 5 trên 8 câu'],
     en: [
@@ -16014,6 +16157,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '挑出那个自相矛盾的（比如「震耳欲聋的沉默」）',
       '6 题答对 4 题以上算通关'
     ],
+    hi: ['स्क्रीन पर चार संयोजन दिखते हैं', 'विरोधाभासी चुनें (जैसे \'बहरा कर देने वाली खामोशी\')', '6 में से 4 से अधिक सही होने पर पास'],
     id: ['Layar menampilkan empat padanan kata | Pilih yang kontradiktif (misalnya “keheningan yang memekakkan telinga”) | 6 soal, menjawab benar 4 atau lebih dianggap lulus'],
     vi: ['Màn hình đưa ra bốn cụm từ', 'Chọn ra cụm từ mâu thuẫn (ví dụ: im lặng chói tai)', 'Hoàn thành khi trả lời đúng 4 trên 6 câu'],
     en: [
@@ -16073,6 +16217,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '用它们摆出一个回文（正着读和倒着读一样）',
       '6 题解出 4 题以上算通关'
     ],
+    hi: ['स्क्रीन पर अक्षरों का समूह दिखता है', 'उनसे पैलिंड्रोम बनाएं (आगे और पीछे से समान)', '6 में से 4 से अधिक हल करने पर पास'],
     id: ['Layar menampilkan sekelompok huruf | Gunakan huruf-huruf itu untuk membentuk palindrom (dibaca sama dari depan dan belakang) | 6 soal, memecahkan 4 atau lebih dianggap lulus'],
     vi: ['Màn hình đưa ra một nhóm chữ cái', 'Dùng chúng để tạo thành một palindrome (đọc xuôi ngược giống nhau)', 'Hoàn thành khi giải đúng 4 trên 6 câu'],
     en: [
@@ -16132,6 +16277,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 A 到 Z 里挑出缺的那些补回去',
       '6 题答对 4 题以上算通关'
     ],
+    hi: ['एक पैंग्राम से कुछ अक्षर हटा दिए गए हैं', 'A से Z तक में से छूटे हुए अक्षर चुनकर वापस भरें', '6 प्रश्नों में से 4 से अधिक सही होने पर पास माना जाएगा'],
     id: ['Sebuah pangram kehilangan beberapa huruf', 'Pilih huruf yang hilang dari A sampai Z untuk melengkapinya', '6 soal, menjawab benar 4 atau lebih dianggap lulus'],
     vi: ['Một câu chứa đủ chữ cái bị khuyết vài chữ', 'Chọn các chữ còn thiếu từ A đến Z để điền vào', 'Hoàn thành khi trả lời đúng 4 trên 6 câu'],
     en: [
@@ -16191,6 +16337,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '选出它是由哪两个词拼成的',
       '6 题答对 4 题以上算通关'
     ],
+    hi: ['स्क्रीन पर एक मिश्रित शब्द दिखता है (जैसे brunch)', 'चुनें कि यह किन दो शब्दों से बना है', '6 प्रश्नों में से 4 से अधिक सही होने पर पास माना जाएगा'],
     id: ['Layar menampilkan kata campuran (misalnya brunch)', 'Pilih dua kata yang membentuknya', '6 soal, menjawab benar 4 atau lebih dianggap lulus'],
     vi: ['Màn hình đưa ra một từ ghép (ví dụ: brunch)', 'Chọn ra hai từ tạo nên nó', 'Hoàn thành khi trả lời đúng 4 trên 6 câu'],
     en: [
@@ -16250,6 +16397,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '四选一，挑出跟它押韵的那个词',
       '题数随难度变化（普通 8 题）；答对约七成五算通关'
     ],
+    hi: ['स्क्रीन पर एक लक्ष्य शब्द दिखता है', 'चार विकल्पों में से वह शब्द चुनें जो उससे तुकबंदी करता है', 'प्रश्नों की संख्या कठिनाई के अनुसार बदलती है (सामान्य 8 प्रश्न); लगभग 75% सही होने पर पास माना जाएगा'],
     id: ['Layar menampilkan kata target', 'Pilih satu dari empat pilihan kata yang berima dengannya', 'Jumlah soal bervariasi sesuai tingkat kesulitan (biasa 8 soal); menjawab benar sekitar 75% dianggap lulus'],
     vi: ['Màn hình đưa ra một từ mục tiêu', 'Chọn 1 trong 4 từ vần với nó', 'Số câu thay đổi theo độ khó (thường 8 câu); hoàn thành khi trả lời đúng khoảng 75%'],
     en: [
@@ -16309,6 +16457,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从候选里挑出与它关系最紧密的搭档词',
       '题数随难度（7 / 10 / 13 题），答对约七成算通关'
     ],
+    hi: ['स्क्रीन पर एक संकेत शब्द दिखता है', 'विकल्पों में से उसका सबसे निकट संबंधित साथी शब्द चुनें', 'प्रश्नों की संख्या कठिनाई के अनुसार (7 / 10 / 13 प्रश्न), लगभग 70% सही होने पर पास माना जाएगा'],
     id: ['Layar menampilkan kata petunjuk', 'Pilih dari kandidat kata yang paling erat hubungannya sebagai pasangan', 'Jumlah soal sesuai tingkat kesulitan (7 / 10 / 13 soal), menjawab benar sekitar 70% dianggap lulus'],
     vi: ['Màn hình đưa ra một từ gợi ý', 'Chọn từ liên kết chặt chẽ nhất với nó từ các lựa chọn', 'Số câu theo độ khó (7 / 10 / 13 câu), hoàn thành khi trả lời đúng khoảng 70%'],
     en: [
@@ -16368,6 +16517,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断哪一个离锚点词在意思上更近',
       '题数随难度（7 / 10 / 13 题），答对约七成算通关'
     ],
+    hi: ['स्क्रीन पर एक एंकर शब्द और दो विकल्प शब्द दिखते हैं', 'निर्धारित करें कि कौन सा एंकर शब्द के अर्थ के अधिक निकट है', 'प्रश्नों की संख्या कठिनाई के अनुसार (7 / 10 / 13 प्रश्न), लगभग 70% सही होने पर पास माना जाएगा'],
     id: ['Layar menampilkan kata jangkar dan dua kata kandidat', 'Tentukan mana yang lebih dekat maknanya dengan kata jangkar', 'Jumlah soal sesuai tingkat kesulitan (7 / 10 / 13 soal), menjawab benar sekitar 70% dianggap lulus'],
     vi: ['Màn hình đưa ra một từ neo và hai từ ứng viên', 'Xác định từ nào gần nghĩa với từ neo hơn', 'Số câu theo độ khó (7 / 10 / 13 câu), hoàn thành khi trả lời đúng khoảng 70%'],
     en: [
@@ -16427,6 +16577,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次挑出能接上下一环的词',
       '把整条 6 词链接通算通关；生命耗尽即失败'
     ],
+    hi: ['एक अर्थ श्रृंखला कड़ी दर कड़ी जुड़ी होती है', 'हर बार वह शब्द चुनें जो अगली कड़ी से जुड़ सके', 'पूरी 6-शब्द श्रृंखला जोड़ने पर पास माना जाएगा; जीवन समाप्त होने पर असफल'],
     id: ['Sebuah rantai semantik saling terhubung', 'Setiap kali pilih kata yang bisa menyambung ke mata rantai berikutnya', 'Menghubungkan seluruh 6 kata dianggap lulus; kehabisan nyawa berarti gagal'],
     vi: ['Một chuỗi ngữ nghĩa móc nối từng vòng một', 'Mỗi lần chọn ra từ có thể nối với vòng tiếp theo', 'Nối thông toàn bộ chuỗi 6 từ là vượt ải; hết mạng là thất bại'],
     en: [
@@ -16486,6 +16637,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按正确的语序把它们一个个点回去',
       '普通档：5 句答对 4 句以上算通关；错 3 次就失败；题数与通关线随难度变化'
     ],
+    hi: ['6 शब्दों का क्रम बिगाड़ दिया गया है', 'सही क्रम में उन्हें एक-एक करके चुनें', 'सामान्य स्तर: 5 वाक्यों में से 4 से अधिक सही होने पर पास; 3 गलतियों पर असफल; प्रश्नों की संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['6 kata diacak urutannya', 'Klik kembali satu per satu sesuai urutan yang benar', 'Tingkat biasa: 5 kalimat, menjawab benar 4 atau lebih dianggap lulus; salah 3 kali langsung gagal; jumlah soal dan batas lulus bervariasi sesuai tingkat kesulitan'],
     vi: ['6 từ bị xáo trộn thứ tự', 'Nhấn từng từ về đúng trật tự ngữ pháp', 'Chế độ thường: trả lời đúng 4/5 câu trở lên là vượt ải; sai 3 lần là thất bại; số câu và ngưỡng vượt ải thay đổi theo độ khó'],
     en: [
@@ -16545,6 +16697,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把那个不发音的字母点出来',
       '普通档：10 题答对 7 题以上算通关；错 3 次就失败；题数与通关线随难度变化'
     ],
+    hi: ['एक अक्षर ग्रिड में एक मूक अक्षर छिपा है', 'उस मूक अक्षर को चुनें', 'सामान्य स्तर: 10 प्रश्नों में से 7 से अधिक सही होने पर पास; 3 गलतियों पर असफल; प्रश्नों की संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Sebuah kotak huruf menyembunyikan huruf yang tidak diucapkan', 'Klik huruf yang tidak diucapkan tersebut', 'Tingkat biasa: 10 soal, menjawab benar 7 atau lebih dianggap lulus; salah 3 kali langsung gagal; jumlah soal dan batas lulus bervariasi sesuai tingkat kesulitan'],
     vi: ['Trong một ô chữ cái có giấu một chữ cái không phát âm', 'Nhấn vào chữ cái không phát âm đó', 'Chế độ thường: trả lời đúng 7/10 câu trở lên là vượt ải; sai 3 lần là thất bại; số câu và ngưỡng vượt ải thay đổi theo độ khó'],
     en: [
@@ -16604,6 +16757,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '在 60 秒内把对应的英文单词敲出来',
       '普通档：答对 8 题以上算通关；超时或错满 3 次就失败；题数与通关线随难度变化'
     ],
+    hi: ['चीनी अर्थ देखें', '60 सेकंड के भीतर संबंधित अंग्रेज़ी शब्द टाइप करें', 'सामान्य स्तर: 8 से अधिक सही उत्तर देने पर पास; समय समाप्त या 3 गलतियाँ होने पर असफल; प्रश्नों की संख्या और पास लाइन कठिनाई के अनुसार बदलती है'],
     id: ['Lihat arti bahasa Mandarin | Ketik kata bahasa Inggris yang sesuai dalam 60 detik | Level normal: menjawab benar 8 soal atau lebih dianggap lulus; kehabisan waktu atau salah 3 kali dianggap gagal; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan', 'Level normal: menjawab benar 8 soal atau lebih dianggap lulus; kehabisan waktu atau salah 3 kali dianggap gagal; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Nhìn nghĩa tiếng Trung', 'Gõ ra từ tiếng Anh tương ứng trong 60 giây', 'Chế độ thường: trả lời đúng 8 câu trở lên là vượt ải; quá giờ hoặc sai đủ 3 lần là thất bại; số câu và ngưỡng vượt ải thay đổi theo độ khó'],
     en: [
@@ -16663,6 +16817,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '挑出互换之后得到的那一对词',
       '题数随难度变化（普通 6 题）；答对约七成算通关'
     ],
+    hi: ['प्रारंभिक ध्वनि अदला-बदली (स्पूनरिज़्म): दो शब्दों के शुरुआती व्यंजन बदलें', 'अदला-बदली के बाद मिलने वाले शब्दों की जोड़ी चुनें', 'प्रश्नों की संख्या कठिनाई के अनुसार बदलती है (सामान्य 6 प्रश्न); लगभग 70% सही उत्तर देने पर पास'],
     id: ['Pertukaran bunyi awal (Spoonerism): tukar konsonan awal dari dua kata | Pilih pasangan kata yang dihasilkan setelah pertukaran | Jumlah soal berubah sesuai tingkat kesulitan (normal 6 soal); menjawab benar sekitar 70% dianggap lulus'],
     vi: ['Đảo âm đầu (Spoonerism): đổi chỗ phụ âm đầu của hai từ', 'Chọn ra cặp từ sau khi đổi chỗ', 'Số câu thay đổi theo độ khó (thường 6 câu); trả lời đúng khoảng bảy mươi phần trăm là vượt ải'],
     en: [
@@ -16722,6 +16877,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按「事情发生的先后」一段段接回完整故事',
       '接完 3 段故事算通关；错接 3 次就失败'
     ],
+    hi: ['कई वाक्य बिखरे हुए हैं, सब एक ही घटना के बारे में हैं', 'घटना के क्रम के अनुसार एक-एक करके पूरी कहानी जोड़ें', '3 कहानियाँ पूरी करने पर पास; 3 बार गलत जोड़ने पर असफल'],
     id: ['Beberapa kalimat diacak, menceritakan hal yang sama | Susun kembali cerita lengkap bagian demi bagian sesuai urutan kejadian | Menyelesaikan 3 bagian cerita dianggap lulus; salah menyusun 3 kali dianggap gagal'],
     vi: ['Một vài câu bị xáo trộn, kể về cùng một sự việc', 'Nối từng đoạn theo trình tự thời gian để hoàn thành câu chuyện', 'Nối xong 3 câu chuyện là vượt ải; nối sai 3 lần là thất bại'],
     en: [
@@ -16781,6 +16937,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把音节按正确顺序叠起来，拼成一个英文单词',
       '6 个词全部叠对算通关；错叠 3 次就失败'
     ],
+    hi: ['स्क्रीन पर चीनी संकेत और अव्यवस्थित शब्दांश दिखते हैं', 'शब्दांशों को सही क्रम में जोड़कर एक अंग्रेज़ी शब्द बनाएं', 'सभी 6 शब्द सही जोड़ने पर पास; 3 बार गलत जोड़ने पर असफल'],
     id: ['Layar menampilkan petunjuk bahasa Mandarin dan sekelompok suku kata yang diacak | Susun suku kata dalam urutan yang benar untuk membentuk kata bahasa Inggris | Semua 6 kata tersusun benar dianggap lulus; salah menyusun 3 kali dianggap gagal'],
     vi: ['Màn hình hiện gợi ý tiếng Trung và một nhóm âm tiết bị xáo trộn', 'Xếp các âm tiết theo đúng thứ tự để tạo thành từ tiếng Anh', 'Xếp đúng cả 6 từ là vượt ải; xếp sai 3 lần là thất bại'],
     en: [
@@ -16840,6 +16997,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '系统会实时统计你的 WPM（每分钟词数）和正确率',
       '5 句都在 25 秒内打完、且正确率 90% 以上算通关'
     ],
+    hi: ['स्क्रीन पर एक वाक्य है, उसे वैसे ही टाइप करें', 'सिस्टम आपकी WPM (शब्द प्रति मिनट) और सटीकता की गणना करेगा', '5 वाक्य 25 सेकंड में पूरे करें और सटीकता 90% से अधिक होने पर पास'],
     id: ['Satu kalimat di layar, ketik ulang sesuai kalimat itu | Sistem menghitung WPM (kata per menit) dan akurasi secara real-time | 5 kalimat selesai dalam 25 detik dan akurasi di atas 90% dianggap lulus'],
     vi: ['Trên màn hình có một câu, gõ lại theo đúng câu đó', 'Hệ thống thống kê WPM (số từ mỗi phút) và độ chính xác theo thời gian thực', 'Gõ xong cả 5 câu trong 25 giây và độ chính xác trên 90% là vượt ải'],
     en: [
@@ -16899,6 +17057,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从四个候选里挑出关系对得上的那个',
       '8 题答对 6 题以上算通关；答错 3 次就失败'
     ],
+    hi: ['प्रश्न है \'A, B से वैसा ही है जैसा C, ? से\'', 'चार विकल्पों में से सही संबंध वाला चुनें', '8 में से 6 से अधिक सही उत्तर देने पर पास; 3 गलतियाँ होने पर असफल'],
     id: ['Soalnya adalah \'A banding B, sama dengan C banding ?\' | Pilih dari empat pilihan yang hubungannya cocok | 8 soal menjawab benar 6 atau lebih dianggap lulus; salah menjawab 3 kali dianggap gagal'],
     en: [
       'The prompt reads “A is to B as C is to ?”',
@@ -16957,6 +17116,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '在同一个词根的派生词里挑出对的那个（要辨析前缀/后缀）',
       '8 题答对 6 题以上算通关；答错 3 次就失败'
     ],
+    hi: ['चीनी अर्थ और शब्द भेद दिया गया है', 'एक ही मूल शब्द के व्युत्पन्न शब्दों में से सही चुनें (उपसर्ग/प्रत्यय का विश्लेषण करें)', '8 में से 6 से अधिक सही उत्तर देने पर पास; 3 गलतियाँ होने पर असफल'],
     id: ['Diberikan arti bahasa Mandarin dan jenis kata | Pilih kata turunan yang benar dari akar kata yang sama (perlu membedakan prefiks/sufiks) | 8 soal menjawab benar 6 atau lebih dianggap lulus; salah menjawab 3 kali dianggap gagal'],
     en: [
       'A Chinese definition and part of speech appear',
@@ -17015,6 +17175,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点亮元音，把它一格一格转回正确的位置',
       '题数按难度（简单 4 / 普通 6 / 困难 8），还原到通关线（3 / 5 / 7）个算通关'
     ],
+    hi: ['शब्द के स्वर AEIOU में कुछ स्थान आगे-पीछे हुए हैं', 'स्वरों को चिह्नित करें और उन्हें एक-एक करके सही स्थान पर घुमाएँ', 'प्रश्नों की संख्या कठिनाई के अनुसार (सरल 4 / सामान्य 6 / कठिन 8), पास लाइन (3 / 5 / 7) तक सही करने पर पास'],
     id: ['Vokal dalam kata digeser beberapa langkah secara keseluruhan di antara AEIOU | Nyalakan vokal, putar kembali ke posisi yang benar selangkah demi selangkah | Jumlah soal sesuai tingkat kesulitan (mudah 4 / normal 6 / sulit 8), mencapai garis kelulusan (3 / 5 / 7) dianggap lulus'],
     en: [
       'Every vowel has been rotated a fixed number of places around AEIOU',
@@ -17073,6 +17234,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后凭记忆把每个词和它的关联词配回来',
       '6 题里回忆对 4 题以上算通关'
     ],
+    hi: ['पहले 6 समूहों के \'शब्द — संबंधित शब्द\' याद करें', 'फिर स्मृति से प्रत्येक शब्द और उसके संबंधित शब्द को मिलाएँ', '6 प्रश्नों में से 4 से अधिक सही याद करने पर पास माना जाएगा'],
     id: ['Hafalkan dulu 6 pasangan “kata — kata terkait” | Setelah itu, cocokkan kembali setiap kata dengan kata terkaitnya dari ingatan | Dari 6 soal, mengingat benar 4 atau lebih dianggap lulus'],
     en: [
       'First memorise six word-and-associate pairs',
@@ -17131,6 +17293,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点两个意思相近的词，把它们连成一对',
       '连完 8 对算通关；连错 5 次就失败'
     ],
+    hi: ['4×4 के शब्द ग्रिड में कई शब्द बिखरे हैं', 'दो समान अर्थ वाले शब्दों पर क्लिक करें और उन्हें जोड़ी बनाएँ', '8 जोड़ियाँ पूरी करने पर पास; 5 बार गलत जोड़ने पर असफल'],
     tr: ['4×4 kelime ızgarasında çeşitli kelimeler dağılmıştır', 'Anlamca yakın iki kelimeye dokunup onları bir çift olarak bağlayın', '8 çifti bağlarsanız turu geçersiniz; 5 kez yanlış bağlarsanız başarısız olursunuz'],
     en: [
       'Words are scattered through a 4×4 grid',
@@ -17189,6 +17352,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每步只能换一个字母，而且换完必须是词库里的真实单词',
       '在步数上限内到达目标词算通关；步数用尽还没到就失败'
     ],
+    hi: ['शुरुआती शब्द से लक्ष्य शब्द तक पहुँचें', 'हर कदम पर केवल एक अक्षर बदलें, और बदला हुआ शब्द शब्दकोश में मौजूद असली शब्द होना चाहिए', 'सीमित चरणों के भीतर लक्ष्य तक पहुँचने पर पास; चरण खत्म होने पर असफल'],
     vi: ['Từ điểm xuất phát đi đến từ đích', 'Mỗi bước chỉ đổi một chữ cái, và sau khi đổi phải là từ thật có trong từ điển', 'Trong số bước giới hạn đến được từ đích là qua; dùng hết bước chưa tới là thua'],
     en: [
       'Travel from the start word to the target word',
@@ -17247,6 +17411,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '挑出那个「只改一个字母、而且本身是真实单词」的',
       '题数随难度变化（普通 10 题），生命不耗尽算通关；生命耗尽就失败'
     ],
+    hi: ['हर प्रश्न में चार विकल्प दिए गए हैं', 'वह चुनें जिसमें \'केवल एक अक्षर बदला गया हो और वह असली शब्द हो\'', 'प्रश्नों की संख्या कठिनाई पर निर्भर (सामान्य 10 प्रश्न), जीवन समाप्त न होने पर पास; जीवन समाप्त होने पर असफल'],
     vi: ['Mỗi câu đưa ra bốn từ ứng viên', 'Chọn ra từ "chỉ đổi một chữ cái, và bản thân nó là từ thật"', 'Số câu thay đổi theo độ khó (thường 10 câu), không hết mạng là qua; hết mạng là thua'],
     tr: ['Her soruda dört aday kelime verilir', 'Sadece bir harfi değişen ve gerçek bir kelime olanı seç', 'Soru sayısı zorluğa göre değişir (normal 10 soru)', 'Can bitmeden bitirirsen geçersin; can biterse başarısız olursun'],
     en: [
@@ -17306,6 +17471,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每次猜完逐格给反馈：位置对 / 字母在但位置不对 / 都没有',
       '次数随难度变化（普通 7 次），猜中算通关；次数用完还没中就失败'
     ],
+    hi: ['एक 5 अक्षरों वाला शब्द छिपा है, आपको उसका अनुमान लगाना है', 'हर अनुमान के बाद हर खाने में प्रतिक्रिया मिलती है: स्थान सही / अक्षर सही पर स्थान गलत / दोनों गलत', 'प्रयासों की संख्या कठिनाई पर निर्भर (सामान्य 7 बार), सही अनुमान लगाने पर पास; प्रयास खत्म होने पर असफल'],
     vi: ['Một từ 5 chữ cái đang ẩn, bạn phải đoán ra', 'Mỗi lần đoán xong phản hồi từng ô: đúng vị trí / có chữ nhưng sai vị trí / không có', 'Số lần thay đổi theo độ khó (thường 7 lần), đoán trúng là qua; hết lượt chưa ra là thua'],
     tr: ['5 harfli bir kelime gizlidir, onu tahmin etmelisin', 'Her tahminden sonra kutu kutu geri bildirim verilir: doğru konum / harf var ama konum yanlış / hiçbiri', 'Hak sayısı zorluğa göre değişir (normal 7), bilirsen geçersin; haklar biterse ve bilemezsen kaybedersin'],
     en: [
@@ -17365,6 +17531,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把字母按正确顺序点回去，拼成单词',
       '150 秒内拼对 8 个词算通关；超时就失败'
     ],
+    hi: ['अक्षर बिखरे हुए हैं, चीनी अर्थ से संकेत मिलता है', 'अक्षरों को सही क्रम में क्लिक करके शब्द बनाएँ', '150 सेकंड में 8 शब्द सही बनाने पर पास; समय समाप्त होने पर असफल'],
     vi: ['Các chữ cái bị xáo trộn, nghĩa tiếng Việt cho gợi ý', 'Nhấn các chữ cái theo đúng thứ tự để xếp lại thành từ', 'Trong 150 giây xếp đúng 8 từ là qua; quá giờ là thua'],
     tr: ['Harfler karıştırıldı, Çince anlamı ipucu veriyor', 'Harfleri doğru sırayla tıklayarak kelimeyi oluştur', '150 saniye içinde 8 kelimeyi doğru bilirsen geçersin; süre biterse başarısız olursun'],
     en: [
@@ -17424,6 +17591,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点每个词的首尾两格，把它圈出来',
       '90 秒内找齐 4 个算通关；超时就失败'
     ],
+    hi: ['8×8 के अक्षरों के मैट्रिक्स में 4 शब्द छिपे हैं', 'हर शब्द के पहले और आखिरी खाने पर क्लिक करके उसे घेरें', '90 सेकंड में 4 शब्द खोजने पर पास; समय समाप्त होने पर असफल'],
     vi: ['Trong bảng chữ 8×8 ẩn 4 từ', 'Nhấn ô đầu và ô cuối của mỗi từ để khoanh nó lại', 'Trong 90 giây tìm đủ 4 từ là qua; quá giờ là thua'],
     tr: ['8×8 harf matrisinde 4 kelime gizli', 'Her kelimenin ilk ve son hücresine dokunarak onu daire içine al', '90 saniye içinde 4’ünü de bulursan geçersin; süre dolarsa başarısız olursun'],
     en: [
@@ -17483,6 +17651,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按顺序去吃字母，拼出目标单词',
       '拼完 3 个词算通关；生命用完（吃错/撞墙/咬自己）就失败'
     ],
+    hi: ['दिशा कुंजियों से छोटे साँप को ग्रिड में चलाएँ', 'क्रम से अक्षर खाकर लक्ष्य शब्द बनाएँ', '3 शब्द पूरे करने पर पास; जीवन समाप्त (गलत खाना/दीवार से टकराना/खुद को काटना) होने पर असफल'],
     vi: ['Dùng phím mũi tên điều khiển con rắn di chuyển trong lưới', 'Đi theo thứ tự ăn các chữ cái để ghép thành từ đích', 'Ghép xong 3 từ là qua; hết mạng (ăn sai/đụng tường/cắn đuôi) là thua'],
     tr: ['Yön tuşlarıyla yılanı karelerde hareket ettir', 'Harfleri sırayla yiyerek hedef kelimeyi oluştur', '3 kelime tamamlayınca tur geçilir; can biterse (yanlış yeme/duvara çarpma/kendini ısırma) oyun kaybedilir'],
     en: [
@@ -17542,6 +17711,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '答得越快、连击越长，分越高',
       '答对 12 个算通关；时间耗尽就失败'
     ],
+    hi: ['60 सेकंड के अंदर हिंदी अर्थ देखकर अंग्रेज़ी शब्द बोलें', 'जितनी तेज़ी से जवाब देंगे, उतनी लंबी स्ट्रीक, उतने ज़्यादा अंक', '12 सही जवाब दें तो पास; समय खत्म हुआ तो फेल'],
     vi: ['Trong 60 giây trả lời nhanh từ tiếng Anh theo nghĩa tiếng Việt', 'Trả lời càng nhanh, chuỗi liên tiếp càng dài, điểm càng cao', 'Trả lời đúng 12 từ là qua; hết giờ là thua'],
     tr: ['60 saniye içinde Çince anlama göre İngilizce kelimeyi kapışarak cevapla', 'ne kadar hızlı cevap verirsen, combo o kadar uzun olur, puan o kadar yüksek', '12 doğru cevap = turu geçme; süre biterse başarısız olursun'],
     en: [
@@ -17601,6 +17771,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每个字母在每一轮里只能用一次',
       '找齐 5 个词算通关；拼错 3 次就失败'
     ],
+    hi: ['6 अक्षरों से अंग्रेज़ी शब्द बनाएं', 'हर अक्षर हर राउंड में सिर्फ एक बार इस्तेमाल हो सकता है', '5 शब्द ढूंढें तो पास; 3 बार गलत स्पेलिंग दी तो फेल'],
     id: ['Rangkai kata bahasa Inggris dari 6 huruf | Setiap huruf hanya bisa dipakai sekali dalam satu ronde | Menemukan 5 kata dihitung lulus; salah mengeja 3 kali dihitung gagal', '1: Lingkaran dan belah ketupat muncul bergantian, kadang dua kali sama berturut-turut — itu adalah \'pembalikan\' | Saat melihat pembalikan, segera tekan \'Balik!\'; saat normal bergantian jangan ditekan (ditekan dihitung salah lapor) | Dalam 24 frame, mengenai 4 kali atau lebih, dan salah lapor tidak lebih dari 2 kali dihitung lulus', '2: Soal memberi poligon, beberapa sudutnya diketahui | Gunakan rumus jumlah sudut dalam (n−2)×180° dikurangi sudut yang diketahui, cari sudut terakhir | Jumlah soal bervariasi sesuai kesulitan (normal 8 soal); menjawab benar sekitar 75% dihitung lulus', '3: Di layar ada dua persegi panjang, panjang dan lebarnya digambar sesuai proporsi asli, bisa langsung dilihat | Soal acak menanyakan membandingkan luas (panjang×lebar) atau keliling (2×(panjang+lebar)) | 10 soal menjawab benar 7 atau lebih dihitung lulus', '4: Di atas alas 3×3 ada menara balok dengan tinggi berbeda | Hitung total balok — jumlah tinggi setiap menara adalah totalnya | Jumlah soal bervariasi sesuai kesulitan (normal 8 soal); menjawab benar sekitar 75% dihitung lulus', '5: Di papan tersebar beberapa kotak, tepat 12 kotak bisa membentuk bingkai persegi panjang | Nyalakan kotak kosong untuk melengkapi bingkai | Tepat menyalakan 12 kotak, dan semuanya jatuh pada bingkai persegi panjang yang sama dihitung lulus; lebih dari 12 kotak dihitung gagal', '6: Papan komponen sesuai kesulitan adalah 3×3 / 4×4 / 5×5, ketuk sekali memutar komponen itu 90° searah jarum jam | Sumber listrik masuk dari kiri atas, tujuannya agar arus sampai ke kotak kanan bawah | Arus sampai ke kanan bawah, dan keluar ke kanan dihitung lulus; langkah habis belum tersambung dihitung gagal', '7: Labirin 9×9, hanya ada satu jalur | Geser layar atau gunakan tombol arah untuk menggerakkan bola, menabrak dinding tidak bergerak | Sampai ke pintu keluar kanan bawah dihitung lulus; langkah melebihi batas dihitung gagal'],
     vi: ['Từ 6 chữ cái ghép thành từ tiếng Anh', 'Mỗi chữ cái trong mỗi vòng chỉ dùng một lần', 'Tìm đủ 5 từ là qua; ghép sai 3 lần là thua'],
     tr: ['6 harften İngilizce kelime türet', 'Her harf her turda yalnızca bir kez kullanılabilir', '5 kelime bulursan turu geçersin; 3 kez yanlış yaparsan kaybedersin'],
@@ -17661,6 +17832,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看到反转立刻点「反转！」；正常交替时不要点（点了算误报）',
       '24 帧内命中 4 次以上、且误报不超过 2 次算通关'
     ],
+    hi: ['गोला और समचतुर्भुज बारी-बारी आते हैं, कभी-कभी एक ही आकार लगातार दो बार आता है — उसे \'रिवर्स\' कहते हैं', 'रिवर्स देखते ही \'रिवर्स!\' दबाएं; सामान्य बारी-बारी पर न दबाएं (दबाया तो गलती)', '24 फ्रेम में 4+ बार सही दबाएं और 2 से ज़्यादा गलत न हों तो पास'],
     vi: ['Hình tròn và hình thoi xen kẽ xuất hiện, thỉnh thoảng hai lần liên tiếp giống nhau — đó là "đảo chiều"', 'Khi thấy đảo chiều hãy nhấn ngay "Đảo chiều!"; khi xen kẽ bình thường đừng nhấn (nhấn là báo nhầm)', 'Trong 24 khung hình trúng 4 lần trở lên và báo nhầm không quá 2 lần là qua'],
     tr: ['Daire ve eşkenar dörtgen dönüşümlü görünür, bazen aynı şekil iki kez üst üste gelir — bu “tersine dönüş”tür', 'Tersine dönüşü görünce hemen “Tersine Dönüş!” butonuna bas; normal dönüşümde basma (basarsan yanlış alarm sayılır)', '24 kare içinde 4 veya daha fazla isabet, ve en fazla 2 yanlış alarm', 'Bu koşulları sağlarsan turu geçersin'],
     en: [
@@ -17720,6 +17892,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '用内角和公式 (n−2)×180° 减去已知角，求出最后一个角',
       '题数随难度变化（普通 8 题）；答对约七成五算通关'
     ],
+    hi: ['सवाल में एक बहुभुज दिया है, जिसके कुछ कोणों की डिग्री पता है', 'अंतः कोणों का सूत्र (n−2)×180° इस्तेमाल करके ज्ञात कोण घटाएं, आखिरी कोण निकालें', 'सवालों की संख्या कठिनाई से बदलती है (सामान्य 8 सवाल); लगभग 75% सही हों तो पास'],
     vi: ['Đề bài cho một đa giác, trong đó vài góc đã biết số đo', 'Dùng công thức tổng góc trong (n−2)×180° trừ đi các góc đã biết để tìm góc cuối', 'Số câu thay đổi theo độ khó (thường 8 câu); trả lời đúng khoảng 75% là qua'],
     tr: ['Çokgenin birkaç açısının ölçüsü verilir', 'İç açılar toplamı formülü (n−2)×180° ile bilinen açıları çıkarıp son açıyı bul', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', 'Yaklaşık %75 doğru cevap geçmek için yeterlidir'],
     en: [
@@ -17779,6 +17952,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '题目随机问比面积（长×宽）还是比周长（2×(长+宽)）',
       '10 题答对 7 题以上算通关'
     ],
+    hi: ['स्क्रीन पर दो आयत हैं, लंबाई-चौड़ाई असली अनुपात में बनी हैं, सीधे देख सकते हैं', 'सवाल बेतरतीब पूछता है — क्षेत्रफल (लंबाई×चौड़ाई) या परिमाप (2×(लंबाई+चौड़ाई)) की तुलना', '10 में से 7+ सही हों तो पास'],
     vi: ['Trên màn hình có hai hình chữ nhật, chiều dài rộng vẽ theo tỉ lệ thật, có thể ước lượng trực tiếp', 'Đề bài ngẫu nhiên hỏi so sánh diện tích (dài×rộng) hay chu vi (2×(dài+rộng))', '10 câu trả lời đúng 7 câu trở lên là qua'],
     tr: ['Ekranda iki dikdörtgen var, uzunluk ve genişlik gerçek oranlarla çizilir, doğrudan gözle ölçülebilir', 'Soru rastgele alan (uzunluk×genişlik) mı yoksa çevre (2×(uzunluk+genişlik)) mi karşılaştırılacağını sorar', '10 sorudan 7 veya daha fazlasını doğru cevaplarsan geçersin', 'Başarı için 10 soruda en az 7 doğru gereklidir'],
     en: [
@@ -17838,6 +18012,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '数出一共有多少块 —— 每根塔的高度相加就是总数',
       '题数随难度变化（普通 8 题）；答对约七成五算通关'
     ],
+    hi: ['3×3 के आधार पर अलग-अलग ऊंचाई के ब्लॉक टॉवर रखे हैं', 'कुल ब्लॉक गिनें — हर टॉवर की ऊंचाई जोड़ें, यही कुल संख्या है', 'सवालों की संख्या कठिनाई से बदलती है (सामान्य 8 सवाल); लगभग 75% सही हों तो पास'],
     vi: ['Trên đế 3×3 xếp các tháp khối có độ cao khác nhau', 'Đếm xem có tất cả bao nhiêu khối — chiều cao mỗi tháp cộng lại là tổng số', 'Số câu thay đổi theo độ khó (thường 8 câu); trả lời đúng khoảng 75% là qua'],
     tr: ['3×3\'lük tabanda farklı yüksekliklerde blok kuleleri istiflenir', 'Toplam kaç blok olduğunu say — her kulenin yüksekliğini toplarsan toplamı bulursun', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', 'Doğru cevapların yaklaşık %75\'i geçmek için yeterlidir'],
     en: [
@@ -17897,6 +18072,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点亮空格把边框补齐',
       '恰好点亮 12 格、而且全落在同一个矩形边框上算通关；超过 12 格就失败'
     ],
+    hi: ['बोर्ड पर कुछ खाने बिखरे हैं, जिनमें से ठीक 12 खाने एक आयत की बॉर्डर बना सकते हैं', 'खाली खानों को दबाकर बॉर्डर पूरा करें', 'ठीक 12 खाने दबाएं और सभी एक ही आयत की बॉर्डर पर हों तो पास; 12 से ज़्यादा दबाए तो फेल'],
     vi: ['Trên bàn cờ rải rác một số ô, trong đó có đúng 12 ô ghép thành viền của một hình chữ nhật', 'Nhấn vào các ô trống để bổ sung cho đủ viền', 'Nhấn đúng 12 ô và tất cả nằm trên cùng một viền hình chữ nhật là qua; quá 12 ô là thua'],
     tr: ['Tahtada dağınık halde bazı kareler bulunur, bunlardan tam 12 tanesi bir dikdörtgenin çerçevesini oluşturabilir', 'Boş kareleri aydınlatarak çerçeveyi tamamla', 'Tam 12 kareyi aydınlat ve hepsi aynı dikdörtgen çerçevesi üzerinde olsun; bu durumda bölüm geçilir', '12’den fazla kare aydınlatılırsa başarısız olursun'],
     en: [
@@ -17956,6 +18132,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '电源从左上角的左边进入，目标是让电流通到右下角那一格',
       '电流通到右下角、并且朝右出去算通关；步数用尽还没接通就失败'
     ],
+    hi: ['कंपोनेंट बोर्ड कठिनाई के हिसाब से 3×3 / 4×4 / 5×5 है, एक बार दबाने पर वह कंपोनेंट 90° घड़ी की दिशा में घूमता है', 'बिजली ऊपर-बाएं से अंदर आती है, लक्ष्य है कि करंट नीचे-दाएं वाले खाने तक पहुंचे', 'करंट नीचे-दाएं पहुंचकर दाईं ओर बाहर निकले तो पास; चालें खत्म हुईं और कनेक्ट नहीं हुआ तो फेल'],
     vi: ['Bảng linh kiện theo độ khó là 3×3 / 4×4 / 5×5, nhấn một cái thì linh kiện đó xoay 90° theo chiều kim đồng hồ', 'Nguồn điện đi vào từ bên trái ô góc trên bên trái, mục tiêu là cho dòng điện chạy tới ô góc dưới bên phải', 'Dòng điện tới góc dưới bên phải và đi ra theo hướng phải là qua; hết bước chưa nối được là thua'],
     en: [
       'The board is 3×3 / 4×4 / 5×5 depending on difficulty — each tap rotates that component 90° clockwise',
@@ -18014,6 +18191,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '滑动屏幕或用方向键走球，撞墙就不动',
       '走到右下角的出口算通关；步数超过上限就失败'
     ],
+    hi: ['9×9 की भूलभुलैया, केवल एक ही रास्ता है', 'स्क्रीन पर स्वाइप करें या दिशा बटन से गेंद चलाएँ, दीवार से टकराने पर नहीं चलेगी', 'नीचे दाएँ कोने के निकास तक पहुँचना जीत है; कदमों की सीमा पार करने पर हार'],
     vi: ['Mê cung 9×9, chỉ có một đường đi duy nhất', 'Trượt màn hình hoặc dùng phím mũi tên để lăn bóng, đụng tường thì không đi được', 'Đi tới lối ra góc dưới bên phải là qua; vượt quá số bước giới hạn là thua'],
     tr: ['9×9 labirent, yalnızca tek bir geçiş yolu var', 'Ekranı kaydır veya ok tuşlarıyla topu hareket ettir, duvara çarparsa hareket etmez', 'Sağ alt köşedeki çıkışa ulaşırsan turu geçersin; adım sınırını aşarsan başarısız olursun'],
     en: [
@@ -18073,6 +18251,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只能走进「与脚下同色」的上下左右相邻砖 —— 每走一步，颜色基准就换成新踩的那块',
       '踩到终点 🏁 算通关；步数超过上限就失败'
     ],
+    hi: ['6×6 की रंगीन टाइलें, शुरुआत यादृच्छिक है', 'केवल उसी आस-पास की टाइल पर चलें जो \'आपके पैरों के नीचे के रंग\' से मेल खाती हो — हर कदम पर रंग का आधार नई टाइल बन जाता है', 'अंतिम झंडे 🏁 तक पहुँचना जीत है; कदमों की सीमा पार करने पर हार'],
     id: ['Papan bata 6×6, titik awal acak', 'Hanya bisa melangkah ke bata yang bersebelahan (atas/bawah/kiri/kanan) dengan warna yang sama dengan pijakan — setiap langkah, acuan warna berganti ke bata yang baru diinjak', 'Mencapai garis akhir 🏁 dihitung menang; jika langkah melebihi batas, gagal'],
     vi: ['Bàn gạch màu 6×6, điểm xuất phát ngẫu nhiên', 'Chỉ được đi vào ô liền kề trên/dưới/trái/phải "cùng màu với ô đang đứng" — mỗi bước đi, màu chuẩn sẽ đổi sang màu ô mới đạp lên', 'Đạp tới đích 🏁 là qua; vượt quá số bước giới hạn là thua'],
     tr: ['6×6 renkli tuğla tahtası, başlangıç rastgele', 'Sadece “ayağının altındakiyle aynı renkte” olan üst, alt, sol, sağ komşu tuğlalara gidebilirsin — her adımda renk referansı yeni bastığın tuğla olur', 'Bitişe 🏁 basarsan geçersin; adım sınırını aşarsan kaybedersin'],
@@ -18133,6 +18312,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '底部是一条指南针指令带：点「走一步」就按当前指令的方向走，撞墙也会白扣一步',
       '点 ⇄ 可以反转整条指令带（用来排错，不扣步数）；走到右下角出口算通关，步数用尽就失败'
     ],
+    hi: ['7×7 की भूलभुलैया, रास्ता होना निश्चित है', 'नीचे एक कम्पास निर्देश पट्टी है: \'एक कदम चलें\' दबाने पर वर्तमान निर्देश की दिशा में चलें, दीवार से टकराने पर भी कदम कटेगा', '⇄ दबाने पर पूरी निर्देश पट्टी उलट जाती है (गलती सुधारने के लिए, कदम नहीं कटता); नीचे दाएँ निकास तक पहुँचना जीत है, कदम खत्म होने पर हार'],
     id: ['Labirin 7×7, dijamin ada jalan', 'Di bagian bawah ada pita perintah kompas: tekan \'langkah satu\' untuk bergerak sesuai arah perintah saat ini, menabrak dinding juga tetap mengurangi satu langkah', 'Tekan ⇄ untuk membalik seluruh pita perintah (untuk koreksi, tidak mengurangi langkah); mencapai pintu keluar di pojok kanan bawah dihitung menang, jika langkah habis maka gagal'],
     vi: ['Mê cung 7×7, đảm bảo có đường đi', 'Phía dưới là dải lệnh la bàn: nhấn "đi một bước" thì đi theo hướng của lệnh hiện tại, đụng tường cũng vẫn mất một bước', 'Nhấn ⇄ để đảo ngược toàn bộ dải lệnh (dùng để sửa sai, không mất bước); đi tới lối ra góc dưới bên phải là qua, hết bước là thua'],
     tr: ['7×7 labirent, yolun olduğu garanti | Altta bir pusula komut şeridi var: “bir adım at”a basınca mevcut komutun yönünde ilerlenir, duvara çarpmak da bir adımı boşa harcatır | ⇄ tuşuna basmak tüm komut şeridini ters çevirir (hata ayıklamak için, adım harcatmaz); sağ alt köşedeki çıkışa ulaşmak başarı, adımlar biterse başarısızlık'],
@@ -18193,6 +18373,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点格子循环切换 A / B / C，把配对的字母放进正确的格子里',
       '全部放对算过关；关卡数随难度（4 / 6 / 8 关），过约七成算通关'
     ],
+    hi: ['एक घन का खुला चित्र, छह फलक जोड़ियों में हैं', 'टाइल पर दबाकर A / B / C बदलें, मिलान वाले अक्षर सही जगह रखें', 'सब सही रखने पर जीत; स्तरों की संख्या कठिनाई के अनुसार (4 / 6 / 8 स्तर), लगभग सत्तर प्रतिशत पार करने पर जीत'],
     id: ['Gambar bentangan kubus, enam sisi berpasangan', 'Klik kotak untuk mengganti A / B / C secara berurutan, letakkan huruf yang berpasangan ke kotak yang benar', 'Semua benar dianggap lolos; jumlah level tergantung kesulitan (4 / 6 / 8 level), melewati sekitar tujuh puluh persen dianggap menang'],
     vi: ['Hình khai triển của một khối lập phương, sáu mặt chia thành từng cặp', 'Nhấn vào ô để chuyển vòng A / B / C, đặt các chữ cái được ghép cặp vào đúng ô', 'Đặt đúng hết là qua; số màn thay đổi theo độ khó (4 / 6 / 8 màn), qua khoảng 70% là thắng'],
     tr: ['Bir küpün açılımı, altı yüz ikişerli çift oluşturur', 'Kareye tıklayarak A / B / C arasında döngüsel geçiş yap, eşleşen harfleri doğru karelere yerleştir', 'Hepsini doğru yerleştirirsen seviye geçilir; seviye sayısı zorluğa göre değişir (4 / 6 / 8 seviye)', 'Yaklaşık %70’ini geçersen oyunu tamamlarsın'],
@@ -18253,6 +18434,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看 A 和 B 之间是「啮合」（齿轮直接咬合）还是「皮带相连」',
       '口诀：啮合反向、皮带同向；过完本档题数（普通 8 题）算通关，答错 3 题就失败'
     ],
+    hi: ['A मुख्य पहिया है, दिशा दी गई है; B वह पहिया है जिसका आपको अनुमान लगाना है', 'देखें A और B के बीच \'दाँतों का मेल\' (गियर सीधे जुड़े) है या \'बेल्ट से जुड़े\' हैं', 'नियम: दाँतों में उलटी दिशा, बेल्ट में समान दिशा; इस स्तर के सारे प्रश्न (सामान्य 8 प्रश्न) पूरे करने पर जीत, 3 गलत उत्तरों पर हार'],
     id: ['A adalah roda penggerak, arah putarannya sudah diberikan; B adalah roda yang harus kamu tentukan', 'Lihat apakah antara A dan B terhubung \'gigi\' (roda gigi langsung) atau \'sabuk\'', 'Rumus: gigi berlawanan arah, sabuk searah; menyelesaikan semua soal di babak ini (biasa 8 soal) dianggap menang, salah 3 kali maka gagal'],
     vi: ['A là bánh chủ động, chiều quay đã cho; B là bánh bạn cần xác định', 'Xem giữa A và B là "ăn khớp" (bánh răng cắn trực tiếp) hay "nối bằng dây đai"', 'Mẹo: ăn khớp thì ngược chiều, dây đai thì cùng chiều; làm hết số câu của màn (thường 8 câu) là qua, sai 3 câu là thua'],
     tr: ['A aktif dişlidir, yönü verilmiştir; B ise senin tahmin etmen gereken dişlidir', 'A ile B arasında "kavrama" (dişliler doğrudan birbirine geçer) mı yoksa "kayış bağlantısı" mı olduğuna bak', 'Kural: kavrama ters yön, kayış aynı yön; bu seviyedeki soru sayısını (normal 8 soru) bitirince geçersin, 3 soru yanlış yaparsan başarısız olursun'],
@@ -18313,6 +18495,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '在脑子里执行这串指令，算出最后落在哪一格',
       '点出那个格子；题数随难度变化（普通 6 题），答对约七成算通关'
     ],
+    hi: ['स्क्रीन पर एक शुरुआती बिंदु और दिशा निर्देश (ऊपर/नीचे/बाएँ/दाएँ कितने कदम) दिए हैं', 'इन निर्देशों को मन में चलाकर बताएँ कि अंतिम स्थान कौन सा है', 'उस टाइल पर दबाएँ; प्रश्नों की संख्या कठिनाई के अनुसार (सामान्य 6 प्रश्न), लगभग सत्तर प्रतिशत सही करने पर जीत'],
     id: ['Layar menampilkan titik awal dan serangkaian perintah perpindahan (atas/bawah/kiri/kanan masing-masing beberapa langkah)', 'Bayangkan di kepala menjalankan perintah ini, hitung di kotak mana akhirnya', 'Klik kotak itu; jumlah soal berubah sesuai kesulitan (biasa 6 soal), benar sekitar tujuh puluh persen dianggap menang'],
     vi: ['Màn hình cho một điểm xuất phát và một chuỗi lệnh di chuyển (lên/xuống/trái/phải mỗi hướng mấy bước)', 'Tính nhẩm chuỗi lệnh này để biết cuối cùng rơi vào ô nào', 'Nhấn vào ô đó; số câu thay đổi theo độ khó (thường 6 câu), trả lời đúng khoảng 70% là qua'],
     en: [
@@ -18372,6 +18555,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点两个格子就能交换它们的位置',
       '在步数上限内把色块按色相排成一道严格递增的彩虹算通关（简单 27 步 / 普通 18 / 困难 15）'
     ],
+    hi: ['16 रंगीन ब्लॉक एक ग्रिड में बिखरे हैं', 'दो टाइलों पर दबाकर उनकी जगह बदलें', 'कदमों की सीमा के भीतर रंगों को क्रम से एक सख्त इंद्रधनुष बनाना जीत है (आसान 27 कदम / सामान्य 18 / कठिन 15)'],
     id: ['16 blok warna diacak dalam satu papan', 'Klik dua kotak untuk menukar posisinya', 'Dalam batas langkah, susun blok warna menjadi pelangi yang meningkat ketat sesuai urutan warna dianggap menang (mudah 27 langkah / biasa 18 / sulit 15)'],
     vi: ['16 khối màu bị xáo trộn xếp trong một lưới', 'Nhấn hai ô để hoán đổi vị trí của chúng', 'Trong số bước giới hạn xếp các khối màu theo sắc độ thành một dải cầu vồng tăng dần là qua (dễ 27 bước / thường 18 / khó 15)'],
     en: [
@@ -18431,6 +18615,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只能先抽出「没有被别人压着」的那一块',
       '在步数预算内全部抽出来算通关（简单 12 步 / 普通 8 / 困难 6）'
     ],
+    hi: ['कई खूँटियाँ एक-दूसरे में फँसी हैं, दबी हुई हैं', 'केवल वही खूँटी निकालें जिस पर कोई और नहीं दबा है', 'कदमों की सीमा के भीतर सब निकालना जीत है (आसान 12 कदम / सामान्य 8 / कठिन 6)'],
     id: ['Beberapa balok kunci saling mengunci, ditekan bersama', 'Hanya bisa mencabut balok yang \'tidak tertindih balok lain\'', 'Mencabut semuanya dalam batas langkah dianggap menang (mudah 12 langkah / biasa 8 / sulit 6)'],
     vi: ['Mấy miếng khớp móc vào nhau, ép chồng lên nhau', 'Chỉ được rút ra miếng "không bị miếng khác đè lên" trước', 'Trong ngân sách bước rút ra hết tất cả là qua (dễ 12 bước / thường 8 / khó 6)'],
     en: [
@@ -18490,6 +18675,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点镜子让它旋转，把激光折进各自的探头（／ 右→上、上→右；＼ 右→下、下→右）',
       '14 步内点亮全部探头算通关'
     ],
+    hi: ['बोर्ड पर दर्पण और दो लेज़र किरणें रखी हैं', 'दर्पण को घुमाने के लिए टैप करें, लेज़र को अपने-अपने सेंसर में मोड़ें (／ दाएँ→ऊपर, ऊपर→दाएँ; ＼ दाएँ→नीचे, नीचे→दाएँ)', '14 चरणों में सभी सेंसर जलाएँ, पास मानें'],
     id: ['Di papan ada cermin dan dua sinar laser', 'Klik cermin untuk memutarnya, arahkan laser ke sensor masing-masing (／ kanan→atas, atas→kanan; ＼ kanan→bawah, bawah→kanan)', 'Menyalakan semua sensor dalam 14 langkah dianggap menang'],
     vi: ['Trên bàn cờ đặt gương và hai tia laser', 'Nhấn gương để xoay, bẻ tia laser vào đầu thu tương ứng (／ phải→trên, trên→phải; ＼ phải→dưới, dưới→phải)', 'Trong 14 bước sáng hết tất cả đầu thu là qua'],
     en: [
@@ -18549,6 +18735,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点镜子旋转，把两束激光都折进探头',
       '18 步内点亮全部探头算通关'
     ],
+    hi: ['इस संस्करण में प्रकाश पथ लंबा और जटिल है, छह दर्पणों से दो किरणों को मोड़ना है', 'दर्पण घुमाकर दोनों लेज़र किरणों को सेंसर में मोड़ें', '18 चरणों में सभी सेंसर जलाएँ, पास मानें'],
     id: ['Versi ini jalur cahayanya lebih panjang dan berliku, perlu menggunakan enam cermin untuk memandu dua berkas cahaya | Putar cermin untuk membelokkan kedua laser ke sensor | Menyalakan semua sensor dalam 18 langkah dihitung menang'],
     vi: ['Phiên bản này đường quang dài hơn và quanh co hơn, cần dùng sáu gương để dẫn hai tia sáng', 'Nhấn gương xoay để bẻ cả hai tia laser vào đầu thu', 'Trong 18 bước sáng hết tất cả đầu thu là qua'],
     en: [
@@ -18608,6 +18795,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后题目会问「从 A 走到 B 要往哪个方向」',
       '凭记忆点出那个方向'
     ],
+    hi: ['स्क्रीन पर पहले कुछ स्थान (इमोजी) नौ-ग्रिड में दिखते हैं, याद करने के बाद छिप जाते हैं', 'फिर सवाल पूछा जाता है «A से B तक जाने के लिए किस दिशा में जाएँ»', 'याददाश्त से उस दिशा पर टैप करें'],
     id: ['Layar pertama-tama menampilkan posisi beberapa lokasi (emoji) di papan sembilan kotak, setelah diingat lalu menghilang | Kemudian soal bertanya “dari A ke B harus ke arah mana” | Ketuk arah itu berdasarkan ingatan'],
     vi: ['Màn hình hiện ra vị trí của vài địa điểm (emoji) trên lưới 3×3, nhớ rồi thì chúng sẽ ẩn đi', 'Sau đó đề bài hỏi "đi từ A đến B thì đi hướng nào"', 'Dựa vào trí nhớ nhấn ra hướng đó'],
     en: [
@@ -18667,6 +18855,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断右边那组是左边的「纯旋转」，还是被偷偷镜像过了',
       '普通档：10 题答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['बाएँ एक समूह है, दाएँ दूसरा', 'तय करें कि दाएँ वाला बाएँ का «शुद्ध घुमाव» है, या चुपके से मिरर किया गया है', 'सामान्य स्तर: 10 में 8 से अधिक सही, पास; प्रश्न संख्या और पास-सीमा कठिनाई के साथ बदलती है'],
     id: ['Di kiri ada satu kelompok bentuk, di kanan ada kelompok lain | Tentukan apakah kelompok kanan adalah “rotasi murni” dari kiri, atau sudah dicerminkan secara diam-diam | Level normal: 10 soal, benar 8 atau lebih dihitung menang; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Bên trái là một nhóm hình, bên phải là một nhóm khác', 'Hãy xác định nhóm bên phải là \'xoay thuần túy\' của nhóm bên trái, hay đã bị lật ảnh một cách kín đáo', 'Mức thường: 10 câu trả lời đúng từ 8 câu trở lên là qua màn; số câu và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
@@ -18726,6 +18915,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断右边是不是左边沿中轴翻转出来的真镜像',
       '普通档：10 题答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['बाएँ एक आकृति, दाएँ एक आकृति', 'तय करें कि दाएँ वाला बाएँ का मध्य-अक्ष पर सच्चा मिरर है या नहीं', 'सामान्य स्तर: 10 में 8 से अधिक सही, पास; प्रश्न संख्या और पास-सीमा कठिनाई के साथ बदलती है'],
     id: ['Di kiri satu bentuk, di kanan satu bentuk | Tentukan apakah yang kanan adalah bayangan cermin asli dari kiri yang diputar pada sumbu tengah | Level normal: 10 soal, benar 8 atau lebih dihitung menang; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Bên trái một hình, bên phải một hình', 'Hãy xác định hình bên phải có phải là ảnh phản chiếu thật sự của hình bên trái khi lật theo trục giữa hay không', 'Mức thường: 10 câu trả lời đúng từ 8 câu trở lên là qua màn; số câu và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
@@ -18785,6 +18975,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '所以按「左」其实会往右走，「右」其实往左',
       '走到 🏁 算通关；步数耗尽就失败'
     ],
+    hi: ['स्क्रीन दर्पण की दुनिया है — दुनिया बाएँ-दाएँ उलटी है', 'इसलिए «बाएँ» दबाने पर दाएँ जाएँगे, «दाएँ» पर बाएँ', '🏁 तक पहुँचें, पास; चरण खत्म हुए तो हार'],
     id: ['Layar adalah dunia cermin — dunia terbalik kiri-kanan | Jadi menekan “kiri” sebenarnya bergerak ke kanan, “kanan” sebenarnya ke kiri | Capai 🏁 untuk menang; jika langkah habis maka gagal'],
     vi: ['Màn hình là thế giới trong gương — thế giới bị đảo ngược trái phải', 'Vì vậy nhấn \'trái\' thực ra sẽ đi sang phải, \'phải\' thực ra đi sang trái', 'Đi đến 🏁 là qua màn; hết số bước là thất bại'],
     en: [
@@ -18844,6 +19035,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '沿着目标形状一点点描过去',
       '关卡数随难度（2 / 3 / 4 关），全部画完算通关；笔数耗尽就失败（可以「擦掉」反悔）'
     ],
+    hi: ['आप दर्पण पर रेखा खींचते हैं — बाएँ टैप करें, लेकिन रेखा दाएँ बनती है', 'लक्ष्य आकृति पर धीरे-धीरे खींचें', 'स्तर संख्या कठिनाई के साथ (2 / 3 / 4), सब खींचें तो पास; स्ट्रोक खत्म हुए तो हार («मिटाएँ» से पलट सकते हैं)'],
     id: ['Kamu menggambar garis di atas cermin — mengetuk kiri, hasil gambar muncul di kanan | Telusuri perlahan mengikuti bentuk target | Jumlah level sesuai tingkat kesulitan (2 / 3 / 4 level), selesaikan semua untuk menang; jika goresan habis maka gagal (bisa “hapus” untuk mengulang)'],
     vi: ['Bạn đang vẽ trên một tấm gương — chạm vào bên trái, nhưng nét vẽ lại xuất hiện bên phải', 'Hãy vẽ theo hình mục tiêu từng chút một', 'Số màn thay đổi theo độ khó (2 / 3 / 4 màn), vẽ xong tất cả là qua màn; hết số nét vẽ là thất bại (có thể \'tẩy\' để làm lại)'],
     en: [
@@ -18903,6 +19095,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每题两问都要答：大图是什么？小图是什么？',
       '12 题里每题两问全对才算这一题得分；答对 8 题以上算通关（时限随难度）'
     ],
+    hi: ['एक चित्र में, बड़ी आकृति एक अक्षर है, और उसे बनाने वाली छोटी आकृति दूसरा अक्षर है', 'हर प्रश्न में दोनों उत्तर दें: बड़ी क्या है? छोटी क्या है?', '12 में हर प्रश्न के दोनों सही हों तो अंक; 8 से अधिक सही तो पास (समय सीमा कठिनाई के साथ बदलती है)'],
     id: ['Dalam satu gambar, bentuk besar adalah satu huruf, dan bentuk kecil yang menyusunnya adalah huruf lain | Setiap soal ada dua pertanyaan yang harus dijawab: bentuk besar apa? bentuk kecil apa? | Dari 12 soal, hanya jika kedua jawaban benar pada satu soal maka soal itu mendapat poin; benar 8 soal atau lebih dihitung menang (batas waktu sesuai tingkat kesulitan)'],
     vi: ['Trong một bức tranh, hình lớn là một chữ cái, còn các hình nhỏ tạo nên nó lại là một chữ cái khác', 'Mỗi câu phải trả lời cả hai: hình lớn là gì? Hình nhỏ là gì?', '12 câu, mỗi câu phải đúng cả hai mới tính điểm; trả lời đúng từ 8 câu trở lên là qua màn (thời gian thay đổi theo độ khó)'],
     en: [
@@ -18962,6 +19155,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '其中混进了一个「不一样的字符」',
       '普通档：把它点出来；10 题答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['एक ग्रिड में एक जैसे कई चिह्न भरे हुए हैं', 'इनमें एक \'अलग चिह्न\' छिपा है', 'सामान्य स्तर: उसे छूकर चुनें; 10 में से 8 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Satu kotak berisi banyak karakter yang sama berdesakan | Di antaranya ada satu “karakter yang berbeda” yang terselip | Level normal: ketuk karakter itu; 10 soal, benar 8 atau lebih dihitung menang; jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Trong một ô có rất nhiều ký tự giống nhau xếp dày đặc', 'Trong đó có lẫn một \'ký tự khác biệt\'', 'Mức thường: hãy chạm vào nó; 10 câu trả lời đúng từ 8 câu trở lên là qua màn; số câu và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
@@ -19021,6 +19215,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '在折好的纸上打孔',
       '展开后孔会镜像成四份；与目标图案完全一致算通关，步数用尽还没对上就失败'
     ],
+    hi: ['कागज को दो बार मोड़ा गया है, इसलिए आप ऊपर बाएँ कोने का चौथाई हिस्सा देख रहे हैं', 'मुड़े हुए कागज पर छेद करें', 'खोलने पर छेद चार हिस्सों में प्रतिबिंबित होंगे; लक्ष्य चित्र से पूरी तरह मेल खाने पर पास, चरण खत्म होने पर असफल'],
     id: ['Kertas dilipat dua kali, jadi yang kamu lihat adalah seperempat bagian kiri atas | Buat lubang di kertas yang sudah dilipat | Setelah dibuka, lubang akan tercermin menjadi empat bagian; jika sama persis dengan pola target, kamu menang, jika langkah habis dan belum cocok, kamu kalah'],
     vi: ['Tờ giấy được gấp đôi hai lần, vì vậy bạn thấy phần một phần tư ở góc trên bên trái', 'Đục lỗ trên tờ giấy đã gấp', 'Khi mở ra, các lỗ sẽ phản chiếu thành bốn phần; khớp hoàn toàn với hình mục tiêu là qua màn, hết số bước mà chưa khớp là thất bại'],
     en: [
@@ -19080,6 +19275,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要按他看到的方位来选，不是按你的',
       '选出他视野里对应的那个物品；8 题答对 6 题以上算通关'
     ],
+    hi: ['कमरे में एक पर्यवेक्षक खड़ा है, तीर उसकी दिशा दिखाता है', 'उसके दृष्टिकोण से चुनें, अपने से नहीं', 'उसकी दृष्टि में दिखने वाली वस्तु चुनें; 8 में से 6 सही होने पर पास'],
     id: ['Di dalam ruangan ada seorang pengamat, panah menunjukkan arah hadapnya | Pilih berdasarkan arah pandangnya, bukan arah pandanganmu | Pilih benda yang sesuai dengan bidang pandangnya; lulus jika menjawab benar 6 dari 8 soal'],
     vi: ['Trong phòng có một người quan sát, mũi tên chỉ hướng anh ta đang đối mặt', 'Phải chọn theo hướng nhìn của anh ta, không phải theo hướng của bạn', 'Chọn đồ vật tương ứng trong tầm nhìn của anh ta; 8 câu trả lời đúng từ 6 câu trở lên là qua màn'],
     en: [
@@ -19139,6 +19335,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '在右边点格子，画出一样的图案（再点一次可以擦掉）',
       '64 格全部对上算通关；步数用尽还没画对就失败'
     ],
+    hi: ['बाएँ लक्ष्य पिक्सेल चित्र है', 'दाएँ ग्रिड में टैप करके वही चित्र बनाएं (फिर टैप करने से मिट जाएगा)', 'सभी 64 ग्रिड सही होने पर पास; चरण खत्म होने पर असफल'],
     id: ['Di kiri ada gambar piksel target | Di kanan, klik kotak untuk menggambar pola yang sama (klik lagi untuk menghapus) | Lulus jika semua 64 kotak cocok; jika langkah habis dan belum selesai, kamu kalah'],
     vi: ['Bên trái là một hình ảnh pixel mục tiêu', 'Ở bên phải, chạm vào các ô để vẽ ra hình giống hệt (chạm lại lần nữa có thể tẩy)', '64 ô khớp hoàn toàn là qua màn; hết số bước mà chưa vẽ đúng là thất bại'],
     en: [
@@ -19198,6 +19395,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '灰色的格子是墙，放不了',
       '把所有空格都铺满算通关；步数用尽还没铺满就失败'
     ],
+    hi: ['एक डोमिनो उठाएं, फिर बोर्ड पर टैप करके रखें (पहले से रखे गए को टैप करके उठा सकते हैं)', 'ग्रे ग्रिड दीवार हैं, वहाँ नहीं रख सकते', 'सभी खाली ग्रिड भरने पर पास; चरण खत्म होने पर असफल'],
     id: ['Ambil satu kartu domino, lalu klik papan untuk meletakkannya (klik kotak yang sudah terisi untuk mengangkatnya) | Kotak abu-abu adalah dinding, tidak bisa ditempati | Lulus jika semua kotak kosong terisi penuh; jika langkah habis dan belum penuh, kamu kalah'],
     vi: ['Chọn một quân domino, rồi chạm vào bàn cờ để đặt nó xuống (chạm vào ô đã đặt có thể nhấc lên)', 'Các ô màu xám là tường, không đặt được', 'Lấp kín tất cả các ô trống là qua màn; hết số bước mà chưa lấp kín là thất bại'],
     en: [
@@ -19257,6 +19455,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 4 张剪影里挑出「正好转过这个角度」的那一张',
       '6 题答对 4 题以上算通关'
     ],
+    hi: ['एक मूल आकृति और प्रकाश स्रोत का घूर्णन कोण दिया गया है', '4 छायाओं में से वह चुनें जो \'ठीक उसी कोण\' पर घूमी है', '6 में से 4 सही होने पर पास'],
     id: ['Diberikan bentuk asli dan sudut putaran sumber cahaya | Pilih dari 4 siluet yang tepat sesuai sudut putaran tersebut | Lulus jika menjawab benar 4 dari 6 soal'],
     vi: ['Cho một hình gốc, cùng góc mà nguồn sáng đã xoay', 'Chọn từ 4 hình bóng một hình \'xoay đúng góc đó\'', '6 câu trả lời đúng từ 4 câu trở lên là qua màn'],
     en: [
@@ -19316,6 +19515,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '找出它们之间的变换规律（每步转 90°？右移一格？多长一格？）',
       '挑出第 5 个；6 题答对 4 题以上算通关'
     ],
+    hi: ['क्रम से 4 ग्रिड चित्र दिए गए हैं', 'उनके बीच का परिवर्तन नियम खोजें (हर चरण में 90° घूमना? एक ग्रिड दाएँ? एक लंबा?)', '5वाँ चुनें; 6 में से 4 सही होने पर पास'],
     id: ['Diberikan 4 gambar kotak secara berurutan | Temukan pola perubahannya (setiap langkah diputar 90°? digeser satu kotak? bertambah satu kotak?) | Pilih gambar ke-5; lulus jika menjawab benar 4 dari 6 soal'],
     vi: ['Lần lượt cho 4 hình vuông ô lưới', 'Tìm ra quy luật biến đổi giữa chúng (mỗi bước xoay 90°? dịch phải 1 ô? dài thêm 1 ô?)', 'Chọn ra hình thứ 5; 6 câu trả lời đúng từ 4 câu trở lên là qua màn'],
     en: [
@@ -19375,6 +19575,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '剪影只看轮廓 —— 挑出轮廓完全相同的那一张（转过的不算）',
       '6 题答对 4 题以上算通关'
     ],
+    hi: ['ब्लॉक का रंग और पैटर्न मायने नहीं रखते', 'छाया केवल आकृति देखती है — बिल्कुल समान आकृति वाली चुनें (घुमाई गई नहीं)', '6 में से 4 सही होने पर पास'],
     id: ['Warna dan motif balok tidak dihitung | Siluet hanya dilihat dari bentuk luar — pilih yang bentuknya sama persis (yang diputar tidak dihitung) | Lulus jika menjawab benar 4 dari 6 soal'],
     vi: ['Màu sắc và hoa văn của các khối gỗ không được tính', 'Hình bóng chỉ nhìn đường viền — chọn hình có đường viền hoàn toàn giống hệt (hình đã xoay không tính)', '6 câu trả lời đúng từ 4 câu trở lên là qua màn'],
     en: [
@@ -19434,6 +19635,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断它关于哪一条轴对称',
       '每题正确答案只有一条；8 题答对 6 题以上算通关'
     ],
+    hi: ['स्क्रीन पर एक 4×4 पैटर्न', 'पता लगाएं कि यह किस अक्ष के सापेक्ष सममित है', 'प्रत्येक प्रश्न का केवल एक सही उत्तर है; 8 में से 6 से अधिक सही होने पर पास'],
     id: ['Sebuah pola 4×4 di layar', 'Tentukan terhadap sumbu simetri mana pola tersebut simetris', 'Setiap soal hanya memiliki satu jawaban benar; lulus jika menjawab benar minimal 6 dari 8 soal'],
     vi: ['Trên màn hình có một hình 4×4', 'Hãy xác định nó đối xứng qua trục nào', 'Mỗi câu chỉ có một đáp án đúng; 8 câu trả lời đúng từ 6 câu trở lên là qua màn'],
     en: [
@@ -19493,6 +19695,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点已经铺好的砖可以把它取回来重放',
       '铺满算通关；12 次机会用完还没铺满就失败'
     ],
+    hi: ['4 ईंटों से छाया को बिल्कुल सटीक भरें', 'पहले से रखी ईंट पर क्लिक करके उसे वापस ले सकते हैं और फिर से रख सकते हैं', 'पूरा भरना पास; 12 मौकों में न भर पाने पर फेल'],
     id: ['Gunakan 4 bata untuk menutupi area bayangan secara rapat tanpa celah', 'Klik bata yang sudah dipasang untuk mengambilnya kembali dan menaruhnya ulang', 'Lulus jika tertutup penuh; gagal jika 12 kesempatan habis dan belum tertutup penuh'],
     vi: ['Dùng 4 viên gạch để lát kín vùng bóng mờ một cách khít khao', 'Chạm vào viên gạch đã đặt có thể lấy lại để đặt lại', 'Lát kín là qua màn; dùng hết 12 lượt mà chưa lát kín là thất bại'],
     en: [
@@ -19552,6 +19755,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '两张图的洞数相同，就是拓扑等价（可以互相拉伸变过去）',
       '题数与通关线随难度变化（约七成）算通关'
     ],
+    hi: ['आकार नहीं, केवल \'छेद\' देखें', 'दोनों चित्रों में छेदों की संख्या समान हो तो टोपोलॉजिकल समान (एक को खींचकर दूसरे में बदला जा सकता है)', 'प्रश्नों की संख्या और पास लाइन कठिनाई के अनुसार बदलती है (लगभग सत्तर प्रतिशत) पास'],
     id: ['Jangan lihat bentuknya, hanya lihat \'lubangnya\'', 'Jika dua gambar memiliki jumlah lubang yang sama, maka keduanya ekuivalen secara topologi (dapat diregangkan satu sama lain)', 'Jumlah soal dan batas kelulusan berubah sesuai tingkat kesulitan (sekitar tujuh puluh persen) untuk lulus'],
     vi: ['Không nhìn hình dạng, chỉ nhìn \'lỗ\'', 'Hai hình có số lỗ bằng nhau thì tương đương topo (có thể kéo giãn biến đổi qua lại)', 'Số câu và ngưỡng qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm) là qua màn'],
     en: [
@@ -19611,6 +19815,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '大盘不能压在小盘上面，一次只能搬一个',
       '搬完算通关；40 步还搬不完就失败'
     ],
+    hi: ['पूरी थाली का ढेर सबसे बाएं खंभे से सबसे दाएं खंभे पर ले जाएं', 'बड़ी थाली छोटी के ऊपर नहीं रख सकते, एक बार में केवल एक थाली उठा सकते हैं', 'पूरा ले जाना पास; 40 कदम में न ले जाने पर फेल'],
     id: ['Pindahkan seluruh tumpukan piring dari tiang paling kiri ke tiang paling kanan', 'Piring besar tidak boleh diletakkan di atas piring kecil, sekali pindah hanya satu piring', 'Lulus jika semua piring dipindahkan; gagal jika belum selesai dalam 40 langkah'],
     vi: ['Chuyển cả chồng đĩa từ cột ngoài cùng bên trái sang cột ngoài cùng bên phải', 'Đĩa lớn không được đè lên đĩa nhỏ, mỗi lần chỉ chuyển một cái', 'Chuyển xong là qua màn; 40 bước mà chưa chuyển xong là thất bại'],
     en: [
@@ -19670,6 +19875,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把三个球摆成目标的样子',
       '摆成算通关；步数超过「最少步数 + 5」就失败'
     ],
+    hi: ['एक बार में एक गेंद उठाएं, और बड़ी गेंद छोटी के ऊपर नहीं रख सकते', 'तीनों गेंदों को लक्ष्य के अनुसार रखें', 'रखना पास; कदम \'न्यूनतम कदम + 5\' से अधिक होने पर फेल'],
     id: ['Pindahkan satu bola setiap kali, dan bola besar tidak boleh menimpa bola kecil', 'Susun tiga bola menjadi bentuk target', 'Lulus jika tersusun sesuai target; gagal jika langkah melebihi \'langkah minimum + 5\''],
     vi: ['Mỗi lần chuyển một quả bóng, và bóng lớn không được đè lên bóng nhỏ', 'Xếp ba quả bóng thành đúng hình mục tiêu', 'Xếp đúng là qua màn; số bước vượt quá \'số bước tối thiểu + 5\' là thất bại'],
     en: [
@@ -19729,6 +19935,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从 🚩 出发，按原来的路线一格一格点下去；点错就断线重来',
       '3 条路线全部描完算通关；断线 4 次就失败'
     ],
+    hi: ['पहले जलती हुई राह देखें, फिर वह बुझ जाती है', '🚩 से शुरू करके मूल राह पर एक-एक करके क्लिक करें; गलत क्लिक पर रेखा टूट जाती है और फिर से शुरू करें', '3 राहें पूरी करना पास; 4 बार रेखा टूटने पर फेल'],
     id: ['Lihat dulu rute yang menyala, lalu rute tersebut padam', 'Mulai dari 🚩, ketuk satu per satu mengikuti rute aslinya; jika salah ketuk maka putus dan ulangi dari awal', 'Lulus jika 3 rute selesai digambar; gagal jika putus 4 kali'],
     vi: ['Xem trước một lần đường đi được sáng lên, sau đó nó sẽ tắt', 'Xuất phát từ 🚩, chạm từng ô theo đúng đường đi ban đầu; chạm sai là đứt đoạn phải làm lại', 'Vẽ xong cả 3 đường là qua màn; đứt đoạn 4 lần là thất bại'],
     en: [
@@ -19788,6 +19995,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看清顺序，然后按同样的顺序把动作点一遍',
       '过完本档关数（4 / 6 / 8 关）算通关；错 3 次就失败'
     ],
+    hi: ['स्क्रीन पर एक रोबोट क्रम से कुछ क्रियाएं करता है', 'क्रम ध्यान से देखें, फिर उसी क्रम में क्रियाएं क्लिक करें', 'इस स्तर की सभी (4 / 6 / 8) चरणों को पूरा करना पास; 3 गलतियों पर फेल'],
     id: ['Sebuah robot di layar melakukan beberapa gerakan secara berurutan', 'Perhatikan urutannya, lalu ketuk gerakan-gerakan tersebut dengan urutan yang sama', 'Lulus jika menyelesaikan jumlah level pada babak ini (4 / 6 / 8 level); gagal jika salah 3 kali'],
     vi: ['Trên màn hình có một robot lần lượt thực hiện vài động tác', 'Nhìn rõ thứ tự, rồi chạm lại các động tác theo đúng thứ tự đó', 'Vượt qua số màn của cấp độ (4 / 6 / 8 màn) là qua màn; sai 3 lần là thất bại'],
     en: [
@@ -19847,6 +20055,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一行选中、再点另一行，就把后者异或上前者（秩不变；同样两行再点一遍即复原）',
       '用这个办法算出矩阵在模 2 下的秩；6 题答对 4 题以上算通关'
     ],
+    hi: ['एक 6×6 का 0/1 मैट्रिक्स', 'एक पंक्ति पर क्लिक करके चुनें, फिर दूसरी पंक्ति पर क्लिक करें, तो दूसरी पंक्ति पहली के साथ XOR हो जाती है (रैंक अपरिवर्तित; उन्हीं दो पंक्तियों पर फिर क्लिक करने पर वापस आ जाता है)', 'इस विधि से मैट्रिक्स की रैंक मॉड 2 में निकालें; 6 में से 4 से अधिक सही होने पर पास'],
     id: ['Matriks 0/1 berukuran 6×6', 'Klik satu baris untuk memilih, lalu klik baris lain untuk melakukan XOR baris kedua dengan baris pertama (rank tidak berubah; klik dua baris yang sama lagi untuk mengembalikan)', 'Gunakan cara ini untuk menghitung rank matriks modulo 2; lulus jika menjawab benar minimal 4 dari 6 soal'],
     vi: ['Một ma trận 0/1 kích thước 6×6', 'Chạm vào một hàng để chọn, rồi chạm vào hàng khác, hàng sau sẽ được XOR với hàng trước (hạng không đổi; chạm lại hai hàng đó lần nữa sẽ khôi phục)', 'Dùng cách này để tính hạng của ma trận trong mô đun 2; 6 câu trả lời đúng từ 4 câu trở lên là qua màn'],
     en: [
@@ -19906,6 +20115,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '方块的宽度必须与柱子的内宽完全相等才塞得进 —— 不许悬空压边',
       '把清单上的方块全部放完算通关；某一根柱超高失衡就失败'
     ],
+    hi: ['तीन खंभे, प्रत्येक की अपनी आंतरिक चौड़ाई और ऊँचाई सीमा है', 'ब्लॉक की चौड़ाई खंभे की आंतरिक चौड़ाई के बिल्कुल बराबर होनी चाहिए तभी अंदर जाएगा — किनारे पर लटकाना या दबाना मना है', 'सूची के सभी ब्लॉक रख देने पर पास; किसी एक खंभे के ऊँचाई सीमा से ज़्यादा होने पर फेल'],
     id: ['Tiga tiang, masing-masing punya lebar dalam dan batas tinggi | Lebar balok harus sama persis dengan lebar dalam tiang agar bisa masuk — tidak boleh melayang atau menekan tepi | Lulus jika semua balok dalam daftar selesai ditempatkan; jika salah satu tiang melebihi batas dan tidak seimbang, kamu kalah'],
     vi: ['Ba cột, mỗi cột có chiều rộng trong và chiều cao giới hạn riêng', 'Chiều rộng của khối phải hoàn toàn bằng chiều rộng trong của cột mới nhét vừa — không được treo lơ lửng hay đè lên cạnh', 'Đặt hết tất cả các khối trong danh sách là qua màn; một cột nào đó quá cao mất cân bằng là thất bại'],
     en: [
@@ -19965,6 +20175,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点一下给某格加一个光点；一旦超过容量就「炸」—— 那格清空，四邻各 +1，可以连锁下去',
       '一次点击让全盘每一格都炸开算通关；步数用尽就失败'
     ],
+    hi: ['बोर्ड के हर कोशिका की अपनी क्षमता है (उसके पड़ोसियों की संख्या के बराबर)', 'एक बार टैप करने पर उस कोशिका में एक रोशनी जुड़ती है; क्षमता से ज़्यादा होते ही \'विस्फोट\' — वह कोशिका खाली, चारों पड़ोसियों में +1, और यह श्रृंखला जारी रह सकती है', 'एक टैप से पूरे बोर्ड की हर कोशिका फट जाए तो पास; चालें खत्म होने पर फेल'],
     vi: ['Mỗi ô trên bàn cờ có sức chứa riêng (bằng số ô lân cận của nó)', 'Chạm một lần để thêm một chấm sáng vào một ô; khi vượt quá sức chứa thì \'nổ\' — ô đó trống, bốn ô lân cận mỗi ô +1, có thể dây chuyền tiếp', 'Một lần chạm làm cho mọi ô trên bàn đều nổ là qua màn; hết số bước là thất bại'],
     tr: ['Her karenin kendi kapasitesi vardır (komşu sayısına eşittir)', 'Bir kareye dokunmak ona bir ışık noktası ekler; kapasite aşılınca "patlar" — o kare boşalır, dört komşusuna +1 eklenir ve zincirleme devam edebilir', 'Tek bir tıklama ile tüm tahtadaki her karenin patlaması seviyeyi geçer; hamleler biterse başarısız olursun'],
     en: [
@@ -20024,6 +20235,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '点中的格子如果和四邻有同色，就连同那一整片同色一起消掉',
       '消完会塌落、空列左移、顶部补新色；在步数内达到目标分算通关'
     ],
+    hi: ['5×5 का रंगीन बोर्ड', 'टैप की गई कोशिका अगर पड़ोसियों से एक ही रंग की है, तो उस पूरे रंग के समूह के साथ हट जाती है', 'हटाने के बाद नीचे गिरता है, खाली कॉलम बाएँ खिसकता है, ऊपर नए रंग आते हैं; चालों के भीतर लक्ष्य स्कोर पाने पर पास'],
     vi: ['Bàn màu 5×5', 'Chạm vào ô nào nếu có cùng màu với các ô lân cận, thì sẽ xóa cả cụm màu đó cùng một lúc', 'Sau khi xóa, các ô rơi xuống, cột trống dịch sang trái, trên cùng bổ sung màu mới; đạt điểm mục tiêu trong số bước cho phép là qua màn'],
     tr: ['5×5 renkli panel', 'Tıklanan hücre, dört komşusuyla aynı renkteyse, o bütün aynı renkli bölgeyle birlikte silinir', 'Silme sonrası çökme olur, boş sütun sola kayar, üstten yeni renkler gelir', 'Adım sayısı içinde hedef puana ulaşılırsa bölüm geçilir'],
     en: [
@@ -20083,6 +20295,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '每一次对折都会让纸层叠起来',
       '问标记处一共叠了几层；题数与通关线随难度变化（约七成）'
     ],
+    hi: ['एक कागज़ की पट्टी निशानों के साथ क्रम से मोड़ी जाती है (तह बीच में या चौथाई हिस्से पर हो सकती है)', 'हर मोड़ पर परतें जुड़ती हैं', 'पूछा जाता है कि निशान पर कुल कितनी परतें हैं; प्रश्नों की संख्या और पास लाइन कठिनाई के साथ बदलती है (लगभग सत्तर प्रतिशत)'],
     vi: ['Một dải giấy được gấp lần lượt theo các đường đánh dấu (nếp gấp có thể ở giữa hoặc ở một phần tư)', 'Mỗi lần gấp làm các lớp giấy chồng lên nhau', 'Hỏi vị trí đánh dấu có tổng cộng bao nhiêu lớp; số câu và ngưỡng qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm)'],
     tr: ['Kağıt şeridi işaretli çizgiler boyunca sırayla katlanır (kat izleri ortada veya çeyrekte olabilir)', 'Her katlama kağıt katmanlarını üst üste getirir', 'İşaretli noktada toplam kaç katman oluştuğu sorulur; soru sayısı ve geçme çizgisi zorluğa göre değişir (yaklaşık %70)'],
     en: [
@@ -20142,6 +20355,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '题型一「按格数」：一共占了几格；题型二「按只数」：真正的羊有几只',
       '普通档：10 题答对 7 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['भेड़ की खाल में भेड़िया भेड़शाला में घुसा: एक भेड़ 🐑 1 खाना लेती है, एक भेड़िया 🐺 2 खाने लेता है', 'प्रकार एक \'खानों के हिसाब से\': कुल कितने खाने; प्रकार दो \'गिनती के हिसाब से\': असली भेड़ें कितनी हैं', 'सामान्य स्तर: 10 प्रश्नों में 7 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास लाइन कठिनाई के साथ बदलती है'],
     tr: ['Koyun postuna bürünmüş kurt ağıla karıştı: bir koyun 🐑 1 kare, bir kurt 🐺 2 kare yer kaplar | Soru tipi 1 "kare sayısına göre": toplam kaç kare; Soru tipi 2 "adet sayısına göre": gerçek koyun kaç tane | Normal seviye: 10 sorudan 7 veya daha fazlasını doğru bilirsen geçersin; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'Wolves are hiding among the sheep: each sheep 🐑 takes one cell, each wolf 🐺 takes two',
@@ -20200,6 +20414,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要靠这张平面图逆推这一层一共有几个方块',
       '普通档：8 题答对 6 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['5×5×5 का ब्लॉक ढेर, केवल hवीं परत का समतल चित्र दिखता है (काले खाने में ब्लॉक, भूरे खाने खाली हैं)', 'इस समतल चित्र से उलटकर अनुमान लगाना है कि इस परत में कुल कितने ब्लॉक हैं', 'सामान्य स्तर: 8 प्रश्नों में 6 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास लाइन कठिनाई के साथ बदलती है'],
     tr: ['5×5×5 blok yığını, yalnızca h. katmanın düzlemi çizilir (siyah kareler blok var, gri kareler boş)', 'Bu düzlemden geriye doğru bu katmanda toplam kaç blok olduğunu çıkar', 'Normal seviye: 8 sorudan 6 veya daha fazlasını doğru yaparsan geçersin; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
       'A 5×5×5 stack of blocks, with only layer h drawn as a plan view (black cells hold blocks, grey are empty)',
@@ -20258,6 +20473,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '密钥只露出其中几位，其余要靠四个候选词反推',
       '推出原词；题数与通关线随难度变化（约七成）算通关'
     ],
+    hi: ['सीज़र शिफ्ट का गुप्त संदेश — हर अक्षर को k स्थान आगे बढ़ाया गया है', 'कुंजी के केवल कुछ अंक दिखते हैं, बाकी चार उम्मीदवार शब्दों से उलटकर निकालने हैं', 'मूल शब्द बताओ; प्रश्नों की संख्या और पास लाइन कठिनाई के साथ बदलती है (लगभग सत्तर प्रतिशत) पास माना जाता है'],
     tr: ['Bir Caesar kaydırma şifresi — her harf topluca k konum kaydırılmıştır', 'Anahtarın yalnızca birkaç hanesi görünür, gerisi dört aday kelimeden geri çıkarılmalıdır', 'Orijinal kelimeyi bulun; soru sayısı ve geçiş çizgisi zorluğa göre değişir (yaklaşık %70) geçiş sayılır'],
     en: [
       'A Caesar-shifted ciphertext where every letter has been moved by k places',
@@ -20316,6 +20532,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '凭记忆按原来的顺序把它们点回来',
       '共 5 关，长度从 3 加到 7；点错本关就失败，自动进下一关（回放不扣分）'
     ],
+    hi: ['तीरों की एक श्रृंखला क्रम से चमकती है', 'याद करके उसी क्रम में उन्हें वापस टैप करो', 'कुल 5 स्तर, लंबाई 3 से बढ़कर 7 तक; गलत टैप पर उस स्तर में फेल, अपने आप अगले स्तर पर जाता है (रीप्ले में अंक नहीं कटते)'],
     vi: ['Một chuỗi mũi tên lần lượt sáng lên', 'Dựa vào trí nhớ, bấm lại chúng theo thứ tự ban đầu', 'Tổng cộng 5 màn, độ dài tăng từ 3 lên 7; bấm sai là trượt màn này, tự động sang màn tiếp theo (phát lại không trừ điểm)'],
     tr: ['Bir dizi ok sırayla yanıp söner', 'Hafızandan onları aynı sırayla geri tıkla', 'Toplam 5 seviye, uzunluk 3’ten 7’ye çıkar; yanlış tıklarsan bu seviye başarısız olur, otomatik olarak sonraki seviyeye geçer (tekrar izleme puan düşürmez)'],
     en: [
@@ -20375,6 +20592,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '要在限时内数出目标那一种的个数',
       '干扰项会越来越多；题数与通关线随难度变化（约七成）'
     ],
+    hi: ['4×4 के प्रतीक मैट्रिक्स में दो प्रकार के प्रतीक मिश्रित हैं', 'समय सीमा के भीतर लक्ष्य प्रकार की संख्या गिननी है', 'बाधाएँ बढ़ती जाती हैं; प्रश्नों की संख्या और उत्तीर्ण सीमा कठिनाई के अनुसार बदलती है (लगभग सत्तर प्रतिशत)'],
     vi: ['Trong ma trận ký hiệu 4×4 có lẫn hai loại ký hiệu', 'Phải đếm số lượng của loại mục tiêu trong thời gian giới hạn', 'Các yếu tố gây nhiễu ngày càng nhiều; số câu và mức vượt qua thay đổi theo độ khó (khoảng bảy mươi phần trăm)'],
     tr: ['4×4 sembol matrisinde iki tür sembol karışıktır | hedef sembolün sayısını süre dolmadan sayman gerekir | dikkat dağıtan öğeler giderek artar; soru sayısı ve geçme çizgisi zorluğa göre değişir (yaklaşık %70)'],
     en: [
@@ -20434,6 +20652,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '所有线索合起来只能推出唯一答案',
       '点格子循环切换宠物（🐱🐟🐦，不能重复）；三项都填对算通关'
     ],
+    hi: ['तीन पंक्ति वाले घर, तीन पालतू जानवर, पहेली में कई सुराग दिए गए हैं', 'सभी सुराग मिलाकर केवल एक ही सही उत्तर निकलता है', 'कोशिका पर क्लिक करके पालतू जानवर बदलें (🐱🐟🐦, दोहराव नहीं); तीनों सही भरने पर उत्तीर्ण'],
     id: ['Tiga rumah deret, tiga hewan peliharaan, teka-teki memberikan beberapa petunjuk | Semua petunjuk digabungkan hanya menghasilkan satu jawaban unik | Klik kotak untuk mengganti hewan peliharaan secara berurutan (🐱🐟🐦, tidak boleh berulang); ketiga item diisi dengan benar dianggap menang'],
     vi: ['Ba ngôi nhà xếp hàng, ba loại thú cưng, câu đố đưa ra vài manh mối', 'Tất cả manh mối kết hợp lại chỉ suy ra được một đáp án duy nhất', 'Bấm vào ô để chuyển vòng giữa thú cưng (🐱🐟🐦, không được trùng); điền đúng cả ba ô là vượt qua'],
     tr: ['Üç sıra ev, üç tür evcil hayvan, ipuçları birkaç satır verilir', 'Tüm ipuçları birleştiğinde yalnızca tek bir cevap çıkar', 'Karelere tıklayarak evcil hayvanları döngüsel değiştir (🐱🐟🐦, tekrar edemez)', 'Üçü de doğru doldurulursa seviye geçilir'],
@@ -20494,6 +20713,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '左右各点一个就完成一次配对，配对正确会变绿',
       '5 组全部绑定算通关；失误满 3 次就失败'
     ],
+    hi: ['बाएँ कॉलम में 5 तथ्य, दाएँ कॉलम में 5 उत्तर (क्रम बदला हुआ)', 'बाएँ और दाएँ एक-एक चुनने पर एक मिलान पूरा होता है, सही मिलान हरा हो जाता है', '5 समूह सभी जुड़ने पर उत्तीर्ण; 3 गलतियाँ होने पर असफल'],
     id: ['Kolom kiri 5 fakta, kolom kanan 5 jawaban (sudah diacak) | Klik satu di kiri dan satu di kanan untuk menyelesaikan satu pemasangan, jika benar akan berubah hijau | Semua 5 pasangan terikat dianggap menang; salah 3 kali dianggap kalah'],
     vi: ['Cột trái 5 sự kiện, cột phải 5 đáp án (đã bị xáo trộn)', 'Bấm mỗi bên một cái để hoàn thành một cặp, ghép đúng sẽ chuyển xanh', 'Ghép đủ 5 nhóm là vượt qua; sai đủ 3 lần là thất bại'],
     tr: ['Sol sütunda 5 gerçek, sağ sütunda 5 cevap (karıştırılmış)', 'Her iki taraftan birer tane tıklayınca bir eşleşme yapılır, doğru eşleşme yeşile döner', '5 grubun tamamı eşleşirse tur geçilir; 3 hata olursa başarısız olunur'],
@@ -20554,6 +20774,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看每个连接处是啮合（反向）还是皮带（同向）',
       '一段段推理下去，判断末端那个齿轮的转向；过完本档题数（普通 8 题）算通关，答错 3 题就失败'
     ],
+    hi: ['एक श्रृंखला में गियर आपस में जुड़े हैं', 'हर जोड़ पर देखें कि दाँते मिले हैं (विपरीत दिशा) या बेल्ट (समान दिशा)', 'चरण-दर-चरण तर्क करके अंतिम गियर की दिशा बताएँ; इस स्तर के प्रश्न पूरे करने पर (सामान्य 8 प्रश्न) उत्तीर्ण, 3 गलत उत्तर पर असफल'],
     id: ['Rangkaian roda gigi saling terhubung ujung ke ujung | Lihat setiap sambungan apakah menyatu (berlawanan arah) atau sabuk (searah) | Telusuri langkah demi langkah, tentukan arah putaran roda gigi terakhir; melewati jumlah soal di babak ini (biasanya 8 soal) dianggap menang, salah 3 soal dianggap kalah'],
     vi: ['Một chuỗi bánh răng nối đầu cuối', 'Nhìn từng chỗ nối là ăn khớp (ngược chiều) hay dây đai (cùng chiều)', 'Suy luận từng đoạn để xác định chiều quay của bánh răng cuối; qua đủ số câu của màn (thường 8 câu) là vượt qua, sai 3 câu là thất bại'],
     tr: ['Bir dişli zinciri uç uca bağlıdır', 'Her bağlantı noktasında kavrama (ters yön) mı yoksa kayış (aynı yön) mı olduğuna bak', 'Adım adım mantık yürüterek en sondaki dişlinin dönüş yönünü bul; bu seviyedeki soru sayısını (normal 8 soru) bitirince geçersin, 3 yanlışta başarısız olursun'],
@@ -20614,6 +20835,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '比一比哪一块占的格子更多',
       '题数随难度变化（普通 10 题）；全过算通关，答错 3 题就失败'
     ],
+    hi: ['A और B दो आकृतियाँ, प्रत्येक 12 छोटे वर्गों में से कुछ वर्गों से बनी है', 'तुलना करें कि किसमें अधिक वर्ग हैं', 'प्रश्नों की संख्या कठिनाई के अनुसार बदलती है (सामान्य 10 प्रश्न); सभी पार करने पर उत्तीर्ण, 3 गलत उत्तर पर असफल'],
     id: ['Dua bentuk A dan B, masing-masing terdiri dari beberapa kotak dari 12 kotak kecil | Bandingkan mana yang memiliki lebih banyak kotak | Jumlah soal bervariasi sesuai tingkat kesulitan (biasanya 10 soal); semua selesai dianggap menang, salah 3 soal dianggap kalah'],
     vi: ['Hai hình A và B, mỗi hình được ghép từ một số ô trong 12 ô vuông nhỏ', 'So xem hình nào chiếm nhiều ô hơn', 'Số câu thay đổi theo độ khó (thường 10 câu); qua hết là vượt qua, sai 3 câu là thất bại'],
     tr: ['A、B iki şekil, her biri 12 küçük kareden oluşan birkaç kareyle yapılır', 'Hangisinin daha fazla kare kapladığını karşılaştır', 'Soru sayısı zorluğa göre değişir (normal 10 soru)', 'Hepsini geçersen turu tamamlarsın, 3 soruda yanlış yaparsan başarısız olursun'],
@@ -20674,6 +20896,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按给出的坐标顺序依次点格子',
       '8 个点全部按顺序点亮，会围出一个菱形；全部点上算通关，点错 3 次就失败'
     ],
+    hi: ['ग्रिड एक 5×5 कैनवास है', 'दिए गए निर्देशांक क्रम में कोशिकाओं पर क्लिक करें', '8 बिंदु क्रम से जलने पर एक समचतुर्भुज बनेगा; सभी बिंदु लगाने पर उत्तीर्ण, 3 गलत क्लिक पर असफल'],
     id: ['Grid adalah kanvas 5×5 | Klik kotak secara berurutan sesuai urutan koordinat yang diberikan | 8 titik semuanya dinyalakan secara berurutan akan membentuk belah ketupat; semua titik terisi dianggap menang, salah klik 3 kali dianggap kalah'],
     vi: ['Lưới là một bức vẽ 5×5', 'Bấm các ô theo thứ tự tọa độ đã cho', '8 điểm được bấm sáng theo đúng thứ tự sẽ tạo thành một hình thoi; bấm đủ tất cả là vượt qua, bấm sai 3 lần là thất bại'],
     tr: ['Izgara 5×5\'lik bir tuvaldir', 'Verilen koordinat sırasına göre karelere sırayla dokun', '8 noktanın tamamı sırayla ışıklandığında bir eşkenar dörtgen oluşur; tüm noktalar işaretlenirse geçilir, 3 kez yanlış dokunulursa başarısız olunur'],
@@ -20734,6 +20957,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '同色叠在一起就会被消掉',
       '22 步内清空棋盘算通关'
     ],
+    hi: ['एक कॉलम पर क्लिक करें, पूरा कॉलम गुरुत्वाकर्षण से गिर जाएगा', 'एक ही रंग के टुकड़े मिलने पर हट जाते हैं', '22 चरणों में बोर्ड खाली करने पर उत्तीर्ण'],
     id: ['Klik satu kolom, seluruh kolom akan runtuh karena gravitasi | Warna yang sama bertumpuk akan dihilangkan | Membersihkan papan dalam 22 langkah dianggap menang'],
     vi: ['Bấm vào một cột, cả cột sẽ rơi xuống theo trọng lực', 'Các ô cùng màu chồng lên nhau sẽ bị xóa', 'Trong 22 bước dọn sạch bàn cờ là vượt qua'],
     tr: ['Bir sütuna dokun, tüm sütun yerçekimiyle çöker', 'Aynı renk üst üste gelirse yok edilir', '22 hamle içinde tahtayı boşaltırsan seviye geçilir'],
@@ -20794,6 +21018,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断这个推理是否站得住（结论是不是真的能从前提推出来）',
       '题数随难度变化（普通 6 题）；答对约七成算通关'
     ],
+    hi: ['दो आधार और एक निष्कर्ष दिया गया है', 'तय करें कि तर्क सही है या नहीं (क्या निष्कर्ष वास्तव में आधारों से निकलता है)', 'प्रश्नों की संख्या कठिनाई के अनुसार बदलती है (सामान्य 6 प्रश्न); लगभग सत्तर प्रतिशत सही होने पर उत्तीर्ण'],
     id: ['Diberikan dua premis dan satu kesimpulan | Tentukan apakah penalaran ini valid (apakah kesimpulan benar-benar dapat ditarik dari premis) | Jumlah soal bervariasi sesuai tingkat kesulitan (biasanya 6 soal); menjawab benar sekitar tujuh puluh persen dianggap menang'],
     vi: ['Đưa ra hai tiền đề và một kết luận', 'Đánh giá xem suy luận này có vững chắc không (kết luận có thực sự suy ra được từ tiền đề không)', 'Số câu thay đổi theo độ khó (thường 6 câu); trả lời đúng khoảng bảy mươi phần trăm là qua ải'],
     tr: ['İki öncül ve bir sonuç verilir', 'Bu çıkarımın geçerli olup olmadığını değerlendir (sonuç gerçekten öncüllerden çıkar mı)', 'Soru sayısı zorluğa göre değişir (normal 6 soru)', 'Yaklaşık %70 doğru cevap başarı sayılır'],
@@ -20854,6 +21079,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '用方向键在水平面上移动，用 ↑↓ 按钮换一层',
       '从起点走到终点算通关；步数越少分越高'
     ],
+    hi: ['एक 5×5×3 का त्रि-आयामी भूलभुलैया', 'दिशा कुंजियों से क्षैतिज तल में चलें, ↑↓ बटन से परत बदलें', 'शुरू से अंत तक पहुँचना पास माना जाता है; कम कदम, अधिक अंक'],
     id: ['Sebuah labirin 3D 5×5×3', 'Gunakan tombol panah untuk bergerak di bidang horizontal, gunakan tombol ↑↓ untuk berpindah lantai', 'Berjalan dari titik awal ke titik akhir dianggap menang; semakin sedikit langkah, semakin tinggi skor'],
     vi: ['Một mê cung lập thể 5×5×3', 'Dùng phím mũi tên di chuyển trên mặt phẳng ngang, dùng nút ↑↓ để đổi tầng', 'Đi từ điểm xuất phát đến đích là qua ải; càng ít bước điểm càng cao'],
     tr: ['5×5×3 boyutunda bir 3D labirent', 'Yatay düzlemde ok tuşlarıyla hareket et, ↑↓ butonlarıyla kat değiştir', 'Başlangıçtan bitişe ulaşmak geçiş sayılır', 'Adım sayısı ne kadar azsa puan o kadar yüksek olur'],
@@ -20914,6 +21140,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '你不能一条条数完 —— 要凭眼力同时跟住三路，报出总数',
       '3 轮，每轮速度 +1；误差不超过 2 算通关'
     ],
+    hi: ['तीन पटरियों पर चीज़ें लगातार बढ़ रही हैं', 'आप एक-एक करके गिन नहीं सकते — आँखों से तीनों पर एक साथ नज़र रखकर कुल बताएँ', '3 राउंड, हर राउंड में गति +1; त्रुटि 2 से अधिक न हो तो पास'],
     id: ['Di tiga jalur masing-masing ada benda yang terus bertambah', 'Kamu tidak bisa menghitung satu per satu — harus mengandalkan mata untuk mengikuti tiga jalur sekaligus, lalu sebutkan jumlah totalnya', '3 ronde, setiap ronde kecepatan +1; selisih tidak lebih dari 2 dianggap menang'],
     vi: ['Ba đường ray mỗi bên có thứ liên tục tăng lên', 'Bạn không thể đếm lần lượt từng cái — phải dùng mắt theo dõi cả ba đường cùng lúc, báo ra tổng số', '3 vòng, mỗi vòng tốc độ +1; sai số không quá 2 là qua ải'],
     tr: ['Üç ray üzerinde sürekli artan şeyler var | Tek tek sayamazsın — gözünle aynı anda üç hattı takip edip toplamı söylemelisin | 3 tur, her turda hız +1; hata payı 2’yi geçmezse geçiş sayılır'],
@@ -20974,6 +21201,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '其中只有一个转了 90°，其余都停在同一角度',
       '普通档：把转过的那个点出来；10 题答对 8 题以上算通关；题数与通关线随难度变化'
     ],
+    hi: ['एक कोशिका में ढेर सारे समान आकार हैं', 'उनमें से केवल एक 90° घूमा है, बाकी सब एक ही कोण पर हैं', 'सामान्य स्तर: घूमे हुए को चुनें; 10 में से 8 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Dalam satu kotak ada sekumpulan bentuk yang sama', 'Hanya satu yang diputar 90°, sisanya berada pada sudut yang sama', 'Level normal: tunjuk bentuk yang diputar; 10 soal, menjawab benar 8 atau lebih dianggap menang; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Trong một ô xếp một loạt các hình giống nhau', 'Chỉ có một hình xoay 90°, còn lại đều ở cùng một góc', 'Chế độ thường: chỉ ra hình đã xoay; 10 câu trả lời đúng từ 8 câu trở lên là qua ải; số câu và ngưỡng qua ải thay đổi theo độ khó'],
     tr: ['Bir hücrede aynı şekillerden bir yığın var', 'içlerinden yalnızca biri 90° dönmüş, diğerleri aynı açıda duruyor', 'normal seviye: dönen olanı işaretle; 10 sorudan 8\'ini doğru bilirsen geçersin', 'soru sayısı ve geçme çizgisi zorluğa göre değişir'],
@@ -21034,6 +21262,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '看完之后，按同样的顺序把这条路径点出来',
       '连过 6 轮（路径从 3 格加到 8 格）算通关；点错一格就失败'
     ],
+    hi: ['कोशिकाएँ क्रम से चमकती हैं, एक रास्ता बनाती हैं', 'देखने के बाद, उसी क्रम में रास्ता चुनें', '6 राउंड (रास्ता 3 से 8 कोशिकाओं तक बढ़ता है) पूरे करने पर पास; एक गलत चुनाव पर असफल'],
     id: ['Kotak-kotak akan menyala secara berurutan, membentuk sebuah jalur', 'Setelah melihatnya, ketuk jalur tersebut dalam urutan yang sama', 'Melewati 6 ronde (jalur dari 3 kotak bertambah hingga 8 kotak) dianggap menang; salah mengetuk satu kotak langsung gagal'],
     vi: ['Các ô sẽ sáng lên lần lượt, tạo thành một đường đi', 'Sau khi xem xong, nhấn theo đúng thứ tự để chỉ ra đường đi đó', 'Vượt qua 6 vòng (đường đi từ 3 ô tăng lên 8 ô) là qua ải; nhấn sai một ô là thất bại'],
     tr: ['Kutular sırayla yanıp bir yol oluşturacak', 'İzledikten sonra aynı sırayla bu yolu işaretle', '6 turu geç (yol 3 kareden 8 kareye çıkar) başarılı sayılır; bir kareyi yanlış işaretlersen başarısız olursun'],
@@ -21094,6 +21323,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '选出「从那一侧看过去」会看到的排列',
       '题数与通关线随难度变化（约七成）算通关'
     ],
+    hi: ['एक ऊपर से दृश्य और एक देखने की दिशा दी जाती है', 'उस दिशा से देखने पर जो दिखे, उसे चुनें', 'प्रश्नों की संख्या और पास सीमा कठिनाई के अनुसार बदलती है (लगभग सत्तर प्रतिशत) पास'],
     id: ['Diberikan gambar tampak atas, serta arah pengamatan', 'Pilih susunan yang akan terlihat jika dilihat dari sisi tersebut', 'Jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan (sekitar 70%) dianggap menang'],
     vi: ['Cho một bản nhìn từ trên xuống, cùng một hướng quan sát', 'Chọn cách sắp xếp sẽ thấy khi nhìn từ hướng đó', 'Số câu và ngưỡng qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm) tính là qua màn'],
     tr: ['Kuşbakışı bir görünüm ve bir gözlem yönü verilir', 'O yönden bakıldığında görülecek dizilimi seç', 'Soru sayısı ve geçme çizgisi zorluğa göre değişir (yaklaşık %70) geçme sayılır'],
@@ -21154,6 +21384,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '下面那间有 3 处摆设和上面不一样',
       '把 3 处都点出来算通关；错点 3 次或超过时限就失败（时限随难度变化）'
     ],
+    hi: ['स्क्रीन के ऊपर और नीचे दो कमरे हैं', 'नीचे वाले कमरे में 3 चीज़ें ऊपर से अलग हैं', 'तीनों को चुनने पर पास; 3 गलत चुनाव या समय सीमा समाप्त होने पर असफल (समय सीमा कठिनाई के अनुसार बदलती है)'],
     id: ['Di atas dan bawah layar masing-masing ada satu ruangan', 'Ruangan bawah memiliki 3 penataan yang berbeda dari ruangan atas', 'Menunjuk ketiga perbedaan tersebut dianggap menang; salah menunjuk 3 kali atau melebihi batas waktu dianggap gagal (batas waktu berubah sesuai tingkat kesulitan)'],
     vi: ['Màn hình trên và dưới mỗi nơi có một căn phòng', 'Căn phòng bên dưới có 3 chỗ bài trí khác với bên trên', 'Chỉ ra đủ 3 chỗ là qua màn; chọn sai 3 lần hoặc quá thời gian là thất bại (thời gian thay đổi theo độ khó)'],
     en: [
@@ -21213,6 +21444,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '所以刚记住的路会在脚下转走',
       '走到出口 🏁 算通关；步数用尽就失败'
     ],
+    hi: ['7×7 की भूलभुलैया, लेकिन हर 2 कदम पर पूरी भूलभुलैया 90° दक्षिणावर्त घूमती है', 'इसलिए याद किया रास्ता पैरों के नीचे से हट जाता है', 'बाहर निकलने 🏁 तक पहुँचने पर पास; कदम खत्म होने पर असफल'],
     id: ['Labirin 7×7, tetapi setiap 2 langkah, seluruh labirin berputar 90° searah jarum jam', 'Jadi jalan yang baru saja diingat akan berputar di bawah kaki', 'Mencapai pintu keluar 🏁 dianggap menang; jika langkah habis maka gagal'],
     vi: ['Mê cung 7×7, nhưng mỗi khi bạn đi 2 bước, toàn bộ mê cung sẽ xoay 90° theo chiều kim đồng hồ', 'Vì vậy con đường vừa nhớ sẽ bị xoay đi dưới chân bạn', 'Đi đến lối ra 🏁 là qua màn; hết số bước là thất bại'],
     en: [
@@ -21272,6 +21504,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从正上方看下去（正投影）会得到哪个剪影？只要那一格有方块就算',
       '题数与通关线随难度变化（约七成）算通关'
     ],
+    hi: ['तीन परतों में 3×3 के ब्लॉक एक दूसरे पर रखे हैं', 'ऊपर से सीधे देखने पर (प्रक्षेपण) कौन सी छाया मिलेगी? जिस कोशिका में ब्लॉक हो, वही गिना जाएगा', 'प्रश्नों की संख्या और पास सीमा कठिनाई के अनुसार बदलती है (लगभग सत्तर प्रतिशत) पास'],
     id: ['Tiga lapis balok 3×3 ditumpuk bersama', 'Jika dilihat dari atas (proyeksi ortografis), siluet mana yang akan didapat? Selama kotak itu memiliki balok, dihitung', 'Jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan (sekitar 70%) dianggap menang'],
     vi: ['Ba lớp khối 3×3 chồng lên nhau', 'Nhìn từ trên xuống (hình chiếu thẳng) sẽ thấy hình bóng nào? Chỉ cần ô đó có khối là tính', 'Số câu và ngưỡng qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm) tính là qua màn'],
     en: [
@@ -21331,6 +21564,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只有以「西蒙说」开头的才照做；没有这句话就必须点「不做动作 ✋」',
       '每题限时 2.2 秒；通关题数随难度变化（约七成），失误 3 次就失败'
     ],
+    hi: ['स्क्रीन पर क्रम से निर्देश आते हैं', 'केवल वही करें जो «साइमन कहता है» से शुरू हो; अगर यह वाक्य न हो तो «कोई क्रिया न करें ✋» दबाएँ', 'हर प्रश्न के लिए 2.2 सेकंड का समय; पास होने के लिए प्रश्नों की संख्या कठिनाई के अनुसार बदलती है (लगभग सत्तर प्रतिशत), 3 गलतियों पर असफल'],
     id: ['Layar akan memberikan instruksi satu per satu', 'Hanya instruksi yang diawali dengan "Simon berkata" yang harus diikuti; jika tidak ada kalimat itu, kamu harus menekan "tidak melakukan apa-apa ✋"', 'Setiap soal dibatasi waktu 2,2 detik; jumlah soal yang harus dilewati bervariasi sesuai tingkat kesulitan (sekitar tujuh puluh persen), gagal 3 kali berarti kalah'],
     vi: ['Màn hình lần lượt đưa ra mệnh lệnh', 'Chỉ làm theo mệnh lệnh bắt đầu bằng «Simon nói»; nếu không có câu đó thì phải chọn «không làm gì ✋»', 'Mỗi câu giới hạn 2,2 giây; số câu qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm), sai 3 lần là thất bại'],
     en: [
@@ -21390,6 +21624,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '照着亮起的顺序点回去',
       '每过一关序列就加长一位；长度撑到 8 算通关，点错就失败'
     ],
+    hi: ['6 अंकों के खाने क्रम से जलेंगे', 'जिस क्रम में जले उसी क्रम में वापस दबाएँ', 'हर स्तर पर अनुक्रम एक अंक बढ़ जाता है; 8 तक पहुँचने पर पास, गलत दबाने पर असफल'],
     id: ['6 kotak angka akan menyala secara berurutan', 'Ketuk kembali sesuai urutan nyalanya', 'Setiap melewati satu level, urutan bertambah satu angka; jika panjangnya mencapai 8 dianggap menang, salah ketuk berarti gagal'],
     vi: ['6 ô số sẽ sáng lên theo thứ tự', 'Nhấn lại theo đúng thứ tự sáng lên', 'Mỗi màn vượt qua chuỗi sẽ dài thêm một số; đạt độ dài 8 là qua màn, nhấn sai là thất bại'],
     en: [
@@ -21449,6 +21684,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '之后逐条给出消息，问你「这话是谁说的」',
       '题数与通关线随难度变化（约七成）算通关'
     ],
+    hi: ['पहले 5 संदेशों को याद करें कि किसने कहा (8 सेकंड का समय)', 'फिर एक-एक करके संदेश दिखाकर पूछा जाता है «यह किसने कहा?»', 'प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है (लगभग सत्तर प्रतिशत) पास'],
     id: ['Pertama ingat 5 pesan masing-masing diucapkan oleh siapa (batas waktu 8 detik)', 'Setelah itu pesan diberikan satu per satu, dan kamu ditanya "pesan ini diucapkan oleh siapa"', 'Jumlah soal dan garis kelulusan bervariasi sesuai tingkat kesulitan (sekitar tujuh puluh persen) dianggap menang'],
     vi: ['Đầu tiên nhớ 5 tin nhắn mỗi tin là của ai (giới hạn 8 giây)', 'Sau đó lần lượt đưa ra tin nhắn, hỏi bạn «tin này là của ai nói»', 'Số câu và ngưỡng qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm) tính là qua màn'],
     en: [
@@ -21508,6 +21744,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '然后看一个探针水果，判断它是否在你记住的那组里',
       '普通档：10 次答对 7 次以上算通关（越快分越高）；题数与通关线随难度变化'
     ],
+    hi: ['पहले 4 फलों का एक समूह याद करें', 'फिर एक जाँच फल दिखेगा, बताएँ कि क्या वह याद किए गए समूह में है', 'सामान्य स्तर: 10 में से 7 से अधिक सही पर पास (जितनी तेज़ी, उतने अधिक अंक); प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Pertama ingat satu kelompok berisi 4 buah', 'Lalu lihat satu buah pengecek, dan tentukan apakah buah itu ada di kelompok yang kamu ingat', 'Level normal: 10 kali menjawab benar 7 kali atau lebih dianggap menang (semakin cepat semakin tinggi skor); jumlah soal dan garis kelulusan bervariasi sesuai tingkat kesulitan'],
     vi: ['Đầu tiên nhớ một bộ 4 loại trái cây', 'Sau đó xem một trái cây thăm dò, xác định xem nó có nằm trong bộ bạn đã nhớ không', 'Mức thường: trả lời đúng 7 lần trở lên trong 10 lần là qua màn (càng nhanh điểm càng cao); số câu và ngưỡng qua màn thay đổi theo độ khó'],
     en: [
@@ -21567,6 +21804,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '先记住其中 4 格亮块，然后凭记忆把它们复原',
       '6 题复原对 4 题以上算通关'
     ],
+    hi: ['एक सममित आकृति', 'पहले उसके 4 चमकते खाने याद करें, फिर स्मृति से उन्हें पुनः स्थापित करें', '6 प्रश्नों में से 4 से अधिक सही करने पर पास'],
     id: ['Satu pola simetris kiri-kanan', 'Pertama ingat 4 blok yang menyala, lalu pulihkan dari ingatanmu', '6 soal, pulihkan benar 4 soal atau lebih dianggap menang'],
     vi: ['Một hình đối xứng trái phải', 'Đầu tiên nhớ 4 ô sáng, sau đó dựa vào trí nhớ khôi phục lại chúng', '6 câu khôi phục đúng 4 câu trở lên là qua màn'],
     en: [
@@ -21626,6 +21864,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '按它们「发生的先后」依次点出来',
       '题数与通关线随难度变化（约七成）算通关'
     ],
+    hi: ['4 कार्यों का क्रम बिगाड़ दिया गया है', 'उन्हें «घटित होने के क्रम» के अनुसार दबाएँ', 'प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है (लगभग सत्तर प्रतिशत) पास'],
     id: ['4 kejadian diacak urutannya', 'Ketuk sesuai urutan "waktu terjadinya" dari yang paling awal', 'Jumlah soal dan garis kelulusan bervariasi sesuai tingkat kesulitan (sekitar tujuh puluh persen) dianggap menang'],
     vi: ['4 sự việc bị xáo trộn thứ tự', 'Nhấn theo đúng thứ tự «xảy ra trước sau» của chúng', 'Số câu và ngưỡng qua màn thay đổi theo độ khó (khoảng bảy mươi phần trăm) tính là qua màn'],
     en: [
@@ -21685,6 +21924,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '判断哪一个先出现',
       '普通档：10 次答对 7 次以上算通关（越快分越高）；题数与通关线随难度变化'
     ],
+    hi: ['बाएँ और दाएँ तरफ क्रम से एक-एक आकृति जलेगी', 'बताएँ कि कौन सी पहले दिखी', 'सामान्य स्तर: 10 में से 7 से अधिक सही पर पास (जितनी तेज़ी, उतने अधिक अंक); प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Sisi kiri dan kanan akan menyalakan satu bentuk secara bergantian', 'Tentukan bentuk mana yang muncul lebih dulu', 'Level normal: 10 kali menjawab benar 7 kali atau lebih dianggap menang (semakin cepat semakin tinggi skor); jumlah soal dan garis kelulusan bervariasi sesuai tingkat kesulitan'],
     vi: ['Bên trái và bên phải sẽ lần lượt sáng lên một hình', 'Xác định hình nào xuất hiện trước', 'Chế độ thường: 10 lần trả lời đúng từ 7 lần trở lên là qua ải (càng nhanh điểm càng cao); số câu và ngưỡng qua ải thay đổi theo độ khó'],
     en: [
@@ -21744,6 +21984,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '一次要猜出三行各自的下一拍位置',
       '5 拍里猜中 11 个以上算通关'
     ],
+    hi: ['तीन पंक्तियों के बिंदु अपनी निश्चित लय में घूमते हैं (अवधि 2 / 3 / 4 अलग-अलग)', 'एक बार में तीनों पंक्तियों के अगले बिंदु की स्थिति का अनुमान लगाना है', '5 बार में 11 से अधिक सही अनुमान पर पास'],
     id: ['Tiga baris titik cahaya masing-masing berkedip dengan ritme tetapnya sendiri (periode 2 / 3 / 4 tidak sama)', 'Sekali tebak posisi ketukan berikutnya dari ketiga baris', 'Dalam 5 ketukan, menebak benar 11 atau lebih dianggap menang'],
     vi: ['Ba hàng chấm sáng mỗi hàng tự lặp theo nhịp cố định riêng (chu kỳ 2 / 3 / 4 không giống nhau)', 'Một lần phải đoán ra vị trí nhịp tiếp theo của cả ba hàng', 'Trong 5 nhịp đoán đúng từ 11 cái trở lên là qua ải'],
     en: [
@@ -21803,6 +22044,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '从三句里挑出唯一说得通的「从高到低」排序',
       '题数随难度变化（普通 6 题）；答对约七成算通关'
     ],
+    hi: ['प्रश्न में तीन वाक्य दिए गए हैं कि "कौन किससे लंबा है"', 'तीनों में से केवल एक सही "ऊँचाई के क्रम में" क्रम चुनें', 'प्रश्नों की संख्या कठिनाई के अनुसार बदलती है (सामान्य 6 प्रश्न); लगभग सत्तर प्रतिशत सही होने पर पास माना जाता है'],
     id: ['Soal memberikan tiga kalimat "siapa lebih tinggi dari siapa"', 'Dari tiga kalimat tersebut, pilih satu-satunya urutan "dari tinggi ke rendah" yang masuk akal', 'Jumlah soal berubah sesuai tingkat kesulitan (normal 6 soal); menjawab benar sekitar 70% dianggap lulus'],
     vi: ['Đề bài đưa ra ba câu «ai cao hơn ai»', 'Từ ba câu chọn ra thứ tự «từ cao xuống thấp» duy nhất hợp lý', 'Số câu thay đổi theo độ khó (thường 6 câu); trả lời đúng khoảng bảy mươi phần trăm là qua ải'],
     en: [
@@ -21862,6 +22104,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '把每一个 🍎 都点掉，点错会扣 2 秒',
       '轮数随难度变化（普通 3 轮）；每过一轮目标更多、时间重置；全找完算通关，任一环超时就失败'
     ],
+    hi: ['पूरी स्क्रीन पर समान फलों के बीच कुछ 🍎 छिपे हैं', 'हर 🍎 पर क्लिक करें, गलत क्लिक पर 2 सेकंड कटेंगे', 'राउंड कठिनाई के अनुसार बदलते हैं (सामान्य 3 राउंड); हर राउंड में लक्ष्य बढ़ता है और समय रीसेट होता है; सभी ढूँढने पर पास, किसी भी राउंड में समय समाप्त होने पर हार'],
     id: ['Layar penuh buah yang mirip, ada beberapa 🍎 yang tercampur', 'Ketuk setiap 🍎, salah ketuk akan mengurangi 2 detik', 'Jumlah ronde berubah sesuai tingkat kesulitan (normal 3 ronde); setiap ronde target lebih banyak dan waktu direset; temukan semua untuk lulus, jika waktu habis di ronde mana pun maka gagal'],
     en: [
       'A screenful of similar fruit hides several 🍎',
@@ -21920,6 +22163,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '其中某三个图形总是连着一起出现',
       '看完后从四个组合里挑出那一组；3 轮答对 2 轮以上算通关'
     ],
+    hi: ['आकृतियों की एक श्रृंखला एक-एक करके दिखती है', 'उनमें से तीन आकृतियाँ हमेशा एक साथ आती हैं', 'देखने के बाद चार विकल्पों में से वह समूह चुनें; 3 राउंड में 2 या अधिक सही होने पर पास'],
     id: ['Serangkaian bentuk muncul satu per satu', 'Ada tiga bentuk yang selalu muncul berurutan', 'Setelah menonton, pilih kelompok itu dari empat kombinasi; lulus jika menjawab benar 2 dari 3 ronde atau lebih'],
     en: [
       'Shapes flash past one at a time',
@@ -21978,6 +22222,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '四个点阵里，只有一个是它「转了个方向」之后的正交投影',
       '4 题答对 3 题以上算通关'
     ],
+    hi: ['प्रश्न में 4 घनों से बनी 3D आकृति दिखती है', 'चार ग्रिड में से केवल एक उसका "घुमाने के बाद" का ऑर्थोग्राफिक प्रोजेक्शन है', '4 प्रश्नों में 3 या अधिक सही होने पर पास'],
     id: ['Soal menampilkan bentuk 3D yang tersusun dari 4 kubus', 'Dari empat titik pola, hanya satu yang merupakan proyeksi ortogonal setelah bentuk itu "diputar arah"', 'Lulus jika menjawab benar 3 dari 4 soal atau lebih'],
     en: [
       'A solid shape built from four blocks is shown',
@@ -22037,6 +22282,7 @@ export const HOW_TO: Record<string, HowTo> = {
       '只要能吃子就必须吃；走到对方底线升王，王可以往回走',
       '对方没子或没子可动，你就赢了'
     ],
+    hi: ['अपना मोहरा चुनें, फिर हाइलाइट किए गए चलने योग्य खाने पर क्लिक करें — तिरछे एक खाना', 'प्रतिद्वंद्वी के मोहरे को कूदकर उसके पीछे की खाली जगह पर गिरें तो उसे खा सकते हैं; लगातार कूद सकते हैं', 'जब खाना संभव हो, तो खाना अनिवार्य है; विपरीत छोर पर पहुँचने पर राजा बनते हैं, राजा पीछे भी चल सकता है', 'दूसरे के पास मोहरा न हो या चलने की जगह न हो, तो आप जीत गए'],
     id: ['Ketuk pionmu sendiri, lalu ketuk kotak yang bisa dituju yang disorot — bergerak diagonal satu langkah', 'Lompati pion lawan dan mendarat di kotak kosong di belakangnya untuk memakannya; jika bisa lompat beruntun, terus lompat', 'Jika bisa memakan, wajib memakan; jika mencapai baris dasar lawan, menjadi raja, raja bisa bergerak mundur', 'Jika lawan tidak punya pion atau tidak bisa bergerak, kamu menang'],
     en: [
       'Tap your piece, then a highlighted square — you move one step diagonally',
