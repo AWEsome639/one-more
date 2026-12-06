@@ -42,7 +42,8 @@ export struct GDotsBoxes {
   private testing: boolean = false;
 
   aboutToAppear(): void {
-    this.cs = Math.min((Bp.width - 40) / DOT, (Bp.height - 330) / DOT, 60);
+    const cap: number = Bp.width > 600 ? 96 : 76;
+    this.cs = Math.min((Bp.width - 40) / DOT, (Bp.height - 300) / DOT, cap);
     this.startedAt = Date.now();
     this.reset();
     this.runSelfTest();
