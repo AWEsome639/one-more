@@ -413,6 +413,7 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "tripod": { "ja": "三つ巴、首位を狙え", "ko": "삼파전, 선두를 노려라", "fr": "Bagarre à trois, chassez le leader", "de": "Dreierkampf, jagt den Führenden", "es": "Pelea a tres, caza al líder", "ru": "Тройная схватка, охота на лидера", "ar": "ثلاثي، اصطد المتصدر", "pt": "Briga a três, caça ao líder", "it": "Rissa a tre, caccia il leader", "tr": "Üçlü kapışma, lideri avla" },
   "haul": { "ja": "ナイトが箱を押す", "ko": "나이트가 상자를 민다", "fr": "Un cavalier qui pousse des caisses", "de": "Ein Springer schiebt Kisten", "es": "Un caballo que empuja cajas", "ru": "Конь толкает ящики", "ar": "حصان يدفع الصناديق", "pt": "Um cavalo que empurra caixas", "it": "Un cavallo che spinge casse", "tr": "Kutu iten at" },
   "muster": { "ja": "カードが動かす駒を決める", "ko": "카드가 움직일 말을 정한다", "fr": "La carte décide quelle pièce bouge", "de": "Karte bestimmt Figur", "es": "La carta decide qué pieza mueve", "ru": "Карта решает, какая фигура ходит", "ar": "البطاقة تحدد القطعة", "pt": "A carta decide a peça", "it": "La carta decide il pezzo" , "vi": "Giá bài quyết định lượt này đi quân nào" },
   "the_green": { "ja": "足元の数字が一打の距離", "ko": "발밑 숫자가 한 타 거리", "fr": "Votre chiffre est la distance du coup", "de": "Deine Zahl ist die Schlagweite", "es": "Tu número es la distancia del golpe", "ru": "Число под ногами — длина удара", "ar": "رقمك هو مسافة الضربة", "pt": "O seu número é a distância da tacada", "it": "Il tuo numero è la distanza del colpo" , "vi": "Số dưới chân chính là mã gôn của cú đánh này" },
@@ -811,6 +812,7 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "tripod": { "ja": "トライポッド", "ko": "트라이포드", "fr": "Tripod", "de": "Tripod", "es": "Tripod", "ru": "Трипод", "ar": "ترايبود", "pt": "Tripod", "it": "Tripod", "tr": "Tripod" },
   "haul": { "ja": "ハウル", "ko": "하울", "fr": "Haul", "de": "Haul", "es": "Haul", "ru": "Хаул", "ar": "هاول", "pt": "Haul", "it": "Haul", "tr": "Haul" },
   "muster": { "ja": "マスター", "ko": "머스터", "fr": "Muster", "de": "Muster", "es": "Muster", "ru": "Мастер", "ar": "ماستر", "pt": "Muster", "it": "Muster" , "tr": "Muster" , "vi": "Muster" },
   "the_green": { "ja": "ザ・グリーン", "ko": "더 그린", "fr": "Le Green", "de": "The Green", "es": "El Green", "ru": "Грин", "ar": "الغرين", "pt": "O Green", "it": "Il Green" , "tr": "The Green" , "vi": "The Green" },
