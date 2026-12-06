@@ -14,6 +14,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const DOT: number = 6;
 const BOX: number = 5;
@@ -46,7 +47,9 @@ export struct GDotsBoxes {
     const cap: number = Bp.width > 600 ? 96 : 76;
     this.cs = Math.min((Bp.width - 40) / DOT, (Bp.height - 300) / DOT, cap);
     this.startedAt = Date.now();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.runSelfTest();
   }
 
@@ -118,12 +121,14 @@ export struct GDotsBoxes {
 
   private tapEdge(isH: boolean, r: number, c: number): void {
     if (this.over) { return; }
-    if (!this.hotSeat && this.turn !== 1) { return; }
+    if (LanMatch.isActive() && !LanMatch.myTurn()) { this.msg = TG('等对手画边'); this.tick++; return; }
+    if (!this.hotSeat && !LanMatch.isActive() && this.turn !== 1) { return; }
     const g: number = this.place(isH, r, c, 1);
     if (g < 0) { return; }
     Haptics.tap();
     if (g > 0) { this.scoreR = this.scoreR + g; this.msg = TG('补到') + ' ' + String(g) + ' ' + TG('格，再走一次'); }
     else { this.turn = 2; this.msg = TG('黄方回合'); }
+    if (LanMatch.isActive()) { LanMatch.record((isH ? 'h' : 'v') + String(r) + ',' + String(c)); }
     this.tick++;
     this.draw();
     this.afterMove(g > 0, 2);
@@ -131,7 +136,7 @@ export struct GDotsBoxes {
 
   private afterMove(extra: boolean, side: number): void {
     if (this.finishIfDone()) { return; }
-    if (!this.hotSeat && this.turn === 2) { this.scheduleAi(); }
+    if (!this.hotSeat && !LanMatch.isActive() && this.turn === 2) { this.scheduleAi(); }
   }
 
   private finishIfDone(): boolean {
@@ -264,6 +269,25 @@ export struct GDotsBoxes {
     }
     const lum: number = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
     return lum > 0.55 ? '#5A4632' : '#EDE4D3';
+  }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 4) { return; }
+    const isH: boolean = d.charAt(0) === 'h';
+    const parts: string[] = d.substring(1).split(',');
+    if (parts.length !== 2) { return; }
+    const r: number = Number.parseInt(parts[0], 10);
+    const c: number = Number.parseInt(parts[1], 10);
+    const remote: number = LanMatch.mySide() === Side.HOST ? 2 : 1;
+    const gained: number = this.place(isH, r, c, remote);
+    if (gained < 0) { return; }
+    if (remote === 1) { this.scoreR = this.scoreR + (gained > 0 ? gained : 0); }
+    else { this.scoreY = this.scoreY + (gained > 0 ? gained : 0); }
+    this.turn = gained > 0 ? remote : (remote === 1 ? 2 : 1);
+    if (this.turn === 1) { this.msg = TG('红方回合'); } else { this.msg = TG('黄方回合'); }
+    this.tick++;
+    this.draw();
+    this.finishIfDone();
   }
 
   private draw(): void {

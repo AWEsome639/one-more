@@ -23,6 +23,7 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "等对手画边": { "en": "Waiting for the opponent’s edge", "ja": "相手の辺を待っています", "ko": "상대 선을 기다리는 중", "fr": "En attente du segment adverse", "de": "Warte auf die Kante des Gegners", "es": "Esperando el lado rival", "pt": "À espera do lado do adversário", "it": "In attesa del lato avversario", "ru": "Ждём ход соперника", "ar": "بانتظار ضلع الخصم", "tr": "Rakibin kenarı bekleniyor" },
   "双人": { "en": "2 players", "ja": "2人", "ko": "2인", "fr": "2 joueurs", "de": "2 Spieler", "es": "2 jugadores", "pt": "2 jogadores", "it": "2 giocatori", "ru": "2 игрока", "ar": "لاعبان", "tr": "2 oyuncu" },
   "1 人 + AI": { "en": "1P + AI", "ja": "1人 + AI", "ko": "1인 + AI", "fr": "1 j + IA", "de": "1 S + KI", "es": "1 J + IA", "pt": "1 J + IA", "it": "1 G + IA", "ru": "1 игрок + ИИ", "ar": "لاعب + ذكاء", "tr": "1 O + YZ" },
   "格": { "en": " box(es)", "ja": "箱", "ko": "칸", "fr": " case(s)", "de": " Kasten", "es": " caja(s)", "pt": " caixa(s)", "it": " casella/e", "ru": " квадрат(а)", "ar": " مربع", "tr": " kutu" },
