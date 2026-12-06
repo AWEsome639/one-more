@@ -409,6 +409,7 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "banqi": { "ja": "めくって色を決め、取り切る", "ko": "뒤집어 색을 정하고 모두 잡기", "fr": "Retournez, capturez, videz le plateau", "de": "Umdrehen, schlagen, leer räumen", "es": "Voltea, captura y despeja", "ru": "Переворачивай и забирай", "ar": "اقلب واختطف حتى النهاية", "pt": "Vire, capture e limpe", "it": "Gira, cattura e svuota" },
   "nine_morris": { "ja": "三並べで取る定番盤上棋", "ko": "세 개를 이어 잡는 클래식", "fr": "Alignez trois pour capturer", "de": "Drei in einer Reihe", "es": "Alinea tres para capturar", "ru": "Три в ряд — и забирай", "ar": "اصطف ثلاثاً لتأسر", "pt": "Alinhe três para capturar", "it": "Allinea tre per catturare" },
   "tidal_four": { "ja": "石を落とすか列を押して四目", "ko": "두거나 줄을 밀어 네 개", "fr": "Posez ou poussez une rangée pour aligner quatre", "de": "Setze oder schiebe", "es": "Coloca o empuja una fila para alinear cuatro", "ru": "Ставь или двигай ряд ради четырёх", "ar": "ضع أو ادفع صفاً لأربع", "pt": "Coloque ou empurre uma linha para quatro", "it": "Posiziona o spingi una riga per quattro" },
   "one_line": { "ja": "一筆で全線をなぞる", "ko": "한 번에 모든 선을", "fr": "Tout tracer d'un trait", "de": "Alle Linien in einem Zug", "es": "Recorre todas las líneas de un trazo", "ru": "Пройди все линии одним росчерком", "ar": "ارسم كل الخطوط بخط واحد", "pt": "Passe todas as linhas de uma vez", "it": "Traccia tutte le linee in un tratto" },
@@ -801,6 +802,7 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "banqi": { "ja": "暗棋", "ko": "암기", "fr": "Banqi", "de": "Banqi", "es": "Banqi", "ru": "Баньци", "ar": "بانتشي", "pt": "Banqi", "it": "Banqi" },
   "nine_morris": { "ja": "ナインメンズ・モリス", "ko": "나인 멘스 모리스", "fr": "Marelle", "de": "Mühle", "es": "Molino", "ru": "Мельница", "ar": "طاحونة", "pt": "Moinho", "it": "Mulino" },
   "tidal_four": { "ja": "タイダル四目", "ko": "타이달 사목", "fr": "Tidal Four", "de": "Tidal Four", "es": "Tidal Four", "ru": "Tidal Four", "ar": "تايدال فور", "pt": "Tidal Four", "it": "Tidal Four" },
   "one_more_run": { "ja": "もう一回ラン", "ko": "한 번 더 런", "fr": "One More Run", "de": "One More Run", "es": "Una vuelta más", "ru": "Ещё один забег", "ar": "جولة أخرى", "pt": "Mais uma corrida", "it": "Un'altra corsa" },
