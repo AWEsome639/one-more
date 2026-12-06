@@ -23,6 +23,8 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "（能连成四子）": { "en": " (makes four)", "ja": "（四つ並ぶ）", "ko": " (네 개 완성)", "fr": " (fait quatre)", "de": " (macht Vier)", "es": " (hace cuatro)", "pt": " (faz quatro)", "it": " (fa quattro)", "ru": " (собирает четыре)", "ar": " (يصنع أربعة)" },
+  "（能做出双重威胁）": { "en": " (creates a double threat)", "ja": "（二重の脅威）", "ko": " (이중 위협)", "fr": " (double menace)", "de": " (Doppeldrohung)", "es": " (doble amenaza)", "pt": " (ameaça dupla)", "it": " (doppia minaccia)", "ru": " (двойная угроза)", "ar": " (تهديد مزدوج)" },
   "鼎足": { "en": "Tripod", "ja": "トライポッド", "ko": "트라이포드", "fr": "Tripod", "de": "Tripod", "es": "Tripod", "pt": "Tripod", "it": "Tripod", "ru": "Трипод", "ar": "ترايبود", "tr": "Tripod" },
   "走一格或跳过敌子；先到 4 分": { "en": "Step or jump an enemy; first to 4 points", "ja": "1歩か敵を飛び越す；先に4点", "ko": "한 칸 또는 적 뛰어넘기; 먼저 4점", "fr": "Avancez ou sautez un ennemi ; premier à 4", "de": "Schritt oder Feind überspringen; zuerst 4", "es": "Avanza o salta a un enemigo; primero a 4", "pt": "Ande ou salte um inimigo; primeiro a 4", "it": "Passo o salto un nemico; primo a 4", "ru": "Шаг или прыжок через врага; первый до 4", "ar": "خطوة أو اقفز فوق عدو؛ أول من 4", "tr": "Adım at veya düşmanı atla; önce 4" },
   "先点自己的子": { "en": "Pick your piece first", "ja": "まず自分の駒", "ko": "먼저 내 말", "fr": "Choisissez votre pièce", "de": "Erst eigene Figur wählen", "es": "Elige tu pieza", "pt": "Escolha a sua peça", "it": "Scegli il tuo pezzo", "ru": "Сначала своя фигура", "ar": "اختر قطعتك أولاً", "tr": "Önce kendi taşını seç" },

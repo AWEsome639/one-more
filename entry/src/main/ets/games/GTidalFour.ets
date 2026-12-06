@@ -301,12 +301,27 @@ export struct GTidalFour {
   }
 
   /** 提示：给人类一方找一手，只显示不落子 */
+  private hintWhy(a: number[]): string {
+    const snap: number[] = this.cells.slice();
+    this.applyAction(a);
+    const four: boolean = this.hasFour(this.turn);
+    const after: number = this.scoreFor(this.turn);
+    this.cells = snap.slice();
+    const before: number = this.scoreFor(this.turn);
+    let out: string = '';
+    if (four) { out = TG('（能连成四子）'); }
+    else if (after - before >= 24) { out = TG('（能做出双重威胁）'); }
+    this.cells = snap.slice();
+    return out;
+  }
+
   private hint(): void {
     if (this.over || LanMatch.isActive()) { return; }
     if (!this.hotSeat && this.turn !== RED) { return; }
     const a: number[] = this.chooseFor(this.turn);
-    if (a[0] === 0) { this.msg = TG('提示：落第') + ' ' + String(a[1] + 1) + ' ' + TG('列'); }
-    else { this.msg = TG('提示：推第') + ' ' + String(a[1] + 1) + ' ' + TG('行') + (a[2] > 0 ? ' →' : ' ←'); }
+    const why: string = this.hintWhy(a);
+    if (a[0] === 0) { this.msg = TG('提示：落第') + ' ' + String(a[1] + 1) + ' ' + TG('列') + why; }
+    else { this.msg = TG('提示：推第') + ' ' + String(a[1] + 1) + ' ' + TG('行') + (a[2] > 0 ? ' →' : ' ←') + why; }
     this.tick = this.tick + 1;
   }
 
@@ -351,6 +366,14 @@ export struct GTidalFour {
     this.reset();
     if (!this.runSelfPlay()) { ok = false; }
     this.reset();
+    // 7) 提示理由：红三连时 hintWhy 必须给出「能连成四子」
+    this.reset();
+    for (let c = 0; c < 3; c++) { this.put(N - 1, c, RED); }
+    this.turn = RED;
+    const wa: number[] = this.chooseFor(RED);
+    const wr: string = this.hintWhy(wa);
+    if (wr.length === 0) { ok = false; }
+    console.log('TIDALHINTTEST self=' + (wr.length > 0 ? 'PASS' : 'FAIL'));
     console.log('TIDALTEST self=' + (ok ? 'PASS' : 'FAIL'));
   }
 
