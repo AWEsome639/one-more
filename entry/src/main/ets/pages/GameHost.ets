@@ -1114,7 +1114,12 @@ struct GameHost {
   }
 
   /** 已接入整页皮肤的棋类 */
-  private skinPageOn(): boolean { return this.gameId === 'junqi4' || this.gameId === 'chess'; }
+  private skinPageOn(): boolean {
+    return this.gameId === 'junqi4' || this.gameId === 'chess' || this.gameId === 'dots_boxes'
+      || this.gameId === 'tidal_four' || this.gameId === 'nine_morris' || this.gameId === 'banqi'
+      || this.gameId === 'pentago' || this.gameId === 'haul' || this.gameId === 'muster'
+      || this.gameId === 'tripod' || this.gameId === 'the_green' || this.gameId === 'curb_kiss';
+  }
 
   /** 内容容易超过可用高的游戏：保持顶部对齐，避免居中后上下被切 */
   private contentTall(): boolean {

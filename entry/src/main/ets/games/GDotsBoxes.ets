@@ -253,6 +253,19 @@ export struct GDotsBoxes {
   private xs(c: number): number { return this.off + c * this.cs; }
   private ys(r: number): number { return this.off + r * this.cs; }
 
+  /** 按棋盘底色亮度选点线颜色：浅棋盘用深棕，深棋盘用米白（皮肤可换） */
+  private lineColor(): string {
+    const bg: string = Skin.def().boardLight;
+    let r: number = 0, g: number = 0, b: number = 0;
+    if (bg.length >= 7 && bg.charAt(0) === '#') {
+      r = parseInt(bg.substring(1, 3), 16);
+      g = parseInt(bg.substring(3, 5), 16);
+      b = parseInt(bg.substring(5, 7), 16);
+    }
+    const lum: number = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return lum > 0.55 ? '#5A4632' : '#EDE4D3';
+  }
+
   private draw(): void {
     if (!this.ready) { return; }
     const ctx = this.ctx;
@@ -271,7 +284,7 @@ export struct GDotsBoxes {
       }
     }
     // 边
-    ctx.strokeStyle = '#5A4632';
+    ctx.strokeStyle = this.lineColor();
     ctx.lineWidth = 4;
     for (let r = 0; r < DOT; r++) {
       for (let c = 0; c < BOX; c++) {
@@ -288,7 +301,7 @@ export struct GDotsBoxes {
       }
     }
     // 点
-    ctx.fillStyle = '#5A4632';
+    ctx.fillStyle = this.lineColor();
     for (let r = 0; r < DOT; r++) {
       for (let c = 0; c < DOT; c++) {
         ctx.beginPath(); ctx.arc(this.xs(c), this.ys(r), 3.5, 0, Math.PI * 2); ctx.fill();
@@ -324,11 +337,11 @@ export struct GDotsBoxes {
       Text(this.msg).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center)
       Row({ space: Space.sm }) {
         Text(TG('红') + ' ' + String(this.scoreR) + ' : ' + String(this.scoreY) + ' ' + TG('黄'))
-          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
+          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Skin.inkColor(this.theme.ink))
         Text(this.hotSeat ? TG('双人') : TG('1 人 + AI'))
-          .fontSize(FontSize.xxs).fontColor(this.theme.ink)
+          .fontSize(FontSize.xxs).fontColor(Skin.inkColor(this.theme.ink))
           .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
-          .backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.full)
+          .backgroundColor(Skin.altBg(this.theme.surfaceAlt)).borderRadius(Radius.full)
           .onClick(() => { Haptics.tap(); this.hotSeat = !this.hotSeat; this.reset(); })
       }.alignItems(VerticalAlign.Center)
       Canvas(this.ctx)
