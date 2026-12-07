@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 6;
 const EDGES: number[][] = [
@@ -69,8 +70,11 @@ export struct GSim {
   aboutToAppear(): void {
     const cap: number = Math.min(Bp.width - 48, Bp.height * 0.56, 520);
     this.cs = Math.max(220, Math.floor(cap));
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
 
@@ -157,8 +161,27 @@ export struct GSim {
     return false;
   }
 
-  private play(i: number): void {
+  private canAct(): boolean {
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.hotSeat || this.turn === 1;
+  }
+
+  private myNum(): number { return LanMatch.mySide() === Side.HOST ? 1 : 2; }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 2 || d.charAt(0) !== 'e') { return; }
+    const idx: number = Number.parseInt(d.substring(1), 10);
+    if (idx < 0 || idx >= EDGES.length || this.edges[idx] !== 0) { return; }
+    const save: number = this.turn;
+    this.turn = this.myNum() === 1 ? 2 : 1;
+    this.play(idx, false);
+    this.turn = this.myNum();
+    this.draw();
+  }
+
+  private play(i: number, recordAction: boolean = true): void {
     if (this.over || i < 0 || i >= EDGES.length || this.edges[i] !== 0) { return; }
+    if (recordAction && LanMatch.isActive()) { LanMatch.record('e' + String(i)); }
     const e: number[] = this.edges.slice();
     e[i] = this.turn;
     this.edges = e;
@@ -174,6 +197,7 @@ export struct GSim {
     this.turn = this.turn === 1 ? 2 : 1;
     this.msg = this.turn === 1 ? TG('暖色回合：涂一条边') : TG('冷色回合：涂一条边');
     this.draw();
+    if (LanMatch.isActive()) { this.turn = this.myNum(); this.draw(); return; }
     if (!this.hotSeat && this.turn === 2) { this.scheduleAi(); }
   }
 
@@ -261,6 +285,16 @@ export struct GSim {
     this.onFinish(res);
   }
 
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'sim');
+    this.reset();
+    this.applyRemote('e3');
+    const ok: boolean = this.edges[3] === 2 && this.turn === 1;
+    LanMatch.end();
+    console.info('SIMLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private runSelfTest(): void {
     this.testing = true;
     this.reset();
@@ -313,7 +347,7 @@ export struct GSim {
         .onReady(() => { this.ready = true; this.draw(); })
         .onTouch((e: TouchEvent) => {
           if (e.type !== TouchType.Down) { return; }
-          if (!this.hotSeat && this.turn !== 1) { return; }
+          if (!this.canAct()) { return; }
           if (this.over) { return; }
           const x: number = e.touches[0].x;
           const y: number = e.touches[0].y;
