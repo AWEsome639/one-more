@@ -147,6 +147,23 @@ export struct GQuarto {
     this.onFinish(res);
   }
 
+    private hint(): void {
+    if (this.over) { return; }
+    if (!this.hotSeat && this.turn !== 1) { return; }
+    if (this.hand < 0) {
+      const avail: number[] = this.remaining();
+      if (avail.length === 0) { return; }
+      const p: number = this.bestGift(avail);
+      this.msg = TG('建议：') + this.pieceName(p);
+    } else {
+      const idx: number = this.bestSpot(GameDiff.of('quarto'));
+      if (idx < 0) { return; }
+      this.msg = TG('建议：') + ' ' + String(Math.floor(idx / NB) + 1) + ',' + String(idx % NB + 1);
+    }
+    this.tick++;
+    this.draw();
+  }
+
   private scheduleAi(): void {
     if (this.testing || this.over || this.hotSeat) { return; }
     this.cancelAi();
@@ -226,7 +243,14 @@ export struct GQuarto {
     // 不共享任何属性的一行
     this.board = [0, 7, 10, 13, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1];
     if (this.boardLineWin()) { ok = false; }
+    // 提示：三枚深色一字 + 手握第四枚深色，bestSpot 必须成线
+    this.board = [1, 3, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1];
+    this.hand = 7;
+    const spot: number = this.bestSpot(2);
+    if (spot !== 3) { ok = false; }
+    console.log('QUARTOHINTTEST self=' + (spot === 3 ? 'PASS' : 'FAIL'));
     this.testing = false;
+    this.used = [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true];
     this.reset();
     console.log('QUARTOTEST self=' + (ok ? 'PASS' : 'FAIL'));
   }
@@ -363,6 +387,11 @@ export struct GQuarto {
         .padding({ left: Space.md, right: Space.md, top: 4, bottom: 4 })
         .backgroundColor(Skin.altBg(this.theme.surfaceAlt)).borderRadius(Radius.full)
         .onClick(() => { Haptics.tap(); this.hotSeat = !this.hotSeat; this.reset(); })
+      Text(TG('提示'))
+        .fontSize(FontSize.xxs).fontColor(Skin.inkColor(this.theme.ink))
+        .padding({ left: Space.md, right: Space.md, top: 4, bottom: 4 })
+        .backgroundColor(Skin.altBg(this.theme.surfaceAlt)).borderRadius(Radius.full)
+        .onClick(() => { Haptics.tap(); this.hint(); })
       Canvas(this.trayCtx)
         .width(this.trayW()).height(this.trayH())
         .backgroundColor(Skin.altBg(this.theme.surfaceAlt))
