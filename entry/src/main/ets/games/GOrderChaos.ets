@@ -271,7 +271,24 @@ export struct GOrderChaos {
     if (best < 0) { return; }
     this.hintIdx = best;
     this.selSym = bestSym;
-    this.msg = TG('建议：放') + (bestSym === 1 ? ' X ' : ' O ') + String(Math.floor(best / N) + 1) + ',' + String(best % N + 1);
+    // 为什么：能直接成五 > 做出四连 > 压低对手的线
+    const cc: number[] = this.cells.slice();
+    cc[best] = bestSym;
+    let why: string = TG('压低威胁');
+    if (this.hasFive(cc)) {
+      why = TG('直接成五');
+    } else {
+      for (let l = 0; l < LINES.length; l++) {
+        const L: number[] = LINES[l];
+        let four: boolean = true;
+        for (let q = 0; q < WIN; q++) {
+          const v: number = cc[L[q]];
+          if (v !== bestSym) { four = false; }
+        }
+        if (four) { why = TG('做出四连'); break; }
+      }
+    }
+    this.msg = TG('建议：放') + (bestSym === 1 ? ' X ' : ' O ') + String(Math.floor(best / N) + 1) + ',' + String(best % N + 1) + '（' + why + '）';
     this.draw();
   }
 
