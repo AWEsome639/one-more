@@ -421,6 +421,7 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "quoridor": { "id": "Dinding yang mengubah balapan", "ja": "壁を置いて道を変えろ", "ko": "벽을 놓아 길을 바꿔라", "fr": "Des murs qui changent la course", "de": "Wände verändern das Rennen", "es": "Muros que cambian la carrera", "ru": "Стены меняют гонку", "ar": "جدران تغيّر السباق", "pt": "Muros que mudam a corrida", "it": "Muri che cambiano la corsa", "tr": "Duvarlar yarışı değiştirir" },
   "dots_boxes": { "ja": "線を引いて箱を取れ", "ko": "선을 그어 상자를 차지", "fr": "Tracez, capturez les cases", "de": "Linien ziehen, Kästen holen", "es": "Dibuja líneas y gana cajas", "ru": "Черти линии, забирай квадраты", "ar": "ارسم الخطوط واكسب الصناديق", "pt": "Desenhe linhas e ganhe caixas", "it": "Traccia linee e prendi caselle", "tr": "Çizgi çiz, kutuları kap" },
   "tripod": { "ja": "三つ巴、首位を狙え", "ko": "삼파전, 선두를 노려라", "fr": "Bagarre à trois, chassez le leader", "de": "Dreierkampf, jagt den Führenden", "es": "Pelea a tres, caza al líder", "ru": "Тройная схватка, охота на лидера", "ar": "ثلاثي، اصطد المتصدر", "pt": "Briga a três, caça ao líder", "it": "Rissa a tre, caccia il leader", "tr": "Üçlü kapışma, lideri avla" },
   "haul": { "ja": "ナイトが箱を押す", "ko": "나이트가 상자를 민다", "fr": "Un cavalier qui pousse des caisses", "de": "Ein Springer schiebt Kisten", "es": "Un caballo que empuja cajas", "ru": "Конь толкает ящики", "ar": "حصان يدفع الصناديق", "pt": "Um cavalo que empurra caixas", "it": "Un cavallo che spinge casse", "tr": "Kutu iten at" },
@@ -821,6 +822,7 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "quoridor": { "id": "Quoridor", "ja": "コリドール", "ko": "쿼리도", "fr": "Quoridor", "de": "Quoridor", "es": "Quoridor", "ru": "Коридор", "ar": "كوريدور", "pt": "Quoridor", "it": "Quoridor", "tr": "Quoridor" },
   "dots_boxes": { "ja": "ドット＆ボックス", "ko": "점과 상자", "fr": "Points et cases", "de": "Punkte und Kästen", "es": "Puntos y cajas", "ru": "Точки и квадраты", "ar": "نقاط وصناديق", "pt": "Pontos e caixas", "it": "Punti e caselle", "tr": "Noktalar ve kutular" },
   "tripod": { "ja": "トライポッド", "ko": "트라이포드", "fr": "Tripod", "de": "Tripod", "es": "Tripod", "ru": "Трипод", "ar": "ترايبود", "pt": "Tripod", "it": "Tripod", "tr": "Tripod" },
   "haul": { "ja": "ハウル", "ko": "하울", "fr": "Haul", "de": "Haul", "es": "Haul", "ru": "Хаул", "ar": "هاول", "pt": "Haul", "it": "Haul", "tr": "Haul" },

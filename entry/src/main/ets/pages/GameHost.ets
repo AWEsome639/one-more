@@ -95,6 +95,7 @@ import { GMuster } from '../games/GMuster';
 import { GHaul } from '../games/GHaul';
 import { GTripod } from '../games/GTripod';
 import { GDotsBoxes } from '../games/GDotsBoxes';
+import { GQuoridor } from '../games/GQuoridor';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
 import { GChess } from '../games/GChess';
@@ -1118,7 +1119,7 @@ struct GameHost {
     return this.gameId === 'junqi4' || this.gameId === 'chess' || this.gameId === 'dots_boxes'
       || this.gameId === 'tidal_four' || this.gameId === 'nine_morris' || this.gameId === 'banqi'
       || this.gameId === 'pentago' || this.gameId === 'haul' || this.gameId === 'muster'
-      || this.gameId === 'tripod' || this.gameId === 'the_green' || this.gameId === 'curb_kiss';
+      || this.gameId === 'tripod' || this.gameId === 'the_green' || this.gameId === 'curb_kiss' || this.gameId === 'quoridor';
   }
 
   /** 内容容易超过可用高的游戏：保持顶部对齐，避免居中后上下被切 */
@@ -1678,6 +1679,8 @@ struct GameHost {
             } else {
               GJungqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'quoridor') {
+            GQuoridor({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'dots_boxes') {
             GDotsBoxes({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'tripod') {
