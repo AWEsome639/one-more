@@ -306,9 +306,7 @@ export struct GamesTab {
     let s: string = Digits(String(GAMES.length), this.langCode) + this.t(' 款，点开就玩', ' games. Tap to play.');
     // ★ 2026-12-08（设计参照 NYT Games）：首页副标题保持**一行**，不再在逗号后强制换行；
     //   窄屏超长就省略号，信息（款数 + 离线）仍在。
-    if (Bp.width > 0 && Bp.width >= 420) {
-      s = s + '  ·  ' + 'v' + About.VERSION;
-    }
+    // ★ 2026-12-08：宽屏也只要一行事实句，不挂版本号（版本在设置/关于里）
     return s;
   }
 
