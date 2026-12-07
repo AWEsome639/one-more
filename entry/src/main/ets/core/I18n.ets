@@ -2258,6 +2258,8 @@ const EXTRA: Record<string, Record<string, string>> = {
   "涂边十局": { "ko": "심 10판", "ja": "シム10ゲーム", "es": "Sim diez", "de": "Sim zehn", "pt": "Sim dez", "ru": "Сим десять", "it": "Dieci partite a Sim", "ar": "عشر جولات سيم", "tr": "Sim on oyun", "id": "Sim sepuluh", "vi": "Mười ván Sim", "hi": "सिम दस", "nl": "Sim tien", "pl": "Sim dziesięć" },
   "玩满 10 局涂边": { "ko": "심 게임 10판 완료하기", "ja": "シムを10ゲームプレイする", "es": "Juega 10 partidas de Sim", "de": "10 Spiele von Sim spielen", "pt": "Jogue 10 partidas de Sim", "ru": "Сыграть 10 партий в Сим", "it": "Gioca 10 partite a Sim", "ar": "العب 10 جولات كاملة من سيم", "tr": "10 oyun Sim oyna", "id": "Mainkan 10 permainan Sim", "vi": "Chơi đủ 10 ván Sim", "hi": "सिम के 10 खेल पूरे खेलें", "nl": "Speel 10 spelletjes Sim", "pl": "Rozegraj 10 gier w Sim" },
 
+  "棋类与策略，同一 Wi-Fi 轮流下": { "en": "Boards and strategy, taking turns on one Wi-Fi", "ko": "보드게임과 전략, 같은 Wi-Fi로 번갈아 두기", "de": "Schach und Strategie, abwechselnd im selben Wi-Fi spielen", "es": "Ajedrez y estrategia, turnándose en el mismo Wi-Fi", "fr": "Jeux de société et stratégie, jouer à tour de rôle sur le même Wi-Fi", "pt": "Xadrez e estratégia, jogando em turnos no mesmo Wi-Fi", "ru": "Шахматы и стратегия, по очереди за одним Wi-Fi", "it": "Scacchi e strategia, sulla stessa rete Wi-Fi a turni", "tr": "Satranç ve strateji, aynı Wi-Fi ile sırayla oynayın", "ar": "الشطرنج والاستراتيجية، يلعبان بالتناوب على نفس شبكة الواي فاي", "vi": "Cờ và chiến thuật, cùng một Wi-Fi lần lượt đi", "id": "Catur dan strategi, bergantian bermain di Wi-Fi yang sama", "hi": "शतरंज और रणनीति, एक ही वाई-फाई पर बारी-बारी से खेलें", "nl": "Schaken en strategie, om de beurt spelen op dezelfde Wi-Fi", "pl": "Szachy i strategia, na zmianę na tym samym Wi-Fi" },
+
 };
 
 /**
