@@ -4129,6 +4129,27 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre in fila vincono una griglia piccola; tre griglie in fila vincono la partita'
     ]
   },
+  'order_chaos': {
+    zh: [
+      '6×6 棋盘；双方每一步都可以放 X 或 O，符号自选',
+      '秩序方要让棋盘上出现任意一条五连（横/竖/斜，不区分 X/O）；混沌方要阻止它',
+      '一旦出现五连，秩序立即获胜；棋盘填满仍无五连，混沌获胜'
+    ],
+    en: [
+      'A 6×6 board; on every turn either side may place an X or an O',
+      'Order wants any run of five (row, column or diagonal, either symbol); Chaos must prevent it',
+      'Five in a row wins immediately for Order; a full board without one wins for Chaos'
+    ],
+    ko: ['6×6 보드; 양측은 매 턴 X 또는 O를 놓을 수 있으며, 기호는 자유 선택', '질서 측은 보드에 어떤 오목(가로/세로/대각선, X/O 구분 없음)이 나타나게 해야 한다; 혼돈 측은 이를 막아야 한다', '오목이 나타나는 즉시 질서 측이 승리한다; 보드가 가득 차도 오목이 없으면 혼돈 측이 승리한다'],
+    es: ['Tablero de 6×6; en cada turno, ambos jugadores pueden colocar una X o una O, eligiendo el símbolo libremente', 'El jugador del Orden debe lograr que aparezca en el tablero cualquier línea de cinco en raya (horizontal, vertical o diagonal, sin distinguir entre X/O); el Caos debe impedirlo', 'En cuanto aparece una línea de cinco, el Orden gana de inmediato; si el tablero se llena sin que haya una línea de cinco, gana el Caos'],
+    fr: ['Plateau de 6×6 ; à chaque tour, chaque joueur peut placer un X ou un O, au choix.', 'Le joueur de l\'Ordre doit faire apparaître une ligne de cinq symboles alignés (horizontal, vertical ou diagonal, sans distinction X/O) ; le joueur du Chaos doit l\'en empêcher.', 'Dès qu\'une ligne de cinq apparaît, l\'Ordre gagne immédiatement ; si le plateau est rempli sans ligne de cinq, le Chaos gagne.'],
+    de: ['6×6-Brett; beide Seiten können bei jedem Zug X oder O setzen, Symbol frei wählbar', 'Die Ordnungsseite muss eine beliebige Fünferreihe (waagerecht/senkrecht/diagonal, ohne Unterscheidung von X/O) auf dem Brett erzeugen; die Chaosseite muss dies verhindern', 'Sobald eine Fünferreihe erscheint, gewinnt die Ordnung sofort; ist das Brett gefüllt ohne Fünferreihe, gewinnt das Chaos'],
+    pt: ['Tabuleiro 6×6; em cada jogada, ambos os lados podem colocar X ou O, escolhendo o símbolo livremente', 'O lado da Ordem deve fazer aparecer qualquer linha de cinco (horizontal/vertical/diagonal, sem distinguir X/O) no tabuleiro; o lado do Caos deve impedi-lo', 'Assim que uma linha de cinco aparecer, a Ordem vence imediatamente; se o tabuleiro ficar cheio sem linha de cinco, o Caos vence'],
+    it: ['6×6 scacchiera; entrambi i giocatori a ogni mossa possono piazzare X o O, simbolo a scelta', 'Il giocatore dell\'Ordine deve far comparire sulla scacchiera una fila di cinque (orizzontale/verticale/diagonale, senza distinzione tra X/O); il Caos deve impedirlo', 'Appena compare una fila di cinque, l\'Ordine vince immediatamente; se la scacchiera si riempie senza una fila di cinque, vince il Caos'],
+    ar: ['6×6 رقعة؛ كل لاعب في كل دور يمكنه وضع X أو O، حسب اختياره', 'لاعب النظام يجب أن يُشكل خطًا من خمسة متتالية (أفقي/رأسي/قطري، دون تمييز بين X/O)؛ لاعب الفوضى يجب أن يمنع ذلك', 'بمجرد ظهور خط من خمسة، يفوز النظام فورًا؛ إذا امتلأت الرقعة دون خط من خمسة، يفوز الفوضى'],
+    nl: ['6×6 bord; beide spelers mogen bij elke zet een X of O plaatsen, symbool naar keuze', 'De Orde-speler moet een rij van vijf op rij zien te krijgen (horizontaal/verticaal/diagonaal, ongeacht X/O); de Chaos-speler moet dit voorkomen', 'Zodra er vijf op rij verschijnt, wint Orde onmiddellijk; als het bord vol is zonder vijf op rij, wint Chaos'],
+    pl: ['6×6 plansza; każda ze stron w każdym ruchu może postawić X lub O, symbol do wyboru', 'Strona Porządku ma doprowadzić do pojawienia się na planszy dowolnej linii pięciu znaków (poziomo/pionowo/ukośnie, bez rozróżniania X/O); Strona Chaosu ma temu zapobiec', 'Gdy tylko pojawi się linia pięciu znaków, Porządek natychmiast wygrywa; jeśli plansza zostanie wypełniona bez takiej linii, wygrywa Chaos'],
+  },
   'sim': {
     zh: [
       '6 个点排成正六边形，两点之间都有一条边，共 15 条',
