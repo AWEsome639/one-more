@@ -35,6 +35,7 @@ export struct GQuarto {
   @State private over: boolean = false;
   @State private msg: string = '';
   @State private sel: number = -1;
+  @State private hotSeat: boolean = false;
 
   private cs: number = 70;
   private aiTimer: number = -1;
@@ -147,7 +148,7 @@ export struct GQuarto {
   }
 
   private scheduleAi(): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || this.hotSeat) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(); }, 420);
   }
@@ -261,7 +262,8 @@ export struct GQuarto {
   }
 
   private trayPick(x: number, y: number): void {
-    if (this.turn !== 1 || this.hand >= 0) { return; }
+    if (!this.hotSeat && this.turn !== 1) { return; }
+    if (this.hand >= 0) { return; }
     const rem: number[] = this.remaining();
     const cell: number = this.trayCell();
     const col: number = Math.floor(x / cell);
@@ -303,6 +305,12 @@ export struct GQuarto {
     const tall: number = this.isTall(p) ? 1 : 0.72;
     const sq: boolean = this.isSquare(p);
     const rr: number = r * tall;
+    if (this.isTall(p)) {
+      ctx.beginPath();
+      ctx.ellipse(x, y + rr * 0.42, rr * 0.9, rr * 0.35, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.fill();
+    }
     ctx.fillStyle = fill;
     ctx.strokeStyle = stroke;
     ctx.lineWidth = 2;
@@ -340,11 +348,16 @@ export struct GQuarto {
           if (e.type !== TouchType.Up || e.changedTouches.length === 0) { return; }
           const c: number = Math.floor((e.changedTouches[0].x - 8) / this.cs);
           const r: number = Math.floor((e.changedTouches[0].y - 8) / this.cs);
-          if (this.turn !== 1) { return; }
+          if (!this.hotSeat && this.turn !== 1) { return; }
           if (c >= 0 && c < NB && r >= 0 && r < NB) { this.placeAt(r * NB + c); }
         })
       Text(TG('待落子：') + (this.hand >= 0 ? this.pieceName(this.hand) : TG('（先选一枚给对手）')))
         .fontSize(FontSize.xs).fontColor(Skin.inkColor(this.theme.ink))
+      Text(this.hotSeat ? TG('双人') : TG('1 人 + AI'))
+        .fontSize(FontSize.xxs).fontColor(Skin.inkColor(this.theme.ink))
+        .padding({ left: Space.md, right: Space.md, top: 4, bottom: 4 })
+        .backgroundColor(Skin.altBg(this.theme.surfaceAlt)).borderRadius(Radius.full)
+        .onClick(() => { Haptics.tap(); this.hotSeat = !this.hotSeat; this.reset(); })
       Canvas(this.trayCtx)
         .width(this.trayW()).height(this.trayH())
         .backgroundColor(Skin.altBg(this.theme.surfaceAlt))
