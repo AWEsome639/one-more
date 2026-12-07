@@ -33,7 +33,8 @@ const LAN_GAMES: string[] = [
   'tidal_four',   // 潮汐四连（2026-12-06：d列 / p行,方向 两种动作）
   'dots_boxes',   // 点格棋（2026-12-07：h行,列 / v行,列）
   'quoridor',     // 步步设墙（2026-12-07：m行,列 / w横竖,行,列）
-  'quarto'        // 四性棋（2026-12-07：c选子 / p落子）
+  'quarto',       // 四性棋（2026-12-07：c选子 / p落子）
+  'ultimate_tic_tac_toe'  // 终极井字棋（2026-12-08：m格编号）
 ];
 
 @Entry

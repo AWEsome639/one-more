@@ -16,6 +16,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 3;
 const MAC: number = 9;
@@ -79,8 +80,11 @@ export struct GUltimateTTT {
     const cap: number = Math.min(Bp.width - 32, Bp.height * 0.62);
     this.cs = Math.max(34, Math.floor((cap - 2 * this.gap) / 9));
     this.off = 8;
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
 
@@ -202,12 +206,31 @@ export struct GUltimateTTT {
     return true;
   }
 
-  private play(i: number): void {
+  private canAct(): boolean {
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.hotSeat || this.turn === 1;
+  }
+
+  private myNum(): number { return LanMatch.mySide() === Side.HOST ? 1 : 2; }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 2 || d.charAt(0) !== 'm') { return; }
+    const idx: number = Number.parseInt(d.substring(1), 10);
+    if (idx < 0 || idx >= CELLS || this.cells[idx] !== 0) { return; }
+    const save: number = this.turn;
+    this.turn = this.myNum() === 1 ? 2 : 1;
+    this.play(idx, false);
+    this.turn = this.myNum();
+    this.draw();
+  }
+
+  private play(i: number, recordAction: boolean = true): void {
     if (!this.legal(i)) { return; }
     const mb: number = Math.floor(i / 9);
     const c: number[] = this.cells.slice();
     c[i] = this.turn;
     this.cells = c;
+    if (recordAction && LanMatch.isActive()) { LanMatch.record('m' + String(i)); }
     const res: number = localResult(c, mb * 9);
     if (res !== 0) {
       const m: number[] = this.mac.slice();
@@ -227,6 +250,7 @@ export struct GUltimateTTT {
     if (all) { this.finish(0); return; }
     this.turn = this.turn === 1 ? 2 : 1;
     this.draw();
+    if (LanMatch.isActive()) { this.turn = this.myNum(); this.draw(); return; }
     if (!this.hotSeat && this.turn === 2) { this.scheduleAi(); }
   }
 
@@ -322,6 +346,16 @@ export struct GUltimateTTT {
     this.onFinish(res);
   }
 
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'ultimate_tic_tac_toe');
+    this.reset();
+    this.applyRemote('m40');
+    const ok: boolean = this.cells[40] === 2 && this.turn === 1;
+    LanMatch.end();
+    console.info('UTTTLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private runSelfTest(): void {
     this.testing = true;
     this.reset();
@@ -376,7 +410,7 @@ export struct GUltimateTTT {
         .onReady(() => { this.onReady(); })
         .onTouch((e: TouchEvent) => {
           if (e.type !== TouchType.Down) { return; }
-          if (!this.hotSeat && this.turn !== 1) { return; }
+          if (!this.canAct()) { return; }
           const x: number = e.touches[0].x;
           const y: number = e.touches[0].y;
           // 反算行列
