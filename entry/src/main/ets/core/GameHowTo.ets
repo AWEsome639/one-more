@@ -4129,6 +4129,27 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre in fila vincono una griglia piccola; tre griglie in fila vincono la partita'
     ]
   },
+  'sim': {
+    zh: [
+      '6 个点排成正六边形，两点之间都有一条边，共 15 条',
+      '两人轮流把一条未涂的边涂成自己的颜色；谁先涂出自己颜色的三角形，谁就输',
+      '15 条边全部涂完时不可能没有单色三角形，所以一定会分出胜负，没有和棋'
+    ],
+    fr: ['Six points forment un hexagone ; chaque paire de points est reliée, soit 15 arêtes.', 'Les joueurs colorent à tour de rôle une arête libre ; celui qui forme un triangle de sa propre couleur perd.', 'Une fois les 15 arêtes coloriées, un triangle monochrome est inévitable : chaque partie a un perdant.'],
+    es: ['Seis puntos forman un hexágono; cada par de puntos está unido, 15 aristas en total.', 'Los jugadores colorean por turnos una arista libre; quien complete un triángulo de su propio color pierde.', 'Con las 15 aristas coloreadas, un triángulo monocromo es inevitable: siempre hay perdedor.'],
+    ja: ['6 つの点が正六角形に並び、どの 2 点も辺で結ばれます（辺は全部で 15 本）。', '二人は空いている辺を 1 本ずつ自分の色で塗ります。自分の色で三角形を作った方が負けです。', '15 本すべて塗ると単色の三角形は必ずできるため、引き分けはありません。'],
+    en: [
+      'Six dots form a hexagon; every pair of dots is joined, 15 edges in all',
+      'Players take turns colouring one free edge; whoever completes a triangle in their own colour loses',
+      'With all 15 edges coloured a monochromatic triangle is unavoidable, so every game has a winner'
+    ],
+    de: ['6 Punkte bilden ein regelmäßiges Sechseck, zwischen je zwei Punkten verläuft eine Kante, insgesamt 15', 'Zwei Spieler färben abwechselnd eine noch ungefärbte Kante in ihrer eigenen Farbe; wer zuerst ein Dreieck in seiner eigenen Farbe bildet, verliert', 'Wenn alle 15 Kanten gefärbt sind, ist ein einfarbiges Dreieck unvermeidlich, daher gibt es immer einen Sieger und kein Unentschieden'],
+    ko: ['6개의 점이 정육각형으로 배열되고, 두 점 사이마다 하나의 변이 있어 총 15개의 변이 있다', '두 사람이 번갈아가며 아직 색칠되지 않은 변 하나를 자신의 색으로 칠한다; 먼저 자신의 색으로 삼각형을 만들면 그 사람이 진다', '15개의 변이 모두 칠해졌을 때 단색 삼각형이 없을 수 없으므로 반드시 승부가 갈리며 무승부는 없다'],
+    pt: ['6 pontos dispostos em um hexágono regular, com uma aresta entre cada par de pontos, totalizando 15 arestas', 'Dois jogadores se alternam colorindo uma aresta ainda não colorida com sua própria cor; quem primeiro formar um triângulo da sua cor perde', 'Quando todas as 15 arestas forem coloridas, é impossível não haver um triângulo monocromático, então sempre haverá um vencedor, sem empate'],
+    ru: ['6 точек расположены в виде правильного шестиугольника, между каждыми двумя точками есть ребро, всего 15 рёбер', 'Двое по очереди окрашивают неокрашенное ребро в свой цвет; кто первым создаст треугольник своего цвета, тот проигрывает', 'Когда все 15 рёбер окрашены, невозможно не иметь одноцветного треугольника, поэтому всегда есть победитель и проигравший, ничьей не бывает'],
+    it: ['6 punti disposti a esagono regolare, con un segmento tra ogni coppia di punti, per un totale di 15 segmenti', 'I due giocatori, a turno, colorano un segmento non ancora colorato con il proprio colore; chi per primo forma un triangolo del proprio colore, perde', 'Quando tutti i 15 segmenti sono colorati, è impossibile che non esista un triangolo monocromatico, quindi la partita ha sempre un vincitore, senza pareggi'],
+    ar: ['ست نقاط مرتبة على شكل سداسي منتظم، وبين كل نقطتين يوجد ضلع، فيكون المجموع ١٥ ضلعًا', 'يتناوب اللاعبان على تلوين ضلع غير ملوّن بلون أحدهما؛ ومن يلوّن مثلثًا بلونه أولًا يخسر', 'عند اكتمال تلوين الأضلاع الخمسة عشر يستحيل ألا يوجد مثلث أحادي اللون، لذا تنتهي المباراة دائمًا بفوز أحد اللاعبين ولا يوجد تعادل'],
+  },
   'quarto': {
     zh: ['4×4 棋盘、16 枚棋子；每枚由四个二元属性组成：浅/深色、圆/方形、矮/高、实心/空心', '每回合先把一枚未使用的棋子交给对手，对手必须把它放到空格；然后轮到对手选子给你', '任意一行、列或斜线 4 枚棋子共享任一属性（颜色、形状、高矮、空心）即获胜', '16 格放满仍无成线判和', 'AI：选子时尽量给对手「最少成线机会」的棋子，落子时先找能立刻成线的位置'],
     hi: ['4×4 बोर्ड, 16 मोहरे; हर मोहरे में चार द्विआधारी गुण होते हैं: हल्का/गहरा, गोल/चौकोर, छोटा/ऊँचा, ठोस/खोखला', 'हर बारी में पहले एक अप्रयुक्त मोहरा प्रतिद्वंद्वी को दें, प्रतिद्वंद्वी को उसे खाली जगह पर रखना होता है; फिर बारी प्रतिद्वंद्वी की होती है जो आपको मोहरा देता है', 'कोई भी पंक्ति, स्तंभ या विकर्ण में 4 मोहरे किसी भी एक गुण (रंग, आकार, ऊँचाई, खोखलापन) में समान हों तो जीत', '16 खाने भर जाएँ और कोई लाइन न बने तो ड्रॉ', 'AI: मोहरा चुनते समय प्रतिद्वंद्वी को \'सबसे कम लाइन बनाने के अवसर\' वाला मोहरा दें, रखते समय पहले तुरंत लाइन बनाने वाली जगह खोजें'],
