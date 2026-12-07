@@ -190,7 +190,7 @@ struct LanLobby {
             .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme().ink)
           Text(this.raceMode
             ? TG('同一款游戏一起开，谁先完成谁赢；370 款全都能比')
-            : TG('井字棋 / 五子棋 / 围棋 / 潮汐四连 等 9 款轮流下'))
+            : TG('井字棋 / 五子棋 / 围棋 / 潮汐四连 / 点格棋 / 步步设墙 轮流下'))
             .fontSize(FontSize.micro).fontColor(this.theme().inkFaint)
         }
         .alignItems(HorizontalAlign.Start).layoutWeight(1)
