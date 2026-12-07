@@ -328,7 +328,21 @@ export struct GUltimateTTT {
     }
     if (best < 0) { return; }
     this.hintCell = best;
-    this.msg = TG('建议：') + String(Math.floor(best / 9) + 1) + ',' + String(best % 9 + 1);
+    // 为什么这一步：能赢大盘 > 能赢小盘 > 占中 > 其他
+    let why: string = TG('限制对手');
+    const c2: number[] = this.cells.slice();
+    c2[best] = this.turn;
+    const mb2: number = Math.floor(best / 9);
+    const m2: number[] = this.mac.slice();
+    if (localResult(c2, mb2 * 9) === this.turn) { m2[mb2] = this.turn; }
+    if (macroWin(m2) === this.turn) {
+      why = TG('赢下整盘');
+    } else if (m2[mb2] === this.turn) {
+      why = TG('赢下小盘');
+    } else if (mb2 === 4) {
+      why = TG('占住中盘');
+    }
+    this.msg = TG('建议：') + String(Math.floor(best / 9) + 1) + ',' + String(best % 9 + 1) + '（' + why + '）';
     this.draw();
   }
 
