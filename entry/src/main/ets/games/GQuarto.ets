@@ -233,6 +233,44 @@ export struct GQuarto {
   // ── 绘制 ──
   private ready: boolean = false;
   private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
+  private trayReady: boolean = false;
+  private trayCtx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
+
+  private trayW(): number { return this.cs * NB + 16; }
+  private trayH(): number { return Math.max(96, this.cs * 1.5); }
+
+  private trayCell(): number { return this.trayW() / 8; }
+
+  private drawTray(): void {
+    if (!this.trayReady) { return; }
+    const ctx = this.trayCtx;
+    ctx.clearRect(0, 0, this.trayW(), this.trayH());
+    const rem: number[] = this.remaining();
+    const cell: number = this.trayCell();
+    for (let i = 0; i < rem.length; i++) {
+      const col: number = i % 8;
+      const row: number = Math.floor(i / 8);
+      const x: number = col * cell + cell / 2;
+      const y: number = row * cell + cell / 2;
+      if (rem[i] === this.hand) {
+        ctx.beginPath(); ctx.arc(x, y, cell * 0.42, 0, Math.PI * 2);
+        ctx.strokeStyle = Palette.primary; ctx.lineWidth = 2.5; ctx.stroke();
+      }
+      this.piece(ctx, x, y, rem[i], cell * 0.30);
+    }
+  }
+
+  private trayPick(x: number, y: number): void {
+    if (this.turn !== 1 || this.hand >= 0) { return; }
+    const rem: number[] = this.remaining();
+    const cell: number = this.trayCell();
+    const col: number = Math.floor(x / cell);
+    const row: number = Math.floor(y / cell);
+    const idx: number = row * 8 + col;
+    if (row < 0 || row > 1 || col < 0 || col > 7 || idx >= rem.length) { return; }
+    Haptics.tap();
+    this.choosePiece(rem[idx]);
+  }
 
   private xs(c: number): number { return c * this.cs + 8; }
   private ys(r: number): number { return r * this.cs + 8; }
@@ -255,6 +293,7 @@ export struct GQuarto {
       if (this.board[k] < 0) { continue; }
       this.piece(ctx, this.xs(k % NB) + this.cs / 2, this.ys(Math.floor(k / NB)) + this.cs / 2, this.board[k], this.cs * 0.36);
     }
+    this.drawTray();
   }
 
   private piece(ctx: CanvasRenderingContext2D, x: number, y: number, p: number, r: number): void {
@@ -306,17 +345,15 @@ export struct GQuarto {
         })
       Text(TG('待落子：') + (this.hand >= 0 ? this.pieceName(this.hand) : TG('（先选一枚给对手）')))
         .fontSize(FontSize.xs).fontColor(Skin.inkColor(this.theme.ink))
-      Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center }) {
-        ForEach(this.remaining(), (p: number) => {
-          Text(this.pieceName(p))
-            .fontSize(FontSize.xs)
-            .fontColor(Skin.inkColor(this.theme.ink))
-            .padding({ left: 8, right: 8, top: 4, bottom: 4 })
-            .backgroundColor(p === this.hand ? Palette.primary : Skin.altBg(this.theme.surfaceAlt))
-            .borderRadius(Radius.sm)
-            .onClick(() => { if (this.turn !== 1) { return; } Haptics.tap(); this.choosePiece(p); })
-        }, (p: number) => String(p))
-      }.width('86%')
+      Canvas(this.trayCtx)
+        .width(this.trayW()).height(this.trayH())
+        .backgroundColor(Skin.altBg(this.theme.surfaceAlt))
+        .borderRadius(Radius.md)
+        .onReady(() => { this.trayReady = true; this.drawTray(); })
+        .onTouch((e: TouchEvent) => {
+          if (e.type !== TouchType.Up || e.changedTouches.length === 0) { return; }
+          this.trayPick(e.changedTouches[0].x, e.changedTouches[0].y);
+        })
       Text(TG('选一枚交给对手，对手必须落子；四人一线共享任一属性即胜'))
         .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center)
       if (this.over) {
