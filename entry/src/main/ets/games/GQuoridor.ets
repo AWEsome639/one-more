@@ -18,6 +18,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 9;
 const W: number = 8;          // 墙网格 8×8
@@ -45,6 +46,7 @@ export struct GQuoridor {
   @State private msg: string = '';
   @State private over: boolean = false;
   @State private ply: number = 0;
+  @State private hotSeat: boolean = false;
 
   private cs: number = 40;
   private off: number = 14;
@@ -57,7 +59,9 @@ export struct GQuoridor {
     const cap: number = Bp.width > 600 ? 62 : 52;
     this.cs = Math.min((Bp.width - 56) / N, (Bp.height - 340) / N, cap);
     this.startedAt = Date.now();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.runSelfTest();
   }
 
@@ -240,14 +244,16 @@ export struct GQuoridor {
 
   private tapCell(r: number, c: number): void {
     if (this.over) { return; }
-    if (this.turn === 2 && !this.testing) { return; }
+    if (LanMatch.isActive() && !LanMatch.myTurn()) { this.msg = TG('等对手落子'); this.tick++; return; }
+    if (!this.hotSeat && this.turn === 2 && !this.testing) { return; }
     if (this.wallMode) {
-      if (this.wlR <= 0) { this.msg = TG('没有墙了'); this.tick++; return; }
+      if (this.wallLeft(this.turn) <= 0) { this.msg = TG('没有墙了'); this.tick++; return; }
       if (this.placeWall(this.wallH, r, c)) {
-        this.wlR--;
+        if (this.turn === 2) { this.wlY--; } else { this.wlR--; }
         Haptics.tap();
-        this.turn = 2;
-        this.msg = TG('墙已放好，黄方回合');
+        this.turn = 3 - this.turn;
+        this.msg = this.turn === 1 ? TG('红方回合') : TG('黄方回合');
+        if (LanMatch.isActive()) { LanMatch.record('w' + (this.wallH ? '1' : '0') + String(r) + ',' + String(c)); }
         this.ply++;
         this.tick++;
         this.draw();
@@ -258,16 +264,20 @@ export struct GQuoridor {
       }
       return;
     }
-    if (r === this.rr && c === this.rc) { this.sel = !this.sel; this.tick++; return; }
+    const myR: number = this.turn === 1 ? this.rr : this.yr;
+    const myC: number = this.turn === 1 ? this.rc : this.yc;
+    if (r === myR && c === myC) { this.sel = !this.sel; this.tick++; return; }
     if (this.sel) {
-      const ms: number[][] = this.movesFor(1);
+      const side: number = this.turn;
+      const ms: number[][] = this.movesFor(side);
       for (let i = 0; i < ms.length; i++) {
         if (ms[i][0] === r && ms[i][1] === c) {
-          this.rr = r; this.rc = c;
+          this.applyMove(r, c);
           this.sel = false;
           Haptics.tap();
-          this.turn = 2;
-          this.msg = TG('黄方回合');
+          if (LanMatch.isActive()) { LanMatch.record('m' + String(r) + ',' + String(c)); }
+          this.turn = 3 - side;
+          this.msg = this.turn === 1 ? TG('红方回合') : TG('黄方回合');
           this.ply++;
           this.tick++;
           this.draw();
@@ -286,7 +296,33 @@ export struct GQuoridor {
 
   private afterAction(): void {
     if (this.ply >= 200) { this.finish(0); return; }
+    if (this.hotSeat || LanMatch.isActive()) { return; }
     this.scheduleAi();
+  }
+
+  private wallLeft(side: number): number { return side === 1 ? this.wlR : this.wlY; }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 4) { return; }
+    const remote: number = LanMatch.mySide() === Side.HOST ? 2 : 1;
+    if (d.charAt(0) === 'w') {
+      const isH: boolean = d.charAt(1) === '1';
+      const parts: string[] = d.substring(2).split(',');
+      if (parts.length !== 2) { return; }
+      if (!this.placeWall(isH, Number.parseInt(parts[0], 10), Number.parseInt(parts[1], 10))) { return; }
+      if (remote === 1) { this.wlR--; } else { this.wlY--; }
+    } else {
+      const parts: string[] = d.substring(1).split(',');
+      if (parts.length !== 2) { return; }
+      this.applyMove(Number.parseInt(parts[0], 10), Number.parseInt(parts[1], 10));
+    }
+    this.turn = LanMatch.mySide() === Side.HOST ? 1 : 2;
+    this.ply++;
+    this.msg = this.turn === 1 ? TG('红方回合') : TG('黄方回合');
+    this.tick++;
+    this.draw();
+    if (this.checkWin()) { return; }
+    if (this.ply >= 200) { this.finish(0); }
   }
 
   private scheduleAi(): void {
@@ -487,6 +523,11 @@ export struct GQuoridor {
         Text(TG('红') + ' ' + TG('墙') + ' ' + String(this.wlR) + '  ·  ' + TG('黄') + ' ' + TG('墙') + ' ' + String(this.wlY))
           .fontSize(FontSize.xs).fontColor(Skin.inkColor(this.theme.ink))
       }.alignItems(VerticalAlign.Center)
+      Text(this.hotSeat ? TG('双人') : TG('1 人 + AI'))
+        .fontSize(FontSize.xxs).fontColor(Skin.inkColor(this.theme.ink))
+        .padding({ left: Space.md, right: Space.md, top: 4, bottom: 4 })
+        .backgroundColor(Skin.altBg(this.theme.surfaceAlt)).borderRadius(Radius.full)
+        .onClick(() => { Haptics.tap(); this.hotSeat = !this.hotSeat; this.reset(); })
       Canvas(this.ctx)
         .width(this.cs * (N - 1) + this.off * 2)
         .height(this.cs * (N - 1) + this.off * 2)
