@@ -38,6 +38,9 @@ export struct GDotsBoxes {
   @State private over: boolean = false;
   @State private msg: string = '';
   @State private hotSeat: boolean = false;
+  @State private hintH: number = -1;
+  @State private hintC: number = -1;
+  @State private hintIsH: boolean = true;
 
   private cs: number = 52;
   private startedAt: number = 0;
@@ -124,6 +127,7 @@ export struct GDotsBoxes {
     if (this.over) { return; }
     if (LanMatch.isActive() && !LanMatch.myTurn()) { this.msg = TG('等对手画边'); this.tick++; return; }
     if (!this.hotSeat && !LanMatch.isActive() && this.turn !== 1) { return; }
+    this.hintH = -1; this.hintC = -1;
     const g: number = this.place(isH, r, c, 1);
     if (g < 0) { return; }
     Haptics.tap();
@@ -294,6 +298,7 @@ export struct GDotsBoxes {
     if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
     const b: number[] = this.bestMove(side);
     if (b[0] < 0) { return; }
+    this.hintIsH = b[0] === 1; this.hintH = b[1]; this.hintC = b[2];
     this.msg = TG('建议：') + (b[0] === 1 ? TG('横') : TG('竖')) + ' ' + String(b[1] + 1) + ',' + String(b[2] + 1);
     this.tick++;
     this.draw();
@@ -351,6 +356,20 @@ export struct GDotsBoxes {
           ctx.beginPath(); ctx.moveTo(this.xs(c), this.ys(r)); ctx.lineTo(this.xs(c), this.ys(r + 1)); ctx.stroke();
         }
       }
+    }
+    // 提示高亮
+    if (this.hintH >= 0) {
+      ctx.strokeStyle = Palette.primary;
+      ctx.lineWidth = 6;
+      ctx.globalAlpha = 0.75;
+      if (this.hintIsH) {
+        ctx.beginPath(); ctx.moveTo(this.xs(this.hintC), this.ys(this.hintH));
+        ctx.lineTo(this.xs(this.hintC + 1), this.ys(this.hintH)); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.moveTo(this.xs(this.hintC), this.ys(this.hintH));
+        ctx.lineTo(this.xs(this.hintC), this.ys(this.hintH + 1)); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
     }
     // 点
     ctx.fillStyle = this.lineColor();

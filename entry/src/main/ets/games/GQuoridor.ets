@@ -47,6 +47,10 @@ export struct GQuoridor {
   @State private over: boolean = false;
   @State private ply: number = 0;
   @State private hotSeat: boolean = false;
+  @State private hintR: number = -1;
+  @State private hintC: number = -1;
+  @State private hintWall: boolean = false;
+  @State private hintIsH: boolean = true;
 
   private cs: number = 40;
   private off: number = 14;
@@ -80,6 +84,7 @@ export struct GQuoridor {
     this.turn = 1; this.wlR = WALLS; this.wlY = WALLS;
     this.sel = false; this.wallMode = false; this.wallH = true;
     this.over = false; this.ply = 0;
+    this.hintR = -1; this.hintC = -1;
     this.msg = TG('红方先走：点自己，再点落点；或放墙');
     this.tick++;
     this.draw();
@@ -243,6 +248,7 @@ export struct GQuoridor {
   // ── 玩家输入 ──
 
   private tapCell(r: number, c: number): void {
+    this.hintR = -1; this.hintC = -1;
     if (this.over) { return; }
     if (LanMatch.isActive() && !LanMatch.myTurn()) { this.msg = TG('等对手落子'); this.tick++; return; }
     if (!this.hotSeat && this.turn === 2 && !this.testing) { return; }
@@ -308,6 +314,7 @@ export struct GQuoridor {
     if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
     const side: number = this.turn;
     const b: number[] = this.chooseFor(side, GameDiff.of('quoridor'));
+    this.hintWall = b[0] === 1; this.hintR = b[1]; this.hintC = b[2]; this.hintIsH = b[0] === 1 && b[3] === 1;
     if (b[0] === 0) {
       this.msg = TG('建议：') + TG('走到') + ' ' + String(b[1] + 1) + ',' + String(b[2] + 1);
     } else {
@@ -485,6 +492,20 @@ export struct GQuoridor {
       ctx.beginPath(); ctx.moveTo(this.xs(i), this.ys(0)); ctx.lineTo(this.xs(i), this.ys(N - 1)); ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    // 提示高亮
+    if (this.hintR >= 0) {
+      if (this.hintWall) {
+        ctx.strokeStyle = Palette.primary; ctx.lineWidth = 3; ctx.globalAlpha = 0.8;
+        const xx: number = this.xs(this.hintC);
+        const yy: number = this.ys(this.hintR);
+        if (this.hintIsH) { ctx.strokeRect(xx, yy - 5, this.cs * 2, 10); }
+        else { ctx.strokeRect(xx - 5, yy, 10, this.cs * 2); }
+        ctx.globalAlpha = 1;
+      } else {
+        ctx.beginPath(); ctx.arc(this.xs(this.hintC), this.ys(this.hintR), this.cs * 0.40, 0, Math.PI * 2);
+        ctx.strokeStyle = Palette.primary; ctx.lineWidth = 3; ctx.stroke();
+      }
+    }
     // 墙
     const t: number = Math.max(5, this.cs * 0.16);
     for (let r = 0; r < W; r++) {
