@@ -121,10 +121,13 @@ export struct GUltimateTTT {
     const ctx = this.canvasCtx;
     const W: number = this.boardSize();
     ctx.clearRect(0, 0, W, W);
-    ctx.fillStyle = Skin.altBg(this.theme.surfaceAlt);
+    ctx.fillStyle = this.theme.surface;
     ctx.fillRect(0, 0, W, W);
+    ctx.strokeStyle = this.theme.inkSoft;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.5, 0.5, W - 1, W - 1);
     // 细格线
-    ctx.strokeStyle = Skin.def().line;
+    ctx.strokeStyle = this.theme.inkSoft;
     ctx.lineWidth = 1;
     for (let k = 1; k < 9; k++) {
       if (k === 3 || k === 6) { continue; }
@@ -134,7 +137,7 @@ export struct GUltimateTTT {
     }
     // 粗分组线
     ctx.lineWidth = 3;
-    ctx.strokeStyle = Skin.def().line === '' ? '#334155' : Skin.def().line;
+    ctx.strokeStyle = this.theme.inkSoft;
     for (let k = 1; k < 3; k++) {
       const gx: number = this.xs(k * 3) - this.gap / 2;
       ctx.beginPath(); ctx.moveTo(gx, this.off); ctx.lineTo(gx, W - this.off); ctx.stroke();
