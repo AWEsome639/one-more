@@ -3736,21 +3736,18 @@ struct GameHost {
           //   隐藏成就列表后三数据出来了，但**两个按钮仍在屏幕外**。
           //   算过账：padding 64 + emoji 60 + 标题 44 + 三数据 64 + 按钮 108 = **340vp > 233vp**。
           //   ⇒ 再省：**emoji 是纯装饰，极小屏隐藏**（省约 60vp）。
-          Text(this.lastSolved ? '🎉' : '💪')
-            .fontSize(44)
-            .scale({ x: this.pop ? 1 : 0.4, y: this.pop ? 1 : 0.4 })
-            .rotate({ angle: this.pop ? 0 : -18 })
-            .animation({ duration: 480, curve: Motion.snap() })
-            .visibility(this.tinyScreen() ? Visibility.None : Visibility.Visible)
-          Text(this.lastSolved ? TG('这一局拿下！') : TG('再来一局？'))
-            // ★ 2026-11-03（第 894 轮）：195 上 xl(20) → md(16)，再省约 6vp
-            .fontSize(Bp.tinyWatch() ? FontSize.md : FontSize.xl).fontWeight(FontWeight.Bold)
-            .fontColor(this.theme().ink)
-          if (this.aiComment.length > 0 && !Bp.tinyWatch()) {
-            Text(this.aiComment)
-              .fontSize(FontSize.xxs).fontColor(this.theme().inkSoft)
-              .maxLines(2).textAlign(TextAlign.Center)
-          }
+          // ★ 2026-12-08（设计反馈）：去掉大 emoji 与「这一局拿下！」口号；
+          //   结算首行只留「游戏名」，结果由下面的分数/时长与成就说话（参照 NYT Games 结算面板）。
+          Row({ space: Space.sm }) {
+            Text(this.meta !== undefined ? displayName(this.meta) : '')
+              .fontSize(Bp.tinyWatch() ? FontSize.sm : FontSize.md)
+              .fontWeight(FontWeight.Bold)
+              .fontColor(this.theme().ink)
+              .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+              .layoutWeight(1).textAlign(TextAlign.Center)
+          }.width('100%')
+          // ★ 2026-12-08（设计反馈）：结算不再放 AI 口播句；只留本局/最佳与按钮。
+          //   Commentary 仍在 handleFinish 里生成（成就点评/日志用），只是不上结算面板。
           // ★ 手感：刚解锁的成就**当场亮出来** + 三连庆祝（大时刻）
           if (this.newAch.length > 0) {
             Column({ space: 4 }) {
@@ -3861,23 +3858,15 @@ struct GameHost {
                 //   这三行是同一套三卡 HUD 布局 ⇒ 同样会折行 ⇒ 同一套修法。
                 .fontSize(this.tinyScreen() ? FontSize.md : FontSize.lg).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).fontWeight(FontWeight.Bold)
                 .fontColor(this.theme().ink)
-              Text(this.t('得分', 'Score')).fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+              Text(TG('本局')).fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
             }.layoutWeight(1)
             .opacity(this.pop ? 1 : 0).translate({ y: this.pop ? 0 : 10 })
             .animation({ duration: Motion.base, curve: Motion.spring() })
             Column({ space: 2 }) {
-              Text(Digits((this.lastMs / 1000).toFixed(1), this.langCode) + ' ' + this.t('秒', 's'))
+              Text(Digits(String(Math.max(ProgressStore.prevBest, this.lastScore)), this.langCode))
                 .fontSize(this.tinyScreen() ? FontSize.md : FontSize.lg).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).fontWeight(FontWeight.Bold)
                 .fontColor(this.theme().ink)
-              Text(this.t('用时', 'Time')).fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
-            }.layoutWeight(1)
-            .opacity(this.pop ? 1 : 0).translate({ y: this.pop ? 0 : 10 })
-            .animation({ duration: Motion.base, curve: Motion.spring(), delay: 80 })
-            Column({ space: 2 }) {
-              Text('+' + Digits(String(this.gainShown), this.langCode))
-                .fontSize(this.tinyScreen() ? FontSize.md : FontSize.lg).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).fontWeight(FontWeight.Bold)
-                .fontColor(Accent.textOn(this.theme().isDark, Palette.emerald))
-              Text(TG('经验')).fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
+              Text(TG('最佳')).fontSize(FontSize.xxs).fontColor(this.theme().inkFaint)
             }.layoutWeight(1)
             .opacity(this.pop ? 1 : 0).translate({ y: this.pop ? 0 : 10 })
             .animation({ duration: Motion.base, curve: Motion.spring(), delay: 160 })

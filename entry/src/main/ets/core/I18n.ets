@@ -2188,6 +2188,12 @@ const EXTRA: Record<string, Record<string, string>> = {
   "已开启": { "ja": "オン", "ko": "켬", "es": "Activado", "fr": "Activé", "de": "An", "pt": "Ativado", "ru": "Вкл.", "it": "Attivo", "ar": "مفعّل", "zh-Hant": "已開啟" , "tr": "Açık" , "vi": "Đã bật" , "id": "Sudah aktif" , "hi": "चालू हो गया" , "nl": "Ingeschakeld" , "pl": "Włączone" },
   "已关闭": { "ja": "オフ", "ko": "끔", "es": "Desactivado", "fr": "Désactivé", "de": "Aus", "pt": "Desativado", "ru": "Выкл.", "it": "Disattivato", "ar": "متوقف", "zh-Hant": "已關閉" , "tr": "Kapalı" , "vi": "Đã tắt" , "id": "Sudah nonaktif" , "hi": "बंद हो गया" , "nl": "Uitgeschakeld" , "pl": "Wyłączone" },
   "，当前选中": { "ja": "、選択中", "ko": ", 선택됨", "es": ", seleccionado", "fr": ", sélectionné", "de": ", gewählt", "pt": ", selecionado", "ru": ", выбран", "it": ", selezionato", "ar": "، محدد", "zh-Hant": "，目前選取" , "tr": ", seçili" , "vi": "， hiện đang chọn" , "id": ", yang sedang dipilih" , "hi": "，अभी चुना गया" , "nl": ", momenteel geselecteerd" , "pl": ", obecnie wybrane" },
+  "木质": { "zh-Hant": "木質", "ja": "木目", "ko": "나무", "es": "Madera", "fr": "Bois", "de": "Holz", "pt": "Madeira", "ru": "Дерево", "it": "Legno", "ar": "خشبي", "tr": "Ahşap", "vi": "Gỗ", "id": "Kayu", "hi": "लकड़ी", "nl": "Hout", "pl": "Drewno" },
+  "纸张": { "zh-Hant": "紙張", "ja": "紙", "ko": "종이", "es": "Papel", "fr": "Papier", "de": "Papier", "pt": "Papel", "ru": "Бумага", "it": "Carta", "ar": "ورقي", "tr": "Kâğıt", "vi": "Giấy", "id": "Kertas", "hi": "कागज़", "nl": "Papier", "pl": "Papier" },
+  "霓虹": { "zh-Hant": "霓虹", "ja": "ネオン", "ko": "네온", "es": "Neón", "fr": "Néon", "de": "Neon", "pt": "Néon", "ru": "Неон", "it": "Neon", "ar": "نيون", "tr": "Neon", "vi": "Neon", "id": "Neon", "hi": "नियॉन", "nl": "Neon", "pl": "Neon" },
+  "像素": { "zh-Hant": "像素", "ja": "ピクセル", "ko": "픽셀", "es": "Píxel", "fr": "Pixel", "de": "Pixel", "pt": "Pixel", "ru": "Пиксель", "it": "Pixel", "ar": "بكسل", "tr": "Piksel", "vi": "Pixel", "id": "Piksel", "hi": "पिक्सेल", "nl": "Pixel", "pl": "Piksel" },
+  "护眼": { "zh-Hant": "護眼", "ja": "目に優しい", "ko": "눈 편한", "es": "Cuidado ocular", "fr": "Confort visuel", "de": "Augenschonend", "pt": "Conforto visual", "ru": "Для глаз", "it": "Occhi riposati", "ar": "مريح للعين", "tr": "Göz dostu", "vi": "Dịu mắt", "id": "Ramah mata", "hi": "आँखों के लिए", "nl": "Oogvriendelijk", "pl": "Dla oczu" },
+
 };
 
 /**

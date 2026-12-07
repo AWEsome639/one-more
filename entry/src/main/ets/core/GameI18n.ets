@@ -23,6 +23,7 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "本局": { "en": "This run", "ja": "今回", "ko": "이번", "fr": "Cette partie", "de": "Dieses Spiel", "es": "Esta partida", "pt": "Esta ronda", "it": "Questa partita", "ru": "Этот заход", "ar": "هذه الجولة", "tr": "Bu tur", "id": "Ronde ini", "vi": "Ván này", "hi": "यह दौर", "nl": "Deze ronde", "pl": "Ta runda" },
   "四性棋": { "en": "Quarto", "ja": "クォルト", "ko": "쿼르토", "fr": "Quarto", "de": "Quarto", "es": "Quarto", "pt": "Quarto", "it": "Quarto", "ru": "Кварто", "ar": "كوارتو", "tr": "Quarto", "id": "Quarto" },
   "红方先选一枚棋子交给黄方": { "en": "Red picks a piece for Yellow", "ja": "赤が黄に駒を渡す", "ko": "빨강이 노랑에게 말을 준다", "fr": "Rouge choisit pour Jaune", "de": "Rot wählt für Gelb", "es": "Rojo elige para Amarillo", "pt": "Vermelho escolhe para Amarelo", "it": "Rosso sceglie per Giallo", "ru": "Красные выбирают для жёлтых", "ar": "الأحمر يختار للأصفر", "tr": "Kırmızı sarı için seçer", "id": "Merah memilih untuk Kuning" },
   "请落子": { "en": ": place it", "ja": "：置いてください", "ko": ": 놓으세요", "fr": " : posez-la", "de": ": setze sie", "es": ": colócala", "pt": ": coloque", "it": ": posizionala", "ru": ": поставь", "ar": ": ضعها", "tr": ": yerleştir", "id": ": letakkan" },
