@@ -302,11 +302,11 @@ export struct GamesTab {
    */
   /** 首页副标题：窄屏在逗号后断行（避免「不用联/网也能玩」的断词），宽屏拼版本号 */
   private hdrSub(): string {
-    let s: string = Digits(this.tn('{n} 款小游戏，不用联网也能玩', '{n} games. No Wi-Fi needed.', GAMES.length,
-      '{n} мини-игра без интернета', '{n} мини-игры без интернета', '{n} мини-игр без интернета'), this.langCode);
-    if (Bp.width > 0 && Bp.width < 420) {
-      s = s.replace('，', '，\n').replace(', ', ',\n');
-    } else {
+    // ★ 2026-12-08：一行短句（参照 NYT Games），不写版本号
+    let s: string = Digits(String(GAMES.length), this.langCode) + this.t(' 款，点开就玩', ' games. Tap to play.');
+    // ★ 2026-12-08（设计参照 NYT Games）：首页副标题保持**一行**，不再在逗号后强制换行；
+    //   窄屏超长就省略号，信息（款数 + 离线）仍在。
+    if (Bp.width > 0 && Bp.width >= 420) {
       s = s + '  ·  ' + 'v' + About.VERSION;
     }
     return s;
@@ -1673,8 +1673,13 @@ build() {
         //   ⚠️ 也不用 Ellipsis —— 奥森明确不要「…」。
         //   版本号是"确认装的是哪一版"的水印，**设置页底部也有一份**（SettingsTab:478）
         //   ⇒ 首页窄屏不显示不丢信息。
-        Text(this.hdrSub())
-          .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+        // ★ 2026-12-08（设计参照）：手机宽度的副标只能显示半句「378 gier. Dotknij i …」，
+        //   宁可不要；只在 ≥420vp 的宽屏/折叠上显示这一行。
+        if (Bp.width >= 420) {
+          Text(this.hdrSub())
+            .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+            .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
       }
       .alignItems(HorizontalAlign.Start)
       .layoutWeight(1)

@@ -2194,6 +2194,8 @@ const EXTRA: Record<string, Record<string, string>> = {
   "像素": { "zh-Hant": "像素", "ja": "ピクセル", "ko": "픽셀", "es": "Píxel", "fr": "Pixel", "de": "Pixel", "pt": "Pixel", "ru": "Пиксель", "it": "Pixel", "ar": "بكسل", "tr": "Piksel", "vi": "Pixel", "id": "Piksel", "hi": "पिक्सेल", "nl": "Pixel", "pl": "Piksel" },
   "护眼": { "zh-Hant": "護眼", "ja": "目に優しい", "ko": "눈 편한", "es": "Cuidado ocular", "fr": "Confort visuel", "de": "Augenschonend", "pt": "Conforto visual", "ru": "Для глаз", "it": "Occhi riposati", "ar": "مريح للعين", "tr": "Göz dostu", "vi": "Dịu mắt", "id": "Ramah mata", "hi": "आँखों के लिए", "nl": "Oogvriendelijk", "pl": "Dla oczu" },
 
+  " 款，点开就玩": { "zh-Hant": " 款，點開就玩", "ja": " 本、タップして遊ぶ", "ko": " 개, 눌러서 시작", "es": " juegos. Toca y juega.", "fr": " jeux. Touchez pour jouer.", "de": " Spiele. Tippen und spielen.", "pt": " jogos. Toque e jogue.", "ru": " игр. Нажми и играй.", "it": " giochi. Tocca e gioca.", "ar": " لعبة. اضغط والعب.", "tr": " oyun. Dokun ve oyna.", "vi": " trò chơi. Chạm để chơi.", "id": " game. Ketuk dan main.", "hi": " गेम। दबाएँ और खेलें।", "nl": " spellen. Tik en speel.", "pl": " gier. Dotknij i graj." },
+
 };
 
 /**
