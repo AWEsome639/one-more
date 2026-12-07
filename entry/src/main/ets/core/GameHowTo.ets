@@ -4129,6 +4129,27 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre in fila vincono una griglia piccola; tre griglie in fila vincono la partita'
     ]
   },
+  'nine_holes': {
+    zh: [
+      '3×3 棋盘，双方各 3 枚棋子；先在空格把 3 枚摆完',
+      '摆完后轮流走子：点自己的子，再点相邻空格（上下左右，不走斜）',
+      '先在任意一行/列/斜线连成 3 子者获胜；无子可走且未成线判和'
+    ],
+    en: [
+      'A 3×3 board; each side has three pieces and first places all three on empty cells',
+      'Then players take turns moving: tap your piece, then an adjacent empty cell (no diagonals)',
+      'Three in a row wins; if a player cannot move and no line exists, the game is a draw'
+    ],
+    ko: ['3×3 보드, 양측 각각 3개의 말; 먼저 빈 칸에 3개를 모두 놓는다', '놓은 후 번갈아 말을 움직인다: 자신의 말을 누른 뒤, 인접한 빈 칸을 누른다(상하좌우, 대각선 불가)', '먼저 어떤 가로/세로/대각선에 3개를 연속으로 만들면 승리; 움직일 말이 없고 3개를 만들지 못하면 무승부'],
+    es: ['Tablero de 3×3, cada bando tiene 3 piezas; primero coloca las 3 piezas en casillas vacías', 'Después de colocarlas, se turnan para mover: toca tu pieza y luego toca una casilla vacía adyacente (arriba, abajo, izquierda, derecha; no en diagonal)', 'Gana quien primero forme una línea de 3 piezas en cualquier fila, columna o diagonal; si no hay movimientos posibles y no se ha formado línea, se declara empate'],
+    fr: ['Plateau 3×3, 3 pions chacun ; d\'abord, placez les 3 pions dans les cases vides.', 'Après le placement, jouez à tour de rôle : touchez votre pion, puis touchez une case vide adjacente (haut, bas, gauche, droite, pas en diagonale).', 'Le premier à aligner 3 pions sur une ligne, une colonne ou une diagonale gagne ; si aucun pion ne peut être déplacé sans alignement, c\'est un match nul.'],
+    de: ['3×3-Brett, jeder Spieler hat 3 Steine; zuerst werden alle 3 in leere Felder gesetzt', 'Nach dem Setzen abwechselnd ziehen: eigenen Stein antippen, dann ein angrenzendes leeres Feld (oben/unten/links/rechts, nicht diagonal)', 'Wer zuerst in einer beliebigen Reihe/Spalte/Diagonale 3 Steine verbindet, gewinnt; kein Zug möglich und keine Linie ergibt Unentschieden'],
+    ru: ['Игровое поле 3×3, у каждой стороны по 3 фишки; сначала по очереди расставляют все 3 фишки на пустые клетки', 'После расстановки ходят по очереди: нажмите на свою фишку, затем на соседнюю пустую клетку (вверх, вниз, влево, вправо, не по диагонали)', 'Побеждает тот, кто первым выстроит 3 фишки в ряд по горизонтали, вертикали или диагонали; если ходов нет и линия не собрана — ничья'],
+    ar: ['3×3 رقعة، لكل لاعب 3 قطع؛ يوضع الثلاث أولاً في الخانات الفارغة', 'بعد الوضع يتناوب اللاعبان تحريك القطع: انقر على قطعتك ثم انقر على خانة فارغة مجاورة (أعلى/أسفل/يمين/يسار، وليس قطرياً)', 'يفوز من يكوّن 3 قطع متتالية في أي صف/عمود/قطر؛ وإذا لم توجد حركة ممكنة دون تحقيق خط يُعلن التعادل'],
+    tr: ['3×3 tahta, her iki tarafın 3\'er taşı; önce boş karelere 3 taşı yerleştir', 'Yerleştirme bittikten sonra sırayla taş hareket ettirilir: kendi taşına dokun, ardından komşu boş kareye (yukarı/aşağı/sağ/sol, çapraz değil)', 'Herhangi bir satır/sütun/çaprazda 3 taşı ilk sıralayan kazanır; taş hareket edemezse ve sıra tamamlanmazsa berabere'],
+    nl: ['3×3 bord, beide partijen 3 stenen; eerst alle 3 in lege vakjes plaatsen', 'Na het plaatsen om de beurt verplaatsen: tik je eigen steen aan, daarna een aangrenzend leeg vakje (boven, onder, links, rechts; niet diagonaal)', 'Wie als eerste 3 stenen op een rij/kolom/diagonaal heeft, wint; als er geen zet meer mogelijk is en er geen rij is, is het gelijkspel'],
+    pl: ['3×3 plansza, każda strona ma 3 pionki; najpierw w pustych polach ustawia się wszystkie 3', 'Po ustawieniu gracze na zmianę przesuwają pionki: kliknij swój pionek, potem kliknij sąsiednie puste pole (góra/dół/lewo/prawo, nie po skosie)', 'Wygrywa ten, kto pierwszy ustawi 3 pionki w rzędzie, kolumnie lub po skosie; jeśli nie ma możliwego ruchu i nie ma linii, remis'],
+  },
   'order_chaos': {
     zh: [
       '6×6 棋盘；双方每一步都可以放 X 或 O，符号自选',
