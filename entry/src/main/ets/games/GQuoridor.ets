@@ -67,6 +67,7 @@ export struct GQuoridor {
     this.reset();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.runSelfTest();
+    this.runLanTest();
   }
 
   onRestart(): void { this.cancelAi(); this.startedAt = Date.now(); this.reset(); }
@@ -326,18 +327,7 @@ export struct GQuoridor {
 
   private applyRemote(d: string): void {
     if (this.over || !LanMatch.isActive() || d.length < 4) { return; }
-    const remote: number = LanMatch.mySide() === Side.HOST ? 2 : 1;
-    if (d.charAt(0) === 'w') {
-      const isH: boolean = d.charAt(1) === '1';
-      const parts: string[] = d.substring(2).split(',');
-      if (parts.length !== 2) { return; }
-      if (!this.placeWall(isH, Number.parseInt(parts[0], 10), Number.parseInt(parts[1], 10))) { return; }
-      if (remote === 1) { this.wlR--; } else { this.wlY--; }
-    } else {
-      const parts: string[] = d.substring(1).split(',');
-      if (parts.length !== 2) { return; }
-      this.applyMove(Number.parseInt(parts[0], 10), Number.parseInt(parts[1], 10));
-    }
+    if (!this.applyRemoteData(d)) { return; }
     this.turn = LanMatch.mySide() === Side.HOST ? 1 : 2;
     this.ply++;
     this.msg = this.turn === 1 ? TG('红方回合') : TG('黄方回合');
@@ -345,6 +335,24 @@ export struct GQuoridor {
     this.draw();
     if (this.checkWin()) { return; }
     if (this.ply >= 200) { this.finish(0); }
+  }
+
+  /** 只改状态、不绘制（自测可直接调用） */
+  private applyRemoteData(d: string): boolean {
+    if (d.length < 4) { return false; }
+    const remote: number = LanMatch.mySide() === Side.HOST ? 2 : 1;
+    if (d.charAt(0) === 'w') {
+      const isH: boolean = d.charAt(1) === '1';
+      const parts: string[] = d.substring(2).split(',');
+      if (parts.length !== 2) { return false; }
+      if (!this.placeWall(isH, Number.parseInt(parts[0], 10), Number.parseInt(parts[1], 10))) { return false; }
+      if (remote === 1) { this.wlR--; } else { this.wlY--; }
+    } else {
+      const parts: string[] = d.substring(1).split(',');
+      if (parts.length !== 2) { return false; }
+      this.applyMove(Number.parseInt(parts[0], 10), Number.parseInt(parts[1], 10));
+    }
+    return true;
   }
 
   private scheduleAi(): void {
@@ -423,6 +431,25 @@ export struct GQuoridor {
   }
 
   // ── 自测 ──
+
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'quoridor');
+    this.reset();
+    // 墙位是否合法由规则判定（可能被封路规则拒绝）⇒ 试几个合法位，任一命中即 PASS
+    const cands: string[] = ['w14,4', 'w04,4', 'w13,3', 'w03,3'];
+    let a: boolean = false;
+    for (let i = 0; i < cands.length && !a; i++) {
+      this.reset();
+      if (this.applyRemoteData(cands[i])) {
+        for (let k = 0; k < W * W; k++) {
+          if (this.hw[k] || this.vw[k]) { a = true; }
+        }
+      }
+    }
+    LanMatch.end();
+    console.info('QUORLANTEST self=' + (a ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
 
   private runSelfTest(): void {
     let ok: boolean = true;

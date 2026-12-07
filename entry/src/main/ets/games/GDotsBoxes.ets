@@ -55,6 +55,7 @@ export struct GDotsBoxes {
     this.reset();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.runSelfTest();
+    this.runLanTest();
   }
 
   onRestart(): void { this.cancelAi(); this.startedAt = Date.now(); this.reset(); }
@@ -244,6 +245,16 @@ export struct GDotsBoxes {
     return best;
   }
 
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'dots_boxes');
+    this.reset();
+    const a: boolean = this.applyRemoteData('h1,1') && !!this.h[1 * BOX + 1];
+    const b: boolean = this.applyRemoteData('v2,3') && !!this.v[2 * DOT + 3];
+    LanMatch.end();
+    console.info('DOTSLANTEST self=' + ((a && b) ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private runSelfTest(): void {
     let ok: boolean = true;
     this.testing = true;
@@ -306,21 +317,28 @@ export struct GDotsBoxes {
 
   private applyRemote(d: string): void {
     if (this.over || !LanMatch.isActive() || d.length < 4) { return; }
+    if (!this.applyRemoteData(d)) { return; }
+    this.tick++;
+    this.draw();
+    this.finishIfDone();
+  }
+
+  /** 只改状态、不绘制（自测可直接调用） */
+  private applyRemoteData(d: string): boolean {
+    if (d.length < 4) { return false; }
     const isH: boolean = d.charAt(0) === 'h';
     const parts: string[] = d.substring(1).split(',');
-    if (parts.length !== 2) { return; }
+    if (parts.length !== 2) { return false; }
     const r: number = Number.parseInt(parts[0], 10);
     const c: number = Number.parseInt(parts[1], 10);
     const remote: number = LanMatch.mySide() === Side.HOST ? 2 : 1;
     const gained: number = this.place(isH, r, c, remote);
-    if (gained < 0) { return; }
+    if (gained < 0) { return false; }
     if (remote === 1) { this.scoreR = this.scoreR + (gained > 0 ? gained : 0); }
     else { this.scoreY = this.scoreY + (gained > 0 ? gained : 0); }
     this.turn = gained > 0 ? remote : (remote === 1 ? 2 : 1);
     if (this.turn === 1) { this.msg = TG('红方回合'); } else { this.msg = TG('黄方回合'); }
-    this.tick++;
-    this.draw();
-    this.finishIfDone();
+    return true;
   }
 
   private draw(): void {
