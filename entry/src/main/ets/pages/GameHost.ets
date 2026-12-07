@@ -3746,7 +3746,7 @@ struct GameHost {
           if (this.newAch.length > 0) {
             Column({ space: 4 }) {
               ForEach(this.newAch, (a: string) => {
-                Text('🏆 ' + this.t('解锁成就', 'Unlocked') + ' · ' + this.achTitle(a))
+                Text(this.t('解锁成就', 'Unlocked') + ' · ' + this.achTitle(a))
                   .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
                   .fontColor(Accent.textOn(this.theme().isDark, Palette.amber))
                 Text(this.achComment(a))
@@ -3772,7 +3772,6 @@ struct GameHost {
           }
           if (this.levelUpTo > 0) {
             Row({ space: Space.sm }) {
-              Text('🎊').accessibilityLevel('no').fontSize(FontSize.lg)
               Text(TG('升到 LV ') + Digits(String(this.levelUpTo), this.langCode) + ' · '
                  + TG(ProgressStore.titleOf(this.levelUpTo)))
                 .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
@@ -3879,7 +3878,6 @@ struct GameHost {
           if (this.lastSolved && ProgressStore.lastWasBest && !Bp.tinyWatch()) {
             Row({ space: 6 }) {
               // ★ 2026-11-03（第 1119 轮）奖杯是装饰，语义由旁边「新纪录！」承担
-              Text('🏆').accessibilityLevel('no').fontSize(FontSize.md)
               Text(ProgressStore.prevBest > 0
                 // ★ 2026-11-08（同款三层取词）：GT 拼数字后再进 t() ⇒ 整句退英文
                 ? this.tn('新纪录！上次 {n}', 'New best! Previous {n}', ProgressStore.prevBest)
@@ -4018,27 +4016,7 @@ struct GameHost {
         .width('100%').height('100%')
       }
 
-      // ★★★「动画拉满」胜利粒子层
-      //   放在结算弹窗【之后】⇒ 盖在最上面；绝对定位 + markAnchor ⇒ 不影响任何布局
-      //   中心点 (50%, 72%) ≈ 结算弹窗里那个 🎉 的位置 ⇒ 粒子看起来是"从 🎉 炸出来的"
-      if (this.showResult && this.lastSolved) {
-        // ★★★ 2026-10-19 真机看到粒子后修：原来只传 count/spread，颜色用组件默认值
-        //   默认 gold=#E8C97C（vs 白 1.61）、cream=#FAF8F3（vs 白 1.06）
-        //   ⇒ 结算弹窗是浅色底（surface），奶白粒子等于看不见；实测放大才看得出
-        //   ⇒ 按主题传色：浅底用深金+琥珀（3.25 / 2.6），深底保留原来的奶白（深底上正好）
-        SparkBurst({
-          // ★ 2026-10-19 真机修：spread 175→130 ⇒ 原来粒子飞到「再来一局」按钮上盖住字
-          progress: this.burstP, count: 26, spread: 130,
-          goldColor: this.theme().isDark ? '#E8C97C' : '#B8860B',
-          creamColor: this.theme().isDark ? '#FAF8F3' : '#D4A017'
-        })
-          .width(420)
-          .height(420)
-          // ★ 纵向锚点随界面模式算（见 burstY 的注释）
-          .position({ x: '50%', y: this.burstY() })
-          .markAnchor({ x: 210, y: 210 })
-          .hitTestBehavior(HitTestMode.None)
-      }
+
     }
     .width('100%')
     .height('100%')
