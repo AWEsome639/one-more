@@ -17,6 +17,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const NB: number = 4;
 
@@ -48,7 +49,9 @@ export struct GQuarto {
     const cap: number = Bp.width > 600 ? 120 : 88;
     this.cs = Math.min((Bp.width - 48) / NB, (Bp.height - 400) / NB, cap);
     this.startedAt = Date.now();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.runSelfTest();
   }
 
@@ -106,11 +109,44 @@ export struct GQuarto {
     return true;
   }
 
-  private choosePiece(p: number): void {
+  private canAct(): boolean {
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.hotSeat || this.turn === 1;
+  }
+
+  private mySideNum(): number { return LanMatch.mySide() === Side.HOST ? 1 : 2; }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 2) { return; }
+    if (d.charAt(0) === 'c') {
+      const p: number = Number.parseInt(d.substring(1), 10);
+      if (p < 0 || p > 15 || this.used[p]) { return; }
+      const u: boolean[] = this.used.slice(); u[p] = true; this.used = u;
+      this.hand = p;
+      this.turn = this.mySideNum();
+      this.msg = (this.turn === 1 ? TG('红方') : TG('黄方')) + TG('请落子');
+    } else if (d.charAt(0) === 'p') {
+      const idx: number = Number.parseInt(d.substring(1), 10);
+      if (idx < 0 || idx > 15 || this.board[idx] >= 0) { return; }
+      const b: number[] = this.board.slice(); b[idx] = this.hand; this.board = b;
+      this.hand = -1;
+      this.turn = this.mySideNum();
+      this.tick++;
+      this.draw();
+      if (this.boardLineWin()) { this.finish(this.turn === 1 ? 2 : 1); return; }
+      if (this.full()) { this.finish(0); return; }
+      this.msg = (this.turn === 1 ? TG('红方') : TG('黄方')) + TG('选一枚给对手');
+    }
+    this.tick++;
+    this.draw();
+  }
+
+  private choosePiece(p: number, recordAction: boolean = true): void {
     if (this.over || this.hand >= 0) { return; }
     if (this.used[p]) { return; }
     const u: boolean[] = this.used.slice(); u[p] = true; this.used = u;
     this.hand = p;
+    if (recordAction && LanMatch.isActive()) { LanMatch.record('c' + String(p)); }
     this.sel = -1;
     this.hintIdx = -1;
     this.turn = 3 - this.turn;
@@ -120,11 +156,12 @@ export struct GQuarto {
     this.scheduleAi();
   }
 
-  private placeAt(idx: number): void {
+  private placeAt(idx: number, recordAction: boolean = true): void {
     if (this.over || this.hand < 0) { return; }
     if (this.board[idx] >= 0) { return; }
     const b: number[] = this.board.slice(); b[idx] = this.hand; this.board = b;
     this.hand = -1;
+    if (recordAction && LanMatch.isActive()) { LanMatch.record('p' + String(idx)); }
     this.hintIdx = -1;
     Haptics.tap();
     this.tick++;
@@ -169,7 +206,7 @@ export struct GQuarto {
   }
 
   private scheduleAi(): void {
-    if (this.testing || this.over || this.hotSeat) { return; }
+    if (this.testing || this.over || this.hotSeat || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(); }, 420);
   }
@@ -290,7 +327,7 @@ export struct GQuarto {
   }
 
   private trayPick(x: number, y: number): void {
-    if (!this.hotSeat && this.turn !== 1) { return; }
+    if (!this.canAct()) { return; }
     if (this.hand >= 0) { return; }
     const rem: number[] = this.remaining();
     const cell: number = this.trayCell();
@@ -387,7 +424,7 @@ export struct GQuarto {
           if (e.type !== TouchType.Up || e.changedTouches.length === 0) { return; }
           const c: number = Math.floor((e.changedTouches[0].x - 8) / this.cs);
           const r: number = Math.floor((e.changedTouches[0].y - 8) / this.cs);
-          if (!this.hotSeat && this.turn !== 1) { return; }
+          if (!this.canAct()) { return; }
           if (c >= 0 && c < NB && r >= 0 && r < NB) { this.placeAt(r * NB + c); }
         })
       Text(TG('待落子：') + (this.hand >= 0 ? this.pieceName(this.hand) : TG('（先选一枚给对手）')))
