@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 6;
 const CELLS: number = 36;
@@ -67,8 +68,11 @@ export struct GOrderChaos {
   aboutToAppear(): void {
     const cap: number = Math.min(Bp.width - 40, Bp.height * 0.58, 520);
     this.cs = Math.max(38, Math.floor((cap - this.off * 2) / N));
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
 
@@ -151,8 +155,28 @@ export struct GOrderChaos {
     return true;
   }
 
-  private place(i: number, sym: number): void {
+  private canAct(): boolean {
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.hotSeat || this.turn === 1;
+  }
+
+  private myNum(): number { return LanMatch.mySide() === Side.HOST ? 1 : 2; }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 3) { return; }
+    const sym: number = Number.parseInt(d.charAt(1), 10);
+    const idx: number = Number.parseInt(d.substring(2), 10);
+    if (idx < 0 || idx >= CELLS || this.cells[idx] !== 0 || (sym !== 1 && sym !== 2)) { return; }
+    const save: number = this.turn;
+    this.turn = this.myNum() === 1 ? 2 : 1;
+    this.place(idx, sym, false);
+    this.turn = this.myNum();
+    this.draw();
+  }
+
+  private place(i: number, sym: number, recordAction: boolean = true): void {
     if (this.over || i < 0 || i >= CELLS || this.cells[i] !== 0 || (sym !== 1 && sym !== 2)) { return; }
+    if (recordAction && LanMatch.isActive()) { LanMatch.record('s' + String(sym) + String(i)); }
     const c: number[] = this.cells.slice();
     c[i] = sym;
     this.cells = c;
@@ -163,6 +187,7 @@ export struct GOrderChaos {
     this.turn = this.turn === 1 ? 2 : 1;
     this.msg = this.turn === 1 ? TG('秩序：放 X 或 O') : TG('混沌：放 X 或 O');
     this.draw();
+    if (LanMatch.isActive()) { this.turn = this.myNum(); this.draw(); return; }
     if (!this.hotSeat && this.turn === 2) { this.scheduleAi(); }
   }
 
@@ -263,6 +288,16 @@ export struct GOrderChaos {
     this.onFinish(res);
   }
 
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'order_chaos');
+    this.reset();
+    this.applyRemote('s120');
+    const ok: boolean = this.cells[20] === 1 && this.turn === 1;
+    LanMatch.end();
+    console.info('OCLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private runSelfTest(): void {
     this.testing = true;
     this.reset();
@@ -320,7 +355,7 @@ export struct GOrderChaos {
         .onReady(() => { this.ready = true; this.draw(); })
         .onTouch((e: TouchEvent) => {
           if (e.type !== TouchType.Down || this.over) { return; }
-          if (!this.hotSeat && this.turn !== 1) { return; }
+          if (!this.canAct()) { return; }
           const x: number = e.touches[0].x;
           const y: number = e.touches[0].y;
           const c: number = Math.floor((x - this.off) / this.cs);
