@@ -53,6 +53,7 @@ export struct GQuarto {
     this.reset();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.runSelfTest();
+    this.runLanTest();
   }
 
   onRestart(): void { this.cancelAi(); this.startedAt = Date.now(); this.reset(); }
@@ -118,27 +119,33 @@ export struct GQuarto {
 
   private applyRemote(d: string): void {
     if (this.over || !LanMatch.isActive() || d.length < 2) { return; }
+    if (!this.applyRemoteData(d)) { return; }
+    this.tick++;
+    this.draw();
+    // 远端落子后同样判胜负（数据层不绘制，胜负留在这里）
+    if (this.boardLineWin()) { this.finish(this.turn === 1 ? 2 : 1); return; }
+    if (this.full()) { this.finish(0); }
+  }
+
+  /** 只改状态、不绘制（自测可直接调用） */
+  private applyRemoteData(d: string): boolean {
+    if (d.length < 2) { return false; }
     if (d.charAt(0) === 'c') {
       const p: number = Number.parseInt(d.substring(1), 10);
-      if (p < 0 || p > 15 || this.used[p]) { return; }
+      if (p < 0 || p > 15 || this.used[p]) { return false; }
       const u: boolean[] = this.used.slice(); u[p] = true; this.used = u;
       this.hand = p;
       this.turn = this.mySideNum();
       this.msg = (this.turn === 1 ? TG('红方') : TG('黄方')) + TG('请落子');
     } else if (d.charAt(0) === 'p') {
       const idx: number = Number.parseInt(d.substring(1), 10);
-      if (idx < 0 || idx > 15 || this.board[idx] >= 0) { return; }
+      if (idx < 0 || idx > 15 || this.board[idx] >= 0) { return false; }
       const b: number[] = this.board.slice(); b[idx] = this.hand; this.board = b;
       this.hand = -1;
       this.turn = this.mySideNum();
-      this.tick++;
-      this.draw();
-      if (this.boardLineWin()) { this.finish(this.turn === 1 ? 2 : 1); return; }
-      if (this.full()) { this.finish(0); return; }
       this.msg = (this.turn === 1 ? TG('红方') : TG('黄方')) + TG('选一枚给对手');
     }
-    this.tick++;
-    this.draw();
+    return true;
   }
 
   private choosePiece(p: number, recordAction: boolean = true): void {
@@ -271,6 +278,16 @@ export struct GQuarto {
       if (sc > bestScore) { bestScore = sc; best = k; }
     }
     return best;
+  }
+
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'quarto');
+    this.reset();
+    const a: boolean = this.applyRemoteData('c7') && this.hand === 7 && !!this.used[7];
+    const b: boolean = this.applyRemoteData('p0') && this.board[0] === 7 && this.hand === -1;
+    LanMatch.end();
+    console.info('QUARTOLANTEST self=' + ((a && b) ? 'PASS' : 'FAIL'));
+    this.reset();
   }
 
   private runSelfTest(): void {
