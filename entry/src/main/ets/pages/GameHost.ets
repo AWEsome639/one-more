@@ -1118,7 +1118,7 @@ struct GameHost {
 
   /** 已接入整页皮肤的棋类 */
   private skinPageOn(): boolean {
-    return this.gameId === 'junqi4' || this.gameId === 'chess' || this.gameId === 'dots_boxes'
+    return this.gameId === 'junqi4' || this.gameId === 'chess' || this.gameId === 'ultimate_tic_tac_toe' || this.gameId === 'dots_boxes'
       || this.gameId === 'tidal_four' || this.gameId === 'nine_morris' || this.gameId === 'banqi'
       || this.gameId === 'pentago' || this.gameId === 'haul' || this.gameId === 'muster'
       || this.gameId === 'tripod' || this.gameId === 'the_green' || this.gameId === 'curb_kiss' || this.gameId === 'quoridor' || this.gameId === 'quarto';
