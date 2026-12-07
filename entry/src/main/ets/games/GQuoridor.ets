@@ -560,7 +560,6 @@ export struct GQuoridor {
 
   build() {
     Column({ space: Space.xs }) {
-      Text(TG('步步设墙')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Skin.inkColor(this.theme.ink))
       Text(this.msg).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center).maxLines(2)
       Row({ space: Space.md }) {
         Text(TG('红') + ' ' + TG('墙') + ' ' + String(this.wlR) + '  ·  ' + TG('黄') + ' ' + TG('墙') + ' ' + String(this.wlY))

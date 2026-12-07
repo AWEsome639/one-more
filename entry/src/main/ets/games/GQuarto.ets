@@ -412,7 +412,6 @@ export struct GQuarto {
 
   build() {
     Column({ space: Space.xs }) {
-      Text(TG('四性棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(Skin.inkColor(this.theme.ink))
       Text(this.msg).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center).maxLines(2)
       Canvas(this.ctx)
         .width(this.cs * NB + 16).height(this.cs * NB + 16)

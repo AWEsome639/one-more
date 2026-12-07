@@ -403,8 +403,6 @@ export struct GDotsBoxes {
 
   build() {
     Column({ space: Space.sm }) {
-      Text(TG('点格棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-        .fontColor(Skin.inkColor(this.theme.ink))
       Text(this.msg).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center)
       Row({ space: Space.sm }) {
         Text(TG('红') + ' ' + String(this.scoreR) + ' : ' + String(this.scoreY) + ' ' + TG('黄'))

@@ -1214,20 +1214,14 @@ struct GameHost {
                 // ★★★ 2026-12-01 真机（780 英文 Continuous Recognition）：可用宽仅 ~60vp，
                 //   标题只剩 "Conti…"、副标题 "Remem…" ⇒ 窄屏长名改两行、副标题让位。
                 .fontSize(this.gameId === 'one_more_run' ? FontSize.md : (this.narrowLongTitle() ? FontSize.md : (this.tinyScreen() ? FontSize.md : FontSize.xl)))
-                .minFontSize(10)
+                .minFontSize(8)
                 .maxFontSize(this.tinyScreen() ? FontSize.md : FontSize.xl)
                 .fontWeight(FontWeight.Bold)
                 .fontColor(this.skinPageOn() ? Skin.inkColor(this.theme().ink) : this.theme().ink)
-                .maxLines(this.gameId === 'one_more_run' ? 2 : (this.narrowLongTitle() ? 2 : 1))
+                .maxLines(1)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
-              // 副标题：极小屏直接不显示（让位给演示条/棋盘）；窄屏长名也让位
-              if (!Bp.hideGameTitle() && !this.narrowLongTitle()) {
-                Text(this.subTagline())
-                  .fontSize(FontSize.xs)
-                  .fontColor(this.skinPageOn() ? Skin.inkSoftColor(this.theme().inkSoft) : this.theme().inkFaint)
-                  .maxLines(2)
-                  .textOverflow({ overflow: TextOverflow.Ellipsis })
-              }
+              // ★ 2026-12-08（设计参照 Wordle/Threes!）：顶栏只留游戏名，不再放会折行的标语；
+              //   玩法说明统一在「?」页，顶栏保持单信息。
             }
             .alignItems(HorizontalAlign.Start)
             .layoutWeight(1)
