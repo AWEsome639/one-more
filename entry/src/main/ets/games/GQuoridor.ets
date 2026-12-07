@@ -302,6 +302,21 @@ export struct GQuoridor {
 
   private wallLeft(side: number): number { return side === 1 ? this.wlR : this.wlY; }
 
+    private hint(): void {
+    if (this.over) { return; }
+    if (!this.hotSeat && this.turn !== 1) { return; }
+    if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+    const side: number = this.turn;
+    const b: number[] = this.chooseFor(side, GameDiff.of('quoridor'));
+    if (b[0] === 0) {
+      this.msg = TG('建议：') + TG('走到') + ' ' + String(b[1] + 1) + ',' + String(b[2] + 1);
+    } else {
+      this.msg = TG('建议：') + TG('放墙') + ' ' + (b[3] === 1 ? TG('横墙') : TG('竖墙')) + ' ' + String(b[1] + 1) + ',' + String(b[2] + 1);
+    }
+    this.tick++;
+    this.draw();
+  }
+
   private applyRemote(d: string): void {
     if (this.over || !LanMatch.isActive() || d.length < 4) { return; }
     const remote: number = LanMatch.mySide() === Side.HOST ? 2 : 1;
@@ -371,6 +386,7 @@ export struct GQuoridor {
       const my: number = this.dist(side);
       const op: number = this.dist(3 - side);
       let sc2: number = (baseMy - my) * 100 - (baseOp - op) * 60;
+      if (my === 0) { sc2 += 10000; }
       if (diff >= 2) { sc2 += (30 - my) * 2; }
       this.applyMove(sr, sc);
       if (sc2 > bestSc) { bestSc = sc2; best = [0, ms[i][0], ms[i][1]]; }
@@ -422,6 +438,12 @@ export struct GQuoridor {
     this.rr = 1; this.rc = 4;
     this.applyMove(0, 4);
     if (!this.checkWin()) { ok = false; }
+    // 提示：一步可到线时必须建议走到 (0,4)
+    this.reset();
+    this.rr = 1; this.rc = 3;
+    const hb: number[] = this.chooseFor(1, 2);
+    if (!(hb[0] === 0 && hb[1] === 0 && hb[2] === 3)) { ok = false; }
+    console.log('QUORHINTTEST self=' + (hb[0] === 0 && hb[1] === 0 && hb[2] === 3 ? 'PASS' : 'FAIL'));
     this.testing = false;
     this.over = false;
     this.reset();
@@ -528,6 +550,11 @@ export struct GQuoridor {
         .padding({ left: Space.md, right: Space.md, top: 4, bottom: 4 })
         .backgroundColor(Skin.altBg(this.theme.surfaceAlt)).borderRadius(Radius.full)
         .onClick(() => { Haptics.tap(); this.hotSeat = !this.hotSeat; this.reset(); })
+      Text(TG('提示'))
+        .fontSize(FontSize.xxs).fontColor(Skin.inkColor(this.theme.ink))
+        .padding({ left: Space.md, right: Space.md, top: 4, bottom: 4 })
+        .backgroundColor(Skin.altBg(this.theme.surfaceAlt)).borderRadius(Radius.full)
+        .onClick(() => { Haptics.tap(); this.hint(); })
       Canvas(this.ctx)
         .width(this.cs * (N - 1) + this.off * 2)
         .height(this.cs * (N - 1) + this.off * 2)
