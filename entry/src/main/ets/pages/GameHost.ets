@@ -97,6 +97,7 @@ import { GTripod } from '../games/GTripod';
 import { GDotsBoxes } from '../games/GDotsBoxes';
 import { GQuoridor } from '../games/GQuoridor';
 import { GQuarto } from '../games/GQuarto';
+import { GUltimateTTT } from '../games/GUltimateTTT';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
 import { GChess } from '../games/GChess';
@@ -1674,6 +1675,8 @@ struct GameHost {
             } else {
               GJungqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'ultimate_tic_tac_toe') {
+            GUltimateTTT({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'quarto') {
             GQuarto({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'quoridor') {

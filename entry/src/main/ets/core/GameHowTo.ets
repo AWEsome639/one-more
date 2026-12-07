@@ -4066,6 +4066,63 @@ export const HOW_TO: Record<string, HowTo> = {
       'السكك تسمح بالانزلاق (المهندس يستدير)؛ المعسكرات آمنة؛ خذ العلم لتفوز'
     ]
   },
+  'ultimate_tic_tac_toe': {
+    zh: [
+      '9 个小盘排成 3×3；你落子的小盘位置，决定对手下一步只能在哪个小盘下',
+      '目标小盘已分出胜负或下满时，对手可以下任意未结束的小盘',
+      '先在一个小盘里连成三子即赢下它；大盘里连赢三个小盘成一线者获胜'
+    ],
+    en: [
+      'Nine small boards form a 3×3 grid; the cell you play decides which small board your opponent must play in',
+      'If that board is already won or full, your opponent may play in any open board',
+      'Win a small board with three in a row; win the match by taking three small boards in a line'
+    ],
+    de: [
+      'Neun kleine Bretter bilden ein 3×3-Raster; dein Feld bestimmt, in welchem Brett der Gegner ziehen muss',
+      'Ist dieses Brett schon entschieden oder voll, darf der Gegner in ein beliebiges offenes Brett setzen',
+      'Drei in einer Reihe gewinnt ein kleines Brett; drei kleine Bretter in einer Linie gewinnen das Match'
+    ],
+    fr: [
+      'Neuf petits plateaux forment une grille 3×3 ; la case jouée impose le plateau où l’adversaire doit jouer',
+      'Si ce plateau est déjà gagné ou plein, l’adversaire peut jouer dans n’importe quel plateau ouvert',
+      'Trois alignés gagnent un petit plateau ; trois petits plateaux alignés gagnent la partie'
+    ],
+    es: [
+      'Nueve tableros pequeños forman una rejilla 3×3; tu casilla decide en qué tablero juega el rival',
+      'Si ese tablero ya está ganado o lleno, el rival puede jugar en cualquier tablero abierto',
+      'Tres en raya gana un tablero pequeño; tres tableros pequeños en línea ganan la partida'
+    ],
+    ja: [
+      '9 つの小盤が 3×3 に並ぶ。打ったマスの位置が、相手が次に打つ小盤を決める',
+      'その小盤が決着済みか満杯なら、相手は残っているどの小盤にでも打てる',
+      '小盤で三並びを作ればその盤を獲得。三つの小盤を一列に取れば勝利'
+    ],
+    ko: [
+      '작은 판 9개가 3×3으로 놓입니다. 둔 칸이 상대가 다음에 둘 판을 정합니다',
+      '그 판이 이미 끝났거나 가득 찼다면 상대는 남은 아무 판에나 둘 수 있습니다',
+      '작은 판에서 삼목을 만들면 그 판을 얻고, 세 판을 한 줄로 얻으면 승리합니다'
+    ],
+    ru: [
+      'Девять малых полей образуют сетку 3×3; ваша клетка задаёт поле, куда обязан пойти соперник',
+      'Если это поле уже решено или заполнено, соперник играет на любом открытом поле',
+      'Три в ряд выигрывают малое поле; три малых поля в линию выигрывают партию'
+    ],
+    ar: [
+      'تسع لوحات صغيرة تشكّل شبكة 3×3؛ الخانة التي تلعبها تحدد اللوحة التي يجب أن يلعب فيها الخصم',
+      'إذا كانت تلك اللوحة محسومة أو ممتلئة، يلعب الخصم في أي لوحة مفتوحة',
+      'ثلاثة على خط يفوز باللوحة الصغيرة؛ وثلاث لوحات على خط تفوز بالمباراة'
+    ],
+    pt: [
+      'Nove tabuleiros pequenos formam uma grelha 3×3; a casa jogada decide onde o adversário tem de jogar',
+      'Se esse tabuleiro já está ganho ou cheio, o adversário joga em qualquer tabuleiro aberto',
+      'Três em linha ganham um tabuleiro pequeno; três tabuleiros em linha ganham o jogo'
+    ],
+    it: [
+      'Nove griglie piccole formano una griglia 3×3; la casella giocata decide dove deve giocare l’avversario',
+      'Se quella griglia è già decisa o piena, l’avversario gioca in qualsiasi griglia aperta',
+      'Tre in fila vincono una griglia piccola; tre griglie in fila vincono la partita'
+    ]
+  },
   'quarto': {
     zh: ['4×4 棋盘、16 枚棋子；每枚由四个二元属性组成：浅/深色、圆/方形、矮/高、实心/空心', '每回合先把一枚未使用的棋子交给对手，对手必须把它放到空格；然后轮到对手选子给你', '任意一行、列或斜线 4 枚棋子共享任一属性（颜色、形状、高矮、空心）即获胜', '16 格放满仍无成线判和', 'AI：选子时尽量给对手「最少成线机会」的棋子，落子时先找能立刻成线的位置'],
     hi: ['4×4 बोर्ड, 16 मोहरे; हर मोहरे में चार द्विआधारी गुण होते हैं: हल्का/गहरा, गोल/चौकोर, छोटा/ऊँचा, ठोस/खोखला', 'हर बारी में पहले एक अप्रयुक्त मोहरा प्रतिद्वंद्वी को दें, प्रतिद्वंद्वी को उसे खाली जगह पर रखना होता है; फिर बारी प्रतिद्वंद्वी की होती है जो आपको मोहरा देता है', 'कोई भी पंक्ति, स्तंभ या विकर्ण में 4 मोहरे किसी भी एक गुण (रंग, आकार, ऊँचाई, खोखलापन) में समान हों तो जीत', '16 खाने भर जाएँ और कोई लाइन न बने तो ड्रॉ', 'AI: मोहरा चुनते समय प्रतिद्वंद्वी को \'सबसे कम लाइन बनाने के अवसर\' वाला मोहरा दें, रखते समय पहले तुरंत लाइन बनाने वाली जगह खोजें'],
