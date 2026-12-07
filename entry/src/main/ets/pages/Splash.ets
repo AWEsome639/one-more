@@ -693,21 +693,7 @@ struct Splash {
         //   ⇒ 底层给 0.35 的常驻，剩下 0.60 由 pNebula 补上。
         .opacity(0.35 + this.pNebula * 0.60)
 
-      // ──────── L2 星尘：48 颗（极小屏 16 颗）────────
-      ForEach(Array.from({ length: this.starCount() }, (_v: number, k: number) => k), (i: number) => {
-        Column()
-          .width(STARS[i][2])
-          .height(STARS[i][2])
-          .borderRadius(99)
-          .backgroundColor(i % 5 === 0 ? OM_GOLD_HI : OM_CREAM)
-          .position({
-            x: (STARS[i][0] * 100) + '%',
-            y: (STARS[i][1] * 100) + '%'
-          })
-          .translate({ y: this.starDrift(i) })
-          .opacity(this.pNebula * 0.5 * this.starTwi(i))
-          .blur(this.starBlur(i))
-      }, (i: number) => 'dust' + i)
+      // ★ 2026-12-08（设计反馈·不适配清单第 5 条）：去掉星尘粒子背景（48 颗星点）。
 
       // ──────── L3 主光晕：金色底光，随点亮增强 ────────
       Column()
