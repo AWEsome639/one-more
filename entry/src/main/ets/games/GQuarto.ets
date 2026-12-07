@@ -36,6 +36,7 @@ export struct GQuarto {
   @State private msg: string = '';
   @State private sel: number = -1;
   @State private hotSeat: boolean = false;
+  @State private hintIdx: number = -1;
 
   private cs: number = 70;
   private aiTimer: number = -1;
@@ -62,7 +63,7 @@ export struct GQuarto {
     const b: number[] = []; for (let i = 0; i < 16; i++) { b.push(-1); }
     const u: boolean[] = []; for (let i = 0; i < 16; i++) { u.push(false); }
     this.board = b; this.used = u;
-    this.hand = -1; this.turn = 1; this.over = false; this.sel = -1;
+    this.hand = -1; this.turn = 1; this.over = false; this.sel = -1; this.hintIdx = -1;
     this.msg = TG('红方先选一枚棋子交给黄方');
     this.tick++;
     this.draw();
@@ -111,6 +112,7 @@ export struct GQuarto {
     const u: boolean[] = this.used.slice(); u[p] = true; this.used = u;
     this.hand = p;
     this.sel = -1;
+    this.hintIdx = -1;
     this.turn = 3 - this.turn;
     this.msg = (this.turn === 1 ? TG('红方') : TG('黄方')) + TG('请落子');
     this.tick++;
@@ -123,6 +125,7 @@ export struct GQuarto {
     if (this.board[idx] >= 0) { return; }
     const b: number[] = this.board.slice(); b[idx] = this.hand; this.board = b;
     this.hand = -1;
+    this.hintIdx = -1;
     Haptics.tap();
     this.tick++;
     this.draw();
@@ -158,6 +161,7 @@ export struct GQuarto {
     } else {
       const idx: number = this.bestSpot(GameDiff.of('quarto'));
       if (idx < 0) { return; }
+      this.hintIdx = idx;
       this.msg = TG('建议：') + ' ' + String(Math.floor(idx / NB) + 1) + ',' + String(idx % NB + 1);
     }
     this.tick++;
@@ -315,6 +319,12 @@ export struct GQuarto {
       ctx.beginPath(); ctx.moveTo(this.xs(0), this.ys(0) + i * this.cs); ctx.lineTo(this.xs(NB), this.ys(0) + i * this.cs); ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    if (this.hintIdx >= 0) {
+      const hx: number = this.xs(this.hintIdx % NB) + this.cs / 2;
+      const hy: number = this.ys(Math.floor(this.hintIdx / NB)) + this.cs / 2;
+      ctx.beginPath(); ctx.arc(hx, hy, this.cs * 0.40, 0, Math.PI * 2);
+      ctx.strokeStyle = Palette.primary; ctx.lineWidth = 3; ctx.stroke();
+    }
     for (let k = 0; k < 16; k++) {
       if (this.board[k] < 0) { continue; }
       this.piece(ctx, this.xs(k % NB) + this.cs / 2, this.ys(Math.floor(k / NB)) + this.cs / 2, this.board[k], this.cs * 0.36);
