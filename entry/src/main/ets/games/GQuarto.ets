@@ -301,27 +301,32 @@ export struct GQuarto {
   private piece(ctx: CanvasRenderingContext2D, x: number, y: number, p: number, r: number): void {
     const dark: boolean = this.isDark(p);
     const fill: string = dark ? '#3C2E22' : '#EFE3CE';
+    const side: string = dark ? '#241A12' : '#CDB99A';
     const stroke: string = dark ? '#1F1712' : '#8A755C';
-    const tall: number = this.isTall(p) ? 1 : 0.72;
     const sq: boolean = this.isSquare(p);
-    const rr: number = r * tall;
-    if (this.isTall(p)) {
-      ctx.beginPath();
-      ctx.ellipse(x, y + rr * 0.42, rr * 0.9, rr * 0.35, 0, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(0,0,0,0.28)';
-      ctx.fill();
-    }
-    ctx.fillStyle = fill;
+    const h: number = (this.isTall(p) ? 0.55 : 0.10) * r;
+    // 侧面
+    ctx.fillStyle = side;
     ctx.strokeStyle = stroke;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.5;
     if (sq) {
-      ctx.fillRect(x - rr, y - rr, rr * 2, rr * 2);
-      ctx.strokeRect(x - rr, y - rr, rr * 2, rr * 2);
+      ctx.fillRect(x - r, y - h, r * 2, h * 2);
+      ctx.strokeRect(x - r, y - h, r * 2, h * 2);
     } else {
-      ctx.beginPath(); ctx.arc(x, y, rr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.rect(x - r, y - h, r * 2, h * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x, y + h, r, r * 0.55, 0, 0, Math.PI * 2); ctx.fill();
     }
+    // 顶面
+    ctx.fillStyle = fill;
+    if (sq) {
+      ctx.fillRect(x - r, y - h - r * 0.25, r * 2, r * 0.5);
+      ctx.strokeRect(x - r, y - h - r * 0.25, r * 2, r * 0.5);
+    } else {
+      ctx.beginPath(); ctx.ellipse(x, y - h, r, r * 0.55, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    // 空心
     if (this.isHollow(p)) {
-      ctx.beginPath(); ctx.arc(x, y, rr * 0.42, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.ellipse(x, y - h, r * 0.38, r * 0.22, 0, 0, Math.PI * 2);
       ctx.fillStyle = dark ? '#15100C' : '#D6C7AE';
       ctx.fill();
     }
