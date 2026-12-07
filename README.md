@@ -15,6 +15,7 @@
   <img src="docs/screenshots/04-AZ列表.png" width="200" alt="游戏列表">
   <img src="docs/screenshots/05-游戏内页.png" width="200" alt="游戏内页">
   <img src="docs/screenshots/02-统计页.png" width="200" alt="统计">
+  <img src="docs/screenshots/06-联机大厅.png" width="200" alt="联机大厅">
 </p>
 
 <p align="center">
