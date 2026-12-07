@@ -44,8 +44,8 @@ export struct GQuarto {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
-    const cap: number = Bp.width > 600 ? 96 : 78;
-    this.cs = Math.min((Bp.width - 48) / NB, (Bp.height - 460) / NB, cap);
+    const cap: number = Bp.width > 600 ? 120 : 88;
+    this.cs = Math.min((Bp.width - 48) / NB, (Bp.height - 400) / NB, cap);
     this.startedAt = Date.now();
     this.reset();
     this.runSelfTest();
