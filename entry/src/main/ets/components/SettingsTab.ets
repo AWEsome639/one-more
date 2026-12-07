@@ -1701,8 +1701,8 @@ build() {
         //         GameKit 也要连华为服务器做账号校验
         //   ⇒ 改成实话：不改"离线能玩"这个真实卖点，只说清"什么时候才用网"
         icon: '📴', zh: '不联网也能玩', en: 'Playable offline',
-        subZh: '367 款游戏全都不用联网。只有局域网对战、和华为游戏服务账号校验会用到网络',
-        subEn: 'All 367 games run offline. Network is used only for LAN play and Huawei sign-in'
+        subZh: '378 款游戏全都不用联网。只有局域网对战、和华为游戏服务账号校验会用到网络',
+        subEn: 'All 378 games run offline. Network is used only for LAN play and Huawei sign-in'
       })
       this.infoRow({
         icon: '🚫', zh: '无广告', en: 'No ads',

@@ -71,7 +71,7 @@
  *   4   ~0.35    **OM 完整**（金环四段高光 + 金点 + M），无标题  L3+L4
  *   5   ~0.55    OM + 「One More」+ 金线                        L6
  *   6   ~0.62    同上，整体更亮一点                             L5/L6
- *   7   ~0.72    「367 款小游戏」+「碎片时间，随时开局」          L7+L8
+ *   7   ~0.72    「378 款小游戏」+「碎片时间，随时开局」          L7+L8
  *   8   ~0.85    全亮，开始淡出                                 L9
  *
  *   ★ 读这组帧得到的两条事实（比注释更可信，因为是量出来的）：
@@ -129,12 +129,12 @@ const OM_GOLD: string = '#C99E52';       // 主金
 const OM_GOLD_HI: string = '#F0D9A8';    // 亮金（高光）
 const OM_CREAM: string = '#FAF8F3';      // 米白（文字）
 
-// ── OM 字形（3675 × 1855 的 viewBox）──
+// ── OM 字形（3785 × 1855 的 viewBox）──
 const O_PATH: string = 'M165.4 964.5Q165.4 638.5 404.4 404.5Q642.4 170.5 976.4 170.5Q1306.4 170.5 1542.4 406.5Q1779.4 642.5 1779.4 973.5Q1779.4 1306.5 1542.4 1542.5Q1306.4 1778.5 976.4 1778.5Q642.4 1778.5 404.4 1542.5Q165.4 1306.5 165.4 964.5Z';
 const M_PATH: string = 'M1813.4 1743.5L2138.4 83.5L2668.4 1283.5L3217.4 83.5L3509.4 1743.5';
 const O_LEN: number = 8697.4;            // O 的笔画长度（strokeDash 用）
 const M_LEN: number = 6008.5;            // M 的笔画长度
-const VP_W: number = 3675;
+const VP_W: number = 3785;
 const VP_H: number = 1855;
 const OM_RATIO: number = VP_W / VP_H;    // ≈ 1.981
 
@@ -1137,7 +1137,7 @@ struct Splash {
         }
 
         // 副标题（极小屏省略 —— 那里只留 OM + 标题）
-        Text(TG('367 款小游戏'))
+        Text(TG('378 款小游戏'))
           .fontSize(this.tiny ? 9 : this.subPx)
           .fontWeight(FontWeight.Medium)
           .fontColor('#B8C99E52')

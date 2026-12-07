@@ -1768,7 +1768,7 @@ build() {
           this.renderRev = this.renderRev + 1;
         })
         // ★ 搜索入口（第 822 轮）：355 款游戏没有搜索不可接受
-        Text('🔍')
+        Text('⌕')
           // ★ 2026-11-03（第 1119 轮）无障碍：图标按钮必须说清是干什么的，
           //   读屏把放大镜念成「放大镜」；开/关状态也要能听出来。
           .accessibilityText(this.searchOpen ? this.t('关闭搜索', 'Close search') : this.t('搜索游戏', 'Search games'))
@@ -1802,7 +1802,7 @@ build() {
           })
 
         // ★ 对话找游戏入口（奥森第八个想法）
-        Text('💬')
+        Text('✦')
           .accessibilityText(this.t('对话找游戏', 'Ask for a game'))
           .accessibilityLevel('yes')
           .offset({ y: -1 })
