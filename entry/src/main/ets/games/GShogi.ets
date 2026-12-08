@@ -18,6 +18,7 @@ import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const W: number = 9;
 const H: number = 9;
@@ -76,6 +77,7 @@ export struct GShogi {
   @State private handRed: number[] = [];
   @State private handBlue: number[] = [];
   @State private turn: number = 1;
+  private remoteApplying: boolean = false;
   @State private selected: number = -1;
   @State private targets: number[] = [];
   @State private handPick: number = 0;
@@ -92,11 +94,17 @@ export struct GShogi {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.boardSize = this.calcBoard();
     this.cell = this.boardSize / 9;
     this.top = 0;
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) {
+      this.turn = 1;
+      this.msg = this.myColor() === 1 ? TG('红方走') : TG('等红方开局');
+    }
   }
 
   aboutToDisappear(): void {
@@ -327,7 +335,8 @@ export struct GShogi {
     this.msg = redWin ? TG('你赢了') : TG('你输了');
     this.scheduleDraw();
     const r: GameResult = {
-      gameId: 'shogi', solved: redWin, score: redWin ? 400 : 40,
+      gameId: 'shogi', solved: LanMatch.isActive() ? (redWin === (this.myColor() === 1)) : redWin,
+      score: (LanMatch.isActive() ? (redWin === (this.myColor() === 1)) : redWin) ? 400 : 40,
       durationMs: Date.now() - this.startedAt
     };
 LanRace.noteDone();
@@ -346,13 +355,74 @@ LanRace.noteDone();
     }
     this.msg = this.turn === 1 ? TG('红方走') : TG('蓝方走');
     this.scheduleDraw();
-    if (this.turn === BLACK) {
+    if (this.turn === BLACK && !LanMatch.isActive()) {
       this.timer = setTimeout(() => { this.timer = -1; this.aiMove(); }, 900);
     }
   }
 
+  private myColor(): number {
+    if (!LanMatch.isActive()) { return 1; }
+    return LanMatch.mySide() === Side.HOST ? 1 : BLACK;
+  }
+
+  private myHand(): number[] { return this.myColor() === 1 ? this.handRed : this.handBlue; }
+
+  private setMyHand(h: number[]): void {
+    if (this.myColor() === 1) { this.handRed = h; } else { this.handBlue = h; }
+  }
+
+  /** 对方动作：m,from,to,promo 或 d,type,to */
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.over || d.length < 3) { return; }
+    const seg: string[] = d.split(',');
+    const op: string = seg[0];
+    if (op === 'm' && seg.length >= 4) {
+      const f: number = Number.parseInt(seg[1], 10);
+      const to: number = Number.parseInt(seg[2], 10);
+      const pr: number = Number.parseInt(seg[3], 10);
+      if (isNaN(f) || isNaN(to)) { return; }
+      this.remoteApplying = true;
+      this.applyMove(f, to, pr === 1);
+      this.afterMove();
+      this.remoteApplying = false;
+    } else if (op === 'd' && seg.length >= 3) {
+      const bt: number = Number.parseInt(seg[1], 10);
+      const to: number = Number.parseInt(seg[2], 10);
+      if (isNaN(bt) || isNaN(to) || bt <= 0) { return; }
+      this.remoteApplying = true;
+      const opp: number = -this.myColor();
+      const hand: number[] = opp === 1 ? this.handRed : this.handBlue;
+      if (hand[bt] > 0) {
+        hand[bt] = hand[bt] - 1;
+        if (opp === 1) { this.handRed = hand; } else { this.handBlue = hand; }
+        this.board[to] = opp * bt;
+        this.handPick = 0;
+        this.afterMove();
+      }
+      this.remoteApplying = false;
+    }
+  }
+
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'shogi');
+    this.reset();
+    this.turn = BLACK;
+    const ms: number[][] = this.legalMoves(BLACK);
+    let ok: boolean = ms.length > 0;
+    if (ok) {
+      const mv: number[] = ms[0];
+      this.remoteApplying = true;
+      this.applyRemote('m,' + String(mv[0]) + ',' + String(mv[1]) + ',' + String(mv[2]));
+      this.remoteApplying = false;
+      ok = this.board[mv[1]] !== 0 && this.turn === 1 && this.over === false;
+    }
+    LanMatch.end();
+    console.log('SGLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private tap(x: number, y: number): void {
-    if (this.over || this.turn !== 1) { return; }
+    if (this.over || this.turn !== this.myColor()) { return; }
     const c: number = this.boardSize / 9;
     const ix: number = Math.floor(x / c);
     const iy: number = Math.floor(y / c);
@@ -360,20 +430,21 @@ LanRace.noteDone();
     const i: number = this.idx(ix, iy);
     if (this.handPick > 0) {
       const mv: number[] = [-(this.handPick), i, 0];
-      if (!this.containsMove(this.legalMoves(1), mv)) { return; }
+      if (!this.containsMove(this.legalMoves(this.myColor()), mv)) { return; }
       Haptics.tap();
-      const hand: number[] = this.handRed;
+      if (LanMatch.isActive() && !this.remoteApplying) { LanMatch.record('d,' + String(this.handPick) + ',' + String(i)); }
+      const hand: number[] = this.myHand();
       hand[this.handPick] = hand[this.handPick] - 1;
-      this.handRed = hand;
-      this.board[i] = this.handPick;
+      this.setMyHand(hand);
+      this.board[i] = this.myColor() * this.handPick;
       this.handPick = 0;
       this.afterMove();
       return;
     }
     const p: number = this.board[i];
-    if (p > 0) {
+    if (sideOf(p) === this.myColor()) {
       this.selected = i;
-      const ms: number[][] = this.legalMoves(1);
+      const ms: number[][] = this.legalMoves(this.myColor());
       const ts: number[] = [];
       for (let k = 0; k < ms.length; k++) {
         if (ms[k][0] === i) {
@@ -386,13 +457,16 @@ LanRace.noteDone();
       return;
     }
     if (this.selected < 0) { return; }
-    const ms: number[][] = this.legalMoves(1);
+    const ms: number[][] = this.legalMoves(this.myColor());
     let chosen: number[] | undefined = undefined;
     for (let k = 0; k < ms.length; k++) {
       if (ms[k][0] === this.selected && ms[k][1] === i) { chosen = ms[k]; }
     }
     if (chosen === undefined) { return; }
     Haptics.tap();
+    if (LanMatch.isActive() && !this.remoteApplying) {
+      LanMatch.record('m,' + String(chosen[0]) + ',' + String(chosen[1]) + ',' + String(chosen[2]));
+    }
     this.applyMove(chosen[0], chosen[1], chosen[2] === 1);
     this.afterMove();
   }

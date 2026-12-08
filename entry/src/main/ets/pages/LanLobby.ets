@@ -53,7 +53,8 @@ const LAN_GAMES: string[] = [
   'pentago',              // 推转五子（2026-12-09：p/r 两步）
   'chinese_checkers',     // 中国跳棋（2026-12-09：from,to）
   'haul',                 // 搬山（2026-12-09：动作串）
-  'ludo'                  // 飞行棋（2026-12-09：idx,dice）
+  'ludo',                 // 飞行棋（2026-12-09：idx,dice）
+  'shogi'                 // 将棋（2026-12-09：m/d 动作）
 ];
 
 @Entry
