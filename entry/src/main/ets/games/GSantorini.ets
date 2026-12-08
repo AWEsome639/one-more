@@ -16,6 +16,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 5;
 const CELLS: number = 25;
@@ -41,6 +42,10 @@ export struct GSantorini {
   @State private hintCell: number = -1;
   @State private placed: number = 0;
 
+  private lastFrom: number = -1;
+  private lastTo: number = -1;
+  private remoteApplying: boolean = false;
+
   private cs: number = 62;
   private off: number = 8;
   private ready: boolean = false;
@@ -52,8 +57,11 @@ export struct GSantorini {
   aboutToAppear(): void {
     const cap: number = Math.min(Bp.width - 44, Bp.height * 0.5, 420);
     this.cs = Math.max(44, Math.floor((cap - this.off * 2) / N));
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
 
@@ -189,8 +197,9 @@ export struct GSantorini {
     this.phase = MOVE;
     this.sel = -1;
     this.msg = this.turn === 1 ? TG('暖色：选工人走一步') : TG('冷色：选工人走一步');
+    if (LanMatch.isActive()) { this.turn = this.myNum(); }
     this.draw();
-    if (!this.hotSeat && this.turn === 2) { this.scheduleAi(); }
+    if (!this.hotSeat && this.turn === 2 && !LanMatch.isActive()) { this.scheduleAi(); }
   }
 
   private tap(i: number): void {
@@ -205,6 +214,7 @@ export struct GSantorini {
       this.workers = ws;
       this.placed = this.placed + 1;
       this.hintCell = -1;
+      if (!this.remoteApplying && LanMatch.isActive()) { LanMatch.record('p' + String(i)); }
       if (this.placed >= 4) {
         this.turn = 1; this.phase = MOVE;
         this.msg = TG('暖色：选工人走一步');
@@ -213,6 +223,7 @@ export struct GSantorini {
         this.msg = this.turn === 1 ? TG('先放工人：点空格放置') : TG('冷色：放最后一个工人');
       }
       this.draw();
+      if (LanMatch.isActive()) { this.turn = this.myNum(); this.draw(); return; }
       if (!this.hotSeat && this.turn === 2) { this.scheduleAi(); }
       return;
     }
@@ -230,7 +241,13 @@ export struct GSantorini {
       const ws: number[] = this.workers.slice();
       ws[this.sel] = i;
       this.workers = ws;
-      if (this.levels[i] === 3) { this.finish(this.turn); return; }
+      this.lastFrom = from;
+      this.lastTo = i;
+      if (this.levels[i] === 3) {
+        if (!this.remoteApplying && LanMatch.isActive()) { LanMatch.record('m' + String(from) + ',' + String(i) + ',-1'); }
+        this.finish(this.turn);
+        return;
+      }
       this.phase = BUILD;
       this.hintCell = -1;
       this.msg = TG('再点相邻格造一层');
@@ -243,11 +260,61 @@ export struct GSantorini {
       const lv: number[] = this.levels.slice();
       lv[i] = lv[i] + 1;
       this.levels = lv;
+      if (!this.remoteApplying && LanMatch.isActive()) {
+        LanMatch.record('m' + String(this.lastFrom) + ',' + String(this.lastTo) + ',' + String(i));
+      }
       this.endTurn();
     }
   }
 
   private workerIdxAt(i: number): number { return this.workers.indexOf(i); }
+
+  private canAct(): boolean {
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.hotSeat || this.turn === 1;
+  }
+
+  private myNum(): number { return LanMatch.mySide() === Side.HOST ? 1 : 2; }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 2) { return; }
+    const saveTurn: number = this.turn;
+    this.remoteApplying = true;
+    this.turn = this.myNum() === 1 ? 2 : 1;
+    if (d.charAt(0) === 'p') {
+      const i: number = Number.parseInt(d.substring(1), 10);
+      if (i >= 0 && i < CELLS) { this.tap(i); }
+    } else if (d.charAt(0) === 'm') {
+      const parts: string[] = d.substring(1).split(',');
+      if (parts.length === 3) {
+        const from: number = Number.parseInt(parts[0], 10);
+        const to: number = Number.parseInt(parts[1], 10);
+        const b: number = Number.parseInt(parts[2], 10);
+        const wIdx: number = this.workerIdxAt(from);
+        if (wIdx >= 0) {
+          this.sel = wIdx;
+          this.tap(to);
+          if (!this.over && b >= 0) { this.tap(b); }
+        }
+      }
+    }
+    this.remoteApplying = false;
+    this.turn = this.myNum();
+    this.sel = -1;
+    this.draw();
+  }
+
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'santorini');
+    this.reset();
+    this.applyRemote('p12');
+    let placedOk: boolean = false;
+    for (let k = 0; k < 4; k++) { if (this.workers[k] === 12) { placedOk = true; } }
+    const ok: boolean = placedOk && this.turn === 1;
+    LanMatch.end();
+    console.info('SANTLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
 
   private scheduleAi(): void {
     this.cancelAi();
@@ -424,7 +491,7 @@ export struct GSantorini {
         .onReady(() => { this.ready = true; this.draw(); })
         .onTouch((e: TouchEvent) => {
           if (e.type !== TouchType.Down || this.over) { return; }
-          if (!this.hotSeat && this.turn !== 1) { return; }
+          if (!this.canAct()) { return; }
           const x: number = e.touches[0].x;
           const y: number = e.touches[0].y;
           const c: number = Math.floor((x - this.off) / this.cs);
