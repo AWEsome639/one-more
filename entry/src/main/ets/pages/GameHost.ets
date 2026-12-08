@@ -603,6 +603,7 @@ struct GameHost {
   private startedAt: number = 0;
   private finished: boolean = false;
   @State fav: boolean = false;
+  @State showFirstTip: boolean = false;
   @State pop: boolean = false;
   // ★★★「动画拉满」第 2 层：胜利粒子进度（0→1 由 animateTo 推）
   @State burstP: number = 0;
@@ -646,6 +647,8 @@ struct GameHost {
     GameDiff.enter(this.gameId);
     this.meta = findGame(this.gameId);
     this.fav = ProgressStore.isFavorite(this.gameId);
+    // ★ 2026-12-09 学习反馈：第一次玩先把「第一步」入口亮出来
+    this.showFirstTip = ProgressStore.playsOf(this.gameId) === 0;
     // 游戏时屏幕常亮（对标项目的 wakelock 体验）
     try {
       window.getLastWindow(getContext(this)).then((w: window.Window) => {
@@ -4057,6 +4060,25 @@ struct GameHost {
           .combine(TransitionEffect.translate({ y: 300 })))
         }
         .width('100%').height('100%')
+      }
+
+      if (this.showFirstTip) {
+        Row({ space: Space.sm }) {
+          Text(this.t('第一次玩？先看「第一步」', 'First time? Check the first step'))
+            .fontSize(FontSize.xs).fontColor(this.theme().ink)
+            .layoutWeight(1).maxLines(2)
+          Text(this.t('去看看', 'Show me'))
+            .fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+            .fontColor(Accent.inkOn(this.accentColor()))
+            .padding({ left: 10, right: 10, top: 6, bottom: 6 })
+            .backgroundColor(this.accentColor()).borderRadius(Radius.full)
+        }
+        .width('100%')
+        .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+        .onClick(() => {
+          this.showFirstTip = false;
+          router.pushUrl({ url: 'pages/GuidePage', params: { id: this.gameId } });
+        })
       }
 
       if (LanMatch.isActive()) {

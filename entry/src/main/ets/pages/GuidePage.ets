@@ -300,15 +300,36 @@ struct GuidePage {
     .borderRadius(Radius.lg)
     .shadow(Shadow.card)
 
+    // ★ 2026-12-09（奥森学习反馈）：首屏先给「第一步」，其余规则放后面
+    Column({ space: Space.xs }) {
+      Text(this.t('第一步', 'First step')).fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
+      Row({ space: Space.sm }) {
+        Text('1').fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
+          .fontColor(Accent.inkOn(this.accentColor()))
+          .width(22).height(22).textAlign(TextAlign.Center)
+          .backgroundColor(this.accentColor()).borderRadius(Radius.full)
+        Text(this.firstStep())
+          .fontSize(FontSize.md).fontWeight(FontWeight.Medium)
+          .fontColor(this.theme().ink).layoutWeight(1)
+      }.width('100%').alignItems(VerticalAlign.Top)
+    }
+    .width('100%')
+    .alignItems(HorizontalAlign.Start)
+    .padding(Space.md)
+    .backgroundColor(this.theme().surface)
+    .borderRadius(Radius.lg)
+    .shadow(Shadow.card)
+    .borderWidth(2).borderColor(this.accentColor())
+
     // 玩法要点
     Column({ space: Space.md }) {
       // ★ 2026-11-02：有具体玩法要点时标题叫「玩法要点」，否则诚实叫「通用玩法」
       Text(this.meta !== undefined && howToOf(this.meta.id) !== null
         ? TG('玩法要点')
         : TG('通用玩法')).fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
-      ForEach(this.tips(), (t: string, i: number) => {
+      ForEach(this.restTips(), (t: string, i: number) => {
         Row({ space: Space.sm }) {
-          Text(Digits(String(i + 1), this.langCode))
+          Text(Digits(String(i + 2), this.langCode))
             .fontSize(FontSize.xs).fontColor(Accent.inkOn(this.accentColor()))
             .width(20).height(20).textAlign(TextAlign.Center)
             .backgroundColor(this.accentColor())
@@ -358,6 +379,19 @@ struct GuidePage {
   }
 
   /** 当前语言的多语言要点；没填或条数不一致 ⇒ null（调用方回退 en） */
+  /** 第一步：只留「现在该做什么」 */
+  private firstStep(): string {
+    const ts: string[] = this.tips();
+    if (ts.length > 0) { return ts[0]; }
+    return this.meta ? this.gTagline() : '';
+  }
+
+  /** 除第一步外的其余规则 */
+  private restTips(): string[] {
+    const ts: string[] = this.tips();
+    return ts.length > 1 ? ts.slice(1) : [];
+  }
+
   private tipsForLang(h: HowTo): string[] | null {
     const lang: string = this.langCode;
     let arr: string[] | undefined = undefined;
