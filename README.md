@@ -89,6 +89,10 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 **签名配置**：`build-profile.json5` 里需要指向你自己的 `.p12 / .p7b / .cer`。
 本仓库**不包含任何签名证书**（见 `.gitignore`）。
 
+## 验收与证据
+
+- 2.1.0 验收汇总：[docs/2.1.0-最终验收-20261209.md](docs/2.1.0-最终验收-20261209.md)
+
 ## 一些数字（2.1.0 / RC123）
 
 | | |
