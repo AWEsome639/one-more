@@ -4129,6 +4129,26 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre in fila vincono una griglia piccola; tre griglie in fila vincono la partita'
     ]
   },
+  'y_game': {
+    zh: [
+      '三角形棋盘，每边 9 格（共 45 点）；双方轮流在空点落子',
+      '把同色棋子连成一个整体，同时接触左、右、下三条边即获胜',
+      'Y 理论上没有和棋；若棋盘下满仍无三边连通，判和'
+    ],
+    en: [
+      'A triangular board with nine points per side (45 in all); take turns placing on empty points',
+      'Join your stones into one group that touches the left, right and bottom sides at once to win',
+      'Y has no theoretical draws; if the board fills with no three-side group, it is a draw'
+    ],
+    ko: ['삼각형 보드, 각 변 9칸(총 45개 점); 양측이 번갈아 빈 점에 돌을 놓는다', '같은 색 돌을 하나의 전체로 연결하면서 동시에 왼쪽, 오른쪽, 아래쪽 세 변에 닿으면 승리한다', 'Y는 이론상 무승부가 없다; 보드가 가득 차도 삼면 연결이 없으면 무승부로 판정한다'],
+    es: ['Tablero triangular, 9 casillas por lado (45 puntos en total); ambos jugadores colocan fichas por turnos en puntos vacíos', 'Conecta tus fichas del mismo color en un solo grupo que toque los tres lados: izquierdo, derecho e inferior, para ganar', 'En Y teóricamente no hay empate; si el tablero se llena sin que nadie conecte los tres lados, se declara empate'],
+    fr: ['Plateau triangulaire, 9 cases par côté (45 points au total) ; les deux joueurs placent à tour de rôle une pierre sur un point vide.', 'Relier ses pierres en un seul ensemble touchant simultanément les trois côtés gauche, droit et inférieur pour gagner.', 'Y n\'a théoriquement pas de partie nulle ; si le plateau est rempli sans connexion des trois côtés, la partie est déclarée nulle.'],
+    de: ['Dreieckiges Brett, 9 Felder pro Seite (insgesamt 45 Punkte); beide Seiten setzen abwechselnd auf leere Punkte', 'Verbinde alle eigenen Steine zu einer Einheit, die gleichzeitig die linke, rechte und untere Kante berührt, um zu gewinnen', 'Y hat theoretisch kein Unentschieden; ist das Brett voll und es gibt keine Drei-Seiten-Verbindung, gilt es als Unentschieden'],
+    pt: ['Tabuleiro triangular, 9 casas por lado (45 pontos no total); os dois lados alternam colocando pedras em pontos vazios', 'Conecte as pedras da mesma cor em um único grupo, tocando simultaneamente as três bordas esquerda, direita e inferior para vencer', 'Y teoricamente não tem empate; se o tabuleiro for preenchido sem haver conexão entre as três bordas, declara-se empate'],
+    ru: ['Треугольная доска, по 9 клеток на каждой стороне (всего 45 точек); игроки по очереди ставят фигуры на пустые точки', 'Соедините свои фигуры в единое целое, одновременно касаясь левой, правой и нижней сторон, чтобы победить', 'В Y теоретически нет ничьей; если доска заполнена, а трёхстороннего соединения нет, объявляется ничья'],
+    it: ['Scacchiera triangolare, 9 caselle per lato (45 punti in totale); i due giocatori alternativamente piazzano i propri pezzi su punti vuoti', 'Collega i propri pezzi in un unico gruppo che tocchi contemporaneamente i tre lati sinistro, destro e inferiore per vincere', 'In Y teoricamente non esiste il pareggio; se la scacchiera viene riempita senza che si realizzi la connessione sui tre lati, la partita è dichiarata patta'],
+    hi: ['त्रिकोणीय बोर्ड, प्रत्येक भुजा पर 9 खाने (कुल 45 बिंदु); दोनों पक्ष बारी-बारी से खाली बिंदुओं पर मोहरे रखते हैं', 'अपने रंग के मोहरों को एक इकाई के रूप में जोड़ें, और साथ ही बाएँ, दाएँ और नीचे की तीनों भुजाओं को स्पर्श करें तो जीत मिलती है', 'Y में सैद्धांतिक रूप से ड्रॉ नहीं होता; यदि बोर्ड भर जाने पर भी तीन भुजाओं का संपर्क न बने, तो ड्रॉ घोषित किया जाता है'],
+  },
   'alquerque': {
     zh: [
       '5×5 共 25 点，每个点与周围八方向的点相连（含斜线）；双方各 10 子',
