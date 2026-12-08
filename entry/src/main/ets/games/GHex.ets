@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 11;
 const CELLS: number = N * N;
@@ -44,8 +45,11 @@ export struct GHex {
   aboutToAppear(): void {
     const cap: number = Math.min(Bp.width - 32, Bp.height * 0.6);
     this.cs = Math.max(22, Math.floor((cap - this.off * 2) / (N + (N - 1) * 0.5)));
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
 
@@ -162,8 +166,27 @@ export struct GHex {
     return false;
   }
 
-  private place(i: number): void {
+  private canAct(): boolean {
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.hotSeat || this.turn === 1;
+  }
+
+  private myNum(): number { return LanMatch.mySide() === Side.HOST ? 1 : 2; }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 2 || d.charAt(0) !== 'c') { return; }
+    const idx: number = Number.parseInt(d.substring(1), 10);
+    if (idx < 0 || idx >= CELLS || this.cells[idx] !== 0) { return; }
+    const save: number = this.turn;
+    this.turn = this.myNum() === 1 ? 2 : 1;
+    this.place(idx, false);
+    this.turn = this.myNum();
+    this.draw();
+  }
+
+  private place(i: number, recordAction: boolean = true): void {
     if (this.over || i < 0 || i >= CELLS || this.cells[i] !== 0) { return; }
+    if (recordAction && LanMatch.isActive()) { LanMatch.record('c' + String(i)); }
     const c: number[] = this.cells.slice();
     c[i] = this.turn;
     this.cells = c;
@@ -173,6 +196,7 @@ export struct GHex {
     this.turn = this.turn === 1 ? 2 : 1;
     this.msg = this.turn === 1 ? TG('暖色：把左右两边连起来') : TG('冷色：把上下两边连起来');
     this.draw();
+    if (LanMatch.isActive()) { this.turn = this.myNum(); this.draw(); return; }
     if (!this.hotSeat && this.turn === 2) { this.scheduleAi(); }
   }
 
@@ -288,6 +312,16 @@ export struct GHex {
     this.onFinish(res);
   }
 
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'hex');
+    this.reset();
+    this.applyRemote('c60');
+    const ok: boolean = this.cells[60] === 2 && this.turn === 1;
+    LanMatch.end();
+    console.info('HEXLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private runSelfTest(): void {
     this.testing = true;
     const c: number[] = [];
@@ -343,7 +377,7 @@ export struct GHex {
         .onReady(() => { this.ready = true; this.draw(); })
         .onTouch((e: TouchEvent) => {
           if (e.type !== TouchType.Down || this.over) { return; }
-          if (!this.hotSeat && this.turn !== 1) { return; }
+          if (!this.canAct()) { return; }
           const x: number = e.touches[0].x;
           const y: number = e.touches[0].y;
           let pick: number = -1;

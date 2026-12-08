@@ -37,7 +37,8 @@ const LAN_GAMES: string[] = [
   'ultimate_tic_tac_toe',  // 终极井字棋（2026-12-08：m格编号）
   'sim',                  // 涂边（2026-12-09：e 边编号）
   'order_chaos',          // 秩序与混沌（2026-12-09：s 符号 + 格号）
-  'nine_holes'            // 九孔棋（2026-12-09：p 摆子 / m 起点,终点）
+  'nine_holes',           // 九孔棋（2026-12-09：p 摆子 / m 起点,终点）
+  'hex'                   // 六角连（2026-12-09：c 格号）
 ];
 
 @Entry
