@@ -149,8 +149,11 @@ export struct GSantorini {
       const x: number = this.xs(c);
       const y: number = this.ys(r);
       const lv: number = this.levels[i];
-      // 层数用明度表示
-      const shades: string[] = ['#20242B', '#343A45', '#4A5361', '#64707F', '#8A97A8'];
+      // 层数用明度表示；颜色取自当前皮肤，保证换肤后棋盘一起变
+      const sk = Skin.def();
+      const shades: string[] = [
+        Skin.surfaceBg(this.theme.surface), sk.surface, sk.line, sk.inkSoft, sk.ink
+      ];
       ctx.fillStyle = shades[Math.min(lv, 4)];
       ctx.fillRect(x + 2, y + 2, this.cs - 4, this.cs - 4);
       ctx.strokeStyle = Skin.def().line;
