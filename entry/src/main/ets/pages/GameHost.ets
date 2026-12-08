@@ -104,6 +104,7 @@ import { GNineHoles } from '../games/GNineHoles';
 import { GHex } from '../games/GHex';
 import { GBattleship } from '../games/GBattleship';
 import { GYavalath } from '../games/GYavalath';
+import { GSantorini } from '../games/GSantorini';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
 import { GChess } from '../games/GChess';
@@ -1681,6 +1682,8 @@ struct GameHost {
             } else {
               GJungqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'santorini') {
+            GSantorini({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'yavalath') {
             GYavalath({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'battleship') {

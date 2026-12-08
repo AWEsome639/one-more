@@ -4129,6 +4129,27 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre in fila vincono una griglia piccola; tre griglie in fila vincono la partita'
     ]
   },
+  'santorini': {
+    zh: [
+      '5×5 棋盘，双方各 2 个工人；开局轮流放置工人',
+      '每回合：选一个工人走一步（八方向、最多上 1 层、不能进圆顶），再在相邻格造一层',
+      '任一工人走到第 3 层即获胜；自己回合无合法走法/建造则输'
+    ],
+    en: [
+      'A 5×5 board; each side has two builders, placed alternately at the start',
+      'Each turn: move one builder one step (eight directions, up at most one level, never into a dome), then build one level on an adjacent cell',
+      'A builder reaching level 3 wins; a player with no legal move or build loses'
+    ],
+    ko: ['5×5 보드, 양측 각각 2명의 작업자; 시작 시 번갈아 작업자 배치', '각 턴: 작업자 하나를 선택해 한 칸 이동(8방향, 최대 1층 상승, 돔에는 들어갈 수 없음), 그 후 인접 칸에 한 층 건설', '아무 작업자나 3층에 도달하면 승리; 자신의 턴에 합법적인 이동/건설이 없으면 패배'],
+    es: ['Tablero de 5×5, cada bando tiene 2 trabajadores; al inicio se colocan por turnos', 'Cada turno: elige un trabajador y muévelo una casilla (8 direcciones, sube como máximo 1 nivel, no puede entrar en cúpulas), luego construye un nivel en una casilla adyacente', 'Cualquier trabajador que llegue al nivel 3 gana; si en tu turno no hay movimiento o construcción legal, pierdes'],
+    de: ['5×5-Brett, jeder Spieler hat 2 Arbeiter; zu Beginn werden die Arbeiter abwechselnd platziert', 'Pro Zug: Einen Arbeiter ein Feld bewegen (acht Richtungen, maximal 1 Ebene hoch, nicht in eine Kuppel), dann in einem angrenzenden Feld eine Ebene bauen', 'Ein Arbeiter gewinnt, sobald er die 3. Ebene erreicht; wer in seinem Zug keinen legalen Zug/Bau hat, verliert'],
+    ru: ['Игровое поле 5×5, у каждой стороны по 2 рабочих; в начале игры рабочие размещаются по очереди', 'Каждый ход: выберите одного рабочего, переместите его на одну клетку (8 направлений, максимум на 1 уровень вверх, нельзя входить в купол), затем постройте один уровень на соседней клетке', 'Любой рабочий, достигший 3-го уровня, побеждает; если в свой ход нет допустимого хода или постройки — поражение'],
+    it: ['5×5 scacchiera, 2 operai per parte; all\'inizio si piazzano a turno', 'Ogni turno: scegli un operaio e muovilo di un passo (8 direzioni, sali al massimo di 1 livello, non puoi entrare in una cupola), poi costruisci un livello in una casella adiacente', 'Se un operaio raggiunge il livello 3, vinci; se nel tuo turno non hai mosse o costruzioni legali, perdi'],
+    ar: ['5×5 رقعة، لكل لاعب عاملان؛ في البداية يتم وضع العمال بالتناوب', 'كل دور: اختر عاملًا لتحريكه خطوة واحدة (ثماني اتجاهات، بحد أقصى طابق واحد للأعلى، لا يمكن دخول القبة)، ثم ابنِ طابقًا في خانة مجاورة', 'أي عامل يصل إلى الطابق الثالث يفوز؛ إذا لم توجد حركة/بناء قانوني في دورك تخسر'],
+    hi: ['5×5 बोर्ड, दोनों पक्षों के पास 2-2 मज़दूर; शुरुआत में बारी-बारी से मज़दूर रखें', 'हर बारी: एक मज़दूर चुनें और एक कदम चलें (आठ दिशाएँ, अधिकतम 1 स्तर ऊपर, गुंबद में नहीं जा सकते), फिर पास की कोठरी में एक स्तर बनाएँ', 'कोई भी मज़दूर तीसरे स्तर पर पहुँचे तो जीत; अपनी बारी में कोई कानूनी चाल/निर्माण न हो तो हार'],
+    pl: ['5×5 plansza, każda strona ma 2 robotników; na początku na zmianę umieszczają robotników', 'Każda tura: wybierz jednego robotnika, przesuń go o jedno pole (8 kierunków, maksymalnie 1 poziom w górę, nie można wejść na kopułę), a następnie zbuduj jeden poziom na sąsiednim polu', 'Każdy robotnik, który wejdzie na poziom 3, wygrywa; jeśli w swojej turze nie ma legalnego ruchu ani budowy, przegrywa'],
+    nl: ['5×5 bord, beide partijen hebben 2 arbeiders; aan het begin worden de arbeiders om de beurt geplaatst', 'Elke beurt: kies een arbeider en zet één stap (acht richtingen, maximaal 1 niveau omhoog, niet naar een koepel), en bouw daarna één niveau op een aangrenzend veld', 'Een arbeider die niveau 3 bereikt wint; als je in je eigen beurt geen geldige zet/bouw hebt, verlies je'],
+  },
   'yavalath': {
     zh: [
       '六角棋盘（半径 4，共 61 格）；双方轮流在空格落子',
