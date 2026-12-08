@@ -4129,6 +4129,30 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre in fila vincono una griglia piccola; tre griglie in fila vincono la partita'
     ]
   },
+  'hex': {
+    zh: [
+      '11×11 菱形棋盘；先手暖色要连通左右两边，后手冷色要连通上下两边',
+      '每回合在任意空格落一子；同色在六个方向相邻即连成一块',
+      '先把自己两条对边连成一体者获胜；六角格拓扑保证不会和棋'
+    ],
+    en: [
+      'An 11×11 rhombus board; Warm connects left to right, Cool connects top to bottom',
+      'On each turn place one stone on any empty cell; same-colour neighbours in six directions form a group',
+      'The first to join their two opposite sides wins; the hexagonal topology rules out draws'
+    ],
+    ko: ['11×11 마름모형 게임판; 선수는 따뜻한 색으로 좌우 양쪽을 연결하고, 후수는 차가운 색으로 상하 양쪽을 연결한다', '각 턴에 빈 칸에 한 개의 돌을 놓는다; 같은 색이 여섯 방향으로 인접하면 하나의 무리가 된다', '먼저 자신의 두 대변을 하나로 연결하는 쪽이 승리한다; 육각형 격자 구조상 무승부는 없다'],
+    fr: ['Plateau en losange de 11×11 ; le premier joueur (couleurs chaudes) doit relier les deux côtés gauche et droit, le second (couleurs froides) doit relier les deux côtés haut et bas.', 'À chaque tour, on pose une pierre sur une case vide ; les pierres de même couleur adjacentes dans les six directions forment un bloc connecté.', 'Le premier à relier ses deux côtés opposés gagne ; la topologie hexagonale garantit qu\'il n\'y a pas de match nul.'],
+    es: ['Tablero en forma de diamante de 11×11; el primer jugador con colores cálidos debe conectar los lados izquierdo y derecho, y el segundo jugador con colores fríos debe conectar los lados superior e inferior', 'En cada turno, coloca una pieza en cualquier casilla vacía; las piezas del mismo color que estén adyacentes en las seis direcciones forman un bloque conectado', 'Gana quien primero conecte sus dos lados opuestos en una sola pieza; la topología hexagonal garantiza que no haya empates'],
+    de: ['11×11-Rautenbrett; der Spieler mit der warmen Farbe verbindet links und rechts, der mit der kalten Farbe oben und unten', 'Pro Zug wird ein Stein auf ein beliebiges leeres Feld gesetzt; gleichfarbige Steine, die in sechs Richtungen benachbart sind, bilden eine Gruppe', 'Wer zuerst seine beiden gegenüberliegenden Seiten verbindet, gewinnt; die Sechseck-Topologie garantiert, dass es kein Unentschieden gibt'],
+    pt: ['Tabuleiro em losango 11×11; o primeiro jogador (cores quentes) deve conectar os lados esquerdo e direito, e o segundo (cores frias) deve conectar os lados superior e inferior.', 'A cada turno, coloque uma peça em qualquer espaço vazio; peças da mesma cor que ficam adjacentes em seis direções formam um bloco conectado.', 'Vence quem primeiro conectar suas duas bordas opostas em um único bloco; a topologia hexagonal garante que não há empate.'],
+    ru: ['11×11 ромбовидная доска; первый игрок (тёплый цвет) должен соединить левую и правую стороны, второй (холодный цвет) — верхнюю и нижнюю.', 'Каждый ход ставится одна фишка на любое свободное поле; фишки одного цвета, соседние по шести направлениям, образуют единую группу.', 'Побеждает тот, кто первым соединит свои две противоположные стороны; гексагональная топология исключает ничью.'],
+    it: ['Scacchiera a rombo 11×11; il primo giocatore (colori caldi) deve collegare i lati sinistro e destro, il secondo (colori freddi) deve collegare i lati superiore e inferiore', 'A ogni turno si piazza un pezzo su una casella vuota; i pezzi dello stesso colore adiacenti in sei direzioni formano un unico gruppo', 'Vince chi per primo collega i due lati opposti; la topologia esagonale garantisce che non ci sia patta'],
+    tr: ['11×11 elmas biçiminde oyun tahtası; ilk oynayan sıcak renk sağ ve sol kenarları birleştirmeye çalışır, ikinci oynayan soğuk renk ise üst ve alt kenarları birleştirmeye çalışır', 'Her turda herhangi bir boş kareye bir taş konur; aynı renkteki taşlar altı yönde bitişikse bir bölge oluşturur', 'Kendi iki karşıt kenarını ilk birleştiren kazanır; altıgen hücre topolojisi beraberliği imkânsız kılar'],
+    ar: ['11×11 معين الشكل؛ اللاعب الأول بالألوان الدافئة يربط الجانبين الأيمن والأيسر، واللاعب الثاني بالألوان الباردة يربط الجانبين العلوي والسفلي', 'في كل دور يتم وضع قطعة في أي خانة فارغة؛ القطع من نفس اللون المتجاورة في الاتجاهات الستة تشكل كتلة واحدة', 'الفائز هو من يربط أولًا بين ضلعين متقابلين؛ طوبولوجيا الخلايا السداسية تضمن عدم حدوث تعادل'],
+    vi: ['Bàn cờ hình thoi 11×11; người đi trước màu ấm cần nối liền hai bên trái phải, người đi sau màu lạnh cần nối liền hai bên trên dưới', 'Mỗi lượt đặt một quân vào ô trống bất kỳ; quân cùng màu liền kề theo sáu hướng thì tạo thành một khối', 'Người đầu tiên nối liền được hai cạnh đối diện của mình sẽ thắng; cấu trúc lục giác đảm bảo không có hòa cờ'],
+    nl: ['11×11 ruitvormig bord; de speler met de warme kleur die begint, moet de linker- en rechterkant met elkaar verbinden, de speler met de koude kleur moet de boven- en onderkant verbinden', 'Elke beurt wordt één steen op een willekeurig leeg veld geplaatst; stenen van dezelfde kleur die in zes richtingen aangrenzen, vormen één groep', 'Wie als eerste zijn twee tegenoverliggende zijden met elkaar verbindt, wint; de zeshoekige topologie garandeert dat er geen gelijkspel mogelijk is'],
+    pl: ['11×11 rombowa plansza; gracz pierwszy (ciepłe kolory) ma połączyć lewą i prawą stronę, gracz drugi (zimne kolory) górę i dół', 'W każdej turze kładzie się jeden kamień na dowolnym pustym polu; kamienie tego samego koloru sąsiadujące w sześciu kierunkach tworzą jedną grupę', 'Wygrywa ten, kto pierwszy połączy swoje dwa przeciwległe boki; topologia heksagonalna gwarantuje brak remisu'],
+  },
   'nine_holes': {
     zh: [
       '3×3 棋盘，双方各 3 枚棋子；先在空格把 3 枚摆完',
