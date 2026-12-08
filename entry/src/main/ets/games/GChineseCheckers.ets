@@ -16,6 +16,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const NEIGH: number[][] = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]];
 const SEAT_COLORS: string[] = ['#D73753', '#027CBB', '#65A30D', '#B26205', '#8558EC', '#0C857A'];
@@ -33,7 +34,8 @@ export struct GChineseCheckers {
   @State private tips: number[][] = [];
   @State private seats: number[] = [0, 1, 2, 3];
   @State private playerCount: number = 2;
-  @State private current: number = 0; // 座位在 seats 里的下标
+  @State private current: number = 0;
+  private remoteApplying: boolean = false; // 座位在 seats 里的下标
   @State private selected: number = -1;
   @State private targets: number[] = [];
   @State private msg: string = '';
@@ -55,8 +57,14 @@ export struct GChineseCheckers {
     LanRace.noteStart();
     this.boardSize = this.calcBoard();
     this.buildBoard();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) {
+      this.current = this.mySeat();
+      this.msg = this.mySeat() === 0 ? TG('红方走') : TG('等红方开局');
+    }
   }
 
   aboutToDisappear(): void {
@@ -225,8 +233,50 @@ export struct GChineseCheckers {
     return out;
   }
 
+  /** 我的座位下标：单机恒 0；联机房主 0、加入方 1 */
+  private mySeat(): number {
+    if (!LanMatch.isActive()) { return 0; }
+    return LanMatch.mySide() === Side.HOST ? 0 : 1;
+  }
+
+  /** 收到对方走子：from,to */
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.over || d.length < 2) { return; }
+    const seg: string[] = d.split(',');
+    if (seg.length < 2) { return; }
+    const f: number = Number.parseInt(seg[0], 10);
+    const to: number = Number.parseInt(seg[1], 10);
+    if (isNaN(f) || isNaN(to) || f < 0 || to < 0 || f >= this.pieces.length || to >= this.pieces.length) { return; }
+    const opp: number = 1 - this.mySeat();
+    this.remoteApplying = true;
+    this.pieces[f] = 0;
+    this.pieces[to] = opp + 1;
+    this.scheduleDraw();
+    if (this.checkWin(opp)) { this.endGame(opp); this.remoteApplying = false; return; }
+    this.current = this.mySeat();
+    this.msg = TG('红方走');
+    this.remoteApplying = false;
+    this.scheduleDraw();
+  }
+
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'chinese_checkers');
+    this.reset();
+    const pick: number[] = this.chooseAiMove(1);
+    let ok: boolean = pick[0] >= 0 && pick[1] >= 0;
+    if (ok) {
+      this.remoteApplying = true;
+      this.applyRemote(String(pick[0]) + ',' + String(pick[1]));
+      this.remoteApplying = false;
+      ok = this.current === 0 && this.over === false;
+    }
+    LanMatch.end();
+    console.log('CCLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private tap(x: number, y: number): void {
-    if (this.over || this.current !== 0) { return; }
+    if (this.over || this.current !== this.mySeat()) { return; }
     let best: number = -1;
     let bestD: number = 1e9;
     for (let i = 0; i < this.cells.length; i++) {
@@ -236,7 +286,7 @@ export struct GChineseCheckers {
       if (dd < bestD) { bestD = dd; best = i; }
     }
     if (best < 0 || bestD > (this.unit * 0.55) * (this.unit * 0.55)) { return; }
-    if (this.pieces[best] === 1) {
+    if (this.pieces[best] === this.mySeat() + 1) {
       this.selected = best;
       this.targets = this.movesFor(best);
       this.scheduleDraw();
@@ -244,12 +294,21 @@ export struct GChineseCheckers {
     }
     if (this.selected >= 0 && this.targets.indexOf(best) >= 0) {
       Haptics.tap();
+      if (LanMatch.isActive() && !this.remoteApplying) {
+        LanMatch.record(String(this.selected) + ',' + String(best));
+      }
       this.pieces[this.selected] = 0;
-      this.pieces[best] = 1;
+      this.pieces[best] = this.mySeat() + 1;
       this.selected = -1;
       this.targets = [];
       this.scheduleDraw();
-      if (this.checkWin(0)) { this.endGame(0); return; }
+      if (this.checkWin(this.mySeat())) { this.endGame(this.mySeat()); return; }
+      if (LanMatch.isActive()) {
+        this.current = 1 - this.mySeat();
+        this.msg = TG('等对方走子');
+        this.scheduleDraw();
+        return;
+      }
       this.current = 1;
       this.msg = TG('AI 走子');
       this.scheduleDraw();
@@ -267,7 +326,7 @@ export struct GChineseCheckers {
 
   private endGame(winnerSeat: number): void {
     this.over = true;
-    const human: boolean = winnerSeat === 0;
+    const human: boolean = winnerSeat === this.mySeat();
     this.msg = human ? TG('你赢了') : TG('你输了');
     this.scheduleDraw();
     const r: GameResult = {
@@ -313,6 +372,7 @@ LanRace.noteDone();
 
   private aiTurn(): void {
     if (this.over) { return; }
+    if (LanMatch.isActive()) { return; }
     if (this.current >= this.seats.length) { this.current = 0; }
     const seat: number = this.current;
     if (seat === 0) {
