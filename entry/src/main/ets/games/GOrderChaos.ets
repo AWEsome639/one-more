@@ -362,6 +362,7 @@ export struct GOrderChaos {
         Button(TG('提示'))
           .fontSize(FontSize.sm).layoutWeight(1)
           .backgroundColor(Skin.altBg(this.theme.surfaceAlt))
+          .borderWidth(1).borderColor(Skin.def().line)
           .fontColor(this.theme.ink)
           .onClick(() => { Haptics.tap(); this.hint(); })
       }.width('100%').padding({ left: Space.md, right: Space.md })
@@ -386,6 +387,7 @@ export struct GOrderChaos {
         Button(this.hotSeat ? TG('双人') : TG('1 人 + AI'))
           .fontSize(FontSize.xs).layoutWeight(1)
           .backgroundColor(Skin.altBg(this.theme.surfaceAlt))
+          .borderWidth(1).borderColor(Skin.def().line)
           .fontColor(this.theme.ink)
           .onClick(() => {
             Haptics.tap();
