@@ -19,6 +19,7 @@ import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const W: number = 7;
 const H: number = 9;
@@ -58,6 +59,7 @@ export struct GJungle {
 
   @State private board: number[] = [];
   @State private turn: number = RED;
+  private remoteApplying: boolean = false;
   @State private selected: number = -1;
   @State private targets: number[] = [];
   @State private msg: string = '';
@@ -73,9 +75,15 @@ export struct GJungle {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.boardSize = this.calcBoard();
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) {
+      this.turn = RED;
+      this.msg = this.myColor() === RED ? TG('红方走') : TG('等红方开局');
+    }
   }
 
   aboutToDisappear(): void {
@@ -268,6 +276,9 @@ export struct GJungle {
   }
 
   private doMove(from: number, to: number): void {
+    if (LanMatch.isActive() && !this.remoteApplying && this.turn === this.myColor()) {
+      LanMatch.record(String(from) + ',' + String(to));
+    }
     const p: number = this.board[from];
     const cap: number = this.board[to];
     this.board[to] = p;
@@ -291,19 +302,19 @@ export struct GJungle {
     if (this.allMoves(this.turn).length === 0) { this.endGame(this.sideOf(p) === RED); return; }
     this.msg = this.turn === RED ? TG('红方走') : TG('蓝方走');
     this.scheduleDraw();
-    if (this.turn === BLACK) {
+    if (this.turn === BLACK && !LanMatch.isActive()) {
       this.timer = setTimeout(() => { this.timer = -1; this.aiMove(); }, 900);
     }
   }
 
   private endGame(redWin: boolean): void {
     this.over = true;
-    this.msg = redWin ? TG('你赢了') : TG('你输了');
+    this.msg = (LanMatch.isActive() ? (redWin === (this.myColor() === RED)) : redWin) ? TG('你赢了') : TG('你输了');
     this.scheduleDraw();
     const r: GameResult = {
       gameId: 'jungle',
-      solved: redWin,
-      score: redWin ? 320 : 30,
+      solved: LanMatch.isActive() ? (redWin === (this.myColor() === RED)) : redWin,
+      score: (LanMatch.isActive() ? (redWin === (this.myColor() === RED)) : redWin) ? 320 : 30,
       durationMs: Date.now() - this.startedAt
     };
 LanRace.noteDone();
@@ -422,15 +433,52 @@ LanRace.noteDone();
     this.doMove(best[0], best[1]);
   }
 
+  /** 我执哪色：单机恒红；联机房主红、加入方蓝 */
+  private myColor(): number {
+    if (!LanMatch.isActive()) { return RED; }
+    return LanMatch.mySide() === Side.HOST ? RED : BLACK;
+  }
+
+  /** 收到对方走子：from,to */
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.over || d.length < 2) { return; }
+    const parts: string[] = d.split(',');
+    if (parts.length < 2) { return; }
+    const f: number = Number.parseInt(parts[0], 10);
+    const to: number = Number.parseInt(parts[1], 10);
+    if (isNaN(f) || isNaN(to) || f < 0 || f >= W * H || to < 0 || to >= W * H) { return; }
+    this.remoteApplying = true;
+    this.doMove(f, to);
+    this.remoteApplying = false;
+  }
+
+  /** 联机自测：房主收到蓝方一手 */
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'jungle');
+    this.reset();
+    this.turn = BLACK;
+    const ms: number[][] = this.allMoves(BLACK);
+    let ok: boolean = ms.length > 0;
+    if (ok) {
+      this.remoteApplying = true;
+      this.applyRemote(String(ms[0][0]) + ',' + String(ms[0][1]));
+      this.remoteApplying = false;
+      ok = this.turn === RED && this.over === false;
+    }
+    LanMatch.end();
+    console.log('JGLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private tap(x: number, y: number): void {
-    if (this.over || this.turn < 0) { return; }
+    if (this.over || this.turn !== this.myColor()) { return; }
     const c: number = this.boardSize * Bp.scale() / 7;
     const ix: number = Math.floor(x / c);
     const iy: number = Math.floor(y / c);
     if (ix < 0 || ix >= W || iy < 0 || iy >= H) { return; }
     const i: number = this.idx(ix, iy);
     const p: number = this.board[i];
-    if (p !== EMPTY && this.sideOf(p) === RED) {
+    if (p !== EMPTY && this.sideOf(p) === this.myColor()) {
       this.selected = i;
       this.targets = this.movesFor(i);
       this.scheduleDraw();
