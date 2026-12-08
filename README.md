@@ -100,7 +100,7 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 | 游戏款数 | **392** |
 | 成就 | **99** |
 | 支持语言 | **18** |
-| 局域网棋类 | **34** 款 |
+| 局域网棋类 | **35** 款 |
 | ArkTS 源码 | **448 个 `.ets` 文件** |
 | 源码体积 | ≈ 15.5 MB |
 | 调试安装包 | ≈ 102.6 MB |

@@ -20,6 +20,7 @@ import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const W: number = 4;
 const H: number = 8;
@@ -50,6 +51,8 @@ export struct GBanqi {
 
   @State private cells: number[] = [];
   @State private hidden: boolean[] = [];
+  private remoteApplying: boolean = false;
+  private rngState: number = 0;
   @State private turn: number = 0;        // 0 = 还没定色；1 红；2 黑
   @State private mySide: number = 0;      // 玩家颜色（先手翻出）
   @State private selected: number = -1;
@@ -65,10 +68,23 @@ export struct GBanqi {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
+    LanMatch.setSetupHandler((_s: number) => { this.reset(); });
     this.cell = Math.min((Bp.width - 36) / W, (Bp.height - 250) / H, 78);
     this.startedAt = Date.now();
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) {
+      if (LanMatch.mySide() === undefined) { /* noop */ }
+      if (LanMatch.mySide() === Side.HOST) {
+        LanMatch.beginSetup(Date.now() % 900000 + 1000);
+        this.reset();
+      } else {
+        LanMatch.requestSetup();
+        this.msg = TG('等房主发牌…');
+      }
+    }
   }
 
   onRestart(): void { this.cancelAi(); this.startedAt = Date.now(); this.reset(); }
@@ -78,7 +94,18 @@ export struct GBanqi {
     if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
   }
 
+  private rnd(): number {
+    if (this.rngState <= 0) { return Math.random(); }
+    let x: number = this.rngState | 0;
+    x = x ^ (x << 13); x = x | 0;
+    x = x ^ (x >> 17);
+    x = x ^ (x << 5); x = x | 0;
+    this.rngState = x;
+    return ((x >>> 0) % 1000000) / 1000000;
+  }
+
   private reset(): void {
+    this.rngState = (LanMatch.isActive() && LanMatch.seedValue() > 0) ? LanMatch.seedValue() : 0;
     const pool: number[] = [];
     for (let s = 1; s <= 2; s++) {
       const counts: number[] = [0, 5, 2, 2, 2, 2, 2, 1];
@@ -87,7 +114,7 @@ export struct GBanqi {
       }
     }
     for (let i = pool.length - 1; i > 0; i--) {
-      const j: number = Math.floor(Math.random() * (i + 1));
+      const j: number = Math.floor(this.rnd() * (i + 1));
       const tmp: number = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
     }
     const b: number[] = [];
@@ -159,8 +186,61 @@ export struct GBanqi {
     return this.beats(this.cells[from], this.cells[to]);
   }
 
+  /** 收到对方动作：f,i / m,from,to / c,from,to */
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.over || d.length < 3) { return; }
+    const seg: string[] = d.split(',');
+    const op: string = seg[0];
+    this.remoteApplying = true;
+    if (op === 'f' && seg.length >= 2) {
+      const i: number = Number.parseInt(seg[1], 10);
+      if (!isNaN(i) && i >= 0 && i < this.cells.length && this.hidden[i]) {
+        const h: boolean[] = this.hidden.slice();
+        h[i] = false;
+        this.hidden = h;
+        const col: number = sideOf(this.cells[i]);
+        if (this.turn === 0) {
+          this.mySide = col === RED ? BLK : RED;
+          this.turn = col;
+          this.msg = TG('对手已定色');
+        } else {
+          this.turn = this.mySide;
+        }
+        this.tick = this.tick + 1;
+      }
+    } else if ((op === 'm' || op === 'c') && seg.length >= 3) {
+      const f: number = Number.parseInt(seg[1], 10);
+      const to: number = Number.parseInt(seg[2], 10);
+      if (!isNaN(f) && !isNaN(to)) {
+        this.cells[to] = this.cells[f];
+        this.cells[f] = 0;
+        this.selected = -1;
+        if (op === 'c') { this.noCapture = 0; } else { this.noCapture = this.noCapture + 1; }
+        this.turn = this.mySide;
+        this.tick = this.tick + 1;
+      }
+    }
+    this.remoteApplying = false;
+    this.draw();
+  }
+
+  private runLanTest(): void {
+    LanMatch.begin(false, (_d: string) => {}, 'banqi');
+    LanMatch.beginSetup(424242);
+    this.reset();
+    this.remoteApplying = true;
+    this.applyRemote('f,0');
+    this.remoteApplying = false;
+    const ok: boolean = this.hidden[0] === false && this.mySide !== 0 && this.turn !== 0 && this.over === false;
+    LanMatch.end();
+    console.log('BQLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.rngState = 0;
+    this.reset();
+  }
+
   private flip(i: number): void {
     if (!this.hidden[i]) { return; }
+    if (LanMatch.isActive() && !this.remoteApplying) { LanMatch.record('f,' + String(i)); }
     this.hidden[i] = false;
     const p: number = this.cells[i];
     if (this.turn === 0) {
@@ -178,6 +258,7 @@ export struct GBanqi {
   }
 
   private moveTo(from: number, to: number): void {
+    if (LanMatch.isActive() && !this.remoteApplying) { LanMatch.record('m,' + String(from) + ',' + String(to)); }
     this.cells[to] = this.cells[from];
     this.cells[from] = 0;
     const wasCapture: boolean = this.wasCapture;
@@ -191,6 +272,7 @@ export struct GBanqi {
 
   private tryCapture(from: number, to: number): boolean {
     if (!this.canCapture(from, to)) { return false; }
+    if (LanMatch.isActive() && !this.remoteApplying) { LanMatch.record('c,' + String(from) + ',' + String(to)); }
     this.cells[to] = this.cells[from];
     this.cells[from] = 0;
     this.selected = -1;
@@ -223,7 +305,7 @@ export struct GBanqi {
     this.msg = this.turn === this.mySide ? TG('轮到你') : TG('AI 思考中…');
     this.tick++;
     this.draw();
-    if (!this.over && this.turn !== this.mySide) { this.scheduleAi(); }
+    if (!this.over && this.turn !== this.mySide && !LanMatch.isActive()) { this.scheduleAi(); }
   }
 
   private finish(winner: number, why: string): void {
