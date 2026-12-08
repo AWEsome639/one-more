@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const R: number = 9;
 
@@ -46,8 +47,11 @@ export struct GYGame {
   aboutToAppear(): void {
     const cap: number = Math.min(Bp.width - 32, Bp.height * 0.55);
     this.cs = Math.max(16, Math.floor(cap / R / 1.05));
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
 
@@ -158,8 +162,26 @@ export struct GYGame {
   private px(r: number, c: number): number { return this.off + this.cs * 0.6 + (c + (R - 1 - r) * 0.5) * this.cs; }
   private py(r: number): number { return this.off + this.cs * 0.5 + r * this.cs * 0.86; }
 
-  private place(i: number): void {
+  private canAct(): boolean {
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.hotSeat || this.turn === 1;
+  }
+
+  private myNum(): number { return LanMatch.mySide() === Side.HOST ? 1 : 2; }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 2 || d.charAt(0) !== 'y') { return; }
+    const idx: number = Number.parseInt(d.substring(1), 10);
+    if (idx < 0 || idx >= total() || this.cells[idx] !== 0) { return; }
+    this.turn = 2;
+    this.place(idx, false);
+    this.turn = this.myNum();
+    this.draw();
+  }
+
+  private place(i: number, recordAction: boolean = true): void {
     if (this.over || i < 0 || i >= total() || this.cells[i] !== 0) { return; }
+    if (recordAction && LanMatch.isActive()) { LanMatch.record('y' + String(i)); }
     const c: number[] = this.cells.slice();
     c[i] = this.turn;
     this.cells = c;
@@ -170,8 +192,9 @@ export struct GYGame {
     if (this.cells.indexOf(0) < 0) { this.finish(0); return; }
     this.turn = this.turn === 1 ? 2 : 1;
     this.msg = this.turn === 1 ? TG('暖色：连起三条边即胜') : TG('冷色：连起三条边即胜');
+    if (LanMatch.isActive()) { this.turn = this.myNum(); }
     this.draw();
-    if (!this.hotSeat && this.turn === 2) { this.scheduleAi(); }
+    if (!this.hotSeat && this.turn === 2 && !LanMatch.isActive()) { this.scheduleAi(); }
   }
 
   /** 距离评估：把「敌方占格」当墙，「空点」当代价 1，「我方」当 0，求到三边的最小代价和 */
@@ -265,6 +288,16 @@ export struct GYGame {
     this.onFinish(res);
   }
 
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'y_game');
+    this.reset();
+    this.applyRemote('y21');
+    const ok: boolean = this.cells[21] === 2 && this.turn === 1;
+    LanMatch.end();
+    console.info('YGLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private runSelfTest(): void {
     this.testing = true;
     // 1) 空盘不连通
@@ -321,7 +354,7 @@ export struct GYGame {
         .onReady(() => { this.ready = true; this.draw(); })
         .onTouch((e: TouchEvent) => {
           if (e.type !== TouchType.Down || this.over) { return; }
-          if (!this.hotSeat && this.turn !== 1) { return; }
+          if (!this.canAct()) { return; }
           const x: number = e.touches[0].x;
           const y: number = e.touches[0].y;
           let pick: number = -1;
