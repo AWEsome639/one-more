@@ -102,6 +102,7 @@ import { GSim } from '../games/GSim';
 import { GOrderChaos } from '../games/GOrderChaos';
 import { GNineHoles } from '../games/GNineHoles';
 import { GHex } from '../games/GHex';
+import { GBattleship } from '../games/GBattleship';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
 import { GChess } from '../games/GChess';
@@ -1679,6 +1680,8 @@ struct GameHost {
             } else {
               GJungqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'battleship') {
+            GBattleship({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'hex') {
             GHex({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'nine_holes') {

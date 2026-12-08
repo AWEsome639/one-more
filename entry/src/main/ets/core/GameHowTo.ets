@@ -4129,6 +4129,29 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre in fila vincono una griglia piccola; tre griglie in fila vincono la partita'
     ]
   },
+  'battleship': {
+    zh: [
+      '10×10 海图；双方各 5 艘舰：5 / 4 / 3 / 3 / 2 格，横竖放、互不重叠',
+      '轮流开火一格；命中舰格记红叉，未中记圆点；先手是玩家',
+      '打光对方 17 个舰格即获胜；对方打光你的舰格则失败'
+    ],
+    en: [
+      'A 10×10 sea map; each side has five ships of 5/4/3/3/2 cells, placed horizontally or vertically',
+      'Players alternate firing at one cell; ship cells are marked with a cross, misses with a dot; you fire first',
+      'Sink all 17 enemy ship cells to win; losing all your own ship cells loses the game'
+    ],
+    ko: ['10×10 해도; 양측 각 5척의 함선: 5 / 4 / 3 / 3 / 2칸, 가로세로 배치, 서로 겹치지 않음', '교대로 한 칸에 사격; 명중한 함선 칸은 빨간 X 표시, 빗나간 칸은 점 표시; 선공은 플레이어', '상대의 17개 함선 칸을 모두 격침하면 승리; 상대가 당신의 함선 칸을 모두 격침하면 패배'],
+    es: ['10×10 mapa marítimo; cada bando tiene 5 barcos: 5 / 4 / 3 / 3 / 2 casillas, colocados en horizontal o vertical, sin superponerse', 'Disparan por turnos a una casilla; si aciertan en un barco se marca con una cruz roja, si fallan con un punto; el jugador comienza primero', 'Ganas si destruyes las 17 casillas de barco del rival; pierdes si el rival destruye todas las tuyas'],
+    fr: ['Grille maritime 10×10 ; chaque camp a 5 navires : 5 / 4 / 3 / 3 / 2 cases, placés horizontalement ou verticalement, sans chevauchement', 'Tirez à tour de rôle sur une case ; toucher un navire marque une croix rouge, manquer marque un point ; le joueur commence', 'Couler les 17 cases de navires adverses pour gagner ; si l\'adversaire coule les vôtres, vous perdez'],
+    pt: ['10×10 carta náutica; cada lado tem 5 navios: 5 / 4 / 3 / 3 / 2 quadrados, dispostos na horizontal ou vertical, sem sobreposição', 'Atirar em um quadrado por vez, alternando turnos; acerto em quadrado de navio marca X vermelho, erro marca ponto; o jogador começa', 'Destruir todos os 17 quadrados de navio do oponente para vencer; se o oponente destruir os seus, você perde'],
+    de: ['10×10 Seekarte; jeder Spieler hat 5 Schiffe: 5 / 4 / 3 / 3 / 2 Felder, waagerecht oder senkrecht, ohne Überlappung', 'Abwechselnd auf ein Feld schießen; Treffer auf ein Schifffeld mit rotem Kreuz markieren, daneben mit Punkt; der Spieler beginnt', 'Alle 17 Schifffelder des Gegners versenken, um zu gewinnen; versenkt der Gegner alle deine Schifffelder, verlierst du'],
+    ru: ['10×10 морская карта; у каждой стороны по 5 кораблей: 5 / 4 / 3 / 3 / 2 клетки, располагаются горизонтально или вертикально, не пересекаясь', 'Поочерёдно стреляйте по одной клетке; при попадании в корабль отмечайте красным крестом, при промахе — точкой; первый ход у игрока', 'Уничтожьте все 17 клеток кораблей противника — победа; если противник уничтожит ваши корабли — поражение'],
+    it: ['10×10 mappa marittima; 5 navi per parte: 5 / 4 / 3 / 3 / 2 celle, disposte in orizzontale o verticale, senza sovrapporsi', 'Fuoco a turni su una cella; colpo a segno segnato con croce rossa, mancato con un punto; il giocatore inizia per primo', 'Affonda tutte le 17 celle nemiche per vincere; se il nemico affonda le tue, perdi'],
+    ar: ['10×10 خريطة بحرية؛ لكل جانب 5 سفن: 5 / 4 / 3 / 3 / 2 خلايا، توضع أفقياً أو عمودياً دون تداخل', 'إطلاق النار بالتناوب على خلية واحدة؛ الإصابة على خلية سفينة تُعلَّم بعلامة × حمراء، والخطأ بنقطة؛ البداية للاعب', 'تدمير 17 خلية سفينة للخصم يعني الفوز؛ إذا دمّر الخصم خلايا سفنك فأنت تخسر'],
+    hi: ['10×10 समुद्री नक्शा; दोनों पक्षों के पास 5 जहाज़: 5 / 4 / 3 / 3 / 2 कोशिकाएँ, क्षैतिज या ऊर्ध्वाधर रखे जाते हैं, एक-दूसरे को ओवरलैप नहीं करते', 'बारी-बारी से एक कोशिका पर निशाना लगाएँ; जहाज़ की कोशिका पर लाल क्रॉस लगाएँ, चूकने पर बिंदु लगाएँ; पहली चाल खिलाड़ी की होती है', 'दुश्मन के सभी 17 जहाज़ कोशिकाओं को खत्म करो तो जीत; अगर दुश्मन तुम्हारे सभी जहाज़ कोशिकाओं को खत्म कर दे तो हार'],
+    pl: ['10×10 mapa morza; każda strona ma 5 okrętów: 5 / 4 / 3 / 3 / 2 pola, ustawiane poziomo lub pionowo, bez nakładania się', 'Strzelanie na zmianę w jedno pole; trafienie w pole okrętu oznacza się czerwonym krzyżykiem, pudło kropką; pierwszy strzela gracz', 'Zatopienie wszystkich 17 pól okrętów przeciwnika oznacza zwycięstwo; jeśli przeciwnik zatopi twoje pola, przegrywasz'],
+    nl: ['10×10 zeekaart; beide partijen hebben 5 schepen: 5 / 4 / 3 / 3 / 2 vakjes, horizontaal of verticaal geplaatst, zonder overlapping', 'Om de beurt op één vakje vuren; een treffer op een scheepsdeel wordt met een rood kruis gemarkeerd, een misser met een stip; de speler begint', 'Wie alle 17 scheepsvakjes van de tegenstander heeft geraakt, wint; als de tegenstander al jouw scheepsvakjes raakt, verlies je'],
+  },
   'hex': {
     zh: [
       '11×11 菱形棋盘；先手暖色要连通左右两边，后手冷色要连通上下两边',
