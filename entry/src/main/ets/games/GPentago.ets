@@ -17,6 +17,7 @@ import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 6;
 const RED: number = 1;
@@ -31,6 +32,7 @@ export struct GPentago {
 
   @State private cells: number[] = [];
   @State private turn: number = RED;
+  private remoteApplying: boolean = false;
   @State private phase: string = 'place';   // place / rotate / over
   @State private msg: string = '';
   @State private over: boolean = false;
@@ -46,8 +48,14 @@ export struct GPentago {
       ? Math.min((Bp.width - 40) / N, (Bp.height - 380) / N, 92)
       : Math.min((Bp.width - 40) / N, (Bp.height - 300) / N, 62);
     this.startedAt = Date.now();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) {
+      this.turn = RED;
+      this.msg = this.myColor() === RED ? TG('红方落子') : TG('等红方落子');
+    }
   }
 
   onRestart(): void { this.cancelAi(); this.startedAt = Date.now(); this.reset(); }
@@ -134,7 +142,7 @@ export struct GPentago {
     this.msg = this.turn === RED ? TG('红方落子') : TG('黄方落子');
     this.tick = this.tick + 1;
     this.draw();
-    if (!this.over && !this.hotSeat() && this.turn === YEL) { this.scheduleAi(); }
+    if (!this.over && !this.hotSeat() && this.turn === YEL && !LanMatch.isActive()) { this.scheduleAi(); }
   }
 
   private hotSeatVal: boolean = false;
@@ -147,8 +155,8 @@ export struct GPentago {
     this.tick = this.tick + 1;
     this.draw();
     const r: GameResult = {
-      gameId: 'pentago', solved: winner === RED || winner === 0,
-      score: (winner === RED ? 400 : (winner === 0 ? 150 : 0)) + this.count(RED) * 10,
+      gameId: 'pentago', solved: LanMatch.isActive() ? (winner === this.myColor() || winner === 0) : (winner === RED || winner === 0),
+      score: (LanMatch.isActive() ? ((winner === this.myColor()) ? 400 : (winner === 0 ? 150 : 0)) : (winner === RED ? 400 : (winner === 0 ? 150 : 0))) + this.count(this.myColor()) * 10,
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
@@ -164,11 +172,62 @@ LanRace.noteDone();
     return n;
   }
 
+  private myColor(): number {
+    if (!LanMatch.isActive()) { return RED; }
+    return LanMatch.mySide() === Side.HOST ? RED : YEL;
+  }
+
+  /** 收到对方动作：p<r>,<c> 或 r<q>,<dir> */
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.over || d.length < 2) { return; }
+    const op: string = d.charAt(0);
+    const seg: string[] = d.substring(1).split(',');
+    this.remoteApplying = true;
+    if (op === 'p' && this.phase === 'place' && seg.length >= 2) {
+      const r: number = Number.parseInt(seg[0], 10);
+      const c: number = Number.parseInt(seg[1], 10);
+      if (!isNaN(r) && !isNaN(c) && r >= 0 && r < N && c >= 0 && c < N && this.at(r, c) === 0) {
+        this.put(r, c, this.turn);
+        this.phase = 'rotate';
+        this.msg = TG('对手落子，正在转象限');
+        this.tick = this.tick + 1;
+        this.draw();
+      }
+    } else if (op === 'r' && this.phase === 'rotate' && seg.length >= 2) {
+      const q: number = Number.parseInt(seg[0], 10);
+      const dir: number = Number.parseInt(seg[1], 10);
+      if (!isNaN(q) && !isNaN(dir) && q >= 0 && q < 4) {
+        this.twist(q, dir);
+        this.settle();
+      }
+    }
+    this.remoteApplying = false;
+  }
+
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'pentago');
+    this.reset();
+    this.turn = YEL;
+    this.phase = 'place';
+    this.remoteApplying = true;
+    this.applyRemote('p2,2');
+    this.remoteApplying = false;
+    const placed: boolean = this.cells[2 * N + 2] === YEL && this.phase === 'rotate';
+    this.remoteApplying = true;
+    this.applyRemote('r0,1');
+    this.remoteApplying = false;
+    const ok: boolean = placed && this.turn === RED && this.phase === 'place' && this.over === false;
+    LanMatch.end();
+    console.log('PTGLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private tapCell(r: number, c: number): void {
     if (this.over || this.phase !== 'place') { return; }
-    if (!this.hotSeatVal && this.turn !== RED) { return; }
+    if (!this.hotSeatVal && this.turn !== this.myColor()) { return; }
     if (this.at(r, c) !== 0) { return; }
     Haptics.tap();
+    if (LanMatch.isActive() && !this.remoteApplying) { LanMatch.record('p' + String(r) + ',' + String(c)); }
     this.put(r, c, this.turn);
     this.phase = 'rotate';
     this.msg = TG('转一个象限（必须转）');
@@ -178,7 +237,8 @@ LanRace.noteDone();
 
   private tapRotate(q: number, dir: number): void {
     if (this.over || this.phase !== 'rotate') { return; }
-    if (!this.hotSeatVal && this.turn !== RED) { return; }
+    if (!this.hotSeatVal && this.turn !== this.myColor()) { return; }
+    if (LanMatch.isActive() && !this.remoteApplying) { LanMatch.record('r' + String(q) + ',' + String(dir)); }
     if (this.hotSeatVal) {
       this.twist(q, dir);
       this.settle();
