@@ -48,7 +48,8 @@ const LAN_GAMES: string[] = [
   'chess',                // 国际象棋（2026-12-09：f,t,promo,flag）
   'xiangqi',              // 中国象棋（2026-12-09：from,to）
   'draughts',             // 国际跳棋（2026-12-09：from|tos|caps）
-  'jungle'                // 斗兽棋（2026-12-09：from,to）
+  'jungle',               // 斗兽棋（2026-12-09：from,to）
+  'nine_morris'           // 九子棋（2026-12-09：p/m/r 动作）
 ];
 
 @Entry

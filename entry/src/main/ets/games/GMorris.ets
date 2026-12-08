@@ -19,6 +19,7 @@ import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const P: number = 1;   // 玩家（蓝）
 const A: number = 2;   // AI（橙）
@@ -54,6 +55,7 @@ export struct GMorris {
   @State private handP: number = 9;
   @State private handA: number = 9;
   @State private turn: number = P;
+  private remoteApplying: boolean = false;
   @State private phase: string = 'place';
   @State private selected: number = -1;
   @State private removeMode: boolean = false;
@@ -73,8 +75,14 @@ export struct GMorris {
       ? Math.min(Bp.width - 40, Math.min(Bp.height - 320, 560))
       : Math.min(Bp.width - 40, 380);
     this.startedAt = Date.now();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) {
+      this.turn = P;
+      this.msg = this.myColor() === P ? TG('轮到你') : TG('等对方落子');
+    }
   }
 
   onRestart(): void {
@@ -160,7 +168,7 @@ export struct GMorris {
     this.tick = this.tick + 1;
     this.checkEnd(this.turn);
     this.draw();
-    if (!this.over && this.turn === A) { this.scheduleAi(); }
+    if (!this.over && this.turn === A && !LanMatch.isActive()) { this.scheduleAi(); }
   }
 
   private checkEnd(p: number): void {
@@ -181,7 +189,7 @@ export struct GMorris {
     this.msg = why;
     this.tick = this.tick + 1;
     const r: GameResult = {
-      gameId: 'nine_morris', solved: winner === P || winner === 0,
+      gameId: 'nine_morris', solved: LanMatch.isActive() ? (winner === this.myColor() || winner === 0) : (winner === P || winner === 0),
       score: (9 - this.total(A)) * 100 + (winner === P ? 300 : (winner === 0 ? 150 : 0)),
       durationMs: Date.now() - this.startedAt
     };
@@ -191,11 +199,81 @@ LanRace.noteDone();
         this.onFinish(r);
   }
 
+  private myColor(): number {
+    if (!LanMatch.isActive()) { return P; }
+    return LanMatch.mySide() === Side.HOST ? P : A;
+  }
+
+  private opp(): number { return this.myColor() === P ? A : P; }
+
+  private decHand(side: number): void {
+    if (side === P) { this.handP = this.handP - 1; } else { this.handA = this.handA - 1; }
+  }
+
+  /** 收到对方动作：p<点> / m<from>,<to> / r<点> */
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.over || d.length < 2) { return; }
+    this.remoteApplying = true;
+    const op: string = d.charAt(0);
+    const opp: number = this.opp();
+    if (op === 'p') {
+      const i: number = Number.parseInt(d.substring(1), 10);
+      if (!isNaN(i) && i >= 0 && i < 24 && this.board[i] === 0) {
+        this.board[i] = opp;
+        this.decHand(opp);
+        if (this.madeMill(i, opp)) {
+          this.removeMode = true;
+          this.msg = TG('对方成三，正在提子');
+        } else {
+          this.endTurn();
+        }
+      }
+    } else if (op === 'r') {
+      const i: number = Number.parseInt(d.substring(1), 10);
+      if (!isNaN(i) && i >= 0 && i < 24 && this.board[i] === this.myColor()) {
+        this.board[i] = 0;
+        this.noCapture = 0;
+        this.removeMode = false;
+        this.endTurn();
+      }
+    } else if (op === 'm') {
+      const seg: string[] = d.substring(1).split(',');
+      const f: number = Number.parseInt(seg[0], 10);
+      const to: number = seg.length > 1 ? Number.parseInt(seg[1], 10) : -1;
+      if (!isNaN(f) && !isNaN(to) && f >= 0 && to >= 0 && this.board[f] === opp && this.board[to] === 0) {
+        this.board[f] = 0;
+        this.board[to] = opp;
+        if (this.madeMill(to, opp)) {
+          this.removeMode = true;
+          this.msg = TG('对方成三，正在提子');
+        } else {
+          this.endTurn();
+        }
+      }
+    }
+    this.remoteApplying = false;
+    this.tick = this.tick + 1;
+  }
+
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'nine_morris');
+    this.reset();
+    this.turn = A;
+    this.remoteApplying = true;
+    this.applyRemote('p0');
+    this.remoteApplying = false;
+    const ok: boolean = this.board[0] === A && this.handA === 8 && this.turn === P && this.over === false;
+    LanMatch.end();
+    console.log('MORRISLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private tapPoint(i: number): void {
-    if (this.over || this.turn !== P) { return; }
+    if (this.over || this.turn !== this.myColor()) { return; }
     if (this.removeMode) {
-      if (this.canRemove(i, A)) {
+      if (this.canRemove(i, this.opp())) {
         Haptics.tap();
+        if (LanMatch.isActive() && !this.remoteApplying) { LanMatch.record('r' + String(i)); }
         this.board[i] = 0;
         this.noCapture = 0;
         this.msg = TG('吃掉一子');
@@ -209,27 +287,29 @@ LanRace.noteDone();
     if (this.phase === 'place') {
       if (this.board[i] !== 0) { return; }
       Haptics.tap();
-      this.board[i] = P;
-      this.handP = this.handP - 1;
-      if (this.madeMill(i, P)) { this.removeMode = true; this.msg = TG('成三！点对方一子吃掉'); this.tick++; return; }
+      if (LanMatch.isActive() && !this.remoteApplying) { LanMatch.record('p' + String(i)); }
+      this.board[i] = this.myColor();
+      this.decHand(this.myColor());
+      if (this.madeMill(i, this.myColor())) { this.removeMode = true; this.msg = TG('成三！点对方一子吃掉'); this.tick++; return; }
       this.endTurn();
       return;
     }
-    if (this.board[i] === P) {
+    if (this.board[i] === this.myColor()) {
       this.selected = i;
       this.msg = TG('点空位走子');
       this.tick = this.tick + 1;
       return;
     }
     if (this.selected >= 0 && this.board[i] === 0) {
-      const fly: boolean = this.onBoard(P) === 3;
+      const fly: boolean = this.onBoard(this.myColor()) === 3;
       const ok: boolean = fly || ADJ[this.selected].indexOf(i) >= 0;
       if (!ok) { this.msg = TG('只能走相邻点'); this.tick++; return; }
       Haptics.tap();
+      if (LanMatch.isActive() && !this.remoteApplying) { LanMatch.record('m' + String(this.selected) + ',' + String(i)); }
       this.board[this.selected] = 0;
-      this.board[i] = P;
+      this.board[i] = this.myColor();
       this.selected = -1;
-      if (this.madeMill(i, P)) { this.removeMode = true; this.msg = TG('成三！点对方一子吃掉'); this.tick++; return; }
+      if (this.madeMill(i, this.myColor())) { this.removeMode = true; this.msg = TG('成三！点对方一子吃掉'); this.tick++; return; }
       this.endTurn();
     }
   }
