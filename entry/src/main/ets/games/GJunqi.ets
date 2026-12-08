@@ -21,6 +21,7 @@ import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const W: number = 5;
 const H: number = 12;
@@ -57,6 +58,8 @@ export struct GJungqi {
 
   @State private board: number[] = [];
   @State private turn: number = 1;
+  private remoteApplying: boolean = false;
+  private rngState: number = 0;
   @State private selected: number = -1;
   @State private targets: number[] = [];
   @State private msg: string = '';
@@ -72,9 +75,21 @@ export struct GJungqi {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
+    LanMatch.setSetupHandler((_s: number) => { this.reset(); });
     this.boardSize = this.calcBoard();
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) {
+      if (LanMatch.mySide() === Side.HOST) {
+        LanMatch.beginSetup(Date.now() % 900000 + 1000);
+        this.reset();
+      } else {
+        LanMatch.requestSetup();
+        this.msg = TG('等房主发牌…');
+      }
+    }
   }
 
   aboutToDisappear(): void {
@@ -115,6 +130,16 @@ export struct GJungqi {
   }
 
   /** 随机布局：军旗占一个大本营；地雷只在后两行；其余子随机填满 6 行（留 5 空） */
+  private rnd(): number {
+    if (this.rngState <= 0) { return Math.random(); }
+    let x: number = this.rngState | 0;
+    x = x ^ (x << 13); x = x | 0;
+    x = x ^ (x >> 17);
+    x = x ^ (x << 5); x = x | 0;
+    this.rngState = x;
+    return ((x >>> 0) % 1000000) / 1000000;
+  }
+
   private randomHalf(top: boolean): number[] {
     const pool: number[] = [
       COMMANDER, ARMY, DIVISION, DIVISION, BRIGADE, BRIGADE, REGIMENT, REGIMENT,
@@ -125,25 +150,25 @@ export struct GJungqi {
     for (let i = 0; i < 30; i++) { half.push(EMPTY); }
     const idx = (x: number, y: number): number => y * 5 + x;
     const hqs: number[] = [idx(1, 0), idx(3, 0)];
-    const flagAt: number = hqs[Math.floor(Math.random() * 2)];
+    const flagAt: number = hqs[Math.floor(this.rnd() * 2)];
     half[flagAt] = FLAG;
     let mines: number = 0;
     let guard: number = 0;
     while (mines < 3 && guard < 200) {
       guard++;
-      const x: number = Math.floor(Math.random() * 5);
-      const y: number = Math.floor(Math.random() * 2);
+      const x: number = Math.floor(this.rnd() * 5);
+      const y: number = Math.floor(this.rnd() * 2);
       const j: number = idx(x, y);
       if (half[j] === EMPTY) { half[j] = MINE; mines++; }
     }
     const cells: number[] = [];
     for (let i = 0; i < 30; i++) { if (half[i] === EMPTY) { cells.push(i); } }
     for (let i = cells.length - 1; i > 0; i--) {
-      const j: number = Math.floor(Math.random() * (i + 1));
+      const j: number = Math.floor(this.rnd() * (i + 1));
       const tmp: number = cells[i]; cells[i] = cells[j]; cells[j] = tmp;
     }
     for (let i = pool.length - 1; i > 0; i--) {
-      const j: number = Math.floor(Math.random() * (i + 1));
+      const j: number = Math.floor(this.rnd() * (i + 1));
       const tmp: number = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
     }
     for (let i = 0; i < pool.length && i < cells.length; i++) {
@@ -167,6 +192,7 @@ export struct GJungqi {
 
   private reset(): void {
     if (this.timer >= 0) { clearTimeout(this.timer); this.timer = -1; }
+    this.rngState = (LanMatch.isActive() && LanMatch.seedValue() > 0) ? LanMatch.seedValue() : 0;
     const b: number[] = [];
     for (let i = 0; i < W * H; i++) { b.push(EMPTY); }
     const topHalf: number[] = this.randomHalf(true);
@@ -340,15 +366,56 @@ export struct GJungqi {
     return capturedFlag;
   }
 
+  private myColor(): number {
+    if (!LanMatch.isActive()) { return 1; }
+    return LanMatch.mySide() === Side.HOST ? 1 : -1;
+  }
+
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.over || d.length < 2) { return; }
+    const seg: string[] = d.split(',');
+    if (seg.length < 2) { return; }
+    const f: number = Number.parseInt(seg[0], 10);
+    const to: number = Number.parseInt(seg[1], 10);
+    if (isNaN(f) || isNaN(to)) { return; }
+    this.turn = -this.myColor();
+    this.remoteApplying = true;
+    const flag: boolean = this.doMove(f, to);
+    this.remoteApplying = false;
+    if (flag) { this.endGame(this.myColor() !== 1); return; }
+    this.turn = this.myColor();
+    this.msg = TG('轮到你走');
+    this.scheduleDraw();
+  }
+
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'junqi');
+    LanMatch.beginSetup(424242);
+    this.reset();
+    this.turn = -1;
+    const ms: number[][] = this.allMoves(-1);
+    let ok: boolean = ms.length > 0;
+    if (ok) {
+      this.remoteApplying = true;
+      this.applyRemote(String(ms[0][0]) + ',' + String(ms[0][1]));
+      this.remoteApplying = false;
+      ok = this.turn === 1 && this.over === false;
+    }
+    LanMatch.end();
+    console.log('JQLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.rngState = 0;
+    this.reset();
+  }
+
   private tap(x: number, y: number): void {
-    if (this.over || this.turn !== 1) { return; }
+    if (this.over || this.turn !== this.myColor()) { return; }
     const c: number = this.boardSize / 5;
     const ix: number = Math.floor(x / c);
     const iy: number = Math.floor(y / c);
     if (ix < 0 || ix >= W || iy < 0 || iy >= H) { return; }
     const i: number = this.idx(ix, iy);
     const p: number = this.board[i];
-    if (p > 0) {
+    if ((p > 0) === (this.myColor() > 0)) {
       this.selected = i;
       this.selectedName = NAMES[typeOf(p)];
       this.targets = this.movesFor(i);
@@ -357,12 +424,20 @@ export struct GJungqi {
     }
     if (this.selected < 0 || this.targets.indexOf(i) < 0) { return; }
     Haptics.tap();
+    if (LanMatch.isActive() && !this.remoteApplying) {
+      LanMatch.record(String(this.selected) + ',' + String(i));
+    }
     const flag: boolean = this.doMove(this.selected, i);
     this.selected = -1;
     this.targets = [];
     this.selectedName = '';
-    if (flag) { this.endGame(true); return; }
-    this.turn = -1;
+    if (flag) { this.endGame(this.myColor() === 1); return; }
+    this.turn = -this.myColor();
+    if (LanMatch.isActive()) {
+      this.msg = TG('等对方走子');
+      this.scheduleDraw();
+      return;
+    }
     this.msg = TG('蓝方走');
     this.scheduleDraw();
     if (this.allMoves(this.turn).length === 0) { this.endGame(true); return; }
@@ -374,7 +449,8 @@ export struct GJungqi {
     this.msg = redWin ? TG('你赢了') : TG('你输了');
     this.scheduleDraw();
     const r: GameResult = {
-      gameId: 'jungqi', solved: redWin, score: redWin ? 360 : 40,
+      gameId: 'jungqi', solved: LanMatch.isActive() ? (redWin === (this.myColor() === 1)) : redWin,
+      score: (LanMatch.isActive() ? (redWin === (this.myColor() === 1)) : redWin) ? 360 : 40,
       durationMs: Date.now() - this.startedAt
     };
 LanRace.noteDone();

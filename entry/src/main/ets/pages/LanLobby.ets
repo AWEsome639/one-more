@@ -54,7 +54,8 @@ const LAN_GAMES: string[] = [
   'chinese_checkers',     // 中国跳棋（2026-12-09：from,to）
   'haul',                 // 搬山（2026-12-09：动作串）
   'ludo',                 // 飞行棋（2026-12-09：idx,dice）
-  'shogi'                 // 将棋（2026-12-09：m/d 动作）
+  'shogi',                // 将棋（2026-12-09：m/d 动作）
+  'junqi'                 // 军棋（2026-12-09：种子发牌 + from,to）
 ];
 
 @Entry

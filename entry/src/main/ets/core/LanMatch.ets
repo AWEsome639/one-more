@@ -46,6 +46,10 @@ export class LanMatch {
   private static onRemote: (d: string) => void = () => {};
   /** 本局玩的是哪一款（同步难度要用） */
   private static gameId: string = '';
+  /** 开局种子（隐藏信息棋种：军棋/暗棋等下发给双方，保证同一副牌） */
+  private static setupSeed: number = 0;
+  /** 收到种子时的回调 */
+  private static onSetup: (seed: number) => void = (_s: number) => {};
 
   /**
    * 单独注册"收到对方落子"的回调
@@ -73,6 +77,30 @@ export class LanMatch {
     LanMatch.turn = Side.HOST;
     LanMatch.history = [];
     LanMatch.onRemote = () => {};
+    LanMatch.setupSeed = 0;
+    LanMatch.onSetup = (_s: number) => {};
+  }
+
+  /** 注册「收到开局种子」的回调 */
+  static setSetupHandler(cb: (seed: number) => void): void {
+    LanMatch.onSetup = cb;
+  }
+
+  static seedValue(): number { return LanMatch.setupSeed; }
+
+  /** 房主发起一局：记下种子并广播给加入方 */
+  static beginSetup(seed: number): void {
+    LanMatch.setupSeed = seed;
+    if (LanMatch.active && LanMatch.me === Side.HOST) {
+      Lan.send({ t: 'seed', d: String(seed) });
+    }
+  }
+
+  /** 加入方请求一次种子（防止错过广播） */
+  static requestSetup(): void {
+    if (LanMatch.active && LanMatch.me === Side.GUEST) {
+      Lan.send({ t: 'seedReq', d: '' });
+    }
   }
 
   static isActive(): boolean {
@@ -121,6 +149,16 @@ export class LanMatch {
       LanMatch.turn = LanMatch.turn === Side.HOST ? Side.GUEST : Side.HOST;
       LanMatch.onRemote(m.d);          // 交给游戏去应用这一步
       Haptics.tap();
+    } else if (m.t === 'seed') {
+      const s: number = Number.parseInt(m.d, 10);
+      if (!isNaN(s) && s > 0) {
+        LanMatch.setupSeed = s;
+        LanMatch.onSetup(s);
+      }
+    } else if (m.t === 'seedReq') {
+      if (LanMatch.me === Side.HOST && LanMatch.setupSeed > 0) {
+        Lan.send({ t: 'seed', d: String(LanMatch.setupSeed) });
+      }
     } else if (m.t === 'diff') {
       // ★ 房主把难度广播过来 ⇒ 加入方**强制与房主一致**
       //   为什么必须同步：有些游戏的**棋盘大小随难度变**（如四子棋 6/7/9 列），
