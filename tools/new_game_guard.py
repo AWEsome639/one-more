@@ -32,6 +32,12 @@ def main() -> int:
             fname = sys.argv[sys.argv.index('--file') + 1]
         except IndexError:
             fname = None
+    title = None
+    if '--name' in sys.argv:
+        try:
+            title = sys.argv[sys.argv.index('--name') + 1]
+        except IndexError:
+            title = None
 
     registry = io.open(REG, encoding='utf-8').read()
     ids = set(re.findall(r"id: '([a-z0-9_]+)'", registry))
@@ -51,6 +57,21 @@ def main() -> int:
 
     free = [c for c in CANDIDATES if c not in ids]
     print('registry ids: %d ｜ game files: %d' % (len(ids), len(files)))
+
+    # 语义重名：显示名 / 英文名完全一致，或名字里的数字相同（防「换个 id 再做一遍同一玩法」）
+    if title:
+        norm = re.sub(r'[^0-9a-z\u4e00-\u9fff]+', '', title.lower())
+        digits = set(re.findall(r'\d+', title))
+        entries = re.findall(
+            r"\{ id: '([a-z0-9_]+)', name: '([^']*)', tagline: '([^']*)'.*?enName: '([^']*)'(?:, enTagline: '([^']*)')?",
+            registry)
+        for e in entries:
+            names = [e[1], e[3]]
+            if norm and any(norm == re.sub(r'[^0-9a-z\u4e00-\u9fff]+', '', n.lower()) for n in names):
+                problems.append('语义重名：%s ≈ %s（%s）' % (title, e[1], e[0]))
+            elif digits and any(digits & set(re.findall(r'\d+', n)) for n in names):
+                problems.append('疑似同玩法（数字同名）：%s ≈ %s（%s）' % (title, e[1], e[0]))
+
     if problems:
         print('❌ 冲突：' + '；'.join(problems))
         print('可用候选（未占用）：' + ', '.join(free[:12]))
