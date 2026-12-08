@@ -108,6 +108,7 @@ import { GSantorini } from '../games/GSantorini';
 import { GOware } from '../games/GOware';
 import { GAlquerque } from '../games/GAlquerque';
 import { GYGame } from '../games/GYGame';
+import { GBlackjack } from '../games/GBlackjack';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
 import { GChess } from '../games/GChess';
@@ -1686,6 +1687,8 @@ struct GameHost {
             } else {
               GJungqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'blackjack') {
+            GBlackjack({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'y_game') {
             GYGame({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'alquerque') {
