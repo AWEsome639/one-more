@@ -16,6 +16,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
+import { LanRace } from '../core/LanRace';
 
 const W: number = 10;
 const H: number = 10;
@@ -55,6 +56,7 @@ export struct GDraughts {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.boardSize = this.calcBoard();
     this.reset();
     this.runSelfTest();
@@ -245,7 +247,8 @@ export struct GDraughts {
       gameId: 'draughts', solved: whiteWin, score: whiteWin ? 340 : 30,
       durationMs: Date.now() - this.startedAt
     };
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   /** 把着法应用到给定棋盘副本（不碰 this.board） */

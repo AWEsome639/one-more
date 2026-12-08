@@ -18,6 +18,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
+import { LanRace } from '../core/LanRace';
 
 const N: number = 7;
 const CELLS: number = 28;
@@ -51,6 +52,7 @@ export struct GTripod {
   private passStreak: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.cs = Math.min((Bp.width - 40) / 7, (Bp.height - 360) / 8, 46);
     this.top = this.cs * 0.6;
     this.startedAt = Date.now();
@@ -262,7 +264,8 @@ export struct GTripod {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   private runSelfTest(): void {

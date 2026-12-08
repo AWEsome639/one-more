@@ -17,6 +17,7 @@ import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { ProgressStore } from '../core/ProgressStore';
 import { AppClock } from '../core/AppClock';
+import { LanRace } from '../core/LanRace';
 
 const KIND_REFLEX: number = 0;
 const KIND_MEMORY: number = 1;
@@ -77,6 +78,7 @@ export struct GOneMoreRun {
   private dailyKey: string = '';
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.dailyKey = this.dayKey();
     this.dailyBest = ProgressStore.omrDailyBest(this.dailyKey);
     this.runSelfTest();
@@ -258,7 +260,8 @@ export struct GOneMoreRun {
       gameId: 'one_more_run', solved: win,
       score: this.score, durationMs: Date.now() - this.startedAt
     };
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   // ── 反应 ──

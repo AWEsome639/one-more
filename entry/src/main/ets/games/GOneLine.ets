@@ -14,6 +14,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
+import { LanRace } from '../core/LanRace';
 
 @Component
 export struct GOneLine {
@@ -42,6 +43,7 @@ export struct GOneLine {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.boardSize = Math.min(Bp.width - 48, 420);
     this.startedAt = Date.now();
     this.reset();
@@ -200,7 +202,8 @@ export struct GOneLine {
       score: this.totalEdges * 20 + this.level * 10,
       durationMs: Date.now() - this.startedAt
     };
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   private nextLevel(): void {

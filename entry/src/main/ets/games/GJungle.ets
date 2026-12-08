@@ -18,6 +18,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
+import { LanRace } from '../core/LanRace';
 
 const W: number = 7;
 const H: number = 9;
@@ -71,6 +72,7 @@ export struct GJungle {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.boardSize = this.calcBoard();
     this.reset();
     this.runSelfTest();
@@ -304,7 +306,8 @@ export struct GJungle {
       score: redWin ? 320 : 30,
       durationMs: Date.now() - this.startedAt
     };
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   /** 提示：红方最优一步（吃子优先 + 逼近黑穴） */

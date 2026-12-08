@@ -14,6 +14,7 @@ import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
+import { LanRace } from '../core/LanRace';
 
 const SUITS: string[] = ['♠', '♥', '♦', '♣'];
 const RANKS: string[] = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -44,6 +45,7 @@ export struct GVideoPoker {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     const cap: number = Math.min(Bp.width - 24, 420);
     this.cw = Math.max(44, Math.floor((cap - 4 * this.gap) / 5));
     this.ch = Math.floor(this.cw * 1.45);
@@ -207,7 +209,8 @@ export struct GVideoPoker {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(res);
+LanRace.noteDone();
+        this.onFinish(res);
   }
 
   private draw(): void {

@@ -18,6 +18,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
+import { LanRace } from '../core/LanRace';
 
 const P: number = 1;   // 玩家（蓝）
 const A: number = 2;   // AI（橙）
@@ -67,6 +68,7 @@ export struct GMorris {
   private testing: boolean = false;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.bsize = Bp.width > 500
       ? Math.min(Bp.width - 40, Math.min(Bp.height - 320, 560))
       : Math.min(Bp.width - 40, 380);
@@ -185,7 +187,8 @@ export struct GMorris {
     };
     this.draw();
     if (this.testing) { return; }   // 自测只验规则，不触发结算
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   private tapPoint(i: number): void {

@@ -16,6 +16,7 @@ import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { LanMatch, Side } from '../core/LanMatch';
 import { GameDiff } from '../core/GameDiff';
+import { LanRace } from '../core/LanRace';
 
 const DOT: number = 6;
 const BOX: number = 5;
@@ -48,6 +49,7 @@ export struct GDotsBoxes {
   private testing: boolean = false;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     const cap: number = Bp.width > 600 ? 96 : 76;
     this.cs = Math.min((Bp.width - 40) / DOT, (Bp.height - 300) / DOT, cap);
     this.startedAt = Date.now();
@@ -160,7 +162,8 @@ export struct GDotsBoxes {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return true; }
-    this.onFinish(res);
+LanRace.noteDone();
+        this.onFinish(res);
     return true;
   }
 

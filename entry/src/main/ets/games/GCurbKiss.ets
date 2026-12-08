@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
+import { LanRace } from '../core/LanRace';
 
 const ROUNDS: number = 5;
 const TRACK: number = 650;
@@ -43,6 +44,7 @@ export struct GCurbKiss {
   private retried: boolean = false;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.startedAt = Date.now();
     this.reset();
     this.runSelfTest();
@@ -119,7 +121,8 @@ export struct GCurbKiss {
       score: this.score, durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   private testing: boolean = false;

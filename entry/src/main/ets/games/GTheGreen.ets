@@ -17,6 +17,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
+import { LanRace } from '../core/LanRace';
 
 const N: number = 7;
 const S: number = 3 * N + 0;      // 发球台 (3,0) → 行 3、列 0
@@ -48,6 +49,7 @@ export struct GTheGreen {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.cs = Math.min((Bp.width - 40) / N, (Bp.height - 320) / N, 64);
     this.startedAt = Date.now();
     this.newRound(true);
@@ -210,7 +212,8 @@ export struct GTheGreen {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   private testing: boolean = false;

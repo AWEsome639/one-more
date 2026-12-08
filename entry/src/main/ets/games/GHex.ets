@@ -16,6 +16,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { LanMatch, Side } from '../core/LanMatch';
+import { LanRace } from '../core/LanRace';
 
 const N: number = 11;
 const CELLS: number = N * N;
@@ -43,6 +44,7 @@ export struct GHex {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     const cap: number = Math.min(Bp.width - 32, Bp.height * 0.6);
     this.cs = Math.max(22, Math.floor((cap - this.off * 2) / (N + (N - 1) * 0.5)));
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
@@ -309,7 +311,8 @@ export struct GHex {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(res);
+LanRace.noteDone();
+        this.onFinish(res);
   }
 
   private runLanTest(): void {

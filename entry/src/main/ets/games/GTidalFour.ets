@@ -20,6 +20,7 @@ import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { LanMatch, Side } from '../core/LanMatch';
 import { GameDiff } from '../core/GameDiff';
+import { LanRace } from '../core/LanRace';
 
 const N: number = 7;
 const RED: number = 1;
@@ -45,6 +46,7 @@ export struct GTidalFour {
   private testing: boolean = false;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.cell = Math.min((Bp.width - 136) / N, Bp.width > 500 ? 60 : 40);
     this.startedAt = Date.now();
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
@@ -170,7 +172,8 @@ export struct GTidalFour {
       score: this.countPieces(RED) * 20 + (winner === RED ? 200 : (winner === 0 ? 100 : 0)),
       durationMs: Date.now() - this.startedAt
     };
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   private countPieces(p: number): number {

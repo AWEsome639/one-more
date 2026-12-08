@@ -19,6 +19,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanMatch, Side } from '../core/LanMatch';
+import { LanRace } from '../core/LanRace';
 
 const N: number = 9;
 const W: number = 8;          // 墙网格 8×8
@@ -60,6 +61,7 @@ export struct GQuoridor {
   private tick: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     const cap: number = Bp.width > 600 ? 62 : 52;
     this.cs = Math.min((Bp.width - 56) / N, (Bp.height - 340) / N, cap);
     this.startedAt = Date.now();
@@ -243,7 +245,8 @@ export struct GQuoridor {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(res);
+LanRace.noteDone();
+        this.onFinish(res);
   }
 
   // ── 玩家输入 ──

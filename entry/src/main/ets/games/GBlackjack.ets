@@ -15,6 +15,7 @@ import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
+import { LanRace } from '../core/LanRace';
 
 const SUITS: string[] = ['♠', '♥', '♦', '♣'];
 const RANKS: string[] = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -45,6 +46,7 @@ export struct GBlackjack {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     // 画布宽 = 0.8cw + 6*(cw+8) = 6.8cw + 48，必须 ≤ 屏宽 − 24
     const cap: number = Math.min(Bp.width - 24, 400);
     this.cw = Math.max(30, Math.floor((cap - 48) / 6.8));
@@ -180,7 +182,8 @@ export struct GBlackjack {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(res);
+LanRace.noteDone();
+        this.onFinish(res);
   }
 
   private hint(): void {

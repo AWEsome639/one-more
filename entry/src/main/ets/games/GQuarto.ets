@@ -18,6 +18,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanMatch, Side } from '../core/LanMatch';
+import { LanRace } from '../core/LanRace';
 
 const NB: number = 4;
 
@@ -46,6 +47,7 @@ export struct GQuarto {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     const cap: number = Bp.width > 600 ? 120 : 88;
     this.cs = Math.min((Bp.width - 48) / NB, (Bp.height - 400) / NB, cap);
     this.startedAt = Date.now();
@@ -191,7 +193,8 @@ export struct GQuarto {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(res);
+LanRace.noteDone();
+        this.onFinish(res);
   }
 
     private hint(): void {

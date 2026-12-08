@@ -18,6 +18,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { LanMatch, Side } from '../core/LanMatch';
 import { Anim } from '../core/Anim';
+import { LanRace } from '../core/LanRace';
 
 @Component
 export struct GDominoes {
@@ -48,6 +49,7 @@ export struct GDominoes {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
@@ -319,7 +321,8 @@ export struct GDominoes {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(res);
+LanRace.noteDone();
+        this.onFinish(res);
   }
 
   private finishByPips(): void {
@@ -335,7 +338,8 @@ export struct GDominoes {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(res);
+LanRace.noteDone();
+        this.onFinish(res);
   }
 
   private runLanTest(): void {

@@ -19,6 +19,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
+import { LanRace } from '../core/LanRace';
 
 const W: number = 4;
 const H: number = 8;
@@ -63,6 +64,7 @@ export struct GBanqi {
   private testing: boolean = false;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.cell = Math.min((Bp.width - 36) / W, (Bp.height - 250) / H, 78);
     this.startedAt = Date.now();
     this.reset();
@@ -235,7 +237,8 @@ export struct GBanqi {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   private tap(i: number): void {

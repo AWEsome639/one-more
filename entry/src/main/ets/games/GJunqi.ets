@@ -20,6 +20,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
+import { LanRace } from '../core/LanRace';
 
 const W: number = 5;
 const H: number = 12;
@@ -70,6 +71,7 @@ export struct GJungqi {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.boardSize = this.calcBoard();
     this.reset();
     this.runSelfTest();
@@ -375,7 +377,8 @@ export struct GJungqi {
       gameId: 'jungqi', solved: redWin, score: redWin ? 360 : 40,
       durationMs: Date.now() - this.startedAt
     };
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   private aiMove(): void {

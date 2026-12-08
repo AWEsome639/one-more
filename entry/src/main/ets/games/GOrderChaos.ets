@@ -16,6 +16,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { LanMatch, Side } from '../core/LanMatch';
+import { LanRace } from '../core/LanRace';
 
 const N: number = 6;
 const CELLS: number = 36;
@@ -66,6 +67,7 @@ export struct GOrderChaos {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     const cap: number = Math.min(Bp.width - 40, Bp.height * 0.58, 520);
     this.cs = Math.max(38, Math.floor((cap - this.off * 2) / N));
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
@@ -302,7 +304,8 @@ export struct GOrderChaos {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(res);
+LanRace.noteDone();
+        this.onFinish(res);
   }
 
   private runLanTest(): void {

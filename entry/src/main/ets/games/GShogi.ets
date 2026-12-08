@@ -17,6 +17,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
+import { LanRace } from '../core/LanRace';
 
 const W: number = 9;
 const H: number = 9;
@@ -90,6 +91,7 @@ export struct GShogi {
   private top: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.boardSize = this.calcBoard();
     this.cell = this.boardSize / 9;
     this.top = 0;
@@ -328,7 +330,8 @@ export struct GShogi {
       gameId: 'shogi', solved: redWin, score: redWin ? 400 : 40,
       durationMs: Date.now() - this.startedAt
     };
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   private afterMove(): void {

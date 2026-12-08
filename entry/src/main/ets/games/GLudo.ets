@@ -19,6 +19,7 @@ import { Skin } from '../core/Skin';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
+import { LanRace } from '../core/LanRace';
 
 /** 52 格环形跑道（顺时针） */
 const TRACK: number[][] = [
@@ -89,6 +90,7 @@ export struct GLudo {
   private captures: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.boardSize = this.calcBoard();
     this.startGame(this.seatCount);
   }
@@ -329,7 +331,8 @@ export struct GLudo {
       score: wins ? 450 : 80,
       durationMs: Date.now() - this.startedAt
     };
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   /** 纯规则落子（不排定时器、不重绘）：返回 true 表示整局结束 */

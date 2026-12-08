@@ -17,6 +17,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { LanMatch, Side } from '../core/LanMatch';
+import { LanRace } from '../core/LanRace';
 
 const RADIUS: number = 4;
 
@@ -46,6 +47,7 @@ export struct GYavalath {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     for (let q = -RADIUS; q <= RADIUS; q++) {
       for (let r = -RADIUS; r <= RADIUS; r++) {
         if (Math.abs(q + r) <= RADIUS) { this.qs.push(q); this.rs.push(r); }
@@ -269,7 +271,8 @@ export struct GYavalath {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(res);
+LanRace.noteDone();
+        this.onFinish(res);
   }
 
   private runLanTest(): void {

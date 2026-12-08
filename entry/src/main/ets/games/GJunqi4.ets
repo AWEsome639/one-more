@@ -18,6 +18,7 @@ import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { I18n, Lang } from '../core/I18n';
 import { GameDiff } from '../core/GameDiff';
+import { LanRace } from '../core/LanRace';
 
 const W: number = 17;
 const H: number = 17;
@@ -78,6 +79,7 @@ export struct GJunqi4 {
   @State private hotSeat: boolean = false;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.boardSize = this.calcBoard();
     this.reset();
     this.runSelfTest();
@@ -402,7 +404,8 @@ export struct GJunqi4 {
       gameId: 'junqi4', solved: humanWin,
       score: humanWin ? 400 : 40, durationMs: Date.now() - this.startedAt
     };
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   private advanceTurn(): void {

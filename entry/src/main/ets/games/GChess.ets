@@ -20,6 +20,7 @@ import { GameDiff } from '../core/GameDiff';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
+import { LanRace } from '../core/LanRace';
 
 const MATE_CHESS: number = 100000;
 
@@ -87,6 +88,7 @@ export struct GChess {
   private plies: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.boardSize = this.calcBoard();
     this.reset();
     this.runSelfTest();
@@ -633,7 +635,8 @@ export struct GChess {
       score: whiteWin ? 350 : 40,
       durationMs: Date.now() - this.startedAt
     };
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   // ───────────────────── AI ─────────────────────

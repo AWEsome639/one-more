@@ -16,6 +16,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
+import { LanRace } from '../core/LanRace';
 
 const N: number = 6;
 const RED: number = 1;
@@ -40,6 +41,7 @@ export struct GPentago {
   private aiTimer: number = -1;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.cell = Bp.width > 500
       ? Math.min((Bp.width - 40) / N, (Bp.height - 380) / N, 92)
       : Math.min((Bp.width - 40) / N, (Bp.height - 300) / N, 62);
@@ -150,7 +152,8 @@ export struct GPentago {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   private testing: boolean = false;

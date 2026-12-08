@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
+import { LanRace } from '../core/LanRace';
 
 const NEIGH: number[][] = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]];
 const SEAT_COLORS: string[] = ['#D73753', '#027CBB', '#65A30D', '#B26205', '#8558EC', '#0C857A'];
@@ -51,6 +52,7 @@ export struct GChineseCheckers {
   private timer: number = -1;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.boardSize = this.calcBoard();
     this.buildBoard();
     this.reset();
@@ -272,7 +274,8 @@ export struct GChineseCheckers {
       gameId: 'chinese_checkers', solved: human,
       score: human ? 300 : 30, durationMs: Date.now() - this.startedAt
     };
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   /** 纯选着：返回 [from,to]；无着法 [-1,-1]。供 aiTurn 与自测共用 */

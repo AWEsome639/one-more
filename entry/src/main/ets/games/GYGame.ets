@@ -17,6 +17,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Anim } from '../core/Anim';
 import { LanMatch, Side } from '../core/LanMatch';
+import { LanRace } from '../core/LanRace';
 
 const R: number = 9;
 
@@ -49,6 +50,7 @@ export struct GYGame {
   private animCell: number = -1;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     const cap: number = Math.min(Bp.width - 32, Bp.height * 0.55);
     this.cs = Math.max(16, Math.floor(cap / R / 1.05));
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
@@ -308,7 +310,8 @@ export struct GYGame {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(res);
+LanRace.noteDone();
+        this.onFinish(res);
   }
 
   private runLanTest(): void {

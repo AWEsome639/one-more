@@ -19,6 +19,7 @@ import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
+import { LanRace } from '../core/LanRace';
 
 const N: number = 6;
 const RED: number = 1;
@@ -50,6 +51,7 @@ export struct GHaul {
   private noMove: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     this.cs = Math.min((Bp.width - 40) / N, (Bp.height - 340) / N, 64);
     this.startedAt = Date.now();
     this.reset();
@@ -241,7 +243,8 @@ export struct GHaul {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(r);
+LanRace.noteDone();
+        this.onFinish(r);
   }
 
   private runSelfTest(): void {

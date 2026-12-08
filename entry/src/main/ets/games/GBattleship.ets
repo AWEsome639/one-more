@@ -14,6 +14,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { LanRace } from '../core/LanRace';
 
 const N: number = 10;
 const CELLS: number = 100;
@@ -45,6 +46,7 @@ export struct GBattleship {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanRace.noteStart();
     const cap: number = Math.min(Bp.width - 40, Bp.height * 0.55, 460);
     this.cs = Math.max(24, Math.floor((cap - this.off * 2) / N));
     this.reset();
@@ -266,7 +268,8 @@ export struct GBattleship {
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }
-    this.onFinish(res);
+LanRace.noteDone();
+        this.onFinish(res);
   }
 
   private runSelfTest(): void {
