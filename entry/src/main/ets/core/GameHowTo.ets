@@ -4129,6 +4129,25 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre in fila vincono una griglia piccola; tre griglie in fila vincono la partita'
     ]
   },
+  'dominoes': {
+    zh: [
+      '双六一副 28 张；双方各摸 7 张，余 14 张作牌堆；暖色先出',
+      '出的牌必须与桌面某一端点数相同，接上后该端点变成牌的另一半；无牌可接先摸一张，仍不能接则停一手',
+      '先出完手牌者胜；双方都接不上即封盘，点数少者胜；胜者得分 = 对手剩余牌点数之和'
+    ],
+    pt: ['Um jogo de duplo-seis tem 28 peças; cada um tira 7 e ficam 14 no monte; Quente começa', 'A peça tem de corresponder a uma ponta aberta e vira essa ponta para a outra metade; se não puder, tire uma; se continuar sem jogar, passe', 'Esvaziar a mão vence; se ambos ficarem bloqueados, ganha quem tiver menos pontos; o vencedor soma os pontos restantes'],
+    fr: ['Un jeu de double-six compte 28 dominos ; chacun en pioche 7, 14 restent au talon ; Chaud commence', 'Un domino doit correspondre à une extrémité ouverte et la retourne sur son autre moitié ; sinon piochez-en un ; si rien ne va, passez', 'Vider sa main gagne ; si les deux sont bloqués, le moins de points gagne ; le vainqueur marque les points restants'],
+    es: ['Un juego de doble seis tiene 28 fichas; cada uno roba 7 y quedan 14 en el montón; Cálido empieza', 'Una ficha debe coincidir con un extremo abierto y lo gira a su otra mitad; si no puedes, roba una; si sigues sin poder, pasas', 'Vaciar la mano gana; si ambos están bloqueados, gana quien tenga menos puntos; el ganador anota los puntos restantes'],
+    ja: ['ダブルシックスの 28 枚。各 7 枚引き、14 枚が山。暖色が先手。', '牌は場のどちらかの端と同じ数字でなければならず、端は牌の残り半分に変わります。出せない時は 1 枚引き、それでも出せなければパス。', '手札を出し切れば勝ち。双方出せなくなったら目の合計が少ない方が勝ち。勝者は相手の残り札の合計を得点。'],
+    en: [
+      'A double-six set has 28 tiles; each player draws 7 and 14 stay in the boneyard; Warm plays first',
+      'A tile must match an open end and flips that end to its other half; if you cannot match, draw one; if still stuck, pass',
+      'Emptying your hand wins; if both are blocked, fewer pips wins; the winner scores the pips left in the loser hand'
+    ],
+    ko: ['쌍륙 한 벌 28장; 양측 각각 7장을 뽑고, 남은 14장은 패 더미로 둔다; 따뜻한 색이 먼저 낸다', '낸 패는 반드시 탁자 위 한쪽 끝의 점수와 같아야 하며, 이어 붙이면 그 끝은 패의 다른 절반으로 바뀐다; 이을 패가 없으면 먼저 한 장 뽑고, 그래도 이을 수 없으면 한 차례 쉰다', '먼저 손패를 모두 내는 쪽이 이긴다; 양쪽 모두 이을 수 없으면 봉판되고, 점수가 적은 쪽이 이긴다; 승자의 득점 = 상대의 남은 패 점수의 합'],
+    de: ['Ein Satz Doppel-Sechs-Dominosteine mit 28 Steinen; jeder Spieler zieht 7 Steine, die restlichen 14 bilden den Nachziehstapel; die warme Farbe beginnt.', 'Ein gelegter Stein muss mit einem der beiden offenen Enden auf dem Tisch übereinstimmen; nach dem Anlegen wird dieses Ende zur anderen Hälfte des Steins; wer nicht anlegen kann, zieht zuerst einen Stein, und wenn er immer noch nicht anlegen kann, setzt er eine Runde aus.', 'Wer zuerst alle seine Steine abgelegt hat, gewinnt; wenn beide nicht mehr anlegen können, ist das Spiel zu Ende, und wer die geringere Augensumme hat, gewinnt; der Sieger erhält als Punkte die Summe der Augenzahlen der restlichen Steine des Gegners.'],
+    ar: ['زوج النرد ستة مجموعة واحدة 28 بطاقة؛ كل طرف يسحب 7 بطاقات، ويتبقى 14 بطاقة ككومة؛ اللون الدافئ يبدأ أولاً', 'البطاقة المُخرجة يجب أن تطابق أحد طرفي الطاولة في النقاط، وبعد وضعها يصبح ذلك الطرف هو النصف الآخر من البطاقة؛ إذا لم توجد بطاقة يمكن وضعها، اسحب بطاقة أولاً، وإذا ما زال لا يمكن وضعها، توقف عن اللعب لدورة واحدة', 'من ينهي بطاقات يده أولاً يفوز؛ إذا تعذر على الطرفين وضع أي بطاقة، تُغلق اللعبة ويفوز صاحب النقاط الأقل؛ نقاط الفائز = مجموع نقاط البطاقات المتبقية لدى الخصم'],
+  },
   'video_poker': {
     zh: [
       '52 张牌洗匀发 5 张；点牌选择保留，其余只换一次；每局下注 10，筹码 100 起',

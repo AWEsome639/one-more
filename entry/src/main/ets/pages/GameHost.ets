@@ -110,6 +110,7 @@ import { GAlquerque } from '../games/GAlquerque';
 import { GYGame } from '../games/GYGame';
 import { GBlackjack } from '../games/GBlackjack';
 import { GVideoPoker } from '../games/GVideoPoker';
+import { GDominoes } from '../games/GDominoes';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
 import { GChess } from '../games/GChess';
@@ -1688,6 +1689,8 @@ struct GameHost {
             } else {
               GJungqi({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'dominoes') {
+            GDominoes({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'video_poker') {
             GVideoPoker({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'blackjack') {

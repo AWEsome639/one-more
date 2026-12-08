@@ -421,6 +421,7 @@ export function TZ(zh: string): string {
 
 /** ★★★ 2026-10-16 游戏一句话说明的本地化（与 GAME_NAME 同因） */
 const GAME_TAGLINE: Record<string, Record<string, string>> = {
+  "dominoes": { "ja": "どちらかの端に合わせる", "ko": "양 끝 중 하나에 맞추기", "fr": "Assortis une extrémité", "de": "An ein Ende anlegen", "es": "Encaja en un extremo", "ru": "Подставь к любому концу", "ar": "طابق أحد الطرفين", "pt": "Encaixa numa ponta", "it": "Abbina un estremo", "tr": "Bir uca uydur", "vi": "Khớp một đầu", "id": "Cocokkan salah satu ujung", "nl": "Leg aan een uiteinde", "pl": "Dopasuj do końca", "hi": "किसी एक सिरे से मिलाएँ" },
   "video_poker": { "ja": "J 以上のペアで当たり", "ko": "J 이상 페어면 당첨", "fr": "Une paire de valets ou mieux", "de": "Ein Paar Buben oder besser", "es": "Pareja de jotas o mejor", "ru": "Пара валетов и выше", "ar": "زوج جاك أو أفضل", "pt": "Par de valetes ou melhor", "it": "Coppia di jack o meglio", "tr": "Vale çifti veya üstü", "vi": "Đôi J trở lên", "id": "Pasangan J atau lebih", "nl": "Een paar boeren of beter", "pl": "Para waletów lub lepiej", "hi": "जैक या बेहतर जोड़ी" },
   "blackjack": { "ja": "引くか、止めるか", "ko": "받을까, 멈출까", "fr": "Tirer ou rester", "de": "Ziehen oder halten", "es": "Pedir o plantarse", "ru": "Взять или остановиться", "ar": "اسحب أو توقف", "pt": "Pedir ou parar", "it": "Chiedere o stare", "tr": "Çek ya da dur", "vi": "Rút hay dừng", "id": "Tambah atau berhenti", "nl": "Kaart of passen", "pl": "Dobierz lub zostań", "hi": "लो या रुको" },
   "y_game": { "ja": "三辺をつなげ", "ko": "세 변을 잇는다", "fr": "Relie les trois côtés", "de": "Verbinde alle drei Seiten", "es": "Une los tres lados", "ru": "Соедини три стороны", "ar": "اربط الأضلاع الثلاثة", "pt": "Liga os três lados", "it": "Collega i tre lati", "tr": "Üç kenarı birleştir", "vi": "Nối ba cạnh", "id": "Hubungkan tiga sisi", "nl": "Verbind alle drie zijden", "pl": "Połącz trzy boki", "hi": "तीनों किनारे जोड़ें" },
@@ -836,6 +837,7 @@ export function gameTagline(id: string, zh: string, en: string): string {
 }
 
 const GAME_NAME: Record<string, Record<string, string>> = {
+  "dominoes": { "zh-Hant": "多米諾", "ja": "ドミノ", "ko": "도미노", "fr": "Dominos", "de": "Domino", "es": "Dominó", "ru": "Домино", "ar": "دومينو", "pt": "Dominó", "it": "Domino", "tr": "Domino", "vi": "Domino", "id": "Domino", "nl": "Domino", "pl": "Domino", "hi": "डोमिनो" },
   "video_poker": { "zh-Hant": "視頻撲克", "ja": "ビデオポーカー", "ko": "비디오 포커", "fr": "Poker vidéo", "de": "Video-Poker", "es": "Póker de vídeo", "ru": "Видеопокер", "ar": "بوكر الفيديو", "pt": "Póquer de vídeo", "it": "Video poker", "tr": "Video Poker", "vi": "Poker video", "id": "Video Poker", "nl": "Videopoker", "pl": "Wideo poker", "hi": "वीडियो पोकर" },
   "blackjack": { "zh-Hant": "21 點", "ja": "ブラックジャック", "ko": "블랙잭", "fr": "Blackjack", "de": "Blackjack", "es": "Blackjack", "ru": "Блэкджек", "ar": "بلاك جاك", "pt": "Blackjack", "it": "Blackjack", "tr": "Blackjack", "vi": "Xì dách", "id": "Blackjack", "nl": "Blackjack", "pl": "Blackjack", "hi": "ब्लैकजैक" },
   "y_game": { "zh-Hant": "Y 棋", "ja": "Y", "ko": "Y", "fr": "Y", "de": "Y", "es": "Y", "ru": "Y", "ar": "Y", "pt": "Y", "it": "Y", "tr": "Y", "vi": "Y", "id": "Y", "nl": "Y", "pl": "Y", "hi": "Y" },
