@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 5;
 const CELLS: number = 25;
@@ -34,6 +35,7 @@ export struct GAlquerque {
   @State private hotSeat: boolean = false;
   @State private hintCell: number = -1;
   @State private quiet: number = 0;
+  private remoteHack: boolean = false;
 
   private cs: number = 74;
   private off: number = 10;
@@ -46,8 +48,11 @@ export struct GAlquerque {
   aboutToAppear(): void {
     const cap: number = Math.min(Bp.width - 44, Bp.height * 0.5, 420);
     this.cs = Math.max(52, Math.floor((cap - this.off * 2) / N));
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
 
@@ -195,6 +200,29 @@ export struct GAlquerque {
     }
   }
 
+  private canAct(): boolean {
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.hotSeat || this.turn === 1;
+  }
+
+  private myNum(): number { return LanMatch.mySide() === Side.HOST ? 1 : 2; }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 3 || d.charAt(0) !== 'a') { return; }
+    const parts: string[] = d.substring(1).split(',');
+    if (parts.length !== 2) { return; }
+    const from: number = Number.parseInt(parts[0], 10);
+    const to: number = Number.parseInt(parts[1], 10);
+    if (this.cells[from] !== 2) { return; }
+    const save: number = this.turn;
+    this.turn = 2;
+    this.sel = from;
+    this.tap(to);
+    this.turn = this.myNum();
+    this.sel = -1;
+    this.draw();
+  }
+
   private tap(i: number): void {
     if (this.over) { return; }
     if (this.sel < 0) {
@@ -225,6 +253,7 @@ export struct GAlquerque {
     } else if (ns.indexOf(i) < 0 || this.cells[i] !== 0) {
       return;
     }
+    if (!this.remoteHack && LanMatch.isActive()) { LanMatch.record('a' + String(from) + ',' + String(i)); }
     const c: number[] = this.cells.slice();
     c[i] = this.turn;
     c[from] = 0;
@@ -240,8 +269,9 @@ export struct GAlquerque {
     this.turn = this.turn === 1 ? 2 : 1;
     if (!this.anyMove(this.turn)) { this.finish(this.turn === 1 ? 2 : 1); return; }
     this.msg = this.turn === 1 ? TG('暖色：点自己的子，再点目标点') : TG('冷色：点自己的子，再点目标点');
+    if (LanMatch.isActive()) { this.turn = this.myNum(); }
     this.draw();
-    if (!this.hotSeat && this.turn === 2) { this.scheduleAi(); }
+    if (!this.hotSeat && this.turn === 2 && !LanMatch.isActive()) { this.scheduleAi(); }
   }
 
   private countOf(who: number): number {
@@ -338,6 +368,18 @@ export struct GAlquerque {
     this.onFinish(res);
   }
 
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'alquerque');
+    this.reset();
+    this.remoteHack = true;
+    this.applyRemote('a5,10');
+    this.remoteHack = false;
+    const ok: boolean = this.cells[10] === 2 && this.cells[5] === 0 && this.turn === 1;
+    LanMatch.end();
+    console.info('ALQLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private runSelfTest(): void {
     this.testing = true;
     // 1) 初始各 10 子、中行空
@@ -395,7 +437,7 @@ export struct GAlquerque {
         .onReady(() => { this.ready = true; this.draw(); })
         .onTouch((e: TouchEvent) => {
           if (e.type !== TouchType.Down || this.over) { return; }
-          if (!this.hotSeat && this.turn !== 1) { return; }
+          if (!this.canAct()) { return; }
           const x: number = e.touches[0].x;
           const y: number = e.touches[0].y;
           const c: number = Math.floor((x - this.off) / this.cs);
