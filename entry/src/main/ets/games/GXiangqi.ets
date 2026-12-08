@@ -24,6 +24,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const MATE_XQ: number = 1000000;
 
@@ -68,6 +69,7 @@ export struct GXiangqi {
 
   @State private board: number[] = [];
   @State private turn: number = RED;
+  private remoteApplying: boolean = false;
   @State private selected: number = -1;
   @State private targets: number[] = [];
   @State private msg: string = '';
@@ -85,9 +87,15 @@ export struct GXiangqi {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.boardSize = this.calcBoard();
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) {
+      this.turn = RED;
+      this.msg = this.myColor() === RED ? TG('红方走') : TG('等红方开局');
+    }
   }
 
   aboutToDisappear(): void {
@@ -162,6 +170,39 @@ export struct GXiangqi {
     console.log('XQTEST check=' + (this.inCheck(BLACK) ? 'PASS' : 'FAIL'));
     this.board = saved;
     this.turn = savedTurn;
+  }
+
+  /** 我执哪色：单机恒红；联机房主红、加入方黑 */
+  private myColor(): number {
+    if (!LanMatch.isActive()) { return RED; }
+    return LanMatch.mySide() === Side.HOST ? RED : BLACK;
+  }
+
+  /** 收到对方走子：from,to */
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.over || d.length < 2) { return; }
+    const parts: string[] = d.split(',');
+    if (parts.length < 2) { return; }
+    const f: number = Number.parseInt(parts[0], 10);
+    const to: number = Number.parseInt(parts[1], 10);
+    if (isNaN(f) || isNaN(to) || f < 0 || f >= W * H || to < 0 || to >= W * H) { return; }
+    this.remoteApplying = true;
+    this.doMove(f, to);
+    this.remoteApplying = false;
+  }
+
+  /** 联机自测：房主收到黑方卒 3 路推进 */
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'xiangqi');
+    this.reset();
+    this.turn = BLACK;
+    this.remoteApplying = true;
+    this.applyRemote('27,36');
+    this.remoteApplying = false;
+    const ok: boolean = this.board[36] === -P && this.turn === RED && this.over === false;
+    LanMatch.end();
+    console.log('XQLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
   }
 
   private reset(): void {
@@ -404,6 +445,9 @@ export struct GXiangqi {
   }
 
   private doMove(from: number, to: number): void {
+    if (LanMatch.isActive() && !this.remoteApplying && this.turn === this.myColor()) {
+      LanMatch.record(String(from) + ',' + String(to));
+    }
     const p: number = this.board[from];
     const cap: number = this.board[to];
     this.board[to] = p;
@@ -430,7 +474,7 @@ export struct GXiangqi {
       this.msg = side === BLACK ? TG('黑方走') : TG('红方走');
     }
     this.scheduleDraw();
-    if (this.turn === BLACK && !this.over) {
+    if (this.turn === BLACK && !this.over && !LanMatch.isActive()) {
       this.timer = setTimeout(() => { this.timer = -1; this.aiMove(); }, AI_DELAY);
     }
   }
@@ -441,8 +485,8 @@ export struct GXiangqi {
     this.scheduleDraw();
     const r: GameResult = {
       gameId: 'xiangqi',
-      solved: redWin,
-      score: redWin ? 300 : 40,
+      solved: LanMatch.isActive() ? (redWin === (this.myColor() === RED)) : redWin,
+      score: (LanMatch.isActive() ? (redWin === (this.myColor() === RED)) : redWin) ? 300 : 40,
       durationMs: Date.now() - this.startedAt
     };
 LanRace.noteDone();
@@ -668,14 +712,14 @@ LanRace.noteDone();
   // ───────────────────── 交互 ─────────────────────
 
   private tap(x: number, y: number): void {
-    if (this.over || this.turn < 0) { return; }
+    if (this.over || this.turn !== this.myColor()) { return; }
     const c: number = this.boardSize * Bp.scale() / 9;
     const ix: number = Math.round((x - c * 0.5) / c);
     const iy: number = Math.round((y - c * 0.5) / c);
     if (!this.inBoard(ix, iy)) { return; }
     const i: number = this.idx(ix, iy);
     const p: number = this.board[i];
-    if (p !== EMPTY && sideOf(p) === RED) {
+    if (p !== EMPTY && sideOf(p) === this.myColor()) {
       this.selected = i;
       this.targets = this.legal(ix, iy);
       this.scheduleDraw();
