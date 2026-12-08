@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 3;
 const CELLS: number = 9;
@@ -51,8 +52,11 @@ export struct GNineHoles {
   aboutToAppear(): void {
     const cap: number = Math.min(Bp.width - 48, Bp.height * 0.5, 380);
     this.cs = Math.max(64, Math.floor((cap - this.off * 2) / N));
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
 
@@ -141,14 +145,42 @@ export struct GNineHoles {
 
   private placement(): boolean { return this.placed[0] < 3 || this.placed[1] < 3; }
 
-  private tap(i: number): void {
+  private canAct(): boolean {
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.hotSeat || this.turn === 1;
+  }
+
+  private myNum(): number { return LanMatch.mySide() === Side.HOST ? 1 : 2; }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 2) { return; }
+    const save: number = this.turn;
+    this.turn = this.myNum() === 1 ? 2 : 1;
+    if (d.charAt(0) === 'p') {
+      this.tap(Number.parseInt(d.substring(1), 10), false);
+    } else if (d.charAt(0) === 'm') {
+      const parts: string[] = d.substring(1).split(',');
+      if (parts.length === 2) {
+        this.sel = Number.parseInt(parts[0], 10);
+        this.tap(Number.parseInt(parts[1], 10), false);
+      }
+    }
+    this.turn = this.myNum();
+    this.draw();
+  }
+
+  private tap(i: number, recordAction: boolean = true): void {
     if (this.over) { return; }
+    if (recordAction && LanMatch.isActive()) {
+      // 走子需要 from,to；这里在选中/落子两个分支分别记录
+    }
     if (this.placement()) {
       if (this.cells[i] !== 0) { return; }
       if (this.placed[this.turn - 1] >= 3) { return; }
       const c: number[] = this.cells.slice();
       c[i] = this.turn;
       this.cells = c;
+      if (recordAction && LanMatch.isActive()) { LanMatch.record('p' + String(i)); }
       const p: number[] = this.placed.slice();
       p[this.turn - 1] = p[this.turn - 1] + 1;
       this.placed = p;
@@ -156,6 +188,8 @@ export struct GNineHoles {
       this.turn = this.turn === 1 ? 2 : 1;
       this.msg = this.placement() ? TG('摆子阶段：先摆 3 枚') : TG('走子：点自己的子，再点相邻空格');
       this.draw();
+      if (LanMatch.isActive()) { this.turn = this.myNum(); this.draw(); return; }
+      if (LanMatch.isActive()) { this.turn = this.myNum(); this.draw(); return; }
       if (!this.hotSeat && this.turn === 2) { this.scheduleAi(); }
       return;
     }
@@ -169,8 +203,10 @@ export struct GNineHoles {
       const c: number[] = this.cells.slice();
       c[this.sel] = 0;
       c[i] = this.turn;
+      const from: number = this.sel;
       this.cells = c;
       this.sel = -1;
+      if (recordAction && LanMatch.isActive()) { LanMatch.record('m' + String(from) + ',' + String(i)); }
       if (this.winOf(c, this.turn)) { this.finish(this.turn); return; }
       this.turn = this.turn === 1 ? 2 : 1;
       this.msg = TG('走子：点自己的子，再点相邻空格');
@@ -301,6 +337,16 @@ export struct GNineHoles {
     this.onFinish(res);
   }
 
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'nine_holes');
+    this.reset();
+    this.applyRemote('p4');
+    const ok: boolean = this.cells[4] === 2 && this.turn === 1;
+    LanMatch.end();
+    console.info('NHLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private runSelfTest(): void {
     this.testing = true;
     this.reset();
@@ -352,7 +398,7 @@ export struct GNineHoles {
         .onReady(() => { this.ready = true; this.draw(); })
         .onTouch((e: TouchEvent) => {
           if (e.type !== TouchType.Down || this.over) { return; }
-          if (!this.hotSeat && this.turn !== 1) { return; }
+          if (!this.canAct()) { return; }
           const x: number = e.touches[0].x;
           const y: number = e.touches[0].y;
           const c: number = Math.floor((x - this.off) / this.cs);
