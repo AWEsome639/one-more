@@ -22,6 +22,7 @@
 import { Lan, LanMsg } from './Lan';
 import { ProgressStore } from './ProgressStore';
 import { Haptics } from './Haptics';
+import { promptAction } from '@kit.ArkUI';
 
 /** 一方 */
 export enum Side {
@@ -39,6 +40,8 @@ export class LanMatch {
   private static turn: Side = Side.HOST;
   /** 本局落子历史（"谁:数据"），用来重开时对齐 */
   private static history: string[] = [];
+  /** 快捷喊话历史（自测与调试用，不参与对局） */
+  static emoteLog: string[] = [];
   /** 收到对方落子时的回调 —— 由游戏注册 */
   private static onRemote: (d: string) => void = () => {};
   /** 本局玩的是哪一款（同步难度要用） */
@@ -99,6 +102,15 @@ export class LanMatch {
     Haptics.tap();
   }
 
+  /** 快捷喊话：发一句预设短语（不进历史，不换手） */
+  static sendEmote(text: string): void {
+    if (!LanMatch.active || text.length === 0) { return; }
+    LanMatch.emoteLog.push('s:' + text);
+    Lan.send({ t: 'emote', d: text });
+    promptAction.showToast({ message: text, duration: 1600 });
+    Haptics.tap();
+  }
+
   /** 收到网络消息时由 Lan 的回调转发进来 */
   static receive(m: LanMsg): void {
     if (!LanMatch.active) {
@@ -121,6 +133,10 @@ export class LanMatch {
       // 对方要重开 —— 双方回到房主先手、清空历史
       LanMatch.history = [];
       LanMatch.turn = Side.HOST;
+    } else if (m.t === 'emote') {
+      LanMatch.emoteLog.push('r:' + m.d);
+      promptAction.showToast({ message: '💬 ' + m.d, duration: 1800 });
+      Haptics.tap();
     } else if (m.t === 'bye') {
       LanMatch.end();
     }

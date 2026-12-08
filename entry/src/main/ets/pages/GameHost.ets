@@ -427,6 +427,7 @@ import { GWordSurge } from '../games/GWordSurge';
 import { GWordWheel } from '../games/GWordWheel';
 import { GWordle } from '../games/GWordle';
 import { GYajilin } from '../games/GYajilin';
+import { LanMatch } from '../core/LanMatch';
 
 @Entry
 @Component
@@ -4046,6 +4047,25 @@ struct GameHost {
         .width('100%').height('100%')
       }
 
+      if (LanMatch.isActive()) {
+        Row({ space: Space.xs }) {
+          Button(this.t('好棋', 'Nice move'))
+            .fontSize(FontSize.xs).height(32).layoutWeight(1)
+            .backgroundColor(Skin.altBg(this.theme().surfaceAlt)).fontColor(this.theme().ink)
+            .borderWidth(1).borderColor(Skin.def().line)
+            .onClick(() => LanMatch.sendEmote(this.t('好棋', 'Nice move')))
+          Button(this.t('承让', 'Good game'))
+            .fontSize(FontSize.xs).height(32).layoutWeight(1)
+            .backgroundColor(Skin.altBg(this.theme().surfaceAlt)).fontColor(this.theme().ink)
+            .borderWidth(1).borderColor(Skin.def().line)
+            .onClick(() => LanMatch.sendEmote(this.t('承让', 'Good game')))
+          Button(this.t('快点', 'Hurry'))
+            .fontSize(FontSize.xs).height(32).layoutWeight(1)
+            .backgroundColor(Skin.altBg(this.theme().surfaceAlt)).fontColor(this.theme().ink)
+            .borderWidth(1).borderColor(Skin.def().line)
+            .onClick(() => LanMatch.sendEmote(this.t('快点', 'Hurry')))
+        }.width('100%').padding({ left: Space.md, right: Space.md, bottom: Space.xs })
+      }
 
     }
     .width('100%')

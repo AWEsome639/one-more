@@ -277,8 +277,17 @@ export struct GYavalath {
     this.reset();
     this.applyRemote('y0');
     const ok: boolean = this.cells[0] === 2 && this.turn === 1;
+    let emoteOk: boolean = false;
+    try {
+      LanMatch.receive({ t: 'emote', d: '好棋' });
+      LanMatch.sendEmote('好棋');
+      emoteOk = LanMatch.emoteLog.indexOf('r:好棋') >= 0 && LanMatch.emoteLog.indexOf('s:好棋') >= 0;
+    } catch (err) {
+      emoteOk = false;
+    }
     LanMatch.end();
     console.info('YAVLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    console.info('YAVEMOTETEST self=' + (emoteOk ? 'PASS' : 'FAIL'));
     this.reset();
   }
 
