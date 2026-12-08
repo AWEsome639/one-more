@@ -16,6 +16,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { LanMatch, Side } from '../core/LanMatch';
 
 class SowResult {
   pits: number[] = [];
@@ -56,8 +57,11 @@ export struct GOware {
   aboutToAppear(): void {
     const cap: number = Math.min(Bp.width - 44, Bp.height * 0.4, 420);
     this.cs = Math.max(42, Math.floor((cap - this.off * 2) / HALF));
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
 
@@ -187,9 +191,28 @@ export struct GOware {
     return out;
   }
 
-  private play(i: number): void {
+  private canAct(): boolean {
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.hotSeat || this.turn === 1;
+  }
+
+  private myNum(): number { return LanMatch.mySide() === Side.HOST ? 1 : 2; }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 2 || d.charAt(0) !== 's') { return; }
+    const i: number = Number.parseInt(d.substring(1), 10);
+    if (i < 0 || i >= PITS || this.pits[i] <= 0) { return; }
+    const save: number = this.turn;
+    this.turn = this.myNum() === 1 ? 2 : 1;
+    this.play(i, false);
+    this.turn = this.myNum();
+    this.draw();
+  }
+
+  private play(i: number, recordAction: boolean = true): void {
     if (this.over) { return; }
     if (this.legalMoves(this.turn).indexOf(i) < 0) { return; }
+    if (recordAction && LanMatch.isActive()) { LanMatch.record('s' + String(i)); }
     const before: number[] = this.captured.slice();
     const res = this.sow(i);
     this.pits = res.pits;
@@ -202,8 +225,9 @@ export struct GOware {
     this.turn = this.turn === 1 ? 2 : 1;
     if (this.sideTotal(this.turn) === 0) { this.finish(); return; }
     this.msg = this.turn === 1 ? TG('暖色：点自己一侧的坑播种') : TG('冷色：点自己一侧的坑播种');
+    if (LanMatch.isActive()) { this.turn = this.myNum(); }
     this.draw();
-    if (!this.hotSeat && this.turn === 2) { this.scheduleAi(); }
+    if (!this.hotSeat && this.turn === 2 && !LanMatch.isActive()) { this.scheduleAi(); }
   }
 
   private scheduleAi(): void {
@@ -281,6 +305,16 @@ export struct GOware {
     this.onFinish(res);
   }
 
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'oware');
+    this.reset();
+    this.applyRemote('s0');
+    const ok: boolean = this.pits[1] === 5 && this.pits[2] === 5 && this.turn === 1;
+    LanMatch.end();
+    console.info('OWLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private runSelfTest(): void {
     this.testing = true;
     // 1) 播种：从 6 号坑 4 颗 ⇒ 7,8,9,10 各 +1
@@ -346,7 +380,7 @@ export struct GOware {
         .onReady(() => { this.ready = true; this.draw(); })
         .onTouch((e: TouchEvent) => {
           if (e.type !== TouchType.Down || this.over) { return; }
-          if (!this.hotSeat && this.turn !== 1) { return; }
+          if (!this.canAct()) { return; }
           const x: number = e.touches[0].x;
           const y: number = e.touches[0].y;
           const col: number = Math.floor((x - this.off) / this.cs);
