@@ -46,7 +46,8 @@ const LAN_GAMES: string[] = [
   'y_game',               // Y 棋（2026-12-09：y 点号）
   'dominoes',             // 多米诺（2026-12-09：d 牌 / x 摸牌 / p 停手）
   'chess',                // 国际象棋（2026-12-09：f,t,promo,flag）
-  'xiangqi'               // 中国象棋（2026-12-09：from,to）
+  'xiangqi',              // 中国象棋（2026-12-09：from,to）
+  'draughts'              // 国际跳棋（2026-12-09：from|tos|caps）
 ];
 
 @Entry

@@ -17,6 +17,7 @@ import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const W: number = 10;
 const H: number = 10;
@@ -44,6 +45,7 @@ export struct GDraughts {
 
   @State private board: number[] = [];
   @State private turn: number = WHITE;
+  private remoteApplying: boolean = false;
   @State private selected: number = -1;
   @State private targets: number[] = [];
   @State private msg: string = '';
@@ -57,9 +59,15 @@ export struct GDraughts {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.boardSize = this.calcBoard();
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) {
+      this.turn = WHITE;
+      this.msg = this.myColor() === WHITE ? TG('白方走') : TG('等白方开局');
+    }
   }
 
   aboutToDisappear(): void {
@@ -214,6 +222,9 @@ export struct GDraughts {
   }
 
   private applyMove(mv: DMove): void {
+    if (LanMatch.isActive() && !this.remoteApplying && this.turn === this.myColor()) {
+      LanMatch.record(this.encode(mv));
+    }
     let piece: number = this.board[mv.from];
     this.board[mv.from] = EMPTY;
     for (let k = 0; k < mv.tos.length; k++) {
@@ -234,14 +245,14 @@ export struct GDraughts {
     if (ms.length === 0) { this.endGame(this.turn === BLACK); return; }
     this.msg = this.turn > 0 ? TG('白方走') : TG('黑方走');
     this.scheduleDraw();
-    if (this.turn === BLACK) {
+    if (this.turn === BLACK && !LanMatch.isActive()) {
       this.timer = setTimeout(() => { this.timer = -1; this.aiMove(); }, 800);
     }
   }
 
   private endGame(whiteWin: boolean): void {
     this.over = true;
-    this.msg = whiteWin ? TG('你赢了') : TG('你输了');
+    this.msg = (LanMatch.isActive() ? (whiteWin === (this.myColor() === WHITE)) : whiteWin) ? TG('你赢了') : TG('你输了');
     this.scheduleDraw();
     const r: GameResult = {
       gameId: 'draughts', solved: whiteWin, score: whiteWin ? 340 : 30,
@@ -346,17 +357,59 @@ LanRace.noteDone();
     this.applyMove(best);
   }
 
+  /** 我执哪色：单机恒白；联机房主白、加入方黑 */
+  private myColor(): number {
+    if (!LanMatch.isActive()) { return WHITE; }
+    return LanMatch.mySide() === Side.HOST ? WHITE : BLACK;
+  }
+
+  private encode(mv: DMove): string {
+    return String(mv.from) + '|' + mv.tos.join(',') + '|' + mv.caps.join(',');
+  }
+
+  /** 收到对方走子：from|tos|caps */
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.over || d.length < 3) { return; }
+    const seg: string[] = d.split('|');
+    if (seg.length < 3) { return; }
+    const f: number = Number.parseInt(seg[0], 10);
+    const tos: number[] = seg[1].length > 0 ? seg[1].split(',').map((s: string) => Number.parseInt(s, 10)) : [];
+    const caps: number[] = seg[2].length > 0 ? seg[2].split(',').map((s: string) => Number.parseInt(s, 10)) : [];
+    if (isNaN(f) || tos.length === 0) { return; }
+    this.remoteApplying = true;
+    this.applyMove({ from: f, tos: tos, caps: caps });
+    this.remoteApplying = false;
+  }
+
+  /** 联机自测：房主收到黑方一手 */
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'draughts');
+    this.reset();
+    this.turn = BLACK;
+    const ms: DMove[] = this.legalMoves(BLACK);
+    let ok: boolean = ms.length > 0;
+    if (ok) {
+      this.remoteApplying = true;
+      this.applyRemote(this.encode(ms[0]));
+      this.remoteApplying = false;
+      ok = this.turn === WHITE && this.over === false;
+    }
+    LanMatch.end();
+    console.log('DRLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private tap(x: number, y: number): void {
-    if (this.over || this.turn !== 1) { return; }
+    if (this.over || this.turn !== this.myColor()) { return; }
     const c: number = this.boardSize / 10;
     const ix: number = Math.floor(x / c);
     const iy: number = Math.floor(y / c);
     if (ix < 0 || ix >= W || iy < 0 || iy >= H) { return; }
     const i: number = this.idx(ix, iy);
     const p: number = this.board[i];
-    if (p > 0) {
+    if (sideOf(p) === this.myColor()) {
       this.selected = i;
-      const all: DMove[] = this.legalMoves(1);
+      const all: DMove[] = this.legalMoves(this.myColor());
       const ts: number[] = [];
       for (let k = 0; k < all.length; k++) {
         if (all[k].from === i && ts.indexOf(all[k].tos[0]) < 0) { ts.push(all[k].tos[0]); }
@@ -366,7 +419,7 @@ LanRace.noteDone();
       return;
     }
     if (this.selected < 0) { return; }
-    const all: DMove[] = this.legalMoves(1);
+    const all: DMove[] = this.legalMoves(this.myColor());
     let best: DMove | undefined = undefined;
     for (let k = 0; k < all.length; k++) {
       if (all[k].from === this.selected && all[k].tos[0] === i) {
