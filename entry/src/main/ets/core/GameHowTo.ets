@@ -4129,27 +4129,6 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre in fila vincono una griglia piccola; tre griglie in fila vincono la partita'
     ]
   },
-  'sliding_puzzle': {
-    zh: [
-      '4×4 盘，15 个数字块和 1 个空格；点与空格上下左右相邻的数字块即可滑动',
-      '打乱由「从完成态随机走若干步」生成，所以每一局都一定有解',
-      '把 1–15 按顺序排好、空格留在右下角即过关'
-    ],
-    en: [
-      'A 4×4 tray with 15 numbered tiles and one gap; tap a tile next to the gap to slide it',
-      'Shuffles are made by walking randomly from the solved state, so every puzzle is solvable',
-      'Arrange 1–15 in order with the gap at the bottom right to clear it'
-    ],
-    ko: ['4×4 보드, 15개의 숫자 블록과 1개의 빈칸; 빈칸과 상하좌우로 인접한 숫자 블록을 누르면 슬라이드됩니다.', '셔플은 \'완성 상태에서 무작위로 여러 번 이동\'하여 생성되므로, 모든 게임은 반드시 해결 가능합니다.', '1부터 15까지 순서대로 정렬하고 빈칸을 오른쪽 아래에 두면 클리어입니다.'],
-    es: ['Tablero de 4×4, 15 fichas numeradas y 1 espacio vacío; toca una ficha adyacente al espacio (arriba, abajo, izquierda o derecha) para deslizarla', 'El desorden se genera moviendo aleatoriamente varios pasos desde el estado resuelto, por lo que cada partida siempre tiene solución', 'Ordena los números del 1 al 15 y deja el espacio vacío en la esquina inferior derecha para ganar'],
-    de: ['4×4-Brett, 15 Zahlensteine und 1 Leerfeld; Tippe auf einen Zahlenstein, der oben, unten, links oder rechts neben dem Leerfeld liegt, um ihn zu verschieben', 'Das Mischen wird erzeugt, indem man vom gelösten Zustand aus zufällig einige Schritte geht, daher ist jedes Spiel garantiert lösbar', 'Ordne die Zahlen 1–15 der Reihe nach an und lasse das Leerfeld unten rechts – dann ist das Level geschafft'],
-    fr: ['Plateau 4×4, 15 tuiles numérotées et 1 case vide ; touchez une tuile adjacente à la case vide (haut, bas, gauche, droite) pour la faire glisser', 'Le mélange est généré en effectuant un nombre aléatoire de mouvements depuis l\'état résolu, donc chaque partie est toujours résoluble', 'Réorganisez les nombres de 1 à 15 dans l\'ordre, en laissant la case vide en bas à droite, pour gagner'],
-    pt: ['Tabuleiro 4×4, 15 blocos numerados e 1 espaço vazio; toque em um bloco adjacente ao espaço (cima, baixo, esquerda ou direita) para deslizá-lo', 'A mistura é gerada por \'vários movimentos aleatórios a partir do estado completo\', então cada partida sempre tem solução', 'Organize os números de 1 a 15 em ordem, deixando o espaço vazio no canto inferior direito para vencer'],
-    it: ['Tabellone 4×4, 15 tessere numerate e 1 spazio vuoto; tocca una tessera adiacente allo spazio in alto, in basso, a sinistra o a destra per farla scorrere', 'Il mescolamento è generato da una serie di mosse casuali a partire dalla configurazione risolta, quindi ogni partita è sempre risolvibile', 'Disponi i numeri da 1 a 15 in ordine, lasciando lo spazio vuoto in basso a destra, per superare il livello'],
-    ar: ['4×4 لوحة، 15 قطعة أرقام وفراغ واحد؛ اضغط على القطعة المجاورة للفراغ من الأعلى أو الأسفل أو اليمين أو اليسار لتحريكها', 'الخلط يتم بتوليده من «اتخاذ عدة خطوات عشوائية من الحالة المكتملة»، لذا فإن كل جولة لها حل بالتأكيد', 'رتب الأرقام من 1 إلى 15 بالترتيب مع ترك الفراغ في الزاوية السفلية اليمنى لاجتياز المرحلة'],
-    nl: ['4×4 bord, 15 genummerde blokjes en 1 lege plek; tik op een blokje dat boven, onder, links of rechts naast de lege plek ligt om het te verschuiven', 'Het door elkaar halen wordt gegenereerd door \'willekeurig een aantal zetten vanuit de opgeloste toestand\', dus elke ronde is gegarandeerd oplosbaar', 'Rangschik 1–15 in de juiste volgorde en laat de lege plek rechtsonder achter om te winnen'],
-    pl: ['4×4 plansza, 15 klocków z liczbami i 1 puste pole; kliknij klocek sąsiadujący z pustym polem w górę, w dół, w lewo lub w prawo, aby go przesunąć', 'Losowanie powstaje przez wykonanie losowej liczby ruchów od stanu ułożonego, więc każda partia ma rozwiązanie', 'Ułóż liczby 1–15 w kolejności, pozostawiając puste pole w prawym dolnym rogu, aby ukończyć grę'],
-  },
   'battleship': {
     zh: [
       '10×10 海图；双方各 5 艘舰：5 / 4 / 3 / 3 / 2 格，横竖放、互不重叠',
