@@ -352,7 +352,7 @@ export struct GDominoes {
 
       Text(TG('接上任意一端；先出完或封盘点数少者胜'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
-        .textAlign(TextAlign.Center).maxLines(2)
+        .textAlign(TextAlign.Center).maxLines(3)
         .padding({ left: Space.md, right: Space.md })
     }
     .width('100%')
