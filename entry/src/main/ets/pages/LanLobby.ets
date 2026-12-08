@@ -212,7 +212,7 @@ struct LanLobby {
           Text(this.raceMode ? TG('竞速模式') : TG('回合制对战'))
             .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme().ink)
           Text(this.raceMode
-            ? TG('同一款游戏一起开，谁先完成谁赢；370 款全都能比')
+            ? TG('同一款游戏一起开，谁先完成谁赢；392 款全都能比')
             : TG('棋类与策略，同一 Wi-Fi 轮流下'))
             .fontSize(FontSize.micro).fontColor(this.theme().inkFaint)
         }

@@ -396,13 +396,13 @@ LanRace.noteDone();
       Row({ space: Space.lg }) {
         Column({ space: 2 }) {
           Text(TG('左端')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
-          Text(this.ends[0] < 0 ? '—' : String(this.ends[0]))
+          Text(this.ends[0] < 0 ? '·' : String(this.ends[0]))
             .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.amber)
             .scale({ x: this.endPulse, y: this.endPulse })
         }
         Column({ space: 2 }) {
           Text(TG('右端')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
-          Text(this.ends[1] < 0 ? '—' : String(this.ends[1]))
+          Text(this.ends[1] < 0 ? '·' : String(this.ends[1]))
             .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.amber)
             .scale({ x: this.endPulse, y: this.endPulse })
         }
