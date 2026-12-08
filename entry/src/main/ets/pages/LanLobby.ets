@@ -44,7 +44,8 @@ const LAN_GAMES: string[] = [
   'oware',                // 奥瓦雷（2026-12-09：s 坑号）
   'alquerque',            // 阿尔克克（2026-12-09：a 起点,终点）
   'y_game',               // Y 棋（2026-12-09：y 点号）
-  'dominoes'              // 多米诺（2026-12-09：d 牌 / x 摸牌 / p 停手）
+  'dominoes',             // 多米诺（2026-12-09：d 牌 / x 摸牌 / p 停手）
+  'chess'                 // 国际象棋（2026-12-09：f,t,promo,flag）
 ];
 
 @Entry

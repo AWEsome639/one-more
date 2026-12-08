@@ -21,6 +21,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const MATE_CHESS: number = 100000;
 
@@ -74,6 +75,7 @@ export struct GChess {
   @State private promoTo: number = -1;
   @State private lastFrom: number = -1;
   @State private lastTo: number = -1;
+  private remoteApplying: boolean = false;
 
   private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
   private ready: boolean = false;
@@ -89,9 +91,15 @@ export struct GChess {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.boardSize = this.calcBoard();
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) {
+      this.turn = WHITE;
+      this.msg = this.myColor() === WHITE ? TG('白方走') : TG('等白方开局');
+    }
   }
 
   aboutToDisappear(): void {
@@ -107,6 +115,41 @@ export struct GChess {
     const h: number = Bp.height - 340;
     const s: number = Math.min(w, h);
     return s > 200 ? s : 200;
+  }
+
+  /** 我执哪色：单机恒白；联机房主白、加入方黑 */
+  private myColor(): number {
+    if (!LanMatch.isActive()) { return WHITE; }
+    return LanMatch.mySide() === Side.HOST ? WHITE : BLACK;
+  }
+
+  /** 收到对方走子：f,t,promo,flag */
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.over || d.length < 2) { return; }
+    const parts: string[] = d.split(',');
+    if (parts.length < 2) { return; }
+    const f: number = Number.parseInt(parts[0], 10);
+    const to: number = Number.parseInt(parts[1], 10);
+    const promo: number = parts.length > 2 ? Number.parseInt(parts[2], 10) : 0;
+    const flag: number = parts.length > 3 ? Number.parseInt(parts[3], 10) : 0;
+    if (isNaN(f) || isNaN(to) || f < 0 || f > 63 || to < 0 || to > 63) { return; }
+    this.remoteApplying = true;
+    this.doMove({ from: f, to: to, promo: promo, flag: flag });
+    this.remoteApplying = false;
+  }
+
+  /** 联机自测：房主收到黑方（对方）走子 */
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'chess');
+    this.reset();
+    this.turn = BLACK;          // 联机：房主执白，收到的是黑方走子
+    this.remoteApplying = true;
+    this.applyRemote('12,28,0,0');
+    this.remoteApplying = false;
+    const ok: boolean = this.board[28] === -P && this.turn === WHITE && this.over === false;
+    LanMatch.end();
+    console.log('CHESSLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
   }
 
   /** 纯规则自测：结果打 hilog（前缀 CHESSTEST） */
@@ -561,6 +604,9 @@ export struct GChess {
 
   /** 执行一步（含吃子/易位/过路兵/升变），并推进回合 */
   private doMove(mv: CMove): void {
+    if (LanMatch.isActive() && !this.remoteApplying && this.turn === this.myColor()) {
+      LanMatch.record(mv.from + ',' + mv.to + ',' + mv.promo + ',' + mv.flag);
+    }
     this.plies++;
     const p: number = this.board[mv.from];
     const cap: number = this.board[mv.to];
@@ -620,7 +666,7 @@ export struct GChess {
     this.msg = this.turn > 0 ? TG('白方走') : TG('黑方走');
     if (this.inCheck(this.turn)) { this.msg = TG('将军！'); }
     this.scheduleDraw();
-    if (this.turn < 0) {
+    if (this.turn < 0 && !LanMatch.isActive()) {
       this.timer = setTimeout(() => { this.timer = -1; this.aiMove(); }, 900);
     }
   }
@@ -631,8 +677,8 @@ export struct GChess {
     this.scheduleDraw();
     const r: GameResult = {
       gameId: 'chess',
-      solved: whiteWin,
-      score: whiteWin ? 350 : 40,
+      solved: LanMatch.isActive() ? (whiteWin === (this.myColor() === WHITE)) : whiteWin,
+      score: (LanMatch.isActive() ? (whiteWin === (this.myColor() === WHITE)) : whiteWin) ? 350 : 40,
       durationMs: Date.now() - this.startedAt
     };
 LanRace.noteDone();
@@ -861,14 +907,14 @@ LanRace.noteDone();
   // ───────────────────── 交互 ─────────────────────
 
   private tap(x: number, y: number): void {
-    if (this.over || this.turn !== WHITE || this.promoOpen) { return; }
+    if (this.over || this.turn !== this.myColor() || this.promoOpen) { return; }
     const c: number = this.boardSize * Bp.scale() / 8;
     const ix: number = Math.floor(x / c);
     const iy: number = Math.floor(y / c);
     if (ix < 0 || ix >= 8 || iy < 0 || iy >= 8) { return; }
     const i: number = this.idx(ix, iy);
     const p: number = this.board[i];
-    if (p !== EMPTY && sideOf(p) === WHITE) {
+    if (p !== EMPTY && sideOf(p) === this.myColor()) {
       this.selected = i;
       const ms: CMove[] = this.legalMoves(i);
       const ts: number[] = [];
