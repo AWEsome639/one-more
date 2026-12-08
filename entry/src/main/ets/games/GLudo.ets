@@ -20,6 +20,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 /** 52 格环形跑道（顺时针） */
 const TRACK: number[][] = [
@@ -74,7 +75,8 @@ export struct GLudo {
   @State private planes: number[] = [];
   @State private turn: number = 0;
   @State private dice: number = 0;
-  @State private phase: number = 0;          // 0 待掷 / 1 选择飞机 / 2 等待中 / 3 结束
+  @State private phase: number = 0;
+  private remoteApplying: boolean = false;          // 0 待掷 / 1 选择飞机 / 2 等待中 / 3 结束
   @State private movable: number[] = [];
   @State private msg: string = '';
   @State private ranks: number[] = [];
@@ -91,8 +93,10 @@ export struct GLudo {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.boardSize = this.calcBoard();
-    this.startGame(this.seatCount);
+    this.startGame(2);
+    this.runLanTest();
   }
 
   aboutToDisappear(): void {
@@ -138,7 +142,7 @@ export struct GLudo {
     this.startedAt = Date.now();
     this.msg = TG('掷骰子开始') + ' · P1';
     this.scheduleDraw();
-    if (this.turn !== 0 || this.autoAll) { this.scheduleAi(); }
+    if (this.turn !== this.mySeat() && !LanMatch.isActive()) { this.scheduleAi(); }
   }
 
   /** 这一方是否已全部到家 */
@@ -204,6 +208,7 @@ export struct GLudo {
 
   private roll(): void {
     if (!this.started || this.phase !== 0 || this.done(this.turn)) { return; }
+    if (this.turn !== this.mySeat()) { return; }
     Haptics.tap();
     const d: number = 1 + Math.floor(Math.random() * 6);
     this.dice = d;
@@ -223,7 +228,7 @@ export struct GLudo {
       this.later(() => { this.applyMove(seat, moves[0], d); }, 950);
       return;
     }
-    if (seat === 0 && !this.autoAll) {
+    if (seat === this.mySeat() && !this.autoAll) {
       this.movable = moves;
       this.phase = 1;
       this.msg = TG('选一架飞机');
@@ -245,12 +250,14 @@ export struct GLudo {
 
   private scheduleAi(): void {
     if (this.phase === 3 || this.done(this.turn)) { return; }
-    if (this.turn === 0 && !this.autoAll) { return; }
+    if (this.turn === this.mySeat() && !this.autoAll) { return; }
+    if (LanMatch.isActive()) { return; }
     this.later(() => { this.roll(); }, 1200);
   }
 
   private applyMove(seat: number, idx: number, d: number): void {
     if (seat !== this.turn) { return; }
+    if (LanMatch.isActive() && !this.remoteApplying) { LanMatch.record(String(idx) + ',' + String(d)); }
     const key: number = seat * 4 + idx;
     const p: number = this.planes[key];
     const target: number = p < 0 ? 0 : p + d;
@@ -300,7 +307,7 @@ export struct GLudo {
     }
     this.dice = 0;
     this.phase = 0;
-    this.msg = this.turn === 0 ? TG('轮到你了 · 掷骰子') : TG('P{n} 掷骰子').replace('{n}', String(this.turn + 1));
+    this.msg = this.turn === this.mySeat() ? TG('轮到你了 · 掷骰子') : TG('等对方掷骰子');
     this.scheduleDraw();
     if (this.turn !== 0 || this.autoAll) { this.scheduleAi(); }
   }
@@ -324,7 +331,7 @@ export struct GLudo {
     this.phase = 3;
     this.msg = TG('游戏结束');
     this.scheduleDraw();
-    const wins: boolean = this.ranks.length > 0 && this.ranks[0] === 0;
+    const wins: boolean = this.ranks.length > 0 && this.ranks[0] === this.mySeat();
     const r: GameResult = {
       gameId: 'ludo',
       solved: wins,
@@ -435,17 +442,52 @@ LanRace.noteDone();
   }
 
   /** 玩家点棋盘：点到自己的可动飞机就移动 */
+  /** 我的座位：单机 0；联机房主 0、加入方 1 */
+  private mySeat(): number {
+    if (!LanMatch.isActive()) { return 0; }
+    return LanMatch.mySide() === Side.HOST ? 0 : 1;
+  }
+
+  /** 收到对方：idx,dice */
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.phase === 3 || d.length < 3) { return; }
+    const seg: string[] = d.split(',');
+    if (seg.length < 2) { return; }
+    const idx: number = Number.parseInt(seg[0], 10);
+    const dv: number = Number.parseInt(seg[1], 10);
+    if (isNaN(idx) || isNaN(dv)) { return; }
+    const opp: number = 1 - this.mySeat();
+    if (this.turn !== opp) { return; }
+    this.dice = dv;
+    this.remoteApplying = true;
+    this.applyMove(opp, idx, dv);
+    this.remoteApplying = false;
+  }
+
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'ludo');
+    this.startGame(2);
+    this.turn = 1;
+    this.remoteApplying = true;
+    this.applyRemote('0,6');
+    this.remoteApplying = false;
+    const ok: boolean = this.planes[4] === 0;
+    LanMatch.end();
+    console.log('LDLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.startGame(2);
+  }
+
   private tapBoard(x: number, y: number): void {
-    if (this.phase !== 1 || this.turn !== 0) { return; }
+    if (this.phase !== 1 || this.turn !== this.mySeat()) { return; }
     const cell: number = this.boardSize * Bp.scale() / 15;
     const col: number = Math.floor(x / cell);
     const row: number = Math.floor(y / cell);
     for (let k = 0; k < this.movable.length; k++) {
       const i: number = this.movable[k];
       const p: number = this.planes[i];
-      const pxy: number[] = p < 0 ? BASE[0][i] : this.cellOf(0, p);
+      const pxy: number[] = p < 0 ? BASE[this.mySeat()][i] : this.cellOf(this.mySeat(), p);
       if (pxy[0] === col && pxy[1] === row) {
-        this.applyMove(0, i, this.dice);
+        this.applyMove(this.mySeat(), i, this.dice);
         return;
       }
     }
@@ -667,11 +709,11 @@ LanRace.noteDone();
         .borderRadius(Radius.full)
         .height(46)
         .width('100%')
-        .enabled(this.started && this.phase === 0 && this.turn === 0)
-        .opacity(this.started && this.phase === 0 && this.turn === 0 ? 1 : 0.5)
+        .enabled(this.started && this.phase === 0 && this.turn === this.mySeat())
+        .opacity(this.started && this.phase === 0 && this.turn === this.mySeat() ? 1 : 0.5)
         .onClick(() => { this.roll(); })
 
-      Text(this.turn === 0 ? TG('你是红色 · 掷 6 起飞') : TG('AI 行动中…'))
+      Text(this.turn === this.mySeat() ? TG('掷 6 起飞') : TG('等对方行动…'))
         .fontSize(FontSize.xxs)
         .fontColor(this.theme.inkFaint)
         .width('100%')

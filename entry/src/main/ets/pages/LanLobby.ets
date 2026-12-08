@@ -52,7 +52,8 @@ const LAN_GAMES: string[] = [
   'nine_morris',          // 九子棋（2026-12-09：p/m/r 动作）
   'pentago',              // 推转五子（2026-12-09：p/r 两步）
   'chinese_checkers',     // 中国跳棋（2026-12-09：from,to）
-  'haul'                  // 搬山（2026-12-09：动作串）
+  'haul',                 // 搬山（2026-12-09：动作串）
+  'ludo'                  // 飞行棋（2026-12-09：idx,dice）
 ];
 
 @Entry
