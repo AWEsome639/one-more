@@ -341,7 +341,7 @@ export struct GDominoes {
   private runLanTest(): void {
     LanMatch.begin(true, (_d: string) => {}, 'dominoes');
     this.reset();
-    this.aiHand = [6];
+    this.aiHand = [6, 8];
     this.hand = [1, 2, 3, 4, 5, 7];
     this.ends = [-1, -1];
     this.boarded = 0;

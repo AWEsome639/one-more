@@ -11,6 +11,7 @@
  * 拾海 2026-10-10（本页 2026-10-13 加转场）
  */
 
+import { router } from '@kit.ArkUI';
 import { TG } from '../core/GameI18n';
 import { LanSelfTest } from '../core/LanRoom';
 import { Ambient } from '../core/Ambient';
@@ -212,6 +213,14 @@ struct Index {
     //   ① ProgressStore.init() 是异步的（要等它把 pref 句柄拿到）
     //   ② AlertDialog.show() 不能在 aboutToAppear 里立刻调（页面还没建好 ⇒ 静默失败）
     //   ⇒ 延迟 800ms 再弹
+    // ★ 2026-12-09：调试直达（`--ps gameId xxx`）——延迟到路由可用后进游戏页，然后清标记
+    setTimeout(() => {
+      const gid: string = AppStorage.get<string>('bootGameId') ?? '';
+      if (gid.length > 0) {
+        AppStorage.setOrCreate<string>('bootGameId', '');
+        router.pushUrl({ url: 'pages/GameHost', params: { id: gid } });
+      }
+    }, 700);
     setTimeout(() => { this.maybeShowPrivacy(); }, 800);
     // ★★★ 2026-10-29 真机抓到的**真因**：showWelcome 从来没有被设成 true
     //   （之前那段触发代码根本没进文件）⇒ 欢迎卡永远不出现。

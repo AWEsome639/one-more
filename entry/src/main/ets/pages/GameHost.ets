@@ -1432,7 +1432,26 @@ struct GameHost {
           bottom: this.tinyScreen() ? Space.xs : Space.md
         })
 
-        // ── 游戏区（直接内联，不走 @Builder）──
+        if (this.showFirstTip) {
+        Row({ space: Space.sm }) {
+          Text(this.t('第一次玩？先看「第一步」', 'First time? Check the first step'))
+            .fontSize(FontSize.xs).fontColor(this.theme().ink)
+            .layoutWeight(1).maxLines(2)
+          Text(this.t('去看看', 'Show me'))
+            .fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+            .fontColor(Accent.inkOn(this.accentColor()))
+            .padding({ left: 10, right: 10, top: 6, bottom: 6 })
+            .backgroundColor(this.accentColor()).borderRadius(Radius.full)
+        }
+        .width('100%')
+        .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+        .onClick(() => {
+          this.showFirstTip = false;
+          router.pushUrl({ url: 'pages/GuidePage', params: { id: this.gameId } });
+        })
+      }
+
+      // ── 游戏区（直接内联，不走 @Builder）──
         Column() {
           if (this.gameId === 'g2048') {
             if (this.diffTick % 2 === 0) {
@@ -3747,6 +3766,26 @@ struct GameHost {
       //   ⚠️ 系统 locale 是阿语时 ArkUI 会自动镜像；这一行补的是「**系统非阿语、app 内切阿语**」。
       .direction(I18n.isRTL() ? Direction.Rtl : Direction.Ltr)
 
+      if (LanMatch.isActive()) {
+        Row({ space: Space.xs }) {
+          Button(this.t('好棋', 'Nice move'))
+            .fontSize(FontSize.xs).height(32).layoutWeight(1)
+            .backgroundColor(Skin.altBg(this.theme().surfaceAlt)).fontColor(this.theme().ink)
+            .borderWidth(1).borderColor(Skin.def().line)
+            .onClick(() => LanMatch.sendEmote(this.t('好棋', 'Nice move')))
+          Button(this.t('承让', 'Good game'))
+            .fontSize(FontSize.xs).height(32).layoutWeight(1)
+            .backgroundColor(Skin.altBg(this.theme().surfaceAlt)).fontColor(this.theme().ink)
+            .borderWidth(1).borderColor(Skin.def().line)
+            .onClick(() => LanMatch.sendEmote(this.t('承让', 'Good game')))
+          Button(this.t('快点', 'Hurry'))
+            .fontSize(FontSize.xs).height(32).layoutWeight(1)
+            .backgroundColor(Skin.altBg(this.theme().surfaceAlt)).fontColor(this.theme().ink)
+            .borderWidth(1).borderColor(Skin.def().line)
+            .onClick(() => LanMatch.sendEmote(this.t('快点', 'Hurry')))
+        }.width('100%').padding({ left: Space.md, right: Space.md, bottom: Space.xs })
+      }
+
       // ── 结算弹窗 ──
       if (this.showResult) {
         // ★★★ 2026-11-03（第 892 轮）**结算弹窗第三次踩同一块地板**：
@@ -4062,44 +4101,7 @@ struct GameHost {
         .width('100%').height('100%')
       }
 
-      if (this.showFirstTip) {
-        Row({ space: Space.sm }) {
-          Text(this.t('第一次玩？先看「第一步」', 'First time? Check the first step'))
-            .fontSize(FontSize.xs).fontColor(this.theme().ink)
-            .layoutWeight(1).maxLines(2)
-          Text(this.t('去看看', 'Show me'))
-            .fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
-            .fontColor(Accent.inkOn(this.accentColor()))
-            .padding({ left: 10, right: 10, top: 6, bottom: 6 })
-            .backgroundColor(this.accentColor()).borderRadius(Radius.full)
-        }
-        .width('100%')
-        .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
-        .onClick(() => {
-          this.showFirstTip = false;
-          router.pushUrl({ url: 'pages/GuidePage', params: { id: this.gameId } });
-        })
-      }
 
-      if (LanMatch.isActive()) {
-        Row({ space: Space.xs }) {
-          Button(this.t('好棋', 'Nice move'))
-            .fontSize(FontSize.xs).height(32).layoutWeight(1)
-            .backgroundColor(Skin.altBg(this.theme().surfaceAlt)).fontColor(this.theme().ink)
-            .borderWidth(1).borderColor(Skin.def().line)
-            .onClick(() => LanMatch.sendEmote(this.t('好棋', 'Nice move')))
-          Button(this.t('承让', 'Good game'))
-            .fontSize(FontSize.xs).height(32).layoutWeight(1)
-            .backgroundColor(Skin.altBg(this.theme().surfaceAlt)).fontColor(this.theme().ink)
-            .borderWidth(1).borderColor(Skin.def().line)
-            .onClick(() => LanMatch.sendEmote(this.t('承让', 'Good game')))
-          Button(this.t('快点', 'Hurry'))
-            .fontSize(FontSize.xs).height(32).layoutWeight(1)
-            .backgroundColor(Skin.altBg(this.theme().surfaceAlt)).fontColor(this.theme().ink)
-            .borderWidth(1).borderColor(Skin.def().line)
-            .onClick(() => LanMatch.sendEmote(this.t('快点', 'Hurry')))
-        }.width('100%').padding({ left: Space.md, right: Space.md, bottom: Space.xs })
-      }
 
     }
     .width('100%')

@@ -68,6 +68,17 @@ export default class EntryAbility extends UIAbility {
     //   ⇒ 落到 `onemore_progress` 库的 'uiMode' 键（与 `lang` 同一个库、同一套写法）。
     //   ⚠️ 必须在第一帧（onWindowStageCreate→loadContent）之前跑完，否则会先按 NORMAL 画一帧。
     this.loadUiMode();
+    // ★ 2026-12-09：调试直达 —— `aa start … --ps gameId dominoes` 时首页自动进该游戏
+    //   只用于真机验证（跑游戏自测/截图），默认参数为空 ⇒ 正常启动零影响
+    try {
+      const gid: string = ((want.parameters ?? {}) as Record<string, Object>)['gameId'] as string;
+      if (gid !== undefined && gid !== null && gid.length > 0) {
+        AppStorage.setOrCreate<string>('bootGameId', gid);
+      }
+    } catch (err) {
+      hilog.error(0x0001, 'BOOTGAME', 'fail step=want-param');
+    }
+
     // ★ 2026-11-13：端侧推理链路的**调试触发** —— `aa start … --ps selfTest true` 时跑一次自检，
     //   结果只进 hilog（tag `LLMTEST`）。默认**不触发**，不影响正常启动。
     //   ⇒ 这样今晚验证 MindSpore Lite 链路不需要改界面、也不需要临时页面。
