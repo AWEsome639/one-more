@@ -16,6 +16,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const RADIUS: number = 4;
 
@@ -56,8 +57,11 @@ export struct GYavalath {
     const H: number = this.boardH();
     this.ox = Bp.width / 2;
     this.oy = H / 2 + 6;
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
 
@@ -118,8 +122,27 @@ export struct GYavalath {
     return best;
   }
 
-  private place(i: number): void {
+  private canAct(): boolean {
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.hotSeat || this.turn === 1;
+  }
+
+  private myNum(): number { return LanMatch.mySide() === Side.HOST ? 1 : 2; }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 2 || d.charAt(0) !== 'y') { return; }
+    const idx: number = Number.parseInt(d.substring(1), 10);
+    if (idx < 0 || idx >= this.count() || this.cells[idx] !== 0) { return; }
+    const save: number = this.turn;
+    this.turn = this.myNum() === 1 ? 2 : 1;
+    this.place(idx, false);
+    this.turn = this.myNum();
+    this.draw();
+  }
+
+  private place(i: number, recordAction: boolean = true): void {
     if (this.over || i < 0 || i >= this.count() || this.cells[i] !== 0) { return; }
+    if (recordAction && LanMatch.isActive()) { LanMatch.record('y' + String(i)); }
     const c: number[] = this.cells.slice();
     c[i] = this.turn;
     this.cells = c;
@@ -132,6 +155,7 @@ export struct GYavalath {
     this.turn = this.turn === 1 ? 2 : 1;
     this.msg = this.turn === 1 ? TG('暖色落子：四连赢，三连输') : TG('冷色落子：四连赢，三连输');
     this.draw();
+    if (LanMatch.isActive()) { this.turn = this.myNum(); this.draw(); return; }
     if (!this.hotSeat && this.turn === 2) { this.scheduleAi(); }
   }
 
@@ -248,6 +272,16 @@ export struct GYavalath {
     this.onFinish(res);
   }
 
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'yavalath');
+    this.reset();
+    this.applyRemote('y0');
+    const ok: boolean = this.cells[0] === 2 && this.turn === 1;
+    LanMatch.end();
+    console.info('YAVLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private runSelfTest(): void {
     this.testing = true;
     const n: number = this.count();
@@ -311,7 +345,7 @@ export struct GYavalath {
         .onReady(() => { this.ready = true; this.draw(); })
         .onTouch((e: TouchEvent) => {
           if (e.type !== TouchType.Down || this.over) { return; }
-          if (!this.hotSeat && this.turn !== 1) { return; }
+          if (!this.canAct()) { return; }
           const x: number = e.touches[0].x;
           const y: number = e.touches[0].y;
           let pick: number = -1;
