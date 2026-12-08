@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { Anim } from '../core/Anim';
 import { LanMatch, Side } from '../core/LanMatch';
 
 const R: number = 9;
@@ -43,6 +44,9 @@ export struct GYGame {
   private aiTimer: number = -1;
   private testing: boolean = false;
   private startedAt: number = 0;
+  private animTimer: number = -1;
+  private animStart: number = 0;
+  private animCell: number = -1;
 
   aboutToAppear(): void {
     const cap: number = Math.min(Bp.width - 32, Bp.height * 0.55);
@@ -55,8 +59,23 @@ export struct GYGame {
     this.startedAt = Date.now();
   }
 
-  aboutToDisappear(): void { this.cancelAi(); }
-  onRestart(): void { this.cancelAi(); this.testing = false; this.reset(); this.startedAt = Date.now(); }
+  aboutToDisappear(): void { this.cancelAi(); this.stopPop(); }
+  onRestart(): void { this.cancelAi(); this.stopPop(); this.testing = false; this.reset(); this.startedAt = Date.now(); }
+
+  private stopPop(): void {
+    if (this.animTimer >= 0) { clearInterval(this.animTimer); this.animTimer = -1; }
+    this.animCell = -1;
+  }
+
+  private popAt(i: number): void {
+    this.stopPop();
+    this.animCell = i;
+    this.animStart = Date.now();
+    this.animTimer = setInterval(() => {
+      if (Anim.progress(this.animStart, 160) >= 1) { this.stopPop(); }
+      this.draw();
+    }, 16);
+  }
 
   private cancelAi(): void {
     if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
@@ -140,8 +159,11 @@ export struct GYGame {
       const c: number = this.colOf(i);
       const x: number = this.px(r, c);
       const y: number = this.py(r);
+      const pop: number = i === this.animCell
+        ? (0.55 + 0.45 * Anim.easeOutBack(Anim.progress(this.animStart, 160)))
+        : 1;
       ctx.beginPath();
-      ctx.arc(x, y, this.cs * 0.42, 0, Math.PI * 2);
+      ctx.arc(x, y, this.cs * 0.42 * pop, 0, Math.PI * 2);
       ctx.fillStyle = this.cells[i] === 1 ? Palette.amber : (this.cells[i] === 2 ? Palette.cyan : Skin.altBg(this.theme.surfaceAlt));
       ctx.fill();
       ctx.strokeStyle = Skin.def().line;
@@ -186,6 +208,7 @@ export struct GYGame {
     c[i] = this.turn;
     this.cells = c;
     this.hintCell = -1;
+    this.popAt(i);
     this.draw();
     Haptics.tap();
     if (this.connectsThree(this.turn)) { this.finish(this.turn); return; }
@@ -317,8 +340,12 @@ export struct GYGame {
     d[offset(2) + 0] = 1;   // (2,0)
     this.cells = d;
     const e: boolean = this.connectsThree(1) === false;
+    const easeOk: boolean = Math.abs(Anim.easeOutCubic(0)) < 0.0001 &&
+      Math.abs(Anim.easeOutCubic(1) - 1) < 0.0001 &&
+      Math.abs(Anim.easeOutBack(1) - 1) < 0.0001;
     this.testing = false;
     console.info('YGTEST self=' + ((a && b && e) ? 'PASS' : 'FAIL'));
+    console.info('ANIMTEST self=' + (easeOk ? 'PASS' : 'FAIL'));
     this.reset();
   }
 

@@ -16,6 +16,8 @@ import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { LanMatch, Side } from '../core/LanMatch';
+import { Anim } from '../core/Anim';
 
 @Component
 export struct GDominoes {
@@ -35,19 +37,43 @@ export struct GDominoes {
   @State private passes: number = 0;
   @State private hotSeat: boolean = false;
   @State private hintTile: number = -1;
+  @State private endPulse: number = 1;
 
   private ready: boolean = false;
+  private remoteApplying: boolean = false;
+  private pulseTimer: number = -1;
+  private pulseStart: number = 0;
   private aiTimer: number = -1;
   private testing: boolean = false;
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
   }
 
-  aboutToDisappear(): void { this.cancelAi(); }
-  onRestart(): void { this.cancelAi(); this.testing = false; this.reset(); }
+  aboutToDisappear(): void { this.cancelAi(); this.stopPulse(); }
+  onRestart(): void { this.cancelAi(); this.stopPulse(); this.testing = false; this.reset(); }
+
+  private stopPulse(): void {
+    if (this.pulseTimer >= 0) { clearInterval(this.pulseTimer); this.pulseTimer = -1; }
+    this.endPulse = 1;
+  }
+
+  /** 端点数字轻弹：1 → 1.22 → 1（160ms） */
+  private pulseEnds(): void {
+    this.stopPulse();
+    this.pulseStart = Date.now();
+    this.pulseTimer = setInterval(() => {
+      const p: number = Anim.progress(this.pulseStart, 160);
+      const s: number = 1 + 0.22 * (1 - Anim.easeOutCubic(p));
+      this.endPulse = s;
+      if (p >= 1) { this.stopPulse(); }
+    }, 16);
+  }
 
   private cancelAi(): void {
     if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
@@ -138,6 +164,44 @@ export struct GDominoes {
     return true;
   }
 
+  private canAct(): boolean {
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.turn === 1;
+  }
+
+  private myNum(): number { return LanMatch.mySide() === Side.HOST ? 1 : 2; }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 2) { return; }
+    this.remoteApplying = true;
+    this.turn = 2;
+    const op: string = d.charAt(0);
+    if (op === 'd') {
+      const c: number = Number.parseInt(d.substring(1), 10);
+      if (c >= 0 && c < 49 && this.aiHand.indexOf(c) >= 0 && this.canPlay(c)) {
+        this.aiHand = this.aiHand.filter((x: number) => x !== c);
+        this.playTile(c);
+        this.pulseEnds();
+        if (this.aiHand.length === 0) { this.finish(2, true); return; }
+      }
+    } else if (op === 'x') {
+      this.aiDraw();
+    } else if (op === 'p') {
+      this.passes = this.passes + 1;
+      if (this.passes >= 2) { this.finishByPips(); }
+    }
+    this.remoteApplying = false;
+    if (!this.over) { this.turn = this.myNum(); }
+    this.drawState();
+  }
+
+  private aiDraw(): void {
+    if (this.boneyard.length === 0) { return; }
+    const b: number[] = this.boneyard.slice();
+    this.aiHand = this.aiHand.concat([b.pop() as number]);
+    this.boneyard = b;
+  }
+
   private tapTile(c: number): void {
     if (this.over || this.turn !== 1) { return; }
     if (!this.canPlay(c)) {
@@ -148,12 +212,15 @@ export struct GDominoes {
       this.msg = TG('开局必须先出最大的对子');
       return;
     }
+    if (!this.remoteApplying && LanMatch.isActive()) { LanMatch.record('d' + String(c)); }
     this.hand = this.hand.filter((x: number) => x !== c);
     this.playTile(c);
+    this.pulseEnds();
     this.hintTile = -1;
     this.drawState();
     Haptics.tap();
     if (this.hand.length === 0) { this.finish(1, true); return; }
+    if (LanMatch.isActive()) { this.turn = this.myNum(); this.drawState(); return; }
     this.turn = 2;
     this.scheduleAi();
   }
@@ -169,10 +236,13 @@ export struct GDominoes {
       this.passes = this.passes + 1;
       this.msg = TG('牌堆空了，你停一手');
       if (this.passes >= 2) { this.finishByPips(); return; }
+      if (!this.remoteApplying && LanMatch.isActive()) { LanMatch.record('p'); }
+      if (LanMatch.isActive()) { this.turn = this.myNum(); return; }
       this.turn = 2;
       this.scheduleAi();
       return;
     }
+    if (LanMatch.isActive() && !this.remoteApplying) { LanMatch.record('x'); }
     const b: number[] = this.boneyard.slice();
     const c: number = b.pop() as number;
     this.boneyard = b;
@@ -200,6 +270,7 @@ export struct GDominoes {
     if (pick >= 0) {
       this.aiHand = this.aiHand.filter((x: number) => x !== pick);
       this.playTile(pick);
+      this.pulseEnds();
       this.drawState();
       if (this.aiHand.length === 0) { this.finish(2, true); return; }
       this.turn = 1;
@@ -267,6 +338,22 @@ export struct GDominoes {
     this.onFinish(res);
   }
 
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'dominoes');
+    this.reset();
+    this.aiHand = [6];
+    this.hand = [1, 2, 3, 4, 5, 7];
+    this.ends = [-1, -1];
+    this.boarded = 0;
+    this.remoteApplying = true;
+    this.applyRemote('d6');
+    this.remoteApplying = false;
+    const ok: boolean = this.ends[0] === 0 && this.ends[1] === 6 && this.turn === 1 && this.boarded === 1;
+    LanMatch.end();
+    console.info('DOMLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private runSelfTest(): void {
     this.testing = true;
     // 1) 28 张、7/7/14
@@ -307,11 +394,13 @@ export struct GDominoes {
           Text(TG('左端')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
           Text(this.ends[0] < 0 ? '—' : String(this.ends[0]))
             .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.amber)
+            .scale({ x: this.endPulse, y: this.endPulse })
         }
         Column({ space: 2 }) {
           Text(TG('右端')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
           Text(this.ends[1] < 0 ? '—' : String(this.ends[1]))
             .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold).fontColor(Palette.amber)
+            .scale({ x: this.endPulse, y: this.endPulse })
         }
         Column({ space: 2 }) {
           Text(TG('牌堆')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
