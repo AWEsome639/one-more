@@ -4129,6 +4129,25 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre in fila vincono una griglia piccola; tre griglie in fila vincono la partita'
     ]
   },
+  'alquerque': {
+    zh: [
+      '5×5 共 25 点，每个点与周围八方向的点相连（含斜线）；双方各 10 子',
+      '走子沿连线到相邻空点；跳过相邻敌子落到其后的空点即可吃掉它',
+      '有吃必须吃；吃光对方或困住对方即胜；40 步无吃判和'
+    ],
+    pt: ['Tabuleiro 5×5 com 25 pontos, cada um ligado aos oito vizinhos; dez peças por lado', 'Mova-se ao longo de uma linha para um ponto vizinho vazio; salte sobre um inimigo adjacente até ao ponto vazio de trás para o capturar', 'As capturas são obrigatórias; capture ou bloqueie todas as peças adversárias para vencer; quarenta jogadas sem captura é empate'],
+    de: ['5×5-Brett mit 25 Punkten, jeder mit seinen acht Nachbarn verbunden; zehn Steine je Seite', 'Ziehe entlang einer Linie auf einen freien Nachbarpunkt; überspringe einen angrenzenden Gegner auf den freien Punkt dahinter und schlage ihn', 'Schlagen ist Pflicht; schlage oder blockiere alle Gegner zum Sieg; vierzig ruhige Züge ergeben ein Remis'],
+    ja: ['5×5 の 25 点。各点は八方向の隣点とつながり、双方 10 個ずつ。', '線に沿って隣の空点へ移動。隣接する敵を飛び越え、その先の空点に着地すると取れます。', '取れる手は必ず取ります。相手を全滅させるか動けなくすれば勝ち。40 手取得なしは引き分け。'],
+    es: ['Tablero de 5×5 con 25 puntos, cada uno unido a sus ocho vecinos; diez fichas por bando', 'Muévete por una línea a un punto vecino vacío; salta sobre un enemigo adyacente al punto vacío de detrás para capturarlo', 'Las capturas son obligatorias; captura o bloquea todas las fichas rivales para ganar; cuarenta jugadas sin captura es tablas'],
+    en: [
+      'A 5×5 board of 25 points, each linked to its eight neighbours; ten pieces per side',
+      'Move along a line to an adjacent empty point; jump over an adjacent enemy to the empty point beyond to capture it',
+      'Captures are compulsory; capture or block all enemy pieces to win; forty quiet moves is a draw'
+    ],
+    ko: ['5×5 총 25개 점, 각 점은 주변 8방향(대각선 포함)의 점과 연결됨; 양측 각각 10개의 돌', '돌을 선을 따라 인접한 빈 점으로 이동; 인접한 적 돌을 뛰어넘어 그 뒤의 빈 점에 착지하면 그 돌을 잡을 수 있음', '잡을 수 있으면 반드시 잡아야 함; 상대 돌을 모두 잡거나 상대를 움직이지 못하게 하면 승리; 40수 내에 잡지 못하면 무승부'],
+    fr: ['Grille 5×5 de 25 points, chaque point est relié aux points des huit directions environnantes (y compris les diagonales) ; chaque camp dispose de 10 pièces.', 'Déplacement d\'une pièce le long d\'une ligne vers un point vide adjacent ; sauter par-dessus une pièce ennemie adjacente pour atterrir sur le point vide derrière elle permet de la capturer.', 'La capture est obligatoire si possible ; vaincre en capturant toutes les pièces ennemies ou en les bloquant ; une partie est nulle après 40 coups sans capture.'],
+    it: ['Griglia 5×5 per un totale di 25 punti, ogni punto è collegato ai punti nelle otto direzioni circostanti (incluse le diagonali); ciascuna parte ha 10 pedine.', 'Si muove una pedina lungo la linea verso un punto vuoto adiacente; se si salta sopra una pedina avversaria adiacente atterrando nello spazio vuoto successivo, la si cattura.', 'Se c\'è una cattura possibile, è obbligatorio catturare; si vince catturando tutte le pedine avversarie o bloccandole; dopo 40 mosse senza catture, la partita è dichiarata patta.'],
+  },
   'oware': {
     zh: [
       '2×6 坑，每坑 4 颗种子；逆时针播种：拿起一坑全部，逐坑各放一颗',
