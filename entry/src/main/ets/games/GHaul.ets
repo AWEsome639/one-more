@@ -20,6 +20,7 @@ import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 6;
 const RED: number = 1;
@@ -39,6 +40,7 @@ export struct GHaul {
   @State private rt: number = 0;      // 红目标
   @State private bt: number = 0;      // 黑目标
   @State private turn: number = RED;
+  private remoteApplying: boolean = false;
   @State private plies: number = 0;
   @State private over: boolean = false;
   @State private msg: string = '';
@@ -54,8 +56,14 @@ export struct GHaul {
     LanRace.noteStart();
     this.cs = Math.min((Bp.width - 40) / N, (Bp.height - 340) / N, 64);
     this.startedAt = Date.now();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runLanTest();
+    if (LanMatch.isActive()) {
+      this.turn = RED;
+      this.msg = this.myColor() === RED ? TG('红方回合') : TG('等红方开局');
+    }
   }
 
   onRestart(): void { this.cancelAi(); this.startedAt = Date.now(); this.reset(); }
@@ -118,6 +126,41 @@ export struct GHaul {
     return out;
   }
 
+  /** 我执哪色：单机恒红；联机房主红、加入方黑 */
+  private myColor(): number {
+    if (!LanMatch.isActive()) { return RED; }
+    return LanMatch.mySide() === Side.HOST ? RED : BLK;
+  }
+
+  /** 收到对方动作：动作串本身（j/p/l 开头） */
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.over || d.length < 2) { return; }
+    const op: string = d.charAt(0);
+    if (op !== 'j' && op !== 'p' && op !== 'l') { return; }
+    const opp: number = this.myColor() === RED ? BLK : RED;
+    if (this.turn !== opp) { return; }
+    this.remoteApplying = true;
+    this.doTurn(opp, d);
+    this.remoteApplying = false;
+  }
+
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'haul');
+    this.reset();
+    this.turn = BLK;
+    const acts: string[] = this.actions(BLK);
+    let ok: boolean = acts.length > 0;
+    if (ok) {
+      this.remoteApplying = true;
+      this.applyRemote(acts[0]);
+      this.remoteApplying = false;
+      ok = this.turn === RED && this.over === false;
+    }
+    LanMatch.end();
+    console.log('HLLANTEST self=' + (ok ? 'PASS' : 'FAIL'));
+    this.reset();
+  }
+
   private apply(side: number, a: string): void {
     const k: number = this.knightOf(side);
     const r: number = Math.floor(k / N), c: number = k % N;
@@ -142,17 +185,17 @@ export struct GHaul {
   }
 
   private tapCell(r: number, c: number): void {
-    if (this.over || this.turn !== RED) { return; }
+    if (this.over || this.turn !== this.myColor()) { return; }
     const k: number = this.rk;
     const i: number = this.i(r, c);
-    const acts: string[] = this.actions(RED);
+    const acts: string[] = this.actions(this.myColor());
     for (let n = 0; n < acts.length; n++) {
       const a: string = acts[n];
       if ((a.charAt(0) === 'j' || a.charAt(0) === 'l') && Number.parseInt(a.substring(1), 10) === i) {
-        this.doTurn(RED, a); return;
+        this.doTurn(this.myColor(), a); return;
       }
       if (a.charAt(0) === 'p' && Number.parseInt(a.substring(1), 10) === i) {
-        this.doTurn(RED, a); return;
+        this.doTurn(this.myColor(), a); return;
       }
     }
     this.msg = TG('跳/顶/拽：点高亮目标');
@@ -160,6 +203,9 @@ export struct GHaul {
   }
 
   private doTurn(side: number, a: string): void {
+    if (LanMatch.isActive() && !this.remoteApplying) {
+      LanMatch.record(a);
+    }
     Haptics.tap();
     this.apply(side, a);
     this.plies = this.plies + 1;
@@ -191,7 +237,7 @@ export struct GHaul {
       return;
     }
     this.noMove = 0;
-    if (this.turn === BLK) { this.scheduleAi(); }
+    if (this.turn === BLK && !LanMatch.isActive()) { this.scheduleAi(); }
   }
 
   private scheduleAi(): void {
@@ -238,8 +284,8 @@ export struct GHaul {
     this.tick++;
     this.draw();
     const r: GameResult = {
-      gameId: 'haul', solved: winner === RED,
-      score: winner === RED ? 500 : (winner === 0 ? 150 : 0),
+      gameId: 'haul', solved: LanMatch.isActive() ? (winner === this.myColor()) : (winner === RED),
+      score: (LanMatch.isActive() ? (winner === this.myColor()) : (winner === RED)) ? 500 : (winner === 0 ? 150 : 0),
       durationMs: Date.now() - this.startedAt
     };
     if (this.testing) { return; }

@@ -51,7 +51,8 @@ const LAN_GAMES: string[] = [
   'jungle',               // 斗兽棋（2026-12-09：from,to）
   'nine_morris',          // 九子棋（2026-12-09：p/m/r 动作）
   'pentago',              // 推转五子（2026-12-09：p/r 两步）
-  'chinese_checkers'      // 中国跳棋（2026-12-09：from,to）
+  'chinese_checkers',     // 中国跳棋（2026-12-09：from,to）
+  'haul'                  // 搬山（2026-12-09：动作串）
 ];
 
 @Entry
