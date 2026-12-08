@@ -4129,6 +4129,28 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre in fila vincono una griglia piccola; tre griglie in fila vincono la partita'
     ]
   },
+  'yavalath': {
+    zh: [
+      '六角棋盘（半径 4，共 61 格）；双方轮流在空格落子',
+      '先连成 4 子一线（六个方向）者获胜',
+      '但如果你的落子先形成 3 子一线（且不是 4 连），你立刻输——所以不能只顾进攻；棋盘下满仍无 4 连判和'
+    ],
+    en: [
+      'A hexagonal board (radius 4, 61 cells); players take turns placing a stone on any empty cell',
+      'The first to line up four stones (six directions) wins',
+      'But if your move forms three in a row first (and not four), you lose at once; a full board without four is a draw'
+    ],
+    ko: ['육각 보드(반경 4, 총 61칸); 양측이 번갈아 빈 칸에 돌을 놓는다', '먼저 4개를 일렬로 연결(여섯 방향)하는 쪽이 승리한다', '하지만 당신의 돌이 먼저 3개 일렬(4연결이 아닌 경우)을 만들면 즉시 패배한다——그러므로 공격만 할 수 없다; 보드가 가득 차도 4연결이 없으면 무승부로 판정한다'],
+    es: ['Tablero hexagonal (radio 4, 61 casillas en total); ambos jugadores colocan alternativamente una pieza en una casilla vacía', 'Gana quien primero forme una línea de 4 piezas (en seis direcciones)', 'Pero si tu jugada forma primero una línea de 3 piezas (y no es de 4), pierdes de inmediato — así que no puedes solo atacar; si el tablero se llena sin que haya una línea de 4, es empate'],
+    fr: ['Plateau hexagonal (rayon 4, 61 cases au total) ; les deux joueurs placent à tour de rôle une pièce dans une case vide', 'Le premier à aligner 4 pièces (dans six directions) gagne', 'Mais si votre coup forme d\'abord un alignement de 3 pièces (sans être un alignement de 4), vous perdez immédiatement — il ne faut donc pas se concentrer uniquement sur l\'attaque ; si le plateau est rempli sans qu\'aucun alignement de 4 ne soit réalisé, c\'est une partie nulle'],
+    de: ['Sechseckiges Brett (Radius 4, insgesamt 61 Felder); beide Seiten setzen abwechselnd Steine auf leere Felder', 'Wer zuerst vier Steine in einer Linie verbindet (in sechs Richtungen), gewinnt', 'Wenn dein Zug jedoch zuerst eine Linie aus drei Steinen bildet (und keine Viererlinie), verlierst du sofort – also darfst du nicht nur angreifen; ist das Brett voll ohne Viererlinie, endet das Spiel unentschieden'],
+    pt: ['Tabuleiro hexagonal (raio 4, total de 61 casas); os dois lados alternam para colocar uma peça em uma casa vazia', 'Vence quem primeiro formar uma linha de 4 peças (em seis direções)', 'Mas se a sua jogada formar primeiro uma linha de 3 peças (e não uma de 4), você perde imediatamente — então não pode focar só no ataque; se o tabuleiro ficar cheio sem uma linha de 4, é empate'],
+    it: ['Scacchiera esagonale (raggio 4, 61 caselle in totale); i due giocatori piazzano alternativamente un pezzo in una casella vuota', 'Vince chi per primo allinea 4 pezzi in linea (in sei direzioni)', 'Ma se il tuo pezzo forma per primo una linea di 3 (senza essere 4 in fila), perdi subito — quindi non puoi pensare solo ad attaccare; se la scacchiera si riempie senza un 4 in fila, è patta'],
+    ar: ['لوحة سداسية (نصف القطر 4، بإجمالي 61 خانة)؛ يتناوب اللاعبان على وضع القطع في الخانات الفارغة', 'من ينجح أولاً في تشكيل خط من 4 قطع متتالية (في الاتجاهات الستة) يفوز', 'ولكن إذا شكلت قطعك أولاً خطًا من 3 قطع متتالية (وليس 4 متتالية)، فإنك تخسر فورًا — لذا لا يمكنك التركيز على الهجوم فقط؛ وإذا امتلأت اللوحة دون تحقيق 4 متتالية، تُعتبر المباراة تعادلًا'],
+    tr: ['Altıgen tahta (yarıçap 4, toplam 61 kare); iki taraf sırayla boş karelere taş koyar', 'Önce dört taşı bir çizgiye (altı yönde) dizene kazanır', 'Ancak taşını koyduğunda önce üç taşlık bir çizgi oluşturursan (ve dörtlü değilse), anında kaybedersin—bu yüzden sadece saldırıya odaklanamazsın; tahta dolduğunda hâlâ dörtlü yoksa berabere'],
+    nl: ['Zeshoekig bord (straal 4, in totaal 61 velden); beide spelers plaatsen om de beurt een steen op een leeg veld', 'Wie als eerste vier stenen op een rij heeft (in zes richtingen), wint', 'Maar als jouw zet eerst een rij van drie stenen vormt (en geen vier op een rij), verlies je onmiddellijk — dus je kunt niet alleen maar aanvallen; als het bord vol is zonder vier op een rij, is het gelijkspel'],
+    pl: ['Sześciokątna plansza (promień 4, łącznie 61 pól); gracze na zmianę stawiają kamienie na pustych polach', 'Wygrywa ten, kto pierwszy ustawi 4 kamienie w linii (w sześciu kierunkach)', 'Jeśli jednak twój ruch najpierw utworzy linię 3 kamieni (a nie 4), natychmiast przegrywasz — więc nie możesz skupiać się tylko na ataku; jeśli plansza zostanie zapełniona bez linii 4, jest remis'],
+  },
   'battleship': {
     zh: [
       '10×10 海图；双方各 5 艘舰：5 / 4 / 3 / 3 / 2 格，横竖放、互不重叠',
