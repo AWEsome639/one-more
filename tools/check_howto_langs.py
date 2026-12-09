@@ -18,11 +18,11 @@ def main() -> int:
     text = io.open(PATH, encoding='utf-8').read()
     low = []
     total = 0
-    for gid in re.findall(r"\n  '([a-z0-9_]+)': \{", text):
+    starts = [(m.start(), m.group(1)) for m in re.finditer(r"\n  '([a-z0-9_]+)': \{", text)]
+    for idx, (s, gid) in enumerate(starts):
         total += 1
-        s = text.find("\n  '%s': {" % gid)
-        e = text.find("\n  },", s)
-        seg = text[s:e if e > 0 else s + 6000]
+        nxt = starts[idx + 1][0] if idx + 1 < len(starts) else len(text)
+        seg = text[s:nxt]
         langs = set(re.findall(r'^\s{4}([a-zA-Z-]+)\s*:', seg, re.M))
         if len(langs) < 12:
             low.append((gid, len(langs)))
