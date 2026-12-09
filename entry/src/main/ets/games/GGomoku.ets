@@ -408,6 +408,7 @@ export struct GGomoku {
   /** ★★ 2026-10-14 修复【死动画】：原来 .scale({x:1,y:1}) 是常量 ⇒ 落子动效从没生效
    *  现在：落子时先 0.6 再弹回 1（注释里原本就写着「从 0.6 弹到 1」）*/
   @State private pop: number = 1;
+  @State private aiWhy: string = '';
   @State private popAt: number = -1;   // 哪一手刚落子
 
   /** 0..diffTotal-1（读 @State 建依赖） */
@@ -888,7 +889,7 @@ export struct GGomoku {
     const snapBefore: number[] = this.board.slice();
     const win: boolean = this.place(idx, AI);
     this.thinking = false;
-    if (!this.over) { this.msg = TG('AI：') + this.whyGomoku(snapBefore, idx, win); }
+    if (!this.over) { this.aiWhy = TG('AI：') + this.whyGomoku(snapBefore, idx, win); }
     if (win) {
       this.over = true;
       this.winner = AI;
