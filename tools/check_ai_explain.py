@@ -7,7 +7,7 @@
   · 源码里有可复算自测日志（*WHYTEST）；
   · 自测在 aboutToAppear 里被调用。
 
-当前覆盖：chess / xiangqi / shogi / junqi；新增棋类时把 (文件, 讲解函数名, 自测标签) 加进 NEED。
+当前覆盖：chess / xiangqi / shogi / junqi / junqi4 / blackjack；新增时把 (文件, 讲解函数名, 自测标签) 加进 NEED。
 """
 import io
 import os
@@ -22,6 +22,7 @@ NEED = [
     ('GShogi.ets', 'whyShogi', 'SHOGIWHYTEST'),
     ('GJunqi.ets', 'whyJunqi', 'JQWHYTEST'),
     ('GJunqi4.ets', 'whyJunqi4', 'J4WHYTEST'),
+    ('GBlackjack.ets', 'whyBj', 'BJWHYTEST'),
 ]
 
 
@@ -45,7 +46,7 @@ def main() -> int:
             bad.append('%s：%s' % (name, '、'.join(missing)))
         else:
             ok += 1
-    print('AICHECK %d/%d 款棋类有可复算讲解' % (ok, len(NEED)))
+    print('AICHECK %d/%d 款有可复算讲解/建议' % (ok, len(NEED)))
     if bad:
         for b in bad:
             print('  ✗ ' + b)

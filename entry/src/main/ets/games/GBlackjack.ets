@@ -53,6 +53,7 @@ export struct GBlackjack {
     this.ch = Math.floor(this.cw * 1.45);
     this.newSession();
     this.runSelfTest();
+    this.runWhyTest();
     this.startedAt = Date.now();
   }
 
@@ -186,6 +187,22 @@ LanRace.noteDone();
         this.onFinish(res);
   }
 
+  /** 建议理由（纯函数，可复算） */
+  private whyBj(pv: number, up: number): string {
+    if (pv === 21) { return TG('已到 21 点，别再加'); }
+    if (pv >= 17) { return TG('17 点以上，再要容易爆'); }
+    if (pv >= 12 && up >= 2 && up <= 6) { return TG('庄家明牌弱，等他爆'); }
+    if (pv <= 11) { return TG('点数还低，要牌不会爆'); }
+    return TG('庄家明牌强，必须搏一张');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyBj(18, 10) === TG('17 点以上，再要容易爆');
+    const b: boolean = this.whyBj(14, 6) === TG('庄家明牌弱，等他爆');
+    const c: boolean = this.whyBj(10, 10) === TG('点数还低，要牌不会爆');
+    console.log('BJWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' hi=' + String(a) + ' weak=' + String(b) + ' low=' + String(c));
+  }
+
   private hint(): void {
     if (this.over || this.phase !== 1) { return; }
     this.hintOn = true;
@@ -196,7 +213,7 @@ LanRace.noteDone();
     if (pv >= 17) { textKey = '停牌'; }
     else if (pv >= 12 && up >= 2 && up <= 6) { textKey = '停牌'; }
     else if (pv === 21) { textKey = '停牌'; }
-    this.msg = TG('建议：') + TG(textKey);
+    this.msg = TG('建议：') + TG(textKey) + ' · ' + this.whyBj(pv, up);
     this.draw();
   }
 
