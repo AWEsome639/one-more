@@ -16,6 +16,7 @@ PY = sys.executable
 
 GATES = [
     ('字典覆盖', ['tools/check_key_coverage.py']),
+    ('重复 key', ['tools/check_dup_keys.py']),
     ('规则页', ['工具/check_howto.py']),
     ('成就', ['tools/check_achievements.py']),
     ('目录一致', ['tools/catalog_check.py']),
