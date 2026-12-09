@@ -89,6 +89,7 @@ export struct GJunqi4 {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) {
       if (LanMatch.mySide() === Side.HOST) {
         LanMatch.beginSetup(Date.now() % 900000 + 1000);
@@ -595,6 +596,33 @@ LanRace.noteDone();
     return best;
   }
 
+  /** 一步的「为什么」：夺旗 / 吃子 / 同归于尽 / 撞上 / 推进 */
+  private whyJunqi4(from: number, to: number, q: number): string {
+    if (q === EMPTY) { return TG('推进'); }
+    const defT: number = jType(q);
+    if (defT === T_FLAG) { return TG('夺旗'); }
+    const atkAlive: boolean = this.board[from] !== EMPTY;
+    const toAlive: boolean = this.board[to] !== EMPTY;
+    if (!atkAlive && !toAlive) { return TG('同归于尽'); }
+    if (!atkAlive && toAlive) { return TG('吃') + TG(J4_NAMES[defT]); }
+    return TG('撞上') + TG(J4_NAMES[defT]);
+  }
+
+  private runWhyTest(): void {
+    const snap: number[] = this.board.slice();
+    this.board[10] = jPiece(0, 9);
+    this.board[20] = jPiece(1, T_MINE);
+    this.doMove(10, 20);
+    const a: boolean = this.whyJunqi4(10, 20, jPiece(1, T_MINE)).indexOf(TG('吃')) >= 0;
+    this.board = snap.slice();
+    this.board[10] = jPiece(0, 11);
+    this.board[20] = jPiece(1, 1);
+    this.doMove(10, 20);
+    const b: boolean = this.whyJunqi4(10, 20, jPiece(1, 1)).indexOf(TG('同归于尽')) >= 0;
+    this.board = snap;
+    console.log('J4WHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' both=' + String(b));
+  }
+
   private aiTurn(): void {
     if (this.over || this.cur === 0) { return; }
     const diff: number = GameDiff.of('junqi4');
@@ -603,16 +631,26 @@ LanRace.noteDone();
       const rms: number[][] = this.allMoves(this.cur);
       if (rms.length === 0) { this.advanceTurn(); return; }
       const rv: number[] = rms[Math.floor(this.rnd() * rms.length)];
+      const qb1: number = this.board[rv[1]];
       this.doMove(rv[0], rv[1]);
       if (this.checkOver()) { return; }
       this.advanceTurn();
+      if (!this.over && this.cur === this.mySeat()) {
+        this.msg = TG('AI：') + this.whyJunqi4(rv[0], rv[1], qb1);
+        this.scheduleDraw();
+      }
       return;
     }
     const pick: number[] = this.chooseAi(this.cur, diff === 2);
     if (pick[0] < 0) { this.advanceTurn(); return; }
+    const qb2: number = this.board[pick[1]];
     this.doMove(pick[0], pick[1]);
     if (this.checkOver()) { return; }
     this.advanceTurn();
+    if (!this.over && this.cur === this.mySeat()) {
+      this.msg = TG('AI：') + this.whyJunqi4(pick[0], pick[1], qb2);
+      this.scheduleDraw();
+    }
   }
 
   private hint(): void {
