@@ -68,6 +68,12 @@ export default class EntryAbility extends UIAbility {
     //   ⇒ 落到 `onemore_progress` 库的 'uiMode' 键（与 `lang` 同一个库、同一套写法）。
     //   ⚠️ 必须在第一帧（onWindowStageCreate→loadContent）之前跑完，否则会先按 NORMAL 画一帧。
     this.loadUiMode();
+    // ★ 2026-12-09：联机 UI 演示 —— `--ps lanDemo true` 时游戏页进入联机态（只用于真机看布局）
+    try {
+      const ld: string = ((want.parameters ?? {}) as Record<string, Object>)['lanDemo'] as string;
+      if (ld === 'true') { AppStorage.setOrCreate<string>('lanDemo', 'true'); }
+    } catch (err) { /* 忽略 */ }
+
     // ★ 2026-12-09：调试直达 —— `aa start … --ps gameId dominoes` 时首页自动进该游戏
     //   只用于真机验证（跑游戏自测/截图），默认参数为空 ⇒ 正常启动零影响
     try {

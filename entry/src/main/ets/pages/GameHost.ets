@@ -646,6 +646,11 @@ struct GameHost {
     // ★ 必须在 this.gameId 赋值**之后**登记 —— 写在前面时它还是空串（真踩过）
     GameDiff.enter(this.gameId);
     this.meta = findGame(this.gameId);
+    // ★ 2026-12-09：联机 UI 演示（单机模拟房主）——只用于真机看喊话条/联机提示
+    if (AppStorage.get<string>('lanDemo') === 'true' && !LanMatch.isActive()) {
+      LanMatch.begin(true, (_d: string) => {}, this.gameId);
+      this.showFirstTip = false;
+    }
     this.fav = ProgressStore.isFavorite(this.gameId);
     // ★ 2026-12-09 学习反馈：第一次玩先把「第一步」入口亮出来
     this.showFirstTip = ProgressStore.playsOf(this.gameId) === 0;
@@ -3767,6 +3772,7 @@ struct GameHost {
       .direction(I18n.isRTL() ? Direction.Rtl : Direction.Ltr)
 
       if (LanMatch.isActive()) {
+        Column() {
         Row({ space: Space.xs }) {
           Button(this.t('好棋', 'Nice move'))
             .fontSize(FontSize.xs).height(32).layoutWeight(1)
@@ -3784,6 +3790,12 @@ struct GameHost {
             .borderWidth(1).borderColor(Skin.def().line)
             .onClick(() => LanMatch.sendEmote(this.t('快点', 'Hurry')))
         }.width('100%').padding({ left: Space.md, right: Space.md, bottom: Space.xs })
+        }
+        .width('100%')
+        .height('100%')
+        .justifyContent(FlexAlign.End)
+        .padding({ bottom: Space.md })
+        .hitTestBehavior(HitTestMode.Transparent)
       }
 
       // ── 结算弹窗 ──
