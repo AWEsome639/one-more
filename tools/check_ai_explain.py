@@ -24,6 +24,7 @@ NEED = [
     ('GJunqi4.ets', 'whyJunqi4', 'J4WHYTEST'),
     ('GBlackjack.ets', 'whyBj', 'BJWHYTEST'),
     ('GVideoPoker.ets', 'whyVp', 'VPWHYTEST'),
+    ('GGomoku.ets', 'whyGomoku', 'GOMOKUWHYTEST'),
 ]
 
 

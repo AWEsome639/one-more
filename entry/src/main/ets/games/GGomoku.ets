@@ -820,6 +820,31 @@ export struct GGomoku {
     }, Motion.slow);
   }
 
+  /** 一步的「为什么」：成五 / 挡你 / 做活三 / 扩张要冲（用落子前盘面复算） */
+  private whyGomoku(snap: number[], idx: number, win: boolean): string {
+    if (win) { return TG('连成五子'); }
+    const size: number = this.diffTotal;
+    const x: number = idx % size;
+    const y: number = Math.floor(idx / size);
+    const opp: number = pointScore(snap, x, y, HUMAN, size);
+    const mine: number = pointScore(snap, x, y, AI, size);
+    if (opp >= 1200) { return TG('挡住你的活三或冲四'); }
+    if (mine >= 1200) { return TG('做成活三'); }
+    return TG('扩张要冲');
+  }
+
+  private runWhyTest(): void {
+    const size: number = 15;
+    const snap: number[] = [];
+    for (let i = 0; i < size * size; i++) { snap.push(EMPTY); }
+    snap[7 * size + 5] = HUMAN;
+    snap[7 * size + 6] = HUMAN;
+    snap[7 * size + 7] = HUMAN;
+    const block: boolean = this.whyGomoku(snap, 7 * size + 8, false).indexOf(TG('挡')) >= 0;
+    const win: boolean = this.whyGomoku(snap, 7 * size + 8, true) === TG('连成五子');
+    console.log('GOMOKUWHYTEST self=' + ((block && win) ? 'PASS' : 'FAIL') + ' block=' + String(block) + ' win=' + String(win));
+  }
+
   /** 电脑落子 */
   private aiMove(): void {
     this.aiTimer = -1;
@@ -860,8 +885,10 @@ export struct GGomoku {
       this.finish(false);
       return;
     }
+    const snapBefore: number[] = this.board.slice();
     const win: boolean = this.place(idx, AI);
     this.thinking = false;
+    if (!this.over) { this.msg = TG('AI：') + this.whyGomoku(snapBefore, idx, win); }
     if (win) {
       this.over = true;
       this.winner = AI;
