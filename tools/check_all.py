@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""一键跑 One More 的文本类门禁（不编译、不开模拟器）。
+
+用法：
+    python tools/check_all.py
+
+退出码 0 = 全部通过；1 = 至少一项失败（打印失败项）。
+"""
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PY = sys.executable
+
+GATES = [
+    ('字典覆盖', ['tools/check_key_coverage.py']),
+    ('规则页', ['工具/check_howto.py']),
+    ('成就', ['tools/check_achievements.py']),
+    ('目录一致', ['tools/catalog_check.py']),
+    ('竞速钩子', ['tools/check_race_coverage.py']),
+    ('AI 讲解', ['tools/check_ai_explain.py']),
+]
+
+
+def main() -> int:
+    failed = []
+    for name, argv in GATES:
+        cmd = [PY] + [os.path.join(ROOT, a) for a in argv]
+        try:
+            r = subprocess.run(cmd, cwd=ROOT, stdout=subprocess.PIPE,
+                               stderr=subprocess.STDOUT, timeout=120)
+            out = r.stdout.decode('utf-8', errors='replace')
+        except Exception as e:  # 超时/启动失败
+            failed.append((name, '异常：%s' % e))
+            continue
+        tail = [ln for ln in out.strip().splitlines() if ln.strip()]
+        summary = tail[-1] if tail else '(无输出)'
+        ok = r.returncode == 0
+        print('%-8s %s  %s' % (name, 'PASS' if ok else 'FAIL', summary[:120]))
+        if not ok:
+            failed.append((name, summary))
+    print('—' * 40)
+    if failed:
+        print('GATES FAILED %d/%d' % (len(failed), len(GATES)))
+        for n, s in failed:
+            print('  ✗ %s：%s' % (n, s))
+        return 1
+    print('GATES PASS %d/%d' % (len(GATES), len(GATES)))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
