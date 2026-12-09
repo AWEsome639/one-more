@@ -294,6 +294,8 @@ export struct GGo9 {
   @State private foeCap: number = 0;       // 对方提掉我几个子
   @State private moves: number = 0;
   @State private turn: number = BLACK;
+  private aiCode: number = 3;
+  private aiCapN: number = 0;
   @State private over: boolean = false;
   @State private won: boolean = false;
   @State private msg: string = TG('点交叉点落子，黑先');
@@ -586,6 +588,8 @@ export struct GGo9 {
       }
     }
     if (bestCap > 0) {
+      this.aiCode = 1;
+      this.aiCapN = bestCap;
       return bestCapMove;
     }
     let inDanger: number = -1;
@@ -607,6 +611,7 @@ export struct GGo9 {
       }
     }
     if (inDanger >= 0 && legal.indexOf(inDanger) >= 0) {
+      this.aiCode = 2;
       return inDanger;
     }
     const near: number[] = [];
@@ -787,6 +792,20 @@ export struct GGo9 {
       });
   }
 
+  /** 一步的「为什么」：提子 / 逃出打吃 / 扩张 */
+  private whyGo9(code: number, capN: number): string {
+    if (code === 1) { return TG('提子') + String(capN) + TG('子'); }
+    if (code === 2) { return TG('逃出打吃'); }
+    return TG('扩张');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyGo9(1, 3).indexOf(TG('提子')) >= 0;
+    const b: boolean = this.whyGo9(2, 0) === TG('逃出打吃');
+    const c: boolean = this.whyGo9(3, 0) === TG('扩张');
+    console.log('GO9WHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' escape=' + String(b));
+  }
+
   /** 把 AI 选的一手落下去（工作线程与降级共用） */
   private applyAiMove(mv: number): void {
     this.thinking = false;
@@ -800,7 +819,7 @@ export struct GGo9 {
       return;
     }
     this.turn = BLACK;
-    this.msg = TG('轮到你（黑）');
+    this.msg = TG('AI：') + this.whyGo9(this.aiCode, this.aiCapN) + ' · ' + TG('轮到你（黑）');
   }
 
   /**
@@ -808,6 +827,8 @@ export struct GGo9 {
    * 找不到像样的点 ⇒ 返回 -1（停一手）。
    */
   private aiPick(): number {
+    this.aiCode = 3;
+    this.aiCapN = 0;
     const b: number[] = this.board;
     const n: number = this.boardN();
     const legal: number[] = legalMoves(b, WHITE, n, this.koStr);

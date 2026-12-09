@@ -23,6 +23,8 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "逃出打吃": { "en": "escapes atari", "es": "escapa del atari", "fr": "échappe à l'atari", "pt": "escapa do atari", "ar": "النجاة من الضربة", "it": "sfugge all'atari", "tr": "atari'den kaçış", "de": "entkommt dem Atari", "ko": "도주하며 단수치기에서 벗어남", "nl": "ontsnapt aan atari", "pl": "ucieczka z atari" },
+  "提子": { "en": "captures ", "es": "captura", "fr": "capture", "pt": "captura", "ar": "أسر القطع", "it": "cattura", "tr": "taş alma", "de": "schlägt Steine", "ko": "따냄", "nl": "slaat stenen", "pl": "zbicie kamienia" },
   "（含王）": { "en": " (incl. king)", "ko": "(왕 포함)", "de": "(einschließlich König)", "fr": "(incl. roi)", "it": "(incluso re)", "tr": "(kral dahil)", "ar": "(بما في ذلك الملك)", "es": "(incl. king)", "nl": "(inclusief koning)", "pl": "(w tym król)" },
   "升王": { "en": "promotes to king", "ko": "왕으로 승격", "de": "befördert zum König", "fr": "promu en roi", "it": "promuove a re", "tr": "krala terfi", "ar": "يترقى إلى ملك", "es": "promotes to king", "nl": "promoveert tot koning", "pl": "awans na króla" },
   "连成四子": { "en": "four in a row", "ko": "4개를 잇다", "es": "cuatro en línea", "fr": "quatre à la suite", "de": "vier in einer Reihe", "pt": "quatro em linha", "ru": "четыре в ряд", "it": "quattro in fila", "ar": "أربعة في صف", "vi": "bốn quân liên tiếp", "tr": "dört sıra yapmak", "id": "empat berurutan", "hi": "चार मोहरे जोड़ना", "nl": "vier op een rij", "pl": "cztery w rzędzie" },

@@ -28,6 +28,7 @@ NEED = [
     ('GReversi.ets', 'whyReversi', 'REVERSIWHYTEST'),
     ('GConnectFour.ets', 'whyC4', 'C4WHYTEST'),
     ('GDraughts.ets', 'whyDraughts', 'DRAUGHTWHYTEST'),
+    ('GGo9.ets', 'whyGo9', 'GO9WHYTEST'),
 ]
 
 
