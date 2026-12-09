@@ -27,6 +27,7 @@ NEED = [
     ('GGomoku.ets', 'whyGomoku', 'GOMOKUWHYTEST'),
     ('GReversi.ets', 'whyReversi', 'REVERSIWHYTEST'),
     ('GConnectFour.ets', 'whyC4', 'C4WHYTEST'),
+    ('GDraughts.ets', 'whyDraughts', 'DRAUGHTWHYTEST'),
 ]
 
 

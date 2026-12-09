@@ -64,6 +64,7 @@ export struct GDraughts {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) {
       this.turn = WHITE;
       this.msg = this.myColor() === WHITE ? TG('白方走') : TG('等白方开局');
@@ -316,6 +317,29 @@ LanRace.noteDone();
     return best;
   }
 
+  /** 一步的「为什么」：吃子（含王）/ 升王 / 推进 */
+  private whyDraughts(caps: number, gotKing: boolean, promoted: boolean): string {
+    if (caps > 0) {
+      return TG('吃掉') + String(caps) + TG('子') + (gotKing ? TG('（含王）') : '');
+    }
+    if (promoted) { return TG('升王'); }
+    return TG('推进');
+  }
+
+  private afterAiMove(mv: DMove, wasMan: boolean, gotKing: boolean): void {
+    if (this.over) { return; }
+    const last: number = mv.tos[mv.tos.length - 1];
+    const promoted: boolean = wasMan && typeOf(this.board[last]) === KING;
+    this.msg = TG('AI：') + this.whyDraughts(mv.caps.length, gotKing, promoted);
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyDraughts(2, false, false).indexOf(TG('吃掉')) >= 0;
+    const b: boolean = this.whyDraughts(0, false, true) === TG('升王');
+    const c: boolean = this.whyDraughts(0, false, false) === TG('推进');
+    console.log('DRAUGHTWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' king=' + String(b));
+  }
+
   private aiMove(): void {
     if (this.over) { return; }
     const diff: number = GameDiff.of('draughts');
@@ -324,7 +348,12 @@ LanRace.noteDone();
     if (ms.length === 0) { this.endGame(true); return; }
     if (diff === 2) {
       const b2: DMove = this.search2(ms);
+      const pc0: number = this.board[b2.from];
+      let gk: boolean = false;
+      for (let q = 0; q < b2.caps.length; q++) { if (typeOf(this.board[b2.caps[q]]) === KING) { gk = true; } }
+      const wk: boolean = typeOf(pc0) !== KING;
       this.applyMove(b2);
+      this.afterAiMove(b2, wk, gk);
       return;
     }
     let best: DMove = diff === 0 ? ms[Math.floor(Math.random() * ms.length)] : ms[0];
@@ -354,7 +383,12 @@ LanRace.noteDone();
       if (this.yOf(last) === 9) { sc += 40; }
       if (sc > bestSc) { bestSc = sc; best = ms[k]; }
     }
+    const pc1: number = this.board[best.from];
+    let gk1: boolean = false;
+    for (let q = 0; q < best.caps.length; q++) { if (typeOf(this.board[best.caps[q]]) === KING) { gk1 = true; } }
+    const wk1: boolean = typeOf(pc1) !== KING;
     this.applyMove(best);
+    this.afterAiMove(best, wk1, gk1);
   }
 
   /** 我执哪色：单机恒白；联机房主白、加入方黑 */
