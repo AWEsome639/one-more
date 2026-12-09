@@ -22,6 +22,7 @@ GATES = [
     ('目录一致', ['tools/catalog_check.py']),
     ('竞速钩子', ['tools/check_race_coverage.py']),
     ('AI 讲解', ['tools/check_ai_explain.py']),
+    ('讲解显示', ['tools/check_ai_display.py']),
 ]
 
 

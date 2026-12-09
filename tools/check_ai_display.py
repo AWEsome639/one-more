@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""闸门：AI 讲解必须真的能显示出来。
+
+背景：五子棋曾把讲解写进不存在的 `msg` 字段，编译期才报错；
+或写进了字段但界面从不读它 ⇒ 玩家看不到。
+
+判据（每个讲解游戏）：
+  · 源码里出现 `'AI：'`（讲解前缀）；
+  · 且满足其一：存在 `msg` 状态字段 / 存在 `aiWhy` 状态字段 / 有 `statusText` 方法。
+"""
+import io
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GAMES = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games')
+
+NEED = [
+    ('GChess.ets', 'msg', 'AI：'),
+    ('GXiangqi.ets', 'msg', 'AI：'),
+    ('GShogi.ets', 'msg', 'AI：'),
+    ('GJunqi.ets', 'msg', 'AI：'),
+    ('GJunqi4.ets', 'msg', 'AI：'),
+    ('GBlackjack.ets', 'msg', '建议：'),
+    ('GVideoPoker.ets', 'msg', '建议：'),
+    ('GGomoku.ets', 'aiWhy', 'AI：'),
+    ('GReversi.ets', 'msg', 'AI：'),
+]
+
+FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy)\b')
+
+
+def main() -> int:
+    bad = []
+    for item in NEED:
+        name, field = item[0], item[1]
+        prefix = item[2] if len(item) > 2 else 'AI：'
+        path = os.path.join(GAMES, name)
+        if not os.path.exists(path):
+            bad.append('%s 不存在' % name)
+            continue
+        text = io.open(path, encoding='utf-8', errors='ignore').read()
+        issues = []
+        if prefix not in text:
+            issues.append('没有 %s 前缀' % prefix)
+        has_msg = FIELD.search(text) is not None
+        if field == 'aiWhy':
+            if 'aiWhy' not in text or 'statusText' not in text:
+                issues.append('缺 aiWhy/statusText 显示路径')
+        else:
+            if not has_msg:
+                issues.append('缺 msg 状态字段')
+        if issues:
+            bad.append('%s：%s' % (name, '、'.join(issues)))
+    if bad:
+        print('AIDISPLAY FAIL %d 款' % len(bad))
+        for b in bad:
+            print('  ✗ ' + b)
+        return 1
+    print('AIDISPLAY PASS（%d 款讲解都有显示路径）' % len(NEED))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
