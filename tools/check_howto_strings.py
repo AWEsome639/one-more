@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""规则页转义污染检测（只读）。
+"""HowTo 串接文案审计（只读，不失败）。
 
-背景：HowTo 用单引号字符串，历史批量插入时出现过「多款文案串成一条」的问题，
-表现为字符串里含 `\\'`（转义单引号）且长度异常。
+判据：字符串里出现 `\\', \\'`（转义单引号 + 逗号 + 转义单引号），
+说明多款游戏的文案被粘成了一条。块边界按「下一个 'id': {」切分（已知格式）。
 
-判据：
-  · 单条文案含 `\\'`（转义单引号）⇒ 可疑（中英文规则几乎不用撇号）；
-  · 单条文案长度 > 220 字符 ⇒ 可疑（正常一条 ≤ 120）。
-输出前 20 条，便于逐款手修。
+输出：总数、受影响游戏数、前 20 款；退出码恒 0（只报告）。
 """
 import io
 import os
@@ -17,25 +14,24 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameHowTo.ets')
+MERGED = "\\', \\'"
 
 
 def main() -> int:
     text = io.open(PATH, encoding='utf-8').read()
-    bad = []
-    for gid in re.findall(r"\n  '([a-z0-9_]+)': \{", text):
-        s = text.find("\n  '%s': {" % gid)
-        e = text.find("\n  },", s)
-        seg = text[s:e if e > 0 else s + 6000]
-        # 匹配单引号字符串，允许 \' 转义
-        for m in re.finditer(r"'((?:[^'\\]|\\.)*)'", seg):
-            val = m.group(1)
-            if "\\', \\'" in val or len(val) > 200:
-                bad.append((gid, len(val)))
-                break
-    print('HOWTOSTR total_games=%d suspicious=%d' % (len(re.findall(r"\n  '([a-z0-9_]+)': \{", text)), len(bad)))
-    for gid, n in bad[:20]:
-        print('  - %s: %d chars' % (gid, n))
-    return 0  # 只报告
+    starts = [(m.start(), m.group(1)) for m in re.finditer(r"\n  '([a-z0-9_]+)': \{", text)]
+    hit = []
+    for i, (s, gid) in enumerate(starts):
+        e = starts[i + 1][0] if i + 1 < len(starts) else len(text)
+        seg = text[s:e]
+        n = seg.count(MERGED)
+        if n:
+            hit.append((gid, n))
+    total = sum(n for _, n in hit)
+    print('MERGEDSTR occurrences=%d games=%d total_games=%d' % (total, len(hit), len(starts)))
+    for gid, n in hit[:20]:
+        print('  - %s: %d' % (gid, n))
+    return 0
 
 
 if __name__ == '__main__':

@@ -23,6 +23,7 @@ GATES = [
     ('竞速钩子', ['tools/check_race_coverage.py']),
     ('AI 讲解', ['tools/check_ai_explain.py']),
     ('讲解显示', ['tools/check_ai_display.py']),
+    ('串接审计', ['tools/check_howto_strings.py']),
 ]
 
 
