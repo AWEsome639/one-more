@@ -101,6 +101,7 @@ export struct GShogi {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) {
       this.turn = 1;
       this.msg = this.myColor() === 1 ? TG('红方走') : TG('等红方开局');
@@ -638,6 +639,7 @@ LanRace.noteDone();
         if (sc > bestSc) { bestSc = sc; best = mv; }
       }
     }
+    const capBefore: number = best[0] >= 0 ? this.board[best[1]] : EMPTY;
     if (best[0] < 0) {
       const bt: number = -best[0];
       const hand: number[] = this.handBlue;
@@ -648,6 +650,32 @@ LanRace.noteDone();
       this.applyMove(best[0], best[1], best[2] === 1);
     }
     this.afterMove();
+    if (!this.over) {
+      this.msg = TG('AI：') + this.whyShogi(best, capBefore);
+      this.scheduleDraw();
+    }
+  }
+
+  /** 一步的「为什么」：打入 / 吃子 / 升变 / 将军 / 改善位置 */
+  private whyShogi(mv: number[], cap: number): string {
+    if (mv[0] < 0) { return TG('打入') + NAMES[-mv[0]]; }
+    const mover: number = this.board[mv[1]];
+    let base: string = '';
+    if (cap !== EMPTY) { base = NAMES[typeOf(mover)] + TG('吃') + NAMES[typeOf(cap)]; }
+    if (mv[2] === 1) { base = base.length > 0 ? base + TG('、升变') : TG('升变'); }
+    if (base.length === 0 && this.inCheck(this.turn)) { base = TG('将军'); }
+    return base.length > 0 ? base : TG('改善位置');
+  }
+
+  /** 讲解逻辑自测：吃子 / 打入 */
+  private runWhyTest(): void {
+    const snap: number[] = this.board.slice();
+    this.board[10] = FU;
+    this.board[20] = -FU;
+    const a: boolean = this.whyShogi([10, 20, 0], -FU).indexOf(TG('吃')) >= 0;
+    const b: boolean = this.whyShogi([-FU, 30, 0], EMPTY).indexOf(TG('打入')) >= 0;
+    this.board = snap;
+    console.log('SHOGIWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' drop=' + String(b));
   }
 
   private scheduleDraw(): void { if (this.ready) { this.draw(); } }

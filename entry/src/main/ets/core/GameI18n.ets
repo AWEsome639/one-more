@@ -23,6 +23,8 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "、升变": { "en": ", promoted", "es": ", promovido", "ko": ", 승격", "ru": ", превращение", "pt": ", promovido", "it": ", promosso", "de": ", umgewandelt", "tr": ", terfi", "id": ", promosi", "vi": ", phong cấp", "hi": ", प्रोन्नत", "pl": ", promocja", "nl": ", gepromoveerd" },
+  "打入": { "en": "drops", "es": "colocaciones", "ko": "드롭", "ru": "сбросы", "pt": "lances", "it": "mosse di inserimento", "de": "Schlagen", "tr": "düşürme", "id": "drop", "vi": "thả quân", "hi": "ड्रॉप्स", "pl": "wstawienia", "nl": "drops" },
   "过河": { "en": "crossed the river", "fr": "traversé la rivière", "de": "den Fluss überquert", "pt": "cruzou o rio", "es": "cruzó el río", "it": "attraversato il fiume", "ar": "عبر النهر", "vi": "qua sông", "tr": "nehri geçti", "id": "menyeberangi sungai", "hi": "नदी पार की", "ko": "강을 건넜다", "nl": "de rivier overgestoken", "pl": "przekroczył rzekę", "ru": "пересёк реку" },
   "炮": { "en": "cannon", "fr": "canon", "de": "Kanone", "pt": "canhão", "es": "cañón", "it": "cannone", "ar": "مدفع", "vi": "pháo", "tr": "top", "id": "meriam", "hi": "तोप", "ko": "포", "nl": "kanon", "pl": "armata", "ru": "пушка" },
   "士": { "en": "advisor", "ja": "アドバイザー", "fr": "conseiller", "de": "Berater", "pt": "conselheiro", "es": "asesor", "it": "consigliere", "ar": "مستشار", "vi": "sĩ", "tr": "danışman", "id": "penasihat", "hi": "सलाहकार", "ko": "사", "nl": "adviseur", "pl": "doradca", "ru": "советник" },
