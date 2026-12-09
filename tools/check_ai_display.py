@@ -27,6 +27,7 @@ NEED = [
     ('GVideoPoker.ets', 'msg', '建议：'),
     ('GGomoku.ets', 'aiWhy', 'AI：'),
     ('GReversi.ets', 'msg', 'AI：'),
+    ('GConnectFour.ets', 'msg', 'AI：'),
 ]
 
 FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy)\b')

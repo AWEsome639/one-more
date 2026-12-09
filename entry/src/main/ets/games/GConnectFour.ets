@@ -73,6 +73,8 @@ export struct GConnectFour {
   @State private over: boolean = false;
   @State private won: boolean = false;
   @State private busy: boolean = false;
+  private aiWinPick: boolean = false;
+  private aiBlockPick: boolean = false;
   @State private winLine: number[] = [];
 
   private startAt: number = 0;
@@ -91,7 +93,8 @@ export struct GConnectFour {
   }
 
   aboutToAppear(): void {
-    LanRace.noteStart();  // ★ 竞速模式：本局开始计时
+    LanRace.noteStart();
+    this.runWhyTest();  // ★ 竞速模式：本局开始计时
     // ★ 联机对局：对方走 AI 那一方 —— 收到列号就当成「电脑的那一步」应用
     LanMatch.setHandler((d: string) => {
       const c: number = Number.parseInt(d, 10);
@@ -455,6 +458,23 @@ export struct GConnectFour {
     }, AI_DELAY);
   }
 
+  /** 一步的「为什么」（纯函数，可复算） */
+  private whyC4(win: boolean, block: boolean, col: number): string {
+    if (win) { return TG('连成四子'); }
+    if (block) { return TG('挡住你的四'); }
+    const center: number = Math.floor(COLS / 2);
+    if (Math.abs(col - center) <= 1) { return TG('占中'); }
+    return TG('扩张');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyC4(true, false, 0) === TG('连成四子');
+    const b: boolean = this.whyC4(false, true, 0) === TG('挡住你的四');
+    const c: boolean = this.whyC4(false, false, Math.floor(COLS / 2)) === TG('占中');
+    const d: boolean = this.whyC4(false, false, 0) === TG('扩张');
+    console.log('C4WHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL') + ' win=' + String(a) + ' block=' + String(b));
+  }
+
   private aiTurn(): void {
     if (this.over) {
       return;
@@ -472,6 +492,7 @@ export struct GConnectFour {
       const line: number[] = [];
       if (this.isWin(t, r, c, AI, line)) {
         pick = c;
+        this.aiWinPick = true;
         break;
       }
     }
@@ -486,6 +507,7 @@ export struct GConnectFour {
         const line: number[] = [];
         if (this.isWin(t, r, c, ME, line)) {
           pick = c;
+          this.aiBlockPick = true;
           break;
         }
       }
@@ -567,7 +589,10 @@ export struct GConnectFour {
       this.end(false);
       return;
     }
-    this.msg = TG2('轮到你了（第 {0} 手）', (this.moves + 1));
+    this.msg = TG('AI：') + this.whyC4(this.aiWinPick, this.aiBlockPick, pick) + ' · '
+      + TG2('轮到你了（第 {0} 手）', (this.moves + 1));
+    this.aiWinPick = false;
+    this.aiBlockPick = false;
   }
 
   private end(playerWon: boolean): void {

@@ -26,6 +26,7 @@ NEED = [
     ('GVideoPoker.ets', 'whyVp', 'VPWHYTEST'),
     ('GGomoku.ets', 'whyGomoku', 'GOMOKUWHYTEST'),
     ('GReversi.ets', 'whyReversi', 'REVERSIWHYTEST'),
+    ('GConnectFour.ets', 'whyC4', 'C4WHYTEST'),
 ]
 
 
