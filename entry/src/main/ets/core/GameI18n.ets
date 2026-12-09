@@ -23,6 +23,9 @@ import { I18n, Lang, toTrad } from './I18n';
 
 /** 中文原文 → 英文 */
 const DICT: Record<string, Record<string, string>> = {
+  "同归于尽": { "en": "both destroyed", "ko": "동귀어진", "es": "ambos destruidos", "de": "beide vernichtet", "pt": "ambos destruídos", "it": "entrambi distrutti", "ar": "كلاهما دُمِّر", "tr": "birlikte yok olma", "id": "sama-sama hancur", "hi": "दोनों नष्ट होना", "vi": "cùng chết chung", "fr": "les deux détruits", "nl": "beide vernietigd", "pl": "obaj zginąć" },
+  "推进": { "en": "advances", "ko": "추진", "es": "avances", "de": "vorrücken", "pt": "avanços", "it": "avanza", "ar": "يتقدم", "tr": "ilerleme", "id": "maju", "hi": "आगे बढ़ना", "vi": "tiến lên", "fr": "avance", "nl": "oprukt", "pl": "posuwa się" },
+  "撞上": { "en": "bumps into ", "ja": "ぶつかる", "ko": "부딪히다", "es": "choca con", "de": "stoßen gegen", "pt": "esbarra em", "it": "si scontra con", "ar": "يصطدم بـ", "tr": "çarpmak", "id": "menabrak", "hi": "टकराना", "vi": "đâm vào", "fr": "entre en collision avec", "nl": "botst tegen", "pl": "wpada na" },
   "、升变": { "en": ", promoted", "es": ", promovido", "ko": ", 승격", "ru": ", превращение", "pt": ", promovido", "it": ", promosso", "de": ", umgewandelt", "tr": ", terfi", "id": ", promosi", "vi": ", phong cấp", "hi": ", प्रोन्नत", "pl": ", promocja", "nl": ", gepromoveerd" },
   "打入": { "en": "drops", "es": "colocaciones", "ko": "드롭", "ru": "сбросы", "pt": "lances", "it": "mosse di inserimento", "de": "Schlagen", "tr": "düşürme", "id": "drop", "vi": "thả quân", "hi": "ड्रॉप्स", "pl": "wstawienia", "nl": "drops" },
   "过河": { "en": "crossed the river", "fr": "traversé la rivière", "de": "den Fluss überquert", "pt": "cruzou o rio", "es": "cruzó el río", "it": "attraversato il fiume", "ar": "عبر النهر", "vi": "qua sông", "tr": "nehri geçti", "id": "menyeberangi sungai", "hi": "नदी पार की", "ko": "강을 건넜다", "nl": "de rivier overgestoken", "pl": "przekroczył rzekę", "ru": "пересёк реку" },

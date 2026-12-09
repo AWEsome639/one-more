@@ -81,6 +81,7 @@ export struct GJungqi {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) {
       if (LanMatch.mySide() === Side.HOST) {
         LanMatch.beginSetup(Date.now() % 900000 + 1000);
@@ -457,6 +458,35 @@ LanRace.noteDone();
         this.onFinish(r);
   }
 
+  /** 一步的「为什么」：吃子 / 同归于尽 / 撞上 / 推进（从走子后棋盘推导） */
+  private whyJunqi(from: number, to: number, q: number): string {
+    if (q === EMPTY) { return TG('推进'); }
+    const defT: number = typeOf(q);
+    const atkAlive: boolean = this.board[from] !== EMPTY;
+    const toAlive: boolean = this.board[to] !== EMPTY;
+    if (!atkAlive && !toAlive) { return TG('同归于尽'); }
+    if (toAlive && !atkAlive) { return TG('吃') + TG(NAMES[defT]); }
+    return TG('撞上') + TG(NAMES[defT]);
+  }
+
+  private runWhyTest(): void {
+    const snap: number[] = this.board.slice();
+    const rv: boolean[] = this.revealed.slice();
+    this.board[10] = ENGINEER;
+    this.board[20] = -MINE;
+    this.doMove(10, 20);
+    const a: boolean = this.whyJunqi(10, 20, -MINE).indexOf(TG('吃')) >= 0;
+    this.board = snap.slice();
+    this.revealed = rv.slice();
+    this.board[10] = BOMB;
+    this.board[20] = -COMMANDER;
+    this.doMove(10, 20);
+    const b: boolean = this.whyJunqi(10, 20, -COMMANDER).indexOf(TG('同归于尽')) >= 0;
+    this.board = snap;
+    this.revealed = rv;
+    console.log('JQWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' both=' + String(b));
+  }
+
   private aiMove(): void {
     if (this.over) { return; }
     const diff: number = GameDiff.of('junqi');
@@ -501,10 +531,11 @@ LanRace.noteDone();
       }
       if (sc > bestSc) { bestSc = sc; best = moves[k]; }
     }
+    const qBefore: number = this.board[best[1]];
     const flag: boolean = this.doMove(best[0], best[1]);
     if (flag) { this.endGame(false); return; }
     this.turn = 1;
-    this.msg = TG('红方走');
+    this.msg = TG('AI：') + this.whyJunqi(best[0], best[1], qBefore);
     this.scheduleDraw();
     if (this.allMoves(1).length === 0) { this.endGame(false); return; }
   }
