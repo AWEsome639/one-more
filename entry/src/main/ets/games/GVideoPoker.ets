@@ -51,6 +51,7 @@ export struct GVideoPoker {
     this.ch = Math.floor(this.cw * 1.45);
     this.newSession();
     this.runSelfTest();
+    this.runWhyTest();
     this.startedAt = Date.now();
   }
 
@@ -164,6 +165,20 @@ export struct GVideoPoker {
     this.deal();
   }
 
+  /** 保留理由（纯函数，可复算） */
+  private whyVp(kind: number): string {
+    if (kind === 1) { return TG('对子优先，等成两对或三条'); }
+    if (kind === 2) { return TG('四张同花，差一张'); }
+    return TG('没有成牌，留高牌博一对');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyVp(1) === TG('对子优先，等成两对或三条');
+    const b: boolean = this.whyVp(2) === TG('四张同花，差一张');
+    const c: boolean = this.whyVp(3) === TG('没有成牌，留高牌博一对');
+    console.log('VPWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' pair=' + String(a) + ' flush=' + String(b) + ' high=' + String(c));
+  }
+
   private hint(): void {
     if (this.phase !== 1 || this.over) { return; }
     const r: number[] = [];
@@ -195,7 +210,8 @@ export struct GVideoPoker {
       }
     }
     this.holds = h;
-    this.msg = TG('建议：保留高亮的牌');
+    const kind: number = bestCount >= 2 ? 1 : (h.indexOf(true) >= 0 ? 2 : 3);
+    this.msg = TG('建议：保留高亮的牌') + ' · ' + this.whyVp(kind);
     this.draw();
   }
 
