@@ -432,6 +432,7 @@ import { GWordWheel } from '../games/GWordWheel';
 import { GWordle } from '../games/GWordle';
 import { GYajilin } from '../games/GYajilin';
 import { LanMatch } from '../core/LanMatch';
+import { LanRace } from '../core/LanRace';
 
 @Entry
 @Component
@@ -604,6 +605,7 @@ struct GameHost {
   private finished: boolean = false;
   @State fav: boolean = false;
   @State showFirstTip: boolean = false;
+  @State raceTick: number = 0;
   @State pop: boolean = false;
   // ★★★「动画拉满」第 2 层：胜利粒子进度（0→1 由 animateTo 推）
   @State burstP: number = 0;
@@ -646,10 +648,15 @@ struct GameHost {
     // ★ 必须在 this.gameId 赋值**之后**登记 —— 写在前面时它还是空串（真踩过）
     GameDiff.enter(this.gameId);
     this.meta = findGame(this.gameId);
+    if (LanRace.isRacing()) {
+      LanRace.setOnChange(() => { this.raceTick = this.raceTick + 1; });
+    }
     // ★ 2026-12-09：联机 UI 演示（单机模拟房主）——只用于真机看喊话条/联机提示
     if (AppStorage.get<string>('lanDemo') === 'true' && !LanMatch.isActive()) {
       LanMatch.begin(true, (_d: string) => {}, this.gameId);
       this.showFirstTip = false;
+      // 同时进入竞速态，便于真机查看 HUD
+      try { LanRace.hostStart(this.gameId); } catch (e) { /* 无对端时忽略 */ }
     }
     this.fav = ProgressStore.isFavorite(this.gameId);
     // ★ 2026-12-09 学习反馈：第一次玩先把「第一步」入口亮出来
@@ -1437,7 +1444,26 @@ struct GameHost {
           bottom: this.tinyScreen() ? Space.xs : Space.md
         })
 
-        if (this.showFirstTip) {
+        if (LanRace.isRacing()) {
+        Row({ space: Space.sm }) {
+          Text('🏁').fontSize(FontSize.xs)
+          Text(this.t('竞速', 'Race'))
+            .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.theme().ink)
+          Text(LanRace.myRank() > 0
+            ? this.t('名次', 'Rank') + ' ' + String(LanRace.myRank())
+            : this.t('等待完成', 'waiting to finish'))
+            .fontSize(FontSize.xs).fontColor(this.theme().inkSoft)
+          Text(LanRace.scoresOf().length > 0
+            ? this.t('最好', 'Best') + ' ' + (LanRace.ranked()[0].ms / 1000).toFixed(2) + 's'
+            : '')
+            .fontSize(FontSize.xs).fontColor(this.theme().inkFaint).layoutWeight(1).textAlign(TextAlign.End)
+        }
+        .width('100%')
+        .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+        .backgroundColor(this.theme().surface)
+      }
+
+      if (this.showFirstTip) {
         Row({ space: Space.sm }) {
           Text(this.t('第一次玩？先看「第一步」', 'First time? Check the first step'))
             .fontSize(FontSize.xs).fontColor(this.theme().ink)
