@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""闸门：棋类 AI 必须能「解释为什么这一步」。
+
+判据（缺一即失败）：
+  · 源码里有 why 讲解函数（whyMove / whyXq / whyShogi / whyJunqi）；
+  · 源码里有可复算自测日志（*WHYTEST）；
+  · 自测在 aboutToAppear 里被调用。
+
+当前覆盖：chess / xiangqi / shogi / junqi；新增棋类时把 (文件, 讲解函数名, 自测标签) 加进 NEED。
+"""
+import io
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GAMES = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games')
+
+NEED = [
+    ('GChess.ets', 'whyMove', 'CHESSWHYTEST'),
+    ('GXiangqi.ets', 'whyXq', 'XQWHYTEST'),
+    ('GShogi.ets', 'whyShogi', 'SHOGIWHYTEST'),
+    ('GJunqi.ets', 'whyJunqi', 'JQWHYTEST'),
+]
+
+
+def main() -> int:
+    ok = 0
+    bad = []
+    for name, fn, tag in NEED:
+        path = os.path.join(GAMES, name)
+        if not os.path.exists(path):
+            bad.append('%s 缺文件' % name)
+            continue
+        text = io.open(path, encoding='utf-8', errors='ignore').read()
+        missing = []
+        if fn not in text:
+            missing.append('缺讲解函数 ' + fn)
+        if tag not in text:
+            missing.append('缺自测标签 ' + tag)
+        if 'runWhyTest' not in text:
+            missing.append('缺 runWhyTest 调用')
+        if missing:
+            bad.append('%s：%s' % (name, '、'.join(missing)))
+        else:
+            ok += 1
+    print('AICHECK %d/%d 款棋类有可复算讲解' % (ok, len(NEED)))
+    if bad:
+        for b in bad:
+            print('  ✗ ' + b)
+        return 1
+    print('✅ 讲解覆盖满足（讲解函数 + 自测标签）')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

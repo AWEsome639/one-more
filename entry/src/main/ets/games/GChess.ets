@@ -96,6 +96,7 @@ export struct GChess {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) {
       this.turn = WHITE;
       this.msg = this.myColor() === WHITE ? TG('白方走') : TG('等白方开局');
@@ -920,6 +921,17 @@ LanRace.noteDone();
     if (pt === P && (col === 3 || col === 4) && (row === 3 || row === 4)) { return TG('占中心'); }
     if ((pt === N || pt === B) && Math.floor(mv.from / 8) === 0) { return TG('出子'); }
     return TG('改善位置');
+  }
+
+  /** 讲解自测：吃子 / 王车易位 */
+  private runWhyTest(): void {
+    const snap: number[] = this.board.slice();
+    this.board[20] = P;
+    const a: boolean = this.whyMove({ from: 10, to: 20, promo: 0, flag: 0 }, -P, false).indexOf(TG('吃')) >= 0;
+    this.board[20] = EMPTY;
+    const b: boolean = this.whyMove({ from: 4, to: 6, promo: 0, flag: 1 }, EMPTY, false) === TG('王车易位');
+    this.board = snap;
+    console.log('CHESSWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' castle=' + String(b));
   }
 
   private doAi(mv: CMove): void {
