@@ -284,6 +284,29 @@ export struct GReversi {
     }
   }
 
+  /** 一步的「为什么」：占角 / 压行动力 / 翻子数（用落子前盘面复算） */
+  private whyReversi(before: number[], idx: number): string {
+    const n: number = this.diffTotal;
+    const r: number = Math.floor(idx / n);
+    const c: number = idx % n;
+    const corner: boolean = (r === 0 || r === n - 1) && (c === 0 || c === n - 1);
+    if (corner) { return TG('占角，最稳'); }
+    const f: number = this.flips(before, idx, WHITE).length;
+    const after: number[] = this.place(before, idx, WHITE);
+    const opp: number = this.legal(after, BLACK).length;
+    if (opp <= 1) { return TG('翻子并压住你的行动'); }
+    return TG('翻子') + String(f) + ' ' + TG('子');
+  }
+
+  private runWhyTest(): void {
+    const n: number = this.diffTotal;
+    const empty: number[] = [];
+    for (let i = 0; i < n * n; i++) { empty.push(0); }
+    const corner: boolean = this.whyReversi(empty, 0) === TG('占角，最稳');
+    const mid: boolean = this.whyReversi(empty, Math.floor(n * n / 2)) !== TG('占角，最稳');
+    console.log('REVERSIWHYTEST self=' + ((corner && mid) ? 'PASS' : 'FAIL') + ' corner=' + String(corner) + ' mid=' + String(mid));
+  }
+
   /** 电脑：翻得多的优先，角额外加分 */
   private aiMove(): void {
     if (this.over) {
@@ -315,10 +338,11 @@ export struct GReversi {
         best = i;
       }
     }
+    const before: number[] = this.cells.slice();
     this.cells = this.place(this.cells, best, WHITE);
     this.hands++;
     this.turn = BLACK;
-    this.msg = TG2('电脑落子（{0}）', (best + 1));
+    this.msg = TG('AI：') + this.whyReversi(before, best);
     this.refresh();
     this.beginTurn();
   }
