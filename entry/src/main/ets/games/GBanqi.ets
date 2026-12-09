@@ -95,17 +95,17 @@ export struct GBanqi {
   }
 
   private rnd(): number {
-    if (this.rngState <= 0) { return Math.random(); }
-    let x: number = this.rngState | 0;
-    x = x ^ (x << 13); x = x | 0;
-    x = x ^ (x >> 17);
-    x = x ^ (x << 5); x = x | 0;
-    this.rngState = x;
-    return ((x >>> 0) % 1000000) / 1000000;
+    if (this.rngState === 0) { return Math.random(); }
+    let x: number = this.rngState >>> 0;
+    x = (x ^ (x << 13)) >>> 0;
+    x = (x ^ (x >>> 17)) >>> 0;
+    x = (x ^ (x << 5)) >>> 0;
+    this.rngState = x === 0 ? 1 : x;
+    return this.rngState / 4294967296;
   }
 
   private reset(): void {
-    this.rngState = (LanMatch.isActive() && LanMatch.seedValue() > 0) ? LanMatch.seedValue() : 0;
+    this.rngState = (LanMatch.isActive() && LanMatch.seedValue() > 0) ? (LanMatch.seedValue() >>> 0) : 0;
     const pool: number[] = [];
     for (let s = 1; s <= 2; s++) {
       const counts: number[] = [0, 5, 2, 2, 2, 2, 2, 1];

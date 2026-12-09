@@ -131,13 +131,13 @@ export struct GJungqi {
 
   /** 随机布局：军旗占一个大本营；地雷只在后两行；其余子随机填满 6 行（留 5 空） */
   private rnd(): number {
-    if (this.rngState <= 0) { return Math.random(); }
-    let x: number = this.rngState | 0;
-    x = x ^ (x << 13); x = x | 0;
-    x = x ^ (x >> 17);
-    x = x ^ (x << 5); x = x | 0;
-    this.rngState = x;
-    return ((x >>> 0) % 1000000) / 1000000;
+    if (this.rngState === 0) { return Math.random(); }
+    let x: number = this.rngState >>> 0;
+    x = (x ^ (x << 13)) >>> 0;
+    x = (x ^ (x >>> 17)) >>> 0;
+    x = (x ^ (x << 5)) >>> 0;
+    this.rngState = x === 0 ? 1 : x;
+    return this.rngState / 4294967296;
   }
 
   private randomHalf(top: boolean): number[] {
@@ -192,7 +192,7 @@ export struct GJungqi {
 
   private reset(): void {
     if (this.timer >= 0) { clearTimeout(this.timer); this.timer = -1; }
-    this.rngState = (LanMatch.isActive() && LanMatch.seedValue() > 0) ? LanMatch.seedValue() : 0;
+    this.rngState = (LanMatch.isActive() && LanMatch.seedValue() > 0) ? (LanMatch.seedValue() >>> 0) : 0;
     const b: number[] = [];
     for (let i = 0; i < W * H; i++) { b.push(EMPTY); }
     const topHalf: number[] = this.randomHalf(true);
