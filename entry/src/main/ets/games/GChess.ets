@@ -735,10 +735,10 @@ LanRace.noteDone();
     this.targets = [best.to];
     this.lastFrom = best.from;
     this.lastTo = best.to;
-    const names: string[] = ['', TG('兵'), TG('马'), TG('象'), TG('后'), TG('车'), TG('王')];
-    let why: string = TG('出子占中心');
-    if (bestCap !== EMPTY) { why = TG('可以吃子'); }
-    this.msg = TG('提示：') + names[typeOf(this.board[best.from])] + ' ' + why;
+    const cap2: number = this.applyRaw(best);
+    const checkAfter: boolean = this.inCheck(-this.turn);
+    this.undoRaw(best, cap2);
+    this.msg = TG('提示：') + this.whyMove(best, bestCap, checkAfter);
     this.scheduleDraw();
   }
 
@@ -899,9 +899,37 @@ LanRace.noteDone();
     this.doAi(best);
   }
 
+  private pname(p: number): string {
+    const names: string[] = ['', TG('兵'), TG('马'), TG('象'), TG('后'), TG('车'), TG('王')];
+    return names[typeOf(p)];
+  }
+
+  /** 一步棋的「为什么」：吃子/将军/易位/升变/中心/出子/改善 */
+  private whyMove(mv: CMove, cap: number, checkAfter: boolean): string {
+    const p: number = this.board[mv.to] !== EMPTY ? this.board[mv.to] : this.board[mv.from];
+    const pt: number = typeOf(p);
+    if (mv.flag === 3) { return TG('升变') + this.pname(p); }
+    if (mv.flag === 1) { return TG('王车易位'); }
+    if (cap !== EMPTY) {
+      const base: string = this.pname(p) + TG('吃') + this.pname(cap);
+      return checkAfter ? base + TG('，并将军') : base;
+    }
+    if (checkAfter) { return TG('将军'); }
+    const col: number = mv.to % 8;
+    const row: number = Math.floor(mv.to / 8);
+    if (pt === P && (col === 3 || col === 4) && (row === 3 || row === 4)) { return TG('占中心'); }
+    if ((pt === N || pt === B) && Math.floor(mv.from / 8) === 0) { return TG('出子'); }
+    return TG('改善位置');
+  }
+
   private doAi(mv: CMove): void {
-    // 复用 doMove，但先清 AI 计时器并避免重复触发
+    const cap: number = this.board[mv.to];
     this.doMove(mv);
+    if (!this.over) {
+      const checkAfter: boolean = this.inCheck(this.turn);
+      this.msg = TG('AI：') + this.whyMove(mv, cap, checkAfter);
+      this.scheduleDraw();
+    }
   }
 
   // ───────────────────── 交互 ─────────────────────
