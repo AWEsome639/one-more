@@ -91,6 +91,7 @@ export struct GXiangqi {
     this.boardSize = this.calcBoard();
     this.reset();
     this.runSelfTest();
+    this.runWhyTest();
     this.runLanTest();
     if (LanMatch.isActive()) {
       this.turn = RED;
@@ -444,6 +445,43 @@ export struct GXiangqi {
     return out;
   }
 
+  private xqName(p: number): string {
+    const t: number = typeOf(p);
+    const arr: string[] = p > 0
+      ? ['', TG('帅'), TG('仕'), TG('相'), TG('马'), TG('车'), TG('炮'), TG('兵')]
+      : ['', TG('将'), TG('士'), TG('象'), TG('马'), TG('车'), TG('炮'), TG('卒')];
+    return (t >= 1 && t <= 7) ? arr[t] : '';
+  }
+
+  /** 一步的「为什么」：吃子 / 将军 / 过河 / 改善位置 */
+  private whyXq(mvFrom: number, mvTo: number, cap: number): string {
+    const mover: number = this.board[mvTo];
+    if (cap !== EMPTY) {
+      const base: string = this.xqName(mover) + TG('吃') + this.xqName(cap);
+      return this.inCheck(-sideOf(mover)) ? base + TG('，并将军') : base;
+    }
+    if (this.inCheck(-sideOf(mover))) { return TG('将军'); }
+    if (typeOf(mover) === P) {
+      const y: number = Math.floor(mvTo / W);
+      if ((sideOf(mover) === RED && y <= 4) || (sideOf(mover) === BLACK && y >= 5)) { return TG('过河'); }
+    }
+    return TG('改善位置');
+  }
+
+  /** 讲解逻辑自测：吃子 / 过河 两条可复算断言 */
+  private runWhyTest(): void {
+    const snap: number[] = this.board.slice();
+    const from: number = this.idx(4, 4);
+    const to: number = this.idx(4, 2);
+    this.board[to] = R;
+    this.board[from] = EMPTY;
+    const a: boolean = this.whyXq(from, to, -P).indexOf(TG('吃')) >= 0;
+    this.board[to] = P;
+    const b: boolean = this.whyXq(from, to, EMPTY) === TG('过河');
+    this.board = snap;
+    console.log('XQWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' river=' + String(b));
+  }
+
   private doMove(from: number, to: number): void {
     if (LanMatch.isActive() && !this.remoteApplying && this.turn === this.myColor()) {
       LanMatch.record(String(from) + ',' + String(to));
@@ -472,6 +510,9 @@ export struct GXiangqi {
       this.msg = side === BLACK ? TG('将军！红方应将') : TG('将军！黑方应将');
     } else {
       this.msg = side === BLACK ? TG('黑方走') : TG('红方走');
+    }
+    if (sideOf(p) === BLACK) {
+      this.msg = TG('AI：') + this.whyXq(from, to, cap);
     }
     this.scheduleDraw();
     if (this.turn === BLACK && !this.over && !LanMatch.isActive()) {
