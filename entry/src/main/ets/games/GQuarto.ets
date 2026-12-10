@@ -56,6 +56,7 @@ export struct GQuarto {
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
   }
 
   onRestart(): void { this.cancelAi(); this.startedAt = Date.now(); this.reset(); }
@@ -221,6 +222,30 @@ LanRace.noteDone();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(); }, 420);
   }
 
+  /** 一步的「为什么」：给颗难用的 / 成线获胜 / 防守（纯函数） */
+  private whyQuarto(code: number): string {
+    if (code === 1) { return TG('给颗难用的'); }
+    if (code === 2) { return TG('成线获胜'); }
+    return TG('防守');
+  }
+
+  private wouldWinAt(idx: number, p: number): boolean {
+    const b: number[] = this.board.slice();
+    b[idx] = p;
+    const save: number[] = this.board;
+    this.board = b;
+    const win: boolean = this.boardLineWin();
+    this.board = save;
+    return win;
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyQuarto(1) === TG('给颗难用的');
+    const b: boolean = this.whyQuarto(2) === TG('成线获胜');
+    const c: boolean = this.whyQuarto(3) === TG('防守');
+    console.info('QUARTOWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(): void {
     if (this.over || this.turn !== 2) { return; }
     const diff: number = GameDiff.of('quarto');
@@ -231,9 +256,14 @@ LanRace.noteDone();
       if (avail.length === 0) { return; }
       const pick: number = diff === 0 ? avail[Math.floor(Math.random() * avail.length)] : this.bestGift(avail);
       this.choosePiece(pick);
+      if (!this.over) { this.msg = TG('AI：') + this.whyQuarto(1); }
     } else {
       const idx: number = this.bestSpot(diff);
-      if (idx >= 0) { this.placeAt(idx); }
+      if (idx >= 0) {
+        const win: boolean = this.wouldWinAt(idx, this.hand);
+        this.placeAt(idx);
+        if (!this.over) { this.msg = TG('AI：') + this.whyQuarto(win ? 2 : 3); }
+      }
     }
   }
 

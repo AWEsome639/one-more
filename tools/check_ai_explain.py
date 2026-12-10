@@ -40,6 +40,7 @@ NEED = [
     ('GOrderChaos.ets', 'whyOrderChaos', 'ORDERCHAOSWHYTEST'),
     ('GMorris.ets', 'whyMorris', 'MORRISWHYTEST'),
     ('GQuoridor.ets', 'whyQuoridor', 'QUORIDORWHYTEST'),
+    ('GQuarto.ets', 'whyQuarto', 'QUARTOWHYTEST'),
 ]
 
 
