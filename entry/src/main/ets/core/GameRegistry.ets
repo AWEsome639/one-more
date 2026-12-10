@@ -450,6 +450,8 @@ export const GAMES: GameMeta[] = [
   { id: 'visual_search_all', name: '视觉搜索进阶', tagline: '难搜索', category: GameCategory.SPATIAL, icon: '🔍', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['medium', 'normal', 'pausable', 'ps_search', 'space', 'tap', 'untimed'], enName: 'Visual Search All', enTagline: 'Find the target among the crowd' },
   { id: 'visual_statistical_learning', name: '统计学习', tagline: '发现隐藏规律', category: GameCategory.SPATIAL, icon: '📉', color: Palette.teal, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['medium', 'normal', 'pausable', 'ps_attention', 'space', 'tap', 'untimed'], enName: 'Visual Statistical Learning', enTagline: 'A puzzle about shape and space' },
   { id: 'wireframe_3d_rotation', name: '线框旋转', tagline: '判断 3D 旋转', category: GameCategory.SPATIAL, icon: '📐', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['brainy', 'hard', 'long', 'pausable', 'ps_maze', 'space', 'tap', 'untimed'], enName: 'Wireframe 3D Rotation', enTagline: 'Picture the object in your head and rotate it' },
+  { id: 'backgammon', name: '西洋双陆', tagline: '掷骰走子，先走完 15 子', category: GameCategory.BOARD, icon: '🎲', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 20, tags: ['classic', 'board', '2p', 'dice', 'strategy'], enName: 'Backgammon', enTagline: 'Roll, move, bear off all fifteen' },
+
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */

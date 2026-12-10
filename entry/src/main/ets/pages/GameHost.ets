@@ -102,6 +102,7 @@ import { GSim } from '../games/GSim';
 import { GOrderChaos } from '../games/GOrderChaos';
 import { GNineHoles } from '../games/GNineHoles';
 import { GHex } from '../games/GHex';
+import { GBackgammon } from '../games/GBackgammon';
 import { GBattleship } from '../games/GBattleship';
 import { GYavalath } from '../games/GYavalath';
 import { GSantorini } from '../games/GSantorini';
@@ -1762,6 +1763,8 @@ struct GameHost {
             GBattleship({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'hex') {
             GHex({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+          } else if (this.gameId === 'backgammon') {
+            GBackgammon({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'nine_holes') {
             GNineHoles({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'order_chaos') {

@@ -23868,7 +23868,22 @@ export const HOW_TO: Record<string, HowTo> = {
       'اقفز فوق قطعة الخصم إلى الخلية الفارغة بعدها لتأكلها؛ وواصل القفز إن أمكن',
       'إذا توفرت أكلة وجب أخذها؛ وبلوغ الحافة الأخيرة يرقّيك إلى ملك يستطيع الرجوع للخلف',
       'تفوز عندما يخلو خصمك من القطع أو من حركة مشروعة'
-    ]}
+    ]},
+
+  'backgammon': {
+    zh: ['24 个点，双方各 15 子；白方朝 0 号方向走，黑方朝 23 号方向走', '每回合掷两枚骰子，按点数各走一步；双数可走四步；落点有 1 枚敌子就打回中场', '15 子全部进入自己的内盘后才能离盘；先走完全部 15 子者胜'],
+    en: ['24 points; 15 pieces each. White moves toward point 0, black toward 23', 'Roll two dice and move one step per die; doubles give four moves; a single enemy piece on the target is sent to the bar', 'All 15 pieces must be in your home board before bearing off; first to bear off all wins'],
+    ja: ['24ポイント、双方各15子；白は0番の方向へ進み、黒は23番の方向へ進む', '毎ターンサイコロを2つ振り、出た目の数だけそれぞれ進む。ゾロ目は4マス進める。止まったマスに敵の駒が1枚あれば、それを中场に戻す。', '15子全てが自分の内盤に入ってからでないと上がれない；先に15子全てを上がり切った者が勝ち'],
+    ko: ['24개의 점, 양측 각 15개의 돌; 백은 0번 방향으로, 흑은 23번 방향으로 이동한다.', '매 턴 주사위 두 개를 던져 눈금 수만큼 각각 한 걸음씩 이동한다. 짝수가 나오면 네 걸음을 갈 수 있다. 도착 지점에 적의 말이 1개 있으면 그 말을 중앙으로 되돌려보낸다.', '15개의 자식이 모두 자신의 내반에 들어간 후에야 판을 떠날 수 있다; 먼저 15개의 자식을 모두 이동시킨 쪽이 승리한다.'],
+    fr: ['24 points; 15 pièces chacun. Les blancs se déplacent vers le point 0, les noirs vers le 23', 'Lancez deux dés et déplacez-vous d\'un pas par dé ; les doubles donnent quatre mouvements ; une pièce ennemie seule sur la case cible est envoyée sur la barre', 'Les 15 pièces doivent être dans votre tableau intérieur avant de commencer à sortir ; le premier à sortir toutes ses pièces gagne'],
+    de: ['24 Punkte; 15 Steine pro Spieler. Weiß zieht in Richtung Punkt 0, Schwarz in Richtung 23', 'Wirf zwei Würfel und ziehe pro Würfel einen Schritt; Pasch gibt vier Züge; ein einzelner gegnerischer Stein auf dem Zielfeld wird auf die Bar geschickt', 'Alle 15 Steine müssen sich in deinem Heimfeld befinden, bevor du abräumen darfst; wer zuerst alle abgeräumt hat, gewinnt'],
+    es: ['24 puntos; 15 fichas cada uno. Las blancas se mueven hacia el punto 0, las negras hacia el 23', 'Tira dos dados y mueve un paso por dado; los dobles dan cuatro movimientos; una sola ficha enemiga en el punto objetivo se envía a la barra', 'Las 15 fichas deben estar en tu cuadro interno antes de sacar; el primero en sacar todas gana'],
+    ru: ['24 пункта; по 15 шашек у каждого. Белые движутся к пункту 0, чёрные — к 23', 'Бросайте две кости и передвигайте шашки на число шагов, равное выпавшим очкам; дубль даёт четыре хода; одна вражеская шашка на поле, куда вы ходите, отправляется на бар', 'Все 15 шашек должны находиться в вашем доме, прежде чем вы начнёте выбрасывать их; тот, кто первым выбросит все шашки, побеждает'],
+    ar: ['24 نقطة؛ 15 قطعة لكل لاعب. الأبيض يتحرك نحو النقطة 0، والأسود نحو 23', 'ارمِ نردين وحرّك خطوة واحدة لكل نرد؛ الزوجي يعطي أربع حركات؛ قطعة العدو الوحيدة على الهدف تُرسل إلى الحاجز', 'يجب أن تكون كل القطع الـ15 في لوحتك الداخلية قبل البدء بالإخراج؛ أول من يُخرج كل قطعه يفوز'],
+    pt: ['24 pontos; 15 peças cada. As brancas movem-se em direção ao ponto 0, as pretas em direção ao 23', 'Role dois dados e mova um passo por dado; duplas dão quatro movimentos; uma única peça inimiga no alvo é enviada para a barra', 'Todas as 15 peças devem estar no seu tabuleiro interno antes de começar a remover; o primeiro a remover todas vence'],
+    it: ['24 punti; 15 pedine ciascuno. Il bianco si muove verso il punto 0, il nero verso il 23', 'Tira due dadi e muovi un passo per dado; i doppi danno quattro mosse; una singola pedina avversaria sul punto di arrivo viene mandata nella barra', 'Tutte le 15 pedine devono essere nella propria tavola di casa prima di cominciare a rimuoverle; il primo a rimuoverle tutte vince'],
+  },
+
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

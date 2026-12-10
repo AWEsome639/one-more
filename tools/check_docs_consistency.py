@@ -51,8 +51,8 @@ def main() -> int:
     bad = []
     if str(games) not in docs:
         bad.append('文档未出现游戏数 %d' % games)
-    if not re.search(r'\b99\b', docs):
-        bad.append('文档未出现成就数 99')
+    if not re.search(r'\b100\b', docs):
+        bad.append('文档未出现成就数 100')
     if str(lan) not in docs:
         bad.append('文档未出现局域网数 %d' % lan)
     if ver and ver.group(1) not in docs:
@@ -64,7 +64,7 @@ def main() -> int:
         if ('RC%d' % latest[0]) not in docs:
             bad.append('文档未出现最新包号 RC%d' % latest[0])
 
-    print('DOCCHECK games=%d achievements=99 lan=%d latest=%s' %
+    print('DOCCHECK games=%d achievements=100 lan=%d latest=%s' %
           (games, lan, latest[1] if latest else 'none'))
     if bad:
         print('DOCCHECK FAIL %d 处' % len(bad))
