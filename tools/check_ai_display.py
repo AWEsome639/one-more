@@ -30,6 +30,7 @@ NEED = [
     ('GConnectFour.ets', 'msg', 'AI：'),
     ('GDraughts.ets', 'msg', 'AI：'),
     ('GGo9.ets', 'msg', 'AI：'),
+    ('GHex.ets', 'msg', 'AI：'),
 ]
 
 FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy)\b')

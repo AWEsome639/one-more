@@ -51,6 +51,7 @@ export struct GHex {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
@@ -254,6 +255,20 @@ export struct GHex {
     return best;
   }
 
+  /** 一步的「为什么」（纯函数，可复算） */
+  private whyHex(code: number): string {
+    if (code === 1) { return TG('缩短连接'); }
+    if (code === 2) { return TG('挡住你的路'); }
+    return TG('扩张');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyHex(1) === TG('缩短连接');
+    const b: boolean = this.whyHex(2) === TG('挡住你的路');
+    const c: boolean = this.whyHex(3) === TG('扩张');
+    console.log('HEXWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' own=' + String(a) + ' block=' + String(b));
+  }
+
   private aiMove(level: number): void {
     if (this.over || this.turn !== 2) { return; }
     const free: number[] = [];
@@ -275,7 +290,16 @@ export struct GHex {
       const sc: number = -mine * 2 - theirs + Math.random() * (level === 1 ? 2 : 0);
       if (sc > bestScore) { bestScore = sc; best = i; }
     }
+    const mineBefore: number = this.distTo(2, 2);
+    const theirsBefore: number = this.distTo(1, 1);
     this.place(best);
+    if (!this.over) {
+      const mineAfter: number = this.distTo(2, 2);
+      const theirsAfter: number = this.distTo(1, 1);
+      let code: number = 3;
+      if (mineAfter < mineBefore) { code = 1; } else if (theirsAfter > theirsBefore) { code = 2; }
+      this.msg = TG('AI：') + this.whyHex(code);
+    }
   }
 
   private hint(): void {
