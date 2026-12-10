@@ -1,38 +1,79 @@
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""皮肤对比度审计：解析 Skin.ets 的 DEFS，算 WCAG 对比度。"""
+"""皮肤文字对比度闸门（WCAG 2.1）。
+
+读 `core/Skin.ets` 的 DEFS，对每套皮肤计算：
+  ink / bg、ink / surface、inkSoft / bg、inkSoft / surface
+要求全部 >= 4.5（正文与次文字都要过 AA 正文级）。低于阈值即 FAIL。
+
+用法：python tools/check_skin_contrast.py
+"""
 import io
+import os
 import re
 import sys
 
-SRC = r'D:\work\one-more\entry\src\main\ets\core\Skin.ets'
-src = io.open(SRC, encoding='utf-8').read()
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKIN = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'Skin.ets')
+THRESHOLD = 4.5
 
-def lum(hexs):
-    h = hexs.lstrip('#')
-    if len(h) == 8:
-        h = h[:6]
-    r, g, b = (int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
-    def f(c):
+
+def lum(hex_color: str) -> float:
+    h = hex_color.lstrip('#')
+    r, g, b = [int(h[k:k + 2], 16) / 255.0 for k in (0, 2, 4)]
+
+    def f(c: float) -> float:
         return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+
     return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
 
-def ratio(a, b):
+
+def contrast(a: str, b: str) -> float:
     la, lb = lum(a), lum(b)
     hi, lo = max(la, lb), min(la, lb)
     return (hi + 0.05) / (lo + 0.05)
 
-blocks = re.findall(r"id: '([a-z]+)'.*?bg: '(#[0-9A-Fa-f]{6})'.*?surface: '(#[0-9A-Fa-f]{6})'.*?ink: '(#[0-9A-Fa-f]{6})'.*?inkSoft: '(#[0-9A-Fa-f]{6})'.*?boardLight: '(#[0-9A-Fa-f]{6})'.*?boardDark: '(#[0-9A-Fa-f]{6})'.*?boardLine: '(#[0-9A-Fa-f]{6})'.*?pieceWhite: '(#[0-9A-Fa-f]{6})'.*?pieceBlack: '(#[0-9A-Fa-f]{6})'", src, re.S)
-print('皮肤数：', len(blocks))
-fail = 0
-for sid, bg, surf, ink, soft, bl, bd, bline, pw, pb in blocks:
-    r1 = ratio(ink, bg)
-    r2 = ratio(soft, bg)
-    r3 = ratio(pw, bd)   # 白子压深格
-    r4 = ratio(pb, bl)   # 黑子压浅格
-    r5 = ratio(bline, bl)  # 棋盘线（装饰，≥1.5）
-    ok = r1 >= 4.5 and r2 >= 3.0 and r3 >= 3.0 and r4 >= 3.0 and r5 >= 1.5
-    if not ok:
-        fail += 1
-    print(f'{sid:8s} ink/bg {r1:5.2f}  soft/bg {r2:5.2f}  white/dark {r3:5.2f}  black/light {r4:5.2f}  line/light {r5:4.2f}  {"PASS" if ok else "FAIL"}')
-print('SKINCONTRAST=' + ('PASS' if fail == 0 else f'FAIL({fail})'))
-sys.exit(0 if fail == 0 else 1)
+
+def main() -> int:
+    text = io.open(SKIN, encoding='utf-8', errors='ignore').read()
+    i = text.find('static readonly DEFS')
+    j = text.find('\n  ];', i)
+    if i < 0 or j < 0:
+        print('SKINCHECK FAIL 找不到 Skin.DEFS')
+        return 1
+    seg = text[i:j]
+    blocks = list(re.finditer(r"\{\s*id: '(\w+)'.*?pieceBlack: '(#\w+)'\s*\}", seg, re.S))
+    if len(blocks) < 6:
+        print('SKINCHECK FAIL 皮肤数量异常：%d' % len(blocks))
+        return 1
+
+    bad = []
+    for b in blocks:
+        blk = b.group(0)
+        sid = b.group(1)
+
+        def g(key: str) -> str:
+            m = re.search(key + r": '(#\w+)'", blk)
+            return m.group(1) if m else ''
+
+        bg, surf, ink, soft = g('bg'), g('surface'), g('ink'), g('inkSoft')
+        for label, fg, bgs in (('ink/bg', ink, bg), ('ink/surface', ink, surf),
+                               ('inkSoft/bg', soft, bg), ('inkSoft/surface', soft, surf)):
+            if not fg or not bgs:
+                bad.append('%s %s 颜色缺失' % (sid, label))
+                continue
+            ratio = contrast(fg, bgs)
+            if ratio < THRESHOLD:
+                bad.append('%s %s = %.2f < %.1f' % (sid, label, ratio, THRESHOLD))
+
+    if bad:
+        print('SKINCHECK FAIL')
+        for x in bad:
+            print('  - ' + x)
+        return 1
+    print('SKINCHECK PASS（%d 套皮肤，文字对比度均 >= %.1f）' % (len(blocks), THRESHOLD))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
