@@ -804,7 +804,7 @@ export struct GGo9 {
     const a: boolean = this.whyGo9(1, 3).indexOf(TG('提子')) >= 0;
     const b: boolean = this.whyGo9(2, 0) === TG('逃出打吃');
     const c: boolean = this.whyGo9(3, 0) === TG('扩张');
-    console.log('GO9WHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' escape=' + String(b));
+    console.info('GO9WHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' escape=' + String(b));
   }
 
   /** 把 AI 选的一手落下去（工作线程与降级共用） */
