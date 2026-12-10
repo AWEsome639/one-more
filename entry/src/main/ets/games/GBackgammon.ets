@@ -467,7 +467,7 @@ export struct GBackgammon {
   }
 
   private boardH(): number {
-    return this.boardW() * 0.86;
+    return this.boardW() * 0.80;
   }
 
   private slotRect(i: number): number[] {
@@ -508,14 +508,18 @@ export struct GBackgammon {
     const h: number = this.boardH();
     const sk = Skin.def();
     const pw: number = w / 12;
-    const playH: number = h - 38;
+    const playH: number = h;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = this.theme.surface;
     ctx.fillRect(0, 0, w, h);
     // 中央 bar
     ctx.fillStyle = Skin.altBg(this.theme.surfaceAlt);
     ctx.fillRect(w / 2 - 12, 4, 24, playH - 8);
-    // 24 个三角点位
+    // 24 个三角点位（裁剪在 play 区内，叠子不会压到底栏）
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, w, playH);
+    ctx.clip();
     for (let i = 0; i < PTS; i++) {
       const col: number = i < 12 ? i : 23 - i;
       const top: boolean = i >= 12;
@@ -565,6 +569,7 @@ export struct GBackgammon {
       }
     }
     // bar 上的子
+    ctx.restore();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.font = 'bold ' + Math.floor(pw * 0.34) + 'px sans-serif';
@@ -572,35 +577,6 @@ export struct GBackgammon {
     ctx.fillText(String(this.barW), w / 2, playH * 0.40);
     ctx.fillStyle = '#E8ECF1';
     ctx.fillText(String(this.barB), w / 2, playH * 0.60);
-    // 骰子 / 离盘
-    const dcount: number = this.dice.length;
-    if (dcount === 0) {
-      const sz0: number = Math.min(pw * 0.55, 26);
-      for (let k = 0; k < 2; k++) {
-        const x0: number = 10 + k * (sz0 + 8);
-        const y0: number = h - sz0 - 6;
-        ctx.fillStyle = Skin.altBg(this.theme.surfaceAlt);
-        ctx.fillRect(x0, y0, sz0, sz0);
-        ctx.fillStyle = this.theme.inkFaint;
-        ctx.font = 'bold ' + Math.floor(sz0 * 0.6) + 'px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('?', x0 + sz0 / 2, y0 + sz0 / 2 + 1);
-      }
-    }
-    for (let k = 0; k < dcount; k++) {
-      const sz: number = Math.min(pw * 0.55, 26);
-      const x: number = 10 + k * (sz + 8);
-      const y: number = h - sz - 6;
-      ctx.fillStyle = this.usedDice[k] ? Skin.altBg(this.theme.surfaceAlt) : Palette.amber;
-      ctx.fillRect(x, y, sz, sz);
-      ctx.fillStyle = this.usedDice[k] ? this.theme.inkFaint : '#1A1D22';
-      ctx.font = 'bold ' + Math.floor(sz * 0.6) + 'px sans-serif';
-      ctx.fillText(String(this.dice[k]), x + sz / 2, y + sz / 2 + 1);
-    }
-    ctx.fillStyle = this.theme.inkSoft;
-    ctx.font = Math.floor(pw * 0.34) + 'px sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText(TG('离盘') + ' ' + String(this.offW) + ':' + String(this.offB), w - 8, h - 20);
   }
 
   build() {
@@ -628,6 +604,23 @@ export struct GBackgammon {
             this.reset();
           })
       }.width('100%').padding({ left: Space.md, right: Space.md })
+
+      Row({ space: Space.sm }) {
+        if (this.dice.length === 0) {
+          Text('🎲 —').fontSize(FontSize.sm).fontColor(this.theme.inkFaint)
+        } else {
+          ForEach(this.dice, (d: number, idx: number) => {
+            Text(String(d))
+              .fontSize(FontSize.md).fontWeight(FontWeight.Bold)
+              .fontColor(this.usedDice[idx] ? this.theme.inkFaint : '#1A1D22')
+              .backgroundColor(this.usedDice[idx] ? Skin.altBg(this.theme.surfaceAlt) : Palette.amber)
+              .width(28).height(28).textAlign(TextAlign.Center)
+              .borderRadius(Radius.sm)
+          }, (d: number, idx: number) => String(idx))
+        }
+        Text(TG('离盘') + ' ' + String(this.offW) + ' : ' + String(this.offB))
+          .fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+      }.width('100%').justifyContent(FlexAlign.Center)
 
       Canvas(this.ctx)
         .width(this.boardW())
