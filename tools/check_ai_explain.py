@@ -32,6 +32,7 @@ NEED = [
     ('GHex.ets', 'whyHex', 'HEXWHYTEST'),
     ('GSantorini.ets', 'whySantorini', 'SANTORINIWHYTEST'),
     ('GOware.ets', 'whyOware', 'OWAREWHYTEST'),
+    ('GNineHoles.ets', 'whyNineHoles', 'NINEWHYTEST'),
 ]
 
 

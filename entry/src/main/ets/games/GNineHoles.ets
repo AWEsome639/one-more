@@ -58,6 +58,7 @@ export struct GNineHoles {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
@@ -223,6 +224,22 @@ export struct GNineHoles {
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(lv); }, 360);
   }
 
+  /** 一步的「为什么」：连成三子 / 挡住你的三 / 占中心 / 改善位置 */
+  private whyNineHoles(code: number): string {
+    if (code === 1) { return TG('连成三子'); }
+    if (code === 2) { return TG('挡住你的三'); }
+    if (code === 3) { return TG('占中心'); }
+    return TG('改善位置');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyNineHoles(1) === TG('连成三子');
+    const b: boolean = this.whyNineHoles(2) === TG('挡住你的三');
+    const c: boolean = this.whyNineHoles(3) === TG('占中心');
+    const d: boolean = this.whyNineHoles(4) === TG('改善位置');
+    console.info('NINEWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(level: number): void {
     if (this.over || this.turn !== 2) { return; }
     // 摆子阶段：中心 > 角 > 边
@@ -232,6 +249,7 @@ export struct GNineHoles {
         const i: number = order[k];
         if (this.cells[i] === 0 && this.placed[1] < 3) {
           this.tap(i);
+          if (!this.over) { this.msg = TG('AI：') + this.whyNineHoles(3); }
           return;
         }
       }
@@ -274,7 +292,7 @@ export struct GNineHoles {
           this.cells = c;
           this.sel = -1;
           this.turn = 1;
-          this.msg = TG('走子：点自己的子，再点相邻空格');
+          this.msg = TG('AI：') + this.whyNineHoles(2);
           this.draw();
           return;
         }
@@ -287,7 +305,7 @@ export struct GNineHoles {
     this.sel = -1;
     if (this.winOf(c, 2)) { this.finish(2); return; }
     this.turn = 1;
-    this.msg = TG('走子：点自己的子，再点相邻空格');
+    this.msg = TG('AI：') + this.whyNineHoles(4);
     this.draw();
   }
 
