@@ -316,6 +316,16 @@ export struct GBackgammon {
     this.draw();
   }
 
+  /** 玩家离盘：需要先选中一枚内盘棋子，且 targets 里含 -2 */
+  private bearOff(): void {
+    if (!this.canAct() || this.sel < 0) { return; }
+    const die: number = this.pickDieFor(this.sel, -2, false);
+    if (die <= 0) { return; }
+    if (LanMatch.isActive()) { LanMatch.record('m' + this.sel + ',-2,' + die); }
+    this.applyOne(this.turn, this.sel, -2, false, die);
+    if (this.allDiceUsed() && !this.over) { this.endTurn(); }
+  }
+
   private pickDieFor(from: number, to: number, bar: boolean): number {
     for (let di = 0; di < this.dice.length; di++) {
       if (this.usedDice[di]) { continue; }
@@ -604,6 +614,12 @@ export struct GBackgammon {
             this.reset();
           })
       }.width('100%').padding({ left: Space.md, right: Space.md })
+
+      if (this.sel >= 0 && this.targets.indexOf(-2) >= 0) {
+        Button(TG('离盘')).fontSize(FontSize.sm)
+          .backgroundColor(Palette.emerald).fontColor('#FFFFFF')
+          .onClick(() => { Haptics.tap(); this.bearOff(); })
+      }
 
       Row({ space: Space.sm }) {
         if (this.dice.length === 0) {
