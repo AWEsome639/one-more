@@ -459,15 +459,22 @@ export struct GBackgammon {
     p[3] = 15;
     this.pts = p;
     const e3: boolean = this.canBear(WHITE, 3, 4) === true;
+    // 离盘按钮的取骰逻辑：全部内盘 + 骰 4 + 点 3 ⇒ 返回 4
+    this.pts = p;
+    this.dice = [4];
+    this.usedDice = [false];
+    const e4: boolean = this.pickDieFor(3, -2, false) === 4;
     // 打子：落点只有 1 枚敌子
     this.pts = p;
     this.pts[3] = 0;
     this.pts[2] = 1;
     this.pts[10] = -1;
+    this.dice = [1];
+    this.usedDice = [false];
     this.applyOne(WHITE, 3, 9, false, 1);
     this.testing = false;
-    console.info('BGTEST self=' + ((a && e1 && e2 && e3) ? 'PASS' : 'FAIL')
-      + ' start=' + String(a) + ' entry=' + String(e1) + ' gate=' + String(e2) + ' bear=' + String(e3));
+    console.info('BGTEST self=' + ((a && e1 && e2 && e3 && e4) ? 'PASS' : 'FAIL')
+      + ' start=' + String(a) + ' entry=' + String(e1) + ' gate=' + String(e2) + ' bear=' + String(e3) + ' pick=' + String(e4));
     this.testing = false;
     this.reset();
   }
