@@ -42,6 +42,7 @@ NEED = [
     ('GQuoridor.ets', 'whyQuoridor', 'QUORIDORWHYTEST'),
     ('GQuarto.ets', 'whyQuarto', 'QUARTOWHYTEST'),
     ('GPentago.ets', 'whyPentago', 'PENTAGOWHYTEST'),
+    ('GDotsBoxes.ets', 'whyDots', 'DOTSWWHYTEST'),
 ]
 
 

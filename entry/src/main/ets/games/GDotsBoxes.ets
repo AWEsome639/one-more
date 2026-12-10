@@ -58,6 +58,7 @@ export struct GDotsBoxes {
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
   }
 
   onRestart(): void { this.cancelAi(); this.startedAt = Date.now(); this.reset(); }
@@ -197,6 +198,20 @@ LanRace.noteDone();
     return best;
   }
 
+  /** 一步的「为什么」：补到格子 / 安全落子 / 只能送格（纯函数） */
+  private whyDots(code: number): string {
+    if (code === 1) { return TG('补到格子'); }
+    if (code === 2) { return TG('安全落子'); }
+    return TG('只能送格');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyDots(1) === TG('补到格子');
+    const b: boolean = this.whyDots(2) === TG('安全落子');
+    const c: boolean = this.whyDots(3) === TG('只能送格');
+    console.info('DOTSWWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(): void {
     if (this.over || this.turn !== 2) { return; }
     const best: number[] = this.bestMove(2);
@@ -204,15 +219,16 @@ LanRace.noteDone();
     const gained: number = this.place(best[0] === 1, best[1], best[2], 2);
     if (gained > 0) {
       this.scoreY = this.scoreY + gained;
-      this.msg = TG('黄方补到') + ' ' + String(gained) + ' ' + TG('格');
+      this.msg = TG('AI：') + this.whyDots(1) + ' ' + String(gained) + ' ' + TG('格');
       this.tick++;
       this.draw();
       if (this.finishIfDone()) { return; }
       this.scheduleAi();
       return;
     }
+    const gift: number = this.giftScore(1);
     this.turn = 1;
-    this.msg = TG('红方回合');
+    this.msg = TG('AI：') + this.whyDots(gift > 0 ? 3 : 2);
     this.tick++;
     this.draw();
     this.finishIfDone();
