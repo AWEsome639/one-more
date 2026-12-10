@@ -30,6 +30,7 @@ NEED = [
     ('GDraughts.ets', 'whyDraughts', 'DRAUGHTWHYTEST'),
     ('GGo9.ets', 'whyGo9', 'GO9WHYTEST'),
     ('GHex.ets', 'whyHex', 'HEXWHYTEST'),
+    ('GSantorini.ets', 'whySantorini', 'SANTORINIWHYTEST'),
 ]
 
 

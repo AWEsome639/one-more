@@ -63,6 +63,7 @@ export struct GSantorini {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
@@ -327,6 +328,22 @@ export struct GSantorini {
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(lv); }, 380);
   }
 
+  /** 一步的「为什么」（纯函数，可复算） */
+  private whySantorini(code: number): string {
+    if (code === 1) { return TG('登顶获胜'); }
+    if (code === 2) { return TG('爬上更高层'); }
+    if (code === 4) { return TG('封住登顶位'); }
+    return TG('造塔');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whySantorini(1) === TG('登顶获胜');
+    const b: boolean = this.whySantorini(2) === TG('爬上更高层');
+    const c: boolean = this.whySantorini(3) === TG('造塔');
+    const d: boolean = this.whySantorini(4) === TG('封住登顶位');
+    console.info('SANTORINIWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
+  }
+
   /** AI 一步（放置 / 走 / 造）；内部串起完整回合 */
   private aiStep(level: number): void {
     if (this.over || this.turn !== 2) { return; }
@@ -348,6 +365,7 @@ export struct GSantorini {
       return;
     }
     // 走：优先直接上 3 层
+    let reason: number = 3;
     const mine: number[] = [2, 3];
     let moveFrom: number = -1;
     let moveTo: number = -1;
@@ -366,6 +384,9 @@ export struct GSantorini {
       }
     }
     if (moveTo < 0) { return; }
+    const fromLv: number = this.levels[moveFrom];
+    const toLv: number = this.levels[moveTo];
+    if (toLv === 3) { reason = 1; } else if (toLv > fromLv) { reason = 2; }
     this.sel = mine[0] === this.workers.indexOf(moveFrom) ? mine[0] : mine[1];
     this.tap(moveTo);
     if (this.over) { return; }
@@ -382,12 +403,15 @@ export struct GSantorini {
       for (let w = 0; w < 2; w++) {
         const op: number = this.workers[w];
         if (op < 0) { continue; }
-        if (this.nbrs(op).includes(b) && this.levels[b] === 2) { sc += 30; }
+        if (this.nbrs(op).includes(b) && this.levels[b] === 2) { sc += 30; if (this.levels[b] === 2) { reason = 4; } }
       }
       sc += Math.random() * (level === 0 ? 6 : 2);
       if (sc > bestBScore) { bestBScore = sc; bestB = b; }
     }
     if (bestB >= 0) { this.tap(bestB); }
+    if (!this.over) {
+      this.msg = TG('AI：') + this.whySantorini(reason);
+    }
   }
 
   private hint(): void {
