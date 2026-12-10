@@ -56,7 +56,7 @@ def main() -> int:
         for p in problems[:20]:
             print('  ✗ ' + p)
         return 1
-    print('DUPCHECK PASS（DICT / EXTRA 无重复 key）')
+    print('DUPCHECK PASS（DICT / EXTRA / GAME_NAME / GAME_TAGLINE 无重复 key）')
     return 0
 
 
