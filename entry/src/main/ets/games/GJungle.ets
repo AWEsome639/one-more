@@ -80,6 +80,7 @@ export struct GJungle {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) {
       this.turn = RED;
       this.msg = this.myColor() === RED ? TG('红方走') : TG('等红方开局');
@@ -387,6 +388,46 @@ LanRace.noteDone();
     return best;
   }
 
+  /** 这一步的「为什么」：入穴 / 鼠吃象 / 吃子 / 跳河 / 逼近 / 调整 */
+  private whyJungle(code: number): string {
+    if (code === 1) { return TG('进入兽穴获胜'); }
+    if (code === 2) { return TG('鼠吃象'); }
+    if (code === 3) { return TG('吃子'); }
+    if (code === 4) { return TG('跳过河'); }
+    if (code === 5) { return TG('逼近兽穴'); }
+    return TG('调整位置');
+  }
+
+  private whyCode(from: number, to: number): number {
+    if (this.inDen(to, RED)) { return 1; }
+    const cap: number = this.board[to];
+    const pc: number = this.board[from];
+    if (cap !== EMPTY) {
+      if (this.rankOf(pc) === 1 && this.rankOf(cap) === 8) { return 2; }
+      return 3;
+    }
+    if (Math.abs(this.xOf(from) - this.xOf(to)) > 1 || Math.abs(this.yOf(from) - this.yOf(to)) > 1) { return 4; }
+    const before: number = Math.abs(this.xOf(from) - 3) + Math.abs(this.yOf(from) - 8);
+    const after: number = Math.abs(this.xOf(to) - 3) + Math.abs(this.yOf(to) - 8);
+    return after < before ? 5 : 6;
+  }
+
+  private aiDo(from: number, to: number): void {
+    const code: number = this.whyCode(from, to);
+    this.doMove(from, to);
+    if (!this.over) { this.msg = TG('AI：') + this.whyJungle(code); }
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyJungle(1) === TG('进入兽穴获胜');
+    const b: boolean = this.whyJungle(2) === TG('鼠吃象');
+    const c: boolean = this.whyJungle(3) === TG('吃子');
+    const d: boolean = this.whyJungle(4) === TG('跳过河');
+    const e: boolean = this.whyJungle(5) === TG('逼近兽穴');
+    const f: boolean = this.whyJungle(6) === TG('调整位置');
+    console.info('JUNGLEWHYTEST self=' + ((a&&b&&c&&d&&e&&f) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(): void {
     if (this.over) { return; }
     const diff: number = GameDiff.of('jungle');
@@ -395,7 +436,7 @@ LanRace.noteDone();
     if (moves.length === 0) { this.endGame(true); return; }
     if (diff === 2) {
       const b2: number[] = this.search2(moves);
-      this.doMove(b2[0], b2[1]);
+      this.aiDo(b2[0], b2[1]);
       return;
     }
     let best: number[] = diff === 0 ? moves[Math.floor(Math.random() * moves.length)] : moves[0];
@@ -430,7 +471,7 @@ LanRace.noteDone();
       if (this.inDen(to, RED)) { sc += 10000; }
       if (sc > bestSc) { bestSc = sc; best = moves[k]; }
     }
-    this.doMove(best[0], best[1]);
+    this.aiDo(best[0], best[1]);
   }
 
   /** 我执哪色：单机恒红；联机房主红、加入方蓝 */

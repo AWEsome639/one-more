@@ -34,6 +34,7 @@ NEED = [
     ('GOware.ets', 'whyOware', 'OWAREWHYTEST'),
     ('GNineHoles.ets', 'whyNineHoles', 'NINEWHYTEST'),
     ('GAlquerque.ets', 'whyAlquerque', 'ALQUERQUEWHYTEST'),
+    ('GJungle.ets', 'whyJungle', 'JUNGLEWHYTEST'),
 ]
 
 
