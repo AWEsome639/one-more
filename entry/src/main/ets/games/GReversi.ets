@@ -116,6 +116,7 @@ export struct GReversi {
   private finished: boolean = false;
 
   aboutToAppear(): void {
+    this.runWhyTest();
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     // ★ 联机对局：对方走白方 —— 收到就当成「电脑的那一步」应用
     LanMatch.setHandler((d: string) => {

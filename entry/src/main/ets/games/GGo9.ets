@@ -311,6 +311,7 @@ export struct GGo9 {
   private finished: boolean = false;
 
   aboutToAppear(): void {
+    this.runWhyTest();
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     // ★ 联机对局：对方的落子 = 本局「AI 的那一步」
     LanMatch.setHandler((d: string) => {
