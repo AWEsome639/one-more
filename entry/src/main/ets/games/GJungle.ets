@@ -36,6 +36,7 @@ const TIGER: number = 6;
 const LION: number = 7;
 const ELEPHANT: number = 8;
 
+const EMOJI_JUNGLE: string[] = ['', '🐁', '🐈', '🐕', '🐺', '🐆', '🐯', '🦁', '🐘'];
 const CH_RED: string[] = ['', '鼠', '猫', '狗', '狼', '豹', '虎', '狮', '大象'];
 const CH_BLACK: string[] = ['', '鼠', '猫', '狗', '狼', '豹', '虎', '狮', '大象'];
 
@@ -592,7 +593,7 @@ LanRace.noteDone();
       ctx.font = 'bold ' + (c * 0.44) + 'px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(TG(CH_RED[Math.abs(p)]), x, y + 1);
+      ctx.fillText(EMOJI_JUNGLE[Math.abs(p)], x, y + 1);
     }
     // 可走点
     for (let k = 0; k < this.targets.length; k++) {
