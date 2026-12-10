@@ -463,11 +463,11 @@ export struct GBackgammon {
   }
 
   private boardW(): number {
-    return Math.min(Bp.width - 24, 520);
+    return Math.min(Bp.width - 20, 540);
   }
 
   private boardH(): number {
-    return this.boardW() * 0.62;
+    return this.boardW() * 0.80;
   }
 
   private slotRect(i: number): number[] {
@@ -507,62 +507,99 @@ export struct GBackgammon {
     const w: number = this.boardW();
     const h: number = this.boardH();
     const sk = Skin.def();
+    const pw: number = w / 12;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = this.theme.surface;
     ctx.fillRect(0, 0, w, h);
-    const cw: number = w / 12;
-    const ch: number = h / 2;
+    // 中央 bar
+    ctx.fillStyle = Skin.altBg(this.theme.surfaceAlt);
+    ctx.fillRect(w / 2 - 12, 4, 24, h - 8);
+    // 24 个三角点位
     for (let i = 0; i < PTS; i++) {
-      const r: number[] = this.slotRect(i);
-      const sel: boolean = this.sel === i;
-      const tgt: boolean = this.targets.indexOf(i) >= 0;
-      ctx.fillStyle = i % 2 === 0 ? sk.boardLight : sk.boardDark;
-      ctx.fillRect(r[0] + 1, r[1] + 1, r[2] - 2, r[3] - 2);
-      if (sel || tgt) {
-        ctx.strokeStyle = sel ? Palette.sky : Palette.emerald;
+      const col: number = i < 12 ? i : 23 - i;
+      const top: boolean = i >= 12;
+      const x0: number = col * pw + 2;
+      const x1: number = x0 + pw - 4;
+      const mid: number = (x0 + x1) / 2;
+      const yBase: number = top ? 6 : h - 6;
+      const yTip: number = top ? h * 0.42 : h * 0.58;
+      ctx.beginPath();
+      ctx.moveTo(x0, yBase);
+      ctx.lineTo(x1, yBase);
+      ctx.lineTo(mid, yTip);
+      ctx.closePath();
+      ctx.fillStyle = col % 2 === 0 ? sk.boardLight : sk.boardDark;
+      ctx.fill();
+      if (this.sel === i || this.targets.indexOf(i) >= 0) {
+        ctx.strokeStyle = this.sel === i ? Palette.sky : Palette.emerald;
         ctx.lineWidth = 3;
-        ctx.strokeRect(r[0] + 2, r[1] + 2, r[2] - 4, r[3] - 4);
-      }
-      const v: number = this.pts[i];
-      if (v !== 0) {
-        const n: number = Math.abs(v);
-        ctx.fillStyle = v > 0 ? '#FFFDF7' : '#22252B';
-        const cx: number = r[0] + r[2] / 2;
-        const cy: number = v > 0 ? r[1] + r[3] / 2 : r[1] + r[3] / 2;
-        ctx.beginPath();
-        ctx.arc(cx, cy, Math.min(r[2], r[3]) * 0.26, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = v > 0 ? '#C0392B' : '#5A6472';
-        ctx.lineWidth = 1.5;
         ctx.stroke();
-        ctx.fillStyle = v > 0 ? '#C0392B' : '#E8ECF1';
-        ctx.font = 'bold ' + Math.floor(cw * 0.26) + 'px sans-serif';
+      }
+      // 叠子
+      const v: number = this.pts[i];
+      if (v === 0) { continue; }
+      const n: number = Math.abs(v);
+      const who: number = v > 0 ? WHITE : BLACK;
+      const maxShow: number = 5;
+      const show: number = Math.min(n, maxShow);
+      const r: number = Math.min(pw * 0.31, h * 0.095);
+      for (let k = 0; k < show; k++) {
+        const t: number = k * (r * 1.25);
+        const cy: number = top ? yBase + r + 4 + t : yBase - r - 4 - t;
+        ctx.beginPath();
+        ctx.arc(mid, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = who === WHITE ? '#FFFDF7' : '#2B3038';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = who === WHITE ? '#C0392B' : '#15181D';
+        ctx.stroke();
+      }
+      if (n > maxShow) {
+        const cy: number = top ? yBase + r + 4 + show * r * 1.25 : yBase - r - 4 - show * r * 1.25;
+        ctx.fillStyle = who === WHITE ? '#C0392B' : '#E8ECF1';
+        ctx.font = 'bold ' + Math.floor(r) + 'px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(String(n), cx, cy + 1);
+        ctx.fillText(String(n), mid, cy);
       }
     }
-    // 中央 bar 与离盘区
-    ctx.fillStyle = this.theme.surfaceAlt;
-    ctx.fillRect(w / 2 - 10, 0, 20, h);
-    ctx.fillStyle = this.theme.inkFaint;
-    ctx.font = Math.floor(cw * 0.2) + 'px sans-serif';
-    ctx.fillText('B' + String(this.barW), w / 2, ch - 12);
-    ctx.fillText('W' + String(this.barB), w / 2, ch + 22);
-    // 骰子
-    for (let i = 0; i < this.dice.length; i++) {
-      const x: number = 12 + i * (cw * 0.72);
-      const y: number = h - 26;
-      ctx.fillStyle = this.usedDice[i] ? this.theme.surfaceAlt : Palette.amber;
-      ctx.fillRect(x, y, 22, 22);
-      ctx.fillStyle = this.usedDice[i] ? this.theme.inkFaint : '#1A1D22';
-      ctx.font = 'bold 14px sans-serif';
-      ctx.fillText(String(this.dice[i]), x + 11, y + 12);
+    // bar 上的子
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = 'bold ' + Math.floor(pw * 0.34) + 'px sans-serif';
+    ctx.fillStyle = '#C0392B';
+    ctx.fillText(String(this.barW), w / 2, h * 0.40);
+    ctx.fillStyle = '#E8ECF1';
+    ctx.fillText(String(this.barB), w / 2, h * 0.60);
+    // 骰子 / 离盘
+    const dcount: number = this.dice.length;
+    if (dcount === 0) {
+      const sz0: number = Math.min(pw * 0.55, 26);
+      for (let k = 0; k < 2; k++) {
+        const x0: number = 10 + k * (sz0 + 8);
+        const y0: number = h - sz0 - 2;
+        ctx.fillStyle = Skin.altBg(this.theme.surfaceAlt);
+        ctx.fillRect(x0, y0, sz0, sz0);
+        ctx.fillStyle = this.theme.inkFaint;
+        ctx.font = 'bold ' + Math.floor(sz0 * 0.6) + 'px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('?', x0 + sz0 / 2, y0 + sz0 / 2 + 1);
+      }
     }
-    // 离盘数
+    for (let k = 0; k < dcount; k++) {
+      const sz: number = Math.min(pw * 0.55, 26);
+      const x: number = 10 + k * (sz + 8);
+      const y: number = h - sz - 2;
+      ctx.fillStyle = this.usedDice[k] ? Skin.altBg(this.theme.surfaceAlt) : Palette.amber;
+      ctx.fillRect(x, y, sz, sz);
+      ctx.fillStyle = this.usedDice[k] ? this.theme.inkFaint : '#1A1D22';
+      ctx.font = 'bold ' + Math.floor(sz * 0.6) + 'px sans-serif';
+      ctx.fillText(String(this.dice[k]), x + sz / 2, y + sz / 2 + 1);
+    }
     ctx.fillStyle = this.theme.inkSoft;
-    ctx.font = Math.floor(cw * 0.2) + 'px sans-serif';
-    ctx.fillText(TG('离盘') + ' W' + String(this.offW) + ' B' + String(this.offB), w - 110, h - 12);
+    ctx.font = Math.floor(pw * 0.34) + 'px sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(TG('离盘') + ' ' + String(this.offW) + ' : ' + String(this.offB), w - 8, h - 14);
   }
 
   build() {
