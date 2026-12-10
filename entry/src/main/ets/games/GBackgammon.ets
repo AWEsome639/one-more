@@ -110,6 +110,12 @@ export struct GBackgammon {
     if (a === b) { this.dice = [a, a, a, a]; this.usedDice = [false, false, false, false]; }
     if (LanMatch.isActive()) { LanMatch.record('r' + a + ',' + b); }
     this.msg = this.turn === WHITE ? TG('该你了') : TG('该电脑了');
+    if (!this.hasMove(this.turn)) {
+      this.msg = TG('无子可走，换手');
+      this.draw();
+      this.endTurn();
+      return;
+    }
     this.draw();
     if (this.turn !== WHITE && !this.hotSeat) { this.scheduleAi(); }
   }
@@ -485,6 +491,10 @@ export struct GBackgammon {
     const h: number = this.boardH();
     const cw: number = w / 12;
     const ch: number = h / 2;
+    if (x > w / 2 - 14 && x < w / 2 + 14) {
+      if (this.barW > 0) { return -3; }
+      if (this.barB > 0) { return -4; }
+    }
     const col: number = Math.floor(x / cw);
     if (col < 0 || col > 11) { return -1; }
     if (y < ch) { return 23 - col; }

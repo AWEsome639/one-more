@@ -47,7 +47,7 @@ const LAN_GAMES: string[] = [
   'dominoes',             // 多米诺（2026-12-09：d 牌 / x 摸牌 / p 停手）
   'chess',                // 国际象棋（2026-12-09：f,t,promo,flag）
   'xiangqi',              // 中国象棋（2026-12-09：from,to）
-  'draughts',             // 国际跳棋（2026-12-09：from|tos|caps）
+  'draughts', 'backgammon',             // 国际跳棋（2026-12-09：from|tos|caps）
   'jungle',               // 斗兽棋（2026-12-09：from,to）
   'nine_morris',          // 九子棋（2026-12-09：p/m/r 动作）
   'pentago',              // 推转五子（2026-12-09：p/r 两步）
