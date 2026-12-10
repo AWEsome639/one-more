@@ -70,6 +70,7 @@ export struct GQuoridor {
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
   }
 
   onRestart(): void { this.cancelAi(); this.startedAt = Date.now(); this.reset(); }
@@ -364,18 +365,36 @@ LanRace.noteDone();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(); }, 420);
   }
 
+  /** 一步的「为什么」：封路 / 推进 / 绕路（纯函数） */
+  private whyQuoridor(code: number): string {
+    if (code === 1) { return TG('封路'); }
+    if (code === 2) { return TG('推进'); }
+    return TG('绕路');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyQuoridor(1) === TG('封路');
+    const b: boolean = this.whyQuoridor(2) === TG('推进');
+    const c: boolean = this.whyQuoridor(3) === TG('绕路');
+    console.info('QUORIDORWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(): void {
     if (this.over || this.turn !== 2) { return; }
     const diff: number = GameDiff.of('quoridor');
     const pick: number[] = this.chooseFor(2, diff);
-    if (pick[0] === 0) { this.applyMove(pick[1], pick[2]); }
-    else {
+    let code: number = 1;
+    if (pick[0] === 0) {
+      const before: number = this.dist(2);
+      this.applyMove(pick[1], pick[2]);
+      code = this.dist(2) < before ? 2 : 3;
+    } else {
       if (!this.placeWall(pick[3] === 1, pick[1], pick[2])) { return; }
       this.wlY--;
     }
     this.turn = 1;
     this.ply++;
-    this.msg = TG('红方回合');
+    this.msg = TG('AI：') + this.whyQuoridor(code);
     this.tick++;
     this.draw();
     if (this.checkWin()) { return; }
