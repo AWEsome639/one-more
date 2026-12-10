@@ -106,6 +106,7 @@ export struct GJungle {
 
   /** 纯规则自测：结果打 hilog（JUNGLETEST） */
   private runSelfTest(): void {
+    this.runWhyTest();
     const saved: number[] = this.board;
     const empty = (): void => {
       const b: number[] = [];
