@@ -467,7 +467,7 @@ export struct GBackgammon {
   }
 
   private boardH(): number {
-    return this.boardW() * 0.80;
+    return this.boardW() * 0.86;
   }
 
   private slotRect(i: number): number[] {
@@ -508,12 +508,13 @@ export struct GBackgammon {
     const h: number = this.boardH();
     const sk = Skin.def();
     const pw: number = w / 12;
+    const playH: number = h - 38;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = this.theme.surface;
     ctx.fillRect(0, 0, w, h);
     // 中央 bar
     ctx.fillStyle = Skin.altBg(this.theme.surfaceAlt);
-    ctx.fillRect(w / 2 - 12, 4, 24, h - 8);
+    ctx.fillRect(w / 2 - 12, 4, 24, playH - 8);
     // 24 个三角点位
     for (let i = 0; i < PTS; i++) {
       const col: number = i < 12 ? i : 23 - i;
@@ -521,8 +522,8 @@ export struct GBackgammon {
       const x0: number = col * pw + 2;
       const x1: number = x0 + pw - 4;
       const mid: number = (x0 + x1) / 2;
-      const yBase: number = top ? 6 : h - 6;
-      const yTip: number = top ? h * 0.42 : h * 0.58;
+      const yBase: number = top ? 6 : playH - 6;
+      const yTip: number = top ? playH * 0.42 : playH * 0.58;
       ctx.beginPath();
       ctx.moveTo(x0, yBase);
       ctx.lineTo(x1, yBase);
@@ -542,7 +543,7 @@ export struct GBackgammon {
       const who: number = v > 0 ? WHITE : BLACK;
       const maxShow: number = 5;
       const show: number = Math.min(n, maxShow);
-      const r: number = Math.min(pw * 0.31, h * 0.095);
+      const r: number = Math.min(pw * 0.30, playH * 0.085);
       for (let k = 0; k < show; k++) {
         const t: number = k * (r * 1.25);
         const cy: number = top ? yBase + r + 4 + t : yBase - r - 4 - t;
@@ -568,16 +569,16 @@ export struct GBackgammon {
     ctx.textBaseline = 'middle';
     ctx.font = 'bold ' + Math.floor(pw * 0.34) + 'px sans-serif';
     ctx.fillStyle = '#C0392B';
-    ctx.fillText(String(this.barW), w / 2, h * 0.40);
+    ctx.fillText(String(this.barW), w / 2, playH * 0.40);
     ctx.fillStyle = '#E8ECF1';
-    ctx.fillText(String(this.barB), w / 2, h * 0.60);
+    ctx.fillText(String(this.barB), w / 2, playH * 0.60);
     // 骰子 / 离盘
     const dcount: number = this.dice.length;
     if (dcount === 0) {
       const sz0: number = Math.min(pw * 0.55, 26);
       for (let k = 0; k < 2; k++) {
         const x0: number = 10 + k * (sz0 + 8);
-        const y0: number = h - sz0 - 2;
+        const y0: number = h - sz0 - 6;
         ctx.fillStyle = Skin.altBg(this.theme.surfaceAlt);
         ctx.fillRect(x0, y0, sz0, sz0);
         ctx.fillStyle = this.theme.inkFaint;
@@ -589,7 +590,7 @@ export struct GBackgammon {
     for (let k = 0; k < dcount; k++) {
       const sz: number = Math.min(pw * 0.55, 26);
       const x: number = 10 + k * (sz + 8);
-      const y: number = h - sz - 2;
+      const y: number = h - sz - 6;
       ctx.fillStyle = this.usedDice[k] ? Skin.altBg(this.theme.surfaceAlt) : Palette.amber;
       ctx.fillRect(x, y, sz, sz);
       ctx.fillStyle = this.usedDice[k] ? this.theme.inkFaint : '#1A1D22';
@@ -599,7 +600,7 @@ export struct GBackgammon {
     ctx.fillStyle = this.theme.inkSoft;
     ctx.font = Math.floor(pw * 0.34) + 'px sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText(TG('离盘') + ' ' + String(this.offW) + ' : ' + String(this.offB), w - 8, h - 14);
+    ctx.fillText(TG('离盘') + ' ' + String(this.offW) + ':' + String(this.offB), w - 8, h - 20);
   }
 
   build() {
