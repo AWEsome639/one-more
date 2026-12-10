@@ -34,6 +34,7 @@ NEED = [
     ('GSantorini.ets', 'msg', 'AI：'),
     ('GOware.ets', 'msg', 'AI：'),
     ('GNineHoles.ets', 'msg', 'AI：'),
+    ('GAlquerque.ets', 'msg', 'AI：'),
 ]
 
 FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy)\b')

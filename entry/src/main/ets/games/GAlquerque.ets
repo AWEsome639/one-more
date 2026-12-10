@@ -54,6 +54,7 @@ export struct GAlquerque {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
@@ -288,6 +289,20 @@ export struct GAlquerque {
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(lv); }, 360);
   }
 
+  /** 一步的「为什么」：跳吃 / 占中心 / 调整位置（纯函数，可复算） */
+  private whyAlquerque(code: number): string {
+    if (code === 1) { return TG('跳吃这枚'); }
+    if (code === 2) { return TG('占中心'); }
+    return TG('调整位置');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyAlquerque(1) === TG('跳吃这枚');
+    const b: boolean = this.whyAlquerque(2) === TG('占中心');
+    const c: boolean = this.whyAlquerque(3) === TG('调整位置');
+    console.info('ALQUERQUEWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(level: number): void {
     if (this.over || this.turn !== 2) { return; }
     const caps: number[] = [];
@@ -302,6 +317,7 @@ export struct GAlquerque {
       const to: number = pick % 100;
       this.sel = from;
       this.tap(to);
+      if (!this.over) { this.msg = TG('AI：') + this.whyAlquerque(1); }
       return;
     }
     // 普通走：随机（简单）或朝中心
@@ -327,6 +343,7 @@ export struct GAlquerque {
     }
     this.sel = Math.floor(pick / 100);
     this.tap(pick % 100);
+    if (!this.over) { this.msg = TG('AI：') + this.whyAlquerque(level > 0 ? 2 : 3); }
   }
 
   private hint(): void {
