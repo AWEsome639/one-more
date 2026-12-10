@@ -52,6 +52,7 @@ export struct GPentago {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) {
       this.turn = RED;
       this.msg = this.myColor() === RED ? TG('红方落子') : TG('等红方落子');
@@ -258,6 +259,20 @@ LanRace.noteDone();
     }, 450);
   }
 
+  /** 一步的「为什么」：连成五子 / 挡住五连 / 调整转盘（纯函数） */
+  private whyPentago(code: number): string {
+    if (code === 1) { return TG('连成五子'); }
+    if (code === 2) { return TG('挡住五连'); }
+    return TG('调整转盘');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyPentago(1) === TG('连成五子');
+    const b: boolean = this.whyPentago(2) === TG('挡住五连');
+    const c: boolean = this.whyPentago(3) === TG('调整转盘');
+    console.info('PENTAGOWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(): void {
     const diff: number = GameDiff.of('pentago');
     const cells: number[] = [];
@@ -266,6 +281,8 @@ LanRace.noteDone();
     let bestQ: number = 0;
     let bestD: number = 1;
     let bestSc: number = -1e9;
+    let bestWin: boolean = false;
+    let bestBlock: boolean = false;
     if (diff === 0) {
       bestQ = Math.floor(Math.random() * 4);
       bestD = Math.random() < 0.5 ? 1 : -1;
@@ -278,9 +295,11 @@ LanRace.noteDone();
             this.cells[cells[i]] = YEL;
             this.twist(q, d);
             let sc: number = this.lineScore(YEL) - this.lineScore(RED);
-            if (this.hasFive(YEL)) { sc += 10000; }
-            if (this.hasFive(RED)) { sc -= 9000; }
-            if (sc > bestSc) { bestSc = sc; bestCell = cells[i]; bestQ = q; bestD = d; }
+            const mWin: boolean = this.hasFive(YEL);
+            const mBlock: boolean = this.hasFive(RED) === false;
+            if (mWin) { sc += 10000; }
+            if (!mBlock) { sc -= 9000; }
+            if (sc > bestSc) { bestSc = sc; bestCell = cells[i]; bestQ = q; bestD = d; bestWin = mWin; bestBlock = mBlock; }
           }
         }
       }
@@ -292,6 +311,7 @@ LanRace.noteDone();
     this.put(Math.floor(bestCell / N), bestCell % N, YEL);
     this.twist(bestQ, bestD);
     this.settle();
+    if (!this.over) { this.msg = TG('AI：') + this.whyPentago(bestWin ? 1 : (bestBlock ? 2 : 3)); }
   }
 
   private lineScore(p: number): number {
