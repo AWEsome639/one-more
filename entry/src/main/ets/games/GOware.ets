@@ -63,6 +63,7 @@ export struct GOware {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
@@ -238,6 +239,20 @@ export struct GOware {
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(lv); }, 420);
   }
 
+  /** 一步的「为什么」：收子 / 防守 / 播种（纯函数，可复算） */
+  private whyOware(code: number, n: number): string {
+    if (code === 1) { return TG('收子') + String(n) + TG('颗'); }
+    if (code === 2) { return TG('防守'); }
+    return TG('播种');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyOware(1, 3).indexOf(TG('收子')) >= 0;
+    const b: boolean = this.whyOware(2, 0) === TG('防守');
+    const c: boolean = this.whyOware(3, 0) === TG('播种');
+    console.info('OWAREWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(level: number): void {
     if (this.over || this.turn !== 2) { return; }
     const moves: number[] = this.legalMoves(2);
@@ -245,6 +260,8 @@ export struct GOware {
     if (level === 0) { this.play(moves[Math.floor(Math.random() * moves.length)]); return; }
     let best: number = moves[0];
     let bestScore: number = -1e9;
+    let chosenGain: number = 0;
+    let chosenOpp: number = 0;
     for (let k = 0; k < moves.length; k++) {
       const i: number = moves[k];
       const saveP: number[] = this.pits;
@@ -266,9 +283,14 @@ export struct GOware {
       this.turn = saveTurn;
       this.pits = saveP; this.captured = saveC;
       const sc: number = gained * 2 - oppBest + Math.random() * (level === 1 ? 1.5 : 0.4);
-      if (sc > bestScore) { bestScore = sc; best = i; }
+      if (sc > bestScore) { bestScore = sc; best = i; chosenGain = gained; chosenOpp = oppBest; }
     }
     this.play(best);
+    if (!this.over) {
+      let code: number = 3;
+      if (chosenGain > 0) { code = 1; } else if (chosenOpp === 0) { code = 2; }
+      this.msg = TG('AI：') + this.whyOware(code, chosenGain);
+    }
   }
 
   private hint(): void {
