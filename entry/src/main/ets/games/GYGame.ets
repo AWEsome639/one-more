@@ -57,6 +57,7 @@ export struct GYGame {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
@@ -284,10 +285,39 @@ export struct GYGame {
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(lv); }, 380);
   }
 
+  /** 一步的「为什么」：挡路 / 连成一片 / 扩大地盘（纯函数） */
+  private whyY(code: number): string {
+    if (code === 1) { return TG('挡住你的路'); }
+    if (code === 2) { return TG('连成一片'); }
+    return TG('扩大地盘');
+  }
+
+  private whyCodeY(i: number): number {
+    const ns: number[] = this.nbrs(i);
+    for (let k = 0; k < ns.length; k++) {
+      if (this.cells[ns[k]] === 1) { return 1; }
+    }
+    for (let k = 0; k < ns.length; k++) {
+      if (this.cells[ns[k]] === 2) { return 2; }
+    }
+    return 3;
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyY(1) === TG('挡住你的路');
+    const b: boolean = this.whyY(2) === TG('连成一片');
+    const c: boolean = this.whyY(3) === TG('扩大地盘');
+    console.info('YWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(level: number): void {
     if (this.over || this.turn !== 2) { return; }
     const i: number = this.bestMove(2, level);
-    if (i >= 0) { this.place(i); }
+    if (i >= 0) {
+      const code: number = this.whyCodeY(i);
+      this.place(i);
+      if (!this.over) { this.msg = TG('AI：') + this.whyY(code); }
+    }
   }
 
   private hint(): void {
