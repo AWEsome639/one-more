@@ -37,6 +37,7 @@ NEED = [
     ('GJungle.ets', 'whyJungle', 'JUNGLEWHYTEST'),
     ('GYGame.ets', 'whyY', 'YWHYTEST'),
     ('GYavalath.ets', 'whyYavalath', 'YAVALATHWHYTEST'),
+    ('GOrderChaos.ets', 'whyOrderChaos', 'ORDERCHAOSWHYTEST'),
 ]
 
 

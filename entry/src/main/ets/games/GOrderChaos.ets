@@ -74,6 +74,7 @@ export struct GOrderChaos {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
@@ -200,6 +201,18 @@ export struct GOrderChaos {
   }
 
   /** 混沌 AI：先堵「下一步成五」，再压低半成型线 */
+  /** 一步的「为什么」：堵死五连 / 搅乱局面（混沌方视角） */
+  private whyOrderChaos(code: number): string {
+    if (code === 1) { return TG('堵死五连'); }
+    return TG('搅乱局面');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyOrderChaos(1) === TG('堵死五连');
+    const b: boolean = this.whyOrderChaos(2) === TG('搅乱局面');
+    console.info('ORDERCHAOSWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(level: number): void {
     if (this.over || this.turn !== 2) { return; }
     const empties: number[] = [];
@@ -208,11 +221,13 @@ export struct GOrderChaos {
     if (level === 0) {
       const i: number = empties[Math.floor(Math.random() * empties.length)];
       this.place(i, Math.random() < 0.5 ? 1 : 2);
+      if (!this.over) { this.msg = TG('AI：') + this.whyOrderChaos(2); }
       return;
     }
     let best: number = empties[0];
     let bestSym: number = 1;
     let bestScore: number = 1e9;
+    let bestRisk: number = 0;
     for (let k = 0; k < empties.length; k++) {
       for (let sym = 1; sym <= 2; sym++) {
         const c: number[] = this.cells.slice();
@@ -234,10 +249,11 @@ export struct GOrderChaos {
           if (kinds <= 1 && empty > 0 && empty <= 2) { risk += (3 - empty) * (3 - empty); }
         }
         const score: number = risk * 10 + Math.floor(Math.random() * (level === 1 ? 6 : 0));
-        if (score < bestScore) { bestScore = score; best = empties[k]; bestSym = sym; }
+        if (score < bestScore) { bestScore = score; best = empties[k]; bestSym = sym; bestRisk = risk; }
       }
     }
     this.place(best, bestSym);
+    if (!this.over) { this.msg = TG('AI：') + this.whyOrderChaos(bestRisk > 0 ? 1 : 2); }
   }
 
   private hint(): void {
