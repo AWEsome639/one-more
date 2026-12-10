@@ -63,6 +63,7 @@ export struct GYavalath {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
@@ -176,6 +177,20 @@ export struct GYavalath {
     return n;
   }
 
+  /** 一步的「为什么」：成四获胜 / 堵住四连 / 避免三连（纯函数） */
+  private whyYavalath(code: number): string {
+    if (code === 1) { return TG('成四获胜'); }
+    if (code === 2) { return TG('堵住四连'); }
+    return TG('避免三连');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyYavalath(1) === TG('成四获胜');
+    const b: boolean = this.whyYavalath(2) === TG('堵住四连');
+    const c: boolean = this.whyYavalath(3) === TG('避免三连');
+    console.info('YAVALATHWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(level: number): void {
     if (this.over || this.turn !== 2) { return; }
     const free: number[] = [];
@@ -185,7 +200,11 @@ export struct GYavalath {
     for (let k = 0; k < free.length; k++) {
       const c: number[] = this.cells.slice();
       c[free[k]] = 2;
-      if (this.runsFor(free[k], 2, c) >= 4) { this.place(free[k]); return; }
+      if (this.runsFor(free[k], 2, c) >= 4) {
+        this.place(free[k]);
+        if (!this.over) { this.msg = TG('AI：') + this.whyYavalath(1); }
+        return;
+      }
     }
     // 2) 避开自己会成三的格子
     const safe: number[] = [];
@@ -195,10 +214,15 @@ export struct GYavalath {
       if (this.runsFor(free[k], 2, c) < 3) { safe.push(free[k]); }
     }
     const pool: number[] = safe.length > 0 ? safe : free;
-    if (level === 0) { this.place(pool[Math.floor(Math.random() * pool.length)]); return; }
+    if (level === 0) {
+      this.place(pool[Math.floor(Math.random() * pool.length)]);
+      if (!this.over) { this.msg = TG('AI：') + this.whyYavalath(3); }
+      return;
+    }
     // 3) 评分：堵对手的 2 连 / 做自己的 2 连 / 居中
     let best: number = pool[0];
     let bestScore: number = -1e9;
+    let bestBlock: boolean = false;
     for (let k = 0; k < pool.length; k++) {
       const i: number = pool[k];
       const c: number[] = this.cells.slice();
@@ -211,9 +235,10 @@ export struct GYavalath {
       const mine: number = this.runsFor(i, 2, c);
       const center: number = 4 - (Math.abs(this.qs[i]) + Math.abs(this.rs[i]) + Math.abs(this.qs[i] + this.rs[i])) / 2;
       const sc: number = block + mine * 2 + center * 0.5 + Math.random() * (level === 1 ? 2 : 0);
-      if (sc > bestScore) { bestScore = sc; best = i; }
+      if (sc > bestScore) { bestScore = sc; best = i; bestBlock = block > 0; }
     }
     this.place(best);
+    if (!this.over) { this.msg = TG('AI：') + this.whyYavalath(bestBlock ? 2 : 3); }
   }
 
   private hint(): void {
