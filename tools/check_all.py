@@ -26,6 +26,7 @@ GATES = [
     ('审核合规', ['tools/check_review_compliance.py']),
     ('译文中文', ['tools/check_cjk_leftovers.py']),
     ('文档一致', ['tools/check_docs_consistency.py']),
+    ('每日个性化', ['tools/check_daily_personal.py']),
     ('讲解显示', ['tools/check_ai_display.py']),
     ('串接审计', ['tools/check_howto_strings.py']),
 ]

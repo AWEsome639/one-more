@@ -1059,18 +1059,47 @@ export class ProgressStore {
   }
 
   // ───────── 每日挑战 ─────────
+  private static dailyTested: boolean = false;
 
-  /** 今日挑战是哪一款 —— 用日期做种子，同一天恒定（不随刷新变） */
+  /**
+   * 今日挑战是哪一款 —— 个性化 + 同日恒定（可复算）。
+   *
+   * 打分 = 玩过的次数 × 10 + 日期/id 哈希（0..1）
+   *   · 没玩过的优先（plays=0）；
+   *   · 同分时由 `today()|id` 的哈希决定，所以同一天结果稳定；
+   *   · 玩过一局后 plays+1，明天自然轮到另一款没玩过的。
+   */
   static dailyGameId(allIds: string[]): string {
     if (allIds.length === 0) {
       return '';
     }
     const d: string = ProgressStore.today();
-    let h: number = 0;
-    for (let i = 0; i < d.length; i++) {
-      h = (h * 31 + d.charCodeAt(i)) % 1000003;
+    let best: string = allIds[0];
+    let bestScore: number = 1e9;
+    for (let k = 0; k < allIds.length; k++) {
+      const id: string = allIds[k];
+      const src: string = d + '|' + id;
+      let h: number = 0;
+      for (let i = 0; i < src.length; i++) {
+        h = (h * 31 + src.charCodeAt(i)) % 1000003;
+      }
+      const tie: number = (h % 1000) / 1000;
+      const score: number = ProgressStore.playsOf(id) * 10 + tie;
+      if (score < bestScore) {
+        bestScore = score;
+        best = id;
+      }
     }
-    return allIds[h % allIds.length];
+    return best;
+  }
+
+  /** 个性化挑选自测：同日两次一致、结果属于候选集 */
+  static runDailySelfTest(): void {
+    const ids: string[] = ['sudoku', 'g2048', 'minesweeper', 'gomoku'];
+    const a: string = ProgressStore.dailyGameId(ids);
+    const b: string = ProgressStore.dailyGameId(ids);
+    const ok: boolean = a === b && ids.indexOf(a) >= 0;
+    console.log('DAILYPICKTEST self=' + (ok ? 'PASS' : 'FAIL') + ' pick=' + a + ' again=' + b);
   }
 
   /** 今日挑战是否已完成 */
@@ -1086,6 +1115,10 @@ export class ProgressStore {
 
   /** 每天第一次打开时定下今日挑战 */
   static ensureDaily(allIds: string[]): void {
+    if (!ProgressStore.dailyTested) {
+      ProgressStore.dailyTested = true;
+      ProgressStore.runDailySelfTest();
+    }
     const today: string = ProgressStore.today();
     const day: string = AppStorage.get<string>(Keys.dailyGame) ?? '';
       // ═══════════════════════════════════════════════════════════════
