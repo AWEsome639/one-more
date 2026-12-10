@@ -79,6 +79,7 @@ export struct GMorris {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) {
       this.turn = P;
       this.msg = this.myColor() === P ? TG('轮到你') : TG('等对方落子');
@@ -329,14 +330,49 @@ LanRace.noteDone();
     this.board[m[1]] = A;
   }
 
+  /** 一步的「为什么」：成三吃子 / 堵三 / 布局（纯函数） */
+  private whyMorris(code: number): string {
+    if (code === 1) { return TG('成三吃子'); }
+    if (code === 2) { return TG('堵三'); }
+    return TG('布局');
+  }
+
+  /** 落在 i 是否能堵住对手的两连（第三点空） */
+  private blocksMillAt(i: number): boolean {
+    for (let m = 0; m < MILLS.length; m++) {
+      const line: number[] = MILLS[m];
+      if (line.indexOf(i) < 0) { continue; }
+      let pCnt: number = 0;
+      let emptyCnt: number = 0;
+      for (let k = 0; k < 3; k++) {
+        if (line[k] === i) { emptyCnt++; continue; }
+        if (this.board[line[k]] === P) { pCnt++; }
+      }
+      if (pCnt === 2 && emptyCnt === 1) { return true; }
+    }
+    return false;
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyMorris(1) === TG('成三吃子');
+    const b: boolean = this.whyMorris(2) === TG('堵三');
+    const c: boolean = this.whyMorris(3) === TG('布局');
+    console.info('MORRISWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(): void {
     const diff: number = GameDiff.of('nine_morris');
     const moves: number[][] = this.legalMovesFor(A);
     if (moves.length === 0) { this.finish(P, TG('AI 无路可走')); return; }
     if (diff === 0) {
       const rnd: number[] = moves[Math.floor(Math.random() * moves.length)];
+      const rMill: boolean = this.madeMill(rnd[1], A);
+      const rBlock: boolean = this.blocksMillAt(rnd[1]);
       this.applyMove(rnd);
-      this.afterAiPlaceOrMove(this.madeMill(rnd[1], A));
+      this.afterAiPlaceOrMove(rMill);
+      if (!this.over && !this.removeMode && this.turn === P) {
+        this.msg = TG('AI：') + this.whyMorris(rMill ? 1 : (rBlock ? 2 : 3));
+      }
       return;
     }
     // 困难：先看对手最强应手，避免把局面送成对方成三
@@ -375,6 +411,8 @@ LanRace.noteDone();
     }
     this.board = snap.slice();
     this.handA = handSnap;
+    const bMill: boolean = this.madeMill(best[1], A);
+    const bBlock: boolean = this.blocksMillAt(best[1]);
     this.applyMove(best);
     this.afterAiPlaceOrMove(bestMill);
   }

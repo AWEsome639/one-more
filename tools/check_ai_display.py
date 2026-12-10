@@ -39,6 +39,7 @@ NEED = [
     ('GYGame.ets', 'msg', 'AI：'),
     ('GYavalath.ets', 'msg', 'AI：'),
     ('GOrderChaos.ets', 'msg', 'AI：'),
+    ('GMorris.ets', 'msg', 'AI：'),
 ]
 
 FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy)\b')
