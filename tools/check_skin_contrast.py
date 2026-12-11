@@ -66,12 +66,34 @@ def main() -> int:
             if ratio < THRESHOLD:
                 bad.append('%s %s = %.2f < %.1f' % (sid, label, ratio, THRESHOLD))
 
+    # ★ 2026-12-11：棋盘可读性（图形 3:1 口径）
+    #   白棋子填色在白棋盘上必然低对比（classic 1.35）——它靠**深色描边**区分
+    #   ⇒ 真正要量的两条：黑棋子 vs 棋盘、棋盘线（同时用作棋子描边）vs 棋盘。
+    GRAPHIC = 3.0
+    for b in blocks:
+        blk = b.group(0)
+        sid = b.group(1)
+
+        def gg(key: str) -> str:
+            mm = re.search(key + r": '(#\w+)'", blk)
+            return mm.group(1) if mm else ''
+
+        board = gg('boardLight')
+        pb, bline = gg('pieceBlack'), gg('boardLine')
+        for label, fg in (('pieceBlack/boardLight', pb), ('boardLine/boardLight', bline)):
+            if not board or not fg:
+                bad.append('%s %s 颜色缺失' % (sid, label))
+                continue
+            ratio = contrast(fg, board)
+            if ratio < GRAPHIC:
+                bad.append('%s %s = %.2f < %.1f' % (sid, label, ratio, GRAPHIC))
+
     if bad:
         print('SKINCHECK FAIL')
         for x in bad:
             print('  - ' + x)
         return 1
-    print('SKINCHECK PASS（%d 套皮肤，文字对比度均 >= %.1f）' % (len(blocks), THRESHOLD))
+    print('SKINCHECK PASS（%d 套皮肤：文字 >= %.1f，黑棋子/棋盘线 >= 3.0）' % (len(blocks), THRESHOLD))
     return 0
 
 
