@@ -58,6 +58,7 @@ NEED = [
     ('GNim.ets', 'whyNim', 'NIMWHYTEST'),
     ('GTicTacToe.ets', 'whyTicTacToe', 'TICTACTOEWHYTEST'),
     ('GMancala.ets', 'whyMancala', 'MANCALAWHYTEST'),
+    ('GThreeKingdoms.ets', 'whyThree', 'TKHWHYTEST'),
     ('GMastermind.ets', 'whyMastermind', 'MASTERMINDWHYTEST'),
 ]
 

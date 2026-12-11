@@ -57,6 +57,7 @@ export struct GThreeKingdoms {
   private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
   private ready: boolean = false;
   private aiTimer: number = -1;
+  private lastWhy: string = '';
   private testing: boolean = false;
   private startedAt: number = 0;
 
@@ -210,7 +211,11 @@ export struct GThreeKingdoms {
       skipped += this.seatName(n) + TG('无子可动，跳过') + ' ';
     }
     this.turn = n;
-    this.msg = skipped + this.seatName(n) + TG('回合：点自己的子，再点相邻格');
+    if (n === 0 && this.lastWhy.length > 0) {
+      this.msg = skipped + TG('AI：') + ' ' + this.lastWhy + ' · ' + this.seatName(0) + ' ' + TG('回合：点自己的子，再点相邻格');
+    } else {
+      this.msg = skipped + this.seatName(n) + ' ' + TG('回合：点自己的子，再点相邻格');
+    }
     this.draw();
     this.scheduleAi();
   }
@@ -324,6 +329,29 @@ export struct GThreeKingdoms {
       sc += Math.random() * (GameDiff.of('three_kingdoms') === 0 ? 6 : 1);
       if (sc > bestSc) { bestSc = sc; best = moves[k]; }
     }
+    const fv: number = this.cells[best[0]];
+    const tv2: number = this.cells[best[1]];
+    let code: number = 4;
+    if (tv2 > 0) {
+      if (rankOf(tv2) === FLAG_RANK) { code = 1; }
+      else if (rankOf(fv) > rankOf(tv2)) { code = 2; }
+      else { code = 3; }
+    } else {
+      // 走完后离最近敌旗更近 ⇒ 压上
+      let before: number = 99;
+      let after: number = 99;
+      for (let s2 = 0; s2 < SEATS; s2++) {
+        if (s2 === seat || !this.alive[s2]) { continue; }
+        const fi: number = this.flagIndex(s2);
+        if (fi < 0) { continue; }
+        const d0: number = Math.abs(Math.floor(fi / N) - Math.floor(best[0] / N)) + Math.abs(fi % N - best[0] % N);
+        const d1: number = Math.abs(Math.floor(fi / N) - Math.floor(best[1] / N)) + Math.abs(fi % N - best[1] % N);
+        if (d0 < before) { before = d0; }
+        if (d1 < after) { after = d1; }
+      }
+      code = after < before ? 3 : 4;
+    }
+    this.lastWhy = this.whyThree(code);
     this.apply(best[0], best[1]);
   }
 
