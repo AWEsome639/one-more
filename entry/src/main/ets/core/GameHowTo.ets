@@ -3994,71 +3994,32 @@ export const HOW_TO: Record<string, HowTo> = {
   },
   'junqi': {
     zh: [
-      '明棋版：双方棋子面朝上，你执红先行',
+      '三种模式：暗棋（默认，敌子未知，走/攻翻开）、明棋（全部亮牌）、翻棋（50 子背面洗匀）',
       '大吃小、同级同归于尽；炸弹与任何子同归于尽',
       '地雷不能动，只有工兵能挖；其他子碰地雷同归于尽',
-      '铁路可直线滑行（工兵能拐弯）；行营内的子不能被攻击；吃掉军旗即胜'
+      '铁路可直线滑行（工兵能拐弯）；行营内的子不能被攻击；吃掉军旗即胜',
+      '翻棋：每回合翻一张暗牌，或用自己已翻开的子走一步；翻出的子归其颜色方，夺旗获胜'
     ],
     pl: ['Wersja jawna: pionki obu stron są odkryte, grasz czerwonymi i zaczynasz', 'Większy bije mniejszego, równe niszczą się nawzajem; bomba niszczy każdego przeciwnika', 'Miny nie mogą się ruszać, tylko saper może je rozbroić; inne pionki giną razem z miną', 'Na torach można jechać prosto (saper może skręcać); pionki w obozie są bezpieczne; zdobycie flagi oznacza wygraną'],
     nl: ['Open variant: beide partijen liggen open, jij speelt rood en begint', 'Groter slaat kleiner, gelijk gaat gelijk op; bom gaat met elk stuk gelijk op', 'Mijnen kunnen niet bewegen, alleen genie kan ze opruimen; andere stukken gaan met een mijn gelijk op', 'Op rails kun je recht doorrijden (genie mag afslaan); stukken in het kamp kunnen niet worden aangevallen; wie de vlag pakt, wint'],
-    tr: ['Açık versiyon: iki tarafın taşları yüzü yukarı, kırmızı ile başlarsın', 'Büyük küçüğü yer, aynı seviye ikisi de yok olur; bomba herhangi bir taşla birlikte yok olur', 'Mayın hareket edemez, sadece istihkamcı kazabilir; diğer taşlar mayına değerse ikisi de yok olur', 'Demiryolunda düz çizgide kayabilirsin (istihkamcı dönebilir); karargahtaki taşlar saldırılamaz; sancağı alan kazanır'],
+    tr: ['Üç mod: Karanlık satranç (varsayılan, düşman taşları bilinmez, hamle/saldırı ile açılır), Açık satranç (tüm taşlar görünür), Çevirme satrancı (50 taş arka yüzü karıştırılır)', 'Büyük küçüğü yer, aynı seviye ikisi de yok olur; bomba herhangi bir taşla birlikte yok olur', 'Mayın hareket edemez, sadece istihkamcı kazabilir; diğer taşlar mayına değerse ikisi de yok olur', 'Demiryolunda düz çizgide kayabilirsin (istihkamcı dönebilir); karargahtaki taşlar saldırılamaz; sancağı alan kazanır', 'Çevirme satrancı: Her turda bir kapalı taş çevrilir veya kendi açtığın bir taşla bir hamle yapılır; çevrilen taş rengine ait tarafa geçer, bayrağı ele geçiren kazanır'],
     hi: ['खुले मोहरे वाला संस्करण: दोनों ओर के मोहरे ऊपर की ओर, आप लाल से खेलते हैं', 'बड़ा छोटे को खाता है, समान स्तर वाले दोनों नष्ट; बम किसी भी मोहरे के साथ नष्ट', 'खदान हिल नहीं सकती, केवल इंजीनियर खोद सकता है; बाकी मोहरे खदान से टकराकर नष्ट', 'रेल पर सीधी स्लाइड (इंजीनियर मुड़ सकता है); शिविर के अंदर के मोहरे पर हमला नहीं हो सकता; झंडा खाओ तो जीत'],
     id: ['Versi terbuka: bidak kedua belah pihak menghadap ke atas, kamu main merah duluan', 'Besar memakan kecil, yang sama besar saling hancur; bom hancur bersama bidak mana pun', 'Ranjau tidak bisa digerakkan, hanya tentara yang bisa menggali; bidak lain yang menyentuh ranjau hancur bersama', 'Rel kereta bisa meluncur lurus (tentara bisa belok); bidak di kamp tidak bisa diserang; memakan bendera langsung menang'],
-    vi: ['Bản lật ngửa: quân hai bên đều ngửa mặt, bạn cầm quân Đỏ đi trước', 'Quân lớn ăn quân nhỏ, cùng cấp thì cùng chết; Bom và bất kỳ quân nào cũng cùng chết', 'Mìn không di chuyển được, chỉ có Công Binh mới gỡ được; quân khác chạm Mìn thì cùng chết', 'Trên đường ray có thể trượt thẳng (Công Binh có thể rẽ); quân trong Hành Doanh không bị tấn công; ăn được Quân Kỳ là thắng'],
-    en: [
-      'Open variant: all pieces face up, you play red',
-      'Higher rank wins; equal ranks both die; bombs kill both',
-      'Mines cannot move and only engineers clear them; others die trying',
-      'Railways allow sliding (engineers may turn); camps are safe; capture the flag to win'
-    ],
-    fr: [
-      'Variante ouverte : pièces visibles, vous jouez rouge',
-      'Le plus gradé gagne ; égalité = les deux meurent ; bombe = les deux',
-      'Les mines ne bougent pas, seul le génie les enlève',
-      'Les voies ferrées permettent de glisser (le génie tourne) ; les camps protègent ; prenez le drapeau'
-    ],
-    de: [
-      'Offene Variante: alle Figuren sichtbar, du spielst Rot',
-      'Höherer Rang gewinnt; Gleichstand tötet beide; Bombe tötet beide',
-      'Minen bewegen sich nicht, nur Pioniere räumen sie',
-      'Eisenbahnen erlauben Gleiten (Pioniere dürfen abbiegen); Lager schützen; erobere die Flagge'
-    ],
-    es: [
-      'Variante abierta: piezas boca arriba, juegas rojo',
-      'Gana el de mayor rango; empate mueren ambos; bomba mata a ambos',
-      'Las minas no se mueven, solo los ingenieros las retiran',
-      'Los ferrocarriles permiten deslizarse (los ingenieros giran); los campamentos protegen; captura la bandera'
-    ],
-    it: [
-      'Variante aperta: pezzi scoperti, giochi rosso',
-      'Vince il grado più alto; pari grado muoiono entrambi; la bomba uccide entrambi',
-      'Le mine non si muovono, solo il genio le rimuove',
-      'Le ferrovie permettono di scorrere (il genio può girare); i campi proteggono; cattura la bandiera'
-    ],
-    pt: [
-      'Variante aberta: peças à vista, você joga de vermelho',
-      'Vence o de maior posto; iguais morrem ambos; bomba mata os dois',
-      'Minas não se movem, só engenheiros as removem',
-      'Ferrovias permitem deslizar (engenheiros viram); acampamentos protegem; capture a bandeira'
-    ],
-    ru: [
-      'Открытый вариант: фигуры открыты, вы играете красными',
-      'Старший по званию побеждает; равные погибают оба; бомба убивает обоих',
-      'Мины не двигаются, обезвредить может только сапёр',
-      'По железной дороге можно скользить (сапёр поворачивает); лагеря защищают; захватите флаг'
-    ],
+    vi: ['Ba chế độ: Cờ úp (mặc định, quân địch không biết, đi/tấn công phải lật), Cờ mở (tất cả lật bài), Cờ lật (50 quân úp trộn đều)', 'Quân lớn ăn quân nhỏ, cùng cấp thì cùng chết; Bom và bất kỳ quân nào cũng cùng chết', 'Mìn không di chuyển được, chỉ có Công Binh mới gỡ được; quân khác chạm Mìn thì cùng chết', 'Trên đường ray có thể trượt thẳng (Công Binh có thể rẽ); quân trong Hành Doanh không bị tấn công; ăn được Quân Kỳ là thắng', 'Cờ lật: Mỗi lượt lật một quân úp, hoặc dùng quân đã lật của mình đi một bước; quân lật ra thuộc về phe màu của nó, cướp cờ để chiến thắng'],
+    en: ['Three modes: Dark chess (default, enemy pieces unknown, move/attack to reveal), Open chess (all pieces revealed), Flip chess (50 pieces shuffled face-down)', 'Higher rank wins; equal ranks both die; bombs kill both', 'Mines cannot move and only engineers clear them; others die trying', 'Railways allow sliding (engineers may turn); camps are safe; capture the flag to win', 'Flip chess: Each turn, flip one face-down piece, or move one of your own revealed pieces one step; the flipped piece belongs to its color side, capture the flag to win'],
+    fr: ['Trois modes : jeu caché (par défaut, pièces ennemies inconnues, déplacement/attaque révèle), jeu ouvert (toutes les pièces visibles), jeu retourné (50 pièces mélangées face cachée).', 'Le plus gradé gagne ; égalité = les deux meurent ; bombe = les deux', 'Les mines ne bougent pas, seul le génie les enlève', 'Les voies ferrées permettent de glisser (le génie tourne) ; les camps protègent ; prenez le drapeau', 'Jeu retourné : à chaque tour, retourner une pièce cachée, ou déplacer d\'un pas une pièce déjà révélée de son camp ; la pièce retournée appartient à la couleur correspondante, capturer le drapeau pour gagner.'],
+    de: ['Drei Modi: Dunkles Schach (Standard, gegnerische Steine unbekannt, Zug/Angriff deckt auf), Offenes Schach (alle Steine sichtbar), Aufdeck-Schach (50 Steine verdeckt gemischt)', 'Höherer Rang gewinnt; Gleichstand tötet beide; Bombe tötet beide', 'Minen bewegen sich nicht, nur Pioniere räumen sie', 'Eisenbahnen erlauben Gleiten (Pioniere dürfen abbiegen); Lager schützen; erobere die Flagge', 'Aufdeck-Schach: Pro Zug eine verdeckte Karte aufdecken oder mit einem eigenen aufgedeckten Stein ziehen; der aufgedeckte Stein gehört der Farbe des Aufdeckers, Flagge erobern zum Sieg'],
+    es: ['Tres modos: ajedrez oscuro (por defecto, piezas enemigas desconocidas, se revelan al mover/atacar), ajedrez abierto (todas las piezas visibles), ajedrez volteado (50 piezas barajadas boca abajo).', 'Gana el de mayor rango; empate mueren ambos; bomba mata a ambos', 'Las minas no se mueven, solo los ingenieros las retiran', 'Los ferrocarriles permiten deslizarse (los ingenieros giran); los campamentos protegen; captura la bandera', 'Ajedrez volteado: en cada turno se voltea una carta oculta, o se mueve un paso con una pieza propia ya revelada; la pieza volteada pertenece a su color, capturar la bandera gana.'],
+    it: ['Tre modalità: scacchi nascosti (predefinita, pezzi nemici sconosciuti, si rivelano muovendo/attaccando), scacchi scoperti (tutti i pezzi visibili), scacchi capovolti (50 pezzi mescolati a faccia in giù).', 'Vince il grado più alto; pari grado muoiono entrambi; la bomba uccide entrambi', 'Le mine non si muovono, solo il genio le rimuove', 'Le ferrovie permettono di scorrere (il genio può girare); i campi proteggono; cattura la bandiera', 'Scacchi capovolti: a ogni turno si gira una carta coperta, oppure si muove di un passo un proprio pezzo già scoperto; il pezzo rivelato appartiene al suo colore, conquista la bandiera per vincere.'],
+    pt: ['Três modos: xadrez oculto (padrão, peças inimigas desconhecidas, mover/atacar revela), xadrez aberto (todas as peças visíveis), xadrez virado (50 peças embaralhadas com o verso para cima)', 'Vence o de maior posto; iguais morrem ambos; bomba mata os dois', 'Minas não se movem, só engenheiros as removem', 'Ferrovias permitem deslizar (engenheiros viram); acampamentos protegem; capture a bandeira', 'Xadrez virado: a cada turno, vire uma peça oculta ou mova uma peça sua já revelada; a peça virada pertence à cor correspondente, capture a bandeira para vencer'],
+    ru: ['Три режима: тёмные шахматы (по умолчанию, вражеские фигуры неизвестны, ход/атака открывает их), открытые шахматы (все фигуры видны), перевёрнутые шахматы (50 фигур перемешаны рубашкой вверх).', 'Старший по званию побеждает; равные погибают оба; бомба убивает обоих', 'Мины не двигаются, обезвредить может только сапёр', 'По железной дороге можно скользить (сапёр поворачивает); лагеря защищают; захватите флаг', 'Перевёрнутые шахматы: каждый ход переворачиваете одну тёмную фигуру или делаете ход своей уже открытой фигурой; перевёрнутая фигура принадлежит своему цвету, захват флага приносит победу.'],
     ja: [
       'オープン版：駒はすべて表向き、あなたは赤番',
       '階級が上なら勝ち、同階級は相打ち、爆弾は相打ち',
       '地雷は動けず、工兵だけが処理できる',
       '鉄道は直線移動（工兵は曲がれる）、行営は安全、軍旗を取れば勝ち'
     ],
-    ko: [
-      '오픈 변형: 모든 말이 앞면, 당신은 홍색',
-      '계급이 높으면 승리, 같은 계급은 동반 사망, 폭탄은 동반 사망',
-      '지뢰는 움직이지 못하고 공병만 제거 가능',
-      '철도는 직선 이동(공병은 회전 가능), 행영은 안전, 군기를 잡으면 승리'
-    ],
+    ko: ['세 가지 모드: 암기(기본, 적의 패는 알 수 없음, 이동/공격 시 공개), 명기(모든 패 공개), 번기(50개의 패를 뒷면으로 섞음)', '계급이 높으면 승리, 같은 계급은 동반 사망, 폭탄은 동반 사망', '지뢰는 움직이지 못하고 공병만 제거 가능', '철도는 직선 이동(공병은 회전 가능), 행영은 안전, 군기를 잡으면 승리', '번기: 매 턴마다 뒷면 패 한 장을 뒤집거나, 자신이 이미 공개한 패로 한 걸음 이동한다; 뒤집힌 패는 그 색상의 진영에 속하며, 깃발을 빼앗으면 승리한다'],
     ar: [
       'نسخة مفتوحة: كل القطع مكشوفة، تلعب بالأحمر',
       'الأعلى رتبة يفوز؛ المتساويان يموتان؛ القنبلة تقتل الاثنين',
