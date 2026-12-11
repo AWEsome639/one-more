@@ -75,6 +75,7 @@ export struct GBanqi {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) {
       if (LanMatch.mySide() === undefined) { /* noop */ }
       if (LanMatch.mySide() === Side.HOST) {
@@ -359,6 +360,22 @@ LanRace.noteDone();
     }, 450);
   }
 
+  /** 一步的「为什么」：吃大子 / 吃子 / 翻子 / 调子（纯函数） */
+  private whyBanqi(code: number): string {
+    if (code === 1) { return TG('吃大子'); }
+    if (code === 2) { return TG('吃子'); }
+    if (code === 3) { return TG('翻子'); }
+    return TG('调子');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyBanqi(1) === TG('吃大子');
+    const b: boolean = this.whyBanqi(2) === TG('吃子');
+    const c: boolean = this.whyBanqi(3) === TG('翻子');
+    const d: boolean = this.whyBanqi(4) === TG('调子');
+    console.info('BANQIWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(): void {
     const ai: number = this.turn;
     let best: number[] = [-1, -1]; // [from,to]; from=-1 → flip
@@ -399,10 +416,17 @@ LanRace.noteDone();
     if (best[0] < 0 && best[1] < 0) { this.finish(this.mySide, TG('AI 无子可动')); return; }
     if (best[0] < 0) {
       this.flip(best[1]);
+      if (!this.over) { this.msg = TG('AI：') + this.whyBanqi(3); }
       return;
     }
-    if (this.cells[best[1]] !== 0) { this.tryCapture(best[0], best[1]); }
-    else { this.moveTo(best[0], best[1]); }
+    if (this.cells[best[1]] !== 0) {
+      const big: boolean = rankOf(this.cells[best[1]]) >= 5;
+      this.tryCapture(best[0], best[1]);
+      if (!this.over) { this.msg = TG('AI：') + this.whyBanqi(big ? 1 : 2); }
+    } else {
+      this.moveTo(best[0], best[1]);
+      if (!this.over) { this.msg = TG('AI：') + this.whyBanqi(4); }
+    }
   }
 
   // ── 自测 ──
