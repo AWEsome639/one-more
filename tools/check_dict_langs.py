@@ -29,6 +29,10 @@ def main() -> int:
     print('DICTLANG rows=%d full17=%d below=%d' % (len(rows), len(rows) - len(low), len(low)))
     for k, n in low[:20]:
         print('  - %s: %d 语' % (k, n))
+    if low:
+        print('DICTLANG FAIL（%d 行不足 17 语）' % len(low))
+        return 1
+    print('DICTLANG PASS（全部 %d 行 17 语）' % len(rows))
     return 0
 
 
