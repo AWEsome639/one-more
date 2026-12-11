@@ -1,0 +1,23 @@
+字典覆盖     PASS    缺字典：0 处
+重复 key   PASS  DUPCHECK PASS（DICT / EXTRA / GAME_NAME / GAME_TAGLINE 无重复 key）
+规则页      PASS  ✅ gameId 全部有效，zh/en 条数全部对齐，文案无 markdown 残留
+成就       PASS  ACHCHECK=PASS
+目录一致     PASS  ✅ 全部满足：HowTo ≥9 语、名称 ≥12 语、实现与成就齐全
+竞速钩子     PASS  ✅ 竞速钩子覆盖 100%
+AI 讲解    PASS  ✅ 讲解覆盖满足（讲解函数 + 自测标签）
+AI 公平    PASS  FAIRPLAY PASS（军棋系读 revealed/hidden；种子 RNG；珠玑妙算 aiCode 不碰 secret）
+审核合规     PASS  REVIEW PASS（权限 3 项；无公网端点；无统计/广告 SDK；依赖仅官方包）
+译文中文     PASS  CJKTEXT checked=17894 violations=0
+文档一致     PASS  DOCCHECK PASS（README/验收 数字与源码/包一致）
+每日个性化    PASS  DAILYPICK PASS（按 playsOf 个性化 + 同日 tie-break + 自测）
+讲解显示     PASS  AIDISPLAY PASS（43 款讲解都有显示路径）
+字典语种     PASS  DICTLANG PASS（全部 5215 行 17 语）
+名称标语     PASS  NAMELANG PASS（394 款名称/标语均 >= 12 语）
+局域网互动    PASS  LANCHECK PASS（协议 11 类消息 + 房主/表情/端口 UI + Index 自测已接入）
+成就分类     PASS  ACHCOV PASS（143 个成就；棋类 13，牌类 5，街机 3，节奏 1，反应 3，文字 4，数学 2，记忆 3，空间 3，解谜 7）
+成就可达     PASS  ACHREACH PASS（71 个成就条件游戏 id 全部存在于 394 款注册表）
+人数支持     PASS  PLAYERS PASS（飞行棋 2/3/4；热座 18 款；3 人/4 人局均在）
+皮肤对比度    PASS  SKINCHECK PASS（6 套皮肤：文字 >= 4.5，黑棋子/棋盘线 >= 3.0）
+串接审计     PASS  HOWTOSTR games=394 arrays_over5=0
+————————————————————————————————————————
+GATES PASS 21/21
