@@ -616,6 +616,11 @@ struct GameHost {
   @State levelUpTo: number = 0;
 
   aboutToAppear(): void {
+    // ★ 联机：对方请求重开 ⇒ 本地也要真正重置棋盘（只清历史是不够的）
+    LanMatch.setRestartHandler(() => {
+      this.nonce = this.nonce + 1;
+      this.diffTick = this.diffTick + 1;
+    });
     // ★ 路线 E：记下进游戏页的时刻（中途退出时用它算时长）
     this.startedAt = Date.now();
     this.finished = false;
@@ -1410,6 +1415,7 @@ struct GameHost {
               if (Tv.handleKey(e, () => {
                 Haptics.tap();
                 Hint.stopAllAuto();          // 同 onClick：停代打 + 强制重建
+                if (LanMatch.isActive()) { LanMatch.requestRestart(); }   // ★ 本机重开也要通知对端
                 this.nonce = this.nonce + 1;
                 this.diffTick = this.diffTick + 1;
               })) { e.stopPropagation(); }
@@ -1429,6 +1435,7 @@ struct GameHost {
               //   ⇒ 同样先停代打、再切 diffTick 强制重建。
               Haptics.tap();   // ★ 2026-11-03（第 899 轮）补：重开是重要动作，应有触感
               Hint.stopAllAuto();
+              if (LanMatch.isActive()) { LanMatch.requestRestart(); }   // ★ 联机：本机重开也要通知对端
               this.nonce = this.nonce + 1;
               this.diffTick = this.diffTick + 1;
             })

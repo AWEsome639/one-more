@@ -42,6 +42,8 @@ export class LanMatch {
   private static history: string[] = [];
   /** 快捷喊话历史（自测与调试用，不参与对局） */
   static emoteLog: string[] = [];
+  /** 收到对方「重开」时的回调 —— 由页面注册（把棋盘也重置，而不只是换手） */
+  private static onRemoteRestart: () => void = () => {};
   /** 收到对方落子时的回调 —— 由游戏注册 */
   private static onRemote: (d: string) => void = () => {};
   /** 本局玩的是哪一款（同步难度要用） */
@@ -58,6 +60,11 @@ export class LanMatch {
    */
   static setHandler(onRemote: (d: string) => void): void {
     LanMatch.onRemote = onRemote;
+  }
+
+  /** 注册「对方请求重开」的回调（页面上把棋盘一起重置） */
+  static setRestartHandler(cb: () => void): void {
+    LanMatch.onRemoteRestart = cb;
   }
 
   /** 开局：房主调 host=true */
@@ -168,9 +175,10 @@ export class LanMatch {
         ProgressStore.setDiff(LanMatch.gameId, d);
       }
     } else if (m.t === 'restart') {
-      // 对方要重开 —— 双方回到房主先手、清空历史
+      // 对方要重开 —— 双方回到房主先手、清空历史，并真正重置棋盘
       LanMatch.history = [];
       LanMatch.turn = Side.HOST;
+      try { LanMatch.onRemoteRestart(); } catch (e) { }
     } else if (m.t === 'emote') {
       LanMatch.emoteLog.push('r:' + m.d);
       promptAction.showToast({ message: '💬 ' + m.d, duration: 1800 });
