@@ -450,7 +450,7 @@ export struct GThreeKingdoms {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       const rk: number = rankOf(v);
-      ctx.fillText(rk === FLAG_RANK ? '旗' : String(rk), cx, cy);
+      ctx.fillText(rk === FLAG_RANK ? '🚩' : String(rk), cx, cy);
     }
   }
 
