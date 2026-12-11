@@ -69,6 +69,8 @@ export struct GJungqi {
   @State private revealed: boolean[] = [];
   /** 明棋模式：全部亮牌（默认暗棋，敌子 ?） */
   @State private openMode: boolean = false;
+  /** 翻棋模式：50 子洗匀背面朝下，翻开或走明子 */
+  @State private flipMode: boolean = false;
 
   private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
   private ready: boolean = false;
@@ -193,6 +195,31 @@ export struct GJungqi {
     return out;
   }
 
+  /** 翻棋：把 50 枚子洗匀铺到 60 格里，全部背面朝下 */
+  private scrambleFlip(): void {
+    const vals: number[] = [];
+    for (let i = 0; i < W * H; i++) {
+      if (this.board[i] !== EMPTY) { vals.push(this.board[i]); }
+    }
+    for (let i = vals.length - 1; i > 0; i--) {
+      const j: number = Math.floor(this.rnd() * (i + 1));
+      const tmp: number = vals[i]; vals[i] = vals[j]; vals[j] = tmp;
+    }
+    const pos: number[] = [];
+    for (let i = 0; i < W * H; i++) { pos.push(i); }
+    for (let i = pos.length - 1; i > 0; i--) {
+      const j: number = Math.floor(this.rnd() * (i + 1));
+      const tmp: number = pos[i]; pos[i] = pos[j]; pos[j] = tmp;
+    }
+    const b: number[] = [];
+    for (let i = 0; i < W * H; i++) { b.push(EMPTY); }
+    for (let k = 0; k < vals.length; k++) { b[pos[k]] = vals[k]; }
+    this.board = b;
+    const rv: boolean[] = [];
+    for (let i = 0; i < W * H; i++) { rv.push(false); }
+    this.revealed = rv;
+  }
+
   private reset(): void {
     if (this.timer >= 0) { clearTimeout(this.timer); this.timer = -1; }
     this.rngState = (LanMatch.isActive() && LanMatch.seedValue() > 0) ? (LanMatch.seedValue() >>> 0) : 0;
@@ -217,7 +244,12 @@ export struct GJungqi {
     this.targets = [];
     this.selectedName = '';
     this.over = false;
-    this.msg = TG('你执红先行');
+    if (this.flipMode) {
+      this.scrambleFlip();
+      this.msg = TG('翻棋：点暗牌翻开，再移自己的明子');
+    } else {
+      this.msg = TG('你执红先行');
+    }
     this.startedAt = Date.now();
     this.scheduleDraw();
   }
@@ -321,6 +353,7 @@ export struct GJungqi {
     const out: number[][] = [];
     for (let i = 0; i < W * H; i++) {
       if (sideOf(this.board[i]) !== side) { continue; }
+      if (this.flipMode && !this.revealed[i]) { continue; }
       const ms: number[] = this.movesFor(i);
       for (let k = 0; k < ms.length; k++) { out.push([i, ms[k]]); }
     }
@@ -418,6 +451,36 @@ export struct GJungqi {
     if (ix < 0 || ix >= W || iy < 0 || iy >= H) { return; }
     const i: number = this.idx(ix, iy);
     const p: number = this.board[i];
+    if (this.flipMode && p !== EMPTY && !this.revealed[i]) {
+      // 翻开一张暗牌：牌属于哪方就归哪方，翻牌本身消耗一手
+      Haptics.tap();
+      const rv: boolean[] = this.revealed.slice();
+      rv[i] = true;
+      this.revealed = rv;
+      this.selected = -1;
+      this.targets = [];
+      this.selectedName = '';
+      this.msg = TG('翻开了') + ' ' + TG(NAMES[typeOf(p)]);
+      const opp: number = -this.myColor();
+      let anyLeft: boolean = false;
+      let oppCan: boolean = this.allMoves(opp).length > 0;
+      for (let k = 0; k < W * H; k++) {
+        if (this.board[k] !== EMPTY && sideOf(this.board[k]) === opp) { anyLeft = true; }
+      }
+      if (!anyLeft) { this.endGame(true); return; }
+      if (!oppCan) {
+        // 对方没有可动明子：让它先翻一张（AI 逻辑在 aiMove 里）
+        this.msg = TG('等对方翻牌');
+        this.scheduleDraw();
+        this.timer = setTimeout(() => { this.timer = -1; this.aiFlipMove(); }, 700);
+        return;
+      }
+      this.turn = opp;
+      this.msg = TG('蓝方走');
+      this.scheduleDraw();
+      this.timer = setTimeout(() => { this.timer = -1; this.aiMove(); }, 700);
+      return;
+    }
     if ((p > 0) === (this.myColor() > 0)) {
       this.selected = i;
       this.selectedName = NAMES[typeOf(p)];
@@ -489,12 +552,38 @@ LanRace.noteDone();
     console.log('JQWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' both=' + String(b));
   }
 
+  /** 翻棋：AI 没有可动明子时，随机翻开一张暗牌，然后把回合交回 */
+  private aiFlipMove(): void {
+    if (this.over) { return; }
+    const cand: number[] = [];
+    for (let i = 0; i < W * H; i++) {
+      if (this.board[i] !== EMPTY && !this.revealed[i]) { cand.push(i); }
+    }
+    if (cand.length === 0) { this.endGame(true); return; }
+    const pick: number = cand[Math.floor(this.rnd() * cand.length)];
+    const rv: boolean[] = this.revealed.slice();
+    rv[pick] = true;
+    this.revealed = rv;
+    const p: number = this.board[pick];
+    this.msg = TG('AI：') + TG('翻开了') + ' ' + TG(NAMES[typeOf(p)]);
+    this.turn = this.myColor();
+    this.scheduleDraw();
+    if (this.allMoves(this.turn).length === 0) {
+      // 人类也没有明子可动 ⇒ 人类继续翻（不自动，交还点击）
+      this.msg = TG('翻棋：点暗牌翻开，再移自己的明子');
+    }
+  }
+
   private aiMove(): void {
     if (this.over) { return; }
     const diff: number = GameDiff.of('junqi');
     console.log('AIDIFF junqi ' + diff);
     const moves: number[][] = this.allMoves(-1);
-    if (moves.length === 0) { this.endGame(true); return; }
+    if (moves.length === 0) {
+      if (this.flipMode) { this.aiFlipMove(); return; }
+      this.endGame(true);
+      return;
+    }
     let best: number[] = diff === 0 ? moves[Math.floor(Math.random() * moves.length)] : moves[0];
     let bestSc: number = -1e9;
     for (let k = 0; k < moves.length; k++) {
@@ -547,6 +636,7 @@ LanRace.noteDone();
   /** 该格对玩家是否隐藏（明棋模式下永不隐藏） */
   private isHidden(i: number): boolean {
     const p: number = this.board[i];
+    if (this.flipMode) { return p !== EMPTY && !this.revealed[i] && !this.openMode; }
     return p !== EMPTY && sideOf(p) === -1 && !this.revealed[i] && !this.openMode;
   }
 
@@ -606,14 +696,15 @@ LanRace.noteDone();
       const cx: number = this.xOf(i) * cw + cw / 2;
       const cy: number = this.yOf(i) * ch + ch / 2;
       const red: boolean = p > 0;
+      const hiddenNow: boolean = this.isHidden(i);
       ctx.beginPath();
       ctx.arc(cx, cy, Math.min(cw, ch) * 0.38, 0, Math.PI * 2);
-      ctx.fillStyle = red ? sk.pieceWhite : sk.pieceBlack;
+      ctx.fillStyle = hiddenNow ? sk.pieceBlack : (red ? sk.pieceWhite : sk.pieceBlack);
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = red ? '#C0392B' : '#DDE6F2';
+      ctx.strokeStyle = hiddenNow ? sk.line : (red ? '#C0392B' : '#DDE6F2');
       ctx.stroke();
-      ctx.fillStyle = red ? '#C0392B' : '#F3F7FF';
+      ctx.fillStyle = hiddenNow ? '#F3F7FF' : (red ? '#C0392B' : '#F3F7FF');
       ctx.font = 'bold ' + (Math.min(cw, ch) * 0.34) + 'px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -670,6 +761,25 @@ LanRace.noteDone();
     const darkOk: boolean = this.isHidden(this.idx(1, 4));
     this.openMode = savedOpen;
     console.log('JUNQITEST open=' + ((openOk && darkOk) ? 'PASS' : 'FAIL'));
+    // 翻棋：50 子背面、开局无可动明子；翻一张后该格可见
+    const savedFlipMode: boolean = this.flipMode;
+    this.flipMode = true;
+    this.reset();
+    let faceDown: number = 0;
+    let pieces: number = 0;
+    for (let i = 0; i < W * H; i++) {
+      if (this.board[i] !== EMPTY) { pieces++; if (!this.revealed[i]) { faceDown++; } }
+    }
+    const flipA: boolean = pieces === 50 && faceDown === 50;
+    const flipB: boolean = this.allMoves(-1).length === 0;
+    let first: number = -1;
+    for (let i = 0; i < W * H; i++) { if (this.board[i] !== EMPTY) { first = i; break; } }
+    const rv2: boolean[] = this.revealed.slice();
+    rv2[first] = true;
+    this.revealed = rv2;
+    const flipC: boolean = !this.isHidden(first);
+    this.flipMode = savedFlipMode;
+    console.log('JUNQITEST flip=' + ((flipA && flipB && flipC) ? 'PASS' : 'FAIL'));
     console.log('JUNQITEST flagNoMove=' + (this.movesFor(this.idx(1, 5)).length === 0 ? 'PASS' : 'FAIL'));
     empty();
     this.board[this.idx(1, 5)] = MINE;
@@ -696,6 +806,14 @@ LanRace.noteDone();
             .borderRadius(Radius.full)
             .onClick(() => { Haptics.tap(); this.hint(); })
         }
+        Text(TG('翻棋'))
+          .fontSize(FontSize.xs)
+          .fontColor(this.flipMode ? Accent.inkOn(Palette.primary) : this.theme.inkSoft)
+          .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
+          .backgroundColor(this.flipMode ? Palette.primary : this.theme.surfaceAlt)
+          .borderRadius(Radius.full)
+          .border({ width: 1, color: this.theme.line })
+          .onClick(() => { Haptics.tap(); this.flipMode = !this.flipMode; this.reset(); })
         Text(this.openMode ? TG('暗棋') : TG('明棋'))
           .fontSize(FontSize.xs)
           .fontColor(this.theme.inkSoft)
