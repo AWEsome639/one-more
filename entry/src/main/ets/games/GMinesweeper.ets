@@ -129,6 +129,7 @@ export struct GMinesweeper {
   aboutToAppear(): void {
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     this.reset();
+    this.runWhyTest();
     // ★ 演示：进来 3 秒内没人动就开始演（一碰就停，见根容器 .onTouch）
     if (Hint.demoOnce('GMinesweeper')) {
       setTimeout(() => { this.demoStart(); }, 3000);
@@ -457,6 +458,18 @@ export struct GMinesweeper {
    *
    * 都给不出 ⇒ Hint.none()，界面直说「这一步看不出来，得猜」。
    */
+  /** 这条提示为什么成立：数字已满足 / 只剩这些雷（纯函数） */
+  private whyMinesweeper(code: number): string {
+    if (code === 1) { return TG('数字已满足'); }
+    return TG('只剩这些雷');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyMinesweeper(1) === TG('数字已满足');
+    const b: boolean = this.whyMinesweeper(2) === TG('只剩这些雷');
+    console.info('MINEWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL'));
+  }
+
   private computeHint(): HintResult {
     const t0: number = Date.now();
     const size: number = SIDE;
@@ -482,7 +495,7 @@ export struct GMinesweeper {
         for (let k = 0; k < nbs.length; k++) {
           const j: number = nbs[k];
           if (!this.cells[j].open && !this.cells[j].flag) {
-            return Hint.make([j], TG('这一格是安全的，可以翻开'),
+            return Hint.make([j], this.whyMinesweeper(1) + '：' + TG('这一格是安全的，可以翻开'),
               TG('This cell is safe — open it'), t0);
           }
         }
@@ -492,7 +505,7 @@ export struct GMinesweeper {
         for (let k = 0; k < nbs.length; k++) {
           const j: number = nbs[k];
           if (!this.cells[j].open && !this.cells[j].flag) {
-            return Hint.make([j], TG('这一格是雷，插旗吧'),
+            return Hint.make([j], this.whyMinesweeper(2) + '：' + TG('这一格是雷，插旗吧'),
               TG('This cell is a mine — flag it'), t0);
           }
         }
