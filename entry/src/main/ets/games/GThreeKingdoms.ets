@@ -80,6 +80,7 @@ export struct GThreeKingdoms {
   private idx(r: number, c: number): number { return r * N + c; }
 
   private reset(): void {
+    this.cancelAi();
     const c: number[] = [];
     for (let i = 0; i < CELLS; i++) { c.push(0); }
     // 魏：行 0..2、列 0..2；蜀：行 0..2、列 6..8；吴：行 6..8、列 3..5
@@ -260,11 +261,16 @@ export struct GThreeKingdoms {
   private scheduleAi(): void {
     if (this.over || this.turn === 0) { return; }
     this.cancelAi();
-    this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(this.turn); }, 420);
+    const seat: number = this.turn;
+    this.aiTimer = setTimeout(() => {
+      this.aiTimer = -1;
+      // ★ 只替「当初排定的那一方」走；重置/换手后不得代人类走子
+      if (!this.over && this.turn === seat && seat !== 0) { this.aiMove(seat); }
+    }, 420);
   }
 
   private aiMove(seat: number): void {
-    if (this.over || this.turn !== seat) { return; }
+    if (this.over || seat === 0 || this.turn !== seat) { return; }
     const moves: number[][] = [];
     for (let i = 0; i < CELLS; i++) {
       const v: number = this.cells[i];
