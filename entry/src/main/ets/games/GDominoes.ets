@@ -54,6 +54,7 @@ export struct GDominoes {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
   }
 
@@ -258,6 +259,20 @@ export struct GDominoes {
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(lv); }, 420);
   }
 
+  /** 一步的「为什么」：出高分牌 / 摸牌 / 停一手（纯函数） */
+  private whyDominoes(code: number): string {
+    if (code === 1) { return TG('出高分牌'); }
+    if (code === 2) { return TG('摸牌'); }
+    return TG('停一手');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyDominoes(1) === TG('出高分牌');
+    const b: boolean = this.whyDominoes(2) === TG('摸牌');
+    const c: boolean = this.whyDominoes(3) === TG('停一手');
+    console.info('DOMINOESWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(level: number): void {
     if (this.over || this.turn !== 2) { return; }
     // 能出就出（普通档优先点数大的牌）
@@ -276,20 +291,21 @@ export struct GDominoes {
       this.drawState();
       if (this.aiHand.length === 0) { this.finish(2, true); return; }
       this.turn = 1;
-      this.msg = TG('轮到你接牌');
+      this.msg = TG('AI：') + this.whyDominoes(1) + ' · ' + TG('轮到你接牌');
       return;
     }
     if (this.boneyard.length > 0) {
       const b: number[] = this.boneyard.slice();
       this.aiHand = this.aiHand.concat([b.pop() as number]);
       this.boneyard = b;
+      this.msg = TG('AI：') + this.whyDominoes(2);
       this.scheduleAi();
       return;
     }
     this.passes = this.passes + 1;
     this.turn = 1;
     if (this.passes >= 2) { this.finishByPips(); return; }
-    this.msg = TG('冷色接不上，停一手，你来');
+    this.msg = TG('AI：') + this.whyDominoes(3);
   }
 
   private drawState(): void {
