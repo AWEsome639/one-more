@@ -45,6 +45,7 @@ NEED = [
     ('GDotsBoxes.ets', 'whyDots', 'DOTSWWHYTEST'),
     ('GSim.ets', 'whySim', 'SIMWHYTEST'),
     ('GBanqi.ets', 'whyBanqi', 'BANQIWHYTEST'),
+    ('GTripod.ets', 'whyTripod', 'TRIPODWHYTEST'),
 ]
 
 

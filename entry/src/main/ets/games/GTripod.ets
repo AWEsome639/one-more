@@ -145,6 +145,22 @@ export struct GTripod {
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(); }, 380);
   }
 
+  /** 一步的「为什么」：到 4 分 / 猎领先者 / 吃子 / 占位（纯函数） */
+  private whyTripod(code: number): string {
+    if (code === 1) { return TG('吃子到 4 分'); }
+    if (code === 2) { return TG('猎领先者'); }
+    if (code === 3) { return TG('吃子'); }
+    return TG('占位');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyTripod(1) === TG('吃子到 4 分');
+    const b: boolean = this.whyTripod(2) === TG('猎领先者');
+    const c: boolean = this.whyTripod(3) === TG('吃子');
+    const d: boolean = this.whyTripod(4) === TG('占位');
+    console.info('TRIPODWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(): void {
     if (this.over) { return; }
     const p: number = this.turn;
@@ -153,6 +169,9 @@ export struct GTripod {
     const diff: number = GameDiff.of('tripod');
     let best: number[] = mv[0];
     let bestSc: number = -1e9;
+    let bestWin: boolean = false;
+    let bestLeader: boolean = false;
+    let bestCap: boolean = false;
     for (let k = 0; k < mv.length; k++) {
       let sc: number = 0;
       const mid: number = mv[k][2];
@@ -163,9 +182,17 @@ export struct GTripod {
         if (this.scores[p] + (this.isUniqueLeader(victim) ? 2 : 1) >= 4) { sc += 1000; }
       }
       if (diff === 0) { sc += Math.random() * 6; }
-      if (sc > bestSc) { bestSc = sc; best = mv[k]; }
+      if (sc > bestSc) {
+        bestSc = sc; best = mv[k];
+        bestCap = mid >= 0;
+        bestLeader = bestCap && this.isUniqueLeader(this.board[mid]);
+        bestWin = bestCap && this.scores[p] + (bestLeader ? 2 : 1) >= 4;
+      }
     }
     this.play(best[0], best[1], best[2]);
+    if (!this.over) {
+      this.msg = TG('AI：') + this.whyTripod(bestWin ? 1 : (bestLeader ? 2 : (bestCap ? 3 : 4)));
+    }
   }
 
   private isUniqueLeader(p: number): boolean {

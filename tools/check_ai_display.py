@@ -46,6 +46,7 @@ NEED = [
     ('GDotsBoxes.ets', 'msg', 'AI：'),
     ('GSim.ets', 'msg', 'AI：'),
     ('GBanqi.ets', 'msg', 'AI：'),
+    ('GTripod.ets', 'msg', 'AI：'),
 ]
 
 FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy)\b')
