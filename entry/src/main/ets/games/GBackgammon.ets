@@ -61,6 +61,7 @@ export struct GBackgammon {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     this.msg = this.turnText();
   }
 
@@ -349,13 +350,34 @@ export struct GBackgammon {
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(); }, 700);
   }
 
+  /** 一步的「为什么」：入场 / 离盘 / 打子 / 走子（纯函数） */
+  private whyBackgammon(code: number): string {
+    if (code === 1) { return TG('入场'); }
+    if (code === 2) { return TG('离盘'); }
+    if (code === 3) { return TG('打子'); }
+    return TG('走子');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyBackgammon(1) === TG('入场');
+    const b: boolean = this.whyBackgammon(2) === TG('离盘');
+    const c: boolean = this.whyBackgammon(3) === TG('打子');
+    const d: boolean = this.whyBackgammon(4) === TG('走子');
+    console.info('BGWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(): void {
     if (this.over || this.turn !== BLACK || LanMatch.isActive()) { return; }
     if (this.dice.length === 0) { this.roll(); return; }
     for (let guard = 0; guard < 8 && this.turn === BLACK && !this.over && !this.allDiceUsed(); guard++) {
       const best: number[] = this.bestAiMove();
       if (best[0] === -9) { this.endTurn(); return; }
+      const hit: boolean = best[1] >= 0 && best[1] < PTS && this.pts[best[1]] === 1;
       this.applyOne(BLACK, best[0], best[1], best[0] === -1, best[2]);
+      if (!this.over) {
+        const code: number = best[0] === -1 ? 1 : (best[1] === -2 ? 2 : (hit ? 3 : 4));
+        this.msg = TG('AI：') + this.whyBackgammon(code);
+      }
       if (this.allDiceUsed() && !this.over) { this.endTurn(); }
     }
   }
