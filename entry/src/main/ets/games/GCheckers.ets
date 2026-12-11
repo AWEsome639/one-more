@@ -311,6 +311,7 @@ export struct GCheckers {
       this.onRemote(d);
     });
     this.reset();
+    this.runWhyTest();
     // ★ 演示：进来 3 秒内没人动就开始演（一碰就停，见根容器 .onTouch）
     if (Hint.demoOnce('GCheckers')) {
       setTimeout(() => { this.demoStart(); }, 3000);
@@ -574,6 +575,20 @@ export struct GCheckers {
     return n;
   }
 
+  /** 一步的「为什么」：吃子 / 升王 / 推进（纯函数） */
+  private whyCheckers(code: number): string {
+    if (code === 1) { return TG('吃子'); }
+    if (code === 2) { return TG('升王'); }
+    return TG('推进');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyCheckers(1) === TG('吃子');
+    const b: boolean = this.whyCheckers(2) === TG('升王');
+    const c: boolean = this.whyCheckers(3) === TG('推进');
+    console.info('CHECKERSWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private scheduleAi(from: number): void {
     if (LanMatch.isActive()) {
       return;                    // ★ 联机时没有 AI
@@ -593,7 +608,12 @@ export struct GCheckers {
       const lv: number = GameDiff.now();
       const best: Move | null = aiBest(this.board, this.diffTotal, lv, from);
       const pick: Move = best !== null ? best : ms[Math.floor(Math.random() * ms.length)];
+      const moving: number = this.board[pick.from];
       this.apply(pick);
+      const promoted: boolean = moving === A_MAN && this.board[pick.to] === A_KING;
+      if (!this.over) {
+        this.msg = TG('AI：') + this.whyCheckers(pick.cap >= 0 ? 1 : (promoted ? 2 : 3));
+      }
     }, AI_DELAY);
   }
 
