@@ -21,7 +21,7 @@ ROOM = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'LanRoom.ets')
 LOBBY = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'LanLobby.ets')
 INDEX = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'Index.ets')
 
-TYPES = ['join', 'ready', 'move', 'emote', 'chat', 'vote', 'takeback', 'takeback_ok', 'give', 'rematch']
+TYPES = ['join', 'ready', 'move', 'emote', 'chat', 'vote', 'takeback', 'takeback_ok', 'give', 'item', 'rematch']
 UI_WORDS = ['房主', '表情', '端口', 'Port']
 
 

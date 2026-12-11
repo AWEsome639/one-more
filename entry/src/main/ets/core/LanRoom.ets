@@ -29,6 +29,7 @@ export interface LanPlayer {
   seat: number;        // -1 = 观战
   ready: boolean;
   give: boolean;       // 让子标记（本局下一手跳过）
+  interfere: boolean;  // 本局是否已用过一次干扰道具
 }
 
 export class LanRoom {
@@ -51,7 +52,7 @@ export class LanRoom {
     this.roomId = roomId;
     this.hostId = hostId;
     this.gameId = gameId;
-    this.players.push({ id: hostId, name: 'Host', seat: 0, ready: false, give: false });
+    this.players.push({ id: hostId, name: 'Host', seat: 0, ready: false, give: false, interfere: false });
   }
 
   playerById(id: string): LanPlayer | undefined {
@@ -82,6 +83,7 @@ export class LanRoom {
     if (msg.type === 'takeback') { return this.onTakeback(msg); }
     if (msg.type === 'takeback_ok') { return this.onTakebackOk(msg); }
     if (msg.type === 'give') { return this.onGive(msg); }
+    if (msg.type === 'item') { return this.onItem(msg); }
     if (msg.type === 'rematch') { return this.onRematch(msg); }
     if (msg.type === 'leave') { return this.onLeave(msg); }
     return this.reject('type');
@@ -106,7 +108,7 @@ export class LanRoom {
     const canSit: boolean = !wantSpectate && this.players.length < 2 && this.phase === 'lobby';
     this.players.push({
       id: msg.from, name: name, seat: canSit ? this.players.length : -1,
-      ready: false, give: false
+      ready: false, give: false, interfere: false
     });
     return this.accept(msg);
   }
@@ -142,6 +144,7 @@ export class LanRoom {
     const p: LanPlayer | undefined = this.playerById(msg.from);
     if (p !== undefined && p.give) {
       p.give = false;
+    p.interfere = false;
       this.log.push('give-skip:' + msg.from);
     }
     this.turnSeat = this.turnSeat === 0 ? 1 : 0;
@@ -186,6 +189,18 @@ export class LanRoom {
     this.turnSeat = this.pendingUndo;
     this.pendingUndo = -1;
     this.log.push('takeback-done');
+    return this.accept(msg);
+  }
+
+  private onItem(msg: LanMsg): boolean {
+    const seat: number = this.seatOf(msg.from);
+    if (seat < 0) { return this.reject('spectator'); }
+    const p: LanPlayer | undefined = this.playerById(msg.from);
+    if (p === undefined) { return this.reject('player'); }
+    if (p.interfere) { return this.reject('item-used'); }
+    if (msg.data.length === 0) { return this.reject('item-empty'); }
+    p.interfere = true;
+    this.log.push('item:' + msg.from + ':' + msg.data);
     return this.accept(msg);
   }
 
@@ -283,6 +298,15 @@ export class LanSelfTest {
     // 8.6) 暂停/恢复投票：2 人房一人票即通过
     if (!send('host', 'vote', 'pause') || room.phase !== 'pause') { ok = false; }
     if (!send('guest', 'vote', 'resume') || room.phase !== 'play') { ok = false; }
+    // 8.7) 干扰道具：每人一次；观战者禁用；重复使用被拒
+    if (!send('host', 'item', 'freeze')) { ok = false; }
+    const hp: LanPlayer | undefined = room.playerById('host');
+    if (hp === undefined || hp.interfere !== true) { ok = false; }
+    const seqBeforeItem: number = room.seq;
+    if (send('host', 'item', 'freeze')) { ok = false; }
+    if (room.seq !== seqBeforeItem) { ok = false; }
+    if (send('spec', 'item', 'freeze')) { ok = false; }
+
     // 9) 重放/跳号/版本不匹配被拒
     if (room.apply({ v: 1, room: 'r1', seq: 2, from: 'host', type: 'emote', data: 'x' })) { ok = false; }
     if (room.apply({ v: 99, room: 'r1', seq: room.seq + 1, from: 'host', type: 'emote', data: 'x' })) { ok = false; }
@@ -294,6 +318,6 @@ export class LanSelfTest {
       a.apply(m); b.apply(m);
     }
     if (LanRoom.hash(a.chat.join(',')) !== LanRoom.hash(b.chat.join(','))) { ok = false; }
-    console.log('LANTEST self=' + (ok ? 'PASS' : 'FAIL') + ' seq=' + room.seq + ' seated=' + room.players.length + ' chat=' + room.chat.length);
+    console.log('LANTEST self=' + (ok ? 'PASS' : 'FAIL') + ' seq=' + room.seq + ' seated=' + room.players.length + ' chat=' + room.chat.length + ' item=' + (hp !== undefined && hp.interfere ? '1' : '0'));
   }
 }
