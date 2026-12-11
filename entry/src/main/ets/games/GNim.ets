@@ -63,6 +63,7 @@ export struct GNim {
   @State private msg: string = TG('点某堆的第 k 颗石子 = 从这堆拿走 k 颗');
 
   private aiTimer: number = -1;
+  private aiWhy: number = 2;
   private startAt: number = 0;
 
   aboutToAppear(): void {
@@ -93,6 +94,7 @@ export struct GNim {
       this.msg = TG('轮到你拿');
     });
     this.reset();
+    this.runWhyTest();
     // ★ 演示：进来 3 秒内没人动就开始演（一碰就停，见根容器 .onTouch）
     if (Hint.demoOnce('GNim')) {
       setTimeout(() => { this.demoStart(); }, 3000);
@@ -166,6 +168,18 @@ export struct GNim {
   }
 
   /** 暴力找一步最优：拿完后对手必败 */
+  /** 一步的「为什么」：把你逼进必败位 / 只能拖一手（纯函数） */
+  private whyNim(code: number): string {
+    if (code === 1) { return TG('把你逼进必败位'); }
+    return TG('只能拖一手');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyNim(1) === TG('把你逼进必败位');
+    const b: boolean = this.whyNim(2) === TG('只能拖一手');
+    console.info('NIMWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL'));
+  }
+
   private aiPick(): number[] {
     for (let i = 0; i < this.piles.length; i++) {
       for (let t = 1; t <= this.piles[i]; t++) {
@@ -175,6 +189,7 @@ export struct GNim {
           continue;   // 拿最后一颗 = 自己输
         }
         if (this.losingFor(n)) {
+          this.aiWhy = 1;
           const out: number[] = [i, t];
           return out;
         }
@@ -186,6 +201,7 @@ export struct GNim {
         big = i;
       }
     }
+    this.aiWhy = 2;
     const out2: number[] = [big, 1];
     return out2;
   }
@@ -389,7 +405,7 @@ export struct GNim {
       return;
     }
     this.turn = 0;
-    this.msg = TG2('AI 从第 {0} 堆拿走 {1} 颗，轮到你了', String(pick[0] + 1), String(pick[1]));
+    this.msg = TG('AI：') + this.whyNim(this.aiWhy) + ' · ' + TG2('AI 从第 {0} 堆拿走 {1} 颗，轮到你了', String(pick[0] + 1), String(pick[1]));
   }
 
   private finish(solved: boolean): void {

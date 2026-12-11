@@ -56,6 +56,7 @@ NEED = [
     ('GBackgammon.ets', 'msg', 'AI：'),
     ('GBattleship.ets', 'msg', 'AI：'),
     ('GDominoes.ets', 'msg', 'AI：'),
+    ('GNim.ets', 'msg', 'AI：'),
     ('GMastermind.ets', 'msg', 'AI：'),
 ]
 

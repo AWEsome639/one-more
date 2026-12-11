@@ -55,6 +55,7 @@ NEED = [
     ('GBackgammon.ets', 'whyBackgammon', 'BGWHYTEST'),
     ('GBattleship.ets', 'whyBattleship', 'BSWHYTEST'),
     ('GDominoes.ets', 'whyDominoes', 'DOMINOESWHYTEST'),
+    ('GNim.ets', 'whyNim', 'NIMWHYTEST'),
     ('GMastermind.ets', 'whyMastermind', 'MASTERMINDWHYTEST'),
 ]
 
