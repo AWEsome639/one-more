@@ -80,7 +80,7 @@ export struct GJungle {
     this.boardSize = this.calcBoard();
     this.reset();
     this.runSelfTest();
-    this.runLanTest();
+    if (!LanMatch.isActive()) { this.runLanTest(); }
     this.runWhyTest();
     if (LanMatch.isActive()) {
       this.turn = RED;

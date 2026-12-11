@@ -100,7 +100,7 @@ export struct GShogi {
     this.top = 0;
     this.reset();
     this.runSelfTest();
-    this.runLanTest();
+    if (!LanMatch.isActive()) { this.runLanTest(); }
     this.runWhyTest();
     if (LanMatch.isActive()) {
       this.turn = 1;

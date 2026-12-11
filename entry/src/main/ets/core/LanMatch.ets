@@ -69,6 +69,7 @@ export class LanMatch {
 
   /** 开局：房主调 host=true */
   static begin(isHost: boolean, onRemote: (d: string) => void, gameId: string = ''): void {
+    console.info('LANMATCH begin host=' + String(isHost) + ' game=' + gameId);
     LanMatch.active = true;
     LanMatch.gameId = gameId;
     LanMatch.me = isHost ? Side.HOST : Side.GUEST;
@@ -79,6 +80,7 @@ export class LanMatch {
 
   /** 结束联机对局 */
   static end(): void {
+    console.info('LANMATCH end');
     LanMatch.active = false;
     LanMatch.me = Side.NONE;
     LanMatch.turn = Side.HOST;

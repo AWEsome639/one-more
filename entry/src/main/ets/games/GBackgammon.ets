@@ -60,7 +60,7 @@ export struct GBackgammon {
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
-    this.runLanTest();
+    if (!LanMatch.isActive()) { this.runLanTest(); }
     this.runWhyTest();
     this.msg = this.turnText();
   }

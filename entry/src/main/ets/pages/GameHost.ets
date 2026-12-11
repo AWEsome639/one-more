@@ -659,6 +659,7 @@ struct GameHost {
       LanRace.setOnChange(() => { this.raceTick = this.raceTick + 1; });
     }
     // ★ 2026-12-09：联机 UI 演示（单机模拟房主）——只用于真机看喊话条/联机提示
+    console.info('LANMATCH lanDemo branch flag=' + String(AppStorage.get<string>('lanDemo')) + ' active=' + String(LanMatch.isActive()));
     if (AppStorage.get<string>('lanDemo') === 'true' && !LanMatch.isActive()) {
       LanMatch.begin(true, (_d: string) => {}, this.gameId);
       this.showFirstTip = false;

@@ -61,7 +61,7 @@ export struct GChineseCheckers {
     this.reset();
     this.runWhyTest();
     this.runSelfTest();
-    this.runLanTest();
+    if (!LanMatch.isActive()) { this.runLanTest(); }
     if (LanMatch.isActive()) {
       this.current = this.mySeat();
       this.msg = this.mySeat() === 0 ? TG('红方走') : TG('等红方开局');

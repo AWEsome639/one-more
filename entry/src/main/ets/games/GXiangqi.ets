@@ -92,7 +92,7 @@ export struct GXiangqi {
     this.reset();
     this.runSelfTest();
     this.runWhyTest();
-    this.runLanTest();
+    if (!LanMatch.isActive()) { this.runLanTest(); }
     if (LanMatch.isActive()) {
       this.turn = RED;
       this.msg = this.myColor() === RED ? TG('红方走') : TG('等红方开局');

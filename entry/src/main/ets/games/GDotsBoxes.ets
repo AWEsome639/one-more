@@ -57,7 +57,7 @@ export struct GDotsBoxes {
     this.reset();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.runSelfTest();
-    this.runLanTest();
+    if (!LanMatch.isActive()) { this.runLanTest(); }
     this.runWhyTest();
   }
 

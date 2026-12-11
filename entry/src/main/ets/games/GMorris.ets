@@ -78,7 +78,7 @@ export struct GMorris {
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
-    this.runLanTest();
+    if (!LanMatch.isActive()) { this.runLanTest(); }
     this.runWhyTest();
     if (LanMatch.isActive()) {
       this.turn = P;

@@ -74,7 +74,7 @@ export struct GBanqi {
     this.startedAt = Date.now();
     this.reset();
     this.runSelfTest();
-    this.runLanTest();
+    if (!LanMatch.isActive()) { this.runLanTest(); }
     this.runWhyTest();
     if (LanMatch.isActive()) {
       if (LanMatch.mySide() === undefined) { /* noop */ }

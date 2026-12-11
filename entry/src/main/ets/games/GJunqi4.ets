@@ -88,7 +88,7 @@ export struct GJunqi4 {
     this.boardSize = this.calcBoard();
     this.reset();
     this.runSelfTest();
-    this.runLanTest();
+    if (!LanMatch.isActive()) { this.runLanTest(); }
     this.runWhyTest();
     if (LanMatch.isActive()) {
       if (LanMatch.mySide() === Side.HOST) {

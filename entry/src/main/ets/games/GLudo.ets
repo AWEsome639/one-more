@@ -97,7 +97,7 @@ export struct GLudo {
     this.boardSize = this.calcBoard();
     this.startGame(2);
     this.runWhyTest();
-    this.runLanTest();
+    if (!LanMatch.isActive()) { this.runLanTest(); }
   }
 
   aboutToDisappear(): void {
