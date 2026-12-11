@@ -296,11 +296,31 @@ LanRace.noteDone();
     else { this.pushRow(a[1], a[2]); }
   }
 
+  /** 一步的「为什么」：连成四子 / 双重威胁 / 布局（纯函数） */
+  private whyTidal(code: number): string {
+    if (code === 1) { return TG('连成四子'); }
+    if (code === 2) { return TG('双重威胁'); }
+    return TG('布局');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyTidal(1) === TG('连成四子');
+    const b: boolean = this.whyTidal(2) === TG('双重威胁');
+    const c: boolean = this.whyTidal(3) === TG('布局');
+    console.info('TIDALWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(): void {
     const best: number[] = this.chooseFor(YELLOW);
+    const before: number = this.scoreFor(YELLOW);
     this.applyAction(best);
+    const four: boolean = this.hasFour(YELLOW);
+    const gain: number = this.scoreFor(YELLOW) - before;
     if (this.testing) { return; }
     this.settle(YELLOW);
+    if (!this.over) {
+      this.msg = TG('AI：') + this.whyTidal(four ? 1 : (gain >= 24 ? 2 : 3));
+    }
   }
 
   /** 提示：给人类一方找一手，只显示不落子 */
