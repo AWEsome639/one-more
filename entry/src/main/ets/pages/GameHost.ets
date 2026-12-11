@@ -114,6 +114,7 @@ import { GVideoPoker } from '../games/GVideoPoker';
 import { GDominoes } from '../games/GDominoes';
 import { GDraughts } from '../games/GDraughts';
 import { GJungle } from '../games/GJungle';
+import { GThreeKingdoms } from '../games/GThreeKingdoms';
 import { GChess } from '../games/GChess';
 import { GCheckers } from '../games/GCheckers';
 import { GChimpTest } from '../games/GChimpTest';
@@ -1809,7 +1810,9 @@ struct GameHost {
             } else {
               GDraughts({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
-          } else if (this.gameId === 'jungle') {
+          } else if (this.gameId === 'three_kingdoms') {
+      GThreeKingdoms({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+    } else if (this.gameId === 'jungle') {
             if (this.diffTick % 2 === 0) {
               GJungle({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             } else {

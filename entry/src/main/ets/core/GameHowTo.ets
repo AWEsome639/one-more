@@ -5016,6 +5016,28 @@ export const HOW_TO: Record<string, HowTo> = {
       'الترقية إلى ملكة في الصف الأخير، والملكة تتحرك قطريًا بحرية'
     ]
   },
+  'three_kingdoms': {
+    zh: [
+      '三方各执九子，轮流走一格；夺旗淘汰一方',
+      '大吃小、同级双亡；旗不能移动，任何敌子攻旗即夺旗',
+      '最后存旗者胜；存活方都无子可动则和棋'
+    ],
+    en: ['Each of the three sides holds nine pieces and moves one space per turn; capturing the flag eliminates one side.', 'Larger pieces capture smaller ones, while equal pieces eliminate each other; the flag cannot move, and any enemy piece attacking it captures it.', 'The last side to keep its flag wins; if all surviving sides have no moves left, the game is a draw.'],
+    fr: ['Chaque camp dispose de neuf pièces et joue à tour de rôle en déplaçant une pièce d\'une case ; capturer le drapeau élimine un camp.', 'Les grandes pièces capturent les petites, et deux pièces de même rang s\'éliminent mutuellement ; le drapeau ne peut pas se déplacer, et toute pièce ennemie qui l\'attaque le capture.', 'Le dernier camp à conserver son drapeau gagne ; si aucun camp survivant ne peut bouger de pièce, la partie est nulle.'],
+    de: ['Drei Parteien halten jeweils neun Steine und ziehen abwechselnd ein Feld; wer die Flagge erobert, scheidet eine Partei aus.', 'Groß schlägt Klein, gleich große Steine vernichten sich gegenseitig; die Flagge kann sich nicht bewegen, und jeder feindliche Stein, der sie angreift, erobert sie.', 'Wer am Ende die Flagge behält, gewinnt; wenn keine überlebende Partei mehr ziehen kann, endet das Spiel unentschieden.'],
+    es: ['Cada uno de los tres bandos tiene nueve piezas y se mueve una casilla por turno; capturar la bandera elimina a un bando.', 'El grande captura al pequeño, y si son iguales ambos mueren; la bandera no se mueve, y cualquier pieza enemiga que la ataque la captura.', 'Gana quien conserve la bandera al final; si ningún bando con piezas puede moverse, es tablas.'],
+    ru: ['Три стороны имеют по девять фигур, ходят по одной клетке по очереди; захват флага устраняет одну сторону', 'Большая бьёт меньшую, равные уничтожают друг друга; флаг не может двигаться, любая вражеская фигура, атакующая флаг, захватывает его', 'Побеждает тот, кто последним сохранил флаг; если ни у одной из выживших сторон нет ходов, объявляется ничья'],
+    ar: ['كل طرف يمسك تسع قطع، ويتناوبون في تحريك قطعة واحدة لكل نقلة؛ الاستيلاء على العلم يُقصي طرفًا', 'الكبير يأكل الصغير، والمتساويان يموتان معًا؛ العلم لا يتحرك، وأي قطعة معادية تهاجم العلم تستولي عليه', 'آخر من يحتفظ بالعلم يفوز؛ إذا لم يتبقَّ لأي طرف حي قطع قابلة للتحريك، تكون المباراة تعادلًا'],
+    pt: ['Cada um dos três lados tem nove peças e move uma por vez; capturar a bandeira elimina um lado.', 'O maior captura o menor, e iguais se eliminam mutuamente; a bandeira não se move, e qualquer peça inimiga que a ataque captura-a.', 'Vence quem mantém a bandeira por último; se nenhum lado sobrevivente puder mover, é empate.'],
+    it: ['Ciascuna delle tre parti ha nove pedine e muove di una casella a turno; conquistare la bandiera elimina una fazione.', 'Il pezzo più grande cattura il più piccolo, mentre due di pari grado si eliminano a vicenda; la bandiera non può muoversi e qualsiasi pedina nemica che la attacca la conquista.', 'Vince chi mantiene la bandiera per ultimo; se nessuna fazione sopravvissuta può muovere, la partita è patta.'],
+    tr: ['Üç taraf dokuzar taş alır, sırayla bir kare hareket eder; bayrağı ele geçiren taraf elenir.', 'Büyük küçüğü yer, eşit seviyedekiler ikisi de yok olur; bayrak hareket edemez, herhangi bir düşman taşı bayrağa saldırırsa bayrağı alır.', 'Sonunda bayrağı elinde tutan kazanır; hayatta kalan tarafların hiçbiri hamle yapamazsa oyun berabere biter.'],
+    vi: ['Ba bên mỗi bên cầm chín quân, lần lượt đi một ô; đoạt cờ loại một bên', 'Lớn ăn nhỏ, cùng cấp thì cả hai đều mất; cờ không được di chuyển, bất kỳ quân địch nào tấn công cờ đều đoạt cờ', 'Bên còn cờ cuối cùng thắng; nếu các bên còn lại đều không còn quân để đi thì hòa'],
+    ja: ['三方各九子を持ち、交互に一マスずつ動かす；旗を奪えば一方が脱落する', '大は小を食い、同級は相打ちで両方消える；旗は動かせず、いかなる敵駒も旗を攻めれば旗を奪う', '最後まで旗を保持した者が勝ち；生存側が全員動かせなくなった場合は引き分け'],
+
+    ko: ['三方 각각 아홉 개의 말을 두고, 번갈아 한 칸씩 이동한다; 깃발을 빼앗으면 한 쪽이 탈락한다', '큰 말이 작은 말을 잡고, 같은 등급은 서로 함께 제거된다; 깃발은 이동할 수 없으며, 어떤 적군 말이 깃발을 공격하면 깃발을 빼앗는다', '마지막으로 깃발을 지키는 쪽이 승리한다; 생존한 모든 쪽이 움직일 말이 없으면 무승부가 된다'],
+
+  },
+
   'jungle': {
     zh: [
       '你执红先行：点自己的兽，再点蓝点',
