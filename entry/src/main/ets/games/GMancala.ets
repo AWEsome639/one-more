@@ -53,6 +53,7 @@ export struct GMancala {
   /** 代打计时器（-1 = 未运行）。必须 @State */
   /** ★ 第 1161 轮：焦点框自绘用的当前聚焦元素 id
    *   （`.focusBox()` 从不渲染 ⇒ 改用 `.outline()` 自己画）*/
+  @State private msg: string = '';
   @State private tvFocus: string = '';
   @State private autoId: number = -1;
   /** 演示动画（项目 C）：-1 = 未运行 */
@@ -103,6 +104,7 @@ export struct GMancala {
   aboutToAppear(): void {
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     this.reset();
+    this.runWhyTest();
     // ★ 联机对局（P12）：对方的走子 = 本局「AI 的那一步」
     LanMatch.setHandler((d: string) => {
       const pit: number = Number.parseInt(d, 10);
@@ -185,6 +187,32 @@ export struct GMancala {
     return side === 0 ? (i >= 0 && i < this.diffTotal) : (i > this.diffTotal && i < this.oppStore());
   }
 
+  /** 一手预演：返回 [是否再走一次(1/0), 是否收子(1/0)]，不改棋盘 */
+  private previewMove(pit: number): number[] {
+    const snap: number[] = this.pits.slice();
+    const n2: number[] = this.sow(this.pits, pit, this.myStore());
+    const last: number = this.lastLand;
+    const extra: boolean = last === this.oppStore();
+    const cap: boolean = !extra && this.mine(last, 1) && n2[last] === 1;
+    this.pits = snap;
+    this.lastLand = -1;
+    return [extra ? 1 : 0, cap ? 1 : 0];
+  }
+
+  /** 一步的「为什么」：收子 / 再走一次 / 播种（纯函数） */
+  private whyMancala(code: number): string {
+    if (code === 1) { return TG('收子'); }
+    if (code === 2) { return TG('再走一次'); }
+    return TG('播种');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyMancala(1) === TG('收子');
+    const b: boolean = this.whyMancala(2) === TG('再走一次');
+    const c: boolean = this.whyMancala(3) === TG('播种');
+    console.info('MANCALAWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private applyMove(pit: number, side: number): void {
     const store: number = side === 0 ? this.myStore() : this.oppStore();
     const skip: number = side === 0 ? this.oppStore() : this.myStore();
@@ -205,6 +233,7 @@ export struct GMancala {
     }
     if (!extra) {
       this.turn = side === 0 ? 1 : 0;
+      if (side === 0) { this.msg = TG('AI 思考中…'); }
     }
   }
 
@@ -546,7 +575,11 @@ export struct GMancala {
     if (pit < 0) {
       return;
     }
+    const pv: number[] = this.previewMove(pit);
     this.applyMove(pit, 1);
+    if (!this.over) {
+      this.msg = TG('AI：') + this.whyMancala(pv[1] === 1 ? 1 : (pv[0] === 1 ? 2 : 3));
+    }
     if (!this.over && this.turn === 1) {
       this.scheduleAi();
     }
@@ -632,6 +665,11 @@ export struct GMancala {
         .backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
       }
       .width('100%')
+
+      Text(this.msg)
+        .fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+        .width('100%').textAlign(TextAlign.Center)
 
       Row({ space: Space.sm }) {
         // 对手的库（在左）
