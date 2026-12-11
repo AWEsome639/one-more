@@ -35,6 +35,7 @@ GATES = [
     ('成就可达', ['tools/check_ach_reach.py']),
     ('人数支持', ['tools/check_players.py']),
     ('联机演示互斥', ['tools/check_demo_lan.py']),
+    ('联机接线', ['tools/check_lan_wiring.py']),
     ('皮肤对比度', ['tools/check_skin_contrast.py']),
     ('串接审计', ['tools/check_howto_strings.py']),
 ]
