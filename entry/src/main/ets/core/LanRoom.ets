@@ -77,7 +77,7 @@ export class LanRoom {
 
     if (msg.type === 'ready') { return this.onReady(msg); }
     if (msg.type === 'move') { return this.onMove(msg); }
-    if (msg.type === 'emote') { return this.onEmote(msg); }
+    if (msg.type === 'emote' || msg.type === 'chat') { return this.onEmote(msg); }
     if (msg.type === 'vote') { return this.onVote(msg); }
     if (msg.type === 'takeback') { return this.onTakeback(msg); }
     if (msg.type === 'takeback_ok') { return this.onTakebackOk(msg); }
@@ -265,6 +265,11 @@ export class LanSelfTest {
     if (!send('spec', 'join', 'Bob|s') || room.seatOf('spec') !== -1) { ok = false; }
     // 5) 观战不能投票
     if (send('spec', 'vote', 'pause')) { ok = false; }
+    // 5.5) 快捷喊话（chat 走同一广播队列；必须在灌满 20 条之前测）
+    const chatBefore: number = room.chat.length;
+    if (!send('host', 'chat', 'gg')) { ok = false; }
+    if (room.chat.length !== chatBefore + 1) { ok = false; }
+
     // 6) 表情广播 + 20 条上限
     for (let i = 0; i < 25; i++) { send('guest', 'emote', 'e' + i); }
     if (room.chat.length !== 20) { ok = false; }
@@ -275,6 +280,9 @@ export class LanSelfTest {
     if (!send('guest', 'give', '')) { ok = false; }
     const gp: LanPlayer | undefined = room.playerById('guest');
     if (gp === undefined || gp.give !== true) { ok = false; }
+    // 8.6) 暂停/恢复投票：2 人房一人票即通过
+    if (!send('host', 'vote', 'pause') || room.phase !== 'pause') { ok = false; }
+    if (!send('guest', 'vote', 'resume') || room.phase !== 'play') { ok = false; }
     // 9) 重放/跳号/版本不匹配被拒
     if (room.apply({ v: 1, room: 'r1', seq: 2, from: 'host', type: 'emote', data: 'x' })) { ok = false; }
     if (room.apply({ v: 99, room: 'r1', seq: room.seq + 1, from: 'host', type: 'emote', data: 'x' })) { ok = false; }
