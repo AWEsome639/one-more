@@ -53,6 +53,7 @@ NEED = [
     ('GChineseCheckers.ets', 'whyCC', 'CCWHYTEST'),
     ('GLudo.ets', 'whyLudo', 'LUDOWHYTEST'),
     ('GBackgammon.ets', 'whyBackgammon', 'BGWHYTEST'),
+    ('GBattleship.ets', 'whyBattleship', 'BSWHYTEST'),
 ]
 
 

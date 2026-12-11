@@ -51,6 +51,7 @@ export struct GBattleship {
     this.cs = Math.max(24, Math.floor((cap - this.off * 2) / N));
     this.reset();
     this.runSelfTest();
+    this.runWhyTest();
     this.startedAt = Date.now();
   }
 
@@ -186,12 +187,27 @@ export struct GBattleship {
   }
 
   /** AI：有命中点就四邻试探，否则按棋盘格奇偶随机 */
+  /** 一步的「为什么」：补刀 / 搜索 / 试探（纯函数） */
+  private whyBattleship(code: number): string {
+    if (code === 1) { return TG('补刀'); }
+    if (code === 2) { return TG('搜索'); }
+    return TG('试探');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyBattleship(1) === TG('补刀');
+    const b: boolean = this.whyBattleship(2) === TG('搜索');
+    const c: boolean = this.whyBattleship(3) === TG('试探');
+    console.info('BSWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private aiFire(level: number): void {
     if (this.over || this.turn !== 2) { return; }
     const free: number[] = [];
     for (let i = 0; i < CELLS; i++) { if (!this.shotP[i]) { free.push(i); } }
     if (free.length === 0) { this.turn = 1; return; }
     let pick: number = -1;
+    let code: number = 3;
     // 命中过但未沉的位置，优先四邻
     const hits: number[] = [];
     for (let i = 0; i < CELLS; i++) {
@@ -206,7 +222,7 @@ export struct GBattleship {
       if (c > 0) { cand.push(r * N + c - 1); }
       if (c < N - 1) { cand.push(r * N + c + 1); }
       for (let q = 0; q < cand.length; q++) {
-        if (!this.shotP[cand[q]]) { pick = cand[q]; }
+        if (!this.shotP[cand[q]]) { pick = cand[q]; code = 1; }
       }
     }
     if (pick < 0) {
@@ -215,7 +231,7 @@ export struct GBattleship {
         const i: number = free[k];
         const r: number = Math.floor(i / N);
         const c: number = i % N;
-        if (level === 0 || (r + c) % 2 === 0) { pick = i; }
+        if (level === 0 || (r + c) % 2 === 0) { pick = i; code = 2; }
       }
       if (pick < 0) { pick = free[0]; }
     }
@@ -224,7 +240,8 @@ export struct GBattleship {
     this.shotP = s;
     const hit: boolean = this.isShipHit(this.shipP, s, pick);
     this.draw();
-    if (hit) { Haptics.fail(); this.msg = TG('敌舰命中了你的船！'); } else { this.msg = TG('对手未中，轮到你'); }
+    if (hit) { Haptics.fail(); } else { Haptics.tap(); }
+    this.msg = TG('AI：') + this.whyBattleship(code) + (hit ? ' · ' + TG('命中') : '');
     if (this.allSunk(this.shipP, s)) { this.finish(2); return; }
     this.turn = 1;
   }
