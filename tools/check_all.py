@@ -33,6 +33,7 @@ GATES = [
     ('局域网互动', ['tools/check_lan_ui.py']),
     ('成就分类', ['tools/check_ach_categories.py']),
     ('成就可达', ['tools/check_ach_reach.py']),
+    ('人数支持', ['tools/check_players.py']),
     ('皮肤对比度', ['tools/check_skin_contrast.py']),
     ('串接审计', ['tools/check_howto_strings.py']),
 ]
