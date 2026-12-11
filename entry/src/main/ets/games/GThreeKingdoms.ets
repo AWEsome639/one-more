@@ -297,6 +297,13 @@ export struct GThreeKingdoms {
           sc += (3 - flags) * 5;
         }
       } else {
+        // 避免送子：落点若有更强的敌子相邻，扣分
+        const myRank: number = rankOf(this.cells[from]);
+        const nbs: number[] = this.neighbors(to);
+        for (let q = 0; q < nbs.length; q++) {
+          const ev: number = this.cells[nbs[q]];
+          if (ev > 0 && seatOf(ev) !== seat && rankOf(ev) > myRank) { sc -= rankOf(ev) * 8; }
+        }
         // 靠近最近的敌方旗
         let nearest: number = 99;
         for (let s = 0; s < SEATS; s++) {
