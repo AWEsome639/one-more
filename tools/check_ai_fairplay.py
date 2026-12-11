@@ -50,6 +50,18 @@ def main() -> int:
                 if 'diff === 0' in line:
                     continue
                 info.append('%s:%d %s' % (name, no, line.strip()[:80]))
+    # 珠玑妙算：AI 破译函数内不得出现 this.secret（只能靠历史反馈筛候选）
+    mm = read('GMastermind.ets')
+    if not mm:
+        bad.append('GMastermind.ets：缺文件')
+    else:
+        i = mm.find('private aiCode(')
+        j = mm.find('\n  private ', i + 10)
+        body = mm[i:j] if i >= 0 and j > i else ''
+        if i < 0:
+            bad.append('GMastermind.ets：找不到 aiCode 破译函数')
+        elif 'this.secret' in body:
+            bad.append('GMastermind.ets：aiCode 读了 this.secret（偷看答案）')
     for x in info:
         print('  · 未归类 Math.random：' + x)
     if bad:
@@ -57,7 +69,7 @@ def main() -> int:
         for b in bad:
             print('  ✗ ' + b)
         return 1
-    print('FAIRPLAY PASS（隐藏信息 AI 读 revealed/hidden；种子 RNG 无未归类 Math.random）')
+    print('FAIRPLAY PASS（军棋系读 revealed/hidden；种子 RNG；珠玑妙算 aiCode 不碰 secret）')
     return 0
 
 
