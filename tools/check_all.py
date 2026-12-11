@@ -29,6 +29,7 @@ GATES = [
     ('每日个性化', ['tools/check_daily_personal.py']),
     ('讲解显示', ['tools/check_ai_display.py']),
     ('字典语种', ['tools/check_dict_langs.py']),
+    ('名称标语', ['tools/check_name_langs.py']),
     ('皮肤对比度', ['tools/check_skin_contrast.py']),
     ('串接审计', ['tools/check_howto_strings.py']),
 ]
