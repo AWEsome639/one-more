@@ -49,6 +49,7 @@ export struct GMastermind {
   /** 代打计时器（-1 = 未运行）。必须 @State */
   /** ★ 第 1161 轮：焦点框自绘用的当前聚焦元素 id
    *   （`.focusBox()` 从不渲染 ⇒ 改用 `.outline()` 自己画）*/
+  @State private msg: string = '';
   @State private tvFocus: string = '';
   @State private autoId: number = -1;
   /** 演示动画（项目 C）：-1 = 未运行 */
@@ -76,6 +77,7 @@ export struct GMastermind {
   aboutToAppear(): void {
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     this.reset();
+    this.runWhyTest();
     // ★ 演示：进来 3 秒内没人动就开始演（一碰就停，见根容器 .onTouch）
     if (Hint.demoOnce('GMastermind')) {
       setTimeout(() => { this.demoStart(); }, 3000);
@@ -104,6 +106,18 @@ export struct GMastermind {
   }
 
   /** ★ 2026-11-08 候选反查：枚举全部码，保留与历史反馈全一致的第一个 */
+  /** 一步的「为什么」：排除法 / 试探（纯函数） */
+  private whyMastermind(code: number): string {
+    if (code === 1) { return TG('排除法'); }
+    return TG('试探');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyMastermind(1) === TG('排除法');
+    const b: boolean = this.whyMastermind(2) === TG('试探');
+    console.info('MASTERMINDWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL'));
+  }
+
   private aiCode(): number[] {
     const len: number = this.diffTotal;
     let total: number = 1;
@@ -279,6 +293,7 @@ export struct GMastermind {
       }
     }
     if (i < 0) {
+      this.msg = TG('AI：') + this.whyMastermind(this.rows.length > 0 ? 1 : 2);
       this.submit();
       return !this.over;
     }
@@ -585,8 +600,8 @@ export struct GMastermind {
       .width('100%')
       .scrollBar(BarState.Off)
 
-      Text(this.over ? (this.won ? TG('🎉 猜中！') : TG('没猜中，答案是上面那四个颜色')) :
-        TG('先点调色盘选颜色，再点上面的圈放进去'))
+      Text(this.msg.length > 0 ? this.msg : (this.over ? (this.won ? TG('🎉 猜中！') : TG('没猜中，答案是上面那四个颜色')) :
+        TG('先点调色盘选颜色，再点上面的圈放进去')))
         .fontSize(FontSize.sm)
         .fontColor(this.over ? (this.won ? Palette.emerald : Palette.rose) : this.theme.inkSoft)
     }
