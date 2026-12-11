@@ -121,6 +121,7 @@ export struct GBejeweled {
   aboutToAppear(): void {
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     this.reset();
+    this.runWhyTest();
     // ★ 演示：进来 3 秒内没人动就开始演（一碰就停，见根容器 .onTouch）
     if (Hint.demoOnce('GBejeweled')) {
       setTimeout(() => { this.demoStart(); }, 3000);
@@ -436,6 +437,38 @@ export struct GBejeweled {
   }
 
   /** 提示：报这一对可换的宝石（报行列，不报下标） */
+  /** 交换后某格所在横/竖方向的最长同色连 */
+  private runLenAt(cells: number[], i: number): number {
+    const v: number = cells[i];
+    if (v < 0) { return 0; }
+    const r: number = Math.floor(i / N);
+    const c: number = i % N;
+    let hor: number = 1;
+    let k: number = c - 1;
+    while (k >= 0 && cells[r * N + k] === v) { hor++; k--; }
+    k = c + 1;
+    while (k < N && cells[r * N + k] === v) { hor++; k++; }
+    let ver: number = 1;
+    let rr: number = r - 1;
+    while (rr >= 0 && cells[rr * N + c] === v) { ver++; rr--; }
+    rr = r + 1;
+    while (rr < N && cells[rr * N + c] === v) { ver++; rr++; }
+    return Math.max(hor, ver);
+  }
+
+  private whyBejeweled(code: number): string {
+    if (code === 1) { return TG('三连'); }
+    if (code === 2) { return TG('四连'); }
+    return TG('五连');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyBejeweled(1) === TG('三连');
+    const b: boolean = this.whyBejeweled(2) === TG('四连');
+    const c: boolean = this.whyBejeweled(3) === TG('五连');
+    console.info('BEJEWELEDWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private computeHint(): HintResult {
     const t0: number = Date.now();
     if (this.over) {
@@ -457,7 +490,14 @@ export struct GBejeweled {
     //     （10 语言齐全，en = "Row {0}, column {1}"）⇒ 一处复用，不用新增翻译。
     const pa: string = TG2('第 {0} 排第 {1} 列', Math.floor(a / N) + 1, (a % N) + 1);
     const pb: string = TG2('第 {0} 排第 {1} 列', Math.floor(b / N) + 1, (b % N) + 1);
-    return Hint.make([a, b], TG2('换 {0} 与 {1} 这两颗能消', pa, pb),
+    // 解释这一步为什么划算：交换后最长连（3/4/5）
+    const sim: number[] = this.board.slice();
+    const tmp: number = sim[a]; sim[a] = sim[b]; sim[b] = tmp;
+    const runA: number = this.runLenAt(sim, a);
+    const runB: number = this.runLenAt(sim, b);
+    const bestRun: number = Math.max(runA, runB);
+    const why: string = this.whyBejeweled(bestRun >= 5 ? 3 : (bestRun === 4 ? 2 : 1));
+    return Hint.make([a, b], why + TG('：') + TG2('换 {0} 与 {1} 这两颗能消', pa, pb),
       TG2('Swap {0} with {1} to clear', pa, pb), t0);
   }
 
