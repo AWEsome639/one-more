@@ -96,7 +96,7 @@ export struct GNim {
     this.reset();
     this.runWhyTest();
     // ★ 演示：进来 3 秒内没人动就开始演（一碰就停，见根容器 .onTouch）
-    if (Hint.demoOnce('GNim')) {
+    if (!LanMatch.isActive() && Hint.demoOnce('GNim')) {
       setTimeout(() => { this.demoStart(); }, 3000);
     }
   }
