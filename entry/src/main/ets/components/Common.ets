@@ -808,7 +808,7 @@ export struct LevelHeader {
         //   ⇒ 正确做法：**组件两种状态都自己画符号**，并**剥掉译文首尾符号** ⇒ 11 语言一致。
         Text(this.solvedToday ? '✅' : '⭕').fontSize(FontSize.md)
         Text(this.stripEdgeMark(this.solvedToday ? TG('今日已打卡')
-                              : TG('还没玩 · 来一局就打卡')))
+                              : TG('今日还没通关 · 通关即打卡')))
           .fontSize(FontSize.xs)
           .fontColor(this.solvedToday ? Palette.emerald : this.theme.inkSoft)
       }
