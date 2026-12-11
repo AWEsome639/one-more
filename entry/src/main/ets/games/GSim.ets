@@ -76,6 +76,7 @@ export struct GSim {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
   }
@@ -210,6 +211,20 @@ export struct GSim {
   }
 
   /** AI：先保命（不涂出自家三角），再尽量少给对手做三角的机会 */
+  /** 一步的「为什么」：避开三角 / 只能涂了 / 安全涂边（纯函数） */
+  private whySim(code: number): string {
+    if (code === 1) { return TG('避开三角'); }
+    if (code === 2) { return TG('只能涂了'); }
+    return TG('安全涂边');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whySim(1) === TG('避开三角');
+    const b: boolean = this.whySim(2) === TG('只能涂了');
+    const c: boolean = this.whySim(3) === TG('安全涂边');
+    console.info('SIMWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(level: number): void {
     if (this.over || this.turn !== 2) { return; }
     const free: number[] = [];
@@ -221,7 +236,11 @@ export struct GSim {
     }
     const pool: number[] = safe.length > 0 ? safe : free;
     // 简单档随机；普通/困难偏好"给对手留下更少安全点"的走法
-    if (level === 0) { this.play(pool[Math.floor(Math.random() * pool.length)]); return; }
+    if (level === 0) {
+      this.play(pool[Math.floor(Math.random() * pool.length)]);
+      if (!this.over) { this.msg = TG('AI：') + this.whySim(3); }
+      return;
+    }
     let best: number = pool[0];
     let bestScore: number = 1e9;
     for (let k = 0; k < pool.length; k++) {
@@ -255,6 +274,7 @@ export struct GSim {
       if (score < bestScore) { bestScore = score; best = i; }
     }
     this.play(best);
+    if (!this.over) { this.msg = TG('AI：') + this.whySim(safe.length > 0 ? 1 : 2); }
   }
 
   private hint(): void {

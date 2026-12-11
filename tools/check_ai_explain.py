@@ -43,6 +43,7 @@ NEED = [
     ('GQuarto.ets', 'whyQuarto', 'QUARTOWHYTEST'),
     ('GPentago.ets', 'whyPentago', 'PENTAGOWHYTEST'),
     ('GDotsBoxes.ets', 'whyDots', 'DOTSWWHYTEST'),
+    ('GSim.ets', 'whySim', 'SIMWHYTEST'),
 ]
 
 
