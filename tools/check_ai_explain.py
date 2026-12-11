@@ -79,6 +79,9 @@ def main() -> int:
             missing.append('缺自测标签 ' + tag)
         if 'runWhyTest' not in text:
             missing.append('缺 runWhyTest 调用')
+        # ★ 2026-12-11：只定义+测试还不够，必须真的被调用（防「死代码讲解」）
+        if ('this.%s(' % fn) not in text:
+            missing.append('讲解函数未被调用（死代码）')
         if missing:
             bad.append('%s：%s' % (name, '、'.join(missing)))
         else:
