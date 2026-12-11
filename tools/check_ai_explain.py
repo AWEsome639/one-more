@@ -50,6 +50,7 @@ NEED = [
     ('GMuster.ets', 'whyMuster', 'MUSTERWHYTEST'),
     ('GTidalFour.ets', 'whyTidal', 'TIDALWHYTEST'),
     ('GCheckers.ets', 'whyCheckers', 'CHECKERSWHYTEST'),
+    ('GChineseCheckers.ets', 'whyCC', 'CCWHYTEST'),
 ]
 
 

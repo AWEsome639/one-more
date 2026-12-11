@@ -59,6 +59,7 @@ export struct GChineseCheckers {
     this.buildBoard();
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
+    this.runWhyTest();
     this.runSelfTest();
     this.runLanTest();
     if (LanMatch.isActive()) {
@@ -338,6 +339,20 @@ LanRace.noteDone();
   }
 
   /** 纯选着：返回 [from,to]；无着法 [-1,-1]。供 aiTurn 与自测共用 */
+  /** 一步的「为什么」：进目标区 / 跳过去 / 向前走（纯函数） */
+  private whyCC(code: number): string {
+    if (code === 1) { return TG('进目标区'); }
+    if (code === 2) { return TG('跳过去'); }
+    return TG('向前走');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyCC(1) === TG('进目标区');
+    const b: boolean = this.whyCC(2) === TG('跳过去');
+    const c: boolean = this.whyCC(3) === TG('向前走');
+    console.info('CCWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
   private chooseAiMove(seat: number): number[] {
     const tip: number[] = this.targetTip(seat);
     let tcx: number = 0;
@@ -384,8 +399,13 @@ LanRace.noteDone();
     const bestFrom: number = pick[0];
     const bestTo: number = pick[1];
     if (bestFrom >= 0) {
+      const tip: number[] = this.targetTip(seat);
+      const inTip: boolean = tip.indexOf(bestTo) >= 0;
+      const jump: boolean = (Math.abs(this.cellX[bestTo] - this.cellX[bestFrom])
+        + Math.abs(this.cellY[bestTo] - this.cellY[bestFrom])) > 1;
       this.pieces[bestFrom] = 0;
       this.pieces[bestTo] = seat + 1;
+      this.msg = TG('AI：') + this.whyCC(inTip ? 1 : (jump ? 2 : 3));
     }
     this.scheduleDraw();
     if (this.checkWin(seat)) { this.endGame(seat); return; }
