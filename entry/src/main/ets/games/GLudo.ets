@@ -96,6 +96,7 @@ export struct GLudo {
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.boardSize = this.calcBoard();
     this.startGame(2);
+    this.runWhyTest();
     this.runLanTest();
   }
 
@@ -236,7 +237,26 @@ export struct GLudo {
     } else {
       this.phase = 2;
       this.scheduleDraw();
-      this.later(() => { this.applyMove(seat, this.aiPick(seat, d, moves), d); }, 1100);
+      this.later(() => {
+      const pick: number = this.aiPick(seat, d, moves);
+      const p0: number = this.planes[seat * 4 + pick];
+      const target: number = p0 < 0 ? 0 : p0 + d;
+      let code: number = 4;
+      if (target === FINISH) { code = 1; }
+      else if (p0 < 0) { code = 2; }
+      else if (target <= TRACK_MAX) {
+        const abs: number = this.absOf(seat, target);
+        for (let s = 0; s < this.seatCount; s++) {
+          if (s === seat) { continue; }
+          for (let j = 0; j < 4; j++) {
+            const op: number = this.planes[s * 4 + j];
+            if (op >= 0 && op <= TRACK_MAX && this.absOf(s, op) === abs) { code = 3; }
+          }
+        }
+      }
+      this.applyMove(seat, pick, d);
+      if (this.phase !== 3) { this.msg = TG('AI：') + this.whyLudo(code); }
+    }, 1100);
     }
   }
 
@@ -397,6 +417,22 @@ LanRace.noteDone();
       this.phase = 3;
     }
     this.scheduleDraw();
+  }
+
+  /** 一步的「为什么」：进终点 / 起飞 / 吃子 / 前进（纯函数） */
+  private whyLudo(code: number): string {
+    if (code === 1) { return TG('进终点'); }
+    if (code === 2) { return TG('起飞'); }
+    if (code === 3) { return TG('吃子'); }
+    return TG('前进');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyLudo(1) === TG('进终点');
+    const b: boolean = this.whyLudo(2) === TG('起飞');
+    const c: boolean = this.whyLudo(3) === TG('吃子');
+    const d: boolean = this.whyLudo(4) === TG('前进');
+    console.info('LUDOWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
   }
 
   /** AI 评分：吃子 > 到家 > 进归航道 > 起飞 > 推进；再扣「落在对手身后 1–6 格」的风险 */
