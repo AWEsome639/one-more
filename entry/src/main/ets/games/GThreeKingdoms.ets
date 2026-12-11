@@ -200,12 +200,16 @@ export struct GThreeKingdoms {
 
   private nextSeat(from: number): void {
     let n: number = from;
+    let skipped: string = '';
     for (let k = 0; k < SEATS; k++) {
       n = (n + 1) % SEATS;
-      if (this.alive[n]) { break; }
+      if (!this.alive[n]) { continue; }
+      if (this.hasMove(n)) { break; }
+      // 无子可动：跳过该方（旗不能动、子被堵死）
+      skipped += this.seatName(n) + TG('无子可动，跳过') + ' ';
     }
     this.turn = n;
-    this.msg = this.seatName(n) + TG('回合：点自己的子，再点相邻格');
+    this.msg = skipped + this.seatName(n) + TG('回合：点自己的子，再点相邻格');
     this.draw();
     this.scheduleAi();
   }
@@ -386,10 +390,24 @@ export struct GThreeKingdoms {
     this.over = false;
     this.apply(this.idx(2, 2), this.idx(2, 3));
     const i2: boolean = this.alive[1] === false;
+    // 无子可动跳过：蜀只剩旗，魏走一步后应轮到吴
+    const j: number[] = [];
+    for (let i = 0; i < CELLS; i++) { j.push(0); }
+    j[this.idx(0, 0)] = codeOf(0, FLAG_RANK);
+    j[this.idx(4, 4)] = codeOf(0, 5);
+    j[this.idx(0, 6)] = codeOf(1, FLAG_RANK);
+    j[this.idx(8, 3)] = codeOf(2, FLAG_RANK);
+    j[this.idx(6, 4)] = codeOf(2, 5);
+    this.cells = j;
+    this.alive = [true, true, true];
+    this.over = false;
+    this.turn = 0;
+    this.apply(this.idx(4, 4), this.idx(4, 5));
+    const k2: boolean = this.turn === 2;
     this.testing = false;
-    console.info('TKJTEST self=' + ((a && b && d && g && i2) ? 'PASS' : 'FAIL')
+    console.info('TKJTEST self=' + ((a && b && d && g && i2 && k2) ? 'PASS' : 'FAIL')
       + ' count=' + String(a) + ' flagStill=' + String(b) + ' atkHigh=' + String(d)
-      + ' equal=' + String(g) + ' captureFlag=' + String(i2));
+      + ' equal=' + String(g) + ' captureFlag=' + String(i2) + ' skip=' + String(k2));
     this.reset();
   }
 
