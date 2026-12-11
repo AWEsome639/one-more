@@ -8,7 +8,7 @@
 （Hex 实测：房间已开、PC 端握手成功，但进页面后 LanMatch 变 inactive，
 棋盘退回本地 AI，走子不再同步）。
 
-判据：若 aboutToAppear 里出现 `this.runLanTest();`，且该调用点前 160 字符内
+判据：若文件里出现 `this.runLanTest();`，且该调用点前 160 字符内
 没有 `!LanMatch.isActive()` 守卫，则 FAIL。
 
 用法：python tools/check_lan_selftest.py
@@ -28,19 +28,20 @@ def main() -> int:
         if not f.endswith('.ets'):
             continue
         text = io.open(os.path.join(GAMES, f), encoding='utf-8', errors='ignore').read()
-        a = text.find('aboutToAppear')
-        if a < 0:
-            continue
-        seg_end = text.find('\n  }', a)
-        seg = text[a:seg_end if seg_end > 0 else a + 4000]
-        if 'this.runLanTest();' not in seg:
-            continue
-        checked += 1
-        idx = seg.find('this.runLanTest();')
-        window = seg[max(0, idx - 160):idx]
-        if '!LanMatch.isActive()' not in window:
-            line = text.count('\n', 0, a + idx) + 1
-            bad.append('%s:%d aboutToAppear 里 runLanTest 未加联机守卫' % (f, line))
+        idx = 0
+        found = False
+        while True:
+            idx = text.find('this.runLanTest();', idx)
+            if idx < 0:
+                break
+            found = True
+            window = text[max(0, idx - 160):idx]
+            if '!LanMatch.isActive()' not in window:
+                line = text.count('\n', 0, idx) + 1
+                bad.append('%s:%d runLanTest 未加联机守卫' % (f, line))
+            idx += 1
+        if found:
+            checked += 1
     if bad:
         print('LANSELFTEST FAIL %d 处（检查 %d 个在 aboutToAppear 跑联机自测的文件）' % (len(bad), checked))
         for b in bad:
