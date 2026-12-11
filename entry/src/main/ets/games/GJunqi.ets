@@ -1,5 +1,5 @@
 /**
- * 军棋（陆战棋）—— 明棋版 v1：双方棋子面朝上，AI 不用隐藏信息，规则完整
+ * 军棋（陆战棋）—— 暗棋（敌子未知，走/攻翻开）+ 可切「明棋」；AI 不偷看暗子，规则完整
  *
  * 棋子 25：司令9 军长8 师长7 旅长6 团长5 营长4 连长3 排长2 工兵1
  *          炸弹0 地雷-1 军旗-2
@@ -67,6 +67,8 @@ export struct GJungqi {
   @State private boardSize: number = 300;
   @State private selectedName: string = '';
   @State private revealed: boolean[] = [];
+  /** 明棋模式：全部亮牌（默认暗棋，敌子 ?） */
+  @State private openMode: boolean = false;
 
   private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
   private ready: boolean = false;
@@ -542,6 +544,12 @@ LanRace.noteDone();
 
   private scheduleDraw(): void { if (this.ready) { this.draw(); } }
 
+  /** 该格对玩家是否隐藏（明棋模式下永不隐藏） */
+  private isHidden(i: number): boolean {
+    const p: number = this.board[i];
+    return p !== EMPTY && sideOf(p) === -1 && !this.revealed[i] && !this.openMode;
+  }
+
   private draw(): void {
     const ctx = this.ctx;
     const s: number = this.boardSize;
@@ -609,7 +617,7 @@ LanRace.noteDone();
       ctx.font = 'bold ' + (Math.min(cw, ch) * 0.34) + 'px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      const hidden: boolean = !red && !this.revealed[i];
+      const hidden: boolean = this.isHidden(i);
       ctx.fillText(hidden ? '?' : TG(NAMES[typeOf(p)]), cx, cy + 1);
     }
     // 选中与落点
@@ -655,6 +663,13 @@ LanRace.noteDone();
     console.log('JUNQITEST soldierMine=' + (fight(PLATOON, MINE) === 'BOTH' ? 'PASS' : 'FAIL'));
     empty();
     this.board[this.idx(1, 5)] = FLAG;
+    const savedOpen: boolean = this.openMode;
+    this.openMode = true;
+    const openOk: boolean = !this.isHidden(this.idx(1, 4));
+    this.openMode = false;
+    const darkOk: boolean = this.isHidden(this.idx(1, 4));
+    this.openMode = savedOpen;
+    console.log('JUNQITEST open=' + ((openOk && darkOk) ? 'PASS' : 'FAIL'));
     console.log('JUNQITEST flagNoMove=' + (this.movesFor(this.idx(1, 5)).length === 0 ? 'PASS' : 'FAIL'));
     empty();
     this.board[this.idx(1, 5)] = MINE;
@@ -681,6 +696,14 @@ LanRace.noteDone();
             .borderRadius(Radius.full)
             .onClick(() => { Haptics.tap(); this.hint(); })
         }
+        Text(this.openMode ? TG('暗棋') : TG('明棋'))
+          .fontSize(FontSize.xs)
+          .fontColor(this.theme.inkSoft)
+          .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.full)
+          .border({ width: 1, color: this.theme.line })
+          .onClick(() => { Haptics.tap(); this.openMode = !this.openMode; this.draw(); })
         Text(this.msg)
           .fontSize(FontSize.sm).fontColor(this.theme.ink)
           .fontWeight(FontWeight.Medium).layoutWeight(1).maxLines(2)
