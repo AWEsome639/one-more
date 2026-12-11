@@ -46,6 +46,8 @@ NEED = [
     ('GSim.ets', 'whySim', 'SIMWHYTEST'),
     ('GBanqi.ets', 'whyBanqi', 'BANQIWHYTEST'),
     ('GTripod.ets', 'whyTripod', 'TRIPODWHYTEST'),
+    ('GHaul.ets', 'whyHaul', 'HAULWHYTEST'),
+    ('GMuster.ets', 'whyMuster', 'MUSTERWHYTEST'),
 ]
 
 

@@ -51,6 +51,7 @@ export struct GHaul {
   private aiTimer: number = -1;
   private testing: boolean = false;
   private noMove: number = 0;
+  private aiWhyCode: number = 4;
 
   aboutToAppear(): void {
     LanRace.noteStart();
@@ -60,6 +61,7 @@ export struct GHaul {
     this.reset();
     this.runSelfTest();
     this.runLanTest();
+    this.runWhyTest();
     if (LanMatch.isActive()) {
       this.turn = RED;
       this.msg = this.myColor() === RED ? TG('红方回合') : TG('等红方开局');
@@ -245,6 +247,28 @@ export struct GHaul {
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(); }, 420);
   }
 
+  /** 一步的「为什么」：送到终点 / 推箱前进 / 骑士就位 / 调整（纯函数） */
+  private whyHaul(code: number): string {
+    if (code === 1) { return TG('送到终点'); }
+    if (code === 2) { return TG('推箱前进'); }
+    if (code === 3) { return TG('骑士就位'); }
+    return TG('调整');
+  }
+
+  private distBoxToTarget(): number {
+    const br: number = Math.floor(this.bb / N), bc: number = this.bb % N;
+    const tr: number = Math.floor(this.bt / N), tc: number = this.bt % N;
+    return Math.abs(br - tr) + Math.abs(bc - tc);
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyHaul(1) === TG('送到终点');
+    const b: boolean = this.whyHaul(2) === TG('推箱前进');
+    const c: boolean = this.whyHaul(3) === TG('骑士就位');
+    const d: boolean = this.whyHaul(4) === TG('调整');
+    console.info('HAULWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(): void {
     if (this.over || this.turn !== BLK) { return; }
     const acts: string[] = this.actions(BLK);
@@ -254,6 +278,10 @@ export struct GHaul {
     for (let n = 0; n < acts.length; n++) {
       const a: string = acts[n];
       const snap = this.snapshot();
+      const boxBefore: number = this.distBoxToTarget();
+      const kBefore: number = Math.abs(Math.floor(this.bk / N) - Math.floor(this.bb / N))
+        + Math.abs(this.bk % N - this.bb % N);
+      let code: number = 4;
       this.apply(BLK, a);
       let sc: number = 0;
       if (this.bb === this.bt) { sc += 100000; }
@@ -264,10 +292,21 @@ export struct GHaul {
       sc -= (Math.abs(br - tr) + Math.abs(bc - tc)) * 10;
       sc -= (Math.abs(kr - br) + Math.abs(kc - bc)) * 2;
       if (diff === 0) { sc += Math.random() * 50; }
-      if (sc > bestSc) { bestSc = sc; best = a; }
+      if (sc > bestSc) {
+        bestSc = sc; best = a;
+        if (this.bb === this.bt) { code = 1; }
+        else if (this.distBoxToTarget() < boxBefore) { code = 2; }
+        else {
+          const kAfter: number = Math.abs(Math.floor(this.bk / N) - Math.floor(this.bb / N))
+            + Math.abs(this.bk % N - this.bb % N);
+          code = kAfter < kBefore ? 3 : 4;
+        }
+        this.aiWhyCode = code;
+      }
       this.restore(snap);
     }
     this.doTurn(BLK, best);
+    if (!this.over) { this.msg = TG('AI：') + this.whyHaul(this.aiWhyCode); }
   }
 
   private snapshot(): number[] {

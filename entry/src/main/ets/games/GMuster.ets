@@ -275,6 +275,22 @@ export struct GMuster {
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiMove(); }, 420);
   }
 
+  /** 一步的「为什么」：斩将 / 吃子 / 压向中心 / 调整（纯函数） */
+  private whyMuster(code: number): string {
+    if (code === 1) { return TG('斩将'); }
+    if (code === 2) { return TG('吃子'); }
+    if (code === 3) { return TG('压向中心'); }
+    return TG('调整');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyMuster(1) === TG('斩将');
+    const b: boolean = this.whyMuster(2) === TG('吃子');
+    const c: boolean = this.whyMuster(3) === TG('压向中心');
+    const d: boolean = this.whyMuster(4) === TG('调整');
+    console.info('MUSTERWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
+  }
+
   private aiMove(): void {
     if (this.over || this.turn !== BLK) { return; }
     const diff: number = GameDiff.of('muster');
@@ -282,6 +298,9 @@ export struct GMuster {
     let bestCard: number = -1;
     let bestFrom: number = -1;
     let bestTo: number = -1;
+    let bestKill: boolean = false;
+    let bestCap: boolean = false;
+    let bestCenter: boolean = false;
     for (let ci = 0; ci < this.rack.length; ci++) {
       const card: number = this.rack[ci];
       for (let i = 0; i < N * N; i++) {
@@ -297,12 +316,22 @@ export struct GMuster {
           } else {
             sc = cap * 10 + Math.random() * 3;
           }
-          if (sc > bestSc) { bestSc = sc; bestCard = ci; bestFrom = i; bestTo = mv[k]; }
+          if (sc > bestSc) {
+            bestSc = sc; bestCard = ci; bestFrom = i; bestTo = mv[k];
+            bestKill = this.cells[mv[k]] === K;
+            bestCap = this.cells[mv[k]] !== 0;
+            const d0: number = Math.abs(Math.floor(i / N) - 2) + Math.abs(i % N - 2);
+            const d1: number = Math.abs(Math.floor(mv[k] / N) - 2) + Math.abs(mv[k] % N - 2);
+            bestCenter = d1 < d0;
+          }
         }
       }
     }
     if (bestCard < 0) { this.preTurn(); return; }
     this.play(bestFrom, bestTo, bestCard);
+    if (!this.over) {
+      this.msg = TG('AI：') + this.whyMuster(bestKill ? 1 : (bestCap ? 2 : (bestCenter ? 3 : 4)));
+    }
   }
 
   private glyph(t: number): string {
