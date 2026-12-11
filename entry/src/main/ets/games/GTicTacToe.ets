@@ -216,6 +216,7 @@ export struct GTicTacToe {
       }
     });
     this.reset();
+    this.runWhyTest();
     // ★ 演示：进来 3 秒内没人动就开始演（一碰就停，见根容器 .onTouch）
     if (Hint.demoOnce('GTicTacToe')) {
       setTimeout(() => { this.demoStart(); }, 3000);
@@ -595,6 +596,38 @@ export struct GTicTacToe {
   }
 
   /** 按难度选策略 */
+  /** 一步的「为什么」：连成三子 / 挡住你的三 / 占中心 / 布局（纯函数） */
+  private whyTicTacToe(code: number): string {
+    if (code === 1) { return TG('连成三子'); }
+    if (code === 2) { return TG('挡住你的三'); }
+    if (code === 3) { return TG('占中心'); }
+    return TG('布局');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyTicTacToe(1) === TG('连成三子');
+    const b: boolean = this.whyTicTacToe(2) === TG('挡住你的三');
+    const c: boolean = this.whyTicTacToe(3) === TG('占中心');
+    const d: boolean = this.whyTicTacToe(4) === TG('布局');
+    console.info('TICTACTOEWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
+  }
+
+  /** 落子能挡对手的成三吗 */
+  private blocksLine(i: number): boolean {
+    for (let k = 0; k < LINES.length; k++) {
+      const L: number[] = LINES[k];
+      if (L.indexOf(i) < 0) { continue; }
+      let h: number = 0;
+      let empty: number = 0;
+      for (let q = 0; q < 3; q++) {
+        if (L[q] === i) { continue; }
+        if (this.cells[L[q]] === HUMAN) { h++; } else if (this.cells[L[q]] === 0) { empty++; }
+      }
+      if (h === 2 && empty === 0) { return true; }
+    }
+    return false;
+  }
+
   private aiMove(): number {
     const lv: number = this.aiLevel();
     if (lv >= 2) {
@@ -611,15 +644,19 @@ export struct GTicTacToe {
       return;
     }
     const move: number = this.aiMove();
+    let whyCode: number = 4;
     if (move >= 0) {
+      const block: boolean = this.blocksLine(move);
       const next: number[] = this.cells.slice();
       next[move] = AI;
+      const wins: boolean = winnerOf(next) === AI;
       this.cells = next;
       this.steps = this.steps + 1;
+      whyCode = wins ? 1 : (block ? 2 : (move === 4 ? 3 : 4));
     }
     this.thinking = false;
     if (!this.checkEnd()) {
-      this.status = TG('轮到你，点一格落 ✕');
+      this.status = TG('AI：') + this.whyTicTacToe(whyCode) + ' · ' + TG('轮到你，点一格落 ✕');
     }
   }
 

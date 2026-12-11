@@ -57,10 +57,11 @@ NEED = [
     ('GBattleship.ets', 'msg', 'AI：'),
     ('GDominoes.ets', 'msg', 'AI：'),
     ('GNim.ets', 'msg', 'AI：'),
+    ('GTicTacToe.ets', 'msg', 'AI：'),
     ('GMastermind.ets', 'msg', 'AI：'),
 ]
 
-FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy)\b')
+FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy|status)\b')
 
 
 def main() -> int:
