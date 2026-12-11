@@ -94,7 +94,7 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 
 - 2.1.0 验收汇总：[docs/2.1.0-最终验收-20261209.md](docs/2.1.0-最终验收-20261209.md)
 
-## 一些数字（2.1.0 / RC237）
+## 一些数字（2.1.0 / RC238）
 
 | | |
 |---|---|
@@ -107,7 +107,7 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 | 文本门禁 | **10/10**（`tools/check_all.py`） |
 | ArkTS 源码 | **448 个 `.ets` 文件** |
 | 源码体积 | ≈ 15.5 MB |
-| 调试安装包 | ≈ 103.2 MB（RC237：103,797,275 B）|
+| 调试安装包 | ≈ 103.2 MB（RC238：103,796,960 B）|
 | 第三方运行时依赖 | 1（Game Service Kit，仅用于账号校验/防沉迷合规） |
 | 广告 / 内购 / 用户追踪 | 0 |
 

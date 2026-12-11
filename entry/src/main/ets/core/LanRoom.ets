@@ -193,6 +193,7 @@ export class LanRoom {
   }
 
   private onItem(msg: LanMsg): boolean {
+    if (this.phase !== 'play') { return this.reject('phase'); }
     const seat: number = this.seatOf(msg.from);
     if (seat < 0) { return this.reject('spectator'); }
     const p: LanPlayer | undefined = this.playerById(msg.from);
@@ -220,6 +221,7 @@ export class LanRoom {
     if (this.votes.length >= seated) {
       this.phase = 'lobby';
       this.history = [];
+      for (let k = 0; k < this.players.length; k++) { this.players[k].interfere = false; }
       for (let i = 0; i < this.players.length; i++) { if (this.players[i].seat >= 0) { this.players[i].ready = false; } }
       this.votes = [];
       this.log.push('rematch');
@@ -265,6 +267,9 @@ export class LanSelfTest {
     const send = (from: string, type: string, data: string): boolean => {
       return room.apply({ v: 1, room: 'r1', seq: room.seq + 1, from: from, type: type, data: data });
     };
+    // 0) lobby 阶段不允许使用干扰道具
+    if (send('host', 'item', 'freeze')) { ok = false; }
+
     // 1) 双人入座 + 准备 → play
     if (!send('guest', 'join', 'Ana|p')) { ok = false; }
     if (!send('guest', 'ready', '')) { ok = false; }
