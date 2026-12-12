@@ -1079,6 +1079,57 @@ export struct GGomoku {
       .width('100%')
 
       // ── 棋盘 ──
+      // ── 操作 ──
+      Row({ space: Space.md }) {
+        Button(TG('悔棋'))
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .fontSize(FontSize.md)
+          .fontColor(this.theme.ink)
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.md)
+          .layoutWeight(1)
+          .height(Cell.of(48))
+          .enabled(true)
+          .focusable(Tv.on())
+          .onFocus(() => { this.tvFocus = 'L1076'; })
+          .onBlur(() => { if (this.tvFocus === 'L1076') { this.tvFocus = ''; } })
+          .outline(Tv.focusOutline(this.tvFocus === 'L1076'))
+          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => {
+            if (LanMatch.isActive()) { if (this.canLanUndo()) { LanMatch.requestUndo(); } return; }
+            Haptics.tap(); this.undo();
+          }); })
+          .onClick(() => {
+            if (LanMatch.isActive()) {
+              console.info('GOMOKU undo click can=' + String(this.canLanUndo()) + ' hist=' + String(this.history.length) + ' last=' + String(this.lastMove));
+              if (this.canLanUndo()) { LanMatch.requestUndo(); }
+              return;
+            }
+
+            Haptics.tap();
+            this.undo();
+          })
+        Button(TG('重开'))
+      // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
+      .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .fontSize(FontSize.md)
+          .fontColor(Palette.primaryInk)
+          .backgroundColor(Palette.primary)
+          .borderRadius(Radius.md)
+          .layoutWeight(1)
+          .height(Cell.of(48))
+          .focusable(Tv.on())
+          .onFocus(() => { this.tvFocus = 'L1091'; })
+          .onBlur(() => { if (this.tvFocus === 'L1091') { this.tvFocus = ''; } })
+          .outline(Tv.focusOutline(this.tvFocus === 'L1091'))
+          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.restartTap(); }); })
+          .onClick(() => {
+            Haptics.tap();
+            this.restartTap();
+          })
+      }
+      .width('100%')
+
       Column({ space: 0 }) {
         ForEach(this.rowIdx(), (r: number) => {
           Row({ space: 0 }) {
@@ -1149,56 +1200,6 @@ export struct GGomoku {
           ? (this.winner === HUMAN ? Palette.emerald : Palette.rose)
           : this.theme.inkSoft)
 
-      // ── 操作 ──
-      Row({ space: Space.md }) {
-        Button(TG('悔棋'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md)
-          .fontColor(this.theme.ink)
-          .backgroundColor(this.theme.surfaceAlt)
-          .borderRadius(Radius.md)
-          .layoutWeight(1)
-          .height(Cell.of(48))
-          .enabled(true)
-          .focusable(Tv.on())
-          .onFocus(() => { this.tvFocus = 'L1076'; })
-          .onBlur(() => { if (this.tvFocus === 'L1076') { this.tvFocus = ''; } })
-          .outline(Tv.focusOutline(this.tvFocus === 'L1076'))
-          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => {
-            if (LanMatch.isActive()) { if (this.canLanUndo()) { LanMatch.requestUndo(); } return; }
-            Haptics.tap(); this.undo();
-          }); })
-          .onClick(() => {
-            if (LanMatch.isActive()) {
-              console.info('GOMOKU undo click can=' + String(this.canLanUndo()) + ' hist=' + String(this.history.length) + ' last=' + String(this.lastMove));
-              if (this.canLanUndo()) { LanMatch.requestUndo(); }
-              return;
-            }
-
-            Haptics.tap();
-            this.undo();
-          })
-        Button(TG('重开'))
-      // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
-      .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md)
-          .fontColor(Palette.primaryInk)
-          .backgroundColor(Palette.primary)
-          .borderRadius(Radius.md)
-          .layoutWeight(1)
-          .height(Cell.of(48))
-          .focusable(Tv.on())
-          .onFocus(() => { this.tvFocus = 'L1091'; })
-          .onBlur(() => { if (this.tvFocus === 'L1091') { this.tvFocus = ''; } })
-          .outline(Tv.focusOutline(this.tvFocus === 'L1091'))
-          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.restartTap(); }); })
-          .onClick(() => {
-            Haptics.tap();
-            this.restartTap();
-          })
-      }
-      .width('100%')
 
       Text(LanMatch.isActive()
         ? TG('联机：你执 ● 先行（房主先手）；对方落 ○，五子连珠即胜 · 悔棋需对方同意')
