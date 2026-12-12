@@ -458,6 +458,23 @@ export struct GNim {
       }
       .width('100%')
 
+      Button(TG('重开'))
+      // ★ 2026-11-09：矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
+      .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+        .fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.emerald))
+        .backgroundColor(Palette.emerald).borderRadius(Radius.md)
+        .width('100%').height(Cell.tap(44))
+        .onClick(() => {
+          Haptics.tap();
+          this.reset();
+        })
+        .focusable(Tv.on())
+        .onFocus(() => { this.tvFocus = 'L505'; })
+        .onBlur(() => { if (this.tvFocus === 'L505') { this.tvFocus = ''; } })
+        .outline(Tv.focusOutline(this.tvFocus === 'L505'))
+        .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); })
+
       ForEach([0, 1, 2], (i: number) => {
         Column({ space: Space.xs }) {
         Row() {
@@ -528,22 +545,6 @@ export struct GNim {
         .textAlign(TextAlign.Center)
         .width('100%')
 
-      Button(TG('重开'))
-      // ★ 2026-11-09：矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
-      .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.emerald))
-        .backgroundColor(Palette.emerald).borderRadius(Radius.md)
-        .width('100%').height(Cell.tap(44))
-        .onClick(() => {
-          Haptics.tap();
-          this.reset();
-        })
-        .focusable(Tv.on())
-        .onFocus(() => { this.tvFocus = 'L505'; })
-        .onBlur(() => { if (this.tvFocus === 'L505') { this.tvFocus = ''; } })
-        .outline(Tv.focusOutline(this.tvFocus === 'L505'))
-        .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); })
 
       Text(TG('小提示：三堆都只剩 1 颗时，谁先动手谁输'))
         .fontSize(FontSize.xxs)
