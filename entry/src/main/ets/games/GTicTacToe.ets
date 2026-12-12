@@ -8,16 +8,17 @@
  */
 
 import { Hint, HintResult } from '../ai/Hint';
+import { promptAction } from '@kit.ArkUI';
 import { Sec } from '../core/I18n';
 import { HintBar } from '../components/HintBar';
 import { DemoBar } from '../components/DemoBar';
-import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow } from '../core/Design';
+import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Cell } from '../core/Design';
 import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
 // ★ 2026-11-08：棋盘锁死 3×3（见 diffTotal 注释），难度改由「AI 强度」体现 ⇒ 需要读难度
 import { GameDiff } from '../core/GameDiff';
-import { LanMatch } from '../core/LanMatch';
+import { LanMatch, Side } from '../core/LanMatch';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { LanRace } from '../core/LanRace';
@@ -198,10 +199,13 @@ export struct GTicTacToe {
   private timer: number = -1;
   private aiTimer: number = -1;
   private finished: boolean = false;
+  /** 联机悔棋：按落子顺序记格号 */
+  private history: number[] = [];
 
   aboutToAppear(): void {
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     // ★ 联机对局：对方的落子 = 本局「AI 的那一步」
+    LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
     LanMatch.setHandler((d: string) => {
       const i: number = Number.parseInt(d, 10);
       if (isNaN(i) || this.over || this.finished || this.valAt(i) !== 0) {
@@ -211,6 +215,7 @@ export struct GTicTacToe {
       nx[i] = AI;
       this.cells = nx;
       this.steps = this.steps + 1;
+      this.history.push(i);
       if (!this.checkEnd()) {
         this.status = TG('轮到你，点一格落 ✕');
       }
@@ -245,6 +250,7 @@ export struct GTicTacToe {
   }
 
   private reset(): void {
+    this.history = [];
     this.cleanup();
     // ★★ 2026-10-13 修复：原来写死 CELLS=9 ⇒ 棋盘 4×4 时数组不够长 ✗
     //   改成按实际边长开（难度可以改棋盘大小）
@@ -490,6 +496,46 @@ export struct GTicTacToe {
     Hint.toastResult(r, TG('这一步看不出答案'));
   }
 
+  private myColor(): number { return LanMatch.mySide() === Side.HOST ? HUMAN : AI; }
+
+  private canLanUndo(): boolean {
+    if (!LanMatch.isActive() || this.over || this.finished || this.thinking || this.history.length === 0) { return false; }
+    const last: number = this.history[this.history.length - 1];
+    return last >= 0 && this.cells[last] === this.myColor();
+  }
+
+  private askLanUndo(): void {
+    promptAction.showDialog({
+      title: TG('悔棋'),
+      message: TG('对手请求悔棋，同意吗？'),
+      buttons: [{ text: TG('拒绝'), color: '#888888' }, { text: TG('同意'), color: '#2E7D32' }]
+    }).then((res: promptAction.ShowDialogSuccessResponse) => {
+      if (res.index === 1) {
+        this.applyLanUndo();
+        LanMatch.answerUndo(true);
+      } else {
+        LanMatch.answerUndo(false);
+      }
+    }).catch(() => { LanMatch.answerUndo(false); });
+  }
+
+  private applyLanUndo(): void {
+    if (this.history.length === 0) { return; }
+    const idx: number = this.history[this.history.length - 1];
+    const removed: number = this.cells[idx];
+    this.history.splice(this.history.length - 1, 1);
+    const b: number[] = this.cells.slice();
+    if (idx >= 0 && idx < b.length) { b[idx] = 0; }
+    this.cells = b;
+    this.steps = this.history.length;
+    this.over = false;
+    this.finished = false;
+    const owner: Side = removed === this.myColor() ? LanMatch.mySide()
+      : (LanMatch.mySide() === Side.HOST ? Side.GUEST : Side.HOST);
+    LanMatch.setTurn(owner);
+    this.status = TG('已同意悔棋，该你落子');
+  }
+
   private tap(i: number): void {
     if (this.over || this.finished || this.thinking || this.valAt(i) !== 0) {
       return;
@@ -503,6 +549,7 @@ export struct GTicTacToe {
     next[i] = HUMAN;
     this.cells = next;
     this.steps = this.steps + 1;
+    this.history.push(i);
     // ★ 联机时：把这一步发给对方，然后**不跑 AI**（对手就是那个人）
     if (LanMatch.isActive()) {
       LanMatch.record(String(i));
@@ -849,7 +896,22 @@ export struct GTicTacToe {
         .textAlign(TextAlign.Center)
 
       Row({ space: Space.md }) {
-        Button(TG('重开'))
+        Button(TG('悔棋'))
+      .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+        .fontSize(FontSize.md)
+        .fontColor(this.theme.ink)
+        .backgroundColor(this.theme.surfaceAlt)
+        .borderRadius(Radius.md)
+        .layoutWeight(1)
+        .height(Cell.of(46))
+        .onClick(() => {
+          if (!LanMatch.isActive() || !this.canLanUndo()) { return; }
+          Haptics.tap();
+          LanMatch.requestUndo();
+        })
+
+      Button(TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
