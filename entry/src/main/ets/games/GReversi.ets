@@ -641,6 +641,24 @@ export struct GReversi {
       }
       .width('100%')
 
+      Button(TG('重新开始'))
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+        .fontSize(FontSize.md)
+        .fontColor(Accent.inkOn(Palette.sky))
+        .backgroundColor(Palette.sky)
+        .borderRadius(Radius.md)
+        .width('100%')
+        .height(BTN_H)
+        .onClick(() => {
+          Haptics.tap();
+          this.reset();
+        })
+        .focusable(Tv.on())
+        .onFocus(() => { this.tvFocus = 'L690'; })
+        .onBlur(() => { if (this.tvFocus === 'L690') { this.tvFocus = ''; } })
+        .outline(Tv.focusOutline(this.tvFocus === 'L690'))
+        .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); })
+
       Column({ space: 2 }) {
         ForEach(this.rowIdx(), (r: number) => {
           Row({ space: 2 }) {
@@ -704,23 +722,6 @@ export struct GReversi {
         .fontSize(FontSize.sm)
         .fontColor(this.over ? (this.won ? Palette.emerald : Palette.rose) : this.theme.inkSoft).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
 
-      Button(TG('重新开始'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md)
-        .fontColor(Accent.inkOn(Palette.sky))
-        .backgroundColor(Palette.sky)
-        .borderRadius(Radius.md)
-        .width('100%')
-        .height(BTN_H)
-        .onClick(() => {
-          Haptics.tap();
-          this.reset();
-        })
-        .focusable(Tv.on())
-        .onFocus(() => { this.tvFocus = 'L690'; })
-        .onBlur(() => { if (this.tvFocus === 'L690') { this.tvFocus = ''; } })
-        .outline(Tv.focusOutline(this.tvFocus === 'L690'))
-        .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); })
 
       Text(TG('点浅色提示点落子；棋盘下满或双方都无处可下时结算'))
         .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
