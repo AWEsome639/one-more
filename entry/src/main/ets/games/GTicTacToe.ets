@@ -900,6 +900,115 @@ export struct GTicTacToe {
       }
       .width('100%')
 
+      Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
+        Button(TG('悔棋'))
+      .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+        .fontSize(FontSize.sm)
+        .fontColor(this.theme.ink)
+        .backgroundColor(this.theme.surfaceAlt)
+        .borderRadius(Radius.md)
+        .width('31%').margin({ bottom: Space.xs })
+        .height(Cell.of(46))
+        .onClick(() => {
+          if (!LanMatch.isActive() || !this.canLanUndo()) { return; }
+          Haptics.tap();
+          LanMatch.requestUndo();
+        })
+
+      Button(TG('干扰'))
+      .visibility(LanMatch.isActive() && this.bombLeft > 0 && this.steps > 0 ? Visibility.Visible : Visibility.None)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+        .fontSize(FontSize.sm)
+        .fontColor(this.theme.ink)
+        .backgroundColor(this.theme.surfaceAlt)
+        .borderWidth(this.bombArmed ? 2 : 1)
+        .borderColor(this.bombArmed ? Palette.amber : this.theme.line)
+        .borderRadius(Radius.md)
+        .width('31%').margin({ bottom: Space.xs })
+        .height(Cell.of(46))
+        .onClick(() => {
+          if (!LanMatch.isActive() || this.bombLeft <= 0 || this.steps <= 0) { return; }
+          if (!LanMatch.myTurn()) { this.status = TG('等对手落子…'); return; }
+          Haptics.tap();
+          this.bombArmed = !this.bombArmed;
+          this.status = this.bombArmed ? TG('请点击对手的一枚棋子') : TG('轮到你，点一格落 ✕');
+        })
+
+      Button(TG('复盘'))
+      .visibility(LanMatch.isActive() && this.steps > 0 ? Visibility.Visible : Visibility.None)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+        .fontSize(FontSize.sm)
+        .fontColor(this.theme.ink)
+        .backgroundColor(this.theme.surfaceAlt)
+        .borderRadius(Radius.md)
+        .width('31%').margin({ bottom: Space.xs })
+        .height(Cell.of(46))
+        .onClick(() => {
+          Haptics.tap();
+          this.replayOn = !this.replayOn;
+        })
+
+      Button(TG('让先'))
+      .visibility(LanMatch.isActive() && this.steps === 0 ? Visibility.Visible : Visibility.None)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+        .fontSize(FontSize.sm)
+        .fontColor(this.theme.ink)
+        .backgroundColor(this.theme.surfaceAlt)
+        .borderRadius(Radius.md)
+        .layoutWeight(1)
+        .height(Cell.of(46))
+        .onClick(() => {
+          if (!LanMatch.isActive() || this.steps > 0) { return; }
+          Haptics.tap();
+          LanMatch.sendGive();
+          this.status = TG('已让先，对方先落子');
+        })
+
+      Button(TG('重开'))
+      // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
+      .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .fontSize(FontSize.sm)
+          .fontColor(Palette.primaryInk)
+          .backgroundColor(Palette.primary)
+          .borderRadius(Radius.md)
+          .width('31%').margin({ bottom: Space.xs })
+          .height(KEY_H)
+          .onClick(() => {
+            Haptics.tap();
+            this.reset();
+          })
+          .focusable(Tv.on())
+          .onFocus(() => { this.tvFocus = 'L720'; })
+          .onBlur(() => { if (this.tvFocus === 'L720') { this.tvFocus = ''; } })
+          .outline(Tv.focusOutline(this.tvFocus === 'L720'))
+          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); })
+        Button(TG('我认输'))
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .fontSize(FontSize.sm)
+          .fontColor(this.theme.inkSoft)
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.md)
+          .width('31%').margin({ bottom: Space.xs })
+          .height(KEY_H)
+          .enabled(!this.over && !this.finished)
+          .onClick(() => {
+            Haptics.tap();
+            if (!this.over && !this.finished) {
+              this.over = true;
+              this.status = TG('已认输');
+              this.finish(false);
+            }
+          })
+          .focusable(Tv.on())
+          .onFocus(() => { this.tvFocus = 'L740'; })
+          .onBlur(() => { if (this.tvFocus === 'L740') { this.tvFocus = ''; } })
+          .outline(Tv.focusOutline(this.tvFocus === 'L740'))
+          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); if (!this.over && !this.finished) { this.over = true; this.status = TG('已认输'); this.finish(false); } }); })
+      }
+      .width('100%')
+
       Column({ space: GAP }) {
         ForEach(this.rowIdx(), (r: number) => {
           Row({ space: GAP }) {
@@ -931,8 +1040,8 @@ export struct GTicTacToe {
         }, (r: number) => 'r' + r)
       }
       // ★ 2026-10-30：宽高都从「可用高度」反推（见 boardPx 注释），不再让 aspectRatio 决定高度
-      .width(this.boardPx(365))
-      .height(this.boardPx(365))
+      .width(this.boardPx(LanMatch.isActive() ? 425 : 365))
+      .height(this.boardPx(LanMatch.isActive() ? 425 : 365))
       .alignSelf(ItemAlign.Center)
       .padding(Space.sm)
       .backgroundColor('#1AEC4899')
@@ -945,114 +1054,6 @@ export struct GTicTacToe {
         .width('100%')
         .textAlign(TextAlign.Center)
 
-      Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
-        Button(TG('悔棋'))
-      .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md)
-        .fontColor(this.theme.ink)
-        .backgroundColor(this.theme.surfaceAlt)
-        .borderRadius(Radius.md)
-        .width('31%').margin({ bottom: Space.xs })
-        .height(Cell.of(46))
-        .onClick(() => {
-          if (!LanMatch.isActive() || !this.canLanUndo()) { return; }
-          Haptics.tap();
-          LanMatch.requestUndo();
-        })
-
-      Button(TG('干扰'))
-      .visibility(LanMatch.isActive() && this.bombLeft > 0 && this.steps > 0 ? Visibility.Visible : Visibility.None)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md)
-        .fontColor(this.theme.ink)
-        .backgroundColor(this.theme.surfaceAlt)
-        .borderWidth(this.bombArmed ? 2 : 1)
-        .borderColor(this.bombArmed ? Palette.amber : this.theme.line)
-        .borderRadius(Radius.md)
-        .width('31%').margin({ bottom: Space.xs })
-        .height(Cell.of(46))
-        .onClick(() => {
-          if (!LanMatch.isActive() || this.bombLeft <= 0 || this.steps <= 0) { return; }
-          if (!LanMatch.myTurn()) { this.status = TG('等对手落子…'); return; }
-          Haptics.tap();
-          this.bombArmed = !this.bombArmed;
-          this.status = this.bombArmed ? TG('请点击对手的一枚棋子') : TG('轮到你，点一格落 ✕');
-        })
-
-      Button(TG('复盘'))
-      .visibility(LanMatch.isActive() && this.steps > 0 ? Visibility.Visible : Visibility.None)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md)
-        .fontColor(this.theme.ink)
-        .backgroundColor(this.theme.surfaceAlt)
-        .borderRadius(Radius.md)
-        .width('31%').margin({ bottom: Space.xs })
-        .height(Cell.of(46))
-        .onClick(() => {
-          Haptics.tap();
-          this.replayOn = !this.replayOn;
-        })
-
-      Button(TG('让先'))
-      .visibility(LanMatch.isActive() && this.steps === 0 ? Visibility.Visible : Visibility.None)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md)
-        .fontColor(this.theme.ink)
-        .backgroundColor(this.theme.surfaceAlt)
-        .borderRadius(Radius.md)
-        .layoutWeight(1)
-        .height(Cell.of(46))
-        .onClick(() => {
-          if (!LanMatch.isActive() || this.steps > 0) { return; }
-          Haptics.tap();
-          LanMatch.sendGive();
-          this.status = TG('已让先，对方先落子');
-        })
-
-      Button(TG('重开'))
-      // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
-      .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md)
-          .fontColor(Palette.primaryInk)
-          .backgroundColor(Palette.primary)
-          .borderRadius(Radius.md)
-          .width('31%').margin({ bottom: Space.xs })
-          .height(KEY_H)
-          .onClick(() => {
-            Haptics.tap();
-            this.reset();
-          })
-          .focusable(Tv.on())
-          .onFocus(() => { this.tvFocus = 'L720'; })
-          .onBlur(() => { if (this.tvFocus === 'L720') { this.tvFocus = ''; } })
-          .outline(Tv.focusOutline(this.tvFocus === 'L720'))
-          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); })
-        Button(TG('我认输'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md)
-          .fontColor(this.theme.inkSoft)
-          .backgroundColor(this.theme.surfaceAlt)
-          .borderRadius(Radius.md)
-          .width('31%').margin({ bottom: Space.xs })
-          .height(KEY_H)
-          .enabled(!this.over && !this.finished)
-          .onClick(() => {
-            Haptics.tap();
-            if (!this.over && !this.finished) {
-              this.over = true;
-              this.status = TG('已认输');
-              this.finish(false);
-            }
-          })
-          .focusable(Tv.on())
-          .onFocus(() => { this.tvFocus = 'L740'; })
-          .onBlur(() => { if (this.tvFocus === 'L740') { this.tvFocus = ''; } })
-          .outline(Tv.focusOutline(this.tvFocus === 'L740'))
-          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); if (!this.over && !this.finished) { this.over = true; this.status = TG('已认输'); this.finish(false); } }); })
-      }
-      .width('100%')
 
       Text(this.aiLevel() >= 2 ? TG('电脑走的是最优解，最好的结果是平局')
         : (this.aiLevel() === 1 ? TG('电脑会贪心，但也会看漏，试试能不能赢')
