@@ -532,6 +532,8 @@ struct GameHost {
   /** ★ 动画 ① 共享元素转场 id（与首页那张卡同名；空串 = 不参与） */
   @State private sharedId: string = '';
   @State gameId: string = '';
+  /** 观战模式（只读；不结算、不记成就） */
+  @State watchMode: boolean = false;
   @State nonce: number = 0;
   // ★ 难度标签必须读一个 @State —— 只调 ProgressStore.diffOf() 的话
   //   ArkUI 看不到依赖，切了难度标签不会重渲染（同一个坑踩了四次）
@@ -651,6 +653,13 @@ struct GameHost {
     const p: Record<string, Object> = router.getParams() as Record<string, Object>;
     if (p && p.id !== undefined) {
       this.gameId = p.id as string;
+    }
+    // ★ 观战（2026-12-13）：从大厅以 watch 进入 ⇒ 只收不发、不结算
+    if (p && p.watch !== undefined && (p.watch as boolean)) {
+      this.watchMode = true;
+      LanMatch.beginSpectator((d: string) => {
+        this.diffTick = this.diffTick + 1;
+      }, this.gameId);
     }
     // ★ 动画 ①：从首页带过来的共享元素 id（空串 = 不做共享转场）
     if (p && p.sharedId !== undefined) {
@@ -801,6 +810,8 @@ struct GameHost {
   }
 
   private handleFinish(r: GameResult): void {
+    // 观战不结算：不弹结算、不记成就/进度
+    if (this.watchMode) { return; }
     // ★★★ 2026-11-08 **重入守卫**（verifier-dev 的 P0）：
     //   355 个结算函数里 269 个自带守卫，但 `handleFinish` 这个**总入口不查 `finished`**
     //   （`this.finished` 原来只用于「退出补记」），而 `ProgressStore.finishGame` **无幂等**

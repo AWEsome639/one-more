@@ -324,6 +324,16 @@ struct LanLobby {
       .margin({ left: Space.lg, right: Space.lg })
       .backgroundColor(this.theme().surface).borderRadius(Radius.md).shadow(Shadow.card)
 
+      // ★ 观战（2026-12-13）：用上面填的房主 IP，以只读身份看这局
+      Button(TG('观战（输房主 IP）'))
+        .width('100%').constraintSize({ minHeight: Cell.of(44) })
+        .fontSize(FontSize.sm)
+        .backgroundColor(this.theme().surfaceAlt)
+        .fontColor(this.theme().ink)
+        .borderRadius(Radius.md)
+        .margin({ left: Space.lg, right: Space.lg })
+        .onClick(() => { this.manualWatch(); })
+
       // 开房
       Button(Bp.tinyScreen() || Bp.isWatch()
           ? TG('开个房间')
@@ -530,6 +540,34 @@ struct LanLobby {
     this.status = ok
       ? TG('连上了！等对手开局')
       : TG('连不上 —— 检查 IP 和 Wi-Fi');
+  }
+
+  /** 观战加入（2026-12-13）：只读进入对局，不发送任何走子 */
+  private async manualWatch(): Promise<void> {
+    Haptics.tap();
+    const ip: string = this.manualIp.trim();
+    if (ip.length === 0) {
+      this.status = TG('先填房主 IP');
+      return;
+    }
+    const pt: number = Number.parseInt(this.manualPort.trim(), 10);
+    const room: LanRoom = { ip: ip, port: isNaN(pt) ? 41235 : pt, host: 'Host', gameId: this.picked };
+    this.status = TG('正在观战连接 {s}…').replace('{s}', ip);
+    LanMatch.beginSpectator((d: string) => {
+      this.status = this.t('对手落子：', 'Opponent moved: ') + d;
+    }, this.picked);
+    const ok: boolean = await Lan.watch(room, (m: LanMsg) => {
+      LanMatch.receive(m);
+      this.onPeer(m);
+      if (m.t === 'ack') {
+        this.status = TG('已连上，观战中…');
+        router.pushUrl({ url: 'pages/GameHost', params: { id: this.picked, watch: true } });
+      }
+    });
+    this.connected = ok;
+    if (!ok) {
+      this.status = TG('连不上 —— 检查 IP 和 Wi-Fi');
+    }
   }
 
   private async joinRoom(r: LanRoom): Promise<void> {

@@ -38,6 +38,8 @@ export class LanMatch {
   private static me: Side = Side.NONE;
   /** 当前轮到谁 */
   private static turn: Side = Side.HOST;
+  /** 观战模式：只收不发，回合判断恒 false */
+  private static spectating: boolean = false;
   /** 本局落子历史（"谁:数据"），用来重开时对齐 */
   private static history: string[] = [];
   /** 快捷喊话历史（自测与调试用，不参与对局） */
@@ -107,10 +109,22 @@ export class LanMatch {
     LanMatch.onRemote = onRemote;
   }
 
+  /** 观战开始：active=true 但只收不发（receive 仍会把对方走子交给游戏应用） */
+  static beginSpectator(onRemote: (d: string) => void, gameId: string = ''): void {
+    LanMatch.active = true;
+    LanMatch.spectating = true;
+    LanMatch.me = Side.GUEST;
+    LanMatch.turn = Side.HOST;
+    LanMatch.history = [];
+    LanMatch.onRemote = onRemote;
+    LanMatch.gameId = gameId;
+  }
+
   /** 结束联机对局 */
   static end(): void {
     console.info('LANMATCH end');
     LanMatch.active = false;
+    LanMatch.spectating = false;
     LanMatch.me = Side.NONE;
     LanMatch.turn = Side.HOST;
     LanMatch.history = [];
@@ -151,6 +165,7 @@ export class LanMatch {
 
   /** 现在是不是我的回合？ */
   static myTurn(): boolean {
+    if (LanMatch.spectating) { return false; }
     return LanMatch.active && LanMatch.turn === LanMatch.me;
   }
 
@@ -159,7 +174,7 @@ export class LanMatch {
    * @param d 这一步的载荷（各游戏自定义，如 "4" 表示第 4 格）
    */
   static record(d: string): void {
-    if (!LanMatch.active) {
+    if (!LanMatch.active || LanMatch.spectating) {
       return;
     }
     LanMatch.history.push('m:' + d);

@@ -46,6 +46,26 @@ body2 = m2.group(1) if m2 else ''
 check('Lan.conns = []' in body2, 'closeAll 未清空 conns')
 check('Lan.spectators = []' in body2, 'closeAll 未清空 spectators')
 
+lan_ui = read('core/LanMatch.ets')
+check('static beginSpectator(' in lan_ui, 'LanMatch 缺 beginSpectator()')
+check('spectating' in lan_ui, 'LanMatch 缺 spectating 标记')
+lobby = read('pages/LanLobby.ets')
+check('static async watch(' in lan, 'Lan 缺 watch() 加入')
+check('manualWatch(' in lobby, 'LanLobby 缺 manualWatch()')
+check("TG('观战（输房主 IP）')" in lobby, 'LanLobby 缺观战按钮')
+host = read('pages/GameHost.ets')
+check('watchMode' in host, 'GameHost 缺 watchMode')
+check('beginSpectator(' in host, 'GameHost 未调用 beginSpectator')
+i18n = read('core/GameI18n.ets')
+for key in ('观战（输房主 IP）', '正在观战连接 {s}…', '已连上，观战中…'):
+    # ★ 翻译里可能带 {s}，用 [^\n]* 整行匹配，别在第一个 } 截断
+    m = re.search(r'^\s*"%s":\s*\{([^\n]*)\}' % re.escape(key), i18n, re.M)
+    if not m:
+        fails.append('字典缺「%s」' % key)
+    else:
+        have = [lg for lg in ('zh-Hant','en','ja','ko','fr','de','es','ru','ar','pt','it','tr','vi','id','hi','nl','pl') if ('"%s"' % lg) in m.group(1)]
+        check(len(have) >= 12, '「%s」语言数 %d < 12' % (key, len(have)))
+
 print('LANWATCH ' + ('PASS' if not fails else 'FAIL'))
 for f in fails:
     print('  ✗ ' + f)

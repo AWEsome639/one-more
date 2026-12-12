@@ -253,6 +253,44 @@ export class Lan {
    *   于是 join() 返回 true、UI 显示已连接，而对端根本没收到连接、消息一条也发不出去。
    *   ⇒ 改成「发 hello → 等对端 ack → 收到才算成功」，超时 3 秒判失败并主动断开。
    */
+  /**
+   * 观战加入（2026-12-13）：与 join 相同，但握手发 watch，房主只回 ack。
+   * 观战端不发送任何对局消息（LanMatch.record 在 spectating 时直接 return）。
+   */
+  static async watch(room: LanRoom, onMsg: (m: LanMsg) => void): Promise<boolean> {
+    Lan.handshake = false;
+    Lan.onMsg = (m: LanMsg) => {
+      if (m.t === 'ack') {
+        Lan.handshake = true;
+      }
+      onMsg(m);
+    };
+    try {
+      Lan.closeAll();
+      const tcp: socket.TCPSocket = socket.constructTCPSocketInstance();
+      Lan.tcp = tcp;
+      await tcp.connect({ address: { address: room.ip, port: room.port, family: 1 } });
+      tcp.on('message', (v: socket.SocketMessageInfo) => {
+        Lan.dispatch(Lan.decode(v.message));
+      });
+      tcp.on('close', () => {
+        try { Lan.onPeerGone(); } catch (e) { }
+      });
+      await Lan.send({ t: 'watch', d: Lan.nick() });
+      for (let i = 0; i < 30; i++) {
+        if (Lan.handshake) {
+          return true;
+        }
+        await new Promise<void>((resolve: () => void) => setTimeout(resolve, 100));
+      }
+      return false;
+    } catch (e) {
+      const err = e as BusinessError;
+      console.error('Lan.watch failed: ' + err.message);
+      return false;
+    }
+  }
+
   static async join(room: LanRoom, onMsg: (m: LanMsg) => void): Promise<boolean> {
     Lan.handshake = false;
     Lan.onMsg = (m: LanMsg) => {
