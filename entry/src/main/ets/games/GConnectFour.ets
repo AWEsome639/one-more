@@ -649,7 +649,7 @@ export struct GConnectFour {
     this.won = playerWon;
     this.busy = false;
     this.clearTimer();
-    this.msg = playerWon ? TG("🎉 连成四个，你赢了！") : TG("电脑赢了，再来一局");
+    this.msg = playerWon ? TG("🎉 连成四个，你赢了！") : (LanMatch.isActive() ? TG("对手赢了，再来一局") : TG("电脑赢了，再来一局"));
     const r: GameResult = {
       gameId: 'connect_four',
       solved: playerWon,

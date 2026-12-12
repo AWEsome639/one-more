@@ -1005,7 +1005,7 @@ export struct GGomoku {
         return TG('🎉 五子连珠，你赢了！');
       }
       if (this.winner === AI) {
-        return LanMatch.isActive() ? TG('对手连成五子，再来一局？') : TG('电脑连成五子，再来一局？');
+        return LanMatch.isActive() ? TG('对手连成五子，再来一局？') : (LanMatch.isActive() ? TG('对手连成五子，再来一局？') : TG('电脑连成五子，再来一局？'));
       }
       return TG('平局，棋盘满了');
     }
