@@ -12,6 +12,7 @@
  */
 
 import { LengthMetrics } from '@kit.ArkUI';
+import { promptAction } from '@kit.ArkUI';
 import { TG } from '../core/GameI18n'
 import { TN } from '../core/I18n';
 import { Commentary, CommResult } from '../core/Commentary';
@@ -620,6 +621,18 @@ struct GameHost {
     LanMatch.setRestartHandler(() => {
       this.nonce = this.nonce + 1;
       this.diffTick = this.diffTick + 1;
+    });
+    // ★ 投票重开（2026-12-13）：对方发 restartReq ⇒ 本端弹窗；同意才真正重置
+    LanMatch.setRestartReqHandlers(() => {
+      promptAction.showDialog({
+        title: TG('重开'),
+        message: TG('对手请求重开这一局，同意吗？'),
+        buttons: [{ text: TG('拒绝'), color: '#888888' }, { text: TG('同意'), color: '#2E7D32' }]
+      }).then((r: promptAction.ShowDialogSuccessResponse) => {
+        LanMatch.answerRestart(r.index === 1);
+      }).catch(() => { LanMatch.answerRestart(false); });
+    }, () => {
+      promptAction.showToast({ message: TG('对方拒绝了重开'), duration: 1800 });
     });
     // ★ 路线 E：记下进游戏页的时刻（中途退出时用它算时长）
     this.startedAt = Date.now();
@@ -1416,9 +1429,12 @@ struct GameHost {
               if (Tv.handleKey(e, () => {
                 Haptics.tap();
                 Hint.stopAllAuto();          // 同 onClick：停代打 + 强制重建
-                if (LanMatch.isActive()) { LanMatch.requestRestart(); }   // ★ 本机重开也要通知对端
-                this.nonce = this.nonce + 1;
-                this.diffTick = this.diffTick + 1;
+                if (LanMatch.isActive()) {
+                  LanMatch.sendRestartReq();   // ★ 投票重开：先问对方
+                } else {
+                  this.nonce = this.nonce + 1;
+                  this.diffTick = this.diffTick + 1;
+                }
               })) { e.stopPropagation(); }
             })
             .accessibilityText(this.t('重新开始', 'Restart'))
@@ -1436,9 +1452,12 @@ struct GameHost {
               //   ⇒ 同样先停代打、再切 diffTick 强制重建。
               Haptics.tap();   // ★ 2026-11-03（第 899 轮）补：重开是重要动作，应有触感
               Hint.stopAllAuto();
-              if (LanMatch.isActive()) { LanMatch.requestRestart(); }   // ★ 联机：本机重开也要通知对端
-              this.nonce = this.nonce + 1;
-              this.diffTick = this.diffTick + 1;
+              if (LanMatch.isActive()) {
+                LanMatch.sendRestartReq();   // ★ 投票重开：对方同意后双方才重置
+              } else {
+                this.nonce = this.nonce + 1;
+                this.diffTick = this.diffTick + 1;
+              }
             })
         }
         .width('100%')

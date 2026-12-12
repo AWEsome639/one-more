@@ -46,6 +46,8 @@ export class LanMatch {
   private static onUndoReq: () => void = () => {};
   private static onGive: () => void = () => {};
   private static onItem: (d: string) => void = (_d: string) => {};
+  private static onRestartReq: () => void = () => {};
+  private static onRestartNo: () => void = () => {};
   private static onUndoResult: (ok: boolean) => void = (_ok: boolean) => {};
   /** 收到对方「重开」时的回调 —— 由页面注册（把棋盘也重置，而不只是换手） */
   private static onRemoteRestart: () => void = () => {};
@@ -237,6 +239,10 @@ export class LanMatch {
       if (!isNaN(d) && LanMatch.gameId.length > 0) {
         ProgressStore.setDiff(LanMatch.gameId, d);
       }
+    } else if (m.t === 'restartReq') {
+      LanMatch.onRestartReq();
+    } else if (m.t === 'restartNo') {
+      LanMatch.onRestartNo();
     } else if (m.t === 'restart') {
       // 对方要重开 —— 双方回到房主先手、清空历史，并真正重置棋盘
       LanMatch.history = [];
@@ -279,6 +285,35 @@ export class LanMatch {
     LanMatch.history = [];
     LanMatch.turn = Side.HOST;
     Lan.send({ t: 'restart', d: '' });
+  }
+
+  /**
+   * 投票重开：先问对方，同意才真正重开。
+   * ★ 2026-12-13：联机「投票」第一项——原来点 ↻ 单方面重置双方棋盘，
+   *   对手正在思考时会被突然清空；改成请求-同意两步。
+   */
+  static sendRestartReq(): void {
+    if (!LanMatch.active) { return; }
+    Lan.send({ t: 'restartReq', d: '' });
+  }
+
+  /** 答复对方的「重开请求」 */
+  static answerRestart(ok: boolean): void {
+    if (!LanMatch.active) { return; }
+    if (!ok) {
+      Lan.send({ t: 'restartNo', d: '' });
+      return;
+    }
+    LanMatch.history = [];
+    LanMatch.turn = Side.HOST;
+    Lan.send({ t: 'restart', d: '' });
+    try { LanMatch.onRemoteRestart(); } catch (e) { }
+  }
+
+  /** 注册「对方请求重开 / 对方拒绝」的回调 */
+  static setRestartReqHandlers(onReq: () => void, onNo: () => void): void {
+    LanMatch.onRestartReq = onReq;
+    LanMatch.onRestartNo = onNo;
   }
 
   /** 让先：把先手让给对方（仅开局前有意义） */
