@@ -555,7 +555,7 @@ export struct GTicTacToe {
   }
 
   private tap(i: number): void {
-    if (this.over || this.finished || this.thinking || this.valAt(i) !== 0) {
+    if (this.over || this.finished || this.thinking) {
       return;
     }
     // ★ 联机时：不是我的回合就不接受点击
@@ -563,6 +563,8 @@ export struct GTicTacToe {
       this.status = TG('等对手落子…');
       return;
     }
+    // ★ 炸弹分支必须在「格子已被占用就 return」之前：
+    //   它点的正是对方已经落下的子，先挡掉就永远炸不到（真机 2026-12-12 抓到）
     if (this.bombArmed) {
       if (this.cells[i] !== this.oppColor()) {
         this.status = TG('请点击对手的一枚棋子');
@@ -577,6 +579,9 @@ export struct GTicTacToe {
       LanMatch.sendItem(String(i));
       LanMatch.setTurn(LanMatch.mySide() === Side.HOST ? Side.GUEST : Side.HOST);
       this.status = TG('已炸掉对方一子，等对手');
+      return;
+    }
+    if (this.valAt(i) !== 0) {
       return;
     }
     const next: number[] = this.cells.slice();
