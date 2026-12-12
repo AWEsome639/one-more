@@ -720,23 +720,6 @@ LanRace.noteDone();
       }
       .width('100%')
 
-      // 棋盘
-      Canvas(this.ctx)
-        .width(this.boardSize)
-        .height(this.boardSize)
-        .backgroundColor(Skin.def().surface)
-        .borderRadius(Radius.md)
-        .border({ width: 1, color: this.theme.line })
-        .onReady(() => {
-          this.ready = true;
-          this.draw();
-        })
-        .onTouch((e: TouchEvent) => {
-          if (e.type === TouchType.Up && e.changedTouches.length > 0) {
-            this.tapBoard(e.changedTouches[0].x, e.changedTouches[0].y);
-          }
-        })
-
       // 掷骰子
       Button(TG('掷骰子') + (this.dice > 0 ? ' · ' + String(this.dice) : ''))
         .fontSize(FontSize.md)
@@ -754,6 +737,25 @@ LanRace.noteDone();
         .fontColor(this.theme.inkFaint)
         .width('100%')
         .textAlign(TextAlign.Center)
+
+      // 棋盘
+      Canvas(this.ctx)
+        .width(this.boardSize)
+        .height(this.boardSize)
+        .backgroundColor(Skin.def().surface)
+        .borderRadius(Radius.md)
+        .border({ width: 1, color: this.theme.line })
+        .onReady(() => {
+          this.ready = true;
+          this.draw();
+        })
+        .onTouch((e: TouchEvent) => {
+          if (e.type === TouchType.Up && e.changedTouches.length > 0) {
+            this.tapBoard(e.changedTouches[0].x, e.changedTouches[0].y);
+          }
+        })
+
+
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
