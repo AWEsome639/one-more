@@ -476,6 +476,13 @@ struct LanLobby {
       LanRace.receive(m);      // ★ 竞速模式（P-race）：和回合制并列，互不干扰
       this.onPeer(m);
       if (m.t === 'hello') {
+        // ★ 对手掉了又连回来时，上一局已被 onPeerGone 结束 ⇒ 必须重新 begin，
+        //   否则新进的对局页没有联机态（让先/悔棋都不出现）
+        if (!LanMatch.isActive()) {
+          LanMatch.begin(true, (d: string) => {
+            this.status = this.t('对手落子：', 'Opponent moved: ') + d;
+          }, this.picked);
+        }
         // ★ 对手来了 ⇒ 先把我的难度告诉他，保证两边棋盘一致
         LanMatch.broadcastDiff(this.picked);
         this.status = TG('对手已连上！开局…');
