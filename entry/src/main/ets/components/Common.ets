@@ -1901,6 +1901,18 @@ export struct CategoryBar {
    * 分类名（★ 2026-10-13 模拟器抓到：原来 zh-Hant 直接返回 `it.cat`（简体枚举值）
    * ⇒ 首页筛选条在繁體下显示「经典 45 / 逻辑 44」。改成走 L()：简体原文、繁体转换、其它语言英文）
    */
+  /** 分类图标（豆包 CLI 生成，深蓝灰底 + 白色线性，见 assets/gen-icons） */
+  private catIcon(c: GameCategory): Resource {
+    if (c === GameCategory.CLASSIC) { return $r('app.media.cat_classic'); }
+    if (c === GameCategory.BOARD) { return $r('app.media.cat_board'); }
+    if (c === GameCategory.LOGIC) { return $r('app.media.cat_logic'); }
+    if (c === GameCategory.MATH) { return $r('app.media.cat_math'); }
+    if (c === GameCategory.MEMORY) { return $r('app.media.cat_memory'); }
+    if (c === GameCategory.WORD) { return $r('app.media.cat_word'); }
+    if (c === GameCategory.SPATIAL) { return $r('app.media.cat_spatial'); }
+    return $r('app.media.cat_all');
+  }
+
   private catLabel(c: GameCategory): string {
     const observed: string = this.langCode;
     return L(c, catLabelEn(c));
@@ -1922,6 +1934,17 @@ export struct CategoryBar {
   private fadeColor(): string {
     const b: string = this.theme.bg;          // 形如 #FAF8F3
     return b.length === 7 ? '#00' + b.substring(1) : b;
+  }
+
+  /** 分类胶囊左侧的小图标（@Builder：overlay 只接受 CustomBuilder） */
+  @Builder
+  catBadge(c: GameCategory) {
+    Image(this.catIcon(c))
+      .width(16).height(16)
+      .borderRadius(8)
+      .objectFit(ImageFit.Cover)
+      .margin({ left: 8 })
+      .hitTestBehavior(HitTestMode.None)
   }
 
   /** 右端渐隐层（@Builder 供 overlay 用，不参与布局） */
@@ -1949,7 +1972,7 @@ export struct CategoryBar {
             .fontSize(FontSize.sm)
             .fontWeight(this.selected === it.cat ? FontWeight.Bold : FontWeight.Normal)
             .fontColor(this.selected === it.cat ? Accent.inkOn(this.accentColor()) : this.theme.inkSoft)
-            .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+            .padding({ left: 30, right: Space.md, top: Space.xs, bottom: Space.xs })
             // ★ 2026-10-13 奥森：「间隔宽度应该比较统一」
             //   原来宽度随内容走（「经典 46」比「逻辑 44」宽）⇒ 看着不齐
             .constraintSize({ minWidth: 112 })
@@ -1979,6 +2002,7 @@ export struct CategoryBar {
             .accessibilityGroup(true)
             .accessibilityText(this.catLabel(it.cat) + ' ' + Digits(String(it.count), this.langCode))
             .accessibilityLevel('yes')
+            .overlay(this.catBadge(it.cat), { align: Alignment.Start })
             .onClick(() => {
               Haptics.tap();   // ★ 2026-10-19 按压反馈
               this.onPick(it.cat);
