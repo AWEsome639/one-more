@@ -42,6 +42,9 @@ export class LanMatch {
   private static history: string[] = [];
   /** 快捷喊话历史（自测与调试用，不参与对局） */
   static emoteLog: string[] = [];
+  /** 收到对方「悔棋请求」/「请求结果」时的回调 —— 由游戏注册 */
+  private static onUndoReq: () => void = () => {};
+  private static onUndoResult: (ok: boolean) => void = (_ok: boolean) => {};
   /** 收到对方「重开」时的回调 —— 由页面注册（把棋盘也重置，而不只是换手） */
   private static onRemoteRestart: () => void = () => {};
   /** 收到对方落子时的回调 —— 由游戏注册 */
@@ -60,6 +63,24 @@ export class LanMatch {
    */
   static setHandler(onRemote: (d: string) => void): void {
     LanMatch.onRemote = onRemote;
+  }
+
+  /** 注册悔棋相关回调：对方请求 / 对方答复 */
+  static setUndoHandlers(onReq: () => void, onResult: (ok: boolean) => void): void {
+    LanMatch.onUndoReq = onReq;
+    LanMatch.onUndoResult = onResult;
+  }
+
+  /** 我请求悔棋（撤回我刚落的一手；需对方同意） */
+  static requestUndo(): void {
+    if (!LanMatch.active) { return; }
+    Lan.send({ t: 'undo_req', d: '' });
+  }
+
+  /** 答复对方的悔棋请求 */
+  static answerUndo(ok: boolean): void {
+    if (!LanMatch.active) { return; }
+    Lan.send({ t: ok ? 'undo_ok' : 'undo_no', d: '' });
   }
 
   /** 注册「对方请求重开」的回调（页面上把棋盘一起重置） */
@@ -185,6 +206,12 @@ export class LanMatch {
       LanMatch.emoteLog.push('r:' + m.d);
       promptAction.showToast({ message: '💬 ' + m.d, duration: 1800 });
       Haptics.tap();
+    } else if (m.t === 'undo_req') {
+      LanMatch.onUndoReq();
+    } else if (m.t === 'undo_ok') {
+      LanMatch.onUndoResult(true);
+    } else if (m.t === 'undo_no') {
+      LanMatch.onUndoResult(false);
     } else if (m.t === 'bye') {
       LanMatch.end();
     }

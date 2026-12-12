@@ -19,6 +19,7 @@ import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
 import { LanMatch, Side } from '../core/LanMatch';
+import { promptAction } from '@kit.ArkUI';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { LanRace } from '../core/LanRace';
@@ -450,6 +451,7 @@ export struct GGomoku {
     LanMatch.setHandler((d: string) => {
       this.onRemote(d);
     });
+    LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
     this.reset();
     // ★ 演示：进来 3 秒内没人动就开始演（一碰就停，见根容器 .onTouch）
     if (!LanMatch.isActive() && Hint.demoOnce('GGomoku')) {
@@ -906,6 +908,46 @@ export struct GGomoku {
     this.turn = HUMAN;
   }
 
+  /** 联机悔棋：撤回自己刚落的最后一手（需对方同意） */
+  private myColor(): number { return LanMatch.mySide() === Side.HOST ? HUMAN : AI; }
+
+  private canLanUndo(): boolean {
+    if (!LanMatch.isActive() || this.over || this.thinking || this.history.length === 0) { return false; }
+    const last: number = this.history[this.history.length - 1];
+    return last >= 0 && this.board[last] === this.myColor();
+  }
+
+  private askLanUndo(): void {
+    promptAction.showDialog({
+      title: TG('悔棋'),
+      message: TG('对手请求悔棋，同意吗？'),
+      buttons: [{ text: TG('拒绝'), color: '#888888' }, { text: TG('同意'), color: '#2E7D32' }]
+    }).then((res: promptAction.ShowDialogSuccessResponse) => {
+      if (res.index === 1) {
+        this.applyLanUndo();
+        LanMatch.answerUndo(true);
+      } else {
+        LanMatch.answerUndo(false);
+      }
+    }).catch(() => { LanMatch.answerUndo(false); });
+  }
+
+  /** 双方共同回退最后一手（只删最后一颗子，轮次回到落子方） */
+  private applyLanUndo(): void {
+    this.moveGen++;
+    if (this.history.length === 0) { return; }
+    const idx: number = this.history[this.history.length - 1];
+    this.history.splice(this.history.length - 1, 1);
+    const b: number[] = this.board.slice();
+    if (idx >= 0 && idx < b.length) { b[idx] = EMPTY; }
+    this.board = b;
+    this.steps = this.history.length;
+    this.over = false;
+    this.turn = this.myColor();
+    this.lastMove = this.history.length > 0 ? this.history[this.history.length - 1] : -1;
+    Hint.toast(TG('已同意悔棋，该你落子'));
+  }
+
   /** 悔棋：退回到"轮到你"（通常退两手：电脑 + 你） */
   private undo(): void {
     this.moveGen++;    // ★ 让在飞的搜索作废
@@ -1113,13 +1155,22 @@ export struct GGomoku {
           .borderRadius(Radius.md)
           .layoutWeight(1)
           .height(Cell.of(48))
-          .enabled(!LanMatch.isActive())      // ★ 联机不能单方悔棋
+          .enabled(true)
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L1076'; })
           .onBlur(() => { if (this.tvFocus === 'L1076') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L1076'))
-          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.undo(); }); })
+          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => {
+            if (LanMatch.isActive()) { if (this.canLanUndo()) { LanMatch.requestUndo(); } return; }
+            Haptics.tap(); this.undo();
+          }); })
           .onClick(() => {
+            if (LanMatch.isActive()) {
+              console.info('GOMOKU undo click can=' + String(this.canLanUndo()) + ' hist=' + String(this.history.length) + ' last=' + String(this.lastMove));
+              if (this.canLanUndo()) { LanMatch.requestUndo(); }
+              return;
+            }
+
             Haptics.tap();
             this.undo();
           })
@@ -1146,7 +1197,7 @@ export struct GGomoku {
       .width('100%')
 
       Text(LanMatch.isActive()
-        ? TG('联机：你执 ● 先行（房主先手）；对方落 ○，五子连珠即胜 · 悔棋已禁用')
+        ? TG('联机：你执 ● 先行（房主先手）；对方落 ○，五子连珠即胜 · 悔棋需对方同意')
         : TG('你执黑先行；电脑用启发式评分抢攻与堵截，连成五子即胜'))
         .fontSize(FontSize.xxs)
         .fontColor(this.theme.inkFaint)
