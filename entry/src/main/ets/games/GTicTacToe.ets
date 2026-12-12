@@ -201,6 +201,8 @@ export struct GTicTacToe {
   private finished: boolean = false;
   /** 联机悔棋：按落子顺序记格号 */
   private history: number[] = [];
+  /** 复盘面板开关（联机：两端历史一致） */
+  @State private replayOn: boolean = false;
 
   aboutToAppear(): void {
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
@@ -792,6 +794,17 @@ export struct GTicTacToe {
 
   build() {
     Column({ space: Space.xs }) {
+      if (this.replayOn && LanMatch.isActive()) {
+        Text(LanMatch.replayText().length > 0 ? LanMatch.replayText() : TG('还没有落子'))
+          .fontSize(FontSize.xs)
+          .fontColor(this.theme.inkSoft)
+          .maxLines(3)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .width('100%')
+          .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.md)
+      }
       // ★ 演示条（共用组件；未演示时高度为 0，不占位）
       DemoBar({ on: this.demoId >= 0, msg: this.demoMsg })
       HintBar({
@@ -910,6 +923,20 @@ export struct GTicTacToe {
           if (!LanMatch.isActive() || !this.canLanUndo()) { return; }
           Haptics.tap();
           LanMatch.requestUndo();
+        })
+
+      Button(TG('复盘'))
+      .visibility(LanMatch.isActive() && this.steps > 0 ? Visibility.Visible : Visibility.None)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+        .fontSize(FontSize.md)
+        .fontColor(this.theme.ink)
+        .backgroundColor(this.theme.surfaceAlt)
+        .borderRadius(Radius.md)
+        .layoutWeight(1)
+        .height(Cell.of(46))
+        .onClick(() => {
+          Haptics.tap();
+          this.replayOn = !this.replayOn;
         })
 
       Button(TG('让先'))

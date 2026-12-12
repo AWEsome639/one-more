@@ -165,6 +165,23 @@ export class LanMatch {
     Haptics.tap();
   }
 
+  /**
+   * 复盘：把本局落子历史压成一行（最多 60 手）。
+   * ★ 两端都记录 m/r ⇒ 任一方点「复盘」看到的顺序一致，这就是「复盘共享」的最小实现。
+   */
+  static replayText(): string {
+    const h: string[] = LanMatch.history;
+    if (h.length === 0) { return ''; }
+    const from: number = h.length > 60 ? h.length - 60 : 0;
+    let out: string = '';
+    for (let i = from; i < h.length; i++) {
+      const e: string = h[i];
+      const mine: boolean = e.startsWith('m:');
+      out = out + String(i + 1) + (mine ? '●' : '○') + e.substring(2) + ' ';
+    }
+    return out.trim();
+  }
+
   /** 快捷喊话：发一句预设短语（不进历史，不换手） */
   static sendEmote(text: string): void {
     if (!LanMatch.active || text.length === 0) { return; }
