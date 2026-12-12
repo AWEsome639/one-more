@@ -1080,6 +1080,20 @@ export struct GGomoku {
       }
       .width('100%')
 
+      // ── 复盘（联机）──
+      if (this.replayOn && LanMatch.isActive()) {
+        Text(LanMatch.replayText().length > 0 ? LanMatch.replayText() : TG('还没有落子'))
+          .fontSize(FontSize.xs)
+          .fontColor(this.theme.inkSoft)
+          .maxLines(3)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .width('100%')
+          .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.md)
+      }
+
+
       // ── 棋盘 ──
       // ── 操作 ──
       Row({ space: Space.md }) {
@@ -1204,18 +1218,6 @@ export struct GGomoku {
       .borderRadius(Radius.md)
       .shadow(Shadow.card)
 
-      // ── 复盘（联机）──
-      if (this.replayOn && LanMatch.isActive()) {
-        Text(LanMatch.replayText().length > 0 ? LanMatch.replayText() : TG('还没有落子'))
-          .fontSize(FontSize.xs)
-          .fontColor(this.theme.inkSoft)
-          .maxLines(3)
-          .textOverflow({ overflow: TextOverflow.Ellipsis })
-          .width('100%')
-          .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
-          .backgroundColor(this.theme.surfaceAlt)
-          .borderRadius(Radius.md)
-      }
 
       // ── 状态 ──
       Text(this.statusText())
