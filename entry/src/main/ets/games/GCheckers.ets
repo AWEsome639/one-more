@@ -912,6 +912,27 @@ export struct GCheckers {
           disabled: this.demoId >= 0,
           autoOn: this.autoId >= 0
         })
+        Button(TG('重开'))
+      // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
+      .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
+        .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .fontSize(FontSize.md)
+          .fontColor(Palette.primaryInk)
+          .backgroundColor(Palette.primary)
+          .borderRadius(Radius.md)
+          .width('100%')
+          .height(Cell.of(46))
+          .focusable(Tv.on())
+          .onFocus(() => { this.tvFocus = 'L1003'; })
+          .onBlur(() => { if (this.tvFocus === 'L1003') { this.tvFocus = ''; } })
+          .outline(Tv.focusOutline(this.tvFocus === 'L1003'))
+          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.restartTap(); }); })
+          .onClick(() => {
+            Haptics.tap();
+            this.restartTap();
+          })
+
+
         Row({ space: Space.sm }) {
           // ⚠️ 只传「种类」：@Builder 按值传参不建立 ArkUI 观察 ⇒ 传值这三格整局不刷新
           Column({ space: 2 }) {
@@ -1022,25 +1043,6 @@ export struct GCheckers {
           .fontSize(FontSize.sm)
           .fontColor(this.over ? (this.won ? Palette.emerald : Palette.rose) : this.theme.inkSoft).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
 
-        Button(TG('重开'))
-      // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
-      .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-        .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md)
-          .fontColor(Palette.primaryInk)
-          .backgroundColor(Palette.primary)
-          .borderRadius(Radius.md)
-          .width('100%')
-          .height(Cell.of(46))
-          .focusable(Tv.on())
-          .onFocus(() => { this.tvFocus = 'L1003'; })
-          .onBlur(() => { if (this.tvFocus === 'L1003') { this.tvFocus = ''; } })
-          .outline(Tv.focusOutline(this.tvFocus === 'L1003'))
-          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.restartTap(); }); })
-          .onClick(() => {
-            Haptics.tap();
-            this.restartTap();
-          })
 
         Text(LanMatch.isActive()
           ? TG('联机：你执下方（房主先手）；斜走一格，跳过对方子到空格即吃子，能跳必须跳、可连跳；到底线升王（♛）')
