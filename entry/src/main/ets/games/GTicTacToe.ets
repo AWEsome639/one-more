@@ -945,7 +945,7 @@ export struct GTicTacToe {
         .width('100%')
         .textAlign(TextAlign.Center)
 
-      Row({ space: Space.md }) {
+      Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
         Button(TG('悔棋'))
       .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
@@ -953,7 +953,7 @@ export struct GTicTacToe {
         .fontColor(this.theme.ink)
         .backgroundColor(this.theme.surfaceAlt)
         .borderRadius(Radius.md)
-        .layoutWeight(1)
+        .width('31%').margin({ bottom: Space.xs })
         .height(Cell.of(46))
         .onClick(() => {
           if (!LanMatch.isActive() || !this.canLanUndo()) { return; }
@@ -970,7 +970,7 @@ export struct GTicTacToe {
         .borderWidth(this.bombArmed ? 2 : 1)
         .borderColor(this.bombArmed ? Palette.amber : this.theme.line)
         .borderRadius(Radius.md)
-        .layoutWeight(1)
+        .width('31%').margin({ bottom: Space.xs })
         .height(Cell.of(46))
         .onClick(() => {
           if (!LanMatch.isActive() || this.bombLeft <= 0 || this.steps <= 0) { return; }
@@ -987,7 +987,7 @@ export struct GTicTacToe {
         .fontColor(this.theme.ink)
         .backgroundColor(this.theme.surfaceAlt)
         .borderRadius(Radius.md)
-        .layoutWeight(1)
+        .width('31%').margin({ bottom: Space.xs })
         .height(Cell.of(46))
         .onClick(() => {
           Haptics.tap();
@@ -1018,7 +1018,7 @@ export struct GTicTacToe {
           .fontColor(Palette.primaryInk)
           .backgroundColor(Palette.primary)
           .borderRadius(Radius.md)
-          .layoutWeight(1)
+          .width('31%').margin({ bottom: Space.xs })
           .height(KEY_H)
           .onClick(() => {
             Haptics.tap();
@@ -1035,7 +1035,7 @@ export struct GTicTacToe {
           .fontColor(this.theme.inkSoft)
           .backgroundColor(this.theme.surfaceAlt)
           .borderRadius(Radius.md)
-          .layoutWeight(1)
+          .width('31%').margin({ bottom: Space.xs })
           .height(KEY_H)
           .enabled(!this.over && !this.finished)
           .onClick(() => {
