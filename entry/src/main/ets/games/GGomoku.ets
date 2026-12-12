@@ -986,7 +986,7 @@ export struct GGomoku {
         // ⚠️ 只传「种类」：@Builder 按值传参不建立 ArkUI 观察 ⇒ 传值这三格整局不刷新
         Column({ space: 2 }) {
         Text(true ? TG('手数') : (false ? (LanMatch.isActive() ? TG('我 ●') : TG('你 ●'))
-        : (LanMatch.isActive() ? TG('对手 ○') : TG('电脑 ○'))))
+        : (LanMatch.isActive() ? TG('对手 ○') : (LanMatch.isActive() ? TG('对手') : TG('电脑')) + ' ○')))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
         Text(true ? String(this.steps)
         : (false ? String(this.countOf(HUMAN)) : String(this.countOf(AI))))
@@ -1001,7 +1001,7 @@ export struct GGomoku {
         .shadow(Shadow.card)
         Column({ space: 2 }) {
         Text(false ? TG('手数') : (true ? (LanMatch.isActive() ? TG('我 ●') : TG('你 ●'))
-        : (LanMatch.isActive() ? TG('对手 ○') : TG('电脑 ○'))))
+        : (LanMatch.isActive() ? TG('对手 ○') : (LanMatch.isActive() ? TG('对手') : TG('电脑')) + ' ○')))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
         Text(false ? String(this.steps)
         : (true ? String(this.countOf(HUMAN)) : String(this.countOf(AI))))
@@ -1016,7 +1016,7 @@ export struct GGomoku {
         .shadow(Shadow.card)
         Column({ space: 2 }) {
         Text(false ? TG('手数') : (false ? (LanMatch.isActive() ? TG('我 ●') : TG('你 ●'))
-        : (LanMatch.isActive() ? TG('对手 ○') : TG('电脑 ○'))))
+        : (LanMatch.isActive() ? TG('对手 ○') : (LanMatch.isActive() ? TG('对手') : TG('电脑')) + ' ○')))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
         Text(false ? String(this.steps)
         : (false ? String(this.countOf(HUMAN)) : String(this.countOf(AI))))
