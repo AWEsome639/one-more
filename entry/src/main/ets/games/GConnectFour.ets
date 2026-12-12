@@ -252,7 +252,6 @@ export struct GConnectFour {
     this.cells = b;
     this.moves++;
     this.history.push(this.idx(r, c));
-    this.history.push(this.idx(r, c));
     if (win) {
       this.winLine = line;
     }
@@ -666,6 +665,22 @@ export struct GConnectFour {
 
   build() {
     Column({ space: Space.sm }) {
+      Row() {
+        Button(TG('悔棋'))
+          .fontSize(FontSize.xs)
+          .fontColor(this.theme.ink)
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.md)
+          .height(Cell.of(32))
+          .layoutWeight(1)
+          .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
+          .onClick(() => {
+            if (!LanMatch.isActive() || !this.canLanUndo()) { return; }
+            Haptics.tap();
+            LanMatch.requestUndo();
+          })
+      }
+      .width('100%')
       // ★ 演示条（共用组件；未演示时高度为 0，不占位）
       DemoBar({ on: this.demoId >= 0, msg: this.demoMsg })
       HintBar({
@@ -790,21 +805,6 @@ export struct GConnectFour {
       Text(this.msg)
         .fontSize(FontSize.sm)
         .fontColor(this.over ? (this.won ? Palette.emerald : Palette.rose) : this.theme.inkSoft).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
-
-      Button(TG('悔棋'))
-      .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-        .fontSize(FontSize.md)
-        .fontColor(this.theme.ink)
-        .backgroundColor(this.theme.surfaceAlt)
-        .borderRadius(Radius.md)
-        .width('100%')
-        .height(Cell.of(46))
-        .onClick(() => {
-          if (!LanMatch.isActive() || !this.canLanUndo()) { return; }
-          Haptics.tap();
-          LanMatch.requestUndo();
-        })
 
       Button(TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
