@@ -3778,7 +3778,10 @@ struct GameHost {
         //     要救只有两条路：① 给每个棋盘设 maxHeight（逐款，`aspectRatio` 会同步缩宽）
         //                     ② 游戏区包 `Scroll`（一处覆盖全部，但 355 个 if 分支要重构）
         //   本轮的 `constraintSize` 保留（对 `layoutWeight` 驱动的棋盘有效：2048/LaserLink 已验证）。
-        .padding({ left: Space.lg, right: Space.lg, bottom: Space.lg })
+        // ★ 联机（2026-12-12 真机）：底部喊话浮层会盖住游戏自己的底部按钮行
+        //   （TTT 的 悔棋/干扰/复盘/重开/认输 只剩上半截可点）⇒ 游戏区底部留出 64vp，
+        //   内容超出时可滚到浮层之上，按钮完整可点。
+        .padding({ left: Space.lg, right: Space.lg, bottom: LanMatch.isActive() ? 64 : Space.lg })
         // ★ 2026-12-05（奥森：很多界面内容顶在最上、下面大片空白）：
         //   游戏区在剩余高度里垂直居中；只有内容超过可用高时才回落到顶部滚动
         .justifyContent(this.contentTall() ? FlexAlign.Start : FlexAlign.Center)
