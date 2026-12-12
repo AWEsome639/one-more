@@ -279,6 +279,8 @@ export class Lan {
       await Lan.send({ t: 'watch', d: Lan.nick() });
       for (let i = 0; i < 30; i++) {
         if (Lan.handshake) {
+          // 观战迟到者：请房主补发已有落子
+          await Lan.send({ t: 'syncReq', d: '' });
           return true;
         }
         await new Promise<void>((resolve: () => void) => setTimeout(resolve, 100));

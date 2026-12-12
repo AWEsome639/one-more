@@ -109,6 +109,29 @@ export class LanMatch {
     LanMatch.onRemote = onRemote;
   }
 
+  /**
+   * 观战补历史：把房主发来的 history 逐条交给游戏应用（只画棋盘，不做回合翻转）。
+   * 条目形如 'm:4' / 'r:0'（落子）、'B:i' / 'R:i'（炸弹）。
+   */
+  static applySync(d: string): void {
+    try {
+      const arr: string[] = JSON.parse(d) as string[];
+      if (!arr || arr.length === 0) { return; }
+      for (let i = 0; i < arr.length; i++) {
+        const e: string = arr[i];
+        if (e.length < 3) { continue; }
+        const kind: string = e.substring(0, 2);
+        if (kind === 'm:' || kind === 'r:') {
+          LanMatch.onRemote(e.substring(2));
+        }
+      }
+      LanMatch.turn = Side.HOST;
+      console.info('LANMATCH sync applied n=' + String(arr.length));
+    } catch (e) {
+      // 历史不是合法 JSON 就忽略
+    }
+  }
+
   /** 观战开始：active=true 但只收不发（receive 仍会把对方走子交给游戏应用） */
   static beginSpectator(onRemote: (d: string) => void, gameId: string = ''): void {
     LanMatch.active = true;
@@ -270,6 +293,15 @@ export class LanMatch {
     } else if (m.t === 'item') {
       LanMatch.history.push('R:' + m.d);
       LanMatch.onItem(m.d);
+    } else if (m.t === 'syncReq') {
+      // 观战迟到者请求补历史：房主把已有落子一股脑发过去
+      if (LanMatch.me === Side.HOST && LanMatch.active) {
+        Lan.send({ t: 'sync', d: JSON.stringify(LanMatch.history) });
+      }
+    } else if (m.t === 'sync') {
+      if (LanMatch.spectating) {
+        LanMatch.applySync(m.d);
+      }
     } else if (m.t === 'give') {
       LanMatch.turn = Side.GUEST;
       LanMatch.onGive();

@@ -1270,7 +1270,7 @@ struct GameHost {
           //     用空 Row 占 layoutWeight(1) 把「难度 / 重开」推到右侧，保持顶栏不变形。
           if (!Bp.hideGameTitle()) {
             Column({ space: 2 }) {
-              Text(this.meta ? displayName(this.meta) : '')
+              Text((this.meta ? displayName(this.meta) : '') + (this.watchMode ? ' · ' + TG('观战中') : ''))
                 // ★★ 2026-11-01 真机（手表 195×195）：标题原来没限行，窄屏上被压成
                 //   **一字一行**的竖排（截图拍到「缺/运/算/符」竖着摞）。⇒ 单行 + 省略号。
                 // ★★★ 2026-12-01 真机（780 英文 Continuous Recognition）：可用宽仅 ~60vp，
