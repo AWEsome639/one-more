@@ -9,6 +9,7 @@
  */
 
 import { FontSize, Space, Radius, Palette, Theme } from '../core/Design';
+import { promptAction } from '@kit.ArkUI';
 import { Skin } from '../core/Skin';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -41,6 +42,7 @@ export struct GHex {
   private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
   private aiTimer: number = -1;
   private testing: boolean = false;
+  private history: number[] = [];
   private startedAt: number = 0;
 
   aboutToAppear(): void {
@@ -48,6 +50,7 @@ export struct GHex {
     const cap: number = Math.min(Bp.width - 32, Bp.height * 0.6);
     this.cs = Math.max(22, Math.floor((cap - this.off * 2) / (N + (N - 1) * 0.5)));
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
+    LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
     this.reset();
     this.runSelfTest();
     if (!LanMatch.isActive()) { this.runLanTest(); }
@@ -60,6 +63,44 @@ export struct GHex {
 
   onRestart(): void { this.cancelAi(); this.testing = false; this.reset(); this.startedAt = Date.now(); }
 
+  private canLanUndo(): boolean {
+    if (!LanMatch.isActive() || this.over || this.history.length === 0) { return false; }
+    const last: number = this.history[this.history.length - 1];
+    return last >= 0 && this.cells[last] === this.myNum();
+  }
+
+  private askLanUndo(): void {
+    promptAction.showDialog({
+      title: TG('悔棋'),
+      message: TG('对手请求悔棋，同意吗？'),
+      buttons: [{ text: TG('拒绝'), color: '#888888' }, { text: TG('同意'), color: '#2E7D32' }]
+    }).then((res: promptAction.ShowDialogSuccessResponse) => {
+      if (res.index === 1) {
+        this.applyLanUndo();
+        LanMatch.answerUndo(true);
+      } else {
+        LanMatch.answerUndo(false);
+      }
+    }).catch(() => { LanMatch.answerUndo(false); });
+  }
+
+  private applyLanUndo(): void {
+    if (this.history.length === 0) { return; }
+    const idx: number = this.history[this.history.length - 1];
+    const removed: number = this.cells[idx];
+    this.history.splice(this.history.length - 1, 1);
+    const c: number[] = this.cells.slice();
+    if (idx >= 0 && idx < c.length) { c[idx] = 0; }
+    this.cells = c;
+    this.over = false;
+    this.turn = this.myNum();
+    const owner: Side = removed === this.myNum() ? LanMatch.mySide()
+      : (LanMatch.mySide() === Side.HOST ? Side.GUEST : Side.HOST);
+    LanMatch.setTurn(owner);
+    this.msg = TG('已同意悔棋，该你落子');
+    this.draw();
+  }
+
   private cancelAi(): void {
     if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
   }
@@ -68,6 +109,7 @@ export struct GHex {
     const c: number[] = [];
     for (let i = 0; i < CELLS; i++) { c.push(0); }
     this.cells = c;
+    this.history = [];
     this.turn = 1; this.over = false; this.hintCell = -1;
     this.msg = TG('暖色：把左右两边连起来');
     this.draw();
@@ -193,6 +235,7 @@ export struct GHex {
     const c: number[] = this.cells.slice();
     c[i] = this.turn;
     this.cells = c;
+    this.history.push(i);
     this.hintCell = -1;
     this.draw();
     if (this.connected(this.turn)) { this.finish(this.turn); return; }
@@ -387,6 +430,18 @@ LanRace.noteDone();
           .borderWidth(1).borderColor(Skin.def().line)
           .fontColor(this.theme.ink)
           .onClick(() => { Haptics.tap(); this.hint(); })
+        Button(TG('悔棋'))
+          .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
+          .fontSize(FontSize.sm).layoutWeight(1)
+          .backgroundColor(Skin.altBg(this.theme.surfaceAlt))
+          .borderWidth(1).borderColor(Skin.def().line)
+          .fontColor(this.theme.ink)
+          .onClick(() => {
+            if (!LanMatch.isActive() || !this.canLanUndo()) { return; }
+            Haptics.tap();
+            LanMatch.requestUndo();
+          })
+
         Button(this.hotSeat ? TG('双人') : TG('1 人 + AI'))
           .fontSize(FontSize.sm).layoutWeight(1)
           .backgroundColor(Skin.altBg(this.theme.surfaceAlt))
