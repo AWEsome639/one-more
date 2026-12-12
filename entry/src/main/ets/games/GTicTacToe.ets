@@ -203,12 +203,25 @@ export struct GTicTacToe {
   private history: number[] = [];
   /** 复盘面板开关（联机：两端历史一致） */
   @State private replayOn: boolean = false;
+  /** 道具：干扰（炸弹）——每方 1 枚 */
+  @State private bombLeft: number = 1;
+  @State private bombArmed: boolean = false;
 
   aboutToAppear(): void {
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     // ★ 联机对局：对方的落子 = 本局「AI 的那一步」
     LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
     LanMatch.setGiveHandler(() => { this.status = TG('对方让先，你先落子'); });
+    LanMatch.setItemHandler((d: string) => {
+      const i: number = Number.parseInt(d, 10);
+      if (isNaN(i) || i < 0 || i >= 9) { return; }
+      const b: number[] = this.cells.slice();
+      if (b[i] !== this.myColor()) { return; }
+      b[i] = 0;
+      this.cells = b;
+      this.steps = this.history.length;
+      this.status = TG('对手用干扰炸掉你一子');
+    });
     LanMatch.setHandler((d: string) => {
       const i: number = Number.parseInt(d, 10);
       if (isNaN(i) || this.over || this.finished || this.valAt(i) !== 0) {
@@ -499,6 +512,8 @@ export struct GTicTacToe {
     Hint.toastResult(r, TG('这一步看不出答案'));
   }
 
+  private oppColor(): number { return this.myColor() === HUMAN ? AI : HUMAN; }
+
   private myColor(): number { return LanMatch.mySide() === Side.HOST ? HUMAN : AI; }
 
   private canLanUndo(): boolean {
@@ -546,6 +561,22 @@ export struct GTicTacToe {
     // ★ 联机时：不是我的回合就不接受点击
     if (LanMatch.isActive() && !LanMatch.myTurn()) {
       this.status = TG('等对手落子…');
+      return;
+    }
+    if (this.bombArmed) {
+      if (this.cells[i] !== this.oppColor()) {
+        this.status = TG('请点击对手的一枚棋子');
+        return;
+      }
+      const b: number[] = this.cells.slice();
+      b[i] = 0;
+      this.cells = b;
+      this.bombArmed = false;
+      this.bombLeft = 0;
+      this.steps = this.history.length;
+      LanMatch.sendItem(String(i));
+      LanMatch.setTurn(LanMatch.mySide() === Side.HOST ? Side.GUEST : Side.HOST);
+      this.status = TG('已炸掉对方一子，等对手');
       return;
     }
     const next: number[] = this.cells.slice();
@@ -923,6 +954,25 @@ export struct GTicTacToe {
           if (!LanMatch.isActive() || !this.canLanUndo()) { return; }
           Haptics.tap();
           LanMatch.requestUndo();
+        })
+
+      Button(TG('干扰'))
+      .visibility(LanMatch.isActive() && this.bombLeft > 0 && this.steps > 0 ? Visibility.Visible : Visibility.None)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+        .fontSize(FontSize.md)
+        .fontColor(this.theme.ink)
+        .backgroundColor(this.theme.surfaceAlt)
+        .borderWidth(this.bombArmed ? 2 : 1)
+        .borderColor(this.bombArmed ? Palette.amber : this.theme.line)
+        .borderRadius(Radius.md)
+        .layoutWeight(1)
+        .height(Cell.of(46))
+        .onClick(() => {
+          if (!LanMatch.isActive() || this.bombLeft <= 0 || this.steps <= 0) { return; }
+          if (!LanMatch.myTurn()) { this.status = TG('等对手落子…'); return; }
+          Haptics.tap();
+          this.bombArmed = !this.bombArmed;
+          this.status = this.bombArmed ? TG('请点击对手的一枚棋子') : TG('轮到你，点一格落 ✕');
         })
 
       Button(TG('复盘'))

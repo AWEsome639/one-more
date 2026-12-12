@@ -45,6 +45,7 @@ export class LanMatch {
   /** 收到对方「悔棋请求」/「请求结果」时的回调 —— 由游戏注册 */
   private static onUndoReq: () => void = () => {};
   private static onGive: () => void = () => {};
+  private static onItem: (d: string) => void = (_d: string) => {};
   private static onUndoResult: (ok: boolean) => void = (_ok: boolean) => {};
   /** 收到对方「重开」时的回调 —— 由页面注册（把棋盘也重置，而不只是换手） */
   private static onRemoteRestart: () => void = () => {};
@@ -176,6 +177,10 @@ export class LanMatch {
     let out: string = '';
     for (let i = from; i < h.length; i++) {
       const e: string = h[i];
+      if (e.startsWith('B:') || e.startsWith('R:')) {
+        out = out + '💣' + e.substring(2) + ' ';
+        continue;
+      }
       const mine: boolean = e.startsWith('m:');
       out = out + String(i + 1) + (mine ? '●' : '○') + e.substring(2) + ' ';
     }
@@ -189,6 +194,19 @@ export class LanMatch {
     Lan.send({ t: 'emote', d: text });
     promptAction.showToast({ message: text, duration: 1600 });
     Haptics.tap();
+  }
+
+  /** 道具：发送一次干扰（记入历史，不自动换手；换手由游戏决定） */
+  static sendItem(d: string): void {
+    if (!LanMatch.active) { return; }
+    LanMatch.history.push('B:' + d);
+    Lan.send({ t: 'item', d: d });
+    Haptics.tap();
+  }
+
+  /** 注册「收到道具」回调 */
+  static setItemHandler(cb: (d: string) => void): void {
+    LanMatch.onItem = cb;
   }
 
   /** 收到网络消息时由 Lan 的回调转发进来 */
@@ -228,6 +246,9 @@ export class LanMatch {
       LanMatch.emoteLog.push('r:' + m.d);
       promptAction.showToast({ message: '💬 ' + m.d, duration: 1800 });
       Haptics.tap();
+    } else if (m.t === 'item') {
+      LanMatch.history.push('R:' + m.d);
+      LanMatch.onItem(m.d);
     } else if (m.t === 'give') {
       LanMatch.turn = Side.GUEST;
       LanMatch.onGive();

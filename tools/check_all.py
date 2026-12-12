@@ -39,6 +39,7 @@ GATES = [
     ('联机自测污染', ['tools/check_lan_selftest.py']),
     ('联机悔棋', ['tools/check_lan_undo.py']),
     ('联机复盘', ['tools/check_lan_replay.py']),
+    ('联机道具', ['tools/check_lan_item.py']),
     ('皮肤对比度', ['tools/check_skin_contrast.py']),
     ('串接审计', ['tools/check_howto_strings.py']),
 ]
