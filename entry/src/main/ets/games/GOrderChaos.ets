@@ -386,6 +386,21 @@ LanRace.noteDone();
           .onClick(() => { Haptics.tap(); this.hint(); })
       }.width('100%').padding({ left: Space.md, right: Space.md })
 
+      Row({ space: Space.sm }) {
+        Button(this.hotSeat ? TG('双人') : TG('1 人 + AI'))
+          .fontSize(FontSize.xs).layoutWeight(1)
+          .backgroundColor(Skin.altBg(this.theme.surfaceAlt))
+          .borderWidth(1).borderColor(Skin.def().line)
+          .fontColor(this.theme.ink)
+          .onClick(() => {
+            Haptics.tap();
+            this.hotSeat = !this.hotSeat;
+            this.reset();
+            this.msg = this.hotSeat ? TG('双人：轮流放子，符号自选') : TG('秩序先手：放 X 或 O');
+          })
+      }.width('100%').padding({ left: Space.md, right: Space.md })
+
+
       Canvas(this.ctx)
         .width(this.boardSize())
         .height(this.boardSize())
@@ -402,19 +417,6 @@ LanRace.noteDone();
           this.place(r * N + c, this.selSym);
         })
 
-      Row({ space: Space.sm }) {
-        Button(this.hotSeat ? TG('双人') : TG('1 人 + AI'))
-          .fontSize(FontSize.xs).layoutWeight(1)
-          .backgroundColor(Skin.altBg(this.theme.surfaceAlt))
-          .borderWidth(1).borderColor(Skin.def().line)
-          .fontColor(this.theme.ink)
-          .onClick(() => {
-            Haptics.tap();
-            this.hotSeat = !this.hotSeat;
-            this.reset();
-            this.msg = this.hotSeat ? TG('双人：轮流放子，符号自选') : TG('秩序先手：放 X 或 O');
-          })
-      }.width('100%').padding({ left: Space.md, right: Space.md })
 
       Text(TG('出现五连秩序赢；填满仍无五连混沌赢'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
