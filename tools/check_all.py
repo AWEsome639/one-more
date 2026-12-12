@@ -41,6 +41,7 @@ GATES = [
     ('联机复盘', ['tools/check_lan_replay.py']),
     ('联机道具', ['tools/check_lan_item.py']),
     ('联机重开投票', ['tools/check_lan_restart.py']),
+    ('联机观战', ['tools/check_lan_watch.py']),
     ('皮肤对比度', ['tools/check_skin_contrast.py']),
     ('串接审计', ['tools/check_howto_strings.py']),
 ]

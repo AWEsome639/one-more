@@ -56,6 +56,10 @@ export class Lan {
   private static tcp: socket.TCPSocket | null = null;
   private static server: socket.TCPSocketServer | null = null;
   private static conn: socket.TCPSocketConnection | null = null;
+  /** ★ 观战（2026-12-13）：房主可同时接「玩家 + 观战者」多连接 */
+  private static conns: socket.TCPSocketConnection[] = [];
+  /** 观战连接（只收不发；watch 握手后标记） */
+  private static spectators: socket.TCPSocketConnection[] = [];
   private static onMsg: (m: LanMsg) => void = () => {};
   /** 握手是否完成（join 靠它判断是否真的连上了） */
   private static handshake: boolean = false;
@@ -97,17 +101,45 @@ export class Lan {
       Lan.server = srv;
 
       srv.on('connect', (c: socket.TCPSocketConnection) => {
-        Lan.conn = c;
+        Lan.conns.push(c);
+        if (Lan.conn === null) {
+          Lan.conn = c;
+        }
         c.on('message', (v: socket.SocketMessageInfo) => {
           const text: string = Lan.decode(v.message);
+          // 观战者握手：只登记，不参与对局，也不转发 watch 本身。
+          // ★ 不能只匹配 '"t":"watch"' —— 客户端 JSON 可能带空格（{"t": "watch"}），
+          //   2026-12-13 真机双连实测就因此漏判；这里逐行 JSON.parse 判 t。
+          let isWatch: boolean = false;
+          const ls: string[] = text.split('\n');
+          for (let li = 0; li < ls.length; li++) {
+            const one: string = ls[li].trim();
+            if (one.length === 0) { continue; }
+            try {
+              const mm: LanMsg = JSON.parse(one) as LanMsg;
+              if (mm.t === 'watch') { isWatch = true; }
+            } catch (e3) { }
+          }
+          if (isWatch) {
+            Lan.spectators.push(c);
+            c.send({ data: JSON.stringify({ t: 'ack', d: Lan.nick() }) }).catch(() => {});
+            console.info('LAN watch joined total=' + String(Lan.spectators.length));
+            return;
+          }
           if (text.indexOf('hello') >= 0) {
             c.send({ data: JSON.stringify({ t: 'ack', d: Lan.nick() }) }).catch(() => {});
           }
+          // 房主把玩家的消息转给观战者（观战才看得到对手的走子）
+          Lan.relay(text, c);
           Lan.dispatch(text);
         });
         c.on('close', () => {
-          Lan.conn = null;
-          try { Lan.onPeerGone(); } catch (e) { }
+          Lan.conns = Lan.conns.filter((x: socket.TCPSocketConnection) => x !== c);
+          Lan.spectators = Lan.spectators.filter((x: socket.TCPSocketConnection) => x !== c);
+          if (Lan.conn === c) {
+            Lan.conn = Lan.conns.length > 0 ? Lan.conns[0] : null;
+            try { Lan.onPeerGone(); } catch (e) { }
+          }
         });
       });
 
@@ -262,11 +294,33 @@ export class Lan {
 
   // ───────── 收发 ─────────
 
-  /** 发一条（房主走 server 的连接，加入方走 tcp） */
+  /** 把某一连接收到的原文转发给观战者（房主用） */
+  private static relay(text: string, from: socket.TCPSocketConnection): void {
+    if (Lan.spectators.length === 0) {
+      return;
+    }
+    for (let i = 0; i < Lan.spectators.length; i++) {
+      const s: socket.TCPSocketConnection = Lan.spectators[i];
+      if (s !== from) {
+        s.send({ data: text }).catch(() => { /* 观战掉线不影响对局 */ });
+      }
+    }
+  }
+
+  /** 当前观战人数 */
+  static watchCount(): number {
+    return Lan.spectators.length;
+  }
+
+  /** 发一条（房主广播给所有连接，加入方走 tcp） */
   static async send(m: LanMsg): Promise<void> {
     const payload: string = JSON.stringify(m) + '\n';
     try {
-      if (Lan.conn !== null) {
+      if (Lan.conns.length > 0) {
+        for (let i = 0; i < Lan.conns.length; i++) {
+          Lan.conns[i].send({ data: payload }).catch(() => { /* 单个连接失败不影响其它 */ });
+        }
+      } else if (Lan.conn !== null) {
         await Lan.conn.send({ data: payload });
       } else if (Lan.tcp !== null) {
         await Lan.tcp.send({ data: payload });
@@ -327,6 +381,11 @@ export class Lan {
   static closeAll(): void {
     Lan.stopBeacon();
     try {
+      for (let i = 0; i < Lan.conns.length; i++) {
+        try { Lan.conns[i].close(); } catch (e2) { }
+      }
+      Lan.conns = [];
+      Lan.spectators = [];
       if (Lan.conn !== null) {
         Lan.conn.close();
         Lan.conn = null;
