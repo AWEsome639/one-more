@@ -206,6 +206,7 @@ export struct GTicTacToe {
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     // ★ 联机对局：对方的落子 = 本局「AI 的那一步」
     LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
+    LanMatch.setGiveHandler(() => { this.status = TG('对方让先，你先落子'); });
     LanMatch.setHandler((d: string) => {
       const i: number = Number.parseInt(d, 10);
       if (isNaN(i) || this.over || this.finished || this.valAt(i) !== 0) {
@@ -909,6 +910,22 @@ export struct GTicTacToe {
           if (!LanMatch.isActive() || !this.canLanUndo()) { return; }
           Haptics.tap();
           LanMatch.requestUndo();
+        })
+
+      Button(TG('让先'))
+      .visibility(LanMatch.isActive() && this.steps === 0 ? Visibility.Visible : Visibility.None)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+        .fontSize(FontSize.md)
+        .fontColor(this.theme.ink)
+        .backgroundColor(this.theme.surfaceAlt)
+        .borderRadius(Radius.md)
+        .layoutWeight(1)
+        .height(Cell.of(46))
+        .onClick(() => {
+          if (!LanMatch.isActive() || this.steps > 0) { return; }
+          Haptics.tap();
+          LanMatch.sendGive();
+          this.status = TG('已让先，对方先落子');
         })
 
       Button(TG('重开'))

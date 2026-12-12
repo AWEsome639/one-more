@@ -44,6 +44,7 @@ export class LanMatch {
   static emoteLog: string[] = [];
   /** 收到对方「悔棋请求」/「请求结果」时的回调 —— 由游戏注册 */
   private static onUndoReq: () => void = () => {};
+  private static onGive: () => void = () => {};
   private static onUndoResult: (ok: boolean) => void = (_ok: boolean) => {};
   /** 收到对方「重开」时的回调 —— 由页面注册（把棋盘也重置，而不只是换手） */
   private static onRemoteRestart: () => void = () => {};
@@ -66,6 +67,10 @@ export class LanMatch {
   }
 
   /** 注册悔棋相关回调：对方请求 / 对方答复 */
+  static setGiveHandler(cb: () => void): void {
+    LanMatch.onGive = cb;
+  }
+
   static setUndoHandlers(onReq: () => void, onResult: (ok: boolean) => void): void {
     LanMatch.onUndoReq = onReq;
     LanMatch.onUndoResult = onResult;
@@ -206,6 +211,9 @@ export class LanMatch {
       LanMatch.emoteLog.push('r:' + m.d);
       promptAction.showToast({ message: '💬 ' + m.d, duration: 1800 });
       Haptics.tap();
+    } else if (m.t === 'give') {
+      LanMatch.turn = Side.GUEST;
+      LanMatch.onGive();
     } else if (m.t === 'undo_req') {
       LanMatch.onUndoReq();
     } else if (m.t === 'undo_ok') {
@@ -233,6 +241,13 @@ export class LanMatch {
     LanMatch.history = [];
     LanMatch.turn = Side.HOST;
     Lan.send({ t: 'restart', d: '' });
+  }
+
+  /** 让先：把先手让给对方（仅开局前有意义） */
+  static sendGive(): void {
+    if (!LanMatch.active) { return; }
+    Lan.send({ t: 'give', d: '' });
+    LanMatch.turn = Side.GUEST;
   }
 
   /** 悔棋后把回合交还给「那手棋的主人」 */
