@@ -13,7 +13,8 @@ import { Demo } from '../core/Demo';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
-import { LanMatch } from '../core/LanMatch';
+import { LanMatch, Side } from '../core/LanMatch';
+import { promptAction } from '@kit.ArkUI';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { LanRace } from '../core/LanRace';
@@ -69,6 +70,8 @@ export struct GConnectFour {
 
   @State private cells: number[] = [];
   @State private moves: number = 0;
+  /** 联机悔棋：按落子顺序记格号 */
+  private history: number[] = [];
   @State private msg: string = TG('点一列投子');
   @State private over: boolean = false;
   @State private won: boolean = false;
@@ -96,6 +99,7 @@ export struct GConnectFour {
     LanRace.noteStart();
     this.runWhyTest();  // ★ 竞速模式：本局开始计时
     // ★ 联机对局：对方走 AI 那一方 —— 收到列号就当成「电脑的那一步」应用
+    LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
     LanMatch.setHandler((d: string) => {
       const c: number = Number.parseInt(d, 10);
       if (isNaN(c) || this.over) {
@@ -146,6 +150,8 @@ export struct GConnectFour {
     this.clearTimer();
     this.cells = new Array<number>(this.diffTotal * COLS).fill(0);
     this.moves = 0;
+    this.history = [];
+    this.history = [];
     this.over = false;
     this.won = false;
     this.busy = false;
@@ -197,6 +203,47 @@ export struct GConnectFour {
     return false;
   }
 
+  private myColor(): number { return LanMatch.mySide() === Side.HOST ? ME : AI; }
+
+  private canLanUndo(): boolean {
+    if (!LanMatch.isActive() || this.over || this.busy || this.history.length === 0) { return false; }
+    const last: number = this.history[this.history.length - 1];
+    return last >= 0 && this.cells[last] === this.myColor();
+  }
+
+  private askLanUndo(): void {
+    promptAction.showDialog({
+      title: TG('悔棋'),
+      message: TG('对手请求悔棋，同意吗？'),
+      buttons: [{ text: TG('拒绝'), color: '#888888' }, { text: TG('同意'), color: '#2E7D32' }]
+    }).then((res: promptAction.ShowDialogSuccessResponse) => {
+      if (res.index === 1) {
+        this.applyLanUndo();
+        LanMatch.answerUndo(true);
+      } else {
+        LanMatch.answerUndo(false);
+      }
+    }).catch(() => { LanMatch.answerUndo(false); });
+  }
+
+  private applyLanUndo(): void {
+    if (this.history.length === 0) { return; }
+    const idx: number = this.history[this.history.length - 1];
+    const removed: number = this.cells[idx];
+    this.history.splice(this.history.length - 1, 1);
+    const b: number[] = this.cells.slice();
+    if (idx >= 0 && idx < b.length) { b[idx] = 0; }
+    this.cells = b;
+    this.moves = this.history.length;
+    this.over = false;
+    this.won = false;
+    this.winLine = [];
+    const owner: Side = removed === this.myColor() ? LanMatch.mySide()
+      : (LanMatch.mySide() === Side.HOST ? Side.GUEST : Side.HOST);
+    LanMatch.setTurn(owner);
+    this.msg = TG('已同意悔棋，该你落子');
+  }
+
   private place(r: number, c: number, who: number): boolean {
     const b: number[] = this.cells.slice();
     b[this.idx(r, c)] = who;
@@ -204,6 +251,8 @@ export struct GConnectFour {
     const win: boolean = this.isWin(b, r, c, who, line);
     this.cells = b;
     this.moves++;
+    this.history.push(this.idx(r, c));
+    this.history.push(this.idx(r, c));
     if (win) {
       this.winLine = line;
     }
@@ -741,6 +790,21 @@ export struct GConnectFour {
       Text(this.msg)
         .fontSize(FontSize.sm)
         .fontColor(this.over ? (this.won ? Palette.emerald : Palette.rose) : this.theme.inkSoft).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+
+      Button(TG('悔棋'))
+      .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+        .fontSize(FontSize.md)
+        .fontColor(this.theme.ink)
+        .backgroundColor(this.theme.surfaceAlt)
+        .borderRadius(Radius.md)
+        .width('100%')
+        .height(Cell.of(46))
+        .onClick(() => {
+          if (!LanMatch.isActive() || !this.canLanUndo()) { return; }
+          Haptics.tap();
+          LanMatch.requestUndo();
+        })
 
       Button(TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）

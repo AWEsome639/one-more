@@ -937,6 +937,7 @@ export struct GGomoku {
     this.moveGen++;
     if (this.history.length === 0) { return; }
     const idx: number = this.history[this.history.length - 1];
+    const removedColor: number = this.board[idx];
     this.history.splice(this.history.length - 1, 1);
     const b: number[] = this.board.slice();
     if (idx >= 0 && idx < b.length) { b[idx] = EMPTY; }
@@ -944,6 +945,9 @@ export struct GGomoku {
     this.steps = this.history.length;
     this.over = false;
     this.turn = this.myColor();
+    const owner: Side = removedColor === this.myColor() ? LanMatch.mySide()
+      : (LanMatch.mySide() === Side.HOST ? Side.GUEST : Side.HOST);
+    LanMatch.setTurn(owner);
     this.lastMove = this.history.length > 0 ? this.history[this.history.length - 1] : -1;
     Hint.toast(TG('已同意悔棋，该你落子'));
   }

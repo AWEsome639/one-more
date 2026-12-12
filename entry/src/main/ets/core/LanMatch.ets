@@ -235,6 +235,11 @@ export class LanMatch {
     Lan.send({ t: 'restart', d: '' });
   }
 
+  /** 悔棋后把回合交还给「那手棋的主人」 */
+  static setTurn(side: Side): void {
+    LanMatch.turn = side;
+  }
+
   /** 本局走了多少手（大厅/结算可以显示） */
   static moveCount(): number {
     return LanMatch.history.length;
