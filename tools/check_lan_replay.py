@@ -42,6 +42,10 @@ check('LanMatch.replayText()' in ttt, 'TTT 未调用 replayText()')
 check('this.history.push(i)' in ttt, 'TTT 未记录落子历史')
 check(ttt.count('this.history.push(') >= 2, 'TTT 历史只记一侧（本地/远端应各记一次）')
 
+gomoku = read('games/GGomoku.ets')
+check("Button(TG('复盘'))" in gomoku, 'Gomoku 缺复盘按钮')
+check('LanMatch.replayText()' in gomoku, 'Gomoku 未调用 replayText()')
+
 i18n = read('core/GameI18n.ets')
 langs = ['zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']
 for key in ('复盘', '还没有落子'):

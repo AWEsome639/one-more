@@ -411,6 +411,8 @@ export struct GGomoku {
   @State private pop: number = 1;
   @State private aiWhy: string = '';
   @State private popAt: number = -1;   // 哪一手刚落子
+  /** 复盘面板（联机两端历史一致） */
+  @State private replayOn: boolean = false;
 
   /** 0..diffTotal-1（读 @State 建依赖） */
   private rowIdx(): number[] {
@@ -1081,6 +1083,15 @@ export struct GGomoku {
       // ── 棋盘 ──
       // ── 操作 ──
       Row({ space: Space.md }) {
+        Button(TG('复盘'))
+          .fontSize(FontSize.xs)
+          .fontColor(this.theme.ink)
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.md)
+          .layoutWeight(0.9)
+          .height(Cell.of(48))
+          .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
+          .onClick(() => { Haptics.tap(); this.replayOn = !this.replayOn; })
         Button(TG('悔棋'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
@@ -1192,6 +1203,19 @@ export struct GGomoku {
       .backgroundColor(this.theme.isDark ? '#3A2E22' : '#E8C99B')
       .borderRadius(Radius.md)
       .shadow(Shadow.card)
+
+      // ── 复盘（联机）──
+      if (this.replayOn && LanMatch.isActive()) {
+        Text(LanMatch.replayText().length > 0 ? LanMatch.replayText() : TG('还没有落子'))
+          .fontSize(FontSize.xs)
+          .fontColor(this.theme.inkSoft)
+          .maxLines(3)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .width('100%')
+          .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.md)
+      }
 
       // ── 状态 ──
       Text(this.statusText())
