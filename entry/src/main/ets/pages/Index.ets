@@ -667,14 +667,24 @@ build() {
     return I18n.isRTL();
   }
 
+  /** 底部三 tab 图标（豆包 CLI 生成，深蓝灰底 + 白色线性） */
+  private tabIcon(idx: number): Resource {
+    if (idx === 1) { return $r('app.media.tab_stats'); }
+    if (idx === 2) { return $r('app.media.tab_settings'); }
+    return $r('app.media.tab_games');
+  }
+
   @Builder
   barItem(idx: number, icon: string, zh: string, en: string) {
     // ★ 在 Builder 内部取词。⚠️ ArkTS 的 @Builder 里**不能声明局部变量**
     //   （只允许 UI 组件语法）⇒ 只能把判断写成表达式，直接塞进 Text()
     Column({ space: 2 }) {
-      Text(icon)
-        .fontSize(this.current === idx ? FontSize.lg : FontSize.md)
-        .scale({ x: this.current === idx ? 1.15 : 1, y: this.current === idx ? 1.15 : 1 })
+      Image(this.tabIcon(idx))
+        .width(this.current === idx ? 24 : 20)
+        .height(this.current === idx ? 24 : 20)
+        .borderRadius(this.current === idx ? 12 : 10)
+        .objectFit(ImageFit.Cover)
+        .scale({ x: this.current === idx ? 1.1 : 1, y: this.current === idx ? 1.1 : 1 })
         .animation({ duration: Motion.fast, curve: Motion.spring() })
       // ★ 走 this.t() 而不是裸 L() —— 裸 L() 是模块级函数，ArkUI 看不到依赖，
         //   切语言后底部导航不重渲染（这个坑我踩了四次，这是第五次换马甲）
