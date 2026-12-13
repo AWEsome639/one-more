@@ -549,6 +549,19 @@ export struct GAmazons {
           .backgroundColor(Palette.violet).fontColor('#FFFFFF')
           .height(34).layoutWeight(1)
           .onClick(() => { Haptics.tap(); this.hint(); })
+        Button(this.hotSeat ? (TG('双人') + ' ✓') : TG('双人')).fontSize(FontSize.sm)
+          .backgroundColor(this.hotSeat ? Palette.emerald : Skin.surfaceBg(this.theme.surfaceAlt))
+          .fontColor(this.hotSeat ? '#FFFFFF' : Skin.inkColor(this.theme.ink))
+          .height(34).layoutWeight(1)
+          .onClick(() => {
+            Haptics.tap();
+            this.hotSeat = !this.hotSeat;
+            this.cancelAi();
+            this.msg = this.hotSeat ? TG('双人：轮流走') : (TG('人机：你执白'));
+            this.tick++;
+            this.draw();
+            if (!this.hotSeat) { this.scheduleAi(); }
+          })
         Button(TG('取消')).fontSize(FontSize.sm)
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(Skin.inkColor(this.theme.ink))
