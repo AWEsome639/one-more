@@ -615,12 +615,31 @@ build() {
    *   ⇒ 查不到 ⇒ **退英文**（阿语/俄语下「Streak 5 days」）。
    *   ⇒ 取词函数的返回值只能「显示」，不能再当入参（判据 1801）。
    */
-  @Builder
+    /** 统计页图标（豆包生图）：已知 emoji 一律换位图 */
+  private hasArt(icon: string): boolean {
+    return icon === '🔥' || icon === '📅' || icon === '⭐' || icon === '🏆' || icon === '🎯';
+  }
+
+  private chipArt(icon: string): Resource {
+    if (icon === '🔥') { return $r('app.media.ui_flame'); }
+    if (icon === '📅') { return $r('app.media.ui_calendar'); }
+    if (icon === '🏆') { return $r('app.media.ui_trophy'); }
+    if (icon === '⭐') { return $r('app.media.ui_star'); }
+    if (icon === '🎯') { return $r('app.media.ui_target'); }
+    return $r('app.media.ui_medal');
+  }
+
+@Builder
   chip(icon: string, zh: string, en: string, n: number, accent: string,
        f1?: string, f2?: string, f5?: string) {
     Row({ space: Space.xs }) {
-      Text(icon)
-        .fontSize(FontSize.xs)
+      if (this.hasArt(icon)) {
+        Image(this.chipArt(icon))
+          .width(16).height(16).borderRadius(8).objectFit(ImageFit.Cover)
+      } else {
+        Text(icon)
+          .fontSize(FontSize.xs)
+      }
       Text(this.tn(zh, en, n, f1, f2, f5))
         .fontSize(FontSize.xxs)
         .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
@@ -663,8 +682,13 @@ build() {
       // 上行：小图标 + 名字（大字留给下面的数值，免得「12小时5分」被截断）
       Row({ space: Space.xs }) {
         Stack() {
-          Text(icon)
-            .fontSize(FontSize.sm)
+          if (this.hasArt(icon)) {
+            Image(this.chipArt(icon))
+              .width('100%').height('100%').objectFit(ImageFit.Cover).borderRadius(Radius.xs)
+          } else {
+            Text(icon)
+              .fontSize(FontSize.sm)
+          }
         }
         .width(ICON_SM)
         .height(ICON_SM)

@@ -34,6 +34,14 @@ for glyph in ("Text('⌕')", "Text(this.dark ? '🌙' : '☀️')"):
     if glyph in games:
         fails.append('首页又用回了字形：%s' % glyph)
 
+stats = io.open(os.path.join(ETS, 'components', 'StatsTab.ets'), encoding='utf-8').read()
+for res, label in (('ui_flame', '连胜'), ('ui_calendar', '今日'), ('ui_target', '开局'),
+                   ('ui_trophy', '通关'), ('ui_star', '收藏')):
+    if ('app.media.%s' % res) not in stats:
+        fails.append('StatsTab 未引用 %s（%s 图标）' % (res, label))
+    if not os.path.exists(os.path.join(MEDIA, res + '.png')):
+        fails.append('缺资源 %s.png' % res)
+
 banned = ["Text(this.fav ? '⭐' : '☆')", "Text('?')", "Text('↻')"]
 for b in banned:
     if b in host:
