@@ -49,7 +49,7 @@ if 'app.media.ui_lock' not in stats:
 if not os.path.exists(os.path.join(MEDIA, 'ui_lock.png')):
     fails.append('缺资源 ui_lock.png')
 
-for glyph in ("? a[1] : '🔒'", "TG('🏅 成就')"):
+for glyph in ("? a[1] : '🔒'", "Text(TG('🏅 成就'))"):
     if glyph in stats:
         fails.append('成就墙又用回了字形：%s' % glyph)
 
