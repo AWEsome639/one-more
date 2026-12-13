@@ -45,11 +45,11 @@ jobs:
       - name: Verify no secrets committed
         run: |
           echo "::group::Secret scan"
-          # DevEco 把签名口令存在 build-profile.json5 里，形式是 "0000001B<hex>"（本地密钥材料加密后的密文，
-          # 离开本机 keystore 无法复用）⇒ 这类不算明文泄漏，只拦非该格式的口令。
+          # DevEco 把签名口令存在 build-profile.json5 里，形式是 "0000001B<hex>" 或 "0000003A<hex>"
+          # （本地密钥材料加密后的密文，离开本机 keystore 无法复用）⇒ 这类不算明文泄漏，只拦非该格式的口令。
           bad=$(grep -rhoE '"(storePassword|keyPassword)"[[:space:]]*:[[:space:]]*"[^"]*"' \
                   --include="*.json5" --include="*.json" . 2>/dev/null \
-                | grep -vE ':[[:space:]]*"0000001B[0-9A-Fa-f]{16,}"' || true)
+                | grep -vE ':[[:space:]]*"000000(1B|3A)[0-9A-Fa-f]{16,}"' || true)
           if [ -n "$bad" ]; then
             echo "❌ plaintext signing credentials found:"
             echo "$bad" | sed -E 's/(:[[:space:]]*")[^"]*"/\1<redacted>"/'
