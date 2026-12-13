@@ -23871,6 +23871,68 @@ export const HOW_TO: Record<string, HowTo> = {
     id: ['24 poin; 15 buah masing-masing. Putih bergerak menuju poin 0, hitam menuju 23', 'Lempar dua dadu dan gerakkan satu langkah per dadu; ganda memberikan empat gerakan; satu buah lawan di target dikirim ke bar', 'Semua 15 buah harus berada di papan rumah Anda sebelum melepas; yang pertama melepas semua menang'],
   },
 
+  'amazons': {
+    zh: [
+      '10×10 棋盘，每方两枚「亚马逊」；走法同国际象棋皇后，横竖斜任意距离，不能穿过棋子或箭',
+      '每回合两步：先走一枚亚马逊到空格，再从落点射一支箭到空格；箭落下的格子永久阻塞',
+      '没有合法走法的一方判负（不存在和棋）；先手是白方',
+    ],
+    en: [
+      '10×10 board, each side has two \'Amazons\'; moves like a chess queen, any distance horizontally, vertically, or diagonally, cannot pass through pieces or arrows.',
+      'Each turn has two steps: first move one Amazon to an empty square, then shoot an arrow from that landing square to an empty square; the arrow\'s landing square is permanently blocked.',
+      'The player with no legal move loses (no draws); the first player is White.',
+    ],
+    ko: [
+      '10×10 보드, 각 진영에 \'아마존\' 두 개; 체스 퀸처럼 상하좌우·대각선으로 원하는 거리만큼 이동, 말이나 화살을 통과할 수 없음.',
+      '각 턴은 두 단계: 먼저 아마존 하나를 빈 칸으로 이동, 그 도착점에서 빈 칸으로 화살 한 발을 쏨; 화살이 떨어진 칸은 영구히 막힘.',
+      '합법적인 수가 없는 쪽이 패배(무승부 없음); 선수는 백색.',
+    ],
+    es: [
+      'Tablero de 10×10, cada bando tiene dos \'amazonas\'; se mueven como la reina de ajedrez, en horizontal, vertical o diagonal cualquier distancia, sin saltar piezas ni flechas.',
+      'Cada turno tiene dos pasos: primero mueve una amazona a una casilla vacía, luego dispara una flecha desde esa casilla a una vacía; la casilla donde cae la flecha queda bloqueada permanentemente.',
+      'El jugador sin movimientos legales pierde (no hay empates); el primer jugador es el blanco.',
+    ],
+    fr: [
+      'Plateau 10×10, chaque camp a deux « Amazones » ; déplacement comme la dame aux échecs, horizontal, vertical ou diagonal sur n\'importe quelle distance, sans traverser pièces ni flèches.',
+      'Chaque tour comporte deux étapes : d\'abord déplacer une Amazone vers une case vide, puis tirer une flèche depuis cette case vers une case vide ; la case où tombe la flèche est bloquée définitivement.',
+      'Le joueur sans coup légal perd (pas de nul) ; le premier joueur est les Blancs.',
+    ],
+    de: [
+      '10×10-Brett, jede Seite hat zwei „Amazonen“; Zug wie die Dame im Schach, horizontal, vertikal oder diagonal beliebig weit, ohne über Figuren oder Pfeile zu springen.',
+      'Jeder Zug hat zwei Schritte: erst eine Amazone auf ein leeres Feld ziehen, dann von diesem Feld einen Pfeil auf ein leeres Feld schießen; das Zielfeld des Pfeils ist dauerhaft blockiert.',
+      'Der Spieler ohne legalen Zug verliert (kein Remis); der Anziehende ist Weiß.',
+    ],
+    pt: [
+      'Tabuleiro 10×10, cada lado tem duas \'amazonas\'; movem-se como a dama no xadrez, horizontal, vertical ou diagonal em qualquer distância, sem atravessar peças ou flechas.',
+      'Cada turno tem dois passos: primeiro mova uma amazona para uma casa vazia, depois atire uma flecha dessa casa para uma vazia; a casa onde a flecha cai fica permanentemente bloqueada.',
+      'O jogador sem movimento legal perde (não há empates); o primeiro jogador é o branco.',
+    ],
+    it: [
+      'Scacchiera 10×10, ogni lato ha due \'Amazzoni\'; si muovono come la regina negli scacchi, orizzontale, verticale o diagonale per qualsiasi distanza, senza attraversare pezzi o frecce.',
+      'Ogni turno ha due passi: prima muovi un\'Amazzone su una casella vuota, poi scocca una freccia da quella casella verso una vuota; la casella dove cade la freccia è bloccata permanentemente.',
+      'Il giocatore senza mosse legali perde (non ci sono patte); il primo giocatore è il Bianco.',
+    ],
+    ar: [
+      'لوحة 10×10، لكل جانب \'أمازونتان\'؛ تتحركان مثل الوزير في الشطرنج، أفقياً أو عمودياً أو قطرياً لأي مسافة، دون عبور القطع أو السهام.',
+      'كل دور خطوتان: أولاً حرّك أمازونة إلى مربع فارغ، ثم أطلق سهماً من ذلك المربع إلى مربع فارغ؛ المربع الذي يسقط فيه السهم يُحجب نهائياً.',
+      'اللاعب الذي لا يملك نقلة قانونية يخسر (لا تعادل)؛ اللاعب الأول هو الأبيض.',
+    ],
+    tr: [
+      '10×10 tahta, her tarafta iki \'Amazon\' vardır; satrançtaki vezir gibi hareket eder, yatay, dikey veya çapraz her mesafede, taşların veya okların üzerinden geçemez.',
+      'Her tur iki adımdır: önce bir Amazon\'u boş bir kareye taşı, sonra o kareden boş bir kareye ok at; okun düştüğü kare kalıcı olarak kapanır.',
+      'Yasal hamlesi olmayan oyuncu kaybeder (beraberlik yoktur); ilk oynayan Beyaz\'dır.',
+    ],
+    nl: [
+      '10×10-bord, elke kant heeft twee \'Amazones\'; bewegen als de dame in schaken, horizontaal, verticaal of diagonaal elke afstand, zonder over stukken of pijlen te gaan.',
+      'Elke beurt heeft twee stappen: verplaats eerst een Amazone naar een leeg veld, schiet dan vanaf dat veld een pijl naar een leeg veld; het veld waar de pijl landt is permanent geblokkeerd.',
+      'De speler zonder legale zet verliest (geen remise); de eerste speler is wit.',
+    ],
+    pl: [
+      'Plansza 10×10, każda strona ma dwie \'Amazonki\'; poruszają się jak hetman w szachach, poziomo, pionowo lub ukośnie na dowolną odległość, nie mogą przeskakiwać przez figury ani strzały.',
+      'Każda tura ma dwa kroki: najpierw przesuń jedną Amazonkę na puste pole, potem wystrzel strzałę z tego pola na puste; pole, na które spadnie strzała, jest trwale zablokowane.',
+      'Gracz bez legalnego ruchu przegrywa (nie ma remisów); pierwszym graczem są białe.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

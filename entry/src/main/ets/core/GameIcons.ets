@@ -1,8 +1,7 @@
 /**
  * 游戏图标资源表（自动生成，勿手改）
  *
- * 生成：`python tools/gen_game_icons.py`；数据源 GameRegistry 的 id + media/gico_<id>.png。
- * 用途：把「游戏图标 emoji」换成真实位图；没有图时返回 undefined，调用方退回 emoji。
+ * 数据源 GameRegistry 的 id + media/gico_<id>.png。
  */
 export class GameIcons {
   static res(id: string): Resource | undefined {
@@ -401,6 +400,7 @@ export class GameIcons {
       case 'visual_statistical_learning': return $r('app.media.gico_visual_statistical_learning');
       case 'wireframe_3d_rotation': return $r('app.media.gico_wireframe_3d_rotation');
       case 'backgammon': return $r('app.media.gico_backgammon');
+      case 'amazons': return $r('app.media.gico_amazons');
       default: return undefined;
     }
   }

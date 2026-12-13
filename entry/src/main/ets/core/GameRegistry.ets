@@ -453,6 +453,7 @@ export const GAMES: GameMeta[] = [
   { id: 'wireframe_3d_rotation', name: '线框旋转', tagline: '判断 3D 旋转', category: GameCategory.SPATIAL, icon: '📐', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['brainy', 'hard', 'long', 'pausable', 'ps_maze', 'space', 'tap', 'untimed'], enName: 'Wireframe 3D Rotation', enTagline: 'Picture the object in your head and rotate it' },
   { id: 'backgammon', name: '西洋双陆', tagline: '掷骰走子，先走完 15 子', category: GameCategory.BOARD, icon: '🎲', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 20, tags: ['classic', 'board', '2p', 'dice', 'strategy'], enName: 'Backgammon', enTagline: 'Roll, move, bear off all fifteen' },
 
+  { id: 'amazons', name: '亚马逊棋', tagline: '两后走子，射箭封路', category: GameCategory.BOARD, icon: '🏹', color: Palette.violet, difficulty: Difficulty.HARD, baseXp: 22, tags: ['hard', 'strategy', 'board', '2p', 'abstract', 'turn', 'tap', 'ai', 'ps_board'], enName: 'Amazons', enTagline: 'Move, shoot, wall them in' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */

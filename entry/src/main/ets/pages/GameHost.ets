@@ -298,6 +298,7 @@ import { GPathIntersect } from '../games/GPathIntersect';
 import { GPathRecall } from '../games/GPathRecall';
 import { GPatternSequenceDraw } from '../games/GPatternSequenceDraw';
 import { GPegSolitaire } from '../games/GPegSolitaire';
+import { GAmazons } from '../games/GAmazons';
 import { GPercentagePeak } from '../games/GPercentagePeak';
 import { GPercentageShopping } from '../games/GPercentageShopping';
 import { GPeripheralFocus } from '../games/GPeripheralFocus';
@@ -3003,6 +3004,8 @@ struct GameHost {
             } else {
               GPatternSequenceDraw({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'amazons') {
+            GAmazons({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'peg_solitaire') {
             if (this.diffTick % 2 === 0) {
               GPegSolitaire({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })

@@ -1,0 +1,564 @@
+/**
+ * 亚马逊棋 / Amazons —— 10×10，四后走子再射箭（第 395 款）
+ *
+ * 规则（Walter Zamkauskas, 1988）：
+ *  · 10×10 棋盘，每方两枚「亚马逊」（走法同国际象棋皇后：横/竖/斜，任意距离，不能穿过棋子或箭）；
+ *  · 每回合两步：先把**一枚亚马逊**走到空格，再从**落点**沿八方向射一支箭到空格；
+ *    箭落下的格子从此永久阻塞（双方都不能通过或落脚）；
+ *  · 没有任何合法走法的一方判负（棋盘被箭封死），不存在和棋；
+ *  · 先手 = 白（先行动）。
+ *
+ * AI（不做弊、不送子）：一步搜索 —— 枚举自己的走法 × 箭位，评估
+ *   「自身活动步数 − 对手活动步数」，再按「靠近中心」打破平手；受时间限制做采样。
+ *
+ * 自测：AMZTEST（初始/合法走/非法走/箭阻挡/封死判负/确定性）、AMZWHYTEST（讲解文案）。
+ */
+
+import { FontSize, Space, Radius, Palette, Theme, Accent } from '../core/Design';
+import { Bp } from '../core/Bp';
+import { Haptics } from '../core/Haptics';
+import { TG } from '../core/GameI18n';
+import { GameResult } from '../core/GameRegistry';
+import { GameDiff } from '../core/GameDiff';
+import { Skin } from '../core/Skin';
+import { LanMatch, Side } from '../core/LanMatch';
+import { LanRace } from '../core/LanRace';
+
+const N: number = 10;
+const EMPTY: number = 0;
+const BLOCK: number = -1;
+const W: number = 1;
+const B: number = 2;
+
+@Component
+export struct GAmazons {
+  @StorageProp('lang') langCode: string = 'zh';
+  @Prop theme: Theme = Theme.light();
+  @Prop @Watch('onRestart') restartToken: number = 0;
+  onFinish: (r: GameResult) => void = () => {};
+
+  @State private cells: number[] = [];
+  @State private turn: number = W;
+  @State private over: boolean = false;
+  @State private msg: string = '';
+  @State private phase: number = 0;      // 0 选子 / 1 选落点 / 2 射箭
+  @State private sel: number = -1;
+  @State private land: number = -1;
+  @State private movesOut: number[] = [];
+  @State private hintFrom: number = -1;
+  @State private hotSeat: boolean = false;
+
+  private cs: number = 32;
+  private canvasW: number = 320;
+  private ctx: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
+  private ready: boolean = false;
+  private aiTimer: number = -1;
+  private testing: boolean = false;
+  private startedAt: number = 0;
+  private tick: number = 0;
+
+  aboutToAppear(): void {
+    LanRace.noteStart();
+    this.fit();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
+    this.reset();
+    this.startedAt = Date.now();
+    if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
+    this.runSelfTest();
+    this.runWhyTest();
+  }
+
+  onRestart(): void {
+    this.cancelAi();
+    this.reset();
+    this.startedAt = Date.now();
+  }
+
+  aboutToDisappear(): void { this.cancelAi(); }
+
+  private cancelAi(): void {
+    if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
+  }
+
+  private fit(): void {
+    this.cs = Math.max(22, Math.floor(Math.min(Bp.width - 40, Bp.height * 0.52) / N));
+    this.canvasW = this.cs * N;
+  }
+
+  // ───────── 规则（数据层，自测直接调用）─────────
+
+  private initCells(): number[] {
+    const c: number[] = [];
+    for (let i = 0; i < N * N; i++) { c.push(EMPTY); }
+    // 白：(row9,col3) 与 (row6,col0)；黑：(row0,col3) 与 (row3,col0)
+    c[9 * N + 3] = W;
+    c[6 * N + 0] = W;
+    c[0 * N + 3] = B;
+    c[3 * N + 0] = B;
+    return c;
+  }
+
+  private onBoard(i: number): boolean { return i >= 0 && i < N * N; }
+
+  private rowOf(i: number): number { return Math.floor(i / N); }
+  private colOf(i: number): number { return i % N; }
+
+  /** 皇后步可达的落点列表（不穿子/箭） */
+  private queenMoves(c: number[], from: number): number[] {
+    const out: number[] = [];
+    const dirs: number[] = [-N, N, -1, 1, -N - 1, -N + 1, N - 1, N + 1];
+    const r0: number = this.rowOf(from);
+    const c0: number = this.colOf(from);
+    for (let k = 0; k < dirs.length; k++) {
+      const d: number = dirs[k];
+      let cur: number = from + d;
+      while (this.onBoard(cur)) {
+        const rr: number = this.rowOf(cur);
+        const cc: number = this.colOf(cur);
+        const dr: number = Math.abs(rr - r0);
+        const dc: number = Math.abs(cc - c0);
+        // 横向与纵向之外的斜线，要保证行列差相等
+        if (d === -1 || d === 1) {
+          if (rr !== r0) { break; }
+        } else if (d === -N || d === N) {
+          if (cc !== c0) { break; }
+        } else if (dr !== dc) {
+          break;
+        }
+        if (c[cur] !== EMPTY) { break; }
+        out.push(cur);
+        cur = cur + d;
+      }
+    }
+    return out;
+  }
+
+  private legalQueenMove(c: number[], from: number, to: number): boolean {
+    const mv: number[] = this.queenMoves(c, from);
+    for (let i = 0; i < mv.length; i++) { if (mv[i] === to) { return true; } }
+    return false;
+  }
+
+  /** 某一方的全部走法（只算走子，不含箭位），用于 AI 与判负 */
+  private allMovesFor(c: number[], side: number): number[] {
+    const out: number[] = [];
+    for (let i = 0; i < c.length; i++) {
+      if (c[i] !== side) { continue; }
+      const mv: number[] = this.queenMoves(c, i);
+      for (let k = 0; k < mv.length; k++) { out.push(i * 100 + mv[k]); }
+    }
+    return out;
+  }
+
+  /** 落子（走亚马逊）——纯数据 */
+  private applyMove(c: number[], from: number, to: number): boolean {
+    if (c[from] !== W && c[from] !== B) { return false; }
+    if (!this.legalQueenMove(c, from, to)) { return false; }
+    c[to] = c[from];
+    c[from] = EMPTY;
+    return true;
+  }
+
+  /** 射箭——纯数据 */
+  private applyArrow(c: number[], from: number, to: number): boolean {
+    // 箭从「亚马逊落点」射出，起点必然有己方棋子 ⇒ 只要求目标为空
+    if (!this.onBoard(from) || !this.onBoard(to)) { return false; }
+    if (c[to] !== EMPTY) { return false; }
+    const mv: number[] = this.queenMoves(c, from);
+    let ok: boolean = false;
+    for (let i = 0; i < mv.length; i++) { if (mv[i] === to) { ok = true; break; } }
+    if (!ok) { return false; }
+    c[to] = BLOCK;
+    return true;
+  }
+
+  private remainingFor(c: number[], side: number): number {
+    const mv: number[] = this.allMovesFor(c, side);
+    return mv.length;
+  }
+
+  // ───────── UI 流程 ─────────
+
+  private reset(): void {
+    this.cells = this.initCells();
+    this.turn = W;
+    this.over = false;
+    this.phase = 0;
+    this.sel = -1;
+    this.land = -1;
+    this.movesOut = [];
+    this.hintFrom = -1;
+    this.msg = TG('白方先走：点自己的亚马逊');
+    this.tick++;
+    this.draw();
+  }
+
+  private mySideNum(): number { return LanMatch.mySide() === Side.HOST ? W : B; }
+
+  private canAct(): boolean {
+    if (this.over) { return false; }
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.hotSeat || this.turn === W;
+  }
+
+  private tapCell(i: number): void {
+    if (!this.onBoard(i) || this.over) { return; }
+    if (this.phase === 0) {
+      if (this.cells[i] !== this.turn) { return; }
+      if (!this.canAct()) { return; }
+      this.sel = i;
+      this.movesOut = this.queenMoves(this.cells, i);
+      if (this.movesOut.length === 0) { this.msg = TG('它被堵死了，换一枚'); return; }
+      this.phase = 1;
+      this.msg = TG('点一个落点');
+      Haptics.tap();
+      this.tick++;
+      this.draw();
+      return;
+    }
+    if (this.phase === 1) {
+      if (!this.canAct()) { return; }
+      if (!this.legalQueenMove(this.cells, this.sel, i)) { return; }
+      this.land = i;
+      this.movesOut = this.queenMoves(this.cells, i);
+      this.phase = 2;
+      this.msg = TG('点一个地方射箭，封住它');
+      Haptics.tap();
+      this.tick++;
+      this.draw();
+      return;
+    }
+    // phase 2: 射箭
+    if (!this.canAct()) { return; }
+    const c: number[] = this.cells.slice();
+    // 先把亚马逊移过去，再射箭（箭从落点出发）
+    if (!this.applyMove(c, this.sel, this.land)) { return; }
+    if (!this.applyArrow(c, this.land, i)) { return; }
+    if (LanMatch.isActive()) { LanMatch.record('m' + String(this.sel) + '-' + String(this.land) + '-' + String(i)); }
+    this.cells = c;
+    this.phase = 0;
+    this.sel = -1;
+    this.land = -1;
+    this.movesOut = [];
+    this.hintFrom = -1;
+    Haptics.tap();
+    this.turn = this.turn === W ? B : W;
+    this.afterTurn();
+  }
+
+  private afterTurn(): void {
+    const opp: number = this.turn;
+    const mv: number = this.remainingFor(this.cells, opp);
+    if (mv === 0) {
+      const winner: number = opp === W ? B : W;
+      this.finish(winner);
+      return;
+    }
+    this.msg = (this.turn === W ? TG('白方') : TG('黑方')) + TG('走子');
+    this.tick++;
+    this.draw();
+    this.scheduleAi();
+  }
+
+  private finish(winner: number): void {
+    this.over = true;
+    const iWon: boolean = LanMatch.isActive() ? winner === this.mySideNum() : winner === W;
+    this.msg = (winner === W ? TG('白方') : TG('黑方')) + TG('胜：对手无处可走');
+    this.tick++;
+    this.draw();
+    if (this.testing) { return; }
+    const res: GameResult = {
+      gameId: 'amazons', solved: iWon,
+      score: iWon ? 700 : 200,
+      durationMs: Date.now() - this.startedAt
+    };
+    LanRace.noteDone();
+    this.onFinish(res);
+  }
+
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 6) { return; }
+    if (!this.applyRemoteData(d)) { return; }
+    this.tick++;
+    this.draw();
+    const opp: number = this.turn;
+    if (this.remainingFor(this.cells, opp) === 0) { this.finish(opp === W ? B : W); }
+  }
+
+  /** 纯数据：把对手的一步应用到棋盘上 */
+  private applyRemoteData(d: string): boolean {
+    if (d.charAt(0) !== 'm') { return false; }
+    const parts: string[] = d.substring(1).split('-');
+    if (parts.length !== 3) { return false; }
+    const a: number = Number.parseInt(parts[0], 10);
+    const t: number = Number.parseInt(parts[1], 10);
+    const r: number = Number.parseInt(parts[2], 10);
+    const c: number[] = this.cells.slice();
+    if (!this.applyMove(c, a, t)) { return false; }
+    if (!this.applyArrow(c, t, r)) { return false; }
+    this.cells = c;
+    this.turn = this.turn === W ? B : W;
+    this.phase = 0;
+    this.sel = -1;
+    this.land = -1;
+    this.movesOut = [];
+    this.msg = (this.turn === W ? TG('白方') : TG('黑方')) + TG('走子');
+    return true;
+  }
+
+  // ───────── AI / 提示 / 讲解 ─────────
+
+  /** 一步评估：自身活动步数 − 对手活动步数，平手看中心距离 */
+  private scoreAfter(c0: number[], side: number, a: number, t: number, r: number): number {
+    const c: number[] = c0.slice();
+    if (!this.applyMove(c, a, t)) { return -9999; }
+    if (!this.applyArrow(c, t, r)) { return -9999; }
+    const me: number = this.remainingFor(c, side);
+    const opp: number = this.remainingFor(c, side === W ? B : W);
+    const centerDist: number = Math.abs(this.rowOf(t) - 4.5) + Math.abs(this.colOf(t) - 4.5);
+    return (me - opp) * 10 - centerDist;
+  }
+
+  /** 返回 [from, to, arrow]；找不到返回空 */
+  private bestMove(): number[] {
+    const side: number = this.turn;
+    const mine: number[] = this.allMovesFor(this.cells, side);
+    if (mine.length === 0) { return []; }
+    const stride: number = mine.length > 120 ? Math.ceil(mine.length / 120) : 1;
+    let best: number[] = [];
+    let bestScore: number = -1e9;
+    for (let i = 0; i < mine.length; i = i + stride) {
+      const a: number = Math.floor(mine[i] / 100);
+      const t: number = mine[i] % 100;
+      const c1: number[] = this.cells.slice();
+      if (!this.applyMove(c1, a, t)) { continue; }
+      // 箭位：8 方向各取最近 1~3 个空格
+      const dirs: number[] = [-N, N, -1, 1, -N - 1, -N + 1, N - 1, N + 1];
+      const r0: number = this.rowOf(t);
+      const c0: number = this.colOf(t);
+      for (let k = 0; k < dirs.length; k++) {
+        let cur: number = t + dirs[k];
+        let step: number = 1;
+        while (this.onBoard(cur) && step <= 3) {
+          const rr: number = this.rowOf(cur);
+          const cc: number = this.colOf(cur);
+          const dr: number = Math.abs(rr - r0);
+          const dc: number = Math.abs(cc - c0);
+          const d: number = dirs[k];
+          if (d === -1 || d === 1) { if (rr !== r0) { break; } }
+          else if (d === -N || d === N) { if (cc !== c0) { break; } }
+          else if (dr !== dc) { break; }
+          if (c1[cur] !== EMPTY) { break; }
+          const sc: number = this.scoreAfter(this.cells, side, a, t, cur);
+          if (sc > bestScore) { bestScore = sc; best = [a, t, cur]; }
+          cur = cur + dirs[k];
+          step++;
+        }
+      }
+    }
+    return best;
+  }
+
+  private hint(): void {
+    if (this.over || !this.canAct()) { return; }
+    const mv: number[] = this.bestMove();
+    if (mv.length < 3) { return; }
+    this.hintFrom = mv[0];
+    this.msg = TG('建议：') + TG('这一步扩大自己的活动空间');
+    this.tick++;
+    this.draw();
+  }
+
+  private scheduleAi(): void {
+    if (this.testing || this.over || this.hotSeat || LanMatch.isActive()) { return; }
+    if (this.turn !== B) { return; }
+    this.cancelAi();
+    this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiPlay(); }, 360);
+  }
+
+  private aiPlay(): void {
+    if (this.over || this.turn !== B) { return; }
+    const mv: number[] = this.bestMove();
+    if (mv.length < 3) { this.finish(W); return; }
+    const c: number[] = this.cells.slice();
+    if (!this.applyMove(c, mv[0], mv[1])) { return; }
+    if (!this.applyArrow(c, mv[1], mv[2])) { return; }
+    this.cells = c;
+    this.turn = W;
+    this.tick++;
+    this.draw();
+    this.afterTurn();
+  }
+
+  private whyText(code: number): string {
+    if (code === 1) { return TG('这一步扩大自己的活动空间'); }
+    if (code === 2) { return TG('这一步封住对手的路'); }
+    if (code === 3) { return TG('这一手靠近中心'); }
+    return TG('没有更好的选择');
+  }
+
+  private runWhyTest(): void {
+    const a: boolean = this.whyText(1) === TG('这一步扩大自己的活动空间');
+    const b: boolean = this.whyText(2) === TG('这一步封住对手的路');
+    const c: boolean = this.whyText(3) === TG('这一手靠近中心');
+    console.info('AMZWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+  }
+
+  private runSelfTest(): void {
+    this.testing = true;
+    const saved: number[] = this.cells;
+    const savedTurn: number = this.turn;
+
+    // 1) 初始：4 枚亚马逊、无箭
+    const c0: number[] = this.initCells();
+    let wN: number = 0; let bN: number = 0;
+    for (let i = 0; i < c0.length; i++) {
+      if (c0[i] === W) { wN++; } else if (c0[i] === B) { bN++; }
+    }
+    const t1: boolean = wN === 2 && bN === 2;
+
+    // 2) 合法走 + 非法走
+    const t2: boolean = this.legalQueenMove(c0, 9 * N + 3, 9 * N + 7)
+      && !this.legalQueenMove(c0, 9 * N + 3, 9 * N + 3)     // 原地不动
+      && !this.legalQueenMove(c0, 0 * N + 3, 9 * N + 3);    // 目标被占
+
+    // 3) 走子 + 射箭后：原格空、箭格阻塞、活动数变化
+    const c1: number[] = c0.slice();
+    const mok: boolean = this.applyMove(c1, 9 * N + 3, 6 * N + 3);
+    const aok: boolean = this.applyArrow(c1, 6 * N + 3, 3 * N + 3);
+    const t3: boolean = mok && aok && c1[9 * N + 3] === EMPTY && c1[3 * N + 3] === BLOCK;
+
+    // 4) 箭格不可穿越：被箭挡住后不能越过去
+    const t4: boolean = !this.legalQueenMove(c1, 6 * N + 3, 0 * N + 3);
+
+    // 5) 封死判负：黑方只剩一枚且八方向全被箭堵死
+    const dead: number[] = [];
+    for (let i = 0; i < N * N; i++) { dead.push(EMPTY); }
+    dead[0] = B;
+    dead[1] = BLOCK; dead[N] = BLOCK; dead[N + 1] = BLOCK;
+    const t5: boolean = this.remainingFor(dead, B) === 0;
+
+    // 6) 确定性：同一串操作两次结果一致
+    const r1: number[] = this.initCells();
+    const r2: number[] = this.initCells();
+    this.applyMove(r1, 9 * N + 3, 6 * N + 3); this.applyArrow(r1, 6 * N + 3, 3 * N + 3);
+    this.applyMove(r2, 9 * N + 3, 6 * N + 3); this.applyArrow(r2, 6 * N + 3, 3 * N + 3);
+    let same: boolean = true;
+    for (let i = 0; i < r1.length; i++) { if (r1[i] !== r2[i]) { same = false; break; } }
+    const t6: boolean = same;
+
+    this.cells = saved;
+    this.turn = savedTurn;
+    this.testing = false;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6;
+    console.info('AMZTEST self=' + (all ? 'PASS' : 'FAIL')
+      + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
+      + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6));
+  }
+
+  // ───────── 绘制 ─────────
+
+  private draw(): void {
+    if (!this.ready) { return; }
+    const w: number = this.canvasW;
+    this.ctx.clearRect(0, 0, w, w);
+    const light: string = Skin.def().boardLight;
+    const dark: string = Skin.def().boardDark;
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const x: number = c * this.cs;
+        const y: number = r * this.cs;
+        this.ctx.fillStyle = ((r + c) % 2 === 0) ? light : dark;
+        this.ctx.fillRect(x, y, this.cs, this.cs);
+        const idx: number = r * N + c;
+        const v: number = this.cells[idx];
+        const cx: number = x + this.cs / 2;
+        const cy: number = y + this.cs / 2;
+        if (v === BLOCK) {
+          this.ctx.beginPath();
+          this.ctx.moveTo(cx - this.cs * 0.18, cy - this.cs * 0.18);
+          this.ctx.lineTo(cx + this.cs * 0.18, cy + this.cs * 0.18);
+          this.ctx.moveTo(cx + this.cs * 0.18, cy - this.cs * 0.18);
+          this.ctx.lineTo(cx - this.cs * 0.18, cy + this.cs * 0.18);
+          this.ctx.lineWidth = 3;
+          this.ctx.strokeStyle = Skin.def().boardLine;
+          this.ctx.stroke();
+        } else if (v === W || v === B) {
+          this.ctx.beginPath();
+          this.ctx.arc(cx, cy, this.cs * 0.36, 0, Math.PI * 2);
+          this.ctx.fillStyle = v === W ? Skin.def().pieceWhite : Skin.def().pieceBlack;
+          this.ctx.fill();
+          this.ctx.lineWidth = 2;
+          this.ctx.strokeStyle = v === W ? '#2B2B2B' : '#D8D8D8';
+          this.ctx.stroke();
+          if (idx === this.sel || idx === this.hintFrom) {
+            this.ctx.beginPath();
+            this.ctx.arc(cx, cy, this.cs * 0.45, 0, Math.PI * 2);
+            this.ctx.lineWidth = 3;
+            this.ctx.strokeStyle = Palette.violet;
+            this.ctx.stroke();
+          }
+        }
+        // 可用落点提示
+        if (this.phase > 0) {
+          for (let k = 0; k < this.movesOut.length; k++) {
+            if (this.movesOut[k] === idx) {
+              this.ctx.beginPath();
+              this.ctx.arc(cx, cy, this.cs * 0.12, 0, Math.PI * 2);
+              this.ctx.fillStyle = Palette.violet;
+              this.ctx.fill();
+            }
+          }
+        }
+      }
+    }
+  }
+
+  build() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.sm }) {
+        Text(TG('亚马逊棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
+          .fontColor(Skin.inkColor(this.theme.ink)).layoutWeight(1)
+        Text(this.phase === 0 ? TG('走子') : (this.phase === 1 ? TG('落点') : TG('射箭')))
+          .fontSize(FontSize.sm).fontColor(Palette.violet)
+      }
+      .width('100%')
+
+      Text(this.msg).fontSize(FontSize.sm)
+        .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+        .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+
+      Canvas(this.ctx)
+        .width(this.canvasW).height(this.canvasW)
+        .borderRadius(Radius.sm)
+        .onReady(() => { this.ready = true; this.draw(); })
+        .onClick((e: ClickEvent) => {
+          const col: number = Math.floor(e.x / this.cs);
+          const row: number = Math.floor(e.y / this.cs);
+          if (col < 0 || col >= N || row < 0 || row >= N) { return; }
+          this.tapCell(row * N + col);
+        })
+
+      Row({ space: Space.sm }) {
+        Button(TG('提示')).fontSize(FontSize.sm)
+          .backgroundColor(Palette.violet).fontColor('#FFFFFF')
+          .height(34).layoutWeight(1)
+          .onClick(() => { Haptics.tap(); this.hint(); })
+        Button(TG('取消')).fontSize(FontSize.sm)
+          .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
+          .fontColor(Skin.inkColor(this.theme.ink))
+          .height(34).layoutWeight(1)
+          .onClick(() => {
+            Haptics.tap();
+            this.phase = 0; this.sel = -1; this.land = -1; this.movesOut = [];
+            this.msg = TG('重新选一枚亚马逊');
+            this.tick++; this.draw();
+          })
+      }
+      .width('100%')
+    }
+    .width('100%')
+    .padding({ left: Space.md, right: Space.md, top: Space.sm })
+    .alignItems(HorizontalAlign.Center)
+  }
+}
