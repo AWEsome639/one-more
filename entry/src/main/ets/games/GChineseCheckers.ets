@@ -277,6 +277,7 @@ export struct GChineseCheckers {
   }
 
   private tap(x: number, y: number): void {
+    if (LanMatch.isPaused()) { return; }
     if (this.over || this.current !== this.mySeat()) { return; }
     let best: number = -1;
     let bestD: number = 1e9;

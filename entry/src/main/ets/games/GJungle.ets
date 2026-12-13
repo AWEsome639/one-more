@@ -279,6 +279,7 @@ export struct GJungle {
   }
 
   private doMove(from: number, to: number): void {
+    if (LanMatch.isPaused()) { return; }
     if (LanMatch.isActive() && !this.remoteApplying && this.turn === this.myColor()) {
       LanMatch.record(String(from) + ',' + String(to));
     }

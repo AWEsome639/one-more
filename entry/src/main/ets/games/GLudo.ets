@@ -276,6 +276,7 @@ export struct GLudo {
   }
 
   private applyMove(seat: number, idx: number, d: number): void {
+    if (LanMatch.isPaused()) { return; }
     if (seat !== this.turn) { return; }
     if (LanMatch.isActive() && !this.remoteApplying) { LanMatch.record(String(idx) + ',' + String(d)); }
     const key: number = seat * 4 + idx;

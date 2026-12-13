@@ -444,6 +444,7 @@ export struct GJungqi {
   }
 
   private tap(x: number, y: number): void {
+    if (LanMatch.isPaused()) { return; }
     if (this.over || this.turn !== this.myColor()) { return; }
     const c: number = this.boardSize / 5;
     const ix: number = Math.floor(x / c);

@@ -52,6 +52,11 @@ export class LanMatch {
     LanMatch.onPauseResult = onRes;
   }
 
+  /** 当前是否处于暂停（供各游戏入口早退用） */
+  static isPaused(): boolean {
+    return LanMatch.paused;
+  }
+
   /** 请求暂停（对方同意后双方冻结输入） */
   static requestPause(): void {
     if (!LanMatch.active) { return; }

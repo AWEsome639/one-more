@@ -205,6 +205,7 @@ export struct GHaul {
   }
 
   private doTurn(side: number, a: string): void {
+    if (LanMatch.isPaused()) { return; }
     if (LanMatch.isActive() && !this.remoteApplying) {
       LanMatch.record(a);
     }

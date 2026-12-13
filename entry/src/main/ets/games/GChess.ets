@@ -605,6 +605,7 @@ export struct GChess {
 
   /** 执行一步（含吃子/易位/过路兵/升变），并推进回合 */
   private doMove(mv: CMove): void {
+    if (LanMatch.isPaused()) { return; }
     if (LanMatch.isActive() && !this.remoteApplying && this.turn === this.myColor()) {
       LanMatch.record(mv.from + ',' + mv.to + ',' + mv.promo + ',' + mv.flag);
     }

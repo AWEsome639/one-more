@@ -270,6 +270,7 @@ LanRace.noteDone();
   }
 
   private tapPoint(i: number): void {
+    if (LanMatch.isPaused()) { return; }
     if (this.over || this.turn !== this.myColor()) { return; }
     if (this.removeMode) {
       if (this.canRemove(i, this.opp())) {

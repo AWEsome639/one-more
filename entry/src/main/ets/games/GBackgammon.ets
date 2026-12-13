@@ -103,6 +103,7 @@ export struct GBackgammon {
   }
 
   private roll(): void {
+    if (LanMatch.isPaused()) { return; }
     if (!this.canAct() || this.dice.length > 0) { return; }
     const a: number = 1 + Math.floor(Math.random() * 6);
     const b: number = 1 + Math.floor(Math.random() * 6);

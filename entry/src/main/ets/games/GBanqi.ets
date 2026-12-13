@@ -240,6 +240,7 @@ export struct GBanqi {
   }
 
   private flip(i: number): void {
+    if (LanMatch.isPaused()) { return; }
     if (!this.hidden[i]) { return; }
     if (LanMatch.isActive() && !this.remoteApplying) { LanMatch.record('f,' + String(i)); }
     this.hidden[i] = false;

@@ -689,6 +689,7 @@ LanRace.noteDone();
   }
 
   private tap(x: number, y: number): void {
+    if (LanMatch.isPaused()) { return; }
     if (this.over || this.cur !== 0) { return; }
     const s: number = this.boardSize / 17;
     const ix: number = Math.floor(x / s);

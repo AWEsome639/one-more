@@ -224,6 +224,7 @@ LanRace.noteDone();
   }
 
   private tapCell(r: number, c: number): void {
+    if (LanMatch.isPaused()) { return; }
     if (this.over || this.phase !== 'place') { return; }
     if (!this.hotSeatVal && this.turn !== this.myColor()) { return; }
     if (this.at(r, c) !== 0) { return; }

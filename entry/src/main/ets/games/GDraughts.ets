@@ -223,6 +223,7 @@ export struct GDraughts {
   }
 
   private applyMove(mv: DMove): void {
+    if (LanMatch.isPaused()) { return; }
     if (LanMatch.isActive() && !this.remoteApplying && this.turn === this.myColor()) {
       LanMatch.record(this.encode(mv));
     }
