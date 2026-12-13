@@ -462,11 +462,11 @@ export struct StreakFlame {
 
   build() {
     Row({ space: Space.xs }) {
-      Text('🔥')
+      Image($r('app.media.ui_flame'))
         .accessibilityLevel('no')
-        .fontSize(FontSize.lg).width(IconSize.of(FontSize.lg)).height(IconSize.of(FontSize.lg)).textAlign(TextAlign.Center)
+        .width(IconSize.of(FontSize.lg)).height(IconSize.of(FontSize.lg)).objectFit(ImageFit.Contain)
         // ★ 2026-11-07 emoji 固定盒子：lg=18 ⇒ 24×24（1.33em，≥ 1.30em 行盒；advance 实测 1.00em）
-        .width(24).height(24).textAlign(TextAlign.Center)
+        .width(24).height(24)
         .scale({ x: this.pulse, y: this.pulse })
       Text(this.tn('{n} 天', '{n} days', this.streak, '{n} день', '{n} дня', '{n} дней'))
         .fontSize(FontSize.sm)

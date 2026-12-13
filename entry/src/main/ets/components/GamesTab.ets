@@ -63,6 +63,13 @@ class AzSection {
 
 @Component
 export struct GamesTab {
+  /** 长按菜单图标（豆包生图） */
+  private menuArt(icon: string): Resource {
+    if (icon === '🎮') { return $r('app.media.ui_gamepad'); }
+    if (icon === '📄') { return $r('app.media.ui_doc'); }
+    if (icon === '⭐') { return $r('app.media.ui_star'); }
+    return $r('app.media.ui_medal');
+  }
   @StorageProp('skin') private skinRev: string = 'classic';
   @StorageProp('themeDark') dark: boolean = false;
   @StorageProp('totalSolved') totalSolved: number = 0;
@@ -1504,7 +1511,7 @@ build() {
   @Builder
   menuItem(icon: string, text: string, act: () => void) {
     Row({ space: Space.sm }) {
-      Text(icon).fontSize(FontSize.sm).accessibilityLevel('no')
+      Image(this.menuArt(icon)).width(18).height(18).objectFit(ImageFit.Contain).accessibilityLevel('no')
       Text(text).fontSize(FontSize.sm).fontColor(Skin.inkColor(this.theme().ink))
       Blank()
     }
@@ -1802,11 +1809,12 @@ build() {
           })
 
         // ★ 对话找游戏入口（奥森第八个想法）
-        Text('✦')
+        Image($r('app.media.ui_star'))
           .accessibilityText(this.t('对话找游戏', 'Ask for a game'))
           .accessibilityLevel('yes')
+          .objectFit(ImageFit.Contain)
           .offset({ y: -1 })
-          .fontSize(FontSize.lg).width(Layout.touchMin).height(Layout.touchMin).textAlign(TextAlign.Center)
+          .width(Layout.touchMin).height(Layout.touchMin)
           .backgroundColor(this.chatOpen ? Palette.primary : Skin.surfaceBg(this.theme().surface))
           .borderRadius(Radius.full)
           .shadow(Shadow.card)
@@ -3039,3 +3047,5 @@ build() {
             .animation({ duration: Motion.base, curve: Motion.spring() })))
   }
 }
+
+

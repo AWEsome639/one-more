@@ -463,19 +463,19 @@ pageTransition() {
   @Builder
   welcomeCard() {
     Column({ space: 12 }) {
-      Text('👋').fontSize(38)
+      Image($r('app.media.ui_wave')).width(38).height(38).objectFit(ImageFit.Contain)
       Text(TG('欢迎来到 One More'))
         .fontSize(FontSize.xl).fontWeight(FontWeight.Bold).fontColor(this.theme().ink)
       Text(Digits(String(GAMES.length), this.langCode) + TG('款小游戏，每一款都能：'))
         .fontSize(FontSize.sm).fontColor(this.theme().inkSoft)
       Column({ space: 7 }) {
-        Text(TG('💡 提示 — 卡住时给下一步'))
+        Text(TG('💡 提示 — 卡住时给下一步').replace('💡 ', ''))
           .fontSize(FontSize.sm).fontColor(this.theme().ink)
-        Text(TG('🤖 AI 代打 — 看它一步一步走完'))
+        Text(TG('🤖 AI 代打 — 看它一步一步走完').replace('🤖 ', ''))
           .fontSize(FontSize.sm).fontColor(this.theme().ink)
-        Text(TG('▶️ 演示 — 进游戏 3 秒自动演一遍'))
+        Text(TG('▶️ 演示 — 进游戏 3 秒自动演一遍').replace('▶️ ', ''))
           .fontSize(FontSize.sm).fontColor(this.theme().ink)
-        Text(TG('🔍 搜索 / 分类 / 收藏'))
+        Text(TG('🔍 搜索 / 分类 / 收藏').replace('🔍 ', ''))
           .fontSize(FontSize.sm).fontColor(this.theme().ink)
       }
       .alignItems(HorizontalAlign.Start).width('100%')

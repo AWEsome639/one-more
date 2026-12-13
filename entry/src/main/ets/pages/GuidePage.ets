@@ -502,7 +502,8 @@ struct GuidePage {
       Row({ space: Space.sm }) {
         ForEach([0, 1, 2, 3], (i: number) => {
           Column({ space: 2 }) {
-            Text(ProgressStore.tierOf(gid) > i ? '🏅' : '🔒').fontSize(FontSize.lg)
+            Image(ProgressStore.tierOf(gid) > i ? $r('app.media.ui_medal') : $r('app.media.ui_lock'))
+              .width(18).height(18).objectFit(ImageFit.Contain)
             // ★★★ 2026-10-16 BUG #28：原来是
             //   `langCode === 'zh' ? 中文 : (zh-Hant ? toTrad : 英文)` ⇒ ★ 只有三个分支！
             //   ⇒ 日/韩/法/德/西/俄/阿/葡/意 九种语言全看到【英文档位名】

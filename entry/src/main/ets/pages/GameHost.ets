@@ -1483,7 +1483,7 @@ struct GameHost {
 
         if (LanRace.isRacing()) {
         Row({ space: Space.sm }) {
-          Text('🏁').fontSize(FontSize.xs)
+          Image($r('app.media.ui_flag')).width(14).height(14).objectFit(ImageFit.Contain)
           Text(this.t('竞速', 'Race'))
             .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.theme().ink)
           Text(LanRace.myRank() > 0
@@ -3985,7 +3985,7 @@ struct GameHost {
           //   ⚠️ 极小屏隐藏（与成就块同一个理由：结算弹窗比屏幕高，判据 842）
           if (this.lastHintsUsed > 0) {
             Row({ space: 6 }) {
-              Text('💡').accessibilityLevel('no').fontSize(FontSize.sm)
+              Image($r('app.media.ui_bulb')).accessibilityLevel('no').width(14).height(14).objectFit(ImageFit.Contain)
               // ★★★ 2026-11-08（判据 1801 漏网）：原来是**三层取词** ——
               //   `TG()` 先翻成阿语，拼上数字后又整句当 `zh` 传给 `t()` ⇒ EXTRA 查不到
               //   ⇒ **整句退英文**（阿语玩家在结算页看到 "Used 3 hint(s)..."）。
