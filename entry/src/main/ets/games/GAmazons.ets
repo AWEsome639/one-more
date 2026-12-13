@@ -56,6 +56,8 @@ export struct GAmazons {
   private testing: boolean = false;
   private startedAt: number = 0;
   private tick: number = 0;
+  /** 走子历史（每步: a*10000+t*100+r），供悔棋 */
+  private hist: number[] = [];
 
   aboutToAppear(): void {
     LanRace.noteStart();
@@ -187,6 +189,7 @@ export struct GAmazons {
     this.sel = -1;
     this.land = -1;
     this.movesOut = [];
+    this.hist = [];
     this.hintFrom = -1;
     this.msg = TG('白方先走：点自己的亚马逊');
     this.tick++;
@@ -235,6 +238,7 @@ export struct GAmazons {
     if (!this.applyMove(c, this.sel, this.land)) { return; }
     if (!this.applyArrow(c, this.land, i)) { return; }
     if (LanMatch.isActive()) { LanMatch.record('m' + String(this.sel) + '-' + String(this.land) + '-' + String(i)); }
+    this.hist.push(this.sel * 10000 + this.land * 100 + i);
     this.cells = c;
     this.phase = 0;
     this.sel = -1;
@@ -359,6 +363,41 @@ export struct GAmazons {
     return best;
   }
 
+  /** 悔棋：撤销最近一步；人机模式连撤「AI 的回应 + 自己那步」，回到自己走子 */
+  private undoMove(): void {
+    if (this.over || this.hist.length === 0 || LanMatch.isActive()) { return; }
+    this.cancelAi();
+    const revert = (code: number): void => {
+      const a: number = Math.floor(code / 10000);
+      const to: number = Math.floor((code % 10000) / 100);
+      const r: number = code % 100;
+      const c: number[] = this.cells.slice();
+      c[a] = c[to];
+      c[to] = EMPTY;
+      c[r] = EMPTY;
+      this.cells = c;
+      this.turn = c[a];
+    };
+    let last: number = this.hist.pop() as number;
+    revert(last);
+    if (!this.hotSeat) {
+      // 人机：如果退回到黑方回合，说明刚才那步是 AI 的 ⇒ 再退一步回到白方
+      if (this.turn === B && this.hist.length > 0) {
+        last = this.hist.pop() as number;
+        revert(last);
+      }
+    }
+    this.phase = 0;
+    this.sel = -1;
+    this.land = -1;
+    this.movesOut = [];
+    this.hintFrom = -1;
+    this.over = false;
+    this.msg = (this.turn === W ? TG('白方') : TG('黑方')) + TG('走子') + ' · ' + TG('已悔棋');
+    this.tick++;
+    this.draw();
+  }
+
   private hint(): void {
     if (this.over || !this.canAct()) { return; }
     const mv: number[] = this.bestMove();
@@ -384,6 +423,7 @@ export struct GAmazons {
     if (!this.applyMove(c, mv[0], mv[1])) { return; }
     if (!this.applyArrow(c, mv[1], mv[2])) { return; }
     this.cells = c;
+    this.hist.push(mv[0] * 10000 + mv[1] * 100 + mv[2]);
     this.turn = W;
     this.tick++;
     this.draw();
@@ -562,16 +602,11 @@ export struct GAmazons {
             this.draw();
             if (!this.hotSeat) { this.scheduleAi(); }
           })
-        Button(TG('取消')).fontSize(FontSize.sm)
+        Button(TG('悔棋')).fontSize(FontSize.sm)
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(Skin.inkColor(this.theme.ink))
           .height(34).layoutWeight(1)
-          .onClick(() => {
-            Haptics.tap();
-            this.phase = 0; this.sel = -1; this.land = -1; this.movesOut = [];
-            this.msg = TG('重新选一枚亚马逊');
-            this.tick++; this.draw();
-          })
+          .onClick(() => { Haptics.tap(); this.undoMove(); })
       }
       .width('100%')
     }
