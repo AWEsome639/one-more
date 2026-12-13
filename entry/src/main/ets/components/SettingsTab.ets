@@ -1212,11 +1212,9 @@ build() {
   skinPicker() {
     Column({ space: Space.sm }) {
       Row({ space: Space.md }) {
-        Text('🎨')
+        Image($r('app.media.ui_palette'))
           .accessibilityLevel('no')
-          .fontSize(FontSize.xl)
-          .width(Space.xxl)
-          .textAlign(TextAlign.Center)
+          .width(Space.xxl).height(Space.xxl).objectFit(ImageFit.Contain)
         Column({ space: 2 }) {
           Text(this.t('皮肤', 'Skin'))
             .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
