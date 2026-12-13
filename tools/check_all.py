@@ -44,6 +44,7 @@ GATES = [
     ('联机观战', ['tools/check_lan_watch.py']),
     ('联机矩阵', ['tools/check_lan_matrix.py']),
     ('AI 公平性2', ['tools/check_ai_fairplay2.py']),
+    ('包体预算', ['tools/check_package_budget.py']),
     ('皮肤对比度', ['tools/check_skin_contrast.py']),
     ('串接审计', ['tools/check_howto_strings.py']),
 ]
