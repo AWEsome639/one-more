@@ -413,6 +413,9 @@ export struct GGomoku {
   @State private popAt: number = -1;   // 哪一手刚落子
   /** 复盘面板（联机两端历史一致） */
   @State private replayOn: boolean = false;
+  /** 干扰道具：每方一枚，炸掉对方一子（不消耗本回合） */
+  @State private bombLeft: number = 1;
+  @State private bombArmed: boolean = false;
 
   /** 0..diffTotal-1（读 @State 建依赖） */
   private rowIdx(): number[] {
@@ -454,6 +457,14 @@ export struct GGomoku {
       this.onRemote(d);
     });
     LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
+    // 收到对方干扰：炸掉本地（HUMAN）的一枚棋子
+    LanMatch.setItemHandler((d: string) => {
+      const bi: number = Number(d);
+      if (bi >= 0 && bi < this.board.length && this.board[bi] === HUMAN) {
+        this.board[bi] = EMPTY;
+        Haptics.tap();
+      }
+    });
     // 让先：对方把先手让给我 ⇒ 本地立刻变成「我下」
     LanMatch.setGiveHandler(() => {
       this.turn = LanMatch.myTurn() ? HUMAN : AI;
@@ -783,6 +794,16 @@ export struct GGomoku {
   }
 
   private humanTap(idx: number): void {
+    // 干扰已上膛：点对方棋子 ⇒ 炸掉（必须在「格子非空就 return」之前）
+    if (this.bombArmed && LanMatch.isActive() && this.board[idx] === AI && this.bombLeft > 0
+        && LanMatch.myTurn()) {
+      Haptics.tap();
+      this.bombArmed = false;
+      this.bombLeft = this.bombLeft - 1;
+      this.board[idx] = EMPTY;
+      LanMatch.sendItem(String(idx));
+      return;
+    }
     if (this.over || this.thinking || this.turn !== HUMAN || this.board[idx] !== EMPTY) {
       return;
     }
@@ -790,6 +811,7 @@ export struct GGomoku {
     if (LanMatch.isActive() && !LanMatch.myTurn()) {
       return;
     }
+
     const win: boolean = this.place(idx, HUMAN);
     if (LanMatch.isActive()) {
       LanMatch.record(String(idx));      // ★ 先广播（对方要靠这一步才能算出同样的胜负）
@@ -1110,6 +1132,20 @@ export struct GGomoku {
           .height(Cell.of(48))
           .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
           .onClick(() => { Haptics.tap(); this.replayOn = !this.replayOn; })
+        Button(TG('干扰'))
+          .visibility(LanMatch.isActive() && this.bombLeft > 0 && this.steps > 0 ? Visibility.Visible : Visibility.None)
+          .fontSize(FontSize.xs)
+          .fontColor(this.theme.ink)
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.md)
+          .layoutWeight(0.8)
+          .height(Cell.of(46))
+          .onClick(() => {
+            if (!LanMatch.isActive() || this.bombLeft <= 0 || this.steps <= 0) { return; }
+            if (!LanMatch.myTurn()) { return; }
+            Haptics.tap();
+            this.bombArmed = !this.bombArmed;
+          })
         Button(TG('让先'))
           .visibility(LanMatch.isActive() && this.steps === 0 ? Visibility.Visible : Visibility.None)
           .fontSize(FontSize.xs)
