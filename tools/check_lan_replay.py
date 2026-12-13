@@ -43,6 +43,8 @@ check('this.history.push(i)' in ttt, 'TTT 未记录落子历史')
 check(ttt.count('this.history.push(') >= 2, 'TTT 历史只记一侧（本地/远端应各记一次）')
 
 gomoku = read('games/GGomoku.ets')
+c4 = read('games/GConnectFour.ets')
+check("TG('复盘')" in c4 and 'LanMatch.replayText()' in c4, 'ConnectFour 缺复盘（统计行格子 + 面板）')
 check("Button(TG('复盘'))" in gomoku, 'Gomoku 缺复盘按钮')
 check('LanMatch.replayText()' in gomoku, 'Gomoku 未调用 replayText()')
 

@@ -74,6 +74,8 @@ export struct GConnectFour {
   private history: number[] = [];
   @State private msg: string = TG('点一列投子');
   @State private over: boolean = false;
+  /** 复盘面板（联机两端历史一致） */
+  @State private replayOn: boolean = false;
   @State private won: boolean = false;
   @State private busy: boolean = false;
   private aiWinPick: boolean = false;
@@ -719,8 +721,32 @@ export struct GConnectFour {
         .backgroundColor(this.theme.surface)
         .borderRadius(Radius.md)
         .shadow(Shadow.card)
+        Column({ space: 2 }) {
+        Text((TG('复盘'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+        Text('↺').fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
+        }
+        .layoutWeight(1.1)
+        .padding(Space.sm)
+        .backgroundColor(this.theme.surface)
+        .borderRadius(Radius.md)
+        .shadow(Shadow.card)
+        .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
+        .onClick(() => { Haptics.tap(); this.replayOn = !this.replayOn; })
       }
       .width('100%')
+
+      // 复盘面板（联机）——放统计行下、棋盘上方
+      if (this.replayOn && LanMatch.isActive()) {
+        Text(LanMatch.replayText().length > 0 ? LanMatch.replayText() : TG('还没有落子'))
+          .fontSize(FontSize.xs)
+          .fontColor(this.theme.inkSoft)
+          .maxLines(3)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .width('100%')
+          .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.md)
+      }
 
       // 落子按钮行
       // ★ 2026-11-29（视觉审计 #1）：三角按「内容整宽」均分，而棋盘被 maxHeight 限宽
