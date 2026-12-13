@@ -40,6 +40,41 @@ export class LanMatch {
   private static turn: Side = Side.HOST;
   /** 观战模式：只收不发，回合判断恒 false */
   private static spectating: boolean = false;
+
+  /** 投票暂停：paused 时 myTurn() 恒 false（以 myTurn 判回合的游戏自然冻结输入） */
+  static paused: boolean = false;
+  private static onPauseReq: () => void = () => {};
+  private static onPauseResult: (ok: boolean) => void = (_ok: boolean) => {};
+
+  /** 注册暂停回调：收到请求 / 收到结果 */
+  static setPauseHandlers(onReq: () => void, onRes: (ok: boolean) => void): void {
+    LanMatch.onPauseReq = onReq;
+    LanMatch.onPauseResult = onRes;
+  }
+
+  /** 请求暂停（对方同意后双方冻结输入） */
+  static requestPause(): void {
+    if (!LanMatch.active) { return; }
+    Lan.send({ t: 'pause_req', d: '' });
+  }
+
+  /** 回应暂停请求；同意则本地立刻进入暂停 */
+  static answerPause(ok: boolean): void {
+    if (!LanMatch.active) { return; }
+    Lan.send({ t: ok ? 'pause_ok' : 'pause_no', d: '' });
+    if (ok) {
+      LanMatch.paused = true;
+      LanMatch.onPauseResult(true);
+    }
+  }
+
+  /** 继续对局（任一方可发起，双方解除冻结） */
+  static resume(): void {
+    if (!LanMatch.active) { return; }
+    LanMatch.paused = false;
+    Lan.send({ t: 'resume', d: '' });
+    LanMatch.onPauseResult(false);
+  }
   /** 本局落子历史（"谁:数据"），用来重开时对齐 */
   private static history: string[] = [];
   /** 快捷喊话历史（自测与调试用，不参与对局） */
@@ -145,6 +180,7 @@ export class LanMatch {
 
   /** 结束联机对局 */
   static end(): void {
+    LanMatch.paused = false;
     console.info('LANMATCH end');
     LanMatch.active = false;
     LanMatch.spectating = false;
@@ -188,6 +224,7 @@ export class LanMatch {
 
   /** 现在是不是我的回合？ */
   static myTurn(): boolean {
+    if (LanMatch.paused) { return false; }
     if (LanMatch.spectating) { return false; }
     return LanMatch.active && LanMatch.turn === LanMatch.me;
   }
@@ -302,6 +339,16 @@ export class LanMatch {
       if (LanMatch.spectating) {
         LanMatch.applySync(m.d);
       }
+    } else if (m.t === 'pause_req') {
+      LanMatch.onPauseReq();
+    } else if (m.t === 'pause_ok') {
+      LanMatch.paused = true;
+      LanMatch.onPauseResult(true);
+    } else if (m.t === 'pause_no') {
+      LanMatch.onPauseResult(false);
+    } else if (m.t === 'resume') {
+      LanMatch.paused = false;
+      LanMatch.onPauseResult(false);
     } else if (m.t === 'give') {
       LanMatch.turn = Side.GUEST;
       LanMatch.onGive();

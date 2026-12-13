@@ -534,6 +534,8 @@ struct GameHost {
   @State gameId: string = '';
   /** 观战模式（只读；不结算、不记成就） */
   @State watchMode: boolean = false;
+  /** 投票暂停：当前是否处于暂停（双方一致） */
+  @State pauseOn: boolean = false;
   @State nonce: number = 0;
   // ★ 难度标签必须读一个 @State —— 只调 ProgressStore.diffOf() 的话
   //   ArkUI 看不到依赖，切了难度标签不会重渲染（同一个坑踩了四次）
@@ -624,6 +626,20 @@ struct GameHost {
       this.nonce = this.nonce + 1;
       this.diffTick = this.diffTick + 1;
     });
+    // 投票暂停：对方请求 ⇒ 弹窗；同意后双方冻结输入（myTurn 恒 false）
+    LanMatch.setPauseHandlers(() => {
+      promptAction.showDialog({
+        title: TG('暂停'),
+        message: TG('对方请求暂停，同意吗？'),
+        buttons: [{ text: TG('拒绝'), color: '#888888' }, { text: TG('同意'), color: '#2E7D32' }]
+      }).then((r: promptAction.ShowDialogSuccessResponse) => {
+        LanMatch.answerPause(r.index === 1);
+        this.pauseOn = LanMatch.paused;
+      }).catch(() => { LanMatch.answerPause(false); });
+    }, (ok: boolean) => {
+      this.pauseOn = ok;
+    });
+
     // ★ 投票重开（2026-12-13）：对方发 restartReq ⇒ 本端弹窗；同意才真正重置
     LanMatch.setRestartReqHandlers(() => {
       promptAction.showDialog({
@@ -1535,6 +1551,35 @@ struct GameHost {
         .padding({ left: Space.md, right: Space.md, top: 2, bottom: 2 })
         .backgroundColor(this.theme().surfaceAlt)
         .borderRadius(Radius.sm)
+      }
+
+      // 联机暂停条（投票暂停）
+      if (LanMatch.isActive() && !this.watchMode) {
+        Row({ space: Space.sm }) {
+          Text(this.pauseOn ? TG('已暂停 · 点继续恢复') : '')
+            .fontSize(FontSize.xs)
+            .fontColor(this.theme().inkSoft)
+            .layoutWeight(1)
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+          Button(TG(this.pauseOn ? '继续' : '暂停'))
+            .fontSize(FontSize.xs)
+            .fontColor(this.theme().ink)
+            .backgroundColor(this.theme().surfaceAlt)
+            .borderRadius(Radius.sm)
+            .height(28)
+            .onClick(() => {
+              Haptics.tap();
+              if (this.pauseOn) {
+                LanMatch.resume();
+                this.pauseOn = false;
+              } else {
+                LanMatch.requestPause();
+              }
+            })
+        }
+        .width('100%')
+        .padding({ left: Space.md, right: Space.sm, top: 2, bottom: 2 })
       }
 
       // ── 游戏区（直接内联，不走 @Builder）──
