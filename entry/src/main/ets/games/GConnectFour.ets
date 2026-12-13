@@ -778,6 +778,22 @@ export struct GConnectFour {
       .width('100%')
       .constraintSize({ maxWidth: this.boardW() })
 
+      // 让先：开局前把先手让给对方（C4 的回合完全由 LanMatch.myTurn() 判定）
+      Button(TG('让先'))
+      .visibility(LanMatch.isActive() && this.moves === 0 ? Visibility.Visible : Visibility.None)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+        .fontSize(FontSize.sm)
+        .fontColor(this.theme.ink)
+        .backgroundColor(this.theme.surfaceAlt)
+        .borderRadius(Radius.md)
+        .width('100%')
+        .height(Cell.of(46))
+        .onClick(() => {
+          if (!LanMatch.isActive() || this.moves > 0) { return; }
+          Haptics.tap();
+          LanMatch.sendGive();
+        })
+
       Button(TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
