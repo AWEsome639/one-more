@@ -24,6 +24,7 @@ GATES = [
     ('AI 讲解', ['tools/check_ai_explain.py']),
     ('AI 公平', ['tools/check_ai_fairplay.py']),
     ('审核合规', ['tools/check_review_compliance.py']),
+    ('提审口径', ['tools/check_review_claims.py']),
     ('译文中文', ['tools/check_cjk_leftovers.py']),
     ('文档一致', ['tools/check_docs_consistency.py']),
     ('每日个性化', ['tools/check_daily_personal.py']),
