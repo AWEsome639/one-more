@@ -1519,6 +1519,24 @@ struct GameHost {
         })
       }
 
+      // 观战横幅：游戏自己的状态行仍会写「轮到你」，这里明确说明只能看
+      if (this.watchMode) {
+        Row({ space: Space.xs }) {
+          Image($r('app.media.ui_star'))
+            .width(14).height(14).objectFit(ImageFit.Contain).opacity(0.85)
+            .accessibilityLevel('no')
+          Text(TG('观战中 · 只能看，不能操作'))
+            .fontSize(FontSize.xxs)
+            .fontColor(this.theme().inkSoft)
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+        .width('100%')
+        .padding({ left: Space.md, right: Space.md, top: 2, bottom: 2 })
+        .backgroundColor(this.theme().surfaceAlt)
+        .borderRadius(Radius.sm)
+      }
+
       // ── 游戏区（直接内联，不走 @Builder）──
         Column() {
           if (this.gameId === 'g2048') {
