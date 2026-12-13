@@ -454,6 +454,10 @@ export struct GGomoku {
       this.onRemote(d);
     });
     LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
+    // 让先：对方把先手让给我 ⇒ 本地立刻变成「我下」
+    LanMatch.setGiveHandler(() => {
+      this.turn = LanMatch.myTurn() ? HUMAN : AI;
+    });
     this.reset();
     // ★ 演示：进来 3 秒内没人动就开始演（一碰就停，见根容器 .onTouch）
     if (!LanMatch.isActive() && Hint.demoOnce('GGomoku')) {
@@ -1106,6 +1110,20 @@ export struct GGomoku {
           .height(Cell.of(48))
           .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
           .onClick(() => { Haptics.tap(); this.replayOn = !this.replayOn; })
+        Button(TG('让先'))
+          .visibility(LanMatch.isActive() && this.steps === 0 ? Visibility.Visible : Visibility.None)
+          .fontSize(FontSize.xs)
+          .fontColor(this.theme.ink)
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.md)
+          .layoutWeight(0.8)
+          .height(Cell.of(46))
+          .onClick(() => {
+            if (!LanMatch.isActive() || this.steps > 0) { return; }
+            Haptics.tap();
+            LanMatch.sendGive();
+            this.turn = AI;
+          })
         Button(TG('悔棋'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.md)
