@@ -125,18 +125,44 @@ export class Skin {
   }
 
   /** 混色后按比例压暗，直到亮度 <= maxLum（默认 0.03，够底色又不影响 4.5:1） */
+  /** HSL → RGB 分量（ArkTS 不允许把箭头函数存 const，拆成静态方法） */
+  private static hueToRgb(p: number, q: number, tt: number): number {
+    let x: number = tt;
+    if (x < 0) { x = x + 1; }
+    if (x > 1) { x = x - 1; }
+    if (x < 1 / 6) { return p + (q - p) * 6 * x; }
+    if (x < 1 / 2) { return q; }
+    if (x < 2 / 3) { return p + (q - p) * (2 / 3 - x) * 6; }
+    return p;
+  }
+
+  /** 深色皮肤底色：保留皮肤色相/饱和度，亮度固定到暗色档（避免浅色系皮肤在深色下糊成一片） */
   private static tintDark(base: string, skin: string, t: number, maxLum: number): string {
-    let out: string = Skin.mixHex(base, skin, t);
-    let k: number = 1;
-    while (Skin.lumOf(out) > maxLum && k > 0.05) {
-      k = k * 0.85;
-      const r: number = Math.round(Skin.ch(out, 0) * 0.85);
-      const g: number = Math.round(Skin.ch(out, 1) * 0.85);
-      const bl: number = Math.round(Skin.ch(out, 2) * 0.85);
-      out = '#' + r.toString(16).padStart(2, '0') + g.toString(16).padStart(2, '0')
-        + bl.toString(16).padStart(2, '0');
+    const r: number = Skin.ch(skin, 0) / 255;
+    const g: number = Skin.ch(skin, 1) / 255;
+    const b: number = Skin.ch(skin, 2) / 255;
+    const mx: number = Math.max(r, Math.max(g, b));
+    const mn: number = Math.min(r, Math.min(g, b));
+    const l0: number = (mx + mn) / 2;
+    let h: number = 0;
+    let s: number = 0;
+    if (mx > mn) {
+      const d: number = mx - mn;
+      s = l0 > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      if (mx === r) { h = (g - b) / d + (g < b ? 6 : 0); }
+      else if (mx === g) { h = (b - r) / d + 2; }
+      else { h = (r - g) / d + 4; }
+      h = h / 6;
     }
-    return out;
+    const targetL: number = 0.09 + Math.min(0.03, maxLum);
+    const ss: number = Math.min(1, s * 1.05 + 0.03);
+    const q: number = targetL < 0.5 ? targetL * (1 + ss) : targetL + ss - targetL * ss;
+    const pp: number = 2 * targetL - q;
+    const rr: number = Math.round(Skin.hueToRgb(pp, q, h + 1 / 3) * 255);
+    const gg: number = Math.round(Skin.hueToRgb(pp, q, h) * 255);
+    const bb: number = Math.round(Skin.hueToRgb(pp, q, h - 1 / 3) * 255);
+    return '#' + rr.toString(16).padStart(2, '0') + gg.toString(16).padStart(2, '0')
+      + bb.toString(16).padStart(2, '0');
   }
 
   static pageBg(themeBg: string): string {
