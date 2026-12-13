@@ -471,7 +471,12 @@ export struct GAmazons {
         this.ctx.fillStyle = ((r + c) % 2 === 0) ? light : dark;
         this.ctx.fillRect(x, y, this.cs, this.cs);
         const idx: number = r * N + c;
-        const v: number = this.cells[idx];
+        // 射箭阶段：逻辑上亚马逊已到落点 ⇒ 视觉上也画到落点（避免玩家以为"没走成"）
+        const atLanding: boolean = this.phase === 2 && idx === this.land;
+        const movedAway: boolean = this.phase === 2 && idx === this.sel;
+        let v: number = this.cells[idx];
+        if (movedAway) { v = EMPTY; }
+        if (atLanding) { v = this.turn; }
         const cx: number = x + this.cs / 2;
         const cy: number = y + this.cs / 2;
         if (v === BLOCK) {
@@ -491,7 +496,7 @@ export struct GAmazons {
           this.ctx.lineWidth = 2;
           this.ctx.strokeStyle = v === W ? '#2B2B2B' : '#D8D8D8';
           this.ctx.stroke();
-          if (idx === this.sel || idx === this.hintFrom) {
+          if ((idx === this.sel && this.phase !== 2) || idx === this.hintFrom || atLanding) {
             this.ctx.beginPath();
             this.ctx.arc(cx, cy, this.cs * 0.45, 0, Math.PI * 2);
             this.ctx.lineWidth = 3;
