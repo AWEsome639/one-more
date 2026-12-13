@@ -71,7 +71,9 @@ export class Skin {
   ];
 
   static current(): string {
-    const v: string = AppStorage.get<string>('skin') ?? '';
+    // 启动参数 --ps skin <id> 的强制值优先（只用于真机截图，默认没有该键）
+    const forced: string = AppStorage.get<string>('forcedSkin') ?? '';
+    const v: string = forced.length > 0 ? forced : (AppStorage.get<string>('skin') ?? '');
     return v.length > 0 ? v : Skin.CLASSIC;
   }
 
