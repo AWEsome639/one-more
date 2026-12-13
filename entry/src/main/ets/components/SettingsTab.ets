@@ -163,6 +163,29 @@ export struct SettingsTab {
     return $r('app.media.ui_medal');
   }
 
+  /** 语言旗帜（豆包生图）：code → 位图，避免界面出现区域指示符 emoji */
+  private flagArt(code: string): Resource {
+    if (code === 'zh-Hant') { return $r('app.media.fl_hk'); }
+    if (code === 'zh') { return $r('app.media.fl_cn'); }
+    if (code === 'en') { return $r('app.media.fl_gb'); }
+    if (code === 'ja') { return $r('app.media.fl_jp'); }
+    if (code === 'ko') { return $r('app.media.fl_kr'); }
+    if (code === 'es') { return $r('app.media.fl_es'); }
+    if (code === 'fr') { return $r('app.media.fl_fr'); }
+    if (code === 'de') { return $r('app.media.fl_de'); }
+    if (code === 'pt') { return $r('app.media.fl_pt'); }
+    if (code === 'ru') { return $r('app.media.fl_ru'); }
+    if (code === 'it') { return $r('app.media.fl_it'); }
+    if (code === 'ar') { return $r('app.media.fl_sa'); }
+    if (code === 'tr') { return $r('app.media.fl_tr'); }
+    if (code === 'vi') { return $r('app.media.fl_vn'); }
+    if (code === 'id') { return $r('app.media.fl_id'); }
+    if (code === 'hi') { return $r('app.media.fl_in'); }
+    if (code === 'nl') { return $r('app.media.fl_nl'); }
+    if (code === 'pl') { return $r('app.media.fl_pl'); }
+    return $r('app.media.fl_gb');
+  }
+
   @StorageProp('skin') private skinRev: string = 'classic';
   @State renderRev: number = 0;
   // ── 外观 / 偏好（AppStorage 响应式）──
@@ -784,7 +807,7 @@ build() {
 
       Flex({ wrap: FlexWrap.Wrap }) {
         ForEach(LANGS, (l: LangInfo) => {
-          this.langChip(l.code, l.flag + ' ' + l.native)
+          this.langChip(l.code, l.native)
         }, (l: LangInfo) => l.code)
       }
       .width('100%')
@@ -798,12 +821,17 @@ build() {
 
   @Builder
   langChip(code: string, label: string) {
-    Text(label)
-      .fontSize(FontSize.xs)
-      .fontWeight(this.lang === code ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.lang === code ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
-      .textAlign(TextAlign.Center)
-      .padding({ left: Space.md, right: Space.md, top: Space.tiny, bottom: Space.tiny })
+    Row({ space: 6 }) {
+      Image(this.flagArt(code))
+        .width(20).height(14).objectFit(ImageFit.Cover).borderRadius(2)
+        .accessibilityLevel('no')
+      Text(label)
+        .fontSize(FontSize.xs)
+        .fontWeight(this.lang === code ? FontWeight.Bold : FontWeight.Normal)
+        .fontColor(this.lang === code ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
+        .textAlign(TextAlign.Center)
+    }
+    .padding({ left: Space.sm, right: Space.md, top: Space.tiny, bottom: Space.tiny })
       .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(6), bottom: Space.xs })
       .backgroundColor(this.lang === code ? this.accentColor() : Skin.altBg(this.theme().surfaceAlt))
       .borderRadius(Radius.full)
