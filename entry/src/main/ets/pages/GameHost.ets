@@ -1301,7 +1301,9 @@ struct GameHost {
           //   手表（233/195）上玩家永远打不开说明页 —— 而手表最需要"怎么看"。
           //   ⇒ 改成：只把 **☆** 在极小屏隐藏（`visibility.None` 不占位），
           //     **? 始终显示**。这样不动任何大括号配对，风险最低。
-          Text(this.fav ? '⭐' : '☆')
+          Image($r('app.media.ui_star'))
+            .objectFit(ImageFit.Contain)
+            .opacity(this.fav ? 1 : 0.45)
             // ★ 2026-11-08：改用 `Bp.hideFav()`（width < 300），**不再跟着 narrowScreen 收紧到 460**。
             //   理由：440 宽竖屏手机上顶栏 5 个按钮（‹ ☆ ? 普通 ↻ ≈ 200vp）放得下，
             //   隐藏收藏是**不可逆的体验损失**；只有 195 手表那种确实放不下才隐藏。
@@ -1324,9 +1326,7 @@ struct GameHost {
             .border(Tv.focusBorder(this.focusIdx === 1))
             .onFocus(() => { this.focusIdx = 1; })
             .onBlur(() => { if (this.focusIdx === 1) { this.focusIdx = -1; } })
-            .fontSize(FontSize.lg)
-            .fontColor(this.fav ? Palette.amber : this.theme().inkFaint)
-            .width(this.iconSize()).height(this.iconSize()).textAlign(TextAlign.Center)
+            .width(this.iconSize()).height(this.iconSize())
             .backgroundColor(this.theme().surface)
             .borderRadius(Radius.full)
             .shadow(Shadow.card)
@@ -1342,7 +1342,8 @@ struct GameHost {
               });
             })
 
-          Text('?')
+          Image($r('app.media.ui_help'))
+            .objectFit(ImageFit.Contain)
             // ★★★ 2026-11-01：**原来是 focusBox 但没有 focusable** ⇒
             //   电视/键盘用户进游戏后，顶栏按钮根本拿不到焦点（连"重开"都按不到）。
             .focusable(Tv.on())
@@ -1352,9 +1353,7 @@ struct GameHost {
             .onFocus(() => { this.focusIdx = 2; })
             .onBlur(() => { if (this.focusIdx === 2) { this.focusIdx = -1; } })
             .accessibilityText(TG('玩法说明'))
-            .fontSize(FontSize.lg)
-            .fontColor(this.theme().inkSoft)
-            .width(this.iconSize()).height(this.iconSize()).textAlign(TextAlign.Center)
+            .width(this.iconSize()).height(this.iconSize())
             .backgroundColor(this.theme().surface)
             .borderRadius(Radius.full)
             .shadow(Shadow.card)
@@ -1418,7 +1417,8 @@ struct GameHost {
               this.nonce = this.nonce + 1;
             })
 
-          Text('↻')
+          Image($r('app.media.ui_restart'))
+            .objectFit(ImageFit.Contain)
             // ★ 电视/键盘：重开也要能拿焦点（原来完全没有 focusable ⇒ 电视上按不到重开）
             .backgroundColor(this.hdrHover === 4 ? this.theme().surfaceAlt : Color.Transparent)
             .borderRadius(Radius.full)
@@ -1449,10 +1449,7 @@ struct GameHost {
               })) { e.stopPropagation(); }
             })
             .accessibilityText(this.t('重新开始', 'Restart'))
-            .fontSize(FontSize.xl)
-            .fontColor(this.theme().ink)
             .width(this.iconSize()).height(this.iconSize())
-            .textAlign(TextAlign.Center)
             .backgroundColor(this.theme().surface)
             .borderRadius(Radius.full)
             .shadow(Shadow.card)

@@ -1683,8 +1683,9 @@ build() {
       .layoutWeight(1)
 
       Row({ space: Space.xs }) {
-      Text(this.dark ? '🌙' : '☀️')
-        .fontSize(FontSize.lg).width(Layout.touchMin).height(Layout.touchMin).textAlign(TextAlign.Center)
+      Image(this.dark ? $r('app.media.ui_moon') : $r('app.media.ui_sun'))
+        .objectFit(ImageFit.Contain)
+        .width(Layout.touchMin).height(Layout.touchMin)
         .backgroundColor(Skin.surfaceBg(this.theme().surface)).borderRadius(Radius.full)
         .shadow(Shadow.card)
         // ★ item ④：按下弹一下（1 → 1.08 → 1），松手弹回
@@ -1766,7 +1767,7 @@ build() {
           this.renderRev = this.renderRev + 1;
         })
         // ★ 搜索入口（第 822 轮）：355 款游戏没有搜索不可接受
-        Text('⌕')
+        Image($r('app.media.ui_search'))
           // ★ 2026-11-03（第 1119 轮）无障碍：图标按钮必须说清是干什么的，
           //   读屏把放大镜念成「放大镜」；开/关状态也要能听出来。
           .accessibilityText(this.searchOpen ? this.t('关闭搜索', 'Close search') : this.t('搜索游戏', 'Search games'))
@@ -1779,7 +1780,8 @@ build() {
           //   ⚠️ 这个值必须在真机上看过才算定；本检查器只能保证"有 offset"，
           //      不能判断方向与幅度（判据 305 明写了：像素测量证明不了视觉重心）。
           .offset({ y: -1 })
-          .fontSize(FontSize.lg).width(Layout.touchMin).height(Layout.touchMin).textAlign(TextAlign.Center)
+          .objectFit(ImageFit.Contain)
+          .width(Layout.touchMin).height(Layout.touchMin)
           .backgroundColor(this.searchOpen ? Palette.primary : Skin.surfaceBg(this.theme().surface))
           .borderRadius(Radius.full)
           .shadow(Shadow.card)
@@ -2262,16 +2264,38 @@ build() {
     .padding({ left: Space.lg, right: Space.lg, top: Space.xs })
   }
 
+  /** 分段按钮左侧的小图标（豆包生图；标签里的 emoji 不再显示） */
+  private segIcon(s: Seg): Resource {
+    if (s === Seg.FAV) { return $r('app.media.ui_star'); }
+    if (s === Seg.RECENT) { return $r('app.media.ui_clock'); }
+    return $r('app.media.ui_gamepad');
+  }
+
+  private segLabel(raw: string): string {
+    return raw.replace('🎮 ', '').replace('⭐ ', '').replace('🕐 ', '');
+  }
+
+  @Builder
+  segBadge(s: Seg) {
+    Image(this.segIcon(s))
+      .width(16).height(16)
+      .borderRadius(8)
+      .objectFit(ImageFit.Cover)
+      .margin({ left: 8 })
+      .hitTestBehavior(HitTestMode.None)
+  }
+
   @Builder
   segBtn(s: Seg, zh: string, en: string) {
     // ★ 在 Builder **内部**取词，不要在调用处取 ——
     //   @Builder 的参数会被 ArkUI 记忆化，传进去的字符串换语言时不会重算
     // ★ 判据 1746：分段按钮要走 10 语言（原来 this.t(zh,en) 只有中英）
-    Text(TG(zh))
+    Text(this.segLabel(TG(zh)))
       .fontSize(FontSize.xs)
       .fontWeight(this.seg === s ? FontWeight.Bold : FontWeight.Normal)
       .fontColor(this.seg === s ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
-      .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+      .padding({ left: 28, right: Space.md, top: Space.xs, bottom: Space.xs })
+      .overlay(this.segBadge(s), { align: Alignment.Start })
       .backgroundColor(this.seg === s ? this.accentColor() : Skin.surfaceBg(this.theme().surface))
       .borderRadius(Radius.full)
       .shadow(Shadow.card)
