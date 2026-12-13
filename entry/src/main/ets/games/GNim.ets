@@ -42,6 +42,8 @@ export struct GNim {
   /** ★ 第 1161 轮：焦点框自绘用的当前聚焦元素 id
    *   （`.focusBox()` 从不渲染 ⇒ 改用 `.outline()` 自己画）*/
   @State private tvFocus: string = '';
+  /** 复盘面板（联机） */
+  @State private replayOn: boolean = false;
   @State private autoId: number = -1;
   /** 演示动画（项目 C）：-1 = 未运行 */
   @State private demoId: number = -1;
@@ -455,8 +457,28 @@ export struct GNim {
         }
         .layoutWeight(1).padding(Space.xs).justifyContent(FlexAlign.SpaceBetween)
         .backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
+        Row({ space: Space.xs }) {
+          Text((TG('复盘'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(1).minFontSize(8).maxFontSize(FontSize.xxs).textOverflow({ overflow: TextOverflow.Ellipsis })
+          Text('↺').fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
+        }
+        .layoutWeight(1).padding(Space.xs).justifyContent(FlexAlign.SpaceBetween)
+        .backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
+        .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
+        .onClick(() => { Haptics.tap(); this.replayOn = !this.replayOn; })
       }
       .width('100%')
+
+      if (this.replayOn && LanMatch.isActive()) {
+        Text(LanMatch.replayText().length > 0 ? LanMatch.replayText() : TG('还没有落子'))
+          .fontSize(FontSize.xs)
+          .fontColor(this.theme.inkSoft)
+          .maxLines(3)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .width('100%')
+          .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.md)
+      }
 
       Button(TG('重开'))
       // ★ 2026-11-09：矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）

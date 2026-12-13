@@ -43,6 +43,8 @@ check('this.history.push(i)' in ttt, 'TTT 未记录落子历史')
 check(ttt.count('this.history.push(') >= 2, 'TTT 历史只记一侧（本地/远端应各记一次）')
 
 gomoku = read('games/GGomoku.ets')
+nim = read('games/GNim.ets')
+check("TG('复盘')" in nim and 'LanMatch.replayText()' in nim, 'Nim 缺复盘（统计格 + 面板）')
 rev = read('games/GReversi.ets')
 check("TG('复盘')" in rev and 'LanMatch.replayText()' in rev, '黑白棋缺复盘（统计格 + 面板）')
 c4 = read('games/GConnectFour.ets')
