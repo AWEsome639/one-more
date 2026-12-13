@@ -11,6 +11,7 @@
  */
 
 import { TG } from '../core/GameI18n';
+import { GameIcons } from '../core/GameIcons';
 import { toTrad } from '../core/I18n';
 import { router } from '@kit.ArkUI';
 import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent } from '../core/Design';
@@ -109,6 +110,12 @@ function categoryTips(c: GameCategory, en: boolean): string[] {
 @Entry
 @Component
 struct GuidePage {
+  /** 游戏图标位图（没有就退手柄） */
+  private gameIconRes(gid: string): Resource {
+    const r = GameIcons.res(gid);
+    return r !== undefined ? r : $r('app.media.ui_gamepad');
+  }
+
   @StorageProp('lang') langCode: string = 'zh';
   /** ★ 2026-10-13（P5）：主题色观察源（本页的 kv 键、强调色都跟主题色） */
   @StorageProp('accent') accentId: string = Palette.primary;
@@ -261,9 +268,8 @@ struct GuidePage {
   guideBody() {
     // 游戏头卡
     Row({ space: Space.md }) {
-      Text(this.meta ? this.meta.icon : '🎮')
-        .fontSize(36)
-        .width(64).height(64).textAlign(TextAlign.Center)
+      Image(this.gameIconRes(this.meta !== undefined ? this.meta.id : '')).objectFit(ImageFit.Contain)
+        .width(64).height(64)
         .backgroundColor(this.theme().surfaceAlt)
         .borderRadius(Radius.md)
       Column({ space: 4 }) {

@@ -12,6 +12,7 @@
  */
 
 import { LengthMetrics } from '@kit.ArkUI';
+import { GameIcons } from '../core/GameIcons';
 import { promptAction } from '@kit.ArkUI';
 import { TG } from '../core/GameI18n'
 import { TN } from '../core/I18n';
@@ -1095,7 +1096,7 @@ struct GameHost {
 @Builder
     placeholder() {
     Column({ space: Space.md }) {
-      Text(this.meta ? this.meta.icon : '🎮').fontSize(56)
+      Image(this.gameIconRes()).width(56).height(56).objectFit(ImageFit.Contain)
       Text(TG('这一款还在路上')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
         .fontColor(this.theme().ink)
       Text(this.meta ? displayName(this.meta) : '')   // ★ 繁體/其它语言都要走 displayName（2026-10-13 模拟器抓到）
@@ -1207,6 +1208,12 @@ struct GameHost {
       || this.gameId === 'nonogram' || this.gameId === 'solitaire' || this.gameId === 'spider_solitaire'
       || this.gameId === 'freecell' || this.gameId === 'mahjong_solitaire' || this.gameId === 'hitori'
       || this.gameId === 'kakuro' || this.gameId === 'kenken';
+  }
+
+  /** 游戏图标：优先用 gico_<id>.png 位图，没有就退回通用手柄图 */
+  private gameIconRes(): Resource {
+    const r = GameIcons.res(this.gameId);
+    return r !== undefined ? r : $r('app.media.ui_gamepad');
   }
 
   build() {

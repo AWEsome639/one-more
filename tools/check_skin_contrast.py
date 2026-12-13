@@ -99,3 +99,55 @@ def main() -> int:
 
 if __name__ == '__main__':
     sys.exit(main())
+
+# ── 深色模式模拟（与 Skin.tintDark 同一套数学）──
+def _ch(h, i):
+    return int(h[1 + i * 2:3 + i * 2], 16)
+
+
+def _mix(a, b, t):
+    return '#%02x%02x%02x' % tuple(round(_ch(a, i) * (1 - t) + _ch(b, i) * t) for i in range(3))
+
+
+def _tint_dark(base, skin, t, max_lum):
+    out = _mix(base, skin, t)
+    k = 1.0
+    while lum(out) > max_lum and k > 0.05:
+        k *= 0.85
+        out = '#%02x%02x%02x' % tuple(round(_ch(out, i) * 0.85) for i in range(3))
+    return out
+
+
+def dark_mode_checks():
+    design = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'Design.ets'),
+                     encoding='utf-8', errors='ignore').read()
+    dark = {}
+    for k in ('dInk', 'dInkSoft', 'dBg', 'dSurface'):
+        m = re.search(k + r"\s*:\s*string\s*=\s*'(#[0-9A-Fa-f]{6})'", design)
+        dark[k] = m.group(1) if m else ''
+    skin_src = io.open(SKIN, encoding='utf-8', errors='ignore').read()
+    # 从代码里取实际参数，代码改了门禁自动跟着改（否则 FAIL 不会出现）
+    mp = re.search(r'pageBg[\s\S]{0,220}?tintDark\([^,]+,[^,]+,\s*([\d.]+),\s*([\d.]+)\)', skin_src)
+    ms = re.search(r'surfaceBg[\s\S]{0,240}?tintDark\([^,]+,[^,]+,\s*([\d.]+),\s*([\d.]+)\)', skin_src)
+    if not (mp and ms):
+        return ['Skin.ets 里找不到 tintDark 调用（深色混色逻辑被删或改名）']
+    pt, pmax = float(mp.group(1)), float(mp.group(2))
+    st, smax = float(ms.group(1)), float(ms.group(2))
+    i = skin_src.find('static readonly DEFS')
+    j = skin_src.find('\n  ];', i)
+    seg = skin_src[i:j]
+    bad = []
+    for b in re.finditer(r"\{\s*id: '(\w+)'.*?pieceBlack: '(#\w+)'\s*\}", seg, re.S):
+        blk, sid = b.group(0), b.group(1)
+        mbg = re.search(r"bg: '(#\w+)'", blk)
+        msf = re.search(r"surface: '(#\w+)'", blk)
+        if not (mbg and msf):
+            continue
+        page = _tint_dark(dark['dBg'], mbg.group(1), pt, pmax)
+        surf = _tint_dark(dark['dSurface'], msf.group(1), st, smax)
+        c1 = contrast(dark['dInk'], page)
+        c2 = contrast(dark['dInkSoft'], surf)
+        if c1 < THRESHOLD or c2 < THRESHOLD:
+            bad.append('%s 深色：ink/page=%.2f inkSoft/surface=%.2f (page %s, surface %s)'
+                       % (sid, c1, c2, page, surf))
+    return bad

@@ -103,23 +103,59 @@ export class Skin {
     return (r * 0.299 + g * 0.587 + b * 0.114) / 255 < 0.42;
   }
 
+  /** 深色模式下把皮肤颜色混进主题底色，但把亮度封顶，保证文字对比度不被拉垮 */
+  private static ch(hex: string, i: number): number {
+    return parseInt(hex.substring(1 + i * 2, 3 + i * 2), 16);
+  }
+
+  private static mixHex(a: string, b: string, t: number): string {
+    const r: number = Math.round(Skin.ch(a, 0) * (1 - t) + Skin.ch(b, 0) * t);
+    const g: number = Math.round(Skin.ch(a, 1) * (1 - t) + Skin.ch(b, 1) * t);
+    const bl: number = Math.round(Skin.ch(a, 2) * (1 - t) + Skin.ch(b, 2) * t);
+    return '#' + r.toString(16).padStart(2, '0') + g.toString(16).padStart(2, '0')
+      + bl.toString(16).padStart(2, '0');
+  }
+
+  private static lumOf(hex: string): number {
+    const f = (c: number): number => {
+      const s: number = c / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * f(Skin.ch(hex, 0)) + 0.7152 * f(Skin.ch(hex, 1)) + 0.0722 * f(Skin.ch(hex, 2));
+  }
+
+  /** 混色后按比例压暗，直到亮度 <= maxLum（默认 0.03，够底色又不影响 4.5:1） */
+  private static tintDark(base: string, skin: string, t: number, maxLum: number): string {
+    let out: string = Skin.mixHex(base, skin, t);
+    let k: number = 1;
+    while (Skin.lumOf(out) > maxLum && k > 0.05) {
+      k = k * 0.85;
+      const r: number = Math.round(Skin.ch(out, 0) * 0.85);
+      const g: number = Math.round(Skin.ch(out, 1) * 0.85);
+      const bl: number = Math.round(Skin.ch(out, 2) * 0.85);
+      out = '#' + r.toString(16).padStart(2, '0') + g.toString(16).padStart(2, '0')
+        + bl.toString(16).padStart(2, '0');
+    }
+    return out;
+  }
+
   static pageBg(themeBg: string): string {
-    if (Skin.isDarkBg(themeBg)) { return themeBg; }
+    if (Skin.isDarkBg(themeBg)) { return Skin.tintDark(themeBg, Skin.def().bg, 0.40, 0.03); }
     return Skin.def().bg;
   }
 
   static barBg(themeBg: string): string {
-    if (Skin.isDarkBg(themeBg)) { return themeBg; }
+    if (Skin.isDarkBg(themeBg)) { return Skin.tintDark(themeBg, Skin.def().surface, 0.35, 0.03); }
     return Skin.def().surface;
   }
 
   static surfaceBg(themeSurface: string): string {
-    if (Skin.isDarkBg(themeSurface)) { return themeSurface; }
+    if (Skin.isDarkBg(themeSurface)) { return Skin.tintDark(themeSurface, Skin.def().surface, 0.35, 0.03); }
     return Skin.def().surface;
   }
 
   static altBg(themeAlt: string): string {
-    if (Skin.isDarkBg(themeAlt)) { return themeAlt; }
+    if (Skin.isDarkBg(themeAlt)) { return Skin.tintDark(themeAlt, Skin.def().bg, 0.30, 0.04); }
     return Skin.def().bg;
   }
 

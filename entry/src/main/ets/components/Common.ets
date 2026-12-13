@@ -6,6 +6,7 @@
  */
 
 import { LengthMetrics } from '@kit.ArkUI';
+import { GameIcons } from '../core/GameIcons';
 import { TG } from '../core/GameI18n';
 import { Bp } from '../core/Bp';
 import { LevelCurve } from '../core/LevelCurve';
@@ -1067,6 +1068,12 @@ function fmtBest(n: number, compact: boolean): string {
 /** ───────────── 游戏卡 ───────────── */
 @Component
 export struct GameCard {
+  /** 游戏图标位图（没有就退手柄） */
+  private iconRes56(): Resource {
+    const r = GameIcons.res(this.meta.id);
+    return r !== undefined ? r : $r('app.media.ui_gamepad');
+  }
+
   @Prop meta: GameMeta;
   // ★ 必须自己观察语言：ArkUI 只认 @State/@Prop/@StorageProp 的读取，
   //   光调 displayName()（读静态字段）不会让这张卡重渲染
@@ -1424,8 +1431,7 @@ build() {
               .shadow({ radius: 4, color: '#26000000', offsetX: 0, offsetY: 1 })
           } else {
             // 兜底：资源表里没有这一款（理论上不会发生）⇒ 仍然画 emoji，别开天窗
-            Text(this.meta.icon).fontSize(FontSize.xxl).width(56).height(56)
-              .textAlign(TextAlign.Center)
+            Image(this.iconRes56()).width(56).height(56).objectFit(ImageFit.Contain)
           }
           if (this.playedTodayNow()) {
             Text('✓')

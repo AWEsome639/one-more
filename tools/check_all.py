@@ -48,6 +48,7 @@ GATES = [
     ('AI 公平性2', ['tools/check_ai_fairplay2.py']),
     ('包体预算', ['tools/check_package_budget.py']),
     ('图标生图', ['tools/check_icon_images.py']),
+    ('游戏图标', ['tools/check_game_icons.py']),
     ('CI 白名单', ['tools/check_ci_whitelist.py']),
     ('媒体卫生', ['tools/check_media_clean.py']),
     ('皮肤对比度', ['tools/check_skin_contrast.py']),
