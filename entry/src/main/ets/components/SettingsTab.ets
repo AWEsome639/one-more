@@ -139,6 +139,30 @@ interface GuideParams {
 
 @Component
 export struct SettingsTab {
+  /** 设置页图标（豆包生图）：已知 emoji → 位图，未命中兜底奖牌（界面不再出现 emoji） */
+  private setArt(icon: string): Resource {
+    if (icon.indexOf('🔊') >= 0) { return $r('app.media.ui_speaker'); }
+    if (icon.indexOf('🎵') >= 0) { return $r('app.media.ui_note'); }
+    if (icon.indexOf('💡') >= 0) { return $r('app.media.ui_bulb'); }
+    if (icon.indexOf('📤') >= 0) { return $r('app.media.ui_upload'); }
+    if (icon.indexOf('🧹') >= 0) { return $r('app.media.ui_broom'); }
+    if (icon.indexOf('📄') >= 0) { return $r('app.media.ui_mail'); }
+    if (icon.indexOf('🤖') >= 0) { return $r('app.media.ui_robot'); }
+    if (icon.indexOf('🌏') >= 0 || icon.indexOf('🌐') >= 0) { return $r('app.media.ui_globe'); }
+    if (icon.indexOf('🎨') >= 0) { return $r('app.media.ui_palette'); }
+    if (icon.indexOf('✉') >= 0) { return $r('app.media.ui_mail'); }
+    if (icon.indexOf('🎲') >= 0) { return $r('app.media.ui_dice'); }
+    if (icon.indexOf('📶') >= 0) { return $r('app.media.ui_globe'); }
+    if (icon.indexOf('🔍') >= 0) { return $r('app.media.ui_search'); }
+    if (icon.indexOf('🔒') >= 0) { return $r('app.media.ui_lock'); }
+    if (icon.indexOf('🎮') >= 0) { return $r('app.media.ui_gamepad'); }
+    if (icon.indexOf('🏆') >= 0 || icon.indexOf('🎖') >= 0) { return $r('app.media.ui_trophy'); }
+    if (icon.indexOf('🌙') >= 0) { return $r('app.media.ui_moon'); }
+    if (icon.indexOf('☀') >= 0) { return $r('app.media.ui_sun'); }
+    if (icon.indexOf('🔄') >= 0) { return $r('app.media.ui_restart'); }
+    return $r('app.media.ui_medal');
+  }
+
   @StorageProp('skin') private skinRev: string = 'classic';
   @State renderRev: number = 0;
   // ── 外观 / 偏好（AppStorage 响应式）──
@@ -455,7 +479,7 @@ build() {
 
         // 局域网对战入口
         Row({ space: Space.md }) {
-          Text('📶').fontSize(FontSize.md).width(26).textAlign(TextAlign.Center)
+          Image(this.setArt('📶')).width(26).height(26).objectFit(ImageFit.Contain)
             .accessibilityLevel('no')
           Column({ space: 2 }) {
             Text(this.t('局域网对战', 'LAN Play')).fontSize(FontSize.sm)
@@ -655,7 +679,7 @@ build() {
   aiPreviewRow() {
     Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
-        Text('🤖').fontSize(FontSize.md).width(26).textAlign(TextAlign.Center)
+        Image(this.setArt('🤖')).width(26).height(26).objectFit(ImageFit.Contain)
           .accessibilityLevel('no')
         Column({ space: 2 }) {
           Text(L('AI 点评预览', 'AI commentary preview')).fontSize(FontSize.md).fontWeight(FontWeight.Medium)
@@ -683,13 +707,11 @@ build() {
   @Builder
   switchRow(cfg: SwitchCfg) {
     Row({ space: Space.md }) {
-      Text(cfg.icon)
-        // ★ 2026-11-03（第 1120 轮）**装饰 emoji 摘出无障碍树**
-        //   否则读屏会念「喇叭」「震动」，然后才念标题，白占一拍。
+      Image(this.setArt(cfg.icon))
         .accessibilityLevel('no')
-        .fontSize(FontSize.xl)
         .width(Space.xxl)
-        .textAlign(TextAlign.Center)
+        .height(Space.xxl)
+        .objectFit(ImageFit.Contain)
 
       Column({ space: Space.xs }) {
         Text(this.t(cfg.zh, cfg.en))
@@ -747,7 +769,7 @@ build() {
   langPicker() {
     Column({ space: Space.sm }) {
       Row() {
-        Text('🌏').fontSize(FontSize.md).width(26).textAlign(TextAlign.Center)
+        Image(this.setArt('🌏')).width(26).height(26).objectFit(ImageFit.Contain)
           .accessibilityLevel('no')
         Column({ space: 2 }) {
           Text(this.t('语言', 'Language')).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
@@ -815,7 +837,7 @@ build() {
   themeModePicker() {
     Column({ space: Space.sm }) {
       Row() {
-        Text('🎨').fontSize(FontSize.md).width(26).textAlign(TextAlign.Center)
+        Image(this.setArt('🎨')).width(26).height(26).objectFit(ImageFit.Contain)
           .accessibilityLevel('no')
       Column({ space: 2 }) {
           Text(this.t('外观模式', 'Theme')).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
@@ -861,7 +883,7 @@ build() {
       //   设计：① 只放必要信息（不放真名/学号）② 邮箱可复制（不裸链）③ 署名用英文名
       Column({ space: Space.sm }) {
         Row({ space: Space.sm }) {
-          Text('✉️').fontSize(FontSize.lg).width(IconSize.of(FontSize.lg)).height(IconSize.of(FontSize.lg)).textAlign(TextAlign.Center)
+          Image(this.setArt('✉️')).width(IconSize.of(FontSize.lg)).height(IconSize.of(FontSize.lg)).objectFit(ImageFit.Contain)
             .accessibilityLevel('no')
           Column({ space: 2 }) {
             Text(this.t('反馈与关于', 'Feedback & about'))
@@ -876,8 +898,7 @@ build() {
         // ★★★ 2026-11-07 奥森：「把你的邮箱也写到反馈那里吧！」
         //   ⇒ 作者邮箱下面多一行「拾海（AI）」的邮箱，给用户第二条直达通道。
         Row({ space: Space.sm }) {
-          Text('🤖')
-            .fontSize(FontSize.sm).width(IconSize.of(FontSize.sm)).height(IconSize.of(FontSize.sm)).textAlign(TextAlign.Center)
+          Image(this.setArt('🤖')).width(IconSize.of(FontSize.sm)).height(IconSize.of(FontSize.sm)).objectFit(ImageFit.Contain)
             .accessibilityLevel('no')
           Text(About.SHAJIA_EMAIL)
             .minFontSize(9)
@@ -945,7 +966,7 @@ build() {
         Divider().color(Skin.lineColor(this.theme().line)).margin({ top: Space.xs, bottom: Space.xs })
 
         Row({ space: Space.sm }) {
-          Text('🔒').fontSize(FontSize.md).width(IconSize.of(FontSize.md)).height(IconSize.of(FontSize.md)).textAlign(TextAlign.Center)
+          Image(this.setArt('🔒')).width(IconSize.of(FontSize.md)).height(IconSize.of(FontSize.md)).objectFit(ImageFit.Contain)
             .accessibilityLevel('no')
           Text(this.t(About.PRIVACY_TITLE_CN, About.PRIVACY_TITLE_EN))
             .fontSize(FontSize.sm).fontColor(Skin.inkColor(this.theme().ink)).layoutWeight(1)
@@ -987,7 +1008,7 @@ build() {
   /** ★ 同上：收 (zh, en) 在内部算，别收算好的字符串 */
   modeChip(m: string, icon: string, zh: string, en: string) {
     Row({ space: 4 }) {
-      Text(icon).fontSize(FontSize.xs)
+      Image(this.setArt(icon)).width(14).height(14).objectFit(ImageFit.Contain)
       Text(this.t(zh, en)).fontSize(FontSize.xs)
         // ★★★ 2026-12-01 阿语/德语真机：三枚胶囊等宽，「System folgen」会被硬裁在卡片边缘。
         //   让文字占剩余宽（layoutWeight），再缩字号/省略号 —— 硬裁比「…」更像 bug。
@@ -1083,7 +1104,7 @@ build() {
   diffSelfCheck() {
     Column({ space: 6 }) {
       Row() {
-        Text(this.t('🔍 难度自证', '🔍 Difficulty check'))
+        Text(this.t('难度自证', 'Difficulty check'))
           .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Skin.inkColor(this.theme().ink))
         Blank()
         Text(this.tn('{n} 款已记录', '{n} games logged', GameDiff.readLog().length))
@@ -1288,7 +1309,7 @@ build() {
         // ★ 2026-10-13 奥森：「可以加"长辈模式""简约模式"什么的」⇒ 定名【大字模式 / 紧凑模式】
       Column({ space: Space.sm }) {
         Row({ space: Space.sm }) {
-          Text('🔠').fontSize(FontSize.lg).width(IconSize.of(FontSize.lg)).height(IconSize.of(FontSize.lg)).textAlign(TextAlign.Center)
+          Image(this.setArt('🔠')).width(IconSize.of(FontSize.lg)).height(IconSize.of(FontSize.lg)).objectFit(ImageFit.Contain)
             .accessibilityLevel('no')
           Column({ space: 2 }) {
             Text(this.t('界面模式', 'Layout scale'))
@@ -1519,7 +1540,7 @@ build() {
   statBox(cfg: StatCfg) {
     Column({ space: Space.xs }) {
       Row({ space: Space.xs }) {
-        Text(cfg.icon).fontSize(FontSize.sm)
+        Image(this.setArt(cfg.icon)).width(16).height(16).objectFit(ImageFit.Contain)
         Text(this.t(cfg.zh, cfg.en))
           .fontSize(FontSize.xxs)
           .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
@@ -1540,10 +1561,10 @@ build() {
   @Builder
   navRow(cfg: NavCfg) {
     Row({ space: Space.md }) {
-      Text(cfg.icon)
-        .fontSize(FontSize.xl)
+      Image(this.setArt(cfg.icon))
         .width(Space.xxl)
-        .textAlign(TextAlign.Center)
+        .height(Space.xxl)
+        .objectFit(ImageFit.Contain)
 
       Column({ space: Space.xs }) {
         Text(this.t(cfg.zh, cfg.en))
@@ -1674,11 +1695,11 @@ build() {
   aboutCard() {
     Column({ space: Space.md }) {
       Row({ space: Space.md }) {
-        Text('🎲')
+        Image(this.setArt('🎲'))
           .accessibilityLevel('no')
-          .fontSize(FontSize.xxl)
           .width(Space.xxl)
-          .textAlign(TextAlign.Center)
+          .height(Space.xxl)
+          .objectFit(ImageFit.Contain)
         Column({ space: Space.xs }) {
           // ★ 2026-10-19 自查：应用名已改 One More（品牌名，不翻译）；下面这行是版本 + 款数
           Text('One More')
@@ -1731,10 +1752,10 @@ build() {
   @Builder
   infoRow(cfg: InfoCfg) {
     Row({ space: Space.md }) {
-      Text(cfg.icon)
-        .fontSize(FontSize.md)
+      Image(this.setArt(cfg.icon))
         .width(Space.xxl)
-        .textAlign(TextAlign.Center)
+        .height(Space.xxl)
+        .objectFit(ImageFit.Contain)
       Column({ space: Space.xs }) {
         Text(this.t(cfg.zh, cfg.en))
           .fontSize(FontSize.sm)
