@@ -43,6 +43,7 @@ GATES = [
     ('联机重开投票', ['tools/check_lan_restart.py']),
     ('联机观战', ['tools/check_lan_watch.py']),
     ('联机矩阵', ['tools/check_lan_matrix.py']),
+    ('联机回合守卫', ['tools/check_lan_guard.py']),
     ('AI 公平性2', ['tools/check_ai_fairplay2.py']),
     ('包体预算', ['tools/check_package_budget.py']),
     ('图标生图', ['tools/check_icon_images.py']),
