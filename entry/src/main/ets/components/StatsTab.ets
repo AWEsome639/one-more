@@ -617,7 +617,7 @@ build() {
    */
     /** 统计页图标（豆包生图）：已知 emoji 一律换位图 */
   private hasArt(icon: string): boolean {
-    return icon === '🔥' || icon === '📅' || icon === '⭐' || icon === '🏆' || icon === '🎯';
+    return icon === '🔥' || icon === '📅' || icon === '⭐' || icon === '🏆' || icon === '🎯' || icon === '🏅';
   }
 
   private chipArt(icon: string): Resource {
@@ -626,6 +626,23 @@ build() {
     if (icon === '🏆') { return $r('app.media.ui_trophy'); }
     if (icon === '⭐') { return $r('app.media.ui_star'); }
     if (icon === '🎯') { return $r('app.media.ui_target'); }
+    if (icon === '🏅') { return $r('app.media.ui_medal'); }
+    return $r('app.media.ui_medal');
+
+  }
+  /** 成就图标映射：emoji → 豆包生图；没命中一律奖牌（保证界面里不再出现 emoji） */
+  private achArt(icon: string): Resource {
+    if (icon === '🏆' || icon === '🥇' || icon === '👑' || icon === '🎖') { return $r('app.media.ui_trophy'); }
+    if (icon === '⭐' || icon === '🌟' || icon === '✨' || icon === '💫') { return $r('app.media.ui_star'); }
+    if (icon === '🎯' || icon === '⛳' || icon === '🎳') { return $r('app.media.ui_target'); }
+    if (icon === '🔥' || icon === '⚡' || icon === '💥' || icon === '💪') { return $r('app.media.ui_flame'); }
+    if (icon === '💎' || icon === '💠' || icon === '🔮') { return $r('app.media.ui_gem'); }
+    if (icon === '🥈' || icon === '🥉' || icon === '🎗') { return $r('app.media.ui_medal'); }
+    if (icon === '🎮' || icon === '🕹' || icon === '🎲' || icon === '♟' || icon === '♔' || icon === '♠') { return $r('app.media.ui_gamepad'); }
+    if (icon === '⏱' || icon === '⏰' || icon === '⏳' || icon === '🕐') { return $r('app.media.ui_clock'); }
+    if (icon === '📅' || icon === '📆') { return $r('app.media.ui_calendar'); }
+    if (icon.indexOf('🌙') >= 0) { return $r('app.media.ui_moon'); }
+    if (icon.indexOf('☀') >= 0) { return $r('app.media.ui_sun'); }
     return $r('app.media.ui_medal');
   }
 
@@ -1043,8 +1060,11 @@ build() {
   achvWall() {
     Column({ space: Space.md }) {
       Row() {
-        Text(TG('🏅 成就')).fontSize(FontSize.md).fontWeight(FontWeight.Bold)
-          .fontColor(Skin.inkColor(this.theme().ink))
+        Row({ space: Space.xs }) {
+          Image($r('app.media.ui_trophy')).width(18).height(18).objectFit(ImageFit.Contain)
+          Text(TG('🏅 成就').replace('🏅 ', '')).fontSize(FontSize.md).fontWeight(FontWeight.Bold)
+            .fontColor(Skin.inkColor(this.theme().ink))
+        }
         Blank()
         Text(Digits(String(this.unlockedIds().length), this.langCode) + ' / ' +
           Digits(String(ProgressStore.achievementList().length), this.langCode))
@@ -1107,11 +1127,18 @@ build() {
             //   ⇒ 零余量 ⇒ 实拍出看到省略号
             //   收到 Space.xs(13) + 图标 30 ⇒ 文字区 99vp，够了
             Row({ space: Space.xs }) {
-              Text(ProgressStore.isUnlocked(a[0]) ? a[1] : '🔒')
-                .fontSize(FontSize.xl)
-                .width(30).height(30).textAlign(TextAlign.Center)
-                .backgroundColor(ProgressStore.isUnlocked(a[0]) ? Palette.tint('1A') : Skin.altBg(this.theme().surfaceAlt))
-                .borderRadius(Radius.sm)
+              Stack() {
+                if (ProgressStore.isUnlocked(a[0])) {
+                  Image(this.achArt(a[1]))
+                    .width(22).height(22).objectFit(ImageFit.Contain).borderRadius(5)
+                } else {
+                  Image($r('app.media.ui_lock'))
+                    .width(20).height(20).objectFit(ImageFit.Contain).opacity(0.75)
+                }
+              }
+              .width(30).height(30)
+              .backgroundColor(ProgressStore.isUnlocked(a[0]) ? Palette.tint('1A') : Skin.altBg(this.theme().surfaceAlt))
+              .borderRadius(Radius.sm)
               Column({ space: 1 }) {
                 Text(this.t(a[2], a.length >= 6 ? a[4] : a[2]))
                   .fontSize(FontSize.xs).minFontSize(8).maxFontSize(FontSize.xs)
@@ -1280,11 +1307,18 @@ build() {
   @Builder
   achvCell(a: string[]) {
     Row({ space: Space.sm }) {
-      Text(ProgressStore.isUnlocked(a[0]) ? a[1] : '🔒')
-        .fontSize(FontSize.xl)
-        .width(36).height(36).textAlign(TextAlign.Center)
-        .backgroundColor(ProgressStore.isUnlocked(a[0]) ? Palette.tint('1A') : Skin.altBg(this.theme().surfaceAlt))
-        .borderRadius(Radius.sm)
+      Stack() {
+        if (ProgressStore.isUnlocked(a[0])) {
+          Image(this.achArt(a[1]))
+            .width(26).height(26).objectFit(ImageFit.Contain).borderRadius(6)
+        } else {
+          Image($r('app.media.ui_lock'))
+            .width(24).height(24).objectFit(ImageFit.Contain).opacity(0.75)
+        }
+      }
+      .width(36).height(36)
+      .backgroundColor(ProgressStore.isUnlocked(a[0]) ? Palette.tint('1A') : Skin.altBg(this.theme().surfaceAlt))
+      .borderRadius(Radius.sm)
       Column({ space: 1 }) {
         Text(this.t(a[2], a.length >= 6 ? a[4] : a[2]))
           .fontSize(FontSize.xs)

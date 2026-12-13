@@ -42,6 +42,17 @@ for res, label in (('ui_flame', '连胜'), ('ui_calendar', '今日'), ('ui_targe
     if not os.path.exists(os.path.join(MEDIA, res + '.png')):
         fails.append('缺资源 %s.png' % res)
 
+if 'achArt(' not in stats:
+    fails.append('StatsTab 成就卡未用 achArt 位图')
+if 'app.media.ui_lock' not in stats:
+    fails.append('StatsTab 未引用 ui_lock（锁图标）')
+if not os.path.exists(os.path.join(MEDIA, 'ui_lock.png')):
+    fails.append('缺资源 ui_lock.png')
+
+for glyph in ("? a[1] : '🔒'", "TG('🏅 成就')"):
+    if glyph in stats:
+        fails.append('成就墙又用回了字形：%s' % glyph)
+
 banned = ["Text(this.fav ? '⭐' : '☆')", "Text('?')", "Text('↻')"]
 for b in banned:
     if b in host:
