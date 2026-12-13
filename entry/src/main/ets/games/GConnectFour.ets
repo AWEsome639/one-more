@@ -74,6 +74,9 @@ export struct GConnectFour {
   private history: number[] = [];
   @State private msg: string = TG('点一列投子');
   @State private over: boolean = false;
+  /** 干扰：每方 1 枚，炸掉某列最上面的对方棋子（不消耗本回合） */
+  @State private bombLeft: number = 1;
+  @State private bombArmed: boolean = false;
   /** 复盘面板（联机两端历史一致） */
   @State private replayOn: boolean = false;
   @State private won: boolean = false;
@@ -102,6 +105,7 @@ export struct GConnectFour {
     this.runWhyTest();  // ★ 竞速模式：本局开始计时
     // ★ 联机对局：对方走 AI 那一方 —— 收到列号就当成「电脑的那一步」应用
     LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
+    LanMatch.setItemHandler((d: string) => { this.onRemoteItem(Number(d)); });
     LanMatch.setHandler((d: string) => {
       const c: number = Number.parseInt(d, 10);
       if (isNaN(c) || this.over) {
@@ -472,6 +476,22 @@ export struct GConnectFour {
   }
 
   private tap(c: number): void {
+    // 干扰已上膛：炸掉该列最上面的对方棋子（必须在落子逻辑之前）
+    if (this.bombArmed && LanMatch.isActive() && this.bombLeft > 0 && LanMatch.myTurn()) {
+      const tr: number = this.topRowOf(c);
+      if (tr >= 0 && this.cells[this.idx(tr, c)] === AI) {
+        Haptics.tap();
+        this.bombArmed = false;
+        this.bombLeft = this.bombLeft - 1;
+        const b: number[] = this.cells.slice();
+        b[this.idx(tr, c)] = 0;
+        this.cells = b;
+        LanMatch.sendItem(String(c));
+        return;
+      }
+      this.bombArmed = false;
+      return;
+    }
     if (this.over || this.busy) {
       return;
     }
@@ -506,6 +526,27 @@ export struct GConnectFour {
       this.aiTimer = -1;
       this.aiTurn();
     }, AI_DELAY);
+  }
+
+  /** 收到对方干扰：炸掉该列最上面的我方棋子 */
+  onRemoteItem(c: number): void {
+    const tr: number = this.topRowOf(c);
+    if (tr >= 0 && this.cells[this.idx(tr, c)] === ME) {
+      const b: number[] = this.cells.slice();
+      b[this.idx(tr, c)] = 0;
+      this.cells = b;
+      Haptics.tap();
+    }
+  }
+
+  /** 某列最上面（r 最小）的棋子行；空列 -1 */
+  private topRowOf(c: number): number {
+    for (let r = 0; r < this.diffTotal; r++) {
+      if (this.cells[this.idx(r, c)] !== 0) {
+        return r;
+      }
+    }
+    return -1;
   }
 
   /** 一步的「为什么」（纯函数，可复算） */
@@ -792,6 +833,23 @@ export struct GConnectFour {
           if (!LanMatch.isActive() || this.moves > 0) { return; }
           Haptics.tap();
           LanMatch.sendGive();
+        })
+
+      // 干扰：炸掉某列最上面的对方棋子（每方 1 枚，不消耗本回合）
+      Button(TG('干扰'))
+      .visibility(LanMatch.isActive() && this.bombLeft > 0 && this.moves > 0 ? Visibility.Visible : Visibility.None)
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+        .fontSize(FontSize.sm)
+        .fontColor(this.theme.ink)
+        .backgroundColor(this.theme.surfaceAlt)
+        .borderRadius(Radius.md)
+        .width('100%')
+        .height(46)
+        .onClick(() => {
+          if (!LanMatch.isActive() || this.bombLeft <= 0 || this.moves <= 0) { return; }
+          if (!LanMatch.myTurn()) { return; }
+          Haptics.tap();
+          this.bombArmed = !this.bombArmed;
         })
 
       Button(TG('重开'))
