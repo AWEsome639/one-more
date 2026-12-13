@@ -102,6 +102,8 @@ export struct GReversi {
   onFinish: (r: GameResult) => void = () => {};
 
   @State private cells: number[] = [];
+  /** 复盘面板（联机） */
+  @State private replayOn: boolean = false;
   @State private turn: number = BLACK;
   @State private legalNow: number[] = [];
   @State private bCount: number = 2;
@@ -638,8 +640,31 @@ export struct GReversi {
         .backgroundColor(this.theme.surface)
         .borderRadius(Radius.md)
         .shadow(Shadow.card)
+        Column({ space: 2 }) {
+        Text((TG('复盘'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+        Text('↺').fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
+        }
+        .layoutWeight(1.1)
+        .padding(Space.sm)
+        .backgroundColor(this.theme.surface)
+        .borderRadius(Radius.md)
+        .shadow(Shadow.card)
+        .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
+        .onClick(() => { Haptics.tap(); this.replayOn = !this.replayOn; })
       }
       .width('100%')
+
+      if (this.replayOn && LanMatch.isActive()) {
+        Text(LanMatch.replayText().length > 0 ? LanMatch.replayText() : TG('还没有落子'))
+          .fontSize(FontSize.xs)
+          .fontColor(this.theme.inkSoft)
+          .maxLines(3)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .width('100%')
+          .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+          .backgroundColor(this.theme.surfaceAlt)
+          .borderRadius(Radius.md)
+      }
 
       Button(TG('重新开始'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
