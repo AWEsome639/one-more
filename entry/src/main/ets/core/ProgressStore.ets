@@ -329,7 +329,18 @@ export class ProgressStore {
       if (savedSkin.length > 0) {
         Skin.set(savedSkin);
       }
-      ProgressStore.ready = true;
+            // ★ 启动参数 --ps theme：所有持久值都读完后再应用一次，确保不被打回（只用于真机截图）
+      const forcedTheme: string = AppStorage.get<string>('forcedTheme') ?? '';
+      if (forcedTheme.length > 0) {
+        AppStorage.setOrCreate(Keys.themeMode, forcedTheme);
+        ProgressStore.applyThemeMode(forcedTheme);
+      }
+      // ★ 启动参数 --ps lang：所有持久值读完后再应用一次，确保不被打回（只用于真机截图）
+      const forcedLang: string = AppStorage.get<string>('forcedLang') ?? '';
+      if (forcedLang.length > 0) {
+        I18n.set(forcedLang);
+      }
+ProgressStore.ready = true;
     } catch (e) {
       // 兜底：内存态也要能跑（持久化失败不该让 app 起不来）
       AppStorage.setOrCreate(Keys.xp, 0);

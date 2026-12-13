@@ -68,6 +68,23 @@ export default class EntryAbility extends UIAbility {
     //   ⇒ 落到 `onemore_progress` 库的 'uiMode' 键（与 `lang` 同一个库、同一套写法）。
     //   ⚠️ 必须在第一帧（onWindowStageCreate→loadContent）之前跑完，否则会先按 NORMAL 画一帧。
     this.loadUiMode();
+    // ★ 2026-12-14：调试直达深浅 —— `--ps theme light`（只用于真机截图；恢复流程末尾会再应用一次）
+    try {
+      const th: string = ((want.parameters ?? {}) as Record<string, Object>)['theme'] as string;
+      if (th === 'light' || th === 'dark' || th === 'system') {
+        AppStorage.setOrCreate<string>('forcedTheme', th);
+        ProgressStore.applyThemeMode(th);
+      }
+    } catch (err) { /* 忽略 */ }
+
+    // ★ 2026-12-14：调试直达语言 —— `--ps lang zh`（只用于真机截图；恢复流程末尾会再应用一次）
+    try {
+      const lg: string = ((want.parameters ?? {}) as Record<string, Object>)['lang'] as string;
+      if (lg !== undefined && lg !== null && lg.length > 0) {
+        AppStorage.setOrCreate<string>('forcedLang', lg);
+      }
+    } catch (err) { /* 忽略 */ }
+
     // ★ 2026-12-14：调试直达皮肤 —— `aa start … --ps skin wood` 启动即用该皮肤（只用于真机截图）
     try {
       const sk: string = ((want.parameters ?? {}) as Record<string, Object>)['skin'] as string;
