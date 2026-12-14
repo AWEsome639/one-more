@@ -369,18 +369,25 @@ export struct GAmazons {
   /** 对方请求联机悔棋 ⇒ 弹窗确认 */
   private askLanUndo(): void {
     console.info('AMZUNDO req received hist=' + String(this.hist.length));
+    // 网络回调里直接弹窗在真机会被吞（§943）⇒ 丢回 UI 线程再弹
+    setTimeout(() => { this.showUndoDialog(); }, 0);
+  }
+
+  private showUndoDialog(): void {
+    console.info('AMZUNDO dialog open hist=' + String(this.hist.length));
     promptAction.showDialog({
       title: TG('悔棋'),
       message: TG('对手请求悔棋，同意吗？'),
       buttons: [{ text: TG('拒绝'), color: '#888888' }, { text: TG('同意'), color: '#2E7D32' }]
     }).then((res: promptAction.ShowDialogSuccessResponse) => {
+      console.info('AMZUNDO dialog answer ' + String(res.index));
       if (res.index === 1) {
         this.applyLanUndo();
         LanMatch.answerUndo(true);
       } else {
         LanMatch.answerUndo(false);
       }
-    }).catch(() => { LanMatch.answerUndo(false); });
+    }).catch(() => { console.info('AMZUNDO dialog failed'); LanMatch.answerUndo(false); });
   }
 
   /** 双方同步撤回最后一手（含箭）：棋子回起点、落点与箭格清空、回合交还 */
