@@ -317,6 +317,33 @@ export struct GBreakthrough {
     return best;
   }
 
+  /** 悔棋：撤销最近一步；人机模式连撤「AI 回应 + 自己那步」 */
+  private undoMove(): void {
+    if (this.over || this.hist.length === 0 || LanMatch.isActive()) { return; }
+    this.cancelAi();
+    const revert = (code: number): void => {
+      const from: number = Math.floor(code / 100);
+      const to: number = code % 100;
+      const c: number[] = this.cells.slice();
+      c[from] = c[to];
+      c[to] = EMPTY;
+      this.cells = c;
+      this.turn = c[from];
+    };
+    let last: number = this.hist.pop() as number;
+    revert(last);
+    if (!this.hotSeat && this.turn === B && this.hist.length > 0) {
+      last = this.hist.pop() as number;
+      revert(last);
+    }
+    this.sel = -1;
+    this.hintIdx = -1;
+    this.over = false;
+    this.msg = (this.turn === W ? TG('白方') : TG('黑方')) + TG('走子') + ' · ' + TG('已悔棋');
+    this.tick++;
+    this.draw();
+  }
+
   private hint(): void {
     if (this.over || !this.canAct()) { return; }
     const mv: number[] = this.bestMove();
@@ -490,6 +517,11 @@ export struct GBreakthrough {
             this.draw();
             if (!this.hotSeat) { this.scheduleAi(); }
           })
+        Button(TG('悔棋')).fontSize(FontSize.sm)
+          .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
+          .fontColor(Skin.inkColor(this.theme.ink))
+          .height(34).layoutWeight(1)
+          .onClick(() => { Haptics.tap(); this.undoMove(); })
       }
       .width('100%')
     }
