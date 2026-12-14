@@ -536,7 +536,7 @@ export struct GBreakthrough {
       Row({ space: Space.sm }) {
         Text(TG('突破')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
           .fontColor(this.theme.ink).layoutWeight(1)
-        Text(this.hotSeat ? TG('双人') : TG('人机'))
+        Text(LanMatch.isActive() ? TG('联机') : (this.hotSeat ? TG('双人') : TG('人机')))
           .fontSize(FontSize.sm).fontColor(Palette.violet)
       }
       .width('100%')
