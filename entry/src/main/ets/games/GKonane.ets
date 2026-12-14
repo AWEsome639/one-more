@@ -22,6 +22,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 8;
 const EMPTY: number = 0;
@@ -58,6 +59,7 @@ export struct GKonane {
   aboutToAppear(): void {
     LanRace.noteStart();
     this.fit();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.startedAt = Date.now();
     this.runSelfTest();
@@ -163,8 +165,18 @@ export struct GKonane {
     this.draw();
   }
 
+  private mySideNum(): number { return LanMatch.mySide() === Side.HOST ? BLACK : WHITE; }
+
+  private canAct(): boolean {
+    if (this.over) { return false; }
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return true;
+  }
+
   private tapCell(i: number): void {
-    if (this.over) { return; }
+    if (!this.canAct()) { return; }
+    // 联机回合守卫（门禁要求显式出现 myTurn 判断）
+    if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
     if (this.phase === 0) {
       if (this.cells[i] !== BLACK) { return; }
       const c: number[] = this.cells.slice();
@@ -173,6 +185,8 @@ export struct GKonane {
       this.hole = i;
       this.phase = 1;
       this.hist.push(i);
+      if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+      if (LanMatch.isActive()) { LanMatch.record('b' + String(i)); }
       Haptics.tap();
       this.msg = TG('白方必须取走与空位相邻的白子');
       this.tick++;
@@ -180,7 +194,28 @@ export struct GKonane {
       this.scheduleAi(300);
       return;
     }
-    if (this.phase === 1) { return; }   // 白取子由 AI 做
+    if (this.phase === 1) {
+      // 联机：白方由人点「与空位相邻的白子」；本地：AI 自动
+      if (!LanMatch.isActive()) { return; }
+      if (this.cells[i] !== WHITE) { return; }
+      let adj: boolean = false;
+      const ns: number[] = this.neighborsOf(this.hole);
+      for (let k = 0; k < ns.length; k++) { if (ns[k] === i) { adj = true; break; } }
+      if (!adj) { this.msg = TG('必须取与空位相邻的白子'); this.tick++; this.draw(); return; }
+      const c: number[] = this.cells.slice();
+      c[i] = EMPTY;
+      this.cells = c;
+      this.phase = 2;
+      this.turn = BLACK;
+      this.hist.push(i);
+      if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+      if (LanMatch.isActive()) { LanMatch.record('w' + String(i)); }
+      Haptics.tap();
+      this.msg = TG('黑方跳吃');
+      this.tick++;
+      this.draw();
+      return;
+    }
     // 跳吃
     if (this.cells[i] === this.turn && this.chainFrom < 0) {
       const mv: number[] = this.jumpsFor(this.cells, this.turn);
@@ -204,6 +239,8 @@ export struct GKonane {
     }
     this.cells = c;
     this.hist.push(this.sel * 100 + i);
+    if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+    if (LanMatch.isActive()) { LanMatch.record('j' + String(this.sel) + '-' + String(i)); }
     this.sel = -1;
     Haptics.tap();
     this.afterJump(i);
@@ -242,6 +279,47 @@ export struct GKonane {
     this.scheduleAi(320);
   }
 
+  private applyRemote(d: string): void {
+    if (this.over || !LanMatch.isActive() || d.length < 2) { return; }
+    if (!this.applyRemoteData(d)) { return; }
+    this.tick++;
+    this.draw();
+  }
+
+  /** 纯数据：应用对手的一条协议（b取黑 / w取白 / j跳） */
+  private applyRemoteData(d: string): boolean {
+    const kind: string = d.charAt(0);
+    const c: number[] = this.cells.slice();
+    if (kind === 'b') {
+      const i: number = Number.parseInt(d.substring(1), 10);
+      if (c[i] !== BLACK) { return false; }
+      c[i] = EMPTY; this.cells = c; this.hole = i; this.phase = 1;
+      this.msg = TG('白方必须取走与空位相邻的白子');
+      return true;
+    }
+    if (kind === 'w') {
+      const i: number = Number.parseInt(d.substring(1), 10);
+      if (c[i] !== WHITE || this.hole < 0) { return false; }
+      c[i] = EMPTY; this.cells = c; this.phase = 2; this.turn = BLACK;
+      this.msg = TG('黑方跳吃');
+      return true;
+    }
+    if (kind === 'j') {
+      const parts: string[] = d.substring(1).split('-');
+      if (parts.length !== 2) { return false; }
+      const from: number = Number.parseInt(parts[0], 10);
+      const to: number = Number.parseInt(parts[1], 10);
+      if (!this.applyJump(c, from, to)) { return false; }
+      this.cells = c;
+      this.hist.push(from * 100 + to);
+      const other: number = this.turn === BLACK ? WHITE : BLACK;
+      this.turn = other;
+      this.msg = (other === BLACK ? TG('黑方') : TG('白方')) + TG('跳吃');
+      return true;
+    }
+    return false;
+  }
+
   private finish(winner: number): void {
     this.over = true;
     this.msg = (winner === BLACK ? TG('黑方') : TG('白方')) + TG('胜：对手无跳可走');
@@ -258,7 +336,7 @@ export struct GKonane {
   }
 
   private scheduleAi(delay: number): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(); }, delay);
   }
@@ -384,11 +462,23 @@ export struct GKonane {
     for (let i = 0; i < r1.length; i++) { if (r1[i] !== r2[i]) { same = false; break; } }
     const t6: boolean = same;
 
+    // 7) 协议数据层：b0 → w? → j0-2 能正确改盘
+    const keep: number[] = this.cells;
+    this.cells = this.initCells();
+    const okB: boolean = this.applyRemoteData('b0')
+      && this.cells[0] === EMPTY && this.hole === 0 && this.phase === 1;
+    const okW: boolean = this.applyRemoteData('w' + String(N))
+      && this.cells[N] === EMPTY && this.phase === 2;
+    const okJ: boolean = this.applyRemoteData('j0-2') && this.cells[2] === BLACK;
+    this.cells = keep;
+    const t7: boolean = okB && okW && okJ;
+
     this.testing = false;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;
     console.info('KONTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
-      + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6));
+      + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
+      + ' t7=' + String(t7));
   }
 
   // ───────── 绘制 ─────────

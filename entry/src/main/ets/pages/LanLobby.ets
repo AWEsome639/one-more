@@ -25,6 +25,7 @@ import { Tv } from '../core/Tv';
 // ★ P12（2026-10-13）：奥森要求「合适的都能加上」。
 //   接一款只需 4 个调用（setHandler / isActive+myTurn / record），引擎通用不用改 —— 见《联机扩围-交接配方.md》
 const LAN_GAMES: string[] = [
+  'konane',               // 孔纳内（2026-12-14：b取黑 / w取白 / j跳）
   'breakthrough',         // 突破（2026-12-14：m起点-落点）
   'amazons',              // 亚马逊棋（2026-12-14：m起点-落点-箭位）
   'tic_tac_toe', 'connect_four', 'reversi', 'nim',
