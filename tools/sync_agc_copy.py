@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 import io
+import os
 
-p = r'D:\work\one-more\docs\2.0.1-AGC发布文案.md'
+p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'docs', '2.0.1-AGC发布文案.md')
 t = io.open(p, encoding='utf-8').read()
 pairs = [
     ('release/onemore-2.0.1-release-signed-20261129-0420.app',

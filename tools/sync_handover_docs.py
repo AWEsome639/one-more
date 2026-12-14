@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 import io
+import os
 
-BASE = r'D:\work\one-more'
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ['docs/2.0.1-提审操作清单.md', 'docs/2.0.1-五分钟验收卡.md', 'docs/2.0.1-发布说明-RELEASE.md']
 OLD_APPS = ['onemore-2.0.1-release-signed-20261129-0420.app',
             'onemore-2.0.1-release-signed-20261129-0300.app']
@@ -16,7 +17,7 @@ TEXT = [
     ('2026-11-29 06:35', '2026-11-30 17:55'),
 ]
 for rel in FILES:
-    p = BASE + '\\' + rel.replace('/', '\\')
+    p = os.path.join(BASE, *rel.split('/'))
     t = io.open(p, encoding='utf-8').read()
     n = 0
     for a in OLD_APPS:

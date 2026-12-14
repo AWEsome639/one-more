@@ -2,7 +2,7 @@
 """扫：门槛已按难度缩放，但 HUD/文案还直接引用常量（PASS/NEED 等）。"""
 import io, os, re
 
-GAMES = r'D:\work\one-more\entry\src\main\ets\games'
+GAMES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'entry', 'src', 'main', 'ets', 'games')
 rows = []
 for fn in sorted(f for f in os.listdir(GAMES) if f.endswith('.ets')):
     t = io.open(os.path.join(GAMES, fn), encoding='utf-8').read()

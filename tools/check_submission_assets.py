@@ -3,12 +3,12 @@
 import io
 import os
 
-BASE = r'D:\work\one-more'
-APP = os.path.join(BASE, r'release\onemore-2.0.1-release-signed-20261202-2500.app')
-SHOTS = os.path.join(BASE, r'上架材料\截图-1080x2340')
-ICON1024 = os.path.join(BASE, r'上架材料\图标与截图\One More-图标-1024.png')
-ICON512 = os.path.join(BASE, r'上架材料\app-icon-512.png')
-ICON216 = os.path.join(BASE, r'上架材料\app-icon-216.png')
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APP = os.path.join(BASE, 'release', 'onemore-2.0.1-release-signed-20261202-2500.app')
+SHOTS = os.path.join(BASE, '上架材料', '截图-1080x2340')
+ICON1024 = os.path.join(BASE, '上架材料', '图标与截图', 'One More-图标-1024.png')
+ICON512 = os.path.join(BASE, '上架材料', 'app-icon-512.png')
+ICON216 = os.path.join(BASE, '上架材料', 'app-icon-216.png')
 
 from PIL import Image
 

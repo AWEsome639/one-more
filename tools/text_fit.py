@@ -20,12 +20,13 @@
 用法：python3 tools/text_fit.py [--top N]
 """
 import io
+import os
 import re
 import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = '/Users/a0000/dev/One More'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I18N = ROOT + '/entry/src/main/ets/core/I18n.ets'
 
 FONTS = {

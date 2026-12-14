@@ -11,7 +11,7 @@ import os
 import re
 import sys
 
-GAMES = r'D:\work\one-more\entry\src\main\ets\games'
+GAMES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'entry', 'src', 'main', 'ets', 'games')
 
 CASES = [
     ('GWordPairAssociateMemory.ets', 'zhBank', 'BANK_EN'),

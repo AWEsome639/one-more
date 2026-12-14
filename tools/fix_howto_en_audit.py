@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 import io
+import os
 
-p = r'D:\work\one-more\entry\src\main\ets\core\GameHowTo.ets'
+p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'entry', 'src', 'main', 'ets', 'core', 'GameHowTo.ets')
 t = io.open(p, encoding='utf-8').read()
 
 PAIRS = [

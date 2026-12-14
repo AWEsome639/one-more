@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 """成就名称/点评静态检查：所有成就 id 都有中英名称，GameHost 用 achievementList 查名。"""
 import io
+import os
 import re
 import sys
 
-ROOT = r'D:\work\one-more\entry\src\main\ets'
-ps = io.open(ROOT + r'\core\ProgressStore.ets', encoding='utf-8').read()
-gh = io.open(ROOT + r'\pages\GameHost.ets', encoding='utf-8').read()
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'entry', 'src', 'main', 'ets')
+ps = io.open(os.path.join(ROOT, 'core', 'ProgressStore.ets'), encoding='utf-8').read()
+gh = io.open(os.path.join(ROOT, 'pages', 'GameHost.ets'), encoding='utf-8').read()
 
 m = re.search(r'static achievementList\(\): string\[\]\[\] \{\s*return \[(.*?)\n    \];', ps, re.S)
 body = m.group(1) if m else ''

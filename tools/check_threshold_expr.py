@@ -6,7 +6,7 @@
 """
 import io, os, re
 
-GAMES = r'D:\work\one-more\entry\src\main\ets\games'
+GAMES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'entry', 'src', 'main', 'ets', 'games')
 pat = re.compile(r'Math\.max\(1,\s*Math\.round\((\w+)\s*\*\s*this\.diffTotal\s*/\s*(\w+)\)\)')
 issues = []
 count = 0

@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 import io
+import os
 import re
 
-p = r'D:\work\one-more\entry\src\main\ets\core\GameHowTo.ets'
+p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'entry', 'src', 'main', 'ets', 'core', 'GameHowTo.ets')
 t = io.open(p, encoding='utf-8').read()
 body = t[t.find('export const HOW_TO'):]
 entry_re = re.compile(r"'([A-Za-z0-9_]+)'\s*:\s*\{", re.S)
