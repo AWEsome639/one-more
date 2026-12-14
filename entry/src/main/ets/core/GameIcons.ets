@@ -404,6 +404,7 @@ export class GameIcons {
       case 'breakthrough': return $r('app.media.gico_breakthrough');
       case 'konane': return $r('app.media.gico_konane');
       case 'tafl': return $r('app.media.gico_tafl');
+      case 'beat_track': return $r('app.media.gico_beat_track');
       default: return undefined;
     }
   }

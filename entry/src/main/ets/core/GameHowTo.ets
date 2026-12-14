@@ -24119,6 +24119,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Obrońca wygrywa, doprowadzając króla do dowolnego rogu; atakujący wygrywa, bijąc króla lub pozostawiając obrońcę bez legalnego ruchu.',
     ],
   },
+  'beat_track': {
+    zh: [
+      '四条轨道，音符按节拍从上方落下；音符到判定线时点对应轨道按钮',
+      '判定：偏差 ≤30 像素算完美（+100），≤60 像素算不错（+60）；过线 60 像素还没点算漏掉，扣 1 条命',
+      '3 条命用完结束；接完全部音符则通关，并按剩余生命加分；难度影响下落速度与音符密度',
+    ],
+    en: [
+      'Four tracks, notes fall from above to the beat; when a note reaches the judgment line, tap the corresponding track button.',
+      'Judgment: deviation ≤30 pixels is Perfect (+100), ≤60 pixels is Good (+60); if it passes 60 pixels without being tapped, it counts as a miss and you lose 1 life.',
+      'The game ends when 3 lives are used up; clear all notes to win, with bonus points based on remaining lives; difficulty affects fall speed and note density.',
+    ],
+    ko: [
+      '4개의 트랙, 음표가 박자에 맞춰 위에서 떨어집니다. 음표가 판정선에 도달하면 해당 트랙 버튼을 누르세요.',
+      '판정: 오차 ≤30픽셀이면 Perfect(+100), ≤60픽셀이면 Good(+60); 60픽셀을 넘기면 미스로 처리되어 목숨 1개가 차감됩니다.',
+      '목숨 3개를 모두 쓰면 게임 종료; 모든 음표를 처리하면 클리어하며 남은 목숨에 따라 보너스 점수를 얻습니다. 난이도는 낙하 속도와 음표 밀도에 영향을 줍니다.',
+    ],
+    es: [
+      'Cuatro pistas, las notas caen desde arriba al ritmo; cuando una nota llega a la línea de juicio, toca el botón de la pista correspondiente.',
+      'Juicio: desviación ≤30 píxeles es Perfecto (+100), ≤60 píxeles es Bien (+60); si pasa 60 píxeles sin tocar, se cuenta como fallo y pierdes 1 vida.',
+      'El juego termina cuando se agotan 3 vidas; completa todas las notas para ganar, con puntos extra según las vidas restantes; la dificultad afecta la velocidad de caída y la densidad de notas.',
+    ],
+    fr: [
+      'Quatre pistes, les notes tombent d\'en haut en rythme ; quand une note atteint la ligne de jugement, appuyez sur le bouton de la piste correspondante.',
+      'Jugement : écart ≤30 pixels = Parfait (+100), ≤60 pixels = Bien (+60) ; si elle dépasse 60 pixels sans être touchée, c\'est un raté et vous perdez 1 vie.',
+      'Le jeu se termine quand 3 vies sont épuisées ; réussissez toutes les notes pour gagner, avec des points bonus selon les vies restantes ; la difficulté affecte la vitesse de chute et la densité des notes.',
+    ],
+    de: [
+      'Vier Spuren, Noten fallen im Takt von oben; wenn eine Note die Urteilslinie erreicht, tippe den entsprechenden Spurknopf.',
+      'Urteil: Abweichung ≤30 Pixel ist Perfekt (+100), ≤60 Pixel ist Gut (+60); wenn sie 60 Pixel überschreitet ohne getippt zu werden, gilt sie als verfehlt und du verlierst 1 Leben.',
+      'Das Spiel endet, wenn 3 Leben aufgebraucht sind; schaffe alle Noten zum Sieg, mit Bonuspunkten basierend auf verbleibenden Leben; Schwierigkeit beeinflusst Fallgeschwindigkeit und Notendichte.',
+    ],
+    pt: [
+      'Quatro trilhas, notas caem de cima no ritmo; quando uma nota atinge a linha de julgamento, toque no botão da trilha correspondente.',
+      'Julgamento: desvio ≤30 pixels é Perfeito (+100), ≤60 pixels é Bom (+60); se passar 60 pixels sem tocar, conta como erro e você perde 1 vida.',
+      'O jogo termina quando 3 vidas acabam; complete todas as notas para vencer, com pontos extras conforme as vidas restantes; a dificuldade afeta a velocidade de queda e a densidade de notas.',
+    ],
+    it: [
+      'Quattro piste, le note cadono dall\'alto a ritmo; quando una nota raggiunge la linea di giudizio, tocca il pulsante della pista corrispondente.',
+      'Giudizio: deviazione ≤30 pixel è Perfetto (+100), ≤60 pixel è Buono (+60); se supera 60 pixel senza essere toccata, conta come errore e perdi 1 vita.',
+      'Il gioco finisce quando si esauriscono 3 vite; completa tutte le note per vincere, con punti bonus in base alle vite rimanenti; la difficoltà influisce su velocità di caduta e densità delle note.',
+    ],
+    ar: [
+      'أربعة مسارات، تسقط النوتات من الأعلى على الإيقاع؛ عندما تصل النوتة إلى خط الحكم، اضغط زر المسار المقابل.',
+      'الحكم: انحراف ≤30 بكسل = مثالي (+100)، ≤60 بكسل = جيد (+60)؛ إذا تجاوزت 60 بكسل دون لمس، تُعتبر فائتة وتخسر حياة واحدة.',
+      'تنتهي اللعبة عند استنفاد 3 أرواح؛ أكمل جميع النوتات للفوز، مع نقاط إضافية حسب الأرواح المتبقية؛ الصعوبة تؤثر على سرعة السقوط وكثافة النوتات.',
+    ],
+    tr: [
+      'Dört şerit, notalar ritme göre yukarıdan düşer; bir nota değerlendirme çizgisine ulaştığında ilgili şerit düğmesine dokun.',
+      'Değerlendirme: sapma ≤30 piksel Mükemmel (+100), ≤60 piksel İyi (+60); 60 pikseli geçerse dokunulmadan kaçırılmış sayılır ve 1 can kaybedersin.',
+      '3 can bitince oyun biter; tüm notaları tamamlarsan geçersin ve kalan cana göre bonus puan alırsın; zorluk düşme hızını ve nota yoğunluğunu etkiler.',
+    ],
+    nl: [
+      'Vier sporen, noten vallen van bovenaf op de maat; wanneer een noot de beoordelingslijn bereikt, tik op de knop van het bijbehorende spoor.',
+      'Beoordeling: afwijking ≤30 pixels is Perfect (+100), ≤60 pixels is Goed (+60); als het 60 pixels voorbijgaat zonder te tikken, telt het als gemist en verlies je 1 leven.',
+      'Het spel eindigt wanneer 3 levens op zijn; haal alle noten om te winnen, met bonuspunten op basis van resterende levens; moeilijkheid beïnvloedt valsnelheid en nootdichtheid.',
+    ],
+    pl: [
+      'Cztery tory, nuty spadają z góry w rytmie; gdy nuta dotrze do linii oceny, dotknij przycisku odpowiedniego toru.',
+      'Ocena: odchylenie ≤30 pikseli to Idealnie (+100), ≤60 pikseli to Dobrze (+60); jeśli przekroczy 60 pikseli bez dotknięcia, liczy się jako pudło i tracisz 1 życie.',
+      'Gra kończy się, gdy wykorzystasz 3 życia; zalicz wszystkie nuty, aby wygrać, z bonusowymi punktami za pozostałe życia; trudność wpływa na prędkość spadania i gęstość nut.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

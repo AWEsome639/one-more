@@ -457,6 +457,7 @@ export const GAMES: GameMeta[] = [
   { id: 'breakthrough', name: '突破', tagline: '冲到底线就赢', category: GameCategory.BOARD, icon: '➡️', color: Palette.cyan, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['strategy', 'board', '2p', 'abstract', 'turn', 'tap', 'ai', 'ps_board'], enName: 'Breakthrough', enTagline: 'Race a pawn to the far side' },
   { id: 'konane', name: '孔纳内', tagline: '人满为患，跳吃开道', category: GameCategory.BOARD, icon: '🪨', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['strategy', 'board', '2p', 'abstract', 'turn', 'tap', 'ai', 'classic'], enName: 'Konane', enTagline: 'Jump and capture on a filled board' },
   { id: 'tafl', name: '维京棋', tagline: '护王突围到角落', category: GameCategory.BOARD, icon: '🛡️', color: Palette.amber, difficulty: Difficulty.HARD, baseXp: 22, tags: ['strategy', 'board', '2p', 'abstract', 'turn', 'tap', 'ai', 'classic'], enName: 'Hnefatafl', enTagline: 'Shield the king to a corner' },
+  { id: 'beat_track', name: '节奏轨道', tagline: '跟着节拍接住音符', category: GameCategory.MEMORY, icon: '🎵', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 16, tags: ['memory', 'rhythm', 'music', 'normal', 'short', 'tap'], enName: 'Beat Track', enTagline: 'Tap the notes right on the beat' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */
