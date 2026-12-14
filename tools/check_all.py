@@ -38,6 +38,7 @@ GATES = [
     ('人数支持', ['tools/check_players.py']),
     ('联机演示互斥', ['tools/check_demo_lan.py']),
     ('联机接线', ['tools/check_lan_wiring.py']),
+    ('大厅接线', ['tools/check_lan_lobby_sync.py']),
     ('联机自测污染', ['tools/check_lan_selftest.py']),
     ('联机悔棋', ['tools/check_lan_undo.py']),
     ('联机复盘', ['tools/check_lan_replay.py']),

@@ -516,7 +516,7 @@ export struct GJungqi {
     this.msg = redWin ? TG('你赢了') : TG('你输了');
     this.scheduleDraw();
     const r: GameResult = {
-      gameId: 'jungqi', solved: LanMatch.isActive() ? (redWin === (this.myColor() === 1)) : redWin,
+      gameId: 'junqi', solved: LanMatch.isActive() ? (redWin === (this.myColor() === 1)) : redWin,
       score: (LanMatch.isActive() ? (redWin === (this.myColor() === 1)) : redWin) ? 360 : 40,
       durationMs: Date.now() - this.startedAt
     };
