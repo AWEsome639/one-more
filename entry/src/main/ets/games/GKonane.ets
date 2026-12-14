@@ -354,18 +354,26 @@ export struct GKonane {
 
   private aiStep(): void {
     if (this.over) { return; }
+    console.info('KONAI turn diff=' + String(GameDiff.of('konane')) + ' phase=' + String(this.phase)
+      + ' jumps=' + String(this.jumpsFor(this.cells, WHITE).length));
     if (this.phase === 1) {
       // 白：取一枚与空位相邻的白子；优先「留下最多跳法」的位置
       const adj: number[] = this.neighborsOf(this.hole);
+      const diffRemove: number = GameDiff.of('konane');
       let best: number = -1;
       let bestScore: number = -1;
+      const cands: number[] = [];
       for (let k = 0; k < adj.length; k++) {
         const i: number = adj[k];
         if (this.cells[i] !== WHITE) { continue; }
         const c: number[] = this.cells.slice();
         c[i] = EMPTY;
-        const score: number = this.jumpsFor(c, WHITE).length;
+        const score: number = this.jumpsFor(c, WHITE).length - this.jumpsFor(c, BLACK).length * 0.5;
+        cands.push(i);
         if (score > bestScore) { bestScore = score; best = i; }
+      }
+      if (diffRemove === 0 && cands.length > 1) {
+        best = cands[Math.floor(Math.random() * cands.length)];
       }
       if (best < 0) { this.finish(BLACK); return; }   // 无相邻白子 ⇒ 黑胜
       const c2: number[] = this.cells.slice();
@@ -382,16 +390,39 @@ export struct GKonane {
     // 白跳吃：一层评估
     const mv: number[] = this.jumpsFor(this.cells, WHITE);
     if (mv.length === 0) { this.finish(BLACK); return; }
+    const diff: number = GameDiff.of('konane');
+    const t0: number = Date.now();
     let best: number = mv[0];
     let bestScore: number = -1e9;
-    for (let k = 0; k < mv.length; k++) {
+    const stride: number = diff === 0 ? Math.max(1, Math.ceil(mv.length / 8)) : 1;
+    for (let k = 0; k < mv.length; k = k + stride) {
       const a: number = Math.floor(mv[k] / 100);
       const to: number = mv[k] % 100;
       const c: number[] = this.cells.slice();
       this.applyJump(c, a, to);
-      const score: number = this.jumpsFor(c, WHITE).length * 10 - this.jumpsFor(c, BLACK).length * 6;
+      let score: number = this.jumpsFor(c, WHITE).length * 10 - this.jumpsFor(c, BLACK).length * 6;
+      if (diff === 2) {
+        // 困难：再算对手最佳回应（两层），按 0.8 扣减
+        const opp: number[] = this.jumpsFor(c, BLACK);
+        let oppBest: number = 0;
+        const cap: number = Math.min(opp.length, 24);
+        for (let j = 0; j < cap; j++) {
+          const oa: number = Math.floor(opp[j] / 100);
+          const ot: number = opp[j] % 100;
+          const c2: number[] = c.slice();
+          this.applyJump(c2, oa, ot);
+          const v: number = this.jumpsFor(c2, BLACK).length * 10 - this.jumpsFor(c2, WHITE).length * 6;
+          if (v > oppBest) { oppBest = v; }
+        }
+        score = score - oppBest * 0.8;
+        if (Date.now() - t0 > 500) { break; }
+      }
       if (score > bestScore) { bestScore = score; best = mv[k]; }
     }
+    if (diff === 0 && mv.length > 1) {
+      best = mv[Math.floor(Math.random() * Math.min(3, mv.length))];
+    }
+    console.info('KONAI diff=' + String(diff) + ' cands=' + String(mv.length) + ' ms=' + String(Date.now() - t0));
     const a2: number = Math.floor(best / 100);
     const to2: number = best % 100;
     const c3: number[] = this.cells.slice();
@@ -494,12 +525,21 @@ export struct GKonane {
     this.hist = keepHist;
     const t7: boolean = okB && okW && okJ;
 
+    // 8) 难度路由
+    const keepDiff: string = AppStorage.get<string>('forcedDiff') ?? '';
+    AppStorage.setOrCreate<string>('forcedDiff', 'hard');
+    const hardOk: boolean = GameDiff.of('konane') === 2;
+    AppStorage.setOrCreate<string>('forcedDiff', 'easy');
+    const easyOk: boolean = GameDiff.of('konane') === 0;
+    AppStorage.setOrCreate<string>('forcedDiff', keepDiff);
+    const t8: boolean = hardOk && easyOk;
+
     this.testing = false;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8;
     console.info('KONTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
       + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
-      + ' t7=' + String(t7));
+      + ' t7=' + String(t7) + ' t8=' + String(t8));
   }
 
   // ───────── 绘制 ─────────
