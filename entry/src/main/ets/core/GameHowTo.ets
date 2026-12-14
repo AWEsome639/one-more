@@ -24243,6 +24243,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gra kończy się, gdy sześć dołków jednej strony jest pustych; pozostałe kamienie trafiają do odpowiednich magazynów; ten, kto ma więcej kamieni w magazynie, wygrywa (remis przy równości).',
     ],
   },
+  'abalone': {
+    zh: [
+      '六角棋盘 61 格；你执黑（下方 14 子）先行，电脑执白（上方 14 子）',
+      '每手走自己的 1 颗子（可走向 6 个相邻格），或把排成一条直线的 2～3 颗己方子沿直线整体推进 1 格；撞上对手时只有己方数量多于对方才推得动（以多推少），对方最后被推的子后面是盘外就被弹出棋盘',
+      '先把对手 6 颗子弹上盘即胜；双方连续 80 手没有弹出判和',
+    ],
+    en: [
+      'Hexagonal board with 61 cells; you play black (14 pieces at the bottom) and move first, the computer plays white (14 pieces at the top).',
+      'Each turn, move one of your pieces (to any of 6 adjacent cells), or push a straight line of 2–3 of your pieces forward by 1 cell along that line; when colliding with an opponent, you can only push if your number is greater (majority pushes minority), and if the last pushed opponent piece is beyond the board edge, it is removed from the board.',
+      'You win by pushing 6 opponent pieces off the board; if 80 consecutive moves by both sides occur without any removal, the game is a draw.',
+    ],
+    ko: [
+      '육각 보드 61칸; 당신은 흑(아래 14개)으로 선수, 컴퓨터는 백(위 14개)입니다.',
+      '매 턴 자신의 말 1개를 6개 인접 칸 중 하나로 이동하거나, 일직선으로 늘어선 자신의 말 2~3개를 그 방향으로 1칸 밀어냅니다. 상대와 부딪힐 때는 자신의 수가 더 많을 때만 밀 수 있고, 마지막으로 밀린 상대 말이 보드 밖이면 보드에서 제거됩니다.',
+      '상대 말 6개를 보드 밖으로 밀어내면 승리; 양측이 80수 연속으로 제거 없이 두면 무승부입니다.',
+    ],
+    es: [
+      'Tablero hexagonal de 61 casillas; tú juegas negro (14 piezas abajo) y mueves primero, la computadora juega blanco (14 piezas arriba).',
+      'En cada turno mueve una de tus piezas (a una de 6 casillas adyacentes), o empuja una línea recta de 2–3 piezas tuyas una casilla en esa dirección; al chocar con un oponente, solo puedes empujar si tu número es mayor (mayoría empuja a minoría), y si la última pieza empujada del oponente queda fuera del tablero, se elimina.',
+      'Ganas al sacar 6 piezas del oponente del tablero; si ambos lados hacen 80 movimientos consecutivos sin eliminación, es empate.',
+    ],
+    fr: [
+      'Plateau hexagonal de 61 cases ; vous jouez noir (14 pièces en bas) et commencez, l\'ordinateur joue blanc (14 pièces en haut).',
+      'À chaque tour, déplacez une de vos pièces (vers l\'une des 6 cases adjacentes), ou poussez une ligne droite de 2 à 3 de vos pièces d\'une case dans cette direction ; en cas de collision avec un adversaire, vous ne pouvez pousser que si votre nombre est supérieur (la majorité pousse la minorité), et si la dernière pièce adverse poussée est hors du plateau, elle est retirée.',
+      'Vous gagnez en poussant 6 pièces adverses hors du plateau ; si 80 coups consécutifs des deux côtés se produisent sans élimination, c\'est une égalité.',
+    ],
+    de: [
+      'Sechseckiges Brett mit 61 Feldern; du spielst Schwarz (14 Steine unten) und beginnst, der Computer spielt Weiß (14 Steine oben).',
+      'Pro Zug bewegst du einen deiner Steine (auf eines von 6 benachbarten Feldern) oder schiebst eine gerade Linie von 2–3 eigenen Steinen um 1 Feld in diese Richtung; bei Zusammenstoß mit einem Gegner kannst du nur schieben, wenn deine Anzahl größer ist (Mehrheit schiebt Minderheit), und wenn der letzte geschobene gegnerische Stein außerhalb des Bretts liegt, wird er entfernt.',
+      'Du gewinnst, indem du 6 gegnerische Steine vom Brett schiebst; wenn beide Seiten 80 aufeinanderfolgende Züge ohne Entfernung machen, ist es ein Unentschieden.',
+    ],
+    pt: [
+      'Tabuleiro hexagonal de 61 casas; você joga preto (14 peças embaixo) e começa, o computador joga branco (14 peças em cima).',
+      'Em cada turno, mova uma de suas peças (para uma das 6 casas adjacentes) ou empurre uma linha reta de 2–3 peças suas em 1 casa nessa direção; ao colidir com um oponente, só pode empurrar se seu número for maior (maioria empurra minoria), e se a última peça oponente empurrada ficar fora do tabuleiro, ela é removida.',
+      'Você vence ao empurrar 6 peças do oponente para fora do tabuleiro; se ambos os lados fizerem 80 movimentos consecutivos sem remoção, é empate.',
+    ],
+    it: [
+      'Scacchiera esagonale di 61 celle; tu giochi nero (14 pezzi in basso) e muovi per primo, il computer gioca bianco (14 pezzi in alto).',
+      'A ogni turno muovi uno dei tuoi pezzi (su una delle 6 celle adiacenti), oppure spingi una linea retta di 2–3 tuoi pezzi di 1 cella in quella direzione; in caso di collisione con un avversario, puoi spingere solo se il tuo numero è maggiore (la maggioranza spinge la minoranza), e se l\'ultimo pezzo avversario spinto finisce fuori dal tabellone, viene rimosso.',
+      'Vinci spingendo 6 pezzi avversari fuori dal tabellone; se entrambe le parti fanno 80 mosse consecutive senza rimozione, è pareggio.',
+    ],
+    ar: [
+      'لوحة سداسية من 61 خانة؛ أنت تلعب بالأسود (14 قطعة بالأسفل) وتبدأ، والكمبيوتر يلعب بالأبيض (14 قطعة بالأعلى).',
+      'في كل دور حرّك قطعة واحدة من قطعك (إلى إحدى 6 خانات مجاورة)، أو ادفع خطًا مستقيمًا من 2–3 قطع من قطعك خطوة واحدة في ذلك الاتجاه؛ عند الاصطدام بخصم، لا يمكنك الدفع إلا إذا كان عددك أكبر (الأكثرية تدفع الأقلية)، وإذا كانت آخر قطعة خصم مدفوعة خارج اللوحة تُزال منها.',
+      'تفوز بدفع 6 قطع من الخصم خارج اللوحة؛ إذا لعب الطرفان 80 نقلة متتالية دون إزالة، تكون تعادلًا.',
+    ],
+    tr: [
+      'Altıgen tahta 61 hücre; sen siyahsın (altta 14 taş) ve ilk hamleyi yaparsın, bilgisayar beyaz (üstte 14 taş).',
+      'Her hamlede kendi taşlarından birini (6 komşu hücreden birine) hareket ettir veya düz bir çizgideki 2–3 kendi taşını o yönde 1 hücre it; rakibe çarptığında ancak sayın fazlaysa itebilirsin (çoğunluk azınlığı iter), itilen son rakip taş tahta dışındaysa tahtadan çıkarılır.',
+      'Rakibin 6 taşını tahtadan atarak kazanırsın; iki taraf da 80 ardışık hamle boyunca çıkarma yapmazsa berabere.',
+    ],
+    nl: [
+      'Zeshoekig bord met 61 velden; jij speelt zwart (14 stenen onderaan) en begint, de computer speelt wit (14 stenen bovenaan).',
+      'Elke beurt verplaats je één van je stenen (naar een van 6 aangrenzende velden), of duw je een rechte lijn van 2–3 eigen stenen 1 veld in die richting; bij botsing met een tegenstander kun je alleen duwen als jouw aantal groter is (meerderheid duwt minderheid), en als de laatste geduwde tegenstander buiten het bord ligt, wordt die verwijderd.',
+      'Je wint door 6 tegenstanders van het bord te duwen; als beide kanten 80 opeenvolgende zetten doen zonder verwijdering, is het gelijkspel.',
+    ],
+    pl: [
+      'Sześciokątna plansza z 61 polami; grasz czarnymi (14 pionków na dole) i zaczynasz, komputer gra białymi (14 pionków na górze).',
+      'W każdym ruchu przesuń jeden ze swoich pionków (na jedno z 6 sąsiednich pól) lub popchnij prostą linię 2–3 swoich pionków o 1 pole w tym kierunku; przy zderzeniu z przeciwnikiem możesz pchać tylko, gdy twoja liczba jest większa (większość pcha mniejszość), a jeśli ostatni popchnięty pionek przeciwnika znajdzie się poza planszą, zostaje usunięty.',
+      'Wygrywasz, wypychając 6 pionków przeciwnika z planszy; jeśli obie strony wykonają 80 kolejnych ruchów bez usunięcia, jest remis.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

@@ -304,6 +304,7 @@ import { GKonane } from '../games/GKonane';
 import { GTafl } from '../games/GTafl';
 import { GBeatTrack } from '../games/GBeatTrack';
 import { GKalah } from '../games/GKalah';
+import { GAbalone } from '../games/GAbalone';
 import { GPercentagePeak } from '../games/GPercentagePeak';
 import { GPercentageShopping } from '../games/GPercentageShopping';
 import { GPeripheralFocus } from '../games/GPeripheralFocus';
@@ -3017,6 +3018,8 @@ struct GameHost {
             } else {
               GPatternSequenceDraw({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'abalone') {
+            GAbalone({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'kalah') {
             GKalah({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'beat_track') {
