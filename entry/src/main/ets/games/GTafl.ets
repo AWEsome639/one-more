@@ -74,7 +74,9 @@ export struct GTafl {
   }
 
   private fit(): void {
-    this.cs = Math.max(22, Math.floor(Math.min(Bp.width - 36, Bp.height * 0.56) / N));
+    // 联机时底部有喊话浮层：棋盘收一圈，让自带按钮行落到浮层上方（§970）
+    const hf: number = LanMatch.isActive() ? 0.42 : 0.56;
+    this.cs = Math.max(22, Math.floor(Math.min(Bp.width - 36, Bp.height * hf) / N));
     this.canvasW = this.cs * N;
   }
 

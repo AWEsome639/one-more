@@ -1211,7 +1211,10 @@ struct GameHost {
     return this.gameId === 'word_search' || this.gameId === 'crossword' || this.gameId === 'sudoku'
       || this.gameId === 'nonogram' || this.gameId === 'solitaire' || this.gameId === 'spider_solitaire'
       || this.gameId === 'freecell' || this.gameId === 'mahjong_solitaire' || this.gameId === 'hitori'
-      || this.gameId === 'kakuro' || this.gameId === 'kenken';
+      || this.gameId === 'kakuro' || this.gameId === 'kenken'
+      // ★ 2026-12-14：新四局（棋盘 + 自带按钮行）也属「高内容」——居中时底部按钮会压到联机浮层
+      || this.gameId === 'amazons' || this.gameId === 'breakthrough'
+      || this.gameId === 'konane' || this.gameId === 'tafl';
   }
 
   /** 游戏图标：优先用 gico_<id>.png 位图，没有就退回通用手柄图 */
