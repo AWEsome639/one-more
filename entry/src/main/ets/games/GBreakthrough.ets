@@ -13,6 +13,7 @@
  */
 
 import { FontSize, Space, Radius, Palette, Theme } from '../core/Design';
+import { promptAction } from '@kit.ArkUI';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
@@ -56,6 +57,7 @@ export struct GBreakthrough {
     LanRace.noteStart();
     this.fit();
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
+    LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
     this.reset();
     this.startedAt = Date.now();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
@@ -267,6 +269,7 @@ export struct GBreakthrough {
     const c: number[] = this.cells.slice();
     if (!this.applyMove(c, from, to)) { return false; }
     this.cells = c;
+    this.hist.push(from * 100 + to);
     const w: number = this.winnerOf(c);
     if (w !== 0) { this.finish(w); return true; }
     this.turn = this.turn === W ? B : W;
@@ -315,6 +318,43 @@ export struct GBreakthrough {
       if (sc > bestScore) { bestScore = sc; best = [a, t]; }
     }
     return best;
+  }
+
+  /** 对方请求联机悔棋 ⇒ 弹窗确认 */
+  private askLanUndo(): void {
+    promptAction.showDialog({
+      title: TG('悔棋'),
+      message: TG('对手请求悔棋，同意吗？'),
+      buttons: [{ text: TG('拒绝'), color: '#888888' }, { text: TG('同意'), color: '#2E7D32' }]
+    }).then((res: promptAction.ShowDialogSuccessResponse) => {
+      if (res.index === 1) {
+        this.applyLanUndo();
+        LanMatch.answerUndo(true);
+      } else {
+        LanMatch.answerUndo(false);
+      }
+    }).catch(() => { LanMatch.answerUndo(false); });
+  }
+
+  /** 双方同步撤回最后一手：棋子回起点、回合交还给该手走子方 */
+  private applyLanUndo(): void {
+    if (this.hist.length === 0) { return; }
+    const code: number = this.hist.pop() as number;
+    const from: number = Math.floor(code / 100);
+    const to: number = code % 100;
+    const c: number[] = this.cells.slice();
+    c[from] = c[to];
+    c[to] = EMPTY;
+    this.cells = c;
+    const owner: number = c[from];
+    this.turn = owner;
+    this.sel = -1;
+    this.hintIdx = -1;
+    this.over = false;
+    LanMatch.setTurn(owner === W ? Side.HOST : Side.GUEST);
+    this.msg = TG('已同意悔棋，该你落子');
+    this.tick++;
+    this.draw();
   }
 
   /** 悔棋：撤销最近一步；人机模式连撤「AI 回应 + 自己那步」 */
@@ -521,7 +561,11 @@ export struct GBreakthrough {
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(Skin.inkColor(this.theme.ink))
           .height(34).layoutWeight(1)
-          .onClick(() => { Haptics.tap(); this.undoMove(); })
+          .onClick(() => {
+            Haptics.tap();
+            if (LanMatch.isActive()) { LanMatch.requestUndo(); this.msg = TG('已请求悔棋，等对方同意'); this.tick++; this.draw(); }
+            else { this.undoMove(); }
+          })
       }
       .width('100%')
     }
