@@ -301,6 +301,7 @@ import { GPegSolitaire } from '../games/GPegSolitaire';
 import { GAmazons } from '../games/GAmazons';
 import { GBreakthrough } from '../games/GBreakthrough';
 import { GKonane } from '../games/GKonane';
+import { GTafl } from '../games/GTafl';
 import { GPercentagePeak } from '../games/GPercentagePeak';
 import { GPercentageShopping } from '../games/GPercentageShopping';
 import { GPeripheralFocus } from '../games/GPeripheralFocus';
@@ -3006,6 +3007,8 @@ struct GameHost {
             } else {
               GPatternSequenceDraw({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'tafl') {
+            GTafl({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'konane') {
             GKonane({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'breakthrough') {

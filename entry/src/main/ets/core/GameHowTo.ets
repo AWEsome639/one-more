@@ -24057,6 +24057,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kto nie ma żadnego legalnego przeskoku, przegrywa; jeśli białe nie znajdą białego pionka sąsiadującego z pustym polem, czarne wygrywają natychmiast.',
     ],
   },
+  'tafl': {
+    zh: [
+      '11×11 棋盘：王在正中，守方 12 枚白子围住王，攻方 24 枚黑子摆在四条边',
+      '所有子都像车走（横竖任意格，不能穿子）；落子后若把敌子「我子 + 我子/边沿」夹住，该敌子被吃（王要四面围死才算被吃）',
+      '守方把王走到四角任一角即胜；攻方吃掉王或让守方无步可走即胜',
+    ],
+    en: [
+      '11×11 board: the king starts in the center, the defender\'s 12 white pieces surround the king, and the attacker\'s 24 black pieces are placed on the four edges.',
+      'All pieces move like rooks (any number of squares horizontally or vertically, without jumping over pieces); after moving, if you trap an enemy piece between your piece and another of your pieces or the edge, that enemy piece is captured (the king is only captured when surrounded on all four sides).',
+      'The defender wins by moving the king to any corner; the attacker wins by capturing the king or leaving the defender with no legal moves.',
+    ],
+    ko: [
+      '11×11 보드: 왕은 중앙에 있고, 수비 측 흰 돌 12개가 왕을 둘러싸며, 공격 측 검은 돌 24개는 네 변에 놓인다.',
+      '모든 돌은 룩처럼 움직인다(가로세로 임의 칸, 돌을 뛰어넘을 수 없음); 놓은 후 적 돌을 \'내 돌 + 내 돌/가장자리\'로 사이에 끼우면 그 적 돌은 잡힌다(왕은 사방이 막혀야 잡힌다).',
+      '수비 측은 왕을 네 귀퉁이 중 하나로 이동시키면 승리하고, 공격 측은 왕을 잡거나 수비 측이 움직일 수 없게 하면 승리한다.',
+    ],
+    es: [
+      'Tablero de 11×11: el rey está en el centro, las 12 piezas blancas del defensor rodean al rey, y las 24 piezas negras del atacante se colocan en los cuatro bordes.',
+      'Todas las piezas se mueven como torres (cualquier número de casillas en horizontal o vertical, sin saltar piezas); después de mover, si atrapas una pieza enemiga entre tu pieza y otra tuya o el borde, esa pieza enemiga es capturada (el rey solo se captura si está rodeado por los cuatro lados).',
+      'El defensor gana llevando al rey a cualquiera de las cuatro esquinas; el atacante gana capturando al rey o dejando al defensor sin movimientos legales.',
+    ],
+    fr: [
+      'Plateau 11×11 : le roi est au centre, les 12 pièces blanches du défenseur entourent le roi, et les 24 pièces noires de l\'attaquant sont placées sur les quatre bords.',
+      'Toutes les pièces se déplacent comme des tours (n\'importe quel nombre de cases horizontalement ou verticalement, sans sauter par-dessus une pièce) ; après avoir joué, si vous encerclez une pièce ennemie entre votre pièce et une autre de vos pièces ou le bord, cette pièce ennemie est capturée (le roi n\'est capturé que s\'il est entouré sur les quatre côtés).',
+      'Le défenseur gagne en amenant le roi à l\'un des quatre coins ; l\'attaquant gagne en capturant le roi ou en laissant le défenseur sans coup légal.',
+    ],
+    de: [
+      '11×11-Brett: Der König steht in der Mitte, die 12 weißen Steine des Verteidigers umgeben den König, und die 24 schwarzen Steine des Angreifers stehen auf den vier Rändern.',
+      'Alle Steine ziehen wie Türme (beliebig viele Felder waagerecht oder senkrecht, ohne über Steine zu springen); nach dem Zug wird ein gegnerischer Stein geschlagen, wenn er zwischen deinem Stein und einem weiteren deiner Steine oder dem Rand eingeklemmt ist (der König wird nur geschlagen, wenn er auf allen vier Seiten eingeschlossen ist).',
+      'Der Verteidiger gewinnt, indem er den König in eine der vier Ecken bringt; der Angreifer gewinnt, indem er den König schlägt oder den Verteidiger in Zugzwang bringt.',
+    ],
+    pt: [
+      'Tabuleiro 11×11: o rei está no centro, as 12 peças brancas do defensor cercam o rei, e as 24 peças pretas do atacante são colocadas nas quatro bordas.',
+      'Todas as peças se movem como torres (qualquer número de casas na horizontal ou vertical, sem pular peças); após mover, se você prender uma peça inimiga entre sua peça e outra sua ou a borda, essa peça inimiga é capturada (o rei só é capturado se estiver cercado nos quatro lados).',
+      'O defensor vence levando o rei a qualquer um dos quatro cantos; o atacante vence capturando o rei ou deixando o defensor sem movimentos legais.',
+    ],
+    it: [
+      'Scacchiera 11×11: il re è al centro, i 12 pezzi bianchi del difensore circondano il re, e i 24 pezzi neri dell\'attaccante sono posti sui quattro bordi.',
+      'Tutti i pezzi si muovono come torri (qualsiasi numero di caselle in orizzontale o verticale, senza saltare pezzi); dopo la mossa, se intrappoli un pezzo nemico tra il tuo pezzo e un altro tuo pezzo o il bordo, quel pezzo nemico viene catturato (il re viene catturato solo se è circondato su tutti e quattro i lati).',
+      'Il difensore vince portando il re in uno dei quattro angoli; l\'attaccante vince catturando il re o lasciando il difensore senza mosse legali.',
+    ],
+    ar: [
+      'رقعة 11×11: الملك في المنتصف، و12 قطعة بيضاء للمدافع تحيط بالملك، و24 قطعة سوداء للمهاجم موضوعة على الحواف الأربعة.',
+      'كل القطع تتحرك مثل الرخ (أي عدد من المربعات أفقيًا أو عموديًا، دون القفز فوق القطع)؛ بعد النقل، إذا حاصرت قطعة معادية بين قطعتك وقطعة أخرى لك أو الحافة، تُؤخذ تلك القطعة المعادية (الملك لا يُؤخذ إلا إذا كان محاصرًا من الجهات الأربع).',
+      'المدافع يفوز بتحريك الملك إلى أي زاوية من الزوايا الأربع؛ والمهاجم يفوز بأخذ الملك أو بجعل المدافع بلا نقلة قانونية.',
+    ],
+    tr: [
+      '11×11 tahta: kral ortadadır, savunanın 12 beyaz taşı kralı çevreler, saldıranın 24 siyah taşı dört kenara yerleştirilir.',
+      'Tüm taşlar kale gibi hareket eder (yatay veya dikey herhangi bir kare, taşların üzerinden atlanamaz); hamle sonrası, düşman taşını \'kendi taşın + kendi taşın/kenar\' arasına sıkıştırırsan o düşman taşı alınır (kral yalnızca dört tarafı kapatılırsa alınır).',
+      'Savunan, kralı dört köşeden birine getirirse kazanır; saldıran, kralı alırsa veya savunanı hamlesiz bırakırsa kazanır.',
+    ],
+    nl: [
+      '11×11-bord: de koning staat in het midden, de 12 witte stukken van de verdediger omsingelen de koning, en de 24 zwarte stukken van de aanvaller staan op de vier randen.',
+      'Alle stukken bewegen als torens (willekeurig veel velden horizontaal of verticaal, zonder over stukken te springen); na een zet wordt een vijandelijk stuk geslagen als het tussen jouw stuk en een ander van jouw stukken of de rand wordt ingesloten (de koning wordt alleen geslagen als hij aan alle vier de zijden is ingesloten).',
+      'De verdediger wint door de koning naar een van de vier hoeken te brengen; de aanvaller wint door de koning te slaan of de verdediger zonder zetten te zetten.',
+    ],
+    pl: [
+      'Plansza 11×11: król jest na środku, 12 białych pionów obrońcy otacza króla, a 24 czarne piony atakującego są ustawione na czterech krawędziach.',
+      'Wszystkie piony poruszają się jak wieże (dowolna liczba pól w poziomie lub pionie, bez przeskakiwania przez piony); po ruchu, jeśli zamkniesz pion przeciwnika między swoim pionem a drugim swoim pionem lub krawędzią, ten pion przeciwnika jest zbity (król jest zbity tylko wtedy, gdy jest otoczony ze wszystkich czterech stron).',
+      'Obrońca wygrywa, doprowadzając króla do dowolnego rogu; atakujący wygrywa, bijąc króla lub pozostawiając obrońcę bez legalnego ruchu.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

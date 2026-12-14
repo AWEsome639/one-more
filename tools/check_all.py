@@ -27,6 +27,7 @@ GATES = [
     ('提审口径', ['tools/check_review_claims.py']),
     ('总览同步', ['tools/check_overview_sync.py']),
     ('数量写死', ['tools/check_splash_count.py']),
+    ('名称串味', ['tools/check_name_poison.py']),
     ('译文中文', ['tools/check_cjk_leftovers.py']),
     ('文档一致', ['tools/check_docs_consistency.py']),
     ('每日个性化', ['tools/check_daily_personal.py']),
