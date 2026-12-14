@@ -29,9 +29,11 @@ python tools\check_ai_explain.py          # AI 讲解是否真的被调用
 bash build.sh assembleHap                 # 构建
 ```
 
-提 PR 前请至少跑 `check_all.py`。CI 里的 `Code Structure Check` 跑的是同一批门禁，本地过了线上基本不会挂。
+提 PR 前请至少跑 `check_all.py`（聚合 `tools/check_all.py` 里 `GATES` 列出的 34 项文本门禁，不编译、不开模拟器）。
 
-**CI 的 `Verify no secrets committed` 一步**会检查 `storePassword` / `keyPassword` 字段。DevEco 生成的本地密钥密文（`0000001B...` 与 `0000003A...` 两种前缀）在白名单内，不算明文泄漏；本地构建请用 `build-profile.json5.example` 模板，不要提交真实凭据或签名证书（`.p12` / `.p7b` / `.cer`）。这一步的诊断过程和"为什么不放宽门禁"写在 [#2](https://github.com/AWEsome639/one-more/issues/2) 和 [#4](https://github.com/AWEsome639/one-more/issues/4)。
+**CI 与本地门禁的分工要分清**：`.github/workflows/ci.yml` 的 `Code Structure Check` 只做 4 项仓库结构检查（JSON 语法、`.ets` 非空、LOC 统计、签名口令扫描），外加一项 `tools/check_ci_whitelist.py` 白名单自校验；**并不调用**其余 `tools/check_*.py`。原因是这些脚本读的是本机 DevEco 工作区的数据与 RC 快照，`tools/verify_all.sh` 里还写着硬编码的本机路径与 hdc 工具链，放到 ubuntu runner 上不成立。所以 **CI 绿 ≠ 文本门禁过**：前者保证结构与凭据，后者以本地 `check_all.py` 的实跑输出为准。这层覆盖差异是已知缺口，明确写在这里而不是含糊带过。
+
+**CI 的 `Verify no secrets committed` 一步**会检查 `storePassword` / `keyPassword` 字段。DevEco 生成的本地密钥密文（`0000001B...` 与 `0000003A...` 两种前缀）在白名单内，不算明文泄漏；本地构建请用 `build-profile.json5.example` 模板，不要提交真实凭据或签名证书（`.p12` / `.p7b` / `.cer`）。这一步的诊断过程和"为什么不放宽门禁"写在 [#2](https://github.com/AWEsome639/one-more/issues/2) 和 [#4](https://github.com/AWEsome639/one-more/issues/4)。白名单正则与本地签名口令前缀是否仍然一致，由 CI 里的 `Verify CI whitelist matches local signing ciphertext` 一步跑 `tools/check_ci_whitelist.py` 自校验——签名材料换前缀时，它会在 push 前报出来，而不是等 Secret scan 连发失败邮件。
 
 ---
 
