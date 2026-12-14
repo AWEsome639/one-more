@@ -454,6 +454,7 @@ export const GAMES: GameMeta[] = [
   { id: 'backgammon', name: '西洋双陆', tagline: '掷骰走子，先走完 15 子', category: GameCategory.BOARD, icon: '🎲', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 20, tags: ['classic', 'board', '2p', 'dice', 'strategy'], enName: 'Backgammon', enTagline: 'Roll, move, bear off all fifteen' },
 
   { id: 'amazons', name: '亚马逊棋', tagline: '两后走子，射箭封路', category: GameCategory.BOARD, icon: '🏹', color: Palette.violet, difficulty: Difficulty.HARD, baseXp: 22, tags: ['hard', 'strategy', 'board', '2p', 'abstract', 'turn', 'tap', 'ai', 'ps_board'], enName: 'Amazons', enTagline: 'Move, shoot, wall them in' },
+  { id: 'breakthrough', name: '突破', tagline: '冲到底线就赢', category: GameCategory.BOARD, icon: '➡️', color: Palette.cyan, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['strategy', 'board', '2p', 'abstract', 'turn', 'tap', 'ai', 'ps_board'], enName: 'Breakthrough', enTagline: 'Race a pawn to the far side' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */

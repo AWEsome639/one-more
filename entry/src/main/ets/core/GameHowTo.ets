@@ -23933,6 +23933,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gracz bez legalnego ruchu przegrywa (nie ma remisów); pierwszym graczem są białe.',
     ],
   },
+  'breakthrough': {
+    zh: [
+      '8×8 棋盘，每方 16 枚棋子占满自己两行；白在下方、黑在上方',
+      '一步可以直进一格或左右移动一格（只能走空格）；斜前方有敌子时可以吃掉它',
+      '任意一枚棋子走到对方底线立即获胜；把对方棋子吃光也获胜（没有和棋）',
+    ],
+    en: [
+      '8×8 board, each side has 16 pieces filling their two rows; white at the bottom, black at the top.',
+      'A move is one step straight forward or one step sideways (only to an empty square); if an enemy piece is diagonally ahead, it can be captured.',
+      'Any piece reaching the opponent\'s back rank wins immediately; capturing all enemy pieces also wins (no draws).',
+    ],
+    ko: [
+      '8×8 보드, 각 진영은 16개의 말로 자신의 두 줄을 채웁니다. 흰색은 아래, 검은색은 위에 있습니다.',
+      '한 수는 한 칸 직진 또는 한 칸 좌우 이동(빈 칸만)이 가능하며, 대각선 앞에 적이 있으면 그 말을 잡을 수 있습니다.',
+      '어느 말이든 상대의 맨 아래 줄에 도달하면 즉시 승리하며, 상대의 말을 모두 잡아도 승리합니다(무승부 없음).',
+    ],
+    es: [
+      'Tablero de 8×8, cada bando llena sus dos filas con 16 piezas; blancas abajo, negras arriba.',
+      'Un movimiento es un paso hacia adelante o un paso lateral (solo a casilla vacía); si hay una pieza enemiga en diagonal adelante, se puede capturar.',
+      'Cualquier pieza que llegue a la última fila del rival gana de inmediato; capturar todas las piezas enemigas también gana (no hay empates).',
+    ],
+    fr: [
+      'Plateau 8×8, chaque camp remplit ses deux rangées avec 16 pièces ; blanc en bas, noir en haut.',
+      'Un coup est un pas en avant ou un pas latéral (seulement sur case vide) ; si une pièce adverse est en diagonale devant, on peut la prendre.',
+      'Toute pièce atteignant la dernière rangée adverse gagne immédiatement ; capturer toutes les pièces adverses gagne aussi (pas de nulle).',
+    ],
+    de: [
+      '8×8-Brett, jede Seite füllt ihre zwei Reihen mit 16 Steinen; Weiß unten, Schwarz oben.',
+      'Ein Zug ist ein Schritt geradeaus oder ein Schritt seitwärts (nur auf leeres Feld); steht ein Gegner schräg vorne, kann er geschlagen werden.',
+      'Jeder Stein, der die gegnerische Grundlinie erreicht, gewinnt sofort; auch das Schlagen aller gegnerischen Steine gewinnt (kein Remis).',
+    ],
+    pt: [
+      'Tabuleiro 8×8, cada lado preenche suas duas fileiras com 16 peças; brancas embaixo, pretas em cima.',
+      'Um movimento é um passo para frente ou um passo lateral (somente para casa vazia); se houver peça inimiga na diagonal à frente, pode capturá-la.',
+      'Qualquer peça que chegue à última fileira do adversário vence imediatamente; capturar todas as peças inimigas também vence (sem empates).',
+    ],
+    it: [
+      'Scacchiera 8×8, ogni schieramento riempie le sue due file con 16 pezzi; bianchi in basso, neri in alto.',
+      'Una mossa è un passo avanti o un passo laterale (solo su casella vuota); se c\'è un pezzo nemico in diagonale davanti, può essere catturato.',
+      'Qualsiasi pezzo che raggiunge l\'ultima fila avversaria vince subito; catturare tutti i pezzi nemici vince anche (niente patte).',
+    ],
+    ar: [
+      'لوحة 8×8، كل جانب يملأ صفّيه بـ16 قطعة؛ الأبيض في الأسفل والأسود في الأعلى.',
+      'الحركة هي خطوة واحدة للأمام أو خطوة جانبية (فقط إلى مربع فارغ)؛ إذا كان هناك قطعة معادية في المائل الأمامي يمكن أكلها.',
+      'أي قطعة تصل إلى صف الخصم الأخير تفوز فورًا؛ أكل كل قطع الخصم يفوز أيضًا (لا تعادل).',
+    ],
+    tr: [
+      '8×8 tahta, her taraf 16 taşla kendi iki sırasını doldurur; beyaz altta, siyah üstte.',
+      'Bir hamle bir kare ileri veya bir kare yana (sadece boş kareye) olabilir; çapraz önde düşman taşı varsa onu yiyebilir.',
+      'Herhangi bir taş rakip tarafın son sırasına ulaşırsa anında kazanır; tüm düşman taşlarını yemek de kazandırır (beraberlik yok).',
+    ],
+    nl: [
+      '8×8-bord, elke partij vult zijn twee rijen met 16 stukken; wit onderaan, zwart bovenaan.',
+      'Een zet is één stap vooruit of één stap opzij (alleen naar leeg veld); staat er een vijand diagonaal voor, dan mag die geslagen worden.',
+      'Elk stuk dat de achterste rij van de tegenstander bereikt, wint onmiddellijk; ook het slaan van alle vijandelijke stukken wint (geen remise).',
+    ],
+    pl: [
+      'Plansza 8×8, każda strona wypełnia swoje dwa rzędy 16 pionkami; białe na dole, czarne na górze.',
+      'Ruch to jeden krok do przodu lub jeden krok w bok (tylko na puste pole); jeśli przed nami po skosie stoi pionek przeciwnika, można go zbić.',
+      'Dowolny pionek, który dotrze do ostatniego rzędu przeciwnika, wygrywa natychmiast; zbicie wszystkich pionków przeciwnika również wygrywa (brak remisów).',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

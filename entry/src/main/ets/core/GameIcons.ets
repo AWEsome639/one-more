@@ -401,6 +401,7 @@ export class GameIcons {
       case 'wireframe_3d_rotation': return $r('app.media.gico_wireframe_3d_rotation');
       case 'backgammon': return $r('app.media.gico_backgammon');
       case 'amazons': return $r('app.media.gico_amazons');
+      case 'breakthrough': return $r('app.media.gico_breakthrough');
       default: return undefined;
     }
   }
