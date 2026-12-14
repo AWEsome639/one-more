@@ -55,13 +55,16 @@ for f in replay_files:
     src = read('games/%s.ets' % f)
     check('LanMatch.replayText()' in src, '复盘覆盖里 %s 没有调用 replayText()' % f)
 
-undo_files = ['GGomoku', 'GConnectFour', 'GTicTacToe', 'GHex']
-for f in undo_files:
-    src = read('games/%s.ets' % f)
-    check('setUndoHandlers(' in src, '悔棋覆盖里 %s 没有注册 setUndoHandlers' % f)
+# 2026-12-14 奥森指示：联机不允许悔棋 ⇒ 任何游戏都不许再出现联机悔棋接线
+for f in sorted(os.listdir(os.path.join(ETS, 'games'))):
+    if not f.endswith('.ets'):
+        continue
+    src = read('games/%s' % f)
+    check('LanMatch.setUndoHandlers(' not in src and 'LanMatch.requestUndo(' not in src,
+          '联机不允许悔棋，但 %s 仍接了联机悔棋' % f)
 
-# 文档里的数字与代码一致
-check('4 款' in doc, '矩阵应写明「悔棋 4 款」')
+# 文档必须写明新口径
+check('联机不允许悔棋' in doc or '联机禁悔棋' in doc, '矩阵应写明「联机不允许悔棋」')
 check('Nim' in doc, '矩阵应标注 Nim 复盘状态')
 check('rport' in doc, '矩阵应记录 rport/fport 方向坑')
 

@@ -60,7 +60,6 @@ export struct GTafl {
     LanRace.noteStart();
     this.fit();
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
-    LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
     this.reset();
     this.startedAt = Date.now();
     // 首帧优先：自测丢到下一拍，避免整页首次合成被 6s 巡检判成 THREAD_BLOCK（§963）
@@ -650,15 +649,13 @@ export struct GTafl {
           .onClick(() => {
             Haptics.tap();
             if (LanMatch.isActive()) {
-              if (LanMatch.myTurn() && !LanMatch.myTurn()) { return; }
-              console.info('TAFLNET undo_req');
-              LanMatch.requestUndo();
-              this.msg = TG('已请求悔棋，等对方同意');
+              // 联机不允许悔棋（奥森 2026-12-14 指示）：只保留单人/本地悔棋
+              this.msg = TG('联机对局不允许悔棋');
               this.tick++;
               this.draw();
-            } else {
-              this.undoMove();
+              return;
             }
+            this.undoMove();
           })
       }
       .width('100%')
@@ -666,41 +663,6 @@ export struct GTafl {
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm })
     .alignItems(HorizontalAlign.Center)
-  }
-
-  /** 对方请求悔棋 ⇒ UI 线程弹窗确认 */
-  private askLanUndo(): void {
-    setTimeout(() => {
-      promptAction.showDialog({
-        title: TG('悔棋'),
-        message: TG('对手请求悔棋，同意吗？'),
-        buttons: [{ text: TG('拒绝'), color: '#888888' }, { text: TG('同意'), color: '#2E7D32' }]
-      }).then((res: promptAction.ShowDialogSuccessResponse) => {
-        if (res.index === 1) {
-          this.applyLanUndo();
-          LanMatch.answerUndo(true);
-        } else {
-          LanMatch.answerUndo(false);
-        }
-      }).catch(() => { LanMatch.answerUndo(false); });
-    }, 0);
-  }
-
-  /** 双方各自撤回自己最后一手（快照栈弹栈） */
-  private applyLanUndo(): void {
-    if (this.snaps.length === 0) { return; }
-    const last: number[] = this.snaps.pop() as number[];
-    this.cells = last.slice();
-    this.over = false;
-    this.sel = -1;
-    this.hintIdx = -1;
-    this.cancelAi();
-    const mine: number = LanMatch.mySide() === Side.HOST ? DEF : ATK;
-    this.turn = mine;
-    LanMatch.setTurn(LanMatch.mySide());
-    this.msg = TG('已同意悔棋，该你落子');
-    this.tick++;
-    this.draw();
   }
 
   private undoMove(): void {

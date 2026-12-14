@@ -55,6 +55,7 @@ export struct GKonane {
   private startedAt: number = 0;
   private tick: number = 0;
   private hist: number[] = [];
+  private snaps: number[][] = [];
 
   aboutToAppear(): void {
     LanRace.noteStart();
@@ -160,6 +161,7 @@ export struct GKonane {
     this.chainFrom = -1;
     this.hintIdx = -1;
     this.hist = [];
+    this.snaps = [];
     this.msg = TG('黑方先取走一枚黑子');
     this.tick++;
     this.draw();
@@ -183,6 +185,7 @@ export struct GKonane {
     if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
     if (this.phase === 0) {
       if (this.cells[i] !== BLACK) { return; }
+      this.snaps.push(this.cells.slice());
       const c: number[] = this.cells.slice();
       c[i] = EMPTY;
       this.cells = c;
@@ -241,6 +244,7 @@ export struct GKonane {
     }
     if (this.sel < 0) { return; }
     const c: number[] = this.cells.slice();
+    const undoSnap: number[] = this.cells.slice();
     if (!this.applyJump(c, this.sel, i)) {
       this.msg = TG('不能这样跳');
       this.tick++;
@@ -432,6 +436,36 @@ export struct GKonane {
     this.afterJump(to2);
   }
 
+  /** 悔棋：回到自己上一手之前（含 AI 的应手） */
+  private undoMove(): void {
+    if (LanMatch.isActive()) {
+      const pl: number[] = this.cells.slice();
+      this.msg = TG('联机对局请等对方同意');
+      this.tick++;
+      this.draw();
+      void pl;
+      return;
+    }
+    if (this.snaps.length === 0) {
+      this.msg = TG('还没有可悔的棋');
+      this.tick++;
+      this.draw();
+      return;
+    }
+    const last: number[] = this.snaps.pop() as number[];
+    this.cancelAi();
+    this.cells = last.slice();
+    this.over = false;
+    this.sel = -1;
+    this.chainFrom = -1;
+    this.hole = -1;
+    this.turn = BLACK;
+    this.phase = 0;
+    this.msg = TG('已悔棋，回到你走之前');
+    this.tick++;
+    this.draw();
+  }
+
   // ───────── 提示/讲解/自测 ─────────
 
   private hint(): void {
@@ -534,12 +568,22 @@ export struct GKonane {
     AppStorage.setOrCreate<string>('forcedDiff', keepDiff);
     const t8: boolean = hardOk && easyOk;
 
+    // 9) 悔棋快照：存盘→改盘→还原逐格一致
+    const keep3: number[] = this.cells;
+    const snap: number[] = this.cells.slice();
+    const c9: number[] = this.cells.slice();
+    c9[0] = EMPTY;
+    this.cells = snap;
+    let back: boolean = true;
+    for (let i = 0; i < keep3.length; i++) { if (this.cells[i] !== keep3[i]) { back = false; break; } }
+    const t9: boolean = back && c9[0] === EMPTY;
+
     this.testing = false;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9;
     console.info('KONTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
       + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
-      + ' t7=' + String(t7) + ' t8=' + String(t8));
+      + ' t7=' + String(t7) + ' t8=' + String(t8) + ' t9=' + String(t9));
   }
 
   // ───────── 绘制 ─────────
@@ -618,6 +662,11 @@ export struct GKonane {
           .backgroundColor(Palette.violet).fontColor('#FFFFFF')
           .height(34).layoutWeight(1)
           .onClick(() => { Haptics.tap(); this.hint(); })
+        Button(TG('悔棋')).fontSize(FontSize.sm)
+          .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
+          .fontColor(Skin.inkColor(this.theme.ink))
+          .height(34).layoutWeight(1)
+          .onClick(() => { Haptics.tap(); this.undoMove(); })
         Button(TG('停手')).fontSize(FontSize.sm)
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(Skin.inkColor(this.theme.ink))

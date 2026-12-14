@@ -104,7 +104,6 @@ export struct GConnectFour {
     LanRace.noteStart();
     this.runWhyTest();  // ★ 竞速模式：本局开始计时
     // ★ 联机对局：对方走 AI 那一方 —— 收到列号就当成「电脑的那一步」应用
-    LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
     LanMatch.setItemHandler((d: string) => { this.onRemoteItem(Number(d)); });
     LanMatch.setHandler((d: string) => {
       const c: number = Number.parseInt(d, 10);
@@ -210,45 +209,6 @@ export struct GConnectFour {
   }
 
   private myColor(): number { return LanMatch.mySide() === Side.HOST ? ME : AI; }
-
-  private canLanUndo(): boolean {
-    if (!LanMatch.isActive() || this.over || this.busy || this.history.length === 0) { return false; }
-    const last: number = this.history[this.history.length - 1];
-    return last >= 0 && this.cells[last] === this.myColor();
-  }
-
-  private askLanUndo(): void {
-    promptAction.showDialog({
-      title: TG('悔棋'),
-      message: TG('对手请求悔棋，同意吗？'),
-      buttons: [{ text: TG('拒绝'), color: '#888888' }, { text: TG('同意'), color: '#2E7D32' }]
-    }).then((res: promptAction.ShowDialogSuccessResponse) => {
-      if (res.index === 1) {
-        this.applyLanUndo();
-        LanMatch.answerUndo(true);
-      } else {
-        LanMatch.answerUndo(false);
-      }
-    }).catch(() => { LanMatch.answerUndo(false); });
-  }
-
-  private applyLanUndo(): void {
-    if (this.history.length === 0) { return; }
-    const idx: number = this.history[this.history.length - 1];
-    const removed: number = this.cells[idx];
-    this.history.splice(this.history.length - 1, 1);
-    const b: number[] = this.cells.slice();
-    if (idx >= 0 && idx < b.length) { b[idx] = 0; }
-    this.cells = b;
-    this.moves = this.history.length;
-    this.over = false;
-    this.won = false;
-    this.winLine = [];
-    const owner: Side = removed === this.myColor() ? LanMatch.mySide()
-      : (LanMatch.mySide() === Side.HOST ? Side.GUEST : Side.HOST);
-    LanMatch.setTurn(owner);
-    this.msg = TG('已同意悔棋，该你落子');
-  }
 
   private place(r: number, c: number, who: number): boolean {
     const b: number[] = this.cells.slice();
@@ -716,11 +676,10 @@ export struct GConnectFour {
           .borderRadius(Radius.md)
           .height(Cell.of(32))
           .layoutWeight(1)
-          .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
+          .visibility(Visibility.None)
           .onClick(() => {
-            if (!LanMatch.isActive() || !this.canLanUndo()) { return; }
-            Haptics.tap();
-            LanMatch.requestUndo();
+            // 联机不允许悔棋（奥森 2026-12-14 指示）
+            this.msg = TG('联机对局不允许悔棋');
           })
       }
       .width('100%')
@@ -771,7 +730,7 @@ export struct GConnectFour {
         .backgroundColor(this.theme.surface)
         .borderRadius(Radius.md)
         .shadow(Shadow.card)
-        .visibility(LanMatch.isActive() ? Visibility.Visible : Visibility.None)
+        .visibility(Visibility.None)
         .onClick(() => { Haptics.tap(); this.replayOn = !this.replayOn; })
       }
       .width('100%')

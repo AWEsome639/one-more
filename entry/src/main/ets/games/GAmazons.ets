@@ -64,7 +64,6 @@ export struct GAmazons {
     LanRace.noteStart();
     this.fit();
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
-    LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
     this.reset();
     this.startedAt = Date.now();
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
@@ -413,56 +412,6 @@ export struct GAmazons {
     return best;
   }
 
-  /** 对方请求联机悔棋 ⇒ 弹窗确认 */
-  private askLanUndo(): void {
-    console.info('AMZUNDO req received hist=' + String(this.hist.length));
-    // 网络回调里直接弹窗在真机会被吞（§943）⇒ 丢回 UI 线程再弹
-    setTimeout(() => { this.showUndoDialog(); }, 0);
-  }
-
-  private showUndoDialog(): void {
-    console.info('AMZUNDO dialog open hist=' + String(this.hist.length));
-    promptAction.showDialog({
-      title: TG('悔棋'),
-      message: TG('对手请求悔棋，同意吗？'),
-      buttons: [{ text: TG('拒绝'), color: '#888888' }, { text: TG('同意'), color: '#2E7D32' }]
-    }).then((res: promptAction.ShowDialogSuccessResponse) => {
-      console.info('AMZUNDO dialog answer ' + String(res.index));
-      if (res.index === 1) {
-        this.applyLanUndo();
-        LanMatch.answerUndo(true);
-      } else {
-        LanMatch.answerUndo(false);
-      }
-    }).catch(() => { console.info('AMZUNDO dialog failed'); LanMatch.answerUndo(false); });
-  }
-
-  /** 双方同步撤回最后一手（含箭）：棋子回起点、落点与箭格清空、回合交还 */
-  private applyLanUndo(): void {
-    console.info('AMZUNDO apply hist=' + String(this.hist.length));
-    if (this.hist.length === 0) { return; }
-    const code: number = this.hist.pop() as number;
-    const a: number = Math.floor(code / 10000);
-    const to: number = Math.floor((code % 10000) / 100);
-    const r: number = code % 100;
-    const c: number[] = this.cells.slice();
-    c[a] = c[to];
-    c[to] = EMPTY;
-    c[r] = EMPTY;
-    this.cells = c;
-    const owner: number = c[a];
-    this.turn = owner;
-    this.phase = 0;
-    this.sel = -1;
-    this.land = -1;
-    this.movesOut = [];
-    this.over = false;
-    LanMatch.setTurn(owner === W ? Side.HOST : Side.GUEST);
-    this.msg = TG('已同意悔棋，该你落子');
-    this.tick++;
-    this.draw();
-  }
-
   /** 悔棋：撤销最近一步；人机模式连撤「AI 的回应 + 自己那步」，回到自己走子 */
   private undoMove(): void {
     if (this.over || this.hist.length === 0 || LanMatch.isActive()) { return; }
@@ -731,10 +680,13 @@ export struct GAmazons {
           .onClick(() => {
             Haptics.tap();
             if (LanMatch.isActive()) {
-              console.info('AMZUNDO request sent hist=' + String(this.hist.length));
-              LanMatch.requestUndo(); this.msg = TG('已请求悔棋，等对方同意'); this.tick++; this.draw();
+              // 联机不允许悔棋（奥森 2026-12-14 指示）：只保留单人/本地悔棋
+              this.msg = TG('联机对局不允许悔棋');
+              this.tick++;
+              this.draw();
+              return;
             }
-            else { this.undoMove(); }
+            this.undoMove();
           })
       }
       .width('100%')
