@@ -402,6 +402,7 @@ export class GameIcons {
       case 'backgammon': return $r('app.media.gico_backgammon');
       case 'amazons': return $r('app.media.gico_amazons');
       case 'breakthrough': return $r('app.media.gico_breakthrough');
+      case 'konane': return $r('app.media.gico_konane');
       default: return undefined;
     }
   }

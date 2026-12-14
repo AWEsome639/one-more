@@ -23995,6 +23995,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dowolny pionek, który dotrze do ostatniego rzędu przeciwnika, wygrywa natychmiast; zbicie wszystkich pionków przeciwnika również wygrywa (brak remisów).',
     ],
   },
+  'konane': {
+    zh: [
+      '8×8 黑白相间摆满棋子（32 黑 + 32 白），黑先；黑先取走任意一枚黑子，白接着取走与空位相邻的一枚白子',
+      '之后轮流跳吃：自己的子沿上下左右跳过紧邻的对方子落到空格，被跳过的子拿掉；同一回合可以连跳',
+      '任何一方无跳可走即判负；白若找不到与空位相邻的白子，黑直接获胜',
+    ],
+    en: [
+      'An 8×8 board is filled with alternating black and white pieces (32 black + 32 white), black moves first; black removes any one black piece, then white removes a white piece adjacent to the empty space.',
+      'After that, players take turns jumping: move your piece orthogonally over an adjacent opponent piece into an empty space, removing the jumped piece; multiple jumps are allowed in one turn.',
+      'A player who has no legal jump loses; if white cannot find a white piece adjacent to an empty space, black wins immediately.',
+    ],
+    ko: [
+      '8×8 보드에 흑백이 번갈아 가며 32개씩 총 64개를 놓고 흑이 선공; 흑이 아무 검은 돌 하나를 제거하면, 백은 빈 칸에 인접한 흰 돌 하나를 제거한다.',
+      '그 후에는 번갈아 가며 점프로 먹는다: 자신의 돌이 상하좌우로 인접한 상대 돌을 뛰어넘어 빈 칸에 떨어지며, 뛰어넘은 돌은 제거한다; 한 턴에 연속 점프가 가능하다.',
+      '어느 쪽이든 점프할 수 없으면 패배; 백이 빈 칸에 인접한 흰 돌을 찾지 못하면 흑이 즉시 승리한다.',
+    ],
+    es: [
+      'Un tablero de 8×8 se llena con piezas alternadas en blanco y negro (32 negras + 32 blancas), juegan las negras primero; las negras retiran una pieza negra cualquiera, luego las blancas retiran una pieza blanca adyacente al hueco.',
+      'Después se turnan para saltar: mueve tu pieza en línea recta sobre una pieza rival adyacente a un hueco, retirando la pieza saltada; se permiten saltos múltiples en el mismo turno.',
+      'Quien no tenga salto legal pierde; si las blancas no encuentran una pieza blanca adyacente a un hueco, las negras ganan de inmediato.',
+    ],
+    fr: [
+      'Un plateau 8×8 est rempli de pièces alternées noires et blanches (32 noires + 32 blanches), les noirs jouent en premier ; les noirs retirent une pièce noire au choix, puis les blancs retirent une pièce blanche adjacente à la case vide.',
+      'Ensuite, on joue à tour de rôle en sautant : déplacez votre pièce orthogonalement par-dessus une pièce adverse adjacente vers une case vide, en retirant la pièce sautée ; les sauts multiples sont autorisés dans le même tour.',
+      'Celui qui n\'a aucun saut possible perd ; si les blancs ne trouvent pas de pièce blanche adjacente à une case vide, les noirs gagnent immédiatement.',
+    ],
+    de: [
+      'Ein 8×8-Brett wird mit abwechselnd schwarzen und weißen Steinen gefüllt (32 schwarze + 32 weiße), Schwarz beginnt; Schwarz entfernt einen beliebigen schwarzen Stein, dann entfernt Weiß einen weißen Stein, der an das leere Feld angrenzt.',
+      'Danach wird abwechselnd gesprungen: Bewege deinen Stein orthogonal über einen angrenzenden gegnerischen Stein auf ein leeres Feld und entferne den übersprungenen Stein; Mehrfachsprünge sind in einem Zug erlaubt.',
+      'Wer keinen Sprung mehr ausführen kann, verliert; wenn Weiß keinen weißen Stein findet, der an ein leeres Feld angrenzt, gewinnt Schwarz sofort.',
+    ],
+    pt: [
+      'Um tabuleiro 8×8 é preenchido com peças alternadas pretas e brancas (32 pretas + 32 brancas), as pretas jogam primeiro; as pretas removem qualquer peça preta, depois as brancas removem uma peça branca adjacente ao espaço vazio.',
+      'Depois, alternam-se em saltos: mova sua peça ortogonalmente sobre uma peça adversária adjacente para um espaço vazio, removendo a peça saltada; saltos múltiplos são permitidos no mesmo turno.',
+      'Quem não tiver salto legal perde; se as brancas não encontrarem uma peça branca adjacente a um espaço vazio, as pretas vencem imediatamente.',
+    ],
+    it: [
+      'Una scacchiera 8×8 è riempita con pezzi alternati neri e bianchi (32 neri + 32 bianchi), il nero muove per primo; il nero rimuove un qualsiasi pezzo nero, poi il bianco rimuove un pezzo bianco adiacente alla casella vuota.',
+      'Poi si alternano a saltare: muovi il tuo pezzo ortogonalmente sopra un pezzo avversario adiacente in una casella vuota, rimuovendo il pezzo saltato; sono consentiti salti multipli nello stesso turno.',
+      'Chi non ha salti legali perde; se il bianco non trova un pezzo bianco adiacente a una casella vuota, il nero vince immediatamente.',
+    ],
+    ar: [
+      'يُملأ لوح 8×8 بقطع سوداء وبيضاء متناوبة (32 سوداء + 32 بيضاء)، والأسود يبدأ؛ يزيل الأسود أي قطعة سوداء، ثم يزيل الأبيض قطعة بيضاء مجاورة للخانة الفارغة.',
+      'بعد ذلك يتناوبان على القفز: حرّك قطعتك أفقياً أو عمودياً فوق قطعة الخصم المجاورة إلى خانة فارغة، مع إزالة القطعة المقفوزة؛ يُسمح بالقفزات المتتالية في نفس الدور.',
+      'أي طرف لا يجد قفزة قانونية يخسر؛ إذا لم يجد الأبيض قطعة بيضاء مجاورة لخانة فارغة، يفوز الأسود فوراً.',
+    ],
+    tr: [
+      '8×8\'lik bir tahta siyah ve beyaz taşlarla dönüşümlü olarak doldurulur (32 siyah + 32 beyaz), siyah başlar; siyah herhangi bir siyah taşı kaldırır, sonra beyaz boş kareye komşu bir beyaz taşı kaldırır.',
+      'Sonra sırayla zıplanır: kendi taşını ortogonal olarak bitişik rakip taşın üzerinden boş kareye hareket ettir, üzerinden atlanan taşı kaldır; aynı turda birden fazla zıplama serbesttir.',
+      'Zıplayacak hamlesi olmayan taraf kaybeder; beyaz boş kareye komşu bir beyaz taş bulamazsa siyah hemen kazanır.',
+    ],
+    nl: [
+      'Een 8×8-bord wordt gevuld met afwisselend zwarte en witte stukken (32 zwart + 32 wit), zwart begint; zwart verwijdert een willekeurig zwart stuk, daarna verwijdert wit een wit stuk dat grenst aan het lege veld.',
+      'Daarna wisselen ze om te springen: verplaats je stuk orthogonaal over een aangrenzend tegenstanderstuk naar een leeg veld, verwijder het gesprongen stuk; meerdere sprongen in dezelfde beurt zijn toegestaan.',
+      'Wie geen legale sprong heeft, verliest; als wit geen wit stuk vindt dat grenst aan een leeg veld, wint zwart onmiddellijk.',
+    ],
+    pl: [
+      'Plansza 8×8 jest wypełniona naprzemiennie czarnymi i białymi pionkami (32 czarne + 32 białe), czarne zaczynają; czarne usuwają dowolny czarny pionek, następnie białe usuwają biały pionek sąsiadujący z pustym polem.',
+      'Potem gracze na zmianę przeskakują: przesuń swój pionek ortogonalnie przez sąsiedni pionek przeciwnika na puste pole, usuwając przeskoczonego pionka; w jednym ruchu dozwolone są wielokrotne przeskoki.',
+      'Kto nie ma żadnego legalnego przeskoku, przegrywa; jeśli białe nie znajdą białego pionka sąsiadującego z pustym polem, czarne wygrywają natychmiast.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

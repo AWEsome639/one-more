@@ -455,6 +455,7 @@ export const GAMES: GameMeta[] = [
 
   { id: 'amazons', name: '亚马逊棋', tagline: '两后走子，射箭封路', category: GameCategory.BOARD, icon: '🏹', color: Palette.violet, difficulty: Difficulty.HARD, baseXp: 22, tags: ['hard', 'strategy', 'board', '2p', 'abstract', 'turn', 'tap', 'ai', 'ps_board'], enName: 'Amazons', enTagline: 'Move, shoot, wall them in' },
   { id: 'breakthrough', name: '突破', tagline: '冲到底线就赢', category: GameCategory.BOARD, icon: '➡️', color: Palette.cyan, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['strategy', 'board', '2p', 'abstract', 'turn', 'tap', 'ai', 'ps_board'], enName: 'Breakthrough', enTagline: 'Race a pawn to the far side' },
+  { id: 'konane', name: '孔纳内', tagline: '人满为患，跳吃开道', category: GameCategory.BOARD, icon: '🪨', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['strategy', 'board', '2p', 'abstract', 'turn', 'tap', 'ai', 'classic'], enName: 'Konane', enTagline: 'Jump and capture on a filled board' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */
