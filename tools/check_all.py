@@ -14,6 +14,18 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
 
+# 注：tools/ 下另有 18 个 check_*.py 未接入本门禁（2026-12-15 核对），
+# 避免「一键门禁」被误读为全覆盖，特此明示：
+# - 只报告、无失败退出码（接入前需先给退出码语义）：
+#   check_hardcoded_zh / check_howto_langs（docstring 明示只报告）/
+#   check_howto_latin_terms / check_howto_untranslated /
+#   check_submission_assets / check_threshold_expr
+# - 有退出码、文本类静态检查，尚未接线（接入前需逐个确认当前存量为绿）：
+#   check_accent_matrix / check_color_ink / check_content_tables /
+#   check_dup_symbol / check_focusable / check_hud_consistency /
+#   check_i18n / check_layout_overflow / check_plural_forms /
+#   check_reset_leak / check_rtl / check_state_from_text
+
 GATES = [
     ('字典覆盖', ['tools/check_key_coverage.py']),
     ('重复 key', ['tools/check_dup_keys.py']),
