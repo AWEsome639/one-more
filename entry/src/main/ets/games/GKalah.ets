@@ -309,14 +309,15 @@ export struct GKalah {
     const r3: number[] = this.sow(p3, 3, 0);
     const t4: boolean = r3[2] === 4 && r3[1] === 6 && p3[P_STORE] === 8 && p3[4] === 0 && p3[8] === 0;
 
-    // 5) 终局清盘：玩家只剩坑 0 一子，播完玩家六坑空 ⇒ 清盘后双方仓之和 = 总石子 48
+    // 5) 终局清盘：玩家只剩坑 5 一子，这一子直接落进自己的仓（6）⇒ 玩家六坑全空 ⇒ 清盘
+    //    （原先误设坑 0=1：播完石子停在坑 1，六坑并不空 —— 真机 t5=false 抓到的用例错）
     const p4: number[] = [];
     for (let i = 0; i < CELLS; i++) { p4.push(0); }
-    p4[0] = 1; p4[7] = 3; p4[A_STORE] = 2;
-    this.sow(p4, 0, 0);
+    p4[5] = 1; p4[7] = 3; p4[A_STORE] = 2;
+    const r5: number[] = this.sow(p4, 5, 0);
     const emptyP: boolean = this.sumPits(p4, P_START, P_START + PIT_COUNT - 1) === 0;
     this.sweep(p4);
-    const t5: boolean = emptyP && p4[P_STORE] === 1 && p4[A_STORE] === 5 && p4[7] === 0
+    const t5: boolean = r5[0] === 1 && emptyP && p4[P_STORE] === 1 && p4[A_STORE] === 5 && p4[7] === 0
       && (p4[P_STORE] + p4[A_STORE] === 6);
 
     // 6) 确定性：同一局面、同一走法，两次播种结果逐格一致
