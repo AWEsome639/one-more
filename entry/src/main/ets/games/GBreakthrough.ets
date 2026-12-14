@@ -573,6 +573,7 @@ export struct GBreakthrough {
             if (!this.hotSeat) { this.scheduleAi(); }
           })
         Button(TG('悔棋')).fontSize(FontSize.sm)
+          .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(Skin.inkColor(this.theme.ink))
           .height(34).layoutWeight(1)
