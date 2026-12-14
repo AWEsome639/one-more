@@ -174,6 +174,10 @@ export struct GKonane {
   }
 
   private tapCell(i: number): void {
+    console.info('KONEPT i=' + String(i) + ' phase=' + String(this.phase)
+      + ' canAct=' + String(this.canAct()) + ' myTurn=' + String(LanMatch.myTurn())
+      + ' active=' + String(LanMatch.isActive()) + ' turn=' + String(this.turn)
+      + ' cell=' + String(this.cells[i]));
     if (!this.canAct()) { return; }
     // 联机回合守卫（门禁要求显式出现 myTurn 判断）
     if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
@@ -469,15 +473,25 @@ export struct GKonane {
     for (let i = 0; i < r1.length; i++) { if (r1[i] !== r2[i]) { same = false; break; } }
     const t6: boolean = same;
 
-    // 7) 协议数据层：b0 → w? → j0-2 能正确改盘
+    // 7) 协议数据层：b0（取黑）→ w8（格 8 与空位 (0,0) 相邻）→ j2-0（黑 (0,2) 跳过白 (0,1) 落到 (0,0)）
     const keep: number[] = this.cells;
+    const keepPhase: number = this.phase;
+    const keepHole: number = this.hole;
+    const keepTurn: number = this.turn;
+    const keepHist: number[] = this.hist;
     this.cells = this.initCells();
+    this.hole = -1;
+    this.phase = 0;
     const okB: boolean = this.applyRemoteData('b0')
       && this.cells[0] === EMPTY && this.hole === 0 && this.phase === 1;
     const okW: boolean = this.applyRemoteData('w' + String(N))
       && this.cells[N] === EMPTY && this.phase === 2;
-    const okJ: boolean = this.applyRemoteData('j0-2') && this.cells[2] === BLACK;
+    const okJ: boolean = this.applyRemoteData('j2-0') && this.cells[0] === BLACK;
     this.cells = keep;
+    this.phase = keepPhase;
+    this.hole = keepHole;
+    this.turn = keepTurn;
+    this.hist = keepHist;
     const t7: boolean = okB && okW && okJ;
 
     this.testing = false;
