@@ -20,6 +20,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const PIT_COUNT: number = 6;
 const P_START: number = 0;
@@ -51,6 +52,7 @@ export struct GKalah {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.startedAt = Date.now();
     setTimeout(() => { this.runSelfTest(); }, 80);
@@ -141,22 +143,60 @@ export struct GKalah {
     this.tickN++;
   }
 
+  private mySide(): number {
+    if (!LanMatch.isActive()) { return 0; }
+    return LanMatch.mySide() === Side.HOST ? 0 : 1;
+  }
+
+  private canTap(): boolean {
+    if (this.over) { return false; }
+    if (LanMatch.isActive()) { return LanMatch.myTurn() && this.turn === this.mySide(); }
+    return this.turn === 0;
+  }
+
   private tapPit(i: number): void {
-    if (this.over || this.turn !== 0) { return; }
-    if (i < P_START || i > P_START + PIT_COUNT - 1) { return; }
+    if (!this.canTap()) { return; }
+    const side: number = this.mySide();
+    const lo: number = side === 0 ? P_START : A_START;
+    if (i < lo || i > lo + PIT_COUNT - 1) { return; }
     if (this.pits[i] === 0) { this.msg = TG('这个坑是空的'); this.tickN++; return; }
     this.snaps.push(this.pits.slice());
     const p: number[] = this.pits.slice();
-    const r: number[] = this.sow(p, i, 0);
+    const r: number[] = this.sow(p, i, side);
     this.pits = p;
     this.lastFrom = i;
     this.lastTo = r[2];
+    if (LanMatch.isActive()) {
+      if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+      console.info('KALAHNET send=m' + String(i));
+      LanMatch.record('m' + String(i));
+    }
     Haptics.tap();
     if (r[1] > 0) { this.msg = TG('收成！') + ' +' + String(r[1]); }
     else if (r[0] === 1) { this.msg = TG('落进自己的仓，再走一次'); }
     else { this.msg = TG('轮到对手'); }
+    this.turn = side;
     this.tickN++;
-    this.afterMove(0, r[0] === 1);
+    this.afterMove(side, r[0] === 1);
+  }
+
+  /** 联机：应用对方的一手 m<坑号> */
+  private applyRemote(d: string): void {
+    console.info('KALAHNET recv=' + d);
+    if (this.over || !LanMatch.isActive()) { return; }
+    const body: string = d.startsWith('m') ? d.substring(1) : d;
+    const from: number = Number.parseInt(body, 10);
+    if (isNaN(from)) { return; }
+    const mover: number = this.turn;
+    const lo: number = mover === 0 ? P_START : A_START;
+    if (from < lo || from > lo + PIT_COUNT - 1 || this.pits[from] === 0) { return; }
+    const p: number[] = this.pits.slice();
+    const r: number[] = this.sow(p, from, mover);
+    this.pits = p;
+    this.lastFrom = from;
+    this.lastTo = r[2];
+    this.tickN++;
+    this.afterMove(mover, r[0] === 1);
   }
 
   private afterMove(mover: number, extra: boolean): void {
@@ -170,11 +210,16 @@ export struct GKalah {
     }
     if (extra) {
       this.turn = mover;
-      if (mover === 1) { this.scheduleAi(320); }
-      else { this.msg = TG('再走一次：选一个坑'); }
+      if (mover === 1 && !LanMatch.isActive()) { this.scheduleAi(320); }
+      else if (mover === this.mySide()) { this.msg = TG('再走一次：选一个坑'); }
+      else { this.msg = TG('轮到对手'); }
       return;
     }
     this.turn = mover === 0 ? 1 : 0;
+    if (LanMatch.isActive()) {
+      this.msg = this.turn === this.mySide() ? TG('轮到你了') : TG('轮到对手');
+      return;
+    }
     if (this.turn === 1) { this.scheduleAi(320); }
     else { this.msg = TG('轮到你了'); }
   }
@@ -196,7 +241,7 @@ export struct GKalah {
   // ───────── AI ─────────
 
   private scheduleAi(delay: number): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(); }, delay);
   }
@@ -283,18 +328,19 @@ export struct GKalah {
   }
 
   private hint(): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (this.over || this.turn !== this.mySide()) { return; }
+    const side: number = this.mySide();
     const diff: number = GameDiff.of('kalah');
-    const from: number = this.bestFor(this.pits, 0, diff);
+    const from: number = this.bestFor(this.pits, side, diff);
     if (from < 0) { return; }
     this.lastFrom = from;
-    this.msg = TG('建议：') + this.whyText(from);
+    this.msg = TG('建议：') + this.whyText(from, side);
     this.tickN++;
   }
 
-  private whyText(from: number): string {
+  private whyText(from: number, side: number): string {
     const p: number[] = this.pits.slice();
-    const r: number[] = this.sow(p, from, 0);
+    const r: number[] = this.sow(p, from, side);
     if (r[1] > 0) { return TG('这一手能收成对方的石子'); }
     if (r[0] === 1) { return TG('这一手落进自己的仓，可以连走'); }
     return TG('稳稳多拿几颗进仓');
@@ -358,13 +404,22 @@ export struct GKalah {
     for (let i = 0; i < CELLS; i++) { if (this.pits[i] !== keep3[i]) { back = false; break; } }
     const t7: boolean = back;
 
+    // 8) 难度路由
+    const keepDiff: string = AppStorage.get<string>('forcedDiff') ?? '';
+    AppStorage.setOrCreate<string>('forcedDiff', 'hard');
+    const hardOk: boolean = GameDiff.of('kalah') === 2;
+    AppStorage.setOrCreate<string>('forcedDiff', 'easy');
+    const easyOk: boolean = GameDiff.of('kalah') === 0;
+    AppStorage.setOrCreate<string>('forcedDiff', keepDiff);
+    const t8: boolean = hardOk && easyOk;
+
     this.testing = false;
     this.reset();
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8;
     console.info('KALAHTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
       + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
-      + ' t7=' + String(t7));
+      + ' t7=' + String(t7) + ' t8=' + String(t8));
   }
 
   private hintLines(): string[] {
@@ -444,6 +499,7 @@ export struct GKalah {
           .height(34).layoutWeight(1)
           .onClick(() => { Haptics.tap(); this.hint(); })
         Button(TG('悔棋')).fontSize(FontSize.sm)
+          .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(Skin.inkColor(this.theme.ink))
           .height(34).layoutWeight(1)
