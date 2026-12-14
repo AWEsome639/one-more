@@ -535,14 +535,14 @@ export struct GBreakthrough {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
         Text(TG('突破')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-          .fontColor(Skin.inkColor(this.theme.ink)).layoutWeight(1)
+          .fontColor(this.theme.ink).layoutWeight(1)
         Text(this.hotSeat ? TG('双人') : TG('人机'))
           .fontSize(FontSize.sm).fontColor(Palette.violet)
       }
       .width('100%')
 
       Text(this.msg).fontSize(FontSize.sm)
-        .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+        .fontColor(this.theme.inkSoft)
         .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
 
       Canvas(this.ctx)

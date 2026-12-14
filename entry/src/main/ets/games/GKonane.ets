@@ -638,14 +638,14 @@ export struct GKonane {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
         Text(TG('孔纳内')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-          .fontColor(Skin.inkColor(this.theme.ink)).layoutWeight(1)
+          .fontColor(this.theme.ink).layoutWeight(1)
         Text(this.phase === 2 ? TG('跳吃') : TG('取子'))
           .fontSize(FontSize.sm).fontColor(Palette.violet)
       }
       .width('100%')
 
       Text(this.msg).fontSize(FontSize.sm)
-        .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+        .fontColor(this.theme.inkSoft)
         .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
 
       Canvas(this.ctx)

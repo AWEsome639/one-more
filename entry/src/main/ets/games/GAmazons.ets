@@ -636,14 +636,14 @@ export struct GAmazons {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
         Text(TG('亚马逊棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-          .fontColor(Skin.inkColor(this.theme.ink)).layoutWeight(1)
+          .fontColor(this.theme.ink).layoutWeight(1)
         Text(this.phase === 0 ? TG('走子') : (this.phase === 1 ? TG('落点') : TG('射箭')))
           .fontSize(FontSize.sm).fontColor(Palette.violet)
       }
       .width('100%')
 
       Text(this.msg).fontSize(FontSize.sm)
-        .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+        .fontColor(this.theme.inkSoft)
         .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
 
       Canvas(this.ctx)

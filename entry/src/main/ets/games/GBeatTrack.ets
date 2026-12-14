@@ -297,15 +297,15 @@ export struct GBeatTrack {
     Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('节奏轨道')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-          .fontColor(Skin.inkColor(this.theme.ink)).layoutWeight(1)
+          .fontColor(this.theme.ink).layoutWeight(1)
         Text(TG('得分') + ' ' + String(this.score)).fontSize(FontSize.sm).fontColor(Palette.violet)
       }
       .width('100%')
 
       Row({ space: Space.sm }) {
         Text(TG('生命') + ' ' + String(this.lives)).fontSize(FontSize.xs)
-          .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
-        Text(this.msg).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+          .fontColor(this.theme.inkSoft)
+        Text(this.msg).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
           .layoutWeight(1).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
       }
       .width('100%')

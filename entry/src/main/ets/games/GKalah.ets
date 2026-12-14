@@ -452,14 +452,14 @@ export struct GKalah {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
         Text(TG('卡拉哈')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-          .fontColor(Skin.inkColor(this.theme.ink)).layoutWeight(1)
+          .fontColor(this.theme.ink).layoutWeight(1)
         Text(TG('你') + ' ' + String(this.pits[P_STORE]) + ' : ' + String(this.pits[A_STORE]) + ' ' + TG('对手'))
           .fontSize(FontSize.sm).fontColor(Palette.violet)
       }
       .width('100%')
 
       Text(this.msg).fontSize(FontSize.sm)
-        .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+        .fontColor(this.theme.inkSoft)
         .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
 
       // 对手行：仓(13) + 坑 7..12
@@ -486,10 +486,10 @@ export struct GKalah {
 
       // 说明文案拆两行显示（原先一行在手机上把「仓）」单独甩到第二行，§979）
       Text(this.hintLines()[0])
-        .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+        .fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
         .width('100%').textAlign(TextAlign.Center)
       Text(this.hintLines()[1])
-        .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+        .fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
         .width('100%').textAlign(TextAlign.Center)
         .visibility(this.hintLines()[1].length > 0 ? Visibility.Visible : Visibility.None)
 

@@ -618,14 +618,14 @@ export struct GTafl {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
         Text(TG('维京棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-          .fontColor(Skin.inkColor(this.theme.ink)).layoutWeight(1)
+          .fontColor(this.theme.ink).layoutWeight(1)
         Text(this.turn === DEF ? TG('守方') : TG('攻方'))
           .fontSize(FontSize.sm).fontColor(Palette.violet)
       }
       .width('100%')
 
       Text(this.msg).fontSize(FontSize.sm)
-        .fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+        .fontColor(this.theme.inkSoft)
         .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
 
       Canvas(this.ctx)
