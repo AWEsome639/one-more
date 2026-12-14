@@ -186,7 +186,10 @@ export struct GKonane {
       this.phase = 1;
       this.hist.push(i);
       if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
-      if (LanMatch.isActive()) { LanMatch.record('b' + String(i)); }
+      if (LanMatch.isActive()) {
+        console.info('KONNET send=b' + String(i));
+        LanMatch.record('b' + String(i));
+      }
       Haptics.tap();
       this.msg = TG('白方必须取走与空位相邻的白子');
       this.tick++;
@@ -209,7 +212,10 @@ export struct GKonane {
       this.turn = BLACK;
       this.hist.push(i);
       if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
-      if (LanMatch.isActive()) { LanMatch.record('w' + String(i)); }
+      if (LanMatch.isActive()) {
+        console.info('KONNET send=w' + String(i));
+        LanMatch.record('w' + String(i));
+      }
       Haptics.tap();
       this.msg = TG('黑方跳吃');
       this.tick++;
@@ -280,6 +286,7 @@ export struct GKonane {
   }
 
   private applyRemote(d: string): void {
+    console.info('KONNET recv=' + d + ' active=' + String(LanMatch.isActive()));
     if (this.over || !LanMatch.isActive() || d.length < 2) { return; }
     if (!this.applyRemoteData(d)) { return; }
     this.tick++;
