@@ -95,6 +95,7 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 ## 验收与证据
 
 - 2.1.0 验收汇总：[docs/2.1.0-最终验收-20261209.md](docs/2.1.0-最终验收-20261209.md)
+- 全部文档索引：[docs/INDEX.md](docs/INDEX.md)（2.0.1 历史发布记录 + 2.1.0 文档清单）
 
 ## 一些数字（2.1.0 / RC300）
 
