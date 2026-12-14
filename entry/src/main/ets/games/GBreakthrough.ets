@@ -562,6 +562,7 @@ export struct GBreakthrough {
           .height(34).layoutWeight(1)
           .onClick(() => { Haptics.tap(); this.hint(); })
         Button(this.hotSeat ? (TG('双人') + ' ✓') : TG('双人')).fontSize(FontSize.sm)
+          .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
           .backgroundColor(this.hotSeat ? Palette.emerald : Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(this.hotSeat ? '#FFFFFF' : Skin.inkColor(this.theme.ink))
           .height(34).layoutWeight(1)
