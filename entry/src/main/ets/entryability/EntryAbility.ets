@@ -85,6 +85,14 @@ export default class EntryAbility extends UIAbility {
       }
     } catch (err) { /* 忽略 */ }
 
+    // ★ 2026-12-14：调试直达难度 —— `--ps diff hard`（只用于真机验证 AI 搜索深度）
+    try {
+      const df: string = ((want.parameters ?? {}) as Record<string, Object>)['diff'] as string;
+      if (df === 'easy' || df === 'normal' || df === 'hard') {
+        AppStorage.setOrCreate<string>('forcedDiff', df);
+      }
+    } catch (err) { /* 忽略 */ }
+
     // ★ 2026-12-14：调试直达皮肤 —— `aa start … --ps skin wood` 启动即用该皮肤（只用于真机截图）
     try {
       const sk: string = ((want.parameters ?? {}) as Record<string, Object>)['skin'] as string;

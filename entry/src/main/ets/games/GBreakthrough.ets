@@ -307,16 +307,55 @@ export struct GBreakthrough {
 
   private bestMove(): number[] {
     const side: number = this.turn;
+    const diff: number = GameDiff.of('breakthrough');
     const mv: number[] = this.movesFor(this.cells, side);
     if (mv.length === 0) { return []; }
+    const t0: number = Date.now();
+    const stride: number = diff === 0 ? Math.max(1, Math.ceil(mv.length / 24)) : 1;
+    const cand: number[] = [];
+    const scs: number[] = [];
+    for (let i = 0; i < mv.length; i = i + stride) {
+      const a: number = Math.floor(mv[i] / 100);
+      const to: number = mv[i] % 100;
+      cand.push(mv[i]);
+      scs.push(this.evalAfter(side, a, to));
+    }
+    const order: number[] = [];
+    for (let i = 0; i < cand.length; i++) { order.push(i); }
+    order.sort((x: number, y: number) => scs[y] - scs[x]);
+    const topN: number = diff === 0 ? Math.min(3, order.length) : Math.min(6, order.length);
     let best: number[] = [];
     let bestScore: number = -1e9;
-    for (let i = 0; i < mv.length; i++) {
-      const a: number = Math.floor(mv[i] / 100);
-      const t: number = mv[i] % 100;
-      const sc: number = this.evalAfter(side, a, t);
-      if (sc > bestScore) { bestScore = sc; best = [a, t]; }
+    for (let k = 0; k < topN; k++) {
+      const idx: number = order[k];
+      const a: number = Math.floor(cand[idx] / 100);
+      const to: number = cand[idx] % 100;
+      let sc: number = scs[idx];
+      if (diff === 2) {
+        const c2: number[] = this.cells.slice();
+        this.applyMove(c2, a, to);
+        const oppSide: number = side === W ? B : W;
+        const oppMoves: number[] = this.movesFor(c2, oppSide);
+        let worst: number = 0;
+        const cap: number = Math.min(oppMoves.length, 32);
+        for (let j = 0; j < cap; j++) {
+          const oa: number = Math.floor(oppMoves[j] / 100);
+          const ot: number = oppMoves[j] % 100;
+          const gain: number = c2[ot] === side ? 10 : 0;
+          const rr: number = Math.floor(ot / N);
+          const prog: number = oppSide === W ? (6 - rr) : (rr - 1);
+          const v: number = gain + prog * 0.2;
+          if (v > worst) { worst = v; }
+        }
+        sc = sc - worst * 0.8;
+      }
+      if (sc > bestScore) { bestScore = sc; best = [a, to]; }
     }
+    if (diff === 0 && order.length > 1) {
+      const pick: number = order[Math.floor(Math.random() * Math.min(3, order.length))];
+      best = [Math.floor(cand[pick] / 100), cand[pick] % 100];
+    }
+    console.info('BTAI diff=' + String(diff) + ' cands=' + String(cand.length) + ' ms=' + String(Date.now() - t0));
     return best;
   }
 

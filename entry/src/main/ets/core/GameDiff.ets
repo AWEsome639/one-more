@@ -48,6 +48,11 @@ export class GameDiff {
    *   ⇒ 全部游戏的 time/size/lives 全部走这里 ⇒ 自动档对它们是透明的
    */
   static of(gameId: string): number {
+    // 调试参数 --ps diff easy|normal|hard 优先（只用于真机验证 AI 难度路径）
+    const forced: string = AppStorage.get<string>('forcedDiff') ?? '';
+    if (forced === 'easy') { return 0; }
+    if (forced === 'normal') { return 1; }
+    if (forced === 'hard') { return 2; }
     const raw: number = ProgressStore.diffOf(gameId);
     if (raw === 3) {
       return GameLog.autoLevel(gameId);

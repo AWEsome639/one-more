@@ -326,27 +326,30 @@ export struct GAmazons {
     return (me - opp) * 10 - centerDist;
   }
 
-  /** 返回 [from, to, arrow]；找不到返回空 */
+  /** 返回 [from, to, arrow]；找不到返回空。难度影响搜索面：简单抽样、困难两层 */
   private bestMove(): number[] {
     const side: number = this.turn;
+    const diff: number = GameDiff.of('amazons');
     const mine: number[] = this.allMovesFor(this.cells, side);
     if (mine.length === 0) { return []; }
-    const stride: number = mine.length > 120 ? Math.ceil(mine.length / 120) : 1;
-    let best: number[] = [];
-    let bestScore: number = -1e9;
+    const t0: number = Date.now();
+    const stride: number = diff === 0 ? Math.max(1, Math.ceil(mine.length / 24))
+      : (mine.length > 120 ? Math.ceil(mine.length / 120) : 1);
+    const cands: number[] = [];   // 编码 a*100000 + t*1000 + r
+    const scores: number[] = [];
     for (let i = 0; i < mine.length; i = i + stride) {
       const a: number = Math.floor(mine[i] / 100);
       const t: number = mine[i] % 100;
       const c1: number[] = this.cells.slice();
       if (!this.applyMove(c1, a, t)) { continue; }
-      // 箭位：8 方向各取最近 1~3 个空格
       const dirs: number[] = [-N, N, -1, 1, -N - 1, -N + 1, N - 1, N + 1];
       const r0: number = this.rowOf(t);
       const c0: number = this.colOf(t);
       for (let k = 0; k < dirs.length; k++) {
         let cur: number = t + dirs[k];
         let step: number = 1;
-        while (this.onBoard(cur) && step <= 3) {
+        const maxStep: number = diff === 0 ? 1 : 3;
+        while (this.onBoard(cur) && step <= maxStep) {
           const rr: number = this.rowOf(cur);
           const cc: number = this.colOf(cur);
           const dr: number = Math.abs(rr - r0);
@@ -357,12 +360,53 @@ export struct GAmazons {
           else if (dr !== dc) { break; }
           if (c1[cur] !== EMPTY) { break; }
           const sc: number = this.scoreAfter(this.cells, side, a, t, cur);
-          if (sc > bestScore) { bestScore = sc; best = [a, t, cur]; }
+          cands.push(a * 100000 + t * 1000 + cur);
+          scores.push(sc);
           cur = cur + dirs[k];
           step++;
         }
       }
     }
+    if (cands.length === 0) { return []; }
+    // 排序取前若干
+    const order: number[] = [];
+    for (let i = 0; i < cands.length; i++) { order.push(i); }
+    order.sort((x: number, y: number) => scores[y] - scores[x]);
+    const topN: number = diff === 0 ? Math.min(5, order.length) : Math.min(6, order.length);
+    let best: number[] = [];
+    let bestScore: number = -1e9;
+    for (let k = 0; k < topN; k++) {
+      const idx: number = order[k];
+      const code: number = cands[idx];
+      const a: number = Math.floor(code / 100000);
+      const t2: number = Math.floor((code % 100000) / 1000);
+      const r: number = code % 1000;
+      let sc: number = scores[idx];
+      if (diff === 2) {
+        // 困难：再看对手最佳回应（两层），按 60% 权重扣减
+        const c2: number[] = this.cells.slice();
+        this.applyMove(c2, a, t2);
+        this.applyArrow(c2, t2, r);
+        const oppMoves: number[] = this.allMovesFor(c2, side === W ? B : W);
+        let oppBest: number = 0;
+        const cap: number = Math.min(oppMoves.length, 40);
+        for (let j = 0; j < cap; j++) {
+          const oa: number = Math.floor(oppMoves[j] / 100);
+          const ot: number = oppMoves[j] % 100;
+          const s2: number = this.remainingFor(c2, side === W ? B : W) - this.remainingFor(c2, side);
+          if (s2 > oppBest) { oppBest = s2; }
+        }
+        sc = sc - oppBest * 0.6;
+      }
+      if (sc > bestScore) { bestScore = sc; best = [a, t2, r]; }
+    }
+    if (diff === 0 && order.length > 1) {
+      // 简单：在前几名里随机，避免每局第一步都一样
+      const pick: number = order[Math.floor(Math.random() * Math.min(4, order.length))];
+      const code: number = cands[pick];
+      best = [Math.floor(code / 100000), Math.floor((code % 100000) / 1000), code % 1000];
+    }
+    console.info('AMZAI diff=' + String(diff) + ' cands=' + String(cands.length) + ' ms=' + String(Date.now() - t0));
     return best;
   }
 
