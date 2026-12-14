@@ -22,6 +22,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const P: number = 1;            // 玩家（黑）
 const A: number = 2;            // AI（白）
@@ -64,6 +65,7 @@ export struct GAbalone {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.buildCells();
     this.fit();
     this.reset();
@@ -76,6 +78,24 @@ export struct GAbalone {
 
   private cancelAi(): void {
     if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
+  }
+
+  /** 我方颜色：本地执黑（P）；联机 host 执黑、guest 执白（A） */
+  private mySide(): number {
+    if (!LanMatch.isActive()) { return P; }
+    return LanMatch.mySide() === Side.HOST ? P : A;
+  }
+
+  /** 我方回合索引（0=黑方回合 / 1=白方回合）；注意与棋子色值 P=1/A=2 不是一套编码 */
+  private myTurnIndex(): number {
+    if (!LanMatch.isActive()) { return 0; }
+    return LanMatch.mySide() === Side.HOST ? 0 : 1;
+  }
+
+  private canTapNow(): boolean {
+    if (this.over) { return false; }
+    if (LanMatch.isActive()) { return LanMatch.myTurn() && this.turn === this.myTurnIndex(); }
+    return this.turn === 0;
   }
 
   // ───────── 几何 ─────────
@@ -303,7 +323,12 @@ export struct GAbalone {
     this.snapMeta = [];
     this.sinceEj = 0;
     this.ply = 0;
-    this.msg = TG('你执黑先行：点自己的棋子，再点相邻格走子');
+    if (LanMatch.isActive()) {
+      this.msg = this.mySide() === P ? TG('你执黑先行：点自己的棋子，再点相邻格走子') : TG('轮到对手');
+      this.turn = 0;
+    } else {
+      this.msg = TG('你执黑先行：点自己的棋子，再点相邻格走子');
+    }
     this.tickN++;
     this.draw();
   }
@@ -348,11 +373,12 @@ export struct GAbalone {
   }
 
   private tapAt(x: number, y: number): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (!this.canTapNow()) { return; }
+    const side: number = this.mySide();
     const i: number = this.nearestCell(x, y);
     if (i < 0) { return; }
     const st: number[] = this.board.slice();
-    if (st[i] === P) {
+    if (st[i] === side) {
       const at: number = this.sel.indexOf(i);
       if (at >= 0) {
         const ns: number[] = [];
@@ -401,7 +427,8 @@ export struct GAbalone {
       this.tickN++;
       return;
     }
-    const kind: number = this.check(st, a, d, size, 1);
+    const sideNow: number = side;
+    const kind: number = this.check(st, a, d, size, sideNow);
     if (kind === 0) {
       this.msg = TG('这一手推不动对手（需要比对手多子）');
       this.tickN++;
@@ -410,25 +437,71 @@ export struct GAbalone {
     }
     this.snaps.push(this.board.slice());
     this.snapMeta.push([this.ejP, this.ejA, this.sinceEj, this.ply]);
-    const res: number[] = this.apply(st, a, d, size, 1);
-    const ejPNow: number = this.ejOf(res);
+    const res: number[] = this.apply(st, a, d, size, sideNow);
+    const ejNow: number = this.ejOf(res);
     this.board = st;
     this.sel = [];
     this.ply++;
-    this.ejP = this.ejP + ejPNow;
-    this.sinceEj = ejPNow > 0 ? 0 : this.sinceEj + 1;
+    if (sideNow === P) { this.ejP = this.ejP + ejNow; } else { this.ejA = this.ejA + ejNow; }
+    this.sinceEj = ejNow > 0 ? 0 : this.sinceEj + 1;
+    if (LanMatch.isActive()) {
+      if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+      console.info('ABALANET send=m' + String(a) + '-' + String(d) + '-' + String(size));
+      LanMatch.record('m' + String(a) + '-' + String(d) + '-' + String(size));
+    }
     Haptics.tap();
-    if (ejPNow > 0) { this.msg = TG('弹出一颗！'); }
+    if (ejNow > 0) { this.msg = TG('弹出一颗！'); }
     else if (res[0] === 2) { this.msg = TG('推挤成功'); }
     else { this.msg = TG('好棋'); }
     this.tickN++;
     this.draw();
-    this.afterMove();
+    this.afterMove(sideNow);
   }
 
-  private afterMove(): void {
+  /** 联机：应用对方一手 m<a>-<d>-<size>（行动方=当前 turn 的对手） */
+  private applyRemote(d: string): void {
+    console.info('ABALANET recv=' + d);
+    if (this.over || !LanMatch.isActive()) { return; }
+    const parts: string[] = d.startsWith('m') ? d.substring(1).split('-') : d.split('-');
+    if (parts.length < 3) { return; }
+    const a: number = Number.parseInt(parts[0], 10);
+    const dir: number = Number.parseInt(parts[1], 10);
+    const size: number = Number.parseInt(parts[2], 10);
+    if (isNaN(a) || isNaN(dir) || isNaN(size)) { return; }
+    // 注意：this.turn 是回合索引（0 黑 / 1 白），必须映射成棋子色 P=1 / A=2；
+    // RC384 曾把索引 1 直接当 P 校验 ⇒ 白方回手被 check 拒掉、只打 recv 不动盘
+    const mover: number = this.turn === 0 ? P : A;
+    if (mover === this.mySide()) { return; }
+    const st: number[] = this.board.slice();
+    if (this.check(st, a, dir, size, mover) === 0) { return; }
+    const res: number[] = this.apply(st, a, dir, size, mover);
+    const ej: number = this.ejOf(res);
+    this.board = st;
+    this.sel = [];
+    this.ply++;
+    if (mover === P) { this.ejP = this.ejP + ej; } else { this.ejA = this.ejA + ej; }
+    this.sinceEj = ej > 0 ? 0 : this.sinceEj + 1;
+    Haptics.tap();
+    this.tickN++;
+    this.draw();
+    this.afterMove(mover);
+  }
+
+  private afterMove(mover: number): void {
     if (this.checkEnd()) { return; }
-    this.turn = this.turn === 0 ? 1 : 0;
+    const nextSide: number = mover === P ? A : P;
+    if (LanMatch.isActive()) {
+      this.turn = nextSide === P ? 0 : 1;
+      const nm: number[][] = this.genMoves(this.board, nextSide);
+      if (nm.length === 0) {
+        this.finish(nextSide === P ? false : true, nextSide === P ? TG('你无子可动') : TG('对手无子可动'));
+        return;
+      }
+      this.msg = nextSide === this.mySide() ? TG('轮到你了') : TG('轮到对手');
+      this.tickN++;
+      return;
+    }
+    this.turn = nextSide === A ? 1 : 0;
     if (this.turn === 1) {
       this.scheduleAi(260);
     } else {
@@ -465,7 +538,7 @@ export struct GAbalone {
   }
 
   private scheduleAi(delay: number): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(); }, delay);
   }
@@ -523,8 +596,9 @@ export struct GAbalone {
   }
 
   private hint(): void {
-    if (this.over || this.turn !== 0) { return; }
-    const mv: number[] = this.bestMove(this.board, this.ejP, this.ejA, P, 1);
+    if (!this.canTapNow()) { return; }
+    const side: number = this.mySide();
+    const mv: number[] = this.bestMove(this.board, this.ejP, this.ejA, side, 1);
     if (mv.length === 0) { return; }
     this.sel = [];
     let lead: number = mv[0];
@@ -534,14 +608,14 @@ export struct GAbalone {
     let cur: number = mv[0];
     for (let k = 0; k < mv[2]; k++) { show.push(cur); cur = this.step(cur, mv[1]); }
     this.sel = show;
-    this.msg = TG('建议：') + this.whyText(mv);
+    this.msg = TG('建议：') + this.whyText(mv, side);
     this.tickN++;
     this.draw();
   }
 
-  private whyText(mv: number[]): string {
+  private whyText(mv: number[], side: number): string {
     const st: number[] = this.board.slice();
-    const r: number[] = this.apply(st, mv[0], mv[1], mv[2], P);
+    const r: number[] = this.apply(st, mv[0], mv[1], mv[2], side);
     if (this.ejOf(r) > 0) { return TG('这一手能把对手一颗子推出棋盘'); }
     if (r[0] === 2) { return TG('这一手能推挤对手的阵型'); }
     return TG('稳稳占住中间位置');
@@ -697,7 +771,8 @@ export struct GAbalone {
       Row({ space: Space.sm }) {
         Text(TG('阿巴龙')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
           .fontColor(this.theme.ink).layoutWeight(1)
-        Text(TG('弹出') + ' ' + String(this.ejP) + ' : ' + String(this.ejA) + ' ' + TG('对手'))
+        Text(LanMatch.isActive() ? (TG('弹出') + ' ' + String(this.ejP) + ' : ' + String(this.ejA))
+          : (TG('弹出') + ' ' + String(this.ejP) + ' : ' + String(this.ejA) + ' ' + TG('对手')))
           .fontSize(FontSize.sm).fontColor(Palette.violet)
       }
       .width('100%')
@@ -714,6 +789,7 @@ export struct GAbalone {
 
       Text(TG('你执黑 · 电脑执白　先弹出对手 6 颗者胜'))
         .fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
 
       Row({ space: Space.sm }) {
         Button(TG('提示')).fontSize(FontSize.sm)
@@ -721,6 +797,7 @@ export struct GAbalone {
           .height(34).layoutWeight(1)
           .onClick(() => { Haptics.tap(); this.hint(); })
         Button(TG('悔棋')).fontSize(FontSize.sm)
+          .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(Skin.inkColor(this.theme.ink))
           .height(34).layoutWeight(1)
