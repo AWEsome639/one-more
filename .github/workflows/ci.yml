@@ -62,3 +62,13 @@ jobs:
           fi
           echo "✅ no plaintext secrets found"
           echo "::endgroup::"
+
+      - name: Verify CI whitelist matches local signing ciphertext
+        run: |
+          echo "::group::CI whitelist consistency"
+          # Self-check for the step above: every storePassword/keyPassword prefix in
+          # build-profile.json5 must be covered by the Secret scan allowlist regex,
+          # and the Secret scan step itself must not be removed. Guards against the
+          # "main branch failed" mail storm when DevEco rotates the ciphertext prefix.
+          python3 tools/check_ci_whitelist.py
+          echo "::endgroup::"
