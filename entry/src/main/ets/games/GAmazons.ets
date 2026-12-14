@@ -368,6 +368,7 @@ export struct GAmazons {
 
   /** 对方请求联机悔棋 ⇒ 弹窗确认 */
   private askLanUndo(): void {
+    console.info('AMZUNDO req received hist=' + String(this.hist.length));
     promptAction.showDialog({
       title: TG('悔棋'),
       message: TG('对手请求悔棋，同意吗？'),
@@ -384,6 +385,7 @@ export struct GAmazons {
 
   /** 双方同步撤回最后一手（含箭）：棋子回起点、落点与箭格清空、回合交还 */
   private applyLanUndo(): void {
+    console.info('AMZUNDO apply hist=' + String(this.hist.length));
     if (this.hist.length === 0) { return; }
     const code: number = this.hist.pop() as number;
     const a: number = Math.floor(code / 10000);
@@ -652,7 +654,10 @@ export struct GAmazons {
           .height(34).layoutWeight(1)
           .onClick(() => {
             Haptics.tap();
-            if (LanMatch.isActive()) { LanMatch.requestUndo(); this.msg = TG('已请求悔棋，等对方同意'); this.tick++; this.draw(); }
+            if (LanMatch.isActive()) {
+              console.info('AMZUNDO request sent hist=' + String(this.hist.length));
+              LanMatch.requestUndo(); this.msg = TG('已请求悔棋，等对方同意'); this.tick++; this.draw();
+            }
             else { this.undoMove(); }
           })
       }
