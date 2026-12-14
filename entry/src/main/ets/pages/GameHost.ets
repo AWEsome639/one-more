@@ -700,6 +700,11 @@ struct GameHost {
     // ★ 必须在 this.gameId 赋值**之后**登记 —— 写在前面时它还是空串（真踩过）
     GameDiff.enter(this.gameId);
     this.meta = findGame(this.gameId);
+    // ★ 2026-12-15：排查「同一组 --ps skin/theme 参数下，老游戏九子棋整页深色而新棋白底」——记录此刻的 dark 与强制参数
+    console.info('THEMEDBG game=' + this.gameId + ' dark=' + String(this.dark)
+      + ' forcedTheme=' + String(AppStorage.get<string>('forcedTheme') ?? '')
+      + ' forcedSkin=' + String(AppStorage.get<string>('forcedSkin') ?? '')
+      + ' themeBg=' + this.theme().bg + ' skinBg=' + Skin.def().bg);
     if (LanRace.isRacing()) {
       LanRace.setOnChange(() => { this.raceTick = this.raceTick + 1; });
     }
