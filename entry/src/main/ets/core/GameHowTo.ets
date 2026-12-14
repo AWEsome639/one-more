@@ -24181,6 +24181,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gra kończy się, gdy wykorzystasz 3 życia; zalicz wszystkie nuty, aby wygrać, z bonusowymi punktami za pozostałe życia; trudność wpływa na prędkość spadania i gęstość nut.',
     ],
   },
+  'kalah': {
+    zh: [
+      '棋盘 14 格：下方你的 6 个坑（右端是你的仓），上方对手 6 个坑（左端是对手仓）；开局每坑 4 子，你先走',
+      '选自己一个非空坑，把石子沿顺时针方向逐坑播 1 子（跳过对方仓）；最后一子落进自己仓可以再走一次；落进自己空坑且正对面非空时，把两边一起收进自己的仓',
+      '一方六坑全空即结束，剩余石子归各自仓；仓里石子多者胜（相等和棋）',
+    ],
+    en: [
+      'The board has 14 pits: your 6 pits on the bottom (your store at the right end), opponent\'s 6 pits on top (their store at the left end); start with 4 stones per pit, you move first.',
+      'Choose one of your non-empty pits, sow stones one by one clockwise into each pit (skip opponent\'s store); if the last stone lands in your store, you get another turn; if it lands in your empty pit and the opposite pit is non-empty, capture both into your store.',
+      'The game ends when one side\'s six pits are all empty; remaining stones go to each player\'s store; the player with more stones in their store wins (equal is a draw).',
+    ],
+    ko: [
+      '보드는 14칸입니다: 아래쪽에 당신의 6개 구덩이(오른쪽 끝이 당신의 창고), 위쪽에 상대의 6개 구덩이(왼쪽 끝이 상대 창고); 시작 시 각 구덩이에 4개, 당신이 먼저 움직입니다.',
+      '당신의 비어 있지 않은 구덩이 하나를 골라 돌을 시계 방향으로 한 칸씩 뿌립니다(상대 창고는 건너뜀); 마지막 돌이 당신 창고에 떨어지면 한 번 더 움직입니다; 당신의 빈 구덩이에 떨어지고 정면이 비어 있지 않으면 양쪽을 모두 당신 창고로 가져옵니다.',
+      '한쪽의 6개 구덩이가 모두 비면 게임이 끝나고, 남은 돌은 각자 창고로 갑니다; 창고에 돌이 많은 쪽이 승리(같으면 무승부).',
+    ],
+    es: [
+      'El tablero tiene 14 hoyos: tus 6 hoyos abajo (tu almacén en el extremo derecho), los 6 del oponente arriba (su almacén en el extremo izquierdo); al inicio 4 piedras por hoyo, tú mueves primero.',
+      'Elige uno de tus hoyos no vacíos, siembra piedras una a una en sentido horario (saltando el almacén del oponente); si la última cae en tu almacén, juegas otra vez; si cae en tu hoyo vacío y el opuesto no está vacío, captura ambos en tu almacén.',
+      'El juego termina cuando los seis hoyos de un lado están vacíos; las piedras restantes van a cada almacén; gana quien tenga más piedras en su almacén (empate si iguales).',
+    ],
+    fr: [
+      'Le plateau a 14 cases : vos 6 trous en bas (votre grenier à l\'extrémité droite), les 6 de l\'adversaire en haut (son grenier à gauche) ; au départ 4 graines par trou, vous commencez.',
+      'Choisissez un de vos trous non vide, semez les graines une par une dans le sens horaire (en sautant le grenier adverse) ; si la dernière tombe dans votre grenier, vous rejouez ; si elle tombe dans votre trou vide et que le trou opposé n\'est pas vide, capturez les deux dans votre grenier.',
+      'Le jeu se termine quand les six trous d\'un côté sont vides ; les graines restantes vont dans chaque grenier ; celui qui a le plus de graines gagne (égalité si égal).',
+    ],
+    de: [
+      'Das Brett hat 14 Mulden: unten deine 6 Mulden (dein Speicher am rechten Ende), oben die 6 des Gegners (sein Speicher links); zu Beginn 4 Steine pro Mulde, du beginnst.',
+      'Wähle eine deiner nicht leeren Mulden, säe Steine einzeln im Uhrzeigersinn (überspringe den Speicher des Gegners); wenn der letzte Stein in deinen Speicher fällt, darfst du nochmal ziehen; fällt er in deine leere Mulde und die gegenüberliegende ist nicht leer, nimm beide in deinen Speicher.',
+      'Das Spiel endet, wenn die sechs Mulden einer Seite leer sind; restliche Steine gehen in die jeweiligen Speicher; wer mehr Steine im Speicher hat, gewinnt (Gleichstand ist Unentschieden).',
+    ],
+    pt: [
+      'O tabuleiro tem 14 casas: seus 6 buracos embaixo (seu celeiro na extremidade direita), os 6 do oponente em cima (celeiro dele à esquerda); início com 4 pedras por buraco, você começa.',
+      'Escolha um de seus buracos não vazios, semeie pedras uma a uma no sentido horário (pulando o celeiro do oponente); se a última cair no seu celeiro, você joga de novo; se cair no seu buraco vazio e o oposto não estiver vazio, capture ambos para o seu celeiro.',
+      'O jogo termina quando os seis buracos de um lado estão vazios; pedras restantes vão para cada celeiro; quem tiver mais pedras no celeiro vence (empate se iguais).',
+    ],
+    it: [
+      'La scacchiera ha 14 buche: le tue 6 in basso (il tuo magazzino all\'estremità destra), le 6 dell\'avversario in alto (il suo magazzino a sinistra); all\'inizio 4 pietre per buca, muovi per primo.',
+      'Scegli una tua buca non vuota, semina le pietre una per una in senso orario (saltando il magazzino avversario); se l\'ultima cade nel tuo magazzino, giochi di nuovo; se cade nella tua buca vuota e quella opposta non è vuota, cattura entrambe nel tuo magazzino.',
+      'Il gioco finisce quando le sei buche di un lato sono vuote; le pietre rimanenti vanno a ciascun magazzino; chi ha più pietre nel magazzino vince (pareggio se uguali).',
+    ],
+    ar: [
+      'اللوحة بها 14 حفرة: حفرك الستة بالأسفل (مخزنك في الطرف الأيمن)، وحفر الخصم الستة بالأعلى (مخزنه في الطرف الأيسر)؛ البداية 4 أحجار في كل حفرة، وتبدأ أنت.',
+      'اختر حفرة غير فارغة من حفرك، ووزع الأحجار واحدًا تلو الآخر في اتجاه عقارب الساعة (مع تخطي مخزن الخصم)؛ إذا سقط آخر حجر في مخزنك تلعب مرة أخرى؛ وإذا سقط في حفرتك الفارغة وكانت الحفرة المقابلة غير فارغة، اجمع الاثنين في مخزنك.',
+      'تنتهي اللعبة عندما تفرغ حفر أحد الجانبين الست؛ الأحجار المتبقية تذهب إلى كل مخزن؛ صاحب الأحجار الأكثر في مخزنه يفوز (تعادل إذا تساوت).',
+    ],
+    tr: [
+      'Tahta 14 çukurdur: altta senin 6 çukurun (sağ uçta senin hazinen), üstte rakibin 6 çukuru (sol uçta onun hazinesi); başlangıçta her çukurda 4 taş, sen başlarsın.',
+      'Kendi boş olmayan bir çukurunu seç, taşları saat yönünde tek tek dağıt (rakibin hazinesini atla); son taş senin hazinene düşerse bir kez daha oynarsın; kendi boş çukuruna düşerse ve karşısındaki boş değilse, ikisini de hazinene al.',
+      'Bir tarafın altı çukuru tamamen boşalınca oyun biter; kalan taşlar kendi hazinelerine gider; hazinesinde daha çok taş olan kazanır (eşitse berabere).',
+    ],
+    nl: [
+      'Het bord heeft 14 kuiltjes: jouw 6 onderaan (je voorraad aan de rechterkant), de 6 van de tegenstander bovenaan (zijn voorraad links); begin met 4 stenen per kuiltje, jij begint.',
+      'Kies een niet-leeg kuiltje van jezelf, zaai stenen één voor één met de klok mee (sla de voorraad van de tegenstander over); als de laatste steen in je voorraad valt, mag je nog een keer; valt hij in je lege kuiltje en het tegenoverliggende is niet leeg, neem beide in je voorraad.',
+      'Het spel eindigt wanneer de zes kuiltjes van één kant leeg zijn; overgebleven stenen gaan naar elke voorraad; wie meer stenen in zijn voorraad heeft, wint (gelijk is remise).',
+    ],
+    pl: [
+      'Plansza ma 14 dołków: twoje 6 na dole (twój magazyn na prawym końcu), 6 przeciwnika na górze (jego magazyn po lewej); na start 4 kamienie w każdym dołku, zaczynasz ty.',
+      'Wybierz swój niepusty dołek, rozsiewaj kamienie pojedynczo zgodnie z ruchem wskazówek zegara (pomijając magazyn przeciwnika); jeśli ostatni kamień wpadnie do twojego magazynu, ruszasz ponownie; jeśli wpadnie do twojego pustego dołka, a przeciwległy nie jest pusty, zabierz oba do swojego magazynu.',
+      'Gra kończy się, gdy sześć dołków jednej strony jest pustych; pozostałe kamienie trafiają do odpowiednich magazynów; ten, kto ma więcej kamieni w magazynie, wygrywa (remis przy równości).',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

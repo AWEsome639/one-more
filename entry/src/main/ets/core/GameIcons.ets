@@ -405,6 +405,7 @@ export class GameIcons {
       case 'konane': return $r('app.media.gico_konane');
       case 'tafl': return $r('app.media.gico_tafl');
       case 'beat_track': return $r('app.media.gico_beat_track');
+      case 'kalah': return $r('app.media.gico_kalah');
       default: return undefined;
     }
   }
