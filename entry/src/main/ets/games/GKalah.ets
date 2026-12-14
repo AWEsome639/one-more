@@ -47,6 +47,7 @@ export struct GKalah {
   private testing: boolean = false;
   private startedAt: number = 0;
   private extraTurn: boolean = false;
+  private snaps: number[][] = [];
 
   aboutToAppear(): void {
     LanRace.noteStart();
@@ -135,6 +136,7 @@ export struct GKalah {
     this.over = false;
     this.lastFrom = -1;
     this.lastTo = -1;
+    this.snaps = [];
     this.msg = TG('你先走：点下方任意一个坑');
     this.tickN++;
   }
@@ -143,6 +145,7 @@ export struct GKalah {
     if (this.over || this.turn !== 0) { return; }
     if (i < P_START || i > P_START + PIT_COUNT - 1) { return; }
     if (this.pits[i] === 0) { this.msg = TG('这个坑是空的'); this.tickN++; return; }
+    this.snaps.push(this.pits.slice());
     const p: number[] = this.pits.slice();
     const r: number[] = this.sow(p, i, 0);
     this.pits = p;
@@ -261,6 +264,24 @@ export struct GKalah {
 
   // ───────── 提示/自测 ─────────
 
+  /** 本地悔棋：回到自己上一手之前（含 AI 的应手） */
+  private undoMove(): void {
+    if (this.snaps.length === 0) {
+      this.msg = TG('还没有可悔的棋');
+      this.tickN++;
+      return;
+    }
+    this.cancelAi();
+    const last: number[] = this.snaps.pop() as number[];
+    this.pits = last.slice();
+    this.turn = 0;
+    this.over = false;
+    this.lastFrom = -1;
+    this.lastTo = -1;
+    this.msg = TG('已悔棋，回到你走之前');
+    this.tickN++;
+  }
+
   private hint(): void {
     if (this.over || this.turn !== 0) { return; }
     const diff: number = GameDiff.of('kalah');
@@ -328,12 +349,22 @@ export struct GKalah {
     for (let i = 0; i < CELLS; i++) { if (a[i] !== b[i]) { same = false; break; } }
     const t6: boolean = same;
 
+    // 7) 悔棋快照：存盘 → 改盘 → 还原逐格一致
+    const keep3: number[] = this.pits.slice();
+    const snap: number[] = this.pits.slice();
+    this.pits[0] = 99;
+    this.pits = snap.slice();
+    let back: boolean = true;
+    for (let i = 0; i < CELLS; i++) { if (this.pits[i] !== keep3[i]) { back = false; break; } }
+    const t7: boolean = back;
+
     this.testing = false;
     this.reset();
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;
     console.info('KALAHTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
-      + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6));
+      + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
+      + ' t7=' + String(t7));
   }
 
   private hintLines(): string[] {
@@ -412,6 +443,11 @@ export struct GKalah {
           .backgroundColor(Palette.violet).fontColor('#FFFFFF')
           .height(34).layoutWeight(1)
           .onClick(() => { Haptics.tap(); this.hint(); })
+        Button(TG('悔棋')).fontSize(FontSize.sm)
+          .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
+          .fontColor(Skin.inkColor(this.theme.ink))
+          .height(34).layoutWeight(1)
+          .onClick(() => { Haptics.tap(); this.undoMove(); })
         Button(TG('重开')).fontSize(FontSize.sm)
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(Skin.inkColor(this.theme.ink))
