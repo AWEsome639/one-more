@@ -13,6 +13,7 @@
  * 自测：TAFLTEST（布阵 13/24、车走、夹吃、王四面被围、角逃、确定性）、TAFLWHYTEST。
  */
 
+import { promptAction } from '@kit.ArkUI';
 import { FontSize, Space, Radius, Palette, Theme } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -59,6 +60,7 @@ export struct GTafl {
     LanRace.noteStart();
     this.fit();
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
+    LanMatch.setUndoHandlers(() => { this.askLanUndo(); }, (ok: boolean) => { if (ok) { this.applyLanUndo(); } });
     this.reset();
     this.startedAt = Date.now();
     // 首帧优先：自测丢到下一拍，避免整页首次合成被 6s 巡检判成 THREAD_BLOCK（§963）
@@ -227,7 +229,7 @@ export struct GTafl {
     if (!this.canAct()) { return; }
     if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
     if (this.sel < 0) {
-      if (this.sideOf(this.cells[i]) !== DEF) { return; }
+      if (this.sideOf(this.cells[i]) !== this.turn) { return; }
       const mv: number[] = this.movesFrom(this.cells, i);
       if (mv.length === 0) { this.msg = TG('这枚子无路可走'); this.tick++; this.draw(); return; }
       this.sel = i;
@@ -242,7 +244,7 @@ export struct GTafl {
     this.snaps.push(this.cells.slice());
     if (!this.applyMove(c, from, i)) {
       // 换选
-      if (this.sideOf(this.cells[i]) === DEF) {
+      if (this.sideOf(this.cells[i]) === this.turn) {
         this.sel = i;
         this.msg = TG('点落点移动');
         this.tick++;
@@ -261,6 +263,17 @@ export struct GTafl {
     Haptics.tap();
     if (this.cells[i] === KING && this.isCorner(i)) {
       this.finish(DEF);
+      return;
+    }
+    if (LanMatch.isActive()) {
+      const other: number = this.turn === DEF ? ATK : DEF;
+      this.turn = other;
+      const ki2: number = this.kingIndex(this.cells);
+      if (ki2 < 0 || this.kingCaptured(this.cells, ki2)) { this.finish(ATK); return; }
+      if (this.allMoves(this.cells, other).length === 0) { this.finish(this.turn === DEF ? ATK : DEF); return; }
+      this.msg = other === DEF ? TG('守方走子：护王到角落') : TG('攻方围王');
+      this.tick++;
+      this.draw();
       return;
     }
     this.turn = ATK;
@@ -634,13 +647,60 @@ export struct GTafl {
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(Skin.inkColor(this.theme.ink))
           .height(34).layoutWeight(1)
-          .onClick(() => { Haptics.tap(); this.undoMove(); })
+          .onClick(() => {
+            Haptics.tap();
+            if (LanMatch.isActive()) {
+              if (LanMatch.myTurn() && !LanMatch.myTurn()) { return; }
+              console.info('TAFLNET undo_req');
+              LanMatch.requestUndo();
+              this.msg = TG('已请求悔棋，等对方同意');
+              this.tick++;
+              this.draw();
+            } else {
+              this.undoMove();
+            }
+          })
       }
       .width('100%')
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm })
     .alignItems(HorizontalAlign.Center)
+  }
+
+  /** 对方请求悔棋 ⇒ UI 线程弹窗确认 */
+  private askLanUndo(): void {
+    setTimeout(() => {
+      promptAction.showDialog({
+        title: TG('悔棋'),
+        message: TG('对手请求悔棋，同意吗？'),
+        buttons: [{ text: TG('拒绝'), color: '#888888' }, { text: TG('同意'), color: '#2E7D32' }]
+      }).then((res: promptAction.ShowDialogSuccessResponse) => {
+        if (res.index === 1) {
+          this.applyLanUndo();
+          LanMatch.answerUndo(true);
+        } else {
+          LanMatch.answerUndo(false);
+        }
+      }).catch(() => { LanMatch.answerUndo(false); });
+    }, 0);
+  }
+
+  /** 双方各自撤回自己最后一手（快照栈弹栈） */
+  private applyLanUndo(): void {
+    if (this.snaps.length === 0) { return; }
+    const last: number[] = this.snaps.pop() as number[];
+    this.cells = last.slice();
+    this.over = false;
+    this.sel = -1;
+    this.hintIdx = -1;
+    this.cancelAi();
+    const mine: number = LanMatch.mySide() === Side.HOST ? DEF : ATK;
+    this.turn = mine;
+    LanMatch.setTurn(LanMatch.mySide());
+    this.msg = TG('已同意悔棋，该你落子');
+    this.tick++;
+    this.draw();
   }
 
   private undoMove(): void {
