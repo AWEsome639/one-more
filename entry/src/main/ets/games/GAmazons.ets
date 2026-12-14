@@ -456,7 +456,19 @@ export struct GAmazons {
     const mv: number[] = this.bestMove();
     if (mv.length < 3) { return; }
     this.hintFrom = mv[0];
-    this.msg = TG('建议：') + TG('这一步扩大自己的活动空间');
+    // 讲解：这一步到底图什么（给玩家看，也给「为什么」用）
+    const meBefore: number = this.remainingFor(this.cells, this.turn);
+    const oppBefore: number = this.remainingFor(this.cells, this.turn === W ? B : W);
+    const c: number[] = this.cells.slice();
+    this.applyMove(c, mv[0], mv[1]);
+    this.applyArrow(c, mv[1], mv[2]);
+    const meAfter: number = this.remainingFor(c, this.turn);
+    const oppAfter: number = this.remainingFor(c, this.turn === W ? B : W);
+    let code: number = 1;
+    if (oppBefore - oppAfter >= 8) { code = 2; }
+    else if (meAfter - meBefore >= 8) { code = 1; }
+    else { code = 3; }
+    this.msg = TG('建议：') + this.whyText(code);
     this.tick++;
     this.draw();
   }

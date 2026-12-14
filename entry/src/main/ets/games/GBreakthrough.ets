@@ -390,7 +390,11 @@ export struct GBreakthrough {
     if (mv.length < 2) { return; }
     this.hintIdx = mv[1];
     this.sel = mv[0];
-    this.msg = TG('建议：走这一步');
+    const cap: boolean = this.cells[mv[1]] !== EMPTY;
+    const r: number = Math.floor(mv[1] / N);
+    const adv: boolean = (this.turn === W ? r <= 3 : r >= 4);
+    const code: number = cap ? 1 : (adv ? 2 : 3);
+    this.msg = TG('建议：') + this.whyText(code);
     this.tick++;
     this.draw();
   }
