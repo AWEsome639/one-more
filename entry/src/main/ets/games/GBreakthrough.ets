@@ -327,6 +327,7 @@ export struct GBreakthrough {
     let best: number[] = [];
     let bestScore: number = -1e9;
     for (let k = 0; k < topN; k++) {
+      if (diff === 2 && Date.now() - t0 > 600) { break; }
       const idx: number = order[k];
       const a: number = Math.floor(cand[idx] / 100);
       const to: number = cand[idx] % 100;
@@ -510,13 +511,22 @@ export struct GBreakthrough {
     for (let i = 0; i < r1.length; i++) { if (r1[i] !== r2[i]) { same = false; break; } }
     const t6: boolean = same;
 
+    const keep: string = AppStorage.get<string>('forcedDiff') ?? '';
+    AppStorage.setOrCreate<string>('forcedDiff', 'hard');
+    const hardOk: boolean = GameDiff.of('breakthrough') === 2;
+    AppStorage.setOrCreate<string>('forcedDiff', 'easy');
+    const easyOk: boolean = GameDiff.of('breakthrough') === 0;
+    AppStorage.setOrCreate<string>('forcedDiff', keep);
+    const t7: boolean = hardOk && easyOk;
+
     this.cells = saved;
     this.turn = savedTurn;
     this.testing = false;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;
     console.info('BTTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
-      + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6));
+      + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
+      + ' t7=' + String(t7));
   }
 
   // ───────── 绘制 ─────────

@@ -372,10 +372,13 @@ export struct GAmazons {
     const order: number[] = [];
     for (let i = 0; i < cands.length; i++) { order.push(i); }
     order.sort((x: number, y: number) => scores[y] - scores[x]);
-    const topN: number = diff === 0 ? Math.min(5, order.length) : Math.min(6, order.length);
+    let topN: number = diff === 0 ? Math.min(5, order.length) : Math.min(6, order.length);
+    if (diff === 2 && cands.length > 500) { topN = Math.min(4, order.length); }
     let best: number[] = [];
     let bestScore: number = -1e9;
     for (let k = 0; k < topN; k++) {
+      // 时间预算：困难档最多 700ms，超了就收手（宁可稍弱，不许卡 UI）
+      if (diff === 2 && Date.now() - t0 > 700) { break; }
       const idx: number = order[k];
       const code: number = cands[idx];
       const a: number = Math.floor(code / 100000);
@@ -596,13 +599,23 @@ export struct GAmazons {
     for (let i = 0; i < r1.length; i++) { if (r1[i] !== r2[i]) { same = false; break; } }
     const t6: boolean = same;
 
+    // 7) 难度路由：--ps diff 的强制值必须真的改变 GameDiff.of
+    const keep: string = AppStorage.get<string>('forcedDiff') ?? '';
+    AppStorage.setOrCreate<string>('forcedDiff', 'hard');
+    const hardOk: boolean = GameDiff.of('amazons') === 2;
+    AppStorage.setOrCreate<string>('forcedDiff', 'easy');
+    const easyOk: boolean = GameDiff.of('amazons') === 0;
+    AppStorage.setOrCreate<string>('forcedDiff', keep);
+    const t7: boolean = hardOk && easyOk;
+
     this.cells = saved;
     this.turn = savedTurn;
     this.testing = false;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;
     console.info('AMZTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
-      + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6));
+      + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
+      + ' t7=' + String(t7));
   }
 
   // ───────── 绘制 ─────────
