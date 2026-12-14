@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import io, os, re
 
-ROOT = r'D:\work\one-more\entry\src\main\ets'
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'entry', 'src', 'main', 'ets')
 LIGHT = r'(emerald|amber|cyan|orange|sky|lime|teal|yellow)'
 pat = re.compile(r'fontColor\(Palette\.' + LIGHT + r'\)')
 rows = []

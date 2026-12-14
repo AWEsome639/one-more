@@ -22,7 +22,7 @@ ROUTE = 'ms'
 def llm(prompt):
     env = dict(os.environ)
     env['FREELLM_MAXTOK'] = '8000'          # 默认太小 ⇒ 输出被截断，JSON 解析失败
-    r = subprocess.run(['bash', os.path.expanduser('~/.dsh/tools/free-llm.sh'), ROUTE, prompt],
+    r = subprocess.run(['bash', os.environ.get('FREE_LLM_SH', os.path.expanduser('~/.dsh/tools/free-llm.sh')), ROUTE, prompt],
                        capture_output=True, text=True, timeout=300, env=env)
     return r.stdout
 

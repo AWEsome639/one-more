@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """生成 core/GameI18n.ets —— 354 款游戏内部文案的中英对照字典"""
 import io, json
+import os
 
 M = {
  "重开":"Restart","再来一局":"Play Again","得分":"Score","答对":"Correct","答对 ":"Correct ",
@@ -66,5 +67,5 @@ export function G(zh: string): string {
   return hit === undefined ? zh : hit;
 }
 ''')
-io.open('/Users/a0000/dev/One More/entry/src/main/ets/core/GameI18n.ets', 'w', encoding='utf-8').write(''.join(lines))
+io.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), 'w', encoding='utf-8').write(''.join(lines))
 print(f'  ✅ core/GameI18n.ets 已生成（{len(M)} 条对照）')

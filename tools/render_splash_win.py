@@ -25,8 +25,8 @@ import math
 
 from PIL import Image, ImageDraw, ImageFilter
 
-SPLASH = r'D:\work\one-more\entry\src\main\ets\pages\Splash.ets'
-OUT = sys.argv[1] if len(sys.argv) > 1 else r'C:\biliup\onemore\assets\splash-frames'
+SPLASH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'entry', 'src', 'main', 'ets', 'pages', 'Splash.ets')
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('SPLASH_OUT', 'splash-frames')
 
 # ── 与 Splash.ets 一致的配色 ──
 OM_INK = (0x0D, 0x13, 0x20)

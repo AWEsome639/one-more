@@ -2,7 +2,7 @@
 """统计「固定亮色底 + 白字」剩余点（跨多行写法），供已知缺口引用。"""
 import io, os, re
 
-ROOT = r'D:\work\one-more\entry\src\main\ets'
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'entry', 'src', 'main', 'ets')
 LIGHT = r'(emerald|rose|teal|violet|sky|orange|amber|cyan|berry|lime|yellow)'
 TOKENS = ('Color.White', "'#FFFFFF'", 'Overlay.onColor')
 rows = []

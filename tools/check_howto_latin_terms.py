@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """扫描 HowTo 俄/阿/日/韩里连续 4+ 拉丁字母的条目（疑似未翻译英文）。"""
 import io
+import os
 import re
 
-t = io.open(r'D:\work\one-more\entry\src\main\ets\core\GameHowTo.ets', encoding='utf-8').read()
+t = io.open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'entry', 'src', 'main', 'ets', 'core', 'GameHowTo.ets'), encoding='utf-8').read()
 body = t[t.find('export const HOW_TO'):]
 entry_re = re.compile(r"'([A-Za-z0-9_]+)'\s*:\s*\{", re.S)
 str_re = re.compile(r"'((?:[^'\\]|\\.)*)'")
