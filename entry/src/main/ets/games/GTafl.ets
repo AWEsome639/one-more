@@ -21,6 +21,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 11;
 const EMPTY: number = 0;
@@ -57,6 +58,7 @@ export struct GTafl {
   aboutToAppear(): void {
     LanRace.noteStart();
     this.fit();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.startedAt = Date.now();
     // 首帧优先：自测丢到下一拍，避免整页首次合成被 6s 巡检判成 THREAD_BLOCK（§963）
@@ -215,10 +217,15 @@ export struct GTafl {
     this.draw();
   }
 
-  private canAct(): boolean { return !this.over && this.turn === DEF; }
+  private canAct(): boolean {
+    if (this.over) { return false; }
+    if (LanMatch.isActive()) { return LanMatch.myTurn(); }
+    return this.turn === DEF;
+  }
 
   private tapCell(i: number): void {
     if (!this.canAct()) { return; }
+    if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
     if (this.sel < 0) {
       if (this.sideOf(this.cells[i]) !== DEF) { return; }
       const mv: number[] = this.movesFrom(this.cells, i);
@@ -246,6 +253,11 @@ export struct GTafl {
     this.sel = -1;
     this.cells = c;
     this.resolveCaptures(c, i, DEF);
+    if (LanMatch.isActive()) {
+      if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+      console.info('TAFLNET send=m' + String(from) + '-' + String(i));
+      LanMatch.record('m' + String(from) + '-' + String(i));
+    }
     Haptics.tap();
     if (this.cells[i] === KING && this.isCorner(i)) {
       this.finish(DEF);
@@ -264,6 +276,32 @@ export struct GTafl {
     const mv: number[] = this.allMoves(this.cells, ATK);
     if (mv.length === 0) { this.checkDefenderMoves(); return; }
     this.scheduleAi(260);
+  }
+
+  private applyRemote(d: string): void {
+    console.info('TAFLNET recv=' + d);
+    if (this.over || !LanMatch.isActive()) { return; }
+    const body: string = d.startsWith('m') ? d.substring(1) : d;
+    const parts: string[] = body.split('-');
+    if (parts.length !== 2) { return; }
+    const from: number = Number.parseInt(parts[0], 10);
+    const to: number = Number.parseInt(parts[1], 10);
+    const c: number[] = this.cells.slice();
+    if (!this.applyMove(c, from, to)) { return; }
+    const mover: number = this.sideOf(c[to]);
+    this.cells = c;
+    this.resolveCaptures(c, to, mover);
+    this.tick++;
+    this.draw();
+    // 胜负
+    if (c[to] === KING && this.isCorner(to)) { this.finish(DEF); return; }
+    const ki: number = this.kingIndex(c);
+    if (ki < 0 || this.kingCaptured(c, ki)) { this.finish(ATK); return; }
+    this.turn = mover === DEF ? ATK : DEF;
+    if (this.allMoves(this.cells, this.turn).length === 0) { this.finish(mover); return; }
+    this.msg = this.turn === DEF ? TG('守方走子：护王到角落') : TG('攻方围王');
+    this.tick++;
+    this.draw();
   }
 
   private checkDefenderMoves(): void {
@@ -294,7 +332,7 @@ export struct GTafl {
   // ───────── AI（攻方） ─────────
 
   private scheduleAi(delay: number): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(); }, delay);
   }
@@ -496,12 +534,21 @@ export struct GTafl {
     for (let i = 0; i < keep2.length; i++) { if (this.cells[i] !== keep2[i]) { back = false; break; } }
     const t7: boolean = back;
 
+    // 8) 难度路由
+    const keepDiff: string = AppStorage.get<string>('forcedDiff') ?? '';
+    AppStorage.setOrCreate<string>('forcedDiff', 'hard');
+    const hardOk: boolean = GameDiff.of('tafl') === 2;
+    AppStorage.setOrCreate<string>('forcedDiff', 'easy');
+    const easyOk: boolean = GameDiff.of('tafl') === 0;
+    AppStorage.setOrCreate<string>('forcedDiff', keepDiff);
+    const t8: boolean = hardOk && easyOk;
+
     this.testing = false;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8;
     console.info('TAFLTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
       + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
-      + ' t7=' + String(t7));
+      + ' t7=' + String(t7) + ' t8=' + String(t8));
   }
 
   // ───────── 绘制 ─────────
