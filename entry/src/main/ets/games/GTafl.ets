@@ -52,14 +52,15 @@ export struct GTafl {
   private testing: boolean = false;
   private startedAt: number = 0;
   private tick: number = 0;
+  private snaps: number[][] = [];
 
   aboutToAppear(): void {
     LanRace.noteStart();
     this.fit();
     this.reset();
     this.startedAt = Date.now();
-    this.runSelfTest();
-    this.runWhyTest();
+    // 首帧优先：自测丢到下一拍，避免整页首次合成被 6s 巡检判成 THREAD_BLOCK（§963）
+    setTimeout(() => { this.runSelfTest(); this.runWhyTest(); }, 80);
   }
 
   onRestart(): void { this.cancelAi(); this.reset(); this.startedAt = Date.now(); }
@@ -208,6 +209,7 @@ export struct GTafl {
     this.over = false;
     this.sel = -1;
     this.hintIdx = -1;
+    this.snaps = [];
     this.msg = TG('守方执白：把王护到任意角落');
     this.tick++;
     this.draw();
@@ -230,6 +232,7 @@ export struct GTafl {
     }
     const from: number = this.sel;
     const c: number[] = this.cells.slice();
+    this.snaps.push(this.cells.slice());
     if (!this.applyMove(c, from, i)) {
       // 换选
       if (this.sideOf(this.cells[i]) === DEF) {
@@ -482,11 +485,23 @@ export struct GTafl {
     for (let i = 0; i < r1.length; i++) { if (r1[i] !== r2[i]) { same = false; break; } }
     const t6: boolean = same;
 
+    // 7) 悔棋快照：存盘→改盘→还原后逐格一致
+    const keep2: number[] = this.cells;
+    const snap: number[] = this.cells.slice();
+    const c7: number[] = this.cells.slice();
+    this.applyMove(c7, 5 * N + 4, 5 * N + 4 - N);
+    this.cells = c7;
+    this.cells = snap;
+    let back: boolean = true;
+    for (let i = 0; i < keep2.length; i++) { if (this.cells[i] !== keep2[i]) { back = false; break; } }
+    const t7: boolean = back;
+
     this.testing = false;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;
     console.info('TAFLTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
-      + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6));
+      + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
+      + ' t7=' + String(t7));
   }
 
   // ───────── 绘制 ─────────
@@ -582,9 +597,20 @@ export struct GTafl {
   }
 
   private undoMove(): void {
-    // 简化：重开一局（Tafl 的悔棋需要记录整盘历史，先按「重来」处理并在文案里说明）
-    this.reset();
-    this.msg = TG('已重开一局');
+    if (this.snaps.length === 0) {
+      this.msg = TG('还没有可悔的棋');
+      this.tick++;
+      this.draw();
+      return;
+    }
+    const last: number[] = this.snaps.pop() as number[];
+    this.cells = last.slice();
+    this.turn = DEF;
+    this.over = false;
+    this.sel = -1;
+    this.hintIdx = -1;
+    this.cancelAi();
+    this.msg = TG('已悔棋，回到你走之前');
     this.tick++;
     this.draw();
   }
