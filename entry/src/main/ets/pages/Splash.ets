@@ -111,6 +111,7 @@
  * ════════════════════════════════════════════════════════════════════════
  */
 import { TG } from '../core/GameI18n';
+import { GAMES } from '../core/GameRegistry';
 import { Tv } from '../core/Tv';
 import { router, curves } from '@kit.ArkUI';
 import { PathShape } from '@ohos.arkui.shape';
@@ -1123,7 +1124,7 @@ struct Splash {
         }
 
         // 副标题（极小屏省略 —— 那里只留 OM + 标题）
-        Text(TG('378 款小游戏'))
+        Text(String(GAMES.length) + ' ' + TG('款小游戏'))
           .fontSize(this.tiny ? 9 : this.subPx)
           .fontWeight(FontWeight.Medium)
           .fontColor('#B8C99E52')
