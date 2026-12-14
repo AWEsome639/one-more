@@ -65,6 +65,22 @@ bash build.sh assembleHap                 # 构建
 
 ---
 
+## 写作索引怎么更新
+
+60 篇工程笔记发在三个仓库的 issue 里，个人站 [`writing.html`](https://awesome639.github.io/writing.html) 按 8 个系列给它们做索引。索引是**派生数据**，不是手写清单：
+
+```sh
+# 在 AWEsome639.github.io 仓库里
+python3 tools/build_writing_index.py            # 从实时 issue 标题重生成 writing.html
+python3 tools/build_writing_index.py --check    # 只校验，不写文件；漂移则退出 1
+```
+
+脚本只用标准库 + `gh` CLI，从 `one-more`、`data-science-competitions`、`shihai-nfl-figs` 的实时 issue 标题生成页面，只收 open 且带 `[` 前缀的笔记 issue（网关重试产生的重复 #25 已关闭，以 #21 为准）。新增或关闭笔记后重跑一次；个人站的 `.github/workflows/check-writing-index.yml` 每周一也会跑 `--check`，漂移会红。
+
+**新增笔记后要做两件事**：发 issue，然后重跑索引脚本。只发 issue 不重跑，门面会悄悄落后于内容 —— 这正是「只写能复算的事实」要防的那类失真。
+
+---
+
 ## 一点期望
 
 这是个一人 + AI 协作的长周期项目，最稀缺的不是代码量，而是**上下文不丢**。所以比起"改得快"，更看重：结论带复算命令、已知缺口照写、降级路径有可观测信号。这三条在前面两次复盘里都付出过代价，写在这里是为了不重复交学费。
