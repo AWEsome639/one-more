@@ -258,13 +258,33 @@ export struct GBeatTrack {
     }
     const t5: boolean = lanesOk;
 
+    // 6) 正向命中（走真实 tapLane）：完美 +100 → 不错 +60 → 第三次完美 +100+2*5=110（连击奖励）
+    //    yOf(i,now) = -30 + (now-noteT[i])/travelMs*(hitY+30)：令 now-noteT[i]=travelMs ⇒ 正好在判定线（dy=0）；
+    //    dy=+45 落在 GOOD 窗（30<45<=60）⇒ +60 且连击 +1
+    this.reset();
+    this.over = false;
+    this.started = true;
+    this.playStart = Date.now() - (this.noteT[0] + this.travelMs);
+    this.tapLane(this.noteLane[0]);
+    const g1: boolean = this.noteState[0] === 1 && this.score === 100 && this.combo === 1;
+    this.playStart = Date.now() - (this.noteT[1] + this.travelMs * (1 + 45 / (this.hitY + 30)));
+    this.tapLane(this.noteLane[1]);
+    const g2: boolean = this.noteState[1] === 1 && this.score === 160 && this.combo === 2;
+    this.playStart = Date.now() - (this.noteT[2] + this.travelMs);
+    this.tapLane(this.noteLane[2]);
+    const g3: boolean = this.noteState[2] === 1 && this.score === 270 && this.combo === 3;
+    const t6: boolean = g1 && g2 && g3;
+    console.info('BEATSCORE perfect1=' + String(g1) + ' good=' + String(g2)
+      + ' comboBonus=' + String(g3) + ' score=' + String(this.score) + ' combo=' + String(this.combo)
+      + ' msg=' + this.msg);
+
     // 恢复一局干净状态
     this.testing = false;
     this.reset();
-    const all: boolean = t1 && t2 && t3 && t4 && t5;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6;
     console.info('BEATTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
-      + ' t4=' + String(t4) + ' t5=' + String(t5));
+      + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6));
   }
 
   private draw(): void {
