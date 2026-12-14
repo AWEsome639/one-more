@@ -336,6 +336,13 @@ export struct GKalah {
       + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6));
   }
 
+  private hintLines(): string[] {
+    const full: string = TG('上排：对手六坑（左为对手仓）　下排：你的六坑（右为你的仓）');
+    const parts: string[] = full.split('　');
+    if (parts.length >= 2) { return [parts[0], parts[1]]; }
+    return [full, ''];
+  }
+
   // ───────── 界面 ─────────
 
   @Builder
@@ -391,8 +398,14 @@ export struct GKalah {
       }
       .width('100%')
 
-      Text(TG('上排：对手六坑（左为对手仓）　下排：你的六坑（右为你的仓）'))
+      // 说明文案拆两行显示（原先一行在手机上把「仓）」单独甩到第二行，§979）
+      Text(this.hintLines()[0])
         .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+        .width('100%').textAlign(TextAlign.Center)
+      Text(this.hintLines()[1])
+        .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft))
+        .width('100%').textAlign(TextAlign.Center)
+        .visibility(this.hintLines()[1].length > 0 ? Visibility.Visible : Visibility.None)
 
       Row({ space: Space.sm }) {
         Button(TG('提示')).fontSize(FontSize.sm)
