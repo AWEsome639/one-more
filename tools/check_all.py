@@ -18,10 +18,12 @@ PY = sys.executable
 # 仓库里共 52 个 check_*.py（tools/ 下 51 个 + 工具/check_howto.py），
 # 本 GATES 接入 40 个，其余 12 个未接入，分两类：
 #
-# A. 只报告、任何输入下都退出 0（接进来只会得到永绿的假通过，先定退出码语义）：
+# A. 只报告、退出码不由检查结果决定（接进来只会得到假通过，先定退出码语义）：
 #   check_hardcoded_zh / check_howto_latin_terms / check_howto_untranslated /
-#   check_submission_assets / check_threshold_expr（全文无 sys.exit / exit）
-#   check_howto_langs（docstring 明示只报告，main() 显式 return 0）
+#   check_threshold_expr（全文无 sys.exit / exit，跑完即 0）/
+#   check_howto_langs（docstring 明示只报告，main() 显式 return 0）/
+#   check_submission_assets（算出了 ok 却只 print 'ALL PASS'/'HAS FAIL'，进程仍 0；
+#   且模块顶层 import PIL，缺 Pillow 时 ImportError 退出 1 —— 退出码看环境，不看结果）
 #
 # B. 有退出码但当前存量为红（实跑退出 1，抄清楚数字再修，别接进来自欺）：
 #   check_rtl（3 处）/ check_focusable（4 处，另有 2 处白名单放行）/
