@@ -63,7 +63,8 @@ export struct GChomp {
     this.fit();
     this.reset();
     this.startedAt = Date.now();
-    setTimeout(() => { this.runSelfTest(); }, 80);
+    // 联机不跑本地自测（自测会 reset 并改写联机状态；8×8 DP 自测会卡首帧）
+    if (!LanMatch.isActive()) { setTimeout(() => { this.runSelfTest(); }, 80); }
   }
 
   onRestart(): void { this.cancelAi(); this.reset(); this.startedAt = Date.now(); }
@@ -176,6 +177,7 @@ export struct GChomp {
     this.cancelAi();
     this.len = this.initLen();
     this.turn = 0;
+    if (LanMatch.isActive()) { LanMatch.setTurn(Side.HOST); } // 重置一律回到房主先手
     this.over = false;
     this.hintR = -1;
     this.hintC = -1;
@@ -196,6 +198,12 @@ export struct GChomp {
     if (c >= this.len[r]) { return; }
     if (r === 0 && c === 0) {
       this.msg = TG('你吃到了毒方块！');
+      if (LanMatch.isActive()) {
+        // 联机主动点毒块也要把这一步发出去，否则对方永远停在「轮到对手」（applyRemote 已有 c0-0 判胜分支）
+        if (!LanMatch.myTurn()) { return; }
+        console.info('CHOMPNET send=c0-0');
+        LanMatch.record('c0-0');
+      }
       this.finish(false, TG('你吃到了毒方块！'));
       return;
     }
@@ -401,6 +409,7 @@ export struct GChomp {
   // ───────── 自测 ─────────
 
   private runSelfTest(): void {
+    if (LanMatch.isActive()) { return; }
     this.testing = true;
     const init: number[] = this.initLen();
     // t1 初始 8×8=64 格

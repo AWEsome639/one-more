@@ -56,7 +56,8 @@ export struct GYahtzee {
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.startedAt = Date.now();
-    setTimeout(() => { this.runSelfTest(); }, 80);
+    // 联机不跑本地自测（自测会 reset 并改写联机状态；）
+    if (!LanMatch.isActive()) { setTimeout(() => { this.runSelfTest(); }, 80); }
   }
 
   onRestart(): void { this.cancelAi(); this.reset(); this.startedAt = Date.now(); }
@@ -175,6 +176,7 @@ export struct GYahtzee {
     this.keep = [false, false, false, false, false];
     this.rollsLeft = 3;
     this.turn = 0;
+    if (LanMatch.isActive()) { LanMatch.setTurn(Side.HOST); } // 重置一律回到房主先手
     this.over = false;
     const e: number[] = [];
     for (let i = 0; i < 13; i++) { e.push(-1); }
@@ -532,6 +534,7 @@ export struct GYahtzee {
   // ───────── 自测 ─────────
 
   private runSelfTest(): void {
+    if (LanMatch.isActive()) { return; }
     this.testing = true;
     const d1: number[] = [1, 1, 1, 2, 2];
     const t1: boolean = this.scoreFor(0, d1) === 3 && this.scoreFor(1, d1) === 4 && this.scoreFor(2, d1) === 0
