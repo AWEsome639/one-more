@@ -24491,6 +24491,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dolna sekcja: Trójka/Kareta zapisuje sumę wszystkich 5, jeśli 3 lub 4 takie same; Full (3+2) 25; Mały strit 30; Duży strit 40; Yahtzee (5 takich samych) 50; Szansa zapisuje sumę wszystkich 5; niespełnione pola dają 0; po wypełnieniu 13 pól przez każdego, wyższa suma wygrywa.',
     ],
   },
+  'crazy_eights': {
+    zh: [
+      '52 张牌各起手 5 张，牌堆翻一张顶牌；轮到你时出一张与顶牌同花色或同点数的牌',
+      '8 是万能牌：任何时候都能出，出的人指定接下来要跟的花色；没有能接的牌就点「摸牌」摸 1 张，摸牌后本回合结束（牌堆空了把弃牌堆除顶牌外洗回）',
+      '先把手牌出完的人获胜（你或电脑）',
+    ],
+    en: [
+      '52 cards, each player starts with 5, flip one top card from the deck; on your turn, play a card matching the top card\'s suit or rank.',
+      '8 is wild: play it anytime, the player names the next suit to follow; if you can\'t play, tap \'Draw\' to draw 1 card, then your turn ends (if the deck is empty, reshuffle the discard pile except the top card).',
+      'The first player to empty their hand wins (you or the computer).',
+    ],
+    ko: [
+      '52장의 카드, 각자 5장을 시작으로 갖고, 덱에서 맨 위 카드 1장을 뒤집습니다; 자신의 차례에 맨 위 카드와 같은 무늬나 숫자의 카드를 냅니다.',
+      '8은 조커입니다: 언제든 낼 수 있고, 낸 사람이 다음에 따라야 할 무늬를 지정합니다; 낼 카드가 없으면 \'뽑기\'를 눌러 1장을 뽑고, 뽑은 후 차례가 끝납니다 (덱이 비면 버린 카드 더미에서 맨 위 카드를 제외하고 다시 섞습니다).',
+      '손에 있는 카드를 먼저 모두 내는 사람이 승리합니다 (당신 또는 컴퓨터).',
+    ],
+    es: [
+      '52 cartas, cada uno empieza con 5, voltea una carta superior del mazo; en tu turno, juega una carta del mismo palo o número que la superior.',
+      'El 8 es comodín: juega cuando quieras, quien lo juega elige el palo a seguir; si no puedes jugar, toca \'Robar\' para robar 1 carta, y tu turno termina (si el mazo se vacía, baraja la pila de descarte excepto la carta superior).',
+      'El primero en vaciar su mano gana (tú o la computadora).',
+    ],
+    fr: [
+      '52 cartes, chacun commence avec 5, retournez une carte du dessus du paquet ; à votre tour, jouez une carte de la même couleur ou de la même valeur.',
+      'Le 8 est joker : jouez-le à tout moment, celui qui le joue choisit la couleur à suivre ; si vous ne pouvez pas jouer, touchez \'Piocher\' pour piocher 1 carte, puis votre tour se termine (si le paquet est vide, mélangez la défausse sauf la carte du dessus).',
+      'Le premier à vider sa main gagne (vous ou l\'ordinateur).',
+    ],
+    de: [
+      '52 Karten, jeder startet mit 5, eine oberste Karte vom Stapel wird aufgedeckt; an der Reihe spielst du eine Karte mit gleicher Farbe oder gleichem Wert.',
+      'Die 8 ist eine Joker-Karte: spiele sie jederzeit, der Spieler bestimmt die nächste Farbe; wenn du nicht legen kannst, tippe auf \'Ziehen\', um 1 Karte zu ziehen, danach endet dein Zug (ist der Stapel leer, mische den Ablagestapel außer der obersten Karte).',
+      'Wer zuerst seine Hand leert, gewinnt (du oder der Computer).',
+    ],
+    pt: [
+      '52 cartas, cada um começa com 5, vire uma carta do topo do baralho; na sua vez, jogue uma carta do mesmo naipe ou mesmo número.',
+      'O 8 é curinga: jogue a qualquer momento, quem joga escolhe o naipe a seguir; se não puder jogar, toque em \'Comprar\' para comprar 1 carta, e seu turno termina (se o baralho acabar, embaralhe a pilha de descarte exceto a carta do topo).',
+      'O primeiro a esvaziar a mão vence (você ou o computador).',
+    ],
+    it: [
+      '52 carte, ognuno inizia con 5, gira una carta in cima al mazzo; al tuo turno, gioca una carta dello stesso seme o stesso valore.',
+      'L\'8 è jolly: giocalo in qualsiasi momento, chi lo gioca sceglie il seme da seguire; se non puoi giocare, tocca \'Pesca\' per pescare 1 carta, poi il turno finisce (se il mazzo è vuoto, rimischia la pila degli scarti tranne la carta in cima).',
+      'Il primo a svuotare la mano vince (tu o il computer).',
+    ],
+    ar: [
+      '52 بطاقة، كل لاعب يبدأ بـ5، اقلب بطاقة علوية من الكومة؛ في دورك، العب بطاقة بنفس النوع أو نفس الرقم.',
+      'الرقم 8 بطاقة جامحة: العبها في أي وقت، من يلعبها يحدد النوع التالي؛ إذا لم تستطع اللعب، اضغط \'سحب\' لسحب بطاقة واحدة، وينتهي دورك (إذا نفدت الكومة، اخلط كومة الرمي باستثناء البطاقة العلوية).',
+      'أول من يفرغ يده يفوز (أنت أو الكمبيوتر).',
+    ],
+    tr: [
+      '52 kart, herkes 5 ile başlar, desteden bir üst kart açılır; sıran geldiğinde üst kartla aynı renk veya aynı sayıda bir kart oyna.',
+      '8 joker karttır: istediğin zaman oyna, oynayan kişi sonraki rengi belirler; oynayacak kartın yoksa \'Çek\' e dokunup 1 kart çek, sonra turun biter (deste biterse, üst kart hariç atılan desteyi karıştır).',
+      'Elini ilk bitiren kazanır (sen veya bilgisayar).',
+    ],
+    nl: [
+      '52 kaarten, iedereen start met 5, draai een bovenste kaart van de stapel; aan jouw beurt speel je een kaart met dezelfde kleur of waarde.',
+      'De 8 is een joker: speel hem altijd, de speler die hem speelt kiest de volgende kleur; als je niet kunt spelen, tik op \'Pakken\' om 1 kaart te pakken, daarna eindigt je beurt (als de stapel leeg is, schud de aflegstapel behalve de bovenste kaart).',
+      'Wie als eerste zijn hand leeg heeft, wint (jij of de computer).',
+    ],
+    pl: [
+      '52 karty, każdy zaczyna z 5, odkryj jedną kartę z wierzchu talii; w swojej turze zagraj kartę o tym samym kolorze lub tej samej wartości.',
+      'Ósemka to dżoker: zagraj ją w dowolnym momencie, gracz wybiera następny kolor; jeśli nie możesz zagrać, dotknij \'Dobierz\', aby dobrać 1 kartę, a twoja tura się kończy (jeśli talia się skończy, przetasuj stos odrzuconych oprócz wierzchniej karty).',
+      'Pierwsza osoba, która opróżni rękę, wygrywa (ty lub komputer).',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

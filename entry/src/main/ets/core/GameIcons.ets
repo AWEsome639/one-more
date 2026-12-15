@@ -410,6 +410,7 @@ export class GameIcons {
       case 'domineering': return $r('app.media.gico_domineering');
       case 'chomp': return $r('app.media.gico_chomp');
       case 'yahtzee': return $r('app.media.gico_yahtzee');
+      case 'crazy_eights': return $r('app.media.gico_crazy_eights');
       default: return undefined;
     }
   }

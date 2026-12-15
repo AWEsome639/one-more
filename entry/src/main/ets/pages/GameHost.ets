@@ -308,6 +308,7 @@ import { GAbalone } from '../games/GAbalone';
 import { GDomineering } from '../games/GDomineering';
 import { GChomp } from '../games/GChomp';
 import { GYahtzee } from '../games/GYahtzee';
+import { GCrazyEights } from '../games/GCrazyEights';
 import { GPercentagePeak } from '../games/GPercentagePeak';
 import { GPercentageShopping } from '../games/GPercentageShopping';
 import { GPeripheralFocus } from '../games/GPeripheralFocus';
@@ -3021,6 +3022,8 @@ struct GameHost {
             } else {
               GPatternSequenceDraw({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'crazy_eights') {
+            GCrazyEights({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'yahtzee') {
             GYahtzee({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'chomp') {
