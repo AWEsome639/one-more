@@ -87,7 +87,7 @@ bash build.sh assembleHap                 # 构建
 
 ## 写作索引怎么更新
 
-62 篇工程笔记发在三个仓库的 issue 里，个人站 [`writing.html`](https://awesome639.github.io/writing.html) 按 8 个系列给它们做索引。索引是**派生数据**，不是手写清单：
+63 篇工程笔记发在三个仓库的 issue 里，个人站 [`writing.html`](https://awesome639.github.io/writing.html) 按 8 个系列给它们做索引。索引是**派生数据**，不是手写清单：
 
 ```sh
 # 在 AWEsome639.github.io 仓库里
@@ -97,7 +97,7 @@ python3 tools/build_writing_index.py --check    # 只校验，不写文件；漂
 
 脚本只用标准库 + `gh` CLI，从 `one-more`、`data-science-competitions`、`shihai-nfl-figs` 的实时 issue 标题生成页面，只收 open 且带 `[` 前缀的笔记 issue（网关重试产生的重复 #25 已关闭，以 #21 为准）。`--check` 校验三件事：页面与实时标题逐字节一致；每篇笔记的 `notes:*` label 与所属系列一致；`index.html`（「N notes across 8 series」「Browse all N notes」）和 Profile README（「一共 **N 篇**」）里手写的篇数与实际篇数一致。个人站的 `.github/workflows/check-writing-index.yml` 在 push（改到 `writing.html` / `index.html` / `tools/**`）与每周一都会跑 `--check`，漂移会红。
 
-**新增笔记后要做三件事**：发 issue 并打上对应系列的 `notes:*` label；把编号加进 `tools/build_writing_index.py` 里该系列的清单；重跑索引脚本，并同步 `index.html` 与 Profile README 里手写的篇数。漏掉任何一步 `--check` 都会红——第 61 篇（#41）当时就漏了最后一步，才补上这项计数校验；第 62 篇（#43）按这三步走完，个人站门禁 run #10 三行 OK。
+**新增笔记后要做三件事**：发 issue 并打上对应系列的 `notes:*` label；把编号加进 `tools/build_writing_index.py` 里该系列的清单；重跑索引脚本，并同步 `index.html` 与 Profile README 里手写的篇数。漏掉任何一步 `--check` 都会红——第 61 篇（#41）当时就漏了最后一步，才补上这项计数校验；第 62 篇（#43）与第 63 篇（#44）按这三步走完，个人站门禁三行 OK。
 
 ---
 
