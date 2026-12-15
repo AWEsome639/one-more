@@ -24677,6 +24677,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pierwszy, który opróżni rękę, wygrywa (ostatnia pozostała karta przeciwnika to joker „żółw”).',
     ],
   },
+  'farkle': {
+    zh: [
+      '每回合先掷 6 颗骰子；选出一组能得分的骰子：单颗 1=100、单颗 5=50；三张同点数 200-600（1 的三条 300）；四/五/六张同点数 1000/2000/3000；一次掷出 1-6 顺子 1500；三对 1500',
+      '选中的组合可以「停手记分」（本回合已累计 + 当前选中入总分，结束回合）或「锁定并再掷」（没锁的骰子重掷；全锁则重掷 6 颗）；新一掷若没有任何可得分组合就爆了，本回合累计作废',
+      '先让总分达到 5000 分者获胜（在自己回合停手记分时判定）',
+    ],
+    en: [
+      'Each turn roll 6 dice first; choose a scoring set: single 1=100, single 5=50; three of a kind 200-600 (three 1s=300); four/five/six of a kind 1000/2000/3000; a straight 1-6 in one roll 1500; three pairs 1500.',
+      'After selecting, you may \'bank\' (add current turn total + selected to score, end turn) or \'lock and reroll\' (reroll unlocked dice; if all locked, reroll all 6); if the new roll has no scoring combo, you bust and lose the turn\'s accumulated points.',
+      'First to reach 5000 total wins (checked when banking on your turn).',
+    ],
+    ko: [
+      '각 턴에 먼저 주사위 6개를 굴립니다. 점수 조합을 선택하세요: 단일 1=100, 단일 5=50; 같은 숫자 3개 200-600 (1 세 개=300); 같은 숫자 4/5/6개 1000/2000/3000; 한 번에 1-6 연속 1500; 세 쌍 1500.',
+      '선택한 조합으로 \'멈추고 기록\'(이번 턴 누적 + 현재 선택을 총점에 더하고 턴 종료) 또는 \'잠그고 다시 굴리기\'(잠그지 않은 주사위를 다시 굴림; 모두 잠겼으면 6개 모두 다시 굴림); 새 굴림에서 점수 조합이 없으면 폭발하여 이번 턴 누적이 무효가 됩니다.',
+      '총점 5000점에 먼저 도달하는 사람이 승리합니다 (자신의 턴에 멈추고 기록할 때 판정).',
+    ],
+    es: [
+      'Cada turno lanza 6 dados primero; elige un grupo que puntúe: 1 solo=100, 5 solo=50; tres iguales 200-600 (tres 1=300); cuatro/cinco/seis iguales 1000/2000/3000; escalera 1-6 en una tirada 1500; tres pares 1500.',
+      'Tras elegir, puedes \'plantarte\' (suma el acumulado del turno + lo elegido al total, termina el turno) o \'bloquear y relanzar\' (relanza los dados no bloqueados; si todos bloqueados, relanza los 6); si la nueva tirada no tiene combinación que puntúe, te quemas y pierdes lo acumulado.',
+      'El primero en llegar a 5000 puntos gana (se comprueba al plantarte en tu turno).',
+    ],
+    fr: [
+      'À chaque tour, lancez 6 dés d\'abord; choisissez une combinaison qui marque : 1 seul=100, 5 seul=50; trois identiques 200-600 (trois 1=300); quatre/cinq/six identiques 1000/2000/3000; suite 1-6 en un lancer 1500; trois paires 1500.',
+      'Après le choix, vous pouvez \'marquer\' (ajoutez le cumul du tour + la sélection au score, fin du tour) ou \'verrouiller et relancer\' (relancez les dés non verrouillés; si tous verrouillés, relancez les 6); si le nouveau lancer n\'a aucune combinaison qui marque, vous faites banco et perdez le cumul.',
+      'Le premier à atteindre 5000 points gagne (vérifié quand vous marquez à votre tour).',
+    ],
+    de: [
+      'Jede Runde würfle zuerst 6 Würfel; wähle eine wertende Gruppe: einzelne 1=100, einzelne 5=50; drei Gleiche 200-600 (drei 1er=300); vier/fünf/sechs Gleiche 1000/2000/3000; Straße 1-6 in einem Wurf 1500; drei Paare 1500.',
+      'Nach der Auswahl kannst du \'stoppen und punkten\' (addiere Rundenakkumulation + Auswahl zum Gesamtpunktestand, beende die Runde) oder \'sperren und neu würfeln\' (würfle nicht gesperrte Würfel neu; wenn alle gesperrt, würfle alle 6); wenn der neue Wurf keine wertende Kombination hat, bist du raus und verlierst die Akkumulation.',
+      'Wer zuerst 5000 Punkte erreicht, gewinnt (geprüft beim Stoppen in deiner Runde).',
+    ],
+    pt: [
+      'Cada turno lance 6 dados primeiro; escolha um grupo que pontue: 1 sozinho=100, 5 sozinho=50; três iguais 200-600 (três 1=300); quatro/cinco/seis iguais 1000/2000/3000; sequência 1-6 em um lance 1500; três pares 1500.',
+      'Após escolher, você pode \'parar e pontuar\' (adicione o acumulado do turno + o selecionado ao total, encerre o turno) ou \'travar e relançar\' (relance os dados não travados; se todos travados, relance os 6); se o novo lance não tiver combinação que pontue, você estoura e perde o acumulado.',
+      'O primeiro a atingir 5000 pontos vence (verificado ao parar no seu turno).',
+    ],
+    it: [
+      'Ogni turno lancia 6 dadi prima; scegli un gruppo che punti: 1 singolo=100, 5 singolo=50; tre uguali 200-600 (tre 1=300); quattro/cinque/sei uguali 1000/2000/3000; scala 1-6 in un lancio 1500; tre coppie 1500.',
+      'Dopo la scelta, puoi \'fermarti e segnare\' (aggiungi il cumulato del turno + la selezione al totale, fine turno) o \'bloccare e rilanciare\' (rilancia i dadi non bloccati; se tutti bloccati, rilancia tutti e 6); se il nuovo lancio non ha combinazioni che puntano, scoppi e perdi il cumulato.',
+      'Il primo a raggiungere 5000 punti vince (verificato quando ti fermi nel tuo turno).',
+    ],
+    ar: [
+      'في كل دور ارمِ 6 نرد أولاً؛ اختر مجموعة تسجل: 1 منفرد=100، 5 منفرد=50؛ ثلاثة متشابهة 200-600 (ثلاثة 1=300)؛ أربعة/خمسة/ستة متشابهة 1000/2000/3000؛ تسلسل 1-6 في رمية واحدة 1500؛ ثلاثة أزواج 1500.',
+      'بعد الاختيار، يمكنك \'التوقف والتسجيل\' (أضف تراكم الدور + المختار إلى المجموع، وأنهِ الدور) أو \'قفل وإعادة الرمي\' (أعد رمي النرد غير المقفول؛ إذا كان الكل مقفولاً أعد رمي الستة)؛ إذا لم تحتوِ الرمية الجديدة على أي مجموعة تسجل، تنفجر وتخسر التراكم.',
+      'أول من يصل إلى 5000 نقطة يفوز (يُحكم عند التوقف في دوره).',
+    ],
+    tr: [
+      'Her turda önce 6 zar atın; puan veren bir grup seçin: tek 1=100, tek 5=50; üç aynı 200-600 (üç 1=300); dört/beş/altı aynı 1000/2000/3000; tek atışta 1-6 seri 1500; üç çift 1500.',
+      'Seçimden sonra \'dur ve puanla\' (tur birikimi + seçimi toplama ekle, turu bitir) veya \'kilitle ve yeniden at\' (kilitlenmemiş zarları yeniden at; hepsi kilitliyse 6\'sını yeniden at); yeni atışta puan veren kombinasyon yoksa patlarsın ve tur birikimini kaybedersin.',
+      'Toplamda 5000 puana ilk ulaşan kazanır (kendi turunda durup puanlarken kontrol edilir).',
+    ],
+    nl: [
+      'Elke beurt gooi eerst 6 dobbelstenen; kies een scorende groep: enkele 1=100, enkele 5=50; drie gelijke 200-600 (drie 1=300); vier/vijf/zes gelijke 1000/2000/3000; straat 1-6 in één worp 1500; drie paren 1500.',
+      'Na de keuze kun je \'stoppen en scoren\' (tel beurtcumulatie + geselecteerde bij totaal, beëindig beurt) of \'vergrendel en hergooi\' (hergooi niet-vergrendelde dobbelstenen; als alles vergrendeld, hergooi alle 6); als de nieuwe worp geen scorende combinatie heeft, ben je af en verlies je de cumulatie.',
+      'Wie als eerste 5000 punten bereikt wint (gecontroleerd bij stoppen in je beurt).',
+    ],
+    pl: [
+      'W każdej turze najpierw rzuć 6 kośćmi; wybierz zestaw punktujący: pojedyncza 1=100, pojedyncza 5=50; trzy takie same 200-600 (trzy 1=300); cztery/pięć/sześć takich samych 1000/2000/3000; strit 1-6 w jednym rzucie 1500; trzy pary 1500.',
+      'Po wyborze możesz \'zatrzymać i zapisać\' (dodaj narastającą sumę tury + wybrane do wyniku, zakończ turę) lub \'zablokować i rzucić ponownie\' (rzuć ponownie niezablokowanymi kośćmi; jeśli wszystkie zablokowane, rzuć wszystkimi 6); jeśli nowy rzut nie ma żadnej punktującej kombinacji, przepadasz i tracisz narastającą sumę.',
+      'Pierwszy, kto osiągnie 5000 punktów, wygrywa (sprawdzane przy zatrzymaniu w swojej turze).',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

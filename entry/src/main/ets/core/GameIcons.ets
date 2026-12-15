@@ -413,6 +413,7 @@ export class GameIcons {
       case 'crazy_eights': return $r('app.media.gico_crazy_eights');
       case 'go_fish': return $r('app.media.gico_go_fish');
       case 'old_maid': return $r('app.media.gico_old_maid');
+      case 'farkle': return $r('app.media.gico_farkle');
       default: return undefined;
     }
   }
