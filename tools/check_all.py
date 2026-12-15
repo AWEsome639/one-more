@@ -16,14 +16,11 @@ PY = sys.executable
 
 # 覆盖面（2026-12-15 在 main 的浅克隆上逐个实跑核对）：
 # 仓库里共 52 个 check_*.py（tools/ 下 51 个 + 工具/check_howto.py），
-# 本 GATES 接入 46 个，其余 6 个未接入，只剩 A 类（B 类「有退出码但存量红」已清零）：
-#
-# A. 只报告、退出码不由检查结果决定（接进来只会得到假通过，先定退出码语义）：
-#   check_hardcoded_zh / check_howto_latin_terms / check_howto_untranslated /
-#   check_threshold_expr（全文无 sys.exit / exit，跑完即 0）/
-#   check_howto_langs（docstring 明示只报告，main() 显式 return 0）/
-#   check_submission_assets（算出了 ok 却只 print 'ALL PASS'/'HAS FAIL'，进程仍 0；
-#   且模块顶层 import PIL，缺 Pillow 时 ImportError 退出 1 —— 退出码看环境，不看结果）
+# 本 GATES 接入 51 个，唯一未接入的是 check_submission_assets：
+#   —— 本地素材 dry-run。它检查的上架截图/图标没入库（.gitignore 白名单未放行），
+#      干净克隆里必然缺、退出 1，接进来就是永久假红；不进 CI，本机有素材时
+#      单独跑 `python3 tools/check_submission_assets.py`（0 ALL PASS / 1 HAS FAIL）。
+# 「有退出码但存量红」与「只报告、退出码不表达结果」两类均已清零。
 #
 # 2026-12-15 第二轮：check_rtl / check_reset_leak / check_hud_consistency /
 # check_state_from_text 四把原先存量是红的，定位并修完代码（state_from_text 余下
@@ -37,6 +34,19 @@ PY = sys.executable
 #   check_i18n：I18n.ets 的 EXTRA 补齐 58 条缺项（共 70 个译文槽：ja 57 / ru 9 / fr 4，
 #     译名对齐 GameRegistry 的日文/俄文游戏名），573 条 × 9 语言无缺；
 #     余下「裸中文 12 处 / @Builder 传变量 1 处」是警告，不参与退出码。
+#
+# 2026-12-15 第四轮：6 个「只报告」补上退出码语义与反证自检后接入（46 -> 51）——
+#   check_hardcoded_zh：原正则只认单引号，补双引号与模板串；0 命中，退出 0；
+#   check_howto_langs：394 款 HowTo 全部 >=12 语，退出 0；
+#   check_howto_latin_terms：9 个正当拉丁 token（AEIOU/GOAL/brunch/emoji/tihs/
+#     Enter/minimax/Spoonerism/anagram）进白名单，29 处命中全在白名单，退出 0；
+#   check_howto_untranslated：旧判据把日文汉字全算漏译（1191/1193 假阳性），改按语言判——
+#     ja 看假名（1193 条 0 条无假名）、ko 汉字白名单 3 处（萬/筒/三方）、
+#     其余 7 语仍按 CJK 汉字；9 语 bad 全 0，退出 0；
+#   check_threshold_expr：88 文件 153 条表达式 0 违反，退出 0；
+#   check_submission_assets：去顶层 PIL（改标准库读 PNG IHDR）、退出码 0/1、精确包名
+#     缺失时兜底 release/ 下最新 onemore-2.0.1-release-signed-*.app —— 但素材没入库，
+#     仍不接入（见顶部覆盖面注释）。
 #
 # 退出码约定不统一：check_plural_forms / check_rtl / check_focusable /
 # check_reset_leak / check_dup_symbol / check_hud_consistency /
@@ -92,6 +102,11 @@ GATES = [
     ('译文当状态', ['tools/check_state_from_text.py']),
     ('可点焦点', ['tools/check_focusable.py']),
     ('多语言完整性', ['tools/check_i18n.py']),
+    ('硬编码中文 UI', ['tools/check_hardcoded_zh.py']),
+    ('规则页语种', ['tools/check_howto_langs.py']),
+    ('规则页拉丁词', ['tools/check_howto_latin_terms.py']),
+    ('规则页漏译', ['tools/check_howto_untranslated.py']),
+    ('门槛表达式', ['tools/check_threshold_expr.py']),
 ]
 
 
