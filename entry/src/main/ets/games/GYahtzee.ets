@@ -22,6 +22,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const CATS: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const DICE_IDX: number[] = [0, 1, 2, 3, 4];
@@ -52,6 +53,7 @@ export struct GYahtzee {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.startedAt = Date.now();
     setTimeout(() => { this.runSelfTest(); }, 80);
@@ -62,6 +64,18 @@ export struct GYahtzee {
 
   private cancelAi(): void {
     if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
+  }
+
+  /** 我方回合索引（0 先手/host；1 后手/AI 或联机客机）——与本地 turn 同一套 0/1 编码 */
+  private myTurnIndex(): number {
+    if (!LanMatch.isActive()) { return 0; }
+    return LanMatch.mySide() === Side.HOST ? 0 : 1;
+  }
+
+  private isMyTurn(): boolean {
+    if (this.over) { return false; }
+    if (LanMatch.isActive()) { return LanMatch.myTurn() && this.turn === this.myTurnIndex(); }
+    return this.turn === 0;
   }
 
   // ───────── 计分（纯函数） ─────────
@@ -166,12 +180,13 @@ export struct GYahtzee {
     for (let i = 0; i < 13; i++) { e.push(-1); }
     this.pScore = e.slice();
     this.aScore = e.slice();
-    this.msg = TG('你先来：点「掷骰」开始（每回合最多 3 次）');
+    this.msg = (LanMatch.isActive() && this.myTurnIndex() === 1)
+      ? TG('轮到对手') : TG('你先来：点「掷骰」开始（每回合最多 3 次）');
     this.tickN++;
   }
 
   private rollDice(): void {
-    if (this.over || this.turn !== 0 || this.rollsLeft <= 0) { return; }
+    if (!this.isMyTurn() || this.rollsLeft <= 0) { return; }
     const nd: number[] = [];
     for (let i = 0; i < 5; i++) {
       if (this.keep[i]) { nd.push(this.dice[i]); } else { nd.push(1 + Math.floor(Math.random() * 6)); }
@@ -185,7 +200,7 @@ export struct GYahtzee {
   }
 
   private toggleKeep(i: number): void {
-    if (this.over || this.turn !== 0 || this.rollsLeft === 3 || this.rollsLeft === 0) { return; }
+    if (!this.isMyTurn() || this.rollsLeft === 3 || this.rollsLeft === 0) { return; }
     const nk: boolean[] = this.keep.slice();
     nk[i] = !nk[i];
     this.keep = nk;
@@ -193,7 +208,7 @@ export struct GYahtzee {
   }
 
   private chooseCat(cat: number): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (!this.isMyTurn()) { return; }
     if (this.rollsLeft === 3) { this.msg = TG('先点「掷骰」再计分'); this.tickN++; return; }
     if (this.pScore[cat] >= 0) { this.msg = TG('这一格已经记过分了'); this.tickN++; return; }
     const sc: number = this.scoreFor(cat, this.dice);
@@ -201,9 +216,75 @@ export struct GYahtzee {
     ns[cat] = sc;
     this.pScore = ns;
     this.msg = TG('你选了') + ' ' + this.catName(cat) + ' +' + String(sc);
+    if (LanMatch.isActive()) {
+      if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+      const mv: string = this.encodeMove(cat, this.dice);
+      console.info('YNET send=' + mv);
+      LanMatch.record(mv);
+    }
     Haptics.tap();
     this.tickN++;
-    this.afterScore(0);
+    if (LanMatch.isActive()) {
+      this.afterLanScored(this.myTurnIndex());
+    } else {
+      this.afterScore(0);
+    }
+  }
+
+  /** 联机：我方计分后的收尾（不调 AI；把本地回合切给对方，等对方回手） */
+  private afterLanScored(moverIdx: number): void {
+    if (this.filledCount(this.pScore) === 13 && this.filledCount(this.aScore) === 13) {
+      this.finish();
+      return;
+    }
+    this.keep = [false, false, false, false, false];
+    this.turn = 1 - moverIdx;
+    this.msg = this.turn === this.myTurnIndex() ? TG('轮到你了：点「掷骰」开始') : TG('轮到对手');
+    this.tickN++;
+  }
+
+  /** 联机协议：s<类别 0..12>-<五颗骰面数字>（接收方用同一 scoreFor 复算，不信任对方报的分数） */
+  private encodeMove(cat: number, d: number[]): string {
+    return 's' + String(cat) + '-' + String(d[0]) + String(d[1]) + String(d[2]) + String(d[3]) + String(d[4]);
+  }
+
+  private applyRemote(d: string): void {
+    console.info('YNET recv=' + d);
+    if (this.over || !LanMatch.isActive()) { return; }
+    if (!d.startsWith('s')) { return; }
+    const body: string = d.substring(1);
+    const dash: number = body.indexOf('-');
+    if (dash <= 0) { return; }
+    const cat: number = Number.parseInt(body.substring(0, dash), 10);
+    const ds: string = body.substring(dash + 1);
+    if (isNaN(cat) || cat < 0 || cat >= 13 || ds.length !== 5) { return; }
+    const mover: number = this.turn;
+    if (mover === this.myTurnIndex()) { return; }
+    const dices: number[] = [];
+    for (let i = 0; i < 5; i++) {
+      const v: number = Number.parseInt(ds.charAt(i), 10);
+      if (isNaN(v) || v < 1 || v > 6) { return; }
+      dices.push(v);
+    }
+    if (this.aScore[cat] >= 0) { return; }
+    const sc: number = this.scoreFor(cat, dices);
+    const ns: number[] = this.aScore.slice();
+    ns[cat] = sc;
+    this.aScore = ns;
+    this.dice = dices.slice();
+    this.keep = [false, false, false, false, false];
+    this.rollsLeft = 3;
+    Haptics.tap();
+    this.tickN++;
+    if (this.filledCount(this.pScore) === 13 && this.filledCount(this.aScore) === 13) {
+      this.finish();
+      return;
+    }
+    this.turn = 1 - mover;
+    this.msg = this.turn === this.myTurnIndex()
+      ? TG('轮到你了：点「掷骰」开始')
+      : (TG('对手') + ' ' + this.catName(cat) + ' +' + String(sc));
+    this.tickN++;
   }
 
   private afterScore(who: number): void {
@@ -225,7 +306,7 @@ export struct GYahtzee {
   }
 
   private scheduleAi(delay: number): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(); }, delay);
   }
@@ -404,7 +485,8 @@ export struct GYahtzee {
     const pt: number = this.total(this.pScore);
     const at: number = this.total(this.aScore);
     const solved: boolean = pt > at;
-    this.msg = pt > at ? TG('你赢了！') : (pt === at ? TG('和棋') : TG('电脑赢了！'));
+    this.msg = pt > at ? TG('你赢了！')
+      : (pt === at ? TG('和棋') : (LanMatch.isActive() ? TG('对手赢了') : TG('电脑赢了！')));
     this.tickN++;
     if (this.testing) { return; }
     console.info('YEND solved=' + String(solved) + ' p=' + String(pt) + ' a=' + String(at)
@@ -417,7 +499,7 @@ export struct GYahtzee {
   }
 
   private hint(): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (!this.isMyTurn()) { return; }
     if (this.rollsLeft === 3) { this.msg = TG('先点「掷骰」再问提示'); this.tickN++; return; }
     if (this.rollsLeft === 0) {
       let bestCat: number = -1;
@@ -525,6 +607,11 @@ export struct GYahtzee {
     for (let i = 0; i < 5; i++) { if (k15[i]) { mask15 = mask15 | (1 << i); } }
     const t15: boolean = ev15 >= 40 && mask15 === 31 && this.evOfMask(d15, 31, un14) === 40;
 
+    // t16 联机移动编码/复算：s10-41235 ⇒ 大顺 40
+    const enc16: string = this.encodeMove(10, [4, 1, 2, 3, 5]);
+    const dd16: number[] = [4, 1, 2, 3, 5];
+    const t16: boolean = enc16 === 's10-41235' && this.scoreFor(10, dd16) === 40;
+
     // t12 难度路由
     const keepDiff: string = AppStorage.get<string>('forcedDiff') ?? '';
     AppStorage.setOrCreate<string>('forcedDiff', 'hard');
@@ -541,12 +628,12 @@ export struct GYahtzee {
     this.testing = false;
     this.reset();
     const t8: boolean = this.total(this.pScore) === 0 && this.filledCount(this.pScore) === 0;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t7b && t8 && t9 && t10 && t11 && t12 && namesOk && t14 && t15;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t7b && t8 && t9 && t10 && t11 && t12 && namesOk && t14 && t15 && t16;
     console.info('YAHTZEETEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4)
       + ' t5=' + String(t5) + ' t6=' + String(t6) + ' t7=' + String(t7) + ' t7b=' + String(t7b)
       + ' t8=' + String(t8) + ' t9=' + String(t9) + ' t10=' + String(t10) + ' t11=' + String(t11)
-      + ' t12=' + String(t12) + ' t13=' + String(namesOk) + ' t14=' + String(t14) + ' t15=' + String(t15));
+      + ' t12=' + String(t12) + ' t13=' + String(namesOk) + ' t14=' + String(t14) + ' t15=' + String(t15) + ' t16=' + String(t16));
   }
 
   // ───────── 界面 ─────────
@@ -562,19 +649,20 @@ export struct GYahtzee {
   @Builder
   private catRow(cat: number) {
     Row({ space: Space.xs }) {
-      Text(this.catName(cat)).fontSize(FontSize.xs)
+      Text(this.catName(cat)).fontSize(LanMatch.isActive() ? FontSize.xxs : FontSize.xs)
         .fontColor(this.rowActive(cat) ? '#FFFFFF' : this.theme.ink).width(190).maxLines(1)
       Text(this.pScore[cat] >= 0 ? String(this.pScore[cat]) : (this.rowActive(cat)
         ? '+' + String(this.scoreFor(cat, this.dice)) : '—'))
-        .fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+        .fontSize(LanMatch.isActive() ? FontSize.xxs : FontSize.xs).fontWeight(FontWeight.Bold)
         .fontColor(this.rowActive(cat) ? '#FFFFFF' : Palette.violet).width(68)
         .textAlign(TextAlign.Center)
       Text(this.aScore[cat] >= 0 ? String(this.aScore[cat]) : '—')
-        .fontSize(FontSize.xs).fontColor(this.rowActive(cat) ? '#FFFFFF' : this.theme.inkSoft).width(68)
+        .fontSize(LanMatch.isActive() ? FontSize.xxs : FontSize.xs)
+        .fontColor(this.rowActive(cat) ? '#FFFFFF' : this.theme.inkSoft).width(68)
         .textAlign(TextAlign.Center)
     }
     .width('100%')
-    .height(23)
+    .height(LanMatch.isActive() ? 18 : 23)
     .padding({ left: Space.sm, right: Space.sm })
     .borderRadius(Radius.sm)
     .backgroundColor(this.rowColor(cat))
@@ -586,7 +674,8 @@ export struct GYahtzee {
       Row({ space: Space.sm }) {
         Text(TG('快艇骰子')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
           .fontColor(this.theme.ink).layoutWeight(1)
-        Text(TG('你') + ' ' + String(this.total(this.pScore)) + ' : ' + String(this.total(this.aScore)) + ' ' + TG('电脑'))
+        Text(TG('你') + ' ' + String(this.total(this.pScore)) + ' : ' + String(this.total(this.aScore))
+          + ' ' + (LanMatch.isActive() ? TG('对手') : TG('电脑')))
           .fontSize(FontSize.sm).fontColor(Palette.violet)
       }
       .width('100%')
@@ -625,9 +714,11 @@ export struct GYahtzee {
       Row({ space: Space.xs }) {
         Text(TG('类别')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.theme.inkSoft).width(190)
         Text(TG('你')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(Palette.violet).width(68).textAlign(TextAlign.Center)
-        Text(TG('电脑')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.theme.inkSoft).width(68).textAlign(TextAlign.Center)
+        Text(LanMatch.isActive() ? TG('对手') : TG('电脑')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor(this.theme.inkSoft).width(68).textAlign(TextAlign.Center)
       }
       .width('100%').padding({ left: Space.sm, right: Space.sm })
+      .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
 
       ForEach(CATS, (c: number) => {
         this.catRow(c)
