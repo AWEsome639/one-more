@@ -14,17 +14,26 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
 
-# 注：tools/ 下另有 18 个 check_*.py 未接入本门禁（2026-12-15 核对），
-# 避免「一键门禁」被误读为全覆盖，特此明示：
-# - 只报告、无失败退出码（接入前需先给退出码语义）：
-#   check_hardcoded_zh / check_howto_langs（docstring 明示只报告）/
-#   check_howto_latin_terms / check_howto_untranslated /
-#   check_submission_assets / check_threshold_expr
-# - 有退出码、文本类静态检查，尚未接线（接入前需逐个确认当前存量为绿）：
-#   check_accent_matrix / check_color_ink / check_content_tables /
-#   check_dup_symbol / check_focusable / check_hud_consistency /
-#   check_i18n / check_layout_overflow / check_plural_forms /
-#   check_reset_leak / check_rtl / check_state_from_text
+# 覆盖面（2026-12-15 在 main 的浅克隆上逐个实跑核对）：
+# 仓库里共 52 个 check_*.py（tools/ 下 51 个 + 工具/check_howto.py），
+# 本 GATES 接入 40 个，其余 12 个未接入，分两类：
+#
+# A. 只报告、任何输入下都退出 0（接进来只会得到永绿的假通过，先定退出码语义）：
+#   check_hardcoded_zh / check_howto_latin_terms / check_howto_untranslated /
+#   check_submission_assets / check_threshold_expr（全文无 sys.exit / exit）
+#   check_howto_langs（docstring 明示只报告，main() 显式 return 0）
+#
+# B. 有退出码但当前存量为红（实跑退出 1，抄清楚数字再修，别接进来自欺）：
+#   check_rtl（3 处）/ check_focusable（4 处，另有 2 处白名单放行）/
+#   check_reset_leak（1 处）/ check_hud_consistency（1 处）/
+#   check_state_from_text（3 处）/ check_i18n（字典缺项 58 条 + 2 类警告）
+#
+# 退出码约定不统一：check_plural_forms / check_rtl / check_focusable /
+# check_reset_leak / check_dup_symbol / check_hud_consistency /
+# check_layout_overflow / check_state_from_text 用三态（0 干净 / 1 有违规 /
+# 2 用法错误或自检失败）；check_i18n / check_accent_matrix / check_color_ink /
+# check_content_tables 只用 0 / 1。本脚本一律按「returncode != 0 即 FAIL」
+# 处理，退出码 2 不会被当成通过。
 
 GATES = [
     ('字典覆盖', ['tools/check_key_coverage.py']),
@@ -61,6 +70,12 @@ GATES = [
     ('CI 白名单', ['tools/check_ci_whitelist.py']),
     ('皮肤对比度', ['tools/check_skin_contrast.py']),
     ('串接审计', ['tools/check_howto_strings.py']),
+    ('复数形式', ['tools/check_plural_forms.py']),
+    ('双符号', ['tools/check_dup_symbol.py']),
+    ('布局溢出', ['tools/check_layout_overflow.py']),
+    ('主题色矩阵', ['tools/check_accent_matrix.py']),
+    ('颜色墨色', ['tools/check_color_ink.py']),
+    ('内容双语表', ['tools/check_content_tables.py']),
 ]
 
 
