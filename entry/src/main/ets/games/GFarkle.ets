@@ -22,6 +22,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const TARGET: number = 5000;
 
@@ -49,9 +50,11 @@ export struct GFarkle {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.startedAt = Date.now();
-    setTimeout(() => { this.runSelfTest(); }, 80);
+    // 联机不跑本地自测（自测里的停手/动作会走 LAN 分支或扰动状态——Old Maid RC413 的教训）
+    if (!LanMatch.isActive()) { setTimeout(() => { this.runSelfTest(); }, 80); }
   }
 
   onRestart(): void { this.cancelAi(); this.reset(); this.startedAt = Date.now(); }
@@ -59,6 +62,74 @@ export struct GFarkle {
 
   private cancelAi(): void {
     if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
+  }
+
+  /** 我方座位（0 先手/host；1 后手/AI 或联机客机） */
+  private myTurnIndex(): number {
+    if (!LanMatch.isActive()) { return 0; }
+    return LanMatch.mySide() === Side.HOST ? 0 : 1;
+  }
+
+  private isMyTurn(): boolean {
+    if (this.over) { return false; }
+    if (LanMatch.isActive()) { return LanMatch.myTurn() && this.turn === this.myTurnIndex(); }
+    return this.turn === 0;
+  }
+
+  /** 联机：把本回合结果发给对方。b<得分>＝我停手记分（末尾 ! 表示我达 5000 获胜）；x＝我爆点本回合 0 分 */
+  private sendLanTurn(act: string): void {
+    if (!LanMatch.isActive()) { return; }
+    if (!LanMatch.myTurn()) { return; }
+    console.info('FKNET send=' + act);
+    LanMatch.record(act);
+  }
+
+  /** 联机：轮到我开始新回合（掷 6 颗；爆点则立即发 x 换对方） */
+  private beginLanMyTurn(initial: boolean): void {
+    this.turn = this.myTurnIndex();
+    this.turnBank = 0;
+    this.aiPending = false;
+    const nd: number[] = this.roll(6);
+    this.dice = nd;
+    this.sel = this.maskSel(nd, 0);
+    this.tickN++;
+    if (this.bestScore(nd) === 0) {
+      Haptics.tap();
+      if (!LanMatch.myTurn()) { return; }
+      this.sendLanTurn('x');
+      this.turn = 1 - this.myTurnIndex();
+      this.msg = TG('爆了！这一掷没有能得分的骰子，本回合 0 分') + '，' + TG('轮到对手');
+      this.tickN++;
+      return;
+    }
+    this.msg = initial ? TG('目标 5000 分：先掷 6 颗，点选能得分的骰子，再选「锁定并再掷」或「停手记分」')
+      : TG('轮到你了：点选能得分的骰子（1、5、三张以上同点数、顺子或三对）');
+  }
+
+  /** 联机：收到对方回合结果 b<得分>[!] 或 x */
+  private applyRemote(d: string): void {
+    console.info('FKNET recv=' + d);
+    if (this.over || !LanMatch.isActive()) { return; }
+    if (d === 'x') {
+      Haptics.tap();
+      this.tickN++;
+      this.beginLanMyTurn(false);
+      return;
+    }
+    if (!d.startsWith('b')) { return; }
+    let body: string = d.substring(1);
+    let ending: boolean = false;
+    if (body.length > 0 && body.charAt(body.length - 1) === '!') {
+      ending = true;
+      body = body.substring(0, body.length - 1);
+    }
+    const gained: number = Number.parseInt(body, 10);
+    if (isNaN(gained) || gained < 0) { return; }
+    this.scoreA = this.scoreA + gained;
+    Haptics.tap();
+    this.tickN++;
+    if (ending) { this.finish(false); return; }
+    this.beginLanMyTurn(false);
   }
 
   // ───────── 计分（纯函数） ─────────
@@ -162,12 +233,20 @@ export struct GFarkle {
     this.turn = 0;
     this.turnBank = 0;
     this.aiPending = false;
+    if (LanMatch.isActive()) {
+      this.dice = [];
+      this.sel = [];
+      if (this.myTurnIndex() === 0) { this.beginLanMyTurn(true); }
+      else { this.msg = TG('轮到对手'); this.tickN++; }
+      return;
+    }
     this.startPlayerTurn(true);
     this.tickN++;
   }
 
   /** 开始玩家回合：掷 6 颗；若整掷无得分 ⇒ 立即爆点换电脑 */
   private startPlayerTurn(initial: boolean): void {
+    if (LanMatch.isActive()) { this.beginLanMyTurn(initial); return; }
     this.turn = 0;
     this.turnBank = 0;
     const nd: number[] = this.roll(6);
@@ -192,13 +271,13 @@ export struct GFarkle {
   }
 
   private scheduleAi(delay: number): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(); }, delay);
   }
 
   private toggleDie(i: number): void {
-    if (this.over || this.turn !== 0 || i < 0 || i >= this.dice.length) { return; }
+    if (!this.isMyTurn() || i < 0 || i >= this.dice.length) { return; }
     const ns: boolean[] = this.sel.slice();
     ns[i] = !ns[i];
     this.sel = ns;
@@ -207,7 +286,7 @@ export struct GFarkle {
 
   /** 玩家：锁定当前选中的得分组合，把剩下的骰子重掷（全锁则重掷 6 颗） */
   private lockAndRoll(): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (!this.isMyTurn()) { return; }
     const sc: number = this.selScore();
     if (sc <= 0) {
       this.msg = TG('请至少选择一颗能得分的骰子（1、5、三张及以上同点数、顺子或三对）');
@@ -223,8 +302,17 @@ export struct GFarkle {
     this.sel = this.maskSel(nd, 0);
     Haptics.tap();
     if (this.bestScore(nd) === 0) {
-      this.msg = TG('爆了！这一掷没有能得分的骰子，本回合 0 分');
       this.tickN++;
+      if (LanMatch.isActive()) {
+        if (!LanMatch.myTurn()) { return; }
+        this.sendLanTurn('x');
+        this.turn = 1 - this.myTurnIndex();
+        this.turnBank = 0; // 爆点清零：否则轮到对手时顶部显示「本回合 对手 +（我爆掉的分数）」
+        this.msg = TG('爆了！这一掷没有能得分的骰子，本回合 0 分') + '，' + TG('轮到对手');
+        this.tickN++;
+        return;
+      }
+      this.msg = TG('爆了！这一掷没有能得分的骰子，本回合 0 分');
       this.passToAI();
       return;
     }
@@ -234,7 +322,7 @@ export struct GFarkle {
 
   /** 玩家：停手记分（把本回合已锁定 + 当前选中的得分入总分） */
   private bank(): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (!this.isMyTurn()) { return; }
     const sc: number = this.selScore();
     if (sc <= 0) {
       this.msg = TG('请至少选择一颗能得分的骰子（1、5、三张及以上同点数、顺子或三对）');
@@ -247,7 +335,19 @@ export struct GFarkle {
     Haptics.tap();
     this.tickN++;
     if (this.scoreP >= TARGET) {
+      if (LanMatch.isActive()) {
+        if (LanMatch.myTurn()) { this.sendLanTurn('b' + String(gained) + '!'); }
+      }
       this.finish(true);
+      return;
+    }
+    if (LanMatch.isActive()) {
+      if (!LanMatch.myTurn()) { return; }
+      this.sendLanTurn('b' + String(gained));
+      this.turn = 1 - this.myTurnIndex();
+      this.turnBank = 0;
+      this.msg = TG('你停手记分 +') + String(gained) + '，' + TG('轮到对手');
+      this.tickN++;
       return;
     }
     this.passToAI();
@@ -324,7 +424,7 @@ export struct GFarkle {
     this.over = true;
     this.cancelAi();
     this.turn = -1;
-    this.msg = solved ? TG('你赢了！') : TG('电脑赢了！');
+    this.msg = solved ? TG('你赢了！') : (LanMatch.isActive() ? TG('对手赢了') : TG('电脑赢了！'));
     this.tickN++;
     if (this.testing) { return; }
     console.info('FARKLEEND solved=' + String(solved) + ' p=' + String(this.scoreP) + ' a=' + String(this.scoreA));
@@ -336,7 +436,7 @@ export struct GFarkle {
   }
 
   private hint(): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (!this.isMyTurn()) { return; }
     const sc: number = this.selScore();
     if (sc <= 0) {
       const mask: number = this.bestMask(this.dice);
@@ -359,6 +459,7 @@ export struct GFarkle {
   // ───────── 自测 ─────────
 
   private runSelfTest(): void {
+    if (LanMatch.isActive()) { return; }
     this.testing = true;
     const S = (d: number[], mask: number): number => this.scoreSelection(d, this.maskSel(d, mask));
     // t1 单颗：1→100, 5→50, [1,5]→150, [1,1,5]→250
@@ -431,9 +532,10 @@ export struct GFarkle {
       .width('100%')
 
       Row({ space: Space.sm }) {
-        Text(TG('你') + ' ' + String(this.scoreP) + ' : ' + String(this.scoreA) + ' ' + TG('电脑'))
+        Text(TG('你') + ' ' + String(this.scoreP) + ' : ' + String(this.scoreA) + ' '
+          + (LanMatch.isActive() ? TG('对手') : TG('电脑')))
           .fontSize(FontSize.sm).fontColor(Palette.violet).layoutWeight(1)
-        Text(TG('本回合') + ' ' + (this.turn === 1 ? TG('电脑') : TG('你')) + ' +' + String(this.turnBank))
+        Text(TG('本回合') + ' ' + ((LanMatch.isActive() ? this.turn !== this.myTurnIndex() : this.turn === 1) ? (LanMatch.isActive() ? TG('对手') : TG('电脑')) : TG('你')) + ' +' + String(this.turnBank))
           .fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
       }
       .width('100%')
