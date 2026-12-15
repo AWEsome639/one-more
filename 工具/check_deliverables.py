@@ -12,13 +12,36 @@ cherry-pick」静默抹掉，而台账不会告诉你（台账只记「量过什
     python3 工具/check_deliverables.py          # 全查（缺失则退出码 1）
     python3 工具/check_deliverables.py -v       # 连通过项也打印
 """
-import io, os, sys
-
-# ★ 2026-11-20（判据 3085）：版本号只在这一处维护，升版本时改这里就行。
-EXPECT_VER: str = '2.0.1'
+import io, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERBOSE = '-v' in sys.argv or '--verbose' in sys.argv
+
+# ★ 2026-12-15 修订（原 2026-11-20 判据 3085 的说法是错的）：
+#   原来这里写死 `EXPECT_VER = '2.0.1'` 并注明「版本号只在这一处维护，升版本时改这里就行」。
+#   实际做不到：版本的真相在 `AppScope/app.json5` 的 versionName（HarmonyOS 打包就读它），
+#   这里只是**第二份副本**。2.0.1 → 2.1.0 那次升版，app.json5 与 About.ets 都跟上了，
+#   唯独这里没改，于是脚本红成「有改动被回滚或替换掉了」——**把正常的版本升级报成回滚**。
+#   现在改成从 app.json5 读，本脚本因此变成「About.ets 与 app.json5 是否一致」的**一致性**
+#   门禁：升版只动 app.json5，这里自动跟随；两处不一致才会红。
+APP_JSON5 = os.path.join(ROOT, 'AppScope', 'app.json5')
+
+
+def read_version_name(path=APP_JSON5):
+    """从 AppScope/app.json5 取 versionName。取不到就是本工具坏了 —— 退出码 2。"""
+    try:
+        src = io.open(path, encoding='utf-8').read()
+    except OSError as e:
+        print('🔴 读不到 %s（%s）⇒ 检查器自身失效，退出码 2' % (path, e), file=sys.stderr)
+        sys.exit(2)
+    m = re.search(r'"versionName"\s*:\s*"([^"]+)"', src)
+    if not m:
+        print('🔴 %s 里没有 versionName ⇒ 检查器自身失效，退出码 2' % path, file=sys.stderr)
+        sys.exit(2)
+    return m.group(1)
+
+
+EXPECT_VER: str = read_version_name()
 
 # (标签, 文件, 必须出现的特征串, 判据)
 CHECKS = [
@@ -61,8 +84,11 @@ CHECKS = [
     # ★ 2026-11-20（判据 3077）：**出包用的那份配置也要查** ——
     #   它当时还是 `5.0.0(12)`，导致第一个 release 包 `minAPIVersion=50000012`。
     ('API 20 下限（release 配置）', 'build-profile.json5.release-signed', '6.0.0(20)', '3077'),
-    ('版本 %s（About）' % EXPECT_VER, 'entry/src/main/ets/core/About.ets', "'%s'" % EXPECT_VER, '3051'),
-    ('版本 %s（app.json5）' % EXPECT_VER, 'AppScope/app.json5', '"versionName": "%s"' % EXPECT_VER, '3051'),
+    ('版本 %s 与 app.json5 一致（About）' % EXPECT_VER, 'entry/src/main/ets/core/About.ets', "'%s'" % EXPECT_VER, '3051'),
+    # ★ 2026-12-15：原先这里是「app.json5 含 versionName=EXPECT_VER」——EXPECT_VER 正是从
+    #   app.json5 读出来的，等于自我循环，永远绿、不携带任何信息。改成查 **versionCode 也声明了**：
+    #   HarmonyOS 上架要求 versionCode 随版本递增，只改 versionName 忘改 code 是真会发生的失误。
+    ('app.json5 声明了数字 versionCode', 'AppScope/app.json5', '"versionCode"', '3085'),
     # ── 端侧 AI ────────────────────────────────────────────────────────────
     ('LocalLLM 运行时存在性检查', 'entry/src/main/ets/core/LocalLLM.ets',
      'localChatModel.init === undefined', '3062'),
@@ -89,10 +115,20 @@ def check_release_hap():
     import glob, json, zipfile
     # ★ 2026-11-20：**应用市场要的是 `.app`，不是 `.hap`**（判据 3081）。
     #   `.hap` 是模块包；上架/邀请测试的「软件版本」只吃 `.app`（应用包）。
-    haps = sorted(glob.glob(os.path.join(ROOT, 'release', 'onemore-*-release-signed-*.hap'))
-                  + glob.glob(os.path.join(ROOT, 'release', 'onemore-*-release-signed-*.app')))
+    haps = glob.glob(os.path.join(ROOT, 'release', 'onemore-*-release-signed-*.hap')) \
+        + glob.glob(os.path.join(ROOT, 'release', 'onemore-*-release-signed-*.app'))
+
+    def _key(p):
+        # ★ 2026-12-15：原来直接 sorted(字符串)。版本号进到两位数就会排错
+        #   —— 'onemore-2.10.0-…' < 'onemore-2.9.0-…'，于是 haps[-1] 取到的是**旧包**，
+        #   校验会对着一块过期素材给出结论。改成按 (版本三元组, 文件名里的日期段时间戳) 排。
+        m = re.search(r'onemore-(\d+)\.(\d+)\.(\d+).*?-?(\d{8})?-?(\d{4})?', os.path.basename(p))
+        g = m.groups() if m else ('0', '0', '0', '0', '0')
+        return (int(g[0]), int(g[1]), int(g[2]), g[3] or '0', g[4] or '0', os.path.basename(p))
+
+    haps = sorted(haps, key=_key)
     if not haps:
-        return None, '没有 release 包（跳过）'
+        return None, '没有 release 包（跳过）', 'skip'
     hap = haps[-1]
     try:
         with zipfile.ZipFile(hap) as z:
@@ -118,17 +154,21 @@ def check_release_hap():
                                 app['minAPIVersion'] = json.load(
                                     z2.open('module.json')).get('app', {}).get('minAPIVersion')
             else:
-                return False, '%s 里既没有 module.json 也没有 pack.info' % os.path.basename(hap)
+                return False, '%s 里既没有 module.json 也没有 pack.info' % os.path.basename(hap), 'read'
     except Exception as e:
-        return False, '读 %s 失败：%s' % (os.path.basename(hap), str(e)[:50])
+        return False, '读 %s 失败：%s' % (os.path.basename(hap), str(e)[:50]), 'read'
     api = app.get('minAPIVersion')
     ver = app.get('versionName')
     name = os.path.basename(hap)
     if api is not None and api != 60000020:
-        return False, '%s 的 minAPIVersion=%s（期望 %s）' % (name, api, 60000020)
+        return False, '%s 的 minAPIVersion=%s（期望 %s）' % (name, api, 60000020), 'api'
     if ver != EXPECT_VER:
-        return False, '%s 的 versionName=%s（期望 %s）' % (name, ver, EXPECT_VER)
-    return True, '%s · minAPIVersion %s · %s' % (name[-32:], api, ver)
+        # ★ 这**不是**「改动被回滚」：源码树已经升到 2.1.0 而仓库里最新的包还是上一次
+        #   出货的 2.0.1，是升版后尚未重新出包的正确状态。原先把它和「特征串缺失」混在
+        #   同一句「有改动被回滚或替换掉了」里报出来，会让人误去找一次不存在的回滚。
+        return False, ('最新 release 包是 %s，源码 app.json5 是 %s ⇒ 升版后还没重新出包'
+                       '（不是代码被回滚）' % (ver, EXPECT_VER)), 'lag'
+    return True, '%s · minAPIVersion %s · %s' % (name[-32:], api, ver), 'ok'
 
 
 def main():
@@ -146,16 +186,27 @@ def main():
         elif VERBOSE:
             print('  ✅ %-28s (判据 %s)' % (label, judge))
     # ── release 包校验（判据 3077）────────────────────────────────────────
-    hap_ok, hap_msg = check_release_hap()
+    hap_ok, hap_msg, hap_kind = check_release_hap()
+    lag = []
     if hap_ok is False:
-        bad.append(('release 包声明', 'release/*.hap', hap_msg, '3077'))
-        print('  ❌ release 包：%s' % hap_msg)
+        if hap_kind == 'lag':
+            # 单独一类：不是特征串缺失，是「升版后未重新出包」。仍然算失败（发布前必须
+            # 有与源码同版的包），但绝不能混进「被回滚」那句话里。
+            lag.append(hap_msg)
+            print('  ⚠️  release 包落后：%s' % hap_msg)
+        else:
+            bad.append(('release 包声明', 'release/*.hap', hap_msg, '3077'))
+            print('  ❌ release 包：%s' % hap_msg)
     elif VERBOSE:
         print('  %s release 包：%s' % ('✅' if hap_ok else '⏭ ', hap_msg))
 
     print()
     if bad:
         print('❌ 交付完整性：%d/%d 项缺失 —— 有改动被回滚或替换掉了' % (len(bad), len(CHECKS)))
+        return 1
+    if lag:
+        print('⚠️ 源码特征串 %d 项全部在位；但 %d 项 release 包状态待处理（升版后未重新出包）'
+              % (len(CHECKS), len(lag)))
         return 1
     print('✅ 交付完整性：%d 项全部在位' % len(CHECKS))
     return 0
