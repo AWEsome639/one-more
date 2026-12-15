@@ -502,7 +502,7 @@ export struct GOldMaid {
           .onClick(() => { Haptics.tap(); this.hint(); })
         Button(TG('重开')).fontSize(FontSize.sm)
           .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(38).width(160)
-          .onClick(() => { Haptics.tap(); this.reset(); })
+          .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { LanMatch.requestRestart(); } this.reset(); })
       }
       .width('100%').justifyContent(FlexAlign.Center)
 

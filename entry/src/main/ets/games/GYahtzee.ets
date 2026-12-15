@@ -707,7 +707,7 @@ export struct GYahtzee {
           .onClick(() => { Haptics.tap(); this.hint(); })
         Button(TG('重开')).fontSize(FontSize.xs)
           .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(32).layoutWeight(1)
-          .onClick(() => { Haptics.tap(); this.reset(); })
+          .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { LanMatch.requestRestart(); } this.reset(); })
       }
       .width('100%')
 

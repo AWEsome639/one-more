@@ -563,7 +563,7 @@ export struct GChomp {
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(Skin.inkColor(this.theme.ink))
           .height(34).layoutWeight(1)
-          .onClick(() => { Haptics.tap(); this.reset(); })
+          .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { LanMatch.requestRestart(); } this.reset(); })
       }
       .width('100%')
     }

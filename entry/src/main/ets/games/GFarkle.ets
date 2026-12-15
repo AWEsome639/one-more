@@ -236,7 +236,8 @@ export struct GFarkle {
     if (LanMatch.isActive()) {
       this.dice = [];
       this.sel = [];
-      if (this.myTurnIndex() === 0) { this.beginLanMyTurn(true); }
+      // 按 LanMatch 真实回合决定：轮到自己才开局（含 requestRestart 后 host 先手；迟挂载客机也可自愈）
+      if (LanMatch.myTurn()) { this.beginLanMyTurn(true); }
       else { this.msg = TG('轮到对手'); this.tickN++; }
       return;
     }
@@ -559,11 +560,11 @@ export struct GFarkle {
       Row({ space: Space.xs }) {
         Button(TG('锁定并再掷')).fontSize(FontSize.sm)
           .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(40).layoutWeight(1)
-          .enabled(this.turn === 0 && !this.over && this.previewScore() > 0)
+          .enabled(this.isMyTurn() && !this.over && this.previewScore() > 0)
           .onClick(() => { Haptics.tap(); this.lockAndRoll(); })
         Button(TG('停手记分')).fontSize(FontSize.sm)
           .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(40).layoutWeight(1)
-          .enabled(this.turn === 0 && !this.over && this.previewScore() > 0)
+          .enabled(this.isMyTurn() && !this.over && this.previewScore() > 0)
           .onClick(() => { Haptics.tap(); this.bank(); })
       }
       .width('100%')
@@ -574,7 +575,7 @@ export struct GFarkle {
           .onClick(() => { Haptics.tap(); this.hint(); })
         Button(TG('重开')).fontSize(FontSize.xs)
           .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(32).layoutWeight(1)
-          .onClick(() => { Haptics.tap(); this.reset(); })
+          .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { LanMatch.requestRestart(); } this.reset(); })
       }
       .width('100%')
 

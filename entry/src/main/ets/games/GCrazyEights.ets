@@ -605,7 +605,7 @@ export struct GCrazyEights {
             .onClick(() => { Haptics.tap(); this.hint(); })
           Button(TG('重开')).fontSize(FontSize.sm)
             .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(34).width(140)
-            .onClick(() => { Haptics.tap(); this.reset(); })
+            .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { LanMatch.requestRestart(); } this.reset(); })
         }
       }
       .width('100%').justifyContent(FlexAlign.Center)
