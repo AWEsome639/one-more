@@ -541,7 +541,7 @@ export struct GFarkle {
       }
       .width('100%')
 
-      Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(2)
+      Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(3)
         .textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
 
       Row({ space: Space.xs }) {
