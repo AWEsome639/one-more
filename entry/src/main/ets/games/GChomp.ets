@@ -21,6 +21,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const ROWS: number = 8;
 const COLS: number = 8;
@@ -58,6 +59,7 @@ export struct GChomp {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.fit();
     this.reset();
     this.startedAt = Date.now();
@@ -69,6 +71,18 @@ export struct GChomp {
 
   private cancelAi(): void {
     if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
+  }
+
+  /** 我方回合索引（0 先手＝玩家/host；1 后手＝AI/guest）——与本地 turn 同一套 0/1 编码 */
+  private myTurnIndex(): number {
+    if (!LanMatch.isActive()) { return 0; }
+    return LanMatch.mySide() === Side.HOST ? 0 : 1;
+  }
+
+  private canTapNow(): boolean {
+    if (this.over) { return false; }
+    if (LanMatch.isActive()) { return LanMatch.myTurn() && this.turn === this.myTurnIndex(); }
+    return this.turn === 0;
   }
 
   private fit(): void {
@@ -168,13 +182,14 @@ export struct GChomp {
     this.snaps = [];
     this.snapMeta = [];
     this.ply = 0;
-    this.msg = TG('点一块巧克力：它和它右边、下方的所有块都会被吃掉（左上角是毒方块）');
+    this.msg = (LanMatch.isActive() && this.myTurnIndex() === 1)
+      ? TG('轮到对手') : TG('点一块巧克力：它和它右边、下方的所有块都会被吃掉（左上角是毒方块）');
     this.tickN++;
     this.draw();
   }
 
   private tapAt(x: number, y: number): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (!this.canTapNow()) { return; }
     const c: number = Math.floor(x / this.cs);
     const r: number = Math.floor(y / this.cs);
     if (c < 0 || c >= COLS || r < 0 || r >= ROWS) { return; }
@@ -190,20 +205,64 @@ export struct GChomp {
     this.hintR = -1;
     this.hintC = -1;
     this.ply++;
+    const mover: number = this.myTurnIndex();
+    if (LanMatch.isActive()) {
+      if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+      console.info('CHOMPNET send=c' + String(r) + '-' + String(c));
+      LanMatch.record('c' + String(r) + '-' + String(c));
+    }
     Haptics.tap();
     this.msg = TG('好吃！轮到对手');
     this.tickN++;
     this.draw();
+    this.afterHumanEat(mover);
+  }
+
+  /** 落手后的统一收尾：终局（对手无安全着＝只能吃毒）/ 联机轮转 / 本地调 AI；mover 0=先手 1=后手 */
+  private afterHumanEat(mover: number): void {
     if (!this.hasSafe(this.len)) {
-      this.finish(true);
+      const iWon: boolean = mover === this.myTurnIndex();
+      this.finish(iWon, iWon ? TG('你赢了！对手只能吃毒方块') : TG('对手赢了：只剩毒方块，你只能吃它'));
+      return;
+    }
+    if (LanMatch.isActive()) {
+      const nx: number = 1 - mover;
+      this.turn = nx;
+      this.msg = nx === this.myTurnIndex() ? TG('轮到你了') : TG('轮到对手');
+      this.tickN++;
+      this.draw();
       return;
     }
     this.turn = 1;
     this.scheduleAi(240);
   }
 
+  /** 联机：应用对方一手 c<r>-<c>（r 行 c 列，0 起始） */
+  private applyRemote(d: string): void {
+    console.info('CHOMPNET recv=' + d);
+    if (this.over || !LanMatch.isActive()) { return; }
+    const body: string = d.startsWith('c') ? d.substring(1) : d;
+    const parts: string[] = body.split('-');
+    if (parts.length < 2) { return; }
+    const r: number = Number.parseInt(parts[0], 10);
+    const c: number = Number.parseInt(parts[1], 10);
+    if (isNaN(r) || isNaN(c) || r < 0 || r >= ROWS || c < 0 || c >= COLS) { return; }
+    const mover: number = this.turn;
+    if (mover === this.myTurnIndex()) { return; }
+    if (c >= this.len[r]) { return; }
+    if (r === 0 && c === 0) { this.finish(true); return; }
+    this.len = this.take(this.len, r, c);
+    this.hintR = -1;
+    this.hintC = -1;
+    this.ply++;
+    Haptics.tap();
+    this.tickN++;
+    this.draw();
+    this.afterHumanEat(mover);
+  }
+
   private scheduleAi(delay: number): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(); }, delay);
   }
@@ -320,7 +379,7 @@ export struct GChomp {
   }
 
   private hint(): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (!this.canTapNow()) { return; }
     const wm: number[] = this.winningMove(this.len);
     if (wm.length > 0) {
       this.hintR = wm[0];
@@ -495,6 +554,7 @@ export struct GChomp {
           .height(34).layoutWeight(1)
           .onClick(() => { Haptics.tap(); this.hint(); })
         Button(TG('悔棋')).fontSize(FontSize.sm)
+          .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(Skin.inkColor(this.theme.ink))
           .height(34).layoutWeight(1)
