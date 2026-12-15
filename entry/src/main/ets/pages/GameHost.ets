@@ -312,6 +312,7 @@ import { GCrazyEights } from '../games/GCrazyEights';
 import { GGoFish } from '../games/GGoFish';
 import { GOldMaid } from '../games/GOldMaid';
 import { GFarkle } from '../games/GFarkle';
+import { GToadFrog } from '../games/GToadFrog';
 import { GPercentagePeak } from '../games/GPercentagePeak';
 import { GPercentageShopping } from '../games/GPercentageShopping';
 import { GPeripheralFocus } from '../games/GPeripheralFocus';
@@ -3025,6 +3026,8 @@ struct GameHost {
             } else {
               GPatternSequenceDraw({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'toadfrog') {
+            GToadFrog({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'farkle') {
             GFarkle({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'old_maid') {

@@ -24739,6 +24739,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pierwszy, kto osiągnie 5000 punktów, wygrywa (sprawdzane przy zatrzymaniu w swojej turze).',
     ],
   },
+  'toadfrog': {
+    zh: [
+      '开局 T…T _ F…F（T=蟾蜍，F=青蛙，中间只有一个空位）；目标是把两边完全互换：F…F _ T…T',
+      '点一只棋子：只有一种走法时会自动走；有两种走法时再点高亮的空位落子。蟾蜍只能向右、青蛙只能向左；可以滑进相邻的空位，或跳过紧邻的一只对方棋子落到空位（不能跳过同类）',
+      '每一关的最优步数是「对数² + 2×对数」：2 对 8 步、3 对 15 步、4 对 24 步、5 对 35 步。「提示」用 BFS 告诉你最少还需几步并高亮下一步；「撤销」可以回退（完成后不可撤销）',
+    ],
+    en: [
+      'Setup: T…T _ F…F (T=toad, F=frog, one empty space in the middle); goal is to fully swap sides: F…F _ T…T',
+      'Tap a piece: if only one legal move, it moves automatically; if two, tap the highlighted empty space. Toads move right, frogs left; slide into adjacent empty space or jump over one adjacent opponent piece (cannot jump over same type).',
+      'Each level\'s optimal moves are \'pairs² + 2×pairs\': 2 pairs = 8, 3 = 15, 4 = 24, 5 = 35. \'Hint\' uses BFS to show minimum remaining moves and highlights next move; \'Undo\' can revert (not after completion).',
+    ],
+    ko: [
+      '설정: T…T _ F…F (T=두꺼비, F=개구리, 가운데 빈 칸 하나); 목표는 양쪽을 완전히 바꾸는 것: F…F _ T…T',
+      '말을 탭하세요: 이동 방법이 하나뿐이면 자동으로 이동; 두 가지면 강조된 빈 칸을 탭해 놓습니다. 두꺼비는 오른쪽, 개구리는 왼쪽으로만; 인접한 빈 칸으로 미끄러지거나, 바로 옆 상대 말 하나를 뛰어넘어 빈 칸에 착지(같은 종류는 뛰어넘을 수 없음).',
+      '각 레벨의 최적 이동 수는 \'쌍² + 2×쌍\': 2쌍=8, 3쌍=15, 4쌍=24, 5쌍=35. \'힌트\'는 BFS로 최소 남은 이동 수를 알려주고 다음 이동을 강조; \'실행 취소\'는 되돌릴 수 있음(완료 후 불가).',
+    ],
+    es: [
+      'Configuración: T…T _ F…F (T=sapo, F=rana, un espacio vacío en el medio); objetivo es intercambiar completamente los lados: F…F _ T…T',
+      'Toca una pieza: si solo hay un movimiento legal, se mueve automáticamente; si hay dos, toca el espacio vacío resaltado. Los sapos solo a la derecha, las ranas solo a la izquierda; deslizar al espacio adyacente o saltar sobre una pieza oponente adyacente (no sobre la misma especie).',
+      'Los movimientos óptimos de cada nivel son \'pares² + 2×pares\': 2 pares=8, 3=15, 4=24, 5=35. \'Pista\' usa BFS para decirte el mínimo restante y resalta el siguiente movimiento; \'Deshacer\' puede revertir (no después de completar).',
+    ],
+    fr: [
+      'Configuration : T…T _ F…F (T=crapaud, F=grenouille, une case vide au milieu) ; objectif : échanger complètement les côtés : F…F _ T…T',
+      'Touchez une pièce : s\'il n\'y a qu\'un coup légal, elle bouge automatiquement ; s\'il y en a deux, touchez la case vide surlignée. Les crapauds vont à droite, les grenouilles à gauche ; glisser dans la case adjacente ou sauter par-dessus une pièce adverse adjacente (pas sur la même espèce).',
+      'Le nombre optimal de coups par niveau est \'paires² + 2×paires\' : 2 paires=8, 3=15, 4=24, 5=35. \'Indice\' utilise BFS pour indiquer le minimum restant et surligne le prochain coup ; \'Annuler\' peut revenir en arrière (pas après finition).',
+    ],
+    de: [
+      'Aufbau: T…T _ F…F (T=Kröte, F=Frosch, eine leere Mitte); Ziel ist kompletter Tausch: F…F _ T…T',
+      'Tippe eine Figur: bei nur einem legalen Zug bewegt sie sich automatisch; bei zwei tippe das hervorgehobene leere Feld. Kröten nur rechts, Frösche nur links; in angrenzendes leeres Feld rutschen oder über eine angrenzende gegnerische Figur springen (nicht über eigene).',
+      'Optimale Züge pro Level sind \'Paare² + 2×Paare\': 2 Paare=8, 3=15, 4=24, 5=35. \'Hinweis\' nutzt BFS, zeigt minimale Restzüge und hebt nächsten Zug hervor; \'Rückgängig\' kann zurück (nicht nach Abschluss).',
+    ],
+    pt: [
+      'Configuração: T…T _ F…F (T=sapo, F=rã, um espaço vazio no meio); objetivo é trocar completamente os lados: F…F _ T…T',
+      'Toque numa peça: se só houver um movimento legal, move-se automaticamente; se houver dois, toque no espaço vazio destacado. Sapos só para a direita, rãs só para a esquerda; deslizar para o espaço adjacente ou saltar sobre uma peça adversária adjacente (não sobre a mesma espécie).',
+      'O número ótimo de movimentos por nível é \'pares² + 2×pares\': 2 pares=8, 3=15, 4=24, 5=35. \'Dica\' usa BFS para dizer o mínimo restante e destaca o próximo movimento; \'Desfazer\' pode reverter (não após completar).',
+    ],
+    it: [
+      'Setup: T…T _ F…F (T=rospo, F=rana, uno spazio vuoto al centro); obiettivo è scambiare completamente i lati: F…F _ T…T',
+      'Tocca un pezzo: se c\'è una sola mossa legale, si muove automaticamente; se ce ne sono due, tocca lo spazio vuoto evidenziato. I rospi solo a destra, le rane solo a sinistra; scivola nello spazio adiacente o salta sopra un pezzo avversario adiacente (non sopra la stessa specie).',
+      'Le mosse ottimali per livello sono \'coppie² + 2×coppie\': 2 coppie=8, 3=15, 4=24, 5=35. \'Suggerimento\' usa BFS per dire il minimo rimanente ed evidenzia la prossima mossa; \'Annulla\' può tornare indietro (non dopo il completamento).',
+    ],
+    ar: [
+      'الإعداد: T…T _ F…F (T=علجوم، F=ضفدع، خانة فارغة في المنتصف)؛ الهدف هو تبديل الجانبين تمامًا: F…F _ T…T',
+      'المس قطعة: إذا كان هناك نقلة واحدة فقط تتحرك تلقائيًا؛ إذا كان هناك نقلتان، المس الخانة الفارغة المميزة. العلجوم يتحرك يمينًا فقط، الضفدع يسارًا فقط؛ انزلق إلى الخانة المجاورة أو اقفز فوق قطعة خصم مجاورة (لا تقفز فوق نفس النوع).',
+      'العدد الأمثل للحركات في كل مستوى هو \'أزواج² + 2×أزواج\': زوجان=8، 3=15، 4=24، 5=35. \'تلميح\' يستخدم BFS ليخبرك بالحد الأدنى المتبقي ويبرز النقلة التالية؛ \'تراجع\' يمكنه الرجوع (ليس بعد الإكمال).',
+    ],
+    tr: [
+      'Kurulum: T…T _ F…F (T=kurbağa, F=kurbağa, ortada bir boş kare); hedef tarafları tamamen değiştirmek: F…F _ T…T',
+      'Bir taşa dokun: tek yasal hamle varsa otomatik oynar; iki hamle varsa vurgulanan boş kareye dokun. Kurbağalar sadece sağa, diğerleri sola; bitişik boş kareye kay veya bitişik rakip taşın üzerinden atla (aynı türün üzerinden atlayamazsın).',
+      'Her seviyenin optimal hamlesi \'çift² + 2×çift\': 2 çift=8, 3=15, 4=24, 5=35. \'İpucu\' BFS ile minimum kalan hamleyi söyler ve sonraki hamleyi vurgular; \'Geri Al\' geri alabilir (tamamlandıktan sonra değil).',
+    ],
+    nl: [
+      'Opstelling: T…T _ F…F (T=pad, F=kikker, één leeg veld in het midden); doel is volledige omwisseling: F…F _ T…T',
+      'Tik een stuk: bij maar één legale zet beweegt het automatisch; bij twee tik het gemarkeerde lege veld. Padden alleen rechts, kikkers alleen links; schuif naar aangrenzend leeg veld of spring over één aangrenzend tegenstanderstuk (niet over eigen soort).',
+      'Optimale zetten per niveau zijn \'paren² + 2×paren\': 2 paren=8, 3=15, 4=24, 5=35. \'Hint\' gebruikt BFS om minimum resterende zetten te tonen en markeert volgende zet; \'Ongedaan maken\' kan terug (niet na voltooiing).',
+    ],
+    pl: [
+      'Ustawienie: T…T _ F…F (T=ropucha, F=żaba, jedno puste pole w środku); celem jest całkowita zamiana stron: F…F _ T…T',
+      'Dotknij pionka: jeśli jest tylko jeden legalny ruch, porusza się automatycznie; jeśli są dwa, dotknij podświetlonego pustego pola. Ropuchy tylko w prawo, żaby tylko w lewo; przesuń na sąsiednie puste pole lub przeskocz przez sąsiedni pionek przeciwnika (nie przez własny).',
+      'Optymalna liczba ruchów na poziom to \'pary² + 2×pary\': 2 pary=8, 3=15, 4=24, 5=35. \'Podpowiedź\' używa BFS, pokazuje minimalną pozostałą liczbę ruchów i podświetla następny ruch; \'Cofnij\' może cofnąć (nie po ukończeniu).',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */
