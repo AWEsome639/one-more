@@ -277,36 +277,119 @@ export struct GYahtzee {
     return [false, false, false, false, false];
   }
 
+  // ── 困难档：精确期望值（EV）保留决策 ──
+
+  /** 当前骰面下、未用类别里的最高分 */
+  private bestScoreNow(d: number[], unused: number[]): number {
+    let best: number = 0;
+    for (let i = 0; i < unused.length; i++) {
+      const sc: number = this.scoreFor(unused[i], d);
+      if (sc > best) { best = sc; }
+    }
+    return best;
+  }
+
+  /** 当前骰面下、未用类别里最高分的类别 */
+  private argmaxCat(d: number[], unused: number[]): number {
+    let bestCat: number = unused[0];
+    let bestSc: number = -1;
+    for (let i = 0; i < unused.length; i++) {
+      const sc: number = this.scoreFor(unused[i], d);
+      if (sc > bestSc) { bestSc = sc; bestCat = unused[i]; }
+    }
+    return bestCat;
+  }
+
+  /** 保留 mask（第 i 位=保留第 i 颗）后、重掷其余骰子一次能得到的最高分期望 */
+  private evOfMask(d: number[], mask: number, unused: number[]): number {
+    const idx: number[] = [];
+    for (let i = 0; i < 5; i++) { if ((mask & (1 << i)) === 0) { idx.push(i); } }
+    const k: number = idx.length;
+    let total: number = 0;
+    let outcomes: number = 1;
+    for (let j = 0; j < k; j++) { outcomes *= 6; }
+    const nd: number[] = d.slice();
+    for (let o = 0; o < outcomes; o++) {
+      let x: number = o;
+      for (let j = 0; j < k; j++) {
+        nd[idx[j]] = 1 + (x % 6);
+        x = Math.floor(x / 6);
+      }
+      total += this.bestScoreNow(nd, unused);
+    }
+    return total / outcomes;
+  }
+
+  /** 困难档第二掷：遍历 32 种保留子集（合计 7^5=16807 个结果），取期望最高者 */
+  private hardKeep(d: number[], unused: number[]): boolean[] {
+    let bestMask: number = 31;
+    let bestEv: number = -1;
+    for (let mask = 0; mask < 32; mask++) {
+      const ev: number = this.evOfMask(d, mask, unused);
+      if (ev > bestEv) { bestEv = ev; bestMask = mask; }
+    }
+    const keep: boolean[] = [];
+    for (let i = 0; i < 5; i++) { keep.push((bestMask & (1 << i)) !== 0); }
+    return keep;
+  }
+
+  private rerollUnkept(d: number[], k: boolean[]): void {
+    for (let i = 0; i < 5; i++) { if (!k[i]) { d[i] = 1 + Math.floor(Math.random() * 6); } }
+  }
+
+  private allKept(k: boolean[]): boolean {
+    for (let i = 0; i < 5; i++) { if (!k[i]) { return false; } }
+    return true;
+  }
+
   private aiStep(): void {
     if (this.over || this.turn !== 1) { return; }
     const t0: number = Date.now();
+    const diff: number = GameDiff.of('yahtzee');
+    const unused: number[] = [];
+    for (let c = 0; c < 13; c++) { if (this.aScore[c] < 0) { unused.push(c); } }
     const d: number[] = [];
     for (let i = 0; i < 5; i++) { d.push(1 + Math.floor(Math.random() * 6)); }
     let rolls: number = 1;
-    let k: boolean[] = [false, false, false, false, false];
-    while (rolls < 3) {
-      k = this.aiKeep(d);
-      let allKept: boolean = true;
-      for (let i = 0; i < 5; i++) { if (!k[i]) { allKept = false; } }
-      if (allKept) { break; }
-      for (let i = 0; i < 5; i++) { if (!k[i]) { d[i] = 1 + Math.floor(Math.random() * 6); } }
-      rolls++;
+    let bestCat: number = -1;
+    let bestSc: number = -1;
+    if (diff === 0) {
+      // 简单：不保留、全部重掷两次，再从未用格里随机挑一格（可打得很糟）
+      for (let r = 0; r < 2; r++) {
+        for (let i = 0; i < 5; i++) { d[i] = 1 + Math.floor(Math.random() * 6); }
+        rolls++;
+      }
+      const pick: number = (this.filledCount(this.aScore) * 7 + 3) % unused.length;
+      bestCat = unused[pick];
+      bestSc = this.scoreFor(bestCat, d);
+    } else if (diff === 1) {
+      // 普通：顺子/众数启发式保留，三次掷骰后取最高分格
+      while (rolls < 3) {
+        const k: boolean[] = this.aiKeep(d);
+        if (this.allKept(k)) { break; }
+        this.rerollUnkept(d, k);
+        rolls++;
+      }
+      bestCat = this.argmaxCat(d, unused);
+      bestSc = this.scoreFor(bestCat, d);
+    } else {
+      // 困难：第一掷启发式保留 → 第二掷精确 EV 选保留子集 → 最后一掷取最高分格
+      let k: boolean[] = this.aiKeep(d);
+      if (!this.allKept(k) && rolls < 3) { this.rerollUnkept(d, k); rolls++; }
+      if (rolls < 3) {
+        k = this.hardKeep(d, unused);
+        if (!this.allKept(k)) { this.rerollUnkept(d, k); rolls++; }
+      }
+      bestCat = this.argmaxCat(d, unused);
+      bestSc = this.scoreFor(bestCat, d);
     }
     this.dice = d.slice();
     this.aiDice = d.slice();
-    // 选最高分的未用类别（并列时：先填低分格以避免浪费？保持简单取分数最高）
-    let bestCat: number = -1;
-    let bestSc: number = -1;
-    for (let c = 0; c < 13; c++) {
-      if (this.aScore[c] >= 0) { continue; }
-      const sc: number = this.scoreFor(c, d);
-      if (sc > bestSc) { bestSc = sc; bestCat = c; }
-    }
     const ns: number[] = this.aScore.slice();
     ns[bestCat] = bestSc;
     this.aScore = ns;
-    console.info('YAI rolls=' + String(rolls) + ' dice=' + d.join(',') + ' cat=' + String(bestCat)
-      + ' score=' + String(bestSc) + ' ms=' + String(Date.now() - t0));
+    console.info('YAI diff=' + String(diff) + ' rolls=' + String(rolls) + ' dice=' + d.join(',')
+      + ' cat=' + String(bestCat) + ' score=' + String(bestSc) + ' ms=' + String(Date.now() - t0));
     this.msg = TG('电脑选了') + ' ' + this.catName(bestCat) + ' +' + String(bestSc);
     Haptics.tap();
     this.tickN++;
@@ -423,6 +506,25 @@ export struct GYahtzee {
     for (let i = 0; i < 5; i++) { if (this.dice[i] < 1 || this.dice[i] > 6) { rangeOk = false; } }
     const t11: boolean = rangeOk && this.rollsLeft === 1 && this.dice.length === 5;
 
+    // t14 困难档收尾取最高分格：五个 6 ⇒ 快艇 50（cat 11）
+    // （RC398 真机 t14=false：旧夹具写成四个 6 + 1，那是四条不是快艇，最高分 25 —— 夹具错，已改）
+    const un14: number[] = [];
+    for (let c = 0; c < 13; c++) { un14.push(c); }
+    const d14: number[] = [6, 6, 6, 6, 6];
+    const t14: boolean = this.argmaxCat(d14, un14) === 11 && this.bestScoreNow(d14, un14) === 50;
+
+    // t15 困难档 EV 保留：已有大顺 1-5 ⇒ 最优保留是「全留」（EV≥40）
+    const d15: number[] = [1, 2, 3, 4, 5];
+    const k15: boolean[] = this.hardKeep(d15, un14);
+    let ev15: number = -1;
+    for (let mask = 0; mask < 32; mask++) {
+      const ev: number = this.evOfMask(d15, mask, un14);
+      if (ev > ev15) { ev15 = ev; }
+    }
+    let mask15: number = 0;
+    for (let i = 0; i < 5; i++) { if (k15[i]) { mask15 = mask15 | (1 << i); } }
+    const t15: boolean = ev15 >= 40 && mask15 === 31 && this.evOfMask(d15, 31, un14) === 40;
+
     // t12 难度路由
     const keepDiff: string = AppStorage.get<string>('forcedDiff') ?? '';
     AppStorage.setOrCreate<string>('forcedDiff', 'hard');
@@ -439,12 +541,12 @@ export struct GYahtzee {
     this.testing = false;
     this.reset();
     const t8: boolean = this.total(this.pScore) === 0 && this.filledCount(this.pScore) === 0;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t7b && t8 && t9 && t10 && t11 && t12 && namesOk;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t7b && t8 && t9 && t10 && t11 && t12 && namesOk && t14 && t15;
     console.info('YAHTZEETEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4)
       + ' t5=' + String(t5) + ' t6=' + String(t6) + ' t7=' + String(t7) + ' t7b=' + String(t7b)
       + ' t8=' + String(t8) + ' t9=' + String(t9) + ' t10=' + String(t10) + ' t11=' + String(t11)
-      + ' t12=' + String(t12) + ' t13=' + String(namesOk));
+      + ' t12=' + String(t12) + ' t13=' + String(namesOk) + ' t14=' + String(t14) + ' t15=' + String(t15));
   }
 
   // ───────── 界面 ─────────
