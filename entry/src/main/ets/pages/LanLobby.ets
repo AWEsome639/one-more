@@ -25,6 +25,7 @@ import { Tv } from '../core/Tv';
 // ★ P12（2026-10-13）：奥森要求「合适的都能加上」。
 //   接一款只需 4 个调用（setHandler / isActive+myTurn / record），引擎通用不用改 —— 见《联机扩围-交接配方.md》
 const LAN_GAMES: string[] = [
+  'domineering',           // 纵衡棋（2026-12-15：p<anchor>，host 执竖 / guest 执横）
   'abalone',               // 阿巴龙（2026-12-15：m<尾子>-<方向>-<组大小>，host 执黑 / guest 执白）
   'kalah',                // 卡拉哈（2026-12-15：m坑号，host 执下方 / guest 执上方）
   'tafl',                 // 维京棋（2026-12-14：m起点-落点，双方各执一方）

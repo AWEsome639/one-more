@@ -17,6 +17,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const N: number = 8;
 const V: number = 1;             // 竖牌（玩家）
@@ -51,6 +52,7 @@ export struct GDomineering {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.fit();
     this.reset();
     this.startedAt = Date.now();
@@ -64,8 +66,28 @@ export struct GDomineering {
     if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
   }
 
+  /** 我方棋子色：本地执竖（V）；联机 host 执竖、guest 执横（H） */
+  private mySide(): number {
+    if (!LanMatch.isActive()) { return V; }
+    return LanMatch.mySide() === Side.HOST ? V : H;
+  }
+
+  /** 我方回合索引（0 竖方回合 / 1 横方回合）——与棋子色 V=1/H=2 不是一套编码 */
+  private myTurnIndex(): number {
+    if (!LanMatch.isActive()) { return 0; }
+    return LanMatch.mySide() === Side.HOST ? 0 : 1;
+  }
+
+  private canTapNow(): boolean {
+    if (this.over) { return false; }
+    if (LanMatch.isActive()) { return LanMatch.myTurn() && this.turn === this.myTurnIndex(); }
+    return this.turn === 0;
+  }
+
   private fit(): void {
-    const w: number = Math.min(Bp.width - 40, 420);
+    // 联机时底部有喊话浮层（好棋/承让/快点 y≈1914–2010）：棋盘收一圈，让提示/重开落到浮层上方（RC389 真机压住，§999）
+    const w: number = LanMatch.isActive() ? Math.min(Bp.width - 40, Math.floor(Bp.height * 0.36))
+      : Math.min(Bp.width - 40, 420);
     this.canvasW = Math.floor(w / N) * N;
     this.cs = this.canvasW / N;
   }
@@ -198,13 +220,19 @@ export struct GDomineering {
     this.snaps = [];
     this.snapMeta = [];
     this.ply = 0;
-    this.msg = TG('你执竖牌先行：点一个空格，再点相邻的下一个格（竖着放）');
+    if (LanMatch.isActive()) {
+      this.msg = this.mySide() === V ? TG('你执竖牌先行：点一个空格，再点相邻的下一个格（竖着放）') : TG('你执横牌后行：等对手落子');
+      this.turn = 0;
+    } else {
+      this.msg = TG('你执竖牌先行：点一个空格，再点相邻的下一个格（竖着放）');
+    }
     this.tickN++;
     this.draw();
   }
 
   private tapAt(x: number, y: number): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (!this.canTapNow()) { return; }
+    const side: number = this.mySide();
     const c: number = Math.floor(x / this.cs);
     const r: number = Math.floor(y / this.cs);
     if (c < 0 || c >= N || r < 0 || r >= N) { return; }
@@ -216,7 +244,7 @@ export struct GDomineering {
     }
     if (this.sel < 0) {
       this.sel = idx;
-      this.msg = TG('已选中第一格：再点相邻格（竖牌向下）');
+      this.msg = side === V ? TG('已选中第一格：再点相邻格（竖牌向下）') : TG('已选中第一格：再点相邻格（横牌向右）');
       Haptics.tap();
       this.tickN++;
       this.draw();
@@ -229,42 +257,94 @@ export struct GDomineering {
       this.draw();
       return;
     }
-    const sameCol: boolean = this.colOf(this.sel) === c;
-    const dr: number = Math.abs(this.rowOf(this.sel) - r);
-    if (!sameCol || dr !== 1) {
-      this.msg = TG('竖牌要占上下相邻的两个空格');
+    const badMsg: string = side === V ? TG('竖牌要占上下相邻的两个空格') : TG('横牌要占左右相邻的两个空格');
+    let anchor: number = -1;
+    if (side === V) {
+      if (this.colOf(this.sel) === c && Math.abs(this.rowOf(this.sel) - r) === 1) {
+        anchor = Math.min(this.sel, idx);
+      }
+    } else {
+      if (this.rowOf(this.sel) === r && Math.abs(this.colOf(this.sel) - c) === 1) {
+        anchor = Math.min(this.sel, idx);
+      }
+    }
+    if (anchor < 0) {
+      this.msg = badMsg;
       this.tickN++;
       return;
     }
-    const anchor: number = Math.min(this.sel, idx);
     const st: number[] = this.board.slice();
-    if (!this.canPlace(st, V, anchor)) {
-      this.msg = TG('竖牌要占上下相邻的两个空格');
+    if (!this.canPlace(st, side, anchor)) {
+      this.msg = badMsg;
       this.tickN++;
       return;
     }
     this.snaps.push(this.board.slice());
     this.snapMeta.push([this.cntP, this.cntA, this.ply]);
-    this.place(st, V, anchor);
+    this.place(st, side, anchor);
     this.board = st;
     this.sel = -1;
-    this.cntP++;
+    if (side === V) { this.cntP++; } else { this.cntA++; }
     this.ply++;
+    if (LanMatch.isActive()) {
+      if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+      console.info('DOMNET send=p' + String(anchor));
+      LanMatch.record('p' + String(anchor));
+    }
     Haptics.tap();
     this.msg = TG('好棋');
     this.tickN++;
     this.draw();
-    // AI 是否有子可落
-    if (this.genMoves(this.board, H).length === 0) {
-      this.finish(true, TG('对手无子可动'));
+    this.afterPlaced(side);
+  }
+
+  /** 一方落牌后的统一收尾：终局判定 / 联机轮转 / 本地调度 AI */
+  private afterPlaced(mover: number): void {
+    const nextSide: number = mover === V ? H : V;
+    if (this.genMoves(this.board, nextSide).length === 0) {
+      const iLost: boolean = nextSide === this.mySide();
+      this.finish(!iLost, iLost ? TG('你无子可动') : TG('对手无子可动'));
       return;
     }
-    this.turn = 1;
-    this.scheduleAi(240);
+    if (LanMatch.isActive()) {
+      this.turn = nextSide === H ? 1 : 0;
+      this.msg = nextSide === this.mySide() ? TG('轮到你了') : TG('轮到对手');
+      this.tickN++;
+      return;
+    }
+    this.turn = nextSide === H ? 1 : 0;
+    if (nextSide === H) {
+      this.scheduleAi(240);
+      return;
+    }
+    this.msg = mover === H ? TG('对手落下横牌，轮到你了') : TG('轮到你了');
+    this.tickN++;
+  }
+
+  /** 联机：应用对方一手 p<anchor>（行动方 = 当前回合索引对应的棋子色） */
+  private applyRemote(d: string): void {
+    console.info('DOMNET recv=' + d);
+    if (this.over || !LanMatch.isActive()) { return; }
+    const body: string = d.startsWith('p') ? d.substring(1) : d;
+    const anchor: number = Number.parseInt(body, 10);
+    if (isNaN(anchor)) { return; }
+    const mover: number = this.turn === 0 ? V : H;
+    if (mover === this.mySide()) { return; }
+    const st: number[] = this.board.slice();
+    if (!this.canPlace(st, mover, anchor)) { return; }
+    this.place(st, mover, anchor);
+    this.board = st;
+    this.sel = -1;
+    if (mover === V) { this.cntP++; } else { this.cntA++; }
+    this.ply++;
+    Haptics.tap();
+    this.tickN++;
+    this.draw();
+    this.afterPlaced(mover);
   }
 
   private scheduleAi(delay: number): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(); }, delay);
   }
@@ -289,13 +369,7 @@ export struct GDomineering {
     Haptics.tap();
     this.tickN++;
     this.draw();
-    this.turn = 0;
-    if (this.genMoves(this.board, V).length === 0) {
-      this.finish(false, TG('你无子可动'));
-      return;
-    }
-    this.msg = TG('对手落下横牌，轮到你了');
-    this.tickN++;
+    this.afterPlaced(H);
   }
 
   private finish(solved: boolean, text: string): void {
@@ -339,15 +413,17 @@ export struct GDomineering {
   }
 
   private hint(): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (!this.canTapNow()) { return; }
+    const side: number = this.mySide();
     const before: number = this.evalH(this.board);
-    const anchor: number = this.pickMove(this.board, V, 1);
+    const anchor: number = this.pickMove(this.board, side, 1);
     if (anchor < 0) { return; }
     this.sel = anchor;
     const st: number[] = this.board.slice();
-    this.place(st, V, anchor);
+    this.place(st, side, anchor);
     const after: number = this.evalH(st);
-    this.msg = TG('建议：') + (after < before ? TG('这一手能挤掉对手的落子空间') : TG('这一手为自己多留位置'));
+    const better: boolean = side === H ? after > before : after < before;
+    this.msg = TG('建议：') + (better ? TG('这一手能挤掉对手的落子空间') : TG('这一手为自己多留位置'));
     this.tickN++;
     this.draw();
   }
@@ -473,6 +549,7 @@ export struct GDomineering {
 
       Text(TG('你执竖 · 电脑执横　无子可落者负'))
         .fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
 
       Row({ space: Space.sm }) {
         Button(TG('提示')).fontSize(FontSize.sm)
@@ -480,6 +557,7 @@ export struct GDomineering {
           .height(34).layoutWeight(1)
           .onClick(() => { Haptics.tap(); this.hint(); })
         Button(TG('悔棋')).fontSize(FontSize.sm)
+          .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(Skin.inkColor(this.theme.ink))
           .height(34).layoutWeight(1)
