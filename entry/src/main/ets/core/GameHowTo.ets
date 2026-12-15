@@ -24305,6 +24305,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Wygrywasz, wypychając 6 pionków przeciwnika z planszy; jeśli obie strony wykonają 80 kolejnych ruchów bez usunięcia, jest remis.',
     ],
   },
+  'domineering': {
+    zh: [
+      '8×8 棋盘；你执竖骨牌先行（每块占上下相邻两格），电脑执横骨牌（每块占左右相邻两格）',
+      '轮流点两格放置自己的骨牌：先点第一格，再点相邻第二格；已占的格不能再放，不能跳过',
+      '轮到你时没有任何竖牌可放即输（无和棋）；电脑无横牌可放则你赢',
+    ],
+    en: [
+      '8×8 board; you play vertical dominoes first (each covers two vertically adjacent cells), the computer plays horizontal dominoes (each covers two horizontally adjacent cells).',
+      'Take turns placing your domino by clicking two cells: first click the first cell, then click an adjacent second cell; occupied cells cannot be used, and you cannot skip.',
+      'If on your turn you have no vertical domino to place, you lose (no draws); if the computer has no horizontal domino to place, you win.',
+    ],
+    ko: [
+      '8×8 보드; 당신은 세로 도미노로 선공(각 조각은 위아래 인접 두 칸을 차지), 컴퓨터는 가로 도미노(각 조각은 좌우 인접 두 칸을 차지).',
+      '번갈아 두 칸을 클릭하여 자신의 도미노를 놓습니다: 먼저 첫 칸을 클릭하고, 그다음 인접한 두 번째 칸을 클릭; 이미 차지된 칸에는 놓을 수 없고, 건너뛸 수 없습니다.',
+      '당신 차례에 놓을 세로 도미노가 없으면 패배(무승부 없음); 컴퓨터가 놓을 가로 도미노가 없으면 당신이 승리합니다.',
+    ],
+    es: [
+      'Tablero de 8×8; tú juegas con fichas verticales primero (cada una ocupa dos casillas adyacentes en vertical), la computadora con fichas horizontales (cada una ocupa dos casillas adyacentes en horizontal).',
+      'Por turnos, haz clic en dos casillas para colocar tu ficha: primero en la primera casilla, luego en una segunda adyacente; las casillas ocupadas no se pueden usar y no se puede saltar.',
+      'Si en tu turno no tienes ninguna ficha vertical que colocar, pierdes (sin empates); si la computadora no tiene ficha horizontal que colocar, ganas.',
+    ],
+    fr: [
+      'Plateau 8×8 ; vous jouez les dominos verticaux en premier (chacun couvre deux cases adjacentes verticalement), l\'ordinateur joue les dominos horizontaux (chacun couvre deux cases adjacentes horizontalement).',
+      'À tour de rôle, cliquez sur deux cases pour placer votre domino : d\'abord la première case, puis une seconde adjacente ; les cases déjà occupées ne peuvent pas être utilisées, et on ne peut pas passer.',
+      'Si à votre tour vous n\'avez aucun domino vertical à placer, vous perdez (pas de match nul) ; si l\'ordinateur n\'a aucun domino horizontal à placer, vous gagnez.',
+    ],
+    de: [
+      '8×8-Brett; du spielst zuerst mit vertikalen Dominosteinen (jeder bedeckt zwei vertikal benachbarte Felder), der Computer mit horizontalen (jeder bedeckt zwei horizontal benachbarte Felder).',
+      'Abwechselnd klickst du zwei Felder an, um deinen Stein zu setzen: zuerst das erste Feld, dann ein benachbartes zweites; belegte Felder können nicht genutzt werden, und Überspringen ist nicht erlaubt.',
+      'Wenn du an der Reihe bist und keinen vertikalen Stein setzen kannst, verlierst du (kein Unentschieden); wenn der Computer keinen horizontalen Stein setzen kann, gewinnst du.',
+    ],
+    pt: [
+      'Tabuleiro 8×8; você joga com dominós verticais primeiro (cada um ocupa duas casas adjacentes na vertical), o computador com dominós horizontais (cada um ocupa duas casas adjacentes na horizontal).',
+      'Em turnos, clique em duas casas para colocar seu dominó: primeiro na primeira casa, depois em uma segunda adjacente; casas já ocupadas não podem ser usadas e não se pode pular.',
+      'Se no seu turno você não tiver nenhum dominó vertical para colocar, você perde (sem empates); se o computador não tiver dominó horizontal para colocar, você vence.',
+    ],
+    it: [
+      'Scacchiera 8×8; tu giochi per primo con i domino verticali (ognuno copre due celle adiacenti in verticale), il computer con quelli orizzontali (ognuno copre due celle adiacenti in orizzontale).',
+      'A turni, clicca su due celle per piazzare il tuo domino: prima sulla prima cella, poi su una seconda adiacente; le celle già occupate non possono essere usate e non si può saltare.',
+      'Se al tuo turno non hai alcun domino verticale da piazzare, perdi (niente pareggi); se il computer non ha domino orizzontale da piazzare, vinci.',
+    ],
+    ar: [
+      'لوحة 8×8؛ أنت تلعب بالقطع العمودية أولاً (كل قطعة تغطي خليتين متجاورتين عمودياً)، والكمبيوتر يلعب بالقطع الأفقية (كل قطعة تغطي خليتين متجاورتين أفقياً).',
+      'بالتناوب، انقر على خليتين لوضع قطعتك: انقر أولاً على الخلية الأولى، ثم على خلية ثانية مجاورة؛ الخلايا المشغولة لا يمكن استخدامها، ولا يمكن التخطي.',
+      'إذا جاء دورك ولم يكن لديك أي قطعة عمودية لوضعها، تخسر (لا تعادل)؛ إذا لم يكن لدى الكمبيوتر قطعة أفقية لوضعها، تربح.',
+    ],
+    tr: [
+      '8×8 tahta; sen önce dikey dominolarla oynarsın (her biri dikey komşu iki kareyi kaplar), bilgisayar yatay dominolarla (her biri yatay komşu iki kareyi kaplar).',
+      'Sırayla, kendi dominonu koymak için iki kareye tıkla: önce ilk kareye, sonra komşu ikinci kareye; dolu kareler kullanılamaz ve atlanamaz.',
+      'Sıran geldiğinde koyacak dikey dominon yoksa kaybedersin (beraberlik yok); bilgisayarın koyacak yatay dominosu yoksa sen kazanırsın.',
+    ],
+    nl: [
+      '8×8-bord; jij speelt eerst met verticale dominostenen (elk bedekt twee verticaal aangrenzende vakjes), de computer met horizontale (elk bedekt twee horizontaal aangrenzende vakjes).',
+      'Om de beurt klik je op twee vakjes om je dominosteen te plaatsen: eerst op het eerste vakje, daarna op een aangrenzend tweede vakje; bezette vakjes kunnen niet worden gebruikt en overslaan is niet toegestaan.',
+      'Als je aan de beurt bent en geen verticale steen kunt plaatsen, verlies je (geen gelijkspel); als de computer geen horizontale steen kan plaatsen, win jij.',
+    ],
+    pl: [
+      'Plansza 8×8; grasz pierwszy pionowymi domino (każde zajmuje dwa sąsiednie pola w pionie), komputer poziomymi (każde zajmuje dwa sąsiednie pola w poziomie).',
+      'Na zmianę klikasz dwa pola, aby położyć swoje domino: najpierw pierwsze pole, potem sąsiednie drugie; zajęte pola nie mogą być użyte i nie można pominąć ruchu.',
+      'Jeśli w swojej turze nie masz żadnego pionowego domina do położenia, przegrywasz (bez remisów); jeśli komputer nie ma poziomego domina do położenia, wygrywasz.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

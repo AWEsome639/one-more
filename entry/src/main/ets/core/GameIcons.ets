@@ -407,6 +407,7 @@ export class GameIcons {
       case 'beat_track': return $r('app.media.gico_beat_track');
       case 'kalah': return $r('app.media.gico_kalah');
       case 'abalone': return $r('app.media.gico_abalone');
+      case 'domineering': return $r('app.media.gico_domineering');
       default: return undefined;
     }
   }
