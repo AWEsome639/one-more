@@ -29,14 +29,25 @@ python tools\check_ai_explain.py          # AI 讲解是否真的被调用
 bash build.sh assembleHap                 # 构建
 ```
 
-提 PR 前请至少跑 `check_all.py`（聚合 `tools/check_all.py` 里 `GATES` 列出的 40 项文本门禁：纯标准库、只读仓库内文件，不编译、不开模拟器，干净克隆上约 25 秒）。**「一键门禁」不等于全覆盖**：仓库里共 52 个 `check_*.py`（`tools/` 下 51 个 + `工具/check_howto.py`），另有 12 个未接入，分两类：
+提 PR 前请至少跑 `check_all.py`（聚合 `tools/check_all.py` 里 `GATES` 列出的 44 项文本门禁：纯标准库、只读仓库内文件，不编译、不开模拟器，干净克隆上约 35 秒）。**「一键门禁」不等于全覆盖**：仓库里共 52 个 `check_*.py`（`tools/` 下 51 个 + `工具/check_howto.py`），另有 8 个未接入，分两类：
 
 - **6 个只报告、退出码不由检查结果决定**：`check_hardcoded_zh`、`check_howto_langs`、`check_howto_latin_terms`、`check_howto_untranslated`、`check_threshold_expr` 跑完必为 0；`check_submission_assets` 算出了 `ok` 却只 `print('ALL PASS'/'HAS FAIL')`，进程仍为 0，而且顶层 `import PIL`，缺 Pillow 时直接 `ImportError` 退出 1——退出码看环境不看结果。接进来只会得到假通过，得先给退出码语义。
-- **6 个有退出码但当前存量为红**（在 main 的浅克隆上实跑均退出 1）：`check_rtl` 3 处、`check_focusable` 4 处（另有 2 处白名单放行）、`check_reset_leak` 1 处、`check_hud_consistency` 1 处、`check_state_from_text` 3 处、`check_i18n`（字典缺项 58 条 + 2 类警告）。
+- **2 个有退出码但当前存量为红**（在 main 的浅克隆上实跑均退出 1）：`check_focusable` 4 处（另有 2 处白名单放行）、`check_i18n`（字典缺项 58 条 + 2 类警告）。
 
-清单与数字都写在 `tools/check_all.py` 顶部注释里。红着的 6 个是**已登记的缺口**，不是没发现；修之前不接进门禁，免得一条永远红的门禁被大家学会忽略。
+清单与数字都写在 `tools/check_all.py` 顶部注释里。红着的 2 个是**已登记的缺口**，不是没发现；修之前不接进门禁，免得一条永远红的门禁被大家学会忽略。
 
-**CI 与本地门禁的分工**：`.github/workflows/ci.yml` 的 `Code Structure Check` 现在跑 4 项仓库结构检查（JSON 语法、`.ets` 非空、LOC 统计、签名口令扫描）+ `tools/check_ci_whitelist.py` 白名单自校验 + **`tools/check_all.py` 的 40 项文本门禁**。2026-12-15 起在 `ubuntu-latest` 上实跑通过：run [#5157](https://github.com/AWEsome639/one-more/actions/runs/49428371866) 日志里是 `GATES PASS 40/40`，整步约 13 秒。这 40 项要么读 `entry/`、`docs/` 等仓库内文件，要么是自包含的矩阵/表检查，干净克隆就能跑——此前「这些脚本读本机 DevEco 工作区、放不上 runner」的判断对它们不成立。
+**2026-12-15 第二轮：原先红着的 6 个里有 4 个修绿并接进门禁（40 → 44 项）**
+
+| 门禁 | 原存量 | 实际改了什么 |
+|---|---|---|
+| `check_rtl` | 3 处单边绝对边距 | `Common.ets`、`GamesTab.ets` 徽标 `.margin({ left: 8 })` → `start: LengthMetrics.vp(8)`；`GShogi.ets` 持子行 `.margin({ right: Space.xs, … })` → `end: LengthMetrics.vp(Space.xs)`（持子行是 UI，不是棋盘坐标系，不在白名单内） |
+| `check_reset_leak` | 1 处（`GTicTacToe` 的 `bombArmed`） | `reset()` 里补 `bombLeft = 1; bombArmed = false`。原 bug：点了「干扰」进入待选但没落子就重开，新局 `tap()` 先命中炸弹分支、空棋盘无对手子可炸，点任何格都只回一句提示并 return，先手直接软锁 |
+| `check_hud_consistency` | 1 处（`GConnectFour` 第 4 块标签） | 4 块 HUD 标签统一为 `.maxLines(1).minFontSize(8).maxFontSize(FontSize.xxs).textOverflow(Ellipsis)`，与仓库里 167 个文件同一写法 |
+| `check_state_from_text` | 3 处（`GJunqi4` ×1、`GMorris` ×2） | `GMorris.hint()` 把 `bestMill` 记进新状态字段 `hintMill`，自检改读字段而不是 `msg.indexOf(TG('（能成三）'))`；`GJunqi4` 那 1 处是只写 `console.log` 的 i18n 自检（期望值就是英文词条本身），按白名单机制登记理由 |
+
+四把尺子都先跑 `--self-test` 通过，再实跑退出 0，才接进 `GATES`。
+
+**CI 与本地门禁的分工**：`.github/workflows/ci.yml` 的 `Code Structure Check` 现在跑 4 项仓库结构检查（JSON 语法、`.ets` 非空、LOC 统计、签名口令扫描）+ `tools/check_ci_whitelist.py` 白名单自校验 + **`tools/check_all.py` 的 44 项文本门禁**。2026-12-15 起在 `ubuntu-latest` 上实跑通过：接线时跑出 `GATES PASS 40/40`（run [#5157](https://github.com/AWEsome639/one-more/actions/runs/49428371866)），当天把 4 把修绿的门禁接进来后为 `GATES PASS 44/44`。这些检查要么读 `entry/`、`docs/` 等仓库内文件，要么是自包含的矩阵/表检查，干净克隆就能跑——此前「这些脚本读本机 DevEco 工作区、放不上 runner」的判断对它们不成立。
 
 **仍不在 CI 里的是需要真机与工具链的部分**：`tools/verify_*.sh` 共 7 个脚本仍写着本机 `hdc` 路径（如 `verify_all.sh` 里 `$HOME/Library/Huawei/command-line-tools/...` 与 `/Users/.../One More/...`），PR [#42](https://github.com/AWEsome639/one-more/pull/42) 只清理了 22 个 `tools/*.py` 的仓库内路径。所以**构建、装机、真机验收仍以本地为准**；文本门禁这条线，CI 与本地现在是同一套。
 

@@ -279,6 +279,13 @@ export struct GTicTacToe {
     this.thinking = false;
     this.over = false;
     this.finished = false;
+    // ★ 2026-12-15（check_reset_leak）：跨局状态残留 —— 炸弹每方每局 1 枚、且默认不处于待选状态。
+    //   原来只清棋盘不清道具：点了「干扰」进入待选（bombArmed=true）但还没落子就重开，
+    //   新一局 tap() 会先命中 `if (this.bombArmed)` 分支，而空棋盘上没有对手子可炸，
+    //   于是点任何格都只回一句「请点击对手的一枚棋子」并 return —— 先手直接软锁。
+    //   reset() 是新局唯一入口，棋盘与道具一起清。
+    this.bombLeft = 1;
+    this.bombArmed = false;
     this.status = TG('你先手，点一格落 ✕');
     this.startAt = Date.now();
     this.timer = setInterval(() => {

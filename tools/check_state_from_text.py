@@ -50,7 +50,10 @@ EQ_NE = r'\s*(?:===|!==)\s*[\'"]'
 
 # 白名单：按 (文件 glob, 字段名)；字段名 'direct' 表示直接式。每条必须写理由。
 WHITELIST = [
-    # 目前为空 —— 先把现状跑成 0，再按真实需要逐条加（每条都要能在报告里讲清为什么不是状态判断）
+    # 2026-12-15：GJunqi4 的 i18n 自检（runWhyTest）—— 只把结果写 console.log，不参与任何状态分支；
+    # 它要验证的正是「EN 模式下这两个键命中英文词条」，期望值就是词条本身，没有可替代的状态字段。
+    ('entry/src/main/ets/games/GJunqi4.ets', 'direct',
+     'runWhyTest 自检：只断言 EN 词条命中，结果仅 console.log，不是状态判定'),
 ]
 
 SCAN_DIRS = ['entry/src/main/ets/components', 'entry/src/main/ets/pages', 'entry/src/main/ets/games']

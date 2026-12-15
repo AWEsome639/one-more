@@ -10,6 +10,7 @@
  *  · 被将军必须应将；无合法着法即负（将死/困死）。
  */
 
+import { LengthMetrics } from '@kit.ArkUI';
 import { FontSize, Space, Radius, Palette, Theme, Accent } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
@@ -813,7 +814,8 @@ LanRace.noteDone();
               .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
               .backgroundColor(this.handPick === bt ? Palette.primary : this.theme.surfaceAlt)
               .borderRadius(Radius.sm)
-              .margin({ right: Space.xs, bottom: Space.xs })
+              // ★ 2026-12-15（check_rtl ③）：持子行是 UI 不是棋盘坐标系，单边 right → end（RTL 下翻到左侧）
+              .margin({ end: LengthMetrics.vp(Space.xs), bottom: Space.xs })
               .onClick(() => { Haptics.tap(); this.handPick = this.handPick === bt ? 0 : bt; this.scheduleDraw(); })
           }
         }, (bt: number) => String(bt))

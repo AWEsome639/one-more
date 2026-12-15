@@ -695,7 +695,7 @@ export struct GConnectFour {
       })
       Row({ space: Space.sm }) {
         Column({ space: 2 }) {
-        Text((TG('手数'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
+        Text((TG('手数'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(1).minFontSize(8).maxFontSize(FontSize.xxs).textOverflow({ overflow: TextOverflow.Ellipsis })
         Text(Digits(String(this.moves), this.langCode)).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor((Palette.primary))
         }
         .layoutWeight(1)
@@ -704,7 +704,7 @@ export struct GConnectFour {
         .borderRadius(Radius.md)
         .shadow(Shadow.card)
         Column({ space: 2 }) {
-        Text((TG('你 🔴'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
+        Text((TG('你 🔴'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(1).minFontSize(8).maxFontSize(FontSize.xxs).textOverflow({ overflow: TextOverflow.Ellipsis })
         Text((String(this.countOf(ME)))).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor((Palette.rose))
         }
         .layoutWeight(1)
@@ -713,7 +713,7 @@ export struct GConnectFour {
         .borderRadius(Radius.md)
         .shadow(Shadow.card)
         Column({ space: 2 }) {
-        Text(((LanMatch.isActive() ? TG('对手') : TG('电脑')) + ' 🟡')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
+        Text(((LanMatch.isActive() ? TG('对手') : TG('电脑')) + ' 🟡')).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(1).minFontSize(8).maxFontSize(FontSize.xxs).textOverflow({ overflow: TextOverflow.Ellipsis })
         Text((String(this.countOf(AI)))).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor((Palette.amber))
         }
         .layoutWeight(1)
@@ -722,7 +722,7 @@ export struct GConnectFour {
         .borderRadius(Radius.md)
         .shadow(Shadow.card)
         Column({ space: 2 }) {
-        Text((TG('复盘'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+        Text((TG('复盘'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).maxLines(1).minFontSize(8).maxFontSize(FontSize.xxs).textOverflow({ overflow: TextOverflow.Ellipsis })
         Text('↺').fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
         }
         .layoutWeight(1.1)

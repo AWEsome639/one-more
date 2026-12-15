@@ -61,6 +61,8 @@ export struct GMorris {
   @State private removeMode: boolean = false;
   @State private over: boolean = false;
   @State private msg: string = '';
+  /** 上一次 hint() 找到的是不是「能成三」的一手 —— 判定结果记在状态字段里，不去读 msg 的译文内容 */
+  private hintMill: boolean = false;
   @State private tick: number = 0;
 
   private bsize: number = 340;
@@ -455,6 +457,8 @@ LanRace.noteDone();
     }
     this.board = snap.slice();
     this.handP = handSnap;
+    // ★ 2026-12-15（check_state_from_text）：先写状态，再由状态拼提示语；自检读 hintMill 而不是 msg.indexOf(译文)
+    this.hintMill = bestMill;
     const why: string = bestMill ? TG('（能成三）') : '';
     if (best[0] < 0) { this.msg = TG('提示：放这个点') + why; } else { this.msg = TG('提示：这枚子走到高亮点') + why; }
     this.selected = best[0] >= 0 ? best[0] : best[1];
@@ -493,8 +497,8 @@ LanRace.noteDone();
     this.handP = 7;
     this.hint();
     if (this.selected !== 2) { ok = false; }   // 0,1 已占，成三只能落在 2
-    if (this.msg.indexOf(TG('（能成三）')) < 0) { ok = false; }
-    console.log('MORRISHINTTEST self=' + (this.msg.indexOf(TG('（能成三）')) >= 0 ? 'PASS' : 'FAIL'));
+    if (!this.hintMill) { ok = false; }
+    console.log('MORRISHINTTEST self=' + (this.hintMill ? 'PASS' : 'FAIL'));
     this.testing = false;
     this.reset();
     console.log('MORRISTEST self=' + (ok ? 'PASS' : 'FAIL'));

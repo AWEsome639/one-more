@@ -2281,7 +2281,8 @@ build() {
       .width(16).height(16)
       .borderRadius(8)
       .objectFit(ImageFit.Cover)
-      .margin({ left: 8 })
+      // ★ 2026-12-15（check_rtl ③）：单边 left → start，与 catBadge 同一处理
+      .margin({ start: LengthMetrics.vp(8) })
       .hitTestBehavior(HitTestMode.None)
   }
 

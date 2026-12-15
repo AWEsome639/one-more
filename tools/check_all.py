@@ -16,7 +16,7 @@ PY = sys.executable
 
 # 覆盖面（2026-12-15 在 main 的浅克隆上逐个实跑核对）：
 # 仓库里共 52 个 check_*.py（tools/ 下 51 个 + 工具/check_howto.py），
-# 本 GATES 接入 40 个，其余 12 个未接入，分两类：
+# 本 GATES 接入 44 个，其余 8 个未接入，分两类：
 #
 # A. 只报告、退出码不由检查结果决定（接进来只会得到假通过，先定退出码语义）：
 #   check_hardcoded_zh / check_howto_latin_terms / check_howto_untranslated /
@@ -26,9 +26,13 @@ PY = sys.executable
 #   且模块顶层 import PIL，缺 Pillow 时 ImportError 退出 1 —— 退出码看环境，不看结果）
 #
 # B. 有退出码但当前存量为红（实跑退出 1，抄清楚数字再修，别接进来自欺）：
-#   check_rtl（3 处）/ check_focusable（4 处，另有 2 处白名单放行）/
-#   check_reset_leak（1 处）/ check_hud_consistency（1 处）/
-#   check_state_from_text（3 处）/ check_i18n（字典缺项 58 条 + 2 类警告）
+#   check_focusable（4 处，另有 2 处白名单放行）/
+#   check_i18n（字典缺项 58 条 + 2 类警告）
+#
+# 2026-12-15 第二轮：check_rtl / check_reset_leak / check_hud_consistency /
+# check_state_from_text 四把原先存量是红的，定位并修完代码（state_from_text 余下
+# 1 处是仅写 console.log 的自检断言，已按白名单登记理由）实跑转绿，接入 GATES
+# （40 -> 44）。红着的时候不接线，转绿了才接。
 #
 # 退出码约定不统一：check_plural_forms / check_rtl / check_focusable /
 # check_reset_leak / check_dup_symbol / check_hud_consistency /
@@ -78,6 +82,10 @@ GATES = [
     ('主题色矩阵', ['tools/check_accent_matrix.py']),
     ('颜色墨色', ['tools/check_color_ink.py']),
     ('内容双语表', ['tools/check_content_tables.py']),
+    ('RTL 陷阱', ['tools/check_rtl.py']),
+    ('跨局残留', ['tools/check_reset_leak.py']),
+    ('HUD 一致', ['tools/check_hud_consistency.py']),
+    ('译文当状态', ['tools/check_state_from_text.py']),
 ]
 
 
