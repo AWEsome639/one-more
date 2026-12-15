@@ -523,6 +523,30 @@ export struct GFarkle {
     return sc > 0 ? sc : 0;
   }
 
+  /**
+   * 骰子边长（vp）：按 Bp.width 适配。
+   * 实际可用宽 = 屏宽 − 72vp（GameHost 外距 20×2 + Column 内距 16×2；onemore7 实测按钮行 [108..972]px = 288vp）。
+   * 宽屏：46 骰子 + 52 预览 + 6×6 间距 = 364vp（440vp 屏可用 368）✓
+   * 窄屏 360vp：39 骰子 + 40 预览 + 6×2 间距 = 286vp ≤ 288 ✓（RC425 用 42/40/6 仍溢出到屏幕右缘）
+   */
+  private dieSize(): number {
+    const avail: number = Bp.width - 72;
+    let wide: number = Math.floor((avail - 52 - 6 * Space.xs) / 6);
+    if (wide >= 46) { return 46; }
+    let d: number = Math.floor((avail - 40 - 6 * Space.xxs) / 6);
+    if (d > 42) { d = 42; }
+    if (d < 34) { d = 34; }
+    return d;
+  }
+
+  private dieGap(): number {
+    return this.dieSize() >= 46 ? Space.xs : Space.xxs;
+  }
+
+  private previewWidth(): number {
+    return this.dieSize() >= 46 ? 52 : 40;
+  }
+
   build() {
     Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
@@ -544,16 +568,16 @@ export struct GFarkle {
       Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(3)
         .textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
 
-      Row({ space: Space.xs }) {
+      Row({ space: this.dieGap() }) {
         ForEach(this.dieIdx(), (i: number) => {
           Text(String(this.dice[i])).fontSize(FontSize.xl).fontWeight(FontWeight.Bold)
             .fontColor(this.sel[i] ? '#FFFFFF' : this.theme.ink).textAlign(TextAlign.Center)
-            .width(46).height(46).borderRadius(Radius.md)
+            .width(this.dieSize()).height(this.dieSize()).borderRadius(Radius.md)
             .backgroundColor(this.sel[i] ? Palette.violet : Skin.surfaceBg(this.theme.surfaceAlt))
             .onClick(() => { this.toggleDie(i); })
         }, (i: number) => 'd' + String(i))
-        Text('+' + String(this.previewScore())).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
-          .fontColor(Palette.violet).width(52).textAlign(TextAlign.Center)
+        Text('+' + String(this.previewScore())).fontSize(this.dieSize() >= 46 ? FontSize.sm : FontSize.xs)
+          .fontWeight(FontWeight.Bold).fontColor(Palette.violet).width(this.previewWidth()).textAlign(TextAlign.Center)
       }
       .width('100%').justifyContent(FlexAlign.Center)
 
