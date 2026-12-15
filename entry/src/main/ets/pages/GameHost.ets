@@ -1513,6 +1513,18 @@ struct GameHost {
         }
         .width('100%')
         .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+        // ★ 电视/键盘：顶栏 4 个按钮用 focusIdx 0–4，这条新手提示行接 5，按 OK 去「第一步」
+        .focusable(Tv.on())
+        .border(Tv.focusBorder(this.focusIdx === 5))
+        .onFocus(() => { this.focusIdx = 5; })
+        .onBlur(() => { if (this.focusIdx === 5) { this.focusIdx = -1; } })
+        .onKeyEvent((e: KeyEvent) => {
+          if (!Tv.on()) { return; }
+          if (Tv.handleKey(e, () => {
+            this.showFirstTip = false;
+            router.pushUrl({ url: 'pages/GuidePage', params: { id: this.gameId } });
+          })) { e.stopPropagation(); }
+        })
         .onClick(() => {
           this.showFirstTip = false;
           router.pushUrl({ url: 'pages/GuidePage', params: { id: this.gameId } });

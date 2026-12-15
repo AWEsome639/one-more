@@ -197,6 +197,12 @@ struct LanLobby {
             Text(e).fontSize(FontSize.lg)
               .padding({ left: 10, right: 10, top: 4, bottom: 4 })
               .backgroundColor(this.theme().surfaceAlt).borderRadius(Radius.full)
+              .focusable(Tv.on())
+              .onFocus(() => { this.tvFocus = 'LL200-' + e; })
+              .onBlur(() => { if (this.tvFocus === 'LL200-' + e) { this.tvFocus = ''; } })
+              .outline(Tv.focusOutline(this.tvFocus === 'LL200-' + e, Radius.full))
+              // 回调参数用 k，别遮住 ForEach 的表情串 e
+              .onKeyEvent((k: KeyEvent) => { Tv.handleKey(k, () => { Haptics.tap(); Lan.send({ t: 'emote', d: e }); }); })
               .onClick(() => { Haptics.tap(); Lan.send({ t: 'emote', d: e }); })
           }, (e: string) => e)
         }

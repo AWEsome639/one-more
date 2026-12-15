@@ -16,7 +16,7 @@ PY = sys.executable
 
 # 覆盖面（2026-12-15 在 main 的浅克隆上逐个实跑核对）：
 # 仓库里共 52 个 check_*.py（tools/ 下 51 个 + 工具/check_howto.py），
-# 本 GATES 接入 44 个，其余 8 个未接入，分两类：
+# 本 GATES 接入 46 个，其余 6 个未接入，只剩 A 类（B 类「有退出码但存量红」已清零）：
 #
 # A. 只报告、退出码不由检查结果决定（接进来只会得到假通过，先定退出码语义）：
 #   check_hardcoded_zh / check_howto_latin_terms / check_howto_untranslated /
@@ -25,14 +25,18 @@ PY = sys.executable
 #   check_submission_assets（算出了 ok 却只 print 'ALL PASS'/'HAS FAIL'，进程仍 0；
 #   且模块顶层 import PIL，缺 Pillow 时 ImportError 退出 1 —— 退出码看环境，不看结果）
 #
-# B. 有退出码但当前存量为红（实跑退出 1，抄清楚数字再修，别接进来自欺）：
-#   check_focusable（4 处，另有 2 处白名单放行）/
-#   check_i18n（字典缺项 58 条 + 2 类警告）
-#
 # 2026-12-15 第二轮：check_rtl / check_reset_leak / check_hud_consistency /
 # check_state_from_text 四把原先存量是红的，定位并修完代码（state_from_text 余下
 # 1 处是仅写 console.log 的自检断言，已按白名单登记理由）实跑转绿，接入 GATES
 # （40 -> 44）。红着的时候不接线，转绿了才接。
+#
+# 2026-12-15 第三轮：原先 2 把红的定位修完，接入 GATES（44 -> 46）——
+#   check_focusable：4 处可点非交互组件补焦点三件套（SettingsTab 试一句 S696 /
+#     皮肤色块 S1217-<id>、GameHost 新手提示行接 focusIdx=5、LanLobby 表情 LL200-<emoji>）；
+#     白名单仍放行 2 处。
+#   check_i18n：I18n.ets 的 EXTRA 补齐 58 条缺项（共 70 个译文槽：ja 57 / ru 9 / fr 4，
+#     译名对齐 GameRegistry 的日文/俄文游戏名），573 条 × 9 语言无缺；
+#     余下「裸中文 12 处 / @Builder 传变量 1 处」是警告，不参与退出码。
 #
 # 退出码约定不统一：check_plural_forms / check_rtl / check_focusable /
 # check_reset_leak / check_dup_symbol / check_hud_consistency /
@@ -86,6 +90,8 @@ GATES = [
     ('跨局残留', ['tools/check_reset_leak.py']),
     ('HUD 一致', ['tools/check_hud_consistency.py']),
     ('译文当状态', ['tools/check_state_from_text.py']),
+    ('可点焦点', ['tools/check_focusable.py']),
+    ('多语言完整性', ['tools/check_i18n.py']),
 ]
 
 
@@ -94,8 +100,10 @@ def main() -> int:
     for name, argv in GATES:
         cmd = [PY] + [os.path.join(ROOT, a) for a in argv]
         try:
+            # 单项超时 300 s：check_i18n 要解析 GameI18n（5238 条 × 10 语言）并全仓扫裸中文，
+            # 本机实测 ~79 s（别的门禁大多 < 5 s）—— 120 s 余量太薄，换成 300 s。
             r = subprocess.run(cmd, cwd=ROOT, stdout=subprocess.PIPE,
-                               stderr=subprocess.STDOUT, timeout=120)
+                               stderr=subprocess.STDOUT, timeout=300)
             out = r.stdout.decode('utf-8', errors='replace')
         except Exception as e:  # 超时/启动失败
             failed.append((name, '异常：%s' % e))

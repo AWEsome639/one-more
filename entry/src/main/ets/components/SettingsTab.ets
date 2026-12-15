@@ -693,6 +693,11 @@ build() {
           .padding({ left: Space.sm, right: Space.sm, top: 4, bottom: 4 })
           .borderRadius(Radius.full)
           .backgroundColor(this.theme().surfaceAlt)
+          .focusable(Tv.on())
+          .onFocus(() => { this.tvFocus = 'S696'; })
+          .onBlur(() => { if (this.tvFocus === 'S696') { this.tvFocus = ''; } })
+          .outline(Tv.focusOutline(this.tvFocus === 'S696', Radius.full))
+          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { this.previewAi(); }); })
           .onClick(() => { this.previewAi(); })
       }
       .width('100%')
@@ -1214,6 +1219,16 @@ build() {
           }
           .width('31%')
           .padding({ top: Space.xs, bottom: Space.xs })
+          .focusable(Tv.on())
+          .onFocus(() => { this.tvFocus = 'S1217-' + d.id; })
+          .onBlur(() => { if (this.tvFocus === 'S1217-' + d.id) { this.tvFocus = ''; } })
+          .outline(Tv.focusOutline(this.tvFocus === 'S1217-' + d.id))
+          .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => {
+            Haptics.tap();
+            Skin.set(d.id);
+            ProgressStore.saveSkin(d.id);
+            this.renderRev = this.renderRev + 1;
+          }); })
           .onClick(() => {
             Haptics.tap();
             Skin.set(d.id);
