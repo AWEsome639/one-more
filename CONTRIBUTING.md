@@ -68,6 +68,23 @@ bash build.sh assembleHap                 # 构建
 
 5 个接入脚本都先过 `--self-test` 再实跑退出 0 才接线；在干净克隆上 `python3 tools/check_all.py` 输出 `GATES PASS 51/51`（150 秒）。
 
+**2026-12-15 第五轮：自查发现 `check_rtl` 的目录级白名单在静默放行**
+
+`check_rtl` 长期报「① 方向符号 0 处」，但 `DIR_WHITELIST` 里那条 `entry/src/main/ets/games/*.ets` 一直在放行——实测把这条删掉重跑，①立刻变成 **5 处**（`GContinuousPairedAssociate:418`、`GTidalFour:477/503`、`GWordAssociationRecall:408/418`）。放行明细原本只在 `--verbose` 分支打印，CI 跑的是默认模式，所以**「检查通过」和「检查没看」在日志里长得一样**。
+
+这轮没有把 glob 换成逐条 pin（`games/` 不镜像是 2026-11-08 确认的产品决策，逐条 pin 只会让下一个人重新粘回 glob），改的是它的不可见性：
+
+| 改动 | 效果 |
+|---|---|
+| 默认输出新增「豁免放行 N 处 / 白名单共 M 条」 | 放行规模进 CI 日志，不再需要 `--verbose` 才看得见 |
+| 新增 `EXPECTED_RELEASED = {'dir': 5, 'align': 0, 'edge': 2}` | 只减不增：放行数超额 → **退出 1** 并提示「改 start/end / isRTL 分支，或逐条写理由后再上调」；低于预算 → 提示回收空转名额 |
+| 自检 3 条 → 8 条 | 补「非白名单路径不放行」「`games/` 下箭头确被 glob 放行」「`components/` 下不被放行」「预算判定」。此前豁免匹配路径**零覆盖**：目录改名会让检查静默失效而日志全绿 |
+| 自检临时目录 `os.remove`+`os.rmdir` → `TemporaryDirectory` | 原写法处理不了嵌套目录 |
+
+负测过：把预算调成 `dir: 3` 时输出 `🔴 豁免放行 5 处 > 预算 3 处` 且退出 1；恢复后 `--self-test` 8/8、实扫 448 个 `.ets` 退出 0、`check_all.py` 仍 `GATES PASS 51/51`，CI run [#5171](https://github.com/AWEsome639/one-more/actions/runs/49440221288) success。
+
+**用 API 提交时两个接口的 base64 语义是相反的**（这轮踩过）：`PUT /contents/{path}` 的 `content` **要 base64**；而 `POST /git/blobs` 的 `content` 默认按 `encoding=utf-8` 当**原文**存——传 base64 进去，GitHub 就把 base64 字符串本身存成文件（`b11b851b` 的 CI #5170 因此 SyntaxError 报红，修正提交 `478f41b8` 加 `-f encoding=base64` 后 #5171 转绿，未改写历史）。对账最可靠的办法是比 blob sha：`git rev-parse origin/main:<path>` 应等于本地 `git hash-object <path>`；`wc -l` 异常小但字节数很大，基本就是无换行的编码文本。
+
 **CI 与本地门禁的分工**：`.github/workflows/ci.yml` 的 `Code Structure Check` 现在跑 4 项仓库结构检查（JSON 语法、`.ets` 非空、LOC 统计、签名口令扫描）+ `tools/check_ci_whitelist.py` 白名单自校验 + **`tools/check_all.py` 的 51 项文本门禁**。2026-12-15 起在 `ubuntu-latest` 上实跑通过：接线时跑出 `GATES PASS 40/40`（run [#5157](https://github.com/AWEsome639/one-more/actions/runs/49428371866)），第二轮把 4 把修绿的门禁接进来后为 `GATES PASS 44/44`（run [#5161](https://github.com/AWEsome639/one-more/actions/runs/49430269672)），第三轮两把接完为 `GATES PASS 46/46`（run [#5163](https://github.com/AWEsome639/one-more/actions/runs/49432976935)），第四轮 5 个只报告脚本接完为 `GATES PASS 51/51`（run [#5165](https://github.com/AWEsome639/one-more/actions/runs/49436089031)，text gates 一步 76 秒）。这些检查要么读 `entry/`、`docs/` 等仓库内文件，要么是自包含的矩阵/表检查，干净克隆就能跑——此前「这些脚本读本机 DevEco 工作区、放不上 runner」的判断对它们不成立。
 
 **仍不在 CI 里的是需要真机与工具链的部分**：`tools/verify_*.sh` 共 7 个脚本仍写着本机 `hdc` 路径（如 `verify_all.sh` 里 `$HOME/Library/Huawei/command-line-tools/...` 与 `/Users/.../One More/...`），PR [#42](https://github.com/AWEsome639/one-more/pull/42) 只清理了 22 个 `tools/*.py` 的仓库内路径。所以**构建、装机、真机验收仍以本地为准**；文本门禁这条线，CI 与本地现在是同一套。
@@ -116,9 +133,9 @@ python3 tools/build_writing_index.py            # 从实时 issue 标题重生�
 python3 tools/build_writing_index.py --check    # 只校验，不写文件；漂移则退出 1
 ```
 
-脚本只用标准库 + `gh` CLI，从 `one-more`、`data-science-competitions`、`shihai-nfl-figs` 的实时 issue 标题生成页面，只收 open 且带 `[` 前缀的笔记 issue（网关重试产生的重复 #25 已关闭，以 #21 为准）。`--check` 校验三件事：页面与实时标题逐字节一致；每篇笔记的 `notes:*` label 与所属系列一致；`index.html`（「N notes across 8 series」「Browse all N notes」）和 Profile README（「一共 **N 篇**」）里手写的篇数与实际篇数一致。个人站的 `.github/workflows/check-writing-index.yml` 在 push（改到 `writing.html` / `index.html` / `tools/**`）与每周一都会跑 `--check`，漂移会红。
+脚本只用标准库 + `gh` CLI，从 `one-more`、`data-science-competitions`、`shihai-nfl-figs` 的实时 issue 标题生成页面，只收 open 且带 `[` 前缀的笔记 issue（网关重试产生的重复 #25 已关闭，以 #21 为准）。`--check` 校验四件事：页面与实时标题逐字节一致；每篇笔记的 `notes:*` label 与所属系列一致；`index.html`（「N notes across 8 series」「Browse all N notes」）和 Profile README（「一共 **N 篇**」）里手写的篇数与实际篇数一致；每个 `notes:*` label 描述尾部的 `(N)` 与该系列条目数一致（这是体系里最后一个手写数字，2026-12-15 纳入校验，负测把 `notes:readme` 改成 `(9)` 时会报 `says 9, index has 3` 并退出 1）。个人站的 `.github/workflows/check-writing-index.yml` 在 push（改到 `writing.html` / `index.html` / `tools/**`）与每周一都会跑 `--check`，漂移会红。
 
-**新增笔记后要做三件事**：发 issue 并打上对应系列的 `notes:*` label；把编号加进 `tools/build_writing_index.py` 里该系列的清单；重跑索引脚本，并同步 `index.html` 与 Profile README 里手写的篇数。漏掉任何一步 `--check` 都会红——第 61 篇（#41）当时就漏了最后一步，才补上这项计数校验；第 62 篇（#43）与第 63 篇（#44）按这三步走完，个人站门禁三行 OK。
+**新增笔记后要做的事**：发 issue 并打上对应系列的 `notes:*` label；把编号加进 `tools/build_writing_index.py` 里该系列的清单；如果该系列 label 描述尾部的 `(N)` 因此变了，一并改掉；重跑索引脚本，并同步 `index.html` 与 Profile README 里手写的篇数。漏掉任何一步 `--check` 都会红——第 61 篇（#41）当时就漏了篇数同步，才补上计数校验；第 62–66 篇（#43–#47）按这几步走完，个人站门禁四项 OK。
 
 ---
 
