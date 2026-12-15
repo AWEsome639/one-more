@@ -176,6 +176,7 @@ export struct GCrazyEights {
       return;
     }
     this.rngState = seed >>> 0;
+    LanMatch.setTurn(Side.HOST); // 重发种子视为回到房主先手
     const deck: number[] = [];
     for (let i = 0; i < 52; i++) { deck.push(i); }
     const sh: number[] = this.shuffled(deck);
@@ -281,10 +282,10 @@ export struct GCrazyEights {
     Haptics.tap();
     this.msg = TG('你出了') + ' ' + this.label(card);
     this.tickN++;
-    if (LanMatch.isActive() && this.handP.length === 0) {
-      // 联机：最后一张（哪怕是 8）也要送出这一步，对方才会收尾
+    if (LanMatch.isActive() && this.handP.length === 0 && !this.isEight(card)) {
+      // 联机：最后一张是普通牌 ⇒ 立即送出并胜；若最后一张是 8，走下方选花色流程后再带真实花色发出
       if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
-      LanMatch.record(this.isEight(card) ? ('p' + String(card) + '-0') : ('p' + String(card)));
+      LanMatch.record('p' + String(card));
       this.finish(true);
       return;
     }
@@ -566,12 +567,12 @@ export struct GCrazyEights {
   // ───────── 界面 ─────────
 
   private cardBg(card: number): string {
-    if (this.turn === 0 && !this.over && !this.choosing && this.playable(card)) { return Palette.violet; }
+    if (this.isMyTurn() && !this.choosing && this.playable(card)) { return Palette.violet; }
     return Skin.surfaceBg(this.theme.surfaceAlt);
   }
 
   private cardFg(card: number): string {
-    if (this.turn === 0 && !this.over && !this.choosing && this.playable(card)) { return '#FFFFFF'; }
+    if (this.isMyTurn() && !this.choosing && this.playable(card)) { return '#FFFFFF'; }
     return this.isRed(card) ? '#D64545' : this.theme.ink;
   }
 
@@ -598,14 +599,14 @@ export struct GCrazyEights {
         Column({ space: Space.xs }) {
           Button(TG('摸牌')).fontSize(FontSize.sm)
             .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(38).width(140)
-            .enabled(this.turn === 0 && !this.over && !this.choosing)
+            .enabled(this.isMyTurn() && !this.choosing)
             .onClick(() => { this.drawHuman(); })
           Button(TG('提示')).fontSize(FontSize.sm)
             .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(34).width(140)
             .onClick(() => { Haptics.tap(); this.hint(); })
           Button(TG('重开')).fontSize(FontSize.sm)
             .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(34).width(140)
-            .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { LanMatch.requestRestart(); } this.reset(); })
+            .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { if (LanMatch.mySide() === Side.HOST) { LanMatch.beginSetup(Date.now() % 900000 + 1000); } LanMatch.requestRestart(); } this.reset(); })
         }
       }
       .width('100%').justifyContent(FlexAlign.Center)

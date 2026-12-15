@@ -50,6 +50,8 @@ export struct GGoFish {
   private rngState: number = 0;
   /** 联机：本回合已做的问牌（a<点数>），换手时打包成一条消息发出 */
   private lanAsks: string[] = [];
+  /** 联机：本回合开局因手空先摸了 1 张（消息加 d 前缀，供对方镜像） */
+  private lanStartDrew: boolean = false;
 
   aboutToAppear(): void {
     LanRace.noteStart();
@@ -235,6 +237,7 @@ export struct GGoFish {
     this.handA = [];
     this.stock = [];
     this.lanAsks = [];
+    this.lanStartDrew = false;
     if (seed <= 0) {
       this.rngState = 0;
       this.msg = meIdx === 0 ? TG('轮到你了：点一张手里的牌，问对手有没有同点数的牌') : TG('轮到对手');
@@ -242,6 +245,7 @@ export struct GGoFish {
       return;
     }
     this.rngState = seed >>> 0;
+    LanMatch.setTurn(Side.HOST); // 重发种子视为回到房主先手
     const deck: number[] = [];
     for (let i = 0; i < 52; i++) { deck.push(i); }
     const sh: number[] = this.shuffled(deck);
@@ -259,8 +263,9 @@ export struct GGoFish {
   private sendLanTurn(ending: boolean): void {
     if (!LanMatch.isActive()) { return; }
     if (!LanMatch.myTurn()) { return; }
-    const mv: string = 't' + this.lanAsks.join(',') + (ending ? '!' : '');
+    const mv: string = (this.lanStartDrew ? 'd' : '') + 't' + this.lanAsks.join(',') + (ending ? '!' : '');
     this.lanAsks = [];
+    this.lanStartDrew = false;
     console.info('GFNET send=' + mv);
     LanMatch.record(mv);
   }
@@ -272,6 +277,7 @@ export struct GGoFish {
     if (this.handP.length === 0) {
       if (this.stock.length > 0) {
         const c: number = this.drawCard(0);
+        this.lanStartDrew = true; // 让对方镜像这一次开局摸牌（否则两端牌堆错位）
         this.normalizeP();
         this.msg = TG('你摸到') + ' ' + this.label(c) + TG('，现在轮到你了');
       } else {
@@ -353,8 +359,15 @@ export struct GGoFish {
   private applyRemote(d: string): void {
     console.info('GFNET recv=' + d);
     if (this.over || !LanMatch.isActive()) { return; }
-    if (!d.startsWith('t')) { return; }
-    let body: string = d.substring(1);
+    let msg: string = d;
+    if (msg.startsWith('d')) {
+      // 对方回合开局空手摸的那 1 张：先镜像摸入对方手牌 handA，再回放问牌
+      msg = msg.substring(1);
+      const c0: number = this.drawCard(1);
+      if (c0 >= 0) { this.normalizeA(); }
+    }
+    if (!msg.startsWith('t')) { return; }
+    let body: string = msg.substring(1);
     let ending: boolean = false;
     if (body.length > 0 && body.charAt(body.length - 1) === '!') {
       ending = true;
@@ -631,12 +644,12 @@ export struct GGoFish {
   // ───────── 界面 ─────────
 
   private cardBg(card: number): string {
-    if (this.turn === 0 && !this.over) { return Palette.violet; }
+    if (this.isMyTurn()) { return Palette.violet; }
     return Skin.surfaceBg(this.theme.surfaceAlt);
   }
 
   private cardFg(card: number): string {
-    if (this.turn === 0 && !this.over) { return '#FFFFFF'; }
+    if (this.isMyTurn()) { return '#FFFFFF'; }
     return this.isRed(card) ? '#D64545' : this.theme.ink;
   }
 
@@ -665,11 +678,11 @@ export struct GGoFish {
       Row({ space: Space.sm }) {
         Button(TG('提示')).fontSize(FontSize.sm)
           .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(38).width(160)
-          .enabled(this.turn === 0 && !this.over)
+          .enabled(this.isMyTurn())
           .onClick(() => { Haptics.tap(); this.hint(); })
         Button(TG('重开')).fontSize(FontSize.sm)
           .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(38).width(160)
-          .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { LanMatch.requestRestart(); } this.reset(); })
+          .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { if (LanMatch.mySide() === Side.HOST) { LanMatch.beginSetup(Date.now() % 900000 + 1000); } LanMatch.requestRestart(); } this.reset(); })
       }
       .width('100%').justifyContent(FlexAlign.Center)
 

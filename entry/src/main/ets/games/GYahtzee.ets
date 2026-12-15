@@ -639,7 +639,7 @@ export struct GYahtzee {
   // ───────── 界面 ─────────
 
   private rowActive(cat: number): boolean {
-    return this.turn === 0 && !this.over && this.pScore[cat] < 0 && this.rollsLeft < 3;
+    return this.isMyTurn() && this.pScore[cat] < 0 && this.rollsLeft < 3;
   }
 
   private rowColor(cat: number): string {
@@ -687,16 +687,16 @@ export struct GYahtzee {
         ForEach(DICE_IDX, (i: number) => {
           Text(String(this.dice[i]))
             .fontSize(FontSize.xl).fontWeight(FontWeight.Bold)
-            .fontColor(this.turn === 0 && this.keep[i] ? '#FFFFFF' : this.theme.ink)
+            .fontColor(this.isMyTurn() && this.keep[i] ? '#FFFFFF' : this.theme.ink)
             .textAlign(TextAlign.Center)
             .width(48).height(48)
             .borderRadius(Radius.md)
-            .backgroundColor(this.turn === 0 && this.keep[i] ? Palette.violet : Skin.surfaceBg(this.theme.surfaceAlt))
+            .backgroundColor(this.isMyTurn() && this.keep[i] ? Palette.violet : Skin.surfaceBg(this.theme.surfaceAlt))
             .onClick(() => { this.toggleKeep(i); })
         }, (i: number) => 'd' + String(i))
         Button(TG('掷骰')).fontSize(FontSize.sm)
           .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(40)
-          .enabled(this.turn === 0 && !this.over && this.rollsLeft > 0)
+          .enabled(this.isMyTurn() && this.rollsLeft > 0)
           .onClick(() => { Haptics.tap(); this.rollDice(); })
       }
       .width('100%')

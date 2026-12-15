@@ -197,6 +197,7 @@ export struct GOldMaid {
       return;
     }
     this.rngState = seed >>> 0;
+    LanMatch.setTurn(Side.HOST); // 重发种子视为回到房主先手
     const deck: number[] = [];
     for (let i = 0; i <= 52; i++) { deck.push(i); }
     const sh: number[] = this.shuffled(deck);
@@ -211,10 +212,11 @@ export struct GOldMaid {
   }
 
   /** 联机：把本回合已抽的下标序列发给对方（ending=true 表示本局终局） */
-  private sendLanTurn(ending: boolean): void {
+  private sendLanTurn(ending: boolean, winner: number = -1): void {
     if (!LanMatch.isActive()) { return; }
     if (!LanMatch.myTurn()) { return; }
-    const mv: string = 't' + this.lanIdx.join(',') + (ending ? '!' : '');
+    // 终局包带胜者座位：!0 或 !1（双方同时手空时接收方不能靠本地推断）
+    const mv: string = 't' + this.lanIdx.join(',') + (ending ? ('!' + String(winner)) : '');
     this.lanIdx = [];
     console.info('OMNET send=' + mv);
     LanMatch.record(mv);
@@ -241,9 +243,13 @@ export struct GOldMaid {
     if (!d.startsWith('t')) { return; }
     let body: string = d.substring(1);
     let ending: boolean = false;
-    if (body.length > 0 && body.charAt(body.length - 1) === '!') {
+    let winner: number = -1;
+    const bang: number = body.indexOf('!');
+    if (bang >= 0) {
       ending = true;
-      body = body.substring(0, body.length - 1);
+      const w: string = body.substring(bang + 1);
+      if (w.length > 0) { winner = Number.parseInt(w, 10); }
+      body = body.substring(0, bang);
     }
     if (body.length > 0) {
       const parts: string[] = body.split(',');
@@ -256,7 +262,8 @@ export struct GOldMaid {
     Haptics.tap();
     this.tickN++;
     if (ending) {
-      if (this.handP.length === 0) { this.finish(true); } else { this.finish(false); }
+      if (winner >= 0) { this.finish(winner === this.myTurnIndex()); }
+      else if (this.handP.length === 0) { this.finish(true); } else { this.finish(false); }
       return;
     }
     this.turn = this.myTurnIndex();
@@ -289,9 +296,9 @@ export struct GOldMaid {
       Haptics.tap();
       this.tickN++;
       if (LanMatch.isActive()) { this.lanIdx.push(index); }
-      if (this.handP.length === 0) { this.sendLanTurn(true); this.finish(true); return; }
+      if (this.handP.length === 0) { this.sendLanTurn(true, this.myTurnIndex()); this.finish(true); return; }
       // RC411 整局抓出的边界：我把对手最后一张抽走了（对手手牌先空）⇒ 对手先出完，对手胜（不再继续抽）
-      if (this.handA.length === 0) { this.sendLanTurn(true); this.finish(false); return; }
+      if (this.handA.length === 0) { this.sendLanTurn(true, 1 - this.myTurnIndex()); this.finish(false); return; }
       return; // 成对打出后继续抽
     }
     if (LanMatch.isActive()) {
@@ -299,7 +306,7 @@ export struct GOldMaid {
       this.msg = TG('抽到') + ' ' + this.label(card) + '，' + TG('轮到对手');
       Haptics.tap();
       this.tickN++;
-      if (this.handA.length === 0) { this.sendLanTurn(true); this.finish(false); return; }
+      if (this.handA.length === 0) { this.sendLanTurn(true, 1 - this.myTurnIndex()); this.finish(false); return; }
       this.sendLanTurn(false);
       this.turn = 1 - this.myTurnIndex();
       this.tickN++;
@@ -498,11 +505,11 @@ export struct GOldMaid {
       Row({ space: Space.sm }) {
         Button(TG('提示')).fontSize(FontSize.sm)
           .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(38).width(160)
-          .enabled(this.turn === 0 && !this.over)
+          .enabled(this.isMyTurn())
           .onClick(() => { Haptics.tap(); this.hint(); })
         Button(TG('重开')).fontSize(FontSize.sm)
           .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(38).width(160)
-          .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { LanMatch.requestRestart(); } this.reset(); })
+          .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { if (LanMatch.mySide() === Side.HOST) { LanMatch.beginSetup(Date.now() % 900000 + 1000); } LanMatch.requestRestart(); } this.reset(); })
       }
       .width('100%').justifyContent(FlexAlign.Center)
 
