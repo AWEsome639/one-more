@@ -24615,6 +24615,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gdy jest twoja tura i nie masz kart, najpierw dobierz 1. Jeśli stos też jest pusty, gra się kończy. Wygrywa ten, kto ma więcej książek (cztery takie same); remis przy równej liczbie.',
     ],
   },
+  'old_maid': {
+    zh: [
+      '53 张牌（52 张标准牌 + 1 张小丑 🃏），玩家起手 27 张、电脑 26 张；发牌后先自动打出手里所有同点数的对子（不管花色）',
+      '轮到你时点对手的一张背面牌抽走：抽到的牌若与手里某张同点数，就立刻成对打出并继续抽；不成对则轮到对手',
+      '先把手牌出完的人获胜（对方最后剩下的那张就是小丑「乌龟」）',
+    ],
+    en: [
+      '53 cards (52 standard + 1 joker 🃏); the player starts with 27, the computer with 26; after dealing, all same-rank pairs in hand are automatically discarded (regardless of suit).',
+      'On your turn, tap one of the opponent\'s face-down cards to draw it: if it matches a card in your hand by rank, discard the pair immediately and draw again; if not, your turn ends.',
+      'The first to empty their hand wins (the opponent\'s last remaining card is the joker \'turtle\').',
+    ],
+    ko: [
+      '카드 53장(표준 52장 + 조커 1장 🃏), 플레이어는 27장, 컴퓨터는 26장으로 시작; 배분 후 같은 숫자의 모든 페어(무늬 무관)는 자동으로 버려집니다.',
+      '당신 차례에 상대의 뒷면 카드 한 장을 탭해 가져옵니다: 가져온 카드가 손에 있는 카드와 같은 숫자면 즉시 페어로 버리고 다시 가져옵니다; 아니면 차례가 넘어갑니다.',
+      '손을 먼저 비우는 사람이 승리합니다 (상대가 마지막에 남긴 카드가 조커 \'거북이\'입니다).',
+    ],
+    es: [
+      '53 cartas (52 estándar + 1 comodín 🃏); el jugador empieza con 27, la computadora con 26; tras repartir, todos los pares del mismo valor en la mano se descartan automáticamente (sin importar el palo).',
+      'En tu turno, toca una carta boca abajo del oponente para robarla: si coincide en valor con una de tu mano, descarta el par inmediatamente y roba de nuevo; si no, pasa el turno.',
+      'El primero en vaciar su mano gana (la última carta que quede al oponente es el comodín \'tortuga\').',
+    ],
+    fr: [
+      '53 cartes (52 standard + 1 joker 🃏) ; le joueur commence avec 27, l\'ordinateur avec 26 ; après la distribution, toutes les paires de même valeur dans la main sont automatiquement défaussées (peu importe la couleur).',
+      'À ton tour, touche une carte face cachée de l\'adversaire pour la piocher : si elle correspond en valeur à une carte de ta main, défausse la paire immédiatement et pioche à nouveau ; sinon, c\'est au tour de l\'adversaire.',
+      'Le premier à vider sa main gagne (la dernière carte restante de l\'adversaire est le joker « tortue »).',
+    ],
+    de: [
+      '53 Karten (52 Standard + 1 Joker 🃏); der Spieler startet mit 27, der Computer mit 26; nach dem Austeilen werden alle Paare gleichen Werts in der Hand automatisch abgelegt (unabhängig von der Farbe).',
+      'An deinem Zug tippe eine verdeckte Karte des Gegners an, um sie zu ziehen: Passt sie im Wert zu einer Karte in deiner Hand, legst du das Paar sofort ab und ziehst erneut; wenn nicht, ist der Gegner am Zug.',
+      'Wer zuerst seine Hand leert, gewinnt (die letzte verbleibende Karte des Gegners ist der Joker „Schildkröte“).',
+    ],
+    pt: [
+      '53 cartas (52 padrão + 1 curinga 🃏); o jogador começa com 27, o computador com 26; após a distribuição, todos os pares de mesmo valor na mão são descartados automaticamente (independente do naipe).',
+      'Na sua vez, toque em uma carta virada para baixo do oponente para comprá-la: se ela corresponder em valor a uma carta da sua mão, descarte o par imediatamente e compre novamente; se não, passa a vez.',
+      'O primeiro a esvaziar a mão vence (a última carta restante do oponente é o curinga \'tartaruga\').',
+    ],
+    it: [
+      '53 carte (52 standard + 1 jolly 🃏); il giocatore inizia con 27, il computer con 26; dopo la distribuzione, tutte le coppie dello stesso valore in mano vengono scartate automaticamente (indipendentemente dal seme).',
+      'Al tuo turno, tocca una carta coperta dell\'avversario per pescarla: se corrisponde in valore a una carta nella tua mano, scarta subito la coppia e pesca di nuovo; altrimenti passa il turno.',
+      'Il primo a svuotare la mano vince (l\'ultima carta rimasta all\'avversario è il jolly \'tartaruga\').',
+    ],
+    ar: [
+      '53 بطاقة (52 قياسية + 1 جوكر 🃏)؛ يبدأ اللاعب بـ 27 والكمبيوتر بـ 26؛ بعد التوزيع، تُلقى تلقائيًا جميع الأزواج المتساوية القيمة في اليد (بغض النظر عن النوع).',
+      'في دورك، اضغط على بطاقة مقلوبة للخصم لسحبها: إذا طابقت قيمة بطاقة في يدك، ألقِ الزوج فورًا واسحب مرة أخرى؛ وإلا ينتقل الدور للخصم.',
+      'أول من يفرغ يده يفوز (آخر بطاقة متبقية للخصم هي الجوكر «السلحفاة»).',
+    ],
+    tr: [
+      '53 kart (52 standart + 1 joker 🃏); oyuncu 27, bilgisayar 26 ile başlar; dağıtımdan sonra eldeki aynı değerdeki tüm çiftler (sembol fark etmeksizin) otomatik atılır.',
+      'Sıran geldiğinde rakibin kapalı kartlarından birine dokunup çek: çektiğin kart elindeki bir kartla aynı değerdeyse hemen çifti at ve tekrar çek; değilse sıra rakibe geçer.',
+      'Eldeki kartları ilk bitiren kazanır (rakibin son kalan kartı joker \'kaplumbağa\'dır).',
+    ],
+    nl: [
+      '53 kaarten (52 standaard + 1 joker 🃏); de speler begint met 27, de computer met 26; na het delen worden alle paren van gelijke waarde in de hand automatisch afgelegd (ongeacht de kleur).',
+      'Aan jouw beurt tik je een gedekte kaart van de tegenstander aan om te trekken: als deze qua waarde overeenkomt met een kaart in je hand, leg je het paar direct af en trek je opnieuw; zo niet, dan is de tegenstander aan de beurt.',
+      'Wie als eerste zijn hand leeg heeft, wint (de laatste overgebleven kaart van de tegenstander is de joker \'schildpad\').',
+    ],
+    pl: [
+      '53 karty (52 standardowe + 1 joker 🃏); gracz zaczyna z 27, komputer z 26; po rozdaniu wszystkie pary o tej samej wartości w ręce są automatycznie odrzucane (niezależnie od koloru).',
+      'W swojej turze dotknij zakrytej karty przeciwnika, aby ją dobrać: jeśli pasuje wartością do karty w twojej ręce, natychmiast odrzuć parę i dobieraj ponownie; jeśli nie, tura przechodzi na przeciwnika.',
+      'Pierwszy, który opróżni rękę, wygrywa (ostatnia pozostała karta przeciwnika to joker „żółw”).',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

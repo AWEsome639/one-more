@@ -465,6 +465,7 @@ export const GAMES: GameMeta[] = [
   { id: 'yahtzee', name: '快艇骰子', tagline: '掷五颗骰，填十三格', category: GameCategory.CLASSIC, icon: '🎲', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['dice', 'party', 'classic', 'math', '2p', 'ai', 'chance', 'tap'], enName: 'Yahtzee', enTagline: 'Roll five dice, fill thirteen rows' },
   { id: 'crazy_eights', name: '变色出牌', tagline: '同花色或同点数接牌，8 是万能牌', category: GameCategory.CLASSIC, icon: '🃏', color: Palette.orange, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['cards', 'classic', '2p', 'ai', 'matching', 'wild', 'turn', 'tap'], enName: 'Crazy Eights', enTagline: 'Match suit or rank; 8s are wild' },
   { id: 'go_fish', name: '钓鱼', tagline: '问对手要牌，凑齐四张成书', category: GameCategory.CLASSIC, icon: '🐟', color: Palette.emerald, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['cards', 'classic', '2p', 'ai', 'memory', 'matching', 'party', 'tap'], enName: 'Go Fish', enTagline: 'Ask for ranks and collect books of four' },
+  { id: 'old_maid', name: '抽乌龟', tagline: '打掉对子，最后攥着小丑的人输', category: GameCategory.CLASSIC, icon: '🐢', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 16, tags: ['cards', 'party', 'classic', '2p', 'ai', 'luck', 'matching', 'tap'], enName: 'Old Maid', enTagline: 'Discard pairs; whoever is stuck with the joker loses' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */
