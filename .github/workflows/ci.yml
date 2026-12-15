@@ -72,3 +72,13 @@ jobs:
           # "main branch failed" mail storm when DevEco rotates the ciphertext prefix.
           python3 tools/check_ci_whitelist.py
           echo "::endgroup::"
+
+      - name: Run text gates (tools/check_all.py)
+        run: |
+          echo "::group::Text gates"
+          # 40 项纯标准库静态门禁，只读仓库内文件；2026-12-15 在干净浅克隆上
+          # 实测 40/40 通过（约 25 s），不依赖本机 DevEco 工作区或模拟器。
+          # 之前 CI 只做 4 项结构检查 + 白名单自校验，这 40 项只在本地跑，
+          # 于是「CI 绿」不等于「文本门禁过」；这一步把它补上。
+          PYTHONIOENCODING=utf-8 python3 tools/check_all.py
+          echo "::endgroup::"
