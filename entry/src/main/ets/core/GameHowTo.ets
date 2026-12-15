@@ -24367,6 +24367,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Jeśli w swojej turze nie masz żadnego pionowego domina do położenia, przegrywasz (bez remisów); jeśli komputer nie ma poziomego domina do położenia, wygrywasz.',
     ],
   },
+  'chomp': {
+    zh: [
+      '8×8 方块巧克力，左上角那一块是毒方块；你先手，轮流吃普通方块',
+      '每次点一块未吃掉的方块：它本身、它右边同一行的所有块、以及它下方列不早于它的所有块都会被一起吃掉（剩下的形状始终贴着左上角）',
+      '谁吃到毒方块谁输；当轮到某人只剩毒方块可吃时，他就输了',
+    ],
+    en: [
+      'An 8×8 square chocolate, the top-left piece is poisoned; you move first, taking turns eating normal pieces.',
+      'Each turn, click an uneaten piece: it, all pieces to its right in the same row, and all pieces below it in columns not earlier than it are eaten together (the remaining shape always stays flush with the top-left corner).',
+      'Whoever eats the poisoned piece loses; when it\'s your turn and only the poisoned piece remains, you lose.',
+    ],
+    ko: [
+      '8×8 정사각형 초콜릿, 왼쪽 위 조각이 독 조각입니다; 당신이 선공이며, 번갈아가며 일반 조각을 먹습니다.',
+      '매 턴 먹지 않은 조각을 클릭합니다: 그 조각, 같은 행의 오른쪽 모든 조각, 그리고 그 아래 열 중 그 조각보다 앞서지 않는 모든 조각이 함께 먹힙니다 (남은 모양은 항상 왼쪽 위에 붙어 있습니다).',
+      '독 조각을 먹는 사람이 집니다; 차례에 독 조각만 남았을 때, 그 사람이 집니다.',
+    ],
+    es: [
+      'Un chocolate cuadrado de 8×8, el trozo superior izquierdo es venenoso; tú empiezas, comiendo trozos normales por turnos.',
+      'Cada turno, haz clic en un trozo sin comer: él, todos los trozos a su derecha en la misma fila, y todos los trozos debajo de él en columnas no anteriores a la suya se comen juntos (la forma restante siempre queda pegada a la esquina superior izquierda).',
+      'Quien coma el trozo venenoso pierde; cuando en tu turno solo quede el trozo venenoso, pierdes.',
+    ],
+    fr: [
+      'Un chocolat carré de 8×8, le morceau en haut à gauche est empoisonné ; vous commencez, en mangeant les morceaux normaux à tour de rôle.',
+      'À chaque tour, cliquez sur un morceau non mangé : lui, tous les morceaux à sa droite sur la même ligne, et tous les morceaux en dessous dans des colonnes pas plus à gauche que la sienne sont mangés ensemble (la forme restante reste toujours collée au coin supérieur gauche).',
+      'Celui qui mange le morceau empoisonné perd ; quand c\'est votre tour et qu\'il ne reste que le morceau empoisonné, vous perdez.',
+    ],
+    de: [
+      'Ein 8×8 quadratischer Schokoriegel, das Stück oben links ist vergiftet; du beginnst und esst abwechselnd normale Stücke.',
+      'Jeder Zug: Klicke ein ungegessenes Stück an: Es selbst, alle Stücke rechts davon in derselben Reihe und alle Stücke darunter in Spalten, die nicht weiter links liegen als seine, werden zusammen gegessen (die verbleibende Form bleibt immer an der oberen linken Ecke kleben).',
+      'Wer das vergiftete Stück isst, verliert; wenn du an der Reihe bist und nur noch das vergiftete Stück übrig ist, verlierst du.',
+    ],
+    pt: [
+      'Um chocolate quadrado 8×8, o pedaço no canto superior esquerdo é venenoso; você começa, comendo pedaços normais em turnos.',
+      'A cada turno, clique em um pedaço não comido: ele, todos os pedaços à direita na mesma linha, e todos os pedaços abaixo dele em colunas não anteriores à dele são comidos juntos (a forma restante sempre fica colada ao canto superior esquerdo).',
+      'Quem comer o pedaço venenoso perde; quando for sua vez e só restar o pedaço venenoso, você perde.',
+    ],
+    it: [
+      'Un cioccolato quadrato 8×8, il pezzo in alto a sinistra è avvelenato; tu inizi, mangiando i pezzi normali a turni.',
+      'A ogni turno, clicca su un pezzo non mangiato: esso, tutti i pezzi alla sua destra nella stessa riga, e tutti i pezzi sotto di esso in colonne non più a sinistra della sua vengono mangiati insieme (la forma rimanente resta sempre attaccata all\'angolo in alto a sinistra).',
+      'Chi mangia il pezzo avvelenato perde; quando tocca a te e resta solo il pezzo avvelenato, perdi.',
+    ],
+    ar: [
+      'شوكولاتة مربعة 8×8، القطعة في الزاوية اليسرى العليا سامة؛ تبدأ أنت، وتتناوبان على أكل القطع العادية.',
+      'في كل دور، انقر على قطعة غير مأكولة: هي نفسها، وكل القطع على يمينها في نفس الصف، وكل القطع تحتها في أعمدة ليست أبعد يسارًا من عمودها تُؤكل معًا (الشكل المتبقي يبقى دائمًا ملاصقًا للزاوية اليسرى العليا).',
+      'من يأكل القطعة السامة يخسر؛ عندما يحين دورك ولا يتبقى سوى القطعة السامة، تخسر.',
+    ],
+    tr: [
+      '8×8 kare çikolata, sol üst köşedeki parça zehirli; sen başlarsın, sırayla normal parçaları yersiniz.',
+      'Her hamlede, yenmemiş bir parçaya tıkla: o parça, aynı satırdaki sağındaki tüm parçalar ve altındaki sütunlarda onun sütunundan daha solda olmayan tüm parçalar birlikte yenir (kalan şekil her zaman sol üst köşeye yapışık kalır).',
+      'Zehirli parçayı yiyen kaybeder; sıra sende olduğunda ve sadece zehirli parça kaldığında, kaybedersin.',
+    ],
+    nl: [
+      'Een 8×8 vierkante chocolade, het stukje linksboven is vergiftigd; jij begint, om de beurt normale stukjes etend.',
+      'Elke beurt, klik op een niet gegeten stukje: het zelf, alle stukjes rechts ervan in dezelfde rij, en alle stukjes eronder in kolommen die niet linkser zijn dan de zijne worden samen gegeten (de overgebleven vorm blijft altijd tegen de linkerbovenhoek aan).',
+      'Wie het vergiftigde stukje eet, verliest; wanneer jij aan de beurt bent en alleen het vergiftigde stukje over is, verlies je.',
+    ],
+    pl: [
+      'Kwadratowa czekolada 8×8, kawałek w lewym górnym rogu jest zatruty; zaczynasz ty, jedząc na zmianę zwykłe kawałki.',
+      'W każdej turze kliknij niezjedzony kawałek: on sam, wszystkie kawałki na prawo od niego w tym samym rzędzie oraz wszystkie kawałki pod nim w kolumnach nie wcześniejszych niż jego są zjadane razem (pozostały kształt zawsze przylega do lewego górnego rogu).',
+      'Kto zje zatruty kawałek, przegrywa; gdy jest twoja tura i został tylko zatruty kawałek, przegrywasz.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

@@ -461,6 +461,7 @@ export const GAMES: GameMeta[] = [
   { id: 'kalah', name: '卡拉哈', tagline: '播种、连走、对面收成', category: GameCategory.BOARD, icon: '🔵', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['board', 'strategy', 'math', '2p', 'ai', 'classic', 'turn', 'tap'], enName: 'Kalah', enTagline: 'Sow stones, capture across the board' },
   { id: 'abalone', name: '阿巴龙', tagline: '六角棋盘上推挤对手的弹珠', category: GameCategory.BOARD, icon: '⚫', color: Palette.emerald, difficulty: Difficulty.NORMAL, baseXp: 20, tags: ['board', 'strategy', 'abstract', '2p', 'ai', 'push', 'classic', 'turn', 'tap'], enName: 'Abalone', enTagline: 'Push rival marbles off the hex board' },
   { id: 'domineering', name: '纵衡棋', tagline: '竖放与横放的骨牌对弈', category: GameCategory.BOARD, icon: '🟪', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['board', 'strategy', 'abstract', 'combinatorial', '2p', 'ai', 'placement', 'classic', 'tap'], enName: 'Domineering', enTagline: 'Vertical against horizontal dominoes' },
+  { id: 'chomp', name: '毒方块', tagline: '吃巧克力，别碰毒方块', category: GameCategory.BOARD, icon: '🍫', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['board', 'strategy', 'abstract', 'combinatorial', 'math', '2p', 'ai', 'classic', 'tap'], enName: 'Chomp', enTagline: 'Eat chocolate, avoid the poisoned square' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */
