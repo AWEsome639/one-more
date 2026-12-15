@@ -411,6 +411,7 @@ export class GameIcons {
       case 'chomp': return $r('app.media.gico_chomp');
       case 'yahtzee': return $r('app.media.gico_yahtzee');
       case 'crazy_eights': return $r('app.media.gico_crazy_eights');
+      case 'go_fish': return $r('app.media.gico_go_fish');
       default: return undefined;
     }
   }

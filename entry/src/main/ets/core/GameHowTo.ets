@@ -24553,6 +24553,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pierwsza osoba, która opróżni rękę, wygrywa (ty lub komputer).',
     ],
   },
+  'go_fish': {
+    zh: [
+      '52 张牌各起手 7 张，余下为牌堆；手里凑齐 4 张同点数立即自动成书',
+      '轮到你时点手里一张牌，问对手有没有这个点数：有就全部给你并继续问；没有就从牌堆摸 1 张，摸到所问点数可继续问，否则轮到对手',
+      '轮到谁而谁手里无牌时先摸 1 张；牌堆也空则结束，成书（四张同点数）多者胜，相等和棋',
+    ],
+    en: [
+      'Deal 7 cards from the 52-card deck to each player; the rest form the draw pile. Whenever you have 4 cards of the same rank in hand, they immediately form a book.',
+      'On your turn, point to a card in your hand and ask your opponent if they have that rank. If they do, they give you all of them and you may ask again. If not, draw 1 card from the pile; if it matches the asked rank, you may ask again, otherwise your turn ends.',
+      'If it\'s your turn and you have no cards, draw 1 first. If the draw pile is also empty, the game ends. The player with more books (sets of four) wins; equal books is a draw.',
+    ],
+    ko: [
+      '52장의 카드로 각자 7장씩 나눠 갖고, 나머지는 덱으로 둔다. 손에 같은 숫자 4장이 모이면 즉시 자동으로 책(세트)이 된다.',
+      '자신의 차례에 손에서 카드 한 장을 가리키며 상대에게 그 숫자가 있는지 묻는다. 있으면 그 카드를 모두 받고 계속 묻는다. 없으면 덱에서 1장을 뽑는데, 그 카드가 묻은 숫자면 계속 묻고, 아니면 상대 차례로 넘어간다.',
+      '차례인데 손에 카드가 없으면 먼저 1장을 뽑는다. 덱도 비어 있으면 게임이 끝난다. 책(4장 세트)을 더 많이 만든 사람이 이기고, 같으면 무승부다.',
+    ],
+    es: [
+      'Reparte 7 cartas de la baraja de 52 a cada jugador; el resto es el mazo. Cuando tengas 4 cartas del mismo número en la mano, forman automáticamente un libro.',
+      'En tu turno, señala una carta de tu mano y pregunta al oponente si tiene ese número. Si lo tiene, te da todas y puedes seguir preguntando. Si no, roba 1 carta del mazo; si es el número preguntado, puedes seguir, si no, pasa el turno.',
+      'Si te toca y no tienes cartas, roba 1 primero. Si el mazo también está vacío, el juego termina. Gana quien tenga más libros (cuatro iguales); empate si son iguales.',
+    ],
+    fr: [
+      'Distribuez 7 cartes du jeu de 52 à chaque joueur ; le reste forme la pioche. Dès que vous avez 4 cartes de même valeur en main, elles forment automatiquement un livre.',
+      'À votre tour, montrez une carte de votre main et demandez à l\'adversaire s\'il a cette valeur. S\'il l\'a, il vous les donne toutes et vous pouvez redemander. Sinon, piochez 1 carte ; si c\'est la valeur demandée, vous pouvez redemander, sinon c\'est au tour de l\'adversaire.',
+      'Si c\'est votre tour et que vous n\'avez pas de cartes, piochez d\'abord 1. Si la pioche est vide aussi, la partie se termine. Celui qui a le plus de livres (quatre identiques) gagne ; égalité si pareil.',
+    ],
+    de: [
+      'Teile aus den 52 Karten jedem 7 Karten aus; der Rest ist der Nachziehstapel. Sobald du 4 Karten derselben Zahl auf der Hand hast, bilden sie automatisch ein Buch.',
+      'An der Reihe zeigst du auf eine Karte deiner Hand und fragst den Gegner, ob er diese Zahl hat. Wenn ja, gibt er dir alle und du darfst weiterfragen. Wenn nein, ziehst du 1 Karte vom Stapel; ist es die gefragte Zahl, darfst du weiterfragen, sonst ist der Gegner dran.',
+      'Bist du an der Reihe und hast keine Karten, ziehst du zuerst 1. Ist der Stapel auch leer, endet das Spiel. Wer mehr Bücher (vier gleiche) hat, gewinnt; gleich ist Unentschieden.',
+    ],
+    pt: [
+      'Distribua 7 cartas do baralho de 52 para cada jogador; o resto é a pilha de compra. Quando tiver 4 cartas do mesmo número na mão, elas formam automaticamente um livro.',
+      'Na sua vez, aponte para uma carta da sua mão e pergunte ao oponente se ele tem esse número. Se tiver, ele lhe dá todas e você pode perguntar de novo. Se não, compre 1 carta; se for o número perguntado, pode continuar, senão passa a vez.',
+      'Se for sua vez e você não tiver cartas, compre 1 primeiro. Se a pilha também estiver vazia, o jogo termina. Quem tiver mais livros (quatro iguais) vence; empate se forem iguais.',
+    ],
+    it: [
+      'Distribuisci 7 carte dal mazzo di 52 a ciascun giocatore; il resto è il mazzo di pesca. Quando hai 4 carte dello stesso numero in mano, formano automaticamente un libro.',
+      'Al tuo turno, indica una carta della tua mano e chiedi all\'avversario se ha quel numero. Se sì, ti dà tutte quelle carte e puoi chiedere di nuovo. Se no, pesca 1 carta; se è il numero chiesto, puoi continuare, altrimenti passa il turno.',
+      'Se è il tuo turno e non hai carte, pesca prima 1. Se anche il mazzo è vuoto, la partita finisce. Vince chi ha più libri (quattro uguali); pareggio se uguali.',
+    ],
+    ar: [
+      'وزّع 7 بطاقات من أصل 52 لكل لاعب؛ والباقي كومة السحب. عندما تجمع 4 بطاقات من نفس الرقم في يدك، تشكل تلقائيًا كتابًا.',
+      'في دورك، أشر إلى بطاقة في يدك واسأل الخصم إن كان لديه هذا الرقم. إذا كان لديه، يعطيك كلها وتستطيع السؤال مرة أخرى. إذا لا، اسحب بطاقة واحدة؛ إذا كانت الرقم المطلوب تستطيع المتابعة، وإلا ينتقل الدور للخصم.',
+      'إذا جاء دورك وليس لديك بطاقات، اسحب أولًا بطاقة واحدة. إذا كانت الكومة فارغة أيضًا، تنتهي اللعبة. من لديه كتب (أربع متطابقة) أكثر يفوز، والتعادل إذا تساوت.',
+    ],
+    tr: [
+      '52 kartlık desteden her oyuncuya 7\'şer kart dağıt; kalanı çekme destesidir. Elinde aynı sayıdan 4 kart topladığında otomatik olarak bir kitap oluşur.',
+      'Sıran geldiğinde elindeki bir kartı göster ve rakibe o sayıdan var mı diye sor. Varsa hepsini sana verir ve tekrar sorabilirsin. Yoksa desteden 1 kart çek; çektiğin kart sorduğun sayıysa devam edebilirsin, değilse sıra rakibe geçer.',
+      'Sıra sende ve elinde kart yoksa önce 1 kart çek. Deste de boşsa oyun biter. Daha çok kitabı (dört aynı) olan kazanır; eşitse berabere.',
+    ],
+    nl: [
+      'Deel uit het kaartspel van 52 aan elke speler 7 kaarten; de rest is de trekstapel. Zodra je 4 kaarten van dezelfde waarde in je hand hebt, vormen ze automatisch een boek.',
+      'Aan de beurt wijs je een kaart in je hand aan en vraag je de tegenstander of hij die waarde heeft. Zo ja, geeft hij ze allemaal en mag je opnieuw vragen. Zo nee, trek 1 kaart; is het de gevraagde waarde, mag je doorgaan, anders is de tegenstander aan de beurt.',
+      'Als je aan de beurt bent en geen kaarten hebt, trek dan eerst 1. Is de stapel ook leeg, eindigt het spel. Wie meer boeken (vier gelijke) heeft, wint; gelijk is remise.',
+    ],
+    pl: [
+      'Rozdaj po 7 kart z talii 52 każdemu graczowi; reszta to stos dobierania. Gdy masz w ręce 4 karty tej samej wartości, automatycznie tworzą one książkę.',
+      'W swojej turze wskaż kartę z ręki i zapytaj przeciwnika, czy ma tę wartość. Jeśli tak, oddaje ci wszystkie i możesz pytać dalej. Jeśli nie, dobierz 1 kartę; jeśli to pytana wartość, możesz kontynuować, w przeciwnym razie tura przechodzi na przeciwnika.',
+      'Gdy jest twoja tura i nie masz kart, najpierw dobierz 1. Jeśli stos też jest pusty, gra się kończy. Wygrywa ten, kto ma więcej książek (cztery takie same); remis przy równej liczbie.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */
