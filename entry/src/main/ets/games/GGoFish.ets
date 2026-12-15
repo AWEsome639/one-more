@@ -61,7 +61,8 @@ export struct GGoFish {
     }
     this.reset();
     this.startedAt = Date.now();
-    setTimeout(() => { this.runSelfTest(); }, 80);
+    // 联机不跑本地自测：自测里的对局动作/洗牌会走 LAN 分支或扰动 LCG（RC413 Old Maid LAN 抓出）
+    if (!LanMatch.isActive()) { setTimeout(() => { this.runSelfTest(); }, 80); }
   }
 
   onRestart(): void { this.cancelAi(); this.reset(); this.startedAt = Date.now(); }
@@ -551,6 +552,7 @@ export struct GGoFish {
   // ───────── 自测 ─────────
 
   private runSelfTest(): void {
+    if (LanMatch.isActive()) { return; }
     this.testing = true;
     // t1 牌堆 52 张唯一
     const seen: boolean[] = [];

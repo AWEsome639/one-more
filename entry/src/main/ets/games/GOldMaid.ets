@@ -20,6 +20,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const SUIT_CH: string[] = ['♠', '♥', '♦', '♣'];
 const RANK_CH: string[] = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -44,12 +45,23 @@ export struct GOldMaid {
   private aiTimer: number = -1;
   private testing: boolean = false;
   private startedAt: number = 0;
+  /** 联机：确定性洗牌/抽牌的 LCG 状态（共享种子） */
+  private rngState: number = 0;
+  /** 联机：本回合已抽的下标序列（换手/终局时打包发出） */
+  private lanIdx: number[] = [];
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
+    LanMatch.setSetupHandler((_s: number) => { this.reset(); });
+    if (LanMatch.isActive()) {
+      if (LanMatch.mySide() === Side.HOST) { LanMatch.beginSetup(Date.now() % 900000 + 1000); }
+      else { LanMatch.requestSetup(); }
+    }
     this.reset();
     this.startedAt = Date.now();
-    setTimeout(() => { this.runSelfTest(); }, 80);
+    // 联机不跑本地自测：自测里的对局动作/洗牌会走 LAN 分支或扰动 LCG（RC413 Old Maid LAN 抓出）
+    if (!LanMatch.isActive()) { setTimeout(() => { this.runSelfTest(); }, 80); }
   }
 
   onRestart(): void { this.cancelAi(); this.reset(); this.startedAt = Date.now(); }
@@ -57,6 +69,28 @@ export struct GOldMaid {
 
   private cancelAi(): void {
     if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
+  }
+
+  /** 我方座位（0 先手/host；1 后手/AI 或联机客机） */
+  private myTurnIndex(): number {
+    if (!LanMatch.isActive()) { return 0; }
+    return LanMatch.mySide() === Side.HOST ? 0 : 1;
+  }
+
+  private isMyTurn(): boolean {
+    if (this.over) { return false; }
+    if (LanMatch.isActive()) { return LanMatch.myTurn() && this.turn === this.myTurnIndex(); }
+    return this.turn === 0;
+  }
+
+  private nextRand(): number {
+    this.rngState = (Math.imul(this.rngState, 1664525) + 1013904223) >>> 0;
+    return this.rngState / 4294967296;
+  }
+
+  private rand(): number {
+    if (LanMatch.isActive() && this.rngState !== 0) { return this.nextRand(); }
+    return Math.random();
   }
 
   // ───────── 牌面（纯函数） ─────────
@@ -73,7 +107,7 @@ export struct GOldMaid {
   private shuffled(cards: number[]): number[] {
     const a: number[] = cards.slice();
     for (let i = a.length - 1; i > 0; i--) {
-      const j: number = Math.floor(Math.random() * (i + 1));
+      const j: number = Math.floor(this.rand() * (i + 1));
       const t: number = a[i]; a[i] = a[j]; a[j] = t;
     }
     return a;
@@ -126,6 +160,8 @@ export struct GOldMaid {
 
   private reset(): void {
     this.cancelAi();
+    if (LanMatch.isActive()) { this.resetLan(); return; }
+    this.rngState = 0;
     const deck: number[] = [];
     for (let i = 0; i <= 52; i++) { deck.push(i); }
     const sh: number[] = this.shuffled(deck);
@@ -142,15 +178,102 @@ export struct GOldMaid {
     if (this.handP.length === 0) { this.finish(true); } else if (this.handA.length === 0) { this.finish(false); }
   }
 
+  /** 联机发牌：两端同一 seed 生成同一副牌；各端 handP=自己手牌、handA=对手手牌（界面只显示张数） */
+  private resetLan(): void {
+    this.cancelAi();
+    const seed: number = LanMatch.seedValue();
+    const meIdx: number = this.myTurnIndex();
+    this.pairsP = 0;
+    this.pairsA = 0;
+    this.turn = 0;
+    this.over = false;
+    this.lanIdx = [];
+    this.handP = [];
+    this.handA = [];
+    if (seed <= 0) {
+      this.rngState = 0;
+      this.msg = meIdx === 0 ? TG('轮到你：点对手一张背面牌抽牌；抽到成对的牌会打出，继续抽') : TG('轮到对手');
+      this.tickN++;
+      return;
+    }
+    this.rngState = seed >>> 0;
+    const deck: number[] = [];
+    for (let i = 0; i <= 52; i++) { deck.push(i); }
+    const sh: number[] = this.shuffled(deck);
+    const p0: number[] = sh.slice(0, 27);
+    const p1: number[] = sh.slice(27, 53);
+    if (meIdx === 0) { this.handP = p0; this.handA = p1; } else { this.handP = p1; this.handA = p0; }
+    this.stripP();
+    this.stripA();
+    this.msg = meIdx === 0 ? TG('轮到你：点对手一张背面牌抽牌；抽到成对的牌会打出，继续抽') : TG('轮到对手');
+    this.tickN++;
+    if (this.handP.length === 0) { this.finish(true); } else if (this.handA.length === 0) { this.finish(false); }
+  }
+
+  /** 联机：把本回合已抽的下标序列发给对方（ending=true 表示本局终局） */
+  private sendLanTurn(ending: boolean): void {
+    if (!LanMatch.isActive()) { return; }
+    if (!LanMatch.myTurn()) { return; }
+    const mv: string = 't' + this.lanIdx.join(',') + (ending ? '!' : '');
+    this.lanIdx = [];
+    console.info('OMNET send=' + mv);
+    LanMatch.record(mv);
+  }
+
+  /** 联机：对方一次抽牌的重演（对方从我 handP 取第 index 张；成对则对方打出） */
+  private remoteDraw(index: number): void {
+    if (index < 0 || index >= this.handP.length) { return; }
+    const card: number = this.handP[index];
+    const np: number[] = this.handP.slice();
+    np.splice(index, 1);
+    this.handP = np;
+    const na: number[] = this.handA.slice();
+    na.push(card);
+    this.handA = na;
+    const paired: boolean = !this.isJoker(card) && this.countRank(this.handA, this.rankIdx(card)) >= 2;
+    if (paired) { this.stripA(); }
+  }
+
+  /** 联机：收到对方整回合 t<下标,…>[!] */
+  private applyRemote(d: string): void {
+    console.info('OMNET recv=' + d);
+    if (this.over || !LanMatch.isActive()) { return; }
+    if (!d.startsWith('t')) { return; }
+    let body: string = d.substring(1);
+    let ending: boolean = false;
+    if (body.length > 0 && body.charAt(body.length - 1) === '!') {
+      ending = true;
+      body = body.substring(0, body.length - 1);
+    }
+    if (body.length > 0) {
+      const parts: string[] = body.split(',');
+      for (let i = 0; i < parts.length; i++) {
+        const idx: number = Number.parseInt(parts[i], 10);
+        if (isNaN(idx) || idx < 0) { return; }
+        this.remoteDraw(idx);
+      }
+    }
+    Haptics.tap();
+    this.tickN++;
+    if (ending) {
+      if (this.handP.length === 0) { this.finish(true); } else { this.finish(false); }
+      return;
+    }
+    this.turn = this.myTurnIndex();
+    this.lanIdx = [];
+    this.msg = TG('轮到你：点对手一张背面牌抽牌；抽到成对的牌会打出，继续抽');
+    this.tickN++;
+  }
+
   private scheduleAi(delay: number): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(); }, delay);
   }
 
   /** 玩家点对手的一张背面牌（index 为对手手牌位置，牌面不可见）抽走 */
   private tapHidden(index: number): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (this.over || !this.isMyTurn()) { return; }
     if (index < 0 || index >= this.handA.length) { return; }
     const card: number = this.handA[index];
     const na: number[] = this.handA.slice();
@@ -165,10 +288,22 @@ export struct GOldMaid {
       this.msg = TG('抽到') + ' ' + this.label(card) + TG('，成对打出！继续抽');
       Haptics.tap();
       this.tickN++;
-      if (this.handP.length === 0) { this.finish(true); return; }
+      if (LanMatch.isActive()) { this.lanIdx.push(index); }
+      if (this.handP.length === 0) { this.sendLanTurn(true); this.finish(true); return; }
       // RC411 整局抓出的边界：我把对手最后一张抽走了（对手手牌先空）⇒ 对手先出完，对手胜（不再继续抽）
-      if (this.handA.length === 0) { this.finish(false); return; }
+      if (this.handA.length === 0) { this.sendLanTurn(true); this.finish(false); return; }
       return; // 成对打出后继续抽
+    }
+    if (LanMatch.isActive()) {
+      this.lanIdx.push(index);
+      this.msg = TG('抽到') + ' ' + this.label(card) + '，' + TG('轮到对手');
+      Haptics.tap();
+      this.tickN++;
+      if (this.handA.length === 0) { this.sendLanTurn(true); this.finish(false); return; }
+      this.sendLanTurn(false);
+      this.turn = 1 - this.myTurnIndex();
+      this.tickN++;
+      return;
     }
     this.msg = TG('抽到') + ' ' + this.label(card) + TG('，不成对，轮到电脑');
     Haptics.tap();
@@ -220,7 +355,7 @@ export struct GOldMaid {
     this.over = true;
     this.cancelAi();
     this.turn = -1;
-    this.msg = solved ? TG('你赢了！') : TG('电脑赢了！');
+    this.msg = solved ? TG('你赢了！') : (LanMatch.isActive() ? TG('对手赢了') : TG('电脑赢了！'));
     this.tickN++;
     if (this.testing) { return; }
     console.info('OLDMAIDEND solved=' + String(solved) + ' p=' + String(this.pairsP) + ' a=' + String(this.pairsA)
@@ -233,7 +368,7 @@ export struct GOldMaid {
   }
 
   private hint(): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (this.over || !this.isMyTurn()) { return; }
     this.msg = TG('抽到能成对的牌会立刻打出并继续；不成对就换对手');
     this.tickN++;
   }
@@ -241,6 +376,7 @@ export struct GOldMaid {
   // ───────── 自测 ─────────
 
   private runSelfTest(): void {
+    if (LanMatch.isActive()) { return; }
     this.testing = true;
     // t1 牌堆 53 张唯一（含 🃏=52）
     const seen: boolean[] = [];
@@ -343,13 +479,15 @@ export struct GOldMaid {
       Row({ space: Space.sm }) {
         Text(TG('抽乌龟')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
           .fontColor(this.theme.ink).layoutWeight(1)
-        Text(TG('你') + ' ' + String(this.handP.length) + ' ' + TG('张') + ' : ' + TG('电脑') + ' ' + String(this.handA.length) + ' ' + TG('张'))
+        Text(TG('你') + ' ' + String(this.handP.length) + ' ' + TG('张') + ' : '
+          + (LanMatch.isActive() ? TG('对手') : TG('电脑')) + ' ' + String(this.handA.length) + ' ' + TG('张'))
           .fontSize(FontSize.sm).fontColor(Palette.violet)
       }
       .width('100%')
 
       Row({ space: Space.sm }) {
-        Text(TG('打出对子') + ' ' + TG('你') + ' ' + String(this.pairsP) + ' : ' + String(this.pairsA) + ' ' + TG('电脑'))
+        Text(TG('打出对子') + ' ' + TG('你') + ' ' + String(this.pairsP) + ' : ' + String(this.pairsA) + ' '
+          + (LanMatch.isActive() ? TG('对手') : TG('电脑')))
           .fontSize(FontSize.xs).fontColor(Palette.violet).layoutWeight(1)
       }
       .width('100%')
@@ -374,10 +512,10 @@ export struct GOldMaid {
       Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center }) {
         ForEach(this.hideIdx(), (i: number) => {
           Button('?').fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-            .backgroundColor(this.turn === 0 && !this.over ? Palette.violet : Skin.surfaceBg(this.theme.surfaceAlt))
-            .fontColor(this.turn === 0 && !this.over ? '#FFFFFF' : this.theme.inkSoft)
+            .backgroundColor(this.isMyTurn() ? Palette.violet : Skin.surfaceBg(this.theme.surfaceAlt))
+            .fontColor(this.isMyTurn() ? '#FFFFFF' : this.theme.inkSoft)
             .height(52).width(44).margin({ left: 2, right: 2, top: 3 })
-            .enabled(this.turn === 0 && !this.over)
+            .enabled(this.isMyTurn())
             .onClick(() => { this.tapHidden(i); })
         }, (i: number) => 'h' + String(i))
       }
