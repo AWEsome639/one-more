@@ -19,6 +19,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const SUIT_CH: string[] = ['♠', '♥', '♦', '♣'];
 const RANK_CH: string[] = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -45,9 +46,17 @@ export struct GCrazyEights {
   private aiTimer: number = -1;
   private testing: boolean = false;
   private startedAt: number = 0;
+  /** 联机：确定性洗牌/摸牌的 LCG 状态（由共享种子初始化，两端序列一致） */
+  private rngState: number = 0;
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
+    LanMatch.setSetupHandler((_s: number) => { this.reset(); });
+    if (LanMatch.isActive()) {
+      if (LanMatch.mySide() === Side.HOST) { LanMatch.beginSetup(Date.now() % 900000 + 1000); }
+      else { LanMatch.requestSetup(); }
+    }
     this.reset();
     this.startedAt = Date.now();
     setTimeout(() => { this.runSelfTest(); }, 80);
@@ -58,6 +67,29 @@ export struct GCrazyEights {
 
   private cancelAi(): void {
     if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
+  }
+
+  /** 我方回合索引（0 先手/host；1 后手/AI 或联机客机）——与本地 turn 同一套 0/1 编码（全局玩家号） */
+  private myTurnIndex(): number {
+    if (!LanMatch.isActive()) { return 0; }
+    return LanMatch.mySide() === Side.HOST ? 0 : 1;
+  }
+
+  private isMyTurn(): boolean {
+    if (this.over) { return false; }
+    if (LanMatch.isActive()) { return LanMatch.myTurn() && this.turn === this.myTurnIndex(); }
+    return this.turn === 0;
+  }
+
+  private nextRand(): number {
+    this.rngState = (Math.imul(this.rngState, 1664525) + 1013904223) >>> 0;
+    return this.rngState / 4294967296;
+  }
+
+  /** 洗牌随机源：联机有种子时用确定性 LCG，否则 Math.random */
+  private rand(): number {
+    if (LanMatch.isActive() && this.rngState !== 0) { return this.nextRand(); }
+    return Math.random();
   }
 
   // ───────── 牌面（纯函数） ─────────
@@ -79,7 +111,7 @@ export struct GCrazyEights {
   private shuffled(cards: number[]): number[] {
     const a: number[] = cards.slice();
     for (let i = a.length - 1; i > 0; i--) {
-      const j: number = Math.floor(Math.random() * (i + 1));
+      const j: number = Math.floor(this.rand() * (i + 1));
       const t: number = a[i]; a[i] = a[j]; a[j] = t;
     }
     return a;
@@ -95,6 +127,8 @@ export struct GCrazyEights {
 
   private reset(): void {
     this.cancelAi();
+    if (LanMatch.isActive()) { this.resetLan(); return; }
+    this.rngState = 0;
     const deck: number[] = [];
     for (let i = 0; i < 52; i++) { deck.push(i); }
     const sh: number[] = this.shuffled(deck);
@@ -117,6 +151,93 @@ export struct GCrazyEights {
     this.turn = 0;
     this.over = false;
     this.msg = TG('你出牌：点手里一张牌（同花色或同点数），8 是万能牌');
+    this.tickN++;
+  }
+
+  /** 联机发牌：两端用同一 seed 生成同一副牌——host=先手(全局 0)，guest=后手(全局 1)；各方 handP=自己的手牌，handA=对手（只显示张数） */
+  private resetLan(): void {
+    this.cancelAi();
+    const seed: number = LanMatch.seedValue();
+    const meIdx: number = this.myTurnIndex();
+    this.choosing = false;
+    this.over = false;
+    this.turn = 0;
+    this.played = [];
+    this.handP = [];
+    this.handA = [];
+    this.stock = [];
+    this.top = 0;
+    this.reqSuit = 0;
+    if (seed <= 0) {
+      this.rngState = 0;
+      this.msg = meIdx === 0 ? TG('你出牌：点手里一张牌（同花色或同点数），8 是万能牌') : TG('轮到对手');
+      this.tickN++;
+      return;
+    }
+    this.rngState = seed >>> 0;
+    const deck: number[] = [];
+    for (let i = 0; i < 52; i++) { deck.push(i); }
+    const sh: number[] = this.shuffled(deck);
+    const p0: number[] = sh.slice(0, 5);
+    const p1: number[] = sh.slice(5, 10);
+    const st: number[] = sh.slice(10);
+    let topCard: number = st.pop() as number;
+    let guard: number = 0;
+    while (this.isEight(topCard) && guard < 60) {
+      st.unshift(topCard);
+      topCard = st.pop() as number;
+      guard++;
+    }
+    if (meIdx === 0) { this.handP = p0; this.handA = p1; } else { this.handP = p1; this.handA = p0; }
+    this.stock = st;
+    this.top = topCard;
+    this.reqSuit = this.suitOf(topCard);
+    this.msg = meIdx === 0 ? TG('你出牌：点手里一张牌（同花色或同点数），8 是万能牌') : TG('轮到对手');
+    this.tickN++;
+  }
+
+  /** 联机：我方出完一手（或摸牌）后的本地收尾（不调 AI，等对方回手） */
+  private afterLanMoved(): void {
+    this.turn = 1 - this.myTurnIndex();
+    this.msg = TG('你出了') + ' ' + this.label(this.top)
+      + (this.isEight(this.top) ? ' (' + SUIT_CH[this.reqSuit] + ')' : '') + '，' + TG('轮到对手');
+    this.tickN++;
+  }
+
+  /** 联机：应用对方一手。p<牌> / p<8>-<指定花色> / d（摸牌）——状态与牌堆序列两端确定一致 */
+  private applyRemote(d: string): void {
+    console.info('ECNET recv=' + d);
+    if (this.over || !LanMatch.isActive()) { return; }
+    if (d === 'd') {
+      this.drawFor(1);
+      Haptics.tap();
+      this.turn = this.myTurnIndex();
+      this.msg = TG('对手摸了一张牌') + TG('，轮到你了');
+      this.tickN++;
+      return;
+    }
+    if (!d.startsWith('p')) { return; }
+    const body: string = d.substring(1);
+    const dash: number = body.indexOf('-');
+    const cardStr: string = dash >= 0 ? body.substring(0, dash) : body;
+    const card: number = Number.parseInt(cardStr, 10);
+    if (isNaN(card) || card < 0 || card >= 52) { return; }
+    if (this.handA.indexOf(card) < 0) { return; }
+    if (!this.playable(card)) { return; }
+    if (!this.discardFor(1, card)) { return; }
+    let extra: string = '';
+    if (this.isEight(card)) {
+      if (dash < 0) { return; }
+      const suit: number = Number.parseInt(body.substring(dash + 1), 10);
+      if (isNaN(suit) || suit < 0 || suit > 3) { return; }
+      this.reqSuit = suit;
+      extra = ' (' + SUIT_CH[suit] + ')';
+    }
+    Haptics.tap();
+    this.tickN++;
+    if (this.handA.length === 0) { this.finish(false); return; }
+    this.turn = this.myTurnIndex();
+    this.msg = TG('对手出了') + ' ' + this.label(card) + extra + TG('，轮到你了');
     this.tickN++;
   }
 
@@ -149,7 +270,7 @@ export struct GCrazyEights {
   }
 
   private tapCard(card: number): void {
-    if (this.over || this.turn !== 0 || this.choosing) { return; }
+    if (!this.isMyTurn() || this.choosing) { return; }
     if (!this.playable(card)) {
       this.msg = TG('这张牌接不上：要同花色、同点数，或出 8');
       this.tickN++;
@@ -159,7 +280,10 @@ export struct GCrazyEights {
     Haptics.tap();
     this.msg = TG('你出了') + ' ' + this.label(card);
     this.tickN++;
-    if (this.handP.length === 0) {
+    if (LanMatch.isActive() && this.handP.length === 0) {
+      // 联机：最后一张（哪怕是 8）也要送出这一步，对方才会收尾
+      if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+      LanMatch.record(this.isEight(card) ? ('p' + String(card) + '-0') : ('p' + String(card)));
       this.finish(true);
       return;
     }
@@ -167,6 +291,16 @@ export struct GCrazyEights {
       this.choosing = true;
       this.msg = TG('你出了 8：请选一个花色');
       this.tickN++;
+      return;
+    }
+    if (LanMatch.isActive()) {
+      if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+      LanMatch.record('p' + String(card));
+      this.afterLanMoved();
+      return;
+    }
+    if (this.handP.length === 0) {
+      this.finish(true);
       return;
     }
     this.turn = 1;
@@ -177,6 +311,15 @@ export struct GCrazyEights {
     if (!this.choosing || this.over) { return; }
     this.choosing = false;
     this.reqSuit = suit;
+    if (LanMatch.isActive()) {
+      if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+      LanMatch.record('p' + String(this.top) + '-' + String(suit));
+      if (this.handP.length === 0) { this.finish(true); return; }
+      this.turn = 1 - this.myTurnIndex();
+      this.msg = TG('你出了') + ' ' + this.label(this.top) + ' (' + SUIT_CH[suit] + ')' + '，' + TG('轮到对手');
+      this.tickN++;
+      return;
+    }
     this.msg = TG('你出了') + ' ' + SUIT_CH[suit] + TG('：接下来要跟这个花色');
     this.tickN++;
     this.turn = 1;
@@ -184,10 +327,25 @@ export struct GCrazyEights {
   }
 
   private drawHuman(): void {
-    if (this.over || this.turn !== 0 || this.choosing) { return; }
-    if (this.drawFor(0)) {
-      const got: number = this.handP[this.handP.length - 1];
-      this.msg = TG('摸到') + ' ' + this.label(got) + TG('，本回合结束，轮到电脑');
+    if (!this.isMyTurn() || this.choosing) { return; }
+    const got: boolean = this.drawFor(0);
+    if (LanMatch.isActive()) {
+      if (LanMatch.isActive() && !LanMatch.myTurn()) { return; }
+      LanMatch.record('d');
+      Haptics.tap();
+      this.turn = 1 - this.myTurnIndex();
+      if (got) {
+        const card: number = this.handP[this.handP.length - 1];
+        this.msg = TG('摸到') + ' ' + this.label(card) + '，' + TG('轮到对手');
+      } else {
+        this.msg = TG('牌堆空了，只能过') + '，' + TG('轮到对手');
+      }
+      this.tickN++;
+      return;
+    }
+    if (got) {
+      const gotCard: number = this.handP[this.handP.length - 1];
+      this.msg = TG('摸到') + ' ' + this.label(gotCard) + TG('，本回合结束，轮到电脑');
     } else {
       this.msg = TG('牌堆空了，只能过');
     }
@@ -198,7 +356,7 @@ export struct GCrazyEights {
   }
 
   private scheduleAi(delay: number): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(); }, delay);
   }
@@ -281,7 +439,7 @@ export struct GCrazyEights {
     this.cancelAi();
     this.turn = -1;
     this.choosing = false;
-    this.msg = solved ? TG('你赢了！') : TG('电脑赢了！');
+    this.msg = solved ? TG('你赢了！') : (LanMatch.isActive() ? TG('对手赢了') : TG('电脑赢了！'));
     this.tickN++;
     if (this.testing) { return; }
     console.info('EIGHTSEND solved=' + String(solved) + ' handP=' + String(this.handP.length) + ' handA=' + String(this.handA.length));
@@ -294,7 +452,7 @@ export struct GCrazyEights {
   }
 
   private hint(): void {
-    if (this.over || this.turn !== 0 || this.choosing) { return; }
+    if (!this.isMyTurn() || this.choosing) { return; }
     const p: number[] = this.playableCards(this.handP);
     if (p.length === 0) {
       this.msg = TG('建议：没有能接的牌，先摸一张');
@@ -420,7 +578,8 @@ export struct GCrazyEights {
       Row({ space: Space.sm }) {
         Text(TG('变色出牌')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
           .fontColor(this.theme.ink).layoutWeight(1)
-        Text(TG('你') + ' ' + String(this.handP.length) + ' ' + TG('张') + ' : ' + TG('电脑') + ' ' + String(this.handA.length) + ' ' + TG('张'))
+        Text(TG('你') + ' ' + String(this.handP.length) + ' ' + TG('张') + ' : '
+          + (LanMatch.isActive() ? TG('对手') : TG('电脑')) + ' ' + String(this.handA.length) + ' ' + TG('张'))
           .fontSize(FontSize.sm).fontColor(Palette.violet)
       }
       .width('100%')
@@ -467,9 +626,11 @@ export struct GCrazyEights {
       // 手牌用 Flex 自动换行（RC402 真机：摸到第 6 张时一行放不下被裁成「…」）
       Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center }) {
         ForEach(this.handP, (card: number) => {
-          Button(this.label(card)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
+          // 「♣10」这类三字符牌面：62vp 按钮曾被挤成省略号（RC404 联机截图抓到）→ 加宽到 66、字号 xs、内边距归零
+          Button(this.label(card)).fontSize(this.label(card).length > 2 ? FontSize.xs : FontSize.sm).fontWeight(FontWeight.Bold)
+            .padding({ left: 0, right: 0, top: 0, bottom: 0 })
             .backgroundColor(this.cardBg(card)).fontColor(this.cardFg(card))
-            .height(70).width(62)
+            .height(70).width(66)
             .margin({ left: 3, right: 3, top: 4 })
             .onClick(() => { this.tapCard(card); })
         }, (card: number) => 'c' + String(card))

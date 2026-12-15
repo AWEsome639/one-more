@@ -25,6 +25,7 @@ import { Tv } from '../core/Tv';
 // ★ P12（2026-10-13）：奥森要求「合适的都能加上」。
 //   接一款只需 4 个调用（setHandler / isActive+myTurn / record），引擎通用不用改 —— 见《联机扩围-交接配方.md》
 const LAN_GAMES: string[] = [
+  'crazy_eights',              // 变色出牌（2026-12-15：共享种子确定性发牌；p<牌>/p<8>-<花色>/d；host 先手 / guest 后手）
   'yahtzee',                 // 快艇骰子（2026-12-15：s<类别>-<五骰>，host 先手 / guest 后手；接收方复算分数）
   'chomp',                   // 毒方块（2026-12-15：c<行>-<列>，host 先手 / guest 后手）
   'domineering',           // 纵衡棋（2026-12-15：p<anchor>，host 执竖 / guest 执横）
