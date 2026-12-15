@@ -468,6 +468,7 @@ export const GAMES: GameMeta[] = [
   { id: 'old_maid', name: '抽乌龟', tagline: '打掉对子，最后攥着小丑的人输', category: GameCategory.CLASSIC, icon: '🐢', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 16, tags: ['cards', 'party', 'classic', '2p', 'ai', 'luck', 'matching', 'tap'], enName: 'Old Maid', enTagline: 'Discard pairs; whoever is stuck with the joker loses' },
   { id: 'farkle', name: '贪心骰子', tagline: '六颗骰子，敢不敢再赌一把', category: GameCategory.CLASSIC, icon: '🎲', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['dice', 'party', 'classic', '2p', 'ai', 'chance', 'risk', 'tap'], enName: 'Farkle', enTagline: 'Six dice, pick your risks, first to 5000' },
   { id: 'toadfrog', name: '蟾蜍与青蛙', tagline: 'T…T _ F…F 换位，最少步数 n²+2n', category: GameCategory.LOGIC, icon: '🐸', color: Palette.emerald, difficulty: Difficulty.NORMAL, baseXp: 14, tags: ['brainy', 'classic', 'logic', 'pausable', 'single', 'tap', 'untimed'], enName: 'Toads and Frogs', enTagline: 'Swap toads and frogs across one gap; optimal moves n²+2n' },
+  { id: 'shutbox', name: '关盒', tagline: '两颗骰子凑数字，翻牌合盒比高低', category: GameCategory.CLASSIC, icon: '🎲', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 16, tags: ['dice', 'party', 'classic', '2p', 'ai', 'chance', 'math', 'tap'], enName: 'Shut the Box', enTagline: 'Roll two dice, cover your numbers 1–9; bust and compare; first to clear wins' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */

@@ -24801,6 +24801,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Optymalna liczba ruchów na poziom to \'pary² + 2×pary\': 2 pary=8, 3=15, 4=24, 5=35. \'Podpowiedź\' używa BFS, pokazuje minimalną pozostałą liczbę ruchów i podświetla następny ruch; \'Cofnij\' może cofnąć (nie po ukończeniu).',
     ],
   },
+  'shutbox': {
+    zh: [
+      '双方各有 1–9 九张翻开的牌。轮到你时反复掷两颗骰子：点数和就是目标，用你桌上还翻开的牌合上它——可以选一张等于和的牌，或几张加起来等于和的牌；选牌时点牌切换选中，选中数字和正好等于点数就会自动合上',
+      '如果某次掷出的点数用剩下的牌怎么凑都凑不出，就「爆了」：你的回合结束，剩余点数和 = 还没合上的牌的数字和；然后电脑开始它自己的回合（同样一直掷到合完或爆点）；先合完全部九张的人立即获胜',
+      '若双方都爆点，剩余点数和较小的一方获胜，相等为平局。「提示」会用最优期望值给出这一步该合哪些牌；「掷骰」在轮到你的回合亮起；「重开」重新开始',
+    ],
+    en: [
+      'Each side has 1–9 face-up cards. On your turn, roll two dice repeatedly: the sum is your target. Use your face-up cards to match it—pick one card equal to the sum, or several that add up to it. Tap cards to select; when the selected sum exactly matches, they auto-close.',
+      'If a roll\'s sum can\'t be made with remaining cards, you \'bust\': your turn ends, and your remaining sum is the total of unclosed cards. Then the computer takes its turn (rolling until it closes all or busts). The first to close all nine cards wins immediately.',
+      'If both bust, the one with the smaller remaining sum wins; equal is a draw. \'Hint\' shows the optimal expected-value cards to close now; \'Roll\' lights up on your turn; \'Restart\' begins anew.',
+    ],
+    ko: [
+      '양쪽은 1–9까지의 카드가 각각 펼쳐져 있다. 차례에 주사위 두 개를 반복해 굴린다: 합이 목표다. 테이블의 펼쳐진 카드로 맞춘다—합과 같은 카드 한 장, 또는 합이 되는 여러 장을 선택. 카드를 탭해 선택하고, 선택한 합이 정확히 주사위 합과 같으면 자동으로 닫힌다.',
+      '어떤 굴림의 합이 남은 카드로 만들 수 없으면 \'버스트\': 차례가 끝나고, 남은 합 = 닫히지 않은 카드의 숫자 합. 그 후 컴퓨터가 자기 차례를 진행(모두 닫거나 버스트까지 굴림). 먼저 아홉 장을 모두 닫는 쪽이 즉시 승리.',
+      '둘 다 버스트면 남은 합이 작은 쪽이 승리, 같으면 무승부. \'힌트\'는 최적 기대값으로 이번에 닫을 카드를 제시; \'굴리기\'는 차례에 활성화; \'재시작\'은 처음부터 다시.',
+    ],
+    es: [
+      'Cada lado tiene cartas boca arriba del 1 al 9. En tu turno, lanza dos dados repetidamente: la suma es el objetivo. Usa tus cartas visibles para igualarla—elige una carta igual a la suma, o varias que sumen eso. Toca cartas para seleccionar; si la suma seleccionada coincide exactamente, se cierran solas.',
+      'Si una tirada no se puede formar con las cartas restantes, \'revientas\': tu turno termina, y tu suma restante es el total de cartas sin cerrar. Luego la computadora hace su turno (lanzando hasta cerrar todo o reventar). El primero en cerrar las nueve gana al instante.',
+      'Si ambos revientan, gana el de menor suma restante; empate si igual. \'Pista\' muestra las cartas óptimas por valor esperado para cerrar ahora; \'Tirar\' se ilumina en tu turno; \'Reiniciar\' empieza de nuevo.',
+    ],
+    fr: [
+      'Chaque côté a des cartes visibles de 1 à 9. À ton tour, lance deux dés à répétition : la somme est la cible. Utilise tes cartes visibles pour l\'atteindre—choisis une carte égale à la somme, ou plusieurs dont la somme correspond. Touche les cartes pour sélectionner ; si la somme sélectionnée correspond exactement, elles se ferment automatiquement.',
+      'Si un lancer ne peut pas être formé avec les cartes restantes, tu \'exploses\' : ton tour se termine, et ta somme restante est le total des cartes non fermées. Puis l\'ordinateur joue son tour (lançant jusqu\'à tout fermer ou exploser). Le premier à fermer les neuf cartes gagne immédiatement.',
+      'Si les deux explosent, celui avec la plus petite somme restante gagne ; égalité si égale. \'Indice\' montre les cartes optimales selon l\'espérance à fermer maintenant ; \'Lancer\' s\'illumine à ton tour ; \'Recommencer\' repart de zéro.',
+    ],
+    de: [
+      'Jeder hat 1–9 offene Karten. An der Reihe würfelst du wiederholt: Die Augensumme ist das Ziel, das du mit offenen Karten abdecken musst – eine Karte oder mehrere, deren Summe passt. Tippe Karten an, um sie auszuwählen; stimmt die Summe, werden sie automatisch umgedreht.',
+      'Kann die Augensumme mit den restlichen Karten nicht gebildet werden, ist es ein „Bust“: Dein Zug endet, Restsumme = Summe der noch offenen Karten. Dann ist der Computer am Zug (ebenso bis zum Abschluss oder Bust). Wer zuerst alle neun Karten abdeckt, gewinnt sofort.',
+      'Wenn beide busten, gewinnt die kleinere Restsumme, Gleichstand ist ein Unentschieden. „Tipp“ zeigt die optimal erwarteten Karten zum Abdecken; „Würfeln“ leuchtet in deinem Zug; „Neu starten“ beginnt neu.',
+    ],
+    pt: [
+      'Cada lado tem 1–9 cartas abertas. Na sua vez, role dois dados repetidamente: a soma é o alvo, que você cobre com cartas abertas – uma carta igual ou várias que somem. Toque para selecionar; se a soma selecionada bater, elas viram automaticamente.',
+      'Se a soma dos dados não puder ser formada com as cartas restantes, é um “estouro”: seu turno acaba, soma restante = soma das cartas ainda abertas. Então o computador joga (até completar ou estourar). Quem cobrir todas as nove primeiro vence imediatamente.',
+      'Se ambos estourarem, vence quem tiver menor soma restante; empate é empate. “Dica” mostra as cartas ótimas para cobrir; “Rolar” acende no seu turno; “Reiniciar” recomeça.',
+    ],
+    it: [
+      'Ogni giocatore ha 1–9 carte scoperte. Al tuo turno lancia due dadi ripetutamente: la somma è l\'obiettivo, da coprire con carte scoperte – una carta uguale o più che sommano. Tocca per selezionare; se la somma selezionata corrisponde, si girano automaticamente.',
+      'Se la somma dei dadi non è ottenibile con le carte rimaste, è un “bust”: il tuo turno finisce, somma rimanente = somma delle carte ancora scoperte. Poi il computer gioca (finché completa o sballa). Chi copre tutte e nove per primo vince subito.',
+      'Se entrambi sballano, vince chi ha la somma rimanente minore; parità è pareggio. “Suggerimento” mostra le carte ottimali da coprire; “Lancia” si illumina al tuo turno; “Ricomincia” riavvia.',
+    ],
+    ar: [
+      'لكل جانب 1–9 بطاقات مكشوفة. في دورك، رمِ النردتين مرارًا: مجموع النقط هو الهدف، تغطيه ببطاقاتك المكشوفة – بطاقة واحدة تساوي المجموع أو عدة بطاقات مجموعه يساويه. المس البطاقات لتحديدها؛ إذا تطابق المجموع، تنقلب تلقائيًا.',
+      'إذا تعذر تكوين مجموع النقط بالبطاقات المتبقية، فهذا «انفجار»: ينتهي دورك، والمجموع المتبقي = مجموع أرقام البطاقات غير المقلوبة. ثم يبدأ دور الكمبيوتر (بنفس الطريقة حتى يكمل أو ينفجر). من يكمل كل البطاقات التسع أولًا يفوز فورًا.',
+      'إذا انفجر كلاهما، يفوز صاحب المجموع المتبقي الأصغر، والتعادل تساوٍ. «تلميح» يعطي البطاقات المثلى للتغطية حسب القيمة المتوقعة؛ «رمي» يضيء في دورك؛ «إعادة» تبدأ من جديد.',
+    ],
+    tr: [
+      'Her iki tarafın da 1–9 arası dokuz açık kartı var. Sıran geldiğinde iki zarı tekrar tekrar at: toplam hedef, masadaki açık kartlarınla kapat — bir kart veya toplamı eşit olan birkaç kart seç; kartlara dokunarak seç, toplam zar sayısına eşit olunca otomatik kapanır.',
+      'Eğer bir atışta kalan kartlarla toplam elde edilemezse \'patladın\': turun biter, kalan toplam = kapanmamış kartların sayısal toplamı; sonra bilgisayar kendi turunu başlatır (aynı şekilde kapatana veya patlayana kadar atar); dokuz kartı ilk kapatan anında kazanır.',
+      'İki taraf da patlarsa, kalan toplamı küçük olan kazanır, eşitse berabere. \'İpucu\' en iyi beklenen değerle hangi kartları kapatacağını gösterir; \'Zar At\' sıran geldiğinde yanar; \'Yeniden Başlat\' oyunu sıfırlar.',
+    ],
+    nl: [
+      'Beide partijen hebben negen open kaarten 1–9. Aan jouw beurt gooi je herhaaldelijk twee dobbelstenen: de som is het doel, sluit die met open kaarten — kies één kaart of meerdere die samen de som vormen; tik kaarten om te selecteren, als de som precies gelijk is, sluiten ze automatisch.',
+      'Als een worp met de resterende kaarten niet te maken is, ben je \'gebarsten\': je beurt eindigt, resterende som = som van niet gesloten kaarten; dan begint de computer zijn beurt (gooit tot sluiten of barsten); wie als eerste alle negen sluit, wint direct.',
+      'Als beiden barsten, wint de kleinste resterende som, gelijk is gelijkspel. \'Hint\' geeft met optimale verwachting welke kaarten te sluiten; \'Gooi\' licht op als jij aan de beurt bent; \'Herstart\' begint opnieuw.',
+    ],
+    pl: [
+      'Obie strony mają po dziewięć odkrytych kart 1–9. W swojej turze rzucasz dwiema kośćmi wielokrotnie: suma to cel, zakryj ją kartami — wybierz jedną kartę lub kilka, które sumują się do tej liczby; dotknij karty, aby zaznaczyć, gdy suma dokładnie równa się liczbie, automatycznie się zakrywają.',
+      'Jeśli z pozostałych kart nie da się ułożyć sumy z rzutu, \'pękasz\': twoja tura kończy się, pozostała suma = suma niezakrytych kart; potem komputer zaczyna swoją turę (rzuca aż zakryje lub pęknie); kto pierwszy zakryje wszystkie dziewięć, natychmiast wygrywa.',
+      'Jeśli obaj pękną, wygrywa mniejsza pozostała suma, remis przy równości. \'Podpowiedź\' pokazuje optymalną wartość oczekiwaną, które karty zakryć; \'Rzuć\' świeci się w twojej turze; \'Restart\' zaczyna od nowa.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */
