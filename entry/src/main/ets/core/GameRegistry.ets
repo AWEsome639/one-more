@@ -462,6 +462,7 @@ export const GAMES: GameMeta[] = [
   { id: 'abalone', name: '阿巴龙', tagline: '六角棋盘上推挤对手的弹珠', category: GameCategory.BOARD, icon: '⚫', color: Palette.emerald, difficulty: Difficulty.NORMAL, baseXp: 20, tags: ['board', 'strategy', 'abstract', '2p', 'ai', 'push', 'classic', 'turn', 'tap'], enName: 'Abalone', enTagline: 'Push rival marbles off the hex board' },
   { id: 'domineering', name: '纵衡棋', tagline: '竖放与横放的骨牌对弈', category: GameCategory.BOARD, icon: '🟪', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['board', 'strategy', 'abstract', 'combinatorial', '2p', 'ai', 'placement', 'classic', 'tap'], enName: 'Domineering', enTagline: 'Vertical against horizontal dominoes' },
   { id: 'chomp', name: '毒方块', tagline: '吃巧克力，别碰毒方块', category: GameCategory.BOARD, icon: '🍫', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['board', 'strategy', 'abstract', 'combinatorial', 'math', '2p', 'ai', 'classic', 'tap'], enName: 'Chomp', enTagline: 'Eat chocolate, avoid the poisoned square' },
+  { id: 'yahtzee', name: '快艇骰子', tagline: '掷五颗骰，填十三格', category: GameCategory.CLASSIC, icon: '🎲', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 18, tags: ['dice', 'party', 'classic', 'math', '2p', 'ai', 'chance', 'tap'], enName: 'Yahtzee', enTagline: 'Roll five dice, fill thirteen rows' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */

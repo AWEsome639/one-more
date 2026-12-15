@@ -24429,6 +24429,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kto zje zatruty kawałek, przegrywa; gdy jest twoja tura i został tylko zatruty kawałek, przegrywasz.',
     ],
   },
+  'yahtzee': {
+    zh: [
+      '每回合最多掷 3 次骰子：第一次掷 5 颗，之后可以点骰子「保留」（变紫），再点「掷骰」只重掷没保留的',
+      '掷完后（或提前决定不掷）点计分表里尚未填的一格：上区「一点～六点」记该点数骰子之和，上区合计 ≥63 额外奖 35 分',
+      '下区：三条/四条有 3 或 4 颗相同则记 5 颗之和；葫芦（3+2）25 分；小顺 30；大顺 40；快艇（5 颗相同）50；机会记 5 颗之和；没满足条件的格子记 0 分；双方 13 格填完，总分高者胜',
+    ],
+    en: [
+      'Roll up to 3 times per turn: first roll 5 dice, then tap dice to keep (they turn purple), tap Roll to reroll only unkept dice.',
+      'After rolling (or deciding to stop early), fill one empty box on the scorecard: Upper section \'Ones–Sixes\' records the sum of dice showing that number; if upper total ≥63, bonus 35 points.',
+      'Lower section: Three/Four of a kind scores sum of all 5 if 3 or 4 match; Full House (3+2) 25; Small Straight 30; Large Straight 40; Yahtzee (5 match) 50; Chance scores sum of all 5; any unmet condition scores 0; after both fill 13 boxes, higher total wins.',
+    ],
+    ko: [
+      '턴마다 최대 3번 주사위를 굴립니다: 첫 굴림은 5개, 이후 주사위를 탭해 보관(보라색)하고 \'굴리기\'를 탭하면 보관 안 한 것만 다시 굴립니다.',
+      '굴린 후(또는 일찍 멈추기로 결정) 점수표의 빈 칸 하나를 선택합니다: 상단 \'1~6\'은 해당 숫자 주사위의 합, 상단 합계 ≥63이면 보너스 35점.',
+      '하단: 쓰리/포카인드는 3개 또는 4개가 같으면 5개 합; 풀하우스(3+2) 25; 스몰 스트레이트 30; 라지 스트레이트 40; 야추(5개 같음) 50; 찬스는 5개 합; 조건 미충족 칸은 0점; 양쪽 13칸을 채운 후 총점이 높은 쪽이 승리.',
+    ],
+    es: [
+      'Tira hasta 3 veces por turno: primero 5 dados, luego toca dados para reservarlos (se vuelven morados) y toca \'Tirar\' para relanzar solo los no reservados.',
+      'Después de tirar (o decidir parar antes), marca una casilla vacía en la tabla: sección superior \'Unos–Seises\' suma los dados con ese número; si el total superior ≥63, bonificación de 35 puntos.',
+      'Sección inferior: Trío/Póker suma los 5 si hay 3 o 4 iguales; Full (3+2) 25; Escalera pequeña 30; Escalera grande 40; Yahtzee (5 iguales) 50; Oportunidad suma los 5; casillas sin cumplir valen 0; tras llenar 13 casillas cada uno, gana el mayor total.',
+    ],
+    fr: [
+      'Lancez jusqu\'à 3 fois par tour : premier lancer de 5 dés, puis touchez des dés pour les garder (ils deviennent violets) et touchez \'Lancer\' pour relancer seulement les non gardés.',
+      'Après le lancer (ou décision d\'arrêter tôt), cochez une case vide : section haute \'Un–Six\' note la somme des dés de ce nombre ; si total haut ≥63, bonus de 35 points.',
+      'Section basse : Brelan/Carré note la somme des 5 si 3 ou 4 identiques ; Full (3+2) 25 ; Petite suite 30 ; Grande suite 40 ; Yahtzee (5 identiques) 50 ; Chance note la somme des 5 ; cases non remplies valent 0 ; après 13 cases remplies chacun, le plus grand total gagne.',
+    ],
+    de: [
+      'Pro Zug maximal 3 Mal würfeln: Erster Wurf mit 5 Würfeln, dann Würfel antippen zum Behalten (werden lila) und \'Würfeln\' antippen, um nur die nicht behaltenen neu zu würfeln.',
+      'Nach dem Würfeln (oder vorzeitigem Stopp) ein leeres Feld im Zettel wählen: Oberer Bereich \'Eins–Sechs\' notiert die Summe der Würfel mit dieser Augenzahl; wenn Oberteil ≥63, Bonus 35 Punkte.',
+      'Unterer Bereich: Drilling/Vierling notiert Summe aller 5, wenn 3 oder 4 gleich; Full House (3+2) 25; Kleine Straße 30; Große Straße 40; Yahtzee (5 gleich) 50; Chance notiert Summe aller 5; nicht erfüllte Felder zählen 0; nach 13 gefüllten Feldern pro Spieler gewinnt die höhere Gesamtsumme.',
+    ],
+    pt: [
+      'Role até 3 vezes por turno: primeiro role 5 dados, depois toque nos dados para guardar (ficam roxos) e toque em \'Rolar\' para rolar apenas os não guardados.',
+      'Após rolar (ou decidir parar antes), marque uma casa vazia na tabela: seção superior \'Um–Seis\' registra a soma dos dados com esse número; se total superior ≥63, bônus de 35 pontos.',
+      'Seção inferior: Trinca/Quadra soma os 5 se houver 3 ou 4 iguais; Full House (3+2) 25; Sequência pequena 30; Sequência grande 40; Yahtzee (5 iguais) 50; Chance soma os 5; casas não cumpridas valem 0; após 13 casas preenchidas cada, maior total vence.',
+    ],
+    it: [
+      'Lancia fino a 3 volte per turno: primo lancio di 5 dadi, poi tocca i dadi per tenerli (diventano viola) e tocca \'Lancia\' per rilanciare solo quelli non tenuti.',
+      'Dopo il lancio (o decisione di fermarsi prima), segna una casella vuota: sezione alta \'Uno–Sei\' registra la somma dei dadi con quel numero; se totale alto ≥63, bonus di 35 punti.',
+      'Sezione bassa: Tris/Poker somma i 5 se 3 o 4 uguali; Full (3+2) 25; Scala piccola 30; Scala grande 40; Yahtzee (5 uguali) 50; Chance somma i 5; caselle non soddisfatte valgono 0; dopo 13 caselle riempite ciascuno, vince il totale più alto.',
+    ],
+    ar: [
+      'ارمِ النرد حتى 3 مرات في الدور: أول رمية 5 أحجار، ثم اضغط على النرد للاحتفاظ (يتحول للأرجواني) واضغط \'رمي\' لإعادة رمي غير المحتفظ به فقط.',
+      'بعد الرمي (أو قرار التوقف مبكرًا) اختر خانة فارغة في الجدول: القسم العلوي \'واحد–ستة\' يسجل مجموع النردات بهذا الرقم؛ إذا كان المجموع العلوي ≥63، مكافأة 35 نقطة.',
+      'القسم السفلي: ثلاثي/رباعي يسجل مجموع الخمسة إذا كان 3 أو 4 متطابقة؛ فول هاوس (3+2) 25؛ سلم صغير 30؛ سلم كبير 40؛ ياتزي (5 متطابقة) 50؛ فرصة تسجل مجموع الخمسة؛ الخانات غير المحققة تسجل 0؛ بعد ملء 13 خانة لكل لاعب، الأعلى نقاطًا يفوز.',
+    ],
+    tr: [
+      'Her turda en fazla 3 kez zar at: ilk atış 5 zar, sonra zarlara dokunarak tut (mor olur) ve \'At\' butonuna dokunarak sadece tutulmayanları yeniden at.',
+      'Attıktan sonra (veya erken durmaya karar verince) skor tablosunda boş bir kutu seç: üst bölüm \'Bir–Altı\' o sayıdaki zarların toplamını yazar; üst toplam ≥63 ise 35 bonus puan.',
+      'Alt bölüm: Üç/Dört benzer 3 veya 4 eşleşirse 5 zarın toplamı; Full House (3+2) 25; Küçük seri 30; Büyük seri 40; Yahtzee (5 eşleşme) 50; Şans 5 zarın toplamı; koşulu sağlamayan kutular 0 puan; 13 kutu dolunca yüksek toplam kazanır.',
+    ],
+    nl: [
+      'Gooi maximaal 3 keer per beurt: eerste worp 5 dobbelstenen, tik daarna dobbelstenen aan om te bewaren (worden paars) en tik \'Gooi\' om alleen de niet-bewaarde opnieuw te gooien.',
+      'Na het gooien (of besluit eerder te stoppen) kies een leeg vakje op het scoreblad: bovenste sectie \'Een–Zes\' noteert de som van dobbelstenen met dat getal; als bovenste totaal ≥63, bonus 35 punten.',
+      'Onderste sectie: Drie/Vier gelijke scoort som van alle 5 als er 3 of 4 gelijk zijn; Full House (3+2) 25; Kleine straat 30; Grote straat 40; Yahtzee (5 gelijk) 50; Kans scoort som van alle 5; niet vervulde vakjes scoren 0; na 13 gevulde vakjes per speler wint het hoogste totaal.',
+    ],
+    pl: [
+      'Rzucaj maksymalnie 3 razy w turze: pierwszy rzut 5 kośćmi, potem dotknij kości, aby je zatrzymać (stają się fioletowe) i dotknij \'Rzuć\', aby rzucić tylko niezatrzymanymi.',
+      'Po rzucie (lub decyzji o wcześniejszym zatrzymaniu) zaznacz puste pole w tabeli: górna sekcja \'Jedynki–Szóstki\' zapisuje sumę kości z tą liczbą; jeśli górna suma ≥63, bonus 35 punktów.',
+      'Dolna sekcja: Trójka/Kareta zapisuje sumę wszystkich 5, jeśli 3 lub 4 takie same; Full (3+2) 25; Mały strit 30; Duży strit 40; Yahtzee (5 takich samych) 50; Szansa zapisuje sumę wszystkich 5; niespełnione pola dają 0; po wypełnieniu 13 pól przez każdego, wyższa suma wygrywa.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

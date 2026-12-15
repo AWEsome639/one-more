@@ -307,6 +307,7 @@ import { GKalah } from '../games/GKalah';
 import { GAbalone } from '../games/GAbalone';
 import { GDomineering } from '../games/GDomineering';
 import { GChomp } from '../games/GChomp';
+import { GYahtzee } from '../games/GYahtzee';
 import { GPercentagePeak } from '../games/GPercentagePeak';
 import { GPercentageShopping } from '../games/GPercentageShopping';
 import { GPeripheralFocus } from '../games/GPeripheralFocus';
@@ -3020,6 +3021,8 @@ struct GameHost {
             } else {
               GPatternSequenceDraw({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'yahtzee') {
+            GYahtzee({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'chomp') {
             GChomp({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'domineering') {
