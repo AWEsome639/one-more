@@ -21,6 +21,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const SUIT_CH: string[] = ['♠', '♥', '♦', '♣'];
 const RANK_CH: string[] = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
@@ -45,9 +46,19 @@ export struct GGoFish {
   private aiTimer: number = -1;
   private testing: boolean = false;
   private startedAt: number = 0;
+  /** 联机：确定性洗牌/摸牌的 LCG 状态（共享种子初始化，两端序列一致） */
+  private rngState: number = 0;
+  /** 联机：本回合已做的问牌（a<点数>），换手时打包成一条消息发出 */
+  private lanAsks: string[] = [];
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
+    LanMatch.setSetupHandler((_s: number) => { this.reset(); });
+    if (LanMatch.isActive()) {
+      if (LanMatch.mySide() === Side.HOST) { LanMatch.beginSetup(Date.now() % 900000 + 1000); }
+      else { LanMatch.requestSetup(); }
+    }
     this.reset();
     this.startedAt = Date.now();
     setTimeout(() => { this.runSelfTest(); }, 80);
@@ -58,6 +69,28 @@ export struct GGoFish {
 
   private cancelAi(): void {
     if (this.aiTimer >= 0) { clearTimeout(this.aiTimer); this.aiTimer = -1; }
+  }
+
+  /** 我方座位（0 先手/host；1 后手/AI 或联机客机） */
+  private myTurnIndex(): number {
+    if (!LanMatch.isActive()) { return 0; }
+    return LanMatch.mySide() === Side.HOST ? 0 : 1;
+  }
+
+  private isMyTurn(): boolean {
+    if (this.over) { return false; }
+    if (LanMatch.isActive()) { return LanMatch.myTurn() && this.turn === this.myTurnIndex(); }
+    return this.turn === 0;
+  }
+
+  private nextRand(): number {
+    this.rngState = (Math.imul(this.rngState, 1664525) + 1013904223) >>> 0;
+    return this.rngState / 4294967296;
+  }
+
+  private rand(): number {
+    if (LanMatch.isActive() && this.rngState !== 0) { return this.nextRand(); }
+    return Math.random();
   }
 
   // ───────── 牌面（纯函数） ─────────
@@ -77,7 +110,7 @@ export struct GGoFish {
   private shuffled(cards: number[]): number[] {
     const a: number[] = cards.slice();
     for (let i = a.length - 1; i > 0; i--) {
-      const j: number = Math.floor(Math.random() * (i + 1));
+      const j: number = Math.floor(this.rand() * (i + 1));
       const t: number = a[i]; a[i] = a[j]; a[j] = t;
     }
     return a;
@@ -170,6 +203,8 @@ export struct GGoFish {
 
   private reset(): void {
     this.cancelAi();
+    if (LanMatch.isActive()) { this.resetLan(); return; }
+    this.rngState = 0;
     const deck: number[] = [];
     for (let i = 0; i < 52; i++) { deck.push(i); }
     const sh: number[] = this.shuffled(deck);
@@ -186,8 +221,165 @@ export struct GGoFish {
     this.tickN++;
   }
 
+  /** 联机发牌：两端同一 seed 生成同一副牌；各端 handP=自己手牌、handA=对手手牌（界面只显示张数） */
+  private resetLan(): void {
+    this.cancelAi();
+    const seed: number = LanMatch.seedValue();
+    const meIdx: number = this.myTurnIndex();
+    this.over = false;
+    this.turn = 0;
+    this.booksP = 0;
+    this.booksA = 0;
+    this.handP = [];
+    this.handA = [];
+    this.stock = [];
+    this.lanAsks = [];
+    if (seed <= 0) {
+      this.rngState = 0;
+      this.msg = meIdx === 0 ? TG('轮到你了：点一张手里的牌，问对手有没有同点数的牌') : TG('轮到对手');
+      this.tickN++;
+      return;
+    }
+    this.rngState = seed >>> 0;
+    const deck: number[] = [];
+    for (let i = 0; i < 52; i++) { deck.push(i); }
+    const sh: number[] = this.shuffled(deck);
+    const p0: number[] = sh.slice(0, 7);
+    const p1: number[] = sh.slice(7, 14);
+    if (meIdx === 0) { this.handP = p0; this.handA = p1; } else { this.handP = p1; this.handA = p0; }
+    this.stock = sh.slice(14);
+    this.normalizeP();
+    this.normalizeA();
+    this.msg = meIdx === 0 ? TG('轮到你了：点一张手里的牌，问对手有没有同点数的牌') : TG('轮到对手');
+    this.tickN++;
+  }
+
+  /** 联机：把本回合已做的问牌打包发给对方（ending=true 表示本回合结束后本局终局） */
+  private sendLanTurn(ending: boolean): void {
+    if (!LanMatch.isActive()) { return; }
+    if (!LanMatch.myTurn()) { return; }
+    const mv: string = 't' + this.lanAsks.join(',') + (ending ? '!' : '');
+    this.lanAsks = [];
+    console.info('GFNET send=' + mv);
+    LanMatch.record(mv);
+  }
+
+  /** 联机：我方回合开始（手空先摸 1 张；牌堆空且手空 ⇒ 终局并通知对方） */
+  private beginMyLanTurn(): void {
+    this.turn = this.myTurnIndex();
+    this.lanAsks = [];
+    if (this.handP.length === 0) {
+      if (this.stock.length > 0) {
+        const c: number = this.drawCard(0);
+        this.normalizeP();
+        this.msg = TG('你摸到') + ' ' + this.label(c) + TG('，现在轮到你了');
+      } else {
+        this.sendLanTurn(true);
+        this.finishByBooks();
+        return;
+      }
+    } else {
+      this.msg = TG('轮到你了：点一张手里的牌，问对手有没有同点数的牌');
+    }
+    this.tickN++;
+  }
+
+  /** 联机：我方问牌（本地立即生效并累积到手牌包，换手时才发） */
+  private lanAsk(r: number): void {
+    const R: string = this.rankName(r);
+    const given: number = this.giveFromAI(r);
+    this.lanAsks.push('a' + String(r));
+    if (given > 0) {
+      const formed: number = this.normalizeP();
+      this.msg = TG('对手给了你') + ' ' + String(given) + ' ' + TG('张') + ' ' + R
+        + (formed > 0 ? TG('，成书') + ' +' + String(formed) : TG('，继续问'));
+      Haptics.tap();
+      this.tickN++;
+      if (this.handP.length === 0) {
+        if (this.stock.length > 0) {
+          const c: number = this.drawCard(0);
+          this.normalizeP();
+          this.msg = this.msg + '，' + TG('你摸到') + ' ' + this.label(c);
+          this.tickN++;
+          return;
+        }
+        // 手空且牌堆空：本局结束，把本轮（含终局标记）发给对方
+        this.sendLanTurn(true);
+        this.finishByBooks();
+        return;
+      }
+      return;
+    }
+    const c: number = this.drawCard(0);
+    if (c >= 0) {
+      const formed: number = this.normalizeP();
+      const matched: boolean = this.rankIdx(c) === r;
+      const cont: boolean = matched && this.handP.length > 0;
+      this.msg = TG('对手说没有') + '，' + TG('你摸到') + ' ' + this.label(c)
+        + (formed > 0 ? TG('，成书') + ' +' + String(formed) : '')
+        + (cont ? TG('，可以继续问') : TG('，轮到对手'));
+      Haptics.tap();
+      this.tickN++;
+      if (cont) { return; }
+      this.sendLanTurn(false);
+      this.turn = 1 - this.myTurnIndex();
+      this.tickN++;
+      return;
+    }
+    this.msg = TG('牌堆空了，只能过') + TG('，轮到对手');
+    this.tickN++;
+    this.sendLanTurn(false);
+    this.turn = 1 - this.myTurnIndex();
+    this.tickN++;
+  }
+
+  /** 联机：对方一条回合消息内的单次问牌（以对方为行动者镜像复演；牌堆/摸牌确定性一致） */
+  private remoteAsk(r: number): void {
+    const given: number = this.giveFromPlayer(r);
+    if (given > 0) {
+      this.normalizeA();
+      if (this.handA.length === 0 && this.stock.length > 0) {
+        this.drawCard(1);
+        this.normalizeA();
+      }
+    } else {
+      const c: number = this.drawCard(1);
+      if (c >= 0) { this.normalizeA(); }
+    }
+  }
+
+  /** 联机：收到对方整回合 t<a0,a4,...>[!] */
+  private applyRemote(d: string): void {
+    console.info('GFNET recv=' + d);
+    if (this.over || !LanMatch.isActive()) { return; }
+    if (!d.startsWith('t')) { return; }
+    let body: string = d.substring(1);
+    let ending: boolean = false;
+    if (body.length > 0 && body.charAt(body.length - 1) === '!') {
+      ending = true;
+      body = body.substring(0, body.length - 1);
+    }
+    if (body.length > 0) {
+      const parts: string[] = body.split(',');
+      for (let i = 0; i < parts.length; i++) {
+        const part: string = parts[i];
+        if (!part.startsWith('a')) { return; }
+        const r: number = Number.parseInt(part.substring(1), 10);
+        if (isNaN(r) || r < 0 || r > 12) { return; }
+        this.remoteAsk(r);
+      }
+    }
+    Haptics.tap();
+    this.tickN++;
+    if (ending) {
+      this.finishByBooks();
+      return;
+    }
+    this.beginMyLanTurn();
+  }
+
   private scheduleAi(delay: number): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(); }, delay);
   }
@@ -217,8 +409,9 @@ export struct GGoFish {
 
   /** 玩家点手里一张牌 ⇒ 问这个点数 */
   private tapCard(card: number): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (!this.isMyTurn()) { return; }
     if (this.handP.indexOf(card) < 0) { return; }
+    if (LanMatch.isActive()) { this.lanAsk(this.rankIdx(card)); return; }
     this.playerAsk(this.rankIdx(card));
   }
 
@@ -328,7 +521,8 @@ export struct GGoFish {
     this.cancelAi();
     this.turn = -1;
     const solved: boolean = this.booksP > this.booksA;
-    this.msg = solved ? TG('你赢了！') : (this.booksP === this.booksA ? TG('和棋') : TG('电脑赢了！'));
+    this.msg = solved ? TG('你赢了！') : (this.booksP === this.booksA ? TG('和棋')
+      : (LanMatch.isActive() ? TG('对手赢了') : TG('电脑赢了！')));
     this.tickN++;
     if (this.testing) { return; }
     console.info('GOFISHEND solved=' + String(solved) + ' p=' + String(this.booksP) + ' a=' + String(this.booksA)
@@ -341,7 +535,7 @@ export struct GGoFish {
   }
 
   private hint(): void {
-    if (this.over || this.turn !== 0) { return; }
+    if (!this.isMyTurn()) { return; }
     const cands: number[] = this.ranksInHand(this.handP);
     if (cands.length === 0) { this.msg = TG('手里没有牌，先等下一轮摸牌'); this.tickN++; return; }
     let best: number = cands[0];
@@ -449,13 +643,15 @@ export struct GGoFish {
       Row({ space: Space.sm }) {
         Text(TG('钓鱼')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
           .fontColor(this.theme.ink).layoutWeight(1)
-        Text(TG('你') + ' ' + String(this.handP.length) + ' ' + TG('张') + ' : ' + TG('电脑') + ' ' + String(this.handA.length) + ' ' + TG('张'))
+        Text(TG('你') + ' ' + String(this.handP.length) + ' ' + TG('张') + ' : '
+          + (LanMatch.isActive() ? TG('对手') : TG('电脑')) + ' ' + String(this.handA.length) + ' ' + TG('张'))
           .fontSize(FontSize.sm).fontColor(Palette.violet)
       }
       .width('100%')
 
       Row({ space: Space.sm }) {
-        Text(TG('成书') + ' ' + TG('你') + ' ' + String(this.booksP) + ' : ' + String(this.booksA) + ' ' + TG('电脑'))
+        Text(TG('成书') + ' ' + TG('你') + ' ' + String(this.booksP) + ' : ' + String(this.booksA) + ' '
+          + (LanMatch.isActive() ? TG('对手') : TG('电脑')))
           .fontSize(FontSize.xs).fontColor(Palette.violet).layoutWeight(1)
         Text(TG('牌堆') + ' ' + String(this.stock.length)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
       }
