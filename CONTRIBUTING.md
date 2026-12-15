@@ -29,11 +29,11 @@ python tools\check_ai_explain.py          # AI 讲解是否真的被调用
 bash build.sh assembleHap                 # 构建
 ```
 
-提 PR 前请至少跑 `check_all.py`（聚合 `tools/check_all.py` 里 `GATES` 列出的 46 项文本门禁：纯标准库、只读仓库内文件，不编译、不开模拟器，干净克隆上约 2 分钟，其中 `check_i18n` 单独约 79 秒）。**「一键门禁」不等于全覆盖**：仓库里共 52 个 `check_*.py`（`tools/` 下 51 个 + `工具/check_howto.py`），另有 6 个未接入，只剩「只报告」一类：
+提 PR 前请至少跑 `check_all.py`（聚合 `tools/check_all.py` 里 `GATES` 列出的 51 项文本门禁：纯标准库、只读仓库内文件，不编译、不开模拟器，本机实测约 150 秒、CI 的 `ubuntu-latest` 约 76 秒，其中 `check_i18n` 单独约 79 秒）。**「一键门禁」不等于全覆盖**：仓库里共 52 个 `check_*.py`（`tools/` 下 51 个 + `工具/check_howto.py`），只有 1 个未接入，且不是「假通过」而是「本地素材」：
 
-- **6 个只报告、退出码不由检查结果决定**：`check_hardcoded_zh`、`check_howto_langs`、`check_howto_latin_terms`、`check_howto_untranslated`、`check_threshold_expr` 跑完必为 0；`check_submission_assets` 算出了 `ok` 却只 `print('ALL PASS'/'HAS FAIL')`，进程仍为 0，而且顶层 `import PIL`，缺 Pillow 时直接 `ImportError` 退出 1——退出码看环境不看结果。接进来只会得到假通过，得先给退出码语义。
+- **1 个未接入：`check_submission_assets`**——提审材料本地素材 dry-run。它要核对的 `上架材料/截图-1080x2340/` 与 1024/512/216 图标**没有入库**（`.gitignore` 白名单未放行），干净克隆里必然缺、如实退出 1，接进 `GATES` 就是永久假红。它已去掉顶层 `PIL` 依赖（改标准库读 PNG 的 IHDR，0/1 退出码，精确包名缺失时兜底 `release/` 下最新 `onemore-2.0.1-release-signed-*.app`），本机有素材时单独跑 `python3 tools/check_submission_assets.py`，0 = `ALL PASS`、1 = `HAS FAIL`。
 
-清单与数字都写在 `tools/check_all.py` 顶部注释里。「有退出码但存量为红」这一类已经清零：红着的时候不接进门禁，免得一条永远红的门禁被大家学会忽略；修绿了才接。
+清单与数字都写在 `tools/check_all.py` 顶部注释里。「有退出码但存量为红」与「只报告、退出码不表达结果」两类都已清零：红着的时候不接进门禁，免得一条永远红的门禁被大家学会忽略；修绿了、退出码能表达结果了才接。
 
 **2026-12-15 第二轮：原先红着的 6 个里有 4 个修绿并接进门禁（40 → 44 项）**
 
@@ -55,7 +55,20 @@ bash build.sh assembleHap                 # 构建
 
 两把尺子都先过自检（`check_focusable --self-test` 5 条反证；`check_i18n` 内建 11 条解析器反证）再实跑退出 0，才接进 `GATES`。`check_all.py` 的单项超时同时从 120 s 提到 300 s：`check_i18n` 要解析 `GameI18n`（5238 条 × 10 语言）并全仓扫裸中文，本机实测约 79 秒，120 s 余量太薄。
 
-**CI 与本地门禁的分工**：`.github/workflows/ci.yml` 的 `Code Structure Check` 现在跑 4 项仓库结构检查（JSON 语法、`.ets` 非空、LOC 统计、签名口令扫描）+ `tools/check_ci_whitelist.py` 白名单自校验 + **`tools/check_all.py` 的 46 项文本门禁**。2026-12-15 起在 `ubuntu-latest` 上实跑通过：接线时跑出 `GATES PASS 40/40`（run [#5157](https://github.com/AWEsome639/one-more/actions/runs/49428371866)），第二轮把 4 把修绿的门禁接进来后为 `GATES PASS 44/44`（run [#5161](https://github.com/AWEsome639/one-more/actions/runs/49430269672)），第三轮两把接完为 `GATES PASS 46/46`（run [#5163](https://github.com/AWEsome639/one-more/actions/runs/49432976935)）。这些检查要么读 `entry/`、`docs/` 等仓库内文件，要么是自包含的矩阵/表检查，干净克隆就能跑——此前「这些脚本读本机 DevEco 工作区、放不上 runner」的判断对它们不成立。
+**2026-12-15 第四轮：6 个「只报告」补上退出码语义与反证自检，5 个接进门禁（46 → 51 项）**
+
+| 门禁 | 原来只报告的问题 | 改了什么 / 实跑结果 |
+|---|---|---|
+| `check_hardcoded_zh` | 无 `sys.exit`，跑完必为 0；正则只认单引号 | 补双引号与模板串两种写法，自检 9 条反证；全仓 **0** 处，退出 0 |
+| `check_howto_langs` | `main()` 显式 `return 0`（docstring 自己写着「只报告」） | 不足 12 语返回 1，自检 2 条；**394 款全部 ≥12 语**，退出 0 |
+| `check_howto_latin_terms` | 列出 29 条疑似未译，但恒退出 0，且没区分正当借用 | 9 个正当拉丁 token 进白名单（`AEIOU` `GOAL` `brunch` `emoji` `tihs` `Enter` `minimax` `Spoonerism` `anagram`，逐条写了理由），白名单外 token 退出 1；**29 处全在白名单**，退出 0 |
+| `check_howto_untranslated` | 判据对 9 语一律「含汉字就算没翻」——日文 **1191/1193 条假阳性**，恒退出 0 所以没人发现 | 按语言分开判：ja 必须含假名（1193 条 **0 条无假名**）；ko 汉字只放行 3 处有意的（麻将 `萬`/`筒`、三国棋 `三方`）；其余 7 语仍按 CJK 汉字；任一语言与 zh 原文逐字相同也算。9 语 `bad` 全 0，退出 0，自检 9 条 |
+| `check_threshold_expr` | 无 `sys.exit`，跑完必为 0 | 有违反返回 1，自检 4 条；**88 文件 153 条表达式 0 违反**，退出 0 |
+| `check_submission_assets` | 算出 `ok` 却只 print；顶层 `import PIL`，缺 Pillow 直接 ImportError 退出 1 | 见上：退出码 0/1 + 去掉 Pillow + 包名兜底；**因素材未入库仍不接入** |
+
+5 个接入脚本都先过 `--self-test` 再实跑退出 0 才接线；在干净克隆上 `python3 tools/check_all.py` 输出 `GATES PASS 51/51`（150 秒）。
+
+**CI 与本地门禁的分工**：`.github/workflows/ci.yml` 的 `Code Structure Check` 现在跑 4 项仓库结构检查（JSON 语法、`.ets` 非空、LOC 统计、签名口令扫描）+ `tools/check_ci_whitelist.py` 白名单自校验 + **`tools/check_all.py` 的 51 项文本门禁**。2026-12-15 起在 `ubuntu-latest` 上实跑通过：接线时跑出 `GATES PASS 40/40`（run [#5157](https://github.com/AWEsome639/one-more/actions/runs/49428371866)），第二轮把 4 把修绿的门禁接进来后为 `GATES PASS 44/44`（run [#5161](https://github.com/AWEsome639/one-more/actions/runs/49430269672)），第三轮两把接完为 `GATES PASS 46/46`（run [#5163](https://github.com/AWEsome639/one-more/actions/runs/49432976935)），第四轮 5 个只报告脚本接完为 `GATES PASS 51/51`（run [#5165](https://github.com/AWEsome639/one-more/actions/runs/49436089031)，text gates 一步 76 秒）。这些检查要么读 `entry/`、`docs/` 等仓库内文件，要么是自包含的矩阵/表检查，干净克隆就能跑——此前「这些脚本读本机 DevEco 工作区、放不上 runner」的判断对它们不成立。
 
 **仍不在 CI 里的是需要真机与工具链的部分**：`tools/verify_*.sh` 共 7 个脚本仍写着本机 `hdc` 路径（如 `verify_all.sh` 里 `$HOME/Library/Huawei/command-line-tools/...` 与 `/Users/.../One More/...`），PR [#42](https://github.com/AWEsome639/one-more/pull/42) 只清理了 22 个 `tools/*.py` 的仓库内路径。所以**构建、装机、真机验收仍以本地为准**；文本门禁这条线，CI 与本地现在是同一套。
 
