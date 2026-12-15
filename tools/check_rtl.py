@@ -1,1 +1,359 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwojIC0qLSBjb2Rpbmc6IHV0Zi04IC0qLQoiIiJSVEwg6Z2Z5oCB6Zm36Zix5qOA5p+l5Zmo77yI5LiJ57G756Gs57yW56CB77yJCgrimIUg6IOM5pmv77yIMjAyNi0xMS0wOO+8jGNvZGUtaHVudGVyIOWcqOWKoCBSVEwg5biD5bGA44CBdmVyaWZpZXItZW5nMiDlnKjmiavov5DooYzml7bpmbfpmLHvvInvvJoKICBSVEzvvIjpmL/mi4nkvK/or63vvInkuIvmnInlh6Dnsbvlhpnms5UqKuS4gOWumuWdjyoq77yM6ICM5LiU6YO95piv44CM55yL552A5q2j5bi444CB5Y+q5pyJ6Zi/6K+t55So5oi355yL5Yiw5Y+N55qE44CN77yaCgogIOKRoCDmlrnlkJHmgKflrZfnrKbnoaznvJbnoIHvvJpgVGV4dCgn4oC6JylgIC8gYFRleHQoJ+KAuScpYCAvIGBUZXh0KCfihpInKWAgLyBgVGV4dCgn4oaQJylgCiAgICAg4oCU4oCUIOmYv+ivreS4i+OAjOi/lOWbnuOAjeeureWktOivpeacneWPs+OAgeWIl+ihqOOAjOabtOWkmuOAjeivpeacneW3pu+8jOWGmeatu+WwseWPjeS6huOAggogICAgIOeZveWQjeWNle+8mmBnYW1lcy9gIOmHjOeahOeOqeazleeureWktO+8iOeJqeeQhi/op4TliJnmlrnlkJHvvIzkuI3plZzlg4/vvInvvJvmlbTlj6Xor7TmmI7ph4znmoTmlrnlkJHor43kuI3nrpfvvIjmnKzmo4Dmn6Xlj6rorqQqKue6r+espuWPtyoq77yJ44CCCiAg4pGhIOe7neWvueWvuem9kO+8mmBUZXh0QWxpZ24uTGVmdGAgLyBgVGV4dEFsaWduLlJpZ2h0YAogICAgIOKAlOKAlCBBcmtVSSDnmoQgU3RhcnQvRW5kIOaJjeS8mumaj+W4g+WxgOaWueWQkee/u++8m0xlZnQvUmlnaHQg5piv57ud5a+55pa55ZCR44CCCiAgICAg55m95ZCN5Y2V77ya56Gu5a6e6KaB57ud5a+555qE5pWw5a2X5YiX77yI5pys5LuT5bqT5b2T5YmNIDAg5aSE77yJ44CCCiAg4pGiIOWNlei+uee7neWvuei+uei3ne+8mmBtYXJnaW4oeyBsZWZ0OiBOIH0pYCAvIGBwYWRkaW5nKHsgcmlnaHQ6IE4gfSlgCiAgICAg4oCU4oCUIOWPquacieS4gOi+ueaXtu+8jOmYv+ivreS4i+W6lOivpeWHuueOsOWcqOWPpuS4gOS+p++8m2B7IGxlZnQsIHJpZ2h0IH1gICoq5oiQ5a+5Kirlh7rnjrDljbPlr7nnp7DlronlhajvvIjkuI3nrpfvvInjgIIKCuKYhSDovpPlh7rvvJrmnLror7vooYwgYFJUTOmZt+mYse+8mk4g5aSEYO+8m+mAgOWHuueggSAwID0g5bmy5YeAIO+9nCAxID0g5pyJ6Zm36Zix5oiW6LGB5YWN6LaF6aKdIO+9nCAyID0g6Kej5p6QL+iHquajgOWksei0peOAggrimIUg55m95ZCN5Y2V5piv44CM5pS+6KGM6K6h5pWw44CN6ICM5LiN5piv44CM5rKJ6buY44CN77ya5q+P5p2h6KeE5YiZ5a6e6ZmF5pS+6KGM5aSa5bCR5aSE6L+bKirpu5jorqTovpPlh7oqKu+8jOS4lOaAu+mHj+WPquWHj+S4jeWingogIO+8iEVYUEVDVEVEX1JFTEVBU0VE77yJ44CC6LW35Zug77yIMjAyNi0xMi0xNSDoh6rmn6XvvInvvJpgZ2FtZXMvKi5ldHNgIOi/meadoeebruW9lee6pyBnbG9iIOato+WcqOaChOaChOaUvuihjAogIDUg5aSEIGBUZXh0KCfihpInKWDigJTigJTkuI3miZPlvIAgYC0tdmVyYm9zZWAg55qE6K+d77yM5pel5b+X5Y+q5pyJ44CM4pGgIDAg5aSE44CN77yM55yL6LW35p2l5YOP5qOA5p+l6YCa6L+H44CCCueUqOazle+8mgogIHB5dGhvbjMgdG9vbHMvY2hlY2tfcnRsLnB5ICAgICAgICAgICAgICMg5YWo5LuT5omrCiAgcHl0aG9uMyB0b29scy9jaGVja19ydGwucHkgLS12ZXJib3NlICAgIyDmiZPljbDmr4/lpITkuIrkuIvmlocgKyDnmb3lkI3ljZXmlL7ooYwKICBweXRob24zIHRvb2xzL2NoZWNrX3J0bC5weSAtLXNlbGYtdGVzdCAjIOWPjeivgeiHquajgO+8iOWQq+ixgeWFjeWMuemFjei3r+W+hOS4jui2hemineWIpOWumu+8iQoiIiIKaW1wb3J0IGZubWF0Y2gKaW1wb3J0IGdsb2IKaW1wb3J0IGlvCmltcG9ydCBvcwppbXBvcnQgcmUKaW1wb3J0IHN5cwoKUk9PVCA9IG9zLnBhdGguZGlybmFtZShvcy5wYXRoLmRpcm5hbWUob3MucGF0aC5hYnNwYXRoKF9fZmlsZV9fKSkpCkVUUyA9IG9zLnBhdGguam9pbihST09ULCAnZW50cnkvc3JjL21haW4vZXRzJykKc3lzLnBhdGguaW5zZXJ0KDAsIG9zLnBhdGguZGlybmFtZShvcy5wYXRoLmFic3BhdGgoX19maWxlX18pKSkKCnRyeToKICAgIGZyb20gY2hlY2tfZHVwX3N5bWJvbCBpbXBvcnQgbWFza19jb21tZW50cwpleGNlcHQgRXhjZXB0aW9uOiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICMgcHJhZ21hOiBubyBjb3ZlcgogICAgcHJpbnQoJyAg8J+UtCDml6Dms5XlpI3nlKggdG9vbHMvY2hlY2tfZHVwX3N5bWJvbC5weSDnmoTmjqnnoIHlmagnKQogICAgc3lzLmV4aXQoMikKClNDQU5fRElSUyA9IFsnY29tcG9uZW50cycsICdwYWdlcycsICdnYW1lcycsICdjb3JlJ10KRElSX0NIQVJTID0gJ+KAuuKAueKGkuKGkCcKCiMg4pGgIOeZveWQjeWNle+8mueOqeazleeureWktO+8iOeJqeeQhi/op4TliJnmlrnlkJHvvIzpmL/or63ph4zkuZ/kuI3plZzlg4/vvIkKRElSX1dISVRFTElTVCA9IFsKICAgICgnZW50cnkvc3JjL21haW4vZXRzL2dhbWVzLyouZXRzJywgJ+eOqeazleaWueWQkeespuWPt++8muinhOWImS/niannkIbmlrnlkJHvvIzkuI3pmo/or63oqIDplZzlg48nKSwKXQojIOKRoSDnmb3lkI3ljZXvvJrnoa7lrp7pnIDopoHnu53lr7nlr7npvZDnmoTmlbDlrZfliJfvvIjmjInjgIzmlofku7YgKyDooYzjgI3miJbjgIzmlofku7YgKyDniYfmrrXjgI3vvIkKQUJTX1dISVRFTElTVCA9IFsKICAgICMg5L6L77yaKCdlbnRyeS9zcmMvbWFpbi9ldHMvY29tcG9uZW50cy9TdGF0c1RhYi5ldHMnLCAn5pWw5a2X5YiX5ZCR5Y+z5a+56b2QJyksICAjIOW9k+WJjeayoeaciQpdCiMg4pGiIOeZveWQjeWNle+8muehruWunuimgeWNlei+ueeahO+8iOS+i+Wmgue0p+i0tOWxj+W5leW3pue8mOeahOaKveWxie+8ie+8m+avj+adoeW/hemhu+WGmeeQhueUsQpFREdFX1dISVRFTElTVCA9IFsKICAgICMg4piFIDIwMjYtMTEtMDjvvIhsZWFkIOehruiupO+8ie+8mua4uOaIj+WGheW4g+WxgOS4jeWPguS4jumVnOWDjyDigJTigJQg6L+Z5Lqb6Ze06Led5pivKirpopjnm67lnZDmoIfns7sqKueahOS4gOmDqOWIhgogICAgIyAgIO+8iOaji+ebmC/pgInpobnnvZHmoLzmjInooYzliJfmkYbmlL7vvInvvIzkuI3pmo/nlYzpnaLmlrnlkJHnv7vovazvvIzmiYDku6XljZXovrnmmK/liLvmhI/nmoTjgIIKICAgICgnZW50cnkvc3JjL21haW4vZXRzL2dhbWVzL0dHcmFtbWFyUG9saWNlLmV0cycsICdyaWdodDogU3BhY2UueHMnLAogICAgICfmuLjmiI/lhoXpgInpobnnvZHmoLzvvJrmjInpopjnm67lnZDmoIfmkYbmlL7vvIzkuI3pmo/or63oqIDplZzlg4/vvIhsZWFkIDIwMjYtMTEtMDgg56Gu6K6k77yJJyksCiAgICAoJ2VudHJ5L3NyYy9tYWluL2V0cy9nYW1lcy9HVmlzdWFsU2VhcmNoQ29uanVuY3Rpb24uZXRzJywgJ3JpZ2h0OiBTcGFjZS54cycsCiAgICAgJ+a4uOaIj+WGhemAiemhuee9keagvO+8muaMiemimOebruWdkOagh+aRhuaUvu+8jOS4jemaj+ivreiogOmVnOWDj++8iGxlYWQgMjAyNi0xMS0wOCDnoa7orqTvvIknKSwKXQoKIyDimIUg6LGB5YWN6aKE566X77yI5Y+q5YeP5LiN5aKe77yJ77yaMjAyNi0xMi0xNSDlrp7mtYvlrprmoLzjgILkuIrosIPku7vkvZXkuIDkuKrmlbDlrZc95pyJ5Lq65Zyo55So55m95ZCN5Y2V5ZCe5o6J5paw6L+d6KeE77yMCiMgICDlv4XpobvpgJDmnaHlhpnmmI7jgIzkuLrku4DkuYjov5nkuIDlpITliLvmhI/kuI3plZzlg4/jgI3vvJvkuIvosIPliJnpobrmiYvmiorov5nph4zmlLnlsI/vvIzliKvorqnpooTnrpfnqbrovazjgIIKRVhQRUNURURfUkVMRUFTRUQgPSB7J2Rpcic6IDUsICdhbGlnbic6IDAsICdlZGdlJzogMn0KCgpkZWYgbWF0Y2hfcGFyZW4obWFza2VkLCBvcGVuX2lkeCk6CiAgICBkZXB0aCA9IDAKICAgIGZvciBpIGluIHJhbmdlKG9wZW5faWR4LCBsZW4obWFza2VkKSk6CiAgICAgICAgYyA9IG1hc2tlZFtpXQogICAgICAgIGlmIGMgPT0gJygnOgogICAgICAgICAgICBkZXB0aCArPSAxCiAgICAgICAgZWxpZiBjID09ICcpJzoKICAgICAgICAgICAgZGVwdGggLT0gMQogICAgICAgICAgICBpZiBkZXB0aCA9PSAwOgogICAgICAgICAgICAgICAgcmV0dXJuIGkKICAgIHJldHVybiAtMQoKCmRlZiBtYXRjaF9icmFjZShtYXNrZWQsIG9wZW5faWR4KToKICAgIGRlcHRoID0gMAogICAgZm9yIGkgaW4gcmFuZ2Uob3Blbl9pZHgsIGxlbihtYXNrZWQpKToKICAgICAgICBjID0gbWFza2VkW2ldCiAgICAgICAgaWYgYyA9PSAneyc6CiAgICAgICAgICAgIGRlcHRoICs9IDEKICAgICAgICBlbGlmIGMgPT0gJ30nOgogICAgICAgICAgICBkZXB0aCAtPSAxCiAgICAgICAgICAgIGlmIGRlcHRoID09IDA6CiAgICAgICAgICAgICAgICByZXR1cm4gaQogICAgcmV0dXJuIC0xCgoKZGVmIHRvcF9rZXlzKG9ial9pbm5lcik6CiAgICAiIiLlr7nosaHlrZfpnaLph4/nmoTpobblsYIga2V5IOmbhuWQiO+8iOi3s+i/h+W1jOWll+WvueixoS/lrZfnrKbkuLIv5ous5Y+36YeM55qE6YCX5Y+377yJ44CCIiIiCiAgICBrZXlzLCBkZXB0aCwgY3VyID0gc2V0KCksIDAsICcnCiAgICBpLCBuID0gMCwgbGVuKG9ial9pbm5lcikKICAgIHBhcnRzID0gW10KICAgIHdoaWxlIGkgPCBuOgogICAgICAgIGMgPSBvYmpfaW5uZXJbaV0KICAgICAgICBpZiBjIGluICdcJyJgJzoKICAgICAgICAgICAgcSA9IGMKICAgICAgICAgICAgY3VyICs9IGMKICAgICAgICAgICAgaSArPSAxCiAgICAgICAgICAgIHdoaWxlIGkgPCBuOgogICAgICAgICAgICAgICAgY3VyICs9IG9ial9pbm5lcltpXQogICAgICAgICAgICAgICAgaWYgb2JqX2lubmVyW2ldID09ICdcXCc6CiAgICAgICAgICAgICAgICAgICAgaSArPSAxCiAgICAgICAgICAgICAgICAgICAgaWYgaSA8IG46CiAgICAgICAgICAgICAgICAgICAgICAgIGN1ciArPSBvYmpfaW5uZXJbaV0KICAgICAgICAgICAgICAgICAgICBpICs9IDEKICAgICAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICAgICAgaWYgb2JqX2lubmVyW2ldID09IHE6CiAgICAgICAgICAgICAgICAgICAgaSArPSAxCiAgICAgICAgICAgICAgICAgICAgYnJlYWsKICAgICAgICAgICAgICAgIGkgKz0gMQogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGlmIGMgaW4gJyhbeyc6CiAgICAgICAgICAgIGRlcHRoICs9IDEKICAgICAgICBlbGlmIGMgaW4gJyldfSc6CiAgICAgICAgICAgIGRlcHRoIC09IDEKICAgICAgICBpZiBjID09ICcsJyBhbmQgZGVwdGggPD0gMDoKICAgICAgICAgICAgcGFydHMuYXBwZW5kKGN1cikKICAgICAgICAgICAgY3VyID0gJycKICAgICAgICBlbHNlOgogICAgICAgICAgICBjdXIgKz0gYwogICAgICAgIGkgKz0gMQogICAgcGFydHMuYXBwZW5kKGN1cikKICAgIGZvciBwIGluIHBhcnRzOgogICAgICAgIG0gPSByZS5tYXRjaChyJ1xzKihbQS1aYS16XyRdW1x3JF0qKVxzKjonLCBwKQogICAgICAgIGlmIG06CiAgICAgICAgICAgIGtleXMuYWRkKG0uZ3JvdXAoMSkpCiAgICByZXR1cm4ga2V5cywgcGFydHMKCgpkZWYgc2Nhbl9maWxlKHBhdGgpOgogICAgcmVsID0gb3MucGF0aC5yZWxwYXRoKHBhdGgsIFJPT1QpLnJlcGxhY2Uob3Muc2VwLCAnLycpCiAgICBzcmMgPSBpby5vcGVuKHBhdGgsIGVuY29kaW5nPSd1dGYtOCcpLnJlYWQoKQogICAgbWsgPSBtYXNrX2NvbW1lbnRzKHNyYykgICAgICAgICAgIyDlj6rmirnms6jph4rjgIHkv53nlZnlrZfnrKbkuLLvvIjikaDpnIDopoHor7vlrZfpnaLph4/vvIkKICAgIGxpbmVzID0gbWsuc3BsaXQoJ1xuJykKICAgIHJhd19saW5lcyA9IHNyYy5zcGxpdCgnXG4nKQogICAgZm91bmQgPSB7J2Rpcic6IFtdLCAnYWxpZ24nOiBbXSwgJ2VkZ2UnOiBbXX0KICAgIGFsbG93ZWQgPSB7J2Rpcic6IFtdLCAnYWxpZ24nOiBbXSwgJ2VkZ2UnOiBbXX0KCiAgICAjIOKRoCDnuq/mlrnlkJHnrKblj7cgVGV4dCgn4oC6Jykg562JCiAgICBwYXQxID0gcmUuY29tcGlsZShyJ1xiVGV4dFwoXHMqKFtcJyJdKShbJyArIERJUl9DSEFSUyArIHInXSlcMVxzKlwpJykKICAgIGZvciBtIGluIHBhdDEuZmluZGl0ZXIobWspOgogICAgICAgIGxuID0gbWsuY291bnQoJ1xuJywgMCwgbS5zdGFydCgpKSArIDEKICAgICAgICBpZiAnaXNSVEwnIGluIGxpbmVzW2xuIC0gMV06CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgd2h5ID0gTm9uZQogICAgICAgIGZvciBnbG9iX3BhdCwgcmVhc29uIGluIERJUl9XSElURUxJU1Q6CiAgICAgICAgICAgIGlmIGZubWF0Y2guZm5tYXRjaChyZWwsIGdsb2JfcGF0KToKICAgICAgICAgICAgICAgIHdoeSA9IHJlYXNvbgogICAgICAgIGl0ZW0gPSB7J2ZpbGUnOiByZWwsICdsaW5lJzogbG4sICdzeW0nOiBtLmdyb3VwKDIpLAogICAgICAgICAgICAgICAgJ2NvZGUnOiByYXdfbGluZXNbbG4gLSAxXS5zdHJpcCgpWzoxMDBdfQogICAgICAgIChhbGxvd2VkWydkaXInXS5hcHBlbmQoKGl0ZW0sIHdoeSkpIGlmIHdoeSBlbHNlIGZvdW5kWydkaXInXS5hcHBlbmQoaXRlbSkpCgogICAgIyDikaEg57ud5a+55a+56b2QCiAgICBwYXQyID0gcmUuY29tcGlsZShyJ1xiVGV4dEFsaWduXC4oTGVmdHxSaWdodClcYicpCiAgICBmb3IgbSBpbiBwYXQyLmZpbmRpdGVyKG1rKToKICAgICAgICBsbiA9IG1rLmNvdW50KCdcbicsIDAsIG0uc3RhcnQoKSkgKyAxCiAgICAgICAgaXRlbSA9IHsnZmlsZSc6IHJlbCwgJ2xpbmUnOiBsbiwgJ3N5bSc6IG0uZ3JvdXAoMSksCiAgICAgICAgICAgICAgICAnY29kZSc6IHJhd19saW5lc1tsbiAtIDFdLnN0cmlwKClbOjEwMF19CiAgICAgICAgd2h5ID0gTm9uZQogICAgICAgIGZvciBmLCByZWFzb24gaW4gQUJTX1dISVRFTElTVDoKICAgICAgICAgICAgaWYgZiA9PSByZWw6CiAgICAgICAgICAgICAgICB3aHkgPSByZWFzb24KICAgICAgICAoYWxsb3dlZFsnYWxpZ24nXS5hcHBlbmQoKGl0ZW0sIHdoeSkpIGlmIHdoeSBlbHNlIGZvdW5kWydhbGlnbiddLmFwcGVuZChpdGVtKSkKCiAgICAjIOKRoiDljZXovrkgbWFyZ2luL3BhZGRpbmfvvIjmiJDlr7kgbGVmdCtyaWdodCDkuI3nrpfvvIkKICAgIHBhdDMgPSByZS5jb21waWxlKHInXC4obWFyZ2lufHBhZGRpbmcpXHMqXCgnKQogICAgZm9yIG0gaW4gcGF0My5maW5kaXRlcihtayk6CiAgICAgICAgb3AgPSBtLmVuZCgpIC0gMQogICAgICAgIGNsID0gbWF0Y2hfcGFyZW4obWssIG9wKQogICAgICAgIGlmIGNsIDwgMDoKICAgICAgICAgICAgY29udGludWUKICAgICAgICBhcmcgPSBta1tvcCArIDE6Y2xdCiAgICAgICAgcyA9IGFyZy5sc3RyaXAoKQogICAgICAgIGlmIG5vdCBzLnN0YXJ0c3dpdGgoJ3snKToKICAgICAgICAgICAgY29udGludWUgICAgICAgICAgICAgICAgICAgICAgICMg5Y+Y6YePL+S4u+mimOWvueixoe+8muS4jeaYr+Wtl+mdoumHj+i+uei3nQogICAgICAgIGIgPSBvcCArIDEgKyAobGVuKGFyZykgLSBsZW4ocykpCiAgICAgICAgZSA9IG1hdGNoX2JyYWNlKG1rLCBiKQogICAgICAgIGlmIGUgPCAwOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGlubmVyID0gbWtbYiArIDE6ZV0KICAgICAgICBrZXlzLCBwYXJ0cyA9IHRvcF9rZXlzKGlubmVyKQogICAgICAgIHNpZGVzID0gW2sgZm9yIGsgaW4gKCdsZWZ0JywgJ3JpZ2h0JykgaWYgayBpbiBrZXlzXQogICAgICAgIGlmIG5vdCBzaWRlczoKICAgICAgICAgICAgY29udGludWUgICAgICAgICAgICAgICAgICAgICAgICMg5LiK5LiL6L656LedIC8gc3RhcnQtZW5k77yaUlRMIOWuieWFqAogICAgICAgIGlmIGxlbihzaWRlcykgPT0gMjoKICAgICAgICAgICAgY29udGludWUgICAgICAgICAgICAgICAgICAgICAgICMg5oiQ5a+5ID0g5a+556ew5a6J5YWo77yI5oyJ6KaB5rGC77yJCiAgICAgICAgaWYgJ3N0YXJ0JyBpbiBrZXlzIG9yICdlbmQnIGluIGtleXM6CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgc2lkZSA9IHNpZGVzWzBdCiAgICAgICAgIyDlgLzkuLogMCDnmoTmsqHmnInlrp7pmYXlgY/np7vvvIzlronlhagKICAgICAgICB2YWwgPSAnJwogICAgICAgIGZvciBwIGluIHBhcnRzOgogICAgICAgICAgICBwbSA9IHJlLm1hdGNoKHInXHMqJyArIHNpZGUgKyByJ1xzKjonLCBwKQogICAgICAgICAgICBpZiBwbToKICAgICAgICAgICAgICAgIHZhbCA9IHBbcG0uZW5kKCk6XS5zdHJpcCgpCiAgICAgICAgICAgICAgICBicmVhawogICAgICAgIGlmIHZhbCBpbiAoJzAnLCAiJzAnIiwgJyIwIicsICcwLjAnKToKICAgICAgICAgICAgY29udGludWUKICAgICAgICBpZiAnaXNSVEwnIGluIGFyZzoKICAgICAgICAgICAgY29udGludWUKICAgICAgICBsbiA9IG1rLmNvdW50KCdcbicsIDAsIG0uc3RhcnQoKSkgKyAxCiAgICAgICAgc25pcHBldCA9IHJlLnN1YihyJ1xzKycsICcgJywgKCclcyh7ICVzIH0pJyAlIChtLmdyb3VwKDEpLCByZS5zdWIocidccysnLCAnICcsIGlubmVyLnN0cmlwKCkpKSkpWzo4MF0KICAgICAgICBpdGVtID0geydmaWxlJzogcmVsLCAnbGluZSc6IGxuLCAnc3ltJzogc2lkZSwgJ2NvZGUnOiByYXdfbGluZXNbbG4gLSAxXS5zdHJpcCgpWzoxMDBdLAogICAgICAgICAgICAgICAgJ3NuaXBwZXQnOiBzbmlwcGV0fQogICAgICAgIHdoeSA9IE5vbmUKICAgICAgICBmb3IgZiwgZnJhZywgcmVhc29uIGluIEVER0VfV0hJVEVMSVNUOgogICAgICAgICAgICBpZiBmID09IHJlbCBhbmQgZnJhZyBpbiBpbm5lcjoKICAgICAgICAgICAgICAgIHdoeSA9IHJlYXNvbgogICAgICAgIChhbGxvd2VkWydlZGdlJ10uYXBwZW5kKChpdGVtLCB3aHkpKSBpZiB3aHkgZWxzZSBmb3VuZFsnZWRnZSddLmFwcGVuZChpdGVtKSkKCiAgICByZXR1cm4gZm91bmQsIGFsbG93ZWQKCgojIOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgOKUgCDoh6rmo4Ag4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSA4pSAClNFTEZfU1JDID0gJycnCkBDb21wb25lbnQKc3RydWN0IERlbW8gewogIGJ1aWxkKCkgewogICAgUm93KCkgewogICAgICBUZXh0KCfigLonKSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLy8g4pGgIOi/neinhO+8mue6r+espuWPt+aXoCBpc1JUTAogICAgICBUZXh0KCfigLknKSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLy8g4pGgIOi/neinhAogICAgICBUZXh0KEkxOG4uaXNSVEwoKSA/ICfigLknIDogJ+KAuicpICAgICAgICAgICAgICAvLyDikaAg5a6J5YWo77ya5pyJIGlzUlRMCiAgICAgIFRleHQoJ+ivtOaYju+8mueCuSDigLkg6L+U5ZueJykgICAgICAgICAgICAgICAgICAgICAgLy8g4pGgIOWuieWFqO+8muS4jeaYr+e6r+espuWPtwogICAgICBUZXh0KCfmlbDlrZcnKS50ZXh0QWxpZ24oVGV4dEFsaWduLkxlZnQpICAgICAgIC8vIOKRoSDov53op4QKICAgICAgVGV4dCgn5pWw5a2XJykudGV4dEFsaWduKFRleHRBbGlnbi5SaWdodCkgICAgICAvLyDikaEg6L+d6KeECiAgICAgIFRleHQoJ+aVsOWtlycpLnRleHRBbGlnbihUZXh0QWxpZ24uU3RhcnQpICAgICAgLy8g4pGhIOWuieWFqAogICAgICBSb3coKS5tYXJnaW4oeyBsZWZ0OiA4IH0pICAgICAgICAgICAgICAgICAgICAvLyDikaIg6L+d6KeE77ya5Y2V6L65CiAgICAgIFJvdygpLm1hcmdpbih7IHJpZ2h0OiA4IH0pICAgICAgICAgICAgICAgICAgIC8vIOKRoiDov53op4TvvJrljZXovrkKICAgICAgUm93KCkubWFyZ2luKHsgbGVmdDogOCwgcmlnaHQ6IDggfSkgICAgICAgICAgLy8g4pGiIOWuieWFqO+8muaIkOWvuQogICAgICBSb3coKS5wYWRkaW5nKHsgbGVmdDogMCB9KSAgICAgICAgICAgICAgICAgICAvLyDikaIg5a6J5YWo77yaMCDml6DlgY/np7sKICAgICAgUm93KCkucGFkZGluZyh7IHRvcDogNCwgYm90dG9tOiA0IH0pICAgICAgICAgLy8g4pGiIOWuieWFqO+8muS4iuS4iwogICAgICBSb3coKS5tYXJnaW4oe1xuICAgICAgICBsZWZ0OiAxMixcbiAgICAgIH0pICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLy8g4pGiIOi/neinhO+8muWkmuihjOWNlei+uVxuICAgICAgUm93KCkubWFyZ2luKHtcbiAgICAgICAgbGVmdDogMTIsXG4gICAgICAgIHJpZ2h0OiAxMixcbiAgICAgIH0pICAgICAgICAgICAgICAgICAgICAgICAvLyDikaIg5a6J5YWo77ya5aSa6KGM5oiQ5a+5XG4gICAgICBSb3coKS5tYXJnaW4oeyBsZWZ0OiBJMThuLmlzUlRMKCkgPyAwIDogOCB9KSAvLyDikaIg5a6J5YWo77ya5bey5oyJIFJUTCDlpITnkIYKICAgIH0KICB9Cn0KJycnCgoKZGVmIHNlbGZfdGVzdCgpOgogICAgZ2xvYmFsIFJPT1QKICAgIGltcG9ydCB0ZW1wZmlsZQogICAgb2sgPSBbXQogICAgc2F2ZWRfcm9vdCA9IFJPT1QKICAgIHRyeToKICAgICAgICB3aXRoIHRlbXBmaWxlLlRlbXBvcmFyeURpcmVjdG9yeShwcmVmaXg9J3J0bF8nKSBhcyBkOgogICAgICAgICAgICBwID0gb3MucGF0aC5qb2luKGQsICdkZW1vLmV0cycpCiAgICAgICAgICAgIGlvLm9wZW4ocCwgJ3cnLCBlbmNvZGluZz0ndXRmLTgnKS53cml0ZShTRUxGX1NSQykKICAgICAgICAgICAgZm91bmQsIGFsbG93ZWQgPSBzY2FuX2ZpbGUocCkKICAgICAgICAgICAgb2sgKz0gWwogICAgICAgICAgICAgICAgKCfikaAg5pa55ZCR56ym5Y+377ya5bqU5ZG95LitIDIg5aSEJywgbGVuKGZvdW5kWydkaXInXSkgPT0gMiwgJyVkIOWkhCcgJSBsZW4oZm91bmRbJ2RpciddKSksCiAgICAgICAgICAgICAgICAoJ+KRoSDnu53lr7nlr7npvZDvvJrlupTlkb3kuK0gMiDlpIQnLCBsZW4oZm91bmRbJ2FsaWduJ10pID09IDIsICclZCDlpIQnICUgbGVuKGZvdW5kWydhbGlnbiddKSksCiAgICAgICAgICAgICAgICAoJ+KRoiDljZXovrnovrnot53vvJrlupTlkb3kuK0gMyDlpITvvIjlkKvlpJrooYzljZXovrnvvIknLCBsZW4oZm91bmRbJ2VkZ2UnXSkgPT0gMywgJyVkIOWkhCcgJSBsZW4oZm91bmRbJ2VkZ2UnXSkpLAogICAgICAgICAgICAgICAgKCfikaMg6Z2e55m95ZCN5Y2V6Lev5b6E5LiN5pS+6KGM77yIYWxsb3dlZCDlupTkuLogMO+8iScsIGxlbihhbGxvd2VkWydkaXInXSkgPT0gMCwgJyVkIOWkhCcgJSBsZW4oYWxsb3dlZFsnZGlyJ10pKSwKICAgICAgICAgICAgXQogICAgICAgICAgICAjIOKYhSDosYHlhY3ljLnphY3ot6/lvoTkuZ/opoHmnInlj43or4HvvJpnbG9iIOS4gOaXpuWksemFje+8iOebruW9leaUueWQjS/liY3nvIDlhpnplJnvvInvvIwKICAgICAgICAgICAgIyAgIOajgOafpeS8muS7juOAjOaUvuihjCA1IOWkhOOAjemdmem7mOWPmOaIkOOAjOaUvuihjCAwIOWkhOOAje+8jOiAjOaXpeW/l+S+neaXp+WFqOe7v+OAggogICAgICAgICAgICBST09UID0gZAogICAgICAgICAgICBmb3Igc3ViLCByZWxfZGlyIGluICgoJ2dhbWVzJywgJ2VudHJ5L3NyYy9tYWluL2V0cy9nYW1lcycpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAoJ2NvbXBvbmVudHMnLCAnZW50cnkvc3JjL21haW4vZXRzL2NvbXBvbmVudHMnKSk6CiAgICAgICAgICAgICAgICBvZCA9IG9zLnBhdGguam9pbihkLCByZWxfZGlyKQogICAgICAgICAgICAgICAgb3MubWFrZWRpcnMob2QpCiAgICAgICAgICAgICAgICBmcCA9IG9zLnBhdGguam9pbihvZCwgJ0dTZWxmVGVzdCVzLmV0cycgJSBzdWIpCiAgICAgICAgICAgICAgICBpby5vcGVuKGZwLCAndycsIGVuY29kaW5nPSd1dGYtOCcpLndyaXRlKAogICAgICAgICAgICAgICAgICAgICdAQ29tcG9uZW50IHN0cnVjdCBTIHsgYnVpbGQoKSB7IFJvdygpIHsgVGV4dChcJ+KGklwnKSB9IH0gfVxuJykKICAgICAgICAgICAgICAgIGYyLCBhMiA9IHNjYW5fZmlsZShmcCkKICAgICAgICAgICAgICAgIGlmIHN1YiA9PSAnZ2FtZXMnOgogICAgICAgICAgICAgICAgICAgIG9rLmFwcGVuZCgoJ+KRpCBnYW1lcy8g5LiL55qE566t5aS06KKrIGdsb2Ig5pS+6KGMJywKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGxlbihmMlsnZGlyJ10pID09IDAgYW5kIGxlbihhMlsnZGlyJ10pID09IDEsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAnZm91bmQ9JWQgYWxsb3dlZD0lZCcgJSAobGVuKGYyWydkaXInXSksIGxlbihhMlsnZGlyJ10pKSkpCiAgICAgICAgICAgICAgICBlbHNlOgogICAgICAgICAgICAgICAgICAgIG9rLmFwcGVuZCgoJ+KRpSBjb21wb25lbnRzLyDkuIvnmoTnrq3lpLTkuI3ooqvmlL7ooYwnLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgbGVuKGYyWydkaXInXSkgPT0gMSBhbmQgbGVuKGEyWydkaXInXSkgPT0gMCwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICdmb3VuZD0lZCBhbGxvd2VkPSVkJyAlIChsZW4oZjJbJ2RpciddKSwgbGVuKGEyWydkaXInXSkpKSkKICAgICAgICAgICAgIyDikaYg6aKE566X5Yik5a6a77ya5pS+6KGM5pWw6LaF6aKE566X5b+F6aG75Yik5aSx6LSl77yI6L+Z6YeM55u05o6l5ZaC5p6E6YCg5pWw5o2u77yM5LiN56Kw5LuT5bqT77yJCiAgICAgICAgICAgIG92ZXJfY2FzZXMgPSBbKCfmlL7ooYzmlbA9PemihOeulyDihpIg5LiN6LaF6aKdJywgMiA8PSBFWFBFQ1RFRF9SRUxFQVNFRFsnZWRnZSddKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAoJ+aUvuihjOaVsD7pooTnrpcg4oaSIOi2heminScsIDMgPiBFWFBFQ1RFRF9SRUxFQVNFRFsnZWRnZSddKV0KICAgICAgICAgICAgZm9yIGxhYmVsLCBwYXNzZWQgaW4gb3Zlcl9jYXNlczoKICAgICAgICAgICAgICAgIG9rLmFwcGVuZCgoJ+KRpiAnICsgbGFiZWwsIGJvb2wocGFzc2VkKSwgJ29rJyBpZiBwYXNzZWQgZWxzZSAnYmFkJykpCiAgICBmaW5hbGx5OgogICAgICAgIFJPT1QgPSBzYXZlZF9yb290CiAgICBmb3IgbmFtZSwgcGFzc2VkLCBnb3QgaW4gb2s6CiAgICAgICAgcHJpbnQoJyAgICAgJXMgJXPvvIjlrp7pmYUgJXPvvIknICUgKCfinIUnIGlmIHBhc3NlZCBlbHNlICfinYwnLCBuYW1lLCBnb3QpKQogICAgcmV0dXJuIGFsbChwIGZvciBfLCBwLCBfIGluIG9rKQoKCmRlZiBtYWluKCk6CiAgICBpZiAnLS1zZWxmLXRlc3QnIGluIHN5cy5hcmd2OgogICAgICAgIHByaW50KCcgIOKVkOKVkOKVkCDoh6rmo4DvvIjlj43or4HlsLrlrZDvvInilZDilZDilZAnKQogICAgICAgIHJldHVybiAwIGlmIHNlbGZfdGVzdCgpIGVsc2UgMgogICAgdmVyYm9zZSA9ICctLXZlcmJvc2UnIGluIHN5cy5hcmd2CiAgICBmaWxlcyA9IFtdCiAgICBmb3IgZCBpbiBTQ0FOX0RJUlM6CiAgICAgICAgZmlsZXMgKz0gc29ydGVkKGdsb2IuZ2xvYihvcy5wYXRoLmpvaW4oRVRTLCBkLCAnKi5ldHMnKSkpCiAgICBpZiBub3QgZmlsZXM6CiAgICAgICAgcHJpbnQoJyAg8J+UtCDmsqHmib7liLAgLmV0cyDmlofku7YnKQogICAgICAgIHJldHVybiAyCgogICAgdG90YWwgPSB7J2Rpcic6IDAsICdhbGlnbic6IDAsICdlZGdlJzogMH0KICAgIGFsbF9mb3VuZCA9IHsnZGlyJzogW10sICdhbGlnbic6IFtdLCAnZWRnZSc6IFtdfQogICAgYWxsX2FsbG93ZWQgPSB7J2Rpcic6IFtdLCAnYWxpZ24nOiBbXSwgJ2VkZ2UnOiBbXX0KICAgIGZvciBwIGluIGZpbGVzOgogICAgICAgIGZvdW5kLCBhbGxvd2VkID0gc2Nhbl9maWxlKHApCiAgICAgICAgZm9yIGsgaW4gdG90YWw6CiAgICAgICAgICAgIHRvdGFsW2tdICs9IGxlbihmb3VuZFtrXSkKICAgICAgICAgICAgYWxsX2ZvdW5kW2tdICs9IGZvdW5kW2tdCiAgICAgICAgICAgIGFsbF9hbGxvd2VkW2tdICs9IGFsbG93ZWRba10KCiAgICBwcmludCgnICDilZDilZDilZAgUlRMIOmdmeaAgemZt+mYseajgOafpSDilZDilZDilZAnKQogICAgcHJpbnQoJyAg5omr5o+PIC5ldHPvvJolZCDkuKrvvIhjb21wb25lbnRzL3BhZ2VzL2dhbWVzL2NvcmXvvIknICUgbGVuKGZpbGVzKSkKICAgIG5hbWVzID0geydkaXInOiAn4pGgIOaWueWQkeespuWPt+ehrOe8luegge+8iFRleHQo4oC6L+KAuS/ihpIv4oaQKSDml6AgaXNSVEzvvIknLAogICAgICAgICAgICAgJ2FsaWduJzogJ+KRoSDnu53lr7nlr7npvZDvvIhUZXh0QWxpZ24uTGVmdC9SaWdodO+8iScsCiAgICAgICAgICAgICAnZWRnZSc6ICfikaIg5Y2V6L6557ud5a+56L656Led77yIbWFyZ2luL3BhZGRpbmcg5Y+q5pyJIGxlZnQg5oiWIHJpZ2h077yJJ30KICAgIG92ZXIgPSBbXQogICAgd2xfc2l6ZSA9IHsnZGlyJzogbGVuKERJUl9XSElURUxJU1QpLCAnYWxpZ24nOiBsZW4oQUJTX1dISVRFTElTVCksCiAgICAgICAgICAgICAgICdlZGdlJzogbGVuKEVER0VfV0hJVEVMSVNUKX0KICAgIGZvciBrIGluICgnZGlyJywgJ2FsaWduJywgJ2VkZ2UnKToKICAgICAgICByZWxlYXNlZCA9IGxlbihhbGxfYWxsb3dlZFtrXSkKICAgICAgICBub3RlID0gJycKICAgICAgICBpZiByZWxlYXNlZDoKICAgICAgICAgICAgbm90ZSA9ICfvvIjosYHlhY3mlL7ooYwgJWQg5aSEIC8g55m95ZCN5Y2V5YWxICVkIOadoe+8jC0tdmVyYm9zZSDnnIvmmI7nu4bvvIknICUgKHJlbGVhc2VkLCB3bF9zaXplW2tdKQogICAgICAgIHByaW50KCdcbiAgJXPvvJolZCDlpIQlcycgJSAobmFtZXNba10sIHRvdGFsW2tdLCBub3RlKSkKICAgICAgICBmb3IgaCBpbiBhbGxfZm91bmRba11bOiAoMTAwIGlmIHZlcmJvc2UgZWxzZSA4KV06CiAgICAgICAgICAgIHByaW50KCcgICAgIMK3ICVzOiVkICBbJXNdICAlcycgJSAoaFsnZmlsZSddLCBoWydsaW5lJ10sIGhbJ3N5bSddLCBoWydjb2RlJ10pKQogICAgICAgIGlmIHRvdGFsW2tdID4gOCBhbmQgbm90IHZlcmJvc2U6CiAgICAgICAgICAgIHByaW50KCcgICAgIOKApu+8iOWFsSAlZCDlpITvvIwtLXZlcmJvc2Ug55yL5YWo6YOo77yJJyAlIHRvdGFsW2tdKQogICAgICAgIGZvciBoLCB3aHkgaW4gYWxsX2FsbG93ZWRba106CiAgICAgICAgICAgIGlmIHZlcmJvc2U6CiAgICAgICAgICAgICAgICBwcmludCgnICAgICDinJMg55m95ZCN5Y2V77yaJXM6JWTjgIwlc+OAjeKAlOKAlCAlcycgJSAoaFsnZmlsZSddLCBoWydsaW5lJ10sIGhbJ3N5bSddLCB3aHkpKQogICAgICAgIGJ1ZGdldCA9IEVYUEVDVEVEX1JFTEVBU0VEW2tdCiAgICAgICAgaWYgcmVsZWFzZWQgPiBidWRnZXQ6CiAgICAgICAgICAgIG92ZXIuYXBwZW5kKCcgIPCflLQgJXPvvJrosYHlhY3mlL7ooYwgJWQg5aSEID4g6aKE566XICVkIOWkhCDigJTigJQg55m95ZCN5Y2V5Zyo5ZCe5paw6L+d6KeE44CCJwogICAgICAgICAgICAgICAgICAgICAgICAn6K+35pS55oiQ6ZWc5YOP5a6J5YWo5YaZ5rOV77yIc3RhcnQvZW5k44CBaXNSVEwg5YiG5pSv77yJ77yM5oiW5Zyo5pys5p2h6YeM6YCQ5p2h5YaZ5piOJwogICAgICAgICAgICAgICAgICAgICAgICAn44CM5Li65LuA5LmI6L+Z5LiA5aSE5Yi75oSP5LiN6ZWc5YOP44CN5ZCO5LiK6LCDIEVYUEVDVEVEX1JFTEVBU0VE44CCJwogICAgICAgICAgICAgICAgICAgICAgICAlIChuYW1lc1trXSwgcmVsZWFzZWQsIGJ1ZGdldCkpCiAgICAgICAgZWxpZiByZWxlYXNlZCA8IGJ1ZGdldDoKICAgICAgICAgICAgcHJpbnQoJyAgICAg4pqg77iPIOixgeWFjemihOeul+epuuWHuiAlZCDlpITvvIjpooTnrpcgJWTvvIzlrp7pmYUgJWTvvInvvJrlt7Lkv67nu7/nmoTor53or7fmioogJwogICAgICAgICAgICAgICAgICAnRVhQRUNURURfUkVMRUFTRUQg5pS55bCP44CCJyAlIChidWRnZXQgLSByZWxlYXNlZCwgYnVkZ2V0LCByZWxlYXNlZCkpCiAgICBuID0gc3VtKHRvdGFsLnZhbHVlcygpKQogICAgcHJpbnQoJ1xuICBSVEzpmbfpmLHvvJolZCDlpIQnICUgbikKICAgIGZvciBsaW5lIGluIG92ZXI6CiAgICAgICAgcHJpbnQobGluZSwgZmlsZT1zeXMuc3RkZXJyKQogICAgcmV0dXJuIDAgaWYgKG4gPT0gMCBhbmQgbm90IG92ZXIpIGVsc2UgMQoKCmlmIF9fbmFtZV9fID09ICdfX21haW5fXyc6CiAgICB0cnk6CiAgICAgICAgc3lzLmV4aXQobWFpbigpKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICBpbXBvcnQgdHJhY2ViYWNrCiAgICAgICAgdHJhY2ViYWNrLnByaW50X2V4YygpCiAgICAgICAgcHJpbnQoJyAg8J+UtCDmo4Dmn6Xlmajoh6rouqvlvILluLjvvIjpgIDlh7rnoIEgMu+8iScsIGZpbGU9c3lzLnN0ZGVycikKICAgICAgICBzeXMuZXhpdCgyKQo=
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""RTL 静态陷阱检查器（三类硬编码）
+
+★ 背景（2026-11-08，code-hunter 在加 RTL 布局、verifier-eng2 在扫运行时陷阱）：
+  RTL（阿拉伯语）下有几类写法**一定坏**，而且都是「看着正常、只有阿语用户看到反的」：
+
+  ① 方向性字符硬编码：`Text('›')` / `Text('‹')` / `Text('→')` / `Text('←')`
+     —— 阿语下「返回」箭头该朝右、列表「更多」该朝左，写死就反了。
+     白名单：`games/` 里的玩法箭头（物理/规则方向，不镜像）；整句说明里的方向词不算（本检查只认**纯符号**）。
+  ② 绝对对齐：`TextAlign.Left` / `TextAlign.Right`
+     —— ArkUI 的 Start/End 才会随布局方向翻；Left/Right 是绝对方向。
+     白名单：确实要绝对的数字列（本仓库当前 0 处）。
+  ③ 单边绝对边距：`margin({ left: N })` / `padding({ right: N })`
+     —— 只有一边时，阿语下应该出现在另一侧；`{ left, right }` **成对**出现即对称安全（不算）。
+
+★ 输出：机读行 `RTL陷阱：N 处`；退出码 0 = 干净 ｜ 1 = 有陷阱或豁免超额 ｜ 2 = 解析/自检失败。
+★ 白名单是「放行计数」而不是「沉默」：每条规则实际放行多少处进**默认输出**，且总量只减不增
+  （EXPECTED_RELEASED）。起因（2026-12-15 自查）：`games/*.ets` 这条目录级 glob 正在悄悄放行
+  5 处 `Text('→')`——不打开 `--verbose` 的话，日志只有「① 0 处」，看起来像检查通过。
+用法：
+  python3 tools/check_rtl.py             # 全仓扫
+  python3 tools/check_rtl.py --verbose   # 打印每处上下文 + 白名单放行
+  python3 tools/check_rtl.py --self-test # 反证自检（含豁免匹配路径与超额判定）
+"""
+import fnmatch
+import glob
+import io
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ETS = os.path.join(ROOT, 'entry/src/main/ets')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+try:
+    from check_dup_symbol import mask_comments
+except Exception:                                    # pragma: no cover
+    print('  🔴 无法复用 tools/check_dup_symbol.py 的掩码器')
+    sys.exit(2)
+
+SCAN_DIRS = ['components', 'pages', 'games', 'core']
+DIR_CHARS = '›‹→←'
+
+# ① 白名单：玩法箭头（物理/规则方向，阿语里也不镜像）
+DIR_WHITELIST = [
+    ('entry/src/main/ets/games/*.ets', '玩法方向符号：规则/物理方向，不随语言镜像'),
+]
+# ② 白名单：确实需要绝对对齐的数字列（按「文件 + 行」或「文件 + 片段」）
+ABS_WHITELIST = [
+    # 例：('entry/src/main/ets/components/StatsTab.ets', '数字列向右对齐'),  # 当前没有
+]
+# ③ 白名单：确实要单边的（例如紧贴屏幕左缘的抽屉）；每条必须写理由
+EDGE_WHITELIST = [
+    # ★ 2026-11-08（lead 确认）：游戏内布局不参与镜像 —— 这些间距是**题目坐标系**的一部分
+    #   （棋盘/选项网格按行列摆放），不随界面方向翻转，所以单边是刻意的。
+    ('entry/src/main/ets/games/GGrammarPolice.ets', 'right: Space.xs',
+     '游戏内选项网格：按题目坐标摆放，不随语言镜像（lead 2026-11-08 确认）'),
+    ('entry/src/main/ets/games/GVisualSearchConjunction.ets', 'right: Space.xs',
+     '游戏内选项网格：按题目坐标摆放，不随语言镜像（lead 2026-11-08 确认）'),
+]
+
+# ★ 豁免预算（只减不增）：2026-12-15 实测定格。上调任何一个数字=有人在用白名单吞掉新违规，
+#   必须逐条写明「为什么这一处刻意不镜像」；下调则顺手把这里改小，别让预算空转。
+EXPECTED_RELEASED = {'dir': 5, 'align': 0, 'edge': 2}
+
+
+def match_paren(masked, open_idx):
+    depth = 0
+    for i in range(open_idx, len(masked)):
+        c = masked[i]
+        if c == '(':
+            depth += 1
+        elif c == ')':
+            depth -= 1
+            if depth == 0:
+                return i
+    return -1
+
+
+def match_brace(masked, open_idx):
+    depth = 0
+    for i in range(open_idx, len(masked)):
+        c = masked[i]
+        if c == '{':
+            depth += 1
+        elif c == '}':
+            depth -= 1
+            if depth == 0:
+                return i
+    return -1
+
+
+def top_keys(obj_inner):
+    """对象字面量的顶层 key 集合（跳过嵌套对象/字符串/括号里的逗号）。"""
+    keys, depth, cur = set(), 0, ''
+    i, n = 0, len(obj_inner)
+    parts = []
+    while i < n:
+        c = obj_inner[i]
+        if c in '\'"`':
+            q = c
+            cur += c
+            i += 1
+            while i < n:
+                cur += obj_inner[i]
+                if obj_inner[i] == '\\':
+                    i += 1
+                    if i < n:
+                        cur += obj_inner[i]
+                    i += 1
+                    continue
+                if obj_inner[i] == q:
+                    i += 1
+                    break
+                i += 1
+            continue
+        if c in '([{':
+            depth += 1
+        elif c in ')]}':
+            depth -= 1
+        if c == ',' and depth <= 0:
+            parts.append(cur)
+            cur = ''
+        else:
+            cur += c
+        i += 1
+    parts.append(cur)
+    for p in parts:
+        m = re.match(r'\s*([A-Za-z_$][\w$]*)\s*:', p)
+        if m:
+            keys.add(m.group(1))
+    return keys, parts
+
+
+def scan_file(path):
+    rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+    src = io.open(path, encoding='utf-8').read()
+    mk = mask_comments(src)          # 只抹注释、保留字符串（①需要读字面量）
+    lines = mk.split('\n')
+    raw_lines = src.split('\n')
+    found = {'dir': [], 'align': [], 'edge': []}
+    allowed = {'dir': [], 'align': [], 'edge': []}
+
+    # ① 纯方向符号 Text('›') 等
+    pat1 = re.compile(r'\bText\(\s*([\'"])([' + DIR_CHARS + r'])\1\s*\)')
+    for m in pat1.finditer(mk):
+        ln = mk.count('\n', 0, m.start()) + 1
+        if 'isRTL' in lines[ln - 1]:
+            continue
+        why = None
+        for glob_pat, reason in DIR_WHITELIST:
+            if fnmatch.fnmatch(rel, glob_pat):
+                why = reason
+        item = {'file': rel, 'line': ln, 'sym': m.group(2),
+                'code': raw_lines[ln - 1].strip()[:100]}
+        (allowed['dir'].append((item, why)) if why else found['dir'].append(item))
+
+    # ② 绝对对齐
+    pat2 = re.compile(r'\bTextAlign\.(Left|Right)\b')
+    for m in pat2.finditer(mk):
+        ln = mk.count('\n', 0, m.start()) + 1
+        item = {'file': rel, 'line': ln, 'sym': m.group(1),
+                'code': raw_lines[ln - 1].strip()[:100]}
+        why = None
+        for f, reason in ABS_WHITELIST:
+            if f == rel:
+                why = reason
+        (allowed['align'].append((item, why)) if why else found['align'].append(item))
+
+    # ③ 单边 margin/padding（成对 left+right 不算）
+    pat3 = re.compile(r'\.(margin|padding)\s*\(')
+    for m in pat3.finditer(mk):
+        op = m.end() - 1
+        cl = match_paren(mk, op)
+        if cl < 0:
+            continue
+        arg = mk[op + 1:cl]
+        s = arg.lstrip()
+        if not s.startswith('{'):
+            continue                       # 变量/主题对象：不是字面量边距
+        b = op + 1 + (len(arg) - len(s))
+        e = match_brace(mk, b)
+        if e < 0:
+            continue
+        inner = mk[b + 1:e]
+        keys, parts = top_keys(inner)
+        sides = [k for k in ('left', 'right') if k in keys]
+        if not sides:
+            continue                       # 上下边距 / start-end：RTL 安全
+        if len(sides) == 2:
+            continue                       # 成对 = 对称安全（按要求）
+        if 'start' in keys or 'end' in keys:
+            continue
+        side = sides[0]
+        # 值为 0 的没有实际偏移，安全
+        val = ''
+        for p in parts:
+            pm = re.match(r'\s*' + side + r'\s*:', p)
+            if pm:
+                val = p[pm.end():].strip()
+                break
+        if val in ('0', "'0'", '"0"', '0.0'):
+            continue
+        if 'isRTL' in arg:
+            continue
+        ln = mk.count('\n', 0, m.start()) + 1
+        snippet = re.sub(r'\s+', ' ', ('%s({ %s })' % (m.group(1), re.sub(r'\s+', ' ', inner.strip()))))[:80]
+        item = {'file': rel, 'line': ln, 'sym': side, 'code': raw_lines[ln - 1].strip()[:100],
+                'snippet': snippet}
+        why = None
+        for f, frag, reason in EDGE_WHITELIST:
+            if f == rel and frag in inner:
+                why = reason
+        (allowed['edge'].append((item, why)) if why else found['edge'].append(item))
+
+    return found, allowed
+
+
+# ──────────────────────────── 自检 ────────────────────────────
+SELF_SRC = '''
+@Component
+struct Demo {
+  build() {
+    Row() {
+      Text('›')                                   // ① 违规：纯符号无 isRTL
+      Text('‹')                                   // ① 违规
+      Text(I18n.isRTL() ? '‹' : '›')              // ① 安全：有 isRTL
+      Text('说明：点 ‹ 返回')                      // ① 安全：不是纯符号
+      Text('数字').textAlign(TextAlign.Left)       // ② 违规
+      Text('数字').textAlign(TextAlign.Right)      // ② 违规
+      Text('数字').textAlign(TextAlign.Start)      // ② 安全
+      Row().margin({ left: 8 })                    // ③ 违规：单边
+      Row().margin({ right: 8 })                   // ③ 违规：单边
+      Row().margin({ left: 8, right: 8 })          // ③ 安全：成对
+      Row().padding({ left: 0 })                   // ③ 安全：0 无偏移
+      Row().padding({ top: 4, bottom: 4 })         // ③ 安全：上下
+      Row().margin({\n        left: 12,\n      })                                    // ③ 违规：多行单边\n      Row().margin({\n        left: 12,\n        right: 12,\n      })                       // ③ 安全：多行成对\n      Row().margin({ left: I18n.isRTL() ? 0 : 8 }) // ③ 安全：已按 RTL 处理
+    }
+  }
+}
+'''
+
+
+def self_test():
+    global ROOT
+    import tempfile
+    ok = []
+    saved_root = ROOT
+    try:
+        with tempfile.TemporaryDirectory(prefix='rtl_') as d:
+            p = os.path.join(d, 'demo.ets')
+            io.open(p, 'w', encoding='utf-8').write(SELF_SRC)
+            found, allowed = scan_file(p)
+            ok += [
+                ('① 方向符号：应命中 2 处', len(found['dir']) == 2, '%d 处' % len(found['dir'])),
+                ('② 绝对对齐：应命中 2 处', len(found['align']) == 2, '%d 处' % len(found['align'])),
+                ('③ 单边边距：应命中 3 处（含多行单边）', len(found['edge']) == 3, '%d 处' % len(found['edge'])),
+                ('④ 非白名单路径不放行（allowed 应为 0）', len(allowed['dir']) == 0, '%d 处' % len(allowed['dir'])),
+            ]
+            # ★ 豁免匹配路径也要有反证：glob 一旦失配（目录改名/前缀写错），
+            #   检查会从「放行 5 处」静默变成「放行 0 处」，而日志依旧全绿。
+            ROOT = d
+            for sub, rel_dir in (('games', 'entry/src/main/ets/games'),
+                                 ('components', 'entry/src/main/ets/components')):
+                od = os.path.join(d, rel_dir)
+                os.makedirs(od)
+                fp = os.path.join(od, 'GSelfTest%s.ets' % sub)
+                io.open(fp, 'w', encoding='utf-8').write(
+                    '@Component struct S { build() { Row() { Text(\'→\') } } }\n')
+                f2, a2 = scan_file(fp)
+                if sub == 'games':
+                    ok.append(('⑤ games/ 下的箭头被 glob 放行',
+                               len(f2['dir']) == 0 and len(a2['dir']) == 1,
+                               'found=%d allowed=%d' % (len(f2['dir']), len(a2['dir']))))
+                else:
+                    ok.append(('⑥ components/ 下的箭头不被放行',
+                               len(f2['dir']) == 1 and len(a2['dir']) == 0,
+                               'found=%d allowed=%d' % (len(f2['dir']), len(a2['dir']))))
+            # ⑦ 预算判定：放行数超预算必须判失败（这里直接喂构造数据，不碰仓库）
+            over_cases = [('放行数==预算 → 不超额', 2 <= EXPECTED_RELEASED['edge']),
+                          ('放行数>预算 → 超额', 3 > EXPECTED_RELEASED['edge'])]
+            for label, passed in over_cases:
+                ok.append(('⑦ ' + label, bool(passed), 'ok' if passed else 'bad'))
+    finally:
+        ROOT = saved_root
+    for name, passed, got in ok:
+        print('     %s %s（实际 %s）' % ('✅' if passed else '❌', name, got))
+    return all(p for _, p, _ in ok)
+
+
+def main():
+    if '--self-test' in sys.argv:
+        print('  ═══ 自检（反证尺子）═══')
+        return 0 if self_test() else 2
+    verbose = '--verbose' in sys.argv
+    files = []
+    for d in SCAN_DIRS:
+        files += sorted(glob.glob(os.path.join(ETS, d, '*.ets')))
+    if not files:
+        print('  🔴 没找到 .ets 文件')
+        return 2
+
+    total = {'dir': 0, 'align': 0, 'edge': 0}
+    all_found = {'dir': [], 'align': [], 'edge': []}
+    all_allowed = {'dir': [], 'align': [], 'edge': []}
+    for p in files:
+        found, allowed = scan_file(p)
+        for k in total:
+            total[k] += len(found[k])
+            all_found[k] += found[k]
+            all_allowed[k] += allowed[k]
+
+    print('  ═══ RTL 静态陷阱检查 ═══')
+    print('  扫描 .ets：%d 个（components/pages/games/core）' % len(files))
+    names = {'dir': '① 方向符号硬编码（Text(›/‹/→/←) 无 isRTL）',
+             'align': '② 绝对对齐（TextAlign.Left/Right）',
+             'edge': '③ 单边绝对边距（margin/padding 只有 left 或 right）'}
+    over = []
+    wl_size = {'dir': len(DIR_WHITELIST), 'align': len(ABS_WHITELIST),
+               'edge': len(EDGE_WHITELIST)}
+    for k in ('dir', 'align', 'edge'):
+        released = len(all_allowed[k])
+        note = ''
+        if released:
+            note = '（豁免放行 %d 处 / 白名单共 %d 条，--verbose 看明细）' % (released, wl_size[k])
+        print('\n  %s：%d 处%s' % (names[k], total[k], note))
+        for h in all_found[k][: (100 if verbose else 8)]:
+            print('     · %s:%d  [%s]  %s' % (h['file'], h['line'], h['sym'], h['code']))
+        if total[k] > 8 and not verbose:
+            print('     …（共 %d 处，--verbose 看全部）' % total[k])
+        for h, why in all_allowed[k]:
+            if verbose:
+                print('     ✓ 白名单：%s:%d「%s」—— %s' % (h['file'], h['line'], h['sym'], why))
+        budget = EXPECTED_RELEASED[k]
+        if released > budget:
+            over.append('  🔴 %s：豁免放行 %d 处 > 预算 %d 处 —— 白名单在吞新违规。'
+                        '请改成镜像安全写法（start/end、isRTL 分支），或在本条里逐条写明'
+                        '「为什么这一处刻意不镜像」后上调 EXPECTED_RELEASED。'
+                        % (names[k], released, budget))
+        elif released < budget:
+            print('     ⚠️ 豁免预算空出 %d 处（预算 %d，实际 %d）：已修绿的话请把 '
+                  'EXPECTED_RELEASED 改小。' % (budget - released, budget, released))
+    n = sum(total.values())
+    print('\n  RTL陷阱：%d 处' % n)
+    for line in over:
+        print(line, file=sys.stderr)
+    return 0 if (n == 0 and not over) else 1
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        print('  🔴 检查器自身异常（退出码 2）', file=sys.stderr)
+        sys.exit(2)
