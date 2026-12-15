@@ -166,11 +166,14 @@ export struct GOldMaid {
       Haptics.tap();
       this.tickN++;
       if (this.handP.length === 0) { this.finish(true); return; }
+      // RC411 整局抓出的边界：我把对手最后一张抽走了（对手手牌先空）⇒ 对手先出完，对手胜（不再继续抽）
+      if (this.handA.length === 0) { this.finish(false); return; }
       return; // 成对打出后继续抽
     }
     this.msg = TG('抽到') + ' ' + this.label(card) + TG('，不成对，轮到电脑');
     Haptics.tap();
     this.tickN++;
+    if (this.handA.length === 0) { this.finish(false); return; }
     this.turn = 1;
     this.scheduleAi(520);
   }
@@ -197,6 +200,8 @@ export struct GOldMaid {
       Haptics.tap();
       this.tickN++;
       if (this.handA.length === 0) { this.finish(false); return; }
+      // 对称边界：电脑抽走我最后一张并成对打出 ⇒ 我先出完手牌，我胜
+      if (this.handP.length === 0) { this.finish(true); return; }
       this.scheduleAi(650);
       return;
     }
@@ -290,6 +295,18 @@ export struct GOldMaid {
     for (let i = 0; i < this.handP.length; i++) { if (this.rankIdx(this.handP[i]) === 4) { five++; } }
     const t10: boolean = f10 === 1 && this.handP.length === 2 && five === 1 && this.pairsP === 1;
 
+    // t11 边界：玩家抽走电脑最后一张（不成对）⇒ 电脑手牌先空，电脑胜（RC411 整局死锁 bug 的回归）
+    this.handP = [11]; this.handA = [1]; this.turn = 0; this.over = false; this.pairsP = 0; this.pairsA = 0;
+    this.tapHidden(0);
+    const t11: boolean = this.over && this.handA.length === 0 && this.msg === TG('电脑赢了！');
+
+    // t12 对称边界：电脑（简单档抽最左）抽走玩家最后一张并成对打出 ⇒ 玩家手牌先空，玩家胜
+    this.handP = [17]; this.handA = [4, 6]; this.turn = 1; this.over = false; this.pairsP = 0; this.pairsA = 0;
+    AppStorage.setOrCreate<string>('forcedDiff', 'easy');
+    this.aiStep();
+    AppStorage.setOrCreate<string>('forcedDiff', '');
+    const t12: boolean = this.over && this.handP.length === 0 && this.pairsA === 1 && this.msg === TG('你赢了！');
+
     // t9 难度路由
     AppStorage.setOrCreate<string>('forcedDiff', 'hard');
     const hardOk: boolean = GameDiff.of('old_maid') === 2;
@@ -301,10 +318,11 @@ export struct GOldMaid {
     this.testing = false;
     this.over = false;
     this.reset();
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9 && t10;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9 && t10 && t11 && t12;
     console.info('OLDMAIDTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4) + ' t5=' + String(t5)
-      + ' t6=' + String(t6) + ' t7=' + String(t7) + ' t8=' + String(t8) + ' t9=' + String(t9) + ' t10=' + String(t10));
+      + ' t6=' + String(t6) + ' t7=' + String(t7) + ' t8=' + String(t8) + ' t9=' + String(t9) + ' t10=' + String(t10)
+      + ' t11=' + String(t11) + ' t12=' + String(t12));
   }
 
   // ───────── 界面 ─────────
