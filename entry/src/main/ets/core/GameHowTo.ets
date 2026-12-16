@@ -25483,6 +25483,68 @@ export const HOW_TO: Record<string, HowTo> = {
       '"Podpowiedź" wskazuje osobę, której jeszcze nie odgadłeś i nie miałeś podpowiedzi, i mówi wprost, czy jest rycerzem czy łotrem—każde użycie kosztuje jedną podpowiedź; jeśli wszyscy są odgadnięci, podpowiedź przypomina o wysłaniu. Kliknij "Restart", aby otrzymać nowe losowe zadanie i wyczyścić odpowiedzi. Uwaga: nie wierz łotrowi dosłownie—traktuj to, co każdy "by powiedział", jako warunek i eliminuj sprzeczności, to klucz do rozwiązania.',
     ],
   },
+  'wythoff': {
+    zh: [
+      '威佐夫博弈：两堆石子初始分别有若干颗（简单 5 与 8、普通 9 与 14、困难 13 与 21）。轮到的人必须从 A 堆取任意正数颗、或从 B 堆取任意正数颗、或从两堆同时取走相同颗数；一次拿走最后一颗（或拿光两堆）的人获胜',
+      '操作：先点选「A 堆」「B 堆」「两堆」之一，再用 − / ＋ 调好要取的数量，按「取走」确认；电脑随后应手。拿光石子立即结算：你拿光 → 通关（100 分）；电脑拿光 → 你输掉这一局，得分是你本局取走的石子数。「重开」重新开局。',
+      '为什么困难电脑很难赢？两堆相差 d 时，较小者恰为 ⌊d×φ⌋（φ≈1.618）的局面是必败态（P 位），如 (1,2)、(3,5)、(8,13)、(12,20)；从其他局面总能一步走到 P 位，而从 P 位走任何一步都会回到可胜局面。困难电脑每步都会把局面交回 P 位；想赢它，你每一步也要把局面交回 P 位。「提示」会给出制胜着并解释这个公式；当前已是 P 位时则说明无必胜着。提示次数：简单 3、普通 2、困难 1。',
+    ],
+    en: [
+      'Wythoff\'s game: two piles start with some stones (easy 5 & 8, normal 9 & 14, hard 13 & 21). On your turn, take any positive number from pile A, or from pile B, or the same number from both. Taking the last stone (or clearing both piles) wins.',
+      'Controls: first tap \'A pile\', \'B pile\', or \'Both piles\', then use − / + to set the amount, press \'Take\' to confirm; the computer responds. When stones are cleared, settle immediately: you clear → win (100 points); computer clears → you lose, score equals stones you took. \'Restart\' starts over.',
+      'Why is hard computer hard? When piles differ by d, the smaller being exactly ⌊d×φ⌋ (φ≈1.618) is a losing position (P-position), e.g., (1,2), (3,5), (8,13), (12,20). From any other position you can move to P in one step, but from P any move returns to a winning position. Hard computer always returns to P; to beat it, you must also return to P each move. \'Hint\' shows the winning move and explains the formula; if already P, it says no winning move. Hints: easy 3, normal 2, hard 1.',
+    ],
+    ko: [
+      '위토프 게임: 두 더미에 각각 돌이 있다 (쉬움 5·8, 보통 9·14, 어려움 13·21). 차례에는 A 더미에서 양수 개, B 더미에서 양수 개, 또는 두 더미에서 같은 개수를 가져간다. 마지막 돌(또는 두 더미 모두)을 가져가는 사람이 이긴다.',
+      '조작: 먼저 \'A 더미\', \'B 더미\', \'두 더미\' 중 하나를 선택하고, − / ＋로 가져갈 수를 조정한 뒤 \'가져가기\'를 눌러 확인. 컴퓨터가 응수한다. 돌이 모두 없어지면 즉시 정산: 당신이 없앰 → 클리어 (100점); 컴퓨터가 없앰 → 패배, 점수는 당신이 가져간 돌 수. \'다시 시작\'으로 새 게임.',
+      '어려운 컴퓨터가 왜 어려운가? 두 더미 차이가 d일 때, 작은 쪽이 정확히 ⌊d×φ⌋ (φ≈1.618)인 상태는 패배 위치(P)다. 예: (1,2), (3,5), (8,13), (12,20). 다른 상태에서는 한 수로 P로 갈 수 있지만, P에서 어떤 수를 두어도 승리 가능 상태로 돌아간다. 어려운 컴퓨터는 항상 P로 되돌린다. 이기려면 당신도 매 수 P로 되돌려야 한다. \'힌트\'는 승리 수와 공식을 설명하고, 이미 P면 필승 수가 없다고 알린다. 힌트 횟수: 쉬움 3, 보통 2, 어려움 1.',
+    ],
+    es: [
+      'Juego de Wythoff: dos montones con piedras (fácil 5 y 8, normal 9 y 14, difícil 13 y 21). En tu turno, toma cualquier número positivo del montón A, o del B, o la misma cantidad de ambos. Quien toma la última piedra (o vacía ambos) gana.',
+      'Controles: primero toca \'Montón A\', \'Montón B\' o \'Ambos\', luego usa − / ＋ para ajustar la cantidad, pulsa \'Tomar\' para confirmar; la computadora responde. Al vaciar, se liquida: tú vacías → ganas (100 puntos); la computadora vacía → pierdes, puntaje = piedras que tomaste. \'Reiniciar\' empieza de nuevo.',
+      '¿Por qué es difícil la computadora difícil? Cuando la diferencia es d, si el menor es exactamente ⌊d×φ⌋ (φ≈1.618), es posición perdedora (P), p.ej. (1,2), (3,5), (8,13), (12,20). Desde cualquier otra se llega a P en un paso, pero desde P cualquier movimiento vuelve a posición ganadora. La computadora difícil siempre devuelve a P; para ganarle, tú también debes devolver a P cada turno. \'Pista\' da la jugada ganadora y explica la fórmula; si ya es P, dice que no hay jugada ganadora. Pistas: fácil 3, normal 2, difícil 1.',
+    ],
+    fr: [
+      'Jeu de Wythoff : deux tas avec des pierres (facile 5 et 8, normal 9 et 14, difficile 13 et 21). À ton tour, prends un nombre positif quelconque du tas A, ou du tas B, ou le même nombre des deux. Celui qui prend la dernière pierre (ou vide les deux) gagne.',
+      'Commandes : touche d\'abord \'Tas A\', \'Tas B\' ou \'Les deux\', puis utilise − / ＋ pour régler la quantité, appuie sur \'Prendre\' pour confirmer ; l\'ordinateur répond. Quand les tas sont vides, règlement immédiat : tu vides → victoire (100 points) ; l\'ordinateur vide → défaite, score = pierres que tu as prises. \'Recommencer\' relance.',
+      'Pourquoi l\'ordinateur difficile est-il dur ? Quand la différence est d, si le plus petit vaut exactement ⌊d×φ⌋ (φ≈1.618), c\'est une position perdante (P), ex. (1,2), (3,5), (8,13), (12,20). De toute autre position, on atteint P en un coup, mais de P tout coup ramène à une position gagnante. L\'ordinateur difficile renvoie toujours à P ; pour le battre, tu dois aussi renvoyer à P à chaque coup. \'Indice\' donne le coup gagnant et explique la formule ; si déjà P, il dit qu\'il n\'y a pas de coup gagnant. Indices : facile 3, normal 2, difficile 1.',
+    ],
+    de: [
+      'Wythoff-Spiel: Zwei Haufen mit anfänglich (einfach 5 & 8, normal 9 & 14, schwer 13 & 21) Steinen. Wer dran ist, muss von Haufen A oder B eine positive Anzahl nehmen, oder von beiden gleich viele. Wer den letzten Stein (oder beide Haufen) nimmt, gewinnt.',
+      'Bedienung: Wähle zuerst „A“, „B“ oder „beide“, stelle die Anzahl mit − / ＋ ein, bestätige mit „Nehmen“. Der Computer antwortet. Sind alle Steine weg: Du nimmst den letzten → Sieg (100 Punkte); Computer → Niederlage, Punkte = deine genommenen Steine. „Neu starten“ beginnt neu.',
+      'Warum ist schwer schwer zu schlagen? Bei Differenz d ist die Stellung mit kleinerem Haufen = ⌊d×φ⌋ (φ≈1.618) eine Verlustposition (P), z.B. (1,2), (3,5), (8,13), (12,20). Von jeder anderen Stellung kommt man in einem Zug zu P, von P führt jeder Zug zu einer Gewinnstellung. Schwer gibt immer P zurück; um zu gewinnen, musst du auch immer P geben. „Tipp“ zeigt den Siegzug und erklärt die Formel; bei P kein Siegzug. Tipps: einfach 3, normal 2, schwer 1.',
+    ],
+    pt: [
+      'Jogo de Wythoff: Duas pilhas com (fácil 5 e 8, normal 9 e 14, difícil 13 e 21) pedras. Quem joga deve tirar qualquer número positivo da pilha A, ou da B, ou o mesmo número de ambas. Quem tira a última pedra (ou esvazia as duas) vence.',
+      'Operação: Toque em „A“, „B“ ou „ambas“, ajuste a quantidade com − / ＋, confirme com „Retirar“. O computador responde. Fim: você tira a última → vitória (100 pontos); computador → derrota, pontos = pedras que você tirou. „Reiniciar“ recomeça.',
+      'Por que difícil é difícil? Com diferença d, a posição com menor = ⌊d×φ⌋ (φ≈1.618) é perdedora (P), ex.: (1,2), (3,5), (8,13), (12,20). De qualquer outra, um passo leva a P; de P, qualquer passo volta a posição vencedora. Difícil sempre devolve P; para vencer, você também deve devolver P. „Dica“ mostra o lance vencedor e explica a fórmula; se já P, sem lance vencedor. Dicas: fácil 3, normal 2, difícil 1.',
+    ],
+    it: [
+      'Gioco di Wythoff: Due mucchi con (facile 5 e 8, normale 9 e 14, difficile 13 e 21) pietre. Chi tocca deve prendere un numero positivo da A, o da B, o lo stesso numero da entrambi. Chi prende l\'ultima pietra (o svuota entrambi) vince.',
+      'Operazione: Seleziona „A“, „B“ o „entrambi“, regola la quantità con − / ＋, conferma con „Prendi“. Il computer risponde. Fine: prendi l\'ultima → vittoria (100 punti); computer → sconfitta, punti = pietre prese da te. „Ricomincia“ riavvia.',
+      'Perché difficile è difficile? Con differenza d, la posizione con minore = ⌊d×φ⌋ (φ≈1.618) è perdente (P), es. (1,2), (3,5), (8,13), (12,20). Da ogni altra si va in P in un passo; da P ogni passo torna a posizione vincente. Difficile dà sempre P; per vincere, devi dare anche tu P. „Suggerimento“ mostra la mossa vincente e spiega la formula; se già P, nessuna mossa vincente. Suggerimenti: facile 3, normale 2, difficile 1.',
+    ],
+    ar: [
+      'لعبة ويثوف: كومتان، عدد الحجارة (سهل 5 و8، عادي 9 و14، صعب 13 و21). على اللاعب أخذ أي عدد موجب من أ، أو من ب، أو نفس العدد من الاثنتين. من يأخذ آخر حجر (أو يفرغ الكومتين) يفوز.',
+      'التحكم: اختر أولاً «أ» أو «ب» أو «الاثنتين»، ثم اضبط الكمية بـ − / ＋، واضغط «خذ». يرد الكمبيوتر. عند النهاية: أخذت الأخير → فوز (100 نقطة)؛ الكمبيوتر أخذ → خسارة، نقاطك = ما أخذته. «إعادة» تبدأ من جديد.',
+      'لماذا الصعب صعب؟ بفرق d، الموضع الذي أصغره ⌊d×φ⌋ (φ≈1.618) هو موضع خسارة (P)، مثل (1,2)، (3,5)، (8,13)، (12,20). من أي موضع آخر تصل إلى P بخطوة، ومن P أي خطوة تعيد إلى موضع رابح. الصعب يعيد P دائمًا؛ لتكسب، يجب أن تعيد P أيضًا. «تلميح» يعرض الخطوة الفائزة ويشرح الصيغة؛ إذا كان P فلا خطوة فائزة. التلميحات: سهل 3، عادي 2، صعب 1.',
+    ],
+    tr: [
+      'Wythoff oyunu: İki yığın başlangıçta belirli sayıda taş içerir (kolay 5 ve 8, normal 9 ve 14, zor 13 ve 21). Sıradaki oyuncu A yığınından pozitif sayıda, B yığınından pozitif sayıda veya her ikisinden aynı sayıda taş almalıdır. Son taşı (veya her iki yığını) alan kazanır.',
+      'İşlem: Önce \'A yığını\', \'B yığını\' veya \'her ikisi\' seçin, ardından − / + ile alınacak miktarı ayarlayın, \'Al\' ile onaylayın; bilgisayar karşılık verir. Taşlar bitince hemen sonuç: Sen bitirdiysen → geçtin (100 puan); bilgisayar bitirdiyse → bu oyunu kaybettin, puanın bu oyunda aldığın taş sayısı. \'Yeniden Başlat\' yeni oyun başlatır.',
+      'Zor bilgisayar neden zor yenilir? İki yığın farkı d iken, küçük yığın ⌊d×φ⌋ (φ≈1.618) ise kayıp durumdur (P konumu), örn. (1,2), (3,5), (8,13), (12,20); diğer durumlardan bir adımda P\'ye gidilir, P\'den her adım kazanılabilir duruma döner. Zor bilgisayar her adımda P\'ye döndürür; onu yenmek için sen de her adımda P\'ye döndürmelisin. \'İpucu\' kazanan hamleyi ve formülü açıklar; zaten P ise kazanan hamle yok der. İpucu sayısı: kolay 3, normal 2, zor 1.',
+    ],
+    nl: [
+      'Wythoff-spel: Twee hopen stenen met beginhoeveelheden (makkelijk 5 en 8, normaal 9 en 14, moeilijk 13 en 21). De speler moet een positief aantal van hoop A, van hoop B, of gelijke aantallen van beide nemen. Wie de laatste steen (of beide hopen) wegneemt, wint.',
+      'Bediening: Kies eerst \'Hoop A\', \'Hoop B\' of \'Beide\', stel met − / + het aantal in, bevestig met \'Neem\'; computer reageert. Zodra stenen op zijn: Jij neemt laatste → gewonnen (100 punten); computer neemt laatste → je verliest deze ronde, score is aantal door jou genomen stenen. \'Herstart\' begint opnieuw.',
+      'Waarom is moeilijk moeilijk te winnen? Bij verschil d, als kleinste hoop ⌊d×φ⌋ (φ≈1.618) is, is het een verliespositie (P-positie), bv. (1,2), (3,5), (8,13), (12,20); vanuit andere posities kun je in één zet naar P, maar vanuit P leidt elke zet naar een winbare positie. Moeilijk zet elke zet terug naar P; om te winnen moet jij dat ook doen. \'Hint\' geeft de winnende zet en uitleg; als al P, dan geen winnende zet. Hints: makkelijk 3, normaal 2, moeilijk 1.',
+    ],
+    pl: [
+      'Gra Wythoffa: Dwa stosy kamieni o początkowych liczbach (łatwy 5 i 8, normalny 9 i 14, trudny 13 i 21). Gracz musi wziąć dodatnią liczbę ze stosu A, ze stosu B, lub tyle samo z obu. Kto weźmie ostatni kamień (lub opróżni oba), wygrywa.',
+      'Operacja: Najpierw wybierz \'Stos A\', \'Stos B\' lub \'Oba\', ustaw ilość za pomocą − / +, potwierdź \'Weź\'; komputer odpowiada. Gdy kamienie się skończą: Ty bierzesz ostatni → wygrana (100 pkt); komputer bierze ostatni → przegrywasz rundę, wynik to liczba wziętych przez Ciebie kamieni. \'Restart\' zaczyna od nowa.',
+      'Dlaczego trudny komputer trudno pokonać? Gdy różnica stosów to d, a mniejszy to ⌊d×φ⌋ (φ≈1.618), to pozycja przegrywająca (P), np. (1,2), (3,5), (8,13), (12,20); z innych pozycji jednym ruchem dojdziesz do P, a z P każdy ruch wraca do wygrywającej. Trudny zawsze wraca do P; aby wygrać, Ty też musisz wracać do P. \'Podpowiedź\' podaje ruch wygrywający i wyjaśnia wzór; jeśli już P, to brak ruchu wygrywającego. Podpowiedzi: łatwy 3, normalny 2, trudny 1.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */
