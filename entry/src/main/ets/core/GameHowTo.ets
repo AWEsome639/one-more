@@ -25173,6 +25173,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Każdy kret jest widoczny mniej niż sekundę — kliknij natychmiast, gdy zobaczysz 🐹! „Restart” zeruje wynik i wraca do stanu oczekiwania; po rundzie pokazane są trafienia i pudła, oraz zapisany wynik i doświadczenie.',
     ],
   },
+  'slingshot': {
+    zh: [
+      '这是一个抛体物理打靶游戏：每局 5 箭，每箭的靶子有靶距 d（8–20 米）与靶心高 h（米）。你要从角度 (20°,35°,45°,55°,70°) 与速度 (10,12,14,16,18) m/s 中各选一个，然后点「发射」',
+      '重力取 10 m/s²，箭的轨迹是抛物线 y(x)=x·tanθ − 10·x²/(2·v²·cos²θ)。把 x=d 代入得到箭在靶距处的高度 y；|y−h| ≤ 容差就算命中。容差与达标箭数：简单 0.5 米 / 2 箭，普通 0.3 米 / 3 箭，困难 0.18 米 / 4 箭',
+      '「提示」是物理顾问：它会枚举 25 个角度×速度组合，优先挑能命中的，再选误差最小的，并告诉你「在 d 米处箭高约 y 米，靶心 h 米，误差 e 米」。每箭会显示你选的组合、预测高度、误差与是否命中，5 箭后结算；「重开」开始新一局',
+    ],
+    en: [
+      'This is a projectile physics target game: 5 arrows per round, each target has distance d (8–20 m) and height h (m). Choose one angle from (20°,35°,45°,55°,70°) and one speed from (10,12,14,16,18) m/s, then press \'Fire\'.',
+      'Gravity is 10 m/s², arrow trajectory is parabola y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Substitute x=d to get height y at target distance; hit if |y−h| ≤ tolerance. Tolerance and required hits: Easy 0.5 m / 2 arrows, Normal 0.3 m / 3, Hard 0.18 m / 4.',
+      '\'Hint\' is a physics advisor: it enumerates all 25 angle×speed combos, prioritizes hits, then picks smallest error, and tells you \'at d m arrow height ~y m, target h m, error e m\'. Each arrow shows your combo, predicted height, error, and hit/miss; after 5 arrows, results; \'Restart\' begins a new round.',
+    ],
+    ko: [
+      '이것은 포물선 물리 과녁 게임입니다: 라운드당 5발, 각 과녁은 거리 d(8–20m)와 높이 h(m)가 있습니다. 각도 (20°,35°,45°,55°,70°)와 속도 (10,12,14,16,18) m/s 중 하나씩 선택하고 \'발사\'를 누르세요.',
+      '중력은 10 m/s², 화살 궤적은 포물선 y(x)=x·tanθ − 10·x²/(2·v²·cos²θ)입니다. x=d를 대입해 거리에서의 높이 y를 구하고, |y−h| ≤ 허용오차면 명중입니다. 허용오차와 필요 명중 수: 쉬움 0.5m/2발, 보통 0.3m/3발, 어려움 0.18m/4발.',
+      '\'힌트\'는 물리 조언자입니다: 25개의 각도×속도 조합을 모두 검토해 명중 가능한 것을 우선하고, 오차가 가장 작은 것을 선택하며, \'d미터에서 화살 높이 약 y미터, 과녁 h미터, 오차 e미터\'라고 알려줍니다. 각 발은 선택 조합, 예측 높이, 오차, 명중 여부를 표시하고, 5발 후 결과가 나옵니다; \'재시작\'으로 새 라운드를 시작합니다.',
+    ],
+    es: [
+      'Este es un juego de tiro con física de proyectiles: 5 flechas por ronda, cada blanco tiene distancia d (8–20 m) y altura h (m). Elige un ángulo de (20°,35°,45°,55°,70°) y una velocidad de (10,12,14,16,18) m/s, luego pulsa \'Disparar\'.',
+      'Gravedad 10 m/s², trayectoria parabólica y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Sustituye x=d para obtener altura y; acierto si |y−h| ≤ tolerancia. Tolerancia y aciertos requeridos: Fácil 0.5 m / 2 flechas, Normal 0.3 m / 3, Difícil 0.18 m / 4.',
+      '\'Pista\' es asesor físico: enumera las 25 combinaciones ángulo×velocidad, prioriza aciertos, luego elige el menor error, y te dice \'a d m la flecha está a ~y m, blanco h m, error e m\'. Cada flecha muestra tu combinación, altura prevista, error y acierto; tras 5 flechas, resultados; \'Reiniciar\' empieza nueva ronda.',
+    ],
+    fr: [
+      'Ceci est un jeu de tir avec physique des projectiles : 5 flèches par manche, chaque cible a une distance d (8–20 m) et une hauteur h (m). Choisissez un angle parmi (20°,35°,45°,55°,70°) et une vitesse parmi (10,12,14,16,18) m/s, puis cliquez sur \'Tirer\'.',
+      'Gravité 10 m/s², trajectoire parabolique y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Remplacez x=d pour obtenir la hauteur y ; toucher si |y−h| ≤ tolérance. Tolérance et flèches requises : Facile 0,5 m / 2 flèches, Normal 0,3 m / 3, Difficile 0,18 m / 4.',
+      '\'Indice\' est un conseiller physique : il énumère les 25 combinaisons angle×vitesse, privilégie les touches, puis choisit la plus petite erreur, et vous dit \'à d m la flèche est à ~y m, cible h m, erreur e m\'. Chaque flèche affiche votre combinaison, hauteur prédite, erreur et toucher ; après 5 flèches, résultats ; \'Recommencer\' démarre une nouvelle manche.',
+    ],
+    de: [
+      'Dies ist ein Projektil-Zielspiel: 5 Pfeile pro Runde, jeder mit Distanz d (8–20 m) und Zielhöhe h (m). Wähle einen Winkel aus (20°,35°,45°,55°,70°) und eine Geschwindigkeit aus (10,12,14,16,18) m/s, dann klicke „Feuern“.',
+      'Schwerkraft = 10 m/s², Flugbahn: y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Setze x=d für Höhe y; Treffer wenn |y−h| ≤ Toleranz. Toleranz/Zielpfeile: Einfach 0,5 m/2, Normal 0,3 m/3, Schwer 0,18 m/4.',
+      '„Hinweis“ ist Physik-Berater: prüft alle 25 Winkel×Geschwindigkeit-Kombis, bevorzugt Treffer, dann minimalen Fehler, und zeigt „bei d m Höhe ca. y m, Ziel h m, Fehler e m“. Nach jedem Pfeil siehst du Kombi, Vorhersage, Fehler, Treffer; nach 5 Pfeilen Abrechnung; „Neu starten“ beginnt neue Runde.',
+    ],
+    pt: [
+      'Este é um jogo de tiro com física de projéteis: 5 flechas por rodada, cada alvo tem distância d (8–20 m) e altura do centro h (m). Escolha um ângulo de (20°,35°,45°,55°,70°) e uma velocidade de (10,12,14,16,18) m/s, depois clique em „Disparar“.',
+      'Gravidade = 10 m/s², trajetória: y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Substitua x=d para obter altura y; acerto se |y−h| ≤ tolerância. Tolerância/flechas: Fácil 0,5 m/2, Normal 0,3 m/3, Difícil 0,18 m/4.',
+      '„Dica“ é consultor de física: testa 25 combinações ângulo×velocidade, prioriza acertos, depois menor erro, e informa „a d m a flecha atinge ~y m, alvo h m, erro e m“. Cada flecha mostra sua combinação, altura prevista, erro e acerto; após 5 flechas, resultado; „Reiniciar“ começa nova rodada.',
+    ],
+    it: [
+      'Questo è un gioco di tiro con fisica dei proiettili: 5 frecce per turno, ogni bersaglio ha distanza d (8–20 m) e altezza centro h (m). Scegli un angolo da (20°,35°,45°,55°,70°) e una velocità da (10,12,14,16,18) m/s, poi clicca „Spara“.',
+      'Gravità = 10 m/s², traiettoria: y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Sostituisci x=d per l\'altezza y; colpo se |y−h| ≤ tolleranza. Tolleranza/frecce: Facile 0,5 m/2, Normale 0,3 m/3, Difficile 0,18 m/4.',
+      '„Suggerimento“ è consulente fisico: prova 25 combinazioni angolo×velocità, privilegia colpi, poi errore minimo, e dice „a d m la freccia è alta ~y m, bersaglio h m, errore e m“. Ogni freccia mostra combinazione, altezza prevista, errore e colpo; dopo 5 frecce, risultato; „Ricomincia“ inizia nuovo turno.',
+    ],
+    ar: [
+      'هذه لعبة تصويب بقذائف فيزيائية: 5 أسهم لكل جولة، لكل هدف مسافة d (8–20 م) وارتفاع مركز h (م). اختر زاوية من (20°,35°,45°,55°,70°) وسرعة من (10,12,14,16,18) م/ث، ثم اضغط «إطلاق».',
+      'الجاذبية = 10 م/ث²، المسار: y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). عوّض x=d لتحصل على الارتفاع y؛ إصابة إذا |y−h| ≤ تسامح. التسامح/الأسهم: سهل 0.5 م/2، عادي 0.3 م/3، صعب 0.18 م/4.',
+      '«تلميح» مستشار فيزيائي: يفحص 25 توليفة زاوية×سرعة، يفضّل الإصابات ثم أصغر خطأ، ويخبرك «عند d م ارتفاع السهم ≈ y م، الهدف h م، الخطأ e م». كل سهم يعرض توليفتك والارتفاع المتوقع والخطأ والإصابة؛ بعد 5 أسهم تُحسب النتيجة؛ «إعادة» تبدأ جولة جديدة.',
+    ],
+    tr: [
+      'Bu, mermi fiziğiyle hedef vurma oyunudur: Her turda 5 ok, her okun hedefinde mesafe d (8–20 m) ve hedef yüksekliği h (m) vardır. (20°,35°,45°,55°,70°) açılarından ve (10,12,14,16,18) m/s hızlarından birer seçin, sonra \'Ateş\' tuşuna basın.',
+      'Yerçekimi 10 m/s²\'dir, okun yörüngesi paraboliktir: y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). x=d koyunca okun hedef mesafesindeki yüksekliği y bulunur; |y−h| ≤ tolerans ise isabet. Tolerans ve gereken isabet: Kolay 0.5 m / 2 ok, Normal 0.3 m / 3 ok, Zor 0.18 m / 4 ok.',
+      '\'İpucu\' fizik danışmanıdır: 25 açı×hız kombinasyonunu tarar, önce isabet edenleri seçer, sonra en az hatayı seçer ve \'d metrede ok yüksekliği yaklaşık y m, hedef h m, hata e m\' der. Her okta seçiminiz, tahmini yükseklik, hata ve isabet gösterilir; 5 ok sonra sonuç; \'Yeniden Başlat\' yeni oyun başlatır.',
+    ],
+    nl: [
+      'Dit is een projectiel-fysica schietspel: elke ronde 5 pijlen, elk doel heeft afstand d (8–20 m) en hoogte h (m). Kies een hoek uit (20°,35°,45°,55°,70°) en een snelheid uit (10,12,14,16,18) m/s, klik dan op \'Schiet\'.',
+      'Zwaartekracht is 10 m/s², de baan is een parabool: y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Vul x=d in voor de hoogte y op doelafstand; |y−h| ≤ tolerantie is raak. Tolerantie en benodigde pijlen: Makkelijk 0.5 m / 2 pijlen, Normaal 0.3 m / 3 pijlen, Moeilijk 0.18 m / 4 pijlen.',
+      '\'Hint\' is een fysica-adviseur: het doorzoekt 25 hoek×snelheid-combinaties, kiest eerst raakmogelijkheden, dan de kleinste fout, en zegt \'op d m is pijlhoogte ongeveer y m, doel h m, fout e m\'. Elke pijl toont je keuze, voorspelde hoogte, fout en raak; na 5 pijlen resultaat; \'Herstart\' begint nieuwe ronde.',
+    ],
+    pl: [
+      'To gra w fizyce rzutu: każda runda ma 5 strzał, każda tarcza ma odległość d (8–20 m) i wysokość środka h (m). Wybierz kąt z (20°,35°,45°,55°,70°) i prędkość z (10,12,14,16,18) m/s, potem kliknij \'Strzel\'.',
+      'Grawitacja to 10 m/s², tor strzały to parabola: y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Podstaw x=d, aby uzyskać wysokość y na odległości tarczy; |y−h| ≤ tolerancja to trafienie. Tolerancja i wymagane trafienia: Łatwy 0.5 m / 2 strzały, Normalny 0.3 m / 3 strzały, Trudny 0.18 m / 4 strzały.',
+      '\'Podpowiedź\' to doradca fizyczny: przegląda 25 kombinacji kąt×prędkość, najpierw wybiera trafiające, potem najmniejszy błąd, i mówi \'na d m strzała ma wysokość ok. y m, środek h m, błąd e m\'. Każda strzała pokazuje twój wybór, przewidywaną wysokość, błąd i trafienie; po 5 strzałach podsumowanie; \'Restart\' zaczyna nową rundę.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */
