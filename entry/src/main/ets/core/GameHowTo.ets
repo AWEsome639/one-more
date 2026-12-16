@@ -24925,6 +24925,68 @@ export const HOW_TO: Record<string, HowTo> = {
       '\'Podpowiedź\' mówi, ile liczb teraz podać, aby wrócić na pozycję wygrywającą (jeśli przeciwnik tam stoi, radzi czekać na błąd); \'Reset\' zaczyna od nowa. Komputer: łatwy losuje 1–3, średni zawsze 3, trudny zawsze zajmuje pozycję wygrywającą.',
     ],
   },
+  'rps': {
+    zh: [
+      '双方各出一个手势：✊ 石头、✌️ 剪刀、✋ 布。石头赢剪刀、剪刀赢布、布赢石头；两人相同就是平局，这一盘不算分，马上重来',
+      '先赢 3 盘的人获胜（最多五盘）。点下方三个大按钮之一出招；每盘会显示双方出了什么、谁赢了，以及本局战绩符号（✅ 你赢 / ❌ 电脑赢 / ➖ 平）',
+      '电脑会学你的习惯：普通档统计你历史上哪种手势最多并专门克制它；困难档还会记住「你上次出什么之后最常接什么」来预测你的下一步（只使用已经发生的记录，不偷看本盘）。想赢困难档，就要让自己的出手没有明显规律！',
+    ],
+    en: [
+      'Each side shows one gesture: ✊ rock, ✌️ scissors, ✋ paper. Rock beats scissors, scissors beat paper, paper beats rock; if both match, it\'s a tie, no point, replay immediately.',
+      'First to win 3 rounds wins (max 5). Tap one of three big buttons to play; each round shows both gestures, who won, and a match symbol (✅ you / ❌ computer / ➖ tie).',
+      'The computer learns your habits: Normal mode counts your most frequent gesture and counters it; Hard mode also remembers what you most often play after your last move to predict next (using only past records, no peeking). To beat Hard, make your moves unpredictable!',
+    ],
+    ko: [
+      '양쪽이 각각 하나의 제스처를 냅니다: ✊ 바위, ✌️ 가위, ✋ 보. 바위는 가위를 이기고, 가위는 보를 이기고, 보는 바위를 이깁니다; 같으면 무승부, 점수 없음, 즉시 다시 합니다.',
+      '먼저 3판을 이기는 사람이 승리(최대 5판). 아래 큰 버튼 3개 중 하나를 눌러 내세요; 각 판은 양쪽이 낸 것, 승자, 그리고 경기 기호(✅ 당신 승 / ❌ 컴퓨터 승 / ➖ 무)를 표시합니다.',
+      '컴퓨터는 당신의 습관을 배웁니다: 일반 모드는 역사상 가장 많이 낸 제스처를 세어 그것을 견제합니다; 어려움 모드는 \'당신이 마지막에 낸 후 가장 자주 이어서 낸 것\'을 기억해 다음을 예측합니다(이미 일어난 기록만 사용, 이번 판은 안 봄). 어려움 모드를 이기려면 뚜렷한 패턴 없이 내세요!',
+    ],
+    es: [
+      'Cada lado muestra un gesto: ✊ piedra, ✌️ tijera, ✋ papel. Piedra gana a tijera, tijera a papel, papel a piedra; si son iguales, empate, sin punto, se repite al instante.',
+      'El primero en ganar 3 rondas gana (máximo 5). Toca uno de los tres botones grandes para jugar; cada ronda muestra qué sacó cada uno, quién ganó y el símbolo (✅ tú / ❌ computadora / ➖ empate).',
+      'La computadora aprende tus hábitos: en modo normal cuenta tu gesto más frecuente y lo contrarresta; en modo difícil también recuerda \'qué sueles sacar después de tu último movimiento\' para predecir el siguiente (solo usa registros pasados, no mira esta ronda). Para ganar al difícil, ¡haz movimientos sin patrón claro!',
+    ],
+    fr: [
+      'Chaque côté montre un geste : ✊ pierre, ✌️ ciseaux, ✋ papier. Pierre bat ciseaux, ciseaux bat papier, papier bat pierre ; si identiques, égalité, aucun point, on rejoue immédiatement.',
+      'Le premier à gagner 3 manches gagne (max 5). Touchez un des trois gros boutons pour jouer ; chaque manche affiche les gestes, le gagnant et le symbole (✅ vous / ❌ ordinateur / ➖ égalité).',
+      'L\'ordinateur apprend vos habitudes : en mode normal, il compte votre geste le plus fréquent et le contrecarre ; en mode difficile, il mémorise aussi \'ce que vous jouez le plus souvent après votre dernier coup\' pour prédire le suivant (uniquement avec l\'historique, sans voir la manche en cours). Pour battre le difficile, jouez sans motif clair !',
+    ],
+    de: [
+      'Beide zeigen eine Geste: ✊ Stein, ✌️ Schere, ✋ Papier. Stein schlägt Schere, Schere schlägt Papier, Papier schlägt Stein; Gleichstand zählt nicht, sofort wiederholen.',
+      'Wer zuerst 3 Runden gewinnt, siegt (max. 5 Runden). Tippe einen der drei großen Buttons unten; jede Runde zeigt beide Gesten, den Sieger und das Symbol (✅ du / ❌ Computer / ➖ Gleichstand).',
+      'Der Computer lernt deine Gewohnheiten: Normal zählt er deine häufigste Geste und kontert sie; Schwer merkt er sich, was du nach deinem letzten Zug meistens spielst (nur bisherige Daten, kein Spicken). Um Schwer zu schlagen, spiele ohne Muster!',
+    ],
+    pt: [
+      'Cada lado mostra um gesto: ✊ pedra, ✌️ tesoura, ✋ papel. Pedra vence tesoura, tesoura vence papel, papel vence pedra; empate não conta, repita na hora.',
+      'Quem vencer 3 rodadas primeiro ganha (máx. 5). Toque um dos três botões grandes; cada rodada mostra os gestos, o vencedor e o símbolo (✅ você / ❌ computador / ➖ empate).',
+      'O computador aprende seus hábitos: no normal, conta seu gesto mais frequente e o contra-ataca; no difícil, lembra o que você mais joga após seu último gesto (só registros passados, sem espiar). Para vencer o difícil, jogue sem padrão claro!',
+    ],
+    it: [
+      'Entrambi mostrano un gesto: ✊ sasso, ✌️ forbice, ✋ carta. Sasso batte forbice, forbice batte carta, carta batte sasso; pareggio non conta, si ripete subito.',
+      'Chi vince 3 round per primo vince (max 5). Tocca uno dei tre pulsanti grandi; ogni round mostra i gesti, il vincitore e il simbolo (✅ tu / ❌ computer / ➖ pareggio).',
+      'Il computer impara le tue abitudini: in normale conta il tuo gesto più frequente e lo contrasta; in difficile ricorda cosa giochi di solito dopo il tuo ultimo gesto (solo dati passati, senza sbirciare). Per battere il difficile, gioca senza schemi!',
+    ],
+    ar: [
+      'يُظهر كل طرف إشارة: ✊ حجر، ✌️ مقص، ✋ ورقة. الحجر يكسر المقص، المقص يقص الورقة، الورقة تغطي الحجر؛ التعادل لا يُحتسب، يُعاد فورًا.',
+      'من يفوز بـ3 جولات أولًا يفوز (بحد أقصى 5). اضغط أحد الأزرار الثلاثة الكبيرة؛ كل جولة تُظهر الإشارتين، الفائز، والرمز (✅ أنت / ❌ الكمبيوتر / ➖ تعادل).',
+      'يتعلم الكمبيوتر عاداتك: في العادي يحسب إشارتك الأكثر تكرارًا ويقاومها؛ في الصعب يتذكر ما تلعبه غالبًا بعد آخر إشارة لك (فقط من السجلات السابقة، لا يغش). لتغلب على الصعب، العب بدون نمط واضح!',
+    ],
+    tr: [
+      'Her iki taraf bir el işareti gösterir: ✊ taş, ✌️ makas, ✋ kağıt. Taş makası, makas kağıdı, kağıt taşı yener; aynıysa berabere, bu tur sayılmaz, hemen tekrar oynanır.',
+      'Önce 3 tur kazanan kazanır (en fazla 5 tur). Alttaki üç büyük butondan birine bas; her turda kimin ne gösterdiği, kimin kazandığı ve tur skoru sembolü görünür (✅ sen kazandın / ❌ bilgisayar kazandı / ➖ berabere).',
+      'Bilgisayar alışkanlıklarını öğrenir: normal seviye geçmişte en çok hangi işareti yaptığını sayar ve ona karşı koyar; zor seviye ayrıca \'son hamlenden sonra en sık ne yaptığını\' hatırlayıp tahmin eder (sadece geçmiş kayıtları kullanır, bu turu görmez). Zoru yenmek için hamlelerin belirgin bir düzen içermemeli!',
+    ],
+    nl: [
+      'Beide spelers tonen een handgebaar: ✊ steen, ✌️ schaar, ✋ papier. Steen wint van schaar, schaar van papier, papier van steen; gelijk is gelijkspel, die ronde telt niet, direct opnieuw.',
+      'Wie als eerste 3 rondes wint, wint (maximaal 5 rondes). Klik op een van de drie grote knoppen onderaan; elke ronde toont wat beide kozen, wie won en het symbool (✅ jij wint / ❌ computer wint / ➖ gelijk).',
+      'De computer leert je gewoonten: normaal niveau telt welk gebaar je historisch het meest gebruikt en countert dat; moeilijk niveau onthoudt ook \'wat je meestal doet na je vorige zet\' om je volgende te voorspellen (alleen eerdere records, niet deze ronde). Om moeilijk te winnen, moet je zetten geen duidelijk patroon hebben!',
+    ],
+    pl: [
+      'Obie strony pokazują gest: ✊ kamień, ✌️ nożyce, ✋ papier. Kamień bije nożyce, nożyce biją papier, papier bije kamień; remis nie liczy się, powtarzacie rundę.',
+      'Wygrywa ten, kto pierwszy wygra 3 rundy (maks. 5). Kliknij jeden z trzech dużych przycisków; każda runda pokazuje wybory, zwycięzcę i symbol (✅ Ty wygrywasz / ❌ Komputer wygrywa / ➖ Remis).',
+      'Komputer uczy się twoich nawyków: normalny poziom liczy, który gest używasz najczęściej i kontruje go; trudny zapamiętuje też \'co zwykle robisz po swoim ostatnim ruchu\', by przewidzieć następny (tylko z historii, nie podgląda tej rundy). Aby wygrać trudny, twoje ruchy nie mogą mieć wyraźnego wzorca!',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

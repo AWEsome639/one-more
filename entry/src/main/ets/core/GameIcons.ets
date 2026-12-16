@@ -417,6 +417,7 @@ export class GameIcons {
       case 'toadfrog': return $r('app.media.gico_toadfrog');
       case 'shutbox': return $r('app.media.gico_shutbox');
       case 'thirty': return $r('app.media.gico_thirty');
+      case 'rps': return $r('app.media.gico_rps');
       default: return undefined;
     }
   }

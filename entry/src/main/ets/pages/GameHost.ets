@@ -315,6 +315,7 @@ import { GFarkle } from '../games/GFarkle';
 import { GToadFrog } from '../games/GToadFrog';
 import { GShutBox } from '../games/GShutBox';
 import { GThirty } from '../games/GThirty';
+import { GRps } from '../games/GRps';
 import { GPercentagePeak } from '../games/GPercentagePeak';
 import { GPercentageShopping } from '../games/GPercentageShopping';
 import { GPeripheralFocus } from '../games/GPeripheralFocus';
@@ -3028,6 +3029,8 @@ struct GameHost {
             } else {
               GPatternSequenceDraw({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'rps') {
+            GRps({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'thirty') {
             GThirty({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'shutbox') {
