@@ -17,6 +17,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const WIN_TARGET: number = 3;
 
@@ -42,12 +43,18 @@ export struct GRps {
   private testing: boolean = false;
   private forceAi: number = -1;
   private startedAt: number = 0;
+  private lanPhase: number = 0;
+  private oppCommit: string = '';
+  private myCommitted: number = -1;
+  private mySalt: number = 0;
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.startedAt = Date.now();
-    setTimeout(() => { this.runSelfTest(); }, 80);
+    // 联机不跑本地自测（自测的 play/reset 会改写联机状态）
+    if (!LanMatch.isActive()) { setTimeout(() => { this.runSelfTest(); }, 80); }
   }
 
   onRestart(): void { this.reset(); this.startedAt = Date.now(); }
@@ -99,6 +106,132 @@ export struct GRps {
     return this.counter(pred);
   }
 
+  // ───────── 联机（LAN）── 承诺-揭示（同时出拳，后手不可偷看） ─────────
+
+  /** djb2 32 位哈希 → 十六进制（承诺 c<h> = hash(手势:salt)） */
+  private commitOf(p: number, salt: number): string {
+    const s: string = String(p) + ':' + String(salt);
+    let h: number = 5381;
+    for (let i = 0; i < s.length; i++) { h = (((h * 33) | 0) ^ s.charCodeAt(i)) >>> 0; }
+    return h.toString(16);
+  }
+
+  /** 联机文案：把译文里的「电脑」换成「对手」 */
+  private lanText(s: string): string {
+    if (!LanMatch.isActive()) { return s; }
+    return s.split(TG('电脑')).join(TG('对手'));
+  }
+
+  private sendLan(act: string): void {
+    if (!LanMatch.isActive()) { return; }
+    if (!LanMatch.myTurn()) { return; }
+    console.info('RPSNET send=' + act);
+    LanMatch.record(act);
+  }
+
+  /** 联机出拳：先手发承诺 c<h>；后手（已见承诺、未见手势）发 m<p> */
+  private lanPlay(p: number): void {
+    if (!LanMatch.isActive() || this.over || this.lanPhase !== 0 || p < 0 || p > 2) { return; }
+    Haptics.tap();
+    if (LanMatch.mySide() === Side.HOST) {
+      this.myCommitted = p;
+      this.mySalt = 1 + Math.floor(Math.random() * 999999);
+      const h: string = this.commitOf(p, this.mySalt);
+      this.sendLan('c' + h);
+      this.lanPhase = 1;
+      this.msg = TG('已出拳，等待对手…');
+      this.tickN++;
+    } else {
+      this.myCommitted = p;
+      this.sendLan('m' + String(p));
+      this.lanPhase = 1;
+      this.msg = TG('已出拳，等待对手…');
+      this.tickN++;
+    }
+  }
+
+  /** 联机一盘结算（p=自己的手势，a=对手的手势；双方各自调用，结果必然一致） */
+  private resolveLanRound(p: number, a: number): void {
+    if (this.over) { return; }
+    const r: number = this.outcome(p, a);
+    this.lastP = p;
+    this.lastA = a;
+    if (r > 0) { this.scoreP += 1; } else if (r < 0) { this.scoreA += 1; }
+    this.results.push(r > 0 ? '✅' : (r < 0 ? '❌' : '➖'));
+    Haptics.tap();
+    const roundMsg: string = this.lanText(TG('你出') + ' ' + this.labelOf(p) + TG('，电脑出') + ' ' + this.labelOf(a)
+      + (r > 0 ? ' · ' + TG('你赢了这盘') : (r < 0 ? ' · ' + TG('电脑赢了这盘') : ' · ' + TG('平局，重来'))));
+    if (this.scoreP >= WIN_TARGET || this.scoreA >= WIN_TARGET) {
+      this.over = true;
+      const won: boolean = this.scoreP >= WIN_TARGET;
+      this.msg = roundMsg + ' · ' + (won ? TG('你赢了！') : this.lanText(TG('电脑赢了！')));
+      this.tickN++;
+      console.info('RPSEND solved=' + String(won) + ' score=' + String(this.scoreP) + ':' + String(this.scoreA)
+        + ' rounds=' + String(this.results.length) + ' lan=true');
+      LanRace.noteDone();
+      const res: GameResult = { gameId: 'rps', solved: won, score: won ? 100 + (this.scoreA) * 10 : this.scoreP * 10, durationMs: Date.now() - this.startedAt };
+      this.onFinish(res);
+      return;
+    }
+    this.msg = roundMsg;
+    this.tickN++;
+  }
+
+  /** 联机消息：c<h> 承诺 / m<p> 后手出拳 / r<p:salt> 揭示 / k 回合确认（把发送权交还先手，开启下一盘） */
+  private applyRemote(d: string): void {
+    console.info('RPSNET recv=' + d);
+    if (this.over || !LanMatch.isActive()) { return; }
+    const mine: boolean = LanMatch.mySide() === Side.HOST;
+    if (d.startsWith('c') && !mine) {
+      // 后手：收到承诺（看不到手势）→ 轮到自己出拳
+      if (this.lanPhase !== 1) { return; }
+      this.oppCommit = d.substring(1);
+      this.lanPhase = 0;
+      this.msg = TG('轮到你了');
+      this.tickN++;
+      return;
+    }
+    if (d.startsWith('m') && mine) {
+      // 先手：收到后手手势 → 揭示自己的承诺并结算
+      const g: number = Number.parseInt(d.substring(1), 10);
+      if (isNaN(g) || g < 0 || g > 2) { return; }
+      if (this.lanPhase !== 1 || this.myCommitted < 0) { return; }
+      const mp: number = this.myCommitted;
+      this.sendLan('r' + String(mp) + ':' + String(this.mySalt));
+      this.resolveLanRound(mp, g);
+      this.lanPhase = 1;
+      return;
+    }
+    if (d.startsWith('r') && !mine) {
+      // 后手：收到揭示 → 校验承诺 → 结算；未终局则发 k 开启下一盘
+      if (this.lanPhase !== 1 || this.myCommitted < 0) { return; }
+      const body: string = d.substring(1);
+      const cut: number = body.indexOf(':');
+      if (cut <= 0) { return; }
+      const hp: number = Number.parseInt(body.substring(0, cut), 10);
+      const salt: number = Number.parseInt(body.substring(cut + 1), 10);
+      if (isNaN(hp) || hp < 0 || hp > 2 || isNaN(salt)) { return; }
+      if (this.commitOf(hp, salt) !== this.oppCommit) {
+        console.warn('RPSNET commit mismatch: reveal=' + d + ' commit=' + this.oppCommit);
+        return;
+      }
+      this.resolveLanRound(this.myCommitted, hp);
+      if (!this.over) {
+        this.sendLan('k');
+        this.lanPhase = 1;
+      }
+      return;
+    }
+    if (d === 'k' && mine) {
+      // 先手：后手确认上一盘已结算 → 开启下一盘（可出拳）
+      if (this.over) { return; }
+      this.lanPhase = 0;
+      this.msg = TG('轮到你了');
+      this.tickN++;
+      return;
+    }
+  }
+
   private reset(): void {
     this.scoreP = 0;
     this.scoreA = 0;
@@ -110,6 +243,21 @@ export struct GRps {
     this.trans = [0, 0, 0, 0, 0, 0, 0, 0, 0];
     this.results = [];
     this.forceAi = -1;
+    this.oppCommit = '';
+    this.myCommitted = -1;
+    this.mySalt = 0;
+    if (LanMatch.isActive()) {
+      if (LanMatch.mySide() === Side.HOST) {
+        this.lanPhase = 0;
+        this.msg = TG('轮到你了');
+      } else {
+        this.lanPhase = 1;
+        this.msg = TG('轮到对手');
+      }
+      this.tickN++;
+      return;
+    }
+    this.lanPhase = 0;
     this.msg = TG('石头剪刀布：石头赢剪刀、剪刀赢布、布赢石头；先赢 3 盘者胜。高手看习惯——困难档电脑会预测你的下一步！');
     this.tickN++;
   }
@@ -117,6 +265,7 @@ export struct GRps {
   /** 玩家出 p（0/1/2）：AI 只用此前历史选招，再判定、更新历史与比分 */
   private play(p: number): void {
     if (this.over) { return; }
+    if (LanMatch.isActive()) { this.lanPlay(p); return; }
     const prev: number = this.hist.length > 0 ? this.hist[this.hist.length - 1] : -1;
     const diff: number = GameDiff.of('rps');
     const ai: number = this.forceAi >= 0 ? this.forceAi : this.aiChoose(prev, this.freq, this.trans, diff);
@@ -164,6 +313,7 @@ export struct GRps {
   }
 
   private runSelfTest(): void {
+    if (LanMatch.isActive()) { return; }
     this.testing = true;
     // t1 counter / outcome 表
     const t1: boolean = this.counter(0) === 2 && this.counter(1) === 0 && this.counter(2) === 1
@@ -210,13 +360,17 @@ export struct GRps {
     this.play(0); this.play(0); this.play(0);
     const loseOk: boolean = this.over && this.scoreA === 3 && this.scoreP === 0 && this.msg.indexOf(TG('电脑赢了！')) >= 0;
     const t8: boolean = winOk && loseOk;
+    // t9 承诺哈希：同输入稳定、换手势/换 salt 即变（djb2 基线由 Python 独立复算）
+    const h0: string = this.commitOf(0, 12345);
+    const t9: boolean = h0 === 'da4b981e' && h0 === this.commitOf(0, 12345) && h0 !== this.commitOf(1, 12345)
+      && h0 !== this.commitOf(0, 12346) && this.commitOf(2, 7) === this.commitOf(2, 7) && this.commitOf(2, 7) !== this.commitOf(2, 8);
 
     this.testing = false;
     this.reset();
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t5b && t6 && t7 && t8;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t5b && t6 && t7 && t8 && t9;
     console.info('RPSTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4) + ' t5=' + String(t5)
-      + ' t5b=' + String(t5b) + ' t6=' + String(t6) + ' t7=' + String(t7) + ' t8=' + String(t8));
+      + ' t5b=' + String(t5b) + ' t6=' + String(t6) + ' t7=' + String(t7) + ' t8=' + String(t8) + ' t9=' + String(t9));
   }
 
   // ───────── 界面 ─────────
@@ -240,7 +394,7 @@ export struct GRps {
     Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('石头剪刀布')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
-        Text(TG('你') + ' ' + String(this.scoreP) + ' : ' + String(this.scoreA) + ' ' + TG('电脑')).fontSize(FontSize.sm).fontColor(Palette.violet)
+        Text(TG('你') + ' ' + String(this.scoreP) + ' : ' + String(this.scoreA) + ' ' + (LanMatch.isActive() ? TG('对手') : TG('电脑'))).fontSize(FontSize.sm).fontColor(Palette.violet)
       }
       .width('100%')
 
@@ -265,17 +419,17 @@ export struct GRps {
           Button(this.wordOf(m)).fontSize(FontSize.md).fontWeight(FontWeight.Bold)
             .backgroundColor(this.colorOf(m)).fontColor('#FFFFFF').height(56).layoutWeight(1)
             .padding({ left: 2, right: 2 })
-            .enabled(!this.over)
+            .enabled(!this.over && this.lanPhase === 0)
             .onClick(() => { Haptics.tap(); this.play(m); })
         }, (m: number) => 'rps' + String(m))
       }
       .width('100%')
-      .opacity(this.over ? 0.55 : 1.0)
+      .opacity((this.over || this.lanPhase === 1) ? 0.55 : 1.0)
 
       Row({ space: Space.xs }) {
         Button(TG('重开')).fontSize(FontSize.sm)
           .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(36).layoutWeight(1)
-          .onClick(() => { Haptics.tap(); this.reset(); })
+          .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { LanMatch.requestRestart(); } this.reset(); })
       }
       .width('100%')
 

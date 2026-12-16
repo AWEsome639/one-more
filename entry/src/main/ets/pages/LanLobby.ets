@@ -25,6 +25,7 @@ import { Tv } from '../core/Tv';
 // ★ P12（2026-10-13）：奥森要求「合适的都能加上」。
 //   接一款只需 4 个调用（setHandler / isActive+myTurn / record），引擎通用不用改 —— 见《联机扩围-交接配方.md》
 const LAN_GAMES: string[] = [
+  'rps',                       // 石头剪刀布（2026-12-16：承诺-揭示 c<h>/m<p>/r<p:salt>/k；host 先手承诺 / guest 后手出拳；同时出拳不可偷看）
   'thirty',                     // 抢三十（2026-12-16：逐步回合 m<k>；host 先手 / guest 后手；喊到 30 最后一步也发）
   'shutbox',                   // 关盒（2026-12-16：回合结果 w／b<剩余点数和>；host 先手 / guest 后手；都爆各自结算）
   'farkle',                     // 贪心骰子（2026-12-16：回合结果 b<得分>[!]/x；host 先手 / guest 后手）
