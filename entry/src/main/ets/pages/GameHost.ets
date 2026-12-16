@@ -325,6 +325,7 @@ import { GNQueens } from '../games/GNQueens';
 import { GMonty } from '../games/GMonty';
 import { GKnightsKnaves } from '../games/GKnightsKnaves';
 import { GWythoff } from '../games/GWythoff';
+import { GEuclid } from '../games/GEuclid';
 import { GPercentagePeak } from '../games/GPercentagePeak';
 import { GPercentageShopping } from '../games/GPercentageShopping';
 import { GPeripheralFocus } from '../games/GPeripheralFocus';
@@ -3038,6 +3039,8 @@ struct GameHost {
             } else {
               GPatternSequenceDraw({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'euclid') {
+            GEuclid({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'wythoff') {
             GWythoff({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'knights_knaves') {

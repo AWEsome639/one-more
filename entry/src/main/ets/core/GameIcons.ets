@@ -427,6 +427,7 @@ export class GameIcons {
       case 'monty_hall': return $r('app.media.gico_monty_hall');
       case 'knights_knaves': return $r('app.media.gico_knights_knaves');
       case 'wythoff': return $r('app.media.gico_wythoff');
+      case 'euclid': return $r('app.media.gico_euclid');
       default: return undefined;
     }
   }

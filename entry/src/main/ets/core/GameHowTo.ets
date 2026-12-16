@@ -25545,6 +25545,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dlaczego trudny komputer trudno pokonać? Gdy różnica stosów to d, a mniejszy to ⌊d×φ⌋ (φ≈1.618), to pozycja przegrywająca (P), np. (1,2), (3,5), (8,13), (12,20); z innych pozycji jednym ruchem dojdziesz do P, a z P każdy ruch wraca do wygrywającej. Trudny zawsze wraca do P; aby wygrać, Ty też musisz wracać do P. \'Podpowiedź\' podaje ruch wygrywający i wyjaśnia wzór; jeśli już P, to brak ruchu wygrywającego. Podpowiedzi: łatwy 3, normalny 2, trudny 1.',
     ],
   },
+  'euclid': {
+    zh: [
+      '欧几里得游戏：两数初始分别为 (7,2) 简单、(12,5) 普通、(18,5) 困难。每步只能把较大的数减去较小数的任意正倍数（可以减 1 倍、2 倍……直到结果不为负）；当其中一个数被减到 0 时，走出这一步的人立即获胜',
+      '操作：界面会列出当前所有合法倍数按钮（如「减 1 倍」「减 2 倍」）；点一个按钮即完成一步，电脑随后应手。把数减到 0 即结算：你减到 0 → 通关（100 分）；电脑减到 0 → 你输掉这一局，得分 = 你本局走出的步数 × 10。「重开」重新开局。',
+      '为什么和黄金比例有关？两数不等且大数 / 小数 < φ（φ≈1.618）时是必败态：此时只能减 1 倍，而且会把必胜位交给对手；只要大数 / 小数 ≥ φ，就有一步可以减某个倍数把局面交回必败态。困难电脑每步都走这一步；「提示」会给出应减的倍数并解释比值条件；若大数正好是小数的整数倍，提示会提醒你直接减到 0 获胜。提示次数：简单 3、普通 2、困难 1。',
+    ],
+    en: [
+      'Euclid\'s game: initial pairs are (7,2) easy, (12,5) normal, (18,5) hard. Each move, subtract any positive multiple of the smaller from the larger (1x, 2x... until non-negative). If one number reaches 0, the mover wins immediately.',
+      'Controls: all legal multiple buttons are shown (e.g., \'subtract 1x\', \'subtract 2x\'). Click one to move, then the computer responds. Reaching 0: you reach 0 → win (100 points); computer reaches 0 → you lose, score = your moves × 10. \'Restart\' starts over.',
+      'Why golden ratio? If numbers unequal and large/small < φ (≈1.618), it\'s a losing position: only subtract 1x, giving opponent a winning position. If large/small ≥ φ, there\'s a move to return to losing. Hard computer always does this; \'Hint\' shows the multiple and ratio condition. If large is exact multiple of small, hint says subtract to 0. Hints: easy 3, normal 2, hard 1.',
+    ],
+    ko: [
+      '유클리드 게임: 초기 두 수는 (7,2) 쉬움, (12,5) 보통, (18,5) 어려움. 각 턴에 큰 수에서 작은 수의 양의 배수(1배, 2배... 결과가 음이 아닐 때까지)를 뺀다. 한 수가 0이 되면 그 턴의 플레이어가 즉시 승리.',
+      '조작: 현재 가능한 모든 배수 버튼이 표시됨(예: \'1배 빼기\', \'2배 빼기\'). 버튼을 누르면 한 턴이 끝나고 컴퓨터가 응답. 0에 도달: 당신이 0 → 승리(100점); 컴퓨터가 0 → 패배, 점수 = 당신의 턴 수 × 10. \'다시 시작\'으로 재개.',
+      '황금비와의 관계? 두 수가 같지 않고 큰/작은 < φ(≈1.618)이면 패배 상태: 1배만 뺄 수 있고 상대에게 승리 위치를 넘김. 큰/작은 ≥ φ이면 패배 상태로 되돌리는 배수가 존재. 어려움 컴퓨터는 항상 이 수를 둠; \'힌트\'는 뺄 배수와 비율 조건을 설명. 큰 수가 작은 수의 정수배면 힌트가 0으로 빼라고 알림. 힌트 횟수: 쉬움 3, 보통 2, 어려움 1.',
+    ],
+    es: [
+      'Juego de Euclides: pares iniciales (7,2) fácil, (12,5) normal, (18,5) difícil. Cada turno, resta cualquier múltiplo positivo del menor al mayor (1x, 2x... hasta no negativo). Si un número llega a 0, el que mueve gana al instante.',
+      'Controles: se muestran todos los botones de múltiplos legales (ej. \'restar 1x\', \'restar 2x\'). Pulsa uno para mover, luego la computadora responde. Llegar a 0: tú llegas a 0 → ganas (100 puntos); computadora llega a 0 → pierdes, puntaje = tus movimientos × 10. \'Reiniciar\' empieza de nuevo.',
+      '¿Por qué la proporción áurea? Si números desiguales y mayor/menor < φ (≈1.618), es posición perdedora: solo restas 1x, dando al rival posición ganadora. Si mayor/menor ≥ φ, hay un movimiento para volver a perdedora. La computadora difícil siempre hace eso; \'Pista\' da el múltiplo y explica la condición. Si mayor es múltiplo exacto del menor, la pista dice restar a 0. Pistas: fácil 3, normal 2, difícil 1.',
+    ],
+    fr: [
+      'Jeu d\'Euclide : paires initiales (7,2) facile, (12,5) normal, (18,5) difficile. À chaque coup, soustraire un multiple positif du plus petit au plus grand (1x, 2x... jusqu\'à non négatif). Si un nombre atteint 0, le joueur qui a joué gagne immédiatement.',
+      'Commandes : tous les boutons de multiples légaux sont affichés (ex. \'soustraire 1x\', \'soustraire 2x\'). Cliquez pour jouer, puis l\'ordinateur répond. Atteindre 0 : vous atteignez 0 → victoire (100 points) ; ordinateur atteint 0 → défaite, score = vos coups × 10. \'Recommencer\' relance.',
+      'Pourquoi le nombre d\'or ? Si nombres inégaux et grand/petit < φ (≈1,618), position perdante : on ne peut soustraire que 1x, donnant à l\'adversaire une position gagnante. Si grand/petit ≥ φ, il existe un coup pour revenir à perdante. L\'ordinateur difficile fait toujours ce coup ; \'Indice\' donne le multiple et explique la condition. Si grand est multiple exact du petit, l\'indice dit de soustraire à 0. Indices : facile 3, normal 2, difficile 1.',
+    ],
+    de: [
+      'Euklidisches Spiel: Anfangswerte (7,2) einfach, (12,5) normal, (18,5) schwer. Pro Zug nur die größere Zahl um ein positives Vielfaches der kleineren verringern (1×, 2×, … bis nicht negativ). Wer die 0 erreicht, gewinnt sofort.',
+      'Bedienung: Alle legalen Vielfach-Buttons werden angezeigt (z. B. „−1×“, „−2×“). Klick führt den Zug aus, Computer antwortet. Bei 0: Du erreichst 0 → Sieg (100 Punkte); Computer erreicht 0 → Niederlage, Punkte = deine Züge × 10. „Neu starten“ beginnt neu.',
+      'Warum Goldener Schnitt? Bei ungleichen Zahlen und groß/klein < φ (≈1,618) ist es Verluststellung: nur −1× möglich, gibt Siegchance ab. Bei ≥ φ gibt es einen Zug, der auf Verluststellung führt. Schwerer Computer wählt immer diesen; „Tipp“ zeigt Vielfaches und erklärt Verhältnis. Ist groß ein Vielfaches von klein, Tipp: direkt auf 0. Tipps: einfach 3, normal 2, schwer 1.',
+    ],
+    pt: [
+      'Jogo de Euclides: valores iniciais (7,2) fácil, (12,5) normal, (18,5) difícil. Cada jogada só subtrai da maior um múltiplo positivo da menor (1×, 2×, … até não negativo). Quem reduz um número a 0 vence imediatamente.',
+      'Operação: a interface mostra todos os botões de múltiplos válidos (ex.: „−1×“, „−2×“). Clicar executa a jogada, o computador responde. Reduzir a 0: você → vitória (100 pontos); computador → derrota, pontos = seus passos × 10. „Reiniciar“ recomeça.',
+      'Por que proporção áurea? Com números desiguais e maior/menor < φ (≈1,618) é posição perdedora: só −1×, entrega vantagem. Se ≥ φ, há um múltiplo que leva à posição perdedora. Computador difícil sempre faz isso; „Dica“ mostra o múltiplo e explica a razão. Se maior é múltiplo exato do menor, dica: reduza a 0. Dicas: fácil 3, normal 2, difícil 1.',
+    ],
+    it: [
+      'Gioco di Euclide: valori iniziali (7,2) facile, (12,5) normale, (18,5) difficile. Ogni mossa sottrae solo dal numero maggiore un multiplo positivo del minore (1×, 2×, … fino a non negativo). Chi riduce a 0 vince subito.',
+      'Operazione: l\'interfaccia mostra tutti i pulsanti dei multipli validi (es. „−1×“, „−2×“). Cliccare esegue la mossa, il computer risponde. Ridurre a 0: tu → vittoria (100 punti); computer → sconfitta, punti = tue mosse × 10. „Ricomincia“ riavvia.',
+      'Perché rapporto aureo? Con numeri diversi e maggiore/minore < φ (≈1,618) è posizione perdente: solo −1×, cede vantaggio. Se ≥ φ, c\'è un multiplo che porta a posizione perdente. Computer difficile lo fa sempre; „Suggerimento“ mostra il multiplo e spiega la condizione. Se maggiore è multiplo esatto del minore, suggerisce di ridurre a 0. Suggerimenti: facile 3, normale 2, difficile 1.',
+    ],
+    ar: [
+      'لعبة إقليدس: القيم الابتدائية (7,2) سهلة، (12,5) عادية، (18,5) صعبة. كل خطوة تطرح من العدد الأكبر مضاعفًا موجبًا للأصغر (1×، 2×، … حتى لا يصبح سالبًا). من يصل بأحد العددين إلى 0 يفوز فورًا.',
+      'التشغيل: تعرض الواجهة أزرار المضاعفات القانونية (مثل «−1×»، «−2×»). النقر ينفذ الخطوة، ثم يرد الكمبيوتر. الوصول إلى 0: أنت → فوز (100 نقطة)؛ الكمبيوتر → خسارة، النقاط = خطواتك × 10. «إعادة» تبدأ من جديد.',
+      'لماذا النسبة الذهبية؟ إذا كان العددان غير متساويين والكبير/الصغير < φ (≈1.618) فهي حالة خاسرة: فقط −1×، وتمنح الخصم فرصة الفوز. إذا ≥ φ، توجد خطوة بمضاعف معين تعيد الحالة الخاسرة. الكمبيوتر الصعب يختارها دائمًا؛ «تلميح» يعرض المضاعف ويشرح شرط النسبة. إذا كان الكبير مضاعفًا صحيحًا للصغير، يذكرك بالوصول إلى 0. التلميحات: سهل 3، عادي 2، صعب 1.',
+    ],
+    tr: [
+      'Öklid oyunu: Başlangıç sayıları (7,2) kolay, (12,5) normal, (18,5) zor. Her hamlede büyük sayıdan küçük sayının pozitif bir katını çıkar (1 kat, 2 kat... sonuç negatif olmayana kadar). Biri 0\'a ulaşırsa, o hamleyi yapan anında kazanır.',
+      'İşlem: Arayüz tüm geçerli kat butonlarını gösterir (örn. \'1 kat çıkar\', \'2 kat çıkar\'). Bir butona tıklayınca hamle yapılır, bilgisayar karşılık verir. Sayıyı 0\'a indirirsen: sen 0\'a indirdiysen → geçtin (100 puan); bilgisayar 0\'a indirdiyse → kaybettin, puan = attığın adım sayısı × 10. \'Yeniden Başlat\' oyunu sıfırlar.',
+      'Neden altın oranla ilgili? Sayılar eşit değil ve büyük/küçük < φ (φ≈1.618) ise kaybeden durum: sadece 1 kat çıkarabilirsin ve bu rakibe kazanan durumu verir. Büyük/küçük ≥ φ ise, bir kat çıkararak durumu kaybeden duruma döndürebilirsin. Zor bilgisayar her hamlede bunu yapar; \'İpucu\' hangi katı çıkaracağını ve oran koşulunu açıklar; büyük sayı küçüğün tam katıysa, doğrudan 0\'a indirmeni önerir. İpucu hakkı: kolay 3, normal 2, zor 1.',
+    ],
+    nl: [
+      'Euclidisch spel: Beginwaarden (7,2) makkelijk, (12,5) normaal, (18,5) moeilijk. Elke zet: trek van het grotere getal een positief veelvoud van het kleinere af (1×, 2×... tot resultaat niet negatief is). Zodra een getal 0 wordt, wint degene die die zet deed onmiddellijk.',
+      'Bediening: De interface toont alle geldige veelvoud-knoppen (bijv. \'1× aftrekken\', \'2× aftrekken\'). Klik op een knop om een zet te doen, de computer antwoordt. Als jij naar 0 brengt → geslaagd (100 punten); als computer naar 0 brengt → verloren, score = aantal zetten × 10. \'Opnieuw\' start het spel.',
+      'Waarom gulden snede? Als getallen ongelijk en groot/klein < φ (φ≈1.618) is het een verliespositie: je kunt alleen 1× aftrekken en geeft de winstpositie aan de tegenstander. Als groot/klein ≥ φ, is er een zet die de positie terugbrengt naar verlies. Moeilijke computer doet dit elke zet; \'Hint\' geeft het veelvoud en legt de ratio uit; als groot een veelvoud van klein is, hint om direct naar 0 te gaan. Hints: makkelijk 3, normaal 2, moeilijk 1.',
+    ],
+    pl: [
+      'Gra Euklidesa: Początkowe liczby (7,2) łatwy, (12,5) normalny, (18,5) trudny. W każdym ruchu odejmij od większej liczby dodatnią wielokrotność mniejszej (1×, 2×... aż wynik nieujemny). Gdy jedna liczba osiągnie 0, ten kto wykonał ruch natychmiast wygrywa.',
+      'Operacja: Interfejs pokazuje przyciski wszystkich dozwolonych wielokrotności (np. \'odejmij 1×\', \'odejmij 2×\'). Kliknięcie wykonuje ruch, komputer odpowiada. Jeśli Ty sprowadzisz do 0 → zaliczone (100 pkt); jeśli komputer → przegrywasz, wynik = liczba Twoich ruchów × 10. \'Restart\' zaczyna od nowa.',
+      'Dlaczego złoty podział? Gdy liczby różne i większa/mniejsza < φ (φ≈1.618) to pozycja przegrywająca: możesz tylko odjąć 1× i oddajesz wygraną przeciwnikowi. Gdy ≥ φ, istnieje ruch przywracający pozycję przegrywającą. Trudny komputer zawsze to robi; \'Podpowiedź\' podaje wielokrotność i wyjaśnia warunek; jeśli większa jest wielokrotnością mniejszej, podpowiada odjęcie do 0. Podpowiedzi: łatwy 3, normalny 2, trudny 1.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */
