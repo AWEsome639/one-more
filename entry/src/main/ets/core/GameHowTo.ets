@@ -25049,6 +25049,68 @@ export const HOW_TO: Record<string, HowTo> = {
       '\'Podpowiedź\' najpierw oblicza wszystkie możliwe odpowiedzi (kandydatów), potem poleca najbardziej wartościową czterocyfrową liczbę i mówi, \'ile kandydatów zostanie nawet przy najgorszej informacji zwrotnej\'—im mniejsza liczba, tym bardziej informacyjny strzał. Poziom łatwy poleca tylko jednego kandydata; normalny i trudny wybierają lepszy strzał z kandydatów lub stałej puli startowej według najgorszego przypadku (trudny dodatkowo rozstrzyga remis równomiernością rozkładu). Po wpisaniu kliknij \'Usuń\', aby cofnąć, \'Restart\' generuje nowe zadanie.',
     ],
   },
+  'lemonade': {
+    zh: [
+      '你开了一家柠檬水小店，一共营业 7 天，起手 40 金币。每天先看今天的天气和温度，然后从预设里选「备货份数」与「每份定价」，再点「开门营业」结算当天',
+      '每份备货成本 1 金币，没卖掉的备货当天作废；卖出一份的收入就是你的定价。天气越热越晴，想喝的人越多；价格越高，买的人越少——实际需求还会在预计值上下浮动约三成',
+      '「提示」是经营顾问：它会算出所有买得起的备货与定价组合的期望利润（把需求浮动从 −30% 到 +30% 逐点平均），推荐期望利润最高的一组，并告诉你预计需求与期望利润。资金少于 10 金币就无法再进货，会提前收摊；7 天后现金多于起手的 40 金币就算赚到，「重开」开始新的 7 天',
+    ],
+    en: [
+      'You run a lemonade stand for 7 days, starting with 40 gold. Each day, check the weather and temperature, then choose cups to stock and price per cup from presets, then tap \'Open\' to settle that day.',
+      'Each cup costs 1 gold to stock; unsold cups expire that day. Revenue per cup is your price. Hotter and sunnier weather increases demand; higher prices reduce buyers. Actual demand fluctuates about 30% around the forecast.',
+      'The \'Hint\' is your advisor: it calculates expected profit for all affordable stock-price combos (averaging demand from -30% to +30%), recommends the best, and shows expected demand and profit. Under 10 gold, you can\'t restock and close early. After 7 days, cash above 40 gold means profit; \'Restart\' begins a new 7 days.',
+    ],
+    ko: [
+      '당신은 7일간 운영하는 레모네이드 가게를 시작하며 40골드를 가집니다. 매일 날씨와 온도를 확인한 뒤, 프리셋에서 재고 잔 수와 잔당 가격을 고르고 \'영업 시작\'을 눌러 그날을 정산합니다.',
+      '잔당 재고 비용은 1골드이며, 팔리지 않은 재고는 그날 폐기됩니다. 한 잔 판매 수입은 가격입니다. 날씨가 덥고 맑을수록 수요가 늘고, 가격이 높을수록 구매자가 줄어듭니다. 실제 수요는 예상치의 ±30% 내외로 변동합니다.',
+      '\'힌트\'는 경영 고문입니다: 모든 구매 가능한 재고·가격 조합의 기대 이익을 계산하고(수요 변동 -30%부터 +30%까지 평균), 최고 기대 이익을 추천하며 예상 수요와 기대 이익을 알려줍니다. 골드가 10 미만이면 재입고 불가로 조기 마감합니다. 7일 후 현금이 40골드보다 많으면 성공이며, \'재시작\'으로 새 7일을 시작합니다.',
+    ],
+    es: [
+      'Tienes un puesto de limonada por 7 días, con 40 monedas iniciales. Cada día, mira el clima y la temperatura, elige cuántos vasos preparar y el precio por vaso de los ajustes, luego toca \'Abrir\' para liquidar el día.',
+      'Cada vaso cuesta 1 moneda de preparación; lo no vendido se descarta ese día. El ingreso por vaso es tu precio. Cuanto más calor y sol, más gente quiere; cuanto más alto el precio, menos compran. La demanda real fluctúa ±30% alrededor del pronóstico.',
+      'La \'Pista\' es tu asesor: calcula la ganancia esperada de todas las combinaciones asequibles de stock y precio (promediando demanda de -30% a +30%), recomienda la mejor, y te dice demanda y ganancia esperadas. Con menos de 10 monedas no puedes reponer y cierras antes. Tras 7 días, si tienes más de 40 monedas, ganaste; \'Reiniciar\' empieza otros 7 días.',
+    ],
+    fr: [
+      'Vous tenez un stand de limonade pendant 7 jours, avec 40 pièces au départ. Chaque jour, consultez la météo et la température, choisissez le nombre de verres à préparer et le prix par verre dans les préréglages, puis appuyez sur \'Ouvrir\' pour solder la journée.',
+      'Chaque verre coûte 1 pièce à préparer ; les invendus sont perdus ce jour-là. La recette par verre est votre prix. Plus il fait chaud et ensoleillé, plus la demande augmente ; plus le prix est élevé, moins on achète. La demande réelle varie d\'environ ±30 % autour des prévisions.',
+      'L\'\'Indice\' est votre conseiller : il calcule le profit espéré de toutes les combinaisons abordables de stock et de prix (en moyennant la demande de -30 % à +30 %), recommande la meilleure, et indique la demande et le profit espérés. Sous 10 pièces, vous ne pouvez plus vous approvisionner et fermez tôt. Après 7 jours, si vous avez plus de 40 pièces, c\'est un gain ; \'Relancer\' démarre une nouvelle semaine.',
+    ],
+    de: [
+      'Du eröffnest einen kleinen Limonadenstand, 7 Tage lang, Startkapital 40 Gold. Jeden Tag siehst du zuerst Wetter und Temperatur, wählst dann aus Voreinstellungen „Becherzahl“ und „Preis pro Becher“, und klickst „Öffnen“, um den Tag abzurechnen.',
+      'Jeder Becher kostet 1 Gold in der Herstellung; unverkaufte Becher verfallen am selben Tag. Der Verkaufspreis pro Becher ist dein Einkommen. Je heißer und sonniger, desto mehr wollen trinken; je höher der Preis, desto weniger kaufen – die tatsächliche Nachfrage schwankt um etwa 30 % um den erwarteten Wert.',
+      '„Tipp“ ist dein Berater: Er berechnet den erwarteten Gewinn für alle bezahlbaren Kombinationen aus Becherzahl und Preis (mittelt die Nachfrageschwankung von −30 % bis +30 % punktweise), empfiehlt die beste Kombination und nennt erwartete Nachfrage und Gewinn. Unter 10 Gold kannst du nicht mehr einkaufen und musst vorzeitig schließen; nach 7 Tagen gilt mehr als 40 Gold als Gewinn, „Neustart“ beginnt neue 7 Tage.',
+    ],
+    pt: [
+      'Você abre uma barraquinha de limonada, 7 dias no total, começando com 40 moedas. Cada dia, veja o clima e a temperatura, escolha nos predefinidos a „quantidade de copos“ e o „preço por copo“, e clique em „abrir“ para fechar o dia.',
+      'Cada copo custa 1 moeda para preparar; copos não vendidos são descartados no mesmo dia. A receita por copo é o seu preço. Quanto mais quente e ensolarado, mais pessoas querem beber; quanto maior o preço, menos compram – a demanda real varia cerca de 30% em torno do valor esperado.',
+      '„Dica“ é o consultor: ele calcula o lucro esperado para todas as combinações acessíveis de copos e preço (média da variação de demanda de −30% a +30% ponto a ponto), recomenda a melhor e informa demanda e lucro esperados. Com menos de 10 moedas, não pode comprar mais e fecha antes; após 7 dias, mais de 40 moedas é lucro, „recomeçar“ inicia novos 7 dias.',
+    ],
+    it: [
+      'Apri una piccola bancarella di limonata, 7 giorni in totale, inizi con 40 monete. Ogni giorno guardi meteo e temperatura, poi scegli dai preset „numero di bicchieri“ e „prezzo per bicchiere“, e clicchi „apri“ per chiudere la giornata.',
+      'Ogni bicchiere costa 1 moneta di preparazione; i bicchieri invenduti scadono lo stesso giorno. Il ricavo per bicchiere è il tuo prezzo. Più caldo e soleggiato, più gente vuole bere; più alto il prezzo, meno comprano – la domanda reale varia di circa il 30% attorno al valore previsto.',
+      '„Suggerimento“ è il consulente: calcola il profitto atteso per tutte le combinazioni accessibili di bicchieri e prezzo (mediando la variazione di domanda da −30% a +30% punto per punto), raccomanda la migliore e indica domanda e profitto attesi. Con meno di 10 monete non puoi più rifornirti e chiudi prima; dopo 7 giorni, più di 40 monete è guadagno, „riapri“ inizia nuovi 7 giorni.',
+    ],
+    ar: [
+      'تفتح كشك عصير ليمون صغير، تعمل 7 أيام، تبدأ بـ 40 عملة. كل يوم تشاهد الطقس ودرجة الحرارة، ثم تختار من الإعدادات «عدد الأكواب» و«سعر الكوب»، ثم تضغط «افتح» لتسوية اليوم.',
+      'تكلفة تجهيز الكوب الواحد عملة واحدة، والأكواب غير المباعة تُتلف في نفس اليوم؛ دخل الكوب الواحد هو سعرك. كلما كان الجو أحر وأكثر إشراقًا، زاد الراغبون في الشرب؛ وكلما ارتفع السعر، قل المشترون – والطلب الفعلي يتقلب حوالي 30% حول القيمة المتوقعة.',
+      '«تلميح» هو مستشارك: يحسب الربح المتوقع لجميع مجموعات الأكواب والأسعار الممكنة (بمتوسط تقلب الطلب من −30% إلى +30% نقطة بنقطة)، ويوصي بأعلى ربح متوقع، ويخبرك بالطلب والربح المتوقعين. إذا قلّ المال عن 10 عملات لا يمكنك الشراء وتغلق مبكرًا؛ بعد 7 أيام، إذا زاد النقد عن 40 عملة فأنت رابح، و«إعادة» تبدأ 7 أيام جديدة.',
+    ],
+    tr: [
+      'Küçük bir limonata dükkanı açtın, toplam 7 gün işletiyorsun, başlangıçta 40 altın var. Her gün önce hava durumu ve sıcaklığı gör, sonra hazır seçeneklerden \'hazırlanacak bardak\' ve \'bardak fiyatı\' seç, ardından \'aç ve işlet\' ile günü kapat.',
+      'Her bardak maliyeti 1 altın, satılmayan bardaklar o gün çöpe gider; satılan bardak geliri fiyatındır. Hava ne kadar sıcak ve güneşliyse, içmek isteyen o kadar çok; fiyat yükseldikçe alıcı azalır—gerçek talep tahminin ±%30 civarında dalgalanır.',
+      '\'İpucu\' bir danışmandır: tüm uygun hazırlık ve fiyat kombinasyonlarının beklenen kârını hesaplar (talebi −%30\'dan +%30\'a nokta nokta ortalar), en yüksek beklenen kârı önerir ve tahmini talep ile beklenen kârı söyler. Para 10 altından azsa stok yapılamaz, erken kapanır; 7 gün sonra nakit başlangıçtaki 40 altından fazlaysa kâr edilmiş sayılır, \'yeniden başlat\' yeni 7 gün başlatır.',
+    ],
+    nl: [
+      'Je opent een kleine limonadekraam, 7 dagen open, start met 40 munten. Bekijk elke dag eerst het weer en de temperatuur, kies dan uit voorinstellingen \'aantal bekers\' en \'prijs per beker\', en klik op \'open en sluit\' om de dag af te rekenen.',
+      'Elke beker kost 1 munt om in te slaan, onverkochte bekers vervallen die dag; opbrengst per verkochte beker is je prijs. Hoe warmer en zonniger, hoe meer mensen willen drinken; hoe hoger de prijs, hoe minder kopers—de werkelijke vraag schommelt ±30% rond de schatting.',
+      '\'Tip\' is een adviseur: het berekent de verwachte winst van alle betaalbare voorraad- en prijscombinaties (middelt de vraag van −30% tot +30% punt voor punt), beveelt de combinatie met de hoogste verwachte winst aan, en vertelt de verwachte vraag en winst. Onder 10 munten kun je niet meer inkopen en stop je vroeg; na 7 dagen is meer dan 40 munten winst, \'herstart\' begint een nieuwe 7 dagen.',
+    ],
+    pl: [
+      'Otwierasz mały stoisko z lemoniadą, działasz 7 dni, startujesz z 40 monetami. Codziennie najpierw sprawdź pogodę i temperaturę, potem wybierz z ustawień \'liczba kubków\' i \'cena za kubek\', a następnie kliknij \'otwórz i rozlicz\' dzień.',
+      'Koszt przygotowania kubka to 1 moneta, niesprzedane kubki przepadają tego dnia; przychód ze sprzedaży to twoja cena. Im cieplej i słoneczniej, tym więcej chętnych; im wyższa cena, tym mniej kupujących—rzeczywisty popyt waha się ±30% wokół prognozy.',
+      '\'Podpowiedź\' to doradca: oblicza oczekiwany zysk dla wszystkich dostępnych kombinacji zapasu i ceny (uśredniając popyt od −30% do +30% punkt po punkcie), poleca kombinację o najwyższym oczekiwanym zysku i podaje przewidywany popyt oraz zysk. Poniżej 10 monet nie możesz kupić zapasów i zamykasz wcześniej; po 7 dniach więcej niż 40 monet to zysk, \'restart\' zaczyna nowe 7 dni.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

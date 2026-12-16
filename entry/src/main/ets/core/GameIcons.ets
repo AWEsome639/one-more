@@ -419,6 +419,7 @@ export class GameIcons {
       case 'thirty': return $r('app.media.gico_thirty');
       case 'rps': return $r('app.media.gico_rps');
       case 'bulls_cows': return $r('app.media.gico_bulls_cows');
+      case 'lemonade': return $r('app.media.gico_lemonade');
       default: return undefined;
     }
   }
