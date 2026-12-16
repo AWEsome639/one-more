@@ -477,6 +477,7 @@ export const GAMES: GameMeta[] = [
   { id: 'slingshot', name: '弹弓靶场', tagline: '五箭抛体打靶：选角度与速度，算高度差', category: GameCategory.CLASSIC, icon: '🏹', color: Palette.emerald, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['physics', 'projectile', 'math', 'angle', 'ai', 'hint', 'tap', 'classic'], enName: 'Slingshot Range', enTagline: 'Five arrows, real physics: aim by angle and speed' },
   { id: 'knight', name: '骑士巡游', tagline: '马走日，每格一次：走遍全盘，提示会算好下一步', category: GameCategory.SPATIAL, icon: '♞', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['knight', 'tour', 'spatial', 'path', 'puzzle', 'warnsdorff', 'ai', 'hint', 'solo'], enName: 'Knights Tour', enTagline: 'Visit every square once: a knight moves in an L' },
   { id: 'n_queens', name: 'N 皇后', tagline: '互不攻击的 N 位皇后：经典 N 皇后，回溯提示', category: GameCategory.LOGIC, icon: '♛', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 14, tags: ['queens', 'nqueens', 'logic', 'backtracking', 'ai', 'hint', 'tap', 'puzzle', 'solo', 'classic'], enName: 'N-Queens', enTagline: 'No two queens attack: the classic N-Queens puzzle with a backtracking hint' },
+  { id: 'monty_hall', name: '三门问题', tagline: '换门还是坚持？三扇门里的 2/3 概率游戏', category: GameCategory.MATH, icon: '🚪', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 10, tags: ['monty_hall', 'probability', 'math', 'chance', 'ai', 'hint', 'tap', 'solo', 'classic'], enName: 'Monty Hall', enTagline: 'Stay or switch? The classic 2/3 probability game' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */

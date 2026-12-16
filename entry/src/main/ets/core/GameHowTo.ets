@@ -25359,6 +25359,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Podpowiedź traktuje postawione hetmany jako stałe i używa backtrackingu wiersz po wierszu, aby znaleźć rozwiązanie uzupełniające wszystkie N wierszy: mówi, w której kolumnie postawić hetmana w najmniejszym pustym wierszu, i podświetla to pole (bez konfliktu i z możliwością uzupełnienia). Jeśli obecny układ jest niemożliwy, sugeruje usunięcie kilku, bez kosztu podpowiedzi; gdy podpowiedzi się skończą, informuje. \'Nowa gra\' czyści planszę.',
     ],
   },
+  'monty_hall': {
+    zh: [
+      '三门问题：每一轮有 3 扇门，门后随机藏着 1 辆汽车和 2 只山羊。你先选一扇门；知道汽车位置的主持人一定会打开另一扇后面是山羊的门（不会打开你选的门或汽车门）。之后你要决定：保持原门，还是换到剩下的那扇没开的门',
+      '揭晓后记录本轮输赢（换门或保持由你点按钮决定），共进行 10 / 12 / 18 轮（简单 / 普通 / 困难），赢够 5 / 8 / 12 轮即通关；每轮结束点「下一轮」继续，最后一轮揭晓后自动结算。得分 = 胜场 × 10',
+      '为什么换门更好？第一次选中汽车的概率是 1/3、山羊是 2/3；若初选山羊，主持人只能打开另一扇山羊门，剩下的门必然是汽车。因此换门赢率 2/3，坚持只有 1/3。「提示」会按阶段讲解这一概率并建议换门，每个难度有 4 / 2 / 1 次提示；「重开」清空战绩重新开始。每轮随机独立，短期手气可能起伏',
+    ],
+    en: [
+      'Monty Hall problem: Each round has 3 doors, randomly hiding 1 car and 2 goats. You pick a door; the host, knowing the car\'s location, always opens another door with a goat (not yours or the car\'s). Then you decide: keep your door or switch to the remaining unopened door.',
+      'After reveal, record win/loss (switch or keep by button). Play 10/12/18 rounds (easy/normal/hard). Win 5/8/12 rounds to pass. Click \'Next round\' to continue; after final reveal, auto-settle. Score = wins × 10.',
+      'Why switch is better? First pick: car 1/3, goat 2/3. If you picked goat, host must open the other goat door, leaving the car. So switching wins 2/3, sticking only 1/3. \'Hint\' explains this by stage and suggests switching; each difficulty has 4/2/1 hints. \'Restart\' clears stats. Each round independent; short-term luck varies.',
+    ],
+    ko: [
+      '몬티 홀 문제: 각 라운드에 3개의 문이 있고, 뒤에 자동차 1대와 염소 2마리가 무작위로 숨겨져 있습니다. 먼저 문 하나를 고르세요. 자동차 위치를 아는 진행자는 반드시 염소가 있는 다른 문을 엽니다(당신이 고른 문이나 자동차 문은 열지 않음). 이후 원래 문을 유지할지, 남은 안 열린 문으로 바꿀지 결정하세요.',
+      '공개 후 이번 라운드 승패를 기록합니다(버튼으로 바꾸기/유지 선택). 총 10/12/18라운드(쉬움/보통/어려움)를 진행하며, 5/8/12승을 달성하면 통과입니다. 각 라운드 후 \'다음 라운드\'를 눌러 계속하고, 마지막 라운드 공개 후 자동으로 정산됩니다. 점수 = 승리 수 × 10.',
+      '왜 바꾸는 게 더 좋을까요? 처음 선택에서 자동차일 확률 1/3, 염소일 확률 2/3입니다. 처음 염소를 골랐다면 진행자는 다른 염소 문만 열 수 있고, 남은 문은 반드시 자동차입니다. 따라서 바꾸면 승률 2/3, 유지하면 1/3입니다. \'힌트\'는 단계별로 이 확률을 설명하고 바꾸기를 권합니다. 각 난이도에 힌트 4/2/1회. \'재시작\'은 기록을 지우고 다시 시작합니다. 각 라운드는 독립적이라 단기 운은 변동할 수 있습니다.',
+    ],
+    es: [
+      'Problema de Monty Hall: En cada ronda hay 3 puertas, con 1 auto y 2 cabras al azar. Eliges una; el presentador, que sabe dónde está el auto, abre otra puerta con cabra (no la tuya ni la del auto). Luego decides: mantener tu puerta o cambiar a la única puerta cerrada restante.',
+      'Tras revelar, registra la victoria/derrota (cambiar o mantener con botón). Se juegan 10/12/18 rondas (fácil/normal/difícil). Gana 5/8/12 para superar. Pulsa \'Siguiente ronda\' para continuar; tras la última, se calcula automáticamente. Puntuación = victorias × 10.',
+      '¿Por qué cambiar es mejor? Primera elección: auto 1/3, cabra 2/3. Si eliges cabra, el presentador solo puede abrir la otra cabra, dejando el auto. Así, cambiar gana 2/3, mantener solo 1/3. \'Pista\' explica esto por etapas y sugiere cambiar; cada dificultad tiene 4/2/1 pistas. \'Reiniciar\' borra el historial. Cada ronda es independiente; la suerte a corto plazo varía.',
+    ],
+    fr: [
+      'Problème de Monty Hall : à chaque manche, 3 portes cachent aléatoirement 1 voiture et 2 chèvres. Vous choisissez une porte ; l\'animateur, qui sait où est la voiture, ouvre toujours une autre porte avec une chèvre (ni la vôtre, ni celle de la voiture). Ensuite, décidez : garder votre porte ou changer vers la dernière porte fermée.',
+      'Après révélation, enregistrez la victoire/défaite (changer ou garder via bouton). Jouez 10/12/18 manches (facile/normal/difficile). Gagnez 5/8/12 pour réussir. Cliquez \'Manche suivante\' pour continuer ; après la dernière, calcul automatique. Score = victoires × 10.',
+      'Pourquoi changer est mieux ? Premier choix : voiture 1/3, chèvre 2/3. Si vous choisissez une chèvre, l\'animateur ne peut ouvrir que l\'autre chèvre, laissant la voiture. Donc changer gagne 2/3, garder seulement 1/3. \'Indice\' explique cela par étapes et suggère de changer ; chaque difficulté a 4/2/1 indices. \'Recommencer\' efface les stats. Chaque manche est indépendante ; la chance à court terme varie.',
+    ],
+    de: [
+      'Drei-Türen-Problem: In jeder Runde gibt es 3 Türen, dahinter zufällig 1 Auto und 2 Ziegen. Du wählst eine Tür; der Moderator, der das Auto kennt, öffnet immer eine andere Ziegentür (nicht deine oder die Autotür). Danach entscheidest du: bei deiner Tür bleiben oder zur letzten ungeöffneten wechseln.',
+      'Nach der Enthüllung wird der Sieg/Niederlage notiert (Wechsel oder Bleiben per Knopf), insgesamt 10/12/18 Runden (einfach/normal/schwer). Gewinne 5/8/12 Runden zum Bestehen; nach jeder Runde „Nächste Runde“ drücken, nach der letzten automatische Abrechnung. Punktzahl = Siege × 10.',
+      'Warum Wechsel besser ist? Erste Wahl: Auto 1/3, Ziege 2/3. Bei Ziege öffnet der Moderator nur die andere Ziegentür, die letzte ist das Auto. Also Wechsel gewinnt 2/3, Bleiben nur 1/3. „Tipp“ erklärt dies stufenweise und empfiehlt Wechsel, 4/2/1 Tipps pro Schwierigkeit; „Neustart“ löscht Statistik. Jede Runde unabhängig, kurzfristiges Glück schwankt.',
+    ],
+    pt: [
+      'Problema das três portas: Em cada rodada há 3 portas, atrás delas aleatoriamente 1 carro e 2 cabras. Você escolhe uma; o apresentador, que sabe onde está o carro, sempre abre outra porta com cabra (não a sua nem a do carro). Depois decide: manter ou trocar para a última porta fechada.',
+      'Após revelar, registra-se vitória/derrota (trocar ou manter por botão), total de 10/12/18 rodadas (fácil/normal/difícil). Vença 5/8/12 para passar; após cada rodada clique em “Próxima”, após a última, cálculo automático. Pontos = vitórias × 10.',
+      'Por que trocar é melhor? Primeira escolha: carro 1/3, cabra 2/3. Se escolheu cabra, o apresentador só pode abrir a outra cabra, a restante é o carro. Logo trocar ganha 2/3, manter só 1/3. “Dica” explica isso por etapas e sugere trocar, 4/2/1 dicas por dificuldade; “Reiniciar” limpa histórico. Cada rodada é independente, sorte de curto prazo varia.',
+    ],
+    it: [
+      'Problema delle tre porte: In ogni turno ci sono 3 porte, dietro casualmente 1 auto e 2 capre. Scegli una porta; il conduttore, che sa dove è l\'auto, apre sempre un\'altra porta con capra (non la tua né quella dell\'auto). Poi decidi: tenere la tua o cambiare con l\'ultima porta chiusa.',
+      'Dopo la rivelazione si registra vittoria/sconfitta (cambiare o tenere con pulsante), totale 10/12/18 turni (facile/normale/difficile). Vinci 5/8/12 per superare; dopo ogni turno premi “Prossimo”, dopo l\'ultimo calcolo automatico. Punteggio = vittorie × 10.',
+      'Perché cambiare è meglio? Prima scelta: auto 1/3, capra 2/3. Se scegli capra, il conduttore può aprire solo l\'altra capra, la restante è l\'auto. Quindi cambiare vince 2/3, tenere solo 1/3. “Suggerimento” spiega a fasi e consiglia di cambiare, 4/2/1 suggerimenti per difficoltà; “Ricomincia” azzera statistiche. Ogni turno è indipendente, la fortuna a breve varia.',
+    ],
+    ar: [
+      'مشكلة الأبواب الثلاثة: في كل جولة 3 أبواب، خلفها عشوائيًا سيارة واحدة وماعزان. تختار بابًا؛ المقدم الذي يعرف مكان السيارة يفتح دائمًا بابًا آخر خلفه ماعز (ليس بابك ولا باب السيارة). بعدها تقرر: البقاء على بابك أم التحول إلى الباب المغلق المتبقي.',
+      'بعد الكشف تُسجل نتيجة الجولة (تحويل أو بقاء بالزر)، إجمالي 10/12/18 جولة (سهل/عادي/صعب). اربح 5/8/12 جولة للنجاح؛ بعد كل جولة اضغط «الجولة التالية»، وبعد الأخيرة حساب تلقائي. النقاط = الانتصارات × 10.',
+      'لماذا التحويل أفضل؟ الاختيار الأول: سيارة 1/3، ماعز 2/3. إذا اخترت ماعزًا، يفتح المقدم باب الماعز الآخر فقط، فيبقى الباب الأخير سيارة. لذا التحويل يفوز 2/3، والبقاء 1/3 فقط. «تلميح» يشرح ذلك على مراحل وينصح بالتحويل، 4/2/1 تلميحات لكل صعوبة؛ «إعادة» تمسح السجل. كل جولة مستقلة، الحظ قصير المدى يتقلب.',
+    ],
+    tr: [
+      'Üç kapı problemi: Her turda 3 kapı vardır, arkasında rastgele 1 araba ve 2 keçi. Önce bir kapı seçersin; arabanın yerini bilen sunucu, seçmediğin ve keçi olan bir kapıyı açar (senin kapını veya arabayı açmaz). Sonra karar ver: ilk kapında kal veya kalan açılmamış kapıya geç.',
+      'Açıklamadan sonra turun kazanıp kaybettiğini kaydet (geç veya kal butonla belirlenir). Toplam 10/12/18 tur (kolay/normal/zor); 5/8/12 tur kazanırsan geçersin. Her tur sonunda \'Sonraki tur\' ile devam et; son turda otomatik sonuç. Puan = galibiyet × 10.',
+      'Neden geçmek daha iyi? İlk seçimde araba olasılığı 1/3, keçi 2/3. Eğer keçi seçtiysen, sunucu diğer keçi kapısını açar, kalan kapı kesin arabadır. Bu yüzden geçme kazanma oranı 2/3, kalma 1/3. \'İpucu\' aşamalı olarak bu olasılığı anlatır ve geçmeyi önerir; her zorlukta 4/2/1 ipucu. \'Yeniden başlat\' skoru sıfırlar. Her tur bağımsız, kısa vadede şans dalgalanabilir.',
+    ],
+    nl: [
+      'Drie-deurenprobleem: Elke ronde zijn er 3 deuren, met willekeurig 1 auto en 2 geiten. Je kiest eerst een deur; de presentator die de auto kent, opent altijd een andere deur met een geit (niet jouw deur of de autodeur). Daarna beslis je: bij je oorspronkelijke deur blijven of wisselen naar de overgebleven gesloten deur.',
+      'Na onthulling wordt winst/verlies genoteerd (wissel of blijf via knop). Totaal 10/12/18 rondes (makkelijk/normaal/moeilijk); win 5/8/12 rondes om te slagen. Na elke ronde klik \'Volgende ronde\'; na de laatste ronde automatische afrekening. Score = overwinningen × 10.',
+      'Waarom is wisselen beter? Eerste keuze: auto-kans 1/3, geit 2/3. Kies je een geit, dan opent de presentator de andere geitendeur, dus de resterende deur is zeker de auto. Daarom wissel-winstkans 2/3, blijven slechts 1/3. \'Hint\' legt dit stapsgewijs uit en adviseert wisselen; elke moeilijkheid heeft 4/2/1 hints. \'Herstart\' wist de score. Elke ronde is onafhankelijk; kortetermijn geluk kan fluctueren.',
+    ],
+    pl: [
+      'Problem trzech drzwi: W każdej rundzie są 3 drzwi, za którymi losowo 1 samochód i 2 kozy. Najpierw wybierasz drzwi; prowadzący znający położenie auta zawsze otwiera inne drzwi z kozą (nie twoje ani z autem). Potem decydujesz: zostać przy pierwotnych drzwiach czy przejść na pozostałe zamknięte.',
+      'Po ujawnieniu zapisujesz wynik rundy (przejście lub pozostanie przez przycisk). Łącznie 10/12/18 rund (łatwy/normalny/trudny); wygraj 5/8/12 rund, aby przejść. Po każdej rundzie kliknij \'Następna runda\'; po ostatniej automatyczne podsumowanie. Wynik = wygrane × 10.',
+      'Dlaczego przejście jest lepsze? Pierwszy wybór: szansa na auto 1/3, na kozę 2/3. Jeśli wybierzesz kozę, prowadzący otwiera drugą kozę, więc pozostałe drzwi to na pewno auto. Dlatego wygrana przy przejściu to 2/3, przy pozostaniu tylko 1/3. \'Podpowiedź\' wyjaśnia to etapami i radzi przejście; każdy poziom ma 4/2/1 podpowiedzi. \'Restart\' czyści wyniki. Każda runda niezależna, krótkoterminowe szczęście może się wahać.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */
