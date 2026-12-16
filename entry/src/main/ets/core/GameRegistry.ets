@@ -471,6 +471,7 @@ export const GAMES: GameMeta[] = [
   { id: 'shutbox', name: '关盒', tagline: '两颗骰子凑数字，翻牌合盒比高低', category: GameCategory.CLASSIC, icon: '🎲', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 16, tags: ['dice', 'party', 'classic', '2p', 'ai', 'chance', 'math', 'tap'], enName: 'Shut the Box', enTagline: 'Roll two dice, cover your numbers 1–9; bust and compare; first to clear wins' },
   { id: 'thirty', name: '抢三十', tagline: '轮流喊 1–3 个数，抢到 30 者胜', category: GameCategory.MATH, icon: '🔢', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 10, tags: ['math', 'logic', 'classic', '2p', 'ai', 'tap', 'quick'], enName: 'Race to 30', enTagline: 'Say 1–3 numbers in turn; say 30 to win' },
   { id: 'rps', name: '石头剪刀布', tagline: '三盘两胜，电脑会记住你的习惯', category: GameCategory.CLASSIC, icon: '✊', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 8, tags: ['party', 'classic', 'ai', 'psychology', 'tap', 'quick', '2p'], enName: 'Rock Paper Scissors', enTagline: 'Best of five: read the habits, outguess the computer' },
+  { id: 'bulls_cows', name: '几A几B', tagline: '四位不重复数字，几A几B猜出来', category: GameCategory.LOGIC, icon: '🐂', color: Palette.emerald, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['logic', 'deduction', 'number', 'classic', 'ai', 'hint', 'brain'], enName: 'Bulls and Cows', enTagline: 'Guess a four-digit code: how many bulls and cows?' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */

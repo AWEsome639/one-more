@@ -418,6 +418,7 @@ export class GameIcons {
       case 'shutbox': return $r('app.media.gico_shutbox');
       case 'thirty': return $r('app.media.gico_thirty');
       case 'rps': return $r('app.media.gico_rps');
+      case 'bulls_cows': return $r('app.media.gico_bulls_cows');
       default: return undefined;
     }
   }

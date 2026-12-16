@@ -24987,6 +24987,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Komputer uczy się twoich nawyków: normalny poziom liczy, który gest używasz najczęściej i kontruje go; trudny zapamiętuje też \'co zwykle robisz po swoim ostatnim ruchu\', by przewidzieć następny (tylko z historii, nie podgląda tej rundy). Aby wygrać trudny, twoje ruchy nie mogą mieć wyraźnego wzorca!',
     ],
   },
+  'bulls_cows': {
+    zh: [
+      '电脑会想一个四位不重复的数字（首位可以是 0）。你每次输入一个四位不重复的数字作为猜测，电脑回答「几A几B」：A 表示数字和位置都猜对，B 表示数字猜对了但位置不对',
+      '猜中 4A0B 就赢；最多可以猜 8 次。例如猜 1234 得到 1A2B：说明有一个数字位置正确，另有一个数字在答案里但位置错了。每次反馈都可以用来排除不可能的数字组合',
+      '「提示」会先算出所有仍然可能的答案（候选），再推荐一个最值得猜的四位数字，并告诉你「最坏反馈也只会留下多少个候选」——数字越小说明这一猜的信息量越大。简单档只推荐一个剩余候选；普通档与困难档会在候选或固定开局池里按最坏情况选更优的猜法（困难档再按分布均匀程度破平）。输入后点「删除」可退格，「重开」重新出题',
+    ],
+    en: [
+      'The computer picks a 4-digit number with no repeated digits (first digit can be 0). Each guess you enter a 4-digit number with no repeats, and it replies "xA yB": A means correct digit and position, B means correct digit but wrong position.',
+      'Win by getting 4A0B; you have up to 8 guesses. Example: guessing 1234 gives 1A2B: one digit is correct in position, another is in the answer but misplaced. Each feedback helps eliminate impossible combinations.',
+      '"Hint" first computes all possible answers (candidates), then recommends the best 4-digit guess, telling you the worst-case remaining candidates. Smaller number means more informative. Easy mode recommends one remaining candidate; normal/hard pick better guesses from candidates or fixed opening pool (hard breaks ties by distribution evenness). Use "Delete" to backspace, "Restart" for a new game.',
+    ],
+    ko: [
+      '컴퓨터가 네 자리 숫자를 정하는데, 각 자리는 서로 다르고 첫 자리는 0이 될 수 있습니다. 매번 서로 다른 네 자리 숫자를 추측하면 \'몇A몇B\'로 답합니다. A는 숫자와 위치가 모두 맞음, B는 숫자만 맞고 위치는 틀림을 뜻합니다.',
+      '4A0B를 맞추면 승리하며, 최대 8번 추측할 수 있습니다. 예: 1234를 추측해 1A2B가 나오면 숫자 하나는 위치까지 맞고, 다른 하나는 답에 있지만 위치가 틀린 것입니다. 각 피드백으로 불가능한 조합을 제거할 수 있습니다.',
+      '\'힌트\'는 먼저 가능한 모든 답(후보)을 계산한 뒤, 가장 추천할 만한 네 자리 숫자를 제안하고 \'최악의 피드백에도 남는 후보 수\'를 알려줍니다. 숫자가 작을수록 정보량이 큽니다. 쉬움은 남은 후보 하나만 추천하고, 보통/어려움은 후보나 고정 시작 풀에서 최악을 기준으로 더 나은 추측을 선택합니다(어려움은 분포 균일도로 동점 해결). 입력 후 \'삭제\'로 지우고, \'재시작\'으로 새 게임을 시작합니다.',
+    ],
+    es: [
+      'La computadora elige un número de 4 dígitos sin repetir (el primero puede ser 0). Cada intento ingresas un número de 4 dígitos sin repetir, y responde "xA yB": A significa dígito y posición correctos, B significa dígito correcto pero posición incorrecta.',
+      'Ganas al obtener 4A0B; máximo 8 intentos. Ejemplo: adivinar 1234 da 1A2B: un dígito está en posición correcta, otro está en la respuesta pero mal ubicado. Cada retroalimentación ayuda a eliminar combinaciones imposibles.',
+      '"Pista" primero calcula todas las respuestas posibles (candidatos), luego recomienda el mejor número de 4 dígitos y te dice cuántos candidatos quedarían en el peor caso. Menor número = más informativo. Fácil recomienda un candidato restante; normal/difícil eligen mejores intentos de candidatos o apertura fija (difícil desempata por uniformidad). Usa "Borrar" para retroceder, "Reiniciar" para nuevo juego.',
+    ],
+    fr: [
+      'L\'ordinateur choisit un nombre à 4 chiffres sans répétition (le premier peut être 0). À chaque essai, vous entrez un nombre à 4 chiffres sans répétition, et il répond "xA yB" : A = chiffre et position corrects, B = chiffre correct mais mauvaise position.',
+      'Gagnez en obtenant 4A0B ; maximum 8 essais. Exemple : deviner 1234 donne 1A2B : un chiffre est bien placé, un autre est dans la réponse mais mal placé. Chaque retour aide à éliminer des combinaisons impossibles.',
+      '"Indice" calcule d\'abord toutes les réponses possibles (candidats), puis recommande le meilleur nombre à 4 chiffres et indique le nombre de candidats restants dans le pire cas. Plus petit = plus informatif. Facile recommande un candidat restant ; normal/difficile choisissent mieux parmi candidats ou ouverture fixe (difficile départage par uniformité). Utilisez "Supprimer" pour effacer, "Recommencer" pour nouvelle partie.',
+    ],
+    de: [
+      'Der Computer denkt sich eine vierstellige Zahl ohne Wiederholung (erste Ziffer kann 0 sein). Du tippst eine vierstellige Zahl ohne Wiederholung als Tipp, der Computer antwortet mit „xAyB“: A bedeutet Ziffer und Position richtig, B bedeutet Ziffer richtig, aber Position falsch.',
+      'Gewonnen bei 4A0B; maximal 8 Versuche. Beispiel: Tipp 1234 ergibt 1A2B: Eine Ziffer ist an der richtigen Stelle, eine andere ist in der Lösung, aber falsch positioniert. Jedes Feedback hilft, unmögliche Kombinationen auszuschließen.',
+      '„Hinweis“ berechnet zuerst alle möglichen Kandidaten, empfiehlt dann eine beste Zahl und zeigt, wie viele Kandidaten beim schlechtesten Feedback übrig bleiben – je kleiner, desto informativer. Einfach: nur ein Kandidat. Normal/Schwer: wählt optimal aus Kandidaten oder festem Startpool (Schwer bricht Gleichstand nach Verteilungsgleichheit). „Löschen“ entfernt letzte Ziffer, „Neustart“ beginnt neu.',
+    ],
+    pt: [
+      'O computador pensa em um número de 4 dígitos sem repetição (o primeiro pode ser 0). Você digita um palpite de 4 dígitos sem repetição, e ele responde „xAyB“: A = dígito e posição corretos, B = dígito correto, mas posição errada.',
+      'Ganhe com 4A0B; máximo de 8 tentativas. Exemplo: palpite 1234 dá 1A2B: um dígito na posição certa, outro no número, mas errado. Cada feedback elimina combinações impossíveis.',
+      '„Dica“ calcula todos os candidatos possíveis, recomenda o melhor palpite e mostra quantos candidatos restam no pior caso – quanto menor, mais informativo. Fácil: só um candidato. Normal/Difícil: escolhe melhor entre candidatos ou pool fixo (Difícil desempata por uniformidade). „Apagar“ remove o último dígito, „Reiniciar“ gera novo número.',
+    ],
+    it: [
+      'Il computer pensa a un numero di 4 cifre senza ripetizioni (la prima può essere 0). Inserisci un tentativo di 4 cifre senza ripetizioni, e risponde „xAyB“: A = cifra e posizione giuste, B = cifra giusta ma posizione sbagliata.',
+      'Vinci con 4A0B; massimo 8 tentativi. Esempio: 1234 dà 1A2B: una cifra è al posto giusto, un\'altra è nel numero ma sbagliata. Ogni feedback esclude combinazioni impossibili.',
+      '„Suggerimento“ calcola tutti i candidati possibili, raccomanda il miglior tentativo e mostra quanti candidati restano nel caso peggiore – più piccolo, più informativo. Facile: solo un candidato. Normale/Difficile: sceglie il meglio tra candidati o pool fisso (Difficile rompe i pareggi per uniformità). „Cancella“ rimuove l\'ultima cifra, „Ricomincia“ genera un nuovo numero.',
+    ],
+    ar: [
+      'يختار الكمبيوتر رقمًا من 4 خانات دون تكرار (يمكن أن تبدأ بـ 0). تدخل تخمينًا من 4 خانات دون تكرار، فيرد بـ «xAyB»: A تعني الرقم والمكان صحيحان، B تعني الرقم صحيح لكن المكان خطأ.',
+      'تفوز عند 4A0B؛ الحد الأقصى 8 محاولات. مثال: تخمين 1234 يعطي 1A2B: رقم واحد في مكانه الصحيح، ورقم آخر موجود لكن مكانه خطأ. كل رد يستبعد تركيبات مستحيلة.',
+      '«تلميح» يحسب كل المرشحين الممكنين، ثم يوصي بأفضل تخمين ويخبرك كم مرشحًا سيبقى في أسوأ حالة – كلما قل الرقم زادت المعلومات. سهل: مرشح واحد فقط. عادي/صعب: يختار الأفضل من المرشحين أو مجموعة بداية ثابتة (صعب يكسر التعادل بالتوزيع المتساوي). «حذف» يمسح آخر خانة، «إعادة» يولد رقمًا جديدًا.',
+    ],
+    tr: [
+      'Bilgisayar, ilk hanesi 0 olabilen, dört basamaklı ve rakamları tekrarsız bir sayı tutar. Her tahmininde dört basamaklı, tekrarsız bir sayı girersin; bilgisayar \'kaçAkaçB\' der: A, hem rakam hem konum doğru; B, rakam doğru ama konum yanlış.',
+      '4A0B tahmin edersen kazanırsın; en fazla 8 tahmin hakkın var. Örnek: 1234 için 1A2B alırsan, bir rakam doğru yerde, bir rakam cevapta ama yanlış yerde demektir. Her geri bildirim, imkânsız kombinasyonları elemeni sağlar.',
+      '\'İpucu\' önce tüm olası cevapları (adayları) hesaplar, sonra en değerli dört basamaklı tahmini önerir ve \'en kötü geri bildirimde bile kaç aday kalır\' bilgisini verir—sayı küçüldükçe tahmin daha bilgilidir. Kolay modda sadece bir aday önerilir; normal ve zor modda adaylar veya sabit başlangıç havuzundan en kötü duruma göre daha iyi tahmin seçilir (zor modda ayrıca dağılım eşitliğine göre eşitlik bozulur). Girdikten sonra \'Sil\' ile geri al, \'Yeniden Başlat\' ile yeni soru üret.',
+    ],
+    nl: [
+      'De computer bedenkt een viercijferig getal zonder herhaling (eerste cijfer mag 0 zijn). Jij voert elke keer een viercijferig getal zonder herhaling in als gok; de computer antwoordt \'xA yB\': A betekent cijfer en positie goed, B betekent cijfer goed maar positie fout.',
+      'Win met 4A0B; maximaal 8 pogingen. Bijv. gok 1234 geeft 1A2B: één cijfer staat goed, één cijfer zit in het antwoord maar op de verkeerde plek. Elke feedback helpt onmogelijke combinaties uit te sluiten.',
+      '\'Hint\' berekent eerst alle nog mogelijke antwoorden (kandidaten), beveelt dan de meest waardevolle viercijferige gok aan en vertelt \'hoeveel kandidaten er zelfs bij de slechtste feedback overblijven\'—hoe kleiner het getal, hoe informatiever de gok. Makkelijk niveau beveelt slechts één kandidaat aan; normaal en moeilijk kiezen uit kandidaten of vaste startpool de betere gok op basis van slechtste geval (moeilijk breekt gelijkstand op spreiding). Na invoer kun je met \'Verwijder\' terugspatten, \'Herstart\' genereert een nieuwe opgave.',
+    ],
+    pl: [
+      'Komputer wymyśla czterocyfrową liczbę bez powtórzeń (pierwsza cyfra może być 0). Za każdym razem wpisujesz czterocyfrową liczbę bez powtórzeń jako zgadywanie; komputer odpowiada \'ileA ileB\': A oznacza cyfrę i pozycję poprawną, B cyfrę poprawną, ale złą pozycję.',
+      'Wygrywasz przy 4A0B; maksymalnie 8 prób. Np. zgadnięcie 1234 daje 1A2B: jedna cyfra jest na właściwym miejscu, jedna jest w odpowiedzi, ale na złym. Każda informacja zwrotna pozwala wykluczyć niemożliwe kombinacje.',
+      '\'Podpowiedź\' najpierw oblicza wszystkie możliwe odpowiedzi (kandydatów), potem poleca najbardziej wartościową czterocyfrową liczbę i mówi, \'ile kandydatów zostanie nawet przy najgorszej informacji zwrotnej\'—im mniejsza liczba, tym bardziej informacyjny strzał. Poziom łatwy poleca tylko jednego kandydata; normalny i trudny wybierają lepszy strzał z kandydatów lub stałej puli startowej według najgorszego przypadku (trudny dodatkowo rozstrzyga remis równomiernością rozkładu). Po wpisaniu kliknij \'Usuń\', aby cofnąć, \'Restart\' generuje nowe zadanie.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */
