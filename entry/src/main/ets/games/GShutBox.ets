@@ -130,6 +130,13 @@ export struct GShutBox {
 
   private rollDie(): number { return 1 + Math.floor(Math.random() * 6); }
 
+  /** 初始说明：联机时把译文里的「电脑」换成「对手」（运行时替换，无需另建 17 语键） */
+  private introMsg(): string {
+    const base: string = TG('你先掷骰：两颗骰子点数和就是目标；用你桌上还翻开的牌来合上它（一张等于和，或几张相加等于和）；掷出合不上的点数就爆了，换电脑；先合完九张获胜；双方都爆则比剩余点数和，少者胜，相等平局');
+    if (!LanMatch.isActive()) { return base; }
+    return base.split(TG('电脑')).join(TG('对手'));
+  }
+
   // ───────── 联机（LAN）── 回合结果协议 ─────────
 
   /** 联机：把本回合结果发给对手。w＝我合完九张（我获胜）；b<剩余点数和>＝我爆点；双方都收到 b 后各自结算，结果必一致（无额外消息） */
@@ -147,7 +154,7 @@ export struct GShutBox {
     this.d1 = 0;
     this.d2 = 0;
     this.target = 0;
-    this.msg = TG('你先掷骰：两颗骰子点数和就是目标；用你桌上还翻开的牌来合上它（一张等于和，或几张相加等于和）；掷出合不上的点数就爆了，换电脑；先合完九张获胜；双方都爆则比剩余点数和，少者胜，相等平局');
+    this.msg = this.introMsg();
     this.tickN++;
   }
 
@@ -203,7 +210,7 @@ export struct GShutBox {
     if (LanMatch.isActive()) {
       if (LanMatch.myTurn()) {
         this.phase = 0;
-        this.msg = TG('你先掷骰：两颗骰子点数和就是目标；用你桌上还翻开的牌来合上它（一张等于和，或几张相加等于和）；掷出合不上的点数就爆了，换电脑；先合完九张获胜；双方都爆则比剩余点数和，少者胜，相等平局');
+        this.msg = this.introMsg();
       } else {
         this.phase = 4;
         this.msg = TG('轮到对手');
@@ -211,7 +218,7 @@ export struct GShutBox {
       this.tickN++;
       return;
     }
-    this.msg = TG('你先掷骰：两颗骰子点数和就是目标；用你桌上还翻开的牌来合上它（一张等于和，或几张相加等于和）；掷出合不上的点数就爆了，换电脑；先合完九张获胜；双方都爆则比剩余点数和，少者胜，相等平局');
+    this.msg = this.introMsg();
     this.tickN++;
   }
 
