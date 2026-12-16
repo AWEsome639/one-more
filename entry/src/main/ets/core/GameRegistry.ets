@@ -475,6 +475,7 @@ export const GAMES: GameMeta[] = [
   { id: 'lemonade', name: '柠檬水小店', tagline: '7 天夏日季：备货、定价、看天气，请顾问算期望', category: GameCategory.CLASSIC, icon: '🍋', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 15, tags: ['business', 'management', 'math', 'weather', 'chance', 'ai', 'strategy', 'classic'], enName: 'Lemonade Stand', enTagline: 'Seven hot days: stock, price, sell, outsmart the weather' },
   { id: 'whac', name: '打地鼠', tagline: '30 秒快手：看到地鼠就点！', category: GameCategory.CLASSIC, icon: '🐹', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 10, tags: ['reaction', 'arcade', 'reflex', 'speed', 'tap', 'classic', 'solo'], enName: 'Whac-a-Mole', enTagline: '30 seconds, quick hands: whack the mole!' },
   { id: 'slingshot', name: '弹弓靶场', tagline: '五箭抛体打靶：选角度与速度，算高度差', category: GameCategory.CLASSIC, icon: '🏹', color: Palette.emerald, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['physics', 'projectile', 'math', 'angle', 'ai', 'hint', 'tap', 'classic'], enName: 'Slingshot Range', enTagline: 'Five arrows, real physics: aim by angle and speed' },
+  { id: 'knight', name: '骑士巡游', tagline: '马走日，每格一次：走遍全盘，提示会算好下一步', category: GameCategory.SPATIAL, icon: '♞', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['knight', 'tour', 'spatial', 'path', 'puzzle', 'warnsdorff', 'ai', 'hint', 'solo'], enName: 'Knights Tour', enTagline: 'Visit every square once: a knight moves in an L' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */

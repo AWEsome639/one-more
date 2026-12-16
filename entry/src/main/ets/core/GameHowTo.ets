@@ -25235,6 +25235,68 @@ export const HOW_TO: Record<string, HowTo> = {
       '\'Podpowiedź\' to doradca fizyczny: przegląda 25 kombinacji kąt×prędkość, najpierw wybiera trafiające, potem najmniejszy błąd, i mówi \'na d m strzała ma wysokość ok. y m, środek h m, błąd e m\'. Każda strzała pokazuje twój wybór, przewidywaną wysokość, błąd i trafienie; po 5 strzałach podsumowanie; \'Restart\' zaczyna nową rundę.',
     ],
   },
+  'knight': {
+    zh: [
+      '骑士巡游：马走日（横 2 竖 1 或横 1 竖 2），可以越过其它棋子；从起点 A1 出发，每一步必须跳到一个还没走过的格子，每一格恰好走一次。所有格子都走到就通关',
+      '没有任何合法落点而还没走完全盘就失败（无路可走）。点到已经走过的格、或不是日字的格，只会提示而不扣步。简单：5×5 共 25 格，提示 5 次；普通：5×5，提示 2 次；困难：6×6 共 36 格，提示 1 次',
+      '「提示」会用 Warnsdorff 思路（优先走后续出口最少的格）加回溯，找出一条能走完剩下全盘的路线，并告诉你下一步从哪格跳到哪格、之后还剩多少格；点击高亮的格子即可走。提示次数用完或局面已无解时会给出说明；「重开」重新开始',
+    ],
+    en: [
+      'Knight\'s tour: the knight moves in an L-shape (2+1 or 1+2), jumping over pieces. Start at A1, each move must land on an unvisited square, visiting every square exactly once. Complete all squares to win.',
+      'If no legal move exists before covering all squares, you lose (stuck). Tapping an already visited square or a non-L move only gives a warning, no penalty. Easy: 5×5 (25 squares), 5 hints; Normal: 5×5, 2 hints; Hard: 6×6 (36 squares), 1 hint.',
+      'Hint uses Warnsdorff\'s rule (prefer squares with fewest onward moves) plus backtracking to find a route covering the rest, telling you the next jump and remaining squares. Tap the highlighted square to move. When hints run out or no solution, a message appears; \'Restart\' resets.',
+    ],
+    ko: [
+      '나이트 투어: 나이트는 L자(가로2 세로1 또는 가로1 세로2)로 이동하며 다른 기물을 뛰어넘을 수 있습니다. A1에서 시작해 매 이동은 아직 방문하지 않은 칸으로만 해야 하며, 모든 칸을 정확히 한 번씩 방문하면 클리어입니다.',
+      '합법적인 이동이 없는데 아직 모든 칸을 못 밟으면 실패(막힘)입니다. 이미 방문한 칸이나 L자가 아닌 칸을 누르면 경고만 있고 감점은 없습니다. 쉬움: 5×5 (25칸), 힌트 5회; 보통: 5×5, 힌트 2회; 어려움: 6×6 (36칸), 힌트 1회.',
+      '힌트는 Warnsdorff 규칙(다음 이동이 가장 적은 칸 우선)과 백트래킹으로 남은 전체 경로를 찾아, 다음 이동 칸과 남은 칸 수를 알려줍니다. 강조된 칸을 누르면 이동합니다. 힌트가 다 소진되거나 해가 없으면 안내가 나옵니다; \'재시작\'으로 초기화.',
+    ],
+    es: [
+      'Tour de caballo: el caballo se mueve en L (2+1 o 1+2), saltando sobre piezas. Empieza en A1, cada movimiento debe ir a una casilla no visitada, visitando cada una exactamente una vez. Completa todas para ganar.',
+      'Si no hay movimiento legal sin haber cubierto todo, pierdes (sin salida). Tocar una casilla ya visitada o no en L solo avisa, sin penalización. Fácil: 5×5 (25 casillas), 5 pistas; Normal: 5×5, 2 pistas; Difícil: 6×6 (36 casillas), 1 pista.',
+      'La pista usa la regla de Warnsdorff (prioriza casillas con menos salidas) más retroceso para hallar una ruta que cubra el resto, indicando el próximo salto y cuántas quedan. Toca la casilla resaltada para moverte. Si se agotan pistas o no hay solución, se avisa; \'Reiniciar\' empieza de nuevo.',
+    ],
+    fr: [
+      'Tour du cavalier : le cavalier se déplace en L (2+1 ou 1+2), sautant par-dessus les pièces. Départ en A1, chaque coup doit aller sur une case non visitée, chaque case exactement une fois. Toutes les cases visitées = victoire.',
+      'Aucun coup légal sans avoir tout couvert = défaite (bloqué). Toucher une case déjà visitée ou non en L ne fait qu\'avertir, sans pénalité. Facile : 5×5 (25 cases), 5 indices ; Normal : 5×5, 2 indices ; Difficile : 6×6 (36 cases), 1 indice.',
+      'L\'indice utilise la règle de Warnsdorff (prioriser les cases avec le moins de sorties) plus retour arrière pour trouver un itinéraire couvrant le reste, indiquant le prochain saut et combien restent. Cliquez sur la case surlignée pour bouger. Si indices épuisés ou sans solution, un message s\'affiche ; \'Recommencer\' relance.',
+    ],
+    de: [
+      'Rittertour: Das Pferd zieht im L (2 horizontal, 1 vertikal oder umgekehrt) und kann über andere Figuren springen. Start bei A1, jeder Zug muss auf ein unbesuchtes Feld gehen, jedes Feld genau einmal. Alle Felder besucht = Sieg.',
+      'Kein legaler Zug und nicht alle Felder besucht = Niederlage (Sackgasse). Klick auf besuchtes oder nicht-L-förmiges Feld gibt nur Hinweis, kostet keinen Zug. Einfach: 5×5 (25 Felder), 5 Hinweise; Normal: 5×5, 2 Hinweise; Schwer: 6×6 (36 Felder), 1 Hinweis.',
+      'Hinweis nutzt Warnsdorff (bevorzugt Feld mit wenigsten Folgezügen) plus Backtracking, findet einen Weg für den Rest und zeigt nächsten Zug und verbleibende Felder. Klick auf hervorgehobenes Feld. Wenn Hinweise aufgebraucht oder unlösbar, wird erklärt; Neustart beginnt neu.',
+    ],
+    pt: [
+      'Passeio do cavalo: O cavalo move em L (2 na horizontal, 1 na vertical, ou vice-versa), podendo saltar sobre peças. Começa em A1, cada passo deve ir para uma casa não visitada, cada casa exatamente uma vez. Visitar todas = vitória.',
+      'Sem movimento legal e ainda não visitou tudo = derrota (beco sem saída). Clicar em casa já visitada ou não em L só dá aviso, não gasta passo. Fácil: 5×5 (25 casas), 5 avisos; Normal: 5×5, 2 avisos; Difícil: 6×6 (36 casas), 1 aviso.',
+      'Aviso usa ideia de Warnsdorff (prioriza casa com menos saídas futuras) mais backtracking, encontra rota para o restante e mostra próximo salto e quantas casas faltam. Clique na casa destacada. Quando avisos acabam ou sem solução, explica; Reiniciar recomeça.',
+    ],
+    it: [
+      'Passeggio del cavallo: Il cavallo muove a L (2 orizzontale, 1 verticale o viceversa), può saltare sopra i pezzi. Parte da A1, ogni mossa deve andare su una casella mai visitata, ogni casella esattamente una volta. Tutte visitate = vittoria.',
+      'Nessuna mossa legale e non tutte visitate = sconfitta (vicolo cieco). Clic su casella già visitata o non a L dà solo avviso, non consuma mosse. Facile: 5×5 (25 caselle), 5 avvisi; Normale: 5×5, 2 avvisi; Difficile: 6×6 (36 caselle), 1 avviso.',
+      'Avviso usa idea di Warnsdorff (priorità a casella con meno uscite future) più backtracking, trova percorso per il resto e mostra prossimo salto e quante caselle restano. Clic sulla casella evidenziata. Quando avvisi finiti o senza soluzione, spiega; Riapri ricomincia.',
+    ],
+    ar: [
+      'جولة الفارس: يتحرك الفارس بشكل حرف L (2 أفقي و1 عمودي أو العكس)، ويقفز فوق القطع الأخرى. يبدأ من A1، كل نقلة يجب أن تذهب إلى مربع لم يُزر بعد، كل مربع مرة واحدة بالضبط. الوصول لكل المربعات = فوز.',
+      'لا نقلة قانونية ولم تكتمل اللوحة = خسارة (طريق مسدود). النقر على مربع مزار أو غير حرف L يعطي تنبيهاً فقط دون خصم نقلة. سهل: 5×5 (25 مربعاً)، 5 تنبيهات؛ عادي: 5×5، تنبيهان؛ صعب: 6×6 (36 مربعاً)، تنبيه واحد.',
+      'التنبيه يستخدم فكرة Warnsdorff (الأولوية للمربع الأقل مخارج مستقبلية) مع تراجع، ويجد مساراً لبقية اللوحة ويخبرك بالنقلة التالية وكم مربعاً متبقياً. انقر على المربع المظلل. عند نفاد التنبيهات أو عدم وجود حل، يُوضَّح؛ إعادة تبدأ من جديد.',
+    ],
+    tr: [
+      'Şövalye turu: At L şeklinde hareket eder (2 yatay 1 dikey veya 1 yatay 2 dikey), diğer taşların üzerinden atlayabilir; A1\'den başlayarak her adımda daha önce gidilmemiş bir kareye atlamalı, her kareye tam bir kez gitmelidir. Tüm kareler ziyaret edilirse tur tamamlanır.',
+      'Geçerli bir hamle yokken tüm tahta bitirilmemişse kaybedilir (çıkmaz). Daha önce gidilen kareye veya L şekli olmayan bir kareye tıklamak sadece uyarı verir, hamle hakkı eksilmez. Kolay: 5×5 toplam 25 kare, 5 uyarı; Normal: 5×5, 2 uyarı; Zor: 6×6 toplam 36 kare, 1 uyarı.',
+      'İpucu, Warnsdorff yöntemini (sonraki en az çıkışı olan kareyi önceliklendir) ve geri izlemeyi kullanarak kalan tüm tahtayı bitirebilecek bir rota bulur ve size sonraki atlayışın nereden nereye olduğunu ve kaç kare kaldığını söyler; vurgulanan kareye tıklayarak ilerlersiniz. İpucu hakkı bittiğinde veya durum çözümsüzse açıklama verilir; \'Yeniden Başlat\' oyunu sıfırlar.',
+    ],
+    nl: [
+      'Paardentocht: Het paard beweegt in L-vorm (2 horizontaal, 1 verticaal of 1 horizontaal, 2 verticaal) en kan over andere stukken springen; start vanaf A1, elke zet moet naar een nog niet bezocht veld, elk veld precies één keer. Alle velden bezocht = gewonnen.',
+      'Als er geen legale zet is en het bord niet voltooid is, verlies je (geen uitweg). Klikken op een bezocht veld of een niet-L-vormig veld geeft alleen een melding, geen straf. Makkelijk: 5×5 = 25 velden, 5 meldingen; Normaal: 5×5, 2 meldingen; Moeilijk: 6×6 = 36 velden, 1 melding.',
+      'De hint gebruikt Warnsdorff (prioriteer veld met minste vervolgopties) plus backtracking om een route te vinden die de rest van het bord afmaakt, en vertelt je de volgende sprong en hoeveel velden er overblijven; klik op het gemarkeerde veld. Als hints op zijn of de situatie onoplosbaar is, krijg je uitleg; \'Herstart\' begint opnieuw.',
+    ],
+    pl: [
+      'Skoczek: porusza się ruchem litery L (2 poziomo, 1 pionowo lub 1 poziomo, 2 pionowo), może przeskakiwać inne figury; start z A1, każdy ruch musi być na nieodwiedzone pole, każde pole dokładnie raz. Odwiedzenie wszystkich pól kończy poziom.',
+      'Brak legalnego ruchu przy nieukończonej planszy = porażka (brak drogi). Kliknięcie odwiedzonego pola lub nie-L-kształtnego daje tylko komunikat, bez odejmowania ruchu. Łatwy: 5×5 = 25 pól, 5 podpowiedzi; Normalny: 5×5, 2 podpowiedzi; Trudny: 6×6 = 36 pól, 1 podpowiedź.',
+      'Podpowiedź używa metody Warnsdorffa (priorytet dla pola z najmniejszą liczbą następnych ruchów) plus backtracking, aby znaleźć trasę kończącą resztę planszy, i podaje następny skok oraz ile pól zostało; kliknij podświetlone pole. Gdy podpowiedzi się skończą lub sytuacja jest bez rozwiązania, pojawia się wyjaśnienie; \'Restart\' zaczyna od nowa.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */
