@@ -23,6 +23,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const FULL: number = 511;
 
@@ -50,15 +51,18 @@ export struct GShutBox {
   private startedAt: number = 0;
   private pBusted: boolean = false;
   private pSum: number = 0;
+  private lanOppLeft: number = -1;
   private sums: number[] = [];
   private ev: number[] = [];
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.ensureTables();
     this.reset();
     this.startedAt = Date.now();
-    setTimeout(() => { this.runSelfTest(); }, 80);
+    // 联机不跑本地自测（自测的 roll/finish 会走联机分支并改写状态）
+    if (!LanMatch.isActive()) { setTimeout(() => { this.runSelfTest(); }, 80); }
   }
 
   onRestart(): void { this.cancelAi(); this.reset(); this.startedAt = Date.now(); }
@@ -126,6 +130,59 @@ export struct GShutBox {
 
   private rollDie(): number { return 1 + Math.floor(Math.random() * 6); }
 
+  // ───────── 联机（LAN）── 回合结果协议 ─────────
+
+  /** 联机：把本回合结果发给对手。w＝我合完九张（我获胜）；b<剩余点数和>＝我爆点；双方都收到 b 后各自结算，结果必一致（无额外消息） */
+  private sendLanTurn(act: string): void {
+    if (!LanMatch.isActive()) { return; }
+    if (!LanMatch.myTurn()) { return; }
+    console.info('SBNET send=' + act);
+    LanMatch.record(act);
+  }
+
+  private beginLanMyTurn(): void {
+    this.phase = 0;
+    this.pending = 0;
+    this.hintMask = 0;
+    this.d1 = 0;
+    this.d2 = 0;
+    this.target = 0;
+    this.msg = TG('你先掷骰：两颗骰子点数和就是目标；用你桌上还翻开的牌来合上它（一张等于和，或几张相加等于和）；掷出合不上的点数就爆了，换电脑；先合完九张获胜；双方都爆则比剩余点数和，少者胜，相等平局');
+    this.tickN++;
+  }
+
+  private applyRemote(d: string): void {
+    console.info('SBNET recv=' + d);
+    if (this.over || !LanMatch.isActive()) { return; }
+    if (d === 'w') {
+      this.finish(false, TG('对手合上了全部九张牌，对手赢了！'), 20);
+      return;
+    }
+    if (!d.startsWith('b')) { return; }
+    const v: number = Number.parseInt(d.substring(1), 10);
+    if (isNaN(v) || v < 0) { return; }
+    this.lanOppLeft = v;
+    if (this.phase === 5) {
+      // 我已爆点（phase 5）在等对手：现在对手也爆了 ⇒ 比较双方剩余点数和
+      this.resolveDuelLan(this.pSum, v);
+      return;
+    }
+    // phase 4（等对手先手的客机）或其它等待态：对手先爆点 ⇒ 轮到我的回合开始
+    this.beginLanMyTurn();
+  }
+
+  /** 联机都爆点结算（对手措辞） */
+  private resolveDuelLan(myLeft: number, oppLeft: number): void {
+    if (this.over) { return; }
+    if (myLeft < oppLeft) {
+      this.finish(true, TG('双方都爆了：你剩') + ' ' + String(myLeft) + ' ' + TG('点，对手剩') + ' ' + String(oppLeft) + ' ' + TG('点，你赢了！'), 100 + (oppLeft - myLeft));
+    } else if (oppLeft < myLeft) {
+      this.finish(false, TG('双方都爆了：你剩') + ' ' + String(myLeft) + ' ' + TG('点，对手剩') + ' ' + String(oppLeft) + ' ' + TG('点，对手赢了！'), 10);
+    } else {
+      this.finish(false, TG('平局！双方都剩下') + ' ' + String(oppLeft) + ' ' + TG('点'), 50);
+    }
+  }
+
   // ───────── 流程 ─────────
 
   private reset(): void {
@@ -142,6 +199,18 @@ export struct GShutBox {
     this.over = false;
     this.pBusted = false;
     this.pSum = 0;
+    this.lanOppLeft = -1;
+    if (LanMatch.isActive()) {
+      if (LanMatch.myTurn()) {
+        this.phase = 0;
+        this.msg = TG('你先掷骰：两颗骰子点数和就是目标；用你桌上还翻开的牌来合上它（一张等于和，或几张相加等于和）；掷出合不上的点数就爆了，换电脑；先合完九张获胜；双方都爆则比剩余点数和，少者胜，相等平局');
+      } else {
+        this.phase = 4;
+        this.msg = TG('轮到对手');
+      }
+      this.tickN++;
+      return;
+    }
     this.msg = TG('你先掷骰：两颗骰子点数和就是目标；用你桌上还翻开的牌来合上它（一张等于和，或几张相加等于和）；掷出合不上的点数就爆了，换电脑；先合完九张获胜；双方都爆则比剩余点数和，少者胜，相等平局');
     this.tickN++;
   }
@@ -158,9 +227,20 @@ export struct GShutBox {
     if (ch.length === 0) {
       this.pBusted = true;
       this.pSum = this.openSum(this.openP);
+      console.info('SHUTPLAYER roll=' + String(this.target) + ' bust=true left=' + String(this.pSum));
+      if (LanMatch.isActive()) {
+        this.sendLanTurn('b' + String(this.pSum));
+        if (this.lanOppLeft >= 0) {
+          this.resolveDuelLan(this.pSum, this.lanOppLeft);
+        } else {
+          this.phase = 5; // 我已爆点，等待对手回合结果（与 phase 4「等对手先手/行动」区分）
+          this.msg = TG('爆了！你剩下') + ' ' + String(this.pSum) + ' ' + TG('点，轮到对手');
+          this.tickN++;
+        }
+        return;
+      }
       this.phase = 2;
       this.msg = TG('爆了！你剩下') + ' ' + String(this.pSum) + ' ' + TG('点，轮到电脑');
-      console.info('SHUTPLAYER roll=' + String(this.target) + ' bust=true left=' + String(this.pSum));
       this.tickN++;
       this.scheduleAi(850);
       return;
@@ -198,6 +278,7 @@ export struct GShutBox {
     this.hintMask = 0;
     console.info('SHUTPLAYER close=' + this.labelOfSub(sub) + ' roll=' + String(this.target) + ' left=' + String(this.openSum(this.openP)));
     if (this.openP === 0) {
+      if (LanMatch.isActive()) { this.sendLanTurn('w'); }
       this.finish(true, TG('你合上了全部九张牌，赢了！'), 100 + this.openSum(this.openA) * 3);
       return;
     }
@@ -217,7 +298,7 @@ export struct GShutBox {
   }
 
   private scheduleAi(delay: number): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(); }, delay);
   }
@@ -319,6 +400,7 @@ export struct GShutBox {
   }
 
   private runSelfTest(): void {
+    if (LanMatch.isActive()) { return; }
     this.testing = true;
     this.ensureTables();
     const S: number[] = this.sums;
@@ -427,7 +509,8 @@ export struct GShutBox {
     Column({ space: Space.xs }) {
       Text(TG('关盒')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).width('100%')
 
-      Text(TG('剩余点数和') + '  ' + TG('你') + ' ' + String(this.openSum(this.openP)) + ' · ' + TG('电脑') + ' ' + String(this.openSum(this.openA)))
+      Text(TG('剩余点数和') + '  ' + TG('你') + ' ' + String(this.openSum(this.openP)) + ' · '
+        + (LanMatch.isActive() ? (TG('对手') + ' ' + (this.lanOppLeft >= 0 ? String(this.lanOppLeft) : '…')) : (TG('电脑') + ' ' + String(this.openSum(this.openA)))))
         .fontSize(FontSize.xs).fontColor(this.theme.inkSoft).width('100%')
 
       Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(8)
@@ -458,15 +541,17 @@ export struct GShutBox {
       }
       .width('100%').justifyContent(FlexAlign.Center)
 
-      Text(TG('电脑的牌')).fontSize(FontSize.xs).fontColor(this.theme.inkSoft).width('100%')
-      Row({ space: Space.xxs }) {
-        ForEach(this.idx(), (i: number) => {
-          Text(String(i + 1)).fontSize(FontSize.micro).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
-            .fontColor(this.aTileFg(i)).width(this.tileW()).height(22).borderRadius(Radius.xs)
-            .backgroundColor(this.aTileBg(i))
-        }, (i: number) => 'at' + String(i))
+      if (!LanMatch.isActive()) {
+        Text(TG('电脑的牌')).fontSize(FontSize.xs).fontColor(this.theme.inkSoft).width('100%')
+        Row({ space: Space.xxs }) {
+          ForEach(this.idx(), (i: number) => {
+            Text(String(i + 1)).fontSize(FontSize.micro).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
+              .fontColor(this.aTileFg(i)).width(this.tileW()).height(22).borderRadius(Radius.xs)
+              .backgroundColor(this.aTileBg(i))
+          }, (i: number) => 'at' + String(i))
+        }
+        .width('100%').justifyContent(FlexAlign.Center)
       }
-      .width('100%').justifyContent(FlexAlign.Center)
 
       Row({ space: Space.xs }) {
         Button(TG('掷骰')).fontSize(FontSize.sm)
@@ -479,7 +564,7 @@ export struct GShutBox {
           .onClick(() => { this.hint(); })
         Button(TG('重开')).fontSize(FontSize.sm)
           .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(38).layoutWeight(1)
-          .onClick(() => { Haptics.tap(); this.reset(); })
+          .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { LanMatch.requestRestart(); } this.reset(); })
       }
       .width('100%')
 
