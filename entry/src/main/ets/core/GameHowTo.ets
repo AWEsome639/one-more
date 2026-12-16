@@ -25111,6 +25111,68 @@ export const HOW_TO: Record<string, HowTo> = {
       '\'Podpowiedź\' to doradca: oblicza oczekiwany zysk dla wszystkich dostępnych kombinacji zapasu i ceny (uśredniając popyt od −30% do +30% punkt po punkcie), poleca kombinację o najwyższym oczekiwanym zysku i podaje przewidywany popyt oraz zysk. Poniżej 10 monet nie możesz kupić zapasów i zamykasz wcześniej; po 7 dniach więcej niż 40 monet to zysk, \'restart\' zaczyna nowe 7 dni.',
     ],
   },
+  'whac': {
+    zh: [
+      '点「开始游戏」开始 30 秒计时。3×3 的洞口里会随机冒出一只地鼠（不会连续从同一个洞冒出来），它冒头时点它就得 1 分并立刻缩回；点到空洞口不会扣分',
+      '30 秒结束后按目标分判定是否通关：简单 8 分、普通 12 分、困难 16 分。难度越高，地鼠停留时间越短（1000 / 850 / 650 毫秒）、下一次冒头的间隔也越短（700 / 560 / 420 毫秒），所以目标分也更高',
+      '每只地鼠从冒头到缩回只停留不到一秒——看到 🐹 就马上点！「重开」会清空分数并回到待开始状态；一轮结束会显示击中与点空次数，并记录本局得分与经验',
+    ],
+    en: [
+      'Tap "Start Game" to begin a 30-second timer. A mole randomly pops from one of the 3×3 holes (never the same hole twice). Tap it while visible to score 1 point and make it retreat; tapping an empty hole costs nothing.',
+      'After 30 seconds, pass/fail depends on target score: Easy 8, Normal 12, Hard 16. Higher difficulty shortens mole visibility (1000/850/650 ms) and gap between appearances (700/560/420 ms), so targets rise.',
+      'Each mole stays visible under a second—tap the 🐹 immediately! "Restart" clears score and returns to ready state. A round ends showing hits and misses, plus your score and experience earned.',
+    ],
+    ko: [
+      '「시작」을 눌러 30초 타이머를 시작하세요. 3×3 구멍에서 무작위로 두더지가 나옵니다(같은 구멍 연속 없음). 보일 때 누르면 1점 획득 및 즉시 숨음; 빈 구멍을 눌러도 감점 없음.',
+      '30초 후 목표 점수로 통과 판정: 쉬움 8, 보통 12, 어려움 16. 난이도가 높을수록 두더지 표시 시간(1000/850/650ms)과 다음 등장 간격(700/560/420ms)이 짧아져 목표도 높아집니다.',
+      '두더지는 1초 미만으로 보입니다—🐹 보이면 바로 누르세요! 「재시작」은 점수를 초기화하고 대기 상태로 돌아갑니다. 라운드 종료 시 명중·빗맞음 횟수와 획득 점수·경험치가 표시됩니다.',
+    ],
+    es: [
+      'Toca "Iniciar" para comenzar 30 segundos. Un topo aparece al azar en un agujero 3×3 (nunca el mismo dos veces). Tócalo al verlo para sumar 1 punto y que se oculte; tocar un agujero vacío no resta.',
+      'Tras 30s, apruebas según objetivo: Fácil 8, Normal 12, Difícil 16. A mayor dificultad, menor tiempo visible (1000/850/650 ms) y menor intervalo (700/560/420 ms), por lo que el objetivo sube.',
+      'Cada topo dura menos de un segundo—¡toca el 🐹 al instante! "Reiniciar" borra puntos y vuelve al inicio. Al terminar, se muestran aciertos y fallos, y se registran puntos y experiencia.',
+    ],
+    fr: [
+      'Appuyez sur « Démarrer » pour lancer un chrono de 30 s. Une taupe surgit d\'un trou aléatoire (jamais deux fois le même). Touchez-la pour gagner 1 point et la faire rentrer ; toucher un trou vide ne pénalise pas.',
+      'Après 30 s, réussite selon objectif : Facile 8, Normal 12, Difficile 16. Plus la difficulté augmente, plus la taupe reste visible (1000/850/650 ms) et plus l\'intervalle est court (700/560/420 ms), donc objectif plus haut.',
+      'Chaque taupe reste visible moins d\'une seconde—touchez le 🐹 immédiatement ! « Recommencer » remet à zéro et revient à l\'attente. La fin affiche coups réussis et ratés, et enregistre score et expérience.',
+    ],
+    de: [
+      'Tippe auf „Spiel starten“, um den 30-Sekunden-Timer zu starten. Aus einem der 3×3 Löcher erscheint zufällig ein Maulwurf (nie zweimal aus demselben Loch). Tippe ihn, sobald er auftaucht, für 1 Punkt; er verschwindet sofort. Leere Löcher zu treffen, gibt keinen Abzug.',
+      'Nach 30 Sekunden entscheidet das Ziel über den Erfolg: Einfach 8, Normal 12, Schwer 16 Punkte. Je höher der Schwierigkeitsgrad, desto kürzer die Sichtzeit (1000/850/650 ms) und die Pause bis zum nächsten Auftauchen (700/560/420 ms) – daher auch das höhere Ziel.',
+      'Jeder Maulwurf bleibt weniger als eine Sekunde sichtbar – tippe sofort, wenn du 🐹 siehst! „Neustart“ setzt den Punktestand zurück und kehrt in den Startzustand zurück. Nach einer Runde werden Treffer und Fehlversuche angezeigt, plus Punkte und Erfahrung dieser Runde.',
+    ],
+    pt: [
+      'Toque em „Iniciar jogo“ para começar a contagem de 30 segundos. De um dos buracos 3×3 surge um rato aleatoriamente (nunca do mesmo buraco duas vezes). Toque nele quando aparecer para ganhar 1 ponto e ele some na hora; tocar em buraco vazio não desconta.',
+      'Após 30 segundos, o alvo decide se passou: Fácil 8, Normal 12, Difícil 16 pontos. Quanto maior a dificuldade, menor o tempo visível (1000/850/650 ms) e menor o intervalo até o próximo (700/560/420 ms), por isso o alvo é maior.',
+      'Cada rato fica visível menos de um segundo – toque assim que ver 🐹! „Reiniciar“ zera a pontuação e volta ao estado inicial. Ao fim da rodada, mostra acertos e erros, além da pontuação e experiência desta partida.',
+    ],
+    it: [
+      'Tocca „Avvia gioco“ per iniziare il timer di 30 secondi. Da uno dei buchi 3×3 esce una talpa a caso (mai dallo stesso buco due volte). Toccala quando appare per 1 punto e sparisce subito; toccare un buco vuoto non penalizza.',
+      'Dopo 30 secondi, l\'obiettivo decide se hai superato: Facile 8, Normale 12, Difficile 16 punti. Più alta la difficoltà, più breve il tempo visibile (1000/850/650 ms) e l\'intervallo al prossimo (700/560/420 ms), quindi obiettivo più alto.',
+      'Ogni talpa resta visibile meno di un secondo – tocca appena vedi 🐹! „Ricomincia“ azzera il punteggio e torna allo stato iniziale. A fine round mostra colpi e mancati, più punti ed esperienza di questa partita.',
+    ],
+    ar: [
+      'اضغط «ابدأ اللعبة» لبدء عدّ 30 ثانية. من أحد الثقوب 3×3 يظهر خلد عشوائيًا (لا يتكرر من نفس الثقب). اضغط عليه عند ظهوره لتحصل على نقطة ويختفي فورًا؛ الضغط على ثقب فارغ لا يخصم.',
+      'بعد 30 ثانية، يُحدد الهدف النجاح: سهل 8، عادي 12، صعب 16 نقطة. كلما زادت الصعوبة، قصرت مدة الظهور (1000/850/650 مللي ثانية) وقصرت الفترة حتى الظهور التالي (700/560/420 مللي ثانية)، لذا الهدف أعلى.',
+      'كل خلد يبقى أقل من ثانية – اضغط فور رؤية 🐹! «إعادة» تمسح النقاط وتعود لحالة البداية. نهاية الجولة تعرض الإصابات والأخطاء، وتسجل نقاط وخبرة هذه الجولة.',
+    ],
+    tr: [
+      '「Başlat」a dokunarak 30 saniyelik süreyi başlat. 3×3 delikten rastgele bir köstebek çıkar (aynı delikten art arda çıkmaz). Çıktığında dokunursan 1 puan alır ve hemen geri çekilir; boş deliğe dokunmak puan eksiltmez.',
+      '30 saniye sonunda hedef puana göre geçiş belirlenir: Kolay 8, Normal 12, Zor 16. Zorluk arttıkça köstebek kalış süresi kısalır (1000/850/650 ms) ve sonraki çıkış aralığı da kısalır (700/560/420 ms), bu yüzden hedef puan da yükselir.',
+      'Her köstebek çıkıştan geri çekilmeye kadar bir saniyeden az kalır — 🐹 görünce hemen dokun! «Yeniden Başlat» puanı sıfırlar ve bekleme durumuna döner; tur sonunda isabet ve boş dokunuş sayıları, ayrıca puan ve deneyim kaydedilir.',
+    ],
+    nl: [
+      'Druk op \'Start\' om de 30 seconden timer te starten. Uit een 3×3 gat komt willekeurig een mol (nooit twee keer uit hetzelfde gat). Tik erop terwijl hij boven is voor 1 punt en hij trekt zich direct terug; tikken op een leeg gat kost geen punten.',
+      'Na 30 seconden bepaalt het doelpunten of je slaagt: Makkelijk 8, Normaal 12, Moeilijk 16. Hoe hoger de moeilijkheid, hoe korter de mol zichtbaar is (1000/850/650 ms) en hoe korter het interval tot de volgende (700/560/420 ms), dus het doel is ook hoger.',
+      'Elke mol blijft minder dan een seconde boven — tik meteen als je 🐹 ziet! \'Herstart\' wist de score en keert terug naar wachtmodus; na een ronde zie je raak- en missers, plus de score en ervaring van die ronde.',
+    ],
+    pl: [
+      'Kliknij „Start”, aby rozpocząć 30-sekundowy czas. Z 3×3 otworów losowo wychodzi kret (nigdy dwa razy z tego samego). Kliknij go, gdy jest widoczny – dostajesz 1 punkt i natychmiast się chowa; kliknięcie pustego otworu nie odejmuje punktów.',
+      'Po 30 sekundach cel decyduje o zaliczeniu: Łatwy 8, Normalny 12, Trudny 16. Im wyższy poziom, tym krócej kret jest widoczny (1000/850/650 ms) i krótsza przerwa do następnego (700/560/420 ms), więc cel też jest wyższy.',
+      'Każdy kret jest widoczny mniej niż sekundę — kliknij natychmiast, gdy zobaczysz 🐹! „Restart” zeruje wynik i wraca do stanu oczekiwania; po rundzie pokazane są trafienia i pudła, oraz zapisany wynik i doświadczenie.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

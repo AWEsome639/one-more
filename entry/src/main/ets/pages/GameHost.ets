@@ -318,6 +318,7 @@ import { GThirty } from '../games/GThirty';
 import { GRps } from '../games/GRps';
 import { GBulls } from '../games/GBulls';
 import { GLemon } from '../games/GLemon';
+import { GWhac } from '../games/GWhac';
 import { GPercentagePeak } from '../games/GPercentagePeak';
 import { GPercentageShopping } from '../games/GPercentageShopping';
 import { GPeripheralFocus } from '../games/GPeripheralFocus';
@@ -3031,6 +3032,8 @@ struct GameHost {
             } else {
               GPatternSequenceDraw({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'whac') {
+            GWhac({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'lemonade') {
             GLemon({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'bulls_cows') {

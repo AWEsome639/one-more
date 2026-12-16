@@ -473,6 +473,7 @@ export const GAMES: GameMeta[] = [
   { id: 'rps', name: '石头剪刀布', tagline: '三盘两胜，电脑会记住你的习惯', category: GameCategory.CLASSIC, icon: '✊', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 8, tags: ['party', 'classic', 'ai', 'psychology', 'tap', 'quick', '2p'], enName: 'Rock Paper Scissors', enTagline: 'Best of five: read the habits, outguess the computer' },
   { id: 'bulls_cows', name: '几A几B', tagline: '四位不重复数字，几A几B猜出来', category: GameCategory.LOGIC, icon: '🐂', color: Palette.emerald, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['logic', 'deduction', 'number', 'classic', 'ai', 'hint', 'brain'], enName: 'Bulls and Cows', enTagline: 'Guess a four-digit code: how many bulls and cows?' },
   { id: 'lemonade', name: '柠檬水小店', tagline: '7 天夏日季：备货、定价、看天气，请顾问算期望', category: GameCategory.CLASSIC, icon: '🍋', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 15, tags: ['business', 'management', 'math', 'weather', 'chance', 'ai', 'strategy', 'classic'], enName: 'Lemonade Stand', enTagline: 'Seven hot days: stock, price, sell, outsmart the weather' },
+  { id: 'whac', name: '打地鼠', tagline: '30 秒快手：看到地鼠就点！', category: GameCategory.CLASSIC, icon: '🐹', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 10, tags: ['reaction', 'arcade', 'reflex', 'speed', 'tap', 'classic', 'solo'], enName: 'Whac-a-Mole', enTagline: '30 seconds, quick hands: whack the mole!' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */
