@@ -25421,6 +25421,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dlaczego przejście jest lepsze? Pierwszy wybór: szansa na auto 1/3, na kozę 2/3. Jeśli wybierzesz kozę, prowadzący otwiera drugą kozę, więc pozostałe drzwi to na pewno auto. Dlatego wygrana przy przejściu to 2/3, przy pozostaniu tylko 1/3. \'Podpowiedź\' wyjaśnia to etapami i radzi przejście; każdy poziom ma 4/2/1 podpowiedzi. \'Restart\' czyści wyniki. Każda runda niezależna, krótkoterminowe szczęście może się wahać.',
     ],
   },
+  'knights_knaves': {
+    zh: [
+      '岛上每位居民不是永远说真话的骑士，就是永远说假话的无赖；每人说一句关于彼此身份的话（如「B 是骑士」「我和 C 不是同一类人」）。骑士的话必须为真、无赖的话必须为假——读完全部陈述，就能把每个人的身份唯一确定下来',
+      '为每位居民选定「骑士」或「无赖」后点「提交」：全部判对即通关；答错可以修改再交，没有次数上限。每次答错提交或每用一次提示，最终得分都会减少 15 分（最低 20 分）。难度决定出题：简单 3 人 3 句、提示 3 次；普通 4 人 4 句、提示 2 次；困难 5 人 6 句、提示 1 次，每题都保证唯一解',
+      '「提示」会点名一位你还没判对、也还没被提示过的人，直接告诉你他是骑士还是无赖——每次消耗一次提示；若已把所有人判对，提示会提醒你直接提交。点「重开」会换一道新的随机题并清空作答。注意：无赖的话不能照字面信——把每个人「会这样说」当成条件去排除矛盾，是解题的诀窍',
+    ],
+    en: [
+      'Every islander is either a knight who always tells the truth or a knave who always lies. Each makes one statement about another\'s identity (e.g., "B is a knight" or "C and I are not the same type"). Knights\' statements must be true, knaves\' false—reading all statements uniquely determines everyone\'s identity.',
+      'After assigning "knight" or "knave" to each resident, press "Submit": all correct means victory; wrong answers can be edited and resubmitted with no limit. Each wrong submit or hint used reduces final score by 15 points (minimum 20). Difficulty sets the puzzle: Easy 3 people/3 statements/3 hints; Normal 4/4/2; Hard 5/6/1, each guaranteed a unique solution.',
+      '"Hint" names one person you haven\'t yet judged correctly and haven\'t been hinted about, directly telling you their type—each use consumes one hint. If everyone is correct, the hint reminds you to submit. Press "Restart" for a new random puzzle and clears answers. Note: don\'t take knaves\' words literally—treating each person\'s "would say" as a condition to eliminate contradictions is the key.',
+    ],
+    ko: [
+      '섬의 모든 주민은 항상 진실만 말하는 기사이거나 항상 거짓만 말하는 무뢰한이다. 각자는 서로의 신분에 대해 한 문장을 말한다(예: "B는 기사다", "나와 C는 같은 종류가 아니다"). 기사의 말은 참, 무뢰한의 말은 거짓이어야 한다—모든 진술을 읽으면 각자의 신분이 유일하게 결정된다.',
+      '각 주민에게 \'기사\' 또는 \'무뢰한\'을 정한 후 \'제출\'을 누른다: 모두 맞히면 통과, 틀리면 수정 후 다시 제출 가능하며 횟수 제한이 없다. 틀린 제출이나 힌트 사용마다 최종 점수가 15점씩 줄어든다(최소 20점). 난이도가 문제를 결정: 쉬움 3명 3문장 힌트 3회, 보통 4명 4문장 힌트 2회, 어려움 5명 6문장 힌트 1회, 각 문제는 유일해가 보장된다.',
+      '\'힌트\'는 아직 맞히지 못했고 힌트를 받지 않은 사람을 지목해 그가 기사인지 무뢰한인지 직접 알려준다—사용할 때마다 힌트 1회를 소모한다. 모두 맞혔다면 힌트는 바로 제출하라고 알린다. \'다시 시작\'을 누르면 새 무작위 문제로 바뀌고 답이 초기화된다. 주의: 무뢰한의 말을 문자 그대로 믿지 말 것—각자가 \'그렇게 말할 조건\'을 가정해 모순을 제거하는 것이 해법의 핵심이다.',
+    ],
+    es: [
+      'Cada isleño es o un caballero que siempre dice la verdad o un bribón que siempre miente. Cada uno dice una frase sobre la identidad del otro (ej., "B es caballero" o "C y yo no somos del mismo tipo"). Las frases del caballero deben ser verdaderas, las del bribón falsas—al leer todas las declaraciones, la identidad de cada uno queda determinada de forma única.',
+      'Tras asignar "caballero" o "bribón" a cada residente, pulsa "Enviar": todo correcto es pasar; si fallas, puedes corregir y reenviar sin límite. Cada envío erróneo o uso de pista reduce la puntuación final en 15 puntos (mínimo 20). La dificultad define el reto: fácil 3 personas/3 frases/3 pistas; normal 4/4/2; difícil 5/6/1, cada uno con solución única garantizada.',
+      '"Pista" señala a una persona que aún no has acertado ni ha sido pisteada, y te dice directamente si es caballero o bribón—cada uso consume una pista. Si ya acertaste a todos, la pista te recuerda enviar. Pulsa "Reiniciar" para un nuevo problema aleatorio y borra respuestas. Nota: no creas literalmente al bribón—tratar lo que cada uno "diría" como condición para eliminar contradicciones es la clave.',
+    ],
+    fr: [
+      'Chaque insulaire est soit un chevalier qui dit toujours la vérité, soit un fieffé menteur qui ment toujours. Chacun fait une déclaration sur l\'identité de l\'autre (ex. « B est chevalier » ou « C et moi ne sommes pas du même type »). Les paroles du chevalier doivent être vraies, celles du menteur fausses—en lisant toutes les déclarations, l\'identité de chacun est déterminée de façon unique.',
+      'Après avoir choisi « chevalier » ou « menteur » pour chaque résident, cliquez sur « Soumettre » : tout juste signifie réussite ; en cas d\'erreur, vous pouvez modifier et resoumettre sans limite. Chaque soumission fausse ou utilisation d\'indice réduit le score final de 15 points (minimum 20). La difficulté définit le défi : facile 3 personnes/3 phrases/3 indices ; normal 4/4/2 ; difficile 5/6/1, chaque problème garantit une solution unique.',
+      '« Indice » désigne une personne non encore résolue et non encore indicée, et vous dit directement si elle est chevalier ou menteur—chaque usage consomme un indice. Si tout est correct, l\'indice vous rappelle de soumettre. Cliquez sur « Recommencer » pour un nouveau problème aléatoire et efface les réponses. Note : ne croyez pas le menteur au pied de la lettre—traiter ce que chacun « dirait » comme condition pour éliminer les contradictions est la clé.',
+    ],
+    de: [
+      'Jeder Inselbewohner ist entweder ein Ritter, der immer die Wahrheit sagt, oder ein Schurke, der immer lügt. Jeder macht eine Aussage über die Identität eines anderen (z.B. „B ist Ritter“ oder „Ich und C sind nicht gleich“). Ritter müssen wahr, Schurken falsch sprechen – aus allen Aussagen lässt sich jede Identität eindeutig bestimmen.',
+      'Wähle für jeden Bewohner „Ritter“ oder „Schurke“ und klicke „Absenden“: Alles richtig = gewonnen; falsch kann korrigiert werden, unbegrenzt. Jede falsche Abgabe oder jeder Hinweis kostet 15 Punkte (Minimum 20). Schwierigkeit bestimmt: Einfach 3 Personen/3 Aussagen/3 Hinweise; Normal 4/4/2; Schwer 5/6/1 – jede Aufgabe hat genau eine Lösung.',
+      '„Hinweis“ nennt eine Person, die du noch nicht richtig hast und die noch nicht gezeigt wurde, und sagt direkt Ritter oder Schurke – kostet einen Hinweis. Sind alle richtig, erinnert er ans Absenden. „Neu starten“ bringt eine neue Zufallsaufgabe und leert Antworten. Achtung: Schurken-Worte nicht wörtlich nehmen – ihre Aussagen als Bedingungen nutzen, um Widersprüche auszuschließen.',
+    ],
+    pt: [
+      'Cada habitante da ilha é ou um cavaleiro que sempre diz a verdade, ou um canalha que sempre mente; cada um faz uma declaração sobre a identidade de outro (ex.: „B é cavaleiro“ ou „Eu e C não somos do mesmo tipo“). Cavaleiro deve ser verdadeiro, canalha falso – lendo todas as declarações, a identidade de cada um fica única.',
+      'Escolha „cavaleiro“ ou „canalha“ para cada um e clique „Enviar“: tudo certo = passa; errado pode corrigir sem limite. Cada envio errado ou dica usada reduz 15 pontos (mínimo 20). Dificuldade: fácil 3 pessoas/3 frases/3 dicas; normal 4/4/2; difícil 5/6/1 – cada questão tem solução única.',
+      '„Dica“ indica uma pessoa ainda não acertada e não revelada, dizendo diretamente se é cavaleiro ou canalha – gasta uma dica. Se todos certos, lembra de enviar. „Reiniciar“ troca para nova questão aleatória e limpa respostas. Atenção: não acredite literalmente em canalhas – use o que eles diriam como condição para eliminar contradições.',
+    ],
+    it: [
+      'Ogni abitante dell\'isola è o un cavaliere che dice sempre il vero, o un furfante che mente sempre; ognuno fa una dichiarazione sull\'identità di un altro (es. „B è cavaliere“ o „Io e C non siamo dello stesso tipo“). Il cavaliere deve dire il vero, il furfante il falso – leggendo tutte le dichiarazioni, l\'identità di ciascuno è unica.',
+      'Scegli „cavaliere“ o „furfante“ per ciascuno e premi „Invia“: tutto giusto = superato; sbagliato puoi correggere senza limite. Ogni invio errato o suggerimento usato riduce 15 punti (minimo 20). Difficoltà: facile 3 persone/3 frasi/3 suggerimenti; normale 4/4/2; difficile 5/6/1 – ogni puzzle ha soluzione unica.',
+      '„Suggerimento“ indica una persona non ancora indovinata e non rivelata, dicendo direttamente se è cavaliere o furfante – consuma un suggerimento. Se tutti giusti, ricorda di inviare. „Ricomincia“ cambia con un nuovo puzzle casuale e azzera le risposte. Attenzione: non credere alla lettera ai furfanti – usa ciò che direbbero come condizione per eliminare contraddizioni.',
+    ],
+    ar: [
+      'كل ساكن في الجزيرة إما فارس يقول الصدق دائمًا، أو محتال يكذب دائمًا؛ كل واحد يدلي بعبارة عن هوية الآخر (مثل: «ب فارس» أو «أنا وج ليسا من نفس النوع»). قول الفارس يجب أن يكون صادقًا، وقول المحتال كاذبًا – بقراءة كل العبارات، تتحدد هوية كل شخص بشكل فريد.',
+      'اختر «فارس» أو «محتال» لكل ساكن ثم اضغط «إرسال»: كل الإجابات صحيحة = نجاح؛ الخطأ يمكن تعديله بلا حد. كل إرسال خاطئ أو استخدام تلميح يقلل 15 نقطة (الحد الأدنى 20). الصعوبة تحدد: سهل 3 أشخاص/3 عبارات/3 تلميحات؛ عادي 4/4/2؛ صعب 5/6/1 – كل سؤال له حل وحيد.',
+      '«تلميح» يسمّي شخصًا لم تصبه بعد ولم يُكشف عنه، ويخبرك مباشرة إن كان فارسًا أو محتالًا – يستهلك تلميحًا واحدًا. إذا أصبت الجميع، يذكرك بالإرسال. «إعادة» تختار سؤالًا عشوائيًا جديدًا وتمسح الإجابات. انتبه: لا تصدق كلام المحتال حرفيًا – استخدم ما سيقوله كشرط لاستبعاد التناقضات.',
+    ],
+    tr: [
+      'Adadaki her kişi ya her zaman doğru söyleyen bir şövalye ya da her zaman yalan söyleyen bir alçaktır; her biri diğerinin kimliği hakkında bir cümle söyler (ör. "B şövalyedir", "Ben ve C aynı türden değiliz"). Şövalyenin sözü doğru, alçağın sözü yanlış olmalıdır—tüm ifadeleri okuyunca herkesin kimliği benzersiz belirlenir.',
+      'Her kişi için "şövalye" veya "alçak" seçip "Gönder"e tıklayın: hepsi doğruysa geçersiniz; yanlışsa düzeltip tekrar gönderebilirsiniz, sınır yok. Her yanlış gönderim veya her ipucu kullanımı final puanını 15 azaltır (minimum 20). Zorluk soruyu belirler: kolay 3 kişi 3 cümle, 3 ipucu; orta 4 kişi 4 cümle, 2 ipucu; zor 5 kişi 6 cümle, 1 ipucu, her soru benzersiz çözümlüdür.',
+      '"İpucu" henüz doğru tahmin etmediğiniz ve daha önce ipucu verilmemiş birini seçer, doğrudan şövalye mi alçak mı olduğunu söyler—her kullanım bir ipucu harcar; herkesi doğru tahmin ettiyseniz, ipucu doğrudan göndermenizi hatırlatır. "Yeniden Başlat" yeni rastgele bir soru getirir ve cevapları temizler. Not: alçağın sözüne harfiyen inanmayın—herkesin "böyle söyleyeceğini" koşul olarak alıp çelişkileri elemek çözümün anahtarıdır.',
+    ],
+    nl: [
+      'Elke inwoner op het eiland is of een ridder die altijd de waarheid spreekt, of een schurk die altijd liegt; iedereen zegt één zin over elkaars identiteit (bijv. "B is een ridder", "Ik en C zijn niet hetzelfde type"). De ridder moet waar spreken, de schurk moet liegen—lees alle uitspraken en elke identiteit is uniek bepaald.',
+      'Kies voor elke inwoner "ridder" of "schurk" en klik op "Verzend": alles goed is geslaagd; fout mag je verbeteren en opnieuw verzenden, geen limiet. Elke foute inzending of elke hint kost 15 punten (minimum 20). Moeilijkheid bepaalt de puzzel: makkelijk 3 personen 3 zinnen, 3 hints; normaal 4 personen 4 zinnen, 2 hints; moeilijk 5 personen 6 zinnen, 1 hint, elke puzzel heeft een unieke oplossing.',
+      '"Hint" wijst iemand aan die je nog niet goed hebt en nog geen hint kreeg, en vertelt direct of hij ridder of schurk is—elke keer kost één hint; als iedereen goed is, herinnert de hint je om te verzenden. Klik "Herstart" voor een nieuwe willekeurige puzzel en wis je antwoorden. Let op: geloof de schurk niet letterlijk—behandel wat iedereen "zou zeggen" als voorwaarde en sluit tegenstrijdigheden uit, dat is de truc.',
+    ],
+    pl: [
+      'Każdy mieszkaniec wyspy to albo rycerz zawsze mówiący prawdę, albo łotr zawsze kłamiący; każdy wypowiada jedno zdanie o tożsamości innych (np. "B jest rycerzem", "Ja i C nie jesteśmy tego samego typu"). Rycerz musi mówić prawdę, łotr fałsz—przeczytaj wszystkie wypowiedzi, a tożsamość każdego jest jednoznacznie określona.',
+      'Wybierz dla każdego "rycerz" lub "łotr" i kliknij "Wyślij": wszystko dobrze to przejście; błąd można poprawić i wysłać ponownie, bez limitu. Każdy błędny wysłany lub każda podpowiedź zmniejsza wynik o 15 punktów (minimum 20). Poziom trudności określa zadanie: łatwy 3 osoby 3 zdania, 3 podpowiedzi; normalny 4 osoby 4 zdania, 2 podpowiedzi; trudny 5 osób 6 zdań, 1 podpowiedź, każde zadanie ma unikalne rozwiązanie.',
+      '"Podpowiedź" wskazuje osobę, której jeszcze nie odgadłeś i nie miałeś podpowiedzi, i mówi wprost, czy jest rycerzem czy łotrem—każde użycie kosztuje jedną podpowiedź; jeśli wszyscy są odgadnięci, podpowiedź przypomina o wysłaniu. Kliknij "Restart", aby otrzymać nowe losowe zadanie i wyczyścić odpowiedzi. Uwaga: nie wierz łotrowi dosłownie—traktuj to, co każdy "by powiedział", jako warunek i eliminuj sprzeczności, to klucz do rozwiązania.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */
