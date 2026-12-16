@@ -15,6 +15,7 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 @Component
 export struct GThirty {
@@ -36,9 +37,11 @@ export struct GThirty {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.startedAt = Date.now();
-    setTimeout(() => { this.runSelfTest(); }, 80);
+    // 联机不跑本地自测（自测的 say/aiStepWith 会改写状态并走联机分支）
+    if (!LanMatch.isActive()) { setTimeout(() => { this.runSelfTest(); }, 80); }
   }
 
   onRestart(): void { this.cancelAi(); this.reset(); this.startedAt = Date.now(); }
@@ -51,6 +54,43 @@ export struct GThirty {
   // ───────── 纯函数 ─────────
 
   private remaining(): number { return 31 - this.next; }
+
+  // ───────── 联机（LAN）── 逐步回合协议 ─────────
+
+  /** 联机文案：把译文里的「电脑」换成「对手」 */
+  private lanText(s: string): string {
+    if (!LanMatch.isActive()) { return s; }
+    return s.split(TG('电脑')).join(TG('对手'));
+  }
+
+  /** 把我这一步（喊了 k 个数）发给对手：m<k>；对手应用后换我；若我喊到 30，对手看到最后一步也判我胜 */
+  private sendLanTurn(act: string): void {
+    if (!LanMatch.isActive()) { return; }
+    if (!LanMatch.myTurn()) { return; }
+    console.info('TGNET send=' + act);
+    LanMatch.record(act);
+  }
+
+  /** 收到对手的一步 m<k>：应用到自己棋盘（对手的回合），喊到 30 则对手胜，否则轮到我 */
+  private applyRemote(d: string): void {
+    console.info('TGNET recv=' + d);
+    if (this.over || !LanMatch.isActive()) { return; }
+    if (!d.startsWith('m')) { return; }
+    const k: number = Number.parseInt(d.substring(1), 10);
+    if (isNaN(k) || k < 1 || k > 3) { return; }
+    if (this.turn !== 1) { return; }
+    const words: string = this.spoken(this.next, k);
+    const last: number = this.next + k - 1;
+    this.next = last + 1;
+    Haptics.tap();
+    if (last === 30) {
+      this.finish(false);
+      return;
+    }
+    this.turn = 0;
+    this.msg = this.lanText(TG('电脑喊了') + ' ' + words + TG('，轮到你了'));
+    this.tickN++;
+  }
 
   /** 必胜策略：剩余数 = 31−next；若 remaining%4≠0 取该余数（让已喊到的数停在 4k+2）；否则取 1 等对方失误 */
   private winTake(nextN: number): number {
@@ -87,6 +127,17 @@ export struct GThirty {
     this.turn = 0;
     this.over = false;
     this.lastLog = '';
+    if (LanMatch.isActive()) {
+      if (LanMatch.myTurn()) {
+        this.turn = 0;
+        this.msg = TG('轮流喊数：从 1 开始，每次可以喊 1 到 3 个连续的数（必须接着上一个数）；谁喊到 30 谁赢。');
+      } else {
+        this.turn = 1;
+        this.msg = TG('轮到对手');
+      }
+      this.tickN++;
+      return;
+    }
     this.msg = TG('轮流喊数：从 1 开始，每次可以喊 1 到 3 个连续的数（必须接着上一个数）；谁喊到 30 谁赢。');
     this.tickN++;
   }
@@ -100,6 +151,17 @@ export struct GThirty {
     const last: number = this.next + k - 1;
     this.next = last + 1;
     Haptics.tap();
+    if (LanMatch.isActive()) {
+      this.sendLanTurn('m' + String(k));
+      if (last === 30) {
+        this.finish(true);
+        return;
+      }
+      this.turn = 1;
+      this.msg = this.lanText(TG('你说') + ' ' + words + TG('，轮到电脑'));
+      this.tickN++;
+      return;
+    }
     if (last === 30) {
       this.finish(true);
       return;
@@ -111,7 +173,7 @@ export struct GThirty {
   }
 
   private scheduleAi(delay: number): void {
-    if (this.testing || this.over) { return; }
+    if (this.testing || this.over || LanMatch.isActive()) { return; }
     this.cancelAi();
     this.aiTimer = setTimeout(() => { this.aiTimer = -1; this.aiStep(); }, delay);
   }
@@ -143,7 +205,7 @@ export struct GThirty {
     this.turn = -1;
     this.cancelAi();
     this.next = 31;
-    this.msg = solved ? TG('你说出了 30，赢了！') : TG('电脑说出了 30，电脑赢了！');
+    this.msg = solved ? TG('你说出了 30，赢了！') : this.lanText(TG('电脑说出了 30，电脑赢了！'));
     this.tickN++;
     if (this.testing) { return; }
     console.info('THIRTYEND solved=' + String(solved) + ' aiLast=' + (this.lastLog.length > 0 ? this.lastLog : '-'));
@@ -169,6 +231,7 @@ export struct GThirty {
   // ───────── 自测 ─────────
 
   private runSelfTest(): void {
+    if (LanMatch.isActive()) { return; }
     this.testing = true;
     // t1 初始
     this.reset();
@@ -277,7 +340,7 @@ export struct GThirty {
           .onClick(() => { Haptics.tap(); this.hint(); })
         Button(TG('重开')).fontSize(FontSize.sm)
           .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(36).layoutWeight(1)
-          .onClick(() => { Haptics.tap(); this.reset(); })
+          .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { LanMatch.requestRestart(); } this.reset(); })
       }
       .width('100%')
 
