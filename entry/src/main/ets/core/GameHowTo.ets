@@ -24863,6 +24863,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Jeśli obaj pękną, wygrywa mniejsza pozostała suma, remis przy równości. \'Podpowiedź\' pokazuje optymalną wartość oczekiwaną, które karty zakryć; \'Rzuć\' świeci się w twojej turze; \'Restart\' zaczyna od nowa.',
     ],
   },
+  'thirty': {
+    zh: [
+      '从 1 开始轮流喊数：轮到你时，可以喊接下来的 1、2 或 3 个连续整数（必须接着上一个数，不能跳）；谁喊出 30 谁获胜',
+      '这是「每次取 1–3 个、取到最后一个赢」的取物游戏：想赢就让自己每轮喊完停在 4 的倍数加 2——2、6、10、14、18、22、26、30；开局先喊 1、2 两个数就抢到了必胜位',
+      '「提示」会告诉你现在喊几个数能抢回必胜位（对手已站在必胜位时会提示你等对方失误）；「重开」重新开始。电脑三档：简单随机喊 1–3 个、普通每次尽量喊 3 个、困难必抢必胜位',
+    ],
+    en: [
+      'Starting from 1, take turns calling numbers: on your turn, call the next 1, 2, or 3 consecutive integers (must follow the previous number, no skipping). Whoever calls 30 wins.',
+      'This is a take-away game where you take 1–3 items, and the one who takes the last wins. To win, make each of your turns end on a multiple of 4 plus 2: 2, 6, 10, 14, 18, 22, 26, 30. Start by calling 1 and 2 to secure the winning position.',
+      'The \'Hint\' tells you how many numbers to call now to regain a winning position (if the opponent is already there, it tells you to wait for their mistake). \'Restart\' starts over. Computer levels: Easy randomly calls 1–3, Normal tries to call 3 each time, Hard always takes the winning position.',
+    ],
+    ko: [
+      '1부터 시작해 번갈아 숫자를 부릅니다: 차례가 오면 다음 연속 정수 1, 2, 또는 3개를 부를 수 있습니다(반드시 이전 숫자에 이어야 하며 건너뛸 수 없음). 30을 부르는 사람이 이깁니다.',
+      '이것은 1–3개를 가져가 마지막을 가져가는 사람이 이기는 게임입니다. 이기려면 매 턴을 4의 배수 더하기 2인 2, 6, 10, 14, 18, 22, 26, 30에서 끝내세요. 시작할 때 1, 2를 부르면 필승 위치를 차지합니다.',
+      '\'힌트\'는 지금 몇 개를 불러야 필승 위치를 되찾을지 알려줍니다(상대가 이미 그 위치에 있으면 상대 실수를 기다리라고 알려줍니다). \'다시 시작\'은 처음부터 다시 합니다. 컴퓨터 난이도: 쉬움은 1–3개 무작위, 보통은 매번 3개, 어려움은 항상 필승 위치를 차지합니다.',
+    ],
+    es: [
+      'Empieza en 1 y turnaos para decir números: en tu turno, puedes decir los siguientes 1, 2 o 3 enteros consecutivos (deben seguir al número anterior, sin saltar). Quien diga 30 gana.',
+      'Es un juego de quitar 1–3 objetos, y quien quita el último gana. Para ganar, haz que cada turno termine en un múltiplo de 4 más 2: 2, 6, 10, 14, 18, 22, 26, 30. Al empezar, di 1 y 2 para asegurar la posición ganadora.',
+      'La \'Pista\' te dice cuántos números decir ahora para recuperar la posición ganadora (si el rival ya está ahí, te dice que esperes su error). \'Reiniciar\' empieza de nuevo. Niveles de computadora: Fácil dice 1–3 al azar, Normal intenta decir 3 siempre, Difícil siempre toma la posición ganadora.',
+    ],
+    fr: [
+      'À partir de 1, comptez à tour de rôle : à votre tour, vous pouvez dire les 1, 2 ou 3 entiers consécutifs suivants (doivent suivre le nombre précédent, sans sauter). Celui qui dit 30 gagne.',
+      'C\'est un jeu où l\'on prend 1–3 objets, et celui qui prend le dernier gagne. Pour gagner, faites en sorte que chaque tour se termine sur un multiple de 4 plus 2 : 2, 6, 10, 14, 18, 22, 26, 30. Au début, dites 1 et 2 pour prendre la position gagnante.',
+      'L\'« Indice » vous dit combien de nombres dire maintenant pour reprendre la position gagnante (si l\'adversaire y est déjà, il vous dit d\'attendre son erreur). « Recommencer » repart de zéro. Niveaux ordinateur : Facile dit 1–3 au hasard, Normal essaie de dire 3 à chaque fois, Difficile prend toujours la position gagnante.',
+    ],
+    de: [
+      'Ab 1 reihum zählen: An der Reihe darfst du 1, 2 oder 3 aufeinanderfolgende Zahlen nennen (muss direkt an die letzte anschließen, nicht überspringen); wer 30 sagt, gewinnt.',
+      'Dies ist ein Entnahmespiel „nimm 1–3, wer den letzten nimmt, gewinnt“: Um zu gewinnen, stoppe jede Runde bei Vielfachen von 4 plus 2 – 2, 6, 10, 14, 18, 22, 26, 30; starte mit 1, 2, um die Siegerposition zu sichern.',
+      '„Tipp“ zeigt, wie viele Zahlen du jetzt nennen musst, um die Siegerposition zurückzuholen (steht der Gegner dort, rät er, auf Fehler zu warten); „Neu“ startet neu. Computerstufen: einfach zufällig 1–3, normal immer 3, schwer sichert die Siegerposition.',
+    ],
+    pt: [
+      'A partir de 1, conte em turnos: na sua vez, diga 1, 2 ou 3 números inteiros consecutivos (deve seguir o último, sem pular); quem disser 30 vence.',
+      'Este é um jogo de pegar „pegue 1–3, quem pega o último vence“: para vencer, pare cada rodada em múltiplos de 4 mais 2 – 2, 6, 10, 14, 18, 22, 26, 30; comece dizendo 1, 2 para garantir a posição vencedora.',
+      '„Dica“ mostra quantos números dizer agora para recuperar a posição vencedora (se o oponente já estiver lá, sugere esperar erro); „Reiniciar“ recomeça. Computador: fácil aleatório 1–3, normal sempre 3, difícil garante a posição vencedora.',
+    ],
+    it: [
+      'Da 1 si conta a turni: al tuo turno puoi dire 1, 2 o 3 numeri interi consecutivi (devi continuare dall\'ultimo, non saltare); chi dice 30 vince.',
+      'Questo è un gioco di presa „prendi 1–3, chi prende l\'ultimo vince“: per vincere, fermati ogni turno sui multipli di 4 più 2 – 2, 6, 10, 14, 18, 22, 26, 30; all\'inizio di\' 1, 2 per assicurarti la posizione vincente.',
+      '„Suggerimento“ ti dice quanti numeri dire ora per riprendere la posizione vincente (se l\'avversario è già lì, ti consiglia di aspettare un suo errore); „Ricomincia“ riparte. Computer: facile casuale 1–3, normale sempre 3, difficile garantisce la posizione vincente.',
+    ],
+    ar: [
+      'ابدأ العد من 1 بالتناوب: في دورك، يمكنك قول 1 أو 2 أو 3 أعداد صحيحة متتالية (يجب أن تتبع الرقم السابق دون قفز)؛ من يقول 30 يفوز.',
+      'هذه لعبة أخذ „خذ 1–3، من يأخذ الأخير يفوز“: للفوز، توقف في كل جولة عند مضاعفات 4 زائد 2 – 2، 6، 10، 14، 18، 22، 26، 30؛ ابدأ بقول 1، 2 لتحصل على المركز الفائز.',
+      '„تلميح“ يخبرك كم عددًا تقوله الآن لاستعادة المركز الفائز (إذا كان الخصم فيه، ينصحك بانتظار خطئه)؛ „إعادة“ تبدأ من جديد. الكمبيوتر: سهل عشوائي 1–3، عادي دائمًا 3، صعب يضمن المركز الفائز.',
+    ],
+    tr: [
+      '1\'den başlayarak sırayla sayı söyleyin: sıranızda 1, 2 veya 3 ardışık sayı söyleyebilirsiniz (önceki sayıya bağlı, atlayamazsınız); 30\'u söyleyen kazanır.',
+      'Bu, \'her seferinde 1–3 al, sonuncuyu alan kazanır\' oyunudur: kazanmak için her turda 4\'ün katı artı 2\'de durun—2, 6, 10, 14, 18, 22, 26, 30; başta 1 ve 2\'yi söyleyerek kazanç pozisyonunu kapın.',
+      '\'İpucu\' şu an kaç sayı söyleyerek kazanç pozisyonuna döneceğinizi söyler (rakip kazanç pozisyonundaysa hatasını beklemenizi önerir); \'Yeniden Başlat\' oyunu sıfırlar. Bilgisayar: kolay rastgele 1–3, orta hep 3, zor kazanç pozisyonunu kapar.',
+    ],
+    nl: [
+      'Tel vanaf 1 om de beurt: aan jouw beurt mag je 1, 2 of 3 opeenvolgende getallen noemen (moet aansluiten, niet overslaan); wie 30 zegt wint.',
+      'Dit is een \'pak 1–3, wie de laatste pakt wint\'-spel: om te winnen stop je elke ronde op 4-voud plus 2—2, 6, 10, 14, 18, 22, 26, 30; begin met 1 en 2 te noemen om de winnende positie te pakken.',
+      '\'Hint\' vertelt hoeveel getallen je nu moet noemen om terug te keren naar de winnende positie (als de tegenstander daar staat, wacht dan op zijn fout); \'Herstart\' begint opnieuw. Computer: makkelijk willekeurig 1–3, normaal altijd 3, moeilijk pakt altijd de winnende positie.',
+    ],
+    pl: [
+      'Od 1 liczcie na zmianę: w swojej turze możesz podać 1, 2 lub 3 kolejne liczby (muszą być ciągłe, bez przeskoków); kto powie 30, wygrywa.',
+      'To gra \'bierz 1–3, kto weźmie ostatnią, wygrywa\': aby wygrać, kończ każdą rundę na wielokrotności 4 plus 2—2, 6, 10, 14, 18, 22, 26, 30; na start powiedz 1 i 2, aby zająć pozycję wygrywającą.',
+      '\'Podpowiedź\' mówi, ile liczb teraz podać, aby wrócić na pozycję wygrywającą (jeśli przeciwnik tam stoi, radzi czekać na błąd); \'Reset\' zaczyna od nowa. Komputer: łatwy losuje 1–3, średni zawsze 3, trudny zawsze zajmuje pozycję wygrywającą.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

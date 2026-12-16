@@ -416,6 +416,7 @@ export class GameIcons {
       case 'farkle': return $r('app.media.gico_farkle');
       case 'toadfrog': return $r('app.media.gico_toadfrog');
       case 'shutbox': return $r('app.media.gico_shutbox');
+      case 'thirty': return $r('app.media.gico_thirty');
       default: return undefined;
     }
   }
