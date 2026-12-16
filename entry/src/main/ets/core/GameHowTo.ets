@@ -25297,6 +25297,68 @@ export const HOW_TO: Record<string, HowTo> = {
       'Podpowiedź używa metody Warnsdorffa (priorytet dla pola z najmniejszą liczbą następnych ruchów) plus backtracking, aby znaleźć trasę kończącą resztę planszy, i podaje następny skok oraz ile pól zostało; kliknij podświetlone pole. Gdy podpowiedzi się skończą lub sytuacja jest bez rozwiązania, pojawia się wyjaśnienie; \'Restart\' zaczyna od nowa.',
     ],
   },
+  'n_queens': {
+    zh: [
+      'N 皇后：在 N×N 棋盘上放 N 位皇后，使它们互不同行、同列、同斜线（任意两位皇后不能在同一行、同一列或同一条斜线上）。点空格放皇后，点已放的皇后可拿走；放满 N 位互不攻击的皇后即通关',
+      '如果点的位置会被已放的皇后攻击，会提示与哪一位皇后冲突且不落子。难度：简单 4×4（2 组解），提示 5 次；普通 6×6（4 组解），提示 2 次；困难 8×8（92 组解），提示 1 次。得分 = 已放皇后数的平方（满盘 16 / 36 / 64）',
+      '「提示」会把已放的皇后当作固定条件，用逐行回溯找出能补满全部 N 行的解：告诉你最小空行应把皇后放在哪一列，并高亮该格（不与已放皇后冲突，且之后能补满全部行）。如果当前摆法已经无解，会建议拿走几位再试，而且不扣提示次数；提示用尽时会告知。「重开」清空棋盘',
+    ],
+    en: [
+      'N-Queens: Place N queens on an N×N board so none share a row, column, or diagonal. Tap an empty cell to place a queen; tap a placed queen to remove it. Place N non-attacking queens to win.',
+      'If a tapped cell is attacked, it shows which queen conflicts and doesn\'t place. Difficulty: Easy 4×4 (2 solutions), 5 hints; Normal 6×6 (4 solutions), 2 hints; Hard 8×8 (92 solutions), 1 hint. Score = placed queens squared (full board 16/36/64).',
+      'Hint treats placed queens as fixed, uses row-by-row backtracking to find a solution filling all N rows: tells you which column to place in the smallest empty row, highlights it (no conflict, can complete). If no solution, suggests removing some, no hint cost; when hints run out, informs. Restart clears board.',
+    ],
+    ko: [
+      'N-퀸: N×N 보드에 N개의 퀸을 놓아 서로 같은 행, 열, 대각선에 없게 하세요. 빈 칸을 탭하면 퀸을 놓고, 놓인 퀸을 탭하면 제거합니다. 서로 공격하지 않는 퀸 N개를 놓으면 클리어.',
+      '탭한 칸이 공격받으면 어떤 퀸과 충돌하는지 알리고 놓지 않습니다. 난이도: 쉬움 4×4(해 2개), 힌트 5회; 보통 6×6(해 4개), 힌트 2회; 어려움 8×8(해 92개), 힌트 1회. 점수 = 놓인 퀸 수의 제곱(만점 16/36/64).',
+      '힌트는 놓인 퀸을 고정 조건으로 두고, 행별 백트래킹으로 전체 N행을 채울 해를 찾습니다: 가장 작은 빈 행에 퀸을 놓을 열을 알려주고 그 칸을 강조합니다(충돌 없고 이후 전체 행을 채울 수 있음). 현재 배치가 불가능하면 몇 개를 제거하라고 제안하며 힌트 횟수를 차감하지 않습니다. 힌트가 소진되면 알립니다. 재시작은 보드를 비웁니다.',
+    ],
+    es: [
+      'N-Reinas: Coloca N reinas en un tablero N×N sin que compartan fila, columna o diagonal. Toca una casilla vacía para poner una reina; toca una reina puesta para quitarla. Coloca N reinas que no se ataquen para ganar.',
+      'Si la casilla tocada es atacada, muestra con qué reina choca y no coloca. Dificultad: Fácil 4×4 (2 soluciones), 5 pistas; Normal 6×6 (4 soluciones), 2 pistas; Difícil 8×8 (92 soluciones), 1 pista. Puntos = reinas colocadas al cuadrado (tablero lleno 16/36/64).',
+      'La pista trata las reinas colocadas como fijas, usa retroceso fila por fila para hallar una solución que llene las N filas: te dice en qué columna poner en la fila vacía más pequeña y resalta esa casilla (sin conflicto y completable). Si no hay solución, sugiere quitar algunas, sin gastar pista; avisa cuando se agotan. Reiniciar limpia el tablero.',
+    ],
+    fr: [
+      'N-Reines : Placez N reines sur un échiquier N×N sans qu\'elles partagent ligne, colonne ou diagonale. Touchez une case vide pour poser une reine ; touchez une reine posée pour la retirer. Placez N reines non attaquantes pour gagner.',
+      'Si la case touchée est attaquée, indique avec quelle reine elle entre en conflit et ne place pas. Difficulté : Facile 4×4 (2 solutions), 5 indices ; Normal 6×6 (4 solutions), 2 indices ; Difficile 8×8 (92 solutions), 1 indice. Score = reines posées au carré (plein 16/36/64).',
+      'L\'indice traite les reines posées comme fixes, utilise un retour arrière ligne par ligne pour trouver une solution remplissant les N lignes : indique dans quelle colonne placer sur la plus petite ligne vide, surligne cette case (sans conflit et complétable). Si aucune solution, suggère d\'en retirer, sans coût d\'indice ; prévient quand épuisé. Recommencer vide le plateau.',
+    ],
+    de: [
+      'N-Damen: Platziere N Damen auf einem N×N-Brett, sodass keine zwei in derselben Zeile, Spalte oder Diagonale stehen. Tippe auf ein leeres Feld, um eine Dame zu setzen, auf eine gesetzte Dame, um sie zu entfernen. Gewonnen, wenn N nicht angreifende Damen platziert sind.',
+      'Wenn ein Feld von einer gesetzten Dame angegriffen wird, wird der Konflikt angezeigt und kein Zug gemacht. Schwierigkeit: Einfach 4×4 (2 Lösungen), 5 Hinweise; Normal 6×6 (4 Lösungen), 2 Hinweise; Schwer 8×8 (92 Lösungen), 1 Hinweis. Punktzahl = Quadrat der gesetzten Damen (voll: 16/36/64).',
+      'Hinweis: Behandelt gesetzte Damen als fest, findet per zeilenweisem Backtracking eine Lösung für alle N Zeilen: zeigt die Spalte für die kleinste leere Zeile und markiert das Feld (kein Konflikt, vervollständigbar). Wenn keine Lösung existiert, wird empfohlen, Damen zu entfernen, ohne Hinweis zu verbrauchen; wenn Hinweise aufgebraucht sind, wird es gemeldet. „Neu starten“ leert das Brett.',
+    ],
+    pt: [
+      'N Rainhas: Coloque N rainhas em um tabuleiro N×N, de modo que nenhuma duas estejam na mesma linha, coluna ou diagonal. Toque em um espaço vazio para colocar uma rainha, toque em uma rainha colocada para removê-la. Vença ao colocar N rainhas que não se atacam.',
+      'Se a posição tocada for atacada por uma rainha já colocada, mostra com qual rainha há conflito e não coloca. Dificuldade: Fácil 4×4 (2 soluções), 5 dicas; Normal 6×6 (4 soluções), 2 dicas; Difícil 8×8 (92 soluções), 1 dica. Pontuação = quadrado do nº de rainhas (cheio: 16/36/64).',
+      'Dica: Trata as rainhas colocadas como fixas, usa backtracking linha por linha para achar solução que preencha todas as N linhas: indica a coluna para a menor linha vazia e destaca a célula (sem conflito e completável). Se a posição atual não tem solução, sugere remover algumas, sem gastar dica; quando as dicas acabam, avisa. "Reiniciar" limpa o tabuleiro.',
+    ],
+    it: [
+      'N Regine: Posiziona N regine su una scacchiera N×N, senza che due siano nella stessa riga, colonna o diagonale. Tocca una casella vuota per mettere una regina, tocca una regina per rimuoverla. Vinci quando hai piazzato N regine che non si attaccano.',
+      'Se la casella toccata è attaccata da una regina già piazzata, mostra con quale regina c\'è conflitto e non posiziona. Difficoltà: Facile 4×4 (2 soluzioni), 5 suggerimenti; Normale 6×6 (4 soluzioni), 2 suggerimenti; Difficile 8×8 (92 soluzioni), 1 suggerimento. Punteggio = quadrato del numero di regine (pieno: 16/36/64).',
+      'Suggerimento: Tratta le regine piazzate come fisse, usa backtracking riga per riga per trovare una soluzione che riempia tutte le N righe: indica la colonna per la riga vuota più piccola e evidenzia la cella (senza conflitto e completabile). Se la disposizione attuale non ha soluzione, consiglia di rimuovere alcune, senza consumare suggerimenti; quando finiscono, avvisa. "Ricomincia" svuota la scacchiera.',
+    ],
+    ar: [
+      'إن كوينز: ضع إن ملكات على رقعة إن×إن بحيث لا توجد ملكتان في نفس الصف أو العمود أو القطر. اضغط على خانة فارغة لوضع ملكة، وعلى ملكة موضوعة لإزالتها. اربح عند وضع إن ملكات لا تهاجم بعضها.',
+      'إذا كانت الخانة المضغوطة مهددة من ملكة موضوعة، يُظهر أي ملكة تتعارض معها ولا يضع. الصعوبة: سهل 4×4 (حلّان)، 5 تلميحات؛ عادي 6×6 (4 حلول)، تلميحان؛ صعب 8×8 (92 حلًا)، تلميح واحد. النقاط = مربع عدد الملكات (كامل: 16/36/64).',
+      'التلميح: يعامل الملكات الموضوعة كشروط ثابتة، ويستخدم تراجعًا صفًا بصف لإيجاد حل يملأ كل الصفوف: يخبرك بالعمود لأصغر صف فارغ ويبرز الخانة (بدون تعارض وقابل للإكمال). إذا كان الوضع الحالي بلا حل، يقترح إزالة بعض الملكات دون خصم تلميح؛ وعند نفاد التلميحات يُخبر. "إعادة" تفرغ الرقعة.',
+    ],
+    tr: [
+      'N Vezir: N×N tahtaya N vezir yerleştirin; hiçbiri aynı satır, sütun veya çaprazda olmasın. Boş kareye dokunun vezir koyun, vezire dokunun alın; N saldırmayan vezir yerleştirince kazanırsınız.',
+      'Saldırı altındaki bir kareye dokunursanız, hangi vezirle çakıştığı gösterilir ve taş konmaz. Zorluk: Kolay 4×4 (2 çözüm), 5 ipucu; Orta 6×6 (4 çözüm), 2 ipucu; Zor 8×8 (92 çözüm), 1 ipucu. Puan = konan vezir sayısının karesi (tam tahta 16/36/64).',
+      'İpucu, mevcut vezirleri sabit kabul edip satır satır geri izleme ile tüm N satırı dolduracak çözümü bulur: en küçük boş satıra veziri hangi sütuna koyacağınızı söyler ve o kareyi vurgular (mevcut vezirlerle çakışmaz ve sonrası tamamlanır). Çözüm yoksa birkaç veziri almanızı önerir, ipucu harcamaz; ipucu bitince bildirir. \'Yeniden Başlat\' tahtayı temizler.',
+    ],
+    nl: [
+      'N-koninginnen: Plaats N koninginnen op een N×N bord, zodat ze niet in dezelfde rij, kolom of diagonaal staan. Tik op een leeg veld om te plaatsen, tik op een geplaatste om te verwijderen; plaats N niet-aanvallende koninginnen om te winnen.',
+      'Als je op een veld tikt dat wordt aangevallen, wordt getoond met welke koningin het botst en wordt er niet geplaatst. Moeilijkheid: Makkelijk 4×4 (2 oplossingen), 5 hints; Normaal 6×6 (4 oplossingen), 2 hints; Moeilijk 8×8 (92 oplossingen), 1 hint. Score = kwadraat van geplaatste koninginnen (vol bord 16/36/64).',
+      'Hint behandelt geplaatste koninginnen als vast en gebruikt backtracking per rij om een oplossing te vinden die alle N rijen vult: vertelt in welke kolom de koningin in de kleinste lege rij moet, en markeert dat veld (geen conflict en vult later alles). Als de huidige opstelling onoplosbaar is, adviseert het een paar te verwijderen, zonder hint te kosten; als hints op zijn, wordt dat gemeld. \'Opnieuw\' wist het bord.',
+    ],
+    pl: [
+      'N hetmanów: Umieść N hetmanów na szachownicy N×N, tak aby nie były w tym samym wierszu, kolumnie ani na tej samej przekątnej. Kliknij puste pole, aby postawić, kliknij na hetmana, aby go usunąć; umieść N nieatakujących się hetmanów, aby wygrać.',
+      'Jeśli klikniesz pole atakowane przez hetmana, pokaże się, z którym hetmanem jest konflikt, i nie postawi figury. Poziom: Łatwy 4×4 (2 rozwiązania), 5 podpowiedzi; Średni 6×6 (4 rozwiązania), 2 podpowiedzi; Trudny 8×8 (92 rozwiązania), 1 podpowiedź. Wynik = kwadrat liczby postawionych hetmanów (pełna plansza 16/36/64).',
+      'Podpowiedź traktuje postawione hetmany jako stałe i używa backtrackingu wiersz po wierszu, aby znaleźć rozwiązanie uzupełniające wszystkie N wierszy: mówi, w której kolumnie postawić hetmana w najmniejszym pustym wierszu, i podświetla to pole (bez konfliktu i z możliwością uzupełnienia). Jeśli obecny układ jest niemożliwy, sugeruje usunięcie kilku, bez kosztu podpowiedzi; gdy podpowiedzi się skończą, informuje. \'Nowa gra\' czyści planszę.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

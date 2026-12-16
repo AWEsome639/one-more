@@ -321,6 +321,7 @@ import { GLemon } from '../games/GLemon';
 import { GWhac } from '../games/GWhac';
 import { GSlingshot } from '../games/GSlingshot';
 import { GKnight } from '../games/GKnight';
+import { GNQueens } from '../games/GNQueens';
 import { GPercentagePeak } from '../games/GPercentagePeak';
 import { GPercentageShopping } from '../games/GPercentageShopping';
 import { GPeripheralFocus } from '../games/GPeripheralFocus';
@@ -3034,6 +3035,8 @@ struct GameHost {
             } else {
               GPatternSequenceDraw({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'n_queens') {
+            GNQueens({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'knight') {
             GKnight({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'slingshot') {
