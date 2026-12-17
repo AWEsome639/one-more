@@ -208,7 +208,7 @@ export struct GPig {
       this.msg = TG4('提示：建议收手，把本回合的 {0} 分落袋为安。再掷一次有 1/6 的概率掷出 1，整回合分归零；当前你 {1} 分、电脑 {2} 分。', this.turnTotal, this.pScore, this.aScore);
     } else {
       const need: number = 20 - this.turnTotal;
-      this.msg = TG4('提示：建议再掷一次（本回合已 {0} 分，距收手线 20 分还差 {1} 分）。掷出 2–6 平均加 3.33 分，但 1/6 概率爆掉；当前你 {2} 分、电脑 {3} 分。', this.turnTotal, need, this.pScore, this.aScore);
+      this.msg = TG4('提示：建议再掷一次（本回合已 {0} 分，距收手线 20 分还差 {1} 分）。每次掷骰的期望点数增益为 (2+3+4+5+6)/6 = 3.33 分（掷出 1 时该次增益为 0，未计爆骰损失的回合分；若不爆骰，2–6 的条件均值为 4 分），另有 1/6 概率掷出 1 而丢掉本回合已攒的分；当前你 {2} 分、电脑 {3} 分。', this.turnTotal, need, this.pScore, this.aScore);
     }
     this.tickN += 1;
     console.info('PIG_HINT action=' + action + ' turn=' + String(this.turnTotal) + ' p=' + String(this.pScore) + ' a=' + String(this.aScore) + ' hintsLeft=' + String(this.hintsLeft));
@@ -372,7 +372,7 @@ export struct GPig {
       }
       .width('100%')
 
-      Text(TG('规则：一颗骰子，目标 100 分。轮到你时选「掷骰子」或「收手」：2–6 累加到本回合得分（可继续掷或收手）；1 使本回合分清零并轮到电脑；收手把本回合分永久加进总分。先到 100 分者胜，无和棋。电脑收手线：简单 10（提示 3）、普通 15（提示 2）、困难 20（提示 1）。提示按 20 分线建议掷/收（爆骰 1/6、平均收益 3.33）。胜 100 分，负 20 分。'))
+      Text(TG('规则：一颗骰子，目标 100 分。轮到你时选「掷骰子」或「收手」：2–6 累加到本回合得分（可继续掷或收手）；1 使本回合分清零并轮到电脑；收手把本回合分永久加进总分。先到 100 分者胜，无和棋。电脑收手线：简单 10（提示 3）、普通 15（提示 2）、困难 20（提示 1）。提示按 20 分线建议掷/收：每次掷骰的期望点数增益为 3.33 分（掷出 1 时该次增益为 0，未计爆骰损失的回合分），但 1/6 概率爆骰并丢掉本回合已攒的分。胜 100 分，负 20 分。'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(24)
     }
     .width('100%')
