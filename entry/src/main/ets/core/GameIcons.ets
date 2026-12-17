@@ -428,6 +428,7 @@ export class GameIcons {
       case 'knights_knaves': return $r('app.media.gico_knights_knaves');
       case 'wythoff': return $r('app.media.gico_wythoff');
       case 'euclid': return $r('app.media.gico_euclid');
+      case 'goofspiel': return $r('app.media.gico_goofspiel');
       default: return undefined;
     }
   }
