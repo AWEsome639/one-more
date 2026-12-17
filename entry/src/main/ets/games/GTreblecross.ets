@@ -395,10 +395,11 @@ export struct GTreblecross {
       Row({ space: 2 }) {
         ForEach(this.cellIndices(), (i: number) => {
           Button(this.isX(i) ? 'X' : String(i + 1))
-            .fontSize(this.isX(i) ? 17 : 11).fontWeight(FontWeight.Bold)
-            .fontColor(this.isX(i) ? '#FFFFFF' : this.theme.inkSoft)
+            .fontSize(this.isX(i) ? 18 : 13).fontWeight(FontWeight.Bold)
+            .fontColor(this.isX(i) ? '#FFFFFF' : this.theme.ink)
             .backgroundColor(this.isX(i) ? Palette.violet : this.theme.surfaceAlt)
-            .width('7.4%').height(40).borderRadius(9).padding({ left: 0, right: 0 })
+            .border({ width: this.isX(i) ? 0 : 1.3, color: Palette.violet })
+            .width('7.5%').height(44).borderRadius(10).padding({ left: 0, right: 0 })
             .enabled(!this.over && this.turn === 0 && !this.isX(i))
             .onClick(() => { this.onPlayerPick(i); })
         }, (i: number) => 'tc' + String(i) + '_' + String(this.boardMask) + '_' + String(this.turn) + '_' + String(this.over) + '_' + String(this.tickN))
@@ -423,7 +424,7 @@ export struct GTreblecross {
       .width('100%')
 
       Text(TG('规则：12 格排成一行，轮流在空格落 X。谁先让横向连续三格都是 X，谁就立即获胜；12 格填满前必然出现三连，所以没有和棋。困难电脑与提示用全部 4096 个状态的精确 W/L/D 逆推（N=12 开局是后手必胜位）：困难会最快取胜、最慢落败；普通档会立即取胜，并尽量不把下一步连三的机会送给对手；简单档随机落子。获胜得 100 分，负或和得 20 分。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(10)
+        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(22)
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm })
