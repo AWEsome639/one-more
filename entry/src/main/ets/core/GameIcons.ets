@@ -430,6 +430,7 @@ export class GameIcons {
       case 'euclid': return $r('app.media.gico_euclid');
       case 'goofspiel': return $r('app.media.gico_goofspiel');
       case 'hearts': return $r('app.media.gico_hearts');
+      case 'shut_the_box': return $r('app.media.gico_shut_the_box');
       default: return undefined;
     }
   }
