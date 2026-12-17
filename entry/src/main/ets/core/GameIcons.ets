@@ -433,6 +433,7 @@ export class GameIcons {
       case 'kayles': return $r('app.media.gico_kayles');
       case 'chopsticks': return $r('app.media.gico_chopsticks');
       case 'treblecross': return $r('app.media.gico_treblecross');
+      case 'grundy': return $r('app.media.gico_grundy');
       default: return undefined;
     }
   }

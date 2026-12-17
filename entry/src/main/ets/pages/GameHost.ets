@@ -238,6 +238,7 @@ import { GHearts } from '../games/GHearts';
 import { GKayles } from '../games/GKayles';
 import { GChopsticks } from '../games/GChopsticks';
 import { GTreblecross } from '../games/GTreblecross';
+import { GGrundy } from '../games/GGrundy';
 import { GLockPattern } from '../games/GLockPattern';
 import { GLogicalSyllogisms } from '../games/GLogicalSyllogisms';
 import { GMagicSquares } from '../games/GMagicSquares';
@@ -3046,6 +3047,8 @@ struct GameHost {
             }
           } else if (this.gameId === 'chopsticks') {
             GChopsticks({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+          } else if (this.gameId === 'grundy') {
+            GGrundy({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'treblecross') {
             GTreblecross({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'kayles') {
