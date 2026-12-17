@@ -234,6 +234,7 @@ import { GLetterGridSwapper } from '../games/GLetterGridSwapper';
 import { GLifeGame } from '../games/GLifeGame';
 import { GLighthouses } from '../games/GLighthouses';
 import { GLightsOut } from '../games/GLightsOut';
+import { GHearts } from '../games/GHearts';
 import { GLockPattern } from '../games/GLockPattern';
 import { GLogicalSyllogisms } from '../games/GLogicalSyllogisms';
 import { GMagicSquares } from '../games/GMagicSquares';
@@ -3040,6 +3041,8 @@ struct GameHost {
             } else {
               GPatternSequenceDraw({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
             }
+          } else if (this.gameId === 'hearts') {
+            GHearts({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'goofspiel') {
             GGoofspiel({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'euclid') {
