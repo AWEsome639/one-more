@@ -4,7 +4,7 @@
 
 在第 20 道「名称标语」（每行 ≥12 语）与第 45 道「占位符一致」之上，锁定以下完整口径：
   1) GameHowTo：每个注册游戏都有 HowTo 块、无多余块；必须包含规定 12 语
-     zh/en/ko/es/fr/de/pt/it/ar/tr/nl/pl，且每个规定语种至少有 1 段非空文案。
+     zh/en/ko/es/fr/de/pt/it/ar/tr/nl/pl，且每个规定语种至少有 3 段非空文案（MIN_PARAS=3）。
   2) I18n.ts 的 GAME_NAME / GAME_TAGLINE：每个注册游戏都有行，且 15 个非中英语种
      ja/ko/fr/de/es/ru/ar/pt/it/tr/vi/id/hi/nl/pl 全部存在且非空（en 走 enName/enTagline，
      zh 走 registry name/tagline / 繁体 toTrad——这是工程的既定口径）。
@@ -32,6 +32,7 @@ HOWTO = os.path.join(ETS, 'core', 'GameHowTo.ets')
 
 REQ12 = ['zh', 'en', 'ko', 'es', 'fr', 'de', 'pt', 'it', 'ar', 'tr', 'nl', 'pl']
 EX15 = ['ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']
+MIN_PARAS = 3
 
 
 def parse_registry(text):
@@ -135,9 +136,9 @@ def validate(ids, meta, names, tags, howto, howto_raw_count, howto_unique):
             probs.append('%s: 缺 HowTo 块' % gid)
         else:
             counts = howto[gid]
-            miss = [lg for lg in REQ12 if counts.get(lg, 0) < 1]
+            miss = [lg for lg in REQ12 if counts.get(lg, 0) < MIN_PARAS]
             if miss:
-                probs.append('%s: HowTo 缺规定 12 语/空段: %s' % (gid, ','.join(miss)))
+                probs.append('%s: HowTo 缺规定 12 语或段数<%d: %s' % (gid, MIN_PARAS, ','.join(miss)))
         nm = names.get(gid)
         if nm is None:
             probs.append('%s: GAME_NAME 行缺失或无法解析' % gid)
@@ -162,7 +163,7 @@ def validate(ids, meta, names, tags, howto, howto_raw_count, howto_unique):
             probs.append('%s: GameHowTo 有块但不在 GameRegistry' % gid)
     stats = {
         'games': len(ids),
-        'howto12': sum(1 for gid in ids if gid in howto and all(howto[gid].get(lg, 0) >= 1 for lg in REQ12)),
+        'howto12min3': sum(1 for gid in ids if gid in howto and all(howto[gid].get(lg, 0) >= MIN_PARAS for lg in REQ12)),
         'name15': sum(1 for gid in ids if isinstance(names.get(gid), dict) and all(isinstance(names[gid].get(lg), str) and names[gid][lg].strip() for lg in EX15)),
         'tag15': sum(1 for gid in ids if isinstance(tags.get(gid), dict) and all(isinstance(tags[gid].get(lg), str) and tags[gid][lg].strip() for lg in EX15)),
         'enFields': sum(1 for gid in ids if isinstance(meta.get(gid, {}).get('enName'), str) and meta[gid]['enName'].strip() and isinstance(meta.get(gid, {}).get('enTagline'), str) and meta[gid]['enTagline'].strip()),
@@ -199,13 +200,14 @@ def selftest():
 
     cases = 0
     probs, stats = validate(*base())
-    if probs or stats['howto12'] != 2 or stats['name15'] != 2 or stats['tag15'] != 2 or stats['enFields'] != 2:
+    if probs or stats['howto12min3'] != 2 or stats['name15'] != 2 or stats['tag15'] != 2 or stats['enFields'] != 2:
         print('I18NCOV SELFTEST FAIL baseline', probs[:3], stats)
         return 1
     cases += 1
     neg = {
         'howto 缺 pl 规定语': lambda d: d[4]['a'].pop('pl'),
         'howto 规定语空段': lambda d: d[4]['b'].update({'en': 0}),
+        'howto 规定语仅 2 段': lambda d: d[4]['a'].update({'ja': 2, 'en': 2}),
         '缺 HowTo 块': lambda d: d[4].pop('b'),
         '多余 HowTo 块': lambda d: d[4].update({'zzz': d[4]['a']}),
         'name 缺 hi': lambda d: d[2]['a'].pop('hi'),
@@ -237,13 +239,13 @@ def main() -> int:
     ids, meta, names, tags, howto, raw_count, uniq = load()
     probs, stats = validate(ids, meta, names, tags, howto, raw_count, uniq)
     if probs:
-        print('I18NCOV FAIL problems=%d games=%d howto12=%d name15=%d tag15=%d enFields=%d' % (
-            len(probs), stats['games'], stats['howto12'], stats['name15'], stats['tag15'], stats['enFields']))
+        print('I18NCOV FAIL problems=%d games=%d howto12min3=%d name15=%d tag15=%d enFields=%d' % (
+            len(probs), stats['games'], stats['howto12min3'], stats['name15'], stats['tag15'], stats['enFields']))
         for p in probs[:25]:
             print('  - ' + p)
         return 1
-    print('I18NCOV PASS games=%d howto12=%d name15=%d tag15=%d enFields=%d' % (
-        stats['games'], stats['howto12'], stats['name15'], stats['tag15'], stats['enFields']))
+    print('I18NCOV PASS games=%d howto12min3=%d name15=%d tag15=%d enFields=%d' % (
+        stats['games'], stats['howto12min3'], stats['name15'], stats['tag15'], stats['enFields']))
     return 0
 
 

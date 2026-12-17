@@ -113,7 +113,7 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 | 界面文案语种 | **5324 条全 ≥16 语** |
 | 规则页语种 | **每款 ≥12 语**（427/427） |
 | 局域网棋类 | **53** 款 |
-| 文本门禁 | **46/46**（`tools/check_all.py`；含第 44 道「游戏查重」`check_game_dupes.py`、第 45 道「占位符一致」`check_i18n_placeholders.py`（占位符集合 + 每键 ≥17 语）、第 46 道「多语言覆盖」`check_i18n_coverage.py`（HowTo 规定 12 语齐全且非空 + GAME_NAME/GAME_TAGLINE extra15 全齐非空 + enName/enTagline 非空；`--selftest` 12 例），§1062/§1068/§1069/§1082） |
+| 文本门禁 | **46/46**（`tools/check_all.py`；含第 44 道「游戏查重」`check_game_dupes.py`、第 45 道「占位符一致」`check_i18n_placeholders.py`（占位符集合 + 每键 ≥17 语）、第 46 道「多语言覆盖」`check_i18n_coverage.py`（HowTo 规定 12 语齐全且**每语 ≥3 段非空** + GAME_NAME/GAME_TAGLINE extra15 全齐非空 + enName/enTagline 非空；`--selftest` 13 例），§1082/§1083），§1062/§1068/§1069/§1082） |
 | ArkTS 源码 | **471 个 `.ets` 文件** |
 | 源码体积 | ≈ 16.7 MB |
 | 调试安装包 | ≈ 110.2 MiB（RC484：115,536,236 B）|
