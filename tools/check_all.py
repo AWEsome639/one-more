@@ -60,6 +60,7 @@ GATES = [
     ('串接审计', ['tools/check_howto_strings.py']),
     ('游戏查重', ['tools/check_game_dupes.py']),
     ('占位符一致', ['tools/check_i18n_placeholders.py']),
+    ('多语言覆盖', ['tools/check_i18n_coverage.py']),
 ]
 
 
