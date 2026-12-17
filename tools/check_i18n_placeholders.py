@@ -87,10 +87,13 @@ def check(rows):
     mism = []
     langs = set()
     ph_keys = 0
+    thin = []
     for k, row in rows:
         kph = placeholders(k)
         if kph:
             ph_keys += 1
+        if len(row) < 17:
+            thin.append((k[:36], len(row)))
         for lang, val in row.items():
             langs.add(lang)
             if not isinstance(val, str):
@@ -99,7 +102,7 @@ def check(rows):
             lph = placeholders(val)
             if lph != kph:
                 mism.append((k, lang, sorted(kph), sorted(lph), val[:80]))
-    return mism, ph_keys, len(langs)
+    return mism, ph_keys, len(langs), thin
 
 
 def selftest():
@@ -112,7 +115,7 @@ def selftest():
     ]
     ok = True
     for key, row, expect_bad in cases:
-        mism, _, _ = check([(key, row)])
+        mism, _, _, _ = check([(key, row)])
         bad = len(mism) > 0
         if bad != expect_bad:
             ok = False
@@ -131,15 +134,17 @@ def main():
     if len(rows) < 1000:
         print('I18NPH FAIL keys=%d（解析结果过少，疑似 DICT 格式变化）errors=%d' % (len(rows), len(errors)))
         return 1
-    mism, ph_keys, n_langs = check(rows)
-    if errors or mism:
+    mism, ph_keys, n_langs, thin = check(rows)
+    if errors or mism or thin:
         for e in errors[:6]:
             print('PARSE', e)
         for k, lang, kph, lph, val in mism[:40]:
             print('MISMATCH key=%r lang=%s keyPH=%s valPH=%s val=%r' % (k[:44], lang, kph, lph, val))
-        print('I18NPH FAIL keys=%d placeholderKeys=%d mismatches=%d parseErrors=%d' % (len(rows), ph_keys, len(mism), len(errors)))
+        for k, n in thin[:20]:
+            print('THINROW key=%r langs=%d（应 ≥17：16 语 + zh-Hant）' % (k, n))
+        print('I18NPH FAIL keys=%d placeholderKeys=%d mismatches=%d parseErrors=%d thinRows=%d' % (len(rows), ph_keys, len(mism), len(errors), len(thin)))
         return 1
-    print('I18NPH PASS keys=%d placeholderKeys=%d mismatches=0 langs=%d parseErrors=0' % (len(rows), ph_keys, n_langs))
+    print('I18NPH PASS keys=%d placeholderKeys=%d mismatches=0 langs=%d parseErrors=0 thinRows=0' % (len(rows), ph_keys, n_langs))
     return 0
 
 
