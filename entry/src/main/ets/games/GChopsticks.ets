@@ -463,7 +463,12 @@ export struct GChopsticks {
         const hi: number = this.hardIndex(code);
         const ni: number = this.normalIndex(code);
         if (o === 1) {
-          if (ms.length === 0 || hi < 0 || hi >= ms.length || this.outcomeOf(ms[hi].next) !== -1) { globalOk = false; }
+          // W 基态：对手两只手都已死（0,0）。此时本局已结束；若自己两手都活且能分牌仍有合法走法，否则没有合法走法（hi=-1），不能按「普通 W 状态必有走法」要求。
+          if (ps2[j][0] === 0 && ps2[j][1] === 0) {
+            if (ms.length > 0) {
+              if (hi < 0 || hi >= ms.length || this.outcomeOf(ms[hi].next) !== -1) { globalOk = false; }
+            } else if (hi !== -1) { globalOk = false; }
+          } else if (ms.length === 0 || hi < 0 || hi >= ms.length || this.outcomeOf(ms[hi].next) !== -1) { globalOk = false; }
         } else if (o === -1) {
           if (ps2[i][0] === 0 && ps2[i][1] === 0) {
             if (ms.length !== 0 || hi !== -1) { globalOk = false; }
@@ -529,7 +534,7 @@ export struct GChopsticks {
       .width('100%')
 
       Row({ space: Space.md }) {
-        Text(TG('电脑')).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.inkSoft).width(48)
+        Text(TG('电脑')).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.inkSoft).width(84).textAlign(TextAlign.Center)
         Text(String(this.aiLow())).fontSize(30).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
           .fontColor(this.aiLow() > 0 ? '#3A2A00' : this.theme.inkFaint)
           .backgroundColor(this.aiLow() > 0 ? Palette.amber : this.theme.surfaceAlt)
@@ -544,7 +549,7 @@ export struct GChopsticks {
       Text('VS').fontSize(FontSize.micro).fontWeight(FontWeight.Bold).fontColor(this.theme.inkFaint)
 
       Row({ space: Space.md }) {
-        Text(TG('你')).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.inkSoft).width(48)
+        Text(TG('你')).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.inkSoft).width(84).textAlign(TextAlign.Center)
         Text(String(this.myLow())).fontSize(30).fontWeight(FontWeight.Bold).textAlign(TextAlign.Center)
           .fontColor(this.myLow() > 0 ? '#FFFFFF' : this.theme.inkFaint)
           .backgroundColor(this.myLow() > 0 ? Palette.violet : this.theme.surfaceAlt)
