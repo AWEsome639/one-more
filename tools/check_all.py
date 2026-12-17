@@ -58,6 +58,7 @@ GATES = [
     ('媒体卫生', ['tools/check_media_clean.py']),
     ('皮肤对比度', ['tools/check_skin_contrast.py']),
     ('串接审计', ['tools/check_howto_strings.py']),
+    ('游戏查重', ['tools/check_game_dupes.py']),
 ]
 
 

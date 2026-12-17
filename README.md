@@ -113,7 +113,7 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 | 界面文案语种 | **5324 条全 ≥16 语** |
 | 规则页语种 | **每款 ≥12 语**（424/424） |
 | 局域网棋类 | **53** 款 |
-| 文本门禁 | **43/43**（`tools/check_all.py`） |
+| 文本门禁 | **44/44**（`tools/check_all.py`；含第 44 道「游戏查重」`check_game_dupes.py`，§1062） |
 | ArkTS 源码 | **471 个 `.ets` 文件** |
 | 源码体积 | ≈ 16.7 MB |
 | 调试安装包 | ≈ 109.5 MiB（RC472：114,774,434 B）|
