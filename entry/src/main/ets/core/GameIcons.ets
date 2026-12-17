@@ -434,6 +434,7 @@ export class GameIcons {
       case 'chopsticks': return $r('app.media.gico_chopsticks');
       case 'treblecross': return $r('app.media.gico_treblecross');
       case 'grundy': return $r('app.media.gico_grundy');
+      case 'pig': return $r('app.media.gico_pig');
       default: return undefined;
     }
   }
