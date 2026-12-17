@@ -2690,7 +2690,13 @@ export const HOW_TO: Record<string, HowTo> = {
       '١٦ ورقة في شبكة ٤×٤ (لكل من اللونين أرقام ١~٤، ورقتان من كل رقم)؛ اضغط على ورقتين متطابقتين لتقرنهما',
       'لا تختفي الورقتان إلا إذا وصلهما مسار بانحناءين على الأكثر، ويمرّ على الفراغات فقط',
       'أزل كل الأوراق لتجتاز؛ وإذا تكرر الخلط ولم يبقَ حل فشلت'
-    ]},
+    ],
+    tr: [
+      '4×4 ızgarada on altı taş (iki takımın 1–4\'ü, her birinden iki tane); eşleştirmek için iki eşleşen taşa dokunun',
+      'Yalnızca en fazla iki dönüşle, boş karelerin üzerinden geçen bir yol onları bağlarsa temizlenirler',
+      'Kazanmak için her taşı temizleyin; yeniden karıştırmalar sizi sıkıştırırsa, kaybedersiniz',
+    ],
+  },
   'mancala': {
     zh: [
       '轮到你时选一个自己的坑，把里面的石子一颗颗撒进后面的坑（跳过对手的库）',
@@ -3843,7 +3849,13 @@ export const HOW_TO: Record<string, HowTo> = {
       'الحصان يقفز، الفيل يتحرك قطريًا مربعين، المدفع يأكل فوق قطعة، والجندي يعبر النهر ثم يتحرك جانبيًا',
       'لا يمكن للجنرالين أن يتقابلا على عمود خالٍ',
       'يجب رد الكش؛ الكش مات أو الجمود خسارة'
-    ]
+    ],
+    tr: [
+      'Kırmızı ile oynarsınız ve ilk hamleyi yaparsınız: bir taşa, sonra mavi bir noktaya dokunun',
+      'At zıplar, fil 2 çapraz uçar, top bir taşın üzerinden atlayarak yakalar; piyonlar nehri geçtikten sonra yana adım atabilir',
+      'İki general aynı açık sütunda asla karşı karşıya gelemez',
+      'Şaha karşı savunma yapmalısınız; mat veya çıkmaz kaybettirir',
+    ],
   },
   'shogi': {
     zh: [
@@ -4111,6 +4123,16 @@ export const HOW_TO: Record<string, HowTo> = {
     ru: ['В наборе «двойная шестёрка» 28 костяшек; каждый игрок берёт по 7, а 14 остаются в «кладбище»; начинает Уорм', 'Костяшка должна совпадать с открытым концом и переворачивает этот конец на свою вторую половину; если не можешь совпасть — бери одну; если всё ещё нет хода — пропускай', 'Опустошение руки приносит победу; если оба заблокированы, побеждает тот, у кого меньше очков; победитель получает очки, оставшиеся в руке проигравшего'],
     it: ['Un set doppio-sei ha 28 tessere; ogni giocatore ne pesca 7 e 14 restano nel cimitero; Warm gioca per primo', 'Una tessera deve corrispondere a un\'estremità aperta e gira quell\'estremità sull\'altra metà; se non puoi abbinare, pescane una; se sei ancora bloccato, passa', 'Svuotare la mano vince; se entrambi sono bloccati, vince chi ha meno punti; il vincitore segna i punti rimasti nella mano del perdente'],
     tr: ['Altı-çift set 28 taş içerir; her oyuncu 7 çeker ve 14\'ü mezarlıkta kalır; Warm başlar', 'Bir taş açık bir uçla eşleşmeli ve o ucu diğer yarısına çevirir; eşleştiremezsen bir tane çek; hâlâ takılıysan pas geç', 'Elin boşalması kazandırır; ikisi de bloke olursa daha az pip kazanır; kazanan, kaybedenin elinde kalan pipsleri alır'],
+    nl: [
+      'Een dubbel-zes set heeft 28 stenen; elke speler trekt 7 en 14 blijven in de voorraad; Warm begint',
+      'Een steen moet matchen met een open uiteinde en draait dat uiteinde naar de andere helft; als je niet kunt matchen, trek er één; als je nog steeds vastzit, pas',
+      'Je hand leegmaken wint; als beide geblokkeerd zijn, wint de minste ogen; de winnaar scoort de ogen die in de hand van de verliezer achterblijven',
+    ],
+    pl: [
+      'Zestaw podwójnej szóstki ma 28 kamieni; każdy gracz dobiera 7, a 14 zostaje w stosie; ciepły kolor zaczyna',
+      'Kamień musi pasować do otwartego końca i odwraca ten koniec na swoją drugą połowę; jeśli nie możesz dołożyć, dobierz jeden; jeśli nadal nie możesz, opuść kolejkę',
+      'Opróżnienie ręki wygrywa; jeśli obaj są zablokowani, wygrywa mniejsza liczba oczek; zwycięzca zdobywa punkty równe sumie oczek w ręce przegranego',
+    ],
   },
   'video_poker': {
     zh: [
@@ -4182,6 +4204,21 @@ export const HOW_TO: Record<string, HowTo> = {
     hi: ['त्रिकोणीय बोर्ड, प्रत्येक भुजा पर 9 खाने (कुल 45 बिंदु); दोनों पक्ष बारी-बारी से खाली बिंदुओं पर मोहरे रखते हैं', 'अपने रंग के मोहरों को एक इकाई के रूप में जोड़ें, और साथ ही बाएँ, दाएँ और नीचे की तीनों भुजाओं को स्पर्श करें तो जीत मिलती है', 'Y में सैद्धांतिक रूप से ड्रॉ नहीं होता; यदि बोर्ड भर जाने पर भी तीन भुजाओं का संपर्क न बने, तो ड्रॉ घोषित किया जाता है'],
     ja: ['三角形の盤で、各辺に9つの点がある（全部で45点）；空いている点に交互に石を置く', '自分の石を一つのグループにまとめ、左辺・右辺・底辺のすべてに同時に接するようにすれば勝利', 'Yには理論上の引き分けがない；盤が埋まっても三辺に接するグループができなければ引き分けとなる'],
     ar: ['لوحة مثلثة الشكل بتسع نقاط على كل ضلع (٤٥ نقطة إجمالاً)؛ يتناوب اللاعبان على وضع الأحجار في النقاط الفارغة', 'اربط أحجارك في مجموعة واحدة تلامس الجوانب اليسرى واليمنى والسفلية في نفس الوقت للفوز', 'لعبة Y لا تحتوي على تعادلات نظرية؛ إذا امتلأت اللوحة دون وجود مجموعة تلامس الجوانب الثلاثة، فهي تعادل'],
+    nl: [
+      'Een driehoekig bord met negen punten per zijde (45 in totaal); om de beurt plaatsen op lege punten',
+      'Verbind je stenen tot één groep die tegelijkertijd de linker-, rechter- en onderkant raakt om te winnen',
+      'Y heeft theoretisch geen remises; als het bord vol raakt zonder een driezijdige groep, is het een remise',
+    ],
+    pl: [
+      'Trójkątna plansza z dziewięcioma punktami na każdym boku (45 w sumie); gracze na zmianę stawiają kamienie na pustych punktach',
+      'Połącz swoje kamienie w jedną grupę, która dotyka jednocześnie lewej, prawej i dolnej krawędzi, aby wygrać',
+      'Y teoretycznie nie ma remisów; jeśli plansza się zapełni bez grupy dotykającej trzech boków, jest remis',
+    ],
+    tr: [
+      'Üçgen bir tahta, her kenarda dokuz nokta (toplam 45); sırayla boş noktalara taş koyun',
+      'Taşlarınızı sol, sağ ve alt kenarlara aynı anda değen tek bir grup halinde birleştirerek kazanın',
+      'Y\'de teorik olarak beraberlik yoktur; tahta üç kenar grubu olmadan dolarsa berabere sayılır',
+    ],
   },
   'alquerque': {
     zh: [
@@ -4204,6 +4241,16 @@ export const HOW_TO: Record<string, HowTo> = {
     ru: ['Игровое поле 5×5 из 25 точек, каждая связана с восемью соседями; по десять фишек с каждой стороны', 'Ход по линии на соседнюю пустую точку; перепрыгивание через соседнюю вражескую фишку на пустую точку за ней для её взятия', 'Взятия обязательны; захватите или заблокируйте все вражеские фишки для победы; сорок тихих ходов — ничья'],
     ar: ['لوحة 5×5 من 25 نقطة، كل نقطة مرتبطة بجيرانها الثمانية؛ عشر قطع لكل جانب', 'تحرّك على طول خط إلى نقطة فارغة مجاورة؛ اقفز فوق عدو مجاور إلى النقطة الفارغة خلفه لالتقاطه', 'الالتقاط إجباري؛ التقط أو احجب جميع قطع العدو للفوز؛ أربعون نقلة هادئة تعني التعادل'],
     tr: ['25 noktadan oluşan 5×5 bir tahta, her nokta sekiz komşusuna bağlı; her tarafta on taş', 'Bir çizgi boyunca bitişik boş bir noktaya hareket et; bitişikteki düşmanın üzerinden atlayıp arkasındaki boş noktaya inerek onu ele geçir', 'Ele geçirmeler zorunludur; tüm düşman taşlarını ele geçir veya bloke et; kırk sessiz hamle berabere'],
+    nl: [
+      'Een 5×5 bord met 25 punten, elk verbonden met zijn acht buren; tien stenen per kant',
+      'Verplaats langs een lijn naar een aangrenzend leeg punt; spring over een aangrenzende vijand naar het lege punt erachter om hem te veroveren',
+      'Slaan is verplicht; verover of blokkeer alle vijandelijke stenen om te winnen; veertig rustige zetten is een remise',
+    ],
+    pl: [
+      'Plansza 5×5 z 25 punktami, każdy połączony z ośmioma sąsiadami; po dziesięć pionków na stronę',
+      'Przesuń pionek wzdłuż linii na sąsiedni pusty punkt; przeskocz przez sąsiedniego wroga na pusty punkt za nim, aby go zbić',
+      'Bicia są obowiązkowe; zbij lub zablokuj wszystkie pionki przeciwnika, aby wygrać; czterdzieści spokojnych ruchów to remis',
+    ],
   },
   'oware': {
     zh: [
@@ -4251,6 +4298,21 @@ export const HOW_TO: Record<string, HowTo> = {
     pl: ['5×5 plansza, każda strona ma 2 robotników; na początku na zmianę umieszczają robotników', 'Każda tura: wybierz jednego robotnika, przesuń go o jedno pole (8 kierunków, maksymalnie 1 poziom w górę, nie można wejść na kopułę), a następnie zbuduj jeden poziom na sąsiednim polu', 'Każdy robotnik, który wejdzie na poziom 3, wygrywa; jeśli w swojej turze nie ma legalnego ruchu ani budowy, przegrywa'],
     nl: ['5×5 bord, beide partijen hebben 2 arbeiders; aan het begin worden de arbeiders om de beurt geplaatst', 'Elke beurt: kies een arbeider en zet één stap (acht richtingen, maximaal 1 niveau omhoog, niet naar een koepel), en bouw daarna één niveau op een aangrenzend veld', 'Een arbeider die niveau 3 bereikt wint; als je in je eigen beurt geen geldige zet/bouw hebt, verlies je'],
     ja: ['5×5の盤面。各サイドに2人のビルダーが置かれ、開始時には交互に配置される', '各ターン：1人のビルダーを1マス移動させる（8方向、最大1段階上昇、ドームには進入不可）、その後、隣接するセルに1段階建設する', 'レベル3に到達したビルダーが勝利する。合法的な移動または建設ができないプレイヤーは敗北する'],
+    tr: [
+      '5×5 bir tahta; her iki tarafın da iki işçisi vardır, başlangıçta dönüşümlü olarak yerleştirilir',
+      'Her turda: bir işçiyi bir adım hareket ettirin (sekiz yön, en fazla bir seviye yukarı, asla bir kubbeye giremez), ardından bitişik bir hücreye bir seviye inşa edin',
+      '3. seviyeye ulaşan bir işçi kazanır; yasal hamlesi veya inşası olmayan oyuncu kaybeder',
+    ],
+    fr: [
+      'Plateau de 5×5 ; chaque camp dispose de deux ouvriers, placés en alternance au début.',
+      'À chaque tour : déplacez un ouvrier d\'une case (huit directions, montée d\'au plus un niveau, jamais dans un dôme), puis construisez un niveau sur une case adjacente.',
+      'Un ouvrier qui atteint le niveau 3 gagne ; un joueur sans déplacement ou construction légale perd.',
+    ],
+    pt: [
+      'Tabuleiro 5×5; cada lado tem dois construtores, colocados alternadamente no início',
+      'Cada turno: mova um construtor um passo (oito direções, suba no máximo um nível, nunca entre em uma cúpula), depois construa um nível em uma célula adjacente',
+      'Um construtor que atinge o nível 3 vence; um jogador sem movimento ou construção legal perde',
+    ],
   },
   'yavalath': {
     zh: [
@@ -4296,6 +4358,11 @@ export const HOW_TO: Record<string, HowTo> = {
     hi: ['10×10 समुद्री नक्शा; दोनों पक्षों के पास 5 जहाज़: 5 / 4 / 3 / 3 / 2 कोशिकाएँ, क्षैतिज या ऊर्ध्वाधर रखे जाते हैं, एक-दूसरे को ओवरलैप नहीं करते', 'बारी-बारी से एक कोशिका पर निशाना लगाएँ; जहाज़ की कोशिका पर लाल क्रॉस लगाएँ, चूकने पर बिंदु लगाएँ; पहली चाल खिलाड़ी की होती है', 'दुश्मन के सभी 17 जहाज़ कोशिकाओं को खत्म करो तो जीत; अगर दुश्मन तुम्हारे सभी जहाज़ कोशिकाओं को खत्म कर दे तो हार'],
     pl: ['10×10 mapa morza; każda strona ma 5 okrętów: 5 / 4 / 3 / 3 / 2 pola, ustawiane poziomo lub pionowo, bez nakładania się', 'Strzelanie na zmianę w jedno pole; trafienie w pole okrętu oznacza się czerwonym krzyżykiem, pudło kropką; pierwszy strzela gracz', 'Zatopienie wszystkich 17 pól okrętów przeciwnika oznacza zwycięstwo; jeśli przeciwnik zatopi twoje pola, przegrywasz'],
     nl: ['10×10 zeekaart; beide partijen hebben 5 schepen: 5 / 4 / 3 / 3 / 2 vakjes, horizontaal of verticaal geplaatst, zonder overlapping', 'Om de beurt op één vakje vuren; een treffer op een scheepsdeel wordt met een rood kruis gemarkeerd, een misser met een stip; de speler begint', 'Wie alle 17 scheepsvakjes van de tegenstander heeft geraakt, wint; als de tegenstander al jouw scheepsvakjes raakt, verlies je'],
+    tr: [
+      '10×10 bir deniz haritası; her iki tarafın da 5/4/3/3/2 hücreli beş gemisi vardır, yatay veya dikey yerleştirilir',
+      'Oyuncular sırayla bir hücreye ateş eder; gemi hücreleri çarpı ile, isabet alamayanlar nokta ile işaretlenir; siz ilk ateş edersiniz',
+      'Düşmanın 17 gemi hücresinin tamamını batırarak kazanın; kendi gemi hücrelerinizin tamamını kaybetmek oyunu kaybettirir',
+    ],
   },
   'hex': {
     zh: [
@@ -4342,6 +4409,16 @@ export const HOW_TO: Record<string, HowTo> = {
     nl: ['3×3 bord, beide partijen 3 stenen; eerst alle 3 in lege vakjes plaatsen', 'Na het plaatsen om de beurt verplaatsen: tik je eigen steen aan, daarna een aangrenzend leeg vakje (boven, onder, links, rechts; niet diagonaal)', 'Wie als eerste 3 stenen op een rij/kolom/diagonaal heeft, wint; als er geen zet meer mogelijk is en er geen rij is, is het gelijkspel'],
     pl: ['3×3 plansza, każda strona ma 3 pionki; najpierw w pustych polach ustawia się wszystkie 3', 'Po ustawieniu gracze na zmianę przesuwają pionki: kliknij swój pionek, potem kliknij sąsiednie puste pole (góra/dół/lewo/prawo, nie po skosie)', 'Wygrywa ten, kto pierwszy ustawi 3 pionki w rzędzie, kolumnie lub po skosie; jeśli nie ma możliwego ruchu i nie ma linii, remis'],
     ja: ['3×3の盤面。各プレイヤーは3つの駒を持ち、最初に全員が空きマスに3つすべてを置く', 'その後、プレイヤーは交代で駒を動かす：自分の駒をタップし、次に隣接する空きマス（斜めは不可）をタップする', '3つ並べば勝利。動かせず、かつラインができていない場合、引き分けとなる'],
+    pt: [
+      'Tabuleiro 3×3; cada lado tem três peças e primeiro coloca todas as três em células vazias',
+      'Depois os jogadores se revezam movendo: toque na sua peça, depois em uma célula vazia adjacente (sem diagonais)',
+      'Três em linha vence; se um jogador não puder mover e não houver linha, o jogo é empate',
+    ],
+    it: [
+      'Tabellone 3×3; ogni lato ha tre pezzi e per primo posiziona tutti e tre su celle vuote',
+      'Poi i giocatori si alternano muovendo: tocca il tuo pezzo, poi una cella vuota adiacente (niente diagonali)',
+      'Tre in fila vince; se un giocatore non può muovere e non esiste una linea, la partita è patta',
+    ],
   },
   'order_chaos': {
     zh: [
@@ -4364,6 +4441,11 @@ export const HOW_TO: Record<string, HowTo> = {
     nl: ['6×6 bord; beide spelers mogen bij elke zet een X of O plaatsen, symbool naar keuze', 'De Orde-speler moet een rij van vijf op rij zien te krijgen (horizontaal/verticaal/diagonaal, ongeacht X/O); de Chaos-speler moet dit voorkomen', 'Zodra er vijf op rij verschijnt, wint Orde onmiddellijk; als het bord vol is zonder vijf op rij, wint Chaos'],
     pl: ['6×6 plansza; każda ze stron w każdym ruchu może postawić X lub O, symbol do wyboru', 'Strona Porządku ma doprowadzić do pojawienia się na planszy dowolnej linii pięciu znaków (poziomo/pionowo/ukośnie, bez rozróżniania X/O); Strona Chaosu ma temu zapobiec', 'Gdy tylko pojawi się linia pięciu znaków, Porządek natychmiast wygrywa; jeśli plansza zostanie wypełniona bez takiej linii, wygrywa Chaos'],
     ja: ['6×6の盤；各ターンでどちらの側もXまたはOを置ける', 'オーダーは5連続（縦、横、斜め、どちらの記号でも）を作ろうとし、カオスはそれを防がなければならない', '5連続ができれば即座にオーダーの勝ち；盤が埋まっても5連続がなければカオスの勝ち'],
+    tr: [
+      '6×6 bir tahta; her turda her iki taraf da bir X veya bir O koyabilir',
+      'Düzen, herhangi bir beşli sıra (satır, sütun veya köşegen, her iki sembol) ister; Kaos bunu engellemelidir',
+      'Beşli sıra anında Düzen için kazançtır; beşli sıra olmadan dolu bir tahta Kaos için kazançtır',
+    ],
   },
   'sim': {
     zh: [
@@ -4386,6 +4468,16 @@ export const HOW_TO: Record<string, HowTo> = {
     it: ['6 punti disposti a esagono regolare, con un segmento tra ogni coppia di punti, per un totale di 15 segmenti', 'I due giocatori, a turno, colorano un segmento non ancora colorato con il proprio colore; chi per primo forma un triangolo del proprio colore, perde', 'Quando tutti i 15 segmenti sono colorati, è impossibile che non esista un triangolo monocromatico, quindi la partita ha sempre un vincitore, senza pareggi'],
     ar: ['ست نقاط مرتبة على شكل سداسي منتظم، وبين كل نقطتين يوجد ضلع، فيكون المجموع ١٥ ضلعًا', 'يتناوب اللاعبان على تلوين ضلع غير ملوّن بلون أحدهما؛ ومن يلوّن مثلثًا بلونه أولًا يخسر', 'عند اكتمال تلوين الأضلاع الخمسة عشر يستحيل ألا يوجد مثلث أحادي اللون، لذا تنتهي المباراة دائمًا بفوز أحد اللاعبين ولا يوجد تعادل'],
     tr: ['Altı nokta bir altıgen oluşturur; her nokta çifti birleştirilir, toplam 15 kenar', 'Oyuncular sırayla bir boş kenarı renklendirir; kendi renginde bir üçgen tamamlayan kaybeder', '15 kenarın tamamı renklendiğinde tek renkli bir üçgen kaçınılmazdır, bu yüzden her oyunun bir kazananı vardır'],
+    nl: [
+      '6 punten vormen een zeshoek; elk paar punten is verbonden, in totaal 15 lijnen',
+      'Spelers kleuren om de beurt één vrije lijn; wie een driehoek in zijn eigen kleur voltooit, verliest',
+      'Met alle 15 gekleurde lijnen is een monochromatische driehoek onvermijdelijk, dus elk spel heeft een winnaar',
+    ],
+    pl: [
+      'Sześć punktów tworzy sześciokąt; każda para punktów jest połączona, w sumie 15 krawędzi',
+      'Gracze na zmianę kolorują jedną wolną krawędź; ten, kto ukończy trójkąt w swoim kolorze, przegrywa',
+      'Po pokolorowaniu wszystkich 15 krawędzi jednokolorowy trójkąt jest nieunikniony, więc każda gra ma zwycięzcę',
+    ],
   },
   'quarto': {
     zh: ['4×4 棋盘、16 枚棋子；每枚由四个二元属性组成：浅/深色、圆/方形、矮/高、实心/空心', '每回合先把一枚未使用的棋子交给对手，对手必须把它放到空格；然后轮到对手选子给你', '任意一行、列或斜线 4 枚棋子共享任一属性（颜色、形状、高矮、空心）即获胜', '16 格放满仍无成线判和', 'AI：选子时尽量给对手「最少成线机会」的棋子，落子时先找能立刻成线的位置'],
@@ -4401,7 +4493,21 @@ export const HOW_TO: Record<string, HowTo> = {
     ru: ['Доска 4×4, 16 фигур; каждая сочетает четыре двоичных признака: светлая/тёмная, круглая/квадратная, низкая/высокая, сплошная/полая', 'Вы отдаёте сопернику неиспользованную фигуру, он ставит её на пустую клетку; затем он выбирает для вас', 'Четыре фигуры в ряду, столбце или диагонали с общим признаком побеждают', 'Если все 16 клеток заняты без линии — ничья', 'ИИ: отдаёт фигуру с наименьшим числом выигрышных ответов и ставит на готовую линию'],
     ar: ['لوحة 4×4 و16 قطعة؛ كل قطعة تجمع أربع صفات ثنائية: فاتح/غامق، دائري/مربع، قصير/طويل، مصمت/مجوف', 'تعطي الخصم قطعة غير مستخدمة فيضعها في خانة فارغة، ثم يختار لك', 'أربع قطع في صف أو عمود أو قطر تشترك في صفة واحدة تفوز', 'إذا امتلأت الخانات الـ16 دون خط فهي تعادل', 'الذكاء: يمنح القطعة الأقل فرصاً للخصم ويضع لإكمال خط'],
     ja: ['4×4 の盤と16枚の駒；各駒は4つの二値属性（明/暗・丸/四角・低/高・中実/中空）の組み合わせ', '自分の番で未使用の駒を相手に渡し、相手は空きマスに置く；次に相手があなたに駒を渡す', '行・列・斜めに4枚並び、いずれか1つの属性が共通なら勝利', '16マスが埋まっても線がなければ引き分け', 'AI：相手の勝ち手が最も少ない駒を渡し、置くときは即勝利を狙う'],
-    ko: ['4×4 보드와 16개 말; 각 말은 네 가지 이진 속성(밝음/어두움, 둥근/네모, 낮음/높음, 속참/속빔)의 조합', '자기 차례에 쓰지 않은 말을 상대에게 주면 상대가 빈칸에 놓고, 다음에 상대가 나에게 준다', '가로·세로·대각선에 4개가 나란히 있고 한 속성이 같으면 승리', '16칸이 다 차도 줄이 없으면 무승부', 'AI: 상대의 승리 응수가 가장 적은 말을 주고, 놓을 때는 즉시 승리를 노린다']
+    ko: ['4×4 보드와 16개 말; 각 말은 네 가지 이진 속성(밝음/어두움, 둥근/네모, 낮음/높음, 속참/속빔)의 조합', '자기 차례에 쓰지 않은 말을 상대에게 주면 상대가 빈칸에 놓고, 다음에 상대가 나에게 준다', '가로·세로·대각선에 4개가 나란히 있고 한 속성이 같으면 승리', '16칸이 다 차도 줄이 없으면 무승부', 'AI: 상대의 승리 응수가 가장 적은 말을 주고, 놓을 때는 즉시 승리를 노린다'],
+    pl: [
+      '4×4 plansza, 16 pionków; każdy łączy cztery binarne cechy: jasny/ciemny, okrągły/kwadratowy, niski/wysoki, pełny/pusty',
+      'W swojej turze podaj niewykorzystany pionek przeciwnikowi, który musi go umieścić na pustym polu; następnie wybiera pionek dla ciebie',
+      'Cztery pionki w rzędzie, kolumnie lub po przekątnej, które mają wspólną cechę (kolor, kształt, wysokość, pusty) wygrywają',
+      'Jeśli wszystkie 16 pól zostanie wypełnionych bez linii, jest remis',
+      'AI: daje przeciwnikowi pionek z najmniejszą liczbą zwycięskich odpowiedzi i stawia, aby ukończyć linię, gdy to możliwe',
+    ],
+    tr: [
+      '4×4 tahta, 16 taş; her biri dört ikili özelliği birleştirir: açık/koyu, yuvarlak/kare, kısa/uzun, dolu/oyuk',
+      'Sıranızda, kullanılmamış bir taşı rakibe verin; rakip onu boş bir kareye koymak zorundadır; sonra size bir taş seçer',
+      'Herhangi bir satır, sütun veya çaprazda tek bir özelliği (renk, şekil, yükseklik, oyuk) paylaşan dört taş kazanır',
+      '16 kare dolarsa ve çizgi oluşmazsa, berabere',
+      'AI: rakibe en az kazanma yanıtı olan taşı verir ve mümkünse bir çizgiyi tamamlamak için yerleştirir',
+    ],
   },
   'quoridor': {
     zh: ['9×9 棋盘；红方从下方中路出发，目标是走到最上面一行；黄方相反', '每回合二选一：走一格（上下左右），或放一道墙；双方各 10 道墙', '相邻有对手且落点空，可以跳过；跳不过去时可斜走到对手两侧的空位', '墙长 2 格，不能重叠或交叉，也不许把任何一方完全堵死（放墙前双方各做一次寻路）', '先到对方底线者胜；200 手仍无胜者判和'],
@@ -4418,7 +4524,14 @@ export const HOW_TO: Record<string, HowTo> = {
     ru: ['Доска 9×9; красные стартуют снизу по центру и идут к верхнему ряду, жёлтые — наоборот', 'За ход: шаг на клетку или стена; по 10 стен у каждого', 'Если соперник рядом и клетка за ним свободна — можно перепрыгнуть; если прыжок закрыт — можно встать по диагонали рядом', 'Стена длиной в две клетки; нельзя накладывать или пересекать, и нельзя полностью запереть игрока (оба пути проверяются перед установкой)', 'Побеждает первый, кто дойдёт до дальней линии; 200 полуходов без победителя — ничья'],
     ar: ['لوحة 9×9؛ الأحمر يبدأ أسفل الوسط وعليه الوصول إلى الصف الأعلى، والأصفر العكس', 'في كل دور: حركة خانة واحدة أو وضع جدار؛ عشرة جدران لكل لاعب', 'إذا كان الخصم مجاوراً والخانة التالية فارغة يمكنك القفز؛ وإذا كان القفز مسدوداً يمكنك المرور قطرياً بجانبه', 'الجدار يمتد خانتين؛ لا تراكب ولا تقاطع، ولا يجوز سدّ طريق أي لاعب بالكامل (يُفحص المسار قبل كل جدار)', 'أول من يصل إلى الصف المقابل يفوز؛ 200 نقل دون فائز = تعادل'],
     ja: ['9×9 の盤；赤は下中央から最上段、黄はその逆を目指す', '毎手、1マス動くか壁を1枚置く；壁は各自10枚', '相手が隣接しその先が空なら跳べる；跳べないときは相手の斜め横へ回れる', '壁は2マス分；重なり・交差は不可、どちらか一方を完全に塞いでもいけない（壁を置く前に双方の経路を確認）', '先に相手側の列へ着いた方が勝ち；200手で勝敗なしは引き分け'],
-    ko: ['9×9 보드; 빨강은 아래 중앙에서 맨 윗줄로, 노랑은 반대로', '매 턴 한 칸 이동하거나 벽을 하나 놓는다; 벽은 각 10개', '상대가 인접하고 그 너머가 비면 뛰어넘을 수 있고, 뛸 수 없으면 대각선 옆으로 갈 수 있다', '벽은 두 칸 길이; 겹치거나 교차할 수 없고 어느 쪽도 완전히 막을 수 없다(벽을 놓기 전 양쪽 경로 확인)', '먼저 상대 진영 줄에 닿으면 승리; 200수 무승부면 무승부']
+    ko: ['9×9 보드; 빨강은 아래 중앙에서 맨 윗줄로, 노랑은 반대로', '매 턴 한 칸 이동하거나 벽을 하나 놓는다; 벽은 각 10개', '상대가 인접하고 그 너머가 비면 뛰어넘을 수 있고, 뛸 수 없으면 대각선 옆으로 갈 수 있다', '벽은 두 칸 길이; 겹치거나 교차할 수 없고 어느 쪽도 완전히 막을 수 없다(벽을 놓기 전 양쪽 경로 확인)', '먼저 상대 진영 줄에 닿으면 승리; 200수 무승부면 무승부'],
+    pl: [
+      '9×9 plansza; czerwony zaczyna na dole na środku i musi dotrzeć do górnego rzędu; żółty odwrotnie',
+      'Każda tura: przesuń się o jedno pole w pionie lub poziomie albo postaw ścianę; po 10 ścian każdy',
+      'Jeśli przeciwnik jest obok, a pole docelowe jest puste, możesz przeskoczyć; gdy skok jest zablokowany, możesz przesunąć się po skosie obok niego',
+      'Ściany obejmują dwa pola; nie mogą się nakładać ani krzyżować, i nie możesz całkowicie odciąć żadnego gracza (przed postawieniem ściany sprawdzana jest ścieżka dla obu)',
+      'Pierwszy, który dotrze do przeciwległego rzędu, wygrywa; 200 posunięć bez zwycięzcy to remis',
+    ],
   },
   'dots_boxes': {
     zh: ['6×6 个点，相邻点之间画边；共 60 条边', '双方轮流画一条未画的边；补上某格第 4 条边得 1 格，并立刻再走一回合', '25 格全部有主后结束；格多者胜（25 为奇数，不会平局）', 'AI：优先补格，其次避免给对手送出第 3 条边'],
@@ -4435,7 +4548,13 @@ export const HOW_TO: Record<string, HowTo> = {
     ru: ['Поле 6×6 точек; проводятся стороны между соседними точками; всего 60', 'По очереди проводят свободную сторону; 4-я сторона квадрата забирает его и даёт ещё ход', 'Конец, когда все 25 квадратов заняты; больше квадратов — победа (25 нечётно)', 'ИИ: сначала берёт квадраты, иначе не дарит третью сторону'],
     ar: ['شبكة 6×6 نقاط؛ تُرسم أضلاع بين النقاط المتجاورة؛ 60 ضلعاً', 'بالتبادل يرسم كل لاعب ضلعاً حراً؛ الضلع الرابع لأي مربع يمنحه المربع ودوراً إضافياً', 'تنتهي عندما تُنسب المربعات الـ25؛ الأكثر مربعات يفوز (25 فردي)', 'الذكاء: يأخذ المربعات أولاً، وإلا يتجنب إهداء الضلع الثالث'],
     ja: ['6×6の点、隣り合う点の間に辺を引く；辺は全部で60本', '交互に空き辺を1本引く；四角形の4本目を引くとその箱を得て、もう一度手番', '25個の箱が全部埋まったら終了；箱が多い方の勝ち（25は奇数で引き分けなし）', 'AI：まず箱を取る、無理なら相手に3本目を渡さない'],
-    ko: ['6×6 점, 인접한 점 사이에 선을 그림; 총 60개', '번갈아 빈 선을 하나 그림; 상자의 네 번째 선을 그으면 상자를 얻고 한 번 더', '25칸이 모두 주인이 되면 종료; 더 많은 칸을 가진 쪽 승리(25는 홀수)', 'AI: 상자를 먼저 먹고, 아니면 상대에게 세 번째 선을 주지 않음']
+    ko: ['6×6 점, 인접한 점 사이에 선을 그림; 총 60개', '번갈아 빈 선을 하나 그림; 상자의 네 번째 선을 그으면 상자를 얻고 한 번 더', '25칸이 모두 주인이 되면 종료; 더 많은 칸을 가진 쪽 승리(25는 홀수)', 'AI: 상자를 먼저 먹고, 아니면 상대에게 세 번째 선을 주지 않음'],
+    pl: [
+      '6×6 punktów; rysuj krawędzie między sąsiednimi punktami; łącznie 60 krawędzi',
+      'Gracze na zmianę rysują nieoznaczoną krawędź; uzupełnienie 4. krawędzi pola zdobywa je i daje dodatkową turę',
+      'Koniec, gdy wszystkie 25 pól jest zdobytych; wygrywa ten z większą liczbą pól (25 jest nieparzyste, więc nie ma remisu)',
+      'AI: najpierw zdobywa pola, w przeciwnym razie unika oddania trzeciej krawędzi',
+    ],
   },
   'tripod': {
     zh: ['三角盘 28 格；三方各 3 子，A→B→C 轮转；六向相邻', '每回合：走一格到相邻空格，或跳过相邻敌子落在同方向第 2 格（须为空）', '被跳过的敌子移出；吃子 +1；若被吃者当时是仍在场唯一最高分，再 +1 赏金', '先到 4 分胜；只剩一家有子也胜；72 手后比分数→比场上子数→仍同则和局'],
@@ -4452,7 +4571,13 @@ export const HOW_TO: Record<string, HowTo> = {
     ru: ['Треугольное поле 28 клеток; три стороны по 3 фигуры, A→B→C; шесть соседей', 'За ход: шаг на пустую соседнюю клетку или прыжок через врага на следующую клетку (пустую)', 'Перепрыгнутый враг снимается; взятие +1; если он был единственным лидером среди живых, +1 награда', 'Первый до 4 побеждает; последний с фигурами тоже; после 72 полуходов — очки, затем фигуры, затем ничья'],
     ar: ['لوحة مثلثة من 28 خانة؛ ثلاثة أطراف بثلاث قطع، A→B→C؛ ستة جيران', 'كل دور: خطوة إلى خانة مجاورة فارغة أو قفز فوق عدو مجاور إلى الخانة التالية (فارغة)', 'يُزال العدو المقفوز؛ الأسر +1؛ وإن كان المتصدر الوحيد بين الأحياء +1 مكافأة', 'أول من يصل 4 يفوز؛ آخر من يملك قطعاً يفوز أيضاً؛ بعد 72 نقلة: النقاط ثم القطع ثم تعادل'],
     ja: ['三角盤28マス；三陣営が各3石、A→B→C；六方向', '毎手：隣の空きマスへ1歩、または隣の敵を飛び越えて同方向の次マス（空き）へ', '飛び越された敵は除去；捕獲+1；その敵が生存者中の単独首位なら+1の賞金', '先に4点で勝ち；最後に石が残った側も勝ち；72手後は点数→石数→同点なら引き分け'],
-    ko: ['삼각판 28칸; 세 진영 각 3개, A→B→C; 여섯 방향', '매 턴: 인접 빈 칸으로 한 칸, 또는 인접 적을 뛰어넘어 같은 방향 다음 칸(빈 칸)으로', '뛰어넘긴 적은 제거; 포획 +1; 그 적이 생존자 중 단독 선두면 +1 보너스', '먼저 4점 승리; 마지막에 말이 남은 쪽도 승리; 72수 후 점수→말 수→동점이면 무승부']
+    ko: ['삼각판 28칸; 세 진영 각 3개, A→B→C; 여섯 방향', '매 턴: 인접 빈 칸으로 한 칸, 또는 인접 적을 뛰어넘어 같은 방향 다음 칸(빈 칸)으로', '뛰어넘긴 적은 제거; 포획 +1; 그 적이 생존자 중 단독 선두면 +1 보너스', '먼저 4점 승리; 마지막에 말이 남은 쪽도 승리; 72수 후 점수→말 수→동점이면 무승부'],
+    pl: [
+      'Trójkątna plansza z 28 polami; trzy strony po 3 pionki każda, tury A→B→C; sześciokierunkowe sąsiedztwo',
+      'Każda tura: przesuń się na sąsiednie puste pole lub przeskocz nad sąsiednim wrogiem na następne pole w tym samym kierunku (musi być puste)',
+      'Przeskoczony wróg jest usuwany; zdobycie +1; jeśli ofiara miała unikalny najwyższy wynik wśród żyjących graczy, +1 premia',
+      'Pierwszy do 4 wygrywa; ostatni gracz z pionkami również wygrywa; po 72 posunięciach porównaj wynik, potem pionki, potem remis',
+    ],
   },
   'haul': {
     zh: ['6×6，双方各 1 骑士、1 箱子、1 目标；红先', '每回合三选一：跃（骑士 L 形跳空格）/ 顶（相邻箱子向正后方推 1 格）/ 拽（骑士后退 1 格，箱子跟进到原格）', '箱子不能出界、不能叠；可以顶/拽对方的箱子；行动结束自己的箱子在自己目标上即胜', '回合开始自己的箱子已在目标（被对方推上）也胜；每人 60 手未分胜负或双方连续两轮无合法行动为和局'],
@@ -4469,7 +4594,13 @@ export const HOW_TO: Record<string, HowTo> = {
     ru: ['6×6; у каждой стороны 1 конь, 1 ящик, 1 цель; красные начинают', 'За ход: прыжок (конь буквой L на пустую клетку), толчок (ящик вперёд на 1, если сзади пусто), тяга (конь назад на 1, ящик встаёт на его старую клетку)', 'Ящики не выходят за поле и не ставятся друг на друга; можно толкать/тянуть чужой ящик; свой ящик на своей цели — победа', 'Если в начале хода свой ящик уже на цели (его затолкнули), победа; 60 ходов без победы или два круга без ходов — ничья'],
     ar: ['6×6؛ لكل طرف حصان وصندوق وهدف؛ الأحمر يبدأ', 'كل دور: قفزة (حصان بشكل L إلى خانة فارغة)، دفع (صندوق أمامه 1 إن كان الخلف فارغاً)، سحب (الحصان يتراجع 1 والصندوق يحل مكانه)', 'الصناديق لا تخرج ولا تتراكم؛ يمكن دفع/سحب صندوق الخصم؛ صندوقك على هدفك يفوز', 'إذا كان صندوقك على هدفك في بداية الدور (دُفع) تفوز؛ 60 نقلة بلا فائز أو دورين بلا حركة = تعادل'],
     ja: ['6×6、各側にナイト1・箱1・目標1；赤先', '毎手三択：跳ぶ（ナイトL字で空きへ）/押す（隣の箱を後ろが空なら1マス前へ）/引く（ナイトが1マス後退し箱が元の位置へ）', '箱は場外不可・重ね不可；相手の箱も押せる/引ける；自分の箱を自分の目標に乗せれば勝ち', '手番開始時に自分の箱が目標にあれば（押し込まれた場合）勝ち；各60手で決着なし、または2巡合法手なしで引き分け'],
-    ko: ['6×6, 각 진영 나이트1·상자1·목표1; 빨강 선', '매 턴 세 가지: 점프(나이트 L자 빈 칸), 밀기(뒤가 비면 상자 1칸 전진), 당기기(나이트 1칸 후퇴, 상자가 그 자리로)', '상자는 밖으로 못 나가고 겹칠 수 없음; 상대 상자도 밀고 당길 수 있음; 내 상자를 내 목표에 올리면 승리', '턴 시작에 내 상자가 이미 목표에 있으면(밀려서) 승리; 각 60수 무승부 또는 두 바퀴 합법 수 없음 = 무승부']
+    ko: ['6×6, 각 진영 나이트1·상자1·목표1; 빨강 선', '매 턴 세 가지: 점프(나이트 L자 빈 칸), 밀기(뒤가 비면 상자 1칸 전진), 당기기(나이트 1칸 후퇴, 상자가 그 자리로)', '상자는 밖으로 못 나가고 겹칠 수 없음; 상대 상자도 밀고 당길 수 있음; 내 상자를 내 목표에 올리면 승리', '턴 시작에 내 상자가 이미 목표에 있으면(밀려서) 승리; 각 60수 무승부 또는 두 바퀴 합법 수 없음 = 무승부'],
+    pl: [
+      '6×6; każda strona ma 1 rycerza, 1 skrzynię, 1 cel; zaczyna czerwony',
+      'W każdej turze wybierz jedną opcję: skok (rycerz ruchem L na puste pole), pchnięcie (sąsiednia skrzynia do przodu o 1, jeśli pole za nią jest puste), ciągnięcie (rycerz cofa się o 1, skrzynia podąża na stare pole)',
+      'Skrzynie nie mogą opuszczać planszy ani się układać; możesz pchać/ciągnąć skrzynię przeciwnika; własna skrzynia na własnym celu wygrywa',
+      'Jeśli twoja skrzynia jest już na twoim celu na początku tury (tam pchnięta), wygrywasz; 60 ruchów każdego bez wygranej lub dwie pełne rundy bez legalnego działania = remis',
+    ],
   },
   'muster': {
     zh: ['5×5，红下黑上；每方 将/车/马/兵 各一；12 张令（四种兵各 3 张）', '回合开始看牌架 4 张：只能选一张「己方有该子且有合法落点」的令，走该兵种一子', '走完弃令、牌架左移、补一张；抽牌堆空则把弃牌洗回；吃到将立即胜', '四张令都无子可走：弃最左一张、补一张、换手；连续 40 手无吃子为和局'],
@@ -4998,6 +5129,18 @@ export const HOW_TO: Record<string, HowTo> = {
 
     ko: ['三方 각각 아홉 개의 말을 두고, 번갈아 한 칸씩 이동한다; 깃발을 빼앗으면 한 쪽이 탈락한다', '큰 말이 작은 말을 잡고, 같은 등급은 서로 함께 제거된다; 깃발은 이동할 수 없으며, 어떤 적군 말이 깃발을 공격하면 깃발을 빼앗는다', '마지막으로 깃발을 지키는 쪽이 승리한다; 생존한 모든 쪽이 움직일 말이 없으면 무승부가 된다', '자식이 없어 움직일 수 없는 쪽은 자동으로 건너뛰며, 생존한 쪽 모두 자식이 없어 움직일 수 없으면 무승부로 판정한다.'],
 
+    nl: [
+      'Elke van de drie partijen heeft negen stukken en verplaatst één veld per beurt; het veroveren van de vlag elimineert één partij.',
+      'Grotere stukken veroveren kleinere, terwijl gelijke stukken elkaar elimineren; de vlag kan niet bewegen, en elk vijandelijk stuk dat hem aanvalt, veroverd hem.',
+      'De laatste partij die zijn vlag behoudt, wint; als alle overlevende partijen geen zetten meer hebben, is het spel gelijkspel.',
+      'De partij zonder zetten slaat automatisch over; als alle overlevende partijen geen zetten hebben, wordt het spel tot gelijkspel verklaard.',
+    ],
+    pl: [
+      'Każda z trzech stron posiada dziewięć pionków i przesuwa jeden pionek o jedno pole na turę; zdobycie flagi eliminuje jedną stronę.',
+      'Większe pionki zbijają mniejsze, a równe pionki eliminują się nawzajem; flaga nie może się ruszać, a każdy wrogi pionek, który ją zaatakuje, zdobywa ją.',
+      'Ostatnia strona, która zachowa swoją flagę, wygrywa; jeśli wszystkie pozostałe strony nie mają żadnych ruchów, gra kończy się remisem.',
+      'Strona bez dostępnych ruchów automatycznie pomija turę; jeśli wszystkie pozostałe strony nie mają dostępnych ruchów, gra zostaje uznana za remis.',
+    ],
   },
 
   'jungle': {
@@ -10816,7 +10959,13 @@ export const HOW_TO: Record<string, HowTo> = {
       'على اليسار ٣ تعبيرات «A × B»، وأدناه ٣ مصفوفات حاصل ضرب مبعثرة',
       'اضغط واحدًا من كل جانب، فالاقتران الصحيح يُقفل',
       'أكمل ٣ لوحات (كل لوحة ٣ أزواج) قبل نفاد الوقت (يتغير الوقت المحدد مع الصعوبة)'
-    ]},
+    ],
+    pl: [
+      'Po lewej stronie znajdują się trzy wyrażenia „A × B”, a poniżej trzy przestawione macierze wynikowe.',
+      'Dotknij jednego z każdej strony — poprawne dopasowanie zostaje zablokowane.',
+      'Ukończ trzy plansze po trzy pary każda, zanim skończy się czas (limit czasu skaluje się wraz z poziomem trudności).',
+    ],
+  },
   'matrix_reasoning': {
     zh: [
       '一个 3×3 的数阵，其中一格被挖掉',
@@ -10878,7 +11027,13 @@ export const HOW_TO: Record<string, HowTo> = {
       'شبكة أعداد ٣×٣ ناقصة خلية واحدة',
       'في كل صف يُحسب الرقم الثالث من الأولين بالقاعدة نفسها',
       'جد القاعدة واملأ الخلية الناقصة؛ واجب عن ٨ أسئلة صحيحة قبل نفاد الوقت (يتغير الوقت المحدد مع الصعوبة)'
-    ]},
+    ],
+    pl: [
+      'Siatka liczb 3×3 z jednym usuniętym polem.',
+      'W każdym wierszu trzecia liczba powstaje z dwóch pierwszych według tej samej zasady.',
+      'Znajdź zasadę i uzupełnij lukę; zdobądź 8 poprawnych odpowiedzi, zanim skończy się czas (limit czasu skaluje się wraz z poziomem trudności).',
+    ],
+  },
   'modular_clock_arithmetic': {
     zh: [
       '钟面指着某个点',
@@ -10940,7 +11095,13 @@ export const HOW_TO: Record<string, HowTo> = {
       'وجه ساعة يشير إلى ساعة معينة',
       'حرّكها إلى الأمام أو الخلف بعدد معطى من الساعات ثم اختر موضع استقرارها، بالباقي على ١٢',
       'اجب عن أسئلة صحيحة كافية لتجتاز (يتغير عدد الأسئلة والوقت المحدد مع الصعوبة)؛ وإذا وصل الوقت إلى الصفر فشلت'
-    ]},
+    ],
+    pl: [
+      'Tarcza zegara wskazuje jakąś godzinę',
+      'Przesuń ją do przodu lub do tyłu o podaną liczbę godzin i wybierz, gdzie wyląduje, modulo 12',
+      'Odpowiedz poprawnie wystarczająco razy, aby przejść (liczba pytań i limit czasu zależą od trudności); gdy zegar dojdzie do zera, przegrywasz',
+    ],
+  },
   'modulo_path': {
     zh: [
       '5×5 的格子里藏着一条路，起点已经给出',
@@ -13459,7 +13620,13 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط القرص على إيقاع ١٠٠ BPM',
       'اجتهد أن تكون الضغطة على النبضة نفسها — يُسجَّل خطأ التوقيت في كل ضغطة',
       'المستوى العادي: اجتز بـ ١٦ إصابة على الأقل من ٢٠ نبضة؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    pl: [
+      'Dotknij dysku w rytm 100 BPM',
+      'Celuj w samo uderzenie — twój błąd czasowy jest rejestrowany przy każdym dotknięciu',
+      'Normalny: przejdź z co najmniej 16 trafieniami na 20 uderzeń; liczba pytań i próg zaliczenia zależą od trudności',
+    ],
+  },
   'ghost_tap': {
     zh: [
       '4×4 的格子里会有幽灵一闪即逝',
@@ -21323,7 +21490,13 @@ export const HOW_TO: Record<string, HowTo> = {
       'حرّك كرة واحدة في المرة، ولا يجوز وضع كرة أكبر على أصغر',
       'رتّب الكرات الثلاث لتطابق الهدف',
       'طابِقه لتجتاز؛ وإن تجاوزت الحركات «الحد الأدنى + ٥» فأنت تخسر'
-    ]},
+    ],
+    pl: [
+      'Przesuwaj jedną kulę na raz, a większa kula nigdy nie może leżeć na mniejszej',
+      'Ułóż trzy kule tak, aby pasowały do celu',
+      'Ułóż je, aby przejść; przekroczenie minimalnej liczby ruchów plus 5 oznacza porażkę',
+    ],
+  },
   'trace_path': {
     zh: [
       '先看一遍亮起的路线，然后它会灭掉',
@@ -21385,7 +21558,13 @@ export const HOW_TO: Record<string, HowTo> = {
       'شاهد المسار يضيء مرة واحدة ثم ينطفئ',
       'ابدأ من 🚩 واضغط المسار خلية خلية؛ والضغطة الخاطئة تقطع الخط فتعيده',
       'تتبّع المسارات الـ ٣ كلها لتجتاز؛ و٤ قطع للخط تعني الفشل'
-    ]},
+    ],
+    pl: [
+      'Najpierw zobacz trasę podświetloną, potem zniknie',
+      'Zacznij od 🚩 i dotykaj kolejnych pól w tej samej kolejności; błędne dotknięcie przerywa linię i zaczynasz od nowa',
+      'Prześledź wszystkie 3 trasy, aby przejść; 4 przerwania oznaczają porażkę',
+    ],
+  },
   'action_sequence_recall': {
     zh: [
       '屏幕上一个机器人依次做几个动作',
@@ -23869,6 +24048,16 @@ export const HOW_TO: Record<string, HowTo> = {
     tr: ['24 puan; her biri 15 taş. Beyaz 0 noktasına doğru, siyah 23\'e doğru ilerler', 'İki zar at ve her zarda bir adım ilerle; çiftler dört hamle verir; hedefte tek bir düşman taşı varsa bar\'a gönderilir', 'Tüm 15 taş, çıkarmadan önce kendi ev tahtanda olmalı; tüm taşlarını ilk çıkaran kazanır'],
     vi: ['24 điểm; mỗi bên 15 quân. Quân trắng di chuyển về điểm 0, quân đen về điểm 23', 'Gieo hai con xúc xắc và di chuyển một bước cho mỗi con; đôi xúc xắc cho bốn nước đi; một quân địch đơn lẻ trên ô đích sẽ bị đưa lên thanh', 'Tất cả 15 quân phải nằm trong bàn nhà của bạn trước khi đưa ra ngoài; người đầu tiên đưa hết quân ra ngoài sẽ thắng'],
     id: ['24 poin; 15 buah masing-masing. Putih bergerak menuju poin 0, hitam menuju 23', 'Lempar dua dadu dan gerakkan satu langkah per dadu; ganda memberikan empat gerakan; satu buah lawan di target dikirim ke bar', 'Semua 15 buah harus berada di papan rumah Anda sebelum melepas; yang pertama melepas semua menang'],
+    nl: [
+      '24 punten; 15 stukken per speler. Wit beweegt richting punt 0, zwart richting 23',
+      'Gooi twee dobbelstenen en verplaats één stap per dobbelsteen; dubbel geeft vier zetten; een enkel vijandelijk stuk op het doelveld wordt naar de bar gestuurd',
+      'Alle 15 stukken moeten in je eigen thuisbord zijn voordat je mag afwerpen; wie als eerste alle 15 afwerpt, wint',
+    ],
+    pl: [
+      '24 punkty, po 15 pionków każda strona. Białe poruszają się w kierunku punktu 0, czarne w kierunku 23.',
+      'Rzuć dwiema kośćmi i przesuń się o jeden krok za każdą kość; dublet daje cztery ruchy; pojedynczy pionek przeciwnika na polu docelowym trafia na środek.',
+      'Wszystkie 15 pionków musi znajdować się na Twojej planszy domowej, zanim zaczniesz je znosić; wygrywa ten, kto pierwszy zniesie wszystkie.',
+    ],
   },
 
   'amazons': {
