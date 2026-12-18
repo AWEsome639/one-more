@@ -1,31 +1,31 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""译文语种卫生闸门（第 48 道）。
+"""译文语种卫生闸门（第 48 道，v2：2026-12-18 RC500 强化）。
 
-动机：2026-12-18 新增 #431 Pente 时实测发现两个会骗过第 45/46/47 道门禁的真实缺陷：
-  (a) 非日语译文混入汉字/假名（例如西语/土耳其语 youStat 混入「黑」；自动翻译偶尔原样回显中文）；
-  (b) 需要本土文字的语种（俄语/阿拉伯语/印地语/韩语/日语）整段回显英文，或串成别的语种。
-第 45/46/47 道只看占位符、覆盖率和表归属，发现不了「语种不对」。
+检查 GameI18n.ets 的 DICT 两类语种卫生问题（值级静态检查）：
+  A. 中文/假名残留：en/ko/fr/de/es/ru/ar/pt/it/tr/vi/id/hi/nl/pl（除 ja 与 zh-Hant 外的 15 个目标语）任意值不得含
+     U+3400–U+9FFF（汉字）或 U+3040–U+30FF（假名）。ja / zh-Hant 不受此限。
+  B. 英文回显/缺少本土文字（ru/ar/hi/ko/ja）：
+       ru 需含西里尔字母（U+0400–U+04FF）；ar 需含阿拉伯字母（U+0600–U+06FF）；hi 需含天城文（U+0900–U+097F）；
+       ko 需含谚文（U+AC00–U+D7AF）；ja 需含假名或汉字（U+3040–U+30FF / U+3400–U+9FFF）。
+     v2 起不再设长度门槛：只要值里含拉丁字母（A–Z/a–z；忽略 {n} 占位符）却完全没有该语种本土文字，即判违规
+     （所以 "Hit"、"Chips"、"Moves"、"Clear"、"block"、"Baiji" 这类短词回显也会被抓到）。
+     合理缩写/单位/品牌（非回显）列入 LATIN_ALLOW 显式豁免并写明理由（当前 12 项）。
 
-本闸门对 GameI18n.ets 的 DICT 做两类静态检查：
-  A. 中文/假名残留：en/ko/fr/de/es/ru/ar/pt/it/tr/vi/id/hi/nl/pl（即除 ja 与 zh-Hant 外全部目标语种）的
-     任意值不得含 U+3400–U+9FFF（汉字）或 U+3040–U+30FF（假名）。ja / zh-Hant 不受此限。
-  B. 本土文字缺失（仅限 SCRIPT_LANGS）：
-       ru 需含西里尔字母（U+0400–U+04FF）
-       ar 需含阿拉伯字母（U+0600–U+06FF）
-       hi 需含天城文（U+0900–U+097F）
-       ko 需含谚文（U+AC00–U+D7AF）
-       ja 需含假名或汉字（U+3040–U+30FF / U+3400–U+9FFF）
-     判定口径：把 {0} 等占位符去掉后，plain 长度 >= 6 且字母数 >= 4，却完全没有该语种本土文字 → 违规
-     （短词如 OK / N-Back / 2048 / 纯数字 / 符号被排除，避免误伤）。
+历史：
+  - 2026-12-18 RC495–RC499：第 48 道首次登记的 53 行遗留（HAN 11 ko + SCRIPT 42 ru14/ar12/hi3/ko1/ja12）全部人工本地化，清空旧豁免。
+  - 2026-12-18 RC500：v2 强化后抓出并修复 12 处短词/误译（ru/ar 人名 Baiji/Li Ye、ar 挡=block、ar 筹码=「炸薯条」误译、
+    ko '步数 '/' 通关'=Moves/Clear、ja 筹码=Chips、hi/ko/ja 与=AND），并把长度门槛取消；保留 LATIN_ALLOW 12 项合理缩写。
 
-遗留豁免：RC495（2026-12-18）已把第 48 道首次登记的全部 53 行遗留（HAN 11 行 ko：9 个人名 + 2 处漏译；SCRIPT 42 行：ru 14/ar 12/hi 3/ko 1/ja 12）人工本地化，因此 HAN_ALLOW 与 SCRIPT_ALLOW 目前均为空集。
-拦截机制仍保留：将来若确需豁免，必须显式加入 (lang, key) 并写明理由；当豁免项不再违规（修好/删行）时会报「过期豁免」FAIL，强制同步清理。
+LATIN_ALLOW（按 (lang, key) 精确登记；修好或删键后必须从豁免表移除，否则报「过期 LATIN 豁免」FAIL）：
+  ('ru','联机') LAN、('ar','联机') LAN：LAN 是通用网络缩写。
+  ('hi','AI：') AI：（AI 在印地语界面通用）、('hi','经验') XP（游戏经验值缩写）。
+  ('ko','AI：') AI:、('ko','升到 LV ') LV 、('ko','{0} 米') m（国际单位）。注意 DICT 键 '升到 LV ' 带尾空格。
+  ('ja','人机') CPU、('ja','AI：') AI：、('ja','升到 LV ') LV 、('ja','{0} 米') m、('ja','电脑 ○') CPU ○（CPU/AI/LV/m 日文界面通用）。
 
 用法：python tools/check_i18n_language_hygiene.py [--selftest]；退出码 0=通过，1=违规。
 """
 import io
-import json
 import os
 import re
 import sys
@@ -34,10 +34,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
-import check_i18n_placeholders as ph  # 复用 DICT 解析（与第 45/48 道同口径）
+import check_i18n_placeholders as ph  # 复用 DICT 解析（同口径）
 
 I18N = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets')
 HAN_KANA = re.compile(r'[\u3400-\u9fff\u3040-\u30ff]')
+LATIN = re.compile(r'[A-Za-z]')
+LETTER = re.compile(r'[A-Za-z\u0400-\u04ff\u0600-\u06ff\u0900-\u097f\uac00-\ud7af\u3040-\u30ff\u3400-\u9fff]')
 TARGET15 = ['en', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']
 SCRIPT_LANGS = {
     'ru': re.compile(r'[\u0400-\u04ff]'),
@@ -46,24 +48,31 @@ SCRIPT_LANGS = {
     'ko': re.compile(r'[\uac00-\ud7af]'),
     'ja': re.compile(r'[\u3040-\u30ff\u3400-\u9fff]'),
 }
-LETTER = re.compile(r'[A-Za-z\u0400-\u04ff\u0600-\u06ff\u0900-\u097f\uac00-\ud7af\u3040-\u30ff\u3400-\u9fff]')
 
-HAN_ALLOW = set()  # RC495: 原 11 行 ko 遗留已全部修复（9 个人名本地化 + 2 处漏译补全）；仅为将来确有需要时保留显式 (lang, key) 豁免机制。
-SCRIPT_ALLOW = set()  # RC495: 原 42 行 ru/ar/hi/ko/ja 遗留已全部人工本地化；过期豁免会 FAIL，修复后请同步删表。
+HAN_ALLOW = set()   # RC495–RC499 已清零；机制保留，新增需显式 (lang, key) 并写理由；不再命中会报过期
+SCRIPT_ALLOW = set()  # 同上；语义：B 类违规但经允许的历史整句豁免（当前无）
+LATIN_ALLOW = {
+    ('ru', '联机'), ('ar', '联机'),                                  # LAN
+    ('hi', 'AI：'), ('hi', '经验'),                                   # AI / XP
+    ('ko', 'AI：'), ('ko', '升到 LV '), ('ko', '{0} 米'),            # AI / LV / m
+    ('ja', '人机'), ('ja', 'AI：'), ('ja', '升到 LV '), ('ja', '{0} 米'), ('ja', '电脑 ○'),  # CPU / AI / LV / m / CPU ○
+}
 
 
+def violation_b(value, lang):
+    """含拉丁字母（忽略 {n} 占位符）却无该语种本土文字 → 疑似英文回显/未译（任意长度，含短词）。"""
+    plain = re.sub(r'\{\d+\}', '', value.strip())
+    return bool(LATIN.search(plain)) and not SCRIPT_LANGS[lang].search(value)
 
-def violation_b(plain, lang):
-    """返回 True 表示缺少该语种本土文字（疑似整段回显英文/串语种）。"""
-    return len(plain) >= 6 and len(LETTER.findall(plain)) >= 4 and not SCRIPT_LANGS[lang].search(plain)
 
-
-def validate(rows, han_allow=None, script_allow=None):
+def validate(rows, han_allow=None, script_allow=None, latin_allow=None):
     han_allow = HAN_ALLOW if han_allow is None else set(han_allow)
     script_allow = SCRIPT_ALLOW if script_allow is None else set(script_allow)
+    latin_allow = LATIN_ALLOW if latin_allow is None else set(latin_allow)
     probs = []
     used_h = set()
     used_s = set()
+    used_l = set()
     han_checked = 0
     script_checked = 0
     if not rows:
@@ -87,38 +96,42 @@ def validate(rows, han_allow=None, script_allow=None):
             if not isinstance(v, str):
                 continue
             script_checked += 1
-            plain = re.sub(r'\{\d+\}', '', v.strip())
-            if violation_b(plain, lg):
+            if violation_b(v, lg):
                 pair = (lg, key)
-                if pair in script_allow:
+                if pair in latin_allow:
+                    used_l.add(pair)
+                elif pair in script_allow:
                     used_s.add(pair)
                 else:
-                    probs.append('缺少本土文字 [%s] key=%s => %s' % (lg, key[:28], v[:46]))
+                    probs.append('英文回显/缺少本土文字 [%s] key=%s => %s' % (lg, key[:28], v[:46]))
     for pair in sorted(han_allow - used_h):
         probs.append('过期 HAN 豁免（已不再违规，请从 HAN_ALLOW 移除）: [%s] %s' % (pair[0], pair[1][:30]))
     for pair in sorted(script_allow - used_s):
         probs.append('过期 SCRIPT 豁免（已不再违规，请从 SCRIPT_ALLOW 移除）: [%s] %s' % (pair[0], pair[1][:30]))
+    for pair in sorted(latin_allow - used_l):
+        probs.append('过期 LATIN 豁免（已不再触发或缺键，请从 LATIN_ALLOW 移除）: [%s] %s' % (pair[0], pair[1][:30]))
     stats = {
         'rows': len(rows), 'han_checked': han_checked, 'script_checked': script_checked,
-        'han_legacy': len(used_h), 'script_legacy': len(used_s),
-        'han_allow': len(han_allow), 'script_allow': len(script_allow),
+        'han_legacy': len(used_h), 'script_legacy': len(used_s), 'latin_legacy': len(used_l),
+        'han_allow': len(han_allow), 'script_allow': len(script_allow), 'latin_allow': len(latin_allow),
     }
     return probs, stats
 
 
 def selftest():
+    cases = 0
     clean = ('key-clean', {'en': 'Play now', 'ru': 'Играть сейчас', 'ar': 'العب الآن', 'hi': 'अभी खेलें',
                            'ko': '지금 플레이', 'ja': '今すぐプレイ', 'zh-Hant': '現在就玩', 'es': 'Juega ahora',
                            'de': 'Jetzt spielen', 'fr': 'Jouer maintenant'})
-    cases = 0
-    p, st = validate([clean], set(), set())
-    if p or st['rows'] != 1 or st['han_checked'] != 8 or st['script_checked'] != 5:
+    p, st = validate([clean], set(), set(), set())
+    if p or st['rows'] != 1 or st['han_checked'] != 8 or st['script_checked'] != 5 or st['latin_legacy'] != 0:
         print('I18NLANG SELFTEST FAIL baseline', p[:3], st)
         return 1
     cases += 1
 
-    def one(rows, allow_h=None, allow_s=None):
-        return validate(rows, set() if allow_h is None else allow_h, set() if allow_s is None else allow_s)[0]
+    def one(rows, allow_h=None, allow_s=None, allow_l=None):
+        return validate(rows, set() if allow_h is None else allow_h, set() if allow_s is None else allow_s,
+                        set() if allow_l is None else allow_l)[0]
 
     # A 类：中文/假名残留
     if not one([('k1', {'ko': '3개 미만或 이동 불가로'})]): print('I18NLANG SELFTEST FAIL ko 或 未检出'); return 1
@@ -127,34 +140,43 @@ def selftest():
     cases += 1
     if one([('k3', {'ja': '今すぐプレイ', 'zh-Hant': '現在就玩'})]): print('I18NLANG SELFTEST FAIL ja/zh-Hant 误报'); return 1
     cases += 1
-    # B 类：本土文字缺失
-    if not one([('k4', {'ru': 'Already 21 — stand'})]): print('I18NLANG SELFTEST FAIL ru 英文 未检出'); return 1
+    # B 类：长句英文回显
+    for k, lg, v in [('k4', 'ru', 'Already 21 — stand'), ('k5', 'ar', 'blocks your open three or four'),
+                     ('k6', 'hi', 'blocks your path'), ('k7', 'ko', '🎉 Clear!'), ('k8', 'ja', 'Hit or stand?')]:
+        if not one([(k, {lg: v})]): print('I18NLANG SELFTEST FAIL 长句英文未检出', lg, v); return 1
+        cases += 1
+    # B 类 v2：短词回显也必须检出
+    for k, lg, v in [('k9', 'ru', 'OK'), ('k10', 'ar', 'block'), ('k11', 'ko', 'Moves '), ('k12', 'ja', 'Chips'), ('k13', 'hi', 'AND')]:
+        if not one([(k, {lg: v})]): print('I18NLANG SELFTEST FAIL 短词英文未检出', lg, v); return 1
+        cases += 1
+    # 非拉丁内容（数字/符号/emoji/中文 key 值仅符号）不误报
+    if one([('k14', {'ru': '2048', 'ko': '🎉 12 / 20', 'ja': '{0} × {1} = {2}', 'ar': '★ ★ ★'})]):
+        print('I18NLANG SELFTEST FAIL 纯数字/符号/emoji 误报'); return 1
     cases += 1
-    if not one([('k5', {'ar': 'blocks your open three or four'})]): print('I18NLANG SELFTEST FAIL ar 英文 未检出'); return 1
+    # LATIN_ALLOW：全部 12 项合理缩写命中并正确计数
+    allowed_rows = [('联机', {'ru': 'LAN', 'ar': 'LAN'}), ('AI：', {'hi': 'AI：', 'ko': 'AI:', 'ja': 'AI：'}), ('经验', {'hi': 'XP'}),
+                    ('升到 LV ', {'ko': 'LV ', 'ja': 'LV '}), ('{0} 米', {'ko': '{0} m', 'ja': '{0} m'}), ('人机', {'ja': 'CPU'}), ('电脑 ○', {'ja': 'CPU ○'})]
+    p_l, st_l = validate(allowed_rows, set(), set(), LATIN_ALLOW)
+    if p_l or st_l['latin_legacy'] != 12 or st_l['latin_allow'] != 12:
+        print('I18NLANG SELFTEST FAIL LATIN_ALLOW 命中/计数', p_l[:3], st_l); return 1
     cases += 1
-    if not one([('k6', {'hi': 'blocks your path'})]): print('I18NLANG SELFTEST FAIL hi 英文 未检出'); return 1
+    # 未登记短词仍违规（即使同值在其他语言被允许）
+    if not one([('联机', {'ru': 'LAN', 'ko': 'LAN'})], allow_l={('ru', '联机')}): print('I18NLANG SELFTEST FAIL 未登记语言 LAN 未检出'); return 1
     cases += 1
-    if not one([('k7', {'ko': '🎉 Clear!'})]): print('I18NLANG SELFTEST FAIL ko 英文 未检出'); return 1
-    cases += 1
-    if not one([('k8', {'ja': 'Hit or stand?'})]): print('I18NLANG SELFTEST FAIL ja 英文 未检出'); return 1
-    cases += 1
-    if one([('k9', {'ru': 'OK', 'ar': 'N/A', 'ko': '2048'})]): print('I18NLANG SELFTEST FAIL 短词/数字误报'); return 1
-    cases += 1
-    # 豁免：命中不报，并计 legacy；未命中→过期豁免
-    p2, st2 = validate([('legacy-key-ko', {'ko': '周原'}), ('legacy-key-ru', {'ru': 'Already 21 — stand'})], han_allow={('ko', 'legacy-key-ko')}, script_allow={('ru', 'legacy-key-ru')})
+    # HAN / SCRIPT 豁免机制仍可用且正确计数
+    p2, st2 = validate([('legacy-key-ko', {'ko': '周原'}), ('legacy-key-ru', {'ru': 'Already 21 — stand'})], han_allow={('ko', 'legacy-key-ko')}, script_allow={('ru', 'legacy-key-ru')}, latin_allow=set())
     if p2 or st2['han_legacy'] != 1 or st2['script_legacy'] != 1:
-        print('I18NLANG SELFTEST FAIL 豁免通过/计数', p2, st2)
-        return 1
+        print('I18NLANG SELFTEST FAIL HAN/SCRIPT 豁免', p2, st2); return 1
     cases += 1
-    p3 = one([('fixed-key', {'ko': '지금 플레이'})], allow_h={('ko', 'fixed-key')}, allow_s=set())
-    if not any('过期 HAN 豁免' in x for x in p3):
-        print('I18NLANG SELFTEST FAIL 过期 HAN 豁免未报', p3)
-        return 1
+    # 过期豁免检测：HAN / SCRIPT / LATIN
+    p3 = one([('fixed-key', {'ko': '지금 플레이'})], allow_h={('ko', 'fixed-key')})
+    if not any('过期 HAN 豁免' in x for x in p3): print('I18NLANG SELFTEST FAIL 过期 HAN 豁免未报', p3); return 1
     cases += 1
-    p4 = one([('fixed2', {'ru': 'Уже 21 — стоп'})], allow_h=set(), allow_s={('ru', 'fixed2')})
-    if not any('过期 SCRIPT 豁免' in x for x in p4):
-        print('I18NLANG SELFTEST FAIL 过期 SCRIPT 豁免未报', p4)
-        return 1
+    p4 = one([('fixed2', {'ru': 'Уже 21 — стоп'})], allow_s={('ru', 'fixed2')})
+    if not any('过期 SCRIPT 豁免' in x for x in p4): print('I18NLANG SELFTEST FAIL 过期 SCRIPT 豁免未报', p4); return 1
+    cases += 1
+    p5 = one([('fixed3', {'ru': 'Сеть', 'ja': 'AI：'})], allow_l={('ru', 'fixed3')})
+    if not any('过期 LATIN 豁免' in x for x in p5): print('I18NLANG SELFTEST FAIL 过期 LATIN 豁免未报', p5); return 1
     cases += 1
     if not one([]): print('I18NLANG SELFTEST FAIL 空表未报'); return 1
     cases += 1
@@ -171,13 +193,13 @@ def main():
     for e in errs[:10]:
         probs.insert(0, '解析错误: ' + e)
     if probs:
-        print('I18NLANG FAIL violations=%d rows=%d hanChecked=%d scriptChecked=%d hanLegacy=%d scriptLegacy=%d staleAllow=?' % (
-            len(probs), st['rows'], st['han_checked'], st['script_checked'], st['han_legacy'], st['script_legacy']))
+        print('I18NLANG FAIL violations=%d rows=%d hanChecked=%d scriptChecked=%d hanLegacy=%d scriptLegacy=%d latinLegacy=%d latinAllow=%d' % (
+            len(probs), st['rows'], st['han_checked'], st['script_checked'], st['han_legacy'], st['script_legacy'], st['latin_legacy'], st['latin_allow']))
         for x in probs[:25]:
             print('  - ' + x)
         return 1
-    print('I18NLANG PASS rows=%d hanChecked=%d hanLegacy=%d scriptChecked=%d scriptLegacy=%d violations=0 staleAllow=0' % (
-        st['rows'], st['han_checked'], st['han_legacy'], st['script_checked'], st['script_legacy']))
+    print('I18NLANG PASS rows=%d hanChecked=%d hanLegacy=%d scriptChecked=%d scriptLegacy=%d latinLegacy=%d latinAllow=%d violations=0 staleAllow=0' % (
+        st['rows'], st['han_checked'], st['han_legacy'], st['script_checked'], st['script_legacy'], st['latin_legacy'], st['latin_allow']))
     return 0
 
 
