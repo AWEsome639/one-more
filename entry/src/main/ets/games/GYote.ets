@@ -941,7 +941,8 @@ export struct GYote {
   }
 
   build() {
-    Column({ space: 6 }) {
+    Column() {
+      Column({ space: 6 }) {
       Row({ space: Space.sm }) {
         Text(TG('约特棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
         Text(TG('落子、跳吃、再夺一子——先清空对手者胜！')).fontSize(FontSize.sm).fontColor(Palette.violet).textAlign(TextAlign.End).layoutWeight(1).maxLines(3)
@@ -1002,8 +1003,14 @@ export struct GYote {
       Text(TG('规则：5×6 棋盘，双方各 12 颗；每回合落子、走一格或跳过相邻敌子到空格并再移除对手盘面一子（若还有）。吃光对手者胜；双方≤3 颗或三次重复局面和棋；无子可动者负；单跳、无额外回合。'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(9)
     }
+      .width('100%')
+      .constraintSize({ maxWidth: 420 })
+      .padding({ left: Space.md, right: Space.md, top: 4 })
+      .alignItems(HorizontalAlign.Center)
+    }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: 4 })
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Center)
   }
 }

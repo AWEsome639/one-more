@@ -625,7 +625,8 @@ export struct GLiarsDice {
   }
 
   build() {
-    Column({ space: 6 }) {
+    Column() {
+      Column({ space: 6 }) {
       Row({ space: Space.sm }) {
         Text(TG('吹牛骰')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
         Text(TG('藏起骰子、叫牌诈唬，敢开牌吗？')).fontSize(FontSize.sm).fontColor(Palette.violet).textAlign(TextAlign.End).layoutWeight(1).maxLines(3)
@@ -724,8 +725,14 @@ export struct GLiarsDice {
       Text(TG('规则：各 5 颗骰子，1 不万能；叫牌须更大（数量更多，或同数量点数更大）；开牌数全场：达标挑战者输 1 颗，否则叫牌者输 1 颗；首轮你先叫，之后输家先叫；输光者败。'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(8)
     }
+      .width('100%')
+      .constraintSize({ maxWidth: 420 })
+      .padding({ left: Space.md, right: Space.md, top: 4 })
+      .alignItems(HorizontalAlign.Center)
+    }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: 4 })
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Center)
   }
 }
