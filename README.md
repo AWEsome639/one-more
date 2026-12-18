@@ -151,3 +151,6 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 <p align="center">
   <i>「点开就玩。」</i>
 </p>
+
+
+> **RC513 折叠内屏实测（§1100）**：onemore_fold 内屏 2224×2496 上三语通过——zh（`GOBBLETTEST self=PASS t1..t8 ms=547`；首次引导条下布局完整；提示 `提示：手牌→B2——从手牌落子，占据要点。` 2→1；放大子 B2→移子 C3+AI 应手，统计变 `你 红 · 场上 1`/`电脑 蓝 · 场上 2`，截图 `fold_gobblet_zh_light_rc513.png` 517,772 B / `_hint` 453,769 / `_mid` 462,744 / `_move` 459,385）、en 深色（435ms；`fold_gobblet_en_dark_rc513.png` 436,734 B，已目视两胶囊单行、页脚完整；hint 406,610）、de 浅色（459ms；469,500 B；hint 443,778）；折叠驱动 `fold_gobblet.py` 用实测令牌间距推 scale=3.1389；边界：折叠宽屏下内容为居中窄列、空格棋盘浅色对比偏淡、仅测内屏展开态；测后 emu=0、onemore_fold/onemore7 配置 3072/2048、C 19.33GB / D 49.54GB 空闲；最终包仍 RC513；门禁 49/49 PASS。
