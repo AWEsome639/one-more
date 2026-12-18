@@ -245,6 +245,7 @@ import { GPataxx } from '../games/GPataxx';
 import { GPGobblet } from '../games/GPGobblet';
 import { GLiarsDice } from '../games/GLiarsDice';
 import { GYote } from '../games/GYote';
+import { GTriad } from '../games/GTriad';
 import { GLockPattern } from '../games/GLockPattern';
 import { GLogicalSyllogisms } from '../games/GLogicalSyllogisms';
 import { GMagicSquares } from '../games/GMagicSquares';
@@ -3065,6 +3066,8 @@ struct GameHost {
             GLiarsDice({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'yote') {
             GYote({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+          } else if (this.gameId === 'triad') {
+            GTriad({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'grundy') {
             GGrundy({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'treblecross') {

@@ -440,6 +440,7 @@ export class GameIcons {
       case 'gobblet': return $r('app.media.gico_gobblet');
       case 'liars_dice': return $r('app.media.gico_liars_dice');
       case 'yote': return $r('app.media.gico_yote');
+      case 'triad': return $r('app.media.gico_triad');
       default: return undefined;
     }
   }
