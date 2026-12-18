@@ -63,6 +63,7 @@ GATES = [
     ('多语言覆盖', ['tools/check_i18n_coverage.py']),
     ('多语言表归属', ['tools/check_i18n_orphans.py']),
     ('译文语种卫生', ['tools/check_i18n_language_hygiene.py']),
+    ('名称标语语种', ['tools/check_i18n_titles_hygiene.py']),
 ]
 
 
