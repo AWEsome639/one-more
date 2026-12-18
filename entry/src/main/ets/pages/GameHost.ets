@@ -240,6 +240,7 @@ import { GChopsticks } from '../games/GChopsticks';
 import { GTreblecross } from '../games/GTreblecross';
 import { GGrundy } from '../games/GGrundy';
 import { GPig } from '../games/GPig';
+import { GPente } from '../games/GPente';
 import { GLockPattern } from '../games/GLockPattern';
 import { GLogicalSyllogisms } from '../games/GLogicalSyllogisms';
 import { GMagicSquares } from '../games/GMagicSquares';
@@ -3050,6 +3051,8 @@ struct GameHost {
             GChopsticks({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'pig') {
             GPig({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+          } else if (this.gameId === 'pente') {
+            GPente({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'grundy') {
             GGrundy({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'treblecross') {
