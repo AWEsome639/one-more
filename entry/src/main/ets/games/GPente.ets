@@ -684,7 +684,8 @@ export struct GPente {
   }
 
   build() {
-    Column({ space: Space.xs }) {
+    Column() {
+      Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('五子夹吃')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
         Text(TG('连五或吃 5 对胜')).fontSize(FontSize.sm).fontColor(Palette.violet).textAlign(TextAlign.End).layoutWeight(1).maxLines(2)
@@ -744,8 +745,14 @@ export struct GPente {
       Text(TG('规则：9×9，你执黑先下。横/竖/斜连成五子胜；落子后把对方恰好两颗相邻子夹在自己的两子间即吃掉，吃满 5 对（10 颗）也胜；下满无人达成则和棋。电脑：简单（提示 3，浅层）、普通（提示 2，两步）、困难（提示 1，四层 α-β），只读公开棋盘。胜 100、和 40、负 20 分。'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(14)
     }
+      .width('100%')
+      .constraintSize({ maxWidth: 420 })
+      .padding({ left: Space.md, right: Space.md, top: Space.sm })
+      .alignItems(HorizontalAlign.Center)
+    }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Center)
   }
 }

@@ -375,7 +375,8 @@ export struct GGrundy {
   }
 
   build() {
-    Column({ space: Space.xs }) {
+    Column() {
+      Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('格伦迪分堆')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
         Text(TG2('已走 {0} 手', this.moves)).fontSize(FontSize.sm).fontColor(Palette.violet)
@@ -428,8 +429,14 @@ export struct GGrundy {
       Text(TG('规则：开局一堆 20 颗石子。两人轮流选一堆（至少 3 颗），把它分成两堆不相等的正整数（如 5→1+4 或 2+3；不能 4→2+2）。1 颗或 2 颗的堆不能再拆。轮到谁没有任何可拆的堆，谁就输——没有和棋。困难电脑与提示使用 Sprague–Grundy 值：每堆 n 颗的 SG 值 g(n) 的异或和决定局面（0 是必败位）；g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0，所以开局 20 颗的异或和是 0（先手必败位）。困难档总把异或和 0 留给对手；普通档总拆最大的一堆且尽量只拆出 1；简单档随机拆。获胜得 100 分，落败得 20 分。'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(22)
     }
+      .width('100%')
+      .constraintSize({ maxWidth: 420 })
+      .padding({ left: Space.md, right: Space.md, top: Space.sm })
+      .alignItems(HorizontalAlign.Center)
+    }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Center)
   }
 }

@@ -379,7 +379,8 @@ export struct GTreblecross {
   private isX(i: number): boolean { return ((this.boardMask >> i) & 1) === 1; }
 
   build() {
-    Column({ space: Space.xs }) {
+    Column() {
+      Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('连三成线')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
         Text(TG2('已走 {0} 手', this.moves)).fontSize(FontSize.sm).fontColor(Palette.violet)
@@ -426,8 +427,14 @@ export struct GTreblecross {
       Text(TG('规则：12 格排成一行，轮流在空格落 X。谁先让横向连续三格都是 X，谁就立即获胜；12 格填满前必然出现三连，所以没有和棋。困难电脑与提示用全部 4096 个状态的精确 W/L/D 逆推（N=12 开局是后手必胜位）：困难会最快取胜、最慢落败；普通档会立即取胜，并尽量不把下一步连三的机会送给对手；简单档随机落子。获胜得 100 分，负或和得 20 分。'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(22)
     }
+      .width('100%')
+      .constraintSize({ maxWidth: 420 })
+      .padding({ left: Space.md, right: Space.md, top: Space.sm })
+      .alignItems(HorizontalAlign.Center)
+    }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Center)
   }
 }

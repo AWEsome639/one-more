@@ -558,7 +558,8 @@ export struct GHearts {
   }
 
   build() {
-    Column({ space: Space.xs }) {
+    Column() {
+      Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('红心大战')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
         Text(TG2('第 {0} / {1} 墩', this.trickNo, 13)).fontSize(FontSize.sm).fontColor(Palette.rose)
@@ -612,8 +613,14 @@ export struct GHearts {
       Text(TG('规则（无传牌）：4 人各 13 张、共 13 墩；每墩出一张并必须跟首张花色，无该花色可垫任意牌。红心每张罚 1 分，黑桃 Q 罚 13 分，罚分越低越好；持 ♣2 者首墩先出 ♣2，首墩不能出红心或黑桃 Q（手里只剩罚分牌除外）；红心被垫出后「破」才能领出红心（只剩红心除外）。一人收齐全部红心与黑桃 Q（26 分）则他得 0 分、其余三家各得 26 分。最低罚分胜，并列最低算过关；得分 = max(20, 100 − 5 × 你的罚分)。'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(10)
     }
+      .width('100%')
+      .constraintSize({ maxWidth: 420 })
+      .padding({ left: Space.md, right: Space.md, top: Space.sm })
+      .alignItems(HorizontalAlign.Center)
+    }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Center)
   }
 }

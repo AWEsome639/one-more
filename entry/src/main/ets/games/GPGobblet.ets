@@ -1162,7 +1162,8 @@ export struct GPGobblet {
   }
 
   build() {
-    Column({ space: 5 }) {
+    Column() {
+      Column({ space: 5 }) {
       Row({ space: Space.sm }) {
         Text(TG('吞噬井字棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
         Text(TG('大子吞小子，先连三子者胜')).fontSize(FontSize.sm).fontColor(Palette.violet).textAlign(TextAlign.End).layoutWeight(1).maxLines(2)
@@ -1270,8 +1271,14 @@ export struct GPGobblet {
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(11)
       }
     }
+      .width('100%')
+      .constraintSize({ maxWidth: 420 })
+      .padding({ left: Space.md, right: Space.md, top: 4 })
+      .alignItems(HorizontalAlign.Center)
+    }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: 4 })
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Center)
   }
 }

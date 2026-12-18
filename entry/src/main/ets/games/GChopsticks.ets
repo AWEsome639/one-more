@@ -520,7 +520,8 @@ export struct GChopsticks {
   private myHigh(): number { return this.turn === 0 ? this.d1() : this.d3(); }
 
   build() {
-    Column({ space: Space.xs }) {
+    Column() {
+      Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('手指游戏')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
         Text(TG2('已走 {0} 手', this.moves)).fontSize(FontSize.sm).fontColor(Palette.violet)
@@ -589,8 +590,14 @@ export struct GChopsticks {
       Text(TG('规则：双方各有两只手，初始每只都是 1（每只 1–4，0 为死手）。轮流出手：① 攻击——用自己一只活手碰对手一只活手，被碰的手加上你的手指数，达到 5 或更多立即变成 0（死手不能再攻击、不能被打，也不能靠分牌复活）；② 分牌——两只手都活着时，可把两手指头总数重新分成两只都至少 1、至多 4 的组合（如 2+2→1+3、2+3→1+4），结果不变不算一手。使对手两只手都死的一手立即获胜。困难电脑与提示用 225 个合法局面的精确胜负逆推（160 胜 / 65 负 / 无理论和棋）：把必败位留给对手最优。同一局面（同一方走、四手相同）第三次出现判和。胜 100 分，负或和 20 分。'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(14)
     }
+      .width('100%')
+      .constraintSize({ maxWidth: 420 })
+      .padding({ left: Space.md, right: Space.md, top: Space.sm })
+      .alignItems(HorizontalAlign.Center)
+    }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Center)
   }
 }

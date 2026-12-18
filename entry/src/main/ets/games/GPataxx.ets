@@ -779,7 +779,8 @@ export struct GPataxx {
   }
 
   build() {
-    Column({ space: Space.xs }) {
+    Column() {
+      Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('吸格棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
         Text(TG('克隆或跳跃，子多者胜')).fontSize(FontSize.sm).fontColor(Palette.violet).textAlign(TextAlign.End).layoutWeight(1).maxLines(2)
@@ -841,8 +842,14 @@ export struct GPataxx {
       Text(TG('规则：7×7，黑子占右上与左下角、白子占左上与右下角，你执黑先下。每步克隆（到相邻空格，原位保留）或跳跃（到两格空格，原位腾空），落点 8 邻域内的白子全部翻成黑子。满盘或双方无子可走时结束，子多者胜、相等和棋；无步可走者过手。电脑：简单 1 层、普通 2 层、困难 3 层 α-β，只读公开棋盘。胜 100、和 40、负 20 分。'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(14)
     }
+      .width('100%')
+      .constraintSize({ maxWidth: 420 })
+      .padding({ left: Space.md, right: Space.md, top: Space.sm })
+      .alignItems(HorizontalAlign.Center)
+    }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Center)
   }
 }

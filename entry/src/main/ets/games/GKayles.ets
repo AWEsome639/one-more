@@ -320,7 +320,8 @@ export struct GKayles {
   private fallenCount(): number { return 13 - this.popcount(this.pinsMask); }
 
   build() {
-    Column({ space: Space.xs }) {
+    Column() {
+      Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('凯尔斯保龄球')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
         Text(TG2('已倒 {0} / 13 只', this.fallenCount())).fontSize(FontSize.sm).fontColor(Palette.violet)
@@ -371,8 +372,14 @@ export struct GKayles {
       Text(TG('规则：13 只保龄瓶排成一排。两人轮流出手——每次倒掉 1 只，或倒相邻的 2 只（中间隔着已倒的瓶就不算相邻）。倒掉最后一只瓶者获胜。困难电脑与提示使用 Sprague–Grundy 值：每一段连续瓶子的 SG 值异或和决定局面；把异或和 0（必败位）留给对手就是最优。获胜得 100 分，落败得 20 分。'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(10)
     }
+      .width('100%')
+      .constraintSize({ maxWidth: 420 })
+      .padding({ left: Space.md, right: Space.md, top: Space.sm })
+      .alignItems(HorizontalAlign.Center)
+    }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Center)
   }
 }
