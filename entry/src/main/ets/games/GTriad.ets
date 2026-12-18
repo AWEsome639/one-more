@@ -11,14 +11,16 @@
  *           若剩余全部牌里已不存在任何三合，则本局结束。盘面会一直给玩家可找的三合。
  *   终局：剩余牌为空（全清）额外 +10；全程零失误额外 +5。本作单人解谜，自然结束即通关（solved=true）；分数 = 三合数×3 + 奖励（错选已扣）。
  *   难度（GameDiff.of('triad')）：简单 牌堆共 36 张 / 提示 3 次；普通 54 张 / 提示 2 次；困难 81 张 / 提示 1 次。
- *   提示：用精确枚举求解器找出盘面上一组三合并高亮 3 张；不代选、不扣分、次数用完提示用尽文案。
+ *   提示：用精确枚举求解器找出盘面上一组三合并高亮 3 张；同时用「为什么」讲解逐项给出四项关系
+ *         （`颜色 ≠ · 形状 = · 数量 ≠ · 大小 ≠`，`=` 三张全同 / `≠` 三张全异；顺序固定 颜色/形状/数量/大小），
+ *         不代选、不扣分、次数用完提示用尽文案；只读取当前公开盘面。
  *   求解器：三合判定纯函数 triadIsSet；triadFind 枚举全部三张组合返回首组（升序）；全牌堆 81 张共有 1080 组三合（自测 t2 可复算）。
  *   随机：Park–Miller 16807 确定性洗牌；测试种子固定。AI/提示只读取当前公开盘面，不作弊。
  *   日志：TRIAD_START diff hintsMax total seed board=..；TRIAD_FOUND a b c cards found score remaining deck board=..；
- *         TRIAD_WRONG a b c penalty mistakes score；TRIAD_REDEAL remaining board=.. deck=..；TRIAD_HINT a b c cards hintsLeft；
+ *         TRIAD_WRONG a b c penalty mistakes score；TRIAD_REDEAL remaining board=.. deck=..；TRIAD_HINT a b c cards hintsLeft rel=四项关系；
  *         TRIAD_END solved cleared score found mistakes remaining hintsUsed diff bonus reason；TRIADTEST self=PASS t1..t8 ms=..。
- *   自测：t1 牌堆 81 唯一/分布 27×3/判定夹具；t2 全牌堆 1080 组三合穷举；t3 求解器合法与无解；t4 同种子确定/异种子不同；
- *         t5 三档牌数/提示与初始 54 张；t6 错选扣分下限与清零；t7 提示高亮合法并扣次数/用尽文案；t8 自动求解整局通关、守恒、计分与零失误奖励。
+ *   自测：t1 牌堆 81 唯一/分布 27×3/判定夹具/关系夹具；t2 全牌堆 1080 组三合穷举；t3 求解器合法与无解；t4 同种子确定/异种子不同；
+ *         t5 三档牌数/提示与初始 54 张；t6 错选扣分下限与清零；t7 提示高亮合法 + 讲解文案逐字符合关系与扣次数/用尽文案；t8 自动求解整局通关、守恒、计分与零失误奖励。
  */
 
 import { FontSize, Space, Palette, Theme } from '../core/Design';
@@ -53,6 +55,20 @@ export function triadIsSet(a: number, b: number, c: number): boolean {
   const za: number = trSize(a); const zb: number = trSize(b); const zc: number = trSize(c);
   if (!((za === zb && zb === zc) || (za !== zb && za !== zc && zb !== zc))) { return false; }
   return true;
+}
+
+/** 四项关系串（仅用于合法三合的四项同/异讲解）：依次 颜色/形状/数量/大小；三张全同 → '='，否则 → '≠'（合法三合时即全异）。 */
+export function triadRelation(a: number, b: number, c: number): string {
+  const rels: string[] = [];
+  const ca: number = trColor(a); const cb: number = trColor(b); const cc: number = trColor(c);
+  rels.push((ca === cb && cb === cc) ? '=' : '≠');
+  const sa: number = trShape(a); const sb: number = trShape(b); const sc: number = trShape(c);
+  rels.push((sa === sb && sb === sc) ? '=' : '≠');
+  const na: number = trCount(a); const nb: number = trCount(b); const nc: number = trCount(c);
+  rels.push((na === nb && nb === nc) ? '=' : '≠');
+  const za: number = trSize(a); const zb: number = trSize(b); const zc: number = trSize(c);
+  rels.push((za === zb && zb === zc) ? '=' : '≠');
+  return rels.join(',');
 }
 
 /** 在一列牌码中枚举三张组合，返回按 (i,j,k) 字典序找到的第一组三合；无则 []。空位 -1 自动忽略。 */
@@ -341,6 +357,18 @@ export struct GTriad {
 
   private phaseInvalid(): boolean { return this.overNow(); }
 
+  /** 把一组牌的三合「为什么」拼成当前语言的讲解：颜色/形状/数量/大小 各自 '='（全同）或 '≠'（全异） */
+  private explainTriad(a: number, b: number, c: number): string {
+    const rel: string = triadRelation(a, b, c);
+    const labels: string[] = [TG('颜色'), TG('形状'), TG('数量'), TG('大小')];
+    const parts: string[] = [];
+    for (let i = 0; i < 4; i++) {
+      const sign: string = rel.charAt(i * 2) === '=' ? '=' : '≠';
+      parts.push(labels[i] + ' ' + sign);
+    }
+    return parts.join(' · ');
+  }
+
   private hint(): void {
     if (this.overNow()) { return; }
     if (this.hintsLeft <= 0) {
@@ -352,11 +380,11 @@ export struct GTriad {
     this.hintSlots = t;
     this.hintsLeft -= 1;
     this.selected = [];
-    this.msg = TG('提示：高亮的 3 张牌能组成三合。');
+    const a: number = t[0]; const b: number = t[1]; const c: number = t[2];
+    this.msg = TG('提示') + ': ' + this.explainTriad(this.board[a], this.board[b], this.board[c]);
     if (!this.testing) {
       Haptics.tap();
-      const a: number = t[0]; const b: number = t[1]; const c: number = t[2];
-      console.info('TRIAD_HINT a=' + String(a) + ' b=' + String(b) + ' c=' + String(c) + ' cards=' + String(this.board[a]) + ',' + String(this.board[b]) + ',' + String(this.board[c]) + ' hintsLeft=' + String(this.hintsLeft));
+      console.info('TRIAD_HINT a=' + String(a) + ' b=' + String(b) + ' c=' + String(c) + ' cards=' + String(this.board[a]) + ',' + String(this.board[b]) + ',' + String(this.board[c]) + ' hintsLeft=' + String(this.hintsLeft) + ' rel=' + triadRelation(this.board[a], this.board[b], this.board[c]));
     }
   }
 
@@ -429,7 +457,7 @@ export struct GTriad {
       if (c < 0 || c >= 81 || seen[c]) { uniq = false; } else { seen[c] = true; }
       if (trColor(c) === 0) { c0 += 1; } else if (trColor(c) === 1) { c1 += 1; } else { c2 += 1; }
     }
-    const t1: boolean = uniq && c0 === 27 && c1 === 27 && c2 === 27 && triadIsSet(0, 1, 2) && triadIsSet(0, 40, 80) && !triadIsSet(0, 1, 3) && !triadIsSet(0, 40, 79);
+    const t1: boolean = uniq && c0 === 27 && c1 === 27 && c2 === 27 && triadIsSet(0, 1, 2) && triadIsSet(0, 40, 80) && !triadIsSet(0, 1, 3) && !triadIsSet(0, 40, 79) && triadRelation(0, 1, 2) === '=,=,=,≠' && triadRelation(0, 13, 26) === '=,≠,≠,≠' && triadRelation(0, 40, 80) === '≠,≠,≠,≠' && triadRelation(0, 1, 2).split(',').length === 4;
     // t2 全牌堆 81 张共 1080 组三合
     const full: number[] = [];
     for (let i = 0; i < 81; i++) { full.push(i); }
@@ -470,9 +498,15 @@ export struct GTriad {
     this.hint();
     const ht: number[] = this.hintSlots;
     let hintValid: boolean = ht.length === 3 && this.selected.length === 0 && this.hintsLeft === 1;
-    if (hintValid) { hintValid = triadIsSet(this.board[ht[0]], this.board[ht[1]], this.board[ht[2]]); }
+    let hintWhyOk: boolean = false;
+    if (hintValid) {
+      hintValid = triadIsSet(this.board[ht[0]], this.board[ht[1]], this.board[ht[2]]);
+      const why: string = this.explainTriad(this.board[ht[0]], this.board[ht[1]], this.board[ht[2]]);
+      const rel: string = triadRelation(this.board[ht[0]], this.board[ht[1]], this.board[ht[2]]);
+      hintWhyOk = this.msg === TG('提示') + ': ' + why && rel.split(',').length === 4 && this.msg.indexOf('≠') >= 0 && why.indexOf(' · ') >= 0;
+    }
     this.hint(); const leftAfter2: number = this.hintsLeft;
-    this.hint(); const t7: boolean = hintValid && leftAfter2 === 0 && this.hintsLeft === 0 && this.msg === TG('提示次数用完了，靠你自己啦！');
+    this.hint(); const t7: boolean = hintValid && hintWhyOk && leftAfter2 === 0 && this.hintsLeft === 0 && this.msg === TG('提示次数用完了，靠你自己啦！');
     // t8 自动求解整局：通关、守恒、计分与奖励
     this.testSeed = 424242; this.reset();
     let guard: number = 0;
@@ -572,7 +606,7 @@ export struct GTriad {
         .padding({ top: 2, bottom: 2 })
 
         Text(this.msg)
-          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).maxLines(3)
+          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).maxLines(4)
           .width('100%')
 
         Row({ space: Space.xs }) {
