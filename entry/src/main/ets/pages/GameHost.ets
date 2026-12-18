@@ -243,6 +243,7 @@ import { GPig } from '../games/GPig';
 import { GPente } from '../games/GPente';
 import { GPataxx } from '../games/GPataxx';
 import { GPGobblet } from '../games/GPGobblet';
+import { GLiarsDice } from '../games/GLiarsDice';
 import { GLockPattern } from '../games/GLockPattern';
 import { GLogicalSyllogisms } from '../games/GLogicalSyllogisms';
 import { GMagicSquares } from '../games/GMagicSquares';
@@ -3059,6 +3060,8 @@ struct GameHost {
             GPataxx({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'gobblet') {
             GPGobblet({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+          } else if (this.gameId === 'liars_dice') {
+            GLiarsDice({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'grundy') {
             GGrundy({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'treblecross') {

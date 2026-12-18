@@ -491,6 +491,7 @@ export const GAMES: GameMeta[] = [
   { id: 'pente', name: '五子夹吃', tagline: '九路棋盘：连成五子，或夹吃五对，先达成者胜', category: GameCategory.BOARD, icon: '⚫', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 10, tags: ['pente', 'five_in_a_row', 'capture', 'abstract', 'board', 'ai', 'hint', 'tap'], enName: 'Pente', enTagline: 'Line up five or capture five pairs on a 9×9 board — a tactical duel of threats and blocks' },
   { id: 'ataxx', name: '吸格棋', tagline: '七路翻转棋：克隆或跳跃，落地翻转相邻敌子，子多者胜', category: GameCategory.BOARD, icon: '⚪', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 10, tags: ['ataxx', 'flip', 'clone', 'jump', 'abstract', 'board', 'ai', 'hint', 'tap'], enName: 'Ataxx', enTagline: 'Ataxx on 7×7: clone or jump, flip adjacent enemies, and win with the most pieces' },
   { id: 'gobblet', name: '吞噬井字棋', tagline: '三乘三叠吞棋：大子盖小子、顶子可移动，先连三子者胜', category: GameCategory.BOARD, icon: '🔴', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 10, tags: ['gobblet', 'gobblers', 'stack', 'cover', 'tic-tac-toe', 'abstract', 'board', 'ai', 'hint', 'tap'], enName: 'Gobblet', enTagline: 'Stack, Gobble, and Win!' },
+  { id: 'liars_dice', name: '吹牛骰', tagline: '藏起骰子、叫牌诈唬，敢开牌吗？', category: GameCategory.CLASSIC, icon: '🎲', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['liars_dice', 'dice', 'bluff', 'bidding', 'probability', 'classic', 'ai', 'hint', 'tap'], enName: 'Liar\'s Dice', enTagline: 'Bluff your bids, call the liar — last die standing wins!' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */
