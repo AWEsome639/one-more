@@ -15,6 +15,7 @@
  *   GOBBLET_AI diff=.. kind=.. from=.. to=.. size=.. p=.. a=.. moves=.. ms=..；GOBBLET_HINT kind=.. from=.. to=.. hintsLeft=..；
  *   GOBBLET_END solved score diff moves p a winner=player|ai|draw hintsUsed reason=line|threefold|nomove；p/a 为双方场上可见顶子数。
  * 自测：GOBBLETTEST t1..t8（常量/坐标/初始 27 步；手牌放置/盖子/尺寸合法性；移动顶子翻开与盖己子；被压子不可动/同格/等大限制；AI 三档合法确定/必胜/必堵；提示六类 win/block/cover/move/place/none；胜负规则含同时三连与三次重复和棋；多步应用撤销复原/无步 AI 返回/重置）。
+ * 联机（LAN 54）：LanLobby 白名单 gobblet；房主=红(1)先手、加入方=蓝(2)；动作协议 'm<from>,<size>,<to>'（from=-1 手牌；size 1..3；to 0..8），双方用同一 applyMove 确定性演化；支持观战回放（LanMatch.applySync 顺序回调）、暂停冻结、投票重开（局内重开按钮发 sendRestartReq）、快捷喊话（GameHost 浮层）、复盘历史（LanMatch.history）；提示按本地颜色计算；runLanTest 双角色协议自测 GOBBLETLANTEST；日志 GOBBLET_MOVE who=local color=.. / GOBBLET_LAN_REMOTE color=.. / GOBBLET_LAN_REJECT reason=.. / GOBBLET_END ... lan=1。
  */
 
 import { FontSize, Space, Palette, Theme } from '../core/Design';
@@ -23,6 +24,7 @@ import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 interface GobMove {
   from: number;
@@ -86,6 +88,7 @@ export struct GPGobblet {
   private testing: boolean = false;
   private aiSeq: number = 0;
   private outcome: number = 0;
+  private remoteApplying: boolean = false;
 
   private handSlots: number[] = [3, 3, 2, 2, 1, 1];
   private cells: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8];
@@ -95,8 +98,10 @@ export struct GPGobblet {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
-    setTimeout(() => { this.runSelfTest(); }, 80);
+    if (!LanMatch.isActive()) { this.runLanTest(); }
+    if (!LanMatch.isActive()) { setTimeout(() => { this.runSelfTest(); }, 80); }
   }
 
   onRestart(): void { this.reset(); }
@@ -126,6 +131,28 @@ export struct GPGobblet {
   private sizeOf(code: number): number { return code % 10; }
 
   private handOf(color: number): number[] { return color === 1 ? this.resP : this.resA; }
+
+  /** 本地玩家颜色：单机=红(1)；联机房主=红(1)、加入方=蓝(2) */
+  private myColor(): number {
+    if (!LanMatch.isActive()) { return 1; }
+    return LanMatch.mySide() === Side.GUEST ? 2 : 1;
+  }
+
+  /** 胜者颜色 → 本地视角结果（+1 本地胜 / 0 和 / -1 本地负） */
+  private outcomeForWinner(w: number): number {
+    if (w === 0) { return 0; }
+    return w === this.myColor() ? 1 : -1;
+  }
+
+  /** 本地是否可操作：单机看 turn===0；联机还要求 myTurn（观战/暂停恒 false）且轮到本地颜色 */
+  private canAct(): boolean {
+    if (this.over || this.testing) { return false; }
+    if (LanMatch.isActive()) {
+      if (LanMatch.isPaused() || !LanMatch.myTurn()) { return false; }
+      return this.turn === this.myColor() - 1;
+    }
+    return this.turn === 0;
+  }
 
   private topColorAt(idx: number): number {
     const st: number[] = this.stacks[idx];
@@ -192,10 +219,14 @@ export struct GPGobblet {
     this.hintTo = -1;
     this.clearGob();
     this.history.push(this.posKey(1));
-    this.msg = TG('3×3 叠吞井字棋：双方各有大、中、小棋子 2 枚。轮到你时，可从手牌放一枚到空格或盖住更小的子，或移动盘面上己方的顶子（移走会露出下面的棋子）；先让 3 枚己方顶子连成一线者胜，三次重复局面则和棋。');
+    if (LanMatch.isActive()) {
+      this.msg = TG('联机对局：红方先手、蓝方后手。');
+    } else {
+      this.msg = TG('3×3 叠吞井字棋：双方各有大、中、小棋子 2 枚。轮到你时，可从手牌放一枚到空格或盖住更小的子，或移动盘面上己方的顶子（移走会露出下面的棋子）；先让 3 枚己方顶子连成一线者胜，三次重复局面则和棋。');
+    }
     this.startedAt = Date.now();
     this.sync();
-    console.info('GOBBLET_START diff=' + String(this.diff) + ' hints=' + String(this.hintsMax) + ' p=6 a=6 moves=0');
+    console.info('GOBBLET_START diff=' + String(this.diff) + ' hints=' + String(this.hintsMax) + ' p=6 a=6 moves=0 lan=' + (LanMatch.isActive() ? '1' : '0'));
   }
 
   // ───────── 规则：合法步 / 应用 / 撤销 / 连线 / 重复 ─────────
@@ -486,25 +517,26 @@ export struct GPGobblet {
 
   // ───────── 提示 ─────────
 
-  private chooseHint(): GobHint {
-    const moves: GobMove[] = this.movesOf(1);
+  private chooseHint(color: number): GobHint {
+    const opp: number = 3 - color;
+    const moves: GobMove[] = this.movesOf(color);
     if (moves.length === 0) { return { from: -1, size: 0, to: -1, kind: 'none' }; }
     for (let i = 0; i < moves.length; i++) {
-      const res: GobRes = this.applyMove(1, moves[i]);
-      const win: boolean = this.hasLine(1);
+      const res: GobRes = this.applyMove(color, moves[i]);
+      const win: boolean = this.hasLine(color);
       this.undoMove(res);
       if (win) { return { from: moves[i].from, size: moves[i].size, to: moves[i].to, kind: 'win' }; }
     }
-    const oppThreatNow: boolean = this.canWinNow(2);
+    const oppThreatNow: boolean = this.canWinNow(opp);
     let best: GobMove = moves[0];
     let bestSc: number = -1e18;
     let bestBlock: boolean = false;
     for (let i = 0; i < moves.length; i++) {
       const m: GobMove = moves[i];
-      const res: GobRes = this.applyMove(1, m);
-      const oppLineNow: boolean = this.hasLine(2);
-      const base: number = -this.evalBoard();
-      const stillThreat: boolean = oppLineNow ? true : this.canWinNow(2);
+      const res: GobRes = this.applyMove(color, m);
+      const oppLineNow: boolean = this.hasLine(opp);
+      const base: number = color === 2 ? this.evalBoard() : -this.evalBoard();
+      const stillThreat: boolean = oppLineNow ? true : this.canWinNow(opp);
       this.undoMove(res);
       const blocks: boolean = oppThreatNow && !stillThreat;
       let sc: number = base + (m.cover ? 34 : 0) + (m.from === -1 ? 0 : 24);
@@ -530,12 +562,13 @@ export struct GPGobblet {
 
   private canSelectBoard(idx: number): boolean {
     if (idx < 0 || idx > 8) { return false; }
-    return this.topColorAt(idx) === 1;
+    return this.topColorAt(idx) === this.myColor();
   }
 
   private onHand(slot: number): void {
-    if (this.over || this.turn !== 0 || this.testing) { return; }
-    if (!this.hasSlot(this.pHand, slot)) { return; }
+    if (!this.canAct()) { return; }
+    const uiHand: number[] = this.myColor() === 1 ? this.pHand : this.aHand;
+    if (!this.hasSlot(uiHand, slot)) { return; }
     const s: number = this.handSlots[slot];
     this.hintFrom = -1;
     this.hintTo = -1;
@@ -553,10 +586,10 @@ export struct GPGobblet {
   }
 
   private onCell(idx: number): void {
-    if (this.over || this.turn !== 0 || this.testing) { return; }
+    if (!this.canAct()) { return; }
     if (this.selKind === 1) {
       const m: GobMove = { from: -1, size: this.selSize, to: idx, cover: false };
-      if (this.moveLegal(1, -1, this.selSize, idx)) {
+      if (this.moveLegal(this.myColor(), -1, this.selSize, idx)) {
         this.selKind = 0;
         this.selSize = 0;
         this.playPlayer(m);
@@ -586,7 +619,7 @@ export struct GPGobblet {
         this.sync();
         return;
       }
-      if (sz > 0 && this.moveLegal(1, this.selCell, sz, idx)) {
+      if (sz > 0 && this.moveLegal(this.myColor(), this.selCell, sz, idx)) {
         const from: number = this.selCell;
         this.selKind = 0;
         this.selCell = -1;
@@ -620,12 +653,14 @@ export struct GPGobblet {
   }
 
   private playPlayer(m: GobMove): void {
+    const lc: number = this.myColor();
+    const oc: number = 3 - lc;
     this.aiSeq += 1;
     this.hintFrom = -1;
     this.hintTo = -1;
     const cover: boolean = this.stacks[m.to].length > 0;
     const actual: GobMove = { from: m.from, size: m.size, to: m.to, cover: cover };
-    const res: GobRes = this.applyMove(1, actual);
+    const res: GobRes = this.applyMove(lc, actual);
     const kind: string = this.kindOf(actual);
     this.sync();
     this.moves += 1;
@@ -635,12 +670,23 @@ export struct GPGobblet {
     else if (kind === 'cover') { this.msg = TG2('你落子 {0}，盖住了下面的棋子。', tn); }
     else if (kind === 'move') { this.msg = TG2('你把顶子移到 {0}。', tn); }
     else { this.msg = TG2('你把顶子移到 {0}，盖住了下面的棋子。', tn); }
-    console.info('GOBBLET_MOVE who=player kind=' + kind + ' from=' + this.fromName(actual) + ' to=' + tn + ' size=' + String(actual.size) + ' p=' + String(this.pTops) + ' a=' + String(this.aTops) + ' moves=' + String(this.moves));
-    const w: number = this.winnerIfMoved(1);
-    if (w !== 0) { this.finish(w === 1 ? 1 : -1, 'line'); return; }
-    const cnt: number = this.notePos(2);
+    const lanOn: boolean = LanMatch.isActive();
+    if (lanOn) {
+      LanMatch.record('m' + String(actual.from) + ',' + String(actual.size) + ',' + String(actual.to));
+      console.info('GOBBLET_MOVE who=local color=' + String(lc) + ' kind=' + kind + ' from=' + this.fromName(actual) + ' to=' + tn + ' size=' + String(actual.size) + ' p=' + String(this.pTops) + ' a=' + String(this.aTops) + ' moves=' + String(this.moves) + ' lan=1');
+    } else {
+      console.info('GOBBLET_MOVE who=player kind=' + kind + ' from=' + this.fromName(actual) + ' to=' + tn + ' size=' + String(actual.size) + ' p=' + String(this.pTops) + ' a=' + String(this.aTops) + ' moves=' + String(this.moves));
+    }
+    const w: number = this.winnerIfMoved(lc);
+    if (w !== 0) { this.finish(this.outcomeForWinner(w), 'line'); return; }
+    const cnt: number = this.notePos(oc);
     if (cnt >= 3) { this.finish(0, 'threefold'); return; }
-    if (this.movesOf(2).length === 0) { this.finish(0, 'nomove'); return; }
+    if (this.movesOf(oc).length === 0) { this.finish(0, 'nomove'); return; }
+    if (lanOn) {
+      this.turn = oc - 1;
+      this.sync();
+      return;
+    }
     this.turn = 1;
     this.msg = TG('电脑思考中…');
     this.sync();
@@ -656,7 +702,7 @@ export struct GPGobblet {
   }
 
   private aiStep(): void {
-    if (this.over || this.turn !== 1 || this.testing) { return; }
+    if (this.over || this.turn !== 1 || this.testing || LanMatch.isActive()) { return; }
     const t0: number = Date.now();
     let mv: GobMove = this.pickAiMove(this.diff);
     const thinkMs: number = Date.now() - t0;
@@ -686,6 +732,85 @@ export struct GPGobblet {
     this.sync();
   }
 
+  // ───────── 局域网联机（房主=红先手，加入方=蓝；协议 m<from>,<size>,<to>） ─────────
+
+  /** 收到对方动作（或观战回放）：m<from>,<size>,<to>；按当前 turn 推行动方并用同一 applyMove 演化 */
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.over || this.testing || d.length < 4) { return; }
+    if (d.charAt(0) !== 'm') { return; }
+    const seg: string[] = d.substring(1).split(',');
+    if (seg.length < 3) { return; }
+    const from: number = Number.parseInt(seg[0], 10);
+    const size: number = Number.parseInt(seg[1], 10);
+    const to: number = Number.parseInt(seg[2], 10);
+    if (isNaN(from) || isNaN(size) || isNaN(to)) { return; }
+    const mover: number = this.turn === 0 ? 1 : 2;
+    // 实时联机接收：LanMatch.receive 已把 turn 切到本地，myTurn() 为真；观战时 myTurn() 恒为假（跳过颜色校验以允许回放双方）
+    const liveReceive: boolean = LanMatch.myTurn();
+    if (liveReceive && mover === this.myColor()) {
+      console.info('GOBBLET_LAN_REJECT reason=color mover=' + String(mover) + ' to=' + String(to));
+      return;
+    }
+    if (!this.moveLegal(mover, from, size, to)) {
+      console.info('GOBBLET_LAN_REJECT reason=illegal mover=' + String(mover) + ' from=' + String(from) + ' size=' + String(size) + ' to=' + String(to));
+      return;
+    }
+    const next: number = 3 - mover;
+    this.remoteApplying = true;
+    this.hintFrom = -1;
+    this.hintTo = -1;
+    this.selKind = 0;
+    this.selSize = 0;
+    this.selCell = -1;
+    const cover: boolean = this.stacks[to].length > 0;
+    const actual: GobMove = { from: from, size: size, to: to, cover: cover };
+    this.applyMove(mover, actual);
+    const kind: string = this.kindOf(actual);
+    this.sync();
+    this.moves += 1;
+    const tn: string = this.coordName(to);
+    if (kind === 'place') { this.msg = TG2('对手落子 {0}。', tn); }
+    else if (kind === 'cover') { this.msg = TG2('对手落子 {0}，盖住了下面的棋子。', tn); }
+    else if (kind === 'move') { this.msg = TG2('对手把顶子移到 {0}。', tn); }
+    else { this.msg = TG2('对手把顶子移到 {0}，盖住了下面的棋子。', tn); }
+    console.info('GOBBLET_LAN_REMOTE color=' + String(mover) + ' kind=' + kind + ' from=' + this.fromName(actual) + ' to=' + tn + ' size=' + String(actual.size) + ' p=' + String(this.pTops) + ' a=' + String(this.aTops) + ' moves=' + String(this.moves));
+    const w: number = this.winnerIfMoved(mover);
+    this.remoteApplying = false;
+    if (w !== 0) { this.finish(this.outcomeForWinner(w), 'line'); return; }
+    const cnt: number = this.notePos(next);
+    if (cnt >= 3) { this.finish(0, 'threefold'); return; }
+    if (this.movesOf(next).length === 0) { this.finish(0, 'nomove'); return; }
+    this.turn = next - 1;
+    this.sync();
+  }
+
+  /** 协议自测（仅在非联机进入时运行）：host 收蓝子/拒越权；guest 收红子/轮次与 canAct */
+  private runLanTest(): void {
+    LanMatch.begin(true, (_d: string) => {}, 'gobblet');
+    this.reset();
+    this.turn = 1;
+    this.remoteApplying = true;
+    this.applyRemote('m-1,3,4');
+    this.remoteApplying = false;
+    const placed: boolean = this.topCodeAt(4) === 13 && this.turn === 0 && !this.over;
+    this.applyRemote('m-1,2,0');
+    const rejected: boolean = this.topCodeAt(0) === 0 && this.turn === 0 && this.stacks[4].length === 1;
+    LanMatch.end();
+    LanMatch.begin(false, (_d: string) => {}, 'gobblet');
+    this.reset();
+    this.remoteApplying = true;
+    this.applyRemote('m-1,3,0');
+    this.remoteApplying = false;
+    const guestPlaced: boolean = this.topCodeAt(0) === 3 && this.turn === 1 && !this.over;
+    LanMatch.setTurn(Side.GUEST);
+    const guestTurn: boolean = this.myColor() === 2 && this.canAct();
+    LanMatch.end();
+    this.remoteApplying = false;
+    this.reset();
+    const ok: boolean = placed && rejected && guestPlaced && guestTurn;
+    console.info('GOBBLETLANTEST self=' + (ok ? 'PASS' : 'FAIL') + ' placed=' + String(placed) + ' rejected=' + String(rejected) + ' guestPlaced=' + String(guestPlaced) + ' guestTurn=' + String(guestTurn));
+  }
+
   private finish(outcome: number, reason: string): void {
     this.aiSeq += 1;
     this.over = true;
@@ -699,12 +824,14 @@ export struct GPGobblet {
     const a: number = this.aTops;
     if (outcome > 0) { this.msg = TG('三子连线，你赢了！🎉'); }
     else if (outcome === 0) { this.msg = TG('三次重复局面，和棋。'); }
+    else if (LanMatch.isActive()) { this.msg = TG('对手连成三子，再来一局？'); }
     else { this.msg = TG('电脑连成三子，再来一局？'); }
     const score: number = this.scoreFor(outcome);
-    const solved: boolean = outcome > 0;
-    const winner: string = outcome > 0 ? 'player' : (outcome === 0 ? 'draw' : 'ai');
+    const lanOn: boolean = LanMatch.isActive();
+    const solved: boolean = lanOn ? (outcome >= 0) : (outcome > 0);
+    const winner: string = outcome > 0 ? 'player' : (outcome === 0 ? 'draw' : (lanOn ? 'opponent' : 'ai'));
     const hintsUsed: number = this.hintsMax - this.hintsLeft;
-    console.info('GOBBLET_END solved=' + String(solved) + ' score=' + String(score) + ' diff=' + String(this.diff) + ' moves=' + String(this.moves) + ' p=' + String(p) + ' a=' + String(a) + ' winner=' + winner + ' hintsUsed=' + String(hintsUsed) + ' reason=' + reason);
+    console.info('GOBBLET_END solved=' + String(solved) + ' score=' + String(score) + ' diff=' + String(this.diff) + ' moves=' + String(this.moves) + ' p=' + String(p) + ' a=' + String(a) + ' winner=' + winner + ' hintsUsed=' + String(hintsUsed) + ' reason=' + reason + (lanOn ? ' lan=1' : ''));
     if (this.testing) { return; }
     LanRace.noteDone();
     const res: GameResult = { gameId: 'gobblet', solved: solved, score: score, durationMs: Date.now() - this.startedAt };
@@ -717,7 +844,7 @@ export struct GPGobblet {
   }
 
   private hint(): void {
-    if (this.over || this.turn !== 0 || this.testing) { return; }
+    if (!this.canAct()) { return; }
     if (this.hintsLeft <= 0) {
       this.msg = TG('提示次数用完了，靠你自己啦！');
       this.sync();
@@ -725,7 +852,7 @@ export struct GPGobblet {
     }
     Haptics.tap();
     this.hintsLeft -= 1;
-    const h: GobHint = this.chooseHint();
+    const h: GobHint = this.chooseHint(this.myColor());
     if (h.kind === 'none') {
       this.msg = TG('提示：当前没有可走的步。');
       this.hintFrom = -1;
@@ -892,13 +1019,13 @@ export struct GPGobblet {
     this.clearGob();
     this.stacks[0] = [1];
     this.stacks[1] = [1];
-    const hWin: GobHint = this.chooseHint();
+    const hWin: GobHint = this.chooseHint(1);
     const winOK: boolean = hWin.kind === 'win' && hWin.to === 2 && hWin.size >= 1 && this.moveLegal(1, hWin.from, hWin.size, hWin.to);
     this.clearGob();
     this.stacks[3] = [12];
     this.stacks[4] = [12];
     this.resA = [2, 2, 0];
-    const hBlock: GobHint = this.chooseHint();
+    const hBlock: GobHint = this.chooseHint(1);
     let blockOK: boolean = hBlock.kind === 'block' && this.moveLegal(1, hBlock.from, hBlock.size, hBlock.to) && this.resA[2] === 0;
     if (blockOK) {
       const brs: GobRes = this.applyMove(1, { from: hBlock.from, size: hBlock.size, to: hBlock.to, cover: false });
@@ -907,14 +1034,14 @@ export struct GPGobblet {
     }
     this.clearGob();
     this.stacks[4] = [11];
-    const hCover: GobHint = this.chooseHint();
+    const hCover: GobHint = this.chooseHint(1);
     const hintCoverOK: boolean = hCover.kind === 'cover' && hCover.from === -1 && hCover.size >= 2 && hCover.to === 4 && this.moveLegal(1, hCover.from, hCover.size, hCover.to);
     this.clearGob();
     this.resP = [0, 0, 0];
     this.resA = [0, 0, 0];
     this.stacks[0] = [3];
     this.stacks[4] = [13];
-    const hMove: GobHint = this.chooseHint();
+    const hMove: GobHint = this.chooseHint(1);
     let hintMoveOK: boolean = hMove.kind === 'move' && hMove.from === 0 && hMove.size === 3 && hMove.to !== 4 && this.moveLegal(1, hMove.from, hMove.size, hMove.to);
     let movedLine: boolean = false;
     if (hintMoveOK) {
@@ -925,12 +1052,12 @@ export struct GPGobblet {
     }
     if (movedLine) { hintMoveOK = false; }
     this.clearGob();
-    const hPlace: GobHint = this.chooseHint();
+    const hPlace: GobHint = this.chooseHint(1);
     const hintPlaceOK: boolean = hPlace.kind === 'place' && hPlace.from === -1 && hPlace.to >= 0 && hPlace.to <= 8 && this.moveLegal(1, hPlace.from, hPlace.size, hPlace.to);
     this.clearGob();
     this.resP = [0, 0, 0];
     this.stacks[0] = [1, 13];
-    const hNone: GobHint = this.chooseHint();
+    const hNone: GobHint = this.chooseHint(1);
     const noneOK: boolean = hNone.kind === 'none' && hNone.from === -1 && this.movesOf(1).length === 0;
     const t6: boolean = winOK && blockOK && hintCoverOK && hintMoveOK && hintPlaceOK && noneOK;
     // ---- t7 胜负规则（行动方优先）/ 三次重复和棋 ----
@@ -1043,21 +1170,21 @@ export struct GPGobblet {
       .width('100%')
 
       Row({ space: Space.xs }) {
-        Text(TG2('你 红 · 场上 {0}', this.pTops)).fontSize(FontSize.xxs).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
+        Text(LanMatch.isActive() ? TG2('红方 · {0}', this.pTops) : TG2('你 红 · 场上 {0}', this.pTops)).fontSize(FontSize.xxs).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
           .textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 4, bottom: 4 }).backgroundColor(this.theme.surfaceAlt).borderRadius(12)
-        Text(TG2('电脑 蓝 · 场上 {0}', this.aTops)).fontSize(FontSize.xxs).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
+        Text(LanMatch.isActive() ? TG2('蓝方 · {0}', this.aTops) : TG2('电脑 蓝 · 场上 {0}', this.aTops)).fontSize(FontSize.xxs).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
           .textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 4, bottom: 4 }).backgroundColor(this.theme.surfaceAlt).borderRadius(12)
       }
       .width('100%')
 
       Row({ space: Space.sm }) {
-        Text(this.over ? TG('本局结束') : (this.turn === 0 ? TG('你的回合') : TG('电脑回合'))).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
+        Text(this.over ? TG('本局结束') : (LanMatch.isActive() ? (LanMatch.myTurn() && !LanMatch.isPaused() ? TG('你的回合') : TG('对手回合')) : (this.turn === 0 ? TG('你的回合') : TG('电脑回合')))).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
         Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
       }
       .width('100%')
 
       Row({ space: 2 }) {
-        Text(TG('手牌')).fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).width(62).maxLines(1)
+        Text(LanMatch.isActive() ? (this.myColor() === 1 ? TG('手牌') : TG('对手')) : TG('手牌')).fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).width(76).maxLines(1)
         ForEach(this.handSlots, (s: number, slot: number) => {
           Stack({ alignContent: Alignment.Center }) {
             if (this.hasSlot(this.pHand, slot)) {
@@ -1076,7 +1203,7 @@ export struct GPGobblet {
       .width('100%')
 
       Row({ space: 2 }) {
-        Text(TG('电脑手牌')).fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).width(62).maxLines(1)
+        Text(LanMatch.isActive() ? (this.myColor() === 2 ? TG('手牌') : TG('对手')) : TG('电脑手牌')).fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).width(76).maxLines(1)
         ForEach(this.handSlots, (s: number, slot: number) => {
           Stack({ alignContent: Alignment.Center }) {
             if (this.hasSlot(this.aHand, slot)) {
@@ -1128,15 +1255,20 @@ export struct GPGobblet {
       Row({ space: Space.xs }) {
         Button(TG('提示') + ' (' + String(this.hintsLeft) + ')').fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
           .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(36).layoutWeight(1)
-          .enabled(!this.over && this.turn === 0)
+          .enabled(!this.over && this.canAct())
           .onClick(() => { this.hint(); })
         Button(TG('重开')).fontSize(FontSize.sm).backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(36).layoutWeight(1)
-          .onClick(() => { Haptics.tap(); this.reset(); })
+          .onClick(() => {
+            Haptics.tap();
+            if (LanMatch.isActive()) { LanMatch.sendRestartReq(); } else { this.reset(); }
+          })
       }
       .width('100%')
 
-      Text(TG('规则：3×3 棋盘，双方各有大、中、小棋子 2 枚。每回合可：① 从手牌放一枚到空格，或盖住任何更小的棋子（包括自己的）；② 移动盘面上己方可见的顶子到空格或盖住更小的棋子，移走后露出下面被盖的棋子。先让 3 枚己方顶子横、竖或斜连成一线者胜；若行动后双方同时三连，判行动方胜。同一局面出现三次则和棋（本作规则）。电脑：简单 1 层、普通 2 层、困难 3 层 α-β，只读公开棋盘。胜 100、和 40、负 20 分。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(11)
+      if (!LanMatch.isActive()) {
+        Text(TG('规则：3×3 棋盘，双方各有大、中、小棋子 2 枚。每回合可：① 从手牌放一枚到空格，或盖住任何更小的棋子（包括自己的）；② 移动盘面上己方可见的顶子到空格或盖住更小的棋子，移走后露出下面被盖的棋子。先让 3 枚己方顶子横、竖或斜连成一线者胜；若行动后双方同时三连，判行动方胜。同一局面出现三次则和棋（本作规则）。电脑：简单 1 层、普通 2 层、困难 3 层 α-β，只读公开棋盘。胜 100、和 40、负 20 分。'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(11)
+      }
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: 4 })
