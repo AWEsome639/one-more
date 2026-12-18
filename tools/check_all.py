@@ -62,6 +62,7 @@ GATES = [
     ('占位符一致', ['tools/check_i18n_placeholders.py']),
     ('多语言覆盖', ['tools/check_i18n_coverage.py']),
     ('多语言表归属', ['tools/check_i18n_orphans.py']),
+    ('译文语种卫生', ['tools/check_i18n_language_hygiene.py']),
 ]
 
 

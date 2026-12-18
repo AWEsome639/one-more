@@ -113,7 +113,7 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 | 界面文案语种 | **5324 条全 ≥16 语** |
 | 规则页语种 | **每款 ≥12 语**（430/430） |
 | 局域网棋类 | **53** 款 |
-| 文本门禁 | **47/47**（`tools/check_all.py`；含第 44 道「游戏查重」`check_game_dupes.py`、第 45 道「占位符一致」`check_i18n_placeholders.py`（占位符集 + 每键 ≥17 语）、第 46 道「多语言覆盖」`check_i18n_coverage.py`（HowTo 规定 12 语每语 ≥3 段非空 + GAME_NAME/GAME_TAGLINE extra15 全齐非空 + enName/enTagline 非空；`--selftest` 13 例）、第 47 道「多语言表归属」`check_i18n_orphans.py`（GAME_NAME/GAME_TAGLINE 反向检查：不得有未豁免孤立行、每款须有行；历史豁免 life/sieve；`--selftest` 8 例）；§1062/§1068/§1069/§1082/§1083/§1089） |
+| 文本门禁 | **48/48**（`tools/check_all.py`；含第 44 道「游戏查重」`check_game_dupes.py`、第 45 道「占位符一致」`check_i18n_placeholders.py`（占位符集 + 每键 ≥17 语）、第 46 道「多语言覆盖」`check_i18n_coverage.py`（HowTo 规定 12 语每语 ≥3 段非空 + GAME_NAME/GAME_TAGLINE extra15 全齐非空 + enName/enTagline 非空；`--selftest` 13 例）、第 47 道「多语言表归属」`check_i18n_orphans.py`（GAME_NAME/GAME_TAGLINE 反向检查：不得有未豁免孤立行、每款须有行；历史豁免 life/sieve；`--selftest` 8 例）、第 48 道「译文语种卫生」`check_i18n_language_hygiene.py`（非 ja/zh 列禁汉字/假名；ru/ar/hi/ko/ja 长文本须有本土文字；历史豁免 HAN 11 行 + SCRIPT 42 行并检出过期豁免；`--selftest` 14 例）；§1062/§1068/§1069/§1082/§1083/§1089/§1091） |
 | ArkTS 源码 | **471 个 `.ets` 文件** |
 | 源码体积 | ≈ 16.7 MB |
 | 调试安装包 | ≈ 110.9 MiB（RC494：116,253,543 B）|
