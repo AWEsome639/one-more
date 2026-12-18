@@ -439,6 +439,7 @@ export class GameIcons {
       case 'ataxx': return $r('app.media.gico_ataxx');
       case 'gobblet': return $r('app.media.gico_gobblet');
       case 'liars_dice': return $r('app.media.gico_liars_dice');
+      case 'yote': return $r('app.media.gico_yote');
       default: return undefined;
     }
   }

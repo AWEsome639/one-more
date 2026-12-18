@@ -492,6 +492,7 @@ export const GAMES: GameMeta[] = [
   { id: 'ataxx', name: '吸格棋', tagline: '七路翻转棋：克隆或跳跃，落地翻转相邻敌子，子多者胜', category: GameCategory.BOARD, icon: '⚪', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 10, tags: ['ataxx', 'flip', 'clone', 'jump', 'abstract', 'board', 'ai', 'hint', 'tap'], enName: 'Ataxx', enTagline: 'Ataxx on 7×7: clone or jump, flip adjacent enemies, and win with the most pieces' },
   { id: 'gobblet', name: '吞噬井字棋', tagline: '三乘三叠吞棋：大子盖小子、顶子可移动，先连三子者胜', category: GameCategory.BOARD, icon: '🔴', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 10, tags: ['gobblet', 'gobblers', 'stack', 'cover', 'tic-tac-toe', 'abstract', 'board', 'ai', 'hint', 'tap'], enName: 'Gobblet', enTagline: 'Stack, Gobble, and Win!' },
   { id: 'liars_dice', name: '吹牛骰', tagline: '藏起骰子、叫牌诈唬，敢开牌吗？', category: GameCategory.CLASSIC, icon: '🎲', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['liars_dice', 'dice', 'bluff', 'bidding', 'probability', 'classic', 'ai', 'hint', 'tap'], enName: 'Liar\'s Dice', enTagline: 'Bluff your bids, call the liar — last die standing wins!' },
+  { id: 'yote', name: '约特棋', tagline: '落子、跳吃、再夺一子——先清空对手者胜！', category: GameCategory.BOARD, icon: '⚫', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['yote', 'board', 'strategy', 'jump', 'capture', 'abstract', 'africa', 'ai', 'hint', 'tap'], enName: 'Yoté', enTagline: 'Drop, hop, and claim a second piece — clear out all 12 to win!' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */
