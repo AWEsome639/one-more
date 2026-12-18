@@ -74,7 +74,8 @@ const LAN_GAMES: string[] = [
   'junqi',                // 军棋（2026-12-09：种子发牌 + from,to）
   'banqi',                // 暗棋（2026-12-09：种子发牌 + 翻/走/吃）
   'junqi4',               // 四国军棋（2026-12-09：种子发牌 + AI 座位 1/3）
-  'gobblet'               // 吞噬井字棋（2026-12-18：m<from>,<size>,<to>；from=-1 手牌；房主=红先手 / 加入方=蓝；GOBBLETLANTEST）
+  'gobblet',              // 吞噬井字棋（2026-12-18：m<from>,<size>,<to>；from=-1 手牌；房主=红先手 / 加入方=蓝；GOBBLETLANTEST）
+  'yote',                 // 约特棋（2026-12-19：m<kind>,<from>,<to>,<bonus>；kind 0 落子/1 走步/2 跳吃，bonus=-1 无额外移除 target；房主=紫先手/加入方=琥珀后手；YOTELANTEST）
 ];
 
 @Entry

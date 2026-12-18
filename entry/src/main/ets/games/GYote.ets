@@ -23,6 +23,11 @@
  *   YOTE_HINT kind=place|step|jump from=.. to=.. bonus=.. hintsLeft=..；YOTE_TURN turn=player|ai|over moves=..；YOTE_END solved=.. score=.. outcome=.. diff=.. moves=.. pTotal=.. aTotal=.. reason=eliminated|three_left|repetition|nomove；YOTETEST self=PASS t1..t8 ms=..。
  * 自测（testing=true 时静默业务日志，只留 YOTETEST）：t1 常量/邻接/跳吃落点/中心分；t2 ytApply 落子/走步/跳吃+奖励/无奖励；t3 招法生成（空盘 30 落子、走步/跳吃、完整奖励候选、搜索裁剪、无子可动空表）；t4 吃子与奖励计数/威胁启发；t5 终局判定（清空胜、双方≤3 和、无合法行动负、进行中）；
  *   t6 AI 三档（确定、合法、战术双吃取胜/同层不选送；节点数 hard>=normal>=easy；无招返回 -1）；t7 提示（落子/双吃跳/次数耗尽/高亮同步/不代走）；t8 流程闭环（settle：跳吃清空→玩家胜+100；双方≤3→和+40；三次重复局面→和；无子可动→负）。
+ * 局域网联机（LAN 54→55，§1104）：LanLobby 白名单 yote；房主=紫(色1)先手、加入方=琥珀(色2)后手；
+ *   协议 m<kind>,<from>,<to>,<bonus>（kind 0 落子/1 走步/2 跳吃；bonus=-1 无额外移除；落子/跳吃+奖励移除在本地动作完成后才发完整动作）；
+ *   双方用同一 ytApply 确定性演化；LanMatch.setHandler/record；applyRemote 实时校验行动方颜色 + ytFullMoves 合法性，拒绝记 YOTE_LAN_REJECT；观战 applySync 只校验合法性不校验颜色；
+ *   暂停/投票重开/表情喊话/观战/复盘由 LanMatch+GameHost 复用；提示按本地执色计算；联机结束/文案按本地视角计分（对手落子/跳吃/赢了等新键）；
+ *   日志 YOTE_LAN_LOCAL/REMOTE/REJECT、YOTE_TURN turn=host|guest lan=1、YOTE_END ... winner=local|opponent|draw lan=1；YOTELANTEST 双角色+拒绝己色/非法占位/非法奖励+跳吃奖励协议自测。
  */
 
 import { FontSize, Space, Palette, Theme } from '../core/Design';
@@ -31,6 +36,7 @@ import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
+import { LanMatch, Side } from '../core/LanMatch';
 
 const YT_ROWS: number = 5;
 const YT_COLS: number = 6;
@@ -334,19 +340,23 @@ export struct GYote {
   @State private hintTo: number = -1;
   @State private hintBonus: number = -1;
   @State private movesPlayed: number = 0;
+  @State private lanUiTick: number = 0;
 
   private diff: number = 1;
   private aiSeq: number = 0;
   private startedAt: number = 0;
   private rngSeed: number = 1;
   private testing: boolean = false;
+  private lanTesting: boolean = false;
   private outcome: number = 0;
   private posSeen: string[] = [];
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
-    setTimeout(() => { this.runSelfTest(); }, 80);
+    if (!LanMatch.isActive()) { this.runLanTest(); }
+    if (!LanMatch.isActive()) { setTimeout(() => { this.runSelfTest(); }, 80); }
   }
 
   onRestart(): void { this.reset(); }
@@ -358,6 +368,46 @@ export struct GYote {
   private hintsOf(diff: number): number { return diff <= 0 ? 3 : (diff === 1 ? 2 : 1); }
 
   private scoreFor(outcome: number): number { return outcome > 0 ? 100 : (outcome === 0 ? 40 : 20); }
+
+  /** 本地视角：离线/房主=0（紫/色1），加入方=1（琥珀/色2） */
+  private myIndex(): number {
+    if (!LanMatch.isActive()) { return 0; }
+    return LanMatch.mySide() === Side.GUEST ? 1 : 0;
+  }
+
+  private myColor(): number { return this.myIndex() + 1; }
+
+  /** 当前是否允许本地玩家操作（离线仅玩家回合；联机需本地回合且未暂停；观战/测试均不可） */
+  private canInteract(): boolean {
+    if (this.phase === 'over' || this.testing) { return false; }
+    if (LanMatch.isActive()) { return LanMatch.myTurn() && !LanMatch.isPaused(); }
+    return this.turn === 0;
+  }
+
+  private pillLocalHand(): number { return this.myIndex() === 0 ? this.pHand : this.aHand; }
+
+  private pillLocalBoard(): number { return ytCount(this.board, this.myColor()); }
+
+  private pillOppHand(): number { return this.myIndex() === 0 ? this.aHand : this.pHand; }
+
+  private pillOppBoard(): number { return ytCount(this.board, 3 - this.myColor()); }
+
+  private pillLocalColor(): string { return this.myColor() === 1 ? Palette.violet : Palette.amber; }
+
+  private pillOppColor(): string { return this.myColor() === 1 ? Palette.amber : Palette.violet; }
+
+  private pillOppText(): string {
+    if (LanMatch.isActive()) { return TG2('对手：手 {0} · 盘 {1}', this.pillOppHand(), this.pillOppBoard()); }
+    return TG2('电脑：手 {0} · 盘 {1}', this.pillOppHand(), this.pillOppBoard());
+  }
+
+  private statusText(): string {
+    if (this.lanUiTick < 0) { return TG('本局结束'); }
+    if (this.phase === 'over') { return TG('本局结束'); }
+    if (this.phase === 'bonus') { return TG('选择移除的目标'); }
+    if (LanMatch.isActive()) { return LanMatch.myTurn() ? TG('你的回合') : TG('对手回合'); }
+    return this.turn === 0 ? TG('你的回合') : TG('电脑思考中…');
+  }
 
   private nextSeed(): number {
     this.rngSeed = (this.rngSeed * 16807) % 2147483647;
@@ -383,13 +433,13 @@ export struct GYote {
     this.startedAt = Date.now();
     this.posSeen = [ytPosKey(this.board, [this.pHand, this.aHand], 0)];
     this.msg = TG('落子、跳吃、再夺一子——先清空对手者胜！');
-    if (!this.testing) {
-      console.info('YOTE_START diff=' + String(this.diff) + ' hints=' + String(this.hintsMax) + ' p=' + String(this.pHand) + ' a=' + String(this.aHand));
+    if (!this.testing && !this.lanTesting) {
+      console.info('YOTE_START diff=' + String(this.diff) + ' hints=' + String(this.hintsMax) + ' p=' + String(this.pHand) + ' a=' + String(this.aHand) + (LanMatch.isActive() ? ' lan=1' : ''));
     }
   }
 
   private logMove(who: string, kind: string, from: number, to: number, over: number, bonus: number, removed: number): void {
-    if (this.testing) { return; }
+    if (this.testing || this.lanTesting) { return; }
     console.info('YOTE_MOVE who=' + who + ' kind=' + kind + ' from=' + String(from) + ' to=' + String(to) + ' over=' + String(over) + ' bonus=' + String(bonus) + ' removed=' + String(removed)
       + ' pHand=' + String(this.pHand) + ' aHand=' + String(this.aHand) + ' pBoard=' + String(ytCount(this.board, 1)) + ' aBoard=' + String(ytCount(this.board, 2)));
   }
@@ -409,13 +459,17 @@ export struct GYote {
       this.phase = 'over';
       let reason: string = 'nomove';
       let suffix: string = '';
+      const lanOn0: boolean = LanMatch.isActive();
+      const localWin: boolean = lanOn0 ? (this.myIndex() === 0 ? out > 0 : out < 0) : (out > 0);
+      const winMsg: string = TG('你赢了！🎉');
+      const loseMsg: string = lanOn0 ? TG('对手赢了，再来一局试试？') : TG('电脑赢了，再来一局试试？');
       if (at === 0 || pt === 0) {
         reason = 'eliminated'; this.outcome = out;
-        suffix = out > 0 ? TG('你赢了！🎉') : TG('电脑赢了，再来一局试试？');
+        suffix = localWin ? winMsg : loseMsg;
       } else if (pt <= 3 && at <= 3) {
         reason = 'three_left'; this.outcome = 0; suffix = TG('双方都只剩 3 颗以内，和棋。');
       } else {
-        reason = 'nomove'; this.outcome = out; suffix = TG('无子可动，轮到的一方判负。') + ' ' + (out > 0 ? TG('你赢了！🎉') : TG('电脑赢了，再来一局试试？'));
+        reason = 'nomove'; this.outcome = out; suffix = TG('无子可动，轮到的一方判负。') + ' ' + (localWin ? winMsg : loseMsg);
       }
       this.msg = baseMsg + ' ' + suffix;
       this.finish(out, reason);
@@ -434,18 +488,25 @@ export struct GYote {
       return;
     }
     this.msg = baseMsg;
-    if (!this.testing) { console.info('YOTE_TURN turn=' + (next === 0 ? 'player' : 'ai') + ' moves=' + String(this.movesPlayed) + ' pHand=' + String(this.pHand) + ' aHand=' + String(this.aHand) + ' pBoard=' + String(ytCount(this.board, 1)) + ' aBoard=' + String(ytCount(this.board, 2))); }
-    if (next === 1 && !this.testing) { this.scheduleAi(650); }
+    const lanOn1: boolean = LanMatch.isActive();
+    if (!this.testing && !this.lanTesting) {
+      const turnName: string = lanOn1 ? (next === 0 ? 'host' : 'guest') : (next === 0 ? 'player' : 'ai');
+      console.info('YOTE_TURN turn=' + turnName + ' moves=' + String(this.movesPlayed) + ' pHand=' + String(this.pHand) + ' aHand=' + String(this.aHand) + ' pBoard=' + String(ytCount(this.board, 1)) + ' aBoard=' + String(ytCount(this.board, 2)) + (lanOn1 ? ' lan=1' : ''));
+    }
+    if (next === 1 && !this.testing && !lanOn1) { this.scheduleAi(650); }
   }
 
   private finish(outcome: number, reason: string): void {
     this.aiSeq += 1;
     this.phase = 'over';
-    this.outcome = outcome;
-    const score: number = this.scoreFor(outcome);
-    const solved: boolean = outcome > 0;
+    const lanOn: boolean = LanMatch.isActive();
+    const localOutcome: number = (lanOn && this.myIndex() === 1) ? -outcome : outcome;
+    this.outcome = localOutcome;
+    const score: number = this.scoreFor(localOutcome);
+    const solved: boolean = localOutcome > 0;
+    const winner: string = localOutcome > 0 ? (lanOn ? 'local' : 'player') : (localOutcome === 0 ? 'draw' : (lanOn ? 'opponent' : 'ai'));
     if (!this.testing) {
-      console.info('YOTE_END solved=' + String(solved) + ' score=' + String(score) + ' outcome=' + String(outcome) + ' diff=' + String(this.diff) + ' moves=' + String(this.movesPlayed) + ' pTotal=' + String(ytTotal(this.board, this.pHand, 1)) + ' aTotal=' + String(ytTotal(this.board, this.aHand, 2)) + ' reason=' + reason);
+      console.info('YOTE_END solved=' + String(solved) + ' score=' + String(score) + ' outcome=' + String(localOutcome) + ' diff=' + String(this.diff) + ' moves=' + String(this.movesPlayed) + ' pTotal=' + String(ytTotal(this.board, this.pHand, 1)) + ' aTotal=' + String(ytTotal(this.board, this.aHand, 2)) + ' winner=' + winner + ' reason=' + reason + (lanOn ? ' lan=1' : ''));
       LanRace.noteDone();
       const r: GameResult = { gameId: 'yote', solved: solved, score: score, durationMs: Date.now() - this.startedAt };
       this.onFinish(r);
@@ -463,7 +524,7 @@ export struct GYote {
   // ───────── 电脑回合 ─────────
 
   private aiAct(): void {
-    if (this.phase !== 'play' || this.turn !== 1 || this.testing) { return; }
+    if (this.phase !== 'play' || this.turn !== 1 || this.testing || LanMatch.isActive()) { return; }
     const t0: number = Date.now();
     const info: number[] = [0, 0];
     const hands: number[] = [this.pHand, this.aHand];
@@ -495,35 +556,101 @@ export struct GYote {
 
   // ───────── 玩家交互 ─────────
 
+  private recordLocal(kind: number, from: number, to: number, bonus: number): void {
+    if (!LanMatch.isActive()) { return; }
+    if (!this.lanTesting && (!LanMatch.myTurn() || LanMatch.isPaused())) { return; }
+    const payload: string = 'm' + String(kind) + ',' + String(from) + ',' + String(to) + ',' + String(bonus);
+    LanMatch.record(payload);
+    if (!this.lanTesting) {
+      console.info('YOTE_LAN_LOCAL kind=' + String(kind) + ' from=' + String(from) + ' to=' + String(to) + ' bonus=' + String(bonus) + ' moves=' + String(this.movesPlayed + 1));
+    }
+  }
+
+  /** 远端动作：协议 m<kind>,<from>,<to>,<bonus>；LanMatch.receive 已翻 LanMatch.turn；实时接收校验行动方颜色与 ytFullMoves 合法性；观战回放只校验合法性 */
+  private applyRemote(d: string): void {
+    if (!LanMatch.isActive() || this.testing || this.phase !== 'play' || d.length < 4 || d.charAt(0) !== 'm') { return; }
+    const seg: string[] = d.substring(1).split(',');
+    if (seg.length !== 4) { return; }
+    const kind: number = Number.parseInt(seg[0], 10);
+    const from: number = Number.parseInt(seg[1], 10);
+    const to: number = Number.parseInt(seg[2], 10);
+    const bonus: number = Number.parseInt(seg[3], 10);
+    if (isNaN(kind) || isNaN(from) || isNaN(to) || isNaN(bonus)) { return; }
+    const mover: number = this.turn;
+    const myIdx: number = this.myIndex();
+    const liveReceive: boolean = LanMatch.myTurn();
+    const moverName: string = mover === 0 ? 'host' : 'guest';
+    if (liveReceive && mover === myIdx) {
+      if (!this.lanTesting) { console.info('YOTE_LAN_REJECT reason=color mover=' + moverName + ' kind=' + String(kind)); }
+      return;
+    }
+    const mv: number[] = [kind, from, to, bonus];
+    const hands: number[] = [this.pHand, this.aHand];
+    const full: number[][] = ytFullMoves(this.board, hands, mover);
+    let legal: boolean = false;
+    for (let i = 0; i < full.length; i++) {
+      if (full[i][0] === kind && full[i][1] === from && full[i][2] === to && full[i][3] === bonus) { legal = true; break; }
+    }
+    if (!legal) {
+      if (!this.lanTesting) {
+        console.info('YOTE_LAN_REJECT reason=illegal mover=' + moverName + ' kind=' + String(kind) + ' from=' + String(from) + ' to=' + String(to) + ' bonus=' + String(bonus));
+      }
+      return;
+    }
+    const st: number[][] = ytApply(this.board, hands, mover, mv);
+    this.board = st[0]; this.pHand = st[1][0]; this.aHand = st[1][1];
+    this.selected = -1; this.hintFrom = -1; this.hintTo = -1; this.hintBonus = -1;
+    const overIdx: number = kind === 2 ? Math.floor((from + to) / 2) : -1;
+    const removed: number = kind === 2 ? (bonus >= 0 ? 2 : 1) : 0;
+    const kindName: string = kind === 0 ? 'place' : (kind === 1 ? 'step' : 'jump');
+    if (!this.lanTesting) {
+      console.info('YOTE_LAN_REMOTE kind=' + kindName + ' from=' + String(from) + ' to=' + String(to) + ' bonus=' + String(bonus) + ' mover=' + moverName + ' moves=' + String(this.movesPlayed + 1));
+    }
+    this.logMove('remote', kindName, from, to, overIdx, bonus, removed);
+    let base: string = '';
+    if (kind === 0) { base = TG('对手落下一枚棋子。'); }
+    else if (kind === 1) { base = TG('对手移动了一枚棋子。'); }
+    else { base = removed >= 2 ? TG('对手跳吃，并额外移除你的一颗棋子。') : TG('对手跳吃，移除了你的一颗棋子。'); }
+    this.settle(mover, base);
+    setTimeout(() => { this.lanUiTick += 1; }, 0);
+  }
+
   private doPlayerJump(from: number, land: number, over: number): void {
+    const me: number = this.myColor();
+    const opp: number = 3 - me;
+    const mover: number = this.turn;
     const nb: number[] = this.board.slice();
-    nb[from] = 0; nb[land] = 1; nb[over] = 0;
+    nb[from] = 0; nb[land] = me; nb[over] = 0;
     this.board = nb;
     this.selected = -1;
     Haptics.tap();
-    const aiBoard: number = ytCount(nb, 2);
-    if (aiBoard > 0) {
+    const oppBoard: number = ytCount(nb, opp);
+    if (oppBoard > 0) {
       this.phase = 'bonus';
       this.pFrom = from; this.pTo = land; this.pOver = over;
-      const keepBonus: boolean = this.hintFrom === from && this.hintTo === land && this.hintBonus >= 0 && nb[this.hintBonus] === 2;
+      const keepBonus: boolean = this.hintFrom === from && this.hintTo === land && this.hintBonus >= 0 && nb[this.hintBonus] === opp;
       this.hintFrom = -1; this.hintTo = -1;
       if (!keepBonus) { this.hintBonus = -1; }
       this.msg = TG('跳吃成功！点选对手盘面上一颗棋子作为额外移除目标。');
       if (!this.testing) {
-        console.info('YOTE_JUMP_PENDING who=player from=' + String(from) + ' to=' + String(land) + ' over=' + String(over) + ' aBoard=' + String(aiBoard));
+        const who: string = LanMatch.isActive() ? 'local' : 'player';
+        console.info('YOTE_JUMP_PENDING who=' + who + ' from=' + String(from) + ' to=' + String(land) + ' over=' + String(over) + ' aBoard=' + String(oppBoard));
       }
       return;
     }
-    if (!this.testing) {
-      this.logMove('player', 'jump', from, land, over, -1, 1);
-    }
-    this.settle(0, TG('跳吃！你移除对手一颗棋子。'));
+    this.recordLocal(2, from, land, -1);
+    this.logMove(LanMatch.isActive() ? 'local' : 'player', 'jump', from, land, over, -1, 1);
+    this.settle(mover, TG('跳吃！你移除对手一颗棋子。'));
   }
 
   private onTap(idx: number): void {
-    if (this.phase === 'over' || this.turn !== 0 || this.testing) { return; }
+    if (!this.canInteract()) { return; }
+    const me: number = this.myColor();
+    const opp: number = 3 - me;
+    const mover: number = this.turn;
+    const who: string = LanMatch.isActive() ? 'local' : 'player';
     if (this.phase === 'bonus') {
-      if (this.board[idx] !== 2) { return; }
+      if (this.board[idx] !== opp) { return; }
       const nb: number[] = this.board.slice();
       nb[idx] = 0;
       this.board = nb;
@@ -532,8 +659,9 @@ export struct GYote {
       this.pFrom = -1; this.pTo = -1; this.pOver = -1;
       this.hintBonus = -1;
       Haptics.tap();
-      this.logMove('player', 'jump', from, to, over, idx, 2);
-      this.settle(0, TG('跳吃！你移除对手两颗棋子。'));
+      this.recordLocal(2, from, to, idx);
+      this.logMove(who, 'jump', from, to, over, idx, 2);
+      this.settle(mover, TG('跳吃！你移除对手两颗棋子。'));
       return;
     }
     const v: number = this.board[idx];
@@ -542,34 +670,38 @@ export struct GYote {
         const from: number = this.selected;
         if (ytAdjacent(from, idx)) {
           const nb: number[] = this.board.slice();
-          nb[from] = 0; nb[idx] = 1;
+          nb[from] = 0; nb[idx] = me;
           this.board = nb; this.selected = -1;
           Haptics.tap();
-          this.logMove('player', 'step', from, idx, -1, -1, 0);
-          this.settle(0, TG('你移动了一枚棋子。'));
+          this.recordLocal(1, from, idx, -1);
+          this.logMove(who, 'step', from, idx, -1, -1, 0);
+          this.settle(mover, TG('你移动了一枚棋子。'));
           return;
         }
         const over: number = ytJumpOver(from, idx);
-        if (over >= 0 && this.board[over] === 2) {
+        if (over >= 0 && this.board[over] === opp) {
           this.doPlayerJump(from, idx, over);
           return;
         }
         this.msg = TG('这步走不了，换一种走法试试。');
         return;
       }
-      if (this.pHand > 0) {
+      if ((me === 1 ? this.pHand : this.aHand) > 0) {
         const nb: number[] = this.board.slice();
-        nb[idx] = 1;
-        this.board = nb; this.pHand -= 1; this.selected = -1;
+        nb[idx] = me;
+        this.board = nb;
+        if (me === 1) { this.pHand -= 1; } else { this.aHand -= 1; }
+        this.selected = -1;
         Haptics.tap();
-        this.logMove('player', 'place', -1, idx, -1, -1, 0);
-        this.settle(0, TG('你落下一枚棋子。'));
+        this.recordLocal(0, -1, idx, -1);
+        this.logMove(who, 'place', -1, idx, -1, -1, 0);
+        this.settle(mover, TG('你落下一枚棋子。'));
       } else {
         this.msg = TG('这步走不了，换一种走法试试。');
       }
       return;
     }
-    if (v === 1) {
+    if (v === me) {
       if (this.selected === idx) { this.selected = -1; }
       else { this.selected = idx; this.msg = TG('已选中，点相邻空格移动，或点相邻敌子跳吃。'); }
       return;
@@ -585,7 +717,12 @@ export struct GYote {
   // ───────── 提示 ─────────
 
   private hint(): void {
-    if (this.phase !== 'play' || this.turn !== 0) { return; }
+    if (this.phase !== 'play') { return; }
+    if (LanMatch.isActive()) {
+      if (this.testing || !LanMatch.myTurn() || LanMatch.isPaused()) { return; }
+    } else if (this.turn !== 0) {
+      return;
+    }
     if (this.hintsLeft <= 0) {
       this.msg = TG('提示次数用完了，靠你自己啦！');
       return;
@@ -593,7 +730,8 @@ export struct GYote {
     Haptics.tap();
     this.hintsLeft -= 1;
     const info: number[] = [0, 0];
-    const mv: number[] = ytChooseMove(this.board, [this.pHand, this.aHand], 0, 1, 1234567, info);
+    const side: number = this.myIndex();
+    const mv: number[] = ytChooseMove(this.board, [this.pHand, this.aHand], side, 1, 1234567, info);
     if (mv[0] < 0) { this.msg = TG('无子可动，轮到的一方判负。'); return; }
     this.hintFrom = mv[1]; this.hintTo = mv[2]; this.hintBonus = mv[3];
     let msg: string = '';
@@ -603,11 +741,53 @@ export struct GYote {
     this.msg = msg;
     const kind: string = mv[0] === 0 ? 'place' : (mv[0] === 1 ? 'step' : 'jump');
     if (!this.testing) {
-      console.info('YOTE_HINT kind=' + kind + ' from=' + String(mv[1]) + ' to=' + String(mv[2]) + ' bonus=' + String(mv[3]) + ' hintsLeft=' + String(this.hintsLeft));
+      console.info('YOTE_HINT kind=' + kind + ' from=' + String(mv[1]) + ' to=' + String(mv[2]) + ' bonus=' + String(mv[3]) + ' hintsLeft=' + String(this.hintsLeft) + (LanMatch.isActive() ? ' side=' + (side === 0 ? 'host' : 'guest') + ' lan=1' : ''));
     }
   }
 
   // ───────── 自测 ─────────
+
+  /** 联机协议自测（只在非联机时由 aboutToAppear 调用）：双角色、拒绝己色远端、拒绝非法占位/非法奖励目标、跳吃+奖励协议 */
+  private runLanTest(): void {
+    this.lanTesting = true;
+    LanMatch.begin(true, (_d: string) => {}, 'yote');
+    this.reset();
+    this.turn = 1;
+    this.applyRemote('m0,-1,14,-1');
+    const hostPlaced: boolean = this.board[14] === 2 && this.aHand === 11 && this.pHand === 12 && this.turn === 0 && this.phase === 'play';
+    this.applyRemote('m0,-1,15,-1');
+    const rejectColor: boolean = this.board[15] === 0 && this.turn === 0 && this.pHand === 12;
+    this.turn = 1;
+    this.applyRemote('m0,-1,14,-1');
+    const rejectIllegal: boolean = this.board[14] === 2 && this.aHand === 11 && this.turn === 1 && this.board[15] === 0;
+    this.board = ytEmptyBoard();
+    this.board[2] = 2; this.board[8] = 1; this.board[15] = 1; this.board[26] = 1; this.board[27] = 1; this.board[28] = 1; this.board[29] = 1;
+    this.board[20] = 2; this.board[21] = 2; this.board[22] = 2; this.board[23] = 2;
+    this.pHand = 0; this.aHand = 0; this.turn = 1; this.phase = 'play'; this.selected = -1;
+    this.pFrom = -1; this.pTo = -1; this.pOver = -1; this.posSeen = []; this.movesPlayed = 0; this.msg = '';
+    this.applyRemote('m2,2,14,15');
+    const jumpBonus: boolean = this.board[14] === 2 && this.board[8] === 0 && this.board[15] === 0 && this.board[2] === 0 && this.board[27] === 1
+      && ytCount(this.board, 1) === 4 && ytCount(this.board, 2) === 5 && this.pHand === 0 && this.aHand === 0 && this.turn === 0 && this.phase === 'play';
+    this.board = ytEmptyBoard();
+    this.board[2] = 2; this.board[8] = 1; this.board[15] = 1; this.board[16] = 1; this.board[26] = 1; this.board[27] = 1; this.board[28] = 1; this.board[29] = 1;
+    this.board[20] = 2; this.board[21] = 2; this.board[22] = 2; this.board[23] = 2;
+    this.pHand = 0; this.aHand = 0; this.turn = 1; this.phase = 'play'; this.posSeen = []; this.movesPlayed = 0;
+    this.applyRemote('m2,2,14,8');
+    const rejectBonus: boolean = this.board[2] === 2 && this.board[14] === 0 && this.board[8] === 1 && this.turn === 1 && this.phase === 'play';
+    LanMatch.end();
+    LanMatch.begin(false, (_d: string) => {}, 'yote');
+    this.reset();
+    LanMatch.setTurn(Side.GUEST);
+    this.applyRemote('m0,-1,14,-1');
+    const guestPlaced: boolean = this.board[14] === 1 && this.pHand === 11 && this.aHand === 12 && this.turn === 1 && this.phase === 'play';
+    const guestRole: boolean = this.myColor() === 2 && this.myIndex() === 1 && this.pillLocalHand() === 12;
+    const guestTurn: boolean = LanMatch.myTurn() && this.canInteract() && this.statusText() === TG('你的回合');
+    LanMatch.end();
+    this.lanTesting = false;
+    this.reset();
+    const ok: boolean = hostPlaced && rejectColor && rejectIllegal && jumpBonus && rejectBonus && guestPlaced && guestRole && guestTurn;
+    console.info('YOTELANTEST self=' + (ok ? 'PASS' : 'FAIL') + ' hostPlaced=' + String(hostPlaced) + ' rejectColor=' + String(rejectColor) + ' rejectIllegal=' + String(rejectIllegal) + ' jumpBonus=' + String(jumpBonus) + ' rejectBonus=' + String(rejectBonus) + ' guestPlaced=' + String(guestPlaced) + ' guestRole=' + String(guestRole) + ' guestTurn=' + String(guestTurn));
+  }
 
   private runSelfTest(): void {
     this.testing = true;
@@ -750,7 +930,7 @@ export struct GYote {
 
   private cellBorder(idx: number): string {
     if (this.phase === 'bonus') {
-      if (this.board[idx] === 2) { return Palette.rose; }
+      if (this.board[idx] === 3 - this.myColor()) { return Palette.rose; }
       return this.theme.lineSoft;
     }
     if (this.hintFrom === idx) { return Palette.sky; }
@@ -770,20 +950,20 @@ export struct GYote {
 
       Row({ space: Space.xs }) {
         Row({ space: 4 }) {
-          Text('●').fontSize(FontSize.micro).fontColor(Palette.violet)
-          Text(TG2('你：手 {0} · 盘 {1}', this.pHand, ytCount(this.board, 1))).fontSize(FontSize.micro).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
+          Text('●').fontSize(FontSize.micro).fontColor(this.pillLocalColor())
+          Text(TG2('你：手 {0} · 盘 {1}', this.pillLocalHand(), this.pillLocalBoard())).fontSize(FontSize.micro).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
         }
         .layoutWeight(1).justifyContent(FlexAlign.Center).padding({ top: 4, bottom: 4 }).backgroundColor(this.theme.surfaceAlt).borderRadius(12)
         Row({ space: 4 }) {
-          Text('●').fontSize(FontSize.micro).fontColor(Palette.amber)
-          Text(TG2('电脑：手 {0} · 盘 {1}', this.aHand, ytCount(this.board, 2))).fontSize(FontSize.micro).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
+          Text('●').fontSize(FontSize.micro).fontColor(this.pillOppColor())
+          Text(this.pillOppText()).fontSize(FontSize.micro).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
         }
         .layoutWeight(1).justifyContent(FlexAlign.Center).padding({ top: 4, bottom: 4 }).backgroundColor(this.theme.surfaceAlt).borderRadius(12)
       }
       .width('100%')
 
       Row({ space: Space.sm }) {
-        Text(this.phase === 'over' ? TG('本局结束') : (this.phase === 'bonus' ? TG('选择移除的目标') : (this.turn === 0 ? TG('你的回合') : TG('电脑思考中…'))))
+        Text(this.statusText())
           .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
         Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
       }
@@ -813,9 +993,9 @@ export struct GYote {
 
       Row({ space: Space.sm }) {
         Button(TG('提示')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).backgroundColor(this.theme.surfaceAlt)
-          .height(40).layoutWeight(1).enabled(this.phase === 'play' && this.turn === 0).onClick(() => { this.hint(); })
+          .height(40).layoutWeight(1).enabled(this.phase === 'play' && this.canInteract()).onClick(() => { this.hint(); })
         Button(TG('重开')).fontSize(FontSize.xs).fontColor(this.theme.ink).backgroundColor(this.theme.surfaceAlt)
-          .height(40).layoutWeight(1).onClick(() => { Haptics.tap(); this.reset(); })
+          .height(40).layoutWeight(1).onClick(() => { if (LanMatch.isActive()) { LanMatch.sendRestartReq(); } else { Haptics.tap(); this.reset(); } })
       }
       .width('100%')
 
