@@ -31,6 +31,7 @@
  */
 
 import { FontSize, Space, Palette, Theme } from '../core/Design';
+import { Skin } from '../core/Skin';
 import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
@@ -352,6 +353,7 @@ function ytPosKey(board: number[], hands: number[], side: number): string {
 @Component
 export struct GYote {
   @StorageProp('lang') langCode: string = 'zh';
+  @StorageProp('skin') private skinRev: string = 'classic';
   @Prop theme: Theme = Theme.light();
   @Prop @Watch('onRestart') restartToken: number = 0;
   onFinish: (r: GameResult) => void = () => {};
@@ -425,9 +427,28 @@ export struct GYote {
 
   private pillOppBoard(): number { return ytCount(this.board, 3 - this.myColor()); }
 
-  private pillLocalColor(): string { return this.myColor() === 1 ? Palette.violet : Palette.amber; }
+  /** 皮肤取色：页面墨色/次墨色/卡片面/棋盘衬底；经典浅色保留紫副标题，其他皮肤用次墨色 */
+  private skInk(): string { return Skin.inkColor(this.theme.ink); }
+  private skSoft(): string { return Skin.inkSoftColor(this.theme.inkSoft); }
+  private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
+  private skPanel(): string { return Skin.altBg(this.theme.surfaceAlt); }
+  private cardsDark(): boolean { return Skin.isDarkBg(this.skSurface()); }
+  private skAccent(): string { return Skin.def().id === Skin.CLASSIC ? Palette.violet : this.skSoft(); }
+  /** 双方棋子色：紫方/琥珀方；浅底用深色（#6B46C1/#B26205），深底用亮色（#B49CFF/#FFC866） */
+  private pieceColor(color: number): string {
+    const dark: boolean = this.cardsDark();
+    if (color === 1) { return dark ? '#B49CFF' : '#6B46C1'; }
+    return dark ? '#FFC866' : Palette.amber;
+  }
+  /** 棋盘四类高亮描边：浅底用原 Palette 深色系，深底用亮色系，均对卡片面 ≥4.3 */
+  private hiSky(): string { return this.cardsDark() ? '#7DD3FC' : Palette.sky; }
+  private hiEmerald(): string { return this.cardsDark() ? '#4FD1C5' : Palette.emerald; }
+  private hiRose(): string { return this.cardsDark() ? '#FB9AB5' : Palette.rose; }
+  private hiAmber(): string { return this.cardsDark() ? '#FFC866' : Palette.amber; }
 
-  private pillOppColor(): string { return this.myColor() === 1 ? Palette.amber : Palette.violet; }
+  private pillLocalColor(): string { return this.pieceColor(this.myColor()); }
+
+  private pillOppColor(): string { return this.pieceColor(3 - this.myColor()); }
 
   private pillOppText(): string {
     if (LanMatch.isActive()) { return TG2('对手：手 {0} · 盘 {1}', this.pillOppHand(), this.pillOppBoard()); }
@@ -990,43 +1011,43 @@ export struct GYote {
 
   private cellBorder(idx: number): string {
     if (this.phase === 'bonus') {
-      if (this.board[idx] === 3 - this.myColor()) { return Palette.rose; }
-      return this.theme.lineSoft;
+      if (this.board[idx] === 3 - this.myColor()) { return this.hiRose(); }
+      return Skin.def().line;
     }
-    if (this.hintFrom === idx) { return Palette.sky; }
-    if (this.hintTo === idx) { return Palette.emerald; }
-    if (this.hintBonus === idx) { return Palette.rose; }
-    if (this.selected === idx) { return Palette.amber; }
-    return this.theme.lineSoft;
+    if (this.hintFrom === idx) { return this.hiSky(); }
+    if (this.hintTo === idx) { return this.hiEmerald(); }
+    if (this.hintBonus === idx) { return this.hiRose(); }
+    if (this.selected === idx) { return this.hiAmber(); }
+    return Skin.def().line;
   }
 
   build() {
     Column() {
       Column({ space: 6 }) {
       Row({ space: Space.sm }) {
-        Text(TG('约特棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
-        Text(TG('落子、跳吃、再夺一子——先清空对手者胜！')).fontSize(FontSize.sm).fontColor(Palette.violet).textAlign(TextAlign.End).layoutWeight(1).maxLines(3)
+        Text(TG('约特棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(1)
+        Text(TG('落子、跳吃、再夺一子——先清空对手者胜！')).fontSize(FontSize.sm).fontColor(this.skAccent()).textAlign(TextAlign.End).layoutWeight(1).maxLines(3)
       }
       .width('100%')
 
       Row({ space: Space.xs }) {
         Row({ space: 4 }) {
           Text('●').fontSize(FontSize.micro).fontColor(this.pillLocalColor())
-          Text(TG2('你：手 {0} · 盘 {1}', this.pillLocalHand(), this.pillLocalBoard())).fontSize(FontSize.micro).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
+          Text(TG2('你：手 {0} · 盘 {1}', this.pillLocalHand(), this.pillLocalBoard())).fontSize(FontSize.micro).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(1)
         }
-        .layoutWeight(1).justifyContent(FlexAlign.Center).padding({ top: 4, bottom: 4 }).backgroundColor(this.theme.surfaceAlt).borderRadius(12)
+        .layoutWeight(1).justifyContent(FlexAlign.Center).padding({ top: 4, bottom: 4 }).backgroundColor(this.skSurface()).border({ width: 1, color: Skin.def().line }).borderRadius(12)
         Row({ space: 4 }) {
           Text('●').fontSize(FontSize.micro).fontColor(this.pillOppColor())
-          Text(this.pillOppText()).fontSize(FontSize.micro).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
+          Text(this.pillOppText()).fontSize(FontSize.micro).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(1)
         }
-        .layoutWeight(1).justifyContent(FlexAlign.Center).padding({ top: 4, bottom: 4 }).backgroundColor(this.theme.surfaceAlt).borderRadius(12)
+        .layoutWeight(1).justifyContent(FlexAlign.Center).padding({ top: 4, bottom: 4 }).backgroundColor(this.skSurface()).border({ width: 1, color: Skin.def().line }).borderRadius(12)
       }
       .width('100%')
 
       Row({ space: Space.sm }) {
         Text(this.statusText())
-          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.skInk()).layoutWeight(1)
+        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.skSoft())
       }
       .width('100%')
 
@@ -1036,35 +1057,35 @@ export struct GYote {
             ForEach(YT_COL_LIST, (c: number) => {
               Stack() {
                 if (this.board[r * YT_COLS + c] === 1) {
-                  Text('●').fontSize(34).fontWeight(FontWeight.Bold).fontColor(Palette.violet)
+                  Text('●').fontSize(34).fontWeight(FontWeight.Bold).fontColor(this.pieceColor(1))
                 } else if (this.board[r * YT_COLS + c] === 2) {
-                  Text('●').fontSize(34).fontWeight(FontWeight.Bold).fontColor(Palette.amber)
+                  Text('●').fontSize(34).fontWeight(FontWeight.Bold).fontColor(this.pieceColor(2))
                 }
               }
-              .width(48).height(48).backgroundColor(this.theme.surface).borderRadius(10)
+              .width(48).height(48).backgroundColor(this.skSurface()).borderRadius(10)
               .border({ width: 2, color: this.cellBorder(r * YT_COLS + c) })
               .onClick(() => { this.onTap(r * YT_COLS + c); })
             }, (c: number) => 'c' + String(c))
           }
         }, (r: number) => 'r' + String(r))
       }
-      .padding(6).backgroundColor(this.theme.surfaceAlt).borderRadius(16)
+      .padding(6).backgroundColor(this.skPanel()).borderRadius(16)
 
-      Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(3).textAlign(TextAlign.Center).width('100%')
+      Text(this.msg).fontSize(FontSize.sm).fontColor(this.skSoft()).maxLines(3).textAlign(TextAlign.Center).width('100%')
       if (this.hintWhy.length > 0) {
-        Text(this.hintWhy).fontSize(FontSize.xs).fontColor(this.theme.inkSoft).maxLines(5).textAlign(TextAlign.Center).width('100%')
+        Text(this.hintWhy).fontSize(FontSize.xs).fontColor(this.skSoft()).maxLines(5).textAlign(TextAlign.Center).width('100%')
       }
 
       Row({ space: Space.sm }) {
-        Button(TG('提示')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).backgroundColor(this.theme.surfaceAlt)
+        Button(TG('提示')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).backgroundColor(this.skSurface()).border({ width: 1, color: Skin.def().line })
           .height(40).layoutWeight(1).enabled(this.phase === 'play' && this.canInteract()).onClick(() => { this.hint(); })
-        Button(TG('重开')).fontSize(FontSize.xs).fontColor(this.theme.ink).backgroundColor(this.theme.surfaceAlt)
+        Button(TG('重开')).fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.skSurface()).border({ width: 1, color: Skin.def().line })
           .height(40).layoutWeight(1).onClick(() => { if (LanMatch.isActive()) { LanMatch.sendRestartReq(); } else { Haptics.tap(); this.reset(); } })
       }
       .width('100%')
 
       Text(TG('规则：5×6 棋盘，双方各 12 颗；每回合落子、走一格或跳过相邻敌子到空格并再移除对手盘面一子（若还有）。吃光对手者胜；双方≤3 颗或三次重复局面和棋；无子可动者负；单跳、无额外回合。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(9)
+        .fontSize(FontSize.xxs).fontColor(this.skSoft()).textAlign(TextAlign.Center).maxLines(9)
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
