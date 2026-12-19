@@ -135,17 +135,85 @@ const CHIBI: Record<string, string> = {
   'btn_restart': '再来一次',
 };
 
+// 中二·羁绊解放：热血中二独白，原创意象（不影射既有 IP）；纯演出
+const CHUUNI: Record<string, string> = {
+  'title': '虎羊棋·羁绊解放',
+  'tagline': '四虎觉醒，五羊之约——以羁绊之名，打破宿命的棋盘！',
+  'pill_cap': '已吞噬的宿敌 {0}/{1}',
+  'pill_score': '羁绊共鸣 {0}',
+  'pill_goat': '待觉醒之羊 {0}',
+  'hint_left': '命运启示 {0} / {1}',
+  'status_over': '封印已定，此局落幕',
+  'status_ai': '羊群结阵，黑暗正在低语…',
+  'status_your': '轮到你了，解放者',
+  'msg_start': '以吾之右臂起誓——点选猛虎，再点高亮落点，斩开命运吧！',
+  'msg_your_turn': '宿命的回合已至：点选猛虎，再点高亮落点，解放你的力量！',
+  'msg_win_stuck': '羊群的阵式已崩，猛虎踏破宿命，此乃既定的胜利！',
+  'msg_win5': '五只宿敌已归位，虎之羁绊完全解放——胜利属于我们！',
+  'msg_draw_nocap': '千年鏖战无血，命运之轮停转……此局，和！',
+  'msg_draw_rep': '宿命回廊三度重演，时空闭环已成——和棋！',
+  'msg_lose': '吾之猛虎被黑暗围困……但羁绊尚未断绝，下次定会归来！',
+  'msg_selected': '已锁定猛虎：蓝框是宿命的一步，绿框是撕裂黑暗的跳吃！',
+  'msg_pick_first': '先唤醒一只猛虎吧，解放者！',
+  'msg_bad_move': '这道门径被命运封锁了，换一只猛虎，重开前路！',
+  'msg_jump': '猛虎跃破虚空，一口吞下宿敌！',
+  'msg_step': '猛虎踏出宿命的一步。',
+  'msg_no_hints': '启示之力已耗尽……剩下的路，就用你的羁绊去开辟吧！',
+  'msg_hint_jump': '启示：从闪蓝格跃向绿格，吞噬红框中的宿敌！',
+  'msg_hint_step': '启示：将闪蓝格中的猛虎，引导至绿格。',
+  'why_jump': '因果揭示：此跃之后，盘上余 {0} 只宿敌，猛虎仍有 {1} 处可行落点。',
+  'why_step': '因果揭示：此步之后，猛虎拥有 {0} 处合法落点，命运最稳。',
+  'btn_hint': '启示',
+  'btn_restart': '重开封印',
+};
+
+// 古风江湖：虎啸山林、羊阵列前，落子如过招
+const JIANGHU: Record<string, string> = {
+  'title': '虎羊棋·江湖对弈',
+  'tagline': '四虎啸山林，五羊列阵来。落子如过招，江湖在此盘。',
+  'pill_cap': '已擒 {0}/{1}',
+  'pill_score': '江湖声望 {0}',
+  'pill_goat': '待布羊阵 {0}',
+  'hint_left': '锦囊 {0} / {1}',
+  'status_over': '棋局已终，江湖再会',
+  'status_ai': '羊群结阵中…',
+  'status_your': '轮到侠士出手',
+  'msg_start': '请少侠点选猛虎，再点高亮落点，落子过招。',
+  'msg_your_turn': '轮到少侠：先点猛虎，再点高亮落子。',
+  'msg_win_stuck': '羊阵已困，无路可走——猛虎胜！',
+  'msg_win5': '五羊既擒，虎啸山林——此局猛虎胜！',
+  'msg_draw_nocap': '双方久未交锋，难分高下——此局和棋。',
+  'msg_draw_rep': '同一局三度重现，江湖规矩判和。',
+  'msg_lose': '猛虎为羊阵所困，此局羊群胜。',
+  'msg_selected': '猛虎已出：蓝框可行一步，绿框可腾跃擒羊。',
+  'msg_pick_first': '请先点选一只猛虎。',
+  'msg_bad_move': '此路不通，少侠不妨换一只猛虎再行。',
+  'msg_jump': '猛虎纵身一跃，叼走一羊！',
+  'msg_step': '猛虎踏前一步，稳中求胜。',
+  'msg_no_hints': '锦囊已尽，余下棋路且凭少侠自身修为。',
+  'msg_hint_jump': '锦囊：由闪蓝格跃至绿格，擒下红框之羊！',
+  'msg_hint_step': '锦囊：将闪蓝格之猛虎移向绿格。',
+  'why_jump': '缘由：此跃之后盘上余羊 {0} 只，猛虎尚可落 {1} 处。',
+  'why_step': '缘由：此步之后猛虎有 {0} 处合法落点，阵脚最稳。',
+  'btn_hint': '锦囊',
+  'btn_restart': '重开一局',
+};
+
 export class BaghStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
   static readonly NONSENSE: string = 'nonsense';
   static readonly CHIBI: string = 'chibi';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi'];
+  static readonly CHUUNI: string = 'chuuni';
+  static readonly JIANGHU: string = 'jianghu';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
     if (pack === 'nonsense') { return NONSENSE; }
     if (pack === 'chibi') { return CHIBI; }
+    if (pack === 'chuuni') { return CHUUNI; }
+    if (pack === 'jianghu') { return JIANGHU; }
     return STD;
   }
 
@@ -178,6 +246,8 @@ export class BaghStyle {
     if (pack === 'brat') { return '♡'; }
     if (pack === 'nonsense') { return '✎'; }
     if (pack === 'chibi') { return '🌼'; }
+    if (pack === 'chuuni') { return '✦'; }
+    if (pack === 'jianghu') { return '🍃'; }
     return '💡';
   }
 
@@ -185,6 +255,8 @@ export class BaghStyle {
     if (pack === 'brat') { return TG('雌小鬼·杂鱼挑逗（成年版）'); }
     if (pack === 'nonsense') { return TG('废话文学'); }
     if (pack === 'chibi') { return TG('Q版软萌治愈'); }
+    if (pack === 'chuuni') { return TG('中二·羁绊解放'); }
+    if (pack === 'jianghu') { return TG('古风江湖'); }
     return TG('标准');
   }
 
@@ -192,6 +264,8 @@ export class BaghStyle {
     if (pack === 'brat') { return TG('成年角色｜俏皮嘴硬的轻度挑逗，仅 PG-13 的轻松斗嘴'); }
     if (pack === 'nonsense') { return TG('一本正经地绕圈子，听君一席话，如听一席话'); }
     if (pack === 'chibi') { return TG('全年龄｜小老虎和小羊的温柔陪伴，软乎乎地慢慢下棋'); }
+    if (pack === 'chuuni') { return TG('以宿命与羁绊之名，解放被封印的力量！（纯中二演出）'); }
+    if (pack === 'jianghu') { return TG('虎啸山林、羊阵列前，落子如过招的武侠意境'); }
     return TG('原始经典风格，默认使用');
   }
 

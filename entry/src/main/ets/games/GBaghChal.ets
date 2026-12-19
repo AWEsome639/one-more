@@ -743,6 +743,8 @@ export struct GBaghChal {
     if (p === 'brat') { return this.cardsDark() ? '#F9A8D4' : '#BE185D'; }
     if (p === 'nonsense') { return this.cardsDark() ? '#C7D2FE' : '#3730A3'; }
     if (p === 'chibi') { return this.cardsDark() ? '#5EEAD4' : '#0F766E'; }
+    if (p === 'chuuni') { return this.cardsDark() ? '#FCA5A5' : '#B91C1C'; }
+    if (p === 'jianghu') { return this.cardsDark() ? '#FCD34D' : '#92400E'; }
     // 标准包在 classic 皮肤下用同属紫色的可读变体：浅底 #6D28D9（对比 6.62–7.10）、深底 #C4B5FD（7.92–11.38）；
     // 旧 Palette.violet #8558EC 在 #F8FAFC 仅 4.36、深底仅 ~3.9，低于正文 AA 4.5。其他皮肤仍沿用 skAccent()（skSoft）。
     if (Skin.def().id === Skin.CLASSIC) { return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
@@ -753,36 +755,38 @@ export struct GBaghChal {
     if (pid === 'brat') { return $r('app.media.sbagh_brat'); }
     if (pid === 'nonsense') { return $r('app.media.sbagh_nonsense'); }
     if (pid === 'chibi') { return $r('app.media.sbagh_chibi'); }
+    if (pid === 'chuuni') { return $r('app.media.sbagh_chuuni'); }
+    if (pid === 'jianghu') { return $r('app.media.sbagh_jianghu'); }
     return $r('app.media.sbagh_standard');
   }
-  private gapSize(): number { return this.pack() === 'nonsense' ? 3 : 5; }
-  private titleSize(): number { return this.pack() === 'nonsense' ? FontSize.sm : FontSize.lg; }
-  private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense'; }
-  private titleSpacing(): number { const p: string = this.pack(); return p === 'nonsense' ? 0.3 : (p === 'chibi' ? 0.8 : 0); }
+  private gapSize(): number { const p: string = this.pack(); return p === 'nonsense' ? 3 : (p === 'chuuni' || p === 'jianghu' ? 4 : 5); }
+  private titleSize(): number { const p: string = this.pack(); return p === 'nonsense' ? FontSize.sm : (p === 'chuuni' || p === 'jianghu' ? FontSize.md : FontSize.lg); }
+  private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'chuuni'; }
+  private titleSpacing(): number { const p: string = this.pack(); return p === 'nonsense' ? 0.3 : (p === 'chibi' ? 0.8 : (p === 'chuuni' ? 1.0 : (p === 'jianghu' ? 1.6 : 0))); }
   private titleLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 4 : (p === 'standard' ? 1 : 2); }
-  private tagSize(): number { return this.pack() === 'nonsense' ? FontSize.xxs : FontSize.sm; }
+  private tagSize(): number { const p: string = this.pack(); return p === 'nonsense' ? FontSize.xxs : (p === 'chuuni' || p === 'jianghu' ? FontSize.xs : FontSize.sm); }
   private tagLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'standard' ? 2 : 3); }
   private pillSize(): number { return this.pack() === 'nonsense' ? FontSize.xxs : FontSize.xs; }
   private pillPadV(): number { return this.pack() === 'nonsense' ? 4 : 6; }
   private pillPadH(): number { return this.pack() === 'nonsense' ? 10 : 12; }
   private pillMarV(): number { return this.pack() === 'nonsense' ? 1 : 2; }
-  private pillRadius(): number { const p: string = this.pack(); return p === 'brat' ? 18 : (p === 'nonsense' ? 5 : (p === 'chibi' ? 16 : 10)); }
+  private pillRadius(): number { const p: string = this.pack(); return p === 'brat' ? 18 : (p === 'nonsense' ? 5 : (p === 'chibi' ? 16 : (p === 'chuuni' ? 8 : (p === 'jianghu' ? 3 : 10)))); }
   private pillBorder(): string { return this.isStd() ? Skin.def().line : this.styAccent(); }
-  private pillBorderW(): number { return this.isStd() ? 1 : 1.4; }
-  private pillBg(): string { return this.pack() === 'nonsense' ? this.skPanel() : this.skSurface(); }
-  private pillWeight(): FontWeight { return this.pack() === 'nonsense' ? FontWeight.Normal : FontWeight.Bold; }
+  private pillBorderW(): number { const p: string = this.pack(); return this.isStd() ? 1 : (p === 'chuuni' ? 1.8 : (p === 'jianghu' ? 1.2 : 1.4)); }
+  private pillBg(): string { const p: string = this.pack(); return p === 'nonsense' || p === 'jianghu' ? this.skPanel() : this.skSurface(); }
+  private pillWeight(): FontWeight { const p: string = this.pack(); return p === 'nonsense' || p === 'jianghu' ? FontWeight.Normal : FontWeight.Bold; }
   private pillLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 4 : (p === 'standard' ? 1 : 2); }
   private statusLines(): number { return this.isStd() ? 1 : 2; }
-  private statusSize(): number { return this.pack() === 'nonsense' ? FontSize.xs : FontSize.sm; }
+  private statusSize(): number { const p: string = this.pack(); return p === 'nonsense' || p === 'chuuni' || p === 'jianghu' ? FontSize.xs : FontSize.sm; }
   private hintSize(): number { return this.pack() === 'nonsense' ? FontSize.xxs : FontSize.xs; }
-  private msgSize(): number { return this.pack() === 'nonsense' ? FontSize.xxs : FontSize.sm; }
+  private msgSize(): number { const p: string = this.pack(); return p === 'nonsense' ? FontSize.xxs : (p === 'chuuni' || p === 'jianghu' ? FontSize.xs : FontSize.sm); }
   private msgLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'standard' ? 3 : 4); }
   private whyLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'standard' ? 3 : 4); }
-  private btnHeight(): number { return this.pack() === 'nonsense' ? 34 : 38; }
-  private btnRadius(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : 19; }
+  private btnHeight(): number { const p: string = this.pack(); return p === 'nonsense' ? 34 : (p === 'chuuni' || p === 'jianghu' ? 36 : 38); }
+  private btnRadius(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'chuuni' ? 8 : (p === 'jianghu' ? 3 : 19)); }
   private btnBorderW(): number { return this.isStd() ? 0 : 1; }
   private btnBorder(): string { return this.isStd() ? this.skSurface() : this.styAccent(); }
-  private msgStyleItalic(): boolean { return this.pack() === 'nonsense'; }
+  private msgStyleItalic(): boolean { const p: string = this.pack(); return p === 'nonsense' || p === 'chuuni'; }
 
   build() {
     Stack() {
