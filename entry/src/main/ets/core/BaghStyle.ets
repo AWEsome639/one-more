@@ -263,6 +263,70 @@ const MAID: Record<string, string> = {
   'btn_restart': '重新备茶',
 };
 
+// 互联网黑话·对齐颗粒度：职场黑话戏仿（纯属玩梗）
+const BUZZ: Record<string, string> = {
+  'title': '虎羊棋·对齐颗粒度',
+  'tagline': '拉通棋盘，找到虎羊抓手，形成落子闭环，赋能最终胜利！',
+  'pill_cap': '已闭环的羊只 {0}/{1}',
+  'pill_score': '赋能得分 {0}',
+  'pill_goat': '待拉通的羊只 {0}',
+  'hint_left': '对齐提示 {0} / {1}',
+  'status_over': '本局复盘已闭环',
+  'status_ai': '羊群正在对齐颗粒度…',
+  'status_your': '请操盘手赋能落子',
+  'msg_start': '请先选择猛虎，再对齐高亮落点，打通本次落子闭环。',
+  'msg_your_turn': '轮到你了：点选猛虎，再点高亮落点，形成落子闭环。',
+  'msg_win_stuck': '羊群已无抓手，猛虎成功破局——结果导向，赢麻了！',
+  'msg_win5': '五羊指标全部达成，虎群颗粒度对齐完毕——闭环成功！',
+  'msg_draw_nocap': '本轮双方没有产出，颗粒度暂未对齐……复盘判和。',
+  'msg_draw_rep': '同一局面重复三次，按底层逻辑判定为和棋。',
+  'msg_lose': '猛虎被羊群组合拳闭环了……别慌，下次复盘再赋能！',
+  'msg_selected': '猛虎已就位：蓝框是基础动作，绿框是跳吃羊羊的抓手。',
+  'msg_pick_first': '先选中一只猛虎，作为本回合的切入点。',
+  'msg_bad_move': '这个动作不在对齐范围内，换个猛虎抓手试试。',
+  'msg_jump': '猛虎打通跳吃链路，成功闭环一只羊羊！',
+  'msg_step': '猛虎完成一次稳健落子，沉淀有效动作。',
+  'msg_no_hints': '提示赋能额度已用完，接下来靠操盘手自己破局。',
+  'msg_hint_jump': '对齐提示：从闪蓝格跳到绿格，闭环红框里的羊羊！',
+  'msg_hint_step': '对齐提示：把闪蓝格的猛虎移动到绿格。',
+  'why_jump': '复盘逻辑：跳完后场上还剩 {0} 只羊羊，猛虎还有 {1} 个落点抓手。',
+  'why_step': '复盘逻辑：走完后猛虎有 {0} 个合法落点，颗粒度最对齐。',
+  'btn_hint': '对齐提示',
+  'btn_restart': '重启闭环',
+};
+
+// 红头通报·整活（非官方）：一本正经的通报腔戏仿；明确纯属整活、非官方、不代表任何机构
+const BULLETIN: Record<string, string> = {
+  'title': '虎羊棋·整活通报（非官方）',
+  'tagline': '纯属整活·非官方公文：四虎战报，博君一笑，不代表任何机构！',
+  'pill_cap': '已办结的羊只 {0}/{1}',
+  'pill_score': '通报表扬积分 {0}',
+  'pill_goat': '待交办的羊只 {0}',
+  'hint_left': '划重点 {0} / {1}',
+  'status_over': '本期整活通报到此结束',
+  'status_ai': '羊群正在报送材料…',
+  'status_your': '请猛虎同志阅处',
+  'msg_start': '现将落子事项通报如下：请先点选猛虎，再点高亮落点——特此整活。',
+  'msg_your_turn': '轮到猛虎同志阅处：请先点选猛虎，再点高亮落点。',
+  'msg_win_stuck': '羊群已无可行事项，猛虎工作成效显著，予以通报表扬（整活）！',
+  'msg_win5': '五只羊羊已全部办结，虎群年度指标圆满完成——特此整活！',
+  'msg_draw_nocap': '双方长期未产出战果，经复盘研究，本次整活作和棋处理。',
+  'msg_draw_rep': '同一局面重复三次，依据游戏规则，认定本局和棋。',
+  'msg_lose': '猛虎被羊群联合围困，本局工作暂告失利，请勿气馁、下局再战。',
+  'msg_selected': '猛虎已到岗：蓝框为常规动作，绿框为跳吃羊羊的重点事项。',
+  'msg_pick_first': '请先点选一只猛虎，启动本次办理流程。',
+  'msg_bad_move': '该动作不在本次办理清单内，请更换猛虎重新选题。',
+  'msg_jump': '猛虎跨区办理，成功将一只羊羊闭环归档！',
+  'msg_step': '猛虎按程序完成一次落子。',
+  'msg_no_hints': '划重点次数已用完，请自行研读棋局。',
+  'msg_hint_jump': '划重点：从闪蓝格跳到绿格，办理红框中的羊羊！',
+  'msg_hint_step': '划重点：把闪蓝格的猛虎移向绿格。',
+  'why_jump': '情况说明：此跳后盘上余 {0} 只羊羊，猛虎仍有 {1} 个可行落点。',
+  'why_step': '情况说明：此步后猛虎有 {0} 个合法落点，工作局面最稳。',
+  'btn_hint': '划重点',
+  'btn_restart': '重新整活',
+};
+
 export class BaghStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
@@ -272,7 +336,9 @@ export class BaghStyle {
   static readonly JIANGHU: string = 'jianghu';
   static readonly CYBER: string = 'cyber';
   static readonly MAID: string = 'maid';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid'];
+  static readonly BUZZ: string = 'buzz';
+  static readonly BULLETIN: string = 'bulletin';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -282,6 +348,8 @@ export class BaghStyle {
     if (pack === 'jianghu') { return JIANGHU; }
     if (pack === 'cyber') { return CYBER; }
     if (pack === 'maid') { return MAID; }
+    if (pack === 'buzz') { return BUZZ; }
+    if (pack === 'bulletin') { return BULLETIN; }
     return STD;
   }
 
@@ -318,6 +386,8 @@ export class BaghStyle {
     if (pack === 'jianghu') { return '🍃'; }
     if (pack === 'cyber') { return '⚡'; }
     if (pack === 'maid') { return '🍵'; }
+    if (pack === 'buzz') { return '📊'; }
+    if (pack === 'bulletin') { return '📣'; }
     return '💡';
   }
 
@@ -329,6 +399,8 @@ export class BaghStyle {
     if (pack === 'jianghu') { return TG('古风江湖'); }
     if (pack === 'cyber') { return TG('赛博·霓虹协议'); }
     if (pack === 'maid') { return TG('猫娘女仆·茶歇对弈'); }
+    if (pack === 'buzz') { return TG('互联网黑话·对齐颗粒度'); }
+    if (pack === 'bulletin') { return TG('红头通报·整活（非官方）'); }
     return TG('标准');
   }
 
@@ -340,6 +412,8 @@ export class BaghStyle {
     if (pack === 'jianghu') { return TG('虎啸山林、羊阵列前，落子如过招的武侠意境'); }
     if (pack === 'cyber') { return TG('神经接驳、数据流与霓虹故障——冷峻的赛博终端语气'); }
     if (pack === 'maid') { return TG('成年女仆｜温柔猫娘端上红茶与棋盘，礼貌治愈的陪玩语气'); }
+    if (pack === 'buzz') { return TG('拉通对齐、赋能闭环——一本正经说黑话的职场玩梗语气'); }
+    if (pack === 'bulletin') { return TG('纯属整活｜一本正经的通报腔播报棋局，明确非官方、不代表任何机构'); }
     return TG('原始经典风格，默认使用');
   }
 

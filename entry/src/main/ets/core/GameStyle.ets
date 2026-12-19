@@ -6,7 +6,7 @@
  *   · 与皮肤（skin）、深浅色（theme）、难度（diff）、语言（lang）正交，互不覆盖。
  *   · 选择写入 AppStorage['style_<gameId>']（界面即时响应）并经 ProgressStore.preferences 落盘；
  *     ProgressStore.init 启动时按同一 key 恢复。坏值/未知包一律归一为 standard。
- *   · 目前只开放 #438 虎羊棋 8 套：standard / brat / nonsense / chibi / chuuni / jianghu / cyber / maid；
+ *   · 目前只开放 #438 虎羊棋 10 套：standard / brat / nonsense / chibi / chuuni / jianghu / cyber / maid / buzz / bulletin；
  *     其他游戏 ids() 仅返回 ['standard']（默认标准，不受影响）。
  */
 import { ProgressStore } from './ProgressStore';
@@ -17,7 +17,7 @@ export class GameStyle {
   /** 该游戏开放的全部风格包 ID（顺序即选择器展示顺序；standard 永远第一且默认） */
   static ids(gameId: string): string[] {
     if (gameId === 'bagh_chal') {
-      return ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid'];
+      return ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin'];
     }
     return ['standard'];
   }
