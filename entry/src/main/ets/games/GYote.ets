@@ -16,13 +16,13 @@
  *   简单(diff<=0, 提示3)：1 层贪心评估（30% 概率按种子随机选合法招）；普通(diff=1, 提示2)：2 层 α-β；困难(diff>=2, 提示1)：3 层 α-β + 吃子优先排序；
  *   评估 = 双方存活总数差×120 + 盘面棋子差×30 + 我方跳吃威胁数−对方×60 + 中心分差×2；评估采用整数、确定、同参同果；为启发式搜索非已解博弈。
  *   额外移除目标启发式 ytPickBonusExcluding：优先移除对对手威胁最大（可跳吃我方棋子数×30）且更靠中心的敌子；搜索中每个跳吃保留该启发式目标（根节点同样），玩家奖励阶段可自由点选任意敌子。
- * 提示：用 2 层 α-β 求当前最佳招（ytChooseMove diff=1），高亮 from(sky)/to(emerald)/bonus(rose)，文案按 place/step/jump(+bonus) 说明；次数 3/2/1，用完复用既有文案；不自动代走。
+ * 提示：用 2 层 α-β 求当前最佳招（ytChooseMove diff=1），高亮 from(sky)/to(emerald)/bonus(rose)，文案按 place/step/jump(+bonus) 说明；并追加「为什么」理由行（ytHintFacts：跳吃直接移除子数、走完后对手是否有立即跳吃/最多被夺子数、我方形成跳吃威胁数、2 层搜索节点数），次数 3/2/1，用完复用既有文案；不自动代走。
  * 交互：轮到你（play）：点空格→手牌落子；点己子→选中（再点取消）；选中后点相邻空格→走一步；选中后点相邻敌子（正后方为空）→跳吃进入奖励移除（bonus）或直接完成；奖励阶段点任意对手盘面棋子完成移除。非法输入只提示不发呆。AI 回合 650ms 后行动。
  * 日志：YOTE_START diff hints p=12 a=12；YOTE_MOVE who=player|ai kind=place|step|jump from=.. to=.. over=.. bonus=.. removed=.. pHand=.. aHand=.. pBoard=.. aBoard=..；
  *   YOTE_JUMP_PENDING who=player from=.. to=.. over=.. aBoard=..；YOTE_AI diff=.. kind=.. from=.. to=.. bonus=.. ms=.. nodes=.. score=.. pHand=.. aHand=.. pBoard=.. aBoard=..；
- *   YOTE_HINT kind=place|step|jump from=.. to=.. bonus=.. hintsLeft=..；YOTE_TURN turn=player|ai|over moves=..；YOTE_END solved=.. score=.. outcome=.. diff=.. moves=.. pTotal=.. aTotal=.. reason=eliminated|three_left|repetition|nomove；YOTETEST self=PASS t1..t8 ms=..。
+ *   YOTE_HINT kind=place|step|jump from=.. to=.. bonus=.. hintsLeft=.. removed=.. oppMax=.. oppThreats=.. ourThreats=.. nodes=.. score=..；YOTE_TURN turn=player|ai|over moves=..；YOTE_END solved=.. score=.. outcome=.. diff=.. moves=.. pTotal=.. aTotal=.. reason=eliminated|three_left|repetition|nomove；YOTETEST self=PASS t1..t8 ms=..。
  * 自测（testing=true 时静默业务日志，只留 YOTETEST）：t1 常量/邻接/跳吃落点/中心分；t2 ytApply 落子/走步/跳吃+奖励/无奖励；t3 招法生成（空盘 30 落子、走步/跳吃、完整奖励候选、搜索裁剪、无子可动空表）；t4 吃子与奖励计数/威胁启发；t5 终局判定（清空胜、双方≤3 和、无合法行动负、进行中）；
- *   t6 AI 三档（确定、合法、战术双吃取胜/同层不选送；节点数 hard>=normal>=easy；无招返回 -1）；t7 提示（落子/双吃跳/次数耗尽/高亮同步/不代走）；t8 流程闭环（settle：跳吃清空→玩家胜+100；双方≤3→和+40；三次重复局面→和；无子可动→负）。
+ *   t6 AI 三档（确定、合法、战术双吃取胜/同层不选送；节点数 hard>=normal>=easy；无招返回 -1）；t7 提示（落子/双吃跳/次数耗尽/高亮同步/不代走 + 理由行与 ytHintFacts：双吃 removed=2/oppMax=0、警告夹具 oppMax=2）；t8 流程闭环（settle：跳吃清空→玩家胜+100；双方≤3→和+40；三次重复局面→和；无子可动→负）。
  * 局域网联机（LAN 54→55，§1104）：LanLobby 白名单 yote；房主=紫(色1)先手、加入方=琥珀(色2)后手；
  *   协议 m<kind>,<from>,<to>,<bonus>（kind 0 落子/1 走步/2 跳吃；bonus=-1 无额外移除；落子/跳吃+奖励移除在本地动作完成后才发完整动作）；
  *   双方用同一 ytApply 确定性演化；LanMatch.setHandler/record；applyRemote 实时校验行动方颜色 + ytFullMoves 合法性，拒绝记 YOTE_LAN_REJECT；观战 applySync 只校验合法性不校验颜色；
@@ -313,6 +313,38 @@ function ytChooseMove(board: number[], hands: number[], side: number, diff: numb
   return best;
 }
 
+/**
+ * 提示「为什么」事实（纯函数，只用公开局面）：对当前 side 走 mv 后计算
+ *  [removed, oppMax, oppThreats, ourThreats]
+ *  removed：本步立即移除的对手棋子数（跳吃 1 + 有奖励目标再 1；落子/走步 0）
+ *  oppMax：走完后对手在其回合立即跳吃时最多可夺走的我方棋子数（无跳吃 0）
+ *  oppThreats：走完后对手可选的立即跳吃招数（按 from→to 计）
+ *  ourThreats：走完后若轮到我方，能形成的不同跳吃落点机会数（from→to 去重）
+ */
+function ytHintFacts(board: number[], hands: number[], side: number, mv: number[]): number[] {
+  const removed: number = mv[0] === 2 ? (1 + (mv[3] >= 0 ? 1 : 0)) : 0;
+  const st: number[][] = ytApply(board, hands, side, mv);
+  const opp: number = 1 - side;
+  const om: number[][] = ytSearchMoves(st[0], st[1], opp);
+  let oppMoves: number = 0; let oppMax: number = 0;
+  for (let i = 0; i < om.length; i++) {
+    if (om[i][0] === 2) {
+      oppMoves += 1;
+      const rem: number = 1 + (om[i][3] >= 0 ? 1 : 0);
+      if (rem > oppMax) { oppMax = rem; }
+    }
+  }
+  const mine: number[][] = ytSearchMoves(st[0], st[1], side);
+  const keys: string[] = [];
+  for (let i = 0; i < mine.length; i++) {
+    if (mine[i][0] === 2) {
+      const k: string = String(mine[i][1]) + '>' + String(mine[i][2]);
+      if (keys.indexOf(k) < 0) { keys.push(k); }
+    }
+  }
+  return [removed, oppMax, oppMoves, keys.length];
+}
+
 function ytPosKey(board: number[], hands: number[], side: number): string {
   return board.join('') + '|' + String(hands[0]) + ',' + String(hands[1]) + '|' + String(side);
 }
@@ -339,6 +371,7 @@ export struct GYote {
   @State private hintFrom: number = -1;
   @State private hintTo: number = -1;
   @State private hintBonus: number = -1;
+  @State private hintWhy: string = '';
   @State private movesPlayed: number = 0;
   @State private lanUiTick: number = 0;
 
@@ -427,6 +460,7 @@ export struct GYote {
     this.selected = -1;
     this.pFrom = -1; this.pTo = -1; this.pOver = -1;
     this.hintFrom = -1; this.hintTo = -1; this.hintBonus = -1;
+    this.hintWhy = '';
     this.movesPlayed = 0;
     this.outcome = 0;
     this.rngSeed = (Date.now() % 2147483646) + 1;
@@ -499,6 +533,7 @@ export struct GYote {
   private finish(outcome: number, reason: string): void {
     this.aiSeq += 1;
     this.phase = 'over';
+    this.hintWhy = '';
     const lanOn: boolean = LanMatch.isActive();
     const localOutcome: number = (lanOn && this.myIndex() === 1) ? -outcome : outcome;
     this.outcome = localOutcome;
@@ -600,6 +635,7 @@ export struct GYote {
     const st: number[][] = ytApply(this.board, hands, mover, mv);
     this.board = st[0]; this.pHand = st[1][0]; this.aHand = st[1][1];
     this.selected = -1; this.hintFrom = -1; this.hintTo = -1; this.hintBonus = -1;
+    this.hintWhy = '';
     const overIdx: number = kind === 2 ? Math.floor((from + to) / 2) : -1;
     const removed: number = kind === 2 ? (bonus >= 0 ? 2 : 1) : 0;
     const kindName: string = kind === 0 ? 'place' : (kind === 1 ? 'step' : 'jump');
@@ -645,6 +681,7 @@ export struct GYote {
 
   private onTap(idx: number): void {
     if (!this.canInteract()) { return; }
+    this.hintWhy = '';
     const me: number = this.myColor();
     const opp: number = 3 - me;
     const mover: number = this.turn;
@@ -716,6 +753,18 @@ export struct GYote {
 
   // ───────── 提示 ─────────
 
+  /** 把 ytHintFacts + 搜索节点数拼成一句「理由」行（仅提示后显示；点选/远端/重开/终局清空） */
+  private hintWhyLine(board: number[], hands: number[], side: number, mv: number[], nodes: number): string {
+    const f: number[] = ytHintFacts(board, hands, side, mv);
+    const parts: string[] = [];
+    if (f[0] > 0) { parts.push(TG2('直接移除对手 {0} 颗棋子', f[0])); }
+    if (f[1] === 0) { parts.push(TG('走完这步后对手没有立即跳吃')); }
+    else { parts.push(TG2('走完这步后需防对手立即跳吃（最多被夺 {0} 颗）', f[1])); }
+    if (f[3] > 0 && f[1] === 0) { parts.push(TG2('形成 {0} 处跳吃威胁', f[3])); }
+    parts.push(TG2('搜索：2 层最优（{0} 节点）', nodes));
+    return TG('理由') + ': ' + parts.join(' · ');
+  }
+
   private hint(): void {
     if (this.phase !== 'play') { return; }
     if (LanMatch.isActive()) {
@@ -725,6 +774,7 @@ export struct GYote {
     }
     if (this.hintsLeft <= 0) {
       this.msg = TG('提示次数用完了，靠你自己啦！');
+      this.hintWhy = '';
       return;
     }
     Haptics.tap();
@@ -732,16 +782,18 @@ export struct GYote {
     const info: number[] = [0, 0];
     const side: number = this.myIndex();
     const mv: number[] = ytChooseMove(this.board, [this.pHand, this.aHand], side, 1, 1234567, info);
-    if (mv[0] < 0) { this.msg = TG('无子可动，轮到的一方判负。'); return; }
+    if (mv[0] < 0) { this.msg = TG('无子可动，轮到的一方判负。'); this.hintWhy = ''; return; }
     this.hintFrom = mv[1]; this.hintTo = mv[2]; this.hintBonus = mv[3];
     let msg: string = '';
     if (mv[0] === 0) { msg = TG('提示：把一枚棋子落在高亮格，占据要点。'); }
     else if (mv[0] === 1) { msg = TG('提示：把高亮处的己方棋子走到相邻高亮格。'); }
     else { msg = mv[3] >= 0 ? TG('提示：用高亮处的己方棋子跳过对手，再点选高亮处的第二颗棋子一并移除。') : TG('提示：用高亮处的己方棋子跳过并吃掉对手。'); }
     this.msg = msg;
+    this.hintWhy = this.hintWhyLine(this.board, [this.pHand, this.aHand], side, mv, info[0]);
+    const facts: number[] = ytHintFacts(this.board, [this.pHand, this.aHand], side, mv);
     const kind: string = mv[0] === 0 ? 'place' : (mv[0] === 1 ? 'step' : 'jump');
     if (!this.testing) {
-      console.info('YOTE_HINT kind=' + kind + ' from=' + String(mv[1]) + ' to=' + String(mv[2]) + ' bonus=' + String(mv[3]) + ' hintsLeft=' + String(this.hintsLeft) + (LanMatch.isActive() ? ' side=' + (side === 0 ? 'host' : 'guest') + ' lan=1' : ''));
+      console.info('YOTE_HINT kind=' + kind + ' from=' + String(mv[1]) + ' to=' + String(mv[2]) + ' bonus=' + String(mv[3]) + ' hintsLeft=' + String(this.hintsLeft) + ' removed=' + String(facts[0]) + ' oppMax=' + String(facts[1]) + ' oppThreats=' + String(facts[2]) + ' ourThreats=' + String(facts[3]) + ' nodes=' + String(info[0]) + ' score=' + String(info[1]) + (LanMatch.isActive() ? ' side=' + (side === 0 ? 'host' : 'guest') + ' lan=1' : ''));
     }
   }
 
@@ -887,15 +939,23 @@ export struct GYote {
     this.hintsMax = 2; this.hintsLeft = 2; this.hintFrom = -1; this.hintTo = -1; this.hintBonus = -1;
     this.hint();
     const t7a: boolean = this.hintsLeft === 1 && this.hintFrom === -1 && this.hintTo >= 0 && this.board[this.hintTo] === 0 && this.pHand === 12 && this.msg.length > 5;
+    const why7a: boolean = this.hintWhy.indexOf(TG('理由') + ': ') === 0 && this.hintWhy.indexOf(' · ') > 0;
     this.board = ytEmptyBoard(); this.board[8] = 1; this.board[9] = 2; this.board[10] = 0; this.board[20] = 2; this.board[21] = 2; this.pHand = 0; this.aHand = 0; this.turn = 0; this.phase = 'play'; this.msg = '';
     this.hintsLeft = 2; this.hintFrom = -1; this.hintTo = -1; this.hintBonus = -1;
     this.hint();
     const t7b: boolean = this.hintsLeft === 1 && this.hintFrom === 8 && this.hintTo === 10 && (this.hintBonus === 20 || this.hintBonus === 21) && this.board[8] === 1 && this.board[10] === 0 && this.msg.length > 5;
+    const b7j: number[] = ytEmptyBoard(); b7j[8] = 1; b7j[9] = 2; b7j[10] = 0; b7j[20] = 2; b7j[21] = 2;
+    const f7j: number[] = ytHintFacts(b7j, [0, 0], 0, [2, 8, 10, this.hintBonus]);
+    const why7b: boolean = this.hintWhy.indexOf(TG('理由') + ': ') === 0 && this.hintWhy.indexOf(TG2('直接移除对手 {0} 颗棋子', 2)) >= 0 && this.hintWhy.indexOf(TG('走完这步后对手没有立即跳吃')) >= 0 && f7j[0] === 2 && f7j[1] === 0;
+    const b7w: number[] = ytEmptyBoard(); b7w[8] = 1; b7w[10] = 1; b7w[9] = 2; b7w[20] = 2; b7w[21] = 2;
+    const f7w: number[] = ytHintFacts(b7w, [0, 0], 0, [1, 10, 4, -1]);
+    const w7: string = this.hintWhyLine(b7w, [0, 0], 0, [1, 10, 4, -1], 7);
+    const t7d: boolean = f7w[0] === 0 && f7w[1] === 2 && f7w[2] === 1 && f7w[3] === 1 && w7.indexOf(TG2('走完这步后需防对手立即跳吃（最多被夺 {0} 颗）', 2)) >= 0 && w7.indexOf(TG2('搜索：2 层最优（{0} 节点）', 7)) >= 0;
     this.hintsLeft = 1; this.msg = '';
     this.hint(); const hl7a: number = this.hintsLeft; const m7a: string = this.msg;
     this.hint(); const hl7b: number = this.hintsLeft; const m7b: string = this.msg;
     const t7c: boolean = hl7a === 0 && hl7b === 0 && m7a.length > 3 && m7b.length > 3 && m7a !== m7b;
-    const t7: boolean = t7a && t7b && t7c;
+    const t7: boolean = t7a && why7a && t7b && why7b && t7d && t7c;
     // t8 流程闭环：settle 清空胜+100 / 双方≤3和+40 / 三次重复和 / 无子可动负
     this.testing = true;
     this.board = ytEmptyBoard(); this.board[8] = 1; this.board[9] = 2; this.board[10] = 0; this.board[20] = 2;
@@ -991,6 +1051,9 @@ export struct GYote {
       .padding(6).backgroundColor(this.theme.surfaceAlt).borderRadius(16)
 
       Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(3).textAlign(TextAlign.Center).width('100%')
+      if (this.hintWhy.length > 0) {
+        Text(this.hintWhy).fontSize(FontSize.xs).fontColor(this.theme.inkSoft).maxLines(5).textAlign(TextAlign.Center).width('100%')
+      }
 
       Row({ space: Space.sm }) {
         Button(TG('提示')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).backgroundColor(this.theme.surfaceAlt)
