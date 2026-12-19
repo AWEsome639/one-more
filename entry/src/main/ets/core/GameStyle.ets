@@ -1,0 +1,54 @@
+/**
+ * 风格包（展示层语气/排版/配色/徽章）选择与本地持久化 —— 通用入口（RC538 起）。
+ *
+ * 设计边界（奥森 2026-12-19 方向）：
+ *   · 风格包只改展示层；玩法规则 / AI / 计分 / 日志一律不读本模块，默认永远 standard。
+ *   · 与皮肤（skin）、深浅色（theme）、难度（diff）、语言（lang）正交，互不覆盖。
+ *   · 选择写入 AppStorage['style_<gameId>']（界面即时响应）并经 ProgressStore.preferences 落盘；
+ *     ProgressStore.init 启动时按同一 key 恢复。坏值/未知包一律归一为 standard。
+ *   · 竖切片目前只开放 #438 虎羊棋 4 套：standard / brat / nonsense / chibi；
+ *     其他游戏 ids() 仅返回 ['standard']（默认标准，不受影响）。
+ */
+import { ProgressStore } from './ProgressStore';
+
+export class GameStyle {
+  static readonly DEFAULT: string = 'standard';
+
+  /** 该游戏开放的全部风格包 ID（顺序即选择器展示顺序；standard 永远第一且默认） */
+  static ids(gameId: string): string[] {
+    if (gameId === 'bagh_chal') {
+      return ['standard', 'brat', 'nonsense', 'chibi'];
+    }
+    return ['standard'];
+  }
+
+  /** AppStorage / preferences 的 key（每游戏独立记忆） */
+  static key(gameId: string): string {
+    return 'style_' + gameId;
+  }
+
+  /** 归一：未知 ID 或未开放该游戏 → standard */
+  static normalize(gameId: string, id: string): string {
+    const arr: string[] = GameStyle.ids(gameId);
+    for (let i = 0; i < arr.length; i++) {
+      if (arr[i] === id) {
+        return id;
+      }
+    }
+    return GameStyle.DEFAULT;
+  }
+
+  /** 当前生效的风格包（读 AppStorage；未设置/损坏 → standard） */
+  static of(gameId: string): string {
+    const raw: string = AppStorage.get<string>(GameStyle.key(gameId)) ?? '';
+    return GameStyle.normalize(gameId, raw !== '' ? raw : GameStyle.DEFAULT);
+  }
+
+  /** 切换并持久化；只改动展示层选择，不触发任何玩法状态变化 */
+  static set(gameId: string, id: string): void {
+    const v: string = GameStyle.normalize(gameId, id);
+    AppStorage.setOrCreate(GameStyle.key(gameId), v);
+    ProgressStore.saveStyle(gameId, v);
+    console.info('STYLEPACK game=' + gameId + ' pack=' + v);
+  }
+}

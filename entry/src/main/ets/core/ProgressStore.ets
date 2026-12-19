@@ -329,6 +329,9 @@ export class ProgressStore {
       if (savedSkin.length > 0) {
         Skin.set(savedSkin);
       }
+      // ★ RC538 风格包：每游戏独立记忆，默认 standard；白名单/坏值归一在 GameStyle.of 里做
+      const savedStyleBagh: string = p.getSync('style_bagh_chal', 'standard') as string;
+      AppStorage.setOrCreate('style_bagh_chal', savedStyleBagh);
             // ★ 启动参数 --ps theme：所有持久值都读完后再应用一次，确保不被打回（只用于真机截图）
       const forcedTheme: string = AppStorage.get<string>('forcedTheme') ?? '';
       if (forcedTheme.length > 0) {
@@ -1749,6 +1752,11 @@ ProgressStore.ready = true;
   static saveSkin(id: string): void {
     console.log('SKINSAVE ' + id);
     ProgressStore.putString('skin', id);
+  }
+
+  /** 风格包落盘（只存展示层选择；key = style_<gameId>，启动时在 init 里恢复） */
+  static saveStyle(gameId: string, pack: string): void {
+    ProgressStore.putString('style_' + gameId, pack);
   }
 
   static saveLang(lang: string): void {

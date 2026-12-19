@@ -9,10 +9,11 @@
 import { FontSize, Space, Palette, Theme } from '../core/Design';
 import { Skin } from '../core/Skin';
 import { Haptics } from '../core/Haptics';
-import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
+import { GameStyle } from '../core/GameStyle';
+import { BaghStyle } from '../core/BaghStyle';
 
 const BC_N: number = 25;
 const BC_GOAT: number = 1;
@@ -278,6 +279,7 @@ function bcPickTiger(b: number[], gtp: number, depth: number): BcPick {
 export struct GBaghChal {
   @StorageProp('lang') langCode: string = 'zh';
   @StorageProp('skin') private skinRev: string = 'classic';
+  @StorageProp('style_bagh_chal') private styleRaw: string = 'standard';
   @Prop theme: Theme = Theme.light();
   @Prop @Watch('onRestart') restartToken: number = 0;
   onFinish: (r: GameResult) => void = () => {};
@@ -293,8 +295,15 @@ export struct GBaghChal {
   @State private hintsLeft: number = 2;
   @State private over: boolean = false;
   @State private outcome: number = 0;
-  @State private msg: string = '';
-  @State private why: string = '';
+  // ★ RC538 风格包：界面文案只存「语义 key + 占位参数」，build 时按当前包实时渲染；
+  //   切换风格包后当前消息/理由立即换语气，不残留旧包文字；玩法/AI/计分/日志完全不依赖风格。
+  @State private msgKey: string = 'msg_start';
+  @State private msgA: number = -1;
+  @State private msgB: number = -1;
+  @State private whyKey: string = '';
+  @State private whyA: number = -1;
+  @State private whyB: number = -1;
+  @State private pickerOpen: boolean = false;
 
   private diff: number = 1;
   private startedAt: number = 0;
@@ -344,6 +353,26 @@ export struct GBaghChal {
   private hiRose(): string { return this.cardsDark() ? '#FB9AB5' : Palette.rose; }
   private hiAmber(): string { return this.cardsDark() ? '#FFC866' : Palette.amber; }
 
+  // ───────── 风格包（仅展示层；RC538 竖切片）─────────
+
+  private pack(): string { return GameStyle.normalize('bagh_chal', this.styleRaw); }
+  private say(key: string): void { this.msgKey = key; this.msgA = -1; this.msgB = -1; }
+  private setWhy(key: string, a: number, b: number): void { this.whyKey = key; this.whyA = a; this.whyB = b; }
+  private clearWhy(): void { this.whyKey = ''; this.whyA = -1; this.whyB = -1; }
+  private msgText(): string {
+    if (this.msgA < 0) { return BaghStyle.tpl(this.pack(), this.msgKey); }
+    return BaghStyle.line(this.pack(), this.msgKey, this.msgA, this.msgB);
+  }
+  private whyText(): string {
+    if (this.whyKey.length === 0) { return ''; }
+    return BaghStyle.line(this.pack(), this.whyKey, this.whyA, this.whyB);
+  }
+  private chooseStyle(pid: string): void {
+    if (pid !== this.pack()) { Haptics.tap(); }
+    GameStyle.set('bagh_chal', pid);
+    this.pickerOpen = false;
+  }
+
   // ───────── 生命周期 / 回合 ─────────
 
   private reset(): void {
@@ -359,8 +388,8 @@ export struct GBaghChal {
     this.hintEat = -1;
     this.over = false;
     this.outcome = 0;
-    this.msg = TG('点选一只猛虎，再点高亮落点行动。');
-    this.why = '';
+    this.say('msg_start');
+    this.clearWhy();
     this.movesPlayed = 0;
     this.posSeen = [];
     this.noCap = 0;
@@ -398,7 +427,7 @@ export struct GBaghChal {
     if (tm.length === 0) { this.finish(-1, 'tigers_blocked'); return; }
     if (this.recordDraw()) { return; }
     this.selected = -1;
-    this.msg = TG('轮到你行动：点选猛虎，再点高亮落点。');
+    this.say('msg_your_turn');
     this.drawBoard();
   }
 
@@ -421,13 +450,13 @@ export struct GBaghChal {
     this.hintFrom = -1;
     this.hintTo = -1;
     this.hintEat = -1;
-    this.why = '';
+    this.clearWhy();
     this.seq += 1;
     const hintsUsed: number = this.hintsMax - this.hintsLeft;
     const sc: number = this.scoreFor(outcome, hintsUsed);
-    if (outcome === 1) { this.msg = reason === 'goats_stuck' ? TG('羊群无步可走，猛虎获胜！') : TG('五羊入腹，虎群获胜！'); }
-    else if (outcome === 0) { this.msg = reason === 'nocap' ? TG('久战无吃子，和棋。') : TG('三次重复局面，和棋。'); }
-    else { this.msg = TG('猛虎被围困，羊群获胜。'); }
+    if (outcome === 1) { this.say(reason === 'goats_stuck' ? 'msg_win_stuck' : 'msg_win5'); }
+    else if (outcome === 0) { this.say(reason === 'nocap' ? 'msg_draw_nocap' : 'msg_draw_rep'); }
+    else { this.say('msg_lose'); }
     if (!this.testing) {
       console.info('BAGH_END outcome=' + (outcome === 1 ? 'win' : (outcome === 0 ? 'draw' : 'lose')) + ' reason=' + reason + ' score=' + String(sc) + ' captured=' + String(this.capturedNow()) + ' goatsToPlace=' + String(this.gtp) + ' hintsUsed=' + String(hintsUsed) + ' moves=' + String(this.movesPlayed) + ' noCap=' + String(this.noCap));
       Haptics.tap();
@@ -444,12 +473,12 @@ export struct GBaghChal {
     if (this.over || this.testing || this.turn !== 1 || idx < 0 || idx >= BC_N) { return; }
     if (this.board[idx] === BC_TIGER) {
       this.selected = this.selected === idx ? -1 : idx;
-      this.why = '';
-      this.msg = this.selected >= 0 ? TG('已选中：蓝框可走一步，绿框可跳吃。') : TG('点选一只猛虎，再点高亮落点行动。');
+      this.clearWhy();
+      this.say(this.selected >= 0 ? 'msg_selected' : 'msg_start');
       this.drawBoard();
       return;
     }
-    if (this.selected < 0) { this.msg = TG('请先点选一只猛虎。'); this.drawBoard(); return; }
+    if (this.selected < 0) { this.say('msg_pick_first'); this.drawBoard(); return; }
     const tm: BcMove[] = bcTigerMoves(this.board);
     let found: BcMove = bcNone();
     for (let i = 0; i < tm.length; i++) {
@@ -458,7 +487,7 @@ export struct GBaghChal {
         if (m.kind === 2 || found.kind < 0) { found = m; }
       }
     }
-    if (found.kind < 0) { this.msg = TG('这一步走不通，换只猛虎试试。'); this.drawBoard(); return; }
+    if (found.kind < 0) { this.say('msg_bad_move'); this.drawBoard(); return; }
     const wasCap: boolean = found.kind === 2;
     const pos: BcPos = bcApply(this.board, this.gtp, found);
     this.board = pos.b;
@@ -468,10 +497,10 @@ export struct GBaghChal {
     this.hintFrom = -1;
     this.hintTo = -1;
     this.hintEat = -1;
-    this.why = '';
+    this.clearWhy();
     this.movesPlayed += 1;
     this.noCap = wasCap ? 0 : this.noCap + 1;
-    this.msg = wasCap ? TG('猛虎跳起，叼走一只羊！') : TG('猛虎向前一步。');
+    this.say(wasCap ? 'msg_jump' : 'msg_step');
     if (!this.testing) {
       Haptics.tap();
       console.info('BAGH_MOVE who=tiger kind=' + bcKindName(found.kind) + ' from=' + String(found.from) + ' to=' + String(found.to) + ' over=' + String(found.over) + ' captured=' + String(this.capturedNow()) + ' goatsToPlace=' + String(this.gtp) + ' turn=goats');
@@ -486,7 +515,7 @@ export struct GBaghChal {
 
   private hint(): void {
     if (this.over || this.testing || this.turn !== 1) { return; }
-    if (this.hintsLeft <= 0) { this.msg = TG('提示次数用完了，靠你自己啦！'); this.drawBoard(); return; }
+    if (this.hintsLeft <= 0) { this.say('msg_no_hints'); this.drawBoard(); return; }
     const t0: number = Date.now();
     const depth: number = this.hintDepth();
     const p: BcPick = bcPickTiger(this.board, this.gtp, depth);
@@ -500,11 +529,11 @@ export struct GBaghChal {
     const gAfter: number = bcCountGoats(pos.b);
     const mob: number = bcTigerMoves(pos.b).length;
     if (p.move.kind === 2) {
-      this.msg = TG('提示：从闪蓝格跳到绿格，吃掉红框的羊！');
-      this.why = TG2('理由：这步跳吃后盘上还剩 {0} 只羊，猛虎有 {1} 个合法落点。', gAfter, mob);
+      this.say('msg_hint_jump');
+      this.setWhy('why_jump', gAfter, mob);
     } else {
-      this.msg = TG('提示：把闪蓝格的猛虎移到绿格。');
-      this.why = TG2('理由：走完后猛虎有 {0} 个合法落点，局面最稳。', mob);
+      this.say('msg_hint_step');
+      this.setWhy('why_step', mob, 0);
     }
     if (!this.testing) {
       Haptics.tap();
@@ -702,72 +731,192 @@ export struct GBaghChal {
   // ───────── UI 辅助 ─────────
 
   private statusText(): string {
-    if (this.over) { return TG('本局结束'); }
-    if (this.turn === 0) { return TG('羊群布阵中…'); }
-    return TG('轮到你（虎）');
+    if (this.over) { return BaghStyle.tpl(this.pack(), 'status_over'); }
+    if (this.turn === 0) { return BaghStyle.tpl(this.pack(), 'status_ai'); }
+    return BaghStyle.tpl(this.pack(), 'status_your');
   }
 
+  // ───────── 风格包视觉参数（只影响展示；颜色随深浅/皮肤可读）─────────
+
+  private isStd(): boolean { return this.pack() === 'standard'; }
+  private accentFor(p: string): string {
+    if (p === 'brat') { return this.cardsDark() ? '#F9A8D4' : '#BE185D'; }
+    if (p === 'nonsense') { return this.cardsDark() ? '#C7D2FE' : '#3730A3'; }
+    if (p === 'chibi') { return this.cardsDark() ? '#5EEAD4' : '#0F766E'; }
+    // 标准包在 classic 皮肤下用同属紫色的可读变体：浅底 #6D28D9（对比 6.62–7.10）、深底 #C4B5FD（7.92–11.38）；
+    // 旧 Palette.violet #8558EC 在 #F8FAFC 仅 4.36、深底仅 ~3.9，低于正文 AA 4.5。其他皮肤仍沿用 skAccent()（skSoft）。
+    if (Skin.def().id === Skin.CLASSIC) { return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
+    return this.skAccent();
+  }
+  private styAccent(): string { return this.accentFor(this.pack()); }
+  private badgeOf(pid: string): Resource {
+    if (pid === 'brat') { return $r('app.media.sbagh_brat'); }
+    if (pid === 'nonsense') { return $r('app.media.sbagh_nonsense'); }
+    if (pid === 'chibi') { return $r('app.media.sbagh_chibi'); }
+    return $r('app.media.sbagh_standard');
+  }
+  private gapSize(): number { return this.pack() === 'nonsense' ? 3 : 5; }
+  private titleSize(): number { return this.pack() === 'nonsense' ? FontSize.sm : FontSize.lg; }
+  private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense'; }
+  private titleSpacing(): number { const p: string = this.pack(); return p === 'nonsense' ? 0.3 : (p === 'chibi' ? 0.8 : 0); }
+  private titleLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 4 : (p === 'standard' ? 1 : 2); }
+  private tagSize(): number { return this.pack() === 'nonsense' ? FontSize.xxs : FontSize.sm; }
+  private tagLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'standard' ? 2 : 3); }
+  private pillSize(): number { return this.pack() === 'nonsense' ? FontSize.xxs : FontSize.xs; }
+  private pillPadV(): number { return this.pack() === 'nonsense' ? 4 : 6; }
+  private pillPadH(): number { return this.pack() === 'nonsense' ? 10 : 12; }
+  private pillMarV(): number { return this.pack() === 'nonsense' ? 1 : 2; }
+  private pillRadius(): number { const p: string = this.pack(); return p === 'brat' ? 18 : (p === 'nonsense' ? 5 : (p === 'chibi' ? 16 : 10)); }
+  private pillBorder(): string { return this.isStd() ? Skin.def().line : this.styAccent(); }
+  private pillBorderW(): number { return this.isStd() ? 1 : 1.4; }
+  private pillBg(): string { return this.pack() === 'nonsense' ? this.skPanel() : this.skSurface(); }
+  private pillWeight(): FontWeight { return this.pack() === 'nonsense' ? FontWeight.Normal : FontWeight.Bold; }
+  private pillLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 4 : (p === 'standard' ? 1 : 2); }
+  private statusLines(): number { return this.isStd() ? 1 : 2; }
+  private statusSize(): number { return this.pack() === 'nonsense' ? FontSize.xs : FontSize.sm; }
+  private hintSize(): number { return this.pack() === 'nonsense' ? FontSize.xxs : FontSize.xs; }
+  private msgSize(): number { return this.pack() === 'nonsense' ? FontSize.xxs : FontSize.sm; }
+  private msgLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'standard' ? 3 : 4); }
+  private whyLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'standard' ? 3 : 4); }
+  private btnHeight(): number { return this.pack() === 'nonsense' ? 34 : 38; }
+  private btnRadius(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : 19; }
+  private btnBorderW(): number { return this.isStd() ? 0 : 1; }
+  private btnBorder(): string { return this.isStd() ? this.skSurface() : this.styAccent(); }
+  private msgStyleItalic(): boolean { return this.pack() === 'nonsense'; }
+
   build() {
-    Column() {
-      Column({ space: 5 }) {
-        Text(TG('虎羊棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(1).width('100%').textAlign(TextAlign.Center)
-        Text(TG('四虎跳吃五羊，群羊围困猛虎！')).fontSize(FontSize.sm).fontColor(this.skAccent()).textAlign(TextAlign.Center).width('100%').maxLines(2)
+    Stack() {
+      Scroll() {
+        Column() {
+          Column({ space: this.gapSize() }) {
+          Row({ space: Space.xs }) {
+            Image(this.badgeOf(this.pack())).width(22).height(22).objectFit(ImageFit.Contain).borderRadius(6)
+            Text(BaghStyle.tpl(this.pack(), 'title')).fontSize(this.titleSize()).fontWeight(FontWeight.Bold)
+              .fontStyle(this.titleItalic() ? FontStyle.Italic : FontStyle.Normal).letterSpacing(this.titleSpacing())
+              .fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(this.titleLines()).constraintSize({ maxWidth: '92%' })
+          }
+          .width('100%').justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
+          Text(BaghStyle.tpl(this.pack(), 'tagline')).fontSize(this.tagSize())
+            .fontStyle(this.pack() === 'nonsense' ? FontStyle.Italic : FontStyle.Normal)
+            .fontColor(this.styAccent()).textAlign(TextAlign.Center).width('100%').maxLines(this.tagLines())
 
-        Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center, alignItems: ItemAlign.Center }) {
-          Text(TG2('已吃 {0}/{1}', this.capturedNow(), BC_TARGET))
-            .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(1).padding({ top: 6, bottom: 6, left: 12, right: 12 }).margin({ left: 3, right: 3, top: 2, bottom: 2 }).backgroundColor(this.skSurface()).border({ width: 1, color: Skin.def().line }).borderRadius(10)
-          Text(TG2('得分 {0}', this.scoreNow()))
-            .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(1).padding({ top: 6, bottom: 6, left: 12, right: 12 }).margin({ left: 3, right: 3, top: 2, bottom: 2 }).backgroundColor(this.skSurface()).border({ width: 1, color: Skin.def().line }).borderRadius(10)
-          Text(TG2('待布羊 {0}', this.gtp))
-            .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(1).padding({ top: 6, bottom: 6, left: 12, right: 12 }).margin({ left: 3, right: 3, top: 2, bottom: 2 }).backgroundColor(this.skSurface()).border({ width: 1, color: Skin.def().line }).borderRadius(10)
+          Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center, alignItems: ItemAlign.Center }) {
+            Text(BaghStyle.line(this.pack(), 'pill_cap', this.capturedNow(), BC_TARGET))
+              .fontSize(this.pillSize()).fontWeight(this.pillWeight()).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(this.pillLines()).constraintSize({ maxWidth: '100%' }).padding({ top: this.pillPadV(), bottom: this.pillPadV(), left: this.pillPadH(), right: this.pillPadH() }).margin({ left: 3, right: 3, top: this.pillMarV(), bottom: this.pillMarV() }).backgroundColor(this.pillBg()).border({ width: this.pillBorderW(), color: this.pillBorder() }).borderRadius(this.pillRadius())
+            Text(BaghStyle.line(this.pack(), 'pill_score', this.scoreNow()))
+              .fontSize(this.pillSize()).fontWeight(this.pillWeight()).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(this.pillLines()).constraintSize({ maxWidth: '100%' }).padding({ top: this.pillPadV(), bottom: this.pillPadV(), left: this.pillPadH(), right: this.pillPadH() }).margin({ left: 3, right: 3, top: this.pillMarV(), bottom: this.pillMarV() }).backgroundColor(this.pillBg()).border({ width: this.pillBorderW(), color: this.pillBorder() }).borderRadius(this.pillRadius())
+            Text(BaghStyle.line(this.pack(), 'pill_goat', this.gtp))
+              .fontSize(this.pillSize()).fontWeight(this.pillWeight()).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(this.pillLines()).constraintSize({ maxWidth: '100%' }).padding({ top: this.pillPadV(), bottom: this.pillPadV(), left: this.pillPadH(), right: this.pillPadH() }).margin({ left: 3, right: 3, top: this.pillMarV(), bottom: this.pillMarV() }).backgroundColor(this.pillBg()).border({ width: this.pillBorderW(), color: this.pillBorder() }).borderRadius(this.pillRadius())
+          }
+          .width('100%')
+
+          if (this.isStd()) {
+            Row({ space: Space.xs }) {
+              Text(this.statusText())
+                .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.skInk()).layoutWeight(1).maxLines(1)
+              Text(BaghStyle.hintIcon(this.pack()) + ' ' + BaghStyle.line(this.pack(), 'hint_left', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.skSoft()).maxLines(1)
+            }
+            .width('100%')
+          } else {
+            Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center, alignItems: ItemAlign.Center }) {
+              Text(this.statusText())
+                .fontSize(this.statusSize()).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(this.statusLines()).constraintSize({ maxWidth: '100%' }).margin({ left: 6, right: 6 })
+              Text(BaghStyle.hintIcon(this.pack()) + ' ' + BaghStyle.line(this.pack(), 'hint_left', this.hintsLeft, this.hintsMax)).fontSize(this.hintSize()).fontColor(this.skSoft()).textAlign(TextAlign.Center).maxLines(2).constraintSize({ maxWidth: '100%' }).margin({ left: 6, right: 6 })
+            }
+            .width('100%')
+          }
+
+          Canvas(this.ctx)
+            .width(BC_W)
+            .height(BC_W)
+            .onReady(() => { this.ready = true; this.drawBoard(); })
+            .onTouch((e: TouchEvent) => {
+              if (e.type !== TouchType.Down || this.over || this.testing || this.turn !== 1) { return; }
+              const x: number = e.touches[0].x;
+              const y: number = e.touches[0].y;
+              const c: number = Math.round((x - BC_M) / BC_S);
+              const r: number = Math.round((y - BC_M) / BC_S);
+              if (c < 0 || c > 4 || r < 0 || r > 4) { return; }
+              if (Math.abs(x - this.cx(c)) > BC_HIT || Math.abs(y - this.cy(r)) > BC_HIT) { return; }
+              this.onPoint(r * 5 + c);
+            })
+
+          Text(this.msgText())
+            .fontSize(this.msgSize()).fontWeight(FontWeight.Bold).fontStyle(this.msgStyleItalic() ? FontStyle.Italic : FontStyle.Normal).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(this.msgLines()).width('100%')
+          if (this.whyKey.length > 0) {
+            Text(this.whyText()).fontSize(FontSize.xs).fontColor(this.skSoft()).textAlign(TextAlign.Center).maxLines(this.whyLines()).width('100%')
+          }
+
+          Row({ space: Space.xs }) {
+            Button(BaghStyle.tpl(this.pack(), 'btn_hint')).fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.skSurface()).borderRadius(this.btnRadius()).border({ width: this.btnBorderW(), color: this.btnBorder() }).height(this.btnHeight()).padding({ left: 2, right: 2 }).layoutWeight(1)
+              .enabled(this.hintUsable()).opacity(this.hintUsable() ? 1 : 0.45).onClick(() => { this.hint(); })
+            Button(BaghStyle.tpl(this.pack(), 'btn_restart')).fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.skSurface()).borderRadius(this.btnRadius()).border({ width: this.btnBorderW(), color: this.btnBorder() }).height(this.btnHeight()).padding({ left: 2, right: 2 }).layoutWeight(1)
+              .onClick(() => { this.restartNow(); })
+          }
+          .width('100%')
+
+          // 风格包入口（随时可换；只改展示层，不重置棋局）
+          Row({ space: 4 }) {
+            Text(BaghStyle.pickerTitle() + ' · ' + BaghStyle.packName(this.pack()) + ' ▾')
+              .fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(1)
+          }
+          .padding({ left: 10, right: 10, top: 4, bottom: 4 }).margin({ top: 2 })
+          .backgroundColor(this.skPanel()).borderRadius(12)
+          .onClick(() => { this.pickerOpen = true; })
         }
         .width('100%')
-
-        Row({ space: Space.xs }) {
-          Text(this.statusText())
-            .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.skInk()).layoutWeight(1).maxLines(1)
-          Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.skSoft()).maxLines(1)
-        }
-        .width('100%')
-
-        Canvas(this.ctx)
-          .width(BC_W)
-          .height(BC_W)
-          .onReady(() => { this.ready = true; this.drawBoard(); })
-          .onTouch((e: TouchEvent) => {
-            if (e.type !== TouchType.Down || this.over || this.testing || this.turn !== 1) { return; }
-            const x: number = e.touches[0].x;
-            const y: number = e.touches[0].y;
-            const c: number = Math.round((x - BC_M) / BC_S);
-            const r: number = Math.round((y - BC_M) / BC_S);
-            if (c < 0 || c > 4 || r < 0 || r > 4) { return; }
-            if (Math.abs(x - this.cx(c)) > BC_HIT || Math.abs(y - this.cy(r)) > BC_HIT) { return; }
-            this.onPoint(r * 5 + c);
-          })
-
-        Text(this.msg)
-          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(3).width('100%')
-        if (this.why.length > 0) {
-          Text(this.why).fontSize(FontSize.xs).fontColor(this.skSoft()).textAlign(TextAlign.Center).maxLines(3).width('100%')
-        }
-
-        Row({ space: Space.xs }) {
-          Button(TG('提示')).fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.skSurface()).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)
-            .enabled(this.hintUsable()).opacity(this.hintUsable() ? 1 : 0.45).onClick(() => { this.hint(); })
-          Button(TG('重开')).fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.skSurface()).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)
-            .onClick(() => { this.restartNow(); })
-        }
-        .width('100%')
+        .constraintSize({ maxWidth: 420 })
+        .padding({ left: Space.md, right: Space.md, top: 4 })
+        .alignItems(HorizontalAlign.Center)
       }
       .width('100%')
-      .constraintSize({ maxWidth: 420 })
-      .padding({ left: Space.md, right: Space.md, top: 4 })
+      .constraintSize({ minHeight: '100%' })
+      .padding({ top: 2, bottom: 10 })
+      .justifyContent(FlexAlign.Center)
       .alignItems(HorizontalAlign.Center)
+      }
+      .width('100%')
+      .height('100%')
+      .scrollBar(BarState.Off)
+      .edgeEffect(EdgeEffect.Spring)
+
+      if (this.pickerOpen) {
+        Column() {
+          Column({ space: 8 }) {
+            Row({ space: 6 }) {
+              Text(BaghStyle.pickerTitle()).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(this.skInk()).layoutWeight(1)
+              Button('✕').fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.skPanel()).width(32).height(32).padding(0).borderRadius(16)
+                .onClick(() => { this.pickerOpen = false; })
+            }
+            .width('100%').alignItems(VerticalAlign.Center)
+            Text(BaghStyle.pickerDesc()).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(4).width('100%')
+            ForEach(BaghStyle.IDS, (pid: string) => {
+              Row({ space: 8 }) {
+                Image(this.badgeOf(pid)).width(34).height(34).objectFit(ImageFit.Contain).borderRadius(8)
+                Column({ space: 2 }) {
+                  Text(BaghStyle.packName(pid)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(1).width('100%')
+                  Text(BaghStyle.packDesc(pid)).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(2).width('100%')
+                }
+                .layoutWeight(1).alignItems(HorizontalAlign.Start)
+                Text(this.pack() === pid ? '✓' : '').fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(this.accentFor(pid)).width(20).textAlign(TextAlign.End)
+              }
+              .width('100%').padding({ left: 10, right: 10, top: 8, bottom: 8 }).borderRadius(12)
+              .backgroundColor(this.pack() === pid ? this.skPanel() : this.skSurface())
+              .border({ width: 1, color: this.pack() === pid ? this.accentFor(pid) : Skin.def().line })
+              .onClick(() => { this.chooseStyle(pid); })
+            }, (pid: string) => pid)
+          }
+          .width('90%').constraintSize({ maxWidth: 380 }).padding(14)
+          .backgroundColor(this.skSurface()).borderRadius(18).border({ width: 1, color: Skin.def().line })
+        }
+        .width('100%').height('100%').justifyContent(FlexAlign.Center).alignItems(HorizontalAlign.Center)
+        .backgroundColor('#99000000')
+        .onClick(() => { this.pickerOpen = false; })
+      }
     }
     .width('100%')
     .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .alignItems(HorizontalAlign.Center)
+    .alignContent(Alignment.Center)
   }
 
   private hintUsable(): boolean { return !this.over && !this.testing && this.turn === 1 && this.hintsLeft > 0; }
