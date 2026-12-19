@@ -435,9 +435,9 @@ export struct GHidato {
       else { weight += 0.52; }
     }
     if (weight < 1) { weight = 1; }
-    let f: number = 198.4 / Math.sqrt(weight);
+    let f: number = 180.0 / Math.sqrt(weight);
     if (f > 12) { f = 12; }
-    if (f < 8.6) { f = 8.6; }
+    if (f < 8.4) { f = 8.4; }
     return Math.round(f * 10) / 10;
   }
 
@@ -460,7 +460,7 @@ export struct GHidato {
 
   build() {
     Column() {
-      Column({ space: 6 }) {
+      Column({ space: 5 }) {
         Row({ space: Space.sm }) {
           Text(TG('连数蛇')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
           Text(TG('从 1 连到 25，每一步都相邻！')).fontSize(FontSize.sm).fontColor(Palette.violet).textAlign(TextAlign.End).layoutWeight(1).maxLines(2)
@@ -525,7 +525,7 @@ export struct GHidato {
           }
           .width('100%')
         }
-        .width('100%')
+        .width('92%')
         .padding({ top: 2, bottom: 2 })
 
         Text(this.msg)
@@ -541,7 +541,7 @@ export struct GHidato {
         .width('100%')
 
         Text(this.ruleText())
-          .fontSize(this.ruleFont()).lineHeight(Math.round(this.ruleFont() * 1.25)).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(18)
+          .fontSize(this.ruleFont()).lineHeight(Math.round(this.ruleFont() * 1.22)).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(18)
       }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
