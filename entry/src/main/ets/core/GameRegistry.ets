@@ -494,6 +494,7 @@ export const GAMES: GameMeta[] = [
   { id: 'liars_dice', name: '吹牛骰', tagline: '藏起骰子、叫牌诈唬，敢开牌吗？', category: GameCategory.CLASSIC, icon: '🎲', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['liars_dice', 'dice', 'bluff', 'bidding', 'probability', 'classic', 'ai', 'hint', 'tap'], enName: 'Liar\'s Dice', enTagline: 'Bluff your bids, call the liar — last die standing wins!' },
   { id: 'yote', name: '约特棋', tagline: '落子、跳吃、再夺一子——先清空对手者胜！', category: GameCategory.BOARD, icon: '⚫', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 12, tags: ['yote', 'board', 'strategy', 'jump', 'capture', 'abstract', 'africa', 'ai', 'hint', 'tap'], enName: 'Yoté', enTagline: 'Drop, hop, and claim a second piece — clear out all 12 to win!' },
   { id: 'triad', name: '三合牌', tagline: '三张牌、四项属性：每项全同或全异！', category: GameCategory.LOGIC, icon: '🔺', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 10, tags: ['triad', 'cards', 'logic', 'pattern', 'set', 'puzzle', 'ai', 'hint', 'tap', 'solo', 'original'], enName: 'Triad', enTagline: 'Three cards, four traits — all same or all different in every one!' },
+  { id: 'hidato', name: '连数蛇', tagline: '从 1 连到 25，每一步都相邻！', category: GameCategory.LOGIC, icon: '🐍', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 10, tags: ['hidato', 'logic', 'numbers', 'path', 'king', 'puzzle', 'solo', 'original', 'tap'], enName: 'Hidato', enTagline: 'Connect 1 to 25, every step adjacent!' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */
