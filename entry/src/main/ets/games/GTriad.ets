@@ -24,6 +24,7 @@
  */
 
 import { FontSize, Space, Palette, Theme } from '../core/Design';
+import { Skin } from '../core/Skin';
 import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
@@ -112,6 +113,7 @@ export function triadCodeText(card: number): string {
 @Component
 export struct GTriad {
   @StorageProp('lang') langCode: string = 'zh';
+  @StorageProp('skin') private skinRev: string = 'classic';
   @Prop theme: Theme = Theme.light();
   @Prop @Watch('onRestart') restartToken: number = 0;
   onFinish: (r: GameResult) => void = () => {};
@@ -390,10 +392,19 @@ export struct GTriad {
 
   // ───────── UI 辅助 ─────────
 
+  /** 皮肤取色：页面墨色/次墨色/卡片面；经典浅色保持原样，深底皮肤自动给浅字 */
+  private skInk(): string { return Skin.inkColor(this.theme.ink); }
+  private skSoft(): string { return Skin.inkSoftColor(this.theme.inkSoft); }
+  private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
+  private cardsDark(): boolean { return Skin.isDarkBg(this.skSurface()); }
+  /** 副标题强调：经典皮肤沿用原紫；其他皮肤用与页面底反差足够的次墨色（木/霓虹/像素深底自动为浅字） */
+  private skAccent(): string { return Skin.def().id === Skin.CLASSIC ? Palette.violet : this.skSoft(); }
+
   private shapeColorAt(idx: number): string {
-    const c: number = this.board[idx]; if (c < 0) { return this.theme.ink; }
+    const c: number = this.board[idx]; if (c < 0) { return this.skInk(); }
     const ci: number = trColor(c);
-    if (this.theme.isDark) { return ci === 0 ? TR_COLOR_DARK[0] : (ci === 1 ? TR_COLOR_DARK[1] : TR_COLOR_DARK[2]); }
+    // 以实际卡片底色亮度选 glyph 调色板（浅色模式 + 木质/霓虹/像素皮肤时卡片为深底，必须切亮色系）
+    if (this.theme.isDark || this.cardsDark()) { return ci === 0 ? TR_COLOR_DARK[0] : (ci === 1 ? TR_COLOR_DARK[1] : TR_COLOR_DARK[2]); }
     return ci === 0 ? TR_COLOR_LIGHT[0] : (ci === 1 ? TR_COLOR_LIGHT[1] : TR_COLOR_LIGHT[2]);
   }
 
@@ -417,10 +428,10 @@ export struct GTriad {
   private isHint(idx: number): boolean { return this.hintSlots.indexOf(idx) >= 0; }
 
   private cardBg(idx: number): string {
-    if (this.board[idx] < 0) { return this.theme.bg; }
-    if (this.isSelected(idx)) { return this.theme.isDark ? '#2A2438' : '#EFE8FF'; }
-    if (this.isHint(idx)) { return this.theme.isDark ? '#3A2D18' : '#FFF3D6'; }
-    return this.theme.surfaceAlt;
+    if (this.board[idx] < 0) { return Skin.pageBg(this.theme.bg); }
+    if (this.isSelected(idx)) { return this.cardsDark() ? '#2A2438' : '#EFE8FF'; }
+    if (this.isHint(idx)) { return this.cardsDark() ? '#3A2D18' : '#FFF3D6'; }
+    return this.skSurface();
   }
 
   private cardBorderWidth(idx: number): number {
@@ -429,10 +440,10 @@ export struct GTriad {
   }
 
   private cardBorderColor(idx: number): string {
-    if (this.board[idx] < 0) { return this.theme.bg; }
-    if (this.isSelected(idx)) { return Palette.violet; }
-    if (this.isHint(idx)) { return Palette.amber; }
-    return this.theme.lineSoft;
+    if (this.board[idx] < 0) { return Skin.pageBg(this.theme.bg); }
+    if (this.isSelected(idx)) { return this.cardsDark() ? '#B49CFF' : Palette.violet; }
+    if (this.isHint(idx)) { return this.cardsDark() ? '#FFC866' : Palette.amber; }
+    return Skin.def().line;
   }
 
   private hintUsable(): boolean {
@@ -556,23 +567,23 @@ export struct GTriad {
     Column() {
       Column({ space: 6 }) {
         Row({ space: Space.sm }) {
-          Text(TG('三合牌')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
-          Text(TG('三张牌、四项属性：每项全同或全异！')).fontSize(FontSize.sm).fontColor(Palette.violet).textAlign(TextAlign.End).layoutWeight(1).maxLines(2)
+          Text(TG('三合牌')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(1)
+          Text(TG('三张牌、四项属性：每项全同或全异！')).fontSize(FontSize.sm).fontColor(this.skAccent()).textAlign(TextAlign.End).layoutWeight(1).maxLines(2)
         }
         .width('100%')
 
         Row({ space: 6 }) {
-          Text(TG2('得分 {0}', this.score)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 6, bottom: 6 }).backgroundColor(this.theme.surfaceAlt).borderRadius(10)
-          Text(TG2('三合 {0}', this.found)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 6, bottom: 6 }).backgroundColor(this.theme.surfaceAlt).borderRadius(10)
-          Text(TG2('牌堆 {0}', this.deckLeft)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 6, bottom: 6 }).backgroundColor(this.theme.surfaceAlt).borderRadius(10)
+          Text(TG2('得分 {0}', this.score)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 6, bottom: 6 }).backgroundColor(this.skSurface()).border({ width: 1, color: Skin.def().line }).borderRadius(10)
+          Text(TG2('三合 {0}', this.found)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 6, bottom: 6 }).backgroundColor(this.skSurface()).border({ width: 1, color: Skin.def().line }).borderRadius(10)
+          Text(TG2('牌堆 {0}', this.deckLeft)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 6, bottom: 6 }).backgroundColor(this.skSurface()).border({ width: 1, color: Skin.def().line }).borderRadius(10)
         }
         .width('100%')
 
         Row({ space: Space.xs }) {
           Text(this.overNow() ? TG('本局结束') : TG('选满 3 张自动判定'))
-            .fontSize(FontSize.xs).fontColor(this.theme.inkSoft).layoutWeight(1).maxLines(1)
+            .fontSize(FontSize.xs).fontColor(this.skSoft()).layoutWeight(1).maxLines(1)
           Text(this.hintsLeft > 0 ? TG2('💡 提示 {0} / {1}', this.hintsLeft, this.hintsMax) : TG('提示已用完'))
-            .fontSize(FontSize.xs).fontColor(this.theme.inkSoft).maxLines(1)
+            .fontSize(FontSize.xs).fontColor(this.skSoft()).maxLines(1)
         }
         .width('100%')
 
@@ -606,19 +617,19 @@ export struct GTriad {
         .padding({ top: 2, bottom: 2 })
 
         Text(this.msg)
-          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).maxLines(4)
+          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(4)
           .width('100%')
 
         Row({ space: Space.xs }) {
-          Button(TG('提示')).fontSize(FontSize.xs).fontColor(this.theme.ink).backgroundColor(this.theme.surfaceAlt).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)
+          Button(TG('提示')).fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.skSurface()).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)
             .enabled(this.hintUsable()).opacity(this.hintUsable() ? 1 : 0.45).onClick(() => { this.hint(); })
-          Button(TG('重开')).fontSize(FontSize.xs).fontColor(this.theme.ink).backgroundColor(this.theme.surfaceAlt).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)
+          Button(TG('重开')).fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.skSurface()).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)
             .onClick(() => { this.restartNow(); })
         }
         .width('100%')
 
         Text(TG('规则：每张牌有颜色（紫/橙/青）、形状（圆/三角/方）、数量（1/2/3）、大小（小/中/大）四项属性，各三选一，共 81 张。任选三张，四项分别全同或全异即三合：+3 分并补牌；错选 −1 分（最低 0）。盘面无三合时自动重排补牌，剩余牌里再无任何三合即结束；全清 +10、全程零失误 +5。提示 3/2/1 次，牌堆 36/54/81 张。'))
-          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(9)
+          .fontSize(FontSize.xxs).fontColor(this.skSoft()).textAlign(TextAlign.Center).maxLines(9)
       }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
