@@ -199,6 +199,70 @@ const JIANGHU: Record<string, string> = {
   'btn_restart': '重开一局',
 };
 
+// 赛博·霓虹协议：冷峻终端/神经接驳/协议指令；原创科技意象
+const CYBER: Record<string, string> = {
+  'title': '虎羊棋·霓虹协议',
+  'tagline': '神经接驳完成——四虎执行猎杀协议，羊群编译包围网。',
+  'pill_cap': '已清除异常 {0}/{1}',
+  'pill_score': '同步率积分 {0}',
+  'pill_goat': '待部署单元 {0}',
+  'hint_left': '解码提示 {0} / {1}',
+  'status_over': '协议终止，连接断开',
+  'status_ai': '羊群节点正在联机…',
+  'status_your': '等待你的指令，操作员',
+  'msg_start': '指令确认：点选猛虎，再点高亮落点，执行协议。',
+  'msg_your_turn': '轮到你了，操作员：点选猛虎，再点高亮落点。',
+  'msg_win_stuck': '羊群节点全部离线——猎杀协议执行成功。',
+  'msg_win5': '五枚目标已清除，虎群协议满额完成——胜利！',
+  'msg_draw_nocap': '长时间无数据包交换，系统判定平局。',
+  'msg_draw_rep': '同一数据帧三度重传，协议判和。',
+  'msg_lose': '虎群节点被羊群防火墙隔离——本局连接失败。',
+  'msg_selected': '猛虎已上线：蓝框是合法跃迁点，绿框是猎杀跳吃目标。',
+  'msg_pick_first': '请先选择一个猛虎节点。',
+  'msg_bad_move': '无效指令：该节点无法跃迁，请切换猛虎。',
+  'msg_jump': '猛虎跃迁成功，目标数据已被吞噬！',
+  'msg_step': '猛虎完成一次稳定跃迁。',
+  'msg_no_hints': '解码次数已耗尽——请手动执行余下协议。',
+  'msg_hint_jump': '解码：从闪蓝格跃迁至绿格，清除红框目标！',
+  'msg_hint_step': '解码：将闪蓝格的猛虎移动至绿格。',
+  'why_jump': '数据回传：此跃迁后敌方剩余 {0} 节点，猛虎仍有 {1} 个可用落点。',
+  'why_step': '数据回传：此步后猛虎拥有 {0} 个合法落点，连接最稳定。',
+  'btn_hint': '解码',
+  'btn_restart': '重启协议',
+};
+
+// 猫娘女仆·茶歇对弈：明确成年虚构猫娘女仆；仅 PG-13 礼貌治愈的端茶陪玩语气
+const MAID: Record<string, string> = {
+  'title': '虎羊棋·女仆茶歇',
+  'tagline': '主人，猫娘女仆为您备好了红茶与棋盘，请慢慢享用喵～',
+  'pill_cap': '已请走的羊羊 {0}/{1}',
+  'pill_score': '服务评分 {0}',
+  'pill_goat': '待入座的羊羊 {0}',
+  'hint_left': '贴心提醒 {0} / {1}',
+  'status_over': '茶歇结束，欢迎主人再来喵',
+  'status_ai': '羊羊们正在排排坐…',
+  'status_your': '主人，请落子喵～',
+  'msg_start': '主人，请先点选一只猛虎，再点高亮的位置，猫娘会乖乖看着的喵～',
+  'msg_your_turn': '轮到主人啦：先点猛虎，再点高亮位置喵～',
+  'msg_win_stuck': '羊羊们已经无路可走啦，主人好厉害喵！',
+  'msg_win5': '五只羊羊都乖乖回栏啦，主人赢啦喵～',
+  'msg_draw_nocap': '谁也没有请走羊羊呢……这一局就当作平手茶歇吧喵。',
+  'msg_draw_rep': '同样的棋局出现了三次，按规则判和喵。',
+  'msg_lose': '猛虎被羊羊们围住啦……主人别灰心，猫娘给您续杯红茶喵。',
+  'msg_selected': '猛虎选好啦：蓝框是普通移动，绿框是跳吃羊羊的位置喵。',
+  'msg_pick_first': '主人，请先点选一只猛虎喵。',
+  'msg_bad_move': '这里走不通哦，换一只猛虎试试吧喵。',
+  'msg_jump': '猛虎轻轻一跃，请走了一只羊羊喵～',
+  'msg_step': '猛虎稳稳地走了一步喵。',
+  'msg_no_hints': '提醒次数用完啦，主人亲自出马吧喵～',
+  'msg_hint_jump': '贴心提醒：从闪蓝格跳到绿格，请走红框里的羊羊喵。',
+  'msg_hint_step': '贴心提醒：把闪蓝格的猛虎移到绿格喵。',
+  'why_jump': '原因是这样喵：跳完后还剩 {0} 只羊羊，猛虎还有 {1} 个落点。',
+  'why_step': '原因是这样喵：走完后猛虎有 {0} 个合法落点，最稳妥啦。',
+  'btn_hint': '提醒',
+  'btn_restart': '重新备茶',
+};
+
 export class BaghStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
@@ -206,7 +270,9 @@ export class BaghStyle {
   static readonly CHIBI: string = 'chibi';
   static readonly CHUUNI: string = 'chuuni';
   static readonly JIANGHU: string = 'jianghu';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu'];
+  static readonly CYBER: string = 'cyber';
+  static readonly MAID: string = 'maid';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -214,6 +280,8 @@ export class BaghStyle {
     if (pack === 'chibi') { return CHIBI; }
     if (pack === 'chuuni') { return CHUUNI; }
     if (pack === 'jianghu') { return JIANGHU; }
+    if (pack === 'cyber') { return CYBER; }
+    if (pack === 'maid') { return MAID; }
     return STD;
   }
 
@@ -248,6 +316,8 @@ export class BaghStyle {
     if (pack === 'chibi') { return '🌼'; }
     if (pack === 'chuuni') { return '✦'; }
     if (pack === 'jianghu') { return '🍃'; }
+    if (pack === 'cyber') { return '⚡'; }
+    if (pack === 'maid') { return '🍵'; }
     return '💡';
   }
 
@@ -257,6 +327,8 @@ export class BaghStyle {
     if (pack === 'chibi') { return TG('Q版软萌治愈'); }
     if (pack === 'chuuni') { return TG('中二·羁绊解放'); }
     if (pack === 'jianghu') { return TG('古风江湖'); }
+    if (pack === 'cyber') { return TG('赛博·霓虹协议'); }
+    if (pack === 'maid') { return TG('猫娘女仆·茶歇对弈'); }
     return TG('标准');
   }
 
@@ -266,6 +338,8 @@ export class BaghStyle {
     if (pack === 'chibi') { return TG('全年龄｜小老虎和小羊的温柔陪伴，软乎乎地慢慢下棋'); }
     if (pack === 'chuuni') { return TG('以宿命与羁绊之名，解放被封印的力量！（纯中二演出）'); }
     if (pack === 'jianghu') { return TG('虎啸山林、羊阵列前，落子如过招的武侠意境'); }
+    if (pack === 'cyber') { return TG('神经接驳、数据流与霓虹故障——冷峻的赛博终端语气'); }
+    if (pack === 'maid') { return TG('成年女仆｜温柔猫娘端上红茶与棋盘，礼貌治愈的陪玩语气'); }
     return TG('原始经典风格，默认使用');
   }
 

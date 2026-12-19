@@ -745,6 +745,8 @@ export struct GBaghChal {
     if (p === 'chibi') { return this.cardsDark() ? '#5EEAD4' : '#0F766E'; }
     if (p === 'chuuni') { return this.cardsDark() ? '#FCA5A5' : '#B91C1C'; }
     if (p === 'jianghu') { return this.cardsDark() ? '#FCD34D' : '#92400E'; }
+    if (p === 'cyber') { return this.cardsDark() ? '#38BDF8' : '#0369A1'; }
+    if (p === 'maid') { return this.cardsDark() ? '#A3E635' : '#3F6212'; }
     // 标准包在 classic 皮肤下用同属紫色的可读变体：浅底 #6D28D9（对比 6.62–7.10）、深底 #C4B5FD（7.92–11.38）；
     // 旧 Palette.violet #8558EC 在 #F8FAFC 仅 4.36、深底仅 ~3.9，低于正文 AA 4.5。其他皮肤仍沿用 skAccent()（skSoft）。
     if (Skin.def().id === Skin.CLASSIC) { return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
@@ -757,33 +759,35 @@ export struct GBaghChal {
     if (pid === 'chibi') { return $r('app.media.sbagh_chibi'); }
     if (pid === 'chuuni') { return $r('app.media.sbagh_chuuni'); }
     if (pid === 'jianghu') { return $r('app.media.sbagh_jianghu'); }
+    if (pid === 'cyber') { return $r('app.media.sbagh_cyber'); }
+    if (pid === 'maid') { return $r('app.media.sbagh_maid'); }
     return $r('app.media.sbagh_standard');
   }
-  private gapSize(): number { const p: string = this.pack(); return p === 'nonsense' ? 3 : (p === 'chuuni' || p === 'jianghu' ? 4 : 5); }
-  private titleSize(): number { const p: string = this.pack(); return p === 'nonsense' ? FontSize.sm : (p === 'chuuni' || p === 'jianghu' ? FontSize.md : FontSize.lg); }
-  private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'chuuni'; }
-  private titleSpacing(): number { const p: string = this.pack(); return p === 'nonsense' ? 0.3 : (p === 'chibi' ? 0.8 : (p === 'chuuni' ? 1.0 : (p === 'jianghu' ? 1.6 : 0))); }
-  private titleLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 4 : (p === 'standard' ? 1 : 2); }
-  private tagSize(): number { const p: string = this.pack(); return p === 'nonsense' ? FontSize.xxs : (p === 'chuuni' || p === 'jianghu' ? FontSize.xs : FontSize.sm); }
-  private tagLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'standard' ? 2 : 3); }
+  private gapSize(): number { const p: string = this.pack(); return p === 'nonsense' ? 3 : (p === 'chuuni' || p === 'jianghu' || p === 'cyber' || p === 'maid' ? 4 : 5); }
+  private titleSize(): number { const p: string = this.pack(); return p === 'nonsense' ? FontSize.sm : (p === 'chuuni' || p === 'jianghu' || p === 'cyber' || p === 'maid' ? FontSize.md : FontSize.lg); }
+  private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'chuuni' || p === 'cyber'; }
+  private titleSpacing(): number { const p: string = this.pack(); return p === 'nonsense' ? 0.3 : (p === 'chibi' ? 0.8 : (p === 'chuuni' ? 1.0 : (p === 'jianghu' ? 1.6 : (p === 'cyber' ? 1.8 : (p === 'maid' ? 0.4 : 0))))); }
+  private titleLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 4 : (p === 'standard' ? 1 : ((p === 'cyber' || p === 'maid') ? 3 : 2)); }
+  private tagSize(): number { const p: string = this.pack(); return p === 'nonsense' ? FontSize.xxs : (p === 'chuuni' || p === 'jianghu' || p === 'cyber' || p === 'maid' ? FontSize.xs : FontSize.sm); }
+  private tagLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'standard' ? 2 : ((p === 'cyber' || p === 'maid') ? 4 : 3)); }
   private pillSize(): number { return this.pack() === 'nonsense' ? FontSize.xxs : FontSize.xs; }
   private pillPadV(): number { return this.pack() === 'nonsense' ? 4 : 6; }
   private pillPadH(): number { return this.pack() === 'nonsense' ? 10 : 12; }
   private pillMarV(): number { return this.pack() === 'nonsense' ? 1 : 2; }
-  private pillRadius(): number { const p: string = this.pack(); return p === 'brat' ? 18 : (p === 'nonsense' ? 5 : (p === 'chibi' ? 16 : (p === 'chuuni' ? 8 : (p === 'jianghu' ? 3 : 10)))); }
+  private pillRadius(): number { const p: string = this.pack(); return p === 'brat' ? 18 : (p === 'nonsense' ? 5 : (p === 'chibi' ? 16 : (p === 'chuuni' ? 8 : (p === 'jianghu' ? 3 : (p === 'cyber' ? 2 : (p === 'maid' ? 14 : 10)))))); }
   private pillBorder(): string { return this.isStd() ? Skin.def().line : this.styAccent(); }
-  private pillBorderW(): number { const p: string = this.pack(); return this.isStd() ? 1 : (p === 'chuuni' ? 1.8 : (p === 'jianghu' ? 1.2 : 1.4)); }
-  private pillBg(): string { const p: string = this.pack(); return p === 'nonsense' || p === 'jianghu' ? this.skPanel() : this.skSurface(); }
+  private pillBorderW(): number { const p: string = this.pack(); return this.isStd() ? 1 : (p === 'chuuni' ? 1.8 : (p === 'jianghu' ? 1.2 : (p === 'cyber' ? 1.6 : (p === 'maid' ? 1.3 : 1.4)))); }
+  private pillBg(): string { const p: string = this.pack(); return p === 'nonsense' || p === 'jianghu' || p === 'cyber' ? this.skPanel() : this.skSurface(); }
   private pillWeight(): FontWeight { const p: string = this.pack(); return p === 'nonsense' || p === 'jianghu' ? FontWeight.Normal : FontWeight.Bold; }
-  private pillLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 4 : (p === 'standard' ? 1 : 2); }
+  private pillLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 4 : (p === 'standard' ? 1 : ((p === 'cyber' || p === 'maid') ? 3 : 2)); }
   private statusLines(): number { return this.isStd() ? 1 : 2; }
-  private statusSize(): number { const p: string = this.pack(); return p === 'nonsense' || p === 'chuuni' || p === 'jianghu' ? FontSize.xs : FontSize.sm; }
+  private statusSize(): number { const p: string = this.pack(); return p === 'nonsense' || p === 'chuuni' || p === 'jianghu' || p === 'cyber' || p === 'maid' ? FontSize.xs : FontSize.sm; }
   private hintSize(): number { return this.pack() === 'nonsense' ? FontSize.xxs : FontSize.xs; }
-  private msgSize(): number { const p: string = this.pack(); return p === 'nonsense' ? FontSize.xxs : (p === 'chuuni' || p === 'jianghu' ? FontSize.xs : FontSize.sm); }
-  private msgLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'standard' ? 3 : 4); }
-  private whyLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'standard' ? 3 : 4); }
-  private btnHeight(): number { const p: string = this.pack(); return p === 'nonsense' ? 34 : (p === 'chuuni' || p === 'jianghu' ? 36 : 38); }
-  private btnRadius(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'chuuni' ? 8 : (p === 'jianghu' ? 3 : 19)); }
+  private msgSize(): number { const p: string = this.pack(); return p === 'nonsense' ? FontSize.xxs : (p === 'chuuni' || p === 'jianghu' || p === 'cyber' || p === 'maid' ? FontSize.xs : FontSize.sm); }
+  private msgLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'standard' ? 3 : ((p === 'cyber' || p === 'maid') ? 5 : 4)); }
+  private whyLines(): number { const p: string = this.pack(); return p === 'nonsense' || p === 'cyber' || p === 'maid' ? 5 : (p === 'standard' ? 3 : 4); }
+  private btnHeight(): number { const p: string = this.pack(); return p === 'nonsense' ? 34 : (p === 'chuuni' || p === 'jianghu' || p === 'cyber' || p === 'maid' ? 36 : 38); }
+  private btnRadius(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'chuuni' ? 8 : (p === 'jianghu' ? 3 : (p === 'cyber' ? 2 : (p === 'maid' ? 14 : 19)))); }
   private btnBorderW(): number { return this.isStd() ? 0 : 1; }
   private btnBorder(): string { return this.isStd() ? this.skSurface() : this.styAccent(); }
   private msgStyleItalic(): boolean { const p: string = this.pack(); return p === 'nonsense' || p === 'chuuni'; }
@@ -886,7 +890,7 @@ export struct GBaghChal {
 
       if (this.pickerOpen) {
         Column() {
-          Column({ space: 8 }) {
+          Column({ space: 6 }) {
             Row({ space: 6 }) {
               Text(BaghStyle.pickerTitle()).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(this.skInk()).layoutWeight(1)
               Button('✕').fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.skPanel()).width(32).height(32).padding(0).borderRadius(16)
@@ -894,23 +898,32 @@ export struct GBaghChal {
             }
             .width('100%').alignItems(VerticalAlign.Center)
             Text(BaghStyle.pickerDesc()).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(4).width('100%')
-            ForEach(BaghStyle.IDS, (pid: string) => {
-              Row({ space: 8 }) {
-                Image(this.badgeOf(pid)).width(34).height(34).objectFit(ImageFit.Contain).borderRadius(8)
-                Column({ space: 2 }) {
-                  Text(BaghStyle.packName(pid)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(1).width('100%')
-                  Text(BaghStyle.packDesc(pid)).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(2).width('100%')
-                }
-                .layoutWeight(1).alignItems(HorizontalAlign.Start)
-                Text(this.pack() === pid ? '✓' : '').fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(this.accentFor(pid)).width(20).textAlign(TextAlign.End)
+            Scroll() {
+              Column({ space: 6 }) {
+                ForEach(BaghStyle.IDS, (pid: string) => {
+                  Row({ space: 8 }) {
+                    Image(this.badgeOf(pid)).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
+                    Column({ space: 2 }) {
+                      Text(BaghStyle.packName(pid)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(2).width('100%')
+                      Text(BaghStyle.packDesc(pid)).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(3).width('100%')
+                    }
+                    .layoutWeight(1).alignItems(HorizontalAlign.Start)
+                    Text(this.pack() === pid ? '✓' : '').fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(this.accentFor(pid)).width(20).textAlign(TextAlign.End)
+                  }
+                  .width('100%').padding({ left: 9, right: 9, top: 6, bottom: 6 }).borderRadius(11)
+                  .backgroundColor(this.pack() === pid ? this.skPanel() : this.skSurface())
+                  .border({ width: 1, color: this.pack() === pid ? this.accentFor(pid) : Skin.def().line })
+                  .onClick(() => { this.chooseStyle(pid); })
+                }, (pid: string) => pid)
               }
-              .width('100%').padding({ left: 10, right: 10, top: 8, bottom: 8 }).borderRadius(12)
-              .backgroundColor(this.pack() === pid ? this.skPanel() : this.skSurface())
-              .border({ width: 1, color: this.pack() === pid ? this.accentFor(pid) : Skin.def().line })
-              .onClick(() => { this.chooseStyle(pid); })
-            }, (pid: string) => pid)
+              .width('100%')
+            }
+            .width('100%')
+            .constraintSize({ maxHeight: 390 })
+            .scrollBar(BarState.Off)
+            .edgeEffect(EdgeEffect.Spring)
           }
-          .width('90%').constraintSize({ maxWidth: 380 }).padding(14)
+          .width('90%').constraintSize({ maxWidth: 380 }).padding(12)
           .backgroundColor(this.skSurface()).borderRadius(18).border({ width: 1, color: Skin.def().line })
         }
         .width('100%').height('100%').justifyContent(FlexAlign.Center).alignItems(HorizontalAlign.Center)
