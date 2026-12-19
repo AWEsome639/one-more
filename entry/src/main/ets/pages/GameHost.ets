@@ -247,6 +247,7 @@ import { GLiarsDice } from '../games/GLiarsDice';
 import { GYote } from '../games/GYote';
 import { GTriad } from '../games/GTriad';
 import { GHidato } from '../games/GHidato';
+import { GBaghChal } from '../games/GBaghChal';
 import { GLockPattern } from '../games/GLockPattern';
 import { GLogicalSyllogisms } from '../games/GLogicalSyllogisms';
 import { GMagicSquares } from '../games/GMagicSquares';
@@ -1247,7 +1248,7 @@ struct GameHost {
       || this.gameId === 'tidal_four' || this.gameId === 'nine_morris' || this.gameId === 'banqi'
       || this.gameId === 'pentago' || this.gameId === 'haul' || this.gameId === 'muster'
       || this.gameId === 'tripod' || this.gameId === 'the_green' || this.gameId === 'curb_kiss' || this.gameId === 'quoridor' || this.gameId === 'quarto'
-      || this.gameId === 'triad' || this.gameId === 'hidato' || this.gameId === 'yote';
+      || this.gameId === 'triad' || this.gameId === 'hidato' || this.gameId === 'yote' || this.gameId === 'bagh_chal';
   }
 
   /** 内容容易超过可用高的游戏：保持顶部对齐，避免居中后上下被切 */
@@ -3072,6 +3073,8 @@ struct GameHost {
             GTriad({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'hidato') {
             GHidato({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+          } else if (this.gameId === 'bagh_chal') {
+            GBaghChal({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'grundy') {
             GGrundy({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'treblecross') {

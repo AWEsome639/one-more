@@ -442,6 +442,7 @@ export class GameIcons {
       case 'yote': return $r('app.media.gico_yote');
       case 'triad': return $r('app.media.gico_triad');
       case 'hidato': return $r('app.media.gico_hidato');
+      case 'bagh_chal': return $r('app.media.gico_bagh_chal');
       default: return undefined;
     }
   }
