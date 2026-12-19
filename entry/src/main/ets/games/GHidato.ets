@@ -13,6 +13,7 @@
  */
 
 import { FontSize, Space, Palette, Theme } from '../core/Design';
+import { Skin } from '../core/Skin';
 import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
@@ -98,6 +99,7 @@ function hdCode(arr: number[]): string {
 @Component
 export struct GHidato {
   @StorageProp('lang') langCode: string = 'zh';
+  @StorageProp('skin') private skinRev: string = 'classic';
   @Prop theme: Theme = Theme.light();
   @Prop @Watch('onRestart') restartToken: number = 0;
   onFinish: (r: GameResult) => void = () => {};
@@ -395,21 +397,29 @@ export struct GHidato {
 
   private isGiven(idx: number): boolean { return this.clues[idx] > 0; }
 
+  /** 皮肤取色：页面墨色/次墨色/卡片面；经典浅色保留原紫强调，深底皮肤自动给浅字 */
+  private skInk(): string { return Skin.inkColor(this.theme.ink); }
+  private skSoft(): string { return Skin.inkSoftColor(this.theme.inkSoft); }
+  private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
+  private cardsDark(): boolean { return Skin.isDarkBg(this.skSurface()); }
+  private skAccent(): string { return Skin.def().id === Skin.CLASSIC ? Palette.violet : this.skSoft(); }
+  private skUser(): string { return this.cardsDark() ? '#B49CFF' : '#6B46C1'; }
+
   private cellTextColor(idx: number): string {
-    if (this.isGiven(idx)) { return this.theme.ink; }
-    return this.theme.isDark ? '#B49CFF' : Palette.violet;
+    if (this.isGiven(idx)) { return this.skInk(); }
+    return this.skUser();
   }
 
   private cellBg(idx: number): string {
-    if (idx === this.hintCell) { return this.theme.isDark ? '#12352C' : '#E3F6EE'; }
-    if (idx === this.lastCell) { return this.theme.isDark ? '#2A2438' : '#EFE8FF'; }
-    return this.theme.surfaceAlt;
+    if (idx === this.hintCell) { return this.cardsDark() ? '#12352C' : '#E3F6EE'; }
+    if (idx === this.lastCell) { return this.cardsDark() ? '#2A2438' : '#EFE8FF'; }
+    return this.skSurface();
   }
 
   private cellBorder(idx: number): string {
-    if (idx === this.hintCell) { return this.theme.isDark ? '#4FD1C5' : Palette.emerald; }
-    if (idx === this.lastCell) { return Palette.violet; }
-    return this.isGiven(idx) ? this.theme.line : this.theme.lineSoft;
+    if (idx === this.hintCell) { return this.cardsDark() ? '#4FD1C5' : Palette.emerald; }
+    if (idx === this.lastCell) { return this.cardsDark() ? '#B49CFF' : Palette.violet; }
+    return Skin.def().line;
   }
 
   private cellBorderW(idx: number): number {
@@ -462,24 +472,24 @@ export struct GHidato {
     Column() {
       Column({ space: 5 }) {
         Row({ space: Space.sm }) {
-          Text(TG('连数蛇')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
-          Text(TG('从 1 连到 25，每一步都相邻！')).fontSize(FontSize.sm).fontColor(Palette.violet).textAlign(TextAlign.End).layoutWeight(1).maxLines(2)
+          Text(TG('连数蛇')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(1)
+          Text(TG('从 1 连到 25，每一步都相邻！')).fontSize(FontSize.sm).fontColor(this.skAccent()).textAlign(TextAlign.End).layoutWeight(1).maxLines(2)
         }
         .width('100%')
 
         Row({ space: 6 }) {
-          Text(TG2('得分 {0}', this.scoreNow())).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 6, bottom: 6 }).backgroundColor(this.theme.surfaceAlt).borderRadius(10)
-          Text(TG2('已填 {0}/{1}', this.filled, HD_N)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 6, bottom: 6 }).backgroundColor(this.theme.surfaceAlt).borderRadius(10)
+          Text(TG2('得分 {0}', this.scoreNow())).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 6, bottom: 6 }).backgroundColor(this.skSurface()).border({ width: 1, color: Skin.def().line }).borderRadius(10)
+          Text(TG2('已填 {0}/{1}', this.filled, HD_N)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 6, bottom: 6 }).backgroundColor(this.skSurface()).border({ width: 1, color: Skin.def().line }).borderRadius(10)
           Text(this.hintsLeft > 0 ? TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax) : TG('提示已用完'))
-            .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 6, bottom: 6 }).backgroundColor(this.theme.surfaceAlt).borderRadius(10)
+            .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).layoutWeight(1).padding({ top: 6, bottom: 6 }).backgroundColor(this.skSurface()).border({ width: 1, color: Skin.def().line }).borderRadius(10)
         }
         .width('100%')
 
         Row({ space: Space.xs }) {
           Text(this.overNow() ? TG('本局结束') : TG2('下一个数字：{0}', this.nextNum))
-            .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.theme.inkSoft).layoutWeight(1).maxLines(1)
+            .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skSoft()).layoutWeight(1).maxLines(1)
           Text(this.overNow() ? TG('已填满') : '')
-            .fontSize(FontSize.xs).fontColor(this.theme.inkSoft).maxLines(1)
+            .fontSize(FontSize.xs).fontColor(this.skSoft()).maxLines(1)
         }
         .width('100%')
 
@@ -529,19 +539,19 @@ export struct GHidato {
         .padding({ top: 2, bottom: 2 })
 
         Text(this.msg)
-          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).textAlign(TextAlign.Center).maxLines(3)
+          .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(3)
           .width('100%')
 
         Row({ space: Space.xs }) {
-          Button(TG('提示')).fontSize(FontSize.xs).fontColor(this.theme.ink).backgroundColor(this.theme.surfaceAlt).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)
+          Button(TG('提示')).fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.skSurface()).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)
             .enabled(this.hintUsable()).opacity(this.hintUsable() ? 1 : 0.45).onClick(() => { this.hint(); })
-          Button(TG('重开')).fontSize(FontSize.xs).fontColor(this.theme.ink).backgroundColor(this.theme.surfaceAlt).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)
+          Button(TG('重开')).fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.skSurface()).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)
             .onClick(() => { this.restartNow(); })
         }
         .width('100%')
 
         Text(this.ruleText())
-          .fontSize(this.ruleFont()).lineHeight(Math.round(this.ruleFont() * 1.22)).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(18)
+          .fontSize(this.ruleFont()).lineHeight(Math.round(this.ruleFont() * 1.22)).fontColor(this.skSoft()).textAlign(TextAlign.Center).maxLines(18)
       }
       .width('100%')
       .constraintSize({ maxWidth: 420 })

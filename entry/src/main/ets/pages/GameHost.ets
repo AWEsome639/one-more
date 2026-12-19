@@ -1247,7 +1247,7 @@ struct GameHost {
       || this.gameId === 'tidal_four' || this.gameId === 'nine_morris' || this.gameId === 'banqi'
       || this.gameId === 'pentago' || this.gameId === 'haul' || this.gameId === 'muster'
       || this.gameId === 'tripod' || this.gameId === 'the_green' || this.gameId === 'curb_kiss' || this.gameId === 'quoridor' || this.gameId === 'quarto'
-      || this.gameId === 'triad';
+      || this.gameId === 'triad' || this.gameId === 'hidato';
   }
 
   /** 内容容易超过可用高的游戏：保持顶部对齐，避免居中后上下被切 */
