@@ -8,6 +8,7 @@
  *     ProgressStore.init 启动时按同一 key 恢复。坏值/未知包一律归一为 standard。
  *   · #438 虎羊棋 10 套：standard / brat / nonsense / chibi / chuuni / jianghu / cyber / maid / buzz / bulletin（RC538–RC541）。
  *   · #415 打地鼠（whac）10 套：standard / brat / nonsense / chibi / bulletin（RC542首批5套）+ chuuni / jianghu / cyber / maid / buzz（RC543补齐，WhacStyle.ets）。
+ *   · 第三款 RC544：记忆翻牌（memory）首批 5 套：standard / brat / nonsense / chibi / bulletin（MemoryStyle.ets）；其余仍仅 standard。
  *   · 其他游戏 ids() 仍仅返回 ['standard']（默认标准，不受影响）。
  */
 import { ProgressStore } from './ProgressStore';
@@ -22,6 +23,9 @@ export class GameStyle {
     }
     if (gameId === 'whac') {
       return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz'];
+    }
+    if (gameId === 'memory') {
+      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin'];
     }
     return ['standard'];
   }

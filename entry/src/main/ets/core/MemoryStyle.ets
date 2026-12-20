@@ -1,0 +1,113 @@
+/**
+ * 风格包 · 第三款游戏竖切片（RC544）：记忆翻牌 / Memory Match（memory）。
+ * 首批开放：standard（原始经典，不读本表）+ brat 雌小鬼·杂鱼挑逗（成年版）/ nonsense 废话文学 / chibi Q版软萌治愈 / bulletin 红头通报·整活（非官方）共5套。
+ * 只改展示层：标题、副标语、三胶囊（翻牌次数/已配对/剩余对数）、状态消息（待机/已翻第一张/不匹配/继续/胜利）、重启按钮、规则脚注、配色/圆角/徽章与选择器。
+ * 玩法（4列翻牌、每次两张、相同保留、不同700ms翻回、难度4/6/8对、全配对通关、tries计数与score）、AI代打（仅凭记忆aiKnown）、演示、提示、日志完全不依赖本模块；默认 standard。
+ * 文案取自 GameI18n.DICT（每字段随包携带 App 全部 18 语）；选择器标题/说明/包名复用通用风格元数据。
+ * 合规：brat 仅 PG-13 俏皮嘴硬（针对记性/翻牌成绩，不下流、不辱骂真人）；chibi 全年龄温柔；
+ * nonsense 仅废话绕圈；bulletin 明确整活/非官方/不代表任何机构、不伪装真实公文或机构。
+ */
+import { TG } from './GameI18n';
+
+const BRAT: Record<string, string> = {
+  "title": "记忆翻牌·杂鱼的记性考验",
+  "tagline": "哼，就这么几对牌都记不住？杂鱼～翻开两张就露馅了吧！",
+  "pill_try": "翻了 {0} 次，还磨蹭呢",
+  "pill_pair": "已配对 {0}/{1} 对·算你勉强",
+  "pill_left": "还剩 {0} 对没找到，杂鱼～",
+  "msg_idle": "听好啦，杂鱼：一共 {0} 对牌，每次翻两张。翻到一样的就留下，不一样的700毫秒后翻回去。全部配对才准通关——别让我看笑话哦～",
+  "msg_first": "第一张看清了吗？别眨眼，再翻一张给它配对呀，杂鱼～",
+  "msg_mismatch": "噗，不一样吧？这下记住了没～700毫秒后它们可要翻回去了，杂鱼就这点记性？",
+  "msg_go": "喂，继续翻呀～刚才的位置可别忘咯，杂鱼～",
+  "msg_win": "咦？居然 {0} 次就把 {1} 对全配对上了……哼，这次算你厉害，不过只是运气好罢了！",
+  "btn_restart": "不服？再陪我玩一局",
+  "msg_rule": "规则：每次翻两张牌，图案相同就留下，不同约700毫秒后翻回；不限时，全部 {0} 对配对即通关。翻牌次数越少越厉害，杂鱼～",
+};
+
+const NONSENSE: Record<string, string> = {
+  "title": "记忆翻牌，或者说：把两张牌翻开来看看是不是一样的这件事",
+  "tagline": "翻牌的时候，牌被翻开了；而配对这件事，要在翻开的牌里寻找相同的牌。",
+  "pill_try": "翻牌的次数是 {0} 次，每一次都算一次",
+  "pill_pair": "配成对的数量是 {0} 对，而需要配成对的总数是 {1} 对",
+  "pill_left": "还没配成对的，恰好还有 {0} 对",
+  "msg_idle": "记忆翻牌这件事，说到底就是翻两张牌：第一张是翻的，第二张也是翻的。一样的会留下，不一样的会翻回去，而全部配对，就是全部都配对了。这一局共有 {0} 对，听君一席话，如听一席话。",
+  "msg_first": "现在翻开的这一张已经翻开了，而还没翻开的另一张，还等着被翻开。",
+  "msg_mismatch": "它们并不一样，所以它们会翻回去；翻回去之后，它们就回到了没翻开时的样子。",
+  "msg_go": "牌还在那里，而要翻的牌，也还在那里。翻与不翻之间，差的就是翻那一下。",
+  "msg_win": "当最后一张该翻的牌被翻开并配对时，全部牌就都配对了。翻牌 {0} 次，配对 {1} 对，通关就是通关了。",
+  "btn_restart": "重新开始，也就是再来一次",
+  "msg_rule": "规则：每次翻两张，图案相同的便留下，不同的约700毫秒后翻回，不限时；全部 {0} 对都配对，就通关了。所谓通关，就是全都配上了。",
+};
+
+const CHIBI: Record<string, string> = {
+  "title": "记忆翻牌·小牌牌找朋友",
+  "tagline": "小牌牌们躲在背面探头探脑，翻开两张，帮好朋友手拉手～",
+  "pill_try": "已经翻了 {0} 次牌啦",
+  "pill_pair": "配成 {0}/{1} 对朋友啦",
+  "pill_left": "还剩 {0} 对好朋友没找到～",
+  "msg_idle": "慢慢来哦～这里一共 {0} 对可爱的小牌牌，每次翻开两张：图案一样就是好朋友，会留在一起；不一样也没关系，数到700毫秒它们会先躲回去，下次就记住啦。全部配对就通关～",
+  "msg_first": "第一张小牌牌翻开来啦～记住它的样子，再轻轻翻开一张找找它的好朋友吧！",
+  "msg_mismatch": "哎呀，不是一对呀～没关系没关系，记住它们在哪里，等会儿翻回去也不怕，下一次一定找得到！",
+  "msg_go": "不着急，一次记两张，慢慢就都记住啦～再翻一张试试看吧！",
+  "msg_win": "太棒啦！只翻了 {0} 次就把 {1} 对好朋友全找到了～你的记性越来越厉害了，给自己鼓鼓掌吧！",
+  "btn_restart": "再玩一次找朋友",
+  "msg_rule": "小规则：每次翻两张，一样的留下，不一样的约700毫秒后悄悄翻回去；不限时，把全部 {0} 对都配好就通关啦。慢慢来，没关系的～",
+};
+
+const BULLETIN: Record<string, string> = {
+  "title": "记忆翻牌·翻牌配对情况通报（非官方）",
+  "tagline": "纯属整活·非官方通报：现就翻牌配对工作有关情况通报如下，博君一笑，不代表任何机构！",
+  "pill_try": "累计翻牌 {0} 次·办理留痕",
+  "pill_pair": "已办结对子 {0}/{1} 对",
+  "pill_left": "待办结对子 {0} 对，限期不限时",
+  "msg_idle": "现将记忆翻牌有关事项通报如下：每次翻两张牌，图案一致者予以保留配对，不一致者约700毫秒后退回背面。本批次共需办结 {0} 对，全部配对即完成通关——特此整活。",
+  "msg_first": "经核实，第一张牌已翻开，现责成记忆部门再接再厉，翻出第二张匹配牌办理结对。",
+  "msg_mismatch": "经比对，两张牌图案不一致，现予退回背面，约700毫秒后生效。请有关记忆部门做好台账，举一反三，下不为例。",
+  "msg_go": "目前翻牌工作仍在有序推进，请继续翻牌，抓紧抓实配对工作，确保件件落地、对对齐整。",
+  "msg_win": "经最终核验，本批次 {1} 对牌全部配对办结，累计翻牌 {0} 次，工作闭环、成效显著。纯属整活，特此通报！",
+  "btn_restart": "重新整活",
+  "msg_rule": "办理口径：每次翻两张，一致的保留、不一致的约700毫秒后退回，不限时；全部 {0} 对配对即通关。本通报纯属整活、非官方，不代表任何机构。",
+};
+
+export class MemoryStyle {
+  static readonly STD: string = 'standard';
+  static readonly BRAT: string = 'brat';
+  static readonly NONSENSE: string = 'nonsense';
+  static readonly CHIBI: string = 'chibi';
+  static readonly BULLETIN: string = 'bulletin';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin'];
+
+  private static table(pack: string): Record<string, string> {
+    if (pack === 'brat') { return BRAT; }
+    if (pack === 'nonsense') { return NONSENSE; }
+    if (pack === 'chibi') { return CHIBI; }
+    if (pack === 'bulletin') { return BULLETIN; }
+    return {};
+  }
+
+  /** 返回当前语言下的中文模板译文；standard 或未知 key 返回空串（调用方对 standard 走原版 TG）。 */
+  static tpl(pack: string, key: string): string {
+    const m: Record<string, string> = MemoryStyle.table(pack);
+    const v: string | undefined = m[key];
+    if (typeof v !== 'string' || v.length === 0) { return ''; }
+    return TG(v);
+  }
+
+  /** 填充 {0}/{1} 占位符（未提供则保留原样）。 */
+  static line(pack: string, key: string, p0?: number | string, p1?: number | string): string {
+    let s: string = MemoryStyle.tpl(pack, key);
+    if (p0 !== undefined) { s = s.split('{0}').join(String(p0)); }
+    if (p1 !== undefined) { s = s.split('{1}').join(String(p1)); }
+    return s;
+  }
+
+  /** 记忆翻牌专属的风格包说明（不含虎羊棋/打地鼠措辞）；standard 用通用的默认包说明。 */
+  static packDesc(pack: string): string {
+    if (pack === "brat") { return TG("成年角色｜翻开两张牌也要嘴硬挑逗，轻度俏皮斗嘴，仅PG-13；记性差会被叫杂鱼哦"); }
+    if (pack === "nonsense") { return TG("一本正经地绕圈子讲翻牌配对和记性，听君一席话，如听一席话"); }
+    if (pack === "chibi") { return TG("全年龄｜软乎乎的小牌牌找朋友，温柔鼓励的治愈系翻牌记忆"); }
+    if (pack === "bulletin") { return TG("纯属整活｜一本正经用通报腔播报翻牌配对，明确非官方、不代表任何机构"); }
+    if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
+    return '';
+  }
+}
