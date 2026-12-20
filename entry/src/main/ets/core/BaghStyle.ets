@@ -404,6 +404,7 @@ export class BaghStyle {
     if (pack === 'steel') { return TG('实干工业·滚木钢铁厂'); }
     if (pack === 'anime') { return TG('心跳学园·翻牌物语'); }
     if (pack === 'pixel') { return TG('霓虹像素街机'); }
+    if (pack === 'abyss') { return TG('中二病·羁绊解放'); }
     return TG('标准');
   }
 

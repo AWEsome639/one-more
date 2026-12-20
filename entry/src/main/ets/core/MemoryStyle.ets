@@ -9,6 +9,7 @@
  * steel 为 RC546 原创虚构「滚木钢铁厂」劳动竞赛/车间生产报表风：实而不华、砖红钢灰旧纸、粗黑大字硬方角，不指涉任何真实国家/人物/机构或真实徽记。
  * anime 为 RC547 原创二次元「心跳学园·翻牌物语」青春轻小说校园日常风：天蓝/樱粉/柠檬黄、明亮微甜内心独白（文案与徽章创意先由豆包CLI起草，经人工校订/重绘）；不引用任何真实动漫IP角色或作品。
  * pixel 为 RC548 原创 8-bit像素街机风「霓虹像素街机」：深紫黑底+霓虹紫/荧光绿/柠檬黄、硬方角像素徽章（豆包CLI起草文案/像素草案，人工审校重绘）；不引用真实街机游戏公司/作品/角色。
+ * abyss 为 RC549 原创喜剧式中二病暗黑幻想风「中二病·羁绊解放」：星渊契约咏唱、鎏金/深紫黑封印卡、绯红配对；豆包CLI起草中文文案并直出原创纹章徽章，经拾海审校核验采用；不引用真实动漫/游戏IP角色或招式。注意：内部id用 abyss，避免与虎羊棋/打地鼠既有 chuuni 风格冲突。
  */
 import { TG } from './GameI18n';
 
@@ -117,6 +118,21 @@ const PIXEL: Record<string, string> = {
   "msg_rule": "共 {0} 对卡：每次翻两张，图案相同留场，不同约 700 毫秒翻回；不限时，全部配对即通关，翻牌次数越少评价越高。",
 };
 
+const ABYSS: Record<string, string> = {
+  "title": "翻牌·星渊契约解放咏唱！",
+  "tagline": "星渊已选中你——翻开两张，便是与星辰缔结羁绊的仪式。",
+  "pill_try": "羁绊仪式已咏唱 {0} 次",
+  "pill_pair": "{0}/{1} 对·封印崩解",
+  "pill_left": "残存 {0} 对封印待解",
+  "msg_idle": "星渊降下 {0} 对古老封印。每次翻开两张卡便是咏唱：图案相同者留在阵中结成羁绊，不同者约 700 毫秒后翻回，全部配对即通关！",
+  "msg_first": "第一道封印已解，星辉正在回应你——再翻一张，缔结羁绊吧。",
+  "msg_mismatch": "星辰错位，羁绊未成——这两张牌约 700 毫秒后翻回，再咏唱一次！",
+  "msg_go": "别停，星渊的锁链正在松动，继续翻牌！",
+  "msg_win": "封印全解！你以 {0} 次翻牌缔结 {1} 对星辰羁绊，星渊记住了你的名字。",
+  "btn_restart": "再来一局（重订契约）",
+  "msg_rule": "契约者须知：本局 {0} 对封印，每次翻两张，相同即留阵中，不同约 700 毫秒后翻回；不限时，全部配对即通关，翻牌越少评价越高。",
+};
+
 export class MemoryStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
@@ -126,7 +142,8 @@ export class MemoryStyle {
   static readonly STEEL: string = 'steel';
   static readonly ANIME: string = 'anime';
   static readonly PIXEL: string = 'pixel';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel'];
+  static readonly ABYSS: string = 'abyss';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -136,6 +153,7 @@ export class MemoryStyle {
     if (pack === 'steel') { return STEEL; }
     if (pack === 'anime') { return ANIME; }
     if (pack === 'pixel') { return PIXEL; }
+    if (pack === 'abyss') { return ABYSS; }
     return {};
   }
 
@@ -164,6 +182,7 @@ export class MemoryStyle {
     if (pack === "steel") { return TG("实而不华｜滚木钢铁厂劳动竞赛风：灰钢、砖红与旧报表纸，粗黑大字、硬朗方角、大指标，把翻牌当生产任务，超额完成！"); }
     if (pack === "anime") { return TG("天蓝、樱粉与柠檬黄的校园轻小说风：翻开卡片，把每一次小鹿乱撞的心动都配对起来。"); }
     if (pack === "pixel") { return TG("8-bit像素街机风：霓虹紫绿黄点亮黑底街机厅，玩家一号翻牌配对，用最少翻牌次数刷新纪录。"); }
+    if (pack === "abyss") { return TG("中二病·星渊契约的暗黑幻想喜剧风：自称契约者的少年少女把翻牌当作解除封印的仪式，浮夸热血又轻松搞笑。"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }

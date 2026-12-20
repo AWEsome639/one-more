@@ -401,6 +401,7 @@ export struct GMemory {
     if (this.pack() === 'steel') { return this.cardsDark() ? '#1B2630' : '#FFF6E3'; }
     if (this.pack() === 'anime') { return this.cardsDark() ? '#162B42' : '#FFF1F8'; }
     if (this.pack() === 'pixel') { return this.cardsDark() ? '#17112E' : '#F3E8FF'; }
+    if (this.pack() === 'abyss') { return this.cardsDark() ? '#2A1550' : '#FEF3C7'; }
     return Skin.altBg(this.theme.surfaceAlt);
   }
   private cardsDark(): boolean { return Skin.isDarkBg(this.skSurface()); }
@@ -412,6 +413,7 @@ export struct GMemory {
     if (p === 'steel') { return this.cardsDark() ? '#FF9E7A' : '#B42318'; }
     if (p === 'anime') { return this.cardsDark() ? '#FFE066' : '#0A66C2'; }
     if (p === 'pixel') { return this.cardsDark() ? '#8AFF6B' : '#6D28D9'; }
+    if (p === 'abyss') { return this.cardsDark() ? '#FBBF24' : '#B45309'; }
     return this.cardsDark() ? '#C4B5FD' : '#6D28D9';
   }
   private styAccent(): string { return this.accentFor(this.pack()); }
@@ -425,6 +427,7 @@ export struct GMemory {
     if (p === 'steel') { return '#2B0B06'; }
     if (p === 'anime') { return '#2A2238'; }
     if (p === 'pixel') { return '#07160A'; }
+    if (p === 'abyss') { return '#24123D'; }
     return '#1E1B4B';
   }
   private badgeOf(pid: string): Resource {
@@ -435,6 +438,7 @@ export struct GMemory {
     if (pid === 'steel') { return $r('app.media.sbagh_steel'); }
     if (pid === 'anime') { return $r('app.media.sbagh_anime'); }
     if (pid === 'pixel') { return $r('app.media.sbagh_pixel'); }
+    if (pid === 'abyss') { return $r('app.media.sbagh_abyss'); }
     return $r('app.media.sbagh_standard');
   }
   private titleText(): string { return MemoryStyle.tpl(this.pack(), 'title'); }
@@ -449,16 +453,18 @@ export struct GMemory {
     if (this.tries === 0) { return MemoryStyle.line(p, 'msg_idle', this.pairCount); }
     return MemoryStyle.tpl(p, 'msg_go');
   }
-  private titleSize(): number { const p: string = this.pack(); return (p === 'brat' || p === 'chibi' || p === 'steel' || p === 'pixel') ? FontSize.lg : FontSize.md; }
-  private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense'; }
-  private tagItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense'; }
+  private titleSize(): number { const p: string = this.pack(); return (p === 'brat' || p === 'chibi' || p === 'steel' || p === 'pixel' || p === 'abyss') ? FontSize.lg : FontSize.md; }
+  private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'abyss'; }
+  private tagItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'abyss'; }
   private msgItalic(): boolean { return this.pack() === 'nonsense'; }
   private msgSize(): number { return this.pack() === 'nonsense' ? FontSize.xs : FontSize.sm; }
-  private titleSpacing(): number { const p: string = this.pack(); return p === 'steel' ? 1.2 : (p === 'pixel' ? 1.0 : (p === 'bulletin' ? 1.0 : (p === 'nonsense' ? 0.8 : (p === 'anime' ? 0.6 : 0.4)))); }
-  private pillRadius(): number { const p: string = this.pack(); return p === 'pixel' ? 0 : (p === 'steel' ? 2 : (p === 'anime' ? 16 : (p === 'brat' ? 14 : (p === 'nonsense' ? 3 : (p === 'chibi' ? 22 : (p === 'bulletin' ? 4 : 12)))))); }
-  private pillBorderW(): number { const p: string = this.pack(); return p === 'pixel' ? 2.0 : (p === 'steel' ? 1.8 : (p === 'brat' ? 1.6 : (p === 'chibi' || p === 'anime' ? 1.5 : 1.4))); }
-  private btnRadius(): number { const p: string = this.pack(); return p === 'pixel' ? 0 : (p === 'steel' ? 2 : (p === 'anime' ? 16 : (p === 'brat' ? 14 : (p === 'nonsense' ? 4 : (p === 'chibi' ? 22 : (p === 'bulletin' ? 4 : 12)))))); }
-  private cardRadius(): number { const p: string = this.pack(); return p === 'pixel' ? 2 : (p === 'steel' ? 2 : (p === 'anime' ? 18 : (p === 'brat' ? 14 : (p === 'nonsense' ? 4 : (p === 'chibi' ? 24 : (p === 'bulletin' ? 4 : 12)))))); }
+  private titleSpacing(): number { const p: string = this.pack(); return p === 'steel' ? 1.2 : (p === 'pixel' ? 1.0 : (p === 'bulletin' ? 1.0 : (p === 'abyss' ? 0.9 : (p === 'nonsense' ? 0.8 : (p === 'anime' ? 0.6 : 0.4))))); }
+  private pillRadius(): number { const p: string = this.pack(); return p === 'pixel' ? 0 : (p === 'steel' ? 2 : (p === 'abyss' ? 6 : (p === 'anime' ? 16 : (p === 'brat' ? 14 : (p === 'nonsense' ? 3 : (p === 'chibi' ? 22 : (p === 'bulletin' ? 4 : 12))))))); }
+  private pillBorderW(): number { const p: string = this.pack(); return p === 'pixel' || p === 'abyss' ? 2.0 : (p === 'steel' ? 1.8 : (p === 'brat' ? 1.6 : (p === 'chibi' || p === 'anime' ? 1.5 : 1.4))); }
+  private btnRadius(): number { const p: string = this.pack(); return p === 'pixel' ? 0 : (p === 'abyss' ? 26 : (p === 'steel' ? 2 : (p === 'anime' ? 16 : (p === 'brat' ? 14 : (p === 'nonsense' ? 4 : (p === 'chibi' ? 22 : (p === 'bulletin' ? 4 : 12))))))); }
+  private cardRadius(): number { const p: string = this.pack(); return p === 'pixel' ? 2 : (p === 'abyss' ? 10 : (p === 'steel' ? 2 : (p === 'anime' ? 18 : (p === 'brat' ? 14 : (p === 'nonsense' ? 4 : (p === 'chibi' ? 24 : (p === 'bulletin' ? 4 : 12))))))); }
+  private cardBorder(): string { return this.pack() === 'abyss' ? (this.cardsDark() ? '#FBBF24' : '#B8860B') : this.styAccent(); }
+  private cardMark(): string { return this.pack() === 'abyss' ? '#FFD857' : this.styAccent(); }
   private cardBack(): string {
     const p: string = this.pack();
     if (this.cardsDark()) {
@@ -469,6 +475,7 @@ export struct GMemory {
     if (p === 'steel') { return '#1B2630'; }
     if (p === 'anime') { return '#1A2D4A'; }
     if (p === 'pixel') { return '#1D1540'; }
+    if (p === 'abyss') { return '#140B28'; }
     return this.skPanel();
     }
     if (p === 'brat') { return '#FCE7F3'; }
@@ -478,6 +485,7 @@ export struct GMemory {
     if (p === 'steel') { return '#EFE3C8'; }
     if (p === 'anime') { return '#FFDFED'; }
     if (p === 'pixel') { return '#E9DDFF'; }
+    if (p === 'abyss') { return '#24123D'; }
     return this.skPanel();
   }
   private cardMatched(): string {
@@ -490,6 +498,7 @@ export struct GMemory {
     if (p === 'steel') { return '#2C3B33'; }
     if (p === 'anime') { return '#3B2A4F'; }
     if (p === 'pixel') { return '#233D2D'; }
+    if (p === 'abyss') { return '#5B1A3A'; }
     return this.skPanel();
     }
     if (p === 'brat') { return '#FBCFE8'; }
@@ -499,6 +508,7 @@ export struct GMemory {
     if (p === 'steel') { return '#D9E2CC'; }
     if (p === 'anime') { return '#FFF1B8'; }
     if (p === 'pixel') { return '#D9FFD0'; }
+    if (p === 'abyss') { return '#6D1B4E'; }
     return this.skPanel();
   }
   private chooseStyle(pid: string): void {
@@ -561,7 +571,7 @@ export struct GMemory {
                     } else {
                       Text('?').accessibilityText(TG('待求')).fontSize(FontSize.xl).fontWeight(FontWeight.Bold)
                         .fontStyle(this.msgItalic() ? FontStyle.Italic : FontStyle.Normal)
-                        .fontColor(this.styAccent()).accessibilityLevel('no')
+                        .fontColor(this.cardMark()).accessibilityLevel('no')
                     }
                   }
                   .layoutWeight(1)
@@ -571,7 +581,7 @@ export struct GMemory {
                       ? ((this.cards[r * 4 + c]).matched ? this.cardMatched() : this.skSurface())
                       : this.cardBack()
                   )
-                  .border({ width: this.pillBorderW(), color: this.styAccent() })
+                  .border({ width: this.pillBorderW(), color: this.cardBorder() })
                   .borderRadius(this.cardRadius())
                   .shadow(Shadow.card)
                   .rotate({ angle: ((this.cards[r * 4 + c]) !== undefined && (this.cards[r * 4 + c]).open) ? 0 : 180 })
