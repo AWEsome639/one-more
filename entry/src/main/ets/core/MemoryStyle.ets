@@ -16,6 +16,7 @@
  * fairytale 为 RC553 原创全年龄星月童话手账/睡前绘本风「星月手账·童话翻牌」：薰衣草紫、奶油白、蜂蜜金、蜜桃粉，圆润水彩蜡笔与星月贴纸；不引用真实童话角色/作家/影视IP。豆包CLI起草中文文案并直出成品手账新月徽章，经拾海审校核验采用。
  * steampunk 为 RC554 原创全年龄复古发条飞行工坊/机械师手记风「发条云雀·对齿手记」：铜橙黄铜齿轮、孔雀绿铜锈、暖琥珀灯、羊皮纸蓝图；原创发条云雀工坊，不引用真实发明家/公司或蒸汽朋克IP。豆包CLI起草中文文案并直出成品铜齿轮风镜徽章，经拾海审校核验采用。
  * origami 为 RC555 原创全年龄和纸折纸手帖/玻璃风铃治愈手作风「折纸风铃·四季手帖」：和纸米白、朱红、藏青、若草、藤紫、蜜柑；千纸鹤、玻璃风铃短册、樱瓣星芒；不引用真实神社寺庙/宗教仪轨/和风IP。豆包CLI起草中文文案并直出成品朱红纸鹤风铃徽章，经拾海审校核验采用。
+ * inkwash 为 RC556 原创全年龄水墨小品/宣纸留白朱砂印风格「水墨留白·翻牌小帖」：墨黑、米白宣纸、一点朱砂印，墨鱼/山影/半月等留白墨趣；不引用真实画家书法家/名作/宗教场所或IP。豆包CLI起草中文文案并直出成品圆形宣纸墨鱼朱砂印徽章，经拾海审校核验采用。
  */
 import { TG } from './GameI18n';
 
@@ -229,6 +230,21 @@ const ORIGAMI: Record<string, string> = {
   "msg_rule": "这一帖共 {0} 对：每次翻两张，相同留场，不同约 700 毫秒翻回，不限时，全部配对通关，翻牌越少评价越高。",
 };
 
+const INKWASH: Record<string, string> = {
+  "title": "点墨成双·翻牌记",
+  "tagline": "落一笔，看它成不成双",
+  "pill_try": "落笔 {0} 次",
+  "pill_pair": "成双 {0}/{1}",
+  "pill_left": "尚余 {0} 对",
+  "msg_idle": "宣纸已铺好，{0} 对墨趣藏在纸背。每次翻两张，图案相同便留下，不同则约 700 毫秒后翻回，全部配对即通关。",
+  "msg_first": "这一笔落下了，再点一张会友。",
+  "msg_mismatch": "两笔墨不相投，不匹配——约 700 毫秒后各自翻回。",
+  "msg_go": "纸上还空着，接着落笔吧。",
+  "msg_win": "全数成双，{0} 次落笔换来 {1} 对墨影，纸面干净了。",
+  "btn_restart": "再来一局（重铺纸）",
+  "msg_rule": "{0} 对墨趣藏在纸背：每次翻两张，相同留场，不同约 700 毫秒后翻回；不限时，全部配对通关，翻牌越少评价越高。",
+};
+
 export class MemoryStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
@@ -245,7 +261,8 @@ export class MemoryStyle {
   static readonly FAIRYTALE: string = 'fairytale';
   static readonly STEAMPUNK: string = 'steampunk';
   static readonly ORIGAMI: string = 'origami';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami'];
+  static readonly INKWASH: string = 'inkwash';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -262,6 +279,7 @@ export class MemoryStyle {
     if (pack === 'fairytale') { return FAIRYTALE; }
     if (pack === 'steampunk') { return STEAMPUNK; }
     if (pack === 'origami') { return ORIGAMI; }
+    if (pack === 'inkwash') { return INKWASH; }
     return {};
   }
 
@@ -297,6 +315,7 @@ export class MemoryStyle {
     if (pack === "fairytale") { return TG("薰衣草紫与蜂蜜金的柔和童话手账，圆润厚涂配蜡笔描边，翻开成对插图，全年龄原创治愈睡前时光。"); }
     if (pack === "steampunk") { return TG("孔雀绿铜锈配黄铜齿轮与暖琥珀灯的复古发条飞行工坊，全年龄原创手记。"); }
     if (pack === "origami") { return TG("和纸米白工作台上的折纸手帖：朱红藏青若草藤紫蜜柑折出千纸鹤与风铃，全年龄原创治愈小物。"); }
+    if (pack === "inkwash") { return TG("原创全年龄水墨小品：宣纸留白为底，墨色浓淡与一点朱砂印相映，落笔点墨即成双。"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }
