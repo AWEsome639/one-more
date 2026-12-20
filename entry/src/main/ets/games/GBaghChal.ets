@@ -918,7 +918,7 @@ export struct GBaghChal {
                     Image(this.badgeOf(pid)).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
                     Column({ space: 2 }) {
                       Text(BaghStyle.packName(pid)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(2).width('100%')
-                      Text(BaghStyle.packDesc(pid)).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(3).width('100%')
+        Text(BaghStyle.packDesc(pid)).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(4).width('100%')
                     }
                     .layoutWeight(1).alignItems(HorizontalAlign.Start)
                     Text(this.pack() === pid ? '✓' : '').fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(this.accentFor(pid)).width(20).textAlign(TextAlign.End)

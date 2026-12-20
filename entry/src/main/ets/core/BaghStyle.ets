@@ -295,22 +295,22 @@ const BUZZ: Record<string, string> = {
   'btn_restart': '重启闭环',
 };
 
-// 红头通报·整活（非官方）：一本正经的通报腔戏仿；明确纯属整活、非官方、不代表任何机构
+// 滚木政府·红头通报（RC545 原创架空宇宙）：一本正经的架空公告腔，只指涉虚构的滚木政府，不碰真实机构
 const BULLETIN: Record<string, string> = {
-  'title': '虎羊棋·整活通报（非官方）',
-  'tagline': '纯属整活·非官方公文：四虎战报，博君一笑，不代表任何机构！',
+  'title': '滚木政府·虎羊棋赛况通报',
+  'tagline': '滚木政府办公厅主办·一本正经播报：四虎战报，博君一笑！',
   'pill_cap': '已办结的羊只 {0}/{1}',
   'pill_score': '通报表扬积分 {0}',
   'pill_goat': '待交办的羊只 {0}',
   'hint_left': '划重点 {0} / {1}',
-  'status_over': '本期整活通报到此结束',
+  'status_over': '本期滚木政府通报到此结束',
   'status_ai': '羊群正在报送材料…',
   'status_your': '请猛虎同志阅处',
-  'msg_start': '现将落子事项通报如下：请先点选猛虎，再点高亮落点——特此整活。',
+  'msg_start': '现将落子事项通报如下：请先点选猛虎，再点高亮落点——滚木政府特此通报。',
   'msg_your_turn': '轮到猛虎同志阅处：请先点选猛虎，再点高亮落点。',
-  'msg_win_stuck': '羊群已无可行事项，猛虎工作成效显著，予以通报表扬（整活）！',
-  'msg_win5': '五只羊羊已全部办结，虎群年度指标圆满完成——特此整活！',
-  'msg_draw_nocap': '双方长期未产出战果，经复盘研究，本次整活作和棋处理。',
+  'msg_win_stuck': '羊群已无可行事项，猛虎工作成效显著，滚木政府予以通报表扬，奖励小红花一朵～',
+  'msg_win5': '五只羊羊已全部办结，虎群年度指标圆满完成——滚木政府特此通报表扬！',
+  'msg_draw_nocap': '双方长期未产出战果，经复盘研究，本次办理作和棋处理。',
   'msg_draw_rep': '同一局面重复三次，依据游戏规则，认定本局和棋。',
   'msg_lose': '猛虎被羊群联合围困，本局工作暂告失利，请勿气馁、下局再战。',
   'msg_selected': '猛虎已到岗：蓝框为常规动作，绿框为跳吃羊羊的重点事项。',
@@ -324,7 +324,7 @@ const BULLETIN: Record<string, string> = {
   'why_jump': '情况说明：此跳后盘上余 {0} 只羊羊，猛虎仍有 {1} 个可行落点。',
   'why_step': '情况说明：此步后猛虎有 {0} 个合法落点，工作局面最稳。',
   'btn_hint': '划重点',
-  'btn_restart': '重新整活',
+  'btn_restart': '重新办理',
 };
 
 export class BaghStyle {
@@ -400,7 +400,7 @@ export class BaghStyle {
     if (pack === 'cyber') { return TG('赛博·霓虹协议'); }
     if (pack === 'maid') { return TG('猫娘女仆·茶歇对弈'); }
     if (pack === 'buzz') { return TG('互联网黑话·对齐颗粒度'); }
-    if (pack === 'bulletin') { return TG('红头通报·整活（非官方）'); }
+    if (pack === 'bulletin') { return TG('滚木政府·红头通报'); }
     return TG('标准');
   }
 
@@ -413,7 +413,7 @@ export class BaghStyle {
     if (pack === 'cyber') { return TG('神经接驳、数据流与霓虹故障——冷峻的赛博终端语气'); }
     if (pack === 'maid') { return TG('成年女仆｜温柔猫娘端上红茶与棋盘，礼貌治愈的陪玩语气'); }
     if (pack === 'buzz') { return TG('拉通对齐、赋能闭环——一本正经说黑话的职场玩梗语气'); }
-    if (pack === 'bulletin') { return TG('纯属整活｜一本正经的通报腔播报棋局，明确非官方、不代表任何机构'); }
+    if (pack === 'bulletin') { return TG('滚木政府·红头通报：一本正经播报虎羊棋赛况，连落子都要走流程'); }
     return TG('原始经典风格，默认使用');
   }
 

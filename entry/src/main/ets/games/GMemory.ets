@@ -498,13 +498,13 @@ export struct GMemory {
             Image(this.badgeOf(this.pack())).width(30).height(30).objectFit(ImageFit.Contain).borderRadius(8)
             Text(this.titleText()).fontSize(this.titleSize()).fontWeight(FontWeight.Bold)
               .fontStyle(this.titleItalic() ? FontStyle.Italic : FontStyle.Normal).letterSpacing(this.titleSpacing())
-              .fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(3).constraintSize({ maxWidth: '86%' })
+.fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(4).constraintSize({ maxWidth: '86%' })
           }
           .width('100%').justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
 
           Text(this.tagText()).fontSize(FontSize.xs)
             .fontStyle(this.tagItalic() ? FontStyle.Italic : FontStyle.Normal)
-            .fontColor(this.styAccent()).textAlign(TextAlign.Center).width('100%').maxLines(3)
+.fontColor(this.styAccent()).textAlign(TextAlign.Center).width('100%').maxLines(4)
 
           Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center, alignItems: ItemAlign.Center }) {
             Text(MemoryStyle.line(this.pack(), 'pill_try', this.tries))
@@ -572,7 +572,7 @@ export struct GMemory {
             .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
             .onClick(() => { Haptics.tap(); this.reset(); })
 
-          Text(this.ruleText()).fontSize(FontSize.xs).fontColor(this.skSoft()).textAlign(TextAlign.Center).width('100%').maxLines(5)
+    Text(this.ruleText()).fontSize(FontSize.xs).fontColor(this.skSoft()).textAlign(TextAlign.Center).width('100%').maxLines(7)
 
           Text(BaghStyle.pickerTitle() + ' · ' + BaghStyle.packName(this.pack()) + ' ▾')
             .fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(2).textAlign(TextAlign.Center)
@@ -614,7 +614,7 @@ export struct GMemory {
                     }
                     Column({ space: 2 }) {
                       Text(BaghStyle.packName(pid)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(2).width('100%')
-                      Text(MemoryStyle.packDesc(pid)).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(3).width('100%')
+    Text(MemoryStyle.packDesc(pid)).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(4).width('100%')
                     }
                     .layoutWeight(1).alignItems(HorizontalAlign.Start)
                     Text(this.pack() === pid ? '✓' : '').fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(this.accentFor(pid)).width(20).textAlign(TextAlign.End)
