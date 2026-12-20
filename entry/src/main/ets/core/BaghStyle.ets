@@ -401,6 +401,7 @@ export class BaghStyle {
     if (pack === 'maid') { return TG('猫娘女仆·茶歇对弈'); }
     if (pack === 'buzz') { return TG('互联网黑话·对齐颗粒度'); }
     if (pack === 'bulletin') { return TG('滚木政府·红头通报'); }
+    if (pack === 'steel') { return TG('实干工业·滚木钢铁厂'); }
     return TG('标准');
   }
 

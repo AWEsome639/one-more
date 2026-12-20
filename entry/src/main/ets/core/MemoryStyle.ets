@@ -1,11 +1,12 @@
 /**
  * 风格包 · 第三款游戏竖切片（RC544）：记忆翻牌 / Memory Match（memory）。
- * 首批开放：standard（原始经典，不读本表）+ brat 雌小鬼·杂鱼挑逗（成年版）/ nonsense 废话文学 / chibi Q版软萌治愈 / bulletin 红头通报（滚木政府架空通报宇宙）共5套。
+ * 首批开放：standard（原始经典，不读本表）+ brat 雌小鬼·杂鱼挑逗（成年版）/ nonsense 废话文学 / chibi Q版软萌治愈 / bulletin 红头通报（滚木政府架空通报宇宙）共5套；RC546 新增 steel「实干工业·滚木钢铁厂」原创工业劳动竞赛风（全18语，自绘齿轮钢锭徽章）。
  * 只改展示层：标题、副标语、三胶囊（翻牌次数/已配对/剩余对数）、状态消息（待机/已翻第一张/不匹配/继续/胜利）、重启按钮、规则脚注、配色/圆角/徽章与选择器。
  * 玩法（4列翻牌、每次两张、相同保留、不同700ms翻回、难度4/6/8对、全配对通关、tries计数与score）、AI代打（仅凭记忆aiKnown）、演示、提示、日志完全不依赖本模块；默认 standard。
  * 文案取自 GameI18n.DICT（每字段随包携带 App 全部 18 语）；选择器标题/说明/包名复用通用风格元数据。
  * 合规：brat 仅 PG-13 俏皮嘴硬（针对记性/翻牌成绩，不下流、不辱骂真人）；chibi 全年龄温柔；
  * nonsense 仅废话绕圈；bulletin 为 RC545 起的滚木政府原创架空通告宇宙，一本正经的架空公文腔，只指涉虚构滚木政府，不碰真实机构。
+ * steel 为 RC546 原创虚构「滚木钢铁厂」劳动竞赛/车间生产报表风：实而不华、砖红钢灰旧纸、粗黑大字硬方角，不指涉任何真实国家/人物/机构或真实徽记。
  */
 import { TG } from './GameI18n';
 
@@ -69,19 +70,36 @@ const BULLETIN: Record<string, string> = {
   "msg_rule": "办理口径：每次翻两张，一致的保留、不一致的约700毫秒后退回，不限时；全部 {0} 对配对即通关。滚木政府温馨提示：放轻松玩，开心第一～",
 };
 
+const STEEL: Record<string, string> = {
+  "title": "滚木钢铁厂·翻牌车间战报",
+  "tagline": "同志们！翻牌车间正式开工：眼要准、手要快、记性要牢，把每一对牌都拿下！",
+  "pill_try": "累计翻牌工时 {0} 次",
+  "pill_pair": "已达标产量 {0}/{1} 组",
+  "pill_left": "待完成产量 {0} 组",
+  "msg_idle": "班前动员：本班次共有 {0} 组配对指标。每次翻两张，图案一致即为合格品，留在台面；不一致的约700毫秒后原料退回。全部配对达标，生产任务胜利完成！",
+  "msg_first": "第一张原料已上台检验！记住它的图样，再翻一张来对规格，争取一次达标。",
+  "msg_mismatch": "规格不符，两张退回料架！约700毫秒后生效。记牢位置、复盘原因，下次争取免检通过。",
+  "msg_go": "生产继续！刚才翻过的牌位都记在台账上，稳扎稳打，一张不落，把产量冲上去！",
+  "msg_win": "捷报！本班次 {1} 组配对指标全部完成，累计翻牌 {0} 次，质量全优、零废品！滚木钢铁厂授予你“劳动模范”流动红旗，超额完成生产任务！",
+  "btn_restart": "再开一班（再来一局）",
+  "msg_rule": "车间守则：每次翻两张，图案一致即合格留台，不一致约700毫秒后退回；不限时，全部 {0} 组配对即完成生产任务。翻牌次数越少，工时越省，越能评先进！",
+};
+
 export class MemoryStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
   static readonly NONSENSE: string = 'nonsense';
   static readonly CHIBI: string = 'chibi';
   static readonly BULLETIN: string = 'bulletin';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin'];
+  static readonly STEEL: string = 'steel';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
     if (pack === 'nonsense') { return NONSENSE; }
     if (pack === 'chibi') { return CHIBI; }
     if (pack === 'bulletin') { return BULLETIN; }
+    if (pack === 'steel') { return STEEL; }
     return {};
   }
 
@@ -107,6 +125,7 @@ export class MemoryStyle {
     if (pack === "nonsense") { return TG("一本正经地绕圈子讲翻牌配对和记性，听君一席话，如听一席话"); }
     if (pack === "chibi") { return TG("全年龄｜软乎乎的小牌牌找朋友，温柔鼓励的治愈系翻牌记忆"); }
     if (pack === "bulletin") { return TG("滚木政府·红头通报：一本正经用通报腔播报翻牌配对，翻张牌都得留个痕"); }
+    if (pack === "steel") { return TG("实而不华｜滚木钢铁厂劳动竞赛风：灰钢、砖红与旧报表纸，粗黑大字、硬朗方角、大指标，把翻牌当生产任务，超额完成！"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }
