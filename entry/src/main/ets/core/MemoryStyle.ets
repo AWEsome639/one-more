@@ -10,6 +10,7 @@
  * anime 为 RC547 原创二次元「心跳学园·翻牌物语」青春轻小说校园日常风：天蓝/樱粉/柠檬黄、明亮微甜内心独白（文案与徽章创意先由豆包CLI起草，经人工校订/重绘）；不引用任何真实动漫IP角色或作品。
  * pixel 为 RC548 原创 8-bit像素街机风「霓虹像素街机」：深紫黑底+霓虹紫/荧光绿/柠檬黄、硬方角像素徽章（豆包CLI起草文案/像素草案，人工审校重绘）；不引用真实街机游戏公司/作品/角色。
  * abyss 为 RC549 原创喜剧式中二病暗黑幻想风「中二病·羁绊解放」：星渊契约咏唱、鎏金/深紫黑封印卡、绯红配对；豆包CLI起草中文文案并直出原创纹章徽章，经拾海审校核验采用；不引用真实动漫/游戏IP角色或招式。注意：内部id用 abyss，避免与虎羊棋/打地鼠既有 chuuni 风格冲突。
+ * detective 为 RC550 原创全年龄复古侦探档案/轻松悬疑喜剧风「雾港侦探社·翻牌疑案」：墨绿皮面+黄铜+酒红火漆、马尼拉案卷纸、放大镜；原创雾港侦探社，不引用真实侦探作品角色/机构。豆包CLI起草中文文案并直出成品徽章，经拾海审校核验采用。
  */
 import { TG } from './GameI18n';
 
@@ -133,6 +134,21 @@ const ABYSS: Record<string, string> = {
   "msg_rule": "契约者须知：本局 {0} 对封印，每次翻两张，相同即留阵中，不同约 700 毫秒后翻回；不限时，全部配对即通关，翻牌越少评价越高。",
 };
 
+const DETECTIVE: Record<string, string> = {
+  "title": "旧案卷·翻牌见真章",
+  "tagline": "每一次翻面，都是证物开口；配对成功，迷雾便退一寸。",
+  "pill_try": "已翻证物 {0} 张",
+  "pill_pair": "{0}/{1} 对已归档",
+  "pill_left": "还差 {0} 对结案",
+  "msg_idle": "雾港案卷共 {0} 对证物：每次翻两张，图案相同就留下，不同约 700 毫秒后翻回，全部配对即通关。",
+  "msg_first": "第一张证物入档——它在暗示什么？",
+  "msg_mismatch": "对不上号：两张证物不匹配，约 700 毫秒后翻回原处。",
+  "msg_go": "接着翻，线索总藏在下一张背面。",
+  "msg_win": "结案！你翻了 {0} 次证物，{1} 对全部归档，雾港的雾薄了一寸。",
+  "btn_restart": "重新开案（再查一遍）",
+  "msg_rule": "规则：共 {0} 对证物，每次翻两张，相同留场，不同约 700 毫秒后翻回；不限时，全部配对通关，翻牌越少评价越高。",
+};
+
 export class MemoryStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
@@ -143,7 +159,8 @@ export class MemoryStyle {
   static readonly ANIME: string = 'anime';
   static readonly PIXEL: string = 'pixel';
   static readonly ABYSS: string = 'abyss';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss'];
+  static readonly DETECTIVE: string = 'detective';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -154,6 +171,7 @@ export class MemoryStyle {
     if (pack === 'anime') { return ANIME; }
     if (pack === 'pixel') { return PIXEL; }
     if (pack === 'abyss') { return ABYSS; }
+    if (pack === 'detective') { return DETECTIVE; }
     return {};
   }
 
@@ -183,6 +201,7 @@ export class MemoryStyle {
     if (pack === "anime") { return TG("天蓝、樱粉与柠檬黄的校园轻小说风：翻开卡片，把每一次小鹿乱撞的心动都配对起来。"); }
     if (pack === "pixel") { return TG("8-bit像素街机风：霓虹紫绿黄点亮黑底街机厅，玩家一号翻牌配对，用最少翻牌次数刷新纪录。"); }
     if (pack === "abyss") { return TG("中二病·星渊契约的暗黑幻想喜剧风：自称契约者的少年少女把翻牌当作解除封印的仪式，浮夸热血又轻松搞笑。"); }
+    if (pack === "detective") { return TG("复古侦探档案风：泛黄案卷纸、墨绿黄铜与酒红火漆。原创架空雾港侦探社的轻松悬疑喜剧，全年龄。"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }

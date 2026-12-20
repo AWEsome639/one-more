@@ -405,6 +405,7 @@ export class BaghStyle {
     if (pack === 'anime') { return TG('心跳学园·翻牌物语'); }
     if (pack === 'pixel') { return TG('霓虹像素街机'); }
     if (pack === 'abyss') { return TG('中二病·羁绊解放'); }
+    if (pack === 'detective') { return TG('雾港侦探社·翻牌疑案'); }
     return TG('标准');
   }
 
