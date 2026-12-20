@@ -329,9 +329,12 @@ export class ProgressStore {
       if (savedSkin.length > 0) {
         Skin.set(savedSkin);
       }
-      // ★ RC538 风格包：每游戏独立记忆，默认 standard；白名单/坏值归一在 GameStyle.of 里做
-      const savedStyleBagh: string = p.getSync('style_bagh_chal', 'standard') as string;
-      AppStorage.setOrCreate('style_bagh_chal', savedStyleBagh);
+  // ★ RC538 风格包：每游戏独立记忆，默认 standard；白名单/坏值归一在 GameStyle.of 里做
+  const savedStyleBagh: string = p.getSync('style_bagh_chal', 'standard') as string;
+  AppStorage.setOrCreate('style_bagh_chal', savedStyleBagh);
+  // ★ RC542 第二款风格包游戏：打地鼠 whac 独立记忆，默认 standard；白名单/坏值归一在 GameStyle.normalize 里做
+  const savedStyleWhac: string = p.getSync('style_whac', 'standard') as string;
+  AppStorage.setOrCreate('style_whac', savedStyleWhac);
             // ★ 启动参数 --ps theme：所有持久值都读完后再应用一次，确保不被打回（只用于真机截图）
       const forcedTheme: string = AppStorage.get<string>('forcedTheme') ?? '';
       if (forcedTheme.length > 0) {

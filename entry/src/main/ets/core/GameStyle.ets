@@ -6,8 +6,9 @@
  *   · 与皮肤（skin）、深浅色（theme）、难度（diff）、语言（lang）正交，互不覆盖。
  *   · 选择写入 AppStorage['style_<gameId>']（界面即时响应）并经 ProgressStore.preferences 落盘；
  *     ProgressStore.init 启动时按同一 key 恢复。坏值/未知包一律归一为 standard。
- *   · 目前只开放 #438 虎羊棋 10 套：standard / brat / nonsense / chibi / chuuni / jianghu / cyber / maid / buzz / bulletin；
- *     其他游戏 ids() 仅返回 ['standard']（默认标准，不受影响）。
+ *   · #438 虎羊棋 10 套：standard / brat / nonsense / chibi / chuuni / jianghu / cyber / maid / buzz / bulletin（RC538–RC541）。
+ *   · RC542 第二款竖切片 #415 打地鼠（whac）首批 5 套：standard / brat / nonsense / chibi / bulletin（WhacStyle.ets）。
+ *   · 其他游戏 ids() 仍仅返回 ['standard']（默认标准，不受影响）。
  */
 import { ProgressStore } from './ProgressStore';
 
@@ -18,6 +19,9 @@ export class GameStyle {
   static ids(gameId: string): string[] {
     if (gameId === 'bagh_chal') {
       return ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin'];
+    }
+    if (gameId === 'whac') {
+      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin'];
     }
     return ['standard'];
   }

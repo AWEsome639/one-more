@@ -14,12 +14,17 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { GameStyle } from '../core/GameStyle';
+import { BaghStyle } from '../core/BaghStyle';
+import { WhacStyle } from '../core/WhacStyle';
 
 const WHAC_ROUND: number = 30000;
 
 @Component
 export struct GWhac {
   @StorageProp('lang') langCode: string = 'zh';
+  @StorageProp('skin') private skinRev: string = 'classic';
+  @StorageProp('style_whac') private styleRaw: string = 'standard';
   @Prop theme: Theme = Theme.light();
   @Prop @Watch('onRestart') restartToken: number = 0;
   onFinish: (r: GameResult) => void = () => {};
@@ -31,6 +36,7 @@ export struct GWhac {
   @State private timeLeftMs: number = WHAC_ROUND;
   @State private msg: string = '';
   @State private tickN: number = 0;
+  @State private pickerOpen: boolean = false;
 
   private spawnTimer: number = -1;
   private hideTimer: number = -1;
@@ -61,6 +67,102 @@ export struct GWhac {
   private isSolved(hits: number, diff: number): boolean { return hits >= this.targetOf(diff); }
   private scoreOf(hits: number): number { return hits * 10; }
   private secLeft(ms: number): number { return Math.max(0, Math.ceil(ms / 1000)); }
+
+  // ───────── 风格包（RC542 第二款游戏竖切片；仅展示层，不改玩法/计分/日志）─────────
+  // 非标准包按 phase/hits/misses/timeLeftMs 实时渲染，切换风格立即换语气且不打断计时；standard 走原版原始界面。
+
+  private pack(): string { return GameStyle.normalize('whac', this.styleRaw); }
+  private isStd(): boolean { return this.pack() === 'standard'; }
+  private curTarget(): number { return this.targetOf(GameDiff.of('whac')); }
+  private solvedNow(): boolean { return this.isSolved(this.hits, GameDiff.of('whac')); }
+
+  private skInk(): string { return Skin.inkColor(this.theme.ink); }
+  private skSoft(): string { return Skin.inkSoftColor(this.theme.inkSoft); }
+  private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
+  private skPanel(): string { return Skin.altBg(this.theme.surfaceAlt); }
+  private cardsDark(): boolean { return Skin.isDarkBg(this.skSurface()); }
+
+  private accentFor(p: string): string {
+    if (p === 'brat') { return this.cardsDark() ? '#F9A8D4' : '#BE185D'; }
+    if (p === 'nonsense') { return this.cardsDark() ? '#C7D2FE' : '#3730A3'; }
+    if (p === 'chibi') { return this.cardsDark() ? '#5EEAD4' : '#0F766E'; }
+    if (p === 'bulletin') { return this.cardsDark() ? '#FDA4AF' : '#9F1239'; }
+    return this.cardsDark() ? '#C4B5FD' : '#6D28D9';
+  }
+  private styAccent(): string { return this.accentFor(this.pack()); }
+  private onAccent(): string {
+    if (!this.cardsDark()) { return '#FFFFFF'; }
+    const p: string = this.pack();
+    if (p === 'brat') { return '#3B0A1E'; }
+    if (p === 'nonsense') { return '#1E1B4B'; }
+    if (p === 'chibi') { return '#053B37'; }
+    if (p === 'bulletin') { return '#3B0713'; }
+    return '#1E1B4B';
+  }
+  private badgeOf(pid: string): Resource {
+    if (pid === 'brat') { return $r('app.media.sbagh_brat'); }
+    if (pid === 'nonsense') { return $r('app.media.sbagh_nonsense'); }
+    if (pid === 'chibi') { return $r('app.media.sbagh_chibi'); }
+    if (pid === 'bulletin') { return $r('app.media.sbagh_bulletin'); }
+    return $r('app.media.sbagh_standard');
+  }
+  private titleText(): string { return this.isStd() ? TG('打地鼠') : WhacStyle.tpl(this.pack(), 'title'); }
+  private tagText(): string { return this.isStd() ? '' : WhacStyle.tpl(this.pack(), 'tagline'); }
+  private startText(): string { return this.isStd() ? TG('开始游戏') : WhacStyle.tpl(this.pack(), 'btn_start'); }
+  private restartText(): string { return this.isStd() ? TG('重开') : WhacStyle.tpl(this.pack(), 'btn_restart'); }
+  private ruleText(): string {
+    if (this.isStd()) { return TG('规则：30 秒内点中冒头的地鼠得分，点空不扣分；达到目标分（简单 8 / 普通 12 / 困难 16）即通关。'); }
+    return WhacStyle.line(this.pack(), 'msg_rule', this.curTarget());
+  }
+  private msgText(): string {
+    const p: string = this.pack();
+    if (p === 'standard') { return this.msg; }
+    const t: number = this.curTarget();
+    if (this.phase === 0) { return WhacStyle.line(p, 'msg_idle', t); }
+    if (this.phase === 1) { return WhacStyle.tpl(p, 'msg_go'); }
+    if (this.solvedNow()) { return WhacStyle.line(p, 'msg_win', this.hits, t); }
+    return WhacStyle.line(p, 'msg_lose', this.hits, t);
+  }
+  private titleSize(): number {
+    const p: string = this.pack();
+    if (p === 'brat' || p === 'chibi') { return FontSize.lg; }
+    return FontSize.md;
+  }
+  private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense'; }
+  private tagItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense'; }
+  private msgItalic(): boolean { return this.pack() === 'nonsense'; }
+  private msgSize(): number { return this.pack() === 'nonsense' ? FontSize.xs : FontSize.sm; }
+  private titleSpacing(): number { const p: string = this.pack(); return p === 'bulletin' ? 1.0 : (p === 'nonsense' ? 0.8 : 0.4); }
+  private pillRadius(): number {
+    const p: string = this.pack();
+    if (p === 'brat') { return 14; }
+    if (p === 'nonsense') { return 3; }
+    if (p === 'chibi') { return 22; }
+    if (p === 'bulletin') { return 4; }
+    return 12;
+  }
+  private pillBorderW(): number { const p: string = this.pack(); return p === 'brat' ? 1.6 : (p === 'chibi' ? 1.5 : 1.4); }
+  private btnRadius(): number {
+    const p: string = this.pack();
+    if (p === 'brat') { return 14; }
+    if (p === 'nonsense') { return 4; }
+    if (p === 'chibi') { return 22; }
+    if (p === 'bulletin') { return 4; }
+    return 12;
+  }
+  private holeRadius(): number {
+    const p: string = this.pack();
+    if (p === 'brat') { return 14; }
+    if (p === 'nonsense') { return 4; }
+    if (p === 'chibi') { return 24; }
+    if (p === 'bulletin') { return 4; }
+    return 12;
+  }
+  private chooseStyle(pid: string): void {
+    if (pid !== this.pack()) { Haptics.tap(); }
+    GameStyle.set('whac', pid);
+    this.pickerOpen = false;
+  }
 
   /** 随机选洞：r∈[0,1)，排除上一次的洞 last（-1 表示不排除）；返回 0..8 */
   private pickHole(r: number, last: number): number {
@@ -227,53 +329,177 @@ export struct GWhac {
   // ───────── 界面 ─────────
 
   build() {
-    Column({ space: Space.xs }) {
-      Row({ space: Space.sm }) {
-        Text(TG('打地鼠')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
-        Text(TG('击中') + ' ' + String(this.hits) + ' / ' + String(this.targetOf(GameDiff.of('whac')))).fontSize(FontSize.sm).fontColor(Palette.violet)
-      }
-      .width('100%')
-
-      Row({ space: Space.sm }) {
-        Text(TG('剩余时间') + ' ' + String(this.secLeft(this.timeLeftMs)) + 's').fontSize(FontSize.sm).fontColor(this.theme.ink).layoutWeight(1)
-        Text('🐹 ' + String(this.hits) + '  ·  ✗ ' + String(this.misses)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
-      }
-      .width('100%')
-
-      Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(6)
-        .textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%').textAlign(TextAlign.Center)
-
-      Column({ space: Space.xs }) {
-        ForEach(this.rows(), (r: number) => {
-          Row({ space: Space.xs }) {
-            ForEach(this.cols(), (c: number) => {
-              Button(this.isMole(r * 3 + c) ? '🐹' : '🕳️').fontSize(this.isMole(r * 3 + c) ? 34 : 24).fontWeight(FontWeight.Bold)
-                .backgroundColor(this.isMole(r * 3 + c) ? Palette.amber : this.theme.surfaceAlt)
-                .fontColor(this.isMole(r * 3 + c) ? '#FFFFFF' : this.theme.inkSoft).height(84).layoutWeight(1)
-                .enabled(this.phase === 1)
-                .onClick(() => { this.whack(r * 3 + c); })
-            }, (c: number) => 'cell' + String(r) + '_' + String(c))
+    Stack() {
+      Scroll() {
+        Column({ space: Space.xs }) {
+        if (this.isStd()) {
+          Row({ space: Space.sm }) {
+            Text(TG('打地鼠')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
+            Text(TG('击中') + ' ' + String(this.hits) + ' / ' + String(this.targetOf(GameDiff.of('whac')))).fontSize(FontSize.sm).fontColor(Palette.violet)
           }
           .width('100%')
-        }, (r: number) => 'row' + String(r))
+
+          Row({ space: Space.sm }) {
+            Text(TG('剩余时间') + ' ' + String(this.secLeft(this.timeLeftMs)) + 's').fontSize(FontSize.sm).fontColor(this.theme.ink).layoutWeight(1)
+            Text('🐹 ' + String(this.hits) + '  ·  ✗ ' + String(this.misses)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+          }
+          .width('100%')
+        } else {
+          Row({ space: 6 }) {
+            Image(this.badgeOf(this.pack())).width(30).height(30).objectFit(ImageFit.Contain).borderRadius(8)
+            Text(this.titleText()).fontSize(this.titleSize()).fontWeight(FontWeight.Bold)
+              .fontStyle(this.titleItalic() ? FontStyle.Italic : FontStyle.Normal).letterSpacing(this.titleSpacing())
+              .fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(3).constraintSize({ maxWidth: '86%' })
+          }
+          .width('100%').justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
+
+          Text(this.tagText()).fontSize(FontSize.xs)
+            .fontStyle(this.tagItalic() ? FontStyle.Italic : FontStyle.Normal)
+            .fontColor(this.styAccent()).textAlign(TextAlign.Center).width('100%').maxLines(3)
+
+          Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center, alignItems: ItemAlign.Center }) {
+            Text(WhacStyle.line(this.pack(), 'pill_time', this.secLeft(this.timeLeftMs)))
+              .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(2).constraintSize({ maxWidth: '100%' })
+              .padding({ top: 4, bottom: 4, left: 10, right: 10 }).margin({ left: 3, right: 3, top: 2, bottom: 2 })
+              .backgroundColor(this.skPanel()).border({ width: this.pillBorderW(), color: this.styAccent() }).borderRadius(this.pillRadius())
+            Text(WhacStyle.line(this.pack(), 'pill_hit', this.hits, this.curTarget()))
+              .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(2).constraintSize({ maxWidth: '100%' })
+              .padding({ top: 4, bottom: 4, left: 10, right: 10 }).margin({ left: 3, right: 3, top: 2, bottom: 2 })
+              .backgroundColor(this.skPanel()).border({ width: this.pillBorderW(), color: this.styAccent() }).borderRadius(this.pillRadius())
+            Text(WhacStyle.line(this.pack(), 'pill_miss', this.misses))
+              .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(2).constraintSize({ maxWidth: '100%' })
+              .padding({ top: 4, bottom: 4, left: 10, right: 10 }).margin({ left: 3, right: 3, top: 2, bottom: 2 })
+              .backgroundColor(this.skPanel()).border({ width: this.pillBorderW(), color: this.styAccent() }).borderRadius(this.pillRadius())
+          }
+          .width('100%')
+        }
+
+        Text(this.msgText())
+          .fontSize(this.isStd() ? FontSize.sm : this.msgSize())
+          .fontStyle(this.isStd() ? FontStyle.Normal : (this.msgItalic() ? FontStyle.Italic : FontStyle.Normal))
+          .fontWeight(this.isStd() ? FontWeight.Normal : FontWeight.Medium)
+          .fontColor(this.isStd() ? this.theme.inkSoft : this.skInk())
+          .maxLines(this.isStd() ? 6 : 8)
+          .textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%').textAlign(TextAlign.Center)
+
+        Column({ space: Space.xs }) {
+          ForEach(this.rows(), (r: number) => {
+            Row({ space: Space.xs }) {
+              ForEach(this.cols(), (c: number) => {
+                if (this.isStd()) {
+                  Button(this.isMole(r * 3 + c) ? '🐹' : '🕳️').fontSize(this.isMole(r * 3 + c) ? 34 : 24).fontWeight(FontWeight.Bold)
+                    .backgroundColor(this.isMole(r * 3 + c) ? Palette.amber : this.theme.surfaceAlt)
+                    .fontColor(this.isMole(r * 3 + c) ? '#FFFFFF' : this.theme.inkSoft).height(84).layoutWeight(1)
+                    .enabled(this.phase === 1)
+                    .onClick(() => { this.whack(r * 3 + c); })
+                } else {
+                  Button(this.isMole(r * 3 + c) ? '🐹' : '🕳️').fontSize(this.isMole(r * 3 + c) ? 34 : 24).fontWeight(FontWeight.Bold)
+                    .backgroundColor(this.isMole(r * 3 + c) ? this.styAccent() : this.skPanel())
+                    .fontColor(this.isMole(r * 3 + c) ? this.onAccent() : this.skSoft()).height(84).layoutWeight(1)
+                    .borderRadius(this.holeRadius())
+                    .border({ width: this.isMole(r * 3 + c) ? 0 : 1.3, color: this.styAccent() })
+                    .enabled(this.phase === 1)
+                    .onClick(() => { this.whack(r * 3 + c); })
+                }
+              }, (c: number) => 'cell' + String(r) + '_' + String(c))
+            }
+            .width('100%')
+          }, (r: number) => 'row' + String(r))
+        }
+        .width('100%')
+
+        if (this.phase === 0) {
+          if (this.isStd()) {
+            Button(TG('开始游戏')).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
+              .backgroundColor(Palette.violet).height(46).width('100%')
+              .onClick(() => { Haptics.tap(); this.start(); })
+          } else {
+            Button(this.startText()).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.onAccent())
+              .backgroundColor(this.styAccent()).borderRadius(this.btnRadius()).height(42).width('100%')
+              .onClick(() => { Haptics.tap(); this.start(); })
+          }
+        }
+
+        if (this.isStd()) {
+          Button(TG('重开')).fontSize(FontSize.sm).backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(36).width('100%')
+            .onClick(() => { Haptics.tap(); this.reset(); })
+        } else {
+          Button(this.restartText()).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).backgroundColor(this.skSurface()).fontColor(this.styAccent())
+            .border({ width: 1.4, color: this.styAccent() }).borderRadius(this.btnRadius()).height(38).width('100%')
+            .onClick(() => { Haptics.tap(); this.reset(); })
+        }
+
+        Text(this.ruleText())
+          .fontSize(FontSize.xxs).fontColor(this.isStd() ? this.theme.inkSoft : this.skSoft()).textAlign(TextAlign.Center).maxLines(this.isStd() ? 3 : 6)
+
+        // 风格包入口（随时可换；仅展示层，不重置地鼠/倒计时/命中与日志）
+        Row({ space: 4 }) {
+          Text(BaghStyle.pickerTitle() + ' · ' + BaghStyle.packName(this.pack()) + ' ▾')
+            .fontSize(FontSize.xxs).fontColor(this.isStd() ? this.theme.inkSoft : this.skSoft()).maxLines(2).textAlign(TextAlign.Center)
+        }
+        .padding({ left: 10, right: 10, top: 4, bottom: 4 }).margin({ top: 2 })
+        .backgroundColor(this.isStd() ? this.theme.surfaceAlt : this.skPanel()).borderRadius(12)
+        .onClick(() => { this.pickerOpen = true; })
+        }
+        .width('100%')
+        .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: 12 })
+        .alignItems(HorizontalAlign.Center)
       }
       .width('100%')
+      .height('100%')
+      .scrollBar(BarState.Off)
+      .edgeEffect(EdgeEffect.Spring)
 
-      if (this.phase === 0) {
-        Button(TG('开始游戏')).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
-          .backgroundColor(Palette.violet).height(46).width('100%')
-          .onClick(() => { Haptics.tap(); this.start(); })
+      if (this.pickerOpen) {
+        Column() {
+          Column({ space: 6 }) {
+            Row({ space: 6 }) {
+              Text(BaghStyle.pickerTitle()).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(this.skInk()).layoutWeight(1)
+              Button('✕').fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.skPanel()).width(32).height(32).padding(0).borderRadius(16)
+                .onClick(() => { this.pickerOpen = false; })
+            }
+            .width('100%').alignItems(VerticalAlign.Center)
+            Text(BaghStyle.pickerDesc()).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(4).width('100%')
+            Scroll() {
+              Column({ space: 6 }) {
+                ForEach(WhacStyle.IDS, (pid: string) => {
+                  Row({ space: 8 }) {
+                    if (pid === 'standard') {
+                      Text('🐹').fontSize(22).width(32).height(32).lineHeight(32).textAlign(TextAlign.Center)
+                    } else {
+                      Image(this.badgeOf(pid)).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
+                    }
+                    Column({ space: 2 }) {
+                      Text(BaghStyle.packName(pid)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(2).width('100%')
+                      Text(WhacStyle.packDesc(pid)).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(3).width('100%')
+                    }
+                    .layoutWeight(1).alignItems(HorizontalAlign.Start)
+                    Text(this.pack() === pid ? '✓' : '').fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(this.accentFor(pid)).width(20).textAlign(TextAlign.End)
+                  }
+                  .width('100%').padding({ left: 9, right: 9, top: 6, bottom: 6 }).borderRadius(11)
+                  .backgroundColor(this.pack() === pid ? this.skPanel() : this.skSurface())
+                  .border({ width: 1, color: this.pack() === pid ? this.accentFor(pid) : Skin.def().line })
+                  .onClick(() => { this.chooseStyle(pid); })
+                }, (pid: string) => pid)
+              }
+              .width('100%')
+            }
+            .width('100%')
+            .constraintSize({ maxHeight: 360 })
+            .scrollBar(BarState.Off)
+            .edgeEffect(EdgeEffect.Spring)
+          }
+          .width('90%').constraintSize({ maxWidth: 380 }).padding(12)
+          .backgroundColor(this.skSurface()).borderRadius(18).border({ width: 1, color: Skin.def().line })
+        }
+        .width('100%').height('100%').justifyContent(FlexAlign.Center).alignItems(HorizontalAlign.Center)
+        .backgroundColor('#99000000')
+        .onClick(() => { this.pickerOpen = false; })
       }
-
-      Button(TG('重开')).fontSize(FontSize.sm).backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(36).width('100%')
-        .onClick(() => { Haptics.tap(); this.reset(); })
-
-      Text(TG('规则：30 秒内点中冒头的地鼠得分，点空不扣分；达到目标分（简单 8 / 普通 12 / 困难 16）即通关。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(3)
     }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
-    .alignItems(HorizontalAlign.Center)
+    .height('100%')
+    .alignContent(Alignment.Top)
   }
 
   private rows(): number[] { return [0, 1, 2]; }
