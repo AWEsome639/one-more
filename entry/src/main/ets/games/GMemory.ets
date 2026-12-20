@@ -714,7 +714,7 @@ export struct GMemory {
                     }
                     Column({ space: 2 }) {
                       Text(BaghStyle.packName(pid)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(2).width('100%')
-    Text(MemoryStyle.packDesc(pid)).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(4).width('100%')
+    Text(MemoryStyle.packDesc(pid)).fontSize(FontSize.xxs).fontColor(this.skSoft()).width('100%')
                     }
                     .layoutWeight(1).alignItems(HorizontalAlign.Start)
                     Text(this.pack() === pid ? '✓' : '').fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(this.accentFor(pid)).width(20).textAlign(TextAlign.End)
