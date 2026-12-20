@@ -9,6 +9,7 @@
  *   · #438 虎羊棋 10 套：standard / brat / nonsense / chibi / chuuni / jianghu / cyber / maid / buzz / bulletin（RC538–RC541）。
  *   · #415 打地鼠（whac）10 套：standard / brat / nonsense / chibi / bulletin（RC542首批5套）+ chuuni / jianghu / cyber / maid / buzz（RC543补齐，WhacStyle.ets）。
  *   · 第三款 RC544：记忆翻牌（memory）首批 5 套：standard / brat / nonsense / chibi / bulletin（MemoryStyle.ets）；RC546 新增第 6 套 steel「实干工业·滚木钢铁厂」原创工业劳动竞赛风（全18语）。
+ *   · RC547 新增第 7 套 anime「心跳学园·翻牌物语」原创二次元青春轻小说风（全18语，文案/徽章创意经豆包CLI起草后人工审校重绘）。
  *   · 其余游戏 ids() 仍仅返回 ['standard']。
  *   · 其他游戏 ids() 仍仅返回 ['standard']（默认标准，不受影响）。
  */
@@ -26,7 +27,7 @@ export class GameStyle {
       return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz'];
     }
     if (gameId === 'memory') {
-      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel'];
+      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime'];
     }
     return ['standard'];
   }

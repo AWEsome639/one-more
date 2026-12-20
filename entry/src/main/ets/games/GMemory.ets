@@ -399,6 +399,7 @@ export struct GMemory {
   private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
   private skPanel(): string {
     if (this.pack() === 'steel') { return this.cardsDark() ? '#1B2630' : '#FFF6E3'; }
+    if (this.pack() === 'anime') { return this.cardsDark() ? '#162B42' : '#FFF1F8'; }
     return Skin.altBg(this.theme.surfaceAlt);
   }
   private cardsDark(): boolean { return Skin.isDarkBg(this.skSurface()); }
@@ -408,6 +409,7 @@ export struct GMemory {
     if (p === 'chibi') { return this.cardsDark() ? '#5EEAD4' : '#0F766E'; }
     if (p === 'bulletin') { return this.cardsDark() ? '#FDA4AF' : '#9F1239'; }
     if (p === 'steel') { return this.cardsDark() ? '#FF9E7A' : '#B42318'; }
+    if (p === 'anime') { return this.cardsDark() ? '#FFE066' : '#0A66C2'; }
     return this.cardsDark() ? '#C4B5FD' : '#6D28D9';
   }
   private styAccent(): string { return this.accentFor(this.pack()); }
@@ -419,6 +421,7 @@ export struct GMemory {
     if (p === 'chibi') { return '#053B37'; }
     if (p === 'bulletin') { return '#3B0713'; }
     if (p === 'steel') { return '#2B0B06'; }
+    if (p === 'anime') { return '#2A2238'; }
     return '#1E1B4B';
   }
   private badgeOf(pid: string): Resource {
@@ -427,6 +430,7 @@ export struct GMemory {
     if (pid === 'chibi') { return $r('app.media.sbagh_chibi'); }
     if (pid === 'bulletin') { return $r('app.media.sbagh_bulletin'); }
     if (pid === 'steel') { return $r('app.media.sbagh_steel'); }
+    if (pid === 'anime') { return $r('app.media.sbagh_anime'); }
     return $r('app.media.sbagh_standard');
   }
   private titleText(): string { return MemoryStyle.tpl(this.pack(), 'title'); }
@@ -446,11 +450,11 @@ export struct GMemory {
   private tagItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense'; }
   private msgItalic(): boolean { return this.pack() === 'nonsense'; }
   private msgSize(): number { return this.pack() === 'nonsense' ? FontSize.xs : FontSize.sm; }
-  private titleSpacing(): number { const p: string = this.pack(); return p === 'steel' ? 1.2 : (p === 'bulletin' ? 1.0 : (p === 'nonsense' ? 0.8 : 0.4)); }
-  private pillRadius(): number { const p: string = this.pack(); return p === 'steel' ? 2 : (p === 'brat' ? 14 : (p === 'nonsense' ? 3 : (p === 'chibi' ? 22 : (p === 'bulletin' ? 4 : 12)))); }
-  private pillBorderW(): number { const p: string = this.pack(); return p === 'steel' ? 1.8 : (p === 'brat' ? 1.6 : (p === 'chibi' ? 1.5 : 1.4)); }
-  private btnRadius(): number { const p: string = this.pack(); return p === 'steel' ? 2 : (p === 'brat' ? 14 : (p === 'nonsense' ? 4 : (p === 'chibi' ? 22 : (p === 'bulletin' ? 4 : 12)))); }
-  private cardRadius(): number { const p: string = this.pack(); return p === 'steel' ? 2 : (p === 'brat' ? 14 : (p === 'nonsense' ? 4 : (p === 'chibi' ? 24 : (p === 'bulletin' ? 4 : 12)))); }
+  private titleSpacing(): number { const p: string = this.pack(); return p === 'steel' ? 1.2 : (p === 'bulletin' ? 1.0 : (p === 'nonsense' ? 0.8 : (p === 'anime' ? 0.6 : 0.4))); }
+  private pillRadius(): number { const p: string = this.pack(); return p === 'steel' ? 2 : (p === 'anime' ? 16 : (p === 'brat' ? 14 : (p === 'nonsense' ? 3 : (p === 'chibi' ? 22 : (p === 'bulletin' ? 4 : 12))))); }
+  private pillBorderW(): number { const p: string = this.pack(); return p === 'steel' ? 1.8 : (p === 'brat' ? 1.6 : (p === 'chibi' || p === 'anime' ? 1.5 : 1.4)); }
+  private btnRadius(): number { const p: string = this.pack(); return p === 'steel' ? 2 : (p === 'anime' ? 16 : (p === 'brat' ? 14 : (p === 'nonsense' ? 4 : (p === 'chibi' ? 22 : (p === 'bulletin' ? 4 : 12))))); }
+  private cardRadius(): number { const p: string = this.pack(); return p === 'steel' ? 2 : (p === 'anime' ? 18 : (p === 'brat' ? 14 : (p === 'nonsense' ? 4 : (p === 'chibi' ? 24 : (p === 'bulletin' ? 4 : 12))))); }
   private cardBack(): string {
     const p: string = this.pack();
     if (this.cardsDark()) {
@@ -459,6 +463,7 @@ export struct GMemory {
       if (p === 'chibi') { return '#0F2E2B'; }
     if (p === 'bulletin') { return '#3B0713'; }
     if (p === 'steel') { return '#1B2630'; }
+    if (p === 'anime') { return '#1A2D4A'; }
     return this.skPanel();
     }
     if (p === 'brat') { return '#FCE7F3'; }
@@ -466,6 +471,7 @@ export struct GMemory {
     if (p === 'chibi') { return '#E6FFFA'; }
     if (p === 'bulletin') { return '#FFF1F2'; }
     if (p === 'steel') { return '#EFE3C8'; }
+    if (p === 'anime') { return '#FFDFED'; }
     return this.skPanel();
   }
   private cardMatched(): string {
@@ -476,6 +482,7 @@ export struct GMemory {
       if (p === 'chibi') { return '#134E4A'; }
     if (p === 'bulletin') { return '#5B0D1E'; }
     if (p === 'steel') { return '#2C3B33'; }
+    if (p === 'anime') { return '#3B2A4F'; }
     return this.skPanel();
     }
     if (p === 'brat') { return '#FBCFE8'; }
@@ -483,6 +490,7 @@ export struct GMemory {
     if (p === 'chibi') { return '#CCFBF1'; }
     if (p === 'bulletin') { return '#FFE4E6'; }
     if (p === 'steel') { return '#D9E2CC'; }
+    if (p === 'anime') { return '#FFF1B8'; }
     return this.skPanel();
   }
   private chooseStyle(pid: string): void {

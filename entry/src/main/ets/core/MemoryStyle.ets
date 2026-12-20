@@ -7,6 +7,7 @@
  * 合规：brat 仅 PG-13 俏皮嘴硬（针对记性/翻牌成绩，不下流、不辱骂真人）；chibi 全年龄温柔；
  * nonsense 仅废话绕圈；bulletin 为 RC545 起的滚木政府原创架空通告宇宙，一本正经的架空公文腔，只指涉虚构滚木政府，不碰真实机构。
  * steel 为 RC546 原创虚构「滚木钢铁厂」劳动竞赛/车间生产报表风：实而不华、砖红钢灰旧纸、粗黑大字硬方角，不指涉任何真实国家/人物/机构或真实徽记。
+ * anime 为 RC547 原创二次元「心跳学园·翻牌物语」青春轻小说校园日常风：天蓝/樱粉/柠檬黄、明亮微甜内心独白（文案与徽章创意先由豆包CLI起草，经人工校订/重绘）；不引用任何真实动漫IP角色或作品。
  */
 import { TG } from './GameI18n';
 
@@ -85,6 +86,21 @@ const STEEL: Record<string, string> = {
   "msg_rule": "车间守则：每次翻两张，图案一致即合格留台，不一致约700毫秒后退回；不限时，全部 {0} 组配对即完成生产任务。翻牌次数越少，工时越省，越能评先进！",
 };
 
+const ANIME: Record<string, string> = {
+  "title": "翻牌吧！心跳只保质七百毫秒",
+  "tagline": "翻错也没关系，反正心跳会先替我认输。",
+  "pill_try": "已经翻开 {0} 次啦",
+  "pill_pair": "对上眼啦 {0}/{1} 对",
+  "pill_left": "还有 {0} 对在躲猫猫",
+  "msg_idle": "课桌上藏着 {0} 对卡片……每次翻两张：一样就留下，不一样的约七百毫秒后翻回去。全部配对即通关！——喂，别发呆啦，要开始了喔。",
+  "msg_first": "第一张……翻开了。指尖有点凉，心跳却先一步漏了拍。",
+  "msg_mismatch": "诶？这两张不匹配呢……约七百毫秒后它们会自己翻回去，趁现在记住位置吧！",
+  "msg_go": "继续吧，勇气这种东西，翻着翻着就有了。",
+  "msg_win": "全都配对成功！你翻了 {0} 次，牵起了 {1} 对心跳——这局，心动满贯！",
+  "btn_restart": "再来一局（心跳重开）",
+  "msg_rule": "翻牌守则：共 {0} 对卡片。每次翻两张，不一样的约七百毫秒后自动翻回；不限时，全部配对即通关，翻牌次数越少评价越高。",
+};
+
 export class MemoryStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
@@ -92,7 +108,8 @@ export class MemoryStyle {
   static readonly CHIBI: string = 'chibi';
   static readonly BULLETIN: string = 'bulletin';
   static readonly STEEL: string = 'steel';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel'];
+  static readonly ANIME: string = 'anime';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -100,6 +117,7 @@ export class MemoryStyle {
     if (pack === 'chibi') { return CHIBI; }
     if (pack === 'bulletin') { return BULLETIN; }
     if (pack === 'steel') { return STEEL; }
+    if (pack === 'anime') { return ANIME; }
     return {};
   }
 
@@ -126,6 +144,7 @@ export class MemoryStyle {
     if (pack === "chibi") { return TG("全年龄｜软乎乎的小牌牌找朋友，温柔鼓励的治愈系翻牌记忆"); }
     if (pack === "bulletin") { return TG("滚木政府·红头通报：一本正经用通报腔播报翻牌配对，翻张牌都得留个痕"); }
     if (pack === "steel") { return TG("实而不华｜滚木钢铁厂劳动竞赛风：灰钢、砖红与旧报表纸，粗黑大字、硬朗方角、大指标，把翻牌当生产任务，超额完成！"); }
+    if (pack === "anime") { return TG("天蓝、樱粉与柠檬黄的校园轻小说风：翻开卡片，把每一次小鹿乱撞的心动都配对起来。"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }
