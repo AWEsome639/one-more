@@ -12,6 +12,7 @@
  * abyss 为 RC549 原创喜剧式中二病暗黑幻想风「中二病·羁绊解放」：星渊契约咏唱、鎏金/深紫黑封印卡、绯红配对；豆包CLI起草中文文案并直出原创纹章徽章，经拾海审校核验采用；不引用真实动漫/游戏IP角色或招式。注意：内部id用 abyss，避免与虎羊棋/打地鼠既有 chuuni 风格冲突。
  * detective 为 RC550 原创全年龄复古侦探档案/轻松悬疑喜剧风「雾港侦探社·翻牌疑案」：墨绿皮面+黄铜+酒红火漆、马尼拉案卷纸、放大镜；原创雾港侦探社，不引用真实侦探作品角色/机构。豆包CLI起草中文文案并直出成品徽章，经拾海审校核验采用。
  * bauhaus 为 RC551 原创包豪斯极简/现代主义几何设计风「包豪斯极简·翻牌构成」：红黄蓝三原色、黑线、奶油白留白、直角网格；全年龄格言式设计师口吻；不引用真实设计师/作品/机构。豆包CLI起草中文文案并直出成品几何徽章，经拾海审校核验采用。
+ * starship 为 RC552 原创深空航行日志/舰桥HUD科幻风「晨星号·翻牌航行日志」：深空靛蓝、冰青遥测轨道、暖橙信号；原创星舰晨星号，不引用真实航天机构/任务或科幻IP。豆包CLI起草中文文案并直出成品星舰轨道徽章，经拾海审校核验采用。
  */
 import { TG } from './GameI18n';
 
@@ -154,7 +155,7 @@ const BAUHAUS: Record<string, string> = {
   "title": "先留白，再翻牌，最后构成",
   "tagline": "红黄蓝三色够用，其余都删掉。四列网格，成对图形，一次干净的构成练习。",
   "pill_try": "已翻牌 {0} 次",
-  "pill_pair": "配对 {0}/{1} 对",
+  "pill_pair": "已配对 {0}/{1} 对",
   "pill_left": "还差 {0} 对",
   "msg_idle": "本局共 {0} 对图形。每次翻两张：图案相同就留下，不同则约 700 毫秒后翻回。全部配对即通关。",
   "msg_first": "第一张已就位，等它的同类。",
@@ -163,6 +164,21 @@ const BAUHAUS: Record<string, string> = {
   "msg_win": "共翻 {0} 次，配齐 {1} 对。构成完成，动作越少越干净。",
   "btn_restart": "重新构成（再来一局）",
   "msg_rule": "共 {0} 对图形：每次翻两张，相同留场，不同约 700 毫秒后翻回；不限时，全部配对即通关，翻牌次数越少评价越高。",
+};
+
+const STARSHIP: Record<string, string> = {
+  "title": "翻牌校准·星路日志",
+  "tagline": "深空靛蓝里的一次校准，翻牌都记进航行日志。",
+  "pill_try": "翻牌读数 {0} 次",
+  "pill_pair": "星标 {0}/{1} 对",
+  "pill_left": "待校准 {0} 对",
+  "msg_idle": "本局共 {0} 对星标：每次翻两张，图案相同留在场，不同约 700 毫秒后翻回，全部配对即通关。",
+  "msg_first": "第一张信号已记录，请翻开与它配对的那一张。",
+  "msg_mismatch": "两组信号不匹配，约 700 毫秒后自动翻回。",
+  "msg_go": "继续翻牌，星图正在一点点成形。",
+  "msg_win": "航线校验完成：{0} 次翻牌，{1} 对星标全部点亮。",
+  "btn_restart": "再来一局（重绘航线）",
+  "msg_rule": "本局 {0} 对星标：每次翻两张，相同留场，不同约 700 毫秒翻回；不限时，全部配对通关，翻牌越少评价越高。",
 };
 
 export class MemoryStyle {
@@ -177,7 +193,8 @@ export class MemoryStyle {
   static readonly ABYSS: string = 'abyss';
   static readonly DETECTIVE: string = 'detective';
   static readonly BAUHAUS: string = 'bauhaus';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus'];
+  static readonly STARSHIP: string = 'starship';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -190,6 +207,7 @@ export class MemoryStyle {
     if (pack === 'abyss') { return ABYSS; }
     if (pack === 'detective') { return DETECTIVE; }
     if (pack === 'bauhaus') { return BAUHAUS; }
+    if (pack === 'starship') { return STARSHIP; }
     return {};
   }
 
@@ -221,6 +239,7 @@ export class MemoryStyle {
     if (pack === "abyss") { return TG("中二病·星渊契约的暗黑幻想喜剧风：自称契约者的少年少女把翻牌当作解除封印的仪式，浮夸热血又轻松搞笑。"); }
     if (pack === "detective") { return TG("复古侦探档案风：泛黄案卷纸、墨绿黄铜与酒红火漆。原创架空雾港侦探社的轻松悬疑喜剧，全年龄。"); }
     if (pack === "bauhaus") { return TG("红黄蓝三原色、墨黑直线、奶油白留白，少即是多的几何构成；翻牌即一次构成练习，全年龄皆宜。"); }
+    if (pack === "starship") { return TG("深空航行日志风的记忆翻牌：在原创星舰晨星号的星图上校准信号、配对星标，全年龄原创科幻小品。"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }
