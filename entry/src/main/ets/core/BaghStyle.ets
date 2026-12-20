@@ -410,6 +410,7 @@ export class BaghStyle {
     if (pack === 'starship') { return TG('晨星号·翻牌航行日志'); }
     if (pack === 'fairytale') { return TG('星月手账·童话翻牌'); }
     if (pack === 'steampunk') { return TG('发条云雀·对齿手记'); }
+    if (pack === 'origami') { return TG('折纸风铃·四季手帖'); }
     return TG('标准');
   }
 
