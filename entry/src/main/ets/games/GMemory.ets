@@ -410,6 +410,7 @@ export struct GMemory {
     if (this.pack() === 'origami') { return this.cardsDark() ? '#172A46' : '#FBF1DB'; }
     if (this.pack() === 'inkwash') { return this.cardsDark() ? '#1C2323' : '#F5EEDD'; }
     if (this.pack() === 'diner') { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; }
+    if (this.pack() === 'jungle') { return this.cardsDark() ? '#13271F' : '#F8F3D4'; }
     return Skin.altBg(this.theme.surfaceAlt);
   }
   private cardsDark(): boolean { return Skin.isDarkBg(this.skSurface()); }
@@ -430,6 +431,7 @@ export struct GMemory {
     if (p === 'origami') { return this.cardsDark() ? '#FF8A75' : '#1F4E79'; }
     if (p === 'inkwash') { return this.cardsDark() ? '#F2EADB' : '#232B2B'; }
     if (p === 'diner') { return this.cardsDark() ? '#FFD166' : '#8A4B2A'; }
+    if (p === 'jungle') { return this.cardsDark() ? '#D9E86B' : '#176B4D'; }
     return this.cardsDark() ? '#C4B5FD' : '#6D28D9';
   }
   private styAccent(): string { return this.accentFor(this.pack()); }
@@ -452,6 +454,7 @@ export struct GMemory {
     if (p === 'origami') { return '#14213D'; }
     if (p === 'inkwash') { return '#1A1E1E'; }
     if (p === 'diner') { return '#2B1B12'; }
+    if (p === 'jungle') { return '#142B1E'; }
     return '#1E1B4B';
   }
   private badgeOf(pid: string): Resource {
@@ -471,6 +474,7 @@ export struct GMemory {
     if (pid === 'origami') { return $r('app.media.sbagh_origami'); }
     if (pid === 'inkwash') { return $r('app.media.sbagh_inkwash'); }
     if (pid === 'diner') { return $r('app.media.sbagh_diner'); }
+    if (pid === 'jungle') { return $r('app.media.sbagh_jungle'); }
     return $r('app.media.sbagh_standard');
   }
   private titleText(): string { return MemoryStyle.tpl(this.pack(), 'title'); }
@@ -485,18 +489,18 @@ export struct GMemory {
     if (this.tries === 0) { return MemoryStyle.line(p, 'msg_idle', this.pairCount); }
     return MemoryStyle.tpl(p, 'msg_go');
   }
-  private titleSize(): number { const p: string = this.pack(); if (p === 'brat' || p === 'chibi' || p === 'steel' || p === 'pixel' || p === 'abyss' || p === 'detective' || p === 'bauhaus' || p === 'starship' || p === 'fairytale' || p === 'steampunk' || p === 'origami' || p === 'inkwash' || p === 'diner') { return FontSize.lg; } return FontSize.md; }
+  private titleSize(): number { const p: string = this.pack(); if (p === 'brat' || p === 'chibi' || p === 'steel' || p === 'pixel' || p === 'abyss' || p === 'detective' || p === 'bauhaus' || p === 'starship' || p === 'fairytale' || p === 'steampunk' || p === 'origami' || p === 'inkwash' || p === 'diner' || p === 'jungle') { return FontSize.lg; } return FontSize.md; }
   private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'abyss'; }
   private tagItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'abyss'; }
   private msgItalic(): boolean { return this.pack() === 'nonsense'; }
   private msgSize(): number { return this.pack() === 'nonsense' ? FontSize.xs : FontSize.sm; }
-  private titleSpacing(): number { const p: string = this.pack(); if (p === 'detective' || p === 'starship') { return 1.6; } if (p === 'bauhaus') { return 1.4; } if (p === 'inkwash') { return 1.3; } if (p === 'steel') { return 1.2; } if (p === 'pixel' || p === 'bulletin' || p === 'steampunk') { return 1.0; } if (p === 'abyss') { return 0.9; } if (p === 'nonsense' || p === 'fairytale' || p === 'origami' || p === 'diner') { return 0.8; } if (p === 'anime') { return 0.6; } return 0.4; }
-  private pillRadius(): number { const p: string = this.pack(); if (p === 'pixel' || p === 'bauhaus') { return 0; } if (p === 'steel') { return 2; } if (p === 'detective') { return 4; } if (p === 'abyss' || p === 'origami') { return 6; } if (p === 'steampunk') { return 8; } if (p === 'starship') { return 10; } if (p === 'anime') { return 16; } if (p === 'brat') { return 14; } if (p === 'nonsense') { return 3; } if (p === 'chibi') { return 22; } if (p === 'bulletin') { return 4; } if (p === 'fairytale') { return 20; } if (p === 'diner') { return 18; } if (p === 'inkwash') { return 12; } return 12; }
-  private pillBorderW(): number { const p: string = this.pack(); if (p === 'steampunk') { return 2.2; } if (p === 'pixel' || p === 'abyss' || p === 'bauhaus' || p === 'diner') { return 2.0; } if (p === 'steel' || p === 'detective' || p === 'fairytale' || p === 'origami') { return 1.8; } if (p === 'brat' || p === 'starship' || p === 'inkwash') { return 1.6; } if (p === 'chibi' || p === 'anime') { return 1.5; } return 1.4; }
-  private btnRadius(): number { const p: string = this.pack(); if (p === 'pixel' || p === 'bauhaus') { return 0; } if (p === 'abyss') { return 26; } if (p === 'steel') { return 2; } if (p === 'detective' || p === 'origami') { return 6; } if (p === 'steampunk') { return 8; } if (p === 'starship' || p === 'inkwash') { return 10; } if (p === 'anime') { return 16; } if (p === 'fairytale') { return 18; } if (p === 'brat' || p === 'diner') { return 14; } if (p === 'nonsense') { return 4; } if (p === 'chibi') { return 22; } if (p === 'bulletin') { return 4; } return 12; }
-  private cardRadius(): number { const p: string = this.pack(); if (p === 'bauhaus') { return 0; } if (p === 'pixel') { return 2; } if (p === 'abyss') { return 10; } if (p === 'steel') { return 2; } if (p === 'detective') { return 6; } if (p === 'starship' || p === 'inkwash') { return 8; } if (p === 'anime') { return 18; } if (p === 'fairytale') { return 16; } if (p === 'steampunk') { return 10; } if (p === 'origami') { return 4; } if (p === 'brat') { return 14; } if (p === 'nonsense') { return 4; } if (p === 'chibi') { return 24; } if (p === 'bulletin') { return 4; } if (p === 'diner') { return 12; } return 12; }
-  private cardBorder(): string { const p: string = this.pack(); if (p === 'abyss') { return this.cardsDark() ? '#FBBF24' : '#B8860B'; } if (p === 'detective') { return this.cardsDark() ? '#EDBE63' : '#C89B3C'; } if (p === 'bauhaus') { return '#F4EFE6'; } if (p === 'starship') { return '#5CE1E6'; } if (p === 'fairytale') { return '#FFF0C2'; } if (p === 'steampunk') { return '#FFE3A8'; } if (p === 'origami') { return '#FFF3D6'; } if (p === 'inkwash') { return '#F2E8D5'; } if (p === 'diner') { return '#FFF6DA'; } return this.styAccent(); }
-  private cardMark(): string { const p: string = this.pack(); if (p === 'abyss') { return '#FFD857'; } if (p === 'detective') { return '#FFE08A'; } if (p === 'bauhaus') { return this.cardsDark() ? '#FFF3D1' : '#FFE066'; } if (p === 'starship') { return this.cardsDark() ? '#5CE1E6' : '#FFB45C'; } if (p === 'fairytale') { return this.cardsDark() ? '#FFD166' : '#FFDA7A'; } if (p === 'steampunk') { return this.cardsDark() ? '#FFC978' : '#FFE08F'; } if (p === 'origami') { return this.cardsDark() ? '#FFE08A' : '#FFF3D6'; } if (p === 'inkwash') { return '#F5EEDD'; } if (p === 'diner') { return this.cardsDark() ? '#FFE08A' : '#FFF6DA'; } return this.styAccent(); }
+  private titleSpacing(): number { const p: string = this.pack(); if (p === 'detective' || p === 'starship') { return 1.6; } if (p === 'bauhaus') { return 1.4; } if (p === 'inkwash') { return 1.3; } if (p === 'steel') { return 1.2; } if (p === 'pixel' || p === 'bulletin' || p === 'steampunk') { return 1.0; } if (p === 'abyss') { return 0.9; } if (p === 'nonsense' || p === 'fairytale' || p === 'origami' || p === 'diner' || p === 'jungle') { return 0.8; } if (p === 'anime') { return 0.6; } return 0.4; }
+  private pillRadius(): number { const p: string = this.pack(); if (p === 'pixel' || p === 'bauhaus') { return 0; } if (p === 'steel') { return 2; } if (p === 'detective') { return 4; } if (p === 'abyss' || p === 'origami') { return 6; } if (p === 'steampunk') { return 8; } if (p === 'starship') { return 10; } if (p === 'anime') { return 16; } if (p === 'brat') { return 14; } if (p === 'nonsense') { return 3; } if (p === 'chibi') { return 22; } if (p === 'bulletin') { return 4; } if (p === 'fairytale') { return 20; } if (p === 'diner') { return 18; } if (p === 'inkwash') { return 12; } if (p === 'jungle') { return 20; } return 12; }
+  private pillBorderW(): number { const p: string = this.pack(); if (p === 'steampunk') { return 2.2; } if (p === 'pixel' || p === 'abyss' || p === 'bauhaus' || p === 'diner' || p === 'jungle') { return 2.0; } if (p === 'steel' || p === 'detective' || p === 'fairytale' || p === 'origami') { return 1.8; } if (p === 'brat' || p === 'starship' || p === 'inkwash') { return 1.6; } if (p === 'chibi' || p === 'anime') { return 1.5; } return 1.4; }
+  private btnRadius(): number { const p: string = this.pack(); if (p === 'pixel' || p === 'bauhaus') { return 0; } if (p === 'abyss') { return 26; } if (p === 'steel') { return 2; } if (p === 'detective' || p === 'origami') { return 6; } if (p === 'steampunk') { return 8; } if (p === 'starship' || p === 'inkwash') { return 10; } if (p === 'anime') { return 16; } if (p === 'fairytale') { return 18; } if (p === 'brat' || p === 'diner') { return 14; } if (p === 'nonsense') { return 4; } if (p === 'chibi') { return 22; } if (p === 'bulletin') { return 4; } if (p === 'jungle') { return 20; } return 12; }
+  private cardRadius(): number { const p: string = this.pack(); if (p === 'bauhaus') { return 0; } if (p === 'pixel') { return 2; } if (p === 'abyss') { return 10; } if (p === 'steel') { return 2; } if (p === 'detective') { return 6; } if (p === 'starship' || p === 'inkwash') { return 8; } if (p === 'anime') { return 18; } if (p === 'fairytale') { return 16; } if (p === 'steampunk') { return 10; } if (p === 'origami') { return 4; } if (p === 'brat') { return 14; } if (p === 'nonsense') { return 4; } if (p === 'chibi') { return 24; } if (p === 'bulletin') { return 4; } if (p === 'diner') { return 12; } if (p === 'jungle') { return 20; } return 12; }
+  private cardBorder(): string { const p: string = this.pack(); if (p === 'abyss') { return this.cardsDark() ? '#FBBF24' : '#B8860B'; } if (p === 'detective') { return this.cardsDark() ? '#EDBE63' : '#C89B3C'; } if (p === 'bauhaus') { return '#F4EFE6'; } if (p === 'starship') { return '#5CE1E6'; } if (p === 'fairytale') { return '#FFF0C2'; } if (p === 'steampunk') { return '#FFE3A8'; } if (p === 'origami') { return '#FFF3D6'; } if (p === 'inkwash') { return '#F2E8D5'; } if (p === 'diner') { return '#FFF6DA'; } if (p === 'jungle') { return '#FFF3C4'; } return this.styAccent(); }
+  private cardMark(): string { const p: string = this.pack(); if (p === 'abyss') { return '#FFD857'; } if (p === 'detective') { return '#FFE08A'; } if (p === 'bauhaus') { return this.cardsDark() ? '#FFF3D1' : '#FFE066'; } if (p === 'starship') { return this.cardsDark() ? '#5CE1E6' : '#FFB45C'; } if (p === 'fairytale') { return this.cardsDark() ? '#FFD166' : '#FFDA7A'; } if (p === 'steampunk') { return this.cardsDark() ? '#FFC978' : '#FFE08F'; } if (p === 'origami') { return this.cardsDark() ? '#FFE08A' : '#FFF3D6'; } if (p === 'inkwash') { return '#F5EEDD'; } if (p === 'diner') { return this.cardsDark() ? '#FFE08A' : '#FFF6DA'; } if (p === 'jungle') { return '#FFF3C4'; } return this.styAccent(); }
   private cardBack(): string {
     const p: string = this.pack();
     if (this.cardsDark()) {
@@ -516,6 +520,7 @@ export struct GMemory {
     if (p === 'origami') { return '#2F5D50'; }
     if (p === 'inkwash') { return '#2A3030'; }
     if (p === 'diner') { return '#1B5E55'; }
+    if (p === 'jungle') { return '#B64F1B'; }
     return this.skPanel();
     }
     if (p === 'brat') { return '#FCE7F3'; }
@@ -534,6 +539,7 @@ export struct GMemory {
     if (p === 'origami') { return '#C43B2F'; }
     if (p === 'inkwash') { return '#202625'; }
     if (p === 'diner') { return '#1E7A6C'; }
+    if (p === 'jungle') { return '#AE4817'; }
     return this.skPanel();
   }
   private cardMatched(): string {
@@ -555,6 +561,7 @@ export struct GMemory {
     if (p === 'origami') { return '#B94537'; }
     if (p === 'inkwash') { return '#B83A2E'; }
     if (p === 'diner') { return '#B23B30'; }
+    if (p === 'jungle') { return '#B23A52'; }
     return this.skPanel();
     }
     if (p === 'brat') { return '#FBCFE8'; }
@@ -573,6 +580,7 @@ export struct GMemory {
     if (p === 'origami') { return '#1F4E79'; }
     if (p === 'inkwash') { return '#B83A2E'; }
     if (p === 'diner') { return '#B63E33'; }
+    if (p === 'jungle') { return '#B8324C'; }
     return this.skPanel();
   }
   private chooseStyle(pid: string): void {

@@ -413,6 +413,7 @@ export class BaghStyle {
     if (pack === 'origami') { return TG('折纸风铃·四季手帖'); }
     if (pack === 'inkwash') { return TG('水墨留白·翻牌小帖'); }
     if (pack === 'diner') { return TG('茶餐厅·伙记手记'); }
+    if (pack === 'jungle') { return TG('雨林手记·绿野寻踪'); }
     return TG('标准');
   }
 

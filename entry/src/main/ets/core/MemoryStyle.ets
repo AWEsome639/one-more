@@ -18,6 +18,7 @@
  * origami 为 RC555 原创全年龄和纸折纸手帖/玻璃风铃治愈手作风「折纸风铃·四季手帖」：和纸米白、朱红、藏青、若草、藤紫、蜜柑；千纸鹤、玻璃风铃短册、樱瓣星芒；不引用真实神社寺庙/宗教仪轨/和风IP。豆包CLI起草中文文案并直出成品朱红纸鹤风铃徽章，经拾海审校核验采用。
  * inkwash 为 RC556 原创全年龄水墨小品/宣纸留白朱砂印风格「水墨留白·翻牌小帖」：墨黑、米白宣纸、一点朱砂印，墨鱼/山影/半月等留白墨趣；不引用真实画家书法家/名作/宗教场所或IP。豆包CLI起草中文文案并直出成品圆形宣纸墨鱼朱砂印徽章，经拾海审校核验采用。
  * diner 为 RC557 原创全年龄复古街坊茶餐厅/伙记快嘴热心烟火气风「茶餐厅·伙记手记」：淡奶黄、烘烤奶茶棕、怀旧瓷砖青绿、茄汁红，热奶茶/菠萝油/蛋挞等；不引用真实茶餐厅餐饮品牌/商标/人物或IP，不涉赌博烟酒黑帮。豆包CLI起草中文文案（拾海适度通用化口语）并直出/重绘满幅成品热奶茶菠萝油珐琅招牌徽章，经拾海审校核验采用。
+ * jungle 为 RC559 原创全年龄热带雨林自然观察/探险手记风「雨林手记·绿野寻踪」：深雨林绿、万寿菊橙、香蕉叶青柠、奶黄、扶桑莓红；巨嘴鸟/红眼树蛙/大蓝闪蝶/龟背竹/指南针等；不引用真实族群/保护区/探险家/品牌/影视IP，不涉盗猎或刻板描绘。豆包CLI起草精简中文（拾海审校明确不匹配/统一括号等）并直出满幅成品巨嘴鸟雨林珐琅徽章，经拾海审校核验采用。
  */
 import { TG } from './GameI18n';
 
@@ -261,6 +262,21 @@ const DINER: Record<string, string> = {
   "msg_rule": "本桌共 {0} 份菜：每次翻两张，图案相同留场上桌，不同约 700 毫秒后翻回；不限时，全部配对通关，翻牌越少评价越高。",
 };
 
+const JUNGLE: Record<string, string> = {
+  "title": "蕨叶一掀，冒出新朋友",
+  "tagline": "窸窣——叶底有客到！",
+  "pill_try": "已翻 {0} 次",
+  "pill_pair": "已成对 {0}/{1}",
+  "pill_left": "还剩 {0} 对",
+  "msg_idle": "雨林里有 {0} 对伪装大师。每次翻两张：图案一样就留下，不同约 700 毫秒后缩回叶底；全部配对即通关。",
+  "msg_first": "第一位伪装大师，记下了！",
+  "msg_mismatch": "噗，这两张不匹配——约 700 毫秒后缩回叶底。",
+  "msg_go": "继续拨蕨叶，下一位！",
+  "msg_win": "哇哦！{1} 对全认出来了，只用 {0} 次翻牌，手记记满啦！",
+  "btn_restart": "再来一局（进林子）",
+  "msg_rule": "本手记藏 {0} 对伪装大师：每次翻两张，相同留场，不同约 700 毫秒翻回；不限时，全配对通关，翻牌越少评价越高。",
+};
+
 export class MemoryStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
@@ -279,7 +295,8 @@ export class MemoryStyle {
   static readonly ORIGAMI: string = 'origami';
   static readonly INKWASH: string = 'inkwash';
   static readonly DINER: string = 'diner';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner'];
+  static readonly JUNGLE: string = 'jungle';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner', 'jungle'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -298,6 +315,7 @@ export class MemoryStyle {
     if (pack === 'origami') { return ORIGAMI; }
     if (pack === 'inkwash') { return INKWASH; }
     if (pack === 'diner') { return DINER; }
+    if (pack === 'jungle') { return JUNGLE; }
     return {};
   }
 
@@ -335,6 +353,7 @@ export class MemoryStyle {
     if (pack === "origami") { return TG("和纸米白工作台上的折纸手帖：朱红藏青若草藤紫蜜柑折出千纸鹤与风铃，全年龄原创治愈小物。"); }
     if (pack === "inkwash") { return TG("原创全年龄水墨小品：宣纸留白为底，墨色浓淡与一点朱砂印相映，落笔点墨即成双。"); }
     if (pack === "diner") { return TG("复古街坊茶餐厅手记：奶茶、菠萝油、蛋挞满桌，淡奶黄配烘烤奶茶棕，全年龄原创的温暖烟火气。"); }
+    if (pack === "jungle") { return TG("翻开雨林手记，拨蕨叶寻巨嘴鸟与树蛙；深绿橙青柠撞色，全年龄原创。"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }
