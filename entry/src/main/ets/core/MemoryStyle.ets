@@ -14,6 +14,7 @@
  * bauhaus 为 RC551 原创包豪斯极简/现代主义几何设计风「包豪斯极简·翻牌构成」：红黄蓝三原色、黑线、奶油白留白、直角网格；全年龄格言式设计师口吻；不引用真实设计师/作品/机构。豆包CLI起草中文文案并直出成品几何徽章，经拾海审校核验采用。
  * starship 为 RC552 原创深空航行日志/舰桥HUD科幻风「晨星号·翻牌航行日志」：深空靛蓝、冰青遥测轨道、暖橙信号；原创星舰晨星号，不引用真实航天机构/任务或科幻IP。豆包CLI起草中文文案并直出成品星舰轨道徽章，经拾海审校核验采用。
  * fairytale 为 RC553 原创全年龄星月童话手账/睡前绘本风「星月手账·童话翻牌」：薰衣草紫、奶油白、蜂蜜金、蜜桃粉，圆润水彩蜡笔与星月贴纸；不引用真实童话角色/作家/影视IP。豆包CLI起草中文文案并直出成品手账新月徽章，经拾海审校核验采用。
+ * steampunk 为 RC554 原创全年龄复古发条飞行工坊/机械师手记风「发条云雀·对齿手记」：铜橙黄铜齿轮、孔雀绿铜锈、暖琥珀灯、羊皮纸蓝图；原创发条云雀工坊，不引用真实发明家/公司或蒸汽朋克IP。豆包CLI起草中文文案并直出成品铜齿轮风镜徽章，经拾海审校核验采用。
  */
 import { TG } from './GameI18n';
 
@@ -197,6 +198,21 @@ const FAIRYTALE: Record<string, string> = {
   "msg_rule": "共 {0} 对插图：每次翻两张，相同留场，不同约 700 毫秒后翻回；不限时，全部配对即通关，翻牌越少评价越高。",
 };
 
+const STEAMPUNK: Record<string, string> = {
+  "title": "一对齿，翻两张，嗡嗡响",
+  "tagline": "翻两张牌，替云雀对好每一颗齿",
+  "pill_try": "翻牌 {0} 次·齿轮还热",
+  "pill_pair": "咬合 {0}/{1}·齿已归位",
+  "pill_left": "还剩 {0} 对齿待咬合",
+  "msg_idle": "工坊今晚有 {0} 对齿等着咬合：每次翻两张，图案相同就留在台上，不同约 700 毫秒后自动翻回，全部配对即通关。",
+  "msg_first": "第一张已咬住，再翻一张让它对上。",
+  "msg_mismatch": "这两张齿型不匹配，约 700 毫秒后自动翻回，记住位置就好。",
+  "msg_go": "手稳一点，接着翻，云雀等着起飞。",
+  "msg_win": "咔哒——{0} 次翻牌，{1} 对齿轮全部咬合，云雀嗡嗡起飞！",
+  "btn_restart": "再来一局（上发条）",
+  "msg_rule": "规则：{0} 对齿待咬合。每次翻两张，相同留场，不同约 700 毫秒翻回；不限时，全部配对通关，翻牌越少评价越高。",
+};
+
 export class MemoryStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
@@ -211,7 +227,8 @@ export class MemoryStyle {
   static readonly BAUHAUS: string = 'bauhaus';
   static readonly STARSHIP: string = 'starship';
   static readonly FAIRYTALE: string = 'fairytale';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale'];
+  static readonly STEAMPUNK: string = 'steampunk';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -226,6 +243,7 @@ export class MemoryStyle {
     if (pack === 'bauhaus') { return BAUHAUS; }
     if (pack === 'starship') { return STARSHIP; }
     if (pack === 'fairytale') { return FAIRYTALE; }
+    if (pack === 'steampunk') { return STEAMPUNK; }
     return {};
   }
 
@@ -259,6 +277,7 @@ export class MemoryStyle {
     if (pack === "bauhaus") { return TG("红黄蓝三原色、墨黑直线、奶油白留白，少即是多的几何构成；翻牌即一次构成练习，全年龄皆宜。"); }
     if (pack === "starship") { return TG("深空航行日志风的记忆翻牌：在原创星舰晨星号的星图上校准信号、配对星标，全年龄原创科幻小品。"); }
     if (pack === "fairytale") { return TG("薰衣草紫与蜂蜜金的柔和童话手账，圆润厚涂配蜡笔描边，翻开成对插图，全年龄原创治愈睡前时光。"); }
+    if (pack === "steampunk") { return TG("孔雀绿铜锈配黄铜齿轮与暖琥珀灯的复古发条飞行工坊，全年龄原创手记。"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }
