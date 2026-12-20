@@ -76,10 +76,10 @@ export struct GWhac {
   private curTarget(): number { return this.targetOf(GameDiff.of('whac')); }
   private solvedNow(): boolean { return this.isSolved(this.hits, GameDiff.of('whac')); }
 
-  private skInk(): string { return Skin.inkColor(this.theme.ink); }
-  private skSoft(): string { return Skin.inkSoftColor(this.theme.inkSoft); }
+  private skInk(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } return Skin.inkColor(this.theme.ink); }
+  private skSoft(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } return Skin.inkSoftColor(this.theme.inkSoft); }
   private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
-  private skPanel(): string { return Skin.altBg(this.theme.surfaceAlt); }
+  private skPanel(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#13271F' : '#F8F3D4'; } return Skin.altBg(this.theme.surfaceAlt); }
   private cardsDark(): boolean { return Skin.isDarkBg(this.skSurface()); }
 
   private accentFor(p: string): string {
@@ -92,6 +92,7 @@ export struct GWhac {
     if (p === 'cyber') { return this.cardsDark() ? '#38BDF8' : '#0369A1'; }
     if (p === 'maid') { return this.cardsDark() ? '#A3E635' : '#3F6212'; }
     if (p === 'buzz') { return this.cardsDark() ? '#F0ABFC' : '#A21CAF'; }
+    if (p === 'jungle') { return this.cardsDark() ? '#D9E86B' : '#176B4D'; }
     return this.cardsDark() ? '#C4B5FD' : '#6D28D9';
   }
   private styAccent(): string { return this.accentFor(this.pack()); }
@@ -107,6 +108,7 @@ export struct GWhac {
     if (p === 'cyber') { return '#06263D'; }
     if (p === 'maid') { return '#1A2E05'; }
     if (p === 'buzz') { return '#3B0A3B'; }
+    if (p === 'jungle') { return '#142B1E'; }
     return '#1E1B4B';
   }
   private badgeOf(pid: string): Resource {
@@ -119,6 +121,7 @@ export struct GWhac {
     if (pid === 'cyber') { return $r('app.media.sbagh_cyber'); }
     if (pid === 'maid') { return $r('app.media.sbagh_maid'); }
     if (pid === 'buzz') { return $r('app.media.sbagh_buzz'); }
+    if (pid === 'jungle') { return $r('app.media.sbagh_jungle'); }
     return $r('app.media.sbagh_standard');
   }
   private titleText(): string { return this.isStd() ? TG('打地鼠') : WhacStyle.tpl(this.pack(), 'title'); }
@@ -140,14 +143,14 @@ export struct GWhac {
   }
   private titleSize(): number {
     const p: string = this.pack();
-    if (p === 'brat' || p === 'chibi') { return FontSize.lg; }
+    if (p === 'brat' || p === 'chibi' || p === 'jungle') { return FontSize.lg; }
     return FontSize.md;
   }
   private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'chuuni' || p === 'cyber'; }
   private tagItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'chuuni'; }
   private msgItalic(): boolean { return this.pack() === 'nonsense'; }
   private msgSize(): number { return this.pack() === 'nonsense' ? FontSize.xs : FontSize.sm; }
-  private titleSpacing(): number { const p: string = this.pack(); return p === 'jianghu' ? 1.2 : (p === 'bulletin' ? 1.0 : (p === 'nonsense' || p === 'cyber' ? 0.8 : (p === 'chuuni' || p === 'buzz' ? 0.6 : 0.4))); }
+  private titleSpacing(): number { const p: string = this.pack(); return p === 'jianghu' ? 1.2 : (p === 'bulletin' ? 1.0 : (p === 'nonsense' || p === 'cyber' || p === 'jungle' ? 0.8 : (p === 'chuuni' || p === 'buzz' ? 0.6 : 0.4))); }
   private pillRadius(): number {
     const p: string = this.pack();
     if (p === 'brat') { return 14; }
@@ -159,10 +162,12 @@ export struct GWhac {
     if (p === 'cyber') { return 6; }
     if (p === 'maid') { return 18; }
     if (p === 'buzz') { return 6; }
+    if (p === 'jungle') { return 20; }
     return 12;
   }
   private pillBorderW(): number {
     const p: string = this.pack();
+    if (p === 'jungle') { return 2.0; }
     if (p === 'chuuni') { return 1.8; }
     if (p === 'brat' || p === 'cyber') { return 1.6; }
     if (p === 'chibi' || p === 'buzz') { return 1.5; }
@@ -180,6 +185,7 @@ export struct GWhac {
     if (p === 'cyber') { return 6; }
     if (p === 'maid') { return 18; }
     if (p === 'buzz') { return 6; }
+    if (p === 'jungle') { return 20; }
     return 12;
   }
   private holeRadius(): number {
@@ -193,6 +199,7 @@ export struct GWhac {
     if (p === 'cyber') { return 6; }
     if (p === 'maid') { return 20; }
     if (p === 'buzz') { return 6; }
+    if (p === 'jungle') { return 20; }
     return 12;
   }
   private chooseStyle(pid: string): void {
@@ -475,7 +482,7 @@ export struct GWhac {
             .fontSize(FontSize.xxs).fontColor(this.isStd() ? this.theme.inkSoft : this.skSoft()).maxLines(2).textAlign(TextAlign.Center)
         }
         .padding({ left: 10, right: 10, top: 4, bottom: 4 }).margin({ top: 2 })
-        .backgroundColor(this.isStd() ? this.theme.surfaceAlt : this.skPanel()).borderRadius(12)
+        .backgroundColor(this.isStd() ? this.theme.surfaceAlt : this.skPanel()).borderRadius(this.pack() === 'jungle' ? 20 : 12)
         .onClick(() => { this.pickerOpen = true; })
         }
         .width('100%')

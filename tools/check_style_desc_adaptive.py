@@ -39,4 +39,25 @@ for rel, marker in CASES:
 if bad:
     print('STYLEPICKER FAIL ' + '; '.join(bad))
     sys.exit(1)
-print('STYLEPICKER PASS 3/3 packDesc rows adaptive (no maxLines cap), Scroll present')
+# RC560 regression: a style listed by a game's picker must also be accepted by the
+# GameStyle.ids() whitelist, otherwise GameStyle.set() silently falls back to standard.
+import re
+gs = io.open(os.path.join(ROOT, r'entry\src\main\ets\core\GameStyle.ets'), encoding='utf-8').read()
+def whitelist(game):
+    m = re.search(r"if \(gameId === '" + re.escape(game) + r"'\) \{\s*return \[([^\]]*)\];", gs)
+    return re.findall(r"'([^']+)'", m.group(1)) if m else []
+def style_ids(rel, cls):
+    t = io.open(os.path.join(ROOT, rel), encoding='utf-8').read()
+    m = re.search(r'class ' + cls + r'\b[\s\S]*?static readonly IDS: string\[\] = \[([^\]]*)\];', t)
+    return re.findall(r"'([^']+)'", m.group(1)) if m else []
+for game, rel, cls in [('memory', r'entry\src\main\ets\core\MemoryStyle.ets', 'MemoryStyle'), ('whac', r'entry\src\main\ets\core\WhacStyle.ets', 'WhacStyle')]:
+    ids = style_ids(rel, cls); allow = whitelist(game)
+    missing = [x for x in ids if x not in allow]
+    if not ids or missing:
+        bad.append('%s: picker ids not accepted by GameStyle.ids: %s (ids=%d allow=%d)' % (game, ','.join(missing), len(ids), len(allow)))
+    if len(ids) != len(set(ids)):
+        bad.append('%s: duplicate picker ids' % game)
+if bad:
+    print('STYLEPICKER FAIL ' + '; '.join(bad))
+    sys.exit(1)
+print('STYLEPICKER PASS 3/3 packDesc rows adaptive (no maxLines cap), Scroll present; WHITELIST PASS memory=%d whac=%d' % (len(style_ids(r'entry\src\main\ets\core\MemoryStyle.ets', 'MemoryStyle')), len(style_ids(r'entry\src\main\ets\core\WhacStyle.ets', 'WhacStyle'))))

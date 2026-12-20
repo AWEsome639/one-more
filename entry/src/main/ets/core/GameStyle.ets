@@ -7,7 +7,7 @@
  *   · 选择写入 AppStorage['style_<gameId>']（界面即时响应）并经 ProgressStore.preferences 落盘；
  *     ProgressStore.init 启动时按同一 key 恢复。坏值/未知包一律归一为 standard。
  *   · #438 虎羊棋 10 套：standard / brat / nonsense / chibi / chuuni / jianghu / cyber / maid / buzz / bulletin（RC538–RC541）。
- *   · #415 打地鼠（whac）10 套：standard / brat / nonsense / chibi / bulletin（RC542首批5套）+ chuuni / jianghu / cyber / maid / buzz（RC543补齐，WhacStyle.ets）。
+ *   · #415 打地鼠（whac）11 套：standard / brat / nonsense / chibi / bulletin（RC542首批5套）+ chuuni / jianghu / cyber / maid / buzz（RC543补齐）+ **jungle「雨林手记·九洞探头」**（RC560 把 RC559 原创雨林观察手记宇宙跨游戏带到第二款Whac，全18语自带，徽章复用RC559 sbagh_jungle.png；玩法/30秒/目标/计分/日志不变，WhacStyle.ets + ids白名单同步）。
  *   · 第三款 RC544：记忆翻牌（memory）首批 5 套：standard / brat / nonsense / chibi / bulletin（MemoryStyle.ets）；RC546 新增第 6 套 steel「实干工业·滚木钢铁厂」原创工业劳动竞赛风（全18语）。
  *   · RC547 新增第 7 套 anime「心跳学园·翻牌物语」原创二次元青春轻小说风（全18语，文案/徽章创意经豆包CLI起草后人工审校重绘）。
  *   · RC548 新增第 8 套 pixel「霓虹像素街机」原创 8-bit 像素街机风（全18语；豆包CLI起草文案/像素徽章草案，人工审校+像素级重绘）。
@@ -35,7 +35,7 @@ export class GameStyle {
       return ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin'];
     }
     if (gameId === 'whac') {
-      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz'];
+      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle'];
     }
     if (gameId === 'memory') {
       return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner', 'jungle'];

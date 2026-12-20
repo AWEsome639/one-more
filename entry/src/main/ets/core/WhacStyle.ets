@@ -7,6 +7,7 @@
  * 文案取自 GameI18n.DICT（每字段随包携带 App 全部 18 语）；选择器标题/说明/包名复用通用风格元数据。
  * 合规：brat 仅 PG-13 俏皮嘴硬（针对敲击成绩，不下流、不辱骂真人）；chibi 全年龄；
  * nonsense 仅废话绕圈；bulletin 为 RC545 起的滚木政府原创架空通告宇宙，一本正经的架空公文腔，只指涉虚构滚木政府，不碰真实机构。
+ * RC560: 雨林手记（jungle）「雨林手记·九洞探头」——承接RC559 Memory原创全年龄雨林观察手记，跨游戏到第二款Whac，10→11套；全18语自带；只换展示层（轻点探头小家伙记一次现身，非伤害/无锤打；真实点按/30秒/目标/计分/日志不变）。
  */
 import { TG } from './GameI18n';
 
@@ -145,18 +146,36 @@ const BUZZ: Record<string, string> = {
   "msg_rule": "对齐规则：30秒内点中冒头地鼠得分，空敲不扣分；形成当前目标 {0} 只的闭环即落地通关。抓准抓手，快速复盘。",
 };
 
+// RC560: 雨林手记·九洞探头（jungle）——原创全年龄热带雨林观察站／探险手记；与Memory jungle同宇宙同徽章同色系；只换展示层，不改30秒/3×3/目标/计分/日志。
+const JUNGLE: Record<string, string> = {
+  "title": "雨林手记·九洞探头",
+  "tagline": "窸窣——咕噜，叶下有客探头",
+  "pill_time": "剩 {0} 秒",
+  "pill_hit": "现身 {0}/{1}",
+  "pill_miss": "扑空 {0} 次",
+  "msg_idle": "向导蹲守九处蕨叶小洞，30秒里小家伙随机探头；轻点一下记一次现身（+1），扑空不扣分，攒够 {0} 次就通关。",
+  "msg_go": "噗——探头了，轻点记一笔！",
+  "msg_win": "哇哦，{0}/{1}！手记记满，窸窣声都替你鼓掌。",
+  "msg_lose": "咕噜，{0}/{1}——这次没攒够呢。蕨叶还晃着，再来一局准能数满。",
+  "btn_start": "开始观察，进林子",
+  "btn_restart": "再来一局·继续蹲守",
+  "msg_rule": "30秒内，小家伙从九处洞随机探头，轻点一次+1分，点空不扣分；攒够 {0} 次现身即通关。",
+  "desc": "原创雨林观察站：30秒蹲守九处蕨叶小洞，轻点探头小家伙记分；深绿橙青柠撞色，全年龄。",
+};
+
 export class WhacStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
   static readonly NONSENSE: string = 'nonsense';
   static readonly CHIBI: string = 'chibi';
   static readonly BULLETIN: string = 'bulletin';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz'];
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle'];
   static readonly CHUUNI: string = 'chuuni';
   static readonly JIANGHU: string = 'jianghu';
   static readonly CYBER: string = 'cyber';
   static readonly MAID: string = 'maid';
   static readonly BUZZ: string = 'buzz';
+  static readonly JUNGLE: string = 'jungle';
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -168,6 +187,7 @@ export class WhacStyle {
     if (pack === 'cyber') { return CYBER; }
     if (pack === 'maid') { return MAID; }
     if (pack === 'buzz') { return BUZZ; }
+    if (pack === 'jungle') { return JUNGLE; }
     return {};
   }
 
@@ -198,6 +218,7 @@ export class WhacStyle {
     if (pack === "cyber") { return TG("神经接驳、数据流与霓虹故障——冷峻的赛博终端语气，清除九洞异常"); }
     if (pack === "maid") { return TG("成年女仆｜温柔猫娘陪您茶歇敲打地鼠，礼貌治愈的陪玩语气"); }
     if (pack === "buzz") { return TG("拉通对齐、赋能闭环——一本正经说黑话的职场玩梗语气，敲地鼠也要抓抓手"); }
+    if (pack === "jungle") { return TG("原创雨林观察站：30秒蹲守九处蕨叶小洞，轻点探头小家伙记分；深绿橙青柠撞色，全年龄。"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }
