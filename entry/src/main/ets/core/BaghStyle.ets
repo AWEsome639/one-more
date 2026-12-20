@@ -403,6 +403,7 @@ export class BaghStyle {
     if (pack === 'bulletin') { return TG('滚木政府·红头通报'); }
     if (pack === 'steel') { return TG('实干工业·滚木钢铁厂'); }
     if (pack === 'anime') { return TG('心跳学园·翻牌物语'); }
+    if (pack === 'pixel') { return TG('霓虹像素街机'); }
     return TG('标准');
   }
 

@@ -8,6 +8,7 @@
  * nonsense 仅废话绕圈；bulletin 为 RC545 起的滚木政府原创架空通告宇宙，一本正经的架空公文腔，只指涉虚构滚木政府，不碰真实机构。
  * steel 为 RC546 原创虚构「滚木钢铁厂」劳动竞赛/车间生产报表风：实而不华、砖红钢灰旧纸、粗黑大字硬方角，不指涉任何真实国家/人物/机构或真实徽记。
  * anime 为 RC547 原创二次元「心跳学园·翻牌物语」青春轻小说校园日常风：天蓝/樱粉/柠檬黄、明亮微甜内心独白（文案与徽章创意先由豆包CLI起草，经人工校订/重绘）；不引用任何真实动漫IP角色或作品。
+ * pixel 为 RC548 原创 8-bit像素街机风「霓虹像素街机」：深紫黑底+霓虹紫/荧光绿/柠檬黄、硬方角像素徽章（豆包CLI起草文案/像素草案，人工审校重绘）；不引用真实街机游戏公司/作品/角色。
  */
 import { TG } from './GameI18n';
 
@@ -101,6 +102,21 @@ const ANIME: Record<string, string> = {
   "msg_rule": "翻牌守则：共 {0} 对卡片。每次翻两张，不一样的约七百毫秒后自动翻回；不限时，全部配对即通关，翻牌次数越少评价越高。",
 };
 
+const PIXEL: Record<string, string> = {
+  "title": "READY? 玩家一号！",
+  "tagline": "投币即开局，翻牌就是闯关，配对齐了，纪录榜上见真章。",
+  "pill_try": "翻牌次数 {0} 次",
+  "pill_pair": "配对 {0}/{1} 对",
+  "pill_left": "剩余 {0} 对",
+  "msg_idle": "哔哔！叮！共 {0} 对卡等你翻开。每次翻两张，图案相同就留在场上发光；不同约 700 毫秒后翻回。全部配对即通关，READY？",
+  "msg_first": "叮！第一张已经翻开，记住它的位置，再翻一张凑成对！",
+  "msg_mismatch": "哔——不匹配！两张卡约 700 毫秒后自动翻回，把位置记牢。",
+  "msg_go": "哔哔！叮！继续翻，下一对就藏在剩下的卡里！",
+  "msg_win": "STAGE CLEAR! 你翻牌 {0} 次，配成 {1} 对，全场清空！把你的名字写上纪录榜。",
+  "btn_restart": "再来一局（投币）",
+  "msg_rule": "共 {0} 对卡：每次翻两张，图案相同留场，不同约 700 毫秒翻回；不限时，全部配对即通关，翻牌次数越少评价越高。",
+};
+
 export class MemoryStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
@@ -109,7 +125,8 @@ export class MemoryStyle {
   static readonly BULLETIN: string = 'bulletin';
   static readonly STEEL: string = 'steel';
   static readonly ANIME: string = 'anime';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime'];
+  static readonly PIXEL: string = 'pixel';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -118,6 +135,7 @@ export class MemoryStyle {
     if (pack === 'bulletin') { return BULLETIN; }
     if (pack === 'steel') { return STEEL; }
     if (pack === 'anime') { return ANIME; }
+    if (pack === 'pixel') { return PIXEL; }
     return {};
   }
 
@@ -145,6 +163,7 @@ export class MemoryStyle {
     if (pack === "bulletin") { return TG("滚木政府·红头通报：一本正经用通报腔播报翻牌配对，翻张牌都得留个痕"); }
     if (pack === "steel") { return TG("实而不华｜滚木钢铁厂劳动竞赛风：灰钢、砖红与旧报表纸，粗黑大字、硬朗方角、大指标，把翻牌当生产任务，超额完成！"); }
     if (pack === "anime") { return TG("天蓝、樱粉与柠檬黄的校园轻小说风：翻开卡片，把每一次小鹿乱撞的心动都配对起来。"); }
+    if (pack === "pixel") { return TG("8-bit像素街机风：霓虹紫绿黄点亮黑底街机厅，玩家一号翻牌配对，用最少翻牌次数刷新纪录。"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }
