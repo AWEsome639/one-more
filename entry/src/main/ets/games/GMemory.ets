@@ -405,6 +405,7 @@ export struct GMemory {
     if (this.pack() === 'detective') { return this.cardsDark() ? '#18352E' : '#F3E7CF'; }
     if (this.pack() === 'bauhaus') { return this.cardsDark() ? '#1E3A8A' : '#F4EFE6'; }
     if (this.pack() === 'starship') { return this.cardsDark() ? '#10233F' : '#E8F4F8'; }
+    if (this.pack() === 'fairytale') { return this.cardsDark() ? '#33204F' : '#FFF3D9'; }
     return Skin.altBg(this.theme.surfaceAlt);
   }
   private cardsDark(): boolean { return Skin.isDarkBg(this.skSurface()); }
@@ -420,6 +421,7 @@ export struct GMemory {
     if (p === 'detective') { return this.cardsDark() ? '#EDBE63' : '#0F5E4F'; }
     if (p === 'bauhaus') { return this.cardsDark() ? '#F4C430' : '#C4202C'; }
     if (p === 'starship') { return this.cardsDark() ? '#FF9F43' : '#0B6E8A'; }
+    if (p === 'fairytale') { return this.cardsDark() ? '#FFD166' : '#7B3FA0'; }
     return this.cardsDark() ? '#C4B5FD' : '#6D28D9';
   }
   private styAccent(): string { return this.accentFor(this.pack()); }
@@ -437,6 +439,7 @@ export struct GMemory {
     if (p === 'detective') { return '#14241C'; }
     if (p === 'bauhaus') { return '#141414'; }
     if (p === 'starship') { return '#0A1633'; }
+    if (p === 'fairytale') { return '#2B1B3D'; }
     return '#1E1B4B';
   }
   private badgeOf(pid: string): Resource {
@@ -451,6 +454,7 @@ export struct GMemory {
     if (pid === 'detective') { return $r('app.media.sbagh_detective'); }
     if (pid === 'bauhaus') { return $r('app.media.sbagh_bauhaus'); }
     if (pid === 'starship') { return $r('app.media.sbagh_starship'); }
+    if (pid === 'fairytale') { return $r('app.media.sbagh_fairytale'); }
     return $r('app.media.sbagh_standard');
   }
   private titleText(): string { return MemoryStyle.tpl(this.pack(), 'title'); }
@@ -465,18 +469,18 @@ export struct GMemory {
     if (this.tries === 0) { return MemoryStyle.line(p, 'msg_idle', this.pairCount); }
     return MemoryStyle.tpl(p, 'msg_go');
   }
-  private titleSize(): number { const p: string = this.pack(); if (p === 'brat' || p === 'chibi' || p === 'steel' || p === 'pixel' || p === 'abyss' || p === 'detective' || p === 'bauhaus' || p === 'starship') { return FontSize.lg; } return FontSize.md; }
+  private titleSize(): number { const p: string = this.pack(); if (p === 'brat' || p === 'chibi' || p === 'steel' || p === 'pixel' || p === 'abyss' || p === 'detective' || p === 'bauhaus' || p === 'starship' || p === 'fairytale') { return FontSize.lg; } return FontSize.md; }
   private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'abyss'; }
   private tagItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'abyss'; }
   private msgItalic(): boolean { return this.pack() === 'nonsense'; }
   private msgSize(): number { return this.pack() === 'nonsense' ? FontSize.xs : FontSize.sm; }
-  private titleSpacing(): number { const p: string = this.pack(); if (p === 'detective' || p === 'starship') { return 1.6; } if (p === 'bauhaus') { return 1.4; } if (p === 'steel') { return 1.2; } if (p === 'pixel' || p === 'bulletin') { return 1.0; } if (p === 'abyss') { return 0.9; } if (p === 'nonsense') { return 0.8; } if (p === 'anime') { return 0.6; } return 0.4; }
-  private pillRadius(): number { const p: string = this.pack(); if (p === 'pixel' || p === 'bauhaus') { return 0; } if (p === 'steel') { return 2; } if (p === 'detective') { return 4; } if (p === 'abyss') { return 6; } if (p === 'starship') { return 10; } if (p === 'anime') { return 16; } if (p === 'brat') { return 14; } if (p === 'nonsense') { return 3; } if (p === 'chibi') { return 22; } if (p === 'bulletin') { return 4; } return 12; }
-  private pillBorderW(): number { const p: string = this.pack(); if (p === 'pixel' || p === 'abyss' || p === 'bauhaus') { return 2.0; } if (p === 'steel' || p === 'detective') { return 1.8; } if (p === 'brat' || p === 'starship') { return 1.6; } if (p === 'chibi' || p === 'anime') { return 1.5; } return 1.4; }
-  private btnRadius(): number { const p: string = this.pack(); if (p === 'pixel' || p === 'bauhaus') { return 0; } if (p === 'abyss') { return 26; } if (p === 'steel') { return 2; } if (p === 'detective') { return 6; } if (p === 'starship') { return 10; } if (p === 'anime') { return 16; } if (p === 'brat') { return 14; } if (p === 'nonsense') { return 4; } if (p === 'chibi') { return 22; } if (p === 'bulletin') { return 4; } return 12; }
-  private cardRadius(): number { const p: string = this.pack(); if (p === 'bauhaus') { return 0; } if (p === 'pixel') { return 2; } if (p === 'abyss') { return 10; } if (p === 'steel') { return 2; } if (p === 'detective') { return 6; } if (p === 'starship') { return 8; } if (p === 'anime') { return 18; } if (p === 'brat') { return 14; } if (p === 'nonsense') { return 4; } if (p === 'chibi') { return 24; } if (p === 'bulletin') { return 4; } return 12; }
-  private cardBorder(): string { const p: string = this.pack(); if (p === 'abyss') { return this.cardsDark() ? '#FBBF24' : '#B8860B'; } if (p === 'detective') { return this.cardsDark() ? '#EDBE63' : '#C89B3C'; } if (p === 'bauhaus') { return '#F4EFE6'; } if (p === 'starship') { return '#5CE1E6'; } return this.styAccent(); }
-  private cardMark(): string { const p: string = this.pack(); if (p === 'abyss') { return '#FFD857'; } if (p === 'detective') { return '#FFE08A'; } if (p === 'bauhaus') { return this.cardsDark() ? '#FFF3D1' : '#FFE066'; } if (p === 'starship') { return this.cardsDark() ? '#5CE1E6' : '#FFB45C'; } return this.styAccent(); }
+  private titleSpacing(): number { const p: string = this.pack(); if (p === 'detective' || p === 'starship') { return 1.6; } if (p === 'bauhaus') { return 1.4; } if (p === 'steel') { return 1.2; } if (p === 'pixel' || p === 'bulletin') { return 1.0; } if (p === 'abyss') { return 0.9; } if (p === 'nonsense' || p === 'fairytale') { return 0.8; } if (p === 'anime') { return 0.6; } return 0.4; }
+  private pillRadius(): number { const p: string = this.pack(); if (p === 'pixel' || p === 'bauhaus') { return 0; } if (p === 'steel') { return 2; } if (p === 'detective') { return 4; } if (p === 'abyss') { return 6; } if (p === 'starship') { return 10; } if (p === 'anime') { return 16; } if (p === 'brat') { return 14; } if (p === 'nonsense') { return 3; } if (p === 'chibi') { return 22; } if (p === 'bulletin') { return 4; } if (p === 'fairytale') { return 20; } return 12; }
+  private pillBorderW(): number { const p: string = this.pack(); if (p === 'pixel' || p === 'abyss' || p === 'bauhaus') { return 2.0; } if (p === 'steel' || p === 'detective' || p === 'fairytale') { return 1.8; } if (p === 'brat' || p === 'starship') { return 1.6; } if (p === 'chibi' || p === 'anime') { return 1.5; } return 1.4; }
+  private btnRadius(): number { const p: string = this.pack(); if (p === 'pixel' || p === 'bauhaus') { return 0; } if (p === 'abyss') { return 26; } if (p === 'steel') { return 2; } if (p === 'detective') { return 6; } if (p === 'starship') { return 10; } if (p === 'anime') { return 16; } if (p === 'fairytale') { return 18; } if (p === 'brat') { return 14; } if (p === 'nonsense') { return 4; } if (p === 'chibi') { return 22; } if (p === 'bulletin') { return 4; } return 12; }
+  private cardRadius(): number { const p: string = this.pack(); if (p === 'bauhaus') { return 0; } if (p === 'pixel') { return 2; } if (p === 'abyss') { return 10; } if (p === 'steel') { return 2; } if (p === 'detective') { return 6; } if (p === 'starship') { return 8; } if (p === 'anime') { return 18; } if (p === 'fairytale') { return 16; } if (p === 'brat') { return 14; } if (p === 'nonsense') { return 4; } if (p === 'chibi') { return 24; } if (p === 'bulletin') { return 4; } return 12; }
+  private cardBorder(): string { const p: string = this.pack(); if (p === 'abyss') { return this.cardsDark() ? '#FBBF24' : '#B8860B'; } if (p === 'detective') { return this.cardsDark() ? '#EDBE63' : '#C89B3C'; } if (p === 'bauhaus') { return '#F4EFE6'; } if (p === 'starship') { return '#5CE1E6'; } if (p === 'fairytale') { return '#FFF0C2'; } return this.styAccent(); }
+  private cardMark(): string { const p: string = this.pack(); if (p === 'abyss') { return '#FFD857'; } if (p === 'detective') { return '#FFE08A'; } if (p === 'bauhaus') { return this.cardsDark() ? '#FFF3D1' : '#FFE066'; } if (p === 'starship') { return this.cardsDark() ? '#5CE1E6' : '#FFB45C'; } if (p === 'fairytale') { return this.cardsDark() ? '#FFD166' : '#FFDA7A'; } return this.styAccent(); }
   private cardBack(): string {
     const p: string = this.pack();
     if (this.cardsDark()) {
@@ -491,6 +495,7 @@ export struct GMemory {
     if (p === 'detective') { return '#122922'; }
     if (p === 'bauhaus') { return '#C4202C'; }
     if (p === 'starship') { return '#0F1B36'; }
+    if (p === 'fairytale') { return '#3D2A63'; }
     return this.skPanel();
     }
     if (p === 'brat') { return '#FCE7F3'; }
@@ -504,6 +509,7 @@ export struct GMemory {
     if (p === 'detective') { return '#123B34'; }
     if (p === 'bauhaus') { return '#1D4ED8'; }
     if (p === 'starship') { return '#14224D'; }
+    if (p === 'fairytale') { return '#6D4C9F'; }
     return this.skPanel();
   }
   private cardMatched(): string {
@@ -520,6 +526,7 @@ export struct GMemory {
     if (p === 'detective') { return '#5E2030'; }
     if (p === 'bauhaus') { return '#1D4ED8'; }
     if (p === 'starship') { return '#123A4A'; }
+    if (p === 'fairytale') { return '#7A3F6B'; }
     return this.skPanel();
     }
     if (p === 'brat') { return '#FBCFE8'; }
@@ -533,6 +540,7 @@ export struct GMemory {
     if (p === 'detective') { return '#7A2235'; }
     if (p === 'bauhaus') { return '#C4202C'; }
     if (p === 'starship') { return '#0F4C5C'; }
+    if (p === 'fairytale') { return '#A8477F'; }
     return this.skPanel();
   }
   private chooseStyle(pid: string): void {

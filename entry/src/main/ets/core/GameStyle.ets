@@ -15,6 +15,7 @@
  *   · RC550 新增第 10 套 detective「雾港侦探社·翻牌疑案」原创全年龄复古侦探档案/轻松悬疑喜剧风（全18语；内部id detective，经grep确认未占用；豆包CLI起草中文文案并直出原创蜡封放大镜徽章，经拾海审校/核验采用）。
  *   · RC551 新增第 11 套 bauhaus「包豪斯极简·翻牌构成」原创现代主义极简几何设计风格（全18语；内部id bauhaus，经grep确认未占用；豆包CLI起草中文文案并直出原创三原色几何徽章，经拾海审校/核验采用）。
  *   · RC552 新增第 12 套 starship「晨星号·翻牌航行日志」原创深空航行日志/舰桥HUD科幻风格（全18语；内部id starship，经grep确认未占用；豆包CLI起草中文文案并直出原创星舰轨道徽章，经拾海审校/核验采用）。
+ *   · RC553 新增第 13 套 fairytale「星月手账·童话翻牌」原创全年龄星月童话睡前手账/绘本风（全18语；内部id fairytale，经grep确认未占用；豆包CLI起草中文文案并直出原创薰衣草手账新月徽章，经拾海审校/核验采用）。
  *   · 其余游戏 ids() 仍仅返回 ['standard']。
  *   · 其他游戏 ids() 仍仅返回 ['standard']（默认标准，不受影响）。
  */
@@ -32,7 +33,7 @@ export class GameStyle {
       return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz'];
     }
     if (gameId === 'memory') {
-      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship'];
+      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale'];
     }
     return ['standard'];
   }

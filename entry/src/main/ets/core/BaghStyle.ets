@@ -408,6 +408,7 @@ export class BaghStyle {
     if (pack === 'detective') { return TG('雾港侦探社·翻牌疑案'); }
     if (pack === 'bauhaus') { return TG('包豪斯极简·翻牌构成'); }
     if (pack === 'starship') { return TG('晨星号·翻牌航行日志'); }
+    if (pack === 'fairytale') { return TG('星月手账·童话翻牌'); }
     return TG('标准');
   }
 
