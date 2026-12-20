@@ -87,6 +87,11 @@ export struct GWhac {
     if (p === 'nonsense') { return this.cardsDark() ? '#C7D2FE' : '#3730A3'; }
     if (p === 'chibi') { return this.cardsDark() ? '#5EEAD4' : '#0F766E'; }
     if (p === 'bulletin') { return this.cardsDark() ? '#FDA4AF' : '#9F1239'; }
+    if (p === 'chuuni') { return this.cardsDark() ? '#FCA5A5' : '#B91C1C'; }
+    if (p === 'jianghu') { return this.cardsDark() ? '#FCD34D' : '#92400E'; }
+    if (p === 'cyber') { return this.cardsDark() ? '#38BDF8' : '#0369A1'; }
+    if (p === 'maid') { return this.cardsDark() ? '#A3E635' : '#3F6212'; }
+    if (p === 'buzz') { return this.cardsDark() ? '#F0ABFC' : '#A21CAF'; }
     return this.cardsDark() ? '#C4B5FD' : '#6D28D9';
   }
   private styAccent(): string { return this.accentFor(this.pack()); }
@@ -97,6 +102,11 @@ export struct GWhac {
     if (p === 'nonsense') { return '#1E1B4B'; }
     if (p === 'chibi') { return '#053B37'; }
     if (p === 'bulletin') { return '#3B0713'; }
+    if (p === 'chuuni') { return '#3B0A0A'; }
+    if (p === 'jianghu') { return '#3B2405'; }
+    if (p === 'cyber') { return '#06263D'; }
+    if (p === 'maid') { return '#1A2E05'; }
+    if (p === 'buzz') { return '#3B0A3B'; }
     return '#1E1B4B';
   }
   private badgeOf(pid: string): Resource {
@@ -104,6 +114,11 @@ export struct GWhac {
     if (pid === 'nonsense') { return $r('app.media.sbagh_nonsense'); }
     if (pid === 'chibi') { return $r('app.media.sbagh_chibi'); }
     if (pid === 'bulletin') { return $r('app.media.sbagh_bulletin'); }
+    if (pid === 'chuuni') { return $r('app.media.sbagh_chuuni'); }
+    if (pid === 'jianghu') { return $r('app.media.sbagh_jianghu'); }
+    if (pid === 'cyber') { return $r('app.media.sbagh_cyber'); }
+    if (pid === 'maid') { return $r('app.media.sbagh_maid'); }
+    if (pid === 'buzz') { return $r('app.media.sbagh_buzz'); }
     return $r('app.media.sbagh_standard');
   }
   private titleText(): string { return this.isStd() ? TG('打地鼠') : WhacStyle.tpl(this.pack(), 'title'); }
@@ -128,26 +143,43 @@ export struct GWhac {
     if (p === 'brat' || p === 'chibi') { return FontSize.lg; }
     return FontSize.md;
   }
-  private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense'; }
-  private tagItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense'; }
+  private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'chuuni' || p === 'cyber'; }
+  private tagItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'chuuni'; }
   private msgItalic(): boolean { return this.pack() === 'nonsense'; }
   private msgSize(): number { return this.pack() === 'nonsense' ? FontSize.xs : FontSize.sm; }
-  private titleSpacing(): number { const p: string = this.pack(); return p === 'bulletin' ? 1.0 : (p === 'nonsense' ? 0.8 : 0.4); }
+  private titleSpacing(): number { const p: string = this.pack(); return p === 'jianghu' ? 1.2 : (p === 'bulletin' ? 1.0 : (p === 'nonsense' || p === 'cyber' ? 0.8 : (p === 'chuuni' || p === 'buzz' ? 0.6 : 0.4))); }
   private pillRadius(): number {
     const p: string = this.pack();
     if (p === 'brat') { return 14; }
     if (p === 'nonsense') { return 3; }
     if (p === 'chibi') { return 22; }
     if (p === 'bulletin') { return 4; }
+    if (p === 'chuuni') { return 10; }
+    if (p === 'jianghu') { return 2; }
+    if (p === 'cyber') { return 6; }
+    if (p === 'maid') { return 18; }
+    if (p === 'buzz') { return 6; }
     return 12;
   }
-  private pillBorderW(): number { const p: string = this.pack(); return p === 'brat' ? 1.6 : (p === 'chibi' ? 1.5 : 1.4); }
+  private pillBorderW(): number {
+    const p: string = this.pack();
+    if (p === 'chuuni') { return 1.8; }
+    if (p === 'brat' || p === 'cyber') { return 1.6; }
+    if (p === 'chibi' || p === 'buzz') { return 1.5; }
+    if (p === 'maid') { return 1.3; }
+    return 1.4;
+  }
   private btnRadius(): number {
     const p: string = this.pack();
     if (p === 'brat') { return 14; }
     if (p === 'nonsense') { return 4; }
     if (p === 'chibi') { return 22; }
     if (p === 'bulletin') { return 4; }
+    if (p === 'chuuni') { return 10; }
+    if (p === 'jianghu') { return 4; }
+    if (p === 'cyber') { return 6; }
+    if (p === 'maid') { return 18; }
+    if (p === 'buzz') { return 6; }
     return 12;
   }
   private holeRadius(): number {
@@ -156,6 +188,11 @@ export struct GWhac {
     if (p === 'nonsense') { return 4; }
     if (p === 'chibi') { return 24; }
     if (p === 'bulletin') { return 4; }
+    if (p === 'chuuni') { return 10; }
+    if (p === 'jianghu') { return 4; }
+    if (p === 'cyber') { return 6; }
+    if (p === 'maid') { return 20; }
+    if (p === 'buzz') { return 6; }
     return 12;
   }
   private chooseStyle(pid: string): void {

@@ -1,6 +1,6 @@
 /**
  * 风格包 · 第二款游戏竖切片（RC542）：#415 打地鼠 / Whac-a-Mole（whac）。
- * 首批开放：standard（原始经典，不读本表）+ brat / nonsense / chibi / bulletin。
+ * 开放：standard（原始经典，不读本表）+ brat / nonsense / chibi / bulletin / chuuni / jianghu / cyber / maid / buzz（RC542首批5套，RC543补齐至全10套）。
  * 只改展示层：标题、副标语、三胶囊、状态/结果消息、按钮、规则脚注、配色/圆角/徽章与选择器。
  * 玩法（30s、3×3 洞口、随机冒头/停留/间隔、difficulty 目标 8/12/16）、计分、AI、自测与日志
  * （WHACKTEST / WHACK_SPAWN / WHACK_HIT / WHACKEND）完全不依赖本模块；默认 standard。
@@ -70,19 +70,104 @@ const BULLETIN: Record<string, string> = {
   "msg_rule": "办理口径：30 秒内点中冒头地鼠得分，点空不扣分；本批次达标线 {0} 件。纯属整活、非官方，不代表任何机构。",
 };
 
+const CHUUNI: Record<string, string> = {
+  "title": "打地鼠·封印解除之刻",
+  "tagline": "沉睡在九洞深渊的暗之眷属啊——以吾与汝之羁绊，解放被封印的敲击之力！",
+  "pill_time": "残存时限 {0} 秒·终焉倒计时",
+  "pill_hit": "羁绊解放 {0}/{1} 只",
+  "pill_miss": "虚空落空 {0} 次·无伤大雅",
+  "msg_idle": "聆听吧，契约者：30秒内敲中自九洞深渊现身的暗之眷属，点空不会受到惩罚；解放 {0} 只即可破除封印。以吾之右眼起誓——羁绊将指引你的敲击！",
+  "msg_go": "就是现在！暗之眷属现身了——解放你的力量，敲下这宿命一击！",
+  "msg_win": "封印解除！{0}/{1} 只暗之眷属已获解放——干得漂亮，契约者。这份羁绊，吾收下了！",
+  "msg_lose": "时限已至……仅解放 {0}/{1} 只。封印仍在，但羁绊未断——契约者，下一次定能觉醒真正的力量！",
+  "btn_start": "解除封印·开始羁绊",
+  "btn_restart": "重结契约",
+  "msg_rule": "契约规则：30秒内点中现身地鼠得分，点空不扣分；解放当前目标 {0} 只即通关。以羁绊之名，解放被封印的敲击之力！",
+};
+
+const JIANGHU: Record<string, string> = {
+  "title": "打地鼠·江湖伏击令",
+  "tagline": "九洞藏机，地鼠探首——手起锤落，快意恩仇，招无虚发方称侠！",
+  "pill_time": "余时 {0} 息",
+  "pill_hit": "已点穴 {0}/{1} 只",
+  "pill_miss": "走空 {0} 招，无伤大雅",
+  "msg_idle": "江湖传言：九洞之中，地鼠探首为号。30息内点中冒头者得分，空敲不扣；点中 {0} 只即破此阵。切记——稳、准、快，方为高手。",
+  "msg_go": "鼠影已现！手起锤落，点它穴道！",
+  "msg_win": "好身手！{0}/{1} 只尽数制伏，此阵告破。江湖又添一段速击传说！",
+  "msg_lose": "时辰已到，只点中 {0}/{1} 只。地鼠狡猾，少侠莫馁；调匀呼吸，再战一局！",
+  "btn_start": "应战入局",
+  "btn_restart": "再战江湖",
+  "msg_rule": "江湖规矩：30息内点中冒头地鼠得分，空敲不扣；制伏当前目标 {0} 只即过关。稳准快者，方笑傲九洞。",
+};
+
+const CYBER: Record<string, string> = {
+  "title": "打地鼠·霓虹故障清除",
+  "tagline": "神经接驳完成：九洞节点异常弹窗——执行敲击指令，清除故障脉冲。",
+  "pill_time": "剩余窗口 {0} 秒",
+  "pill_hit": "已清除 {0}/{1} 节点",
+  "pill_miss": "空指令 {0} 次·无惩罚",
+  "msg_idle": "终端接入：30秒内九洞节点将随机出现异常图标，点击命中即完成一次清除，空点不扣分；清除 {0} 个节点即通过协议。延迟正在上升，操作员，开始。",
+  "msg_go": "警报：节点异常弹出——立即点击，执行清除！",
+  "msg_win": "清除完毕：{0}/{1} 节点已归零。协议达成，系统稳定，干得漂亮，操作员。",
+  "msg_lose": "窗口关闭：仅清除 {0}/{1} 节点。异常仍在扩散——重新接入，再试一次。",
+  "btn_start": "接入并启动清除",
+  "btn_restart": "重启协议",
+  "msg_rule": "协议说明：30秒内点击异常节点得分，空指令不扣除；清除当前阈值 {0} 个即通过。保持冷静，操作员。",
+};
+
+const MAID: Record<string, string> = {
+  "title": "打地鼠·猫娘茶歇小游戏",
+  "tagline": "主人，茶点准备好啦～陪小猫咪敲几下地鼠，休息一下眼睛吧。",
+  "pill_time": "还能玩 {0} 秒哦",
+  "pill_hit": "已经帮您敲到 {0}/{1} 只",
+  "pill_miss": "轻轻敲空 {0} 次，没关系",
+  "msg_idle": "主人辛苦啦～这局茶歇小游戏只要30秒：小地鼠从3×3洞里探出头时轻轻敲一下得1分，敲空也没关系；敲到 {0} 只就算完成，小猫咪会为您鼓掌的。",
+  "msg_go": "主人，地鼠探出头了～轻轻敲它一下吧！",
+  "msg_win": "时间到！主人敲中了 {0}/{1} 只，好棒～茶已经泡好，请歇一歇吧。",
+  "msg_lose": "时间到啦～敲中 {0}/{1} 只，已经做得很好了。主人别急，再陪小猫咪玩一次好吗？",
+  "btn_start": "开始茶歇小游戏",
+  "btn_restart": "再陪小猫咪一局",
+  "msg_rule": "茶歇规则：30秒内轻敲冒头地鼠得分，敲空不扣分；敲够当前目标 {0} 只即完成。主人，慢慢来～",
+};
+
+const BUZZ: Record<string, string> = {
+  "title": "打地鼠·对齐颗粒度",
+  "tagline": "拉通九洞资源，找到地鼠抓手，形成敲击闭环，赋能最终通关！",
+  "pill_time": "剩余时间 {0} 秒·倒计时对齐",
+  "pill_hit": "已闭环地鼠 {0}/{1} 只",
+  "pill_miss": "空敲 {0} 次·待复盘",
+  "msg_idle": "来对齐一下颗粒度：30秒内点中冒头地鼠，就能形成有效闭环、拿到正向反馈；点空不扣分，当做一次复盘。底层逻辑很清晰——闭环 {0} 只，项目就算落地通关。",
+  "msg_go": "地鼠已经冒头，抓手就在眼前——马上敲击，完成闭环！",
+  "msg_win": "结果导向：已闭环 {0}/{1} 只，项目落地！组合拳打出成效，通报表扬积分到位。",
+  "msg_lose": "复盘一下：本轮闭环 {0}/{1} 只，未达目标。底层逻辑没错，是手速链路待优化——再组合一次拳！",
+  "btn_start": "对齐颗粒度·开敲",
+  "btn_restart": "重启闭环",
+  "msg_rule": "对齐规则：30秒内点中冒头地鼠得分，空敲不扣分；形成当前目标 {0} 只的闭环即落地通关。抓准抓手，快速复盘。",
+};
+
 export class WhacStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
   static readonly NONSENSE: string = 'nonsense';
   static readonly CHIBI: string = 'chibi';
   static readonly BULLETIN: string = 'bulletin';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin'];
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz'];
+  static readonly CHUUNI: string = 'chuuni';
+  static readonly JIANGHU: string = 'jianghu';
+  static readonly CYBER: string = 'cyber';
+  static readonly MAID: string = 'maid';
+  static readonly BUZZ: string = 'buzz';
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
     if (pack === 'nonsense') { return NONSENSE; }
     if (pack === 'chibi') { return CHIBI; }
     if (pack === 'bulletin') { return BULLETIN; }
+    if (pack === 'chuuni') { return CHUUNI; }
+    if (pack === 'jianghu') { return JIANGHU; }
+    if (pack === 'cyber') { return CYBER; }
+    if (pack === 'maid') { return MAID; }
+    if (pack === 'buzz') { return BUZZ; }
     return {};
   }
 
@@ -108,6 +193,11 @@ export class WhacStyle {
     if (pack === "nonsense") { return TG("一本正经地绕圈子数地鼠，听君一席话，如听一席话"); }
     if (pack === "chibi") { return TG("全年龄｜软乎乎的小地鼠和温柔鼓励，敲敲打打也被治愈"); }
     if (pack === "bulletin") { return TG("纯属整活｜一本正经的通报腔播报打地鼠，明确非官方、不代表任何机构"); }
+    if (pack === "chuuni") { return TG("以宿命与羁绊之名，解放被封印的敲击之力！（纯中二演出）"); }
+    if (pack === "jianghu") { return TG("虎啸山林般的快意江湖，九洞点穴、手起锤落的武侠意境"); }
+    if (pack === "cyber") { return TG("神经接驳、数据流与霓虹故障——冷峻的赛博终端语气，清除九洞异常"); }
+    if (pack === "maid") { return TG("成年女仆｜温柔猫娘陪您茶歇敲打地鼠，礼貌治愈的陪玩语气"); }
+    if (pack === "buzz") { return TG("拉通对齐、赋能闭环——一本正经说黑话的职场玩梗语气，敲地鼠也要抓抓手"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }
