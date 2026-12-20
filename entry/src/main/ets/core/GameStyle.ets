@@ -19,6 +19,7 @@
  *   · RC554 新增第 14 套 steampunk「发条云雀·对齿手记」原创全年龄复古发条飞行工坊/机械师手记风（全18语；内部id steampunk，经grep确认未占用；豆包CLI起草中文文案并直出原创铜齿轮风镜徽章，经拾海审校/核验采用）。
  *   · RC555 新增第 15 套 origami「折纸风铃·四季手帖」原创全年龄和纸折纸手帖/玻璃风铃治愈手作风（全18语；内部id origami，经grep确认未占用；豆包CLI起草中文文案并直出原创朱红纸鹤藏青风铃徽章，经拾海审校/核验采用）。
  *   · RC556 新增第 16 套 inkwash「水墨留白·翻牌小帖」原创全年龄水墨小品/宣纸留白朱砂印风格（全18语；内部id inkwash，经grep确认未占用；豆包CLI起草中文文案并直出原创圆形宣纸墨鱼朱砂印徽章，经拾海审校/核验采用）。
+ *   · RC557 新增第 17 套 diner「茶餐厅·伙记手记」原创全年龄复古街坊茶餐厅/伙记快嘴热心烟火气风（全18语；内部id diner，经grep确认未占用；豆包CLI起草中文文案并直出/重绘满幅原创热奶茶波罗油珐琅招牌徽章，经拾海审校/核验采用）。
  *   · 其余游戏 ids() 仍仅返回 ['standard']。
  *   · 其他游戏 ids() 仍仅返回 ['standard']（默认标准，不受影响）。
  */
@@ -36,7 +37,7 @@ export class GameStyle {
       return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz'];
     }
     if (gameId === 'memory') {
-      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash'];
+      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner'];
     }
     return ['standard'];
   }
