@@ -1,4 +1,5 @@
 /**
+ * RC576: OneLine新增第五非标包 jianghu「古风江湖·一笔游丝」；六选一，仅展示层不改玩法；与maid共用通关紧凑三按钮间距。
  * RC575: OneLine新增第四非标包 maid「猫娘女仆·绒线一笔」；五选一，仅展示层不改玩法；通关三按钮时maid收紧Row间距与按钮左右padding至Space.sm，保证长标签完整不裁切。
  * RC573: OneLine新增第三非标包 tide「潮汐手记·一线拾光」；standard+diner+cyber+tide，仅展示层不改玩法。
  * RC572: OneLine新增第二非标包 cyber「霓虹线迹·一笔通路」；standard+diner+cyber，仅展示层不改玩法。
@@ -87,21 +88,22 @@ export struct GOneLine {
   private isCyber(): boolean { return this.pack() === 'cyber'; }
   private isTide(): boolean { return this.pack() === 'tide'; }
   private isMaid(): boolean { return this.pack() === 'maid'; }
-  private isAlt(): boolean { return this.isDiner() || this.isCyber() || this.isTide() || this.isMaid(); }
+  private isJianghu(): boolean { return this.pack() === 'jianghu'; }
+  private isAlt(): boolean { return this.isDiner() || this.isCyber() || this.isTide() || this.isMaid() || this.isJianghu(); }
   private cardsDark(): boolean { return Skin.isDarkBg(Skin.surfaceBg(this.theme.surface)); }
   private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
-  private skInk(): string { if (this.isMaid()) { return this.cardsDark() ? '#FFF1F5' : '#3B1D2A'; } if (this.isTide()) { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.isCyber()) { return this.cardsDark() ? '#E0F7FA' : '#083344'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Skin.inkColor(this.theme.ink); }
-  private skSoft(): string { if (this.isMaid()) { return this.cardsDark() ? '#FBCFE0' : '#7A4A5E'; } if (this.isTide()) { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.isCyber()) { return this.cardsDark() ? '#A5F3FC' : '#155E75'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.inkSoftColor(this.theme.inkSoft); }
-  private skPanel(): string { if (this.isMaid()) { return this.cardsDark() ? '#33212B' : '#FFE4EC'; } if (this.isTide()) { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } if (this.isCyber()) { return this.cardsDark() ? '#06263D' : '#D5F3F8'; } if (this.isDiner()) { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; } return Skin.altBg(this.theme.surfaceAlt); }
-  private styAccent(): string { if (this.isMaid()) { return this.cardsDark() ? '#A3E635' : '#3F6212'; } if (this.isTide()) { return this.cardsDark() ? '#FFD27A' : '#0B5F73'; } if (this.isCyber()) { return this.cardsDark() ? '#38BDF8' : '#0369A1'; } if (this.isDiner()) { return this.cardsDark() ? '#FFD166' : '#8A4B2A'; } return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
-  private onAccent(): string { if (this.isMaid()) { return this.cardsDark() ? '#1A2E05' : '#FFFFFF'; } if (this.isTide()) { return this.cardsDark() ? '#10242C' : '#FFFFFF'; } if (this.isCyber()) { return this.cardsDark() ? '#04202D' : '#FFFFFF'; } return this.isDiner() ? (this.cardsDark() ? '#2B1B12' : '#FFFFFF') : '#FFFFFF'; }
-  private dinerBg(): string { if (this.isMaid()) { return this.cardsDark() ? '#20161D' : '#FFF1F5'; } if (this.isTide()) { return this.cardsDark() ? '#071A24' : '#F3FBF9'; } if (this.isCyber()) { return this.cardsDark() ? '#031723' : '#EAF9FC'; } return this.cardsDark() ? '#160F0C' : '#FFF9EC'; }
-  private usedLineColor(): string { if (this.isMaid()) { return '#FFC2D4'; } if (this.isTide()) { return '#5EEAD4'; } if (this.isCyber()) { return '#67E8F9'; } return this.isDiner() ? (this.cardsDark() ? '#FFD166' : '#B84A19') : Palette.primary; }
-  private unusedLineColor(): string { if (this.isMaid()) { return '#8E5A72'; } if (this.isTide()) { return '#317388'; } if (this.isCyber()) { return '#2F7591'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.def().boardLine; }
-  private startDotColor(): string { if (this.isMaid()) { return '#A3E635'; } if (this.isTide()) { return '#FF8F73'; } if (this.isCyber()) { return '#F472B6'; } return this.isDiner() ? (this.cardsDark() ? '#FF8A75' : '#B23B30') : Palette.primary; }
-  private curDotColor(): string { if (this.isMaid()) { return '#FFE4A3'; } if (this.isTide()) { return '#FFD27A'; } if (this.isCyber()) { return '#FBBF24'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Palette.primaryDeep; }
-  private idleDotFill(): string { if (this.isMaid()) { return '#3D2433'; } if (this.isTide()) { return '#0D2A38'; } if (this.isCyber()) { return '#06263D'; } return this.isDiner() ? (this.cardsDark() ? '#3A2418' : '#FFFDF5') : Skin.def().surface; }
-  private dotStroke(): string { if (this.isMaid()) { return '#F9A8D4'; } if (this.isTide()) { return '#7DD3FC'; } if (this.isCyber()) { return '#38BDF8'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#6B4F3A') : Skin.def().line; }
+  private skInk(): string { if (this.isJianghu()) { return this.cardsDark() ? '#F8ECD3' : '#2B2118'; } if (this.isMaid()) { return this.cardsDark() ? '#FFF1F5' : '#3B1D2A'; } if (this.isTide()) { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.isCyber()) { return this.cardsDark() ? '#E0F7FA' : '#083344'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Skin.inkColor(this.theme.ink); }
+  private skSoft(): string { if (this.isJianghu()) { return this.cardsDark() ? '#D7C5A3' : '#5F4B36'; } if (this.isMaid()) { return this.cardsDark() ? '#FBCFE0' : '#7A4A5E'; } if (this.isTide()) { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.isCyber()) { return this.cardsDark() ? '#A5F3FC' : '#155E75'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.inkSoftColor(this.theme.inkSoft); }
+  private skPanel(): string { if (this.isJianghu()) { return this.cardsDark() ? '#26231F' : '#EFE0C2'; } if (this.isMaid()) { return this.cardsDark() ? '#33212B' : '#FFE4EC'; } if (this.isTide()) { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } if (this.isCyber()) { return this.cardsDark() ? '#06263D' : '#D5F3F8'; } if (this.isDiner()) { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; } return Skin.altBg(this.theme.surfaceAlt); }
+  private styAccent(): string { if (this.isJianghu()) { return this.cardsDark() ? '#FCD34D' : '#92400E'; } if (this.isMaid()) { return this.cardsDark() ? '#A3E635' : '#3F6212'; } if (this.isTide()) { return this.cardsDark() ? '#FFD27A' : '#0B5F73'; } if (this.isCyber()) { return this.cardsDark() ? '#38BDF8' : '#0369A1'; } if (this.isDiner()) { return this.cardsDark() ? '#FFD166' : '#8A4B2A'; } return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
+  private onAccent(): string { if (this.isJianghu()) { return this.cardsDark() ? '#3B2405' : '#FFFFFF'; } if (this.isMaid()) { return this.cardsDark() ? '#1A2E05' : '#FFFFFF'; } if (this.isTide()) { return this.cardsDark() ? '#10242C' : '#FFFFFF'; } if (this.isCyber()) { return this.cardsDark() ? '#04202D' : '#FFFFFF'; } return this.isDiner() ? (this.cardsDark() ? '#2B1B12' : '#FFFFFF') : '#FFFFFF'; }
+  private dinerBg(): string { if (this.isJianghu()) { return this.cardsDark() ? '#17171A' : '#F8F0DE'; } if (this.isMaid()) { return this.cardsDark() ? '#20161D' : '#FFF1F5'; } if (this.isTide()) { return this.cardsDark() ? '#071A24' : '#F3FBF9'; } if (this.isCyber()) { return this.cardsDark() ? '#031723' : '#EAF9FC'; } return this.cardsDark() ? '#160F0C' : '#FFF9EC'; }
+  private usedLineColor(): string { if (this.isJianghu()) { return '#FFD166'; } if (this.isMaid()) { return '#FFC2D4'; } if (this.isTide()) { return '#5EEAD4'; } if (this.isCyber()) { return '#67E8F9'; } return this.isDiner() ? (this.cardsDark() ? '#FFD166' : '#B84A19') : Palette.primary; }
+  private unusedLineColor(): string { if (this.isJianghu()) { return '#5F7878'; } if (this.isMaid()) { return '#8E5A72'; } if (this.isTide()) { return '#317388'; } if (this.isCyber()) { return '#2F7591'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.def().boardLine; }
+  private startDotColor(): string { if (this.isJianghu()) { return '#FF6B4A'; } if (this.isMaid()) { return '#A3E635'; } if (this.isTide()) { return '#FF8F73'; } if (this.isCyber()) { return '#F472B6'; } return this.isDiner() ? (this.cardsDark() ? '#FF8A75' : '#B23B30') : Palette.primary; }
+  private curDotColor(): string { if (this.isJianghu()) { return '#FFE9A8'; } if (this.isMaid()) { return '#FFE4A3'; } if (this.isTide()) { return '#FFD27A'; } if (this.isCyber()) { return '#FBBF24'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Palette.primaryDeep; }
+  private idleDotFill(): string { if (this.isJianghu()) { return '#222829'; } if (this.isMaid()) { return '#3D2433'; } if (this.isTide()) { return '#0D2A38'; } if (this.isCyber()) { return '#06263D'; } return this.isDiner() ? (this.cardsDark() ? '#3A2418' : '#FFFDF5') : Skin.def().surface; }
+  private dotStroke(): string { if (this.isJianghu()) { return '#8FC7B0'; } if (this.isMaid()) { return '#F9A8D4'; } if (this.isTide()) { return '#7DD3FC'; } if (this.isCyber()) { return '#38BDF8'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#6B4F3A') : Skin.def().line; }
 
   /** 只映射展示文案：kind 是既有消息事件；判定/计分/日志完全不读这里。 */
   private msgForKind(kind: string): string {
@@ -348,7 +350,7 @@ LanRace.noteDone();
       ctx.fillStyle = i === this.start ? this.startDotColor() : (i === this.cur ? this.curDotColor() : this.idleDotFill());
       ctx.fill();
       ctx.lineWidth = this.isAlt() ? (this.isCyber() ? 2.8 : 2.4) : 2;
-      ctx.strokeStyle = this.isCyber() ? ((i === this.start || i === this.cur) ? '#041526' : this.dotStroke()) : (this.isTide() ? ((i === this.start || i === this.cur) ? '#071A24' : this.dotStroke()) : (this.isMaid() ? ((i === this.start || i === this.cur) ? '#24141F' : this.dotStroke()) : this.dotStroke()));
+      ctx.strokeStyle = this.isCyber() ? ((i === this.start || i === this.cur) ? '#041526' : this.dotStroke()) : (this.isTide() ? ((i === this.start || i === this.cur) ? '#071A24' : this.dotStroke()) : (this.isMaid() ? ((i === this.start || i === this.cur) ? '#24141F' : this.dotStroke()) : (this.isJianghu() ? ((i === this.start || i === this.cur) ? '#15181A' : this.dotStroke()) : this.dotStroke())));
       ctx.stroke();
     }
   }
@@ -358,7 +360,9 @@ LanRace.noteDone();
       Scroll() {
         Column({ space: Space.sm }) {
           Row({ space: Space.xs }) {
-            if (this.isMaid()) {
+            if (this.isJianghu()) {
+              Image($r('app.media.sbagh_jianghu')).width(26).height(26).objectFit(ImageFit.Contain).borderRadius(7)
+            } else if (this.isMaid()) {
               Image($r('app.media.sbagh_maid')).width(26).height(26).objectFit(ImageFit.Contain).borderRadius(7)
             } else if (this.isTide()) {
               Image($r('app.media.sbagh_tide')).width(26).height(26).objectFit(ImageFit.Contain).borderRadius(7)
@@ -370,14 +374,14 @@ LanRace.noteDone();
             Text(this.isAlt() ? OneLineStyle.tpl(this.pack(), 'title') : TG('一笔画'))
               .fontSize(this.isAlt() ? FontSize.md : FontSize.lg).fontWeight(FontWeight.Bold)
               .fontStyle(this.isCyber() ? FontStyle.Italic : FontStyle.Normal)
-              .letterSpacing(this.isCyber() ? 1.8 : (this.isMaid() ? 1.1 : (this.isAlt() ? 0.8 : 0)))
-              .fontColor((this.isCyber() || this.isMaid()) ? this.styAccent() : this.skInk())
+              .letterSpacing(this.isCyber() ? 1.8 : (this.isJianghu() ? 1.3 : (this.isMaid() ? 1.1 : (this.isAlt() ? 0.8 : 0))))
+              .fontColor((this.isCyber() || this.isMaid() || this.isJianghu()) ? this.styAccent() : this.skInk())
           }
           .justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
           if (this.isAlt()) {
             Text(OneLineStyle.tpl(this.pack(), 'tagline'))
               .fontSize(FontSize.xs).fontColor(this.styAccent())
-              .letterSpacing(this.isCyber() ? 0.4 : (this.isMaid() ? 0.3 : 0))
+              .letterSpacing(this.isCyber() ? 0.4 : (this.isMaid() ? 0.3 : (this.isJianghu() ? 0.5 : 0)))
               .textAlign(TextAlign.Center).maxLines(3)
           }
           Text(this.msg)
@@ -391,12 +395,12 @@ LanRace.noteDone();
             .fontColor(this.isAlt() ? this.skInk() : Skin.inkSoftColor(this.theme.inkSoft))
             .padding({ left: this.isAlt() ? 12 : 0, right: this.isAlt() ? 12 : 0, top: this.isAlt() ? 5 : 0, bottom: this.isAlt() ? 5 : 0 })
             .backgroundColor(this.isAlt() ? this.skPanel() : '#00000000')
-            .borderRadius(this.isCyber() ? 8 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : 0)))
+            .borderRadius(this.isCyber() ? 8 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : 0))))
             .border({ width: this.isAlt() ? (this.isCyber() ? 1.2 : 1.4) : 0, color: this.styAccent() })
           Canvas(this.ctx)
             .width(this.boardSize).height(this.boardSize)
-            .backgroundColor(this.isAlt() ? (this.isCyber() ? '#041526' : (this.isTide() ? '#071A24' : (this.isMaid() ? '#24141F' : this.skPanel()))) : Skin.def().boardLight)
-            .borderRadius(this.isAlt() ? (this.isCyber() ? 10 : (this.isMaid() ? 24 : 18)) : Radius.sm)
+            .backgroundColor(this.isAlt() ? (this.isCyber() ? '#041526' : (this.isTide() ? '#071A24' : (this.isJianghu() ? '#15181A' : (this.isMaid() ? '#24141F' : this.skPanel())))) : Skin.def().boardLight)
+            .borderRadius(this.isAlt() ? (this.isCyber() ? 10 : (this.isJianghu() ? 6 : (this.isMaid() ? 24 : 18))) : Radius.sm)
             .border({ width: this.isAlt() ? (this.isCyber() ? 1.5 : 2) : 1, color: this.isAlt() ? this.styAccent() : this.theme.line })
             .onReady(() => { this.ready = true; this.draw(); })
             .onTouch((e: TouchEvent) => {
@@ -404,30 +408,30 @@ LanRace.noteDone();
                 this.tap(e.changedTouches[0].x, e.changedTouches[0].y);
               }
             })
-          Row({ space: this.isMaid() ? Space.sm : Space.md }) {
+          Row({ space: (this.isMaid() || this.isJianghu()) ? Space.sm : Space.md }) {
             Text(this.isAlt() ? OneLineStyle.tpl(this.pack(), 'btn_undo') : TG('撤销'))
               .fontSize(FontSize.xs).fontWeight(this.isAlt() ? FontWeight.Bold : FontWeight.Normal)
               .fontColor(this.isAlt() ? this.skInk() : this.theme.ink)
-              .padding({ left: this.isMaid() ? Space.sm : Space.md, right: this.isMaid() ? Space.sm : Space.md, top: Space.xs, bottom: Space.xs })
+              .padding({ left: (this.isMaid() || this.isJianghu()) ? Space.sm : Space.md, right: (this.isMaid() || this.isJianghu()) ? Space.sm : Space.md, top: Space.xs, bottom: Space.xs })
               .backgroundColor(this.isAlt() ? this.skPanel() : this.theme.surfaceAlt)
-              .borderRadius(this.isCyber() ? 8 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : Radius.full)))
+              .borderRadius(this.isCyber() ? 8 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : Radius.full))))
               .border({ width: this.isAlt() ? (this.isCyber() ? 1.2 : 1.4) : 0, color: this.styAccent() })
               .onClick(() => { Haptics.tap(); this.undo(); })
             Text(this.isAlt() ? OneLineStyle.tpl(this.pack(), 'btn_new') : TG('换一题'))
               .fontSize(FontSize.xs).fontWeight(this.isAlt() ? FontWeight.Bold : FontWeight.Normal)
               .fontColor(this.isAlt() ? this.skInk() : this.theme.ink)
-              .padding({ left: this.isMaid() ? Space.sm : Space.md, right: this.isMaid() ? Space.sm : Space.md, top: Space.xs, bottom: Space.xs })
+              .padding({ left: (this.isMaid() || this.isJianghu()) ? Space.sm : Space.md, right: (this.isMaid() || this.isJianghu()) ? Space.sm : Space.md, top: Space.xs, bottom: Space.xs })
               .backgroundColor(this.isAlt() ? this.skPanel() : this.theme.surfaceAlt)
-              .borderRadius(this.isCyber() ? 8 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : Radius.full)))
+              .borderRadius(this.isCyber() ? 8 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : Radius.full))))
               .border({ width: this.isAlt() ? (this.isCyber() ? 1.2 : 1.4) : 0, color: this.styAccent() })
               .onClick(() => { Haptics.tap(); this.reset(); })
             if (this.over) {
               Text(this.isAlt() ? OneLineStyle.tpl(this.pack(), 'btn_next') : TG('下一题'))
                 .fontSize(FontSize.xs).fontWeight(this.isAlt() ? FontWeight.Bold : FontWeight.Normal)
                 .fontColor(this.isAlt() ? this.onAccent() : Accent.inkOn(Palette.primary))
-                .padding({ left: this.isMaid() ? Space.sm : Space.md, right: this.isMaid() ? Space.sm : Space.md, top: Space.xs, bottom: Space.xs })
+                .padding({ left: (this.isMaid() || this.isJianghu()) ? Space.sm : Space.md, right: (this.isMaid() || this.isJianghu()) ? Space.sm : Space.md, top: Space.xs, bottom: Space.xs })
                 .backgroundColor(this.isAlt() ? this.styAccent() : Palette.primary)
-                .borderRadius(this.isCyber() ? 8 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : Radius.full)))
+                .borderRadius(this.isCyber() ? 8 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : Radius.full))))
                 .onClick(() => { Haptics.tap(); this.nextLevel(); })
             }
           }
@@ -441,7 +445,7 @@ LanRace.noteDone();
           }
           .padding({ left: 10, right: 10, top: 4, bottom: 4 }).margin({ top: 2 })
           .backgroundColor(this.isAlt() ? this.skPanel() : this.theme.surfaceAlt)
-          .borderRadius(this.isCyber() ? 8 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : 12)))
+          .borderRadius(this.isCyber() ? 8 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : 12))))
           .onClick(() => { this.pickerOpen = true; })
         }
         .width('100%')
@@ -477,8 +481,10 @@ LanRace.noteDone();
                       Image($r('app.media.sbagh_cyber')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
                     } else if (pid === 'tide') {
                       Image($r('app.media.sbagh_tide')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
-                    } else {
+                    } else if (pid === 'maid') {
                       Image($r('app.media.sbagh_maid')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
+                    } else {
+                      Image($r('app.media.sbagh_jianghu')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
                     }
                     Column({ space: 2 }) {
                       Text(OneLineStyle.packName(pid)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(2).width('100%')

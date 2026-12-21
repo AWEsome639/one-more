@@ -1,4 +1,5 @@
 /**
+ * RC576: OneLine新增第五非标包 jianghu（既有全局古风江湖），墨砚游丝新题「古风江湖·一笔游丝」；standard+diner+cyber+tide+maid+jianghu六选一；全18语；复用sbagh_jianghu.png，仅展示不改玩法。
  * RC575: OneLine新增第四非标包 maid（既有全局猫娘女仆），绒线手记新题「猫娘女仆·绒线一笔」；standard+diner+cyber+tide+maid五选一；全18语；复用sbagh_maid.png，仅展示不改玩法。
  * RC573: OneLine新增第三非标包 tide（既有全局潮汐手记），一笔画专属新题「潮汐手记·一线拾光」；standard+diner+cyber+tide；全18语；复用sbagh_tide.png，仅展示不改玩法。
  * RC572: OneLine新增第二非标包 cyber（既有全局赛博·霓虹协议），一笔画专属新题「霓虹线迹·一笔通路」；standard+diner+cyber；全18语；复用sbagh_cyber.png，仅展示不改玩法。
@@ -82,12 +83,31 @@ const MAID: Record<string, string> = {
   "desc": "原创全龄猫娘女仆咖啡馆绒线手记：从亮起的绒球起点起笔，一笔绕过整张软绒花边，让暗下去的绒线亮成草莓奶昔粉。深莓可可、奶油白、抹茶青柠与蜜桃金，软萌温暖，全年龄。",
 };
 
+// RC576: 古风江湖·一笔游丝（jianghu，既有全局原创全龄古风江湖风）扩至OneLine第六选项；朱砂起笔，未走石青墨线点亮描金，灯金当前/青玉环；全18语（授权DeepSeek草稿，拾海控长审校）；复用原创sbagh_jianghu.png；纯展示不改Euler/判定/撤销/日志。
+const JIANGHU: Record<string, string> = {
+  "title": "古风江湖·一笔游丝",
+  "tagline": "朱砂起笔，沿青玉墨线一笔走完回纹阵",
+  "msg_start": "从朱砂起点运笔，沿墨线一笔走完回纹阵",
+  "msg_good": "笔锋渐亮，沿着青玉铃声继续前行",
+  "msg_bad_adj": "此处墨线未相通，请换一颗相邻的墨珠",
+  "msg_bad_used": "这道回纹已描过，换一条未落的墨线",
+  "msg_undo": "轻轻回锋半寸，把刚落下的墨线收回",
+  "msg_win": "回纹全部描成啦！一笔点亮整幅游丝江湖图",
+  "counter": "已描 {0}/{1} 道回纹",
+  "btn_undo": "回锋一步",
+  "btn_new": "换盏新墨",
+  "btn_next": "再描一卷",
+  "rule": "从朱砂墨珠起笔，只能沿相邻且尚未描过的墨线一笔前行，每条墨线只描一次；描完全部回纹即完成，若走岔可回锋一步或换盏新墨。",
+  "desc": "原创全龄古风江湖墨砚小札：朱砂落笔，沿青玉墨线一笔描完全部回纹，暗下去的墨线渐次亮成描金暖光。松烟墨夜、旧宣米纸、青玉与琥珀金，清雅好玩，全年龄。",
+};
+
 export class OneLineStyle {
   static readonly DINER: string = 'diner';
   static readonly CYBER: string = 'cyber';
   static readonly TIDE: string = 'tide';
   static readonly MAID: string = 'maid';
-  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide', 'maid'];
+  static readonly JIANGHU: string = 'jianghu';
+  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu'];
 
   /** 风格包文案表入口：非标准diner返回DINER；standard不使用模板（原版界面）。 */
   static table(pack: string): Record<string, string> {
@@ -95,6 +115,7 @@ export class OneLineStyle {
     if (pack === 'cyber') { return CYBER; }
     if (pack === 'tide') { return TIDE; }
     if (pack === 'maid') { return MAID; }
+    if (pack === 'jianghu') { return JIANGHU; }
     return {};
   }
 
@@ -116,6 +137,10 @@ export class OneLineStyle {
       const m: string = MAID[field];
       if (m !== undefined && m.length > 0) { return TG(m); }
     }
+    if (pack === 'jianghu') {
+      const j: string = JIANGHU[field];
+      if (j !== undefined && j.length > 0) { return TG(j); }
+    }
     return '';
   }
 
@@ -125,6 +150,7 @@ export class OneLineStyle {
     if (pack === 'cyber') { return TG(CYBER['desc']); }
     if (pack === 'tide') { return TG(TIDE['desc']); }
     if (pack === 'maid') { return TG(MAID['desc']); }
+    if (pack === 'jianghu') { return TG(JIANGHU['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
