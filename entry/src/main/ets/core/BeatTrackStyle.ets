@@ -1,4 +1,5 @@
 /**
+ * RC570: GBeatTrack新增第四包 chuuni（既有全局「中二·羁绊解放」，专属节奏题「星海四重奏」）；standard+tide+diner+chuuni；全18语；复用sbagh_chuuni.png，仅展示不改判定/计分/生命/BEAT日志。
  * RC569: 增加 diner 第二非标准包「茶餐厅·四轨出餐铃」（standard+tide+diner）；全18语自带，复用sbagh_diner.png，仅展示层不改节奏规则/AI-free判定/计分/生命/BEAT日志。
  * RC568: GBeatTrack 节奏轨道（#399 音乐节奏）——第五款风格包宿主（standard + tide）。
  * 新题「潮汐手记·四线浪谱」：RC562原创全龄「潮汐手记·灯塔守夜」宇宙把四轨下落节奏演绎成海边守夜——四道海光沿夜浪轨道落下，守夜人跟着潮拍轻敲同色海玻璃浪鼓接光；蜜金判定线、三盏灯芯、漏接熄灯、接完潮谱通关。
@@ -40,15 +41,33 @@ const DINER: Record<string, string> = {
   "desc": "原创全龄复古街坊茶餐厅出餐手记：四色餐单光牌沿出餐轨滑下，伙记跟拍按响四盏出餐铃；奶油黄、番茄红、海盐青与蜜糖金，热气腾腾又提神，全年龄。",
 };
 
+// RC570: 中二·羁绊解放（chuuni，既有全局原创风格）扩展到GBeatTrack；节奏专属新题「星海四重奏」：四星辉化光之音符沿星轨坠落，觉醒的星海指挥以羁绊为拍叩响绯红/苍蓝/翡翠/紫晶四色星键；三枚星之护盾、失败不灭羁绊；全18语；复用原创sbagh_chuuni.png；纯展示层。
+const CHUUNI: Record<string, string> = {
+  "title": "星海四重奏",
+  "tagline": "四道星辉坠落，以羁绊为拍，唤醒沉睡的星海！",
+  "score_text": "星海共鸣 {0}",
+  "lives_text": "星之护盾 {0} 枚",
+  "msg_ready": "星海沉眠，命运的节拍正在苏醒…",
+  "msg_go": "四重星辉降临！以羁绊为拍，叩响命运的四道弦！",
+  "msg_perfect": "完美共鸣！星海为之震颤 · {0} 连奏",
+  "msg_good": "节拍接续！羁绊之光未灭 · {0} 连奏",
+  "msg_win": "四重星辉尽归于此！余下的星之护盾化作羁绊的祝福！",
+  "msg_lose": "星之护盾碎裂……但羁绊未断，约好在下一轮星海再战！",
+  "rule": "当光之音符坠入星辉判定线，以羁绊之名轻触同色星键！漏接会碎一枚星之护盾；三枚星盾尽碎，试炼暂歇。接住整段星海四重奏，便能解放沉睡的星辉！",
+  "desc": "原创全龄中二幻想节奏演出：四重星辉化作光之音符沿星轨坠落，星海指挥以羁绊为拍叩响四色星键。绯红星焰、苍蓝星辉、翡翠星芒与紫晶星轨，热血又纯真，全年龄。",
+};
+
 export class BeatTrackStyle {
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
-  static readonly IDS: string[] = ['standard', 'tide', 'diner'];
+  static readonly CHUUNI: string = 'chuuni';
+  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni'];
 
   /** 风格包文案表入口：非标准tide返回TIDE；standard保持原版。 */
   static table(pack: string): Record<string, string> {
     if (pack === 'tide') { return TIDE; }
     if (pack === 'diner') { return DINER; }
+    if (pack === 'chuuni') { return CHUUNI; }
     return {};
   }
 
@@ -62,6 +81,10 @@ export class BeatTrackStyle {
       const d: string = DINER[field];
       if (d !== undefined && d.length > 0) { return TG(d); }
     }
+    if (pack === 'chuuni') {
+      const c: string = CHUUNI[field];
+      if (c !== undefined && c.length > 0) { return TG(c); }
+    }
     return '';
   }
 
@@ -69,6 +92,7 @@ export class BeatTrackStyle {
   static packDesc(pack: string): string {
     if (pack === 'tide') { return TG(TIDE['desc']); }
     if (pack === 'diner') { return TG(DINER['desc']); }
+    if (pack === 'chuuni') { return TG(CHUUNI['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
