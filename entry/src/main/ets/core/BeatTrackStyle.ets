@@ -74,12 +74,29 @@ const CYBER: Record<string, string> = {
   "desc": "原创全龄赛博终端节奏小品：四条霓虹数据流沿冷光通道坠落，操作员在扫描线亮起时敲下四色端口完成握手。青蓝扫描线，荧光粉、酸性绿、琥珀黄与电光紫四种端口，冷静、迅捷、全年龄。",
 };
 
+// RC574: 雨林手记·四叶雨鼓（jungle，既有全局原创全龄热带雨林观察手记）扩至GBeatTrack第六选择；四色雨珠沿露水藤轨滑向金色判音线，跟林间节拍敲四叶雨鼓接雨音；三盏萤火为生命；全18语（授权DeepSeek草稿，拾海控长审校）；复用原创sbagh_jungle.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
+const JUNGLE: Record<string, string> = {
+  "title": "雨林手记·四叶雨鼓",
+  "tagline": "四滴雨珠落下，跟着林间节拍敲响四叶雨鼓",
+  "score_text": "雨律得分 {0}",
+  "lives_text": "萤火 {0} 盏",
+  "msg_ready": "雨云低垂，四叶雨鼓静静等雨…",
+  "msg_go": "雨滴落下来啦！跟着节拍敲响同色叶鼓",
+  "msg_perfect": "雨音清亮 · {0} 连拍",
+  "msg_good": "露珠接稳 · {0} 连拍",
+  "msg_win": "雨林亮起来啦！余下的萤火化作晨光加赏",
+  "msg_lose": "萤火暗下去了，雨林先歇一歇",
+  "rule": "雨滴落到金色判音线时，轻点同色叶鼓接住它；漏接会暗一盏萤火，三盏全暗就停下歇息；接完全部雨滴便通关。",
+  "desc": "原创全龄雨林观察手记：四色雨珠沿露水藤轨滑落，小小守林人跟着林间节拍轻敲四叶雨鼓接住雨音；深苔绿、奶黄晨光、橙红、青柠与木瓜橙，热闹又温柔，全年龄。",
+};
+
 export class BeatTrackStyle {
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
   static readonly CHUUNI: string = 'chuuni';
   static readonly CYBER: string = 'cyber';
-  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber'];
+  static readonly JUNGLE: string = 'jungle';
+  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle'];
 
   /** 风格包文案表入口：非标准tide返回TIDE；standard保持原版。 */
   static table(pack: string): Record<string, string> {
@@ -87,6 +104,7 @@ export class BeatTrackStyle {
     if (pack === 'diner') { return DINER; }
     if (pack === 'chuuni') { return CHUUNI; }
     if (pack === 'cyber') { return CYBER; }
+    if (pack === 'jungle') { return JUNGLE; }
     return {};
   }
 
@@ -108,6 +126,10 @@ export class BeatTrackStyle {
       const y: string = CYBER[field];
       if (y !== undefined && y.length > 0) { return TG(y); }
     }
+    if (pack === 'jungle') {
+      const j: string = JUNGLE[field];
+      if (j !== undefined && j.length > 0) { return TG(j); }
+    }
     return '';
   }
 
@@ -117,6 +139,7 @@ export class BeatTrackStyle {
     if (pack === 'diner') { return TG(DINER['desc']); }
     if (pack === 'chuuni') { return TG(CHUUNI['desc']); }
     if (pack === 'cyber') { return TG(CYBER['desc']); }
+    if (pack === 'jungle') { return TG(JUNGLE['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
