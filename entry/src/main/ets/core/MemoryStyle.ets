@@ -1,4 +1,5 @@
 /**
+ * RC562: 新增第19套（第18个非标准包）tide「潮汐手记·灯塔守夜」——原创全年龄原创海边灯塔守夜手记风，全18语自带、独立sbagh_tide.png原创徽章；海盐青/深海夜蓝/灯塔蜜金/珊瑚橘；只换展示层，不改翻牌/700毫秒翻回/AI/计分/日志。
  * 风格包 · 第三款游戏竖切片（RC544）：记忆翻牌 / Memory Match（memory）。
  * 首批开放：standard（原始经典，不读本表）+ brat 雌小鬼·杂鱼挑逗（成年版）/ nonsense 废话文学 / chibi Q版软萌治愈 / bulletin 红头通报（滚木政府架空通报宇宙）共5套；RC546 新增 steel「实干工业·滚木钢铁厂」原创工业劳动竞赛风（全18语，自绘齿轮钢锭徽章）。
  * 只改展示层：标题、副标语、三胶囊（翻牌次数/已配对/剩余对数）、状态消息（待机/已翻第一张/不匹配/继续/胜利）、重启按钮、规则脚注、配色/圆角/徽章与选择器。
@@ -277,6 +278,23 @@ const JUNGLE: Record<string, string> = {
   "msg_rule": "本手记藏 {0} 对伪装大师：每次翻两张，相同留场，不同约 700 毫秒翻回；不限时，全配对通关，翻牌越少评价越高。",
 };
 
+
+// RC562: 潮汐手记·灯塔守夜（tide）——原创全年龄海边灯塔守夜手记风；海盐青/深海夜蓝/灯塔蜜金/珊瑚橘；只换展示层，不改翻牌/700ms翻回/AI/计分/日志。
+const TIDE: Record<string, string> = {
+  "title": "灯格里，海正一对对亮起",
+  "tagline": "浪把光磨圆了，等你成双",
+  "pill_try": "已翻 {0} 回",
+  "pill_pair": "灯亮 {0}/{1} 对",
+  "pill_left": "还暗着 {0} 对",
+  "msg_idle": "{0} 对海玻璃：每次翻两张，相同就留下，不同约 700 毫秒翻回；全配好灯亮。",
+  "msg_first": "第一张，潮水替你留了个记号。",
+  "msg_mismatch": "不一样呀，约 700 毫秒后它们各自翻回去。",
+  "msg_go": "灯还亮着，慢慢翻，潮水不催。",
+  "msg_win": "{1} 对海玻璃都成了灯，{0} 次翻找，汐灯角的夜被一盏盏点亮。",
+  "btn_restart": "再守一夜灯",
+  "msg_rule": "{0} 对海玻璃：每次翻两张，相同的都留下，不同约 700 毫秒翻回；不限时，全配好就通关，少翻评价更高。",
+};
+
 export class MemoryStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
@@ -296,7 +314,8 @@ export class MemoryStyle {
   static readonly INKWASH: string = 'inkwash';
   static readonly DINER: string = 'diner';
   static readonly JUNGLE: string = 'jungle';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner', 'jungle'];
+  static readonly TIDE: string = 'tide';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner', 'jungle', 'tide'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -316,6 +335,7 @@ export class MemoryStyle {
     if (pack === 'inkwash') { return INKWASH; }
     if (pack === 'diner') { return DINER; }
     if (pack === 'jungle') { return JUNGLE; }
+    if (pack === 'tide') { return TIDE; }
     return {};
   }
 
@@ -354,6 +374,7 @@ export class MemoryStyle {
     if (pack === "inkwash") { return TG("原创全年龄水墨小品：宣纸留白为底，墨色浓淡与一点朱砂印相映，落笔点墨即成双。"); }
     if (pack === "diner") { return TG("复古街坊茶餐厅手记：奶茶、菠萝油、蛋挞满桌，淡奶黄配烘烤奶茶棕，全年龄原创的温暖烟火气。"); }
     if (pack === "jungle") { return TG("翻开雨林手记，拨蕨叶寻巨嘴鸟与树蛙；深绿橙青柠撞色，全年龄原创。"); }
+    if (pack === "tide") { return TG("原创海边灯塔手记：潮退拾起磨圆的海玻璃，成对摆进灯格便亮起暖灯；海盐青、蜜金与珊瑚，全年龄。"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }

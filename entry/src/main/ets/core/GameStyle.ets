@@ -23,6 +23,7 @@
  *   · RC559 新增第 18 套 jungle「雨林手记·绿野寻踪」原创全年龄热带雨林博物观察/探险手记风（全18语；内部id jungle，经grep确认未占用；豆包CLI起草精简中文文案并直出满幅原创巨嘴鸟雨林珐琅徽章，经拾海审校/核验采用；RC558已完成三方picker desc自适应修复）。
  *   · 其余游戏 ids() 仍仅返回 ['standard']。
  *   · 其他游戏 ids() 仍仅返回 ['standard']（默认标准，不受影响）。
+ *   · RC562 新增 Memory 第 19 套 tide「潮汐手记·灯塔守夜」原创全年龄海边灯塔守夜手记风（虚构汐灯角守夜人；海盐青/深海夜蓝/灯塔蜜金/珊瑚橘；全18语自带、独立原创徽章 sbagh_tide.png；MemoryStyle.ets+ids修改仅展示层，不改翻牌/AI/计分/日志）。
  */
 import { ProgressStore } from './ProgressStore';
 
@@ -38,7 +39,7 @@ export class GameStyle {
       return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle'];
     }
     if (gameId === 'memory') {
-      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner', 'jungle'];
+      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner', 'jungle', 'tide'];
     }
     return ['standard'];
   }

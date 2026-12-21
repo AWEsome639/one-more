@@ -1,4 +1,5 @@
 /**
+ * RC562: 共享风格包名新增 tide「潮汐手记·灯塔守夜」（Memory第19套原创海边灯塔守夜手记风；packName已供风格picker使用）。
  * #438 虎羊棋 Bagh-Chal —— 展示层「风格包」文案表（RC538 竖切片）。
  *
  * 只作用于展示层：标题/副标语/胶囊/状态/消息/提示与理由/按钮的语气 + 排版 + 配色 + 徽章。
@@ -451,6 +452,7 @@ export class BaghStyle {
     if (pack === 'inkwash') { return TG('水墨留白·翻牌小帖'); }
     if (pack === 'diner') { return TG('茶餐厅·伙记手记'); }
     if (pack === 'jungle') { return TG('雨林手记·绿野寻踪'); }
+    if (pack === 'tide') { return TG('潮汐手记·灯塔守夜'); }
     return TG('标准');
   }
 
