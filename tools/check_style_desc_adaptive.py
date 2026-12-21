@@ -50,7 +50,7 @@ def style_ids(rel, cls):
     t = io.open(os.path.join(ROOT, rel), encoding='utf-8').read()
     m = re.search(r'class ' + cls + r'\b[\s\S]*?static readonly IDS: string\[\] = \[([^\]]*)\];', t)
     return re.findall(r"'([^']+)'", m.group(1)) if m else []
-for game, rel, cls in [('memory', r'entry\src\main\ets\core\MemoryStyle.ets', 'MemoryStyle'), ('whac', r'entry\src\main\ets\core\WhacStyle.ets', 'WhacStyle')]:
+for game, rel, cls in [('memory', r'entry\src\main\ets\core\MemoryStyle.ets', 'MemoryStyle'), ('whac', r'entry\src\main\ets\core\WhacStyle.ets', 'WhacStyle'), ('bagh_chal', r'entry\src\main\ets\core\BaghStyle.ets', 'BaghStyle')]:
     ids = style_ids(rel, cls); allow = whitelist(game)
     missing = [x for x in ids if x not in allow]
     if not ids or missing:
@@ -60,4 +60,4 @@ for game, rel, cls in [('memory', r'entry\src\main\ets\core\MemoryStyle.ets', 'M
 if bad:
     print('STYLEPICKER FAIL ' + '; '.join(bad))
     sys.exit(1)
-print('STYLEPICKER PASS 3/3 packDesc rows adaptive (no maxLines cap), Scroll present; WHITELIST PASS memory=%d whac=%d' % (len(style_ids(r'entry\src\main\ets\core\MemoryStyle.ets', 'MemoryStyle')), len(style_ids(r'entry\src\main\ets\core\WhacStyle.ets', 'WhacStyle'))))
+print('STYLEPICKER PASS 3/3 packDesc rows adaptive (no maxLines cap), Scroll present; WHITELIST PASS memory=%d whac=%d bagh_chal=%d' % (len(style_ids(r'entry\src\main\ets\core\MemoryStyle.ets', 'MemoryStyle')), len(style_ids(r'entry\src\main\ets\core\WhacStyle.ets', 'WhacStyle')), len(style_ids(r'entry\src\main\ets\core\BaghStyle.ets', 'BaghStyle'))))

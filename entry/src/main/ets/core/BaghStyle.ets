@@ -5,6 +5,7 @@
  * 判定、AI、计分、日志（BAGH_*）完全不读取本文件，保持规范可复算。
  * 每个模板都是一条 GameI18n.DICT 键：18 语自带（zh 原文、zh-Hant 繁体、其余 16 语显式列），
  * 不使用中英兜底。新增字段须同步 18 语并过 I18NPH/卫生审计。
+ * RC561: 雨林手记（jungle）「雨林手记·藤桥虎踪」——承接RC559 Memory/RC560 Whac原创全年龄雨林观察手记宇宙，跨游戏到第三款BaghChal，10→11套；全18语自带；只换展示层（四虎=玩家，AI羊群，温和说跃过羊访客请回家，不血腥）；真实走法/AI/五羊获胜/困毙/两和/计分/日志BAGH_*不变。
  */
 import { TG, TG2 } from './GameI18n';
 
@@ -327,6 +328,39 @@ const BULLETIN: Record<string, string> = {
   'btn_restart': '重新办理',
 };
 
+// RC561: 雨林手记·藤桥虎踪（jungle）——原创全年龄热带雨林观察站／探险手记；与Memory/Whac jungle同宇宙、同徽章、同色系；只换展示层，不改四虎/AI羊群/走法/五羊/困毙/两和/计分/日志。
+const JUNGLE: Record<string, string> = {
+  "title": "雨林手记·藤桥虎踪",
+  "tagline": "四虎守藤桥，等云朵羊群来过招",
+  "pill_cap": "跃过 {0}/{1} 只",
+  "pill_score": "手记分 {0}",
+  "pill_goat": "待就位访客 {0}",
+  "hint_left": "线索 {0}/{1}",
+  "status_over": "观察结束，收手记",
+  "status_ai": "羊群布阵中，窸窸窣窣",
+  "status_your": "轮到你，猛虎出步",
+  "msg_start": "点一只猛虎，再点高亮的落点——藤桥对弈开始啦",
+  "msg_your_turn": "轮到你啦，先点一只猛虎，再点高亮格",
+  "msg_win_stuck": "羊群挪不动啦，猛虎布好局稳稳困住——这局你赢",
+  "msg_win5": "跃过五只羊访客！猛虎收好手记，轻轻咕噜一声庆祝",
+  "msg_draw_nocap": "蹲守太久没跃过羊，双方握手，记作和棋",
+  "msg_draw_rep": "同一局面来回三次，和棋，各回各家",
+  "msg_lose": "猛虎被羊群围得没处落脚，羊群赢——温柔地赢了",
+  "msg_selected": "选中啦：蓝框走一步；绿框跃过羊并请走访客",
+  "msg_pick_first": "还没选虎呢，先点一只猛虎",
+  "msg_bad_move": "这格走不通，换只猛虎再试试",
+  "msg_jump": "嗖——跃过一只羊，请走一位访客，记一次",
+  "msg_step": "猛虎稳稳走一步",
+  "msg_no_hints": "线索用完了，接下来靠你的眼睛",
+  "msg_hint_jump": "看这儿：从闪蓝格跳到绿格，跃过红框那只羊",
+  "msg_hint_step": "提示：把闪蓝格的猛虎移到绿格",
+  "why_jump": "理由：跳后余 {0} 只羊，猛虎可落 {1} 处",
+  "why_step": "理由：走完这步，猛虎有 {0} 个合法落点，最稳",
+  "btn_hint": "问向导",
+  "btn_restart": "再摆一局",
+  "desc": "原创雨林观察站：四虎守藤桥格点，与云朵羊群对弈，轻点走步或跃过；深绿橙奶黄，全年龄。",
+};
+
 export class BaghStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
@@ -338,7 +372,8 @@ export class BaghStyle {
   static readonly MAID: string = 'maid';
   static readonly BUZZ: string = 'buzz';
   static readonly BULLETIN: string = 'bulletin';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin'];
+  static readonly JUNGLE: string = 'jungle';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin', 'jungle'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -350,6 +385,7 @@ export class BaghStyle {
     if (pack === 'maid') { return MAID; }
     if (pack === 'buzz') { return BUZZ; }
     if (pack === 'bulletin') { return BULLETIN; }
+    if (pack === 'jungle') { return JUNGLE; }
     return STD;
   }
 
@@ -388,6 +424,7 @@ export class BaghStyle {
     if (pack === 'maid') { return '🍵'; }
     if (pack === 'buzz') { return '📊'; }
     if (pack === 'bulletin') { return '📣'; }
+    if (pack === 'jungle') { return '🔍'; }
     return '💡';
   }
 
@@ -427,6 +464,7 @@ export class BaghStyle {
     if (pack === 'maid') { return TG('成年女仆｜温柔猫娘端上红茶与棋盘，礼貌治愈的陪玩语气'); }
     if (pack === 'buzz') { return TG('拉通对齐、赋能闭环——一本正经说黑话的职场玩梗语气'); }
     if (pack === 'bulletin') { return TG('滚木政府·红头通报：一本正经播报虎羊棋赛况，连落子都要走流程'); }
+    if (pack === "jungle") { return TG("原创雨林观察站：四虎守藤桥格点，与云朵羊群对弈，轻点走步或跃过；深绿橙奶黄，全年龄。"); }
     return TG('原始经典风格，默认使用');
   }
 
