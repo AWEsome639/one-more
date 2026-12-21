@@ -338,6 +338,9 @@ export class ProgressStore {
   // ★ RC544 第三款风格包游戏：记忆翻牌 memory 独立记忆，默认 standard；白名单/坏值归一在 GameStyle.normalize 里做
   const savedStyleMemory: string = p.getSync('style_memory', 'standard') as string;
   AppStorage.setOrCreate('style_memory', savedStyleMemory);
+  // ★ RC567 第四款风格包游戏：一笔画 one_line 独立记忆，默认 standard；白名单/坏值归一在 GameStyle.normalize 里做
+  const savedStyleOneLine: string = p.getSync('style_one_line', 'standard') as string;
+  AppStorage.setOrCreate('style_one_line', savedStyleOneLine);
             // ★ 启动参数 --ps theme：所有持久值都读完后再应用一次，确保不被打回（只用于真机截图）
       const forcedTheme: string = AppStorage.get<string>('forcedTheme') ?? '';
       if (forcedTheme.length > 0) {

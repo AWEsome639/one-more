@@ -1,0 +1,56 @@
+/**
+ * RC567: OneLine 一笔画（#? 欧拉路径小游戏）——第四款风格包宿主（standard + diner）。
+ * 新题「茶餐厅·一笔拉花」：RC557原创全龄复古街坊茶餐厅「茶餐厅·伙记手记」把一笔画演绎成拉花手记——亮奶泡起点，一勺奶泡沿焦糖线一笔拉完，走错撤回一笔、换杯重来、再来一杯。
+ * 只换展示层：标题/副标语/消息/计数/按钮/规则页/配色/圆角/徽章；Euler图生成、相邻未用边判定、撤销栈、通关、nextLevel、计分、ONELINE日志零改。
+ * 14字段全18语自带（DICT：zh键+zh-Hant+16译）；复用共享diner packName与RC557原创sbagh_diner.png；默认standard不改原版界面。
+ */
+import { TG } from './GameI18n';
+import { BaghStyle } from './BaghStyle';
+
+// 每条模板即 GameI18n.DICT 键；desc 为picker风格说明（现代冗余desc字段，已由integrity白名单允许）。
+const DINER: Record<string, string> = {
+  "title": "茶餐厅·一笔拉花",
+  "tagline": "一勺奶泡，一笔拉出茶餐厅的拉花",
+  "msg_start": "从亮起的奶泡点出发，一笔连起所有焦糖线",
+  "msg_good": "奶泡顺滑，继续拉花",
+  "msg_bad_adj": "这里的奶泡线还接不上，换相邻的亮点试试",
+  "msg_bad_used": "这条焦糖线已经拉过啦，换一条新线",
+  "msg_undo": "往回带一笔，撤掉刚拉好的线",
+  "msg_win": "一笔完成！热气腾腾的拉花出炉啦",
+  "counter": "这杯已拉 {0}/{1} 笔",
+  "btn_undo": "撤回一笔",
+  "btn_new": "换杯重来",
+  "btn_next": "再来一杯",
+  "rule": "从亮起的奶泡点出发，只能沿着线一笔往前走，每条线只拉一次；连完所有线就完成一杯拉花，走错可撤回一笔或换杯重来。",
+  "desc": "原创全龄复古街坊茶餐厅拉花手记：亮起奶泡起点，一笔连完焦糖线，拉出整杯热气腾腾的花纹；淡奶黄、焦糖棕、番茄红与瓷青，全年龄。",
+};
+
+export class OneLineStyle {
+  static readonly DINER: string = 'diner';
+  static readonly IDS: string[] = ['standard', 'diner'];
+
+  /** 风格包文案表入口：非标准diner返回DINER；standard不使用模板（原版界面）。 */
+  static table(pack: string): Record<string, string> {
+    if (pack === 'diner') { return DINER; }
+    return {};
+  }
+
+  /** 当前风格下某展示字段的本地化模板（仅diner有专属表；调用方只在isDiner时取用）。 */
+  static tpl(pack: string, field: string): string {
+    if (pack === 'diner') {
+      const v: string = DINER[field];
+      if (v !== undefined && v.length > 0) { return TG(v); }
+    }
+    return '';
+  }
+
+  /** picker 风格说明：diner走本宿主专属拉花desc；standard沿用共享标准说明。 */
+  static packDesc(pack: string): string {
+    if (pack === 'diner') { return TG(DINER['desc']); }
+    return BaghStyle.packDesc(pack);
+  }
+
+  static pickerTitle(): string { return BaghStyle.pickerTitle(); }
+  static pickerDesc(): string { return BaghStyle.pickerDesc(); }
+  static packName(pack: string): string { return BaghStyle.packName(pack); }
+}

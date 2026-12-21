@@ -19,7 +19,7 @@ from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core')
 EXPECT_LANGS = ['en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'zh-Hant']
-GAMES = [('memory', 'MemoryStyle.ets'), ('whac', 'WhacStyle.ets'), ('bagh_chal', 'BaghStyle.ets')]
+GAMES = [('memory', 'MemoryStyle.ets'), ('whac', 'WhacStyle.ets'), ('bagh_chal', 'BaghStyle.ets'), ('one_line', 'OneLineStyle.ets')]
 PH = re.compile(r'\{\d+\}')
 HAN = re.compile(r'[\u3400-\u9fff]')
 CTRL = re.compile(r'[\x00-\x09\x0b-\x1f\x7f]')

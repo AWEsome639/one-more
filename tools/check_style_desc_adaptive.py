@@ -16,6 +16,7 @@ CASES = [
     (r'entry\src\main\ets\games\GMemory.ets', 'MemoryStyle.packDesc(pid)'),
     (r'entry\src\main\ets\games\GBaghChal.ets', 'BaghStyle.packDesc(pid)'),
     (r'entry\src\main\ets\games\GWhac.ets', 'WhacStyle.packDesc(pid)'),
+    (r'entry\src\main\ets\games\GOneLine.ets', 'OneLineStyle.packDesc(pid)'),
 ]
 bad = []
 for rel, marker in CASES:
@@ -50,7 +51,7 @@ def style_ids(rel, cls):
     t = io.open(os.path.join(ROOT, rel), encoding='utf-8').read()
     m = re.search(r'class ' + cls + r'\b[\s\S]*?static readonly IDS: string\[\] = \[([^\]]*)\];', t)
     return re.findall(r"'([^']+)'", m.group(1)) if m else []
-for game, rel, cls in [('memory', r'entry\src\main\ets\core\MemoryStyle.ets', 'MemoryStyle'), ('whac', r'entry\src\main\ets\core\WhacStyle.ets', 'WhacStyle'), ('bagh_chal', r'entry\src\main\ets\core\BaghStyle.ets', 'BaghStyle')]:
+for game, rel, cls in [('memory', r'entry\src\main\ets\core\MemoryStyle.ets', 'MemoryStyle'), ('whac', r'entry\src\main\ets\core\WhacStyle.ets', 'WhacStyle'), ('bagh_chal', r'entry\src\main\ets\core\BaghStyle.ets', 'BaghStyle'), ('one_line', r'entry\src\main\ets\core\OneLineStyle.ets', 'OneLineStyle')]:
     ids = style_ids(rel, cls); allow = whitelist(game)
     missing = [x for x in ids if x not in allow]
     if not ids or missing:
@@ -60,4 +61,4 @@ for game, rel, cls in [('memory', r'entry\src\main\ets\core\MemoryStyle.ets', 'M
 if bad:
     print('STYLEPICKER FAIL ' + '; '.join(bad))
     sys.exit(1)
-print('STYLEPICKER PASS 3/3 packDesc rows adaptive (no maxLines cap), Scroll present; WHITELIST PASS memory=%d whac=%d bagh_chal=%d' % (len(style_ids(r'entry\src\main\ets\core\MemoryStyle.ets', 'MemoryStyle')), len(style_ids(r'entry\src\main\ets\core\WhacStyle.ets', 'WhacStyle')), len(style_ids(r'entry\src\main\ets\core\BaghStyle.ets', 'BaghStyle'))))
+print('STYLEPICKER PASS 4/4 packDesc rows adaptive (no maxLines cap), Scroll present; WHITELIST PASS memory=%d whac=%d bagh_chal=%d one_line=%d' % (len(style_ids(r'entry\src\main\ets\core\MemoryStyle.ets', 'MemoryStyle')), len(style_ids(r'entry\src\main\ets\core\WhacStyle.ets', 'WhacStyle')), len(style_ids(r'entry\src\main\ets\core\BaghStyle.ets', 'BaghStyle')), len(style_ids(r'entry\src\main\ets\core\OneLineStyle.ets', 'OneLineStyle'))))
