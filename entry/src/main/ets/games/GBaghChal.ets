@@ -1,4 +1,5 @@
 /**
+ * RC564: 把 RC562 原创全龄「潮汐手记·灯塔守夜」tide 宇宙跨到第三款风格游戏 Bagh-Chal 虎羊棋：新题「潮汐手记·藤桥灯语」；展示层配色/琥珀虎灯/海盐羊客/徽章/圆角仅tide分支；不改四虎/羊群规则、AI、计分、线索、why数值或BAGH日志。
  * #438 虎羊棋 Bagh-Chal（尼泊尔传统虎羊棋）
  * 5×5 共 25 个点：横竖线 + 两条大对角线 + 经四条边中点的菱形线（与 GamesCrafters 棋盘 SVG 一致）。
  * 玩家执 4 只猛虎（占四角），AI 执 20 只羊并先手：羊未布完时每回合放 1 只羊，放完后沿线走 1 格。
@@ -339,15 +340,15 @@ export struct GBaghChal {
 
   // ───────── 皮肤取色 ─────────
 
-  private skInk(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } return Skin.inkColor(this.theme.ink); }
-  private skSoft(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } return Skin.inkSoftColor(this.theme.inkSoft); }
+  private skInk(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } return Skin.inkColor(this.theme.ink); }
+  private skSoft(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } return Skin.inkSoftColor(this.theme.inkSoft); }
   private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
-  private skPanel(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#13271F' : '#F8F3D4'; } return Skin.altBg(this.theme.surfaceAlt); }
+  private skPanel(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#13271F' : '#F8F3D4'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } return Skin.altBg(this.theme.surfaceAlt); }
   private cardsDark(): boolean { return Skin.isDarkBg(this.skSurface()); }
   private skAccent(): string { return Skin.def().id === Skin.CLASSIC ? Palette.violet : this.skSoft(); }
-  private tigerColor(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#FFB54D' : '#AE4817'; } return this.cardsDark() ? '#FFC866' : '#B45309'; }
-  private tigerInner(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#3A2412' : '#FFF3C4'; } return this.cardsDark() ? '#3A281A' : '#FFF7E6'; }
-  private goatColor(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#D9E9D0' : '#2F6B55'; } return this.cardsDark() ? '#E2E8F0' : '#475569'; }
+  private tigerColor(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#FFB54D' : '#AE4817'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#FF9F7A' : '#A63C2B'; } return this.cardsDark() ? '#FFC866' : '#B45309'; }
+  private tigerInner(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#3A2412' : '#FFF3C4'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#3A1E1A' : '#FFF2D9'; } return this.cardsDark() ? '#3A281A' : '#FFF7E6'; }
+  private goatColor(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#D9E9D0' : '#2F6B55'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#8FE3D2' : '#0B687A'; } return this.cardsDark() ? '#E2E8F0' : '#475569'; }
   private hiSky(): string { return this.cardsDark() ? '#7DD3FC' : Palette.sky; }
   private hiEmerald(): string { return this.cardsDark() ? '#4FD1C5' : Palette.emerald; }
   private hiRose(): string { return this.cardsDark() ? '#FB9AB5' : Palette.rose; }
@@ -751,6 +752,7 @@ export struct GBaghChal {
     if (p === 'buzz') { return this.cardsDark() ? '#F0ABFC' : '#A21CAF'; }
     if (p === 'bulletin') { return this.cardsDark() ? '#FDA4AF' : '#9F1239'; }
     if (p === 'jungle') { return this.cardsDark() ? '#D9E86B' : '#176B4D'; }
+    if (p === 'tide') { return this.cardsDark() ? '#FFD27A' : '#0B5F73'; }
     // 标准包在 classic 皮肤下用同属紫色的可读变体：浅底 #6D28D9（对比 6.62–7.10）、深底 #C4B5FD（7.92–11.38）；
     // 旧 Palette.violet #8558EC 在 #F8FAFC 仅 4.36、深底仅 ~3.9，低于正文 AA 4.5。其他皮肤仍沿用 skAccent()（skSoft）。
     if (Skin.def().id === Skin.CLASSIC) { return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
@@ -768,12 +770,13 @@ export struct GBaghChal {
     if (pid === 'buzz') { return $r('app.media.sbagh_buzz'); }
     if (pid === 'bulletin') { return $r('app.media.sbagh_bulletin'); }
     if (pid === 'jungle') { return $r('app.media.sbagh_jungle'); }
+    if (pid === 'tide') { return $r('app.media.sbagh_tide'); }
     return $r('app.media.sbagh_standard');
   }
   private gapSize(): number { const p: string = this.pack(); return p === 'nonsense' ? 3 : (p === 'chuuni' || p === 'jianghu' || p === 'cyber' || p === 'maid' || p === 'buzz' || p === 'bulletin' ? 4 : 5); }
   private titleSize(): number { const p: string = this.pack(); return p === 'nonsense' ? FontSize.sm : (p === 'chuuni' || p === 'jianghu' || p === 'cyber' || p === 'maid' || p === 'buzz' || p === 'bulletin' ? FontSize.md : FontSize.lg); }
   private titleItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'chuuni' || p === 'cyber'; }
-  private titleSpacing(): number { const p: string = this.pack(); return p === 'nonsense' ? 0.3 : (p === 'chibi' ? 0.8 : (p === 'chuuni' ? 1.0 : (p === 'jianghu' ? 1.6 : (p === 'cyber' ? 1.8 : (p === 'maid' ? 0.4 : (p === 'buzz' ? 0.6 : (p === 'bulletin' ? 1.0 : (p === 'jungle' ? 0.8 : 0)))))))); }
+  private titleSpacing(): number { const p: string = this.pack(); return p === 'nonsense' ? 0.3 : (p === 'chibi' ? 0.8 : (p === 'chuuni' ? 1.0 : (p === 'jianghu' ? 1.6 : (p === 'cyber' ? 1.8 : (p === 'maid' ? 0.4 : (p === 'buzz' ? 0.6 : (p === 'bulletin' ? 1.0 : (p === 'jungle' || p === 'tide' ? 0.8 : 0)))))))); }
   private titleLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 4 : (p === 'standard' ? 1 : ((p === 'cyber' || p === 'maid' || p === 'buzz' || p === 'bulletin') ? 3 : 2)); }
   private tagSize(): number { const p: string = this.pack(); return p === 'nonsense' ? FontSize.xxs : (p === 'chuuni' || p === 'jianghu' || p === 'cyber' || p === 'maid' || p === 'buzz' || p === 'bulletin' ? FontSize.xs : FontSize.sm); }
   private tagLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'standard' ? 2 : ((p === 'cyber' || p === 'maid' || p === 'buzz' || p === 'bulletin') ? 4 : 3)); }
@@ -781,12 +784,12 @@ export struct GBaghChal {
   private pillPadV(): number { return this.pack() === 'nonsense' ? 4 : 6; }
   private pillPadH(): number { return this.pack() === 'nonsense' ? 10 : 12; }
   private pillMarV(): number { return this.pack() === 'nonsense' ? 1 : 2; }
-  private pillRadius(): number { const p: string = this.pack(); return p === 'brat' ? 18 : (p === 'nonsense' ? 5 : (p === 'chibi' ? 16 : (p === 'chuuni' ? 8 : (p === 'jianghu' ? 3 : (p === 'cyber' ? 2 : (p === 'maid' ? 14 : (p === 'buzz' ? 6 : (p === 'bulletin' ? 4 : (p === 'jungle' ? 20 : 10))))))))); }
+  private pillRadius(): number { const p: string = this.pack(); return p === 'brat' ? 18 : (p === 'nonsense' ? 5 : (p === 'chibi' ? 16 : (p === 'chuuni' ? 8 : (p === 'jianghu' ? 3 : (p === 'cyber' ? 2 : (p === 'maid' ? 14 : (p === 'buzz' ? 6 : (p === 'bulletin' ? 4 : (p === 'jungle' || p === 'tide' ? 20 : 10))))))))); }
   private pillBorder(): string { return this.isStd() ? Skin.def().line : this.styAccent(); }
   private pillBorderW(): number {
     const p: string = this.pack();
     if (this.isStd()) { return 1; }
-    if (p === 'jungle') { return 2.0; }
+    if (p === 'jungle' || p === 'tide') { return 2.0; }
     if (p === 'chuuni') { return 1.8; }
     if (p === 'jianghu') { return 1.2; }
     if (p === 'cyber') { return 1.6; }
@@ -794,7 +797,7 @@ export struct GBaghChal {
     if (p === 'buzz' || p === 'bulletin') { return 1.5; }
     return 1.4;
   }
-  private pillBg(): string { const p: string = this.pack(); return p === 'nonsense' || p === 'jianghu' || p === 'cyber' || p === 'buzz' || p === 'bulletin' || p === 'jungle' ? this.skPanel() : this.skSurface(); }
+  private pillBg(): string { const p: string = this.pack(); return p === 'nonsense' || p === 'jianghu' || p === 'cyber' || p === 'buzz' || p === 'bulletin' || p === 'jungle' || p === 'tide' ? this.skPanel() : this.skSurface(); }
   private pillWeight(): FontWeight { const p: string = this.pack(); return p === 'nonsense' || p === 'jianghu' ? FontWeight.Normal : FontWeight.Bold; }
   private pillLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 4 : (p === 'standard' ? 1 : ((p === 'cyber' || p === 'maid' || p === 'buzz' || p === 'bulletin') ? 3 : 2)); }
   private statusLines(): number { return this.isStd() ? 1 : 2; }
@@ -804,7 +807,7 @@ export struct GBaghChal {
   private msgLines(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'standard' ? 3 : ((p === 'cyber' || p === 'maid' || p === 'buzz' || p === 'bulletin') ? 5 : 4)); }
   private whyLines(): number { const p: string = this.pack(); return p === 'nonsense' || p === 'cyber' || p === 'maid' || p === 'buzz' || p === 'bulletin' ? 5 : (p === 'standard' ? 3 : 4); }
   private btnHeight(): number { const p: string = this.pack(); return p === 'nonsense' ? 34 : (p === 'chuuni' || p === 'jianghu' || p === 'cyber' || p === 'maid' || p === 'buzz' || p === 'bulletin' ? 36 : 38); }
-  private btnRadius(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'chuuni' ? 8 : (p === 'jianghu' ? 3 : (p === 'cyber' ? 2 : (p === 'maid' ? 14 : (p === 'buzz' ? 6 : (p === 'bulletin' ? 4 : (p === 'jungle' ? 20 : 19))))))); }
+  private btnRadius(): number { const p: string = this.pack(); return p === 'nonsense' ? 5 : (p === 'chuuni' ? 8 : (p === 'jianghu' ? 3 : (p === 'cyber' ? 2 : (p === 'maid' ? 14 : (p === 'buzz' ? 6 : (p === 'bulletin' ? 4 : (p === 'jungle' || p === 'tide' ? 20 : 19))))))); }
   private btnBorderW(): number { return this.isStd() ? 0 : 1; }
   private btnBorder(): string { return this.isStd() ? this.skSurface() : this.styAccent(); }
   private msgStyleItalic(): boolean { const p: string = this.pack(); return p === 'nonsense' || p === 'chuuni'; }
@@ -873,9 +876,9 @@ export struct GBaghChal {
           }
 
           Row({ space: Space.xs }) {
-            Button(BaghStyle.tpl(this.pack(), 'btn_hint')).fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.pack() === 'jungle' ? this.skPanel() : this.skSurface()).borderRadius(this.btnRadius()).border({ width: this.btnBorderW(), color: this.btnBorder() }).height(this.btnHeight()).padding({ left: 2, right: 2 }).layoutWeight(1)
+            Button(BaghStyle.tpl(this.pack(), 'btn_hint')).fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.pack() === 'jungle' || this.pack() === 'tide' ? this.skPanel() : this.skSurface()).borderRadius(this.btnRadius()).border({ width: this.btnBorderW(), color: this.btnBorder() }).height(this.btnHeight()).padding({ left: 2, right: 2 }).layoutWeight(1)
               .enabled(this.hintUsable()).opacity(this.hintUsable() ? 1 : 0.45).onClick(() => { this.hint(); })
-            Button(BaghStyle.tpl(this.pack(), 'btn_restart')).fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.pack() === 'jungle' ? this.skPanel() : this.skSurface()).borderRadius(this.btnRadius()).border({ width: this.btnBorderW(), color: this.btnBorder() }).height(this.btnHeight()).padding({ left: 2, right: 2 }).layoutWeight(1)
+            Button(BaghStyle.tpl(this.pack(), 'btn_restart')).fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.pack() === 'jungle' || this.pack() === 'tide' ? this.skPanel() : this.skSurface()).borderRadius(this.btnRadius()).border({ width: this.btnBorderW(), color: this.btnBorder() }).height(this.btnHeight()).padding({ left: 2, right: 2 }).layoutWeight(1)
               .onClick(() => { this.restartNow(); })
           }
           .width('100%')
@@ -886,7 +889,7 @@ export struct GBaghChal {
               .fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(2).textAlign(TextAlign.Center)
           }
           .padding({ left: 10, right: 10, top: 4, bottom: 4 }).margin({ top: 2 })
-          .backgroundColor(this.skPanel()).borderRadius(this.pack() === 'jungle' ? 20 : 12)
+          .backgroundColor(this.skPanel()).borderRadius(this.pack() === 'jungle' || this.pack() === 'tide' ? 20 : 12)
           .onClick(() => { this.pickerOpen = true; })
         }
         .width('100%')
