@@ -1,4 +1,5 @@
 /**
+ * RC572: OneLine新增第二非标包 cyber（既有全局赛博·霓虹协议），一笔画专属新题「霓虹线迹·一笔通路」；standard+diner+cyber；全18语；复用sbagh_cyber.png，仅展示不改玩法。
  * RC567: OneLine 一笔画（#? 欧拉路径小游戏）——第四款风格包宿主（standard + diner）。
  * 新题「茶餐厅·一笔拉花」：RC557原创全龄复古街坊茶餐厅「茶餐厅·伙记手记」把一笔画演绎成拉花手记——亮奶泡起点，一勺奶泡沿焦糖线一笔拉完，走错撤回一笔、换杯重来、再来一杯。
  * 只换展示层：标题/副标语/消息/计数/按钮/规则页/配色/圆角/徽章；Euler图生成、相邻未用边判定、撤销栈、通关、nextLevel、计分、ONELINE日志零改。
@@ -25,13 +26,33 @@ const DINER: Record<string, string> = {
   "desc": "原创全龄复古街坊茶餐厅拉花手记：亮起奶泡起点，一笔连完焦糖线，拉出整杯热气腾腾的花纹；淡奶黄、焦糖棕、番茄红与瓷青，全年龄。",
 };
 
+// RC572: 赛博·霓虹协议（cyber，既有全局原创终端风格）扩至OneLine第四宿主第二非标包；新题「霓虹线迹·一笔通路」：从亮起信号起点一笔接通整张霓虹电路，未走暗线/已走青蓝脉冲/当前琥珀光标；纯一笔画无命数；全18语（豆包6组+desc草稿，拾海压缩HUD/desc）；复用原创sbagh_cyber.png；纯展示不改Euler图/判定/撤销/日志。
+const CYBER: Record<string, string> = {
+  "title": "霓虹线迹·一笔通路",
+  "tagline": "从光缆起点出发，一笔接通所有霓虹线迹",
+  "msg_start": "从高亮起点注入信号，一笔接通全部线缆",
+  "msg_good": "通路接通，继续沿光缆前进",
+  "msg_bad_adj": "此路未直连，请选择与当前节点相邻的亮线",
+  "msg_bad_used": "该线缆已传输过信号，换一条未走通路",
+  "msg_undo": "回退一步，撤销刚才的线缆接通",
+  "msg_win": "全部节点接通！一笔完成光路握手",
+  "counter": "已接通 {0}/{1} 条通道",
+  "btn_undo": "回退一缆",
+  "btn_new": "重载线路",
+  "btn_next": "下一回路",
+  "rule": "从高亮起点注入信号，只沿相邻未用线缆一笔前进，每条线缆仅接通一次；走完全部线缆即完成光路，误接可回退一步或重载线路。",
+  "desc": "原创全龄赛博终端一笔画小品：从亮起的信号起点出发，一笔接通整张霓虹电路。未通线缆如冷光暗线，已通线缆点亮为青蓝脉冲，当前节点如终端光标；深海军蓝、霓虹青、脉冲粉与酸性绿，冷静益智，全年龄。",
+};
+
 export class OneLineStyle {
   static readonly DINER: string = 'diner';
-  static readonly IDS: string[] = ['standard', 'diner'];
+  static readonly CYBER: string = 'cyber';
+  static readonly IDS: string[] = ['standard', 'diner', 'cyber'];
 
   /** 风格包文案表入口：非标准diner返回DINER；standard不使用模板（原版界面）。 */
   static table(pack: string): Record<string, string> {
     if (pack === 'diner') { return DINER; }
+    if (pack === 'cyber') { return CYBER; }
     return {};
   }
 
@@ -41,12 +62,17 @@ export class OneLineStyle {
       const v: string = DINER[field];
       if (v !== undefined && v.length > 0) { return TG(v); }
     }
+    if (pack === 'cyber') {
+      const c: string = CYBER[field];
+      if (c !== undefined && c.length > 0) { return TG(c); }
+    }
     return '';
   }
 
   /** picker 风格说明：diner走本宿主专属拉花desc；standard沿用共享标准说明。 */
   static packDesc(pack: string): string {
     if (pack === 'diner') { return TG(DINER['desc']); }
+    if (pack === 'cyber') { return TG(CYBER['desc']); }
     return BaghStyle.packDesc(pack);
   }
 

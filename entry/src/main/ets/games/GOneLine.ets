@@ -1,4 +1,5 @@
 /**
+ * RC572: OneLine新增第二非标包 cyber「霓虹线迹·一笔通路」；standard+diner+cyber，仅展示层不改玩法。
  * RC567: 第四款风格包宿主 OneLine 一笔画——standard + diner。diner 专属新题「茶餐厅·一笔拉花」：亮起奶泡起点，一勺奶泡沿焦糖线一笔拉完，撤回一笔/换杯重来/再来一杯。只换展示层文案/配色/徽章/控件，不改 Euler 图、走边判定、撤销栈、通关、计分、日志。
  * 一笔画 / One Line —— 欧拉路径小游戏（2026-12-05，大胆做游戏）
  *
@@ -81,31 +82,33 @@ export struct GOneLine {
   // ───────── 风格包（RC567第四宿主；仅展示层，标准包保持原版界面）─────────
   private pack(): string { return GameStyle.normalize('one_line', this.styleRaw); }
   private isDiner(): boolean { return this.pack() === 'diner'; }
+  private isCyber(): boolean { return this.pack() === 'cyber'; }
+  private isAlt(): boolean { return this.isDiner() || this.isCyber(); }
   private cardsDark(): boolean { return Skin.isDarkBg(Skin.surfaceBg(this.theme.surface)); }
   private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
-  private skInk(): string { return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Skin.inkColor(this.theme.ink); }
-  private skSoft(): string { return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.inkSoftColor(this.theme.inkSoft); }
-  private skPanel(): string { if (this.isDiner()) { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; } return Skin.altBg(this.theme.surfaceAlt); }
-  private styAccent(): string { if (this.isDiner()) { return this.cardsDark() ? '#FFD166' : '#8A4B2A'; } return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
-  private onAccent(): string { return this.isDiner() ? (this.cardsDark() ? '#2B1B12' : '#FFFFFF') : '#FFFFFF'; }
-  private dinerBg(): string { return this.cardsDark() ? '#160F0C' : '#FFF9EC'; }
-  private usedLineColor(): string { return this.isDiner() ? (this.cardsDark() ? '#FFD166' : '#B84A19') : Palette.primary; }
-  private unusedLineColor(): string { return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.def().boardLine; }
-  private startDotColor(): string { return this.isDiner() ? (this.cardsDark() ? '#FF8A75' : '#B23B30') : Palette.primary; }
-  private curDotColor(): string { return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Palette.primaryDeep; }
-  private idleDotFill(): string { return this.isDiner() ? (this.cardsDark() ? '#3A2418' : '#FFFDF5') : Skin.def().surface; }
-  private dotStroke(): string { return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#6B4F3A') : Skin.def().line; }
+  private skInk(): string { if (this.isCyber()) { return this.cardsDark() ? '#E0F7FA' : '#083344'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Skin.inkColor(this.theme.ink); }
+  private skSoft(): string { if (this.isCyber()) { return this.cardsDark() ? '#A5F3FC' : '#155E75'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.inkSoftColor(this.theme.inkSoft); }
+  private skPanel(): string { if (this.isCyber()) { return this.cardsDark() ? '#06263D' : '#D5F3F8'; } if (this.isDiner()) { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; } return Skin.altBg(this.theme.surfaceAlt); }
+  private styAccent(): string { if (this.isCyber()) { return this.cardsDark() ? '#38BDF8' : '#0369A1'; } if (this.isDiner()) { return this.cardsDark() ? '#FFD166' : '#8A4B2A'; } return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
+  private onAccent(): string { if (this.isCyber()) { return this.cardsDark() ? '#04202D' : '#FFFFFF'; } return this.isDiner() ? (this.cardsDark() ? '#2B1B12' : '#FFFFFF') : '#FFFFFF'; }
+  private dinerBg(): string { if (this.isCyber()) { return this.cardsDark() ? '#031723' : '#EAF9FC'; } return this.cardsDark() ? '#160F0C' : '#FFF9EC'; }
+  private usedLineColor(): string { if (this.isCyber()) { return '#67E8F9'; } return this.isDiner() ? (this.cardsDark() ? '#FFD166' : '#B84A19') : Palette.primary; }
+  private unusedLineColor(): string { if (this.isCyber()) { return '#2F7591'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.def().boardLine; }
+  private startDotColor(): string { if (this.isCyber()) { return '#F472B6'; } return this.isDiner() ? (this.cardsDark() ? '#FF8A75' : '#B23B30') : Palette.primary; }
+  private curDotColor(): string { if (this.isCyber()) { return '#FBBF24'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Palette.primaryDeep; }
+  private idleDotFill(): string { if (this.isCyber()) { return '#06263D'; } return this.isDiner() ? (this.cardsDark() ? '#3A2418' : '#FFFDF5') : Skin.def().surface; }
+  private dotStroke(): string { if (this.isCyber()) { return '#38BDF8'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#6B4F3A') : Skin.def().line; }
 
   /** 只映射展示文案：kind 是既有消息事件；判定/计分/日志完全不读这里。 */
   private msgForKind(kind: string): string {
-    if (this.isDiner()) {
+    if (this.isAlt()) {
       let key: string = 'msg_start';
       if (kind === 'good') { key = 'msg_good'; }
       else if (kind === 'bad_adj') { key = 'msg_bad_adj'; }
       else if (kind === 'bad_used') { key = 'msg_bad_used'; }
       else if (kind === 'undo') { key = 'msg_undo'; }
       else if (kind === 'win') { key = 'msg_win'; }
-      return OneLineStyle.tpl('diner', key);
+      return OneLineStyle.tpl(this.pack(), key);
     }
     if (kind === 'good') { return TG('好，继续'); }
     if (kind === 'bad_adj') { return TG('只能走相邻的线'); }
@@ -116,8 +119,8 @@ export struct GOneLine {
   }
   private setMsg(kind: string): void { this.msgKind = kind; this.msg = this.msgForKind(kind); }
   private counterText(): string {
-    if (this.isDiner()) {
-      return OneLineStyle.tpl('diner', 'counter').replace('{0}', String(this.usedCount)).replace('{1}', String(this.totalEdges));
+    if (this.isAlt()) {
+      return OneLineStyle.tpl(this.pack(), 'counter').replace('{0}', String(this.usedCount)).replace('{1}', String(this.totalEdges));
     }
     return TG('已走') + ' ' + String(this.usedCount) + ' / ' + String(this.totalEdges);
   }
@@ -340,8 +343,8 @@ LanRace.noteDone();
       ctx.arc(p[0], p[1], r, 0, Math.PI * 2);
       ctx.fillStyle = i === this.start ? this.startDotColor() : (i === this.cur ? this.curDotColor() : this.idleDotFill());
       ctx.fill();
-      ctx.lineWidth = this.isDiner() ? 2.4 : 2;
-      ctx.strokeStyle = this.dotStroke();
+      ctx.lineWidth = this.isAlt() ? (this.isCyber() ? 2.8 : 2.4) : 2;
+      ctx.strokeStyle = this.isCyber() ? ((i === this.start || i === this.cur) ? '#041526' : this.dotStroke()) : this.dotStroke();
       ctx.stroke();
     }
   }
@@ -351,38 +354,42 @@ LanRace.noteDone();
       Scroll() {
         Column({ space: Space.sm }) {
           Row({ space: Space.xs }) {
-            if (this.isDiner()) {
+            if (this.isCyber()) {
+              Image($r('app.media.sbagh_cyber')).width(26).height(26).objectFit(ImageFit.Contain).borderRadius(7)
+            } else if (this.isDiner()) {
               Image($r('app.media.sbagh_diner')).width(26).height(26).objectFit(ImageFit.Contain).borderRadius(7)
             }
-            Text(this.isDiner() ? OneLineStyle.tpl('diner', 'title') : TG('一笔画'))
-              .fontSize(this.isDiner() ? FontSize.md : FontSize.lg).fontWeight(FontWeight.Bold)
-              .letterSpacing(this.isDiner() ? 0.8 : 0)
-              .fontColor(this.skInk())
+            Text(this.isAlt() ? OneLineStyle.tpl(this.pack(), 'title') : TG('一笔画'))
+              .fontSize(this.isAlt() ? FontSize.md : FontSize.lg).fontWeight(FontWeight.Bold)
+              .fontStyle(this.isCyber() ? FontStyle.Italic : FontStyle.Normal)
+              .letterSpacing(this.isCyber() ? 1.8 : (this.isAlt() ? 0.8 : 0))
+              .fontColor(this.isCyber() ? this.styAccent() : this.skInk())
           }
           .justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
-          if (this.isDiner()) {
-            Text(OneLineStyle.tpl('diner', 'tagline'))
+          if (this.isAlt()) {
+            Text(OneLineStyle.tpl(this.pack(), 'tagline'))
               .fontSize(FontSize.xs).fontColor(this.styAccent())
+              .letterSpacing(this.isCyber() ? 0.4 : 0)
               .textAlign(TextAlign.Center).maxLines(3)
           }
           Text(this.msg)
-            .fontSize(this.isDiner() ? FontSize.sm : FontSize.xs)
-            .fontWeight(this.isDiner() ? FontWeight.Bold : FontWeight.Normal)
-            .fontColor(this.isDiner() ? this.skInk() : Skin.inkSoftColor(this.theme.inkSoft))
+            .fontSize(this.isAlt() ? FontSize.sm : FontSize.xs)
+            .fontWeight(this.isAlt() ? FontWeight.Bold : FontWeight.Normal)
+            .fontColor(this.isAlt() ? this.skInk() : Skin.inkSoftColor(this.theme.inkSoft))
             .textAlign(TextAlign.Center)
           Text(this.counterText())
-            .fontSize(this.isDiner() ? FontSize.xs : FontSize.xxs)
-            .fontWeight(this.isDiner() ? FontWeight.Bold : FontWeight.Normal)
-            .fontColor(this.isDiner() ? this.skInk() : Skin.inkSoftColor(this.theme.inkSoft))
-            .padding({ left: this.isDiner() ? 12 : 0, right: this.isDiner() ? 12 : 0, top: this.isDiner() ? 5 : 0, bottom: this.isDiner() ? 5 : 0 })
-            .backgroundColor(this.isDiner() ? this.skPanel() : '#00000000')
-            .borderRadius(this.isDiner() ? 18 : 0)
-            .border({ width: this.isDiner() ? 1.4 : 0, color: this.styAccent() })
+            .fontSize(this.isAlt() ? FontSize.xs : FontSize.xxs)
+            .fontWeight(this.isAlt() ? FontWeight.Bold : FontWeight.Normal)
+            .fontColor(this.isAlt() ? this.skInk() : Skin.inkSoftColor(this.theme.inkSoft))
+            .padding({ left: this.isAlt() ? 12 : 0, right: this.isAlt() ? 12 : 0, top: this.isAlt() ? 5 : 0, bottom: this.isAlt() ? 5 : 0 })
+            .backgroundColor(this.isAlt() ? this.skPanel() : '#00000000')
+            .borderRadius(this.isCyber() ? 8 : (this.isAlt() ? 18 : 0))
+            .border({ width: this.isAlt() ? (this.isCyber() ? 1.2 : 1.4) : 0, color: this.styAccent() })
           Canvas(this.ctx)
             .width(this.boardSize).height(this.boardSize)
-            .backgroundColor(this.isDiner() ? this.skPanel() : Skin.def().boardLight)
-            .borderRadius(this.isDiner() ? 18 : Radius.sm)
-            .border({ width: this.isDiner() ? 2 : 1, color: this.isDiner() ? this.styAccent() : this.theme.line })
+            .backgroundColor(this.isAlt() ? (this.isCyber() ? '#041526' : this.skPanel()) : Skin.def().boardLight)
+            .borderRadius(this.isAlt() ? (this.isCyber() ? 10 : 18) : Radius.sm)
+            .border({ width: this.isAlt() ? (this.isCyber() ? 1.5 : 2) : 1, color: this.isAlt() ? this.styAccent() : this.theme.line })
             .onReady(() => { this.ready = true; this.draw(); })
             .onTouch((e: TouchEvent) => {
               if (e.type === TouchType.Up && e.changedTouches.length > 0) {
@@ -390,48 +397,48 @@ LanRace.noteDone();
               }
             })
           Row({ space: Space.md }) {
-            Text(this.isDiner() ? OneLineStyle.tpl('diner', 'btn_undo') : TG('撤销'))
-              .fontSize(FontSize.xs).fontWeight(this.isDiner() ? FontWeight.Bold : FontWeight.Normal)
-              .fontColor(this.isDiner() ? this.skInk() : this.theme.ink)
+            Text(this.isAlt() ? OneLineStyle.tpl(this.pack(), 'btn_undo') : TG('撤销'))
+              .fontSize(FontSize.xs).fontWeight(this.isAlt() ? FontWeight.Bold : FontWeight.Normal)
+              .fontColor(this.isAlt() ? this.skInk() : this.theme.ink)
               .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
-              .backgroundColor(this.isDiner() ? this.skPanel() : this.theme.surfaceAlt)
-              .borderRadius(this.isDiner() ? 18 : Radius.full)
-              .border({ width: this.isDiner() ? 1.4 : 0, color: this.styAccent() })
+              .backgroundColor(this.isAlt() ? this.skPanel() : this.theme.surfaceAlt)
+              .borderRadius(this.isCyber() ? 8 : (this.isAlt() ? 18 : Radius.full))
+              .border({ width: this.isAlt() ? (this.isCyber() ? 1.2 : 1.4) : 0, color: this.styAccent() })
               .onClick(() => { Haptics.tap(); this.undo(); })
-            Text(this.isDiner() ? OneLineStyle.tpl('diner', 'btn_new') : TG('换一题'))
-              .fontSize(FontSize.xs).fontWeight(this.isDiner() ? FontWeight.Bold : FontWeight.Normal)
-              .fontColor(this.isDiner() ? this.skInk() : this.theme.ink)
+            Text(this.isAlt() ? OneLineStyle.tpl(this.pack(), 'btn_new') : TG('换一题'))
+              .fontSize(FontSize.xs).fontWeight(this.isAlt() ? FontWeight.Bold : FontWeight.Normal)
+              .fontColor(this.isAlt() ? this.skInk() : this.theme.ink)
               .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
-              .backgroundColor(this.isDiner() ? this.skPanel() : this.theme.surfaceAlt)
-              .borderRadius(this.isDiner() ? 18 : Radius.full)
-              .border({ width: this.isDiner() ? 1.4 : 0, color: this.styAccent() })
+              .backgroundColor(this.isAlt() ? this.skPanel() : this.theme.surfaceAlt)
+              .borderRadius(this.isCyber() ? 8 : (this.isAlt() ? 18 : Radius.full))
+              .border({ width: this.isAlt() ? (this.isCyber() ? 1.2 : 1.4) : 0, color: this.styAccent() })
               .onClick(() => { Haptics.tap(); this.reset(); })
             if (this.over) {
-              Text(this.isDiner() ? OneLineStyle.tpl('diner', 'btn_next') : TG('下一题'))
-                .fontSize(FontSize.xs).fontWeight(this.isDiner() ? FontWeight.Bold : FontWeight.Normal)
-                .fontColor(this.isDiner() ? this.onAccent() : Accent.inkOn(Palette.primary))
+              Text(this.isAlt() ? OneLineStyle.tpl(this.pack(), 'btn_next') : TG('下一题'))
+                .fontSize(FontSize.xs).fontWeight(this.isAlt() ? FontWeight.Bold : FontWeight.Normal)
+                .fontColor(this.isAlt() ? this.onAccent() : Accent.inkOn(Palette.primary))
                 .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
-                .backgroundColor(this.isDiner() ? this.styAccent() : Palette.primary)
-                .borderRadius(this.isDiner() ? 18 : Radius.full)
+                .backgroundColor(this.isAlt() ? this.styAccent() : Palette.primary)
+                .borderRadius(this.isCyber() ? 8 : (this.isAlt() ? 18 : Radius.full))
                 .onClick(() => { Haptics.tap(); this.nextLevel(); })
             }
           }
-          Text(this.isDiner() ? OneLineStyle.tpl('diner', 'rule') : TG('从起点出发，一笔走完所有线'))
-            .fontSize(FontSize.xxs).fontColor(this.isDiner() ? this.skSoft() : Skin.inkSoftColor(this.theme.inkSoft))
-            .textAlign(TextAlign.Center).maxLines(this.isDiner() ? 6 : 4)
+          Text(this.isAlt() ? OneLineStyle.tpl(this.pack(), 'rule') : TG('从起点出发，一笔走完所有线'))
+            .fontSize(FontSize.xxs).fontColor(this.isAlt() ? this.skSoft() : Skin.inkSoftColor(this.theme.inkSoft))
+            .textAlign(TextAlign.Center).maxLines(this.isAlt() ? 6 : 4)
           Row({ space: 4 }) {
             Text(OneLineStyle.pickerTitle() + ' · ' + OneLineStyle.packName(this.pack()) + ' ▾')
-              .fontSize(FontSize.xxs).fontColor(this.isDiner() ? this.skSoft() : Skin.inkSoftColor(this.theme.inkSoft))
+              .fontSize(FontSize.xxs).fontColor(this.isAlt() ? this.skSoft() : Skin.inkSoftColor(this.theme.inkSoft))
               .maxLines(2).textAlign(TextAlign.Center)
           }
           .padding({ left: 10, right: 10, top: 4, bottom: 4 }).margin({ top: 2 })
-          .backgroundColor(this.isDiner() ? this.skPanel() : this.theme.surfaceAlt)
-          .borderRadius(this.isDiner() ? 18 : 12)
+          .backgroundColor(this.isAlt() ? this.skPanel() : this.theme.surfaceAlt)
+          .borderRadius(this.isCyber() ? 8 : (this.isAlt() ? 18 : 12))
           .onClick(() => { this.pickerOpen = true; })
         }
         .width('100%')
         .constraintSize({ minHeight: '100%' })
-        .padding({ left: Space.md, right: Space.md, top: this.isDiner() ? Space.lg : Space.sm, bottom: Space.md })
+        .padding({ left: Space.md, right: Space.md, top: this.isAlt() ? Space.lg : Space.sm, bottom: Space.md })
         .alignItems(HorizontalAlign.Center)
         .justifyContent(FlexAlign.Center)
       }
@@ -456,8 +463,10 @@ LanRace.noteDone();
                   Row({ space: 8 }) {
                     if (pid === 'standard') {
                       Text('✏️').fontSize(22).width(32).height(32).lineHeight(32).textAlign(TextAlign.Center)
-                    } else {
+                    } else if (pid === 'diner') {
                       Image($r('app.media.sbagh_diner')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
+                    } else {
+                      Image($r('app.media.sbagh_cyber')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
                     }
                     Column({ space: 2 }) {
                       Text(OneLineStyle.packName(pid)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(2).width('100%')
@@ -489,7 +498,7 @@ LanRace.noteDone();
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(this.isDiner() ? this.dinerBg() : this.skSurface())
+    .backgroundColor(this.isAlt() ? this.dinerBg() : this.skSurface())
     .alignContent(Alignment.Top)
   }
 }
