@@ -1,4 +1,5 @@
 /**
+ * RC573: OneLine新增第三非标包 tide「潮汐手记·一线拾光」；standard+diner+cyber+tide，仅展示层不改玩法。
  * RC572: OneLine新增第二非标包 cyber「霓虹线迹·一笔通路」；standard+diner+cyber，仅展示层不改玩法。
  * RC567: 第四款风格包宿主 OneLine 一笔画——standard + diner。diner 专属新题「茶餐厅·一笔拉花」：亮起奶泡起点，一勺奶泡沿焦糖线一笔拉完，撤回一笔/换杯重来/再来一杯。只换展示层文案/配色/徽章/控件，不改 Euler 图、走边判定、撤销栈、通关、计分、日志。
  * 一笔画 / One Line —— 欧拉路径小游戏（2026-12-05，大胆做游戏）
@@ -83,21 +84,22 @@ export struct GOneLine {
   private pack(): string { return GameStyle.normalize('one_line', this.styleRaw); }
   private isDiner(): boolean { return this.pack() === 'diner'; }
   private isCyber(): boolean { return this.pack() === 'cyber'; }
-  private isAlt(): boolean { return this.isDiner() || this.isCyber(); }
+  private isTide(): boolean { return this.pack() === 'tide'; }
+  private isAlt(): boolean { return this.isDiner() || this.isCyber() || this.isTide(); }
   private cardsDark(): boolean { return Skin.isDarkBg(Skin.surfaceBg(this.theme.surface)); }
   private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
-  private skInk(): string { if (this.isCyber()) { return this.cardsDark() ? '#E0F7FA' : '#083344'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Skin.inkColor(this.theme.ink); }
-  private skSoft(): string { if (this.isCyber()) { return this.cardsDark() ? '#A5F3FC' : '#155E75'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.inkSoftColor(this.theme.inkSoft); }
-  private skPanel(): string { if (this.isCyber()) { return this.cardsDark() ? '#06263D' : '#D5F3F8'; } if (this.isDiner()) { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; } return Skin.altBg(this.theme.surfaceAlt); }
-  private styAccent(): string { if (this.isCyber()) { return this.cardsDark() ? '#38BDF8' : '#0369A1'; } if (this.isDiner()) { return this.cardsDark() ? '#FFD166' : '#8A4B2A'; } return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
-  private onAccent(): string { if (this.isCyber()) { return this.cardsDark() ? '#04202D' : '#FFFFFF'; } return this.isDiner() ? (this.cardsDark() ? '#2B1B12' : '#FFFFFF') : '#FFFFFF'; }
-  private dinerBg(): string { if (this.isCyber()) { return this.cardsDark() ? '#031723' : '#EAF9FC'; } return this.cardsDark() ? '#160F0C' : '#FFF9EC'; }
-  private usedLineColor(): string { if (this.isCyber()) { return '#67E8F9'; } return this.isDiner() ? (this.cardsDark() ? '#FFD166' : '#B84A19') : Palette.primary; }
-  private unusedLineColor(): string { if (this.isCyber()) { return '#2F7591'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.def().boardLine; }
-  private startDotColor(): string { if (this.isCyber()) { return '#F472B6'; } return this.isDiner() ? (this.cardsDark() ? '#FF8A75' : '#B23B30') : Palette.primary; }
-  private curDotColor(): string { if (this.isCyber()) { return '#FBBF24'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Palette.primaryDeep; }
-  private idleDotFill(): string { if (this.isCyber()) { return '#06263D'; } return this.isDiner() ? (this.cardsDark() ? '#3A2418' : '#FFFDF5') : Skin.def().surface; }
-  private dotStroke(): string { if (this.isCyber()) { return '#38BDF8'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#6B4F3A') : Skin.def().line; }
+  private skInk(): string { if (this.isTide()) { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.isCyber()) { return this.cardsDark() ? '#E0F7FA' : '#083344'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Skin.inkColor(this.theme.ink); }
+  private skSoft(): string { if (this.isTide()) { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.isCyber()) { return this.cardsDark() ? '#A5F3FC' : '#155E75'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.inkSoftColor(this.theme.inkSoft); }
+  private skPanel(): string { if (this.isTide()) { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } if (this.isCyber()) { return this.cardsDark() ? '#06263D' : '#D5F3F8'; } if (this.isDiner()) { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; } return Skin.altBg(this.theme.surfaceAlt); }
+  private styAccent(): string { if (this.isTide()) { return this.cardsDark() ? '#FFD27A' : '#0B5F73'; } if (this.isCyber()) { return this.cardsDark() ? '#38BDF8' : '#0369A1'; } if (this.isDiner()) { return this.cardsDark() ? '#FFD166' : '#8A4B2A'; } return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
+  private onAccent(): string { if (this.isTide()) { return this.cardsDark() ? '#10242C' : '#FFFFFF'; } if (this.isCyber()) { return this.cardsDark() ? '#04202D' : '#FFFFFF'; } return this.isDiner() ? (this.cardsDark() ? '#2B1B12' : '#FFFFFF') : '#FFFFFF'; }
+  private dinerBg(): string { if (this.isTide()) { return this.cardsDark() ? '#071A24' : '#F3FBF9'; } if (this.isCyber()) { return this.cardsDark() ? '#031723' : '#EAF9FC'; } return this.cardsDark() ? '#160F0C' : '#FFF9EC'; }
+  private usedLineColor(): string { if (this.isTide()) { return '#5EEAD4'; } if (this.isCyber()) { return '#67E8F9'; } return this.isDiner() ? (this.cardsDark() ? '#FFD166' : '#B84A19') : Palette.primary; }
+  private unusedLineColor(): string { if (this.isTide()) { return '#317388'; } if (this.isCyber()) { return '#2F7591'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.def().boardLine; }
+  private startDotColor(): string { if (this.isTide()) { return '#FF8F73'; } if (this.isCyber()) { return '#F472B6'; } return this.isDiner() ? (this.cardsDark() ? '#FF8A75' : '#B23B30') : Palette.primary; }
+  private curDotColor(): string { if (this.isTide()) { return '#FFD27A'; } if (this.isCyber()) { return '#FBBF24'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Palette.primaryDeep; }
+  private idleDotFill(): string { if (this.isTide()) { return '#0D2A38'; } if (this.isCyber()) { return '#06263D'; } return this.isDiner() ? (this.cardsDark() ? '#3A2418' : '#FFFDF5') : Skin.def().surface; }
+  private dotStroke(): string { if (this.isTide()) { return '#7DD3FC'; } if (this.isCyber()) { return '#38BDF8'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#6B4F3A') : Skin.def().line; }
 
   /** 只映射展示文案：kind 是既有消息事件；判定/计分/日志完全不读这里。 */
   private msgForKind(kind: string): string {
@@ -344,7 +346,7 @@ LanRace.noteDone();
       ctx.fillStyle = i === this.start ? this.startDotColor() : (i === this.cur ? this.curDotColor() : this.idleDotFill());
       ctx.fill();
       ctx.lineWidth = this.isAlt() ? (this.isCyber() ? 2.8 : 2.4) : 2;
-      ctx.strokeStyle = this.isCyber() ? ((i === this.start || i === this.cur) ? '#041526' : this.dotStroke()) : this.dotStroke();
+      ctx.strokeStyle = this.isCyber() ? ((i === this.start || i === this.cur) ? '#041526' : this.dotStroke()) : (this.isTide() ? ((i === this.start || i === this.cur) ? '#071A24' : this.dotStroke()) : this.dotStroke());
       ctx.stroke();
     }
   }
@@ -354,7 +356,9 @@ LanRace.noteDone();
       Scroll() {
         Column({ space: Space.sm }) {
           Row({ space: Space.xs }) {
-            if (this.isCyber()) {
+            if (this.isTide()) {
+              Image($r('app.media.sbagh_tide')).width(26).height(26).objectFit(ImageFit.Contain).borderRadius(7)
+            } else if (this.isCyber()) {
               Image($r('app.media.sbagh_cyber')).width(26).height(26).objectFit(ImageFit.Contain).borderRadius(7)
             } else if (this.isDiner()) {
               Image($r('app.media.sbagh_diner')).width(26).height(26).objectFit(ImageFit.Contain).borderRadius(7)
@@ -387,7 +391,7 @@ LanRace.noteDone();
             .border({ width: this.isAlt() ? (this.isCyber() ? 1.2 : 1.4) : 0, color: this.styAccent() })
           Canvas(this.ctx)
             .width(this.boardSize).height(this.boardSize)
-            .backgroundColor(this.isAlt() ? (this.isCyber() ? '#041526' : this.skPanel()) : Skin.def().boardLight)
+            .backgroundColor(this.isAlt() ? (this.isCyber() ? '#041526' : (this.isTide() ? '#071A24' : this.skPanel())) : Skin.def().boardLight)
             .borderRadius(this.isAlt() ? (this.isCyber() ? 10 : 18) : Radius.sm)
             .border({ width: this.isAlt() ? (this.isCyber() ? 1.5 : 2) : 1, color: this.isAlt() ? this.styAccent() : this.theme.line })
             .onReady(() => { this.ready = true; this.draw(); })
@@ -465,8 +469,10 @@ LanRace.noteDone();
                       Text('✏️').fontSize(22).width(32).height(32).lineHeight(32).textAlign(TextAlign.Center)
                     } else if (pid === 'diner') {
                       Image($r('app.media.sbagh_diner')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
-                    } else {
+                    } else if (pid === 'cyber') {
                       Image($r('app.media.sbagh_cyber')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
+                    } else {
+                      Image($r('app.media.sbagh_tide')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
                     }
                     Column({ space: 2 }) {
                       Text(OneLineStyle.packName(pid)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(2).width('100%')

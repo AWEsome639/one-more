@@ -33,6 +33,7 @@
  *   · RC569 在第五宿主 GBeatTrack 增加 diner 第二非标准包（standard/tide/diner）：新题「茶餐厅·四轨出餐铃」四色餐单光牌沿暖焙出餐轨下滑，伙记跟拍按响四盏出餐铃；全18语自带、复用RC557 sbagh_diner.png；仍纯展示层，不改节奏判定/计分/奶茶生命/BEAT日志。
  *   · RC570 在第五宿主 GBeatTrack 扩展既有全局原创风格 chuuni（「中二·羁绊解放」，standard/tide/diner/chuuni）：节奏专属新题「星海四重奏」四重星辉化光之音符沿星轨坠落，星海指挥以羁绊为拍叩响四色星键；全18语自带、复用sbagh_chuuni.png；仍纯展示层，不改节奏判定/计分/星之护盾/BEAT日志。
  *   · RC571 在第五宿主 GBeatTrack 扩展既有全局原创风格 cyber（「赛博·霓虹协议」，standard/tide/diner/chuuni/cyber）：节奏专属新题「霓虹协议·四轨脉冲」四霓虹数据流沿冷光通道坠落，操作员在扫描线敲同色端口握手；全18语自带、复用sbagh_cyber.png；仍纯展示层，不改节奏判定/计分/缓存护盾/BEAT日志。
+ *   · RC573 在第四宿主 OneLine 一笔画扩展既有全局原创风格 tide（「潮汐手记·灯塔守夜」，standard/diner/cyber/tide）：专属新题「潮汐手记·一线拾光」从亮起的海玻璃起点一笔串完所有夜潮线；全18语自带、复用sbagh_tide.png；仍纯展示层，不改Euler生成、相邻未用边判定、撤销、通关、计分、日志。
  *   · RC572 在第四宿主 OneLine 一笔画扩展既有全局原创风格 cyber（「赛博·霓虹协议」，standard/diner/cyber）：专属新题「霓虹线迹·一笔通路」从亮起信号起点一笔接通整张霓虹电路；全18语自带、复用sbagh_cyber.png；仍纯展示层，不改Euler生成、相邻未用边判定、撤销、通关、日志。
  */
 import { ProgressStore } from './ProgressStore';
@@ -52,7 +53,7 @@ export class GameStyle {
       return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner', 'jungle', 'tide'];
     }
     if (gameId === 'one_line') {
-      return ['standard', 'diner', 'cyber'];
+      return ['standard', 'diner', 'cyber', 'tide'];
     }
     if (gameId === 'beat_track') {
       return ['standard', 'tide', 'diner', 'chuuni', 'cyber'];

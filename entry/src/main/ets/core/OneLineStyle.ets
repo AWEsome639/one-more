@@ -1,4 +1,5 @@
 /**
+ * RC573: OneLine新增第三非标包 tide（既有全局潮汐手记），一笔画专属新题「潮汐手记·一线拾光」；standard+diner+cyber+tide；全18语；复用sbagh_tide.png，仅展示不改玩法。
  * RC572: OneLine新增第二非标包 cyber（既有全局赛博·霓虹协议），一笔画专属新题「霓虹线迹·一笔通路」；standard+diner+cyber；全18语；复用sbagh_cyber.png，仅展示不改玩法。
  * RC567: OneLine 一笔画（#? 欧拉路径小游戏）——第四款风格包宿主（standard + diner）。
  * 新题「茶餐厅·一笔拉花」：RC557原创全龄复古街坊茶餐厅「茶餐厅·伙记手记」把一笔画演绎成拉花手记——亮奶泡起点，一勺奶泡沿焦糖线一笔拉完，走错撤回一笔、换杯重来、再来一杯。
@@ -44,15 +45,35 @@ const CYBER: Record<string, string> = {
   "desc": "原创全龄赛博终端一笔画小品：从亮起的信号起点出发，一笔接通整张霓虹电路。未通线缆如冷光暗线，已通线缆点亮为青蓝脉冲，当前节点如终端光标；深海军蓝、霓虹青、脉冲粉与酸性绿，冷静益智，全年龄。",
 };
 
+// RC573: 潮汐手记（tide，既有全局原创全龄海岸守夜风格）扩至OneLine第四选项；新题「潮汐手记·一线拾光」：从珊瑚海玻璃起点一笔串完夜潮线，未走磨砂海蓝/已走薄荷海玻璃青/当前灯塔蜜金；全18语（DeepSeek授权API草稿，拾海控长审校）；复用原创sbagh_tide.png；纯展示不改Euler/判定/撤销/日志。
+const TIDE: Record<string, string> = {
+  "title": "潮汐手记·一线拾光",
+  "tagline": "从亮起的海玻璃出发，一笔串起整夜潮光",
+  "msg_start": "从亮起的潮珠起笔，沿潮线一笔串起海玻璃",
+  "msg_good": "潮线顺畅，顺着微光继续往前",
+  "msg_bad_adj": "这段潮线没有相连，换一颗相邻的亮点",
+  "msg_bad_used": "这道潮痕已经走过啦，换一条还没走过的线",
+  "msg_undo": "潮水轻轻退回，擦去刚才留下的潮痕",
+  "msg_win": "整片潮滩都亮起来了！一笔拾回整夜潮光",
+  "counter": "已串起 {0}/{1} 道潮痕",
+  "btn_undo": "退潮一步",
+  "btn_new": "重铺潮线",
+  "btn_next": "下一潮汐",
+  "rule": "从亮起的海玻璃起点起笔，只能沿相邻且未走过的潮线一笔前进，每条潮线只走一次；串完全部潮线就拾回整夜潮光，走错可退潮一步或重铺潮线。",
+  "desc": "原创全龄潮汐守夜手记：从亮起的海玻璃起点起笔，一笔连遍汐灯角所有潮线，让暗下去的潮痕亮成薄荷潮光。深夜潮蓝、磨砂海玻璃青、灯塔蜜金与一点珊瑚橘，安静温柔，全年龄。",
+};
+
 export class OneLineStyle {
   static readonly DINER: string = 'diner';
   static readonly CYBER: string = 'cyber';
-  static readonly IDS: string[] = ['standard', 'diner', 'cyber'];
+  static readonly TIDE: string = 'tide';
+  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide'];
 
   /** 风格包文案表入口：非标准diner返回DINER；standard不使用模板（原版界面）。 */
   static table(pack: string): Record<string, string> {
     if (pack === 'diner') { return DINER; }
     if (pack === 'cyber') { return CYBER; }
+    if (pack === 'tide') { return TIDE; }
     return {};
   }
 
@@ -66,6 +87,10 @@ export class OneLineStyle {
       const c: string = CYBER[field];
       if (c !== undefined && c.length > 0) { return TG(c); }
     }
+    if (pack === 'tide') {
+      const t: string = TIDE[field];
+      if (t !== undefined && t.length > 0) { return TG(t); }
+    }
     return '';
   }
 
@@ -73,6 +98,7 @@ export class OneLineStyle {
   static packDesc(pack: string): string {
     if (pack === 'diner') { return TG(DINER['desc']); }
     if (pack === 'cyber') { return TG(CYBER['desc']); }
+    if (pack === 'tide') { return TG(TIDE['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
