@@ -1,4 +1,5 @@
 /**
+ * RC575: OneLine新增第四非标包 maid（既有全局猫娘女仆），绒线手记新题「猫娘女仆·绒线一笔」；standard+diner+cyber+tide+maid五选一；全18语；复用sbagh_maid.png，仅展示不改玩法。
  * RC573: OneLine新增第三非标包 tide（既有全局潮汐手记），一笔画专属新题「潮汐手记·一线拾光」；standard+diner+cyber+tide；全18语；复用sbagh_tide.png，仅展示不改玩法。
  * RC572: OneLine新增第二非标包 cyber（既有全局赛博·霓虹协议），一笔画专属新题「霓虹线迹·一笔通路」；standard+diner+cyber；全18语；复用sbagh_cyber.png，仅展示不改玩法。
  * RC567: OneLine 一笔画（#? 欧拉路径小游戏）——第四款风格包宿主（standard + diner）。
@@ -63,17 +64,37 @@ const TIDE: Record<string, string> = {
   "desc": "原创全龄潮汐守夜手记：从亮起的海玻璃起点起笔，一笔连遍汐灯角所有潮线，让暗下去的潮痕亮成薄荷潮光。深夜潮蓝、磨砂海玻璃青、灯塔蜜金与一点珊瑚橘，安静温柔，全年龄。",
 };
 
+// RC575: 猫娘女仆·绒线一笔（maid，既有全局原创全龄轻松咖啡馆猫娘女仆风）扩至OneLine第五选项；亮青柠绒球起点一笔绕完软绒花边，未走莓紫/已走草莓奶昔粉/当前奶油金；全18语（授权DeepSeek草稿，拾海控长审校）；复用原创sbagh_maid.png；纯展示不改Euler/判定/撤销/日志。
+const MAID: Record<string, string> = {
+  "title": "猫娘女仆·绒线一笔",
+  "tagline": "从亮起的绒球起笔，一笔绕完全部花边",
+  "msg_start": "从亮起的绒球起笔，沿毛线一笔绕完花边",
+  "msg_good": "绒线顺滑，跟着铃铛声继续往前",
+  "msg_bad_adj": "这根绒线没有相连，换一颗相邻的毛线团",
+  "msg_bad_used": "这道花边已经绕过啦，换一根还没用的绒线",
+  "msg_undo": "轻轻倒绕一圈，把刚绕好的绒线收回来",
+  "msg_win": "所有花边都绕好啦！一笔织出软乎乎的猫窝",
+  "counter": "已绕好 {0}/{1} 道花边",
+  "btn_undo": "倒绕一圈",
+  "btn_new": "换团新线",
+  "btn_next": "再织一团",
+  "rule": "从亮起的绒球起点起笔，只能沿相邻且还没绕过的绒线一笔前进，每根绒线只绕一次；绕完全部花边就完成一幅图案，绕错可倒绕一圈或换团新线。",
+  "desc": "原创全龄猫娘女仆咖啡馆绒线手记：从亮起的绒球起点起笔，一笔绕过整张软绒花边，让暗下去的绒线亮成草莓奶昔粉。深莓可可、奶油白、抹茶青柠与蜜桃金，软萌温暖，全年龄。",
+};
+
 export class OneLineStyle {
   static readonly DINER: string = 'diner';
   static readonly CYBER: string = 'cyber';
   static readonly TIDE: string = 'tide';
-  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide'];
+  static readonly MAID: string = 'maid';
+  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide', 'maid'];
 
   /** 风格包文案表入口：非标准diner返回DINER；standard不使用模板（原版界面）。 */
   static table(pack: string): Record<string, string> {
     if (pack === 'diner') { return DINER; }
     if (pack === 'cyber') { return CYBER; }
     if (pack === 'tide') { return TIDE; }
+    if (pack === 'maid') { return MAID; }
     return {};
   }
 
@@ -91,6 +112,10 @@ export class OneLineStyle {
       const t: string = TIDE[field];
       if (t !== undefined && t.length > 0) { return TG(t); }
     }
+    if (pack === 'maid') {
+      const m: string = MAID[field];
+      if (m !== undefined && m.length > 0) { return TG(m); }
+    }
     return '';
   }
 
@@ -99,6 +124,7 @@ export class OneLineStyle {
     if (pack === 'diner') { return TG(DINER['desc']); }
     if (pack === 'cyber') { return TG(CYBER['desc']); }
     if (pack === 'tide') { return TG(TIDE['desc']); }
+    if (pack === 'maid') { return TG(MAID['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
