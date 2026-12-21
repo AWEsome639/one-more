@@ -1,4 +1,5 @@
 /**
+ * RC568: 第五款风格包宿主 GBeatTrack 节奏轨道（音乐节奏）——standard + tide。tide 专属新题「潮汐手记·四线浪谱」：四道海光沿夜浪轨道落下，守夜人跟潮拍敲四色海玻璃浪鼓接光。只换展示层文案/配色/徽章/控件，不改谱面/下落/判定/计分/生命/日志。
  * 节奏轨道 / Beat Track（第 399 款）—— 原创下落式节奏游戏
  *
  * 玩法：
@@ -20,6 +21,8 @@ import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
 import { LanRace } from '../core/LanRace';
+import { GameStyle } from '../core/GameStyle';
+import { BeatTrackStyle } from '../core/BeatTrackStyle';
 
 const LANES: number = 4;
 const TOTAL_NOTES: number = 28;
@@ -30,6 +33,7 @@ const LANE_COLORS: string[] = ['#7C5CFF', '#22B573', '#F2994A', '#2D9CDB'];
 @Component
 export struct GBeatTrack {
   @StorageProp('lang') langCode: string = 'zh';
+  @StorageProp('style_beat_track') private styleRaw: string = 'standard';
   @Prop theme: Theme = Theme.light();
   @Prop @Watch('onRestart') restartToken: number = 0;
   onFinish: (r: GameResult) => void = () => {};
@@ -40,6 +44,9 @@ export struct GBeatTrack {
   @State private msg: string = '';
   @State private over: boolean = false;
   @State private tickN: number = 0;
+  @State private pickerOpen: boolean = false;
+  private msgKind: string = 'ready';
+  private msgArg: number = 0;
 
   private cs: number = 36;
   private laneW: number = 84;
@@ -93,6 +100,62 @@ export struct GBeatTrack {
     return 500;
   }
 
+
+  // ───────── 风格包（RC568第五宿主；仅展示层，标准包原界面不变，不改谱面/判定/计分/生命/日志）─────────
+  private pack(): string { return GameStyle.normalize('beat_track', this.styleRaw); }
+  private isTide(): boolean { return this.pack() === 'tide'; }
+  private cardsDark(): boolean { return Skin.isDarkBg(Skin.surfaceBg(this.theme.surface)); }
+  private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
+  private skInk(): string { return this.isTide() ? (this.cardsDark() ? '#F8FBEA' : '#1C2B1E') : this.theme.ink; }
+  private skSoft(): string { return this.isTide() ? (this.cardsDark() ? '#D9E9D0' : '#3F5647') : this.theme.inkSoft; }
+  private skPanel(): string { if (this.isTide()) { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } return Skin.altBg(this.theme.surfaceAlt); }
+  private styAccent(): string { if (this.isTide()) { return this.cardsDark() ? '#FFD27A' : '#0B5F73'; } return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
+  private onAccent(): string { return this.isTide() ? (this.cardsDark() ? '#10242C' : '#FFFFFF') : '#FFFFFF'; }
+  private tideBg(): string { return this.cardsDark() ? '#071A24' : '#F3FBF9'; }
+  private laneColor(k: number): string {
+    if (this.isTide()) {
+      if (k === 0) { return '#FF8F73'; }
+      if (k === 1) { return '#5EEAD4'; }
+      if (k === 2) { return '#C4B5FD'; }
+      return '#7DD3FC';
+    }
+    return LANE_COLORS[k];
+  }
+  private laneInk(k: number): string { return this.isTide() ? '#071A24' : '#FFFFFF'; }
+  private msgFor(kind: string, arg: number): string {
+    if (this.isTide()) {
+      let key: string = 'msg_ready';
+      if (kind === 'go') { key = 'msg_go'; }
+      else if (kind === 'perfect') { key = 'msg_perfect'; }
+      else if (kind === 'good') { key = 'msg_good'; }
+      else if (kind === 'win') { key = 'msg_win'; }
+      else if (kind === 'lose') { key = 'msg_lose'; }
+      return BeatTrackStyle.tpl('tide', key).replace('{0}', String(arg));
+    }
+    if (kind === 'go') { return TG('跟着节拍走'); }
+    if (kind === 'perfect') { return TG('完美') + ' · ' + String(arg); }
+    if (kind === 'good') { return TG('不错') + ' · ' + String(arg); }
+    if (kind === 'win') { return TG('通关！剩余生命加成'); }
+    if (kind === 'lose') { return TG('生命用完了'); }
+    return TG('准备…');
+  }
+  private setMsg(kind: string, arg: number): void { this.msgKind = kind; this.msgArg = arg; this.msg = this.msgFor(kind, arg); }
+  private scoreLine(): string {
+    if (this.isTide()) { return BeatTrackStyle.tpl('tide', 'score_text').replace('{0}', String(this.score)); }
+    return TG('得分') + ' ' + String(this.score);
+  }
+  private livesLine(): string {
+    if (this.isTide()) { return BeatTrackStyle.tpl('tide', 'lives_text').replace('{0}', String(this.lives)); }
+    return TG('生命') + ' ' + String(this.lives);
+  }
+  private chooseStyle(pid: string): void {
+    if (pid !== this.pack()) { Haptics.tap(); }
+    GameStyle.set('beat_track', pid);
+    this.pickerOpen = false;
+    this.msg = this.msgFor(this.msgKind, this.msgArg);
+    this.draw();
+  }
+
   /** 确定性谱面：lane 按 0,1,2,3 轮转并每小节微调；时间按间隔递增 */
   private buildChart(d: number, n: number): void {
     const gap: number = this.gapFor(d);
@@ -127,7 +190,7 @@ export struct GBeatTrack {
     this.lives = 3;
     this.over = false;
     this.started = false;
-    this.msg = TG('准备…');
+    this.setMsg('ready', 0);
     this.tickN++;
     this.draw();
   }
@@ -136,7 +199,7 @@ export struct GBeatTrack {
     this.stopLoop();
     this.started = true;
     this.playStart = Date.now();
-    this.msg = TG('跟着节拍走');
+    this.setMsg('go', 0);
     this.timer = setInterval(() => { this.frame(); }, 33);
   }
 
@@ -186,7 +249,7 @@ export struct GBeatTrack {
       this.noteState[best] = 1;
       this.score = this.score + 100 + Math.min(this.combo, 10) * 5;
       this.combo = this.combo + 1;
-      this.msg = TG('完美') + ' · ' + this.combo;
+      this.setMsg('perfect', this.combo);
       Haptics.tap();
       this.tickN++;
       this.draw();
@@ -194,7 +257,7 @@ export struct GBeatTrack {
       this.noteState[best] = 1;
       this.score = this.score + 60;
       this.combo = this.combo + 1;
-      this.msg = TG('不错') + ' · ' + this.combo;
+      this.setMsg('good', this.combo);
       Haptics.tap();
       this.tickN++;
       this.draw();
@@ -207,7 +270,7 @@ export struct GBeatTrack {
     this.stopLoop();
     const bonus: number = completed ? this.lives * 150 : 0;
     this.score = this.score + bonus;
-    this.msg = completed ? TG('通关！剩余生命加成') : TG('生命用完了');
+    this.setMsg(completed ? 'win' : 'lose', 0);
     this.tickN++;
     this.draw();
     if (this.testing) { return; }
@@ -292,61 +355,157 @@ export struct GBeatTrack {
     const w: number = this.canvasW;
     const h: number = this.canvasH;
     this.ctx.clearRect(0, 0, w, h);
-    this.ctx.fillStyle = Skin.def().boardDark;
+    this.ctx.fillStyle = this.isTide() ? '#071A24' : Skin.def().boardDark;
     this.ctx.fillRect(0, 0, w, h);
     // 轨道底
     for (let k = 0; k < LANES; k++) {
-      this.ctx.fillStyle = (k % 2 === 0) ? Skin.def().boardLight : Skin.def().boardDark;
+      if (this.isTide()) {
+        this.ctx.fillStyle = (k % 2 === 0) ? '#0B2230' : '#103040';
+      } else {
+        this.ctx.fillStyle = (k % 2 === 0) ? Skin.def().boardLight : Skin.def().boardDark;
+      }
       this.ctx.fillRect(k * this.laneW + 2, 0, this.laneW - 4, h);
     }
     // 判定线
-    this.ctx.fillStyle = '#FFFFFF';
+    this.ctx.fillStyle = this.isTide() ? '#FFD27A' : '#FFFFFF';
     this.ctx.fillRect(0, this.hitY - 3, w, 6);
     const now: number = this.started ? (Date.now() - this.playStart) : 0;
     for (let i = 0; i < this.totalNotes; i++) {
       if (this.noteState[i] !== 0) { continue; }
       const y: number = this.started ? this.yOf(i, now) : -999;
       if (y < -40 || y > h + 40) { continue; }
-      this.ctx.fillStyle = LANE_COLORS[this.noteLane[i]];
+      this.ctx.fillStyle = this.laneColor(this.noteLane[i]);
       this.ctx.fillRect(this.noteLane[i] * this.laneW + 10, y - 14, this.laneW - 20, 28);
     }
     // 命中闪光（判定线附近已接的音符淡出）
   }
 
   build() {
-    Column({ space: Space.xs }) {
-      Row({ space: Space.sm }) {
-        Text(TG('节奏轨道')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-          .fontColor(this.theme.ink).layoutWeight(1)
-        Text(TG('得分') + ' ' + String(this.score)).fontSize(FontSize.sm).fontColor(Palette.violet)
+    Stack() {
+      Scroll() {
+        Column({ space: Space.xs }) {
+          if (this.isTide()) {
+            Row({ space: Space.xs }) {
+              Image($r('app.media.sbagh_tide')).width(24).height(24).objectFit(ImageFit.Contain).borderRadius(6)
+              Text(BeatTrackStyle.tpl('tide', 'title')).fontSize(FontSize.md).fontWeight(FontWeight.Bold)
+                .letterSpacing(0.6).fontColor(this.skInk()).maxLines(1)
+            }
+            .width('100%').justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
+            Text(BeatTrackStyle.tpl('tide', 'tagline')).fontSize(FontSize.xs).fontColor(this.styAccent())
+              .textAlign(TextAlign.Center).maxLines(2).width('100%')
+            Row({ space: Space.sm }) {
+              Text(this.scoreLine()).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.styAccent()).maxLines(1)
+              Text(this.livesLine()).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk())
+                .padding({ left: 10, right: 10, top: 3, bottom: 3 }).backgroundColor(this.skPanel())
+                .borderRadius(15).border({ width: 1.2, color: this.styAccent() }).maxLines(1)
+            }
+            .width('100%').justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
+            Text(this.msg).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk())
+              .textAlign(TextAlign.Center).maxLines(3).width('100%')
+          } else {
+            Row({ space: Space.sm }) {
+              Text(TG('节奏轨道')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
+                .fontColor(this.theme.ink).layoutWeight(1)
+              Text(this.scoreLine()).fontSize(FontSize.sm).fontColor(Palette.violet)
+            }
+            .width('100%')
+            Row({ space: Space.sm }) {
+              Text(this.livesLine()).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+              Text(this.msg).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+                .layoutWeight(1).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+            }
+            .width('100%')
+          }
+          Canvas(this.ctx)
+            .width(this.canvasW).height(this.canvasH)
+            .backgroundColor(this.isTide() ? '#071A24' : '#00000000')
+            .borderRadius(this.isTide() ? 18 : Radius.sm)
+            .border({ width: this.isTide() ? 1.5 : 0, color: this.styAccent() })
+            .onReady(() => { this.ready = true; this.draw(); })
+          Row({ space: Space.xs }) {
+            ForEach([0, 1, 2, 3], (k: number) => {
+              Button('●').fontSize(FontSize.lg)
+                .fontWeight(this.isTide() ? FontWeight.Bold : FontWeight.Normal)
+                .backgroundColor(this.laneColor(k)).fontColor(this.laneInk(k))
+                .height(58).layoutWeight(1).borderRadius(this.isTide() ? 18 : Radius.md)
+                .border({ width: this.isTide() ? 1.2 : 0, color: this.isTide() ? this.styAccent() : '#00000000' })
+                .onClick(() => { this.tapLane(k); })
+            }, (k: number) => String(k))
+          }
+          .width(this.canvasW)
+          if (this.isTide()) {
+            Text(BeatTrackStyle.tpl('tide', 'rule')).fontSize(FontSize.xxs).fontColor(this.skSoft())
+              .textAlign(TextAlign.Center).maxLines(8).width('100%')
+          }
+          Row({ space: 4 }) {
+            Text(BeatTrackStyle.pickerTitle() + ' · ' + BeatTrackStyle.packName(this.pack()) + ' ▾')
+              .fontSize(FontSize.xxs).fontColor(this.skSoft())
+              .maxLines(2).textAlign(TextAlign.Center)
+          }
+          .padding({ left: 10, right: 10, top: 4, bottom: 4 }).margin({ top: 2 })
+          .backgroundColor(this.isTide() ? this.skPanel() : this.theme.surfaceAlt)
+          .borderRadius(this.isTide() ? 18 : 12)
+          .onClick(() => { this.pickerOpen = true; })
+        }
+        .width('100%')
+        .constraintSize({ minHeight: '100%' })
+        .padding({ left: Space.md, right: Space.md, top: this.isTide() ? Space.md : Space.sm, bottom: Space.md })
+        .alignItems(HorizontalAlign.Center)
       }
       .width('100%')
+      .height('100%')
+      .scrollBar(BarState.Off)
+      .edgeEffect(EdgeEffect.Spring)
 
-      Row({ space: Space.sm }) {
-        Text(TG('生命') + ' ' + String(this.lives)).fontSize(FontSize.xs)
-          .fontColor(this.theme.inkSoft)
-        Text(this.msg).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
-          .layoutWeight(1).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+      if (this.pickerOpen) {
+        Column() {
+          Column({ space: 6 }) {
+            Row({ space: 6 }) {
+              Text(BeatTrackStyle.pickerTitle()).fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(this.skInk()).layoutWeight(1)
+              Button('✕').fontSize(FontSize.xs).fontColor(this.skInk()).backgroundColor(this.skPanel()).width(32).height(32).padding(0).borderRadius(16)
+                .onClick(() => { this.pickerOpen = false; })
+            }
+            .width('100%').alignItems(VerticalAlign.Center)
+            Text(BeatTrackStyle.pickerDesc()).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(4).width('100%')
+            Scroll() {
+              Column({ space: 6 }) {
+                ForEach(BeatTrackStyle.IDS, (pid: string) => {
+                  Row({ space: 8 }) {
+                    if (pid === 'standard') {
+                      Text('🎵').fontSize(22).width(32).height(32).lineHeight(32).textAlign(TextAlign.Center)
+                    } else {
+                      Image($r('app.media.sbagh_tide')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
+                    }
+                    Column({ space: 2 }) {
+                      Text(BeatTrackStyle.packName(pid)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(2).width('100%')
+                      Text(BeatTrackStyle.packDesc(pid)).fontSize(FontSize.xxs).fontColor(this.skSoft()).width('100%')
+                    }
+                    .layoutWeight(1).alignItems(HorizontalAlign.Start)
+                    Text(this.pack() === pid ? '✓' : '').fontSize(FontSize.md).fontWeight(FontWeight.Bold).fontColor(this.styAccent()).width(20).textAlign(TextAlign.End)
+                  }
+                  .width('100%').padding({ left: 9, right: 9, top: 6, bottom: 6 }).borderRadius(11)
+                  .backgroundColor(this.pack() === pid ? this.skPanel() : this.skSurface())
+                  .border({ width: 1, color: this.pack() === pid ? this.styAccent() : Skin.def().line })
+                  .onClick(() => { this.chooseStyle(pid); })
+                }, (pid: string) => pid)
+              }
+              .width('100%')
+            }
+            .width('100%')
+            .constraintSize({ maxHeight: 360 })
+            .scrollBar(BarState.Off)
+            .edgeEffect(EdgeEffect.Spring)
+          }
+          .width('90%').constraintSize({ maxWidth: 380 }).padding(12)
+          .backgroundColor(this.skSurface()).borderRadius(18).border({ width: 1, color: Skin.def().line })
+        }
+        .width('100%').height('100%').justifyContent(FlexAlign.Center).alignItems(HorizontalAlign.Center)
+        .backgroundColor('#99000000')
+        .onClick(() => { this.pickerOpen = false; })
       }
-      .width('100%')
-
-      Canvas(this.ctx)
-        .width(this.canvasW).height(this.canvasH)
-        .borderRadius(Radius.sm)
-        .onReady(() => { this.ready = true; this.draw(); })
-
-      Row({ space: Space.xs }) {
-        ForEach([0, 1, 2, 3], (k: number) => {
-          Button('●').fontSize(FontSize.lg)
-            .backgroundColor(LANE_COLORS[k]).fontColor('#FFFFFF')
-            .height(58).layoutWeight(1).borderRadius(Radius.md)
-            .onClick(() => { this.tapLane(k); })
-        }, (k: number) => String(k))
-      }
-      .width(this.canvasW)
     }
-    .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
-    .alignItems(HorizontalAlign.Center)
+    .width('100%').height('100%')
+    .backgroundColor(this.isTide() ? this.tideBg() : '#00000000')
+    .alignContent(Alignment.Top)
   }
 }

@@ -29,6 +29,7 @@
  *   · RC565 把 RC557 的 diner「茶餐厅·伙记手记」原创全龄茶餐厅宇宙跨到第二款 Whac-a-Mole：新题「茶餐厅·九笼早市」30秒守九小蒸笼，仓鼠奶黄包咕咚鼓起轻点盖出炉印；WhacStyle.ets新增DINER13字段/IDS12→13/packDesc+ids('whac')白名单加diner；全18语自带、复用RC557 sbagh_diner.png、不改玩法/AI/计分/日志。
  *   · RC566 把 RC557 的 diner「茶餐厅·伙记手记」原创全龄茶餐厅宇宙跨到第三款风格游戏 Bagh-Chal 虎羊棋：新题「茶餐厅·虎纹挞棋」四只焦糖虎纹蛋挞守茶桌、瓷青云朵羊客来叹茶；BaghStyle.ets新增DINER29字段/IDS12→13/packDesc/hintIcon🍮+ids('bagh_chal')白名单加diner；全18语自带、复用RC557 sbagh_diner.png、不改规则/AI/计分/线索why/日志。
  *   · RC567 风格包扩到第四款游戏 OneLine 一笔画（one_line）：新宿主 OneLineStyle.ets，仅开放 standard + diner，新题「茶餐厅·一笔拉花」亮奶泡起点一笔拉完焦糖线、撤回一笔/换杯重来/再来一杯；全18语自带、复用sbagh_diner.png；只换展示层，不改Euler图/走边/撤销/通关/计分/ONELINE日志。
+ *   · RC568 风格包扩到第五款游戏 GBeatTrack 节奏轨道（beat_track，音乐节奏）：新宿主 BeatTrackStyle.ets，仅开放 standard + tide，新题「潮汐手记·四线浪谱」四道海光沿夜浪轨道落下、守夜人跟潮拍敲四色海玻璃浪鼓接光；全18语自带、复用RC562 sbagh_tide.png；只换展示层，不改谱面/下落/判定/计分/生命/BEAT日志。
  */
 import { ProgressStore } from './ProgressStore';
 
@@ -48,6 +49,9 @@ export class GameStyle {
     }
     if (gameId === 'one_line') {
       return ['standard', 'diner'];
+    }
+    if (gameId === 'beat_track') {
+      return ['standard', 'tide'];
     }
     return ['standard'];
   }
