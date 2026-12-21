@@ -26,6 +26,7 @@
  *   · RC562 新增 Memory 第 19 套 tide「潮汐手记·灯塔守夜」原创全年龄海边灯塔守夜手记风（虚构汐灯角守夜人；海盐青/深海夜蓝/灯塔蜜金/珊瑚橘；全18语自带、独立原创徽章 sbagh_tide.png；MemoryStyle.ets+ids修改仅展示层，不改翻牌/AI/计分/日志）。
  *   · RC563 把 RC562 的 tide「潮汐手记·灯塔守夜」原创宇宙跨到第二款 Whac-a-Mole：新题「潮汐手记·九窗灯语」30秒守九扇潮窗轻点探头小潮客；WhacStyle.ets+ids('whac')白名单加tide（11→12套）；全18语自带、复用RC562 sbagh_tide.png、不改玩法/AI/计分/日志。
  *   · RC564 把 RC562 的 tide「潮汐手记·灯塔守夜」原创宇宙跨到第三款风格游戏 Bagh-Chal 虎羊棋：新题「潮汐手记·藤桥灯语」，四虎化作琥珀虎灯守藤桥、云朵羊客来对弈；BaghStyle.ets新增TIDE 29字段/IDS11→12/packDesc/hintIcon🏮+ids('bagh_chal')白名单加tide；全18语自带、复用RC562 sbagh_tide.png、不改玩法/AI/计分/日志。
+ *   · RC565 把 RC557 的 diner「茶餐厅·伙记手记」原创全龄茶餐厅宇宙跨到第二款 Whac-a-Mole：新题「茶餐厅·九笼早市」30秒守九小蒸笼，仓鼠奶黄包咕咚鼓起轻点盖出炉印；WhacStyle.ets新增DINER13字段/IDS12→13/packDesc+ids('whac')白名单加diner；全18语自带、复用RC557 sbagh_diner.png、不改玩法/AI/计分/日志。
  */
 import { ProgressStore } from './ProgressStore';
 
@@ -38,7 +39,7 @@ export class GameStyle {
       return ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin', 'jungle', 'tide'];
     }
     if (gameId === 'whac') {
-      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle', 'tide'];
+      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle', 'tide', 'diner'];
     }
     if (gameId === 'memory') {
       return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner', 'jungle', 'tide'];

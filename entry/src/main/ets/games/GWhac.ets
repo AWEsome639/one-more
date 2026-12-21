@@ -1,4 +1,5 @@
 /**
+ * RC565: 把 RC557 原创全龄复古街坊茶餐厅「茶餐厅·伙记手记」diner 宇宙跨到第二款 Whac-a-Mole：新题「茶餐厅·九笼早市」；展示层暖奶白/烤棕/奶茶金/瓷青配色、徽章、圆角仅diner分支；不改30秒/九洞/目标/AI/计分/日志。
  * RC563: 把 RC562 原创全龄「潮汐手记·灯塔守夜」tide 宇宙跨到第二款 Whac-a-Mole：新题「潮汐手记·九窗灯语」；展示层配色/徽章/排版仅tide分支，不改30秒/九洞/目标/AI/计分/日志。
  * 打地鼠 / Whac-a-Mole（第 415 款，反应·街机）
  *
@@ -77,10 +78,10 @@ export struct GWhac {
   private curTarget(): number { return this.targetOf(GameDiff.of('whac')); }
   private solvedNow(): boolean { return this.isSolved(this.hits, GameDiff.of('whac')); }
 
-  private skInk(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } return Skin.inkColor(this.theme.ink); }
-  private skSoft(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } return Skin.inkSoftColor(this.theme.inkSoft); }
+  private skInk(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.pack() === 'diner') { return this.cardsDark() ? '#FFF3D0' : '#2B1B12'; } return Skin.inkColor(this.theme.ink); }
+  private skSoft(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.pack() === 'diner') { return this.cardsDark() ? '#E8D5B5' : '#6B4F3A'; } return Skin.inkSoftColor(this.theme.inkSoft); }
   private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
-  private skPanel(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#13271F' : '#F8F3D4'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } return Skin.altBg(this.theme.surfaceAlt); }
+  private skPanel(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#13271F' : '#F8F3D4'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } if (this.pack() === 'diner') { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; } return Skin.altBg(this.theme.surfaceAlt); }
   private cardsDark(): boolean { return Skin.isDarkBg(this.skSurface()); }
 
   private accentFor(p: string): string {
@@ -95,6 +96,7 @@ export struct GWhac {
     if (p === 'buzz') { return this.cardsDark() ? '#F0ABFC' : '#A21CAF'; }
     if (p === 'jungle') { return this.cardsDark() ? '#D9E86B' : '#176B4D'; }
     if (p === 'tide') { return this.cardsDark() ? '#FFD27A' : '#0B5F73'; }
+    if (p === 'diner') { return this.cardsDark() ? '#FFD166' : '#8A4B2A'; }
     return this.cardsDark() ? '#C4B5FD' : '#6D28D9';
   }
   private styAccent(): string { return this.accentFor(this.pack()); }
@@ -112,6 +114,7 @@ export struct GWhac {
     if (p === 'buzz') { return '#3B0A3B'; }
     if (p === 'jungle') { return '#142B1E'; }
     if (p === 'tide') { return '#10242C'; }
+    if (p === 'diner') { return '#2B1B12'; }
     return '#1E1B4B';
   }
   private badgeOf(pid: string): Resource {
@@ -126,6 +129,7 @@ export struct GWhac {
     if (pid === 'buzz') { return $r('app.media.sbagh_buzz'); }
     if (pid === 'jungle') { return $r('app.media.sbagh_jungle'); }
     if (pid === 'tide') { return $r('app.media.sbagh_tide'); }
+    if (pid === 'diner') { return $r('app.media.sbagh_diner'); }
     return $r('app.media.sbagh_standard');
   }
   private titleText(): string { return this.isStd() ? TG('打地鼠') : WhacStyle.tpl(this.pack(), 'title'); }
@@ -154,7 +158,7 @@ export struct GWhac {
   private tagItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'chuuni'; }
   private msgItalic(): boolean { return this.pack() === 'nonsense'; }
   private msgSize(): number { return this.pack() === 'nonsense' ? FontSize.xs : FontSize.sm; }
-  private titleSpacing(): number { const p: string = this.pack(); return p === 'jianghu' ? 1.2 : (p === 'bulletin' ? 1.0 : (p === 'nonsense' || p === 'cyber' || p === 'jungle' || p === 'tide' ? 0.8 : (p === 'chuuni' || p === 'buzz' ? 0.6 : 0.4))); }
+  private titleSpacing(): number { const p: string = this.pack(); return p === 'jianghu' ? 1.2 : (p === 'bulletin' ? 1.0 : (p === 'nonsense' || p === 'cyber' || p === 'jungle' || p === 'tide' || p === 'diner' ? 0.8 : (p === 'chuuni' || p === 'buzz' ? 0.6 : 0.4))); }
   private pillRadius(): number {
     const p: string = this.pack();
     if (p === 'brat') { return 14; }
@@ -167,11 +171,12 @@ export struct GWhac {
     if (p === 'maid') { return 18; }
     if (p === 'buzz') { return 6; }
     if (p === 'jungle' || p === 'tide') { return 20; }
+    if (p === 'diner') { return 18; }
     return 12;
   }
   private pillBorderW(): number {
     const p: string = this.pack();
-    if (p === 'jungle' || p === 'tide') { return 2.0; }
+    if (p === 'jungle' || p === 'tide' || p === 'diner') { return 2.0; }
     if (p === 'chuuni') { return 1.8; }
     if (p === 'brat' || p === 'cyber') { return 1.6; }
     if (p === 'chibi' || p === 'buzz') { return 1.5; }
@@ -190,6 +195,7 @@ export struct GWhac {
     if (p === 'maid') { return 18; }
     if (p === 'buzz') { return 6; }
     if (p === 'jungle' || p === 'tide') { return 20; }
+    if (p === 'diner') { return 14; }
     return 12;
   }
   private holeRadius(): number {

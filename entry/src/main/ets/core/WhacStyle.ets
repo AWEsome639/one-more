@@ -1,4 +1,5 @@
 /**
+ * RC565: 把 RC557 原创全龄复古街坊茶餐厅「茶餐厅·伙记手记」diner 宇宙跨到第二款 Whac-a-Mole：新题「茶餐厅·九笼早市」；30秒守九个小蒸笼，仓鼠奶黄包咕咚鼓起，轻点盖出炉印+1，空笼不扣；全18语自带；复用RC557原创 sbagh_diner.png；只换展示层，不改30秒/九洞/目标8·12·16/AI/计分/WHACK日志。
  * RC563: 把 RC562 原创全年龄「潮汐手记·灯塔守夜」tide 宇宙跨到第二款游戏 Whac-a-Mole：新题「潮汐手记·九窗灯语」30秒守九扇潮窗，轻点探头小潮客记一笔潮光，海盐青/深海夜蓝/蜜金/珊瑚；全18语自带；复用RC562原创 sbagh_tide.png；只换展示层，不改30秒/九洞/目标8·12·16/AI/计分/WHACK日志。
  * 风格包 · 第二款游戏竖切片（RC542）：#415 打地鼠 / Whac-a-Mole（whac）。
  * 开放：standard（原始经典，不读本表）+ brat / nonsense / chibi / bulletin / chuuni / jianghu / cyber / maid / buzz（RC542首批5套，RC543补齐至全10套）。
@@ -182,13 +183,31 @@ const TIDE: Record<string, string> = {
   "desc": "原创海边灯塔守夜手记：30 秒守九扇潮窗，轻点探头小潮客记一笔潮光；海盐青、蜜金与珊瑚，全年龄。",
 };
 
+
+// RC565: 茶餐厅·九笼早市（diner）——RC557原创全年龄复古街坊茶餐厅「茶餐厅·伙记手记」跨到第二款Whac；30秒守九个小蒸笼，仓鼠奶黄包咕咚鼓起，轻点盖出炉印+1，空笼不扣；淡奶黄/烘烤棕/奶茶瓷青/番茄红；只换展示层，不改30秒/九洞/目标/AI/计分/日志。
+const DINER: Record<string, string> = {
+  "title": "茶餐厅·九笼早市",
+  "tagline": "叮一声揭盖，咕咚鼓起的早市烟火",
+  "pill_time": "早市剩 {0} 秒",
+  "pill_hit": "已盖印 {0}/{1}",
+  "pill_miss": "空笼 {0} 次",
+  "msg_idle": "早市开炉啦！守好九只小蒸笼，仓鼠奶黄包会咕咚鼓起探头；轻点一下，盖一枚出炉印、记一单。点空笼不扣，只有蒸汽嘶嘶。30秒内记够 {0} 单就过关，别慌，来得及。",
+  "msg_go": "蒸汽正香，看见鼓起就轻点盖印",
+  "msg_win": "叮——揭盖出炉！记下 {0} 枚出炉印，稳稳达标 {1} 次，包子笑眯眯地缩回笼里，早市这炉真香。",
+  "msg_lose": "热气渐歇，手记上只落了 {0} 枚出炉印，目标 {1} 次还在等着；炉火不灭，歇口气再开一笼早市。",
+  "btn_start": "开始早市，开炉记单",
+  "btn_restart": "再蒸九笼早市",
+  "msg_rule": "30秒，九个小蒸笼随机鼓起奶黄包；轻点鼓起的包子盖印+1，点空笼不扣；够{0}单过关，没够再开一炉。",
+  "desc": "原创复古街坊茶餐厅手记：九笼早市开炉，仓鼠奶黄包咕咚探头，轻点盖出炉印；淡奶黄、烘烤棕与奶茶瓷青，全年龄。",
+};
+
 export class WhacStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
   static readonly NONSENSE: string = 'nonsense';
   static readonly CHIBI: string = 'chibi';
   static readonly BULLETIN: string = 'bulletin';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle', 'tide'];
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle', 'tide', 'diner'];
   static readonly CHUUNI: string = 'chuuni';
   static readonly JIANGHU: string = 'jianghu';
   static readonly CYBER: string = 'cyber';
@@ -196,6 +215,7 @@ export class WhacStyle {
   static readonly BUZZ: string = 'buzz';
   static readonly JUNGLE: string = 'jungle';
   static readonly TIDE: string = 'tide';
+  static readonly DINER: string = 'diner';
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -209,6 +229,7 @@ export class WhacStyle {
     if (pack === 'buzz') { return BUZZ; }
     if (pack === 'jungle') { return JUNGLE; }
     if (pack === 'tide') { return TIDE; }
+    if (pack === 'diner') { return DINER; }
     return {};
   }
 
@@ -241,6 +262,7 @@ export class WhacStyle {
     if (pack === "buzz") { return TG("拉通对齐、赋能闭环——一本正经说黑话的职场玩梗语气，敲地鼠也要抓抓手"); }
     if (pack === "jungle") { return TG("原创雨林观察站：30秒蹲守九处蕨叶小洞，轻点探头小家伙记分；深绿橙青柠撞色，全年龄。"); }
     if (pack === "tide") { return TG("原创海边灯塔守夜手记：30 秒守九扇潮窗，轻点探头小潮客记一笔潮光；海盐青、蜜金与珊瑚，全年龄。"); }
+    if (pack === "diner") { return TG("原创复古街坊茶餐厅手记：九笼早市开炉，仓鼠奶黄包咕咚探头，轻点盖出炉印；淡奶黄、烘烤棕与奶茶瓷青，全年龄。"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }
