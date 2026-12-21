@@ -1,4 +1,5 @@
 /**
+ * RC566: 把 RC557 原创全龄复古街坊茶餐厅「茶餐厅·伙记手记」diner 宇宙跨到第三款风格游戏 Bagh-Chal 虎羊棋（12→13套）：新题「茶餐厅·虎纹挞棋」；四只焦糖虎纹蛋挞守茶桌、瓷青云朵羊客来叹茶；29字段全18语自带；复用RC557 sbagh_diner.png；提示小图标🍮；只换展示层，不改四虎规则/AI/计分/提示次数/why数值/BAGH日志。
  * RC564: tide「潮汐手记·灯塔守夜」原创宇宙跨到第三款风格游戏 Bagh-Chal 虎羊棋（11→12套），新题「潮汐手记·藤桥灯语」；四虎琥珀虎灯守潮雾藤桥、云朵羊客来访；29字段全18语自带；复用RC562 sbagh_tide.png；只换展示层，不改四虎规则/AI/计分/日志。
  * RC562: 共享风格包名新增 tide「潮汐手记·灯塔守夜」（Memory第19套原创海边灯塔守夜手记风；packName已供风格picker使用）。
  * #438 虎羊棋 Bagh-Chal —— 展示层「风格包」文案表（RC538 竖切片）。
@@ -397,6 +398,40 @@ const TIDE: Record<string, string> = {
   "desc": "原创海边灯塔守夜手记：四虎化作琥珀虎灯守藤桥，与云朵羊客对弈；轻点走步或跃过，海盐青、蜜金与珊瑚，全年龄。",
 };
 
+
+// RC566: 茶餐厅·虎纹挞棋（diner）——RC557原创全年龄复古街坊茶餐厅「茶餐厅·伙记手记」跨到第三款Bagh-Chal虎羊棋；四只焦糖虎纹蛋挞守茶桌、瓷青云朵羊客来叹茶；29字段全18语；淡奶黄/烘烤棕/焦糖/番茄红/瓷青；只换展示层，不改四虎规则/AI/计分/提示次数/why数值/日志。
+const DINER: Record<string, string> = {
+  "title": "茶餐厅·虎纹挞棋",
+  "tagline": "四只虎纹蛋挞镇茶桌，云朵羊客来叹茶对弈",
+  "pill_cap": "已请羊客叹茶 {0}/{1} 位",
+  "pill_score": "茶桌伙记记分 {0}",
+  "pill_goat": "候座羊客还有 {0} 位",
+  "hint_left": "茶牌提示剩 {0}/{1} 次",
+  "status_over": "局终，伙记收棋",
+  "status_ai": "羊群咩咩摆阵，啜口奶茶",
+  "status_your": "虎纹挞出炉，轮到你走",
+  "msg_start": "点猛虎再点高亮落点，茶餐厅虎纹挞棋开局",
+  "msg_your_turn": "轮到你了，先叹口茶再点猛虎，然后点高亮格",
+  "msg_win_stuck": "羊群无步可走，猛虎稳守茶桌，这局获胜",
+  "msg_win5": "跃过五位羊客，请它们去卡座叹茶，虎纹挞齐亮相，获胜",
+  "msg_draw_nocap": "叹茶太久没跃过羊，这局按规矩握手和棋",
+  "msg_draw_rep": "同一局面重复三次，和棋，杯底茶渍也认了",
+  "msg_lose": "猛虎被羊客围住没处落脚，羊群赢，先饮杯茶",
+  "msg_selected": "选中猛虎：蓝框走一步，绿框跃过羊客请它去叹茶，红框标出被跃的羊",
+  "msg_pick_first": "还没选虎就点别处，记得先点一只猛虎哦",
+  "msg_bad_move": "这格走不通，换只猛虎再试，慢慢来就好",
+  "msg_jump": "叮一声跃过羊客，请它去叹茶领点心券，记一次",
+  "msg_step": "猛虎稳稳走一步，茶杯轻晃，奶茶香也荡开",
+  "msg_no_hints": "提示用完了，这局靠自己慢慢叹茶就好啦",
+  "msg_hint_jump": "伙记茶牌提示：从闪蓝格跳到绿格，跃过红框那只羊",
+  "msg_hint_step": "伙记茶牌提示：把闪蓝格的猛虎移到绿格",
+  "why_jump": "理由：跃过后棋盘还剩 {0} 只羊，猛虎有 {1} 个合法落点",
+  "why_step": "理由：走完这步，猛虎有 {0} 个合法落点，茶桌局面最稳",
+  "btn_hint": "问伙记",
+  "btn_restart": "再开一桌",
+  "desc": "原创复古街坊茶餐厅：四虎化作焦糖虎纹蛋挞守茶桌，与云朵羊客对弈；轻点走步或跃过，淡奶黄、烘烤棕、番茄红、瓷青，全年龄。",
+};
+
 export class BaghStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
@@ -410,7 +445,8 @@ export class BaghStyle {
   static readonly BULLETIN: string = 'bulletin';
   static readonly JUNGLE: string = 'jungle';
   static readonly TIDE: string = 'tide';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin', 'jungle', 'tide'];
+  static readonly DINER: string = 'diner';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin', 'jungle', 'tide', 'diner'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -424,6 +460,7 @@ export class BaghStyle {
     if (pack === 'bulletin') { return BULLETIN; }
     if (pack === 'jungle') { return JUNGLE; }
     if (pack === 'tide') { return TIDE; }
+    if (pack === 'diner') { return DINER; }
     return STD;
   }
 
@@ -464,6 +501,7 @@ export class BaghStyle {
     if (pack === 'bulletin') { return '📣'; }
     if (pack === 'jungle') { return '🔍'; }
     if (pack === 'tide') { return '🏮'; }
+    if (pack === 'diner') { return '🍮'; }
     return '💡';
   }
 
@@ -506,6 +544,7 @@ export class BaghStyle {
     if (pack === 'bulletin') { return TG('滚木政府·红头通报：一本正经播报虎羊棋赛况，连落子都要走流程'); }
     if (pack === "jungle") { return TG("原创雨林观察站：四虎守藤桥格点，与云朵羊群对弈，轻点走步或跃过；深绿橙奶黄，全年龄。"); }
     if (pack === "tide") { return TG("原创海边灯塔守夜手记：四虎化作琥珀虎灯守藤桥，与云朵羊客对弈；轻点走步或跃过，海盐青、蜜金与珊瑚，全年龄。"); }
+    if (pack === "diner") { return TG("原创复古街坊茶餐厅：四虎化作焦糖虎纹蛋挞守茶桌，与云朵羊客对弈；轻点走步或跃过，淡奶黄、烘烤棕、番茄红、瓷青，全年龄。"); }
     return TG('原始经典风格，默认使用');
   }
 
