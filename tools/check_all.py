@@ -65,6 +65,7 @@ GATES = [
     ('译文语种卫生', ['tools/check_i18n_language_hygiene.py']),
     ('名称标语语种', ['tools/check_i18n_titles_hygiene.py']),
     ('风格说明自适应', ['tools/check_style_desc_adaptive.py']),
+    ('风格包完整性', ['tools/check_style_pack_integrity.py']),
 ]
 
 
