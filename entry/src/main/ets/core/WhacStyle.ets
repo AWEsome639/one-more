@@ -1,4 +1,5 @@
 /**
+ * RC563: 把 RC562 原创全年龄「潮汐手记·灯塔守夜」tide 宇宙跨到第二款游戏 Whac-a-Mole：新题「潮汐手记·九窗灯语」30秒守九扇潮窗，轻点探头小潮客记一笔潮光，海盐青/深海夜蓝/蜜金/珊瑚；全18语自带；复用RC562原创 sbagh_tide.png；只换展示层，不改30秒/九洞/目标8·12·16/AI/计分/WHACK日志。
  * 风格包 · 第二款游戏竖切片（RC542）：#415 打地鼠 / Whac-a-Mole（whac）。
  * 开放：standard（原始经典，不读本表）+ brat / nonsense / chibi / bulletin / chuuni / jianghu / cyber / maid / buzz（RC542首批5套，RC543补齐至全10套）。
  * 只改展示层：标题、副标语、三胶囊、状态/结果消息、按钮、规则脚注、配色/圆角/徽章与选择器。
@@ -163,19 +164,38 @@ const JUNGLE: Record<string, string> = {
   "desc": "原创雨林观察站：30秒蹲守九处蕨叶小洞，轻点探头小家伙记分；深绿橙青柠撞色，全年龄。",
 };
 
+
+// RC563: 潮汐手记·九窗灯语（tide）——RC562原创全年龄海边灯塔守夜手记宇宙跨到第二款Whac；30秒九扇潮窗轻点探头小潮客记一笔潮光；海盐青/深海夜蓝/灯塔蜜金/珊瑚橘；只换展示层，不改30秒/九洞/目标/AI/计分/日志。
+const TIDE: Record<string, string> = {
+  "title": "潮汐手记·九窗灯语",
+  "tagline": "窗里的小灯，噗地探出头",
+  "pill_time": "潮汐剩 {0} 秒",
+  "pill_hit": "记下 {0}/{1} 次",
+  "pill_miss": "空窗 {0} 次",
+  "msg_idle": "30 秒守夜：九扇潮窗会随机咕噜冒出小潮客，轻点探头的那只，手记就添一笔潮光（+1）；点空窗只听浪声，不扣分。记够 {0} 次，这页手记就填满啦。",
+  "msg_go": "雾里灯语轻响，看见探头就轻轻点一下",
+  "msg_win": "叮——手记填满啦！记下 {0} 次潮光，稳稳达标 {1} 次，小潮客笑眯眯缩回窗里。",
+  "msg_lose": "哗——潮声合上这页：只记下 {0} 次，目标 {1} 次还等在灯窗上。海玻璃仍亮着，歇口气再守一夜。",
+  "btn_start": "开始守夜，听潮灯语",
+  "btn_restart": "再点亮九扇潮窗",
+  "msg_rule": "30秒，九扇潮窗随机探出小潮客；轻点探头的小潮客一次记+1，点空窗不扣；够{0}次通关，没够再守一夜",
+  "desc": "原创海边灯塔守夜手记：30 秒守九扇潮窗，轻点探头小潮客记一笔潮光；海盐青、蜜金与珊瑚，全年龄。",
+};
+
 export class WhacStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
   static readonly NONSENSE: string = 'nonsense';
   static readonly CHIBI: string = 'chibi';
   static readonly BULLETIN: string = 'bulletin';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle'];
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle', 'tide'];
   static readonly CHUUNI: string = 'chuuni';
   static readonly JIANGHU: string = 'jianghu';
   static readonly CYBER: string = 'cyber';
   static readonly MAID: string = 'maid';
   static readonly BUZZ: string = 'buzz';
   static readonly JUNGLE: string = 'jungle';
+  static readonly TIDE: string = 'tide';
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -188,6 +208,7 @@ export class WhacStyle {
     if (pack === 'maid') { return MAID; }
     if (pack === 'buzz') { return BUZZ; }
     if (pack === 'jungle') { return JUNGLE; }
+    if (pack === 'tide') { return TIDE; }
     return {};
   }
 
@@ -219,6 +240,7 @@ export class WhacStyle {
     if (pack === "maid") { return TG("成年女仆｜温柔猫娘陪您茶歇敲打地鼠，礼貌治愈的陪玩语气"); }
     if (pack === "buzz") { return TG("拉通对齐、赋能闭环——一本正经说黑话的职场玩梗语气，敲地鼠也要抓抓手"); }
     if (pack === "jungle") { return TG("原创雨林观察站：30秒蹲守九处蕨叶小洞，轻点探头小家伙记分；深绿橙青柠撞色，全年龄。"); }
+    if (pack === "tide") { return TG("原创海边灯塔守夜手记：30 秒守九扇潮窗，轻点探头小潮客记一笔潮光；海盐青、蜜金与珊瑚，全年龄。"); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }

@@ -24,6 +24,7 @@
  *   · 其余游戏 ids() 仍仅返回 ['standard']。
  *   · 其他游戏 ids() 仍仅返回 ['standard']（默认标准，不受影响）。
  *   · RC562 新增 Memory 第 19 套 tide「潮汐手记·灯塔守夜」原创全年龄海边灯塔守夜手记风（虚构汐灯角守夜人；海盐青/深海夜蓝/灯塔蜜金/珊瑚橘；全18语自带、独立原创徽章 sbagh_tide.png；MemoryStyle.ets+ids修改仅展示层，不改翻牌/AI/计分/日志）。
+ *   · RC563 把 RC562 的 tide「潮汐手记·灯塔守夜」原创宇宙跨到第二款 Whac-a-Mole：新题「潮汐手记·九窗灯语」30秒守九扇潮窗轻点探头小潮客；WhacStyle.ets+ids('whac')白名单加tide（11→12套）；全18语自带、复用RC562 sbagh_tide.png、不改玩法/AI/计分/日志。
  */
 import { ProgressStore } from './ProgressStore';
 
@@ -36,7 +37,7 @@ export class GameStyle {
       return ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin', 'jungle'];
     }
     if (gameId === 'whac') {
-      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle'];
+      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle', 'tide'];
     }
     if (gameId === 'memory') {
       return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner', 'jungle', 'tide'];

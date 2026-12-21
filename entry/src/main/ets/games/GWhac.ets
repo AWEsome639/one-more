@@ -1,4 +1,5 @@
 /**
+ * RC563: 把 RC562 原创全龄「潮汐手记·灯塔守夜」tide 宇宙跨到第二款 Whac-a-Mole：新题「潮汐手记·九窗灯语」；展示层配色/徽章/排版仅tide分支，不改30秒/九洞/目标/AI/计分/日志。
  * 打地鼠 / Whac-a-Mole（第 415 款，反应·街机）
  *
  * 规则：30 秒一轮；3×3 洞口，每次随机冒出一只地鼠（不会连续同一洞），停留 upMs 后缩回，间隔 gapMs 再冒下一只；
@@ -76,10 +77,10 @@ export struct GWhac {
   private curTarget(): number { return this.targetOf(GameDiff.of('whac')); }
   private solvedNow(): boolean { return this.isSolved(this.hits, GameDiff.of('whac')); }
 
-  private skInk(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } return Skin.inkColor(this.theme.ink); }
-  private skSoft(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } return Skin.inkSoftColor(this.theme.inkSoft); }
+  private skInk(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } return Skin.inkColor(this.theme.ink); }
+  private skSoft(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } return Skin.inkSoftColor(this.theme.inkSoft); }
   private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
-  private skPanel(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#13271F' : '#F8F3D4'; } return Skin.altBg(this.theme.surfaceAlt); }
+  private skPanel(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#13271F' : '#F8F3D4'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } return Skin.altBg(this.theme.surfaceAlt); }
   private cardsDark(): boolean { return Skin.isDarkBg(this.skSurface()); }
 
   private accentFor(p: string): string {
@@ -93,6 +94,7 @@ export struct GWhac {
     if (p === 'maid') { return this.cardsDark() ? '#A3E635' : '#3F6212'; }
     if (p === 'buzz') { return this.cardsDark() ? '#F0ABFC' : '#A21CAF'; }
     if (p === 'jungle') { return this.cardsDark() ? '#D9E86B' : '#176B4D'; }
+    if (p === 'tide') { return this.cardsDark() ? '#FFD27A' : '#0B5F73'; }
     return this.cardsDark() ? '#C4B5FD' : '#6D28D9';
   }
   private styAccent(): string { return this.accentFor(this.pack()); }
@@ -109,6 +111,7 @@ export struct GWhac {
     if (p === 'maid') { return '#1A2E05'; }
     if (p === 'buzz') { return '#3B0A3B'; }
     if (p === 'jungle') { return '#142B1E'; }
+    if (p === 'tide') { return '#10242C'; }
     return '#1E1B4B';
   }
   private badgeOf(pid: string): Resource {
@@ -122,6 +125,7 @@ export struct GWhac {
     if (pid === 'maid') { return $r('app.media.sbagh_maid'); }
     if (pid === 'buzz') { return $r('app.media.sbagh_buzz'); }
     if (pid === 'jungle') { return $r('app.media.sbagh_jungle'); }
+    if (pid === 'tide') { return $r('app.media.sbagh_tide'); }
     return $r('app.media.sbagh_standard');
   }
   private titleText(): string { return this.isStd() ? TG('打地鼠') : WhacStyle.tpl(this.pack(), 'title'); }
@@ -150,7 +154,7 @@ export struct GWhac {
   private tagItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'chuuni'; }
   private msgItalic(): boolean { return this.pack() === 'nonsense'; }
   private msgSize(): number { return this.pack() === 'nonsense' ? FontSize.xs : FontSize.sm; }
-  private titleSpacing(): number { const p: string = this.pack(); return p === 'jianghu' ? 1.2 : (p === 'bulletin' ? 1.0 : (p === 'nonsense' || p === 'cyber' || p === 'jungle' ? 0.8 : (p === 'chuuni' || p === 'buzz' ? 0.6 : 0.4))); }
+  private titleSpacing(): number { const p: string = this.pack(); return p === 'jianghu' ? 1.2 : (p === 'bulletin' ? 1.0 : (p === 'nonsense' || p === 'cyber' || p === 'jungle' || p === 'tide' ? 0.8 : (p === 'chuuni' || p === 'buzz' ? 0.6 : 0.4))); }
   private pillRadius(): number {
     const p: string = this.pack();
     if (p === 'brat') { return 14; }
@@ -162,12 +166,12 @@ export struct GWhac {
     if (p === 'cyber') { return 6; }
     if (p === 'maid') { return 18; }
     if (p === 'buzz') { return 6; }
-    if (p === 'jungle') { return 20; }
+    if (p === 'jungle' || p === 'tide') { return 20; }
     return 12;
   }
   private pillBorderW(): number {
     const p: string = this.pack();
-    if (p === 'jungle') { return 2.0; }
+    if (p === 'jungle' || p === 'tide') { return 2.0; }
     if (p === 'chuuni') { return 1.8; }
     if (p === 'brat' || p === 'cyber') { return 1.6; }
     if (p === 'chibi' || p === 'buzz') { return 1.5; }
@@ -185,7 +189,7 @@ export struct GWhac {
     if (p === 'cyber') { return 6; }
     if (p === 'maid') { return 18; }
     if (p === 'buzz') { return 6; }
-    if (p === 'jungle') { return 20; }
+    if (p === 'jungle' || p === 'tide') { return 20; }
     return 12;
   }
   private holeRadius(): number {
@@ -199,7 +203,7 @@ export struct GWhac {
     if (p === 'cyber') { return 6; }
     if (p === 'maid') { return 20; }
     if (p === 'buzz') { return 6; }
-    if (p === 'jungle') { return 20; }
+    if (p === 'jungle' || p === 'tide') { return 20; }
     return 12;
   }
   private chooseStyle(pid: string): void {
