@@ -113,9 +113,9 @@ def main():
             for fields, ns in schemas.items():
                 missing = set(canonical) - set(fields)
                 extra = set(fields) - set(canonical)
-                # Modern packs (JUNGLE RC560+, TIDE RC563+, DINER RC565+, CHUUNI RC570) may carry the redundant
+                # Modern packs (JUNGLE RC560+, TIDE RC563+, DINER RC565+, CHUUNI RC570+, CYBER RC571) may carry the redundant
                 # desc field (already audited by packDesc gates); legacy tables may not.
-                if missing or (extra and not (set(ns) <= {'JUNGLE', 'TIDE', 'DINER', 'CHUUNI'} and extra <= {'desc'})):
+                if missing or (extra and not (set(ns) <= {'JUNGLE', 'TIDE', 'DINER', 'CHUUNI', 'CYBER'} and extra <= {'desc'})):
                     issues.append('%s: schema mismatch %s missing=%s extra=%s' % (game, ns, sorted(missing), sorted(extra)))
         for n in names:
             tab = tables[n]

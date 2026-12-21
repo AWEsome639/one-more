@@ -32,6 +32,7 @@
  *   · RC568 风格包扩到第五款游戏 GBeatTrack 节奏轨道（beat_track，音乐节奏）：新宿主 BeatTrackStyle.ets，仅开放 standard + tide，新题「潮汐手记·四线浪谱」四道海光沿夜浪轨道落下、守夜人跟潮拍敲四色海玻璃浪鼓接光；全18语自带、复用RC562 sbagh_tide.png；只换展示层，不改谱面/下落/判定/计分/生命/BEAT日志。
  *   · RC569 在第五宿主 GBeatTrack 增加 diner 第二非标准包（standard/tide/diner）：新题「茶餐厅·四轨出餐铃」四色餐单光牌沿暖焙出餐轨下滑，伙记跟拍按响四盏出餐铃；全18语自带、复用RC557 sbagh_diner.png；仍纯展示层，不改节奏判定/计分/奶茶生命/BEAT日志。
  *   · RC570 在第五宿主 GBeatTrack 扩展既有全局原创风格 chuuni（「中二·羁绊解放」，standard/tide/diner/chuuni）：节奏专属新题「星海四重奏」四重星辉化光之音符沿星轨坠落，星海指挥以羁绊为拍叩响四色星键；全18语自带、复用sbagh_chuuni.png；仍纯展示层，不改节奏判定/计分/星之护盾/BEAT日志。
+ *   · RC571 在第五宿主 GBeatTrack 扩展既有全局原创风格 cyber（「赛博·霓虹协议」，standard/tide/diner/chuuni/cyber）：节奏专属新题「霓虹协议·四轨脉冲」四霓虹数据流沿冷光通道坠落，操作员在扫描线敲同色端口握手；全18语自带、复用sbagh_cyber.png；仍纯展示层，不改节奏判定/计分/缓存护盾/BEAT日志。
  */
 import { ProgressStore } from './ProgressStore';
 
@@ -53,7 +54,7 @@ export class GameStyle {
       return ['standard', 'diner'];
     }
     if (gameId === 'beat_track') {
-      return ['standard', 'tide', 'diner', 'chuuni'];
+      return ['standard', 'tide', 'diner', 'chuuni', 'cyber'];
     }
     return ['standard'];
   }

@@ -1,4 +1,5 @@
 /**
+ * RC571: GBeatTrack第五包 cyber（既有全局赛博·霓虹协议），节奏专属新题「霓虹协议·四轨脉冲」；standard+tide+diner+chuuni+cyber；全18语，复用sbagh_cyber.png；仅展示不改判定/计分/缓存护盾/BEAT日志。
  * RC570: GBeatTrack新增第四包 chuuni（既有全局「中二·羁绊解放」，专属节奏题「星海四重奏」）；standard+tide+diner+chuuni；全18语；复用sbagh_chuuni.png，仅展示不改判定/计分/生命/BEAT日志。
  * RC569: 增加 diner 第二非标准包「茶餐厅·四轨出餐铃」（standard+tide+diner）；全18语自带，复用sbagh_diner.png，仅展示层不改节奏规则/AI-free判定/计分/生命/BEAT日志。
  * RC568: GBeatTrack 节奏轨道（#399 音乐节奏）——第五款风格包宿主（standard + tide）。
@@ -57,17 +58,35 @@ const CHUUNI: Record<string, string> = {
   "desc": "原创全龄中二幻想节奏演出：四重星辉化作光之音符沿星轨坠落，星海指挥以羁绊为拍叩响四色星键。绯红星焰、苍蓝星辉、翡翠星芒与紫晶星轨，热血又纯真，全年龄。",
 };
 
+// RC571: 赛博·霓虹协议（cyber，既有全局原创赛博终端风格）扩到GBeatTrack第五包；节奏专属新题「霓虹协议·四轨脉冲」：四霓虹数据流沿冷光通道坠落，操作员在青蓝扫描线亮起时敲同色端口握手；三层缓存护盾；全18语（豆包草稿+拾海精简）；复用原创sbagh_cyber.png；纯展示层。
+const CYBER: Record<string, string> = {
+  "title": "霓虹协议·四轨脉冲",
+  "tagline": "四条数据流坠落，锁定扫描线，敲下同频端口",
+  "score_text": "链路同步率 {0}",
+  "lives_text": "缓存护盾 {0} 层",
+  "msg_ready": "终端待机，扫描线正在校准…",
+  "msg_go": "数据流接入！锁定扫描线，敲下同频端口",
+  "msg_perfect": "校验通过 · 零误差 · {0} 连续链路",
+  "msg_good": "封包稳定 · 脉冲同步 · {0} 连续链路",
+  "msg_win": "协议完成！剩余缓存转为超频奖励",
+  "msg_lose": "缓存护盾耗尽，协议暂时挂起",
+  "rule": "当霓虹数据包落到扫描线时，轻触同色端口完成握手；漏接会耗尽一层缓存护盾，三层尽失协议挂起；接完全部数据包即可完成传输。",
+  "desc": "原创全龄赛博终端节奏小品：四条霓虹数据流沿冷光通道坠落，操作员在扫描线亮起时敲下四色端口完成握手。青蓝扫描线，荧光粉、酸性绿、琥珀黄与电光紫四种端口，冷静、迅捷、全年龄。",
+};
+
 export class BeatTrackStyle {
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
   static readonly CHUUNI: string = 'chuuni';
-  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni'];
+  static readonly CYBER: string = 'cyber';
+  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber'];
 
   /** 风格包文案表入口：非标准tide返回TIDE；standard保持原版。 */
   static table(pack: string): Record<string, string> {
     if (pack === 'tide') { return TIDE; }
     if (pack === 'diner') { return DINER; }
     if (pack === 'chuuni') { return CHUUNI; }
+    if (pack === 'cyber') { return CYBER; }
     return {};
   }
 
@@ -85,6 +104,10 @@ export class BeatTrackStyle {
       const c: string = CHUUNI[field];
       if (c !== undefined && c.length > 0) { return TG(c); }
     }
+    if (pack === 'cyber') {
+      const y: string = CYBER[field];
+      if (y !== undefined && y.length > 0) { return TG(y); }
+    }
     return '';
   }
 
@@ -93,6 +116,7 @@ export class BeatTrackStyle {
     if (pack === 'tide') { return TG(TIDE['desc']); }
     if (pack === 'diner') { return TG(DINER['desc']); }
     if (pack === 'chuuni') { return TG(CHUUNI['desc']); }
+    if (pack === 'cyber') { return TG(CYBER['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
