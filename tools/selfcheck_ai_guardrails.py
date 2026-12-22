@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""RC605: repeatable, repository-local negative/positive self-check for the two AI guardrails.
+"""RC605→RC606: repeatable, repository-local negative/positive self-check for AI guardrails.
+RC606 adds two static regression contracts for the RC603 DotsBoxes hint and RC604 German title.
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -47,6 +48,24 @@ def main():
     rc2, out2 = run_captured(display.main)
     checks.append(('positive display normal repo', rc2 == 0 and 'AIDISPLAY PASS' in out2 and '55' in out2))
 
+    # RC606: static regression contracts for the recent transparent-hint and title-fit slices.
+    # These complement (do not replace) native DOTSHINTTEST/DOTSHINTTEST runtime evidence.
+    dots = io.open(os.path.join(GAMES, 'GDotsBoxes.ets'), encoding='utf-8').read()
+    checks.append(('RC603 DotsBoxes transparent score hint contract', all(t in dots for t in [
+        'private analyzeDotsHint(', 'private whyDotsHint(', 'this.whyDotsHint(facts)',
+        'DOTS_HINT_WHY', 'DOTSHINTTEST', "g > 0 ? g * 100 : -gift * factor",
+        '0 − {0}×{1} = {2}', "out.split('{0}').join", '.maxLines(10)',
+    ])))
+    i18n = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
+    dict_text = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
+    checks.append(('RC604 German DotsBoxes short title consistent in both maps', all((
+        '"de": "Kästchen"' in i18n,
+        '"de": "Kästchen"' in dict_text,
+        '"de": "Punkte und Kästen"' not in i18n,
+        '"de": "Punkte und Kästen"' not in dict_text,
+        '"de": "Linien ziehen, Kästen holen"' in i18n,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -76,7 +95,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC605_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC606_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
