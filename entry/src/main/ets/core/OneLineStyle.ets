@@ -1,4 +1,5 @@
 /**
+ * RC591: OneLine新增第十一非标包 origami「折纸风铃·一笔折笺」，跨玩法从翻牌/节奏延到一笔画；仅展示不改Euler玩法与日志；全18语；复用sbagh_origami.png。
  * RC583: OneLine新增第十项 chibi「Q版软萌·一笔小团子」；全龄软糯糖果治愈，仅展示不改玩法。
  * RC582: OneLine新增第九项 jungle「雨林手记·萤光藤径」；全龄治愈夜雨萤火，仅展示不改玩法。
  * RC581: OneLine新增第八项 nonsense「废话文学·一笔就是一笔」；全龄自嘲文字游戏，仅展示不改玩法。
@@ -177,6 +178,24 @@ const CHIBI: Record<string, string> = {
   "desc": "原创全龄Q版软萌小团子手账：葡萄蓝莓夜空下，薄荷汽水、香草奶黄、草莓粉与薰衣草紫像刚做好的橡皮糖。圆滚滚的小团子乖乖排成四行，等一只薄荷色的小领头牵起第一笔；走过的小路会变成暖暖香草奶油，牵过手的地方亮起薰衣草小灯。胖乎乎的圆角盘与软糖色按钮，像把一整罐糖果轻轻倒进玻璃罐，甜软治愈，全年龄。",
 };
 
+// RC591: 折纸风铃·一笔折笺（origami，既有全局原创全年龄虚构纸艺手作风）扩至OneLine第十一选项；沿相邻未折折痕一笔成笺，原红鹤风铃原徽章；固定暖米奶油和纸舞台、未折烟靛灰/已折茜红加粗、若竹绿起点/琥珀当前/浅桃待命纸角与深靛烟蓝描边；r6圆润纸笺/r8纸屏边1.8；全18语自带（授权DeepSeek草稿，拾海审校并重写自然德语与精练EN/DE题名）；纯展示不改Euler图/相邻未用边判定/撤销/通关/计分/ONELINE日志。虚构手作不对应真实品牌设计师商品展览或第三方角色，纯益智无真实认证课程商业安全承诺/现实承诺/IP赌博。
+const ORIGAMI: Record<string, string> = {
+  "title": "折纸风铃·一笔折笺",
+  "tagline": "笔尖沿着折痕走，风铃轻轻折成笺。",
+  "msg_start": "从微亮的纸角落笔，沿折痕一笔折完整帖",
+  "msg_good": "折痕服帖，笔尖顺着纸角继续走",
+  "msg_bad_adj": "这两处纸角还没连着折痕，换相邻的一角试试",
+  "msg_bad_used": "这道折痕已经折过啦，换一条还平展的",
+  "msg_undo": "把刚折下的那一道轻轻展开，回到上一处纸角",
+  "msg_win": "折痕全都落定！一笔折成一帖，听风铃轻响",
+  "counter": "已折 {0}/{1} 道折痕",
+  "btn_undo": "展开一折",
+  "btn_new": "换张新纸",
+  "btn_next": "再折一帖",
+  "rule": "从微亮的纸角起笔，只能沿相邻且还没折过的折痕一笔前行，每道折痕只折一次；折完全部折痕即成整笺，走岔可展开一折或换张新纸。",
+  "desc": "原创全年龄虚构纸艺风铃一笔画小品：红纸鹤、靛蓝玻璃风铃与金铃组成既有原创徽章，是卡通手作玩趣，不对应任何真实纸艺品牌、设计师、商品、展览或第三方角色。以温柔奶油和纸为固定舞台，淡靛灰细折痕等笔尖轻抚，走过的折痕折成更粗的茜红纸线；若竹绿起点、琥珀当前纸角、浅桃待命纸角，深靛与烟蓝描边像被指尖抚平的折角；圆润纸笺控件与轻响手帖，陪你把整张纸一笔折成笺。纯益智娱乐，不提供真实手工艺认证、教学课程、商业或安全承诺，不作现实政治、医疗、法律、财务承诺；无第三方IP、真钱投注抽奖或赌博。走线、撤销、通关与判定保持标准。",
+};
+
 export class OneLineStyle {
   static readonly DINER: string = 'diner';
   static readonly CYBER: string = 'cyber';
@@ -187,7 +206,8 @@ export class OneLineStyle {
   static readonly NONSENSE: string = 'nonsense';
   static readonly JUNGLE: string = 'jungle';
   static readonly CHIBI: string = 'chibi';
-  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz', 'nonsense', 'jungle', 'chibi'];
+  static readonly ORIGAMI: string = 'origami';
+  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz', 'nonsense', 'jungle', 'chibi', 'origami'];
 
   /** 风格包文案表入口：非标准diner返回DINER；standard不使用模板（原版界面）。 */
   static table(pack: string): Record<string, string> {
@@ -200,6 +220,7 @@ export class OneLineStyle {
     if (pack === 'nonsense') { return NONSENSE; }
     if (pack === 'jungle') { return JUNGLE; }
     if (pack === 'chibi') { return CHIBI; }
+    if (pack === 'origami') { return ORIGAMI; }
     return {};
   }
 
@@ -241,6 +262,10 @@ export class OneLineStyle {
       const c: string = CHIBI[field];
       if (c !== undefined && c.length > 0) { return TG(c); }
     }
+    if (pack === 'origami') {
+      const o: string = ORIGAMI[field];
+      if (o !== undefined && o.length > 0) { return TG(o); }
+    }
     return '';
   }
 
@@ -255,6 +280,7 @@ export class OneLineStyle {
     if (pack === 'nonsense') { return TG(NONSENSE['desc']); }
     if (pack === 'jungle') { return TG(JUNGLE['desc']); }
     if (pack === 'chibi') { return TG(CHIBI['desc']); }
+    if (pack === 'origami') { return TG(ORIGAMI['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
