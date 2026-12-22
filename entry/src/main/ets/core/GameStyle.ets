@@ -33,6 +33,7 @@
  *   · RC569 在第五宿主 GBeatTrack 增加 diner 第二非标准包（standard/tide/diner）：新题「茶餐厅·四轨出餐铃」四色餐单光牌沿暖焙出餐轨下滑，伙记跟拍按响四盏出餐铃；全18语自带、复用RC557 sbagh_diner.png；仍纯展示层，不改节奏判定/计分/奶茶生命/BEAT日志。
  *   · RC570 在第五宿主 GBeatTrack 扩展既有全局原创风格 chuuni（「中二·羁绊解放」，standard/tide/diner/chuuni）：节奏专属新题「星海四重奏」四重星辉化光之音符沿星轨坠落，星海指挥以羁绊为拍叩响四色星键；全18语自带、复用sbagh_chuuni.png；仍纯展示层，不改节奏判定/计分/星之护盾/BEAT日志。
  *   · RC571 在第五宿主 GBeatTrack 扩展既有全局原创风格 cyber（「赛博·霓虹协议」，standard/tide/diner/chuuni/cyber）：节奏专属新题「霓虹协议·四轨脉冲」四霓虹数据流沿冷光通道坠落，操作员在扫描线敲同色端口握手；全18语自带、复用sbagh_cyber.png；仍纯展示层，不改节奏判定/计分/缓存护盾/BEAT日志。
+ *   · RC583 在同一宿主 OneLine 扩既有全局原创全龄软萌风 chibi（共享名「Q版软萌治愈」，standard/diner/cyber/tide/maid/jianghu/buzz/nonsense/jungle/chibi十选一）：Q版小团子糖果手账新题「Q版软萌·一笔小团子」，胖乎乎r24厚2.0、葡萄蓝莓夜盘、香草奶油已连/薄荷汽水起点/草莓粉当前/薰衣草环；全18语自带、复用原创sbagh_chibi.png；纯展示不改玩法/判定/日志。
  *   · RC582 在同一宿主 OneLine 扩既有全局原创全龄治愈雨林风 jungle（共享名「雨林手记·绿野寻踪」，standard/diner/cyber/tide/maid/jianghu/buzz/nonsense/jungle九选一）：夜雨林冠萤光藤径新题「雨林手记·萤光藤径」，圆润厚边、灰绿待连藤点亮蜜金丝；全18语自带、复用原创sbagh_jungle.png；纯展示不改玩法/判定/日志。
  *   · RC581 在同一宿主 OneLine 扩既有全局原创全龄无厘头风格 nonsense（共享名「废话文学」，standard/diner/cyber/tide/maid/jianghu/buzz/nonsense八选一）：自嘲同义反复新题「废话文学·一笔就是一笔」，靛蓝稿纸/夜校与低饱和粉彩，规则正文保持清晰；全18语自带、复用原创sbagh_nonsense.png；纯展示不改玩法/判定/日志。
  *   · RC578 在同一宿主 OneLine 扩既有全局原创全龄轻松互联网职场梗风 buzz（共享名「互联网黑话·对齐颗粒度」，standard/diner/cyber/tide/maid/jianghu/buzz七选一）：纯虚构全龄玩梗新题「互联网黑话·闭环一笔」把Euler一笔说成拉通链路、对齐颗粒度、沉淀闭环；全18语自带、复用原创sbagh_buzz.png；纯展示不改玩法/判定/日志。
@@ -62,7 +63,7 @@ export class GameStyle {
       return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner', 'jungle', 'tide'];
     }
     if (gameId === 'one_line') {
-      return ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz', 'nonsense', 'jungle'];
+      return ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz', 'nonsense', 'jungle', 'chibi'];
     }
     if (gameId === 'beat_track') {
       return ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense'];

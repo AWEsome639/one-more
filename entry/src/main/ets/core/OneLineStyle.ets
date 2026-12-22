@@ -1,4 +1,5 @@
 /**
+ * RC583: OneLine新增第十项 chibi「Q版软萌·一笔小团子」；全龄软糯糖果治愈，仅展示不改玩法。
  * RC582: OneLine新增第九项 jungle「雨林手记·萤光藤径」；全龄治愈夜雨萤火，仅展示不改玩法。
  * RC581: OneLine新增第八项 nonsense「废话文学·一笔就是一笔」；全龄自嘲文字游戏，仅展示不改玩法。
  * RC578: OneLine新增第七项 buzz（既有全局互联网黑话），闭环一笔新题「互联网黑话·闭环一笔」；standard+diner+cyber+tide+maid+jianghu+buzz七选一；全18语；复用sbagh_buzz.png，仅展示不改玩法。
@@ -158,6 +159,24 @@ const JUNGLE: Record<string, string> = {
   "desc": "原创全龄雨林治愈手记：夜雨停后的林冠，露珠把藤丝点亮成一条条金灿灿的小路，圆滚滚的嫩芽是起点，萤火提着小灯从一片空地飞到另一片；每段只走一次，把藤灯全照亮。深林夜绿、苔藓青与蜜光金，圆润厚边，安静又充满生机，全年龄。",
 };
 
+// RC583: Q版软萌·一笔小团子（chibi，既有全局原创全龄软萌治愈风）扩至OneLine第十选项；葡萄蓝莓夜盘、圆滚滚团子节点、薄荷领头牵手一笔，香草奶油已连/薰衣草环待命；全18语（授权DeepSeek草稿，拾海控长审校）；复用原创sbagh_chibi.png；纯展示不改Euler玩法/判定/日志。
+const CHIBI: Record<string, string> = {
+  "title": "Q版软萌·一笔小团子",
+  "tagline": "小团子排好队，啵啵啵地一笔连起来",
+  "msg_start": "奶糖铃响啦，从第一只小团子出发吧",
+  "msg_good": "啵！两只小团子乖乖牵上手啦",
+  "msg_bad_adj": "这两只小团子还没挨着，牵不到呢",
+  "msg_bad_used": "这条路已经牵过手啦，换一条吧",
+  "msg_undo": "把刚牵的小手轻轻松开",
+  "msg_win": "所有小团子都手牵手啦，好棒！",
+  "counter": "团子牵手 {0}/{1} 回",
+  "btn_undo": "松开小手",
+  "btn_new": "重新排队",
+  "btn_next": "再排一队",
+  "rule": "从发光的薄荷小团子出发，沿还没牵过手的相邻小团子一笔前进，每条连线只走一次；全部牵手即完成，走岔可松开小手或重新排队。",
+  "desc": "原创全龄Q版软萌小团子手账：葡萄蓝莓夜空下，薄荷汽水、香草奶黄、草莓粉与薰衣草紫像刚做好的橡皮糖。圆滚滚的小团子乖乖排成四行，等一只薄荷色的小领头牵起第一笔；走过的小路会变成暖暖香草奶油，牵过手的地方亮起薰衣草小灯。胖乎乎的圆角盘与软糖色按钮，像把一整罐糖果轻轻倒进玻璃罐，甜软治愈，全年龄。",
+};
+
 export class OneLineStyle {
   static readonly DINER: string = 'diner';
   static readonly CYBER: string = 'cyber';
@@ -167,7 +186,8 @@ export class OneLineStyle {
   static readonly BUZZ: string = 'buzz';
   static readonly NONSENSE: string = 'nonsense';
   static readonly JUNGLE: string = 'jungle';
-  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz', 'nonsense', 'jungle'];
+  static readonly CHIBI: string = 'chibi';
+  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz', 'nonsense', 'jungle', 'chibi'];
 
   /** 风格包文案表入口：非标准diner返回DINER；standard不使用模板（原版界面）。 */
   static table(pack: string): Record<string, string> {
@@ -179,6 +199,7 @@ export class OneLineStyle {
     if (pack === 'buzz') { return BUZZ; }
     if (pack === 'nonsense') { return NONSENSE; }
     if (pack === 'jungle') { return JUNGLE; }
+    if (pack === 'chibi') { return CHIBI; }
     return {};
   }
 
@@ -216,6 +237,10 @@ export class OneLineStyle {
       const j: string = JUNGLE[field];
       if (j !== undefined && j.length > 0) { return TG(j); }
     }
+    if (pack === 'chibi') {
+      const c: string = CHIBI[field];
+      if (c !== undefined && c.length > 0) { return TG(c); }
+    }
     return '';
   }
 
@@ -229,6 +254,7 @@ export class OneLineStyle {
     if (pack === 'buzz') { return TG(BUZZ['desc']); }
     if (pack === 'nonsense') { return TG(NONSENSE['desc']); }
     if (pack === 'jungle') { return TG(JUNGLE['desc']); }
+    if (pack === 'chibi') { return TG(CHIBI['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
