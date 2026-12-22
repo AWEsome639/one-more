@@ -202,6 +202,22 @@ const STEEL: Record<string, string> = {
   "desc": "原创全年龄虚构车间节奏小游戏：滚木钢铁厂是单纯的卡通玩梗设定，不对应也不代表任何真实钢厂、企业、工会、品牌、认证或安全生产标准。旧工单米色、深钢蓝面板、警示橙与四色火花（铁水橙、安全黄、淬火蓝、搪瓷紫），齿轮徽章配铆钉感方块。四轨接拍只是轻松音乐玩法，产量、螺丝、开工、检修都是机台里的虚拟比喻；不提供真实作业指令、危险示范、职业或安全承诺，也不含真钱投币、赌博或第三方IP。只考节奏时机，规则与判定标准。",
 };
 
+// RC588: 包豪斯·四拍构成（bauhaus，既有全局原创几何现代极简包）扩至GBeatTrack第十四选项；炭黑/钴蓝/明黄与象牙红print、固定暖米印刷纸屏＋象牙栏＋炭黑判线＋朱红赭橙钴蓝孔雀青四油墨块；原创sbagh_bauhaus.png几何徽章；全18语自带（授权DeepSeek草稿；拾海审校并精练EN/DE；desc完整披露一般视觉灵感、虚构不代表真实院校品牌艺术家具体作品、无真实世界承诺赌博第三方IP；纯展示不改谱面判定计分生命日志）。
+const BAUHAUS: Record<string, string> = {
+  "title": "包豪斯·四拍构成",
+  "tagline": "删掉多余线条，四拍就是全部。",
+  "score_text": "构成分 {0}",
+  "lives_text": "色块 {0}",
+  "msg_ready": "预备：点、线、面，就位。",
+  "msg_go": "四色落下，开始构成！",
+  "msg_perfect": "正好！形式追随节拍 · {0} 连拍",
+  "msg_good": "简洁成立，恰到好处 · {0} 连拍",
+  "msg_win": "构成完成！少即是多，漂亮！",
+  "msg_lose": "留白重来…下一次构成更干净。",
+  "rule": "四色方块落到判音线时，轻点同色按键接住它；漏接会少一个色块，三个用完本轮结束；接完全部音符即完成构成。",
+  "desc": "原创全年龄几何极简节奏小品：只从二十世纪早期几何抽象、印刷构成与包豪斯运动的一般视觉语言汲取灵感，是虚构的游戏风格，不代表也不冒犯任何真实设计院校、公司、品牌、展览、建筑师或艺术家的具体作品。炭黑底上，朱红圆、明黄点、钴蓝块与象牙矩形组成原创徽章；节奏屏固定暖米色印刷纸，以反差鲜明的暖白象牙栏、炭黑判线与四块饱和油墨色（朱红、赭橙、钴蓝、孔雀青）玩纯时机接拍。界面语言是俏皮的设计宣言腔，只讨论形式与节奏，不涉及真实人物事件、政治、医疗、法律或财务承诺；无第三方IP、无真钱投注抽奖或赌博。规则与判定保持标准。",
+};
+
 export class BeatTrackStyle {
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
@@ -215,7 +231,8 @@ export class BeatTrackStyle {
   static readonly BULLETIN: string = 'bulletin';
   static readonly PIXEL: string = 'pixel';
   static readonly STEEL: string = 'steel';
-  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin', 'pixel', 'steel'];
+  static readonly BAUHAUS: string = 'bauhaus';
+  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin', 'pixel', 'steel', 'bauhaus'];
 
   /** 风格包文案表入口：非标准tide返回TIDE；standard保持原版。 */
   static table(pack: string): Record<string, string> {
@@ -231,6 +248,7 @@ export class BeatTrackStyle {
     if (pack === 'bulletin') { return BULLETIN; }
     if (pack === 'pixel') { return PIXEL; }
     if (pack === 'steel') { return STEEL; }
+    if (pack === 'bauhaus') { return BAUHAUS; }
     return {};
   }
 
@@ -284,6 +302,10 @@ export class BeatTrackStyle {
       const s: string = STEEL[field];
       if (s !== undefined && s.length > 0) { return TG(s); }
     }
+    if (pack === 'bauhaus') {
+      const b: string = BAUHAUS[field];
+      if (b !== undefined && b.length > 0) { return TG(b); }
+    }
     return '';
   }
 
@@ -301,6 +323,7 @@ export class BeatTrackStyle {
     if (pack === 'bulletin') { return TG(BULLETIN['desc']); }
     if (pack === 'pixel') { return TG(PIXEL['desc']); }
     if (pack === 'steel') { return TG(STEEL['desc']); }
+    if (pack === 'bauhaus') { return TG(BAUHAUS['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
