@@ -289,6 +289,10 @@ LanRace.noteDone();
   }
 
   private runSelfTest(): void {
+    // RC608：历史评分夹具假设非随机档（bestMove(2)必须补格）。只在自测期间临时normal，
+    // 完成后恢复原始forcedDiff；不改变任何实际难度的选点、随机或计分。
+    const keepForcedDiff: string = AppStorage.get<string>('forcedDiff') ?? '';
+    AppStorage.setOrCreate<string>('forcedDiff', 'normal');
     let ok: boolean = true;
     this.testing = true;
     this.reset();
@@ -315,6 +319,7 @@ LanRace.noteDone();
     this.hotSeat = false;
     this.testing = false;
     this.reset();
+    AppStorage.setOrCreate<string>('forcedDiff', keepForcedDiff);
     console.log('DOTSTEST self=' + (ok ? 'PASS' : 'FAIL'));
   }
 
