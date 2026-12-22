@@ -64,6 +64,8 @@ NEED = [
     ('GMastermind.ets', 'whyMastermind', 'MASTERMINDWHYTEST'),
     # RC594：单人2048的离线可解释提示（原方向循环+真实启发式/模型裁决指标，固定夹具自测；不改推荐原则）
     ('G2048.ets', 'why2048', 'WHY2048TEST'),
+    # RC595：竞拍牌Goofspiel离线出价建议公开真实比例估算中间量、取整与平距规则（不改建议）。
+    ('GGoofspiel.ets', 'whyGoof', 'GOOFWHYTEST'),
 ]
 
 

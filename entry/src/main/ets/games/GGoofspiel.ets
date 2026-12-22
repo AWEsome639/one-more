@@ -12,7 +12,7 @@
 
 import { FontSize, Space, Palette, Theme } from '../core/Design';
 import { Haptics } from '../core/Haptics';
-import { TG, TG2 } from '../core/GameI18n';
+import { TG, TG2, TG4 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
@@ -48,6 +48,7 @@ export struct GGoofspiel {
   aboutToAppear(): void {
     LanRace.noteStart();
     this.reset();
+    this.runWhyTest();
     setTimeout(() => { this.runSelfTest(); }, 80);
   }
 
@@ -113,12 +114,32 @@ export struct GGoofspiel {
     return this.nearestBid(ownBids, target);
   }
 
+  /**
+   * RC595：原比例策略的目标值原样暴露为纯计算，建议函数与“为什么”共用同一结果。
+   * 例：奖赏7 × 自己剩余牌和29 ÷ 剩余奖赏和40 = 目标5.075，取最近未用牌6。
+   * 只读本轮公开奖赏、玩家自己的剩余牌、公共剩余奖赏总和；不看/不猜电脑本轮暗牌。
+   */
+  private bidTarget(prize: number, ownBids: number[], remainingPrizeSum: number): number {
+    if (ownBids.length === 0) { return 0; }
+    if (remainingPrizeSum > 0) { return prize * this.sumOf(ownBids) / remainingPrizeSum; }
+    return prize;
+  }
+
   /** 本轮出价建议（玩家自己的视角，与 AI 比例策略同式） */
   private suggestBid(prize: number, ownBids: number[], remainingPrizeSum: number): number {
     if (ownBids.length === 0) { return 0; }
-    let target: number = prize;
-    if (remainingPrizeSum > 0) { target = prize * this.sumOf(ownBids) / remainingPrizeSum; }
-    return this.nearestBid(ownBids, target);
+    return this.nearestBid(ownBids, this.bidTarget(prize, ownBids, remainingPrizeSum));
+  }
+
+  /**
+   * RC595：把同一次建议真正用到的四个数翻成自然语言理由。
+   * 这是按剩余奖赏占比分配出价牌的经验启发式，不承诺获胜，也不预测对手暗牌。
+   */
+  private whyGoof(prize: number, ownBids: number[], remainingPrizeSum: number): string {
+    if (ownBids.length === 0 || remainingPrizeSum <= 0) { return ''; }
+    const target: number = this.bidTarget(prize, ownBids, remainingPrizeSum);
+    return TG4('思路：奖赏 {0} × 你剩余牌总和 {1} ÷ 剩余奖赏总和 {2} ≈ 目标 {3}。选离目标最近的未用牌，平距取小。',
+      prize, this.sumOf(ownBids), remainingPrizeSum, target.toFixed(1));
   }
 
   /** 返回 1=玩家赢本轮，-1=电脑赢本轮，0=平局 */
@@ -231,9 +252,61 @@ export struct GGoofspiel {
     Haptics.tap();
     this.hintsLeft -= 1;
     const sug: number = this.suggestBid(this.prize, this.playerBids, this.remainingPrizeSum);
-    this.msg = TG2('提示：这轮奖赏是 {0}，按剩余奖赏占比估算，你剩下的出价牌里最值得出的是 {1}。记住：出价高于电脑才能拿到奖赏；平局双方都不得分。', this.prize, sug);
+    const why: string = this.whyGoof(this.prize, this.playerBids, this.remainingPrizeSum);
+    this.msg = TG2('建议本轮出 {0}。', sug) + (why.length > 0 ? '\n' + why : '');
     this.tickN++;
     console.info('GOOF_HINT round=' + String(this.round) + ' prize=' + String(this.prize) + ' suggest=' + String(sug) + ' hintsLeft=' + String(this.hintsLeft));
+    // RC595：原GOOF_HINT保留；另记公式真实中间量便于复算、不记录AI暗牌。
+    const target: number = this.bidTarget(this.prize, this.playerBids, this.remainingPrizeSum);
+    console.info('GOOF_WHY self=ADVICE round=' + String(this.round) + ' prize=' + String(this.prize)
+      + ' ownSum=' + String(this.sumOf(this.playerBids)) + ' remainingPrizeSum=' + String(this.remainingPrizeSum)
+      + ' target=' + target.toFixed(3) + ' displayTarget=' + target.toFixed(1) + ' suggest=' + String(sug)
+      + ' hintShown=' + String(why.length > 0) + ' hintsLeft=' + String(this.hintsLeft));
+  }
+
+  /**
+   * RC595 可复算自测：固定奖赏/剩余牌/余奖赏和，覆盖整数、近似、端点与平距取小。
+   * 全部调用原 suggestBid 与新 whyGoof；不改 this.msg/分数/提示次数/随机数。
+   */
+  private runWhyTest(): void {
+    const started: number = Date.now();
+    const prizes: number[] = [5, 5, 5, 3, 3, 9];
+    const hands: number[][] = [
+      [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      [1, 2, 3, 4, 5],
+      [2, 4, 6, 8, 9],
+      [2, 4, 6, 8, 9],
+      [2, 4, 6, 8, 9],
+      [2, 4, 6, 8, 9]
+    ];
+    const remain: number[] = [45, 15, 25, 10, 29, 25];
+    const targets: string[] = ['5.0', '5.0', '5.8', '8.7', '3.0', '10.4'];
+    const wants: number[] = [5, 5, 6, 9, 2, 9];
+    const sums: number[] = [45, 15, 29, 29, 29, 29];
+    const passed: boolean[] = [true, true, true, true, true, true];
+    const detail: string[] = [];
+    for (let i = 0; i < prizes.length; i++) {
+      const target: number = this.bidTarget(prizes[i], hands[i], remain[i]);
+      const bid: number = this.suggestBid(prizes[i], hands[i], remain[i]);
+      const why: string = this.whyGoof(prizes[i], hands[i], remain[i]);
+      passed[i] = target.toFixed(1) === targets[i] && bid === wants[i] && this.sumOf(hands[i]) === sums[i]
+        && why.length > 0 && why.indexOf(targets[i]) >= 0;
+      detail.push(String(prizes[i]) + '*' + String(sums[i]) + '/' + String(remain[i]) + '=' + targets[i] + '->' + String(bid));
+    }
+    const edge: boolean = this.suggestBid(5, [], 45) === 0 && this.suggestBid(5, [1, 9], 0) === 1
+      && this.whyGoof(5, [], 45) === '' && this.whyGoof(5, [1, 9], 0) === '';
+    const t1: boolean = passed[0];
+    const t2: boolean = passed[1];
+    const t3: boolean = passed[2];
+    const t4: boolean = passed[3];
+    const t5: boolean = passed[4];
+    const t6: boolean = passed[5];
+    const t7: boolean = edge;
+    const ok: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;
+    console.info('GOOFWHYTEST self=' + (ok ? 'PASS' : 'FAIL')
+      + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4)
+      + ' t5=' + String(t5) + ' t6=' + String(t6) + ' t7=' + String(t7)
+      + ' ms=' + String(Date.now() - started) + ' refs=' + detail.join('|'));
   }
 
   // ───────── 自测 ─────────

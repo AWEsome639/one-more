@@ -63,6 +63,8 @@ NEED = [
     ('GMastermind.ets', 'msg', 'AI：'),
     # RC594：2048 离线提示用 hintText 同时显示原方向建议与真实评估理由。
     ('G2048.ets', 'hintText', '思路：'),
+    # RC595：Goofspiel 的出价建议在原 msg 内显示“建议本轮出N”+真实比例公式/取近理由。
+    ('GGoofspiel.ets', 'msg', '思路：'),
 ]
 
 FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy|status|hintText)\b')
