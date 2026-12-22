@@ -1,4 +1,5 @@
 /**
+ * RC582: OneLine新增第九项 jungle「雨林手记·萤光藤径」；全龄治愈夜雨萤火，仅展示不改玩法。
  * RC581: OneLine新增第八项 nonsense「废话文学·一笔就是一笔」；全龄自嘲文字游戏，仅展示不改玩法。
  * RC578: OneLine新增第七项 buzz（既有全局互联网黑话），闭环一笔新题「互联网黑话·闭环一笔」；standard+diner+cyber+tide+maid+jianghu+buzz七选一；全18语；复用sbagh_buzz.png，仅展示不改玩法。
  * RC576: OneLine新增第五非标包 jianghu（既有全局古风江湖），墨砚游丝新题「古风江湖·一笔游丝」；standard+diner+cyber+tide+maid+jianghu六选一；全18语；复用sbagh_jianghu.png，仅展示不改玩法。
@@ -139,6 +140,24 @@ const NONSENSE: Record<string, string> = {
   "desc": "原创全龄废话文学手记：把每一笔说成“落下去的那一笔”，把每次连接说成“也就是连上了”，只是轻松自嘲的文字游戏。靛蓝夜校稿纸、雾紫灰印刷，灰靛待连丝点亮为长春花蓝，蜜黄起点、桃珊瑚当前节点，安静诙谐，全年龄。",
 };
 
+// RC582: 雨林手记·萤光藤径（jungle，既有全局原创全龄治愈雨林观察手记风）扩至OneLine第九选项；夜雨林冠露珠点亮藤丝成金路，圆嫩芽起点，小萤火提灯逐空地走一次点亮全部藤灯；全18语（授权DeepSeek草稿，拾海控长审校）；复用原创sbagh_jungle.png；纯展示不改Euler玩法/判定/日志。
+const JUNGLE: Record<string, string> = {
+  "title": "雨林手记·萤光藤径",
+  "tagline": "露珠沿着藤丝滚落，萤火把每一步轻轻点亮",
+  "msg_start": "林冠醒来啦，从第一滴露珠出发吧",
+  "msg_good": "藤丝亮了，萤火跟上这一步",
+  "msg_bad_adj": "两处空地还没连上藤丝呢",
+  "msg_bad_used": "这根藤丝已经亮过了，换一条吧",
+  "msg_undo": "把刚走过的藤丝轻轻收回",
+  "msg_win": "整座林冠的藤灯都亮啦！",
+  "counter": "萤藤点亮 {0}/{1} 段",
+  "btn_undo": "收回这一步",
+  "btn_new": "重长新藤",
+  "btn_next": "下一片林",
+  "rule": "从发光嫩芽出发，沿藤丝一笔前进，只走相邻且还没点亮的藤丝，每段一次；藤灯全亮即完成，走岔可收回一步或重长新藤。",
+  "desc": "原创全龄雨林治愈手记：夜雨停后的林冠，露珠把藤丝点亮成一条条金灿灿的小路，圆滚滚的嫩芽是起点，萤火提着小灯从一片空地飞到另一片；每段只走一次，把藤灯全照亮。深林夜绿、苔藓青与蜜光金，圆润厚边，安静又充满生机，全年龄。",
+};
+
 export class OneLineStyle {
   static readonly DINER: string = 'diner';
   static readonly CYBER: string = 'cyber';
@@ -147,7 +166,8 @@ export class OneLineStyle {
   static readonly JIANGHU: string = 'jianghu';
   static readonly BUZZ: string = 'buzz';
   static readonly NONSENSE: string = 'nonsense';
-  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz', 'nonsense'];
+  static readonly JUNGLE: string = 'jungle';
+  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz', 'nonsense', 'jungle'];
 
   /** 风格包文案表入口：非标准diner返回DINER；standard不使用模板（原版界面）。 */
   static table(pack: string): Record<string, string> {
@@ -158,6 +178,7 @@ export class OneLineStyle {
     if (pack === 'jianghu') { return JIANGHU; }
     if (pack === 'buzz') { return BUZZ; }
     if (pack === 'nonsense') { return NONSENSE; }
+    if (pack === 'jungle') { return JUNGLE; }
     return {};
   }
 
@@ -191,6 +212,10 @@ export class OneLineStyle {
       const n: string = NONSENSE[field];
       if (n !== undefined && n.length > 0) { return TG(n); }
     }
+    if (pack === 'jungle') {
+      const j: string = JUNGLE[field];
+      if (j !== undefined && j.length > 0) { return TG(j); }
+    }
     return '';
   }
 
@@ -203,6 +228,7 @@ export class OneLineStyle {
     if (pack === 'jianghu') { return TG(JIANGHU['desc']); }
     if (pack === 'buzz') { return TG(BUZZ['desc']); }
     if (pack === 'nonsense') { return TG(NONSENSE['desc']); }
+    if (pack === 'jungle') { return TG(JUNGLE['desc']); }
     return BaghStyle.packDesc(pack);
   }
 

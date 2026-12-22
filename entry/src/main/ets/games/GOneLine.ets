@@ -1,4 +1,5 @@
 /**
+ * RC582: OneLine新增第九项 jungle「雨林手记·萤光藤径」；圆润厚边全龄治愈夜雨萤火，仅展示不改玩法。
  * RC581: OneLine新增第八项 nonsense「废话文学·一笔就是一笔」；靛蓝斜体稿纸+低饱和粉彩状态色，仅展示不改玩法。
  * RC578: OneLine新增第七项 buzz「互联网黑话·闭环一笔」；全龄虚构玩梗，仅展示层不改玩法；buzz共享通关紧凑三按钮间距。
  * RC576: OneLine新增第五非标包 jianghu「古风江湖·一笔游丝」；六选一，仅展示层不改玩法；与maid共用通关紧凑三按钮间距。
@@ -93,21 +94,22 @@ export struct GOneLine {
   private isJianghu(): boolean { return this.pack() === 'jianghu'; }
   private isBuzz(): boolean { return this.pack() === 'buzz'; }
   private isNonsense(): boolean { return this.pack() === 'nonsense'; }
-  private isAlt(): boolean { return this.isDiner() || this.isCyber() || this.isTide() || this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense(); }
+  private isJungle(): boolean { return this.pack() === 'jungle'; }
+  private isAlt(): boolean { return this.isDiner() || this.isCyber() || this.isTide() || this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense() || this.isJungle(); }
   private cardsDark(): boolean { return Skin.isDarkBg(Skin.surfaceBg(this.theme.surface)); }
   private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
-  private skInk(): string { if (this.isNonsense()) { return this.cardsDark() ? '#F1EEFF' : '#24233A'; } if (this.isBuzz()) { return this.cardsDark() ? '#FAF0FF' : '#2B1636'; } if (this.isJianghu()) { return this.cardsDark() ? '#F8ECD3' : '#2B2118'; } if (this.isMaid()) { return this.cardsDark() ? '#FFF1F5' : '#3B1D2A'; } if (this.isTide()) { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.isCyber()) { return this.cardsDark() ? '#E0F7FA' : '#083344'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Skin.inkColor(this.theme.ink); }
-  private skSoft(): string { if (this.isNonsense()) { return this.cardsDark() ? '#CFC8F2' : '#5D5A7D'; } if (this.isBuzz()) { return this.cardsDark() ? '#E4C9F5' : '#684D78'; } if (this.isJianghu()) { return this.cardsDark() ? '#D7C5A3' : '#5F4B36'; } if (this.isMaid()) { return this.cardsDark() ? '#FBCFE0' : '#7A4A5E'; } if (this.isTide()) { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.isCyber()) { return this.cardsDark() ? '#A5F3FC' : '#155E75'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.inkSoftColor(this.theme.inkSoft); }
-  private skPanel(): string { if (this.isNonsense()) { return this.cardsDark() ? '#232544' : '#E8E7F5'; } if (this.isBuzz()) { return this.cardsDark() ? '#2B183C' : '#F2E8FF'; } if (this.isJianghu()) { return this.cardsDark() ? '#26231F' : '#EFE0C2'; } if (this.isMaid()) { return this.cardsDark() ? '#33212B' : '#FFE4EC'; } if (this.isTide()) { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } if (this.isCyber()) { return this.cardsDark() ? '#06263D' : '#D5F3F8'; } if (this.isDiner()) { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; } return Skin.altBg(this.theme.surfaceAlt); }
-  private styAccent(): string { if (this.isNonsense()) { return this.cardsDark() ? '#C7D2FE' : '#3730A3'; } if (this.isBuzz()) { return this.cardsDark() ? '#F0ABFC' : '#A21CAF'; } if (this.isJianghu()) { return this.cardsDark() ? '#FCD34D' : '#92400E'; } if (this.isMaid()) { return this.cardsDark() ? '#A3E635' : '#3F6212'; } if (this.isTide()) { return this.cardsDark() ? '#FFD27A' : '#0B5F73'; } if (this.isCyber()) { return this.cardsDark() ? '#38BDF8' : '#0369A1'; } if (this.isDiner()) { return this.cardsDark() ? '#FFD166' : '#8A4B2A'; } return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
-  private onAccent(): string { if (this.isNonsense()) { return this.cardsDark() ? '#1E1B4B' : '#FFFFFF'; } if (this.isBuzz()) { return this.cardsDark() ? '#3B0A3B' : '#FFFFFF'; } if (this.isJianghu()) { return this.cardsDark() ? '#3B2405' : '#FFFFFF'; } if (this.isMaid()) { return this.cardsDark() ? '#1A2E05' : '#FFFFFF'; } if (this.isTide()) { return this.cardsDark() ? '#10242C' : '#FFFFFF'; } if (this.isCyber()) { return this.cardsDark() ? '#04202D' : '#FFFFFF'; } return this.isDiner() ? (this.cardsDark() ? '#2B1B12' : '#FFFFFF') : '#FFFFFF'; }
-  private dinerBg(): string { if (this.isNonsense()) { return this.cardsDark() ? '#17182A' : '#F4F3FA'; } if (this.isBuzz()) { return this.cardsDark() ? '#1C1028' : '#FBF5FF'; } if (this.isJianghu()) { return this.cardsDark() ? '#17171A' : '#F8F0DE'; } if (this.isMaid()) { return this.cardsDark() ? '#20161D' : '#FFF1F5'; } if (this.isTide()) { return this.cardsDark() ? '#071A24' : '#F3FBF9'; } if (this.isCyber()) { return this.cardsDark() ? '#031723' : '#EAF9FC'; } return this.cardsDark() ? '#160F0C' : '#FFF9EC'; }
-  private usedLineColor(): string { if (this.isNonsense()) { return '#C7D2FE'; } if (this.isBuzz()) { return '#5CE1E6'; } if (this.isJianghu()) { return '#FFD166'; } if (this.isMaid()) { return '#FFC2D4'; } if (this.isTide()) { return '#5EEAD4'; } if (this.isCyber()) { return '#67E8F9'; } return this.isDiner() ? (this.cardsDark() ? '#FFD166' : '#B84A19') : Palette.primary; }
-  private unusedLineColor(): string { if (this.isNonsense()) { return '#6067A8'; } if (this.isBuzz()) { return '#6B6290'; } if (this.isJianghu()) { return '#5F7878'; } if (this.isMaid()) { return '#8E5A72'; } if (this.isTide()) { return '#317388'; } if (this.isCyber()) { return '#2F7591'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.def().boardLine; }
-  private startDotColor(): string { if (this.isNonsense()) { return '#FFE08A'; } if (this.isBuzz()) { return '#C6FF4A'; } if (this.isJianghu()) { return '#FF6B4A'; } if (this.isMaid()) { return '#A3E635'; } if (this.isTide()) { return '#FF8F73'; } if (this.isCyber()) { return '#F472B6'; } return this.isDiner() ? (this.cardsDark() ? '#FF8A75' : '#B23B30') : Palette.primary; }
-  private curDotColor(): string { if (this.isNonsense()) { return '#FFB4A2'; } if (this.isBuzz()) { return '#FFE066'; } if (this.isJianghu()) { return '#FFE9A8'; } if (this.isMaid()) { return '#FFE4A3'; } if (this.isTide()) { return '#FFD27A'; } if (this.isCyber()) { return '#FBBF24'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Palette.primaryDeep; }
-  private idleDotFill(): string { if (this.isNonsense()) { return '#2A2C4A'; } if (this.isBuzz()) { return '#2A1B3D'; } if (this.isJianghu()) { return '#222829'; } if (this.isMaid()) { return '#3D2433'; } if (this.isTide()) { return '#0D2A38'; } if (this.isCyber()) { return '#06263D'; } return this.isDiner() ? (this.cardsDark() ? '#3A2418' : '#FFFDF5') : Skin.def().surface; }
-  private dotStroke(): string { if (this.isNonsense()) { return '#8FE3C0'; } if (this.isBuzz()) { return '#F0ABFC'; } if (this.isJianghu()) { return '#8FC7B0'; } if (this.isMaid()) { return '#F9A8D4'; } if (this.isTide()) { return '#7DD3FC'; } if (this.isCyber()) { return '#38BDF8'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#6B4F3A') : Skin.def().line; }
+  private skInk(): string { if (this.isJungle()) { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.isNonsense()) { return this.cardsDark() ? '#F1EEFF' : '#24233A'; } if (this.isBuzz()) { return this.cardsDark() ? '#FAF0FF' : '#2B1636'; } if (this.isJianghu()) { return this.cardsDark() ? '#F8ECD3' : '#2B2118'; } if (this.isMaid()) { return this.cardsDark() ? '#FFF1F5' : '#3B1D2A'; } if (this.isTide()) { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.isCyber()) { return this.cardsDark() ? '#E0F7FA' : '#083344'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Skin.inkColor(this.theme.ink); }
+  private skSoft(): string { if (this.isJungle()) { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.isNonsense()) { return this.cardsDark() ? '#CFC8F2' : '#5D5A7D'; } if (this.isBuzz()) { return this.cardsDark() ? '#E4C9F5' : '#684D78'; } if (this.isJianghu()) { return this.cardsDark() ? '#D7C5A3' : '#5F4B36'; } if (this.isMaid()) { return this.cardsDark() ? '#FBCFE0' : '#7A4A5E'; } if (this.isTide()) { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.isCyber()) { return this.cardsDark() ? '#A5F3FC' : '#155E75'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.inkSoftColor(this.theme.inkSoft); }
+  private skPanel(): string { if (this.isJungle()) { return this.cardsDark() ? '#13271F' : '#F8F3D4'; } if (this.isNonsense()) { return this.cardsDark() ? '#232544' : '#E8E7F5'; } if (this.isBuzz()) { return this.cardsDark() ? '#2B183C' : '#F2E8FF'; } if (this.isJianghu()) { return this.cardsDark() ? '#26231F' : '#EFE0C2'; } if (this.isMaid()) { return this.cardsDark() ? '#33212B' : '#FFE4EC'; } if (this.isTide()) { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } if (this.isCyber()) { return this.cardsDark() ? '#06263D' : '#D5F3F8'; } if (this.isDiner()) { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; } return Skin.altBg(this.theme.surfaceAlt); }
+  private styAccent(): string { if (this.isJungle()) { return this.cardsDark() ? '#D9E86B' : '#176B4D'; } if (this.isNonsense()) { return this.cardsDark() ? '#C7D2FE' : '#3730A3'; } if (this.isBuzz()) { return this.cardsDark() ? '#F0ABFC' : '#A21CAF'; } if (this.isJianghu()) { return this.cardsDark() ? '#FCD34D' : '#92400E'; } if (this.isMaid()) { return this.cardsDark() ? '#A3E635' : '#3F6212'; } if (this.isTide()) { return this.cardsDark() ? '#FFD27A' : '#0B5F73'; } if (this.isCyber()) { return this.cardsDark() ? '#38BDF8' : '#0369A1'; } if (this.isDiner()) { return this.cardsDark() ? '#FFD166' : '#8A4B2A'; } return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
+  private onAccent(): string { if (this.isJungle()) { return this.cardsDark() ? '#142B1E' : '#FFFFFF'; } if (this.isNonsense()) { return this.cardsDark() ? '#1E1B4B' : '#FFFFFF'; } if (this.isBuzz()) { return this.cardsDark() ? '#3B0A3B' : '#FFFFFF'; } if (this.isJianghu()) { return this.cardsDark() ? '#3B2405' : '#FFFFFF'; } if (this.isMaid()) { return this.cardsDark() ? '#1A2E05' : '#FFFFFF'; } if (this.isTide()) { return this.cardsDark() ? '#10242C' : '#FFFFFF'; } if (this.isCyber()) { return this.cardsDark() ? '#04202D' : '#FFFFFF'; } return this.isDiner() ? (this.cardsDark() ? '#2B1B12' : '#FFFFFF') : '#FFFFFF'; }
+  private dinerBg(): string { if (this.isJungle()) { return this.cardsDark() ? '#10271C' : '#FBF6DC'; } if (this.isNonsense()) { return this.cardsDark() ? '#17182A' : '#F4F3FA'; } if (this.isBuzz()) { return this.cardsDark() ? '#1C1028' : '#FBF5FF'; } if (this.isJianghu()) { return this.cardsDark() ? '#17171A' : '#F8F0DE'; } if (this.isMaid()) { return this.cardsDark() ? '#20161D' : '#FFF1F5'; } if (this.isTide()) { return this.cardsDark() ? '#071A24' : '#F3FBF9'; } if (this.isCyber()) { return this.cardsDark() ? '#031723' : '#EAF9FC'; } return this.cardsDark() ? '#160F0C' : '#FFF9EC'; }
+  private usedLineColor(): string { if (this.isJungle()) { return '#FFDB7A'; } if (this.isNonsense()) { return '#C7D2FE'; } if (this.isBuzz()) { return '#5CE1E6'; } if (this.isJianghu()) { return '#FFD166'; } if (this.isMaid()) { return '#FFC2D4'; } if (this.isTide()) { return '#5EEAD4'; } if (this.isCyber()) { return '#67E8F9'; } return this.isDiner() ? (this.cardsDark() ? '#FFD166' : '#B84A19') : Palette.primary; }
+  private unusedLineColor(): string { if (this.isJungle()) { return '#347A6B'; } if (this.isNonsense()) { return '#6067A8'; } if (this.isBuzz()) { return '#6B6290'; } if (this.isJianghu()) { return '#5F7878'; } if (this.isMaid()) { return '#8E5A72'; } if (this.isTide()) { return '#317388'; } if (this.isCyber()) { return '#2F7591'; } return this.isDiner() ? (this.cardsDark() ? '#E8D5B5' : '#6B4F3A') : Skin.def().boardLine; }
+  private startDotColor(): string { if (this.isJungle()) { return '#D9E86B'; } if (this.isNonsense()) { return '#FFE08A'; } if (this.isBuzz()) { return '#C6FF4A'; } if (this.isJianghu()) { return '#FF6B4A'; } if (this.isMaid()) { return '#A3E635'; } if (this.isTide()) { return '#FF8F73'; } if (this.isCyber()) { return '#F472B6'; } return this.isDiner() ? (this.cardsDark() ? '#FF8A75' : '#B23B30') : Palette.primary; }
+  private curDotColor(): string { if (this.isJungle()) { return '#FFB38A'; } if (this.isNonsense()) { return '#FFB4A2'; } if (this.isBuzz()) { return '#FFE066'; } if (this.isJianghu()) { return '#FFE9A8'; } if (this.isMaid()) { return '#FFE4A3'; } if (this.isTide()) { return '#FFD27A'; } if (this.isCyber()) { return '#FBBF24'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#2B1B12') : Palette.primaryDeep; }
+  private idleDotFill(): string { if (this.isJungle()) { return '#123A2E'; } if (this.isNonsense()) { return '#2A2C4A'; } if (this.isBuzz()) { return '#2A1B3D'; } if (this.isJianghu()) { return '#222829'; } if (this.isMaid()) { return '#3D2433'; } if (this.isTide()) { return '#0D2A38'; } if (this.isCyber()) { return '#06263D'; } return this.isDiner() ? (this.cardsDark() ? '#3A2418' : '#FFFDF5') : Skin.def().surface; }
+  private dotStroke(): string { if (this.isJungle()) { return '#8FE3C8'; } if (this.isNonsense()) { return '#8FE3C0'; } if (this.isBuzz()) { return '#F0ABFC'; } if (this.isJianghu()) { return '#8FC7B0'; } if (this.isMaid()) { return '#F9A8D4'; } if (this.isTide()) { return '#7DD3FC'; } if (this.isCyber()) { return '#38BDF8'; } return this.isDiner() ? (this.cardsDark() ? '#FFF3D0' : '#6B4F3A') : Skin.def().line; }
 
   /** 只映射展示文案：kind 是既有消息事件；判定/计分/日志完全不读这里。 */
   private msgForKind(kind: string): string {
@@ -354,7 +356,7 @@ LanRace.noteDone();
       ctx.fillStyle = i === this.start ? this.startDotColor() : (i === this.cur ? this.curDotColor() : this.idleDotFill());
       ctx.fill();
       ctx.lineWidth = this.isAlt() ? (this.isCyber() ? 2.8 : 2.4) : 2;
-      ctx.strokeStyle = this.isCyber() ? ((i === this.start || i === this.cur) ? '#041526' : this.dotStroke()) : (this.isTide() ? ((i === this.start || i === this.cur) ? '#071A24' : this.dotStroke()) : (this.isMaid() ? ((i === this.start || i === this.cur) ? '#24141F' : this.dotStroke()) : (this.isJianghu() ? ((i === this.start || i === this.cur) ? '#15181A' : this.dotStroke()) : (this.isBuzz() ? ((i === this.start || i === this.cur) ? '#180F26' : this.dotStroke()) : (this.isNonsense() ? ((i === this.start || i === this.cur) ? '#1D1E33' : this.dotStroke()) : this.dotStroke())))));
+      ctx.strokeStyle = this.isCyber() ? ((i === this.start || i === this.cur) ? '#041526' : this.dotStroke()) : (this.isTide() ? ((i === this.start || i === this.cur) ? '#071A24' : this.dotStroke()) : (this.isMaid() ? ((i === this.start || i === this.cur) ? '#24141F' : this.dotStroke()) : (this.isJianghu() ? ((i === this.start || i === this.cur) ? '#15181A' : this.dotStroke()) : (this.isBuzz() ? ((i === this.start || i === this.cur) ? '#180F26' : this.dotStroke()) : (this.isNonsense() ? ((i === this.start || i === this.cur) ? '#1D1E33' : this.dotStroke()) : (this.isJungle() ? ((i === this.start || i === this.cur) ? '#0A1B13' : this.dotStroke()) : this.dotStroke()))))));
       ctx.stroke();
     }
   }
@@ -364,7 +366,9 @@ LanRace.noteDone();
       Scroll() {
         Column({ space: Space.sm }) {
           Row({ space: Space.xs }) {
-            if (this.isNonsense()) {
+            if (this.isJungle()) {
+              Image($r('app.media.sbagh_jungle')).width(26).height(26).objectFit(ImageFit.Contain).borderRadius(7)
+            } else if (this.isNonsense()) {
               Image($r('app.media.sbagh_nonsense')).width(26).height(26).objectFit(ImageFit.Contain).borderRadius(7)
             } else if (this.isBuzz()) {
               Image($r('app.media.sbagh_buzz')).width(26).height(26).objectFit(ImageFit.Contain).borderRadius(7)
@@ -383,13 +387,13 @@ LanRace.noteDone();
               .fontSize(this.isAlt() ? FontSize.md : FontSize.lg).fontWeight(FontWeight.Bold)
               .fontStyle((this.isCyber() || this.isNonsense()) ? FontStyle.Italic : FontStyle.Normal)
               .letterSpacing(this.isCyber() ? 1.8 : (this.isJianghu() ? 1.3 : (this.isMaid() ? 1.1 : (this.isBuzz() ? 0.6 : (this.isAlt() ? 0.8 : 0)))))
-              .fontColor((this.isCyber() || this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense()) ? this.styAccent() : this.skInk())
+              .fontColor((this.isCyber() || this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense() || this.isJungle()) ? this.styAccent() : this.skInk())
           }
           .justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
           if (this.isAlt()) {
             Text(OneLineStyle.tpl(this.pack(), 'tagline'))
               .fontSize(FontSize.xs).fontStyle(this.isNonsense() ? FontStyle.Italic : FontStyle.Normal).fontColor(this.styAccent())
-              .letterSpacing(this.isCyber() ? 0.4 : (this.isMaid() ? 0.3 : (this.isJianghu() ? 0.5 : (this.isBuzz() ? 0.2 : (this.isNonsense() ? 0.2 : 0)))))
+              .letterSpacing(this.isCyber() ? 0.4 : (this.isMaid() ? 0.3 : (this.isJianghu() ? 0.5 : (this.isBuzz() ? 0.2 : (this.isNonsense() ? 0.2 : (this.isJungle() ? 0.15 : 0))))))
               .textAlign(TextAlign.Center).maxLines(3)
           }
           Text(this.msg)
@@ -403,12 +407,12 @@ LanRace.noteDone();
             .fontColor(this.isAlt() ? this.skInk() : Skin.inkSoftColor(this.theme.inkSoft))
             .padding({ left: this.isAlt() ? 12 : 0, right: this.isAlt() ? 12 : 0, top: this.isAlt() ? 5 : 0, bottom: this.isAlt() ? 5 : 0 })
             .backgroundColor(this.isAlt() ? this.skPanel() : '#00000000')
-            .borderRadius(this.isNonsense() ? 4 : (this.isCyber() ? 8 : (this.isBuzz() ? 6 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : 0))))))
-            .border({ width: this.isAlt() ? (this.isNonsense() ? 1.6 : (this.isCyber() ? 1.2 : 1.4)) : 0, color: this.styAccent() })
+            .borderRadius(this.isJungle() ? 20 : (this.isNonsense() ? 4 : (this.isCyber() ? 8 : (this.isBuzz() ? 6 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : 0)))))))
+            .border({ width: this.isAlt() ? (this.isJungle() ? 2.0 : (this.isNonsense() ? 1.6 : (this.isCyber() ? 1.2 : 1.4))) : 0, color: this.styAccent() })
           Canvas(this.ctx)
             .width(this.boardSize).height(this.boardSize)
-            .backgroundColor(this.isAlt() ? (this.isNonsense() ? '#1D1E33' : (this.isCyber() ? '#041526' : (this.isTide() ? '#071A24' : (this.isJianghu() ? '#15181A' : (this.isMaid() ? '#24141F' : (this.isBuzz() ? '#180F26' : this.skPanel())))))) : Skin.def().boardLight)
-            .borderRadius(this.isAlt() ? (this.isNonsense() ? 8 : (this.isCyber() ? 10 : (this.isJianghu() ? 6 : (this.isMaid() ? 24 : (this.isBuzz() ? 8 : 18))))) : Radius.sm)
+            .backgroundColor(this.isAlt() ? (this.isJungle() ? '#0A1B13' : (this.isNonsense() ? '#1D1E33' : (this.isCyber() ? '#041526' : (this.isTide() ? '#071A24' : (this.isJianghu() ? '#15181A' : (this.isMaid() ? '#24141F' : (this.isBuzz() ? '#180F26' : this.skPanel()))))))) : Skin.def().boardLight)
+            .borderRadius(this.isAlt() ? (this.isJungle() ? 20 : (this.isNonsense() ? 8 : (this.isCyber() ? 10 : (this.isJianghu() ? 6 : (this.isMaid() ? 24 : (this.isBuzz() ? 8 : 18)))))) : Radius.sm)
             .border({ width: this.isAlt() ? (this.isNonsense() ? 1.6 : (this.isCyber() ? 1.5 : 2)) : 1, color: this.isAlt() ? this.styAccent() : this.theme.line })
             .onReady(() => { this.ready = true; this.draw(); })
             .onTouch((e: TouchEvent) => {
@@ -416,30 +420,30 @@ LanRace.noteDone();
                 this.tap(e.changedTouches[0].x, e.changedTouches[0].y);
               }
             })
-          Row({ space: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense()) ? Space.sm : Space.md }) {
+          Row({ space: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense() || this.isJungle()) ? Space.sm : Space.md }) {
             Text(this.isAlt() ? OneLineStyle.tpl(this.pack(), 'btn_undo') : TG('撤销'))
               .fontSize(FontSize.xs).fontWeight(this.isAlt() ? FontWeight.Bold : FontWeight.Normal)
               .fontColor(this.isAlt() ? this.skInk() : this.theme.ink)
-              .padding({ left: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense()) ? Space.sm : Space.md, right: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense()) ? Space.sm : Space.md, top: Space.xs, bottom: Space.xs })
+              .padding({ left: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense() || this.isJungle()) ? Space.sm : Space.md, right: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense() || this.isJungle()) ? Space.sm : Space.md, top: Space.xs, bottom: Space.xs })
               .backgroundColor(this.isAlt() ? this.skPanel() : this.theme.surfaceAlt)
-              .borderRadius(this.isNonsense() ? 4 : (this.isCyber() ? 8 : (this.isBuzz() ? 6 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : Radius.full))))))
-              .border({ width: this.isAlt() ? (this.isNonsense() ? 1.6 : (this.isCyber() ? 1.2 : 1.4)) : 0, color: this.styAccent() })
+              .borderRadius(this.isJungle() ? 20 : (this.isNonsense() ? 4 : (this.isCyber() ? 8 : (this.isBuzz() ? 6 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : Radius.full)))))))
+              .border({ width: this.isAlt() ? (this.isJungle() ? 2.0 : (this.isNonsense() ? 1.6 : (this.isCyber() ? 1.2 : 1.4))) : 0, color: this.styAccent() })
               .onClick(() => { Haptics.tap(); this.undo(); })
             Text(this.isAlt() ? OneLineStyle.tpl(this.pack(), 'btn_new') : TG('换一题'))
               .fontSize(FontSize.xs).fontWeight(this.isAlt() ? FontWeight.Bold : FontWeight.Normal)
               .fontColor(this.isAlt() ? this.skInk() : this.theme.ink)
-              .padding({ left: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense()) ? Space.sm : Space.md, right: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense()) ? Space.sm : Space.md, top: Space.xs, bottom: Space.xs })
+              .padding({ left: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense() || this.isJungle()) ? Space.sm : Space.md, right: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense() || this.isJungle()) ? Space.sm : Space.md, top: Space.xs, bottom: Space.xs })
               .backgroundColor(this.isAlt() ? this.skPanel() : this.theme.surfaceAlt)
-              .borderRadius(this.isNonsense() ? 4 : (this.isCyber() ? 8 : (this.isBuzz() ? 6 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : Radius.full))))))
-              .border({ width: this.isAlt() ? (this.isNonsense() ? 1.6 : (this.isCyber() ? 1.2 : 1.4)) : 0, color: this.styAccent() })
+              .borderRadius(this.isJungle() ? 20 : (this.isNonsense() ? 4 : (this.isCyber() ? 8 : (this.isBuzz() ? 6 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : Radius.full)))))))
+              .border({ width: this.isAlt() ? (this.isJungle() ? 2.0 : (this.isNonsense() ? 1.6 : (this.isCyber() ? 1.2 : 1.4))) : 0, color: this.styAccent() })
               .onClick(() => { Haptics.tap(); this.reset(); })
             if (this.over) {
               Text(this.isAlt() ? OneLineStyle.tpl(this.pack(), 'btn_next') : TG('下一题'))
                 .fontSize(FontSize.xs).fontWeight(this.isAlt() ? FontWeight.Bold : FontWeight.Normal)
                 .fontColor(this.isAlt() ? this.onAccent() : Accent.inkOn(Palette.primary))
-                .padding({ left: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense()) ? Space.sm : Space.md, right: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense()) ? Space.sm : Space.md, top: Space.xs, bottom: Space.xs })
+                .padding({ left: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense() || this.isJungle()) ? Space.sm : Space.md, right: (this.isMaid() || this.isJianghu() || this.isBuzz() || this.isNonsense() || this.isJungle()) ? Space.sm : Space.md, top: Space.xs, bottom: Space.xs })
                 .backgroundColor(this.isAlt() ? this.styAccent() : Palette.primary)
-                .borderRadius(this.isNonsense() ? 4 : (this.isCyber() ? 8 : (this.isBuzz() ? 6 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : Radius.full))))))
+                .borderRadius(this.isJungle() ? 20 : (this.isNonsense() ? 4 : (this.isCyber() ? 8 : (this.isBuzz() ? 6 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : Radius.full)))))))
                 .onClick(() => { Haptics.tap(); this.nextLevel(); })
             }
           }
@@ -453,7 +457,7 @@ LanRace.noteDone();
           }
           .padding({ left: 10, right: 10, top: 4, bottom: 4 }).margin({ top: 2 })
           .backgroundColor(this.isAlt() ? this.skPanel() : this.theme.surfaceAlt)
-          .borderRadius(this.isNonsense() ? 4 : (this.isCyber() ? 8 : (this.isBuzz() ? 6 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : 12))))))
+          .borderRadius(this.isJungle() ? 20 : (this.isNonsense() ? 4 : (this.isCyber() ? 8 : (this.isBuzz() ? 6 : (this.isJianghu() ? 4 : (this.isMaid() ? 22 : (this.isAlt() ? 18 : 12)))))))
           .onClick(() => { this.pickerOpen = true; })
         }
         .width('100%')
@@ -495,8 +499,10 @@ LanRace.noteDone();
                       Image($r('app.media.sbagh_jianghu')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
                     } else if (pid === 'buzz') {
                       Image($r('app.media.sbagh_buzz')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
-                    } else {
+                    } else if (pid === 'nonsense') {
                       Image($r('app.media.sbagh_nonsense')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
+                    } else {
+                      Image($r('app.media.sbagh_jungle')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
                     }
                     Column({ space: 2 }) {
                       Text(OneLineStyle.packName(pid)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(2).width('100%')
