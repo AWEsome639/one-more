@@ -72,6 +72,32 @@ NEED = [
     ('GCrazyEights.ets', 'whyEights', 'EIGHTSWHYTEST'),
 ]
 
+# RC598：已有内联数值/胜负理由的离线建议，不强行改写其实现为 whyX/runWhyTest；
+# 以只读源码回归断言锁定“算法分支 + 玩家可见解释 + 原生建议日志”三者同时存在。
+# 这是附加护栏，不替代上方 NEED 的讲解函数/可复算自测要求。
+ADVISORY_INLINE = [
+    ('GBulls.ets', '提示：候选还有', [
+        'const res: string[] = this.pickHint(diff);',
+        'this.msg = TG(\'提示：候选还有\') + \' \' + String(this.cands.length)',
+        'TG(\' 个。建议猜\') + \' \' + g',
+        'TG(\'；最坏反馈也只会留下\') + \' \' + String(w)',
+        "console.info('BULLS_HINT diff=' + String(diff) + ' candidates=' + String(this.cands.length) + ' guess=' + g + ' worst=' + String(w));",
+    ]),
+    ('GChomp.ets', '建议：', [
+        'const wm: number[] = this.winningMove(this.len);',
+        'const nx: number[] = this.take(this.len, wm[0], wm[1]);',
+        "TG('这一手把对手逼到只能吃毒方块') : TG('这一手能保证获胜')",
+        "TG('局面已是必败，选哪块都一样，别急着吃毒方块')",
+        'const mv: number[][] = this.safeMoves(this.len);',
+    ]),
+    ('GGoFish.ets', '建议：问有没有', [
+        'const cands: number[] = this.ranksInHand(this.handP);',
+        'const c: number = this.countRank(this.handP, cands[i]);',
+        'if (c > bc) { bc = c; best = cands[i]; }',
+        "this.msg = TG('建议：问有没有') + ' ' + this.rankName(best) + TG('（你手里有') + ' ' + String(bc) + ' ' + TG('张）');",
+    ]),
+]
+
 
 def main() -> int:
     ok = 0
@@ -97,6 +123,29 @@ def main() -> int:
         else:
             ok += 1
     print('AICHECK %d/%d 款有可复算讲解/建议' % (ok, len(NEED)))
+    adv_ok = 0
+    adv_bad = []
+    for name, prefix, tokens in ADVISORY_INLINE:
+        path = os.path.join(GAMES, name)
+        if not os.path.exists(path):
+            adv_bad.append('%s 缺文件' % name)
+            continue
+        text = io.open(path, encoding='utf-8', errors='ignore').read()
+        missing = []
+        if prefix not in text:
+            missing.append('缺可见解释前缀 ' + prefix)
+        for token in tokens:
+            if token not in text:
+                missing.append('缺算法/显示/日志证据 ' + token[:55])
+        if missing:
+            adv_bad.append('%s：%s' % (name, '、'.join(missing)))
+        else:
+            adv_ok += 1
+    print('ADVISORY_INLINE %d/%d 款内联建议理由（算法+显示+日志护栏）' % (adv_ok, len(ADVISORY_INLINE)))
+    if adv_bad:
+        for b in adv_bad:
+            print('  ✗ ' + b)
+        bad.extend(adv_bad)
     if bad:
         for b in bad:
             print('  ✗ ' + b)
