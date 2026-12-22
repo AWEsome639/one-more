@@ -90,13 +90,30 @@ const JUNGLE: Record<string, string> = {
   "desc": "原创全龄雨林观察手记：四色雨珠沿露水藤轨滑落，小小守林人跟着林间节拍轻敲四叶雨鼓接住雨音；深苔绿、奶黄晨光、橙红、青柠与木瓜橙，热闹又温柔，全年龄。",
 };
 
+// RC577: 古风江湖·四音落墨（jianghu，既有全局原创全龄古风江湖）扩至GBeatTrack第七选项；松烟琴亭、四色灵墨沿玉弦落向描金判音线，轻叩朱砂/青玉/石青/紫藤玉磬接音；三盏心灯生命；全18语（授权DeepSeek草稿，拾海控长审校）；复用原创sbagh_jianghu.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
+const JIANGHU: Record<string, string> = {
+  "title": "古风江湖·四音落墨",
+  "tagline": "四色灵墨落弦，随松风轻叩同色玉磬",
+  "score_text": "清音 {0}",
+  "lives_text": "心灯 {0} 盏",
+  "msg_ready": "松烟静落，四枚玉磬候在弦边…",
+  "msg_go": "墨滴落下来啦！跟着松风轻叩同色玉磬",
+  "msg_perfect": "墨音清越 · {0} 连拍",
+  "msg_good": "玉磬接稳 · {0} 连拍",
+  "msg_win": "四弦墨韵全收！余下的心灯化作松间晨光",
+  "msg_lose": "心灯渐暗，山亭且歇一场松风",
+  "rule": "四色墨滴落到描金判音线时，轻点同色玉磬接住它；漏接会暗一盏心灯，三盏全暗就暂歇；接完全部墨滴便通关。",
+  "desc": "原创全龄古风江湖琴亭小札：松烟墨夜，四色灵墨沿青玉丝弦落下，小乐师循松风轻叩朱砂、青玉、石青、紫藤四枚玉磬接音；杏纸暖光、金线描格、朱红与青釉，清雅灵动，全年龄。",
+};
+
 export class BeatTrackStyle {
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
   static readonly CHUUNI: string = 'chuuni';
   static readonly CYBER: string = 'cyber';
   static readonly JUNGLE: string = 'jungle';
-  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle'];
+  static readonly JIANGHU: string = 'jianghu';
+  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu'];
 
   /** 风格包文案表入口：非标准tide返回TIDE；standard保持原版。 */
   static table(pack: string): Record<string, string> {
@@ -105,6 +122,7 @@ export class BeatTrackStyle {
     if (pack === 'chuuni') { return CHUUNI; }
     if (pack === 'cyber') { return CYBER; }
     if (pack === 'jungle') { return JUNGLE; }
+    if (pack === 'jianghu') { return JIANGHU; }
     return {};
   }
 
@@ -130,6 +148,10 @@ export class BeatTrackStyle {
       const j: string = JUNGLE[field];
       if (j !== undefined && j.length > 0) { return TG(j); }
     }
+    if (pack === 'jianghu') {
+      const h: string = JIANGHU[field];
+      if (h !== undefined && h.length > 0) { return TG(h); }
+    }
     return '';
   }
 
@@ -140,6 +162,7 @@ export class BeatTrackStyle {
     if (pack === 'chuuni') { return TG(CHUUNI['desc']); }
     if (pack === 'cyber') { return TG(CYBER['desc']); }
     if (pack === 'jungle') { return TG(JUNGLE['desc']); }
+    if (pack === 'jianghu') { return TG(JIANGHU['desc']); }
     return BaghStyle.packDesc(pack);
   }
 

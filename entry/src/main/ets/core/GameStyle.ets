@@ -35,6 +35,7 @@
  *   · RC571 在第五宿主 GBeatTrack 扩展既有全局原创风格 cyber（「赛博·霓虹协议」，standard/tide/diner/chuuni/cyber）：节奏专属新题「霓虹协议·四轨脉冲」四霓虹数据流沿冷光通道坠落，操作员在扫描线敲同色端口握手；全18语自带、复用sbagh_cyber.png；仍纯展示层，不改节奏判定/计分/缓存护盾/BEAT日志。
  *   · RC576 在同一宿主 OneLine 继续扩既有全局原创风格 jianghu（共享名「古风江湖」，standard/diner/cyber/tide/maid/jianghu六选一）：专属新题「古风江湖·一笔游丝」朱砂起点、未走石青墨线点亮描金、灯金当前/青玉环；全18语自带、复用原创sbagh_jianghu.png；纯展示不改玩法/判定/日志。
  *   · RC575 在第四宿主 OneLine 一笔画扩展既有全局原创风格 maid（「猫娘女仆·茶歇对弈」，standard/diner/cyber/tide/maid五选一）：专属新题「猫娘女仆·绒线一笔」从亮起青柠绒球起笔，一笔绕完全部软绒花边；全18语自带、复用原创sbagh_maid.png；仍纯展示层，不改Euler生成、相邻未用边判定、撤销、通关、计分、日志。
+ *   · RC577 在同一宿主 GBeatTrack 扩展既有全局原创古风风格 jianghu（共享名「古风江湖」，standard/tide/diner/chuuni/cyber/jungle/jianghu七选一）：节奏专属新题「古风江湖·四音落墨」松烟琴亭中四色灵墨沿玉弦落向描金判音线，轻叩朱砂/青玉/石青/紫藤四枚玉磬接音，三盏心灯守夜；全18语自带、复用原创sbagh_jianghu.png；仍纯展示层，不改谱面、判定、计分、生命、BEAT日志。
  *   · RC574 在第五宿主 GBeatTrack 节奏轨道扩展既有全局原创风格 jungle（「雨林手记·绿野寻踪」，standard/tide/diner/chuuni/cyber/jungle六选一）：节奏专属新题「雨林手记·四叶雨鼓」四色雨珠沿露水藤轨滑落，跟林间节拍轻敲同色叶鼓接雨音，三盏萤火守夜；全18语自带、复用原创sbagh_jungle.png；仍纯展示层，不改四轨谱面、判定、计分、生命、BEAT日志。
  *   · RC573 在第四宿主 OneLine 一笔画扩展既有全局原创风格 tide（「潮汐手记·灯塔守夜」，standard/diner/cyber/tide）：专属新题「潮汐手记·一线拾光」从亮起的海玻璃起点一笔串完所有夜潮线；全18语自带、复用sbagh_tide.png；仍纯展示层，不改Euler生成、相邻未用边判定、撤销、通关、计分、日志。
  *   · RC572 在第四宿主 OneLine 一笔画扩展既有全局原创风格 cyber（「赛博·霓虹协议」，standard/diner/cyber）：专属新题「霓虹线迹·一笔通路」从亮起信号起点一笔接通整张霓虹电路；全18语自带、复用sbagh_cyber.png；仍纯展示层，不改Euler生成、相邻未用边判定、撤销、通关、日志。
@@ -59,7 +60,7 @@ export class GameStyle {
       return ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu'];
     }
     if (gameId === 'beat_track') {
-      return ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle'];
+      return ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu'];
     }
     return ['standard'];
   }
