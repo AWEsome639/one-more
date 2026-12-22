@@ -61,9 +61,11 @@ NEED = [
     ('GMancala.ets', 'msg', 'AI：'),
     ('GThreeKingdoms.ets', 'msg', 'AI：'),
     ('GMastermind.ets', 'msg', 'AI：'),
+    # RC594：2048 离线提示用 hintText 同时显示原方向建议与真实评估理由。
+    ('G2048.ets', 'hintText', '思路：'),
 ]
 
-FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy|status)\b')
+FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy|status|hintText)\b')
 
 
 def main() -> int:

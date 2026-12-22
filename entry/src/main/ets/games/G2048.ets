@@ -24,6 +24,7 @@ import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { LanRace } from '../core/LanRace';
 import { Tv } from '../core/Tv';
+import { hilog } from '@kit.PerformanceAnalysisKit';
 
 const N: number = 4;
 const WIN: number = 2048;
@@ -141,6 +142,77 @@ function sameCells(a: number[], b: number[]): boolean {
     }
   }
   return true;
+}
+
+/**
+ * RC594 可解释提示的纯评估结果（不读不写组件状态、不改棋盘/分数/随机序列）。
+ * dir 与 move()/previewMove() 同口径：0=上、1=右、2=下、3=左。
+ * value 是裁决用的综合评估值，base 是该步的纯启发式主评估；仅当候选与当前最优
+ * 启发式相差小于3且随包价值网络可用时，value 才叠加 pred*0.001 的极小裁决水滴。
+ */
+interface Coach2048 {
+  movable: boolean;
+  dir: number;
+  value: number;
+  base: number;
+  legal: number;
+  empties: number;
+  modelUsed: boolean;
+}
+
+/**
+ * 原 askHint 的四方向前瞻原样抽成纯函数，供提示、AI讲解与固定夹具自测共用。
+ * ⚠️ 顺序[0,1,2,3]与“先到先得”的严格>比较保留：平分时仍是编号小的优先。
+ */
+function coach2048(cells: number[]): Coach2048 {
+  const order: number[] = [0, 1, 2, 3];
+  let bestDir: number = -1;
+  let bestVal: number = -1e18;
+  let bestBase: number = 0;
+  let bestEmpties: number = 0;
+  let legal: number = 0;
+  let usedModel: boolean = false;
+  for (let k = 0; k < order.length; k++) {
+    const d: number = order[k];
+    const next: number[] = previewMove(cells, d);
+    if (sameCells(next, cells)) {
+      continue;
+    }
+    legal++;
+    const hv: number = heuristicScore(next);
+    let v: number = hv;
+    let adjusted: boolean = false;
+    if (hv > bestVal - 3 && hv < bestVal + 3) {
+      const pred: number | null = G2048Value.value(next);
+      if (pred !== null) {
+        v = hv + pred * 0.001;
+        adjusted = true;
+      }
+    }
+    if (v > bestVal) {
+      let empty: number = 0;
+      for (let i = 0; i < next.length; i++) {
+        if (next[i] === 0) {
+          empty++;
+        }
+      }
+      bestVal = v;
+      bestDir = d;
+      bestBase = hv;
+      bestEmpties = empty;
+      usedModel = adjusted;
+    }
+  }
+  const result: Coach2048 = {
+    movable: bestDir >= 0,
+    dir: bestDir,
+    value: bestVal,
+    base: bestBase,
+    legal: legal,
+    empties: bestEmpties,
+    modelUsed: usedModel
+  };
+  return result;
 }
 
 // ═══════════ AI 期望值搜索（2026-11-06 重写）═══════════
@@ -341,7 +413,11 @@ function expectValue(cells: number[], depth: number, player: boolean, sample: nu
 }
 
 /** 方向名（d=0 左 / 1 右 / 2 上 / 3 下）—— 提到模块级，演示与提示共用 */
-const DIR_CN: string[] = ['左', '右', '上', '下'];
+// RC594 真机缺陷修复：原表按“左右上下”写，却用 move()/previewMove() 的 dir 索引。
+// 真实口径是 0上、1右、2下、3左；原表会让“上”提示成左、“下”提示成上、“左”提示成下。
+// 只修正语义标签；执行方向、推荐值、模型裁决、棋盘和得分都不变。
+const DIR_CN: string[] = ['上', '右', '下', '左'];
+const DIR_CODE: string[] = ['UP', 'RIGHT', 'DOWN', 'LEFT'];
 
 @Component
 export struct G2048 {
@@ -399,6 +475,7 @@ export struct G2048 {
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     this.startAt = Date.now();
     this.reset();
+    this.runWhyTest();
     // ★ 演示：进来 3 秒内没人动就开始演（一碰就停，见根容器 .onTouch）
     if (Hint.demoOnce('G2048')) {
       setTimeout(() => { this.demoStart(); }, 3000);
@@ -479,50 +556,83 @@ export struct G2048 {
    *
    * 模型不可用 ⇒ 返回 -1，由调用方给出手工提示（绝不卡死）。
    */
+  /**
+   * RC594：把同一次前瞻里真实算出的指标翻成玩家能读的“思路”。
+   * 不新增网络、模型或权限；{0}=综合评估（非关卡得分），{1}=合法方向数，{2}=滑后空格数。
+   */
+  private why2048(ref: Coach2048): string {
+    if (!ref.movable) {
+      return '';
+    }
+    return TG2('思路：综合评估约 {0}，在 {1} 个合法方向里最高；滑完先空出 {2} 个空格。',
+      ref.value.toFixed(1), ref.legal, ref.empties);
+  }
+
+  /**
+   * RC594 可复算自测：四张固定中密盘均至少领先第二名4.6分（>模型±0.001微调），
+   * 因此推荐方向/一位小数评估与模型是否加载无关；另测死局与方向标签语义。
+   * 仅在启动时做几十次纯数组/特征运算，不落盘、不改玩家棋盘和分数。
+   */
+  private runWhyTest(): void {
+    const started: number = Date.now();
+    const boards: number[][] = [
+      [0, 0, 16, 8, 0, 0, 0, 0, 0, 16, 64, 128, 16, 512, 0, 0],
+      [2, 4, 32, 4, 0, 2, 2, 4, 2, 0, 0, 0, 0, 4, 0, 16],
+      [4, 256, 2, 0, 8, 2, 0, 0, 512, 0, 0, 2, 32, 0, 4, 16],
+      [0, 0, 0, 512, 64, 64, 2, 0, 0, 0, 16, 0, 0, 0, 0, 32]
+    ];
+    const expectDir: number[] = [1, 0, 2, 3];
+    const expectVal: string[] = ['267.6', '235.1', '217.0', '310.9'];
+    const expectLegal: number[] = [4, 4, 4, 4];
+    const expectEmpty: number[] = [9, 8, 6, 11];
+    const passed: boolean[] = [true, true, true, true];
+    const actual: string[] = [];
+    let modelFree: boolean = true;
+    for (let i = 0; i < boards.length; i++) {
+      const ref: Coach2048 = coach2048(boards[i]);
+      const why: string = this.why2048(ref);
+      passed[i] = ref.movable && ref.dir === expectDir[i] && ref.value.toFixed(1) === expectVal[i]
+        && ref.legal === expectLegal[i] && ref.empties === expectEmpty[i]
+        && !ref.modelUsed && why.indexOf(expectVal[i]) >= 0;
+      modelFree = modelFree && !ref.modelUsed;
+      actual.push(DIR_CODE[ref.dir] + ':' + ref.dir + ':' + ref.value.toFixed(1) + ':' + ref.legal + ':' + ref.empties);
+    }
+    const dead: number[] = [2, 4, 2, 4, 4, 2, 4, 2, 2, 4, 2, 4, 4, 2, 4, 2];
+    const none: Coach2048 = coach2048(dead);
+    const labelsOk: boolean = DIR_CN.length === 4 && DIR_CN[0] === '上' && DIR_CN[1] === '右'
+      && DIR_CN[2] === '下' && DIR_CN[3] === '左';
+    const t1: boolean = passed[0];
+    const t2: boolean = passed[1];
+    const t3: boolean = passed[2];
+    const t4: boolean = passed[3];
+    const t5: boolean = !none.movable && none.dir === -1 && none.legal === 0 && labelsOk;
+    const t6: boolean = modelFree;
+    const ok: boolean = t1 && t2 && t3 && t4 && t5 && t6;
+    hilog.info(0x0000, 'G2048HINT',
+      'WHY2048TEST self=%{public}s t1=%{public}s t2=%{public}s t3=%{public}s t4=%{public}s t5=%{public}s t6=%{public}s ms=%{public}d expect=right:1:267.6:4:9|up:0:235.1:4:8|down:2:217.0:4:6|left:3:310.9:4:11 actual=%{public}s',
+      ok ? 'PASS' : 'FAIL', `${t1}`, `${t2}`, `${t3}`, `${t4}`, `${t5}`, `${t6}`,
+      Date.now() - started, actual.join('|'));
+  }
+
   private askHint(): void {
     Haptics.tap();
-    const order: number[] = [0, 1, 2, 3];      // 左 右 上 下
-    let bestDir: number = -1;
-    let bestVal: number = -1e18;
-    let anyMoved: boolean = false;
-    for (let k = 0; k < order.length; k++) {
-      const d: number = order[k];
-      const next: number[] = previewMove(this.cells, d);
-      if (sameCells(next, this.cells)) {
-        continue;                              // 这个方向动不了
-      }
-      anyMoved = true;
-      // ★★★ 2026-10-23 实测修正：**启发式当主评估**，价值网络只做裁决
-      //   实测拿价值网络贪婪选方向，100 局均分 10,885 → 919（0 胜 100 负）
-      //   根因：模型是在启发式轨迹上训的，用它做决策就走出训练分布
-      //   ⇒ 主评估用启发式（实测能到 1 万分），
-      //     只有当两手启发式分数几乎一样（差 < 3）时，才让模型裁决
-      const hv: number = heuristicScore(next);
-      let v: number = hv;
-      if (hv > bestVal - 3 && hv < bestVal + 3) {
-        const pred: number | null = G2048Value.value(next);
-        if (pred !== null) {
-          v = hv + pred * 0.001;      // 只当极小权重的水滴，绝不改变量级
-        }
-      }
-      if (v > bestVal) {
-        bestVal = v;
-        bestDir = d;
-      }
-    }
-    if (!anyMoved) {
+    // RC594：方向裁决/价值网络水滴条件原样收在 coach2048；此处不重排、不重算推荐。
+    const ref: Coach2048 = coach2048(this.cells);
+    if (!ref.movable) {
       this.hintDir = -1;
       this.hintText = TG('没有可动的方向了');
+      hilog.info(0x0000, 'G2048HINT', 'G2048HINT self=COACH movable=false dir=-1 legal=0 total=%{public}d score=%{public}d', this.score, this.score);
       return;
     }
-    // ★★★ 2026-10-23 修：原来用三处 TG() 拼字符串 —— 跨语言语序会错
-    //   （日语"左へスライド"、德语"nach links schieben" 位置都不一样）
-    //   ⇒ 改用 TG2 模板：「试试往{0}滑」整句进字典，方向单独查
-    const dirCn: string[] = ['左', '右', '上', '下'];
-    this.hintDir = bestDir;
-    this.hintText = TG2('试试往{0}滑', TG(dirCn[bestDir]));
-    // 3 秒后自动清掉，不长期占屏幕
-    setTimeout(() => { this.hintDir = -1; this.hintText = ''; }, 3000);
+    // 东/西/南/北语义按真实dir修正；模型仅参与原有近似平分的裁决，不冒充预测确定性胜负。
+    this.hintDir = ref.dir;
+    this.hintText = TG2('试试往{0}滑', TG(DIR_CN[ref.dir])) + '\n' + this.why2048(ref);
+    hilog.info(0x0000, 'G2048HINT',
+      'G2048HINT self=COACH dir=%{public}d code=%{public}s zhLabel=%{public}s value=%{public}s base=%{public}s legal=%{public}d empties=%{public}d modelUsed=%{public}s modelReady=%{public}s total=%{public}d score=%{public}d',
+      ref.dir, DIR_CODE[ref.dir], DIR_CN[ref.dir], ref.value.toFixed(3), ref.base.toFixed(3),
+      ref.legal, ref.empties, `${ref.modelUsed}`, `${G2048Value.isReady()}`, this.cells.reduce((a: number, b: number) => a + b, 0), this.score);
+    // 多一行可读理由，给玩家 5 秒阅读；只是临时提示，不改棋盘/定时/计分。
+    setTimeout(() => { this.hintDir = -1; this.hintText = ''; }, 5000);
   }
 
   // ═══════════ AI 代打（2026-10-24 第三期；2026-11-06 重写）═══════════

@@ -62,6 +62,8 @@ NEED = [
     ('GBejeweled.ets', 'whyBejeweled', 'BEJEWELEDWHYTEST'),
     ('GMinesweeper.ets', 'whyMinesweeper', 'MINEWHYTEST'),
     ('GMastermind.ets', 'whyMastermind', 'MASTERMINDWHYTEST'),
+    # RC594：单人2048的离线可解释提示（原方向循环+真实启发式/模型裁决指标，固定夹具自测；不改推荐原则）
+    ('G2048.ets', 'why2048', 'WHY2048TEST'),
 ]
 
 
