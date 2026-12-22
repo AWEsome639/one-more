@@ -39,6 +39,7 @@
  *   · RC578 在同一宿主 OneLine 扩既有全局原创全龄轻松互联网职场梗风 buzz（共享名「互联网黑话·对齐颗粒度」，standard/diner/cyber/tide/maid/jianghu/buzz七选一）：纯虚构全龄玩梗新题「互联网黑话·闭环一笔」把Euler一笔说成拉通链路、对齐颗粒度、沉淀闭环；全18语自带、复用原创sbagh_buzz.png；纯展示不改玩法/判定/日志。
  *   · RC576 在同一宿主 OneLine 继续扩既有全局原创风格 jianghu（共享名「古风江湖」，standard/diner/cyber/tide/maid/jianghu六选一）：专属新题「古风江湖·一笔游丝」朱砂起点、未走石青墨线点亮描金、灯金当前/青玉环；全18语自带、复用原创sbagh_jianghu.png；纯展示不改玩法/判定/日志。
  *   · RC575 在第四宿主 OneLine 一笔画扩展既有全局原创风格 maid（「猫娘女仆·茶歇对弈」，standard/diner/cyber/tide/maid五选一）：专属新题「猫娘女仆·绒线一笔」从亮起青柠绒球起笔，一笔绕完全部软绒花边；全18语自带、复用原创sbagh_maid.png；仍纯展示层，不改Euler生成、相邻未用边判定、撤销、通关、计分、日志。
+ *   · RC592 把原创全年龄虚构纸艺手作风 origami「折纸风铃·四季手帖」从 GMemory 原生、GBeatTrack 节奏、OneLine 一笔画扩到 THIRD 风格宿主 GWhac 打地鼠（whac）：原十三选 standard/brat/nonsense/chibi/bulletin/chuuni/jianghu/cyber/maid/buzz/jungle/tide/diner 增 origami 为十四选，新题「折纸风铃·九窝探头」。亮外壳奶油和纸/淡蜜桃纸面板/靛蓝accent，暗外壳深靛/蓝靛面板/珊瑚accent；九只r14圆润纸窝待命浅桃或蓝靛案台、探头整格点亮accent并保留卡通小仓鼠；r6计数胶囊/按钮、原红鹤风铃徽章；全18语授权DeepSeek草稿，德语拾海重写为自然Papiernest/Briefchen等；纯展示不改随机九窝/30秒/命中空点/目标/计分/WHACKTEST日志；虚构纸艺全龄轻松落印，无真实品牌认证课程商业安全/赌博第三方IP。
  *   · RC591 把原创全年龄虚构纸艺手作风 origami「折纸风铃·四季手帖」从翻牌/节奏扩到第二宿主 OneLine 一笔画（one_line）：原十选 standard/diner/cyber/tide/maid/jianghu/buzz/nonsense/jungle/chibi 增 origami 为十一选，新题「折纸风铃·一笔折笺」。固定暖米奶油和纸纸笺舞台、烟靛灰未折线/茜红加粗已折线、若竹绿起点/琥珀当前/浅桃待命纸角深靛烟蓝描边；r6圆润纸笺钮/r8纸屏边1.8；亮壳奶油和纸靛蓝title，暗壳深靛珊瑚title；全18语自带、授权DeepSeek草稿拾海重写自然德语/审校；原红鹤蓝风铃徽章，纯展示不改Euler图/走线/撤销/通关/计分/ONELINE日志；不对应真实品牌设计师商品展览第三方角色，不提供真实认证课程商业安全或现实承诺/赌博。
  *   · RC590 在同一宿主 GBeatTrack 扩既有全局原创全年龄手作风 origami（折纸风铃·四季手帖，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense/brat/bulletin/pixel/steel/bauhaus/starship/origami十六选一）：新题「折纸风铃·四拍折笺」固定暖米和纸屏、两亮和纸栏、深靛判线、红鹤琥珀若竹藤紫四折纸色与分色符号；亮和纸靛蓝accent、暗深靛珊瑚accent，r6圆润纸笺/r8屏边1.8、tracking0.8、ROUNDED_RECTANGLE使r6生效；全18语自带、原创卡通红鹤蓝风铃不对应真实品牌设计师商品展览第三方角色/无真实认证课程商业安全或现实承诺赌博IP；复用原创sbagh_origami.png；纯展示不改玩法日志。
  *   · RC589 在同一宿主 GBeatTrack 扩既有全局原创虚构星航日志 starship（晨星号·翻牌航行日志，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense/brat/bulletin/pixel/steel/bauhaus/starship十五选一）：新题「晨星号·四拍航行」深空夜蓝/冰蓝仪表与晨星橙、导航青accent、圆润r10舱钟键与r8屏边1.6、tracking1.6、金玫青紫四星轨光；全18语自带、虚构晨星号不对应真实航天器任务机构公司天文台科研，无真实飞行导航科研指令或现实承诺、赌博第三方科幻IP；复用原创sbagh_starship.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
@@ -65,7 +66,7 @@ export class GameStyle {
       return ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin', 'jungle', 'tide', 'diner'];
     }
     if (gameId === 'whac') {
-      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle', 'tide', 'diner'];
+      return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle', 'tide', 'diner', 'origami'];
     }
     if (gameId === 'memory') {
       return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner', 'jungle', 'tide'];

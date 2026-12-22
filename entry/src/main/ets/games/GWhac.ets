@@ -1,4 +1,5 @@
 /**
+ * RC592: Whac新增第十三选择 origami「折纸风铃·九窝探头」；原创虚构纸艺手作风第三宿主；亮奶油和纸/浅桃纸窝靛蓝印，暗深靛外壳/蓝靛纸窝珊瑚印；r6计数纸笺/按钮、r14纸窝；全18语；纯展示不改随机九窝/30秒/目标/命中空点/计分/WHACK日志。
  * RC565: 把 RC557 原创全龄复古街坊茶餐厅「茶餐厅·伙记手记」diner 宇宙跨到第二款 Whac-a-Mole：新题「茶餐厅·九笼早市」；展示层暖奶白/烤棕/奶茶金/瓷青配色、徽章、圆角仅diner分支；不改30秒/九洞/目标/AI/计分/日志。
  * RC563: 把 RC562 原创全龄「潮汐手记·灯塔守夜」tide 宇宙跨到第二款 Whac-a-Mole：新题「潮汐手记·九窗灯语」；展示层配色/徽章/排版仅tide分支，不改30秒/九洞/目标/AI/计分/日志。
  * 打地鼠 / Whac-a-Mole（第 415 款，反应·街机）
@@ -78,13 +79,14 @@ export struct GWhac {
   private curTarget(): number { return this.targetOf(GameDiff.of('whac')); }
   private solvedNow(): boolean { return this.isSolved(this.hits, GameDiff.of('whac')); }
 
-  private skInk(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.pack() === 'diner') { return this.cardsDark() ? '#FFF3D0' : '#2B1B12'; } return Skin.inkColor(this.theme.ink); }
-  private skSoft(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.pack() === 'diner') { return this.cardsDark() ? '#E8D5B5' : '#6B4F3A'; } return Skin.inkSoftColor(this.theme.inkSoft); }
-  private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
-  private skPanel(): string { if (this.pack() === 'jungle') { return this.cardsDark() ? '#13271F' : '#F8F3D4'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } if (this.pack() === 'diner') { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; } return Skin.altBg(this.theme.surfaceAlt); }
+  private skInk(): string { if (this.pack() === 'origami') { return this.cardsDark() ? '#FBF1DB' : '#14213D'; } if (this.pack() === 'jungle') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.pack() === 'diner') { return this.cardsDark() ? '#FFF3D0' : '#2B1B12'; } return Skin.inkColor(this.theme.ink); }
+  private skSoft(): string { if (this.pack() === 'origami') { return this.cardsDark() ? '#C9D4E2' : '#4F5D73'; } if (this.pack() === 'jungle') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.pack() === 'diner') { return this.cardsDark() ? '#E8D5B5' : '#6B4F3A'; } return Skin.inkSoftColor(this.theme.inkSoft); }
+  private skSurface(): string { if (this.pack() === 'origami') { return Skin.isDarkBg(Skin.surfaceBg(this.theme.surface)) ? '#14213D' : '#FBF1DB'; } return Skin.surfaceBg(this.theme.surface); }
+  private skPanel(): string { if (this.pack() === 'origami') { return this.cardsDark() ? '#172A46' : '#FDE3C8'; } if (this.pack() === 'jungle') { return this.cardsDark() ? '#13271F' : '#F8F3D4'; } if (this.pack() === 'tide') { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } if (this.pack() === 'diner') { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; } return Skin.altBg(this.theme.surfaceAlt); }
   private cardsDark(): boolean { return Skin.isDarkBg(this.skSurface()); }
 
   private accentFor(p: string): string {
+    if (p === 'origami') { return this.cardsDark() ? '#FF8A75' : '#1F4E79'; }
     if (p === 'brat') { return this.cardsDark() ? '#F9A8D4' : '#BE185D'; }
     if (p === 'nonsense') { return this.cardsDark() ? '#C7D2FE' : '#3730A3'; }
     if (p === 'chibi') { return this.cardsDark() ? '#5EEAD4' : '#0F766E'; }
@@ -101,6 +103,7 @@ export struct GWhac {
   }
   private styAccent(): string { return this.accentFor(this.pack()); }
   private onAccent(): string {
+    if (this.pack() === 'origami') { return this.cardsDark() ? '#14213D' : '#FFF9EC'; }
     if (!this.cardsDark()) { return '#FFFFFF'; }
     const p: string = this.pack();
     if (p === 'brat') { return '#3B0A1E'; }
@@ -130,6 +133,7 @@ export struct GWhac {
     if (pid === 'jungle') { return $r('app.media.sbagh_jungle'); }
     if (pid === 'tide') { return $r('app.media.sbagh_tide'); }
     if (pid === 'diner') { return $r('app.media.sbagh_diner'); }
+    if (pid === 'origami') { return $r('app.media.sbagh_origami'); }
     return $r('app.media.sbagh_standard');
   }
   private titleText(): string { return this.isStd() ? TG('打地鼠') : WhacStyle.tpl(this.pack(), 'title'); }
@@ -158,9 +162,10 @@ export struct GWhac {
   private tagItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'chuuni'; }
   private msgItalic(): boolean { return this.pack() === 'nonsense'; }
   private msgSize(): number { return this.pack() === 'nonsense' ? FontSize.xs : FontSize.sm; }
-  private titleSpacing(): number { const p: string = this.pack(); return p === 'jianghu' ? 1.2 : (p === 'bulletin' ? 1.0 : (p === 'nonsense' || p === 'cyber' || p === 'jungle' || p === 'tide' || p === 'diner' ? 0.8 : (p === 'chuuni' || p === 'buzz' ? 0.6 : 0.4))); }
+  private titleSpacing(): number { const p: string = this.pack(); return p === 'jianghu' ? 1.2 : (p === 'bulletin' ? 1.0 : (p === 'nonsense' || p === 'cyber' || p === 'jungle' || p === 'tide' || p === 'diner' || p === 'origami' ? 0.8 : (p === 'chuuni' || p === 'buzz' ? 0.6 : 0.4))); }
   private pillRadius(): number {
     const p: string = this.pack();
+    if (p === 'origami') { return 6; }
     if (p === 'brat') { return 14; }
     if (p === 'nonsense') { return 3; }
     if (p === 'chibi') { return 22; }
@@ -176,6 +181,7 @@ export struct GWhac {
   }
   private pillBorderW(): number {
     const p: string = this.pack();
+    if (p === 'origami') { return 1.8; }
     if (p === 'jungle' || p === 'tide' || p === 'diner') { return 2.0; }
     if (p === 'chuuni') { return 1.8; }
     if (p === 'brat' || p === 'cyber') { return 1.6; }
@@ -185,6 +191,7 @@ export struct GWhac {
   }
   private btnRadius(): number {
     const p: string = this.pack();
+    if (p === 'origami') { return 6; }
     if (p === 'brat') { return 14; }
     if (p === 'nonsense') { return 4; }
     if (p === 'chibi') { return 22; }
@@ -200,6 +207,7 @@ export struct GWhac {
   }
   private holeRadius(): number {
     const p: string = this.pack();
+    if (p === 'origami') { return 14; }
     if (p === 'brat') { return 14; }
     if (p === 'nonsense') { return 4; }
     if (p === 'chibi') { return 24; }
@@ -403,7 +411,7 @@ export struct GWhac {
             Image(this.badgeOf(this.pack())).width(30).height(30).objectFit(ImageFit.Contain).borderRadius(8)
             Text(this.titleText()).fontSize(this.titleSize()).fontWeight(FontWeight.Bold)
               .fontStyle(this.titleItalic() ? FontStyle.Italic : FontStyle.Normal).letterSpacing(this.titleSpacing())
-    .fontColor(this.skInk()).textAlign(TextAlign.Center).maxLines(4).constraintSize({ maxWidth: '86%' })
+    .fontColor(this.pack() === 'origami' ? this.styAccent() : this.skInk()).textAlign(TextAlign.Center).maxLines(4).constraintSize({ maxWidth: '86%' })
           }
           .width('100%').justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
 
@@ -553,6 +561,7 @@ export struct GWhac {
     }
     .width('100%')
     .height('100%')
+    .backgroundColor(this.pack() === 'origami' ? this.skSurface() : '#00000000')
     .alignContent(Alignment.Top)
   }
 

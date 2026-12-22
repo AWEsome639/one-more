@@ -13,6 +13,7 @@
  */
 import { TG } from './GameI18n';
 
+// RC592: Whac新增第十三选择 origami「折纸风铃·九窝探头」；纸艺风第三宿主，纯展示不改打地鼠规则/计时/日志；全18语。
 const BRAT: Record<string, string> = {
   "title": "打地鼠·杂鱼别躲啦",
   "tagline": "哼，30 秒内连冒头的地鼠都敲不到？杂鱼～手速这么慢可不行哦？",
@@ -201,13 +202,32 @@ const DINER: Record<string, string> = {
   "desc": "原创复古街坊茶餐厅手记：九笼早市开炉，仓鼠奶黄包咕咚探头，轻点盖出炉印；淡奶黄、烘烤棕与奶茶瓷青，全年龄。",
 };
 
+// RC592: 折纸风铃·九窝探头（origami，既有全局原创全年龄虚构纸艺手作风）扩至GWhac打地鼠第十三选择；九只圆润纸窝＋探头小仓鼠，温柔落印不暴力；亮奶油和纸+浅桃纸窝靛蓝印/暗深靛外壳+蓝靛案台珊瑚印，r6计数纸笺与按钮、r14纸窝；全18语自带（授权DeepSeek草稿，拾海重写自然德语/审校），复用原创sbagh_origami.png；纯展示不改随机九窝/30秒/命中空点/目标/计分/WHACK日志；虚构手作不对应真实品牌设计师商品展览第三方，无真实认证课程商业安全/现实承诺/IP赌博。
+const ORIGAMI: Record<string, string> = {
+  "title": "折纸风铃·九窝探头",
+  "tagline": "九个纸窝排排坐，风铃一响，小仓鼠轻轻探头。",
+  "pill_time": "风铃剩 {0} 秒",
+  "pill_hit": "已落印 {0}/{1}",
+  "pill_miss": "空纸窝 {0} 次",
+  "msg_idle": "纸窝都铺好啦！三十秒里，九只奶油纸窝会随机探出圆滚滚的小仓鼠，轻轻点中它就落一枚小印、记一次；点到空纸窝不扣分，只当小铃偷笑。够 {0} 枚就折成一帖，慢慢来，风铃陪着你。",
+  "msg_go": "风铃轻响，看见小脑袋探出纸窝，就轻点一下落印",
+  "msg_win": "叮铃——一帖折好啦！落下 {0} 枚小印，达到 {1} 次目标，小仓鼠笑眯眯缩回纸窝，风铃轻轻一响。",
+  "msg_lose": "纸窝静下来了，这一回只落下 {0} 枚小印，离 {1} 枚的目标还差一点；风铃没走远，抚平纸角，再开一帖吧。",
+  "btn_start": "轻点开帖，开始落印",
+  "btn_restart": "抚平纸角，再开一帖",
+  "msg_rule": "30秒，九个纸窝会随机探出小仓鼠；轻点正在探头的纸窝落印+1，点空纸窝不扣分；落够{0}枚过关，没够抚平纸角再开一帖。",
+};
+
+// RC592: 全18语desc仍为DICT键；whac历史统一schema不冗余desc于表，origami按新表规范独立保存，由packDesc本地化读取。
+const ORIGAMI_DESC: string = "原创全年龄虚构纸艺风铃躲猫猫反应小品：红纸鹤、靛蓝玻璃风铃与金铃组成既有原创徽章，是卡通手作玩趣，不对应任何真实纸艺品牌、设计师、商品、展览或第三方角色。奶油和纸铺成九只圆润纸窝，亮处待命时是浅桃纸色与深靛描边，暗处则沉成深靛案台与珊瑚细边；小仓鼠从随机一只纸窝探头时整格点亮为珊瑚或靛蓝纸印，轻点落一枚小印；计数与按钮都是六分圆润纸笺，像四季手帖里夹着的一声轻铃。纯轻松反应娱乐，不提供真实手工艺认证、教学课程、商业或安全承诺，不作现实政治、医疗、法律、财务承诺；无第三方IP、真钱投注抽奖或赌博。随机探头、命中空点、计时目标与判定保持标准。";
+
 export class WhacStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
   static readonly NONSENSE: string = 'nonsense';
   static readonly CHIBI: string = 'chibi';
   static readonly BULLETIN: string = 'bulletin';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle', 'tide', 'diner'];
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'jungle', 'tide', 'diner', 'origami'];
   static readonly CHUUNI: string = 'chuuni';
   static readonly JIANGHU: string = 'jianghu';
   static readonly CYBER: string = 'cyber';
@@ -216,6 +236,7 @@ export class WhacStyle {
   static readonly JUNGLE: string = 'jungle';
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
+  static readonly ORIGAMI: string = 'origami';
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -230,6 +251,7 @@ export class WhacStyle {
     if (pack === 'jungle') { return JUNGLE; }
     if (pack === 'tide') { return TIDE; }
     if (pack === 'diner') { return DINER; }
+    if (pack === 'origami') { return ORIGAMI; }
     return {};
   }
 
@@ -263,6 +285,7 @@ export class WhacStyle {
     if (pack === "jungle") { return TG("原创雨林观察站：30秒蹲守九处蕨叶小洞，轻点探头小家伙记分；深绿橙青柠撞色，全年龄。"); }
     if (pack === "tide") { return TG("原创海边灯塔守夜手记：30 秒守九扇潮窗，轻点探头小潮客记一笔潮光；海盐青、蜜金与珊瑚，全年龄。"); }
     if (pack === "diner") { return TG("原创复古街坊茶餐厅手记：九笼早市开炉，仓鼠奶黄包咕咚探头，轻点盖出炉印；淡奶黄、烘烤棕与奶茶瓷青，全年龄。"); }
+    if (pack === 'origami') { return TG(ORIGAMI_DESC); }
     if (pack === 'standard') { return TG('原始经典风格，默认使用'); }
     return '';
   }
