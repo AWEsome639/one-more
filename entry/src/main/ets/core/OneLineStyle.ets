@@ -1,4 +1,5 @@
 /**
+ * RC581: OneLine新增第八项 nonsense「废话文学·一笔就是一笔」；全龄自嘲文字游戏，仅展示不改玩法。
  * RC578: OneLine新增第七项 buzz（既有全局互联网黑话），闭环一笔新题「互联网黑话·闭环一笔」；standard+diner+cyber+tide+maid+jianghu+buzz七选一；全18语；复用sbagh_buzz.png，仅展示不改玩法。
  * RC576: OneLine新增第五非标包 jianghu（既有全局古风江湖），墨砚游丝新题「古风江湖·一笔游丝」；standard+diner+cyber+tide+maid+jianghu六选一；全18语；复用sbagh_jianghu.png，仅展示不改玩法。
  * RC575: OneLine新增第四非标包 maid（既有全局猫娘女仆），绒线手记新题「猫娘女仆·绒线一笔」；standard+diner+cyber+tide+maid五选一；全18语；复用sbagh_maid.png，仅展示不改玩法。
@@ -120,6 +121,24 @@ const BUZZ: Record<string, string> = {
   "desc": "原创全龄互联网黑话手记：把一笔画说成拉通链路、对齐颗粒度、沉淀闭环，纯属虚构轻松玩梗，不对应任何真实企业、产品、机构或人物。电光青已通链路、灰紫待办、荧光青柠起点、暖阳黄当前节点，配薰衣草白板与深夜茄紫看板，玩梗有度，全年龄。",
 };
 
+// RC581: 废话文学·一笔就是一笔（nonsense，既有全局原创全龄无厘头废话文学风）扩至OneLine第八选项；轻松自嘲同义反复，规则明确；靛蓝稿纸/夜校、灰靛待连丝点亮长春花蓝、蜜黄起点/桃珊瑚当前/薄荷环；全18语（授权DeepSeek草稿，拾海控长审校）；复用原创sbagh_nonsense.png；纯展示不改Euler/判定/撤销/日志。
+const NONSENSE: Record<string, string> = {
+  "title": "废话文学·一笔就是一笔",
+  "tagline": "每一笔落下去，都是它落下去的那一笔",
+  "msg_start": "从起点出发的时候，就是从起点出发",
+  "msg_good": "这一笔连上了，也就是这一笔连上了",
+  "msg_bad_adj": "这两点没连上，也就是它们还没有连线",
+  "msg_bad_used": "这条线已经用过了，也就是它已经走过了",
+  "msg_undo": "撤回这一步，也就是把这一步收回来",
+  "msg_win": "所有线都走完了，这盘也就走完了",
+  "counter": "走过 {0}/{1} 笔",
+  "btn_undo": "撤回这句话",
+  "btn_new": "重开一笔",
+  "btn_next": "下一盘吧",
+  "rule": "从发光起点出发，只能沿相邻且还没走过的线一笔前进，每条线只走一次；走完全部线即完成，走岔可撤回一步或重开一笔。",
+  "desc": "原创全龄废话文学手记：把每一笔说成“落下去的那一笔”，把每次连接说成“也就是连上了”，只是轻松自嘲的文字游戏。靛蓝夜校稿纸、雾紫灰印刷，灰靛待连丝点亮为长春花蓝，蜜黄起点、桃珊瑚当前节点，安静诙谐，全年龄。",
+};
+
 export class OneLineStyle {
   static readonly DINER: string = 'diner';
   static readonly CYBER: string = 'cyber';
@@ -127,7 +146,8 @@ export class OneLineStyle {
   static readonly MAID: string = 'maid';
   static readonly JIANGHU: string = 'jianghu';
   static readonly BUZZ: string = 'buzz';
-  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz'];
+  static readonly NONSENSE: string = 'nonsense';
+  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz', 'nonsense'];
 
   /** 风格包文案表入口：非标准diner返回DINER；standard不使用模板（原版界面）。 */
   static table(pack: string): Record<string, string> {
@@ -137,6 +157,7 @@ export class OneLineStyle {
     if (pack === 'maid') { return MAID; }
     if (pack === 'jianghu') { return JIANGHU; }
     if (pack === 'buzz') { return BUZZ; }
+    if (pack === 'nonsense') { return NONSENSE; }
     return {};
   }
 
@@ -166,6 +187,10 @@ export class OneLineStyle {
       const z: string = BUZZ[field];
       if (z !== undefined && z.length > 0) { return TG(z); }
     }
+    if (pack === 'nonsense') {
+      const n: string = NONSENSE[field];
+      if (n !== undefined && n.length > 0) { return TG(n); }
+    }
     return '';
   }
 
@@ -177,6 +202,7 @@ export class OneLineStyle {
     if (pack === 'maid') { return TG(MAID['desc']); }
     if (pack === 'jianghu') { return TG(JIANGHU['desc']); }
     if (pack === 'buzz') { return TG(BUZZ['desc']); }
+    if (pack === 'nonsense') { return TG(NONSENSE['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
