@@ -186,6 +186,22 @@ const PIXEL: Record<string, string> = {
   "desc": "原创全年龄复古像素街机屋主题：紫色像素小怪兽守着霓虹机台，四轨光点像街机谱面逐拍落下。电光紫与夜机厅靛黑、荧绿高光，方正糖键、四色像素光点；只借鉴复古街机与像素游戏的一般氛围，不使用任何真实游戏厅品牌、游艺机厂商、第三方游戏角色、标志、音效或画面。投币、币数、得分、通关都是机内虚构玩法，不涉及真钱购买、投币抽奖、赌博或兑换；只考节奏接拍，规则与判定标准。",
 };
 
+// RC587: 滚木钢铁厂·四拍开工（steel，既有全局原创全年龄虚构工业卡通风）扩至GBeatTrack第十三选项；深钢蓝/旧工单米色/警示橙与四色火花；原创sbagh_steel.png齿轮徽章；全18语自带（授权DeepSeek草稿，拾海逐语审校精练EN/DE）；产量/螺丝/开工/检修仅游戏内虚拟比喻，不指代真实钢厂企业工会品牌认证或安全标准，无真实作业指令危险示范安全承诺/真钱赌博/第三方IP；纯展示不改谱面判定计分生命日志。
+const STEEL: Record<string, string> = {
+  "title": "滚木钢铁厂·四拍开工",
+  "tagline": "安全帽戴正，听钢轨打拍子！",
+  "score_text": "产量 {0}",
+  "lives_text": "螺丝 {0}",
+  "msg_ready": "早班点名：四轨就位，开工！",
+  "msg_go": "哐当！火花落下，跟准节奏！",
+  "msg_perfect": "铛！严丝合缝 · {0} 连拍",
+  "msg_good": "稳当！合格入仓 · {0} 连拍",
+  "msg_win": "收工铃响！四轨全合格，漂亮！",
+  "msg_lose": "停机检修…拧紧螺丝，再开一班！",
+  "rule": "四色火花落到判音线时，轻点同色按键接住它；漏接会松掉一颗螺丝，三颗松完本轮暂停；接完全部音符即完成本班产量。",
+  "desc": "原创全年龄虚构车间节奏小游戏：滚木钢铁厂是单纯的卡通玩梗设定，不对应也不代表任何真实钢厂、企业、工会、品牌、认证或安全生产标准。旧工单米色、深钢蓝面板、警示橙与四色火花（铁水橙、安全黄、淬火蓝、搪瓷紫），齿轮徽章配铆钉感方块。四轨接拍只是轻松音乐玩法，产量、螺丝、开工、检修都是机台里的虚拟比喻；不提供真实作业指令、危险示范、职业或安全承诺，也不含真钱投币、赌博或第三方IP。只考节奏时机，规则与判定标准。",
+};
+
 export class BeatTrackStyle {
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
@@ -198,7 +214,8 @@ export class BeatTrackStyle {
   static readonly BRAT: string = 'brat';
   static readonly BULLETIN: string = 'bulletin';
   static readonly PIXEL: string = 'pixel';
-  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin', 'pixel'];
+  static readonly STEEL: string = 'steel';
+  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin', 'pixel', 'steel'];
 
   /** 风格包文案表入口：非标准tide返回TIDE；standard保持原版。 */
   static table(pack: string): Record<string, string> {
@@ -213,6 +230,7 @@ export class BeatTrackStyle {
     if (pack === 'brat') { return BRAT; }
     if (pack === 'bulletin') { return BULLETIN; }
     if (pack === 'pixel') { return PIXEL; }
+    if (pack === 'steel') { return STEEL; }
     return {};
   }
 
@@ -262,6 +280,10 @@ export class BeatTrackStyle {
       const p: string = PIXEL[field];
       if (p !== undefined && p.length > 0) { return TG(p); }
     }
+    if (pack === 'steel') {
+      const s: string = STEEL[field];
+      if (s !== undefined && s.length > 0) { return TG(s); }
+    }
     return '';
   }
 
@@ -278,6 +300,7 @@ export class BeatTrackStyle {
     if (pack === 'brat') { return TG(BRAT['desc']); }
     if (pack === 'bulletin') { return TG(BULLETIN['desc']); }
     if (pack === 'pixel') { return TG(PIXEL['desc']); }
+    if (pack === 'steel') { return TG(STEEL['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
