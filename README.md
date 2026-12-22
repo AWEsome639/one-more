@@ -1128,3 +1128,15 @@ GAbalone、GBaghChal、GBeatTrack、GKalah虽有`whyText`类助手，但没有`r
 EN／ZH重拍仅为确保三终图全部来自最终139A同SHA，其页头和提示内容未改，非声称那些语言有新功能。
 
 **门禁与证据**：最终GATES PASS51/51、AICHECK54/54＋ADVISORY_INLINE3/3、AIDISPLAY55、I18NPH keys7145／placeholder2033；DOCCHECK／OVERVIEWSYNC通过。三终图、三语boot/hint日志、title审计、meta、prebuild/hotprebuild、manifest均在out＋verify，`rc604_final_evidence.json`逐SHA绑定139A与三图。**边界**：纯既有德语标题适配修复，非新游戏／功能／AI／语言；只验证德语标题视觉效果改变，其他17语标题未改且未新增逐语实拍。长副标语仍在规则/商店说明使用，标题变短不影响玩法。1266失败候选仅隔离非最终。验毕emu0／crash0／hvigor0、cfg恢复3072、release仅139A＋两md；Goal active。
+
+> **RC605 可复跑AI门禁自检工具`tools/selfcheck_ai_guardrails.py`（纯工具切片，不改包仍RC604／139A；正例2＋临时负例2全PASS）**：**RC605 是零包体变更的验证基础设施切片：将前两轮依赖out临时脚本证明的AI门禁反例验证，固化成仓库内可重复运行的独立自检工具`tools/selfcheck_ai_guardrails.py`。**不改APK、游戏源码、译文、DICT、AI、UI、门禁规则或计数；最新已验证包仍 **RC604／139A**（122,658,323B／SHA-256 `139A722C933B3ADBBD5A8805C90E59A84553BDD23839B25B865F02616B1B90A8`）。款437／源码514／DICT7,208,626B／keys7145／placeholder2033／GATES51道不变。
+
+**工具做什么**：使用Python标准库`importlib`加载真实`tools/check_ai_explain.py`、`tools/check_ai_display.py`（非复制规则），先在真实仓库源码上跑正常门禁并断言输出AICHECK54/54＋ADVISORY_INLINE3/3、AIDISPLAY PASS55；再仅将四款RC602新覆盖游戏复制到`TemporaryDirectory`，
+- **负例1 讲解实调用缺失**：只在临时GAmazons副本把`this.whyText(`改名为`this.mutatedWhy(`，过滤NEED为这四款后调用真实`explain.main()`，必须退出1、输出AICHECK3/4并点名GAmazons；
+- **负例2 可见前缀缺失**：只在临时GTafl副本把`TG('建议：')`改成`TG('提示：')`，过滤显示NEED为GTafl后调用真实`display.main()`，必须退出1、输出AIDISPLAY FAIL1并点名GTafl。
+
+工具设`sys.dont_write_bytecode=True`，只读真实仓库四款游戏并仅写系统临时目录，退出后自动清理；不改仓库游戏、DICT/HAP或任何产品文件。输出逐项PASS/FAIL；仅全部通过退出0，否则1，可直接CI/本地复跑。
+
+**实测结果**：`python -X utf8 tools/selfcheck_ai_guardrails.py`退出0，输出四条PASS与`RC605_GUARDRAIL_SELFCHECK PASS 4/4; fixtures temporary only; no repo game/DICT/HAP writes`。正常全量`tools/check_all.py`退出0：**GATES PASS51/51**、AICHECK54/54＋ADVISORY_INLINE3/3、AIDISPLAY55、I18NPH keys7145／placeholder2033、DOCCHECK／OVERVIEWSYNC通过。git仅新增`tools/selfcheck_ai_guardrails.py`（及五文档），产品源码／包体SHA未变。证据`rc605_selfcheck.txt`、`rc605_gates.txt`入out＋verify。
+
+**边界**：纯工具／验证维护，不是新游戏、新AI、新功能或新真机测试；不提高四款`whyText`解释质量、不改门禁通过阈值。它只把既有正例/反例行为固化可复现；实际运行期语义正确性仍由各游戏自身测试与历史验收负责。最新可安装交付仍RC604／139A；emu保持停止、cfg3072，大Goal保持active。
