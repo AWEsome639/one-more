@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC609: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC611: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
-transparency and RC608 difficulty-independent legacy selftest contracts (8 checks total).
+transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
+effective forced difficulty label/color contract (9 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -86,6 +87,19 @@ def main():
         legacy.find("setOrCreate<string>('forcedDiff', 'normal')") < legacy.find("setOrCreate<string>('forcedDiff', keepForcedDiff)"),
         "console.log('DOTSTEST self=' + (ok ? 'PASS' : 'FAIL'));" in legacy,
     ))))
+    game_diff = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameDiff.ets'), encoding='utf-8').read()
+    game_host = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'GameHost.ets'), encoding='utf-8').read()
+    checks.append(('RC610 effective forced difficulty label/color contract', all((
+        'static forced(): string {' in game_diff,
+        "return (f === 'easy' || f === 'normal' || f === 'hard') ? f : '';" in game_diff,
+        'const forced: string = GameDiff.forced();' in game_diff,
+        'const forced: string = GameDiff.forced();' in game_host,
+        'const d: number = GameDiff.of(this.gameId);' in game_host,
+        'if (forced.length > 0) {' in game_host,
+        'if (GameDiff.forced().length > 0) {' in game_host,
+        'return this.t(ProgressStore.DIFF_NAME[d][0], ProgressStore.DIFF_NAME[d][1]);' in game_host,
+        'const d: number = raw;' not in game_host,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -116,7 +130,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC609_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC611_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
