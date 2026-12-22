@@ -106,6 +106,22 @@ const JIANGHU: Record<string, string> = {
   "desc": "原创全龄古风江湖琴亭小札：松烟墨夜，四色灵墨沿青玉丝弦落下，小乐师循松风轻叩朱砂、青玉、石青、紫藤四枚玉磬接音；杏纸暖光、金线描格、朱红与青釉，清雅灵动，全年龄。",
 };
 
+// RC579: 猫娘女仆·四拍茶铃（maid，既有全局原创全龄猫娘女仆风）扩至GBeatTrack第八选项；全龄午茶会四色糖露沿糖丝落向香草奶油判线，轻点草莓/抹茶/弹珠汽水/薰衣草奶铃杯接甜拍；三枚猫爪糖生命；全18语（授权DeepSeek草稿，拾海控长审校）；复用原创sbagh_maid.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
+const MAID: Record<string, string> = {
+  "title": "猫娘女仆·四拍茶铃",
+  "tagline": "四色糖露落弦，跟着茶铃轻敲奶泡节拍",
+  "score_text": "甜拍 {0}",
+  "lives_text": "猫爪 {0} 枚",
+  "msg_ready": "午茶摆好啦，四只奶铃杯轻轻等着…",
+  "msg_go": "糖露滴下来啦！跟着茶铃叮当敲同色杯",
+  "msg_perfect": "奶铃清脆 · {0} 连拍",
+  "msg_good": "茶露接稳 · {0} 连拍",
+  "msg_win": "午茶会圆满啦！余下猫爪糖化作奶油奖赏",
+  "msg_lose": "茶铃停下来啦，先给奶铃杯续点茶",
+  "rule": "四色糖露落到香草判线时，轻点同色奶铃杯接住它；漏接会少一枚猫爪糖，三枚都不见就歇一歇；接完全部糖露便通关。",
+  "desc": "原创全龄猫娘女仆午茶会手记：莓果可可夜，四色糖露沿亮晶晶的糖丝落下，猫耳女仆轻摇四只奶铃杯，接住草莓、抹茶、弹珠汽水与薰衣草色的甜拍；粉奶霜、抹茶青柠、香草奶油与糖果柔光，软萌温暖，全年龄。",
+};
+
 export class BeatTrackStyle {
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
@@ -113,7 +129,8 @@ export class BeatTrackStyle {
   static readonly CYBER: string = 'cyber';
   static readonly JUNGLE: string = 'jungle';
   static readonly JIANGHU: string = 'jianghu';
-  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu'];
+  static readonly MAID: string = 'maid';
+  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid'];
 
   /** 风格包文案表入口：非标准tide返回TIDE；standard保持原版。 */
   static table(pack: string): Record<string, string> {
@@ -123,6 +140,7 @@ export class BeatTrackStyle {
     if (pack === 'cyber') { return CYBER; }
     if (pack === 'jungle') { return JUNGLE; }
     if (pack === 'jianghu') { return JIANGHU; }
+    if (pack === 'maid') { return MAID; }
     return {};
   }
 
@@ -152,6 +170,10 @@ export class BeatTrackStyle {
       const h: string = JIANGHU[field];
       if (h !== undefined && h.length > 0) { return TG(h); }
     }
+    if (pack === 'maid') {
+      const m: string = MAID[field];
+      if (m !== undefined && m.length > 0) { return TG(m); }
+    }
     return '';
   }
 
@@ -163,6 +185,7 @@ export class BeatTrackStyle {
     if (pack === 'cyber') { return TG(CYBER['desc']); }
     if (pack === 'jungle') { return TG(JUNGLE['desc']); }
     if (pack === 'jianghu') { return TG(JIANGHU['desc']); }
+    if (pack === 'maid') { return TG(MAID['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
