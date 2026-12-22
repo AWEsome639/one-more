@@ -489,6 +489,12 @@ struct GameHost {
   private diffLabel(): string {
     const tick: number = this.diffTick;
     const raw: number = GameDiff.rawOf(this.gameId);
+    const forced: string = GameDiff.forced();
+    const d: number = GameDiff.of(this.gameId);
+    // RC610：调试强制档生效时，页头必须显示游戏实际使用的档；只有未强制时才显示"自动·实际档"。
+    if (forced.length > 0) {
+      return this.t(ProgressStore.DIFF_NAME[d][0], ProgressStore.DIFF_NAME[d][1]);
+    }
     // ★★★ 2026-10-23 路线 F：自动档要让人**看见它现在调到了哪一档**
     //   只显示"自动"的话，玩家不知道里面在做什么 ⇒ 显示「自动·困难」
     if (raw === 3) {
@@ -497,7 +503,6 @@ struct GameHost {
       const realCn: string = this.t(ProgressStore.DIFF_NAME[real][0], ProgressStore.DIFF_NAME[real][1]);
       return autoCn + '·' + realCn;
     }
-    const d: number = raw;
     // ★★★ 2026-10-16 实拍日语发现：原来非中文一律用【英文】难度名 ⇒ 日语玩家看到 "Normal"
     //   ⇒ 改走 this.t(cn, en)：EXTRA 里有 12 语言的难度名（简单/普通/困难）
     const cn: string = ProgressStore.DIFF_NAME[d][0];
@@ -508,6 +513,17 @@ struct GameHost {
   /** 难度对应的颜色：简单绿 / 普通蓝 / 困难橙 */
   private diffColor(): string {
     const raw: number = GameDiff.rawOf(this.gameId);
+    const d: number = GameDiff.of(this.gameId);
+    // RC610：颜色同样跟随实际生效档；强制档生效时不再沿用玩家原选择的颜色。
+    if (GameDiff.forced().length > 0) {
+      if (d === 0) {
+        return Palette.emerald;
+      }
+      if (d === 2) {
+        return Palette.orange;
+      }
+      return this.accentColor();
+    }
     // ★ 路线 F：自动档用紫色 —— 它是个"模式"不是"档位"，颜色也要能分辨
     if (raw === 3) {
       return Palette.violet;

@@ -49,7 +49,7 @@ export class GameDiff {
    */
   static of(gameId: string): number {
     // 调试参数 --ps diff easy|normal|hard 优先（只用于真机验证 AI 难度路径）
-    const forced: string = AppStorage.get<string>('forcedDiff') ?? '';
+    const forced: string = GameDiff.forced();
     if (forced === 'easy') { return 0; }
     if (forced === 'normal') { return 1; }
     if (forced === 'hard') { return 2; }
@@ -58,6 +58,15 @@ export class GameDiff {
       return GameLog.autoLevel(gameId);
     }
     return raw;
+  }
+
+  /**
+   * RC610：当前是否有合法的调试强制档（easy/normal/hard），否则空串。
+   * 只读。供界面判断"实际生效档位是否覆盖了玩家原选择"，避免日志/游戏走of而页头胶囊仍读rawOf。
+   */
+  static forced(): string {
+    const f: string = AppStorage.get<string>('forcedDiff') ?? '';
+    return (f === 'easy' || f === 'normal' || f === 'hard') ? f : '';
   }
 
   /** 当前游戏的档（已映射过） */
