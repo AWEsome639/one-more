@@ -338,7 +338,8 @@ LanRace.noteDone();
   /**
    * RC603：只读评估已选候选（快照并恢复h/v/owner），不重选、不改AI。
    * 非随机档：补到格g>0 → score=g×100，且不扣送礼；g=0 → 对手下一手最多可补gift格，
-   * score=−gift×factor（普通30/困难60）。简单随机档不计算评分，返回invalid保留原坐标提示。
+   * score=−gift×factor（普通30/困难60）。RC607：简单档本来就从所有合法边均匀随机，
+   * 不计算评分；对其合法未画边返回kind=random及四个0占位，供透明说明“随机非最优”，绝不伪造启发式分数。
    */
   private analyzeDotsHint(side: number, pick: number[]): DotsHintFacts {
     const none: DotsHintFacts = {
@@ -346,12 +347,20 @@ LanRace.noteDone();
       gained: 0, gift: 0, factor: 0, score: 0
     };
     const diff: number = GameDiff.of('dots_boxes');
-    if (diff === 0 || (side !== 1 && side !== 2) || pick.length < 3) { return none; }
+    if ((side !== 1 && side !== 2) || pick.length < 3) { return none; }
     const isH: boolean = pick[0] === 1;
     const r: number = pick[1];
     const c: number = pick[2];
     if ((isH && (r < 0 || r >= DOT || c < 0 || c >= BOX))
       || (!isH && (r < 0 || r >= BOX || c < 0 || c >= DOT))) { return none; }
+    if (diff === 0) {
+      const marked: boolean = isH ? this.h[r * BOX + c] : this.v[r * DOT + c];
+      if (marked) { return none; }
+      return {
+        valid: true, kind: 'random', isH: isH, row: r, col: c,
+        gained: 0, gift: 0, factor: 0, score: 0
+      };
+    }
     const snapH: boolean[] = this.h.slice();
     const snapV: boolean[] = this.v.slice();
     const snapO: number[] = this.owner.slice();
@@ -371,9 +380,12 @@ LanRace.noteDone();
     };
   }
 
-  /** RC603：把实际候选得分与局限说清；简单随机档或不合法返回空。成本式复用{0}{1}，局部全量替换。 */
+  /** RC603：把实际候选得分与局限说清；不合法返回空。RC607：简单档只说明随机非最优。成本式局部全量替换。 */
   private whyDotsHint(a: DotsHintFacts): string {
     if (!a.valid) { return ''; }
+    if (a.kind === 'random') {
+      return TG('思路：简单档从所有合法边中随机挑一条，不计算补格得分或送礼扣分；这条只是随机结果，不是最优推荐。');
+    }
     if (a.kind === 'gain') {
       return TG2('思路：这一画能补到 {0} 格，每格按 ×100 计分；补到后你继续走，所以这个候选得 {1} 分，不扣送礼分。',
         String(a.gained), String(a.score));
@@ -408,13 +420,17 @@ LanRace.noteDone();
   }
 
   /**
-   * RC603 可复算自测：非随机档直接调用实际bestMove/analyzeDotsHint/whyDotsHint。
+   * RC603→RC607 可复算自测：直接调用实际bestMove/analyzeDotsHint/whyDotsHint。
    * t1 三角已画、待补右下边→gain:g1 score100；t2空盘→safe:gift0 score0；
    * t3合成gift事实gift1 factor60 score-60→成本式三个占位全填、含负分与局限；
-   * t4已画边/非法坐标→invalid不编理由。全程快照恢复h/v/owner，不写msg/tick/分数。
+   * t4已画边/非法坐标→invalid不编理由。t5临时forcedDiff easy：实际随机选合法未画边→kind=random、
+   * 不伪造分数且理由明说随机；随后恢复难度设置。全程快照恢复h/v/owner，不写msg/tick/分数。
    */
   private runDotsAdviceTest(): void {
     const started: number = Date.now();
+    // RC607修复：评分夹具与当前启动难度解耦，统一在临时normal档验证t1/t2；t5再切easy，末尾恢复。
+    const keepForcedDiff: string = AppStorage.get<string>('forcedDiff') ?? '';
+    AppStorage.setOrCreate<string>('forcedDiff', 'normal');
     const savedH: boolean[] = this.h.slice();
     const savedV: boolean[] = this.v.slice();
     const savedO: number[] = this.owner.slice();
@@ -456,12 +472,21 @@ LanRace.noteDone();
     const badA: DotsHintFacts = this.analyzeDotsHint(1, [1, -1, 0]);
     const whyBad: string = this.whyDotsHint(badA);
     t4 = !badA.valid && badA.kind === 'none' && whyBad === '' && this.analyzeDotsHint(1, [1, 0, 99]).valid === false;
+    let t5: boolean = false;
+    AppStorage.setOrCreate<string>('forcedDiff', 'easy');
+    const pr: number[] = this.bestMove(1);
+    const ar: DotsHintFacts = this.analyzeDotsHint(1, pr);
+    const yr: string = this.whyDotsHint(ar);
+    t5 = pr[0] >= 0 && ar.valid && ar.kind === 'random' && ar.isH === (pr[0] === 1) && ar.row === pr[1] && ar.col === pr[2]
+      && ar.gained === 0 && ar.gift === 0 && ar.factor === 0 && ar.score === 0
+      && yr.length > 0 && yr.indexOf('{') < 0;
+    AppStorage.setOrCreate<string>('forcedDiff', keepForcedDiff);
     this.h = savedH.slice(); this.v = savedV.slice(); this.owner = savedO.slice();
-    const ok: boolean = t1 && t2 && t3 && t4;
+    const ok: boolean = t1 && t2 && t3 && t4 && t5;
     console.info('DOTSHINTTEST self=' + (ok ? 'PASS' : 'FAIL')
-      + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4)
+      + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4) + ' t5=' + String(t5)
       + ' ms=' + String(Date.now() - started)
-      + ' refs=gain:edgeH2,1,g1,factor' + String(diff >= 2 ? 60 : 30) + ',score100|safe:empty,gift0,score0|costFormula:gift1,factor60,score-60,rendered=true|invalid:none');
+      + ' refs=gain:edgeH2,1,g1,factor' + String(diff >= 2 ? 60 : 30) + ',score100|safe:empty,gift0,score0|costFormula:gift1,factor60,score-60,rendered=true|invalid:none|random:easy,legalEdge,kind=random,noFakeScore,reasonShown=true');
   }
 
   private applyRemote(d: string): void {
