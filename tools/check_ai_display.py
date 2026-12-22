@@ -67,6 +67,8 @@ NEED = [
     ('GGoofspiel.ets', 'msg', '思路：'),
     # RC596：Farkle 在原 msg 显示原门槛建议+下一掷精确爆点风险参考。
     ('GFarkle.ets', 'msg', '风险参考：'),
+    # RC597：CrazyEights 在原 msg 显示原走牌建议+真实最多花色张数理由。
+    ('GCrazyEights.ets', 'msg', '思路：'),
 ]
 
 FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy|status|hintText)\b')

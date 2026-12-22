@@ -68,6 +68,8 @@ NEED = [
     ('GGoofspiel.ets', 'whyGoof', 'GOOFWHYTEST'),
     # RC596：Farkle固定门槛建议附精确爆点概率风险参考，纯表与分支自测。
     ('GFarkle.ets', 'whyFarkle', 'FARKLEWHYTEST'),
+    # RC597：CrazyEights建议解释最多非8花色张数、保留/指定花色与万能8策略。
+    ('GCrazyEights.ets', 'whyEights', 'EIGHTSWHYTEST'),
 ]
 
 

@@ -14,7 +14,7 @@
 import { FontSize, Space, Radius, Palette, Theme } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
-import { TG } from '../core/GameI18n';
+import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
@@ -60,7 +60,10 @@ export struct GCrazyEights {
     this.reset();
     this.startedAt = Date.now();
     // 联机不跑本地自测：自测里的对局动作/洗牌会走 LAN 分支或扰动 LCG（RC413 Old Maid LAN 抓出）
-    if (!LanMatch.isActive()) { setTimeout(() => { this.runSelfTest(); }, 80); }
+    if (!LanMatch.isActive()) {
+      this.runWhyTest();
+      setTimeout(() => { this.runSelfTest(); }, 80);
+    }
   }
 
   onRestart(): void { this.cancelAi(); this.reset(); this.startedAt = Date.now(); }
@@ -453,6 +456,44 @@ export struct GCrazyEights {
     this.onFinish(res);
   }
 
+  /**
+   * RC597：解释原hint推荐，不重新选牌、不改AI。返回0无理由/非法，1延续最多花色且能接，
+   * 2最多花色当前接不上而保留它先出别的可接非8，3只有万能8能接且手中有非8花色可指定。
+   * 原suitCount不含8；bestSuit按♠♥♦♣顺序扫、严格>，全0并列保留♠。
+   */
+  private eightsReasonKind(hand: number[], pick: number, playable: number[]): number {
+    if (pick < 0 || playable.indexOf(pick) < 0) { return 0; }
+    if (this.isEight(pick)) {
+      let hasNon8Playable: boolean = false;
+      for (let i = 0; i < playable.length; i++) {
+        if (!this.isEight(playable[i])) { hasNon8Playable = true; }
+      }
+      if (hasNon8Playable) { return 0; }       // 原hint能出非8就不浪费万能8
+      const wildBest: number = this.bestSuit(hand);
+      return this.suitCount(hand, wildBest) > 0 ? 3 : 0; // 只有8时无真实非8张数，不编0张依据
+    }
+    const want: number = this.bestSuit(hand);
+    return this.suitOf(pick) === want ? 1 : 2;
+  }
+
+  /** RC597：把原建议真实依据（最多非8花色及张数）用全18语模板讲清；无依据返回空。 */
+  private whyEights(hand: number[], pick: number, playable: number[]): string {
+    const kind: number = this.eightsReasonKind(hand, pick, playable);
+    if (kind === 0) { return ''; }
+    const want: number = this.bestSuit(hand);
+    const count: number = this.suitCount(hand, want);
+    if (kind === 3) {
+      return TG2('思路：只有万能8能接；打出后可指定你手里 {0} 最多（{1} 张，不含8）作为要跟的花色。',
+        SUIT_CH[want], count);
+    }
+    if (kind === 2) {
+      return TG2('思路：你手里 {0} 最多（{1} 张，不含8），但眼前这个花色接不上；先出能接的牌，留住最多的花色。',
+        SUIT_CH[want], count);
+    }
+    return TG2('思路：先出能接的非8牌，把万能8留作后手；你手里 {0} 最多（{1} 张，不含8），优先延续这个花色。',
+      SUIT_CH[want], count);
+  }
+
   private hint(): void {
     if (!this.isMyTurn() || this.choosing) { return; }
     const p: number[] = this.playableCards(this.handP);
@@ -472,7 +513,48 @@ export struct GCrazyEights {
       }
     }
     this.msg = TG('建议：出') + ' ' + this.label(pick) + (this.isEight(pick) ? TG('（记得选手里最多的花色）') : '');
+    const kind: number = this.eightsReasonKind(this.handP, pick, p);
+    const why: string = this.whyEights(this.handP, pick, p);
+    if (why.length > 0) {
+      this.msg = this.msg + '\n' + why;
+    }
     this.tickN++;
+    const want: number = this.bestSuit(this.handP);
+    const kindName: string = kind === 3 ? 'wild_only' : (kind === 2 ? 'hold_best' : (kind === 1 ? 'keep_best' : 'none'));
+    console.info('EIGHTS_WHY self=ADVICE pick=' + this.label(pick) + ' wild=' + String(this.isEight(pick))
+      + ' kind=' + kindName + ' bestSuit=' + SUIT_CH[want] + ' bestCount=' + String(this.suitCount(this.handP, want))
+      + ' playable=' + String(p.length) + ' whyShown=' + String(why.length > 0));
+  }
+
+  /**
+   * RC597 可复算自测：固定手牌/可接牌/推荐，只调用计数、花色、理由函数；
+   * 不调用hint、不改msg/tick/牌局/RNG/联机。覆盖三正型、8不计入、平局与无依据边界。
+   */
+  private runWhyTest(): void {
+    const started: number = Date.now();
+    const keepHand: number[] = [0, 13, 14, 15, 29, 51]; // ♠A ♥A ♥2 ♥3 ♦4 ♣K → ♥最多3，不含8
+    const k1: number = this.eightsReasonKind(keepHand, 13, [13, 14]);
+    const w1: string = this.whyEights(keepHand, 13, [13, 14]);
+    const t1: boolean = k1 === 1 && w1.indexOf('♥') >= 0 && w1.indexOf('3') >= 0;
+    const k2: number = this.eightsReasonKind(keepHand, 0, [0, 29]);
+    const w2: string = this.whyEights(keepHand, 0, [0, 29]);
+    const t2: boolean = k2 === 2 && w2.indexOf('♥') >= 0 && w2.indexOf('3') >= 0 && this.suitOf(0) !== this.bestSuit(keepHand);
+    const wildHand: number[] = [1, 26, 20, 46]; // ♠2 ♦A ♥8 ♣8：非8花色♠1/♦1并列，原顺序取♠
+    const k3: number = this.eightsReasonKind(wildHand, 20, [20, 46]);
+    const w3: string = this.whyEights(wildHand, 20, [20, 46]);
+    const t3: boolean = k3 === 3 && w3.indexOf('♠') >= 0 && w3.indexOf('1') >= 0;
+    const only8: number[] = [20, 33, 46];
+    const t4: boolean = this.eightsReasonKind(only8, 20, [20, 33, 46]) === 0 && this.whyEights(only8, 20, [20, 33, 46]) === ''
+      && this.eightsReasonKind(keepHand, 20, [13, 20]) === 0 && this.eightsReasonKind(keepHand, 29, [13, 14]) === 0
+      && this.whyEights(keepHand, -1, [13, 14]) === '';
+    const with8: number[] = [7, 0, 1, 13, 14, 15]; // ♠8 ♠A ♠2 ♥A ♥2 ♥3：♠非8仅2张、♥3张；8不计
+    const t5: boolean = this.suitCount(with8, 0) === 2 && this.bestSuit(with8) === 1
+      && this.eightsReasonKind(with8, 13, [13]) === 1 && this.whyEights(with8, 13, [13]).indexOf('♥') >= 0;
+    const ok: boolean = t1 && t2 && t3 && t4 && t5;
+    console.info('EIGHTSWHYTEST self=' + (ok ? 'PASS' : 'FAIL')
+      + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4) + ' t5=' + String(t5)
+      + ' ms=' + String(Date.now() - started)
+      + ' refs=keep:♥3:kind1|hold:♥3:kind2|wild:♠1:kind3|only8:no_fake_reason|wild8_excluded:♥3:kind1');
   }
 
   // ───────── 自测 ─────────
@@ -587,7 +669,8 @@ export struct GCrazyEights {
       }
       .width('100%')
 
-      Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(2)
+  // RC597：原建议文案/控件不变，仅允许附加的花色计数理由完整显示（2→5行），三语实拍核验。
+  Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(5)
         .textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
 
       Row({ space: Space.sm }) {
