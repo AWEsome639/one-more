@@ -39,6 +39,7 @@
  *   · RC578 在同一宿主 OneLine 扩既有全局原创全龄轻松互联网职场梗风 buzz（共享名「互联网黑话·对齐颗粒度」，standard/diner/cyber/tide/maid/jianghu/buzz七选一）：纯虚构全龄玩梗新题「互联网黑话·闭环一笔」把Euler一笔说成拉通链路、对齐颗粒度、沉淀闭环；全18语自带、复用原创sbagh_buzz.png；纯展示不改玩法/判定/日志。
  *   · RC576 在同一宿主 OneLine 继续扩既有全局原创风格 jianghu（共享名「古风江湖」，standard/diner/cyber/tide/maid/jianghu六选一）：专属新题「古风江湖·一笔游丝」朱砂起点、未走石青墨线点亮描金、灯金当前/青玉环；全18语自带、复用原创sbagh_jianghu.png；纯展示不改玩法/判定/日志。
  *   · RC575 在第四宿主 OneLine 一笔画扩展既有全局原创风格 maid（「猫娘女仆·茶歇对弈」，standard/diner/cyber/tide/maid五选一）：专属新题「猫娘女仆·绒线一笔」从亮起青柠绒球起笔，一笔绕完全部软绒花边；全18语自带、复用原创sbagh_maid.png；仍纯展示层，不改Euler生成、相邻未用边判定、撤销、通关、计分、日志。
+ *   · RC585 在同一宿主 GBeatTrack 扩既有全局原创虚构戏仿 bulletin（共享名「滚木政府·红头通报」，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense/brat/bulletin十一选一）：新题「整活通报·四拍到齐」旧稿纸米黄/朱红抬头、四色档案印泥、r4纸片与r8板、正体tracking1.0；全18语自带每语明确纯属戏仿/虚构声明，不冒充真实机关公文；复用原创sbagh_bulletin.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
  *   · RC584 在同一宿主 GBeatTrack 扩既有全局原创PG-13成年轻松斗嘴风 brat（共享名「雌小鬼·杂鱼挑逗（成年版）」，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense/brat十选一）：节奏技能傲娇嘴硬新题「雌小鬼·杂鱼节拍」黑樱桃苏打夜/草莓牛奶纸与四色霓虹糖果轨，r14弹润、斜体标签、规范规则与日志；无性化下流或真人辱骂；全18语自带、复用原创sbagh_brat.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
  *   · RC580 在同一宿主 GBeatTrack 扩既有全局原创全龄无厘头风格 nonsense（共享名「废话文学」，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense九选一）：轻松自嘲同义反复新题「废话文学·四拍如约而至」靛蓝稿纸与低饱和粉彩四轨；规则正文保持规范清晰；全18语自带、复用原创sbagh_nonsense.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
  *   · RC579 在同一宿主 GBeatTrack 扩既有全局原创全龄风格 maid（共享名「猫娘女仆·茶歇对弈」，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid八选一）：节奏专属新题「猫娘女仆·四拍茶铃」粉奶霜莓果可可午茶会，四色糖露落向香草奶油判线，轻敲草莓/抹茶/弹珠汽水/薰衣草奶铃杯接甜拍，三枚猫爪糖守场；全18语自带、复用原创sbagh_maid.png；纯展示层不改谱面/判定/计分/生命/BEAT日志。
@@ -67,7 +68,7 @@ export class GameStyle {
       return ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz', 'nonsense', 'jungle', 'chibi'];
     }
     if (gameId === 'beat_track') {
-      return ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat'];
+      return ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin'];
     }
     return ['standard'];
   }

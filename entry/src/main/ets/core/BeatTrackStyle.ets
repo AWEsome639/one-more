@@ -154,6 +154,22 @@ const BRAT: Record<string, string> = {
   "desc": "原创PG-13轻松斗嘴节奏手记：一位成年、虚构、只爱逞强的小恶魔陪练，把四色糖果音符当作挑战书；她嘴上嫌你慢，手却把每一拍摆得清清楚楚。黑樱桃苏打夜、草莓牛奶纸、树莓玫瑰与霓虹糖果四轨；俏皮利落，只玩节拍斗嘴，不含露骨、性化或低俗内容，适合全年龄向轻松娱乐。",
 };
 
+// RC585: 整活通报·四拍到齐（bulletin，既有全局原创虚构戏仿油印通报风）扩至GBeatTrack第十一选项；明确「纯属整活·虚构公告」，不复刻真实机关公文；旧稿纸米黄/朱墨、四色档案印泥；全18语自带戏仿/虚构声明（授权DeepSeek草稿，拾海控长与合规审校）；复用原创sbagh_bulletin.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
+const BULLETIN: Record<string, string> = {
+  "title": "整活通报·四拍到齐",
+  "tagline": "【纯属整活·虚构公告】四拍到线表扬通报",
+  "score_text": "表扬分 {0}",
+  "lives_text": "印章 {0}",
+  "msg_ready": "【整活】通报稿已备，请就位！",
+  "msg_go": "四色情况陆续上报，请及时盖章！",
+  "msg_perfect": "情况属实，予以表扬 · {0} 连拍",
+  "msg_good": "基本达标，准予备案 · {0} 连拍",
+  "msg_win": "四拍到齐，通报表扬！剩余印章转嘉奖～",
+  "msg_lose": "本次整活通报到此为止，整理好再来～",
+  "rule": "四色音符落到判音线时，轻点同色按键盖章接住它；漏接会少一枚印章，三枚用完就结束本轮；接完全部音符即通关。",
+  "desc": "原创虚构戏仿整活，纯属娱乐，不冒充任何真实机关、公文、人物或事件。用旧式油印小报的俏皮口吻播报四轨节奏进度：四色音符像四份按时送达的小报告，敲对按键就是盖上一枚认可章；朱红抬头、米黄稿纸、蓝黑油墨与四色档案印泥。所有“通报、表扬、盖章”均为游戏内的虚构玩梗，无真实机构或公文效力；规则与判定保持标准。",
+};
+
 export class BeatTrackStyle {
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
@@ -164,7 +180,8 @@ export class BeatTrackStyle {
   static readonly MAID: string = 'maid';
   static readonly NONSENSE: string = 'nonsense';
   static readonly BRAT: string = 'brat';
-  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat'];
+  static readonly BULLETIN: string = 'bulletin';
+  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin'];
 
   /** 风格包文案表入口：非标准tide返回TIDE；standard保持原版。 */
   static table(pack: string): Record<string, string> {
@@ -177,6 +194,7 @@ export class BeatTrackStyle {
     if (pack === 'maid') { return MAID; }
     if (pack === 'nonsense') { return NONSENSE; }
     if (pack === 'brat') { return BRAT; }
+    if (pack === 'bulletin') { return BULLETIN; }
     return {};
   }
 
@@ -218,6 +236,10 @@ export class BeatTrackStyle {
       const b: string = BRAT[field];
       if (b !== undefined && b.length > 0) { return TG(b); }
     }
+    if (pack === 'bulletin') {
+      const b: string = BULLETIN[field];
+      if (b !== undefined && b.length > 0) { return TG(b); }
+    }
     return '';
   }
 
@@ -232,6 +254,7 @@ export class BeatTrackStyle {
     if (pack === 'maid') { return TG(MAID['desc']); }
     if (pack === 'nonsense') { return TG(NONSENSE['desc']); }
     if (pack === 'brat') { return TG(BRAT['desc']); }
+    if (pack === 'bulletin') { return TG(BULLETIN['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
