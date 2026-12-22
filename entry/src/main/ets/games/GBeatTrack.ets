@@ -1,4 +1,5 @@
 /**
+ * RC580: GBeatTrack新增第八非标包 nonsense「废话文学·四拍如约而至」；standard+tide+diner+chuuni+cyber+jungle+jianghu+maid+nonsense九选一；靛蓝稿纸粉彩四轨纯展示，不改谱面/判定/计分/生命/BEAT日志。
  * RC579: GBeatTrack新增第七非标包 maid「猫娘女仆·四拍茶铃」；standard+tide+diner+chuuni+cyber+jungle+jianghu+maid八选一；粉彩全龄午茶，纯展示不改谱面/判定/计分/生命/BEAT日志。
  * RC577: GBeatTrack新增第六非标包 jianghu「古风江湖·四音落墨」；standard+tide+diner+chuuni+cyber+jungle+jianghu七选一；纯展示不改谱面/判定/计分/生命/BEAT日志。
  * RC574: GBeatTrack新增第五非标包 jungle「雨林手记·四叶雨鼓」；standard+tide+diner+chuuni+cyber+jungle六选一，纯展示不改谱面/判定/计分/生命/BEAT日志。
@@ -113,16 +114,23 @@ export struct GBeatTrack {
   private isJungle(): boolean { return this.pack() === 'jungle'; }
   private isJianghu(): boolean { return this.pack() === 'jianghu'; }
   private isMaid(): boolean { return this.pack() === 'maid'; }
-  private isAlt(): boolean { return this.isTide() || this.isDiner() || this.isChuuni() || this.isCyber() || this.isJungle() || this.isJianghu() || this.isMaid(); }
+  private isNonsense(): boolean { return this.pack() === 'nonsense'; }
+  private isAlt(): boolean { return this.isTide() || this.isDiner() || this.isChuuni() || this.isCyber() || this.isJungle() || this.isJianghu() || this.isMaid() || this.isNonsense(); }
   private cardsDark(): boolean { return Skin.isDarkBg(Skin.surfaceBg(this.theme.surface)); }
   private skSurface(): string { return Skin.surfaceBg(this.theme.surface); }
-  private skInk(): string { if (this.isMaid()) { return this.cardsDark() ? '#FFF1F5' : '#3B1D2A'; } if (this.isJianghu()) { return this.cardsDark() ? '#F8ECD3' : '#2B2118'; } if (this.isJungle()) { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.isCyber()) { return this.cardsDark() ? '#E0F7FA' : '#083344'; } if (this.isChuuni()) { return this.cardsDark() ? '#FFF1F2' : '#4C0519'; } if (this.isDiner()) { return this.cardsDark() ? '#FFF3D0' : '#2B1B12'; } return this.isTide() ? (this.cardsDark() ? '#F8FBEA' : '#1C2B1E') : this.theme.ink; }
-  private skSoft(): string { if (this.isMaid()) { return this.cardsDark() ? '#FBCFE0' : '#7A4A5E'; } if (this.isJianghu()) { return this.cardsDark() ? '#D7C5A3' : '#5F4B36'; } if (this.isJungle()) { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.isCyber()) { return this.cardsDark() ? '#A5F3FC' : '#155E75'; } if (this.isChuuni()) { return this.cardsDark() ? '#FECDD3' : '#881337'; } if (this.isDiner()) { return this.cardsDark() ? '#E8D5B5' : '#6B4F3A'; } return this.isTide() ? (this.cardsDark() ? '#D9E9D0' : '#3F5647') : this.theme.inkSoft; }
-  private skPanel(): string { if (this.isMaid()) { return this.cardsDark() ? '#33212B' : '#FFE4EC'; } if (this.isJianghu()) { return this.cardsDark() ? '#26231F' : '#EFE0C2'; } if (this.isJungle()) { return this.cardsDark() ? '#13271F' : '#F8F3D4'; } if (this.isCyber()) { return this.cardsDark() ? '#06263D' : '#D5F3F8'; } if (this.isChuuni()) { return this.cardsDark() ? '#2A0B1C' : '#FFE4E6'; } if (this.isDiner()) { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; } if (this.isTide()) { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } return Skin.altBg(this.theme.surfaceAlt); }
-  private styAccent(): string { if (this.isMaid()) { return this.cardsDark() ? '#A3E635' : '#3F6212'; } if (this.isJianghu()) { return this.cardsDark() ? '#FCD34D' : '#92400E'; } if (this.isJungle()) { return this.cardsDark() ? '#D9E86B' : '#176B4D'; } if (this.isCyber()) { return this.cardsDark() ? '#38BDF8' : '#0369A1'; } if (this.isChuuni()) { return this.cardsDark() ? '#FCA5A5' : '#B91C1C'; } if (this.isDiner()) { return this.cardsDark() ? '#FFD166' : '#8A4B2A'; } if (this.isTide()) { return this.cardsDark() ? '#FFD27A' : '#0B5F73'; } return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
-  private onAccent(): string { if (this.isMaid()) { return this.cardsDark() ? '#1A2E05' : '#FFFFFF'; } if (this.isJianghu()) { return this.cardsDark() ? '#3B2405' : '#FFFFFF'; } if (this.isJungle()) { return this.cardsDark() ? '#142B1E' : '#FFFFFF'; } if (this.isCyber()) { return this.cardsDark() ? '#04202D' : '#FFFFFF'; } if (this.isChuuni()) { return this.cardsDark() ? '#3B0A0A' : '#FFFFFF'; } if (this.isDiner()) { return this.cardsDark() ? '#2B1B12' : '#FFFFFF'; } return this.isTide() ? (this.cardsDark() ? '#10242C' : '#FFFFFF') : '#FFFFFF'; }
-  private tideBg(): string { if (this.isMaid()) { return this.cardsDark() ? '#20161D' : '#FFF1F5'; } if (this.isJianghu()) { return this.cardsDark() ? '#17171A' : '#F8F0DE'; } if (this.isJungle()) { return this.cardsDark() ? '#10271C' : '#FBF6DC'; } if (this.isCyber()) { return this.cardsDark() ? '#031723' : '#EAF9FC'; } if (this.isChuuni()) { return this.cardsDark() ? '#190A2B' : '#FFF1F2'; } if (this.isDiner()) { return this.cardsDark() ? '#1A110D' : '#FFF9EC'; } return this.cardsDark() ? '#071A24' : '#F3FBF9'; }
+  private skInk(): string { if (this.isNonsense()) { return this.cardsDark() ? '#F1EEFF' : '#24233A'; } if (this.isMaid()) { return this.cardsDark() ? '#FFF1F5' : '#3B1D2A'; } if (this.isJianghu()) { return this.cardsDark() ? '#F8ECD3' : '#2B2118'; } if (this.isJungle()) { return this.cardsDark() ? '#F8FBEA' : '#1C2B1E'; } if (this.isCyber()) { return this.cardsDark() ? '#E0F7FA' : '#083344'; } if (this.isChuuni()) { return this.cardsDark() ? '#FFF1F2' : '#4C0519'; } if (this.isDiner()) { return this.cardsDark() ? '#FFF3D0' : '#2B1B12'; } return this.isTide() ? (this.cardsDark() ? '#F8FBEA' : '#1C2B1E') : this.theme.ink; }
+  private skSoft(): string { if (this.isNonsense()) { return this.cardsDark() ? '#CFC8F2' : '#5D5A7D'; } if (this.isMaid()) { return this.cardsDark() ? '#FBCFE0' : '#7A4A5E'; } if (this.isJianghu()) { return this.cardsDark() ? '#D7C5A3' : '#5F4B36'; } if (this.isJungle()) { return this.cardsDark() ? '#D9E9D0' : '#3F5647'; } if (this.isCyber()) { return this.cardsDark() ? '#A5F3FC' : '#155E75'; } if (this.isChuuni()) { return this.cardsDark() ? '#FECDD3' : '#881337'; } if (this.isDiner()) { return this.cardsDark() ? '#E8D5B5' : '#6B4F3A'; } return this.isTide() ? (this.cardsDark() ? '#D9E9D0' : '#3F5647') : this.theme.inkSoft; }
+  private skPanel(): string { if (this.isNonsense()) { return this.cardsDark() ? '#232544' : '#E8E7F5'; } if (this.isMaid()) { return this.cardsDark() ? '#33212B' : '#FFE4EC'; } if (this.isJianghu()) { return this.cardsDark() ? '#26231F' : '#EFE0C2'; } if (this.isJungle()) { return this.cardsDark() ? '#13271F' : '#F8F3D4'; } if (this.isCyber()) { return this.cardsDark() ? '#06263D' : '#D5F3F8'; } if (this.isChuuni()) { return this.cardsDark() ? '#2A0B1C' : '#FFE4E6'; } if (this.isDiner()) { return this.cardsDark() ? '#2A1C16' : '#FFF3D0'; } if (this.isTide()) { return this.cardsDark() ? '#0D2530' : '#E4F5F2'; } return Skin.altBg(this.theme.surfaceAlt); }
+  private styAccent(): string { if (this.isNonsense()) { return this.cardsDark() ? '#C7D2FE' : '#3730A3'; } if (this.isMaid()) { return this.cardsDark() ? '#A3E635' : '#3F6212'; } if (this.isJianghu()) { return this.cardsDark() ? '#FCD34D' : '#92400E'; } if (this.isJungle()) { return this.cardsDark() ? '#D9E86B' : '#176B4D'; } if (this.isCyber()) { return this.cardsDark() ? '#38BDF8' : '#0369A1'; } if (this.isChuuni()) { return this.cardsDark() ? '#FCA5A5' : '#B91C1C'; } if (this.isDiner()) { return this.cardsDark() ? '#FFD166' : '#8A4B2A'; } if (this.isTide()) { return this.cardsDark() ? '#FFD27A' : '#0B5F73'; } return this.cardsDark() ? '#C4B5FD' : '#6D28D9'; }
+  private onAccent(): string { if (this.isNonsense()) { return this.cardsDark() ? '#1E1B4B' : '#FFFFFF'; } if (this.isMaid()) { return this.cardsDark() ? '#1A2E05' : '#FFFFFF'; } if (this.isJianghu()) { return this.cardsDark() ? '#3B2405' : '#FFFFFF'; } if (this.isJungle()) { return this.cardsDark() ? '#142B1E' : '#FFFFFF'; } if (this.isCyber()) { return this.cardsDark() ? '#04202D' : '#FFFFFF'; } if (this.isChuuni()) { return this.cardsDark() ? '#3B0A0A' : '#FFFFFF'; } if (this.isDiner()) { return this.cardsDark() ? '#2B1B12' : '#FFFFFF'; } return this.isTide() ? (this.cardsDark() ? '#10242C' : '#FFFFFF') : '#FFFFFF'; }
+  private tideBg(): string { if (this.isNonsense()) { return this.cardsDark() ? '#17182A' : '#F4F3FA'; } if (this.isMaid()) { return this.cardsDark() ? '#20161D' : '#FFF1F5'; } if (this.isJianghu()) { return this.cardsDark() ? '#17171A' : '#F8F0DE'; } if (this.isJungle()) { return this.cardsDark() ? '#10271C' : '#FBF6DC'; } if (this.isCyber()) { return this.cardsDark() ? '#031723' : '#EAF9FC'; } if (this.isChuuni()) { return this.cardsDark() ? '#190A2B' : '#FFF1F2'; } if (this.isDiner()) { return this.cardsDark() ? '#1A110D' : '#FFF9EC'; } return this.cardsDark() ? '#071A24' : '#F3FBF9'; }
   private laneColor(k: number): string {
+    if (this.isNonsense()) {
+      if (k === 0) { return '#FF9D8A'; }
+      if (k === 1) { return '#FFE08A'; }
+      if (k === 2) { return '#8FE3C0'; }
+      return '#A5B4FC';
+    }
     if (this.isMaid()) {
       if (k === 0) { return '#FF9EB5'; }
       if (k === 1) { return '#A3E635'; }
@@ -167,7 +175,7 @@ export struct GBeatTrack {
     }
     return LANE_COLORS[k];
   }
-  private laneInk(k: number): string { if (this.isMaid()) { return '#20161D'; } if (this.isJianghu()) { return '#15181A'; } if (this.isJungle()) { return '#142B1E'; } if (this.isCyber()) { return '#061826'; } if (this.isChuuni()) { return '#1B0A2A'; } if (this.isDiner()) { return '#2B1B12'; } return this.isTide() ? '#071A24' : '#FFFFFF'; }
+  private laneInk(k: number): string { if (this.isNonsense()) { return '#17182A'; } if (this.isMaid()) { return '#20161D'; } if (this.isJianghu()) { return '#15181A'; } if (this.isJungle()) { return '#142B1E'; } if (this.isCyber()) { return '#061826'; } if (this.isChuuni()) { return '#1B0A2A'; } if (this.isDiner()) { return '#2B1B12'; } return this.isTide() ? '#071A24' : '#FFFFFF'; }
   private msgFor(kind: string, arg: number): string {
     if (this.isAlt()) {
       let key: string = 'msg_ready';
@@ -401,11 +409,13 @@ export struct GBeatTrack {
     const w: number = this.canvasW;
     const h: number = this.canvasH;
     this.ctx.clearRect(0, 0, w, h);
-    this.ctx.fillStyle = this.isMaid() ? '#160E17' : (this.isJianghu() ? '#15181A' : (this.isJungle() ? '#0A1B13' : (this.isCyber() ? '#020F1B' : (this.isChuuni() ? '#0D0628' : (this.isDiner() ? '#21140F' : (this.isTide() ? '#071A24' : Skin.def().boardDark))))));
+    this.ctx.fillStyle = this.isNonsense() ? '#1D1E33' : (this.isMaid() ? '#160E17' : (this.isJianghu() ? '#15181A' : (this.isJungle() ? '#0A1B13' : (this.isCyber() ? '#020F1B' : (this.isChuuni() ? '#0D0628' : (this.isDiner() ? '#21140F' : (this.isTide() ? '#071A24' : Skin.def().boardDark)))))));
     this.ctx.fillRect(0, 0, w, h);
     // 轨道底
     for (let k = 0; k < LANES; k++) {
-      if (this.isMaid()) {
+      if (this.isNonsense()) {
+        this.ctx.fillStyle = (k % 2 === 0) ? '#252845' : '#2E3154';
+      } else if (this.isMaid()) {
         this.ctx.fillStyle = (k % 2 === 0) ? '#241723' : '#2D1C2A';
       } else if (this.isJianghu()) {
         this.ctx.fillStyle = (k % 2 === 0) ? '#1C2526' : '#243031';
@@ -425,7 +435,7 @@ export struct GBeatTrack {
       this.ctx.fillRect(k * this.laneW + 2, 0, this.laneW - 4, h);
     }
     // 判定线
-    this.ctx.fillStyle = this.isMaid() ? '#FFFDF2' : (this.isJianghu() ? '#FFE9A8' : (this.isJungle() ? '#FFE066' : (this.isCyber() ? '#22D3EE' : (this.isChuuni() ? '#FFE066' : (this.isDiner() ? '#FFD166' : (this.isTide() ? '#FFD27A' : '#FFFFFF'))))));
+    this.ctx.fillStyle = this.isNonsense() ? '#F8F5E6' : (this.isMaid() ? '#FFFDF2' : (this.isJianghu() ? '#FFE9A8' : (this.isJungle() ? '#FFE066' : (this.isCyber() ? '#22D3EE' : (this.isChuuni() ? '#FFE066' : (this.isDiner() ? '#FFD166' : (this.isTide() ? '#FFD27A' : '#FFFFFF')))))));
     this.ctx.fillRect(0, this.hitY - 3, w, 6);
     const now: number = this.started ? (Date.now() - this.playStart) : 0;
     for (let i = 0; i < this.totalNotes; i++) {
@@ -456,29 +466,31 @@ export struct GBeatTrack {
                 Image($r('app.media.sbagh_jianghu')).width(24).height(24).objectFit(ImageFit.Contain).borderRadius(6)
               } else if (this.isMaid()) {
                 Image($r('app.media.sbagh_maid')).width(24).height(24).objectFit(ImageFit.Contain).borderRadius(6)
+              } else if (this.isNonsense()) {
+                Image($r('app.media.sbagh_nonsense')).width(24).height(24).objectFit(ImageFit.Contain).borderRadius(6)
               } else {
                 Image($r('app.media.sbagh_tide')).width(24).height(24).objectFit(ImageFit.Contain).borderRadius(6)
               }
               Text(BeatTrackStyle.tpl(this.pack(), 'title')).fontSize(FontSize.md).fontWeight(FontWeight.Bold)
-                .fontStyle((this.isChuuni() || this.isCyber()) ? FontStyle.Italic : FontStyle.Normal)
-                .letterSpacing(this.isJianghu() ? 1.3 : (this.isJungle() ? 0.8 : (this.isCyber() ? 1.8 : (this.isChuuni() ? 1.1 : (this.isMaid() ? 1.0 : 0.6)))))
-                .fontColor((this.isChuuni() || this.isCyber() || this.isJianghu() || this.isMaid()) ? this.styAccent() : this.skInk()).maxLines(1)
+                .fontStyle((this.isChuuni() || this.isCyber() || this.isNonsense()) ? FontStyle.Italic : FontStyle.Normal)
+                .letterSpacing(this.isJianghu() ? 1.3 : (this.isJungle() ? 0.8 : (this.isCyber() ? 1.8 : (this.isChuuni() ? 1.1 : (this.isMaid() ? 1.0 : (this.isNonsense() ? 0.8 : 0.6))))))
+                .fontColor((this.isChuuni() || this.isCyber() || this.isJianghu() || this.isMaid() || this.isNonsense()) ? this.styAccent() : this.skInk()).maxLines(1)
             }
             .width('100%').justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
             Text(BeatTrackStyle.tpl(this.pack(), 'tagline')).fontSize(FontSize.xs)
-              .fontStyle(this.isChuuni() ? FontStyle.Italic : FontStyle.Normal)
+              .fontStyle((this.isChuuni() || this.isNonsense()) ? FontStyle.Italic : FontStyle.Normal)
               .fontWeight(this.isChuuni() ? FontWeight.Bold : FontWeight.Normal).fontColor(this.styAccent())
-              .letterSpacing(this.isCyber() ? 0.4 : (this.isJianghu() ? 0.5 : (this.isMaid() ? 0.3 : 0)))
+              .letterSpacing(this.isCyber() ? 0.4 : (this.isJianghu() ? 0.5 : (this.isMaid() ? 0.3 : (this.isNonsense() ? 0.2 : 0))))
               .textAlign(TextAlign.Center).maxLines(2).width('100%')
             Row({ space: Space.sm }) {
               Text(this.scoreLine()).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.styAccent()).maxLines(1)
               Text(this.livesLine()).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk())
                 .padding({ left: 10, right: 10, top: 3, bottom: 3 }).backgroundColor(this.skPanel())
-                .borderRadius(this.isMaid() ? 22 : (this.isJianghu() ? 4 : (this.isJungle() ? 20 : ((this.isChuuni() || this.isCyber()) ? 6 : 15)))).border({ width: this.isMaid() ? 2.0 : (this.isJianghu() ? 1.4 : (this.isJungle() ? 2.0 : (this.isCyber() ? 1.4 : 1.2))), color: this.styAccent() }).maxLines(1)
+                .borderRadius(this.isNonsense() ? 4 : (this.isMaid() ? 22 : (this.isJianghu() ? 4 : (this.isJungle() ? 20 : ((this.isChuuni() || this.isCyber()) ? 6 : 15))))).border({ width: this.isNonsense() ? 1.6 : (this.isMaid() ? 2.0 : (this.isJianghu() ? 1.4 : (this.isJungle() ? 2.0 : (this.isCyber() ? 1.4 : 1.2)))), color: this.styAccent() }).maxLines(1)
             }
             .width('100%').justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
             Text(this.msg).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk())
-              .fontStyle(this.isChuuni() ? FontStyle.Italic : FontStyle.Normal)
+              .fontStyle((this.isChuuni() || this.isNonsense()) ? FontStyle.Italic : FontStyle.Normal)
               .textAlign(TextAlign.Center).maxLines(3).width('100%')
           } else {
             Row({ space: Space.sm }) {
@@ -496,18 +508,18 @@ export struct GBeatTrack {
           }
           Canvas(this.ctx)
             .width(this.canvasW).height(this.canvasH)
-            .backgroundColor(this.isAlt() ? (this.isMaid() ? '#160E17' : (this.isJianghu() ? '#15181A' : (this.isJungle() ? '#0A1B13' : (this.isDiner() ? '#21140F' : '#071A24')))) : '#00000000')
-            .borderRadius(this.isAlt() ? (this.isMaid() ? 22 : (this.isJianghu() ? 6 : (this.isJungle() ? 20 : ((this.isChuuni() || this.isCyber()) ? 12 : 18)))) : Radius.sm)
-            .border({ width: this.isAlt() ? (this.isMaid() ? 2.0 : (this.isJianghu() ? 1.4 : (this.isJungle() ? 2.0 : (this.isCyber() ? 1.4 : (this.isChuuni() ? 1.8 : 1.5))))) : 0, color: this.styAccent() })
-            .clip(this.isJungle() || this.isJianghu() || this.isMaid())
+            .backgroundColor(this.isAlt() ? (this.isNonsense() ? '#1D1E33' : (this.isMaid() ? '#160E17' : (this.isJianghu() ? '#15181A' : (this.isJungle() ? '#0A1B13' : (this.isDiner() ? '#21140F' : '#071A24'))))) : '#00000000')
+            .borderRadius(this.isAlt() ? (this.isNonsense() ? 8 : (this.isMaid() ? 22 : (this.isJianghu() ? 6 : (this.isJungle() ? 20 : ((this.isChuuni() || this.isCyber()) ? 12 : 18))))) : Radius.sm)
+            .border({ width: this.isAlt() ? (this.isNonsense() ? 1.6 : (this.isMaid() ? 2.0 : (this.isJianghu() ? 1.4 : (this.isJungle() ? 2.0 : (this.isCyber() ? 1.4 : (this.isChuuni() ? 1.8 : 1.5)))))) : 0, color: this.styAccent() })
+            .clip(this.isJungle() || this.isJianghu() || this.isMaid() || this.isNonsense())
             .onReady(() => { this.ready = true; this.draw(); })
           Row({ space: Space.xs }) {
             ForEach([0, 1, 2, 3], (k: number) => {
               Button('●').fontSize(FontSize.lg)
                 .fontWeight(this.isAlt() ? FontWeight.Bold : FontWeight.Normal)
                 .backgroundColor(this.laneColor(k)).fontColor(this.laneInk(k))
-                .height(58).layoutWeight(1).borderRadius(this.isAlt() ? (this.isMaid() ? 22 : (this.isJianghu() ? 4 : (this.isJungle() ? 20 : (this.isChuuni() ? 10 : (this.isCyber() ? 8 : 18))))) : Radius.md)
-                .border({ width: this.isAlt() ? (this.isMaid() ? 2.0 : (this.isJianghu() ? 1.4 : (this.isJungle() ? 2.0 : 1.2))) : 0, color: this.isAlt() ? this.styAccent() : '#00000000' })
+                .height(58).layoutWeight(1).borderRadius(this.isAlt() ? (this.isNonsense() ? 4 : (this.isMaid() ? 22 : (this.isJianghu() ? 4 : (this.isJungle() ? 20 : (this.isChuuni() ? 10 : (this.isCyber() ? 8 : 18)))))) : Radius.md)
+                .border({ width: this.isAlt() ? (this.isNonsense() ? 1.6 : (this.isMaid() ? 2.0 : (this.isJianghu() ? 1.4 : (this.isJungle() ? 2.0 : 1.2)))) : 0, color: this.isAlt() ? this.styAccent() : '#00000000' })
                 .onClick(() => { this.tapLane(k); })
             }, (k: number) => String(k))
           }
@@ -523,7 +535,7 @@ export struct GBeatTrack {
           }
           .padding({ left: 10, right: 10, top: 4, bottom: 4 }).margin({ top: 2 })
           .backgroundColor(this.isAlt() ? this.skPanel() : this.theme.surfaceAlt)
-          .borderRadius(this.isAlt() ? (this.isMaid() ? 22 : (this.isJianghu() ? 4 : (this.isJungle() ? 20 : 18))) : 12)
+          .borderRadius(this.isAlt() ? (this.isNonsense() ? 4 : (this.isMaid() ? 22 : (this.isJianghu() ? 4 : (this.isJungle() ? 20 : 18)))) : 12)
           .onClick(() => { this.pickerOpen = true; })
         }
         .width('100%')
@@ -564,8 +576,10 @@ export struct GBeatTrack {
                       Image($r('app.media.sbagh_jungle')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
                     } else if (pid === 'jianghu') {
                       Image($r('app.media.sbagh_jianghu')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
-                    } else {
+                    } else if (pid === 'maid') {
                       Image($r('app.media.sbagh_maid')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
+                    } else {
+                      Image($r('app.media.sbagh_nonsense')).width(32).height(32).objectFit(ImageFit.Contain).borderRadius(8)
                     }
                     Column({ space: 2 }) {
                       Text(BeatTrackStyle.packName(pid)).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(2).width('100%')

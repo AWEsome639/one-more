@@ -122,6 +122,22 @@ const MAID: Record<string, string> = {
   "desc": "原创全龄猫娘女仆午茶会手记：莓果可可夜，四色糖露沿亮晶晶的糖丝落下，猫耳女仆轻摇四只奶铃杯，接住草莓、抹茶、弹珠汽水与薰衣草色的甜拍；粉奶霜、抹茶青柠、香草奶油与糖果柔光，软萌温暖，全年龄。",
 };
 
+// RC580: 废话文学·四拍如约而至（nonsense，既有全局原创全龄无厘头废话文学风）扩至GBeatTrack第九选项；轻松自嘲同义反复，规则正文仍清晰；冷调靛蓝稿纸/暗夜校、四色低饱和粉彩音符；全18语（授权DeepSeek草稿，拾海控长审校）；复用原创sbagh_nonsense.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
+const NONSENSE: Record<string, string> = {
+  "title": "废话文学·四拍如约而至",
+  "tagline": "每一下敲击，都是即将响起的那一下",
+  "score_text": "废话得分 {0}",
+  "lives_text": "机会 {0}",
+  "msg_ready": "音乐还没响的时候，它确实还没响…",
+  "msg_go": "音符正在落下，该敲的时候就要敲",
+  "msg_perfect": "接住一拍，就是接住一拍 · {0} 连拍",
+  "msg_good": "接得不错，也就是接得不错 · {0} 连拍",
+  "msg_win": "四拍全响啦，剩下的机会也就成了加分机会",
+  "msg_lose": "没接住的拍子，就是没有接住的拍子",
+  "rule": "四色音符落到判音线时，轻点同色按键接住它；漏接会少一次机会，三次用完就暂歇；接完全部音符便通关。",
+  "desc": "原创全龄废话文学小札：把每一次落拍说成“如约而至”，把每一次接住说成“确实接住”，只是轻松自嘲的文字游戏。靛蓝夜校稿纸、雾紫灰印刷、珊瑚粉、蜂蜜黄、薄荷绿与长春花蓝四色音符，安静诙谐，全年龄。",
+};
+
 export class BeatTrackStyle {
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
@@ -130,7 +146,8 @@ export class BeatTrackStyle {
   static readonly JUNGLE: string = 'jungle';
   static readonly JIANGHU: string = 'jianghu';
   static readonly MAID: string = 'maid';
-  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid'];
+  static readonly NONSENSE: string = 'nonsense';
+  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense'];
 
   /** 风格包文案表入口：非标准tide返回TIDE；standard保持原版。 */
   static table(pack: string): Record<string, string> {
@@ -141,6 +158,7 @@ export class BeatTrackStyle {
     if (pack === 'jungle') { return JUNGLE; }
     if (pack === 'jianghu') { return JIANGHU; }
     if (pack === 'maid') { return MAID; }
+    if (pack === 'nonsense') { return NONSENSE; }
     return {};
   }
 
@@ -174,6 +192,10 @@ export class BeatTrackStyle {
       const m: string = MAID[field];
       if (m !== undefined && m.length > 0) { return TG(m); }
     }
+    if (pack === 'nonsense') {
+      const n: string = NONSENSE[field];
+      if (n !== undefined && n.length > 0) { return TG(n); }
+    }
     return '';
   }
 
@@ -186,6 +208,7 @@ export class BeatTrackStyle {
     if (pack === 'jungle') { return TG(JUNGLE['desc']); }
     if (pack === 'jianghu') { return TG(JIANGHU['desc']); }
     if (pack === 'maid') { return TG(MAID['desc']); }
+    if (pack === 'nonsense') { return TG(NONSENSE['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
