@@ -138,6 +138,22 @@ const NONSENSE: Record<string, string> = {
   "desc": "原创全龄废话文学小札：把每一次落拍说成“如约而至”，把每一次接住说成“确实接住”，只是轻松自嘲的文字游戏。靛蓝夜校稿纸、雾紫灰印刷、珊瑚粉、蜂蜜黄、薄荷绿与长春花蓝四色音符，安静诙谐，全年龄。",
 };
 
+// RC584: 雌小鬼·杂鱼节拍（brat，既有全局原创PG-13成年轻松斗嘴风）扩至GBeatTrack第十选项；黑樱桃苏打/草莓牛奶、树莓玫瑰与四色霓虹糖果轨；只做节奏技能傲娇嘴硬，无性化下流/真人辱骂，规则正文保持规范；全18语（授权DeepSeek草稿，拾海控长审校）；复用原创sbagh_brat.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
+const BRAT: Record<string, string> = {
+  "title": "雌小鬼·杂鱼节拍",
+  "tagline": "就这点拍子？跟得上本小姐再说吧～",
+  "score_text": "嘴硬得分 {0}",
+  "lives_text": "耐心 {0}",
+  "msg_ready": "哼哼，谱面摆好了，杂鱼敢跟吗？",
+  "msg_go": "糖果音符落啦，杂鱼快跟上呀～",
+  "msg_perfect": "哼，算你勉强跟上了 · {0} 连拍",
+  "msg_good": "还行嘛，勉强给个及格 · {0} 连拍",
+  "msg_win": "欸？真全接住了…哼，这次算你厉害！",
+  "msg_lose": "哼，本小姐玩腻啦！歇会儿再来挑战～",
+  "rule": "四色糖果音符落到奶油判音线时，轻点同色按键接住它；漏接会少一点耐心，三点耐心用尽就暂歇；接完全部音符便通关。",
+  "desc": "原创PG-13轻松斗嘴节奏手记：一位成年、虚构、只爱逞强的小恶魔陪练，把四色糖果音符当作挑战书；她嘴上嫌你慢，手却把每一拍摆得清清楚楚。黑樱桃苏打夜、草莓牛奶纸、树莓玫瑰与霓虹糖果四轨；俏皮利落，只玩节拍斗嘴，不含露骨、性化或低俗内容，适合全年龄向轻松娱乐。",
+};
+
 export class BeatTrackStyle {
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
@@ -147,7 +163,8 @@ export class BeatTrackStyle {
   static readonly JIANGHU: string = 'jianghu';
   static readonly MAID: string = 'maid';
   static readonly NONSENSE: string = 'nonsense';
-  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense'];
+  static readonly BRAT: string = 'brat';
+  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat'];
 
   /** 风格包文案表入口：非标准tide返回TIDE；standard保持原版。 */
   static table(pack: string): Record<string, string> {
@@ -159,6 +176,7 @@ export class BeatTrackStyle {
     if (pack === 'jianghu') { return JIANGHU; }
     if (pack === 'maid') { return MAID; }
     if (pack === 'nonsense') { return NONSENSE; }
+    if (pack === 'brat') { return BRAT; }
     return {};
   }
 
@@ -196,6 +214,10 @@ export class BeatTrackStyle {
       const n: string = NONSENSE[field];
       if (n !== undefined && n.length > 0) { return TG(n); }
     }
+    if (pack === 'brat') {
+      const b: string = BRAT[field];
+      if (b !== undefined && b.length > 0) { return TG(b); }
+    }
     return '';
   }
 
@@ -209,6 +231,7 @@ export class BeatTrackStyle {
     if (pack === 'jianghu') { return TG(JIANGHU['desc']); }
     if (pack === 'maid') { return TG(MAID['desc']); }
     if (pack === 'nonsense') { return TG(NONSENSE['desc']); }
+    if (pack === 'brat') { return TG(BRAT['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
