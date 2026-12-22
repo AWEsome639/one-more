@@ -11,7 +11,7 @@
 import { FontSize, Space, Radius, Palette, Theme, Accent } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
-import { TG } from '../core/GameI18n';
+import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { Skin } from '../core/Skin';
 import { LanMatch, Side } from '../core/LanMatch';
@@ -22,6 +22,19 @@ const DOT: number = 6;
 const BOX: number = 5;
 const HEDGES: number = BOX * DOT;   // 30
 const VEDGES: number = DOT * BOX;   // 30
+
+/** RC603：提示候选的透明评分事实；kind=gain|safe|gift，仅非随机档有效。 */
+interface DotsHintFacts {
+  valid: boolean;
+  kind: string;
+  isH: boolean;
+  row: number;
+  col: number;
+  gained: number;
+  gift: number;
+  factor: number;
+  score: number;
+}
 
 @Component
 export struct GDotsBoxes {
@@ -59,6 +72,7 @@ export struct GDotsBoxes {
     this.runSelfTest();
     if (!LanMatch.isActive()) { this.runLanTest(); }
     this.runWhyTest();
+    this.runDotsAdviceTest();
   }
 
   onRestart(): void { this.cancelAi(); this.startedAt = Date.now(); this.reset(); }
@@ -321,6 +335,56 @@ LanRace.noteDone();
     return lum > 0.55 ? '#5A4632' : '#EDE4D3';
   }
 
+  /**
+   * RC603：只读评估已选候选（快照并恢复h/v/owner），不重选、不改AI。
+   * 非随机档：补到格g>0 → score=g×100，且不扣送礼；g=0 → 对手下一手最多可补gift格，
+   * score=−gift×factor（普通30/困难60）。简单随机档不计算评分，返回invalid保留原坐标提示。
+   */
+  private analyzeDotsHint(side: number, pick: number[]): DotsHintFacts {
+    const none: DotsHintFacts = {
+      valid: false, kind: 'none', isH: true, row: 0, col: 0,
+      gained: 0, gift: 0, factor: 0, score: 0
+    };
+    const diff: number = GameDiff.of('dots_boxes');
+    if (diff === 0 || (side !== 1 && side !== 2) || pick.length < 3) { return none; }
+    const isH: boolean = pick[0] === 1;
+    const r: number = pick[1];
+    const c: number = pick[2];
+    if ((isH && (r < 0 || r >= DOT || c < 0 || c >= BOX))
+      || (!isH && (r < 0 || r >= BOX || c < 0 || c >= DOT))) { return none; }
+    const snapH: boolean[] = this.h.slice();
+    const snapV: boolean[] = this.v.slice();
+    const snapO: number[] = this.owner.slice();
+    const g: number = this.place(isH, r, c, side);
+    if (g < 0) {
+      this.h = snapH; this.v = snapV; this.owner = snapO;
+      return none;
+    }
+    const gift: number = this.giftScore(side);
+    const factor: number = diff >= 2 ? 60 : 30;
+    const score: number = g > 0 ? g * 100 : -gift * factor;
+    const kind: string = g > 0 ? 'gain' : (gift === 0 ? 'safe' : 'gift');
+    this.h = snapH; this.v = snapV; this.owner = snapO;
+    return {
+      valid: true, kind: kind, isH: isH, row: r, col: c,
+      gained: g, gift: gift, factor: factor, score: score
+    };
+  }
+
+  /** RC603：把实际候选得分与局限说清；简单随机档或不合法返回空。成本式复用{0}{1}，局部全量替换。 */
+  private whyDotsHint(a: DotsHintFacts): string {
+    if (!a.valid) { return ''; }
+    if (a.kind === 'gain') {
+      return TG2('思路：这一画能补到 {0} 格，每格按 ×100 计分；补到后你继续走，所以这个候选得 {1} 分，不扣送礼分。',
+        String(a.gained), String(a.score));
+    }
+    let out: string = TG('思路：这一画暂时补不到格。下子后，对手下一手最多能补 {0} 格；本档每个送礼格扣 {1} 分，所以这个候选得 0 − {0}×{1} = {2} 分。它只比较这一步后的最大送礼数，不保证全局最优或必胜。');
+    out = out.split('{0}').join(String(a.gift));
+    out = out.split('{1}').join(String(a.factor));
+    out = out.split('{2}').join(String(a.score));
+    return out;
+  }
+
   private hint(): void {
     if (this.over) { return; }
     const side: number = this.hotSeat ? this.turn : 1;
@@ -330,8 +394,74 @@ LanRace.noteDone();
     if (b[0] < 0) { return; }
     this.hintIsH = b[0] === 1; this.hintH = b[1]; this.hintC = b[2];
     this.msg = TG('建议：') + (b[0] === 1 ? TG('横') : TG('竖')) + ' ' + String(b[1] + 1) + ',' + String(b[2] + 1);
+    const facts: DotsHintFacts = this.analyzeDotsHint(side, b);
+    const why: string = this.whyDotsHint(facts);
+    if (why.length > 0) {
+      this.msg = this.msg + '\n' + why;
+      console.info('DOTS_HINT_WHY self=ADVICE side=' + String(side) + ' isH=' + String(facts.isH)
+        + ' row=' + String(facts.row + 1) + ' col=' + String(facts.col + 1) + ' kind=' + facts.kind
+        + ' gained=' + String(facts.gained) + ' gift=' + String(facts.gift) + ' factor=' + String(facts.factor)
+        + ' score=' + String(facts.score) + ' whyShown=true');
+    }
     this.tick++;
     this.draw();
+  }
+
+  /**
+   * RC603 可复算自测：非随机档直接调用实际bestMove/analyzeDotsHint/whyDotsHint。
+   * t1 三角已画、待补右下边→gain:g1 score100；t2空盘→safe:gift0 score0；
+   * t3合成gift事实gift1 factor60 score-60→成本式三个占位全填、含负分与局限；
+   * t4已画边/非法坐标→invalid不编理由。全程快照恢复h/v/owner，不写msg/tick/分数。
+   */
+  private runDotsAdviceTest(): void {
+    const started: number = Date.now();
+    const savedH: boolean[] = this.h.slice();
+    const savedV: boolean[] = this.v.slice();
+    const savedO: number[] = this.owner.slice();
+    const diff: number = GameDiff.of('dots_boxes');
+    let t1: boolean = false;
+    let t2: boolean = false;
+    let t3: boolean = false;
+    let t4: boolean = false;
+    if (diff > 0) {
+      this.place(true, 0, 0, 1); this.place(false, 0, 0, 1); this.place(false, 0, 1, 1);
+      const p1: number[] = this.bestMove(1);
+      const a1: DotsHintFacts = this.analyzeDotsHint(1, p1);
+      const y1: string = this.whyDotsHint(a1);
+      t1 = p1[0] === 1 && p1[1] === 1 && p1[2] === 0 && a1.valid && a1.kind === 'gain'
+        && a1.gained === 1 && a1.score === 100 && a1.factor === (diff >= 2 ? 60 : 30)
+        && y1.length > 0 && y1.indexOf('{') < 0 && y1.indexOf('100') >= 0;
+      this.h = savedH.slice(); this.v = savedV.slice(); this.owner = savedO.slice();
+      const p2: number[] = this.bestMove(1);
+      const a2: DotsHintFacts = this.analyzeDotsHint(1, p2);
+      const y2: string = this.whyDotsHint(a2);
+      t2 = a2.valid && a2.kind === 'safe' && a2.gained === 0 && a2.gift === 0 && a2.score === 0
+        && a2.factor === (diff >= 2 ? 60 : 30) && y2.length > 0 && y2.indexOf('{') < 0 && y2.indexOf('×') >= 0;
+    }
+    if (diff > 1) {
+      // 仅在困难档实际运行60系数夹具；普通档用下面合成事实验证成本模板。
+      this.place(true, 0, 0, 1); this.place(false, 0, 0, 1); this.place(false, 0, 1, 1);
+      const p3: number[] = this.bestMove(1);
+      const a3: DotsHintFacts = this.analyzeDotsHint(1, p3);
+      t3 = a3.valid && a3.kind === 'gain' && a3.factor === 60 && a3.score === 100;
+      this.h = savedH.slice(); this.v = savedV.slice(); this.owner = savedO.slice();
+    } else {
+      const synth: DotsHintFacts = {
+        valid: true, kind: 'gift', isH: true, row: 0, col: 0,
+        gained: 0, gift: 1, factor: 60, score: -60
+      };
+      const y3: string = this.whyDotsHint(synth);
+      t3 = y3.length > 0 && y3.indexOf('{') < 0 && y3.indexOf('-60') >= 0 && y3.indexOf('60') >= 0 && y3.indexOf('×') >= 0;
+    }
+    const badA: DotsHintFacts = this.analyzeDotsHint(1, [1, -1, 0]);
+    const whyBad: string = this.whyDotsHint(badA);
+    t4 = !badA.valid && badA.kind === 'none' && whyBad === '' && this.analyzeDotsHint(1, [1, 0, 99]).valid === false;
+    this.h = savedH.slice(); this.v = savedV.slice(); this.owner = savedO.slice();
+    const ok: boolean = t1 && t2 && t3 && t4;
+    console.info('DOTSHINTTEST self=' + (ok ? 'PASS' : 'FAIL')
+      + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4)
+      + ' ms=' + String(Date.now() - started)
+      + ' refs=gain:edgeH2,1,g1,factor' + String(diff >= 2 ? 60 : 30) + ',score100|safe:empty,gift0,score0|costFormula:gift1,factor60,score-60,rendered=true|invalid:none');
   }
 
   private applyRemote(d: string): void {
@@ -440,7 +570,8 @@ LanRace.noteDone();
 
   build() {
     Column({ space: Space.sm }) {
-      Text(this.msg).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center)
+      // RC603：仅非随机档真实候选评分理由会追加为多行；短消息仍按实际行数排版，最多10行。
+      Text(this.msg).fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(this.theme.inkSoft)).textAlign(TextAlign.Center).maxLines(10)
       Row({ space: Space.sm }) {
         Text(TG('红') + ' ' + String(this.scoreR) + ' : ' + String(this.scoreY) + ' ' + TG('黄'))
           .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Skin.inkColor(this.theme.ink))

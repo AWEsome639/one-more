@@ -45,7 +45,8 @@ NEED = [
     ('GQuoridor.ets', 'whyQuoridor', 'QUORIDORWHYTEST'),
     ('GQuarto.ets', 'whyQuarto', 'QUARTOWHYTEST'),
     ('GPentago.ets', 'whyPentago', 'PENTAGOWHYTEST'),
-    ('GDotsBoxes.ets', 'whyDots', 'DOTSWWHYTEST'),
+    # RC603：玩家提示升级为真实候选得分/送礼算式（旧whyDots短标签保留给AI状态文案，不再作为讲解达标证据）。
+    ('GDotsBoxes.ets', 'whyDotsHint', 'DOTSHINTTEST'),
     ('GSim.ets', 'whySim', 'SIMWHYTEST'),
     ('GBanqi.ets', 'whyBanqi', 'BANQIWHYTEST'),
     ('GTripod.ets', 'whyTripod', 'TRIPODWHYTEST'),

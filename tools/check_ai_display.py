@@ -46,7 +46,8 @@ NEED = [
     ('GQuoridor.ets', 'msg', 'AI：'),
     ('GQuarto.ets', 'msg', 'AI：'),
     ('GPentago.ets', 'msg', 'AI：'),
-    ('GDotsBoxes.ets', 'msg', 'AI：'),
+    # RC603：点格棋原msg显示推荐坐标+真实候选得分/送礼算式及局限（旧AI：短标签不再作为显示达标证据）。
+    ('GDotsBoxes.ets', 'msg', '这一画能补到'),
     ('GSim.ets', 'msg', 'AI：'),
     ('GBanqi.ets', 'msg', 'AI：'),
     ('GTripod.ets', 'msg', 'AI：'),
