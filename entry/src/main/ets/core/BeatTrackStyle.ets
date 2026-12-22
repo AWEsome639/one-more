@@ -218,6 +218,22 @@ const BAUHAUS: Record<string, string> = {
   "desc": "原创全年龄几何极简节奏小品：只从二十世纪早期几何抽象、印刷构成与包豪斯运动的一般视觉语言汲取灵感，是虚构的游戏风格，不代表也不冒犯任何真实设计院校、公司、品牌、展览、建筑师或艺术家的具体作品。炭黑底上，朱红圆、明黄点、钴蓝块与象牙矩形组成原创徽章；节奏屏固定暖米色印刷纸，以反差鲜明的暖白象牙栏、炭黑判线与四块饱和油墨色（朱红、赭橙、钴蓝、孔雀青）玩纯时机接拍。界面语言是俏皮的设计宣言腔，只讨论形式与节奏，不涉及真实人物事件、政治、医疗、法律或财务承诺；无第三方IP、无真钱投注抽奖或赌博。规则与判定保持标准。",
 };
 
+// RC589: 晨星号·四拍航行（starship，既有全局原创虚构星航日志包）扩至GBeatTrack第十五选项；夜蓝深空/冰蓝仪表/晨星橙与导航青、柔和星轨金玫青紫、宽字距1.6与圆润舱钟；原创sbagh_starship.png小星舰；全18语自带（授权DeepSeek草稿，拾海审校精练EN/DE）；虚构卡通船不对应真实航天器任务机构公司天文台科研，纯节奏娱乐无真实飞行导航科研指令/政治医疗法律财务承诺/赌博/第三方科幻IP；纯展示不改玩法日志。
+const STARSHIP: Record<string, string> = {
+  "title": "晨星号·四拍航行",
+  "tagline": "星图已展开，跟着四道光校准节拍。",
+  "score_text": "星航读数 {0}",
+  "lives_text": "星标 {0}",
+  "msg_ready": "导航员就位，星图展开。",
+  "msg_go": "四簇星轨掠过，校准每一拍！",
+  "msg_perfect": "航线吻合，星光正好 · {0} 连拍",
+  "msg_good": "读数稳定，继续前行 · {0} 连拍",
+  "msg_win": "四轨贯通！星图已点亮，漂亮！",
+  "msg_lose": "信号偏航…调息片刻，再启航。",
+  "rule": "四色星轨光点落到判音线时，轻点同色按键接住它；漏接会少一颗星标，三颗用完本轮结束；接完全部音符即完成星图校准。",
+  "desc": "原创全年龄虚构星航日志节奏小品：晨星号是纯卡通原创飞船设定，不代表任何真实航天器、任务、机构、公司、天文台或科研项目。原创橙色小星舰与青色轨道星点徽章，深空靛蓝夜屏、冰蓝仪表纸，金、玫、青、紫四色星轨光落向星光判线；圆润舱钟式按键与细字距导航日志语气。只做轻松明快的节奏校准娱乐，不提供真实飞行、天文导航或科学操作指令，也不作任何现实世界政治、医疗、法律或财务承诺；无第三方科幻角色、影视游戏IP、真钱投注抽奖或赌博。规则与判定保持标准。",
+};
+
 export class BeatTrackStyle {
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
@@ -232,7 +248,8 @@ export class BeatTrackStyle {
   static readonly PIXEL: string = 'pixel';
   static readonly STEEL: string = 'steel';
   static readonly BAUHAUS: string = 'bauhaus';
-  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin', 'pixel', 'steel', 'bauhaus'];
+  static readonly STARSHIP: string = 'starship';
+  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin', 'pixel', 'steel', 'bauhaus', 'starship'];
 
   /** 风格包文案表入口：非标准tide返回TIDE；standard保持原版。 */
   static table(pack: string): Record<string, string> {
@@ -249,6 +266,7 @@ export class BeatTrackStyle {
     if (pack === 'pixel') { return PIXEL; }
     if (pack === 'steel') { return STEEL; }
     if (pack === 'bauhaus') { return BAUHAUS; }
+    if (pack === 'starship') { return STARSHIP; }
     return {};
   }
 
@@ -306,6 +324,10 @@ export class BeatTrackStyle {
       const b: string = BAUHAUS[field];
       if (b !== undefined && b.length > 0) { return TG(b); }
     }
+    if (pack === 'starship') {
+      const s: string = STARSHIP[field];
+      if (s !== undefined && s.length > 0) { return TG(s); }
+    }
     return '';
   }
 
@@ -324,6 +346,7 @@ export class BeatTrackStyle {
     if (pack === 'pixel') { return TG(PIXEL['desc']); }
     if (pack === 'steel') { return TG(STEEL['desc']); }
     if (pack === 'bauhaus') { return TG(BAUHAUS['desc']); }
+    if (pack === 'starship') { return TG(STARSHIP['desc']); }
     return BaghStyle.packDesc(pack);
   }
 

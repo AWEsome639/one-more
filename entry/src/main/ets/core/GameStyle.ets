@@ -39,6 +39,7 @@
  *   · RC578 在同一宿主 OneLine 扩既有全局原创全龄轻松互联网职场梗风 buzz（共享名「互联网黑话·对齐颗粒度」，standard/diner/cyber/tide/maid/jianghu/buzz七选一）：纯虚构全龄玩梗新题「互联网黑话·闭环一笔」把Euler一笔说成拉通链路、对齐颗粒度、沉淀闭环；全18语自带、复用原创sbagh_buzz.png；纯展示不改玩法/判定/日志。
  *   · RC576 在同一宿主 OneLine 继续扩既有全局原创风格 jianghu（共享名「古风江湖」，standard/diner/cyber/tide/maid/jianghu六选一）：专属新题「古风江湖·一笔游丝」朱砂起点、未走石青墨线点亮描金、灯金当前/青玉环；全18语自带、复用原创sbagh_jianghu.png；纯展示不改玩法/判定/日志。
  *   · RC575 在第四宿主 OneLine 一笔画扩展既有全局原创风格 maid（「猫娘女仆·茶歇对弈」，standard/diner/cyber/tide/maid五选一）：专属新题「猫娘女仆·绒线一笔」从亮起青柠绒球起笔，一笔绕完全部软绒花边；全18语自带、复用原创sbagh_maid.png；仍纯展示层，不改Euler生成、相邻未用边判定、撤销、通关、计分、日志。
+ *   · RC589 在同一宿主 GBeatTrack 扩既有全局原创虚构星航日志 starship（晨星号·翻牌航行日志，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense/brat/bulletin/pixel/steel/bauhaus/starship十五选一）：新题「晨星号·四拍航行」深空夜蓝/冰蓝仪表与晨星橙、导航青accent、圆润r10舱钟键与r8屏边1.6、tracking1.6、金玫青紫四星轨光；全18语自带、虚构晨星号不对应真实航天器任务机构公司天文台科研，无真实飞行导航科研指令或现实承诺、赌博第三方科幻IP；复用原创sbagh_starship.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
  *   · RC588 在同一宿主 GBeatTrack 扩既有全局原创几何现代极简 bauhaus（包豪斯极简·翻牌构成，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense/brat/bulletin/pixel/steel/bauhaus十四选一）：新题「包豪斯·四拍构成」固定暖米印刷纸屏、亮象牙栏、炭黑判线、朱红赭橙钴蓝孔雀青四油墨块与分色符号；浅象牙红/暗炭黑钴蓝黄UI、r0屏与键、tracking1.4、Normal使r0生效；全18语自带、仅一般几何现代灵感不对应真实院校品牌艺术家具体作品；复用原创sbagh_bauhaus.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
  *   · RC587 在同一宿主 GBeatTrack 扩既有全局原创全年龄虚构工业卡通风 steel（实干工业·滚木钢铁厂，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense/brat/bulletin/pixel/steel十三选一）：新题「滚木钢铁厂·四拍开工」深钢蓝/旧工单米色/警示橙与四色火花、r2铆钉键与r6炉膛屏、tracking1.2、Normal使r2圆角生效；全18语自带，虚构厂不对应真实企业机构认证安全标准，虚拟产量螺丝仅游戏内比喻；复用原创sbagh_steel.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
  *   · RC586 在同一宿主 GBeatTrack 扩既有全局原创全年龄 pixel（霓虹像素街机，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense/brat/bulletin/pixel十二选一）：新题「像素街机·四键通关」夜街机靛/薰衣草纸、电光紫与荧绿高光、方正r0胶囊/按钮与r2屏边2.0、tracking1.0、四色像素光点；全18语自带；虚拟游戏币仅游戏内三次机会，无真钱购买/抽奖/赌博/兑换/第三方IP品牌角色；复用原创sbagh_pixel.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
@@ -71,7 +72,7 @@ export class GameStyle {
       return ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz', 'nonsense', 'jungle', 'chibi'];
     }
     if (gameId === 'beat_track') {
-      return ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin', 'pixel', 'steel', 'bauhaus'];
+      return ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin', 'pixel', 'steel', 'bauhaus', 'starship'];
     }
     return ['standard'];
   }
