@@ -33,6 +33,7 @@
  *   · RC569 在第五宿主 GBeatTrack 增加 diner 第二非标准包（standard/tide/diner）：新题「茶餐厅·四轨出餐铃」四色餐单光牌沿暖焙出餐轨下滑，伙记跟拍按响四盏出餐铃；全18语自带、复用RC557 sbagh_diner.png；仍纯展示层，不改节奏判定/计分/奶茶生命/BEAT日志。
  *   · RC570 在第五宿主 GBeatTrack 扩展既有全局原创风格 chuuni（「中二·羁绊解放」，standard/tide/diner/chuuni）：节奏专属新题「星海四重奏」四重星辉化光之音符沿星轨坠落，星海指挥以羁绊为拍叩响四色星键；全18语自带、复用sbagh_chuuni.png；仍纯展示层，不改节奏判定/计分/星之护盾/BEAT日志。
  *   · RC571 在第五宿主 GBeatTrack 扩展既有全局原创风格 cyber（「赛博·霓虹协议」，standard/tide/diner/chuuni/cyber）：节奏专属新题「霓虹协议·四轨脉冲」四霓虹数据流沿冷光通道坠落，操作员在扫描线敲同色端口握手；全18语自带、复用sbagh_cyber.png；仍纯展示层，不改节奏判定/计分/缓存护盾/BEAT日志。
+ *   · RC578 在同一宿主 OneLine 扩既有全局原创全龄轻松互联网职场梗风 buzz（共享名「互联网黑话·对齐颗粒度」，standard/diner/cyber/tide/maid/jianghu/buzz七选一）：纯虚构全龄玩梗新题「互联网黑话·闭环一笔」把Euler一笔说成拉通链路、对齐颗粒度、沉淀闭环；全18语自带、复用原创sbagh_buzz.png；纯展示不改玩法/判定/日志。
  *   · RC576 在同一宿主 OneLine 继续扩既有全局原创风格 jianghu（共享名「古风江湖」，standard/diner/cyber/tide/maid/jianghu六选一）：专属新题「古风江湖·一笔游丝」朱砂起点、未走石青墨线点亮描金、灯金当前/青玉环；全18语自带、复用原创sbagh_jianghu.png；纯展示不改玩法/判定/日志。
  *   · RC575 在第四宿主 OneLine 一笔画扩展既有全局原创风格 maid（「猫娘女仆·茶歇对弈」，standard/diner/cyber/tide/maid五选一）：专属新题「猫娘女仆·绒线一笔」从亮起青柠绒球起笔，一笔绕完全部软绒花边；全18语自带、复用原创sbagh_maid.png；仍纯展示层，不改Euler生成、相邻未用边判定、撤销、通关、计分、日志。
  *   · RC577 在同一宿主 GBeatTrack 扩展既有全局原创古风风格 jianghu（共享名「古风江湖」，standard/tide/diner/chuuni/cyber/jungle/jianghu七选一）：节奏专属新题「古风江湖·四音落墨」松烟琴亭中四色灵墨沿玉弦落向描金判音线，轻叩朱砂/青玉/石青/紫藤四枚玉磬接音，三盏心灯守夜；全18语自带、复用原创sbagh_jianghu.png；仍纯展示层，不改谱面、判定、计分、生命、BEAT日志。
@@ -57,7 +58,7 @@ export class GameStyle {
       return ['standard', 'brat', 'nonsense', 'chibi', 'bulletin', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'starship', 'fairytale', 'steampunk', 'origami', 'inkwash', 'diner', 'jungle', 'tide'];
     }
     if (gameId === 'one_line') {
-      return ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu'];
+      return ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz'];
     }
     if (gameId === 'beat_track') {
       return ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu'];

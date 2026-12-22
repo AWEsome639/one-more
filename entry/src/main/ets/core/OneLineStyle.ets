@@ -1,4 +1,5 @@
 /**
+ * RC578: OneLine新增第七项 buzz（既有全局互联网黑话），闭环一笔新题「互联网黑话·闭环一笔」；standard+diner+cyber+tide+maid+jianghu+buzz七选一；全18语；复用sbagh_buzz.png，仅展示不改玩法。
  * RC576: OneLine新增第五非标包 jianghu（既有全局古风江湖），墨砚游丝新题「古风江湖·一笔游丝」；standard+diner+cyber+tide+maid+jianghu六选一；全18语；复用sbagh_jianghu.png，仅展示不改玩法。
  * RC575: OneLine新增第四非标包 maid（既有全局猫娘女仆），绒线手记新题「猫娘女仆·绒线一笔」；standard+diner+cyber+tide+maid五选一；全18语；复用sbagh_maid.png，仅展示不改玩法。
  * RC573: OneLine新增第三非标包 tide（既有全局潮汐手记），一笔画专属新题「潮汐手记·一线拾光」；standard+diner+cyber+tide；全18语；复用sbagh_tide.png，仅展示不改玩法。
@@ -101,13 +102,32 @@ const JIANGHU: Record<string, string> = {
   "desc": "原创全龄古风江湖墨砚小札：朱砂落笔，沿青玉墨线一笔描完全部回纹，暗下去的墨线渐次亮成描金暖光。松烟墨夜、旧宣米纸、青玉与琥珀金，清雅好玩，全年龄。",
 };
 
+// RC578: 互联网黑话·闭环一笔（buzz，既有全局原创全龄轻松互联网职场梗风）扩至OneLine第七选项；全龄虚构闹着玩，不冒真实公司/机构/人物；荧光青柠起点、暖阳黄当前、未通电光青链路、已通关电光青；全18语（授权DeepSeek草稿，拾海控长审校）；复用原创sbagh_buzz.png；纯展示不改Euler/判定/撤销/日志。
+const BUZZ: Record<string, string> = {
+  "title": "互联网黑话·闭环一笔",
+  "tagline": "先对齐颗粒度，再一笔拉通所有节点",
+  "msg_start": "从荧光起点切入，一笔拉通全部链路形成闭环",
+  "msg_good": "链路已打通，颗粒度对齐，继续放大势能",
+  "msg_bad_adj": "这条链路没接通，先找相邻的发光节点对齐",
+  "msg_bad_used": "这条链路已经复用啦，换一条还没拉通的线",
+  "msg_undo": "先回退一小步，把刚拉通的链路温柔回滚",
+  "msg_win": "全链路拉通啦！完美闭环已沉淀，项目圆满收官",
+  "counter": "已拉通 {0}/{1} 条链路",
+  "btn_undo": "回滚一步",
+  "btn_new": "重新对齐",
+  "btn_next": "拉通下一盘",
+  "rule": "从发光起点切入，只能沿相邻且尚未拉通的链路一笔前进，每条链路只拉通一次；全部拉通即形成闭环，走岔可回滚一步或重新对齐。",
+  "desc": "原创全龄互联网黑话手记：把一笔画说成拉通链路、对齐颗粒度、沉淀闭环，纯属虚构轻松玩梗，不对应任何真实企业、产品、机构或人物。电光青已通链路、灰紫待办、荧光青柠起点、暖阳黄当前节点，配薰衣草白板与深夜茄紫看板，玩梗有度，全年龄。",
+};
+
 export class OneLineStyle {
   static readonly DINER: string = 'diner';
   static readonly CYBER: string = 'cyber';
   static readonly TIDE: string = 'tide';
   static readonly MAID: string = 'maid';
   static readonly JIANGHU: string = 'jianghu';
-  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu'];
+  static readonly BUZZ: string = 'buzz';
+  static readonly IDS: string[] = ['standard', 'diner', 'cyber', 'tide', 'maid', 'jianghu', 'buzz'];
 
   /** 风格包文案表入口：非标准diner返回DINER；standard不使用模板（原版界面）。 */
   static table(pack: string): Record<string, string> {
@@ -116,6 +136,7 @@ export class OneLineStyle {
     if (pack === 'tide') { return TIDE; }
     if (pack === 'maid') { return MAID; }
     if (pack === 'jianghu') { return JIANGHU; }
+    if (pack === 'buzz') { return BUZZ; }
     return {};
   }
 
@@ -141,6 +162,10 @@ export class OneLineStyle {
       const j: string = JIANGHU[field];
       if (j !== undefined && j.length > 0) { return TG(j); }
     }
+    if (pack === 'buzz') {
+      const z: string = BUZZ[field];
+      if (z !== undefined && z.length > 0) { return TG(z); }
+    }
     return '';
   }
 
@@ -151,6 +176,7 @@ export class OneLineStyle {
     if (pack === 'tide') { return TG(TIDE['desc']); }
     if (pack === 'maid') { return TG(MAID['desc']); }
     if (pack === 'jianghu') { return TG(JIANGHU['desc']); }
+    if (pack === 'buzz') { return TG(BUZZ['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
