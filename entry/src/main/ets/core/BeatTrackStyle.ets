@@ -170,6 +170,22 @@ const BULLETIN: Record<string, string> = {
   "desc": "原创虚构戏仿整活，纯属娱乐，不冒充任何真实机关、公文、人物或事件。用旧式油印小报的俏皮口吻播报四轨节奏进度：四色音符像四份按时送达的小报告，敲对按键就是盖上一枚认可章；朱红抬头、米黄稿纸、蓝黑油墨与四色档案印泥。所有“通报、表扬、盖章”均为游戏内的虚构玩梗，无真实机构或公文效力；规则与判定保持标准。",
 };
 
+// RC586: 像素街机·四键通关（pixel，既有全局原创全年龄霓虹像素街机）扩至GBeatTrack第十二选项；夜街机靛/薰衣草紫、电光紫与荧绿高光、方正r0键/r2屏/边2.0、四色像素光点；原创sbagh_pixel.png紫色像素小怪兽；全18语自带（授权DeepSeek草稿，拾海逐语审校并精练EN/DE）；虚拟游戏币仅三次游戏内机会，无真钱/抽奖/赌博/兑换/第三方IP；纯展示不改谱面/判定/计分/生命/BEAT日志。
+const PIXEL: Record<string, string> = {
+  "title": "像素街机·四键通关",
+  "tagline": "投币开拍！四色像素，四键通关～",
+  "score_text": "像素得分 {0}",
+  "lives_text": "币数 {0}",
+  "msg_ready": "READY? 投币开拍，四键就位！",
+  "msg_go": "哔哔！光点落下，四键跟上！",
+  "msg_perfect": "PERFECT! 完美合拍 · {0} 连拍",
+  "msg_good": "GREAT! 节奏在线 · {0} 连拍",
+  "msg_win": "STAGE CLEAR! 四键通关，漂亮！",
+  "msg_lose": "GAME OVER…先歇口气，重新开机！",
+  "rule": "四色像素音符落到判音线时，轻点同色按键接住它；漏接会少一枚游戏币，三枚用完本轮结束；接完全部音符即通关。",
+  "desc": "原创全年龄复古像素街机屋主题：紫色像素小怪兽守着霓虹机台，四轨光点像街机谱面逐拍落下。电光紫与夜机厅靛黑、荧绿高光，方正糖键、四色像素光点；只借鉴复古街机与像素游戏的一般氛围，不使用任何真实游戏厅品牌、游艺机厂商、第三方游戏角色、标志、音效或画面。投币、币数、得分、通关都是机内虚构玩法，不涉及真钱购买、投币抽奖、赌博或兑换；只考节奏接拍，规则与判定标准。",
+};
+
 export class BeatTrackStyle {
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
@@ -181,7 +197,8 @@ export class BeatTrackStyle {
   static readonly NONSENSE: string = 'nonsense';
   static readonly BRAT: string = 'brat';
   static readonly BULLETIN: string = 'bulletin';
-  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin'];
+  static readonly PIXEL: string = 'pixel';
+  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin', 'pixel'];
 
   /** 风格包文案表入口：非标准tide返回TIDE；standard保持原版。 */
   static table(pack: string): Record<string, string> {
@@ -195,6 +212,7 @@ export class BeatTrackStyle {
     if (pack === 'nonsense') { return NONSENSE; }
     if (pack === 'brat') { return BRAT; }
     if (pack === 'bulletin') { return BULLETIN; }
+    if (pack === 'pixel') { return PIXEL; }
     return {};
   }
 
@@ -240,6 +258,10 @@ export class BeatTrackStyle {
       const b: string = BULLETIN[field];
       if (b !== undefined && b.length > 0) { return TG(b); }
     }
+    if (pack === 'pixel') {
+      const p: string = PIXEL[field];
+      if (p !== undefined && p.length > 0) { return TG(p); }
+    }
     return '';
   }
 
@@ -255,6 +277,7 @@ export class BeatTrackStyle {
     if (pack === 'nonsense') { return TG(NONSENSE['desc']); }
     if (pack === 'brat') { return TG(BRAT['desc']); }
     if (pack === 'bulletin') { return TG(BULLETIN['desc']); }
+    if (pack === 'pixel') { return TG(PIXEL['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
