@@ -234,6 +234,22 @@ const STARSHIP: Record<string, string> = {
   "desc": "原创全年龄虚构星航日志节奏小品：晨星号是纯卡通原创飞船设定，不代表任何真实航天器、任务、机构、公司、天文台或科研项目。原创橙色小星舰与青色轨道星点徽章，深空靛蓝夜屏、冰蓝仪表纸，金、玫、青、紫四色星轨光落向星光判线；圆润舱钟式按键与细字距导航日志语气。只做轻松明快的节奏校准娱乐，不提供真实飞行、天文导航或科学操作指令，也不作任何现实世界政治、医疗、法律或财务承诺；无第三方科幻角色、影视游戏IP、真钱投注抽奖或赌博。规则与判定保持标准。",
 };
 
+// RC590: 折纸风铃·四拍折笺（origami，既有全局原创全年龄虚构纸艺手作风）扩至GBeatTrack第十六选项；和纸奶油/靛蓝/coral与四季折纸色、固定暖米和纸屏＋深靛判线、圆润r6纸笺/r8屏/边1.8/tracking0.8；原创sbagh_origami.png红鹤蓝风铃；全18语自带（授权DeepSeek草稿，拾海审校精练EN/DE）；虚构手作不对应真实品牌设计师商品展览，纯节奏无真实认证课程商业安全承诺/现实政治医疗法律财务承诺/赌博/第三方IP；纯展示不改玩法日志。
+const ORIGAMI: Record<string, string> = {
+  "title": "折纸风铃·四拍折笺",
+  "tagline": "轻轻一折，四拍就有了形状。",
+  "score_text": "折痕 {0}",
+  "lives_text": "纸笺 {0}",
+  "msg_ready": "纸已铺平，风铃等你落指。",
+  "msg_go": "四色纸片落下，风铃轻轻作响。",
+  "msg_perfect": "叮铃！折痕正好 · {0} 连拍",
+  "msg_good": "纸角服帖，风铃轻响 · {0} 连拍",
+  "msg_win": "风铃叮铃作响！四拍折成一帖，真美！",
+  "msg_lose": "纸折歪了…抚平折痕，再试一帖。",
+  "rule": "四色纸片落到判音线时，轻点同色按键接住它；漏接会少一张纸笺，三张用完本轮结束；接完全部音符即折成整帖。",
+  "desc": "原创全年龄虚构纸艺风铃节奏小品：红纸鹤、靛蓝玻璃风铃与金铃组成既有原创徽章，是卡通手作玩趣，不对应任何真实纸艺品牌、设计师、商品、展览或第三方角色。以温柔奶油和纸为固定节奏屏，两条更亮的和纸栏、深靛判线，茜红、琥珀、若竹绿、藤紫四色折纸随拍落下；六分圆润的纸笺按钮像被指尖抚平的折角，细字距手帖语气只谈轻折、纸角与风铃轻响。纯节奏娱乐，不提供真实手工艺认证、教学课程、商业或安全承诺，不作现实政治、医疗、法律、财务承诺；无第三方IP、真钱投注抽奖或赌博。规则与判定保持标准。",
+};
+
 export class BeatTrackStyle {
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
@@ -249,7 +265,8 @@ export class BeatTrackStyle {
   static readonly STEEL: string = 'steel';
   static readonly BAUHAUS: string = 'bauhaus';
   static readonly STARSHIP: string = 'starship';
-  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin', 'pixel', 'steel', 'bauhaus', 'starship'];
+  static readonly ORIGAMI: string = 'origami';
+  static readonly IDS: string[] = ['standard', 'tide', 'diner', 'chuuni', 'cyber', 'jungle', 'jianghu', 'maid', 'nonsense', 'brat', 'bulletin', 'pixel', 'steel', 'bauhaus', 'starship', 'origami'];
 
   /** 风格包文案表入口：非标准tide返回TIDE；standard保持原版。 */
   static table(pack: string): Record<string, string> {
@@ -267,6 +284,7 @@ export class BeatTrackStyle {
     if (pack === 'steel') { return STEEL; }
     if (pack === 'bauhaus') { return BAUHAUS; }
     if (pack === 'starship') { return STARSHIP; }
+    if (pack === 'origami') { return ORIGAMI; }
     return {};
   }
 
@@ -328,6 +346,10 @@ export class BeatTrackStyle {
       const s: string = STARSHIP[field];
       if (s !== undefined && s.length > 0) { return TG(s); }
     }
+    if (pack === 'origami') {
+      const o: string = ORIGAMI[field];
+      if (o !== undefined && o.length > 0) { return TG(o); }
+    }
     return '';
   }
 
@@ -347,6 +369,7 @@ export class BeatTrackStyle {
     if (pack === 'steel') { return TG(STEEL['desc']); }
     if (pack === 'bauhaus') { return TG(BAUHAUS['desc']); }
     if (pack === 'starship') { return TG(STARSHIP['desc']); }
+    if (pack === 'origami') { return TG(ORIGAMI['desc']); }
     return BaghStyle.packDesc(pack);
   }
 
