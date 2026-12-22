@@ -66,6 +66,8 @@ NEED = [
     ('G2048.ets', 'why2048', 'WHY2048TEST'),
     # RC595：竞拍牌Goofspiel离线出价建议公开真实比例估算中间量、取整与平距规则（不改建议）。
     ('GGoofspiel.ets', 'whyGoof', 'GOOFWHYTEST'),
+    # RC596：Farkle固定门槛建议附精确爆点概率风险参考，纯表与分支自测。
+    ('GFarkle.ets', 'whyFarkle', 'FARKLEWHYTEST'),
 ]
 
 

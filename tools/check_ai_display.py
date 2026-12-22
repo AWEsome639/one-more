@@ -65,6 +65,8 @@ NEED = [
     ('G2048.ets', 'hintText', '思路：'),
     # RC595：Goofspiel 的出价建议在原 msg 内显示“建议本轮出N”+真实比例公式/取近理由。
     ('GGoofspiel.ets', 'msg', '思路：'),
+    # RC596：Farkle 在原 msg 显示原门槛建议+下一掷精确爆点风险参考。
+    ('GFarkle.ets', 'msg', '风险参考：'),
 ]
 
 FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy|status|hintText)\b')

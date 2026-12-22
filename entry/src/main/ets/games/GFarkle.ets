@@ -17,7 +17,7 @@
 import { FontSize, Space, Radius, Palette, Theme } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
-import { TG } from '../core/GameI18n';
+import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
@@ -25,6 +25,12 @@ import { LanRace } from '../core/LanRace';
 import { LanMatch, Side } from '../core/LanMatch';
 
 const TARGET: number = 5000;
+// RC596：原玩家提示的固定保守门槛（不改成期望最优策略，只把风险讲明白）。
+const BANK_LINE: number = 500;
+// 穷举 n 枚普通六面骰的全部6^n结果中，按本游戏简化计分规则“没有任何得分组合”的个数。
+// 含单1/5、三条及以上；顺子已含1/5不算爆；三对在六骰时按1500得分，故从爆点集合排除。
+const FARKLE_BUST_N: number[] = [0, 4, 16, 60, 204, 600, 1080];
+const FARKLE_TOTAL_N: number[] = [1, 6, 36, 216, 1296, 7776, 46656];
 
 @Component
 export struct GFarkle {
@@ -54,7 +60,10 @@ export struct GFarkle {
     this.reset();
     this.startedAt = Date.now();
     // 联机不跑本地自测（自测里的停手/动作会走 LAN 分支或扰动状态——Old Maid RC413 的教训）
-    if (!LanMatch.isActive()) { setTimeout(() => { this.runSelfTest(); }, 80); }
+    if (!LanMatch.isActive()) {
+      this.runWhyTest();
+      setTimeout(() => { this.runSelfTest(); }, 80);
+    }
   }
 
   onRestart(): void { this.cancelAi(); this.reset(); this.startedAt = Date.now(); }
@@ -436,6 +445,42 @@ export struct GFarkle {
     this.onFinish(res);
   }
 
+  /** RC596：原500分/达标门槛建议策略保持，原提示句不改。 */
+  private farkleChoice(total: number, scoreP: number): number {
+    if (scoreP + total >= TARGET) { return 2; }   // 收手即可达到本局目标
+    if (total >= BANK_LINE) { return 1; }        // 已达保守安全线
+    return 0;                                     // 未达线，原建议继续掷
+  }
+
+  /** RC596：按原规则“未选中则重掷，全锁则恢复六枚”，返回下一掷实际会掷的骰数。 */
+  private diceToReroll(sel: boolean[]): number {
+    let locked: number = 0;
+    for (let i = 0; i < sel.length; i++) {
+      if (sel[i]) { locked++; }
+    }
+    const remain: number = 6 - locked;
+    return remain > 0 ? remain : 6;
+  }
+
+  /** RC596：n=1..6 爆点概率，一位小数百分数文本；表外返回0.0不虚构。 */
+  private bustPercentText(n: number): string {
+    if (n < 1 || n > 6) { return '0.0'; }
+    return (FARKLE_BUST_N[n] * 100 / FARKLE_TOTAL_N[n]).toFixed(1);
+  }
+
+  /** RC596：真实风险参考，只解释门槛建议并披露下一掷精确爆点率；不是期望最优承诺。 */
+  private whyFarkle(kind: number, diceNext: number): string {
+    if (diceNext < 1 || diceNext > 6) { return ''; }
+    const pct: string = this.bustPercentText(diceNext);
+    if (kind === 2) {
+      return TG2('风险参考：本回合累计已足以达到5000分目标；再掷 {0} 枚仍有约 {1}% 的爆点风险。', diceNext, pct);
+    }
+    if (kind === 1) {
+      return TG2('风险参考：已达500分安全线；再掷 {0} 枚，爆点概率约 {1}%。', diceNext, pct);
+    }
+    return TG2('风险参考：未到500分安全线；再掷 {0} 枚，爆点概率约 {1}%。', diceNext, pct);
+  }
+
   private hint(): void {
     if (!this.isMyTurn()) { return; }
     const sc: number = this.selScore();
@@ -447,14 +492,66 @@ export struct GFarkle {
       return;
     }
     const total: number = this.turnBank + sc;
-    if (this.scoreP + total >= TARGET) {
+    const kind: number = this.farkleChoice(total, this.scoreP);
+    if (kind === 2) {
       this.msg = TG('建议：停手记分') + '（+' + String(total) + '）';
-    } else if (total >= 500) {
+    } else if (kind === 1) {
       this.msg = TG('建议：停手记分') + '（+' + String(total) + '）';
     } else {
       this.msg = TG('建议：锁定并再掷') + '（+' + String(total) + '）';
     }
+    const nextDice: number = this.diceToReroll(this.sel);
+    const why: string = this.whyFarkle(kind, nextDice);
+    if (why.length > 0) {
+      this.msg = this.msg + '\n' + why;
+    }
     this.tickN++;
+    // 只描述原建议规则与下一掷风险，不记录/额外读取其他隐藏随机结果。
+    const kindName: string = kind === 2 ? 'bank_goal' : (kind === 1 ? 'bank_line' : 'roll');
+    const bustN: number = (nextDice >= 1 && nextDice <= 6) ? FARKLE_BUST_N[nextDice] : 0;
+    const outcomes: number = (nextDice >= 1 && nextDice <= 6) ? FARKLE_TOTAL_N[nextDice] : 0;
+    console.info('FARKLE_WHY self=ADVICE kind=' + kindName + ' turnBank=' + String(this.turnBank)
+      + ' selectedScore=' + String(sc) + ' turnTotal=' + String(total) + ' playerScore=' + String(this.scoreP)
+      + ' nextDice=' + String(nextDice) + ' bustCount=' + String(bustN) + ' outcomes=' + String(outcomes)
+      + ' bustPercent=' + this.bustPercentText(nextDice) + ' hintShown=' + String(why.length > 0));
+  }
+
+  /**
+   * RC596 可复算自测：精确爆点计数/总样本/百分比、三条门槛分支、锁骰数到重掷数、
+   * 三种风险句含真实骰数与概率。纯计算，不掷骰、不改选择/分数/提示/联机状态。
+   */
+  private runWhyTest(): void {
+    const started: number = Date.now();
+    const counts: number[] = [4, 16, 60, 204, 600, 1080];
+    const totals: number[] = [6, 36, 216, 1296, 7776, 46656];
+    const percents: string[] = ['66.7', '44.4', '27.8', '15.7', '7.7', '2.3'];
+    let t1: boolean = true;
+    let t2: boolean = true;
+    for (let n = 1; n <= 6; n++) {
+      if (FARKLE_BUST_N[n] !== counts[n - 1] || FARKLE_TOTAL_N[n] !== totals[n - 1]) { t1 = false; }
+      if (this.bustPercentText(n) !== percents[n - 1]) { t2 = false; }
+    }
+    t2 = t2 && this.bustPercentText(0) === '0.0' && this.bustPercentText(7) === '0.0';
+    const t3: boolean = this.farkleChoice(500, 0) === 1 && this.farkleChoice(700, 0) === 1
+      && this.farkleChoice(500, 4500) === 2 && this.farkleChoice(450, 4500) === 0 && this.farkleChoice(450, 0) === 0;
+    const s0: boolean[] = [false, false, false, false, false, false];
+    const s1: boolean[] = [true, false, false, false, false, false];
+    const s5: boolean[] = [true, true, true, true, true, false];
+    const s6: boolean[] = [true, true, true, true, true, true];
+    const t4: boolean = this.diceToReroll(s0) === 6 && this.diceToReroll(s1) === 5
+      && this.diceToReroll(s5) === 1 && this.diceToReroll(s6) === 6;
+    const wGoal: string = this.whyFarkle(2, 6);
+    const wBank: string = this.whyFarkle(1, 5);
+    const wRoll: string = this.whyFarkle(0, 4);
+    const t5: boolean = wGoal.length > 0 && wGoal.indexOf('2.3') >= 0 && wGoal.indexOf('6') >= 0
+      && wBank.length > 0 && wBank.indexOf('7.7') >= 0 && wBank.indexOf('5') >= 0
+      && wRoll.length > 0 && wRoll.indexOf('15.7') >= 0 && wRoll.indexOf('4') >= 0
+      && this.whyFarkle(0, 0) === '' && this.whyFarkle(0, 7) === '';
+    const ok: boolean = t1 && t2 && t3 && t4 && t5;
+    console.info('FARKLEWHYTEST self=' + (ok ? 'PASS' : 'FAIL')
+      + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4) + ' t5=' + String(t5)
+      + ' ms=' + String(Date.now() - started)
+      + ' refs=1:4/6=66.7|2:16/36=44.4|3:60/216=27.8|4:204/1296=15.7|5:600/7776=7.7|6:1080/46656=2.3 choices=bank_goal,bank_line,roll');
   }
 
   // ───────── 自测 ─────────
@@ -565,7 +662,8 @@ export struct GFarkle {
       }
       .width('100%')
 
-      Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(3)
+          // RC596：风险参考最多两行，原msg从3行放宽到5行；原文案与控件不变，实拍中/英/德确认全显。
+          Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(5)
         .textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
 
       Row({ space: this.dieGap() }) {
