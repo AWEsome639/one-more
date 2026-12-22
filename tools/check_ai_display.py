@@ -29,6 +29,8 @@ NEED = [
     ('GReversi.ets', 'msg', 'AI：'),
     # RC600：提示推荐与真实搜索理由写入原msg持久显示（AI：旧标签保留，但不充当新提示显示证据）。
     ('GConnectFour.ets', 'msg', '思路：'),
+    # RC601：纵衡棋真实计数/评分理由在原msg持久显示。
+    ('GDomineering.ets', 'msg', '建议下高亮这一手'),
     ('GDraughts.ets', 'msg', 'AI：'),
     ('GGo9.ets', 'msg', 'AI：'),
     ('GHex.ets', 'msg', 'AI：'),

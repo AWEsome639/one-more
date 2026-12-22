@@ -12,7 +12,7 @@
 import { FontSize, Space, Radius, Palette, Theme } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
-import { TG } from '../core/GameI18n';
+import { TG, TG2, TG4 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
@@ -22,6 +22,19 @@ import { LanMatch, Side } from '../core/LanMatch';
 const N: number = 8;
 const V: number = 1;             // 竖牌（玩家）
 const H: number = 2;             // 横牌（电脑）
+
+/** RC601：提示下子前后的可测事实；只描述实际落点与静态评估，不推断因果或必胜。 */
+interface DomiHintFacts {
+  valid: boolean;
+  side: number;
+  anchor: number;
+  mhBefore: number;
+  mhAfter: number;
+  mvBefore: number;
+  mvAfter: number;
+  evalBefore: number;
+  evalAfter: number;
+}
 
 @Component
 export struct GDomineering {
@@ -53,6 +66,7 @@ export struct GDomineering {
   aboutToAppear(): void {
     LanRace.noteStart();
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
+    this.runWhyTest();
     this.fit();
     this.reset();
     this.startedAt = Date.now();
@@ -412,20 +426,96 @@ export struct GDomineering {
     this.draw();
   }
 
+  /** RC601：只读计算建议落点前后事实；不选点、不写棋盘。 */
+  private analyzeDomiHint(b: number[], side: number, anchor: number): DomiHintFacts {
+    const none: DomiHintFacts = {
+      valid: false, side: side, anchor: -1,
+      mhBefore: 0, mhAfter: 0, mvBefore: 0, mvAfter: 0, evalBefore: 0, evalAfter: 0
+    };
+    if ((side !== V && side !== H) || anchor < 0 || anchor >= N * N || !this.canPlace(b, side, anchor)) {
+      return none;
+    }
+    const mhBefore: number = this.genMoves(b, H).length;
+    const mvBefore: number = this.genMoves(b, V).length;
+    const evalBefore: number = this.evalH(b);
+    const after: number[] = b.slice();
+    this.place(after, side, anchor);
+    return {
+      valid: true, side: side, anchor: anchor,
+      mhBefore: mhBefore, mhAfter: this.genMoves(after, H).length,
+      mvBefore: mvBefore, mvAfter: this.genMoves(after, V).length,
+      evalBefore: evalBefore, evalAfter: this.evalH(after)
+    };
+  }
+
+  /** RC601：两段透明说明——双方真实合法落点数、一步静态评估前后与局限；不使用因果误归因。 */
+  private whyDomiHint(b: number[], side: number, anchor: number): string {
+    const a: DomiHintFacts = this.analyzeDomiHint(b, side, anchor);
+    if (!a.valid) { return ''; }
+    const counts: string = TG4('建议下高亮这一手。下子后，横方还能落 {0} 处（原来是 {1} 处），竖方还能落 {2} 处（原来是 {3} 处）。',
+      String(a.mhAfter), String(a.mhBefore), String(a.mvAfter), String(a.mvBefore));
+    const score: string = TG2('这是按一步前瞻的静态评估选出的：评估分从 {0} 变为 {1}（横方视角，分差也计入已放牌数）。只是启发式参考，不是必胜证明，也不能单凭分数断定挤掉了对手的空间。',
+      a.evalBefore.toFixed(1), a.evalAfter.toFixed(1));
+    return counts + '\n' + score;
+  }
+
   private hint(): void {
     if (!this.canTapNow()) { return; }
     const side: number = this.mySide();
-    const before: number = this.evalH(this.board);
     const anchor: number = this.pickMove(this.board, side, 1);
     if (anchor < 0) { return; }
     this.sel = anchor;
-    const st: number[] = this.board.slice();
-    this.place(st, side, anchor);
-    const after: number = this.evalH(st);
-    const better: boolean = side === H ? after > before : after < before;
-    this.msg = TG('建议：') + (better ? TG('这一手能挤掉对手的落子空间') : TG('这一手为自己多留位置'));
+    const facts: DomiHintFacts = this.analyzeDomiHint(this.board, side, anchor);
+    const why: string = this.whyDomiHint(this.board, side, anchor);
+    if (why.length > 0) {
+      this.msg = why;
+      console.info('DOMI_HINT_WHY self=ADVICE side=' + (side === V ? 'V' : 'H')
+        + ' anchor=' + String(anchor) + ' row=' + String(this.rowOf(anchor)) + ' col=' + String(this.colOf(anchor))
+        + ' mhBefore=' + String(facts.mhBefore) + ' mhAfter=' + String(facts.mhAfter)
+        + ' mvBefore=' + String(facts.mvBefore) + ' mvAfter=' + String(facts.mvAfter)
+        + ' evalBefore=' + facts.evalBefore.toFixed(1) + ' evalAfter=' + facts.evalAfter.toFixed(1) + ' whyShown=true');
+    }
     this.tickN++;
     this.draw();
+  }
+
+  /** RC601：固定棋盘字符串（V=竖方、H=横方、.=空）到strike；仅自测读。 */
+  private domiBoardFromRows(rows: string[]): number[] {
+    const b: number[] = [];
+    for (let r = 0; r < rows.length; r++) {
+      for (let c = 0; c < N; c++) {
+        const ch: string = rows[r].charAt(c);
+        b.push(ch === 'V' ? V : (ch === 'H' ? H : 0));
+      }
+    }
+    return b;
+  }
+
+  /**
+   * RC601 可复算自测：52子合法随机对弈中间态（双方各13块）。实际pickMove选19，
+   * 下子后横方合法落点数1→1并未减少，但evalH从-1.0→-1.5（已放牌项使竖方视角变好）。
+   * 故旧文案“挤掉对手空间”会误报；新文案必须只报真实计数、评分及非因果/非必胜边界。
+   * 纯读固定棋盘，不写@State、不落子；pickMove只更新搜索统计nodes/deadline，不改棋局。
+   */
+  private runWhyTest(): void {
+    const started: number = Date.now();
+    const rows: string[] = ['VVHHVV.V', 'VVHHVVVV', 'HHV.HHVV', 'V.V.HH.V', 'VHHV.VHH', 'HHVV.V..', 'HHVHHHHV', '.HH.HH.V'];
+    const b: number[] = this.domiBoardFromRows(rows);
+    const anchor: number = this.pickMove(b, V, 1);
+    const a: DomiHintFacts = this.analyzeDomiHint(b, V, anchor);
+    const why: string = this.whyDomiHint(b, V, anchor);
+    const t1: boolean = b.length === N * N && this.placed(b, V) === 13 && this.placed(b, H) === 13
+      && anchor === 19 && a.valid && a.side === V && a.anchor === 19
+      && a.mhBefore === 1 && a.mhAfter === 1 && a.mvBefore === 2 && a.mvAfter === 1
+      && a.evalBefore === -1 && a.evalAfter === -1.5 && a.evalAfter < a.evalBefore && a.mhAfter === a.mhBefore;
+    const t2: boolean = why.length > 0 && why.indexOf('\n') >= 0 && why.indexOf('{') < 0
+      && why.indexOf('-1.0') >= 0 && why.indexOf('-1.5') >= 0 && why.indexOf('1') >= 0;
+    const t3: boolean = this.whyDomiHint(b, V, -1) === '' && this.whyDomiHint(b, V, 0) === ''
+      && this.analyzeDomiHint(b, V, 0).valid === false && !this.canPlace(b, V, 0);
+    const ok: boolean = t1 && t2 && t3;
+    console.info('DOMIHINTTEST self=' + (ok ? 'PASS' : 'FAIL') + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
+      + ' ms=' + String(Date.now() - started)
+      + ' refs=double_check:pick19(row2,col3),mh1to1,mv2to1,eval-1.0to-1.5,mhUnchanged=true|whyRendered=true|invalidNoReason=true');
   }
 
   // ───────── 自测 ─────────
@@ -537,9 +627,10 @@ export struct GDomineering {
       }
       .width('100%')
 
-      Text(this.msg).fontSize(FontSize.sm)
-        .fontColor(this.theme.inkSoft)
-        .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+    // RC601：透明计数/评分理由较原一句长，仅放宽行数；正常短消息仍按实际行数占高。
+    Text(this.msg).fontSize(FontSize.sm)
+    .fontColor(this.theme.inkSoft)
+    .maxLines(10).textOverflow({ overflow: TextOverflow.Ellipsis })
 
       Canvas(this.ctx)
         .width(this.canvasW).height(this.canvasW)

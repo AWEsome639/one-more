@@ -28,6 +28,8 @@ NEED = [
     ('GReversi.ets', 'whyReversi', 'REVERSIWHYTEST'),
     # RC600：玩家提示升级为真实分支/数值可解释（旧whyC4仅AI落子标签，不再作为达标证据）。
     ('GConnectFour.ets', 'whyC4Advice', 'C4ADVICETEST'),
+    # RC601：纵衡棋提示改报真实双方合法落点数与静态评估前后，纠正总分升降→挤空间因果误归因。
+    ('GDomineering.ets', 'whyDomiHint', 'DOMIHINTTEST'),
     ('GDraughts.ets', 'whyDraughts', 'DRAUGHTWHYTEST'),
     ('GGo9.ets', 'whyGo9', 'GO9WHYTEST'),
     ('GHex.ets', 'whyHex', 'HEXWHYTEST'),
