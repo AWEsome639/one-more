@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC606: repeatable, repository-local negative/positive self-check for AI guardrails.
-RC606 adds two static regression contracts for the RC603 DotsBoxes hint and RC604 German title.
+"""RC605→RC609: repeatable, repository-local negative/positive self-check for AI guardrails.
+RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
+transparency and RC608 difficulty-independent legacy selftest contracts (8 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -65,6 +66,26 @@ def main():
         '"de": "Punkte und Kästen"' not in dict_text,
         '"de": "Linien ziehen, Kästen holen"' in i18n,
     ))))
+    checks.append(('RC607 DotsBoxes Easy random tier truthful no-score contract', all((
+        "if (a.kind === 'random')" in dots,
+        'kind: \'random\'' in dots,
+        'ar.kind === \'random\'' in dots,
+        'ar.gained === 0 && ar.gift === 0 && ar.factor === 0 && ar.score === 0' in dots,
+        'random:easy,legalEdge,kind=random,noFakeScore,reasonShown=true' in dots,
+        '思路：简单档从所有合法边中随机挑一条，不计算补格得分或送礼扣分；这条只是随机结果，不是最优推荐。' in dots,
+        '思路：简单档从所有合法边中随机挑一条，不计算补格得分或送礼扣分；这条只是随机结果，不是最优推荐。' in dict_text,
+        '不是最优推荐' in dict_text,
+    ))))
+    legacy_start = dots.find('private runSelfTest(): void {')
+    legacy_end = dots.find('private off:', legacy_start)
+    legacy = dots[legacy_start:legacy_end] if legacy_start >= 0 and legacy_end > legacy_start else ''
+    checks.append(('RC608 legacy selftest difficulty isolation save/normal/restore contract', all((
+        "const keepForcedDiff: string = AppStorage.get<string>('forcedDiff') ?? '';" in legacy,
+        "AppStorage.setOrCreate<string>('forcedDiff', 'normal');" in legacy,
+        "AppStorage.setOrCreate<string>('forcedDiff', keepForcedDiff);" in legacy,
+        legacy.find("setOrCreate<string>('forcedDiff', 'normal')") < legacy.find("setOrCreate<string>('forcedDiff', keepForcedDiff)"),
+        "console.log('DOTSTEST self=' + (ok ? 'PASS' : 'FAIL'));" in legacy,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -95,7 +116,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC606_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC609_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
