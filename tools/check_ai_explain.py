@@ -26,7 +26,8 @@ NEED = [
     ('GVideoPoker.ets', 'whyVp', 'VPWHYTEST'),
     ('GGomoku.ets', 'whyGomoku', 'GOMOKUWHYTEST'),
     ('GReversi.ets', 'whyReversi', 'REVERSIWHYTEST'),
-    ('GConnectFour.ets', 'whyC4', 'C4WHYTEST'),
+    # RC600：玩家提示升级为真实分支/数值可解释（旧whyC4仅AI落子标签，不再作为达标证据）。
+    ('GConnectFour.ets', 'whyC4Advice', 'C4ADVICETEST'),
     ('GDraughts.ets', 'whyDraughts', 'DRAUGHTWHYTEST'),
     ('GGo9.ets', 'whyGo9', 'GO9WHYTEST'),
     ('GHex.ets', 'whyHex', 'HEXWHYTEST'),

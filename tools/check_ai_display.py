@@ -27,7 +27,8 @@ NEED = [
     ('GVideoPoker.ets', 'msg', '建议：'),
     ('GGomoku.ets', 'aiWhy', 'AI：'),
     ('GReversi.ets', 'msg', 'AI：'),
-    ('GConnectFour.ets', 'msg', 'AI：'),
+    # RC600：提示推荐与真实搜索理由写入原msg持久显示（AI：旧标签保留，但不充当新提示显示证据）。
+    ('GConnectFour.ets', 'msg', '思路：'),
     ('GDraughts.ets', 'msg', 'AI：'),
     ('GGo9.ets', 'msg', 'AI：'),
     ('GHex.ets', 'msg', 'AI：'),

@@ -15,7 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
 import { LanMatch, Side } from '../core/LanMatch';
 import { promptAction } from '@kit.ArkUI';
-import { TG, TG2 } from '../core/GameI18n';
+import { TG, TG2, TG4 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { LanRace } from '../core/LanRace';
 import { Digits } from '../core/I18n';
@@ -26,6 +26,20 @@ const ROWS: number = 6;
 const ME: number = 1;
 const AI: number = 2;
 const AI_DELAY: number = 420;
+
+/** RC600：玩家提示的可解释中间量（只分析已选列，不参与选列或对手AI）。 */
+interface C4Advice {
+  valid: boolean;
+  kind: string;
+  col: number;
+  row: number;
+  winNow: number;
+  blockNow: number;
+  myNext: number;
+  oppNext: number;
+  centerBonus: number;
+  score: number;
+}
 
 function range(n: number): number[] {
   const a: number[] = [];
@@ -103,6 +117,10 @@ export struct GConnectFour {
   aboutToAppear(): void {
     LanRace.noteStart();
     this.runWhyTest();  // ★ 竞速模式：本局开始计时
+    // RC600：固定残局自测用6行棋盘；从普通档默认进入时执行，不改棋局/难度。
+    if (this.diffTotal === ROWS) {
+      this.runC4AdviceTest();
+    }
     // ★ 联机对局：对方走 AI 那一方 —— 收到列号就当成「电脑的那一步」应用
     LanMatch.setItemHandler((d: string) => { this.onRemoteItem(Number(d)); });
     LanMatch.setHandler((d: string) => {
@@ -318,9 +336,13 @@ export struct GConnectFour {
     return !this.over;
   }
 
-  /** 代打/提示共用：给「我」选一列（① 我能赢 ② 堵电脑 ③ 两层预判） */
+  /** 代打/提示共用：给「我」选一列（① 我能赢 ② 堵电脑 ③ 两层预判）。RC600仅无损提取纯入参入口。 */
   private bestCol(): number {
-    const b: number[] = this.cells;
+    return this.bestColIn(this.cells);
+  }
+
+  /** RC600：与原bestCol完全相同的搜索体，接受显式棋盘供纯自测；不读改@State。 */
+  private bestColIn(b: number[]): number {
     let pick: number = -1;
     for (let c = 0; c < COLS; c++) {
       const r: number = this.dropRow(b, c);
@@ -394,6 +416,101 @@ export struct GConnectFour {
     return pick;
   }
 
+  /** RC600：零值/非法建议占位；kind='none'时whyC4Advice不输出理由。 */
+  private blankC4Advice(): C4Advice {
+    return {
+      valid: false, kind: 'none', col: -1, row: -1,
+      winNow: 0, blockNow: 0, myNext: 0, oppNext: 0, centerBonus: 0, score: 0
+    };
+  }
+
+  /** RC600：当前棋盘上who落一子即可连四的列数；纯计数，不落子。 */
+  private c4ImmediateWins(b: number[], who: number): number {
+    let count: number = 0;
+    for (let c = 0; c < COLS; c++) {
+      const r: number = this.dropRow(b, c);
+      if (r < 0) { continue; }
+      const t: number[] = b.slice();
+      t[this.idx(r, c)] = who;
+      if (this.isWin(t, r, c, who, [])) { count++; }
+    }
+    return count;
+  }
+
+  /**
+   * RC600：只分析bestCol已选的列，不重新选择、不改棋盘。优先级与bestColIn一致：
+   * win_now（我可立即连四，报当前可胜列数）；block_one/block_multi（对手当前可立即连四，
+   * 报威胁列数与首堵列）；否则对该列实际执行两层评分，报myNext/oppNext/中路加分/总分。
+   * 若selected不是实际取胜/封堵列或为空列，拒绝编理由返回none。
+   */
+  private analyzeC4(b: number[], selected: number): C4Advice {
+    const none: C4Advice = this.blankC4Advice();
+    if (selected < 0 || selected >= COLS) { return none; }
+    const row: number = this.dropRow(b, selected);
+    if (row < 0) { return none; }
+    const center: number = Math.floor(COLS / 2);
+    const winNow: number = this.c4ImmediateWins(b, ME);
+    if (winNow > 0) {
+      const tWin: number[] = b.slice();
+      tWin[this.idx(row, selected)] = ME;
+      if (!this.isWin(tWin, row, selected, ME, [])) { return none; }
+      return {
+        valid: true, kind: 'win_now', col: selected, row: row,
+        winNow: winNow, blockNow: 0, myNext: 0, oppNext: 0, centerBonus: 0, score: 0
+      };
+    }
+    const blockNow: number = this.c4ImmediateWins(b, AI);
+    if (blockNow > 0) {
+      const tBlock: number[] = b.slice();
+      tBlock[this.idx(row, selected)] = AI;
+      if (!this.isWin(tBlock, row, selected, AI, [])) { return none; }
+      return {
+        valid: true, kind: blockNow === 1 ? 'block_one' : 'block_multi', col: selected, row: row,
+        winNow: 0, blockNow: blockNow, myNext: 0, oppNext: 0, centerBonus: 0, score: 0
+      };
+    }
+    const after: number[] = b.slice();
+    after[this.idx(row, selected)] = ME;
+    const myNext: number = this.c4ImmediateWins(after, ME);
+    const oppNext: number = this.c4ImmediateWins(after, AI);
+    const bonus: number = 10 - Math.abs(selected - center);
+    const score: number = myNext * 80 - (oppNext > 0 ? 100000 : 0) - oppNext * 500 + bonus;
+    return {
+      valid: true, kind: oppNext > 0 ? 'score_risky' : 'score_safe', col: selected, row: row,
+      winNow: 0, blockNow: 0, myNext: myNext, oppNext: oppNext, centerBonus: bonus, score: score
+    };
+  }
+
+  /** RC600：把实际分支/中间量渲染成18语透明说明；风险分支如实警告，不宣称必胜。 */
+  private whyC4Advice(b: number[], selected: number): string {
+    const a: C4Advice = this.analyzeC4(b, selected);
+    if (!a.valid) { return ''; }
+    const col: string = String(a.col + 1);
+    if (a.kind === 'win_now') {
+      return TG2('思路：下第 {0} 列可立刻连成四子；全场有 {1} 列能一手取胜，按从左到右取第一列。',
+        col, String(a.winNow));
+    }
+    if (a.kind === 'block_one') {
+      return TG2('思路：你现在不能一手连四；只有第 {0} 列能让对手立刻连成四子，先下这里堵住。', col);
+    }
+    if (a.kind === 'block_multi') {
+      return TG2('思路：对手有 {1} 列能立刻连成四子，先堵从左数第一处（第 {0} 列）；但一手堵不完，不能保证守住。',
+        col, String(a.blockNow));
+    }
+    if (a.kind === 'score_safe') {
+      return TG4('思路：暂无一手胜点，按两层启发式评分选列。下第 {0} 列后：你下一手可连四 {1} 个点（×80），对手可立即连四 0 个点，中路加权 +{2}，合计 {3} 分。这是风险参考，不是必胜证明。',
+        col, String(a.myNext), String(a.centerBonus), String(a.score));
+    }
+    if (a.kind === 'score_risky') {
+      // TG4 回填 {0}..{3}；第五个值 score 由本游戏局部填入 {4}，不改共享 TG2/TG4。
+      let out: string = TG4('思路：两层启发式评分选中第 {0} 列：你下一手可连四 {1} 个点（×80）；但对手仍有 {2} 个点能立即连四（每个−500，总计再−100000），中路加权 +{3}，合计 {4} 分。注意：这一手仍挡不住对手立即取胜。',
+        col, String(a.myNext), String(a.oppNext), String(a.centerBonus));
+      out = out.split('{4}').join(String(a.score));
+      return out;
+    }
+    return '';
+  }
+
   /** 提示：报「下第几列」（列号就是玩家要点的东西） */
   private computeHint(): HintResult {
     const t0: number = Date.now();
@@ -432,6 +549,19 @@ export struct GConnectFour {
   private askHint(): void {
     Haptics.tap();
     const r: HintResult = this.computeHint();
+    // RC600：toast仍是原简短推荐；底部原msg持久显示推荐+为什么，便于慢慢读、可复算。
+    if (r.ok && r.cells.length > 0) {
+      const c: number = r.cells[0];
+      const why: string = this.whyC4Advice(this.cells, c);
+      const a: C4Advice = this.analyzeC4(this.cells, c);
+      if (why.length > 0) {
+        this.msg = r.zh + '\n' + why;
+        console.info('C4_HINT_WHY self=ADVICE kind=' + a.kind + ' pickCol=' + String(c + 1)
+          + ' row=' + String(a.row) + ' winNow=' + String(a.winNow) + ' blockNow=' + String(a.blockNow)
+          + ' myNext=' + String(a.myNext) + ' oppNext=' + String(a.oppNext)
+          + ' centerBonus=' + String(a.centerBonus) + ' score=' + String(a.score) + ' whyShown=true');
+      }
+    }
     Hint.toastResult(r, TG('这一步看不出答案'));
   }
 
@@ -516,6 +646,74 @@ export struct GConnectFour {
     const center: number = Math.floor(COLS / 2);
     if (Math.abs(col - center) <= 1) { return TG('占中'); }
     return TG('扩张');
+  }
+
+  /** RC600：固定6行残局文本（X=我，O=对手，.=空）到棋盘；仅自测用，不写状态。 */
+  private c4BoardFromRows(rows: string[]): number[] {
+    const b: number[] = new Array<number>(this.diffTotal * COLS).fill(0);
+    for (let r = 0; r < rows.length; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const ch: string = rows[r].charAt(c);
+        if (ch === 'X') { b[this.idx(r, c)] = ME; }
+        else if (ch === 'O') { b[this.idx(r, c)] = AI; }
+      }
+    }
+    return b;
+  }
+
+  /**
+   * RC600 可复算固定残局自测：普通6行棋盘进入时运行。五局面均为重力合法落子序列的中间态，
+   * 调用实际 bestColIn/analyzeC4/whyC4Advice；只读固定数组，不写@State、不落子、不跑对手AI。
+   */
+  private runC4AdviceTest(): void {
+    const started: number = Date.now();
+    const rowsWin: string[] = ['.......', '.......', '.......', '....X..', 'O...X..', 'O.X.X.O'];
+    const wb: number[] = this.c4BoardFromRows(rowsWin);
+    const wc: number = this.bestColIn(wb);
+    const wa: C4Advice = this.analyzeC4(wb, wc);
+    const wy: string = this.whyC4Advice(wb, wc);
+    const t1: boolean = wc === 4 && wa.valid && wa.kind === 'win_now' && wa.col === 4 && wa.row === 2
+      && wa.winNow === 1 && wa.blockNow === 0 && wy.length > 0 && wy.indexOf('{') < 0 && wy.indexOf('5') >= 0;
+
+    const rowsOne: string[] = ['.......', 'X......', 'X......', 'O....O.', 'X....O.', 'X.OOOXX'];
+    const b1: number[] = this.c4BoardFromRows(rowsOne);
+    const c1: number = this.bestColIn(b1);
+    const a1: C4Advice = this.analyzeC4(b1, c1);
+    const y1: string = this.whyC4Advice(b1, c1);
+    const t2: boolean = c1 === 1 && a1.valid && a1.kind === 'block_one' && a1.col === 1 && a1.row === 5
+      && a1.blockNow === 1 && a1.winNow === 0 && y1.length > 0 && y1.indexOf('{') < 0 && y1.indexOf('2') >= 0;
+
+    const rowsMany: string[] = ['.......', 'X......', 'X....O.', 'O....O.', 'X...XO.', 'X.OOOXX'];
+    const bm: number[] = this.c4BoardFromRows(rowsMany);
+    const cm: number = this.bestColIn(bm);
+    const am: C4Advice = this.analyzeC4(bm, cm);
+    const ym: string = this.whyC4Advice(bm, cm);
+    const t3: boolean = cm === 1 && am.valid && am.kind === 'block_multi' && am.col === 1 && am.blockNow === 2
+      && am.winNow === 0 && ym.length > 0 && ym.indexOf('{') < 0 && ym.indexOf('2') >= 0;
+
+    const rowsEmpty: string[] = ['.......', '.......', '.......', '.......', '.......', '.......'];
+    const be: number[] = this.c4BoardFromRows(rowsEmpty);
+    const ce: number = this.bestColIn(be);
+    const ae: C4Advice = this.analyzeC4(be, ce);
+    const ye: string = this.whyC4Advice(be, ce);
+    const t4: boolean = ce === 3 && ae.valid && ae.kind === 'score_safe' && ae.col === 3 && ae.row === 5
+      && ae.myNext === 0 && ae.oppNext === 0 && ae.centerBonus === 10 && ae.score === 10
+      && ye.length > 0 && ye.indexOf('{') < 0 && ye.indexOf('10') >= 0;
+
+    const rowsRisk: string[] = ['OOX.OXO', 'OXX.XXX', 'XOO.OOO', 'OOX.XOX', 'XXOOXOX', 'XXXOOXO'];
+    const br: number[] = this.c4BoardFromRows(rowsRisk);
+    const cr: number = this.bestColIn(br);
+    const ar: C4Advice = this.analyzeC4(br, cr);
+    const yr: string = this.whyC4Advice(br, cr);
+    const t5: boolean = cr === 3 && ar.valid && ar.kind === 'score_risky' && ar.col === 3 && ar.row === 3
+      && ar.myNext === 1 && ar.oppNext === 1 && ar.centerBonus === 10 && ar.score === -100410
+      && yr.length > 0 && yr.indexOf('{') < 0 && yr.indexOf('-100410') >= 0 && yr.indexOf('100000') >= 0;
+
+    const ok: boolean = t1 && t2 && t3 && t4 && t5;
+    console.info('C4ADVICETEST self=' + (ok ? 'PASS' : 'FAIL')
+      + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4) + ' t5=' + String(t5)
+      + ' ms=' + String(Date.now() - started)
+      + ' refs=win:pickCol5,row2,winNow1|block_one:pickCol2,threats1|block_multi:pickCol2,threats2|safe:pickCol4,my0,opp0,bonus10,score10|risky:pickCol4,row3,my1,opp1,bonus10,score-100410');
   }
 
   private runWhyTest(): void {
@@ -881,9 +1079,10 @@ export struct GConnectFour {
       .borderRadius(Radius.lg)
       .shadow(Shadow.card)
 
+      // RC600：原msg可容纳“推荐+真实搜索理由”多行；正常状态短消息仍按实际行数布局。
       Text(this.msg)
         .fontSize(FontSize.sm)
-        .fontColor(this.over ? (this.won ? Palette.emerald : Palette.rose) : this.theme.inkSoft).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+        .fontColor(this.over ? (this.won ? Palette.emerald : Palette.rose) : this.theme.inkSoft).maxLines(8).textOverflow({ overflow: TextOverflow.Ellipsis })
 
 
       Text(TG('点任意一列（或箭头）投子，横、竖、斜先连成四个就赢'))
