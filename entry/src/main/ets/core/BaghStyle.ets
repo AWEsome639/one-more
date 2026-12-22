@@ -432,6 +432,41 @@ const DINER: Record<string, string> = {
   "desc": "原创复古街坊茶餐厅：四虎化作焦糖虎纹蛋挞守茶桌，与云朵羊客对弈；轻点走步或跃过，淡奶黄、烘烤棕、番茄红、瓷青，全年龄。",
 };
 
+// RC593: 折纸风铃·虎羊折阵（origami，既有全局原创全年龄虚构纸艺手作风）扩至Bagh-Chal虎羊棋第十三非标包/第十四选择（第五风格宿主）；四只朱红纸虎/靛蓝纸羊/暖米和纸盘/紫青琥珀深靛圈；29字段全18语自带（授权DeepSeek草稿，拾海精校EN/DE），复用原创sbagh_origami.png；纯展示不改规则/AI搜索/提示落点/围困/和棋/计分/BAGH日志。虚构手作不对应真实品牌设计师商品展览第三方，无真实认证课程商业安全/现实承诺/IP赌博。
+const ORIGAMI: Record<string, string> = {
+  "title": "折纸风铃·虎羊折阵",
+  "tagline": "四只红纸虎守和纸盘，靛蓝纸羊轻折来闯阵。",
+  "pill_cap": "已轻跃纸羊 {0}/{1} 只",
+  "pill_score": "手帖折痕分 {0}",
+  "pill_goat": "待折纸羊还有 {0} 只",
+  "hint_left": "风铃提示剩 {0}/{1} 次",
+  "status_over": "局终，纸阵收帖",
+  "status_ai": "纸羊轻轻折阵，风铃伴你想一想",
+  "status_your": "轮到红纸虎，沿折痕走一步",
+  "msg_start": "点一只红纸虎，再点高亮落点，和纸折阵开局",
+  "msg_your_turn": "轮到你啦，先点红纸虎，再点高亮纸角落子",
+  "msg_win_stuck": "纸羊被折得无路可走，红纸虎守稳纸阵，这局获胜",
+  "msg_win5": "轻跃折住五只纸羊，把它们请到纸角歇息，手帖成阵，获胜",
+  "msg_draw_nocap": "折来折去一直没跃到纸羊，按规矩握手和棋",
+  "msg_draw_rep": "同一纸阵重复三次，和棋，风铃也认得这枚折痕",
+  "msg_lose": "红纸虎被纸羊围得没处落脚，纸羊赢，抚平纸角再来",
+  "msg_selected": "选好红纸虎：紫圈可走一步，青绿圈可轻跃，琥珀圈标出要轻跃的纸羊",
+  "msg_pick_first": "还没选红纸虎就点纸角，记得先点一只红纸虎哦",
+  "msg_bad_move": "这道折痕走不通，换只红纸虎再试，慢慢来就好",
+  "msg_jump": "风铃一响，红纸虎轻跃过纸羊，把它折到纸角歇息，记一只",
+  "msg_step": "红纸虎沿折痕稳稳走一步，纸角服帖，风铃轻响",
+  "msg_no_hints": "风铃提示用完了，这局靠自己顺着折痕慢慢想",
+  "msg_hint_jump": "风铃提示：从紫圈红纸虎跃到青绿圈，轻跃琥珀圈那只纸羊",
+  "msg_hint_step": "风铃提示：把紫圈里的红纸虎移到青绿圈纸角",
+  "why_jump": "理由：轻跃后阵里还剩 {0} 只纸羊，红纸虎有 {1} 个合法落点",
+  "why_step": "理由：走好这步，红纸虎有 {0} 个合法落点，纸阵更稳",
+  "btn_hint": "问风铃",
+  "btn_restart": "重铺纸阵",
+};
+
+// RC593: 全18语desc为DICT键；Bagh历史统一schema不冗余desc于表，origami新表独立保存，由packDesc本地化读取。
+const ORIGAMI_DESC: string = "原创全年龄虚构纸艺风铃策略小品：红纸鹤、靛蓝玻璃风铃与金铃组成既有原创徽章，是卡通手作玩趣，不对应任何真实纸艺品牌、设计师、商品、展览或第三方角色。暖米和纸铺成五路纸阵，四只朱红纸虎守阵，靛蓝纸羊轻折入场；紫圈表示可沿折痕走一步，青绿圈表示可轻跃，琥珀圈标出被轻跃后去纸角歇息的纸羊，深靛圈选中红纸虎。风铃提示、手帖计分与带理由的温柔建议都只换展示，不替玩家落子、不改变猛虎走步/跃过/围困/和棋与AI判断。纯策略益智娱乐，不提供真实手工艺认证、教学课程、商业或安全承诺，不作现实政治、医疗、法律、财务或胜负预测承诺；无第三方IP、真钱投注抽奖或赌博。规则、AI、提示、计分与日志保持标准。";
+
 export class BaghStyle {
   static readonly STD: string = 'standard';
   static readonly BRAT: string = 'brat';
@@ -446,7 +481,8 @@ export class BaghStyle {
   static readonly JUNGLE: string = 'jungle';
   static readonly TIDE: string = 'tide';
   static readonly DINER: string = 'diner';
-  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin', 'jungle', 'tide', 'diner'];
+  static readonly ORIGAMI: string = 'origami';
+  static readonly IDS: string[] = ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin', 'jungle', 'tide', 'diner', 'origami'];
 
   private static table(pack: string): Record<string, string> {
     if (pack === 'brat') { return BRAT; }
@@ -461,6 +497,7 @@ export class BaghStyle {
     if (pack === 'jungle') { return JUNGLE; }
     if (pack === 'tide') { return TIDE; }
     if (pack === 'diner') { return DINER; }
+    if (pack === 'origami') { return ORIGAMI; }
     return STD;
   }
 
@@ -502,6 +539,7 @@ export class BaghStyle {
     if (pack === 'jungle') { return '🔍'; }
     if (pack === 'tide') { return '🏮'; }
     if (pack === 'diner') { return '🍮'; }
+    if (pack === 'origami') { return '🔔'; }
     return '💡';
   }
 
@@ -545,9 +583,11 @@ export class BaghStyle {
     if (pack === "jungle") { return TG("原创雨林观察站：四虎守藤桥格点，与云朵羊群对弈，轻点走步或跃过；深绿橙奶黄，全年龄。"); }
     if (pack === "tide") { return TG("原创海边灯塔守夜手记：四虎化作琥珀虎灯守藤桥，与云朵羊客对弈；轻点走步或跃过，海盐青、蜜金与珊瑚，全年龄。"); }
     if (pack === "diner") { return TG("原创复古街坊茶餐厅：四虎化作焦糖虎纹蛋挞守茶桌，与云朵羊客对弈；轻点走步或跃过，淡奶黄、烘烤棕、番茄红、瓷青，全年龄。"); }
+    if (pack === 'origami') { return TG(ORIGAMI_DESC); }
     return TG('原始经典风格，默认使用');
   }
 
+  // RC593: origami第五风格宿主接入，hintIcon与packDesc本表读取。
   static pickerTitle(): string { return TG('风格包'); }
   static pickerDesc(): string { return TG('只换语气、排版、配色与徽章；玩法、规则、AI、计分和日志都不变。'); }
 }
