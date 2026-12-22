@@ -1075,3 +1075,19 @@ c542_prevbuild7B5D_evidence、invalid_rc542诊断（不交付）；verify含最�
 **门禁与证据**：GDomineering新入`check_ai_explain.py`（`whyDomiHint/DOMIHINTTEST`）→AICHECK **49/49→50/50**，ADVISORY_INLINE3/3保留；新入`check_ai_display.py`可见原`msg`前缀「建议下高亮这一手」→AIDISPLAY **50→51款**。最终GATES PASS51/51、I18NPH keys7143／placeholder2031。终图三张、三语boot/hint日志、参考脚本/报告、validator/audit/meta/hotfix审计/manifest均在out＋verify；`rc601_final_evidence.json`绑最终73ED与三图SHA。
 
 **边界**：①仅把原有静态启发式的事实与局限讲清，不改`pickMove`/对手AI，不增棋力、不证明最优或必胜；新文案明确总分含已放牌项，不能单凭分数断言挤掉对手。②真实终拍只覆盖终包空盘开局竖方提示；52子反例及非法落点由原生纯函数`DOMIHINTTEST`与独立Python验证，**不是该反例的实际截图**。③仅ZH／EN／DE真机；其他13目标语为授权草稿自动审校，长RU251／ES241／PL234等≤260且maxLines10，但未逐语实拍。④通用撤销标签只改10语译文，视觉只重拍确认EN `Undo`与DE `Zurück`完整；FR/ES/PT/RU/AR/ID/NL/PL共8语缩短值仅DICT/门禁静态核，未逐语重拍。D82A及未热修译文仅隔离非最终。⑤无新游戏／模型／权限／联网／素材；款437／源码514。验毕emu0／crash0／hvigor0、cfg恢复3072、release仅73ED＋两md；Goal active。
+
+> **RC602 AI可解释性门禁补录四款既有WHYTEST（纯工具/文档切片，不改包；最新包仍RC601／73ED；AICHECK54/54 AIDISPLAY55）**：**RC602 是零包体变更的AI可解释性覆盖补录：将四款已有实际讲解调用与原生自测的策略游戏纳入现有门禁，防止回归。**本轮不改APK、不改任何游戏源码、译文、AI、规则、UI或DICT；最新已验证包仍为 **RC601／73ED**（122,628,328B／SHA-256 `73ED158AEC3E29590B33E07937B3053238B17FCC88EFB1EB88ABDFF3D71F5E54`）。款437／源码514／DICT7,198,539B／keys7143／placeholder2031／GATES51道均未变；release仍RC601终包＋两md。
+
+**补录依据（只收真实已有讲解，不把未自测助手强行算入）**：修正首次审计正则误计数后，实际现有AICHECK50个唯一款、AIDISPLAY51个唯一款（GDotsBoxes等早已在表内，不重复计）。未纳管且有实际`whyText`调用、`runWhyTest`、对应`WHYTEST`的共四款：
+- **GAmazons 亚马逊棋**：`whyText(code)`三分支「这一步扩大自己的活动空间／这一步封住对手的路／这一手靠近中心」，提示实际写入既有`msg`「建议：＋whyText」；原生`AMZWHYTEST`核对三支文案。
+- **GBreakthrough 突围棋**：`whyText(code)`「这一步能吃掉对手／这一步更快抵达底线／这一步避开被吃」，同样实际调用写入`msg`；原生`BTWHYTEST`核对三支。
+- **GKonane 孔纳棋**：`whyText(1)`「这一步吃掉对方并留下更多跳法」，实际提示写入`msg`；原生`KONWHYTEST`核对两支定义。
+- **GTafl 板棋**：`whyText(code)`「王越靠近角落越安全／先清开挡路与夹击点」，实际调用写入`msg`；原生`TAFLWHYTEST`核对两支。
+
+GAbalone、GBaghChal、GBeatTrack、GKalah虽有`whyText`类助手，但没有`runWhyTest`与对应WHYTEST，不符合现有可复算讲解证据标准，本轮不塞入、不虚增。
+
+**具体改动**：只在`tools/check_ai_explain.py`的`NEED`增加四条`(文件, whyText, 标签)`，在`tools/check_ai_display.py`的`NEED`增加四条`(文件, msg, 建议：)`注释与条目，各+5行、共+10行。没有新增/修改游戏、译文、包体或原讲解强弱；这些是既有简短理由/标签型解释的回归锁定，不包装为新的强AI或精确数值讲解。
+
+**验证**：①`check_ai_explain.py`退出0：`AICHECK 54/54 款有可复算讲解/建议`（原50项全部保留＋新4项），`ADVISORY_INLINE 3/3`保持不变。②`check_ai_display.py`退出0：`AIDISPLAY PASS（55 款讲解都有显示路径）`（原51＋新4）。③全`check_all.py`退出0：**GATES PASS 51/51**、I18NPH keys7143／placeholder2031不变。④反例fail-closed：在out孤立副本把GAmazons实际`this.whyText(`调用改名→讲解门禁退出1报告AICHECK3/4并点名GAmazons；在临时副本把GTafl可见前缀`建议：`改为`提示：`→显示门禁退出1报告AIDISPLAY FAIL1并点名GTafl。两反例只改out临时副本，仓库游戏源码未改。⑤证据`rc602_gate_audit.txt`、`rc602_negative_tests.txt`、两工具快照在out＋verify。
+
+**边界**：纯工具／文档补录，不新增安装包、真机截图、功能、模型、权限、联网或素材；不冒称四款本轮在真机重新游玩或译文有变动。门禁是源码级静态回归证据，实际算法与文案正确性仍由各游戏既有实现和历史验证负责；本轮把既有WHYTEST与可见路径纳入防误删。提交仅tools两文件＋五文档，emu保持停止、cfg3072，大Goal保持active。

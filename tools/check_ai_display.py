@@ -76,6 +76,11 @@ NEED = [
     ('GBulls.ets', 'msg', '提示：候选还有'),
     ('GChomp.ets', 'msg', '建议：'),
     ('GGoFish.ets', 'msg', '建议：问有没有'),
+    # RC602：四款既有whyText讲解已写入可见msg，补录显示门禁防回归；不改应用/译文/包。
+    ('GAmazons.ets', 'msg', '建议：'),
+    ('GBreakthrough.ets', 'msg', '建议：'),
+    ('GKonane.ets', 'msg', '建议：'),
+    ('GTafl.ets', 'msg', '建议：'),
 ]
 
 FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy|status|hintText)\b')

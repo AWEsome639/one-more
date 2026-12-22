@@ -73,6 +73,11 @@ NEED = [
     ('GFarkle.ets', 'whyFarkle', 'FARKLEWHYTEST'),
     # RC597：CrazyEights建议解释最多非8花色张数、保留/指定花色与万能8策略。
     ('GCrazyEights.ets', 'whyEights', 'EIGHTSWHYTEST'),
+    # RC602：四款既有whyText讲解已实际调用且各有WHYTEST自测，补录既有门禁防回归；不改包。
+    ('GAmazons.ets', 'whyText', 'AMZWHYTEST'),
+    ('GBreakthrough.ets', 'whyText', 'BTWHYTEST'),
+    ('GKonane.ets', 'whyText', 'KONWHYTEST'),
+    ('GTafl.ets', 'whyText', 'TAFLWHYTEST'),
 ]
 
 # RC598：已有内联数值/胜负理由的离线建议，不强行改写其实现为 whyX/runWhyTest；
