@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC629: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC633: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
 budget/selftest contract. RC619 adds the RC618 placed-arrow scoring equivalence contract.
 RC620 adds the RC617 count-only mobility/remainingFor/t9 contract. RC622 adds the RC621
 GAmazons real opponent reply evaluation/t11 contract. RC629 adds the RC628 French GAmazons
-short header title contract (14 checks total).
+short header title contract. RC633 adds the RC632 truthful hint-reason whyCode/t12 contract
+(15 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -167,6 +168,22 @@ def main():
         '"fr": "Jeu des amazones"' not in i18n,
         '"fr": "Échecs Amazon"' in dict_text,
     ))))
+    why_start = amazons.find('private whyCode(meBefore: number, oppBefore: number, meAfter: number, oppAfter: number,')
+    why_end = amazons.find('private runWhyTest(', why_start)
+    why_fn = amazons[why_start:why_end] if why_start >= 0 and why_end > why_start else ''
+    checks.append(('RC632 GAmazons truthful hint reason whyCode / t12 contract', all((
+        'if (oppBefore - oppAfter >= 8) { return 2; }' in why_fn,
+        'if (meAfter - meBefore >= 8) { return 1; }' in why_fn,
+        'if (toDist < fromDist) { return 3; }' in why_fn,
+        'if (oppAfter < oppBefore) { return 2; }' in why_fn,
+        'if (meAfter > meBefore) { return 1; }' in why_fn,
+        'return 0;' in why_fn,
+        'this.whyCode(meBefore, oppBefore, meAfter, oppAfter, mv[0], mv[1]);' in amazons,
+        'else { code = 3; }' not in amazons,
+        "const d: boolean = this.whyText(0) === TG('没有更好的选择');" in amazons,
+        'const t12: boolean = whyTruth;' in amazons,
+        '&& t11 && t12;' in amazons,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -197,7 +214,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC629_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC633_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
