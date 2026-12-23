@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC646: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC649: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -14,7 +14,8 @@ dead fallback branches to the same neutral key and retires the legacy key. RC641
 Breakthrough two-row controls layout contract. RC643 adds the RC642 Breakthrough/Konane
 reachable factual-reason helpers and truth-table contracts. RC645 updates the Breakthrough hint
 call to its difficulty-aware random-disclosure helper. RC646 adds the RC645 Breakthrough Easy
-random-disclosure dispatch and BTWHYTEST contract (20 checks total).
+random-disclosure dispatch and BTWHYTEST contract. RC649 adds the RC648 Japanese Breakthrough
+short game-title / preserved-description contract (21 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -35,6 +36,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 GAMES = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games')
+I18N = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets')
 
 
 def load(name, filename):
@@ -291,6 +293,15 @@ def main():
         "this.btHintText(2, 2) === TG('这一步更快抵达底线')" in breakthrough,
         "this.btHintText(0, 1) === TG('这是当前评估给出的选择');" in breakthrough,
     ))))
+    i18n_text = io.open(I18N, encoding='utf-8').read()
+    bt_name_row = next((line for line in i18n_text.splitlines() if line.strip().startswith('"breakthrough": {"zh-Hant": "突破"')), '')
+    bt_desc_row = next((line for line in i18n_text.splitlines() if line.strip().startswith('"breakthrough": {"zh-Hant": "衝到底線就贏"')), '')
+    checks.append(('RC648 Breakthrough Japanese short game-name title / preserved description contract', all((
+        '"ja": "突破"' in bt_name_row,
+        '"ja": "ブレイクスルー"' not in bt_name_row,
+        '"ja": "飛び越えて取り除き、一つ残す"' in bt_desc_row,
+        i18n_text.count('"ja": "ブレイクスルー"') == 0,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -321,7 +332,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC646_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC649_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

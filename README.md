@@ -1735,3 +1735,16 @@ EN最终初始205,603B/选中203,386B沿用RC639 E073终证：`Hint／Undo／2 p
 - 实际点Hint：原始`BTAI diff=0 cands=8 ms=8`；dump消息 **`提案：かんたんはランダム選択。最善とは限らない`**[120,551][961,673]；按钮下移后ヒント[108,1693][525,1795]／待った[555,1693][972,1795]／2人[108,1825][972,1927]仍全在屏内。[RC648 JA Easy Hint终图218,247B](<C:/biliup/onemore/assets/verify/rc648_breakthrough_ja_dark_easy_hint_random_disclosure_title_fixed.png>)逐字目视：顶栏`突破`与`やさしい`完整、新随机披露两行完整、白棋紫环、棋盘与按钮无裁切。
 
 **证据、门禁与边界**：`rc648_final_evidence.json`绑564D、两终图SHA、日语启动/Hint原始日志、两次dump、meta、预检和17张历史旧6F33图入out＋verify；完整性审计应5/5 PASS。①只改日文游戏名一个译名，改短以适配实际Easy顶栏，无新键/新译文键/删除描述/DICT改行；`langs18`占位一致不变。②最终RC648实际只重拍**日语暗色强制Easy初始与Hint**两图；Normal/Hard及Konane/GAmazons由未改路径与历史证据，不冒称564D重拍；其余16语新随机披露的历史实拍来自旧6F33，仅证明当时对应语无截断，不代替564D逐语回归。③RC647旧6F33日语截断是实测失败，不隐藏不计通过；RC648新日语页头与新文案完整才是最终证据。④仅本机1080×2340暗色手机，不保证浅色/折叠/更窄屏/大字体其他语言顶栏绝无截断；无新游戏/模型/权限/联网/素材，不改AI选点随机评分，无Elo/提速主张。emu0／crash0／hvigor0、cfg3072；Goal active。
+
+> **RC649 永久自检扩为21项：新增RC648 Breakthrough日语短名契约——名称行ja为突破、旧长片假名回流即失败、日文规则描述原句保留（21/21 PASS 442ms；不改包仍RC648／564D）**：**RC649 是零包体验证维护：把RC648刚由最终564D真机验证的日语Breakthrough Easy页头截断修复写入永久自检，使`tools/selfcheck_ai_guardrails.py`从20项扩为21项。**不改APK、产品源码、译文、DICT、AI或UI；最新已验证包仍 **RC648／564D**（122,700,177B／SHA-256 `564DCFFE6523D7B67D7C94BA15D5D89DE0CA8847BCC80B079D2667DE0E534B9F`）。款437／源码514／I18n965,985B／GameI18n7,214,171B／keys7147／placeholder2033／GATES51道不变。
+
+**新增第21项RC648 Breakthrough日语短游戏名／描述保留契约**：只读`entry/src/main/ets/core/I18n.ets`：
+- 定位名称表中以`"breakthrough": {"zh-Hant": "突破"`开头的行，要求该行有`"ja": "突破"`且不含旧`"ja": "ブレイクスルー"`；并要求整份I18n不再出现`"ja": "ブレイクスルー"`，防任何旧长标题回流。
+- 单独定位描述表中以`"breakthrough": {"zh-Hant": "衝到底線就贏"`开头的行，要求`"ja": "飛び越えて取り除き、一つ残す"`原句仍在。该名称与描述两行键名相同，因此必须分开截行；不能直接用全局字符串替换误改描述。
+- 契约确保改短的是顶栏显示的游戏名，规则描述／玩法并未被删改；RC648最终日语初始203,176B与Hint218,247B实拍证明`突破`＋`やさしい`页头与新随机披露同时完整，静态项不替代截图。
+
+**原20项全保留**：真实仓库正例讲解54/54＋ADVISORY_INLINE3/3、显示55；RC603透明评分、RC604德语标题、RC607随机档透明、RC608恢复、RC610强制标签、RC615预算、RC617 mobility/t9、RC618原地占箭/t10、RC621真实对手回应/t11、RC628法语短名/正文、RC632 whyCode/t12、RC634 GAmazons Easy/18语模板、RC639三款中性兜底与旧键退役、RC641 Breakthrough两行布局、RC642 Breakthrough/Konane可达事实理由与真值表、RC645 Breakthrough Easy随机披露与Normal-Hard事实分派；两个临时负例。只读仓库、临时变异自动清理，不写游戏/DICT/HAP。
+
+**实测**：`python -X utf8 tools/selfcheck_ai_guardrails.py`退出0、442ms，21项全PASS末行`RC649_GUARDRAIL_SELFCHECK PASS 21/21; fixtures temporary only; no repo game/DICT/HAP writes`。全量`check_all.py`退出0：GATES PASS51/51、字典缺0、AIDISPLAY55、I18NPH keys7147／placeholder2033、DOCCHECK／OVERVIEWSYNC通过。证据`rc649_selfcheck.txt`、`rc649_gates.txt`、`rc649_final_gates.txt`入out＋verify。
+
+**边界**：纯工具维护，不是新功能／AI／译文改动或重新真机测试；不改RC648标题、布局、提示、AI或性能。契约只防名称退回长片假名并保证描述保留，不证明其他语言在其他主题／折叠屏／更窄设备／大字体下绝无截断；RC648最终只日语暗色强制Easy重拍两图，其余16语新披露历史图来自旧6F33不冒充564D逐语重测。无新游戏/模型/权限/联网/素材，不改AI强度无Elo/提速主张。最新可安装仍RC648／564D；emu停止、cfg3072，大Goal active。
