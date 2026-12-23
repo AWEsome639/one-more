@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC622: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC629: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
 budget/selftest contract. RC619 adds the RC618 placed-arrow scoring equivalence contract.
 RC620 adds the RC617 count-only mobility/remainingFor/t9 contract. RC622 adds the RC621
-GAmazons real opponent reply evaluation/t11 contract (13 checks total).
+GAmazons real opponent reply evaluation/t11 contract. RC629 adds the RC628 French GAmazons
+short header title contract (14 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -161,6 +162,11 @@ def main():
         'if (replyOne !== manualBest || replySampled < replyOne) { replyEquivalent = false; }' in amazons,
         'const t11: boolean = replyEquivalent;' in amazons,
     ))))
+    checks.append(('RC628 GAmazons French short header title / in-game body preserved contract', all((
+        '  "amazons": {"zh-Hant": "亞馬遜棋", "en": "Amazons", "ja": "アマゾン棋", "ko": "아마존 체스", "fr": "Amazones", "de": "Amazonen",' in i18n,
+        '"fr": "Jeu des amazones"' not in i18n,
+        '"fr": "Échecs Amazon"' in dict_text,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -191,7 +197,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC622_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC629_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
