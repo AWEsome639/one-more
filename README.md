@@ -1405,3 +1405,13 @@ EN热座开/关在早期候选已测；AF1F与RC614同布局/事件源码，最�
 负向只在临时目录外的`C:\work-tmp\rc623_bad_manifest.json`副本把`hapBytes`故意+1，**退出1**：HAP项FAIL，其余4项仍PASS，汇总`RC623_RELEASE_INTEGRITY FAIL 4/5`；临时文件用后删除，未改真实manifest或HAP。记录`rc623_integrity_positive.txt`、`rc623_integrity_negative.txt`入out＋verify。
 
 **边界与门禁**：纯工具维护／证据完整性检查，不是产品功能、新AI、译文或重新真机测试，不改变RC621棋力、性能或界面；只证明归档HAP/截图/门禁与manifest所记摘要一致，不证明其数值本身科学充分或棋力强。没有自对弈Elo基准的边界保持；实际延迟仍是同机初始五样本386–426ms中位408，不保证普适。无新游戏/模型/权限/联网/素材/DICT键。最新可安装仍RC621／6440；emu停止、cfg3072，大Goal active。
+
+> **RC624 跨语种真机复核最终未改RC621／6440：意大利语浅色GAmazons最长半宽Suggerimento与整行2 giocatori／选中2 giocatori ✓全显，页头Amazzoni完整；零代码零包体**：**RC624 是零代码、零包体的跨语种真机复核切片：在最终未改的RC621／6440包上，以意大利语浅色normal验证GAmazons两行控件最长的半宽标签也能完整显示。**不改APK、产品源码、AI、译文、DICT或UI；最新可安装仍 **RC621／6440**（122,676,293B／SHA-256 `6440C0116BB919E76EC9851AC710736B0E0AA0E99B64B23D18359D857C891B4D`）。款437／源码514／DICT7,212,751B／keys7146／placeholder2033不变。
+
+**为什么选意大利语**：RC614修两行控件时已用ZH／EN／DE实拍，英语原截断`2 players`修复；其余15语当时仅靠布局与自动门禁未逐语真机。意大利语`Suggerimento`是Hint类最长按钮文本之一（12字符，半宽按钮），`2 giocatori`是较长热座标签（整行）；若最坏标签完整，对小屏/长词布局更有说服力，但不外推剩余所有语言。
+
+**真机证据**：冷启模拟器，`-r`安装未改最终RC621包（**11:27:05 status0**）；启动`--ps gameId amazons --ps lang it --ps theme light --ps diff normal`，pid3531，`THEMEDBG game=amazons dark=false`、`AMZTEST PASS t1…t11`全true、`AMZWHYTEST PASS`。
+- [意大利语初始终图204,265B](<C:/biliup/onemore/assets/verify/rc624_gamazons_it_light_normal_init_long_labels.png>)：页头`Amazzoni`[216,181][372,221]完整；难度`Normale`；正文`Scacchi Amazzone`、引导`Prima volta? Guarda il primo passo`、回合提示`Mossa del bianco: tocca la tua Amazzone`完整。首行紫色`Suggerimento`[108,1595][525,1727]与浅底`Ritira`[555,1595][972,1727]各半宽，**Suggerimento整个词实拍完整无省略号／无裁切**；第二行浅底整宽`2 giocatori`[108,1757][972,1889]完整，棋盘、棋子与规则区域无溢出。
+- [意大利语热座选中终图198,173B](<C:/biliup/onemore/assets/verify/rc624_gamazons_it_light_normal_hotseat_on_long_labels.png>)：实际点击整行热座按钮后，顶部提示变为`Sedia calda: a turni`，`Suggerimento／Ritira`仍完整，整行按钮变绿色并完整显示`2 giocatori ✓`[108,1757][972,1889]。证明选中态长标签、勾号、绿色对浅色背景可读且无截断。
+
+**证据与门禁**：`rc624_final_evidence.json`记录未改HAP SHA/字节、两终图SHA、设备/日志与边界；原始日志`rc624_it_boot_logs.txt`、UI dump入out＋verify。最新可安装仍RC621／6440，release未重编；本轮没有新棋力/性能证据，RC621无Elo基准边界保持。核验后emu0／crash0／hvigor0、cfg3072。**边界**：真实GAmazons截图语种由RC614的ZH／EN／DE＋本轮IT共4种，其他14目标语仍未逐语真机；不代表所有语言都无截断。纯覆盖验证，不是产品功能或新译文。
