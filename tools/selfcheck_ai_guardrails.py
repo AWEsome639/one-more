@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC641: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC643: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -11,7 +11,8 @@ RC635 adds the RC634 GAmazons Easy random-disclosure/all18-template contract. RC
 normal/hard fallback expectation to the neutral evaluated-choice wording. RC638 adds the RC637
 neutral-fallback/all18-template/shared-legacy-key contract. RC639 migrates Breakthrough/Konane
 dead fallback branches to the same neutral key and retires the legacy key. RC641 adds the RC639
-Breakthrough two-row controls layout contract (18 checks total).
+Breakthrough two-row controls layout contract. RC643 adds the RC642 Breakthrough/Konane
+reachable factual-reason helpers and truth-table contracts (19 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -248,6 +249,34 @@ def main():
         bt_ui.count(".height(34).width('100%')") == 1,
         "TG('建议：') + this.whyText(code);" in breakthrough,
     ))))
+    bt_why_start = breakthrough.find('private btWhyCode(')
+    bt_why_end = breakthrough.find('private runWhyTest(', bt_why_start)
+    bt_why_fn = breakthrough[bt_why_start:bt_why_end] if bt_why_start >= 0 and bt_why_end > bt_why_start else ''
+    kon_why_start = konane.find('private konWhyCode(')
+    kon_why_end = konane.find('private runWhyTest(', kon_why_start)
+    kon_why_fn = konane[kon_why_start:kon_why_end] if kon_why_start >= 0 and kon_why_end > kon_why_start else ''
+    checks.append(('RC642 Breakthrough/Konane reachable factual explanation reasons and truth-table contracts', all((
+        'if (cap) { return 1; }' in bt_why_fn,
+        'if (advances) { return 2; }' in bt_why_fn,
+        'if (wasThreatened && nowSafe) { return 3; }' in bt_why_fn,
+        'return 0;' in bt_why_fn,
+        'const code: number = this.btWhyCode(cap, advances, wasThreatened, !stillThreatened);' in breakthrough,
+        'const advances: boolean = this.turn === W ? rTo < rFrom : rTo > rFrom;' in breakthrough,
+        'if (beforeThreats[i] % 100 === from) { wasThreatened = true; break; }' in breakthrough,
+        'if (afterThreats[i] % 100 === to) { stillThreatened = true; break; }' in breakthrough,
+        'this.btWhyCode(false, false, true, true) === 3' in breakthrough,
+        'this.btWhyCode(false, false, false, true) === 0' in breakthrough,
+        'this.btWhyCode(false, false, true, false) === 0' in breakthrough,
+        'if (mineAfter > mineBefore) { return 1; }' in kon_why_fn,
+        'if (oppAfter < oppBefore) { return 2; }' in kon_why_fn,
+        'return 0;' in kon_why_fn,
+        'const mineBefore: number = mv.length;' in konane,
+        'const oppBefore: number = this.jumpsFor(this.cells, WHITE).length;' in konane,
+        'const code: number = this.konWhyCode(mineBefore, oppBefore, mineAfter, oppAfter);' in konane,
+        'this.konWhyCode(4, 5, 5, 8) === 1' in konane,
+        'this.konWhyCode(4, 5, 4, 4) === 2' in konane,
+        'this.konWhyCode(4, 5, 4, 6) === 0' in konane,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -278,7 +307,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC641_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC643_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

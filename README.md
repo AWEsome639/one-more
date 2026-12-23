@@ -1668,3 +1668,16 @@ EN最终初始205,603B/选中203,386B沿用RC639 E073终证：`Hint／Undo／2 p
 - **Konane EN暗色normal pid3806**：force-stop后真实重启最终52A5，`THEMEDBG game=konane dark=true`、**`KONTEST PASS t1…t9`全true、`KONWHYTEST PASS`**。dump页头Konane、Normal、WhiteJump Capture、Hint／Undo／Stop三键、棋盘正常；[终图241,790B](<C:/biliup/onemore/assets/verify/rc642_konane_en_dark_normal_init_factual_reason_changes.png>)目视全显。**未把Konane实际点到跳吃phase2，因此没有新可达理由的Konane提示实拍**；其事实映射由最终AMZWHYTEST等价KONWHYTEST真值表与静态实现支持，本图仅初始UI回归。
 
 **门禁、证据与边界**：证据manifest绑52A5及两终图SHA、BT启动/Hint日志、KN启动日志、三份UI dump、meta、预检入out＋verify；完整性审计应5/5 PASS，最终门禁另存。①仅改讲解文本生成，不改AI选择、搜索、评分、难度、随机；BT `ms=5`单次只说明该次轻，不是性能基准，无Elo/提速主张。②最终真机只EN暗色normal：BT真实显示新推进理由；KN自测通过且初始回归但实际Jump提示未拍。其余17语理由文案未逐语重拍，复用既有18语模板；中性兜底18语仍仅门禁覆盖。③BT `nowSafe`确保所动棋子落点不被反吃，不代表己方其它棋子均安全；理由只说“这一步避开被吃”语境可按该子移动理解。Konane code1要求己方跳数严格增加，不因对手变化抵消；code2只在自己没增加但对手减少时使用，两者都无才中性。④旧键退役后仍keys7147、字典缺0。无新游戏/模型/权限/联网/素材。emu0／crash0／hvigor0、cfg3072；Goal active。
+
+> **RC643 永久自检扩为19项：新增RC642 Breakthrough/Konane可达理由事实化契约——BT真实cap/严格advances/前后movesFor威胁、KO真实前后jumpsFor；真值表齐，防退回过度声称（19/19 PASS 482ms；不改包仍RC642／52A5）**：**RC643 是零包体验证维护：把RC642刚在最终52A5通过并真机验证的Breakthrough／Konane可达理由事实化写入永久自检，使`tools/selfcheck_ai_guardrails.py`从18项扩为19项。**不改APK、产品源码、译文、DICT、AI或UI；最新已验证包仍 **RC642／52A5**（122,692,759B／SHA-256 `52A527ACF063D8359FB3250387E4AD55CEE116DC5EB0B4BB43CE5535DA0E339F`）。款437／源码514／DICT7,214,171B／keys7147／placeholder2033／GATES51道不变。
+
+**新增第19项RC642可达讲解真实性契约**：只读`GBreakthrough.ets`与`GKonane.ets`：
+- **Breakthrough**：截取`btWhyCode`要求`cap→1`、`advances→2`、`wasThreatened&&nowSafe→3`、否则`return0`；要求`hint`实际计算`btWhyCode(cap,advances,wasThreatened,!stillThreatened)`，推进为白`rTo<rFrom`／黑`rTo>rFrom`的严格向底线，前后威胁来自真实`movesFor`目标匹配；要求BTWHYTEST保有原受威胁且后安全→3、原来没受威胁→0、仍受威胁→0等真值例。防退回“进半场即更快抵达”“未验证不被吃”。
+- **Konane**：截取`konWhyCode`要求`mineAfter>mineBefore→1`优先、否则`oppAfter<oppBefore→2`、否则`return0`；要求`hint`实际取`mineBefore=mv.length`、`oppBefore=jumpsFor(WHITE).length`，落子后取真实`mineAfter/oppAfter`并调用`konWhyCode`；KONWHYTEST保有己4→5/对5→8→1、己不变/对5→4→2、己不变/对不变或增至6→0等真值例。防固定宣称“留下更多跳法”。
+它固化理由生成结构与自测真值，不替代最终包已跑出的BTWHYTEST/KONWHYTEST和Breakthrough新推进提示真机实拍；AI选点评分未被契约改动。
+
+**原18项全保留**：真实仓库正例讲解54/54＋ADVISORY_INLINE3/3、显示55；RC603透明评分、RC604德语标题、RC607随机档透明、RC608恢复、RC610强制标签、RC615预算、RC617 mobility/t9、RC618原地占箭/t10、RC621真实对手回应/t11、RC628法语短名/正文、RC632 whyCode/t12、RC634 Easy随机披露/18语模板、RC639三款中性兜底与旧键退役、RC641 Breakthrough两行防截断布局；两个临时负例。只读仓库、临时变异自动清理，不写游戏/DICT/HAP。
+
+**实测**：`python -X utf8 tools/selfcheck_ai_guardrails.py`退出0、482ms，19项全PASS末行`RC643_GUARDRAIL_SELFCHECK PASS 19/19; fixtures temporary only; no repo game/DICT/HAP writes`。全量`check_all.py`退出0：GATES PASS51/51、字典缺0、AIDISPLAY55、I18NPH keys7147／placeholder2033、DOCCHECK／OVERVIEWSYNC通过。证据`rc643_selfcheck.txt`、`rc643_gates.txt`、`rc643_final_gates.txt`入out＋verify。
+
+**边界**：纯工具维护，不是新功能／AI／译文／真机测试；不改变RC642讲解、选点、评分、性能或棋力。契约只防源码结构回退，不证明任意局面话都正确或已逐语目视；RC642最终只有EN暗色normal的BT新推进提示实拍，Konane实际Jump提示未拍，仅KONWHYTEST/静态支持。新18语中性兜底/其他语种理由未逐语重拍。无新游戏/模型/权限/联网/素材，不改AI强度无Elo/提速主张。最新可安装仍RC642／52A5；emu停止、cfg3072，大Goal active。
