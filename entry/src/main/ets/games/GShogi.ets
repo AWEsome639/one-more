@@ -478,6 +478,12 @@ LanRace.noteDone();
     return h[bt];
   }
 
+  /** RC660：桌面走子能提子报真实吃子，否则只报现有评估选择；打入另有原句。 */
+  private shogiHintText(canCapture: boolean): string {
+    if (canCapture) { return TG('提示：可以吃子'); }
+    return TG('提示：') + TG('这是当前评估给出的选择');
+  }
+
   /** 提示：给红方找一步（吃子/升变/推进），并高亮 */
   private hint(): void {
     if (this.over || this.turn !== 1) { return; }
@@ -509,7 +515,7 @@ LanRace.noteDone();
     this.selected = best[0];
     this.targets = [best[1]];
     const cap: number = this.board[best[1]];
-    this.msg = cap !== EMPTY ? TG('提示：可以吃子') : TG('提示：占好位置');
+    this.msg = this.shogiHintText(cap !== EMPTY);
     this.scheduleDraw();
   }
 
@@ -676,7 +682,9 @@ LanRace.noteDone();
     const a: boolean = this.whyShogi([10, 20, 0], -FU).indexOf(TG('吃')) >= 0;
     const b: boolean = this.whyShogi([-FU, 30, 0], EMPTY).indexOf(TG('打入')) >= 0;
     this.board = snap;
-    console.log('SHOGIWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' drop=' + String(b));
+    const c: boolean = this.shogiHintText(true) === TG('提示：可以吃子')
+      && this.shogiHintText(false) === TG('提示：') + TG('这是当前评估给出的选择');
+    console.log('SHOGIWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' drop=' + String(b));
   }
 
   private scheduleDraw(): void { if (this.ready) { this.draw(); } }
@@ -782,7 +790,7 @@ LanRace.noteDone();
         }
         Text(this.msg)
           .fontSize(FontSize.sm).fontColor(this.theme.ink)
-          .fontWeight(FontWeight.Medium).layoutWeight(1).maxLines(1)
+          .fontWeight(FontWeight.Medium).layoutWeight(1).maxLines(2)
         if (this.over) {
           Text(TG('再来一局'))
             .fontSize(FontSize.xs)

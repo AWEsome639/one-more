@@ -338,7 +338,9 @@ LanRace.noteDone();
     const a: boolean = this.whyDraughts(2, false, false).indexOf(TG('吃掉')) >= 0;
     const b: boolean = this.whyDraughts(0, false, true) === TG('升王');
     const c: boolean = this.whyDraughts(0, false, false) === TG('推进');
-    console.log('DRAUGHTWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' king=' + String(b));
+    const d: boolean = this.draughtsHintText(true) === TG('提示：可以吃子')
+      && this.draughtsHintText(false) === TG('提示：') + TG('这是当前评估给出的选择');
+    console.log('DRAUGHTWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' king=' + String(b));
   }
 
   private aiMove(): void {
@@ -626,6 +628,12 @@ LanRace.noteDone();
     .alignItems(HorizontalAlign.Center)
   }
 
+  /** RC660：hint能提子报真实吃子，否则只报现有评估选择，不主观承诺占好位置。 */
+  private draughtsHintText(canCapture: boolean): string {
+    if (canCapture) { return TG('提示：可以吃子'); }
+    return TG('提示：') + TG('这是当前评估给出的选择');
+  }
+
   private hint(): void {
     if (this.over) { return; }
     const ms: DMove[] = this.legalMoves(this.turn);
@@ -636,7 +644,7 @@ LanRace.noteDone();
     }
     this.selected = best.from;
     this.targets = [best.tos[0]];
-    this.msg = best.caps.length > 0 ? TG('提示：可以吃子') : TG('提示：占好位置');
+    this.msg = this.draughtsHintText(best.caps.length > 0);
     this.scheduleDraw();
   }
 }

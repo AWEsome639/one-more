@@ -479,7 +479,9 @@ export struct GXiangqi {
     this.board[to] = P;
     const b: boolean = this.whyXq(from, to, EMPTY) === TG('过河');
     this.board = snap;
-    console.log('XQWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' river=' + String(b));
+    const c: boolean = this.xiangqiHintText(true) === TG('提示：可以吃子')
+      && this.xiangqiHintText(false) === TG('提示：') + TG('这是当前评估给出的选择');
+    console.log('XQWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' river=' + String(b));
   }
 
   private doMove(from: number, to: number): void {
@@ -705,6 +707,12 @@ LanRace.noteDone();
     this.simTimer = setTimeout(() => { this.simTimer = -1; this.stepSelfPlay(); }, 160);
   }
 
+  /** RC660：hint能提子报真实吃子，否则只报现有评估选择，不主观承诺占好位置。 */
+  private xiangqiHintText(canCapture: boolean): string {
+    if (canCapture) { return TG('提示：可以吃子'); }
+    return TG('提示：') + TG('这是当前评估给出的选择');
+  }
+
   /** 提示：红方最优一步（吃子加权 + 子力/过河），显示理由 */
   private hint(): void {
     if (this.over) { return; }
@@ -718,7 +726,7 @@ LanRace.noteDone();
     this.targets = ts;
     this.lastFrom = best[0];
     this.lastTo = best[1];
-    this.msg = cap !== EMPTY ? TG('提示：可以吃子') : TG('提示：占好位置');
+    this.msg = this.xiangqiHintText(cap !== EMPTY);
     this.scheduleDraw();
   }
 

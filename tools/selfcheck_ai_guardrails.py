@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC659: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC660: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -19,7 +19,8 @@ short game-title / preserved-description contract. RC655 adds the RC654 Abalone/
 reachable reasons + retired legacy phrases contract, and the Kalah pit numeric-glyph render
 contract. RC657 adds the RC656 GTafl defender hint neutral evaluated-choice / retired heuristic
 claims contract. RC659 adds the RC658 Jungle factual capture hint / neutral noncapture display
-and shared-key-retention contract (25 checks total).
+capture / neutral contract. RC660 migrates the last four callers of the shared subjective
+position hint to factual-capture/neutral helpers and retires the key (26 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -368,7 +369,7 @@ def main():
     jh_start = jungle.find('private jungleHintText(')
     jh_end = jungle.find('/** 这一步的「为什么」', jh_start)
     jh_fn = jungle[jh_start:jh_end] if jh_start >= 0 and jh_end > jh_start else ''
-    checks.append(('RC658 Jungle factual capture hint / neutral noncapture display / shared-key retention contract', all((
+    checks.append(('RC658 Jungle factual capture hint / neutral noncapture display / shared-key retired-after-all-callers contract', all((
         "if (canCapture) { return TG('提示：可以吃子'); }" in jh_fn,
         "return TG('提示：') + TG('这是当前评估给出的选择');" in jh_fn,
         'this.msg = this.jungleHintText(cap !== EMPTY);' in jungle,
@@ -376,8 +377,34 @@ def main():
         "&& this.jungleHintText(false) === TG('提示：') + TG('这是当前评估给出的选择');" in jungle,
         'a&&b&&c&&d&&e&&f&&g' in jungle,
         "TG('提示：占好位置')" not in jungle,
-        '"提示：占好位置":' in game_i18n_text,
+        '提示：占好位置' not in game_i18n_text,
     ))))
+    rc660_games = [
+        ('GDraughts.ets', 'draughtsHintText', 'this.draughtsHintText(best.caps.length > 0)', 'DRAUGHTWHYTEST'),
+        ('GJunqi.ets', 'junqiHintText', 'this.junqiHintText(this.board[best[1]] !== EMPTY)', 'JQWHYTEST'),
+        ('GShogi.ets', 'shogiHintText', 'this.shogiHintText(cap !== EMPTY)', 'SHOGIWHYTEST'),
+        ('GXiangqi.ets', 'xiangqiHintText', 'this.xiangqiHintText(cap !== EMPTY)', 'XQWHYTEST'),
+    ]
+    rc660_ok = True
+    for fname, helper, call, test_label in rc660_games:
+        src = io.open(os.path.join(GAMES, fname), encoding='utf-8').read()
+        hs = src.find('private ' + helper + '(canCapture: boolean): string {')
+        he = src.find('private ', hs + 10) if hs >= 0 else -1
+        fn = src[hs:he] if hs >= 0 and he > hs else ''
+        rc660_ok = rc660_ok and all((
+            "if (canCapture) { return TG('提示：可以吃子'); }" in fn,
+            "return TG('提示：') + TG('这是当前评估给出的选择');" in fn,
+            call in src,
+            'this.' + helper + '(true) === TG(\'提示：可以吃子\')' in src,
+            'this.' + helper + '(false) === TG(\'提示：\') + TG(\'这是当前评估给出的选择\');' in src,
+            test_label in src,
+            '提示：占好位置' not in src,
+        ))
+        if fname == 'GShogi.ets':
+            rc660_ok = rc660_ok and '.fontWeight(FontWeight.Medium).layoutWeight(1).maxLines(2)' in src
+        if fname == 'GJunqi.ets':
+            rc660_ok = rc660_ok and ".fontWeight(FontWeight.Medium).width('100%').textAlign(TextAlign.Center).maxLines(2)" in src
+    checks.append(('RC660 Draughts/Junqi/Shogi/Xiangqi factual capture hint / neutral noncapture helper / test / retired-key contract', rc660_ok))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -408,7 +435,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC659_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC660_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

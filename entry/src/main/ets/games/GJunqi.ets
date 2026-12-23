@@ -550,7 +550,9 @@ LanRace.noteDone();
     const b: boolean = this.whyJunqi(10, 20, -COMMANDER).indexOf(TG('同归于尽')) >= 0;
     this.board = snap;
     this.revealed = rv;
-    console.log('JQWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' both=' + String(b));
+    const c: boolean = this.junqiHintText(true) === TG('提示：可以吃子')
+      && this.junqiHintText(false) === TG('提示：') + TG('这是当前评估给出的选择');
+    console.log('JQWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' both=' + String(b));
   }
 
   /** 翻棋：AI 没有可动明子时，随机翻开一张暗牌，然后把回合交回 */
@@ -828,9 +830,6 @@ LanRace.noteDone();
           .borderRadius(Radius.full)
           .border({ width: 1, color: this.theme.line })
           .onClick(() => { Haptics.tap(); this.openMode = !this.openMode; this.draw(); })
-        Text(this.msg)
-          .fontSize(FontSize.sm).fontColor(this.theme.ink)
-          .fontWeight(FontWeight.Medium).layoutWeight(1).maxLines(2)
         if (this.over) {
           Text(TG('再来一局'))
             .fontSize(FontSize.xs)
@@ -841,6 +840,11 @@ LanRace.noteDone();
         }
       }
       .width('100%')
+      .justifyContent(FlexAlign.Center)
+      // RC660：三控件后仅余117px曾把英文状态裁成“You play/Hint: you”。消息独立整行，文案/事件/规则不变。
+      Text(this.msg)
+        .fontSize(FontSize.sm).fontColor(this.theme.ink)
+        .fontWeight(FontWeight.Medium).width('100%').textAlign(TextAlign.Center).maxLines(2)
 
       Canvas(this.ctx)
         .width(this.boardSize)
@@ -862,6 +866,12 @@ LanRace.noteDone();
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.sm })
     .alignItems(HorizontalAlign.Center)
+  }
+
+  /** RC660：hint能提子报真实吃子，否则只报现有评估选择，不主观承诺占好位置。 */
+  private junqiHintText(canCapture: boolean): string {
+    if (canCapture) { return TG('提示：可以吃子'); }
+    return TG('提示：') + TG('这是当前评估给出的选择');
   }
 
   private hint(): void {
@@ -887,7 +897,7 @@ LanRace.noteDone();
     this.selected = best[0];
     this.selectedName = NAMES[typeOf(this.board[best[0]])];
     this.targets = [best[1]];
-    this.msg = this.board[best[1]] !== EMPTY ? TG('提示：可以吃子') : TG('提示：占好位置');
+    this.msg = this.junqiHintText(this.board[best[1]] !== EMPTY);
     this.scheduleDraw();
   }
 }
