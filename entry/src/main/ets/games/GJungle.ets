@@ -347,7 +347,7 @@ LanRace.noteDone();
     this.targets = [best[1]];
     this.lastFrom = best[0];
     this.lastTo = best[1];
-    this.msg = cap !== EMPTY ? TG('提示：可以吃子') : TG('提示：占好位置');
+    this.msg = this.jungleHintText(cap !== EMPTY);
     this.scheduleDraw();
   }
 
@@ -391,6 +391,12 @@ LanRace.noteDone();
     return best;
   }
 
+  /** RC658：hint能提子报真实吃子；否则只报当前评估选择，不再主观承诺“占好位置”。 */
+  private jungleHintText(canCapture: boolean): string {
+    if (canCapture) { return TG('提示：可以吃子'); }
+    return TG('提示：') + TG('这是当前评估给出的选择');
+  }
+
   /** 这一步的「为什么」：入穴 / 鼠吃象 / 吃子 / 跳河 / 逼近 / 调整 */
   private whyJungle(code: number): string {
     if (code === 1) { return TG('进入兽穴获胜'); }
@@ -428,7 +434,9 @@ LanRace.noteDone();
     const d: boolean = this.whyJungle(4) === TG('跳过河');
     const e: boolean = this.whyJungle(5) === TG('逼近兽穴');
     const f: boolean = this.whyJungle(6) === TG('调整位置');
-    console.info('JUNGLEWHYTEST self=' + ((a&&b&&c&&d&&e&&f) ? 'PASS' : 'FAIL'));
+    const g: boolean = this.jungleHintText(true) === TG('提示：可以吃子')
+      && this.jungleHintText(false) === TG('提示：') + TG('这是当前评估给出的选择');
+    console.info('JUNGLEWHYTEST self=' + ((a&&b&&c&&d&&e&&f&&g) ? 'PASS' : 'FAIL'));
   }
 
   private aiMove(): void {
