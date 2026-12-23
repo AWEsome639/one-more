@@ -377,6 +377,32 @@ export struct GAmazons {
     return (me - opp) * 10 - centerDist;
   }
 
+  /**
+   * RC621：真正的对手最佳回应估计（困难第二层）。对对手合法走法均匀抽样至多maxReplies个，
+   * 每个走法后枚举落点全部合法箭位，用已优化计数评分取对手最大正差分（>=0）。
+   * 只读cAfterMove：每次在局部slice上applyMove；落箭评分会自动恢复EMPTY。没有合法回应返回0。
+   * 旧的循环重复计算同一常数并未模拟对手；现在才实际"走一步并射箭"比较回应收益。
+   */
+  private bestReplyScore(cAfterMove: number[], oppSide: number, maxReplies: number): number {
+    const replies: number[] = this.allMovesFor(cAfterMove, oppSide);
+    if (replies.length === 0 || maxReplies <= 0) { return 0; }
+    const stride: number = Math.max(1, Math.ceil(replies.length / maxReplies));
+    let best: number = 0;
+    for (let i = 0; i < replies.length; i += stride) {
+      const moveCode: number = replies[i];
+      const from: number = Math.floor(moveCode / 100);
+      const to: number = moveCode % 100;
+      const c3: number[] = cAfterMove.slice();
+      if (!this.applyMove(c3, from, to)) { continue; }
+      const arrows: number[] = this.queenMoves(c3, to);
+      for (let j = 0; j < arrows.length; j++) {
+        const replyScore: number = this.scorePlacedArrow(c3, oppSide, to, arrows[j]);
+        if (replyScore > best) { best = replyScore; }
+      }
+    }
+    return best;
+  }
+
   /** RC615：困难搜索的收手判据（纯函数，供bestMove与自测共用）。rank=0永不提前收手，保证有合法着。 */
   private hardBudgetStop(rank: number, elapsedMs: number): boolean {
     return rank > 0 && elapsedMs > 700;
@@ -444,19 +470,11 @@ export struct GAmazons {
       const r: number = code % 1000;
       let sc: number = scores[idx];
       if (diff === 2) {
-        // 困难：再看对手最佳回应（两层），按 60% 权重扣减
+        // RC621：真正枚举抽样对手走子+所有合法落箭，取对手最大正回应差分，按60%权重扣减。
         const c2: number[] = this.cells.slice();
         this.applyMove(c2, a, t2);
         this.applyArrow(c2, t2, r);
-        const oppMoves: number[] = this.allMovesFor(c2, side === W ? B : W);
-        let oppBest: number = 0;
-        const cap: number = Math.min(oppMoves.length, 40);
-        for (let j = 0; j < cap; j++) {
-          const oa: number = Math.floor(oppMoves[j] / 100);
-          const ot: number = oppMoves[j] % 100;
-          const s2: number = this.remainingFor(c2, side === W ? B : W) - this.remainingFor(c2, side);
-          if (s2 > oppBest) { oppBest = s2; }
-        }
+        const oppBest: number = this.bestReplyScore(c2, side === W ? B : W, 12);
         sc = sc - oppBest * 0.6;
       }
       if (sc > bestScore) { bestScore = sc; best = [a, t2, r]; }
@@ -655,14 +673,38 @@ export struct GAmazons {
     }
     const t10: boolean = scoreEquivalent;
 
+    // 11) RC621：真实对手回应。maxReplies=1应等于独立手工评估首个对手走法+其全部落箭最大值；
+    // 抽样至多12个的回报不得低于只取首个回应；无合法回应必须为0，且不得污染输入c0盘面。
+    let replyEquivalent: boolean = true;
+    const oppFirstMoves: number[] = this.allMovesFor(refBoard, B);
+    const probeReply: number[] = refBoard.slice();
+    let manualBest: number = 0;
+    if (oppFirstMoves.length > 0) {
+      const firstCode: number = oppFirstMoves[0];
+      const firstFrom: number = Math.floor(firstCode / 100);
+      const firstTo: number = firstCode % 100;
+      if (!this.applyMove(probeReply, firstFrom, firstTo)) { replyEquivalent = false; }
+      const probeArrows: number[] = this.queenMoves(probeReply, firstTo);
+      for (let j = 0; j < probeArrows.length; j++) {
+        const v: number = this.scorePlacedArrow(probeReply, B, firstTo, probeArrows[j]);
+        if (v > manualBest) { manualBest = v; }
+      }
+    }
+    const replyOne: number = this.bestReplyScore(refBoard, B, 1);
+    const replySampled: number = this.bestReplyScore(refBoard, B, 12);
+    if (replyOne !== manualBest || replySampled < replyOne) { replyEquivalent = false; }
+    if (this.bestReplyScore(dead, B, 12) !== 0) { replyEquivalent = false; }
+    for (let i = 0; i < refBoard.length; i++) { if (refBoard[i] !== c0[i]) { replyEquivalent = false; break; } }
+    const t11: boolean = replyEquivalent;
+
     this.cells = saved;
     this.turn = savedTurn;
     this.testing = false;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9 && t10;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9 && t10 && t11;
     console.info('AMZTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
       + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
-      + ' t7=' + String(t7) + ' t8=' + String(t8) + ' t9=' + String(t9) + ' t10=' + String(t10));
+      + ' t7=' + String(t7) + ' t8=' + String(t8) + ' t9=' + String(t9) + ' t10=' + String(t10) + ' t11=' + String(t11));
   }
 
   // ───────── 绘制 ─────────
