@@ -327,6 +327,11 @@ export struct GAmazons {
     return (me - opp) * 10 - centerDist;
   }
 
+  /** RC615：困难搜索的收手判据（纯函数，供bestMove与自测共用）。rank=0永不提前收手，保证有合法着。 */
+  private hardBudgetStop(rank: number, elapsedMs: number): boolean {
+    return rank > 0 && elapsedMs > 700;
+  }
+
   /** 返回 [from, to, arrow]；找不到返回空。难度影响搜索面：简单抽样、困难两层 */
   private bestMove(): number[] {
     const side: number = this.turn;
@@ -379,9 +384,8 @@ export struct GAmazons {
     let bestScore: number = -1e9;
     for (let k = 0; k < topN; k++) {
       // 时间预算：困难档最多 700ms，超了就收手（宁可稍弱，不许卡 UI）
-      // RC613：至少先算完第一个候选再允许超时收手。候选生成本身可能已耗时>700ms；
-      // 若k=0就break，best仍空→困难Hint静默、AI可能不出手。保证总有合法best。
-      if (diff === 2 && k > 0 && Date.now() - t0 > 700) { break; }
+      // RC613/RC615：至少先算完第一个候选再允许超时收手；判据抽为纯函数，自测无需每次启动跑重搜索。
+      if (diff === 2 && this.hardBudgetStop(k, Date.now() - t0)) { break; }
       const idx: number = order[k];
       const code: number = cands[idx];
       const a: number = Math.floor(code / 100000);
@@ -561,14 +565,10 @@ export struct GAmazons {
     AppStorage.setOrCreate<string>('forcedDiff', keep);
     const t7: boolean = hardOk && easyOk;
 
-    // 8) RC613：困难档候选生成可能超700ms，仍必须返回完整合法三元组（至少评估首个候选）。
-    AppStorage.setOrCreate<string>('forcedDiff', 'hard');
-    const hm: number[] = this.bestMove();
-    const hardHasMove: boolean = hm.length >= 3 && this.cells[hm[0]] === this.turn
-      && this.legalQueenMove(this.cells, hm[0], hm[1]) && this.cells[hm[1]] === EMPTY
-      && this.cells[hm[2]] === EMPTY && hm[1] !== hm[2];
-    AppStorage.setOrCreate<string>('forcedDiff', keep);
-    const t8: boolean = hardHasMove;
+    // 8) RC615：纯判据真值表。rank=0即使候选生成已超预算也不停（否则best空、Hint/AI失着）；
+    // rank>0且严格超700ms才收手。只测O(1)函数，不在每次启动重复跑困难搜索。
+    const t8: boolean = !this.hardBudgetStop(0, 99999) && !this.hardBudgetStop(1, 700)
+      && this.hardBudgetStop(1, 701) && this.hardBudgetStop(4, 5000);
 
     this.cells = saved;
     this.turn = savedTurn;
