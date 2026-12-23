@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC639: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC641: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -10,7 +10,8 @@ short header title contract. RC633 adds the RC632 truthful hint-reason whyCode/t
 RC635 adds the RC634 GAmazons Easy random-disclosure/all18-template contract. RC637 updates the
 normal/hard fallback expectation to the neutral evaluated-choice wording. RC638 adds the RC637
 neutral-fallback/all18-template/shared-legacy-key contract. RC639 migrates Breakthrough/Konane
-dead fallback branches to the same neutral key and retires the legacy key (17 checks total).
+dead fallback branches to the same neutral key and retires the legacy key. RC641 adds the RC639
+Breakthrough two-row controls layout contract (18 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -234,6 +235,19 @@ def main():
         len(legacy_rows) == 0,
         ('"' + legacy_key + '":') not in dict_text,
     ))))
+    bt_build_at = breakthrough.find('  build() {')
+    bt_ui = breakthrough[bt_build_at:] if bt_build_at >= 0 else ''
+    bt_hint_at = bt_ui.find("Button(TG('提示')).fontSize(FontSize.sm)")
+    bt_undo_at = bt_ui.find("Button(TG('悔棋')).fontSize(FontSize.sm)")
+    bt_mode_at = bt_ui.find("Button(this.hotSeat ? (TG('双人') + ' ✓') : TG('双人')).fontSize(FontSize.sm)")
+    checks.append(('RC641 Breakthrough two-row controls layout guard against three-button truncation', all((
+        bt_hint_at >= 0,
+        bt_undo_at > bt_hint_at,
+        bt_mode_at > bt_undo_at,
+        bt_ui.count('.height(34).layoutWeight(1)') == 2,
+        bt_ui.count(".height(34).width('100%')") == 1,
+        "TG('建议：') + this.whyText(code);" in breakthrough,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -264,7 +278,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC639_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC641_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
