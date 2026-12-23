@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC633: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC635: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
 budget/selftest contract. RC619 adds the RC618 placed-arrow scoring equivalence contract.
 RC620 adds the RC617 count-only mobility/remainingFor/t9 contract. RC622 adds the RC621
 GAmazons real opponent reply evaluation/t11 contract. RC629 adds the RC628 French GAmazons
-short header title contract. RC633 adds the RC632 truthful hint-reason whyCode/t12 contract
-(15 checks total).
+short header title contract. RC633 adds the RC632 truthful hint-reason whyCode/t12 contract.
+RC635 adds the RC634 GAmazons Easy random-disclosure/all18-template contract (16 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -184,6 +184,27 @@ def main():
         'const t12: boolean = whyTruth;' in amazons,
         '&& t11 && t12;' in amazons,
     ))))
+    reason_start = amazons.find('private hintReason(code: number, diff: number): string {')
+    reason_end = amazons.find('private whyCode(', reason_start)
+    reason_fn = amazons[reason_start:reason_end] if reason_start >= 0 and reason_end > reason_start else ''
+    random_key = '简单档随机选的，不一定最好'
+    random_rows = [line for line in dict_text.splitlines() if ('"' + random_key + '":') in line]
+    random_row = random_rows[0] if len(random_rows) == 1 else ''
+    random_locales = ['en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'zh-Hant']
+    checks.append(('RC634 GAmazons Easy random disclosure / all18 template contract', all((
+        "if (diff === 0) { return TG('" + random_key + "'); }" in reason_fn,
+        'return this.whyText(code);' in reason_fn,
+        "TG('建议：') + this.hintReason(code, GameDiff.of('amazons'));" in amazons,
+        "this.hintReason(2, 0) === TG('" + random_key + "')" in amazons,
+        "this.hintReason(0, 0) === TG('" + random_key + "')" in amazons,
+        "this.hintReason(2, 2) === TG('这一步封住对手的路')" in amazons,
+        "this.hintReason(0, 1) === TG('没有更好的选择');" in amazons,
+        len(random_rows) == 1,
+        all(('"' + loc + '":') in random_row for loc in random_locales),
+        '"en": "Easy tier picks randomly; not necessarily best"' in random_row,
+        '"fr": "Facile choisit au hasard ; pas forcément le mieux"' in random_row,
+        '"it": "Facile sceglie a caso; non per forza il migliore"' in random_row,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -214,7 +235,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC633_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC635_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
