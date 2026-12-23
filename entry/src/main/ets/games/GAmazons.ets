@@ -537,10 +537,7 @@ export struct GAmazons {
     this.applyArrow(c, mv[1], mv[2]);
     const meAfter: number = this.remainingFor(c, this.turn);
     const oppAfter: number = this.remainingFor(c, this.turn === W ? B : W);
-    let code: number = 1;
-    if (oppBefore - oppAfter >= 8) { code = 2; }
-    else if (meAfter - meBefore >= 8) { code = 1; }
-    else { code = 3; }
+    const code: number = this.whyCode(meBefore, oppBefore, meAfter, oppAfter, mv[0], mv[1]);
     this.msg = TG('建议：') + this.whyText(code);
     this.tick++;
     this.draw();
@@ -575,11 +572,29 @@ export struct GAmazons {
     return TG('没有更好的选择');
   }
 
+  /**
+   * RC632：只按实际前后计数/位置选择能成立的讲解理由。
+   * 保留原优先阈值；未达阈值时必须真的更靠近中心才可声称“靠近中心”，
+   * 否则只陈述实际发生的活动度变化；都不成立才用引擎兜底文案，不再无条件夸称靠中心。
+   */
+  private whyCode(meBefore: number, oppBefore: number, meAfter: number, oppAfter: number,
+    from: number, to: number): number {
+    if (oppBefore - oppAfter >= 8) { return 2; }
+    if (meAfter - meBefore >= 8) { return 1; }
+    const fromDist: number = Math.abs(this.rowOf(from) - 4.5) + Math.abs(this.colOf(from) - 4.5);
+    const toDist: number = Math.abs(this.rowOf(to) - 4.5) + Math.abs(this.colOf(to) - 4.5);
+    if (toDist < fromDist) { return 3; }
+    if (oppAfter < oppBefore) { return 2; }
+    if (meAfter > meBefore) { return 1; }
+    return 0;
+  }
+
   private runWhyTest(): void {
     const a: boolean = this.whyText(1) === TG('这一步扩大自己的活动空间');
     const b: boolean = this.whyText(2) === TG('这一步封住对手的路');
     const c: boolean = this.whyText(3) === TG('这一手靠近中心');
-    console.info('AMZWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+    const d: boolean = this.whyText(0) === TG('没有更好的选择');
+    console.info('AMZWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
   }
 
   private runSelfTest(): void {
@@ -697,14 +712,31 @@ export struct GAmazons {
     for (let i = 0; i < refBoard.length; i++) { if (refBoard[i] !== c0[i]) { replyEquivalent = false; break; } }
     const t11: boolean = replyEquivalent;
 
+    // 12) RC632：理由必须与实际数量/中心变化相符。更大数值的差分仍是“更靠中心”，
+    // 但中心没更近时绝不能返回3；活动仅小幅改善仍可作真实理由，全无改善才用0兜底。
+    const center: number = 4 * N + 4;
+    const corner: number = 0;
+    const whyTruth: boolean =
+      this.whyCode(10, 10, 10, 2, center, center) === 2 &&
+      this.whyCode(10, 10, 18, 10, center, center) === 1 &&
+      this.whyCode(10, 10, 10, 10, corner, center) === 3 &&
+      this.whyCode(10, 10, 10, 10, center, corner) === 0 &&
+      this.whyCode(10, 10, 10, 9, center, corner) === 2 &&
+      this.whyCode(10, 10, 11, 10, center, corner) === 1 &&
+      this.whyCode(10, 10, 10, 10, center, center) === 0 &&
+      this.whyCode(10, 10, 10, 10, corner, 2 * N + 2) === 3 &&
+      this.whyCode(10, 10, 10, 10, 4 * N + 3, 4 * N + 4) === 3;
+    const t12: boolean = whyTruth;
+
     this.cells = saved;
     this.turn = savedTurn;
     this.testing = false;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9 && t10 && t11;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9 && t10 && t11 && t12;
     console.info('AMZTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
       + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
-      + ' t7=' + String(t7) + ' t8=' + String(t8) + ' t9=' + String(t9) + ' t10=' + String(t10) + ' t11=' + String(t11));
+      + ' t7=' + String(t7) + ' t8=' + String(t8) + ' t9=' + String(t9) + ' t10=' + String(t10) + ' t11=' + String(t11)
+      + ' t12=' + String(t12));
   }
 
   // ───────── 绘制 ─────────
