@@ -2060,3 +2060,12 @@ EN最终初始205,603B/选中203,386B沿用RC639 E073终证：`Hint／Undo／2 p
 - **配对坐标实测**（raw pixels，暗色RC664→RC665）：Hint与AI plays由y433→**421**（−12px＝−4vp），Restart由y577→**553**（−24px＝−8vp）；说明文字bounds由`[61,2015][1020,2113]`高98px（旧仅两行可见、第三行像素被裁）变`[61,1943][1020,2088]`高**145px三行**，顶部上移**72px＝24vp**，底部进入首屏且新浅图同几何。证明确只通过间距收紧换得完整三行。[布局实测记录](<C:/biliup/onemore/assets/verify/rc665_layout_measured.txt>)。
 
 **证据、门禁与边界**：`rc665_final_evidence.json`绑最终03B、两张最终RC665暗浅图SHA、原始日志/正常dump/meta/布局记录入out＋verify；审计实测结果在提交前按实际写入（预期项数非预先宣称）。①只改Checkers布局间距一个值及注释/自检；无新键译文，不改棋盘/按钮/字体大小/颜色/规则/AI/文字内容，滚动能力仍在。②仅Checkers EN Normal暗／浅手机1080×2340已拍；其它17语（德语等更长说明）、浅深其他主题/皮肤、折叠、窄屏、大字体/长辈模式、横屏未逐项验证；收紧间距普适减24vp但长文可能仍换更多行。③首屏说明在英文暗浅已完整；不代表所有语言都一行数固定或完整无滚动；保留Scroll作为兜底。④无性能/Elo/AI强度主张，构建时长只记录；无新游戏/模型/权限/联网/素材。emu0／crash0／hvigor0、cfg3072，Goal active。
+
+> **RC666只读本地化验证 RC665／03B德语暗Normal：Dame等本地化、帮助三行完整`letzte Reihe = Dame (♛)`，bounds y1943–2088高145与英文同范围，蓝红对比保持；德图254454B目视，独立manifest审计4/4 PASS；不改包仍RC665。仅EN暗浅+DE暗验证，其余16语等未穷尽**：
+
+**RC666是最终RC665／03B的只读本地化验证切片，不改源码、自检、HAP，不升包。**RC665只实拍英文暗／浅；本轮补测更长德语暗色Normal，检查首屏说明与对比修复是否保持。
+- EN环境冷启后第一次`lang=de`启动失败10106102纯因模拟器仍锁屏；探测截图确认蓝色桌面解锁后重新启动，不计为产品失败、不把失败／锁屏图当证据。最终03B运行`gameId=checkers lang=de theme=dark diff=normal`：start成功、pid4302、原始`THEMEDBG game=checkers dark=true forcedTheme=dark`、`CHECKERSWHYTEST PASS`。实际触摸停止自动Demo后取正常初态。
+- [德语终图254,454B](<C:/biliup/onemore/assets/verify/rc666_checkers_de_dark_normal_full_help_final.png>)逐张目视：标题`Dame`、首次引导`Erstes Mal? Schau dir den ersten Schritt an`、按钮`Hinweis／KI spielt／Neustart`、计数`Deine Schläge 0／Deine Steine 6／Computersteine 6`全完整；顶部六个亮蓝AI子、底部六个红子清楚，RC664暗色对比修复保持。底部帮助 **`Diagonal ziehen; über einen Gegner ins leere Feld springen schlägt. Springen ist Pflicht und kettenfähig; letzte Reihe = Dame (♛)`** 完整三行，含升王及符号，下方留白。
+- 德语正常dump帮助bounds **`[96,1943][985,2088]`高145px**，与英文RC665的`[61,1943][1020,2088]`高145同一纵向范围；证明确实是更长德语正文在首屏完整容纳，不只英文碰巧短。德语状态提示bounds y1876–1925也在首屏。布局实测与原始日志、dump入out＋verify。
+- `rc666_checkers_de_evidence.json`是该最终03B的独立补充证据（HAP sha03B、德语终图SHA、原日志／dump；引用同包`rc665_final_gates.txt`），只读审计 **PASS 4/4**：[记录](<C:/biliup/onemore/assets/verify/rc666_integrity.txt>)。RC665自身5/5证据不变，未篡改。
+- **覆盖边界**：已实拍Checkers EN暗／浅＋DE暗Normal；德语更长正文这次完整，但不代表其余16语（俄语、波兰语等可能更长）、其它主题/皮肤、折叠、窄屏、大字体/长辈模式、横屏均无需滚动或绝不换行更多。保留Scroll兜底。无新文案/译文/键改动，GameI18n仍7,210,230B／keys7142；最新可安装仍RC665／03B。归档后emu0／crash0、cfg3072，Goal active。
