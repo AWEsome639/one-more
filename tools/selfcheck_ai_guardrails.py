@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC645: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC646: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -13,7 +13,8 @@ neutral-fallback/all18-template/shared-legacy-key contract. RC639 migrates Break
 dead fallback branches to the same neutral key and retires the legacy key. RC641 adds the RC639
 Breakthrough two-row controls layout contract. RC643 adds the RC642 Breakthrough/Konane
 reachable factual-reason helpers and truth-table contracts. RC645 updates the Breakthrough hint
-call to its difficulty-aware random-disclosure helper (19 checks total).
+call to its difficulty-aware random-disclosure helper. RC646 adds the RC645 Breakthrough Easy
+random-disclosure dispatch and BTWHYTEST contract (20 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -278,6 +279,18 @@ def main():
         'this.konWhyCode(4, 5, 4, 4) === 2' in konane,
         'this.konWhyCode(4, 5, 4, 6) === 0' in konane,
     ))))
+    bt_hint_text_start = breakthrough.find('private btHintText(code: number, diff: number): string {')
+    bt_hint_text_end = breakthrough.find('private runWhyTest(', bt_hint_text_start)
+    bt_hint_text_fn = breakthrough[bt_hint_text_start:bt_hint_text_end] if bt_hint_text_start >= 0 and bt_hint_text_end > bt_hint_text_start else ''
+    checks.append(('RC645 Breakthrough Easy random-disclosure dispatch / normal-hard factual contract', all((
+        "if (diff === 0) { return TG('简单档随机选的，不一定最好'); }" in bt_hint_text_fn,
+        'return this.whyText(code);' in bt_hint_text_fn,
+        "TG('建议：') + this.btHintText(code, GameDiff.of('breakthrough'));" in breakthrough,
+        "this.btHintText(2, 0) === TG('简单档随机选的，不一定最好')" in breakthrough,
+        "this.btHintText(0, 0) === TG('简单档随机选的，不一定最好')" in breakthrough,
+        "this.btHintText(2, 2) === TG('这一步更快抵达底线')" in breakthrough,
+        "this.btHintText(0, 1) === TG('这是当前评估给出的选择');" in breakthrough,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -308,7 +321,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC645_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC646_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
