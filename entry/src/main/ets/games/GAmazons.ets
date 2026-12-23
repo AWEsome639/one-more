@@ -538,7 +538,7 @@ export struct GAmazons {
     const meAfter: number = this.remainingFor(c, this.turn);
     const oppAfter: number = this.remainingFor(c, this.turn === W ? B : W);
     const code: number = this.whyCode(meBefore, oppBefore, meAfter, oppAfter, mv[0], mv[1]);
-    this.msg = TG('建议：') + this.whyText(code);
+    this.msg = TG('建议：') + this.hintReason(code, GameDiff.of('amazons'));
     this.tick++;
     this.draw();
   }
@@ -573,6 +573,15 @@ export struct GAmazons {
   }
 
   /**
+   * RC634：简单档是随机抽候选，不能借用最优/封路等理由冒充选择动机。
+   * 全部简单档统一披露随机且不一定最好；普通/困难保留按实际变化生成的whyCode事实理由。
+   */
+  private hintReason(code: number, diff: number): string {
+    if (diff === 0) { return TG('简单档随机选的，不一定最好'); }
+    return this.whyText(code);
+  }
+
+  /**
    * RC632：只按实际前后计数/位置选择能成立的讲解理由。
    * 保留原优先阈值；未达阈值时必须真的更靠近中心才可声称“靠近中心”，
    * 否则只陈述实际发生的活动度变化；都不成立才用引擎兜底文案，不再无条件夸称靠中心。
@@ -594,7 +603,11 @@ export struct GAmazons {
     const b: boolean = this.whyText(2) === TG('这一步封住对手的路');
     const c: boolean = this.whyText(3) === TG('这一手靠近中心');
     const d: boolean = this.whyText(0) === TG('没有更好的选择');
-    console.info('AMZWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
+    const e: boolean = this.hintReason(2, 0) === TG('简单档随机选的，不一定最好')
+      && this.hintReason(0, 0) === TG('简单档随机选的，不一定最好')
+      && this.hintReason(2, 2) === TG('这一步封住对手的路')
+      && this.hintReason(0, 1) === TG('没有更好的选择');
+    console.info('AMZWHYTEST self=' + ((a && b && c && d && e) ? 'PASS' : 'FAIL'));
   }
 
   private runSelfTest(): void {
