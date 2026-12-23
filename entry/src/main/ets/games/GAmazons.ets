@@ -362,6 +362,21 @@ export struct GAmazons {
     return (me - opp) * 10 - centerDist;
   }
 
+  /**
+   * RC618：候选生成外层已合法applyMove到cAfterMove且已验证arrow格为空时，直接在该局部盘面临时落箭、
+   * 复用只计数活动度、立即恢复EMPTY。评分公式与scoreAfter逐值相同，仅省重复slice/合法性搜索。
+   * scoreAfter保留为独立参考实现；t10逐项核对两者得分相等及盘面恢复。
+   */
+  private scorePlacedArrow(cAfterMove: number[], side: number, dest: number, arrow: number): number {
+    if (!this.onBoard(arrow) || cAfterMove[arrow] !== EMPTY) { return -9999; }
+    cAfterMove[arrow] = BLOCK;
+    const me: number = this.remainingFor(cAfterMove, side);
+    const opp: number = this.remainingFor(cAfterMove, side === W ? B : W);
+    cAfterMove[arrow] = EMPTY;
+    const centerDist: number = Math.abs(this.rowOf(dest) - 4.5) + Math.abs(this.colOf(dest) - 4.5);
+    return (me - opp) * 10 - centerDist;
+  }
+
   /** RC615：困难搜索的收手判据（纯函数，供bestMove与自测共用）。rank=0永不提前收手，保证有合法着。 */
   private hardBudgetStop(rank: number, elapsedMs: number): boolean {
     return rank > 0 && elapsedMs > 700;
@@ -400,7 +415,8 @@ export struct GAmazons {
           else if (d === -N || d === N) { if (cc !== c0) { break; } }
           else if (dr !== dc) { break; }
           if (c1[cur] !== EMPTY) { break; }
-          const sc: number = this.scoreAfter(this.cells, side, a, t, cur);
+          // RC618：c1已是合法落子后盘面且cur为空，直接临时占箭评分并恢复，避免每个候选整盘复制重验。
+          const sc: number = this.scorePlacedArrow(c1, side, t, cur);
           cands.push(a * 100000 + t * 1000 + cur);
           scores.push(sc);
           cur = cur + dirs[k];
@@ -615,14 +631,38 @@ export struct GAmazons {
     }
     const t9: boolean = countEquivalent;
 
+    // 10) RC618：已验证落子盘面的原地占箭评分须与独立参考scoreAfter逐值相同，且恢复箭格为空。
+    let scoreEquivalent: boolean = true;
+    const refBoard: number[] = this.initCells();
+    const refMoves: number[] = this.allMovesFor(refBoard, W);
+    if (refMoves.length > 0) {
+      const sampleIdx: number[] = [0, Math.floor(refMoves.length / 2), refMoves.length - 1];
+      for (let si = 0; si < sampleIdx.length; si++) {
+        const code: number = refMoves[sampleIdx[si]];
+        const from: number = Math.floor(code / 100);
+        const dest: number = code % 100;
+        const placed: number[] = refBoard.slice();
+        if (!this.applyMove(placed, from, dest)) { scoreEquivalent = false; continue; }
+        const arrows: number[] = this.queenMoves(placed, dest);
+        const cap: number = Math.min(3, arrows.length);
+        for (let ai = 0; ai < cap; ai++) {
+          const arrow: number = arrows[ai];
+          const refScore: number = this.scoreAfter(refBoard, W, from, dest, arrow);
+          const fastScore: number = this.scorePlacedArrow(placed, W, dest, arrow);
+          if (refScore !== fastScore || placed[arrow] !== EMPTY) { scoreEquivalent = false; }
+        }
+      }
+    }
+    const t10: boolean = scoreEquivalent;
+
     this.cells = saved;
     this.turn = savedTurn;
     this.testing = false;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9 && t10;
     console.info('AMZTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
       + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
-      + ' t7=' + String(t7) + ' t8=' + String(t8) + ' t9=' + String(t9));
+      + ' t7=' + String(t7) + ' t8=' + String(t8) + ' t9=' + String(t9) + ' t10=' + String(t10));
   }
 
   // ───────── 绘制 ─────────
