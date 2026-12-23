@@ -747,6 +747,7 @@ LanRace.noteDone();
     const best: number[] = diff === 0
       ? moves[Math.floor(Math.random() * moves.length)]
       : (diff === 2 ? this.search2(moves, BLACK) : this.chooseAi(moves, BLACK));
+    const cap: number = this.board[best[1]];
     this.board[best[1]] = this.board[best[0]];
     this.board[best[0]] = EMPTY;
     this.lastFrom = best[0];
@@ -759,7 +760,8 @@ LanRace.noteDone();
       this.endGame(false);
       return;
     }
-    this.msg = this.inCheck(RED) ? TG('将军！请应将') : TG('红方走');
+    // RC662：单机AI此路径原先绕过whyXq，最终只显“红方走/请应将”；现在展示由走后棋盘推导的真实/AI中性理由。
+    this.msg = TG('AI：') + this.whyXq(best[0], best[1], cap);
     this.scheduleDraw();
   }
 

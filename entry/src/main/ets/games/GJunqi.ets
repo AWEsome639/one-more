@@ -630,7 +630,8 @@ LanRace.noteDone();
     const flag: boolean = this.doMove(best[0], best[1]);
     if (flag) { this.endGame(false); return; }
     this.turn = 1;
-    this.msg = TG('AI：') + this.whyJunqi(best[0], best[1], qBefore);
+    // RC662：真机发现旧why句缺攻击方名称（AI: takes Lt）。该路径无法可靠还原全部战果主语，统一披露评估选择。
+    this.msg = TG('AI：') + TG('这是当前评估给出的选择');
     this.scheduleDraw();
     if (this.allMoves(1).length === 0) { this.endGame(false); return; }
   }

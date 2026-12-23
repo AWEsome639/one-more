@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC661: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC662: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -21,7 +21,9 @@ contract. RC657 adds the RC656 GTafl defender hint neutral evaluated-choice / re
 claims contract. RC659 adds the RC658 Jungle factual capture hint / neutral noncapture display
 capture / neutral contract. RC660 migrates the last four callers of the shared subjective
 position hint to factual-capture/neutral helpers and retires the key. RC661 removes unsupported
-AI why* progress/improve-position fallbacks in Draughts/Shogi/Xiangqi/Junqi (27 checks total).
+AI why* progress/improve-position fallbacks in Draughts/Shogi/Xiangqi/Junqi. RC662 wires actual
+single-player Xiangqi aiMove replies through whyXq and makes actual Junqi AI replies neutral
+instead of its incomplete missing-attacker sentence (29 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -449,6 +451,27 @@ def main():
         '"推进":' in game_i18n_text,
         '"改善位置":' in game_i18n_text,
     ))))
+    x_ai_start = x_why.find('private aiMove(): void {')
+    x_ai_end = x_why.find('private padY(', x_ai_start)
+    x_ai = x_why[x_ai_start:x_ai_end] if x_ai_start >= 0 and x_ai_end > x_ai_start else ''
+    x_cap_at = x_ai.find('const cap: number = this.board[best[1]];')
+    x_move_at = x_ai.find('this.board[best[1]] = this.board[best[0]];')
+    checks.append(('RC662 Xiangqi actual single-player aiMove captured-target save / whyXq display wiring / old generic overwrite removed contract', all((
+        x_cap_at >= 0 and x_move_at > x_cap_at,
+        "this.msg = TG('AI：') + this.whyXq(best[0], best[1], cap);" in x_ai,
+        "this.msg = this.inCheck(RED) ? TG('将军！请应将') : TG('红方走');" not in x_ai,
+        "this.msg = TG('AI：') + this.whyXq(from, to, cap);" in x_why,
+        "return TG('这是当前评估给出的选择');" in x_fn,
+        "const d: boolean = this.whyXq(from, y, EMPTY) === TG('这是当前评估给出的选择');" in x_why,
+    ))))
+    checks.append(('RC662 Junqi actual single-player aiDo reply neutral truthfulness / incomplete old why sentence no longer displayed contract', all((
+        "this.msg = TG('AI：') + TG('这是当前评估给出的选择');" in j_why,
+        "this.msg = TG('AI：') + this.whyJunqi(best[0], best[1], qBefore);" not in j_why,
+        'const qBefore: number = this.board[best[1]];' in j_why,
+        'const flag: boolean = this.doMove(best[0], best[1]);' in j_why,
+        'if (flag) { this.endGame(false); return; }' in j_why,
+        'this.turn = 1;' in j_why,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -479,7 +502,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC661_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC662_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
