@@ -249,7 +249,7 @@ export struct GNineHoles {
         const i: number = order[k];
         if (this.cells[i] === 0 && this.placed[1] < 3) {
           this.tap(i);
-          if (!this.over) { this.msg = TG('AI：') + this.whyNineHoles(3); }
+          if (!this.over) { this.msg = TG('AI：') + (i === 4 ? TG('占中心') : TG('这是当前评估给出的选择')); }
           return;
         }
       }
@@ -292,7 +292,7 @@ export struct GNineHoles {
           this.cells = c;
           this.sel = -1;
           this.turn = 1;
-          this.msg = TG('AI：') + this.whyNineHoles(2);
+          this.msg = TG('AI：') + TG('这是当前评估给出的选择');
           this.draw();
           return;
         }
@@ -305,7 +305,7 @@ export struct GNineHoles {
     this.sel = -1;
     if (this.winOf(c, 2)) { this.finish(2); return; }
     this.turn = 1;
-    this.msg = TG('AI：') + this.whyNineHoles(4);
+    this.msg = TG('AI：') + TG('这是当前评估给出的选择');
     this.draw();
   }
 

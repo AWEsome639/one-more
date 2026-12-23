@@ -906,7 +906,7 @@ LanRace.noteDone();
     return names[typeOf(p)];
   }
 
-  /** 一步棋的「为什么」：吃子/将军/易位/升变/中心/出子/改善 */
+  /** 一步棋的「为什么」：吃子/将军/易位/升变/中心/出子等事实；其余评估选择只报中性。 */
   private whyMove(mv: CMove, cap: number, checkAfter: boolean): string {
     const p: number = this.board[mv.to] !== EMPTY ? this.board[mv.to] : this.board[mv.from];
     const pt: number = typeOf(p);
@@ -921,7 +921,7 @@ LanRace.noteDone();
     const row: number = Math.floor(mv.to / 8);
     if (pt === P && (col === 3 || col === 4) && (row === 3 || row === 4)) { return TG('占中心'); }
     if ((pt === N || pt === B) && Math.floor(mv.from / 8) === 0) { return TG('出子'); }
-    return TG('改善位置');
+    return TG('这是当前评估给出的选择');
   }
 
   /** 讲解自测：吃子 / 王车易位 */
@@ -932,7 +932,10 @@ LanRace.noteDone();
     this.board[20] = EMPTY;
     const b: boolean = this.whyMove({ from: 4, to: 6, promo: 0, flag: 1 }, EMPTY, false) === TG('王车易位');
     this.board = snap;
-    console.log('CHESSWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' castle=' + String(b));
+    this.board[12] = P;
+    const d: boolean = this.whyMove({ from: 8, to: 12, promo: 0, flag: 0 }, EMPTY, false) === TG('这是当前评估给出的选择');
+    this.board = snap;
+    console.log('CHESSWHYTEST self=' + ((a && b && d) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' castle=' + String(b));
   }
 
   private doAi(mv: CMove): void {

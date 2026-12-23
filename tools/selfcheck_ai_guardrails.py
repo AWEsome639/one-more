@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC662: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC663: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -23,7 +23,9 @@ capture / neutral contract. RC660 migrates the last four callers of the shared s
 position hint to factual-capture/neutral helpers and retires the key. RC661 removes unsupported
 AI why* progress/improve-position fallbacks in Draughts/Shogi/Xiangqi/Junqi. RC662 wires actual
 single-player Xiangqi aiMove replies through whyXq and makes actual Junqi AI replies neutral
-instead of its incomplete missing-attacker sentence (29 checks total).
+instead of its incomplete missing-attacker sentence. RC663 neutralizes unsupported AI fallbacks
+in Chess/NineHoles/Checkers and stops NineHoles from claiming unguaranteed center/block benefits
+(30 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -472,6 +474,35 @@ def main():
         'if (flag) { this.endGame(false); return; }' in j_why,
         'this.turn = 1;' in j_why,
     ))))
+    chess = io.open(os.path.join(GAMES, 'GChess.ets'), encoding='utf-8').read()
+    nine = io.open(os.path.join(GAMES, 'GNineHoles.ets'), encoding='utf-8').read()
+    checkers = io.open(os.path.join(GAMES, 'GCheckers.ets'), encoding='utf-8').read()
+    ch_fn = why_slice(chess, 'private whyMove(', 'private runWhyTest(')
+    nine_ai = why_slice(nine, 'private aiMove(', 'private hint(')
+    ck_fn = why_slice(checkers, 'private whyCheckers(', 'private runWhyTest(')
+    checks.append(('RC663 Chess/NineHoles/Checkers AI explanation factual branches / neutral fallbacks / actual NineHoles display truthfulness contract', all((
+        "return TG('这是当前评估给出的选择');" in ch_fn,
+        "TG('改善位置')" not in ch_fn,
+        "if (mv.flag === 3) { return TG('升变') + this.pname(p); }" in ch_fn,
+        "if (mv.flag === 1) { return TG('王车易位'); }" in ch_fn,
+        "if (checkAfter) { return TG('将军'); }" in ch_fn,
+        "const d: boolean = this.whyMove({ from: 8, to: 12, promo: 0, flag: 0 }, EMPTY, false) === TG('这是当前评估给出的选择');" in chess,
+        'a && b && d' in chess,
+        "return TG('这是当前评估给出的选择');" in ck_fn,
+        "TG('推进')" not in ck_fn,
+        "if (code === 1) { return TG('吃子'); }" in ck_fn,
+        "if (code === 2) { return TG('升王'); }" in ck_fn,
+        "const c: boolean = this.whyCheckers(3) === TG('这是当前评估给出的选择');" in checkers,
+        'a && b && c' in checkers,
+        "this.msg = TG('AI：') + (i === 4 ? TG('占中心') : TG('这是当前评估给出的选择'));" in nine_ai,
+        'whyNineHoles(' not in nine_ai,
+        "this.msg = TG('AI：') + TG('这是当前评估给出的选择');" in nine_ai,
+        "TG('改善位置')" not in nine_ai,
+        "TG('改善位置')" not in ch_fn,
+        '"改善位置":' in game_i18n_text,
+        '"推进":' in game_i18n_text,
+        '"占中心":' in game_i18n_text,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -502,7 +533,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC662_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC663_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

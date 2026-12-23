@@ -575,17 +575,17 @@ export struct GCheckers {
     return n;
   }
 
-  /** 一步的「为什么」：吃子 / 升王 / 推进（纯函数） */
+  /** 一步的「为什么」：真实吃子 / 升王；其余评估选择只报中性。 */
   private whyCheckers(code: number): string {
     if (code === 1) { return TG('吃子'); }
     if (code === 2) { return TG('升王'); }
-    return TG('推进');
+    return TG('这是当前评估给出的选择');
   }
 
   private runWhyTest(): void {
     const a: boolean = this.whyCheckers(1) === TG('吃子');
     const b: boolean = this.whyCheckers(2) === TG('升王');
-    const c: boolean = this.whyCheckers(3) === TG('推进');
+    const c: boolean = this.whyCheckers(3) === TG('这是当前评估给出的选择');
     console.info('CHECKERSWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
   }
 
