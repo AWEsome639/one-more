@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC619: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC620: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
-budget/selftest contract. RC619 adds the RC618 placed-arrow scoring equivalence contract
-(11 checks total).
+budget/selftest contract. RC619 adds the RC618 placed-arrow scoring equivalence contract.
+RC620 adds the RC617 count-only mobility/remainingFor/t9 contract (12 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -123,6 +123,25 @@ def main():
         'const t10: boolean = scoreEquivalent;' in amazons,
         'this.scoreAfter(this.cells, side, a, t, cur)' not in amazons,
     ))))
+    count_start = amazons.find('private countQueenMoves(c: number[], from: number): number {')
+    count_end = amazons.find('private legalQueenMove(', count_start)
+    count_fn = amazons[count_start:count_end] if count_start >= 0 and count_end > count_start else ''
+    remain_start = amazons.find('private remainingFor(c: number[], side: number): number {')
+    remain_end = amazons.find('// ───────── UI 流程', remain_start)
+    remain_fn = amazons[remain_start:remain_end] if remain_start >= 0 and remain_end > remain_start else ''
+    checks.append(('RC617 GAmazons count-only mobility and t9 equivalence contract', all((
+        'private countQueenMoves(c: number[], from: number): number {' in amazons,
+        'let count: number = 0;' in count_fn,
+        'if (c[cur] !== EMPTY) { break; }' in count_fn,
+        'count++;' in count_fn,
+        'return count;' in count_fn,
+        'out.push(' not in count_fn,
+        'total += this.countQueenMoves(c, i);' in remain_fn,
+        'allMovesFor(' not in remain_fn,
+        'return total;' in remain_fn,
+        'if (this.remainingFor(board, side) !== this.allMovesFor(board, side).length) { countEquivalent = false; }' in amazons,
+        'const t9: boolean = countEquivalent;' in amazons,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -153,7 +172,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC619_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC620_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
