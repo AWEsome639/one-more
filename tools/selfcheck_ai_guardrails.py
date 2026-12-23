@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC657: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC659: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -18,7 +18,8 @@ random-disclosure dispatch and BTWHYTEST contract. RC649 adds the RC648 Japanese
 short game-title / preserved-description contract. RC655 adds the RC654 Abalone/Kalah truthful
 reachable reasons + retired legacy phrases contract, and the Kalah pit numeric-glyph render
 contract. RC657 adds the RC656 GTafl defender hint neutral evaluated-choice / retired heuristic
-claims contract (24 checks total).
+claims contract. RC659 adds the RC658 Jungle factual capture hint / neutral noncapture display
+and shared-key-retention contract (25 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -363,6 +364,20 @@ def main():
         '王越靠近角落越安全' not in game_i18n_text,
         '先清开挡路与夹击点' not in game_i18n_text,
     ))))
+    jungle = io.open(os.path.join(GAMES, 'GJungle.ets'), encoding='utf-8').read()
+    jh_start = jungle.find('private jungleHintText(')
+    jh_end = jungle.find('/** 这一步的「为什么」', jh_start)
+    jh_fn = jungle[jh_start:jh_end] if jh_start >= 0 and jh_end > jh_start else ''
+    checks.append(('RC658 Jungle factual capture hint / neutral noncapture display / shared-key retention contract', all((
+        "if (canCapture) { return TG('提示：可以吃子'); }" in jh_fn,
+        "return TG('提示：') + TG('这是当前评估给出的选择');" in jh_fn,
+        'this.msg = this.jungleHintText(cap !== EMPTY);' in jungle,
+        "const g: boolean = this.jungleHintText(true) === TG('提示：可以吃子')" in jungle,
+        "&& this.jungleHintText(false) === TG('提示：') + TG('这是当前评估给出的选择');" in jungle,
+        'a&&b&&c&&d&&e&&f&&g' in jungle,
+        "TG('提示：占好位置')" not in jungle,
+        '"提示：占好位置":' in game_i18n_text,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -393,7 +408,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC657_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC659_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
