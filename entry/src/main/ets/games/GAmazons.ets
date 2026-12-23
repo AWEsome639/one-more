@@ -138,6 +138,38 @@ export struct GAmazons {
     return out;
   }
 
+  /**
+   * RC617：与queenMoves完全相同的八方向射线规则，只返回可达数，不分配/填充落点数组。
+   * 供AI活动度评分remainingFor使用；走法生成仍用allMovesFor/queenMoves原实现。
+   */
+  private countQueenMoves(c: number[], from: number): number {
+    let count: number = 0;
+    const dirs: number[] = [-N, N, -1, 1, -N - 1, -N + 1, N - 1, N + 1];
+    const r0: number = this.rowOf(from);
+    const c0: number = this.colOf(from);
+    for (let k = 0; k < dirs.length; k++) {
+      const d: number = dirs[k];
+      let cur: number = from + d;
+      while (this.onBoard(cur)) {
+        const rr: number = this.rowOf(cur);
+        const cc: number = this.colOf(cur);
+        const dr: number = Math.abs(rr - r0);
+        const dc: number = Math.abs(cc - c0);
+        if (d === -1 || d === 1) {
+          if (rr !== r0) { break; }
+        } else if (d === -N || d === N) {
+          if (cc !== c0) { break; }
+        } else if (dr !== dc) {
+          break;
+        }
+        if (c[cur] !== EMPTY) { break; }
+        count++;
+        cur = cur + d;
+      }
+    }
+    return count;
+  }
+
   private legalQueenMove(c: number[], from: number, to: number): boolean {
     const mv: number[] = this.queenMoves(c, from);
     for (let i = 0; i < mv.length; i++) { if (mv[i] === to) { return true; } }
@@ -178,8 +210,11 @@ export struct GAmazons {
   }
 
   private remainingFor(c: number[], side: number): number {
-    const mv: number[] = this.allMovesFor(c, side);
-    return mv.length;
+    let total: number = 0;
+    for (let i = 0; i < c.length; i++) {
+      if (c[i] === side) { total += this.countQueenMoves(c, i); }
+    }
+    return total;
   }
 
   // ───────── UI 流程 ─────────
@@ -570,14 +605,24 @@ export struct GAmazons {
     const t8: boolean = !this.hardBudgetStop(0, 99999) && !this.hardBudgetStop(1, 700)
       && this.hardBudgetStop(1, 701) && this.hardBudgetStop(4, 5000);
 
+    // 9) RC617：计数实现与完整走法数组长度逐项等价（初始、走射后、只剩一枚被封死的盘面，双方）。
+    let countEquivalent: boolean = true;
+    for (let ci = 0; ci < 3; ci++) {
+      const board: number[] = ci === 0 ? c0 : (ci === 1 ? c1 : dead);
+      for (let side = W; side <= B; side++) {
+        if (this.remainingFor(board, side) !== this.allMovesFor(board, side).length) { countEquivalent = false; }
+      }
+    }
+    const t9: boolean = countEquivalent;
+
     this.cells = saved;
     this.turn = savedTurn;
     this.testing = false;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9;
     console.info('AMZTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
       + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
-      + ' t7=' + String(t7) + ' t8=' + String(t8));
+      + ' t7=' + String(t7) + ' t8=' + String(t8) + ' t9=' + String(t9));
   }
 
   // ───────── 绘制 ─────────
