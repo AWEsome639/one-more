@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC620: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC622: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
 budget/selftest contract. RC619 adds the RC618 placed-arrow scoring equivalence contract.
-RC620 adds the RC617 count-only mobility/remainingFor/t9 contract (12 checks total).
+RC620 adds the RC617 count-only mobility/remainingFor/t9 contract. RC622 adds the RC621
+GAmazons real opponent reply evaluation/t11 contract (13 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -142,6 +143,24 @@ def main():
         'if (this.remainingFor(board, side) !== this.allMovesFor(board, side).length) { countEquivalent = false; }' in amazons,
         'const t9: boolean = countEquivalent;' in amazons,
     ))))
+    reply_start = amazons.find('private bestReplyScore(cAfterMove: number[], oppSide: number, maxReplies: number): number {')
+    reply_end = amazons.find('private hardBudgetStop(', reply_start)
+    reply_fn = amazons[reply_start:reply_end] if reply_start >= 0 and reply_end > reply_start else ''
+    checks.append(('RC621 GAmazons real opponent-reply evaluation and t11 contract', all((
+        'const stride: number = Math.max(1, Math.ceil(replies.length / maxReplies));' in reply_fn,
+        'const c3: number[] = cAfterMove.slice();' in reply_fn,
+        'if (!this.applyMove(c3, from, to)) { continue; }' in reply_fn,
+        'const arrows: number[] = this.queenMoves(c3, to);' in reply_fn,
+        'const replyScore: number = this.scorePlacedArrow(c3, oppSide, to, arrows[j]);' in reply_fn,
+        'if (replyScore > best) { best = replyScore; }' in reply_fn,
+        'return best;' in reply_fn,
+        'const oppBest: number = this.bestReplyScore(c2, side === W ? B : W, 12);' in amazons,
+        'sc = sc - oppBest * 0.6;' in amazons,
+        'const cap: number = Math.min(oppMoves.length, 40);' not in amazons,
+        'const s2: number = this.remainingFor(c2, side === W ? B : W) - this.remainingFor(c2, side);' not in amazons,
+        'if (replyOne !== manualBest || replySampled < replyOne) { replyEquivalent = false; }' in amazons,
+        'const t11: boolean = replyEquivalent;' in amazons,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -172,7 +191,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC620_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC622_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
