@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC669: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC671: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -29,7 +29,8 @@ in Chess/NineHoles/Checkers and stops NineHoles from claiming unguaranteed cente
 (31 checks total). RC665 adds Checkers tighter vertical rhythm for full first-screen help visibility
 without shrinking board/fonts/touch targets. RC667 refines the same spacing to4vp for longer
 Polish two-line status plus three-line help. RC669 reuses the existing HintBar compact-label
-path for overly long Arabic AI button translation (33 checks total).
+path for overly long Arabic AI button translation. RC671 makes ConnectFour non-tactical
+reasons neutral while preserving true immediate win/block (34 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -555,6 +556,20 @@ def main():
         'this.onAutoTap();' in hintbar,
         '.labelStyle(' not in hintbar,
     ))))
+    c4 = io.open(os.path.join(GAMES, 'GConnectFour.ets'), encoding='utf-8').read()
+    c4_why = c4.split('private whyC4(', 1)[-1].split('private c4BoardFromRows', 1)[0]
+    checks.append(('RC671 ConnectFour true immediate win/block facts retained / non-tactical centre-expand subjective claims replaced by existing neutral evaluation fallback / C4WHYTEST contract', all((
+        "if (win) { return TG('连成四子'); }" in c4_why,
+        "if (block) { return TG('挡住你的四'); }" in c4_why,
+        "return TG('这是当前评估给出的选择');" in c4_why,
+        "TG('占中')" not in c4_why and "TG('扩张')" not in c4_why,
+        "const c: boolean = this.whyC4(false, false, Math.floor(COLS / 2)) === TG('这是当前评估给出的选择');" in c4,
+        "const d: boolean = this.whyC4(false, false, 0) === TG('这是当前评估给出的选择');" in c4,
+        "this.whyC4(this.aiWinPick, this.aiBlockPick, pick)" in c4,
+        '"占中":' in game_i18n_text and '"扩张":' in game_i18n_text and '"这是当前评估给出的选择":' in game_i18n_text,
+        'this.aiWinPick = true;' in c4 and 'this.aiBlockPick = true;' in c4,
+        'private bestColIn(' in c4 and 'private analyzeC4(' in c4,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -585,7 +600,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC669_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC671_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

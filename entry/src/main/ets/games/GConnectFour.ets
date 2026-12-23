@@ -643,9 +643,8 @@ export struct GConnectFour {
   private whyC4(win: boolean, block: boolean, col: number): string {
     if (win) { return TG('连成四子'); }
     if (block) { return TG('挡住你的四'); }
-    const center: number = Math.floor(COLS / 2);
-    if (Math.abs(col - center) <= 1) { return TG('占中'); }
-    return TG('扩张');
+    // RC671：只有真实一步胜/必须堵才下事实判断；其余是评分选择，列距不能证明占中/扩张，统一中性句。
+    return TG('这是当前评估给出的选择');
   }
 
   /** RC600：固定6行残局文本（X=我，O=对手，.=空）到棋盘；仅自测用，不写状态。 */
@@ -719,9 +718,9 @@ export struct GConnectFour {
   private runWhyTest(): void {
     const a: boolean = this.whyC4(true, false, 0) === TG('连成四子');
     const b: boolean = this.whyC4(false, true, 0) === TG('挡住你的四');
-    const c: boolean = this.whyC4(false, false, Math.floor(COLS / 2)) === TG('占中');
-    const d: boolean = this.whyC4(false, false, 0) === TG('扩张');
-    console.log('C4WHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL') + ' win=' + String(a) + ' block=' + String(b));
+    const c: boolean = this.whyC4(false, false, Math.floor(COLS / 2)) === TG('这是当前评估给出的选择');
+    const d: boolean = this.whyC4(false, false, 0) === TG('这是当前评估给出的选择');
+    console.log('C4WHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL') + ' win=' + String(a) + ' block=' + String(b) + ' neutral=' + String(c && d));
   }
 
   private aiTurn(): void {
