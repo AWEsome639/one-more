@@ -616,9 +616,14 @@ export struct GAbalone {
   private whyText(mv: number[], side: number): string {
     const st: number[] = this.board.slice();
     const r: number[] = this.apply(st, mv[0], mv[1], mv[2], side);
-    if (this.ejOf(r) > 0) { return TG('这一手能把对手一颗子推出棋盘'); }
-    if (r[0] === 2) { return TG('这一手能推挤对手的阵型'); }
-    return TG('稳稳占住中间位置');
+    return this.abaloneWhyText(this.ejOf(r), r[0]);
+  }
+
+  /** RC654：只报apply可验证事实；普通移动不再无条件声称稳占中间。 */
+  private abaloneWhyText(ejected: number, kind: number): string {
+    if (ejected > 0) { return TG('这一手能把对手一颗子推出棋盘'); }
+    if (kind === 2) { return TG('这一手能推挤对手的阵型'); }
+    return TG('这是当前评估给出的选择');
   }
 
   // ───────── 自测 ─────────
@@ -709,14 +714,18 @@ export struct GAbalone {
     const r10b: number[] = this.apply(s10b, this.ix(2, 0), 0, 2, P);
     const t10: boolean = r10.length === 2 && r10[0] === 1 && r10[1] === 0 && this.ejOf(r10) === 0
       && r10b.length === 2 && r10b[0] === 3 && r10b[1] === 1 && this.ejOf(r10b) === 1;
+    const t11: boolean = this.abaloneWhyText(1, 3) === TG('这一手能把对手一颗子推出棋盘')
+      && this.abaloneWhyText(0, 2) === TG('这一手能推挤对手的阵型')
+      && this.abaloneWhyText(0, 1) === TG('这是当前评估给出的选择')
+      && this.abaloneWhyText(0, 0) === TG('这是当前评估给出的选择');
 
     this.testing = false;
     this.reset();
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9 && t10;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9 && t10 && t11;
     console.info('ABALONETEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4)
       + ' t5=' + String(t5) + ' t6=' + String(t6) + ' t7=' + String(t7) + ' t8=' + String(t8)
-      + ' t9=' + String(t9) + ' t10=' + String(t10) + ' moves=' + String(mv.length));
+      + ' t9=' + String(t9) + ' t10=' + String(t10) + ' t11=' + String(t11) + ' moves=' + String(mv.length));
   }
 
   // ───────── 绘制 ─────────

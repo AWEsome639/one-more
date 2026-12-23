@@ -341,9 +341,14 @@ export struct GKalah {
   private whyText(from: number, side: number): string {
     const p: number[] = this.pits.slice();
     const r: number[] = this.sow(p, from, side);
-    if (r[1] > 0) { return TG('这一手能收成对方的石子'); }
-    if (r[0] === 1) { return TG('这一手落进自己的仓，可以连走'); }
-    return TG('稳稳多拿几颗进仓');
+    return this.kalahWhyText(r[0], r[1]);
+  }
+
+  /** RC654：只报sow可验证的连走/收成；其他走法不再承诺多进仓，统一中性评估句。 */
+  private kalahWhyText(extra: number, captured: number): string {
+    if (captured > 0) { return TG('这一手能收成对方的石子'); }
+    if (extra === 1) { return TG('这一手落进自己的仓，可以连走'); }
+    return TG('这是当前评估给出的选择');
   }
 
   private runSelfTest(): void {
@@ -412,14 +417,18 @@ export struct GKalah {
     const easyOk: boolean = GameDiff.of('kalah') === 0;
     AppStorage.setOrCreate<string>('forcedDiff', keepDiff);
     const t8: boolean = hardOk && easyOk;
+    const t9: boolean = this.kalahWhyText(0, 0) === TG('这是当前评估给出的选择')
+      && this.kalahWhyText(1, 0) === TG('这一手落进自己的仓，可以连走')
+      && this.kalahWhyText(0, 3) === TG('这一手能收成对方的石子')
+      && this.kalahWhyText(1, 3) === TG('这一手能收成对方的石子');
 
     this.testing = false;
     this.reset();
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9;
     console.info('KALAHTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
       + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
-      + ' t7=' + String(t7) + ' t8=' + String(t8));
+      + ' t7=' + String(t7) + ' t8=' + String(t8) + ' t9=' + String(t9));
   }
 
   private hintLines(): string[] {
@@ -433,10 +442,14 @@ export struct GKalah {
 
   @Builder
   private pitButton(i: number, mine: boolean) {
-    Button(String(this.pits[i]))
-      .fontSize(FontSize.md).fontWeight(FontWeight.Bold)
-      .fontColor(mine && this.turn === 0 && !this.over && this.pits[i] > 0
-        ? '#FFFFFF' : Skin.inkColor(this.theme.ink))
+    Button() {
+      // RC654：带标签Button的默认标签样式会把小坑数字4裁成三角；改自定义Text子项，只修渲染。
+      Text(String(this.pits[i]))
+        .fontSize(FontSize.md).fontWeight(FontWeight.Bold)
+        .fontColor(mine && this.turn === 0 && !this.over && this.pits[i] > 0
+          ? '#FFFFFF' : this.theme.ink)
+        .textAlign(TextAlign.Center)
+    }
       .backgroundColor(mine && this.turn === 0 && !this.over && this.pits[i] > 0
         ? Palette.violet : Skin.surfaceBg(this.theme.surfaceAlt))
       .borderRadius(Radius.md)
