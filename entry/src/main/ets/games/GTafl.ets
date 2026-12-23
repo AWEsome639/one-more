@@ -474,19 +474,19 @@ export struct GTafl {
     }
     this.hintIdx = best % 100;
     this.sel = Math.floor(best / 100);
-    this.msg = TG('建议：') + this.whyText(best % 100 === this.kingIndex(this.cells) || this.cells[best % 100] === KING ? 1 : 2);
+    this.msg = TG('建议：') + this.whyText();
     this.tick++;
     this.draw();
   }
 
-  private whyText(code: number): string {
-    if (code === 1) { return TG('王越靠近角落越安全'); }
-    return TG('先清开挡路与夹击点');
+  /** RC656：选点仍用原守方评估，但启发式不是安全/清障的事实证明，统一只报评估选择。 */
+  private whyText(): string {
+    return TG('这是当前评估给出的选择');
   }
 
   private runWhyTest(): void {
-    const a: boolean = this.whyText(1) === TG('王越靠近角落越安全');
-    const b: boolean = this.whyText(2) === TG('先清开挡路与夹击点');
+    const a: boolean = this.whyText() === TG('这是当前评估给出的选择');
+    const b: boolean = this.whyText() === TG('这是当前评估给出的选择');
     console.info('TAFLWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL'));
   }
 
