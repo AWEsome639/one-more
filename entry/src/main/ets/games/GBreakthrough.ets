@@ -392,12 +392,30 @@ export struct GBreakthrough {
     if (this.over || !this.canAct()) { return; }
     const mv: number[] = this.bestMove();
     if (mv.length < 2) { return; }
-    this.hintIdx = mv[1];
-    this.sel = mv[0];
-    const cap: boolean = this.cells[mv[1]] !== EMPTY;
-    const r: number = Math.floor(mv[1] / N);
-    const adv: boolean = (this.turn === W ? r <= 3 : r >= 4);
-    const code: number = cap ? 1 : (adv ? 2 : 3);
+    const from: number = mv[0];
+    const to: number = mv[1];
+    this.hintIdx = to;
+    this.sel = from;
+    const cap: boolean = this.cells[to] !== EMPTY;
+    const rFrom: number = Math.floor(from / N);
+    const rTo: number = Math.floor(to / N);
+    // RC642：只有确实比原位置更接近对方底线才说推进，不再把“进入半场”当已更快抵达底线。
+    const advances: boolean = this.turn === W ? rTo < rFrom : rTo > rFrom;
+    const me: number = this.turn;
+    const oppSide: number = me === W ? B : W;
+    const beforeThreats: number[] = this.movesFor(this.cells, oppSide);
+    let wasThreatened: boolean = false;
+    for (let i = 0; i < beforeThreats.length; i++) {
+      if (beforeThreats[i] % 100 === from) { wasThreatened = true; break; }
+    }
+    const after: number[] = this.cells.slice();
+    this.applyMove(after, from, to);
+    const afterThreats: number[] = this.movesFor(after, oppSide);
+    let stillThreatened: boolean = false;
+    for (let i = 0; i < afterThreats.length; i++) {
+      if (afterThreats[i] % 100 === to) { stillThreatened = true; break; }
+    }
+    const code: number = this.btWhyCode(cap, advances, wasThreatened, !stillThreatened);
     this.msg = TG('建议：') + this.whyText(code);
     this.tick++;
     this.draw();
@@ -424,12 +442,26 @@ export struct GBreakthrough {
     return TG('这是当前评估给出的选择');
   }
 
+  /** RC642：解释只报可验证事实，不改bestMove/evalAfter/任何候选取舍。 */
+  private btWhyCode(cap: boolean, advances: boolean, wasThreatened: boolean, nowSafe: boolean): number {
+    if (cap) { return 1; }
+    if (advances) { return 2; }
+    if (wasThreatened && nowSafe) { return 3; }
+    return 0;
+  }
+
   private runWhyTest(): void {
     const a: boolean = this.whyText(1) === TG('这一步能吃掉对手');
     const b: boolean = this.whyText(2) === TG('这一步更快抵达底线');
     const c: boolean = this.whyText(3) === TG('这一步避开被吃');
     const d: boolean = this.whyText(0) === TG('这是当前评估给出的选择');
-    console.info('BTWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
+    const e: boolean = this.btWhyCode(true, false, false, false) === 1
+      && this.btWhyCode(false, true, false, false) === 2
+      && this.btWhyCode(false, false, true, true) === 3
+      && this.btWhyCode(false, false, false, true) === 0
+      && this.btWhyCode(false, false, true, false) === 0
+      && this.btWhyCode(false, false, false, false) === 0;
+    console.info('BTWHYTEST self=' + ((a && b && c && d && e) ? 'PASS' : 'FAIL'));
   }
 
   private runSelfTest(): void {

@@ -474,6 +474,8 @@ export struct GKonane {
     if (this.over || this.phase !== 2 || this.turn !== BLACK) { return; }
     const mv: number[] = this.jumpsFor(this.cells, BLACK);
     if (mv.length === 0) { return; }
+    const mineBefore: number = mv.length;
+    const oppBefore: number = this.jumpsFor(this.cells, WHITE).length;
     let best: number = mv[0];
     let bestScore: number = -1e9;
     for (let k = 0; k < mv.length; k++) {
@@ -484,9 +486,17 @@ export struct GKonane {
       const score: number = this.jumpsFor(c, BLACK).length * 10 - this.jumpsFor(c, WHITE).length * 6;
       if (score > bestScore) { bestScore = score; best = mv[k]; }
     }
-    this.hintIdx = best % 100;
-    this.sel = Math.floor(best / 100);
-    this.msg = TG('建议：') + this.whyText(1);
+    const bestFrom: number = Math.floor(best / 100);
+    const bestTo: number = best % 100;
+    this.hintIdx = bestTo;
+    this.sel = bestFrom;
+    // RC642：理由由此步前后真实跳数决定；选点仍用原bestScore循环，未改权重或候选。
+    const after: number[] = this.cells.slice();
+    this.applyJump(after, bestFrom, bestTo);
+    const mineAfter: number = this.jumpsFor(after, BLACK).length;
+    const oppAfter: number = this.jumpsFor(after, WHITE).length;
+    const code: number = this.konWhyCode(mineBefore, oppBefore, mineAfter, oppAfter);
+    this.msg = TG('建议：') + this.whyText(code);
     this.tick++;
     this.draw();
   }
@@ -497,11 +507,22 @@ export struct GKonane {
     return TG('这是当前评估给出的选择');
   }
 
+  /** RC642：只有真实跳数改善才用对应理由，否则用中性兜底；不改难度的选点/随机。 */
+  private konWhyCode(mineBefore: number, oppBefore: number, mineAfter: number, oppAfter: number): number {
+    if (mineAfter > mineBefore) { return 1; }
+    if (oppAfter < oppBefore) { return 2; }
+    return 0;
+  }
+
   private runWhyTest(): void {
     const a: boolean = this.whyText(1) === TG('这一步吃掉对方并留下更多跳法');
     const b: boolean = this.whyText(2) === TG('这一步限制对手的活动');
     const d: boolean = this.whyText(0) === TG('这是当前评估给出的选择');
-    console.info('KONWHYTEST self=' + ((a && b && d) ? 'PASS' : 'FAIL'));
+    const e: boolean = this.konWhyCode(4, 5, 5, 8) === 1
+      && this.konWhyCode(4, 5, 4, 4) === 2
+      && this.konWhyCode(4, 5, 4, 5) === 0
+      && this.konWhyCode(4, 5, 4, 6) === 0;
+    console.info('KONWHYTEST self=' + ((a && b && d && e) ? 'PASS' : 'FAIL'));
   }
 
   private runSelfTest(): void {
