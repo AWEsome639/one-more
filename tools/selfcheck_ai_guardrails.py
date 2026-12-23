@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC674: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC675: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -32,7 +32,8 @@ Polish two-line status plus three-line help. RC669 reuses the existing HintBar c
 path for overly long Arabic AI button translation. RC671 makes ConnectFour non-tactical
 reasons neutral while preserving true immediate win/block. RC672 makes Gomoku AI reasons
 classify by exact highest single-direction shape, not summed score. RC674 recalculates Go9
-AI capture/escape facts at unified MCTS/heuristic application outlet (36 checks total).
+AI capture/escape facts at unified MCTS/heuristic application outlet. RC675 makes Gomoku
+heuristic Hint non-tactical wording neutral, keeping real win/block facts (37 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -611,6 +612,17 @@ def main():
         "GoWorker.pick(" in go9 and 'this.applyAiMove(mv);' in go9,
         '"扩张":' in game_i18n_text and '"这是当前评估给出的选择":' in game_i18n_text,
     ))))
+    gmk_hint = gmk.split('private computeHint(): HintResult {', 1)[-1].split('private askAuto(): void {', 1)[0]
+    checks.append(('RC675 Gomoku Hint non-tactical heuristic suggestion neutral / real one-move win or forced block facts retained / no subjective globally-best-shape claim contract', all((
+        "let why: string = TG('这是当前评估给出的选择');" in gmk_hint,
+        "if (fiveAt(this.board, at, HUMAN, this.diffTotal)) {\n      why = TG('下这里直接连五');" in gmk_hint,
+        "} else if (fiveAt(this.board, at, AI, this.diffTotal)) {\n      why = TG('不堵它就连五了');" in gmk_hint,
+        "TG('这里棋形最好')" not in gmk_hint,
+        'const at: number = this.bestMove();' in gmk_hint,
+        'TG2(\'下第 {0} 行第 {1} 列 —— {2}\', r, c, why)' in gmk_hint,
+        '"这里棋形最好":' in game_i18n_text and '"这是当前评估给出的选择":' in game_i18n_text,
+        'const v: number = mine + theirs * 0.95 + bonus;' in gmk,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -641,7 +653,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC674_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC675_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

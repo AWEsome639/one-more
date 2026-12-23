@@ -770,7 +770,8 @@ export struct GGomoku {
     }
     const r: number = Math.floor(at / this.diffTotal) + 1;
     const c: number = at % this.diffTotal + 1;
-    let why: string = TG('这里棋形最好');
+    // RC675：只有真实下一手成五/必须挡五才下事实判断；其它只是启发排序首选，不能声称全局“棋形最好”。
+    let why: string = TG('这是当前评估给出的选择');
     if (fiveAt(this.board, at, HUMAN, this.diffTotal)) {
       why = TG('下这里直接连五');
     } else if (fiveAt(this.board, at, AI, this.diffTotal)) {
