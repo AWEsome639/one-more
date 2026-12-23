@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC649: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC655: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -15,7 +15,9 @@ Breakthrough two-row controls layout contract. RC643 adds the RC642 Breakthrough
 reachable factual-reason helpers and truth-table contracts. RC645 updates the Breakthrough hint
 call to its difficulty-aware random-disclosure helper. RC646 adds the RC645 Breakthrough Easy
 random-disclosure dispatch and BTWHYTEST contract. RC649 adds the RC648 Japanese Breakthrough
-short game-title / preserved-description contract (21 checks total).
+short game-title / preserved-description contract. RC655 adds the RC654 Abalone/Kalah truthful
+reachable reasons + retired legacy phrases contract, and the Kalah pit numeric-glyph render
+contract (23 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -37,6 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 GAMES = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games')
 I18N = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets')
+GAME_I18N = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets')
 
 
 def load(name, filename):
@@ -302,6 +305,50 @@ def main():
         '"ja": "飛び越えて取り除き、一つ残す"' in bt_desc_row,
         i18n_text.count('"ja": "ブレイクスルー"') == 0,
     ))))
+    abalone = io.open(os.path.join(GAMES, 'GAbalone.ets'), encoding='utf-8').read()
+    kalah = io.open(os.path.join(GAMES, 'GKalah.ets'), encoding='utf-8').read()
+    game_i18n_text = io.open(GAME_I18N, encoding='utf-8').read()
+    ab_start = abalone.find('private abaloneWhyText(')
+    ab_end = abalone.find('private runSelfTest(', ab_start)
+    ab_why = abalone[ab_start:ab_end] if ab_start >= 0 and ab_end > ab_start else ''
+    ka_start = kalah.find('private kalahWhyText(')
+    ka_end = kalah.find('private runSelfTest(', ka_start)
+    ka_why = kalah[ka_start:ka_end] if ka_start >= 0 and ka_end > ka_start else ''
+    checks.append(('RC654 Abalone/Kalah reachable factual reasons / neutral fallback / retired overclaim keys contract', all((
+        "if (ejected > 0) { return TG('这一手能把对手一颗子推出棋盘'); }" in ab_why,
+        "if (kind === 2) { return TG('这一手能推挤对手的阵型'); }" in ab_why,
+        "return TG('这是当前评估给出的选择');" in ab_why,
+        'return this.abaloneWhyText(this.ejOf(r), r[0]);' in abalone,
+        "this.abaloneWhyText(0, 1) === TG('这是当前评估给出的选择')" in abalone,
+        "this.abaloneWhyText(0, 0) === TG('这是当前评估给出的选择')" in abalone,
+        "if (captured > 0) { return TG('这一手能收成对方的石子'); }" in ka_why,
+        "if (extra === 1) { return TG('这一手落进自己的仓，可以连走'); }" in ka_why,
+        "return TG('这是当前评估给出的选择');" in ka_why,
+        'return this.kalahWhyText(r[0], r[1]);' in kalah,
+        "this.kalahWhyText(1, 0) === TG('这一手落进自己的仓，可以连走')" in kalah,
+        "this.kalahWhyText(0, 3) === TG('这一手能收成对方的石子')" in kalah,
+        '稳稳占住中间位置' not in abalone,
+        '稳稳多拿几颗进仓' not in kalah,
+        '"稳稳占住中间位置":' not in game_i18n_text,
+        '"稳稳多拿几颗进仓":' not in game_i18n_text,
+    ))))
+    pit_start = kalah.find('private pitButton(')
+    pit_end = kalah.find('build() {', pit_start)
+    pit_fn = kalah[pit_start:pit_end] if pit_start >= 0 and pit_end > pit_start else ''
+    checks.append(('RC654 Kalah pit numeric glyph custom Text render / layout / real tap-handler contract', all((
+        'Button(String(this.pits[i]))' not in pit_fn,
+        'Button() {' in pit_fn,
+        'Text(String(this.pits[i]))' in pit_fn,
+        "? '#FFFFFF' : this.theme.ink)" in pit_fn,
+        '.textAlign(TextAlign.Center)' in pit_fn,
+        '.backgroundColor(' in pit_fn,
+        '.borderRadius(Radius.md)' in pit_fn,
+        '.height(52)' in pit_fn,
+        '.layoutWeight(1)' in pit_fn,
+        '.opacity(this.pits[i] === 0 ? 0.45 : 1)' in pit_fn,
+        '.onClick(() => {' in pit_fn,
+        'if (mine) { this.tapPit(i); }' in pit_fn,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -332,7 +379,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC649_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC655_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
