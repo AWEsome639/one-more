@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC671: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC672: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -30,7 +30,8 @@ in Chess/NineHoles/Checkers and stops NineHoles from claiming unguaranteed cente
 without shrinking board/fonts/touch targets. RC667 refines the same spacing to4vp for longer
 Polish two-line status plus three-line help. RC669 reuses the existing HintBar compact-label
 path for overly long Arabic AI button translation. RC671 makes ConnectFour non-tactical
-reasons neutral while preserving true immediate win/block (34 checks total).
+reasons neutral while preserving true immediate win/block. RC672 makes Gomoku AI reasons
+classify by exact highest single-direction shape, not summed score (35 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -570,6 +571,24 @@ def main():
         'this.aiWinPick = true;' in c4 and 'this.aiBlockPick = true;' in c4,
         'private bestColIn(' in c4 and 'private analyzeC4(' in c4,
     ))))
+    gmk = io.open(os.path.join(GAMES, 'GGomoku.ets'), encoding='utf-8').read()
+    gmk_why = gmk.split('private whyGomoku(', 1)[-1].split('private runWhyTest', 1)[0]
+    checks.append(('RC672 Gomoku exact single-direction shape facts / true win retained / neutral stronger-or-unknown fallback / aiWhy actually rendered in status with lifecycle clears / GOMOKUWHYTEST contract', all((
+        'function pointBestScore(board: number[], x: number, y: number, me: number, size: number): number {' in gmk,
+        "if (opp === 1200 || opp === 3600) { return TG('挡住你的活三或冲四'); }" in gmk_why,
+        "if (mine === 1200) { return TG('做成活三'); }" in gmk_why,
+        "return TG('这是当前评估给出的选择');" in gmk_why,
+        "return TG('扩张要冲');" not in gmk_why and 'opp >= 1200' not in gmk_why and 'mine >= 1200' not in gmk_why,
+        'const opp: number = pointBestScore(snap, x, y, HUMAN, size);' in gmk_why,
+        'const mine: number = pointBestScore(snap, x, y, AI, size);' in gmk_why,
+        "if (win) { return TG('连成五子'); }" in gmk_why,
+        "this.aiWhy = TG('AI：') + this.whyGomoku(snapBefore, idx, win);" in gmk,
+        "if (this.turn === HUMAN && this.aiWhy.length > 0) {\n      return this.aiWhy;" in gmk,
+        'Text(this.statusText())' in gmk,
+        gmk.count('this.aiWhy = \'\';') >= 3,
+        "' blockLive3=' + String(block) + ' ownLive3=' + String(live3) + ' higherNeutral=' + String(higher)" in gmk,
+        '"连成五子":' in game_i18n_text and '"挡住你的活三或冲四":' in game_i18n_text and '"做成活三":' in game_i18n_text and '"扩张要冲":' in game_i18n_text and '"这是当前评估给出的选择":' in game_i18n_text,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -600,7 +619,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC671_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC672_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

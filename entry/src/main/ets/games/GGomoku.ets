@@ -114,6 +114,16 @@ function pointScore(board: number[], x: number, y: number, me: number, size: num
   return total;
 }
 
+/** RC672：只取四方向中最高的单一棋形分；仅用于讲解事实分类，不参与任何选点/评分。 */
+function pointBestScore(board: number[], x: number, y: number, me: number, size: number): number {
+  let best: number = 0;
+  for (let d = 0; d < DIRS.length; d++) {
+    const v: number = shapeScore(buildLine(board, x, y, DIRS[d][0], DIRS[d][1], me, size));
+    if (v > best) { best = v; }
+  }
+  return best;
+}
+
 /** 这一点放 me 之后，能形成"四"或"活三"级别的方向数（≥2 = 双威胁，基本必胜） */
 function threatCount(board: number[], x: number, y: number, me: number, size: number): number {
   let n: number = 0;
@@ -513,6 +523,8 @@ export struct GGomoku {
       this.turn = LanMatch.myTurn() ? HUMAN : AI;
     }
     this.thinking = false;
+    // RC672：新对局不继承上一局理由；AI回复后仅在轮到玩家的未结束本地局显示aiWhy。
+    this.aiWhy = '';
     this.over = false;
     this.settled = false;
     this.winner = EMPTY;
@@ -811,6 +823,8 @@ export struct GGomoku {
       return;
     }
 
+    // RC672：玩家开始下一手，上一条AI理由不再对应当前选择，立即清掉（悔棋/重开同样清理）。
+    this.aiWhy = '';
     const win: boolean = this.place(idx, HUMAN);
     if (LanMatch.isActive()) {
       LanMatch.record(String(idx));      // ★ 先广播（对方要靠这一步才能算出同样的胜负）
@@ -851,29 +865,40 @@ export struct GGomoku {
     }, Motion.slow);
   }
 
-  /** 一步的「为什么」：成五 / 挡你 / 做活三 / 扩张要冲（用落子前盘面复算） */
+  /** RC672：成五/挡冲四活三/做活三用落子前盘面最高单一棋形复算；其余或更强四类不贴主观标签，统一中性。 */
   private whyGomoku(snap: number[], idx: number, win: boolean): string {
     if (win) { return TG('连成五子'); }
     const size: number = this.diffTotal;
     const x: number = idx % size;
     const y: number = Math.floor(idx / size);
-    const opp: number = pointScore(snap, x, y, HUMAN, size);
-    const mine: number = pointScore(snap, x, y, AI, size);
-    if (opp >= 1200) { return TG('挡住你的活三或冲四'); }
-    if (mine >= 1200) { return TG('做成活三'); }
-    return TG('扩张要冲');
+    // pointScore 是四方向和，四个眠三(320×4=1280)会被>=1200误当活三；此处必须看单一方向最高形。
+    const opp: number = pointBestScore(snap, x, y, HUMAN, size);
+    const mine: number = pointBestScore(snap, x, y, AI, size);
+    // 仅精确的活三1200或冲四/跳四3600命中既有短语；活四12000等更强或混合形不简称为活三/冲四。
+    if (opp === 1200 || opp === 3600) { return TG('挡住你的活三或冲四'); }
+    if (mine === 1200) { return TG('做成活三'); }
+    return TG('这是当前评估给出的选择');
   }
 
   private runWhyTest(): void {
     const size: number = 15;
-    const snap: number[] = [];
-    for (let i = 0; i < size * size; i++) { snap.push(EMPTY); }
+    const snap: number[] = new Array<number>(size * size).fill(EMPTY);
+    // 空点(7,7)若由你落子，与左侧(7,5)(7,6)成两端空的活三；不是必挡的四。
     snap[7 * size + 5] = HUMAN;
     snap[7 * size + 6] = HUMAN;
-    snap[7 * size + 7] = HUMAN;
-    const block: boolean = this.whyGomoku(snap, 7 * size + 8, false).indexOf(TG('挡')) >= 0;
+    const block: boolean = this.whyGomoku(snap, 7 * size + 7, false) === TG('挡住你的活三或冲四');
     const win: boolean = this.whyGomoku(snap, 7 * size + 8, true) === TG('连成五子');
-    console.log('GOMOKUWHYTEST self=' + ((block && win) ? 'PASS' : 'FAIL') + ' block=' + String(block) + ' win=' + String(win));
+    const own: number[] = new Array<number>(size * size).fill(EMPTY);
+    // 同形换成AI自己的子：落(7,7)确实做成活三。
+    own[7 * size + 5] = AI;
+    own[7 * size + 6] = AI;
+    const live3: boolean = this.whyGomoku(own, 7 * size + 7, false) === TG('做成活三');
+    // AI已有(7,5)(7,6)(7,7)，落(7,8)是活四12000：更强，但旧代码也统称活三；现在必须中性。
+    own[7 * size + 7] = AI;
+    const higher: boolean = this.whyGomoku(own, 7 * size + 8, false) === TG('这是当前评估给出的选择');
+    const empty: boolean = this.whyGomoku(snap, 0, false) === TG('这是当前评估给出的选择');
+    const ok: boolean = block && win && live3 && higher && empty;
+    console.log('GOMOKUWHYTEST self=' + (ok ? 'PASS' : 'FAIL') + ' win=' + String(win) + ' blockLive3=' + String(block) + ' ownLive3=' + String(live3) + ' higherNeutral=' + String(higher) + ' emptyNeutral=' + String(empty));
   }
 
   /** 电脑落子 */
@@ -954,6 +979,7 @@ export struct GGomoku {
       n++;
     }
     this.board = b;
+    this.aiWhy = '';
     this.turn = HUMAN;
     this.steps = this.history.length;
     this.lastMove = this.history.length > 0 ? this.history[this.history.length - 1] : -1;
@@ -998,7 +1024,14 @@ export struct GGomoku {
     if (LanMatch.isActive()) {
       return this.turn === HUMAN ? TG('联机：轮到你落子（你 ●）') : TG('联机：等对手落子…');
     }
-    return this.thinking ? TG('电脑正在算…') : TG('轮到你落子（黑先）');
+    if (this.thinking) {
+      return TG('电脑正在算…');
+    }
+    // RC672：AI刚回复时显示真实事实/中性理由（此前aiWhy只写不读真机无从看见）；玩家继续/悔棋/重开已清空。
+    if (this.turn === HUMAN && this.aiWhy.length > 0) {
+      return this.aiWhy;
+    }
+    return TG('轮到你落子（黑先）');
   }
 
   build() {
