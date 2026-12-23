@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC655: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC657: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -17,7 +17,8 @@ call to its difficulty-aware random-disclosure helper. RC646 adds the RC645 Brea
 random-disclosure dispatch and BTWHYTEST contract. RC649 adds the RC648 Japanese Breakthrough
 short game-title / preserved-description contract. RC655 adds the RC654 Abalone/Kalah truthful
 reachable reasons + retired legacy phrases contract, and the Kalah pit numeric-glyph render
-contract (23 checks total).
+contract. RC657 adds the RC656 GTafl defender hint neutral evaluated-choice / retired heuristic
+claims contract (24 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -349,6 +350,19 @@ def main():
         '.onClick(() => {' in pit_fn,
         'if (mine) { this.tapPit(i); }' in pit_fn,
     ))))
+    tafl = io.open(os.path.join(GAMES, 'GTafl.ets'), encoding='utf-8').read()
+    tafl_why_start = tafl.find('private whyText(): string {')
+    tafl_why_end = tafl.find('private runWhyTest(', tafl_why_start)
+    tafl_why_fn = tafl[tafl_why_start:tafl_why_end] if tafl_why_start >= 0 and tafl_why_end > tafl_why_start else ''
+    checks.append(('RC656 GTafl defender hint neutral evaluated-choice / retired heuristic claims contract', all((
+        "return TG('这是当前评估给出的选择');" in tafl_why_fn,
+        "this.msg = TG('建议：') + this.whyText();" in tafl,
+        "const a: boolean = this.whyText() === TG('这是当前评估给出的选择');" in tafl,
+        '王越靠近角落越安全' not in tafl,
+        '先清开挡路与夹击点' not in tafl,
+        '王越靠近角落越安全' not in game_i18n_text,
+        '先清开挡路与夹击点' not in game_i18n_text,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -379,7 +393,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC655_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC657_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
