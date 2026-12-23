@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC643: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC645: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -12,7 +12,8 @@ normal/hard fallback expectation to the neutral evaluated-choice wording. RC638 
 neutral-fallback/all18-template/shared-legacy-key contract. RC639 migrates Breakthrough/Konane
 dead fallback branches to the same neutral key and retires the legacy key. RC641 adds the RC639
 Breakthrough two-row controls layout contract. RC643 adds the RC642 Breakthrough/Konane
-reachable factual-reason helpers and truth-table contracts (19 checks total).
+reachable factual-reason helpers and truth-table contracts. RC645 updates the Breakthrough hint
+call to its difficulty-aware random-disclosure helper (19 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -247,7 +248,7 @@ def main():
         bt_mode_at > bt_undo_at,
         bt_ui.count('.height(34).layoutWeight(1)') == 2,
         bt_ui.count(".height(34).width('100%')") == 1,
-        "TG('建议：') + this.whyText(code);" in breakthrough,
+        "TG('建议：') + this.btHintText(code, GameDiff.of('breakthrough'));" in breakthrough,
     ))))
     bt_why_start = breakthrough.find('private btWhyCode(')
     bt_why_end = breakthrough.find('private runWhyTest(', bt_why_start)
@@ -307,7 +308,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC643_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC645_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

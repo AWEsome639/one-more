@@ -416,7 +416,7 @@ export struct GBreakthrough {
       if (afterThreats[i] % 100 === to) { stillThreatened = true; break; }
     }
     const code: number = this.btWhyCode(cap, advances, wasThreatened, !stillThreatened);
-    this.msg = TG('建议：') + this.whyText(code);
+    this.msg = TG('建议：') + this.btHintText(code, GameDiff.of('breakthrough'));
     this.tick++;
     this.draw();
   }
@@ -450,6 +450,12 @@ export struct GBreakthrough {
     return 0;
   }
 
+  /** RC645：Easy在评分前3候选中随机抽，统一披露随机不一定最好；普通/困难仍用真实事实理由。 */
+  private btHintText(code: number, diff: number): string {
+    if (diff === 0) { return TG('简单档随机选的，不一定最好'); }
+    return this.whyText(code);
+  }
+
   private runWhyTest(): void {
     const a: boolean = this.whyText(1) === TG('这一步能吃掉对手');
     const b: boolean = this.whyText(2) === TG('这一步更快抵达底线');
@@ -461,7 +467,11 @@ export struct GBreakthrough {
       && this.btWhyCode(false, false, false, true) === 0
       && this.btWhyCode(false, false, true, false) === 0
       && this.btWhyCode(false, false, false, false) === 0;
-    console.info('BTWHYTEST self=' + ((a && b && c && d && e) ? 'PASS' : 'FAIL'));
+    const f: boolean = this.btHintText(2, 0) === TG('简单档随机选的，不一定最好')
+      && this.btHintText(0, 0) === TG('简单档随机选的，不一定最好')
+      && this.btHintText(2, 2) === TG('这一步更快抵达底线')
+      && this.btHintText(0, 1) === TG('这是当前评估给出的选择');
+    console.info('BTWHYTEST self=' + ((a && b && c && d && e && f) ? 'PASS' : 'FAIL'));
   }
 
   private runSelfTest(): void {
