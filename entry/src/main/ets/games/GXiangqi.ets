@@ -453,7 +453,7 @@ export struct GXiangqi {
     return (t >= 1 && t <= 7) ? arr[t] : '';
   }
 
-  /** 一步的「为什么」：吃子 / 将军 / 过河 / 改善位置 */
+  /** 一步的「为什么」：吃子 / 将军 / 过河；其余启发式选择只报中性评估。 */
   private whyXq(mvFrom: number, mvTo: number, cap: number): string {
     const mover: number = this.board[mvTo];
     if (cap !== EMPTY) {
@@ -465,7 +465,7 @@ export struct GXiangqi {
       const y: number = Math.floor(mvTo / W);
       if ((sideOf(mover) === RED && y <= 4) || (sideOf(mover) === BLACK && y >= 5)) { return TG('过河'); }
     }
-    return TG('改善位置');
+    return TG('这是当前评估给出的选择');
   }
 
   /** 讲解逻辑自测：吃子 / 过河 两条可复算断言 */
@@ -478,10 +478,14 @@ export struct GXiangqi {
     const a: boolean = this.whyXq(from, to, -P).indexOf(TG('吃')) >= 0;
     this.board[to] = P;
     const b: boolean = this.whyXq(from, to, EMPTY) === TG('过河');
-    this.board = snap;
     const c: boolean = this.xiangqiHintText(true) === TG('提示：可以吃子')
       && this.xiangqiHintText(false) === TG('提示：') + TG('这是当前评估给出的选择');
-    console.log('XQWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' river=' + String(b));
+    this.board[to] = EMPTY;
+    const y: number = this.idx(4, 5);
+    this.board[y] = P;
+    const d: boolean = this.whyXq(from, y, EMPTY) === TG('这是当前评估给出的选择');
+    this.board = snap;
+    console.log('XQWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' river=' + String(b));
   }
 
   private doMove(from: number, to: number): void {

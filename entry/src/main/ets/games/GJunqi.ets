@@ -524,9 +524,9 @@ LanRace.noteDone();
         this.onFinish(r);
   }
 
-  /** 一步的「为什么」：吃子 / 同归于尽 / 撞上 / 推进（从走子后棋盘推导） */
+  /** 一步的「为什么」：吃子 / 同归于尽 / 撞上从走子后棋盘推导；空位移动只报中性评估。 */
   private whyJunqi(from: number, to: number, q: number): string {
-    if (q === EMPTY) { return TG('推进'); }
+    if (q === EMPTY) { return TG('这是当前评估给出的选择'); }
     const defT: number = typeOf(q);
     const atkAlive: boolean = this.board[from] !== EMPTY;
     const toAlive: boolean = this.board[to] !== EMPTY;
@@ -552,7 +552,8 @@ LanRace.noteDone();
     this.revealed = rv;
     const c: boolean = this.junqiHintText(true) === TG('提示：可以吃子')
       && this.junqiHintText(false) === TG('提示：') + TG('这是当前评估给出的选择');
-    console.log('JQWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' both=' + String(b));
+    const d: boolean = this.whyJunqi(10, 20, EMPTY) === TG('这是当前评估给出的选择');
+    console.log('JQWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' both=' + String(b));
   }
 
   /** 翻棋：AI 没有可动明子时，随机翻开一张暗牌，然后把回合交回 */

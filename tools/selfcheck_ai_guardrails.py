@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC660: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC661: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -20,7 +20,8 @@ reachable reasons + retired legacy phrases contract, and the Kalah pit numeric-g
 contract. RC657 adds the RC656 GTafl defender hint neutral evaluated-choice / retired heuristic
 claims contract. RC659 adds the RC658 Jungle factual capture hint / neutral noncapture display
 capture / neutral contract. RC660 migrates the last four callers of the shared subjective
-position hint to factual-capture/neutral helpers and retires the key (26 checks total).
+position hint to factual-capture/neutral helpers and retires the key. RC661 removes unsupported
+AI why* progress/improve-position fallbacks in Draughts/Shogi/Xiangqi/Junqi (27 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -405,6 +406,49 @@ def main():
         if fname == 'GJunqi.ets':
             rc660_ok = rc660_ok and ".fontWeight(FontWeight.Medium).width('100%').textAlign(TextAlign.Center).maxLines(2)" in src
     checks.append(('RC660 Draughts/Junqi/Shogi/Xiangqi factual capture hint / neutral noncapture helper / test / retired-key contract', rc660_ok))
+    d_why = io.open(os.path.join(GAMES, 'GDraughts.ets'), encoding='utf-8').read()
+    s_why = io.open(os.path.join(GAMES, 'GShogi.ets'), encoding='utf-8').read()
+    x_why = io.open(os.path.join(GAMES, 'GXiangqi.ets'), encoding='utf-8').read()
+    j_why = io.open(os.path.join(GAMES, 'GJunqi.ets'), encoding='utf-8').read()
+    def why_slice(src, start_mark, end_mark):
+        a = src.find(start_mark)
+        b = src.find(end_mark, a) if a >= 0 else -1
+        return src[a:b] if a >= 0 and b > a else ''
+    d_fn = why_slice(d_why, 'private whyDraughts(', 'private afterAiMove(')
+    s_fn = why_slice(s_why, 'private whyShogi(', 'private runWhyTest(')
+    x_fn = why_slice(x_why, 'private whyXq(', 'private runWhyTest(')
+    j_fn = why_slice(j_why, 'private whyJunqi(', 'private runWhyTest(')
+    neutral = "这是当前评估给出的选择"
+    checks.append(('RC661 Draughts/Shogi/Xiangqi/Junqi AI why factual branches / neutral fallback / tests / shared-key retention contract', all((
+        "return TG('吃掉') + String(caps)" in d_fn,
+        "if (promoted) { return TG('升王'); }" in d_fn,
+        "return TG('这是当前评估给出的选择');" in d_fn,
+        "return TG('推进');" not in d_fn,
+        "this.whyDraughts(0, false, false) === TG('这是当前评估给出的选择');" in d_why,
+        "if (mv[0] < 0) { return TG('打入') + NAMES[-mv[0]]; }" in s_fn,
+        "if (cap !== EMPTY) { base = NAMES[typeOf(mover)] + TG('吃') + NAMES[typeOf(cap)]; }" in s_fn,
+        "if (base.length === 0 && this.inCheck(this.turn)) { base = TG('将军'); }" in s_fn,
+        "return base.length > 0 ? base : TG('这是当前评估给出的选择');" in s_fn,
+        "TG('改善位置')" not in s_fn,
+        "const d: boolean = this.whyShogi([10, 30, 0], EMPTY) === TG('这是当前评估给出的选择');" in s_why,
+        'a && b && c && d' in s_why,
+        "if (cap !== EMPTY) {" in x_fn,
+        "if (this.inCheck(-sideOf(mover))) { return TG('将军'); }" in x_fn,
+        "return TG('过河');" in x_fn,
+        "return TG('这是当前评估给出的选择');" in x_fn,
+        "TG('改善位置')" not in x_fn,
+        "const d: boolean = this.whyXq(from, y, EMPTY) === TG('这是当前评估给出的选择');" in x_why,
+        'a && b && c && d' in x_why,
+        "if (q === EMPTY) { return TG('这是当前评估给出的选择'); }" in j_fn,
+        "if (!atkAlive && !toAlive) { return TG('同归于尽'); }" in j_fn,
+        "if (toAlive && !atkAlive) { return TG('吃') + TG(NAMES[defT]); }" in j_fn,
+        "return TG('撞上') + TG(NAMES[defT]);" in j_fn,
+        "return TG('推进');" not in j_fn,
+        "const d: boolean = this.whyJunqi(10, 20, EMPTY) === TG('这是当前评估给出的选择');" in j_why,
+        'a && b && c && d' in j_why,
+        '"推进":' in game_i18n_text,
+        '"改善位置":' in game_i18n_text,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -435,7 +479,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC660_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC661_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

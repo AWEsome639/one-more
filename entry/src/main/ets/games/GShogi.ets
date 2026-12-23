@@ -663,7 +663,7 @@ LanRace.noteDone();
     }
   }
 
-  /** 一步的「为什么」：打入 / 吃子 / 升变 / 将军 / 改善位置 */
+  /** 一步的「为什么」：打入 / 吃子 / 升变 / 将军；其余启发式选择只报中性评估。 */
   private whyShogi(mv: number[], cap: number): string {
     if (mv[0] < 0) { return TG('打入') + NAMES[-mv[0]]; }
     const mover: number = this.board[mv[1]];
@@ -671,7 +671,7 @@ LanRace.noteDone();
     if (cap !== EMPTY) { base = NAMES[typeOf(mover)] + TG('吃') + NAMES[typeOf(cap)]; }
     if (mv[2] === 1) { base = base.length > 0 ? base + TG('、升变') : TG('升变'); }
     if (base.length === 0 && this.inCheck(this.turn)) { base = TG('将军'); }
-    return base.length > 0 ? base : TG('改善位置');
+    return base.length > 0 ? base : TG('这是当前评估给出的选择');
   }
 
   /** 讲解逻辑自测：吃子 / 打入 */
@@ -684,7 +684,8 @@ LanRace.noteDone();
     this.board = snap;
     const c: boolean = this.shogiHintText(true) === TG('提示：可以吃子')
       && this.shogiHintText(false) === TG('提示：') + TG('这是当前评估给出的选择');
-    console.log('SHOGIWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' drop=' + String(b));
+    const d: boolean = this.whyShogi([10, 30, 0], EMPTY) === TG('这是当前评估给出的选择');
+    console.log('SHOGIWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' drop=' + String(b));
   }
 
   private scheduleDraw(): void { if (this.ready) { this.draw(); } }

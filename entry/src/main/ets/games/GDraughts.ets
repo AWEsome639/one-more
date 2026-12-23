@@ -318,13 +318,13 @@ LanRace.noteDone();
     return best;
   }
 
-  /** 一步的「为什么」：吃子（含王）/ 升王 / 推进 */
+  /** 一步的「为什么」：真实吃子（含王）/ 升王；其余启发式选择只报中性评估。 */
   private whyDraughts(caps: number, gotKing: boolean, promoted: boolean): string {
     if (caps > 0) {
       return TG('吃掉') + String(caps) + TG('子') + (gotKing ? TG('（含王）') : '');
     }
     if (promoted) { return TG('升王'); }
-    return TG('推进');
+    return TG('这是当前评估给出的选择');
   }
 
   private afterAiMove(mv: DMove, wasMan: boolean, gotKing: boolean): void {
@@ -337,7 +337,7 @@ LanRace.noteDone();
   private runWhyTest(): void {
     const a: boolean = this.whyDraughts(2, false, false).indexOf(TG('吃掉')) >= 0;
     const b: boolean = this.whyDraughts(0, false, true) === TG('升王');
-    const c: boolean = this.whyDraughts(0, false, false) === TG('推进');
+    const c: boolean = this.whyDraughts(0, false, false) === TG('这是当前评估给出的选择');
     const d: boolean = this.draughtsHintText(true) === TG('提示：可以吃子')
       && this.draughtsHintText(false) === TG('提示：') + TG('这是当前评估给出的选择');
     console.log('DRAUGHTWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' king=' + String(b));
