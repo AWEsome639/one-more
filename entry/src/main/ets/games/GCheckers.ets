@@ -992,7 +992,8 @@ export struct GCheckers {
                 Row()
                 .width('74%')
                 .aspectRatio(1)
-                .backgroundColor(this.isPlayer(this.board[(this.idx(r, c))]) ? Palette.rose : '#1F2937').animation({ duration: Motion.fast, curve: Motion.snap() })
+                // RC664：暗色下旧AI深灰#1F2937对暗格仅1.14–1.26:1几乎不可见；仅暗色换既有sky，浅色保留原深灰。
+                .backgroundColor(this.isPlayer(this.board[(this.idx(r, c))]) ? Palette.rose : (this.theme.isDark ? Palette.sky : '#1F2937')).animation({ duration: Motion.fast, curve: Motion.snap() })
                 .borderRadius(Radius.full)
                 .border({
                 width: this.sel === (this.idx(r, c)) ? 3 : 1,

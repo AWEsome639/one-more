@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC663: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC664: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -25,7 +25,8 @@ AI why* progress/improve-position fallbacks in Draughts/Shogi/Xiangqi/Junqi. RC6
 single-player Xiangqi aiMove replies through whyXq and makes actual Junqi AI replies neutral
 instead of its incomplete missing-attacker sentence. RC663 neutralizes unsupported AI fallbacks
 in Chess/NineHoles/Checkers and stops NineHoles from claiming unguaranteed center/block benefits
-(30 checks total).
+(30 checks total). RC664 adds Checkers dark AI-piece Palette.sky contrast / light-preserved contract
+(31 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -503,6 +504,25 @@ def main():
         '"推进":' in game_i18n_text,
         '"占中心":' in game_i18n_text,
     ))))
+    def rel_lum(hex_color):
+        vals = [int(hex_color[i:i + 2], 16) / 255.0 for i in (1, 3, 5)]
+        lin = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in vals]
+        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+    def contrast(a, b):
+        la, lb = rel_lum(a), rel_lum(b)
+        return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+    ck_dark_expr = "(this.isPlayer(this.board[(this.idx(r, c))]) ? Palette.rose : (this.theme.isDark ? Palette.sky : '#1F2937'))"
+    checks.append(('RC664 Checkers dark AI piece Palette.sky contrast >=3 on both dark board cells / light original preserved / rule logic unchanged contract', all((
+        ck_dark_expr in checkers,
+        'RC664：暗色下旧AI深灰#1F2937' in checkers,
+        contrast('#027CBB', '#141414') >= 3.0,
+        contrast('#027CBB', '#1E1E1E') >= 3.0,
+        contrast('#D73753', '#1E1E1E') >= 3.0,
+        contrast('#1F2937', '#1E1E1E') < 1.5,
+        "static readonly sky: string = '#027CBB';" in io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'Design.ets'), encoding='utf-8').read(),
+        'private tap(i: number): void {' in checkers,
+        'this.msg = TG(\'AI：\') + this.whyCheckers(' in checkers,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -533,7 +553,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC663_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC664_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
