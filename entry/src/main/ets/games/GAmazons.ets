@@ -569,7 +569,7 @@ export struct GAmazons {
     if (code === 1) { return TG('这一步扩大自己的活动空间'); }
     if (code === 2) { return TG('这一步封住对手的路'); }
     if (code === 3) { return TG('这一手靠近中心'); }
-    return TG('没有更好的选择');
+    return TG('这是当前评估给出的选择');
   }
 
   /**
@@ -602,11 +602,11 @@ export struct GAmazons {
     const a: boolean = this.whyText(1) === TG('这一步扩大自己的活动空间');
     const b: boolean = this.whyText(2) === TG('这一步封住对手的路');
     const c: boolean = this.whyText(3) === TG('这一手靠近中心');
-    const d: boolean = this.whyText(0) === TG('没有更好的选择');
+    const d: boolean = this.whyText(0) === TG('这是当前评估给出的选择');
     const e: boolean = this.hintReason(2, 0) === TG('简单档随机选的，不一定最好')
       && this.hintReason(0, 0) === TG('简单档随机选的，不一定最好')
       && this.hintReason(2, 2) === TG('这一步封住对手的路')
-      && this.hintReason(0, 1) === TG('没有更好的选择');
+      && this.hintReason(0, 1) === TG('这是当前评估给出的选择');
     console.info('AMZWHYTEST self=' + ((a && b && c && d && e) ? 'PASS' : 'FAIL'));
   }
 
