@@ -901,8 +901,8 @@ export struct GCheckers {
     //   仍可能超过 533vp（大字模式/极小屏）⇒ **套 Scroll 兜底**，
     //   让玩家总能滚到「重开」。与 GBejeweled / GColorFlood / GFillomino 同一模板。
     Scroll() {
-      // RC665：仅压缩纵向节奏间距（sm10→xs6），让底部规则说明首屏完整；棋盘尺寸/字号/触控/文案/逻辑不变。
-      Column({ space: Space.xs }) {
+      // RC667：波兰语状态占两行更需要纵向余量；间距xs6→xxs+xxs=4vp，释放12vp≈36px，帮助末行完整。棋盘/字号/触控/文案/逻辑不变。
+      Column({ space: Space.xxs + Space.xxs }) {
         DemoBar({ on: this.demoId >= 0, msg: this.demoMsg })
         // ★ 演示条（共用组件；未演示时高度为 0，不占位）
         HintBar({

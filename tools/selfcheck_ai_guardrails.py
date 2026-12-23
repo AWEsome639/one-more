@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC665: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC667: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -27,7 +27,8 @@ instead of its incomplete missing-attacker sentence. RC663 neutralizes unsupport
 in Chess/NineHoles/Checkers and stops NineHoles from claiming unguaranteed center/block benefits
 (30 checks total). RC664 adds Checkers dark AI-piece Palette.sky contrast / light-preserved contract
 (31 checks total). RC665 adds Checkers tighter vertical rhythm for full first-screen help visibility
-without shrinking board/fonts/touch targets (32 checks total).
+without shrinking board/fonts/touch targets. RC667 refines the same spacing to4vp for longer
+Polish two-line status plus three-line help (32 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -524,10 +525,11 @@ def main():
         'private tap(i: number): void {' in checkers,
         'this.msg = TG(\'AI：\') + this.whyCheckers(' in checkers,
     ))))
-    checks.append(('RC665 Checkers first-screen bottom help rhythm spacing guard / board font touch targets text unchanged contract', all((
-        'Column({ space: Space.xs }) {' in checkers,
+    checks.append(('RC665→RC667 Checkers first-screen bottom help rhythm spacing guard / longer-locale headroom / board font touch targets text unchanged contract', all((
+        'Column({ space: Space.xxs + Space.xxs }) {' in checkers,
+        'Column({ space: Space.xs }) {' not in checkers.split('build() {', 1)[-1],
         'Column({ space: Space.sm }) {' not in checkers.split('build() {', 1)[-1],
-        '// RC665：仅压缩纵向节奏间距' in checkers,
+        '// RC667：波兰语状态占两行更需要纵向余量' in checkers,
         '.height(Cell.of(46))' in checkers,
         '.width(this.boardPx())' in checkers,
         '.height(this.boardPx())' in checkers,
@@ -565,7 +567,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC665_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC667_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
