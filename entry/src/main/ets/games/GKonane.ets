@@ -494,13 +494,14 @@ export struct GKonane {
   private whyText(code: number): string {
     if (code === 1) { return TG('这一步吃掉对方并留下更多跳法'); }
     if (code === 2) { return TG('这一步限制对手的活动'); }
-    return TG('没有更好的选择');
+    return TG('这是当前评估给出的选择');
   }
 
   private runWhyTest(): void {
     const a: boolean = this.whyText(1) === TG('这一步吃掉对方并留下更多跳法');
     const b: boolean = this.whyText(2) === TG('这一步限制对手的活动');
-    console.info('KONWHYTEST self=' + ((a && b) ? 'PASS' : 'FAIL'));
+    const d: boolean = this.whyText(0) === TG('这是当前评估给出的选择');
+    console.info('KONWHYTEST self=' + ((a && b && d) ? 'PASS' : 'FAIL'));
   }
 
   private runSelfTest(): void {

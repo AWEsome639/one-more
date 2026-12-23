@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC638: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC639: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -9,7 +9,8 @@ GAmazons real opponent reply evaluation/t11 contract. RC629 adds the RC628 Frenc
 short header title contract. RC633 adds the RC632 truthful hint-reason whyCode/t12 contract.
 RC635 adds the RC634 GAmazons Easy random-disclosure/all18-template contract. RC637 updates the
 normal/hard fallback expectation to the neutral evaluated-choice wording. RC638 adds the RC637
-neutral-fallback/all18-template/shared-legacy-key contract (17 checks total).
+neutral-fallback/all18-template/shared-legacy-key contract. RC639 migrates Breakthrough/Konane
+dead fallback branches to the same neutral key and retires the legacy key (17 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -214,7 +215,7 @@ def main():
     legacy_rows = [line for line in dict_text.splitlines() if ('"' + legacy_key + '":') in line]
     breakthrough = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games', 'GBreakthrough.ets'), encoding='utf-8').read()
     konane = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games', 'GKonane.ets'), encoding='utf-8').read()
-    checks.append(('RC637 GAmazons neutral evaluated-choice fallback / all18 + retained shared legacy key contract', all((
+    checks.append(('RC639 neutral evaluated-choice fallback across GAmazons/Breakthrough/Konane / all18 + retired legacy key contract', all((
         "return TG('" + neutral_key + "');" in amazons,
         "this.whyText(0) === TG('" + neutral_key + "')" in amazons,
         "this.hintReason(0, 1) === TG('" + neutral_key + "');" in amazons,
@@ -224,10 +225,14 @@ def main():
         '"en": "Chosen by the current evaluation"' in neutral_row,
         '"fr": "Choix issu de l\'évaluation actuelle"' in neutral_row,
         '"it": "Scelta dalla valutazione attuale"' in neutral_row,
-        len(legacy_rows) == 1,
-        all(('"' + loc + '":') in legacy_rows[0] for loc in random_locales),
-        ("return TG('" + legacy_key + "');" in breakthrough),
-        ("return TG('" + legacy_key + "');" in konane),
+        "return TG('" + neutral_key + "');" in breakthrough,
+        "this.whyText(0) === TG('" + neutral_key + "');" in breakthrough,
+        "return TG('" + neutral_key + "');" in konane,
+        "this.whyText(0) === TG('" + neutral_key + "');" in konane,
+        ('TG(\'' + legacy_key + '\')') not in breakthrough,
+        ('TG(\'' + legacy_key + '\')') not in konane,
+        len(legacy_rows) == 0,
+        ('"' + legacy_key + '":') not in dict_text,
     ))))
 
     # Negative fixtures live only in a temporary directory.
@@ -259,7 +264,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC638_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC639_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

@@ -421,14 +421,15 @@ export struct GBreakthrough {
     if (code === 1) { return TG('这一步能吃掉对手'); }
     if (code === 2) { return TG('这一步更快抵达底线'); }
     if (code === 3) { return TG('这一步避开被吃'); }
-    return TG('没有更好的选择');
+    return TG('这是当前评估给出的选择');
   }
 
   private runWhyTest(): void {
     const a: boolean = this.whyText(1) === TG('这一步能吃掉对手');
     const b: boolean = this.whyText(2) === TG('这一步更快抵达底线');
     const c: boolean = this.whyText(3) === TG('这一步避开被吃');
-    console.info('BTWHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL'));
+    const d: boolean = this.whyText(0) === TG('这是当前评估给出的选择');
+    console.info('BTWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
   }
 
   private runSelfTest(): void {
@@ -561,20 +562,6 @@ export struct GBreakthrough {
           .backgroundColor(Palette.violet).fontColor('#FFFFFF')
           .height(34).layoutWeight(1)
           .onClick(() => { Haptics.tap(); this.hint(); })
-        Button(this.hotSeat ? (TG('双人') + ' ✓') : TG('双人')).fontSize(FontSize.sm)
-          .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
-          .backgroundColor(this.hotSeat ? Palette.emerald : Skin.surfaceBg(this.theme.surfaceAlt))
-          .fontColor(this.hotSeat ? '#FFFFFF' : Skin.inkColor(this.theme.ink))
-          .height(34).layoutWeight(1)
-          .onClick(() => {
-            Haptics.tap();
-            this.hotSeat = !this.hotSeat;
-            this.cancelAi();
-            this.msg = this.hotSeat ? TG('双人：轮流走') : (TG('人机：你执白'));
-            this.tick++;
-            this.draw();
-            if (!this.hotSeat) { this.scheduleAi(); }
-          })
         Button(TG('悔棋')).fontSize(FontSize.sm)
           .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
@@ -583,7 +570,6 @@ export struct GBreakthrough {
           .onClick(() => {
             Haptics.tap();
             if (LanMatch.isActive()) {
-              // 联机不允许悔棋（奥森 2026-12-14 指示）：只保留单人/本地悔棋
               this.msg = TG('联机对局不允许悔棋');
               this.tick++;
               this.draw();
@@ -593,6 +579,21 @@ export struct GBreakthrough {
           })
       }
       .width('100%')
+      // RC639：三键等宽一行会把英语“2 players”截成“2 ...”。模式切换独立整行，提示/悔棋各半宽；事件/文案/颜色/自测不变。
+      Button(this.hotSeat ? (TG('双人') + ' ✓') : TG('双人')).fontSize(FontSize.sm)
+        .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
+        .backgroundColor(this.hotSeat ? Palette.emerald : Skin.surfaceBg(this.theme.surfaceAlt))
+        .fontColor(this.hotSeat ? '#FFFFFF' : Skin.inkColor(this.theme.ink))
+        .height(34).width('100%')
+        .onClick(() => {
+          Haptics.tap();
+          this.hotSeat = !this.hotSeat;
+          this.cancelAi();
+          this.msg = this.hotSeat ? TG('双人：轮流走') : TG('人机：你执白');
+          this.tick++;
+          this.draw();
+          if (!this.hotSeat) { this.scheduleAi(); }
+        })
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm })
