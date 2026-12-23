@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC667: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC669: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -28,7 +28,8 @@ in Chess/NineHoles/Checkers and stops NineHoles from claiming unguaranteed cente
 (30 checks total). RC664 adds Checkers dark AI-piece Palette.sky contrast / light-preserved contract
 (31 checks total). RC665 adds Checkers tighter vertical rhythm for full first-screen help visibility
 without shrinking board/fonts/touch targets. RC667 refines the same spacing to4vp for longer
-Polish two-line status plus three-line help (32 checks total).
+Polish two-line status plus three-line help. RC669 reuses the existing HintBar compact-label
+path for overly long Arabic AI button translation (33 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -537,6 +538,23 @@ def main():
         '.fontSize(FontSize.xxs)' in checkers,
         ck_dark_expr in checkers,
     ))))
+    hintbar = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'HintBar.ets'), encoding='utf-8').read()
+    ai_row_line = next((line for line in game_i18n_text.splitlines() if line.strip().startswith('"AI 代打":')), '')
+    ai_lens = {'zh': len('AI 代打')}
+    for locale, value in __import__('re').findall(r'"([A-Za-z-]+)": "([^"]*)"', ai_row_line):
+        ai_lens[locale] = len(value)
+    checks.append(('RC669 HintBar long-translation compact label routing / Arabic-only threshold / accessibility button events unchanged contract', all((
+        "return Bp.tinyScreen() || Bp.isWatch() || TG('AI 代打').length > 14;" in hintbar,
+        'RC669：阿拉伯语' in hintbar,
+        ai_lens.get('ar', 0) > 14,
+        ai_lens.get('de', 99) <= 14 and ai_lens.get('ru', 99) <= 14 and ai_lens.get('pl', 99) <= 14 and ai_lens.get('tr', 99) <= 14 and ai_lens.get('en', 99) <= 14,
+        "if (this.tinyLabel()) {\n      return this.autoOn ? TG('停') : TG('AI');" in hintbar,
+        "return this.autoOn ? TG('停代打') : TG('AI 代打');" in hintbar,
+        "TG('AI 代打：让电脑替你走这一步')" in hintbar,
+        "TG('AI 代打（联机对战中不可用）')" in hintbar,
+        'this.onAutoTap();' in hintbar,
+        '.labelStyle(' not in hintbar,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -567,7 +585,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC667_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC669_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

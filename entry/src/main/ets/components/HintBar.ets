@@ -56,7 +56,9 @@ export struct HintBar {
    *   ⚠️ 只改**视觉标签**，`accessibilityText` 仍是完整句子 ⇒ 读屏用户信息不减。
    */
   private tinyLabel(): boolean {
-    return Bp.tinyScreen() || Bp.isWatch();
+    // RC669：阿拉伯语“AI 代打”译名长21字符，普通手机单行Button也会省略动词；
+    // 长译名复用此处已设计的紧凑标签路径（AI / 停），按钮尺寸、事件与完整accessibility不变。其它语种均≤11字符不触发。
+    return Bp.tinyScreen() || Bp.isWatch() || TG('AI 代打').length > 14;
   }
 
   /** 主按钮标签：极小屏用「AI」，其余用「AI 代打」/「停代打」 */
