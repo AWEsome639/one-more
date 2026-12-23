@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC672: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC674: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -31,7 +31,8 @@ without shrinking board/fonts/touch targets. RC667 refines the same spacing to4v
 Polish two-line status plus three-line help. RC669 reuses the existing HintBar compact-label
 path for overly long Arabic AI button translation. RC671 makes ConnectFour non-tactical
 reasons neutral while preserving true immediate win/block. RC672 makes Gomoku AI reasons
-classify by exact highest single-direction shape, not summed score (35 checks total).
+classify by exact highest single-direction shape, not summed score. RC674 recalculates Go9
+AI capture/escape facts at unified MCTS/heuristic application outlet (36 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -589,6 +590,27 @@ def main():
         "' blockLive3=' + String(block) + ' ownLive3=' + String(live3) + ' higherNeutral=' + String(higher)" in gmk,
         '"连成五子":' in game_i18n_text and '"挡住你的活三或冲四":' in game_i18n_text and '"做成活三":' in game_i18n_text and '"扩张要冲":' in game_i18n_text and '"这是当前评估给出的选择":' in game_i18n_text,
     ))))
+    go9 = io.open(os.path.join(GAMES, 'GGo9.ets'), encoding='utf-8').read()
+    go9_apply = go9.split('private applyAiMove(mv: number): void {', 1)[-1].split('/**', 1)[0]
+    go9_why = go9.split('private whyGo9(code: number, capN: number): string {', 1)[-1].split('private runWhyTest', 1)[0]
+    checks.append(('RC674 Go9 AI captures/escapes recomputed from actual chosen move before play at unified apply outlet / no fixed expand or stale reason / real fixtures / GO9WHYTEST contract', all((
+        'function classifyGoAiMove(board: number[], mv: number, n: number): GoAiReason {' in go9,
+        'const after: number[] | null = placeStone(board, mv, WHITE, n);' in go9,
+        'const got: number = capturedBy(board, after, WHITE);' in go9,
+        'if (got > 0) {\n    return { code: 1, caps: got };' in go9,
+        'if (libsOf(board, group, n) !== 1)' in go9,
+        'if (atOnlyLiberty && libsAt(after, mv, n) > 1)' in go9,
+        "if (code === 1) { return TG('提子') + String(capN) + TG('子'); }" in go9_why,
+        "if (code === 2) { return TG('逃出打吃'); }" in go9_why,
+        "return TG('这是当前评估给出的选择');" in go9_why and "return TG('扩张');" not in go9_why,
+        'const reason: GoAiReason = classifyGoAiMove(this.board, mv, this.boardN());' in go9_apply,
+        'this.aiCode = reason.code;\n    this.aiCapN = reason.caps;\n    this.play(mv, WHITE);' in go9_apply,
+        'const capOk: boolean = capR.code === 1 && capR.caps === 1;' in go9,
+        'const escOk: boolean = escR.code === 2 && escR.caps === 0;' in go9,
+        'const neuOk: boolean = neuR.code === 3 && neuR.caps === 0;' in go9,
+        "GoWorker.pick(" in go9 and 'this.applyAiMove(mv);' in go9,
+        '"扩张":' in game_i18n_text and '"这是当前评估给出的选择":' in game_i18n_text,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -619,7 +641,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC672_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC674_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

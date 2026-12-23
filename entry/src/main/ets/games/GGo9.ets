@@ -167,6 +167,58 @@ function capturedBy(before: number[], after: number[], who: number): number {
   return n0 - n1;
 }
 
+/** RC674：AI讲解只读分类结果；不参与选点。1=真实提子，2=真实逃出打吃，3=其余中性。 */
+interface GoAiReason {
+  code: number;
+  caps: number;
+}
+
+/**
+ * RC674：对实际选中的一手做落子前后复算（支持MCTS与启发式共用，不写任何组件状态）。
+ * 仅当确实提子，或自己的恰一气棋块以此唯一气落子后气数>1，才给事实码；其余中性。
+ */
+function classifyGoAiMove(board: number[], mv: number, n: number): GoAiReason {
+  const neutral: GoAiReason = { code: 3, caps: 0 };
+  if (mv < 0 || mv >= board.length || board[mv] !== EMPTY) {
+    return neutral;
+  }
+  const after: number[] | null = placeStone(board, mv, WHITE, n);
+  if (after === null) {
+    return neutral;
+  }
+  const got: number = capturedBy(board, after, WHITE);
+  if (got > 0) {
+    return { code: 1, caps: got };
+  }
+  const seen: boolean[] = new Array<boolean>(board.length).fill(false);
+  for (let i = 0; i < board.length; i++) {
+    if (board[i] !== WHITE || seen[i]) {
+      continue;
+    }
+    const group: number[] = groupOf(board, i, n);
+    for (let k = 0; k < group.length; k++) {
+      seen[group[k]] = true;
+    }
+    if (libsOf(board, group, n) !== 1) {
+      continue;
+    }
+    let atOnlyLiberty: boolean = false;
+    for (let k = 0; k < group.length; k++) {
+      const around: number[] = nbrs(group[k], n);
+      for (let j = 0; j < around.length; j++) {
+        if (around[j] === mv) {
+          atOnlyLiberty = true;
+        }
+      }
+    }
+    if (atOnlyLiberty && libsAt(after, mv, n) > 1) {
+      return { code: 2, caps: 0 };
+    }
+  }
+  return neutral;
+}
+
+
 /**
  * 数子法（中国规则）：己方子数 + 己方围住的空点。
  * 返回 [黑目, 白目(不含贴目), 单官/公气]
@@ -793,18 +845,34 @@ export struct GGo9 {
       });
   }
 
-  /** 一步的「为什么」：提子 / 逃出打吃 / 扩张 */
+  /** RC674：只讲实际复算出的提子/逃出打吃；其余或未知改用既有中性评分句。 */
   private whyGo9(code: number, capN: number): string {
     if (code === 1) { return TG('提子') + String(capN) + TG('子'); }
     if (code === 2) { return TG('逃出打吃'); }
-    return TG('扩张');
+    return TG('这是当前评估给出的选择');
   }
 
   private runWhyTest(): void {
     const a: boolean = this.whyGo9(1, 3).indexOf(TG('提子')) >= 0;
     const b: boolean = this.whyGo9(2, 0) === TG('逃出打吃');
-    const c: boolean = this.whyGo9(3, 0) === TG('扩张');
-    console.info('GO9WHYTEST self=' + ((a && b && c) ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' escape=' + String(b));
+    const c: boolean = this.whyGo9(3, 0) === TG('这是当前评估给出的选择');
+    // 真实小棋盘复算（9路，WHITE=AI）：提子盘黑子(4,4)被白围到只剩(4,5)一气，白下(4,5)实提1。
+    const capB: number[] = new Array<number>(81).fill(EMPTY);
+    capB[31] = WHITE; capB[49] = WHITE; capB[39] = WHITE; capB[40] = BLACK;
+    const capR: GoAiReason = classifyGoAiMove(capB, 41, 9);
+    const capOk: boolean = capR.code === 1 && capR.caps === 1;
+    // 逃吃盘：白子(4,4)仅剩(4,5)一气，下在那里连成3气且不提子，是真逃出打吃。
+    const escB: number[] = new Array<number>(81).fill(EMPTY);
+    escB[31] = BLACK; escB[49] = BLACK; escB[39] = BLACK; escB[40] = WHITE;
+    const escR: GoAiReason = classifyGoAiMove(escB, 41, 9);
+    const escOk: boolean = escR.code === 2 && escR.caps === 0;
+    // 空盘中央普通一手：不提子也无被吃块，只能中性。
+    const neuB: number[] = new Array<number>(81).fill(EMPTY);
+    const neuR: GoAiReason = classifyGoAiMove(neuB, 40, 9);
+    const neuOk: boolean = neuR.code === 3 && neuR.caps === 0;
+    const ok: boolean = a && b && c && capOk && escOk && neuOk;
+    console.info('GO9WHYTEST self=' + (ok ? 'PASS' : 'FAIL') + ' capture=' + String(a) + ' escape=' + String(b) + ' neutral=' + String(c)
+      + ' realCapture=' + String(capOk) + ' realEscape=' + String(escOk) + ' plainNeutral=' + String(neuOk));
   }
 
   /** 把 AI 选的一手落下去（工作线程与降级共用） */
@@ -814,6 +882,10 @@ export struct GGo9 {
       this.pass();
       return;
     }
+    // RC674：MCTS/启发式都从这里落地；按实际选中点与当前盘面重建理由，绝不沿用黑代打或上一手原因。
+    const reason: GoAiReason = classifyGoAiMove(this.board, mv, this.boardN());
+    this.aiCode = reason.code;
+    this.aiCapN = reason.caps;
     this.play(mv, WHITE);
     if (this.board.indexOf(EMPTY) < 0) {
       this.endGame();
