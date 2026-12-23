@@ -379,7 +379,9 @@ export struct GAmazons {
     let bestScore: number = -1e9;
     for (let k = 0; k < topN; k++) {
       // 时间预算：困难档最多 700ms，超了就收手（宁可稍弱，不许卡 UI）
-      if (diff === 2 && Date.now() - t0 > 700) { break; }
+      // RC613：至少先算完第一个候选再允许超时收手。候选生成本身可能已耗时>700ms；
+      // 若k=0就break，best仍空→困难Hint静默、AI可能不出手。保证总有合法best。
+      if (diff === 2 && k > 0 && Date.now() - t0 > 700) { break; }
       const idx: number = order[k];
       const code: number = cands[idx];
       const a: number = Math.floor(code / 100000);
@@ -559,14 +561,23 @@ export struct GAmazons {
     AppStorage.setOrCreate<string>('forcedDiff', keep);
     const t7: boolean = hardOk && easyOk;
 
+    // 8) RC613：困难档候选生成可能超700ms，仍必须返回完整合法三元组（至少评估首个候选）。
+    AppStorage.setOrCreate<string>('forcedDiff', 'hard');
+    const hm: number[] = this.bestMove();
+    const hardHasMove: boolean = hm.length >= 3 && this.cells[hm[0]] === this.turn
+      && this.legalQueenMove(this.cells, hm[0], hm[1]) && this.cells[hm[1]] === EMPTY
+      && this.cells[hm[2]] === EMPTY && hm[1] !== hm[2];
+    AppStorage.setOrCreate<string>('forcedDiff', keep);
+    const t8: boolean = hardHasMove;
+
     this.cells = saved;
     this.turn = savedTurn;
     this.testing = false;
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8;
     console.info('AMZTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3)
       + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6)
-      + ' t7=' + String(t7));
+      + ' t7=' + String(t7) + ' t8=' + String(t8));
   }
 
   // ───────── 绘制 ─────────
@@ -658,29 +669,15 @@ export struct GAmazons {
         })
 
       Row({ space: Space.sm }) {
-        Button(TG('提示')).fontSize(FontSize.sm)
+        Button(TG('提示')).fontSize(FontSize.xs)
           .backgroundColor(Palette.violet).fontColor('#FFFFFF')
-          .height(34).layoutWeight(1)
+          .height(44).padding({ left: 8, right: 8 }).layoutWeight(1)
           .onClick(() => { Haptics.tap(); this.hint(); })
-        Button(this.hotSeat ? (TG('双人') + ' ✓') : TG('双人')).fontSize(FontSize.sm)
-          .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
-          .backgroundColor(this.hotSeat ? Palette.emerald : Skin.surfaceBg(this.theme.surfaceAlt))
-          .fontColor(this.hotSeat ? '#FFFFFF' : Skin.inkColor(this.theme.ink))
-          .height(34).layoutWeight(1)
-          .onClick(() => {
-            Haptics.tap();
-            this.hotSeat = !this.hotSeat;
-            this.cancelAi();
-            this.msg = this.hotSeat ? TG('双人：轮流走') : (TG('人机：你执白'));
-            this.tick++;
-            this.draw();
-            if (!this.hotSeat) { this.scheduleAi(); }
-          })
-        Button(TG('悔棋')).fontSize(FontSize.sm)
+        Button(TG('悔棋')).fontSize(FontSize.xs)
           .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
           .backgroundColor(Skin.surfaceBg(this.theme.surfaceAlt))
           .fontColor(Skin.inkColor(this.theme.ink))
-          .height(34).layoutWeight(1)
+          .height(44).padding({ left: 8, right: 8 }).layoutWeight(1)
           .onClick(() => {
             Haptics.tap();
             if (LanMatch.isActive()) {
@@ -694,6 +691,22 @@ export struct GAmazons {
           })
       }
       .width('100%')
+      // RC613：三键等宽时英语「2 players」被排成「2 …」。操作键与模式键分两行：
+      // 提示/悔棋各半宽，双人切换独占整行；事件、文案、颜色和状态逻辑原样保留。
+      Button(this.hotSeat ? (TG('双人') + ' ✓') : TG('双人')).fontSize(FontSize.sm)
+        .visibility(LanMatch.isActive() ? Visibility.None : Visibility.Visible)
+        .backgroundColor(this.hotSeat ? Palette.emerald : Skin.surfaceBg(this.theme.surfaceAlt))
+        .fontColor(this.hotSeat ? '#FFFFFF' : Skin.inkColor(this.theme.ink))
+        .height(44).padding({ left: 8, right: 8 }).width('100%')
+        .onClick(() => {
+          Haptics.tap();
+          this.hotSeat = !this.hotSeat;
+          this.cancelAi();
+          this.msg = this.hotSeat ? TG('双人：轮流走') : (TG('人机：你执白'));
+          this.tick++;
+          this.draw();
+          if (!this.hotSeat) { this.scheduleAi(); }
+        })
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm })
