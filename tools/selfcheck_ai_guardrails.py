@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC616: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC619: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
-budget/selftest contract (10 checks total).
+budget/selftest contract. RC619 adds the RC618 placed-arrow scoring equivalence contract
+(11 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -110,6 +111,18 @@ def main():
         '&& this.hardBudgetStop(1, 701) && this.hardBudgetStop(4, 5000)' in amazons,
         'const hm: number[] = this.bestMove();' not in amazons,
     ))))
+    checks.append(('RC618 GAmazons placed-arrow scoring equivalence contract', all((
+        'private scorePlacedArrow(cAfterMove: number[], side: number, dest: number, arrow: number): number {' in amazons,
+        'if (!this.onBoard(arrow) || cAfterMove[arrow] !== EMPTY) { return -9999; }' in amazons,
+        'cAfterMove[arrow] = BLOCK;' in amazons,
+        'cAfterMove[arrow] = EMPTY;' in amazons,
+        'const sc: number = this.scorePlacedArrow(c1, side, t, cur);' in amazons,
+        'const refScore: number = this.scoreAfter(refBoard, W, from, dest, arrow);' in amazons,
+        'const fastScore: number = this.scorePlacedArrow(placed, W, dest, arrow);' in amazons,
+        'if (refScore !== fastScore || placed[arrow] !== EMPTY) { scoreEquivalent = false; }' in amazons,
+        'const t10: boolean = scoreEquivalent;' in amazons,
+        'this.scoreAfter(this.cells, side, a, t, cur)' not in amazons,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -140,7 +153,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC616_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC619_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
