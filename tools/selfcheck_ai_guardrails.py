@@ -689,6 +689,25 @@ def main():
         'private narrowLongTitle(): boolean {' in gh and 'Bp.width > 0 && Bp.width < 420' in gh,
     ))))
 
+    periodic = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'PeriodicTasks.ets'), encoding='utf-8').read()
+    pstore = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'ProgressStore.ets'), encoding='utf-8').read()
+    checks.append(('RC684 periodic ledger product slice: attached to real progress prefs / runtime selfTest / finishGame records unique settlement after recordPlay / reset clears memory and fallback key / anti-shortening pending + idempotence + rollback guard retained contract', all((
+        'export class PeriodicTasks {' in periodic and "PERIODIC_STORE_KEY: string = 'periodicLedgerV1'" in periodic,
+        'static attach(pref: preferences.Preferences | null): void {' in periodic,
+        "console.info('PERIODICTEST ' + PeriodicTasks.selfTest());" in pstore and 'PeriodicTasks.attach(p);' in pstore,
+        pstore.index("console.info('PERIODICTEST ' + PeriodicTasks.selfTest());") < pstore.index('PeriodicTasks.attach(p);'),
+        "PeriodicTasks.recordSettlement('settle:' + String(periodicAt) + ':' + String(periodicSeq) + ':' + gameId," in pstore,
+        pstore.index('ProgressStore.recordPlay(gameId, score, durationMs, solved);') < pstore.index("PeriodicTasks.recordSettlement('settle:'"),
+        'PeriodicTasks.resetForProgressReset();' in pstore and "pr.putSync(PERIODIC_STORE_KEY, '');" in pstore,
+        periodic.count('{ id: \'') == 11 and "kind: 'monthly'" in periodic and "kind: 'yearly'" in periodic,
+        'today < pend.effectiveDay' in periodic and 'cur.endDay = pend.effectiveDay' in periodic,
+        'eff: number = PeriodicTasks.nextBoundary(baseEnd + 7, desired)' in periodic,
+        's.seenEvents[eventId] === true' in periodic and 'day < s.maxSeenDay' in periodic and 'Math.min(PERIODIC_MAX_SESSION_MS, durationMs)' in periodic,
+        'PeriodicTasks.state.claims[info.claimKey] = receipt;' in periodic and "reason: 'already-claimed'" in periodic,
+        'Ledger receipt only.' in periodic and 'payout is intentionally NOT implemented' in periodic,
+        'static selfTest(): string {' in periodic and 'return (passed === total' in periodic,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -718,7 +737,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC682_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC684_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

@@ -28,6 +28,7 @@ import { preferences } from '@kit.ArkData';
 import { ConfigurationConstant } from '@kit.AbilityKit';
 import { common } from '@kit.AbilityKit';
 import { ThemeBars } from './ThemeBars';
+import { PeriodicTasks, PERIODIC_STORE_KEY } from './PeriodicTasks';
 
 const STORE_NAME: string = 'onemore_progress';
 /** ★ 2026-10-25 旧库名。只用于**一次性迁移**：开机时把旧库整库搬到新库，搬完删旧库。
@@ -161,6 +162,9 @@ export class ProgressStore {
       ProgressStore.pref = await preferences.getPreferences(ctx, STORE_NAME);
       const p = ProgressStore.pref;
       await ProgressStore.migrateLegacy(ctx, p);   // ★ 旧库搬家（只在第一次有活干）
+      // RC1686：纯内存规则自测先跑（会重置瞬时测试state），随后再从真实进度pref挂载账本。
+      console.info('PERIODICTEST ' + PeriodicTasks.selfTest());
+      PeriodicTasks.attach(p);
 
       const xp: number = p.getSync(Keys.xp, 0) as number;
       const totalSolved: number = p.getSync(Keys.totalSolved, 0) as number;
@@ -455,6 +459,11 @@ ProgressStore.ready = true;
 
     // ⓪ 统计记账（每局都记，不论输赢）
     ProgressStore.recordPlay(gameId, score, durationMs, solved);
+    // RC1686：周期任务账本切片。真实结算后记一条幂等事件；只写独立账本，不参与/改变现有XP、胜负或返回值。
+    const periodicAt: number = Date.now();
+    const periodicSeq: number = AppStorage.get<number>(Keys.totalPlays) ?? 0;
+    PeriodicTasks.recordSettlement('settle:' + String(periodicAt) + ':' + String(periodicSeq) + ':' + gameId,
+      gameId, solved, durationMs, periodicAt);
 
     // ⓪' 今日挑战：完成了给额外经验
     let dailyBonus: number = 0;
@@ -1614,6 +1623,7 @@ ProgressStore.ready = true;
   /** 一键重置全部进度（设置页用）—— 含内存里的连胜 Map，否则旧连胜会被写回磁盘 */
   static resetAll(): void {
     ProgressStore.streaks.clear();
+    PeriodicTasks.resetForProgressReset();
     if (ProgressStore.pref !== null) {
       const pr: preferences.Preferences = ProgressStore.pref;
       // ★ 2026-11-25（P2）：clearSync 会把 lang / accent / themeMode / privacyAgreed / onboarded
@@ -1660,6 +1670,7 @@ ProgressStore.ready = true;
           pr.putSync(Keys.perGamePlays, '{}');
           pr.putSync(Keys.perGameBest, '{}');
           pr.putSync('streaks', '{}');
+          pr.putSync(PERIODIC_STORE_KEY, '');
           pr.flush();
         } catch (e2) {
           // 逐键清也失败 ⇒ 内存态已清（上面 AppStorage.setOrCreate 会执行），界面是干净的
