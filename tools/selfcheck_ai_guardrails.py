@@ -699,7 +699,7 @@ def main():
         "PeriodicTasks.recordSettlement('settle:' + String(periodicAt) + ':' + String(periodicSeq) + ':' + gameId," in pstore,
         pstore.index('ProgressStore.recordPlay(gameId, score, durationMs, solved);') < pstore.index("PeriodicTasks.recordSettlement('settle:'"),
         'PeriodicTasks.resetForProgressReset();' in pstore and "pr.putSync(PERIODIC_STORE_KEY, '');" in pstore,
-        periodic.count('{ id: \'') == 11 and "kind: 'monthly'" in periodic and "kind: 'yearly'" in periodic,
+        periodic.count('{ id: \'') == 12 and "kind: 'monthly'" in periodic and "kind: 'yearly'" in periodic,
         'today < pend.effectiveDay' in periodic and 'cur.endDay = pend.effectiveDay' in periodic,
         'eff: number = PeriodicTasks.nextBoundary(baseEnd + 7, desired)' in periodic,
         's.seenEvents[eventId] === true' in periodic and 'day < s.maxSeenDay' in periodic and 'Math.min(PERIODIC_MAX_SESSION_MS, durationMs)' in periodic,
@@ -756,6 +756,17 @@ def main():
         all(("if (id === '" + k + "')") in settings_src for k in ['daily_play_1', 'daily_solved_1', 'weekly_distinct_4', 'monthly_solved_20']),
     ))))
 
+    p688 = '今年活跃30天'
+    checks.append(('RC688 yearly XP task adds fourth visible period: title full18 nonempty JSON-safe / JS oracle and ArkTS ledger same yearly_active_30 xp600 activeDays30 / UI maps localized title / prior XP-only guard intact contract', all((
+        isinstance(p686_row(p688).get('zh'), str) and p686_row(p688).get('zh') == p688,
+        all(isinstance(p686_row(p688).get(l), str) and len(p686_row(p688).get(l).strip()) >= 6 for l in p686_locales),
+        "id: 'yearly_active_30', kind: 'yearly', metric: 'activeDays', target: 30, reward: 'xp:600'" in periodic,
+        "id: 'yearly_active_30', kind: 'yearly', metric: 'activeDays', target: 30, reward: 'xp:600'" in io.open(os.path.join(ROOT, 'tools', 'periodic_core.mjs'), encoding='utf-8').read(),
+        "if (id === 'yearly_active_30') { return '今年活跃30天'; }" in settings_src,
+        "all[i].reward.startsWith('xp:')" in settings_src,
+        periodic.count("{ id: '") == 12,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -785,7 +796,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC687_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC688_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

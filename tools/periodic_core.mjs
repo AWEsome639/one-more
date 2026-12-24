@@ -54,6 +54,7 @@ export const TASKS = Object.freeze([
   Object.freeze({ id: 'yearly_active_60', kind: 'yearly', metric: 'activeDays', target: 60, reward: 'title:persistent' }),
   Object.freeze({ id: 'yearly_minutes_1200', kind: 'yearly', metric: 'minutes', target: 1200, reward: 'decor:year_lantern' }),
   Object.freeze({ id: 'yearly_solved_120', kind: 'yearly', metric: 'solved', target: 120, reward: 'badge:year_star' }),
+  Object.freeze({ id: 'yearly_active_30', kind: 'yearly', metric: 'activeDays', target: 30, reward: 'xp:600' }),
 ]);
 const TASK_MAP = new Map(TASKS.map(t => [t.id, t]));
 

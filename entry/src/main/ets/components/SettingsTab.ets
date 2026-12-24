@@ -327,6 +327,7 @@ export struct SettingsTab {
     if (id === 'daily_solved_1') { return '今天通关一局'; }
     if (id === 'weekly_distinct_4') { return '本周体验4款游戏'; }
     if (id === 'monthly_solved_20') { return '本月通关20局'; }
+    if (id === 'yearly_active_30') { return '今年活跃30天'; }
     return id;
   }
 

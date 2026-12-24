@@ -113,7 +113,8 @@ const PERIODIC_TASKS: PeriodicTaskDef[] = [
   { id: 'monthly_solved_20', kind: 'monthly', metric: 'solved', target: 20, reward: 'xp:150' },
   { id: 'yearly_active_60', kind: 'yearly', metric: 'activeDays', target: 60, reward: 'title:persistent' },
   { id: 'yearly_minutes_1200', kind: 'yearly', metric: 'minutes', target: 1200, reward: 'decor:year_lantern' },
-  { id: 'yearly_solved_120', kind: 'yearly', metric: 'solved', target: 120, reward: 'badge:year_star' }
+  { id: 'yearly_solved_120', kind: 'yearly', metric: 'solved', target: 120, reward: 'badge:year_star' },
+  { id: 'yearly_active_30', kind: 'yearly', metric: 'activeDays', target: 30, reward: 'xp:600' }
 ];
 
 export class PeriodicTasks {
