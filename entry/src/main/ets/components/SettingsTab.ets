@@ -192,6 +192,7 @@ export struct SettingsTab {
   /** RC686：周首日设置写入账本后刷新选中态；有效值/待生效值都从PeriodicTasks读取。 */
   @State private weekRev: number = 0;
   @StorageProp('xp') private xpValue: number = 0;
+  @StorageProp('periodicEquippedTitle') private equippedTitle: string = '';
   private weekOpts: number[] = [1, 2, 3, 4, 5, 6, 0];
   // ── 外观 / 偏好（AppStorage 响应式）──
   @StorageProp('themeDark') dark: boolean = false;
@@ -333,26 +334,56 @@ export struct SettingsTab {
     return id;
   }
 
+  private periodicRewardName(reward: string): string {
+    if (reward === 'badge:steady_week') { return TG('坚持徽章'); }
+    if (reward === 'badge:monthly_focus') { return TG('专注徽章'); }
+    if (reward === 'badge:year_star') { return TG('年度之星'); }
+    if (reward === 'decor:sprout_pot') { return TG('嫩芽盆栽'); }
+    if (reward === 'decor:year_lantern') { return TG('岁末灯笼'); }
+    if (reward === 'title:curious') { return TG('好奇探索者'); }
+    if (reward === 'title:persistent') { return TG('持之以恒'); }
+    return reward;
+  }
+
   private periodicRewardLabel(task: PeriodicTaskStatus): string {
     if (task.reward.startsWith('xp:')) {
       return '+' + task.reward.substring(3) + ' XP';
     }
-    if (task.reward === 'badge:steady_week') { return TG('坚持徽章'); }
-    if (task.reward === 'badge:monthly_focus') { return TG('专注徽章'); }
-    if (task.reward === 'badge:year_star') { return TG('年度之星'); }
-    if (task.reward === 'decor:sprout_pot') { return TG('嫩芽盆栽'); }
-    if (task.reward === 'decor:year_lantern') { return TG('岁末灯笼'); }
-    if (task.reward === 'title:curious') { return TG('好奇探索者'); }
-    if (task.reward === 'title:persistent') { return TG('持之以恒'); }
-    return task.reward;
+    return this.periodicRewardName(task.reward);
+  }
+
+  private isPeriodicTitle(reward: string): boolean {
+    return reward === 'title:curious' || reward === 'title:persistent';
+  }
+
+  private periodicActionLabel(task: PeriodicTaskStatus): string {
+    if (!task.claimed) {
+      return task.completed ? TG('领取') : TG('进行中');
+    }
+    if (this.isPeriodicTitle(task.reward)) {
+      return this.equippedTitle === task.reward ? TG('佩戴中') : TG('佩戴');
+    }
+    return TG('已领取');
+  }
+
+  private periodicActionEnabled(task: PeriodicTaskStatus): boolean {
+    if (!task.completed) {
+      return false;
+    }
+    if (!task.claimed) {
+      return task.claimable;
+    }
+    return this.isPeriodicTitle(task.reward) && this.equippedTitle !== task.reward;
   }
 
   private claimPeriodicTask(task: PeriodicTaskStatus): void {
-    if (!task.claimable) {
+    if (!this.periodicActionEnabled(task)) {
       return;
     }
     Haptics.tap();
-    if (task.reward.startsWith('xp:')) {
+    if (task.claimed) {
+      ProgressStore.equipPeriodicTitle(task.reward);
+    } else if (task.reward.startsWith('xp:')) {
       ProgressStore.claimPeriodicXp(task.taskId, Date.now());
     } else {
       ProgressStore.claimPeriodicCollectible(task.taskId, Date.now());
@@ -1488,6 +1519,19 @@ build() {
           .fontColor(this.accentColor())
       }
       .width('100%').alignItems(VerticalAlign.Center)
+      if (this.equippedTitle.length > 0) {
+        Row({ space: Space.xs }) {
+          Text('✦').fontSize(FontSize.sm).fontColor(this.accentColor())
+            .accessibilityLevel('no')
+          Text(this.periodicRewardName(this.equippedTitle)).fontSize(FontSize.sm)
+            .fontWeight(FontWeight.Bold).fontColor(this.accentColor())
+        }
+        .width('100%').padding({ left: Space.sm, right: Space.sm, top: 6, bottom: 6 })
+        .backgroundColor(this.theme().surfaceAlt).borderRadius(Radius.md)
+        .alignItems(VerticalAlign.Center)
+        .accessibilityGroup(true)
+        .accessibilityText(this.periodicRewardName(this.equippedTitle))
+      }
 
       ForEach(this.periodicVisibleList(), (task: PeriodicTaskStatus) => {
         Row({ space: Space.sm }) {
@@ -1499,19 +1543,19 @@ build() {
               .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           }
           .alignItems(HorizontalAlign.Start).layoutWeight(1)
-          Button(task.claimed ? TG('已领取') : (task.completed ? TG('领取') : TG('进行中')))
+          Button(this.periodicActionLabel(task))
             .fontSize(FontSize.xs)
             .height(44)
-            .enabled(task.claimable)
-            .fontColor(task.claimable ? Palette.primaryInk : this.theme().inkSoft)
-            .backgroundColor(task.claimable ? this.accentColor() : this.theme().surfaceAlt)
+            .enabled(this.periodicActionEnabled(task))
+            .fontColor(this.periodicActionEnabled(task) ? Palette.primaryInk : this.theme().inkSoft)
+            .backgroundColor(this.periodicActionEnabled(task) ? this.accentColor() : this.theme().surfaceAlt)
             .borderRadius(Radius.md)
             .focusable(Tv.on())
             .onClick(() => { this.claimPeriodicTask(task); })
         }
         .width('100%').alignItems(VerticalAlign.Center)
       }, (task: PeriodicTaskStatus) => task.taskId + '|' + String(task.claimed) + '|' +
-        String(task.completed) + '|' + String(task.value))
+        String(task.completed) + '|' + String(task.value) + '|' + (task.reward === this.equippedTitle ? '1' : '0'))
     }
     .width('100%').padding(Space.md)
     .backgroundColor(Skin.surfaceBg(this.theme().surface)).borderRadius(Radius.md).shadow(Shadow.card)

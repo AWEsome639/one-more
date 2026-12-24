@@ -52,6 +52,7 @@ export interface PeriodicState {
   version: number;
   weekStart: number;
   pending: PeriodicPending | null;
+  equippedTitle: string;
   maxSeenDay: number;
   periods: Record<string, PeriodicPeriod>;
   active: Record<string, string>;
@@ -131,7 +132,7 @@ export class PeriodicTasks {
 
   static fresh(): PeriodicState {
     return {
-      version: 1, weekStart: 1, pending: null, maxSeenDay: -1,
+      version: 1, weekStart: 1, pending: null, equippedTitle: '', maxSeenDay: -1,
       periods: {}, active: {}, claims: {}, seenEvents: {}
     };
   }
@@ -192,6 +193,10 @@ export class PeriodicTasks {
       }
       if (!Number.isInteger(parsed.maxSeenDay)) {
         parsed.maxSeenDay = -1;
+      }
+      // RC690: additive field; old RC689 ledgers without it load unequipped, never lose receipts.
+      if (typeof parsed.equippedTitle !== 'string') {
+        parsed.equippedTitle = '';
       }
       return parsed;
     } catch (e) {
@@ -420,6 +425,31 @@ export class PeriodicTasks {
     return PERIODIC_COLLECTIBLES.indexOf(reward) >= 0;
   }
 
+  /** RC690: the currently displayed title is one of the two owned title receipts, or none. */
+  static equippedTitleReward(): string {
+    return typeof PeriodicTasks.state.equippedTitle === 'string' ? PeriodicTasks.state.equippedTitle : '';
+  }
+
+  /** Equip ONLY a title already owned in permanent receipts. Does not consume another reward or grant ownership. */
+  static equipTitle(reward: string): boolean {
+    if (reward !== 'title:curious' && reward !== 'title:persistent') {
+      return false;
+    }
+    let owned: boolean = false;
+    const keys: string[] = Object.keys(PeriodicTasks.state.claims);
+    for (let i = 0; i < keys.length; i++) {
+      if (PeriodicTasks.state.claims[keys[i]].reward === reward) {
+        owned = true;
+      }
+    }
+    if (!owned) {
+      return false;
+    }
+    PeriodicTasks.state.equippedTitle = reward;
+    PeriodicTasks.persist();
+    return true;
+  }
+
   /** Permanent receipt/ownership for XP and collectible grants. Callers must use the typed wallet API. */
   static claim(taskId: string, nowMs: number): PeriodicClaimResult {
     const task: PeriodicTaskDef | null = PeriodicTasks.findTask(taskId);
@@ -525,8 +555,13 @@ export class PeriodicTasks {
       monthly.counts.games = ['selftest-a', 'selftest-b', 'selftest-c', 'selftest-d', 'selftest-e', 'selftest-f'];
       const collectible: PeriodicClaimResult = PeriodicTasks.claim('monthly_distinct_6', t);
       const collectibleAgain: PeriodicClaimResult = PeriodicTasks.claim('monthly_distinct_6', t);
+      const equipped: boolean = PeriodicTasks.equipTitle('title:curious');
+      const notOwned: boolean = PeriodicTasks.equipTitle('title:persistent');
+      const notTitle: boolean = PeriodicTasks.equipTitle('decor:sprout_pot');
+      const equippedReloaded: string = PeriodicTasks.deserialize(PeriodicTasks.serialize()).equippedTitle;
       if (collectible.ok && collectible.receipt !== null && collectible.receipt.reward === 'title:curious' &&
           collectibleAgain.reason === 'already-claimed' && s.claims[monthly.id + '|monthly_distinct_6'] !== undefined &&
+          equipped && !notOwned && !notTitle && equippedReloaded === 'title:curious' &&
           PeriodicTasks.isSupportedReward('decor:sprout_pot') && !PeriodicTasks.isSupportedReward('title:not_in_catalog')) {
         passed += 1;
       }

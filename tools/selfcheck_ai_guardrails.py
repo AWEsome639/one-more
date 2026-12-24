@@ -750,8 +750,8 @@ def main():
         "Text('XP ' + String(this.xpValue))" in settings_src,
         'this.periodicWeekPicker()' in settings_src and 'this.periodicXpTasks()' in settings_src,
         'ProgressStore.claimPeriodicXp(task.taskId, Date.now());' in settings_src,
-        ".enabled(task.claimable)" in settings_src and "TG('已领取')" in settings_src and "TG('领取')" in settings_src and "TG('进行中')" in settings_src,
-        "task.taskId + '|' + String(task.claimed) + '|' +" in settings_src and "String(task.completed) + '|' + String(task.value))" in settings_src,
+        ".enabled(this.periodicActionEnabled(task))" in settings_src and "TG('已领取')" in settings_src and "TG('领取')" in settings_src and "TG('进行中')" in settings_src,
+        "task.taskId + '|' + String(task.claimed) + '|' +" in settings_src and "String(task.completed) + '|' + String(task.value) + '|' + (task.reward === this.equippedTitle ? '1' : '0'))" in settings_src,
         '.height(44)' in settings_src and 'private periodicTaskTitle(id: string): string {' in settings_src,
         all(("if (id === '" + k + "')") in settings_src for k in ['daily_play_1', 'daily_solved_1', 'weekly_distinct_4', 'monthly_solved_20']),
     ))))
@@ -780,9 +780,23 @@ def main():
         "claim.receipt.reward !== reward" in pstore and "AppStorage.setOrCreate('periodicCollectiblesRev'" in pstore and 'AppStorage.setOrCreate(Keys.xp, xp);' not in pstore[pstore.index('static claimPeriodicCollectible'):pstore.index('static claimPeriodicCollectible') + 1200],
         'private periodicVisibleList(): PeriodicTaskStatus[] {' in settings_src and 'ForEach(this.periodicVisibleList(), (task: PeriodicTaskStatus) => {' in settings_src,
         'ProgressStore.claimPeriodicCollectible(task.taskId, Date.now());' in settings_src and 'if (task.reward.startsWith(\'xp:\')) {' in settings_src,
-        'private periodicRewardLabel(task: PeriodicTaskStatus): string {' in settings_src and all(("if (task.reward === '" + x + "')") in settings_src for x in ['badge:steady_week', 'badge:monthly_focus', 'badge:year_star', 'decor:sprout_pot', 'decor:year_lantern', 'title:curious', 'title:persistent']),
+        'private periodicRewardName(reward: string): string {' in settings_src and 'private periodicRewardLabel(task: PeriodicTaskStatus): string {' in settings_src and all(("if (reward === '" + x + "')") in settings_src for x in ['badge:steady_week', 'badge:monthly_focus', 'badge:year_star', 'decor:sprout_pot', 'decor:year_lantern', 'title:curious', 'title:persistent']),
         all(("if (id === '" + k + "')") in settings_src for k in ['weekly_active_5', 'weekly_solved_10', 'monthly_minutes_120', 'monthly_distinct_6', 'yearly_active_60', 'yearly_minutes_1200', 'yearly_solved_120']),
         'PeriodicTasks.resetForProgressReset();' in pstore and 'PeriodicTasks.requestWeekStart' not in pstore[pstore.index('static claimPeriodicCollectible'):pstore.index('static claimPeriodicCollectible') + 1200],
+    ))))
+
+    checks.append(('RC690 owned-title wearing slice: Equip/Equipped full18 nonempty JSON-safe / additive equippedTitle migrates old ledger empty / only closed2 titles AND owned receipts may equip; persistent reload; reset clears AppStorage / task card identity pill and reactive action states Equip vs Equipped vs Claimed / no XP or stat mutation contract', all((
+        all(isinstance(p686_row(k).get(l), str) and len(p686_row(k).get(l).strip()) >= 2 for k in ['佩戴', '佩戴中'] for l in p687_required),
+        'equippedTitle: string;' in periodic and "equippedTitle: '', maxSeenDay: -1" in periodic and "typeof parsed.equippedTitle !== 'string'" in periodic,
+        'static equipTitle(reward: string): boolean {' in periodic and "reward !== 'title:curious' && reward !== 'title:persistent'" in periodic and '.reward === reward' in periodic and 'PeriodicTasks.state.equippedTitle = reward;' in periodic,
+        "PeriodicTasks.deserialize(PeriodicTasks.serialize()).equippedTitle;" in periodic and 'equipped && !notOwned && !notTitle' in periodic,
+        "AppStorage.setOrCreate('periodicEquippedTitle', PeriodicTasks.equippedTitleReward());" in pstore and 'static equipPeriodicTitle(reward: string): boolean {' in pstore,
+        "PeriodicTasks.resetForProgressReset();\n    AppStorage.setOrCreate('periodicEquippedTitle', '');" in pstore,
+        "@StorageProp('periodicEquippedTitle') private equippedTitle: string = '';" in settings_src,
+        'private isPeriodicTitle(reward: string): boolean {' in settings_src and 'private periodicActionLabel(task: PeriodicTaskStatus): string {' in settings_src and 'private periodicActionEnabled(task: PeriodicTaskStatus): boolean {' in settings_src,
+        "return this.equippedTitle === task.reward ? TG('佩戴中') : TG('佩戴');" in settings_src and 'return this.isPeriodicTitle(task.reward) && this.equippedTitle !== task.reward;' in settings_src,
+        'ProgressStore.equipPeriodicTitle(task.reward);' in settings_src and "Text(this.periodicRewardName(this.equippedTitle))" in settings_src,
+        "task.reward === this.equippedTitle ? '1' : '0'" in settings_src,
     ))))
 
     # Negative fixtures live only in a temporary directory.
@@ -814,7 +828,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC689_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC690_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

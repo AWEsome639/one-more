@@ -165,6 +165,7 @@ export class ProgressStore {
       // RC1686：纯内存规则自测先跑（会重置瞬时测试state），随后再从真实进度pref挂载账本。
       console.info('PERIODICTEST ' + PeriodicTasks.selfTest());
       PeriodicTasks.attach(p);
+      AppStorage.setOrCreate('periodicEquippedTitle', PeriodicTasks.equippedTitleReward());
 
       const xp: number = p.getSync(Keys.xp, 0) as number;
       const totalSolved: number = p.getSync(Keys.totalSolved, 0) as number;
@@ -1624,6 +1625,7 @@ ProgressStore.ready = true;
   static resetAll(): void {
     ProgressStore.streaks.clear();
     PeriodicTasks.resetForProgressReset();
+    AppStorage.setOrCreate('periodicEquippedTitle', '');
     if (ProgressStore.pref !== null) {
       const pr: preferences.Preferences = ProgressStore.pref;
       // ★ 2026-11-25（P2）：clearSync 会把 lang / accent / themeMode / privacyAgreed / onboarded
@@ -2111,6 +2113,15 @@ ProgressStore.ready = true;
     }
     AppStorage.setOrCreate('periodicCollectiblesRev', (AppStorage.get<number>('periodicCollectiblesRev') ?? 0) + 1);
     return true;
+  }
+
+  /** RC690: equip an already-owned periodic title and publish it for the task-card identity line. */
+  static equipPeriodicTitle(reward: string): boolean {
+    const ok: boolean = PeriodicTasks.equipTitle(reward);
+    if (ok) {
+      AppStorage.setOrCreate('periodicEquippedTitle', PeriodicTasks.equippedTitleReward());
+    }
+    return ok;
   }
 
   private static persist(xp: number, totalSolved: number, superStreak: number): void {
