@@ -691,7 +691,7 @@ def main():
 
     periodic = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'PeriodicTasks.ets'), encoding='utf-8').read()
     pstore = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'ProgressStore.ets'), encoding='utf-8').read()
-    checks.append(('RC685 periodic ledger + XP wallet slice: attached to real progress prefs / runtime selfTest / finishGame unique settlement / reset clears / anti-shortening + idempotence + rollback retained / only XP grants real wallet and non-XP rejected before receipt', all((
+    checks.append(('RC685 periodic ledger + XP wallet slice: attached to real progress prefs / runtime selfTest / finishGame unique settlement / reset clears / anti-shortening + idempotence + rollback retained / typed XP wallet and closed collectible catalog issue permanent receipts; unknown rewards rejected', all((
         'export class PeriodicTasks {' in periodic and "PERIODIC_STORE_KEY: string = 'periodicLedgerV1'" in periodic,
         'static attach(pref: preferences.Preferences | null): void {' in periodic,
         "console.info('PERIODICTEST ' + PeriodicTasks.selfTest());" in pstore and 'PeriodicTasks.attach(p);' in pstore,
@@ -704,9 +704,9 @@ def main():
         'eff: number = PeriodicTasks.nextBoundary(baseEnd + 7, desired)' in periodic,
         's.seenEvents[eventId] === true' in periodic and 'day < s.maxSeenDay' in periodic and 'Math.min(PERIODIC_MAX_SESSION_MS, durationMs)' in periodic,
         'PeriodicTasks.state.claims[info.claimKey] = receipt;' in periodic and "reason: 'already-claimed'" in periodic,
-        'Receipt + XP grants via ProgressStore.claimPeriodicXp' in periodic and "reason: 'reward-not-implemented'" in periodic,
+        'static isSupportedReward(reward: string): boolean {' in periodic and "reason: 'reward-not-implemented'" in periodic and 'PeriodicTasks.state.claims[info.claimKey] = receipt;' in periodic,
         'static claimPeriodicXp(taskId: string, nowMs: number): number {' in pstore,
-        'const claim = PeriodicTasks.claim(taskId, nowMs);' in pstore and "if (!reward.startsWith('xp:'))" in pstore,
+        'PeriodicTasks.rewardOf(taskId).startsWith(\'xp:\')' in pstore and 'const claim = PeriodicTasks.claim(taskId, nowMs);' in pstore and "if (!reward.startsWith('xp:'))" in pstore,
         'const xp: number = oldXp + amount;' in pstore and 'AppStorage.setOrCreate(Keys.xp, xp);' in pstore,
         'ProgressStore.persist(xp, AppStorage.get<number>(Keys.totalSolved) ?? 0,' in pstore,
         'static selfTest(): string {' in periodic and 'return (passed === total' in periodic,
@@ -746,7 +746,7 @@ def main():
         all(isinstance(p686_row(k).get(l), str) and len(p686_row(k).get(l).strip()) >= 1 for k in p687_keys for l in p687_required),
         "import { PeriodicTasks, PeriodicTaskStatus } from '../core/PeriodicTasks';" in settings_src,
         "@StorageProp('xp') private xpValue: number = 0;" in settings_src,
-        'PeriodicTasks.status(Date.now());' in settings_src and "all[i].reward.startsWith('xp:')" in settings_src,
+        'PeriodicTasks.status(Date.now());' in settings_src and 'private periodicVisibleList(): PeriodicTaskStatus[]' in settings_src,
         "Text('XP ' + String(this.xpValue))" in settings_src,
         'this.periodicWeekPicker()' in settings_src and 'this.periodicXpTasks()' in settings_src,
         'ProgressStore.claimPeriodicXp(task.taskId, Date.now());' in settings_src,
@@ -763,8 +763,26 @@ def main():
         "id: 'yearly_active_30', kind: 'yearly', metric: 'activeDays', target: 30, reward: 'xp:600'" in periodic,
         "id: 'yearly_active_30', kind: 'yearly', metric: 'activeDays', target: 30, reward: 'xp:600'" in io.open(os.path.join(ROOT, 'tools', 'periodic_core.mjs'), encoding='utf-8').read(),
         "if (id === 'yearly_active_30') { return '今年活跃30天'; }" in settings_src,
-        "all[i].reward.startsWith('xp:')" in settings_src,
+        'private periodicVisibleList(): PeriodicTaskStatus[]' in settings_src and 'TG(\'坚持徽章\')' in settings_src,
         periodic.count("{ id: '") == 12,
+    ))))
+
+    p689_titles = ['本周活跃5天', '本周通关10局', '本月游玩120分钟', '本月体验6款游戏', '今年活跃60天', '今年游玩1200分钟', '今年通关120局']
+    p689_items = ['坚持徽章', '专注徽章', '年度之星', '嫩芽盆栽', '岁末灯笼', '好奇探索者', '持之以恒']
+    periodic_js_src = io.open(os.path.join(ROOT, 'tools', 'periodic_core.mjs'), encoding='utf-8').read()
+    checks.append(('RC689 cosmetic ownership wallet + full12 tasks: seven titles and seven item names full18 nonempty JSON-safe / closed7 IDs in ArkTS+JS / typed XP precheck avoids consuming cosmetics / collectible grant persists receipt never XP / UI shows all12 localized labels and dispatches by reward type / reset/reload intact contract', all((
+        all(isinstance(p686_row(k).get(l), str) and len(p686_row(k).get(l).strip()) >= 3 for k in p689_titles + p689_items for l in p687_required),
+        "export const PERIODIC_COLLECTIBLES: string[] = [" in periodic and all(("'" + x + "'") in periodic for x in ['badge:steady_week', 'badge:monthly_focus', 'badge:year_star', 'decor:sprout_pot', 'decor:year_lantern', 'title:curious', 'title:persistent']),
+        'export const COLLECTIBLE_REWARDS = Object.freeze(' in periodic_js_src and 'export function isSupportedReward(reward)' in periodic_js_src,
+        'static rewardOf(taskId: string): string {' in periodic and 'static isSupportedReward(reward: string): boolean {' in periodic,
+        "if (!PeriodicTasks.rewardOf(taskId).startsWith('xp:')) {" in pstore,
+        'static claimPeriodicCollectible(taskId: string, nowMs: number): boolean {' in pstore and "reward.startsWith('badge:') || reward.startsWith('decor:') || reward.startsWith('title:')" in pstore,
+        "claim.receipt.reward !== reward" in pstore and "AppStorage.setOrCreate('periodicCollectiblesRev'" in pstore and 'AppStorage.setOrCreate(Keys.xp, xp);' not in pstore[pstore.index('static claimPeriodicCollectible'):pstore.index('static claimPeriodicCollectible') + 1200],
+        'private periodicVisibleList(): PeriodicTaskStatus[] {' in settings_src and 'ForEach(this.periodicVisibleList(), (task: PeriodicTaskStatus) => {' in settings_src,
+        'ProgressStore.claimPeriodicCollectible(task.taskId, Date.now());' in settings_src and 'if (task.reward.startsWith(\'xp:\')) {' in settings_src,
+        'private periodicRewardLabel(task: PeriodicTaskStatus): string {' in settings_src and all(("if (task.reward === '" + x + "')") in settings_src for x in ['badge:steady_week', 'badge:monthly_focus', 'badge:year_star', 'decor:sprout_pot', 'decor:year_lantern', 'title:curious', 'title:persistent']),
+        all(("if (id === '" + k + "')") in settings_src for k in ['weekly_active_5', 'weekly_solved_10', 'monthly_minutes_120', 'monthly_distinct_6', 'yearly_active_60', 'yearly_minutes_1200', 'yearly_solved_120']),
+        'PeriodicTasks.resetForProgressReset();' in pstore and 'PeriodicTasks.requestWeekStart' not in pstore[pstore.index('static claimPeriodicCollectible'):pstore.index('static claimPeriodicCollectible') + 1200],
     ))))
 
     # Negative fixtures live only in a temporary directory.
@@ -796,7 +814,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC688_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC689_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

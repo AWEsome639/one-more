@@ -201,12 +201,13 @@ test('DST spring-forward/fall-back dates stay contiguous local civil days with n
     assert.equal(counts.plays, 1);
   }
 });
-test('Wallet boundary: completed non-XP reward is never consumed; every claimable XP reward is positive integer', () => {
+test('Reward wallet boundary: XP positive integer; cosmetics fixed catalog issue exactly one permanent receipt', () => {
   for (const t of P.TASKS) {
     if (t.reward.startsWith('xp:')) {
       const n = Number(t.reward.slice(3));
       assert(Number.isInteger(n) && n > 0, t.id);
     } else {
+      assert(P.COLLECTIBLE_REWARDS.includes(t.reward), t.id);
       const s = P.freshState(); const now = at(2024, 10, 1, 12);
       P.reconcile(s, now);
       const p = s.periods[s.active[t.kind]];
@@ -214,8 +215,12 @@ test('Wallet boundary: completed non-XP reward is never consumed; every claimabl
       p.counts.games = ['a','b','c','d','e','f','g','h'];
       p.counts.days = Array.from({ length: 60 }, (_, i) => 'fixture-day-' + i);
       const r = P.claim(s, t.id, now);
-      assert.equal(r.ok, false); assert.equal(r.reason, 'reward-not-implemented'); assert.equal(Object.keys(s.claims).length, 0);
+      assert.equal(r.ok, true); assert.equal(r.receipt.reward, t.reward); assert.equal(Object.keys(s.claims).length, 1);
+      const again = P.claim(s, t.id, now);
+      assert.equal(again.ok, false); assert.equal(again.reason, 'already-claimed'); assert.equal(Object.keys(s.claims).length, 1);
     }
   }
+  assert.equal(P.isSupportedReward('xp:0'), false); assert.equal(P.isSupportedReward('xp:1.5'), false);
+  assert.equal(P.isSupportedReward('title:not_in_catalog'), false); assert.equal(P.isSupportedReward('badge:steady_week'), true);
 });
 console.log(`PERIODIC_RULES_ORACLE PASS ${passed}/${passed}; timezone=${Intl.DateTimeFormat().resolvedOptions().timeZone}`);

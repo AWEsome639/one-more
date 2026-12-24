@@ -307,41 +307,57 @@ export struct SettingsTab {
     this.weekRev = this.weekRev + 1;
   }
 
-  /** RC687：首批玩家可见的4条XP型真实任务；徽章/装饰/称号任务尚未有钱包，不在此处展示或消费。 */
-  private periodicXpList(): PeriodicTaskStatus[] {
+  /** RC689：全部12条真实周期任务；XP与收藏奖励使用各自的typed钱包，均以账本receipt为拥有凭证。 */
+  private periodicVisibleList(): PeriodicTaskStatus[] {
     const observed: number = this.weekRev;
     const all: PeriodicTaskStatus[] = PeriodicTasks.status(Date.now());
-    const out: PeriodicTaskStatus[] = [];
     if (observed >= 0) {
-      for (let i = 0; i < all.length; i++) {
-        if (all[i].reward.startsWith('xp:')) {
-          out.push(all[i]);
-        }
-      }
+      return all;
     }
-    return out;
+    return [];
   }
 
   private periodicTaskTitle(id: string): string {
     if (id === 'daily_play_1') { return '今天玩一局'; }
     if (id === 'daily_solved_1') { return '今天通关一局'; }
+    if (id === 'weekly_active_5') { return '本周活跃5天'; }
     if (id === 'weekly_distinct_4') { return '本周体验4款游戏'; }
+    if (id === 'weekly_solved_10') { return '本周通关10局'; }
+    if (id === 'monthly_minutes_120') { return '本月游玩120分钟'; }
+    if (id === 'monthly_distinct_6') { return '本月体验6款游戏'; }
     if (id === 'monthly_solved_20') { return '本月通关20局'; }
+    if (id === 'yearly_active_60') { return '今年活跃60天'; }
+    if (id === 'yearly_minutes_1200') { return '今年游玩1200分钟'; }
+    if (id === 'yearly_solved_120') { return '今年通关120局'; }
     if (id === 'yearly_active_30') { return '今年活跃30天'; }
     return id;
   }
 
-  private periodicRewardXp(task: PeriodicTaskStatus): string {
-    return task.reward.substring(3);
+  private periodicRewardLabel(task: PeriodicTaskStatus): string {
+    if (task.reward.startsWith('xp:')) {
+      return '+' + task.reward.substring(3) + ' XP';
+    }
+    if (task.reward === 'badge:steady_week') { return TG('坚持徽章'); }
+    if (task.reward === 'badge:monthly_focus') { return TG('专注徽章'); }
+    if (task.reward === 'badge:year_star') { return TG('年度之星'); }
+    if (task.reward === 'decor:sprout_pot') { return TG('嫩芽盆栽'); }
+    if (task.reward === 'decor:year_lantern') { return TG('岁末灯笼'); }
+    if (task.reward === 'title:curious') { return TG('好奇探索者'); }
+    if (task.reward === 'title:persistent') { return TG('持之以恒'); }
+    return task.reward;
   }
 
-  private claimPeriodicXpTask(task: PeriodicTaskStatus): void {
+  private claimPeriodicTask(task: PeriodicTaskStatus): void {
     if (!task.claimable) {
       return;
     }
     Haptics.tap();
-    ProgressStore.claimPeriodicXp(task.taskId, Date.now());
-    this.weekRev = this.weekRev + 1; // refresh receipt/progress states; xpValue is @StorageProp wallet total
+    if (task.reward.startsWith('xp:')) {
+      ProgressStore.claimPeriodicXp(task.taskId, Date.now());
+    } else {
+      ProgressStore.claimPeriodicCollectible(task.taskId, Date.now());
+    }
+    this.weekRev = this.weekRev + 1;
   }
 
   /**
@@ -1459,7 +1475,7 @@ build() {
     .backgroundColor(Skin.surfaceBg(this.theme().surface)).borderRadius(Radius.md).shadow(Shadow.card)
   }
 
-  /** RC687 周期任务卡：真实账本实时进度与XP奖励；只有completed且未领才可点，点击调用真实钱包幂等发放。 */
+  /** RC689 周期任务卡：全部12条真实进度与XP/收藏奖励；只有completed且未领才可点，typed钱包幂等发放。 */
   @Builder
   periodicXpTasks() {
     Column({ space: Space.sm }) {
@@ -1473,13 +1489,13 @@ build() {
       }
       .width('100%').alignItems(VerticalAlign.Center)
 
-      ForEach(this.periodicXpList(), (task: PeriodicTaskStatus) => {
+      ForEach(this.periodicVisibleList(), (task: PeriodicTaskStatus) => {
         Row({ space: Space.sm }) {
           Column({ space: 2 }) {
             Text(TG(this.periodicTaskTitle(task.taskId))).fontSize(FontSize.sm).fontWeight(FontWeight.Medium)
               .fontColor(Skin.inkColor(this.theme().ink))
-            Text(String(Math.min(task.value, task.target)) + '/' + String(task.target) + ' · +' +
-              this.periodicRewardXp(task) + ' XP').fontSize(FontSize.xs)
+            Text(String(Math.min(task.value, task.target)) + '/' + String(task.target) + ' · ' +
+              this.periodicRewardLabel(task)).fontSize(FontSize.xs)
               .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
           }
           .alignItems(HorizontalAlign.Start).layoutWeight(1)
@@ -1491,7 +1507,7 @@ build() {
             .backgroundColor(task.claimable ? this.accentColor() : this.theme().surfaceAlt)
             .borderRadius(Radius.md)
             .focusable(Tv.on())
-            .onClick(() => { this.claimPeriodicXpTask(task); })
+            .onClick(() => { this.claimPeriodicTask(task); })
         }
         .width('100%').alignItems(VerticalAlign.Center)
       }, (task: PeriodicTaskStatus) => task.taskId + '|' + String(task.claimed) + '|' +

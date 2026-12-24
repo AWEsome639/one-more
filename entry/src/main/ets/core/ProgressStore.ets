@@ -2062,6 +2062,11 @@ ProgressStore.ready = true;
    * Returns the XP actually added (0 for incomplete/duplicate/unsupported/invalid).
    */
   static claimPeriodicXp(taskId: string, nowMs: number): number {
+    // RC689: typed dispatch MUST happen before claim(); otherwise a non-XP reward
+    // would be consumed into a receipt while this XP-only wallet returned zero.
+    if (!PeriodicTasks.rewardOf(taskId).startsWith('xp:')) {
+      return 0;
+    }
     const claim = PeriodicTasks.claim(taskId, nowMs);
     if (!claim.ok || claim.receipt === null) {
       return 0;
@@ -2088,6 +2093,24 @@ ProgressStore.ready = true;
     ProgressStore.persist(xp, AppStorage.get<number>(Keys.totalSolved) ?? 0,
       AppStorage.get<number>(Keys.superStreak) ?? 0);
     return amount;
+  }
+
+  /**
+   * RC689 periodic cosmetic ownership wallet. The permanent ledger receipt IS the owned
+   * collectible credential for badge/decor/title; reset clears it, reload restores it.
+   * Never grants XP and never consumes an xp reward. Returns true only for a new grant.
+   */
+  static claimPeriodicCollectible(taskId: string, nowMs: number): boolean {
+    const reward: string = PeriodicTasks.rewardOf(taskId);
+    if (!(reward.startsWith('badge:') || reward.startsWith('decor:') || reward.startsWith('title:'))) {
+      return false;
+    }
+    const claim = PeriodicTasks.claim(taskId, nowMs);
+    if (!claim.ok || claim.receipt === null || claim.receipt.reward !== reward) {
+      return false;
+    }
+    AppStorage.setOrCreate('periodicCollectiblesRev', (AppStorage.get<number>('periodicCollectiblesRev') ?? 0) + 1);
+    return true;
   }
 
   private static persist(xp: number, totalSolved: number, superStreak: number): void {

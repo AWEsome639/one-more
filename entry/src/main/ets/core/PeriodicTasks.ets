@@ -1,8 +1,9 @@
 /**
  * RC1686 / RC684 periodic-task ledger — product persistence + settlement recorder slice.
  * Rules oracle: tools/periodic_core.mjs (15 groups × five timezones).
- * STATUS: ledger/receipts + deterministic XP claims via ProgressStore.claimPeriodicXp (RC1687).
- * No task UI/localized catalog yet; badge/decor/title rewards are rejected before receipt until their wallets exist.
+ * STATUS: RC689 all 12 tasks： XP grants via ProgressStore.claimPeriodicXp；
+ * fixed badge/decor/title catalog ownership via ProgressStore.claimPeriodicCollectible；
+ * each grant is one permanent ledger receipt, and unknown rewards are rejected before receipt.
  *
  * Calendar: "today" comes from the device's local civil date; inclusive/exclusive bounds use
  * UTC date-only serials, so DST changes never add or remove an hour from a period.
@@ -102,6 +103,12 @@ export interface PeriodicEventResult {
 }
 
 const PERIODIC_KINDS: string[] = ['daily', 'weekly', 'monthly', 'yearly'];
+/** RC689: closed collectible catalog. Ownership is the permanent receipt in the periodic ledger. */
+export const PERIODIC_COLLECTIBLES: string[] = [
+  'badge:steady_week', 'badge:monthly_focus', 'badge:year_star',
+  'decor:sprout_pot', 'decor:year_lantern',
+  'title:curious', 'title:persistent'
+];
 const PERIODIC_TASKS: PeriodicTaskDef[] = [
   { id: 'daily_play_1', kind: 'daily', metric: 'plays', target: 1, reward: 'xp:10' },
   { id: 'daily_solved_1', kind: 'daily', metric: 'solved', target: 1, reward: 'xp:12' },
@@ -399,7 +406,21 @@ export class PeriodicTasks {
     return out;
   }
 
-  /** Receipt + XP grants via ProgressStore.claimPeriodicXp. Other reward types are rejected before receipt. */
+  static rewardOf(taskId: string): string {
+    const task: PeriodicTaskDef | null = PeriodicTasks.findTask(taskId);
+    return task === null ? '' : task.reward;
+  }
+
+  /** RC689: only positive integer XP or a listed collectible may be consumed into a receipt. */
+  static isSupportedReward(reward: string): boolean {
+    if (reward.startsWith('xp:')) {
+      const amount: number = Number(reward.substring(3));
+      return Number.isInteger(amount) && amount > 0;
+    }
+    return PERIODIC_COLLECTIBLES.indexOf(reward) >= 0;
+  }
+
+  /** Permanent receipt/ownership for XP and collectible grants. Callers must use the typed wallet API. */
   static claim(taskId: string, nowMs: number): PeriodicClaimResult {
     const task: PeriodicTaskDef | null = PeriodicTasks.findTask(taskId);
     if (task === null) {
@@ -412,9 +433,7 @@ export class PeriodicTasks {
     if (!info.completed) {
       return { ok: false, reason: 'not-completed', receipt: null, info: info };
     }
-    // RC1687: only deterministic XP rewards are wired to a real wallet in this slice.
-    // Badge/decor/title must not be consumed by a receipt before their grant exists.
-    if (!task.reward.startsWith('xp:')) {
+    if (!PeriodicTasks.isSupportedReward(task.reward)) {
       return { ok: false, reason: 'reward-not-implemented', receipt: null, info: info };
     }
     const receipt: PeriodicReceipt = {
@@ -469,7 +488,7 @@ export class PeriodicTasks {
     PeriodicTasks.pref = null;      // pure in-memory fixture: persist() is a no-op
     PeriodicTasks.loaded = true;    // recordSettlement only accepts events when attached/ready
     let passed: number = 0;
-    const total: number = 7; // seven starts, event/claim idempotence, lengthen-only, rollback guard, reload, non-XP reward guard
+    const total: number = 7; // seven starts, settlement/claim idempotence, lengthen-only, rollback guard, reload, cosmetic ownership guard
     try {
       const t: number = new Date(2024, 0, 10, 12, 0, 0).getTime(); // Wednesday local
       let weeksOk: boolean = true;
@@ -504,8 +523,11 @@ export class PeriodicTasks {
       if (claimStill && round.weekStart === 1) { passed += 1; }
       const monthly: PeriodicPeriod = s.periods[s.active['monthly']];
       monthly.counts.games = ['selftest-a', 'selftest-b', 'selftest-c', 'selftest-d', 'selftest-e', 'selftest-f'];
-      const nonXp: PeriodicClaimResult = PeriodicTasks.claim('monthly_distinct_6', t);
-      if (!nonXp.ok && nonXp.reason === 'reward-not-implemented' && s.claims[monthly.id + '|monthly_distinct_6'] === undefined) {
+      const collectible: PeriodicClaimResult = PeriodicTasks.claim('monthly_distinct_6', t);
+      const collectibleAgain: PeriodicClaimResult = PeriodicTasks.claim('monthly_distinct_6', t);
+      if (collectible.ok && collectible.receipt !== null && collectible.receipt.reward === 'title:curious' &&
+          collectibleAgain.reason === 'already-claimed' && s.claims[monthly.id + '|monthly_distinct_6'] !== undefined &&
+          PeriodicTasks.isSupportedReward('decor:sprout_pot') && !PeriodicTasks.isSupportedReward('title:not_in_catalog')) {
         passed += 1;
       }
     } catch (e) {

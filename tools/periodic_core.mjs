@@ -205,15 +205,20 @@ export function status(state, nowMs) {
   reconcile(state, nowMs);
   return TASKS.map(t => inspectTask(state, t, nowMs));
 }
+export const COLLECTIBLE_REWARDS = Object.freeze(['badge:steady_week', 'badge:monthly_focus', 'badge:year_star', 'decor:sprout_pot', 'decor:year_lantern', 'title:curious', 'title:persistent']);
+export function isSupportedReward(reward) {
+  if (typeof reward !== 'string') return false;
+  if (reward.startsWith('xp:')) { const n = Number(reward.slice(3)); return Number.isInteger(n) && n > 0; }
+  return COLLECTIBLE_REWARDS.includes(reward);
+}
 export function claim(state, taskId, nowMs) {
   const task = TASK_MAP.get(taskId);
   if (!task) return { ok: false, reason: 'unknown-task' };
   const info = inspectTask(state, task, nowMs);
   if (info.claimed) return { ok: false, reason: 'already-claimed', info };
   if (!info.completed) return { ok: false, reason: 'not-completed', info };
-  // RC1687: only deterministic XP rewards have a real wallet in the app. Never consume
-  // a badge/decor/title task by issuing a receipt before its grant exists.
-  if (!task.reward.startsWith('xp:')) return { ok: false, reason: 'reward-not-implemented', info };
+  // RC689: positive integer XP and the closed badge/decor/title catalog issue one permanent receipt.
+  if (!isSupportedReward(task.reward)) return { ok: false, reason: 'reward-not-implemented', info };
   const receipt = { key: info.claimKey, taskId, periodId: info.periodId, kind: task.kind, reward: task.reward, claimedAtMs: nowMs };
   state.claims[info.claimKey] = receipt;
   return { ok: true, receipt, info };
