@@ -1096,6 +1096,19 @@ def main():
         sudoku_status.index('if (this.hintMsg.length > 0) {') < sudoku_status.index('if (this.sel < 0) {') and 'return this.hintMsg;' in sudoku_status,
     ))))
 
+    # RC704: Sudoku's four action buttons keep full localized labels on a phone-width row without changing actions/keys.
+    sudoku_action = sudoku_src[sudoku_src.index('// RC704：'):sudoku_src.index('.flexShrink(0)', sudoku_src.index('// RC704：'))]
+    checks.append(('RC704 Sudoku action buttons: custom Button+Text content replaces truncated default labels; four buttons share row with compact 8vp gaps and content-aware weights (dynamic AI state gets widest); each label max14fp with adaptive shrink to7fp, centred and single-line; full labels/accessibility keep existing18-language TG keys; hint/AI/erase/restart actions, enabled/visibility/focus/Tv handlers unchanged', all((
+        sudoku_action.count('Button() {') == 4 and sudoku_action.count('Button(TG(') == 0 and sudoku_action.count('Button(LanRace') == 0 and '.labelStyle(' not in sudoku_action,
+        sudoku_action.count('.minFontSize(7)') == 4 and sudoku_action.count('.maxFontSize(FontSize.sm)') == 4 and sudoku_action.count('.fontSize(FontSize.sm)') == 4 and sudoku_action.count('.heightAdaptivePolicy(TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST)') == 4,
+        sudoku_action.count(".width('100%')") == 5 and sudoku_action.count('.textAlign(TextAlign.Center)') == 4 and sudoku_action.count('.maxLines(1)') == 4 and sudoku_action.count('.textOverflow({ overflow: TextOverflow.Ellipsis })') == 4,
+        sudoku_action.count('.padding({ left: 2, right: 2 })') == 4 and sudoku_action.count('.accessibilityText(') == 4 and 'Row({ space: Space.tiny }) {' in sudoku_action,
+        '.layoutWeight(1.1)' in sudoku_action and '.layoutWeight(1.35)' in sudoku_action and '.layoutWeight(1)' in sudoku_action and '.layoutWeight(1.05)' in sudoku_action,
+        "Text(TG('提示'))" in sudoku_action and "Text(TG('擦除'))" in sudoku_action and "Text(TG('重开'))" in sudoku_action and "TG('联机禁用')" in sudoku_action and "TG('演示中…')" in sudoku_action and "TG('停代打')" in sudoku_action and "TG('AI 代打')" in sudoku_action,
+        sudoku_action.count('this.askHint();') == 2 and sudoku_action.count('this.askAuto();') == 2 and sudoku_action.count('this.erase();') == 2 and sudoku_action.count('this.reset();') == 2,
+        '.enabled(!LanRace.isRacing())' in sudoku_action and '.visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)' in sudoku_action and "this.tvFocus === 'L959'" in sudoku_action and "this.tvFocus === 'L976'" in sudoku_action and "this.tvFocus === 'L991'" in sudoku_action and "this.tvFocus === 'L1012'" in sudoku_action,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -1125,7 +1138,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC703_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC704_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

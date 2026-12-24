@@ -1093,15 +1093,30 @@ export struct GSudoku {
     Column({ space: Bp.height < 600 ? Space.xs : Space.md }) {
       // ★ 演示条（共用组件；未演示时高度为 0，不占位）
       DemoBar({ on: this.demoId >= 0, msg: this.demoMsg })
-      Row({ space: Space.md }) {
-        Button(TG('提示'))
+      // RC704：原「提示」固定96vp占宽、其余三个各约59vp；带标签Button默认内距又把英文/德文长标签截成 A…/E…/R…。
+      // 改为自定义Text子项：四键同高、按内容长度分配权重（动态AI状态最长，给1.35），Text在上限14fp内自适应缩字。
+      // 只改排版/颜色承载方式，动作、启用条件、焦点环、Tv键盘、动画和可见性全部不变；所有文字沿用既有18语词条。
+      Row({ space: Space.tiny }) {
+        Button() {
+          Text(TG('提示'))
+            .fontSize(FontSize.sm)
+            .fontWeight(FontWeight.Medium)
+            .fontColor(Accent.inkOn(Palette.cyan))
+            .width('100%')
+            .textAlign(TextAlign.Center)
+            .maxLines(1)
+            .minFontSize(7)
+            .maxFontSize(FontSize.sm)
+            .heightAdaptivePolicy(TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
           .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md)
-          .fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
-          .width(96)
+          .layoutWeight(1.1)
           .height(Cell.tap(44))
+          .padding({ left: 2, right: 2 })
+          .accessibilityText(TG('提示'))
           .onClick(() => {
             this.askHint();
           })
@@ -1110,14 +1125,27 @@ export struct GSudoku {
           .onBlur(() => { if (this.tvFocus === 'L959') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L959'))
           .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { this.askHint(); }); })
-        Button(LanRace.isRacing() ? TG('联机禁用')
-          : (this.demoId >= 0 ? TG('演示中…') : (this.autoId >= 0 ? TG('停代打') : TG('AI 代打'))))
-          .fontSize(FontSize.sm)
-          .fontColor(this.theme.ink)
+        Button() {
+          Text(LanRace.isRacing() ? TG('联机禁用')
+            : (this.demoId >= 0 ? TG('演示中…') : (this.autoId >= 0 ? TG('停代打') : TG('AI 代打'))))
+            .fontSize(FontSize.sm)
+            .fontWeight(FontWeight.Medium)
+            .fontColor(this.theme.ink)
+            .width('100%')
+            .textAlign(TextAlign.Center)
+            .maxLines(1)
+            .minFontSize(7)
+            .maxFontSize(FontSize.sm)
+            .heightAdaptivePolicy(TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
           .backgroundColor(Palette.cyan)
           .borderRadius(Radius.md)
-          .layoutWeight(1)
+          .layoutWeight(1.35)
           .height(44)
+          .padding({ left: 2, right: 2 })
+          .accessibilityText(LanRace.isRacing() ? TG('联机禁用')
+            : (this.demoId >= 0 ? TG('演示中…') : (this.autoId >= 0 ? TG('停代打') : TG('AI 代打'))))
           .onClick(() => {
             this.askAuto();
           })
@@ -1129,14 +1157,26 @@ export struct GSudoku {
           .onBlur(() => { if (this.tvFocus === 'L976') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L976'))
           .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { this.askAuto(); }); })
-        Button(TG('擦除'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md)
-          .fontColor(this.theme.ink)
+        Button() {
+          Text(TG('擦除'))
+            .fontSize(FontSize.sm)
+            .fontWeight(FontWeight.Medium)
+            .fontColor(this.theme.ink)
+            .width('100%')
+            .textAlign(TextAlign.Center)
+            .maxLines(1)
+            .minFontSize(7)
+            .maxFontSize(FontSize.sm)
+            .heightAdaptivePolicy(TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .backgroundColor(this.theme.surfaceAlt)
           .borderRadius(Radius.md)
           .layoutWeight(1)
           .height(Cell.tap(44))
+          .padding({ left: 2, right: 2 })
+          .accessibilityText(TG('擦除'))
           .onClick(() => {
             Haptics.tap();
             this.erase();
@@ -1146,22 +1186,29 @@ export struct GSudoku {
           .onBlur(() => { if (this.tvFocus === 'L991') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L991'))
           .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.erase(); }); })
-        // ★★★ 2026-10-30：文案从「重开（新题）」缩短为「重开」
-        //   原因：四个按钮 layoutWeight(1) 均分，手机竖屏每份约 91vp，
-        //   「重开（新题）」放不下 ⇒ 被截断成「重开...」（真机截图抓到）。
-        //   ⇒ 缩短文案 + 加 textOverflow 兜底（万一将来语言变长也不会硬切）。
-        Button(TG('重开'))
+        // ★★★ 2026-10-30：文案从「重开（新题）」缩短为「重开」；RC704 起不再依赖默认标签省略号。
+        Button() {
+          Text(TG('重开'))
+            .fontSize(FontSize.sm)
+            .fontWeight(FontWeight.Medium)
+            .fontColor(Palette.primaryInk)
+            .width('100%')
+            .textAlign(TextAlign.Center)
+            .maxLines(1)
+            .minFontSize(7)
+            .maxFontSize(FontSize.sm)
+            .heightAdaptivePolicy(TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md)
-          .fontColor(Palette.primaryInk)
           .backgroundColor(Palette.primary)
           .borderRadius(Radius.md)
-          .layoutWeight(1)
+          .layoutWeight(1.05)
           .height(Cell.tap(44))
-          // 兜底：任何语言下都不硬切
-          .labelStyle({ maxLines: 1, overflow: TextOverflow.Ellipsis })
+          .padding({ left: 2, right: 2 })
+          .accessibilityText(TG('重开'))
           .onClick(() => {
             Haptics.tap();
             this.reset();
