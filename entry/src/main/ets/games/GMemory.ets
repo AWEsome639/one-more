@@ -32,6 +32,56 @@ interface Card {
   matched: boolean;
 }
 
+/**
+ * RC712：公平记忆提示规划。只接收「哪些牌还扣着」「玩家已经见过的牌面」「本回合已翻开的下标」，
+ * 刻意不接收 cards/背面真值：提示和自动代打一样，只能利用公开观察到的记忆。
+ *  - 空手回合：先找两张仍扣着且都已记住的同面牌；没有确定配对就翻第一张未见牌收集信息。
+ *  - 已翻第一张：若记得其配对且仍扣着，直接指向那张；否则翻一张未见牌，不猜未知背面。
+ *  - 已翻两张等待翻回或没有可行动牌：不提示。
+ */
+function memoryHintPlan(closed: boolean[], known: string[], picked: number[]): number[] {
+  const n: number = closed.length;
+  if (known.length !== n || picked.length >= 2) {
+    return [];
+  }
+  if (picked.length === 1) {
+    const first: number = picked[0];
+    if (first < 0 || first >= n) {
+      return [];
+    }
+    const want: string = known[first];
+    if (want.length > 0) {
+      for (let i = 0; i < n; i++) {
+        if (i !== first && closed[i] && known[i] === want) {
+          return [i];
+        }
+      }
+    }
+    for (let i = 0; i < n; i++) {
+      if (closed[i] && known[i].length === 0) {
+        return [i];
+      }
+    }
+    return [];
+  }
+  for (let i = 0; i < n; i++) {
+    if (!closed[i] || known[i].length === 0) {
+      continue;
+    }
+    for (let j = i + 1; j < n; j++) {
+      if (closed[j] && known[j] === known[i]) {
+        return [i, j];
+      }
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    if (closed[i] && known[i].length === 0) {
+      return [i];
+    }
+  }
+  return [];
+}
+
 @Component
 export struct GMemory {
   /** ★★★ 2026-10-16 BUG #24：HUD 数字要走 Digits ⇒ 必须自己观察 lang（ArkUI 只认 @State/@Prop/@StorageProp 的读取） */
@@ -71,6 +121,7 @@ export struct GMemory {
   private settled: boolean = false;
   aboutToAppear(): void {
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
+    this.runWhyTest();
     this.reset();
     // ★ 演示：进来 3 秒内没人动就开始演（一碰就停，见根容器 .onTouch）
     if (Hint.demoOnce('GMemory')) {
@@ -265,24 +316,73 @@ export struct GMemory {
     return !this.done;
   }
 
-  private computeHint(): HintResult {
-    const t0: number = Date.now();
-    if (this.done) {
-      return Hint.none('none');
+  /** RC712：讲解只引用公开记忆 known；已记住配对给具体位置与牌面，否则诚实建议探一张未知牌。 */
+  private whyMemory(plan: number[], picked: number[], known: string[], t0: number): HintResult {
+    if (plan.length === 2) {
+      const a: number = plan[0];
+      const b: number = plan[1];
+      const face: string = known[a];
+      return Hint.make(plan,
+        TG2('翻第 {0} 张和第 {1} 张，都是 {2}', String(a + 1), String(b + 1), face),
+        TG2('Flip cards {0} and {1} — both are {2}', String(a + 1), String(b + 1), face), t0);
     }
-    for (let a = 0; a < this.cards.length; a++) {
-      if (this.cards[a].matched || this.cards[a].open) {
-        continue;
-      }
-      for (let b = a + 1; b < this.cards.length; b++) {
-        if (!this.cards[b].matched && !this.cards[b].open && this.cards[b].face === this.cards[a].face) {
-          return Hint.make([a, b],
-            TG2('翻第 {0} 张和第 {1} 张，都是 {2}', String(a + 1), String(b + 1), this.cards[a].face),
-            TG2('Flip cards {0} and {1} — both are {2}', String(a + 1), String(b + 1), this.cards[a].face), t0);
+    if (plan.length === 1) {
+      const at: number = plan[0];
+      if (picked.length === 1 && picked[0] >= 0 && picked[0] < known.length) {
+        const first: number = picked[0];
+        const face: string = known[at];
+        if (at !== first && face.length > 0 && known[first] === face) {
+          return Hint.make([at],
+            TG2('翻第 {0} 张和第 {1} 张，都是 {2}', String(first + 1), String(at + 1), face),
+            TG2('Flip cards {0} and {1} — both are {2}', String(first + 1), String(at + 1), face), t0);
         }
       }
+      return Hint.make([at],
+        TG('先翻一张还没见过的牌，记住它的位置'),
+        'Flip a card you have not seen yet and remember where it is', t0);
     }
     return Hint.none('none');
+  }
+
+  private computeHint(): HintResult {
+    const t0: number = Date.now();
+    if (this.done || this.lock) {
+      return Hint.none('none');
+    }
+    const closed: boolean[] = this.cards.map((c: Card) => !c.matched && !c.open);
+    const plan: number[] = memoryHintPlan(closed, this.aiKnown, this.picked);
+    return this.whyMemory(plan, this.picked, this.aiKnown, t0);
+  }
+
+  /** RC712 固定夹具：验证提示计划只依赖公开记忆，并覆盖已知配对/探索/跟牌/锁定边界。 */
+  private runWhyTest(): void {
+    const t0: number = Date.now();
+    const pKnownPair: number[] = memoryHintPlan([true, true, true, true], ['🍎', '🍇', '🍇', ''], []);
+    const pExplore: number[] = memoryHintPlan([true, true, true, true], ['', '', '', ''], []);
+    const pNoPair: number[] = memoryHintPlan([true, true, true], ['🍎', '', '🍇'], []);
+    const pSkipMatched: number[] = memoryHintPlan([false, true, true], ['🍎', '🍎', '🍎'], []);
+    const pFollowKnown: number[] = memoryHintPlan([true, false, true, true], ['🍎', '🍇', '🍇', ''], [1]);
+    const pFollowUnknown: number[] = memoryHintPlan([false, true, true], ['🍎', '', '🍇'], [0]);
+    const pLocked: number[] = memoryHintPlan([false, false, true], ['🍎', '🍎', ''], [0, 1]);
+    const same = (got: number[], want: number[]): boolean => {
+      if (got.length !== want.length) { return false; }
+      for (let i = 0; i < want.length; i++) {
+        if (got[i] !== want[i]) { return false; }
+      }
+      return true;
+    };
+    const t1: boolean = same(pKnownPair, [1, 2]);
+    const t2: boolean = same(pExplore, [0]);
+    const t3: boolean = same(pNoPair, [1]);
+    const t4: boolean = same(pSkipMatched, [1, 2]);
+    const t5: boolean = same(pFollowKnown, [2]);
+    const t6: boolean = same(pFollowUnknown, [1]);
+    const t7: boolean = pLocked.length === 0;
+    const ok: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;
+    console.info('MEMORYWHYTEST self=' + (ok ? 'PASS' : 'FAIL') + ' t1=' + String(t1) + ' t2=' + String(t2) +
+      ' t3=' + String(t3) + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6) +
+      ' t7=' + String(t7) + ' knownPair=' + pKnownPair.join(',') + ' explore=' + pExplore.join(',') +
+      ' followKnown=' + pFollowKnown.join(',') + ' locked=' + String(pLocked.length) + ' ms=' + String(Date.now() - t0));
   }
   private askAuto(): void {
     Haptics.tap();

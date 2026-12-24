@@ -83,6 +83,8 @@ NEED = [
     ('GSudoku.ets', 'whySudoku', 'SUDOKUWHYTEST'),
     # RC707：终极井字棋提示与AI共用一步半战术评估；说明真实来自赢盘/防立即失盘/占中，纯固定盘面WHYTEST。
     ('GUltimateTTT.ets', 'whyUltimate', 'UTTTWHYTEST'),
+    # RC712：记忆翻牌提示只用公开观察记忆 aiKnown，不再读背面真值；已知配对/未见探索理由与固定盘面MEMORYWHYTEST。
+    ('GMemory.ets', 'whyMemory', 'MEMORYWHYTEST'),
 ]
 
 # RC598：已有内联数值/胜负理由的离线建议，不强行改写其实现为 whyX/runWhyTest；

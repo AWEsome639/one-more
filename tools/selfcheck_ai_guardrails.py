@@ -85,7 +85,7 @@ def main():
 
     # Positive: actual repository sources, real full lists, unchanged production checker.
     rc, out = run_captured(explain.main)
-    checks.append(('positive explain normal repo', rc == 0 and 'AICHECK 56/56' in out and 'ADVISORY_INLINE 3/3' in out))
+    checks.append(('positive explain normal repo', rc == 0 and 'AICHECK 57/57' in out and 'ADVISORY_INLINE 3/3' in out))
     rc2, out2 = run_captured(display.main)
     checks.append(('positive display normal repo', rc2 == 0 and 'AIDISPLAY PASS' in out2 and '57' in out2))
 
@@ -1157,6 +1157,23 @@ def main():
         "' forkRisk=' + String(forkCount) + ' riskyFork=' + String(riskyFork) + ' safeFork=' + String(safeFork)" in ultimate_src and 'const ok: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;' in ultimate_src,
     ))))
 
+    # RC712: Memory hint must use only public observation memory (never hidden card faces), with grounded reasons and fixed fixtures.
+    memory_src = io.open(os.path.join(GAMES, 'GMemory.ets'), encoding='utf-8').read()
+    memory_plan = memory_src[memory_src.index('function memoryHintPlan('):memory_src.index('@Component')]
+    memory_why = memory_src[memory_src.index('private whyMemory('):memory_src.index('private computeHint(): HintResult {')]
+    memory_compute = memory_src[memory_src.index('private computeHint(): HintResult {'):memory_src.index('private runWhyTest(): void {')]
+    memory_test_m = re.search(r'"先翻一张还没见过的牌，记住它的位置": (\{[^\n]+\}),', dict_text)
+    memory_i18n = json.loads(memory_test_m.group(1)) if memory_test_m is not None else {}
+    checks.append(('RC712 Memory fair grounded hint: pure memoryHintPlan takes only closed/known/picked (no cards or hidden face); prefers lowest known pair, otherwise first unseen explore; follows known mate or probes unseen; ignores matched/open and waits when locked; whyMemory uses known labels only, reuses pair phrase or new 18-language unseen-explore reason; MEMORYWHYTEST fixed cases invoked; existing AI aiKnown behavior untouched', all((
+        'function memoryHintPlan(closed: boolean[], known: string[], picked: number[]): number[]' in memory_src and 'this.' not in memory_plan and '.face' not in memory_plan and 'cards' not in memory_plan and 'Math.random' not in memory_plan and 'Date.now' not in memory_plan,
+        'if (i !== first && closed[i] && known[i] === want)' in memory_plan and 'return [i, j];' in memory_plan and 'closed[i] && known[i].length === 0' in memory_plan and 'picked.length >= 2' in memory_plan,
+        '.face' not in memory_why and '.cards' not in memory_why and 'this.aiKnown' not in memory_why and "TG('先翻一张还没见过的牌，记住它的位置')" in memory_why and 'const face: string = known[a];' in memory_why and 'known[first] === face' in memory_why,
+        'const closed: boolean[] = this.cards.map((c: Card) => !c.matched && !c.open);' in memory_compute and 'memoryHintPlan(closed, this.aiKnown, this.picked)' in memory_compute and 'this.whyMemory(plan, this.picked, this.aiKnown, t0)' in memory_compute and '.face' not in memory_compute,
+        'MEMORYWHYTEST self=' in memory_src and 't1=true t2=true t3=true t4=true t5=true t6=true t7=true' not in memory_src and 'const t7: boolean = pLocked.length === 0;' in memory_src and 'this.runWhyTest();' in memory_src[memory_src.index('aboutToAppear(): void {'):memory_src.index('aboutToAppear(): void {') + 210],
+        sorted(memory_i18n.keys()) == sorted(['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']) and len(set(memory_i18n.values())) == 17 and all(isinstance(v, str) and len(v.strip()) >= 12 for v in memory_i18n.values()),
+        "('GMemory.ets', 'whyMemory', 'MEMORYWHYTEST')" in ai_explain_src,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -1186,7 +1203,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC711_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC712_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
