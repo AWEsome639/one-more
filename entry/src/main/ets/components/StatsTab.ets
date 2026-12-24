@@ -16,6 +16,7 @@
 
 import { LengthMetrics } from '@kit.ArkUI';
 import { Skin } from '../core/Skin';
+import { PeriodicRewardArt } from '../core/PeriodicTasks';
 import { TG } from '../core/GameI18n';
 import { router } from '@kit.ArkUI';
 import { Digits } from '../core/I18n';   // ★ 2026-10-16 数字本地化
@@ -1072,8 +1073,17 @@ build() {
   @Builder
   equippedIdentity() {
     Row({ space: Space.xs }) {
-      Text('✦').fontSize(FontSize.md).fontColor(Palette.primaryInk)
-        .accessibilityLevel('no')
+      // RC701：已佩戴称号的原创纹章作为身份条视觉标识（只读，不改变Equip权限或账本）。
+      if (PeriodicRewardArt.has(this.equippedTitle)) {
+        Image(PeriodicRewardArt.of(this.equippedTitle))
+          .width(44).height(44).objectFit(ImageFit.Cover)
+          .borderRadius(Radius.md)
+          .border({ width: 1, color: Palette.primaryInk })
+          .accessibilityLevel('no')
+      } else {
+        Text('✦').fontSize(FontSize.md).fontColor(Palette.primaryInk)
+          .accessibilityLevel('no')
+      }
       Text(this.equippedTitleName()).fontSize(FontSize.md).fontWeight(FontWeight.Bold)
         .fontColor(Palette.primaryInk)
     }

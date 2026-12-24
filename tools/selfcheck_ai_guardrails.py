@@ -731,7 +731,7 @@ def main():
         all(isinstance(p686_title.get(l), str) and len(p686_title.get(l).strip()) >= 2 for l in p686_locales),
         all(isinstance(p686_note.get(l), str) and len(p686_note.get(l).strip()) >= 12 for l in p686_locales),
         all(('"' + w + '": {') in i18n_src for w in ['周一', '周二', '周三', '周四', '周五', '周六', '周日']),
-        "import { PeriodicTasks, PeriodicTaskStatus } from '../core/PeriodicTasks';" in settings_src,
+        "import { PeriodicTasks, PeriodicTaskStatus, PeriodicRewardArt } from '../core/PeriodicTasks';" in settings_src,
         'this.periodicWeekPicker()' in settings_src and 'periodicWeekPicker() {' in settings_src,
         settings_src.index('this.uiModePicker()') < settings_src.index('this.periodicWeekPicker()'),
         'PeriodicTasks.requestWeekStart(day, Date.now());' in settings_src,
@@ -746,7 +746,7 @@ def main():
     p687_required = ['zh', 'zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']
     checks.append(('RC687 player-facing XP task cards: seven new strings full18 nonempty JSON-safe / only xp reward tasks listed / live ledger progress and @StorageProp xp total / button calls real idempotent claim only when claimable / three statuses contract', all((
         all(isinstance(p686_row(k).get(l), str) and len(p686_row(k).get(l).strip()) >= 1 for k in p687_keys for l in p687_required),
-        "import { PeriodicTasks, PeriodicTaskStatus } from '../core/PeriodicTasks';" in settings_src,
+        "import { PeriodicTasks, PeriodicTaskStatus, PeriodicRewardArt } from '../core/PeriodicTasks';" in settings_src,
         "@StorageProp('xp') private xpValue: number = 0;" in settings_src,
         'PeriodicTasks.status(Date.now());' in settings_src and 'private periodicVisibleList(): PeriodicTaskStatus[]' in settings_src,
         "Text('XP ' + String(this.xpValue))" in settings_src,
@@ -822,7 +822,7 @@ def main():
         '@Builder\n  equippedIdentity() {' in stats_src and 'Row({ space: Space.xs }) {' in stats_src[stats_src.index('equippedIdentity() {'):stats_src.index('equippedIdentity() {') + 650],
         "LevelHeader({ theme: this.theme() })\n        if (this.equippedTitle.length > 0) {\n          this.equippedIdentity()\n        }\n        this.achvWall()" in stats_src,
         '.backgroundColor(Palette.primary).borderRadius(Radius.lg).shadow(Shadow.card)' in stats_src and '.fontColor(Palette.primaryInk)' in stats_src,
-        '.accessibilityGroup(true)' in stats_src[stats_src.index('equippedIdentity() {'):stats_src.index('equippedIdentity() {') + 700] and '.accessibilityText(this.equippedTitleName())' in stats_src,
+        '.accessibilityGroup(true)' in stats_ribbon_src and '.accessibilityText(this.equippedTitleName())' in stats_ribbon_src,
         'ProgressStore.' not in stats_ribbon_src and 'PeriodicTasks.' not in stats_ribbon_src and 'this.equippedTitle = ' not in stats_ribbon_src,
         'this.equippedTitle = ' not in stats_src[stats_src.index('private equippedTitleName(): string {'):stats_src.index('private equippedTitleName(): string {') + 250],
         'TG(\'好奇探索者\')' in settings_src and 'TG(\'持之以恒\')' in settings_src and 'private periodicRewardName(reward: string): string {' in settings_src,
@@ -981,6 +981,46 @@ def main():
         os.path.exists(os.path.join(ROOT, 'tools', 'gen_skin_material_thumbs.py')),
     ))))
 
+    # RC701: seven approved reward collectibles become compact display-only artwork in real periodic task/equipped identity UI.
+    periodic_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'PeriodicTasks.ets'), encoding='utf-8').read()
+    reward_art_ids = [
+        ('badge:steady_week', 'badge_steady_week', 86057, '3f034a8581099d486bb62d136f30e2b0398ade597a05b7b9ddcddea3b4a799f8'),
+        ('badge:monthly_focus', 'badge_monthly_focus', 93328, '6956106074645eb3ce75590c8f4b74c840c6b79c34b965bf33d4457cae95ddb9'),
+        ('badge:year_star', 'badge_year_star', 87965, '87ad95c0f2c2d3b44d2857f3df536c0992aa49fa5199bd42b315e4d21456e370'),
+        ('decor:sprout_pot', 'decor_sprout_pot', 61830, 'f1339279b8a5aafecf202360fa16d783577398b1cc03a8ee88df8217520ee515'),
+        ('decor:year_lantern', 'decor_year_lantern', 80471, 'd9e5b0607f1b231fabf8176de363b892446b9aff76561e780367d687d6452a61'),
+        ('title:curious', 'title_curious', 84617, '0a0b011b1858c2d32db5b7df7a948ceb44ae655af3aec556e93f41d5179041f5'),
+        ('title:persistent', 'title_persistent', 89522, '0bae8f2139f89bdb11e884bc78cafa347aa8dde2996caaa0f1afe11c8025c060'),
+    ]
+    reward_art_ok = True
+    reward_art_total = 0
+    for reward_id, suffix, expected_size, expected_sha in reward_art_ids:
+        rp = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', 'reward_art_' + suffix + '.png')
+        try:
+            rb = io.open(rp, 'rb').read()
+            reward_art_total += len(rb)
+            if rb[:8].hex() != '89504e470d0a1a0a' or int.from_bytes(rb[16:20], 'big') != 192 or int.from_bytes(rb[20:24], 'big') != 192 or rb[24] != 8 or rb[25] != 6 or len(rb) != expected_size or hashlib.sha256(rb).hexdigest() != expected_sha:
+                reward_art_ok = False
+        except Exception:
+            reward_art_ok = False
+    task_ui_start = settings_src.find('periodicXpTasks() {')
+    task_ui_end = settings_src.find('@Builder\n  uiModePicker()', task_ui_start)
+    task_ui_src = settings_src[task_ui_start:task_ui_end] if task_ui_start >= 0 and task_ui_end > task_ui_start else ''
+    identity_start = stats_src.find('equippedIdentity() {')
+    identity_end = stats_src.find('achvWall() {', identity_start + 1)
+    identity_src = stats_src[identity_start:identity_end] if identity_start >= 0 and identity_end > identity_start else ''
+    checks.append(('RC701 seven reviewed reward collectible artworks displayed in real periodic rewards UI: deterministic192x192 RGBA thumbnails total583790B with expected hashes / PeriodicRewardArt.has+of map exactly seven real catalog reward IDs with fallback / task rows show56vp cover art only for collectible rewards and keep existing progress/claim/equip action logic / settings equipped-title row32vp and Stats equipped ribbon44vp use matching art as read-only identity while original star fallback retained / XP rows and ledger/ownership/claim rules untouched', all((
+        reward_art_ok and reward_art_total == 583790,
+        'export class PeriodicRewardArt {' in periodic_src and 'static has(reward: string): boolean {' in periodic_src and 'static of(reward: string): Resource {' in periodic_src and periodic_src.count('app.media.reward_art_') == 7,
+        all(("reward === '" + rid + "'") in periodic_src[periodic_src.index('static has(reward: string): boolean {'):periodic_src.index('static of(reward: string): Resource {')] for rid, _, _, _ in reward_art_ids),
+        all(("if (reward === '" + rid + "') { return $r('app.media.reward_art_" + suffix + "'); }" in periodic_src) for rid, suffix, _, _ in reward_art_ids if rid != 'badge:steady_week') and "return $r('app.media.reward_art_badge_steady_week');" in periodic_src,
+        "import { PeriodicTasks, PeriodicTaskStatus, PeriodicRewardArt } from '../core/PeriodicTasks';" in settings_src and 'Image(PeriodicRewardArt.of(task.reward))' in task_ui_src and '.width(56).height(56).objectFit(ImageFit.Cover)' in task_ui_src and '.opacity(task.claimed ? 1 : 0.86)' in task_ui_src,
+        'if (PeriodicRewardArt.has(this.equippedTitle)) {' in task_ui_src and 'Image(PeriodicRewardArt.of(this.equippedTitle))' in task_ui_src and '.width(32).height(32).objectFit(ImageFit.Cover)' in task_ui_src,
+        'this.periodicActionEnabled(task)' in task_ui_src and 'this.claimPeriodicTask(task);' in task_ui_src and 'this.periodicRewardLabel(task)' in task_ui_src,
+        "import { PeriodicRewardArt } from '../core/PeriodicTasks';" in stats_src and 'Image(PeriodicRewardArt.of(this.equippedTitle))' in identity_src and '.width(44).height(44).objectFit(ImageFit.Cover)' in identity_src and 'this.equippedTitleName()' in identity_src,
+        os.path.exists(os.path.join(ROOT, 'tools', 'gen_reward_collectible_thumbs.py')) and len(reward_art_ids) == 7,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -1010,7 +1050,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC700_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC701_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

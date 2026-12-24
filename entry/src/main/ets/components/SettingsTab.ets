@@ -44,7 +44,7 @@ import { router } from '@kit.ArkUI';
 import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent, AccentOption } from '../core/Design';
 import { BUILD_TAG, GAMES } from '../core/GameRegistry';
 import { ProgressStore } from '../core/ProgressStore';
-import { PeriodicTasks, PeriodicTaskStatus } from '../core/PeriodicTasks';
+import { PeriodicTasks, PeriodicTaskStatus, PeriodicRewardArt } from '../core/PeriodicTasks';
 import { Skin, SkinDef, SkinArt, SkinThumb } from '../core/Skin';
 // ★★★ 2026-10-23 路线 E：游玩记录导出
 import { GameLog } from '../core/GameLog';
@@ -1575,8 +1575,17 @@ build() {
       .width('100%').alignItems(VerticalAlign.Center)
       if (this.equippedTitle.length > 0) {
         Row({ space: Space.xs }) {
-          Text('✦').fontSize(FontSize.sm).fontColor(this.accentColor())
-            .accessibilityLevel('no')
+          // RC701：已佩戴称号用真实奖励纹章小图作身份标识；仍是只读展示，佩戴/权益由既有账本决定。
+          if (PeriodicRewardArt.has(this.equippedTitle)) {
+            Image(PeriodicRewardArt.of(this.equippedTitle))
+              .width(32).height(32).objectFit(ImageFit.Cover)
+              .borderRadius(Radius.sm)
+              .border({ width: 1, color: Skin.lineColor(this.theme().line) })
+              .accessibilityLevel('no')
+          } else {
+            Text('✦').fontSize(FontSize.sm).fontColor(this.accentColor())
+              .accessibilityLevel('no')
+          }
           Text(this.periodicRewardName(this.equippedTitle)).fontSize(FontSize.sm)
             .fontWeight(FontWeight.Bold).fontColor(this.accentColor())
         }
@@ -1609,6 +1618,16 @@ build() {
 
       ForEach(this.periodicVisibleList(), (task: PeriodicTaskStatus) => {
         Row({ space: Space.sm }) {
+          // RC701：仅7个真实可领取收藏奖励显示对应原创图；XP任务不占图标位。图是奖励预览，
+          // 是否可领/已领/可佩戴仍完全由task状态、回执和action逻辑决定。
+          if (PeriodicRewardArt.has(task.reward)) {
+            Image(PeriodicRewardArt.of(task.reward))
+              .width(56).height(56).objectFit(ImageFit.Cover)
+              .borderRadius(Radius.md)
+              .border({ width: 1, color: Skin.lineColor(this.theme().line) })
+              .opacity(task.claimed ? 1 : 0.86)
+              .accessibilityLevel('no')
+          }
           Column({ space: 2 }) {
             Text(TG(this.periodicTaskTitle(task.taskId))).fontSize(FontSize.sm).fontWeight(FontWeight.Medium)
               .fontColor(Skin.inkColor(this.theme().ink))

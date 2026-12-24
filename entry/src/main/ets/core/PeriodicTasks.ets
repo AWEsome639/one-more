@@ -577,3 +577,28 @@ export class PeriodicTasks {
     return (passed === total ? 'PASS ' : 'FAIL ') + passed + '/' + total;
   }
 }
+
+/**
+ * RC701：周期收藏奖励的展示美术，严格按真实reward ID映射到已审核豆包原创图。
+ * 仅用于周期任务行的小徽图与已佩戴称号身份条；不判断/不发放奖励、不改账本或equip规则。
+ * 源图为 assets/doubao-art-expansion/reward_*.png；这里使用 tools/gen_reward_collectible_thumbs.py
+ * 确定性派生的192×192 RGBA缩略图（7张合计583,790B），避免任务列表重复解码全尺寸图。
+ */
+export class PeriodicRewardArt {
+  static has(reward: string): boolean {
+    return reward === 'badge:steady_week' || reward === 'badge:monthly_focus'
+      || reward === 'badge:year_star' || reward === 'decor:sprout_pot'
+      || reward === 'decor:year_lantern' || reward === 'title:curious'
+      || reward === 'title:persistent';
+  }
+
+  static of(reward: string): Resource {
+    if (reward === 'badge:monthly_focus') { return $r('app.media.reward_art_badge_monthly_focus'); }
+    if (reward === 'badge:year_star') { return $r('app.media.reward_art_badge_year_star'); }
+    if (reward === 'decor:sprout_pot') { return $r('app.media.reward_art_decor_sprout_pot'); }
+    if (reward === 'decor:year_lantern') { return $r('app.media.reward_art_decor_year_lantern'); }
+    if (reward === 'title:curious') { return $r('app.media.reward_art_title_curious'); }
+    if (reward === 'title:persistent') { return $r('app.media.reward_art_title_persistent'); }
+    return $r('app.media.reward_art_badge_steady_week');
+  }
+}
