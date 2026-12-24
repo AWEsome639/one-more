@@ -255,6 +255,9 @@ struct Index {
   }
 
   private theme(): Theme {
+    // RC700：@StorageProp('skin') 原先只声明未读，设置页换肤后根页底栏仍停在旧皮肤直到切页/重启。
+    // theme()贯穿底栏与页面底色；显式读取后与SettingsTab同步即时整页重绘。
+    const observedSkin: string = this.skinRev;   // ← 响应式依赖声明，勿删
     return this.dark ? Theme.dark() : Theme.light();
   }
 

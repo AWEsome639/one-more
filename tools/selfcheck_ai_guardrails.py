@@ -922,6 +922,65 @@ def main():
         'TG(BRAT[\'desc\'])' in eta_src and 'TG("' + new_whac + '")' in whac_src and 'TG("' + new_memory + '")' in mem_src,
     ))))
 
+    # RC696: six reviewed Doubao skin-material originals become display-only artwork in the real skin picker.
+    # The applied colors still come exclusively from Skin.DEFS; persistence and selection stay on the existing path.
+    settings_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'SettingsTab.ets'), encoding='utf-8').read()
+    skin_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'Skin.ets'), encoding='utf-8').read()
+    index_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'Index.ets'), encoding='utf-8').read()
+    games_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'GamesTab.ets'), encoding='utf-8').read()
+    stats_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'StatsTab.ets'), encoding='utf-8').read()
+    skin_art_ids = [('classic', 'classic'), ('wood', 'wood'), ('paper', 'paper'), ('neon', 'neon'), ('pixel', 'pixel'), ('eyecare', 'eye_care')]
+    skin_material_ok = True
+    skin_thumb_hashes = set()
+    expected_skin_thumb_sha = {
+        'classic': 'd3570833abce49e769b835efb8baff71fcdea606a53182d4e9161dd31744bbda',
+        'wood': '8be9ec036da01aefd40d4ed33748c525025d3cf60f17a062b6e4f65101628134',
+        'paper': '3c42b91bbb5c260a300f402fbda43d015deaf8ca61beebb00c998a80af26b5a7',
+        'neon': 'bd48ae1fbe896f983faf039e7a0a80f3807382b4660d82fc021d4c6e55659888',
+        'pixel': 'cfe6895e8055eb0f5aa67583b0bc074ece64dbc4a7286d434804e83922fd94c0',
+        'eyecare': 'f48397cfdc0dd667398f5db675a5341930df7d2879c83b0ca72d89da06698fcb',
+    }
+    skin_thumbs_ok = True
+    for skin_id, asset_suffix in skin_art_ids:
+        mp = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', 'skin_art_' + asset_suffix + '.png')
+        ap = os.path.join(ROOT, 'assets', 'doubao-art-expansion', 'skin_' + asset_suffix + '.png')
+        try:
+            mb = io.open(mp, 'rb').read()
+            if mb[:8].hex() != '89504e470d0a1a0a' or int.from_bytes(mb[16:20], 'big') != 1024 or int.from_bytes(mb[20:24], 'big') != 1024 or mb[24] != 8 or mb[25] != 6:
+                skin_material_ok = False
+            if hashlib.sha256(mb).hexdigest() != hashlib.sha256(io.open(ap, 'rb').read()).hexdigest():
+                skin_material_ok = False
+        except Exception:
+            skin_material_ok = False
+        tp = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', 'skin_thumb_' + asset_suffix + '.png')
+        try:
+            tb = io.open(tp, 'rb').read()
+            tsha = hashlib.sha256(tb).hexdigest()
+            if tb[:8].hex() != '89504e470d0a1a0a' or int.from_bytes(tb[16:20], 'big') != 256 or int.from_bytes(tb[20:24], 'big') != 256 or tb[24] != 8 or tb[25] != 6 or tsha != expected_skin_thumb_sha[skin_id]:
+                skin_thumbs_ok = False
+            skin_thumb_hashes.add(tsha)
+        except Exception:
+            skin_thumbs_ok = False
+    picker_start = settings_src.find('skinPicker() {')
+    picker_end = settings_src.find('accentPicker() {', picker_start + 1)
+    picker_src = settings_src[picker_start:picker_end] if picker_start >= 0 and picker_end > picker_start else ''
+    checks.append(('RC700 Doubao skin material art + app-wide immediate skin redraw + lightweight thumbs: all6 original1024 RGBA PNG resources SHA equal approved assets / SkinArt.of explicit6 ids + classic fallback serves selected hero Contain max216 / SkinThumb.of explicit6 ids serves six84px cover cards from deterministic256 RGBA derivatives total854830B with unique expected hashes, no six full-res decodes per render / currentSkinArt and skinSelected read @StorageProp(skin) skinRev for hero border and bold label; theme() reads skinRev in Settings AND Index AND GamesTab AND StatsTab so settings page, bottom tab bar and home/stats skins update immediately / existing Skin.set saveSkin Skin.DEFS tokens untouched / display-only', all((
+        skin_material_ok and skin_thumbs_ok and len(skin_thumb_hashes) == 6,
+        'export class SkinArt {' in skin_src and 'export class SkinThumb {' in skin_src and skin_src.count('app.media.skin_art_') == 6 and skin_src.count('app.media.skin_thumb_') == 6,
+        all(("if (id === '" + sid + "') { return $r('app.media.skin_art_" + suffix + "'); }" in skin_src) for sid, suffix in skin_art_ids if sid != 'classic') and "return $r('app.media.skin_art_classic');" in skin_src,
+        all(("if (id === '" + sid + "') { return $r('app.media.skin_thumb_" + suffix + "'); }" in skin_src) for sid, suffix in skin_art_ids if sid != 'classic') and "return $r('app.media.skin_thumb_classic');" in skin_src,
+        "import { Skin, SkinDef, SkinArt, SkinThumb } from '../core/Skin';" in settings_src,
+        'Image(this.currentSkinArt())' in picker_src and '.aspectRatio(1)' in picker_src and '.constraintSize({ maxWidth: 216, maxHeight: 216 })' in picker_src and '.objectFit(ImageFit.Contain)' in picker_src,
+        'Image(SkinThumb.of(d.id))' in picker_src and 'Image(SkinArt.of(' not in picker_src and '.width(84).height(84)' in picker_src and '.objectFit(ImageFit.Cover)' in picker_src,
+        'this.skinSelected(d.id) ? 3 : 1' in picker_src and 'this.skinSelected(d.id) ? FontWeight.Bold : FontWeight.Normal' in picker_src,
+        "Skin.set(d.id);" in picker_src and 'ProgressStore.saveSkin(d.id);' in picker_src and 'this.renderRev = this.renderRev + 1;' in picker_src,
+        'Row()\n              .width(44).height(44)' not in picker_src and 'static readonly DEFS: SkinDef[] = [' in skin_src and all(("id: '" + sid + "'") in skin_src for sid, _ in skin_art_ids),
+        'private currentSkinArt(): Resource {' in settings_src and 'private skinSelected(id: string): boolean {' in settings_src and settings_src.count('const observed: string = this.skinRev;') == 2 and 'return SkinArt.of(Skin.current());' in settings_src and 'return Skin.current() === id;' in settings_src,
+        'private theme(): Theme {' in settings_src and 'const observedSkin: string = this.skinRev;' in settings_src[settings_src.index('private theme(): Theme {'):settings_src.index('private theme(): Theme {') + 520],
+        all(("const observedSkin: string = this.skinRev;" in src and "private theme(): Theme {" in src and "    const observedSkin: string = this.skinRev;" in src[src.index("private theme(): Theme {"):src.index("private theme(): Theme {") + 650]) for src in (index_src, games_src, stats_src)),
+        os.path.exists(os.path.join(ROOT, 'tools', 'gen_skin_material_thumbs.py')),
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -951,7 +1010,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC695_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC700_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

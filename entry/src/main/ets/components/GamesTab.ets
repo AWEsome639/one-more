@@ -392,6 +392,8 @@ export struct GamesTab {
   }
 
   private theme(): Theme {
+    // RC700：主题缓存本身不区分skin，但读取同一@StorageProp('skin')让整页皮肤绑定即时更新。
+    const observedSkin: string = this.skinRev;   // ← 响应式依赖声明，勿删
     if (this.themeCache === null || this.themeCacheDark !== this.dark) {
       this.themeCache = this.dark ? Theme.dark() : Theme.light();
       this.themeCacheDark = this.dark;
@@ -3047,5 +3049,4 @@ build() {
             .animation({ duration: Motion.base, curve: Motion.spring() })))
   }
 }
-
 

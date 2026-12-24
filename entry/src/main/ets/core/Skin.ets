@@ -202,3 +202,35 @@ export class Skin {
     return themeLine;
   }
 }
+
+/**
+ * RC696：六套皮肤材质原创美术（assets/doubao-art-expansion/skin_*.png，1024×1024 原图）。
+ * 仅用于设置页的材质预览/选择卡，帮助理解每套皮肤的气质；实际应用底色、棋盘、棋子、
+ * 文字对比度与持久化仍完全由 Skin.DEFS 和既有逻辑决定。未知ID回落经典材质图。
+ */
+export class SkinArt {
+  static of(id: string): Resource {
+    if (id === 'wood') { return $r('app.media.skin_art_wood'); }
+    if (id === 'paper') { return $r('app.media.skin_art_paper'); }
+    if (id === 'neon') { return $r('app.media.skin_art_neon'); }
+    if (id === 'pixel') { return $r('app.media.skin_art_pixel'); }
+    if (id === 'eyecare') { return $r('app.media.skin_art_eye_care'); }
+    return $r('app.media.skin_art_classic');
+  }
+}
+
+/**
+ * RC698：六张84vp选择卡专用的256×256 RGBA缩略图（由已审核1024原图Lanczos派生）。
+ * 选中材质大图仍走 SkinArt 的1024原图；小卡绝不再解码六张全尺寸图，避免设置页重排卡顿。
+ * 资源生成可复算：tools/gen_skin_material_thumbs.py。未知ID回落classic缩略图。
+ */
+export class SkinThumb {
+  static of(id: string): Resource {
+    if (id === 'wood') { return $r('app.media.skin_thumb_wood'); }
+    if (id === 'paper') { return $r('app.media.skin_thumb_paper'); }
+    if (id === 'neon') { return $r('app.media.skin_thumb_neon'); }
+    if (id === 'pixel') { return $r('app.media.skin_thumb_pixel'); }
+    if (id === 'eyecare') { return $r('app.media.skin_thumb_eye_care'); }
+    return $r('app.media.skin_thumb_classic');
+  }
+}

@@ -45,7 +45,7 @@ import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent, Accent
 import { BUILD_TAG, GAMES } from '../core/GameRegistry';
 import { ProgressStore } from '../core/ProgressStore';
 import { PeriodicTasks, PeriodicTaskStatus } from '../core/PeriodicTasks';
-import { Skin, SkinDef } from '../core/Skin';
+import { Skin, SkinDef, SkinArt, SkinThumb } from '../core/Skin';
 // ★★★ 2026-10-23 路线 E：游玩记录导出
 import { GameLog } from '../core/GameLog';
 import { Haptics } from '../core/Haptics';
@@ -430,6 +430,9 @@ export struct SettingsTab {
   }
 
   private theme(): Theme {
+    // RC699真机抓到：只让新材质Builder读skinRev时，大图/选中环会变而全页background/ink仍是旧皮肤。
+    // theme()贯穿本页112+处颜色/底色绑定；这里读同一@StorageProp('skin')，换肤即整页重绘，无需切页或重启。
+    const observedSkin: string = this.skinRev;   // ← 响应式依赖声明，勿删
     if (this.themeCache === null || this.themeCacheDark !== this.dark) {
       this.themeCache = this.dark ? Theme.dark() : Theme.light();
       this.themeCacheDark = this.dark;
@@ -1356,6 +1359,18 @@ build() {
    *   **绝不能把 id 直接当颜色用**。
    */
   /** 皮肤：与深浅色/主题色正交，选的是「材质感」 */
+  // RC696真机抓到：onClick里的Skin.set实际已写值（SKINSET日志齐全），但Builder未读skinRev/reactivity
+  // 会停留在旧图。以下两个helper在渲染路径显式读取@StorageProp('skin')，选中即刷新大图/选中环/字重。
+  private currentSkinArt(): Resource {
+    const observed: string = this.skinRev;   // ← 响应式依赖声明，勿删
+    return SkinArt.of(Skin.current());
+  }
+
+  private skinSelected(id: string): boolean {
+    const observed: string = this.skinRev;   // ← 响应式依赖声明，勿删
+    return Skin.current() === id;
+  }
+
   @Builder
   skinPicker() {
     Column({ space: Space.sm }) {
@@ -1374,19 +1389,36 @@ build() {
       }
       .width('100%')
 
+      // RC696：当前皮肤的原生1024材质场景大图。它只展示材质气质，不覆盖应用的真实配色token；
+      // Skin.set 后 renderRev +1，本预览立即跟随实际当前皮肤。
+      Image(this.currentSkinArt())
+        .width('100%').aspectRatio(1)
+        .constraintSize({ maxWidth: 216, maxHeight: 216 })
+        .objectFit(ImageFit.Contain)
+        .borderRadius(Radius.lg)
+        .backgroundColor(Skin.altBg(this.theme().surfaceAlt))
+        .border({ width: 1, color: Skin.lineColor(this.theme().line) })
+        .shadow(Shadow.card)
+        .accessibilityLevel('no')
+
       Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
         ForEach(Skin.DEFS, (d: SkinDef) => {
           Column({ space: 4 }) {
-            Row()
-              .width(44).height(44)
-              .backgroundColor(d.bg)
+            // RC698：选择卡改用六张256 RGBA派生缩略图（84vp显示足够清晰），避免解码六张1024全图。
+            // 边框仍标当前真实皮肤，点击仍走原 Skin.set；选中大图继续使用SkinArt的1024原图。
+            Image(SkinThumb.of(d.id))
+              .width(84).height(84)
+              .objectFit(ImageFit.Cover)
               .borderRadius(Radius.md)
-              .border({ width: Skin.current() === d.id ? 3 : 1, color: Skin.current() === d.id ? Palette.primary : d.line })
+              .border({ width: this.skinSelected(d.id) ? 3 : 1, color: this.skinSelected(d.id) ? Palette.primary : d.line })
+              .accessibilityLevel('no')
             Text(this.t(d.nameZh, d.nameEn))
               .fontSize(FontSize.xxs)
+              .fontWeight(this.skinSelected(d.id) ? FontWeight.Bold : FontWeight.Normal)
               .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
           }
           .width('31%')
+          .alignItems(HorizontalAlign.Center)
           .padding({ top: Space.xs, bottom: Space.xs })
           .onClick(() => {
             Haptics.tap();
