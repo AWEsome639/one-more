@@ -193,6 +193,9 @@ export struct SettingsTab {
   @State private weekRev: number = 0;
   @StorageProp('xp') private xpValue: number = 0;
   @StorageProp('periodicEquippedTitle') private equippedTitle: string = '';
+  /** RC691：仅本次界面的周期筛选，默认全部；不落盘、不改任务状态或账本。 */
+  @State private taskFilter: string = 'all';
+  private taskFilterOpts: string[] = ['all', 'daily', 'weekly', 'monthly', 'yearly'];
   private weekOpts: number[] = [1, 2, 3, 4, 5, 6, 0];
   // ── 外观 / 偏好（AppStorage 响应式）──
   @StorageProp('themeDark') dark: boolean = false;
@@ -308,12 +311,31 @@ export struct SettingsTab {
     this.weekRev = this.weekRev + 1;
   }
 
-  /** RC689：全部12条真实周期任务；XP与收藏奖励使用各自的typed钱包，均以账本receipt为拥有凭证。 */
+  private periodicFilterLabel(kind: string): string {
+    if (kind === 'all') { return TG('全部'); }
+    if (kind === 'daily') { return TG('每日'); }
+    if (kind === 'weekly') { return TG('每周'); }
+    if (kind === 'monthly') { return TG('每月'); }
+    if (kind === 'yearly') { return TG('每年'); }
+    return kind;
+  }
+
+  /** RC691：全部12条真实周期任务按每日/每周/每月/每年筛选显示；钱包、receipt与领取逻辑不随筛选改变。 */
   private periodicVisibleList(): PeriodicTaskStatus[] {
     const observed: number = this.weekRev;
+    const selected: string = this.taskFilter;
     const all: PeriodicTaskStatus[] = PeriodicTasks.status(Date.now());
     if (observed >= 0) {
-      return all;
+      if (selected === 'all') {
+        return all;
+      }
+      const out: PeriodicTaskStatus[] = [];
+      for (let i = 0; i < all.length; i++) {
+        if (all[i].kind === selected) {
+          out.push(all[i]);
+        }
+      }
+      return out;
     }
     return [];
   }
@@ -1532,6 +1554,26 @@ build() {
         .accessibilityGroup(true)
         .accessibilityText(this.periodicRewardName(this.equippedTitle))
       }
+      Flex({ wrap: FlexWrap.Wrap }) {
+        ForEach(this.taskFilterOpts, (kind: string) => {
+          Button(this.periodicFilterLabel(kind))
+            .fontSize(FontSize.xs)
+            .fontWeight(kind === this.taskFilter ? FontWeight.Bold : FontWeight.Medium)
+            .height(44)
+            .padding({ left: Space.sm, right: Space.sm })
+            .margin({ right: Space.xs, bottom: Space.xs })
+            .fontColor(kind === this.taskFilter ? Palette.primaryInk : Skin.inkColor(this.theme().ink))
+            .backgroundColor(kind === this.taskFilter ? this.accentColor() : this.theme().surfaceAlt)
+            .borderRadius(Radius.md)
+            .focusable(Tv.on())
+            .accessibilityText(this.periodicFilterLabel(kind))
+            .onClick(() => {
+              Haptics.tap();
+              this.taskFilter = kind;
+            })
+        }, (kind: string) => kind)
+      }
+      .width('100%')
 
       ForEach(this.periodicVisibleList(), (task: PeriodicTaskStatus) => {
         Row({ space: Space.sm }) {

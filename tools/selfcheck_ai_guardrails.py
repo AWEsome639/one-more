@@ -799,6 +799,18 @@ def main():
         "task.reward === this.equippedTitle ? '1' : '0'" in settings_src,
     ))))
 
+    checks.append(('RC691 periodic task filter chips: All/Daily/Weekly/Monthly/Yearly full18 nonempty JSON-safe / default all ephemeral state not persisted / five options mapped to localized labels / list filters real status by kind / selected accent+unselected surface, 44vp touch, accessibility / no claim or ledger mutation contract', all((
+        all(isinstance(p686_row(k).get(l), str) and len(p686_row(k).get(l).strip()) >= 2 for k in ['全部', '每日', '每周', '每月', '每年'] for l in p687_required),
+        "@State private taskFilter: string = 'all';" in settings_src and "private taskFilterOpts: string[] = ['all', 'daily', 'weekly', 'monthly', 'yearly'];" in settings_src,
+        'private periodicFilterLabel(kind: string): string {' in settings_src and all(("if (kind === '" + k + "') { return TG(") in settings_src for k in ['all', 'daily', 'weekly', 'monthly', 'yearly']),
+        'const selected: string = this.taskFilter;' in settings_src and "if (selected === 'all') {" in settings_src and 'if (all[i].kind === selected) {' in settings_src,
+        'ForEach(this.taskFilterOpts, (kind: string) => {' in settings_src and 'Button(this.periodicFilterLabel(kind))' in settings_src,
+        'this.taskFilter = kind;' in settings_src and '.height(44)' in settings_src and 'kind === this.taskFilter ? FontWeight.Bold : FontWeight.Medium' in settings_src,
+        'kind === this.taskFilter ? Palette.primaryInk : Skin.inkColor(this.theme().ink)' in settings_src and 'kind === this.taskFilter ? this.accentColor() : this.theme().surfaceAlt' in settings_src,
+        "PeriodicTasks.status(Date.now());" in settings_src and 'private periodicVisibleList(): PeriodicTaskStatus[] {' in settings_src,
+        'this.taskFilter = kind;\n            })' in settings_src,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -828,7 +840,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC690_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC691_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
