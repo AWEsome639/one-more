@@ -44,6 +44,7 @@ import { router } from '@kit.ArkUI';
 import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent, AccentOption } from '../core/Design';
 import { BUILD_TAG, GAMES } from '../core/GameRegistry';
 import { ProgressStore } from '../core/ProgressStore';
+import { PeriodicTasks } from '../core/PeriodicTasks';
 import { Skin, SkinDef } from '../core/Skin';
 // ★★★ 2026-10-23 路线 E：游玩记录导出
 import { GameLog } from '../core/GameLog';
@@ -188,6 +189,9 @@ export struct SettingsTab {
 
   @StorageProp('skin') private skinRev: string = 'classic';
   @State renderRev: number = 0;
+  /** RC686：周首日设置写入账本后刷新选中态；有效值/待生效值都从PeriodicTasks读取。 */
+  @State private weekRev: number = 0;
+  private weekOpts: number[] = [1, 2, 3, 4, 5, 6, 0];
   // ── 外观 / 偏好（AppStorage 响应式）──
   @StorageProp('themeDark') dark: boolean = false;
   /**
@@ -265,6 +269,41 @@ export struct SettingsTab {
   private t(zh: string, en: string): string {
     const observed: string = this.lang;
     return L(zh, en);   // ★ 走字典，支持 12 语言（含繁体转换）
+  }
+
+  /** RC686：复用已有全18语星期键。 */
+  private weekKey(day: number): string {
+    if (day === 1) { return '周一'; }
+    if (day === 2) { return '周二'; }
+    if (day === 3) { return '周三'; }
+    if (day === 4) { return '周四'; }
+    if (day === 5) { return '周五'; }
+    if (day === 6) { return '周六'; }
+    return '周日';
+  }
+
+  /** 胶囊高亮：有待生效选择时高亮它，否则高亮当前有效值；@State weekRev触发重绘。 */
+  private periodicPickedDay(): number {
+    const observed: number = this.weekRev;
+    const pending: number = PeriodicTasks.pendingWeekStart();
+    return observed >= 0 && pending >= 0 ? pending : PeriodicTasks.weekStart();
+  }
+
+  private periodicDayStatus(): string {
+    const observed: number = this.weekRev;
+    const effective: number = PeriodicTasks.weekStart();
+    const pending: number = PeriodicTasks.pendingWeekStart();
+    const nowText: string = TG(this.weekKey(effective));
+    if (observed >= 0 && pending >= 0) {
+      return nowText + ' → ' + TG(this.weekKey(pending));
+    }
+    return nowText;
+  }
+
+  private pickWeekStart(day: number): void {
+    Haptics.tap();
+    PeriodicTasks.requestWeekStart(day, Date.now());
+    this.weekRev = this.weekRev + 1;
   }
 
   /**
@@ -535,6 +574,7 @@ build() {
         this.accentPicker()
         this.skinPicker()
         this.uiModePicker()
+        this.periodicWeekPicker()
         this.diffSelfCheck()
 
         // ───────── 游戏偏好 ─────────
@@ -1330,6 +1370,56 @@ build() {
    *   现在拆成两张并列的卡：`accentPicker()`（主题色）+ `uiModePicker()`（界面模式），
    *   顺序保持用户预期（主题色在前、界面模式在后）。
    */
+  /** RC686 周期任务·每周第一天：只写账本pending，显示 当前有效值 → 待生效选择；不立即重置/领奖。 */
+  @Builder
+  periodicWeekPicker() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.sm }) {
+        Image($r('app.media.ui_calendar')).width(26).height(26).objectFit(ImageFit.Contain)
+          .accessibilityLevel('no')
+        Column({ space: 2 }) {
+          Text(TG('每周第一天')).fontSize(FontSize.md).fontWeight(FontWeight.Bold)
+            .fontColor(Skin.inkColor(this.theme().ink))
+          Text(TG('更改从后续周周期生效，当前周期不会提前重置')).fontSize(FontSize.xs)
+            .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+        }
+        .alignItems(HorizontalAlign.Start).layoutWeight(1)
+      }
+      .width('100%').alignItems(VerticalAlign.Center)
+
+      Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
+        ForEach(this.weekOpts, (d: number) => {
+          Button(TG(this.weekKey(d)))
+            .fontSize(FontSize.xs)
+            // RC686真机目视：23%宽下Wednesday/Donnerstag等被截；缩左右内边距释放文字宽度，13fp为上限、10fp为下限自适应完整显示，触控宽高不变。
+            .padding({ left: Space.xs, right: Space.xs })
+            .labelStyle({
+              minFontSize: 10,
+              maxFontSize: FontSize.xs,
+              maxLines: 1,
+              overflow: TextOverflow.Ellipsis,
+              heightAdaptivePolicy: TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST
+            })
+            .fontColor(d === this.periodicPickedDay() ? Palette.primaryInk : Skin.inkColor(this.theme().ink))
+            .backgroundColor(d === this.periodicPickedDay() ? this.accentColor() : this.theme().surfaceAlt)
+            .borderRadius(Radius.md)
+            .width('23%').height(44).margin({ bottom: Space.xs })
+            .focusable(Tv.on())
+            .accessibilityText(TG(this.weekKey(d)))
+            .onClick(() => { this.pickWeekStart(d); })
+        }, (d: number) => String(d))
+      }
+      .width('100%')
+
+      Text(this.periodicDayStatus()).fontSize(FontSize.sm).fontWeight(FontWeight.Medium)
+        .fontColor(Skin.inkColor(this.theme().ink))
+        .width('100%').textAlign(TextAlign.Center)
+        .accessibilityText(TG('每周第一天') + ': ' + this.periodicDayStatus())
+    }
+    .width('100%').padding(Space.md)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface)).borderRadius(Radius.md).shadow(Shadow.card)
+  }
+
   @Builder
   uiModePicker() {
         // ★ 2026-10-13 奥森：「可以加"长辈模式""简约模式"什么的」⇒ 定名【大字模式 / 紧凑模式】

@@ -712,6 +712,34 @@ def main():
         'static selfTest(): string {' in periodic and 'return (passed === total' in periodic,
     ))))
 
+    i18n_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
+    settings_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'SettingsTab.ets'), encoding='utf-8').read()
+    json = __import__('json')
+    def p686_row(key):
+        for row in i18n_src.splitlines():
+            if row.strip().startswith('"' + key + '":'):
+                parsed = json.loads('{' + row.strip().rstrip(',') + '}')
+                return parsed[key]
+        return {}
+    p686_locales = ['zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']
+    p686_title = p686_row('每周第一天')
+    p686_note = p686_row('更改从后续周周期生效，当前周期不会提前重置')
+    checks.append(('RC686 player-facing week-start picker: two new keys full18 nonempty JSON-safe / seven existing weekday keys reused / settings calls ledger pending API and renders state, no duplicate config or early reset contract', all((
+        p686_title.get('zh') == '每周第一天' and p686_note.get('zh') == '更改从后续周周期生效，当前周期不会提前重置',
+        all(isinstance(p686_title.get(l), str) and len(p686_title.get(l).strip()) >= 2 for l in p686_locales),
+        all(isinstance(p686_note.get(l), str) and len(p686_note.get(l).strip()) >= 12 for l in p686_locales),
+        all(('"' + w + '": {') in i18n_src for w in ['周一', '周二', '周三', '周四', '周五', '周六', '周日']),
+        "import { PeriodicTasks } from '../core/PeriodicTasks';" in settings_src,
+        'this.periodicWeekPicker()' in settings_src and 'periodicWeekPicker() {' in settings_src,
+        settings_src.index('this.uiModePicker()') < settings_src.index('this.periodicWeekPicker()'),
+        'PeriodicTasks.requestWeekStart(day, Date.now());' in settings_src,
+        "Text(TG('每周第一天'))" in settings_src and "Text(TG('更改从后续周周期生效，当前周期不会提前重置'))" in settings_src,
+        'private weekOpts: number[] = [1, 2, 3, 4, 5, 6, 0];' in settings_src,
+        'PeriodicTasks.pendingWeekStart()' in settings_src and 'PeriodicTasks.weekStart()' in settings_src,
+        '.height(44)' in settings_src and '.accessibilityText(' in settings_src,
+        "heightAdaptivePolicy: TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST" in settings_src,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -741,7 +769,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC685_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC686_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
