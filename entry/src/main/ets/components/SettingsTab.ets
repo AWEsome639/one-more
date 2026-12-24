@@ -44,7 +44,7 @@ import { router } from '@kit.ArkUI';
 import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent, AccentOption } from '../core/Design';
 import { BUILD_TAG, GAMES } from '../core/GameRegistry';
 import { ProgressStore } from '../core/ProgressStore';
-import { PeriodicTasks, PeriodicTaskStatus, PeriodicRewardArt } from '../core/PeriodicTasks';
+import { PeriodicTasks, PeriodicTaskStatus, PeriodicRewardArt, PERIODIC_COLLECTIBLES } from '../core/PeriodicTasks';
 import { Skin, SkinDef, SkinArt, SkinThumb } from '../core/Skin';
 // ★★★ 2026-10-23 路线 E：游玩记录导出
 import { GameLog } from '../core/GameLog';
@@ -193,6 +193,8 @@ export struct SettingsTab {
   @State private weekRev: number = 0;
   @StorageProp('xp') private xpValue: number = 0;
   @StorageProp('periodicEquippedTitle') private equippedTitle: string = '';
+  /** RC705：新收藏入账时 ProgressStore 递增此版本；与 weekRev 共同作为只读收藏柜的重绘观察源。 */
+  @StorageProp('periodicCollectiblesRev') private collectiblesRev: number = 0;
   /** RC691：仅本次界面的周期筛选，默认全部；不落盘、不改任务状态或账本。 */
   @State private taskFilter: string = 'all';
   private taskFilterOpts: string[] = ['all', 'daily', 'weekly', 'monthly', 'yearly'];
@@ -372,6 +374,32 @@ export struct SettingsTab {
       return '+' + task.reward.substring(3) + ' XP';
     }
     return this.periodicRewardName(task.reward);
+  }
+
+  /** RC705：收藏柜只读取永久回执投影（固定目录顺序、去重）；weekRev/collectiblesRev 仅用于触发重绘。 */
+  private periodicOwnedList(): string[] {
+    const observedWeek: number = this.weekRev;
+    const observedCollectibles: number = this.collectiblesRev;
+    if (observedWeek >= 0 && observedCollectibles >= 0) {
+      return PeriodicTasks.ownedCollectibles();
+    }
+    return [];
+  }
+
+  /**
+   * RC706：进度“已拥有 / 总数”在阿拉伯语RTL段落里曾被双向算法重排成 7 / 1。
+   * 用Unicode LRI…PDI方向隔离固定这段纯数字进度按LTR显示；读屏文本仍使用上面的普通数字语义。
+   */
+  private periodicOwnedCountText(): string {
+    return '\u2066' + String(this.periodicOwnedList().length) + ' / ' + String(PERIODIC_COLLECTIBLES.length) + '\u2069';
+  }
+
+  /** 已拥有称号若正在佩戴显示“佩戴中”；其它已领取收藏与未佩戴称号显示“已领取”，复用既有18语词条。 */
+  private periodicCollectionCaption(reward: string): string {
+    if (this.isPeriodicTitle(reward) && this.equippedTitle === reward) {
+      return TG('佩戴中');
+    }
+    return TG('已领取');
   }
 
   private isPeriodicTitle(reward: string): boolean {
@@ -1649,9 +1677,62 @@ build() {
         .width('100%').alignItems(VerticalAlign.Center)
       }, (task: PeriodicTaskStatus) => task.taskId + '|' + String(task.claimed) + '|' +
         String(task.completed) + '|' + String(task.value) + '|' + (task.reward === this.equippedTitle ? '1' : '0'))
+      // RC705：永久回执收藏柜——只陈列真实已领取的收藏，未领取者不在此处出现，也不会因周期重置消失。
+      if (this.periodicOwnedList().length > 0) {
+        this.periodicCollection()
+      }
     }
     .width('100%').padding(Space.md)
     .backgroundColor(Skin.surfaceBg(this.theme().surface)).borderRadius(Radius.md).shadow(Shadow.card)
+  }
+
+  /**
+   * RC705：周期奖励的只读收藏柜（横向滚动，不占整页纵向空间）。
+   * 仅调用 PeriodicTasks.ownedCollectibles() 与已审核的 PeriodicRewardArt 派生图；没有领取/Equip按钮或持久化写入。
+   */
+  @Builder
+  periodicCollection() {
+    Column({ space: Space.xs }) {
+      Divider().color(Skin.lineColor(this.theme().line)).margin({ top: Space.xs })
+      Row({ space: Space.xs }) {
+        Text('✦').fontSize(FontSize.xs).fontColor(this.accentColor()).accessibilityLevel('no')
+        Text(TG('收藏柜')).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
+          .fontColor(Skin.inkColor(this.theme().ink)).layoutWeight(1)
+        Text(this.periodicOwnedCountText())
+          .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.accentColor())
+      }
+      .width('100%').alignItems(VerticalAlign.Center)
+      .accessibilityGroup(true)
+      .accessibilityText(TG('收藏柜') + ' ' + String(this.periodicOwnedList().length) + ' / ' + String(PERIODIC_COLLECTIBLES.length))
+
+      Scroll() {
+        Row({ space: Space.sm }) {
+          ForEach(this.periodicOwnedList(), (reward: string) => {
+            Column({ space: Space.xxs }) {
+              Image(PeriodicRewardArt.of(reward))
+                .width(64).height(64).objectFit(ImageFit.Cover).borderRadius(Radius.md)
+                .border({ width: 1, color: (this.isPeriodicTitle(reward) && this.equippedTitle === reward)
+                  ? this.accentColor() : Skin.lineColor(this.theme().line) })
+                .accessibilityLevel('no')
+              Text(this.periodicRewardName(reward)).fontSize(FontSize.xs).fontWeight(FontWeight.Medium)
+                .fontColor(Skin.inkColor(this.theme().ink)).textAlign(TextAlign.Center)
+                .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
+              Text(this.periodicCollectionCaption(reward)).fontSize(FontSize.micro).fontWeight(FontWeight.Bold)
+                .fontColor(this.accentColor()).maxLines(1)
+            }
+            .width(104).padding({ left: Space.xs, right: Space.xs, top: Space.sm, bottom: Space.xs })
+            .backgroundColor(this.theme().surfaceAlt).borderRadius(Radius.md)
+            .alignItems(HorizontalAlign.Center)
+            .accessibilityGroup(true)
+            .accessibilityText(this.periodicRewardName(reward) + ' ' + this.periodicCollectionCaption(reward))
+          }, (reward: string) => reward + '|' + this.periodicCollectionCaption(reward))
+        }
+      }
+      .scrollable(ScrollDirection.Horizontal)
+      .scrollBar(BarState.Off)
+      .width('100%')
+    }
+    .width('100%')
   }
 
   @Builder

@@ -425,6 +425,25 @@ export class PeriodicTasks {
     return PERIODIC_COLLECTIBLES.indexOf(reward) >= 0;
   }
 
+  /**
+   * RC705：已领取收藏的只读投影。按固定收藏目录顺序扫描永久回执，同一奖励跨周期重复领取也只列一次。
+   * 不创建/不消费回执、不发奖、不改Equip、不持久化；空回执返回空列表，供收藏柜纯展示。
+   */
+  static ownedCollectibles(): string[] {
+    const out: string[] = [];
+    const keys: string[] = Object.keys(PeriodicTasks.state.claims);
+    for (let i = 0; i < PERIODIC_COLLECTIBLES.length; i++) {
+      const reward: string = PERIODIC_COLLECTIBLES[i];
+      for (let k = 0; k < keys.length; k++) {
+        if (PeriodicTasks.state.claims[keys[k]].reward === reward) {
+          out.push(reward);
+          break;
+        }
+      }
+    }
+    return out;
+  }
+
   /** RC690: the currently displayed title is one of the two owned title receipts, or none. */
   static equippedTitleReward(): string {
     return typeof PeriodicTasks.state.equippedTitle === 'string' ? PeriodicTasks.state.equippedTitle : '';
@@ -518,7 +537,7 @@ export class PeriodicTasks {
     PeriodicTasks.pref = null;      // pure in-memory fixture: persist() is a no-op
     PeriodicTasks.loaded = true;    // recordSettlement only accepts events when attached/ready
     let passed: number = 0;
-    const total: number = 7; // seven starts, settlement/claim idempotence, lengthen-only, rollback guard, reload, cosmetic ownership guard
+    const total: number = 8; // seven starts, settlement/claim idempotence, lengthen-only, rollback guard, reload, cosmetic ownership guard, read-only owned collection
     try {
       const t: number = new Date(2024, 0, 10, 12, 0, 0).getTime(); // Wednesday local
       let weeksOk: boolean = true;
@@ -565,6 +584,9 @@ export class PeriodicTasks {
           PeriodicTasks.isSupportedReward('decor:sprout_pot') && !PeriodicTasks.isSupportedReward('title:not_in_catalog')) {
         passed += 1;
       }
+      // RC705：XP 回执不算收藏；仅已领取的 title:curious 进入只读收藏列表，目录顺序稳定。
+      const owned: string[] = PeriodicTasks.ownedCollectibles();
+      if (owned.length === 1 && owned[0] === 'title:curious') { passed += 1; }
     } catch (e) {
       PeriodicTasks.state = keepState;
       PeriodicTasks.pref = keepPref;

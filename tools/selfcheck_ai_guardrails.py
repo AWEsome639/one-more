@@ -732,7 +732,7 @@ def main():
         all(isinstance(p686_title.get(l), str) and len(p686_title.get(l).strip()) >= 2 for l in p686_locales),
         all(isinstance(p686_note.get(l), str) and len(p686_note.get(l).strip()) >= 12 for l in p686_locales),
         all(('"' + w + '": {') in i18n_src for w in ['周一', '周二', '周三', '周四', '周五', '周六', '周日']),
-        "import { PeriodicTasks, PeriodicTaskStatus, PeriodicRewardArt } from '../core/PeriodicTasks';" in settings_src,
+        "import { PeriodicTasks, PeriodicTaskStatus, PeriodicRewardArt, PERIODIC_COLLECTIBLES } from '../core/PeriodicTasks';" in settings_src,
         'this.periodicWeekPicker()' in settings_src and 'periodicWeekPicker() {' in settings_src,
         settings_src.index('this.uiModePicker()') < settings_src.index('this.periodicWeekPicker()'),
         'PeriodicTasks.requestWeekStart(day, Date.now());' in settings_src,
@@ -747,7 +747,7 @@ def main():
     p687_required = ['zh', 'zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']
     checks.append(('RC687 player-facing XP task cards: seven new strings full18 nonempty JSON-safe / only xp reward tasks listed / live ledger progress and @StorageProp xp total / button calls real idempotent claim only when claimable / three statuses contract', all((
         all(isinstance(p686_row(k).get(l), str) and len(p686_row(k).get(l).strip()) >= 1 for k in p687_keys for l in p687_required),
-        "import { PeriodicTasks, PeriodicTaskStatus, PeriodicRewardArt } from '../core/PeriodicTasks';" in settings_src,
+        "import { PeriodicTasks, PeriodicTaskStatus, PeriodicRewardArt, PERIODIC_COLLECTIBLES } from '../core/PeriodicTasks';" in settings_src,
         "@StorageProp('xp') private xpValue: number = 0;" in settings_src,
         'PeriodicTasks.status(Date.now());' in settings_src and 'private periodicVisibleList(): PeriodicTaskStatus[]' in settings_src,
         "Text('XP ' + String(this.xpValue))" in settings_src,
@@ -1015,7 +1015,7 @@ def main():
         'export class PeriodicRewardArt {' in periodic_src and 'static has(reward: string): boolean {' in periodic_src and 'static of(reward: string): Resource {' in periodic_src and periodic_src.count('app.media.reward_art_') == 7,
         all(("reward === '" + rid + "'") in periodic_src[periodic_src.index('static has(reward: string): boolean {'):periodic_src.index('static of(reward: string): Resource {')] for rid, _, _, _ in reward_art_ids),
         all(("if (reward === '" + rid + "') { return $r('app.media.reward_art_" + suffix + "'); }" in periodic_src) for rid, suffix, _, _ in reward_art_ids if rid != 'badge:steady_week') and "return $r('app.media.reward_art_badge_steady_week');" in periodic_src,
-        "import { PeriodicTasks, PeriodicTaskStatus, PeriodicRewardArt } from '../core/PeriodicTasks';" in settings_src and 'Image(PeriodicRewardArt.of(task.reward))' in task_ui_src and '.width(56).height(56).objectFit(ImageFit.Cover)' in task_ui_src and '.opacity(task.claimed ? 1 : 0.86)' in task_ui_src,
+        "import { PeriodicTasks, PeriodicTaskStatus, PeriodicRewardArt, PERIODIC_COLLECTIBLES } from '../core/PeriodicTasks';" in settings_src and 'Image(PeriodicRewardArt.of(task.reward))' in task_ui_src and '.width(56).height(56).objectFit(ImageFit.Cover)' in task_ui_src and '.opacity(task.claimed ? 1 : 0.86)' in task_ui_src,
         'if (PeriodicRewardArt.has(this.equippedTitle)) {' in task_ui_src and 'Image(PeriodicRewardArt.of(this.equippedTitle))' in task_ui_src and '.width(32).height(32).objectFit(ImageFit.Cover)' in task_ui_src,
         'this.periodicActionEnabled(task)' in task_ui_src and 'this.claimPeriodicTask(task);' in task_ui_src and 'this.periodicRewardLabel(task)' in task_ui_src,
         "import { PeriodicRewardArt } from '../core/PeriodicTasks';" in stats_src and 'Image(PeriodicRewardArt.of(this.equippedTitle))' in identity_src and '.width(44).height(44).objectFit(ImageFit.Cover)' in identity_src and 'this.equippedTitleName()' in identity_src,
@@ -1109,6 +1109,24 @@ def main():
         '.enabled(!LanRace.isRacing())' in sudoku_action and '.visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)' in sudoku_action and "this.tvFocus === 'L959'" in sudoku_action and "this.tvFocus === 'L976'" in sudoku_action and "this.tvFocus === 'L991'" in sudoku_action and "this.tvFocus === 'L1012'" in sudoku_action,
     ))))
 
+    # RC705: periodic reward collection cabinet is a read-only projection of permanent receipts for owned collectibles only.
+    settings_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'SettingsTab.ets'), encoding='utf-8').read()
+    owned_m = re.search(r'static ownedCollectibles\(\): string\[\] \{(.*?)\n  \}', periodic_src, re.S)
+    owned_body = owned_m.group(1) if owned_m is not None else ''
+    cabinet_src = settings_src[settings_src.index('periodicCollection() {'):settings_src.index('@Builder\n  uiModePicker() {')]
+    cabinet_cm = re.search(r'"收藏柜": (\{[^\n]+\}),', i18n_src)
+    cabinet_i18n = json.loads(cabinet_cm.group(1)) if cabinet_cm is not None else {}
+    checks.append(('RC706 periodic collection cabinet: full18-language Collection heading; PeriodicTasks.ownedCollectibles read-only catalog-order dedupe from permanent receipts, XP/unknown excluded, selftest expanded to8; settings observes collectiblesRev, shows cabinet only when owned>0, Unicode LRI/PDI count stays n/N in RTL (caught live 7/1 in RC705), uses audited original reward art and existing reward names, title caption distinguishes equipped vs claimed; horizontal read-only shelf has no claim/equip/persist writes', all((
+        sorted(cabinet_i18n.keys()) == sorted(['zh', 'zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']) and all(isinstance(v, str) and len(v.strip()) >= 2 for v in cabinet_i18n.values()),
+        'static ownedCollectibles(): string[] {' in periodic_src and 'const keys: string[] = Object.keys(PeriodicTasks.state.claims);' in owned_body and 'for (let i = 0; i < PERIODIC_COLLECTIBLES.length; i++)' in owned_body and '.reward === reward' in owned_body and '.push(reward)' in owned_body and '.persist(' not in owned_body and '.claim(' not in owned_body and 'equipTitle' not in owned_body,
+        'const total: number = 8;' in periodic_src and 'const owned: string[] = PeriodicTasks.ownedCollectibles();' in periodic_src and "owned.length === 1 && owned[0] === 'title:curious'" in periodic_src,
+        'PeriodicRewardArt, PERIODIC_COLLECTIBLES }' in settings_src and "@StorageProp('periodicCollectiblesRev') private collectiblesRev: number = 0;" in settings_src and 'return PeriodicTasks.ownedCollectibles();' in settings_src and 'const observedWeek: number = this.weekRev;' in settings_src and 'const observedCollectibles: number = this.collectiblesRev;' in settings_src,
+        'if (this.periodicOwnedList().length > 0) {' in settings_src and 'this.periodicCollection()' in settings_src and "Text(TG('收藏柜'))" in settings_src and 'Text(this.periodicOwnedCountText())' in cabinet_src and "return '\\u2066' + String(this.periodicOwnedList().length) + ' / ' + String(PERIODIC_COLLECTIBLES.length) + '\\u2069';" in settings_src,
+        'Image(PeriodicRewardArt.of(reward))' in cabinet_src and '.width(64).height(64).objectFit(ImageFit.Cover)' in cabinet_src and 'Text(this.periodicRewardName(reward))' in cabinet_src and "return TG('佩戴中');" in settings_src and "return TG('已领取');" in settings_src,
+        'Scroll() {' in cabinet_src and '.scrollable(ScrollDirection.Horizontal)' in cabinet_src and '.scrollBar(BarState.Off)' in cabinet_src and 'ForEach(this.periodicOwnedList(), (reward: string)' in cabinet_src and '.accessibilityGroup(true)' in cabinet_src and '.accessibilityText(this.periodicRewardName(reward)' in cabinet_src,
+        all(t not in cabinet_src for t in ('onClick(', 'claimPeriodic', 'equipPeriodicTitle', 'PeriodicTasks.claim', 'PeriodicTasks.equip', 'ProgressStore.', 'persist(')),
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -1138,7 +1156,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC704_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC706_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
