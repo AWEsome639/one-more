@@ -927,6 +927,14 @@ export struct GTicTacToe {
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.sm)
+          // RC677：印地语重开译文也长于31%按钮；与认输同一单行自适应策略，保持最大宽度/高度与事件不变。
+          .labelStyle({
+            minFontSize: 8,
+            maxFontSize: FontSize.sm,
+            maxLines: 1,
+            overflow: TextOverflow.Ellipsis,
+            heightAdaptivePolicy: TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST
+          })
           .fontColor(Palette.primaryInk)
           .backgroundColor(Palette.primary)
           .borderRadius(Radius.md)
@@ -944,6 +952,14 @@ export struct GTicTacToe {
         Button(TG('我认输'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
           .fontSize(FontSize.sm)
+          // RC677：仅此按钮长译文（德语 Ich gebe auf/印地语等）原被省略；单行内自适应最大可容纳字号，保完整文本与触控区。
+          .labelStyle({
+            minFontSize: 8,
+            maxFontSize: FontSize.sm,
+            maxLines: 1,
+            overflow: TextOverflow.Ellipsis,
+            heightAdaptivePolicy: TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST
+          })
           .fontColor(this.theme.inkSoft)
           .backgroundColor(this.theme.surfaceAlt)
           .borderRadius(Radius.md)

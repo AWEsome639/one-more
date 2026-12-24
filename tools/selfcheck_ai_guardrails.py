@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC676: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC677: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -35,7 +35,8 @@ classify by exact highest single-direction shape, not summed score. RC674 recalc
 AI capture/escape facts at unified MCTS/heuristic application outlet. RC675 makes Gomoku
 heuristic Hint non-tactical wording neutral, keeping real win/block facts. RC676 makes
 TicTacToe nonfactual layout fallback neutral while preserving real win/block/center, and
-its two missing normal/easy difficulty explanations ship complete in all18 locales (38 checks total).
+its two missing normal/easy difficulty explanations ship complete in all18 locales. RC677 adds
+adaptive single-line give-up and restart button label sizing for long translations (39 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -653,6 +654,24 @@ def main():
         '电脑这一档是乱走的，赢它不难' not in ttt,
         ttt_complete(ttt_normal_msg) and ttt_complete(ttt_easy_msg),
     ))))
+    ttt_give = ttt.split("Button(TG('我认输'))", 1)[-1].split("Button(TG('重开'))", 1)[0]
+    ttt_restart = ttt.split("Button(TG('重开'))", 1)[-1].split("Button(TG('我认输'))", 1)[0]
+    checks.append(('RC677 TicTacToe give-up and restart buttons long German/Hindi etc labels use single-line adaptive font size 8..sm / geometry events logic untouched contract', all((
+        'minFontSize: 8,' in ttt_give,
+        'maxFontSize: FontSize.sm,' in ttt_give,
+        'maxLines: 1,' in ttt_give,
+        'overflow: TextOverflow.Ellipsis,' in ttt_give,
+        'heightAdaptivePolicy: TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST' in ttt_give,
+        'RC677：仅此按钮长译文' in ttt_give,
+        ".height(KEY_H)" in ttt_give and ".width('31%')" in ttt_give,
+        'onFocus(() => { this.tvFocus = \'L740\'; })' in ttt_give and 'this.finish(false);' in ttt_give,
+        'minFontSize: 8,' in ttt_restart and 'maxFontSize: FontSize.sm,' in ttt_restart,
+        'maxLines: 1,' in ttt_restart and 'heightAdaptivePolicy: TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST' in ttt_restart,
+        'RC677：印地语重开译文' in ttt_restart,
+        ".height(KEY_H)" in ttt_restart and ".width('31%')" in ttt_restart and 'this.reset();' in ttt_restart,
+        'onFocus(() => { this.tvFocus = \'L720\'; })' in ttt_restart,
+        ttt.count('.labelStyle({') == 2,
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -683,7 +702,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC676_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC677_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
