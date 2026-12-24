@@ -84,6 +84,8 @@ NEED = [
     ('GTafl.ets', 'msg', '建议：'),
     # RC703：数独自绘状态行显示 hintMsg；先选格也必须让理由优先，不能被“已选中”盖住。
     ('GSudoku.ets', 'hintMsg', '第 {0} 行第 {1} 列只能填 {2}'),
+    # RC707：终极井字棋既有 msg 状态行显示由纯评估产生的建议与理由。
+    ('GUltimateTTT.ets', 'msg', '建议：'),
 ]
 
 FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy|status|hintText|hintMsg)\b')

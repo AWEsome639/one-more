@@ -85,9 +85,9 @@ def main():
 
     # Positive: actual repository sources, real full lists, unchanged production checker.
     rc, out = run_captured(explain.main)
-    checks.append(('positive explain normal repo', rc == 0 and 'AICHECK 55/55' in out and 'ADVISORY_INLINE 3/3' in out))
+    checks.append(('positive explain normal repo', rc == 0 and 'AICHECK 56/56' in out and 'ADVISORY_INLINE 3/3' in out))
     rc2, out2 = run_captured(display.main)
-    checks.append(('positive display normal repo', rc2 == 0 and 'AIDISPLAY PASS' in out2 and '56' in out2))
+    checks.append(('positive display normal repo', rc2 == 0 and 'AIDISPLAY PASS' in out2 and '57' in out2))
 
     # RC606: static regression contracts for the recent transparent-hint and title-fit slices.
     # These complement (do not replace) native DOTSHINTTEST/DOTSHINTTEST runtime evidence.
@@ -1127,6 +1127,20 @@ def main():
         all(t not in cabinet_src for t in ('onClick(', 'claimPeriodic', 'equipPeriodicTitle', 'PeriodicTasks.claim', 'PeriodicTasks.equip', 'ProgressStore.', 'persist(')),
     ))))
 
+    # RC707: Ultimate Tic-Tac-Toe AI/hint share a pure one-ply tactical defense evaluation with grounded existing-key reasons.
+    ultimate_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games', 'GUltimateTTT.ets'), encoding='utf-8').read()
+    ultimate_pure = ultimate_src[ultimate_src.index('function utttAfterMove'):ultimate_src.index('@Component')]
+    ultimate_hint = ultimate_src[ultimate_src.index('private hint(): void {'):ultimate_src.index('private finish(winner: number): void {')]
+    ultimate_ai = ultimate_src[ultimate_src.index('private aiMove(level: number): void {'):ultimate_src.index('private whyUltimate(')]
+    checks.append(('RC708 Ultimate TTT tactical defense: pure deterministic utttAfterMove/ReplyThreat/ThreatCount/ScoreMove/ReasonKey; own macro win top, immediate opponent macro loss heavily penalized, own local win preferred over neutral local defense, threat creation counted; hard/normal/easy noise cannot override tactical gaps; AI and hint share evaluator; grounded existing localized reasons include defense, no new strings; draw local boards stored as3 and closed; UTTTWHYTEST wired and registered in AI explain/display gates', all((
+        'interface UtttAfterMove' in ultimate_src and 'function utttAfterMove(' in ultimate_src and 'function utttReplyThreat(' in ultimate_src and 'function utttThreatCount(' in ultimate_src and 'function utttScoreMove(' in ultimate_src and 'function utttReasonKey(' in ultimate_src and 'this.' not in ultimate_pure,
+        'if (macroWin(a.mac) === turn) { return 1000000; }' in ultimate_pure and 'if (threat === 2) { sc -= 900000; } else if (threat === 1) { sc -= 3000; }' in ultimate_pure and 'if (a.localWin === turn) { sc += 5000; }' in ultimate_pure and 'if (lr !== 0) { m[mb] = lr; }' in ultimate_pure and 'if (after.mac[ob] !== 0) { continue; }' in ultimate_pure and 'if (after.target >= 0 && ob !== after.target) { continue; }' in ultimate_pure,
+        'let sc: number = utttScoreMove(this.cells, this.mac, 2, i);' in ultimate_ai and "level === 0 ? 600 : (level === 1 ? 120 : 0)" in ultimate_ai and 'const sc: number = utttScoreMove(this.cells, this.mac, this.turn, i);' in ultimate_hint and 'this.whyUltimate(this.cells, this.mac, this.target, this.turn, best)' in ultimate_hint and 'const c2: number[] = this.cells.slice();' not in ultimate_hint,
+        "return '赢下整盘';" in ultimate_pure and "return '赢下小盘';" in ultimate_pure and "return '防守';" in ultimate_pure and "return '占住中盘';" in ultimate_pure and 'Math.random' not in ultimate_pure and 'Date.now' not in ultimate_pure,
+        'this.runWhyTest();' in ultimate_src[ultimate_src.index('aboutToAppear(): void {'):ultimate_src.index('aboutToAppear(): void {') + 420] and 'UTTTWHYTEST self=' in ultimate_src and 'riskyMacro=' in ultimate_src and 'feedLocal=' in ultimate_src and 'drawAfter.localWin === 3' in ultimate_src,
+        "('GUltimateTTT.ets', 'whyUltimate', 'UTTTWHYTEST')" in ai_explain_src and "('GUltimateTTT.ets', 'msg', '建议：')" in ai_display_src,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -1156,7 +1170,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC706_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC708_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

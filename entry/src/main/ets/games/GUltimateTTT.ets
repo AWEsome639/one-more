@@ -51,6 +51,121 @@ function macroWin(mac: number[]): number {
   return 0;
 }
 
+/** RC707：一次候选落子后的纯盘面副本；不读写组件、随机数、答案或日志。 */
+interface UtttAfterMove {
+  cells: number[];
+  mac: number[];
+  target: number;
+  localWin: number;
+}
+
+function utttZeros(n: number): number[] {
+  const a: number[] = [];
+  for (let i = 0; i < n; i++) { a.push(0); }
+  return a;
+}
+
+function utttAfterMove(cells: number[], mac: number[], turn: number, i: number): UtttAfterMove {
+  const c: number[] = cells.slice();
+  c[i] = turn;
+  const mb: number = Math.floor(i / 9);
+  const lr: number = localResult(c, mb * 9);
+  const m: number[] = mac.slice();
+  if (lr !== 0) { m[mb] = lr; }
+  // 下一手强制盘 = 本次落点在小盘中的位置；该盘已结束/满则自由选盘。
+  const local: number = i % 9;
+  return { cells: c, mac: m, target: m[local] === 0 ? local : -1, localWin: lr };
+}
+
+/**
+ * RC707：对手在我方落子后的真实一步威胁。返回2=对手可立即赢下整盘，1=可立即赢下一个小盘，0=无立即赢盘。
+ * 只枚举遵从我方送出的 target 空格的合法空位；已赢/满小盘不再落子，和为3也不误当空盘。
+ */
+function utttReplyThreat(after: UtttAfterMove, turn: number): number {
+  const opp: number = turn === 1 ? 2 : 1;
+  let localWin: boolean = false;
+  for (let j = 0; j < CELLS; j++) {
+    if (after.cells[j] !== 0) { continue; }
+    const ob: number = Math.floor(j / 9);
+    if (after.mac[ob] !== 0) { continue; }
+    if (after.target >= 0 && ob !== after.target) { continue; }
+    const cc: number[] = after.cells.slice();
+    cc[j] = opp;
+    const om: number[] = after.mac.slice();
+    const lr: number = localResult(cc, ob * 9);
+    if (lr !== 0) { om[ob] = lr; }
+    if (macroWin(om) === opp) { return 2; }
+    if (lr === opp) { localWin = true; }
+  }
+  return localWin ? 1 : 0;
+}
+
+/** 我方落子后在当前小盘制造了多少条“差一子成线”的威胁（只数仍开放的小盘）。 */
+function utttThreatCount(cells: number[], mb: number, turn: number): number {
+  if (localResult(cells, mb * 9) !== 0) { return 0; }
+  const base: number = mb * 9;
+  let n: number = 0;
+  for (let k = 0; k < LINES.length; k++) {
+    const L: number[] = LINES[k];
+    let mine: number = 0;
+    let empty: number = 0;
+    for (let q = 0; q < 3; q++) {
+      const v: number = cells[base + L[q]];
+      if (v === turn) { mine++; } else if (v === 0) { empty++; }
+    }
+    if (mine === 2 && empty === 1) { n++; }
+  }
+  return n;
+}
+
+/**
+ * RC707：AI/提示共用的一步半战术评估（纯函数、确定性，不含难度噪声）。
+ * 自己的整盘胜最高；会立即送对手整盘胜的候选重罚；自己赢小盘优先于仅防小盘；再比小盘威胁数与既有权重。
+ */
+function utttScoreMove(cells: number[], mac: number[], turn: number, i: number): number {
+  const a: UtttAfterMove = utttAfterMove(cells, mac, turn, i);
+  if (macroWin(a.mac) === turn) { return 1000000; }
+  const threat: number = utttReplyThreat(a, turn);
+  let sc: number = 0;
+  if (threat === 2) { sc -= 900000; } else if (threat === 1) { sc -= 3000; }
+  if (a.localWin === turn) { sc += 5000; }
+  const threats: number = utttThreatCount(a.cells, Math.floor(i / 9), turn);
+  sc += threats * 160;
+  // 自由选盘通常给对手更多选择，略降权；但仍远低于立即输赢的优先级。
+  if (a.target < 0) { sc -= 25; }
+  const mb: number = Math.floor(i / 9);
+  const cix: number = i % 9;
+  if (mb === 4) { sc += 30; }
+  if (cix === 4) { sc += 12; }
+  if (cix === 0 || cix === 2 || cix === 6 || cix === 8) { sc += 6; }
+  return sc;
+}
+
+/**
+ * RC707：可核对的提示理由。只在候选真正赢盘/赢小盘/避免立即失盘/制造双威胁/占中盘时给相应词；
+ * 其余仍用既有“限制对手”，不再把单纯位置分说成别的战术。只返回既有TG键，无新文案。
+ */
+function utttReasonKey(cells: number[], mac: number[], target: number, turn: number, i: number): string {
+  const a: UtttAfterMove = utttAfterMove(cells, mac, turn, i);
+  if (macroWin(a.mac) === turn) { return '赢下整盘'; }
+  if (a.localWin === turn) { return '赢下小盘'; }
+  const threat: number = utttReplyThreat(a, turn);
+  if (threat === 0) {
+    for (let j = 0; j < CELLS; j++) {
+      if (j === i || cells[j] !== 0) { continue; }
+      const ob: number = Math.floor(j / 9);
+      if (mac[ob] !== 0) { continue; }
+      if (target >= 0 && ob !== target) { continue; }
+      const alt: UtttAfterMove = utttAfterMove(cells, mac, turn, j);
+      if (utttReplyThreat(alt, turn) > 0) { return '防守'; }
+    }
+  }
+  const threats: number = utttThreatCount(a.cells, Math.floor(i / 9), turn);
+  if (threats >= 2) { return '限制对手'; }
+  if (Math.floor(i / 9) === 4) { return '占住中盘'; }
+  return '限制对手';
+}
+
 @Component
 export struct GUltimateTTT {
   @StorageProp('lang') langCode: string = 'zh';
@@ -85,6 +200,7 @@ export struct GUltimateTTT {
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     this.runSelfTest();
+    this.runWhyTest();
     if (!LanMatch.isActive()) { this.runLanTest(); }
     if (LanMatch.isActive()) { this.msg = TG('联机对局：等对手'); }
     this.startedAt = Date.now();
@@ -272,40 +388,18 @@ export struct GUltimateTTT {
     let bestScore: number = -1e9;
     for (let k = 0; k < cands.length; k++) {
       const i: number = cands[k];
-      const c: number[] = this.cells.slice();
-      c[i] = 2;
-      const mb: number = Math.floor(i / 9);
-      const m: number[] = this.mac.slice();
-      const lr: number = localResult(c, mb * 9);
-      if (lr === 2) { m[mb] = 2; }
-      let sc: number = 0;
-      if (macroWin(m) === 2) { sc += 100000; }
-      if (lr === 2) { sc += 500; }
-      // 给对手留的下一盘是否对他有利
-      const local: number = i % 9;
-      if (this.mac[local] === 0) {
-        const opp: number[] = c.slice();
-        const om: number[] = m.slice();
-        let oppBest: boolean = false;
-        for (let t = 0; t < 9; t++) {
-          const j: number = local * 9 + t;
-          if (opp[j] !== 0) { continue; }
-          const cc: number[] = opp.slice(); cc[j] = 1;
-          if (localResult(cc, local * 9) === 1) { oppBest = true; }
-        }
-        if (oppBest) { sc -= 400; }
-      }
-      // 中心偏好
-      const r: number = Math.floor(i / 9);
-      const cix: number = i % 9;
-      if (mb === 4) { sc += 30; }
-      if (cix === 4) { sc += 12; }
-      if (cix === 0 || cix === 2 || cix === 6 || cix === 8) { sc += 6; }
-      // 难度：简单档加噪声
+      // RC707：共用纯战术评估（自己赢整盘 > 防对手立即赢整盘 > 自己赢小盘 > 防小盘/造威胁/占位）。
+      let sc: number = utttScoreMove(this.cells, this.mac, 2, i);
+      // 难度仍只作用在非战术的小幅噪声；不会盖过立即赢盘或防止立即输盘的大分差。
       sc += Math.floor(Math.random() * (level === 0 ? 600 : (level === 1 ? 120 : 0)));
       if (sc > bestScore) { bestScore = sc; best = i; }
     }
     this.play(best);
+  }
+
+  /** RC707：提示理由直接来自刚才的候选评估，不预写“限制对手”。 */
+  private whyUltimate(cells: number[], mac: number[], target: number, turn: number, i: number): string {
+    return TG(utttReasonKey(cells, mac, target, turn, i));
   }
 
   private hint(): void {
@@ -315,35 +409,12 @@ export struct GUltimateTTT {
     let bestScore: number = -1e9;
     for (let i = 0; i < CELLS; i++) {
       if (!this.legal(i)) { continue; }
-      const c: number[] = this.cells.slice();
-      c[i] = this.turn;
-      const mb: number = Math.floor(i / 9);
-      const m: number[] = this.mac.slice();
-      const lr: number = localResult(c, mb * 9);
-      if (lr === this.turn) { m[mb] = this.turn; }
-      let sc: number = 0;
-      if (macroWin(m) === this.turn) { sc += 10000; }
-      if (lr === this.turn) { sc += 200; }
-      if (mb === 4) { sc += 20; }
-      if (i % 9 === 4) { sc += 8; }
+      const sc: number = utttScoreMove(this.cells, this.mac, this.turn, i);
       if (sc > bestScore) { bestScore = sc; best = i; }
     }
     if (best < 0) { return; }
     this.hintCell = best;
-    // 为什么这一步：能赢大盘 > 能赢小盘 > 占中 > 其他
-    let why: string = TG('限制对手');
-    const c2: number[] = this.cells.slice();
-    c2[best] = this.turn;
-    const mb2: number = Math.floor(best / 9);
-    const m2: number[] = this.mac.slice();
-    if (localResult(c2, mb2 * 9) === this.turn) { m2[mb2] = this.turn; }
-    if (macroWin(m2) === this.turn) {
-      why = TG('赢下整盘');
-    } else if (m2[mb2] === this.turn) {
-      why = TG('赢下小盘');
-    } else if (mb2 === 4) {
-      why = TG('占住中盘');
-    }
+    const why: string = this.whyUltimate(this.cells, this.mac, this.target, this.turn, best);
     this.msg = TG('建议：') + String(Math.floor(best / 9) + 1) + ',' + String(best % 9 + 1) + '（' + why + '）';
     this.draw();
   }
@@ -390,6 +461,56 @@ LanRace.noteDone();
     const ok: boolean = w === 1 && inTarget && !offTarget && local === 1;
     console.info('UTTTTEST self=' + (ok ? 'PASS' : 'FAIL'));
     this.reset();
+  }
+
+  /** RC707：纯固定盘面战术自测；不改本局、不调用随机数。 */
+  private runWhyTest(): void {
+    const t0: number = Date.now();
+    // t1 自己完成第三个小盘并赢下整盘：最高优先级与准确理由。
+    const m1: number[] = utttZeros(9); m1[0] = 2; m1[1] = 2;
+    const c1: number[] = utttZeros(81); c1[18] = 2; c1[19] = 2;
+    const s1: number = utttScoreMove(c1, m1, 2, 20);
+    const t1: boolean = s1 === 1000000 && this.whyUltimate(c1, m1, -1, 2, 20) === TG('赢下整盘');
+    // t2 只赢下一个小盘（未形成大盘三连）。
+    const m2: number[] = utttZeros(9);
+    const c2: number[] = utttZeros(81); c2[0] = 2; c2[1] = 2;
+    const s2: number = utttScoreMove(c2, m2, 2, 2);
+    const t2: boolean = s2 >= 5000 && s2 < 10000 && macroWin(utttAfterMove(c2, m2, 2, 2).mac) === 0 &&
+      this.whyUltimate(c2, m2, -1, 2, 2) === TG('赢下小盘');
+    // t3 对手已拿两个小盘并在第三盘两连：送自由选盘会立即输整盘；占中盘安全转向并给出“防守”。
+    const m3: number[] = utttZeros(9); m3[0] = 1; m3[1] = 1;
+    const c3: number[] = utttZeros(81); c3[21] = 1; c3[22] = 1;
+    const riskyMacro: number = utttScoreMove(c3, m3, 2, 18);
+    const safeCenter: number = utttScoreMove(c3, m3, 2, 40);
+    const t3: boolean = riskyMacro < -800000 && safeCenter > 0 && safeCenter > riskyMacro &&
+      utttReplyThreat(utttAfterMove(c3, m3, 2, 18), 2) === 2 &&
+      utttReplyThreat(utttAfterMove(c3, m3, 2, 40), 2) === 0 &&
+      this.whyUltimate(c3, m3, -1, 2, 40) === TG('防守') && this.whyUltimate(c3, m3, -1, 2, 23) === TG('防守');
+    // t4 对手只威胁立即赢一个小盘：直接占住成线空位比把对手送去该盘更优。
+    const m4: number[] = utttZeros(9);
+    const c4: number[] = utttZeros(81); c4[1] = 1; c4[2] = 1;
+    const blockLocal: number = utttScoreMove(c4, m4, 2, 0);
+    const feedLocal: number = utttScoreMove(c4, m4, 2, 9);
+    const t4: boolean = utttReplyThreat(utttAfterMove(c4, m4, 2, 9), 2) === 1 &&
+      utttReplyThreat(utttAfterMove(c4, m4, 2, 0), 2) === 0 && blockLocal > feedLocal &&
+      this.whyUltimate(c4, m4, -1, 2, 0) === TG('防守');
+    // t5 双威胁计数与空盘中心偏好理由。
+    const c5: number[] = utttZeros(81); c5[0] = 2; c5[1] = 2; c5[4] = 2;
+    const m7: number[] = utttZeros(9); const c7: number[] = utttZeros(81);
+    const t5: boolean = utttThreatCount(c5, 0, 2) >= 2 && utttScoreMove(c7, m7, 1, 40) > utttScoreMove(c7, m7, 1, 41) &&
+      this.whyUltimate(c7, m7, -1, 1, 40) === TG('占住中盘');
+    // t6 填满成和的小盘必须写成3并关闭，不得继续被当作开放盘。
+    const c6: number[] = utttZeros(81);
+    // RC708：真和局图案（横/竖/两条对角均无三连）；避免旧夹具实际形成O斜线三连。
+    const pat: number[] = [2, 1, 2, 2, 1, 1, 1, 2, 0];
+    for (let k = 0; k < 9; k++) { c6[k] = pat[k]; }
+    const drawAfter: UtttAfterMove = utttAfterMove(c6, utttZeros(9), 2, 8);
+    const t6: boolean = drawAfter.localWin === 3 && drawAfter.mac[0] === 3;
+    const ok: boolean = t1 && t2 && t3 && t4 && t5 && t6;
+    console.info('UTTTWHYTEST self=' + (ok ? 'PASS' : 'FAIL') + ' t1=' + String(t1) + ' t2=' + String(t2) +
+      ' t3=' + String(t3) + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6) +
+      ' riskyMacro=' + String(riskyMacro) + ' safeCenter=' + String(safeCenter) +
+      ' blockLocal=' + String(blockLocal) + ' feedLocal=' + String(feedLocal) + ' ms=' + String(Date.now() - t0));
   }
 
   build() {
