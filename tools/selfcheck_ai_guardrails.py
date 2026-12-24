@@ -1141,6 +1141,13 @@ def main():
         "('GUltimateTTT.ets', 'whyUltimate', 'UTTTWHYTEST')" in ai_explain_src and "('GUltimateTTT.ets', 'msg', '建议：')" in ai_display_src,
     ))))
 
+    # RC709: locale-aware punctuation around Ultimate TTT hint reason; Chinese/Japanese keep full-width, other locales use spaced ASCII parentheses.
+    why_wrap_src = ultimate_src[ultimate_src.index('private whyWrap(why: string): string {'):ultimate_src.index('private hint(): void {')]
+    checks.append(('RC709 Ultimate TTT hint punctuation: whyWrap keys off localized langCode, only zh/zh-Hant/ja keep full-width parentheses, all other locales use space+ASCII parentheses; hint message calls whyWrap; reasons, AI score, tests and keys unchanged', all((
+        "if (code === 'zh' || code === 'zh-Hant' || code === 'ja') {" in why_wrap_src and "return '（' + why + '）';" in why_wrap_src and "return ' (' + why + ')';" in why_wrap_src,
+        "String(best % 9 + 1) + this.whyWrap(why);" in ultimate_hint and "'（' + why + '）'" not in ultimate_hint and 'Math.random' not in why_wrap_src,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -1170,7 +1177,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC708_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC709_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

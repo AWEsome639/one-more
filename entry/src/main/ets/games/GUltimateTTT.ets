@@ -402,6 +402,15 @@ export struct GUltimateTTT {
     return TG(utttReasonKey(cells, mac, target, turn, i));
   }
 
+  /** RC709：仅中日文保留全角括号；拉丁/其他文字使用符合本地排版的空格+ASCII括号，避免 Suggestion: …（…） 混排。 */
+  private whyWrap(why: string): string {
+    const code: string = this.langCode;
+    if (code === 'zh' || code === 'zh-Hant' || code === 'ja') {
+      return '（' + why + '）';
+    }
+    return ' (' + why + ')';
+  }
+
   private hint(): void {
     if (this.over) { return; }
     if (!this.hotSeat && this.turn !== 1) { return; }
@@ -415,7 +424,7 @@ export struct GUltimateTTT {
     if (best < 0) { return; }
     this.hintCell = best;
     const why: string = this.whyUltimate(this.cells, this.mac, this.target, this.turn, best);
-    this.msg = TG('建议：') + String(Math.floor(best / 9) + 1) + ',' + String(best % 9 + 1) + '（' + why + '）';
+    this.msg = TG('建议：') + String(Math.floor(best / 9) + 1) + ',' + String(best % 9 + 1) + this.whyWrap(why);
     this.draw();
   }
 
