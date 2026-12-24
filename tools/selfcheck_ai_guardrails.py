@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC677: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC682: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -673,6 +673,22 @@ def main():
         ttt.count('.labelStyle({') == 2,
     ))))
 
+    gh = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'GameHost.ets'), encoding='utf-8').read()
+    gh_row = gh.split("Row({ space: (this.tinyScreen() || this.narrowLongTitle()) ? Space.xs : Space.sm }) {", 1)
+    checks.append(('RC682 shared GameHost narrow-long-title spacing realloc + xxs12 two-line priority before tinyScreen + consistent maxFontSize + min8/Ellipsis and ordinary-title path retained contract', all((
+        len(gh_row) == 2,
+        'RC682：仅窄屏长标题分支收紧相邻控件间隙' in gh,
+        'private longTitleTwoLine(): boolean {\n    return this.narrowLongTitle();' in gh,
+        '.fontSize(this.gameId === \'one_more_run\' ? FontSize.md : (this.narrowLongTitle() ? FontSize.xxs : (this.tinyScreen() ? FontSize.md : FontSize.xl)))' in gh,
+        '.maxFontSize(this.gameId === \'one_more_run\' ? FontSize.md : (this.narrowLongTitle() ? FontSize.xxs : (this.tinyScreen() ? FontSize.md : FontSize.xl)))' in gh,
+        'RC682：窄长分支优先于tinyScreen' in gh,
+        '.maxLines(this.longTitleTwoLine() ? 2 : 1)' in gh,
+        '.margin({ start: LengthMetrics.vp(this.narrowLongTitle() ? Space.xs : Space.md) })' in gh,
+        'RC682：仅窄长标题把16vp左外边距缩为6vp' in gh,
+        '.minFontSize(8)' in gh and '.textOverflow({ overflow: TextOverflow.Ellipsis })' in gh,
+        'private narrowLongTitle(): boolean {' in gh and 'Bp.width > 0 && Bp.width < 420' in gh,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -702,7 +718,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC677_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC682_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

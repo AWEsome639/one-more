@@ -548,6 +548,11 @@ struct GameHost {
     return n.length > 12;
   }
 
+  /** RC682：实测该360vp手机tinyScreen也为真；窄屏长标题无论tiny判定如何统一12fp两行，普通标题仍原单行/字号。 */
+  private longTitleTwoLine(): boolean {
+    return this.narrowLongTitle();
+  }
+
   private subTagline(): string {
     let s: string = this.meta ? displayTagline(this.meta) : '';
     if (Bp.width > 0 && Bp.width < 420) {
@@ -1313,7 +1318,8 @@ struct GameHost {
         //      233/195（4 元素 × 30，☆ 已 visibility.None 不占位）：
         //        用 sm：4×30 + 3×10 = 150（+32 = 182）⇒ 195 上余量仅 13，偏紧
         //        **改用 xs**：4×30 + 3×6 = 138（+32 = 170）⇒ 余量 25 ✅
-        Row({ space: this.tinyScreen() ? Space.xs : Space.sm }) {
+        // RC682：仅窄屏长标题分支收紧相邻控件间隙（10→6vp），给两行标题留出宽度；普通标题原sm。
+        Row({ space: (this.tinyScreen() || this.narrowLongTitle()) ? Space.xs : Space.sm }) {
           Text(this.rtl() ? '›' : '‹')
             .accessibilityText(this.t('返回', 'Back'))
             .fontSize(this.iconSize() < 44 ? 22 : 30)
@@ -1366,19 +1372,21 @@ struct GameHost {
                 //   **一字一行**的竖排（截图拍到「缺/运/算/符」竖着摞）。⇒ 单行 + 省略号。
                 // ★★★ 2026-12-01 真机（780 英文 Continuous Recognition）：可用宽仅 ~60vp，
                 //   标题只剩 "Conti…"、副标题 "Remem…" ⇒ 窄屏长名改两行、副标题让位。
-                .fontSize(this.gameId === 'one_more_run' ? FontSize.md : (this.narrowLongTitle() ? FontSize.md : (this.tinyScreen() ? FontSize.md : FontSize.xl)))
+                .fontSize(this.gameId === 'one_more_run' ? FontSize.md : (this.narrowLongTitle() ? FontSize.xxs : (this.tinyScreen() ? FontSize.md : FontSize.xl)))
                 .minFontSize(8)
-                .maxFontSize(this.tinyScreen() ? FontSize.md : FontSize.xl)
+                // RC682：窄长分支优先于tinyScreen，实际以xxs12两行显示；普通标题仍原md/xl单行，min8/Ellipsis保留。
+                .maxFontSize(this.gameId === 'one_more_run' ? FontSize.md : (this.narrowLongTitle() ? FontSize.xxs : (this.tinyScreen() ? FontSize.md : FontSize.xl)))
                 .fontWeight(FontWeight.Bold)
                 .fontColor(this.skinPageOn() ? Skin.inkColor(this.theme().ink) : this.theme().ink)
-                .maxLines(1)
+                .maxLines(this.longTitleTwoLine() ? 2 : 1)
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
               // ★ 2026-12-08（设计参照 Wordle/Threes!）：顶栏只留游戏名，不再放会折行的标语；
               //   玩法说明统一在「?」页，顶栏保持单信息。
             }
             .alignItems(HorizontalAlign.Start)
             .layoutWeight(1)
-            .margin({ start: LengthMetrics.vp(Space.md) })
+            // RC682：仅窄长标题把16vp左外边距缩为6vp，多让10vp；其它标题原值不动。
+            .margin({ start: LengthMetrics.vp(this.narrowLongTitle() ? Space.xs : Space.md) })
           } else {
             Row() {}.layoutWeight(1)
           }
