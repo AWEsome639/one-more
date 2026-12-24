@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""RC605→RC675: repeatable, repository-local negative/positive self-check for AI guardrails.
+"""RC605→RC676: repeatable, repository-local negative/positive self-check for AI guardrails.
 RC606 added RC603 DotsBoxes hint + RC604 German title contracts; RC609 adds RC607 random-tier
 transparency and RC608 difficulty-independent legacy selftest contracts. RC611 adds the RC610
 effective forced difficulty label/color contract. RC616 adds RC615 GAmazons lightweight hard
@@ -33,7 +33,9 @@ path for overly long Arabic AI button translation. RC671 makes ConnectFour non-t
 reasons neutral while preserving true immediate win/block. RC672 makes Gomoku AI reasons
 classify by exact highest single-direction shape, not summed score. RC674 recalculates Go9
 AI capture/escape facts at unified MCTS/heuristic application outlet. RC675 makes Gomoku
-heuristic Hint non-tactical wording neutral, keeping real win/block facts (37 checks total).
+heuristic Hint non-tactical wording neutral, keeping real win/block facts. RC676 makes
+TicTacToe nonfactual layout fallback neutral while preserving real win/block/center, and
+its two missing normal/easy difficulty explanations ship complete in all18 locales (38 checks total).
 
 Zero product/package changes. Imports the real check_ai_explain.py and check_ai_display.py,
 runs their normal checks against the actual games directory, then runs filtered copies against
@@ -623,6 +625,34 @@ def main():
         '"这里棋形最好":' in game_i18n_text and '"这是当前评估给出的选择":' in game_i18n_text,
         'const v: number = mine + theirs * 0.95 + bonus;' in gmk,
     ))))
+    ttt = io.open(os.path.join(GAMES, 'GTicTacToe.ets'), encoding='utf-8').read()
+    ttt_why = ttt.split('private whyTicTacToe(code: number): string {', 1)[-1].split('private runWhyTest', 1)[0]
+    ttt_turn = ttt.split('private aiTurn(): void {', 1)[-1].split('private checkEnd', 1)[0]
+    ttt_re = __import__('re')
+    ttt_locales = ['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']
+    ttt_normal_msg = '电脑会贪心，但也会看漏，试试能不能赢'
+    ttt_easy_msg = '电脑这一档多为随机落子，但仍会抓成三、堵你的三'
+    def ttt_complete(msg):
+        row = next((line for line in game_i18n_text.splitlines() if line.strip().startswith('"' + msg + '":')), '')
+        return bool(row) and all(ttt_re.search('"' + ttt_re.escape(loc) + '":\\s*"([^"]+)"', row) is not None for loc in ttt_locales)
+    checks.append(('RC676 TicTacToe true made-three/blocked-human-three/true-center facts retained / nonfactual layout fallback neutral / actual AI strategy unchanged / normal and corrected easy footer explanations complete all18 locales contract', all((
+        "if (code === 1) { return TG('连成三子'); }" in ttt_why,
+        "if (code === 2) { return TG('挡住你的三'); }" in ttt_why,
+        "if (code === 3) { return TG('占中心'); }" in ttt_why,
+        "return TG('这是当前评估给出的选择');" in ttt_why and "TG('布局')" not in ttt_why,
+        "const d: boolean = this.whyTicTacToe(4) === TG('这是当前评估给出的选择');" in ttt,
+        "' neutral=' + String(d)" in ttt,
+        'const block: boolean = this.blocksLine(move);' in ttt_turn,
+        'const wins: boolean = winnerOf(next) === AI;' in ttt_turn,
+        'whyCode = wins ? 1 : (block ? 2 : (move === 4 ? 3 : 4));' in ttt_turn,
+        "this.status = TG('AI：') + this.whyTicTacToe(whyCode) + ' · ' + TG('轮到你，点一格落 ✕');" in ttt_turn,
+        'return bestMove(this.cells, this.diffTotal);' in ttt and 'return this.greedyMove();' in ttt and 'return this.easyMove();' in ttt,
+        '"布局":' in game_i18n_text and '"这是当前评估给出的选择":' in game_i18n_text,
+        "TG('电脑会贪心，但也会看漏，试试能不能赢')" in ttt,
+        "TG('电脑这一档多为随机落子，但仍会抓成三、堵你的三')" in ttt,
+        '电脑这一档是乱走的，赢它不难' not in ttt,
+        ttt_complete(ttt_normal_msg) and ttt_complete(ttt_easy_msg),
+    ))))
 
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
@@ -653,7 +683,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC675_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC676_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

@@ -643,20 +643,20 @@ export struct GTicTacToe {
   }
 
   /** 按难度选策略 */
-  /** 一步的「为什么」：连成三子 / 挡住你的三 / 占中心 / 布局（纯函数） */
+  /** RC676：真实成三/挡对手成三/占3×3中心才下事实判断；其余启发或随机选择统一中性，不固定称“布局”。 */
   private whyTicTacToe(code: number): string {
     if (code === 1) { return TG('连成三子'); }
     if (code === 2) { return TG('挡住你的三'); }
     if (code === 3) { return TG('占中心'); }
-    return TG('布局');
+    return TG('这是当前评估给出的选择');
   }
 
   private runWhyTest(): void {
     const a: boolean = this.whyTicTacToe(1) === TG('连成三子');
     const b: boolean = this.whyTicTacToe(2) === TG('挡住你的三');
     const c: boolean = this.whyTicTacToe(3) === TG('占中心');
-    const d: boolean = this.whyTicTacToe(4) === TG('布局');
-    console.info('TICTACTOEWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL'));
+    const d: boolean = this.whyTicTacToe(4) === TG('这是当前评估给出的选择');
+    console.info('TICTACTOEWHYTEST self=' + ((a && b && c && d) ? 'PASS' : 'FAIL') + ' ' + 'win=' + String(a) + ' block=' + String(b) + ' center=' + String(c) + ' neutral=' + String(d));
   }
 
   /** 落子能挡对手的成三吗 */
@@ -1014,7 +1014,7 @@ export struct GTicTacToe {
 
       Text(this.aiLevel() >= 2 ? TG('电脑走的是最优解，最好的结果是平局')
         : (this.aiLevel() === 1 ? TG('电脑会贪心，但也会看漏，试试能不能赢')
-          : TG('电脑这一档是乱走的，赢它不难')))
+          : TG('电脑这一档多为随机落子，但仍会抓成三、堵你的三')))
         .fontSize(FontSize.xxs)
         .fontColor(this.theme.inkFaint)
         .width('100%')
