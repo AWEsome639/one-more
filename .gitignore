@@ -30,6 +30,13 @@
 !/tools/
 !/tools/**
 
+# RC1701：豆包CLI生成的24套风格原创场景主插画草稿（1024 PNG + SHA清单 + 联系表）
+# 仅放行已逐张目视审核的交付素材；CLI原始日志/会话元数据仍留在out不入库。
+!/assets/
+!/assets/doubao-style-art/
+!/assets/doubao-style-art/*.png
+!/assets/doubao-style-art/manifest.json
+
 # ── 放行：.gitignore 本身 ──
 !/.gitignore
 !/\.github/
