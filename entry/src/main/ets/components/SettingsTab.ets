@@ -1623,7 +1623,9 @@ build() {
         //   套横向 Scroll 后，第三个按钮【滑不出来】（默认/大字模式都实测不动），
         //   只露出「Com…」⇒ 玩家【点不到】。
         //   ⇒ 改为 Flex 自动换行：宽度不够就换到第二行，★ 三个按钮永远可见、可点。
-        Flex({ wrap: FlexWrap.Wrap }) {
+        // RC693用户实拍反馈：三张模式卡曾边缘粘连；Flex子项margin未产生可点击外框间隙。
+        // 改用结构化Column行距12vp，三张卡始终清楚分隔、完整可见；内容/点击逻辑不变。
+        Column({ space: Space.snug }) {
           ForEach(UiModeMgr.all(), (m: string) => {
             Column({ space: 2 }) {
               // ★★★ 2026-10-19 奥森报的 bug：「切换到别的模式后，默认模式下面的文字还是"当前模式"」
@@ -1650,7 +1652,6 @@ build() {
                 .textOverflow({ overflow: TextOverflow.Ellipsis })
             }
             .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
-            .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(Space.sm), bottom: Space.xs })   // ★ Flex wrap 靠 margin 拉开间距
             .backgroundColor(this.uiMode === m ? this.accentColor() : Skin.altBg(this.theme().surfaceAlt))
             .border({ width: 1, color: this.uiMode === m ? this.accentColor() : Skin.lineColor(this.theme().line) })
             .borderRadius(Radius.md)
@@ -1673,6 +1674,7 @@ build() {
             })
           }, (m: string) => m)
         }
+        .alignItems(HorizontalAlign.Start)
         .width('100%')
       }
       .width('100%')

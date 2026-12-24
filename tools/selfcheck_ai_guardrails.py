@@ -826,6 +826,17 @@ def main():
         'TG(\'好奇探索者\')' in settings_src and 'TG(\'持之以恒\')' in settings_src and 'private periodicRewardName(reward: string): string {' in settings_src,
     ))))
 
+    checks.append(('RC693 layout mode card separation (user visual feedback): uiModePicker three mode cards use structural Column Space.snug(12vp) vertical gaps, not an ineffective Flex/item margin; left-aligned & full width; all three always visible/clickable; borders/radius/padding/selection untouched contract', all((
+        "Column({ space: Space.snug }) {\n          ForEach(UiModeMgr.all(), (m: string) => {" in settings_src,
+        'RC693用户实拍反馈：三张模式卡曾边缘粘连' in settings_src and '改用结构化Column行距12vp' in settings_src,
+        '.alignItems(HorizontalAlign.Start)\n        .width(\'100%\')\n      }\n      .width(\'100%\')\n      .padding(Space.md)' in settings_src,
+        'Flex({ wrap: FlexWrap.Wrap }) {\n          ForEach(UiModeMgr.all()' not in settings_src,
+        'bottom: Space.snug })' not in settings_src and 'bottom: Space.xs })   // ★ Flex wrap' not in settings_src,
+        '.borderRadius(Radius.md)' in settings_src and '.border({ width: 1, color: this.uiMode === m ? this.accentColor() : Skin.lineColor(this.theme().line) })' in settings_src,
+        '.padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })' in settings_src,
+        "UiModeMgr.save(m);" in settings_src and 'this.uiMode = m;' in settings_src,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -855,7 +866,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC692_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC693_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
