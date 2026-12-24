@@ -1021,6 +1021,48 @@ def main():
         os.path.exists(os.path.join(ROOT, 'tools', 'gen_reward_collectible_thumbs.py')) and len(reward_art_ids) == 7,
     ))))
 
+    # RC702: eight reviewed category key-art originals become lightweight display-only badges on the real home CategoryBar.
+    category_art_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'CategoryArt.ets'), encoding='utf-8').read()
+    common_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'Common.ets'), encoding='utf-8').read()
+    category_art_ids = [
+        ('ALL', 'card', 41041, 'ec0e9d54b9a6938bdee6b45e167fc08933033d1b2218cec11b125bb968761400'),
+        ('CLASSIC', 'classic', 39360, 'a547c6cabefe4781307ea3a9c5d8976e86fb5dd68f5967069facad6c78e6a56d'),
+        ('BOARD', 'board', 40794, 'fd445da18cfca7df4f5f4342efbc906107d95006cd4095bd93445fb63d16e8ab'),
+        ('LOGIC', 'logic', 43465, '2c7dd949828d5a31b88440b20422ad7767a8170977c88284556841cc6ae49548'),
+        ('MATH', 'math', 44913, '21cffe5123c50980ce98cf1b47ecc3123fafad9462d7796ae30a9fa66ec1d929'),
+        ('MEMORY', 'memory', 40576, 'e9a7feeaf77d65fd368342a5f6b1005ce95a768d1e0c7f778ec3e8e1007e3094'),
+        ('WORD', 'word', 41991, '8db67e1a8b7ecc80bf5ea520815e5c00e130cec152e2fbe1486bcf9469a08666'),
+        ('SPATIAL', 'spatial', 45582, 'e9e35e68b546360cd840bdb2d52816dca224d5507d3cc7a731f896f032a37dd1'),
+    ]
+    category_art_ok = True
+    category_art_total = 0
+    for cat_name, suffix, expected_size, expected_sha in category_art_ids:
+        cpth = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', 'category_art_' + suffix + '.png')
+        try:
+            cb = io.open(cpth, 'rb').read()
+            category_art_total += len(cb)
+            if cb[:8].hex() != '89504e470d0a1a0a' or int.from_bytes(cb[16:20], 'big') != 128 or int.from_bytes(cb[20:24], 'big') != 128 or cb[24] != 8 or cb[25] != 6 or len(cb) != expected_size or hashlib.sha256(cb).hexdigest() != expected_sha:
+                category_art_ok = False
+        except Exception:
+            category_art_ok = False
+    cb_start = common_src.find('catBadge(c: GameCategory)')
+    cb_end = common_src.find('fadeHint()', cb_start)
+    badge_src = common_src[cb_start:cb_end] if cb_start >= 0 and cb_end > cb_start else ''
+    catbar_start = common_src.find('export struct CategoryBar')
+    catbar_end = common_src.find('/** ─────────────', catbar_start + 1)
+    catbar_src = common_src[catbar_start:catbar_end] if catbar_start >= 0 and catbar_end > catbar_start else common_src[catbar_start:]
+    checks.append(('RC702 eight reviewed Doubao category key-art originals as lightweight illustrated home filter badges: deterministic128x128 RGBA thumbs total337722B with exact SHA/size / CategoryArt.of maps ALL to star-moon card cover, seven existing GameCategory values direct, unknown fallback classic / CategoryBar catBadge Image36vp Cover Radius.sm margin6 replaces old cat_* monochrome16vp icons / pill padding/minWidth and fade height fit new art without changing labels Digits counts onPick filters accessibility or enum / display-only', all((
+        category_art_ok and category_art_total == 337722,
+        "import { GameCategory } from './GameRegistry';" in category_art_src and 'export class CategoryArt {' in category_art_src and 'static of(category: GameCategory): Resource {' in category_art_src and category_art_src.count('app.media.category_art_') == 9,
+        all(("if (category === GameCategory." + cat + ") { return $r('app.media.category_art_" + suffix + "'); }") in category_art_src for cat, suffix, _, _ in category_art_ids),
+        "return $r('app.media.category_art_classic');" in category_art_src[category_art_src.index('if (category === GameCategory.ALL)'):],
+        "import { CategoryArt } from '../core/CategoryArt';" in common_src and 'Image(CategoryArt.of(c))' in badge_src and '.width(36).height(36)' in badge_src and '.objectFit(ImageFit.Cover)' in badge_src and '.borderRadius(Radius.sm)' in badge_src and '.margin({ left: 6 })' in badge_src and '.hitTestBehavior(HitTestMode.None)' in badge_src,
+        'app.media.cat_classic' not in badge_src and 'app.media.cat_all' not in badge_src,
+        '.padding({ left: 50, right: Space.md, top: 6, bottom: 6 })' in catbar_src and '.constraintSize({ minWidth: 136 })' in catbar_src and '.height(48)' in catbar_src[catbar_src.index('fadeHint()'):],
+        'this.onPick(it.cat)' in catbar_src and 'Digits(String(it.count), this.langCode)' in catbar_src and '.overlay(this.catBadge(it.cat), { align: Alignment.Start })' in catbar_src and '.accessibilityText(this.catLabel(it.cat)' in catbar_src,
+        os.path.exists(os.path.join(ROOT, 'tools', 'gen_category_art_thumbs.py')) and len(category_art_ids) == 8,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -1050,7 +1092,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC701_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC702_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

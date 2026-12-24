@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { Digits, I18n } from '../core/I18n';   // ★ 2026-10-16 数字本地化
 import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Overlay, Accent, Cell } from '../core/Design';
 import { GameMeta, GameCategory, CatCount, colorOf, enterDelay, catLabelEn, ACCENT_TAG, ACCENT_DEEP_TAG, displayName, displayTagline } from '../core/GameRegistry';
+import { CategoryArt } from '../core/CategoryArt';
 import { L, TN } from '../core/I18n';
 import { ProgressStore } from '../core/ProgressStore';   // ★ 2026-11-08：卡片自己取连胜/今日（净解析走 CardBadgeCache）
 
@@ -1907,18 +1908,6 @@ export struct CategoryBar {
    * 分类名（★ 2026-10-13 模拟器抓到：原来 zh-Hant 直接返回 `it.cat`（简体枚举值）
    * ⇒ 首页筛选条在繁體下显示「经典 45 / 逻辑 44」。改成走 L()：简体原文、繁体转换、其它语言英文）
    */
-  /** 分类图标（豆包 CLI 生成，深蓝灰底 + 白色线性，见 assets/gen-icons） */
-  private catIcon(c: GameCategory): Resource {
-    if (c === GameCategory.CLASSIC) { return $r('app.media.cat_classic'); }
-    if (c === GameCategory.BOARD) { return $r('app.media.cat_board'); }
-    if (c === GameCategory.LOGIC) { return $r('app.media.cat_logic'); }
-    if (c === GameCategory.MATH) { return $r('app.media.cat_math'); }
-    if (c === GameCategory.MEMORY) { return $r('app.media.cat_memory'); }
-    if (c === GameCategory.WORD) { return $r('app.media.cat_word'); }
-    if (c === GameCategory.SPATIAL) { return $r('app.media.cat_spatial'); }
-    return $r('app.media.cat_all');
-  }
-
   private catLabel(c: GameCategory): string {
     const observed: string = this.langCode;
     return L(c, catLabelEn(c));
@@ -1945,11 +1934,13 @@ export struct CategoryBar {
   /** 分类胶囊左侧的小图标（@Builder：overlay 只接受 CustomBuilder） */
   @Builder
   catBadge(c: GameCategory) {
-    Image(this.catIcon(c))
-      .width(16).height(16)
-      .borderRadius(8)
+    // RC702：八张原创分类插画派生128px徽图替换旧单色小图标；纯展示，不改枚举/计数/点击。
+    Image(CategoryArt.of(c))
+      .width(36).height(36)
+      .borderRadius(Radius.sm)
       .objectFit(ImageFit.Cover)
-      .margin({ left: 8 })
+      .margin({ left: 6 })
+      .border({ width: 1, color: this.selected === c ? '#33FFFFFF' : this.theme.line })
       .hitTestBehavior(HitTestMode.None)
   }
 
@@ -1958,7 +1949,7 @@ export struct CategoryBar {
   fadeHint() {
     Column()
       .width(12)
-      .height(28)                  // ★ 与分类胶囊同高（真机 bounds 82px ≈ 27vp），不是 '100%'
+      .height(48)                  // RC702：与含36vp原创插画徽图的分类胶囊同高，保持右端渐隐提示
       .linearGradient({
         angle: 90,
         colors: [[this.fadeColor(), 0.0], [this.theme.bg, 1.0]]
@@ -1978,10 +1969,11 @@ export struct CategoryBar {
             .fontSize(FontSize.sm)
             .fontWeight(this.selected === it.cat ? FontWeight.Bold : FontWeight.Normal)
             .fontColor(this.selected === it.cat ? Accent.inkOn(this.accentColor()) : this.theme.inkSoft)
-            .padding({ left: 30, right: Space.md, top: Space.xs, bottom: Space.xs })
+            // RC702：为左侧36vp原创插画徽图留空间，垂直padding使胶囊48vp；分类枚举/文案/回调不变。
+            .padding({ left: 50, right: Space.md, top: 6, bottom: 6 })
             // ★ 2026-10-13 奥森：「间隔宽度应该比较统一」
             //   原来宽度随内容走（「经典 46」比「逻辑 44」宽）⇒ 看着不齐
-            .constraintSize({ minWidth: 112 })
+            .constraintSize({ minWidth: 136 })
             .textAlign(TextAlign.Center)
             // ★ P1 残留（2026-10-13 奥森指出「按键连在一起」）：
             //   原来未选中用 `surface`（= 白），而页面底也是白 ⇒ **边界看不见** ⇒ 看着像连成一片。
@@ -2027,4 +2019,3 @@ export struct CategoryBar {
     .margin({ top: Space.lg, bottom: Space.xs })   // ★ 奥森要求「隔开一定距离」⇒ 10vp → 20vp
   }
 }
-
