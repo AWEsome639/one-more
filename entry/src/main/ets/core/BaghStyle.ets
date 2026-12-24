@@ -43,7 +43,7 @@ const STD: Record<string, string> = {
   'btn_restart': '重开',
 };
 
-// 成年版·雌小鬼·杂鱼挑逗（PG-13，仅俏皮嘴硬；角色为成年虚构人格；不涉露骨、不辱真人、不碰真实机构）
+// 雌小鬼·杂鱼挑逗（PG-13，仅俏皮嘴硬；角色为虚构人格；展示名不标年龄，不涉露骨、不辱真人、不碰真实机构）
 const BRAT: Record<string, string> = {
   'title': '杂鱼♡虎羊棋',
   'tagline': '四只大猫也想抓本小姐的羊群？哼，杂鱼♡',
@@ -544,7 +544,7 @@ export class BaghStyle {
   }
 
   static packName(pack: string): string {
-    if (pack === 'brat') { return TG('雌小鬼·杂鱼挑逗（成年版）'); }
+    if (pack === 'brat') { return TG('雌小鬼·杂鱼挑逗'); }
     if (pack === 'nonsense') { return TG('废话文学'); }
     if (pack === 'chibi') { return TG('Q版软萌治愈'); }
     if (pack === 'chuuni') { return TG('中二·羁绊解放'); }
@@ -571,7 +571,7 @@ export class BaghStyle {
   }
 
   static packDesc(pack: string): string {
-    if (pack === 'brat') { return TG('成年角色｜俏皮嘴硬的轻度挑逗，仅 PG-13 的轻松斗嘴'); }
+    if (pack === 'brat') { return TG('俏皮嘴硬的轻度挑逗，仅 PG-13 的轻松斗嘴'); }
     if (pack === 'nonsense') { return TG('一本正经地绕圈子，听君一席话，如听一席话'); }
     if (pack === 'chibi') { return TG('全年龄｜小老虎和小羊的温柔陪伴，软乎乎地慢慢下棋'); }
     if (pack === 'chuuni') { return TG('以宿命与羁绊之名，解放被封印的力量！（纯中二演出）'); }

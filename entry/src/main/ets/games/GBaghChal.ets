@@ -14,7 +14,7 @@ import { Haptics } from '../core/Haptics';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
-import { GameStyle } from '../core/GameStyle';
+import { GameStyle, StyleSceneArt } from '../core/GameStyle';
 import { BaghStyle } from '../core/BaghStyle';
 
 const BC_N: number = 25;
@@ -924,6 +924,13 @@ export struct GBaghChal {
             }
             .width('100%').alignItems(VerticalAlign.Center)
             Text(BaghStyle.pickerDesc()).fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(4).width('100%')
+            // RC694：风格选择器身份预览——展示当前风格的豆包原创1024场景主插画，保留下方原徽章/文案列表。
+            Image(StyleSceneArt.of(this.pack()))
+              .width('100%').aspectRatio(1).constraintSize({ maxWidth: 260, maxHeight: 260 })
+              .objectFit(ImageFit.Contain).borderRadius(14)
+              .backgroundColor(this.skSurface())
+              .border({ width: 1, color: Skin.def().line })
+              .accessibilityText(BaghStyle.packName(this.pack()))
             Scroll() {
               Column({ space: 6 }) {
                 ForEach(BaghStyle.IDS, (pid: string) => {
@@ -945,7 +952,7 @@ export struct GBaghChal {
               .width('100%')
             }
             .width('100%')
-            .constraintSize({ maxHeight: 390 })
+            .constraintSize({ maxHeight: 260 })
             .scrollBar(BarState.Off)
             .edgeEffect(EdgeEffect.Spring)
           }

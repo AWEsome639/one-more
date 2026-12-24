@@ -273,7 +273,7 @@ export class WhacStyle {
 
   /** 打地鼠专属的风格包说明（不含虎羊棋/棋局措辞）；standard 用通用的默认包说明。 */
   static packDesc(pack: string): string {
-    if (pack === "brat") { return TG("成年角色｜打地鼠也要嘴硬逞强，轻度挑逗、仅 PG-13 的俏皮斗嘴"); }
+    if (pack === "brat") { return TG("打地鼠也要嘴硬逞强，轻度挑逗、仅 PG-13 的俏皮斗嘴"); }
     if (pack === "nonsense") { return TG("一本正经地绕圈子数地鼠，听君一席话，如听一席话"); }
     if (pack === "chibi") { return TG("全年龄｜软乎乎的小地鼠和温柔鼓励，敲敲打打也被治愈"); }
     if (pack === "bulletin") { return TG("滚木政府·红头通报：一本正经播报打地鼠工作情况，冒个头也要写进通报"); }

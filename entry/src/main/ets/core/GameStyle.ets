@@ -48,7 +48,7 @@
  *   · RC587 在同一宿主 GBeatTrack 扩既有全局原创全年龄虚构工业卡通风 steel（实干工业·滚木钢铁厂，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense/brat/bulletin/pixel/steel十三选一）：新题「滚木钢铁厂·四拍开工」深钢蓝/旧工单米色/警示橙与四色火花、r2铆钉键与r6炉膛屏、tracking1.2、Normal使r2圆角生效；全18语自带，虚构厂不对应真实企业机构认证安全标准，虚拟产量螺丝仅游戏内比喻；复用原创sbagh_steel.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
  *   · RC586 在同一宿主 GBeatTrack 扩既有全局原创全年龄 pixel（霓虹像素街机，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense/brat/bulletin/pixel十二选一）：新题「像素街机·四键通关」夜街机靛/薰衣草纸、电光紫与荧绿高光、方正r0胶囊/按钮与r2屏边2.0、tracking1.0、四色像素光点；全18语自带；虚拟游戏币仅游戏内三次机会，无真钱购买/抽奖/赌博/兑换/第三方IP品牌角色；复用原创sbagh_pixel.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
  *   · RC585 在同一宿主 GBeatTrack 扩既有全局原创虚构戏仿 bulletin（共享名「滚木政府·红头通报」，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense/brat/bulletin十一选一）：新题「整活通报·四拍到齐」旧稿纸米黄/朱红抬头、四色档案印泥、r4纸片与r8板、正体tracking1.0；全18语自带每语明确纯属戏仿/虚构声明，不冒充真实机关公文；复用原创sbagh_bulletin.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
- *   · RC584 在同一宿主 GBeatTrack 扩既有全局原创PG-13成年轻松斗嘴风 brat（共享名「雌小鬼·杂鱼挑逗（成年版）」，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense/brat十选一）：节奏技能傲娇嘴硬新题「雌小鬼·杂鱼节拍」黑樱桃苏打夜/草莓牛奶纸与四色霓虹糖果轨，r14弹润、斜体标签、规范规则与日志；无性化下流或真人辱骂；全18语自带、复用原创sbagh_brat.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
+ *   · RC584 在同一宿主 GBeatTrack 扩既有全局原创PG-13成年轻松斗嘴风 brat（共享名「雌小鬼·杂鱼挑逗」；RC695去除展示名/说明的年龄标注；standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense/brat十选一）：节奏技能傲娇嘴硬新题「雌小鬼·杂鱼节拍」黑樱桃苏打夜/草莓牛奶纸与四色霓虹糖果轨，r14弹润、斜体标签、规范规则与日志；无性化下流或真人辱骂；全18语自带、复用原创sbagh_brat.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
  *   · RC580 在同一宿主 GBeatTrack 扩既有全局原创全龄无厘头风格 nonsense（共享名「废话文学」，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid/nonsense九选一）：轻松自嘲同义反复新题「废话文学·四拍如约而至」靛蓝稿纸与低饱和粉彩四轨；规则正文保持规范清晰；全18语自带、复用原创sbagh_nonsense.png；纯展示不改谱面/判定/计分/生命/BEAT日志。
  *   · RC579 在同一宿主 GBeatTrack 扩既有全局原创全龄风格 maid（共享名「猫娘女仆·茶歇对弈」，standard/tide/diner/chuuni/cyber/jungle/jianghu/maid八选一）：节奏专属新题「猫娘女仆·四拍茶铃」粉奶霜莓果可可午茶会，四色糖露落向香草奶油判线，轻敲草莓/抹茶/弹珠汽水/薰衣草奶铃杯接甜拍，三枚猫爪糖守场；全18语自带、复用原创sbagh_maid.png；纯展示层不改谱面/判定/计分/生命/BEAT日志。
  *   · RC577 在同一宿主 GBeatTrack 扩展既有全局原创古风风格 jianghu（共享名「古风江湖」，standard/tide/diner/chuuni/cyber/jungle/jianghu七选一）：节奏专属新题「古风江湖·四音落墨」松烟琴亭中四色灵墨沿玉弦落向描金判音线，轻叩朱砂/青玉/石青/紫藤四枚玉磬接音，三盏心灯守夜；全18语自带、复用原创sbagh_jianghu.png；仍纯展示层，不改谱面、判定、计分、生命、BEAT日志。
@@ -109,5 +109,38 @@ export class GameStyle {
     AppStorage.setOrCreate(GameStyle.key(gameId), v);
     ProgressStore.saveStyle(gameId, v);
     console.info('STYLEPACK game=' + gameId + ' pack=' + v);
+  }
+}
+
+/**
+ * RC694：豆包CLI生成的24套原创风格场景主插画（assets/doubao-style-art，1024×1024原图）。
+ * 仅展示层资源映射：未知/未上线ID回落standard场景，不参与规则、AI、计分、日志或风格持久化。
+ */
+export class StyleSceneArt {
+  static of(pid: string): Resource {
+    if (pid === 'brat') { return $r('app.media.style_scene_brat'); }
+    if (pid === 'nonsense') { return $r('app.media.style_scene_nonsense'); }
+    if (pid === 'chibi') { return $r('app.media.style_scene_chibi'); }
+    if (pid === 'chuuni') { return $r('app.media.style_scene_chuuni'); }
+    if (pid === 'jianghu') { return $r('app.media.style_scene_jianghu'); }
+    if (pid === 'cyber') { return $r('app.media.style_scene_cyber'); }
+    if (pid === 'maid') { return $r('app.media.style_scene_maid'); }
+    if (pid === 'buzz') { return $r('app.media.style_scene_buzz'); }
+    if (pid === 'bulletin') { return $r('app.media.style_scene_bulletin'); }
+    if (pid === 'jungle') { return $r('app.media.style_scene_jungle'); }
+    if (pid === 'origami') { return $r('app.media.style_scene_origami'); }
+    if (pid === 'tide') { return $r('app.media.style_scene_tide'); }
+    if (pid === 'diner') { return $r('app.media.style_scene_diner'); }
+    if (pid === 'steel') { return $r('app.media.style_scene_steel'); }
+    if (pid === 'anime') { return $r('app.media.style_scene_anime'); }
+    if (pid === 'pixel') { return $r('app.media.style_scene_pixel'); }
+    if (pid === 'abyss') { return $r('app.media.style_scene_abyss'); }
+    if (pid === 'detective') { return $r('app.media.style_scene_detective'); }
+    if (pid === 'bauhaus') { return $r('app.media.style_scene_bauhaus'); }
+    if (pid === 'fairytale') { return $r('app.media.style_scene_fairytale'); }
+    if (pid === 'starship') { return $r('app.media.style_scene_starship'); }
+    if (pid === 'inkwash') { return $r('app.media.style_scene_inkwash'); }
+    if (pid === 'steampunk') { return $r('app.media.style_scene_steampunk'); }
+    return $r('app.media.style_scene_standard');
   }
 }

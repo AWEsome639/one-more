@@ -46,8 +46,10 @@ Usage: python -X utf8 tools/selfcheck_ai_guardrails.py
 Exit 0 only if positive counts and both fail-closed mutations behave as expected.
 """
 import contextlib
+import hashlib
 import importlib.util
 import io
+import json
 import os
 import shutil
 import sys
@@ -837,6 +839,89 @@ def main():
         "UiModeMgr.save(m);" in settings_src and 'this.uiMode = m;' in settings_src,
     ))))
 
+    style_ids = ['standard', 'brat', 'nonsense', 'chibi', 'chuuni', 'jianghu', 'cyber', 'maid', 'buzz', 'bulletin', 'jungle', 'origami', 'tide', 'diner', 'steel', 'anime', 'pixel', 'abyss', 'detective', 'bauhaus', 'fairytale', 'starship', 'inkwash', 'steampunk']
+    gs_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameStyle.ets'), encoding='utf-8').read()
+    bagh_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games', 'GBaghChal.ets'), encoding='utf-8').read()
+    material_ok = True
+    for sid in style_ids:
+        mp = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', 'style_scene_' + sid + '.png')
+        ap = os.path.join(ROOT, 'assets', 'doubao-style-art', sid + '_scene_1024.png')
+        try:
+            mb = io.open(mp, 'rb').read()
+            if mb[:8].hex() != '89504e470d0a1a0a' or int.from_bytes(mb[16:20], 'big') != 1024 or int.from_bytes(mb[20:24], 'big') != 1024:
+                material_ok = False
+            if hashlib.sha256(mb).hexdigest() != hashlib.sha256(io.open(ap, 'rb').read()).hexdigest():
+                material_ok = False
+        except Exception:
+            material_ok = False
+    checks.append(('RC694 Doubao original style scene art integrated into BaghChal picker preview: all24 PNG resources exist1024x1024 sha-equal approved originals / StyleSceneArt.of explicit24 mappings + standard fallback / BaghChal imports uses current pack Image Contain max260 rounded14 border a11y between picker desc and badges list / old badges and chooseStyle preserved / display-only no gameplay contract', all((
+        material_ok,
+        'export class StyleSceneArt {' in gs_src and 'static of(pid: string): Resource {' in gs_src and gs_src.count("app.media.style_scene_") == 24,
+        all(("app.media.style_scene_" + sid) in gs_src for sid in style_ids) and "return $r('app.media.style_scene_standard');" in gs_src,
+        "import { GameStyle, StyleSceneArt } from '../core/GameStyle';" in bagh_src,
+        'Image(StyleSceneArt.of(this.pack()))' in bagh_src and '.aspectRatio(1).constraintSize({ maxWidth: 260, maxHeight: 260 })' in bagh_src,
+        '.objectFit(ImageFit.Contain).borderRadius(14)' in bagh_src and '.accessibilityText(BaghStyle.packName(this.pack()))' in bagh_src,
+        bagh_src.index('Text(BaghStyle.pickerDesc())') < bagh_src.index('Image(StyleSceneArt.of(this.pack()))') < bagh_src.index('ForEach(BaghStyle.IDS, (pid: string) => {', bagh_src.index('Text(BaghStyle.pickerDesc())') + 80),
+        '.constraintSize({ maxHeight: 260 })' in bagh_src and 'Image(this.badgeOf(pid)).width(32).height(32)' in bagh_src and "GameStyle.set('bagh_chal', pid);" in bagh_src,
+    ))))
+
+    # RC695 (user wording feedback): visible style chrome must not carry unnecessary age-category labels.
+    # Only display strings change: shared packName plus host-specific descriptions; gameplay/log/AI untouched.
+    baghstyle_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'BaghStyle.ets'), encoding='utf-8').read()
+    whac_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'WhacStyle.ets'), encoding='utf-8').read()
+    mem_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'MemoryStyle.ets'), encoding='utf-8').read()
+    eta_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'BeatTrackStyle.ets'), encoding='utf-8').read()
+    i18n_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
+    i18n_lines = i18n_src.splitlines()
+    old_name = '雌小鬼·杂鱼挑逗（成年版）'
+    new_name = '雌小鬼·杂鱼挑逗'
+    new_common = '俏皮嘴硬的轻度挑逗，仅 PG-13 的轻松斗嘴'
+    new_whac = '打地鼠也要嘴硬逞强，轻度挑逗、仅 PG-13 的俏皮斗嘴'
+    new_memory = '翻开两张牌也要嘴硬挑逗，轻度俏皮斗嘴，仅PG-13；记性差会被叫杂鱼哦'
+    old_prefixes = ['成年角色｜俏皮', '成年角色｜打地鼠', '成年角色｜翻开', '原创PG-13轻松斗嘴节奏手记：一位成年、']
+    long_rows = [ln for ln in i18n_lines if ln.strip().startswith('"原创PG-13轻松斗嘴节奏手记：一位虚构、')]
+    long_key = ''
+    if len(long_rows) == 1:
+        probe = long_rows[0].strip()
+        split_at = probe.index('": {')
+        long_key = json.loads(probe[:split_at + 1])
+    def _i18n_row(key):
+        token = '  ' + json.dumps(key, ensure_ascii=False) + ': '
+        row_line = next((ln for ln in i18n_lines if ln.startswith(token)), None)
+        if row_line is None:
+            return None
+        try:
+            return json.loads(row_line[len(token):].rstrip().rstrip(','))
+        except Exception:
+            return None
+    loc18 = {'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'zh-Hant'}
+    forbidden_age_words = [
+        '成年', '成人', '大人', '성인', 'adult', 'grown', 'adulte', 'adulti', 'adulto', 'adulta',
+        'erwachsen', 'взросл', 'بالغ', 'بالغة', 'yetişkin', 'người lớn', 'trưởng thành', 'dewasa',
+        'वयस्क', 'volwassen', 'dorosł', 'dorosła', 'dorośli', 'dla dorosłych',
+    ]
+    target_rows = [new_name, new_common, new_whac, new_memory, long_key]
+    rows_ok = bool(long_key) and len(set(target_rows)) == 5
+    for key in target_rows:
+        row = _i18n_row(key)
+        if not isinstance(row, dict) or set(row.keys()) != loc18 or any(not isinstance(v, str) or not v.strip() for v in row.values()):
+            rows_ok = False
+            continue
+        joined = ' '.join(row.values()).casefold()
+        if any(word.casefold() in joined for word in forbidden_age_words):
+            rows_ok = False
+    name_row = _i18n_row(new_name) or {}
+    checks.append(('RC695 user wording feedback: visible brat style name/descriptions omit unnecessary age labels in all18 locales; shared packName trimmed and Bagh/Whac/Memory/BeatTrack descriptions match explicit DICT rows; PG-13 playful banter and rhythm/flavor copy retained; display only', all((
+        "return TG('" + new_name + "');" in baghstyle_src and old_name not in baghstyle_src,
+        "return TG('" + new_common + "');" in baghstyle_src and '成年角色｜' not in baghstyle_src,
+        ('TG("' + new_whac + '")') in whac_src and '成年角色｜' not in whac_src,
+        ('TG("' + new_memory + '")') in mem_src and '成年角色｜' not in mem_src,
+        ("原创PG-13轻松斗嘴节奏手记：一位虚构、" in eta_src) and ('一位成年、' not in eta_src) and ("if (pack === 'brat') { return TG(BRAT['desc']); }" in eta_src),
+        not _i18n_row(old_name) and not _i18n_row('成年角色｜俏皮嘴硬的轻度挑逗，仅 PG-13 的轻松斗嘴') and all(not any(ln.strip().startswith('"' + pref) for ln in i18n_lines) for pref in old_prefixes),
+        rows_ok and name_row.get('en') == 'Brat · Tease' and name_row.get('zh-Hant') == '雌小鬼·雜魚挑逗',
+        'TG(BRAT[\'desc\'])' in eta_src and 'TG("' + new_whac + '")' in whac_src and 'TG("' + new_memory + '")' in mem_src,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -866,7 +951,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC693_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC695_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

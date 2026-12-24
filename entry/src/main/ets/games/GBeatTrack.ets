@@ -5,7 +5,7 @@
  * RC587: GBeatTrack新增第十二非标包 steel（原创全年龄虚构卡通车间）「滚木钢铁厂·四拍开工」；十三选一；全18语自带、产量/螺丝仅游戏内虚拟比喻；纯展示不改玩法与日志。
  * RC586: GBeatTrack新增第十一非标包 pixel（原创全年龄霓虹像素街机）「像素街机·四键通关」；十二选一；虚拟游戏币仅游戏内机会；纯展示不改玩法与日志。
  * RC585: GBeatTrack新增第十非标包 bulletin（纯虚构整活通报）「整活通报·四拍到齐」；十一选一；每语明确戏仿纯虚构，仅展示不改玩法与日志。
- * RC584: GBeatTrack新增第九非标包 brat（成年版轻松斗嘴）「雌小鬼·杂鱼节拍」；十选一；纯展示不改玩法，干净规则与日志。
+ * RC584: GBeatTrack新增第九非标包 brat（PG-13轻松斗嘴）「雌小鬼·杂鱼节拍」；十选一；纯展示不改玩法，干净规则与日志。RC695同步去展示文案年龄标注。
  * RC580: GBeatTrack新增第八非标包 nonsense「废话文学·四拍如约而至」；standard+tide+diner+chuuni+cyber+jungle+jianghu+maid+nonsense九选一；靛蓝稿纸粉彩四轨纯展示，不改谱面/判定/计分/生命/BEAT日志。
  * RC579: GBeatTrack新增第七非标包 maid「猫娘女仆·四拍茶铃」；standard+tide+diner+chuuni+cyber+jungle+jianghu+maid八选一；粉彩全龄午茶，纯展示不改谱面/判定/计分/生命/BEAT日志。
  * RC577: GBeatTrack新增第六非标包 jianghu「古风江湖·四音落墨」；standard+tide+diner+chuuni+cyber+jungle+jianghu七选一；纯展示不改谱面/判定/计分/生命/BEAT日志。
