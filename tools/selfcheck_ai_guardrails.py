@@ -811,6 +811,21 @@ def main():
         'this.taskFilter = kind;\n            })' in settings_src,
     ))))
 
+    stats_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'StatsTab.ets'), encoding='utf-8').read()
+    stats_ribbon_src = stats_src[stats_src.index('@Builder\n  equippedIdentity() {'):stats_src.index('@Builder\n  achvWall() {')]
+    checks.append(('RC692 cross-page equipped title identity: StatsTab read-only StorageProp periodicEquippedTitle matches wallet key / only two localized reward-name mappings reuse existing18keys / identity ribbon conditionally rendered directly after LevelHeader, absent when empty / accent+primaryInk surface consistent dark/light and accessible / no claim/equip/persist added in StatsTab contract', all((
+        "@StorageProp('periodicEquippedTitle') private equippedTitle: string = '';" in stats_src,
+        "if (this.equippedTitle === 'title:curious') { return TG('好奇探索者'); }" in stats_src,
+        "if (this.equippedTitle === 'title:persistent') { return TG('持之以恒'); }" in stats_src and "return '';" in stats_src[stats_src.index('private equippedTitleName(): string {'):stats_src.index('private equippedTitleName(): string {') + 300],
+        '@Builder\n  equippedIdentity() {' in stats_src and 'Row({ space: Space.xs }) {' in stats_src[stats_src.index('equippedIdentity() {'):stats_src.index('equippedIdentity() {') + 650],
+        "LevelHeader({ theme: this.theme() })\n        if (this.equippedTitle.length > 0) {\n          this.equippedIdentity()\n        }\n        this.achvWall()" in stats_src,
+        '.backgroundColor(Palette.primary).borderRadius(Radius.lg).shadow(Shadow.card)' in stats_src and '.fontColor(Palette.primaryInk)' in stats_src,
+        '.accessibilityGroup(true)' in stats_src[stats_src.index('equippedIdentity() {'):stats_src.index('equippedIdentity() {') + 700] and '.accessibilityText(this.equippedTitleName())' in stats_src,
+        'ProgressStore.' not in stats_ribbon_src and 'PeriodicTasks.' not in stats_ribbon_src and 'this.equippedTitle = ' not in stats_ribbon_src,
+        'this.equippedTitle = ' not in stats_src[stats_src.index('private equippedTitleName(): string {'):stats_src.index('private equippedTitleName(): string {') + 250],
+        'TG(\'好奇探索者\')' in settings_src and 'TG(\'持之以恒\')' in settings_src and 'private periodicRewardName(reward: string): string {' in settings_src,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -840,7 +855,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC691_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC692_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

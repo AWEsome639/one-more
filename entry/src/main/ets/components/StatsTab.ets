@@ -91,6 +91,8 @@ interface WeekStat {
 export struct StatsTab {
   @StorageProp('skin') private skinRev: string = 'classic';
   @StorageProp('lang') langCode: string = 'zh';
+  /** RC692：RC690已拥有的周期称号在统计页身份区同步展示；只读，不在此处领取或切换。 */
+  @StorageProp('periodicEquippedTitle') private equippedTitle: string = '';
 
   /**
    * ★ 2026-11-08 RTL 判据 —— `const observed` 是**渲染依赖声明，别删**。
@@ -101,6 +103,11 @@ export struct StatsTab {
   private rtl(): boolean {
     const observed: string = this.langCode;   // ← 依赖声明，别删
     return I18n.isRTL();
+  }
+  private equippedTitleName(): string {
+    if (this.equippedTitle === 'title:curious') { return TG('好奇探索者'); }
+    if (this.equippedTitle === 'title:persistent') { return TG('持之以恒'); }
+    return '';
   }
   /** ★ 2026-10-13（P5）：主题色观察源 —— 设置页改色，本页立刻跟 */
   @StorageProp('accent') accentId: string = Palette.primary;
@@ -498,6 +505,9 @@ build() {
         // ★ 2026-11-24：这里原来不传 theme ⇒ LevelHeader 用默认 Theme.light()，
         //   深色模式下统计页顶部等级卡仍是白卡（实测 dark_stats.jpeg 整块发白）。
         LevelHeader({ theme: this.theme() })
+        if (this.equippedTitle.length > 0) {
+          this.equippedIdentity()
+        }
         this.achvWall()
         this.badgeWall()
         // ★★★ 2026-11-07（S-09）：这里原来是 `this.heroCard()` —— 与顶部 `LevelHeader()` 是同一张
@@ -1054,6 +1064,22 @@ build() {
       }
     }
     return on.concat(off);
+  }
+
+  /** RC692：仅当前佩戴了周期称号时出现在身份头卡下方，跟随现有主题强调色与深浅色。 */
+  @Builder
+  equippedIdentity() {
+    Row({ space: Space.xs }) {
+      Text('✦').fontSize(FontSize.md).fontColor(Palette.primaryInk)
+        .accessibilityLevel('no')
+      Text(this.equippedTitleName()).fontSize(FontSize.md).fontWeight(FontWeight.Bold)
+        .fontColor(Palette.primaryInk)
+    }
+    .width('100%').padding(Space.sm)
+    .backgroundColor(Palette.primary).borderRadius(Radius.lg).shadow(Shadow.card)
+    .alignItems(VerticalAlign.Center)
+    .accessibilityGroup(true)
+    .accessibilityText(this.equippedTitleName())
   }
 
   @Builder
