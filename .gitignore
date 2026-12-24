@@ -37,6 +37,12 @@
 !/assets/doubao-style-art/*.png
 !/assets/doubao-style-art/manifest.json
 
+# RC1702：豆包CLI第二批原创视觉资产扩展（周期奖励收藏7 / 分类主视觉8 / 皮肤材质6）
+# 只放行逐张目视并校验的21张1024PNG、SHA清单和联系表；原始CLI日志与批处理元数据留out不入库。
+!/assets/doubao-art-expansion/
+!/assets/doubao-art-expansion/*.png
+!/assets/doubao-art-expansion/manifest.json
+
 # ── 放行：.gitignore 本身 ──
 !/.gitignore
 !/\.github/
