@@ -729,7 +729,7 @@ def main():
         all(isinstance(p686_title.get(l), str) and len(p686_title.get(l).strip()) >= 2 for l in p686_locales),
         all(isinstance(p686_note.get(l), str) and len(p686_note.get(l).strip()) >= 12 for l in p686_locales),
         all(('"' + w + '": {') in i18n_src for w in ['周一', '周二', '周三', '周四', '周五', '周六', '周日']),
-        "import { PeriodicTasks } from '../core/PeriodicTasks';" in settings_src,
+        "import { PeriodicTasks, PeriodicTaskStatus } from '../core/PeriodicTasks';" in settings_src,
         'this.periodicWeekPicker()' in settings_src and 'periodicWeekPicker() {' in settings_src,
         settings_src.index('this.uiModePicker()') < settings_src.index('this.periodicWeekPicker()'),
         'PeriodicTasks.requestWeekStart(day, Date.now());' in settings_src,
@@ -738,6 +738,22 @@ def main():
         'PeriodicTasks.pendingWeekStart()' in settings_src and 'PeriodicTasks.weekStart()' in settings_src,
         '.height(44)' in settings_src and '.accessibilityText(' in settings_src,
         "heightAdaptivePolicy: TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST" in settings_src,
+    ))))
+
+    p687_keys = ['周期任务', '今天玩一局', '今天通关一局', '本周体验4款游戏', '本月通关20局', '领取', '已领取']
+    p687_required = ['zh', 'zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']
+    checks.append(('RC687 player-facing XP task cards: seven new strings full18 nonempty JSON-safe / only xp reward tasks listed / live ledger progress and @StorageProp xp total / button calls real idempotent claim only when claimable / three statuses contract', all((
+        all(isinstance(p686_row(k).get(l), str) and len(p686_row(k).get(l).strip()) >= 1 for k in p687_keys for l in p687_required),
+        "import { PeriodicTasks, PeriodicTaskStatus } from '../core/PeriodicTasks';" in settings_src,
+        "@StorageProp('xp') private xpValue: number = 0;" in settings_src,
+        'PeriodicTasks.status(Date.now());' in settings_src and "all[i].reward.startsWith('xp:')" in settings_src,
+        "Text('XP ' + String(this.xpValue))" in settings_src,
+        'this.periodicWeekPicker()' in settings_src and 'this.periodicXpTasks()' in settings_src,
+        'ProgressStore.claimPeriodicXp(task.taskId, Date.now());' in settings_src,
+        ".enabled(task.claimable)" in settings_src and "TG('已领取')" in settings_src and "TG('领取')" in settings_src and "TG('进行中')" in settings_src,
+        "task.taskId + '|' + String(task.claimed) + '|' +" in settings_src and "String(task.completed) + '|' + String(task.value))" in settings_src,
+        '.height(44)' in settings_src and 'private periodicTaskTitle(id: string): string {' in settings_src,
+        all(("if (id === '" + k + "')") in settings_src for k in ['daily_play_1', 'daily_solved_1', 'weekly_distinct_4', 'monthly_solved_20']),
     ))))
 
     # Negative fixtures live only in a temporary directory.
@@ -769,7 +785,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC686_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC687_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

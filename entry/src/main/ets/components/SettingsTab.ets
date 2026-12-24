@@ -44,7 +44,7 @@ import { router } from '@kit.ArkUI';
 import { FontSize, Space, Radius, Palette, Motion, Theme, Shadow, Accent, AccentOption } from '../core/Design';
 import { BUILD_TAG, GAMES } from '../core/GameRegistry';
 import { ProgressStore } from '../core/ProgressStore';
-import { PeriodicTasks } from '../core/PeriodicTasks';
+import { PeriodicTasks, PeriodicTaskStatus } from '../core/PeriodicTasks';
 import { Skin, SkinDef } from '../core/Skin';
 // ★★★ 2026-10-23 路线 E：游玩记录导出
 import { GameLog } from '../core/GameLog';
@@ -191,6 +191,7 @@ export struct SettingsTab {
   @State renderRev: number = 0;
   /** RC686：周首日设置写入账本后刷新选中态；有效值/待生效值都从PeriodicTasks读取。 */
   @State private weekRev: number = 0;
+  @StorageProp('xp') private xpValue: number = 0;
   private weekOpts: number[] = [1, 2, 3, 4, 5, 6, 0];
   // ── 外观 / 偏好（AppStorage 响应式）──
   @StorageProp('themeDark') dark: boolean = false;
@@ -304,6 +305,42 @@ export struct SettingsTab {
     Haptics.tap();
     PeriodicTasks.requestWeekStart(day, Date.now());
     this.weekRev = this.weekRev + 1;
+  }
+
+  /** RC687：首批玩家可见的4条XP型真实任务；徽章/装饰/称号任务尚未有钱包，不在此处展示或消费。 */
+  private periodicXpList(): PeriodicTaskStatus[] {
+    const observed: number = this.weekRev;
+    const all: PeriodicTaskStatus[] = PeriodicTasks.status(Date.now());
+    const out: PeriodicTaskStatus[] = [];
+    if (observed >= 0) {
+      for (let i = 0; i < all.length; i++) {
+        if (all[i].reward.startsWith('xp:')) {
+          out.push(all[i]);
+        }
+      }
+    }
+    return out;
+  }
+
+  private periodicTaskTitle(id: string): string {
+    if (id === 'daily_play_1') { return '今天玩一局'; }
+    if (id === 'daily_solved_1') { return '今天通关一局'; }
+    if (id === 'weekly_distinct_4') { return '本周体验4款游戏'; }
+    if (id === 'monthly_solved_20') { return '本月通关20局'; }
+    return id;
+  }
+
+  private periodicRewardXp(task: PeriodicTaskStatus): string {
+    return task.reward.substring(3);
+  }
+
+  private claimPeriodicXpTask(task: PeriodicTaskStatus): void {
+    if (!task.claimable) {
+      return;
+    }
+    Haptics.tap();
+    ProgressStore.claimPeriodicXp(task.taskId, Date.now());
+    this.weekRev = this.weekRev + 1; // refresh receipt/progress states; xpValue is @StorageProp wallet total
   }
 
   /**
@@ -575,6 +612,7 @@ build() {
         this.skinPicker()
         this.uiModePicker()
         this.periodicWeekPicker()
+        this.periodicXpTasks()
         this.diffSelfCheck()
 
         // ───────── 游戏偏好 ─────────
@@ -1415,6 +1453,48 @@ build() {
         .fontColor(Skin.inkColor(this.theme().ink))
         .width('100%').textAlign(TextAlign.Center)
         .accessibilityText(TG('每周第一天') + ': ' + this.periodicDayStatus())
+    }
+    .width('100%').padding(Space.md)
+    .backgroundColor(Skin.surfaceBg(this.theme().surface)).borderRadius(Radius.md).shadow(Shadow.card)
+  }
+
+  /** RC687 周期任务卡：真实账本实时进度与XP奖励；只有completed且未领才可点，点击调用真实钱包幂等发放。 */
+  @Builder
+  periodicXpTasks() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.sm }) {
+        Image($r('app.media.ui_trophy')).width(26).height(26).objectFit(ImageFit.Contain)
+          .accessibilityLevel('no')
+        Text(TG('周期任务')).fontSize(FontSize.md).fontWeight(FontWeight.Bold)
+          .fontColor(Skin.inkColor(this.theme().ink)).layoutWeight(1)
+        Text('XP ' + String(this.xpValue)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
+          .fontColor(this.accentColor())
+      }
+      .width('100%').alignItems(VerticalAlign.Center)
+
+      ForEach(this.periodicXpList(), (task: PeriodicTaskStatus) => {
+        Row({ space: Space.sm }) {
+          Column({ space: 2 }) {
+            Text(TG(this.periodicTaskTitle(task.taskId))).fontSize(FontSize.sm).fontWeight(FontWeight.Medium)
+              .fontColor(Skin.inkColor(this.theme().ink))
+            Text(String(Math.min(task.value, task.target)) + '/' + String(task.target) + ' · +' +
+              this.periodicRewardXp(task) + ' XP').fontSize(FontSize.xs)
+              .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+          }
+          .alignItems(HorizontalAlign.Start).layoutWeight(1)
+          Button(task.claimed ? TG('已领取') : (task.completed ? TG('领取') : TG('进行中')))
+            .fontSize(FontSize.xs)
+            .height(44)
+            .enabled(task.claimable)
+            .fontColor(task.claimable ? Palette.primaryInk : this.theme().inkSoft)
+            .backgroundColor(task.claimable ? this.accentColor() : this.theme().surfaceAlt)
+            .borderRadius(Radius.md)
+            .focusable(Tv.on())
+            .onClick(() => { this.claimPeriodicXpTask(task); })
+        }
+        .width('100%').alignItems(VerticalAlign.Center)
+      }, (task: PeriodicTaskStatus) => task.taskId + '|' + String(task.claimed) + '|' +
+        String(task.completed) + '|' + String(task.value))
     }
     .width('100%').padding(Space.md)
     .backgroundColor(Skin.surfaceBg(this.theme().surface)).borderRadius(Radius.md).shadow(Shadow.card)
