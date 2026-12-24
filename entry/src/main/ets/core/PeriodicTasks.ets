@@ -537,7 +537,7 @@ export class PeriodicTasks {
     PeriodicTasks.pref = null;      // pure in-memory fixture: persist() is a no-op
     PeriodicTasks.loaded = true;    // recordSettlement only accepts events when attached/ready
     let passed: number = 0;
-    const total: number = 8; // seven starts, settlement/claim idempotence, lengthen-only, rollback guard, reload, cosmetic ownership guard, read-only owned collection
+    const total: number = 9; // seven starts, settlement/claim idempotence, lengthen-only, rollback guard, reload, cosmetic ownership guard, read-only owned collection, multi-receipt projection
     try {
       const t: number = new Date(2024, 0, 10, 12, 0, 0).getTime(); // Wednesday local
       let weeksOk: boolean = true;
@@ -587,6 +587,29 @@ export class PeriodicTasks {
       // RC705：XP 回执不算收藏；仅已领取的 title:curious 进入只读收藏列表，目录顺序稳定。
       const owned: string[] = PeriodicTasks.ownedCollectibles();
       if (owned.length === 1 && owned[0] === 'title:curious') { passed += 1; }
+      // RC711：多件/重复/噪音回执的纯内存夹具（不持久化）。只读投影必须按固定目录顺序
+      // 返回 badge→decor→title，同奖励跨周期重复回执只列一次，XP/未知奖励即使混入回执也不显示，
+      // 且投影本身不增删、不改写任何回执或装备状态。
+      const claimsBeforeFixtures: string = PeriodicTasks.serialize();
+      s.claims['fixture:decor'] = { key: 'fixture:decor', taskId: 'selftest', periodId: 'fixture', kind: 'weekly', reward: 'decor:sprout_pot', claimedAtMs: t };
+      s.claims['fixture:badge'] = { key: 'fixture:badge', taskId: 'selftest', periodId: 'fixture', kind: 'weekly', reward: 'badge:year_star', claimedAtMs: t };
+      s.claims['fixture:title-repeat'] = { key: 'fixture:title-repeat', taskId: 'selftest', periodId: 'fixture', kind: 'weekly', reward: 'title:curious', claimedAtMs: t };
+      s.claims['fixture:xp-noise'] = { key: 'fixture:xp-noise', taskId: 'selftest', periodId: 'fixture', kind: 'weekly', reward: 'xp:999', claimedAtMs: t };
+      s.claims['fixture:unknown-noise'] = { key: 'fixture:unknown-noise', taskId: 'selftest', periodId: 'fixture', kind: 'weekly', reward: 'title:not_in_catalog', claimedAtMs: t };
+      const claimsSeeded: string = PeriodicTasks.serialize();
+      const multiOwned: string[] = PeriodicTasks.ownedCollectibles();
+      const expectedOwned: string[] = ['badge:year_star', 'decor:sprout_pot', 'title:curious'];
+      let orderOk: boolean = multiOwned.length === expectedOwned.length;
+      if (orderOk) {
+        for (let i = 0; i < expectedOwned.length; i++) {
+          if (multiOwned[i] !== expectedOwned[i]) { orderOk = false; }
+        }
+      }
+      if (claimsBeforeFixtures !== claimsSeeded && orderOk && multiOwned.indexOf('xp:999') < 0 &&
+          multiOwned.indexOf('title:not_in_catalog') < 0 && PeriodicTasks.serialize() === claimsSeeded &&
+          PeriodicTasks.equippedTitleReward() === 'title:curious') {
+        passed += 1;
+      }
     } catch (e) {
       PeriodicTasks.state = keepState;
       PeriodicTasks.pref = keepPref;
