@@ -79,6 +79,8 @@ NEED = [
     ('GBreakthrough.ets', 'whyText', 'BTWHYTEST'),
     ('GKonane.ets', 'whyText', 'KONWHYTEST'),
     ('GTafl.ets', 'whyText', 'TAFLWHYTEST'),
+    # RC703：数独提示分层给出裸单/行/列/宫隐性唯一的具体理由，兜底猜测明确承认靠猜；固定盘面WHYTEST。
+    ('GSudoku.ets', 'whySudoku', 'SUDOKUWHYTEST'),
 ]
 
 # RC598：已有内联数值/胜负理由的离线建议，不强行改写其实现为 whyX/runWhyTest；

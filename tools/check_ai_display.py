@@ -82,9 +82,11 @@ NEED = [
     ('GBreakthrough.ets', 'msg', '建议：'),
     ('GKonane.ets', 'msg', '建议：'),
     ('GTafl.ets', 'msg', '建议：'),
+    # RC703：数独自绘状态行显示 hintMsg；先选格也必须让理由优先，不能被“已选中”盖住。
+    ('GSudoku.ets', 'hintMsg', '第 {0} 行第 {1} 列只能填 {2}'),
 ]
 
-FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy|status|hintText)\b')
+FIELD = re.compile(r'@State\s+(?:private\s+)?(msg|aiWhy|status|hintText|hintMsg)\b')
 
 
 def main() -> int:

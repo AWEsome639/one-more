@@ -51,6 +51,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -84,9 +85,9 @@ def main():
 
     # Positive: actual repository sources, real full lists, unchanged production checker.
     rc, out = run_captured(explain.main)
-    checks.append(('positive explain normal repo', rc == 0 and 'AICHECK 54/54' in out and 'ADVISORY_INLINE 3/3' in out))
+    checks.append(('positive explain normal repo', rc == 0 and 'AICHECK 55/55' in out and 'ADVISORY_INLINE 3/3' in out))
     rc2, out2 = run_captured(display.main)
-    checks.append(('positive display normal repo', rc2 == 0 and 'AIDISPLAY PASS' in out2 and '55' in out2))
+    checks.append(('positive display normal repo', rc2 == 0 and 'AIDISPLAY PASS' in out2 and '56' in out2))
 
     # RC606: static regression contracts for the recent transparent-hint and title-fit slices.
     # These complement (do not replace) native DOTSHINTTEST/DOTSHINTTEST runtime evidence.
@@ -1063,6 +1064,38 @@ def main():
         os.path.exists(os.path.join(ROOT, 'tools', 'gen_category_art_thumbs.py')) and len(category_art_ids) == 8,
     ))))
 
+    # RC703: Sudoku coaching explains real naked/hidden singles, admits solver fallback as a guess, and is never hidden by selection status.
+    sudoku_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games', 'GSudoku.ets'), encoding='utf-8').read()
+    ai_explain_src = io.open(os.path.join(ROOT, 'tools', 'check_ai_explain.py'), encoding='utf-8').read()
+    ai_display_src = io.open(os.path.join(ROOT, 'tools', 'check_ai_display.py'), encoding='utf-8').read()
+    sudoku_pure = sudoku_src[sudoku_src.index('function sudokuCandidateMask'):sudoku_src.index('@Component')]
+    sudoku_why = sudoku_src[sudoku_src.index('private whySudoku(h: SudokuHint): string {'):sudoku_src.index('private runWhyTest(): void {')]
+    sudoku_status = sudoku_src[sudoku_src.index('private statusText(): string {'):sudoku_src.index('private statusText(): string {') + 900]
+    sudoku_ask = sudoku_src[sudoku_src.index('private askHint(): void {'):sudoku_src.index('private askHint(): void {') + 1400]
+    hidden_reason_keys = ['第 {0} 行只有这一格能放 {1}', '第 {0} 列只有这一格能放 {1}', '第 {0} 宫只有这一格能放 {1}']
+    hidden_reason_ok = True
+    for hk in hidden_reason_keys:
+        hm = re.search(re.escape('"' + hk + '": ') + r'(\{[^\n]+\}),', i18n_src)
+        if hm is None:
+            hidden_reason_ok = False
+            continue
+        hv = json.loads(hm.group(1))
+        if sorted(hv.keys()) != sorted(['zh', 'zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']):
+            hidden_reason_ok = False
+        if any(not isinstance(v, str) or len(v.strip()) < 8 or '{0}' not in v or '{1}' not in v for v in hv.values()):
+            hidden_reason_ok = False
+    checks.append(('RC703 Sudoku explainable hints: pure read-only candidate/reason layer finds naked then hidden row/col/box singles; fallback is explicitly labeled a guess with existing18-language sentence; selected-cell status cannot hide hintMsg; fixed-board SUDOKUWHYTEST wired; AI explain/display gates include Sudoku; no rules/answer/scoring edit', all((
+        'function sudokuCandidateMask(g: number[], i: number): number' in sudoku_src and 'function sudokuFindLogicalHint(g: number[]): SudokuHint' in sudoku_src and 'function sudokuFillFirst(g: number[]): boolean' in sudoku_src and 'this.' not in sudoku_pure,
+        'SD_HINT_NAKED' in sudoku_pure and 'SD_HINT_ROW' in sudoku_pure and 'SD_HINT_COL' in sudoku_pure and 'SD_HINT_BOX' in sudoku_pure and 'const SD_HINT_GUESS: number = 5;' in sudoku_src,
+        'const logic: SudokuHint = sudokuFindLogicalHint(this.values);' in sudoku_src and 'if (sudokuFillFirst(g)) {' in sudoku_src and 'kind: SD_HINT_GUESS' in sudoku_src and 'private candMask(g: number[], i: number): number {' in sudoku_src and 'return sudokuCandidateMask(g, i);' in sudoku_src,
+        hidden_reason_ok,
+        "TG2('第 {0} 行第 {1} 列只能填 {2} —— 其它数字都会撞'" in sudoku_why and "TG2('第 {0} 行只有这一格能放 {1}', h.unit, h.value)" in sudoku_why and "TG2('第 {0} 列只有这一格能放 {1}', h.unit, h.value)" in sudoku_why and "TG2('第 {0} 宫只有这一格能放 {1}', h.unit, h.value)" in sudoku_why and "TG('这一步纯靠线索推不出来，只能猜一格了')" in sudoku_why,
+        'this.runWhyTest();' in sudoku_src[sudoku_src.index('aboutToAppear(): void {'):sudoku_src.index('aboutToAppear(): void {') + 260] and 'SUDOKUWHYTEST self=' in sudoku_src and 'const ok: boolean = t1 && t2 && t3 && t4 && t5;' in sudoku_src,
+        "('GSudoku.ets', 'whySudoku', 'SUDOKUWHYTEST')" in ai_explain_src and "('GSudoku.ets', 'hintMsg'," in ai_display_src and 'hintText|hintMsg)' in ai_display_src,
+        'this.hintCell = r.cells[0];' in sudoku_ask and 'this.hintMsg = r.zh;' in sudoku_ask and 'this.fill(' not in sudoku_ask and 'this.values[' not in sudoku_ask and 'this.mistakes' not in sudoku_ask,
+        sudoku_status.index('if (this.hintMsg.length > 0) {') < sudoku_status.index('if (this.sel < 0) {') and 'return this.hintMsg;' in sudoku_status,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -1092,7 +1125,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC702_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC703_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

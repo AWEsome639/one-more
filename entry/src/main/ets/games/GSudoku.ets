@@ -40,6 +40,210 @@ const IDX9: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 const IDX3: number[] = [0, 1, 2];
 const DIGITS: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
+// RC703：可解释提示的纯推理层（不读组件状态、不改盘面/计时/失误/答案，只读当前公开 givens）。
+const SD_HINT_NONE: number = 0;
+const SD_HINT_NAKED: number = 1;
+const SD_HINT_ROW: number = 2;
+const SD_HINT_COL: number = 3;
+const SD_HINT_BOX: number = 4;
+const SD_HINT_GUESS: number = 5;
+
+interface SudokuHint {
+  kind: number;
+  cell: number;
+  value: number;
+  /** 隐性唯一所在的行/列/宫（1..9）；裸单与兜底猜测为 0。 */
+  unit: number;
+}
+
+/** 第 i 格的候选位掩码：bit d=1 表示按当前盘面该行/列/宫尚未排除数字 d。 */
+function sudokuCandidateMask(g: number[], i: number): number {
+  const r: number = Math.floor(i / SIDE);
+  const c: number = i % SIDE;
+  let used: number = 0;
+  for (let k = 0; k < SIDE; k++) {
+    const a: number = g[r * SIDE + k];
+    if (a > 0) {
+      used = used | (1 << a);
+    }
+    const b: number = g[k * SIDE + c];
+    if (b > 0) {
+      used = used | (1 << b);
+    }
+  }
+  const br: number = Math.floor(r / BOX) * BOX;
+  const bc: number = Math.floor(c / BOX) * BOX;
+  for (let dr = 0; dr < BOX; dr++) {
+    for (let dc = 0; dc < BOX; dc++) {
+      const v: number = g[(br + dr) * SIDE + (bc + dc)];
+      if (v > 0) {
+        used = used | (1 << v);
+      }
+    }
+  }
+  let mask: number = 0;
+  for (let d = 1; d <= SIDE; d++) {
+    if ((used & (1 << d)) === 0) {
+      mask = mask | (1 << d);
+    }
+  }
+  return mask;
+}
+
+function sudokuOnlyDigit(mask: number): number {
+  for (let d = 1; d <= SIDE; d++) {
+    if ((mask & (1 << d)) !== 0) {
+      return d;
+    }
+  }
+  return 0;
+}
+
+/**
+ * RC703：只做玩家也能手工验证的两级逻辑——裸单（这一格只剩一个候选）与隐性唯一
+ * （某数字在一行/列/宫里只剩一个可放格）。顺序固定：全盘裸单 → 行 → 列 → 宫。
+ * 找不到时返回 NONE，由 computeHint 明确标记“只能猜”的兜底，不把猜测伪装成逻辑。
+ */
+function sudokuFindLogicalHint(g: number[]): SudokuHint {
+  // ① 裸单：其它数字都会被同行/同列/同宫已出现的数字撞掉。
+  for (let i = 0; i < CELLS; i++) {
+    if (g[i] !== 0) {
+      continue;
+    }
+    const mask: number = sudokuCandidateMask(g, i);
+    if (mask !== 0 && (mask & (mask - 1)) === 0) {
+      return { kind: SD_HINT_NAKED, cell: i, value: sudokuOnlyDigit(mask), unit: 0 };
+    }
+  }
+  // ② 隐性唯一·行：该行还没出现的某个数字，全行只有这一个空格能放它。
+  for (let r = 0; r < SIDE; r++) {
+    for (let d = 1; d <= SIDE; d++) {
+      let present: boolean = false;
+      for (let c = 0; c < SIDE; c++) {
+        if (g[r * SIDE + c] === d) {
+          present = true;
+        }
+      }
+      if (present) {
+        continue;
+      }
+      let only: number = -1;
+      let count: number = 0;
+      for (let c = 0; c < SIDE; c++) {
+        const i: number = r * SIDE + c;
+        if (g[i] === 0 && (sudokuCandidateMask(g, i) & (1 << d)) !== 0) {
+          only = i;
+          count++;
+        }
+      }
+      if (count === 1) {
+        return { kind: SD_HINT_ROW, cell: only, value: d, unit: r + 1 };
+      }
+    }
+  }
+  // ③ 隐性唯一·列。
+  for (let c = 0; c < SIDE; c++) {
+    for (let d = 1; d <= SIDE; d++) {
+      let present: boolean = false;
+      for (let r = 0; r < SIDE; r++) {
+        if (g[r * SIDE + c] === d) {
+          present = true;
+        }
+      }
+      if (present) {
+        continue;
+      }
+      let only: number = -1;
+      let count: number = 0;
+      for (let r = 0; r < SIDE; r++) {
+        const i: number = r * SIDE + c;
+        if (g[i] === 0 && (sudokuCandidateMask(g, i) & (1 << d)) !== 0) {
+          only = i;
+          count++;
+        }
+      }
+      if (count === 1) {
+        return { kind: SD_HINT_COL, cell: only, value: d, unit: c + 1 };
+      }
+    }
+  }
+  // ④ 隐性唯一·宫（按从左到右、从上到下编号 1..9）。
+  for (let b = 0; b < SIDE; b++) {
+    const br: number = Math.floor(b / BOX) * BOX;
+    const bc: number = (b % BOX) * BOX;
+    for (let d = 1; d <= SIDE; d++) {
+      let present: boolean = false;
+      for (let dr = 0; dr < BOX; dr++) {
+        for (let dc = 0; dc < BOX; dc++) {
+          if (g[(br + dr) * SIDE + (bc + dc)] === d) {
+            present = true;
+          }
+        }
+      }
+      if (present) {
+        continue;
+      }
+      let only: number = -1;
+      let count: number = 0;
+      for (let dr = 0; dr < BOX; dr++) {
+        for (let dc = 0; dc < BOX; dc++) {
+          const i: number = (br + dr) * SIDE + (bc + dc);
+          if (g[i] === 0 && (sudokuCandidateMask(g, i) & (1 << d)) !== 0) {
+            only = i;
+            count++;
+          }
+        }
+      }
+      if (count === 1) {
+        return { kind: SD_HINT_BOX, cell: only, value: d, unit: b + 1 };
+      }
+    }
+  }
+  return { kind: SD_HINT_NONE, cell: -1, value: 0, unit: 0 };
+}
+
+/** 提示兜底用的 MRV 回溯：只在传入副本上填出第一个完整解；不参与判定/计分/失误。 */
+function sudokuFillFirst(g: number[]): boolean {
+  let best: number = -1;
+  let bestCnt: number = 10;
+  for (let i = 0; i < CELLS; i++) {
+    if (g[i] !== 0) {
+      continue;
+    }
+    const mask: number = sudokuCandidateMask(g, i);
+    let cnt: number = 0;
+    for (let k = 1; k <= SIDE; k++) {
+      if ((mask & (1 << k)) !== 0) {
+        cnt++;
+      }
+    }
+    if (cnt === 0) {
+      return false;
+    }
+    if (cnt < bestCnt) {
+      bestCnt = cnt;
+      best = i;
+      if (cnt === 1) {
+        break;
+      }
+    }
+  }
+  if (best < 0) {
+    return true;
+  }
+  const mask: number = sudokuCandidateMask(g, best);
+  for (let k = 1; k <= SIDE; k++) {
+    if ((mask & (1 << k)) !== 0) {
+      g[best] = k;
+      if (sudokuFillFirst(g)) {
+        return true;
+      }
+      g[best] = 0;
+    }
+  }
+  return false;
+}
+
 /** 棋盘配色（棋盘专属，浅/深两套） */
 const PEER_LIGHT: string = '#EAF0F8';
 const PEER_DARK: string = '#141A22';
@@ -142,6 +346,7 @@ export struct GSudoku {
   aboutToAppear(): void {
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     this.reset();
+    this.runWhyTest();    // RC703：只读固定盘面自测（不改本局 values/answer/计时）
     // ★ 演示：进来 3 秒内没人动就开始演（一碰就停，见根容器 .onTouch）
     if (Hint.demoOnce('GSudoku')) {
       setTimeout(() => { this.demoStart(); }, 3000);
@@ -162,48 +367,30 @@ export struct GSudoku {
 
 
   /**
-   * ★★★ 2026-10-23 第二期：数独提示
+   * ★★★ 2026-10-23 第二期；RC703 可解释提示升级。
    *
-   * 策略（从便宜到贵，够用就停）：
-   *   ① 找「唯一候选」的空格 —— 直接告诉玩家这格填几（最快、最常见）
-   *   ② 没有唯一候选 ⇒ 用回溯求解器算出完整解，揭一个空格（保证有提示，但更贵）
-   *   ③ 都失败 ⇒ Hint.none()，界面说"这局暂时想不出来"
-   *
-   * ★ 为什么先找唯一候选：那是最"人类"的一步，玩家学会了自己也能看出来。
-   *   直接揭答案（②）会让人失去推理乐趣，所以只在①失败时兜底。
+   * 顺序：①裸单（这一格只剩一个候选，其它数字都撞）→②行隐性唯一 →③列隐性唯一
+   *      →④宫隐性唯一；全部只用当前盘面可复算的候选。
+   * 只有四级逻辑都推不出时才回溯求一个完整解，并且明确告诉玩家“纯靠线索推不出来，只能猜”。
+   * 不代填、不改盘面/答案/失误/计时；为什么文字由 whySudoku 统一生成并显示在状态行。
    */
   private computeHint(): HintResult {
     const t0: number = Date.now();
-    // ① 唯一候选
-    for (let i = 0; i < CELLS; i++) {
-      if (this.values[i] !== 0) {
-        continue;
-      }
-      const mask: number = this.candMask(this.values, i);
-      if (mask !== 0 && (mask & (mask - 1)) === 0) {
-        // 只有一个 bit ⇒ 唯一候选
-        let v: number = 0;
-        for (let k = 1; k <= SIDE; k++) {
-          if ((mask & (1 << k)) !== 0) {
-            v = k;
-            break;
-          }
-        }
-        if (v > 0) {
-          this.hintValue = v;
-          return Hint.make([i], TG2('这一格只能是 {0}', v),
-            TG2('This cell can only be {0}', v), t0);
-        }
-      }
+    const logic: SudokuHint = sudokuFindLogicalHint(this.values);
+    if (logic.kind !== SD_HINT_NONE) {
+      this.hintValue = logic.value;
+      const why: string = this.whySudoku(logic);
+      return Hint.make([logic.cell], why, why, t0);
     }
-    // ② 回溯求解，揭一个空格
+    // 兜底：没有可解释的纯逻辑步，明确标注为猜测，绝不把解出来的数伪装成“这一格只能是”。
     const g: number[] = this.values.slice();
-    if (this.fillSolved(g)) {
+    if (sudokuFillFirst(g)) {
       for (let i = 0; i < CELLS; i++) {
         if (this.values[i] === 0 && g[i] !== 0) {
           this.hintValue = g[i];
-          return Hint.make([i], TG2('试试在这里填 {0}', g[i]),
-            TG2('Try {0} here', g[i]), t0);
+          const guess: SudokuHint = { kind: SD_HINT_GUESS, cell: i, value: g[i], unit: 0 };
+          const why: string = this.whySudoku(guess);
+          return Hint.make([i], why, why, t0);
         }
       }
     }
@@ -213,44 +400,81 @@ export struct GSudoku {
 
   /** 回溯填满（返回是否成功）。只用于提示，不影响玩家棋盘。 */
   private fillSolved(g: number[]): boolean {
-    let best: number = -1;
-    let bestCnt: number = 10;
+    return sudokuFillFirst(g);
+  }
+
+  /**
+   * RC703：玩家可见的“为什么”。不是 AI 落子标签：每一句都来自刚才在公开盘面上找到的
+   * 具体推理（裸单坐标/数字，或某行/列/宫唯一可放数字），兜底猜测明确承认没有逻辑步。
+   */
+  private whySudoku(h: SudokuHint): string {
+    if (h.kind === SD_HINT_NAKED) {
+      return TG2('第 {0} 行第 {1} 列只能填 {2} —— 其它数字都会撞',
+        Math.floor(h.cell / SIDE) + 1, (h.cell % SIDE) + 1, h.value);
+    }
+    if (h.kind === SD_HINT_ROW) {
+      return TG2('第 {0} 行只有这一格能放 {1}', h.unit, h.value);
+    }
+    if (h.kind === SD_HINT_COL) {
+      return TG2('第 {0} 列只有这一格能放 {1}', h.unit, h.value);
+    }
+    if (h.kind === SD_HINT_BOX) {
+      return TG2('第 {0} 宫只有这一格能放 {1}', h.unit, h.value);
+    }
+    if (h.kind === SD_HINT_GUESS) {
+      return TG2('试试在这里填 {0}', h.value) + ' · ' + TG('这一步纯靠线索推不出来，只能猜一格了');
+    }
+    return '';
+  }
+
+  /** RC703：只读规则自测（固定盘面、不碰本局状态）。可由日志 SUDOKUWHYTEST 复算。 */
+  private runWhyTest(): void {
+    const t0: number = Date.now();
+    const one: number[] = SOLUTIONS[0].slice();
+    one[0] = 0;
+    const naked: SudokuHint = sudokuFindLogicalHint(one);
+    const nakedMsg: string = this.whySudoku(naked);
+    const t1: boolean = naked.kind === SD_HINT_NAKED && naked.cell === 0 && naked.value === 7 &&
+      naked.unit === 0 && nakedMsg === TG2('第 {0} 行第 {1} 列只能填 {2} —— 其它数字都会撞', 1, 1, 7);
+
+    const rowBoard: number[] = '7,8,0,0,3,1,0,0,6,0,3,0,9,0,0,7,0,2,9,4,0,7,0,0,0,0,0,0,0,0,3,0,0,4,6,0,0,0,9,0,0,0,8,2,5,0,0,7,0,2,5,0,0,0,0,0,3,1,9,0,6,7,0,0,0,0,0,0,8,2,0,0,0,0,8,0,5,0,1,0,0'.split(',').map((x: string) => Number(x));
+    const row: SudokuHint = sudokuFindLogicalHint(rowBoard);
+    const t2: boolean = row.kind === SD_HINT_ROW && row.cell === 36 && row.value === 3 && row.unit === 5 &&
+      this.whySudoku(row) === TG2('第 {0} 行只有这一格能放 {1}', 5, 3);
+
+    const colBoard: number[] = '0,8,0,0,3,0,9,0,0,0,0,1,0,4,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,1,0,0,6,0,3,0,0,4,0,0,0,0,0,0,6,7,0,0,0,0,0,0,0,5,0,1,0,0,0,0,0,1,9,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0'.split(',').map((x: string) => Number(x));
+    const col: SudokuHint = sudokuFindLogicalHint(colBoard);
+    const t3: boolean = col.kind === SD_HINT_COL && col.cell === 37 && col.value === 1 && col.unit === 2 &&
+      this.whySudoku(col) === TG2('第 {0} 列只有这一格能放 {1}', 2, 1);
+
+    const boxBoard: number[] = '0,0,8,0,0,0,0,0,0,0,7,0,9,0,0,0,0,8,0,5,0,0,0,0,0,0,0,0,0,0,0,0,9,5,0,3,0,0,0,0,0,0,1,0,0,0,0,0,1,0,4,0,0,9,0,0,0,0,9,5,6,0,0,0,0,5,0,3,0,0,4,0,6,0,0,0,0,0,0,9,5'.split(',').map((x: string) => Number(x));
+    const box: SudokuHint = sudokuFindLogicalHint(boxBoard);
+    const t4: boolean = box.kind === SD_HINT_BOX && box.cell === 44 && box.value === 4 && box.unit === 6 &&
+      this.whySudoku(box) === TG2('第 {0} 宫只有这一格能放 {1}', 6, 4);
+
+    const empty: number[] = [];
     for (let i = 0; i < CELLS; i++) {
-      if (g[i] !== 0) {
-        continue;
-      }
-      const mask: number = this.candMask(g, i);
-      let cnt: number = 0;
-      for (let k = 1; k <= SIDE; k++) {
-        if ((mask & (1 << k)) !== 0) {
-          cnt++;
-        }
-      }
-      if (cnt === 0) {
-        return false;
-      }
-      if (cnt < bestCnt) {
-        bestCnt = cnt;
-        best = i;
-        if (cnt === 1) {
-          break;
-        }
+      empty.push(0);
+    }
+    const noLogic: SudokuHint = sudokuFindLogicalHint(empty);
+    const guessBoard: number[] = empty.slice();
+    const solved: boolean = sudokuFillFirst(guessBoard);
+    let filledOk: boolean = solved;
+    for (let i = 0; i < CELLS; i++) {
+      if (guessBoard[i] < 1 || guessBoard[i] > SIDE) {
+        filledOk = false;
       }
     }
-    if (best < 0) {
-      return true;                      // 全填满了
-    }
-    const mask: number = this.candMask(g, best);
-    for (let k = 1; k <= SIDE; k++) {
-      if ((mask & (1 << k)) !== 0) {
-        g[best] = k;
-        if (this.fillSolved(g)) {
-          return true;
-        }
-        g[best] = 0;
-      }
-    }
-    return false;
+    const guess: SudokuHint = { kind: SD_HINT_GUESS, cell: 0, value: guessBoard[0], unit: 0 };
+    const guessMsg: string = filledOk ? this.whySudoku(guess) : '';
+    const guessExpected: string = TG2('试试在这里填 {0}', guessBoard[0]) + ' · ' +
+      TG('这一步纯靠线索推不出来，只能猜一格了');
+    const t5: boolean = noLogic.kind === SD_HINT_NONE && noLogic.cell === -1 && filledOk &&
+      guess.kind === SD_HINT_GUESS && guess.cell === 0 && guessBoard[0] >= 1 && guessBoard[0] <= 9 &&
+      guessMsg === guessExpected && this.whySudoku(noLogic) === '';
+    const ok: boolean = t1 && t2 && t3 && t4 && t5;
+    console.info('SUDOKUWHYTEST self=' + (ok ? 'PASS' : 'FAIL') + ' t1=' + String(t1) + ' t2=' + String(t2) +
+      ' t3=' + String(t3) + ' t4=' + String(t4) + ' t5=' + String(t5) + ' ms=' + String(Date.now() - t0));
   }
 
   /** 玩家点「提示」 */
@@ -415,6 +639,8 @@ export struct GSudoku {
     if (r.ok && r.cells.length > 0) {
       this.hintCell = r.cells[0];
       this.hintMsg = r.zh;
+      // RC703：盘中金框由 hintCell 始终可见；状态行优先显示 hintMsg（见 statusText），
+      // 即使玩家先选了某个格也不再遮住理由。这里不自动代填、不改 sel/values/answer。
       setTimeout(() => { this.hintCell = -1; this.hintMsg = ''; }, 4000);
       return;
     }
@@ -545,36 +771,7 @@ export struct GSudoku {
 
   /** 第 i 格的候选位掩码：bit d = 1 表示数字 d 可填 */
   private candMask(g: number[], i: number): number {
-    const r: number = Math.floor(i / SIDE);
-    const c: number = i % SIDE;
-    let used: number = 0;
-    for (let k = 0; k < SIDE; k++) {
-      const a: number = g[r * SIDE + k];
-      if (a > 0) {
-        used = used | (1 << a);
-      }
-      const b: number = g[k * SIDE + c];
-      if (b > 0) {
-        used = used | (1 << b);
-      }
-    }
-    const br: number = Math.floor(r / BOX) * BOX;
-    const bc: number = Math.floor(c / BOX) * BOX;
-    for (let dr = 0; dr < BOX; dr++) {
-      for (let dc = 0; dc < BOX; dc++) {
-        const v: number = g[(br + dr) * SIDE + (bc + dc)];
-        if (v > 0) {
-          used = used | (1 << v);
-        }
-      }
-    }
-    let mask: number = 0;
-    for (let d = 1; d <= SIDE; d++) {
-      if ((used & (1 << d)) === 0) {
-        mask = mask | (1 << d);
-      }
-    }
-    return mask;
+    return sudokuCandidateMask(g, i);
   }
 
   /** 数解的个数（数到 cap 就收工）；超预算按"不唯一"处理，宁可少挖一格 */
@@ -828,10 +1025,11 @@ export struct GSudoku {
     if (this.done) {
       return TG2("🎉 完成！失误 {0} 次 · 用时 {1} 秒",Digits(String(this.mistakes), this.langCode),Digits(String(this.seconds), this.langCode));
     }
+    // RC703：提示理由优先于“已选中/题目给定数字”状态，避免先选格再点提示时理由被盖住。
+    if (this.hintMsg.length > 0) {
+      return this.hintMsg;
+    }
     if (this.sel < 0) {
-      if (this.hintMsg.length > 0) {
-        return this.hintMsg;              // ★ 提示优先占状态栏，4 秒后自动清
-      }
       return this.label + TG2(' · 挖空 {0} 格 · 唯一解 —— 点一个空格，再点下面的数字', this.holes);
     }
     if (this.givenAt(this.sel)) {
