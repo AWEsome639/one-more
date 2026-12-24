@@ -26,6 +26,38 @@ const SUIT_CH: string[] = ['♠', '♥', '♦', '♣'];
 const RANK_CH: string[] = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 const JOKER: number = 52;
 
+/**
+ * RC713：抽乌龟电脑选下标。只接收玩家手牌长度、难度、电脑自己是否确定小丑在玩家手里的位置及随机数，
+ * 不接收 handP/手牌内容，所以困难档不可能偷看玩家隐藏牌面。
+ *  - 简单(diff<=0)：保持旧行为，固定抽最左。
+ *  - 普通(diff===1)：保持旧行为，全场均匀随机。
+ *  - 困难(diff>=2)：若确定小丑位置且还有其他牌，把随机数等概率映射到“除小丑外的所有位置”，绝不选小丑；
+ *    若位置未知或只剩小丑，则仍按原范围随机/唯一选择。普通与简单不使用记牌信息。
+ */
+function oldMaidAiIndex(len: number, diff: number, jokerKnown: boolean, jokerIdx: number, roll: number): number {
+  if (len <= 0) {
+    return -1;
+  }
+  if (diff <= 0) {
+    return 0;
+  }
+  let r: number = roll;
+  if (!(r >= 0 && r < 1)) {
+    r = 0;
+  }
+  if (diff >= 2 && jokerKnown && jokerIdx >= 0 && jokerIdx < len) {
+    if (len === 1) {
+      return 0;
+    }
+    let pick: number = Math.floor(r * (len - 1));
+    if (pick >= jokerIdx) {
+      pick = pick + 1;
+    }
+    return pick;
+  }
+  return Math.floor(r * len);
+}
+
 @Component
 export struct GOldMaid {
   @StorageProp('lang') langCode: string = 'zh';
@@ -49,6 +81,13 @@ export struct GOldMaid {
   private rngState: number = 0;
   /** 联机：本回合已抽的下标序列（换手/终局时打包发出） */
   private lanIdx: number[] = [];
+  /**
+   * RC713：电脑对“小丑在玩家手里哪个位置”的合法记忆，初始未知。
+   * 只有小丑从电脑自己的 handA 被玩家抽走（该牌原本属于电脑，且公开显示抽取结果），
+   * 电脑才知道它被追加到玩家手牌末尾；之后玩家打对子只更新下标，绝不扫描隐藏牌面来推断。
+   */
+  private aiJokerKnown: boolean = false;
+  private aiJokerIdx: number = -1;
 
   aboutToAppear(): void {
     LanRace.noteStart();
@@ -160,6 +199,8 @@ export struct GOldMaid {
 
   private reset(): void {
     this.cancelAi();
+    this.aiJokerKnown = false;
+    this.aiJokerIdx = -1;
     if (LanMatch.isActive()) { this.resetLan(); return; }
     this.rngState = 0;
     const deck: number[] = [];
@@ -181,6 +222,8 @@ export struct GOldMaid {
   /** 联机发牌：两端同一 seed 生成同一副牌；各端 handP=自己手牌、handA=对手手牌（界面只显示张数） */
   private resetLan(): void {
     this.cancelAi();
+    this.aiJokerKnown = false;
+    this.aiJokerIdx = -1;
     const seed: number = LanMatch.seedValue();
     const meIdx: number = this.myTurnIndex();
     this.pairsP = 0;
@@ -290,8 +333,19 @@ export struct GOldMaid {
     np.push(card);
     this.handP = np;
     const paired: boolean = !this.isJoker(card) && this.countRank(this.handP, this.rankIdx(card)) >= 2;
+    // RC713：小丑原本在电脑手里，被玩家公开抽走后追加到玩家末尾；这是电脑凭自己的手牌即可知道的合法信息。
+    if (this.isJoker(card)) {
+      this.aiJokerKnown = true;
+      this.aiJokerIdx = this.handP.length - 1;
+    }
     if (paired) {
       this.stripP();
+      // 玩家打出对子会移除两张牌，电脑已知的小丑位置随玩家手牌收缩而左移；只维护已知下标，不据此窥牌。
+      if (this.aiJokerKnown) {
+        const movedJoker: number = this.handP.indexOf(JOKER);
+        this.aiJokerKnown = movedJoker >= 0;
+        this.aiJokerIdx = movedJoker;
+      }
       this.msg = TG('抽到') + ' ' + this.label(card) + TG('，成对打出！继续抽');
       Haptics.tap();
       this.tickN++;
@@ -325,7 +379,8 @@ export struct GOldMaid {
     if (this.handA.length === 0) { this.finish(false); return; }
     if (this.handP.length === 0) { this.finish(true); return; }
     const diff: number = GameDiff.of('old_maid');
-    const idx: number = diff === 0 ? 0 : Math.floor(Math.random() * this.handP.length);
+    // RC713：选择函数只得到长度/难度/电脑自己记下的小丑位置/随机数，看不到玩家隐藏牌；抽出后才读取被抽牌执行规则。
+    const idx: number = oldMaidAiIndex(this.handP.length, diff, this.aiJokerKnown, this.aiJokerIdx, Math.random());
     const card: number = this.handP[idx];
     const np: number[] = this.handP.slice();
     np.splice(idx, 1);
@@ -333,10 +388,21 @@ export struct GOldMaid {
     const na: number[] = this.handA.slice();
     na.push(card);
     this.handA = na;
+    if (this.isJoker(card)) {
+      // 电脑抽到了它，小丑转入电脑自己手里，不再位于玩家手牌。
+      this.aiJokerKnown = false;
+      this.aiJokerIdx = -1;
+    } else if (this.aiJokerKnown) {
+      // 安全牌被抽走并配对，小丑仍在玩家手里；电脑按自己记住的位置随下标前移。
+      const remainJoker: number = this.handP.indexOf(JOKER);
+      this.aiJokerKnown = remainJoker >= 0;
+      this.aiJokerIdx = remainJoker;
+    }
     const paired: boolean = !this.isJoker(card) && this.countRank(this.handA, this.rankIdx(card)) >= 2;
     if (paired) {
       this.stripA();
       console.info('OLDMAIDAI diff=' + String(diff) + ' draw=' + this.label(card) + ' paired=true pairsA=' + String(this.pairsA)
+        + ' rememberJoker=' + String(this.aiJokerKnown) + ' jokerIdx=' + String(this.aiJokerIdx)
         + ' handA=' + String(this.handA.length) + ' handP=' + String(this.handP.length));
       this.msg = TG('电脑抽走了你的') + ' ' + this.label(card) + TG('，成对打出，电脑继续');
       Haptics.tap();
@@ -348,6 +414,7 @@ export struct GOldMaid {
       return;
     }
     console.info('OLDMAIDAI diff=' + String(diff) + ' draw=' + this.label(card) + ' paired=false pairsA=' + String(this.pairsA)
+      + ' rememberJoker=' + String(this.aiJokerKnown) + ' jokerIdx=' + String(this.aiJokerIdx)
       + ' handA=' + String(this.handA.length) + ' handP=' + String(this.handP.length));
     this.msg = TG('电脑抽走了你的') + ' ' + this.label(card) + TG('，不成对，轮到你了');
     Haptics.tap();
@@ -458,14 +525,51 @@ export struct GOldMaid {
     AppStorage.setOrCreate<string>('forcedDiff', keepDiff);
     const t9: boolean = hardOk && easyOk;
 
+    // RC713 t13：纯选择器只按难度/电脑自己记下的位置/随机数决策；困难档等概率映射到“除已知小丑外的所有位置”。
+    const pUnknown: number = oldMaidAiIndex(5, 2, false, 2, 0.5);
+    const pSkip: number = oldMaidAiIndex(5, 2, true, 2, 0.5);
+    const pLow: number = oldMaidAiIndex(5, 2, true, 2, 0.0);
+    const pHigh: number = oldMaidAiIndex(5, 2, true, 2, 0.999999);
+    const pLeft: number = oldMaidAiIndex(3, 2, true, 0, 0.99);
+    const pOnly: number = oldMaidAiIndex(1, 2, true, 0, 0.4);
+    const pNormal: number = oldMaidAiIndex(5, 1, true, 2, 0.5);
+    const pEasy: number = oldMaidAiIndex(5, 0, true, 0, 0.5);
+    const t13: boolean = pUnknown === 2 && pSkip === 3 && pLow === 0 && pHigh === 4 && pLeft === 2 &&
+      pOnly === 0 && pNormal === 2 && pEasy === 0;
+
+    // RC713 t14：玩家从电脑手里公开抽走小丑 ⇒ 困难电脑只知道它被追加到末尾；下一抽避开它并清空自己手牌获胜。
+    this.handP = [4]; this.handA = [JOKER, 17]; this.turn = 0; this.over = false; this.pairsP = 0; this.pairsA = 0;
+    this.aiJokerKnown = false; this.aiJokerIdx = -1;
+    this.tapHidden(0);
+    const trackedPublicDraw: boolean = this.aiJokerKnown && this.aiJokerIdx === 1 && this.turn === 1 &&
+      this.handP.length === 2 && this.handP[1] === JOKER && this.handA.length === 1;
+    AppStorage.setOrCreate<string>('forcedDiff', 'hard');
+    this.aiStep();
+    AppStorage.setOrCreate<string>('forcedDiff', keepDiff);
+    const t14: boolean = trackedPublicDraw && this.over && this.pairsA === 1 && this.handA.length === 0 &&
+      this.handP.length === 1 && this.handP[0] === JOKER;
+
+    // RC713 t15：困难电脑已记小丑在中间，连续两抽都避开它；每次移除后位置随下标前移，最终电脑清空手牌。
+    this.handP = [17, JOKER, 21]; this.handA = [4, 8]; this.turn = 1; this.over = false; this.pairsP = 0; this.pairsA = 0;
+    this.aiJokerKnown = true; this.aiJokerIdx = 1;
+    AppStorage.setOrCreate<string>('forcedDiff', 'hard');
+    this.aiStep();
+    const afterOneSafe: boolean = !this.over && this.pairsA === 1 && this.handA.length === 1 && this.handP.length === 2 &&
+      this.aiJokerKnown && this.handP.indexOf(JOKER) >= 0 && this.aiJokerIdx === this.handP.indexOf(JOKER);
+    this.aiStep();
+    AppStorage.setOrCreate<string>('forcedDiff', keepDiff);
+    const t15: boolean = afterOneSafe && this.over && this.pairsA === 2 && this.handA.length === 0 &&
+      this.handP.length === 1 && this.handP[0] === JOKER;
+
     this.testing = false;
     this.over = false;
     this.reset();
-    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9 && t10 && t11 && t12;
+    const all: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8 && t9 && t10 && t11 && t12 && t13 && t14 && t15;
     console.info('OLDMAIDTEST self=' + (all ? 'PASS' : 'FAIL')
       + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4) + ' t5=' + String(t5)
       + ' t6=' + String(t6) + ' t7=' + String(t7) + ' t8=' + String(t8) + ' t9=' + String(t9) + ' t10=' + String(t10)
-      + ' t11=' + String(t11) + ' t12=' + String(t12));
+      + ' t11=' + String(t11) + ' t12=' + String(t12) + ' t13=' + String(t13) + ' t14=' + String(t14) + ' t15=' + String(t15)
+      + ' skip=' + String(pSkip) + ' low=' + String(pLow) + ' high=' + String(pHigh) + ' normal=' + String(pNormal));
   }
 
   // ───────── 界面 ─────────

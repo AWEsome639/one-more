@@ -1174,6 +1174,19 @@ def main():
         "('GMemory.ets', 'whyMemory', 'MEMORYWHYTEST')" in ai_explain_src,
     ))))
 
+    # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
+    oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
+    oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
+    oldmaid_step = oldmaid_src[oldmaid_src.index('private aiStep(): void {'):oldmaid_src.index('private finish(solved: boolean): void {')]
+    oldmaid_tap = oldmaid_src[oldmaid_src.index('private tapHidden(index: number): void {'):oldmaid_src.index('private aiStep(): void {')]
+    checks.append(('RC713 Old Maid fair hard card-counting: pure oldMaidAiIndex receives only length/difficulty/known flag/index/roll, never hand cards; easy still fixed0, normal/unknown random, hard maps uniformly to all non-joker positions when AI knows joker from its own public transfer, sole joker unavoidable; tracking set only when player draws joker from AI hand and maintained after player pairs; reset/resetLan clear knowledge; logs remember state; OLDMAIDTEST extends t13/t14/t15 and existing rules t1..t12 retained', all((
+        'function oldMaidAiIndex(len: number, diff: number, jokerKnown: boolean, jokerIdx: number, roll: number): number' in oldmaid_src and 'this.' not in oldmaid_pure and '.hand' not in oldmaid_pure and 'Math.random' not in oldmaid_pure and 'Date.now' not in oldmaid_pure,
+        'if (diff <= 0) {' in oldmaid_pure and 'return 0;' in oldmaid_pure and 'if (diff >= 2 && jokerKnown && jokerIdx >= 0 && jokerIdx < len)' in oldmaid_pure and 'if (pick >= jokerIdx) {' in oldmaid_pure and 'pick = pick + 1;' in oldmaid_pure and 'return Math.floor(r * len);' in oldmaid_pure,
+        'const idx: number = oldMaidAiIndex(this.handP.length, diff, this.aiJokerKnown, this.aiJokerIdx, Math.random());' in oldmaid_step and 'const card: number = this.handP[idx];' in oldmaid_step and oldmaid_step.index('oldMaidAiIndex(') < oldmaid_step.index('const card: number = this.handP[idx];') and 'diff === 0 ? 0 : Math.floor(Math.random() * this.handP.length)' not in oldmaid_step,
+        "if (this.isJoker(card)) {\n      this.aiJokerKnown = true;\n      this.aiJokerIdx = this.handP.length - 1;\n    }" in oldmaid_tap and 'if (this.aiJokerKnown) {' in oldmaid_tap and 'remainJoker' in oldmaid_step and "rememberJoker=' + String(this.aiJokerKnown) + ' jokerIdx=' + String(this.aiJokerIdx)" in oldmaid_step,
+        oldmaid_src.count('this.aiJokerKnown = false;') >= 4 and 'const t13: boolean = pUnknown === 2 && pSkip === 3' in oldmaid_src and 'const t14: boolean = trackedPublicDraw' in oldmaid_src and 'const t15: boolean = afterOneSafe' in oldmaid_src and 't12 && t13 && t14 && t15;' in oldmaid_src,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -1203,7 +1216,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC712_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC713_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
