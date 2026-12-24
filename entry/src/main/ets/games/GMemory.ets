@@ -316,14 +316,26 @@ export struct GMemory {
     return !this.done;
   }
 
+  /**
+   * RC714：仅展示层。非标准风格包用其已带全18语的既有 msg_go（继续翻牌语气）作引导，再接中性真实理由；
+   * 标准包或未知包没有引导时原样返回。玩法/AI/计分/日志/持久化不读取这段文本。
+   */
+  private hintVoice(reason: string): string {
+    const lead: string = MemoryStyle.line(this.pack(), 'msg_go');
+    if (lead.length === 0) {
+      return reason;
+    }
+    return lead + ' ' + reason;
+  }
+
   /** RC712：讲解只引用公开记忆 known；已记住配对给具体位置与牌面，否则诚实建议探一张未知牌。 */
   private whyMemory(plan: number[], picked: number[], known: string[], t0: number): HintResult {
     if (plan.length === 2) {
       const a: number = plan[0];
       const b: number = plan[1];
       const face: string = known[a];
-      return Hint.make(plan,
-        TG2('翻第 {0} 张和第 {1} 张，都是 {2}', String(a + 1), String(b + 1), face),
+      const zhPair: string = TG2('翻第 {0} 张和第 {1} 张，都是 {2}', String(a + 1), String(b + 1), face);
+      return Hint.make(plan, this.hintVoice(zhPair),
         TG2('Flip cards {0} and {1} — both are {2}', String(a + 1), String(b + 1), face), t0);
     }
     if (plan.length === 1) {
@@ -332,13 +344,13 @@ export struct GMemory {
         const first: number = picked[0];
         const face: string = known[at];
         if (at !== first && face.length > 0 && known[first] === face) {
-          return Hint.make([at],
-            TG2('翻第 {0} 张和第 {1} 张，都是 {2}', String(first + 1), String(at + 1), face),
+          const zhMate: string = TG2('翻第 {0} 张和第 {1} 张，都是 {2}', String(first + 1), String(at + 1), face);
+          return Hint.make([at], this.hintVoice(zhMate),
             TG2('Flip cards {0} and {1} — both are {2}', String(first + 1), String(at + 1), face), t0);
         }
       }
       return Hint.make([at],
-        TG('先翻一张还没见过的牌，记住它的位置'),
+        this.hintVoice(TG('先翻一张还没见过的牌，记住它的位置')),
         'Flip a card you have not seen yet and remember where it is', t0);
     }
     return Hint.none('none');

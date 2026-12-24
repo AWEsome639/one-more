@@ -1174,6 +1174,16 @@ def main():
         "('GMemory.ets', 'whyMemory', 'MEMORYWHYTEST')" in ai_explain_src,
     ))))
 
+    # RC714: Memory hint presentation follows the active per-game style pack using its existing full18-language continue line; standard stays neutral; logic untouched.
+    memory_style_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'MemoryStyle.ets'), encoding='utf-8').read()
+    memory_voice = memory_src[memory_src.index('private hintVoice(reason: string): string {'):memory_src.index('private whyMemory(')]
+    checks.append(('RC714 Memory hint style voice: presentation-only hintVoice reads active MemoryStyle msg_go (existing 18 nonstandard packs each full18-language DICT entry); nonstandard lead + real grounded reason, standard/unknown empty lead returns neutral reason unchanged; all three whyMemory success branches (fresh known pair, follow known mate, unseen explore) pass localized hint through hintVoice; no rule/AI/score/log/storage change and no new keys', all((
+        'private hintVoice(reason: string): string {' in memory_src and "const lead: string = MemoryStyle.line(this.pack(), 'msg_go');" in memory_voice and 'if (lead.length === 0) {' in memory_voice and 'return reason;' in memory_voice and "return lead + ' ' + reason;" in memory_voice,
+        memory_why.count('this.hintVoice(') == 3 and 'return Hint.make(plan, this.hintVoice(zhPair),' in memory_why and 'return Hint.make([at], this.hintVoice(zhMate),' in memory_why and 'this.hintVoice(TG(\'先翻一张还没见过的牌，记住它的位置\'))' in memory_why,
+        'this.hintVoice(' not in memory_plan and 'MemoryStyle' not in memory_plan and 'this.hintVoice(' not in memory_compute and 'promptAction' not in memory_voice and 'persist' not in memory_voice and '.face' not in memory_voice,
+        memory_style_src.count('"msg_go": ') == 18 and memory_style_src.count(': Record<string, string> = {') == 18 and "return {};" in memory_style_src and 'private static table(pack: string): Record<string, string>' in memory_style_src,
+    ))))
+
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
     oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
     oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
@@ -1216,7 +1226,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC713_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC714_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
