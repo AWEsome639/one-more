@@ -201,4 +201,21 @@ test('DST spring-forward/fall-back dates stay contiguous local civil days with n
     assert.equal(counts.plays, 1);
   }
 });
+test('Wallet boundary: completed non-XP reward is never consumed; every claimable XP reward is positive integer', () => {
+  for (const t of P.TASKS) {
+    if (t.reward.startsWith('xp:')) {
+      const n = Number(t.reward.slice(3));
+      assert(Number.isInteger(n) && n > 0, t.id);
+    } else {
+      const s = P.freshState(); const now = at(2024, 10, 1, 12);
+      P.reconcile(s, now);
+      const p = s.periods[s.active[t.kind]];
+      p.counts.plays = 1000; p.counts.solved = 1000; p.counts.ms = 1000000 * 60000;
+      p.counts.games = ['a','b','c','d','e','f','g','h'];
+      p.counts.days = Array.from({ length: 60 }, (_, i) => 'fixture-day-' + i);
+      const r = P.claim(s, t.id, now);
+      assert.equal(r.ok, false); assert.equal(r.reason, 'reward-not-implemented'); assert.equal(Object.keys(s.claims).length, 0);
+    }
+  }
+});
 console.log(`PERIODIC_RULES_ORACLE PASS ${passed}/${passed}; timezone=${Intl.DateTimeFormat().resolvedOptions().timeZone}`);

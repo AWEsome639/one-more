@@ -1,7 +1,8 @@
 /**
  * RC1686 / RC684 periodic-task ledger — product persistence + settlement recorder slice.
  * Rules oracle: tools/periodic_core.mjs (15 groups × five timezones).
- * STATUS: ledger/receipts only. No task UI, no localized task catalog, no XP/badge/decor/title payout yet.
+ * STATUS: ledger/receipts + deterministic XP claims via ProgressStore.claimPeriodicXp (RC1687).
+ * No task UI/localized catalog yet; badge/decor/title rewards are rejected before receipt until their wallets exist.
  *
  * Calendar: "today" comes from the device's local civil date; inclusive/exclusive bounds use
  * UTC date-only serials, so DST changes never add or remove an hour from a period.
@@ -397,7 +398,7 @@ export class PeriodicTasks {
     return out;
   }
 
-  /** Ledger receipt only. XP/badges/decor/title payout is intentionally NOT implemented in this slice. */
+  /** Receipt + XP grants via ProgressStore.claimPeriodicXp. Other reward types are rejected before receipt. */
   static claim(taskId: string, nowMs: number): PeriodicClaimResult {
     const task: PeriodicTaskDef | null = PeriodicTasks.findTask(taskId);
     if (task === null) {
@@ -409,6 +410,11 @@ export class PeriodicTasks {
     }
     if (!info.completed) {
       return { ok: false, reason: 'not-completed', receipt: null, info: info };
+    }
+    // RC1687: only deterministic XP rewards are wired to a real wallet in this slice.
+    // Badge/decor/title must not be consumed by a receipt before their grant exists.
+    if (!task.reward.startsWith('xp:')) {
+      return { ok: false, reason: 'reward-not-implemented', receipt: null, info: info };
     }
     const receipt: PeriodicReceipt = {
       key: info.claimKey, taskId: task.id, periodId: info.periodId, kind: task.kind,
@@ -462,7 +468,7 @@ export class PeriodicTasks {
     PeriodicTasks.pref = null;      // pure in-memory fixture: persist() is a no-op
     PeriodicTasks.loaded = true;    // recordSettlement only accepts events when attached/ready
     let passed: number = 0;
-    const total: number = 6; // seven starts, event idempotence, claim idempotence, lengthen-only pending, rollback guard, reload history
+    const total: number = 7; // seven starts, event/claim idempotence, lengthen-only, rollback guard, reload, non-XP reward guard
     try {
       const t: number = new Date(2024, 0, 10, 12, 0, 0).getTime(); // Wednesday local
       let weeksOk: boolean = true;
@@ -495,6 +501,12 @@ export class PeriodicTasks {
       const round: PeriodicState = PeriodicTasks.deserialize(saved);
       const claimStill: boolean = round.claims[c1.receipt !== null ? c1.receipt.key : ''] !== undefined;
       if (claimStill && round.weekStart === 1) { passed += 1; }
+      const monthly: PeriodicPeriod = s.periods[s.active['monthly']];
+      monthly.counts.games = ['selftest-a', 'selftest-b', 'selftest-c', 'selftest-d', 'selftest-e', 'selftest-f'];
+      const nonXp: PeriodicClaimResult = PeriodicTasks.claim('monthly_distinct_6', t);
+      if (!nonXp.ok && nonXp.reason === 'reward-not-implemented' && s.claims[monthly.id + '|monthly_distinct_6'] === undefined) {
+        passed += 1;
+      }
     } catch (e) {
       PeriodicTasks.state = keepState;
       PeriodicTasks.pref = keepPref;

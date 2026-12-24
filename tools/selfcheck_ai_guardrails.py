@@ -691,7 +691,7 @@ def main():
 
     periodic = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'PeriodicTasks.ets'), encoding='utf-8').read()
     pstore = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'ProgressStore.ets'), encoding='utf-8').read()
-    checks.append(('RC684 periodic ledger product slice: attached to real progress prefs / runtime selfTest / finishGame records unique settlement after recordPlay / reset clears memory and fallback key / anti-shortening pending + idempotence + rollback guard retained contract', all((
+    checks.append(('RC685 periodic ledger + XP wallet slice: attached to real progress prefs / runtime selfTest / finishGame unique settlement / reset clears / anti-shortening + idempotence + rollback retained / only XP grants real wallet and non-XP rejected before receipt', all((
         'export class PeriodicTasks {' in periodic and "PERIODIC_STORE_KEY: string = 'periodicLedgerV1'" in periodic,
         'static attach(pref: preferences.Preferences | null): void {' in periodic,
         "console.info('PERIODICTEST ' + PeriodicTasks.selfTest());" in pstore and 'PeriodicTasks.attach(p);' in pstore,
@@ -704,7 +704,11 @@ def main():
         'eff: number = PeriodicTasks.nextBoundary(baseEnd + 7, desired)' in periodic,
         's.seenEvents[eventId] === true' in periodic and 'day < s.maxSeenDay' in periodic and 'Math.min(PERIODIC_MAX_SESSION_MS, durationMs)' in periodic,
         'PeriodicTasks.state.claims[info.claimKey] = receipt;' in periodic and "reason: 'already-claimed'" in periodic,
-        'Ledger receipt only.' in periodic and 'payout is intentionally NOT implemented' in periodic,
+        'Receipt + XP grants via ProgressStore.claimPeriodicXp' in periodic and "reason: 'reward-not-implemented'" in periodic,
+        'static claimPeriodicXp(taskId: string, nowMs: number): number {' in pstore,
+        'const claim = PeriodicTasks.claim(taskId, nowMs);' in pstore and "if (!reward.startsWith('xp:'))" in pstore,
+        'const xp: number = oldXp + amount;' in pstore and 'AppStorage.setOrCreate(Keys.xp, xp);' in pstore,
+        'ProgressStore.persist(xp, AppStorage.get<number>(Keys.totalSolved) ?? 0,' in pstore,
         'static selfTest(): string {' in periodic and 'return (passed === total' in periodic,
     ))))
 
@@ -737,7 +741,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC684_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC685_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

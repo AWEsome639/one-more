@@ -2055,6 +2055,41 @@ ProgressStore.ready = true;
 
   // ---------- 落盘 ----------
 
+  /**
+   * RC1687 periodic-task XP claim → real existing XP wallet.
+   * Idempotence comes from PeriodicTasks.claim's permanent periodId|taskId receipt.
+   * Only xp:N definitions are granted; badge/decor/title are rejected before receipt.
+   * Returns the XP actually added (0 for incomplete/duplicate/unsupported/invalid).
+   */
+  static claimPeriodicXp(taskId: string, nowMs: number): number {
+    const claim = PeriodicTasks.claim(taskId, nowMs);
+    if (!claim.ok || claim.receipt === null) {
+      return 0;
+    }
+    const reward: string = claim.receipt.reward;
+    if (!reward.startsWith('xp:')) {
+      return 0;
+    }
+    const amount: number = Number(reward.substring(3));
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return 0;
+    }
+    const oldXp: number = AppStorage.get<number>(Keys.xp) ?? 0;
+    const oldLevel: number = AppStorage.get<number>(Keys.level) ?? ProgressStore.levelOf(oldXp);
+    const xp: number = oldXp + amount;
+    const newLevel: number = ProgressStore.levelOf(xp);
+    AppStorage.setOrCreate('levelUpFrom', oldLevel);
+    AppStorage.setOrCreate('levelUpTo', newLevel > oldLevel ? newLevel : 0);
+    AppStorage.setOrCreate(Keys.xp, xp);
+    AppStorage.setOrCreate(Keys.level, newLevel);
+    if (newLevel > (AppStorage.get<number>('bestLevel') ?? 1)) {
+      AppStorage.setOrCreate('bestLevel', newLevel);
+    }
+    ProgressStore.persist(xp, AppStorage.get<number>(Keys.totalSolved) ?? 0,
+      AppStorage.get<number>(Keys.superStreak) ?? 0);
+    return amount;
+  }
+
   private static persist(xp: number, totalSolved: number, superStreak: number): void {
     const p = ProgressStore.pref;
     if (!p) {

@@ -210,6 +210,9 @@ export function claim(state, taskId, nowMs) {
   const info = inspectTask(state, task, nowMs);
   if (info.claimed) return { ok: false, reason: 'already-claimed', info };
   if (!info.completed) return { ok: false, reason: 'not-completed', info };
+  // RC1687: only deterministic XP rewards have a real wallet in the app. Never consume
+  // a badge/decor/title task by issuing a receipt before its grant exists.
+  if (!task.reward.startsWith('xp:')) return { ok: false, reason: 'reward-not-implemented', info };
   const receipt = { key: info.claimKey, taskId, periodId: info.periodId, kind: task.kind, reward: task.reward, claimedAtMs: nowMs };
   state.claims[info.claimKey] = receipt;
   return { ok: true, receipt, info };
