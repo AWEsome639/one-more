@@ -119,6 +119,27 @@ function utttThreatCount(cells: number[], mb: number, turn: number): number {
 }
 
 /**
+ * RC710：我方走后，对手遵从我方送出的强制盘，有多少个合法应手能“立刻制造>=2条一击威胁”（fork），
+ * 且不是立即赢盘/和盘。这样的送法会让对手下一回合拥有双杀，两步风险不应被当成安全中立。
+ */
+function utttReplyForkCount(after: UtttAfterMove, turn: number): number {
+  const opp: number = turn === 1 ? 2 : 1;
+  let forks: number = 0;
+  for (let j = 0; j < CELLS; j++) {
+    if (after.cells[j] !== 0) { continue; }
+    const ob: number = Math.floor(j / 9);
+    if (after.mac[ob] !== 0) { continue; }
+    if (after.target >= 0 && ob !== after.target) { continue; }
+    const cc: number[] = after.cells.slice();
+    cc[j] = opp;
+    const lr: number = localResult(cc, ob * 9);
+    if (lr !== 0) { continue; } // 立即赢/和已由 ReplyThreat/终局处理，不算“造叉”。
+    if (utttThreatCount(cc, ob, opp) >= 2) { forks++; }
+  }
+  return forks;
+}
+
+/**
  * RC707：AI/提示共用的一步半战术评估（纯函数、确定性，不含难度噪声）。
  * 自己的整盘胜最高；会立即送对手整盘胜的候选重罚；自己赢小盘优先于仅防小盘；再比小盘威胁数与既有权重。
  */
@@ -128,6 +149,8 @@ function utttScoreMove(cells: number[], mac: number[], turn: number, i: number):
   const threat: number = utttReplyThreat(a, turn);
   let sc: number = 0;
   if (threat === 2) { sc -= 900000; } else if (threat === 1) { sc -= 3000; }
+  // RC710：比立即输盘轻、比一般位置分重：不把对手送进可造双杀的一步。
+  sc -= utttReplyForkCount(a, turn) * 480;
   if (a.localWin === turn) { sc += 5000; }
   const threats: number = utttThreatCount(a.cells, Math.floor(i / 9), turn);
   sc += threats * 160;
@@ -157,7 +180,7 @@ function utttReasonKey(cells: number[], mac: number[], target: number, turn: num
       if (mac[ob] !== 0) { continue; }
       if (target >= 0 && ob !== target) { continue; }
       const alt: UtttAfterMove = utttAfterMove(cells, mac, turn, j);
-      if (utttReplyThreat(alt, turn) > 0) { return '防守'; }
+      if (utttReplyThreat(alt, turn) > 0 || utttReplyForkCount(alt, turn) > 0) { return '防守'; }
     }
   }
   const threats: number = utttThreatCount(a.cells, Math.floor(i / 9), turn);
@@ -515,11 +538,23 @@ LanRace.noteDone();
     for (let k = 0; k < 9; k++) { c6[k] = pat[k]; }
     const drawAfter: UtttAfterMove = utttAfterMove(c6, utttZeros(9), 2, 8);
     const t6: boolean = drawAfter.localWin === 3 && drawAfter.mac[0] === 3;
-    const ok: boolean = t1 && t2 && t3 && t4 && t5 && t6;
+    // t7 RC710：对手在5号小盘的0/5位已有两子；若我方送到5号盘，对手下8位可同时威胁两路（造叉）。
+    // 我方改送空盘，不给对手造叉；评分应更优，避叉提示理由为“防守”。
+    const m8: number[] = utttZeros(9);
+    const c8: number[] = utttZeros(81); c8[45] = 1; c8[50] = 1;
+    const riskyFork: number = utttScoreMove(c8, m8, 2, 23); // 23%9=5 -> 送对手去5号盘
+    const safeFork: number = utttScoreMove(c8, m8, 2, 24);   // 24%9=6 -> 送对手去空6号盘
+    const forkCount: number = utttReplyForkCount(utttAfterMove(c8, m8, 2, 23), 2);
+    const t7: boolean = forkCount >= 1 && utttReplyThreat(utttAfterMove(c8, m8, 2, 23), 2) === 0 &&
+      utttReplyForkCount(utttAfterMove(c8, m8, 2, 24), 2) === 0 && safeFork > riskyFork &&
+      riskyFork < 0 && this.whyUltimate(c8, m8, -1, 2, 24) === TG('防守');
+    const ok: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;
     console.info('UTTTWHYTEST self=' + (ok ? 'PASS' : 'FAIL') + ' t1=' + String(t1) + ' t2=' + String(t2) +
       ' t3=' + String(t3) + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6) +
-      ' riskyMacro=' + String(riskyMacro) + ' safeCenter=' + String(safeCenter) +
-      ' blockLocal=' + String(blockLocal) + ' feedLocal=' + String(feedLocal) + ' ms=' + String(Date.now() - t0));
+      ' t7=' + String(t7) + ' riskyMacro=' + String(riskyMacro) + ' safeCenter=' + String(safeCenter) +
+      ' blockLocal=' + String(blockLocal) + ' feedLocal=' + String(feedLocal) +
+      ' forkRisk=' + String(forkCount) + ' riskyFork=' + String(riskyFork) + ' safeFork=' + String(safeFork) +
+      ' ms=' + String(Date.now() - t0));
   }
 
   build() {

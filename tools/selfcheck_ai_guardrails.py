@@ -1148,6 +1148,14 @@ def main():
         "String(best % 9 + 1) + this.whyWrap(why);" in ultimate_hint and "'（' + why + '）'" not in ultimate_hint and 'Math.random' not in why_wrap_src,
     ))))
 
+    # RC710: Ultimate TTT two-step fork avoidance: enumerate opponent replies that create >=2 immediate local threats, penalize, and verify via t7.
+    checks.append(('RC710 Ultimate TTT fork avoidance: pure utttReplyForkCount respects forced target and excludes immediate win/draw replies; only replies creating >=2 local threats count; ScoreMove subtracts480 per fork; ReasonKey treats avoiding opponent fork as defense; fixed t7 shows sending to fork board scores negative vs safe empty board positive and communicates defense; existing reasons/keys unchanged', all((
+        'function utttReplyForkCount(after: UtttAfterMove, turn: number): number' in ultimate_src and 'if (after.target >= 0 && ob !== after.target) { continue; }' in ultimate_pure and 'if (lr !== 0) { continue; }' in ultimate_pure and 'utttThreatCount(cc, ob, opp) >= 2' in ultimate_pure and 'this.' not in ultimate_pure,
+        'sc -= utttReplyForkCount(a, turn) * 480;' in ultimate_pure and 'utttReplyForkCount(alt, turn) > 0' in ultimate_pure and 'return \'防守\';' in ultimate_pure,
+        'const t7: boolean = forkCount >= 1' in ultimate_src and 'utttReplyThreat(utttAfterMove(c8, m8, 2, 23), 2) === 0' in ultimate_src and 'safeFork > riskyFork' in ultimate_src and 'riskyFork < 0' in ultimate_src and "this.whyUltimate(c8, m8, -1, 2, 24) === TG('防守')" in ultimate_src,
+        "' forkRisk=' + String(forkCount) + ' riskyFork=' + String(riskyFork) + ' safeFork=' + String(safeFork)" in ultimate_src and 'const ok: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7;' in ultimate_src,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -1177,7 +1185,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC709_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC710_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
