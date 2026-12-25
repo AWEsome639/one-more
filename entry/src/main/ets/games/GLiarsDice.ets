@@ -718,13 +718,17 @@ export struct GLiarsDice {
       }
       .width('100%')
 
-      Row({ space: 4 }) {
+      // RC724：四按钮同排时意大利语 Suggerimento 被视觉省略；通用改成两行各两枚等宽，主操作/次操作分层，所有语言标签保持完整。
+      Row({ space: Space.xs }) {
         Button(this.revealed && !this.over ? TG('继续') : TG('叫牌')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
           .backgroundColor(this.theme.surfaceAlt).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)
           .enabled((this.revealed && !this.over) || this.canBid()).onClick(() => { this.onPrimary(); })
         Button(TG('开牌')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
           .backgroundColor(this.theme.surfaceAlt).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)
           .enabled(this.canChallenge()).onClick(() => { this.onChallenge(); })
+      }
+      .width('100%')
+      Row({ space: Space.xs }) {
         Button(TG('提示')).fontSize(FontSize.xs).fontColor(this.theme.ink).backgroundColor(this.theme.surfaceAlt).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)
           .enabled(!this.over && !this.revealed && this.turn === 0).onClick(() => { this.hint(); })
         Button(TG('重开')).fontSize(FontSize.xs).fontColor(this.theme.ink).backgroundColor(this.theme.surfaceAlt).height(38).padding({ left: 2, right: 2 }).layoutWeight(1)

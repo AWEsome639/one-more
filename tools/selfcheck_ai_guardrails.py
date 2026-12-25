@@ -1307,6 +1307,23 @@ def main():
             print('RC721 hint button padding missing/incorrect in', hname)
     checks.append(('RC721/RC723 all-language hint-button fit: 16 games exposing remaining hint count use compact explicit horizontal padding of 2vp on the labeled Hint button; Knights & Knaves uses a universal language-agnostic two-row action layout (primary Submit full width, Hint and Restart each half of the next row) so Italian Suggerimento (1), French Recommencer, Russian Подсказка (1), Polish Podpowiedź (1), Turkish Yeniden başlat all visually render complete; only presentation padding/layout changed, hint label/count logic/decrement/gameplay untouched', rc721_ok and len(rc721_hint_games) == 16))
 
+    # RC724: four-across Liars Dice action row visually ellipsized Italian Suggerimento. Universal two-row layout: Bid/Call and Challenge share row 1; Hint and Restart share row 2.
+    liars_src = io.open(os.path.join(GAMES, 'GLiarsDice.ets'), encoding='utf-8').read()
+    liars_row_start = liars_src.find('// RC724：')
+    liars_row_end = liars_src.find('if (this.showHelp) {', liars_row_start) if liars_row_start >= 0 else -1
+    liars_rows = liars_src[liars_row_start:liars_row_end] if liars_row_start >= 0 and liars_row_end > liars_row_start else ''
+    checks.append(('RC724 all-language Liars Dice action buttons: universal two-row layout (Bid/Continue + Call row, Hint + Restart second row), no language branches, all four compact padding2 retained; original handlers onPrimary/onChallenge/hint/reset and enabled guards preserved so Italian Suggerimento no longer ellipsizes and other long labels have half-row width', all((
+        liars_row_start >= 0 and liars_rows.count('Row({ space: Space.xs }) {') == 2,
+        liars_rows.count('Button(') == 4,
+        liars_rows.count('.layoutWeight(1)') == 4,
+        liars_rows.count('.padding({ left: 2, right: 2 })') == 4,
+        'Row({ space: 4 })' not in liars_rows,
+        "this.revealed && !this.over ? TG('继续') : TG('叫牌')" in liars_rows,
+        "Button(TG('开牌'))" in liars_rows and "Button(TG('提示'))" in liars_rows and "Button(TG('重开'))" in liars_rows,
+        'this.onPrimary();' in liars_rows and 'this.onChallenge();' in liars_rows and 'this.hint();' in liars_rows and 'this.reset();' in liars_rows,
+        'this.langCode' not in liars_rows,
+    ))))
+
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
     oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
     oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
@@ -1349,7 +1366,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC723_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC724_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
