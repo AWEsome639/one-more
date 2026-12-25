@@ -1483,6 +1483,19 @@ def main():
         "Button(TG2('就猜 {0}', Math.round(this.guess)))" in mathguess_labels and "TG('二分法 7 次足够覆盖 1~100')" in mathguess_labels,
     ))))
 
+    # RC732: 18-language Mastermind audit found three bottom buttons and Japanese header title truncated; lock the adaptive styles and scoped title rule.
+    mastermind_labels = io.open(os.path.join(GAMES, 'GMastermind.ets'), encoding='utf-8').read()
+    gamehost_titles = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'GameHost.ets'), encoding='utf-8').read()
+    checks.append(('RC732 Mastermind localized controls/title readable without new strings: existing TG submit uses FontSize.xs + tiny horizontal padding and keeps layoutWeight1; existing TG clear/restart each use FontSize.xs + tiny horizontal padding and layoutWeight1 instead of fixed80vp; bottom row uses tight spacing and keeps all three handlers, colors/heights, six color hints, stats and RC729 elephant artwork unchanged; shared header gives only Mastermind Japanese eight full-width kana the existing compact two-line branch based on visual width, preserving other title thresholds', all((
+        "Row({ space: Space.xs }) {\n        Button(TG('提交'))" in mastermind_labels,
+        ".fontSize(FontSize.xs).padding({ left: 2, right: 2 }).fontColor(Accent.inkOn(Palette.cyan))" in mastermind_labels and mastermind_labels.count('.layoutWeight(1).height(Cell.tap(38))') == 3,
+        mastermind_labels.count(".fontSize(FontSize.xs).padding({ left: 2, right: 2 }).fontColor(this.theme.ink)") == 2,
+        '.width(80).height(Cell.tap(38))' not in mastermind_labels,
+        "Button(TG('清空'))" in mastermind_labels and "Button(TG('重开'))" in mastermind_labels and 'this.clearCur();' in mastermind_labels and 'this.reset();' in mastermind_labels and 'this.submit();' in mastermind_labels,
+        "Image($r('app.media.mastermind_elephants_color_pegs_art'))" in mastermind_labels and "TG('提交')" in mastermind_labels and "TG('清空')" in mastermind_labels and "TG('重开')" in mastermind_labels,
+        "if (this.gameId === 'mastermind') {" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles and "return n.length > 12;" not in gamehost_titles,
+    ))))
+
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
     oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
     oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
@@ -1525,7 +1538,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC731_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC732_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

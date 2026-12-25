@@ -545,7 +545,20 @@ struct GameHost {
       return false;
     }
     const n: string = this.meta ? displayName(this.meta) : '';
-    return n.length > 12;
+    if (n.length > 12) {
+      return true;
+    }
+    // RC732：日语「マスターマインド」仅8个字符，长度门槛不命中；单行缩字后仍被省略号截断。
+    // 仅对 Mastermind 按全角视觉宽度判断（半角1、全角2），超过12才走既有的小字号两行分支；
+    // 不缩短官方译名，也不改其他游戏或其他语言的标题判据。
+    if (this.gameId === 'mastermind') {
+      let units: number = 0;
+      for (let i = 0; i < n.length; i++) {
+        units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);
+      }
+      return units > 12;
+    }
+    return false;
   }
 
   /** RC682：实测该360vp手机tinyScreen也为真；窄屏长标题无论tiny判定如何统一12fp两行，普通标题仍原单行/字号。 */

@@ -524,10 +524,11 @@ export struct GMastermind {
       .width(Math.min(Bp.width - 2 * Space.lg, Math.max(200, Bp.height - 260)))
       .padding(Space.xs)
 
-      Row({ space: Space.md }) {
+      // RC732：全18语实拍发现底部三按钮用md字号/默认内边距时，英语等重开、法语等清空、俄语连提交也被省略号截短。改为等宽三列并统一略收字号与水平内边距，完整显示各语种既有译文；不改文案、按钮高度、颜色、焦点或任何操作。
+      Row({ space: Space.xs }) {
         Button(TG('提交'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.cyan))
+          .fontSize(FontSize.xs).padding({ left: 2, right: 2 }).fontColor(Accent.inkOn(Palette.cyan))
           .backgroundColor(Palette.cyan).borderRadius(Radius.md)
           .layoutWeight(1).height(Cell.tap(38))
           .enabled(!this.over)
@@ -542,9 +543,9 @@ export struct GMastermind {
           })
         Button(TG('清空'))
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md).fontColor(this.theme.ink)
+          .fontSize(FontSize.xs).padding({ left: 2, right: 2 }).fontColor(this.theme.ink)
           .backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.md)
-          .width(80).height(Cell.tap(38))
+          .layoutWeight(1).height(Cell.tap(38))
           .enabled(!this.over)
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L462'; })
@@ -559,9 +560,9 @@ export struct GMastermind {
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
-          .fontSize(FontSize.md).fontColor(this.theme.ink)
+          .fontSize(FontSize.xs).padding({ left: 2, right: 2 }).fontColor(this.theme.ink)
           .backgroundColor(this.theme.surfaceAlt).borderRadius(Radius.md)
-          .width(80).height(Cell.tap(38))
+          .layoutWeight(1).height(Cell.tap(38))
           .focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L474'; })
           .onBlur(() => { if (this.tvFocus === 'L474') { this.tvFocus = ''; } })
