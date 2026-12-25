@@ -441,6 +441,15 @@ export struct GGrundy {
         Text(TG('规则：开局一堆 20 颗石子。两人轮流选一堆（至少 3 颗），把它分成两堆不相等的正整数（如 5→1+4 或 2+3；不能 4→2+2）。1 颗或 2 颗的堆不能再拆。轮到谁没有任何可拆的堆，谁就输——没有和棋。困难电脑与提示使用 Sprague–Grundy 值：每堆 n 颗的 SG 值 g(n) 的异或和决定局面（0 是必败位）；g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0，所以开局 20 颗的异或和是 0（先手必败位）。困难档总把异或和 0 留给对手；普通档总拆最大的一堆且尽量只拆出 1；简单档随机拆。获胜得 100 分，落败得 20 分。'))
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(22)
       }
+
+      // RC725：豆包CLI原生生成的原创水粉插画《棋逢小友》（紫猫头鹰×橙狐）。仅已读紧凑态作思考伙伴填充留白；
+      // 纯装饰、无文案/交互/判定，首次展开与手动重开规则时隐藏，不挤长规则。
+      if (!this.showHelp) {
+        Image($r('app.media.grundy_strategy_friends_art'))
+          .width(192).height(192).objectFit(ImageFit.Contain).borderRadius(26)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
