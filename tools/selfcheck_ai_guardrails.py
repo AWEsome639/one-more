@@ -1474,6 +1474,15 @@ def main():
             print('RC730 native art asset/placement missing in', gfile, gasset)
     checks.append(('RC730 four additional genuine native Doubao originals (four concurrent, complete CLI stdout, RGB PNG1536 with AIGC metadata): VideoPoker violet/orange peacock chicks with star-heart feather fans and blank cream cards; Blackjack violet/orange bow-tie seal pups holding blank star-watermark cards with shells and sea plants; Farkle violet/orange ducklings with six ivory dice carrying only round pips; ShellGame violet/orange meerkats with three gold-rimmed cups and one glowing bouncing ball. Derived 576x576 RGBA rounded assets exact hash/size; decorative accessibility-no only: video_poker192/r28 always below buttons, blackjack188/r28 always below buttons, farkle192/r28 always below rules, shell_game100/r20 only while demoId<0 and autoId<0 so it yields during demo/AI-run; no text/click/gameplay/AI/scoring/log/storage/new locale changes', rc730_ok and len(rc730_art) == 4))
 
+    # RC731: 18-language MathGuess device audit found localized button ellipsis; keep adaptive label styles permanent.
+    mathguess_labels = io.open(os.path.join(GAMES, 'GMathGuess.ets'), encoding='utf-8').read()
+    checks.append(('RC731 MathGuess localized controls fully readable without new strings: existing TG median button uses FontSize.sm with tiny horizontal padding for Russian Mediana and peers; existing TG restart button keeps width128vp height Cell.tap44, FontSize.sm with tiny horizontal padding so Japanese/French/German/Arabic/Turkish/Vietnamese/Indonesian/Hindi/Dutch full translations fit; other controls, score/progress/digits, math_guess artwork and logic unchanged', all((
+        "Button(TG('中位'))" in mathguess_labels and ".fontSize(FontSize.sm).padding({ left: 2, right: 2 }).fontColor(Accent.inkOn(Palette.violet)).backgroundColor(Palette.violet)" in mathguess_labels,
+        "Button(TG('重开'))" in mathguess_labels and ".fontSize(FontSize.sm).padding({ left: 2, right: 2 }).fontColor(Palette.primaryInk).backgroundColor(Palette.primary)" in mathguess_labels,
+        '.borderRadius(Radius.md).width(128).height(Cell.tap(44)).focusable(Tv.on())' in mathguess_labels,
+        "Button(TG2('就猜 {0}', Math.round(this.guess)))" in mathguess_labels and "TG('二分法 7 次足够覆盖 1~100')" in mathguess_labels,
+    ))))
+
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
     oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
     oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
@@ -1516,7 +1525,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC730_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC731_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

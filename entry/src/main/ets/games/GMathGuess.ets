@@ -315,7 +315,8 @@ export struct GMathGuess {
           .onBlur(() => { if (this.tvFocus === 'L294') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L294')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.nudge(-1); }); }).onClick(() => { Haptics.tap(); this.nudge(-1); })
         Button(TG('中位'))
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Accent.inkOn(Palette.violet)).backgroundColor(Palette.violet)
+      // RC731：全18语实拍发现俄语 Медиана 被省略成「Медиа…」。仅缩一号字并减小水平内边距，让较长译名完整显示，不改文案/按钮宽高/操作。
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.sm).padding({ left: 2, right: 2 }).fontColor(Accent.inkOn(Palette.violet)).backgroundColor(Palette.violet)
           .borderRadius(Radius.md).layoutWeight(1).height(Cell.tap(44)).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L297'; })
           .onBlur(() => { if (this.tvFocus === 'L297') { this.tvFocus = ''; } })
@@ -344,8 +345,9 @@ export struct GMathGuess {
         Button(TG('重开'))
       // ★（1880 补漏）矮屏不渲染「重开」（页头 ↻ 同动作，判据 1859/1867）
       .visibility(Bp.isShort() ? Visibility.None : Visibility.Visible)
-      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Palette.primaryInk).backgroundColor(Palette.primary)
-          .borderRadius(Radius.md).width(96).height(Cell.tap(44)).focusable(Tv.on())
+      // RC731：全18语实拍发现日/法/德/阿/土/越/印尼/印地/荷语重开按钮被截成省略号。加宽按钮并略收字号、减小内边距，完整显示各语种译文；文字仍为既有TG('重开')。
+      .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.sm).padding({ left: 2, right: 2 }).fontColor(Palette.primaryInk).backgroundColor(Palette.primary)
+          .borderRadius(Radius.md).width(128).height(Cell.tap(44)).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L315'; })
       .onBlur(() => { if (this.tvFocus === 'L315') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L315')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); }).onClick(() => { Haptics.tap(); this.reset(); })
