@@ -335,6 +335,12 @@ LanRace.noteDone();
         .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
         .textAlign(TextAlign.Center).maxLines(2)
         .padding({ left: Space.md, right: Space.md })
+
+      // RC730：豆包CLI原生原创水粉插画《蝴蝶结小海豹的空白纸牌》。常驻操作区下方作无字纯装饰；不参与点值、要牌、停牌、筹码或判定。
+      Image($r('app.media.blackjack_seal_pups_cards_art'))
+        .width(188).height(188).objectFit(ImageFit.Contain).borderRadius(28)
+        .margin({ top: Space.xs })
+        .accessibilityLevel('no')
     }
     .width('100%')
     .padding({ top: Space.sm, bottom: Space.md })

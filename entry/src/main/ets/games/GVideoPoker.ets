@@ -351,6 +351,12 @@ LanRace.noteDone();
         .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint)
         .textAlign(TextAlign.Center).maxLines(2)
         .padding({ left: Space.md, right: Space.md })
+
+      // RC730：豆包CLI原生原创水粉插画《孔雀宝宝的金星纸牌扇》。常驻操作区下方作无字纯装饰；不参与发牌、保留、中奖或筹码。
+      Image($r('app.media.video_poker_peacock_chicks_cards_art'))
+        .width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)
+        .margin({ top: Space.xs })
+        .accessibilityLevel('no')
     }
     .width('100%')
     .padding({ top: Space.sm, bottom: Space.md })

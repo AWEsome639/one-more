@@ -705,6 +705,12 @@ export struct GFarkle {
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(3)
       Text(TG('爆了本回合 0 分；先到 5000 分者胜'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center)
+
+      // RC730：豆包CLI原生原创水粉插画《小鸭宝宝的六颗圆点骰子》。常驻规则下方作无字纯装饰；六颗纯圆点木骰不参与骰子结果、计分或爆骰。
+      Image($r('app.media.farkle_ducklings_six_dice_art'))
+        .width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)
+        .margin({ top: Space.xs })
+        .accessibilityLevel('no')
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm })

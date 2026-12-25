@@ -1446,6 +1446,34 @@ def main():
             print('RC729 native art asset/placement missing in', gfile, gasset)
     checks.append(('RC729 six additional genuine native Doubao originals (six concurrent, complete CLI stdout, RGB PNG1536 with AIGC metadata): RPS purple/orange puppies with open paw and fist plus pebble/fan/scissors; Monty Hall three ornamented doors with car, violet kid peeking and orange kid; Mastermind elephants placing colorful beads; ShutBox hedgehogs with two dotted dice and blank golden-lid box; Go Fish penguins in knit hats fishing blank cards; MathGuess bespectacled turtles with violet/gold bead abacus. Derived 576x576 RGBA assets exact hash/size; decorative accessibility-no in roomy classic pages: rps192/r28 always, monty144/r22 always, mastermind156/r24 inside existing record Scroll (attempt1 192 clipped in stable dark selected-bead state; corrected), shutbox168/r26 always, gofish168/r26 only while handP<=12 so cards never crowd it, mathguess96/r18 only in fresh history-empty welcome state then yields to history; no click/text/gameplay/AI/scoring/storage/new locale changes', rc729_ok and len(rc729_art) == 6))
 
+    # RC730: four more genuine native watercolor originals on the roomiest classic card/dice/cup pages.
+    rc730_art = [
+        ('GVideoPoker.ets', 'video_poker_peacock_chicks_cards_art', 651808, 'f81aa22a32fe081a8b468e5da5053d8d7ac1b82c11b60fcbe2d725e9249704cc', '.width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)', None),
+        ('GBlackjack.ets', 'blackjack_seal_pups_cards_art', 587009, '39ec0b49b7bb9b2e8603d0e97d192db9bb1d84e314567a6c88377af43c9724a0', '.width(188).height(188).objectFit(ImageFit.Contain).borderRadius(28)', None),
+        ('GFarkle.ets', 'farkle_ducklings_six_dice_art', 573602, '77dbed707cf4145b1466eb40fd13e410c527aebf52b141c412ee9a3c92c80d2f', '.width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)', None),
+        ('GShellGame.ets', 'shell_game_meerkats_cups_ball_art', 573835, '71fcbc16984986c7b9f008e25e2652d9a11ff50f769f3b129b408a29624c036a', '.width(100).height(100).objectFit(ImageFit.Contain).borderRadius(20)', 'if (this.demoId < 0 && this.autoId < 0) {'),
+    ]
+    rc730_ok = True
+    for gfile, gasset, gbytes, gsha, gstyle, gcond in rc730_art:
+        gpath = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', gasset + '.png')
+        gb = io.open(gpath, 'rb').read() if os.path.exists(gpath) else b''
+        gs = io.open(os.path.join(GAMES, gfile), encoding='utf-8').read()
+        gm = gs.find('// RC730：')
+        gi = gs.find("Image($r('app.media." + gasset + "'))", gm)
+        ge = gs.find(".accessibilityLevel('no')", gi) if gi >= 0 else -1
+        gf = gs[gm:ge + len(".accessibilityLevel('no')")] if gm >= 0 and gi >= 0 and ge >= 0 else ''
+        gprefix = gs[gm:gi] if gm >= 0 and gi >= 0 else ''
+        gok = all((
+            len(gb) == gbytes and hashlib.sha256(gb).hexdigest() == gsha and gb[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(gb[16:20], 'big') == 576 and int.from_bytes(gb[20:24], 'big') == 576 and gb[25] == 6,
+            gm >= 0 and gf.count("Image($r('app.media." + gasset + "'))") == 1,
+            gstyle in gf and 'onClick' not in gf and 'Text(' not in gf,
+            gcond in gprefix if gcond else True,
+        ))
+        if not gok:
+            rc730_ok = False
+            print('RC730 native art asset/placement missing in', gfile, gasset)
+    checks.append(('RC730 four additional genuine native Doubao originals (four concurrent, complete CLI stdout, RGB PNG1536 with AIGC metadata): VideoPoker violet/orange peacock chicks with star-heart feather fans and blank cream cards; Blackjack violet/orange bow-tie seal pups holding blank star-watermark cards with shells and sea plants; Farkle violet/orange ducklings with six ivory dice carrying only round pips; ShellGame violet/orange meerkats with three gold-rimmed cups and one glowing bouncing ball. Derived 576x576 RGBA rounded assets exact hash/size; decorative accessibility-no only: video_poker192/r28 always below buttons, blackjack188/r28 always below buttons, farkle192/r28 always below rules, shell_game100/r20 only while demoId<0 and autoId<0 so it yields during demo/AI-run; no text/click/gameplay/AI/scoring/log/storage/new locale changes', rc730_ok and len(rc730_art) == 4))
+
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
     oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
     oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
@@ -1488,7 +1516,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC729_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC730_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
