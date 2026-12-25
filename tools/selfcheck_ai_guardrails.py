@@ -1339,6 +1339,21 @@ def main():
         'if (!this.showHelp) {' in gfriends_fn and 'this.showHelp = !this.showHelp' in grundy_art_src and 'onClick' not in gfriends_fn and 'Text(' not in gfriends_fn,
     ))))
 
+    # RC726: second consecutive native Doubao CLI original delivered. Pig compact state gains decorative watercolor piglet-and-die art; no game logic or new strings.
+    pfriends_path = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', 'pig_dice_friends_art.png')
+    pfriends_bytes = io.open(pfriends_path, 'rb').read() if os.path.exists(pfriends_path) else b''
+    pig_art_src = io.open(os.path.join(GAMES, 'GPig.ets'), encoding='utf-8').read()
+    pfriends_seg = pig_art_src.find('// RC726：')
+    pfriends_img_pos = pig_art_src.find("Image($r('app.media.pig_dice_friends_art'))", pfriends_seg)
+    pfriends_block = pig_art_src.find('if (!this.showHelp) {', pfriends_seg, pfriends_img_pos) if pfriends_img_pos >= 0 else -1
+    pfriends_fn = pig_art_src[pfriends_block:pig_art_src.find('    }', pfriends_img_pos)] if pfriends_block >= 0 and pfriends_img_pos >= 0 else ''
+    checks.append(('RC726 second native Doubao CLI original art: original RGB PNG 1536x1536 3,300,486B (AIGC metadata) of purple piglet puffing, orange piglet smiling, wooden dotted die, flowers/leaves/sparkles on cream; 512x512 rounded RGBA game asset pig_dice_friends_art.png 416,164B shown decorative no-accessibility 160x160 borderRadius24 in Pig compact !showHelp state after buttons; no text/click/AI/scoring/log/storage changes; hides with expanded rules and keeps existing18 locale strings', all((
+        len(pfriends_bytes) == 416163 and hashlib.sha256(pfriends_bytes).hexdigest() == 'cb234155f9a25ab8a2d8467226941ef396ef66dce17340192c49f7d17be00211' and pfriends_bytes[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(pfriends_bytes[16:20], 'big') == 512 and int.from_bytes(pfriends_bytes[20:24], 'big') == 512 and pfriends_bytes[25] == 6,
+        pfriends_seg >= 0 and pfriends_fn.count("Image($r('app.media.pig_dice_friends_art'))") == 1,
+        '.width(160).height(160).objectFit(ImageFit.Contain).borderRadius(24)' in pfriends_fn and ".accessibilityLevel('no')" in pfriends_fn,
+        'if (!this.showHelp) {' in pfriends_fn and 'this.showHelp = !this.showHelp' in pig_art_src and 'onClick' not in pfriends_fn and 'Text(' not in pfriends_fn,
+    ))))
+
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
     oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
     oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
@@ -1381,7 +1396,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC725_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC726_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

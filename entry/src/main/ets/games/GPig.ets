@@ -388,6 +388,15 @@ export struct GPig {
         Text(TG('规则：一颗骰子，目标 100 分。轮到你时选「掷骰子」或「收手」：2–6 累加到本回合得分（可继续掷或收手）；1 使本回合分清零并轮到电脑；收手把本回合分永久加进总分。先到 100 分者胜，无和棋。电脑收手线：简单 10（提示 3）、普通 15（提示 2）、困难 20（提示 1）。提示按 20 分线建议掷/收：每次掷骰的期望点数增益为 3.33 分（掷出 1 时该次增益为 0，未计爆骰损失的回合分），但 1/6 概率爆骰并丢掉本回合已攒的分。胜 100 分，负 20 分。'))
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(24)
       }
+
+      // RC726：第二张豆包CLI原生原创水粉插画《吹气助阵》。只在已读紧凑态作掷骰伙伴填留白；
+      // 纯装饰、无文字/交互/判定，首次展开或手动重开规则时隐藏，不挤长规则。
+      if (!this.showHelp) {
+        Image($r('app.media.pig_dice_friends_art'))
+          .width(160).height(160).objectFit(ImageFit.Contain).borderRadius(24)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
