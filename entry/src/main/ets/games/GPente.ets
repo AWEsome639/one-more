@@ -744,6 +744,7 @@ export struct GPente {
 
       Row({ space: Space.xs }) {
         Button(TG('提示') + ' (' + String(this.hintsLeft) + ')').fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
+          .padding({ left: 2, right: 2 })
           .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(38).layoutWeight(1)
           .enabled(!this.over && this.turn === 0)
           .onClick(() => { this.hint(); })

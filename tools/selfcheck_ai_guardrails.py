@@ -1287,6 +1287,26 @@ def main():
             print('RC719 rollout missing/incorrect in', fname, gid)
     checks.append(('RC719 first-view rules rollout + RC720 scroll fix to 14 more long-rule games (euclid goofspiel hearts grundy kayles knights_knaves liars_dice pente ataxx gobblet pig treblecross wythoff yote): each imports ProgressStore, has display-only showHelp state, auto-expands only when introSeen false then immediately persists mark seen with RULESINTRO log, replaces duplicate hint-count caption with existing full18 how-to toggle, wraps unchanged rule paragraph in if(showHelp), root becomes a centered Scroll with off-grid bars and bottom padding so expanded help never clips below viewport, keeps hint button count and all gameplay/AI/score/log paths intact', rc719_ok and len(rc719_rollout) == 14))
 
+    # RC721/RC723: all-language button fit. Italian "Suggerimento (1)" and other long hint labels were ellipsized by default Button horizontal padding.
+    # The labeled count button reserves only 2vp left/right padding; Knights & Knaves uses a universal two-row action layout (Submit full row, Hint/Restart half row each) instead of per-language weight tuning.
+    rc721_hint_games = ['GChopsticks', 'GEuclid', 'GGoofspiel', 'GGrundy', 'GHearts', 'GKayles', 'GKnight', 'GKnightsKnaves', 'GMonty', 'GNQueens', 'GPataxx', 'GPente', 'GPGobblet', 'GPig', 'GTreblecross', 'GWythoff']
+    rc721_ok = True
+    for hname in rc721_hint_games:
+        hsrc = io.open(os.path.join(GAMES, hname + '.ets'), encoding='utf-8').read()
+        hlabel = "Button(TG('提示') + ' (' + String(this.hintsLeft) + ')')"
+        if hname == 'GKnightsKnaves':
+            hfit = (hsrc.count(hlabel) == 1
+                    and ".backgroundColor(Palette.violet).height(40).width('100%').padding({ left: 2, right: 2 })" in hsrc
+                    and ".fontSize(FontSize.xs).fontWeight(FontWeight.Bold)\n          .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(40).layoutWeight(1).padding({ left: 2, right: 2 })" in hsrc
+                    and "Button(TG('重开')).fontSize(FontSize.xs).backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(40).layoutWeight(1).padding({ left: 2, right: 2 })" in hsrc
+                    and "this.langCode === 'it'" not in hsrc)
+        else:
+            hfit = hsrc.count(hlabel + ".fontSize(FontSize.sm).fontWeight(FontWeight.Bold)\n          .padding({ left: 2, right: 2 })\n          .backgroundColor(this.theme.surfaceAlt)") == 1
+        if not hfit:
+            rc721_ok = False
+            print('RC721 hint button padding missing/incorrect in', hname)
+    checks.append(('RC721/RC723 all-language hint-button fit: 16 games exposing remaining hint count use compact explicit horizontal padding of 2vp on the labeled Hint button; Knights & Knaves uses a universal language-agnostic two-row action layout (primary Submit full width, Hint and Restart each half of the next row) so Italian Suggerimento (1), French Recommencer, Russian Подсказка (1), Polish Podpowiedź (1), Turkish Yeniden başlat all visually render complete; only presentation padding/layout changed, hint label/count logic/decrement/gameplay untouched', rc721_ok and len(rc721_hint_games) == 16))
+
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
     oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
     oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
@@ -1329,7 +1349,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC720_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC723_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

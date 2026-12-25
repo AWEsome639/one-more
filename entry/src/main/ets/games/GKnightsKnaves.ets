@@ -453,16 +453,18 @@ export struct GKnightsKnaves {
       }
       .width('100%')
 
+      // RC723：三按钮同排会让意大利语 Suggerimento (1)、法语 Recommencer、俄语 Подсказка (1) 等被视觉省略。
+      // 通用布局：主操作提交独占整行；提示/重开共享下一行两等份，宽度不再由语言分支硬调，所有随包语言均可完整显示。
+      Button(TG('提交')).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
+        .backgroundColor(Palette.violet).height(40).width('100%').padding({ left: 2, right: 2 })
+        .enabled(!this.over)
+        .onClick(() => { this.submit(); })
       Row({ space: Space.xs }) {
-        Button(TG('提交')).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
-          .backgroundColor(Palette.violet).height(40).layoutWeight(1.15).padding({ left: 2, right: 2 })
-          .enabled(!this.over)
-          .onClick(() => { this.submit(); })
         Button(TG('提示') + ' (' + String(this.hintsLeft) + ')').fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
-          .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(40).layoutWeight(1.05).padding({ left: 2, right: 2 })
+          .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(40).layoutWeight(1).padding({ left: 2, right: 2 })
           .enabled(!this.over)
           .onClick(() => { this.hint(); })
-        Button(TG('重开')).fontSize(FontSize.xs).backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(40).layoutWeight(1.05).padding({ left: 2, right: 2 })
+        Button(TG('重开')).fontSize(FontSize.xs).backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(40).layoutWeight(1).padding({ left: 2, right: 2 })
           .onClick(() => { Haptics.tap(); this.reset(); })
       }
       .width('100%')
