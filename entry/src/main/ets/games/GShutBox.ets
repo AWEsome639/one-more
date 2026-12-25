@@ -560,17 +560,18 @@ export struct GShutBox {
         .width('100%').justifyContent(FlexAlign.Center)
       }
 
-      Row({ space: Space.xs }) {
-        Button(TG('掷骰')).fontSize(FontSize.sm)
-          .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(38).layoutWeight(1)
+      // RC733：全18语实拍发现等权三按钮仅92vp宽时，日/韩/法/西/葡/俄/意/越/印尼/荷/波等投骰、俄/意/波提示、8语重开被省略号截短。保留同一行与38vp高度，改为按译文长度分配权重的三列，并统一xs字号/左右2vp内边距；不改文案、颜色、可用条件或操作。
+      Row({ space: Space.xxs }) {
+        Button(TG('掷骰')).fontSize(FontSize.xs).padding({ left: 2, right: 2 })
+          .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(38).layoutWeight(1.15)
           .enabled(this.phase === 0 && !this.over)
           .onClick(() => { Haptics.tap(); this.rollPlayer(); })
-        Button(TG('提示')).fontSize(FontSize.sm)
+        Button(TG('提示')).fontSize(FontSize.xs).padding({ left: 2, right: 2 })
           .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(38).layoutWeight(1)
           .enabled(this.phase === 1 && !this.over)
           .onClick(() => { this.hint(); })
-        Button(TG('重开')).fontSize(FontSize.sm)
-          .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(38).layoutWeight(1)
+        Button(TG('重开')).fontSize(FontSize.xs).padding({ left: 2, right: 2 })
+          .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(38).layoutWeight(1.05)
           .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { LanMatch.requestRestart(); } this.reset(); })
       }
       .width('100%')
@@ -585,7 +586,8 @@ export struct GShutBox {
         .accessibilityLevel('no')
     }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
+    // RC733：外层页头已提供20vp侧边距；本页左右再叠16vp会把操作行压到288vp，长译文没有足够宽度。本页内边距收为2vp，仅让内容/按钮行更宽；顶部间距不变。
+    .padding({ left: Space.xxs, right: Space.xxs, top: Space.sm })
     .alignItems(HorizontalAlign.Center)
   }
 }

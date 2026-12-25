@@ -1486,14 +1486,26 @@ def main():
     # RC732: 18-language Mastermind audit found three bottom buttons and Japanese header title truncated; lock the adaptive styles and scoped title rule.
     mastermind_labels = io.open(os.path.join(GAMES, 'GMastermind.ets'), encoding='utf-8').read()
     gamehost_titles = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'GameHost.ets'), encoding='utf-8').read()
-    checks.append(('RC732 Mastermind localized controls/title readable without new strings: existing TG submit uses FontSize.xs + tiny horizontal padding and keeps layoutWeight1; existing TG clear/restart each use FontSize.xs + tiny horizontal padding and layoutWeight1 instead of fixed80vp; bottom row uses tight spacing and keeps all three handlers, colors/heights, six color hints, stats and RC729 elephant artwork unchanged; shared header gives only Mastermind Japanese eight full-width kana the existing compact two-line branch based on visual width, preserving other title thresholds', all((
+    checks.append(('RC732/RC733 Mastermind localized controls/title readable without new strings: existing TG submit uses FontSize.xs + tiny horizontal padding and keeps layoutWeight1; existing TG clear/restart each use FontSize.xs + tiny horizontal padding and layoutWeight1 instead of fixed80vp; bottom row uses tight spacing and keeps all three handlers, colors/heights, six color hints, stats and RC729 elephant artwork unchanged; shared header gives only Mastermind and ShutBox full-width Japanese titles the existing compact two-line branch based on visual width, preserving other title thresholds', all((
         "Row({ space: Space.xs }) {\n        Button(TG('提交'))" in mastermind_labels,
         ".fontSize(FontSize.xs).padding({ left: 2, right: 2 }).fontColor(Accent.inkOn(Palette.cyan))" in mastermind_labels and mastermind_labels.count('.layoutWeight(1).height(Cell.tap(38))') == 3,
         mastermind_labels.count(".fontSize(FontSize.xs).padding({ left: 2, right: 2 }).fontColor(this.theme.ink)") == 2,
         '.width(80).height(Cell.tap(38))' not in mastermind_labels,
         "Button(TG('清空'))" in mastermind_labels and "Button(TG('重开'))" in mastermind_labels and 'this.clearCur();' in mastermind_labels and 'this.reset();' in mastermind_labels and 'this.submit();' in mastermind_labels,
         "Image($r('app.media.mastermind_elephants_color_pegs_art'))" in mastermind_labels and "TG('提交')" in mastermind_labels and "TG('清空')" in mastermind_labels and "TG('重开')" in mastermind_labels,
-        "if (this.gameId === 'mastermind') {" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles and "return n.length > 12;" not in gamehost_titles,
+        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox')) {" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles and "return n.length > 12;" not in gamehost_titles,
+    ))))
+
+    # RC733: 18-language ShutBox audit found Roll/Hint/Restart truncation across14 languages plus Japanese title; lock responsive widths/fonts and unchanged handlers/art.
+    shutbox_labels = io.open(os.path.join(GAMES, 'GShutBox.ets'), encoding='utf-8').read()
+    checks.append(('RC733 ShutBox localized controls and Japanese title readable without new strings: Roll/Hint/Restart keep existing TG keys, lavender/theme colors, 38vp height and rollPlayer/hint/reset handlers; same single row with tighter2vp gaps and wider page content gives weighted columns1.15/1/1.05, all using FontSize.xs13 with left/right2vp padding so Japanese eight-kana Roll and long translations fit; RC729 168vp hedgehog artwork unchanged; shared header extends only Mastermind full-width title branch to ShutBox so mixed kana katakana title wraps completely', all((
+        "Row({ space: Space.xxs }) {\n        Button(TG('掷骰')).fontSize(FontSize.xs).padding({ left: 2, right: 2 })" in shutbox_labels,
+        shutbox_labels.count(".fontSize(FontSize.xs).padding({ left: 2, right: 2 })") >= 3 and ".height(38).layoutWeight(1.15)" in shutbox_labels and ".height(38).layoutWeight(1)" in shutbox_labels and ".height(38).layoutWeight(1.05)" in shutbox_labels,
+        "Button(TG('提示')).fontSize(FontSize.xs)" in shutbox_labels and "Button(TG('重开')).fontSize(FontSize.xs)" in shutbox_labels and "Button(TG('掷骰')).fontSize(FontSize.xs)" in shutbox_labels,
+        'this.rollPlayer();' in shutbox_labels and 'this.hint();' in shutbox_labels and 'this.reset();' in shutbox_labels and "this.phase === 0 && !this.over" in shutbox_labels and "this.phase === 1 && !this.over" in shutbox_labels,
+        "Button(TG('掷骰')).fontSize(FontSize.sm)" not in shutbox_labels and "Button(TG('提示')).fontSize(FontSize.sm)" not in shutbox_labels and "Button(TG('重开')).fontSize(FontSize.sm)" not in shutbox_labels,
+        ".padding({ left: Space.xxs, right: Space.xxs, top: Space.sm })" in shutbox_labels and "Image($r('app.media.shutbox_hedgehogs_dice_box_art'))" in shutbox_labels and ".width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)" in shutbox_labels,
+        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox')) {" in gamehost_titles,
     ))))
 
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
@@ -1538,7 +1550,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC732_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC733_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
