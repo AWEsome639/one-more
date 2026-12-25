@@ -353,6 +353,12 @@ export struct GMonty {
 
       Text(TG('规则：1 辆汽车、2 只山羊藏在 3 扇门后。主持人知道答案，必会打开一扇你没选的山羊门；之后保持原门或换到另一扇门，达到目标胜场数即通关。换门胜率 2/3，坚持 1/3。'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(5)
+
+      // RC729：豆包CLI原生原创水粉插画《三门后的小山羊与红车》。常驻作无字纯装饰，给三扇门和概率添一点童话气；不参与开奖、提示或计分。
+      Image($r('app.media.monty_hall_goats_three_doors_art'))
+        .width(144).height(144).objectFit(ImageFit.Contain).borderRadius(22)
+        .margin({ top: Space.xs })
+        .accessibilityLevel('no')
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm })

@@ -700,6 +700,14 @@ export struct GGoFish {
 
       Text(TG('四张同点数自动成书，成书多者获胜'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(2)
+
+      // RC729：豆包CLI原生原创水粉插画《渔夫帽企鹅的纸牌钓鱼》。手牌不多时作无字纯装饰；手牌超过12张让位给牌面，避免拥挤/裁切，不参与玩法或判定。
+      if (this.handP.length <= 12) {
+        Image($r('app.media.go_fish_penguins_fishing_art'))
+          .width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm })

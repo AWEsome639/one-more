@@ -577,6 +577,12 @@ export struct GShutBox {
 
       Text(TG('规则：先合完 1–9 九张者胜；都爆点比剩余点数和，少者胜'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(3)
+
+      // RC729：豆包CLI原生原创水粉插画《小刺猬的两颗骰子与翻片木盒》。常驻操作区下方作无字纯装饰；不参与掷骰、翻盒或判定。
+      Image($r('app.media.shutbox_hedgehogs_dice_box_art'))
+        .width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)
+        .margin({ top: Space.xs })
+        .accessibilityLevel('no')
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm })

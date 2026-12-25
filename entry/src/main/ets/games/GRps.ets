@@ -433,6 +433,11 @@ export struct GRps {
       }
       .width('100%')
 
+      // RC729：豆包CLI原生原创水粉插画《毯上的猜拳小狗》。常驻按钮下方作无字纯装饰；不参与猜拳、计分或点击。
+      Image($r('app.media.rps_puppies_play_art'))
+        .width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)
+        .margin({ top: Space.xs })
+        .accessibilityLevel('no')
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm })

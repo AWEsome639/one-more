@@ -347,9 +347,16 @@ export struct GMathGuess {
       .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } }).fontSize(FontSize.md).fontColor(Palette.primaryInk).backgroundColor(Palette.primary)
           .borderRadius(Radius.md).width(96).height(Cell.tap(44)).focusable(Tv.on())
           .onFocus(() => { this.tvFocus = 'L315'; })
-          .onBlur(() => { if (this.tvFocus === 'L315') { this.tvFocus = ''; } })
+      .onBlur(() => { if (this.tvFocus === 'L315') { this.tvFocus = ''; } })
           .outline(Tv.focusOutline(this.tvFocus === 'L315')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); }).onClick(() => { Haptics.tap(); this.reset(); })
       }.width('100%')
+
+      // RC729：豆包CLI原生原创水粉插画《眼镜小乌龟的紫金算盘》。仅在尚无猜测记录的欢迎态作无字纯装饰，首猜后隐藏让位给记录，重开无记录时回来；不参与猜数、提示或计分。
+      if (this.history.length === 0) {
+        Image($r('app.media.math_guess_turtles_abacus_art'))
+          .width(96).height(96).objectFit(ImageFit.Contain).borderRadius(18)
+          .accessibilityLevel('no')
+      }
     }
     .onTouch((e: TouchEvent) => {
       // ★ 演示：玩家一碰就停（不吞掉这次点击，事件照常往下传）

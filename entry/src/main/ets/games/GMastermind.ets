@@ -593,6 +593,12 @@ export struct GMastermind {
             .backgroundColor(this.theme.surface)
             .borderRadius(Radius.sm)
           }, (r: GuessRow, i: number) => 'row' + i)
+
+          // RC729：豆包CLI原生原创水粉插画《小象的彩色圆珠盘》。放在记录滚动区；无猜测时作无字纯装饰，猜测记录增多时可随区滚动，不挤固定操作区、不参与判分。
+          Image($r('app.media.mastermind_elephants_color_pegs_art'))
+            .width(156).height(156).objectFit(ImageFit.Contain).borderRadius(24)
+            .margin({ top: Space.xs })
+            .accessibilityLevel('no')
         }
         .width('100%')
       }

@@ -1412,6 +1412,40 @@ def main():
             print('RC728 native art asset/placement missing in', gfile, gasset)
     checks.append(('RC728 six additional native Doubao originals (six concurrent, complete CLI stdout): hamster paper knight+detective, raccoons star cups+five dotted dice, otters with luminous violet/gold stones, octopus friends with colorful balls/shells, hippo calves with graduated nesting bowls, lion cubs with violet/gold beads; five native RGB PNG1536 have AIGC metadata and Gobblet is native RGB PNG1024 without metadata tag; derived 576x576 RGBA rounded assets exact hash/size; rendered only as decorative accessibility-no images in matching !showHelp compact states with fit-aware sizes 60/160/44/44/32/108vp and radii 16/24/12/12/10/24 so full artwork fits above Scroll bottom; no text/click/AI/scoring/log/storage changes, hidden during expanded rules', rc728_ok and len(rc728_art) == 6))
 
+    # RC729: six genuine native watercolor originals add large/medium illustrations to roomy classic game pages.
+    rc729_art = [
+        ('GRps.ets', 'rps_puppies_play_art', 550534, '5ab0394a0ff360b0c1b83ef6fe34768f9ef9a31a1e2781a87c2e0b3e94583a9e', '.width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)', None),
+        ('GMonty.ets', 'monty_hall_goats_three_doors_art', 566716, '6dc0697094d8a5b1a818a386ddc5f19b8afc0fce896d5efe447316ae0d33bba9', '.width(144).height(144).objectFit(ImageFit.Contain).borderRadius(22)', None),
+        ('GMastermind.ets', 'mastermind_elephants_color_pegs_art', 553477, '89db3f93acf5af66c35116bb2376feceb97f89d0cd87ec47add412211c43c8aa', '.width(156).height(156).objectFit(ImageFit.Contain).borderRadius(24)', None),
+        ('GShutBox.ets', 'shutbox_hedgehogs_dice_box_art', 578259, 'c3f3d7efc0dce99933a53e4173bf95f208f38b5c188a67c07e8b83fef10620f5', '.width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)', None),
+        ('GGoFish.ets', 'go_fish_penguins_fishing_art', 570029, 'c2faf7930a83f9169644a707ac20cd186b2bf663acf504eb394ebbf5e9e5bec0', '.width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)', 'if (this.handP.length <= 12) {'),
+        ('GMathGuess.ets', 'math_guess_turtles_abacus_art', 611159, '224ed14f91cf04a61311e6ed0dd7a3882de2485d47dd0d2ad67a9c9d496a1041', '.width(96).height(96).objectFit(ImageFit.Contain).borderRadius(18)', 'if (this.history.length === 0) {'),
+    ]
+    rc729_ok = True
+    for gfile, gasset, gbytes, gsha, gstyle, gcond in rc729_art:
+        gpath = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', gasset + '.png')
+        gb = io.open(gpath, 'rb').read() if os.path.exists(gpath) else b''
+        gs = io.open(os.path.join(GAMES, gfile), encoding='utf-8').read()
+        gm = gs.find('// RC729：')
+        gi = gs.find("Image($r('app.media." + gasset + "'))", gm)
+        ge = gs.find(".accessibilityLevel('no')", gi) if gi >= 0 else -1
+        gf = gs[gm:ge + len(".accessibilityLevel('no')")] if gm >= 0 and gi >= 0 and ge >= 0 else ''
+        gprefix = gs[gm:gi] if gm >= 0 and gi >= 0 else ''
+        gm_scope_ok = True
+        if gfile == 'GMastermind.ets':
+            gm_scope_ok = gs.rfind('Scroll() {', 0, gm) > gs.rfind('Text(this.msg', 0, gm) and gs.find('.layoutWeight(1)', gm) > gi
+        gok = all((
+            len(gb) == gbytes and hashlib.sha256(gb).hexdigest() == gsha and gb[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(gb[16:20], 'big') == 576 and int.from_bytes(gb[20:24], 'big') == 576 and gb[25] == 6,
+            gm >= 0 and gf.count("Image($r('app.media." + gasset + "'))") == 1,
+            gstyle in gf and 'onClick' not in gf and 'Text(' not in gf,
+            gcond in gprefix if gcond else True,
+            gm_scope_ok,
+        ))
+        if not gok:
+            rc729_ok = False
+            print('RC729 native art asset/placement missing in', gfile, gasset)
+    checks.append(('RC729 six additional genuine native Doubao originals (six concurrent, complete CLI stdout, RGB PNG1536 with AIGC metadata): RPS purple/orange puppies with open paw and fist plus pebble/fan/scissors; Monty Hall three ornamented doors with car, violet kid peeking and orange kid; Mastermind elephants placing colorful beads; ShutBox hedgehogs with two dotted dice and blank golden-lid box; Go Fish penguins in knit hats fishing blank cards; MathGuess bespectacled turtles with violet/gold bead abacus. Derived 576x576 RGBA assets exact hash/size; decorative accessibility-no in roomy classic pages: rps192/r28 always, monty144/r22 always, mastermind156/r24 inside existing record Scroll (attempt1 192 clipped in stable dark selected-bead state; corrected), shutbox168/r26 always, gofish168/r26 only while handP<=12 so cards never crowd it, mathguess96/r18 only in fresh history-empty welcome state then yields to history; no click/text/gameplay/AI/scoring/storage/new locale changes', rc729_ok and len(rc729_art) == 6))
+
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
     oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
     oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
@@ -1454,7 +1488,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC728_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC729_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
