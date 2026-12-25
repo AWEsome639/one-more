@@ -757,6 +757,14 @@ export struct GPente {
         Text(TG('规则：9×9，你执黑先下。横/竖/斜连成五子胜；落子后把对方恰好两颗相邻子夹在自己的两子间即吃掉，吃满 5 对（10 颗）也胜；下满无人达成则和棋。电脑：简单（提示 3，浅层）、普通（提示 2，两步）、困难（提示 1，四层 α-β），只读公开棋盘。胜 100、和 40、负 20 分。'))
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(14)
       }
+
+      // RC728：豆包CLI原生原创水粉插画《水獭的发光石子》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
+      if (!this.showHelp) {
+        Image($r('app.media.pente_otter_luminous_stones_art'))
+          .width(44).height(44).objectFit(ImageFit.Contain).borderRadius(12)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })

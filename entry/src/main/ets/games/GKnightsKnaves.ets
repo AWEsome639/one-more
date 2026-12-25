@@ -473,6 +473,14 @@ export struct GKnightsKnaves {
         Text(TG('规则：每人不是永远说真话的骑士，就是永远说假话的无赖。每条陈述都出自某位居民本人；为每人选定身份后点「提交」，全部正确即通关。答错可改，每次答错或使用提示扣 15 分。'))
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(4)
       }
+
+      // RC728：豆包CLI原生原创水粉插画《纸盔小骑士与放大镜侦探》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
+      if (!this.showHelp) {
+        Image($r('app.media.knights_hamster_knight_sleuth_art'))
+          .width(60).height(60).objectFit(ImageFit.Contain).borderRadius(16)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })

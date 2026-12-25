@@ -393,7 +393,7 @@ export struct GPig {
       // 纯装饰、无文字/交互/判定，首次展开或手动重开规则时隐藏，不挤长规则。
       if (!this.showHelp) {
         Image($r('app.media.pig_dice_friends_art'))
-          .width(160).height(160).objectFit(ImageFit.Contain).borderRadius(24)
+          .width(152).height(152).objectFit(ImageFit.Contain).borderRadius(24)
           .margin({ top: Space.xs })
           .accessibilityLevel('no')
       }

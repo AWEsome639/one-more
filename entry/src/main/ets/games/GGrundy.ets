@@ -446,7 +446,7 @@ export struct GGrundy {
       // 纯装饰、无文案/交互/判定，首次展开与手动重开规则时隐藏，不挤长规则。
       if (!this.showHelp) {
         Image($r('app.media.grundy_strategy_friends_art'))
-          .width(192).height(192).objectFit(ImageFit.Contain).borderRadius(26)
+          .width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)
           .margin({ top: Space.xs })
           .accessibilityLevel('no')
       }

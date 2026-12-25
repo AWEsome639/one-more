@@ -471,7 +471,7 @@ export struct GGoofspiel {
       // RC727：豆包CLI原生原创水粉插画《双猫举空白牌争星形奖牌》。仅已读紧凑态放按钮下作纯装饰；无文字/点击/判定，展开规则时隐藏，不改变玩法/计分/AI/存档。
       if (!this.showHelp) {
         Image($r('app.media.goofspiel_cat_bidders_art'))
-          .width(176).height(176).objectFit(ImageFit.Contain).borderRadius(24)
+          .width(124).height(124).objectFit(ImageFit.Contain).borderRadius(24)
           .margin({ top: Space.xs })
           .accessibilityLevel('no')
       }

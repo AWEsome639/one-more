@@ -1098,6 +1098,14 @@ export struct GYote {
         Text(TG('规则：5×6 棋盘，双方各 12 颗；每回合落子、走一格或跳过相邻敌子到空格并再移除对手盘面一子（若还有）。吃光对手者胜；双方≤3 颗或三次重复局面和棋；无子可动者负；单跳、无额外回合。'))
           .fontSize(FontSize.xxs).fontColor(this.skSoft()).textAlign(TextAlign.Center).maxLines(9)
       }
+
+      // RC728：豆包CLI原生原创水粉插画《小狮子的紫金圆珠》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
+      if (!this.showHelp) {
+        Image($r('app.media.yote_lion_cubs_gold_violet_beads_art'))
+          .width(108).height(108).objectFit(ImageFit.Contain).borderRadius(24)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })

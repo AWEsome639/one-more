@@ -629,7 +629,7 @@ export struct GHearts {
       // RC727：豆包CLI原生原创水粉插画《紫兔与暖橙小熊共捧爱心气球》。仅已读紧凑态放按钮下作纯装饰；无文字/点击/判定，展开规则时隐藏，不改变玩法/计分/AI/存档。
       if (!this.showHelp) {
         Image($r('app.media.hearts_bunny_bear_hearts_art'))
-          .width(176).height(176).objectFit(ImageFit.Contain).borderRadius(24)
+          .width(156).height(156).objectFit(ImageFit.Contain).borderRadius(24)
           .margin({ top: Space.xs })
           .accessibilityLevel('no')
       }

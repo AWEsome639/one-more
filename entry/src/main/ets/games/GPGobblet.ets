@@ -1283,6 +1283,14 @@ export struct GPGobblet {
             .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(11)
         }
       }
+
+      // RC728：豆包CLI原生原创水粉插画《河马宝宝的叠套木碗》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
+      if (!this.showHelp) {
+        Image($r('app.media.gobblet_hippo_nesting_bowls_art'))
+          .width(32).height(32).objectFit(ImageFit.Contain).borderRadius(10)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })

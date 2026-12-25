@@ -740,6 +740,14 @@ export struct GLiarsDice {
         Text(TG('规则：各 5 颗骰子，1 不万能；叫牌须更大（数量更多，或同数量点数更大）；开牌数全场：达标挑战者输 1 颗，否则叫牌者输 1 颗；首轮你先叫，之后输家先叫；输光者败。'))
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(8)
       }
+
+      // RC728：豆包CLI原生原创水粉插画《星杯骰子小浣熊》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
+      if (!this.showHelp) {
+        Image($r('app.media.liars_dice_raccoon_star_cups_art'))
+          .width(160).height(160).objectFit(ImageFit.Contain).borderRadius(24)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })

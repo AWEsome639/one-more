@@ -854,6 +854,14 @@ export struct GPataxx {
         Text(TG('规则：7×7，黑子占右上与左下角、白子占左上与右下角，你执黑先下。每步克隆（到相邻空格，原位保留）或跳跃（到两格空格，原位腾空），落点 8 邻域内的白子全部翻成黑子。满盘或双方无子可走时结束，子多者胜、相等和棋；无步可走者过手。电脑：简单 1 层、普通 2 层、困难 3 层 α-β，只读公开棋盘。胜 100、和 40、负 20 分。'))
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(14)
       }
+
+      // RC728：豆包CLI原生原创水粉插画《小章鱼的彩球绒球》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
+      if (!this.showHelp) {
+        Image($r('app.media.ataxx_octopus_color_balls_art'))
+          .width(44).height(44).objectFit(ImageFit.Contain).borderRadius(12)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
