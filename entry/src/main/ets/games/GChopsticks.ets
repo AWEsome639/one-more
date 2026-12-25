@@ -34,6 +34,7 @@ import { FontSize, Space, Palette, Theme } from '../core/Design';
 import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
+import { ProgressStore } from '../core/ProgressStore';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
 
@@ -59,6 +60,8 @@ export struct GChopsticks {
   @State private moves: number = 0;
   @State private msg: string = '';
   @State private tickN: number = 0;
+  /** RC716：仅展示状态。默认收起底部超长规则，点“怎么玩”按需展开；不参与 AI、计分、日志或存档。 */
+  @State private showHelp: boolean = false;
 
   private diff: number = 2;
   private startedAt: number = 0;
@@ -70,6 +73,12 @@ export struct GChopsticks {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    // RC716：首次进入先自动展开完整规则并立即持久记为已读；以后进入自动只留紧凑页与“怎么玩”按钮。
+    // 不要求先通关：打开过第一次就会收起；按钮随时可重新展开，手动收起/展开不会再次自动弹出。
+    const introSeen: boolean = ProgressStore.introSeen('chopsticks');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('chopsticks');
+    console.info('RULESINTRO game=chopsticks plays=' + String(ProgressStore.playsOf('chopsticks')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     this.reset();
     setTimeout(() => { this.runSelfTest(); }, 80);
   }
@@ -530,7 +539,11 @@ export struct GChopsticks {
 
       Row({ space: Space.sm }) {
         Text(this.over ? TG('本局结束') : (this.turn === 0 ? TG('你的回合') : TG('电脑回合'))).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        // RC716：移除与“提示 (n)”按钮重复的小字；把位置让给复用的全18语“怎么玩”按钮（▾收起/▴展开）。
+        Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF').backgroundColor(Palette.violet).height(32).padding({ left: 10, right: 10 })
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
       }
       .width('100%')
 
@@ -587,8 +600,10 @@ export struct GChopsticks {
       }
       .width('100%')
 
-      Text(TG('规则：双方各有两只手，初始每只都是 1（每只 1–4，0 为死手）。轮流出手：① 攻击——用自己一只活手碰对手一只活手，被碰的手加上你的手指数，达到 5 或更多立即变成 0（死手不能再攻击、不能被打，也不能靠分牌复活）；② 分牌——两只手都活着时，可把两手指头总数重新分成两只都至少 1、至多 4 的组合（如 2+2→1+3、2+3→1+4），结果不变不算一手。使对手两只手都死的一手立即获胜。困难电脑与提示用 225 个合法局面的精确胜负逆推（160 胜 / 65 负 / 无理论和棋）：把必败位留给对手最优。同一局面（同一方走、四手相同）第三次出现判和。胜 100 分，负或和 20 分。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(14)
+      if (this.showHelp) {
+        Text(TG('规则：双方各有两只手，初始每只都是 1（每只 1–4，0 为死手）。轮流出手：① 攻击——用自己一只活手碰对手一只活手，被碰的手加上你的手指数，达到 5 或更多立即变成 0（死手不能再攻击、不能被打，也不能靠分牌复活）；② 分牌——两只手都活着时，可把两手指头总数重新分成两只都至少 1、至多 4 的组合（如 2+2→1+3、2+3→1+4），结果不变不算一手。使对手两只手都死的一手立即获胜。困难电脑与提示用 225 个合法局面的精确胜负逆推（160 胜 / 65 负 / 无理论和棋）：把必败位留给对手最优。同一局面（同一方走、四手相同）第三次出现判和。胜 100 分，负或和 20 分。'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(14)
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })

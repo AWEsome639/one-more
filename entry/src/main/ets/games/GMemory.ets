@@ -16,6 +16,7 @@ import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
+import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
 import { Digits } from '../core/I18n';
 import { Tv } from '../core/Tv';
@@ -123,6 +124,12 @@ export struct GMemory {
   private settled: boolean = false;
   aboutToAppear(): void {
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
+    // RC716：首次进入先自动展开说明并立即持久记为已读；以后进入自动收起，按钮随时可手动再开。
+    // introSeen 同时兼容老玩家历史完成局：已有完成记录直接视为读过，升级后不会突然弹长文。
+    const introSeen: boolean = ProgressStore.introSeen('memory');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('memory');
+    console.info('RULESINTRO game=memory plays=' + String(ProgressStore.playsOf('memory')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     this.runWhyTest();
     this.reset();
     // ★ 演示：进来 3 秒内没人动就开始演（一碰就停，见根容器 .onTouch）

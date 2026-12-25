@@ -1169,7 +1169,7 @@ def main():
         'if (i !== first && closed[i] && known[i] === want)' in memory_plan and 'return [i, j];' in memory_plan and 'closed[i] && known[i].length === 0' in memory_plan and 'picked.length >= 2' in memory_plan,
         '.face' not in memory_why and '.cards' not in memory_why and 'this.aiKnown' not in memory_why and "TG('先翻一张还没见过的牌，记住它的位置')" in memory_why and 'const face: string = known[a];' in memory_why and 'known[first] === face' in memory_why,
         'const closed: boolean[] = this.cards.map((c: Card) => !c.matched && !c.open);' in memory_compute and 'memoryHintPlan(closed, this.aiKnown, this.picked)' in memory_compute and 'this.whyMemory(plan, this.picked, this.aiKnown, t0)' in memory_compute and '.face' not in memory_compute,
-        'MEMORYWHYTEST self=' in memory_src and 't1=true t2=true t3=true t4=true t5=true t6=true t7=true' not in memory_src and 'const t7: boolean = pLocked.length === 0;' in memory_src and 'this.runWhyTest();' in memory_src[memory_src.index('aboutToAppear(): void {'):memory_src.index('aboutToAppear(): void {') + 210],
+        'MEMORYWHYTEST self=' in memory_src and 't1=true t2=true t3=true t4=true t5=true t6=true t7=true' not in memory_src and 'const t7: boolean = pLocked.length === 0;' in memory_src and 'this.runWhyTest();' in memory_src[memory_src.index('aboutToAppear(): void {'):memory_src.index('aboutToAppear(): void {') + 650],
         sorted(memory_i18n.keys()) == sorted(['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']) and len(set(memory_i18n.values())) == 17 and all(isinstance(v, str) and len(v.strip()) >= 12 for v in memory_i18n.values()),
         "('GMemory.ets', 'whyMemory', 'MEMORYWHYTEST')" in ai_explain_src,
     ))))
@@ -1200,6 +1200,30 @@ def main():
         all(sorted(mem_i18n[k].keys()) == sorted(['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']) and all(isinstance(v, str) and len(v.strip()) > 0 for v in mem_i18n[k].values()) for k in ('怎么玩', '翻牌次数', '已配对')),
         '.align(Alignment.Top)' in memory_styled and memory_styled.index('.scrollBar(BarState.Off).edgeEffect(EdgeEffect.Spring)') < memory_styled.index('.align(Alignment.Top)'),
         'if (this.isStd()) {' in memory_src and 'this.styView()' in memory_src and memory_src.count('private hintVoice(') == 1 and memory_src.count('function memoryHintPlan(') == 1 and 'this.showHelp' not in memory_plan and 'this.showHelp' not in memory_compute,
+    ))))
+
+    # RC716: Extend user-requested text declutter to Chopsticks: default hides the very long rule paragraph, reuses full18 How-to-play button, removes duplicate hint-count caption.
+    chop_src = io.open(os.path.join(GAMES, 'GChopsticks.ets'), encoding='utf-8').read()
+    chop_build = chop_src[chop_src.index('  build() {'):]
+    chop_prefix = chop_src[:chop_src.index('  build() {')]
+    checks.append(('RC716 Chopsticks rules declutter: showHelp defaults false only in presentation state; top status row replaces duplicate 💡 hint-count caption with one existing full18-language 怎么玩 ▾/▴ button; the long rule paragraph is rendered only when showHelp true, default hidden; turn/status/msg/move buttons/hint count in Hint button/restart unchanged; gameplay AI/score/log/save do not reference showHelp; no new keys/assets', all((
+        re.search(r'@State private showHelp: boolean = false;', chop_prefix) is not None and "const introSeen: boolean = ProgressStore.introSeen('chopsticks');" in chop_prefix,
+        chop_build.count("Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾'))") == 1 and '.onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })' in chop_build and "Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax))" not in chop_build,
+        "Button(TG('提示') + ' (' + String(this.hintsLeft) + ')')" in chop_build and "Text(this.over ? TG('本局结束') : (this.turn === 0 ? TG('你的回合') : TG('电脑回合')))" in chop_build and "Button(this.moveLabel(m))" in chop_build,
+        "if (this.showHelp) {\n        Text(TG('规则：双方各有两只手" in chop_build and "Text(TG('规则：双方各有两只手" in chop_build and chop_build.count("TG('规则：双方各有两只手") == 1 and '共 225' not in chop_build,
+        sorted(mem_i18n['怎么玩'].keys()) == sorted(['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']) and len(mem_i18n['怎么玩']) == 17,
+    ))))
+
+    # RC716 first-run rule display: first entry auto-expands then immediately persists introSeen; later entries auto-collapse even without finishing a game; legacy completed players count as seen; manual toggle still works.
+    progress_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'ProgressStore.ets'), encoding='utf-8').read()
+    checks.append(('RC716 first-play explanations auto behavior: both games use ProgressStore.introSeen/markIntroSeen; first unseen mount sets showHelp=true then marks persistent per-game introSeenGames; later mounts auto-collapse regardless play completion; legacy playsOf>0 treated seen; malformed map safe; mark is idempotent write preference only; key restored on init and cleared on progress reset alongside perGamePlays; logs RULESINTRO plays/introSeen/showHelp; manual toggle remains', all((
+        "import { ProgressStore } from '../core/ProgressStore';" in memory_src and "const introSeen: boolean = ProgressStore.introSeen('memory');" in memory_src and "this.showHelp = !introSeen;\n    ProgressStore.markIntroSeen('memory');" in memory_src and "console.info('RULESINTRO game=memory plays=' + String(ProgressStore.playsOf('memory')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));" in memory_src,
+        "import { ProgressStore } from '../core/ProgressStore';" in chop_src and "const introSeen: boolean = ProgressStore.introSeen('chopsticks');" in chop_src and "this.showHelp = !introSeen;\n    ProgressStore.markIntroSeen('chopsticks');" in chop_src and "console.info('RULESINTRO game=chopsticks plays=' + String(ProgressStore.playsOf('chopsticks')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));" in chop_src,
+        memory_src.index("const introSeen: boolean = ProgressStore.introSeen('memory');") > memory_src.index('aboutToAppear(): void {') and memory_src.index("const introSeen: boolean = ProgressStore.introSeen('memory');") < memory_src.index('this.runWhyTest();'),
+        chop_src.index("const introSeen: boolean = ProgressStore.introSeen('chopsticks');") > chop_src.index('aboutToAppear(): void {') and chop_src.index("const introSeen: boolean = ProgressStore.introSeen('chopsticks');") < chop_src.index('this.reset();', chop_src.index('aboutToAppear(): void {')),
+        "static readonly introSeenGames: string = 'introSeenGames';" in progress_src and 'static introSeen(gameId: string): boolean {' in progress_src and 'if (m[gameId] === 1) {\n        return true;\n      }' in progress_src and 'return ProgressStore.playsOf(gameId) > 0;' in progress_src and 'static markIntroSeen(gameId: string): void {' in progress_src and 'ProgressStore.putString(Keys.introSeenGames, jp);' in progress_src and 'if (m[gameId] === 1) {\n      return;\n    }' in progress_src,
+        "const introSeenRaw: string = p.getSync(Keys.introSeenGames, '{}') as string;" in progress_src and "AppStorage.setOrCreate(Keys.introSeenGames, introSeenRaw);" in progress_src and "pr.putSync(Keys.introSeenGames, '{}');" in progress_src and "AppStorage.setOrCreate(Keys.introSeenGames, '{}');" in progress_src and 'Toast' not in progress_src[progress_src.index('static markIntroSeen'):progress_src.index('static markIntroSeen') + 1200],
+        memory_src.count('this.showHelp = !this.showHelp') == 1 and chop_src.count('this.showHelp = !this.showHelp') == 1,
     ))))
 
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
@@ -1244,7 +1268,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC715_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC716_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

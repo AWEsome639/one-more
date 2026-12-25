@@ -53,6 +53,7 @@ export class Keys {
   static readonly totalPlays: string = 'totalPlays';       // 累计开局数
   static readonly totalMs: string = 'totalMs';             // 累计游玩毫秒
   static readonly perGamePlays: string = 'perGamePlays';   // 每款开局数 JSON
+  static readonly introSeenGames: string = 'introSeenGames'; // RC716：已首次展开过玩法说明的游戏 JSON {gameId:1}（只控制默认展示，不改玩法/奖励）
   static readonly perGameBest: string = 'perGameBest';     // 每款最高分 JSON
   static readonly firstDay: string = 'firstDay';           // 首次使用日期
   static readonly dailyGame: string = 'dailyGame';         // 今日挑战的 gameId
@@ -307,6 +308,8 @@ export class ProgressStore {
       AppStorage.setOrCreate(Keys.lastWhere, lastWhereRaw);
       const playsRaw: string = p.getSync(Keys.perGamePlays, '{}') as string;
       AppStorage.setOrCreate(Keys.perGamePlays, playsRaw);
+      const introSeenRaw: string = p.getSync(Keys.introSeenGames, '{}') as string;
+      AppStorage.setOrCreate(Keys.introSeenGames, introSeenRaw);
       const totalMsRaw: number = p.getSync(Keys.totalMs, 0) as number;
       AppStorage.setOrCreate(Keys.totalMs, totalMsRaw);
       const totalPlaysRaw: number = p.getSync(Keys.totalPlays, 0) as number;
@@ -670,6 +673,51 @@ ProgressStore.ready = true;
     const raw: string = AppStorage.get<string>(Keys.perGamePlays) ?? '{}';
     const m: Record<string, number> = ProgressStore.parseNumMap(raw);
     return m[gameId] ?? 0;
+  }
+
+  /**
+   * RC716：该游戏是否已看过首次玩法说明（展示偏好，不是进度奖励）。
+   * 显式记录过直接算已读；老存档没有该记录但已经完成过至少一局的老玩家也视为已读，避免升级后突然弹长说明。
+   * 从未完成过的新游戏返回 false，仅用于首次自动展开“怎么玩”面板；用户随时可用按钮再开。
+   */
+  static introSeen(gameId: string): boolean {
+    if (gameId.length === 0) {
+      return true;
+    }
+    const raw: string = AppStorage.get<string>(Keys.introSeenGames) ?? '{}';
+    try {
+      const m: Record<string, number> = JSON.parse(raw) as Record<string, number>;
+      if (m[gameId] === 1) {
+        return true;
+      }
+    } catch (e) {
+      // 坏值按未记录处理；下面仍参考历史完成局数。
+    }
+    return ProgressStore.playsOf(gameId) > 0;
+  }
+
+  /** RC716：首次实际展开后立刻持久记已读；幂等，只写展示偏好，不触碰局数/XP/成就/周期账本。 */
+  static markIntroSeen(gameId: string): void {
+    if (gameId.length === 0) {
+      return;
+    }
+    const raw: string = AppStorage.get<string>(Keys.introSeenGames) ?? '{}';
+    let m: Record<string, number> = {};
+    try {
+      const parsed: Record<string, number> = JSON.parse(raw) as Record<string, number>;
+      if (parsed !== null && typeof parsed === 'object') {
+        m = parsed;
+      }
+    } catch (e) {
+      m = {};
+    }
+    if (m[gameId] === 1) {
+      return;
+    }
+    m[gameId] = 1;
+    const jp: string = JSON.stringify(m);
+    AppStorage.setOrCreate(Keys.introSeenGames, jp);
+    ProgressStore.putString(Keys.introSeenGames, jp);
   }
 
   /** 每款游戏的最高分 */
@@ -1670,6 +1718,7 @@ ProgressStore.ready = true;
           pr.putSync(Keys.totalPlays, 0);
           pr.putSync(Keys.totalMs, 0);
           pr.putSync(Keys.perGamePlays, '{}');
+          pr.putSync(Keys.introSeenGames, '{}');
           pr.putSync(Keys.perGameBest, '{}');
           pr.putSync('streaks', '{}');
           pr.putSync(PERIODIC_STORE_KEY, '');
@@ -1691,6 +1740,7 @@ ProgressStore.ready = true;
     AppStorage.setOrCreate(Keys.totalPlays, 0);
     AppStorage.setOrCreate(Keys.totalMs, 0);
     AppStorage.setOrCreate(Keys.perGamePlays, '{}');
+    AppStorage.setOrCreate(Keys.introSeenGames, '{}');
     AppStorage.setOrCreate(Keys.perGameBest, '{}');
     AppStorage.setOrCreate(Keys.dailyGame, '');
     AppStorage.setOrCreate('dailyPick', '');
