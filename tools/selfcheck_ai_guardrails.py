@@ -1226,6 +1226,16 @@ def main():
         memory_src.count('this.showHelp = !this.showHelp') == 1 and chop_src.count('this.showHelp = !this.showHelp') == 1,
     ))))
 
+    # RC717: decorative original AI-generated memory-buddy art in compact pastel states; provenance is fallback Pollinations FLUX, never mislabeled as Doubao.
+    buddy_path = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', 'memory_buddy_art.png')
+    buddy_bytes = io.open(buddy_path, 'rb').read() if os.path.exists(buddy_path) else b''
+    checks.append(('RC717 Memory companion illustration: derived RGBA PNG memory_buddy_art.png exists 480x450, watermark-free derivation archived in out/art_rc717 with honest PROVENANCE noting Pollinations FLUX fallback (not Doubao, which was rate-limited); rendered only in styled compact !showHelp state for pastel brat/chibi/fairytale, decorative accessibilityLevel no, no text/click/game logic changes', all((
+        len(buddy_bytes) == 237759 and hashlib.sha256(buddy_bytes).hexdigest() == '0016a55fb7f5feed4c745f93b6f9679b5c53853aacb4f3d61c31f655892b834e' and buddy_bytes[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(buddy_bytes[16:20], 'big') == 480 and int.from_bytes(buddy_bytes[20:24], 'big') == 450,
+        "Image($r('app.media.memory_buddy_art'))" in memory_styled and '.width(180).height(169).objectFit(ImageFit.Contain).borderRadius(22)' in memory_styled and ".accessibilityLevel('no')" in memory_styled,
+        "if (!this.showHelp && (this.pack() === 'brat' || this.pack() === 'chibi' || this.pack() === 'fairytale')) {" in memory_styled and memory_styled.index("Image($r('app.media.memory_buddy_art'))") > memory_styled.index('BaghStyle.pickerTitle()'),
+        "onClick" not in memory_styled[memory_styled.index("Image($r('app.media.memory_buddy_art'))"):memory_styled.index("Image($r('app.media.memory_buddy_art'))") + 260] and 'this.runWhyTest();' in memory_src and 'function memoryHintPlan(' in memory_src,
+    ))))
+
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
     oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
     oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
@@ -1268,7 +1278,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC716_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC717_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

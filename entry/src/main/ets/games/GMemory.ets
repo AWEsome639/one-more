@@ -851,6 +851,15 @@ export struct GMemory {
             .padding({ top: 8, bottom: 8, left: 14, right: 14 }).margin({ top: 4 })
             .backgroundColor(this.skPanel()).borderRadius(14)
             .onClick(() => { Haptics.tick(); this.pickerOpen = true; })
+
+          // RC717：已读后的紧凑态用原创记忆花园双伙伴插画填充原留白，纯装饰、无文字/交互/判定。
+          // 仅在柔和粉彩风格（brat/chibi/fairytale）显示，避免强风格冲突；展开说明或首次教学时不挤布局。
+          if (!this.showHelp && (this.pack() === 'brat' || this.pack() === 'chibi' || this.pack() === 'fairytale')) {
+            Image($r('app.media.memory_buddy_art'))
+              .width(180).height(169).objectFit(ImageFit.Contain).borderRadius(22)
+              .margin({ top: Space.xs })
+              .accessibilityLevel('no')
+          }
         }
         .width('100%').padding({ left: Space.lg, right: Space.lg, bottom: Space.lg })
       }
