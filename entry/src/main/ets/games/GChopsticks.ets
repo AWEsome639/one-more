@@ -600,6 +600,15 @@ export struct GChopsticks {
       }
       .width('100%')
 
+      // RC718：已读后的紧凑态把留白留给原创琥珀×紫罗兰“手偶伙伴”插画；纯装饰、无文字/交互/判定。
+      // 首次展开规则或手动点开时隐藏插画，避免和原文争空间。
+      if (!this.showHelp) {
+        Image($r('app.media.chopsticks_buddies_art'))
+          .width(132).height(124).objectFit(ImageFit.Contain).borderRadius(18)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
+
       if (this.showHelp) {
         Text(TG('规则：双方各有两只手，初始每只都是 1（每只 1–4，0 为死手）。轮流出手：① 攻击——用自己一只活手碰对手一只活手，被碰的手加上你的手指数，达到 5 或更多立即变成 0（死手不能再攻击、不能被打，也不能靠分牌复活）；② 分牌——两只手都活着时，可把两手指头总数重新分成两只都至少 1、至多 4 的组合（如 2+2→1+3、2+3→1+4），结果不变不算一手。使对手两只手都死的一手立即获胜。困难电脑与提示用 225 个合法局面的精确胜负逆推（160 胜 / 65 负 / 无理论和棋）：把必败位留给对手最优。同一局面（同一方走、四手相同）第三次出现判和。胜 100 分，负或和 20 分。'))
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(14)

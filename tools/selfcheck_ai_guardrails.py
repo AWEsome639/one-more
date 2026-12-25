@@ -1236,6 +1236,17 @@ def main():
         "onClick" not in memory_styled[memory_styled.index("Image($r('app.media.memory_buddy_art'))"):memory_styled.index("Image($r('app.media.memory_buddy_art'))") + 260] and 'this.runWhyTest();' in memory_src and 'function memoryHintPlan(' in memory_src,
     ))))
 
+    # RC718: second AI-generated decorative companion, for Chopsticks compact state; fallback Pollinations art clearly labeled, not Doubao.
+    chop_art_path = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', 'chopsticks_buddies_art.png')
+    chop_art_bytes = io.open(chop_art_path, 'rb').read() if os.path.exists(chop_art_path) else b''
+    checks.append(('RC718 Chopsticks companion illustration: watermark-free RGBA PNG chopsticks_buddies_art.png 480x450 136207B hash c064d67c... derived from fallback Pollinations v2; shown only !showHelp after action buttons, decorative accessibility no, no text/click/logic changes; provenance archived honestly as NOT Doubao', all((
+        len(chop_art_bytes) == 136207 and hashlib.sha256(chop_art_bytes).hexdigest() == 'c064d67c646b1ec127ceb12578b643573c2664a7eb0144b7c9a317974bba65e0' and chop_art_bytes[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(chop_art_bytes[16:20], 'big') == 480 and int.from_bytes(chop_art_bytes[20:24], 'big') == 450,
+        "Image($r('app.media.chopsticks_buddies_art'))" in chop_build and '.width(132).height(124).objectFit(ImageFit.Contain).borderRadius(18)' in chop_build and ".accessibilityLevel('no')" in chop_build,
+        'if (!this.showHelp) {' in chop_build and chop_build.index("Image($r('app.media.chopsticks_buddies_art'))") > chop_build.index("Button(TG('重开'))"),
+        chop_build.count("Image($r('app.media.chopsticks_buddies_art'))") == 1 and "if (this.showHelp) {\n        Text(TG('规则：双方各有两只手" in chop_build and 'this.showHelp = !this.showHelp' in chop_build,
+        'this.showHelp' not in chop_prefix[chop_prefix.index("// ───────── 三档 AI"):chop_prefix.index("// ───────── 三档 AI") + 6000] if '// ───────── 三档 AI' in chop_prefix else True,
+    ))))
+
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
     oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
     oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
@@ -1278,7 +1289,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC717_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC718_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
