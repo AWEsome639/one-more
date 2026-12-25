@@ -1184,6 +1184,24 @@ def main():
         memory_style_src.count('"msg_go": ') == 18 and memory_style_src.count(': Record<string, string> = {') == 18 and "return {};" in memory_style_src and 'private static table(pack: string): Record<string, string>' in memory_style_src,
     ))))
 
+    # RC715: User-requested game-page declutter: memory defaults to compact HUD + a full18-language How-to-play button; verbose style texts collapse and restore unchanged.
+    memory_styled = memory_src[memory_src.index('@Builder styView()'):memory_src.index('@Builder pickerLayer()')]
+    mem_i18n = {}
+    for mk in ('怎么玩', '翻牌次数', '已配对'):
+        mm = re.search(r'^  "' + mk + r'": (\{[^\n]+\}),$', dict_text, re.M)
+        mem_i18n[mk] = json.loads(mm.group(1)) if mm is not None else {}
+    checks.append(('RC715 Memory default-collapsed text declutter: showHelp defaults false and is presentation state only; styled view always has one full18-language 怎么玩 button with ▾/▴ toggle; collapsed shows compact Digits tries + matched/pairCount chips using existing full18 labels, hides style title/tagline/verbosity pills/idle paragraph/rules; showMemoryStatus keeps immediate feedback after action, lock/mismatch, win; expanded restores original title/tagline/pills/message/rules; standard branch and all gameplay/AI/score/log/storage unchanged; no new keys/assets', all((
+        re.search(r'@State private showHelp: boolean = false;', memory_src) is not None and 'return this.showHelp || this.done || this.lock || this.picked.length > 0 || this.tries > 0;' in memory_src and 'private showMemoryStatus(): boolean {' in memory_src,
+        "Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾'))" in memory_styled and '.onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })' in memory_styled and "if (this.showHelp) {\n          Row({ space: 6 }) {" in memory_styled,
+        "Text(TG('翻牌次数') + ' ' + Digits(String(this.tries), this.langCode))" in memory_styled and "Text(TG('已配对') + ' ' + String(this.matchedCount()) + '/' + String(this.pairCount))" in memory_styled and 'if (!this.showHelp) {' in memory_styled and memory_styled.index('if (!this.showHelp) {') < memory_styled.index("Text(TG('翻牌次数')"),
+        "Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center, alignItems: ItemAlign.Center })" in memory_styled and '.margin({ left: 3, right: 3, top: 2, bottom: 2 })' in memory_styled and "layoutWeight(1)\n                .backgroundColor(this.skPanel())" not in memory_styled,
+        'if (this.showMemoryStatus()) {' in memory_styled and 'Text(this.msgText()).fontSize(this.msgSize())' in memory_styled and memory_styled.index('Text(this.titleText())') > memory_styled.index('if (this.showHelp) {') and memory_styled.index('Text(this.tagText())') > memory_styled.index('if (this.showHelp) {') and memory_styled.index("MemoryStyle.line(this.pack(), 'pill_try', this.tries)") > memory_styled.index('if (this.showHelp) {'),
+        memory_styled.count('if (this.showHelp) {') == 2 and "Text(this.ruleText()).fontSize(FontSize.xs)" in memory_styled and memory_styled.rfind('if (this.showHelp) {', 0, memory_styled.index('Text(this.ruleText()).fontSize(FontSize.xs)')) > memory_styled.index('Button(this.restartText())'),
+        all(sorted(mem_i18n[k].keys()) == sorted(['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']) and all(isinstance(v, str) and len(v.strip()) > 0 for v in mem_i18n[k].values()) for k in ('怎么玩', '翻牌次数', '已配对')),
+        '.align(Alignment.Top)' in memory_styled and memory_styled.index('.scrollBar(BarState.Off).edgeEffect(EdgeEffect.Spring)') < memory_styled.index('.align(Alignment.Top)'),
+        'if (this.isStd()) {' in memory_src and 'this.styView()' in memory_src and memory_src.count('private hintVoice(') == 1 and memory_src.count('function memoryHintPlan(') == 1 and 'this.showHelp' not in memory_plan and 'this.showHelp' not in memory_compute,
+    ))))
+
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
     oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
     oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
@@ -1226,7 +1244,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC714_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC715_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

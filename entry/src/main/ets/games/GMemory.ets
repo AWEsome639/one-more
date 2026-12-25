@@ -114,6 +114,8 @@ export struct GMemory {
   @State private done: boolean = false;
   @State private lock: boolean = false;
   @State private pickerOpen: boolean = false;
+  /** RC715：游戏页默认专注模式。仅控制长说明/风格标语/规则是否展示，不参与翻牌、AI、计分、日志或存档。 */
+  @State private showHelp: boolean = false;
 
   private startAt: number = 0;
 
@@ -610,6 +612,10 @@ export struct GMemory {
   private tagItalic(): boolean { const p: string = this.pack(); return p === 'brat' || p === 'nonsense' || p === 'abyss'; }
   private msgItalic(): boolean { return this.pack() === 'nonsense'; }
   private msgSize(): number { return this.pack() === 'nonsense' ? FontSize.xs : FontSize.sm; }
+  /** RC715：收起时长规则/标语/解释性状态默认不占屏；只保留操作后的即时反馈与终局消息。 */
+  private showMemoryStatus(): boolean {
+    return this.showHelp || this.done || this.lock || this.picked.length > 0 || this.tries > 0;
+  }
   private titleSpacing(): number { const p: string = this.pack(); if (p === 'detective' || p === 'starship') { return 1.6; } if (p === 'bauhaus') { return 1.4; } if (p === 'inkwash') { return 1.3; } if (p === 'steel') { return 1.2; } if (p === 'pixel' || p === 'bulletin' || p === 'steampunk') { return 1.0; } if (p === 'abyss') { return 0.9; } if (p === 'nonsense' || p === 'fairytale' || p === 'origami' || p === 'diner' || p === 'jungle' || p === 'tide') { return 0.8; } if (p === 'anime') { return 0.6; } return 0.4; }
   private pillRadius(): number { const p: string = this.pack(); if (p === 'pixel' || p === 'bauhaus') { return 0; } if (p === 'steel') { return 2; } if (p === 'detective') { return 4; } if (p === 'abyss' || p === 'origami') { return 6; } if (p === 'steampunk') { return 8; } if (p === 'starship') { return 10; } if (p === 'anime') { return 16; } if (p === 'brat') { return 14; } if (p === 'nonsense') { return 3; } if (p === 'chibi') { return 22; } if (p === 'bulletin') { return 4; } if (p === 'fairytale') { return 20; } if (p === 'diner') { return 18; } if (p === 'inkwash') { return 12; } if (p === 'jungle' || p === 'tide') { return 20; } return 12; }
   private pillBorderW(): number { const p: string = this.pack(); if (p === 'steampunk') { return 2.2; } if (p === 'pixel' || p === 'abyss' || p === 'bauhaus' || p === 'diner' || p === 'jungle' || p === 'tide') { return 2.0; } if (p === 'steel' || p === 'detective' || p === 'fairytale' || p === 'origami') { return 1.8; } if (p === 'brat' || p === 'starship' || p === 'inkwash') { return 1.6; } if (p === 'chibi' || p === 'anime') { return 1.5; } return 1.4; }
@@ -722,6 +728,32 @@ export struct GMemory {
             disabled: this.demoId >= 0,
             autoOn: this.autoId >= 0
           })
+          // RC715：默认专注模式只留紧凑计数 + 一个帮助按钮；原有风格标题/标语/长胶囊/长解释/规则收进这里按需展开。
+          // RC715 真机全18语实拍修正：等宽 layoutWeight 会截断德语/俄语等长计数词；改按文本自然宽度布局，
+          // 一行放不下时由 Flex 自动换行居中，按钮与两个计数都保持完整可读。
+          Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center, alignItems: ItemAlign.Center }) {
+            if (!this.showHelp) {
+              Text(TG('翻牌次数') + ' ' + Digits(String(this.tries), this.langCode))
+                .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk())
+                .textAlign(TextAlign.Center).maxLines(1).padding({ top: 5, bottom: 5, left: 8, right: 8 })
+                .margin({ left: 3, right: 3, top: 2, bottom: 2 })
+                .backgroundColor(this.skPanel()).border({ width: this.pillBorderW(), color: this.styAccent() }).borderRadius(this.pillRadius())
+              Text(TG('已配对') + ' ' + String(this.matchedCount()) + '/' + String(this.pairCount))
+                .fontSize(FontSize.xs).fontWeight(FontWeight.Bold).fontColor(this.skInk())
+                .textAlign(TextAlign.Center).maxLines(1).padding({ top: 5, bottom: 5, left: 8, right: 8 })
+                .margin({ left: 3, right: 3, top: 2, bottom: 2 })
+                .backgroundColor(this.skPanel()).border({ width: this.pillBorderW(), color: this.styAccent() }).borderRadius(this.pillRadius())
+            }
+            Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾'))
+              .fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+              .fontColor(this.onAccent()).backgroundColor(this.styAccent()).borderRadius(this.btnRadius())
+              .height(Cell.of(34)).padding({ left: 12, right: 12 }).margin({ left: 3, right: 3, top: 2, bottom: 2 })
+              .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+              .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
+          }
+          .width('100%')
+
+          if (this.showHelp) {
           Row({ space: 6 }) {
             Image(this.badgeOf(this.pack())).width(30).height(30).objectFit(ImageFit.Contain).borderRadius(8)
             Text(this.titleText()).fontSize(this.titleSize()).fontWeight(FontWeight.Bold)
@@ -750,8 +782,11 @@ export struct GMemory {
           }
           .width('100%')
 
+          }
+          if (this.showMemoryStatus()) {
           Text(this.msgText()).fontSize(this.msgSize()).fontStyle(this.msgItalic() ? FontStyle.Italic : FontStyle.Normal)
             .fontColor(this.skInk()).textAlign(TextAlign.Center).width('100%').maxLines(8)
+          }
 
           Column({ space: Space.sm }) {
             ForEach(this.rowArr(), (r: number) => {
@@ -800,7 +835,9 @@ export struct GMemory {
             .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
             .onClick(() => { Haptics.tap(); this.reset(); })
 
-    Text(this.ruleText()).fontSize(FontSize.xs).fontColor(this.skSoft()).textAlign(TextAlign.Center).width('100%').maxLines(7)
+          if (this.showHelp) {
+            Text(this.ruleText()).fontSize(FontSize.xs).fontColor(this.skSoft()).textAlign(TextAlign.Center).width('100%').maxLines(7)
+          }
 
           Text(BaghStyle.pickerTitle() + ' · ' + BaghStyle.packName(this.pack()) + ' ▾')
             .fontSize(FontSize.xxs).fontColor(this.skSoft()).maxLines(2).textAlign(TextAlign.Center)
@@ -811,6 +848,9 @@ export struct GMemory {
         .width('100%').padding({ left: Space.lg, right: Space.lg, bottom: Space.lg })
       }
       .width('100%').height('100%').scrollBar(BarState.Off).edgeEffect(EdgeEffect.Spring)
+      // RC715 真机实拍修正：Scroll 默认会把小于视口的 Column 垂直居中，导致收起后顶部空约311px；
+      // 明确顶部对齐，让紧凑 HUD/棋盘紧接操作入口，展开态仍由 Scroll 滚动。
+      .align(Alignment.Top)
 
       if (this.pickerOpen) { this.pickerLayer() }
     }
