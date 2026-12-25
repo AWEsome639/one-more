@@ -16,6 +16,7 @@ import { Haptics } from '../core/Haptics';
 import { TG, TG2, TG4 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
 
 @Component
@@ -31,6 +32,8 @@ export struct GWythoff {
   @State private takeK: number = 1;
   @State private hintsMax: number = 1;
   @State private hintsLeft: number = 1;
+  /** RC719：仅展示状态；首次未读自动展开规则并立即持久记已读，下次默认紧凑，可随时用“怎么玩”重开。不参与AI/计分/日志/存档玩法。 */
+  @State private showHelp: boolean = false;
   @State private turn: number = 0; // 0 玩家 1 电脑思考
   @State private over: boolean = false;
   @State private msg: string = '';
@@ -45,6 +48,10 @@ export struct GWythoff {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    const introSeen: boolean = ProgressStore.introSeen('wythoff');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('wythoff');
+    console.info('RULESINTRO game=wythoff plays=' + String(ProgressStore.playsOf('wythoff')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     this.buildTable();
     this.reset();
     setTimeout(() => { this.runSelfTest(); }, 80);
@@ -421,7 +428,8 @@ export struct GWythoff {
   private pileBg(): string { return this.theme.surfaceAlt; }
 
   build() {
-    Column({ space: Space.xs }) {
+    Scroll() {
+      Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('威佐夫博弈')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
         Text(TG2('剩余 {0} 颗', this.a + this.b)).fontSize(FontSize.sm).fontColor(Palette.amber)
@@ -430,7 +438,10 @@ export struct GWythoff {
 
       Row({ space: Space.sm }) {
         Text(this.turn === 0 ? ('🪨 ' + TG('你的回合')) : ('🤖 ' + TG('电脑思考中…'))).fontSize(FontSize.xs).fontColor(this.theme.inkSoft).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF').backgroundColor(Palette.violet).height(32).padding({ left: 10, right: 10 })
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
       }
       .width('100%')
 
@@ -492,11 +503,19 @@ export struct GWythoff {
       }
       .width('100%')
 
-      Text(TG('规则：两堆石子，每次可从一堆取走任意正数颗，或从两堆同时取走相同颗数；拿到最后一颗石子者胜。困难电脑每步都会把局面交回必败态（较小者 = ⌊差×φ⌋），想赢就得每步也交回必败态。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(5)
+      if (this.showHelp) {
+        Text(TG('规则：两堆石子，每次可从一堆取走任意正数颗，或从两堆同时取走相同颗数；拿到最后一颗石子者胜。困难电脑每步都会把局面交回必败态（较小者 = ⌊差×φ⌋），想赢就得每步也交回必败态。'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(5)
+      }
     }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
+    .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })
     .alignItems(HorizontalAlign.Center)
+    }
+    .width('100%')
+    .height('100%')
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
+    .align(Alignment.Center)
   }
 }

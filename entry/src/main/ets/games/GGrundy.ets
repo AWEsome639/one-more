@@ -21,6 +21,7 @@ import { Haptics } from '../core/Haptics';
 import { TG, TG2, TG4 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
 
 @Component
@@ -38,6 +39,8 @@ export struct GGrundy {
   @State private moves: number = 0;
   @State private msg: string = '';
   @State private tickN: number = 0;
+  /** RC719：仅展示状态；首次未读自动展开规则并立即持久记已读，下次默认紧凑，可随时用“怎么玩”重开。不参与AI/计分/日志/存档玩法。 */
+  @State private showHelp: boolean = false;
 
   private diff: number = 2;
   private startedAt: number = 0;
@@ -47,6 +50,10 @@ export struct GGrundy {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    const introSeen: boolean = ProgressStore.introSeen('grundy');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('grundy');
+    console.info('RULESINTRO game=grundy plays=' + String(ProgressStore.playsOf('grundy')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     this.reset();
     setTimeout(() => { this.runSelfTest(); }, 80);
   }
@@ -375,7 +382,7 @@ export struct GGrundy {
   }
 
   build() {
-    Column() {
+    Scroll() {
       Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('格伦迪分堆')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
@@ -385,7 +392,10 @@ export struct GGrundy {
 
       Row({ space: Space.sm }) {
         Text(this.over ? TG('本局结束') : (this.turn === 0 ? TG('你的回合') : TG('电脑回合'))).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF').backgroundColor(Palette.violet).height(32).padding({ left: 10, right: 10 })
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
       }
       .width('100%')
 
@@ -426,17 +436,20 @@ export struct GGrundy {
       }
       .width('100%')
 
-      Text(TG('规则：开局一堆 20 颗石子。两人轮流选一堆（至少 3 颗），把它分成两堆不相等的正整数（如 5→1+4 或 2+3；不能 4→2+2）。1 颗或 2 颗的堆不能再拆。轮到谁没有任何可拆的堆，谁就输——没有和棋。困难电脑与提示使用 Sprague–Grundy 值：每堆 n 颗的 SG 值 g(n) 的异或和决定局面（0 是必败位）；g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0，所以开局 20 颗的异或和是 0（先手必败位）。困难档总把异或和 0 留给对手；普通档总拆最大的一堆且尽量只拆出 1；简单档随机拆。获胜得 100 分，落败得 20 分。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(22)
+      if (this.showHelp) {
+        Text(TG('规则：开局一堆 20 颗石子。两人轮流选一堆（至少 3 颗），把它分成两堆不相等的正整数（如 5→1+4 或 2+3；不能 4→2+2）。1 颗或 2 颗的堆不能再拆。轮到谁没有任何可拆的堆，谁就输——没有和棋。困难电脑与提示使用 Sprague–Grundy 值：每堆 n 颗的 SG 值 g(n) 的异或和决定局面（0 是必败位）；g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0，所以开局 20 颗的异或和是 0（先手必败位）。困难档总把异或和 0 留给对手；普通档总拆最大的一堆且尽量只拆出 1；简单档随机拆。获胜得 100 分，落败得 20 分。'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(22)
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
-      .padding({ left: Space.md, right: Space.md, top: Space.sm })
+      .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })
       .alignItems(HorizontalAlign.Center)
     }
     .width('100%')
     .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .alignItems(HorizontalAlign.Center)
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
+    .align(Alignment.Center)
   }
 }

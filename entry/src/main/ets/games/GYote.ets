@@ -36,6 +36,7 @@ import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
 import { LanMatch, Side } from '../core/LanMatch';
 
@@ -369,6 +370,8 @@ export struct GYote {
   @State private pOver: number = -1;
   @State private msg: string = '';
   @State private hintsLeft: number = 2;
+  /** RC719：仅展示状态；首次未读自动展开规则并立即持久记已读，下次默认紧凑，可随时用“怎么玩”重开。不参与AI/计分/日志/存档玩法。 */
+  @State private showHelp: boolean = false;
   @State private hintsMax: number = 2;
   @State private hintFrom: number = -1;
   @State private hintTo: number = -1;
@@ -388,6 +391,10 @@ export struct GYote {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    const introSeen: boolean = ProgressStore.introSeen('yote');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('yote');
+    console.info('RULESINTRO game=yote plays=' + String(ProgressStore.playsOf('yote')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     if (!LanMatch.isActive()) { this.runLanTest(); }
@@ -1022,7 +1029,7 @@ export struct GYote {
   }
 
   build() {
-    Column() {
+    Scroll() {
       Column({ space: 6 }) {
       Row({ space: Space.sm }) {
         Text(TG('约特棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(1)
@@ -1047,7 +1054,10 @@ export struct GYote {
       Row({ space: Space.sm }) {
         Text(this.statusText())
           .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.skInk()).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.skSoft())
+        Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF').backgroundColor(Palette.violet).height(32).padding({ left: 10, right: 10 })
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
       }
       .width('100%')
 
@@ -1084,17 +1094,20 @@ export struct GYote {
       }
       .width('100%')
 
-      Text(TG('规则：5×6 棋盘，双方各 12 颗；每回合落子、走一格或跳过相邻敌子到空格并再移除对手盘面一子（若还有）。吃光对手者胜；双方≤3 颗或三次重复局面和棋；无子可动者负；单跳、无额外回合。'))
-        .fontSize(FontSize.xxs).fontColor(this.skSoft()).textAlign(TextAlign.Center).maxLines(9)
+      if (this.showHelp) {
+        Text(TG('规则：5×6 棋盘，双方各 12 颗；每回合落子、走一格或跳过相邻敌子到空格并再移除对手盘面一子（若还有）。吃光对手者胜；双方≤3 颗或三次重复局面和棋；无子可动者负；单跳、无额外回合。'))
+          .fontSize(FontSize.xxs).fontColor(this.skSoft()).textAlign(TextAlign.Center).maxLines(9)
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
-      .padding({ left: Space.md, right: Space.md, top: 4 })
+      .padding({ left: Space.md, right: Space.md, top: 4, bottom: Space.lg })
       .alignItems(HorizontalAlign.Center)
     }
     .width('100%')
     .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .alignItems(HorizontalAlign.Center)
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
+    .align(Alignment.Center)
   }
 }

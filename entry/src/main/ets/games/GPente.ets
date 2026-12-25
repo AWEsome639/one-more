@@ -23,6 +23,7 @@ import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
 
 interface PRes {
@@ -55,6 +56,8 @@ export struct GPente {
   @State private turn: number = 0;
   @State private hintsMax: number = 2;
   @State private hintsLeft: number = 2;
+  /** RC719：仅展示状态；首次未读自动展开规则并立即持久记已读，下次默认紧凑，可随时用“怎么玩”重开。不参与AI/计分/日志/存档玩法。 */
+  @State private showHelp: boolean = false;
   @State private over: boolean = false;
   @State private msg: string = '';
   @State private moves: number = 0;
@@ -75,6 +78,10 @@ export struct GPente {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    const introSeen: boolean = ProgressStore.introSeen('pente');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('pente');
+    console.info('RULESINTRO game=pente plays=' + String(ProgressStore.playsOf('pente')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     this.reset();
     setTimeout(() => { this.runSelfTest(); }, 80);
   }
@@ -684,7 +691,7 @@ export struct GPente {
   }
 
   build() {
-    Column() {
+    Scroll() {
       Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('五子夹吃')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
@@ -702,7 +709,10 @@ export struct GPente {
 
       Row({ space: Space.sm }) {
         Text(this.over ? TG('本局结束') : (this.turn === 0 ? TG('你的回合') : TG('电脑回合'))).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF').backgroundColor(Palette.violet).height(32).padding({ left: 10, right: 10 })
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
       }
       .width('100%')
 
@@ -742,17 +752,20 @@ export struct GPente {
       }
       .width('100%')
 
-      Text(TG('规则：9×9，你执黑先下。横/竖/斜连成五子胜；落子后把对方恰好两颗相邻子夹在自己的两子间即吃掉，吃满 5 对（10 颗）也胜；下满无人达成则和棋。电脑：简单（提示 3，浅层）、普通（提示 2，两步）、困难（提示 1，四层 α-β），只读公开棋盘。胜 100、和 40、负 20 分。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(14)
+      if (this.showHelp) {
+        Text(TG('规则：9×9，你执黑先下。横/竖/斜连成五子胜；落子后把对方恰好两颗相邻子夹在自己的两子间即吃掉，吃满 5 对（10 颗）也胜；下满无人达成则和棋。电脑：简单（提示 3，浅层）、普通（提示 2，两步）、困难（提示 1，四层 α-β），只读公开棋盘。胜 100、和 40、负 20 分。'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(14)
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
-      .padding({ left: Space.md, right: Space.md, top: Space.sm })
+      .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })
       .alignItems(HorizontalAlign.Center)
     }
     .width('100%')
     .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .alignItems(HorizontalAlign.Center)
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
+    .align(Alignment.Center)
   }
 }

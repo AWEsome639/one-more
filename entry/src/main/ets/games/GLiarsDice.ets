@@ -25,6 +25,7 @@ import { Haptics } from '../core/Haptics';
 import { TG, TG2, TG4 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
 
 const LD_N: number = 5;
@@ -177,6 +178,8 @@ export struct GLiarsDice {
   @State private stepF: number = 1;
   @State private hintsMax: number = 2;
   @State private hintsLeft: number = 2;
+  /** RC719：仅展示状态；首次未读自动展开规则并立即持久记已读，下次默认紧凑，可随时用“怎么玩”重开。不参与AI/计分/日志/存档玩法。 */
+  @State private showHelp: boolean = false;
   @State private round: number = 1;
 
   private diff: number = 1;
@@ -191,6 +194,10 @@ export struct GLiarsDice {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    const introSeen: boolean = ProgressStore.introSeen('liars_dice');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('liars_dice');
+    console.info('RULESINTRO game=liars_dice plays=' + String(ProgressStore.playsOf('liars_dice')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     this.reset();
     setTimeout(() => { this.runSelfTest(); }, 80);
   }
@@ -625,7 +632,7 @@ export struct GLiarsDice {
   }
 
   build() {
-    Column() {
+    Scroll() {
       Column({ space: 6 }) {
       Row({ space: Space.sm }) {
         Text(TG('吹牛骰')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
@@ -644,7 +651,10 @@ export struct GLiarsDice {
       Row({ space: Space.sm }) {
         Text(this.over ? TG('本局结束') : (this.revealed ? TG('开牌揭晓') : (this.turn === 0 ? TG('你的回合') : TG('电脑思考中…'))))
           .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF').backgroundColor(Palette.violet).height(32).padding({ left: 10, right: 10 })
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
       }
       .width('100%')
 
@@ -722,17 +732,20 @@ export struct GLiarsDice {
       }
       .width('100%')
 
-      Text(TG('规则：各 5 颗骰子，1 不万能；叫牌须更大（数量更多，或同数量点数更大）；开牌数全场：达标挑战者输 1 颗，否则叫牌者输 1 颗；首轮你先叫，之后输家先叫；输光者败。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(8)
+      if (this.showHelp) {
+        Text(TG('规则：各 5 颗骰子，1 不万能；叫牌须更大（数量更多，或同数量点数更大）；开牌数全场：达标挑战者输 1 颗，否则叫牌者输 1 颗；首轮你先叫，之后输家先叫；输光者败。'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(8)
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
-      .padding({ left: Space.md, right: Space.md, top: 4 })
+      .padding({ left: Space.md, right: Space.md, top: 4, bottom: Space.lg })
       .alignItems(HorizontalAlign.Center)
     }
     .width('100%')
     .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .alignItems(HorizontalAlign.Center)
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
+    .align(Alignment.Center)
   }
 }

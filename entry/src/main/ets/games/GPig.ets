@@ -18,6 +18,7 @@ import { Haptics } from '../core/Haptics';
 import { TG, TG2, TG4 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
 
 @Component
@@ -33,6 +34,8 @@ export struct GPig {
   @State private turn: number = 0;
   @State private hintsMax: number = 2;
   @State private hintsLeft: number = 2;
+  /** RC719：仅展示状态；首次未读自动展开规则并立即持久记已读，下次默认紧凑，可随时用“怎么玩”重开。不参与AI/计分/日志/存档玩法。 */
+  @State private showHelp: boolean = false;
   @State private over: boolean = false;
   @State private msg: string = '';
   @State private dieShown: number = 0;
@@ -48,6 +51,10 @@ export struct GPig {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    const introSeen: boolean = ProgressStore.introSeen('pig');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('pig');
+    console.info('RULESINTRO game=pig plays=' + String(ProgressStore.playsOf('pig')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     this.reset();
     setTimeout(() => { this.runSelfTest(); }, 80);
   }
@@ -322,7 +329,7 @@ export struct GPig {
   // ───────── 界面 ─────────
 
   build() {
-    Column() {
+    Scroll() {
       Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('猪骰子')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
@@ -340,7 +347,10 @@ export struct GPig {
 
       Row({ space: Space.sm }) {
         Text(this.over ? TG('本局结束') : (this.turn === 0 ? TG('你的回合') : TG('电脑回合'))).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF').backgroundColor(Palette.violet).height(32).padding({ left: 10, right: 10 })
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
       }
       .width('100%')
 
@@ -373,17 +383,20 @@ export struct GPig {
       }
       .width('100%')
 
-      Text(TG('规则：一颗骰子，目标 100 分。轮到你时选「掷骰子」或「收手」：2–6 累加到本回合得分（可继续掷或收手）；1 使本回合分清零并轮到电脑；收手把本回合分永久加进总分。先到 100 分者胜，无和棋。电脑收手线：简单 10（提示 3）、普通 15（提示 2）、困难 20（提示 1）。提示按 20 分线建议掷/收：每次掷骰的期望点数增益为 3.33 分（掷出 1 时该次增益为 0，未计爆骰损失的回合分），但 1/6 概率爆骰并丢掉本回合已攒的分。胜 100 分，负 20 分。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(24)
+      if (this.showHelp) {
+        Text(TG('规则：一颗骰子，目标 100 分。轮到你时选「掷骰子」或「收手」：2–6 累加到本回合得分（可继续掷或收手）；1 使本回合分清零并轮到电脑；收手把本回合分永久加进总分。先到 100 分者胜，无和棋。电脑收手线：简单 10（提示 3）、普通 15（提示 2）、困难 20（提示 1）。提示按 20 分线建议掷/收：每次掷骰的期望点数增益为 3.33 分（掷出 1 时该次增益为 0，未计爆骰损失的回合分），但 1/6 概率爆骰并丢掉本回合已攒的分。胜 100 分，负 20 分。'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(24)
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
-      .padding({ left: Space.md, right: Space.md, top: Space.sm })
+      .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })
       .alignItems(HorizontalAlign.Center)
     }
     .width('100%')
     .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .alignItems(HorizontalAlign.Center)
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
+    .align(Alignment.Center)
   }
 }

@@ -21,6 +21,7 @@ import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
 
 @Component
@@ -38,6 +39,8 @@ export struct GKayles {
   @State private moves: number = 0;
   @State private msg: string = '';
   @State private tickN: number = 0;
+  /** RC719：仅展示状态；首次未读自动展开规则并立即持久记已读，下次默认紧凑，可随时用“怎么玩”重开。不参与AI/计分/日志/存档玩法。 */
+  @State private showHelp: boolean = false;
 
   private diff: number = 2;
   private startedAt: number = 0;
@@ -47,6 +50,10 @@ export struct GKayles {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    const introSeen: boolean = ProgressStore.introSeen('kayles');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('kayles');
+    console.info('RULESINTRO game=kayles plays=' + String(ProgressStore.playsOf('kayles')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     this.reset();
     setTimeout(() => { this.runSelfTest(); }, 80);
   }
@@ -320,7 +327,7 @@ export struct GKayles {
   private fallenCount(): number { return 13 - this.popcount(this.pinsMask); }
 
   build() {
-    Column() {
+    Scroll() {
       Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('凯尔斯保龄球')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
@@ -330,7 +337,10 @@ export struct GKayles {
 
       Row({ space: Space.sm }) {
         Text(this.over ? TG('本局结束') : (this.turn === 0 ? TG('你的回合') : TG('电脑回合'))).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF').backgroundColor(Palette.violet).height(32).padding({ left: 10, right: 10 })
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
       }
       .width('100%')
 
@@ -369,17 +379,20 @@ export struct GKayles {
       }
       .width('100%')
 
-      Text(TG('规则：13 只保龄瓶排成一排。两人轮流出手——每次倒掉 1 只，或倒相邻的 2 只（中间隔着已倒的瓶就不算相邻）。倒掉最后一只瓶者获胜。困难电脑与提示使用 Sprague–Grundy 值：每一段连续瓶子的 SG 值异或和决定局面；把异或和 0（必败位）留给对手就是最优。获胜得 100 分，落败得 20 分。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(10)
+      if (this.showHelp) {
+        Text(TG('规则：13 只保龄瓶排成一排。两人轮流出手——每次倒掉 1 只，或倒相邻的 2 只（中间隔着已倒的瓶就不算相邻）。倒掉最后一只瓶者获胜。困难电脑与提示使用 Sprague–Grundy 值：每一段连续瓶子的 SG 值异或和决定局面；把异或和 0（必败位）留给对手就是最优。获胜得 100 分，落败得 20 分。'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(10)
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
-      .padding({ left: Space.md, right: Space.md, top: Space.sm })
+      .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })
       .alignItems(HorizontalAlign.Center)
     }
     .width('100%')
     .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .alignItems(HorizontalAlign.Center)
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
+    .align(Alignment.Center)
   }
 }

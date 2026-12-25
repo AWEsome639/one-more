@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { TG, TG2, TG4 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
 
 @Component
@@ -39,6 +40,8 @@ export struct GGoofspiel {
   @State private over: boolean = false;
   @State private msg: string = '';
   @State private tickN: number = 0;
+  /** RC719：仅展示状态；首次未读自动展开规则并立即持久记已读，下次默认紧凑，可随时用“怎么玩”重开。不参与AI/计分/日志/存档玩法。 */
+  @State private showHelp: boolean = false;
 
   private diff: number = 2;
   private rngState: number = 1;
@@ -47,6 +50,10 @@ export struct GGoofspiel {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    const introSeen: boolean = ProgressStore.introSeen('goofspiel');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('goofspiel');
+    console.info('RULESINTRO game=goofspiel plays=' + String(ProgressStore.playsOf('goofspiel')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     this.reset();
     this.runWhyTest();
     setTimeout(() => { this.runSelfTest(); }, 80);
@@ -400,7 +407,8 @@ export struct GGoofspiel {
   private bidList(): number[] { return this.playerBids; }
 
   build() {
-    Column({ space: Space.xs }) {
+    Scroll() {
+      Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('竞价战争')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
         Text(TG2('第 {0} / {1} 轮', this.round, this.total)).fontSize(FontSize.sm).fontColor(Palette.violet)
@@ -409,7 +417,10 @@ export struct GGoofspiel {
 
       Row({ space: Space.sm }) {
         Text('🏆 ' + TG2('你 {0} : 电脑 {1}', this.playerScore, this.aiScore)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Palette.emerald).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF').backgroundColor(Palette.violet).height(32).padding({ left: 10, right: 10 })
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
       }
       .width('100%')
 
@@ -451,11 +462,19 @@ export struct GGoofspiel {
       }
       .width('100%')
 
-      Text(TG('规则：双方各有出价牌 1..N，奖赏牌 1..N 逐轮翻出。每轮各秘密出一张未用过的牌：出价高者得本轮奖赏分，平局无人得分；N 轮后总分高者胜（平局不算赢）。出价牌用过即弃；电脑只凭公开信息出价，不会偷看你的选择。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(7)
+      if (this.showHelp) {
+        Text(TG('规则：双方各有出价牌 1..N，奖赏牌 1..N 逐轮翻出。每轮各秘密出一张未用过的牌：出价高者得本轮奖赏分，平局无人得分；N 轮后总分高者胜（平局不算赢）。出价牌用过即弃；电脑只凭公开信息出价，不会偷看你的选择。'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(7)
+      }
     }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
+    .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })
     .alignItems(HorizontalAlign.Center)
+    }
+    .width('100%')
+    .height('100%')
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
+    .align(Alignment.Center)
   }
 }

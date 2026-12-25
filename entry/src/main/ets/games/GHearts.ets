@@ -18,6 +18,7 @@ import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
 
 @Component
@@ -39,6 +40,8 @@ export struct GHearts {
   @State private over: boolean = false;
   @State private msg: string = '';
   @State private tickN: number = 0;
+  /** RC719：仅展示状态；首次未读自动展开规则并立即持久记已读，下次默认紧凑，可随时用“怎么玩”重开。不参与AI/计分/日志/存档玩法。 */
+  @State private showHelp: boolean = false;
 
   private aiHands: number[][] = [[], [], []];
   private rawPoints: number[] = [0, 0, 0, 0];
@@ -50,6 +53,10 @@ export struct GHearts {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    const introSeen: boolean = ProgressStore.introSeen('hearts');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('hearts');
+    console.info('RULESINTRO game=hearts plays=' + String(ProgressStore.playsOf('hearts')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     this.reset();
     setTimeout(() => { this.runSelfTest(); }, 80);
   }
@@ -558,7 +565,7 @@ export struct GHearts {
   }
 
   build() {
-    Column() {
+    Scroll() {
       Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('红心大战')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
@@ -568,7 +575,10 @@ export struct GHearts {
 
       Row({ space: Space.sm }) {
         Text('♥ ' + TG2('你的罚分 {0}', this.myPoints)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(Palette.rose).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF').backgroundColor(Palette.violet).height(32).padding({ left: 10, right: 10 })
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
       }
       .width('100%')
 
@@ -610,17 +620,20 @@ export struct GHearts {
       }
       .width('100%')
 
-      Text(TG('规则（无传牌）：4 人各 13 张、共 13 墩；每墩出一张并必须跟首张花色，无该花色可垫任意牌。红心每张罚 1 分，黑桃 Q 罚 13 分，罚分越低越好；持 ♣2 者首墩先出 ♣2，首墩不能出红心或黑桃 Q（手里只剩罚分牌除外）；红心被垫出后「破」才能领出红心（只剩红心除外）。一人收齐全部红心与黑桃 Q（26 分）则他得 0 分、其余三家各得 26 分。最低罚分胜，并列最低算过关；得分 = max(20, 100 − 5 × 你的罚分)。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(10)
+      if (this.showHelp) {
+        Text(TG('规则（无传牌）：4 人各 13 张、共 13 墩；每墩出一张并必须跟首张花色，无该花色可垫任意牌。红心每张罚 1 分，黑桃 Q 罚 13 分，罚分越低越好；持 ♣2 者首墩先出 ♣2，首墩不能出红心或黑桃 Q（手里只剩罚分牌除外）；红心被垫出后「破」才能领出红心（只剩红心除外）。一人收齐全部红心与黑桃 Q（26 分）则他得 0 分、其余三家各得 26 分。最低罚分胜，并列最低算过关；得分 = max(20, 100 − 5 × 你的罚分)。'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(10)
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
-      .padding({ left: Space.md, right: Space.md, top: Space.sm })
+      .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })
       .alignItems(HorizontalAlign.Center)
     }
     .width('100%')
     .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .alignItems(HorizontalAlign.Center)
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
+    .align(Alignment.Center)
   }
 }

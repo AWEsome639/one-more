@@ -1247,6 +1247,46 @@ def main():
         'this.showHelp' not in chop_prefix[chop_prefix.index("// ───────── 三档 AI"):chop_prefix.index("// ───────── 三档 AI") + 6000] if '// ───────── 三档 AI' in chop_prefix else True,
     ))))
 
+    # RC719/RC720: rollout of first-view auto-expanded rules -> persistent seen -> compact page with full18 how-to button to 14 more long-rule games.
+    # Presentation only: same rule strings reused, duplicate hint counter moved into existing hint button, no rule/AI/logic edits.
+    # RC720 visual fix after device screenshots: root is a scrollable centered viewport with bottom breathing room; compact stays centered, long expanded help can scroll to every last line instead of being clipped.
+    rc719_rollout = [
+        ('GEuclid', 'euclid'), ('GGoofspiel', 'goofspiel'), ('GHearts', 'hearts'), ('GGrundy', 'grundy'),
+        ('GKayles', 'kayles'), ('GKnightsKnaves', 'knights_knaves'), ('GLiarsDice', 'liars_dice'),
+        ('GPente', 'pente'), ('GPataxx', 'ataxx'), ('GPGobblet', 'gobblet'), ('GPig', 'pig'),
+        ('GTreblecross', 'treblecross'), ('GWythoff', 'wythoff'), ('GYote', 'yote'),
+    ]
+    rc719_ok = True
+    for fname, gid in rc719_rollout:
+        gsrc = io.open(os.path.join(GAMES, fname + '.ets'), encoding='utf-8').read()
+        gab_start = gsrc.find('  aboutToAppear(): void {')
+        gab_end = gsrc.find('\n  }', gab_start) if gab_start >= 0 else -1
+        gab = gsrc[gab_start:gab_end] if gab_start >= 0 and gab_end > gab_start else ''
+        gparts_ok = (
+            gsrc.count("import { ProgressStore } from '../core/ProgressStore';") == 1
+            and gsrc.count('@State private showHelp: boolean = false;') == 1
+            and gab.count("const introSeen: boolean = ProgressStore.introSeen('" + gid + "');") == 1
+            and gab.count("this.showHelp = !introSeen;") == 1
+            and gab.count("ProgressStore.markIntroSeen('" + gid + "');") == 1
+            and gab.count("'RULESINTRO game=" + gid + " plays='") == 1
+            and (gab.index("this.showHelp = !introSeen;") < gab.index("ProgressStore.markIntroSeen('" + gid + "');") < gab.index('this.reset();') if 'this.reset();' in gab else False)
+            and gsrc.count("Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾'))") == 1
+            and gsrc.count("Haptics.tick(); this.showHelp = !this.showHelp;") == 1
+            and "Text('💡 ' + TG2('提示 {0} / {1}'" not in gsrc
+            and gsrc.count('if (this.showHelp) {') == 1
+            and gsrc.count("Text(TG('规则") == 1
+            and gsrc.index("if (this.showHelp) {") < gsrc.index("Text(TG('规则")
+            and '  build() {\n    Scroll() {' in gsrc
+            and gsrc.count('.scrollBar(BarState.Off)') == 1
+            and gsrc.count('.edgeEffect(EdgeEffect.Spring)') == 1
+            and gsrc.count('.align(Alignment.Center)') == 1
+            and gsrc.count('bottom: Space.lg') == 1
+        )
+        if not gparts_ok:
+            rc719_ok = False
+            print('RC719 rollout missing/incorrect in', fname, gid)
+    checks.append(('RC719 first-view rules rollout + RC720 scroll fix to 14 more long-rule games (euclid goofspiel hearts grundy kayles knights_knaves liars_dice pente ataxx gobblet pig treblecross wythoff yote): each imports ProgressStore, has display-only showHelp state, auto-expands only when introSeen false then immediately persists mark seen with RULESINTRO log, replaces duplicate hint-count caption with existing full18 how-to toggle, wraps unchanged rule paragraph in if(showHelp), root becomes a centered Scroll with off-grid bars and bottom padding so expanded help never clips below viewport, keeps hint button count and all gameplay/AI/score/log paths intact', rc719_ok and len(rc719_rollout) == 14))
+
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
     oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
     oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
@@ -1289,7 +1329,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC718_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC720_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

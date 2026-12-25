@@ -14,6 +14,7 @@ import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
 
 @Component
@@ -31,6 +32,8 @@ export struct GEuclid {
   @State private over: boolean = false;
   @State private msg: string = '';
   @State private tickN: number = 0;
+  /** RC719：仅展示状态；首次未读自动展开规则并立即持久记已读，下次默认紧凑，可随时用“怎么玩”重开。不参与AI/计分/日志/存档玩法。 */
+  @State private showHelp: boolean = false;
 
   private diff: number = 2;
   private turnsByPlayer: number = 0;
@@ -41,6 +44,10 @@ export struct GEuclid {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    const introSeen: boolean = ProgressStore.introSeen('euclid');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('euclid');
+    console.info('RULESINTRO game=euclid plays=' + String(ProgressStore.playsOf('euclid')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     this.buildTable();
     this.reset();
     setTimeout(() => { this.runSelfTest(); }, 80);
@@ -370,7 +377,8 @@ export struct GEuclid {
   private smallNumber(): number { return this.smallOf(this.a, this.b); }
 
   build() {
-    Column({ space: Space.xs }) {
+    Scroll() {
+      Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('欧几里得游戏')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
         Text('φ ≈ 1.618').fontSize(FontSize.sm).fontColor(Palette.amber)
@@ -379,7 +387,10 @@ export struct GEuclid {
 
       Row({ space: Space.sm }) {
         Text(this.turn === 0 ? ('🧮 ' + TG('你的回合')) : ('🤖 ' + TG('电脑思考中…'))).fontSize(FontSize.xs).fontColor(this.theme.inkSoft).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF').backgroundColor(Palette.violet).height(32).padding({ left: 10, right: 10 })
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
       }
       .width('100%')
 
@@ -427,11 +438,19 @@ export struct GEuclid {
       }
       .width('100%')
 
-      Text(TG('规则：两数正整数；每步把较大数减去较小数的任意正倍数（结果≥0）；谁把任一数减到 0 谁获胜。两数之比 ≥ φ≈1.618（且不等）时是必胜位，可一步交给必败态；困难电脑每步都这样走。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(6)
+      if (this.showHelp) {
+        Text(TG('规则：两数正整数；每步把较大数减去较小数的任意正倍数（结果≥0）；谁把任一数减到 0 谁获胜。两数之比 ≥ φ≈1.618（且不等）时是必胜位，可一步交给必败态；困难电脑每步都这样走。'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(6)
+      }
     }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
+    .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })
     .alignItems(HorizontalAlign.Center)
+    }
+    .width('100%')
+    .height('100%')
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
+    .align(Alignment.Center)
   }
 }

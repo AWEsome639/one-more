@@ -23,6 +23,7 @@ import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
 import { LanMatch, Side } from '../core/LanMatch';
 
@@ -77,6 +78,8 @@ export struct GPGobblet {
   @State private hintTo: number = -1;
   @State private hintsMax: number = 2;
   @State private hintsLeft: number = 2;
+  /** RC719：仅展示状态；首次未读自动展开规则并立即持久记已读，下次默认紧凑，可随时用“怎么玩”重开。不参与AI/计分/日志/存档玩法。 */
+  @State private showHelp: boolean = false;
   @State private moves: number = 0;
 
   private stacks: number[][] = [];
@@ -98,6 +101,10 @@ export struct GPGobblet {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    const introSeen: boolean = ProgressStore.introSeen('gobblet');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('gobblet');
+    console.info('RULESINTRO game=gobblet plays=' + String(ProgressStore.playsOf('gobblet')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
     if (!LanMatch.isActive()) { this.runLanTest(); }
@@ -1162,7 +1169,7 @@ export struct GPGobblet {
   }
 
   build() {
-    Column() {
+    Scroll() {
       Column({ space: 5 }) {
       Row({ space: Space.sm }) {
         Text(TG('吞噬井字棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
@@ -1180,7 +1187,10 @@ export struct GPGobblet {
 
       Row({ space: Space.sm }) {
         Text(this.over ? TG('本局结束') : (LanMatch.isActive() ? (LanMatch.myTurn() && !LanMatch.isPaused() ? TG('你的回合') : TG('对手回合')) : (this.turn === 0 ? TG('你的回合') : TG('电脑回合')))).fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF').backgroundColor(Palette.violet).height(32).padding({ left: 10, right: 10 })
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
       }
       .width('100%')
 
@@ -1267,18 +1277,21 @@ export struct GPGobblet {
       .width('100%')
 
       if (!LanMatch.isActive()) {
-        Text(TG('规则：3×3 棋盘，双方各有大、中、小棋子 2 枚。每回合可：① 从手牌放一枚到空格，或盖住任何更小的棋子（包括自己的）；② 移动盘面上己方可见的顶子到空格或盖住更小的棋子，移走后露出下面被盖的棋子。先让 3 枚己方顶子横、竖或斜连成一线者胜；若行动后双方同时三连，判行动方胜。同一局面出现三次则和棋（本作规则）。电脑：简单 1 层、普通 2 层、困难 3 层 α-β，只读公开棋盘。胜 100、和 40、负 20 分。'))
-          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(11)
+        if (this.showHelp) {
+          Text(TG('规则：3×3 棋盘，双方各有大、中、小棋子 2 枚。每回合可：① 从手牌放一枚到空格，或盖住任何更小的棋子（包括自己的）；② 移动盘面上己方可见的顶子到空格或盖住更小的棋子，移走后露出下面被盖的棋子。先让 3 枚己方顶子横、竖或斜连成一线者胜；若行动后双方同时三连，判行动方胜。同一局面出现三次则和棋（本作规则）。电脑：简单 1 层、普通 2 层、困难 3 层 α-β，只读公开棋盘。胜 100、和 40、负 20 分。'))
+            .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(11)
+        }
       }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
-      .padding({ left: Space.md, right: Space.md, top: 4 })
+      .padding({ left: Space.md, right: Space.md, top: 4, bottom: Space.lg })
       .alignItems(HorizontalAlign.Center)
     }
     .width('100%')
     .height('100%')
-    .justifyContent(FlexAlign.Center)
-    .alignItems(HorizontalAlign.Center)
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
+    .align(Alignment.Center)
   }
 }

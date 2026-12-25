@@ -15,6 +15,7 @@ import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
+import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
 
 @Component
@@ -36,6 +37,8 @@ export struct GKnightsKnaves {
   @State private kind: number[] = [];
   @State private tgt: number[] = [];
   @State private tickN: number = 0;
+  /** RC719：仅展示状态；首次未读自动展开规则并立即持久记已读，下次默认紧凑，可随时用“怎么玩”重开。不参与AI/计分/日志/存档玩法。 */
+  @State private showHelp: boolean = false;
 
   private diff: number = 1;
   private solMask: number = 0; // 真实答案位掩码（bit i = 1 表示第 i 人是骑士）
@@ -48,6 +51,10 @@ export struct GKnightsKnaves {
 
   aboutToAppear(): void {
     LanRace.noteStart();
+    const introSeen: boolean = ProgressStore.introSeen('knights_knaves');
+    this.showHelp = !introSeen;
+    ProgressStore.markIntroSeen('knights_knaves');
+    console.info('RULESINTRO game=knights_knaves plays=' + String(ProgressStore.playsOf('knights_knaves')) + ' introSeen=' + String(introSeen) + ' showHelp=' + String(this.showHelp));
     this.reset();
     setTimeout(() => { this.runSelfTest(); }, 80);
   }
@@ -402,7 +409,8 @@ export struct GKnightsKnaves {
   }
 
   build() {
-    Column({ space: Space.xs }) {
+    Scroll() {
+      Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('骑士与无赖')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
         Text(TG2('岛民 {0} 人', this.n)).fontSize(FontSize.sm).fontColor(Palette.violet)
@@ -411,7 +419,10 @@ export struct GKnightsKnaves {
 
       Row({ space: Space.sm }) {
         Text(TG('骑士说真话 · 无赖说假话')).fontSize(FontSize.xs).fontColor(this.theme.inkSoft).layoutWeight(1)
-        Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax)).fontSize(FontSize.xs).fontColor(this.theme.inkSoft)
+        Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾')).fontSize(FontSize.xs).fontWeight(FontWeight.Bold)
+          .fontColor('#FFFFFF').backgroundColor(Palette.violet).height(32).padding({ left: 10, right: 10 })
+          .stateStyles({ pressed: { .scale({ x: 0.96, y: 0.96 }) }, normal: { .scale({ x: 1, y: 1 }) } })
+          .onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })
       }
       .width('100%')
 
@@ -456,11 +467,19 @@ export struct GKnightsKnaves {
       }
       .width('100%')
 
-      Text(TG('规则：每人不是永远说真话的骑士，就是永远说假话的无赖。每条陈述都出自某位居民本人；为每人选定身份后点「提交」，全部正确即通关。答错可改，每次答错或使用提示扣 15 分。'))
-        .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(4)
+      if (this.showHelp) {
+        Text(TG('规则：每人不是永远说真话的骑士，就是永远说假话的无赖。每条陈述都出自某位居民本人；为每人选定身份后点「提交」，全部正确即通关。答错可改，每次答错或使用提示扣 15 分。'))
+          .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(4)
+      }
     }
     .width('100%')
-    .padding({ left: Space.md, right: Space.md, top: Space.sm })
+    .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })
     .alignItems(HorizontalAlign.Center)
+    }
+    .width('100%')
+    .height('100%')
+    .scrollBar(BarState.Off)
+    .edgeEffect(EdgeEffect.Spring)
+    .align(Alignment.Center)
   }
 }
