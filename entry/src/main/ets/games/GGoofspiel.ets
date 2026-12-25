@@ -467,6 +467,14 @@ export struct GGoofspiel {
         Text(TG('规则：双方各有出价牌 1..N，奖赏牌 1..N 逐轮翻出。每轮各秘密出一张未用过的牌：出价高者得本轮奖赏分，平局无人得分；N 轮后总分高者胜（平局不算赢）。出价牌用过即弃；电脑只凭公开信息出价，不会偷看你的选择。'))
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(7)
       }
+
+      // RC727：豆包CLI原生原创水粉插画《双猫举空白牌争星形奖牌》。仅已读紧凑态放按钮下作纯装饰；无文字/点击/判定，展开规则时隐藏，不改变玩法/计分/AI/存档。
+      if (!this.showHelp) {
+        Image($r('app.media.goofspiel_cat_bidders_art'))
+          .width(176).height(176).objectFit(ImageFit.Contain).borderRadius(24)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })

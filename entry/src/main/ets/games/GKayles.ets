@@ -384,6 +384,14 @@ export struct GKayles {
         Text(TG('规则：13 只保龄瓶排成一排。两人轮流出手——每次倒掉 1 只，或倒相邻的 2 只（中间隔着已倒的瓶就不算相邻）。倒掉最后一只瓶者获胜。困难电脑与提示使用 Sprague–Grundy 值：每一段连续瓶子的 SG 值异或和决定局面；把异或和 0（必败位）留给对手就是最优。获胜得 100 分，落败得 20 分。'))
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(10)
       }
+
+      // RC727：豆包CLI原生原创水粉插画《紫橙小老鼠推木球与木瓶》。仅已读紧凑态放按钮下作纯装饰；无文字/点击/判定，展开规则时隐藏，不改变玩法/计分/AI/存档。
+      if (!this.showHelp) {
+        Image($r('app.media.kayles_mouse_bowlers_art'))
+          .width(176).height(176).objectFit(ImageFit.Contain).borderRadius(24)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })

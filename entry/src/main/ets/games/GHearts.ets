@@ -625,6 +625,14 @@ export struct GHearts {
         Text(TG('规则（无传牌）：4 人各 13 张、共 13 墩；每墩出一张并必须跟首张花色，无该花色可垫任意牌。红心每张罚 1 分，黑桃 Q 罚 13 分，罚分越低越好；持 ♣2 者首墩先出 ♣2，首墩不能出红心或黑桃 Q（手里只剩罚分牌除外）；红心被垫出后「破」才能领出红心（只剩红心除外）。一人收齐全部红心与黑桃 Q（26 分）则他得 0 分、其余三家各得 26 分。最低罚分胜，并列最低算过关；得分 = max(20, 100 − 5 × 你的罚分)。'))
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(10)
       }
+
+      // RC727：豆包CLI原生原创水粉插画《紫兔与暖橙小熊共捧爱心气球》。仅已读紧凑态放按钮下作纯装饰；无文字/点击/判定，展开规则时隐藏，不改变玩法/计分/AI/存档。
+      if (!this.showHelp) {
+        Image($r('app.media.hearts_bunny_bear_hearts_art'))
+          .width(176).height(176).objectFit(ImageFit.Contain).borderRadius(24)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })

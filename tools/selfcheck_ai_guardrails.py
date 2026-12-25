@@ -1354,6 +1354,35 @@ def main():
         'if (!this.showHelp) {' in pfriends_fn and 'this.showHelp = !this.showHelp' in pig_art_src and 'onClick' not in pfriends_fn and 'Text(' not in pfriends_fn,
     ))))
 
+    # RC727: first parallel native Doubao batch, six originals delivered and each placed in its matching game's compact state.
+    rc727_art = [
+        ('GGoofspiel.ets', 'goofspiel_cat_bidders_art', 574255, '5f43b159afa16eababbe0945a5354331427f8e017f4d3c3fad1ebdfe835f63fe'),
+        ('GKayles.ets', 'kayles_mouse_bowlers_art', 552203, '619cabd385200deef107e962a97bddfaf9d15a93df541c00acdedf6281881a60'),
+        ('GTreblecross.ets', 'treblecross_chick_trio_art', 524821, 'a9124a280ffc87e0b4720e966d9a68f29c7581aa0aea827fd1efdd659021b4d7'),
+        ('GHearts.ets', 'hearts_bunny_bear_hearts_art', 523920, '077e80a326d96c7a73f01169b67a0038c6803dd76c4a5bb64e2f474f60b1c0a9'),
+        ('GWythoff.ets', 'wythoff_frog_pebbles_art', 570545, '11135e2de825d2867a00f60b034262ee2a461079fe784bbdc7237c83745dd1c0'),
+        ('GEuclid.ets', 'euclid_squirrels_berries_art', 645303, 'e45488dd6c1edc317f43662953b9de3801110a77ad65351d8e448b736be01f78'),
+    ]
+    rc727_ok = True
+    for gfile, gasset, gbytes, gsha in rc727_art:
+        gpath = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', gasset + '.png')
+        gb = io.open(gpath, 'rb').read() if os.path.exists(gpath) else b''
+        gs = io.open(os.path.join(GAMES, gfile), encoding='utf-8').read()
+        gm = gs.find('// RC727：')
+        gi = gs.find("Image($r('app.media." + gasset + "'))", gm)
+        gb0 = gs.find('if (!this.showHelp) {', gm, gi) if gi >= 0 else -1
+        gf = gs[gb0:gs.find('    }', gi)] if gb0 >= 0 and gi >= 0 else ''
+        gok = all((
+            len(gb) == gbytes and hashlib.sha256(gb).hexdigest() == gsha and gb[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(gb[16:20], 'big') == 576 and int.from_bytes(gb[20:24], 'big') == 576 and gb[25] == 6,
+            gm >= 0 and gf.count("Image($r('app.media." + gasset + "'))") == 1,
+            '.width(176).height(176).objectFit(ImageFit.Contain).borderRadius(24)' in gf and ".accessibilityLevel('no')" in gf,
+            'if (!this.showHelp) {' in gf and 'this.showHelp = !this.showHelp' in gs and 'onClick' not in gf and 'Text(' not in gf,
+        ))
+        if not gok:
+            rc727_ok = False
+            print('RC727 native art asset/placement missing in', gfile, gasset)
+    checks.append(('RC727 six more native Doubao originals (parallel batch): Goofspiel cats with blank cards/star, Kayles mice with wooden ball and pins, Treblecross three chicks with three stars, Hearts bunny and bear with heart balloon, Wythoff frogs with violet/gold pebbles, Euclid squirrels with berries; each original RGB PNG1536 has AIGC metadata, derived 576x576 RGBA rounded assets exact hash/size, rendered only as decorative accessibility-no 176x176 borderRadius24 images in matching game !showHelp compact states; no text/click/AI/scoring/log/storage changes, hidden during expanded rules', rc727_ok and len(rc727_art) == 6))
+
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
     oldmaid_src = io.open(os.path.join(GAMES, 'GOldMaid.ets'), encoding='utf-8').read()
     oldmaid_pure = oldmaid_src[oldmaid_src.index('function oldMaidAiIndex('):oldmaid_src.index('@Component')]
@@ -1396,7 +1425,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC726_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC727_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

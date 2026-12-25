@@ -443,6 +443,14 @@ export struct GEuclid {
         Text(TG('规则：两数正整数；每步把较大数减去较小数的任意正倍数（结果≥0）；谁把任一数减到 0 谁获胜。两数之比 ≥ φ≈1.618（且不等）时是必胜位，可一步交给必败态；困难电脑每步都这样走。'))
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(6)
       }
+
+      // RC727：豆包CLI原生原创水粉插画《紫橙小松鼠分装浆果》。仅已读紧凑态放按钮下作纯装饰；无文字/点击/判定，展开规则时隐藏，不改变玩法/计分/AI/存档。
+      if (!this.showHelp) {
+        Image($r('app.media.euclid_squirrels_berries_art'))
+          .width(176).height(176).objectFit(ImageFit.Contain).borderRadius(24)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })

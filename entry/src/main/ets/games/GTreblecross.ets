@@ -439,6 +439,14 @@ export struct GTreblecross {
         Text(TG('规则：12 格排成一行，轮流在空格落 X。谁先让横向连续三格都是 X，谁就立即获胜；12 格填满前必然出现三连，所以没有和棋。困难电脑与提示用全部 4096 个状态的精确 W/L/D 逆推（N=12 开局是后手必胜位）：困难会最快取胜、最慢落败；普通档会立即取胜，并尽量不把下一步连三的机会送给对手；简单档随机落子。获胜得 100 分，负或和得 20 分。'))
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(22)
       }
+
+      // RC727：豆包CLI原生原创水粉插画《紫、奶白、橙三只小雏鸟与三颗金星》。仅已读紧凑态放按钮下作纯装饰；无文字/点击/判定，展开规则时隐藏，不改变玩法/计分/AI/存档。
+      if (!this.showHelp) {
+        Image($r('app.media.treblecross_chick_trio_art'))
+          .width(176).height(176).objectFit(ImageFit.Contain).borderRadius(24)
+          .margin({ top: Space.xs })
+          .accessibilityLevel('no')
+      }
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
