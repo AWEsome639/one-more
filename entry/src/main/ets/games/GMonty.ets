@@ -323,11 +323,29 @@ export struct GMonty {
       .width('100%')
 
       if (this.phase === 1 && !this.over) {
+        // RC739：全18语phase1运行态实拍，两枚半宽14fp决策钮用默认留白时，11语共16处带门编号的动态译文被省略号截短（右钮紫色为换门，左钮主题浅底为保持）。
+        // 保留两行各两枚/等宽/44vp高/原配色与decide处理器，只释放左右内边距并用既有的单行自适应字号（14fp上限、10fp下限）；真实放不下才省略，不改任何译文或逻辑。
         Row({ space: Space.xs }) {
           Button(TG2('保持 {0} 号门', this.pick + 1)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
+            .padding({ left: 2, right: 2 })
+            .labelStyle({
+              minFontSize: 10,
+              maxFontSize: FontSize.sm,
+              maxLines: 1,
+              overflow: TextOverflow.Ellipsis,
+              heightAdaptivePolicy: TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST
+            })
             .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(44).layoutWeight(1)
             .onClick(() => { this.decide(false); })
           Button(TG2('换到 {0} 号门', this.otherClosed(this.pick, this.opened) + 1)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
+            .padding({ left: 2, right: 2 })
+            .labelStyle({
+              minFontSize: 10,
+              maxFontSize: FontSize.sm,
+              maxLines: 1,
+              overflow: TextOverflow.Ellipsis,
+              heightAdaptivePolicy: TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST
+            })
             .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(44).layoutWeight(1)
             .onClick(() => { this.decide(true); })
         }

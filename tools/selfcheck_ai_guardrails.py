@@ -1529,6 +1529,17 @@ def main():
         "Button(TG('提示') + ' (' + String(this.hintsLeft) + ')')" in monty_source_738 and "Button(TG('重开')).fontSize(FontSize.sm)" in monty_source_738,
     ))))
 
+    # RC739: 18-language Monty Hall phase1 runtime audit found 16 truncated stay/switch labels across11 languages; keep equal half-width buttons and let only overlong labels shrink from14fp to a10fp floor.
+    monty_runtime_739 = io.open(os.path.join(GAMES, 'GMonty.ets'), encoding='utf-8').read()
+    checks.append(('RC739 Monty Hall phase1 dynamic Stay/Switch controls readable in every language: existing two half-width TG2 buttons keep layoutWeight1, height44vp, theme-surface ink left / violet white right, original stay pick+1 and switch otherClosed+1 labels and decide(false/true) handlers; both gain left/right2vp padding and the project-proven single-line adaptive labelStyle with minFontSize10, maxFontSize sm14, maxLines1, ellipsis fallback and MIN_FONT_SIZE_FIRST, so only overlong labels shrink; bottom Hint/Restart untouched; no DICT, host title, art or logic changes', all((
+        monty_runtime_739.count(".labelStyle({") == 2 and monty_runtime_739.count("minFontSize: 10,") == 2 and monty_runtime_739.count("maxFontSize: FontSize.sm,") == 2 and monty_runtime_739.count("maxLines: 1,") == 2 and monty_runtime_739.count("overflow: TextOverflow.Ellipsis,") == 2 and monty_runtime_739.count("heightAdaptivePolicy: TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST") == 2,
+        monty_runtime_739.count(".padding({ left: 2, right: 2 })") == 3 and monty_runtime_739.count(".height(44).layoutWeight(1)") == 2 and monty_runtime_739.count(".height(38).layoutWeight(1)") == 2,
+        monty_runtime_739.count(".backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(44).layoutWeight(1)") == 1 and monty_runtime_739.count(".backgroundColor(Palette.violet).fontColor('#FFFFFF').height(44).layoutWeight(1)") == 1,
+        "Button(TG2('保持 {0} 号门', this.pick + 1)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)" in monty_runtime_739 and "Button(TG2('换到 {0} 号门', this.otherClosed(this.pick, this.opened) + 1)).fontSize(FontSize.sm).fontWeight(FontWeight.Bold)" in monty_runtime_739,
+        'this.decide(false);' in monty_runtime_739 and 'this.decide(true);' in monty_runtime_739 and "Button(TG('提示') + ' (' + String(this.hintsLeft) + ')')" in monty_runtime_739 and "Button(TG('重开')).fontSize(FontSize.sm)" in monty_runtime_739,
+        "Image($r('app.media.monty_hall_goats_three_doors_art'))" in monty_runtime_739 and "this.phase === 1 && !this.over" in monty_runtime_739,
+    ))))
+
     # RC735: 18-language VideoPoker audit found only three truncated labels (ru Next/Cash-out, id Next) plus Japanese title; tiny horizontal padding is sufficient and safe.
     videopoker_labels = io.open(os.path.join(GAMES, 'GVideoPoker.ets'), encoding='utf-8').read()
     checks.append(('RC735 VideoPoker wide two-by-two controls readable without shrinking fonts or changing logic: existing four TG buttons retain sm14 top row / xs13 bottom row, layoutWeight1, two rows with gap10vp, original heights/colors/enabled phases and drawPhase/next/hint/finish handlers; each gains only left/right2vp padding so Russian Next round/Cash out and Indonesian Next complete; Japanese fullwidth title joins parenthesized whitelist and other titles unchanged', all((
@@ -1595,7 +1606,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC738_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC739_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
