@@ -1231,8 +1231,8 @@ def main():
     buddy_bytes = io.open(buddy_path, 'rb').read() if os.path.exists(buddy_path) else b''
     checks.append(('RC717 Memory companion illustration: derived RGBA PNG memory_buddy_art.png exists 480x450, watermark-free derivation archived in out/art_rc717 with honest PROVENANCE noting Pollinations FLUX fallback (not Doubao, which was rate-limited); rendered only in styled compact !showHelp state for pastel brat/chibi/fairytale, decorative accessibilityLevel no, no text/click/game logic changes', all((
         len(buddy_bytes) == 237759 and hashlib.sha256(buddy_bytes).hexdigest() == '0016a55fb7f5feed4c745f93b6f9679b5c53853aacb4f3d61c31f655892b834e' and buddy_bytes[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(buddy_bytes[16:20], 'big') == 480 and int.from_bytes(buddy_bytes[20:24], 'big') == 450,
-        "Image($r('app.media.memory_buddy_art'))" in memory_styled and '.width(180).height(169).objectFit(ImageFit.Contain).borderRadius(22)' in memory_styled and ".accessibilityLevel('no')" in memory_styled,
-        "if (!this.showHelp && (this.pack() === 'brat' || this.pack() === 'chibi' || this.pack() === 'fairytale')) {" in memory_styled and memory_styled.index("Image($r('app.media.memory_buddy_art'))") > memory_styled.index('BaghStyle.pickerTitle()'),
+        "Image($r('app.media.memory_buddy_art'))" in memory_styled and ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in memory_styled and '.width(180).height(169)' not in memory_src,
+        "if (!this.showHelp && (this.pack() === 'brat' || this.pack() === 'chibi' || this.pack() === 'fairytale') && this.demoId < 0 && this.autoId < 0) {" in memory_styled and memory_styled.index("Image($r('app.media.memory_buddy_art'))") < memory_styled.index('Scroll() {') and memory_styled.index("Image($r('app.media.memory_buddy_art'))") < memory_styled.index('BaghStyle.pickerTitle()'),
         "onClick" not in memory_styled[memory_styled.index("Image($r('app.media.memory_buddy_art'))"):memory_styled.index("Image($r('app.media.memory_buddy_art'))") + 260] and 'this.runWhyTest();' in memory_src and 'function memoryHintPlan(' in memory_src,
     ))))
 
@@ -1724,10 +1724,25 @@ def main():
             print('RC747 math/mastermind background rollout missing in', gfile, gasset)
     checks.append(('RC747 background rollout batch3: 4 micro-badge Scroll-root hosts (KnightsKnaves Pataxx PGobblet Pente) get faded full-area background inside Stack(Top) at lower-band light 0.12 (dark 0.10), hidden when showHelp; MathGuess & Mastermind hoist art from content / record-Scroll to root Stack(Top) background behind demoId/autoId merged condition (MathGuess keeps history==0) while onTouch/demoStop stays on content Column; old Contain/borderRadius stickers removed; texts/buttons/rules/DICT/logic untouched', rc747_ok))
 
+    # RC748: background rollout batch 4 — GMemory special case: art becomes faded full-area background only inside @Builder styView() Stack first child, keeping the 3-pastel-style gate + compact !showHelp and adding demoId<0 && autoId<0 hide; standard branch and other 16 styles untouched.
+    rc748_bg_ok = all((
+        memory_styled.count('RC748：') == 1 and memory_styled.count('// RC717：') == 1,
+        memory_styled.count("Image($r('app.media.memory_buddy_art'))") == 1 and memory_styled.count(".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')") == 1,
+        "if (!this.showHelp && (this.pack() === 'brat' || this.pack() === 'chibi' || this.pack() === 'fairytale') && this.demoId < 0 && this.autoId < 0) {" in memory_styled,
+        memory_styled.index("Image($r('app.media.memory_buddy_art'))") < memory_styled.index('Scroll() {'),
+        '@Builder styView() {\n    Stack() {\n' in memory_styled,
+        'objectFit(ImageFit.Contain)' not in memory_styled[memory_styled.index("Image($r('app.media.memory_buddy_art'))"):memory_styled.index("Image($r('app.media.memory_buddy_art'))") + 400],
+        '.width(180).height(169)' not in memory_src,
+        'if (this.isStd()) {' in memory_src and 'this.styView()' in memory_src,
+        memory_src[:memory_src.index('@Builder styView()')].count("Image($r('app.media.memory_buddy_art'))") == 0,
+        'this.demoStop();' in memory_styled,
+    ))
+    checks.append(('RC748 background rollout batch4 (GMemory special): memory_buddy_art moved from bottom 180x169 sticker to faded full-area background as first child of @Builder styView() Stack, keeping the 3-pastel-style gate (brat/chibi/fairytale) + compact !showHelp and adding demoId<0 && autoId<0 hide; standard branch and other 16 styles untouched; text/buttons/board/DICT/logic unchanged', rc748_bg_ok))
+
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC747_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC748_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

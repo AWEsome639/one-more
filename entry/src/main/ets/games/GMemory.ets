@@ -724,6 +724,13 @@ export struct GMemory {
 
   @Builder styView() {
     Stack() {
+      // RC748：奥森反馈「底部小插画构图太丑」——原底部粉彩风格小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；仅 3 种柔和粉彩风格、已读紧凑态、非演示/自动代打时显示，不参与玩法/判定/计分）。
+      // RC717：已读后的紧凑态用原创记忆花园双伙伴插画填充原留白，纯装饰、无文字/交互/判定。
+      // 仅在柔和粉彩风格（brat/chibi/fairytale）显示，避免强风格冲突；展开说明或首次教学时不挤布局。
+      if (!this.showHelp && (this.pack() === 'brat' || this.pack() === 'chibi' || this.pack() === 'fairytale') && this.demoId < 0 && this.autoId < 0) {
+        Image($r('app.media.memory_buddy_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      }
       Scroll() {
         Column({ space: Space.xs }) {
           DemoBar({ on: this.demoId >= 0, msg: this.demoMsg })
@@ -852,14 +859,6 @@ export struct GMemory {
             .backgroundColor(this.skPanel()).borderRadius(14)
             .onClick(() => { Haptics.tick(); this.pickerOpen = true; })
 
-          // RC717：已读后的紧凑态用原创记忆花园双伙伴插画填充原留白，纯装饰、无文字/交互/判定。
-          // 仅在柔和粉彩风格（brat/chibi/fairytale）显示，避免强风格冲突；展开说明或首次教学时不挤布局。
-          if (!this.showHelp && (this.pack() === 'brat' || this.pack() === 'chibi' || this.pack() === 'fairytale')) {
-            Image($r('app.media.memory_buddy_art'))
-              .width(180).height(169).objectFit(ImageFit.Contain).borderRadius(22)
-              .margin({ top: Space.xs })
-              .accessibilityLevel('no')
-          }
         }
         .width('100%').padding({ left: Space.lg, right: Space.lg, bottom: Space.lg })
       }
