@@ -11,6 +11,7 @@
 import { FontSize, Space, Palette, Theme } from '../core/Design';
 import { Haptics } from '../core/Haptics';
 import { TG, TG2, TG4 } from '../core/GameI18n';
+import { LangCultureBg } from '../core/LangCultureBg';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { LanRace } from '../core/LanRace';
@@ -43,6 +44,7 @@ export struct GMonty {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    console.info('LANGBG game=monty_hall lang=' + LangCultureBg.tag() + ' art=' + LangCultureBg.tag());
     LanRace.noteStart();
     this.reset();
     setTimeout(() => { this.runSelfTest(); }, 80);
@@ -297,10 +299,11 @@ export struct GMonty {
 
   build() {
     Stack({ alignContent: Alignment.Center }) {
+      // RC751：语言文化背景推广批次1——背景层改接 LangCultureBg.art(...)，按当前 App 语言切换 18 语专属淡色文化背景（文化图已预淡化，故透明度改深 0.16 / 浅 0.62）；纯展示，不改玩法/判定/计分。
       // RC746：奥森反馈「底部小插画构图太丑」——原常驻小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；不参与玩法/判定/计分）。
       // RC729：豆包CLI原生原创水粉插画《三门后的小山羊与红车》。常驻作无字纯装饰，给三扇门和概率添一点童话气；不参与开奖、提示或计分。
-        Image($r('app.media.monty_hall_goats_three_doors_art'))
-          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+        Image(LangCultureBg.art($r('app.media.monty_hall_goats_three_doors_art')))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
       Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('三门问题')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)

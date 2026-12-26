@@ -18,6 +18,7 @@ import { FontSize, Space, Radius, Palette, Theme } from '../core/Design';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
+import { LangCultureBg } from '../core/LangCultureBg';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
@@ -55,6 +56,7 @@ export struct GFarkle {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    console.info('LANGBG game=farkle lang=' + LangCultureBg.tag() + ' art=' + LangCultureBg.tag());
     LanRace.noteStart();
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     this.reset();
@@ -646,10 +648,11 @@ export struct GFarkle {
 
   build() {
     Stack({ alignContent: Alignment.Center }) {
+      // RC751：语言文化背景推广批次1——背景层改接 LangCultureBg.art(...)，按当前 App 语言切换 18 语专属淡色文化背景（文化图已预淡化，故透明度改深 0.16 / 浅 0.62）；纯展示，不改玩法/判定/计分。
       // RC746：奥森反馈「底部小插画构图太丑」——原常驻小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；不参与玩法/判定/计分）。
       // RC730：豆包CLI原生原创水粉插画《小鸭宝宝的六颗圆点骰子》。常驻规则下方作无字纯装饰；六颗纯圆点木骰不参与骰子结果、计分或爆骰。
-        Image($r('app.media.farkle_ducklings_six_dice_art'))
-          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+        Image(LangCultureBg.art($r('app.media.farkle_ducklings_six_dice_art')))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
       Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('贪心骰子')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)

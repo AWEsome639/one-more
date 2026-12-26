@@ -18,6 +18,7 @@ import { LengthMetrics } from '@kit.ArkUI';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
+import { LangCultureBg } from '../core/LangCultureBg';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { Skin } from '../core/Skin';
@@ -55,6 +56,7 @@ export struct GGoFish {
   private lanStartDrew: boolean = false;
 
   aboutToAppear(): void {
+    console.info('LANGBG game=go_fish lang=' + LangCultureBg.tag() + ' art=' + LangCultureBg.tag());
     LanRace.noteStart();
     LanMatch.setHandler((d: string) => { this.applyRemote(d); });
     LanMatch.setSetupHandler((_s: number) => { this.reset(); });
@@ -656,11 +658,12 @@ export struct GGoFish {
 
   build() {
     Stack({ alignContent: Alignment.Center }) {
+      // RC751：语言文化背景推广批次1——背景层改接 LangCultureBg.art(...)，按当前 App 语言切换 18 语专属淡色文化背景（文化图已预淡化，故透明度改深 0.16 / 浅 0.62）；纯展示，不改玩法/判定/计分。
       // RC746：奥森反馈「底部小插画构图太丑」——原常驻小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；不参与玩法/判定/计分）。
       // RC729：豆包CLI原生原创水粉插画《渔夫帽企鹅的纸牌钓鱼》。手牌不多时作无字纯装饰；手牌超过12张让位给牌面，避免拥挤/裁切，不参与玩法或判定。
       if (this.handP.length <= 12) {
-        Image($r('app.media.go_fish_penguins_fishing_art'))
-          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+        Image(LangCultureBg.art($r('app.media.go_fish_penguins_fishing_art')))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
       }
       Column({ space: Space.xs }) {
       // RC742：旧包全18语真拍发现 pt「Pesc/a」、id「Meman/cing」被窄列从词中拆行，ar 标题被挤成两行。改为可换行的 Flex：官方标题保持单行原字号，名额文本有整行空间；只有两者确实无法并排时才把整段计数移到下一行。SpaceBetween 保持可并排时标题靠起始边、计数靠末边（RTL自动镜像），不改变原有两端对齐。
