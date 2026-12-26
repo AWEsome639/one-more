@@ -1451,7 +1451,7 @@ def main():
         ('GVideoPoker.ets', 'video_poker_peacock_chicks_cards_art', 651808, 'f81aa22a32fe081a8b468e5da5053d8d7ac1b82c11b60fcbe2d725e9249704cc', '.width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)', None),
         ('GBlackjack.ets', 'blackjack_seal_pups_cards_art', 587009, '39ec0b49b7bb9b2e8603d0e97d192db9bb1d84e314567a6c88377af43c9724a0', '.width(188).height(188).objectFit(ImageFit.Contain).borderRadius(28)', None),
         ('GFarkle.ets', 'farkle_ducklings_six_dice_art', 573602, '77dbed707cf4145b1466eb40fd13e410c527aebf52b141c412ee9a3c92c80d2f', '.width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)', None),
-        ('GShellGame.ets', 'shell_game_meerkats_cups_ball_art', 573835, '71fcbc16984986c7b9f008e25e2652d9a11ff50f769f3b129b408a29624c036a', '.width(100).height(100).objectFit(ImageFit.Contain).borderRadius(20)', 'if (this.demoId < 0 && this.autoId < 0) {'),
+        ('GShellGame.ets', 'shell_game_meerkats_cups_ball_art', 573835, '71fcbc16984986c7b9f008e25e2652d9a11ff50f769f3b129b408a29624c036a', ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')", 'if (this.demoId < 0 && this.autoId < 0) {'),
     ]
     rc730_ok = True
     for gfile, gasset, gbytes, gsha, gstyle, gcond in rc730_art:
@@ -1601,6 +1601,22 @@ def main():
         oldmaid_src.count('this.aiJokerKnown = false;') >= 4 and 'const t13: boolean = pUnknown === 2 && pSkip === 3' in oldmaid_src and 'const t14: boolean = trackedPublicDraw' in oldmaid_src and 'const t15: boolean = afterOneSafe' in oldmaid_src and 't12 && t13 && t14 && t15;' in oldmaid_src,
     ))))
 
+    # RC744: Osen feedback — cold start must go straight into the splash animation (no static Doubao start-window image) and the Shell Game bottom sticker becomes a faded full-area background.
+    module_744 = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'module.json5'), encoding='utf-8').read()
+    color_744 = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'element', 'color.json'), encoding='utf-8').read()
+    shell_744 = io.open(os.path.join(GAMES, 'GShellGame.ets'), encoding='utf-8').read()
+    start_744 = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', 'startIcon.png')
+    sb_744 = io.open(start_744, 'rb').read() if os.path.exists(start_744) else b''
+    checks.append(('RC744 splash goes straight into the animation and ShellGame art becomes a faded background: startWindowIcon still points to startIcon but the asset is a 64x64 RGBA fully transparent PNG (96 bytes, sha256 ee5f4ae0...); startWindowBackground stays #0D1320 = Splash OM_INK; GShellGame root becomes Stack with the RC730 Doubao art as a 100%x100% Cover background layer at opacity 0.10 dark / 0.14 light, hitTestBehavior None and accessibilityLevel no under the existing demo/auto hide condition; old bottom 100vp sticker style removed; game state machine/constants untouched', all((
+        '"startWindowIcon": "$media:startIcon"' in module_744 and '"startWindowBackground": "$color:start_window_background"' in module_744 and '"start_window_background"' in color_744 and '#0D1320' in color_744,
+        len(sb_744) == 96 and hashlib.sha256(sb_744).hexdigest() == 'ee5f4ae0aae66a3d9ad8166933132bf2fad25da6220d8f02127f69546b5a4795' and sb_744[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(sb_744[16:20], 'big') == 64 and int.from_bytes(sb_744[20:24], 'big') == 64 and sb_744[25] == 6,
+        shell_744.count('Stack({ alignContent: Alignment.Top }) {') == 1 and shell_744.count("Image($r('app.media.shell_game_meerkats_cups_ball_art'))") == 1,
+        ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in shell_744,
+        '.width(100).height(100).objectFit(ImageFit.Contain).borderRadius(20)' not in shell_744 and 'height(160)' in shell_744,
+        'const BASE_SWAPS: number = 4;' in shell_744 and 'const SHOW_MS: number = 1400;' in shell_744 and 'const SWAP_MS: number = 360;' in shell_744 and 'this.ballCup = Math.floor(Math.random() * 3);' in shell_744 and "this.phase = 'pick'" in shell_744,
+        "heightAdaptivePolicy(TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST).textOverflow({ overflow: TextOverflow.Ellipsis })" in shell_744 and shell_744.count('.heightAdaptivePolicy(TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST)') == 1,
+    ))))
+
     # Negative fixtures live only in a temporary directory.
     with tempfile.TemporaryDirectory(prefix='onemore_ai_guard_') as tmp:
         names4 = ['GAmazons.ets', 'GBreakthrough.ets', 'GKonane.ets', 'GTafl.ets']
@@ -1630,7 +1646,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC742_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC744_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

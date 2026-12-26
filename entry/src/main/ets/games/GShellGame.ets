@@ -284,7 +284,14 @@ export struct GShellGame {
     this.onFinish(r);
   }
   build() {
-    Column({ space: Bp.isShort() ? Space.sm : Space.md }) {
+    Stack({ alignContent: Alignment.Top }) {
+      // RC744：奥森反馈「底部小插画构图太丑」——把 RC730 豆包原生原创水粉插画从页面底部小图改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸，不参与洗牌/猜杯/得分/通关；演示/自动代打时仍隐藏让位）。
+      // RC730：豆包CLI原生原创水粉插画《小狐獴的紫金杯与发光小球》。正常游玩时作无字纯装饰背景；演示/自动代打时隐藏让位给提示与动画。
+      if (this.demoId < 0 && this.autoId < 0) {
+        Image($r('app.media.shell_game_meerkats_cups_ball_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      }
+      Column({ space: Bp.isShort() ? Space.sm : Space.md }) {
       // ★ 演示条（共用组件；未演示时高度为 0，不占位）
       DemoBar({ on: this.demoId >= 0, msg: this.demoMsg })
       HintBar({
@@ -306,7 +313,7 @@ export struct GShellGame {
         }.layoutWeight(1).padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
         Column({ space: Space.xs }) {
         Text((TG('状态'))).fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).textOverflow({ overflow: TextOverflow.Ellipsis }).maxLines(1).minFontSize(8).maxFontSize(FontSize.xxs)
-        Text((this.phase === 'shuffle' ? TG('洗牌') : (this.phase === 'pick' ? TG('快选') : TG('看球')))).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1).minFontSize(10).maxFontSize(FontSize.lg).textOverflow({ overflow: TextOverflow.Ellipsis })
+        Text((this.phase === 'shuffle' ? TG('洗牌') : (this.phase === 'pick' ? TG('快选') : TG('看球')))).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1).minFontSize(8).maxFontSize(FontSize.lg).heightAdaptivePolicy(TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST).textOverflow({ overflow: TextOverflow.Ellipsis })
         }.layoutWeight(1).padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
       }.width('100%')
       Row({ space: Space.md }) {
@@ -345,17 +352,13 @@ export struct GShellGame {
   Text(TG2('判定：连中 {0} 关通关；每过一关多洗 2 次', Digits(String(this.diffTotal), this.langCode)))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).textAlign(TextAlign.Center).width('100%')
 
-      // RC730：豆包CLI原生原创水粉插画《小狐獴的紫金杯与发光小球》。正常猜杯时作无字纯装饰；演示/自动代打时隐藏让位给提示与动画，不参与洗牌、猜杯、得分或通关。
-      if (this.demoId < 0 && this.autoId < 0) {
-        Image($r('app.media.shell_game_meerkats_cups_ball_art'))
-          .width(100).height(100).objectFit(ImageFit.Contain).borderRadius(20)
-          .accessibilityLevel('no')
-      }
     }
     .onTouch((e: TouchEvent) => {
       // ★ 演示：玩家一碰就停（不吞掉这次点击，事件照常往下传）
       if (this.demoId >= 0 && e.type === TouchType.Down) { this.demoStop(); }
     }).width('100%').height('100%').justifyContent(FlexAlign.Start)
+    }
+    .width('100%').height('100%')
   }
 
 
