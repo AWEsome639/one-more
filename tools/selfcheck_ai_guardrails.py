@@ -1493,7 +1493,7 @@ def main():
         '.width(80).height(Cell.tap(38))' not in mastermind_labels,
         "Button(TG('清空'))" in mastermind_labels and "Button(TG('重开'))" in mastermind_labels and 'this.clearCur();' in mastermind_labels and 'this.reset();' in mastermind_labels and 'this.submit();' in mastermind_labels,
         "Image($r('app.media.mastermind_elephants_color_pegs_art'))" in mastermind_labels and "TG('提交')" in mastermind_labels and "TG('清空')" in mastermind_labels and "TG('重开')" in mastermind_labels,
-        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker')) {" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles and "return n.length > 12;" not in gamehost_titles,
+        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall')) {" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles and "return n.length > 12;" not in gamehost_titles,
     ))))
 
     # RC733: 18-language ShutBox audit found Roll/Hint/Restart truncation across14 languages plus Japanese title; lock responsive widths/fonts and unchanged handlers/art.
@@ -1505,7 +1505,7 @@ def main():
         'this.rollPlayer();' in shutbox_labels and 'this.hint();' in shutbox_labels and 'this.reset();' in shutbox_labels and "this.phase === 0 && !this.over" in shutbox_labels and "this.phase === 1 && !this.over" in shutbox_labels,
         "Button(TG('掷骰')).fontSize(FontSize.sm)" not in shutbox_labels and "Button(TG('提示')).fontSize(FontSize.sm)" not in shutbox_labels and "Button(TG('重开')).fontSize(FontSize.sm)" not in shutbox_labels,
         ".padding({ left: Space.xxs, right: Space.xxs, top: Space.sm })" in shutbox_labels and "Image($r('app.media.shutbox_hedgehogs_dice_box_art'))" in shutbox_labels and ".width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)" in shutbox_labels,
-        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker')) {" in gamehost_titles,
+        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall')) {" in gamehost_titles,
     ))))
 
     # RC737: 18-language Farkle audit found four truncated primary-button labels (ja/ko/ru Lock & roll, pl Bank points); release default horizontal padding only.
@@ -1518,6 +1518,17 @@ def main():
         "Row({ space: Space.xs }) {\n        // RC737：" in farkle_labels and farkle_labels.count(".fontSize(FontSize.xs)\n          .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(32).layoutWeight(1)") == 2,
     ))))
 
+    # RC738: 18-language Monty Hall initial audit found the Japanese shared page title truncated to モンティ・…; the official translation is already correct, so only extend the existing fullwidth visual-width title branch.
+    monty_source_738 = io.open(os.path.join(GAMES, 'GMonty.ets'), encoding='utf-8').read()
+    game_i18n_738 = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
+    checks.append(('RC738 Monty Hall Japanese short-codepoint fullwidth title uses existing compact two-line branch: parenthesized title whitelist only appends monty_hall after VideoPoker, still computes halfwidth1/fullwidth2 units and returns units>12; official Japanese name remains モンティ・ホール, internal localized heading and the other17 language title criteria unchanged; GMonty logic, controls, DICT and native goats/car artwork untouched', all((
+        gamehost_titles.count("if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall')) {") == 1,
+        "RC732~RC738" in gamehost_titles and "MontyHall" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles,
+        '"三门问题": {"zh-Hant": "三門問題", "en": "Monty Hall", "ja": "モンティ・ホール"' in game_i18n_738,
+        "Text(TG('三门问题')).fontSize(FontSize.lg)" in monty_source_738 and "Image($r('app.media.monty_hall_goats_three_doors_art'))" in monty_source_738 and ".width(144).height(144).objectFit(ImageFit.Contain).borderRadius(22)" in monty_source_738,
+        "Button(TG('提示') + ' (' + String(this.hintsLeft) + ')')" in monty_source_738 and "Button(TG('重开')).fontSize(FontSize.sm)" in monty_source_738,
+    ))))
+
     # RC735: 18-language VideoPoker audit found only three truncated labels (ru Next/Cash-out, id Next) plus Japanese title; tiny horizontal padding is sufficient and safe.
     videopoker_labels = io.open(os.path.join(GAMES, 'GVideoPoker.ets'), encoding='utf-8').read()
     checks.append(('RC735 VideoPoker wide two-by-two controls readable without shrinking fonts or changing logic: existing four TG buttons retain sm14 top row / xs13 bottom row, layoutWeight1, two rows with gap10vp, original heights/colors/enabled phases and drawPhase/next/hint/finish handlers; each gains only left/right2vp padding so Russian Next round/Cash out and Indonesian Next complete; Japanese fullwidth title joins parenthesized whitelist and other titles unchanged', all((
@@ -1525,7 +1536,7 @@ def main():
         "Button(TG('换牌'))" in videopoker_labels and "Button(TG('下一局'))" in videopoker_labels and "Button(TG('提示'))" in videopoker_labels and "Button(TG('收手'))" in videopoker_labels,
         'this.drawPhase();' in videopoker_labels and 'this.next();' in videopoker_labels and 'this.hint();' in videopoker_labels and 'this.finish();' in videopoker_labels,
         "this.phase === 1 && !this.over" in videopoker_labels and "this.phase === 2 && !this.over" in videopoker_labels and "Image($r('app.media.video_poker_peacock_chicks_cards_art'))" in videopoker_labels,
-        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker')) {" in gamehost_titles,
+        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall')) {" in gamehost_titles,
     ))))
 
     # RC734: 18-language Blackjack audit found bottom Hint/Next/Cash-out truncation across11 languages plus Japanese title and zh-Hant English leakage; lock styles, handlers and corrected labels.
@@ -1539,7 +1550,7 @@ def main():
         "this.phase === 1 && !this.over" in blackjack_labels and "this.phase === 3 && !this.over" in blackjack_labels and "Image($r('app.media.blackjack_seal_pups_cards_art'))" in blackjack_labels,
         '"要牌": { "en": "Hit", "zh-Hant": "要牌"' in game_i18n_734 and '"停牌": { "en": "Stand", "zh-Hant": "停牌"' in game_i18n_734 and '"下一局": { "en": "Next", "zh-Hant": "下一局"' in game_i18n_734,
         '"Blackjack！1.5 倍": { "en": "Blackjack! Pays 1.5×", "zh-Hant": "21 點！賠 1.5 倍"' in game_i18n_734 and '"平局，退回下注": { "en": "Push — bet returned", "zh-Hant": "平手，退回下注"' in game_i18n_734,
-        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker')) {" in gamehost_titles,
+        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall')) {" in gamehost_titles,
     ))))
 
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
@@ -1584,7 +1595,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC737_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC738_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
