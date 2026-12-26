@@ -896,7 +896,7 @@ const GAME_NAME: Record<string, Record<string, string>> = {
   "chopsticks": {"en": "Chopsticks", "ja": "チョップスティックス", "ko": "촙스틱스", "fr": "Chopsticks", "de": "Chopsticks", "es": "Chopsticks", "ru": "Чопстикс", "ar": "تشوبستيكس", "pt": "Chopsticks", "it": "Chopsticks", "tr": "Chopsticks", "vi": "Chopsticks", "id": "Chopsticks", "hi": "चॉपस्टिक्स", "nl": "Chopsticks", "pl": "Chopsticks"},
   "kayles": {"en": "Kayles", "ja": "ケイルズ", "ko": "케일스", "fr": "Kayles", "de": "Kayles", "es": "Kayles", "ru": "Кейлс", "ar": "كايلز", "pt": "Kayles", "it": "Kayles", "tr": "Kayles", "vi": "Kayles", "id": "Kayles", "hi": "कायल्स", "nl": "Kayles", "pl": "Kayles"},
   "hearts": {"en": "Hearts", "ja": "ハーツ", "ko": "하츠", "fr": "Cœur", "de": "Hearts", "es": "Corazones", "ru": "Черви", "ar": "القلوب", "pt": "Copas", "it": "Cuori", "tr": "Kupa", "vi": "Trái Tim", "id": "Jantung", "hi": "हार्ट्स", "nl": "Harten", "pl": "Kier"},
-  "goofspiel": {"en": "Goofspiel", "ja": "グーフシュピール", "ko": "구프슈필", "fr": "Goofspiel", "de": "Goofspiel", "es": "Goofspiel", "ru": "Гуфшпиль", "ar": "غوفشبيل", "pt": "Goofspiel", "it": "Goofspiel", "tr": "Goofspiel", "vi": "Goofspiel", "id": "Goofspiel", "hi": "गूफ़श्पील", "nl": "Goofspiel", "pl": "Goofspiel"},
+  "goofspiel": {"zh-Hant": "競價戰爭", "en": "Goofspiel", "ja": "グーフシュピール", "ko": "구프슈필", "fr": "Goofspiel", "de": "Goofspiel", "es": "Goofspiel", "ru": "Гуфшпиль", "ar": "غوفشبيل", "pt": "Goofspiel", "it": "Goofspiel", "tr": "Goofspiel", "vi": "Goofspiel", "id": "Goofspiel", "hi": "गूफ़श्पील", "nl": "Goofspiel", "pl": "Goofspiel"},
   "euclid": {"en": "Euclid's Game", "ja": "ユークリッドのゲーム", "ko": "유클리드 게임", "fr": "Jeu d’Euclide", "de": "Euklid-Spiel", "es": "Juego de Euclides", "ru": "Игра Евклида", "ar": "لعبة إقليدس", "pt": "Jogo de Euclides", "it": "Gioco di Euclide", "tr": "Öklid Oyunu", "vi": "Trò chơi Euclid", "id": "Permainan Euclid", "hi": "यूक्लिड का खेल", "nl": "Euclides-spel", "pl": "Gra Euklidesa"},
   "wythoff": {"en": "Wythoff's Game", "ja": "ウィソフのゲーム", "ko": "위토프 게임", "fr": "Jeu de Wythoff", "de": "Wythoff-Spiel", "es": "Juego de Wythoff", "ru": "Игра Уитофа", "ar": "لعبة ويثوف", "pt": "Jogo de Wythoff", "it": "Gioco di Wythoff", "tr": "Wythoff Oyunu", "vi": "Trò chơi Wythoff", "id": "Permainan Wythoff", "hi": "विथॉफ का खेल", "nl": "Wythoff-spel", "pl": "Gra Wythoffa"},
   "knights_knaves": {"en": "Knights & Knaves", "ja": "騎士と無頼", "ko": "기사와 거짓말쟁이", "fr": "Chevaliers et menteurs", "de": "Ritter und Schurken", "es": "Caballeros y bribones", "ru": "Рыцари и лжецы", "ar": "الفرسان والأشرار", "pt": "Cavaleiros e vilões", "it": "Cavalieri e furfanti", "tr": "Şövalyeler ve Düzenbazlar", "vi": "Hiệp sĩ và Kẻ nói dối", "id": "Ksatria dan Penjahat", "hi": "शूरवीर और धूर्त", "nl": "Ridders en schurken", "pl": "Rycerze i łotry"},
@@ -1336,8 +1336,15 @@ export function gameName(id: string, zh: string, en: string): string {
   const c: string = I18n.current();
   if (c === Lang.ZH) { return zh; }
   if (c === Lang.EN) { return en; }
-  if (c === Lang.ZHTW) { return toTrad(zh); }
   const row: Record<string, string> | undefined = GAME_NAME[id];
+  // RC741：繁体共享标题/列表原名必须先采用显式审校的 zh-Hant；只有未收录时才走自动简繁转换，避免转换表缺字造成混用字形。
+  if (c === Lang.ZHTW) {
+    if (row !== undefined) {
+      const explicitHant: string | undefined = row['zh-Hant'];
+      if (explicitHant !== undefined && explicitHant.length > 0) { return explicitHant; }
+    }
+    return toTrad(zh);
+  }
   if (row !== undefined) {
     const hit: string = row[c];
     if (hit !== undefined && hit.length > 0) { return hit; }

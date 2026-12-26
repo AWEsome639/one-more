@@ -408,7 +408,8 @@ export struct GGoofspiel {
 
   build() {
     Scroll() {
-      Column({ space: Space.xs }) {
+      // RC741：旧候选全18语浅/深实拍像素核验发现，紧凑态长文案语言把底部124vp原生双猫图挤出视口硬裁（最差45px）。仅把纵向Column间距由6vp收到2vp，保留所有字号、按钮尺寸/间距、出价布局、插画372×372px与全部逻辑。
+      Column({ space: Space.xxs }) {
       Row({ space: Space.sm }) {
         Text(TG('竞价战争')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
         Text(TG2('第 {0} / {1} 轮', this.round, this.total)).fontSize(FontSize.sm).fontColor(Palette.violet)

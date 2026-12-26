@@ -548,11 +548,11 @@ struct GameHost {
     if (n.length > 12) {
       return true;
     }
-    // RC732~RC738：日语「マスターマインド」「シャット・ザ・ボックス」「ブラックジャック」「ビデオポーカー」「モンティ・ホール」等短码点但全角长标题未达长度门槛；单行缩字后仍被省略号截断。
-    // 仅对 Mastermind / ShutBox / Blackjack / VideoPoker / MontyHall 按全角视觉宽度判断（半角1、全角2），超过12才走既有的小字号两行分支；
+    // RC732~RC741：日语「マスターマインド」「シャット・ザ・ボックス」「ブラックジャック」「ビデオポーカー」「モンティ・ホール」「グーフシュピール」等短码点但全角长标题未达长度门槛；单行缩字后仍被省略号截断。
+    // 仅对 Mastermind / ShutBox / Blackjack / VideoPoker / MontyHall / Goofspiel 按全角视觉宽度判断（半角1、全角2），超过12才走既有的小字号两行分支；
     // 不缩短官方译名，也不改其他游戏或其他语言的标题判据。
     // 两侧加括号：避免被 check_lan_lobby_sync 的 `this.gameId === '<id>') {` 正则误当成真正的组件挂载分支。
-    if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall')) {
+    if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel')) {
       let units: number = 0;
       for (let i = 0; i < n.length; i++) {
         units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);
