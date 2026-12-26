@@ -1029,7 +1029,14 @@ export struct GYote {
   }
 
   build() {
-    Scroll() {
+    Stack({ alignContent: Alignment.Top }) {
+      // RC745：奥森反馈「底部小插画构图太丑」——原底部小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；展开规则时隐藏，不参与玩法/判定/计分）。
+      // RC728：豆包CLI原生原创水粉插画《小狮子的紫金圆珠》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
+      if (!this.showHelp) {
+        Image($r('app.media.yote_lion_cubs_gold_violet_beads_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      }
+      Scroll() {
       Column({ space: 6 }) {
       Row({ space: Space.sm }) {
         Text(TG('约特棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.skInk()).maxLines(1)
@@ -1099,14 +1106,8 @@ export struct GYote {
           .fontSize(FontSize.xxs).fontColor(this.skSoft()).textAlign(TextAlign.Center).maxLines(9)
       }
 
-      // RC728：豆包CLI原生原创水粉插画《小狮子的紫金圆珠》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
-      if (!this.showHelp) {
-        Image($r('app.media.yote_lion_cubs_gold_violet_beads_art'))
-          .width(108).height(108).objectFit(ImageFit.Contain).borderRadius(24)
-          .margin({ top: Space.xs })
-          .accessibilityLevel('no')
-      }
-    }
+
+          }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
       .padding({ left: Space.md, right: Space.md, top: 4, bottom: Space.lg })
@@ -1117,5 +1118,7 @@ export struct GYote {
     .scrollBar(BarState.Off)
     .edgeEffect(EdgeEffect.Spring)
     .align(Alignment.Center)
+    }
+    .width('100%').height('100%')
   }
 }

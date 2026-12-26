@@ -632,7 +632,14 @@ export struct GLiarsDice {
   }
 
   build() {
-    Scroll() {
+    Stack({ alignContent: Alignment.Top }) {
+      // RC745：奥森反馈「底部小插画构图太丑」——原底部小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；展开规则时隐藏，不参与玩法/判定/计分）。
+      // RC728：豆包CLI原生原创水粉插画《星杯骰子小浣熊》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
+      if (!this.showHelp) {
+        Image($r('app.media.liars_dice_raccoon_star_cups_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      }
+      Scroll() {
       Column({ space: 6 }) {
       Row({ space: Space.sm }) {
         Text(TG('吹牛骰')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
@@ -741,14 +748,8 @@ export struct GLiarsDice {
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(8)
       }
 
-      // RC728：豆包CLI原生原创水粉插画《星杯骰子小浣熊》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
-      if (!this.showHelp) {
-        Image($r('app.media.liars_dice_raccoon_star_cups_art'))
-          .width(160).height(160).objectFit(ImageFit.Contain).borderRadius(24)
-          .margin({ top: Space.xs })
-          .accessibilityLevel('no')
-      }
-    }
+
+          }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
       .padding({ left: Space.md, right: Space.md, top: 4, bottom: Space.lg })
@@ -759,5 +760,7 @@ export struct GLiarsDice {
     .scrollBar(BarState.Off)
     .edgeEffect(EdgeEffect.Spring)
     .align(Alignment.Center)
+    }
+    .width('100%').height('100%')
   }
 }

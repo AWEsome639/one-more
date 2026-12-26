@@ -329,7 +329,15 @@ export struct GPig {
   // ───────── 界面 ─────────
 
   build() {
-    Scroll() {
+    Stack({ alignContent: Alignment.Top }) {
+      // RC745：奥森反馈「底部小插画构图太丑」——原底部小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；展开规则时隐藏，不参与玩法/判定/计分）。
+      // RC726：第二张豆包CLI原生原创水粉插画《吹气助阵》。只在已读紧凑态作掷骰伙伴填留白；
+      // 纯装饰、无文字/交互/判定，首次展开或手动重开规则时隐藏，不挤长规则。
+      if (!this.showHelp) {
+        Image($r('app.media.pig_dice_friends_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      }
+      Scroll() {
       Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('猪骰子')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
@@ -389,15 +397,8 @@ export struct GPig {
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(24)
       }
 
-      // RC726：第二张豆包CLI原生原创水粉插画《吹气助阵》。只在已读紧凑态作掷骰伙伴填留白；
-      // 纯装饰、无文字/交互/判定，首次展开或手动重开规则时隐藏，不挤长规则。
-      if (!this.showHelp) {
-        Image($r('app.media.pig_dice_friends_art'))
-          .width(152).height(152).objectFit(ImageFit.Contain).borderRadius(24)
-          .margin({ top: Space.xs })
-          .accessibilityLevel('no')
-      }
-    }
+
+          }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
       .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })
@@ -408,5 +409,7 @@ export struct GPig {
     .scrollBar(BarState.Off)
     .edgeEffect(EdgeEffect.Spring)
     .align(Alignment.Center)
+    }
+    .width('100%').height('100%')
   }
 }

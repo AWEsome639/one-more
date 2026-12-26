@@ -565,7 +565,14 @@ export struct GHearts {
   }
 
   build() {
-    Scroll() {
+    Stack({ alignContent: Alignment.Top }) {
+      // RC745：奥森反馈「底部小插画构图太丑」——原底部小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；展开规则时隐藏，不参与玩法/判定/计分）。
+      // RC727：豆包CLI原生原创水粉插画《紫兔与暖橙小熊共捧爱心气球》。仅已读紧凑态放按钮下作纯装饰；无文字/点击/判定，展开规则时隐藏，不改变玩法/计分/AI/存档。
+      if (!this.showHelp) {
+        Image($r('app.media.hearts_bunny_bear_hearts_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      }
+      Scroll() {
       Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('红心大战')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
@@ -626,14 +633,8 @@ export struct GHearts {
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(10)
       }
 
-      // RC727：豆包CLI原生原创水粉插画《紫兔与暖橙小熊共捧爱心气球》。仅已读紧凑态放按钮下作纯装饰；无文字/点击/判定，展开规则时隐藏，不改变玩法/计分/AI/存档。
-      if (!this.showHelp) {
-        Image($r('app.media.hearts_bunny_bear_hearts_art'))
-          .width(156).height(156).objectFit(ImageFit.Contain).borderRadius(24)
-          .margin({ top: Space.xs })
-          .accessibilityLevel('no')
-      }
-    }
+
+          }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
       .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })
@@ -644,5 +645,7 @@ export struct GHearts {
     .scrollBar(BarState.Off)
     .edgeEffect(EdgeEffect.Spring)
     .align(Alignment.Center)
+    }
+    .width('100%').height('100%')
   }
 }

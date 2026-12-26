@@ -407,7 +407,14 @@ export struct GGoofspiel {
   private bidList(): number[] { return this.playerBids; }
 
   build() {
-    Scroll() {
+    Stack({ alignContent: Alignment.Top }) {
+      // RC745：奥森反馈「底部小插画构图太丑」——原底部小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；展开规则时隐藏，不参与玩法/判定/计分）。
+      // RC727：豆包CLI原生原创水粉插画《双猫举空白牌争星形奖牌》。仅已读紧凑态放按钮下作纯装饰；无文字/点击/判定，展开规则时隐藏，不改变玩法/计分/AI/存档。
+      if (!this.showHelp) {
+        Image($r('app.media.goofspiel_cat_bidders_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      }
+      Scroll() {
       // RC741：旧候选全18语浅/深实拍像素核验发现，紧凑态长文案语言把底部124vp原生双猫图挤出视口硬裁（最差45px）。仅把纵向Column间距由6vp收到2vp，保留所有字号、按钮尺寸/间距、出价布局、插画372×372px与全部逻辑。
       Column({ space: Space.xxs }) {
       Row({ space: Space.sm }) {
@@ -469,14 +476,8 @@ export struct GGoofspiel {
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(7)
       }
 
-      // RC727：豆包CLI原生原创水粉插画《双猫举空白牌争星形奖牌》。仅已读紧凑态放按钮下作纯装饰；无文字/点击/判定，展开规则时隐藏，不改变玩法/计分/AI/存档。
-      if (!this.showHelp) {
-        Image($r('app.media.goofspiel_cat_bidders_art'))
-          .width(124).height(124).objectFit(ImageFit.Contain).borderRadius(24)
-          .margin({ top: Space.xs })
-          .accessibilityLevel('no')
-      }
-    }
+
+          }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })
     .alignItems(HorizontalAlign.Center)
@@ -486,5 +487,7 @@ export struct GGoofspiel {
     .scrollBar(BarState.Off)
     .edgeEffect(EdgeEffect.Spring)
     .align(Alignment.Center)
+    }
+    .width('100%').height('100%')
   }
 }
