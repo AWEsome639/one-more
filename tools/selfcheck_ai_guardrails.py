@@ -1493,7 +1493,7 @@ def main():
         '.width(80).height(Cell.tap(38))' not in mastermind_labels,
         "Button(TG('清空'))" in mastermind_labels and "Button(TG('重开'))" in mastermind_labels and 'this.clearCur();' in mastermind_labels and 'this.reset();' in mastermind_labels and 'this.submit();' in mastermind_labels,
         "Image($r('app.media.mastermind_elephants_color_pegs_art'))" in mastermind_labels and "TG('提交')" in mastermind_labels and "TG('清空')" in mastermind_labels and "TG('重开')" in mastermind_labels,
-        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel')) {" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles and "return n.length > 12;" not in gamehost_titles,
+        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel') || (this.gameId === 'go_fish')) {" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles and "return n.length > 12;" not in gamehost_titles,
     ))))
 
     # RC733: 18-language ShutBox audit found Roll/Hint/Restart truncation across14 languages plus Japanese title; lock responsive widths/fonts and unchanged handlers/art.
@@ -1505,7 +1505,7 @@ def main():
         'this.rollPlayer();' in shutbox_labels and 'this.hint();' in shutbox_labels and 'this.reset();' in shutbox_labels and "this.phase === 0 && !this.over" in shutbox_labels and "this.phase === 1 && !this.over" in shutbox_labels,
         "Button(TG('掷骰')).fontSize(FontSize.sm)" not in shutbox_labels and "Button(TG('提示')).fontSize(FontSize.sm)" not in shutbox_labels and "Button(TG('重开')).fontSize(FontSize.sm)" not in shutbox_labels,
         ".padding({ left: Space.xxs, right: Space.xxs, top: Space.sm })" in shutbox_labels and "Image($r('app.media.shutbox_hedgehogs_dice_box_art'))" in shutbox_labels and ".width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)" in shutbox_labels,
-        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel')) {" in gamehost_titles,
+        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel') || (this.gameId === 'go_fish')) {" in gamehost_titles,
     ))))
 
     # RC737: 18-language Farkle audit found four truncated primary-button labels (ja/ko/ru Lock & roll, pl Bank points); release default horizontal padding only.
@@ -1522,8 +1522,8 @@ def main():
     monty_source_738 = io.open(os.path.join(GAMES, 'GMonty.ets'), encoding='utf-8').read()
     game_i18n_738 = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
     checks.append(('RC738 Monty Hall Japanese short-codepoint fullwidth title uses existing compact two-line branch: parenthesized title whitelist only appends monty_hall after VideoPoker, still computes halfwidth1/fullwidth2 units and returns units>12; official Japanese name remains モンティ・ホール, internal localized heading and the other17 language title criteria unchanged; GMonty logic, controls, DICT and native goats/car artwork untouched', all((
-        gamehost_titles.count("if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel')) {") == 1,
-        "RC732~RC741" in gamehost_titles and "MontyHall" in gamehost_titles and "Goofspiel" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles,
+        gamehost_titles.count("if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel') || (this.gameId === 'go_fish')) {") == 1,
+        "RC732~RC742" in gamehost_titles and "MontyHall" in gamehost_titles and "Goofspiel" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles,
         '"三门问题": {"zh-Hant": "三門問題", "en": "Monty Hall", "ja": "モンティ・ホール"' in game_i18n_738,
         "Text(TG('三门问题')).fontSize(FontSize.lg)" in monty_source_738 and "Image($r('app.media.monty_hall_goats_three_doors_art'))" in monty_source_738 and ".width(144).height(144).objectFit(ImageFit.Contain).borderRadius(22)" in monty_source_738,
         "Button(TG('提示') + ' (' + String(this.hintsLeft) + ')')" in monty_source_738 and "Button(TG('重开')).fontSize(FontSize.sm)" in monty_source_738,
@@ -1544,12 +1544,24 @@ def main():
     i18n_title_741 = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
     goofspiel_source_741 = io.open(os.path.join(GAMES, 'GGoofspiel.ets'), encoding='utf-8').read()
     checks.append(('RC741 Goofspiel shared titles use curated names and fullwidth-aware Japanese wrapping: GAME_NAME goofspiel gains explicit zh-Hant 競價戰爭; gameName zh-Hant now prefers any nonempty explicit GAME_NAME zh-Hant before toTrad fallback (fixes Goofspiel and existing curated titles without changing conversion tables); parenthesized fullwidth whitelist appends goofspiel after MontyHall so ja グーフシュピール takes compact two-line branch; after attempt1 pixel rejection, compact Column gap alone tightens from xs6vp to xxs2vp so the unchanged372px native cats artwork is never clipped in any language/theme; bid buttons, bottom/how-to controls, fonts, artwork pixels and logic unchanged', all((
-        gamehost_titles.count("if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel')) {") == 1 and "RC732~RC741" in gamehost_titles and "Goofspiel" in gamehost_titles and "グーフシュピール" in gamehost_titles,
+        gamehost_titles.count("if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel') || (this.gameId === 'go_fish')) {") == 1 and "RC732~RC742" in gamehost_titles and "Goofspiel" in gamehost_titles and "グーフシュピール" in gamehost_titles,
         '"goofspiel": {"zh-Hant": "競價戰爭", "en": "Goofspiel", "ja": "グーフシュピール"' in i18n_title_741,
         "if (c === Lang.ZHTW) {\n    if (row !== undefined) {\n      const explicitHant: string | undefined = row['zh-Hant'];\n      if (explicitHant !== undefined && explicitHant.length > 0) { return explicitHant; }\n    }\n    return toTrad(zh);\n  }" in i18n_title_741,
         '"video_poker": { "zh-Hant": "視頻撲克"' in i18n_title_741 and '"domineering": {"zh-Hant": "縱衡棋"' in i18n_title_741 and '"oware": { "zh-Hant": "奧瓦雷"' in i18n_title_741 and '"santorini": { "zh-Hant": "聖托里尼"' in i18n_title_741 and '"backgammon": { "zh-Hant": "西洋雙陸"' in i18n_title_741,
         goofspiel_source_741.count("// RC741：旧候选全18语浅/深实拍像素核验发现") == 1 and goofspiel_source_741.count("Column({ space: Space.xxs }) {") == 1 and "Scroll() {\n      // RC741：" in goofspiel_source_741 and ".width(124).height(124).objectFit(ImageFit.Contain).borderRadius(24)" in goofspiel_source_741,
         goofspiel_source_741.count(".height(40).width('31%').margin({ bottom: 4 }).padding({ left: 2, right: 2 })") == 1 and "Button(this.bidLabel(b)).fontSize(FontSize.sm)" in goofspiel_source_741 and "Image($r('app.media.goofspiel_cat_bidders_art'))" in goofspiel_source_741 and "Text(TG('竞价战争')).fontSize(FontSize.lg)" in goofspiel_source_741,
+    ))))
+
+    # RC742: 18-language GoFish initial audit found four visible localization/layout defects (ja shared title ellipsis, fixed-width top buttons clipped18px, pt/id mid-word local title wraps plus squeezed ar title, and fr/pt/ru/id/nl turn-message ellipsis). Lock generic adaptive layout fixes only.
+    gofish_source_742 = io.open(os.path.join(GAMES, 'GGoFish.ets'), encoding='utf-8').read()
+    checks.append(('RC742 GoFish initial screen readable in all18: GoFish joins existing fullwidth-aware Japanese shared-title whitelist so official ゴーフィッシュ can use the two-line branch; local game heading switches only its first row from weighted Row to wrap-enabled Flex with main Space.sm10vp/cross Space.xs6vp, natural single-line title and counts with flexShrink0, so short pairs stay inline and squeezed pairs drop whole counts text to next line without mid-word name breaks or losing content; turn message keeps maxLines2 but uses adaptive maxFontSize sm14 to minFontSize micro10 with MAX_LINES_FIRST and ellipsis fallback so long instructions fit without truncation; both top controls share full width via layoutWeight1 instead of fixed160vp each, retaining height38, colors, FontSize.sm, enabled/hint/restart/LAN handlers. Card buttons, artwork168vp, padding and game logic unchanged', all((
+        gamehost_titles.count("|| (this.gameId === 'goofspiel') || (this.gameId === 'go_fish')) {") == 1 and "RC732~RC742" in gamehost_titles and "GoFish" in gamehost_titles and "ゴーフィッシュ" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles,
+        "import { LengthMetrics } from '@kit.ArkUI';" in gofish_source_742 and gofish_source_742.count("Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center,") == 1 and "space: { main: LengthMetrics.vp(Space.sm), cross: LengthMetrics.vp(Space.xs) }" in gofish_source_742,
+        gofish_source_742.count(".fontColor(this.theme.ink).maxLines(1).flexShrink(0)") == 1 and gofish_source_742.count(".fontSize(FontSize.sm).fontColor(Palette.violet).maxLines(1).flexShrink(0)") == 1 and "Text(TG('钓鱼')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)" in gofish_source_742,
+        gofish_source_742.count(".maxFontSize(FontSize.sm).minFontSize(FontSize.micro)") == 1 and gofish_source_742.count(".heightAdaptivePolicy(TextHeightAdaptivePolicy.MAX_LINES_FIRST)") == 1 and "Text(this.msg).fontColor(this.theme.inkSoft).maxLines(2)" in gofish_source_742 and ".textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')" in gofish_source_742,
+        gofish_source_742.count(".backgroundColor(Palette.violet).fontColor('#FFFFFF').height(38).layoutWeight(1)") == 1 and gofish_source_742.count(".backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(38).layoutWeight(1)") == 1 and ".width(160)" not in gofish_source_742,
+        gofish_source_742.count("Button(TG('提示')).fontSize(FontSize.sm)") == 1 and gofish_source_742.count("Button(TG('重开')).fontSize(FontSize.sm)") == 1 and "Haptics.tap(); this.hint();" in gofish_source_742 and "LanMatch.requestRestart(); } this.reset(); })" in gofish_source_742,
+        ".height(70).width(66)" in gofish_source_742 and ".height(38).layoutWeight(1)" in gofish_source_742 and "if (this.handP.length <= 12) {" in gofish_source_742 and "Image($r('app.media.go_fish_penguins_fishing_art'))" in gofish_source_742 and ".width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)" in gofish_source_742,
     ))))
 
     # RC735: 18-language VideoPoker audit found only three truncated labels (ru Next/Cash-out, id Next) plus Japanese title; tiny horizontal padding is sufficient and safe.
@@ -1559,7 +1571,7 @@ def main():
         "Button(TG('换牌'))" in videopoker_labels and "Button(TG('下一局'))" in videopoker_labels and "Button(TG('提示'))" in videopoker_labels and "Button(TG('收手'))" in videopoker_labels,
         'this.drawPhase();' in videopoker_labels and 'this.next();' in videopoker_labels and 'this.hint();' in videopoker_labels and 'this.finish();' in videopoker_labels,
         "this.phase === 1 && !this.over" in videopoker_labels and "this.phase === 2 && !this.over" in videopoker_labels and "Image($r('app.media.video_poker_peacock_chicks_cards_art'))" in videopoker_labels,
-        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel')) {" in gamehost_titles,
+        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel') || (this.gameId === 'go_fish')) {" in gamehost_titles,
     ))))
 
     # RC734: 18-language Blackjack audit found bottom Hint/Next/Cash-out truncation across11 languages plus Japanese title and zh-Hant English leakage; lock styles, handlers and corrected labels.
@@ -1573,7 +1585,7 @@ def main():
         "this.phase === 1 && !this.over" in blackjack_labels and "this.phase === 3 && !this.over" in blackjack_labels and "Image($r('app.media.blackjack_seal_pups_cards_art'))" in blackjack_labels,
         '"要牌": { "en": "Hit", "zh-Hant": "要牌"' in game_i18n_734 and '"停牌": { "en": "Stand", "zh-Hant": "停牌"' in game_i18n_734 and '"下一局": { "en": "Next", "zh-Hant": "下一局"' in game_i18n_734,
         '"Blackjack！1.5 倍": { "en": "Blackjack! Pays 1.5×", "zh-Hant": "21 點！賠 1.5 倍"' in game_i18n_734 and '"平局，退回下注": { "en": "Push — bet returned", "zh-Hant": "平手，退回下注"' in game_i18n_734,
-        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel')) {" in gamehost_titles,
+        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel') || (this.gameId === 'go_fish')) {" in gamehost_titles,
     ))))
 
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
@@ -1618,7 +1630,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC741_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC742_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

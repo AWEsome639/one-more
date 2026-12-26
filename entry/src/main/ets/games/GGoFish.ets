@@ -14,6 +14,7 @@
  */
 
 import { FontSize, Space, Radius, Palette, Theme } from '../core/Design';
+import { LengthMetrics } from '@kit.ArkUI';
 import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
 import { TG } from '../core/GameI18n';
@@ -655,12 +656,14 @@ export struct GGoFish {
 
   build() {
     Column({ space: Space.xs }) {
-      Row({ space: Space.sm }) {
+      // RC742：旧包全18语真拍发现 pt「Pesc/a」、id「Meman/cing」被窄列从词中拆行，ar 标题被挤成两行。改为可换行的 Flex：官方标题保持单行原字号，名额文本有整行空间；只有两者确实无法并排时才把整段计数移到下一行。SpaceBetween 保持可并排时标题靠起始边、计数靠末边（RTL自动镜像），不改变原有两端对齐。
+      Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center,
+        space: { main: LengthMetrics.vp(Space.sm), cross: LengthMetrics.vp(Space.xs) } }) {
         Text(TG('钓鱼')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold)
-          .fontColor(this.theme.ink).layoutWeight(1)
+          .fontColor(this.theme.ink).maxLines(1).flexShrink(0)
         Text(TG('你') + ' ' + String(this.handP.length) + ' ' + TG('张') + ' : '
           + (LanMatch.isActive() ? TG('对手') : TG('电脑')) + ' ' + String(this.handA.length) + ' ' + TG('张'))
-          .fontSize(FontSize.sm).fontColor(Palette.violet)
+          .fontSize(FontSize.sm).fontColor(Palette.violet).maxLines(1).flexShrink(0)
       }
       .width('100%')
 
@@ -672,16 +675,20 @@ export struct GGoFish {
       }
       .width('100%')
 
-      Text(this.msg).fontSize(FontSize.sm).fontColor(this.theme.inkSoft).maxLines(2)
+      // RC742：旧包真拍 fr/pt/ru/id/nl 仅两行就出现省略号，漏掉“valeur/número/же ранга/yang sama/waarde”等回合说明尾词。固定最多两行，只对放不下的长文案自动缩到可完整容纳的字号；短文案保持14fp。
+      Text(this.msg).fontColor(this.theme.inkSoft).maxLines(2)
+        .maxFontSize(FontSize.sm).minFontSize(FontSize.micro)
+        .heightAdaptivePolicy(TextHeightAdaptivePolicy.MAX_LINES_FIRST)
         .textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
 
+      // RC742：旧包两枚固定160vp宽钮共溢出内容区126px，LTR右钮右缘/阿语RTL左钮左缘被屏边切平18px。两张等权分满可用宽度，保留高度、颜色、字号、启用条件与处理器。
       Row({ space: Space.sm }) {
         Button(TG('提示')).fontSize(FontSize.sm)
-          .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(38).width(160)
+          .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(38).layoutWeight(1)
           .enabled(this.isMyTurn())
           .onClick(() => { Haptics.tap(); this.hint(); })
         Button(TG('重开')).fontSize(FontSize.sm)
-          .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(38).width(160)
+          .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(38).layoutWeight(1)
           .onClick(() => { Haptics.tap(); if (LanMatch.isActive()) { if (LanMatch.mySide() === Side.HOST) { LanMatch.beginSetup(Date.now() % 900000 + 1000); } LanMatch.requestRestart(); } this.reset(); })
       }
       .width('100%').justifyContent(FlexAlign.Center)
