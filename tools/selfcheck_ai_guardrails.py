@@ -1739,30 +1739,31 @@ def main():
     ))
     checks.append(('RC748 background rollout batch4 (GMemory special): memory_buddy_art moved from bottom 180x169 sticker to faded full-area background as first child of @Builder styView() Stack, keeping the 3-pastel-style gate (brat/chibi/fairytale) + compact !showHelp and adding demoId<0 && autoId<0 hide; standard branch and other 16 styles untouched; text/buttons/board/DICT/logic unchanged', rc748_bg_ok))
 
-    # RC749: language-culture backgrounds slice — ShellGame background layer switches to per-language pale culture art (zh/ja/en/ar/ru) via core/LangCultureBg; the other 13 languages fall back to the game's original art; culture art is pre-faded so opacity is dark 0.16 / light 0.62; pure display.
-    lc749_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'LangCultureBg.ets'), encoding='utf-8').read()
+    # RC749/RC750: language-culture backgrounds — ShellGame background layer switches to per-language pale culture art via core/LangCultureBg; RC750 completes all 18 bundled languages (18 culture backgrounds); fallback stays for unknown codes; culture art is pre-faded so opacity is dark 0.16 / light 0.62; pure display.
+    lc750_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'LangCultureBg.ets'), encoding='utf-8').read()
     shell_749 = io.open(os.path.join(GAMES, 'GShellGame.ets'), encoding='utf-8').read()
+    lc750_pairs = [('zh', 2109321, '405c8fba092701af8c5444dd197a6b1f2c510739349e9f1c13848b411f3f6613'), ('zhhant', 2110862, 'f1c68398c66c9690d8724be5ab27867daf93ca3967b31327a575a01303d51aef'), ('en', 2715877, '7fb08e531255b2b1dec22023103ba8a0049a0383529a9351c303c25555e01783'), ('ja', 2137314, 'dac97cc8640e19b24f770a05eb2010e47707ac255679f2c1ac4a35f3f1b78cca'), ('ko', 2545110, '8127e3a0e5cae741d82e4047b75ab385646805f2a2bd96b7d3d9d2824d0024dc'), ('es', 2582160, 'edcbc4bb0656fbafde0fcf6a99ce2ca353f860d0598e45cd8d8a353b05482b64'), ('fr', 2744351, '6f51c51687b967dd6c3c059f8d35f4e91aabe963f3630f3e8687268d6d53715d'), ('de', 2369214, '53b344d7161e02701cc70ff640b42ef44af4cb844ba622ee330ab3b9e5123d5a'), ('pt', 2546805, '298bbc32f43a43808a2c0a4d7d319a9ecc10588f6481d038cd04d34c4d22ec04'), ('ru', 2281365, '1e1145c0315f2655f8aa3aa02d194759a06a1ffca42f6218fdf3be4e09e9ddd9'), ('it', 2469918, 'fa3d2a7fa0c35dd6e6b222026de6be135a352a728ceb7bd71e8d40dd62f09cd9'), ('ar', 2206810, 'b63d017ecab74027a723c43ff974a0751f4051889730d0ae1f7f0af2739243d5'), ('tr', 2625823, '76d94a4abec062c3e8a563dca470d63ef6a934040ce089e6d045cfe395d0d066'), ('vi', 2409569, 'de3c41b19060d98d147eb57bdc39f0071208f43375c7b4ace8ec60882066e655'), ('id', 2264927, '92f1d6be678e9698444160b9705340d5bd6710eb6b7d6b0fad6a0edc500facb6'), ('hi', 2561026, 'b8c8b9f0bc7bfd12ede35d8bd31979654e6f21752d7c89546ea3dcd4295d0feb'), ('nl', 2403409, 'fa085a25ee5340abee57a6dc3df85c8d1b85d998d3b3b923c52e2a93b709a184'), ('pl', 2552675, 'ea7b4f780327fad985dd148420451a742e16ab8f4e1a82a7f3283859b0986992')]
     lc749_ok = all((
-        "import { I18n } from './I18n';" in lc749_src and "static readonly SLICE: string[] = ['zh', 'ja', 'en', 'ar', 'ru'];" in lc749_src,
-        "const cur: string = I18n.current();" in lc749_src,
-        all(("if (cur === '" + l + "') { return '" + l + "'; }") in lc749_src for l in ['zh', 'ja', 'en', 'ar', 'ru']),
-        all(("if (t === '" + l + "') { return $r('app.media.culture_bg_" + l + "'); }") in lc749_src for l in ['zh', 'ja', 'en', 'ar', 'ru']),
-        "return fallback;" in lc749_src and "static art(fallback: Resource): Resource {" in lc749_src,
+        "import { I18n } from './I18n';" in lc750_src and "static readonly SLICE: string[] = ['zh', 'zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl'];" in lc750_src,
+        "const cur: string = I18n.current();" in lc750_src and "if (LangCultureBg.SLICE.indexOf(cur) >= 0) { return cur; }" in lc750_src and "return 'default';" in lc750_src,
+        len(lc750_pairs) == 18 and lc750_src.count("$r('app.media.culture_bg_") == 18,
+        all((("if (t === '" + l + "') { return $r('app.media.culture_bg_" + lc750_key + "'); }") in lc750_src) for l, lc750_key in [('zh', 'zh'), ('zh-Hant', 'zhhant'), ('en', 'en'), ('ja', 'ja'), ('ko', 'ko'), ('es', 'es'), ('fr', 'fr'), ('de', 'de'), ('pt', 'pt'), ('ru', 'ru'), ('it', 'it'), ('ar', 'ar'), ('tr', 'tr'), ('vi', 'vi'), ('id', 'id'), ('hi', 'hi'), ('nl', 'nl'), ('pl', 'pl')]),
+        "return fallback;" in lc750_src and "static art(fallback: Resource): Resource {" in lc750_src,
         shell_749.count("Image(LangCultureBg.art($r('app.media.shell_game_meerkats_cups_ball_art')))") == 1 and shell_749.count("Image($r('app.media.shell_game_meerkats_cups_ball_art'))") == 0,
         ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in shell_749,
         shell_749.count('RC749：') == 1 and 'RC744：' in shell_749 and 'RC730：' in shell_749 and 'if (this.demoId < 0 && this.autoId < 0) {' in shell_749,
         "console.info('LANGBG game=shell_game lang=' + this.langCode + ' art=' + LangCultureBg.tag());" in shell_749,
     ))
-    for lang749, b749, sha749 in [('zh', 2109321, '405c8fba092701af8c5444dd197a6b1f2c510739349e9f1c13848b411f3f6613'), ('ja', 2137314, 'dac97cc8640e19b24f770a05eb2010e47707ac255679f2c1ac4a35f3f1b78cca'), ('en', 2715877, '7fb08e531255b2b1dec22023103ba8a0049a0383529a9351c303c25555e01783'), ('ar', 2206810, 'b63d017ecab74027a723c43ff974a0751f4051889730d0ae1f7f0af2739243d5'), ('ru', 2281365, '1e1145c0315f2655f8aa3aa02d194759a06a1ffca42f6218fdf3be4e09e9ddd9')]:
-        p749 = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', 'culture_bg_' + lang749 + '.png')
-        b749b = io.open(p749, 'rb').read() if os.path.exists(p749) else b''
-        lc749_ok = lc749_ok and len(b749b) == b749 and hashlib.sha256(b749b).hexdigest() == sha749 and b749b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(b749b[16:20], 'big') == 1080 and int.from_bytes(b749b[20:24], 'big') == 1920 and b749b[24] == 8 and b749b[25] == 2
-    checks.append(('RC749 language-culture backgrounds slice: ShellGame background layer switches by current app language via core/LangCultureBg (zh/ja/en/ar/ru culture art; other 13 languages fall back to original meerkats art); 5 genuine Doubao CLI original pale culture backgrounds (1080x1920 RGB PNG, bytes + sha256) verified; opacity dark 0.16 / light 0.62 because culture art is pre-faded; LANGBG log for device verification; texts/buttons/rules/DICT/demo logic untouched', lc749_ok))
+    for lc750_key, b750, sha750 in lc750_pairs:
+        p750 = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', 'culture_bg_' + lc750_key + '.png')
+        b750b = io.open(p750, 'rb').read() if os.path.exists(p750) else b''
+        lc749_ok = lc749_ok and len(b750b) == b750 and hashlib.sha256(b750b).hexdigest() == sha750 and b750b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(b750b[16:20], 'big') == 1080 and int.from_bytes(b750b[20:24], 'big') == 1920 and b750b[24] == 8 and b750b[25] == 2
+    checks.append(('RC749/RC750 language-culture backgrounds: ShellGame background layer switches by current app language via core/LangCultureBg — RC750 completes all 18 bundled languages (zh zh-Hant en ja ko es fr de pt ru it ar tr vi id hi nl pl), 18 genuine Doubao CLI original pale culture backgrounds (1080x1920 RGB PNG, bytes + sha256 each) verified, unknown codes fall back to original art; opacity dark 0.16 / light 0.62 because culture art is pre-faded; LANGBG log for device verification; texts/buttons/rules/DICT/demo logic untouched', lc749_ok))
 
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC749_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC750_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
