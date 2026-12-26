@@ -411,6 +411,13 @@ export struct GMastermind {
   }
 
   build() {
+    Stack({ alignContent: Alignment.Top }) {
+      // RC747：奥森反馈「底部小插画构图太丑」——原记录滚动区内小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；不随记录滚动）；演示/自动代打时隐藏，不参与判分。
+      // RC729：豆包CLI原生原创水粉插画《小象的彩色圆珠盘》。放在记录滚动区；无猜测时作无字纯装饰，猜测记录增多时可随区滚动，不挤固定操作区、不参与判分。
+      if (this.demoId < 0 && this.autoId < 0) {
+        Image($r('app.media.mastermind_elephants_color_pegs_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      }
     Column({ space: Space.xxs }) {
       // ★ 演示条（共用组件；未演示时高度为 0，不占位）
       DemoBar({ on: this.demoId >= 0, msg: this.demoMsg })
@@ -595,11 +602,6 @@ export struct GMastermind {
             .borderRadius(Radius.sm)
           }, (r: GuessRow, i: number) => 'row' + i)
 
-          // RC729：豆包CLI原生原创水粉插画《小象的彩色圆珠盘》。放在记录滚动区；无猜测时作无字纯装饰，猜测记录增多时可随区滚动，不挤固定操作区、不参与判分。
-          Image($r('app.media.mastermind_elephants_color_pegs_art'))
-            .width(156).height(156).objectFit(ImageFit.Contain).borderRadius(24)
-            .margin({ top: Space.xs })
-            .accessibilityLevel('no')
         }
         .width('100%')
       }
@@ -618,7 +620,7 @@ export struct GMastermind {
     })
     .width('100%')
     .height('100%')
+    }
+    .width('100%').height('100%')
   }
-
-
 }

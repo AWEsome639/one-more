@@ -1169,7 +1169,14 @@ export struct GPGobblet {
   }
 
   build() {
-    Scroll() {
+    Stack({ alignContent: Alignment.Top }) {
+      // RC747：奥森反馈「底部小插画构图太丑」——原底部小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；展开规则时隐藏，不参与玩法/判定/计分）。
+      // RC728：豆包CLI原生原创水粉插画《河马宝宝的叠套木碗》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
+      if (!this.showHelp) {
+        Image($r('app.media.gobblet_hippo_nesting_bowls_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.12).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      }
+      Scroll() {
       Column({ space: 5 }) {
       Row({ space: Space.sm }) {
         Text(TG('吞噬井字棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
@@ -1284,13 +1291,7 @@ export struct GPGobblet {
         }
       }
 
-      // RC728：豆包CLI原生原创水粉插画《河马宝宝的叠套木碗》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
-      if (!this.showHelp) {
-        Image($r('app.media.gobblet_hippo_nesting_bowls_art'))
-          .width(32).height(32).objectFit(ImageFit.Contain).borderRadius(10)
-          .margin({ top: Space.xs })
-          .accessibilityLevel('no')
-      }
+
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
@@ -1302,5 +1303,7 @@ export struct GPGobblet {
     .scrollBar(BarState.Off)
     .edgeEffect(EdgeEffect.Spring)
     .align(Alignment.Center)
+    }
+    .width('100%').height('100%')
   }
 }

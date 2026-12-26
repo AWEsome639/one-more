@@ -282,6 +282,13 @@ export struct GMathGuess {
   }
 
   build() {
+    Stack({ alignContent: Alignment.Top }) {
+      // RC747：奥森反馈「底部小插画构图太丑」——原底部小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸）；演示/自动代打时隐藏，不参与猜数/提示/计分。
+      // RC729：豆包CLI原生原创水粉插画《眼镜小乌龟的紫金算盘》。仅在尚无猜测记录的欢迎态作无字纯装饰，首猜后隐藏让位给记录，重开无记录时回来；不参与猜数、提示或计分。
+      if (this.history.length === 0 && this.demoId < 0 && this.autoId < 0) {
+        Image($r('app.media.math_guess_turtles_abacus_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      }
     Column({ space: Bp.isShort() ? Space.sm : Space.md }) {
       // ★ 演示条（共用组件；未演示时高度为 0，不占位）
       DemoBar({ on: this.demoId >= 0, msg: this.demoMsg })
@@ -353,17 +360,13 @@ export struct GMathGuess {
           .outline(Tv.focusOutline(this.tvFocus === 'L315')).onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => { Haptics.tap(); this.reset(); }); }).onClick(() => { Haptics.tap(); this.reset(); })
       }.width('100%')
 
-      // RC729：豆包CLI原生原创水粉插画《眼镜小乌龟的紫金算盘》。仅在尚无猜测记录的欢迎态作无字纯装饰，首猜后隐藏让位给记录，重开无记录时回来；不参与猜数、提示或计分。
-      if (this.history.length === 0) {
-        Image($r('app.media.math_guess_turtles_abacus_art'))
-          .width(96).height(96).objectFit(ImageFit.Contain).borderRadius(18)
-          .accessibilityLevel('no')
-      }
     }
     .onTouch((e: TouchEvent) => {
       // ★ 演示：玩家一碰就停（不吞掉这次点击，事件照常往下传）
       if (this.demoId >= 0 && e.type === TouchType.Down) { this.demoStop(); }
     })
     .width('100%').height('100%').justifyContent(FlexAlign.Start)
+    }
+    .width('100%').height('100%')
   }
 }

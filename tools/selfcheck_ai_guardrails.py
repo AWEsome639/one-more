@@ -1276,7 +1276,7 @@ def main():
             and gsrc.count('if (this.showHelp) {') == 1
             and gsrc.count("Text(TG('规则") == 1
             and gsrc.index("if (this.showHelp) {") < gsrc.index("Text(TG('规则")
-            and (('  build() {\n    Stack({ alignContent: Alignment.Top }) {\n' in gsrc and '      Scroll() {' in gsrc) if gid in ('euclid', 'goofspiel', 'hearts', 'grundy', 'kayles', 'liars_dice', 'pig', 'treblecross', 'wythoff', 'yote') else ('  build() {\n    Scroll() {' in gsrc))
+            and (('  build() {\n    Stack({ alignContent: Alignment.Top }) {\n' in gsrc and '      Scroll() {' in gsrc) if gid in ('euclid', 'goofspiel', 'hearts', 'grundy', 'kayles', 'liars_dice', 'pig', 'treblecross', 'wythoff', 'yote', 'ataxx', 'gobblet', 'knights_knaves', 'pente') else ('  build() {\n    Scroll() {' in gsrc))
             and gsrc.count('.scrollBar(BarState.Off)') == 1
             and gsrc.count('.edgeEffect(EdgeEffect.Spring)') == 1
             and gsrc.count('.align(Alignment.Center)') == 1
@@ -1392,6 +1392,7 @@ def main():
         ('GPGobblet.ets', 'gobblet_hippo_nesting_bowls_art', 534241, '36457dde2b2b689326ae23dbaecc58a900c1aab9ccd599bd4f31061aea88a2ff', 32, 10),
         ('GYote.ets', 'yote_lion_cubs_gold_violet_beads_art', 610382, 'e06085bb5e67caaa43b6b9cc81fc2d615606a0d596814839fe57967ed8493fac', 108, 24),
     ]
+    rc747_bg = ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.12).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')"
     rc728_ok = True
     for gfile, gasset, gbytes, gsha, gsize, gradius in rc728_art:
         gpath = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', gasset + '.png')
@@ -1404,7 +1405,7 @@ def main():
         gok = all((
             len(gb) == gbytes and hashlib.sha256(gb).hexdigest() == gsha and gb[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(gb[16:20], 'big') == 576 and int.from_bytes(gb[20:24], 'big') == 576 and gb[25] == 6,
             gm >= 0 and gf.count("Image($r('app.media." + gasset + "'))") == 1,
-            (".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in gf) if gasset in ('liars_dice_raccoon_star_cups_art', 'yote_lion_cubs_gold_violet_beads_art') else ('.width(' + str(gsize) + ').height(' + str(gsize) + ').objectFit(ImageFit.Contain).borderRadius(' + str(gradius) + ')' in gf and ".accessibilityLevel('no')" in gf),
+            (rc747_bg in gf) if gasset in ('knights_hamster_knight_sleuth_art', 'pente_otter_luminous_stones_art', 'ataxx_octopus_color_balls_art', 'gobblet_hippo_nesting_bowls_art') else ((".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in gf) if gasset in ('liars_dice_raccoon_star_cups_art', 'yote_lion_cubs_gold_violet_beads_art') else ('.width(' + str(gsize) + ').height(' + str(gsize) + ').objectFit(ImageFit.Contain).borderRadius(' + str(gradius) + ')' in gf and ".accessibilityLevel('no')" in gf)),
             'if (!this.showHelp) {' in gf and 'this.showHelp = !this.showHelp' in gs and 'onClick' not in gf and 'Text(' not in gf,
         ))
         if not gok:
@@ -1419,7 +1420,7 @@ def main():
         ('GMastermind.ets', 'mastermind_elephants_color_pegs_art', 553477, '89db3f93acf5af66c35116bb2376feceb97f89d0cd87ec47add412211c43c8aa', '.width(156).height(156).objectFit(ImageFit.Contain).borderRadius(24)', None),
         ('GShutBox.ets', 'shutbox_hedgehogs_dice_box_art', 578259, 'c3f3d7efc0dce99933a53e4173bf95f208f38b5c188a67c07e8b83fef10620f5', '.width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)', None),
         ('GGoFish.ets', 'go_fish_penguins_fishing_art', 570029, 'c2faf7930a83f9169644a707ac20cd186b2bf663acf504eb394ebbf5e9e5bec0', '.width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)', 'if (this.handP.length <= 12) {'),
-        ('GMathGuess.ets', 'math_guess_turtles_abacus_art', 611159, '224ed14f91cf04a61311e6ed0dd7a3882de2485d47dd0d2ad67a9c9d496a1041', '.width(96).height(96).objectFit(ImageFit.Contain).borderRadius(18)', 'if (this.history.length === 0) {'),
+        ('GMathGuess.ets', 'math_guess_turtles_abacus_art', 611159, '224ed14f91cf04a61311e6ed0dd7a3882de2485d47dd0d2ad67a9c9d496a1041', '.width(96).height(96).objectFit(ImageFit.Contain).borderRadius(18)', 'if (this.history.length === 0 && this.demoId < 0 && this.autoId < 0) {'),
     ]
     rc729_ok = True
     for gfile, gasset, gbytes, gsha, gstyle, gcond in rc729_art:
@@ -1433,11 +1434,11 @@ def main():
         gprefix = gs[gm:gi] if gm >= 0 and gi >= 0 else ''
         gm_scope_ok = True
         if gfile == 'GMastermind.ets':
-            gm_scope_ok = gs.rfind('Scroll() {', 0, gm) > gs.rfind('Text(this.msg', 0, gm) and gs.find('.layoutWeight(1)', gm) > gi
+            gm_scope_ok = gs.find('Stack({ alignContent: Alignment.Top }) {', 0, gm) >= 0 and gs.find('Scroll() {', gs.index('  build() {')) > gi
         gok = all((
             len(gb) == gbytes and hashlib.sha256(gb).hexdigest() == gsha and gb[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(gb[16:20], 'big') == 576 and int.from_bytes(gb[20:24], 'big') == 576 and gb[25] == 6,
             gm >= 0 and gf.count("Image($r('app.media." + gasset + "'))") == 1,
-            ((".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in gf and 'onClick' not in gf and 'Text(' not in gf) if gasset in ('go_fish_penguins_fishing_art', 'monty_hall_goats_three_doors_art', 'rps_puppies_play_art', 'shutbox_hedgehogs_dice_box_art') else (gstyle in gf and 'onClick' not in gf and 'Text(' not in gf)),
+            ((".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in gf and 'onClick' not in gf and 'Text(' not in gf) if gasset in ('go_fish_penguins_fishing_art', 'monty_hall_goats_three_doors_art', 'rps_puppies_play_art', 'shutbox_hedgehogs_dice_box_art', 'mastermind_elephants_color_pegs_art', 'math_guess_turtles_abacus_art') else (gstyle in gf and 'onClick' not in gf and 'Text(' not in gf)),
             gcond in gprefix if gcond else True,
             gm_scope_ok,
         ))
@@ -1680,10 +1681,53 @@ def main():
             print('RC746 background rollout missing in', gfile, gasset)
     checks.append(('RC746 background rollout batch2: 7 column-root art hosts (Blackjack Farkle GoFish Monty VideoPoker Rps ShutBox) wrapped in Stack(Center) with width/height 100% so GameHost-era vertical centering is preserved; rc745_bg faded background layer once at build top (GoFish keeps handP<=12 condition); old bottom Contain/borderRadius sticker removed; texts/buttons/rules/DICT/logic untouched', rc746_ok))
 
+    # RC747: background rollout batch 3 — 4 micro-badge Scroll-root hosts (lower-band light opacity 0.12) + MathGuess & Mastermind (art hoisted from content / record-Scroll into root Stack background; demo/auto hide merged; onTouch stays on content Column).
+    rc747_badges = [('GKnightsKnaves.ets', 'knights_hamster_knight_sleuth_art'), ('GPataxx.ets', 'ataxx_octopus_color_balls_art'), ('GPGobblet.ets', 'gobblet_hippo_nesting_bowls_art'), ('GPente.ets', 'pente_otter_luminous_stones_art')]
+    rc747_ok = True
+    for gfile, gasset in rc747_badges:
+        gs = io.open(os.path.join(GAMES, gfile), encoding='utf-8').read()
+        img = "Image($r('app.media." + gasset + "'))"
+        gok = all((
+            gs.count('Stack({ alignContent: Alignment.Top }) {') == 1 and gs.count('RC747：') == 1 and gs.count('// RC728：') == 1,
+            gs.count(img) == 1 and gs.count(rc747_bg) == 1 and gs.count(rc745_bg) == 0,
+            gs.index('build() {') < gs.index(img) < gs.index('build() {') + 1100,
+            gs.index(img) < gs.index('Scroll() {'),
+            'if (!this.showHelp) {' in gs[:gs.index(img)],
+            "    .width('100%').height('100%')\n  }\n}\n" in gs,
+            'objectFit(ImageFit.Contain)' not in gs[gs.index(img):gs.index(img) + 400],
+        ))
+        if not gok:
+            rc747_ok = False
+            print('RC747 badge background rollout missing in', gfile, gasset)
+    rc747_special = [('GMathGuess.ets', 'math_guess_turtles_abacus_art', 'if (this.history.length === 0 && this.demoId < 0 && this.autoId < 0) {'), ('GMastermind.ets', 'mastermind_elephants_color_pegs_art', 'if (this.demoId < 0 && this.autoId < 0) {')]
+    for gfile, gasset, gcond in rc747_special:
+        gs = io.open(os.path.join(GAMES, gfile), encoding='utf-8').read()
+        img = "Image($r('app.media." + gasset + "'))"
+        gb_i = gs.index('  build() {')
+        content_col = 'Column({ space: Bp.isShort() ? Space.sm : Space.md }) {' if gfile == 'GMathGuess.ets' else 'Column({ space: Space.xxs }) {'
+        gcol = gs.index(content_col, gb_i)
+        gtouch = gs.index('.onTouch((e: TouchEvent) => {')
+        gok = all((
+            gs.count('Stack({ alignContent: Alignment.Top }) {') == 1 and gs.count('RC747：') == 1 and gs.count('// RC729：') == 1,
+            gs.count(img) == 1 and gs.count(rc745_bg) == 1 and gs.count(rc747_bg) == 0,
+            gb_i < gs.index(img) < gcol,
+            gcond in gs[gb_i:gs.index(img)],
+            gs.count('.onTouch((e: TouchEvent) => {') == 1 and gtouch > gcol,
+            'this.demoStop();' in gs,
+            "    .width('100%').height('100%')\n  }\n}\n" in gs,
+            'objectFit(ImageFit.Contain)' not in gs[gs.index(img):gs.index(img) + 400],
+        ))
+        if gfile == 'GMastermind.ets':
+            gok = gok and gs.index(img) < gs.index('Scroll() {', gb_i)
+        if not gok:
+            rc747_ok = False
+            print('RC747 math/mastermind background rollout missing in', gfile, gasset)
+    checks.append(('RC747 background rollout batch3: 4 micro-badge Scroll-root hosts (KnightsKnaves Pataxx PGobblet Pente) get faded full-area background inside Stack(Top) at lower-band light 0.12 (dark 0.10), hidden when showHelp; MathGuess & Mastermind hoist art from content / record-Scroll to root Stack(Top) background behind demoId/autoId merged condition (MathGuess keeps history==0) while onTouch/demoStop stays on content Column; old Contain/borderRadius stickers removed; texts/buttons/rules/DICT/logic untouched', rc747_ok))
+
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC746_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC747_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

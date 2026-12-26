@@ -409,7 +409,14 @@ export struct GKnightsKnaves {
   }
 
   build() {
-    Scroll() {
+    Stack({ alignContent: Alignment.Top }) {
+      // RC747：奥森反馈「底部小插画构图太丑」——原底部小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；展开规则时隐藏，不参与玩法/判定/计分）。
+      // RC728：豆包CLI原生原创水粉插画《纸盔小骑士与放大镜侦探》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
+      if (!this.showHelp) {
+        Image($r('app.media.knights_hamster_knight_sleuth_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.12).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      }
+      Scroll() {
       Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('骑士与无赖')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
@@ -474,13 +481,7 @@ export struct GKnightsKnaves {
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(4)
       }
 
-      // RC728：豆包CLI原生原创水粉插画《纸盔小骑士与放大镜侦探》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
-      if (!this.showHelp) {
-        Image($r('app.media.knights_hamster_knight_sleuth_art'))
-          .width(60).height(60).objectFit(ImageFit.Contain).borderRadius(16)
-          .margin({ top: Space.xs })
-          .accessibilityLevel('no')
-      }
+
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm, bottom: Space.lg })
@@ -491,5 +492,7 @@ export struct GKnightsKnaves {
     .scrollBar(BarState.Off)
     .edgeEffect(EdgeEffect.Spring)
     .align(Alignment.Center)
+    }
+    .width('100%').height('100%')
   }
 }

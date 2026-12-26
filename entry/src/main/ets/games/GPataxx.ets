@@ -786,7 +786,14 @@ export struct GPataxx {
   }
 
   build() {
-    Scroll() {
+    Stack({ alignContent: Alignment.Top }) {
+      // RC747：奥森反馈「底部小插画构图太丑」——原底部小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；展开规则时隐藏，不参与玩法/判定/计分）。
+      // RC728：豆包CLI原生原创水粉插画《小章鱼的彩球绒球》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
+      if (!this.showHelp) {
+        Image($r('app.media.ataxx_octopus_color_balls_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.12).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      }
+      Scroll() {
       Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('吸格棋')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1)
@@ -855,13 +862,7 @@ export struct GPataxx {
           .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(14)
       }
 
-      // RC728：豆包CLI原生原创水粉插画《小章鱼的彩球绒球》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
-      if (!this.showHelp) {
-        Image($r('app.media.ataxx_octopus_color_balls_art'))
-          .width(44).height(44).objectFit(ImageFit.Contain).borderRadius(12)
-          .margin({ top: Space.xs })
-          .accessibilityLevel('no')
-      }
+
     }
       .width('100%')
       .constraintSize({ maxWidth: 420 })
@@ -873,5 +874,7 @@ export struct GPataxx {
     .scrollBar(BarState.Off)
     .edgeEffect(EdgeEffect.Spring)
     .align(Alignment.Center)
+    }
+    .width('100%').height('100%')
   }
 }
