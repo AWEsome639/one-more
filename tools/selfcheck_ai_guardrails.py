@@ -1231,9 +1231,9 @@ def main():
     buddy_bytes = io.open(buddy_path, 'rb').read() if os.path.exists(buddy_path) else b''
     checks.append(('RC717 Memory companion illustration: derived RGBA PNG memory_buddy_art.png exists 480x450, watermark-free derivation archived in out/art_rc717 with honest PROVENANCE noting Pollinations FLUX fallback (not Doubao, which was rate-limited); rendered only in styled compact !showHelp state for pastel brat/chibi/fairytale, decorative accessibilityLevel no, no text/click/game logic changes', all((
         len(buddy_bytes) == 237759 and hashlib.sha256(buddy_bytes).hexdigest() == '0016a55fb7f5feed4c745f93b6f9679b5c53853aacb4f3d61c31f655892b834e' and buddy_bytes[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(buddy_bytes[16:20], 'big') == 480 and int.from_bytes(buddy_bytes[20:24], 'big') == 450,
-        "Image($r('app.media.memory_buddy_art'))" in memory_styled and ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in memory_styled and '.width(180).height(169)' not in memory_src,
-        "if (!this.showHelp && (this.pack() === 'brat' || this.pack() === 'chibi' || this.pack() === 'fairytale') && this.demoId < 0 && this.autoId < 0) {" in memory_styled and memory_styled.index("Image($r('app.media.memory_buddy_art'))") < memory_styled.index('Scroll() {') and memory_styled.index("Image($r('app.media.memory_buddy_art'))") < memory_styled.index('BaghStyle.pickerTitle()'),
-        "onClick" not in memory_styled[memory_styled.index("Image($r('app.media.memory_buddy_art'))"):memory_styled.index("Image($r('app.media.memory_buddy_art'))") + 260] and 'this.runWhyTest();' in memory_src and 'function memoryHintPlan(' in memory_src,
+        "Image(LangCultureBg.art($r('app.media.memory_buddy_art')))" in memory_styled and ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in memory_styled and '.width(180).height(169)' not in memory_src,
+        "if (!this.showHelp && (this.pack() === 'brat' || this.pack() === 'chibi' || this.pack() === 'fairytale') && this.demoId < 0 && this.autoId < 0) {" in memory_styled and memory_styled.index("Image(LangCultureBg.art($r('app.media.memory_buddy_art')))") < memory_styled.index('Scroll() {') and memory_styled.index("Image(LangCultureBg.art($r('app.media.memory_buddy_art')))") < memory_styled.index('BaghStyle.pickerTitle()'),
+        "onClick" not in memory_styled[memory_styled.index("Image(LangCultureBg.art($r('app.media.memory_buddy_art')))"):memory_styled.index("Image(LangCultureBg.art($r('app.media.memory_buddy_art')))") + 260] and 'this.runWhyTest();' in memory_src and 'function memoryHintPlan(' in memory_src,
     ))))
 
     # RC718: second AI-generated decorative companion, for Chopsticks compact state; fallback Pollinations art clearly labeled, not Doubao.
@@ -1399,13 +1399,13 @@ def main():
         gb = io.open(gpath, 'rb').read() if os.path.exists(gpath) else b''
         gs = io.open(os.path.join(GAMES, gfile), encoding='utf-8').read()
         gm = gs.find('// RC728：')
-        gi = gs.find("Image(LangCultureBg.art($r('app.media." + gasset + "')))" if gasset in ('liars_dice_raccoon_star_cups_art', 'yote_lion_cubs_gold_violet_beads_art') else "Image($r('app.media." + gasset + "'))", gm)
+        gi = gs.find("Image(LangCultureBg.art($r('app.media." + gasset + "')))", gm)
         gb0 = gs.find('if (!this.showHelp) {', gm, gi) if gi >= 0 else -1
         gf = gs[gb0:gs.find('    }', gi)] if gb0 >= 0 and gi >= 0 else ''
         gok = all((
             len(gb) == gbytes and hashlib.sha256(gb).hexdigest() == gsha and gb[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(gb[16:20], 'big') == 576 and int.from_bytes(gb[20:24], 'big') == 576 and gb[25] == 6,
-            gm >= 0 and gf.count("Image(LangCultureBg.art($r('app.media." + gasset + "')))" if gasset in ('liars_dice_raccoon_star_cups_art', 'yote_lion_cubs_gold_violet_beads_art') else "Image($r('app.media." + gasset + "'))") == 1,
-            (rc747_bg in gf) if gasset in ('knights_hamster_knight_sleuth_art', 'pente_otter_luminous_stones_art', 'ataxx_octopus_color_balls_art', 'gobblet_hippo_nesting_bowls_art') else ((".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in gf) if gasset in ('liars_dice_raccoon_star_cups_art', 'yote_lion_cubs_gold_violet_beads_art') else ('.width(' + str(gsize) + ').height(' + str(gsize) + ').objectFit(ImageFit.Contain).borderRadius(' + str(gradius) + ')' in gf and ".accessibilityLevel('no')" in gf)),
+            gm >= 0 and gf.count("Image(LangCultureBg.art($r('app.media." + gasset + "')))") == 1,
+            (".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in gf and 'onClick' not in gf and 'Text(' not in gf),
             'if (!this.showHelp) {' in gf and 'this.showHelp = !this.showHelp' in gs and 'onClick' not in gf and 'Text(' not in gf,
         ))
         if not gok:
@@ -1428,7 +1428,7 @@ def main():
         gb = io.open(gpath, 'rb').read() if os.path.exists(gpath) else b''
         gs = io.open(os.path.join(GAMES, gfile), encoding='utf-8').read()
         gm = gs.find('// RC729：')
-        gi = gs.find("Image($r('app.media." + gasset + "'))" if gfile in ('GMastermind.ets', 'GMathGuess.ets') else "Image(LangCultureBg.art($r('app.media." + gasset + "')))", gm)
+        gi = gs.find("Image(LangCultureBg.art($r('app.media." + gasset + "')))", gm)
         ge = gs.find(".accessibilityLevel('no')", gi) if gi >= 0 else -1
         gf = gs[gm:ge + len(".accessibilityLevel('no')")] if gm >= 0 and gi >= 0 and ge >= 0 else ''
         gprefix = gs[gm:gi] if gm >= 0 and gi >= 0 else ''
@@ -1437,8 +1437,8 @@ def main():
             gm_scope_ok = gs.find('Stack({ alignContent: Alignment.Top }) {', 0, gm) >= 0 and gs.find('Scroll() {', gs.index('  build() {')) > gi
         gok = all((
             len(gb) == gbytes and hashlib.sha256(gb).hexdigest() == gsha and gb[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(gb[16:20], 'big') == 576 and int.from_bytes(gb[20:24], 'big') == 576 and gb[25] == 6,
-            gm >= 0 and gf.count("Image($r('app.media." + gasset + "'))" if gfile in ('GMastermind.ets', 'GMathGuess.ets') else "Image(LangCultureBg.art($r('app.media." + gasset + "')))") == 1,
-            ((".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in gf and 'onClick' not in gf and 'Text(' not in gf) if gasset in ('go_fish_penguins_fishing_art', 'monty_hall_goats_three_doors_art', 'rps_puppies_play_art', 'shutbox_hedgehogs_dice_box_art') else ((".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in gf and 'onClick' not in gf and 'Text(' not in gf) if gasset in ('mastermind_elephants_color_pegs_art', 'math_guess_turtles_abacus_art') else (gstyle in gf and 'onClick' not in gf and 'Text(' not in gf))),
+            gm >= 0 and gf.count("Image(LangCultureBg.art($r('app.media." + gasset + "')))") == 1,
+            (".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in gf and 'onClick' not in gf and 'Text(' not in gf) if gasset in ('go_fish_penguins_fishing_art', 'monty_hall_goats_three_doors_art', 'rps_puppies_play_art', 'shutbox_hedgehogs_dice_box_art', 'mastermind_elephants_color_pegs_art', 'math_guess_turtles_abacus_art') else (gstyle in gf and 'onClick' not in gf and 'Text(' not in gf),
             gcond in gprefix if gcond else True,
             gm_scope_ok,
         ))
@@ -1493,7 +1493,7 @@ def main():
         mastermind_labels.count(".fontSize(FontSize.xs).padding({ left: 2, right: 2 }).fontColor(this.theme.ink)") == 2,
         '.width(80).height(Cell.tap(38))' not in mastermind_labels,
         "Button(TG('清空'))" in mastermind_labels and "Button(TG('重开'))" in mastermind_labels and 'this.clearCur();' in mastermind_labels and 'this.reset();' in mastermind_labels and 'this.submit();' in mastermind_labels,
-        "Image($r('app.media.mastermind_elephants_color_pegs_art'))" in mastermind_labels and "TG('提交')" in mastermind_labels and "TG('清空')" in mastermind_labels and "TG('重开')" in mastermind_labels,
+        "Image(LangCultureBg.art($r('app.media.mastermind_elephants_color_pegs_art')))" in mastermind_labels and "TG('提交')" in mastermind_labels and "TG('清空')" in mastermind_labels and "TG('重开')" in mastermind_labels,
         "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel') || (this.gameId === 'go_fish')) {" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles and "return n.length > 12;" not in gamehost_titles,
     ))))
 
@@ -1687,10 +1687,10 @@ def main():
     rc747_ok = True
     for gfile, gasset in rc747_badges:
         gs = io.open(os.path.join(GAMES, gfile), encoding='utf-8').read()
-        img = "Image($r('app.media." + gasset + "'))"
+        img = "Image(LangCultureBg.art($r('app.media." + gasset + "')))"
         gok = all((
-            gs.count('Stack({ alignContent: Alignment.Top }) {') == 1 and gs.count('RC747：') == 1 and gs.count('// RC728：') == 1,
-            gs.count(img) == 1 and gs.count(rc747_bg) == 1 and gs.count(rc745_bg) == 0,
+            gs.count('Stack({ alignContent: Alignment.Top }) {') == 1 and gs.count('RC747：') == 1 and gs.count('// RC728：') == 1 and gs.count('RC753：') == 1,
+            gs.count(img) == 1 and gs.count(rc751_bg) == 1 and gs.count(rc747_bg) == 0 and gs.count(rc745_bg) == 0 and gs.count("import { LangCultureBg } from '../core/LangCultureBg';") == 1,
             gs.index('build() {') < gs.index(img) < gs.index('build() {') + 1100,
             gs.index(img) < gs.index('Scroll() {'),
             'if (!this.showHelp) {' in gs[:gs.index(img)],
@@ -1703,14 +1703,14 @@ def main():
     rc747_special = [('GMathGuess.ets', 'math_guess_turtles_abacus_art', 'if (this.history.length === 0 && this.demoId < 0 && this.autoId < 0) {'), ('GMastermind.ets', 'mastermind_elephants_color_pegs_art', 'if (this.demoId < 0 && this.autoId < 0) {')]
     for gfile, gasset, gcond in rc747_special:
         gs = io.open(os.path.join(GAMES, gfile), encoding='utf-8').read()
-        img = "Image($r('app.media." + gasset + "'))"
+        img = "Image(LangCultureBg.art($r('app.media." + gasset + "')))"
         gb_i = gs.index('  build() {')
         content_col = 'Column({ space: Bp.isShort() ? Space.sm : Space.md }) {' if gfile == 'GMathGuess.ets' else 'Column({ space: Space.xxs }) {'
         gcol = gs.index(content_col, gb_i)
         gtouch = gs.index('.onTouch((e: TouchEvent) => {')
         gok = all((
-            gs.count('Stack({ alignContent: Alignment.Top }) {') == 1 and gs.count('RC747：') == 1 and gs.count('// RC729：') == 1,
-            gs.count(img) == 1 and gs.count(rc745_bg) == 1 and gs.count(rc747_bg) == 0,
+            gs.count('Stack({ alignContent: Alignment.Top }) {') == 1 and gs.count('RC747：') == 1 and gs.count('// RC729：') == 1 and gs.count('RC753：') == 1,
+            gs.count(img) == 1 and gs.count(rc751_bg) == 1 and gs.count(rc745_bg) == 0 and gs.count(rc747_bg) == 0 and gs.count("import { LangCultureBg } from '../core/LangCultureBg';") == 1,
             gb_i < gs.index(img) < gcol,
             gcond in gs[gb_i:gs.index(img)],
             gs.count('.onTouch((e: TouchEvent) => {') == 1 and gtouch > gcol,
@@ -1727,15 +1727,15 @@ def main():
 
     # RC748: background rollout batch 4 — GMemory special case: art becomes faded full-area background only inside @Builder styView() Stack first child, keeping the 3-pastel-style gate + compact !showHelp and adding demoId<0 && autoId<0 hide; standard branch and other 16 styles untouched.
     rc748_bg_ok = all((
-        memory_styled.count('RC748：') == 1 and memory_styled.count('// RC717：') == 1,
-        memory_styled.count("Image($r('app.media.memory_buddy_art'))") == 1 and memory_styled.count(".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')") == 1,
+        memory_styled.count('RC748：') == 1 and memory_styled.count('// RC717：') == 1 and memory_styled.count('RC753：') == 1 and "import { LangCultureBg } from '../core/LangCultureBg';" in memory_src and "console.info('LANGBG game=memory lang=' + LangCultureBg.tag() + ' art=' + LangCultureBg.tag());" in memory_src,
+        memory_styled.count("Image(LangCultureBg.art($r('app.media.memory_buddy_art')))") == 1 and memory_styled.count(".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')") == 1,
         "if (!this.showHelp && (this.pack() === 'brat' || this.pack() === 'chibi' || this.pack() === 'fairytale') && this.demoId < 0 && this.autoId < 0) {" in memory_styled,
-        memory_styled.index("Image($r('app.media.memory_buddy_art'))") < memory_styled.index('Scroll() {'),
+        memory_styled.index("Image(LangCultureBg.art($r('app.media.memory_buddy_art')))") < memory_styled.index('Scroll() {'),
         '@Builder styView() {\n    Stack() {\n' in memory_styled,
-        'objectFit(ImageFit.Contain)' not in memory_styled[memory_styled.index("Image($r('app.media.memory_buddy_art'))"):memory_styled.index("Image($r('app.media.memory_buddy_art'))") + 400],
+        'objectFit(ImageFit.Contain)' not in memory_styled[memory_styled.index("Image(LangCultureBg.art($r('app.media.memory_buddy_art')))"):memory_styled.index("Image(LangCultureBg.art($r('app.media.memory_buddy_art')))") + 400],
         '.width(180).height(169)' not in memory_src,
         'if (this.isStd()) {' in memory_src and 'this.styView()' in memory_src,
-        memory_src[:memory_src.index('@Builder styView()')].count("Image($r('app.media.memory_buddy_art'))") == 0,
+        memory_src[:memory_src.index('@Builder styView()')].count("Image($r('app.media.memory_buddy_art'))") == 0 and memory_src[:memory_src.index('@Builder styView()')].count("Image(LangCultureBg.art($r('app.media.memory_buddy_art')))") == 0,
         'this.demoStop();' in memory_styled,
     ))
     checks.append(('RC748 background rollout batch4 (GMemory special): memory_buddy_art moved from bottom 180x169 sticker to faded full-area background as first child of @Builder styView() Stack, keeping the 3-pastel-style gate (brat/chibi/fairytale) + compact !showHelp and adding demoId<0 && autoId<0 hide; standard branch and other 16 styles untouched; text/buttons/board/DICT/logic unchanged', rc748_bg_ok))
@@ -1801,10 +1801,30 @@ def main():
             print('RC752 language-culture rollout missing in', gfile, gasset)
     checks.append(('RC752 language-culture backgrounds rollout batch2: 11 RC745 hosts (Chopsticks Yote Wythoff Euclid Hearts Grundy Goofspiel LiarsDice Kayles Treblecross Pig) wired to LangCultureBg.art($r(original art)) so the background auto-switches across all 18 languages; opacity updated to dark 0.16 / light 0.62 (culture art is pre-faded); RC752 note + LANGBG hilog per game; showHelp hide, Stack(Top) structure and texts/rules/DICT/logic untouched', rc752_ok))
 
+    # RC753: language-culture backgrounds rollout batch 3 (final) — remaining 6 RC747 hosts + GMemory wired to LangCultureBg.art(...) (auto-switch across all 18 languages); 26/26 background hosts now wired.
+    rc753_games = [('GKnightsKnaves.ets', 'knights_hamster_knight_sleuth_art', 'knights_knaves'), ('GPataxx.ets', 'ataxx_octopus_color_balls_art', 'ataxx'), ('GPGobblet.ets', 'gobblet_hippo_nesting_bowls_art', 'gobblet'), ('GPente.ets', 'pente_otter_luminous_stones_art', 'pente'), ('GMathGuess.ets', 'math_guess_turtles_abacus_art', 'math_guess'), ('GMastermind.ets', 'mastermind_elephants_color_pegs_art', 'mastermind'), ('GMemory.ets', 'memory_buddy_art', 'memory')]
+    rc753_ok = True
+    for gfile, gasset, gid in rc753_games:
+        gs = io.open(os.path.join(GAMES, gfile), encoding='utf-8').read()
+        img_w = "Image(LangCultureBg.art($r('app.media." + gasset + "')))"
+        img_b = "Image($r('app.media." + gasset + "'))"
+        glog = "console.info('LANGBG game=" + gid + " lang=' + LangCultureBg.tag() + ' art=' + LangCultureBg.tag());"
+        gok = all((
+            gs.count("import { LangCultureBg } from '../core/LangCultureBg';") == 1 and gs.count('RC753：') == 1 and (gs.count('RC747：') == 1 if gfile != 'GMemory.ets' else gs.count('RC748：') == 1),
+            gs.count(img_w) == 1 and gs.count(img_b) == 0,
+            gs.count(rc751_bg) == 1 and gs.count(".opacity(this.theme.isDark ? 0.10 : 0.12)") == 0 and gs.count(".opacity(this.theme.isDark ? 0.10 : 0.14)") == 0,
+            glog in gs and "  aboutToAppear(): void {" in gs,
+            gs.count('Stack({ alignContent: Alignment.Top }) {') == 1 if gfile != 'GMemory.ets' else '@Builder styView() {\n    Stack() {\n' in gs,
+        ))
+        if not gok:
+            rc753_ok = False
+            print('RC753 language-culture rollout missing in', gfile, gasset)
+    checks.append(('RC753 language-culture backgrounds rollout batch3 (final): remaining 6 RC747 hosts (KnightsKnaves Pataxx PGobblet Pente MathGuess Mastermind) + GMemory (styView pastel-3 gate preserved) wired to LangCultureBg.art($r(original art)); opacity dark 0.16 / light 0.62; RC753 note + LANGBG hilog per game; showHelp / pastel gate / demo-auto hide, Stack structure and texts/rules/DICT/logic untouched; now all 26/26 background hosts use language-culture backgrounds', rc753_ok))
+
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC752_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC753_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

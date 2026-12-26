@@ -16,6 +16,7 @@ import { Bp } from '../core/Bp';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
 import { TG, TG2 } from '../core/GameI18n';
+import { LangCultureBg } from '../core/LangCultureBg';
 import { GameResult } from '../core/GameRegistry';
 import { LanRace } from '../core/LanRace';
 import { Tv } from '../core/Tv';
@@ -75,6 +76,7 @@ export struct GMastermind {
   private startAt: number = 0;
 
   aboutToAppear(): void {
+    console.info('LANGBG game=mastermind lang=' + LangCultureBg.tag() + ' art=' + LangCultureBg.tag());
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     this.reset();
     this.runWhyTest();
@@ -412,11 +414,12 @@ export struct GMastermind {
 
   build() {
     Stack({ alignContent: Alignment.Top }) {
+      // RC753：语言文化背景推广批次3——背景层改接 LangCultureBg.art(...)，按当前 App 语言切换 18 语专属淡色文化背景（文化图已预淡化，故透明度改深 0.16 / 浅 0.62）；纯展示，不改玩法/判定/计分。
       // RC747：奥森反馈「底部小插画构图太丑」——原记录滚动区内小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；不随记录滚动）；演示/自动代打时隐藏，不参与判分。
       // RC729：豆包CLI原生原创水粉插画《小象的彩色圆珠盘》。放在记录滚动区；无猜测时作无字纯装饰，猜测记录增多时可随区滚动，不挤固定操作区、不参与判分。
       if (this.demoId < 0 && this.autoId < 0) {
-        Image($r('app.media.mastermind_elephants_color_pegs_art'))
-          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+        Image(LangCultureBg.art($r('app.media.mastermind_elephants_color_pegs_art')))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
       }
     Column({ space: Space.xxs }) {
       // ★ 演示条（共用组件；未演示时高度为 0，不占位）

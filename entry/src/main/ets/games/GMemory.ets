@@ -15,6 +15,7 @@ import { Demo } from '../core/Demo';
 import { Haptics } from '../core/Haptics';
 import { GameDiff } from '../core/GameDiff';
 import { TG, TG2 } from '../core/GameI18n';
+import { LangCultureBg } from '../core/LangCultureBg';
 import { GameResult } from '../core/GameRegistry';
 import { ProgressStore } from '../core/ProgressStore';
 import { LanRace } from '../core/LanRace';
@@ -123,6 +124,7 @@ export struct GMemory {
   /** ★ 2026-11-08 重入闩锁（结算函数可能被多路径调用；over 由调用方先置，不能当守卫） */
   private settled: boolean = false;
   aboutToAppear(): void {
+    console.info('LANGBG game=memory lang=' + LangCultureBg.tag() + ' art=' + LangCultureBg.tag());
     LanRace.noteStart();  // ★ 竞速模式：本局开始计时
     // RC716：首次进入先自动展开说明并立即持久记为已读；以后进入自动收起，按钮随时可手动再开。
     // introSeen 同时兼容老玩家历史完成局：已有完成记录直接视为读过，升级后不会突然弹长文。
@@ -724,12 +726,13 @@ export struct GMemory {
 
   @Builder styView() {
     Stack() {
+      // RC753：语言文化背景推广批次3——背景层改接 LangCultureBg.art(...)，按当前 App 语言切换 18 语专属淡色文化背景（文化图已预淡化，故透明度改深 0.16 / 浅 0.62）；纯展示，不改玩法/判定/计分。
       // RC748：奥森反馈「底部小插画构图太丑」——原底部粉彩风格小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；仅 3 种柔和粉彩风格、已读紧凑态、非演示/自动代打时显示，不参与玩法/判定/计分）。
       // RC717：已读后的紧凑态用原创记忆花园双伙伴插画填充原留白，纯装饰、无文字/交互/判定。
       // 仅在柔和粉彩风格（brat/chibi/fairytale）显示，避免强风格冲突；展开说明或首次教学时不挤布局。
       if (!this.showHelp && (this.pack() === 'brat' || this.pack() === 'chibi' || this.pack() === 'fairytale') && this.demoId < 0 && this.autoId < 0) {
-        Image($r('app.media.memory_buddy_art'))
-          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+        Image(LangCultureBg.art($r('app.media.memory_buddy_art')))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
       }
       Scroll() {
         Column({ space: Space.xs }) {

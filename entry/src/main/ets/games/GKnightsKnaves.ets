@@ -13,6 +13,7 @@
 import { FontSize, Space, Palette, Theme } from '../core/Design';
 import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
+import { LangCultureBg } from '../core/LangCultureBg';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { ProgressStore } from '../core/ProgressStore';
@@ -50,6 +51,7 @@ export struct GKnightsKnaves {
   private startedAt: number = 0;
 
   aboutToAppear(): void {
+    console.info('LANGBG game=knights_knaves lang=' + LangCultureBg.tag() + ' art=' + LangCultureBg.tag());
     LanRace.noteStart();
     const introSeen: boolean = ProgressStore.introSeen('knights_knaves');
     this.showHelp = !introSeen;
@@ -410,11 +412,12 @@ export struct GKnightsKnaves {
 
   build() {
     Stack({ alignContent: Alignment.Top }) {
+      // RC753：语言文化背景推广批次3——背景层改接 LangCultureBg.art(...)，按当前 App 语言切换 18 语专属淡色文化背景（文化图已预淡化，故透明度改深 0.16 / 浅 0.62）；纯展示，不改玩法/判定/计分。
       // RC747：奥森反馈「底部小插画构图太丑」——原底部小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；展开规则时隐藏，不参与玩法/判定/计分）。
       // RC728：豆包CLI原生原创水粉插画《纸盔小骑士与放大镜侦探》。只在已读紧凑态置于操作区下方作无字纯装饰；不参与规则/判定/点击，展开长规则时隐藏。
       if (!this.showHelp) {
-        Image($r('app.media.knights_hamster_knight_sleuth_art'))
-          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.12).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+        Image(LangCultureBg.art($r('app.media.knights_hamster_knight_sleuth_art')))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
       }
       Scroll() {
       Column({ space: Space.xs }) {
