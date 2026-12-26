@@ -1508,6 +1508,16 @@ def main():
         "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker')) {" in gamehost_titles,
     ))))
 
+    # RC737: 18-language Farkle audit found four truncated primary-button labels (ja/ko/ru Lock & roll, pl Bank points); release default horizontal padding only.
+    farkle_labels = io.open(os.path.join(GAMES, 'GFarkle.ets'), encoding='utf-8').read()
+    checks.append(('RC737 Farkle two wide primary dice buttons readable without shrinking fonts or changing logic: existing TG Lock-and-roll / Bank-points remain FontSize.sm14 with layoutWeight1, height40, original purple/violet and theme colors, identical enabled conditions and lockAndRoll/bank handlers; top row gains only left/right2vp padding so Japanese/Korean/Russian Lock-and-roll and Polish Bank-points fit; bottom Hint/Restart FontSize.xs13 unchanged; six-die scoring art unchanged', all((
+        farkle_labels.count(".fontSize(FontSize.sm).padding({ left: 2, right: 2 })") == 2 and farkle_labels.count(".fontSize(FontSize.sm).padding({ left: 2, right: 2 })\n          .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(40).layoutWeight(1)") == 1 and farkle_labels.count(".fontSize(FontSize.sm).padding({ left: 2, right: 2 })\n          .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(40).layoutWeight(1)") == 1,
+        "Button(TG('锁定并再掷'))" in farkle_labels and "Button(TG('停手记分'))" in farkle_labels and "Button(TG('提示')).fontSize(FontSize.xs)" in farkle_labels and "Button(TG('重开')).fontSize(FontSize.xs)" in farkle_labels,
+        farkle_labels.count("this.isMyTurn() && !this.over && this.previewScore() > 0") == 2 and 'Haptics.tap(); this.lockAndRoll();' in farkle_labels and 'Haptics.tap(); this.bank();' in farkle_labels and 'this.hint();' in farkle_labels and 'this.reset();' in farkle_labels,
+        "Image($r('app.media.farkle_ducklings_six_dice_art'))" in farkle_labels and '.width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)' in farkle_labels,
+        "Row({ space: Space.xs }) {\n        // RC737：" in farkle_labels and farkle_labels.count(".fontSize(FontSize.xs)\n          .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(32).layoutWeight(1)") == 2,
+    ))))
+
     # RC735: 18-language VideoPoker audit found only three truncated labels (ru Next/Cash-out, id Next) plus Japanese title; tiny horizontal padding is sufficient and safe.
     videopoker_labels = io.open(os.path.join(GAMES, 'GVideoPoker.ets'), encoding='utf-8').read()
     checks.append(('RC735 VideoPoker wide two-by-two controls readable without shrinking fonts or changing logic: existing four TG buttons retain sm14 top row / xs13 bottom row, layoutWeight1, two rows with gap10vp, original heights/colors/enabled phases and drawPhase/next/hint/finish handlers; each gains only left/right2vp padding so Russian Next round/Cash out and Indonesian Next complete; Japanese fullwidth title joins parenthesized whitelist and other titles unchanged', all((
@@ -1574,7 +1584,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC735_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC737_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

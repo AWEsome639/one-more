@@ -680,11 +680,12 @@ export struct GFarkle {
       .width('100%').justifyContent(FlexAlign.Center)
 
       Row({ space: Space.xs }) {
-        Button(TG('锁定并再掷')).fontSize(FontSize.sm)
+        // RC737：旧RC735包全18语实拍，两枚半宽主按钮用默认水平内边距时，日语锁定并再掷、韩语锁定并再掷、俄语锁定并再掷、波兰语停手记分被省略号截短。保留两行各两枚、字号、高度、颜色、启用条件与处理器，仅给顶排两枚主按钮加左右2vp内边距释放默认留白；底排提示/重开已完整，不改。
+        Button(TG('锁定并再掷')).fontSize(FontSize.sm).padding({ left: 2, right: 2 })
           .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(40).layoutWeight(1)
           .enabled(this.isMyTurn() && !this.over && this.previewScore() > 0)
           .onClick(() => { Haptics.tap(); this.lockAndRoll(); })
-        Button(TG('停手记分')).fontSize(FontSize.sm)
+        Button(TG('停手记分')).fontSize(FontSize.sm).padding({ left: 2, right: 2 })
           .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(40).layoutWeight(1)
           .enabled(this.isMyTurn() && !this.over && this.previewScore() > 0)
           .onClick(() => { Haptics.tap(); this.bank(); })
