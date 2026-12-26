@@ -391,7 +391,12 @@ export struct GRps {
   }
 
   build() {
-    Column({ space: Space.xs }) {
+    Stack({ alignContent: Alignment.Center }) {
+      // RC746：奥森反馈「底部小插画构图太丑」——原常驻小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；不参与玩法/判定/计分）。
+      // RC729：豆包CLI原生原创水粉插画《毯上的猜拳小狗》。常驻按钮下方作无字纯装饰；不参与猜拳、计分或点击。
+        Image($r('app.media.rps_puppies_play_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
         Text(TG('石头剪刀布')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).layoutWeight(1)
         Text(TG('你') + ' ' + String(this.scoreP) + ' : ' + String(this.scoreA) + ' ' + (LanMatch.isActive() ? TG('对手') : TG('电脑'))).fontSize(FontSize.sm).fontColor(Palette.violet)
@@ -433,14 +438,11 @@ export struct GRps {
       }
       .width('100%')
 
-      // RC729：豆包CLI原生原创水粉插画《毯上的猜拳小狗》。常驻按钮下方作无字纯装饰；不参与猜拳、计分或点击。
-      Image($r('app.media.rps_puppies_play_art'))
-        .width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)
-        .margin({ top: Space.xs })
-        .accessibilityLevel('no')
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm })
     .alignItems(HorizontalAlign.Center)
+    }
+    .width('100%').height('100%')
   }
 }

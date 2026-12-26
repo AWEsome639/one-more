@@ -290,7 +290,12 @@ LanRace.noteDone();
   }
 
   build() {
-    Column({ space: Space.sm }) {
+    Stack({ alignContent: Alignment.Center }) {
+      // RC746：奥森反馈「底部小插画构图太丑」——原常驻小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；不参与玩法/判定/计分）。
+      // RC730：豆包CLI原生原创水粉插画《孔雀宝宝的金星纸牌扇》。常驻操作区下方作无字纯装饰；不参与发牌、保留、中奖或筹码。
+        Image($r('app.media.video_poker_peacock_chicks_cards_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
         Text(TG('筹码') + ' ' + String(this.chips))
           .fontSize(FontSize.sm).fontWeight(FontWeight.Bold).fontColor(this.theme.ink)
@@ -353,13 +358,10 @@ LanRace.noteDone();
         .textAlign(TextAlign.Center).maxLines(2)
         .padding({ left: Space.md, right: Space.md })
 
-      // RC730：豆包CLI原生原创水粉插画《孔雀宝宝的金星纸牌扇》。常驻操作区下方作无字纯装饰；不参与发牌、保留、中奖或筹码。
-      Image($r('app.media.video_poker_peacock_chicks_cards_art'))
-        .width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)
-        .margin({ top: Space.xs })
-        .accessibilityLevel('no')
     }
     .width('100%')
     .padding({ top: Space.sm, bottom: Space.md })
+    }
+    .width('100%').height('100%')
   }
 }

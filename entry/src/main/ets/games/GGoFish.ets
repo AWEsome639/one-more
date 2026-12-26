@@ -655,7 +655,14 @@ export struct GGoFish {
   }
 
   build() {
-    Column({ space: Space.xs }) {
+    Stack({ alignContent: Alignment.Center }) {
+      // RC746：奥森反馈「底部小插画构图太丑」——原常驻小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；不参与玩法/判定/计分）。
+      // RC729：豆包CLI原生原创水粉插画《渔夫帽企鹅的纸牌钓鱼》。手牌不多时作无字纯装饰；手牌超过12张让位给牌面，避免拥挤/裁切，不参与玩法或判定。
+      if (this.handP.length <= 12) {
+        Image($r('app.media.go_fish_penguins_fishing_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      }
+      Column({ space: Space.xs }) {
       // RC742：旧包全18语真拍发现 pt「Pesc/a」、id「Meman/cing」被窄列从词中拆行，ar 标题被挤成两行。改为可换行的 Flex：官方标题保持单行原字号，名额文本有整行空间；只有两者确实无法并排时才把整段计数移到下一行。SpaceBetween 保持可并排时标题靠起始边、计数靠末边（RTL自动镜像），不改变原有两端对齐。
       Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween, alignItems: ItemAlign.Center,
         space: { main: LengthMetrics.vp(Space.sm), cross: LengthMetrics.vp(Space.xs) } }) {
@@ -708,16 +715,11 @@ export struct GGoFish {
       Text(TG('四张同点数自动成书，成书多者获胜'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(2)
 
-      // RC729：豆包CLI原生原创水粉插画《渔夫帽企鹅的纸牌钓鱼》。手牌不多时作无字纯装饰；手牌超过12张让位给牌面，避免拥挤/裁切，不参与玩法或判定。
-      if (this.handP.length <= 12) {
-        Image($r('app.media.go_fish_penguins_fishing_art'))
-          .width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)
-          .margin({ top: Space.xs })
-          .accessibilityLevel('no')
-      }
     }
     .width('100%')
     .padding({ left: Space.md, right: Space.md, top: Space.sm })
     .alignItems(HorizontalAlign.Center)
+    }
+    .width('100%').height('100%')
   }
 }

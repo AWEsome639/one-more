@@ -513,7 +513,12 @@ export struct GShutBox {
   }
 
   build() {
-    Column({ space: Space.xs }) {
+    Stack({ alignContent: Alignment.Center }) {
+      // RC746：奥森反馈「底部小插画构图太丑」——原常驻小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；不参与玩法/判定/计分）。
+      // RC729：豆包CLI原生原创水粉插画《小刺猬的两颗骰子与翻片木盒》。常驻操作区下方作无字纯装饰；不参与掷骰、翻盒或判定。
+        Image($r('app.media.shutbox_hedgehogs_dice_box_art'))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+      Column({ space: Space.xs }) {
       Text(TG('关盒')).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).width('100%')
 
       Text(TG('剩余点数和') + '  ' + TG('你') + ' ' + String(this.openSum(this.openP)) + ' · '
@@ -579,15 +584,12 @@ export struct GShutBox {
       Text(TG('规则：先合完 1–9 九张者胜；都爆点比剩余点数和，少者胜'))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkSoft).textAlign(TextAlign.Center).maxLines(3)
 
-      // RC729：豆包CLI原生原创水粉插画《小刺猬的两颗骰子与翻片木盒》。常驻操作区下方作无字纯装饰；不参与掷骰、翻盒或判定。
-      Image($r('app.media.shutbox_hedgehogs_dice_box_art'))
-        .width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)
-        .margin({ top: Space.xs })
-        .accessibilityLevel('no')
     }
     .width('100%')
     // RC733：外层页头已提供20vp侧边距；本页左右再叠16vp会把操作行压到288vp，长译文没有足够宽度。本页内边距收为2vp，仅让内容/按钮行更宽；顶部间距不变。
     .padding({ left: Space.xxs, right: Space.xxs, top: Space.sm })
     .alignItems(HorizontalAlign.Center)
+    }
+    .width('100%').height('100%')
   }
 }

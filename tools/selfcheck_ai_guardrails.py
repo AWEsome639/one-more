@@ -1437,7 +1437,7 @@ def main():
         gok = all((
             len(gb) == gbytes and hashlib.sha256(gb).hexdigest() == gsha and gb[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(gb[16:20], 'big') == 576 and int.from_bytes(gb[20:24], 'big') == 576 and gb[25] == 6,
             gm >= 0 and gf.count("Image($r('app.media." + gasset + "'))") == 1,
-            gstyle in gf and 'onClick' not in gf and 'Text(' not in gf,
+            ((".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in gf and 'onClick' not in gf and 'Text(' not in gf) if gasset in ('go_fish_penguins_fishing_art', 'monty_hall_goats_three_doors_art', 'rps_puppies_play_art', 'shutbox_hedgehogs_dice_box_art') else (gstyle in gf and 'onClick' not in gf and 'Text(' not in gf)),
             gcond in gprefix if gcond else True,
             gm_scope_ok,
         ))
@@ -1466,7 +1466,7 @@ def main():
         gok = all((
             len(gb) == gbytes and hashlib.sha256(gb).hexdigest() == gsha and gb[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(gb[16:20], 'big') == 576 and int.from_bytes(gb[20:24], 'big') == 576 and gb[25] == 6,
             gm >= 0 and gf.count("Image($r('app.media." + gasset + "'))") == 1,
-            gstyle in gf and 'onClick' not in gf and 'Text(' not in gf,
+            ((".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in gf and 'onClick' not in gf and 'Text(' not in gf) if gasset in ('blackjack_seal_pups_cards_art', 'video_poker_peacock_chicks_cards_art', 'farkle_ducklings_six_dice_art') else (gstyle in gf and 'onClick' not in gf and 'Text(' not in gf)),
             gcond in gprefix if gcond else True,
         ))
         if not gok:
@@ -1504,7 +1504,7 @@ def main():
         "Button(TG('提示')).fontSize(FontSize.xs)" in shutbox_labels and "Button(TG('重开')).fontSize(FontSize.xs)" in shutbox_labels and "Button(TG('掷骰')).fontSize(FontSize.xs)" in shutbox_labels,
         'this.rollPlayer();' in shutbox_labels and 'this.hint();' in shutbox_labels and 'this.reset();' in shutbox_labels and "this.phase === 0 && !this.over" in shutbox_labels and "this.phase === 1 && !this.over" in shutbox_labels,
         "Button(TG('掷骰')).fontSize(FontSize.sm)" not in shutbox_labels and "Button(TG('提示')).fontSize(FontSize.sm)" not in shutbox_labels and "Button(TG('重开')).fontSize(FontSize.sm)" not in shutbox_labels,
-        ".padding({ left: Space.xxs, right: Space.xxs, top: Space.sm })" in shutbox_labels and "Image($r('app.media.shutbox_hedgehogs_dice_box_art'))" in shutbox_labels and ".width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)" in shutbox_labels,
+        ".padding({ left: Space.xxs, right: Space.xxs, top: Space.sm })" in shutbox_labels and "Image($r('app.media.shutbox_hedgehogs_dice_box_art'))" in shutbox_labels and ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in shutbox_labels,
         "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel') || (this.gameId === 'go_fish')) {" in gamehost_titles,
     ))))
 
@@ -1514,7 +1514,7 @@ def main():
         farkle_labels.count(".fontSize(FontSize.sm).padding({ left: 2, right: 2 })") == 2 and farkle_labels.count(".fontSize(FontSize.sm).padding({ left: 2, right: 2 })\n          .backgroundColor(Palette.violet).fontColor('#FFFFFF').height(40).layoutWeight(1)") == 1 and farkle_labels.count(".fontSize(FontSize.sm).padding({ left: 2, right: 2 })\n          .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(40).layoutWeight(1)") == 1,
         "Button(TG('锁定并再掷'))" in farkle_labels and "Button(TG('停手记分'))" in farkle_labels and "Button(TG('提示')).fontSize(FontSize.xs)" in farkle_labels and "Button(TG('重开')).fontSize(FontSize.xs)" in farkle_labels,
         farkle_labels.count("this.isMyTurn() && !this.over && this.previewScore() > 0") == 2 and 'Haptics.tap(); this.lockAndRoll();' in farkle_labels and 'Haptics.tap(); this.bank();' in farkle_labels and 'this.hint();' in farkle_labels and 'this.reset();' in farkle_labels,
-        "Image($r('app.media.farkle_ducklings_six_dice_art'))" in farkle_labels and '.width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)' in farkle_labels,
+        "Image($r('app.media.farkle_ducklings_six_dice_art'))" in farkle_labels and ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in farkle_labels,
         "Row({ space: Space.xs }) {\n        // RC737：" in farkle_labels and farkle_labels.count(".fontSize(FontSize.xs)\n          .backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(32).layoutWeight(1)") == 2,
     ))))
 
@@ -1525,7 +1525,7 @@ def main():
         gamehost_titles.count("if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack') || (this.gameId === 'video_poker') || (this.gameId === 'monty_hall') || (this.gameId === 'goofspiel') || (this.gameId === 'go_fish')) {") == 1,
         "RC732~RC742" in gamehost_titles and "MontyHall" in gamehost_titles and "Goofspiel" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles,
         '"三门问题": {"zh-Hant": "三門問題", "en": "Monty Hall", "ja": "モンティ・ホール"' in game_i18n_738,
-        "Text(TG('三门问题')).fontSize(FontSize.lg)" in monty_source_738 and "Image($r('app.media.monty_hall_goats_three_doors_art'))" in monty_source_738 and ".width(144).height(144).objectFit(ImageFit.Contain).borderRadius(22)" in monty_source_738,
+        "Text(TG('三门问题')).fontSize(FontSize.lg)" in monty_source_738 and "Image($r('app.media.monty_hall_goats_three_doors_art'))" in monty_source_738 and ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in monty_source_738,
         "Button(TG('提示') + ' (' + String(this.hintsLeft) + ')')" in monty_source_738 and "Button(TG('重开')).fontSize(FontSize.sm)" in monty_source_738,
     ))))
 
@@ -1561,7 +1561,7 @@ def main():
         gofish_source_742.count(".maxFontSize(FontSize.sm).minFontSize(FontSize.micro)") == 1 and gofish_source_742.count(".heightAdaptivePolicy(TextHeightAdaptivePolicy.MAX_LINES_FIRST)") == 1 and "Text(this.msg).fontColor(this.theme.inkSoft).maxLines(2)" in gofish_source_742 and ".textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')" in gofish_source_742,
         gofish_source_742.count(".backgroundColor(Palette.violet).fontColor('#FFFFFF').height(38).layoutWeight(1)") == 1 and gofish_source_742.count(".backgroundColor(this.theme.surfaceAlt).fontColor(this.theme.ink).height(38).layoutWeight(1)") == 1 and ".width(160)" not in gofish_source_742,
         gofish_source_742.count("Button(TG('提示')).fontSize(FontSize.sm)") == 1 and gofish_source_742.count("Button(TG('重开')).fontSize(FontSize.sm)") == 1 and "Haptics.tap(); this.hint();" in gofish_source_742 and "LanMatch.requestRestart(); } this.reset(); })" in gofish_source_742,
-        ".height(70).width(66)" in gofish_source_742 and ".height(38).layoutWeight(1)" in gofish_source_742 and "if (this.handP.length <= 12) {" in gofish_source_742 and "Image($r('app.media.go_fish_penguins_fishing_art'))" in gofish_source_742 and ".width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)" in gofish_source_742,
+        ".height(70).width(66)" in gofish_source_742 and ".height(38).layoutWeight(1)" in gofish_source_742 and "if (this.handP.length <= 12) {" in gofish_source_742 and "Image($r('app.media.go_fish_penguins_fishing_art'))" in gofish_source_742 and ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in gofish_source_742,
     ))))
 
     # RC735: 18-language VideoPoker audit found only three truncated labels (ru Next/Cash-out, id Next) plus Japanese title; tiny horizontal padding is sufficient and safe.
@@ -1662,10 +1662,28 @@ def main():
             print('RC745 background rollout missing in', gfile, gasset)
     checks.append(('RC745 background rollout batch1: 11 mechanically-safe art hosts (Chopsticks Yote Wythoff Euclid Hearts Grundy Goofspiel LiarsDice Kayles Treblecross Pig) converted from bottom sticker to faded full-area background layer inside new Stack(Top) root; rc745_bg style once, old Contain/borderRadius style gone, content/handlers/DICT untouched', rc745_ok))
 
+    # RC746: background rollout batch 2 — 7 column-root art hosts (non-100% height, centered by GameHost) wrapped in Stack(Center) with width/height 100% so vertical centering is preserved; art becomes faded background layer.
+    rc746_games = [('GBlackjack.ets', 'blackjack_seal_pups_cards_art'), ('GFarkle.ets', 'farkle_ducklings_six_dice_art'), ('GGoFish.ets', 'go_fish_penguins_fishing_art'), ('GMonty.ets', 'monty_hall_goats_three_doors_art'), ('GVideoPoker.ets', 'video_poker_peacock_chicks_cards_art'), ('GRps.ets', 'rps_puppies_play_art'), ('GShutBox.ets', 'shutbox_hedgehogs_dice_box_art')]
+    rc746_ok = True
+    for gfile, gasset in rc746_games:
+        gs = io.open(os.path.join(GAMES, gfile), encoding='utf-8').read()
+        img = "Image($r('app.media." + gasset + "'))"
+        gok = all((
+            gs.count('Stack({ alignContent: Alignment.Center }) {') == 1 and gs.count('RC746：') == 1,
+            gs.count(img) == 1 and gs.count(rc745_bg) == 1,
+            gs.index('build() {') < gs.index(img) < gs.index('build() {') + 1100,
+            "    .width('100%').height('100%')\n  }\n}\n" in gs,
+            'objectFit(ImageFit.Contain)' not in gs[gs.index(img):gs.index(img) + 400],
+        ))
+        if not gok:
+            rc746_ok = False
+            print('RC746 background rollout missing in', gfile, gasset)
+    checks.append(('RC746 background rollout batch2: 7 column-root art hosts (Blackjack Farkle GoFish Monty VideoPoker Rps ShutBox) wrapped in Stack(Center) with width/height 100% so GameHost-era vertical centering is preserved; rc745_bg faded background layer once at build top (GoFish keeps handP<=12 condition); old bottom Contain/borderRadius sticker removed; texts/buttons/rules/DICT/logic untouched', rc746_ok))
+
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC745_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC746_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
