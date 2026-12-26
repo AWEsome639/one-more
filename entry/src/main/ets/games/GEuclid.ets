@@ -12,6 +12,7 @@
 import { FontSize, Space, Palette, Theme } from '../core/Design';
 import { Haptics } from '../core/Haptics';
 import { TG, TG2 } from '../core/GameI18n';
+import { LangCultureBg } from '../core/LangCultureBg';
 import { GameResult } from '../core/GameRegistry';
 import { GameDiff } from '../core/GameDiff';
 import { ProgressStore } from '../core/ProgressStore';
@@ -43,6 +44,7 @@ export struct GEuclid {
   private testing: boolean = false;
 
   aboutToAppear(): void {
+    console.info('LANGBG game=euclid lang=' + LangCultureBg.tag() + ' art=' + LangCultureBg.tag());
     LanRace.noteStart();
     const introSeen: boolean = ProgressStore.introSeen('euclid');
     this.showHelp = !introSeen;
@@ -378,11 +380,12 @@ export struct GEuclid {
 
   build() {
     Stack({ alignContent: Alignment.Top }) {
+      // RC752：语言文化背景推广批次2——背景层改接 LangCultureBg.art(...)，按当前 App 语言切换 18 语专属淡色文化背景（文化图已预淡化，故透明度改深 0.16 / 浅 0.62）；纯展示，不改玩法/判定/计分。
       // RC745：奥森反馈「底部小插画构图太丑」——原底部小插画改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸；展开规则时隐藏，不参与玩法/判定/计分）。
       // RC727：豆包CLI原生原创水粉插画《紫橙小松鼠分装浆果》。仅已读紧凑态放按钮下作纯装饰；无文字/点击/判定，展开规则时隐藏，不改变玩法/计分/AI/存档。
       if (!this.showHelp) {
-        Image($r('app.media.euclid_squirrels_berries_art'))
-          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+        Image(LangCultureBg.art($r('app.media.euclid_squirrels_berries_art')))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
       }
       Scroll() {
       Column({ space: Space.xs }) {
