@@ -1747,7 +1747,7 @@ def main():
     lc749_ok = all((
         "import { I18n } from './I18n';" in lc750_src and "static readonly SLICE: string[] = ['zh', 'zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl'];" in lc750_src,
         "const cur: string = I18n.current();" in lc750_src and "if (LangCultureBg.SLICE.indexOf(cur) >= 0) { return cur; }" in lc750_src and "return 'default';" in lc750_src,
-        len(lc750_pairs) == 18 and lc750_src.count("$r('app.media.culture_bg_") == 18,
+        len(lc750_pairs) == 18 and lc750_src.count("$r('app.media.culture_bg_") == 36 and "const dark: boolean = AppStorage.get<boolean>('themeDark') ?? false;" in lc750_src and lc750_src.count('if (dark) {') == 1,
         all((("if (t === '" + l + "') { return $r('app.media.culture_bg_" + lc750_key + "'); }") in lc750_src) for l, lc750_key in [('zh', 'zh'), ('zh-Hant', 'zhhant'), ('en', 'en'), ('ja', 'ja'), ('ko', 'ko'), ('es', 'es'), ('fr', 'fr'), ('de', 'de'), ('pt', 'pt'), ('ru', 'ru'), ('it', 'it'), ('ar', 'ar'), ('tr', 'tr'), ('vi', 'vi'), ('id', 'id'), ('hi', 'hi'), ('nl', 'nl'), ('pl', 'pl')]),
         "return fallback;" in lc750_src and "static art(fallback: Resource): Resource {" in lc750_src,
         shell_749.count("Image(LangCultureBg.art($r('app.media.shell_game_meerkats_cups_ball_art')))") == 1 and shell_749.count("Image($r('app.media.shell_game_meerkats_cups_ball_art'))") == 0,
@@ -1821,10 +1821,27 @@ def main():
             print('RC753 language-culture rollout missing in', gfile, gasset)
     checks.append(('RC753 language-culture backgrounds rollout batch3 (final): remaining 6 RC747 hosts (KnightsKnaves Pataxx PGobblet Pente MathGuess Mastermind) + GMemory (styView pastel-3 gate preserved) wired to LangCultureBg.art($r(original art)); opacity dark 0.16 / light 0.62; RC753 note + LANGBG hilog per game; showHelp / pastel gate / demo-auto hide, Stack structure and texts/rules/DICT/logic untouched; now all 26/26 background hosts use language-culture backgrounds', rc753_ok))
 
+    # RC754: dark-theme culture backgrounds — 18 dark-specific culture arts (culture_bg_<key>_dark.png) chosen by global AppStorage themeDark inside LangCultureBg.art(); no call-site changes needed (26/26 games auto-switch in dark theme).
+    lc754_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'LangCultureBg.ets'), encoding='utf-8').read()
+    lc754_pairs = [('zh', 2265600, '92130a50a034f96a128375d8af2ca7a0d43ddc8505abcaf822b74d513be097ff'), ('zhhant', 2867641, 'e07e61d97ea44580951af8cfdac11418862ac06a4156cdff062d70d58bf50a0c'), ('en', 3578354, '96d0191edba832bf1e8857e2d706300146e5d14e2bd8072c9269cf36b109783c'), ('ja', 2935766, '1504627f04cbf19be4a753798c39fec7ff484033642141229f82fe001e295ddc'), ('ko', 2913712, 'be51df6d56974d0a8a711516824327d0045c2173efa5680ebfcd292b8951984c'), ('es', 2870574, '9d34c908029fd5f22f76c0eca3ac400eddf75ae76292a547247f303a9199d43c'), ('fr', 3083914, 'cef4dd25d8b0de9c2a2a413c191f802e4d7ff7bc326f44c30a8c40c99fae5a46'), ('de', 2738458, '7a2ba8cca945e3e2cf4b97c36cf0e3a4334f8b623ebd46ac336d3b447a060c01'), ('pt', 2664610, '7db5f05478d92bdd7cac1b685dce79d83c8e65ba137f2eb566800ed511d17551'), ('ru', 2883288, '6e28fd207f30db94fba38f53fa720d8eafa79049c1835145b19dff345de142aa'), ('it', 3366033, '3a45b1908bef61808dd9b44b681d0fd2ba2828c60f75e045d65af6f76309b904'), ('ar', 2496072, '2a9ac36f78f82951c07fc381f2fba2eb9257faf90441b0f2f91bdb92290cd7fa'), ('tr', 3127274, '27e245967dd0fc1c24ff4f4b95abf71d71f232f7cc0b9393a7e622cd61a59f93'), ('vi', 2739435, 'a7ac821038eb5368cc8aeee8e5d9b7504a2ffbb1be63a874fd6564bb00acfe8e'), ('id', 3212526, '83b0b071dbcedc4f7e83a2606d94f5bbdd53e029e9f3c02375aaace0bd457a2d'), ('hi', 3140829, 'a72db2b12c75b9387f086d1d4ebc6f2317eb13bc59601e7e4e50214f18b95e31'), ('nl', 2900059, '1ac74544591376321df2c7076cd4011a3f2a08473d611350ccf9b8d087475f30'), ('pl', 3179800, 'baaac4f545cf343a6b145447613eb72487b4c713f20d5ffa261909ce792a7df0')]
+    lc754_branches = [('zh', 'zh'), ('zh-Hant', 'zhhant'), ('en', 'en'), ('ja', 'ja'), ('ko', 'ko'), ('es', 'es'), ('fr', 'fr'), ('de', 'de'), ('pt', 'pt'), ('ru', 'ru'), ('it', 'it'), ('ar', 'ar'), ('tr', 'tr'), ('vi', 'vi'), ('id', 'id'), ('hi', 'hi'), ('nl', 'nl'), ('pl', 'pl')]
+    lc754_ok = all((
+        "const dark: boolean = AppStorage.get<boolean>('themeDark') ?? false;" in lc754_src and lc754_src.count('if (dark) {') == 1,
+        lc754_src.count("$r('app.media.culture_bg_") == 36 and len(lc754_pairs) == 18,
+        all((("if (t === '" + l + "') { return $r('app.media.culture_bg_" + k + "_dark'); }") in lc754_src) for l, k in lc754_branches),
+        all((("if (t === '" + l + "') { return $r('app.media.culture_bg_" + k + "'); }") in lc754_src) for l, k in lc754_branches),
+        lc754_src.count('return fallback;') == 2 and "static readonly SLICE: string[] = ['zh', 'zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl'];" in lc754_src,
+    ))
+    for lc754_key, b754, sha754 in lc754_pairs:
+        p754 = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', 'culture_bg_' + lc754_key + '_dark.png')
+        b754b = io.open(p754, 'rb').read() if os.path.exists(p754) else b''
+        lc754_ok = lc754_ok and len(b754b) == b754 and hashlib.sha256(b754b).hexdigest() == sha754 and b754b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(b754b[16:20], 'big') == 1080 and int.from_bytes(b754b[20:24], 'big') == 1920 and b754b[24] == 8 and b754b[25] == 2
+    checks.append(('RC754 dark-theme language-culture backgrounds: 18 dark-specific culture arts (culture_bg_<key>_dark.png, 1080x1920 RGB PNG, bytes + sha256 each) selected by AppStorage themeDark inside LangCultureBg.art(); 18 dark branches + 18 light branches + 2 fallbacks verified; all 26 wired games auto-switch in dark theme without call-site changes; light theme untouched', lc754_ok))
+
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC753_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC754_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
