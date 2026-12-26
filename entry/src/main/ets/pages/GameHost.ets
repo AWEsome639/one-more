@@ -548,11 +548,11 @@ struct GameHost {
     if (n.length > 12) {
       return true;
     }
-    // RC732/RC733：日语「マスターマインド」仅8个字符、「シャット・ザ・ボックス」为混合全角假名/中点，长度门槛不命中；单行缩字后仍被省略号截断。
-    // 仅对 Mastermind / ShutBox 按全角视觉宽度判断（半角1、全角2），超过12才走既有的小字号两行分支；
+    // RC732/RC733/RC734：日语「マスターマインド」仅8个字符、「シャット・ザ・ボックス」为混合全角假名/中点、「ブラックジャック」为片假名长音/促音，长度门槛不命中；单行缩字后仍被省略号截断。
+    // 仅对 Mastermind / ShutBox / Blackjack 按全角视觉宽度判断（半角1、全角2），超过12才走既有的小字号两行分支；
     // 不缩短官方译名，也不改其他游戏或其他语言的标题判据。
     // 两侧加括号：避免被 check_lan_lobby_sync 的 `this.gameId === '<id>') {` 正则误当成真正的组件挂载分支。
-    if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox')) {
+    if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack')) {
       let units: number = 0;
       for (let i = 0; i < n.length; i++) {
         units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);

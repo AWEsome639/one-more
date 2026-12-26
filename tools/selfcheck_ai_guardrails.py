@@ -1486,14 +1486,14 @@ def main():
     # RC732: 18-language Mastermind audit found three bottom buttons and Japanese header title truncated; lock the adaptive styles and scoped title rule.
     mastermind_labels = io.open(os.path.join(GAMES, 'GMastermind.ets'), encoding='utf-8').read()
     gamehost_titles = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'GameHost.ets'), encoding='utf-8').read()
-    checks.append(('RC732/RC733 Mastermind localized controls/title readable without new strings: existing TG submit uses FontSize.xs + tiny horizontal padding and keeps layoutWeight1; existing TG clear/restart each use FontSize.xs + tiny horizontal padding and layoutWeight1 instead of fixed80vp; bottom row uses tight spacing and keeps all three handlers, colors/heights, six color hints, stats and RC729 elephant artwork unchanged; shared header gives only Mastermind and ShutBox full-width Japanese titles the existing compact two-line branch based on visual width, preserving other title thresholds', all((
+    checks.append(('RC732/RC733/RC734 Mastermind localized controls/title readable without new strings: existing TG submit uses FontSize.xs + tiny horizontal padding and keeps layoutWeight1; existing TG clear/restart each use FontSize.xs + tiny horizontal padding and layoutWeight1 instead of fixed80vp; bottom row uses tight spacing and keeps all three handlers, colors/heights, six color hints, stats and RC729 elephant artwork unchanged; shared header gives only whitelisted Mastermind, ShutBox and Blackjack full-width Japanese titles the existing compact two-line branch based on visual width, preserving other title thresholds', all((
         "Row({ space: Space.xs }) {\n        Button(TG('提交'))" in mastermind_labels,
         ".fontSize(FontSize.xs).padding({ left: 2, right: 2 }).fontColor(Accent.inkOn(Palette.cyan))" in mastermind_labels and mastermind_labels.count('.layoutWeight(1).height(Cell.tap(38))') == 3,
         mastermind_labels.count(".fontSize(FontSize.xs).padding({ left: 2, right: 2 }).fontColor(this.theme.ink)") == 2,
         '.width(80).height(Cell.tap(38))' not in mastermind_labels,
         "Button(TG('清空'))" in mastermind_labels and "Button(TG('重开'))" in mastermind_labels and 'this.clearCur();' in mastermind_labels and 'this.reset();' in mastermind_labels and 'this.submit();' in mastermind_labels,
         "Image($r('app.media.mastermind_elephants_color_pegs_art'))" in mastermind_labels and "TG('提交')" in mastermind_labels and "TG('清空')" in mastermind_labels and "TG('重开')" in mastermind_labels,
-        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox')) {" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles and "return n.length > 12;" not in gamehost_titles,
+        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack')) {" in gamehost_titles and "units += (n.charCodeAt(i) >= 0x2E80 ? 2 : 1);" in gamehost_titles and "return units > 12;" in gamehost_titles and "return n.length > 12;" not in gamehost_titles,
     ))))
 
     # RC733: 18-language ShutBox audit found Roll/Hint/Restart truncation across14 languages plus Japanese title; lock responsive widths/fonts and unchanged handlers/art.
@@ -1505,7 +1505,21 @@ def main():
         'this.rollPlayer();' in shutbox_labels and 'this.hint();' in shutbox_labels and 'this.reset();' in shutbox_labels and "this.phase === 0 && !this.over" in shutbox_labels and "this.phase === 1 && !this.over" in shutbox_labels,
         "Button(TG('掷骰')).fontSize(FontSize.sm)" not in shutbox_labels and "Button(TG('提示')).fontSize(FontSize.sm)" not in shutbox_labels and "Button(TG('重开')).fontSize(FontSize.sm)" not in shutbox_labels,
         ".padding({ left: Space.xxs, right: Space.xxs, top: Space.sm })" in shutbox_labels and "Image($r('app.media.shutbox_hedgehogs_dice_box_art'))" in shutbox_labels and ".width(168).height(168).objectFit(ImageFit.Contain).borderRadius(26)" in shutbox_labels,
-        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox')) {" in gamehost_titles,
+        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack')) {" in gamehost_titles,
+    ))))
+
+    # RC734: 18-language Blackjack audit found bottom Hint/Next/Cash-out truncation across11 languages plus Japanese title and zh-Hant English leakage; lock styles, handlers and corrected labels.
+    blackjack_labels = io.open(os.path.join(GAMES, 'GBlackjack.ets'), encoding='utf-8').read()
+    game_i18n_734 = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
+    checks.append(('RC734 Blackjack bottom controls localized without truncation or English leakage: existing TG Hint/Next/Cash-out remain single-row buttons with original theme colors, heights, enabled phases and hint/nextRound/cashOut handlers, now FontSize.xxs12 with left/right2vp padding,2vp row gap and width weights0.88/1.14/1.10 so Russian Next/Cash-out and Indonesian Next fit after rejecting equal-weight first pass; both action rows use2vp outer padding so labels fit and align; top Hit/Stand sm14 layoutWeight1 retained; zh-Hant existing keys now real Traditional Chinese 要牌/停牌/下一局 instead of Hit/Stand/Next round, and natural-blackjack/push result messages corrected to 21點賠1.5倍/平手退回下注 after real natural blackjack exposed English results; Japanese fullwidth title gets existing compact two-line branch via parenthesized whitelist while other titles unchanged', all((
+        blackjack_labels.count(".fontSize(FontSize.xxs).padding({ left: 2, right: 2 }).layoutWeight(") == 3 and ".layoutWeight(0.88)" in blackjack_labels and ".layoutWeight(1.14)" in blackjack_labels and ".layoutWeight(1.10)" in blackjack_labels and blackjack_labels.count(".fontSize(FontSize.xs).layoutWeight(1)") == 0,
+        "Row({ space: Space.xxs }) {\n        Button(TG('提示'))" in blackjack_labels and "Button(TG('要牌'))\n          .fontSize(FontSize.sm).layoutWeight(1)" in blackjack_labels and "Button(TG('停牌'))\n          .fontSize(FontSize.sm).layoutWeight(1)" in blackjack_labels,
+        blackjack_labels.count("}.width('100%').padding({ left: Space.xxs, right: Space.xxs })") == 2 and "Button(TG('下一局'))" in blackjack_labels and "Button(TG('收手'))" in blackjack_labels,
+        'this.hit();' in blackjack_labels and 'this.stand();' in blackjack_labels and 'this.hint();' in blackjack_labels and 'this.nextRound();' in blackjack_labels and 'this.cashOut();' in blackjack_labels,
+        "this.phase === 1 && !this.over" in blackjack_labels and "this.phase === 3 && !this.over" in blackjack_labels and "Image($r('app.media.blackjack_seal_pups_cards_art'))" in blackjack_labels,
+        '"要牌": { "en": "Hit", "zh-Hant": "要牌"' in game_i18n_734 and '"停牌": { "en": "Stand", "zh-Hant": "停牌"' in game_i18n_734 and '"下一局": { "en": "Next", "zh-Hant": "下一局"' in game_i18n_734,
+        '"Blackjack！1.5 倍": { "en": "Blackjack! Pays 1.5×", "zh-Hant": "21 點！賠 1.5 倍"' in game_i18n_734 and '"平局，退回下注": { "en": "Push — bet returned", "zh-Hant": "平手，退回下注"' in game_i18n_734,
+        "if ((this.gameId === 'mastermind') || (this.gameId === 'shutbox') || (this.gameId === 'blackjack')) {" in gamehost_titles,
     ))))
 
     # RC713: Old Maid hard AI legitimately counts the joker only after taking it from its own hand; unknown stays random, lower tiers unchanged.
@@ -1550,7 +1564,7 @@ def main():
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC733_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC734_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
