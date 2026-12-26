@@ -14,6 +14,7 @@ import { TG, TG2 } from '../core/GameI18n';
 import { GameResult } from '../core/GameRegistry';
 import { LanRace } from '../core/LanRace';
 import { Digits } from '../core/I18n';
+import { LangCultureBg } from '../core/LangCultureBg';
 import { Tv } from '../core/Tv';
 import { Bp } from '../core/Bp';
 const LEVELS: number = 5;
@@ -62,6 +63,7 @@ export struct GShellGame {
   private done: boolean = false;
   aboutToAppear(): void {
     LanRace.noteStart(); this.startAt = Date.now(); this.reset();
+    console.info('LANGBG game=shell_game lang=' + this.langCode + ' art=' + LangCultureBg.tag());
     // ★★★ 2026-11-08（退出恢复最小版）：从上次玩到的那一关接着玩
     //   ★ 本款的"关卡数"是 wins（连中几关），level 只是难度斜坡 ⇒ 两个都要还原。
     // ★ 每进程只恢复一次：`再来一局` 会重建组件、`aboutToAppear` 会再跑 —— 不设闸门就会破坏「再来一局 = 从头」
@@ -285,11 +287,12 @@ export struct GShellGame {
   }
   build() {
     Stack({ alignContent: Alignment.Top }) {
+      // RC749：语言文化背景（竖切片）——背景层按当前 App 语言切换专属淡色文化背景（zh/ja/en/ar/ru 五语，见 core/LangCultureBg；其余 13 语回退本游戏原图）；文化图本身已预淡化，故透明度取深 0.16 / 浅 0.62；纯展示，不改玩法/判定/计分。
       // RC744：奥森反馈「底部小插画构图太丑」——把 RC730 豆包原生原创水粉插画从页面底部小图改为铺满游戏区的淡色背景（低透明度纯装饰，不拦截触摸，不参与洗牌/猜杯/得分/通关；演示/自动代打时仍隐藏让位）。
       // RC730：豆包CLI原生原创水粉插画《小狐獴的紫金杯与发光小球》。正常游玩时作无字纯装饰背景；演示/自动代打时隐藏让位给提示与动画。
       if (this.demoId < 0 && this.autoId < 0) {
-        Image($r('app.media.shell_game_meerkats_cups_ball_art'))
-          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+        Image(LangCultureBg.art($r('app.media.shell_game_meerkats_cups_ball_art')))
+          .width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
       }
       Column({ space: Bp.isShort() ? Space.sm : Space.md }) {
       // ★ 演示条（共用组件；未演示时高度为 0，不占位）

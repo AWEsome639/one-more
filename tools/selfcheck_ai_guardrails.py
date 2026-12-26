@@ -1452,7 +1452,7 @@ def main():
         ('GVideoPoker.ets', 'video_poker_peacock_chicks_cards_art', 651808, 'f81aa22a32fe081a8b468e5da5053d8d7ac1b82c11b60fcbe2d725e9249704cc', '.width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)', None),
         ('GBlackjack.ets', 'blackjack_seal_pups_cards_art', 587009, '39ec0b49b7bb9b2e8603d0e97d192db9bb1d84e314567a6c88377af43c9724a0', '.width(188).height(188).objectFit(ImageFit.Contain).borderRadius(28)', None),
         ('GFarkle.ets', 'farkle_ducklings_six_dice_art', 573602, '77dbed707cf4145b1466eb40fd13e410c527aebf52b141c412ee9a3c92c80d2f', '.width(192).height(192).objectFit(ImageFit.Contain).borderRadius(28)', None),
-        ('GShellGame.ets', 'shell_game_meerkats_cups_ball_art', 573835, '71fcbc16984986c7b9f008e25e2652d9a11ff50f769f3b129b408a29624c036a', ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')", 'if (this.demoId < 0 && this.autoId < 0) {'),
+        ('GShellGame.ets', 'shell_game_meerkats_cups_ball_art', 573835, '71fcbc16984986c7b9f008e25e2652d9a11ff50f769f3b129b408a29624c036a', ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')", 'if (this.demoId < 0 && this.autoId < 0) {'),
     ]
     rc730_ok = True
     for gfile, gasset, gbytes, gsha, gstyle, gcond in rc730_art:
@@ -1460,13 +1460,13 @@ def main():
         gb = io.open(gpath, 'rb').read() if os.path.exists(gpath) else b''
         gs = io.open(os.path.join(GAMES, gfile), encoding='utf-8').read()
         gm = gs.find('// RC730：')
-        gi = gs.find("Image($r('app.media." + gasset + "'))", gm)
+        gi = gs.find("Image(LangCultureBg.art($r('app.media." + gasset + "')))", gm) if gfile == 'GShellGame.ets' else gs.find("Image($r('app.media." + gasset + "'))", gm)
         ge = gs.find(".accessibilityLevel('no')", gi) if gi >= 0 else -1
         gf = gs[gm:ge + len(".accessibilityLevel('no')")] if gm >= 0 and gi >= 0 and ge >= 0 else ''
         gprefix = gs[gm:gi] if gm >= 0 and gi >= 0 else ''
         gok = all((
             len(gb) == gbytes and hashlib.sha256(gb).hexdigest() == gsha and gb[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(gb[16:20], 'big') == 576 and int.from_bytes(gb[20:24], 'big') == 576 and gb[25] == 6,
-            gm >= 0 and gf.count("Image($r('app.media." + gasset + "'))") == 1,
+            gm >= 0 and gf.count("Image(LangCultureBg.art($r('app.media." + gasset + "')))" if gfile == 'GShellGame.ets' else "Image($r('app.media." + gasset + "'))") == 1,
             ((".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in gf and 'onClick' not in gf and 'Text(' not in gf) if gasset in ('blackjack_seal_pups_cards_art', 'video_poker_peacock_chicks_cards_art', 'farkle_ducklings_six_dice_art') else (gstyle in gf and 'onClick' not in gf and 'Text(' not in gf)),
             gcond in gprefix if gcond else True,
         ))
@@ -1611,8 +1611,8 @@ def main():
     checks.append(('RC744 splash goes straight into the animation and ShellGame art becomes a faded background: startWindowIcon still points to startIcon but the asset is a 64x64 RGBA fully transparent PNG (96 bytes, sha256 ee5f4ae0...); startWindowBackground stays #0D1320 = Splash OM_INK; GShellGame root becomes Stack with the RC730 Doubao art as a 100%x100% Cover background layer at opacity 0.10 dark / 0.14 light, hitTestBehavior None and accessibilityLevel no under the existing demo/auto hide condition; old bottom 100vp sticker style removed; game state machine/constants untouched', all((
         '"startWindowIcon": "$media:startIcon"' in module_744 and '"startWindowBackground": "$color:start_window_background"' in module_744 and '"start_window_background"' in color_744 and '#0D1320' in color_744,
         len(sb_744) == 96 and hashlib.sha256(sb_744).hexdigest() == 'ee5f4ae0aae66a3d9ad8166933132bf2fad25da6220d8f02127f69546b5a4795' and sb_744[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(sb_744[16:20], 'big') == 64 and int.from_bytes(sb_744[20:24], 'big') == 64 and sb_744[25] == 6,
-        shell_744.count('Stack({ alignContent: Alignment.Top }) {') == 1 and shell_744.count("Image($r('app.media.shell_game_meerkats_cups_ball_art'))") == 1,
-        ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.10 : 0.14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in shell_744,
+        shell_744.count('Stack({ alignContent: Alignment.Top }) {') == 1 and shell_744.count("Image(LangCultureBg.art($r('app.media.shell_game_meerkats_cups_ball_art')))") == 1 and "import { LangCultureBg } from '../core/LangCultureBg';" in shell_744,
+        ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in shell_744,
         '.width(100).height(100).objectFit(ImageFit.Contain).borderRadius(20)' not in shell_744 and 'height(160)' in shell_744,
         'const BASE_SWAPS: number = 4;' in shell_744 and 'const SHOW_MS: number = 1400;' in shell_744 and 'const SWAP_MS: number = 360;' in shell_744 and 'this.ballCup = Math.floor(Math.random() * 3);' in shell_744 and "this.phase = 'pick'" in shell_744,
         "heightAdaptivePolicy(TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST).textOverflow({ overflow: TextOverflow.Ellipsis })" in shell_744 and shell_744.count('.heightAdaptivePolicy(TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST)') == 1,
@@ -1739,10 +1739,30 @@ def main():
     ))
     checks.append(('RC748 background rollout batch4 (GMemory special): memory_buddy_art moved from bottom 180x169 sticker to faded full-area background as first child of @Builder styView() Stack, keeping the 3-pastel-style gate (brat/chibi/fairytale) + compact !showHelp and adding demoId<0 && autoId<0 hide; standard branch and other 16 styles untouched; text/buttons/board/DICT/logic unchanged', rc748_bg_ok))
 
+    # RC749: language-culture backgrounds slice — ShellGame background layer switches to per-language pale culture art (zh/ja/en/ar/ru) via core/LangCultureBg; the other 13 languages fall back to the game's original art; culture art is pre-faded so opacity is dark 0.16 / light 0.62; pure display.
+    lc749_src = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'LangCultureBg.ets'), encoding='utf-8').read()
+    shell_749 = io.open(os.path.join(GAMES, 'GShellGame.ets'), encoding='utf-8').read()
+    lc749_ok = all((
+        "import { I18n } from './I18n';" in lc749_src and "static readonly SLICE: string[] = ['zh', 'ja', 'en', 'ar', 'ru'];" in lc749_src,
+        "const cur: string = I18n.current();" in lc749_src,
+        all(("if (cur === '" + l + "') { return '" + l + "'; }") in lc749_src for l in ['zh', 'ja', 'en', 'ar', 'ru']),
+        all(("if (t === '" + l + "') { return $r('app.media.culture_bg_" + l + "'); }") in lc749_src for l in ['zh', 'ja', 'en', 'ar', 'ru']),
+        "return fallback;" in lc749_src and "static art(fallback: Resource): Resource {" in lc749_src,
+        shell_749.count("Image(LangCultureBg.art($r('app.media.shell_game_meerkats_cups_ball_art')))") == 1 and shell_749.count("Image($r('app.media.shell_game_meerkats_cups_ball_art'))") == 0,
+        ".width('100%').height('100%').objectFit(ImageFit.Cover).opacity(this.theme.isDark ? 0.16 : 0.62).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')" in shell_749,
+        shell_749.count('RC749：') == 1 and 'RC744：' in shell_749 and 'RC730：' in shell_749 and 'if (this.demoId < 0 && this.autoId < 0) {' in shell_749,
+        "console.info('LANGBG game=shell_game lang=' + this.langCode + ' art=' + LangCultureBg.tag());" in shell_749,
+    ))
+    for lang749, b749, sha749 in [('zh', 2109321, '405c8fba092701af8c5444dd197a6b1f2c510739349e9f1c13848b411f3f6613'), ('ja', 2137314, 'dac97cc8640e19b24f770a05eb2010e47707ac255679f2c1ac4a35f3f1b78cca'), ('en', 2715877, '7fb08e531255b2b1dec22023103ba8a0049a0383529a9351c303c25555e01783'), ('ar', 2206810, 'b63d017ecab74027a723c43ff974a0751f4051889730d0ae1f7f0af2739243d5'), ('ru', 2281365, '1e1145c0315f2655f8aa3aa02d194759a06a1ffca42f6218fdf3be4e09e9ddd9')]:
+        p749 = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', 'culture_bg_' + lang749 + '.png')
+        b749b = io.open(p749, 'rb').read() if os.path.exists(p749) else b''
+        lc749_ok = lc749_ok and len(b749b) == b749 and hashlib.sha256(b749b).hexdigest() == sha749 and b749b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(b749b[16:20], 'big') == 1080 and int.from_bytes(b749b[20:24], 'big') == 1920 and b749b[24] == 8 and b749b[25] == 2
+    checks.append(('RC749 language-culture backgrounds slice: ShellGame background layer switches by current app language via core/LangCultureBg (zh/ja/en/ar/ru culture art; other 13 languages fall back to original meerkats art); 5 genuine Doubao CLI original pale culture backgrounds (1080x1920 RGB PNG, bytes + sha256) verified; opacity dark 0.16 / light 0.62 because culture art is pre-faded; LANGBG log for device verification; texts/buttons/rules/DICT/demo logic untouched', lc749_ok))
+
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC748_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC749_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
