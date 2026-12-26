@@ -315,16 +315,17 @@ LanRace.noteDone();
           this.toggleHold(idx);
         })
 
+      // RC735：全18语实拍发现四枚宽按钮用默认内边距时，俄语顶排下一局/底排收手、印尼语顶排下一局被省略号截短。保留两行两枚等宽布局、字号、高度、颜色、启用条件与处理器，仅给四枚按钮加左右2vp内边距释放默认留白，让长译文完整。
       Row({ space: Space.sm }) {
         Button(TG('换牌'))
-          .fontSize(FontSize.sm).layoutWeight(1)
+          .fontSize(FontSize.sm).padding({ left: 2, right: 2 }).layoutWeight(1)
           .backgroundColor(Skin.altBg(this.theme.surfaceAlt))
           .borderWidth(1).borderColor(Skin.def().line)
           .fontColor(this.theme.ink)
           .enabled(this.phase === 1 && !this.over)
           .onClick(() => { Haptics.tap(); this.drawPhase(); })
         Button(TG('下一局'))
-          .fontSize(FontSize.sm).layoutWeight(1)
+          .fontSize(FontSize.sm).padding({ left: 2, right: 2 }).layoutWeight(1)
           .backgroundColor(Skin.altBg(this.theme.surfaceAlt))
           .borderWidth(1).borderColor(Skin.def().line)
           .fontColor(this.theme.ink)
@@ -334,13 +335,13 @@ LanRace.noteDone();
 
       Row({ space: Space.sm }) {
         Button(TG('提示'))
-          .fontSize(FontSize.xs).layoutWeight(1)
+          .fontSize(FontSize.xs).padding({ left: 2, right: 2 }).layoutWeight(1)
           .backgroundColor(Skin.altBg(this.theme.surfaceAlt))
           .borderWidth(1).borderColor(Skin.def().line)
           .fontColor(this.theme.ink)
           .onClick(() => { Haptics.tap(); this.hint(); })
         Button(TG('收手'))
-          .fontSize(FontSize.xs).layoutWeight(1)
+          .fontSize(FontSize.xs).padding({ left: 2, right: 2 }).layoutWeight(1)
           .backgroundColor(Skin.altBg(this.theme.surfaceAlt))
           .borderWidth(1).borderColor(Skin.def().line)
           .fontColor(this.theme.ink)
