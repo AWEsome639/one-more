@@ -20,6 +20,7 @@ import { Haptics } from '../core/Haptics';
 import { Back } from '../core/Back';
 import { I18n, L, Digits } from '../core/I18n';
 import { Tv } from '../core/Tv';
+import { ViewTune } from '../core/ViewTune';
 
 /** 可联机的游戏（回合制对战型） */
 // ★ P12（2026-10-13）：奥森要求「合适的都能加上」。
@@ -85,6 +86,20 @@ struct LanLobby {
   @StorageProp('lang') langCode: string = 'zh';
   /** ★ 2026-10-13（P5）：主题色观察源 —— 设置页改色，本页立刻跟 */
   @StorageProp('accent') accentId: string = Palette.primary;
+  /** ★ RC763：屏幕色温观察源（暖/冷叠层；'system'/'neutral' 不叠色） */
+  @StorageProp('colorTemp') colorTemp: string = 'system';
+
+  @Builder
+  tempVeil() {
+    if (ViewTune.tempActive(this.colorTemp)) {
+      Column()
+        .width('100%')
+        .height('100%')
+        .backgroundColor(ViewTune.tempVeil(this.colorTemp))
+        .hitTestBehavior(HitTestMode.None)
+        .accessibilityLevel('no')
+    }
+  }
   @State private scanning: boolean = true;
   @State private rooms: LanRoom[] = [];
   @State private picked: string = 'tic_tac_toe';
@@ -159,6 +174,7 @@ struct LanLobby {
   }
 
   build() {
+    Stack({ alignContent: Alignment.Center }) {
     // ★★ 2026-10-14 修复（奥森：「让每个长列表都变得可以滑动」）：
     //    本页原本没有 Scroll ⇒ 内容超一屏就滚不动（玩家列表 + 实时排名会溢出）
     Scroll() {
@@ -419,6 +435,17 @@ struct LanLobby {
     // ★★★ 2026-11-08 RTL：独立路由（不在 Index 子树里），方向要自己声明。
     //   用 this.rtl()，不能用裸 I18n.isRTL()（静态缓存 → 无渲染依赖）。
     .direction(this.rtl() ? Direction.Rtl : Direction.Ltr)
+      if (ViewTune.tempActive(this.colorTemp)) {
+        Column()
+          .width('100%')
+          .height('100%')
+          .backgroundColor(ViewTune.tempVeil(this.colorTemp))
+          .hitTestBehavior(HitTestMode.None)
+          .accessibilityLevel('no')
+          .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+      }
+    }
+    .width('100%').height('100%')
   }
 
   /** ★ 2026-11-08 RTL 判据 —— `const observed` 是渲染依赖声明，别删 */

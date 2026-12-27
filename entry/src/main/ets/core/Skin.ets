@@ -7,6 +7,8 @@
  * 持久化：ProgressStore.saveSkin → preferences 的 'skin' 键；启动时 restore。
  */
 
+import { ViewTune, PaperColors } from './ViewTune';
+
 export interface SkinDef {
   id: string;
   nameZh: string;
@@ -24,6 +26,24 @@ export interface SkinDef {
 }
 
 export class Skin {
+  /** ★ RC763：阅读模式（护眼/绿色/羊皮纸）纸张调色板是否生效（默认 null = 不干预皮肤/主题） */
+  private static paperThemeDark(): boolean {
+    try {
+      const d: boolean | undefined = AppStorage.get<boolean>('themeDark');
+      return d !== undefined ? d : false;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  private static paperNow(): PaperColors | null {
+    try {
+      return ViewTune.paperColors(ViewTune.currentPaper(), Skin.paperThemeDark());
+    } catch (e) {
+      return null;
+    }
+  }
+
   static readonly CLASSIC: string = 'classic';
   static readonly WOOD: string = 'wood';
   static readonly PAPER: string = 'paper';
@@ -168,36 +188,50 @@ export class Skin {
   }
 
   static pageBg(themeBg: string): string {
+    const pp: PaperColors | null = Skin.paperNow();
+    if (pp !== null) { return pp.bg; }
     if (Skin.isDarkBg(themeBg)) { return Skin.tintDark(themeBg, Skin.def().bg, 0.40, 0.03); }
     return Skin.def().bg;
   }
 
   static barBg(themeBg: string): string {
+    const pp: PaperColors | null = Skin.paperNow();
+    if (pp !== null) { return pp.surface; }
     if (Skin.isDarkBg(themeBg)) { return Skin.tintDark(themeBg, Skin.def().surface, 0.35, 0.03); }
     return Skin.def().surface;
   }
 
   static surfaceBg(themeSurface: string): string {
+    const pp: PaperColors | null = Skin.paperNow();
+    if (pp !== null) { return pp.surface; }
     if (Skin.isDarkBg(themeSurface)) { return Skin.tintDark(themeSurface, Skin.def().surface, 0.35, 0.03); }
     return Skin.def().surface;
   }
 
   static altBg(themeAlt: string): string {
+    const pp: PaperColors | null = Skin.paperNow();
+    if (pp !== null) { return pp.alt; }
     if (Skin.isDarkBg(themeAlt)) { return Skin.tintDark(themeAlt, Skin.def().bg, 0.30, 0.04); }
     return Skin.def().bg;
   }
 
   static inkColor(themeInk: string): string {
+    const pp: PaperColors | null = Skin.paperNow();
+    if (pp !== null) { return pp.ink; }
     if (Skin.isDarkBg(themeInk)) { return Skin.def().ink; }
     return themeInk;
   }
 
   static inkSoftColor(themeInk: string): string {
+    const pp: PaperColors | null = Skin.paperNow();
+    if (pp !== null) { return pp.inkSoft; }
     if (Skin.isDarkBg(themeInk)) { return Skin.def().inkSoft; }
     return themeInk;
   }
 
   static lineColor(themeLine: string): string {
+    const pp: PaperColors | null = Skin.paperNow();
+    if (pp !== null) { return pp.line; }
     if (Skin.isDarkBg(themeLine)) { return Skin.def().line; }
     return themeLine;
   }

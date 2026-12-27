@@ -122,6 +122,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { Diag } from '../core/Diag';
 import { Haptics } from '../core/Haptics';
 import { L } from '../core/I18n';
+import { ViewTune } from '../core/ViewTune';
 
 // ── 品牌色 ──
 const OM_INK: string = '#0D1320';        // 底色：深墨蓝
@@ -188,6 +189,8 @@ function sunCurveGlobal(): ICurve {
 @Entry
 @Component
 struct Splash {
+  /** ★ RC763：屏幕色温观察源（暖/冷叠层；'system'/'neutral' 不叠色） */
+  @StorageProp('colorTemp') colorTemp: string = 'system';
   // ── 动画进度（全部 0→1，由时间表驱动）──
   @State pBg: number = 0;        // L0 底色
   @State pNebula: number = 0;    // L1 星云
@@ -664,7 +667,21 @@ struct Splash {
     return t * 2.05;
   }
 
+  /** ★ RC763：屏幕色温叠层（根 Stack .overlay 使用；不拦截触摸、不挡点按跳过） */
+  @Builder
+  tempVeil() {
+    if (ViewTune.tempActive(this.colorTemp)) {
+      Column()
+        .width('100%')
+        .height('100%')
+        .backgroundColor(ViewTune.tempVeil(this.colorTemp))
+        .hitTestBehavior(HitTestMode.None)
+        .accessibilityLevel('no')
+    }
+  }
+
   build() {
+    Stack({ alignContent: Alignment.Center }) {
     Stack({ alignContent: Alignment.Center }) {
       // ──────── L0 底色（永远不透明，绝不留白）────────
       Column()
@@ -1355,5 +1372,16 @@ struct Splash {
     .onClick(() => {
       this.boost();
     })
+      if (ViewTune.tempActive(this.colorTemp)) {
+        Column()
+          .width('100%')
+          .height('100%')
+          .backgroundColor(ViewTune.tempVeil(this.colorTemp))
+          .hitTestBehavior(HitTestMode.None)
+          .accessibilityLevel('no')
+          .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+      }
+    }
+    .width('100%').height('100%')
   }
 }

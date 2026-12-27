@@ -1664,8 +1664,10 @@ build() {
   topBar() {
     Row() {
       Column({ space: 2 }) {
+        // ★ RC763：显示大小放大到 120% 时品牌字标不再折成两行（封顶 25vp + 单行，保持品牌块稳定）
         Text('One More')
-          .fontSize(FontSize.xxl).fontWeight(FontWeight.Bold)
+          .fontSize(FontSize.xxl > 25 ? 25 : FontSize.xxl).fontWeight(FontWeight.Bold)
+          .maxLines(1)
           .fontColor(Skin.inkColor(this.theme().ink))
         // ★ 2026-10-13：加了 9 路围棋后写死的 354 就露馅了 ⇒ 改成动态（同页 SettingsTab 已是动态）
         // ★★★ 2026-10-14 加构建水印（奥森连说三次"还是闪现"而我看不到他的屏）：

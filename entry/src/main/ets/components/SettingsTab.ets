@@ -55,6 +55,7 @@ import { findGame, displayName } from '../core/GameRegistry';
 import { I18n, L, LANGS, LangInfo, TN, Digits } from '../core/I18n';
 import { IconSize } from './Common';
 import { UiModeMgr } from '../core/UiMode';
+import { ViewTune, TuneOption } from '../core/ViewTune';
 import { About } from '../core/About';
 import { pasteboard } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
@@ -225,6 +226,18 @@ export struct SettingsTab {
   //   @StorageProp 是【单向】（AppStorage → 组件），本地赋值不回写、下次同步还会被覆盖
   //   ⇒ 改成 @StorageLink（双向）—— 这才是"既读又写"的正确装饰器
   @StorageLink('uiMode') uiMode: string = 'normal';   // 界面模式（大字/紧凑），双向
+  /** ★ RC763：显示大小 / 屏幕色温（AppStorage 响应式；选项 id 默认 'system'） */
+  @StorageProp('displaySize') private displaySize: string = 'system';
+  @StorageProp('colorTemp') private colorTemp: string = 'system';
+  @StorageProp('paperMode') private paperMode: string = 'default';
+  /** ★ RC763：显示大小滑块拖动中的刻度（-1 = 未拖动，取已保存值）；松手才提交 */
+  @State private sizeDragIdx: number = -1;
+  private sizeRampW: number = 0;
+  /** 滑块手势方向判定：0=未定 1=横向拖动（调大小） 2=纵向滚动（让给页面） */
+  private sizeTouchDir: number = 0;
+  private sizeTouchX: number = 0;
+  private sizeTouchY: number = 0;
+  private scroller: Scroller = new Scroller();
 
   /**
    * ★★★ 2026-11-09（AI 诊断卡）**诊断快照**。
@@ -275,6 +288,18 @@ export struct SettingsTab {
   @State private entered: boolean = false;
 
   aboutToAppear(): void {
+    // ★ RC763：显示大小 / 阅读模式变更会触发整树重建；恢复重建前的滚动位置，避免松手后被弹回页顶
+    if (ViewTune.keepSettingsY >= 0) {
+      const restoreY: number = ViewTune.keepSettingsY;
+      ViewTune.keepSettingsY = -1;
+      setTimeout(() => {
+        try {
+          this.scroller.scrollTo({ xOffset: 0, yOffset: restoreY });
+        } catch (e) {
+          // 忽略：恢复失败最多回到顶部
+        }
+      }, 160);
+    }
     // ★ 2026-11-09（AppStorage 终解）：不再"打开设置页抄快照" —— `@StorageProp` 自动响应
     setTimeout(() => {
       animateTo({ duration: Motion.base, curve: Motion.spring() }, () => {
@@ -682,7 +707,7 @@ export struct SettingsTab {
   }
 
 build() {
-    Scroll() {
+    Scroll(this.scroller) {
       Column({ space: Space.sm }) {
         this.pageHeader()
 
@@ -726,6 +751,9 @@ build() {
         this.accentPicker()
         this.skinPicker()
         this.uiModePicker()
+        this.displaySizePicker()
+        this.colorTempPicker()
+        this.paperPicker()
         this.periodicWeekPicker()
         this.periodicXpTasks()
         this.diffSelfCheck()
@@ -1828,6 +1856,443 @@ build() {
       .backgroundColor(Skin.surfaceBg(this.theme().surface))
       .borderRadius(Radius.lg)
       .margin({ bottom: Space.md })
+  }
+
+  /**
+   * ★ RC763：紧凑选项胶囊（屏幕色温用）—— 字号 xs / 内边距更紧凑；超大字号下两行均衡排布，不出现孤立单枚。
+   */
+  @Builder
+  tuneChip(o: TuneOption, selected: boolean, dot: string, uid: string) {
+    Row({ space: 3 }) {
+      if (dot.length > 0) {
+        Row()
+          .width(8)
+          .height(8)
+          .borderRadius(Radius.full)
+          .backgroundColor(dot)
+          .accessibilityLevel('no')
+      }
+      Text(this.t(o.zh, o.en))
+        .fontSize(FontSize.xs)
+        .fontWeight(selected ? FontWeight.Bold : FontWeight.Normal)
+        .fontColor(selected ? Accent.inkOn(this.accentColor()) : Skin.inkColor(this.theme().ink))
+        .maxLines(1)
+      if (selected) {
+        Text('✓')
+          .fontSize(FontSize.micro)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(Accent.inkOn(this.accentColor()))
+          .accessibilityLevel('no')
+      }
+    }
+    .padding({ left: Space.xs, right: Space.xs, top: 5, bottom: 5 })
+    .backgroundColor(selected ? this.accentColor() : Skin.altBg(this.theme().surfaceAlt))
+    .border({ width: 1, color: selected ? this.accentColor() : Skin.lineColor(this.theme().line) })
+    .borderRadius(Radius.md)
+    .margin({ right: Space.xs, bottom: Space.xs })
+    .focusable(Tv.on())
+    .onFocus(() => { this.tvFocus = uid; })
+    .onBlur(() => { if (this.tvFocus === uid) { this.tvFocus = ''; } })
+    .outline(Tv.focusOutline(this.tvFocus === uid))
+    .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => {
+      Haptics.tap();
+      ViewTune.setTemp(o.id);
+    }); })
+    .accessibilityGroup(true)
+    .accessibilityText(this.t(o.zh, o.en))
+    .accessibilityLevel('yes')
+    .onClick(() => {
+      Haptics.tap();
+      ViewTune.setTemp(o.id);
+    })
+  }
+
+  /** ★ RC763：当前滑块刻度（拖动预览优先，否则取已保存值） */
+  private sizeIdxNow(): number {
+    if (this.sizeDragIdx >= 0) {
+      return this.sizeDragIdx;
+    }
+    return ViewTune.sliderIndex(this.displaySize);
+  }
+
+  /** 当前百分比文案（如 105%，数字按当前语言本地化） */
+  private sizePercentText(): string {
+    const pct: number = Math.round(ViewTune.scaleOfIdx(this.sizeIdxNow()) * 100);
+    return Digits(String(pct) + '%', I18n.current());
+  }
+
+  /** 拖动锁：防止外层 Tabs 在滑块横向拖动时翻页 */
+  private setTabsLock(on: boolean): void {
+    try {
+      AppStorage.setOrCreate<boolean>('tabsLock', on);
+    } catch (err) {
+      // 忽略
+    }
+  }
+
+  /**
+   * 粗细渐变滑块的触摸处理：
+   *   · Down 只记录起点，不立即改值；
+   *   · Move 先判定方向：横向位移 ≥8vp 且大于纵向 → 进入拖动（锁住 Tabs 翻页 + 阻止冒泡），实时预览刻度；
+   *     纵向位移占优 → 标记为页面滚动，完全不干预（让父 Scroll 正常滚设置页）；
+   *   · Up：拖动中则提交；未移动的轻点按落点刻度提交；纵向滚动不提交；立即解除拖动锁。
+   */
+  private onSizeRampTouch(e: TouchEvent): void {
+    try {
+      if (this.sizeRampW <= 0) {
+        return;
+      }
+      let tx: number = -1;
+      let ty: number = -1;
+      if (e.touches.length > 0) {
+        tx = e.touches[0].x;
+        ty = e.touches[0].y;
+      } else if (e.changedTouches.length > 0) {
+        tx = e.changedTouches[0].x;
+        ty = e.changedTouches[0].y;
+      }
+      const maxIdx: number = ViewTune.SLIDER_IDS.length - 1;
+      if (e.type === TouchType.Down) {
+        this.sizeTouchX = tx;
+        this.sizeTouchY = ty;
+        this.sizeTouchDir = 0;
+        this.sizeDragIdx = -1;
+        return;
+      }
+      if (e.type === TouchType.Move) {
+        if (tx < 0 || ty < 0) {
+          return;
+        }
+        const dx: number = Math.abs(tx - this.sizeTouchX);
+        const dy: number = Math.abs(ty - this.sizeTouchY);
+        if (this.sizeTouchDir === 0) {
+          if (dx >= 8 && dx > dy) {
+            this.sizeTouchDir = 1;
+            this.setTabsLock(true);
+          } else if (dy > 10 && dy > dx) {
+            this.sizeTouchDir = 2;
+            return;
+          } else {
+            return;
+          }
+        }
+        if (this.sizeTouchDir !== 1) {
+          return;
+        }
+        try {
+          e.stopPropagation();
+        } catch (err1) {
+          // 忽略
+        }
+        let idx: number = Math.round(tx / this.sizeRampW * maxIdx);
+        if (idx < 0) { idx = 0; }
+        if (idx > maxIdx) { idx = maxIdx; }
+        if (idx !== this.sizeDragIdx) {
+          this.sizeDragIdx = idx;
+          Haptics.tick();
+        }
+        return;
+      }
+      if (e.type === TouchType.Up) {
+        if (this.sizeTouchDir === 1 && this.sizeDragIdx >= 0) {
+          try {
+            e.stopPropagation();
+          } catch (err2) {
+            // 忽略
+          }
+          const id: string = ViewTune.sliderId(this.sizeDragIdx);
+          this.sizeDragIdx = -1;
+          this.sizeTouchDir = 0;
+          this.setTabsLock(false);
+          ViewTune.keepSettingsY = this.scroller.currentOffset().yOffset;
+          ViewTune.setSize(id);
+        } else if (this.sizeTouchDir === 0 && tx >= 0 && ty >= 0) {
+          const dx2: number = Math.abs(tx - this.sizeTouchX);
+          const dy2: number = Math.abs(ty - this.sizeTouchY);
+          if (dx2 <= 12 && dy2 <= 12) {
+            let idx2: number = Math.round(tx / this.sizeRampW * maxIdx);
+            if (idx2 < 0) { idx2 = 0; }
+            if (idx2 > maxIdx) { idx2 = maxIdx; }
+            ViewTune.keepSettingsY = this.scroller.currentOffset().yOffset;
+            ViewTune.setSize(ViewTune.sliderId(idx2));
+          }
+          this.sizeTouchDir = 0;
+          this.setTabsLock(false);
+        } else {
+          this.sizeDragIdx = -1;
+          this.sizeTouchDir = 0;
+          this.setTabsLock(false);
+        }
+        return;
+      }
+      if (e.type === TouchType.Cancel) {
+        this.sizeDragIdx = -1;
+        this.sizeTouchDir = 0;
+        this.setTabsLock(false);
+      }
+    } catch (err) {
+      this.setTabsLock(false);
+      this.sizeDragIdx = -1;
+      this.sizeTouchDir = 0;
+    }
+  }
+
+  /** 勾选/取消「跟随系统」：取消时落到标准 100%，由滑块继续细调 */
+  private toggleSystemSize(): void {
+    Haptics.tap();
+    ViewTune.keepSettingsY = this.scroller.currentOffset().yOffset;
+    ViewTune.setSize(this.displaySize === 'system' ? ViewTune.DEFAULT_MANUAL_ID : 'system');
+  }
+
+  /** 阅读模式：选纸色，保留滚动位置后触发整树重建 */
+  private pickPaper(id: string): void {
+    Haptics.tap();
+    if (this.paperMode === id) {
+      return;
+    }
+    ViewTune.keepSettingsY = this.scroller.currentOffset().yOffset;
+    ViewTune.setPaper(id);
+  }
+
+  /**
+   * ★ RC763：显示大小 —— 跟随系统复选框（默认勾选）+ 取消后出现「左细右粗」可拖动进度条。
+   *   拖动实时预览刻度与行尾百分比，松手应用（UiModeMgr.apply 重算 FontSize 阶梯与 Cell.k）。
+   */
+  @Builder
+  displaySizePicker() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.sm }) {
+        Text('🔠')
+          .accessibilityLevel('no')
+          .fontSize(FontSize.xl)
+          .width(Space.xxl)
+          .textAlign(TextAlign.Center)
+        Column({ space: 2 }) {
+          Text(this.t('显示大小', 'Display size'))
+            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
+          Text(this.t('缩放文字和按钮', 'Scale text and buttons'))
+            .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+            .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+        .alignItems(HorizontalAlign.Start).layoutWeight(1)
+      }
+      .width('100%')
+
+      Row({ space: Space.xs }) {
+        Stack({ alignContent: Alignment.Center }) {
+          if (this.displaySize === 'system') {
+            Text('✓')
+              .fontSize(FontSize.xs)
+              .fontWeight(FontWeight.Bold)
+              .fontColor(Accent.inkOn(this.accentColor()))
+              .accessibilityLevel('no')
+          }
+        }
+        .width(22)
+        .height(22)
+        .borderRadius(Radius.xs)
+        .backgroundColor(this.displaySize === 'system' ? this.accentColor() : Color.Transparent)
+        .border({
+          width: 1.5,
+          color: this.displaySize === 'system' ? this.accentColor() : Skin.lineColor(this.theme().line)
+        })
+        Text(this.t('跟随系统', 'System'))
+          .fontSize(FontSize.sm)
+          .fontWeight(this.displaySize === 'system' ? FontWeight.Bold : FontWeight.Normal)
+          .fontColor(Skin.inkColor(this.theme().ink))
+        Blank()
+        if (this.displaySize !== 'system') {
+          Text(this.sizePercentText())
+            .fontSize(FontSize.xs)
+            .fontWeight(FontWeight.Bold)
+            .fontColor(this.accentColor())
+        }
+      }
+      .width('100%')
+      .padding({ top: Space.xs, bottom: Space.xs })
+      .focusable(Tv.on())
+      .onFocus(() => { this.tvFocus = 'S983-sys'; })
+      .onBlur(() => { if (this.tvFocus === 'S983-sys') { this.tvFocus = ''; } })
+      .outline(Tv.focusOutline(this.tvFocus === 'S983-sys'))
+      .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => {
+        this.toggleSystemSize();
+      }); })
+      .accessibilityGroup(true)
+      .accessibilityText(this.t('跟随系统', 'System'))
+      .accessibilityLevel('yes')
+      .onClick(() => {
+        this.toggleSystemSize();
+      })
+
+      if (this.displaySize !== 'system') {
+        Row({ space: Space.sm }) {
+          Text('A')
+            .fontSize(FontSize.xs)
+            .fontWeight(FontWeight.Medium)
+            .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+            .accessibilityLevel('no')
+          Row({ space: 2 }) {
+            ForEach(ViewTune.SLIDER_IDS, (sid: string, i: number) => {
+              Row()
+                .layoutWeight(1)
+                .height(8 + i * 3)
+                .borderRadius(Radius.full)
+                .backgroundColor(i <= this.sizeIdxNow() ? this.accentColor() : Skin.lineColor(this.theme().line))
+                .opacity(i <= this.sizeIdxNow() ? 1 : 0.8)
+            }, (sid: string) => sid)
+          }
+          .layoutWeight(1)
+          .height(40)
+          .alignItems(VerticalAlign.Center)
+          .onAreaChange((_o: Area, n: Area) => { this.sizeRampW = n.width as number; })
+          .onTouch((e: TouchEvent) => { this.onSizeRampTouch(e); })
+          .accessibilityGroup(true)
+          .accessibilityText(this.t('显示大小', 'Display size') + ' ' + this.sizePercentText())
+          .accessibilityLevel('yes')
+          Text('A')
+            .fontSize(FontSize.xl)
+            .fontWeight(FontWeight.Bold)
+            .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
+            .accessibilityLevel('no')
+        }
+        .width('100%')
+        .alignItems(VerticalAlign.Center)
+      }
+    }
+    .alignItems(HorizontalAlign.Start)
+    .width('100%')
+    .padding(Space.md)
+    .margin({ left: Space.lg, right: Space.lg })
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
+    .borderRadius(Radius.md)
+    .shadow(Shadow.card)
+  }
+
+  /** ★ RC763：屏幕色温 —— 跟随系统 / 原色 / 暖色 / 更暖 / 冷色 / 更冷（紧凑胶囊，超大字号下两行均衡） */
+  @Builder
+  colorTempPicker() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.sm }) {
+        Text('🌡')
+          .accessibilityLevel('no')
+          .fontSize(FontSize.xl)
+          .width(Space.xxl)
+          .textAlign(TextAlign.Center)
+        Column({ space: 2 }) {
+          Text(this.t('屏幕色温', 'Screen color temperature'))
+            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
+          Text(this.t('调暖或调冷屏幕', 'Warmer or cooler screen'))
+            .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+            .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+        .alignItems(HorizontalAlign.Start).layoutWeight(1)
+      }
+      .width('100%')
+      Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center }) {
+        ForEach(ViewTune.TEMPS, (o: TuneOption) => {
+          this.tuneChip(o, this.colorTemp === o.id, ViewTune.tempDot(o.id), 'S984-' + o.id)
+        }, (o: TuneOption) => o.id)
+      }
+      .width('100%')
+    }
+    .alignItems(HorizontalAlign.Start)
+    .width('100%')
+    .padding(Space.md)
+    .margin({ left: Space.lg, right: Space.lg })
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
+    .borderRadius(Radius.md)
+    .shadow(Shadow.card)
+  }
+
+  /** ★ RC763：阅读模式的单个纸色选项（2 列等宽；含纸色样点、选中勾与主题色高亮） */
+  @Builder
+  paperOption(o: TuneOption) {
+    Row({ space: Space.xs }) {
+      Row()
+        .width(16)
+        .height(16)
+        .borderRadius(Radius.full)
+        .backgroundColor(ViewTune.paperSwatch(o.id))
+        .border({ width: 1, color: Skin.lineColor(this.theme().line) })
+        .accessibilityLevel('no')
+      Text(this.t(o.zh, o.en))
+        .fontSize(FontSize.xs)
+        .fontWeight(this.paperMode === o.id ? FontWeight.Bold : FontWeight.Normal)
+        .fontColor(this.paperMode === o.id ? Accent.inkOn(this.accentColor()) : Skin.inkColor(this.theme().ink))
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+        .layoutWeight(1)
+      if (this.paperMode === o.id) {
+        Text('✓')
+          .fontSize(FontSize.xxs)
+          .fontWeight(FontWeight.Bold)
+          .fontColor(Accent.inkOn(this.accentColor()))
+          .accessibilityLevel('no')
+      }
+    }
+    .layoutWeight(1)
+    .padding({ left: Space.sm, right: Space.sm, top: Space.xs, bottom: Space.xs })
+    .backgroundColor(this.paperMode === o.id ? this.accentColor() : Skin.altBg(this.theme().surfaceAlt))
+    .border({ width: 1, color: this.paperMode === o.id ? this.accentColor() : Skin.lineColor(this.theme().line) })
+    .borderRadius(Radius.md)
+    .focusable(Tv.on())
+    .onFocus(() => { this.tvFocus = 'S985-' + o.id; })
+    .onBlur(() => { if (this.tvFocus === 'S985-' + o.id) { this.tvFocus = ''; } })
+    .outline(Tv.focusOutline(this.tvFocus === 'S985-' + o.id))
+    .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => {
+      this.pickPaper(o.id);
+    }); })
+    .accessibilityGroup(true)
+    .accessibilityText(this.t(o.zh, o.en))
+    .accessibilityLevel('yes')
+    .onClick(() => {
+      this.pickPaper(o.id);
+    })
+  }
+
+  /**
+   * ★ RC763：阅读模式 —— 默认 / 护眼（暖米纸）/ 绿色（豆沙绿）/ 羊皮纸（复古棕黄）。
+   *   2×2 等宽格子：任何字号与语言下都不会出现单枚孤立换行；选中即整页换纸张底色、卡片面色与墨色。
+   */
+  @Builder
+  paperPicker() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.sm }) {
+        Text('📖')
+          .accessibilityLevel('no')
+          .fontSize(FontSize.xl)
+          .width(Space.xxl)
+          .textAlign(TextAlign.Center)
+        Column({ space: 2 }) {
+          Text(this.t('阅读模式', 'Reading mode'))
+            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
+          Text(this.t('换个舒服的页面底色', 'A comfortable page tone'))
+            .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+            .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+        .alignItems(HorizontalAlign.Start).layoutWeight(1)
+      }
+      .width('100%')
+      Row({ space: Space.xs }) {
+        ForEach(ViewTune.PAPERS_ROW1, (o: TuneOption) => {
+          this.paperOption(o)
+        }, (o: TuneOption) => o.id)
+      }
+      .width('100%')
+      Row({ space: Space.xs }) {
+        ForEach(ViewTune.PAPERS_ROW2, (o: TuneOption) => {
+          this.paperOption(o)
+        }, (o: TuneOption) => o.id)
+      }
+      .width('100%')
+    }
+    .alignItems(HorizontalAlign.Start)
+    .width('100%')
+    .padding(Space.md)
+    .margin({ left: Space.lg, right: Space.lg })
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
+    .borderRadius(Radius.md)
+    .shadow(Shadow.card)
   }
 
   /** 当前主题色的名字（'system' 显示"跟随系统"） */

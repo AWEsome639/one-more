@@ -24,6 +24,7 @@ import { Configuration } from '@ohos.app.ability.Configuration';
 import { ProgressStore } from '../core/ProgressStore';
 import { preferences } from '@kit.ArkData';
 import { UiMode, UiModeMgr } from '../core/UiMode';
+import { ViewTune } from '../core/ViewTune';
 // ★★★ 2026-10-23 路线 E：游玩记录（路线 B/C/F 的数据地基）
 import { GameLog } from '../core/GameLog';
 // ★★★ 2026-10-23 路线 D：端侧 AI 引擎（探针失败是正常状态，不影响任何玩法）
@@ -169,6 +170,8 @@ export default class EntryAbility extends UIAbility {
     // ★ 2026-11-08：把「落盘通道」注册给 UiModeMgr —— 设置页一点模式就写盘，
     //   不再依赖"用户有没有切过后台"（原来只在 onBackground 写，切完直接强杀就丢）。
     UiModeMgr.bindWriter((m: string) => { this.persistUiMode(m); });
+    // ★ RC763：显示大小 / 屏幕色温的落盘通道（同一 preferences 库，点一下即写盘）
+    ViewTune.bindWriter((key: string, value: string) => { this.persistViewPref(key, value); });
 
     // 进度系统：读 XP/等级/连胜/打卡（失败也不阻塞启动，ProgressStore 内部有兜底）
     ProgressStore.init(this.context).then(() => {
@@ -192,6 +195,7 @@ export default class EntryAbility extends UIAbility {
 
   onDestroy(): void {
     this.saveUiMode();   // ★ 2026-11-08：与 onBackground 双保险
+    this.saveViewTune(); // ★ RC763：显示大小 / 色温兜底落盘
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onDestroy');
   }
 
@@ -363,10 +367,56 @@ export default class EntryAbility extends UIAbility {
       const pr: preferences.Preferences = preferences.getPreferencesSync(this.context, opt);
       const m: string = pr.getSync('uiMode', '') as string;
       const mode: string = (m === UiMode.ELDER || m === UiMode.SIMPLE) ? m : UiMode.NORMAL;
+      // ★ RC763：显示大小 / 屏幕色温 —— 必须在 UiModeMgr.apply 之前写进 AppStorage，
+      //   这样 apply() 会按恢复出的显示大小倍率计算字号阶梯。
+      const ds: string = pr.getSync('displaySize', '') as string;
+      const ct: string = pr.getSync('colorTemp', '') as string;
+      const pm: string = pr.getSync('paperMode', '') as string;
+      AppStorage.setOrCreate<string>('displaySize', ViewTune.normalizeSize(ds));
+      AppStorage.setOrCreate<string>('colorTemp', ViewTune.normalizeTemp(ct));
+      AppStorage.setOrCreate<string>('paperMode', ViewTune.normalizePaper(pm));
       UiModeMgr.apply(mode);
       hilog.info(DOMAIN, 'testTag', 'uiMode = %{public}s', mode);
     } catch (e) {
       hilog.error(DOMAIN, 'testTag', 'loadUiMode failed: %{public}s', JSON.stringify(e));
+    }
+  }
+
+  /**
+   * ★ RC763：把显示大小 / 屏幕色温的单个偏好写盘（key ∈ displaySize / colorTemp）。
+   * 静默失败不影响界面（与 persistUiMode 同一写法）。
+   */
+  private persistViewPref(key: string, value: string): void {
+    try {
+      if (value.length === 0 || (key !== 'displaySize' && key !== 'colorTemp' && key !== 'paperMode')) {
+        return;
+      }
+      const opt: preferences.Options = { name: STORE_NAME };
+      const pr: preferences.Preferences = preferences.getPreferencesSync(this.context, opt);
+      pr.putSync(key, value);
+      pr.flush();
+    } catch (e) {
+      // 写不进去只影响"下次启动的记忆"，不动声色
+    }
+  }
+
+  /** ★ RC763 兜底：把当前显示大小 / 色温写盘（唯一真相源是 AppStorage） */
+  private saveViewTune(): void {
+    try {
+      const ds: string | undefined = AppStorage.get<string>('displaySize');
+      if (ds !== undefined) {
+        this.persistViewPref('displaySize', ds);
+      }
+      const ct: string | undefined = AppStorage.get<string>('colorTemp');
+      if (ct !== undefined) {
+        this.persistViewPref('colorTemp', ct);
+      }
+      const pm: string | undefined = AppStorage.get<string>('paperMode');
+      if (pm !== undefined) {
+        this.persistViewPref('paperMode', pm);
+      }
+    } catch (e) {
+      // 静默
     }
   }
 
@@ -413,6 +463,7 @@ export default class EntryAbility extends UIAbility {
     // Ability has back to background
     // ★ 2026-11-08：切后台时把当前界面模式落盘（用户刚在大字/简约之间切过就靠这一下）
     this.saveUiMode();
+    this.saveViewTune();   // ★ RC763：显示大小 / 色温兜底
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onBackground');
   }
 }

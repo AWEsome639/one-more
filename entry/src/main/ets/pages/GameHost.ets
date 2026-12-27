@@ -38,6 +38,7 @@ import { Back } from '../core/Back';
 import { SparkBurst } from '../components/SparkBurst';
 import { GameDiff } from '../core/GameDiff';
 import { AppClock } from '../core/AppClock';
+import { ViewTune } from '../core/ViewTune';
 import { I18n, L, Digits } from '../core/I18n';
 import { WatchGames } from '../core/WatchGames';
 // ── 游戏实现（自动生成，勿手改）──
@@ -1303,7 +1304,23 @@ struct GameHost {
     return r !== undefined ? r : $r('app.media.ui_gamepad');
   }
 
+  /** ★ RC763：屏幕色温观察源（暖/冷叠层；'system'/'neutral' 不叠色） */
+  @StorageProp('colorTemp') colorTemp: string = 'system';
+
+  @Builder
+  tempVeil() {
+    if (ViewTune.tempActive(this.colorTemp)) {
+      Column()
+        .width('100%')
+        .height('100%')
+        .backgroundColor(ViewTune.tempVeil(this.colorTemp))
+        .hitTestBehavior(HitTestMode.None)
+        .accessibilityLevel('no')
+    }
+  }
+
   build() {
+    Stack({ alignContent: Alignment.Center }) {
     // ★★★ 2026-11-03（第 927 轮）**判据 273 的落地：主容器不能用 Bottom 对齐**
     //   同一个 bug 在首页已经修过一次（`GamesTab.ets:799`，见第 926 轮）：
     //     `Stack(alignContent: Bottom)` + 内容比容器高 ⇒ **向上溢出 ⇒ 顶部被静默裁掉**。
@@ -4533,6 +4550,17 @@ struct GameHost {
     //   并用底部内边距把内容抬回手势条上方（否则被切。两者缺一不可）。
     .padding({ bottom: 24 })
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+      if (ViewTune.tempActive(this.colorTemp)) {
+        Column()
+          .width('100%')
+          .height('100%')
+          .backgroundColor(ViewTune.tempVeil(this.colorTemp))
+          .hitTestBehavior(HitTestMode.None)
+          .accessibilityLevel('no')
+          .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+      }
+    }
+    .width('100%').height('100%')
   }
 
   @Builder

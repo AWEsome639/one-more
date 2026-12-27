@@ -26,6 +26,7 @@ import { Tv } from '../core/Tv';
 // ★★★ 2026-10-16 BUG #28：档位进度/次数数字要走 Digits ⇒ 必须导入
 //   （★ 铁律 #43 第二次咬我：加了 Digits 用法就必须补 Digits 导入）
 import { I18n, L, Digits } from '../core/I18n';
+import { ViewTune } from '../core/ViewTune';
 
 /** 模块级取词（不依赖 this）—— 给 categoryTips 这类独立函数用
  *  ★★★ 2026-10-16 实拍阿语指南页抓到 BUG #26：
@@ -119,6 +120,20 @@ struct GuidePage {
   @StorageProp('lang') langCode: string = 'zh';
   /** ★ 2026-10-13（P5）：主题色观察源（本页的 kv 键、强调色都跟主题色） */
   @StorageProp('accent') accentId: string = Palette.primary;
+  /** ★ RC763：屏幕色温观察源（暖/冷叠层；'system'/'neutral' 不叠色） */
+  @StorageProp('colorTemp') colorTemp: string = 'system';
+
+  @Builder
+  tempVeil() {
+    if (ViewTune.tempActive(this.colorTemp)) {
+      Column()
+        .width('100%')
+        .height('100%')
+        .backgroundColor(ViewTune.tempVeil(this.colorTemp))
+        .hitTestBehavior(HitTestMode.None)
+        .accessibilityLevel('no')
+    }
+  }
 
   /** 取当前语言的文案（必须读 langCode，ArkUI 才认这条依赖） */
   private t(zh: string, en: string): string {
@@ -178,6 +193,7 @@ struct GuidePage {
   }
 
   build() {
+    Stack({ alignContent: Alignment.Center }) {
     Column() {
       // 顶栏
       Row({ space: Space.md }) {
@@ -254,6 +270,17 @@ struct GuidePage {
     // ★★★ 2026-11-08 RTL：这是独立路由（不在 Index 子树里），方向要自己声明。
     //   用 this.rtl() 而不是直接 I18n.isRTL()：后者是静态缓存，ArkUI 看不到依赖。
     .direction(this.rtl() ? Direction.Rtl : Direction.Ltr)
+      if (ViewTune.tempActive(this.colorTemp)) {
+        Column()
+          .width('100%')
+          .height('100%')
+          .backgroundColor(ViewTune.tempVeil(this.colorTemp))
+          .hitTestBehavior(HitTestMode.None)
+          .accessibilityLevel('no')
+          .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+      }
+    }
+    .width('100%').height('100%')
   }
 
   /** ★ 2026-11-08 RTL 判据 —— `const observed` 是渲染依赖声明，别删 */

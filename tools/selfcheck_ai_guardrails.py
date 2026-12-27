@@ -2037,10 +2037,58 @@ def main():
         rc762_ok = rc762_ok and len(rc762_b) == rc762_bytes and hashlib.sha256(rc762_b).hexdigest() == rc762_sha and rc762_b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(rc762_b[16:20], 'big') == 96 and int.from_bytes(rc762_b[20:24], 'big') == 64
     checks.append(('RC762 C-batch part1 Marathi (mr, Devanagari): 32 languages in Lang/LANGS; hygiene/titles SCRIPT_LANGS mr Devanagari; DICT 7180 rows full 31 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(437 games) + GuidePage tips + StatsCard 4 tables + fl_in flag wired', rc762_ok))
 
+    # RC763: display size slider (follow-system checkbox + thin-to-thick drag ramp), screen colour temperature presets,
+    # reading modes (eye / green / parchment paper palettes via Skin helpers), 19 EXTRA UI keys x 30 locales.
+    rc763_vt = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'ViewTune.ets'), encoding='utf-8').read()
+    rc763_um = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'UiMode.ets'), encoding='utf-8').read()
+    rc763_ea = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'entryability', 'EntryAbility.ets'), encoding='utf-8').read()
+    rc763_ps = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'ProgressStore.ets'), encoding='utf-8').read()
+    rc763_skin = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'Skin.ets'), encoding='utf-8').read()
+    rc763_idx = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'Index.ets'), encoding='utf-8').read()
+    rc763_gh = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'GameHost.ets'), encoding='utf-8').read()
+    rc763_gp = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'GuidePage.ets'), encoding='utf-8').read()
+    rc763_ll = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'LanLobby.ets'), encoding='utf-8').read()
+    rc763_sp = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'Splash.ets'), encoding='utf-8').read()
+    rc763_st = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'SettingsTab.ets'), encoding='utf-8').read()
+    rc763_i18n = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
+    rc763_i18n_lines = rc763_i18n.splitlines()
+    rc763_keys = ['显示大小', '屏幕色温', '小', '标准', '大', '超大', '原色', '暖色', '更暖', '冷色', '更冷', '字和按钮一起缩放，也可以跟随手机默认', '让屏幕偏暖或偏冷，也可以跟随系统默认', '缩放文字和按钮', '调暖或调冷屏幕', '阅读模式', '换个舒服的页面底色', '羊皮纸', '绿色']
+    rc763_langs = ['zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'tr', 'vi', 'id', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'ar', 'fa', 'ur', 'he', 'hi', 'mr']
+    rc763_extra_ok = True
+    for rc763_k in rc763_keys:
+        rc763_line = next((ln for ln in rc763_i18n_lines if ln.startswith('  "' + rc763_k + '": {')), '')
+        rc763_extra_ok = rc763_extra_ok and bool(rc763_line) and all(('"' + rc763_l + '":') in rc763_line for rc763_l in rc763_langs)
+    rc763_ok = all((
+        "static readonly SIZE_MIN: number = 0.85;" in rc763_vt and "static readonly SIZE_MAX: number = 1.20;" in rc763_vt and "static readonly SIZE_STEP: number = 0.05;" in rc763_vt,
+        "static readonly SLIDER_IDS: string[] = ['0.85', '0.90', '0.95', '1.00', '1.05', '1.10', '1.15', '1.20'];" in rc763_vt and "static readonly DEFAULT_MANUAL_ID: string = '1.00';" in rc763_vt and "static keepSettingsY: number = -1;" in rc763_vt,
+        "static readonly PAPERS: TuneOption[]" in rc763_vt and "zh: '护眼', en: 'Eye care'" in rc763_vt and "zh: '绿色', en: 'Green'" in rc763_vt and "zh: '羊皮纸', en: 'Parchment'" in rc763_vt and "zh: '默认', en: 'Default'" in rc763_vt,
+        "'#F3EAD6'" in rc763_vt and "'#C9E7CE'" in rc763_vt and "'#EDDFBC'" in rc763_vt and "'#1B1812'" in rc763_vt and "'#0F1A13'" in rc763_vt and "'#1F170C'" in rc763_vt and "static paperColors(id: string, isDark: boolean): PaperColors | null {" in rc763_vt,
+        "PAPER_DEFAULT: string = 'default';" in rc763_vt and "PAPER_GREEN: string = 'green';" in rc763_vt and "PAPER_PARCHMENT: string = 'parchment';" in rc763_vt and "static setPaper(id: string): void {" in rc763_vt and "AppStorage.setOrCreate<string>('paperMode', n);" in rc763_vt,
+        "static sliderId(idx: number): string {" in rc763_vt and "static sliderIndex(id: string): number {" in rc763_vt and "return ViewTune.SIZE_MIN + i * ViewTune.SIZE_STEP;" in rc763_vt and "AppStorage.setOrCreate<number>('viewRev', rev + 1);" in rc763_vt,
+        "zh: '原色', en: 'Original'" in rc763_vt and "zh: '暖色', en: 'Warm'" in rc763_vt and "zh: '更暖', en: 'Warmer'" in rc763_vt and "zh: '冷色', en: 'Cool'" in rc763_vt and "zh: '更冷', en: 'Cooler'" in rc763_vt and "static setTemp(id: string): void {" in rc763_vt,
+        "'#14FFB46B'" in rc763_vt and "'#26FFB46B'" in rc763_vt and "'#127FB3FF'" in rc763_vt and "'#227FB3FF'" in rc763_vt and "static readonly TEMPS: TuneOption[]" in rc763_vt,
+        "import { ViewTune } from './ViewTune';" in rc763_um and "const tk: number = ViewTune.textScale();" in rc763_um and "FontSize.md = Math.round(s.md * tk);" in rc763_um and "Cell.k = cellBase * tk;" in rc763_um,
+        "import { ViewTune, PaperColors } from './ViewTune';" in rc763_skin and "private static paperNow(): PaperColors | null {" in rc763_skin and "static pageBg(themeBg: string): string {" in rc763_skin and rc763_skin.count("if (pp !== null) { return pp.") >= 7,
+        "import { ViewTune } from '../core/ViewTune';" in rc763_ea and "ViewTune.bindWriter((key: string, value: string) => { this.persistViewPref(key, value); });" in rc763_ea and "AppStorage.setOrCreate<string>('paperMode', ViewTune.normalizePaper(pm));" in rc763_ea and "private persistViewPref(key: string, value: string): void {" in rc763_ea,
+        "key !== 'paperMode'" in rc763_ea and "this.persistViewPref('paperMode', pm);" in rc763_ea,
+        "keepPaperMode = (pr.getSync('paperMode', '') as string) ?? '';" in rc763_ps and "if (keepPaperMode.length > 0) { pr.putSync('paperMode', keepPaperMode); }" in rc763_ps,
+        "@StorageProp('viewRev') @Watch('onViewTuneChange') viewRev: number = 0;" in rc763_idx and "onViewTuneChange(): void {" in rc763_idx and "if (ViewTune.tempActive(this.colorTemp)) {" in rc763_idx and "ViewTune.tempVeil(this.colorTemp)" in rc763_idx and ".hitTestBehavior(HitTestMode.None)" in rc763_idx and ".overlay(this.tempVeil()" not in rc763_idx,
+        all("if (ViewTune.tempActive(this.colorTemp)) {" in x and "ViewTune.tempVeil(this.colorTemp)" in x and ".hitTestBehavior(HitTestMode.None)" in x and ".overlay(this.tempVeil()" not in x and "@StorageProp('colorTemp') colorTemp: string = 'system';" in x for x in (rc763_gh, rc763_gp, rc763_ll, rc763_sp)),
+        "import { ViewTune, TuneOption } from '../core/ViewTune';" in rc763_st and "@StorageProp('displaySize') private displaySize: string = 'system';" in rc763_st and "@StorageProp('colorTemp') private colorTemp: string = 'system';" in rc763_st and "@StorageProp('paperMode') private paperMode: string = 'default';" in rc763_st,
+        "private scroller: Scroller = new Scroller();" in rc763_st and "Scroll(this.scroller) {" in rc763_st and "this.scroller.scrollTo({ xOffset: 0, yOffset: restoreY });" in rc763_st and "ViewTune.keepSettingsY >= 0" in rc763_st,
+        "ForEach(ViewTune.SLIDER_IDS, (sid: string, i: number) => {" in rc763_st and ".height(8 + i * 3)" in rc763_st and "private onSizeRampTouch(e: TouchEvent): void {" in rc763_st and "ViewTune.sliderId(this.sizeDragIdx);" in rc763_st and "this.displaySize === 'system' ? ViewTune.DEFAULT_MANUAL_ID : 'system'" in rc763_st,
+        "e.stopPropagation();" in rc763_st and "private setTabsLock(on: boolean): void {" in rc763_st and "private sizeTouchDir: number = 0;" in rc763_st and "TouchType.Cancel" in rc763_st and "AppStorage.setOrCreate<boolean>('tabsLock', on);" in rc763_st and "justifyContent: FlexAlign.Center" in rc763_st and "@StorageProp('tabsLock') tabsLocked: boolean = false;" in rc763_idx and ".scrollable(!this.tabsLocked)" in rc763_idx,
+        "displaySizePicker() {" in rc763_st and "colorTempPicker() {" in rc763_st and "paperPicker() {" in rc763_st and "tuneChip(o: TuneOption, selected: boolean, dot: string, uid: string) {" in rc763_st and "paperOption(o: TuneOption) {" in rc763_st and "ViewTune.setTemp(o.id);" in rc763_st and "ViewTune.setPaper(id);" in rc763_st,
+        "ForEach(ViewTune.PAPERS_ROW1, (o: TuneOption) => {" in rc763_st and "ForEach(ViewTune.PAPERS_ROW2, (o: TuneOption) => {" in rc763_st and "this.paperOption(o)" in rc763_st and "static readonly PAPERS_ROW1: TuneOption[] = [ViewTune.PAPERS[0], ViewTune.PAPERS[1]];" in rc763_vt,
+        "this.t('显示大小', 'Display size')" in rc763_st and "this.t('缩放文字和按钮', 'Scale text and buttons')" in rc763_st and "this.t('屏幕色温', 'Screen color temperature')" in rc763_st and "this.t('调暖或调冷屏幕', 'Warmer or cooler screen')" in rc763_st and "this.t('阅读模式', 'Reading mode')" in rc763_st and "this.t('换个舒服的页面底色', 'A comfortable page tone')" in rc763_st and "this.t('跟随系统', 'System')" in rc763_st,
+        "ViewTune.SIZES" not in rc763_st and rc763_extra_ok,
+    ))
+    checks.append(('RC763 display size slider + screen colour temperature + reading modes (eye/green/parchment): ViewTune slider prefs & paper palettes; Skin paper overrides; EntryAbility preload/persist; ProgressStore keep; Index+4 pages veil siblings; SettingsTab ramp/checkbox/paper grid; 19 EXTRA keys x 30 locales', rc763_ok))
+
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC762_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC763_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

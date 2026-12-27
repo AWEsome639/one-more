@@ -1684,12 +1684,21 @@ ProgressStore.ready = true;
       let keepPrivacy: string = '';
       let keepOnboard: string = '';
       let keepDailyPick: string = '';
+      let keepUiMode: string = '';
+      let keepDisplaySize: string = '';
+      let keepColorTemp: string = '';
+      let keepPaperMode: string = '';
       try {
         keepLang = (pr.getSync('lang', '') as string) ?? '';
         keepAccent = (pr.getSync('accent', '') as string) ?? '';
         keepMode = (pr.getSync(Keys.themeMode, '') as string) ?? '';
         keepPrivacy = (pr.getSync('privacyAgreed', '') as string) ?? '';
         keepOnboard = (pr.getSync('onboarded', '') as string) ?? '';
+        // ★ RC763：界面模式 / 显示大小 / 屏幕色温属于外观偏好，重置进度不该顺手清掉
+        keepUiMode = (pr.getSync('uiMode', '') as string) ?? '';
+        keepDisplaySize = (pr.getSync('displaySize', '') as string) ?? '';
+        keepColorTemp = (pr.getSync('colorTemp', '') as string) ?? '';
+        keepPaperMode = (pr.getSync('paperMode', '') as string) ?? '';
       } catch (e0) {
       }
       try {
@@ -1702,6 +1711,10 @@ ProgressStore.ready = true;
           if (keepMode.length > 0) { pr.putSync(Keys.themeMode, keepMode); }
           if (keepPrivacy.length > 0) { pr.putSync('privacyAgreed', keepPrivacy); }
           if (keepOnboard.length > 0) { pr.putSync('onboarded', keepOnboard); }
+          if (keepUiMode.length > 0) { pr.putSync('uiMode', keepUiMode); }
+          if (keepDisplaySize.length > 0) { pr.putSync('displaySize', keepDisplaySize); }
+          if (keepColorTemp.length > 0) { pr.putSync('colorTemp', keepColorTemp); }
+          if (keepPaperMode.length > 0) { pr.putSync('paperMode', keepPaperMode); }
           pr.flushSync();
         } catch (e1) {
         }

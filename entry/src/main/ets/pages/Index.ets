@@ -22,6 +22,7 @@ import { Bp } from '../core/Bp';
 import { Tv } from '../core/Tv';
 import { FontSize, Space, Radius, Palette, Motion, Theme, Accent, Shadow } from '../core/Design';
 import { UiModeMgr } from '../core/UiMode';
+import { ViewTune } from '../core/ViewTune';
 import { ProgressStore } from '../core/ProgressStore';
 import { About } from '../core/About';
 import { common, Want } from '@kit.AbilityKit';
@@ -48,6 +49,15 @@ struct Index {
    *   这样各组件在 build() 里重新读 FontSize/Space/Radius（UiModeMgr 已改写过的值）。
    */
   @StorageProp('uiMode') @Watch('onUiModeChange') uiMode: string = 'normal';
+  /**
+   * ★ RC763：显示大小（字号/控件缩放）与屏幕色温观察源。
+   *   displaySize 变了 ⇒ ViewTune.setSize 递增 viewRev ⇒ onViewTuneChange 重新 apply 常量 + 整树重建。
+   *   colorTemp 变了 ⇒ tempVeil() 重绘（暖/冷叠层，HitTestMode.None 不拦截触摸）。
+   */
+  @StorageProp('viewRev') @Watch('onViewTuneChange') viewRev: number = 0;
+  @StorageProp('colorTemp') colorTemp: string = 'system';
+  /** ★ RC763：滑块拖动期间锁住 Tabs 横向翻页，避免横向拖动同时切换页签 */
+  @StorageProp('tabsLock') tabsLocked: boolean = false;
   /**
    * ★ 强制整树重建的开关（2026-10-13 实测发现）：
    *   只改静态常量 + 父组件有观察源 **ArkUI 不会重建子组件** ⇒ 字号不会变。
@@ -144,6 +154,25 @@ struct Index {
   onUiModeChange(): void {
     UiModeMgr.apply(this.uiMode);
     this.uiRev = this.uiRev + 1;
+  }
+
+  /** ★ RC763：显示大小变了 ⇒ 用同一界面模式重新算字号阶梯（ViewTune.textScale()），再翻转重建开关 */
+  onViewTuneChange(): void {
+    UiModeMgr.apply(this.uiMode);
+    this.uiRev = this.uiRev + 1;
+  }
+
+  /** ★ RC763：屏幕色温叠层（跟随系统 / 原色时不叠任何颜色；不拦截触摸） */
+  @Builder
+  tempVeil() {
+    if (ViewTune.tempActive(this.colorTemp)) {
+      Column()
+        .width('100%')
+        .height('100%')
+        .backgroundColor(ViewTune.tempVeil(this.colorTemp))
+        .hitTestBehavior(HitTestMode.None)
+        .accessibilityLevel('no')
+    }
   }
   // ★ 第 1277 轮：允许诊断期强制默认页签（-1 = 不强制），用于「输入层坏了但布局要验」
   @State current: number = Diag.forceTab >= 0 ? Diag.forceTab : 0;
@@ -578,6 +607,7 @@ pageTransition() {
 
 build() {
     Stack({ alignContent: Alignment.Center }) {
+    Stack({ alignContent: Alignment.Center }) {
     Column() {
       Tabs({ barPosition: BarPosition.End, index: this.current }) {
         TabContent() {
@@ -609,7 +639,7 @@ build() {
       .barHeight(Bp.isWatch() || Bp.tinyScreen() ? 36 : 60)
       .barMode(BarMode.Fixed)
       .barBackgroundColor(Skin.barBg(this.theme().surface))
-      .scrollable(true)
+      .scrollable(!this.tabsLocked)
       .animationDuration(Motion.base)
       .divider({ strokeWidth: 0 })
       .backgroundColor(Skin.pageBg(this.theme().bg))
@@ -663,6 +693,17 @@ build() {
     // ★ 2026-11-17（判据 2855）：同 GameHost —— 画到导航条下 + 底部内边距。
     .padding({ bottom: 24 })
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+      if (ViewTune.tempActive(this.colorTemp)) {
+        Column()
+          .width('100%')
+          .height('100%')
+          .backgroundColor(ViewTune.tempVeil(this.colorTemp))
+          .hitTestBehavior(HitTestMode.None)
+          .accessibilityLevel('no')
+          .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.BOTTOM])
+      }
+    }
+    .width('100%').height('100%')
   }
 
   /**

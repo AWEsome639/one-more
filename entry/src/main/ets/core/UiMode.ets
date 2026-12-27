@@ -15,6 +15,7 @@
  *    所以**必须有 `@StorageProp('uiMode')` 这个观察源**（否则界面不动）。
  */
 import { FontSize, Space, Radius, Cell } from './Design';
+import { ViewTune } from './ViewTune';
 
 /** 三种界面档位 */
 export enum UiMode {
@@ -96,10 +97,16 @@ export class UiModeMgr {
     }
     UiModeMgr.cur = mode;
 
-    FontSize.hero = s.hero; FontSize.xxxl = s.xxxl; FontSize.xxl = s.xxl;
-    FontSize.xl = s.xl; FontSize.lg = s.lg; FontSize.md = s.md;
-    FontSize.sm = s.sm; FontSize.xs = s.xs; FontSize.xxs = s.xxs;
-    FontSize.micro = s.micro; FontSize.badge = s.badge;
+    // ★ RC763：显示大小倍率（跟随系统/标准 = 1.0；小 0.88；大 1.12；超大 1.25）。
+    //   只缩放字号阶梯与"装文字的格子"系数 Cell.k；间距/圆角仍由上面的模式档位决定。
+    const tk: number = ViewTune.textScale();
+    FontSize.hero = Math.round(s.hero * tk); FontSize.xxxl = Math.round(s.xxxl * tk);
+    FontSize.xxl = Math.round(s.xxl * tk);
+    FontSize.xl = Math.round(s.xl * tk); FontSize.lg = Math.round(s.lg * tk);
+    FontSize.md = Math.round(s.md * tk);
+    FontSize.sm = Math.round(s.sm * tk); FontSize.xs = Math.round(s.xs * tk);
+    FontSize.xxs = Math.round(s.xxs * tk);
+    FontSize.micro = Math.round(s.micro * tk); FontSize.badge = Math.round(s.badge * tk);
 
     Space.xs = s.sxs; Space.sm = s.ssm; Space.md = s.smd; Space.lg = s.slg;
     Space.xl = s.sxl; Space.xxl = s.sxxl; Space.xxxl = s.sxxxl;
@@ -109,13 +116,13 @@ export class UiModeMgr {
 
     // ★★★ 2026-10-14：格子尺寸的缩放系数（游戏内 633 处固定高度靠它跟随模式）
     //   elder 字号 +30~42% ⇒ 格子 ×1.33；simple 字略小 ⇒ ×0.9
+    let cellBase: number = 1;
     if (mode === UiMode.ELDER) {
-      Cell.k = 1.33;
+      cellBase = 1.33;
     } else if (mode === UiMode.SIMPLE) {
-      Cell.k = 0.9;
-    } else {
-      Cell.k = 1;
+      cellBase = 0.9;
     }
+    Cell.k = cellBase * tk;
 
     // ★ 写进 AppStorage ⇒ `@StorageProp('uiMode')` 的组件会重建
     AppStorage.setOrCreate('uiMode', mode);
