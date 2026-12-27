@@ -92,6 +92,8 @@ interface WeekStat {
 @Component
 export struct StatsTab {
   @StorageProp('skin') private skinRev: string = 'classic';
+  /** ★ RC766：界面形状观察源（Radius.* 由 ShapeStyle 改写，须重绘） */
+  @StorageProp('shapeRev') private shapeRev: number = 0;
   @StorageProp('lang') langCode: string = 'zh';
   /** RC692：RC690已拥有的周期称号在统计页身份区同步展示；只读，不在此处领取或切换。 */
   @StorageProp('periodicEquippedTitle') private equippedTitle: string = '';
@@ -268,6 +270,8 @@ export struct StatsTab {
   private theme(): Theme {
     // RC700：读取同一@StorageProp('skin')让统计页也跟随换肤即时重绘。
     const observedSkin: string = this.skinRev;   // ← 响应式依赖声明，勿删
+    // ★ RC766：界面形状依赖声明 —— theme() 贯穿 build，读取 shapeRev 后切形状即时重绘（Radius.* 已由 ShapeStyle 改写）
+    const observedShape: number = this.shapeRev;
     if (this.themeCache === null || this.themeCacheDark !== this.dark) {
       this.themeCache = this.dark ? Theme.dark() : Theme.light();
       this.themeCacheDark = this.dark;

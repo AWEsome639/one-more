@@ -32,6 +32,7 @@
  *      最后把「深色模式」这个外观偏好写回 —— 重置的是进度，不该顺手改外观。
  */
 
+import { ShapeStyle } from '../core/ShapeStyle';
 import { RotateBgLayer } from './RotateBgLayer';
 import { LengthMetrics } from '@kit.ArkUI';
 import { TG } from '../core/GameI18n';
@@ -114,6 +115,18 @@ const BG_MODES: BgModeCfg[] = [
   { id: 'time', zh: '本地时段', en: 'Local time' },
   { id: 'lang', zh: '语言文化', en: 'Language & culture' },
   { id: 'classic', zh: '经典轮换', en: 'Classic rotation' }
+];
+/** ★ RC766：界面形状选项（四档轮廓，设置页带 22vp 预览方块） */
+interface ShapeCfg {
+  id: string;
+  zh: string;
+  en: string;
+}
+const SHAPE_MODE_OPTS: ShapeCfg[] = [
+  { id: 'classic', zh: '经典圆角', en: 'Classic rounded' },
+  { id: 'sharp', zh: '硬朗直角', en: 'Sharp square' },
+  { id: 'pill', zh: '胶囊圆润', en: 'Pill & round' },
+  { id: 'seal', zh: '方印雅致', en: 'Seal square' }
 ];
 
 /** 统计格（同上：字面量进，内部算；数字也只在 Builder 内部拼） */
@@ -246,6 +259,9 @@ export struct SettingsTab {
   @StorageProp('bgRotateOn') private bgRotateOn: boolean = true;
   /** ★ RC765：背景切换方式（time 本地时段 / lang 语言文化 / classic 经典轮换；EntryAbility 首帧前恢复） */
   @StorageProp('bgMode') private bgMode: string = 'time';
+  /** ★ RC766：界面形状（EntryAbility 首帧前恢复；pickShape 落盘并递增 shapeRev 触发重绘） */
+  @StorageProp('shapeStyle') private shapeStyle: string = 'classic';
+  @StorageProp('shapeRev') private shapeRev: number = 0;
   /** ★ RC763：显示大小滑块拖动中的刻度（-1 = 未拖动，取已保存值）；松手才提交 */
   @State private sizeDragIdx: number = -1;
   private sizeRampW: number = 0;
@@ -516,6 +532,8 @@ export struct SettingsTab {
     // RC699真机抓到：只让新材质Builder读skinRev时，大图/选中环会变而全页background/ink仍是旧皮肤。
     // theme()贯穿本页112+处颜色/底色绑定；这里读同一@StorageProp('skin')，换肤即整页重绘，无需切页或重启。
     const observedSkin: string = this.skinRev;   // ← 响应式依赖声明，勿删
+    // ★ RC766：界面形状依赖声明 —— theme() 贯穿 build，读取 shapeRev 后切形状即时重绘（Radius.* 已由 ShapeStyle 改写）
+    const observedShape: number = this.shapeRev;
     if (this.themeCache === null || this.themeCacheDark !== this.dark) {
       this.themeCache = this.dark ? Theme.dark() : Theme.light();
       this.themeCacheDark = this.dark;
@@ -785,6 +803,7 @@ build() {
           on: this.bgRotateOn, storeKey: 'bgRotateOn'
         })
         this.bgModePicker()
+        this.shapePicker()
         this.periodicWeekPicker()
         this.periodicXpTasks()
         this.diffSelfCheck()
@@ -2098,6 +2117,17 @@ build() {
     ProgressStore.saveBgMode(id);
   }
 
+  /** ★ RC766：界面形状 —— ShapeStyle.set 写 AppStorage + 递增 shapeRev + 重写 Radius.*；并落盘 shapeStyle */
+  private pickShape(id: string): void {
+    Haptics.tap();
+    if (this.shapeStyle === id) {
+      return;
+    }
+    ViewTune.keepSettingsY = this.scroller.currentOffset().yOffset;
+    ShapeStyle.set(id);
+    ProgressStore.saveShape(id);
+  }
+
   /**
    * ★ RC763：显示大小 —— 跟随系统复选框（默认勾选）+ 取消后出现「左细右粗」可拖动进度条。
    *   拖动实时预览刻度与行尾百分比，松手应用（UiModeMgr.apply 重算 FontSize 阶梯与 Cell.k）。
@@ -2405,6 +2435,83 @@ build() {
     .accessibilityLevel('yes')
     .onClick(() => {
       this.pickBgMode(o.id);
+    })
+  }
+
+  /**
+   * ★ RC766：界面形状 —— 经典圆角 / 硬朗直角 / 胶囊圆润 / 方印雅致。
+   *   每枚选项带 22vp 小方块实时演示该档轮廓（ShapeStyle.previewRadius），选中即全局换形并落盘。
+   */
+  @Builder
+  shapePicker() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.sm }) {
+        Text('⬜')
+          .accessibilityLevel('no')
+          .fontSize(FontSize.xl)
+          .width(Space.xxl)
+          .textAlign(TextAlign.Center)
+        Column({ space: 2 }) {
+          Text(this.t('界面形状', 'Interface shape'))
+            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
+          Text(this.t('换个方圆气质，整套界面一起变', 'Change the corner style — the whole interface follows'))
+            .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+            .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+        .alignItems(HorizontalAlign.Start).layoutWeight(1)
+      }
+      .width('100%')
+      Flex({ wrap: FlexWrap.Wrap }) {
+        ForEach(SHAPE_MODE_OPTS, (o: ShapeCfg) => {
+          this.shapeChip(o)
+        }, (o: ShapeCfg) => o.id)
+      }
+      .width('100%')
+    }
+    .alignItems(HorizontalAlign.Start)
+    .width('100%')
+    .padding(Space.md)
+    .margin({ left: Space.lg, right: Space.lg })
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
+    .borderRadius(Radius.md)
+    .shadow(Shadow.card)
+  }
+
+  @Builder
+  shapeChip(o: ShapeCfg) {
+    Column({ space: 4 }) {
+      Row()
+        .width(22)
+        .height(22)
+        .backgroundColor(this.shapeStyle === o.id ? Accent.inkOn(this.accentColor()) : Skin.altBg(this.theme().surfaceAlt))
+        .border({ width: 1.5, color: this.shapeStyle === o.id ? Accent.inkOn(this.accentColor()) : Skin.lineColor(this.theme().line) })
+        .borderRadius(ShapeStyle.previewRadius(o.id))
+        .accessibilityLevel('no')
+      Text(this.t(o.zh, o.en))
+        .fontSize(FontSize.xxs)
+        .fontWeight(this.shapeStyle === o.id ? FontWeight.Bold : FontWeight.Normal)
+        .fontColor(this.shapeStyle === o.id ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+    }
+    .alignItems(HorizontalAlign.Center)
+    .padding({ left: Space.sm, right: Space.sm, top: Space.xs, bottom: Space.xs })
+    .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(Space.xs), bottom: Space.xs })
+    .backgroundColor(this.shapeStyle === o.id ? this.accentColor() : Skin.altBg(this.theme().surfaceAlt))
+    .border({ width: 1, color: this.shapeStyle === o.id ? this.accentColor() : Skin.lineColor(this.theme().line) })
+    .borderRadius(Radius.full)
+    .focusable(Tv.on())
+    .onFocus(() => { this.tvFocus = 'S766-' + o.id; })
+    .onBlur(() => { if (this.tvFocus === 'S766-' + o.id) { this.tvFocus = ''; } })
+    .outline(Tv.focusOutline(this.tvFocus === 'S766-' + o.id, Radius.full))
+    .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => {
+      this.pickShape(o.id);
+    }); })
+    .accessibilityGroup(true)
+    .accessibilityText(this.t(o.zh, o.en))
+    .accessibilityLevel('yes')
+    .onClick(() => {
+      this.pickShape(o.id);
     })
   }
 

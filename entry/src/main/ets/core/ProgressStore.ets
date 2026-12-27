@@ -1690,6 +1690,7 @@ ProgressStore.ready = true;
       let keepPaperMode: string = '';
       let keepBgRotate: string = '';
       let keepBgMode: string = '';
+      let keepShapeStyle: string = '';
       try {
         keepLang = (pr.getSync('lang', '') as string) ?? '';
         keepAccent = (pr.getSync('accent', '') as string) ?? '';
@@ -1703,6 +1704,7 @@ ProgressStore.ready = true;
         keepPaperMode = (pr.getSync('paperMode', '') as string) ?? '';
         keepBgRotate = (pr.getSync('bgRotateOn', '') as string) ?? '';
         keepBgMode = (pr.getSync('bgMode', '') as string) ?? '';
+        keepShapeStyle = (pr.getSync('shapeStyle', '') as string) ?? '';
       } catch (e0) {
       }
       try {
@@ -1721,6 +1723,7 @@ ProgressStore.ready = true;
           if (keepPaperMode.length > 0) { pr.putSync('paperMode', keepPaperMode); }
           if (keepBgRotate.length > 0) { pr.putSync('bgRotateOn', keepBgRotate); }
           if (keepBgMode.length > 0) { pr.putSync('bgMode', keepBgMode); }
+          if (keepShapeStyle.length > 0) { pr.putSync('shapeStyle', keepShapeStyle); }
           pr.flushSync();
         } catch (e1) {
         }
@@ -1871,6 +1874,12 @@ ProgressStore.ready = true;
   static saveBgMode(v: string): void {
     const m: string = (v === 'time' || v === 'lang' || v === 'classic') ? v : 'time';
     ProgressStore.putString('bgMode', m);
+  }
+
+  /** ★ RC766：界面形状落盘（'classic' 经典圆角 / 'sharp' 硬朗直角 / 'pill' 胶囊圆润 / 'seal' 方印雅致；EntryAbility 首帧前读取） */
+  static saveShape(v: string): void {
+    const m: string = (v === 'classic' || v === 'sharp' || v === 'pill' || v === 'seal') ? v : 'classic';
+    ProgressStore.putString('shapeStyle', m);
   }
 
   /**

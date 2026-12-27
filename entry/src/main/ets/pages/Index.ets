@@ -39,6 +39,8 @@ import { LocalLLM } from '../core/LocalLLM';
 @Component
 struct Index {
   @StorageProp('skin') private skinRev: string = 'classic';
+  /** ★ RC766：界面形状观察源 —— ShapeStyle.set() 递增 shapeRev ⇒ Index 重绘并带子页重建 */
+  @StorageProp('shapeRev') private shapeRev: number = 0;
   @StorageProp('lang') langCode: string = 'zh';
   /** ★ 2026-10-13（P5）：主题色观察源 —— 设置页改色，本页立刻跟 */
   @StorageProp('accent') accentId: string = Palette.primary;
@@ -293,6 +295,8 @@ struct Index {
     // RC700：@StorageProp('skin') 原先只声明未读，设置页换肤后根页底栏仍停在旧皮肤直到切页/重启。
     // theme()贯穿底栏与页面底色；显式读取后与SettingsTab同步即时整页重绘。
     const observedSkin: string = this.skinRev;   // ← 响应式依赖声明，勿删
+    // ★ RC766：界面形状依赖声明 —— theme() 贯穿 build，读取 shapeRev 后切形状即时重绘（Radius.* 已由 ShapeStyle 改写）
+    const observedShape: number = this.shapeRev;
     return this.dark ? Theme.dark() : Theme.light();
   }
 

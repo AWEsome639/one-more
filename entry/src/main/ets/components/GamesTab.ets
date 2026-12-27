@@ -72,6 +72,8 @@ export struct GamesTab {
     return $r('app.media.ui_medal');
   }
   @StorageProp('skin') private skinRev: string = 'classic';
+  /** ★ RC766：界面形状观察源（Radius.* 由 ShapeStyle 改写，须重绘） */
+  @StorageProp('shapeRev') private shapeRev: number = 0;
   @StorageProp('themeDark') dark: boolean = false;
   @StorageProp('totalSolved') totalSolved: number = 0;
   @StorageProp('superStreak') streak: number = 0;
@@ -395,6 +397,8 @@ export struct GamesTab {
   private theme(): Theme {
     // RC700：主题缓存本身不区分skin，但读取同一@StorageProp('skin')让整页皮肤绑定即时更新。
     const observedSkin: string = this.skinRev;   // ← 响应式依赖声明，勿删
+    // ★ RC766：界面形状依赖声明 —— theme() 贯穿 build，读取 shapeRev 后切形状即时重绘（Radius.* 已由 ShapeStyle 改写）
+    const observedShape: number = this.shapeRev;
     if (this.themeCache === null || this.themeCacheDark !== this.dark) {
       this.themeCache = this.dark ? Theme.dark() : Theme.light();
       this.themeCacheDark = this.dark;

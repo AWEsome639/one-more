@@ -14,6 +14,7 @@
  */
 
 import { RotateBg } from '../core/RotateBg';
+import { ShapeStyle } from '../core/ShapeStyle';
 import { Diag } from '../core/Diag';
 import { Sound } from '../core/Sound';
 import { Bp, BpDev } from '../core/Bp';
@@ -113,6 +114,14 @@ export default class EntryAbility extends UIAbility {
     try {
       const fsm: string = ((want.parameters ?? {}) as Record<string, Object>)['fontSmoke'] as string;
       if (fsm === '1') { AppStorage.setOrCreate<string>('fontSmoke', '1'); }
+    } catch (err) { /* 忽略 */ }
+
+    // ★ RC766：界面形状强制（`--ps shape classic|sharp|pill|seal`，只用于真机验收；默认无影响）
+    try {
+      const shs: string = ((want.parameters ?? {}) as Record<string, Object>)['shape'] as string;
+      if (shs === 'classic' || shs === 'sharp' || shs === 'pill' || shs === 'seal') {
+        AppStorage.setOrCreate<string>('forcedShapeStyle', shs);
+      }
     } catch (err) { /* 忽略 */ }
 
     // ★ RC765：背景切换方式/强制小时（`--ps bgMode time|lang|classic`、`--ps bgTime 0..23`，只用于真机验收；默认无影响）
@@ -410,6 +419,9 @@ export default class EntryAbility extends UIAbility {
       // ★ RC765：背景切换方式（time 本地时段 / lang 语言文化 / classic 经典轮换），缺省 time
       const bgm: string = pr.getSync('bgMode', '') as string;
       AppStorage.setOrCreate<string>('bgMode', RotateBg.normalizeMode(bgm));
+      // ★ RC766：界面形状（classic/sharp/pill/seal）—— 必须在 UiModeMgr.apply 之前写入：apply 时即按形状改写 Radius.*
+      const shp: string = pr.getSync('shapeStyle', '') as string;
+      AppStorage.setOrCreate<string>('shapeStyle', ShapeStyle.normalize(shp));
       hilog.info(DOMAIN, 'testTag', 'bgRotateOn = %{public}s bgSlot = %{public}d seq = %{public}d', br, RotateBg.slotForLaunch(seq), seq);
       UiModeMgr.apply(mode);
       hilog.info(DOMAIN, 'testTag', 'uiMode = %{public}s', mode);

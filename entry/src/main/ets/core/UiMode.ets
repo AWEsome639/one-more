@@ -14,6 +14,7 @@
  * ⚠️ 注意：**改的是模块级静态值** ⇒ 只在"重建"时生效，
  *    所以**必须有 `@StorageProp('uiMode')` 这个观察源**（否则界面不动）。
  */
+import { ShapeStyle } from './ShapeStyle';
 import { FontSize, Space, Radius, Cell } from './Design';
 import { ViewTune } from './ViewTune';
 
@@ -113,6 +114,8 @@ export class UiModeMgr {
 
     Radius.xs = s.rxs; Radius.sm = s.rsm; Radius.md = s.rmd; Radius.lg = s.rlg;
     Radius.xl = s.rxl; Radius.xxl = s.rxxl;
+    // ★ RC766：在基础圆角之上按当前界面形状（经典/直角/胶囊/方印）改写 Radius.*
+    ShapeStyle.applyBase(s.rxs, s.rsm, s.rmd, s.rlg, s.rxl, s.rxxl);
 
     // ★★★ 2026-10-14：格子尺寸的缩放系数（游戏内 633 处固定高度靠它跟随模式）
     //   elder 字号 +30~42% ⇒ 格子 ×1.33；simple 字略小 ⇒ ×0.9

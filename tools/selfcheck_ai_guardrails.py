@@ -2158,10 +2158,41 @@ def main():
         rc765_extra_ok and rc765_assets_ok,
     ))
     checks.append(('RC765 local-time backgrounds (6 periods x 4 themes x light/dark = 48) + 32-language culture backgrounds x light/dark = 64: RotateBg periodForHour/timeRes/langRes; RotateBgLayer bgMode dispatch + forcedBgMode/Hour; SettingsTab bgModePicker chips + saveBgMode; EntryAbility preload/debug params; ProgressStore keepBgMode; 112 PNGs 1024x1536 SHA-locked; 5 EXTRA keys x 30 locales', rc765_ok))
+    # RC766: interface shape styles (classic / sharp / pill / seal) — ShapeStyle rewrites Radius.* tokens; SettingsTab picker + persisted shapeStyle; shapeRev observers.
+    rc766_shape = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'ShapeStyle.ets'), encoding='utf-8').read()
+    rc766_design = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'Design.ets'), encoding='utf-8').read()
+    rc766_um = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'UiMode.ets'), encoding='utf-8').read()
+    rc766_idx = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'Index.ets'), encoding='utf-8').read()
+    rc766_gt = rc764_gt
+    rc766_stt = rc764_stt
+    rc766_st = rc764_st
+    rc766_ea = rc764_ea
+    rc766_ps = rc764_ps
+    rc766_i18n_lines = rc764_i18n_lines
+    rc766_keys = ['界面形状', '换个方圆气质，整套界面一起变', '经典圆角', '硬朗直角', '胶囊圆润', '方印雅致']
+    rc766_langs = rc764_langs
+    rc766_extra_ok = True
+    for rc766_k in rc766_keys:
+        rc766_line = next((ln for ln in rc766_i18n_lines if ln.startswith('  "' + rc766_k + '": {')), '')
+        rc766_extra_ok = rc766_extra_ok and bool(rc766_line) and all(('"' + rc766_l + '":') in rc766_line for rc766_l in rc766_langs)
+    rc766_ok = all((
+        "import { Radius } from './Design';" in rc766_shape and "static readonly IDS: string[] = ['classic', 'sharp', 'pill', 'seal'];" in rc766_shape and 'static normalize(id: string): string {' in rc766_shape and 'static current(): string {' in rc766_shape and 'static radiusOf(id: string, base: number, isFull: boolean = false): number {' in rc766_shape,
+        "if (m === 'sharp') { return 0; }" in rc766_shape and "if (m === 'pill') {" in rc766_shape and "return Math.min(Math.round(base * 1.8), 44);" in rc766_shape and "if (m === 'seal') {" in rc766_shape and "if (isFull || base >= 500) { return 6; }" in rc766_shape and 'static previewRadius(id: string): number {' in rc766_shape and 'return ShapeStyle.radiusOf(id, 8, false);' in rc766_shape,
+        'static applyBase(xs: number, sm: number, md: number, lg: number, xl: number, xxl: number): void {' in rc766_shape and 'static rewrite(): void {' in rc766_shape and 'Radius.full = ShapeStyle.radiusOf(m, 999, true);' in rc766_shape and 'static set(id: string): void {' in rc766_shape and "AppStorage.setOrCreate<number>('shapeRev', ShapeStyle.rev() + 1);" in rc766_shape,
+        "import { ShapeStyle } from './ShapeStyle';" in rc766_um and 'ShapeStyle.applyBase(s.rxs, s.rsm, s.rmd, s.rlg, s.rxl, s.rxxl);' in rc766_um and "Radius.xs = s.rxs; Radius.sm = s.rsm; Radius.md = s.rmd; Radius.lg = s.rlg;" in rc766_um,
+        'static xs: number = 8;' in rc766_design and 'static sm: number = 12;' in rc766_design and 'static md: number = 16;' in rc766_design and 'static lg: number = 24;' in rc766_design and 'static xl: number = 32;' in rc766_design and 'static xxl: number = 40;' in rc766_design and 'static full: number = 999;' in rc766_design,
+        "@StorageProp('shapeRev') private shapeRev: number = 0;" in rc766_idx and "@StorageProp('shapeRev') private shapeRev: number = 0;" in rc766_gt and "@StorageProp('shapeRev') private shapeRev: number = 0;" in rc766_stt and "@StorageProp('shapeRev') private shapeRev: number = 0;" in rc766_st,
+        "@StorageProp('shapeStyle') private shapeStyle: string = 'classic';" in rc766_st and 'interface ShapeCfg {' in rc766_st and 'const SHAPE_MODE_OPTS: ShapeCfg[] = [' in rc766_st and "zh: '经典圆角', en: 'Classic rounded'" in rc766_st and "zh: '硬朗直角', en: 'Sharp square'" in rc766_st and "zh: '胶囊圆润', en: 'Pill & round'" in rc766_st and "zh: '方印雅致', en: 'Seal square'" in rc766_st,
+        'shapePicker() {' in rc766_st and 'shapeChip(o: ShapeCfg) {' in rc766_st and 'private pickShape(id: string): void {' in rc766_st and 'ShapeStyle.set(id);' in rc766_st and 'ProgressStore.saveShape(id);' in rc766_st and 'this.shapePicker()' in rc766_st and "this.t('界面形状', 'Interface shape')" in rc766_st and "this.t('换个方圆气质，整套界面一起变', 'Change the corner style — the whole interface follows')" in rc766_st and 'ShapeStyle.previewRadius(o.id)' in rc766_st,
+        "import { ShapeStyle } from '../core/ShapeStyle';" in rc766_ea and "const shp: string = pr.getSync('shapeStyle', '') as string;" in rc766_ea and "AppStorage.setOrCreate<string>('shapeStyle', ShapeStyle.normalize(shp));" in rc766_ea and "AppStorage.setOrCreate<string>('forcedShapeStyle', shs);" in rc766_ea,
+        'static saveShape(v: string): void {' in rc766_ps and "keepShapeStyle = (pr.getSync('shapeStyle', '') as string) ?? '';" in rc766_ps and "if (keepShapeStyle.length > 0) { pr.putSync('shapeStyle', keepShapeStyle); }" in rc766_ps,
+        rc766_extra_ok,
+    ))
+    checks.append(('RC766 interface shape styles (classic/sharp/pill/seal): ShapeStyle Radius token rewrite via UiMode.apply + set/rev; shapeRev observers on Index/GamesTab/StatsTab/SettingsTab; SettingsTab shapePicker preview chips + pickShape + saveShape; EntryAbility preload + --ps shape debug; ProgressStore keepShapeStyle; 6 EXTRA keys x 30 locales', rc766_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC765_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC766_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
