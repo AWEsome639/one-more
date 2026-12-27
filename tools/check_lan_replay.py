@@ -53,7 +53,7 @@ check("Button(TG('复盘'))" in gomoku, 'Gomoku 缺复盘按钮')
 check('LanMatch.replayText()' in gomoku, 'Gomoku 未调用 replayText()')
 
 i18n = read('core/GameI18n.ets')
-langs = ['zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl']
+langs = ['zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv']
 for key in ('复盘', '还没有落子'):
     m = re.search(r'^\s*"%s":\s*\{([^}]*)\}' % re.escape(key), i18n, re.M)
     if not m:
@@ -61,7 +61,7 @@ for key in ('复盘', '还没有落子'):
         continue
     body = m.group(1)
     have = [lg for lg in langs if ('"%s"' % lg) in body]
-    check(len(have) >= 12, '「%s」语言数 %d < 12（%s）' % (key, len(have), ','.join(have)))
+    check(len(have) >= 14, '「%s」语言数 %d < 14（%s）' % (key, len(have), ','.join(have)))
 
 print('LANREPLAY ' + ('PASS' if not fails else 'FAIL'))
 for f in fails:

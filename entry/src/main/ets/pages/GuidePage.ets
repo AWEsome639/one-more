@@ -431,6 +431,10 @@ struct GuidePage {
       arr = h.nl;
     } else if (lang === 'pl') {
       arr = h.pl;
+    } else if (lang === 'uk') {
+      arr = h.uk;
+    } else if (lang === 'sv') {
+      arr = h.sv;
     }
     if (arr === undefined || arr.length !== h.zh.length) {
       return null;

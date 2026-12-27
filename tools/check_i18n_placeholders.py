@@ -92,7 +92,7 @@ def check(rows):
         kph = placeholders(k)
         if kph:
             ph_keys += 1
-        if len(row) < 17:
+        if len(row) < 19:
             thin.append((k[:36], len(row)))
         for lang, val in row.items():
             langs.add(lang)

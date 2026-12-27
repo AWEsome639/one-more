@@ -46,6 +46,8 @@ export interface HowTo {
   hi?: string[];
   nl?: string[];
   pl?: string[];
+  uk?: string[];
+  sv?: string[];
 }
 
 /**
@@ -115,7 +117,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط على جوهرة واحدة، ثم على جوهرة مجاورة لها، فتتبادل الاثنتان موضعيهما',
       'بعد التبديل، إذا اصطفّت ٣ جواهر أو أكثر من اللون نفسه في خط واحد اختفت؛ كل جوهرة +١٠، وكل سلسلة ترفع المضاعف',
       'احصل على ٦٠٠ نقطة في غضون ٢٠ حركة (العادي) لتجتاز الجولة'
-    ]},
+    ],
+    uk: [
+      'Натисніть на самоцвіт, а потім на сусідній — вони поміняються місцями',
+      'Після обміну 3 або більше самоцвітів одного кольору в лінію зникають; кожен зниклий самоцвіт дає +10, а що довший ланцюжок за один раз, то вищий множник',
+      'Набрати 600 очок за 20 ходів (Звичайна складність) — і рівень пройдено'
+    ],
+    sv: [
+      'Tryck på en ädelsten och sedan på en intilliggande — de två byter plats',
+      'När du byter bildar 3 eller fler ädelstenar av samma färg en linje och försvinner; varje försvunnen ädelsten ger +10, och ju längre kedja i ett drag, desto högre multiplikator',
+      'Nå 600 poäng inom 20 drag (Normal) för att klara nivån'
+    ]
+  },
   'g2048': {
     zh: [
       '四向滑动整个棋盘，所有数字块一起往那个方向挤',
@@ -179,7 +192,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اسحب اللوح كله في أحد الاتجاهات الأربعة، فتنزلق كل المربعات الرقمية في ذلك الاتجاه دفعةً واحدة',
       'عندما يصطدم مربعان بالرقم نفسه يندمجان في مربع واحد ويتضاعف الرقم',
       'بعد كل حركة صالحة ينمو ٢ أو ٤ في أحد الفراغات عشوائيًا'
-    ]},
+    ],
+    uk: [
+      'Проведіть по дошці в будь-який бік — усі плитки з числами зсуваються в тому напрямку',
+      'Дві плитки з однаковим числом, зіткнувшись, зливаються в одну, а число подвоюється',
+      'Після кожного результативного ходу в порожній клітинці випадково з’являється 2 або 4'
+    ],
+    sv: [
+      'Svep åt upp, ner, vänster eller höger — alla sifferplattor glider åt det hållet samtidigt',
+      'Två plattor med samma tal som krockar slås ihop till en och talet fördubblas',
+      'Efter varje giltigt drag dyker en ny 2 eller 4 upp i en slumpmässig tom ruta'
+    ]
+  },
   'breakout': {
     zh: [
       '手指按住屏幕横向拖动，挡板跟着手指走',
@@ -242,7 +266,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط على الشاشة واسحبها أفقيًا، فيتبع المضربُ إصبعك',
       'موضع ارتطام الكرة بالمضرب هو ما يحدّد زاوية ارتدادها',
       'امسح ٤٠ طوبة (٥ صفوف × ٨ أعمدة) لتفوز؛ وإذا سقطت الكرة إلى الأسفل خسرت'
-    ]},
+    ],
+    uk: [
+      'Тримайте палець на екрані й ведіть горизонтально — платформа рухається за пальцем',
+      'Місце, куди м’яч ударяється об платформу, визначає кут його відскоку',
+      'Розбийте всі 40 цеглин (5 рядів × 8 стовпців), щоб перемогти; якщо м’яч упаде вниз — поразка'
+    ],
+    sv: [
+      'Håll fingret på skärmen och dra i sidled — paddeln följer fingret',
+      'Var på paddeln bollen träffar avgör vilken vinkel den studsar tillbaka i',
+      'Rensa alla 40 tegelstenar (5 rader × 8) för att vinna; faller bollen förbi dig förlorar du'
+    ]
+  },
   'bubble_shooter': {
     zh: [
       '点泡泡墙的任意一列，底部那颗待发射的泡泡就沿该列升上去',
@@ -305,7 +340,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط على أي عمود في جدار الفقاعات، فتنطلق الفقاعة المحمَّلة إلى أعلى ذلك العمود',
       'تتوقف مباشرة تحت أدنى فقاعة هناك؛ وإذا تجاورت ٣ فقاعات أو أكثر من اللون نفسه انفجرت معًا',
       'كل فقاعة منفجرة ١٠ نقاط، والمجموعة الواحدة +٥٠ إضافية؛ وإذا نفدت الطلقات قبل تفريغ الجدار خسرت'
-    ]},
+    ],
+    uk: [
+      'Натисніть на будь-який стовпець стіни бульбашок — і нижня бульбашка, готова до пострілу, злетить угору цим стовпцем',
+      'Вона зупиняється під найнижчою бульбашкою в тому стовпці; якщо навколо місця приземлення з’єднаються 3 або більше бульбашок одного кольору, вони лопаються разом',
+      'Кожна бульбашка дає 10 очок, а за лопаний гурт — ще +50; якщо постріли закінчилися, а стіна не очищена, це поразка'
+    ],
+    sv: [
+      'Tryck på valfri kolumn i bubbelväggen — bubblan som väntar där nere flyger upp längs den kolumnen',
+      'Den stannar precis under den lägsta bubblan där; 3 eller fler angränsande bubblor av samma färg kring landningsstället spricker tillsammans',
+      'Varje bubbla ger 10 poäng, plus 50 för en hel grupp; tar skotten slut innan väggen är rensad förlorar du'
+    ]
+  },
   'compound_connect': {
     zh: [
       '从上往下左角出发，点相邻格把线接长（只能上下左右接在当前末端）',
@@ -368,7 +414,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ابدأ من الزاوية اليسرى في الأعلى، واضغط على الخلايا المجاورة لتُطيل الخط (لا تصل إلا أعلى أو أسفل أو يسار أو يمين الطرف الحالي)',
       'لتصل إلى النهاية عليك استيفاء شرطين معًا: مجموع الأرقام على المسار = القيمة المستهدفة، وعدد الخطوات ≤ الحد الأقصى',
       'اضغط الخلية الطرفية مرة أخرى لتراجع خطوة واحدة؛ ولك في الجولة ٥ محاولات فاشلة كحد أقصى'
-    ]},
+    ],
+    uk: [
+      'Почніть із верхнього лівого кута й натискайте сусідні клітинки, щоб подовжувати лінію (приєднувати можна лише вгору, вниз, ліворуч або праворуч від її кінця)',
+      'Щоб дійти до фінішу, потрібно виконати обидві умови одночасно: сума чисел на шляху = цільовому значенню, а кількість ходів ≤ ліміту',
+      'Натисніть на останню клітинку, щоб відступити на один крок; за раунд можна помилитися щонайбільше 5 разів'
+    ],
+    sv: [
+      'Börja i övre vänstra hörnet och tryck på grannrutor för att förlänga linjen (du får bara gå upp, ner, vänster eller höger från linjens ände)',
+      'För att nå målet måste båda villkoren uppfyllas samtidigt: summan av talen längs vägen = målvärdet, och antalet steg ≤ gränsen',
+      'Tryck på sista rutan igen för att ångra ett steg; du får högst 5 misslyckade försök per runda'
+    ]
+  },
   'connect_four': {
     zh: [
       '点任意一列，你的 🔴 就落到该列最底下的空位',
@@ -431,7 +488,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط على أي عمود، فيسقط 🔴 الخاص بك إلى أدنى خانة فارغة فيه',
       'ثم يرد الحاسوب فورًا بـ 🟡؛ وتتبادلان الأدوار',
       'من يصنع أولًا صفًا من أربع (أفقيًا أو عموديًا أو قطريًا) يفوز؛ وإذا امتلأ اللوح دون أربع فالتعادل خسارة لك'
-    ]},
+    ],
+    uk: [
+      'Натисніть на будь-який стовпець — і ваш 🔴 упаде в найнижчу вільну клітинку цього стовпця',
+      'Потім комп’ютер одразу відповідає 🟡; ходи по черзі',
+      'Перемагає той, хто першим складе чотири в ряд (по горизонталі, вертикалі або діагоналі); якщо дошка заповнилася, а четвірки немає, це нічия, яка зараховується як ваша поразка'
+    ],
+    sv: [
+      'Tryck på valfri kolumn så faller din 🔴 ner i den lägsta lediga rutan där',
+      'Sedan svarar datorn direkt med en 🟡; ni turas om',
+      'Den som först får fyra i rad — vågrätt, lodrätt eller diagonalt — vinner; fylls brädet utan fyra i rad blir det oavgjort och räknas som förlust för dig'
+    ]
+  },
   'continuous_recognition': {
     zh: [
       '屏幕上一个接一个出现图形，你要判断「它刚才出现过没有」',
@@ -494,7 +562,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر الأشكال واحدًا بعد الآخر على الشاشة، وعليك أن تحكم: هل ظهر هذا الشكل قبل قليل؟',
       'يتغير عدد الأسئلة وحد الاجتياز مع الصعوبة؛ وتجتاز إذا بلغت نسبة الإجابات الصحيحة المطلوبة',
       'إذا بلغ مجموع أخطائك ٦ أسئلة خسرت'
-    ]},
+    ],
+    uk: [
+      'На екрані один за одним з’являються фігури — вам треба визначити, чи бачили ви цю фігуру раніше',
+      'Кількість завдань і прохідний поріг залежать від складності; рівень пройдено, коли досягнуто потрібного відсотка правильних відповідей',
+      'Якщо загалом помилитися в 6 завданнях — зараховується поразка'
+    ],
+    sv: [
+      'Figurer dyker upp en efter en på skärmen — avgör om du har sett just den här tidigare',
+      'Antalet frågor och gränsen för att klara nivån varierar med svårighetsgraden; du klarar den när du når kravet på andel rätt svar',
+      '6 felaktiga svar totalt och du förlorar'
+    ]
+  },
   'doodle_jump': {
     zh: [
       '踩到平台就会自动弹起来，不用点跳',
@@ -557,7 +636,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'بمجرد أن تلمس منصة تقفز تلقائيًا، فلا حاجة إلى زر قفز',
       'استخدم ◀ ▶ على الشاشة للانتقال يمينًا ويسارًا والوصول إلى المنصة التالية',
       'إذا وصلت إلى الارتفاع المعلَّم بـ GOAL اجتزت؛ وإذا سقطت من أسفل الشاشة انتهت الجولة'
-    ]},
+    ],
+    uk: [
+      'Щойно торкнетеся платформи, вас автоматично підкине вгору — кнопки стрибка немає',
+      'Використовуйте кнопки ◀ ▶ на екрані, щоб рухатися ліворуч і праворуч і шукати наступну платформу',
+      'Досягніть висоти з позначкою GOAL — і рівень пройдено; якщо впадете за нижній край екрана, гра закінчиться'
+    ],
+    sv: [
+      'Landar du på en plattform studsar du upp automatiskt — det finns ingen hoppknapp',
+      'Använd ◀ ▶ på skärmen för att glida vänster och höger och sikta mot nästa plattform',
+      'Nå höjden märkt GOAL för att klara nivån; faller du utanför skärmens nederkant är det över'
+    ]
+  },
   'block_escape': {
     zh: [
       '先点一个方块选中它，再用 ← ↑ ↓ → 沿它自己的方向推一格（车只能顺着车身走）',
@@ -620,7 +710,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط على مكعب لتحديده، ثم اضغط ← ↑ ↓ → لدفعه خطوة واحدة في اتجاهه (السيارة لا تتحرك إلا بطولها)',
       'هدفك أن تُخرج 🚗 من المخرج في أقصى اليمين',
       'إذا كثرت الحركات يمكنك الإعادة من البداية، و«الاستسلام» يُنهي الجولة أيضًا'
-    ]},
+    ],
+    uk: [
+      'Спочатку натисніть на блок, щоб вибрати його, а потім натискайте ← ↑ ↓ →, щоб посунути його на одну клітинку вздовж його осі (автомобіль рухається лише вздовж свого кузова)',
+      'Мета — вивести 🚗 до виходу на правому краю',
+      'Якщо ходів забагато, можна просто почати заново; «Здатися» також завершує раунд'
+    ],
+    sv: [
+      'Tryck på en bricka för att välja den och tryck sedan ← ↑ ↓ → för att skjuta den ett steg längs sin egen axel (en bil rör sig bara på längden)',
+      'Målet är att få ut 🚗 genom utgången vid högra kanten',
+      'Har du gjort för många drag kan du börja om direkt; ”Ge upp” avslutar också rundan'
+    ]
+  },
   'continuous_paired_associate': {
     zh: [
       '先看本档配对（普通 4 组；左侧和右侧各自对应），记牢后点「记住了」开始答题',
@@ -683,7 +784,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'انظر أولًا إلى أزواج هذه الجولة (٤ أزواج في العادي؛ لكل عنصر يسار ما يقابله في اليمين)، احفظها ثم اضغط «حفظتها» لبدء الأسئلة',
       'ثم تأتي أسئلة الجولة متتابعة (٨ أسئلة في العادي): يُعرض عليك العنصر الأيسر وعليك اختيار قرينه من بين ٤ عناصر في اليمين',
       'ثلاث إجابات خاطئة في أثناء الجولة تعني الفشل؛ وإذا أكملت أسئلة الجولة (٨ في العادي) اجتزت'
-    ]},
+    ],
+    uk: [
+      'Спершу подивіться пари цього рівня (на Звичайному — 4 пари; кожен елемент ліворуч має свою пару праворуч), запам’ятайте їх і натисніть «Запам’ятав», щоб почати',
+      'Потім ідуть завдання цього рівня (на Звичайному — 8 завдань): вам показують елемент ліворуч, а ви маєте вибрати його пару з 4 елементів праворуч',
+      'Якщо помилитися 3 рази — поразка; дайте відповіді на всі завдання рівня (на Звичайному — 8) — і рівень пройдено'
+    ],
+    sv: [
+      'Först visas rundans par (4 på Normal; varje sak till vänster hör ihop med en till höger) — memorera dem och tryck på ”Jag har memorerat” för att börja',
+      'Sedan kommer rundans frågor i följd (8 på Normal): du får se posten till vänster och ska välja dess partner bland 4 poster till höger',
+      '3 fel under vägens gång betyder att du misslyckas; besvarar du hela rundans frågor (8 på Normal) är nivån klarad'
+    ]
+  },
   'double_trouble': {
     zh: [
       '一屏同时出两个任务：左边算算术，右边认颜色',
@@ -746,7 +858,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر مهمتان في وقت واحد على الشاشة: حساب على اليسار، وتسمية لون على اليمين',
       'يعرض سؤال اللون كلمة يخالف معناها حبرها (مثل «أحمر» مكتوبة بحبر أخضر)، فعليك الضغط على لون الحبر لا على الكلمة',
       'لا بد من صحة الاثنين لتجاوز الجولة؛ وثلاث أخطاء تستنفد أرواحك، وإذا صمدت ٨ جولات اجتزت'
-    ]},
+    ],
+    uk: [
+      'На одному екрані одночасно два завдання: ліворуч — арифметика, праворуч — визначення кольору',
+      'У завданні на колір показано слово, значення якого не збігається з кольором (наприклад, слово «червоний» написане зеленим) — натискати треба колір чорнила, а не слово',
+      'Раунд зараховано, лише якщо обидві відповіді правильні; 3 помилки вичерпують життя, а якщо витримаєте 8 раундів — рівень пройдено'
+    ],
+    sv: [
+      'Två uppgifter samtidigt på skärmen: räkna till vänster, namnge färger till höger',
+      'Färguppgiften visar ett ord vars betydelse krockar med färgen (till exempel ”röd” skrivet i grönt) — tryck på bläckets färg, inte på ordet',
+      'Båda svaren måste vara rätt för att rundan ska räknas; 3 misstag tar slut på alla liv, och klarar du 8 rundor är nivån avklarad'
+    ]
+  },
   'dual_mirror': {
     zh: [
       '两块 4×4 灯板，点一下会让两块同时翻转，而且左右是镜像位置',
@@ -809,7 +932,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'لوحان للإضاءة ٤×٤، والضغطة الواحدة تقلب خلية في اللوحين في موضعين متقابلين بالمرآة',
       'إذا ضغطت خلية في اللوح الأيسر انقلبت مع مقابلها في اللوح الأيمن، والعكس بالعكس',
       'هدفك إطفاء كل الأضواء في اللوحين؛ وإذا نفدت حركاتك قبل ذلك خسرت'
-    ]},
+    ],
+    uk: [
+      'Дві світлові панелі 4×4: одне натискання перемикає клітинки на обох панелях у дзеркальних позиціях',
+      'Натисніть на клітинку (рядок, стовпець) лівої панелі — і перемкнеться вона сама та дзеркальна клітинка правої; із правою панеллю так само',
+      'Мета — погасити всі вогники на обох панелях; якщо ходи закінчилися, а вогники ще горять, це поразка'
+    ],
+    sv: [
+      'Två ljusbräden på 4×4; ett tryck växlar en ruta på båda brädena, på spegelvända positioner',
+      'Trycker du på en ruta (rad, kolumn) på vänstra brädet växlar den rutan och dess spegelruta på högra brädet; samma sak gäller åt andra hållet',
+      'Målet är att släcka alla ljus på båda brädena; tar dragen slut innan dess förlorar du'
+    ]
+  },
   'flappy': {
     zh: [
       '每点一下给一个向上的冲力，不点就一直往下掉',
@@ -872,7 +1006,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'كل ضغطة تمنحك دفعة إلى الأعلى، وبلا ضغط تسقط باستمرار',
       'اطِر بين الأنابيب، وأي لمس لأنبوب أو للأرض يُنهي الجولة',
       'إذا عبرت العدد المطلوب من الأنابيب اجتزت'
-    ]},
+    ],
+    uk: [
+      'Кожне натискання дає імпульс угору, а без натискань персонаж постійно падає',
+      'Пролітайте крізь труби; торкнутися труби або землі — і забіг завершено',
+      'Пролетіти потрібну кількість труб — і рівень пройдено'
+    ],
+    sv: [
+      'Varje tryck ger en skjuts uppåt — slutar du trycka faller du',
+      'Flyg genom rören; rör du vid ett rör eller marken är rundan över',
+      'Ta dig förbi det antal rör som krävs för att klara nivån'
+    ]
+  },
   'freecell': {
     zh: [
       '两门花色各 A~8 共 16 张牌，右上角的「家」按 A→8 的顺序收牌',
@@ -935,7 +1080,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'لونان من الورق، A~٨، أي ١٦ ورقةً إجمالًا، وخانات «البيت» في أعلى اليمين تجمعها بترتيب A→٨',
       'داخل العمود لا توضع الورقة إلا على ورقة أعلى منها بدرجة واحدة بالضبط (الأسود والأحمر يتناوبان طبيعيًا)، ولكل خانة من الخانات الحرة الأربع ورقة واحدة',
       'أعِد اللونين كاملين إلى مكانهما لتجتاز؛ وإذا لم يبقَ أي نقل ممكن خسرت'
-    ]},
+    ],
+    uk: [
+      'Дві масті від A до 8 — загалом 16 карт; «дім» у верхньому правому куті збирає їх у порядку A→8',
+      'У стовпці карту можна класти лише на карту рівно на один ранг вищу (чорні й червоні природно чергуються); 4 вільні клітинки вміщують по 1 карті кожна',
+      'Коли обидві масті повністю на своїх місцях — рівень пройдено; якщо більше немає жодного ходу, ви програли'
+    ],
+    sv: [
+      'Två färger från A till 8, 16 kort totalt; ”hem”-platserna uppe till höger tar emot dem i ordningen A→8',
+      'I en kolumn får ett kort bara ligga på ett kort som är exakt en valör högre (svart och rött växlar naturligt); de 4 fria cellerna rymmer 1 kort var',
+      'Får du hem båda färgerna är nivån klarad; går det inte att flytta något mer förlorar du'
+    ]
+  },
   'reflex_tap': {
     zh: [
       '屏幕上一个圆点亮起来时，立刻去点它',
@@ -998,7 +1154,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'بمجرد أن تضيء نقطة على الشاشة اضغط عليها فورًا',
       'تتغير عدد المرات مع الصعوبة (٦ / ٨ / ١٠)، ويُحسب متوسط زمن ردّك وأسرع مرة لك',
       'تجتاز إذا كان متوسط ردّك أقل من ٥٥٠ مللي ثانية ولم تخطئ الهدف أكثر من مرتين'
-    ]},
+    ],
+    uk: [
+      'Щойно на екрані засвітиться кружечок — одразу натисніть на нього',
+      'Кількість спроб залежить від складності (6 / 8 / 10), а гра рахує ваш середній час реакції та найшвидшу спробу',
+      'Середній час реакції менше ніж 550 мс і не більше ніж 2 промахи — рівень пройдено'
+    ],
+    sv: [
+      'Så fort en prick tänds på skärmen ska du trycka på den direkt',
+      'Antalet omgångar beror på svårighetsgraden (6 / 8 / 10) och både din medelreaktion och din snabbaste tid mäts',
+      'Klara nivån med en medelreaktion under 550 ms och högst 2 bomtryck'
+    ]
+  },
   'choice_reaction_time': {
     zh: [
       '数字一亮就立刻判断它是奇数还是偶数，按「奇」或「偶」',
@@ -1061,7 +1228,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'بمجرد أن يظهر الرقم احكم فورًا: أزوجي هو أم فردي؟ ثم اضغط «فردي» أو «زوجي»',
       'يتغير عدد الأسئلة مع الصعوبة، ويُحسب متوسط زمن ردّك',
       'تجتاز إذا كان المتوسط أقل من ٩٠٠ مللي ثانية وأخطأت مرة واحدة على الأكثر'
-    ]},
+    ],
+    uk: [
+      'Щойно з’явиться число — одразу визначте, парне воно чи непарне, і натисніть «Непарне» або «Парне»',
+      'Кількість завдань залежить від складності; гра рахує ваш середній час реакції',
+      'Середній час менше ніж 900 мс і не більше ніж 1 помилка — рівень пройдено'
+    ],
+    sv: [
+      'När ett tal dyker upp ska du direkt avgöra om det är udda eller jämnt och trycka på Udda eller Jämnt',
+      'Antalet frågor varierar med svårighetsgraden; din medelreaktion mäts',
+      'Klara nivån med en medeltid under 900 ms och högst 1 fel svar'
+    ]
+  },
   'odd_even_flash': {
     zh: [
       '数字在屏幕上一闪就消失，你要判断它刚才是奇数还是偶数',
@@ -1124,7 +1302,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر الرقم على الشاشة ومضةً ثم يختفي، فعليك الحكم: أكان زوجيًا أم فرديًا؟',
       'تقصر مدة الومضة شيئًا فشيئًا، فيصعب تمييزها في الجولات المتأخرة',
       'في العادي: ١٨ سؤالًا إجمالًا، وتجتاز بـ ١٣ إجابة صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Число блимає на екрані й зникає — вам треба визначити, непарним воно було чи парним',
+      'Час показу стає дедалі коротшим, тож що далі, то важче розгледіти число',
+      'Звичайний рівень: загалом 18 завдань, для проходження треба щонайменше 13 правильних відповідей; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En siffra blinkar till och försvinner — avgör om den var udda eller jämn',
+      'Visningstiden blir kortare och kortare, så längre fram blir det svårare att uppfatta',
+      'Normal: 18 frågor totalt — minst 13 rätt krävs för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'go_no_go': {
     zh: [
       '绿灯出现就快点，红灯出现要忍住不点',
@@ -1186,7 +1375,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط عند ظهور الضوء الأخضر، واكبح يدك ولا تضغط عند ظهور الأحمر',
       'الضغط على الأحمر خطأ يُحسب عليك وينقص من درجتك',
       'في العادي: تجتاز بـ ١٧ إجابة صحيحة أو أكثر من ٢٠ محاولة، وبخطأ واحد على الأكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Засвітилося зелене — натискайте швидше; засвітилося червоне — стримайтеся й не натискайте',
+      'Натискання на червоне — це помилкове спрацювання, за яке знімаються очки',
+      'Звичайний рівень: щонайменше 17 правильних із 20 спроб і не більше ніж 1 помилкове натискання — рівень пройдено; кількість спроб і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Lyser det grönt ska du trycka snabbt; lyser det rött ska du hålla igen och inte trycka',
+      'Att trycka på rött räknas som falsklarm och drar av poäng',
+      'Normal: minst 17 rätt av 20 försök och högst 1 falsklarm för att klara nivån; antalet försök och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'stop_signal': {
     zh: [
       '大多数回合是「冲」—— 看到就立刻点',
@@ -1248,7 +1448,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'معظم الجولات «انطلق» — اضغط بمجرد أن تراها',
       'تظهر أحيانًا إشارة توقف حمراء، والضغط حينها خطأ',
       'يتغير عدد الجولات وحد الاجتياز مع الصعوبة (٨/١٢/١٦ جولة، نحو ٧٠٪)، وتجتاز إذا كان متوسط ردّك في «انطلق» أقل من ٨٠٠ مللي ثانية'
-    ]},
+    ],
+    uk: [
+      'Більшість раундів — «рушай»: побачили сигнал і одразу натиснули',
+      'Іноді засвічується червоний сигнал зупинки — натискання в цей момент вважається помилкою',
+      'Кількість раундів і прохідний поріг залежать від складності (8/12/16 раундів, близько 70%), а середній час реакції на «рушай» має бути меншим за 800 мс'
+    ],
+    sv: [
+      'De flesta rundor säger ”kör” — tryck så fort du ser signalen',
+      'Då och då tänds en röd stoppsignal; trycker du då räknas det som fel',
+      'Antalet rundor och gränsen varierar med svårighetsgraden (8/12/16 rundor, cirka 70 %), och medelreaktionen på ”kör” ska vara under 800 ms för att klara nivån'
+    ]
+  },
   'vigilance_task': {
     zh: [
       '符号一个接一个闪现，只有看到 ◆ 才点按钮',
@@ -1310,7 +1521,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر الرموز ومضةً واحدة بعد الأخرى، ولا تضغط الزر إلا عند رؤية ◆',
       'عند أي رمز آخر عليك أن تكبح — والضغط حينها إنذار كاذب',
       'تجتاز بإصابات صحيحة كافية وإنذارات كاذبة قليلة (يتغير عدد المنبهات وحد الاجتياز مع الصعوبة)'
-    ]},
+    ],
+    uk: [
+      'Символи блимають один за одним — натискайте кнопку, лише коли побачите ◆',
+      'Побачивши інший символ, треба стриматися — натискання вважається хибною тривогою',
+      'Достатньо влучань і мало хибних тривог — рівень пройдено (кількість стимулів і прохідний поріг залежать від складності)'
+    ],
+    sv: [
+      'Symboler blinkar förbi en efter en — tryck bara på knappen när du ser ◆',
+      'För alla andra symboler måste du hålla igen — trycker du är det ett falsklarm',
+      'Klara nivån med tillräckligt många träffar och få falsklarm (antalet stimuli och gränsen varierar med svårighetsgraden)'
+    ]
+  },
   'stroop_test': {
     zh: [
       '屏幕上是一个颜色词，却用另一种颜色印出来（比如“红”字印成绿色）',
@@ -1372,7 +1594,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر كلمة لون مطبوعة بلون آخر (مثل «أحمر» بحبر أخضر)',
       'المطلوب لون حبرها، لا ما تقوله الكلمة',
       'في العادي: تجتاز بـ ١٠ إجابات صحيحة أو أكثر من ١٢؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являється назва кольору, надрукована іншим кольором (наприклад, слово «червоний» зеленим)',
+      'Відповідати треба колір чорнила, а не те, що написано в слові',
+      'Звичайний рівень: щонайменше 10 правильних із 12 — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'På skärmen visas ett färgord tryckt i en annan färg (till exempel ”röd” i grönt)',
+      'Svara med bläckets färg, inte med vad det står',
+      'Normal: minst 10 rätt av 12 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'reverse_stroop': {
     zh: [
       '同样是「字义与墨色不符」的字，但这一次反过来',
@@ -1434,7 +1667,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الكلمة نفسها حيث يخالف المعنى الحبر، لكن هذه المرة بالعكس',
       'المطلوب ما تقوله الكلمة، لا لون حبرها',
       'في العادي: تجتاز بـ ١٠ إجابات صحيحة أو أكثر من ١٢ ومتوسط أقل من ١٨٠٠ مللي ثانية؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Ті самі слова, де значення розходиться з кольором, але цього разу навпаки',
+      'Відповідати треба те, що написано в слові, а не колір чорнила',
+      'Звичайний рівень: щонайменше 10 правильних із 12 і середній час реакції менше ніж 1800 мс — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Samma slags ord där betydelse och färg inte stämmer, men den här gången tvärtom',
+      'Svara med vad ordet säger, inte med bläckets färg',
+      'Normal: minst 10 rätt av 12 och en medelreaktion under 1800 ms för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'stroop_number_size': {
     zh: [
       '一个数字出现，但它的字号大小故意捣乱（小的印得大、大的印得小）',
@@ -1496,7 +1740,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر رقم، لكن حجم خطه متعمَّد الإرباك (القيم الصغيرة بخط ضخم والكبيرة بخط ضئيل)',
       'انظر إلى الرقم وحده — هل هو أكبر من ٥ أم أصغر؟',
       'في العادي: تجتاز بـ ١٠ إجابات صحيحة أو أكثر من ١٢؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'З’являється число, але розмір шрифту навмисно збиває з пантелику (малі числа надруковані великими, а великі — малими)',
+      'Дивіться лише на саме число — воно більше за 5 чи менше',
+      'Звичайний рівень: щонайменше 10 правильних із 12 — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En siffra visas, men teckenstorleken är avsiktligt vilseledande (små tal skrivs stora, stora tal små)',
+      'Strunt i storleken — bedöm bara värdet: är det större eller mindre än 5?',
+      'Normal: minst 10 rätt av 12 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'color_word_match_up': {
     zh: [
       '斯特鲁普式的「词义 vs 墨色」判断，两种问法会交替出现',
@@ -1558,7 +1813,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'حكم بأسلوب ستروب بين معنى الكلمة ولون الحبر، والسؤال يتبادل بين الاثنين',
       'دقّق: هل يسأل السؤال عن «الكلمة» أم عن «لون الحبر»؟ ثم اختر',
       'يتغير عدد الأسئلة وحد الاجتياز مع الصعوبة؛ وستة أخطاء تعني الخسارة'
-    ]},
+    ],
+    uk: [
+      'Оцінювання в стилі Струпа «значення слова проти кольору чорнила»: два типи запитань чергуються',
+      'Уважно подивіться, що питають — про слово чи про колір чорнила, — і тоді вибирайте варіант',
+      'Кількість завдань і прохідний поріг залежать від складності; 6 помилок — поразка'
+    ],
+    sv: [
+      'Bedömning i Stroop-stil av ordets betydelse mot bläckets färg — de två frågetyperna varvar',
+      'Läs noga om frågan gäller ordet eller bläcket och välj sedan',
+      'Antalet frågor och gränsen varierar med svårighetsgraden; 6 fel och du misslyckas'
+    ]
+  },
   'dynamic_salience': {
     zh: [
       '一屏方块里有一个会发亮，点它就得分',
@@ -1621,7 +1887,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'بين مربعات الشاشة واحد يضيء، اضغط عليه لتسجيل نقطة',
       'بعد إصابته ينتقل إلى موضع آخر ويضيء من جديد',
       'تجتاز بإصابات كافية (يتغير الوقت المحدد وعدد الإصابات المستهدف مع الصعوبة)؛ والضغط الخاطئ لا ينقص الوقت لكنه يُحتسب'
-    ]},
+    ],
+    uk: [
+      'Серед багатьох квадратів на екрані один засвічується — натисніть на нього, щоб заробити очки',
+      'Після влучання він сам переміщується в інше місце й засвічується знову',
+      'Достатньо влучань — рівень пройдено (ліміт часу й цільова кількість влучань залежать від складності); за промах час не знімається, але промах зараховується'
+    ],
+    sv: [
+      'En ruta bland många på skärmen tänds — tryck på den för att få poäng',
+      'När du träffat den flyttar den sig och tänds igen',
+      'Klara nivån med tillräckligt många träffar (tidsgränsen och målantalet varierar med svårighetsgraden); felaktiga tryck kostar ingen tid men räknas'
+    ]
+  },
   'blink_detector': {
     zh: [
       '屏幕上的眼睛偶尔会很快眨一下（大约 0.2 秒）',
@@ -1684,7 +1961,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تغمز العينان على الشاشة بسرعة أحيانًا (نحو ٠٫٢ ثانية)',
       'اضغط الزر بمجرد أن تلتقط الغمزة، ولا تضغط إن لم تكن هناك غمزة',
       'تجتاز بـ ٦ إصابات أو أكثر من ١٠ غمزات، وبإنذارات كاذبة لا تتجاوز ٣'
-    ]},
+    ],
+    uk: [
+      'Очі на екрані час від часу швидко моргають (близько 0.2 секунди)',
+      'Побачили моргання — одразу натисніть кнопку; не моргнуло — не натискайте',
+      'Щонайменше 6 влучань із 10 моргань і не більше ніж 3 хибні тривоги — рівень пройдено'
+    ],
+    sv: [
+      'Ögonen på skärmen blinkar snabbt ibland — cirka 0.2 sekunder',
+      'Tryck på knappen så fort du ser en blinkning; blinkar det inte ska du låta bli',
+      'Klara nivån med minst 6 träffar av 10 blinkningar och högst 3 falsklarm'
+    ]
+  },
   'focus_tunnel': {
     zh: [
       '5×5 的暗场里只有中央「隧道」半径内的格子是亮的，目标 🎯 一定藏在亮区里',
@@ -1747,7 +2035,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'على لوح معتم ٥×٥ لا تضيء إلا الخلايا داخل «نفق» مركزي، والهدف 🎯 كائنٌ دائمًا داخل المنطقة المضيئة',
       'كل مرة تجد فيها الهدف يضيق النفق حلقةً واحدة، فتصير المشتّتات حوله أعتم',
       'اعثر على ٦ أهداف لتجتاز؛ وثلاث ضغطات خاطئة تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'На темній дошці 5×5 освітлені лише клітинки в радіусі центрального «тунелю», а ціль 🎯 завжди перебуває в освітленій зоні',
+      'Щоразу, коли ви знаходите ціль, тунель звужується на одне кільце, а навколишні відволікачі стають дедалі тьмянішими',
+      'Знайдіть 6 цілей — рівень пройдено; 3 помилкові натискання — поразка'
+    ],
+    sv: [
+      'På en mörk spelplan på 5×5 är bara rutorna inom radien för den centrala ”tunneln” upplysta, och målet 🎯 finns alltid i ljuset',
+      'Varje gång du hittar målet smalnar tunneln av ett varv och störningarna runt omkring blir allt svagare',
+      'Hitta 6 mål för att klara nivån; 3 felaktiga tryck och du misslyckas'
+    ]
+  },
   'spatial_conflict': {
     zh: [
       '箭头的「指向 / 文字 / 位置」三样互相捣乱（比如写着左、画着右、位置在上）',
@@ -1810,7 +2109,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'السهم يربكك في ثلاثة أمور معًا: اتجاهه، وما يكتبه، وموضعه (مثلًا مكتوب «يسار» والرسم إلى اليمين والموضع في الأعلى)',
       'اتبع اتجاه السهم الفعلي ولا تعبأ بما هو مكتوب',
       'في العادي: تجتاز بـ ٩ إجابات صحيحة أو أكثر من ١٢؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'У стрілки напрямок, напис і позиція суперечать одне одному (наприклад, написано «ліворуч», намальовано праворуч, а сама вона вгорі)',
+      'Орієнтуйтеся лише на фактичний напрямок стрілки, не зважайте на написане слово',
+      'Звичайний рівень: щонайменше 9 правильних із 12 — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En pil bråkar med dig på tre sätt samtidigt: vart den pekar, vad etiketten säger och var den sitter (till exempel står det vänster, pekar den höger och ligger upptill)',
+      'Följ pilens faktiska riktning och strunta i etiketten',
+      'Normal: minst 9 rätt av 12 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'typoglycemia_decoder': {
     zh: [
       '每个词只留首尾字母，中间全部打乱（比如 tihs 这种）',
@@ -1873,7 +2183,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يبقى في كل كلمة حرفاها الأول والأخير ويُخلط ما بينهما (مثل tihs)',
       'اقرأ الجملة بحسّك اللغوي، ثم اختر الجملة الصحيحة من بين الخيارات',
       'في العادي: تجتاز بقراءة ٤ جمل صحيحة أو أكثر من ٦؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'У кожному слові залишаються лише перша й остання літери, а середину перемішано (наприклад, tihs)',
+      'Покладаючись на мовне чуття, прочитайте речення й виберіть правильний варіант із запропонованих',
+      'Звичайний рівень: щонайменше 4 правильні з 6 речень — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Varje ord behåller första och sista bokstaven medan mitten är blandad (som tihs)',
+      'Läs meningen på känn och välj det alternativ som stämmer',
+      'Normal: klara nivån med minst 4 rätt av 6 meningar; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'homophone_hunt': {
     zh: [
       '给出发音提示（比如 /aɪ/），从四个词里挑出与它同音的那个',
@@ -1936,7 +2257,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يُعطى لك تلميح للنطق (مثل /aɪ/)، فاختر من بين أربع كلمات الكلمة التي تشترك معه في الصوت',
       'تُخلط في السؤال نفسه كلمات متقاربة الكتابة لكن مختلفة النطق',
       'اجب عن أسئلة صحيحة كافية لتجتاز (يتغير عدد الأسئلة والوقت المحدد مع الصعوبة)؛ والضغط الخاطئ يخصم ثانيتين'
-    ]},
+    ],
+    uk: [
+      'Вам дають звукову підказку (наприклад, /aɪ/) — виберіть з чотирьох слів те, що звучить так само',
+      'У те саме завдання навмисно підмішують схожі за написанням, але інші за звучанням слова',
+      'Дайте достатньо правильних відповідей — рівень пройдено (кількість завдань і ліміт часу залежать від складності); помилкове натискання штрафує на 2 секунди'
+    ],
+    sv: [
+      'Du får en ljudledtråd (till exempel /aɪ/) och ska av fyra ord välja det som låter likadant',
+      'I samma fråga blandas förväxlande ord med liknande stavning men annat uttal in',
+      'Få tillräckligt många rätt för att klara nivån (antalet frågor och tidsgränsen varierar med svårighetsgraden); ett felaktigt tryck kostar 2 sekunder'
+    ]
+  },
   'math_guess': {
     zh: [
       '秘密数字在 1 到 100 之间，你有 7 次机会',
@@ -1999,7 +2331,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الرقم السري بين ١ و١٠٠، ولك ٧ محاولات',
       'بعد كل تخمين يُخبرك هل خمّنت كبيرًا أم صغيرًا، فضيِّق المجال كما في البحث الثنائي',
       'خمّنه في غضون ٧ محاولات لتجتاز؛ وإذا نفدت المحاولات فشلت'
-    ]},
+    ],
+    uk: [
+      'Секретне число — від 1 до 100, у вас є 7 спроб',
+      'Після кожної спроби вам скажуть, більше число чи менше, — звужуйте діапазон методом половинного поділу',
+      'Вгадайте за 7 спроб — рівень пройдено; якщо спроби закінчилися — поразка'
+    ],
+    sv: [
+      'Ett hemligt tal ligger mellan 1 och 100 och du har 7 gissningar',
+      'Efter varje gissning får du veta om du gissade för högt eller för lågt — smalna av som en binärsökning',
+      'Gissa rätt inom 7 försök för att klara nivån; tar försöken slut misslyckas du'
+    ]
+  },
   'quick_math': {
     zh: [
       '限时心算抢答，一题接一题（时限随难度变化）',
@@ -2062,7 +2405,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'حساب ذهني على عجل داخل وقت محدد، سؤالًا بعد سؤال (يتغير الوقت المحدد مع الصعوبة)',
       'الإجابة الصحيحة تزيد النقاط والخاطئة تخصم من الوقت، وكلما أسرعت ارتفع مجموعك',
       'اجمع ١٠٠ نقطة لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Швидкий усний рахунок на час — одне завдання за одним (ліміт часу залежить від складності)',
+      'Правильна відповідь додає очки, помилкова забирає час; що швидше рахуєте, то більше набираєте',
+      'Наберіть 100 очок — рівень пройдено'
+    ],
+    sv: [
+      'Snabb huvudräkning mot klockan, en uppgift efter en annan (tidsgränsen varierar med svårighetsgraden)',
+      'Rätt svar ger poäng, fel svar kostar tid — ju snabbare du är, desto högre kommer du',
+      'Nå 100 poäng för att klara nivån'
+    ]
+  },
   'target_number': {
     zh: [
       '给你三个数和一个目标值，下面有 4 个式子',
@@ -2125,7 +2479,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يُعطى لك ثلاثة أرقام وقيمة مستهدفة، وأدناه أربعة تعبيرات',
       'اختر التعبير الذي يكون نتيجته مساوية للقيمة المستهدفة بالضبط',
       'في العادي: تجتاز بـ ٥ إجابات صحيحة أو أكثر من ٦؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Вам дають три числа й цільове значення, а нижче — 4 вирази',
+      'Виберіть той вираз, результат якого точно дорівнює цільовому значенню',
+      'Звичайний рівень: щонайменше 5 правильних із 6 — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Du får tre tal och ett målvärde, plus 4 uttryck nedanför',
+      'Välj det uttryck vars resultat är exakt målvärdet',
+      'Normal: minst 5 rätt av 6 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'missing_operator': {
     zh: [
       '等式里缺了一个 + − × ÷，挑出能让它成立的那个',
@@ -2188,7 +2553,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تنقص المعادلة إحدى العمليات + − × ÷، فاختر ما يجعلها صحيحة',
       'أجب داخل وقت محدد؛ فكلما أسرعت زاد عدد الأسئلة (يتغير الوقت المحدد مع الصعوبة)',
       'اجب عن أسئلة صحيحة كافية لتجتاز (يتغير عدد الأسئلة والوقت المحدد مع الصعوبة)؛ وإذا وصل الوقت إلى الصفر فشلت'
-    ]},
+    ],
+    uk: [
+      'В рівнянні бракує одного знака з + − × ÷ — виберіть той, що зробить його правильним',
+      'Відповідайте на час: що швидше, то більше завдань побачите (ліміт часу залежить від складності)',
+      'Дайте достатньо правильних відповідей — рівень пройдено (кількість завдань і ліміт часу залежать від складності); час вичерпано — поразка'
+    ],
+    sv: [
+      'En ekvation saknar ett av + − × ÷ — välj det tecken som gör den sann',
+      'Svara mot klockan — ju snabbare du är, desto fler frågor hinner du (tidsgränsen varierar med svårighetsgraden)',
+      'Få tillräckligt många rätt för att klara nivån (antalet frågor och tidsgränsen varierar med svårighetsgraden); när tiden är slut misslyckas du'
+    ]
+  },
   'digit_span_reverse': {
     zh: [
       '数字一个接一个闪现，闪完凭记忆倒序点回去（正着是 1 2 3，你要点 3 2 1）',
@@ -2251,7 +2627,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر الأرقام ومضةً واحدًا بعد الآخر، وبعد اختفائها اضغط عليها بالترتيب المعكوس من الذاكرة (١ ٢ ٣ تصبح ٣ ٢ ١)',
       'يتغير عدد الجولات مع الصعوبة (٦ جولات في العادي)، ويزيد رقم واحد كل جولتين',
       'في العادي: اجتز ٥ جولات صحيحة أو أكثر لتجتاز؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Цифри блимають одна за одною, а потім вам треба відтворити їх у зворотному порядку (було 1 2 3 — натискайте 3 2 1)',
+      'Кількість раундів залежить від складності (на Звичайному — 6), кожні два раунди додається ще одна цифра',
+      'Звичайний рівень: щонайменше 5 правильних раундів — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Siffror blinkar förbi en efter en; tryck sedan tillbaka dem i omvänd ordning (1 2 3 blir 3 2 1)',
+      'Antalet rundor varierar med svårighetsgraden (6 på Normal) och varannan runda läggs en siffra till',
+      'Normal: minst 5 rätt av rundorna för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'probe_digit_span': {
     zh: [
       '数字一位一位闪现，闪完之后问你「第 k 位是几」',
@@ -2314,7 +2701,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر الأرقام ومضةً رقمًا رقمًا، وبعد اختفائها يُسألك: «ما الرقم في الخانة رقم k؟»',
       'اكتبه على لوحة المفاتيح، وكل إجابة صحيحة تضيف رقمًا آخر',
       'يتغير الحد الأقصى لعدد الأرقام مع الصعوبة (٨ في العادي)؛ وإجابة خاطئة واحدة تُنهي الجولة'
-    ]},
+    ],
+    uk: [
+      'Цифри блимають по одній, а потім вас питають: «Яка була k-та цифра?»',
+      'Введіть відповідь на екранній клавіатурі; правильна відповідь додає ще одну цифру, і гра триває',
+      'Максимальна кількість цифр залежить від складності (на Звичайному — 8); одна помилка — і забіг завершено'
+    ],
+    sv: [
+      'Siffror blinkar en i taget; efteråt får du frågan ”Vad var siffran på plats k?”',
+      'Skriv in den på tangentbordet — rätt svar lägger till en siffra till',
+      'Den högsta sifferlängden varierar med svårighetsgraden (8 på Normal); ett fel svar avslutar rundan'
+    ]
+  },
   'shell_game': {
     zh: [
       '先看清球在哪个碗底下',
@@ -2377,7 +2775,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'انظر أولًا تحت أي كأس تقع الكرة',
       'ثم تبدأ الأكواب بالخلط؛ وعندما تتوقف اضغط على موضع الكرة',
       'اجتز هذا العدد من الجولات متتاليةً (٤ / ٥ / ٧ مراحل)، ويزيد خلطتان في كل مرحلة'
-    ]},
+    ],
+    uk: [
+      'Спершу уважно подивіться, під якою чашкою сховано кульку',
+      'Потім чашки починають перемішуватися; коли вони зупиняться, натисніть на місце, де схована кулька',
+      'Вгадайте поспіль потрібну для цього рівня кількість разів (4 / 5 / 7) — рівень пройдено, а за кожен пройдений рівень додається 2 перемішування'
+    ],
+    sv: [
+      'Titta först noga efter vilken kopp bollen ligger under',
+      'Sedan börjar kopparna blanda sig; när de stannar trycker du där bollen är',
+      'Klara nivåns antal rundor i rad (4 / 5 / 7); för varje avklarad nivå läggs 2 blandningar till'
+    ]
+  },
   'orbit_tap': {
     zh: [
       '环形轨道上排着 12 个落脚点，目标 🛰️ 每 1.1 秒跳到别处',
@@ -2440,7 +2849,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تنتظم ١٢ نقطة على مسار دائري، والهدف 🛰️ يقفز إلى موضع آخر كل ١٫١ ثانية',
       'كل إصابة +١، والضغطات الفارغة تُحتسب',
       'اصبته ١٠ مرات داخل الوقت المحدد لتجتاز (يتغير الوقت المحدد مع الصعوبة)؛ وإذا نفد الوقت فشلت'
-    ]},
+    ],
+    uk: [
+      'На кільцевій орбіті розташовано 12 точок, а ціль 🛰️ кожні 1.1 секунди перестрибує на інше місце',
+      'Влучання дає +1, а промахи зараховуються',
+      'Влучити 10 разів до кінця ліміту часу — рівень пройдено (ліміт часу залежить від складності); якщо час вичерпано — поразка'
+    ],
+    sv: [
+      '12 punkter sitter på en ring och målet 🛰️ hoppar till en annan plats var 1.1 sekund',
+      'Varje träff ger +1 och bomtryck räknas',
+      'Klara nivån med 10 träffar innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); tar tiden slut misslyckas du'
+    ]
+  },
   'game24': {
     zh: [
       '开局给你 4 个数，用 ＋ − × ÷ 把它们的全部用上、凑出 24',
@@ -2503,7 +2923,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تبدأ الجولة بأربعة أرقام، استخدمها كلها مع ＋ − × ÷ لتصل إلى ٢٤',
       'اضغط رقمًا، ثم رقمًا آخر، ثم العملية، فيندمج الرقمان في نتيجة واحدة',
       'كل لغز مُحقَّق منه بالاستقراء الكامل، فلا بد أن يكون له حل'
-    ]},
+    ],
+    uk: [
+      'На старті вам дають 4 числа — використайте їх усі з + − × ÷, щоб дістати 24',
+      'Натисніть одне число, потім друге, а потім оператор — і два числа об’єднаються в один результат',
+      'Кожне завдання перевірено повним перебором, тож розв’язок гарантовано існує'
+    ],
+    sv: [
+      'Du får 4 tal — kombinera alla med + − × ÷ och nå exakt 24',
+      'Tryck på ett tal, sedan på ett annat och sist på en operator — de två slås samman till ett resultat',
+      'Varje pussel är uttömmande verifierat, så en lösning finns alltid'
+    ]
+  },
   'gomoku': {
     zh: [
       '棋盘随难度为 11×11 / 15×15 / 20×20，你执黑先下，目标是把五颗子连成一条线（横竖斜都算）',
@@ -2566,7 +2997,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اللوح ١١×١١ / ١٥×١٥ / ٢٠×٢٠ حسب الصعوبة؛ تلعب الأسود وتتحرك أولًا، وهدفك أن تصفّ خمسًا على خط واحد (أفقيًا أو عموديًا أو قطريًا)',
       'الحاسوب يقيّم بالمواضع الاستكشافية: من يستطيع الخمسة يفوز فورًا، فسدّ أنت أولًا',
       'من يصفّ خمسًا أولًا يفوز'
-    ]},
+    ],
+    uk: [
+      'Розмір дошки залежить від складності — 11×11 / 15×15 / 20×20; ви граєте чорними й ходите першими, а мета — скласти п’ять каменів у лінію (по горизонталі, вертикалі або діагоналі)',
+      'Комп’ютер оцінює позиції евристично: якщо може скласти п’ятірку — одразу виграє, а якщо п’ятірка може вийти у вас — спершу блокує',
+      'Перемагає той, хто першим складе п’ять у ряд'
+    ],
+    sv: [
+      'Spelplanen är 11×11 / 15×15 / 20×20 beroende på svårighetsgrad; du spelar svart och börjar — få fem i rad, i valfri riktning',
+      'Datorn poängsätter med heuristik: kan den få fem vinner den direkt, och kan du få fem blockerar den dig först',
+      'Den som först får fem i rad vinner'
+    ]
+  },
   'hanoi': {
     zh: [
       '一次只能移动一个盘子，而且大盘不能压在小盘上面',
@@ -2629,7 +3071,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'حرّك قرصًا واحدًا في المرة، ولا يجوز أن يجلس قرص كبير فوق قرص أصغر',
       'هدفك أن تنقل كل الأقراص من العمود الأيسر إلى العمود الأيمن',
       'تجتاز عندما يصير في العمود الأيمن عدد الأقراص كله'
-    ]},
+    ],
+    uk: [
+      'За один хід можна перемістити лише один диск, і більший диск не можна класти на менший',
+      'Мета — перенести всі диски з найлівішого стрижня на найправіший',
+      'Рівень пройдено, коли на правому стрижні зберуться всі диски'
+    ],
+    sv: [
+      'Flytta en skiva i taget, och en större skiva får aldrig ligga på en mindre',
+      'Målet är att flytta alla skivor från vänstra pinnen till den högra',
+      'Du klarar nivån när den högra pinnen har alla skivor'
+    ]
+  },
   'mahjong_solitaire': {
     zh: [
       '4×4 共 16 张牌（萬/筒各 1~4 各两张），点两张相同的牌配对',
@@ -2696,6 +3149,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Yalnızca en fazla iki dönüşle, boş karelerin üzerinden geçen bir yol onları bağlarsa temizlenirler',
       'Kazanmak için her taşı temizleyin; yeniden karıştırmalar sizi sıkıştırırsa, kaybedersiniz',
     ],
+    uk: [
+      'Сітка 4×4, загалом 16 кістячок (дві масті — «вань» і «тун», значення від 1 до 4, по дві кістячки кожного); натискайте на дві однакові кістячки, щоб скласти пару',
+      'Кістячки зникають, лише якщо їх можна з’єднати шляхом не більше ніж із двома поворотами, що проходить тільки через порожні клітинки',
+      'Приберіть усі кістячки — рівень пройдено; якщо після кількох перемішувань розв’язку немає — поразка'
+    ],
+    sv: [
+      '16 brickor i ett 4×4-rutnät (två färger, värdena 1–4, två av varje); tryck på två likadana brickor för att para ihop dem',
+      'De försvinner bara om en väg med högst två svängar förbinder dem och vägen bara går över tomma rutor',
+      'Rensa alla brickor för att klara nivån; blir du fast trots flera omladdningar misslyckas du'
+    ]
   },
   'mancala': {
     zh: [
@@ -2759,7 +3222,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'في دورك اختر إحدى حفرك وابذر حجارتها واحدةً واحدة في الحفر التالية (مع تجنّب مخزن الخصم)',
       'إذا سقطت الحصاة الأخيرة في مخزنك فلك دور آخر',
       'وإذا سقطت في حفرة فارغة لك، جمعت أيضًا حجارة الحفرة المقابلة للخصم'
-    ]},
+    ],
+    uk: [
+      'У свій хід виберіть одну зі своїх ямок і розсівайте її камінці по одному в наступні ямки, пропускаючи комору суперника',
+      'Якщо останній камінець падає у вашу власну комору, ви отримуєте ще один хід',
+      'Якщо останній камінець падає у вашу порожню ямку, ви забираєте також камінці з ямки суперника навпроти'
+    ],
+    sv: [
+      'När det är din tur väljer du en av dina gropar och sår dess stenar en i taget i följande gropar, förbi motståndarens förråd',
+      'Landar den sista stenen i ditt eget förråd får du en tur igen',
+      'Landar den sista stenen i en tom grop hos dig tar du även stenarna i motståndarens grop mittemot'
+    ]
+  },
   'mastermind': {
     zh: [
       '位置数随难度变化（普通 4 位）、6 种颜色，颜色可重复；每轮摆出一组猜的组合',
@@ -2822,7 +3296,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يتغير عدد المواضع مع الصعوبة (٤ في العادي)، و٦ ألوان قابلة للتكرار؛ فضع في كل جولة تشكيلة تخمين',
       'بعد الإرسال يصلك التقييم: ● اللون والموضع صحيحان، ○ اللون صحيح والموضع خاطئ',
       'خمّنها في غضون ١٠ محاولات لتجتاز؛ وإذا نفدت العشر ولم تصب فشلت'
-    ]},
+    ],
+    uk: [
+      'Кількість позицій залежить від складності (на Звичайному — 4), кольорів 6, кольори можуть повторюватися; щоразу виставляйте свою комбінацію',
+      'Після подання ви отримуєте підказку: ● — і колір, і місце правильні; ○ — колір правильний, але місце інше',
+      'Вгадайте за 10 спроб — рівень пройдено; якщо за 10 спроб не вгадали — поразка'
+    ],
+    sv: [
+      'Antalet positioner varierar med svårighetsgraden (4 på Normal), 6 färger som får upprepas — lägg fram en gissning varje runda',
+      'När du lämnat in får du återkoppling: ● rätt färg på rätt plats, ○ rätt färg på fel plats',
+      'Gissa rätt inom 10 försök för att klara nivån; tar de 10 försöken slut utan träff misslyckas du'
+    ]
+  },
   'kakuro_mini': {
     zh: [
       '3×3 每格填 1~9，每行、每列的数字都不能重复',
@@ -2885,7 +3370,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'املأ شبكة ٣×٣ بأرقام ١~٩، بلا تكرار داخل أي صف أو عمود',
       'مجموع أرقام كل صف وكل عمود يجب أن يساوي التلميح المكتوب بجانبه',
       'استوفِ الخطوط الستة كلها (٣ صفوف و٣ أعمدة) لتجتاز؛ وإذا تجاوزت ٤٠ خطوة دون حل فشلت'
-    ]},
+    ],
+    uk: [
+      'У сітці 3×3 кожну клітинку заповнюють числом від 1 до 9; у жодному рядку й жодному стовпці числа не повторюються',
+      'Сума чисел у кожному рядку й кожному стовпці має дорівнювати підказці, вказаній поруч',
+      'Усі шість ліній (3 рядки й 3 стовпці) задоволені — рівень пройдено; якщо не розв’язали за 40 ходів — поразка'
+    ],
+    sv: [
+      'Fyll ett 3×3-rutnät med 1–9 — inga upprepningar i någon rad eller kolumn',
+      'Varje rad och kolumn måste summera till ledtråden som står bredvid',
+      'Alla sex linjer (3 rader och 3 kolumner) måste stämma för att klara nivån; fler än 40 drag och du misslyckas'
+    ]
+  },
   'life_game': {
     zh: [
       '每个细胞看它周围 8 格：活细胞有 2~3 个活邻居就继续活，死细胞恰好 3 个活邻居就诞生',
@@ -2948,7 +3444,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'كل خلية تنظر إلى جيرانها الثمانية: الخلية الحيّة تبقى حيّة إن كان لجيرانها ٢~٣ خلايا حيّة، والخلية الميتة تُولد إن كان لجيرانها ٣ حية بالضبط',
       'اضغط الخلايا في أي وقت للتدخل يدويًا، فتضيف خلية أو تزيلها',
       'اصمد ٦٠ جيلًا دون انقراض لتجتاز؛ وإذا مات كل شيء فشلت'
-    ]},
+    ],
+    uk: [
+      'Кожна клітинка дивиться на свої 8 сусідів: жива клітинка з 2–3 живими сусідами виживає, мертва клітинка з рівно 3 живими сусідами народжується',
+      'Натискаючи на клітинки, можна будь-коли втрутитися вручну — додати або прибрати одну клітинку',
+      'Протриматися 60 поколінь без вимирання — рівень пройдено; якщо все загине — поразка'
+    ],
+    sv: [
+      'Varje cell tittar på sina 8 grannar: en levande cell med 2–3 levande grannar överlever, en död cell med exakt 3 levande grannar föds',
+      'Tryck på rutor när du vill för att ingripa för hand — lägga till eller ta bort en cell',
+      'Överlev 60 generationer utan att dö ut för att klara nivån; dör allt misslyckas du'
+    ]
+  },
   'lock_pattern': {
     zh: [
       '3×3 一共九个点，系统先闪一遍图案，然后你来画出同样的图案',
@@ -3011,7 +3518,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تسع نقاط في شبكة ٣×٣؛ يومض النظام بنمط أولًا، ثم ارسم أنت النمط نفسه',
       'اتبع الترتيب نفسه؛ ونقطة خاطئة واحدة تُنهي الجولة',
       'اجتز ٥ مراحل متتالية، وينمو النمط من ٣ نقاط إلى ٧ نقاط'
-    ]},
+    ],
+    uk: [
+      '3×3 — дев’ять точок; гра спершу блимає візерунком, а потім ви маєте намалювати такий самий',
+      'З’єднувати треба в тому самому порядку — одна помилкова точка — і спробу завершено',
+      'Пройдіть 5 раундів поспіль — рівень пройдено; візерунок зростає від 3 точок аж до 7'
+    ],
+    sv: [
+      'Nio punkter i ett 3×3-rutnät; spelet blinkar ett mönster och sedan ritar du samma',
+      'Följ samma ordning — en fel punkt och rundan är över',
+      'Klara 5 rundor i rad, och mönstret växer från 3 punkter ända upp till 7'
+    ]
+  },
   'mandelbrot': {
     zh: [
       '每一题给一张放大后的分形局部图，画面正中的 ＋ 就是那个待判定的点',
@@ -3074,7 +3592,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تعرض كل جولة جزءًا مكبَّرًا من الكسورية، وعلامة ＋ في الوسط تمامًا هي النقطة المطلوب الحكم عليها',
       'احكم: هل تنتمي هذه النقطة إلى مجموعة ماندلبرو (تنتمي إن لم يهرب التكرار)',
       'احكم من نسيج الحدود حول المنطقة — وكلما اقتربت من الحد زادت الصعوبة'
-    ]},
+    ],
+    uk: [
+      'У кожному завданні показано збільшену ділянку фрактала; знак ＋ точно посередині — це та точка, яку треба оцінити',
+      'Визначте, чи належить ця точка множині Мандельброта (належить, якщо ітерація не тікає)',
+      'Судіть за візерунком на краях — що ближче до межі, то важче'
+    ],
+    sv: [
+      'Varje fråga visar en förstorad del av fraktalen; ＋ i mitten markerar punkten i fråga',
+      'Avgör om punkten tillhör Mandelbrotmängden (den gör det om iterationen aldrig flyr)',
+      'Bedöm efter mönstret vid kanterna — ju närmare gränsen, desto svårare blir det'
+    ]
+  },
   'match3': {
     zh: [
       '点一个果子，再点它上下左右相邻的一个，两者交换位置',
@@ -3137,7 +3666,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط على ثمرة، ثم على ثمرة مجاورة لها أعلى أو أسفل أو يمينًا أو يسارًا، فتتبادلان موضعيهما',
       'لا يُحتسب التبديل ويختفي إلا إذا صنع خطًا من ٣ ثمار أو أكثر من اللون نفسه، وإلا رجع كما كان',
       'الثمار المختفية تسقط من الأعلى لتملأ الفراغ، وكلما طالت السلسلة زادت النقاط'
-    ]},
+    ],
+    uk: [
+      'Натисніть на один фрукт, а потім на сусідній зверху, знизу, ліворуч або праворуч — вони поміняються місцями',
+      'Обмін зараховується, лише якщо після нього складеться лінія з 3 або більше фруктів одного кольору; інакше вони повертаються на місця',
+      'Після зникнення фрукти зверху падають на звільнені місця; що довший ланцюжок зникнень за один раз, то більше очок'
+    ],
+    sv: [
+      'Tryck på en frukt och sedan på en granne ovanför, nedanför, till vänster eller höger — de två byter plats',
+      'By tet räknas bara om det bildas en linje med 3 eller fler av samma färg; annars byts de tillbaka',
+      'Rensad frukt faller ner ovanifrån och nya fyller på; ju längre kedja, desto högre poäng'
+    ]
+  },
   'minesweeper': {
     zh: [
       '9×9 的雷区里埋着 10 颗雷，点格子翻开',
@@ -3200,7 +3740,18 @@ export const HOW_TO: Record<string, HowTo> = {
       '١٠ ألغام مخبأة في حقل ٩×٩؛ اضغط خلية لتكشفها',
       'الضغطة الأولى آمنة دائمًا، وتفتح تلقائيًا مساحة فارغة حولها',
       'الرقم يعني عدد الألغام في الخلايا الثمانية المجاورة، فاستنتج منه مواضع الباقي'
-    ]},
+    ],
+    uk: [
+      'На полі 9×9 заховано 10 мін — натискайте на клітинки, щоб відкривати їх',
+      'Перше натискання завжди безпечне й автоматично відкриває порожню ділянку навколо',
+      'Число показує, скільки мін серед 8 сусідніх клітинок; за ним визначайте, де решта мін'
+    ],
+    sv: [
+      '10 minor gömmer sig på ett fält på 9×9 — tryck på en ruta för att öppna den',
+      'Ditt första tryck är alltid säkert och rensar automatiskt ett öppet område runt omkring',
+      'En siffra visar hur många minor som finns bland dess 8 grannar; lista ut var resten ligger'
+    ]
+  },
   'peg_solitaire': {
     zh: [
       '点一颗棋子选中，再点同一条直线上隔一格的空位',
@@ -3263,7 +3814,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط قطعة لتحديدها، ثم اضغط فراغًا على الخط نفسه يبعد خطوتين',
       'تقفز القطعة فوق جارتها، وتُرفع القطعة التي قفزت فوقها',
       'تنتهي الجولة حين لا يبقى قفز ممكن؛ واجتزها ببقاء قطعة واحدة فقط'
-    ]},
+    ],
+    uk: [
+      'Натисніть на фішку, щоб вибрати її, а потім на порожню лунку на тій самій прямій через одну клітинку',
+      'Фішка перестрибує через сусідню, а ту, через яку перестрибнули, знімають із дошки',
+      'Гра завершується, коли більше немає жодного стрибка; залишилася 1 фішка — рівень пройдено'
+    ],
+    sv: [
+      'Tryck på en pjäs för att välja den och sedan på ett tomt hål två steg bort i samma linje',
+      'Pjäsen hoppar över pjäsen intill, och pjäsen som hoppades över tas bort',
+      'Omgången avslutas när inget hopp återstår; avsluta med exakt 1 pjäs för att klara nivån'
+    ]
+  },
   'go9': {
     zh: [
       '9×9 的交叉点上落子（不是格子里），你执黑先行，AI 执白',
@@ -3326,7 +3888,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ضع حجرك على تقاطعات لوح ٩×٩ (لا داخل المربعات)؛ تلعب الأسود أولًا وللذكاء الاصطناعي الأبيض',
       'الأنفاس هي النقاط الفارغة المجاورة للحجر؛ والمجموعة التي تنفد أنفاسها تُرفع',
       'الحساب على القواعد الصينية، ومن يملك أرضًا أكثر يفوز'
-    ]},
+    ],
+    uk: [
+      'Ставте камені на перетинах 9×9 (а не в клітинках); ви граєте чорними й ходите першими, ШІ грає білими',
+      'Дихання — це порожні точки безпосередньо зверху, знизу, ліворуч і праворуч; група без дихання знімається з дошки',
+      'Підрахунок за китайськими правилами: перемагає той, хто зайняв більше території'
+    ],
+    sv: [
+      'Spela på skärningspunkterna i 9×9 (inte i rutorna); du har svart och börjar, AI har vitt',
+      'Friheter är de tomma punkterna intill en sten; en grupp utan friheter fångas',
+      'Poängen räknas enligt kinesiska regler — den som håller mest territorium vinner'
+    ]
+  },
   'tetris': {
     zh: [
       '← → 左右移动，↻ 旋转，⤓ 速降；方块落到底就固定住',
@@ -3389,7 +3962,18 @@ export const HOW_TO: Record<string, HowTo> = {
       '← → للتحرك يمينًا ويسارًا، و↻ للتدوير، و⤓ للهبوط السريع؛ وتثبت القطعة عندما تبلغ القاع',
       'الصف المكتمل يختفي، وامسح ١٠ صفوف لتجتاز',
       'كلما ارتفع المستوى زادت سرعة السقوط؛ وإذا بلغ الرصيف أعلى اللوح فشلت'
-    ]},
+    ],
+    uk: [
+      '← → рухають фігуру ліворуч і праворуч, ↻ обертає, ⤓ швидко скидає; щойно фігура торкнеться низу, вона фіксується',
+      'Повністю заповнений рядок зникає; приберіть 10 рядків — рівень пройдено',
+      'Що вищий рівень, то швидше падають фігури; якщо стопка дійшла до верху — поразка'
+    ],
+    sv: [
+      '← → flyttar i sidled, ↻ roterar, ⤓ släpper snabbt; en bit låses när den landar',
+      'En helt fylld rad rensas — rensa 10 rader för att klara nivån',
+      'Ju högre nivå, desto snabbare faller bitarna; når stapeln toppen misslyckas du'
+    ]
+  },
   'snake': {
     zh: [
       '蛇每 200ms 自动走一格，滑动棋盘或点方向键来转向',
@@ -3452,7 +4036,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تتحرك الحية خليةً واحدة كل ٢٠٠ مللي ثانية؛ اسحب اللوح أو اضغط سهم الاتجاه لتغيير اتجاهها',
       'أكل الطعام يطيل جسمها قطعة واحدة',
       'كُل العدد المستهدف من الأطعمة لتجتاز؛ والاصطدام بالحائط أو بجسمك يُنهي الجولة'
-    ]},
+    ],
+    uk: [
+      'Змія автоматично просувається на одну клітинку кожні 200 мс — свайпніть по дошці або натисніть стрілку, щоб повернути',
+      'З’ївши їжу, змія виростає на одну ланку',
+      'З’їжте потрібну кількість їжі — рівень пройдено; зіткнення зі стіною або власним тілом завершує гру'
+    ],
+    sv: [
+      'Ormen rör sig en ruta var 200 ms — svep på planen eller tryck på en pil för att svänga',
+      'Äter den mat blir den en bit längre',
+      'Ät det antal matbitar som krävs för att klara nivån; krockar du med väggen eller dig själv är rundan över'
+    ]
+  },
   'pong': {
     zh: [
       '手指在球场上上下拖动，移动左边的球拍',
@@ -3515,7 +4110,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اسحب إصبعك أعلى وأسفل في الملعب لتحريك مضربك الأيسر',
       'المضرب الأيمن يتحكم به الحاسوب ويتتبع الكرة',
       'اجمع ٥ نقاط أولًا لتجتاز؛ وإذا سبقك الحاسوب إلى ٥ فشلت'
-    ]},
+    ],
+    uk: [
+      'Водьте пальцем угору й униз по полю, щоб рухати ліву ракетку',
+      'Права ракетка керується комп’ютером і рухається за м’ячем',
+      'Наберіть 5 очок першими — рівень пройдено; якщо комп’ютер першим дійшов до 5 — поразка'
+    ],
+    sv: [
+      'Dra upp och ner på planen för att flytta din vänstra paddel',
+      'Den högra paddeln styrs av datorn och följer bollen',
+      'Nå 5 poäng först för att klara nivån; hinner datorn till 5 först misslyckas du'
+    ]
+  },
   'tic_tac_toe': {
     zh: [
       '你执 ✕ 先下，电脑执 ○，点空格落子',
@@ -3578,7 +4184,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تلعب ✕ وتتحرك أولًا، والحاسوب يلعب ○؛ اضغط خانة فارغة',
       'الحاسوب يرد بخوارزمية minimax، فهو لا يخطئ أبدًا',
       'صفّ ثلاثة أولًا لتجتاز؛ وفوزه أو التعادل يعني أنك لم تفز في هذه الجولة'
-    ]},
+    ],
+    uk: [
+      'Ви граєте ✕ і ходите першими, комп’ютер грає ○; натискайте на порожню клітинку',
+      'Комп’ютер відповідає алгоритмом мінімаксу (minimax) — він не помиляється',
+      'Складіть три в ряд першими — рівень пройдено; перемога комп’ютера або нічия означають, що раунд не виграно'
+    ],
+    sv: [
+      'Du har ✕ och börjar, datorn har ○ — tryck på en tom ruta',
+      'Datorn svarar med minimax, så den gör aldrig något misstag',
+      'Få tre i rad först för att klara nivån; datorns vinst eller oavgjort räknas som att du inte vann rundan'
+    ]
+  },
   'slide15': {
     zh: [
       '4×4 的格子里放着 1~15，右下角留空',
@@ -3641,7 +4258,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'خمس عشرة قطعة مرقّمة ١~١٥ في شبكة ٤×٤، والزاوية اليمنى السفلية فارغة',
       'اضغط قطعة مجاورة للفراغ لتنزلق إليه',
       'أعِد ١~١٥ إلى ترتيبها والفراغ لا يزال في الزاوية لتجتاز'
-    ]},
+    ],
+    uk: [
+      'У сітці 4×4 розміщено числа від 1 до 15, а нижній правий кут порожній',
+      'Натисніть на плитку поруч із порожньою клітинкою, і вона посунеться в порожнечу',
+      'Розставте числа від 1 до 15 по порядку, щоб порожньою залишилася та сама клітинка в кутку, — і рівень пройдено'
+    ],
+    sv: [
+      'Brickorna med talen 1–15 sitter i ett 4×4-rutnät med nedre högra hörnet tomt',
+      'Tryck på en bricka intill luckan för att skjuta in den i den tomma rutan',
+      'Få 1–15 i ordning igen med luckan kvar i hörnet för att klara nivån'
+    ]
+  },
   'sokoban': {
     zh: [
       '箱子只能推、不能拉，走到箱子旁边朝它的方向走就能推一格',
@@ -3704,7 +4332,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الصناديق تُدفع ولا تُسحب؛ فاقترب من الصندوق وسِر في اتجاهه لتدفعه خطوة واحدة',
       'هدفك أن تدفع كل الصناديق إلى النقاط المعلَّمة',
       'إذا استقرت كل الصناديق في مواضعها انتهت المرحلة، وتنتقل إلى التالية'
-    ]},
+    ],
+    uk: [
+      'Ящики можна лише штовхати, а не тягнути: підійдіть до ящика й крокніть у його бік, щоб посунути його на одну клітинку',
+      'Мета — посунути всі ящики на позначені місця',
+      'Коли всі ящики на місцях, рівень пройдено — можна переходити до наступного'
+    ],
+    sv: [
+      'Lådor kan bara skjutas, aldrig dras — gå fram till en låda och ta ett steg mot den för att skjuta den ett steg',
+      'Målet är att få alla lådor på de markerade platserna',
+      'Får du alla lådor på plats är nivån klar och nästa börjar'
+    ]
+  },
   'ludo': {
     zh: [
       '掷出 6 才能起飞；掷 6 可再掷一次',
@@ -3777,6 +4416,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الهبوط على قطعة خصم (ما عدا الخلايا الآمنة) يعيدها إلى القاعدة',
       'بعد ٥١ خطوة تدخل ممرك، والخطوة الأخيرة يجب أن تكون دقيقة',
       'أعد الطائرات الأربع إلى البيت لتفوز'
+    ],
+    uk: [
+      'Щоб вивести літак, потрібно викинути 6; якщо випало 6, можна кинути ще раз',
+      'Якщо ви потрапите на клітинку з літаком суперника (крім безпечних клітинок), його літак повертається на базу',
+      'Пройшовши 51 клітинку, літак потрапляє на власну фінішну доріжку, а останній крок має бути точним',
+      'Завершення — коли всі 4 літаки прибули додому; перемагає той, хто зробить це першим'
+    ],
+    sv: [
+      'Slå en 6:a för att starta; en 6:a ger också ett extra kast',
+      'Landar du på en motståndares plan (utom på en säker ruta) skickas den tillbaka till basen',
+      'Efter 51 steg går du in i din hemsträcka; det sista steget måste vara exakt',
+      'Få hem alla 4 plan för att bli klar — den som blir klar först vinner'
     ]
   },
   'xiangqi': {
@@ -3856,6 +4507,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'İki general aynı açık sütunda asla karşı karşıya gelemez',
       'Şaha karşı savunma yapmalısınız; mat veya çıkmaz kaybettirir',
     ],
+    uk: [
+      'Ви граєте червоними й ходите першими: натисніть на свою фігуру, а потім на синю точку',
+      'Кінь ходить літерою «Г», слон — по діагоналі через дві клітинки, гармата б’є через одну фігуру; після перетину річки пішаки можуть ходити вбік',
+      'Генерали не можуть стояти на одній вертикалі без фігур між ними (правило «летючого генерала»)',
+      'Від шаху треба обов’язково захиститися; мат або пат — поразка'
+    ],
+    sv: [
+      'Du har rött och börjar: tryck på en pjäs och sedan på en blå prick',
+      'Hästen hoppar i L-form, elefanten går två steg diagonalt, kanonen slår över en pjäs; bönder får gå i sidled efter floden',
+      'De två generalerna får aldrig stå vända mot varandra på en öppen linje',
+      'Du måste svara på schack; schackmatt eller patt innebär förlust'
+    ]
   },
   'shogi': {
     zh: [
@@ -3928,6 +4591,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'البيدق/الرمح/الحصان/الفضة/الفيل/الرخ تترقى في آخر ثلاثة صفوف (تلقائي هنا)',
       'القطع المأسورة تدخل يدك ويمكن إنزالها على مربع فارغ',
       'القيود: لا بيدقان في عمود، لا بيدق/رمح في الصف الأخير، لا حصان في الأخيرين؛ رد على الكش'
+    ],
+    uk: [
+      'Ви граєте червоними й ходите першими; дошка 9×9, у кожної сторони по 20 фігур',
+      'Пішак, спис, кінь, срібний генерал, слон і тура, заходячи в зону перетворення, перетворюються (тут це відбувається автоматично)',
+      'З’їдені фігури стають фігурами в руці — їх можна виставити (скинути) на будь-яку порожню клітинку',
+      'Обмеження для скидання: не можна ставити двох пішаків на одну вертикаль (нідзу), пішака й списа — на останню горизонталь, коня — на дві останні горизонталі; від шаху треба захиститися'
+    ],
+    sv: [
+      'Du har rött och börjar; spelplan 9×9 med 20 pjäser var',
+      'Bonde, lans, häst, silvergeneral, löpare och torn befordras i de tre sista raderna (automatiskt här)',
+      'Fångade pjäser hamnar i din hand och får släppas ner på valfri tom ruta',
+      'Släppbegränsningar: inte två bönder på samma linje, ingen bonde eller lans på sista raden, ingen häst på de två sista raderna; du måste svara på schack'
     ]
   },
   'chinese_checkers': {
@@ -4002,6 +4677,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'انتقل إلى حفرة مجاورة أو اقفز فوق قطعة مجاورة',
       'يمكنك القفز المتسلسل والتوقف متى شئت؛ القطع المقفوزة تبقى',
       'من يملأ النجمة المقابلة أولاً يفوز'
+    ],
+    uk: [
+      'Ви граєте червоними; можна грати у 2/3/4/6 гравців, решту місць заповнює ШІ',
+      'Ходіть на сусідню порожню лунку або перестрибуйте через будь-яку сусідню фігуру на порожню лунку за нею',
+      'Можна стрибати поспіль скільки завгодно і зупинятися на півдорозі; фігури, через які стрибали, не знімаються',
+      'Перемагає той, хто першим заведе всі 10 фігур у протилежний зірковий куточок'
+    ],
+    sv: [
+      'Du har rött; 2/3/4/6 spelare, AI fyller övriga platser',
+      'Flytta till ett intilliggande tomt hål eller hoppa över en intilliggande pjäs till ett tomt hål bakom',
+      'Du får kedjehoppa hur långt du vill och stanna mitt i; pjäserna du hoppat över blir kvar',
+      'Den som först får in alla 10 pjäser i den motsatta stjärnspetsen vinner'
     ]
   },
   'junqi': {
@@ -4037,6 +4724,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'الأعلى رتبة يفوز؛ المتساويان يموتان؛ القنبلة تقتل الاثنين',
       'الألغام لا تتحرك، والمهندس فقط يزيلها',
       'السكك تسمح بالانزلاق (المهندس يستدير)؛ المعسكرات آمنة؛ خذ العلم لتفوز'
+    ],
+    uk: [
+      'Три режими: «Темні шахи» (за замовчуванням: ворожі фігури невідомі, хід або атака відкриває їх), «Відкриті шахи» (усі фігури відкриті), «Перегортання» (50 фігур перемішано долілиць)',
+      'Старше звання перемагає; рівні знищують одне одного; бомба знищує будь-яку фігуру разом із собою',
+      'Міни не рухаються, їх можуть знешкодити лише сапери; решта фігур гинуть, натрапивши на міну',
+      'Залізницями можна ковзати по прямій (сапери можуть повертати); фігури в наметах атакувати не можна; з’їсти прапор — перемога',
+      '«Перегортання»: щохід переверніть одну закриту фігуру або зробіть крок однією зі своїх уже відкритих фігур; перевернута фігура належить своєму кольору; захопіть прапор — і перемога'
+    ],
+    sv: [
+      'Tre lägen: Mörkt (standard, fiendens pjäser okända, drag eller attack avslöjar dem), Öppet (alla pjäser synliga), Vänd (50 pjäser blandade med baksidan upp)',
+      'Högre grad vinner; lika grader dör båda; bomber dödar båda',
+      'Minor kan inte röra sig och bara ingenjörer kan röja dem; andra pjäser dör om de försöker',
+      'Järnvägar låter pjäser glida rakt (ingenjörer får svänga); pjäser i läger är skyddade; fånga fanan för att vinna',
+      'Vänd: varje tur vänder du en nedåtvänd pjäs eller flyttar en av dina redan uppvända pjäser ett steg; den vända pjäsen tillhör sin färgs sida; fånga fanan för att vinna'
     ]
   },
   'ultimate_tic_tac_toe': {
@@ -4100,6 +4801,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nove griglie piccole formano una griglia 3×3; la casella giocata decide dove deve giocare l’avversario',
       'Se quella griglia è già decisa o piena, l’avversario gioca in qualsiasi griglia aperta',
       'Tre in fila vincono una griglia piccola; tre griglie in fila vincono la partita'
+    ],
+    uk: [
+      '9 малих дощок утворюють сітку 3×3; клітинка, у якій ви зіграли, визначає, на якій малій дошці суперник має ходити далі',
+      'Якщо потрібна мала дошка вже вирішена або заповнена, суперник може ходити на будь-якій ще не завершеній малій дошці',
+      'Три в ряд на малій дошці — і ви виграєте її; перемагає той, хто першим виграє три малі дошки в лінію на великій'
+    ],
+    sv: [
+      '9 små bräden bildar ett 3×3-rutnät; rutan du spelar i avgör vilket litet bräde motståndaren måste spela på härnäst',
+      'Om den brädan redan är avgjord eller full får motståndaren spela på valfritt öppet bräde',
+      'Vinn ett litet bräde med tre i rad; vinn matchen genom att ta tre små bräden i rad'
     ]
   },
   'dominoes': {
@@ -4133,6 +4844,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kamień musi pasować do otwartego końca i odwraca ten koniec na swoją drugą połowę; jeśli nie możesz dołożyć, dobierz jeden; jeśli nadal nie możesz, opuść kolejkę',
       'Opróżnienie ręki wygrywa; jeśli obaj są zablokowani, wygrywa mniejsza liczba oczek; zwycięzca zdobywa punkty równe sumie oczek w ręce przegranego',
     ],
+    uk: [
+      'Набір «дубль-шість» — 28 кістячок; кожен бере по 7, а 14 залишаються в прикупі; першим ходить теплий бік',
+      'Виставлена кістячка має збігтися з відкритим кінцем на столі, після чого цим кінцем стає її друга половина; якщо нічим приєднати — візьміть одну кістячку з прикупу, а якщо й вона не підходить — пропустіть хід',
+      'Перемагає той, хто першим виклав усі кістячки з руки; якщо обидва не можуть ходити, гру закрито й перемагає той, у кого менше очок; результат переможця = сума очок на кістячках, що лишилися в суперника'
+    ],
+    sv: [
+      'En dubbel-sexuppsättning har 28 brickor; varje spelare drar 7 och 14 blir kvar i högen; den varma sidan börjar',
+      'En bricka måste matcha en öppen ände och gör då den änden till sin andra halva; kan du inte matcha drar du en bricka, och passar du om du fortfarande inte kan lägga',
+      'Den som först blir av med alla brickor vinner; om båda blir blockerade vinner den med färre prickar; vinnaren får motståndarens kvarvarande prickar som poäng'
+    ]
   },
   'video_poker': {
     zh: [
@@ -4157,6 +4878,16 @@ export const HOW_TO: Record<string, HowTo> = {
     nl: ['52 kaarten worden geschud en er worden 5 gedeeld; puntkaarten mag je houden, de rest mag één keer worden gewisseld; elke ronde wordt 10 ingezet, start met 100 fiches.', 'Uitbetaling op basis van de uiteindelijke hand: Royal Flush 250, Straight Flush 50, Four of a Kind 25, Full House 9, Flush 6, Straight 4, Three of a Kind 3, Two Pair 2, Pair van J of hoger 1.', 'Een paar van 10 of lager wordt niet uitbetaald; winsten worden teruggevoegd aan de hand van de inzetvermenigvuldiger, je mag op elk moment stoppen.'],
     hi: ['52 पत्तों को अच्छी तरह फेंटकर 5 पत्ते बांटें; दिखने वाले पत्ते रखें, बाकी केवल एक बार बदलें; हर दांव 10, चिप्स 100 से शुरू', 'अंतिम पत्ती के प्रकार के अनुसार भुगतान: रॉयल फ्लश 250, स्ट्रेट फ्लश 50, फोर ऑफ अ काइंड 25, फुल हाउस 9, फ्लश 6, स्ट्रेट 4, थ्री ऑफ अ काइंड 3, टू पेयर 2, जैक या उससे ऊपर की एक जोड़ी 1', '10 या उससे नीचे की एक जोड़ी पर कोई भुगतान नहीं; जीतने पर दांव के गुणक के अनुसार चिप्स वापस जोड़ें, कभी भी रोक सकते हैं'],
     pl: ['Tasuje się 52 karty i rozdaje 5; wybrane karty zostają, resztę wymienia się tylko raz; stawka za rundę 10, żetony od 100', 'Wypłata według końcowego układu: poker królewski 250, poker 50, kareta 25, full 9, kolor 6, strit 4, trójka 3, dwie pary 2, para J lub wyższa 1', 'Para 10 lub niższa nie wypłaca; wygrana wraca do żetonów według mnożnika stawki, można zakończyć w dowolnym momencie'],
+    uk: [
+      'З перемішаної колоди на 52 карти роздають 5 карт; натискайте на карти, щоб залишити їх, а решту замінюють один раз; щоразу ставка 10, на старті 100 фішок',
+      'Виплата за кінцевою комбінацією: роял-флеш 250, стріт-флеш 50, каре 25, фул-хаус 9, флеш 6, стріт 4, трійка 3, дві пари 2, пара від валетів і вище 1',
+      'Пара 10 і нижче нічого не виплачує; виграш додається до фішок у розмірі, кратному ставці; зняти виграш можна будь-коли'
+    ],
+    sv: [
+      'En blandad kortlek med 52 kort delar ut 5 kort; tryck på kort för att behålla dem, resten byts ut en gång; insatsen är 10 per runda och du börjar med 100 marker',
+      'Utbetalning efter slutlig hand: royal flush 250, straight flush 50, fyrtal 25, kåk 9, färg 6, stege 4, triss 3, två par 2, par från knekt och uppåt 1',
+      'Par på 10 eller lägre ger inget; vinster betalas tillbaka i motsvarande insatsmultiplicerare; du får ta ut när du vill'
+    ]
   },
   'blackjack': {
     zh: [
@@ -4182,6 +4913,16 @@ export const HOW_TO: Record<string, HowTo> = {
     nl: ['52 kaarten worden geschud; jij en de dealer krijgen elk twee kaarten, de dealer heeft één gesloten kaart; elke ronde is de inzet 10, beginnend met 100 fiches.', 'Jij trekt kaarten totdat je stopt of boven de 21 gaat (bij overschrijden verlies je direct); na het stoppen trekt de dealer tot 17 punten (bij soft 17 stopt de dealer).', 'De hoogste punten winnen, gelijk is een gelijkspel; een Blackjack met de eerste twee kaarten wordt uitbetaald tegen 1,5 keer de inzet; je kunt op elk moment stoppen en afrekenen.'],
     pl: ['52 karty są tasowane; ty i krupier otrzymujecie po dwie karty, krupier ma jedną zakrytą; każda runda to zakład 10, startowe żetony 100', 'Dobierasz karty, aż spasujesz lub przekroczysz 21 punktów (przekroczenie oznacza przegraną); po spasowaniu krupier dobiera do 17 punktów (przy miękkim 17 zatrzymuje się)', 'Wygrywa wyższa liczba punktów, remis przy równej; dwa pierwsze karty dające 21 punktów (Blackjack) wypłacane są w stosunku 1,5 do 1; możesz w każdej chwili zakończyć grę i rozliczyć się'],
     hi: ['52 पत्तों को अच्छी तरह फेंटें; आपको और डीलर को दो-दो पत्ते मिलते हैं, डीलर का एक पत्ता छिपा होता है; हर दौर में 10 का दांव लगाएं, चिप्स 100 से शुरू होते हैं', 'आप तब तक पत्ते मांगते हैं जब तक रुक न जाएं या 21 से अधिक न हो जाए (अधिक होने पर हार); रुकने के बाद डीलर 17 तक पत्ते लेता है (सॉफ्ट 17 पर रुकता है)', 'अधिक अंक वाला जीतता है, बराबर होने पर ड्रॉ; शुरुआती दो पत्तों से 21 (ब्लैकजैक) पर 1.5 गुना भुगतान; कभी भी रुककर हिसाब कर सकते हैं'],
+    uk: [
+      'Перемішана колода на 52 карти; вам і дилеру роздають по дві карти, одна карта дилера — закрита; щоразу ставка 10, на старті 100 фішок',
+      'Беріть карти, доки не скажете «досить» або не перевищите 21 (перебір — одразу поразка); після вашого «досить» дилер добирає до 17 (м’які 17 — зупиняється)',
+      'Перемагає більша сума очок, за рівної — нічия; 21 з перших двох карт (Blackjack) виплачується у 1.5 раза більше; розрахуватися можна будь-коли'
+    ],
+    sv: [
+      'En blandad kortlek med 52 kort; du och given får två kort var, ett av givens kort ligger dolt; insatsen är 10 och du börjar med 100 marker',
+      'Du drar kort tills du stannar eller går över 21 (bust förlorar direkt); när du stannar drar given till 17 (mjuk 17 stannar)',
+      'Högst summa vinner, lika är push; 21 på två kort (Blackjack) betalar 1.5×; du får lösa in när du vill'
+    ]
   },
   'y_game': {
     zh: [
@@ -4219,6 +4960,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Taşlarınızı sol, sağ ve alt kenarlara aynı anda değen tek bir grup halinde birleştirerek kazanın',
       'Y\'de teorik olarak beraberlik yoktur; tahta üç kenar grubu olmadan dolarsa berabere sayılır',
     ],
+    uk: [
+      'Трикутна дошка, по 9 точок на кожній стороні (загалом 45 точок); по черзі ставте фішки на порожні точки',
+      'З’єднайте свої камені в одне ціле, яке одночасно торкається лівої, правої та нижньої сторін, — і ви перемогли',
+      'Теоретично в Y немає нічиїх; якщо дошка заповнена, а зв’язку між трьома сторонами немає, зараховується нічия'
+    ],
+    sv: [
+      'En triangulär spelplan med 9 punkter per sida (45 totalt); turas om att placera på tomma punkter',
+      'Förena dina stenar till en grupp som samtidigt når vänster, höger och nedre sidan för att vinna',
+      'Y har inga teoretiska remier; är brädet fullt utan en grupp som når alla tre sidorna blir det oavgjort'
+    ]
   },
   'alquerque': {
     zh: [
@@ -4251,6 +5002,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Przesuń pionek wzdłuż linii na sąsiedni pusty punkt; przeskocz przez sąsiedniego wroga na pusty punkt za nim, aby go zbić',
       'Bicia są obowiązkowe; zbij lub zablokuj wszystkie pionki przeciwnika, aby wygrać; czterdzieści spokojnych ruchów to remis',
     ],
+    uk: [
+      'Дошка 5×5 — 25 точок, кожна з’єднана з сусідніми у восьми напрямках (включно з діагоналями); у кожної сторони по 10 фігур',
+      'Ходіть по лінії на сусідню порожню точку; перестрибнувши через сусідню ворожу фігуру на порожню точку за нею, ви її знімаєте',
+      'Якщо є можливість з’їсти — їсти обов’язково; перемагає той, хто з’їсть усі ворожі фігури або заблокує їх; 40 ходів без узяття — нічия'
+    ],
+    sv: [
+      'En spelplan på 5×5 med 25 punkter, varje punkt länkad till sina åtta grannar (även diagonalt); 10 pjäser per sida',
+      'Flytta längs en linje till en intilliggande tom punkt; hoppa över en intilliggande fiende till den tomma punkten bortom för att slå den',
+      'Att slå är obligatoriskt; slå eller blockera alla fiendens pjäser för att vinna; 40 drag utan slag blir oavgjort'
+    ]
   },
   'oware': {
     zh: [
@@ -4276,6 +5037,16 @@ export const HOW_TO: Record<string, HowTo> = {
     hi: ['2×6 गड्ढे, प्रत्येक गड्ढे में 4 बीज; वामावर्त बोना: एक गड्ढे के सभी बीज उठाकर, हर गड्ढे में एक-एक डालें', 'आखिरी बीज प्रतिद्वंद्वी के गड्ढे में गिरे और उस गड्ढे में ठीक 2–3 बीज हों ⇒ उन्हें उठा लें; यदि उससे पहले वाला गड्ढा भी यही शर्त पूरी करे, तो लगातार उठाते जाएँ', 'एक पक्ष के पास बोने के लिए बीज न बचें तो खेल समाप्त; अधिक बीज उठाने वाला जीतता है; प्रतिद्वंद्वी के सभी बीज उठा लेने वाली \'ग्रैंड स्लैम\' चाल की अनुमति नहीं है'],
     nl: ['2×6 putten, elke put 4 zaden; tegen de klok in zaaien: pak alle zaden uit één put en leg één zaadje in elke volgende put', 'Als het laatste zaadje in een put van de tegenstander valt en die put heeft precies 2–3 zaden ⇒ oogsten; als de put daarvoor ook voldoet, blijf oogsten', 'Het spel eindigt wanneer één partij geen zaden meer kan zaaien; wie de meeste zaden heeft verzameld, wint; de \'grand slam\'-zet die de tegenstander volledig leegrooft, is niet toegestaan'],
     pl: ['2×6 dołków, po 4 nasiona w każdym; siew przeciwnie do ruchu wskazówek zegara: podnosisz wszystkie z jednego dołka i wkładasz po jednym do kolejnych dołków', 'Jeśli ostatnie nasiono wpadnie do dołka przeciwnika, a w tym dołku są wtedy dokładnie 2–3 nasiona ⇒ zabierasz je; jeśli poprzedni dołek też spełnia ten warunek, zabierasz dalej kolejno', 'Gra kończy się, gdy jedna strona nie ma nic do zasiania; wygrywa ten, kto zebrał więcej nasion; ruch „wielkiego szlema”, który zabiera przeciwnikowi wszystkie nasiona, jest niedozwolony'],
+    uk: [
+      '2×6 ямок, у кожній по 4 насінини; розсівайте проти годинникової стрілки — по одній насінині в кожну ямку',
+      'Якщо останнє насіння падає у ворожу ямку, де вже є рівно 2–3 насінини, їх забирають; якщо попередня ямка теж підходить, забирають і з неї, і так далі',
+      'Гра закінчується, коли один із гравців не може сіяти; перемагає той, хто захопив більше насіння; хід, що забирає всі насінини суперника («великий шолом»), заборонений'
+    ],
+    sv: [
+      '2×6 gropar, 4 frön i varje; så moturs med ett frö per grop',
+      'Om det sista fröet landar i en fientlig grop som redan har 2 eller 3 frön fångas de; fortsätt fånga bakåt så länge det stämmer',
+      'Spelet slutar när en spelare inte kan så; flest fångade frön vinner; ett drag som tar alla motståndarens frön (”grand slam”) är inte tillåtet'
+    ]
   },
   'santorini': {
     zh: [
@@ -4313,6 +5084,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cada turno: mova um construtor um passo (oito direções, suba no máximo um nível, nunca entre em uma cúpula), depois construa um nível em uma célula adjacente',
       'Um construtor que atinge o nível 3 vence; um jogador sem movimento ou construção legal perde',
     ],
+    uk: [
+      'Дошка 5×5, у кожної сторони по 2 будівельники; на старті їх по черзі розставляють на дошці',
+      'Щохід: пересуньте одного будівельника на один крок (у 8 напрямках, угору щонайбільше на 1 рівень, у купол заходити не можна), а потім надбудуйте один рівень на сусідній клітинці',
+      'Щойно будь-який будівельник досягає 3-го рівня — перемога; якщо у свій хід немає легального ходу або будівництва — поразка'
+    ],
+    sv: [
+      'En spelplan på 5×5; varje sida har 2 byggare som placeras växelvis i starten',
+      'Varje tur: flytta en byggare ett steg (åtta riktningar, uppåt högst 1 nivå, aldrig in i en kupol) och bygg sedan en nivå på en intilliggande ruta',
+      'Når en byggare nivå 3 vinner du; en spelare utan lagligt drag eller laglig byggnad förlorar'
+    ]
   },
   'yavalath': {
     zh: [
@@ -4335,6 +5116,16 @@ export const HOW_TO: Record<string, HowTo> = {
     tr: ['Altıgen tahta (yarıçap 4, toplam 61 kare); iki taraf sırayla boş karelere taş koyar', 'Önce dört taşı bir çizgiye (altı yönde) dizene kazanır', 'Ancak taşını koyduğunda önce üç taşlık bir çizgi oluşturursan (ve dörtlü değilse), anında kaybedersin—bu yüzden sadece saldırıya odaklanamazsın; tahta dolduğunda hâlâ dörtlü yoksa berabere'],
     nl: ['Zeshoekig bord (straal 4, in totaal 61 velden); beide spelers plaatsen om de beurt een steen op een leeg veld', 'Wie als eerste vier stenen op een rij heeft (in zes richtingen), wint', 'Maar als jouw zet eerst een rij van drie stenen vormt (en geen vier op een rij), verlies je onmiddellijk — dus je kunt niet alleen maar aanvallen; als het bord vol is zonder vier op een rij, is het gelijkspel'],
     pl: ['Sześciokątna plansza (promień 4, łącznie 61 pól); gracze na zmianę stawiają kamienie na pustych polach', 'Wygrywa ten, kto pierwszy ustawi 4 kamienie w linii (w sześciu kierunkach)', 'Jeśli jednak twój ruch najpierw utworzy linię 3 kamieni (a nie 4), natychmiast przegrywasz — więc nie możesz skupiać się tylko na ataku; jeśli plansza zostanie zapełniona bez linii 4, jest remis'],
+    uk: [
+      'Шестикутна дошка (радіус 4, загалом 61 клітинка); по черзі ставте фішки на порожні клітинки',
+      'Перемагає той, хто першим складе 4 фішки в лінію (у шести напрямках)',
+      'Але якщо ваш хід першим утворює 3 у ряд (і це не 4 у ряд), ви одразу програєте — тож не можна думати лише про наступ; якщо дошка заповнена, а 4 у ряд немає — нічия'
+    ],
+    sv: [
+      'En hexagonformad spelplan (radie 4, 61 rutor); spelarna turas om att placera på tomma rutor',
+      'Den som först får 4 i rad (sex riktningar) vinner',
+      'Men om ditt drag först bildar 3 i rad (och inte 4) förlorar du direkt — du kan alltså inte bara tänka på attack; är brädet fullt utan 4 i rad blir det oavgjort'
+    ]
   },
   'battleship': {
     zh: [
@@ -4363,6 +5154,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Oyuncular sırayla bir hücreye ateş eder; gemi hücreleri çarpı ile, isabet alamayanlar nokta ile işaretlenir; siz ilk ateş edersiniz',
       'Düşmanın 17 gemi hücresinin tamamını batırarak kazanın; kendi gemi hücrelerinizin tamamını kaybetmek oyunu kaybettirir',
     ],
+    uk: [
+      'Морська карта 10×10; у кожної сторони 5 кораблів розміром 5 / 4 / 3 / 3 / 2 клітинки, розставлених по горизонталі або вертикалі без перетинів',
+      'По черзі стріляйте в одну клітинку: влучання в клітинку корабля позначається червоним хрестиком, промах — крапкою; першим стріляє гравець',
+      'Потопіть усі 17 ворожих корабельних клітинок — перемога; якщо суперник потопить усі ваші — поразка'
+    ],
+    sv: [
+      'En sjökarta på 10×10; varje sida har 5 fartyg på 5 / 4 / 3 / 3 / 2 rutor, utplacerade vågrätt eller lodrätt utan överlappning',
+      'Turas om att skjuta på en ruta; träff på ett fartyg markeras med ett rött kryss, miss med en prick; du skjuter först',
+      'Sänk alla fiendens 17 fartygsrutor för att vinna; blir alla dina egna sänkta förlorar du'
+    ]
   },
   'hex': {
     zh: [
@@ -4387,6 +5188,16 @@ export const HOW_TO: Record<string, HowTo> = {
     vi: ['Bàn cờ hình thoi 11×11; người đi trước màu ấm cần nối liền hai bên trái phải, người đi sau màu lạnh cần nối liền hai bên trên dưới', 'Mỗi lượt đặt một quân vào ô trống bất kỳ; quân cùng màu liền kề theo sáu hướng thì tạo thành một khối', 'Người đầu tiên nối liền được hai cạnh đối diện của mình sẽ thắng; cấu trúc lục giác đảm bảo không có hòa cờ'],
     nl: ['11×11 ruitvormig bord; de speler met de warme kleur die begint, moet de linker- en rechterkant met elkaar verbinden, de speler met de koude kleur moet de boven- en onderkant verbinden', 'Elke beurt wordt één steen op een willekeurig leeg veld geplaatst; stenen van dezelfde kleur die in zes richtingen aangrenzen, vormen één groep', 'Wie als eerste zijn twee tegenoverliggende zijden met elkaar verbindt, wint; de zeshoekige topologie garandeert dat er geen gelijkspel mogelijk is'],
     pl: ['11×11 rombowa plansza; gracz pierwszy (ciepłe kolory) ma połączyć lewą i prawą stronę, gracz drugi (zimne kolory) górę i dół', 'W każdej turze kładzie się jeden kamień na dowolnym pustym polu; kamienie tego samego koloru sąsiadujące w sześciu kierunkach tworzą jedną grupę', 'Wygrywa ten, kto pierwszy połączy swoje dwa przeciwległe boki; topologia heksagonalna gwarantuje brak remisu'],
+    uk: [
+      'Ромбічна дошка 11×11; перший гравець (теплий колір) має з’єднати лівий і правий боки, другий (холодний колір) — верхній і нижній',
+      'Щохід ставте одну фішку на будь-яку порожню клітинку; сусідні фішки одного кольору в шести напрямках утворюють одне ціле',
+      'Перемагає той, хто першим з’єднає свої дві протилежні сторони; топологія шестикутної сітки гарантує, що нічиїх не буває'
+    ],
+    sv: [
+      'En rombformad spelplan på 11×11; den första spelaren med varm färg ska förbinda vänster och höger sida, den andra med kall färg över- och undersidan',
+      'Varje tur placerar du en sten på valfri tom ruta; grannar av samma färg i sex riktningar bildar en grupp',
+      'Den som först förbinder sina två motstående sidor vinner; den hexagonala topologin utesluter oavgjort'
+    ]
   },
   'nine_holes': {
     zh: [
@@ -4419,6 +5230,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Poi i giocatori si alternano muovendo: tocca il tuo pezzo, poi una cella vuota adiacente (niente diagonali)',
       'Tre in fila vince; se un giocatore non può muovere e non esiste una linea, la partita è patta',
     ],
+    uk: [
+      'Дошка 3×3, у кожної сторони по 3 фішки; спершу всі 3 фішки розставляють на порожні клітинки',
+      'Потім по черзі ходять: натисніть на свою фішку, а потім на сусідню порожню клітинку (вгору, вниз, ліворуч, праворуч, без діагоналей)',
+      'Перемагає той, хто першим складе 3 фішки в ряд у будь-якому рядку, стовпці або на діагоналі; якщо ходити нічим, а лінії немає — нічия'
+    ],
+    sv: [
+      'En spelplan på 3×3; varje sida har 3 pjäser och först placeras alla 3 på tomma rutor',
+      'Sedan turas ni om att flytta: tryck på din pjäs och sedan på en intilliggande tom ruta (vågrätt eller lodrätt, inte diagonalt)',
+      '3 i rad i valfri rad, kolumn eller diagonal vinner; kan ingen flytta och ingen linje finns blir det oavgjort'
+    ]
   },
   'order_chaos': {
     zh: [
@@ -4446,6 +5267,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Düzen, herhangi bir beşli sıra (satır, sütun veya köşegen, her iki sembol) ister; Kaos bunu engellemelidir',
       'Beşli sıra anında Düzen için kazançtır; beşli sıra olmadan dolu bir tahta Kaos için kazançtır',
     ],
+    uk: [
+      'Дошка 6×6; обидві сторони кожним ходом можуть ставити X або O — знак обирають самі',
+      '«Порядок» має домогтися появи будь-якої п’ятірки в ряд (по горизонталі, вертикалі або діагоналі, байдуже, X чи O); «Хаос» має цьому завадити',
+      'Щойно з’являється п’ятірка — «Порядок» одразу перемагає; якщо дошка заповнена, а п’ятірки немає — перемагає «Хаос»'
+    ],
+    sv: [
+      'En spelplan på 6×6; båda sidor får varje tur placera antingen X eller O',
+      'Ordning vill få fram fem i rad (rad, kolumn eller diagonal, oavsett X eller O); Kaos ska förhindra det',
+      'Så snart fem i rad uppstår vinner Ordning direkt; är brädet fullt utan fem i rad vinner Kaos'
+    ]
   },
   'sim': {
     zh: [
@@ -4478,6 +5309,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gracze na zmianę kolorują jedną wolną krawędź; ten, kto ukończy trójkąt w swoim kolorze, przegrywa',
       'Po pokolorowaniu wszystkich 15 krawędzi jednokolorowy trójkąt jest nieunikniony, więc każda gra ma zwycięzcę',
     ],
+    uk: [
+      '6 точок утворюють правильний шестикутник, кожну пару точок з’єднано ребром — загалом 15 ребер',
+      'Двоє по черзі зафарбовують вільне ребро у свій колір; хто першим утворить трикутник свого кольору, той програє',
+      'Коли зафарбовано всі 15 ребер, однокольорового трикутника уникнути неможливо, тож переможець буде завжди — нічиїх немає'
+    ],
+    sv: [
+      '6 punkter bildar en hexagon, varje par av punkter är förbundna — 15 kanter totalt',
+      'Spelarna turas om att färga en ledig kant i sin färg; den som först bildar en triangel i sin egen färg förlorar',
+      'När alla 15 kanter är färgade är en enfärgad triangel oundviklig, så varje spel har en vinnare — oavgjort finns inte'
+    ]
   },
   'quarto': {
     zh: ['4×4 棋盘、16 枚棋子；每枚由四个二元属性组成：浅/深色、圆/方形、矮/高、实心/空心', '每回合先把一枚未使用的棋子交给对手，对手必须把它放到空格；然后轮到对手选子给你', '任意一行、列或斜线 4 枚棋子共享任一属性（颜色、形状、高矮、空心）即获胜', '16 格放满仍无成线判和', 'AI：选子时尽量给对手「最少成线机会」的棋子，落子时先找能立刻成线的位置'],
@@ -4508,6 +5349,20 @@ export const HOW_TO: Record<string, HowTo> = {
       '16 kare dolarsa ve çizgi oluşmazsa, berabere',
       'AI: rakibe en az kazanma yanıtı olan taşı verir ve mümkünse bir çizgiyi tamamlamak için yerleştirir',
     ],
+    uk: [
+      'Дошка 4×4, 16 фігур; кожна має чотири пари властивостей: світла/темна, кругла/квадратна, низька/висока, суцільна/порожниста',
+      'Щохід ви спершу віддаєте суперникові невикористану фігуру, і він мусить поставити її на порожню клітинку; потім уже він вибирає фігуру для вас',
+      '4 фігури в будь-якому рядку, стовпці або на діагоналі, що мають спільну властивість (колір, форму, висоту або порожнистість), — перемога',
+      'Якщо всі 16 клітинок заповнені, а лінії немає — нічия',
+      'ШІ: вибираючи фігуру, намагається дати суперникові ту, що дає «найменше шансів скласти лінію», а ставлячи — першою шукає місце, де може одразу скласти лінію'
+    ],
+    sv: [
+      'Spelplan 4×4, 16 pjäser; varje pjäs har fyra binära egenskaper: ljus/mörk, rund/fyrkantig, låg/hög, solid/ihålig',
+      'Varje tur lämnar du en oanvänd pjäs till motståndaren, som måste lägga den på en tom ruta; sedan väljer motståndaren en pjäs åt dig',
+      '4 pjäser i rad, kolumn eller diagonal som delar någon egenskap (färg, form, höjd eller ihålighet) vinner',
+      'Fylls alla 16 rutor utan en linje blir det oavgjort',
+      'AI: ger motståndaren pjäsen med minst antal vinstchanser och placerar för att bilda en linje när det går'
+    ]
   },
   'quoridor': {
     zh: ['9×9 棋盘；红方从下方中路出发，目标是走到最上面一行；黄方相反', '每回合二选一：走一格（上下左右），或放一道墙；双方各 10 道墙', '相邻有对手且落点空，可以跳过；跳不过去时可斜走到对手两侧的空位', '墙长 2 格，不能重叠或交叉，也不许把任何一方完全堵死（放墙前双方各做一次寻路）', '先到对方底线者胜；200 手仍无胜者判和'],
@@ -4532,6 +5387,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ściany obejmują dwa pola; nie mogą się nakładać ani krzyżować, i nie możesz całkowicie odciąć żadnego gracza (przed postawieniem ściany sprawdzana jest ścieżka dla obu)',
       'Pierwszy, który dotrze do przeciwległego rzędu, wygrywa; 200 posunięć bez zwycięzcy to remis',
     ],
+    uk: [
+      'Дошка 9×9; червоний стартує знизу посередині й має дійти до найвищого рядка; жовтий — навпаки',
+      'Щохід — на вибір: крок на одну клітинку (вгору, вниз, ліворуч, праворуч) або стіна; у кожної сторони по 10 стін',
+      'Якщо поруч стоїть суперник, а клітинка за ним порожня, можна через нього перестрибнути; якщо стрибок заблоковано — можна піти по діагоналі на вільне місце збоку від нього',
+      'Стіна завдовжки 2 клітинки; її не можна накладати на іншу чи перехрещувати, а також повністю відрізати будь-кого з гравців (перед постановкою стіни перевіряють наявність шляху для обох)',
+      'Перемагає той, хто першим дійде до дальнього рядка; якщо за 200 ходів переможця немає — нічия'
+    ],
+    sv: [
+      'Spelplan 9×9; röd startar nederst i mitten och ska nå översta raden; gul åt motsatt håll',
+      'Varje tur: flytta en ruta vågrätt eller lodrätt, eller placera en vägg; 10 väggar var',
+      'Om motståndaren står intill och rutan bakom är tom får du hoppa; är hoppet blockerat får du gå diagonalt till en ledig ruta bredvid motståndaren',
+      'Väggar är 2 rutor långa; de får inte överlappa eller korsa varandra, och ingen spelare får stängas in helt (bådas väg kontrolleras innan väggen läggs)',
+      'Den som först når den bortre raden vinner; efter 200 drag utan vinnare blir det oavgjort'
+    ]
   },
   'dots_boxes': {
     zh: ['6×6 个点，相邻点之间画边；共 60 条边', '双方轮流画一条未画的边；补上某格第 4 条边得 1 格，并立刻再走一回合', '25 格全部有主后结束；格多者胜（25 为奇数，不会平局）', 'AI：优先补格，其次避免给对手送出第 3 条边'],
@@ -4555,6 +5424,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Koniec, gdy wszystkie 25 pól jest zdobytych; wygrywa ten z większą liczbą pól (25 jest nieparzyste, więc nie ma remisu)',
       'AI: najpierw zdobywa pola, w przeciwnym razie unika oddania trzeciej krawędzi',
     ],
+    uk: [
+      '6×6 точок, між сусідніми точками малюють лінії; загалом 60 ліній',
+      'Двоє по черзі малюють ще не намальовану лінію; хто домалював 4-ту сторону клітинки, забирає 1 клітинку й одразу ходить ще раз',
+      'Гра закінчується, коли всі 25 клітинок мають господаря; перемагає той, у кого більше клітинок (25 — непарне число, тож нічиїх не буває)',
+      'ШІ: спершу забирає готові клітинки, а якщо їх немає — уникає ходів, що дарують суперникові 3-тю сторону'
+    ],
+    sv: [
+      '6×6 punkter; dra streck mellan intilliggande punkter; 60 streck totalt',
+      'Spelarna turas om att dra ett oanvänt streck; den som fullbordar en rutas 4:e sida får 1 ruta och ett extra drag direkt',
+      'Spelet slutar när alla 25 rutor har en ägare; flest rutor vinner (25 är udda, så oavgjort kan inte uppstå)',
+      'AI: tar rutor först och undviker annars att bjuda motståndaren på en 3:e sida'
+    ]
   },
   'tripod': {
     zh: ['三角盘 28 格；三方各 3 子，A→B→C 轮转；六向相邻', '每回合：走一格到相邻空格，或跳过相邻敌子落在同方向第 2 格（须为空）', '被跳过的敌子移出；吃子 +1；若被吃者当时是仍在场唯一最高分，再 +1 赏金', '先到 4 分胜；只剩一家有子也胜；72 手后比分数→比场上子数→仍同则和局'],
@@ -4578,6 +5459,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Przeskoczony wróg jest usuwany; zdobycie +1; jeśli ofiara miała unikalny najwyższy wynik wśród żyjących graczy, +1 premia',
       'Pierwszy do 4 wygrywa; ostatni gracz z pionkami również wygrywa; po 72 posunięciach porównaj wynik, potem pionki, potem remis',
     ],
+    uk: [
+      'Трикутна дошка на 28 клітинок; три сторони, у кожної по 3 фішки, ходи почергово A→B→C; сусідство у шести напрямках',
+      'Щохід: крок на одну клітинку до сусідньої порожньої або стрибок через сусіднього ворога на 2-гу клітинку в тому самому напрямку (вона має бути порожньою)',
+      'Перестрибнутого ворога знімають із дошки; взяття дає +1; якщо переможений на той момент був єдиним найкращим за очками серед тих, хто ще в грі, — ще +1 бонус',
+      'Хто першим набере 4 очки — перемагає; якщо залишився єдиний гравець із фішками — він теж перемагає; після 72 ходів порівнюють очки, потім кількість фішок на дошці, а якщо однаково — нічия'
+    ],
+    sv: [
+      'En triangelformad spelplan med 28 rutor; tre sidor med 3 pjäser var, turordning A→B→C; grannskap i sex riktningar',
+      'Varje tur: steg till en intilliggande tom ruta, eller hoppa över en intilliggande fiende till 2:a rutan i samma riktning (måste vara tom)',
+      'Den överhoppade fienden tas bort; ett slag ger +1; om offret då var den enda spelaren med högst poäng bland dem som är kvar i spelet ges ytterligare +1 i belöning',
+      'Först till 4 poäng vinner; den sista spelaren med pjäser vinner också; efter 72 drag jämförs poäng, sedan antalet pjäser på planen, och är det lika blir det oavgjort'
+    ]
   },
   'haul': {
     zh: ['6×6，双方各 1 骑士、1 箱子、1 目标；红先', '每回合三选一：跃（骑士 L 形跳空格）/ 顶（相邻箱子向正后方推 1 格）/ 拽（骑士后退 1 格，箱子跟进到原格）', '箱子不能出界、不能叠；可以顶/拽对方的箱子；行动结束自己的箱子在自己目标上即胜', '回合开始自己的箱子已在目标（被对方推上）也胜；每人 60 手未分胜负或双方连续两轮无合法行动为和局'],
@@ -4601,6 +5494,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skrzynie nie mogą opuszczać planszy ani się układać; możesz pchać/ciągnąć skrzynię przeciwnika; własna skrzynia na własnym celu wygrywa',
       'Jeśli twoja skrzynia jest już na twoim celu na początku tury (tam pchnięta), wygrywasz; 60 ruchów każdego bez wygranej lub dwie pełne rundy bez legalnego działania = remis',
     ],
+    uk: [
+      '6×6, у кожної сторони 1 лицар, 1 ящик і 1 ціль; першими ходять червоні',
+      'Щохід — три варіанти: стрибок (лицар ходом літерою «Г» на порожню клітинку) / штовхання (сусідній ящик уперед на 1 клітинку, якщо позаду нього порожньо) / тягнення (лицар відступає на 1 клітинку, а ящик пересувається на його попередню клітинку)',
+      'Ящики не можуть виходити за межі дошки чи ставитися один на один; можна штовхати й тягнути ящик суперника; якщо після вашого ходу ваш ящик стоїть на вашій цілі — ви перемагаєте',
+      'Якщо на початку вашого ходу ваш ящик уже стоїть на цілі (його туди штовхнув суперник), ви теж перемагаєте; якщо кожен зробив по 60 ходів без перемоги або обидва зробили два повні кола без легальних дій — нічия'
+    ],
+    sv: [
+      '6×6; varje sida har 1 riddare, 1 låda och 1 mål; röd börjar',
+      'Varje tur har du tre val: hoppa (riddaren i L-form till en tom ruta), knuffa (intilliggande låda framåt 1 ruta om rutan bakom är tom) eller dra (riddaren backar 1 ruta och lådan följer med till den gamla rutan)',
+      'Lådor får inte lämna planen eller staplas; du får knuffa och dra motståndarens låda; står din egen låda på ditt eget mål efter draget vinner du',
+      'Om din låda redan står på ditt mål när din tur börjar (framknuffad av motståndaren) vinner du också; 60 drag var utan vinst, eller två hela rundor utan lagliga drag, ger oavgjort'
+    ]
   },
   'muster': {
     zh: ['5×5，红下黑上；每方 将/车/马/兵 各一；12 张令（四种兵各 3 张）', '回合开始看牌架 4 张：只能选一张「己方有该子且有合法落点」的令，走该兵种一子', '走完弃令、牌架左移、补一张；抽牌堆空则把弃牌洗回；吃到将立即胜', '四张令都无子可走：弃最左一张、补一张、换手；连续 40 手无吃子为和局'],
@@ -4618,7 +5523,19 @@ export const HOW_TO: Record<string, HowTo> = {
     ru: ['5×5, красные внизу; у каждой стороны K/Л/К/П; 12 карт (по три)', 'В свой ход выбери одну из четырёх открытых карт с допустимым ходом и двинь эту фигуру', 'Сбрось карту, сдвинь ряд, добери; перетасуй сброс; съешь короля — победа', 'Нет ходовой карты: сбрось левую, добери, передай ход; 40 полуходов без взятия — ничья'],
     ar: ['5×5، الأحمر أسفل؛ لكل طرف ملك/رخ/حصان/بيدق؛ 12 بطاقة (ثلاث لكل نوع)', 'كل دور اختر واحدة من أربع بطاقات ظاهرة لها حركة قانونية ثم حرّك ذلك النوع', 'تخلص من البطاقة، أزح الرف، اسحب واحدة؛ أعد خلط المتروك عند نفاد الكومة؛ أسر الملك يفوز', 'لا بطاقة قابلة للعب: تخلص من اليسرى، اسحب، مرّر؛ 40 نصف نقلة بلا أسر = تعادل'],
     ja: ['5×5、赤が下；各側に王/車/馬/兵；命令カード12枚（各3枚）', '毎手、合法手のある表向き4枚から1枚選び、その兵種を1つ動かす', 'カードを捨て、列を左へ、1枚引く；山が尽きたら捨て札を再シャッフル；王を取れば勝ち', 'どのカードも動かせない：左端を捨てて1枚引き、手番交代；40手捕獲なしで引き分け'],
-    ko: ['5×5, 빨강 아래; 각 진영 왕/차/마/병; 명령 카드 12장(각 3장)', '매 턴 합법 수가 있는 공개 카드 4장 중 하나를 골라 그 병종을 하나 움직임', '카드를 버리고 줄을 왼쪽으로, 한 장 뽑기; 더미가 비면 버린 더미 재섞기; 왕을 잡으면 승리', '낼 카드가 없으면 맨 왼쪽 버리고 한 장 뽑아 넘김; 40수 포획 없으면 무승부']
+    ko: ['5×5, 빨강 아래; 각 진영 왕/차/마/병; 명령 카드 12장(각 3장)', '매 턴 합법 수가 있는 공개 카드 4장 중 하나를 골라 그 병종을 하나 움직임', '카드를 버리고 줄을 왼쪽으로, 한 장 뽑기; 더미가 비면 버린 더미 재섞기; 왕을 잡으면 승리', '낼 카드가 없으면 맨 왼쪽 버리고 한 장 뽑아 넘김; 40수 포획 없으면 무승부'],
+    uk: [
+      '5×5, червоні знизу, чорні зверху; у кожної сторони по одному королю, турі, коню й пішаку; 12 карт наказів (по 3 карти кожного з чотирьох родів військ)',
+      'На початку ходу ви бачите 4 карти на стенді: можна вибрати лише наказ, для якого у вас є така фігура й легальне поле для ходу, і пересунути одну фігуру цього роду',
+      'Після ходу наказ скидають, стенд зсувається ліворуч і добирається одна карта; коли колода порожня, скинуті карти перемішують і повертають; з’їсти короля — одразу перемога',
+      'Якщо жодна з чотирьох карт не дає ходу: скиньте найлівішу, доберіть одну й передайте хід; 40 ходів без узяття — нічия'
+    ],
+    sv: [
+      '5×5, rött nederst och svart överst; varje sida har en av varje: kung, torn, häst, bonde; 12 orderkort (3 av varje av de fyra pjästyperna)',
+      'I början av din tur ser du 4 kort på stället: du får bara välja ett kort vars pjäs du har och som har ett lagligt drag, och sedan flytta en pjäs av den typen',
+      'Efter draget slängs kortet, raden skjuts åt vänster och ett nytt kort dras; när kortleken är slut blandas de kastade korten tillbaka; att slå kungen vinner direkt',
+      'Om inget av de fyra korten kan flyttas: släng det vänstraste, dra ett nytt och lämna över turen; 40 drag utan slag blir oavgjort'
+    ]
   },
   'the_green': {
     zh: ['7×7 每格有数字 1–3，约 8% 是沙坑；发球台 S 固定，洞 H 离 S 至少 5 格', '点落点：方向八选一，必须恰好走「脚下数字」格，路径与落点都不能过沙', '必须正好落在洞上才算进洞；每洞 par = 最短杆数，预算 par+3', '9 洞至少过 7 洞通关；每洞 100 分，剩余预算每杆 +10'],
@@ -4637,7 +5554,19 @@ export const HOW_TO: Record<string, HowTo> = {
     ru: ['Сетка 7×7 с числами 1–3, ~8% песка; ти S фиксирован, лунка H не ближе 5 клеток', 'Нажми цель: одно из 8 направлений, ровно на своё число; песок блокирует', 'Нужно попасть точно в лунку; пар = минимум ударов, бюджет = пар+3', 'Пройди 7 из 9 лунок; 100 за лунку и +10 за сэкономленный удар'],
     ar: ['شبكة 7×7 بأرقام 1–3 و~8% رمل؛ نقطة البداية S ثابتة والحفرة H على 5 خانات', 'اضغط هدفاً: أحد 8 اتجاهات، بمسافة رقمك تماماً؛ الرمل يمنع', 'يجب الهبوط على الحفرة تماماً؛ المعيار = أقل ضربات، الميزانية = المعيار+3', 'أكمل 7 من 9 حفر؛ 100 لكل حفرة و+10 لكل ضربة موفرة'],
     ja: ['7×7 に数字1–3、約8%が砂；ティーS固定、ホールHは5マス以上', '着点をタップ：8方向の一つ、足元の数字ちょうど；砂は通過も着地も不可', 'ホールにちょうど止まればイン；パー=最短打数、予算=パー+3', '9ホール中7つでクリア；1ホール100点＋余り1打10点'],
-    ko: ['7×7에 숫자 1–3, 약 8% 모래; 티 S 고정, 홀 H는 5칸 이상', '목표를 탭: 8방향 중 하나, 발밑 숫자만큼; 모래는 통과·착지 불가', '홀에 정확히 멈춰야 인; 파=최소 타수, 예산=파+3', '9홀 중 7홀 클리어; 홀당 100점 + 남은 타당 10점']
+    ko: ['7×7에 숫자 1–3, 약 8% 모래; 티 S 고정, 홀 H는 5칸 이상', '목표를 탭: 8방향 중 하나, 발밑 숫자만큼; 모래는 통과·착지 불가', '홀에 정확히 멈춰야 인; 파=최소 타수, 예산=파+3', '9홀 중 7홀 클리어; 홀당 100점 + 남은 타당 10점'],
+    uk: [
+      'Сітка 7×7, у кожній клітинці число 1–3, приблизно 8% — піщані пастки; старт S фіксований, лунка H щонайменше за 5 клітинок від S',
+      'Натисніть на місце приземлення: напрямок обирають із 8, треба пройти рівно стільки клітинок, яке число під ногами; і шлях, і місце приземлення не можуть зачіпати пісок',
+      'Щоб потрапити в лунку, треба приземлитися точно на неї; для кожної лунки par = найкоротша кількість ударів, бюджет — par+3',
+      'З 9 лунок треба пройти щонайменше 7 — рівень пройдено; кожна лунка дає 100 очок, а за кожен невитрачений удар бюджету — ще +10'
+    ],
+    sv: [
+      'Ett 7×7-rutnät där varje ruta har ett tal 1–3, cirka 8 % är sandfickor; tee S är fast och hål H ligger minst 5 rutor från S',
+      'Tryck på landningsrutan: välj en av 8 riktningar och färdas exakt lika många rutor som talet du står på; varken vägen eller landningen får gå över sand',
+      'Du måste landa exakt på hålet; för varje hål är par = kortaste antalet slag och budgeten par+3',
+      'Klara minst 7 av 9 hål för att klara nivån; 100 poäng per hål och +10 för varje oanvänt slag i budgeten'
+    ]
   },
   'curb_kiss': {
     zh: ['按住蓄力，松手后小车按初速度滑行、摩擦减速直到停下', '赛道末端有多条得分带，越靠后分越高（50/100/200/300）', '最后一条带外沿是悬崖线：停在红线外本回合 0 分；没到第一条带只有 10 分', '一局 5 回合累计总分；距红线越近越刺激'],
@@ -4656,7 +5585,19 @@ export const HOW_TO: Record<string, HowTo> = {
     ru: ['Держите для заряда; после отпускания машина скользит и тормозит', 'Зоны ближе к концу дают больше (50/100/200/300)', 'За последней зоной — обрыв: 0 очков; до первой — 10', 'Пять раундов за заезд; чем ближе к линии, тем лучше'],
     ar: ['اضغط للشحن؛ عند الإفلات تنزلق السيارة وتتوقف', 'المناطق الأخيرة تساوي أكثر (50/100/200/300)', 'بعد آخر منطقة: 0 نقاط؛ قبل الأولى: 10', 'خمس جولات؛ الأقرب إلى الخط أفضل'],
     ja: ['押して溜め、離すと車が滑って止まる', '終盤の帯ほど高得点（50/100/200/300）', '最後の帯の外は崖：0点；最初の帯未満は10点', '1局5ラウンド；線に近いほど良い'],
-    ko: ['길게 눌러 충전, 놓으면 차가 미끄러져 정지', '끝쪽 띠일수록 고득점(50/100/200/300)', '마지막 띠 밖은 절벽: 0점; 첫 띠 전은 10점', '한 판 5라운드; 선에 가까울수록 좋음']
+    ko: ['길게 눌러 충전, 놓으면 차가 미끄러져 정지', '끝쪽 띠일수록 고득점(50/100/200/300)', '마지막 띠 밖은 절벽: 0점; 첫 띠 전은 10점', '한 판 5라운드; 선에 가까울수록 좋음'],
+    uk: [
+      'Тримайте палець, щоб накопичити силу; після відпускання машинка котиться з початковою швидкістю, а тертя сповільнює її до зупинки',
+      'Наприкінці траси є кілька зон очок — що далі, то більше (50/100/200/300)',
+      'Зовнішній край останньої зони — лінія обриву: зупинка за червоною лінією дає 0 очок за цей раунд; якщо не дісталися першої зони — лише 10 очок',
+      'Одна партія — 5 раундів із підсумовуванням очок; що ближче до червоної лінії, то азартніше'
+    ],
+    sv: [
+      'Håll inne för att ladda; när du släpper glider bilen med sin starthastighet och friktionen bromsar den till stopp',
+      'I slutet av banan finns flera poängzoner — ju längre fram, desto mer (50/100/200/300)',
+      'Ytterkanten av den sista zonen är stupkanten: stannar du bortom den röda linjen får du 0 poäng denna runda; når du inte första zonen får du bara 10 poäng',
+      'En omgång består av 5 rundor med sammanlagd poäng; ju närmare den röda linjen, desto mer spänning'
+    ]
   },
   'pentago': {
     zh: ['6×6 棋盘分四个 3×3 象限；每回合先落一子，再转一个象限 90°（必须转）', '旋转顺时针/逆时针都行；旋转会同时改变双方棋子位置', '两步都完成后判五连（横/竖/斜 ≥5）；只有行动方成五即胜', '若旋转后双方都成五，行动方胜；棋盘下满无人五连为和局'],
@@ -4675,7 +5616,19 @@ export const HOW_TO: Record<string, HowTo> = {
     ru: ['Поле 6×6 из четырёх квадрантов 3×3; за ход поставь шарик и поверни квадрант на 90° (обязательно)', 'Поворот по или против часовой; двигаются оба цвета', 'После двух шагов проверь пять в ряд; засчитывается пять сделавшего ход', 'Если пять у обоих — победа сделавшего ход; полное поле без пяти — ничья'],
     ar: ['لوحة 6×6 بأربعة أرباع 3×3؛ كل دور ضع كرة ثم أدر ربعاً 90° (إلزامي)', 'أدر مع أو عكس عقارب الساعة؛ يتحرك الجانبان', 'افحص خمسة على خط بعد الخطوتين؛ تُحتسب خمسة اللاعب فقط', 'إذا كان الخمسة للطرفين يفوز المتحرك؛ لوحة ممتلئة بلا خمسة = تعادل'],
     ja: ['6×6 を3×3の四象限に分割；毎手まず置き、次にどこか一象限を90°回す（必須）', '時計回り・反時計回りどちらでも可；双方の石が動く', '二段階の後に五並びを判定；手番側の五並びのみ勝ち', '回転後に双方が五並びなら手番側の勝ち；満盤で五並びなしは引き分け'],
-    ko: ['6×6 판을 3×3 네 사분면으로; 매 턴 놓은 뒤 한 사분면을 90° 회전(필수)', '시계/반시계 모두 가능; 양쪽 말이 함께 움직임', '두 단계 후 다섯 개를 판정; 둔 쪽의 다섯만 승리', '회전 후 둘 다 다섯이면 둔 쪽 승; 가득 차고 다섯 없으면 무승부']
+    ko: ['6×6 판을 3×3 네 사분면으로; 매 턴 놓은 뒤 한 사분면을 90° 회전(필수)', '시계/반시계 모두 가능; 양쪽 말이 함께 움직임', '두 단계 후 다섯 개를 판정; 둔 쪽의 다섯만 승리', '회전 후 둘 다 다섯이면 둔 쪽 승; 가득 차고 다섯 없으면 무승부'],
+    uk: [
+      'Дошка 6×6 поділена на чотири квадранти 3×3; щохід спершу ставте кульку, а потім поверніть один квадрант на 90° (повертати обов’язково)',
+      'Повертати можна як за годинниковою стрілкою, так і проти; поворот одночасно змінює позиції кульок обох сторін',
+      'Після обох кроків перевіряють п’ятірку в ряд (по горизонталі, вертикалі або діагоналі ≥5); перемагає, лише якщо п’ятірка утворилася в того, хто ходив',
+      'Якщо після повороту п’ятірка є в обох, перемагає той, хто ходив; якщо дошка заповнена, а п’ятірки немає — нічия'
+    ],
+    sv: [
+      'En spelplan på 6×6 i fyra kvadranter på 3×3; varje tur placerar du en kula och roterar sedan en kvadrant 90° (obligatoriskt)',
+      'Du får rotera medurs eller moturs; rotationen flyttar båda sidornas kulor',
+      'Efter båda stegen kontrolleras fem i rad (rad, kolumn eller diagonal ≥5); bara den som gjort draget kan vinna med sin femma',
+      'Om båda har fem efter rotationen vinner den som gjorde draget; fullt bräde utan femma blir oavgjort'
+    ]
   },
   'banqi': {
     zh: ['4×8 棋盘、32 枚象棋棋子全部背面朝下；红黑各 16 子', '先手翻一枚定颜色；之后每回合可翻一枚暗子、走一格、或吃相邻敌子', '等级：將>士>象>車>馬>炮>兵；兵可吃將，將不能吃兵；炮隔恰好一个子跳吃，不能吃相邻', '暗子必须先翻才能吃；把对方吃到 0 子即胜，连续 60 手无吃子为和局'],
@@ -4694,7 +5647,19 @@ export const HOW_TO: Record<string, HowTo> = {
     ru: ['Поле 4×8, все 32 фишки рубашкой вверх; по 16', 'Первый переворот определяет цвета; затем переворот, шаг на клетку или взятие соседа', 'Ранг: Генерал > Советник > Слон > Колесница > Конь > Пушка > Солдат; Солдат бьёт Генерала, обратное нет; Пушка прыгает через ровно одну фишку', 'Закрытые фишки не берутся; очистите поле соперника; 60 ходов без взятия — ничья'],
     ar: ['لوحة 4×8، كل القطع الـ32 مقلوبة؛ 16 لكل لاعب', 'أول قلب يحدد اللون؛ ثم اقلب أو تحرك خانة أو خذ جاراً', 'الرتبة: الجنرال > المستشار > الفيل > العجلة > الحصان > المدفع > الجندي؛ الجندي يأخذ الجنرال والعكس لا؛ المدفع يقفز فوق حاجز واحد', 'القطع المقلوبة لا تؤخذ؛ أفرغ خصمك؛ 60 نقلة بلا أسر = تعادل'],
     ja: ['4×8 盤に32枚を伏せて配置；各16枚', '最初の1枚で色が決まる；以後はめくる・1マス動く・隣を取る', '階級：将軍>士>象>車>馬>砲>兵；兵は将軍を取れるが将軍は兵を取れない；砲は駒1つを跳び越して取る', '伏せ駒は取れない；相手を0枚にすれば勝ち；60手駒取りなしで引き分け'],
-    ko: ['4×8 판에 32개를 모두 뒤집어 배치; 각 16개', '첫 뒤집기로 색 결정; 이후 뒤집기·한 칸 이동·인접 잡기', '계급: 장군>사>상>차>마>포>병; 병은 장군을 잡고 장군은 병을 못 잡음; 포는 하나를 뛰어 잡음', '뒤집힌 말은 잡을 수 없음; 상대를 0개로 만들면 승리; 60수 무잡기 무승부']
+    ko: ['4×8 판에 32개를 모두 뒤집어 배치; 각 16개', '첫 뒤집기로 색 결정; 이후 뒤집기·한 칸 이동·인접 잡기', '계급: 장군>사>상>차>마>포>병; 병은 장군을 잡고 장군은 병을 못 잡음; 포는 하나를 뛰어 잡음', '뒤집힌 말은 잡을 수 없음; 상대를 0개로 만들면 승리; 60수 무잡기 무승부'],
+    uk: [
+      'Дошка 4×8, 32 шахові фігури сянци — усі долілиць; у червоних і чорних по 16 фігур',
+      'Перший гравець перевертає одну фігуру й так визначає свій колір; далі щохід можна перевернути закриту фігуру, зробити крок на одну клітинку або з’їсти сусідню ворожу фігуру',
+      'Звання: генерал > радник > слон > колісниця > кінь > гармата > солдат; солдат може з’їсти генерала, а генерал не може з’їсти солдата; гармата б’є, перестрибуючи рівно через одну фігуру, і не може бити сусідню',
+      'Закриту фігуру можна з’їсти лише після того, як її перевернуто; перемога — коли в суперника не залишилося жодної фігури (0); 60 ходів поспіль без узяття — нічия'
+    ],
+    sv: [
+      'Spelplan 4×8, alla 32 pjäser vända med baksidan upp; 16 var för rött och svart',
+      'Första draget vänder en pjäs och avgör färgerna; därefter får du varje tur vända en nedåtvänd pjäs, flytta en ruta eller slå en intilliggande fiende',
+      'Rang: general > rådgivare > elefant > stridsvagn > häst > kanon > soldat; soldat kan slå general, general kan inte slå soldat; kanonen hoppar över exakt en pjäs för att slå och kan inte slå intilliggande',
+      'Nedåtvända pjäser måste vändas innan de kan slås; slå ut motståndaren till 0 pjäser för att vinna; 60 drag i rad utan slag blir oavgjort'
+    ]
   },
   'nine_morris': {
     zh: ['24 个点、每方 9 子；先轮流落子，再沿相邻线走子', '成三（三子一线）立刻吃对方 1 子；对方所有子都在三连里才可拆三连', '一方只剩 3 子时可飞到任意空点，叫“飞子”', '把对方打到不足三子或无路可走即胜；连续 50 手无吃子为和局'],
@@ -4713,7 +5678,19 @@ export const HOW_TO: Record<string, HowTo> = {
     ru: ['24 точки, по 9 фишек; сначала расставляют, затем ходят по линиям', 'Три в ряд (мельница) снимает фишку; ломать мельницу можно, только если все фишки соперника в мельницах', 'С 3 фишками можно летать на любую пустую точку', 'Победа, если у соперника меньше 3 фишек или нет ходов; 50 ходов без взятия — ничья'],
     ar: ['24 نقطة، 9 قطع لكل لاعب؛ يوضع الجميع ثم يتحرك على الخطوط', 'ثلاثة على خط (طاحونة) تأسر قطعة؛ لا تُكسر الطاحونة إلا إذا كانت كل قطع الخصم في طواحين', 'بثلاث قطع فقط يمكن الطيران إلى أي نقطة فارغة', 'تفوز إذا نزل الخصم دون 3 قطع أو انسدّت حركته؛ 50 نقلة بلا أسر = تعادل'],
     ja: ['24 点、各 9 石；まず置き、次に線に沿って動かす', '三つ並び（ミル）で相手の石を1つ取る；相手の全石がミルにあるときだけミルを崩せる', '石が3つだけになると任意の空点へ飛べる', '相手を3石未満にするか動けなくすれば勝ち；50手駒取りなしで引き分け'],
-    ko: ['24개 점, 각 9개 돌; 먼저 놓고 선을 따라 이동', '세 개 일렬(밀)이면 상대 돌 하나를 잡음; 상대 모든 돌이 밀에 있을 때만 밀을 깰 수 있음', '돌이 3개만 남으면 어느 빈 점으로든 날 수 있음', '상대를 3개 미만으로 만들거나 이동 불가로 만들면 승리; 50수 무잡기 무승부']
+    ko: ['24개 점, 각 9개 돌; 먼저 놓고 선을 따라 이동', '세 개 일렬(밀)이면 상대 돌 하나를 잡음; 상대 모든 돌이 밀에 있을 때만 밀을 깰 수 있음', '돌이 3개만 남으면 어느 빈 점으로든 날 수 있음', '상대를 3개 미만으로 만들거나 이동 불가로 만들면 승리; 50수 무잡기 무승부'],
+    uk: [
+      '24 точки, у кожної сторони по 9 фішок; спершу по черзі розставляють фішки, а потім ходять по сусідніх лініях',
+      'Трійка (три фішки в лінію) одразу дає право з’їсти 1 ворожу фішку; розривати трійку суперника можна, лише якщо всі його фішки стоять у трійках',
+      'Коли у гравця залишається лише 3 фішки, він може «летіти» на будь-яку порожню точку — це називають «польотом»',
+      'Перемагає той, хто зведе суперника до менше ніж 3 фішок або позбавить ходів; 50 ходів поспіль без узяття — нічия'
+    ],
+    sv: [
+      '24 punkter, 9 pjäser var; först placerar ni växelvis och sedan flyttar ni längs intilliggande linjer',
+      'Tre i rad (en kvarn) ger direkt rätt att slå 1 fiende; du får bara bryta en kvarn om alla fiendens pjäser står i kvarnar',
+      'Med bara 3 pjäser får du flyga till valfri tom punkt, så kallat ”flygande”',
+      'Vinn genom att tvinga motståndaren under 3 pjäser eller blockera alla drag; 50 drag i rad utan slag blir oavgjort'
+    ]
   },
   'tidal_four': {
     zh: [
@@ -4787,6 +5764,18 @@ export const HOW_TO: Record<string, HowTo> = {
       '놓기: 열을 골라 그 열의 가장 아래 빈 칸에 놓는다',
       '밀기: 한 줄을 한 칸 이동, 반대쪽 끝이 비었을 때만 가능; 민 뒤 중력 없음',
       '행동 후 바로 네 개 판정: 내 네 개만 승리; 상대를 네 개로 밀면 패배; 둘 다 네 개면 무승부'
+    ],
+    uk: [
+      'Дошка 7×7, червоні ходять першими, жовті другими; щохід можна скинути фішку або штовхнути ряд',
+      'Скидання: виберіть стовпець — фішка падає в найнижчу порожню клітинку цього стовпця',
+      '«Підштовхування»: зсуньте цілий ряд на одну клітинку; хід легальний, лише якщо клітинка з краю, який виштовхують, порожня; після штовхання гравітація не діє — фішки можуть висіти в повітрі',
+      'Після ходу одразу перевіряють чотири в ряд: перемагає лише ваша четвірка; якщо ви штовхнули суперника в четвірку — це ваша поразка; четвірка в обох — нічия'
+    ],
+    sv: [
+      'Spelplan 7×7, röd först och gul sedan; varje tur släpper du en pjäs eller skjuter en rad',
+      'Släpp: välj en kolumn och pjäsen faller till den lägsta tomma rutan där',
+      'Skuffa: förskjut en hel rad ett steg; draget är lagligt bara om rutan vid kanten som skjuts ut är tom; skuffningen utlöser ingen gravitation, så pjäser kan sväva',
+      'Efter draget kontrolleras fyra i rad direkt: bara din fyra vinner; skjuter du motståndaren in i en fyra förlorar du; fyra för båda blir oavgjort'
     ]
   },
   'one_line': {
@@ -4861,6 +5850,18 @@ export const HOW_TO: Record<string, HowTo> = {
       '빛나는 시작점에서 사용하지 않은 선만 따라간다',
       '노드를 탭해 전진; 한 수 되돌리기/새 문제 가능',
       '모든 선을 지나면 클리어; 선 수만큼 점수'
+    ],
+    uk: [
+      'Дошка — це сітковий граф, ребра якого генеруються випадково, але так, що існує шлях, який проходить усі ребра за один обхід',
+      'Почніть із підсвіченої стартової точки й рухайтеся лише сусідніми ще не пройденими ребрами',
+      'Натискайте на вузли, щоб рухатися вперед; помилковий крок можна скасувати, а нова задача генерує новий граф',
+      'Пройдіть усі ребра — рівень пройдено; очки залежать від кількості ребер'
+    ],
+    sv: [
+      'Planen är en rutnätsgraf vars kanter genereras slumpmässigt men alltid döljer en väg som täcker allt i ett enda drag',
+      'Börja från den markerade startpunkten och gå bara längs intilliggande kanter som inte använts',
+      'Tryck på noder för att gå framåt; du kan ångra ett steg och en ny uppgift ger en ny graf',
+      'Täck alla kanter för att klara nivån; poängen beror på antalet kanter'
     ]
   },
   'one_more_run': {
@@ -4946,6 +5947,20 @@ export const HOW_TO: Record<string, HowTo> = {
       '보호막은 실패 한 번을 막음; 없으면 종료; 10 스테이지 승리',
       '점수 = 스테이지 + 남은 시간; 갈수록 빨라짐',
       '매 런마다 변형: 표준/질풍/철인/풍요'
+    ],
+    uk: [
+      'Один забіг від початку до кінця: три етапи — реакційні цілі, послідовності для пам’яті та швидкий рахунок — чергуються',
+      'Кожен етап обмежений у часі; успішно пройшовши його, виберіть посилення: щит / сповільнення / пропуск етапу',
+      'Якщо є щит, після невдачі можна спробувати ще раз, інакше забіг завершується; пройти 10 етапів — рівень пройдено',
+      'Очки = етап + залишок часу; що далі, то швидше',
+      'Кожен забіг отримує випадковий модифікатор: «Стандарт» / «Шквал» / «Залізна людина» / «Здобич»'
+    ],
+    sv: [
+      'En runda ända till slut: tre stationer — reaktionsmål, minnessekvenser och snabbmatte — varvas',
+      'Varje station är tidsbegränsad; klara den och välj en uppgradering: sköld / långsammare / hoppa över',
+      'Misslyckas du med en sköld kan du försöka igen, annars slutar rundan; klara 10 stationer för att vinna',
+      'Poäng = station + återstående tid; det går snabbare längre fram',
+      'Varje runda får en slumpmässig variant: Standard / Storm / Järnman / Överflöd'
     ]
   },
   'junqi4': {
@@ -5033,6 +6048,20 @@ export const HOW_TO: Record<string, HowTo> = {
       '높은 계급이 이기고, 동급은 상쇄; 폭탄은 상쇄; 지뢰는 공병만 제거; 군기를 빼앗으면 그 진영 탈락',
       '적 군기 두 개를 모두 빼앗으면 승리'
     ],
+    uk: [
+      'Четверо гравців, дві команди: ви — червоні (знизу), навпроти — ваш союзник, ліворуч і праворуч — суперники',
+      'У кожної сторони 25 фігур, прапор — у штабі; фігури в наметах не можна атакувати, а фігури у штабі не можуть рухатися',
+      'Хід на одну клітинку до сусідньої або ковзання по прямій залізницею; сапери можуть повертати як завгодно, рухаючись порожніми клітинками',
+      'Старше звання перемагає, рівні гинуть обоє; бомба знищує обох; міну можуть знешкодити лише сапери; захоплення прапора виводить цю сторону з гри',
+      'Захопіть обидва ворожі прапори — і ви перемогли'
+    ],
+    sv: [
+      'Fyra spelare, två lag: du är röd (nederst), mittemot sitter din lagkamrat och till vänster och höger fienderna',
+      'Varje sida har 25 pjäser och fanan står i högkvarteret; pjäser i läger kan inte attackeras och pjäser i högkvarteret kan inte röra sig',
+      'Flytta en ruta till en granne eller glid rakt längs järnvägen; ingenjörer får svänga hur som helst genom tomma rutor',
+      'Högre grad vinner, lika grader dör båda; bomb dödar båda; minor kan bara ingenjörer röja; att erövra en fana slår ut den sidan',
+      'Erövra båda fiendefanorna för att vinna'
+    ]
   },
   'draughts': {
     zh: [
@@ -5106,6 +6135,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الجنود تتحرك قطرية خطوة، والأكل يقفز أمامًا وخلفًا',
       'الأكل إلزامي ويجب اختيار أطول سلسلة',
       'الترقية إلى ملكة في الصف الأخير، والملكة تتحرك قطريًا بحرية'
+    ],
+    uk: [
+      'Ви граєте білими й ходите першими: натисніть на свою фішку, а потім на синю точку',
+      'Шашки ходять по діагоналі на одну клітинку вперед; бити можна стрибком уперед або назад',
+      'Якщо є взяття, бити обов’язково, причому треба вибрати варіант, що забирає найбільше фігур',
+      'Дійшовши до останньої горизонталі, шашка стає дамкою; дамка ходить і б’є по діагоналі на будь-яку відстань; перемагає той, хто з’їсть усі фігури суперника або заблокує їх'
+    ],
+    sv: [
+      'Du har vitt och börjar: tryck på en pjäs och sedan på en blå prick',
+      'Bönder går ett steg diagonalt framåt; slag hoppar framåt eller bakåt',
+      'Att slå är tvingande, och du måste välja den serie som tar flest pjäser',
+      'Bönder blir damer på sista raden; damer går och slår diagonalt hur långt som helst; vinn genom att slå eller blockera alla'
     ]
   },
   'three_kingdoms': {
@@ -5141,6 +6182,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ostatnia strona, która zachowa swoją flagę, wygrywa; jeśli wszystkie pozostałe strony nie mają żadnych ruchów, gra kończy się remisem.',
       'Strona bez dostępnych ruchów automatycznie pomija turę; jeśli wszystkie pozostałe strony nie mają dostępnych ruchów, gra zostaje uznana za remis.',
     ],
+    uk: [
+      'Три сторони, у кожної по 9 фігур, ходять по черзі на одну клітинку; захоплення прапора виводить сторону з гри',
+      'Більша фігура б’є меншу, рівні гинуть обоє; прапор не рухається, і будь-яка ворожа фігура, що атакує прапор, його захоплює',
+      'Перемагає той, хто останнім зберіг прапор; якщо всі сторони, що вижили, не мають ходів — нічия',
+      'Сторона, що не має ходів, автоматично пропускає свій хід; якщо всі сторони, що вижили, не мають ходів — зараховується нічия'
+    ],
+    sv: [
+      'Tre sidor med 9 pjäser var och varje tur flyttar en ruta; att erövra en fana slår ut en sida',
+      'Större pjäser slår mindre, lika pjäser utplånar varandra; fanan kan inte röra sig och vilken fientlig pjäs som helst som attackerar fanan erövrar den',
+      'Den sista sidan som har kvar sin fana vinner; om alla kvarvarande sidor saknar drag blir det oavgjort',
+      'Den sida som inte kan göra något drag hoppar automatiskt över; om alla kvarvarande sidor saknar drag förklaras spelet oavgjort'
+    ]
   },
 
   'jungle': {
@@ -5215,6 +6268,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الأقوى يأكل الأضعف؛ الفأر يهزم الفيل وليس العكس',
       'الفأر فقط يدخل الماء، وفي الماء لا يأكل على البر',
       'الأسد/النمر يقفزان النهر (الفأر يمنع)؛ اصل إلى عرين الخصم'
+    ],
+    uk: [
+      'Ви граєте червоними й ходите першими: натисніть на свого звіра, а потім на синю точку',
+      'Більший звір їсть меншого, рівні можуть з’їсти одне одного; щур може з’їсти слона, а слон щура — ні',
+      'Лише щур може заходити у воду; щур у воді не може їсти фігури на суходолі',
+      'Лев і тигр можуть перестрибувати річку (якщо в річці є щур — стрибок заблоковано); дійти до барлогу суперника — перемога'
+    ],
+    sv: [
+      'Du har rött och börjar: tryck på ett av dina djur och sedan på en blå prick',
+      'Större slår mindre, lika stora kan slå varandra; råttan kan slå elefanten men elefanten inte råttan',
+      'Bara råttan får gå ner i vattnet; en råtta i vatten kan inte slå pjäser på land',
+      'Lejon och tiger får hoppa över floden (blockerat om en råtta står i floden); nå motståndarens lya för att vinna'
     ]
   },
   'chess': {
@@ -5289,6 +6354,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الحصان يقفز، الفيل قطريًا، الرخ مستقيمًا، الوزير كليهما، الملك خطوة',
       'التبييت يشترط عدم تحرك الملك والرخ وخلو المربعات وألا يتعرض الملك للهجوم',
       'الجنود تترقى في الصف الأخير؛ رد على الكش أو تُهزم'
+    ],
+    uk: [
+      'Ви граєте білими й ходите першими: натисніть на свою фігуру, а потім на синю точку',
+      'Кінь ходить літерою «Г», слон — по діагоналі, тура — по прямій, ферзь — і по діагоналі, і по прямій, король — на одну клітинку',
+      'Рокіровка: король і тура ще не рухалися, між ними немає фігур, і король не проходить через атаковані клітинки',
+      'Пішак, дійшовши до останньої горизонталі, може перетворитися; від шаху треба захиститися, а мат означає перемогу'
+    ],
+    sv: [
+      'Du har vitt och börjar: tryck på en pjäs och sedan på en blå prick',
+      'Hästen går i L-form, löparen diagonalt, tornet rakt, drottningen både och, kungen ett steg',
+      'Rockad kräver att kungen och tornet inte har flyttats, att rutorna mellan är tomma och att kungen inte passerar någon attackerad ruta',
+      'Bönder kan befordras på sista raden; du måste svara på schack — schackmatt ger vinst'
     ]
   },
   'reversi': {
@@ -5353,7 +6430,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تلعب الأسود أولًا؛ وبعد كل حجر تضع، تنقلب كل قطعة بيضاء محصورة على خط واحد إلى الأسود',
       'لا يجوز أن تضع حجرًا إلا إذا حصرت قطعًا للخصم؛ وإذا لم يكن لك موضع قانوني مرّرت الدور',
       'عندما لا يجد الطرفان موضعًا (أو يمتلئ اللوح) تُعدّ القطع، وأكثر السود يعني أنك اجتزت'
-    ]},
+    ],
+    uk: [
+      'Ви граєте чорними й ходите першими: після вашого ходу всі білі фішки, затиснуті на одній лінії між вашими, перевертаються на чорні',
+      'Ставити фішку можна лише там, де ви затискаєте ворожі фішки; якщо ходити нікуди — автоматично пропускаєте хід',
+      'Коли обидва не можуть ходити (або дошка заповнена), рахують фішки: якщо чорних більше — рівень пройдено'
+    ],
+    sv: [
+      'Du har svart och börjar; ett drag vänder alla vita pjäser som stängs in i en linje mellan dina',
+      'Du får bara lägga där du fångar något — saknar du lagliga drag står du över automatiskt',
+      'När ingen av sidorna kan flytta (eller brädet är fullt) räknas pjäserna: fler svarta betyder att du klarar nivån'
+    ]
+  },
   'sudoku_hex': {
     zh: [
       '网格随难度 4×4 / 6×6 / 8×8；每行、每列都要出现 1~N 且不重复',
@@ -5416,7 +6504,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الشبكة ٤×٤ / ٦×٦ / ٨×٨ حسب الصعوبة؛ ويجب أن يحتوي كل صف وكل عمود الأرقام ١~N بلا تكرار',
       'وكذلك كل مربع محدد بخطوط سميكة لا يجوز أن يتكرر فيه رقم',
       'اضغط خانة ثم اضغط رقمًا أسفل لتكتبه، و«✕» للمسح؛ وخمس أخطاء تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Сітка залежить від складності — 4×4 / 6×6 / 8×8; у кожному рядку й кожному стовпці мають бути всі числа від 1 до N без повторів',
+      'У кожному блоці, обведеному товстою лінією, числа також не повторюються',
+      'Натисніть на порожню клітинку, потім на цифру знизу, щоб вписати її; натисніть «✕», щоб стерти; 5 помилок — поразка'
+    ],
+    sv: [
+      'Rutnätet är 4×4 / 6×6 / 8×8 beroende på svårighetsgrad; varje rad och kolumn ska innehålla 1–N utan upprepningar',
+      'Siffrorna i varje tjockt inramad ruta får inte heller upprepas',
+      'Tryck på en tom ruta och sedan på en siffra nedanför för att fylla i, eller ✕ för att sudda; 5 misstag och du misslyckas'
+    ]
+  },
   'wordle': {
     zh: [
       '猜一个 5 个字母的英文单词，一共 5 次机会',
@@ -5479,7 +6578,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'خمّن كلمة إنجليزية من خمسة أحرف، ولك ٥ محاولات إجمالًا',
       'اكتبها على لوحة المفاتيح على الشاشة ثم اضغط ⏎ للإرسال',
       'الأخضر = الحرف صحيح والمكان صحيح، والأصفر = الحرف صحيح والمكان خطأ، والرمادي = الكلمة لا تحتوي هذا الحرف'
-    ]},
+    ],
+    uk: [
+      'Вгадайте англійське слово з 5 літер — загалом 5 спроб',
+      'Введіть слово на екранній клавіатурі й натисніть ⏎, щоб надіслати',
+      'Зелений = літера й позиція правильні, жовтий = літера правильна, але позиція інша, сірий = такої літери в слові немає'
+    ],
+    sv: [
+      'Gissa ett engelskt ord på 5 bokstäver, med 5 försök totalt',
+      'Skriv in det på skärmtangentbordet och tryck på ⏎ för att skicka',
+      'Grönt = rätt bokstav på rätt plats, gult = rätt bokstav på fel plats, grått = ordet innehåller inte bokstaven'
+    ]
+  },
   'schulte': {
     zh: [
       '一张方格里打乱排着 1~25，你要按 1 到 25 的顺序依次点',
@@ -5542,7 +6652,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الأرقام ١~٢٥ موزعة عشوائيًا في شبكة، فاضغط عليها بالترتيب من ١ إلى ٢٥',
       'الضغطة الخاطئة تومض بالأحمر، ويُسجَّل زمنك',
       'اضغط الرقم الأخير لتجتاز'
-    ]},
+    ],
+    uk: [
+      'У таблиці впереміш розставлено числа від 1 до 25 — натискайте їх по порядку від 1 до 25',
+      'Помилкове натискання блимає червоним, а час фіксується',
+      'Натисніть на останнє число — рівень пройдено'
+    ],
+    sv: [
+      'Talen 1–25 ligger blandade i ett rutnät; tryck på dem i ordning från 1 till 25',
+      'Ett felaktigt tryck blinkar rött och din tid registreras',
+      'Tryck på det sista talet för att klara nivån'
+    ]
+  },
   'simon_says': {
     zh: [
       '四个色块会依次亮起，你要按同样的顺序点回去',
@@ -5605,7 +6726,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تضيء أربعة مربعات ملوّنة واحدةً بعد الأخرى، فأعد الضغط عليها بالترتيب نفسه',
       'كل مرحلة تتجاوزها تطيل التسلسل خطوة واحدة',
       'ضغطة خاطئة واحدة تعني الفشل؛ واصمد إلى المرحلة ١٢ لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Чотири кольорові квадрати засвічуються по черзі — натисніть їх у тому самому порядку',
+      'Щоразу, коли проходите раунд, послідовність подовжується на один крок',
+      'Одне помилкове натискання — і забіг завершено; дожити до 12-го раунду — рівень пройдено'
+    ],
+    sv: [
+      'Fyra färgade fält tänds en efter en — tryck tillbaka dem i samma ordning',
+      'För varje runda du klarar blir sekvensen ett steg längre',
+      'Ett felaktigt tryck avslutar rundan; överlev till runda 12 för att klara nivån'
+    ]
+  },
   'solitaire': {
     zh: [
       '7 列牌堆要按「颜色相反、点数递减」的方式叠放',
@@ -5668,7 +6800,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تُبنى الأعمدة السبعة تنازليًا بألوان متبادلة',
       'العمود الفارغ لا يُملأ إلا بـ K',
       'اجمع الأوراق الـ ٥٢ كلها في الأساسات لتجتاز؛ وإذا لم تجد ورقة تقلبها ولا موضعًا تضع فيه خسرت'
-    ]},
+    ],
+    uk: [
+      '7 стовпців карт треба складати за принципом «протилежний колір, ранг на одиницю менший»',
+      'У порожній стовпець можна класти лише K',
+      'Коли всі 52 карти потрапили до базових стопок — рівень пройдено; якщо немає що перевертати й нікуди ходити — поразка'
+    ],
+    sv: [
+      'De 7 kolumnerna byggs nedåt med växlande färger och fallande valör',
+      'I en tom kolumn får bara en K läggas',
+      'Få alla 52 kort till grundhögarna för att klara nivån; kan du varken vända eller flytta något misslyckas du'
+    ]
+  },
   'memory': {
     zh: [
       '一次翻两张牌，牌面用 emoji 表示',
@@ -5731,7 +6874,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اقلب ورقتين في المرة، ووجوه الأوراق رموز emoji',
       'إذا تطابقت الورقتان بقيتا مكشوفتين، وإلا انقلبتا من جديد',
       'كوّن أزواجًا من كل الأوراق لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Щоразу перевертайте по дві карти; на лицьовому боці — емодзі',
+      'Якщо малюнки однакові, карти залишаються відкритими; якщо різні — перевертаються назад',
+      'Складіть усі карти в пари — рівень пройдено'
+    ],
+    sv: [
+      'Vänd två kort i taget; korten visar emoji',
+      'Matchande par ligger kvar uppvända, olika par vänds tillbaka',
+      'Para ihop alla kort för att klara nivån'
+    ]
+  },
   'nim': {
     zh: [
       '三堆石子，分别有 3、5、7 颗；轮流从任意一堆拿走任意多颗',
@@ -5794,7 +6948,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ثلاث كوم من الحجارة: ٣ و٥ و٧؛ وبالتناوب ازل أي عدد من أي كومة واحدة',
       'الضغط على الحجر رقم k = أخذ k حجرًا من هذه الكومة',
       'من يأخذ الحجر الأخير يخسر — اجعل الذكاء الاصطناعي يأخذه لتجتاز الجولة'
-    ]},
+    ],
+    uk: [
+      'Три купки — 3, 5 і 7 каменів; по черзі беріть скільки завгодно каменів з будь-якої однієї купки',
+      'Натискання на k-й камінець = забрати k камінців із цієї купки',
+      'Хто бере останній камінець — той програє; змусьте ШІ взяти останній, щоб пройти раунд'
+    ],
+    sv: [
+      'Tre högar med 3, 5 och 7 stenar; turas om att ta valfritt antal från valfri hög',
+      'Tryck på den k-te stenen = ta k stenar från den högen',
+      'Den som tar den sista stenen förlorar — låt AI ta den sista för att klara rundan'
+    ]
+  },
   'phonetic_guess': {
     zh: [
       '给一个国际音标，从 4 个单词里选出对应的那一个',
@@ -5857,7 +7022,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يُعرض عليك نسخ صوتي دولي، فاختر الكلمة المقابلة من بين ٤ كلمات',
       'يتغير عدد الأسئلة مع الصعوبة (٨ في العادي)',
       'اجتز بـ ٦ إجابات صحيحة أو أكثر'
-    ]},
+    ],
+    uk: [
+      'Вам дають запис міжнародним фонетичним алфавітом — виберіть з 4 слів те, що йому відповідає',
+      'Кількість завдань залежить від складності (на Звичайному — 8)',
+      'Щонайменше 6 правильних відповідей — рівень пройдено'
+    ],
+    sv: [
+      'Du får en fonetisk skrift — välj det matchande ordet av 4',
+      'Antalet frågor varierar med svårighetsgraden (8 på Normal)',
+      'Klara nivån med minst 6 rätt'
+    ]
+  },
   'sieve_visualizer': {
     zh: [
       '看埃拉托斯特尼筛怎么把素数筛出来',
@@ -5920,7 +7096,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شاهد غربال إراتوستينس كيف يسبر الأعداد الأولية',
       'جد أصغر عدد غير مشطوب p (وهو عدد أولي)، ثم اشطب مضاعفاته ابتداءً من p²',
       'توقّف عندما يتجاوز p² العدد ١٠٠؛ وإتمام الغربال يجتز الجولة، والنقاط تُحسب بعدد الأعداد الأولية التي وجدتها'
-    ]},
+    ],
+    uk: [
+      'Подивіться, як решето Ератосфена виявляє прості числа',
+      'Знайдіть найменше невикреслене число p (це просте число) і викресліть його кратні, починаючи з p²',
+      'Коли p² перевищує 100 — зупиняємося; завершене решето — рівень пройдено, а очки нараховуються за кількістю знайдених простих чисел'
+    ],
+    sv: [
+      'Se hur Eratosthenes såll plockar fram primtalen',
+      'Hitta det minsta omarkerade talet p (det är ett primtal) och stryk dess multiplar med början från p²',
+      'Sluta när p² passerar 100; blir sållet klart är nivån klarad och poängen räknas efter antalet hittade primtal'
+    ]
+  },
   'snake_3d': {
     zh: [
       '3 层 × 4×4 共 48 格的立体盒子，用上下左右移动，另有「升层 / 降层」两个键',
@@ -5983,7 +7170,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'صندوق مجسَّم من ٣ طبقات × ٤×٤ أي ٤٨ خلية؛ تحرك بالأعلى والأسفل واليسار واليمين، ولك مفتاحان آخران للصعود طبقة والنزول طبقة',
       'أكل الطعام يطيل جسمك',
       'إذا بلغت ٨ قطع اجتزت؛ والاصطدام بحائط أو بجسمك يُنهي الجولة'
-    ]},
+    ],
+    uk: [
+      'Об’ємна коробка з 3 шарів × 4×4 (48 клітинок); рухайтеся вгору, вниз, ліворуч, праворуч, а ще є дві додаткові кнопки — «піднятися на шар» і «опуститися на шар»',
+      'З’ївши їжу, змія стає довшою',
+      'Вирости до 8 ланок — рівень пройдено; зіткнення зі стіною або власним тілом — поразка'
+    ],
+    sv: [
+      'En tredimensionell box med 3 lager × 4×4 (48 rutor); rör dig upp, ner, vänster och höger, plus två extra knappar för att gå upp eller ner ett lager',
+      'Äter du mat blir ormen längre',
+      'Nå 8 segment för att klara nivån; krockar du med väggen eller dig själv misslyckas du'
+    ]
+  },
   'sorting_visualizer': {
     zh: [
       '12 根柱子随机高低，选一个算法（冒泡 / 插入 / 选择 / 快速）',
@@ -6046,7 +7244,18 @@ export const HOW_TO: Record<string, HowTo> = {
       '١٢ عمودًا بارتفاعات عشوائية — اختر خوارزمية (الفقاعات / الإدراج / الاختيار / السريع)',
       'شغّل كل مقارنة وكل تبديل تلقائيًا أو خطوةً بخطوة — البرتقالي قيد المقارنة، والأخضر مرتَّب',
       'الترتيب الكامل يجتز الجولة، وكلما قلّت المقارنات والتبديلات زادت النقاط'
-    ]},
+    ],
+    uk: [
+      '12 стовпчиків випадкової висоти — виберіть алгоритм (бульбашкове / вставками / вибором / швидке)',
+      'Дивіться кожне «порівняння» й «обмін» автоматично або покроково — оранжевий означає, що зараз порівнюють, зелений — що вже відсортовано',
+      'Коли весь стовпчик відсортовано — рівень пройдено; що менше порівнянь і обмінів, то більше очок'
+    ],
+    sv: [
+      '12 staplar med slumpmässig höjd — välj en algoritm (bubbelsortering, insättningssortering, urvalssortering eller quicksort)',
+      'Spela upp varje jämförelse och varje byte automatiskt eller steg för steg — orange jämförs just nu, grönt är redan sorterat',
+      'Helt sorterat ger klarad nivå, och färre jämförelser och byten ger högre poäng'
+    ]
+  },
   'spider_solitaire': {
     zh: [
       '8 副黑桃 A~K 共 104 张牌，铺成 10 列',
@@ -6109,7 +7318,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ثماني مجموعات من البستوني، A~K، أي ١٠٤ أوراق موزعة في ١٠ أعمدة',
       'يمكنك نقل أي تتابع تنازلي من الأوراق المكشوفة إلى ورقة أعلى منه بدرجة واحدة؛ والعمود الفارغ يقبل أي ورقة',
       'يُجمع تلقائيًا كل تتابع كامل من K→A — واجمع العدد المطلوب من التتابعات لتجتاز'
-    ]},
+    ],
+    uk: [
+      '8 колод — усі піки від A до K, загалом 104 карти, розкладено в 10 стовпців',
+      'Можна переносити цілу послідовність відкритих карт, що спадає за рангом, на карту на один ранг вищу; у порожній стовпець можна класти будь-яку карту',
+      'Щойно зібрано повний набір K→A, його автоматично забирають; зберіть потрібну для цього рівня кількість наборів — рівень пройдено'
+    ],
+    sv: [
+      '8 kortlekar med spader, A till K, 104 kort utlagda i 10 kolumner',
+      'Flytta valfri följd av fallande uppvända kort till ett kort en valör högre; en tom kolumn tar emot vad som helst',
+      'En komplett följd K→A samlas in automatiskt — samla det antal följder som krävs för att klara nivån'
+    ]
+  },
   'akari': {
     zh: [
       '灯的照亮范围是自己所在格，并向上下左右直照，遇到黑墙就停',
@@ -6172,7 +7392,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'المصباح يضيء خليته ويشع مستقيمًا أعلى وأسفل ويمينًا ويسارًا حتى يحجبه جدار أسود',
       'لا يجوز أن يرى مصباحان بعضهما — لا بد من جدار بينهما',
       'رقم الجدار = عدد المصابيح الملامسة له تمامًا؛ أضِئ كل خلية فارغة واستوفِ كل الأرقام لتجتاز، وثماني مخالفات تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Лампа освітлює свою клітинку й світить прямо вгору, вниз, ліворуч і праворуч, доки не натрапить на чорну стіну',
+      'Дві лампи не можуть бачити одна одну (між ними має бути стіна)',
+      'Число на стіні = кількість ламп, що безпосередньо прилягають до неї, і має бути точною; усі порожні клітинки освітлені, усі числа задоволені — рівень пройдено; 8 порушень — поразка'
+    ],
+    sv: [
+      'En lampa lyser upp sin egen ruta och rakt upp, ner, vänster och höger tills en svart vägg stoppar ljuset',
+      'Två lampor får aldrig se varandra — det måste stå en vägg mellan dem',
+      'Siffran på en vägg = antalet lampor intill den och måste stämma exakt; alla tomma rutor upplysta och alla siffror uppfyllda ger klarad nivå; 8 regelbrott och du misslyckas'
+    ]
+  },
   'binary_puzzle': {
     zh: [
       '6×6 的盘，每格填 0 或 1',
@@ -6235,7 +7466,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شبكة ٦×٦ كل خلية فيها ٠ أو ١',
       'كل صف وكل عمود لا بد أن يحوي ٣ أصفار و٣ آحاد بالضبط',
       'لا يجوز أن يظهر في أي صف أو عمود ثلاثة أرقام متطابقة متتالية'
-    ]},
+    ],
+    uk: [
+      'Поле 6×6, у кожній клітинці 0 або 1',
+      'У кожному рядку й кожному стовпці має бути рівно по 3 цифри 0 і по 3 цифри 1',
+      'У жодному рядку чи стовпці не може стояти три однакові числа підряд'
+    ],
+    sv: [
+      'Ett 6×6-rutnät där varje ruta innehåller 0 eller 1',
+      'Varje rad och kolumn måste innehålla exakt 3 av siffran 0 och 3 av siffran 1',
+      'Ingen rad eller kolumn får innehålla tre likadana siffror i rad'
+    ]
+  },
   'bridges': {
     zh: [
       '同一行或同一列上的两个岛才能连桥，中间不能有别的岛',
@@ -6298,7 +7540,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'لا تُبنى الجسور إلا بين جزيرتين في الصف نفسه أو العمود نفسه، ولا جزيرة بينهما',
       'بين كل جزيرتين جسرَان على الأكثر، والجسور لا تتقاطع',
       'رقم الجزيرة = عدد الجسور الواصلة إليها، ويجب أن يساويه تمامًا؛ استوفِ الكل واجعل الجزر كلها متصلةً لتجتاز'
-    ]},
+    ],
+    uk: [
+      'З’єднувати мостом можна лише два острови в одному рядку або стовпці, і між ними не має бути інших островів',
+      'Між двома островами може бути щонайбільше 2 мости, і мости не можуть перетинатися',
+      'Число на острові = кількість мостів, що до нього ведуть, і має бути точною; задовольніть усі числа й з’єднайте всі острови в одне ціле — рівень пройдено'
+    ],
+    sv: [
+      'Bara två öar i samma rad eller kolumn kan förenas med bro, och ingen annan ö får ligga mellan dem',
+      'Mellan ett par öar får det finnas högst 2 broar, och broar får aldrig korsa varandra',
+      'Siffran på en ö = antalet broar som når den och måste stämma exakt; uppfyll alla siffror och håll alla öar sammankopplade för att klara nivån'
+    ]
+  },
   'color_flood': {
     zh: [
       '左上角是「洪水」起点，每步选一种颜色',
@@ -6361,7 +7614,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يبدأ «الطوفان» من الزاوية اليسرى في الأعلى، وتختار في كل خطوة لونًا',
       'كل ما يتصل بمنطقة الزاوية اليسرى العليا يُصبغ بذلك اللون',
       'وحّد اللوح كله في لون واحد داخل حدّ الخطوات لتجتاز؛ وإذا نفدت الخطوات قبل التوحيد فشلت'
-    ]},
+    ],
+    uk: [
+      'Верхній лівий кут — початок «потопу»; щокроку вибирайте один колір',
+      'Уся область, з’єднана з верхнім лівим кутом, перефарбовується в цей колір',
+      'Зафарбуйте всю дошку в один колір у межах ліміту ходів — рівень пройдено; якщо ходи закінчилися, а колір не єдиний — поразка'
+    ],
+    sv: [
+      'Övre vänstra hörnet är översvämningens start; varje drag väljer du en färg',
+      'Allt som är förbundet med området uppe till vänster byter till den färgen',
+      'Gör hela planen enfärgad inom dragbegränsningen för att klara nivån; tar dragen slut innan dess misslyckas du'
+    ]
+  },
   'crown': {
     zh: [
       '每行、每列、每个同色分区里都各放恰好一个皇冠',
@@ -6424,7 +7688,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تاج واحد بالضبط في كل صف وكل عمود وكل منطقة ملوّنة',
       'لا يجوز أن يتجاور تاجان — لا أفقيًا ولا عموديًا ولا قطريًا',
       'استوفِ كل الشروط لتجتاز'
-    ]},
+    ],
+    uk: [
+      'У кожному рядку, кожному стовпці й кожній однокольоровій області має стояти рівно одна корона',
+      'Жодні дві корони не можуть стояти поруч — ні по вертикалі, ні по горизонталі, ні по діагоналі',
+      'Виконайте всі умови — рівень пройдено'
+    ],
+    sv: [
+      'Varje rad, varje kolumn och varje färgat område ska innehålla exakt en krona',
+      'Inga två kronor får ligga intill varandra — varken vågrätt, lodrätt eller diagonalt',
+      'Uppfyll allt för att klara nivån'
+    ]
+  },
   'dominosa': {
     zh: [
       '点两个相邻的格子，把它们配成一块骨牌',
@@ -6487,7 +7762,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط خليتين متجاورتين لتقرنهما في قطعة دومينو',
       'كل توليفة من النقاط (من ٠-٠ إلى ٣-٣، أي ١٠ توليفات) تُستخدم مرة واحدة فقط',
       'غطِّ اللوح كله بالقطع العشر المختلفة لتجتاز؛ وإذا نفدت الخطوات فشلت'
-    ]},
+    ],
+    uk: [
+      'Натисніть на дві сусідні клітинки, щоб скласти з них кістячку доміно',
+      'Кожна комбінація чисел (від 0-0 до 3-3, загалом 10 видів) може використовуватися лише один раз',
+      'Заповніть дошку, щоб усі 10 видів кістячок були різними — рівень пройдено; якщо ходи закінчилися — поразка'
+    ],
+    sv: [
+      'Tryck på två intilliggande rutor för att para ihop dem till en dominobricka',
+      'Varje talkombination (0-0 till 3-3, 10 sorter totalt) får bara användas en gång',
+      'Täck hela planen med alla 10 olika paren för att klara nivån; tar dragen slut misslyckas du'
+    ]
+  },
   'futoshiki': {
     zh: [
       '5×5 每行、每列都要填 1~5 且不重复',
@@ -6550,7 +7836,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شبكة ٥×٥ يجب أن يحوي كل صف وكل عمود الأرقام ١~٥ بلا تكرار',
       'ويجب أيضًا أن تتحقق علامات المتباينة المكتوبة بين الخلايا',
       'املأها بلا تكرار مع تحقّق كل العلامات لتجتاز؛ وإذا نفدت الخطوات فشلت'
-    ]},
+    ],
+    uk: [
+      'Сітка 5×5: у кожному рядку й кожному стовпці мають бути числа від 1 до 5 без повторів',
+      'Також треба виконати знаки нерівності, поставлені між клітинками',
+      'Заповніть усе без повторів, щоб усі знаки нерівності виконувалися, — рівень пройдено; якщо ходи закінчилися — поразка'
+    ],
+    sv: [
+      'Ett 5×5-rutnät där varje rad och kolumn innehåller 1–5 utan upprepningar',
+      'Också olikhetstecknen mellan rutorna måste stämma',
+      'Fyll i utan upprepningar och med alla tecken uppfyllda för att klara nivån; tar dragen slut misslyckas du'
+    ]
+  },
   'gokigen_naname': {
     zh: [
       '每个方格里画一条斜线（╲ 或 ╱）',
@@ -6613,7 +7910,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ارسم قطرًا واحدًا في كل مربع (╲ أو ╱)',
       'الرقم على كل نقطة = عدد الأقطار الملتقية عندها',
       'لا يجوز أن تكوّن الأقطار أي حلقة مغلقة؛ استوفِ الكل لتجتاز'
-    ]},
+    ],
+    uk: [
+      'У кожному квадратику намалюйте одну діагональ (╲ або ╱)',
+      'Число на кожній точці = кількість діагоналей, що сходяться в цій точці',
+      'Діагоналі не можуть утворювати жодного замкненого кола; виконайте всі умови — рівень пройдено'
+    ],
+    sv: [
+      'Rita en diagonal i varje ruta (╲ eller ╱)',
+      'Siffran på varje punkt = antalet diagonaler som möts i den punkten',
+      'Diagonalerna får aldrig bilda någon sluten slinga; uppfyll allt för att klara nivån'
+    ]
+  },
   'heyawake': {
     zh: [
       '涂黑一些格子：每个分区里的黑格数要等于角上标的数字',
@@ -6676,7 +7984,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'سوّد بعض الخلايا بحيث يحوي كل قسم عدد الخلايا السوداء المكتوب في زاويته',
       'لا يجوز أن تتجاور الخلايا السوداء من الجوانب، وكل الخلايا البيضاء يجب أن تبقى متصلة',
       'لا يجوز لتتابع من الخلايا البيضاء في أي صف أو عمود أن يعبر أكثر من حدّ قسم واحد'
-    ]},
+    ],
+    uk: [
+      'Зафарбуйте деякі клітинки чорним: кількість чорних клітинок у кожній області має дорівнювати числу, вказаному в її кутку',
+      'Чорні клітинки не можуть торкатися одна одної по вертикалі чи горизонталі; усі білі клітинки мають утворювати одне ціле',
+      'Безперервний ряд білих клітинок у рядку або стовпці не може перетинати 2 або більше меж областей'
+    ],
+    sv: [
+      'Färga några rutor svarta så att antalet svarta rutor i varje område motsvarar siffran i hörnet',
+      'Svarta rutor får inte vidröra varandra vågrätt eller lodrätt, och alla vita rutor måste hänga samman',
+      'En sammanhängande rad av vita rutor i en rad eller kolumn får inte korsa mer än 1 områdesgräns'
+    ]
+  },
   'hitori': {
     zh: [
       '涂黑一些格子，使每行每列没被涂黑的数字都不重复',
@@ -6739,7 +8058,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'سوّد خلايا بحيث لا تتكرر الأرقام غير المسوَّدة في أي صف أو عمود',
       'لا يجوز أن تتجاور الخلايا السوداء من الجوانب',
       'وكل الخلايا غير المسوَّدة يجب أن تبقى متصلة؛ استوفِ الشروط الثلاثة لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Зафарбуйте деякі клітинки чорним так, щоб у кожному рядку й кожному стовпці незафарбовані числа не повторювалися',
+      'Зафарбовані клітинки не можуть торкатися одна одної по вертикалі чи горизонталі',
+      'Усі незафарбовані клітинки мають утворювати одне ціле; виконайте всі три умови — рівень пройдено'
+    ],
+    sv: [
+      'Färga rutor svarta så att de ofärgade talen i varje rad och kolumn aldrig upprepas',
+      'Svarta rutor får inte vidröra varandra vågrätt eller lodrätt',
+      'Alla ofärgade rutor måste hänga samman; uppfyll alla tre villkoren för att klara nivån'
+    ]
+  },
   'kakurasu_sums': {
     zh: [
       '每格可以涂黑或留白，行列号都从 1 数起',
@@ -6802,7 +8132,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يمكنك تسويد كل خلية أو تركها بيضاء، وأرقام الصفوف والأعمدة تبدأ من ١',
       'الرقم على يسار الصف r = مجموع أرقام الأعمدة التي تحتوي خلاياه السوداء',
       'الرقم فوق العمود c = مجموع أرقام الصفوف التي تحتوي خلاياه السوداء'
-    ]},
+    ],
+    uk: [
+      'Кожну клітинку можна зафарбувати чорним або лишити білою; номери рядків і стовпців починаються з 1',
+      'Число ліворуч від рядка r = сума номерів стовпців, у яких у цьому рядку стоять чорні клітинки',
+      'Число над стовпцем c = сума номерів рядків, у яких у цьому стовпці стоять чорні клітинки'
+    ],
+    sv: [
+      'Varje ruta får färgas svart eller lämnas vit; rader och kolumner numreras från 1',
+      'Siffran till vänster om rad r = summan av kolumnnumren för radens svarta rutor',
+      'Siffran ovanför kolumn c = summan av radnumren för kolumnens svarta rutor'
+    ]
+  },
   'kakuro': {
     zh: [
       '4×4 的十字盘，白格里填 1~9，黑格是提示位',
@@ -6865,7 +8206,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شبكة ٤×٤ على هيئة كلمات متقاطعة — املأ الخلايا البيضاء بأرقام ١~٩، والخلايا السوداء تحمل التلميحات',
       'داخل كل تتابع أفقي أو عمودي لا تتكرر الأرقام، ويجب أن تجمع إلى التلميح في أوله',
       'استوفِ التتابعات الأربعة كلها لتجتاز؛ وإذا نفدت الخطوات فشلت'
-    ]},
+    ],
+    uk: [
+      'Хрестова сітка 4×4: у білі клітинки вписують числа від 1 до 9, а в чорних — підказки',
+      'У кожному горизонтальному чи вертикальному безперервному ряді числа не повторюються, а їхня сума дорівнює підказці на початку цього ряду',
+      'Усі чотири ряди задоволені — рівень пройдено; якщо ходи закінчилися — поразка'
+    ],
+    sv: [
+      'Ett korsordsliknande 4×4-rutnät — fyll de vita rutorna med 1–9, de svarta rutorna innehåller ledtrådarna',
+      'Inom varje vågrät eller lodrät följd upprepas inga siffror, och summan ska motsvara ledtråden i början av följden',
+      'Alla fyra följder uppfyllda ger klarad nivå; tar dragen slut misslyckas du'
+    ]
+  },
   'kenken': {
     zh: [
       '4×4 的盘，每行、每列都要出现 1~4 各一次',
@@ -6928,7 +8280,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شبكة ٤×٤ يجب أن يحوي كل صف وكل عمود الأرقام ١~٤ مرة واحدة',
       'كل «قفص» ملوّن من خلايا متجاورة يجب أن يبلغ هدفه بالعملية المكتوبة في زاويته',
       'القفص ذو الخلية الواحدة يحمل الرقم نفسه؛ وحين تكون الصفوف والأعمدة سليمة وكل الأقفاص مستوفاة تجتاز'
-    ]},
+    ],
+    uk: [
+      'Поле 4×4: у кожному рядку й кожному стовпці числа від 1 до 4 мають траплятися по одному разу',
+      'У кожній однокольоровій «клітці» (групі сусідніх клітинок) числа мають дати цільове значення за допомогою операції, вказаної в її верхньому лівому кутку',
+      'Клітка з однієї клітинки — це просто саме число; рядки й стовпці без повторів, усі клітки задоволені — рівень пройдено'
+    ],
+    sv: [
+      'Ett 4×4-rutnät där varje rad och kolumn innehåller 1–4 exakt en gång',
+      'Varje färgad bur av intilliggande rutor ska nå sitt målvärde med räknesättet som står i dess övre vänstra hörn',
+      'En bur med en enda ruta innehåller helt enkelt det talet; uppfyll rader, kolumner och alla burar för att klara nivån'
+    ]
+  },
   'klotski': {
     zh: [
       '经典的「横刀立马」布局：曹操 2×2 在上中，四员大将竖在两侧，关羽横在中间，四卒守底',
@@ -6991,7 +8354,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'توزيعة كلوتسكي الكلاسيكية: تساو تساو ٢×٢ في أعلى الوسط، وأربعة جنرالات تنتصب على الجانبين، وغوان يو مستلقٍ في الوسط، وأربعة جنود يحرسون الأسفل',
       'اضغط مكعبًا لتحديده، ثم اضغط مفتاح اتجاه لدفعه إلى الفراغ المجاور (خطوة واحدة في المرة)',
       'حرّك الزاوية اليسرى العليا لتساو تساو إلى الخانة الوسطى في الأسفل لتجتاز؛ وإذا تجاوزت حدّ الخطوات فشلت'
-    ]},
+    ],
+    uk: [
+      'Класична розстановка «Хен дао лі ма»: Цао Цао 2×2 стоїть зверху посередині, четверо полководців — вертикально з боків, Гуань Юй — горизонтально посередині, четверо вояків охороняють низ',
+      'Натисніть на блок, щоб вибрати його, а потім натискайте стрілку напрямку, щоб посунути його в сусідню порожню клітинку (щоразу на одну клітинку)',
+      'Пересуньте верхній лівий кут блоку Цао Цао до клітинки внизу посередині — рівень пройдено; якщо перевищили ліміт ходів — поразка'
+    ],
+    sv: [
+      'Den klassiska Klotski-uppställningen: Cao Cao på 2×2 står högst upp i mitten, fyra generaler står upprätt på sidorna, Guan Yu ligger vågrätt i mitten och fyra soldater vaktar nederkanten',
+      'Tryck på en bricka för att välja den och tryck sedan på en riktningsknapp för att skjuta den in i den intilliggande tomma rutan, ett steg i taget',
+      'Flytta Cao Caos övre vänstra hörn till rutan nederst i mitten för att klara nivån; överskrider du dragbegränsningen misslyckas du'
+    ]
+  },
   'kurodoko': {
     zh: [
       '每格可涂黑或留白；带数字的格子一定是白格',
@@ -7054,7 +8428,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يمكنك تسويد كل خلية أو تركها بيضاء؛ والخلايا التي تحمل رقمًا بيضاء دائمًا',
       'الرقم = عدد الخلايا السوداء المرئية من هذه الخلية في الاتجاهات الأربعة (ينتهي النظر عند أول خلية سوداء)',
       'لا يجوز أن تتجاور خليتان سوداوان من الجوانب، وكل الخلايا البيضاء يجب أن تبقى متصلة'
-    ]},
+    ],
+    uk: [
+      'Кожну клітинку можна зафарбувати чорним або лишити білою; клітинка з числом завжди біла',
+      'Число = кількість чорних клітинок, видимих із цієї клітинки вгору, вниз, ліворуч і праворуч (погляд зупиняється, щойно натрапить на першу чорну клітинку)',
+      'Дві чорні клітинки не можуть бути сусідніми по вертикалі чи горизонталі, а всі білі клітинки мають утворювати одне ціле'
+    ],
+    sv: [
+      'Varje ruta får färgas svart eller lämnas vit; en ruta med en siffra är alltid vit',
+      'Siffran anger antalet svarta rutor som syns från rutan i de fyra riktningarna, och blicken stannar vid den första svarta rutan',
+      'Två svarta rutor får inte ligga intill varandra vågrätt eller lodrätt, och alla vita rutor måste hänga samman'
+    ]
+  },
   'lighthouses': {
     zh: [
       '海面上散布着礁石 🪨 和船只 🚢，要在空水格里放灯塔 💡',
@@ -7117,7 +8502,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الشعاب 🪨 والسفن 🚢 منتشرة على البحر — ضع منارات 💡 في خلايا الماء الفارغة',
       'كل سفينة يجب أن يضيئها منارة واحدة على الأقل، وضوء المنارة يمضي مستقيمًا حتى يحجبه شعب',
       'لا يجوز أن ترى منارتان بعضهما؛ أضِئ كل السفن بمنارات لا تلتقي لتجتاز'
-    ]},
+    ],
+    uk: [
+      'У морі розкидані рифи 🪨 і кораблі 🚢 — розставте маяки 💡 на порожніх водяних клітинках',
+      'Кожен корабель має бути освітлений принаймні одним маяком (світло йде прямо вгору, вниз, ліворуч і праворуч і зупиняється, натрапивши на риф)',
+      'Два маяки не можуть бачити один одного; усі кораблі освітлені, а маяки не бачать один одного — рівень пройдено'
+    ],
+    sv: [
+      'Rev 🪨 och fartyg 🚢 ligger utspridda på havet — placera fyrar 💡 i de tomma vattenrutorna',
+      'Varje fartyg måste lysas av minst en fyr (ljuset går rakt i de fyra riktningarna och blockeras av rev)',
+      'Inga två fyrar får se varandra; lys upp alla fartyg med fyrar som aldrig ser varandra för att klara nivån'
+    ]
+  },
   'lights_out': {
     zh: [
       '5×5 的灯盘，点一格会让它自己和上下左右四格一起「亮 ↔ 灭」翻转',
@@ -7180,7 +8576,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'على لوح ٥×٥، الضغط على خلية يقلبها هي وجيرانها الأربعة بين «مضيء ↔ مطفأ»',
       'كل ضغطة تقلب هذه الخلايا الخمس معًا، بلا استثناء',
       'أطفئ اللوح كله لتجتاز؛ وإذا نفدت الخطوات فشلت'
-    ]},
+    ],
+    uk: [
+      'Світлове поле 5×5: натискання на клітинку перемикає її саму та сусідні зверху, знизу, ліворуч і праворуч між «світиться» і «погашено»',
+      'Кожне натискання перемикає рівно ці п’ять клітинок одночасно, без винятків',
+      'Погасіть усе поле — рівень пройдено; якщо ходи закінчилися — поразка'
+    ],
+    sv: [
+      'På en 5×5-tavla växlar ett tryck på en ruta mellan tänt och släckt för rutan själv och dess fyra grannar upptill, nedtill, till vänster och höger',
+      'Varje tryck växlar exakt de fem rutorna samtidigt, utan undantag',
+      'Släck allt för att klara nivån; tar dragen slut misslyckas du'
+    ]
+  },
   'magnets': {
     zh: [
       '棋盘被切成 8 组横向相邻的两格，每一组就是一块磁铁的两端',
@@ -7243,7 +8650,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اللوح مقسوم إلى ٨ أزواج أفقية متجاورة، كل زوج هو قطبا مغناطيس واحد',
       'كل مغناطيس يجب أن يكون أحد طرفيه ＋ والآخر －، ولا يجوز أن يتساوى طرفاه',
       'رقم العمود الأخير على اليمين = عدد الأقطاب الموجبة في هذا الصف، ورقم الصف الأخير في الأسفل = عدد الأقطاب الموجبة في هذا العمود'
-    ]},
+    ],
+    uk: [
+      'Дошку розбито на 8 груп по дві горизонтально сусідні клітинки — кожна група є двома кінцями одного магніту',
+      'Кожен магніт має один полюс ＋ і один полюс －; обидва кінці не можуть бути однаковими',
+      'Числа в найправішому стовпці = кількість полюсів ＋ у цьому рядку, а числа в нижньому рядку = кількість полюсів ＋ у цьому стовпці'
+    ],
+    sv: [
+      'Brädet är uppdelat i 8 grupper av två vågrätt intilliggande rutor — varje grupp är ändarna på en magnet',
+      'Varje magnet måste ha en ＋ pol och en － pol; båda ändarna kan aldrig vara lika',
+      'Siffrorna i högra kolumnen = antalet ＋ poler i den raden, och siffrorna i nedersta raden = antalet ＋ poler i den kolumnen'
+    ]
+  },
   'masyu': {
     zh: [
       '用一条不交叉、不自交的闭合回路穿过所有圆圈',
@@ -7306,7 +8724,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'مرّر حلقة مغلقة واحدة عبر كل الدوائر — بلا تقاطع ولا تقاطع ذاتي',
       'عند الدائرة السوداء ⚫ يجب أن تنحني الحلقة (الخليتان قبلها وبعدها في اتجاهين متعامدين)',
       'وعند الدائرة البيضاء ⚪ يجب أن تمضي مستقيمة (الخليتان قبلها وبعدها على خط واحد)؛ وأغلق الحلقة مع تحقّق قواعد كل الدوائر لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Однією замкненою петлею пройдіть крізь усі кружечки — без перетинів і самоперетинів',
+      'У ⚫ чорному кружечку петля має повернути (дві сусідні з ним клітинки лежать у перпендикулярних напрямках)',
+      'У ⚪ білому кружечку петля має йти прямо (клітинки до і після — на одній прямій); петля замкнена й усі правила для кружечків виконані — рівень пройдено'
+    ],
+    sv: [
+      'Dra en enda sluten slinga genom alla cirklar — inga korsningar och inga självkorsningar',
+      'Vid en ⚫ svart cirkel måste slingan svänga (rutorna före och efter ligger vinkelrätt mot varandra)',
+      'Vid en ⚪ vit cirkel måste slingan gå rakt (rutorna före och efter på samma linje); slut slingan med alla cirkelregler uppfyllda för att klara nivån'
+    ]
+  },
   'math_maze': {
     zh: [
       '从左上角走到右下角 🏁，只能上下左右走，而且不能走回头路',
@@ -7369,7 +8798,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'انتقل من الزاوية اليسرى في الأعلى إلى 🏁 في الزاوية اليمنى السفلى، بالتحرك أعلى أو أسفل أو يسارًا أو يمينًا فقط، ولا تعُد على خطواتك',
       'تُجمع أرقام كل خلية تمرّ بها',
       'عند بلوغ النهاية يجب أن يساوي المجموع الكلي الهدف بالضبط؛ فتجاوز الهدف أو نفاد الخطوات أو الوصول بمجموع خاطئ كلها فشل'
-    ]},
+    ],
+    uk: [
+      'Пройдіть від верхнього лівого кута до 🏁 у нижньому правому, рухаючись лише вгору, вниз, ліворуч і праворуч, без повернення назад',
+      'Числа всіх пройдених клітинок додаються',
+      'Наприкінці сума шляху має точно дорівнювати цільовому числу; перевищення, вичерпані ходи або неправильна сума на фініші — усе це поразка'
+    ],
+    sv: [
+      'Ta dig från övre vänstra hörnet till 🏁 nere till höger, bara upp, ner, vänster eller höger, utan att gå tillbaka',
+      'Talen i alla rutor du passerar adderas',
+      'När du kommer fram måste summan vara exakt lika med måltalet; för högt, slut på drag eller fel summa vid målet räknas som misslyckande'
+    ]
+  },
   'nurikabe': {
     zh: [
       '每个数字是一块「岛」，岛的格数必须恰好等于那个数字',
@@ -7432,7 +8872,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'كل رقم بذرة «جزيرة» يجب أن يساوي عدد خلاياها ذلك الرقم بالضبط',
       'تُسوَّد بقية الخلايا، وكل الخلايا السوداء يجب أن تتصل في جدار واحد',
       'لا يجوز أن يحتوي الجدار كتلة ٢×٢ سوداء كاملة؛ وثلاث أخطاء غير قابلة للتراجع تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Кожне число — це «острів», кількість клітинок якого має точно дорівнювати цьому числу',
+      'Решту клітинок зафарбовують чорним, і всі чорні клітинки мають утворити одну суцільну стіну',
+      'У стіні не може бути суцільного чорного квадрата 2×2; 3 невиправні помилкові ходи — поразка'
+    ],
+    sv: [
+      'Varje siffra är en ”ö” vars storlek i rutor måste vara exakt lika med siffran',
+      'Alla andra rutor färgas svarta, och alla svarta rutor måste bilda en enda sammanhängande vägg',
+      'Väggen får aldrig innehålla ett fyllt 2×2-block av svarta rutor; 3 oåterkalleliga misstag och du misslyckas'
+    ]
+  },
   'norinori': {
     zh: [
       '每块区域里恰好放 2 个黑格',
@@ -7495,7 +8946,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'في كل منطقة خليتان سوداوان بالضبط',
       'كل الخلايا السوداء يجب أن تتزاوج في قطع دومينو (كل زوج متجاور أفقيًا أو عموديًا)',
       'خليتان سوداوان في كل منطقة من المناطق الأربع مع تزاوجها كلها يجتز الجولة؛ وخمسة أوضاع غير قانونية تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'У кожній області має бути рівно 2 чорні клітинки',
+      'Усі чорні клітинки мають скластися в доміно — кожна пара сусідніх по горизонталі або вертикалі',
+      'У 4 областях по 2 чорні клітинки й усі чорні клітинки складені в пари — рівень пройдено; 5 нелегальних розміщень — поразка'
+    ],
+    sv: [
+      'Varje område innehåller exakt 2 svarta rutor',
+      'Alla svarta rutor måste paras ihop till dominobrickor — varje par intill varandra vågrätt eller lodrätt',
+      '2 svarta rutor i varje en av de 4 regionerna och alla svarta parade ger klarad nivå; 5 otillåtna placeringar och du misslyckas'
+    ]
+  },
   'shikaku': {
     zh: [
       '把整盘切成若干个矩形',
@@ -7558,7 +9020,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اقطع اللوح كله إلى مستطيلات',
       'كل مستطيل يجب أن يحوي رقمًا واحدًا بالضبط، وأن يساوي عدد خلاياه ذلك الرقم',
       'غطِّ الخلايا الـ ٢٥ كلها بمستطيلات قانونية لتجتاز؛ وثلاث محاولات غير قانونية تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Розріжте всю дошку на кілька прямокутників',
+      'У кожному прямокутнику має бути рівно одне число, а кількість клітинок прямокутника має дорівнювати цьому числу',
+      'Усі 25 клітинок покриті легальними прямокутниками — рівень пройдено; 3 незаконні спроби — поразка'
+    ],
+    sv: [
+      'Dela upp hela planen i rektanglar',
+      'Varje rektangel måste innehålla exakt en siffra, och antalet rutor i rektangeln ska motsvara siffran',
+      'Täck alla 25 rutor med lagliga rektanglar för att klara nivån; 3 otillåtna försök och du misslyckas'
+    ]
+  },
   'alphabet_sudoku': {
     zh: [
       '6×6 的盘，用 A~F 代替数字，3 行 × 2 列为一宫',
@@ -7621,7 +9094,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شبكة ٦×٦ تستخدم A~F بدلًا من الأرقام، والمربع ٣ صفوف × ٢ عمود',
       'اضغط خانة ثم اضغط حرفًا من A~F أسفل لتكتبه، و«✕» للمسح',
       'املأ الخلايا الـ ٣٦ بلا تكرار في أي صف أو عمود أو مربع لتجتاز؛ وخمس أخطاء تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Поле 6×6, замість цифр — літери від A до F, кожен блок — 3 рядки × 2 стовпці',
+      'Натисніть на порожню клітинку, щоб вибрати її, а потім на літеру від A до F знизу, щоб вписати; «✕» стирає',
+      'Усі 36 клітинок заповнені, без повторів у рядках, стовпцях і блоках — рівень пройдено; 5 помилок — поразка'
+    ],
+    sv: [
+      'Ett 6×6-rutnät med A–F i stället för siffror, och block på 3 rader × 2 kolumner',
+      'Tryck på en tom ruta för att välja den och sedan på en bokstav A–F nedanför för att fylla i; ✕ suddar',
+      'Fyll alla 36 rutor utan upprepningar i någon rad, kolumn eller ruta för att klara nivån; 5 misstag och du misslyckas'
+    ]
+  },
   'bridges_all': {
     zh: [
       '7×7 的大棋盘、11 座岛，规则和「桥梁」一样，只是更密',
@@ -7684,7 +9168,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'لوح أكبر ٧×٧ فيه ١١ جزيرة، والقواعد كقواعد «الجسور» لكنه أكثف',
       'لا يوصل إلا بين جزيرتين تتشاركان صفًا أو عمودًا دون شيء بينهما؛ وبين كل زوج جسرَان على الأكثر، ولا تتقاطع الجسور',
       'رقم الجزيرة = عدد جسورها؛ استوفِ الكل واجعل الجزر كلها متصلةً لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Велика дошка 7×7, 11 островів — правила ті самі, що в «Мостах», лише щільніше',
+      'З’єднувати можна лише острови в одному рядку або стовпці, між якими нічого немає; між двома островами щонайбільше 2 мости, які не перетинаються',
+      'Число на острові = кількість мостів, що до нього ведуть; задовольніть усі числа й з’єднайте всі острови в одне ціле — рівень пройдено'
+    ],
+    sv: [
+      'En större spelplan på 7×7 med 11 öar — samma regler som Bridges, bara tätare',
+      'Bara öar i samma rad eller kolumn med inget emellan kan förbindas; högst 2 broar mellan ett par, aldrig korsande',
+      'Siffran på en ö = antalet broar till den; uppfyll alla siffror och håll alla öar sammankopplade för att klara nivån'
+    ]
+  },
   'fillomino': {
     zh: [
       '把空格都填上数字',
@@ -7747,7 +9242,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'املأ كل خلية فارغة برقم',
       'كتلة متصلة من أرقام متطابقة يجب أن يساوي عدد خلاياها ذلك الرقم',
       'مثلًا لا يوجد الرقم ٤ إلا داخل كتلة من ٤ خلايا متصلة'
-    ]},
+    ],
+    uk: [
+      'Заповніть усі порожні клітинки числами',
+      'Зв’язна область однакових чисел має містити рівно стільки клітинок, яке це число',
+      'Наприклад, число 4 може траплятися лише в блоці з 4 з’єднаних клітинок'
+    ],
+    sv: [
+      'Fyll varje tom ruta med ett tal',
+      'Ett sammanhängande block av identiska tal måste innehålla exakt så många rutor som talet anger',
+      'Till exempel kan talet 4 bara finnas i ett block av 4 sammanhängande rutor'
+    ]
+  },
   'hitori_all': {
     zh: [
       '8×8 的进阶版数壹，规则与 5×5 相同',
@@ -7810,7 +9316,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'نسخة متقدمة ٨×٨ من «هيتوري»، والقواعد كما في ٥×٥',
       'بعد التسويد لا تتكرر الأرقام المتبقية في أي صف أو عمود',
       'لا يجوز أن تتجاور الخلايا السوداء من الجوانب، وكل الخلايا البيضاء يجب أن تبقى متصلة'
-    ]},
+    ],
+    uk: [
+      'Розширена версія «Хіторі» 8×8 — правила ті самі, що для 5×5',
+      'Після зафарбовування числа, що залишилися незафарбованими в кожному рядку й стовпці, не повторюються',
+      'Чорні клітинки не можуть бути сусідніми по вертикалі чи горизонталі, а всі білі клітинки мають утворювати одне ціле'
+    ],
+    sv: [
+      'En avancerad version av Hitori på 8×8 med samma regler som 5×5',
+      'Efter färgningen måste de kvarvarande talen i varje rad och kolumn vara unika',
+      'Svarta rutor får inte ligga intill varandra vågrätt eller lodrätt, och alla vita rutor måste hänga samman'
+    ]
+  },
   'math_path': {
     zh: [
       '4×4 的格子里是数字或运算符（＋ － ×）',
@@ -7873,7 +9390,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شبكة ٤×٤ تحوي أرقامًا أو عمليات (＋ － ×)',
       'ابدأ من أي خلية، ثم اضغط الخلايا المجاورة واحدةً بعد الأخرى لتبني مسارًا',
       'المسار يجب أن يتناوب تمامًا: رقم → عملية → رقم → … → رقم'
-    ]},
+    ],
+    uk: [
+      'У клітинках 4×4 — числа або оператори (＋ － ×)',
+      'Почніть із будь-якої клітинки й натискайте сусідні клітинки одну за одною, щоб скласти шлях',
+      'Шлях має чергуватися: «число → оператор → число → … → число»'
+    ],
+    sv: [
+      'I ett 4×4-rutnät står antingen tal eller operatorer (＋ － ×)',
+      'Börja var som helst och tryck på intilliggande rutor en efter en för att bygga en väg',
+      'Vägen måste växla strikt: tal → operator → tal → … → tal'
+    ]
+  },
   'nonogram': {
     zh: [
       '5×5 的格子，行首和列首给出数字线索',
@@ -7936,7 +9464,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شبكة ٥×٥ مع تلميحات رقمية أعلى الأعمدة وعلى يسار الصفوف',
       'التلميح يعطي أطوال المقاطع المسوَّدة المتتالية في ذلك الخط (مثل «٢ ١» = خليتان مسوَّدتان، ففراغ، ثم خلية واحدة)',
       'استوفِ كل التلميحات لتكشف الصورة وتجتاز؛ وثلاث تلوينات خاطئة تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Поле 5×5; ліворуч від рядків і зверху над стовпцями подано числові підказки',
+      'Підказка означає довжини послідовних зафарбованих відрізків у цьому рядку чи стовпці (наприклад, «2 1» = зафарбувати 2 клітинки, пропуск, потім 1 клітинку)',
+      'Усі підказки рядків і стовпців виконані, малюнок склався — рівень пройдено; 3 помилкові зафарбовування — поразка'
+    ],
+    sv: [
+      'Ett 5×5-rutnät med sifferledtrådar längs vänsterkanten och överst',
+      'En ledtråd anger längden på sammanhängande ifyllda partier i raden eller kolumnen (till exempel ”2 1” = fyll 2, mellanrum, fyll 1)',
+      'Uppfyll alla rad- och kolumnledtrådar så bilden framträder för att klara nivån; 3 felaktiga ifyllningar och du misslyckas'
+    ]
+  },
   'path_finder': {
     zh: [
       '7×7 的迷宫，从左上角走到右下角',
@@ -7999,7 +9538,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'متاهة ٧×٧ — انتقل من الزاوية اليسرى في الأعلى إلى الزاوية اليمنى في الأسفل',
       'اضغط الخلايا المجاورة لتتقدم خطوةً بخطوة',
       'بلوغ النهاية يجتز الجولة؛ وإذا تجاوزت حدّ الخطوات فشلت'
-    ]},
+    ],
+    uk: [
+      'Лабіринт 7×7: пройдіть від верхнього лівого кута до нижнього правого',
+      'Натискайте на сусідні клітинки, щоб рухатися крок за кроком',
+      'Дійдіть до фінішу — рівень пройдено; якщо перевищили ліміт ходів — поразка'
+    ],
+    sv: [
+      'En labyrint på 7×7 — ta dig från övre vänstra hörnet till nedre högra',
+      'Tryck på intilliggande rutor för att gå fram steg för steg',
+      'Nå målet för att klara nivån; överskrider du dragbegränsningen misslyckas du'
+    ]
+  },
   'path_intersect': {
     zh: [
       '5×5 的盘上有 4 组同色端点',
@@ -8062,7 +9612,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'أربعة أزواج من نقاط النهاية المتشابهة على لوح ٥×٥',
       'صِل طرفي كل زوج بخط',
       'لا يجوز أن تشترك الخطوط في خلية (لا تقاطع)، ووصل الأزواج الأربعة كلها يجتز الجولة'
-    ]},
+    ],
+    uk: [
+      'На полі 5×5 є 4 пари різнокольорових кінцевих точок',
+      'З’єднайте обидва кінці кожної пари лінією',
+      'Лінії не можуть мати спільних клітинок (тобто не перетинаються); усі 4 пари з’єднані — рівень пройдено'
+    ],
+    sv: [
+      '4 par av matchande ändpunkter sitter på en spelplan på 5×5',
+      'Förbind varje par med en linje',
+      'Linjer får aldrig dela ruta (alltså inte korsas) — få alla 4 par ihopkopplade för att klara nivån'
+    ]
+  },
   'pipes': {
     zh: [
       '5×5 的管道，点格子会把它旋转 90°',
@@ -8125,7 +9686,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شبكة أنابيب ٥×٥ — الضغط على خلية يدوّرها ٩٠°',
       'هدفك أن تصل كل الوصلات بعضها ببعض',
       'كل فتحة يجب أن تلتقي بقرينتها دون تسريب لتجتاز؛ وإذا نفدت الخطوات فشلت'
-    ]},
+    ],
+    uk: [
+      'Труби 5×5: натискання на клітинку повертає її на 90°',
+      'Мета — з’єднати всі з’єднувачі',
+      'Усі отвори з’єднані попарно й вода не тече — рівень пройдено; якщо ходи закінчилися — поразка'
+    ],
+    sv: [
+      'Ett 5×5-rutnät med rör — ett tryck på en ruta roterar den 90°',
+      'Målet är att koppla ihop alla anslutningar',
+      'Alla öppningar måste mötas parvis utan läckage för att klara nivån; tar dragen slut misslyckas du'
+    ]
+  },
   'skyscrapers': {
     zh: [
       '4×4 的盘，每行每列都要填 1~4 且不重复',
@@ -8188,7 +9760,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شبكة ٤×٤ يجب أن يحوي كل صف وكل عمود الأرقام ١~٤ بلا تكرار',
       'الأرقام خارج اللوح تعدّ الأبنية المرئية من ذلك الاتجاه (الأعلى يحجب الأقصر)',
       'مربع لاتيني سليم مع صحة كل تلميحات الحواف يجتز الجولة؛ وخمس أخطاء تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Поле 4×4: у кожному рядку й кожному стовпці числа від 1 до 4 без повторів',
+      'Числа ззовні — це кількість будинків, видимих із цього напрямку (високі затуляють низькі)',
+      'Латинський квадрат складено й усі підказки з чотирьох боків правильні — рівень пройдено; 5 помилок — поразка'
+    ],
+    sv: [
+      'Ett 4×4-rutnät där varje rad och kolumn innehåller 1–4 utan upprepningar',
+      'Siffrorna utanför rutnätet anger hur många hus som syns från det hållet (höga skymmer låga)',
+      'En giltig latinsk kvadrat med alla kantledtrådar uppfyllda ger klarad nivå; 5 misstag och du misslyckas'
+    ]
+  },
   'slide_puzzle': {
     zh: [
       '3×3 的八数码，1~8 打乱摆放，右下角留空',
@@ -8251,7 +9834,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'لغز انزلاق ٣×٣ بالأرقام ١~٨ مبعثرة والزاوية اليمنى السفلى فارغة',
       'اضغط قطعة مجاورة للفراغ لتنزلق إليه',
       'أعِد ١~٨ إلى ترتيبها لتجتاز؛ وإذا نفدت الخطوات فشلت'
-    ]},
+    ],
+    uk: [
+      '«П’ятнашки» 3×3: числа від 1 до 8 перемішано, а нижній правий кут порожній',
+      'Натисніть на плитку поруч із порожньою клітинкою, і вона посунеться в порожнечу',
+      'Розставте числа від 1 до 8 по порядку — рівень пройдено; якщо ходи закінчилися — поразка'
+    ],
+    sv: [
+      'Ett 3×3 skjutpussel där brickorna 1–8 är blandade och nedre högra hörnet är tomt',
+      'Tryck på en bricka intill luckan för att skjuta in den',
+      'Få 1–8 i rätt ordning för att klara nivån; tar dragen slut misslyckas du'
+    ]
+  },
   'slitherlink': {
     zh: [
       '5×5 的盘，在格子边上画线，拼成一条闭合回路',
@@ -8314,7 +9908,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ارسم على حدود خلايا لوح ٥×٥ لتشكّل حلقة مغلقة واحدة',
       'الرقم داخل الخلية = عدد أضلاعها الأربعة التي تحمل خطًا',
       'طابِق كل التلميحات وأغلق حلقة واحدة لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Поле 5×5: малюйте лінії по сторонах клітинок так, щоб утворилася одна замкнена петля',
+      'Число в клітинці = кількість її чотирьох сторін, на яких проведено лінію',
+      'Усі підказки правильні, петля замкнена й утворює лише одне кільце — рівень пройдено'
+    ],
+    sv: [
+      'På en spelplan 5×5 drar du linjer längs rutornas kanter för att bilda en enda sluten slinga',
+      'En siffra i en ruta anger hur många av dess fyra sidor som har en linje',
+      'Matcha alla ledtrådar och slut en enda slinga för att klara nivån'
+    ]
+  },
   'sudoku': {
     zh: [
       '9×9 的数独，每行、每列都要出现 1~9 且不重复',
@@ -8377,7 +9982,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'سودوكو كلاسيكي ٩×٩ — كل صف وكل عمود يجب أن يحوي ١~٩ مرة واحدة',
       'وكل مربع ٣×٣ يجب أن يحوي ١~٩ مرة واحدة أيضًا',
       'املأ اللوح دون تعارض في أي صف أو عمود أو مربع لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Класичне судоку 9×9: у кожному рядку й кожному стовпці мають бути числа від 1 до 9 без повторів',
+      'Блок 3×3 — кожен блок також має містити всі числа від 1 до 9 по одному разу',
+      'Заповніть усе поле без конфліктів у рядках, стовпцях і блоках — рівень пройдено'
+    ],
+    sv: [
+      'Klassiskt sudoku 9×9 — varje rad och kolumn måste innehålla 1–9 exakt en gång',
+      'Varje 3×3-block måste också innehålla 1–9 exakt en gång',
+      'Fyll brädet utan konflikter i någon rad, kolumn eller ruta för att klara nivån'
+    ]
+  },
   'sum_snake': {
     zh: [
       '4×4 的盘上有一条蛇，从蛇头出发沿相邻格延伸',
@@ -8440,7 +10056,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تبدأ حية من رأسها على لوح ٤×٤ وتمتد عبر الخلايا المجاورة',
       'تُجمع الأرقام على مسارها كلما طالت',
       'اضرب الهدف بالضبط لتجتاز؛ والتجاوز يفجّرها، فكل الأرقام موجبة ولا يمكنك إلا الرجوع خطوة'
-    ]},
+    ],
+    uk: [
+      'На полі 4×4 є змійка: вона починає рух із голови й витягується через сусідні клітинки',
+      'Числа, які трапляються на шляху, додаються',
+      'Сума точно дорівнює цілі — рівень пройдено; перевищили ціль — «вибух» і поразка (усі числа додатні, тож можна лише відступати)'
+    ],
+    sv: [
+      'En orm utgår från sitt huvud på en 4×4-plan och sträcker sig genom intilliggande rutor',
+      'Talen längs vägen summeras allt eftersom ormen växer',
+      'Nå målet exakt för att klara nivån; går du över brister det, för alla tal är positiva och du kan bara backa'
+    ]
+  },
   'tangle_fix': {
     zh: [
       '六个节点排成一行，中间有很多连线互相交叉',
@@ -8503,7 +10130,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ست عُقد في صف واحد وبينها خطوط كثيرة تتقاطع',
       'اضغط عقدتين لتبادل موضعيهما',
       'أنزل عدد التقاطعات إلى صفر لتجتاز؛ وإذا نفدت الخطوات وبقيت تقاطعات فشلت'
-    ]},
+    ],
+    uk: [
+      'Шість вузлів вишикувано в ряд, між ними багато ліній, які перетинаються',
+      'Натисніть на два вузли, щоб поміняти їх місцями',
+      'Зведіть кількість перетинів до 0 — рівень пройдено; якщо ходи закінчилися, а перетини ще є — поразка'
+    ],
+    sv: [
+      'Sex noder står i rad med många linjer som korsar varandra mellan dem',
+      'Tryck på två noder för att byta plats på dem',
+      'Minska antalet korsningar till 0 för att klara nivån; tar dragen slut med korsningar kvar misslyckas du'
+    ]
+  },
   'tapa': {
     zh: [
       '5×5 的盘，涂黑一些格子',
@@ -8566,7 +10204,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'سوّد بعض الخلايا على لوح ٥×٥',
       'حول كل خلية تلميح يجب أن تشكّل الخلايا السوداء في جيرانها الثمانية مقاطعَ تطابق أرقامها (مثل «١ ٢» = مقطع من خلية، ففراغ، ثم مقطع من خليتين)',
       'الخلايا السوداء يجب أن تبقى متصلة بلا كتلة ٢×٢، وخلايا التلميح تبقى بيضاء؛ وإذا وصل مؤقت الـ ١٨٠ ثانية إلى الصفر فشلت'
-    ]},
+    ],
+    uk: [
+      'Поле 5×5: зафарбуйте деякі клітинки чорним',
+      'Навколо кожної клітинки з числом (у її 8 сусідів) чорні клітинки мають утворювати відрізки відповідно до чисел (наприклад, «1 2» = відрізок з 1 клітинки, проміжок, потім відрізок з 2 клітинок)',
+      'Чорні клітинки утворюють одне ціле, не можна допускати чорного квадрата 2×2, а клітинки з числами не можна зафарбовувати; якщо 180-секундний таймер дійшов до нуля — поразка'
+    ],
+    sv: [
+      'Färga några rutor svarta på en 5×5-plan',
+      'Runt varje ledtrådsruta måste de svarta rutorna i dess 8 grannskap bilda partier som motsvarar siffrorna (till exempel ”1 2” = ett parti på 1, mellanrum, sedan ett parti på 2)',
+      'Svarta rutor ska hänga samman utan 2×2-block, och ledtrådsrutor förblir vita; när 180-sekundstimern når noll misslyckas du'
+    ]
+  },
   'tenner_grid': {
     zh: [
       '盘面随难度 7×7 / 10×10 / 13×13；每行、每列都要含 0 到 N-1 各一次',
@@ -8629,7 +10278,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اللوح ٧×٧ / ١٠×١٠ / ١٣×١٣ حسب الصعوبة؛ وكل صف وكل عمود يجب أن يحوي الأرقام من ٠ إلى N−١ مرة واحدة',
       'اضغط خانة ثم اضغط رقمًا لتكتبه؛ والضغط على الرقم نفسه مرة أخرى يمسحه',
       'في العادي: املأ كل خلايا اللوح بلا تعارض لتجتاز؛ وثلاثة تعارضات تعني الفشل (الرقم المتعارض لا يستقر)؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Поле залежить від складності — 7×7 / 10×10 / 13×13; кожен рядок і кожен стовпець мають містити числа від 0 до N-1 по одному разу',
+      'Натисніть на порожню клітинку, щоб вибрати її, а потім на цифру на клавіатурі, щоб вписати; повторне натискання на ту саму цифру стирає її',
+      'Звичайний рівень: заповніть усі клітинки цього поля без конфліктів — рівень пройдено; 3 конфлікти — поразка (конфліктна цифра не записується); кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Rutnätet är 7×7 / 10×10 / 13×13 beroende på svårighetsgrad; varje rad och kolumn ska innehålla 0 till N-1 exakt en gång',
+      'Tryck på en ruta och sedan på en siffra för att fylla i; trycker du på samma siffra igen suddas den',
+      'Normal: fyll alla rutor på denna plan utan konflikt för att klara nivån; 3 konflikter och du misslyckas (en siffra som ger konflikt fastnar aldrig); antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'tents_and_trees': {
     zh: [
       '6×6 的盘上，每棵树旁边要放恰好一顶帐篷',
@@ -8692,7 +10352,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'على لوح ٦×٦ تحتاج كل شجرة خيمة واحدة بالضبط بجانبها',
       'لا يجوز أن تتجاور الخيام — لا أفقيًا ولا عموديًا ولا قطريًا',
       'الأرقام على الجوانب تعدّ خيام الصف أو العمود؛ استوفِ الكل لتجتاز، وثلاثة أوضاع غير قانونية تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'На полі 6×6 біля кожного дерева має стояти рівно один намет',
+      'Намети не можуть торкатися один одного — ні по вертикалі, ні по горизонталі, ні по діагоналі',
+      'Числа з краю рядків і стовпців — це загальна кількість наметів у цьому рядку чи стовпці; усі умови виконані — рівень пройдено; 3 незаконні розміщення — поразка'
+    ],
+    sv: [
+      'På en 6×6-plan behöver varje träd exakt ett tält intill sig',
+      'Tält får aldrig vidröra varandra — varken vågrätt, lodrätt eller diagonalt',
+      'Siffrorna vid radernas och kolumnernas kant anger antalet tält i den raden eller kolumnen; uppfyll allt för att klara nivån, och 3 otillåtna placeringar ger misslyckande'
+    ]
+  },
   'water_sort': {
     zh: [
       '试管里的颜色一层层叠着',
@@ -8755,7 +10426,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'أنابيب الاختبار تحمل طبقات من سائل ملوّن',
       'اضغط أنبوبًا لتحديده، ثم اضغط آخر لسكب الطبقة العليا فيه (يُقبل فقط على اللون نفسه أو في أنبوب فارغ)',
       'أوصِل كل أنبوب إلى لون واحد لتجتاز؛ وإذا لم تبقَ أي خطوة ممكنة فشلت'
-    ]},
+    ],
+    uk: [
+      'У пробірках шарами налито кольорову рідину',
+      'Натисніть на пробірку, щоб вибрати її, а потім на іншу, щоб перелити верхній шар (приймає лише такого самого кольору або порожня пробірка)',
+      'Кожна пробірка має залишитися з одним кольором — рівень пройдено; якщо немає жодного можливого ходу — поразка'
+    ],
+    sv: [
+      'Provrör innehåller lager av färgad vätska',
+      'Tryck på ett rör för att välja det och sedan på ett annat för att hälla över det översta lagret — bara till samma färg eller ett tomt rör',
+      'Få varje rör till en enda färg för att klara nivån; går inget drag att göra misslyckas du'
+    ]
+  },
   'yajilin': {
     zh: [
       '点白格把它涂黑',
@@ -8818,7 +10500,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط الخلايا البيضاء لتسويدها',
       'خلايا التلميحات بالسهام لا تُلغى، وكل سهم يخبرك كم خلية سوداء في ذلك الاتجاه',
       'أكمل الألغاز الأربعة كلها كحلقات قانونية لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Натискайте на білі клітинки, щоб зафарбувати їх чорним',
+      'Клітинки-підказки зі стрілками не можна скасувати: стрілка вказує, скільки чорних клітинок лежить у тому напрямку',
+      'Розв’яжіть усі 4 завдання як правильні замкнені петлі — рівень пройдено'
+    ],
+    sv: [
+      'Tryck på vita rutor för att färga dem svarta',
+      'Ledtrådsrutor med pilar kan inte tas bort — varje pil anger hur många svarta rutor som ligger i den riktningen',
+      'Lös alla 4 uppgifter som giltiga slingor för att klara nivån'
+    ]
+  },
   'algebraic_balance': {
     zh: [
       '屏幕上一个一元一次方程，形如 a·x + b = c（也可能出现减号）',
@@ -8881,7 +10574,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر معادلة خطية بمتغيّر واحد على الشكل a·x + b = c (وقد تظهر بعلامة ناقص أيضًا)',
       'حُلّ قيمة x ثم اضغط عليها من بين ٤ قيم مرشحة',
       'في العادي: ١٠ أسئلة إجمالًا، وتجتاز بـ ٧ إجابات صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'На екрані лінійне рівняння з однією змінною виду a·x + b = c (може бути й знак мінус)',
+      'Виберіть розв’язок x із 4 запропонованих значень',
+      'Звичайний рівень: загалом 10 завдань, щонайменше 7 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En linjär ekvation med en variabel visas i formen a·x + b = c (tecknet kan också vara minus)',
+      'Lös ut x och tryck på rätt värde bland 4 kandidater',
+      'Normal: 10 frågor totalt — minst 7 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'arithmetic_chain': {
     zh: [
       '从一个起始数出发，依次点运算符，最多 4 步',
@@ -8944,7 +10648,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ابدأ من رقم معطى واضغط العمليات واحدةً بعد الأخرى، في ٤ خطوات على الأكثر',
       'كل عملية تضغطها تغيّر القيمة الجارية بها',
       'في العادي: أوقع النتيجة على الهدف بالضبط؛ واجتز ٤ مراحل من ٥ لتنجح؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Почніть із заданого числа й по черзі натискайте оператори — щонайбільше 4 кроки',
+      'Щоразу, коли натискаєте оператор, поточне число змінюється за ним',
+      'Звичайний рівень: отримайте результат, що точно дорівнює цільовому числу; з 5 етапів треба пройти 4 — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Börja från ett starttal och tryck på operatorer i följd, högst 4 steg',
+      'Varje operator du trycker på omvandlar det aktuella värdet en gång',
+      'Normal: landa exakt på målvärdet; klara 4 av 5 etapper för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'balance_scale': {
     zh: [
       '左盘放着要称的物体，重量已经标出来了',
@@ -9007,7 +10722,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الجسم المطلوب وزنه على الكفة اليسرى، ووزنه مكتوب',
       'املأ الكفة اليمنى بالثقل بنفسك — اضغط لإضافة ثقل واضغط مرة أخرى لإزالته',
       'طابِق الوزن بالضبط لتجتاز المرحلة، واجتز حصة هذا المستوى (٤ / ٥ / ٧ مراحل)؛ وأي زيادة في الكفة اليمنى تقلب الميزان وتفشل فورًا'
-    ]},
+    ],
+    uk: [
+      'На лівій шальці лежить предмет, вагу якого вже вказано',
+      'Праву шальку ви заповнюєте гирями самі — натисніть, щоб покласти, натисніть ще раз, щоб забрати',
+      'Коли вага гир на правій шальці точно дорівнює вазі предмета, рівень зараховано; пройдіть поспіль потрібну для цього рівня кількість (4 / 5 / 7) — рівень пройдено; щойно права шалька перевантажена, терези одразу перекидаються й ви програєте'
+    ],
+    sv: [
+      'Föremålet som ska vägas ligger på vänstra vågskålen med vikten angiven',
+      'Du lastar den högra vågskålen med vikter själv — tryck för att lägga till, tryck igen för att ta tillbaka',
+      'Matcha vikten exakt för att klara rundan; klara nivåns antal rundor i rad (4 / 5 / 7) för att klara nivån; överlastar du skålen minsta en gång tippar vågen och du misslyckas direkt'
+    ]
+  },
   'base_conversion_run': {
     zh: [
       '十进制和二进制、八进制、十六进制之间互相换算',
@@ -9070,7 +10796,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'حوّل بين العشري والثنائي والثماني والست عشري',
       'اختر واحدة من أربع؛ والإجابات الصحيحة تبني سلسلة متتالية، والخاطئة تخصم ٣ ثوانٍ',
       'اجب عن أسئلة صحيحة كافية لتجتاز (يتغير عدد الأسئلة والوقت المحدد مع الصعوبة)؛ وإذا نفد الوقت قبل بلوغ الهدف فشلت'
-    ]},
+    ],
+    uk: [
+      'Перетворюйте числа між десятковою системою та двійковою, вісімковою й шістнадцятковою',
+      'Виберіть одну з 4 відповідей; правильні відповіді в серії додають очки, а помилкова забирає 3 секунди',
+      'Дайте достатньо правильних відповідей — рівень пройдено (кількість завдань і ліміт часу залежать від складності); якщо час дійшов до нуля, а мети не досягнуто — поразка'
+    ],
+    sv: [
+      'Omvandla mellan decimalt och binärt, oktalt eller hexadecimalt',
+      'Välj ett av 4 svar; rätt svar i följd ger mer poäng och fel svar kostar 3 sekunder',
+      'Få tillräckligt många rätt för att klara nivån (antalet frågor och tidsgränsen varierar med svårighetsgraden); når tiden noll innan du nått målet misslyckas du'
+    ]
+  },
   'binary_code': {
     zh: [
       '给出一个目标数（十进制 1~255）',
@@ -9133,7 +10870,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر عدد مستهدف (١~٢٥٥ بالعشري)',
       'أضِئ مفاتيح الخانات الثمانية لتكوينه — كل مفتاح خانة ثنائية واحدة',
       'المجموع الصحيح يقدّمك تلقائيًا إلى المرحلة التالية؛ واجتز ٦ مراحل قبل نفاد الوقت (يتغير الوقت المحدد مع الصعوبة)'
-    ]},
+    ],
+    uk: [
+      'Вам дають цільове число (десяткове, від 1 до 255)',
+      'Увімкніть 8 перемикачів розрядів, щоб скласти його — кожен перемикач відповідає одному двійковому розряду',
+      'Правильно складене число автоматично відкриває наступний раунд; встигніть правильно скласти 6 раундів у межах ліміту часу — рівень пройдено (ліміт часу залежить від складності)'
+    ],
+    sv: [
+      'Ett måltal visas (decimalt 1–255)',
+      'Tänd de 8 bitomkopplarna för att bygga talet — varje omkopplare är en binär siffra',
+      'Rätt summa går automatiskt vidare; klara 6 rundor innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ]
+  },
   'binomial_match': {
     zh: [
       '给定 (a+b)ⁿ，左列是 4 个展开项 aᵏb^(n−k)，右列是打乱的 4 个系数',
@@ -9196,7 +10944,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'بمعطى (a+b)ⁿ، العمود الأيسر فيه ٤ حدود من النشر aᵏb^(n−k) والعمود الأيمن معاملاتها الأربعة مبعثرة',
       'اضغط واحدًا من اليسار وواحدًا من اليمين، فيُقفل الاقتران الصحيح',
       'طابِق الأزواج الأربعة كلها لتجتاز؛ وثلاثة أخطاء تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Дано (a+b)ⁿ: у лівому стовпці — 4 члени розкладу aᵏb^(n−k), у правому — 4 перемішані коефіцієнти',
+      'Натисніть один елемент ліворуч і один праворуч — правильна пара закріплюється',
+      'Складіть усі 4 пари — рівень пройдено; 3 помилки — поразка'
+    ],
+    sv: [
+      'Givet (a+b)ⁿ finns i vänstra kolumnen 4 utvecklingstermer aᵏb^(n−k) och i högra kolumnen deras 4 koefficienter i blandad ordning',
+      'Tryck på en till vänster och en till höger — rätt par låses',
+      'Matcha alla 4 par för att klara nivån; 3 misstag och du misslyckas'
+    ]
+  },
   'calculation_sprint': {
     zh: [
       '加减乘除心算，一题接一题',
@@ -9259,7 +11018,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'حساب ذهني — جمع وطرح وضرب وقسمة — سؤالًا بعد سؤال',
       'اختر واحدة من أربع؛ والإجابات الصحيحة تبني سلسلة متتالية، والخاطئة تخصم ٣ ثوانٍ',
       'اجب عن ١٥ سؤالًا صحيحًا قبل نفاد الوقت (يتغير الوقت المحدد مع الصعوبة)؛ وإذا نفد الوقت دون ذلك فشلت'
-    ]},
+    ],
+    uk: [
+      'Усний рахунок — додавання, віднімання, множення й ділення — одне завдання за одним',
+      'Виберіть одну з 4 відповідей; правильні відповіді в серії додають очки, а помилкова забирає 3 секунди',
+      'У межах ліміту часу дайте 15 правильних відповідей — рівень пройдено (ліміт часу залежить від складності); якщо час дійшов до нуля, а мети не досягнуто — поразка'
+    ],
+    sv: [
+      'Huvudräkning — plus, minus, gånger och delat — en uppgift efter en annan',
+      'Välj ett av 4 svar; rätt svar i följd ger mer poäng och fel svar kostar 3 sekunder',
+      'Få 15 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); är du inte klar när tiden tar slut misslyckas du'
+    ]
+  },
   'collatz': {
     zh: [
       '从随机起点出发，每一步从 4 个候选里选出正确的下一项',
@@ -9322,7 +11092,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ابدأ من عدد عشوائي واختر في كل خطوة الحدّ التالي الصحيح من ٤ مرشحين',
       'القاعدة بسيطة: العدد الزوجي يُقسم على ٢، والفردي يُضرب في ٣ ويضاف إليه ١',
       'واصل حتى تبلغ ١ لتجتاز؛ وثلاثة أخطاء تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Почніть із випадкового числа й на кожному кроці вибирайте правильний наступний член із 4 кандидатів',
+      'Правило просте: парне число ділимо на 2, непарне множимо на 3 й додаємо 1',
+      'Дійдіть до 1 — рівень пройдено; 3 помилки — поразка'
+    ],
+    sv: [
+      'Börja från ett slumpmässigt tal och välj rätt nästa term bland 4 kandidater vid varje steg',
+      'Regeln är enkel: jämna tal delas med 2, udda tal multipliceras med 3 och ökas med 1',
+      'Nå 1 för att klara nivån; 3 misstag och du misslyckas'
+    ]
+  },
   'countdown_math': {
     zh: [
       '点一个数字 → 点一个运算符 → 再点一个数字，一步步算出目标数',
@@ -9385,7 +11166,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط رقمًا → ثم عملية → ثم رقمًا آخر، لتبني طريقك إلى العدد المستهدف خطوةً بخطوة',
       'العدد المستهدف أعلى الشاشة، والنتائج الوسيطة تبقى للعملية التالية',
       'حُلّ ٣ أسئلة أو أكثر داخل الوقت المحدد لتجتاز (يتغير الوقت المحدد مع الصعوبة)'
-    ]},
+    ],
+    uk: [
+      'Натисніть на число → на оператор → на інше число й крок за кроком дійдіть до цільового числа',
+      'Цільове число показано вгорі екрана; проміжні результати зберігаються й використовуються далі',
+      'У межах ліміту часу розв’яжіть 3 або більше завдань — рівень пройдено (ліміт часу залежить від складності)'
+    ],
+    sv: [
+      'Tryck på ett tal → en operator → ett annat tal och räkna steg för steg fram till måltalet',
+      'Måltalet visas högst upp på skärmen, och mellanresultat sparas för nästa räkneoperation',
+      'Lös minst 3 innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ]
+  },
   'crypto_arithmetic': {
     zh: [
       '一个竖式里几个字母各代表一个数字，同一个字母代表同一个数字',
@@ -9448,7 +11240,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'في جمع عمودي يمثّل كل حرف رقمًا واحدًا، والحرف نفسه يمثّل الرقم نفسه دائمًا',
       'أسند إلى الأحرف الخمسة أرقامًا مختلفة، مع مراعاة أن العدد متعدد الخانات لا يبدأ بـ ٠',
       'في العادي: حُلّ ٤ ألغاز أو أكثر من ٥ لتجتاز؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'У стовпчиковій сумі кілька літер — кожна позначає цифру, і та сама літера завжди означає ту саму цифру',
+      'Призначте п’ятьом літерам різні цифри, пам’ятаючи, що багатоцифрове число не може починатися з 0',
+      'Звичайний рівень: з 5 завдань розв’яжіть щонайменше 4 — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'I en kolumnaddition står varje bokstav för en siffra, och samma bokstav är alltid samma siffra',
+      'Tilldela de fem bokstäverna fem olika siffror, och kom ihåg att ett flersiffrigt tal inte kan börja med 0',
+      'Normal: lös minst 4 av de 5 uppgifterna för att klara nivån; antalet uppgifter och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'digit_swap_eq': {
     zh: [
       '屏幕上是几个「被交换了数字」的错误等式',
@@ -9511,7 +11314,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'على الشاشة عدة معادلات خاطئة تبدّلت فيها الأرقام',
       'اضغط على مربعي رقمين لتبادل موضعيهما',
       'أصلح المعادلات؛ وأصلح ٥ معادلات أو أكثر قبل نفاد الوقت لتجتاز (يتغير الوقت المحدد مع الصعوبة)'
-    ]},
+    ],
+    uk: [
+      'На екрані кілька неправильних рівностей, у яких переставлено цифри',
+      'Натисніть на два блоки з цифрами, щоб поміняти їх місцями',
+      'Виправте рівності; у межах ліміту часу виправте 5 або більше — рівень пройдено (ліміт часу залежить від складності)'
+    ],
+    sv: [
+      'Flera ekvationer på skärmen har siffror utbytta mot fel platser',
+      'Tryck på två sifferbrickor för att byta plats på dem',
+      'Rätta ekvationerna — få minst 5 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ]
+  },
   'divisibility_dash': {
     zh: [
       '屏幕上一个数和一个除数',
@@ -9574,7 +11388,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر عدد ومقسوم عليه في وقت واحد',
       'احكم بسرعة: هل يقبل القسمة دون باقٍ؟',
       'اجب عن ١٢ سؤالًا صحيحًا أو أكثر قبل نفاد الوقت لتجتاز (يتغير الوقت المحدد مع الصعوبة)'
-    ]},
+    ],
+    uk: [
+      'На екрані число й дільник',
+      'Швидко визначте: ділиться націло чи ні',
+      'У межах ліміту часу дайте 12 або більше правильних відповідей — рівень пройдено (ліміт часу залежить від складності)'
+    ],
+    sv: [
+      'Ett tal och en divisor visas tillsammans',
+      'Avgör snabbt om det går jämnt upp eller inte',
+      'Få minst 12 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ]
+  },
   'exponent_tower': {
     zh: [
       '屏幕上一个幂塔 a^(b^c)',
@@ -9637,7 +11462,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر على الشاشة برج أُسّي a^(b^c)',
       'احسب قيمته ثم اختر من بين ٤ مرشحين',
       'في العادي: تذكّر أنه يُحسب من الأعلى إلى الأسفل: احسب b^c أولًا ثم ارفع a إليه. واجتز بـ ٦ إجابات صحيحة أو أكثر من ٨؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'На екрані степенева вежа a^(b^c)',
+      'Обчисліть її значення й виберіть один із 4 кандидатів',
+      'Звичайний рівень: зверніть увагу, що обчислювати треба згори донизу: спершу b^c, а потім підносимо a до цього результату. З 8 завдань щонайменше 6 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Ett potenstorn a^(b^c) visas på skärmen',
+      'Räkna ut värdet och välj bland 4 kandidater',
+      'Normal: kom ihåg att det staplas uppåt: räkna först ut b^c och upphöj sedan a till det. Minst 6 rätt av 8 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'factor_finder': {
     zh: [
       '屏幕上有一个数 n，下面 12 格候选数',
@@ -9700,7 +11536,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر عدد n وأدناه ١٢ قيمة مرشحة',
       'اضغط على كل قواسم n؛ ولمس عدد ليس قاسمًا يكلّفك حياة',
       'اجتز المراحل الأربع كلها دون أن تخسر حياتك الثلاث لتنجح'
-    ]},
+    ],
+    uk: [
+      'На екрані число n, а під ним — 12 клітинок із кандидатами',
+      'Натисніть на всі дільники n; натиск на число, яке не є дільником, забирає одне життя',
+      'Пройдіть 4 рівні, не вичерпавши 3 життя, — рівень пройдено'
+    ],
+    sv: [
+      'Ett tal n visas med 12 kandidatrutor nedanför',
+      'Tryck på alla faktorer till n; trycker du på en icke-faktor kostar det ett liv',
+      'Klara alla 4 nivåer innan dina 3 liv tar slut för att klara nivån'
+    ]
+  },
   'fibonacci_merge': {
     zh: [
       '点两个相邻的格子',
@@ -9763,7 +11610,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط خليتين متجاورتين',
       'إذا كان مجموعهما عددًا فيبوناتشي أيضًا اندمجا فيه، وتأخذ الخلية الأخرى عددًا جديدًا',
       'اندمج حتى تبلغ ٢١ لتجتاز؛ وثلاثة أخطاء تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Натисніть на дві сусідні клітинки',
+      'Якщо сума цих двох чисел теж число Фібоначчі, вони зливаються в цю суму, а в іншу клітинку приходить нове число',
+      'Дійдіть злиттям до 21 — рівень пройдено; 3 помилки — поразка'
+    ],
+    sv: [
+      'Tryck på två intilliggande rutor',
+      'Om summan också är ett fibonaccital slås de ihop till summan och en ny siffra fyller den andra rutan',
+      'Kombinera dig fram till 21 för att klara nivån; 3 misstag och du misslyckas'
+    ]
+  },
   'fraction_match': {
     zh: [
       '8 张牌两两成对，每一对是两个等值的分数（比如 1/2 和 2/4）',
@@ -9826,7 +11684,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ثماني أوراق تشكّل ٤ أزواج — كل زوج كسران متساويان في القيمة، مثل ١/٢ و٢/٤',
       'اقلب ورقتين في المرة، والاقتران الصحيح يُقفل',
       'طابِق الأزواج الأربعة كلها قبل نفاد الوقت (يتغير الوقت المحدد مع الصعوبة)؛ والتجاوز يعني الفشل'
-    ]},
+    ],
+    uk: [
+      '8 карт утворюють 4 пари; кожна пара — два рівні дроби (наприклад, 1/2 і 2/4)',
+      'Щоразу перевертайте по дві карти; правильна пара закріплюється',
+      'У межах ліміту часу зберіть усі 4 пари — рівень пройдено (ліміт часу залежить від складності); якщо час вичерпано — поразка'
+    ],
+    sv: [
+      '8 kort bildar 4 par — varje par är två likvärdiga bråk, som 1/2 och 2/4',
+      'Vänd två kort i taget; ett matchande par låses',
+      'Matcha alla 4 par innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); går tiden ut misslyckas du'
+    ]
+  },
   'inequality_dash': {
     zh: [
       '屏幕上一个不等式 ax + c ⋚ k',
@@ -9889,7 +11758,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر متباينة ax + c ⋚ k',
       'حُلّها إلى مجال لـ x ثم اختر واحدة من أربع إجابات',
       'اجب عن ٨ أسئلة صحيحة قبل نفاد الوقت (يتغير الوقت المحدد مع الصعوبة)؛ وإذا نفد الوقت دون ذلك فشلت'
-    ]},
+    ],
+    uk: [
+      'На екрані нерівність ax + c ⋚ k',
+      'Розв’яжіть її як проміжок для x і виберіть одну з 4 відповідей',
+      'У межах ліміту часу дайте 8 правильних відповідей — рівень пройдено (ліміт часу залежить від складності); якщо час вийшов, а мети не досягнуто — поразка'
+    ],
+    sv: [
+      'En olikhet ax + c ⋚ k visas',
+      'Lös den till ett intervall för x och välj ett av 4 svar',
+      'Få 8 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); är du inte klar när tiden tar slut misslyckas du'
+    ]
+  },
   'magic_squares': {
     zh: [
       '3×3 的幻方挖掉了 4 格，要从托盘里选数字填回去',
@@ -9952,7 +11832,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'أربع خلايا ناقصة من مربع سحري ٣×٣ — اختر أرقامًا من شريط الأرقام لملئها',
       'بعد الاكتمال يُتحقق من أن مجموع الخطوط الثمانية (٣ صفوف و٣ أعمدة وقطرين) واحد',
       'اجتز ٣ مراحل قبل نفاد الوقت (يتغير الوقت المحدد مع الصعوبة)؛ ونفاد الوقت أو أربعة أخطاء يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'У магічному квадраті 3×3 бракує 4 клітинок — виберіть числа з лотка й заповніть їх',
+      'Після заповнення перевіряються вісім ліній (3 рядки + 3 стовпці + 2 діагоналі): чи всі суми однакові',
+      'У межах ліміту часу пройдіть 3 рівні — рівень пройдено (ліміт часу залежить від складності); якщо час вичерпано або сталося 4 помилки — поразка'
+    ],
+    sv: [
+      '4 rutor saknas i en magisk kvadrat på 3×3 — välj tal från brickan och fyll i dem',
+      'När den är fylld kontrolleras alla åtta linjer (3 rader + 3 kolumner + 2 diagonaler) — alla summor måste vara lika',
+      'Klara 3 nivåer innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); timeout eller 4 misstag innebär misslyckande'
+    ]
+  },
   'mental_abacus': {
     zh: [
       '屏幕上一串数连着加减（像算盘上的珠子那样罗列）',
@@ -10015,7 +11906,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تأتي سلسلة أعداد تُجمع وتُطرح على التوالي، مصفوفة كخرز المعداد',
       'احسب النتيجة النهائية لمجموع الحدود الخمسة ذهنيًا',
       'اختر واحدة من أربع؛ واجب عن ٨ أسئلة صحيحة قبل نفاد الوقت (يتغير الوقت المحدد مع الصعوبة)'
-    ]},
+    ],
+    uk: [
+      'На екрані низка чисел, які додають і віднімають одне за одним (викладені, як намистини на рахівниці)',
+      'Додавання й віднімання п’яти чисел підряд — обчисліть кінцевий результат усно',
+      'Виберіть одну з 4 відповідей; у межах ліміту часу дайте 8 правильних відповідей — рівень пройдено (ліміт часу залежить від складності)'
+    ],
+    sv: [
+      'En följd av tal adderas och subtraheras i rad, uppradade som kulor på en kulram',
+      'Räkna ut slutresultatet av de fem talens plus och minus i huvudet',
+      'Välj ett av 4 svar; få 8 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ]
+  },
   'mental_calendar': {
     zh: [
       '给一个日期（1995 到 2035 年之间的任意一天）',
@@ -10078,7 +11980,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر أي تاريخ بين عامي ١٩٩٥ و٢٠٣٥',
       'اختر من بين أيام الأسبوع السبعة اليوم الذي وقع فيه فعلًا',
       'اجب عن ٦ أسئلة صحيحة قبل نفاد الوقت (يتغير الوقت المحدد مع الصعوبة)'
-    ]},
+    ],
+    uk: [
+      'Вам дають дату — будь-який день між 1995 і 2035 роками',
+      'Виберіть серед семи днів тижня той, на який реально припадає ця дата',
+      'У межах ліміту часу дайте 6 правильних відповідей — рівень пройдено (ліміт часу залежить від складності)'
+    ],
+    sv: [
+      'Vilket datum som helst mellan 1995 och 2035 visas',
+      'Välj vilken av veckans sju dagar det faktiskt var',
+      'Få 6 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ]
+  },
   'modulo_clock': {
     zh: [
       '现在是 N 点，再过 M 小时（或者 M 小时前）是几点？',
@@ -10141,7 +12054,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الساعة الآن N — كم ستكون بعد M ساعة (أو كم كانت قبل M ساعة)؟',
       'احسب بالباقي على ١٢ — فالساعة تدور وتعود',
       'في العادي: ٨ أسئلة بأربعة خيارات لكل سؤال؛ واجتز بـ ٦ إجابات صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Зараз N годин — котра година буде через M годин (або якою була M годин тому)?',
+      'Рахуйте за модулем 12 — після 12 годин стрілка йде по колу',
+      'Звичайний рівень: чотири варіанти відповіді, загалом 8 завдань; щонайменше 6 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Klockan är N — vad är klockan om M timmar (eller för M timmar sedan)?',
+      'Räkna modulo 12 — när klockan passerar 12 slår den runt',
+      'Normal: 8 frågor med fyra svarsalternativ var; minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'number_bonds': {
     zh: [
       '一个目标数要拆成两部分',
@@ -10204,7 +12128,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'عدد مستهدف يجب تفكيكه إلى جزأين',
       'الجزء الأول معطى — اختر الجزء الناقص من بين أربعة خيارات',
       'في العادي: ١٠ أسئلة إجمالًا؛ واجتز بـ ٨ إجابات صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Цільове число треба розкласти на дві частини',
+      'Одну частину вже дано — виберіть другу з чотирьох варіантів',
+      'Звичайний рівень: загалом 10 завдань, щонайменше 8 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Ett måltal ska delas upp i två delar',
+      'En del är given — välj den saknade delen bland fyra alternativ',
+      'Normal: 10 frågor totalt; minst 8 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'numerical_estimation': {
     zh: [
       '给一个乘法、除法或百分数的算式',
@@ -10267,7 +12202,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر تعبير ضرب أو قسمة أو نسبة مئوية',
       'لا حاجة إلى القيمة الدقيقة — اختر أقرب تقدير من بين أربعة خيارات',
       'يتغير عدد الأسئلة مع الصعوبة (٦ / ٨ / ١٠)؛ واجتز بنحو ٧٠٪ إجابات صحيحة'
-    ]},
+    ],
+    uk: [
+      'Вам дають вираз на множення, ділення або з відсотками',
+      'Точне значення не потрібне — виберіть із чотирьох варіантів найближчий результат',
+      'Кількість завдань залежить від складності (6 / 8 / 10); для проходження треба близько 70% правильних відповідей'
+    ],
+    sv: [
+      'Ett uttryck med multiplikation, division eller procent visas',
+      'Du behöver inte räkna exakt — välj den närmaste uppskattningen bland fyra alternativ',
+      'Antalet frågor beror på svårighetsgraden (6 / 8 / 10) och cirka 70% rätt krävs för att klara nivån'
+    ]
+  },
   'percentage_peak': {
     zh: [
       '限时内连答百分比题：求百分之几、或者求占比（时限随难度变化）',
@@ -10330,7 +12276,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'أجب عن أسئلة النسب المئوية بلا توقف قبل نفاد الوقت — إيجاد نسبة مئوية أو إيجاد الحصة (يتغير الوقت المحدد مع الصعوبة)',
       'أربعة خيارات في كل مرة',
       'اجب عن ١٢ سؤالًا صحيحًا لتجتاز؛ وإذا نفد الوقت دون ذلك فشلت'
-    ]},
+    ],
+    uk: [
+      'У межах ліміту часу відповідайте на запитання про відсотки: знайти, скільки відсотків становить число, або знайти частку (ліміт часу залежить від складності)',
+      'Щоразу чотири варіанти відповіді',
+      'Дайте 12 правильних відповідей — рівень пройдено; якщо час дійшов до нуля, а мети не досягнуто — поразка'
+    ],
+    sv: [
+      'Svara på procentfrågor i ett kör innan tiden tar slut — räkna ut en procentandel eller en andel (tidsgränsen varierar med svårighetsgraden)',
+      'Fyra svarsalternativ varje gång',
+      'Få 12 rätt för att klara nivån; när tiden tar slut innan dess misslyckas du'
+    ]
+  },
   'algebraic_inequality_solver': {
     zh: [
       '屏幕上一个一元一次不等式',
@@ -10393,7 +12350,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر متباينة خطية بمتغيّر واحد',
       'احسب مجموعة حلولها ثم اضغط على المجموعة الصحيحة من بين ٤',
       'يتغير عدد الأسئلة مع الصعوبة (١٠ في العادي)؛ واجتز بنحو سبع إجابات صحيحة من عشر'
-    ]},
+    ],
+    uk: [
+      'На екрані лінійна нерівність з однією змінною',
+      'Знайдіть її розв’язок (множину розв’язків) і виберіть правильний із 4 запропонованих',
+      'Кількість завдань залежить від складності (на Звичайному — 10); для проходження треба близько 70% правильних відповідей'
+    ],
+    sv: [
+      'En linjär olikhet med en variabel visas',
+      'Räkna ut dess lösningsmängd och peka ut rätt av 4 lösningsmängder',
+      'Antalet frågor varierar med svårighetsgraden (10 på Normal); cirka 70% rätt krävs för att klara nivån'
+    ]
+  },
   'base_shift': {
     zh: [
       'b 进制下把一个数「左移 k 位」，也就是末尾添上 k 个 0',
@@ -10456,7 +12424,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'عدد في الأساس b تُزاح به k خانة إلى اليسار — أي تُضاف إليه k من الأصفار',
       'اختر قيمته العشرية: إضافة k من الأصفار تعني ضربه في b مرفوعًا إلى k',
       'في العادي: أربعة خيارات و١٠ أسئلة؛ اجتز بـ ٧ إجابات صحيحة أو أكثر، لكن ٣ إجابات خاطئة تعني الفشل؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'У системі числення з основою b число «зсувають ліворуч на k розрядів» — тобто дописують k цифр 0 у кінці',
+      'Виберіть його десяткове значення — дописування k цифр 0 означає множення на b у k-му степені',
+      'Звичайний рівень: чотири варіанти, 10 завдань; щонайменше 7 правильних — рівень пройдено, але 3 неправильні відповіді — поразка; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'I basen b skiftas ett tal ”k platser åt vänster” — det vill säga k stycken 0 läggs till i slutet',
+      'Välj dess decimala värde — att lägga till k stycken 0 motsvarar att multiplicera med b upphöjt till k',
+      'Normal: fyra svarsalternativ, 10 frågor; minst 7 rätt för att klara nivån, men 3 fel svar och du misslyckas; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'binary_matrix_rank': {
     zh: [
       '给一个 4×4 的 0/1 矩阵',
@@ -10519,7 +12498,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر مصفوفة ٤×٤ من الأصفار والآحاد',
       'جد رتبتها في GF(٢) — أي عدد الصفوف غير الصفرية بعد الحذف الغاوسي',
       'في العادي: في GF(٢) الحذف هو مجرد XOR بالبتات؛ أربعة خيارات و٨ أسئلة، واجتز بـ ٦ إجابات صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Вам дають матрицю 4×4 із 0/1',
+      'Обчисліть її ранг за модулем 2 (GF(2)) — тобто кількість ненульових рядків після методу Гауса',
+      'Звичайний рівень: за модулем 2 «взаємознищення» — це побітове XOR; чотири варіанти, 8 завдань, щонайменше 6 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En 4×4-matris med 0/1 visas',
+      'Beräkna dess rang modulo 2 (GF(2)) — antalet icke-nollrader efter Gausseliminering',
+      'Normal: över GF(2) är eliminering bara bitvis XOR; fyra svarsalternativ, 8 frågor, minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'binary_scale_balance': {
     zh: [
       '右盘只有 1、2、4、8、16、32、64 各一枚砝码',
@@ -10582,7 +12572,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'في الكفة اليمنى ثقل واحد فقط من كل من: ١ و٢ و٤ و٨ و١٦ و٣٢ و٦٤',
       'كل ثقل «داخل = ١، خارج = ٠»؛ اضبط المفاتيح بحيث يساوي المجموع وزن الجسم تمامًا',
       'اجتز حصة هذا المستوى متتالية (٤ / ٦ / ٨ مراحل)؛ وأي زيادة في إحداها تقلب الميزان وتفشل فورًا'
-    ]},
+    ],
+    uk: [
+      'На правій шальці лише по одній гирі 1, 2, 4, 8, 16, 32 і 64',
+      'Кожна гиря: «покладено = 1, не покладено = 0» — перемкніть перемикачі так, щоб сума точно дорівнювала вазі предмета',
+      'Пройдіть поспіль потрібну для цього рівня кількість (4 / 6 / 8) — рівень пройдено; щойно в якомусь раунді перевантажили шальку, терези одразу перекидаються й ви програєте'
+    ],
+    sv: [
+      'Den högra vågskålen har bara en vikt vardera av 1, 2, 4, 8, 16, 32 och 64',
+      'Var och en är ”med = 1, utan = 0” — ställ omkopplarna så att summan exakt matchar föremålets vikt',
+      'Klara nivåns antal rundor i rad (4 / 6 / 8); överlastar du i minsta runda tippar vågen och du misslyckas direkt'
+    ]
+  },
   'common_denominator': {
     zh: [
       '给两个分数',
@@ -10645,7 +12646,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر كسران',
       'اختر أصغر مقام مشترك بينهما — وهو المضاعف المشترك الأصغر = حاصل ضرب المقامين ÷ القاسم المشترك الأكبر',
       'في العادي: أربعة خيارات، وتُعرض بعد الاختيار الكسور بعد توحيد المقام؛ واجتز بـ ٦ إجابات صحيحة أو أكثر من ٨؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Вам дають два дроби',
+      'Виберіть їхній найменший спільний знаменник (найменше спільне кратне = добуток двох знаменників ÷ найбільший спільний дільник)',
+      'Звичайний рівень: чотири варіанти відповіді; після вибору додатково показують результат зведення до спільного знаменника; з 8 завдань щонайменше 6 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Två bråk visas',
+      'Välj deras minsta gemensamma nämnare — mgn, som är de två nämnarnas produkt delad med deras största gemensamma delare',
+      'Normal: fyra svarsalternativ, och efter valet visas även de omvandlade bråken; minst 6 rätt av 8 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'fraction_matcher': {
     zh: [
       '给出一个分数',
@@ -10708,7 +12720,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يُعرض كسر واحد',
       'اختر الكسر المساوي له من بين أربعة كسور (مثل ١/٢ و٢/٤)',
       'في العادي: ٨ أسئلة إجمالًا؛ واجتز بـ ٦ إجابات صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Вам дають один дріб',
+      'Виберіть із чотирьох дробів той, що дорівнює йому (наприклад, 1/2 і 2/4)',
+      'Звичайний рівень: загалом 8 завдань, щонайменше 6 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Ett bråk visas',
+      'Välj det bråk bland fyra som är likvärdigt med det, till exempel 1/2 och 2/4',
+      'Normal: 8 frågor totalt; minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'fractional_pizza': {
     zh: [
       '题目给出一个分数',
@@ -10771,7 +12794,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يُعطى كسر',
       'أضِئ عددًا مماثلًا من شرائح البيتزا ثم اضغط «تأكيد» للحكم',
       'يتغير عدد الجولات مع الصعوبة (٤ سهل / ٦ عادي / ٨ صعب)، وتجتاز ببلوغ حد الاجتياز (٣ / ٥ / ٧)'
-    ]},
+    ],
+    uk: [
+      'Вам дають дріб',
+      'Підсвітіть стільки шматків піци, скільки вказує цей дріб, і натисніть «Підтвердити», щоб перевірити',
+      'Кількість завдань залежить від складності (Легкий — 4 / Звичайний — 6 / Складний — 8); щоб пройти рівень, треба досягти прохідної межі (3 / 5 / 7) правильних відповідей'
+    ],
+    sv: [
+      'Ett bråk ges',
+      'Tänd lika många pizzabitar som bråket anger och tryck på ”Bekräfta” för att kontrollera',
+      'Antalet rundor beror på svårighetsgraden (Lätt 4 / Normal 6 / Svår 8) — nå gränsen 3, 5 eller 7 rätt för att klara nivån'
+    ]
+  },
   'inequality_balance_ops': {
     zh: [
       '天平两边各是一个算式',
@@ -10834,7 +12868,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'كل كفة من الميزان تحمل تعبيرًا',
       'قارن بينهما واختر إشارة < أو = أو > الصحيحة',
       'في العادي: ٨ أسئلة إجمالًا؛ واجتز بـ ٦ إجابات صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'На кожній шальці терезів — по одному виразу',
+      'Порівняйте їх і виберіть правильний знак <, = або >',
+      'Звичайний рівень: загалом 8 завдань, щонайменше 6 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'På varje sida av vågen finns ett uttryck',
+      'Jämför dem och välj rätt tecken <, = eller >',
+      'Normal: 8 frågor totalt; minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'matrix_multiplier': {
     zh: [
       '给两个 2×2 矩阵 A 和 B',
@@ -10897,7 +12942,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر مصفوفتان ٢×٢ هما A و B',
       'جد عنصرًا معلومًا من حاصل الضرب C — ويبرز صف A والعمود B اللازمان',
       'اجب عن ٨ أسئلة صحيحة قبل نفاد الوقت (يتغير الوقت المحدد مع الصعوبة)؛ وإذا وصل الوقت إلى الصفر فشلت'
-    ]},
+    ],
+    uk: [
+      'Вам дають дві матриці 2×2 — A і B',
+      'Знайдіть вказаний елемент добутку C — відповідний рядок матриці A і стовпець матриці B підсвічуються',
+      'У межах ліміту часу дайте 8 правильних відповідей — рівень пройдено (ліміт часу залежить від складності); час дійшов до нуля — поразка'
+    ],
+    sv: [
+      'Två 2×2-matriser A och B visas',
+      'Hitta en angiven post i produkten C — raden i A och kolumnen i B markeras',
+      'Få 8 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); när klockan når noll misslyckas du'
+    ]
+  },
   'matrix_multiplier_match': {
     zh: [
       '左边 3 个「A × B」算式，下边 3 个打乱顺序的乘积矩阵',
@@ -10965,6 +13021,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dotknij jednego z każdej strony — poprawne dopasowanie zostaje zablokowane.',
       'Ukończ trzy plansze po trzy pary każda, zanim skończy się czas (limit czasu skaluje się wraz z poziomem trudności).',
     ],
+    uk: [
+      'Ліворуч — 3 вирази «A × B», а нижче — 3 матриці-добутки в перемішаному порядку',
+      'Натисніть один елемент ліворуч і один праворуч — правильна пара закріплюється',
+      'У межах ліміту часу завершіть 3 дошки (по 3 пари на кожній) — рівень пройдено (ліміт часу залежить від складності)'
+    ],
+    sv: [
+      '3 ”A × B”-uttryck står till vänster och 3 produktmatriser i blandad ordning nedanför',
+      'Tryck på en till vänster och en till höger — rätt par låses',
+      'Slutför 3 tavlor med 3 par var innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ]
   },
   'matrix_reasoning': {
     zh: [
@@ -11033,6 +13099,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'W każdym wierszu trzecia liczba powstaje z dwóch pierwszych według tej samej zasady.',
       'Znajdź zasadę i uzupełnij lukę; zdobądź 8 poprawnych odpowiedzi, zanim skończy się czas (limit czasu skaluje się wraz z poziomem trudności).',
     ],
+    uk: [
+      'Числовий масив 3×3, у якому одна клітинка вирізана',
+      'У кожному рядку третє число обчислюється з перших двох за одним і тим самим правилом',
+      'Знайдіть це правило й заповніть пропущену клітинку; у межах ліміту часу дайте 8 правильних відповідей — рівень пройдено (ліміт часу залежить від складності)'
+    ],
+    sv: [
+      'Ett 3×3 sifferrutnät med en ruta borttagen',
+      'I varje rad räknas det tredje talet fram ur de två första med samma regel',
+      'Hitta regeln och fyll i den saknade rutan; få 8 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ]
   },
   'modular_clock_arithmetic': {
     zh: [
@@ -11101,6 +13177,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Przesuń ją do przodu lub do tyłu o podaną liczbę godzin i wybierz, gdzie wyląduje, modulo 12',
       'Odpowiedz poprawnie wystarczająco razy, aby przejść (liczba pytań i limit czasu zależą od trudności); gdy zegar dojdzie do zera, przegrywasz',
     ],
+    uk: [
+      'Стрілка годинника показує на якусь годину',
+      'Переведіть стрілку вперед або назад на кілька годин і виберіть, на якій годині вона опиниться (за модулем 12)',
+      'Дайте достатньо правильних відповідей — рівень пройдено (кількість завдань і ліміт часу залежать від складності); час дійшов до нуля — поразка'
+    ],
+    sv: [
+      'En urtavla pekar på en timme',
+      'Vrid framåt eller bakåt ett antal timmar och välj var den landar, modulo 12',
+      'Få tillräckligt många rätt för att klara nivån (antalet frågor och tidsgränsen varierar med svårighetsgraden); när klockan når noll misslyckas du'
+    ]
   },
   'modulo_path': {
     zh: [
@@ -11164,7 +13250,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'مسار مخفي يمتد في شبكة ٥×٥، وبدايته معطاة',
       'لا تنتقل إلا إلى خلية مجاورة من الأعلى أو الأسفل أو اليمين أو اليسار وقيمتها أكبر بواحد بالضبط (وبعد ٨ تعود إلى ٠)',
       'اسلك المسار كله؛ و٦ خلايا تجتز الجولة، وثلاث خطوات خاطئة تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'У клітинках 5×5 заховано шлях, початок якого вже вказано',
+      'Щоразу можна перейти лише на сусідню по вертикалі чи горизонталі клітинку, значення якої рівно на +1 більше (після 8 знову 0)',
+      'Пройдіть увесь шлях; 6 клітинок — рівень пройдено; 3 помилкові кроки — поразка'
+    ],
+    sv: [
+      'En dold väg löper genom ett 5×5-rutnät, och starten är given',
+      'Du får bara gå till en vågrät eller lodrät granne vars värde är exakt +1 högre (efter 8 börjar det om på 0)',
+      'Gå hela vägen — 6 rutor ger klarad nivå, 3 felaktiga steg och du misslyckas'
+    ]
+  },
   'number_bonds_all': {
     zh: [
       '目标数是 n，棋盘上 1 到 n 每个数各出现两次',
@@ -11227,7 +13324,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'العدد المستهدف n، وكل عدد من ١ إلى n يظهر مرتين على اللوح',
       'اضغط مربعين: إن كان مجموعهما = n كوّنا زوجًا وأُزيل كلاهما',
       'اعثر على كل الأزواج لتجتاز؛ وثلاث ضغطات خاطئة تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Цільове число — n; на дошці кожне число від 1 до n трапляється двічі',
+      'Щоразу натискайте на дві плитки: якщо їхня сума = n, ви виділяєте пару, і обидві плитки одразу зникають',
+      'Знайдіть усі пари — рівень пройдено; 3 помилкові натискання — поразка'
+    ],
+    sv: [
+      'Målet är n, och varje tal från 1 till n förekommer två gånger på planen',
+      'Tryck på två brickor — om de summerar till n bildar de ett par och båda tas bort',
+      'Hitta alla par för att klara nivån; 3 felaktiga tryck och du misslyckas'
+    ]
+  },
   'pattern_sequence_draw': {
     zh: [
       '3×3 的格子按 1 到 9 编号',
@@ -11290,7 +13398,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شبكة ٣×٣ مرقّمة من ١ إلى ٩',
       'ابدأ من ١ وتقدّم في كل مرة k خانات (وبعد ٩ تعود إلى ١)، واضغط الخلايا على هذا الترتيب',
       'أضِئ الخلايا التسع كلها بالترتيب لتجتاز؛ وثلاث ضغطات خاطئة تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Клітинки 3×3 пронумеровано від 1 до 9',
+      'Почніть із 1 й щоразу просувайтеся на k клітинок (після 9 знову йде 1) — натискайте клітинки в цій послідовності',
+      'Усі 9 клітинок підсвічені по порядку — рівень пройдено; 3 помилкові натискання — поразка'
+    ],
+    sv: [
+      'Ett 3×3-rutnät numrerat från 1 till 9',
+      'Börja på 1 och gå framåt k rutor varje gång (förbi 9 börjar det om på 1) — tryck på rutorna i den ordningen',
+      'Tänd alla 9 i ordning för att klara nivån; 3 felaktiga tryck och du misslyckas'
+    ]
+  },
   'percentage_shopping': {
     zh: [
       '屏幕上一件商品的原价和折扣',
@@ -11353,7 +13472,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر سعر سلعة أصلي وخصم',
       'احسب السعر بعد الخصم واختره من بين ٤ خيارات',
       'في العادي: ٦ سلع إجمالًا؛ واجتز بـ ٥ إجابات صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'На екрані — початкова ціна товару й знижка',
+      'Обчисліть ціну зі знижкою й виберіть її з 4 варіантів',
+      'Звичайний рівень: загалом 6 товарів, щонайменше 5 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En varas ordinarie pris och en rabatt visas',
+      'Räkna ut reapriset och välj det bland 4 alternativ',
+      'Normal: 6 varor totalt; minst 5 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'prime_factor_trees': {
     zh: [
       '屏幕上一个合数，要把它一路拆成质因数',
@@ -11416,7 +13546,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'عدد غير أولي يجب تفكيكه نزولًا إلى عوامله الأولية',
       'اختر في كل مرة عددًا أوليًا يقسمه، وواصل إلى القاع',
       'في العادي: حُلّل ٤ أشجار من ٥ تحليلًا صحيحًا لتجتاز؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'На екрані складене число — його треба розкласти на прості множники',
+      'Щоразу вибирайте просте число, яке ділить його націло, і так до кінця',
+      'Звичайний рівень: з 5 дерев простих множників правильно розкладіть 4 — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Ett sammansatt tal ska brytas ned i primfaktorer',
+      'Välj varje gång ett primtal som delar det och fortsätt ända till botten',
+      'Normal: dela 4 av de 5 faktorträden rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'prime_gap_hunt': {
     zh: [
       '找出相邻两个素数之间的差',
@@ -11479,7 +13620,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'جد الفارق بين عددين أوليين متجاورين',
       'مثلًا بين ٧ و١١ فارق ٤',
       'في العادي: ١٠ أسئلة إجمالًا؛ واجتز بـ ٧ إجابات صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Знайдіть різницю між двома сусідніми простими числами',
+      'Наприклад, між 7 і 11 проміжок 4',
+      'Звичайний рівень: загалом 10 завдань, щонайменше 7 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Hitta skillnaden mellan två intilliggande primtal',
+      'Till exempel är 7 och 11 4 isär',
+      'Normal: 10 frågor totalt; minst 7 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'prime_hunter': {
     zh: [
       '一个 5×5 的数字阵',
@@ -11542,7 +13694,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شبكة أعداد ٥×٥',
       'اضغط على كل الأعداد الأولية فيها، واحترس من الأعداد غير الأولية',
       'اجتز مرحلتين لتنجح (يتغير عدد المراحل مع الصعوبة: ٢ / ٣ / ٤)'
-    ]},
+    ],
+    uk: [
+      'Числовий масив 5×5',
+      'Натисніть на всі прості числа в ньому й пильнуйте, щоб не зачепити складені',
+      'Виграйте 2 раунди — рівень пройдено (кількість раундів залежить від складності: 2 / 3 / 4)'
+    ],
+    sv: [
+      'Ett 5×5 sifferrutnät',
+      'Tryck bort alla primtal i det och akta dig för att träffa ett sammansatt tal',
+      'Klara 2 rundor för att klara nivån (antalet rundor varierar med svårighetsgraden: 2 / 3 / 4)'
+    ]
+  },
   'pythagorean_triple_builder': {
     zh: [
       '要构造出一组勾股数（三条边满足 a² + b² = c²）',
@@ -11605,7 +13768,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'كوّن ثلاثية فيثاغورس (ثلاثة أضلاع تحقق a² + b² = c²)',
       'اجمع أطوال الأضلاع الثلاثة كما يطلب اللغز',
       'تتغير المراحل مع الصعوبة (٤ سهل / ٦ عادي / ٨ صعب)، وتجتاز ببلوغ حد الاجتياز (٣ / ٥ / ٧)'
-    ]},
+    ],
+    uk: [
+      'Треба скласти піфагорову трійку (три сторони, що задовольняють a² + b² = c²)',
+      'Підберіть довжини трьох сторін, як вимагає завдання',
+      'Кількість раундів залежить від складності (Легкий — 4 / Звичайний — 6 / Складний — 8); розв’яжіть стільки, скільки треба для прохідної межі (3 / 5 / 7), — рівень пройдено'
+    ],
+    sv: [
+      'Bygg en pytagoreisk trippel — tre sidor som uppfyller a² + b² = c²',
+      'Sätt ihop de sidlängder som uppgiften efterfrågar',
+      'Antalet rundor beror på svårighetsgraden (Lätt 4 / Normal 6 / Svår 8); nå gränsen 3, 5 eller 7 lösta för att klara nivån'
+    ]
+  },
   'radical_roots': {
     zh: [
       '把一个根式 √n 化成 a√b 的形式',
@@ -11668,7 +13842,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'بسّط جذرًا √n إلى الصيغة a√b',
       'استخرج من n كل العوامل المربعة الكاملة',
       'في العادي: ٨ أسئلة إجمالًا؛ واجتز بـ ٦ إجابات صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Спростіть корінь √n до виду a√b',
+      'Треба винести з n усі квадратні множники',
+      'Звичайний рівень: загалом 8 завдань, щонайменше 6 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Förenkla ett rotuttryck √n till formen a√b',
+      'Du måste bryta ut alla kvadratfaktorer ur n',
+      'Normal: 8 frågor totalt; minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'roman_arithmetic': {
     zh: [
       '屏幕上是罗马数字写的算式',
@@ -11731,7 +13916,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'مسألة حسابية مكتوبة بالأرقام الرومانية',
       'احسب النتيجة، أو اختر الإجابة الصحيحة بالأرقام الرومانية',
       'في العادي: ٨ أسئلة إجمالًا؛ واجتز بـ ٦ إجابات صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'На екрані приклад, записаний римськими цифрами',
+      'Обчисліть результат або виберіть правильну відповідь, записану римськими цифрами',
+      'Звичайний рівень: загалом 8 завдань, щонайменше 6 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Ett räkneexempel skrivet med romerska siffror',
+      'Räkna ut resultatet eller välj rätt svar i romerska siffror',
+      'Normal: 8 frågor totalt; minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'sequence_sleuth': {
     zh: [
       '屏幕上前五项排成一列',
@@ -11794,7 +13990,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تُعرض الحدود الخمسة الأولى من متتالية في صف',
       'اكتشف القاعدة وراءها واستنتج الحد السادس',
       'يتغير عدد الأسئلة مع الصعوبة (٨ في العادي)؛ واجتز بنحو سبع إجابات صحيحة من عشر'
-    ]},
+    ],
+    uk: [
+      'На екрані вишикувано перші п’ять членів послідовності',
+      'Знайдіть закономірність і визначте шостий член',
+      'Кількість завдань залежить від складності (на Звичайному — 8); для проходження треба близько 70% правильних відповідей'
+    ],
+    sv: [
+      'De fem första termerna i en följd visas',
+      'Hitta regeln bakom dem och räkna ut den sjätte',
+      'Antalet frågor varierar med svårighetsgraden (8 på Normal); cirka 70% rätt krävs för att klara nivån'
+    ]
+  },
   'sequence_stack': {
     zh: [
       '屏幕给出已经堆好的数列',
@@ -11857,7 +14064,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر متتالية مكوّمة بالفعل',
       'اختر الحد التالي من بين ٤ مرشحين (والقاعدة حسابية أو هندسية)',
       'أكمل ٨ طبقات لتجتاز؛ وثلاثة أخطاء تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'На екрані подано вже складену послідовність',
+      'Виберіть наступний член із 4 кандидатів (закономірність арифметична або геометрична)',
+      'Складіть 8 рівнів — рівень пройдено; 3 помилки — поразка'
+    ],
+    sv: [
+      'En följd visas redan uppstaplad',
+      'Välj nästa term bland 4 kandidater (regeln är aritmetisk eller geometrisk)',
+      'Stapla alla 8 nivåer för att klara nivån; 3 misstag och du misslyckas'
+    ]
+  },
   'set_theory_venn': {
     zh: [
       '给出集合 A、B 和一个数字',
@@ -11920,7 +14138,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يُعطى مجموعتان A و B مع عدد',
       'احكم أين يقع هذا العدد: في A وحدها، أو B وحدها، أو في كلتيهما، أو في لا شيء منهما',
       'في العادي: ٨ أسئلة إجمالًا؛ واجتز بـ ٦ إجابات صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Вам дають множини A, B і число',
+      'Визначте, у яку область воно потрапляє: лише в A, лише в B, в обидві чи в жодну',
+      'Звичайний рівень: загалом 8 завдань, щонайменше 6 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Två mängder A och B ges tillsammans med ett tal',
+      'Avgör var det hamnar: bara i A, bara i B, i båda eller i ingendera',
+      'Normal: 8 frågor totalt; minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'sum_pyramid': {
     zh: [
       '底层 4 个数已经给出',
@@ -11983,7 +14212,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الصف الأسفل مكوّن من أربعة أعداد معطاة',
       'املأ الهرم من الأسفل إلى الأعلى — كل خلية هي مجموع الخليتين المجاورتين تحتها',
       'املأ الخلايا الست كلها بشكل صحيح لتجتاز؛ وثلاثة أخطاء تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Нижній ряд із 4 чисел уже дано',
+      'Заповнюйте піраміду знизу вгору — кожна клітинка дорівнює сумі двох сусідніх під нею',
+      'Усі 6 клітинок заповнені правильно — рівень пройдено; 3 помилки — поразка'
+    ],
+    sv: [
+      'Den nedersta raden med 4 tal är given',
+      'Fyll pyramiden uppåt — varje ruta är summan av de två rutorna under den',
+      'Fyll alla 6 rutor rätt för att klara nivån; 3 misstag och du misslyckas'
+    ]
+  },
   'target_10': {
     zh: [
       '4×5 的数字格',
@@ -12046,7 +14286,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شبكة أعداد ٤×٥',
       'اضغط مربعين مجموعهما ١٠ بالضبط لتُزيلهما',
       'أزلها كلها قبل نفاد الوقت لتفوز (يتغير الوقت المحدد مع الصعوبة)؛ وإذا بقي منها شيء عند نفاد الوقت فشلت'
-    ]},
+    ],
+    uk: [
+      'Числова сітка 4×5',
+      'Натискайте на дві плитки, сума яких точно дорівнює 10, щоб прибрати їх',
+      'У межах ліміту часу приберіть усі плитки — рівень пройдено (ліміт часу залежить від складності); якщо час вийшов, а плитки ще лишилися — поразка'
+    ],
+    sv: [
+      'Ett 4×5 sifferrutnät',
+      'Tryck på två brickor som tillsammans blir exakt 10 för att rensa dem',
+      'Rensa alla innan tiden tar slut för att klara nivån (tidsgränsen varierar med svårighetsgraden); är brickor kvar när tiden tar slut misslyckas du'
+    ]
+  },
   'unit_converter_pro': {
     zh: [
       '给一个带单位的数值',
@@ -12109,7 +14360,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر قيمة مع وحدتها',
       'اختر نتيجة التحويل الصحيحة من بين ٤ خيارات',
       'في العادي: ١٠ أسئلة إجمالًا؛ واجتز بـ ٨ إجابات صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Вам дають значення з одиницею вимірювання',
+      'Виберіть із 4 варіантів правильний результат перетворення',
+      'Звичайний рівень: загалом 10 завдань, щонайменше 8 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Ett värde med en enhet ges',
+      'Välj det korrekt omvandlade resultatet bland 4 alternativ',
+      'Normal: 10 frågor totalt; minst 8 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'vector_dot_product': {
     zh: [
       '给出两个向量（2 维或 3 维）',
@@ -12172,7 +14434,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يُعطى متجهان (ثنائي أو ثلاثي الأبعاد)',
       'احسب حاصل ضربهما القياسي',
       'في العادي: اختر من بين ٤ خيارات؛ و٨ أسئلة، واجتز بـ ٦ إجابات صحيحة أو أكثر؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Вам дають два вектори (2-вимірні або 3-вимірні)',
+      'Обчисліть їхній скалярний добуток',
+      'Звичайний рівень: вибір із 4 варіантів; загалом 8 завдань, щонайменше 6 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Två vektorer ges, antingen i 2D eller 3D',
+      'Beräkna deras skalärprodukt',
+      'Normal: välj bland 4 alternativ; 8 frågor, minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'vector_grid_alignment': {
     zh: [
       '网格上给出起点和目标格',
@@ -12235,7 +14508,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تُعلَّم نقطة بداية وخانة هدف على شبكة',
       'تحرك بمقدار المتجه (dx, dy) لتدخل النقطة في الهدف',
       'حاذِ المتجهات الخمسة كلها لتجتاز؛ وإذا نفدت خطوات جولة قبل المحاذاة فشلت'
-    ]},
+    ],
+    uk: [
+      'На сітці позначено стартову клітинку й цільову',
+      'Натискайте стрілки, щоб пройти стільки кроків, скільки задає вектор (dx, dy), і завести точку в цільову клітинку',
+      'Усі 5 векторів вирівняно — рівень пройдено; якщо в якомусь раунді кроки закінчилися, а вирівнювання немає — поразка'
+    ],
+    sv: [
+      'En startruta och en målruta är markerade på ett rutnät',
+      'Tryck på pilarna och gå lika många steg som vektorn (dx, dy) anger för att föra in punkten i målrutan',
+      'Rikta in alla 5 vektorer för att klara nivån; tar stegen slut i en runda innan du är klar misslyckas du'
+    ]
+  },
   'vektor_vector': {
     zh: [
       '给出两个平面向量',
@@ -12298,7 +14582,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يُعطى متجهان في المستوى',
       'احسب a ± b واختر المركبات الصحيحة من بين أربعة مرشحين',
       'يتغير عدد الأسئلة مع الصعوبة (٨ في العادي)، وتجتاز بـ ٦٠٠ نقطة أو أكثر'
-    ]},
+    ],
+    uk: [
+      'Вам дають два вектори на площині',
+      'Обчисліть a ± b і виберіть правильні компоненти з чотирьох кандидатів',
+      'Кількість завдань залежить від складності (на Звичайному — 8); наберіть понад 600 очок — рівень пройдено'
+    ],
+    sv: [
+      'Två vektorer i planet ges',
+      'Beräkna a ± b och välj rätt komponenter bland fyra kandidater',
+      'Antalet frågor varierar med svårighetsgraden (8 på Normal); få över 600 poäng för att klara nivån'
+    ]
+  },
   'venn_numbers': {
     zh: [
       '两个集合：A 是 3 的倍数，B 是偶数',
@@ -12361,7 +14656,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'مجموعتان: A هي مضاعفات ٣، و B هي الأعداد الزوجية',
       'ضع كل عدد في منطقته الصحيحة',
       'ضع الأعداد الستة كلها في محلها بأخطاء لا تتجاوز ٣ لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Дві множини: A — числа, кратні 3, B — парні числа',
+      'Натискайте на кожне число, щоб помістити його в потрібну область',
+      'Усі 6 чисел розставлено правильно й помилок не більше ніж 3 — рівень пройдено'
+    ],
+    sv: [
+      'Två mängder: A innehåller tal som är delbara med 3, B innehåller jämna tal',
+      'Tryck in varje tal i den region där det hör hemma',
+      'Placera alla 6 rätt med högst 3 misstag för att klara nivån'
+    ]
+  },
   'associative_pairs': {
     zh: [
       '屏幕给出一个词',
@@ -12424,7 +14730,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر كلمة واحدة على الشاشة',
       'اختر من بين أربع كلمات الكلمة التي ترتبط بها (علاقة تداعٍ، مثل «قلم» و«ورق»)',
       'يتغير عدد الأسئلة مع الصعوبة (٨ في العادي)، وتجتاز بـ ٦٠٠ نقطة أو أكثر'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являється одне слово',
+      'Виберіть із чотирьох слів те, що утворює з ним пару (асоціативний зв’язок, наприклад «ручка» — «папір»)',
+      'Кількість завдань залежить від складності (на Звичайному — 8); наберіть 600 або більше очок — рівень пройдено'
+    ],
+    sv: [
+      'Ett ord visas på skärmen',
+      'Välj det ord bland fyra som hör ihop med det — en associationskoppling, som penna och papper',
+      'Antalet frågor varierar med svårighetsgraden (8 på Normal); få 600 poäng eller mer för att klara nivån'
+    ]
+  },
   'attentional_blink': {
     zh: [
       '一串字符一个接一个快速闪过',
@@ -12487,7 +14804,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يمرّ تيار من الأحرف ومضةً واحدًا بعد الآخر',
       'أحدها رقم واحد فقط — فاكتشف ما هو',
       'في العادي: اجتز ٤ جولات أو أكثر من ٥، ويأتي كل جولة أسرع بـ ٤٠ مللي ثانية؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Низка символів швидко миготить по одному за раз',
+      'Серед них є одна цифра — вам треба визначити, яка саме',
+      'Звичайний рівень: щонайменше 4 правильні з 5 раундів — рівень пройдено, причому інтервал із кожним раундом стає на 40 мс коротшим; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En följd av tecken blinkar förbi ett i taget',
+      'Exakt ett av dem är en siffra — klura ut vilken',
+      'Normal: minst 4 rätt av 5 rundor för att klara nivån, och varje runda går 40 ms snabbare; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'card_counting_memory': {
     zh: [
       '8 张牌会快速闪过一遍，其中有一张出现了两次',
@@ -12550,7 +14878,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ثماني أوراق تمرّ بسرعة، وإحداها تتكرر مرتين',
       'بعد اختفائها اضغط على الورقة المتكررة',
       'في العادي: اجتز ٦ جولات أو أكثر من ٨؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      '8 карт швидко миготять, і одна з них з’являється двічі',
+      'Після цього натисніть на ту карту, що повторилася',
+      'Звичайний рівень: щонайменше 6 правильних із 8 раундів — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      '8 kort blinkar förbi snabbt, och ett av dem visas två gånger',
+      'Efteråt trycker du på kortet som upprepades',
+      'Normal: minst 6 rätt av 8 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'change_blindness': {
     zh: [
       '九宫格先闪 1.3 秒让你记住',
@@ -12613,7 +14952,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تومض شبكة ٣×٣ لمدة ١٫٣ ثانية لتحفظها',
       'بعد انقلاب الشاشة تعود إحدى الخلايا وقد تغيّرت',
       'في العادي: أشِر إلى الخلية التي تغيّرت؛ واجتز ٤ جولات أو أكثر من ٦؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Сітка 3×3 спершу блимає 1.3 секунди, щоб ви запам’ятали її',
+      'Після перевертання екрана, коли зображення з’являється вдруге, одна клітинка непомітно змінюється',
+      'Звичайний рівень: вкажіть, яку саме клітинку замінено; щонайменше 4 правильні з 6 раундів — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Ett 3×3-rutnät blinkar i 1.3 sekunder så att du kan memorera det',
+      'När skärmen vänds och bilden visas igen har en ruta i hemlighet bytts ut',
+      'Normal: peka ut vilken ruta som byttes — minst 4 rätt av 6 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'conjunction_search': {
     zh: [
       '要在一个颜色与形状都混杂的场里找出目标',
@@ -12676,7 +15026,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اعثر على الهدف في مجال مختلط باللون والشكل معًا',
       'يجب أن يتطابق اللون والشكل معًا، ولا تنظر إلى أحدهما وحده',
       'اجتز حصة هذا المستوى متتالية (٤ / ٦ / ٨ مراحل)؛ وثلاث ضغطات خاطئة تعني الخسارة'
-    ]},
+    ],
+    uk: [
+      'Треба знайти ціль у полі, де змішуються і кольори, і форми',
+      'Мають збігтися обидві ознаки — і колір, і форма; дивитися лише на одну не можна',
+      'Пройдіть поспіль потрібну для цього рівня кількість (4 / 6 / 8) — рівень пройдено; 3 помилкові натискання — поразка'
+    ],
+    sv: [
+      'Hitta målet i ett fält där både färg och form varierar',
+      'Båda egenskaperna måste stämma — att bara titta på en lurar dig',
+      'Klara nivåns antal rundor i rad (4 / 6 / 8); 3 felaktiga tryck och du förlorar'
+    ]
+  },
   'corsi_blocks': {
     zh: [
       '方块会依次亮起',
@@ -12739,7 +15100,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تضيء المربعات واحدةً بعد الأخرى',
       'أعد الضغط عليها بالترتيب نفسه (إلى الأمام، لا معكوسًا)',
       'كرّر صحيحًا جولة بطول ٦ لتجتاز؛ وإذا نفدت حياتاك فشلت'
-    ]},
+    ],
+    uk: [
+      'Квадрати засвічуються один за одним',
+      'Натисніть їх у тому самому порядку (прямо, не навпаки)',
+      'Правильно повторіть послідовність довжиною 6 — рівень пройдено; вичерпайте 2 життя — поразка'
+    ],
+    sv: [
+      'Block tänds en efter en',
+      'Tryck tillbaka dem i samma ordning — framlänges, inte baklänges',
+      'Repetera en följd på 6 rätt för att klara nivån; tar dina 2 liv slut misslyckas du'
+    ]
+  },
   'counting_span': {
     zh: [
       '边数边记：每张卡上有若干黄点，先数出来',
@@ -12802,7 +15174,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'عُدّ واحفظ في الوقت نفسه: كل بطاقة تحمل عددًا من النقاط الصفراء، فعُدّها أولًا',
       'بعد الانتهاء من كل البطاقات استرجع العدد الخاص بكل واحدة بالترتيب',
       'في العادي: صحّح كل شيء حتى ٥ بطاقات لتجتاز؛ وإذا نفدت حياتاك فشلت؛ ويتغير عدد الأسئلة وحد الاجتياز مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Рахуйте й запам’ятовуйте одночасно: на кожній картці кілька жовтих точок — спершу полічіть їх',
+      'Коли всі картки пораховано, пригадайте по черзі кількість точок на кожній',
+      'Звичайний рівень: усе правильно й кількість карток сягає 5 — рівень пройдено; вичерпайте 2 життя — поразка; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Räkna och minns samtidigt: varje kort har ett antal gula prickar — räkna dem först',
+      'När alla kort är klara återger du varje antal i ordning',
+      'Normal: allt rätt upp till 5 kort ger klarad nivå; tar dina 2 liv slut misslyckas du; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'd2_attention': {
     zh: [
       '划消测验：在一屏字符里点出所有「带正好两个小撇的 d」',
@@ -12865,7 +15248,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اختبار شطب: اضغط على كل «d» يحمل علامتين صغيرتين بالضبط في شاشة من الأحرف',
       'لا تضغط على حرف عليه عدد خاطئ من العلامات أو على حرف آخر',
       'اعثر على ٦ أهداف قبل نفاد الوقت (يتغير الوقت المحدد مع الصعوبة)؛ وإذا نفد الوقت فشلت'
-    ]},
+    ],
+    uk: [
+      'Тест на закреслення: серед символів на екрані натискайте на всі «d» із рівно двома маленькими штрихами',
+      'Літери з іншою кількістю штрихів або з іншою літерою чіпати не можна',
+      'У межах ліміту часу знайдіть усі 6 цілей — рівень пройдено (ліміт часу залежить від складності); якщо час вийшов — поразка'
+    ],
+    sv: [
+      'Ett strykningstest: tryck på alla ”d” som har exakt två små streck bland tecknen på skärmen',
+      'Rör inte tecken med fel antal streck eller fel bokstav',
+      'Hitta alla 6 mål innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); när tiden tar slut misslyckas du'
+    ]
+  },
   'delayed_match_sample': {
     zh: [
       '先看一眼样例图形',
@@ -12928,7 +15322,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ألقِ نظرة سريعة على الشكل النموذجي',
       'بعد فترة قصيرة، اختر ذلك الشكل نفسه من بين ٤ أشكال',
       'المستوى العادي: أجب إجابة صحيحة عن ٦ أسئلة على الأقل من ٨ لتجتاز؛ ٣ إجابات خاطئة وتعني الخسارة؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Спершу погляньте на зразок фігури',
+      'За мить із 4 фігур виберіть ту саму, яку бачили',
+      'Звичайний рівень: з 8 завдань щонайменше 6 правильних — рівень пройдено; 3 помилкові відповіді — поразка; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Studera en provfigur en kort stund',
+      'Efter en kort fördröjning väljer du samma figur bland 4',
+      'Normal: minst 6 rätt av 8 för att klara nivån; 3 fel svar och du misslyckas; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'divided_attention': {
     zh: [
       '左右两路符号会同时跳变',
@@ -12991,7 +15396,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يتغيّر مسارا الرموز على الجانبين في الوقت نفسه',
       'اضغط الجانب الذي يظهر فيه 🎯',
       'اجتز بإصابة ٧ مرات على الأقل وإنذارات كاذبة لا تتجاوز ٢ (عدد النبضات يتغير مع الصعوبة)'
-    ]},
+    ],
+    uk: [
+      'Ліва й права низки символів змінюються одночасно',
+      'Натисніть на той бік, де з’явився 🎯',
+      'Щонайменше 7 влучань і не більше ніж 2 хибні тривоги — рівень пройдено (кількість тактів залежить від складності)'
+    ],
+    sv: [
+      'Två teckenflöden ändras samtidigt, till vänster och höger',
+      'Tryck på den sida som visar 🎯',
+      'Minst 7 träffar och högst 2 falsklarm för att klara nivån (antalet takter varierar med svårighetsgraden)'
+    ]
+  },
   'dnms': {
     zh: [
       '先记住一组样例图形',
@@ -13054,7 +15470,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'احفظ أولًا مجموعة من الأشكال النموذجية',
       'ثم اختر من بين الخيارات الشكل الذي «لم تره للتو»',
       'المستوى العادي: اجتز بإجابة صحيحة عن ٥ جولات على الأقل من ٦؛ يزداد عدد النماذج جولة بعد جولة؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Спершу запам’ятайте набір зразкових фігур',
+      'Потім серед варіантів виберіть ту, якої ви щойно не бачили',
+      'Звичайний рівень: щонайменше 5 правильних із 6 раундів — рівень пройдено; кількість зразків зростає з кожним раундом; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Memorera en uppsättning provfigurer',
+      'Välj sedan bland alternativen den som du inte nyss har sett',
+      'Normal: minst 5 rätt av 6 rundor för att klara nivån, med fler provfigurer för varje runda; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'double_n_back': {
     zh: [
       '位置和字母两条通道同时跟进',
@@ -13117,7 +15544,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'مساران في الوقت نفسه: مسار للمواقع ومسار للحروف',
       'قارن كل واحد منهما بما كان عليه قبل N خطوة، وانظر هل هما متماثلان',
       'N = ٢، اجتز بالحصول على ١٥ إجابة صحيحة على الأقل من ٢٠ حكمًا'
-    ]},
+    ],
+    uk: [
+      'Два канали — позиції та літери — супроводжуються одночасно',
+      'Кожен із них треба порівняти з тим, що був N кроків тому, — чи однакові вони',
+      'N = 2; із 20 суджень щонайменше 15 правильних — рівень пройдено'
+    ],
+    sv: [
+      'Två kanaler följs samtidigt — en för positioner och en för bokstäver',
+      'Var och en måste jämföras med vad den var N steg tidigare',
+      'Med N = 2 krävs minst 15 rätt av 20 bedömningar för att klara nivån'
+    ]
+  },
   'dual_coding': {
     zh: [
       '词和图片会一起呈现，你要两条通道都记住',
@@ -13180,7 +15618,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر الكلمات مقترنة بالصور — احفظ المسارين معًا',
       'بعد ذلك تُعطى كلمة وعليك أن تجد صورتها',
       '٦ أسئلة في المجموع؛ اجتز بـ ٥ إجابات صحيحة على الأقل'
-    ]},
+    ],
+    uk: [
+      'Слова подаються разом із зображеннями — треба запам’ятати обидва канали',
+      'Потім за словом знайдіть відповідне йому зображення',
+      'Загалом 6 завдань; щонайменше 5 правильних — рівень пройдено'
+    ],
+    sv: [
+      'Ord visas tillsammans med bilder — kom ihåg båda kanalerna samtidigt',
+      'Efteråt får du ett ord och ska hitta dess bild',
+      '6 frågor totalt; minst 5 rätt för att klara nivån'
+    ]
+  },
   'dual_task_memory': {
     zh: [
       '先记住 4 位数字',
@@ -13243,7 +15692,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'احفظ ٤ أرقام أولًا',
       'ثم يقاطعك حساب ذهني — عليك أن تحتفظ بهذه ٤ أرقام أثناء الحساب',
       'المستوى العادي: استرجع الأرقام في النهاية؛ على مدى ٣ جولات (١٢ رقمًا)، اجتز بـ ٩ إجابات صحيحة على الأقل؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Спершу запам’ятайте 4 цифри',
+      'Потім втручається етап усного рахунку: рахуйте й водночас утримуйте в пам’яті ті 4 цифри',
+      'Звичайний рівень: наприкінці пригадайте цифри; 3 раунди, загалом 12 цифр, щонайменше 9 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Memorera 4 siffror först',
+      'Sedan avbryts du av huvudräkning — håll kvar de 4 siffrorna medan du räknar',
+      'Normal: återge siffrorna till slut; över 3 rundor (12 siffror) krävs minst 9 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'event_timeline_memory': {
     zh: [
       '几个事件会按顺序逐个登场',
@@ -13306,7 +15766,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر عدة أحداث واحدًا بعد الآخر بالترتيب',
       'ثم تُخلط، وعليك أن تضغطها مرة أخرى بالترتيب الأصلي',
       'عدد الجولات يتغير مع الصعوبة (٣ في العادي)؛ اجتز بـ ٢ جولات صحيحة على الأقل — لا تُحسب الجولة إلا إذا جاءت أحداثها ٤ كلها بالترتيب'
-    ]},
+    ],
+    uk: [
+      'Кілька подій з’являються по черзі, одна за одною',
+      'Потім їх перемішують, і ви маєте натиснути їх у початковому порядку',
+      'Кількість раундів залежить від складності (на Звичайному — 3); щонайменше 2 правильні раунди — рівень пройдено, причому раунд зараховується, лише якщо всі 4 події відтворено правильно'
+    ],
+    sv: [
+      'Flera händelser dyker upp i ordning, en efter en',
+      'Sedan blandas de och du ska trycka tillbaka dem i ursprunglig ordning',
+      'Antalet rundor varierar med svårighetsgraden (3 på Normal); minst 2 rundor rätt krävs — en runda räknas bara om alla 4 händelser kommer i rätt ordning'
+    ]
+  },
   'face_name_association': {
     zh: [
       '先记住 6 张脸各自的名字',
@@ -13369,7 +15840,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'احفظ أولًا الأسماء المرتبطة بـ ٦ وجوه',
       'ثم يظهر كل وجه وتختار له الاسم الصحيح',
       'اجتز بـ ٥ إجابات صحيحة على الأقل من ٦'
-    ]},
+    ],
+    uk: [
+      'Спершу запам’ятайте імена 6 облич',
+      'Потім обличчя показують по одному, і ви маєте дібрати до кожного правильне ім’я',
+      'З 6 завдань щонайменше 5 правильних — рівень пройдено'
+    ],
+    sv: [
+      'Memorera först namnen på 6 ansikten',
+      'Sedan visas varje ansikte och du ska para ihop det med rätt namn',
+      'Minst 5 rätt av 6 för att klara nivån'
+    ]
+  },
   'face_trait_association': {
     zh: [
       '先记住 6 张脸各自的「特质」（比如职业或爱好的标签）',
@@ -13432,7 +15914,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'احفظ أولًا السمة المرتبطة بكل وجه من ٦ وجوه — وسم مهنة أو هواية، مثلًا',
       'ثم انظر إلى الوجه واسترجع السمة التي تناسبه',
       'اجتز بـ ٥ إجابات صحيحة على الأقل من ٦'
-    ]},
+    ],
+    uk: [
+      'Спершу запам’ятайте «рису» кожного з 6 облич (наприклад, ярлик професії чи захоплення)',
+      'Потім, дивлячись на обличчя, пригадайте, яка риса йому відповідає',
+      'З 6 завдань щонайменше 5 правильних — рівень пройдено'
+    ],
+    sv: [
+      'Memorera först egenskapen som hör till vart och ett av de 6 ansiktena — till exempel en yrkes- eller hobbyetikett',
+      'Titta sedan på ett ansikte och minns vilken egenskap som hör till det',
+      'Minst 5 rätt av 6 för att klara nivån'
+    ]
+  },
   'feature_matrix_recall': {
     zh: [
       '4×4 的格子里会亮起 3 个红格和 3 个蓝格',
@@ -13495,7 +15988,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تُضيء ٣ خلايا حمراء و٣ زرقاء على شبكة ٤×٤',
       'بعد أن تُحجب، اضغط الخلايا باللون المطلوب فقط',
       'يجب أن تصحّ اختياراتك الـ ٣ كلها لتجتاز'
-    ]},
+    ],
+    uk: [
+      'У сітці 4×4 засвічуються 3 червоні й 3 сині клітинки',
+      'Після того як їх закрито, натисніть лише ті клітинки вказаного кольору',
+      'Усі 3 вибрані клітинки правильні — рівень пройдено'
+    ],
+    sv: [
+      '3 röda och 3 blå rutor tänds på ett 4×4-rutnät',
+      'När de har dolts trycker du bara på den färg du blev tillfrågad om',
+      'Alla dina 3 val måste vara rätt för att klara nivån'
+    ]
+  },
   'flanker_test': {
     zh: [
       '一排箭头出现，只中间那个才是目标',
@@ -13558,7 +16062,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر صف من الأسهم؛ السهم الأوسط وحده هو الهدف',
       'قد تتفق الأسهم الجانبية معه أو تشير في الاتجاه المعاكس — تجاهلها',
       'المستوى العادي: اجتز بـ ١١ إجابة صحيحة على الأقل من ١٢ ومتوسط زمن رد أقل من ٩٠٠ms؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'З’являється ряд стрілок, і лише середня є ціллю',
+      'Стрілки обабіч можуть бути спрямовані так само або навпаки — їх треба ігнорувати',
+      'Звичайний рівень: щонайменше 11 правильних із 12 і середній час реакції менше ніж 900 мс — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En rad pilar visas — bara den i mitten är ditt mål',
+      'Pilarna vid sidan kan peka åt samma håll eller åt motsatt håll — strunta i dem',
+      'Normal: minst 11 rätt av 12 och en medelreaktion under 900 ms för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'frequency_tap': {
     zh: [
       '跟着 100 BPM 的节拍点圆盘',
@@ -13626,6 +16141,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Celuj w samo uderzenie — twój błąd czasowy jest rejestrowany przy każdym dotknięciu',
       'Normalny: przejdź z co najmniej 16 trafieniami na 20 uderzeń; liczba pytań i próg zaliczenia zależą od trudności',
     ],
+    uk: [
+      'Натискайте на диск у такт із ритмом 100 BPM',
+      'Намагайтеся влучати точно в такт — система фіксує вашу похибку щоразу',
+      'Звичайний рівень: щонайменше 16 влучань із 20 тактів — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Tryck på skivan i takt med en 100 BPM-takt',
+      'Sikta på slaget — systemet registrerar ditt tidsfel vid varje tryck',
+      'Normal: minst 16 träffar av 20 slag för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
   },
   'ghost_tap': {
     zh: [
@@ -13689,7 +16214,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يلمع شبح لفترة قصيرة في مكان ما على شبكة ٤×٤',
       'اضغطه بينما لا يزال ظاهرًا — وهو يزداد سرعة مع تقدمك',
       'عدد الأشباح يتوقف على الصعوبة (١١ / ١٥ / ٢٠)؛ التقط نحو ٨٠٪ لتجتاز'
-    ]},
+    ],
+    uk: [
+      'У сітці 4×4 на мить блимає привид',
+      'Натисніть на нього, поки він ще не зник; що далі, то швидше він блимає',
+      'Загальна кількість привидів залежить від складності (11 / 15 / 20); впіймайте близько 80% — рівень пройдено'
+    ],
+    sv: [
+      'Ett spöke blinkar till någonstans på ett 4×4-rutnät',
+      'Tryck på det medan det är kvar — och det går allt snabbare längre fram',
+      'Antalet spöken beror på svårighetsgraden (11 / 15 / 20); fånga cirka 80% för att klara nivån'
+    ]
+  },
   'grocery_list': {
     zh: [
       '先记住一份购物清单',
@@ -13752,7 +16288,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'احفظ أولًا قائمة مشتريات',
       'ثم أجب سؤالًا تلو الآخر: هل كان هذا العنصر في القائمة؟',
       'عدد الجولات يتغير مع الصعوبة (٣ في العادي)؛ اجتز بـ ٧٥% إجابات صحيحة على الأقل'
-    ]},
+    ],
+    uk: [
+      'Спершу запам’ятайте список покупок',
+      'Потім за кожним завданням визначайте: «Чи є ця річ у списку?»',
+      'Кількість раундів залежить від складності (на Звичайному — 3); щонайменше 75% правильних відповідей — рівень пройдено'
+    ],
+    sv: [
+      'Memorera först en inköpslista',
+      'Svara sedan på en fråga i taget: fanns den här saken på listan?',
+      'Antalet rundor varierar med svårighetsgraden (3 på Normal); minst 75% rätt för att klara nivån'
+    ]
+  },
   'mandala_recall': {
     zh: [
       '彩格会亮起 2 秒然后熄灭',
@@ -13815,7 +16362,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تُضيء الخلايا الملونة لمدة ٢ ثانية ثم تنطفئ',
       'اضغط مرة أخرى كل خلية أضاءت، من الذاكرة',
       'اجتز حصة هذا المستوى من الجولات (٣ / ٤ / ٥ حسب الصعوبة)؛ خطأ واحد وتعني الخسارة'
-    ]},
+    ],
+    uk: [
+      'Кольорові клітинки світяться 2 секунди, а потім гаснуть',
+      'По пам’яті натисніть усі клітинки, що світилися',
+      'Пройдіть поспіль потрібну для цього рівня кількість (3 / 4 / 5) — рівень пройдено; одна помилка — поразка'
+    ],
+    sv: [
+      'Färgade rutor lyser i 2 sekunder och släcks sedan',
+      'Tryck tillbaka alla rutor som var tända, ur minnet',
+      'Klara nivåns antal rundor i rad (3 / 4 / 5); ett enda misstag och du förlorar'
+    ]
+  },
   'memory_matrix': {
     zh: [
       '一组格子会闪一下',
@@ -13878,7 +16436,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تومض مجموعة من الخلايا مرة واحدة',
       'اضغطها كلها من الذاكرة',
       'اجتز ٥ جولات لتفوز؛ ٣ ضغطات خاطئة وتعني الخسارة'
-    ]},
+    ],
+    uk: [
+      'Група клітинок блимає один раз',
+      'По пам’яті натисніть їх усі',
+      'Пройдіть 5 раундів — рівень пройдено; 3 помилкові натискання — поразка'
+    ],
+    sv: [
+      'En grupp rutor blinkar till en gång',
+      'Tryck tillbaka alla ur minnet',
+      'Klara 5 rundor för att vinna; 3 felaktiga tryck och du misslyckas'
+    ]
+  },
   'multiple_object_tracking': {
     zh: [
       '几个圆点会先高亮一下，那就是要盯住的目标',
@@ -13941,7 +16510,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تضيء عدة نقاط لفترة قصيرة — تلك هي الأهداف التي عليك متابعتها',
       'يخبو التمييز فتتحرك بين بقية النقاط',
       'المستوى العادي: عندما يتوقف كل شيء، أشِر إلى الأهداف الأصلية؛ اجتز بـ ٢ جولات كاملتي الصحة على الأقل من ٣؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Кілька кружечків спершу підсвічуються — це цілі, за якими треба стежити',
+      'Коли підсвічування зникає, вони рухаються разом з іншими кружечками',
+      'Звичайний рівень: коли все зупиниться, вкажіть ті самі цілі; щонайменше 2 повністю правильні раунди з 3 — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Några punkter lyser kort — de är målen du ska hålla koll på',
+      'När markeringen försvinner rör de sig bland alla andra punkter',
+      'Normal: när allt stannar pekar du ut de ursprungliga målen; minst 2 helt rätta rundor av 3 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'n_back': {
     zh: [
       '字母一个一个出现',
@@ -14004,7 +16584,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر الحروف واحدًا واحدًا',
       'في كل مرة، حدّد هل الحرف الحالي مطابق للحرف الذي ظهر قبل ٢ خطوة',
       'المستوى العادي: ١٢ اختبارًا في المجموع؛ اجتز بـ ٩ إجابات صحيحة على الأقل؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Літери з’являються по одній',
+      'Щоразу визначайте, чи збігається поточна літера з тією, що була 2 кроки тому',
+      'Звичайний рівень: загалом 12 спроб, щонайменше 9 правильних — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Bokstäver visas en i taget',
+      'Avgör varje gång om den aktuella bokstaven matchar den som kom 2 steg tidigare',
+      'Normal: 12 försök totalt; minst 9 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'narrative_recall': {
     zh: [
       '读一篇很短的小故事',
@@ -14067,7 +16658,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اقرأ قصة قصيرة جدًا',
       'ثم أجب عن أسئلة تفصيلية من الذاكرة — ٣ لكل قصة',
       'حد الاجتياز يعتمد على الصعوبة: ٤ في السهل، ٥ في العادي، ٦ في الصعب (ستة أسئلة متاحة في المجموع)'
-    ]},
+    ],
+    uk: [
+      'Прочитайте дуже коротку розповідь',
+      'Після читання дайте відповіді на запитання про деталі по пам’яті (по 3 запитання до кожної розповіді)',
+      'Складність визначає прохідний поріг: Легкий — 4 запитання / Звичайний — 5 запитань / Складний — 6 запитань (загалом доступно 6 запитань)'
+    ],
+    sv: [
+      'Läs en mycket kort berättelse',
+      'Efter läsningen svara på detaljfrågor ur minnet — 3 frågor per berättelse',
+      'Gränsen beror på svårighetsgraden: Lätt 4 / Normal 5 / Svår 6 rätt (6 frågor finns totalt)'
+    ]
+  },
   'negative_space_detection': {
     zh: [
       '满屏都是色块，但留白部分拼出了一个形状',
@@ -14130,7 +16732,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تمتلئ الشاشة بمكعبات ملونة، لكن الفراغات بينها ترسم شكلًا',
       'تعرّف على الشكل الذي يكوّنه هذا «الفراغ السالب»',
       'الجولات حسب الصعوبة (٤ سهل، ٦ عادي، ٨ صعب)؛ الوصول إلى حد الاجتياز ٣ أو ٥ أو ٧ يعني الاجتياز'
-    ]},
+    ],
+    uk: [
+      'Увесь екран заповнено кольоровими блоками, але проміжки між ними складаються у фігуру',
+      'Визначте, яку саме фігуру утворює цей «негативний простір»',
+      'Кількість раундів залежить від складності (Легкий — 4 / Звичайний — 6 / Складний — 8); дайте стільки правильних відповідей, скільки треба для прохідної межі (3 / 5 / 7), — рівень пройдено'
+    ],
+    sv: [
+      'Skärmen är fylld av färgblock, men luckorna mellan dem bildar en figur',
+      'Känn igen vilken figur som uppstår i det negativa rummet',
+      'Antalet rundor beror på svårighetsgraden (Lätt 4 / Normal 6 / Svår 8); nå gränsen 3, 5 eller 7 rätt för att klara nivån'
+    ]
+  },
   'object_displacement': {
     zh: [
       '6 个格子里摆着 5 个物件',
@@ -14193,7 +16806,18 @@ export const HOW_TO: Record<string, HowTo> = {
       '٥ أشياء في ٦ خلايا',
       'يلمع حجاب، فينتقل أحدها خلسة إلى خلية أخرى',
       'المستوى العادي: أشِر إلى أيها تحرك؛ اجتز بـ ٦ جولات صحيحة على الأقل من ٨؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'У 6 клітинках розташовано 5 предметів',
+      'Після того як маска блимне, один із них тихцем перебирається в іншу клітинку',
+      'Звичайний рівень: вкажіть, хто саме перемістився; щонайменше 6 правильних із 8 раундів — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      '5 föremål ligger i 6 rutor',
+      'En täckning blinkar till och en av dem smyger sig till en annan ruta',
+      'Normal: peka ut vilken som flyttade sig; minst 6 rätt av 8 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'object_shuffle': {
     zh: [
       '先看清 💎 在哪只盒子底下',
@@ -14256,7 +16880,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'انظر أولًا تحت أي صندوق يوجد 💎',
       'تبدأ الصناديق بالتبادل اثنين اثنين — راقب أين ينتهي به الأمر',
       'المستوى العادي: اجتز بـ ٦ جولات صحيحة على الأقل من ٨؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Спершу уважно подивіться, під якою коробкою 💎',
+      'Коробки починають мінятися парами — стежте, де вона опиниться',
+      'Звичайний рівень: щонайменше 6 правильних здогадок із 8 раундів — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Titta först efter vilken låda 💎 ligger under',
+      'Lådorna börjar byta plats parvis — håll ögonen på var den hamnar',
+      'Normal: minst 6 rätt av 8 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'operation_span': {
     zh: [
       '一组小题会按顺序出现，你要一道道算出来',
@@ -14319,7 +16954,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر مجموعة من المسائل الصغيرة بالترتيب — احسب كل واحدة منها',
       'تذكّر كل نتيجة أثناء ذلك',
       'عندما تنتهي كلها، استرجع تلك النتائج بالترتيب الأصلي؛ اجتز بالمرور بأطوال المجموعات ٢ → ٣ → ٤'
-    ]},
+    ],
+    uk: [
+      'Група невеликих завдань з’являється по черзі — розв’яжіть кожне',
+      'Кожен обчислений результат треба запам’ятати',
+      'Коли всі завдання завершено, пригадайте ці результати в початковому порядку; пройдіть усі розміри груп 2 → 3 → 4 — рівень пройдено'
+    ],
+    sv: [
+      'En grupp små uppgifter visas i ordning — räkna ut var och en',
+      'Kom ihåg varje resultat efter hand',
+      'När alla är klara återger du resultaten i ursprunglig ordning; ta dig igenom gruppstorlekarna 2 → 3 → 4 för att klara nivån'
+    ]
+  },
   'peripheral_focus': {
     zh: [
       '眼睛盯住屏幕中心的 ➕ 不要移开',
@@ -14382,7 +17028,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ثبّت عينيك على ➕ في وسط الشاشة',
       'حدّد الرمز الذي يلمع في طرف نظرك دون أن تنظر إليه',
       'عدد الاختبارات يتغير مع الصعوبة (١٤ في العادي)؛ اجتز بنحو سبع إجابات صحيحة من عشر'
-    ]},
+    ],
+    uk: [
+      'Не відривайте погляду від ➕ у центрі екрана',
+      'Боковим зором розпізнавайте символи, що миготять по краях',
+      'Кількість спроб залежить від складності (на Звичайному — 14); для проходження треба близько 70% правильних відповідей'
+    ],
+    sv: [
+      'Håll blicken fäst på ➕ i mitten av skärmen',
+      'Identifiera med ögonvrån symbolen som blinkar till vid sidan',
+      'Antalet försök varierar med svårighetsgraden (14 på Normal); cirka 70% rätt krävs för att klara nivån'
+    ]
+  },
   'posner_spatial_cueing': {
     zh: [
       '先盯住中心的注视点',
@@ -14445,7 +17102,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ثبّت نظرك على النقطة في المركز',
       'ثم تظهر إشارة اتجاهية، وبعدها يظهر الهدف',
       'المستوى العادي: اضغط الجانب الذي ظهر عليه الهدف بأسرع ما يمكن؛ اجتز بـ ١٢ إجابة صحيحة على الأقل من ١٦، والأسرع يحصل على أعلى؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Спершу зосередьте погляд на центральній точці',
+      'Потім з’являється підказка напрямку, а слідом — ціль',
+      'Звичайний рівень: якомога швидше натисніть на той бік, де з’явилася ціль; щонайменше 12 правильних із 16 — рівень пройдено (що швидше, то більше очок); кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Fäst blicken på mittpunkten först',
+      'Sedan visas en riktningsledtråd och därefter målet',
+      'Normal: tryck så snabbt du kan på den sida där målet dök upp; minst 12 rätt av 16 för att klara nivån (snabbare ger högre poäng); antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'reading_span': {
     zh: [
       '一句一句地读，每句判断它通不通顺',
@@ -14508,7 +17176,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اقرأ الجمل واحدة واحدة، واحكم على مدى منطقية كل جملة',
       'بعد المجموعة، استرجع الكلمة المفتاحية لكل جملة بالترتيب',
       'اجتز بالمرور بأطوال المجموعات ٢ → ٣ → ٤؛ حكم خاطئ أو ترتيب استرجاع خاطئ يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Читайте речення по одному й щоразу визначайте, чи воно логічне',
+      'Коли групу прочитано, пригадайте ключове слово кожного речення по порядку',
+      'Пройдіть усі розміри груп 2 → 3 → 4 — рівень пройдено; помилка в оцінці чи в порядку відтворення — поразка'
+    ],
+    sv: [
+      'Läs en mening i taget och bedöm om den är begriplig',
+      'När en grupp är klar ska du återge nyckelordet i varje mening i ordning',
+      'Ta dig igenom gruppstorlekarna 2 → 3 → 4 för att klara nivån; en felaktig bedömning eller fel återgivningsordning ger misslyckande'
+    ]
+  },
   'relational_memory': {
     zh: [
       '先记住本档配对（普通 6 组）',
@@ -14571,7 +17250,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'احفظ أولًا أزواج هذه الجولة (٦ في العادي)',
       'ثم يُعرض نصف كل زوج، وعليك أن تضغط النصف المطابق من الذاكرة',
       'عدد الأسئلة يتغير مع الصعوبة (٦ في العادي)؛ اجتز بنحو ثماني إجابات صحيحة من عشر'
-    ]},
+    ],
+    uk: [
+      'Спершу запам’ятайте пари цього рівня (на Звичайному — 6 пар)',
+      'Потім вам показують одну половину, і ви по пам’яті натискаєте правильну другу половину',
+      'Кількість завдань залежить від складності (на Звичайному — 6); для проходження треба близько 80% правильних відповідей'
+    ],
+    sv: [
+      'Memorera först rundans par (6 par på Normal)',
+      'Sedan visas ena halvan och du ska ur minnet trycka på den matchande andra halvan',
+      'Antalet frågor varierar med svårighetsgraden (6 på Normal); cirka 80% rätt krävs för att klara nivån'
+    ]
+  },
   'rhythm_master': {
     zh: [
       '先看 4 下示范拍，注意它们的间隔',
@@ -14634,7 +17324,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شاهد ٤ نبضات توضيحية ولاحظ الفاصل بينها',
       'ثم اضغط ٤ نبضات بنفس الفاصل',
       'اجتز إذا بقي متوسط خطأ التوقيت في حدود ١٥٠ms'
-    ]},
+    ],
+    uk: [
+      'Спершу подивіться на 4 показові удари й зверніть увагу на інтервал між ними',
+      'Потім самі відбийте 4 удари з таким самим інтервалом',
+      'Середня похибка інтервалу не перевищує 150 мс — рівень пройдено'
+    ],
+    sv: [
+      'Se först 4 demonstrationer av taktslag och lägg märke till intervallet mellan dem',
+      'Slå sedan 4 slag själv med samma intervall',
+      'Klara nivån om medelfelet i intervallet inte överstiger 150 ms'
+    ]
+  },
   'attentional_blink_probe': {
     zh: [
       '一串字符快速闪过，其中有一个数字（T1）',
@@ -14697,7 +17398,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يمر سيل من المحارف بسرعة، وفيه رقم واحد (T١)',
       'سؤالان: ما ذلك الرقم، وهل لمح بعدها «مسبار ✦»؟',
       'عدد الجولات يتغير مع الصعوبة (٤ جولات و٨ نقاط في العادي)؛ احصل على نحو ٧٥% من النقاط لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Швидко миготить низка символів, серед яких є одна цифра (T1)',
+      'Треба відповісти на два питання: яка саме була та цифра? І чи миготів після неї «зонд ✦»?',
+      'Кількість раундів залежить від складності (на Звичайному — 4 раунди, загалом 8 балів); наберіть близько 75% балів — рівень пройдено'
+    ],
+    sv: [
+      'En följd av tecken blixtrar förbi med en siffra (T1)',
+      'Svara på två saker: vilken siffra var det, och blinkade en ✦-prob efter den?',
+      'Antalet rundor varierar med svårighetsgraden (4 rundor, 8 poäng på Normal); få cirka 75% av poängen för att klara nivån'
+    ]
+  },
   'corsi_backward_span': {
     zh: [
       '方块会依次亮起',
@@ -14760,7 +17472,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تضيء المربعات واحدًا بعد الآخر',
       'هذه المرة اضغطها بالترتيب العكسي — من الآخر إلى الأول، لا من الأول',
       'اجتز بجولة صحيحة من الطول ٥ لتفوز؛ إذا نفدت حياتاك الـ ٢ تخسر'
-    ]},
+    ],
+    uk: [
+      'Квадрати засвічуються один за одним',
+      'Цього разу натискайте їх у зворотному порядку (навпаки, а не прямо)',
+      'Правильно відтворіть послідовність довжиною 5 — рівень пройдено; вичерпайте 2 життя — поразка'
+    ],
+    sv: [
+      'Block tänds en efter en',
+      'Den här gången trycker du tillbaka dem i omvänd ordning — baklänges, inte framlänges',
+      'Klara en följd med längden 5 för att vinna; tar dina 2 liv slut misslyckas du'
+    ]
+  },
   'feature_matrix_recall_all': {
     zh: [
       '4×4 的格子里会亮起 6 格',
@@ -14823,7 +17546,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تُضيء ٦ خلايا على شبكة ٤×٤',
       'بعد أن تُحجب، اضغط الخلايا الـ ٦ «كلها» مرة أخرى',
       'يجب أن تكون الخلايا الـ ٦ كلها صحيحة تمامًا لتجتاز'
-    ]},
+    ],
+    uk: [
+      'У сітці 4×4 засвічуються 6 клітинок',
+      'Після того як їх закрито, натисніть «усі» ці 6 клітинок',
+      'Усі 6 клітинок точно правильні — рівень пройдено'
+    ],
+    sv: [
+      '6 rutor tänds på ett 4×4-rutnät',
+      'När de har dolts ska du trycka tillbaka ALLA 6',
+      'Alla 6 måste vara exakt rätt för att klara nivån'
+    ]
+  },
   'memory_palace': {
     zh: [
       '3 件物品会被摆进 9 个格子里，你先记住位置',
@@ -14886,7 +17620,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تُوضع ٣ أشياء في ٩ خلايا — احفظ مواقعها',
       'تختفي، فتسترجع مواقعها',
       'عدد الجولات يتغير مع الصعوبة (٣ جولات و٩ أسئلة في العادي)؛ اجتز بنحو ٧٥% إجابات صحيحة'
-    ]},
+    ],
+    uk: [
+      '3 предмети розставляють у 9 клітинок — спершу запам’ятайте їхні позиції',
+      'Коли вони зникають, пригадайте їхні позиції',
+      'Кількість раундів залежить від складності (на Звичайному — 3 раунди, загалом 9 запитань); для проходження треба близько 75% правильних відповідей'
+    ],
+    sv: [
+      '3 föremål placeras i 9 rutor — memorera var de står',
+      'När de försvinner minns du var de stod',
+      'Antalet rundor varierar med svårighetsgraden (3 rundor, 9 frågor på Normal); cirka 75% rätt krävs för att klara nivån'
+    ]
+  },
   'rule_switcher': {
     zh: [
       '规则每 3 题就换一次：在「判奇偶」和「比大小」之间来回切',
@@ -14949,7 +17694,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تتبدّل القاعدة كل ٣ أسئلة، بالتنقل بين فردي-أو-زوجي وأكبر-أو-أصغر',
       'تحقق من القاعدة السارية قبل الإجابة',
       'المستوى العادي: اجتز بـ ١٢ إجابة صحيحة على الأقل من ١٥ ومتوسط زمن رد أقل من ١٦٠٠ms؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Правило змінюється кожні 3 завдання: між «непарне чи парне» та «більше чи менше»',
+      'Подивіться, яке правило діє зараз, і лише тоді відповідайте',
+      'Звичайний рівень: щонайменше 12 правильних із 15 і середній час реакції менше ніж 1600 мс — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Regeln växlar var 3:e fråga — mellan udda eller jämnt och större eller mindre',
+      'Kontrollera vilken regel som gäller innan du svarar',
+      'Normal: minst 12 rätt av 15 och en medelreaktion under 1600 ms för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'running_memory_span': {
     zh: [
       '数字一个接一个闪过，全程都要跟住',
@@ -15012,7 +17768,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تتوالى الأرقام لامعة واحدة بعد أخرى ويجب أن تتابعها حتى النهاية',
       'في النهاية، اضغط فقط «آخر N» منها بالترتيب',
       'اجتز بالمرور بالأطوال ٣ → ٤ → ٥'
-    ]},
+    ],
+    uk: [
+      'Цифри миготять одна за одною — треба стежити за ними від початку до кінця',
+      'Наприкінці натисніть у порядку лише «останні N» із них',
+      'Пройдіть усі три рівні довжини 3 → 4 → 5 — рівень пройдено'
+    ],
+    sv: [
+      'Siffror blixtrar förbi en efter en och du måste följa dem hela vägen',
+      'I slutet trycker du bara tillbaka de sista N av dem, i ordning',
+      'Ta dig igenom längderna 3 → 4 → 5 för att klara nivån'
+    ]
+  },
   'sdmt': {
     zh: [
       '屏幕上方有一张图例：每个符号对应一个数字',
@@ -15075,7 +17842,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يوجد في أعلى الشاشة مفتاح يقرن كل رمز برقم',
       'استخدمه لتحويل الرموز إلى أرقام، واحدًا بعد الآخر',
       'أجب إجابة صحيحة عن ٢٥ سؤالًا قبل انتهاء الوقت (الحد الزمني يتغير مع الصعوبة)'
-    ]},
+    ],
+    uk: [
+      'Вгорі екрана є легенда: кожен символ відповідає певній цифрі',
+      'За легендою перетворюйте символи на цифри — завдання за завданням',
+      'У межах ліміту часу дайте 25 правильних відповідей — рівень пройдено (ліміт часу залежить від складності)'
+    ],
+    sv: [
+      'Överst på skärmen finns en nyckel där varje symbol hör ihop med en siffra',
+      'Använd nyckeln för att omvandla symboler till siffror, en efter en',
+      'Få 25 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ]
+  },
   'sopt': {
     zh: [
       '9 个方格上随机布着 1 到 9 的数字',
@@ -15138,7 +17916,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تتناثر الأرقام من ١ إلى ٩ على تسعة مربعات',
       'اضغطها بالترتيب ١ → ٩، ويُعاد خلط التوزيع في كل جولة',
       'اصمد أمام حصة هذا المستوى (٢ / ٣ / ٤ جولات حسب الصعوبة)؛ ثلاث ضغطات خاطئة وتعني الفشل'
-    ]},
+    ],
+    uk: [
+      'На 9 квадратах випадково розкидано числа від 1 до 9',
+      'Натискайте їх по порядку 1→9; у кожному раунді розташування знову перемішується',
+      'Протримайтеся потрібну для цього рівня кількість раундів (2 / 3 / 4) — рівень пройдено; 3 помилкові натискання — поразка'
+    ],
+    sv: [
+      'Siffrorna 1 till 9 är utspridda på 9 rutor',
+      'Tryck på dem i ordning från 1 till 9, och varje runda blandas layouten om',
+      'Klara nivåns antal rundor (2 / 3 / 4); 3 felaktiga tryck och du misslyckas'
+    ]
+  },
   'spatial_cabinet_memory': {
     zh: [
       '六个格子里会亮出几件物品，停留 1.5 秒',
@@ -15201,7 +17990,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر عدة أشياء في ست خلايا لمدة ١٫٥ ثانية',
       'ثم تُحجب، ويُسأل: في أي خلية كان هذا الشيء؟',
       'اجتز بـ ٥ جولات صحيحة على الأقل من ٦'
-    ]},
+    ],
+    uk: [
+      'У 6 клітинках на 1.5 секунди з’являються кілька предметів',
+      'Потім їх ховають і питають: «У якій клітинці був такий-то предмет?»',
+      'Щонайменше 5 правильних із 6 раундів — рівень пройдено'
+    ],
+    sv: [
+      'Flera föremål visas i 6 rutor i 1.5 sekunder',
+      'Sedan döljs de och du får frågan vilken ruta ett visst föremål låg i',
+      'Minst 5 rätt av 6 rundor för att klara nivån'
+    ]
+  },
   'spotlight_track': {
     zh: [
       '一块亮斑在 4×5 的网格里来回移动',
@@ -15264,7 +18064,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تتحرك بقعة ضوء في شبكة ٤×٥',
       'عندما تتوقف، اضغط الخلية التي انتهت عندها',
       'عدد الجولات يتغير مع الصعوبة (٨ في العادي)؛ اجتز بنحو سبع إجابات صحيحة من عشر، وكلما تقدمت الجولات انتقلت أكثر'
-    ]},
+    ],
+    uk: [
+      'Світла пляма рухається сіткою 4×5',
+      'Коли вона зупиниться, натисніть на клітинку, де вона опинилася',
+      'Кількість раундів залежить від складності (на Звичайному — 8); для проходження треба близько 70% правильних відповідей; що вищий раунд, то більше вона переміщується'
+    ],
+    sv: [
+      'En ljusfläck rör sig över ett 4×5-rutnät',
+      'När den stannar trycker du på rutan där den slutade',
+      'Antalet rundor varierar med svårighetsgraden (8 på Normal); cirka 70% rätt krävs för att klara nivån, och för varje runda rör den sig mer'
+    ]
+  },
   'staircase_memory': {
     zh: [
       '台阶会逐级点亮，形成一段升序的路线（级数随难度 3~7）',
@@ -15327,7 +18138,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تضيء الدرجات واحدة واحدة، راسمة مسارًا تصاعديًا (العدد يتغير مع الصعوبة، ٣~٧)',
       'بعد أن تنطفئ، اضغط الدرجات بذلك الترتيب',
       'يزداد عدد الجولات وعدد الدرجات مع الصعوبة — اجتزها كلها؛ درجة واحدة خاطئة وتعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Сходинки засвічуються одна за одною, утворюючи маршрут за зростанням (кількість сходинок залежить від складності — 3–7)',
+      'Коли вони згаснуть, натисніть сходинки в тому самому порядку',
+      'І кількість раундів, і кількість сходинок зростають зі складністю — пройдіть усе; одна помилкова сходинка — поразка'
+    ],
+    sv: [
+      'Trappstegen tänds ett i taget och bildar en stigande väg (antalet varierar med svårighetsgraden, 3–7)',
+      'När de har slocknat trycker du tillbaka stegen i den ordningen',
+      'Både antalet rundor och antalet steg ökar med svårighetsgraden — klara allt; ett fel steg och du misslyckas'
+    ]
+  },
   'subitizing_rush': {
     zh: [
       '一团圆点只亮 420 毫秒',
@@ -15390,7 +18212,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر مجموعة من النقاط لمدة ٤٢٠ms فقط',
       'أسرع من أن تُعدَّ واحدة واحدة — عليك أن ترى عددها بنظرة',
       'المستوى العادي: اجتز بـ ٨ إجابات صحيحة على الأقل من ١٠؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Гурт кружечків світиться лише 420 мілісекунд',
+      'Порахувати по одному не встигнеш — треба «з першого погляду» побачити, скільки їх',
+      'Звичайний рівень: щонайменше 8 правильних із 10 — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En grupp prickar visas i bara 420 ms',
+      'För snabbt för att räkna en och en — du måste bara se hur många de är',
+      'Normal: minst 8 rätt av 10 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'switch_task': {
     zh: [
       '同一个数字，按屏幕上的提示来决定怎么答',
@@ -15453,7 +18286,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر الرقم نفسه، والتوجيه على الشاشة يحدد طريقة الإجابة',
       'يتنقل التوجيه بين أكبر-أو-أصغر وفردي-أو-زوجي',
       'المستوى العادي: اجتز بـ ٩ جولات صحيحة على الأقل من ١٢؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'З’являється те саме число, а підказка на екрані визначає, як на нього відповідати',
+      'Підказка перемикається між «більше чи менше» та «непарне чи парне»',
+      'Звичайний рівень: щонайменше 9 правильних із 12 раундів — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Samma tal visas, och ledtråden på skärmen avgör hur du ska svara',
+      'Ledtråden växlar fram och tillbaka mellan större eller mindre och udda eller jämnt',
+      'Normal: minst 9 rätt av 12 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'symbol_digit_assoc': {
     zh: [
       '屏幕上方有对照表：每个符号对应一个数字',
@@ -15516,7 +18360,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يوجد في أعلى الشاشة مفتاح يقرن كل رمز برقم',
       'يظهر رمز — اختر الرقم الذي يقابله',
       'عدد الأسئلة يتغير مع الصعوبة (١٢ في العادي)؛ اجتز بنحو ثلاثة أرباع الإجابات صحيحة'
-    ]},
+    ],
+    uk: [
+      'Вгорі екрана є таблиця відповідності: кожен символ відповідає цифрі',
+      'Вам дають символ — виберіть цифру, яка йому відповідає',
+      'Кількість завдань залежить від складності (на Звичайному — 12); для проходження треба близько 75% правильних відповідей'
+    ],
+    sv: [
+      'Överst på skärmen finns en tabell där varje symbol hör ihop med en siffra',
+      'En symbol visas — välj den siffra den motsvarar',
+      'Antalet frågor varierar med svårighetsgraden (12 på Normal); cirka 75% rätt krävs för att klara nivån'
+    ]
+  },
   'symbol_logic': {
     zh: [
       '用符号代替数字的代数题',
@@ -15579,7 +18434,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'مسائل جبرية تحل فيها الرموز محل الأرقام',
       'يُعطى دليلان — استنتج قيمة الرمز الأول (من نوع الجمع أو الطرح)',
       'عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة (نحو ٧٠ في المئة)'
-    ]},
+    ],
+    uk: [
+      'Алгебраїчні завдання, де замість чисел — символи',
+      'За двома даними підказками визначте, чому дорівнює перший символ (тип завдання — додавання або віднімання)',
+      'Кількість завдань і прохідний поріг залежать від складності (близько 70%) — рівень пройдено'
+    ],
+    sv: [
+      'Algebra där symboler står i stället för tal',
+      'Två ledtrådar ges — lista ut vad den första symbolen är värd (addition eller subtraktion)',
+      'Antalet frågor och gränsen varierar med svårighetsgraden (cirka 70%) för att klara nivån'
+    ]
+  },
   'symbolic_flanker': {
     zh: [
       '一排箭头出现，只看正中间那个的方向',
@@ -15642,7 +18508,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر صف من الأسهم — احكم فقط على اتجاه السهم الأوسط',
       'الأسهم الجانبية مجرد تشتيت، أيًا كان اتجاهها',
       'المستوى العادي: اجتز بـ ١٣ جولة صحيحة على الأقل من ١٦؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'З’являється ряд стрілок — дивіться лише на напрямок тієї, що посередині',
+      'Стрілки обабіч — суто відволікання, байдуже, куди вони вказують',
+      'Звичайний рівень: щонайменше 13 правильних із 16 раундів — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En rad pilar visas — bedöm bara riktningen på den i mitten',
+      'Pilarna vid sidan är ren distraktion, oavsett vart de pekar',
+      'Normal: minst 13 rätt av 16 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'task_switching': {
     zh: [
       '同一个刺激，按提示在「判形状」和「判颜色」之间切换',
@@ -15705,7 +18582,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'محفز واحد، والتوجيه يجعلك تتنقل بين الحكم على الشكل والحكم على اللون',
       'تقارن اللعبة زمن ردك عند تكرار القاعدة نفسها مقابل تغيرها للتو',
       'المستوى العادي: اجتز بـ ١٢ جولة صحيحة على الأقل من ١٦؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Той самий подразник, а підказка змушує перемикатися між «визначити форму» та «визначити колір»',
+      'Система порівнює час реакції, коли правило повторюється, і коли його щойно змінено',
+      'Звичайний рівень: щонайменше 12 правильних із 16 раундів — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En och samma stimulans, och ledtråden får dig att växla mellan att bedöma form och att bedöma färg',
+      'Spelet jämför din reaktionstid när regeln upprepas med när den just har växlat',
+      'Normal: minst 12 rätt av 16 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'trail_making': {
     zh: [
       '要按「1 → A → 2 → B → …」这样数字和字母交替的顺序点格子',
@@ -15768,7 +18656,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط الخلايا بالتبادل بين الأرقام والحروف: ١ → A → ٢ → B → …',
       'واصل حتى ١٣ و L',
       'صِل الـ ٢٥ كلها بأخطاء لا تتجاوز ٤ لتجتاز؛ الخطأ الـ ٥ ينهيها فورًا'
-    ]},
+    ],
+    uk: [
+      'Натискайте клітинки, чергуючи числа й літери: 1 → A → 2 → B → …',
+      'Продовжуйте аж до 13 і L',
+      'З’єднайте всі 25 клітинок із не більше ніж 4 помилками — рівень пройдено; 5-та помилка — негайна поразка'
+    ],
+    sv: [
+      'Tryck på rutorna och växla mellan siffror och bokstäver: 1 → A → 2 → B och så vidare',
+      'Fortsätt ända till 13 och L',
+      'Koppla ihop alla 25 med högst 4 fel för att klara nivån; 5:e felet avslutar direkt'
+    ]
+  },
   'visual_crowding_acuity': {
     zh: [
       '只回答正中间那个字母是什么',
@@ -15831,7 +18730,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'أجب فقط عمّا هو الحرف الأوسط',
       'تتقارب الحروف الجانبية أكثر فأكثر، فيصعب قراءتها',
       'المستوى العادي: اجتز بـ ٦ إجابات صحيحة على الأقل من ٨؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Дайте відповідь лише на те, яка літера стоїть посередині',
+      'Літери з боків підсуваються дедалі ближче, тож розпізнавати стає важче',
+      'Звичайний рівень: щонайменше 6 правильних із 8 — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Svara bara på vilken bokstav som står i mitten',
+      'Bokstäverna vid sidan tränger sig allt närmare och gör det svårare att läsa',
+      'Normal: minst 6 rätt av 8 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'visual_search': {
     zh: [
       '满屏干扰项里，有一个跟其他都不一样',
@@ -15894,7 +18804,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'بين شاشة مليئة بالمشتتات، واحد يختلف عن الباقي',
       'التقطه واضغطه',
       'المستوى العادي: اجتز بالعثور على ٦ على الأقل من ٨ جولات؛ لكل جولة ٨ ثوانٍ، والضغطة الخاطئة تكلف ١٫٢ ثانية؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Серед повного екрана відволікачів один вирізняється серед інших',
+      'Знайдіть його з першого погляду й натисніть',
+      'Звичайний рівень: знайдіть щонайменше 6 цілей із 8 раундів — рівень пройдено; кожен раунд триває 8 секунд, помилкове натискання штрафує на 1.2 секунди; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Bland ett helt skärmfullt av störningselement sticker ett ut',
+      'Få syn på det och tryck på det',
+      'Normal: hitta minst 6 av 8 rundor för att klara nivån; varje runda ger 8 sekunder och ett felaktigt tryck kostar 1.2 sekunder; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'visual_search_conjunction': {
     zh: [
       '目标要「形状 + 颜色」两个特征同时对上',
@@ -15957,7 +18878,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يجب أن يطابق الهدف الشكل واللون معًا',
       'كل مشتت يطابق واحدًا من الاثنين فقط — فمراقبة سمة واحدة تضللك',
       'المستوى العادي: اجتز بـ ٥ جولات صحيحة على الأقل من ٦؛ لكل جولة ٩ ثوانٍ، والضغطة الخاطئة تكلف ١٫٥ ثانية؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Ціль має збігатися одночасно за двома ознаками — «форма + колір»',
+      'Кожен відволікач має лише одну з двох ознак — тому якщо дивитися лише на одну, помилишся',
+      'Звичайний рівень: знайдіть правильну ціль у щонайменше 5 раундах із 6 — рівень пройдено; кожен раунд триває 9 секунд, помилкове натискання штрафує на 1.5 секунди; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Målet måste matcha både form och färg samtidigt',
+      'Varje störningselement matchar bara en av de två, så att titta på bara en egenskap lurar dig',
+      'Normal: hitta rätt i minst 5 av 6 rundor för att klara nivån; varje runda ger 9 sekunder och ett felaktigt tryck kostar 1.5 sekunder; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'wisconsin_card_sorting': {
     zh: [
       '按一条隐藏的规则把卡片归堆',
@@ -16020,7 +18952,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'رتّب البطاقات في أكوام بحسب قاعدة خفية',
       'القاعدة هي واحدة من اللون أو الشكل أو العدد، وكل كومة مرجعية تُظهر واحدة منها',
       'بعد ٤ إجابات صحيحة متتالية تتغير القاعدة بهدوء — فعليك أن تتبعها'
-    ]},
+    ],
+    uk: [
+      'Розкладайте картки по стопках за прихованим правилом',
+      'Правило — одне з трьох: колір, форма або кількість, а три опорні стопки відповідають трьом карткам, кожна зі своєю ознакою',
+      'Після 4 правильних відповідей поспіль правило тихцем змінюється — треба стежити й підлаштовуватися'
+    ],
+    sv: [
+      'Sortera korten i högar enligt en dold regel',
+      'Regeln är en av färg, form eller antal, och de tre referenshögarna visar var sin av dem',
+      'Efter 4 rätt i rad ändras regeln i tysthet — du måste följa med'
+    ]
+  },
   'word_pair_associate_memory': {
     zh: [
       '先记住 6 组词对',
@@ -16083,7 +19026,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'احفظ أولًا ٦ أزواج من الكلمات',
       'ثم تظهر كلمة، وتختار قرينها من الذاكرة',
       'المستوى العادي: اجتز بـ ٥ إجابات صحيحة على الأقل من ٦؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Спершу запам’ятайте 6 пар слів',
+      'Потім вам дають одне слово, і ви по пам’яті вибираєте його партнера',
+      'Звичайний рівень: щонайменше 5 правильних із 6 — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Memorera först 6 ordpar',
+      'Sedan visas ett ord och du väljer dess partner ur minnet',
+      'Normal: minst 5 rätt av 6 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'affix_factory': {
     zh: [
       '屏幕给出一个词根，还有中文释义',
@@ -16146,7 +19100,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر جذر كلمة ومعناه بالصينية',
       'أضف إلى الجذر السابقة أو اللاحقة الصحيحة لتبني الكلمة المطابقة للمعنى',
       'المستوى العادي: اجتز بـ ٦ إجابات صحيحة على الأقل من ٨؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'На екрані подано корінь слова та його тлумачення',
+      'Доберіть до кореня правильний афікс (префікс або суфікс), щоб утворити слово, яке відповідає значенню',
+      'Звичайний рівень: щонайменше 6 правильних із 8 — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En ordstam och en förklaring visas',
+      'Sätt rätt affix — prefix eller suffix — på ordstammen för att bilda ordet som matchar betydelsen',
+      'Normal: minst 6 rätt av 8 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'anagram_definition': {
     zh: [
       '屏幕给出一个中文释义',
@@ -16208,7 +19173,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر تعريف بالصينية',
       'اضغط الحروف بالترتيب لتهجئة الكلمة المطابقة',
       'اجتز بـ ٤ إجابات صحيحة على الأقل من ٦؛ لكل سؤال مؤقت، والضغطة الخاطئة تكلف ٣ ثوانٍ'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являється тлумачення слова',
+      'Натискайте літери по черзі, щоб скласти відповідне слово',
+      'З 6 завдань щонайменше 4 правильні — рівень пройдено; у кожного завдання є таймер, а помилкове натискання забирає 3 секунди'
+    ],
+    sv: [
+      'En definition visas på skärmen',
+      'Tryck på bokstäverna i ordning för att stava det matchande ordet',
+      'Minst 4 rätt av 6 för att klara nivån; varje fråga har en timer och ett felaktigt tryck kostar 3 sekunder'
+    ]
+  },
   'category_fluency': {
     zh: [
       '限时列举同一类别的词',
@@ -16270,7 +19246,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اذكر كلمات من فئة معينة قبل انتهاء الوقت',
       'اكتب كل كلمة ثم اضغط Enter — المكرر وما ليس في القائمة لا يُحتسب',
       'اجتز بذكر ٨ كلمات صحيحة على الأقل عبر ٤ فئات'
-    ]},
+    ],
+    uk: [
+      'На час називайте слова з однієї категорії',
+      'Введіть слово з клавіатури й натисніть Enter — повтори й слова поза словником не зараховуються',
+      'З 4 категорій загалом назвіть щонайменше 8 дійсних слів — рівень пройдено'
+    ],
+    sv: [
+      'Lista ord från en given kategori innan tiden tar slut',
+      'Skriv in varje ord och tryck enter — dubbletter och ord utanför listan räknas inte',
+      'Lista minst 8 giltiga ord över 4 kategorier för att klara nivån'
+    ]
+  },
   'chalk_and_talk': {
     zh: [
       '双任务：一边判断词语的类别（说出来），一边等光标踩中 ✦ 时落笔（写下来）',
@@ -16332,7 +19319,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'مهمتان معًا: الحكم على فئة كل كلمة (قولًا)، والكتابة حين يعبر المؤشر على ✦ (كتابة)',
       'حكم صحيح +٢، خاطئ −٢؛ كتابة في محلها +١، خارج التوقيت −١',
       'اجتز ببلوغ نقاط هذا المستوى (٨ / ١٢ / ١٦ حسب الصعوبة) مع ٣ كتابات ناجحة على الأقل'
-    ]},
+    ],
+    uk: [
+      'Подвійне завдання: одночасно визначайте категорію слова (промовляйте) й чекайте, коли курсор натрапить на ✦, щоб зробити запис',
+      'Правильна відповідь +2, помилкова −2; влучно зроблений запис +1, схиблений −1',
+      'Щоб пройти рівень, наберіть балів до порогу цього рівня складності (8 / 12 / 16) і зробіть щонайменше 3 вдалі записи'
+    ],
+    sv: [
+      'Två uppgifter samtidigt: bedöm varje ords kategori (”prata”) och skriv när markören träffar ✦ (”krita”)',
+      'Rätt bedömning +2, fel −2; välplacerad skrivning +1, felplacerad −1',
+      'Klara nivån med poäng som når målet för svårighetsgraden (8 / 12 / 16) och minst 3 lyckade skrivningar'
+    ]
+  },
   'chimp_test': {
     zh: [
       '数字会出现在不同位置上，你先点 1',
@@ -16394,7 +19392,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر الأرقام في مواضع مختلفة — ابدأ بالضغط على ١',
       'بمجرد ضغطك على ١ تختفي كل الأرقام، ومع ذلك يجب أن تكملها تصاعديًا',
       'اجتز حصة هذا المستوى (٥ / ٧ / ٩ جولات حسب الصعوبة، بدءًا من ٤ أرقام) لتفوز؛ الضغطة الخاطئة تكلف حياة، ونفادها يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Числа з’являються в різних місцях — спершу натисніть на 1',
+      'Щойно натиснули 1, усі числа ховаються, але вам усе одно треба натиснути їх усі за зростанням',
+      'Пройдіть поспіль потрібну для цього рівня кількість раундів (5 / 7 / 9, залежно від складності, починаючи з 4 чисел) — рівень пройдено; помилкове натискання забирає життя, а коли життя скінчилися — поразка'
+    ],
+    sv: [
+      'Tal dyker upp utspridda — börja med att trycka på 1',
+      'I samma stund du trycker på 1 göms alla tal, men du måste ändå avsluta dem i stigande ordning',
+      'Klara nivåns antal rundor (5 / 7 / 9 beroende på svårighetsgrad, med start på 4 tal) för att vinna; ett felaktigt tryck kostar ett liv, och tar liven slut misslyckas du'
+    ]
+  },
   'cognate_catch': {
     zh: [
       '屏幕给出一对词',
@@ -16456,7 +19465,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر زوج من الكلمات',
       'حدّد هل هما من أصل واحد — أي من الجذر القديم نفسه',
       'المستوى العادي: اجتز بـ ٨ إجابات صحيحة على الأقل من ١٢، وتأتي مع كل إجابة ملاحظة اشتقاقية قصيرة؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являється пара слів',
+      'Визначте, чи вони споріднені (чи походять від одного давнього кореня)',
+      'Звичайний рівень: щонайменше 8 правильних із 12 — рівень пройдено; після кожної відповіді показують коротку довідку про етимологію; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Ett par ord visas',
+      'Avgör om de är kognater — nedärvda från samma urgamla rot',
+      'Normal: minst 8 rätt av 12 för att klara nivån, och varje svar åtföljs av en kort etymologisk not; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'consonant_reconstruct': {
     zh: [
       '单词里的元音全部被挖成下划线',
@@ -16518,7 +19538,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تُستبدل كل حركة في الكلمة بشرطة سفلية',
       'استخدم هيكل السواكن والتلميح الصيني لتعيد بناء الكلمة كاملة',
       'أعِد بناء الكلمات الـ ٦ كلها لتجتاز؛ الإجابة الخاطئة أو التخطي تكلف حياة، ونفادها يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Усі голосні в слові замінено підкресленнями',
+      'За скелетом приголосних і підказкою відновіть усе слово',
+      'Відновіть усі 6 слів — рівень пройдено; неправильна відповідь або пропуск забирають життя, а коли життя скінчилися — поразка'
+    ],
+    sv: [
+      'Varje vokal i ordet har ersatts av ett understreck',
+      'Använd konsonantskelettet och ledtråden för att återskapa hela ordet',
+      'Återskapa alla 6 ord för att klara nivån; ett fel svar eller hopp över kostar ett liv, och tar liven slut misslyckas du'
+    ]
+  },
   'context_clues': {
     zh: [
       '读一句英文例句',
@@ -16581,7 +19612,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اقرأ جملة إنجليزية كمثال',
       'استنتج معنى الكلمة الغريبة من السياق — أربعة خيارات',
       'المستوى العادي: اجتز بـ ٨ إجابات صحيحة على الأقل من ١٠؛ ٣ إجابات خاطئة وتعني الفشل؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Прочитайте англійське речення-приклад',
+      'Здогадайтеся з контексту, що означає незнайоме слово, — виберіть із чотирьох варіантів',
+      'Звичайний рівень: щонайменше 8 правильних із 10 — рівень пройдено; 3 помилки — поразка; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Läs en engelsk exempelmening',
+      'Slut dig till vad det obekanta ordet betyder utifrån sammanhanget — fyra alternativ',
+      'Normal: minst 8 rätt av 10 för att klara nivån; 3 fel svar och du misslyckas; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'conundrum_anagram': {
     zh: [
       '读一则英文谜面，猜出一个单词',
@@ -16644,7 +19686,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اقرأ أحجية إنجليزية وخمّن الكلمة التي تصفها',
       'علِقت؟ اكشف الحروف المبعثرة (anagram) كتلميح',
       'المستوى العادي: حُلّ ٥ أحاجٍ على الأقل من ٦ لتجتاز؛ ٣ إجابات خاطئة أو تكرار الاستسلام يعني الفشل؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Прочитайте англійську загадку й відгадайте описане слово',
+      'Якщо застрягли, можна відкрити перемішані літери (анаграму) як підказку',
+      'Звичайний рівень: розв’яжіть щонайменше 5 загадок із 6 — рівень пройдено; 3 помилки або постійні здачі — поразка; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Läs en engelsk gåta och gissa ordet den beskriver',
+      'Fastnar du? Visa anagrammet som ledtråd',
+      'Normal: lös minst 5 av 6 gåtor för att klara nivån; 3 misstag eller att du upprepade gånger ger upp ger misslyckande; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'crossword': {
     zh: [
       '5×5 的迷你填字，按线索从词库里挑词',
@@ -16707,7 +19760,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'كلمات متقاطعة مصغّرة ٥×٥ — اختر من البنك الكلمات التي تطابق الأدلة',
       'املأ كل صف واحدًا بعد الآخر',
       'السر: أول خمس كلمات تُقرأ كلمات أفقيًا وعموديًا معًا — أي مربع كلمات'
-    ]},
+    ],
+    uk: [
+      'Міні-кросворд 5×5: добирайте слова зі словника за підказками',
+      'Заповнюйте рядки один за одним',
+      'Секрет у тому, що перші п’ять слів читаються як слова і по горизонталі, і по вертикалі (словесний квадрат)'
+    ],
+    sv: [
+      'Ett minikorsord på 5×5 — välj ord ur ordbanken efter ledtrådarna',
+      'Fyll raderna en i taget',
+      'Hemligheten: de första fem orden läses som ord både vågrätt och lodrätt — en ordkvadrat'
+    ]
+  },
   'cryptogram': {
     zh: [
       '整段文字被凯撒位移加密（每个字母平移若干位）',
@@ -16770,7 +19834,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'النص مشفّر بإزاحة قيصر — كل حرف مُزاح في الأبجدية بالمقدار نفسه',
       'استخدم مطابقات النص الصريح التي كشفتها لفكّ الباقي',
       'المستوى العادي: حُلّ ٦ جولات على الأقل من ٨ لتجتاز؛ ثلاث أخطاء وتعني الفشل، وكل كشف لزوج «شفرة → صريح» يكلف ٣٠ نقطة؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Увесь текст зашифровано зсувом Цезаря (кожну літеру зсунуто на кілька позицій)',
+      'За вже відкритими відповідностями шифртексту й відкритого тексту відновіть решту',
+      'Звичайний рівень: розв’яжіть щонайменше 6 раундів із 8 — рівень пройдено; 3 помилки — поразка; кожне відкрите співвідношення «шифр→відкритий текст» коштує 30 очок; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Hela texten är Caesar-förskjuten — varje bokstav har flyttats samma antal steg i alfabetet',
+      'Använd de klartextmappningar du redan har hittat för att avkoda resten',
+      'Normal: lös minst 6 av 8 rundor för att klara nivån; 3 misstag ger misslyckande, och varje avslöjad ”chiffer→klartext”-mappning kostar 30 poäng; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'definition_dash': {
     zh: [
       '限时选释义，整局 60 秒',
@@ -16833,7 +19908,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اختر التعريف الصحيح على مؤقت ٦٠ ثانية',
       'كلما أسرعت في الإجابة زادت نقاطك، ويأتي السؤال التالي فورًا',
       'المستوى العادي: اجتز بـ ٨ إجابات صحيحة على الأقل؛ ٣ أخطاء أو نفاد الوقت يعني الفشل؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Вибір тлумачення на час — уся партія триває 60 секунд',
+      'Що швидше відповідаєте, то більше очок; після відповіді одразу наступне завдання',
+      'Звичайний рівень: щонайменше 8 правильних відповідей — рівень пройдено; 3 помилки або вичерпаний час — поразка; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Välj rätt definition mot en klocka på 60 sekunder',
+      'Ju snabbare du svarar, desto mer poäng, och nästa fråga kommer direkt',
+      'Normal: minst 8 rätt för att klara nivån; 3 misstag eller slut på tid ger misslyckande; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'etymology_origin': {
     zh: [
       '屏幕给出一个英语单词',
@@ -16896,7 +19982,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر كلمة إنجليزية',
       'خمّن من أي لغة استُعيرت',
       'اجتز بـ ٨ إجابات صحيحة على الأقل خلال ٦٠ ثانية؛ الإجابة الخاطئة تكلف ٣ ثوانٍ، و٤ أخطاء تعني الخسارة'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являється англійське слово',
+      'Здогадайтеся, з якої мови його запозичено',
+      'За 60 секунд дайте щонайменше 8 правильних відповідей — рівень пройдено; неправильна відповідь забирає 3 секунди, а 4 помилки — поразка'
+    ],
+    sv: [
+      'Ett engelskt ord visas',
+      'Gissa vilket språk det lånades in från',
+      'Få minst 8 rätt inom 60 sekunder; ett fel svar kostar 3 sekunder, och 4 fel svar ger misslyckande'
+    ]
+  },
   'etymon_oddball': {
     zh: [
       '屏幕给出四个词',
@@ -16959,7 +20056,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر أربع كلمات',
       'اختر الشاذ — الكلمة التي ينتمي جذرها إلى عائلة أخرى',
       'عدد الجولات يتغير مع الصعوبة (٨ في العادي)؛ اجتز بنحو ست إجابات صحيحة من عشر'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являються чотири слова',
+      'Виберіть «зайве» слово — те, чий корінь належить до іншої родини',
+      'Кількість раундів залежить від складності (на Звичайному — 8); для проходження треба близько 60% правильних відповідей'
+    ],
+    sv: [
+      'Fyra ord visas',
+      'Välj den udda — det ord vars rot hör till en annan familj',
+      'Antalet rundor varierar med svårighetsgraden (8 på Normal); cirka 60% rätt krävs för att klara nivån'
+    ]
+  },
   'find_word': {
     zh: [
       '6×6 的字母盘里藏着词库中的单词',
@@ -17022,7 +20130,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تختبئ كلمات من البنك في شبكة حروف ٦×٦',
       'اضغط الحروف بالتتابع لتهجئتها',
       'اعثر على ٥ كلمات على الأقل خلال ٦٠ ثانية لتجتاز'
-    ]},
+    ],
+    uk: [
+      'У сітці літер 6×6 заховано слова зі словника',
+      'Натискайте літери по порядку, щоб скласти слова',
+      'За 60 секунд знайдіть щонайменше 5 слів — рівень пройдено'
+    ],
+    sv: [
+      'Ord från ordbanken ligger gömda i ett 6×6-bokstavsrutnät',
+      'Tryck på bokstäverna i följd för att stava dem',
+      'Hitta minst 5 inom 60 sekunder för att klara nivån'
+    ]
+  },
   'grammar_police': {
     zh: [
       '每句里有一个词用错了',
@@ -17085,7 +20204,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'كل جملة فيها كلمة مستعملة استعمالًا خاطئًا',
       'اخترها — أو اضغط «لا أخطاء» إذا كانت الجملة سليمة',
       'اجتز بـ ٥ إجابات صحيحة على الأقل من ٨؛ الضغطة الخاطئة تكلف ٣ ثوانٍ'
-    ]},
+    ],
+    uk: [
+      'У кожному реченні є одне слово, вжите неправильно',
+      'Вкажіть на нього; якщо ж речення правильне, натисніть «Помилок немає»',
+      'З 8 завдань щонайменше 5 правильних — рівень пройдено; помилкове натискання штрафує на 3 секунди'
+    ],
+    sv: [
+      'Varje mening innehåller ett ord som är felaktigt använt',
+      'Peka ut det — eller tryck på ”Inget fel” om meningen faktiskt är korrekt',
+      'Minst 5 rätt av 8 för att klara nivån; ett felaktigt tryck kostar 3 sekunder'
+    ]
+  },
   'grammar_sort': {
     zh: [
       '给出一批单词',
@@ -17148,7 +20278,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر دفعة من الكلمات',
       'صنّف كل كلمة في أحد أربعة صناديق: اسم أو فعل أو صفة أو حال',
       'المستوى العادي: صنّف ١٢ كلمة على الأقل من ١٦ تصنيفًا صحيحًا لتجتاز؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Вам дають кілька слів',
+      'Розкладіть їх у чотири кошики: «іменник / дієслово / прикметник / прислівник»',
+      'Звичайний рівень: правильно класифікуйте щонайменше 12 слів із 16 — рівень пройдено; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En omgång ord visas',
+      'Sortera var och ett i en av fyra hinkar: substantiv, verb, adjektiv eller adverb',
+      'Normal: klassificera minst 12 av de 16 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'letter_bridge': {
     zh: [
       '单词缺了一个字母',
@@ -17211,7 +20352,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'كلمة ينقصها حرف واحد',
       'اختر الحرف الناقص من بين أربعة',
       'اجتز بـ ٥ إجابات صحيحة على الأقل من ٨؛ الضغطة الخاطئة تكلف ٢ ثانية'
-    ]},
+    ],
+    uk: [
+      'У слові бракує однієї літери',
+      'Виберіть пропущену літеру з чотирьох кандидатів',
+      'З 8 завдань щонайменше 5 правильних — рівень пройдено; помилкове натискання штрафує на 2 секунди'
+    ],
+    sv: [
+      'Ett ord saknar en bokstav',
+      'Välj den saknade bokstaven bland fyra kandidater',
+      'Minst 5 rätt av 8 för att klara nivån; ett felaktigt tryck kostar 2 sekunder'
+    ]
+  },
   'letter_cancellation': {
     zh: [
       '字母盘里散布着指定的目标字母',
@@ -17274,7 +20426,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تتناثر الحروف المستهدفة في شبكة حروف',
       'اشطبها واحدة واحدة؛ ما يفوتك يستنزف مؤقتك، والضغطة الخاطئة تكلف ٣ ثوانٍ صريحة',
       'أكمل ٣ شبكات لتجتاز'
-    ]},
+    ],
+    uk: [
+      'У сітці літер розкидано цільові літери',
+      'Викреслюйте їх одну за одною; пропущені забирають час, що лишився, а помилкове натискання одразу штрафує на 3 секунди',
+      'Завершіть 3 сітки — рівень пройдено'
+    ],
+    sv: [
+      'Målbokstäver är utspridda i ett bokstavsrutnät',
+      'Stryk dem en efter en; missade bokstäver tömmer din tid och ett felaktigt tryck kostar 3 sekunder direkt',
+      'Slutför 3 rutnät för att klara nivån'
+    ]
+  },
   'letter_frequency_scan': {
     zh: [
       '屏幕上一串字母',
@@ -17337,7 +20500,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر سلسلة من الحروف',
       'عُدّ كم مرة يظهر حرف معين فيها',
       'اجتز بـ ٥ إجابات صحيحة على الأقل من ٨'
-    ]},
+    ],
+    uk: [
+      'На екрані низка літер',
+      'Порахуйте, скільки разів трапляється певна літера',
+      'З 8 завдань щонайменше 5 правильних — рівень пройдено'
+    ],
+    sv: [
+      'En följd av bokstäver visas',
+      'Räkna hur många gånger en viss bokstav förekommer i den',
+      'Minst 5 rätt av 8 för att klara nivån'
+    ]
+  },
   'letter_grid_swapper': {
     zh: [
       '3×3 的格子里排着一组字母',
@@ -17400,7 +20574,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تحتوي شبكة ٣×٣ على مجموعة من الحروف',
       'اضغط حرفين لتبديل موضعيهما',
       'رتّب كل صف ليصير الكلمة الهدف لتجتاز؛ ونفاد الحركات يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'У сітці 3×3 розміщено набір літер',
+      'Натисніть на дві літери, щоб поміняти їх місцями',
+      'Складіть кожен рядок у цільове слово — рівень пройдено; якщо ходи закінчилися — поразка'
+    ],
+    sv: [
+      'Ett 3×3-rutnät innehåller en uppsättning bokstäver',
+      'Tryck på två bokstäver för att byta plats på dem',
+      'Ordna varje rad till målordet för att klara nivån; tar dragen slut misslyckas du'
+    ]
+  },
   'missing_vowels': {
     zh: [
       '单词里的元音全部被挖空',
@@ -17463,7 +20648,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'أُزيلت كل حركات الكلمة',
       'أعِدها إلى مواضعها بالترتيب الصحيح',
       'عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة (نحو ٧٠ في المئة)'
-    ]},
+    ],
+    uk: [
+      'Усі голосні в слові вилучено',
+      'Відновіть їх у правильному порядку',
+      'Кількість завдань і прохідний поріг залежать від складності (близько 70%) — рівень пройдено'
+    ],
+    sv: [
+      'Varje vokal i ordet har tagits bort',
+      'Sätt tillbaka dem i rätt ordning',
+      'Antalet frågor och gränsen varierar med svårighetsgraden (cirka 70%) för att klara nivån'
+    ]
+  },
   'one_letter_shift': {
     zh: [
       '两个单词只差一个字母',
@@ -17526,7 +20722,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'كلمتان تختلفان في حرف واحد',
       'اضغط الموضع الذي يحتاج إلى تغيير قبل انتهاء الوقت',
       'اجتز بـ ٥ إجابات صحيحة على الأقل من ٨'
-    ]},
+    ],
+    uk: [
+      'Два слова відрізняються лише однією літерою',
+      'На час натисніть на ту позицію, яку треба замінити',
+      'З 8 завдань щонайменше 5 правильних — рівень пройдено'
+    ],
+    sv: [
+      'Två ord skiljer sig åt med en enda bokstav',
+      'Tryck inom tidsgränsen på den position som behöver ändras',
+      'Minst 5 rätt av 8 för att klara nivån'
+    ]
+  },
   'oxymoron_hunt': {
     zh: [
       '屏幕给出四个搭配',
@@ -17589,7 +20796,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر أربع عبارات',
       'اختر المتناقضة في نفسها — مثل «صمت يصمّ الآذان»',
       'اجتز بـ ٤ إجابات صحيحة على الأقل من ٦'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являються чотири словосполучення',
+      'Виберіть те, що суперечить саме собі (наприклад, «оглушлива тиша»)',
+      'З 6 завдань щонайменше 4 правильні — рівень пройдено'
+    ],
+    sv: [
+      'Fyra uttryck visas',
+      'Välj det självmotsägande — som ”öronbedövande tystnad”',
+      'Minst 4 rätt av 6 för att klara nivån'
+    ]
+  },
   'palindrome_builder': {
     zh: [
       '屏幕给出一组字母',
@@ -17652,7 +20870,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تُعطى مجموعة من الحروف',
       'رتّبها لتصنع عبارة تُقرأ من الجهتين بالشكل نفسه',
       'حُلّ ٤ على الأقل من ٦ لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Вам дають набір літер',
+      'Складіть із них паліндром (слово, що читається однаково в обидва боки)',
+      'З 6 завдань розв’яжіть щонайменше 4 — рівень пройдено'
+    ],
+    sv: [
+      'En uppsättning bokstäver ges',
+      'Ordna dem till en palindrom — ett ord som läses likadant baklänges',
+      'Lös minst 4 av 6 för att klara nivån'
+    ]
+  },
   'pangram_sprint': {
     zh: [
       '一个全字母句被抠掉了几个字母',
@@ -17715,7 +20944,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'جملة جامِعة لكل حروف الأبجدية أُزيلت منها عدة حروف',
       'اختر الحروف الناقصة من A إلى Z لإعادتها',
       'اجتز بـ ٤ إجابات صحيحة على الأقل من ٦'
-    ]},
+    ],
+    uk: [
+      'З панграми (речення, що містить усі літери алфавіту) вилучено кілька літер',
+      'Виберіть пропущені літери від A до Z і відновіть його',
+      'З 6 завдань щонайменше 4 правильні — рівень пройдено'
+    ],
+    sv: [
+      'Ett pangram har fått flera bokstäver borttagna',
+      'Välj de saknade från A till Z och sätt tillbaka dem',
+      'Minst 4 rätt av 6 för att klara nivån'
+    ]
+  },
   'portmanteau_split': {
     zh: [
       '屏幕给出一个混合词（比如 brunch）',
@@ -17778,7 +21018,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر كلمة منحوتة، مثل brunch',
       'اختر الكلمتين اللتين نُحتت منهما',
       'اجتز بـ ٤ إجابات صحيحة على الأقل من ٦'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являється слово-гібрид (наприклад, brunch)',
+      'Виберіть два слова, з яких воно складене',
+      'З 6 завдань щонайменше 4 правильні — рівень пройдено'
+    ],
+    sv: [
+      'Ett teleskopord visas, till exempel brunch',
+      'Välj de två ord som det har slagits samman av',
+      'Minst 4 rätt av 6 för att klara nivån'
+    ]
+  },
   'rhyme_master': {
     zh: [
       '屏幕给出一个目标词',
@@ -17841,7 +21092,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر كلمة مستهدفة',
       'اختر من بين أربع الكلمة التي تُقارِعها في القافية',
       'عدد الأسئلة يتغير مع الصعوبة (٨ في العادي)؛ اجتز بنحو ثلاثة أرباع الإجابات صحيحة'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являється цільове слово',
+      'Виберіть із чотирьох те слово, що римується з ним',
+      'Кількість завдань залежить від складності (на Звичайному — 8); для проходження треба близько 75% правильних відповідей'
+    ],
+    sv: [
+      'Ett målord visas',
+      'Välj det ord bland fyra som rimmar med det',
+      'Antalet frågor varierar med svårighetsgraden (8 på Normal); cirka 75% rätt krävs för att klara nivån'
+    ]
+  },
   'semantic_association': {
     zh: [
       '屏幕给出一个线索词',
@@ -17904,7 +21166,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر كلمة دالّة',
       'اختر من المرشحات الكلمة الأشد ارتباطًا بها',
       'عدد الأسئلة حسب الصعوبة (٧ / ١٠ / ١٣)؛ اجتز بنحو ٧٠ في المئة إجابات صحيحة'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являється слово-підказка',
+      'Виберіть із кандидатів слово-партнер, найтісніше пов’язане з ним',
+      'Кількість завдань залежить від складності (7 / 10 / 13); для проходження треба близько 70% правильних відповідей'
+    ],
+    sv: [
+      'Ett ledord visas',
+      'Välj den kandidat som har starkast koppling till det',
+      'Antalet frågor beror på svårighetsgraden (7 / 10 / 13); cirka 70% rätt krävs för att klara nivån'
+    ]
+  },
   'semantic_distance': {
     zh: [
       '屏幕给出一个锚点词和两个候选词',
@@ -17967,7 +21240,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر كلمة مرتكز وكلمتان مرشحتان',
       'حدّد أي المرشحتين أقرب في المعنى إلى المرتكز',
       'عدد الأسئلة حسب الصعوبة (٧ / ١٠ / ١٣)؛ اجتز بنحو ٧٠ في المئة إجابات صحيحة'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являються опорне слово й два кандидати',
+      'Визначте, який із них ближчий за значенням до опорного слова',
+      'Кількість завдань залежить від складності (7 / 10 / 13); для проходження треба близько 70% правильних відповідей'
+    ],
+    sv: [
+      'Ett ankringsord och två kandidater visas',
+      'Avgör vilken kandidat som ligger närmast ankringsordet i betydelse',
+      'Antalet frågor beror på svårighetsgraden (7 / 10 / 13); cirka 70% rätt krävs för att klara nivån'
+    ]
+  },
   'semantic_link': {
     zh: [
       '一条语义链一环扣一环',
@@ -18030,7 +21314,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'سلسلة دلالية تتصل حلقة بحلقة',
       'في كل مرة اختر الكلمة التي تصل إلى الحلقة التالية',
       'أكمل سلسلة الكلمات الـ ٦ كلها لتجتاز؛ نفاد الحيوات يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Семантичний ланцюжок, де одна ланка чіпляється за іншу',
+      'Щоразу вибирайте слово, яке підходить до наступної ланки',
+      'Пройдіть увесь ланцюжок із 6 слів — рівень пройдено; життя вичерпано — поразка'
+    ],
+    sv: [
+      'En semantisk kedja löper länk för länk',
+      'Välj varje gång ordet som kopplar till nästa länk',
+      'Slutför hela kedjan med 6 ord för att klara nivån; tar dina liv slut misslyckas du'
+    ]
+  },
   'sentence_unscramble': {
     zh: [
       '6 个单词被打乱了顺序',
@@ -18093,7 +21388,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تصل ٦ كلمات مرتبكة الترتيب',
       'اضغطها بالترتيب الصحيح للجملة',
       'المستوى العادي: اجتز بـ ٤ جمل صحيحة على الأقل من ٥؛ ٣ أخطاء وتعني الفشل؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      '6 слів подано в перемішаному порядку',
+      'Натискайте їх по одному, щоб відновити правильний порядок слів у реченні',
+      'Звичайний рівень: з 5 речень щонайменше 4 правильні — рівень пройдено; 3 помилки — поразка; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      '6 ord kommer i blandad ordning',
+      'Tryck tillbaka dem i rätt meningsordning',
+      'Normal: minst 4 rätt av 5 meningar för att klara nivån; 3 misstag och du misslyckas; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'silent_letter_search': {
     zh: [
       '一个字母格里藏着一个不发音的字母',
@@ -18156,7 +21462,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يختبئ حرف صامت في شبكة حروف',
       'اضغط الحرف غير المنطوق',
       'المستوى العادي: اجتز بـ ٧ إجابات صحيحة على الأقل من ١٠؛ ٣ أخطاء وتعني الفشل؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'У сітці літер заховано одну німу літеру',
+      'Натисніть на ту літеру, яка не вимовляється',
+      'Звичайний рівень: щонайменше 7 правильних із 10 — рівень пройдено; 3 помилки — поразка; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En stum bokstav gömmer sig någonstans i ett bokstavsrutnät',
+      'Tryck på den bokstav som inte uttalas',
+      'Normal: minst 7 rätt av 10 för att klara nivån; 3 misstag och du misslyckas; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'spelling_sprint': {
     zh: [
       '看着中文释义',
@@ -18219,7 +21536,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر تعريف بالصينية',
       'اكتب الكلمة الإنجليزية المطابقة خلال ٦٠ ثانية',
       'المستوى العادي: اجتز بـ ٨ إجابات صحيحة على الأقل؛ نفاد الوقت أو ٣ أخطاء يعني الفشل؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являється тлумачення слова',
+      'За 60 секунд надрукуйте відповідне англійське слово',
+      'Звичайний рівень: щонайменше 8 правильних відповідей — рівень пройдено; якщо час вичерпано або сталося 3 помилки — поразка; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En definition visas',
+      'Skriv det matchande engelska ordet inom 60 sekunder',
+      'Normal: minst 8 rätt för att klara nivån; timeout eller 3 misstag ger misslyckande; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'spoonerism_solver': {
     zh: [
       '首音互换（Spoonerism）：把两个词的开头辅音对调',
@@ -18282,7 +21610,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'السفونة (Spoonerism): تبديل الحروف الأولى بين كلمتين',
       'اختر الزوج الناتج بعد التبديل',
       'عدد الأسئلة يتغير مع الصعوبة (٦ في العادي)؛ اجتز بنحو ٧٠ في المئة إجابات صحيحة'
-    ]},
+    ],
+    uk: [
+      'Спунеризм: початкові приголосні двох слів міняються місцями',
+      'Виберіть пару слів, що утворилася після такої перестановки',
+      'Кількість завдань залежить від складності (6 на звичайному рівні); щоб пройти, дайте правильні відповіді приблизно на сім десятих'
+    ],
+    sv: [
+      'Spoonerism: de inledande konsonanterna i två ord byter plats med varandra',
+      'Välj det ordpar du får efter bytet',
+      'Antalet frågor beror på svårighetsgraden (6 på Normal); ungefär sju av tio rätt räcker för att klara det'
+    ]
+  },
   'story_builder': {
     zh: [
       '几个句子被打乱，讲的是同一件事',
@@ -18345,7 +21684,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تصل عدة جمل من قصة واحدة خارج ترتيبها',
       'رتّبها بحسب توقيت الأحداث لتُعيد بناء القصة كاملة',
       'اجمع ٣ قصص لتجتاز؛ ثلاث وصلات خاطئة وتعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Кілька речень однієї історії перемішано між собою',
+      'Складайте їх частина за частиною в порядку того, як усе відбувалося, щоб відновити цілу історію',
+      'Щоб пройти, складіть 3 історії; 3 помилкові з’єднання — і поразка'
+    ],
+    sv: [
+      'Flera meningar ur samma historia har blandats ihop',
+      'Sätt ihop dem bit för bit i den ordning saker och ting hände, tills hela historien är återställd',
+      'Klara spelet genom att bygga ihop 3 historier; 3 felkopplingar och du förlorar'
+    ]
+  },
   'syllable_stack': {
     zh: [
       '屏幕给出中文提示和一组打乱的音节',
@@ -18408,7 +21758,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر تلميح بالصينية ومجموعة مقاطع مبعثرة',
       'كدّس المقاطع بالترتيب الصحيح لبناء الكلمة الإنجليزية',
       'أبنِ الكلمات الـ ٦ كلها بنجاح لتجتاز؛ ٣ تكديسات خاطئة وتعني الفشل'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являються підказка китайською та набір перемішаних складів',
+      'Складіть склади в правильному порядку, щоб утворити англійське слово',
+      'Щоб пройти, правильно складіть усі 6 слів; 3 неправильні спроби — і поразка'
+    ],
+    sv: [
+      'En ledtråd på kinesiska och en uppsättning blandade stavelser visas på skärmen',
+      'Stapla stavelserna i rätt ordning och bygg ett engelskt ord',
+      'Klara det genom att bygga alla 6 ord rätt; 3 felaktiga staplingar och du förlorar'
+    ]
+  },
   'typing_speed': {
     zh: [
       '屏幕上一句话，照着它打一遍',
@@ -18471,7 +21832,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر جملة — اكتبها كما هي',
       'تُحتسب كلماتك في الدقيقة ودقتك مباشرةً',
       'أنهِ الجمل الخمس كلها خلال ٢٥ ثانية لكل واحدة بدقة ٩٠% أو أكثر لتجتاز'
-    ]},
+    ],
+    uk: [
+      'На екрані з’являється речення — надрукуйте його точно так самим',
+      'Система в реальному часі рахує ваші WPM (слів за хвилину) та точність',
+      'Щоб пройти, надрукуйте всі 5 речень за 25 секунд кожне з точністю не менше 90%'
+    ],
+    sv: [
+      'En mening visas på skärmen – skriv av den exakt',
+      'Systemet mäter din WPM (ord per minut) och träffsäkerhet i realtid',
+      'Klara det genom att skriva alla 5 meningar inom 25 sekunder vardera med minst 90 % träffsäkerhet'
+    ]
+  },
   'verbal_analogies': {
     zh: [
       '题目是「A 比 B，等于 C 比 ?」',
@@ -18534,7 +21906,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الصيغة: «A بالنسبة إلى B كما C بالنسبة إلى ?»',
       'اختر المرشح الذي يُكمل العلاقة',
       'اجتز بـ ٦ إجابات صحيحة على الأقل من ٨؛ ٣ إجابات خاطئة وتعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Завдання має вигляд «A так відноситься до B, як C до ?»',
+      'Виберіть із чотирьох варіантів той, що доповнює відношення',
+      'Щоб пройти, дайте щонайменше 6 правильних відповідей із 8; 3 помилки — і поразка'
+    ],
+    sv: [
+      'Uppgiften lyder ”A förhåller sig till B som C till ?”',
+      'Välj bland fyra alternativ det som fullbordar förhållandet',
+      'Minst 6 rätt av 8 krävs för att klara det; 3 felsvar och du förlorar'
+    ]
+  },
   'vocabulary_builder': {
     zh: [
       '给出中文释义和词性',
@@ -18596,7 +21979,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر تعريف بالصينية مع نوع الكلمة',
       'اختر المشتق الصحيح من الجذر نفسه — عليك التمييز بين السوابق واللواحق',
       'اجتز بـ ٦ إجابات صحيحة على الأقل من ٨؛ ٣ إجابات خاطئة وتعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Подаються тлумачення китайською та частина мови',
+      'Виберіть правильний похідний варіант від того самого кореня (доведеться розрізняти префікси й суфікси)',
+      'Щоб пройти, дайте щонайменше 6 правильних відповідей із 8; 3 помилки — і поразка'
+    ],
+    sv: [
+      'En förklaring på kinesiska och ordklassen anges',
+      'Välj rätt avledning av samma rot – du måste skilja på prefix och suffix',
+      'Minst 6 rätt av 8 krävs för att klara det; 3 felsvar och du förlorar'
+    ]
+  },
   'vowel_reconstruct': {
     zh: [
       '单词里的元音在 AEIOU 里被整体挪了若干格',
@@ -18658,7 +22052,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'أُزيلت كل حركة بمقدار ثابت حول AEIOU',
       'اضغط الحركة لتدويرها خطوة خطوة إلى موضعها الصحيح',
       'الجولات حسب الصعوبة (٤ سهل، ٦ عادي، ٨ صعب)؛ أعِد ٣ أو ٥ أو ٧ منها لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Усі голосні в слові зсунуто на кілька позицій у циклі AEIOU',
+      'Натискайте на голосну, повертаючи її крок за кроком на правильне місце',
+      'Кількість завдань залежить від складності (4 легко / 6 звичайно / 8 складно); для проходження треба відновити 3 / 5 / 7 слів'
+    ],
+    sv: [
+      'Alla vokaler i ordet har förskjutits ett antal steg runt AEIOU',
+      'Tryck på en vokal för att vrida tillbaka den steg för steg till rätt plats',
+      'Antalet frågor beror på svårighetsgraden (4 lätt / 6 normal / 8 svår); du klarar det när du återställt 3 / 5 / 7 ord'
+    ]
+  },
   'word_association_recall': {
     zh: [
       '先记住 6 组「词 — 关联词」',
@@ -18720,7 +22125,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'احفظ أولًا ٦ أزواج «كلمة — قرينها»',
       'ثم أعِد ربط كل كلمة بقرينها من الذاكرة',
       'استرجع ٤ على الأقل من ٦ بشكل صحيح لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Спершу запам’ятайте 6 пар «слово — асоційоване слово»',
+      'Потім відновіть із пам’яті кожне слово разом із його асоціацією',
+      'Щоб пройти, правильно пригадайте щонайменше 4 з 6'
+    ],
+    sv: [
+      'Memorera först 6 par av typen ”ord – associerat ord”',
+      'Para sedan ihop varje ord med sitt associerade ord ur minnet',
+      'Få minst 4 av 6 rätt ur minnet för att klara det'
+    ]
+  },
   'word_grid_connection': {
     zh: [
       '4×4 的词格里散布着若干词',
@@ -18782,7 +22198,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تتناثر كلمات في شبكة ٤×٤',
       'اضغط كلمتين متقاربتين في المعنى لتصلهما زوجًا',
       'صِل الأزواج الـ ٨ كلها لتجتاز؛ ٥ وصلات خاطئة وتعني الفشل'
-    ]},
+    ],
+    uk: [
+      'У сітці 4×4 розкидано кілька слів',
+      'Натисніть на два слова з близьким значенням, щоб з’єднати їх у пару',
+      'Щоб пройти, з’єднайте всі 8 пар; 5 помилкових з’єднань — і поразка'
+    ],
+    sv: [
+      'Ett antal ord ligger utspridda i ett 4×4-rutnät',
+      'Tryck på två ord med liknande betydelse för att koppla ihop dem till ett par',
+      'Koppla ihop alla 8 par för att klara det; 5 felkopplingar och du förlorar'
+    ]
+  },
   'word_ladder': {
     zh: [
       '从起点词走到目标词',
@@ -18845,7 +22272,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'انتقل من كلمة البداية إلى الكلمة الهدف',
       'كل خطوة تغيّر حرفًا واحدًا فقط، والنتيجة يجب أن تكون كلمة حقيقية',
       'ابلغ الهدف في حدود عدد الحركات لتجتاز؛ ونفاد الحركات دون الوصول يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Пройдіть від початкового слова до цільового',
+      'За один хід можна змінити лише одну літеру, і щоразу має виходити справжнє слово зі словника',
+      'Щоб пройти, дійдіть до цільового слова в межах ліміту ходів; якщо ходи закінчилися, а ви не дійшли — поразка'
+    ],
+    sv: [
+      'Ta dig från startordet till målordet',
+      'Varje steg får ändra exakt en bokstav, och resultatet måste vara ett riktigt ord i ordlistan',
+      'Nå målordet inom dragbegränsningen för att klara det; tar dragen slut innan du är framme förlorar du'
+    ]
+  },
   'word_ladder_step': {
     zh: [
       '每题给出四个候选词',
@@ -18908,7 +22346,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر أربع كلمات مرشحة',
       'اختر التي تختلف في حرف واحد فقط وهي كلمة حقيقية بذاتها',
       'عدد الأسئلة يتغير مع الصعوبة (١٠ في العادي)؛ اجتز دون أن تنفد حياتك؛ ونفادها يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'У кожному завданні подано чотири слова-кандидати',
+      'Виберіть те, що відрізняється лише однією літерою і саме є справжнім словом',
+      'Кількість завдань залежить від складності (10 на звичайному рівні); щоб пройти, не втратьте всі життя — коли життя закінчаться, це поразка'
+    ],
+    sv: [
+      'Varje fråga ger fyra kandidatord',
+      'Välj det som skiljer sig med bara en bokstav och självt är ett riktigt ord',
+      'Antalet frågor beror på svårighetsgraden (10 på Normal); du klarar det så länge du har liv kvar – tar liven slut förlorar du'
+    ]
+  },
   'word_mastermind': {
     zh: [
       '一个 5 字母的单词藏着，你要猜出来',
@@ -18971,7 +22420,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تختبئ كلمة من ٥ حروف وعليك تخمينها',
       'بعد كل تخمين تُعطى لكل خلية إشارة: موضع صحيح / حرف موجود في موضع خاطئ / غائب',
       'عدد المحاولات يتغير مع الصعوبة (٧ في العادي)؛ خمّنها لتجتاز، ونفاد المحاولات دون إصابة يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Заховано слово з 5 літер — спробуйте його відгадати',
+      'Після кожної спроби кожна клітинка отримує підказку: літера на своєму місці / літера є, але не там / літери немає',
+      'Кількість спроб залежить від складності (7 на звичайному рівні); щоб пройти, відгадайте слово — якщо спроби закінчилися, а слово не вгадано, це поразка'
+    ],
+    sv: [
+      'Ett ord på 5 bokstäver är dolt och du ska gissa vilket det är',
+      'Efter varje gissning får varje ruta återkoppling: rätt plats / bokstaven finns men på fel plats / saknas',
+      'Antalet försök beror på svårighetsgraden (7 på Normal); gissa rätt för att klara det, men tar försöken slut förlorar du'
+    ]
+  },
   'word_scramble': {
     zh: [
       '字母被打乱了，中文释义给出线索',
@@ -19034,7 +22494,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الحروف مبعثرة وتعريف صيني يعطي الدليل',
       'اضغط الحروف بالترتيب الصحيح لتهجئة الكلمة',
       'ابنِ ٨ كلمات صحيحة خلال ١٥٠ ثانية لتجتاز؛ ونفاد الوقت يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Літери перемішано, а підказку дає тлумачення китайською',
+      'Натискайте на літери в правильному порядку, щоб скласти слово',
+      'Щоб пройти, складіть правильно 8 слів за 150 секунд; якщо час вийшов — поразка'
+    ],
+    sv: [
+      'Bokstäverna är blandade och en förklaring på kinesiska ger ledtråden',
+      'Tryck på bokstäverna i rätt ordning och stava ordet',
+      'Klara det genom att stava 8 ord rätt inom 150 sekunder; tar tiden slut förlorar du'
+    ]
+  },
   'word_search': {
     zh: [
       '8×8 的字母阵里藏着 4 个单词',
@@ -19097,7 +22568,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تختبئ ٤ كلمات في شبكة حروف ٨×٨',
       'اضغط أول خلية وآخر خلية في كل كلمة لتضع عليها دائرة',
       'اعثر على الـ ٤ كلها خلال ٩٠ ثانية لتجتاز؛ ونفاد الوقت يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'У сітці літер 8×8 заховано 4 слова',
+      'Натисніть на першу й останню клітинку кожного слова, щоб обвести його',
+      'Щоб пройти, знайдіть усі 4 слова за 90 секунд; якщо час вийшов — поразка'
+    ],
+    sv: [
+      '4 ord gömmer sig i ett 8×8-bokstavsrutnät',
+      'Tryck på första och sista rutan i varje ord för att ringa in det',
+      'Hitta alla 4 inom 90 sekunder för att klara det; tar tiden slut förlorar du'
+    ]
+  },
   'word_snake_trail': {
     zh: [
       '用方向键操纵小蛇在格子里移动',
@@ -19160,7 +22642,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'قُد الثعبان في الشبكة بمفاتيح الأسهم',
       'التقط الحروف بالترتيب لتهجئة الكلمة الهدف',
       'هجِّئ ٣ كلمات لتجتاز؛ ونفاد الحيوات — حرف خاطئ أو جدار أو ذيلك — يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Керуйте змійкою стрілками, пересуваючи її клітинками',
+      'Збирайте літери по порядку, щоб скласти цільове слово',
+      'Щоб пройти, складіть 3 слова; коли життя закінчаться (невірна літера, стіна чи власний хвіст) — поразка'
+    ],
+    sv: [
+      'Styr en liten orm mellan rutorna med piltangenterna',
+      'Ät bokstäverna i rätt ordning och stava målordet',
+      'Stava 3 ord för att klara det; tar liven slut – fel bokstav, vägg eller din egen svans – förlorar du'
+    ]
+  },
   'word_surge': {
     zh: [
       '60 秒内按中文释义抢答英文单词',
@@ -19223,7 +22716,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'أجب بالكلمات الإنجليزية من تعريفاتها الصينية خلال ٦٠ ثانية',
       'كلما أسرعت وطال تتابعك زادت نقاطك',
       'أجب إجابة صحيحة عن ١٢ لتجتاز؛ ونفاد الوقت يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Упродовж 60 секунд добирайте англійські слова до тлумачень китайською',
+      'Що швидше відповідаєте і що довша серія поспіль, то більше очок',
+      'Щоб пройти, дайте 12 правильних відповідей; коли час вичерпано — поразка'
+    ],
+    sv: [
+      'Svara på engelska ord utifrån förklaringar på kinesiska i 60 sekunder',
+      'Ju snabbare svar och desto längre svit, desto högre poäng',
+      'Få 12 rätt för att klara det; tar tiden slut förlorar du'
+    ]
+  },
   'word_wheel': {
     zh: [
       '从 6 个字母里拼出英文单词',
@@ -19286,7 +22790,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ابنِ كلمات إنجليزية من ٦ حروف',
       'لا يُستخدم كل حرف إلا مرة واحدة في الجولة',
       'اعثر على الكلمات الـ ٥ كلها لتجتاز؛ ٣ محاولات خاطئة وتعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Складіть англійські слова з 6 літер',
+      'Кожну літеру в раунді можна використати лише один раз',
+      'Щоб пройти, знайдіть усі 5 слів; 3 неправильні спроби — і поразка'
+    ],
+    sv: [
+      'Bygg engelska ord av 6 bokstäver',
+      'Varje bokstav får bara användas en gång per runda',
+      'Hitta alla 5 ord för att klara det; 3 felaktiga försök och du förlorar'
+    ]
+  },
   'ab_reversal_oddball': {
     zh: [
       '圆和菱形会交替出现，偶尔会连续两次相同 —— 那就是「反转」',
@@ -19349,7 +22864,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تتناوب الدوائر والمعيّنات، وأحيانًا يتكرر النوع نفسه مرتين متتاليتين — وذلك هو «الانعكاس»',
       'اضغط «اعكس!» فور رؤية الانعكاس؛ وفي التناوب الطبيعي لا تضغط — فالضغط حينها يُحسب إنذارًا كاذبًا',
       'اجتز بـ ٤ إصابات على الأقل خلال ٢٤ إطارًا وإنذارات كاذبة لا تتجاوز ٢'
-    ]},
+    ],
+    uk: [
+      'Кола й ромби чергуються, але іноді один і той самий символ випадає двічі поспіль — це «реверс»',
+      'Побачивши реверс, одразу натискайте «Реверс!»; під час звичайного чергування не натискайте (натискання тоді вважається хибною тривогою)',
+      'Щоб пройти, за 24 кадри потрапте щонайменше 4 рази, при цьому хибних тривог має бути не більше 2'
+    ],
+    sv: [
+      'Cirklar och romber växlar, men ibland dyker samma symbol upp två gånger i rad – det är en ”vändning”',
+      'Tryck på ”Vändning!” så fort du ser en; tryck inte vid vanlig växling (det räknas som falsklarm)',
+      'Klara det med minst 4 träffar under 24 bildrutor och högst 2 falsklarm'
+    ]
+  },
   'angle_finder': {
     zh: [
       '题目给一个多边形，其中几个角的度数已知',
@@ -19412,7 +22938,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر مضلع معطى قياسات بعض زواياه',
       'استخدم قانون مجموع الزوايا الداخلية (n−٢)×١٨٠° واطرح الزوايا المعلومة لإيجاد الزاوية الأخيرة',
       'عدد الأسئلة يتغير مع الصعوبة (٨ في العادي)؛ اجتز بنحو ثلاثة أرباع الإجابات صحيحة'
-    ]},
+    ],
+    uk: [
+      'У завданні подано многокутник, для кількох кутів якого відомі градусні міри',
+      'Скористайтеся формулою суми внутрішніх кутів (n−2)×180° і відніміть від неї відомі кути, щоб знайти останній',
+      'Кількість завдань залежить від складності (8 на звичайному рівні); щоб пройти, дайте правильні відповіді приблизно на три чверті'
+    ],
+    sv: [
+      'En månghörning visas där några av vinklarnas grader är kända',
+      'Använd formeln för vinkelsumman (n−2)×180° och dra av de kända vinklarna för att få den sista',
+      'Antalet frågor beror på svårighetsgraden (8 på Normal); ungefär tre fjärdedelar rätt räcker för att klara det'
+    ]
+  },
   'area_perimeter_match': {
     zh: [
       '屏幕上有两个矩形，长宽按真实比例画出，可以直接目测',
@@ -19475,7 +23012,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر مستطيلان مرسومان بمقياس حقيقي، فيمكنك الحكم بالعين',
       'يسأل التوجيه عشوائيًا عن مقارنة المساحة (الطول × العرض) أو المحيط (٢×(الطول + العرض))',
       'اجتز بـ ٧ إجابات صحيحة على الأقل من ١٠'
-    ]},
+    ],
+    uk: [
+      'На екрані два прямокутники, намальовані в точному масштабі, тож їх можна порівнювати на око',
+      'Завдання випадково просить порівняти або площі (довжина × ширина), або периметри (2×(довжина + ширина))',
+      'Щоб пройти, дайте щонайменше 7 правильних відповідей із 10'
+    ],
+    sv: [
+      'Två rektanglar ritas i skalenlig proportion på skärmen, så du kan bedöma dem med ögat',
+      'Uppgiften ber dig slumpmässigt att jämföra antingen arean (längd × bredd) eller omkretsen (2×(längd + bredd))',
+      'Minst 7 rätt av 10 krävs för att klara det'
+    ]
+  },
   'block_count_3d': {
     zh: [
       '3×3 的底座上叠着高度不等的方块塔',
@@ -19538,7 +23086,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'أبراج من المكعبات بأطوال مختلفة تقف على قاعدة ٣×٣',
       'عُدّ مجموع المكعبات كلها — اجمع ارتفاع كل برج',
       'عدد الأسئلة يتغير مع الصعوبة (٨ في العادي)؛ اجتز بنحو ثلاثة أرباع الإجابات صحيحة'
-    ]},
+    ],
+    uk: [
+      'На основі 3×3 стоять вежі з кубиків різної висоти',
+      'Порахуйте, скільки всього кубиків — сума висот усіх веж і дасть загальну кількість',
+      'Кількість завдань залежить від складності (8 на звичайному рівні); щоб пройти, дайте правильні відповіді приблизно на три чверті'
+    ],
+    sv: [
+      'På en 3×3-bas står torn av kuber med olika höjd',
+      'Räkna ut hur många kuber det finns totalt – summera höjden på varje torn',
+      'Antalet frågor beror på svårighetsgraden (8 på Normal); ungefär tre fjärdedelar rätt räcker för att klara det'
+    ]
+  },
   'box_completion': {
     zh: [
       '盘上零散分布着一些格子，其中恰好 12 格能拼成一个矩形的边框',
@@ -19601,7 +23160,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تتناثر خلايا على اللوحة، ومنها ١٢ خلية بالضبط ترسم محيط مستطيل',
       'أضئ الخلايا لإكمال ذلك المحيط',
       'اجتز بإضاءة ١٢ خلية بالضبط كلها على محيط مستطيل واحد؛ وتجاوز ١٢ يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'На полі розкидано клітинки, і рівно 12 із них утворюють рамку одного прямокутника',
+      'Підсвічуйте клітинки, щоб скласти рамку повністю',
+      'Щоб пройти, підсвітіть рівно 12 клітинок, і всі вони мають лежати на рамці одного прямокутника; якщо клітинок більше ніж 12 — поразка'
+    ],
+    sv: [
+      'En del rutor ligger utspridda på brädet, och exakt 12 av dem bildar kanten runt en rektangel',
+      'Tänd rutor för att fylla ut rektangelns kant',
+      'Klara det genom att tända exakt 12 rutor som alla ligger på samma rektangels kant; går du över 12 rutor förlorar du'
+    ]
+  },
   'circuit_connect': {
     zh: [
       '元件盘随难度为 3×3 / 4×4 / 5×5，点一下就把该元件顺时针转 90°',
@@ -19664,7 +23234,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'لوحة المكونات ٣×٣ / ٤×٤ / ٥×٥ حسب الصعوبة — كل ضغطة تدير المكوّن ٩٠° في اتجاه عقارب الساعة',
       'يدخل التيار من الحافة اليسرى لخلية أعلى اليسار، وهدفك أن تنقله إلى خلية أسفل اليمين',
       'اجتز عندما يبلغ التيار خلية أسفل اليمين ويخرج نحو اليمين؛ ونفاد الحركات دون التوصيل يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Поле елементів залежно від складності має розмір 3×3 / 4×4 / 5×5; одне натискання повертає елемент на 90° за годинниковою стрілкою',
+      'Живлення входить із лівого краю верхньої лівої клітинки; мета — довести струм до нижньої правої клітинки',
+      'Щоб пройти, струм має дійти до нижньої правої клітинки й вийти з неї праворуч; якщо ходи закінчилися, а коло не замкнено — поразка'
+    ],
+    sv: [
+      'Komponentbrädet är 3×3 / 4×4 / 5×5 beroende på svårighetsgrad; varje tryck vrider komponenten 90° medurs',
+      'Strömmen matas in från vänsterkanten på rutan uppe till vänster; målet är att leda den till rutan nere till höger',
+      'Du klarar det när strömmen når rutan nere till höger och lämnar den åt höger; tar dragen slut innan kretsen är sluten förlorar du'
+    ]
+  },
   'classic_maze': {
     zh: [
       '9×9 的迷宫，只有唯一一条通路',
@@ -19727,7 +23308,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'متاهة ٩×٩ لها مسار واحد فقط',
       'اسحب الشاشة أو استخدم مفاتيح الأسهم لتحريك الكرة؛ والجدار يوقفك في مكانك',
       'ابلغ مخرج أسفل اليمين لتجتاز؛ وتجاوز حد الحركات يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Лабіринт 9×9, у якому є лише один прохід',
+      'Проводьте пальцем по екрану або керуйте м’ячем стрілками; об стіну — залишаєтеся на місці',
+      'Щоб пройти, дійдіть до виходу в правому нижньому куті; якщо перевищите ліміт ходів — поразка'
+    ],
+    sv: [
+      'En labyrint på 9×9 med endast en väg genom',
+      'Svep över skärmen eller använd piltangenterna för att flytta bollen; går du in i en vägg står du kvar',
+      'Nå utgången nere till höger för att klara det; överskrider du dragbegränsningen förlorar du'
+    ]
+  },
   'color_maze_nav': {
     zh: [
       '6×6 的彩砖盘，起点随机',
@@ -19790,7 +23382,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'لوحة بلاط ملوّن ٦×٦ ونقطة بداية عشوائية',
       'لا يجوز الدخول إلا إلى بلاطة مجاورة «بلون البلاطة التي تقف عليها»، واللون المرجعي يتغير مع كل خطوة إلى البلاطة الجديدة',
       'اجتز بالوصول إلى 🏁؛ وتجاوز حد الحركات يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Плиткове поле 6×6 із кольорових плиток, старт випадковий',
+      'Можна заходити лише на сусідню плитку (вгорі, внизу, ліворуч або праворуч) того самого кольору, що й та, на якій стоїте, — і з кожним кроком кольором-еталоном стає щойно наступила плитка',
+      'Щоб пройти, дійдіть до фінішу 🏁; якщо перевищите ліміт ходів — поразка'
+    ],
+    sv: [
+      'Ett bräde på 6×6 med färgade rutor, och du börjar på en slumpmässig plats',
+      'Du får bara gå in på en intilliggande ruta (upp, ner, vänster eller höger) i samma färg som den du står på – och för varje steg blir den nya rutan din färgreferens',
+      'Nå målet 🏁 för att klara det; överskrider du dragbegränsningen förlorar du'
+    ]
+  },
   'compass_maze': {
     zh: [
       '7×7 的迷宫，保证有路可走',
@@ -19853,7 +23456,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'متاهة ٧×٧ مضمون وجود طريق فيها',
       'يمتد في الأسفل شريط أوامر كالبوصلة: اضغط «خطوة» لتتحرك في الاتجاه المعروض الآن، والاصطدام بجدار يأكل الخطوة أيضًا',
       'اضغط ⇄ لعكس الشريط كله (لتصحيح المسار — بلا خسارة خطوات)؛ ابلغ مخرج أسفل اليمين لتجتاز، ونفاد الخطوات يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Лабіринт 7×7, у якому гарантовано є прохід',
+      'Унизу розташована стрічка-компас із командами: натискайте «Крок», щоб рухатися в напрямку поточної команди; якщо вдаритеся в стіну, крок усе одно спишеться',
+      'Натискання ⇄ перевертає всю стрічку команд (для пошуку помилки, ходи за це не знімаються); щоб пройти, дійдіть до виходу в правому нижньому куті — якщо кроки закінчаться, поразка'
+    ],
+    sv: [
+      'En labyrint på 7×7 som garanterat går att lösa',
+      'Längst ner löper ett kompassband med instruktioner: tryck på ”Ta ett steg” för att gå i den riktning som visas, och en vägg kostar dig ändå steget',
+      'Med ⇄ vänder du hela instruktionsbandet (för att felsöka, utan att det kostar steg); nå utgången nere till höger för att klara det, men tar stegen slut förlorar du'
+    ]
+  },
   'cube_net_fold': {
     zh: [
       '一个立方体的展开图，六个面两两成对',
@@ -19916,7 +23530,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'مكعب مفتوح على مستوٍ، ووجوهه الستة مقترنة أزواجًا',
       'اضغط الخلية للتبديل بين A / B / C، وضع الحرف الصحيح في الخلية الصحيحة',
       'رتّب كل شيء صحيحًا لتمرّ الجولة؛ وعدد الجولات حسب الصعوبة (٤ / ٦ / ٨)، واجتز نحو ٧٠ في المئة منها لتنجح'
-    ]},
+    ],
+    uk: [
+      'Розгортка куба, де шість граней утворюють пари',
+      'Натискайте на клітинку, щоб перемикати A / B / C, і розставте парні літери в правильні клітинки',
+      'Щоб пройти раунд, розставте все правильно; кількість раундів залежить від складності (4 / 6 / 8), а для загального проходження треба здолати близько семи десятих із них'
+    ],
+    sv: [
+      'En utvikning av en kub där de sex sidorna bildar par',
+      'Tryck på en ruta för att växla mellan A / B / C och placera de matchande bokstäverna i rätt rutor',
+      'Du klarar en runda när allt är rätt placerat; antalet rundor beror på svårighetsgraden (4 / 6 / 8), och du klarar spelet när du klarat ungefär sju av tio'
+    ]
+  },
   'gear_rotation': {
     zh: [
       'A 是主动轮，转向已经给出；B 是你要判断的那个轮',
@@ -19979,7 +23604,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الترس A هو المحرّك واتجاه دورانه معطى؛ والترس B هو الذي تحكم عليه',
       'انظر هل الترسان A و B «متشابكان» مباشرة أم متصلان بحزام',
       'القاعدة: التشابك يعكس الاتجاه، والحزام يحفظه؛ أكمل أسئلة هذا المستوى (٨ في العادي) لتجتاز، و٣ إجابات خاطئة تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'A — ведуче колесо, напрямок його обертання вже відомий; B — колесо, напрямок якого треба визначити',
+      'Подивіться, як з’єднані A і B: «зачеплення» (шестерні зчеплені безпосередньо) чи «пасове з’єднання»',
+      'Правило: у зачепленні — протилежні напрямки, на пасі — однакові; щоб пройти, дайте відповідь на всі завдання рівня (8 на звичайному), а 3 помилки означають поразку'
+    ],
+    sv: [
+      'A är drivhjulet och dess rotationsriktning är given; B är hjulet du ska avgöra',
+      'Titta på om A och B är i ”ingrepp” (kugghjulen griper direkt i varandra) eller förbundna med ”rem”',
+      'Regeln: ingrepp ger motsatt håll, rem ger samma håll; svara på alla frågor i omgången (8 på Normal) för att klara det, och 3 felsvar innebär förlust'
+    ]
+  },
   'grid_displacement': {
     zh: [
       '屏幕给出一个起点和一串位移指令（上/下/左/右各几步）',
@@ -20042,7 +23678,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر خلية بداية وسلسلة إزاحات — كذا خطوة أعلى أو أسفل أو يمينًا أو يسارًا',
       'نفّذ هذه الخطوات ذهنيًا لتحدد الخلية الأخيرة',
       'اضغط تلك الخلية؛ وعدد الأسئلة يتغير مع الصعوبة (٦ في العادي)، واجتز بنحو سبع إجابات صحيحة من عشر'
-    ]},
+    ],
+    uk: [
+      'На екрані — початкова клітинка та послідовність зміщень (скільки кроків угору, вниз, ліворуч, праворуч)',
+      'Подумки виконайте цю послідовність і визначте, у якій клітинці опинитеся',
+      'Натисніть на цю клітинку; кількість завдань залежить від складності (6 на звичайному рівні), а для проходження треба дати правильні відповіді приблизно на сім десятих'
+    ],
+    sv: [
+      'En startruta och en följd av förflyttningar visas (så många steg upp, ner, vänster eller höger)',
+      'Räkna igenom instruktionerna i huvudet och kom fram till vilken ruta du till slut hamnar i',
+      'Tryck på rutan; antalet frågor beror på svårighetsgraden (6 på Normal), och ungefär sju av tio rätt krävs för att klara det'
+    ]
+  },
   'hue_sort': {
     zh: [
       '16 个色块被打乱排在一格里',
@@ -20105,7 +23752,18 @@ export const HOW_TO: Record<string, HowTo> = {
       '١٦ بلاطة لون موزّعة بعشوائية في الشبكة',
       'اضغط خليتين لتبديل محتواهما',
       'رتّبها في قوس قزح تصاعدي صارم بحسب درجة اللون في حدود الحركات (٢٧ سهل، ١٨ عادي، ١٥ صعب) لتجتاز'
-    ]},
+    ],
+    uk: [
+      '16 кольорових плиток перемішано в одній сітці',
+      'Натисніть на дві клітинки, щоб поміняти їх місцями',
+      'Щоб пройти, впорядкуйте плитки за відтінком у строго зростаючу веселку в межах ліміту ходів (27 легко / 18 звичайно / 15 складно)'
+    ],
+    sv: [
+      '16 färgrutor ligger blandade i ett rutnät',
+      'Tryck på två rutor för att byta plats på dem',
+      'Klara det genom att ordna rutorna efter nyans till en strikt stigande regnbåge inom dragbegränsningen (27 lätt / 18 normal / 15 svår)'
+    ]
+  },
   'interlock_puzzle': {
     zh: [
       '几块卡榫互相咬住，压在一起',
@@ -20168,7 +23826,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'عدة قطع متشابكة تتعشّق معًا',
       'لا يجوز إلا سحب القطعة التي لا يضغط عليها غيرها',
       'اسحب كل القطع في حدود ميزانية الحركات لتجتاز (١٢ سهل، ٨ عادي، ٦ صعب)'
-    ]},
+    ],
+    uk: [
+      'Кілька деталей із шипами зчеплені між собою й притиснуті одна до одної',
+      'Витягнути можна лише ту деталь, яку ніщо не притискає',
+      'Щоб пройти, витягніть усі деталі в межах бюджету ходів (12 легко / 8 звичайно / 6 складно)'
+    ],
+    sv: [
+      'Flera delar med tappar griper in i varandra och ligger pressade mot varandra',
+      'Du får bara dra ut den del som inget annat trycker på',
+      'Dra ut alla delar inom dragbudgeten för att klara det (12 lätt / 8 normal / 6 svår)'
+    ]
+  },
   'laser_link': {
     zh: [
       '棋盘上摆着镜子和两束激光',
@@ -20231,7 +23900,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'مرايا وحزمان ليزريان على اللوحة',
       'اضغط المرآة لتدويرها وتوجيه كل حزمة إلى مستقبلها (／ يحوّل اليمين → أعلى والأعلى → يمين؛ ＼ يحوّل اليمين → أسفل والأسفل → يمين)',
       'أضئ كل المستقبلات خلال ١٤ حركة لتجتاز'
-    ]},
+    ],
+    uk: [
+      'На дошці розташовані дзеркала та два лазерні промені',
+      'Натискайте на дзеркало, щоб обертати його й спрямувати кожен лазер у відповідний приймач (／ повертає праворуч → вгору, вгору → праворуч; ＼ повертає праворуч → вниз, вниз → праворуч)',
+      'Щоб пройти, засвітіть усі приймачі за 14 ходів'
+    ],
+    sv: [
+      'Speglar och två laserstrålar finns på brädet',
+      'Tryck på en spegel för att vrida den och styra varje stråle in i dess mottagare (／ vänder höger → upp, upp → höger; ＼ vänder höger → ner, ner → höger)',
+      'Tänd alla mottagare inom 14 drag för att klara det'
+    ]
+  },
   'laser_reflect': {
     zh: [
       '这一版光路更长更绕，需要用六块镜子导两束光',
@@ -20294,7 +23974,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'هذه النسخة أطول وأكثر التواءً — ست مرايا توجّه حزمتين',
       'اضغط المرايا لتدويرها وثني الحزمتين إلى مستقبليهما',
       'أضئ كل المستقبلات خلال ١٨ حركة لتجتاز'
-    ]},
+    ],
+    uk: [
+      'У цій версії шлях променів довший і заплутаніший: потрібно шість дзеркал, щоб спрямувати два промені',
+      'Натискайте на дзеркала, щоб обертати їх, і заведіть обидва лазерні промені в приймачі',
+      'Щоб пройти, засвітіть усі приймачі за 18 ходів'
+    ],
+    sv: [
+      'I den här versionen är ljusbanorna längre och krångligare – sex speglar krävs för att styra två strålar',
+      'Tryck på speglarna för att vrida dem och böja in båda laserstrålarna i mottagarna',
+      'Tänd alla mottagare inom 18 drag för att klara det'
+    ]
+  },
   'mental_mapping': {
     zh: [
       '屏幕先亮出几个地点（emoji）在九宫格上的位置，记住后它们会隐去',
@@ -20357,7 +24048,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تضيء عدة معالم (emoji) على شبكة ٣ في ٣ — احفظ مواقعها ثم تختفي',
       'ثم يُسأل: في أي اتجاه تسير من A إلى B؟',
       'اضغط ذلك الاتجاه من الذاكرة'
-    ]},
+    ],
+    uk: [
+      'Спершу на екрані на сітці 3×3 підсвічуються кілька об’єктів (emoji); запам’ятайте їхні позиції, після чого вони зникають',
+      'Потім завдання запитує: «У якому напрямку йти від A до B?»',
+      'Натисніть на цей напрямок із пам’яті'
+    ],
+    sv: [
+      'Först lyser några platser (emoji) upp på ett 3×3-rutnät – memorera var de står, sedan försvinner de',
+      'Sedan frågar uppgiften vilken riktning du ska gå från A till B',
+      'Tryck på den riktningen ur minnet'
+    ]
+  },
   'mental_rotation': {
     zh: [
       '左边是一组图形，右边是另一组',
@@ -20420,7 +24122,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شكل على اليسار وآخر على اليمين',
       'حدّد هل الشكل الأيمن «دوران صافٍ» للشكل الأيسر أم أنه انعكس سرًّا',
       'المستوى العادي: اجتز بـ ٨ إجابات صحيحة على الأقل من ١٠؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Ліворуч — одна група фігур, праворуч — інша',
+      'Визначте, чи права група — це «чистий поворот» лівої, чи її непомітно віддзеркалено',
+      'Звичайний рівень: щоб пройти, дайте щонайменше 8 правильних відповідей із 10; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Till vänster finns en grupp figurer, till höger en annan',
+      'Avgör om den högra gruppen är en ”ren rotation” av den vänstra eller har speglats i smyg',
+      'Normal: minst 8 rätt av 10 krävs för att klara det; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'mirror_image': {
     zh: [
       '左边一个图形，右边一个图形',
@@ -20483,7 +24196,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شكل على اليسار وشكل على اليمين',
       'حدّد هل الأيمن صورة مرآة حقيقية للأيسر منعكسًا حول المحور',
       'المستوى العادي: اجتز بـ ٨ إجابات صحيحة على الأقل من ١٠؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Ліворуч одна фігура, праворуч інша',
+      'Визначте, чи права фігура — справжнє дзеркальне відображення лівої, перевернуте відносно осі',
+      'Звичайний рівень: щоб пройти, дайте щонайменше 8 правильних відповідей із 10; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En figur till vänster, en figur till höger',
+      'Avgör om den högra är en äkta spegelbild av den vänstra, vänd kring axeln',
+      'Normal: minst 8 rätt av 10 krävs för att klara det; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'mirror_maze': {
     zh: [
       '屏幕是镜中的世界 —— 世界左右颠倒',
@@ -20546,7 +24270,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الشاشة عالم في المرآة — اليمين واليسار مقلوبان',
       'فضغط «يسار» يسير بك يمينًا فعلًا، و«يمين» يسارًا',
       'اجتز بالوصول إلى 🏁؛ ونفاد الخطوات يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Екран — це дзеркальний світ: ліве й праве помінялися місцями',
+      'Тож натискаючи «Ліворуч», насправді йдете праворуч, а «Праворуч» — ліворуч',
+      'Щоб пройти, дійдіть до 🏁; коли кроки вичерпаються — поразка'
+    ],
+    sv: [
+      'Skärmen visar en spegelvänd värld – vänster och höger är ombytta',
+      'Så att trycka ”vänster” går i själva verket åt höger, och ”höger” åt vänster',
+      'Nå 🏁 för att klara det; tar stegen slut förlorar du'
+    ]
+  },
   'mirror_tracing': {
     zh: [
       '你在一面镜子上描线 —— 点左边，画出来的却在右边',
@@ -20609,7 +24344,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'أنت ترسم على مرآة — تضغط يسارًا فيظهر الخط يمينًا',
       'تتبّع الشكل الهدف خطوة خطوة',
       'عدد الجولات حسب الصعوبة (٢ / ٣ / ٤)؛ أكمل كل الجولات لتجتاز؛ ونفاد الخطوط يعني الفشل (يمكنك «المسح» للتراجع)'
-    ]},
+    ],
+    uk: [
+      'Ви обводите лінію на дзеркалі: натискаєте ліворуч, а лінія з’являється праворуч',
+      'Обводьте цільову фігуру потроху, крок за кроком',
+      'Кількість раундів залежить від складності (2 / 3 / 4); щоб пройти, намалюйте все до кінця — якщо штрихи закінчаться, поразка (можна «Стерти» й скасувати хід)'
+    ],
+    sv: [
+      'Du ritar på en spegel – trycker du till vänster hamnar linjen till höger',
+      'Följ målformen bit för bit',
+      'Antalet rundor beror på svårighetsgraden (2 / 3 / 4); måla klart allt för att klara det – tar strecken slut förlorar du (du kan ångra dig med ”Radera”)'
+    ]
+  },
   'navon_hierarchical': {
     zh: [
       '一张图里，大图形是一个字母，而构成它的小图形又是另一个字母',
@@ -20672,7 +24418,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'في صورة واحدة: الشكل الكبير حرف، والأشكال الصغيرة المكوّنة له حرف آخر',
       'كل سؤال يطلب الاثنين: ما الحرف الكبير، وما الحرف الصغير؟',
       'لا يُحسب السؤال إلا إذا صحّت الإجابتان؛ اجتز بإحراز ٨ من ١٢ (الوقت يتوقف على الصعوبة)'
-    ]},
+    ],
+    uk: [
+      'На одній картинці велика фігура — це одна літера, а маленькі фігури, з яких вона складається, — інша',
+      'У кожному завданні треба дати дві відповіді: яка велика літера? яка маленька?',
+      'Із 12 завдань завдання зараховується, лише якщо обидві відповіді правильні; щоб пройти, наберіть 8 завдань (обмеження часу залежить від складності)'
+    ],
+    sv: [
+      'I en bild är den stora formen en bokstav, medan småformerna som bygger upp den är en annan bokstav',
+      'Varje fråga kräver två svar: vilken är den stora bokstaven, och vilken är den lilla?',
+      'Av 12 frågor ger en fråga poäng bara om båda svaren är rätt; få 8 rätt för att klara det (tidsgränsen beror på svårighetsgraden)'
+    ]
+  },
   'odd_one_out': {
     zh: [
       '一格里密密麻麻排着一堆相同字符',
@@ -20735,7 +24492,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تمتلئ الشبكة بمحارف متطابقة',
       'ويختفي بينها محرف واحد مختلف',
       'المستوى العادي: اضغطه؛ اجتز بـ ٨ إجابات صحيحة على الأقل من ١٠؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'У сітці щільно розставлено багато однакових символів',
+      'Серед них затесався один «інший символ»',
+      'Звичайний рівень: знайдіть і натисніть його; щоб пройти, дайте щонайменше 8 правильних відповідей із 10; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Ett rutnät är fullproppat med identiska tecken',
+      'Bland dem gömmer sig ett enda tecken som skiljer sig',
+      'Normal: tryck på det; minst 8 rätt av 10 krävs för att klara det; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'paper_folding': {
     zh: [
       '纸被对折了两次，所以你看到的是左上角那四分之一',
@@ -20798,7 +24566,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'طُويت الورقة مرتين، فأنت ترى الربع الأعلى الأيسر فقط',
       'اثقب الورقة المطوية',
       'عند فردها يتناسخ كل ثقب أربع مرات بالمرآة — طابِق النمط الهدف تمامًا لتجتاز، أو تنفد حركاتك دون ذلك فتخسر'
-    ]},
+    ],
+    uk: [
+      'Папір складено навпіл двічі, тому ви бачите лише чверть у лівому верхньому куті',
+      'Пробивайте отвори в складеному папері',
+      'Після розгортання кожен отвір віддзеркалюється вчетверо; щоб пройти, точно збіжтеся з цільовим візерунком — якщо ходи закінчилися, а збігу немає, поразка'
+    ],
+    sv: [
+      'Papperet har vikts två gånger, så du ser bara den vänstra övre fjärdedelen',
+      'Gör hål i det vikta papperet',
+      'När papperet vecklas ut speglas varje hål till fyra – matcha målbilden exakt för att klara det, men tar dragen slut innan dess förlorar du'
+    ]
+  },
   'perspective_taking': {
     zh: [
       '房间里站着一位观察者，箭头表示他面朝的方向',
@@ -20861,7 +24640,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يقف مراقب في الغرفة، والسهم يبيّن اتجاه وجهته',
       'أجب من وجهة نظره، لا من وجهة نظرك',
       'اختر الشيء الذي يراه؛ اجتز بـ ٦ إجابات صحيحة على الأقل من ٨'
-    ]},
+    ],
+    uk: [
+      'У кімнаті стоїть спостерігач, а стрілка показує, куди він дивиться',
+      'Вибирайте з його погляду, а не зі свого',
+      'Виберіть предмет, що відповідає його полю зору; щоб пройти, дайте щонайменше 6 правильних відповідей із 8'
+    ],
+    sv: [
+      'En observatör står i rummet och en pil visar vilket håll observatören tittar åt',
+      'Svara utifrån observatörens perspektiv, inte ditt eget',
+      'Välj föremålet som finns i observatörens synfält; minst 6 rätt av 8 krävs för att klara det'
+    ]
+  },
   'pixel_mimic': {
     zh: [
       '左边是一张目标像素图',
@@ -20924,7 +24714,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'على اليسار صورة بكسلية مستهدفة',
       'اضغط الخلايا على اليمين لتُعيد رسمها — والضغط مرة أخرى يمحو',
       'طابِق الخلايا الـ ٦٤ كلها لتجتاز؛ أو تنفد حركاتك قبل ذلك فتخسر'
-    ]},
+    ],
+    uk: [
+      'Ліворуч — цільове зображення в пікселях',
+      'Натискайте на клітинки праворуч, щоб намалювати такий самий візерунок (повторне натискання стирає)',
+      'Щоб пройти, збіжтеся з усіма 64 клітинками; якщо ходи закінчилися, а малюнок не готовий — поразка'
+    ],
+    sv: [
+      'Till vänster visas en målbild i pixlar',
+      'Tryck på rutorna till höger för att återskapa mönstret (ett tryck till suddar)',
+      'Matcha alla 64 rutor för att klara det; tar dragen slut innan du är klar förlorar du'
+    ]
+  },
   'polyomino_tiling': {
     zh: [
       '挑一块骨牌，再点棋盘把它放下（点已经铺好的格子能拿起来）',
@@ -20987,7 +24788,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اختر قطعة ثم اضغط اللوحة لوضعها؛ والضغط على قطعة موضوعة يعيد التقاطها',
       'الخلايا الرمادية جدران ولا تُستعمل',
       'غطِّ كل خلية فارغة لتجتاز؛ أو تنفد حركاتك قبل ذلك فتخسر'
-    ]},
+    ],
+    uk: [
+      'Виберіть одну фігуру-поліміно й натисніть на дошці, щоб покласти її (натискання на вже викладену клітинку піднімає фігуру)',
+      'Сірі клітинки — це стіни, на них класти не можна',
+      'Щоб пройти, заповніть усі порожні клітинки; якщо ходи закінчилися, а поле не заповнене — поразка'
+    ],
+    sv: [
+      'Välj en polyomino och tryck på brädet för att placera den (trycker du på en ruta som redan är täckt lyfter du upp pjäsen)',
+      'Grå rutor är väggar och går inte att använda',
+      'Täck alla tomma rutor för att klara det; tar dragen slut innan dess förlorar du'
+    ]
+  },
   'shadow_pivot': {
     zh: [
       '给出一个原形，以及光源转过的角度',
@@ -21050,7 +24862,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يُعطى الشكل الأصلي وزاوية دوران مصدر الضوء',
       'اختر من بين ٤ ظلال ذاك الذي يظهر «هذا الدوران بالضبط»',
       'اجتز بـ ٤ إجابات صحيحة على الأقل من ٦'
-    ]},
+    ],
+    uk: [
+      'Подано початкову фігуру та кут, на який повернулося джерело світла',
+      'Із 4 силуетів виберіть той, що відповідає саме такому повороту',
+      'Щоб пройти, дайте щонайменше 4 правильні відповіді із 6'
+    ],
+    sv: [
+      'En ursprungsform visas, tillsammans med vinkeln som ljuskällan vridits',
+      'Välj den av 4 skuggor som visar exakt den vridningen',
+      'Minst 4 rätt av 6 krävs för att klara det'
+    ]
+  },
   'shape_shifter': {
     zh: [
       '依次给出 4 个方格图',
@@ -21113,7 +24936,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر ٤ أشكال شبكية بالتتابع',
       'استنتج التحول بينها — كل خطوة تدير ٩٠°؟ تنزاح يمينًا خلية؟ تطول خلية؟',
       'اختر الـ ٥؛ اجتز بـ ٤ إجابات صحيحة على الأقل من ٦'
-    ]},
+    ],
+    uk: [
+      'Послідовно подаються 4 фігури на сітці',
+      'Знайдіть закономірність перетворення між ними (кожен крок — поворот на 90°? зсув праворуч на одну клітинку? виростає на одну клітинку?)',
+      'Виберіть 5-ту; щоб пройти, дайте щонайменше 4 правильні відповіді із 6'
+    ],
+    sv: [
+      '4 rutfigurer visas i följd',
+      'Lista ut förändringsmönstret mellan dem (vrider sig 90° varje steg? flyttas en ruta åt höger? växer med en ruta?)',
+      'Välj den 5:e; minst 4 rätt av 6 krävs för att klara det'
+    ]
+  },
   'silhouette_match': {
     zh: [
       '积木的颜色和花纹都不算数',
@@ -21176,7 +25010,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'لا يُحتسب لون القطعة ولا نقشها',
       'الظل هو الكفاف وحده — اختر ذا الكفاف المطابق تمامًا (الدوران لا يُحسب)',
       'اجتز بـ ٤ إجابات صحيحة على الأقل من ٦'
-    ]},
+    ],
+    uk: [
+      'Колір і візерунок кубиків тут не мають значення',
+      'У силуеті важливий лише контур — виберіть той, чий обрис точно збігається (повернутий не підходить)',
+      'Щоб пройти, дайте щонайменше 4 правильні відповіді із 6'
+    ],
+    sv: [
+      'Färg och mönster på byggbitarna spelar ingen roll',
+      'I skuggan räknas bara konturen – välj den vars form stämmer exakt (en vriden variant gäller inte)',
+      'Minst 4 rätt av 6 krävs för att klara det'
+    ]
+  },
   'symmetry': {
     zh: [
       '屏幕上一个 4×4 的图案',
@@ -21239,7 +25084,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر نمط ٤×٤',
       'حدّد المحور الذي يتماثل حوله',
       'لكل سؤال إجابة صحيحة واحدة فقط؛ اجتز بـ ٦ إجابات صحيحة على الأقل من ٨'
-    ]},
+    ],
+    uk: [
+      'На екрані візерунок 4×4',
+      'Визначте, відносно якої осі він симетричний',
+      'У кожному завданні правильна відповідь лише одна; щоб пройти, дайте щонайменше 6 правильних відповідей із 8'
+    ],
+    sv: [
+      'Ett mönster på 4×4 visas på skärmen',
+      'Avgör kring vilken axel mönstret är symmetriskt',
+      'Varje fråga har bara ett rätt svar; minst 6 rätt av 8 krävs för att klara det'
+    ]
+  },
   'tangram': {
     zh: [
       '用 4 块砖把阴影严丝合缝地铺满',
@@ -21302,7 +25158,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'املأ الظل بـ ٤ قطع بلا أي فراغ',
       'اضغط قطعة موضوعة لتأخذها وتعيد وضعها',
       'غطِّه كاملًا لتجتاز؛ ونفاد محاولاتك الـ ١٢ قبل ذلك يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Заповніть силует 4 фігурами без жодного зазору',
+      'Натисніть на вже викладену фігуру, щоб забрати її й переставити',
+      'Щоб пройти, заповніть силует повністю; якщо 12 спроб вичерпано, а він ще не заповнений — поразка'
+    ],
+    sv: [
+      'Täck skuggan med 4 bitar så att det passar exakt utan glapp',
+      'Tryck på en placerad bit för att ta tillbaka den och lägga om den',
+      'Täck hela formen för att klara det; tar dina 12 försök slut innan dess förlorar du'
+    ]
+  },
   'topology': {
     zh: [
       '不看形状，只看「洞」',
@@ -21365,7 +25232,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تجاهل الشكل وعُدّ الثقوب',
       'شكلان بعدد الثقوب نفسه متكافئان طوبولوجيًا — يمكن مدّ أحدهما ليصير الآخر',
       'عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة (نحو ٧٠ في المئة)'
-    ]},
+    ],
+    uk: [
+      'Не зважайте на форму — рахуйте лише «дірки»',
+      'Якщо кількість дірок однакова, фігури топологічно еквівалентні (одну можна розтягти в іншу)',
+      'Кількість завдань і прохідний поріг залежать від складності (близько семи десятих) — стільки правильних відповідей треба для проходження'
+    ],
+    sv: [
+      'Bortse från formen och räkna bara ”hålen”',
+      'Två figurer med lika många hål är topologiskt ekvivalenta – den ena kan sträckas ut till den andra',
+      'Antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio) – så många rätt krävs för att klara det'
+    ]
+  },
   'tower_of_hanoi': {
     zh: [
       '把整摞盘子从最左边的柱子搬到最右边那根',
@@ -21428,7 +25306,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'انقل رزمة الأقراص كلها من الوتد الأيسر إلى الأيمن',
       'لا يجوز وضع قرص أكبر على أصغر، وتنقل قرصًا واحدًا في المرة',
       'أكمل النقل لتجتاز؛ وإن لم تكفِ ٤٠ خطوة فأنت تخسر'
-    ]},
+    ],
+    uk: [
+      'Перенесіть усю стопку дисків із найлівішого стрижня на найправіший',
+      'Більший диск не можна класти на менший, а за один хід переноситься лише один диск',
+      'Щоб пройти, перенесіть усю стопку; якщо за 40 ходів не впоралися — поразка'
+    ],
+    sv: [
+      'Flytta hela stapeln med skivor från vänstra pinnen till den högra',
+      'En större skiva får aldrig ligga på en mindre, och du flyttar bara en i taget',
+      'Slutför flytten för att klara det; räcker inte 40 drag förlorar du'
+    ]
+  },
   'tower_of_london': {
     zh: [
       '一次搬一个球，而且大球不许压小球',
@@ -21496,6 +25385,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ułóż trzy kule tak, aby pasowały do celu',
       'Ułóż je, aby przejść; przekroczenie minimalnej liczby ruchów plus 5 oznacza porażkę',
     ],
+    uk: [
+      'За один раз переміщуйте одну кульку, і більшу кульку не можна класти на меншу',
+      'Розставте три кульки так, як показано в цілі',
+      'Щоб пройти, досягніть цілі; якщо перевищите «мінімальну кількість ходів + 5» — поразка'
+    ],
+    sv: [
+      'Flytta en boll i taget, och en större boll får aldrig ligga på en mindre',
+      'Ordna de tre bollarna så att de matchar målet',
+      'Matcha målet för att klara det; går du över minsta antal drag plus 5 förlorar du'
+    ]
   },
   'trace_path': {
     zh: [
@@ -21564,6 +25463,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Zacznij od 🚩 i dotykaj kolejnych pól w tej samej kolejności; błędne dotknięcie przerywa linię i zaczynasz od nowa',
       'Prześledź wszystkie 3 trasy, aby przejść; 4 przerwania oznaczają porażkę',
     ],
+    uk: [
+      'Спершу подивіться на підсвічений маршрут — потім він згасне',
+      'Починаючи з 🚩, натискайте клітинки маршруту одну за одною; помилкове натискання обриває лінію, і шлях доведеться почати заново',
+      'Щоб пройти, пройдіть усі 3 маршрути; 4 обриви — і поразка'
+    ],
+    sv: [
+      'Titta på rutten som tänds en gång, sedan slocknar den',
+      'Börja vid 🚩 och följ rutten ruta för ruta; ett feltryck bryter linjen och du får börja om',
+      'Följ alla 3 rutter för att klara det; 4 avbrott och du förlorar'
+    ]
   },
   'action_sequence_recall': {
     zh: [
@@ -21627,7 +25536,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يؤدي روبوت عدة حركات بالتتابع',
       'راقب الترتيب، ثم اضغط تلك الحركات بالترتيب نفسه',
       'اجتز حصة هذا المستوى (٤ / ٦ / ٨ جولات حسب الصعوبة)؛ ٣ أخطاء وتعني الفشل'
-    ]},
+    ],
+    uk: [
+      'На екрані робот послідовно виконує кілька дій',
+      'Запам’ятайте порядок, а потім натисніть ці самі дії в такій самій послідовності',
+      'Щоб пройти, завершіть квоту раундів (4 / 6 / 8 залежно від складності); 3 помилки — і поразка'
+    ],
+    sv: [
+      'En robot utför några rörelser i följd på skärmen',
+      'Håll koll på ordningen och tryck sedan på samma rörelser i samma ordning',
+      'Slutför alla rundor i nivån (4 / 6 / 8 rundor beroende på svårighetsgrad) för att klara det; 3 misstag och du förlorar'
+    ]
+  },
   'binary_matrix_rank_all': {
     zh: [
       '一个 6×6 的 0/1 矩阵',
@@ -21690,7 +25610,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'مصفوفة ٦×٦ من الأصفار والآحاد (٠/١)',
       'اضغط صفًا لتحديده ثم صفًا آخر ليعمل XOR معه — لا تتغير الرتبة، وتكرار الصفين نفسهما يعيد الحال',
       'استخدم ذلك لإيجاد رتبة المصفوفة في GF(٢)؛ اجتز بـ ٤ إجابات صحيحة على الأقل من ٦'
-    ]},
+    ],
+    uk: [
+      'Матриця 6×6 із 0/1',
+      'Натисніть на один рядок, щоб вибрати його, а потім на інший — і другий рядок замінюється на XOR себе з першим (ранг не змінюється; повторіть ті самі два рядки — і все відновиться)',
+      'У такий спосіб обчисліть ранг матриці за модулем 2; щоб пройти, дайте щонайменше 4 правильні відповіді із 6'
+    ],
+    sv: [
+      'En 6×6-matris med 0/1',
+      'Tryck på en rad för att välja den och sedan på en annan rad för att XOR:a den senare med den första (rangen ändras inte; tryck på samma två rader igen så återställs allt)',
+      'Använd det för att räkna ut matrisens rang modulo 2; minst 4 rätt av 6 krävs för att klara det'
+    ]
+  },
   'block_stacking_physics': {
     zh: [
       '三根柱子，各有自己的内宽和限高',
@@ -21753,7 +25684,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ثلاثة أعمدة، لكل منها عرضه الداخلي وحدّ ارتفاعه',
       'لا يدخل المكعب إلا إذا طابق عرضه العرض الداخلي للعمود تمامًا — ولا حواف معلقة',
       'ضع كل مكعبات القائمة لتجتاز؛ وإن تجاوز عمود حدّه فاختل توازنه فأنت تخسر'
-    ]},
+    ],
+    uk: [
+      'Три колони, кожна зі своєю внутрішньою шириною та обмеженням висоти',
+      'Блок поміститься, лише якщо його ширина точно дорівнює внутрішній ширині колони — жодних звисаючих країв',
+      'Щоб пройти, розставте всі блоки зі списку; якщо якась колона перевищить висоту й перекинеться — поразка'
+    ],
+    sv: [
+      'Tre pelare, var och en med egen innerbredd och höjdbegränsning',
+      'En kloss får bara plats där dess bredd exakt matchar pelarens innerbredd – inga utskjutande kanter',
+      'Placera alla klossar på listan för att klara det; om någon pelare blir överlastad och välter förlorar du'
+    ]
+  },
   'chain_reaction': {
     zh: [
       '棋盘每格有自己的容量（等于它的邻居数）',
@@ -21816,7 +25758,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'لكل خلية سعة تساوي عدد جيرانها',
       'الضغطة تضيف ضوءًا إلى خلية؛ وبمجرد تجاوز السعة «تنفجر» — تفرغ الخلية ويزيد كل جار بمقدار ١، وقد يتسلسل الانفجار',
       'اجتز بضغطة واحدة تُفجّر كل خلية في اللوحة؛ ونفاد الحركات يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Кожна клітинка дошки має власну місткість (дорівнює кількості її сусідів)',
+      'Одне натискання додає клітинці один вогник; щойно місткість перевищено, вона «вибухає» — клітинка спорожнюється, а кожен із чотирьох сусідів отримує +1, і так може початися ланцюгова реакція',
+      'Щоб пройти, одним натисканням змусьте вибухнути кожну клітинку дошки; коли ходи закінчаться — поразка'
+    ],
+    sv: [
+      'Varje ruta på brädet har en egen kapacitet (lika med antalet grannar)',
+      'Ett tryck lägger till en ljuspunkt i rutan; när kapaciteten överskrids ”exploderar” den – rutan töms och var och en av de fyra grannarna får +1, vilket kan kedjereagera',
+      'Klara det med ett enda tryck som får varje ruta på hela brädet att explodera; tar dragen slut förlorar du'
+    ]
+  },
   'color_match': {
     zh: [
       '5×5 的彩盘',
@@ -21879,7 +25832,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'لوحة ألوان ٥×٥',
       'إذا جاورت الخلية المضغوطة خلية بلونها نفسه، اختفت تلك الكتلة المتصلة كلها',
       'بعد الاختفاء ينزل الباقي، وتنزاح الأعمدة الفارغة يسارًا، وتأتي ألوان جديدة من الأعلى؛ ابلغ النقاط المطلوبة في حدود الحركات لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Кольорове поле 5×5',
+      'Якщо натиснута клітинка межує з сусідом того самого кольору, вона зникає разом із усім зв’язним кольоровим масивом',
+      'Після зникнення плитки падають униз, порожні стовпці зсуваються ліворуч, а згори додаються нові кольори; щоб пройти, наберіть цільові очки в межах ліміту ходів'
+    ],
+    sv: [
+      'Ett färgbräde på 5×5',
+      'Om rutan du trycker på gränsar till en granne i samma färg försvinner hela det sammanhängande fältet av den färgen på en gång',
+      'Efteråt faller resten ner, tomma kolumner skjuts åt vänster och nya färger fylls på uppifrån; nå målpoängen inom dragbegränsningen för att klara det'
+    ]
+  },
   'complex_folding_nets': {
     zh: [
       '一条纸条沿标线依次对折（折痕可能在中间或四分之一处）',
@@ -21942,7 +25906,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يُطوى شريط ورقي على خطوط محددة، واحدة بعد أخرى، عند المنتصف أو عند الربع',
       'كل طية تضاعف طبقات الورق',
       'قل كم طبقة عند النقطة المعلَّمة؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة (نحو ٧٠ في المئة)'
-    ]},
+    ],
+    uk: [
+      'Смужку паперу послідовно складають навпіл уздовж позначених ліній (лінія згину може бути посередині або на чверті)',
+      'Кожне складання навпіл подвоює кількість шарів паперу',
+      'Треба сказати, скільки шарів наклалося в позначеному місці; кількість завдань і прохідний поріг залежать від складності (близько семи десятих)'
+    ],
+    sv: [
+      'En pappersremsa viks ihop längs markerade linjer efter varandra (vecket kan sitta i mitten eller vid en fjärdedel)',
+      'Varje vikning får papperslagren att ligga dubbelt',
+      'Ange hur många lager som ligger på den markerade punkten; antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio)'
+    ]
+  },
   'counting_sheep': {
     zh: [
       '狼披着羊皮混进了羊圈：一只羊 🐑 占 1 格，一头狼 🐺 占 2 格',
@@ -22004,7 +25979,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اختبأت الذئاب بين الخراف: كل خروف 🐑 يشغل ١ خلية، وكل ذئب 🐺 يشغل ٢ خلية',
       'نوع سؤال: كم خلية مشغولة إجمالًا؛ ونوع آخر: كم خروفًا حقيقيًا يوجد',
       'المستوى العادي: اجتز بـ ٧ إجابات صحيحة على الأقل من ١٠؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Вовки в овечих шкурах замаскувалися серед овець: одна вівця 🐑 займає 1 клітинку, а один вовк 🐺 — 2 клітинки',
+      'Перший тип завдань — «за клітинками»: скільки всього клітинок зайнято; другий — «за головами»: скільки справжніх овець',
+      'Звичайний рівень: щоб пройти, дайте щонайменше 7 правильних відповідей із 10; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Vargar i fårkläder har gömt sig bland fåren: ett får 🐑 tar 1 ruta och en varg 🐺 tar 2 rutor',
+      'Den ena frågetypen är ”antal rutor”: hur många rutor som är upptagna totalt; den andra är ”antal djur”: hur många riktiga får det finns',
+      'Normal: minst 7 rätt av 10 krävs för att klara det; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'cross_section_slice': {
     zh: [
       '5×5×5 的方块堆，只画出第 h 层的平面图（黑格有方块、灰格是空的）',
@@ -22067,7 +26053,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'كومة مكعبات ٥×٥×٥، ويُرسَم الطبقة h وحدها مسقطًا أفقيًا (الخلايا السوداء فيها مكعبات، والرمادية فارغة)',
       'استنتج من هذا المسقط عدد المكعبات في هذه الطبقة',
       'المستوى العادي: اجتز بـ ٦ إجابات صحيحة على الأقل من ٨؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Стопка кубиків 5×5×5, але намальовано лише план шару h (чорні клітинки — з кубиками, сірі — порожні)',
+      'За цим планом треба визначити, скільки всього кубиків у цьому шарі',
+      'Звичайний рівень: щоб пройти, дайте щонайменше 6 правильних відповідей із 8; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En stapel kuber på 5×5×5 där bara lager h visas som en planritning (svarta rutor innehåller kuber, grå är tomma)',
+      'Utifrån planritningen ska du räkna ut hur många kuber som finns i just det lagret',
+      'Normal: minst 6 rätt av 8 krävs för att klara det; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'cryptogram_all': {
     zh: [
       '一段凯撒移位密文 —— 每个字母都被整体平移了 k 位',
@@ -22130,7 +26127,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'نص مشفّر بإزاحة قيصر — كل حرف مُزاح k موضعًا',
       'لا يُكشف من المفتاح إلا بعض الحروف — استعد الباقي بالاستنتاج من أربع كلمات مرشحة',
       'استعد الكلمة الأصلية؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة (نحو ٧٠ في المئة)'
-    ]},
+    ],
+    uk: [
+      'Шифротекст із кайзерівським зсувом — кожну літеру зсунуто на k позицій',
+      'Із ключа відкрито лише кілька літер, решту треба відновити з чотирьох слів-кандидатів',
+      'Відновіть початкове слово; кількість завдань і прохідний поріг залежать від складності (близько семи десятих)'
+    ],
+    sv: [
+      'En chiffertext med Caesarförskjutning – varje bokstav har flyttats k steg',
+      'Bara några bokstäver i nyckeln är avslöjade – resten får du räkna baklänges fram från fyra kandidatord',
+      'Återställ originalordet; antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio)'
+    ]
+  },
   'directions_recall': {
     zh: [
       '一串箭头依次闪出',
@@ -22193,7 +26201,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تلمع سلسلة من الأسهم بالترتيب',
       'اضغطها مرة أخرى بالترتيب الأصلي من الذاكرة',
       '٥ جولات، يزداد طولها من ٣ إلى ٧؛ ضغطة خاطئة تُفشل الجولة وتنقلك للتالية (الإعادة بلا خسارة)'
-    ]},
+    ],
+    uk: [
+      'Послідовно блимає низка стрілок',
+      'Відтворіть їх із пам’яті в тому самому порядку',
+      'Усього 5 раундів, довжина зростає від 3 до 7; помилка — поразка в цьому раунді й автоматичний перехід до наступного (перегляд повтору не знімає очок)'
+    ],
+    sv: [
+      'En följd av pilar blinkar förbi i tur och ordning',
+      'Tryck tillbaka dem i ursprunglig ordning ur minnet',
+      'Totalt 5 rundor där längden ökar från 3 till 7; ett fel innebär förlust i den rundan och du går automatiskt vidare (uppspelning kostar inga poäng)'
+    ]
+  },
   'distractor_matrix': {
     zh: [
       '4×4 的符号矩阵里混着两种符号',
@@ -22256,7 +26275,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يختلط نوعان من الرموز في مصفوفة ٤×٤',
       'عُدّ كم من النوع الهدف قبل انتهاء الوقت',
       'يزداد عدد المشتتات كلما تقدمت؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة (نحو ٧٠ في المئة)'
-    ]},
+    ],
+    uk: [
+      'У матриці символів 4×4 перемішано два види символів',
+      'За відведений час порахуйте, скільки саме цільових символів',
+      'Відволікальних елементів стає дедалі більше; кількість завдань і прохідний поріг залежать від складності (близько семи десятих)'
+    ],
+    sv: [
+      'Två sorters symboler blandas i en 4×4-matris',
+      'Räkna under tidspress hur många symboler av den efterfrågade sorten det finns',
+      'Störningarna blir fler och fler; antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio)'
+    ]
+  },
   'einstein_riddle': {
     zh: [
       '三栋排屋、三种宠物，谜面给出若干线索',
@@ -22319,7 +26349,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ثلاثة بيوت متجاورة وثلاثة أنواع من الحيوانات، مع جملة تلميحات',
       'مجموع التلميحات لا يحتمل إلا ترتيبًا واحدًا',
       'اضغط الخلية للتبديل بين الحيوانات (🐱🐟🐦، بلا تكرار)؛ املأ الثلاثة صحيحًا لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Три будинки в ряд і троє різних тварин; в умові дано кілька підказок',
+      'Усі підказки разом дають змогу визначити єдиний можливий варіант',
+      'Натискайте на клітинку, щоб перемикати тварину (🐱🐟🐦, без повторів); щоб пройти, правильно заповніть усі три'
+    ],
+    sv: [
+      'Tre hus i rad och tre slags husdjur – pusslet ger dig ett antal ledtrådar',
+      'Tillsammans leder alla ledtrådar fram till exakt en lösning',
+      'Tryck på en ruta för att växla husdjur (🐱🐟🐦, inga upprepningar); fyll i alla tre rätt för att klara det'
+    ]
+  },
   'fact_binder': {
     zh: [
       '左栏 5 条事实，右栏 5 个答案（已经打乱）',
@@ -22382,7 +26423,18 @@ export const HOW_TO: Record<string, HowTo> = {
       '٥ حقائق في العمود الأيسر وإجاباتها الـ ٥ في الأيمن (مبعثرة)',
       'اضغط واحدًا في كل جانب لتصلهما زوجًا، والزوج الصحيح يخضرّ',
       'اربط الأزواج الـ ٥ كلها لتجتاز؛ و٣ أخطاء تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Ліворуч 5 фактів, праворуч 5 відповідей (уже перемішаних)',
+      'Натисніть по одному елементу з кожного боку, щоб скласти пару; правильна пара стає зеленою',
+      'Щоб пройти, складіть усі 5 пар; 3 помилки — і поразка'
+    ],
+    sv: [
+      'Till vänster 5 fakta, till höger 5 svar (redan blandade)',
+      'Tryck på ett på varje sida för att para ihop dem; rätt par blir grönt',
+      'Para ihop alla 5 par för att klara det; 3 misstag och du förlorar'
+    ]
+  },
   'gear_train_direction': {
     zh: [
       '一串齿轮首尾相接',
@@ -22445,7 +26497,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'سلسلة تروس متصلة طرفًا بطرف',
       'تحقق هل كل وصلة تشابك (فتعكس الاتجاه) أم حزام (فيبقى الاتجاه)',
       'استدل وصلة وصلة حتى تعرف اتجاه الترس الأخير؛ أكمل أسئلة هذا المستوى (٨ في العادي) لتجتاز، و٣ إجابات خاطئة تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Ланцюжок шестерень, з’єднаних одна за одною',
+      'Подивіться, чи кожне з’єднання — зачеплення (протилежний напрямок), чи пас (однаковий)',
+      'Крок за кроком просувайтеся ланцюжком і визначте напрямок обертання останньої шестерні; щоб пройти, дайте відповідь на всі завдання рівня (8 на звичайному), а 3 помилки означають поразку'
+    ],
+    sv: [
+      'En kedja av kugghjul som sitter ihop ände mot ände',
+      'Titta på varje koppling: ingrepp (motsatt håll) eller rem (samma håll)',
+      'Resonera dig fram längs kedjan och avgör åt vilket håll det sista kugghjulet snurrar; svara på alla frågor i omgången (8 på Normal) för att klara det, och 3 felsvar innebär förlust'
+    ]
+  },
   'geometric_vision': {
     zh: [
       'A、B 两块图形，各自由 12 个小方格里的若干格拼成',
@@ -22508,7 +26571,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شكلان A و B، كل منهما مركّب من بعض الخلايا في شبكة من ١٢ خلية',
       'قارن أيهما يشغل خلايا أكثر',
       'عدد الأسئلة يتغير مع الصعوبة (١٠ في العادي)؛ أكملها كلها لتفوز، و٣ إجابات خاطئة تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Дві фігури A і B, кожна складена з кількох клітинок сітки на 12 клітинок',
+      'Порівняйте, яка з них займає більше клітинок',
+      'Кількість завдань залежить від складності (10 на звичайному рівні); щоб пройти, дайте всі правильні відповіді, а 3 помилки означають поразку'
+    ],
+    sv: [
+      'Två figurer A och B, var och en uppbyggd av några rutor i ett rutnät med 12 rutor',
+      'Jämför vilken av dem som täcker flest rutor',
+      'Antalet frågor beror på svårighetsgraden (10 på Normal); klara alla för att vinna, och 3 felsvar innebär förlust'
+    ]
+  },
   'graph_coordinate_plot': {
     zh: [
       '网格是一张 5×5 的画布',
@@ -22571,7 +26645,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'الشبكة لوحة رسم ٥×٥',
       'اضغط الخلايا بترتيب الإحداثيات المعطى',
       'أضئ النقاط الـ ٨ كلها بالترتيب فيتشكل معيّن؛ ارسمها كلها لتجتاز، و٣ ضغطات خاطئة تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Сітка — це полотно 5×5',
+      'Натискайте на клітинки по черзі згідно з поданим порядком координат',
+      'Коли всі 8 точок підсвічено по порядку, вони утворюють ромб; щоб пройти, позначте їх усі, а 3 помилкові натискання означають поразку'
+    ],
+    sv: [
+      'Rutnätet är en duk på 5×5',
+      'Tryck på rutorna i den angivna koordinatordningen',
+      'När alla 8 punkter tänds i ordning bildar de en romb; markera alla för att klara det, och 3 feltryck innebär förlust'
+    ]
+  },
   'gravity_sort': {
     zh: [
       '点一列，整列会按重力塌落下来',
@@ -22634,7 +26719,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'اضغط عمودًا فينهار كله بالجاذبية',
       'الألوان المتماثلة التي تلتقي تختفي معًا',
       'افرغ اللوحة خلال ٢٢ حركة لتجتاز'
-    ]},
+    ],
+    uk: [
+      'Натисніть на стовпець — і він упаде під дією сили тяжіння',
+      'Однакові кольори, що склалися разом, зникають',
+      'Щоб пройти, очистіть дошку за 22 ходи'
+    ],
+    sv: [
+      'Tryck på en kolumn så faller hela kolumnen ihop av tyngdkraften',
+      'Rutor i samma färg som hamnar ihop rensas bort',
+      'Töm brädet inom 22 drag för att klara det'
+    ]
+  },
   'logical_syllogisms': {
     zh: [
       '给出两个前提和一个结论',
@@ -22697,7 +26793,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يُعطى مقدّمتان ونتيجة',
       'حدّد هل الاستدلال سليم — هل تخرج النتيجة فعلًا من المقدمتين؟',
       'عدد الأسئلة يتغير مع الصعوبة (٦ في العادي)؛ اجتز بنحو ٧٠ في المئة إجابات صحيحة'
-    ]},
+    ],
+    uk: [
+      'Дано два засновки та висновок',
+      'Визначте, чи є міркування слушним (чи справді висновок випливає із засновків)',
+      'Кількість завдань залежить від складності (6 на звичайному рівні); щоб пройти, дайте правильні відповіді приблизно на сім десятих'
+    ],
+    sv: [
+      'Två premisser och en slutsats ges',
+      'Avgör om resonemanget håller – följer slutsatsen verkligen av premisserna?',
+      'Antalet frågor beror på svårighetsgraden (6 på Normal); ungefär sju av tio rätt räcker för att klara det'
+    ]
+  },
   'maze_nav_3d': {
     zh: [
       '一个 5×5×3 的立体迷宫',
@@ -22760,7 +26867,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'متاهة مجسمة ٥×٥×٣',
       'استخدم مفاتيح الأسهم للحركة في المستوى، وزري ↑↓ لتغيير الطابق',
       'انتقل من البداية إلى النهاية لتجتاز؛ وكلما قلّت الخطوات زادت نقاطك'
-    ]},
+    ],
+    uk: [
+      'Об’ємний лабіринт 5×5×3',
+      'Рухайтеся в межах поверху стрілками, а кнопками ↑↓ змінюйте поверх',
+      'Щоб пройти, пройдіть від старту до фінішу; що менше кроків, то більше очок'
+    ],
+    sv: [
+      'En tredimensionell labyrint på 5×5×3',
+      'Använd piltangenterna för att flytta dig i planet och knapparna ↑↓ för att byta våning',
+      'Ta dig från start till mål för att klara det; ju färre steg, desto högre poäng'
+    ]
+  },
   'multi_track_counter': {
     zh: [
       '三条轨道上各有东西在持续增加',
@@ -22823,7 +26941,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تزداد أشياء على ثلاثة مسارات في الوقت نفسه',
       'لا يمكنك العدّ واحدًا واحدًا — تابع المسارات الثلاثة معًا وأبلغ المجموع',
       '٣ جولات، كل جولة أسرع بـ ١؛ اجتز بخطأ لا يتجاوز ٢'
-    ]},
+    ],
+    uk: [
+      'На трьох доріжках щось постійно збільшується',
+      'Порахувати по одному не вийде — треба одночасно стежити за всіма трьома доріжками й назвати загальну кількість',
+      '3 раунди, у кожному швидкість +1; щоб пройти, помиліться не більше ніж на 2'
+    ],
+    sv: [
+      'Saker växer hela tiden på tre separata spår',
+      'Du hinner inte räkna en och en – du måste hålla koll på alla tre samtidigt och ange summan',
+      '3 rundor där tempot ökar med +1 varje gång; klara det med ett fel på högst 2'
+    ]
+  },
   'odd_rotation': {
     zh: [
       '一格里排着一堆相同图形',
@@ -22886,7 +27015,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تمتلئ الشبكة بأشكال متطابقة',
       'واحد منها فقط دُوِّر ٩٠°، والباقي في الزاوية نفسها',
       'المستوى العادي: اضغط المُدوَّر؛ اجتز بـ ٨ إجابات صحيحة على الأقل من ١٠؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'У сітці розставлено багато однакових фігур',
+      'Лише одна з них повернута на 90°, решта — під однаковим кутом',
+      'Звичайний рівень: натисніть на повернуту фігуру; щоб пройти, дайте щонайменше 8 правильних відповідей із 10; кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Ett rutnät fyllt av identiska figurer',
+      'Exakt en av dem är vriden 90° medan alla andra står i samma vinkel',
+      'Normal: tryck på den vridna figuren; minst 8 rätt av 10 krävs för att klara det; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'path_recall': {
     zh: [
       '格子会依次亮起，连成一条路径',
@@ -22949,7 +27089,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تضيء الخلايا واحدة بعد أخرى راسمة مسارًا',
       'بعد المشاهدة، اضغط ذلك المسار بالترتيب نفسه',
       'اجتز ٦ جولات (يزداد المسار من ٣ خلايا إلى ٨) لتفوز؛ وخلية واحدة خاطئة تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Клітинки спалахують одна за одною, утворюючи маршрут',
+      'Подивившись, відтворіть цей маршрут у тій самій послідовності',
+      'Щоб пройти, пройдіть 6 раундів поспіль (маршрут зростає з 3 до 8 клітинок); одна помилкова клітинка — і поразка'
+    ],
+    sv: [
+      'Rutor tänds efter varandra och bildar en väg',
+      'Tryck sedan tillbaka vägen i samma ordning',
+      'Klara 6 rundor i rad (vägen växer från 3 till 8 rutor) för att vinna; en enda fel ruta och du förlorar'
+    ]
+  },
   'perspective_shift_view': {
     zh: [
       '给一张俯视图，以及一个观察方向',
@@ -23012,7 +27163,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يُعطى مسقط من أعلى مع اتجاه نظر',
       'اختر الترتيب الذي تراه ناظرًا «من ذلك الجانب»',
       'عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة (نحو ٧٠ في المئة)'
-    ]},
+    ],
+    uk: [
+      'Дано вид згори та напрямок спостереження',
+      'Виберіть розташування, яке ви побачите, дивлячись із того боку',
+      'Кількість завдань і прохідний поріг залежать від складності (близько семи десятих) — стільки правильних відповідей треба для проходження'
+    ],
+    sv: [
+      'En vy uppifrån och en betraktelseriktning ges',
+      'Välj den uppställning du skulle se om du tittade in från den sidan',
+      'Antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio) – så många rätt krävs för att klara det'
+    ]
+  },
   'room_inspector': {
     zh: [
       '屏幕上下各有一间房间',
@@ -23075,7 +27237,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر غرفتان، إحداهما فوق الأخرى',
       'في الغرفة السفلى ٣ أشياء مرتّبة ترتيبًا مختلفًا',
       'اكتشف الـ ٣ كلها لتجتاز؛ و٣ ضغطات خاطئة أو تجاوز المؤقت (الذي يتغير مع الصعوبة) يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'На екрані одна над одною показані дві кімнати',
+      'У нижній кімнаті 3 деталі обстановки відрізняються від верхньої',
+      'Щоб пройти, знайдіть і натисніть усі 3 відмінності; 3 помилкові натискання або перевищення часу (ліміт залежить від складності) — і поразка'
+    ],
+    sv: [
+      'Två rum visas på skärmen, ett ovanför det andra',
+      'I det nedre rummet skiljer sig 3 saker från det övre',
+      'Hitta och tryck på alla 3 för att klara det; 3 feltryck eller överskriden tid (tidsgränsen beror på svårighetsgraden) och du förlorar'
+    ]
+  },
   'rotating_maze': {
     zh: [
       '7×7 的迷宫，但你每走 2 步，整个迷宫会顺时针转 90°',
@@ -23138,7 +27311,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'متاهة ٧×٧ — لكن كل ٢ خطوة تدور المتاهة كلها ٩٠° في اتجاه عقارب الساعة',
       'فالمسار الذي حفظته للتوّ يدور بعيدًا تحت قدميك',
       'اجتز بالوصول إلى مخرج 🏁؛ ونفاد الخطوات يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Лабіринт 7×7, але кожні 2 кроки весь лабіринт повертається на 90° за годинниковою стрілкою',
+      'Тож щойно завчений шлях вислизає з-під ніг',
+      'Щоб пройти, дійдіть до виходу 🏁; коли кроки закінчаться — поразка'
+    ],
+    sv: [
+      'En labyrint på 7×7 – men för varje 2 steg roterar hela labyrinten 90° medurs',
+      'Så vägen du just memorerat vrider sig bort under fötterna på dig',
+      'Nå utgången 🏁 för att klara det; tar stegen slut förlorar du'
+    ]
+  },
   'silhouette_match_ortho': {
     zh: [
       '三层 3×3 的方块叠在一起',
@@ -23201,7 +27385,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ثلاث طبقات ٣×٣ من المكعبات مكدّسة',
       'أي ظل تحصل عليه بالنظر عموديًا من الأعلى؟ وتُحتسب الخلية إن كان فيها مكعب في أي طبقة',
       'عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة (نحو ٧٠ في المئة)'
-    ]},
+    ],
+    uk: [
+      'Три шари блоків 3×3 складені один на один',
+      'Який силует вийде, коли дивитися строго згори (ортогональна проєкція)? Клітинка зараховується, якщо в ній є блок хоч на одному шарі',
+      'Кількість завдань і прохідний поріг залежать від складності (близько семи десятих) — скільки правильних відповідей треба для проходження'
+    ],
+    sv: [
+      'Tre lager av block på 3×3 är staplade på varandra',
+      'Vilken silhuett får du när du tittar rakt uppifrån (ortogonal projektion)? En ruta räknas om det finns ett block där på något lager',
+      'Antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio) – så många rätt krävs för att klara det'
+    ]
+  },
   'simon_command': {
     zh: [
       '屏幕陆续给出指令',
@@ -23264,7 +27459,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر التعليمات واحدة بعد أخرى',
       'نفّذ فقط ما يبدأ بـ «قال سايمون»؛ وإن غابت هذه العبارة فاضغط «لا تفعل شيئًا ✋»',
       'لكل سؤال ٢٫٢ ثانية؛ وعدد أسئلة الاجتياز يتغير مع الصعوبة (نحو ٧٠ في المئة)، و٣ أخطاء تعني الفشل'
-    ]},
+    ],
+    uk: [
+      'На екрані одна за одною з’являються вказівки',
+      'Виконуйте лише ті, що починаються з «Саймон каже»; якщо цієї фрази немає, треба натиснути «Нічого не робити ✋»',
+      'На кожне завдання дається 2.2 секунди; кількість завдань для проходження залежить від складності (близько семи десятих), а 3 помилки означають поразку'
+    ],
+    sv: [
+      'Instruktioner visas efter varandra på skärmen',
+      'Lyd bara de instruktioner som inleds med ”Simon säger”; saknas frasen måste du trycka på ”Gör ingenting ✋”',
+      'Varje uppgift har en tidsgräns på 2.2 sekunder; antalet som krävs för att klara det beror på svårighetsgraden (cirka sju av tio), och 3 misstag innebär förlust'
+    ]
+  },
   'simon_sequence': {
     zh: [
       '6 个数字格会按顺序亮起',
@@ -23327,7 +27533,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تضيء ٦ خلايا مرقّمة بالترتيب',
       'اضغطها بالترتيب الذي أضاءت به',
       'كل جولة تضيف خطوة؛ ابلغ طول ٨ لتجتاز؛ وضغطة خاطئة واحدة تعني الفشل'
-    ]},
+    ],
+    uk: [
+      '6 пронумерованих клітинок спалахують по черзі',
+      'Натискайте на них у тому самому порядку, у якому вони засвітилися',
+      'Щоразу після раунду послідовність довшає на один елемент; щоб пройти, дожийте до довжини 8 — одне помилкове натискання означає поразку'
+    ],
+    sv: [
+      '6 numrerade rutor tänds i tur och ordning',
+      'Tryck tillbaka dem i den ordning de lystes upp',
+      'För varje runda blir sekvensen ett steg längre; nå en längd på 8 för att klara det – ett feltryck och du förlorar'
+    ]
+  },
   'source_monitoring': {
     zh: [
       '先记住 5 条消息各自是谁说的（限时 8 秒）',
@@ -23390,7 +27607,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'احفظ صاحب كل رسالة من الرسائل الـ ٥ (خلال ٨ ثوانٍ)',
       'ثم تظهر كل رسالة ويُسأل: من قال هذا؟',
       'عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة (نحو ٧٠ في المئة)'
-    ]},
+    ],
+    uk: [
+      'Спершу запам’ятайте, хто сказав кожне з 5 повідомлень (на це 8 секунд)',
+      'Потім повідомлення показують по одному й запитують: «Хто це сказав?»',
+      'Кількість завдань і прохідний поріг залежать від складності (близько семи десятих) — стільки правильних відповідей треба для проходження'
+    ],
+    sv: [
+      'Memorera först vem som sagt var och en av 5 meddelanden (8 sekunder på dig)',
+      'Sedan visas meddelandena ett i taget och du får frågan vem som sa det',
+      'Antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio) – så många rätt krävs för att klara det'
+    ]
+  },
   'sternberg_task': {
     zh: [
       '先记住一组 4 个水果',
@@ -23453,7 +27681,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'احفظ مجموعة من ٤ فواكه',
       'ثم تظهر فاكهة للاختبار — حدّد هل كانت في مجموعتك',
       'المستوى العادي: اجتز بـ ٧ إجابات صحيحة على الأقل من ١٠، والأسرع يحصل على أعلى؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Спершу запам’ятайте набір із 4 фруктів',
+      'Потім побачите фрукт-пробу й визначте, чи був він у запам’ятованому наборі',
+      'Звичайний рівень: щоб пройти, дайте щонайменше 7 правильних відповідей із 10 (що швидше, то більше очок); кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'Memorera först en uppsättning på 4 frukter',
+      'Sedan visas en testfrukt och du avgör om den fanns med i din uppsättning',
+      'Normal: minst 7 rätt av 10 krävs för att klara det, och snabbare svar ger högre poäng; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'symmetry_span': {
     zh: [
       '一个左右对称的图案',
@@ -23516,7 +27755,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يظهر نمط متماثل يمينًا ويسارًا',
       'احفظ الخلايا الـ ٤ المضيئة ثم أعِدها من الذاكرة',
       'اجتز بـ ٤ إجابات صحيحة على الأقل من ٦'
-    ]},
+    ],
+    uk: [
+      'Візерунок, симетричний ліворуч і праворуч',
+      'Спершу запам’ятайте 4 підсвічені клітинки, а потім відновіть їх із пам’яті',
+      'Щоб пройти, правильно відновіть щонайменше 4 завдання із 6'
+    ],
+    sv: [
+      'Ett mönster som är symmetriskt höger och vänster',
+      'Memorera först de 4 tända rutorna och återställ dem sedan ur minnet',
+      'Återställ minst 4 av 6 rätt för att klara det'
+    ]
+  },
   'temporal_order': {
     zh: [
       '4 件事被打乱了顺序',
@@ -23579,7 +27829,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تظهر ٤ أحداث خارج ترتيبها',
       'اضغطها حسب تسلسل وقوعها',
       'عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة (نحو ٧٠ في المئة)'
-    ]},
+    ],
+    uk: [
+      '4 події перемішано між собою',
+      'Натискайте на них у тому порядку, у якому вони відбулися',
+      'Кількість завдань і прохідний поріг залежать від складності (близько семи десятих) — стільки правильних відповідей треба для проходження'
+    ],
+    sv: [
+      '4 händelser visas i fel ordning',
+      'Tryck på dem i den följd de inträffade',
+      'Antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio) – så många rätt krävs för att klara det'
+    ]
+  },
   'temporal_order_judgment': {
     zh: [
       '左右两侧会先后各亮起一个图形',
@@ -23642,7 +27903,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يضيء شكل على اليسار وآخر على اليمين، واحدًا بعد الآخر',
       'حدّد أيهما ظهر أولًا',
       'المستوى العادي: اجتز بـ ٧ إجابات صحيحة على الأقل من ١٠، والأسرع يحصل على أعلى؛ عدد الأسئلة وحد الاجتياز يتغيران مع الصعوبة'
-    ]},
+    ],
+    uk: [
+      'Ліворуч і праворуч по черзі спалахують дві фігури',
+      'Визначте, яка з них з’явилася першою',
+      'Звичайний рівень: щоб пройти, дайте щонайменше 7 правильних відповідей із 10 (що швидше, то більше очок); кількість завдань і прохідний поріг залежать від складності'
+    ],
+    sv: [
+      'En figur tänds till vänster och en annan till höger, efter varandra',
+      'Avgör vilken av dem som dök upp först',
+      'Normal: minst 7 rätt av 10 krävs för att klara det, och snabbare svar ger högre poäng; antalet frågor och gränsen varierar med svårighetsgraden'
+    ]
+  },
   'triple_sequence': {
     zh: [
       '三行光点各自按自己的固定节拍循环（周期 2 / 3 / 4 不等）',
@@ -23705,7 +27977,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'ثلاثة صفوف من الأضواء تدور كلٌّ بإيقاعها الثابت (دورات ٢ أو ٣ أو ٤)',
       'عليك تخمين الموضع التالي في الصفوف الثلاثة معًا',
       'اجتز بإصابة ١١ موضعًا على الأقل خلال ٥ نبضات'
-    ]},
+    ],
+    uk: [
+      'Три ряди вогників циклічно рухаються кожен у власному сталому ритмі (період 2 / 3 / 4)',
+      'За один раз треба вгадати, де буде наступний такт у кожному з трьох рядів',
+      'Щоб пройти, за 5 тактів вгадайте щонайменше 11 позицій'
+    ],
+    sv: [
+      'Tre rader av ljuspunkter rör sig i var sin fasta takt (period 2 / 3 / 4)',
+      'Du ska på en gång gissa nästa position i alla tre raderna',
+      'Få minst 11 rätt under 5 takter för att klara det'
+    ]
+  },
   'triplets_logic': {
     zh: [
       '题目给出三句「谁比谁高」',
@@ -23768,7 +28051,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تُعطى ثلاث عبارات عن مَن أطول من مَن',
       'اختر الترتيب الوحيد من الأطول إلى الأقصر الذي يوافق العبارات الثلاث',
       'عدد الأسئلة يتغير مع الصعوبة (٦ في العادي)؛ اجتز بنحو ٧٠ في المئة إجابات صحيحة'
-    ]},
+    ],
+    uk: [
+      'В умові дано три твердження про те, хто вищий за кого',
+      'Виберіть єдине впорядкування «від найвищого до найнижчого», що відповідає всім трьом твердженням',
+      'Кількість завдань залежить від складності (6 на звичайному рівні); щоб пройти, дайте правильні відповіді приблизно на сім десятих'
+    ],
+    sv: [
+      'Tre påståenden om vem som är längre än vem ges',
+      'Välj den enda ordningen från längst till kortast som stämmer med alla tre',
+      'Antalet frågor beror på svårighetsgraden (6 på Normal); ungefär sju av tio rätt räcker för att klara det'
+    ]
+  },
   'visual_search_all': {
     zh: [
       '满屏相似的水果里混着若干 🍎',
@@ -23831,7 +28125,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'شاشة مليئة بفواكه متشابهة تختبئ بينها عدة 🍎',
       'اضغط كل 🍎 منها؛ والضغطة الخاطئة تكلف ٢ ثانية',
       'عدد الجولات يتغير مع الصعوبة (٣ في العادي)؛ كل جولة أهداف أكثر ومؤقت يعود إلى الصفر؛ أكملها كلها لتجتاز، وتجاوز الوقت في أي منها يعني الفشل'
-    ]},
+    ],
+    uk: [
+      'Серед схожих фруктів, що заповнюють увесь екран, заховано кілька 🍎',
+      'Натисніть на кожен 🍎; помилкове натискання коштує 2 секунди',
+      'Кількість раундів залежить від складності (3 на звичайному рівні); щоразу цілей більшає, а час скидається; щоб пройти, знайдіть усіх — якщо в якомусь раунді час вийде, поразка'
+    ],
+    sv: [
+      'En hel skärm full av liknande frukter gömmer flera 🍎',
+      'Tryck bort varenda 🍎; ett feltryck kostar 2 sekunder',
+      'Antalet rundor beror på svårighetsgraden (3 på Normal); för varje runda blir det fler mål och tiden nollställs; hitta alla för att klara det, men tar tiden slut i någon runda förlorar du'
+    ]
+  },
   'visual_statistical_learning': {
     zh: [
       '一串图形逐个闪过',
@@ -23894,7 +28199,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'تلمع الأشكال واحدًا بعد آخر',
       'ثلاثة منها تظهر دائمًا متتابعة معًا',
       'بعد ذلك اختر تلك الثلاثية من بين أربعة خيارات؛ اجتز بـ ٢ جولات صحيحة على الأقل من ٣'
-    ]},
+    ],
+    uk: [
+      'Низка фігур миготить по одній',
+      'Три з них завжди з’являються разом, одне за одним',
+      'Після перегляду виберіть цю трійку з чотирьох варіантів; щоб пройти, дайте правильну відповідь щонайменше у 2 раундах із 3'
+    ],
+    sv: [
+      'Figurer blixtrar förbi en i taget',
+      'Tre av dem dyker alltid upp tillsammans i följd',
+      'Efteråt väljer du den trion bland fyra alternativ; få minst 2 av 3 rundor rätt för att klara det'
+    ]
+  },
   'wireframe_3d_rotation': {
     zh: [
       '题面是 4 块方块搭成的立体形状',
@@ -23957,7 +28273,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'يُعرض مجسم مبني من ٤ مكعبات',
       'واحد فقط من أربعة أنماط نقطية هو مسقطه العمودي بعد دورانه',
       'اجتز بـ ٣ إجابات صحيحة على الأقل من ٤'
-    ]},
+    ],
+    uk: [
+      'В умові — об’ємна фігура, складена з 4 кубиків',
+      'Лише один із чотирьох точкових малюнків — це її ортогональна проєкція після повороту',
+      'Щоб пройти, дайте щонайменше 3 правильні відповіді із 4'
+    ],
+    sv: [
+      'En tredimensionell form byggd av 4 block visas',
+      'Bara ett av fyra punktmönster är dess ortogonala projektion efter en vridning',
+      'Minst 3 rätt av 4 krävs för att klara det'
+    ]
+  },
   'checkers': {
     zh: [
       '点自己的棋子，再点高亮的可走格 —— 斜走一格',
@@ -24031,7 +28358,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'اقفز فوق قطعة الخصم إلى الخلية الفارغة بعدها لتأكلها؛ وواصل القفز إن أمكن',
       'إذا توفرت أكلة وجب أخذها؛ وبلوغ الحافة الأخيرة يرقّيك إلى ملك يستطيع الرجوع للخلف',
       'تفوز عندما يخلو خصمك من القطع أو من حركة مشروعة'
-    ]},
+    ],
+    uk: [
+      'Натисніть на свою шашку, а потім на підсвічену доступну клітинку — хід на одну клітинку по діагоналі',
+      'Щоб з’їсти шашку суперника, перестрибніть через неї на порожню клітинку одразу за нею; якщо можна бити далі, продовжуйте стрибати',
+      'Якщо є можливість узяти шашку, її треба взяти; дійшовши до останньої лінії суперника, шашка стає дамкою, яка може ходити й назад',
+      'Ви перемагаєте, коли в суперника не залишилося шашок або він не може зробити жодного ходу'
+    ],
+    sv: [
+      'Tryck på din pjäs och sedan på en markerad ruta – du flyttar ett steg diagonalt',
+      'Hoppa över en motståndarpjäs till den tomma rutan bakom den för att slå den; kan du hoppa vidare fortsätter du',
+      'Om du kan slå måste du slå; når en pjäs motståndarens sista rad blir den en kung som får gå bakåt också',
+      'Du vinner när motståndaren saknar pjäser eller inte har något lagligt drag'
+    ]
+  },
 
   'backgammon': {
     zh: ['24 个点，双方各 15 子；白方朝 0 号方向走，黑方朝 23 号方向走', '每回合掷两枚骰子，按点数各走一步；双数可走四步；落点有 1 枚敌子就打回中场', '15 子全部进入自己的内盘后才能离盘；先走完全部 15 子者胜'],
@@ -24058,6 +28398,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rzuć dwiema kośćmi i przesuń się o jeden krok za każdą kość; dublet daje cztery ruchy; pojedynczy pionek przeciwnika na polu docelowym trafia na środek.',
       'Wszystkie 15 pionków musi znajdować się na Twojej planszy domowej, zanim zaczniesz je znosić; wygrywa ten, kto pierwszy zniesie wszystkie.',
     ],
+    uk: [
+      '24 пункти, по 15 шашок у кожної сторони; білі рухаються в бік пункту 0, чорні — в бік пункту 23',
+      'За кожен хід кидають два кубики й роблять по одному кроку за кожним із них; якщо випав дубль, можна зробити чотири кроки; якщо на цільовому пункті стоїть 1 ворожа шашка, її відправляють на середину (бар)',
+      'Перш ніж знімати шашки з дошки, усі 15 шашок мають опинитися у власному домі; перемагає той, хто першим зніме всі 15 шашок'
+    ],
+    sv: [
+      '24 punkter och 15 pjäser var; vit går mot punkt 0 och svart mot punkt 23',
+      'Varje tur slår du två tärningar och går ett steg per tärning; dubbel ger fyra drag; står det 1 motståndarpjäs på rutan skickas den till baren',
+      'Alla 15 pjäser måste vara inne i ditt hembräde innan du får ta ut dem; den som först tar ut alla 15 pjäser vinner'
+    ]
   },
 
   'amazons': {
@@ -24121,6 +28471,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Każda tura ma dwa kroki: najpierw przesuń jedną Amazonkę na puste pole, potem wystrzel strzałę z tego pola na puste; pole, na które spadnie strzała, jest trwale zablokowane.',
       'Gracz bez legalnego ruchu przegrywa (nie ma remisów); pierwszym graczem są białe.',
     ],
+    uk: [
+      'Дошка 10×10, у кожної сторони по дві «амазонки»; ходять, як шаховий ферзь, на будь-яку відстань по горизонталі, вертикалі чи діагоналі, але не можуть перестрибувати через фішки чи стріли',
+      'Кожен хід складається з двох кроків: спершу перемістіть одну амазонку на порожню клітинку, а потім випустіть із цієї клітинки стрілу на іншу порожню клітинку; клітинка, куди впала стріла, назавжди блокується',
+      'Сторона, яка не має жодного легального ходу, програє (нічиїх не буває); першими ходять білі'
+    ],
+    sv: [
+      'Bräde 10×10 med två ”amazoner” per sida; de går som en schackdrottning, hur långt som helst rakt eller diagonalt, men kan inte passera pjäser eller pilar',
+      'Varje tur består av två moment: flytta först en amazon till en tom ruta och skjut sedan en pil från den rutan till en annan tom ruta; rutan där pilen landar blockeras permanent',
+      'Den spelare som saknar lagligt drag förlorar (några remier finns inte); vit gör första draget'
+    ]
   },
   'breakthrough': {
     zh: [
@@ -24183,6 +28543,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ruch to jeden krok do przodu lub jeden krok w bok (tylko na puste pole); jeśli przed nami po skosie stoi pionek przeciwnika, można go zbić.',
       'Dowolny pionek, który dotrze do ostatniego rzędu przeciwnika, wygrywa natychmiast; zbicie wszystkich pionków przeciwnika również wygrywa (brak remisów).',
     ],
+    uk: [
+      'Дошка 8×8, у кожної сторони по 16 фішок, що заповнюють два її ряди; білі внизу, чорні вгорі',
+      'За хід можна піти на одну клітинку прямо вперед або на одну клітинку ліворуч чи праворуч (лише на порожню клітинку); якщо по діагоналі попереду стоїть ворожа фішка, її можна з’їсти',
+      'Щойно будь-яка фішка доходить до останньої лінії суперника, ви одразу перемагаєте; перемога також зараховується, якщо з’їсти всі ворожі фішки (нічиїх немає)'
+    ],
+    sv: [
+      'Bräde 8×8 där varje sida har 16 pjäser som fyller sina två rader; vit står längst ner och svart längst upp',
+      'Ett drag är ett steg rakt framåt eller ett steg åt sidan (bara till en tom ruta); står en motståndarpjäs diagonalt framför får du slå den',
+      'Så fort en pjäs når motståndarens bakre rad vinner du direkt; du vinner också om du slår alla motståndarens pjäser (inga remier)'
+    ]
   },
   'konane': {
     zh: [
@@ -24245,6 +28615,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Potem gracze na zmianę przeskakują: przesuń swój pionek ortogonalnie przez sąsiedni pionek przeciwnika na puste pole, usuwając przeskoczonego pionka; w jednym ruchu dozwolone są wielokrotne przeskoki.',
       'Kto nie ma żadnego legalnego przeskoku, przegrywa; jeśli białe nie znajdą białego pionka sąsiadującego z pustym polem, czarne wygrywają natychmiast.',
     ],
+    uk: [
+      'Дошка 8×8 заповнена фішками, що чергуються (32 чорні + 32 білі); чорні ходять першими: спершу чорні прибирають будь-яку одну свою фішку, потім білі прибирають білу фішку, сусідню з порожньою клітинкою',
+      'Далі по черзі стрибають: своя фішка ходить по горизонталі чи вертикалі через сусідню фішку суперника на порожню клітинку, а перестрибнута фішка знімається; за один хід можна стрибати кілька разів поспіль',
+      'Сторона, якій нема куди стрибати, програє; якщо білі не можуть знайти білу фішку, сусідню з порожньою клітинкою, чорні перемагають одразу'
+    ],
+    sv: [
+      'Ett 8×8-bräde fyllt av omväxlande svarta och vita pjäser (32 svarta + 32 vita), där svart börjar; svart tar först bort valfri svart pjäs och sedan tar vit bort en vit pjäs intill den tomma rutan',
+      'Därefter turas spelarna om att hoppa: din pjäs hoppar rakt (upp, ner, vänster eller höger) över en intilliggande motståndarpjäs till en tom ruta, och pjäsen som hoppats över tas bort; flera hopp i rad är tillåtna under samma tur',
+      'Den spelare som inte har något lagligt hopp förlorar; hittar vit ingen vit pjäs intill en tom ruta vinner svart direkt'
+    ]
   },
   'tafl': {
     zh: [
@@ -24307,6 +28687,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Wszystkie piony poruszają się jak wieże (dowolna liczba pól w poziomie lub pionie, bez przeskakiwania przez piony); po ruchu, jeśli zamkniesz pion przeciwnika między swoim pionem a drugim swoim pionem lub krawędzią, ten pion przeciwnika jest zbity (król jest zbity tylko wtedy, gdy jest otoczony ze wszystkich czterech stron).',
       'Obrońca wygrywa, doprowadzając króla do dowolnego rogu; atakujący wygrywa, bijąc króla lub pozostawiając obrońcę bez legalnego ruchu.',
     ],
+    uk: [
+      'Дошка 11×11: король стоїть у центрі, 12 білих фішок захисників оточують його, а 24 чорні фішки нападників розставлені вздовж чотирьох країв',
+      'Усі фішки ходять, як тура (на будь-яку кількість клітинок по горизонталі чи вертикалі, без перестрибування через фішки); після ходу, якщо ворожу фішку затиснуто між «своєю фішкою + своєю фішкою/краєм», її з’їдають (короля з’їдають, лише коли його оточено з усіх чотирьох боків)',
+      'Захисники перемагають, коли доведуть короля до будь-якого з чотирьох кутів; нападники перемагають, коли з’їдять короля або позбавлять захисників усіх можливих ходів'
+    ],
+    sv: [
+      'Bräde 11×11: kungen står i mitten, försvararens 12 vita pjäser omger kungen och anfallarens 24 svarta pjäser står längs de fyra kanterna',
+      'Alla pjäser går som torn (hur många rutor som helst rakt, men utan att hoppa över pjäser); efter ett drag slås en motståndarpjäs om den kläms mellan din pjäs och en annan av dina pjäser eller kanten (kungen slås bara när den är omringad på alla fyra sidor)',
+      'Försvararen vinner när kungen nått något av de fyra hörnen; anfallaren vinner genom att slå kungen eller lämna försvararen utan lagliga drag'
+    ]
   },
   'beat_track': {
     zh: [
@@ -24369,6 +28759,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ocena: odchylenie ≤30 pikseli to Idealnie (+100), ≤60 pikseli to Dobrze (+60); jeśli przekroczy 60 pikseli bez dotknięcia, liczy się jako pudło i tracisz 1 życie.',
       'Gra kończy się, gdy wykorzystasz 3 życia; zalicz wszystkie nuty, aby wygrać, z bonusowymi punktami za pozostałe życia; trudność wpływa na prędkość spadania i gęstość nut.',
     ],
+    uk: [
+      'Чотири доріжки, ноти падають згори в такт; коли нота досягає лінії оцінювання, натискайте кнопку відповідної доріжки',
+      'Оцінювання: відхилення ≤30 пікселів — ідеально (+100), ≤60 пікселів — добре (+60); якщо нота пройшла лінію на 60 пікселів, а ви не натиснули, це пропуск і втрата 1 життя',
+      'Гра закінчується, коли вичерпано 3 життя; щоб пройти, прийміть усі ноти, а бонусні очки нараховуються за життя, що залишилися; складність впливає на швидкість падіння та щільність нот'
+    ],
+    sv: [
+      'Fyra spår där noter faller uppifrån i takt; när en not når bedömningslinjen trycker du på knappen för rätt spår',
+      'Bedömning: avvikelse ≤30 pixlar är perfekt (+100), ≤60 pixlar är bra (+60); har noten passerat linjen med 60 pixlar utan att du tryckt räknas det som miss och du förlorar 1 liv',
+      'Spelet tar slut när 3 liv är förbrukade; klara alla noter för att gå vidare, med bonuspoäng för kvarvarande liv; svårighetsgraden påverkar fallhastighet och noternas täthet'
+    ]
   },
   'kalah': {
     zh: [
@@ -24431,6 +28831,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Wybierz swój niepusty dołek, rozsiewaj kamienie pojedynczo zgodnie z ruchem wskazówek zegara (pomijając magazyn przeciwnika); jeśli ostatni kamień wpadnie do twojego magazynu, ruszasz ponownie; jeśli wpadnie do twojego pustego dołka, a przeciwległy nie jest pusty, zabierz oba do swojego magazynu.',
       'Gra kończy się, gdy sześć dołków jednej strony jest pustych; pozostałe kamienie trafiają do odpowiednich magazynów; ten, kto ma więcej kamieni w magazynie, wygrywa (remis przy równości).',
     ],
+    uk: [
+      'Дошка має 14 лунок: унизу ваші 6 лунок (праворуч — ваша комора), угорі 6 лунок суперника (ліворуч — його комора); на старті в кожній лунці по 4 камінці, ви ходите першими',
+      'Виберіть одну свою непорожню лунку й розкладіть по 1 камінцю в кожну наступну лунку за годинниковою стрілкою (оминая комору суперника); якщо останній камінець потрапив у вашу комору, ви ходите ще раз; якщо він потрапив у вашу порожню лунку, а лунка навпроти непорожня, забираєте обидві жмені до своєї комори',
+      'Гра закінчується, коли в однієї сторони спорожніли всі шість лунок, а камінці, що залишилися, переходять у відповідні комори; перемагає той, у кого в коморі більше камінців (за рівної кількості — нічия)'
+    ],
+    sv: [
+      'Brädet har 14 hålor: dina 6 hålor nederst (din kammare till höger) och motståndarens 6 hålor överst (deras kammare till vänster); varje håla börjar med 4 stenar och du gör första draget',
+      'Välj en av dina egna icke-tomma hålor och fördela 1 sten i taget medurs i varje håla (hoppa över motståndarens kammare); landar sista stenen i din egen kammare får du ett nytt drag; landar den i en tom håla hos dig och hålan mittemot inte är tom tar du båda till din kammare',
+      'Spelet slutar när en sidas sex hålor är helt tomma, och kvarvarande stenar går till respektive kammare; den med flest stenar i sin kammare vinner (lika många ger oavgjort)'
+    ]
   },
   'abalone': {
     zh: [
@@ -24493,6 +28903,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'W każdym ruchu przesuń jeden ze swoich pionków (na jedno z 6 sąsiednich pól) lub popchnij prostą linię 2–3 swoich pionków o 1 pole w tym kierunku; przy zderzeniu z przeciwnikiem możesz pchać tylko, gdy twoja liczba jest większa (większość pcha mniejszość), a jeśli ostatni popchnięty pionek przeciwnika znajdzie się poza planszą, zostaje usunięty.',
       'Wygrywasz, wypychając 6 pionków przeciwnika z planszy; jeśli obie strony wykonają 80 kolejnych ruchów bez usunięcia, jest remis.',
     ],
+    uk: [
+      'Шестикутна дошка на 61 клітинку; ви граєте чорними (14 фішок унизу) й ходите першими, комп’ютер — білими (14 фішок угорі)',
+      'За хід перемістіть одну свою фішку (на будь-яку з 6 сусідніх клітинок) або посуньте 2–3 свої фішки, вишикувані в пряму лінію, на 1 клітинку вздовж неї; якщо на шляху суперник, штовхати можна, лише коли ваших фішок більше (більшість штовхає меншість), а якщо за останньою виштовхнутою фішкою суперника вже край дошки, її скидають із дошки',
+      'Щоб перемогти, виштовхніть із дошки 6 фішок суперника; якщо обидві сторони зробили 80 ходів поспіль без жодного виштовхування — нічия'
+    ],
+    sv: [
+      'Ett hexagonalt bräde med 61 rutor; du spelar svart (14 pjäser nedtill) och börjar, datorn spelar vitt (14 pjäser upptill)',
+      'Varje tur flyttar du 1 av dina pjäser (till någon av 6 angränsande rutor) eller skjuter en rak rad på 2–3 egna pjäser 1 ruta framåt längs linjen; kolliderar du med motståndaren får du bara skjuta om du har fler pjäser (majoritet skjuter minoritet), och om motståndarens sista undanträngda pjäs hamnar utanför brädet tas den bort',
+      'Du vinner genom att skjuta ut 6 av motståndarens pjäser från brädet; om båda sidorna gör 80 drag i rad utan att någon pjäs åker ut blir det oavgjort'
+    ]
   },
   'domineering': {
     zh: [
@@ -24555,6 +28975,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na zmianę klikasz dwa pola, aby położyć swoje domino: najpierw pierwsze pole, potem sąsiednie drugie; zajęte pola nie mogą być użyte i nie można pominąć ruchu.',
       'Jeśli w swojej turze nie masz żadnego pionowego domina do położenia, przegrywasz (bez remisów); jeśli komputer nie ma poziomego domina do położenia, wygrywasz.',
     ],
+    uk: [
+      'Дошка 8×8; ви граєте вертикальними доміно й ходите першими (кожне займає дві сусідні клітинки одна над одною), комп’ютер — горизонтальними (кожне займає дві сусідні клітинки ліворуч і праворуч)',
+      'По черзі натискайте дві клітинки, щоб поставити своє доміно: спершу першу клітинку, потім сусідню з нею другу; зайняті клітинки використовувати не можна, пропускати хід теж не можна',
+      'Якщо у ваш хід немає куди покласти жодне вертикальне доміно, ви програєте (нічиїх немає); якщо жодного горизонтального доміно не може покласти комп’ютер — ви перемагаєте'
+    ],
+    sv: [
+      'Bräde 8×8; du spelar vertikala dominobrickor och börjar (varje bricka täcker två rutor ovanför varandra), datorn spelar horisontella (varje bricka täcker två rutor bredvid varandra)',
+      'Turvis trycker ni på två rutor för att lägga er dominobricka: först den första rutan, sedan en angränsande andra ruta; upptagna rutor får inte användas och du får inte hoppa över draget',
+      'Om du inte har någon vertikal bricka att lägga på din tur förlorar du (inga remier); kan datorn inte lägga någon horisontell bricka vinner du'
+    ]
   },
   'chomp': {
     zh: [
@@ -24617,6 +29047,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'W każdej turze kliknij niezjedzony kawałek: on sam, wszystkie kawałki na prawo od niego w tym samym rzędzie oraz wszystkie kawałki pod nim w kolumnach nie wcześniejszych niż jego są zjadane razem (pozostały kształt zawsze przylega do lewego górnego rogu).',
       'Kto zje zatruty kawałek, przegrywa; gdy jest twoja tura i został tylko zatruty kawałek, przegrywasz.',
     ],
+    uk: [
+      'Квадратна шоколадка 8×8, верхній лівий шматочок якої отруєний; ви ходите першими й по черзі з’їдаєте звичайні шматочки',
+      'Щоразу натискайте на один нез’їдений шматочок: він сам, усі шматочки праворуч від нього в тому самому рядку та всі шматочки під ним у стовпцях не лівіше від нього з’їдаються разом (форма, що залишилася, завжди прилягає до верхнього лівого кута)',
+      'Хто з’їсть отруєний шматочок, той програє; коли доходить черга до гравця, у якого залишився лише отруєний шматочок, він програв'
+    ],
+    sv: [
+      'En kvadratisk chokladkaka på 8×8 där biten uppe till vänster är förgiftad; du börjar och ni äter turvis vanliga bitar',
+      'Varje gång trycker du på en bit som inte ätits upp: den själv, alla bitar till höger om den i samma rad och alla bitar nedanför den i kolumner som inte ligger längre till vänster äts upp tillsammans (formen som blir kvar ligger alltid an mot övre vänstra hörnet)',
+      'Den som äter den förgiftade biten förlorar; när det är din tur och bara den förgiftade biten återstår har du förlorat'
+    ]
   },
   'yahtzee': {
     zh: [
@@ -24679,6 +29119,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Po rzucie (lub decyzji o wcześniejszym zatrzymaniu) zaznacz puste pole w tabeli: górna sekcja \'Jedynki–Szóstki\' zapisuje sumę kości z tą liczbą; jeśli górna suma ≥63, bonus 35 punktów.',
       'Dolna sekcja: Trójka/Kareta zapisuje sumę wszystkich 5, jeśli 3 lub 4 takie same; Full (3+2) 25; Mały strit 30; Duży strit 40; Yahtzee (5 takich samych) 50; Szansa zapisuje sumę wszystkich 5; niespełnione pola dają 0; po wypełnieniu 13 pól przez każdego, wyższa suma wygrywa.',
     ],
+    uk: [
+      'За хід можна кидати кубики щонайбільше 3 рази: спершу кидають 5 кубиків, потім можна натискати на кубики, щоб «залишити» їх (вони стають фіолетовими), і натиснути «Кинути», щоб перекинути лише ті, які не залишили',
+      'Після кидків (або якщо вирішили зупинитися раніше) натисніть на незаповнену клітинку в таблиці очок: у верхньому блоці «Одиниці–Шістки» записують суму кубиків із відповідною кількістю очок, а якщо сума верхнього блоку ≥63, нараховується бонус 35 очок',
+      'Нижній блок: «трійка»/«четвірка» — якщо є 3 або 4 однакові, записують суму всіх 5 кубиків; фул-хаус (3+2) — 25 очок; малий стрит — 30; великий стрит — 40; ятзі (5 однакових) — 50; «шанс» — сума всіх 5 кубиків; клітинка, умову якої не виконано, дає 0 очок; коли обидва гравці заповнили по 13 клітинок, перемагає той, у кого більша загальна сума'
+    ],
+    sv: [
+      'Du får slå tärningarna högst 3 gånger per tur: först slås 5 tärningar, sedan kan du trycka på tärningar för att ”behålla” dem (de blir lila) och trycka på ”Slå” för att bara slå om de som inte behålls',
+      'Efter slagen (eller om du väljer att sluta i förtid) trycker du på en tom ruta i poängkortet: i övre delen ”Ettor–Sexor” skriver du summan av tärningarna med det antalet ögon, och om summan i övre delen är ≥63 får du 35 bonuspoäng',
+      'Nedre delen: tre/fyra lika ger summan av alla 5 tärningarna om 3 eller 4 är lika; kåk (3+2) ger 25 poäng; liten stege 30; stor stege 40; yacht (5 lika) 50; chans ger summan av alla 5 tärningarna; en ruta vars villkor inte uppfylls ger 0 poäng; när båda fyllt i sina 13 rutor vinner den med högst totalpoäng'
+    ]
   },
   'crazy_eights': {
     zh: [
@@ -24741,6 +29191,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ósemka to dżoker: zagraj ją w dowolnym momencie, gracz wybiera następny kolor; jeśli nie możesz zagrać, dotknij \'Dobierz\', aby dobrać 1 kartę, a twoja tura się kończy (jeśli talia się skończy, przetasuj stos odrzuconych oprócz wierzchniej karty).',
       'Pierwsza osoba, która opróżni rękę, wygrywa (ty lub komputer).',
     ],
+    uk: [
+      '52 карти, кожному роздають по 5, а з колоди відкривають одну верхню карту; у свій хід кладіть карту тієї самої масті або того самого рангу, що й верхня карта',
+      '8 — універсальна карта: її можна класти будь-коли, і той, хто її поклав, називає масть, яку треба підтримувати далі; якщо підхожої карти немає, натисніть «Взяти карту», щоб взяти 1 карту, після чого ваш хід закінчується (коли колода спорожніє, скид, крім верхньої карти, перетасовують назад)',
+      'Перемагає той, хто першим позбудеться всіх карт на руці (ви або комп’ютер)'
+    ],
+    sv: [
+      '52 kort, 5 kort var på hand och ett översta kort vänds från högen; på din tur lägger du ett kort i samma färg eller med samma valör som det översta kortet',
+      '8 är en joker: den får läggas när som helst och den som lägger den bestämmer vilken färg som ska följa; har du inget spelbart kort trycker du på ”Dra” för att dra 1 kort, och sedan är din tur slut (när högen är tom blandas kastbunken om utom det översta kortet)',
+      'Den som först blir av med alla kort på hand vinner (du eller datorn)'
+    ]
   },
   'go_fish': {
     zh: [
@@ -24803,6 +29263,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'W swojej turze wskaż kartę z ręki i zapytaj przeciwnika, czy ma tę wartość. Jeśli tak, oddaje ci wszystkie i możesz pytać dalej. Jeśli nie, dobierz 1 kartę; jeśli to pytana wartość, możesz kontynuować, w przeciwnym razie tura przechodzi na przeciwnika.',
       'Gdy jest twoja tura i nie masz kart, najpierw dobierz 1. Jeśli stos też jest pusty, gra się kończy. Wygrywa ten, kto ma więcej książek (cztery takie same); remis przy równej liczbie.',
     ],
+    uk: [
+      'З 52 карт кожному роздають по 7, решта — колода; щойно на руці збираються 4 карти одного рангу, вони одразу автоматично утворюють «книжку»',
+      'У свій хід натисніть на карту на руці й запитайте суперника, чи є в нього такий ранг: якщо є — він віддає всі такі карти, і ви запитуєте далі; якщо ні — берете 1 карту з колоди, і коли вона того самого рангу, що й запитаний, можете запитувати далі, інакше хід переходить до суперника',
+      'Якщо до когось дійшла черга, а на руці в нього немає карт, він спершу бере 1 карту; якщо й колода порожня, гра закінчується: перемагає той, у кого більше «книжок» (чотири карти одного рангу), а за рівної кількості — нічия'
+    ],
+    sv: [
+      'Av 52 kort får varje spelare 7 på hand och resten bildar dragningshögen; så fort du har 4 kort av samma valör på hand bildar de genast automatiskt en ”bok”',
+      'På din tur pekar du på ett kort på hand och frågar motståndaren om den valören finns: har motståndaren den får du alla sådana kort och får fråga igen; saknar motståndaren den drar du 1 kort från högen – matchar det den efterfrågade valören får du fråga igen, annars går turen över till motståndaren',
+      'Om det är din tur men du saknar kort på hand drar du först 1 kort; är även högen tom avslutas spelet, och den med flest böcker (fyra kort av samma valör) vinner, medan lika många ger oavgjort'
+    ]
   },
   'old_maid': {
     zh: [
@@ -24865,6 +29335,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'W swojej turze dotknij zakrytej karty przeciwnika, aby ją dobrać: jeśli pasuje wartością do karty w twojej ręce, natychmiast odrzuć parę i dobieraj ponownie; jeśli nie, tura przechodzi na przeciwnika.',
       'Pierwszy, który opróżni rękę, wygrywa (ostatnia pozostała karta przeciwnika to joker „żółw”).',
     ],
+    uk: [
+      '53 карти (52 стандартні + 1 джокер 🃏): у гравця на старті 27 карт, у комп’ютера — 26; після роздачі всі пари однакового рангу на руці автоматично скидаються (незалежно від масті)',
+      'У свій хід натисніть на одну закриту карту суперника й витягніть її: якщо витягнута карта має той самий ранг, що й якась карта на руці, ви одразу скидаєте пару й тягнете далі; якщо пари немає — хід переходить до суперника',
+      'Перемагає той, хто першим позбудеться всіх карт на руці (остання карта, що лишилася в суперника, — це джокер, «черепаха»)'
+    ],
+    sv: [
+      '53 kort (52 vanliga + 1 joker 🃏): spelaren börjar med 27 kort och datorn med 26; efter given slängs alla par med samma valör på hand automatiskt (oavsett färg)',
+      'På din tur trycker du på ett av motståndarens kort med baksidan uppåt och drar det: matchar det ett kort på din hand i valör lägger du genast ut paret och drar igen; blir det inget par går turen över till motståndaren',
+      'Den som först blir av med alla kort på hand vinner (motståndarens sista kvarvarande kort är jokern, ”sköldpaddan”)'
+    ]
   },
   'farkle': {
     zh: [
@@ -24927,6 +29407,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Po wyborze możesz \'zatrzymać i zapisać\' (dodaj narastającą sumę tury + wybrane do wyniku, zakończ turę) lub \'zablokować i rzucić ponownie\' (rzuć ponownie niezablokowanymi kośćmi; jeśli wszystkie zablokowane, rzuć wszystkimi 6); jeśli nowy rzut nie ma żadnej punktującej kombinacji, przepadasz i tracisz narastającą sumę.',
       'Pierwszy, kto osiągnie 5000 punktów, wygrywa (sprawdzane przy zatrzymaniu w swojej turze).',
     ],
+    uk: [
+      'Спершу за хід кидають 6 кубиків; виберіть набір кубиків, що приносять очки: одна 1 = 100, одна 5 = 50; три однакові — 200–600 (три одиниці — 300); чотири/п’ять/шість однакових — 1000/2000/3000; стрит 1–6 за один кидок — 1500; три пари — 1500',
+      'Вибрані кубики можна «зупинитися й записати» (накопичене за хід + вибране додається до загального рахунку, хід завершується) або «зафіксувати й перекинути» (перекидаються лише незафіксовані кубики; якщо зафіксовано всі, перекидають усі 6); якщо після нового кидка немає жодної комбінації, що дає очки, ви «згоряєте» і накопичене за хід згорає',
+      'Перемагає той, хто першим доведе загальний рахунок до 5000 очок (зараховується, коли ви зупиняєтеся й записуєте очки у свій хід)'
+    ],
+    sv: [
+      'Varje tur slår du först 6 tärningar; välj en grupp tärningar som ger poäng: enstaka 1 = 100, enstaka 5 = 50; tre lika 200–600 (tre ettor 300); fyra/fem/sex lika 1000/2000/3000; stege 1–6 i ett slag 1500; tre par 1500',
+      'Efter valet kan du ”stanna och räkna in” (pågående turpoäng + det valda läggs till totalen och turen avslutas) eller ”låsa och slå om” (tärningar som inte är låsta slås om; är alla låsta slås alla 6 om); om nästa slag inte ger någon poänggivande kombination spricker du och turpoängen förloras',
+      'Den som först når 5000 poäng totalt vinner (avgörs när du stannar och räknar in på din tur)'
+    ]
   },
   'toadfrog': {
     zh: [
@@ -24989,6 +29479,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dotknij pionka: jeśli jest tylko jeden legalny ruch, porusza się automatycznie; jeśli są dwa, dotknij podświetlonego pustego pola. Ropuchy tylko w prawo, żaby tylko w lewo; przesuń na sąsiednie puste pole lub przeskocz przez sąsiedni pionek przeciwnika (nie przez własny).',
       'Optymalna liczba ruchów na poziom to \'pary² + 2×pary\': 2 pary=8, 3=15, 4=24, 5=35. \'Podpowiedź\' używa BFS, pokazuje minimalną pozostałą liczbę ruchów i podświetla następny ruch; \'Cofnij\' może cofnąć (nie po ukończeniu).',
     ],
+    uk: [
+      'Старт: T…T _ F…F (T = ропуха, F = жабка, посередині лише одна вільна клітинка); мета — повністю поміняти сторони: F…F _ T…T',
+      'Натисніть на фішку: якщо в неї лише один можливий хід, вона піде автоматично; якщо два — натисніть на підсвічену порожню клітинку. Ропухи рухаються лише праворуч, жабки — лише ліворуч; можна ковзнути на сусідню порожню клітинку або перестрибнути через одну сусідню фішку суперника на порожню клітинку (через свою стрибати не можна)',
+      'Оптимальна кількість ходів на кожному рівні — «кількість пар² + 2×кількість пар»: 2 пари — 8 ходів, 3 — 15, 4 — 24, 5 — 35. «Підказка» за допомогою BFS (пошуку в ширину) показує, скільки щонайменше ходів залишилося, і підсвічує наступний хід; «Скасувати хід» повертає назад (після завершення скасувати не можна)'
+    ],
+    sv: [
+      'Start: T…T _ F…F (T = padda, F = groda, med bara en tom ruta i mitten); målet är att byta sidor helt: F…F _ T…T',
+      'Tryck på en pjäs: finns bara ett lagligt drag flyttar den automatiskt; finns två trycker du på den markerade tomma rutan. Paddor går bara åt höger, grodor bara åt vänster; du kan glida in i en intilliggande tom ruta eller hoppa över en intilliggande motståndarpjäs till den tomma rutan (du får inte hoppa över samma sort)',
+      'Varje nivås optimala antal drag är ”antal par² + 2×antal par”: 2 par = 8 drag, 3 = 15, 4 = 24, 5 = 35. ”Ledtråd” använder BFS för att visa minsta antal återstående drag och markerar nästa drag; ”Ångra” tar tillbaka draget (inte efter att nivån är klar)'
+    ]
   },
   'shutbox': {
     zh: [
@@ -25051,6 +29551,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Jeśli z pozostałych kart nie da się ułożyć sumy z rzutu, \'pękasz\': twoja tura kończy się, pozostała suma = suma niezakrytych kart; potem komputer zaczyna swoją turę (rzuca aż zakryje lub pęknie); kto pierwszy zakryje wszystkie dziewięć, natychmiast wygrywa.',
       'Jeśli obaj pękną, wygrywa mniejsza pozostała suma, remis przy równości. \'Podpowiedź\' pokazuje optymalną wartość oczekiwaną, które karty zakryć; \'Rzuć\' świeci się w twojej turze; \'Restart\' zaczyna od nowa.',
     ],
+    uk: [
+      'У кожної сторони по дев’ять відкритих карт із числами 1–9. У свій хід ви раз за разом кидаєте два кубики: сума очок — це ціль, і ви закриваєте її своїми ще відкритими картами на столі — можна взяти одну карту, що дорівнює сумі, або кілька карт, що в сумі дають цю суму; натискайте на карти, щоб вибирати чи скасовувати вибір, а коли сума вибраних чисел точно дорівнює випалому значенню, вони закриваються автоматично',
+      'Якщо якийсь кидок не можна скласти з решти карт, ви «зриваєтеся»: ваш хід закінчується, а сума, що залишилася, дорівнює сумі чисел на ще не закритих картах; потім комп’ютер починає свій хід (так само кидає, доки не закриє все або не «зірветься»); хто першим закриє всі дев’ять карт, той одразу перемагає',
+      'Якщо «зірвалися» обоє, перемагає той, у кого менша сума залишку, а за рівних сум — нічия. «Підказка» за оптимальним математичним сподіванням підкаже, які карти закрити цього кроку; «Кинути» підсвічується, коли настає ваш хід; «Почати заново» починає гру спочатку'
+    ],
+    sv: [
+      'Varje sida har nio uppvända kort med siffrorna 1–9. På din tur slår du två tärningar om och om igen: summan är ditt mål, och du använder dina fortfarande uppvända kort på bordet för att matcha den – välj antingen ett kort som motsvarar summan eller flera kort som tillsammans blir summan; tryck på korten för att välja och avmarkera, och när summan av de valda siffrorna exakt stämmer stängs de automatiskt',
+      'Om ett slag inte går att bilda med de kort som återstår så ”spricker” du: din tur tar slut och din kvarvarande summa är summan av siffrorna på de kort som inte stängts; sedan tar datorn sin tur (den slår tills den stänger alla eller spricker); den som först stänger alla nio kort vinner genast',
+      'Om båda spricker vinner den med lägst kvarvarande summa, och lika summa ger oavgjort. ”Ledtråd” visar med optimalt förväntat värde vilka kort du bör stänga nu; ”Slå” tänds när det är din tur; ”Starta om” börjar om från början'
+    ]
   },
   'thirty': {
     zh: [
@@ -25113,6 +29623,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'To gra \'bierz 1–3, kto weźmie ostatnią, wygrywa\': aby wygrać, kończ każdą rundę na wielokrotności 4 plus 2—2, 6, 10, 14, 18, 22, 26, 30; na start powiedz 1 i 2, aby zająć pozycję wygrywającą.',
       '\'Podpowiedź\' mówi, ile liczb teraz podać, aby wrócić na pozycję wygrywającą (jeśli przeciwnik tam stoi, radzi czekać na błąd); \'Reset\' zaczyna od nowa. Komputer: łatwy losuje 1–3, średni zawsze 3, trudny zawsze zajmuje pozycję wygrywającą.',
     ],
+    uk: [
+      'Починаючи з 1, по черзі називають числа: у свій хід можна назвати наступні 1, 2 або 3 послідовні цілі числа (обов’язково продовжуючи після попереднього числа, без пропусків); хто назве 30, той перемагає',
+      'Це гра на забирання, де за хід беруть 1–3 предмети й перемагає той, хто взяв останній: щоб виграти, завершуйте кожен свій хід на числі, що дорівнює кратному 4 плюс 2 — 2, 6, 10, 14, 18, 22, 26, 30; на старті назвіть 1 і 2, і ви одразу займете виграшну позицію',
+      '«Підказка» розповість, скільки чисел назвати зараз, щоб повернути виграшну позицію (якщо суперник уже на ній, вона підкаже чекати на його помилку); «Почати заново» починає гру спочатку. Три рівні комп’ютера: легкий називає 1–3 числа випадково, звичайний щоразу намагається назвати 3, складний завжди забирає виграшну позицію'
+    ],
+    sv: [
+      'Med start från 1 turas ni om att säga tal: på din tur får du säga de kommande 1, 2 eller 3 heltalen i följd (du måste fortsätta efter det förra talet, utan att hoppa över något); den som säger 30 vinner',
+      'Det här är ett plockespel där man tar 1–3 saker per tur och den som tar den sista vinner: för att vinna avslutar du varje tur på ett tal som är en multipel av 4 plus 2 – 2, 6, 10, 14, 18, 22, 26, 30; börja med att säga 1 och 2 så har du säkrat den vinnande positionen',
+      '”Ledtråd” säger hur många tal du ska säga nu för att ta tillbaka den vinnande positionen (står motståndaren redan där uppmanas du att vänta på ett misstag); ”Starta om” börjar om. Datorn har tre nivåer: Lätt säger 1–3 tal slumpmässigt, Normal försöker säga 3 varje gång, Svår tar alltid den vinnande positionen'
+    ]
   },
   'rps': {
     zh: [
@@ -25175,6 +29695,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Wygrywa ten, kto pierwszy wygra 3 rundy (maks. 5). Kliknij jeden z trzech dużych przycisków; każda runda pokazuje wybory, zwycięzcę i symbol (✅ Ty wygrywasz / ❌ Komputer wygrywa / ➖ Remis).',
       'Komputer uczy się twoich nawyków: normalny poziom liczy, który gest używasz najczęściej i kontruje go; trudny zapamiętuje też \'co zwykle robisz po swoim ostatnim ruchu\', by przewidzieć następny (tylko z historii, nie podgląda tej rundy). Aby wygrać trudny, twoje ruchy nie mogą mieć wyraźnego wzorca!',
     ],
+    uk: [
+      'Кожна сторона показує один жест: ✊ камінь, ✌️ ножиці, ✋ папір. Камінь б’є ножиці, ножиці б’ють папір, папір б’є камінь; якщо обидва однакові — нічия, цей раунд не приносить очок, і все одразу починається знову',
+      'Перемагає той, хто першим виграє 3 раунди (максимум п’ять раундів). Щоб зробити хід, натисніть одну з трьох великих кнопок унизу; у кожному раунді показують, що показали обидві сторони, хто виграв, а також позначку результату (✅ ви / ❌ комп’ютер / ➖ нічия)',
+      'Комп’ютер вивчає ваші звички: звичайний рівень рахує, який жест траплявся у вас найчастіше, і протиставляє саме йому контржест; складний рівень ще й запам’ятовує, що ви найчастіше показуєте після вашого попереднього жесту, щоб передбачити наступний хід (використовуються лише минулі записи, без підглядання в поточний раунд). Щоб перемогти складний рівень, робіть свої ходи непередбачуваними!'
+    ],
+    sv: [
+      'Varje sida visar en gest: ✊ sten, ✌️ sax, ✋ påse. Sten slår sax, sax slår påse, påse slår sten; visar båda samma blir det oavgjort, rundan ger inga poäng och ni börjar genast om',
+      'Den som först vinner 3 rundor vinner matchen (högst fem rundor). Tryck på en av de tre stora knapparna nedan för att spela; varje runda visar vad båda visade, vem som vann och en symbol för resultatet (✅ du / ❌ datorn / ➖ oavgjort)',
+      'Datorn lär sig dina vanor: på Normal räknar den ut vilken gest du använt oftast och kontrar den; på Svår minns den dessutom vad du oftast spelar efter ditt senaste drag för att förutspå nästa (den använder bara historiken och tjuvkikar inte på den här rundan). För att slå Svår måste du göra dina drag oförutsägbara!'
+    ]
   },
   'bulls_cows': {
     zh: [
@@ -25237,6 +29767,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Wygrywasz przy 4A0B; maksymalnie 8 prób. Np. zgadnięcie 1234 daje 1A2B: jedna cyfra jest na właściwym miejscu, jedna jest w odpowiedzi, ale na złym. Każda informacja zwrotna pozwala wykluczyć niemożliwe kombinacje.',
       '\'Podpowiedź\' najpierw oblicza wszystkie możliwe odpowiedzi (kandydatów), potem poleca najbardziej wartościową czterocyfrową liczbę i mówi, \'ile kandydatów zostanie nawet przy najgorszej informacji zwrotnej\'—im mniejsza liczba, tym bardziej informacyjny strzał. Poziom łatwy poleca tylko jednego kandydata; normalny i trudny wybierają lepszy strzał z kandydatów lub stałej puli startowej według najgorszego przypadku (trudny dodatkowo rozstrzyga remis równomiernością rozkładu). Po wpisaniu kliknij \'Usuń\', aby cofnąć, \'Restart\' generuje nowe zadanie.',
     ],
+    uk: [
+      'Комп’ютер загадує чотиризначне число без повторів цифр (першою може бути 0). Щоразу ви вводите чотиризначне число без повторів як здогад, а комп’ютер відповідає, скільки A і скільки B: A означає, що цифра вгадана й стоїть на своєму місці, B — що цифра вгадана, але не на своєму місці',
+      'Ви перемагаєте, коли отримаєте 4A0B; загалом можна зробити щонайбільше 8 спроб. Наприклад, здогад 1234 і відповідь 1A2B означають, що одна цифра стоїть на правильному місці, а ще одна є у відповіді, але на іншому місці. Кожен відгук допомагає відкидати неможливі комбінації цифр',
+      '«Підказка» спершу обчислює всі ще можливі відповіді (кандидатів), а потім радить найдоцільніше чотиризначне число й повідомляє, «скільки кандидатів залишиться навіть за найгіршого відгуку» — що менше це число, то більше інформації дає спроба. Легкий рівень радить лише одного з кандидатів, що залишилися; звичайний і складний обирають кращий здогад серед кандидатів або з фіксованого стартового пулу за найгіршим випадком (складний ще й розв’язує нічиї за рівномірністю розподілу). Після введення натисніть «Видалити», щоб стерти цифру, а «Почати заново» видасть нове завдання'
+    ],
+    sv: [
+      'Datorn tänker på ett fyrsiffrigt tal utan upprepade siffror (första siffran får vara 0). Varje gång du gissar skriver du in ett fyrsiffrigt tal utan upprepningar och datorn svarar med hur många A och hur många B: A betyder rätt siffra på rätt plats, B betyder rätt siffra men på fel plats',
+      'Du vinner när du får 4A0B, och du har högst 8 gissningar på dig. Till exempel: gissningen 1234 ger 1A2B, vilket betyder att en siffra står på rätt plats och en annan finns i svaret men på fel plats. Varje återkoppling hjälper dig att utesluta omöjliga sifferkombinationer',
+      '”Ledtråd” räknar först ut alla svar som fortfarande är möjliga (kandidaterna) och rekommenderar sedan det bästa fyrsiffriga talet att gissa, med uppgift om hur många kandidater som återstår även vid sämsta tänkbara svar – ju lägre tal, desto mer information ger gissningen. Lätt nivå rekommenderar en av de återstående kandidaterna; Normal och Svår väljer bättre gissningar bland kandidaterna eller ur en fast startpool utifrån värsta fallet (Svår avgör dessutom lika fall efter hur jämn fördelningen är). Tryck på ”Radera” för att ta bort en siffra och på ”Starta om” för en ny uppgift'
+    ]
   },
   'lemonade': {
     zh: [
@@ -25299,6 +29839,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Koszt przygotowania kubka to 1 moneta, niesprzedane kubki przepadają tego dnia; przychód ze sprzedaży to twoja cena. Im cieplej i słoneczniej, tym więcej chętnych; im wyższa cena, tym mniej kupujących—rzeczywisty popyt waha się ±30% wokół prognozy.',
       '\'Podpowiedź\' to doradca: oblicza oczekiwany zysk dla wszystkich dostępnych kombinacji zapasu i ceny (uśredniając popyt od −30% do +30% punkt po punkcie), poleca kombinację o najwyższym oczekiwanym zysku i podaje przewidywany popyt oraz zysk. Poniżej 10 monet nie możesz kupić zapasów i zamykasz wcześniej; po 7 dniach więcej niż 40 monet to zysk, \'restart\' zaczyna nowe 7 dni.',
     ],
+    uk: [
+      'Ви відкрили невеличку крамницю лимонаду й працюєте 7 днів, маючи на старті 40 монет. Щодня спершу дивіться на погоду й температуру, потім вибирайте з готових варіантів «кількість порцій у запасі» та «ціну за порцію» й натискайте «Відкрити крамницю», щоб підбити підсумок дня',
+      'Кожна порція в запасі коштує 1 монету, а непроданий запас того ж дня пропадає; дохід від однієї проданої порції дорівнює вашій ціні. Що спекотніша й сонячніша погода, то більше охочих випити; що вища ціна, то менше покупців — а фактичний попит ще й відхиляється від прогнозу приблизно на три десятих в обидва боки',
+      '«Підказка» — це ваш консультант із бізнесу: вона обчислює очікуваний прибуток для всіх доступних за ціною комбінацій запасу й ціни (усереднюючи коливання попиту від −30% до +30% по точках), радить комбінацію з найвищим очікуваним прибутком і показує очікуваний попит та очікуваний прибуток. Якщо коштів менше ніж 10 монет, закупитися вже не вийде й крамниця зачиниться достроково; якщо через 7 днів готівки більше, ніж 40 монет на старті, ви в прибутку; «Почати заново» запускає нові 7 днів'
+    ],
+    sv: [
+      'Du driver en liten lemonadkiosk i 7 dagar och börjar med 40 mynt. Varje dag tittar du först på dagens väder och temperatur, väljer sedan ”antal portioner i lager” och ”pris per portion” bland förvalen och trycker på ”Öppna butiken” för att göra upp dagens affärer',
+      'Varje portion i lager kostar 1 mynt och osålda portioner blir värdelösa samma dag; intäkten per såld portion är ditt pris. Ju varmare och soligare väder, desto fler vill dricka; ju högre pris, desto färre köpare – och den faktiska efterfrågan varierar dessutom ungefär tre tiondelar upp eller ner från det beräknade värdet',
+      '”Ledtråd” är din affärsrådgivare: den räknar ut förväntad vinst för alla lager- och priskombinationer du har råd med (genom att medelvärdesbilda efterfrågevariationen från −30% till +30%), rekommenderar den kombination som ger högst förväntad vinst och visar förväntad efterfrågan och förväntad vinst. Har du mindre än 10 mynt kan du inte fylla på lagret och stänger tidigare; efter 7 dagar har du tjänat pengar om kassan är större än startkapitalet på 40 mynt, och ”Starta om” börjar på 7 nya dagar'
+    ]
   },
   'whac': {
     zh: [
@@ -25361,6 +29911,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Po 30 sekundach cel decyduje o zaliczeniu: Łatwy 8, Normalny 12, Trudny 16. Im wyższy poziom, tym krócej kret jest widoczny (1000/850/650 ms) i krótsza przerwa do następnego (700/560/420 ms), więc cel też jest wyższy.',
       'Każdy kret jest widoczny mniej niż sekundę — kliknij natychmiast, gdy zobaczysz 🐹! „Restart” zeruje wynik i wraca do stanu oczekiwania; po rundzie pokazane są trafienia i pudła, oraz zapisany wynik i doświadczenie.',
     ],
+    uk: [
+      'Натисніть «Почати гру», щоб запустити відлік 30 секунд. У лунках сітки 3×3 випадково з’являється один кротеня (ніколи не з тієї самої лунки двічі поспіль); натисніть на нього, поки він визирає, щоб отримати 1 очко — і він одразу ховається; натискання на порожню лунку очок не знімає',
+      'Після завершення 30 секунд проходження визначають за цільовими очками: легко — 8 очок, звичайно — 12, складно — 16. Що вища складність, то коротший час, який кротеня лишається на видноті (1000 / 850 / 650 мілісекунд), і коротша пауза до наступної появи (700 / 560 / 420 мілісекунд), тому й цільові очки більші',
+      'Кожне кротеня від появи до зникнення лишається менше ніж на секунду — побачивши 🐹, натискайте негайно! «Почати заново» скидає очки й повертає гру в стан очікування старту; наприкінці раунду показують кількість влучань і промахів, а також записують очки й досвід за цю гру'
+    ],
+    sv: [
+      'Tryck på ”Starta spelet” för att starta en 30-sekunderstimer. I hålen i ett 3×3-rutnät tittar slumpmässigt en mullvad upp (aldrig från samma hål två gånger i rad); trycker du på den medan den syns får du 1 poäng och den gömmer sig genast; att trycka på ett tomt hål kostar inget',
+      'Efter 30 sekunder avgörs det om du klarat spelet utifrån målpoängen: Lätt 8 poäng, Normal 12, Svår 16. Ju högre svårighetsgrad, desto kortare tid syns mullvaden (1000 / 850 / 650 ms) och desto kortare blir pausen innan nästa gång (700 / 560 / 420 ms), vilket är anledningen till att målpoängen är högre',
+      'Varje mullvad syns i mindre än en sekund från att den tittar upp tills den göms – ser du 🐹 gäller det att trycka direkt! ”Starta om” nollställer poängen och återställer spelet till startläget; i slutet av en runda visas antal träffar och bommar, och dina poäng och erfarenhet för rundan sparas'
+    ]
   },
   'slingshot': {
     zh: [
@@ -25423,6 +29983,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Grawitacja to 10 m/s², tor strzały to parabola: y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Podstaw x=d, aby uzyskać wysokość y na odległości tarczy; |y−h| ≤ tolerancja to trafienie. Tolerancja i wymagane trafienia: Łatwy 0.5 m / 2 strzały, Normalny 0.3 m / 3 strzały, Trudny 0.18 m / 4 strzały.',
       '\'Podpowiedź\' to doradca fizyczny: przegląda 25 kombinacji kąt×prędkość, najpierw wybiera trafiające, potem najmniejszy błąd, i mówi \'na d m strzała ma wysokość ok. y m, środek h m, błąd e m\'. Każda strzała pokazuje twój wybór, przewidywaną wysokość, błąd i trafienie; po 5 strzałach podsumowanie; \'Restart\' zaczyna nową rundę.',
     ],
+    uk: [
+      'Це гра на влучання в ціль із фізики польоту тіла: у кожній грі 5 стріл, а в кожної мішені є відстань d (8–20 метрів) і висота центра h (метрів). Вам треба вибрати по одному значенню з кутів (20°, 35°, 45°, 55°, 70°) і швидкостей (10, 12, 14, 16, 18) м/с, а потім натиснути «Запустити»',
+      'Прискорення вільного падіння беруть за 10 м/с², а траєкторія стріли — парабола y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Підставте x=d, щоб отримати висоту стріли y на відстані мішені; влучання зараховується, якщо |y−h| ≤ допуск. Допуск і потрібна кількість влучань: легко — 0.5 метра / 2 стріли, звичайно — 0.3 метра / 3 стріли, складно — 0.18 метра / 4 стріли',
+      '«Підказка» — це консультант із фізики: вона перебирає всі 25 комбінацій «кут × швидкість», спершу вибирає ті, що влучають, а серед них — із найменшою похибкою, і повідомляє: «на відстані d метрів стріла на висоті приблизно y метрів, центр мішені — h метрів, похибка — e метрів». Для кожної стріли показують вибрану комбінацію, прогнозовану висоту, похибку й чи було влучання; після 5 стріл підбивають підсумок; «Почати заново» починає нову гру'
+    ],
+    sv: [
+      'Det här är ett skjutspel byggt på projektilfysik: varje omgång har 5 pilar och varje mål har avståndet d (8–20 meter) och träffpunktens höjd h (meter). Du väljer en vinkel ur (20°, 35°, 45°, 55°, 70°) och en hastighet ur (10, 12, 14, 16, 18) m/s och trycker sedan på ”Skjut”',
+      'Tyngdaccelerationen är 10 m/s² och pilens bana är parabeln y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Sätt in x=d så får du pilens höjd y vid målavståndet; det räknas som träff om |y−h| ≤ tolerans. Tolerans och antal träffar som krävs: Lätt 0.5 meter / 2 pilar, Normal 0.3 meter / 3 pilar, Svår 0.18 meter / 4 pilar',
+      '”Ledtråd” är en fysikrådgivare: den går igenom alla 25 kombinationer av vinkel × hastighet, väljer först dem som träffar och sedan den med minst fel, och berättar: ”på d meter är pilen cirka y meter hög, målets mitt är h meter och felet är e meter”. För varje pil visas din kombination, den beräknade höjden, felet och om det blev träff; efter 5 pilar görs en avräkning, och ”Starta om” börjar en ny omgång'
+    ]
   },
   'knight': {
     zh: [
@@ -25485,6 +30055,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Brak legalnego ruchu przy nieukończonej planszy = porażka (brak drogi). Kliknięcie odwiedzonego pola lub nie-L-kształtnego daje tylko komunikat, bez odejmowania ruchu. Łatwy: 5×5 = 25 pól, 5 podpowiedzi; Normalny: 5×5, 2 podpowiedzi; Trudny: 6×6 = 36 pól, 1 podpowiedź.',
       'Podpowiedź używa metody Warnsdorffa (priorytet dla pola z najmniejszą liczbą następnych ruchów) plus backtracking, aby znaleźć trasę kończącą resztę planszy, i podaje następny skok oraz ile pól zostało; kliknij podświetlone pole. Gdy podpowiedzi się skończą lub sytuacja jest bez rozwiązania, pojawia się wyjaśnienie; \'Restart\' zaczyna od nowa.',
     ],
+    uk: [
+      'Обхід коня: кінь ходить «буквою Г» (2 клітинки по горизонталі й 1 по вертикалі або 1 по горизонталі й 2 по вертикалі) й може перестрибувати через інші фішки; починаючи з A1, кожним ходом він має стрибати на ще не відвідану клітинку, побувавши на кожній клітинці рівно один раз. Щоб пройти, відвідайте всі клітинки',
+      'Якщо легальних клітинок для стрибка немає, а дошка ще не пройдена — поразка (глухий кут). Натискання на вже відвідану клітинку або на клітинку не за правилом коня лише показує попередження й не знімає ходів. Легко: 5×5, усього 25 клітинок, 5 підказок; звичайно: 5×5, 2 підказки; складно: 6×6, усього 36 клітинок, 1 підказка',
+      '«Підказка» використовує ідею Варнсдорфа (насамперед ходити на клітинки з найменшою кількістю подальших виходів) разом із поверненням назад і знаходить маршрут, що покриває всю решту дошки, а тоді повідомляє, з якої клітинки стрибати далі й скільки клітинок залишиться після цього; натисніть на підсвічену клітинку, щоб зробити хід. Коли підказки закінчуються або позиція вже не має розв’язку, з’являється пояснення; «Почати заново» починає гру спочатку'
+    ],
+    sv: [
+      'Riddarens rundtur: riddaren går i L-form (2 rutor i sidled och 1 i höjdled, eller 1 i sidled och 2 i höjdled) och får hoppa över andra pjäser; från startrutan A1 måste varje drag landa på en ruta som inte besökts än, och varje ruta ska besökas exakt en gång. Klara det genom att besöka alla rutor',
+      'Finns inget lagligt drag innan hela brädet är avklarat förlorar du (du kör fast). Att trycka på en redan besökt ruta eller på ett drag som inte följer riddarens L-form visar bara en varning och kostar inga drag. Lätt: 5×5 med 25 rutor, 5 ledtrådar; Normal: 5×5, 2 ledtrådar; Svår: 6×6 med 36 rutor, 1 ledtråd',
+      '”Ledtråd” använder Warnsdorffs idé (gå helst till rutor med minst antal vidare utgångar) tillsammans med backspårning för att hitta en väg som täcker resten av brädet, och berättar sedan från vilken ruta nästa hopp ska gå och hur många rutor som återstår efter det; tryck på den markerade rutan för att gå dit. När ledtrådarna är slut eller ställningen saknar lösning visas ett meddelande; ”Starta om” börjar om från början'
+    ]
   },
   'n_queens': {
     zh: [
@@ -25547,6 +30127,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Jeśli klikniesz pole atakowane przez hetmana, pokaże się, z którym hetmanem jest konflikt, i nie postawi figury. Poziom: Łatwy 4×4 (2 rozwiązania), 5 podpowiedzi; Średni 6×6 (4 rozwiązania), 2 podpowiedzi; Trudny 8×8 (92 rozwiązania), 1 podpowiedź. Wynik = kwadrat liczby postawionych hetmanów (pełna plansza 16/36/64).',
       'Podpowiedź traktuje postawione hetmany jako stałe i używa backtrackingu wiersz po wierszu, aby znaleźć rozwiązanie uzupełniające wszystkie N wierszy: mówi, w której kolumnie postawić hetmana w najmniejszym pustym wierszu, i podświetla to pole (bez konfliktu i z możliwością uzupełnienia). Jeśli obecny układ jest niemożliwy, sugeruje usunięcie kilku, bez kosztu podpowiedzi; gdy podpowiedzi się skończą, informuje. \'Nowa gra\' czyści planszę.',
     ],
+    uk: [
+      'N ферзів: розставте N ферзів на дошці N×N так, щоб жодні два не стояли в одному рядку, одному стовпці чи на одній діагоналі (жодні два ферзі не можуть бути в одному рядку, стовпці чи на одній діагоналі). Натискайте на порожню клітинку, щоб поставити ферзя, а на вже поставленого — щоб забрати; щоб пройти, розставте всі N ферзів, які не б’ють один одного',
+      'Якщо натиснута клітинка під боєм уже поставленого ферзя, гра підкаже, який саме ферзь конфліктує, і не ставитиме фігуру. Складність: легко — 4×4 (2 розв’язки), 5 підказок; звичайно — 6×6 (4 розв’язки), 2 підказки; складно — 8×8 (92 розв’язки), 1 підказка. Очки = квадрат кількості поставлених ферзів (повна дошка — 16 / 36 / 64)',
+      '«Підказка» бере вже поставлених ферзів як фіксовану умову й за допомогою порядового повернення назад знаходить розв’язок, що доповнює всі N рядків: вона каже, у який стовпець поставити ферзя в найменшому порожньому рядку, і підсвічує цю клітинку (вона не конфліктує з уже поставленими ферзями й далі дає змогу заповнити всі рядки). Якщо поточна розстановка вже не має розв’язку, підказка порадить забрати кілька ферзів і спробувати ще раз, причому кількість підказок за це не знімається; коли підказки вичерпано, гра про це повідомить. «Почати заново» очищає дошку'
+    ],
+    sv: [
+      'N damer: placera N damer på ett N×N-bräde så att ingen delar rad, kolumn eller diagonal (inga två damer får stå i samma rad, kolumn eller på samma diagonal). Tryck på en tom ruta för att placera en dam och på en placerad dam för att ta bort den; klara det genom att placera alla N damer utan att de hotar varandra',
+      'Om rutan du trycker på hotas av en redan placerad dam visas vilken dam som krockar, och ingen dam placeras. Svårighetsgrad: Lätt 4×4 (2 lösningar), 5 ledtrådar; Normal 6×6 (4 lösningar), 2 ledtrådar; Svår 8×8 (92 lösningar), 1 ledtråd. Poäng = antalet placerade damer i kvadrat (fullt bräde 16 / 36 / 64)',
+      '”Ledtråd” behandlar de placerade damerna som fasta villkor och använder radvis backspårning för att hitta en lösning som fyller alla N rader: den talar om i vilken kolumn du ska placera damen i den minsta tomma raden och markerar rutan (ingen konflikt med placerade damer, och resten går att fylla). Om nuvarande uppställning saknar lösning föreslår den att du tar bort några damer och försöker igen, utan att det kostar ledtrådar; när ledtrådarna är slut meddelas du det. ”Starta om” rensar brädet'
+    ]
   },
   'monty_hall': {
     zh: [
@@ -25609,6 +30199,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Po ujawnieniu zapisujesz wynik rundy (przejście lub pozostanie przez przycisk). Łącznie 10/12/18 rund (łatwy/normalny/trudny); wygraj 5/8/12 rund, aby przejść. Po każdej rundzie kliknij \'Następna runda\'; po ostatniej automatyczne podsumowanie. Wynik = wygrane × 10.',
       'Dlaczego przejście jest lepsze? Pierwszy wybór: szansa na auto 1/3, na kozę 2/3. Jeśli wybierzesz kozę, prowadzący otwiera drugą kozę, więc pozostałe drzwi to na pewno auto. Dlatego wygrana przy przejściu to 2/3, przy pozostaniu tylko 1/3. \'Podpowiedź\' wyjaśnia to etapami i radzi przejście; każdy poziom ma 4/2/1 podpowiedzi. \'Restart\' czyści wyniki. Każda runda niezależna, krótkoterminowe szczęście może się wahać.',
     ],
+    uk: [
+      'Задача Монті Голла: у кожному раунді є 3 двері, за якими випадково сховано 1 автомобіль і 2 кози. Ви спершу вибираєте одні двері; ведучий, який знає, де автомобіль, обов’язково відчиняє інші двері, за якими коза (він не відчиняє ні ваші двері, ні двері з автомобілем). Потім ви вирішуєте: залишити свої двері чи перейти до тих єдиних дверей, що лишилися зачиненими',
+      'Після відкриття записується результат раунду (перейти чи залишити — вирішуєте натисканням кнопки); загалом триває 10 / 12 / 18 раундів (легко / звичайно / складно), і для проходження треба виграти 5 / 8 / 12 раундів; наприкінці кожного раунду натискайте «Наступний раунд», а після відкриття останнього раунду підсумок підбивається автоматично. Очки = перемоги × 10',
+      'Чому краще змінити двері? Імовірність одразу вгадати автомобіль — 1/3, а козу — 2/3; якщо ви обрали козу, ведучий може відчинити лише інші двері з козою, тож за дверима, що лишилися, неодмінно автомобіль. Отже, виграш від зміни дверей — 2/3, а від вірності вибору — лише 1/3. «Підказка» пояснює цю ймовірність поетапно й радить змінити двері; для кожного рівня складності є 4 / 2 / 1 підказки; «Почати заново» скидає статистику й починає спочатку. Кожен раунд випадковий і незалежний, тож на короткій дистанції щастити може по-різному'
+    ],
+    sv: [
+      'Monty Hall-problemet: varje runda har 3 dörrar, bakom vilka 1 bil och 2 getter gömts slumpmässigt. Du väljer först en dörr; programledaren, som vet var bilen är, öppnar alltid en annan dörr med en get bakom (aldrig din dörr eller bildörren). Sedan måste du bestämma dig: behålla din dörr eller byta till den enda andra stängda dörren',
+      'Efter avslöjandet registreras rundans resultat (du bestämmer med knappen om du byter eller behåller), och totalt spelas 10 / 12 / 18 rundor (lätt / normal / svår); du klarar det när du vunnit 5 / 8 / 12 rundor. Tryck på ”Nästa runda” för att fortsätta efter varje runda, och efter sista rundans avslöjande räknas allt ihop automatiskt. Poäng = vinster × 10',
+      'Varför är det bättre att byta? Sannolikheten att först välja bilen är 1/3 och en get 2/3; om du valde en get kan programledaren bara öppna den andra getdörren, så bakom den återstående dörren finns med säkerhet bilen. Därför vinner du på att byta i 2/3 av fallen, medan du bara vinner i 1/3 om du står kvar. ”Ledtråd” förklarar sannolikheten steg för steg och råder dig att byta; varje svårighetsgrad har 4 / 2 / 1 ledtrådar; ”Starta om” nollställer statistiken och börjar om. Varje runda är slumpmässig och oberoende, så turen kan svänga på kort sikt'
+    ]
   },
   'knights_knaves': {
     zh: [
@@ -25671,6 +30271,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Wybierz dla każdego "rycerz" lub "łotr" i kliknij "Wyślij": wszystko dobrze to przejście; błąd można poprawić i wysłać ponownie, bez limitu. Każdy błędny wysłany lub każda podpowiedź zmniejsza wynik o 15 punktów (minimum 20). Poziom trudności określa zadanie: łatwy 3 osoby 3 zdania, 3 podpowiedzi; normalny 4 osoby 4 zdania, 2 podpowiedzi; trudny 5 osób 6 zdań, 1 podpowiedź, każde zadanie ma unikalne rozwiązanie.',
       '"Podpowiedź" wskazuje osobę, której jeszcze nie odgadłeś i nie miałeś podpowiedzi, i mówi wprost, czy jest rycerzem czy łotrem—każde użycie kosztuje jedną podpowiedź; jeśli wszyscy są odgadnięci, podpowiedź przypomina o wysłaniu. Kliknij "Restart", aby otrzymać nowe losowe zadanie i wyczyścić odpowiedzi. Uwaga: nie wierz łotrowi dosłownie—traktuj to, co każdy "by powiedział", jako warunek i eliminuj sprzeczności, to klucz do rozwiązania.',
     ],
+    uk: [
+      'Кожен мешканець острова — або лицар, який завжди говорить правду, або брехун, який завжди бреше; кожен виголошує одне твердження про те, хто є хто (наприклад, «B — лицар» або «Ми з C не одного типу»). Слова лицаря мають бути істинними, а слова брехуна — хибними; прочитавши всі твердження, можна однозначно встановити, хто є ким',
+      'Виберіть для кожного мешканця «Лицар» або «Брехун» і натисніть «Надіслати»: якщо все визначено правильно, ви проходите; у разі помилки відповідь можна виправити й надіслати знову, кількість спроб не обмежена. За кожну помилкову відповідь і за кожне використання підказки остаточні очки зменшуються на 15 (мінімум 20 очок). Складність визначає умову: легко — 3 мешканці й 3 твердження, 3 підказки; звичайно — 4 мешканці й 4 твердження, 2 підказки; складно — 5 мешканців і 6 тверджень, 1 підказка; кожне завдання гарантовано має єдиний розв’язок',
+      '«Підказка» називає мешканця, якого ви ще не визначили правильно й про якого ще не було підказки, і просто каже, він лицар чи брехун — кожне використання витрачає одну підказку; якщо всі вже визначені правильно, підказка нагадає просто надіслати відповідь. Натискання «Почати заново» дає нове випадкове завдання й очищає відповіді. Зверніть увагу: словам брехуна не можна вірити буквально — секрет розв’язання в тому, щоб узяти «що сказав би кожен» за умову й відкидати суперечності'
+    ],
+    sv: [
+      'Varje öbo är antingen en riddare som alltid talar sanning eller en skurk som alltid ljuger; var och en fäller ett påstående om varandras identitet (till exempel ”B är riddare” eller ”C och jag är inte samma sorts person”). Riddarens ord måste vara sanna och skurkens ord falska – när du läst alla påståenden går allas identitet att fastställa på ett entydigt sätt',
+      'När du tilldelat varje invånare ”Riddare” eller ”Skurk” trycker du på ”Skicka”: allt rätt innebär att du klarar det; fel svar kan ändras och skickas in igen utan gräns. Varje felaktig inlämning eller använd ledtråd minskar slutpoängen med 15 (lägst 20 poäng). Svårighetsgraden avgör pusslet: Lätt 3 personer och 3 påståenden, 3 ledtrådar; Normal 4 personer och 4 påståenden, 2 ledtrådar; Svår 5 personer och 6 påståenden, 1 ledtråd – varje pussel garanteras ha en unik lösning',
+      '”Ledtråd” pekar ut en person som du ännu inte bedömt rätt och som inte redan avslöjats, och säger rakt ut om personen är riddare eller skurk – varje användning kostar en ledtråd; har du redan alla rätt påminner ledtråden dig om att skicka in. ”Starta om” ger ett nytt slumpmässigt pussel och rensar svaren. Obs: en skurks ord får du inte tro bokstavligt – knepet är att behandla varje persons ”skulle säga” som ett villkor och utesluta motsägelser'
+    ]
   },
   'wythoff': {
     zh: [
@@ -25733,6 +30343,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Operacja: Najpierw wybierz \'Stos A\', \'Stos B\' lub \'Oba\', ustaw ilość za pomocą − / +, potwierdź \'Weź\'; komputer odpowiada. Gdy kamienie się skończą: Ty bierzesz ostatni → wygrana (100 pkt); komputer bierze ostatni → przegrywasz rundę, wynik to liczba wziętych przez Ciebie kamieni. \'Restart\' zaczyna od nowa.',
       'Dlaczego trudny komputer trudno pokonać? Gdy różnica stosów to d, a mniejszy to ⌊d×φ⌋ (φ≈1.618), to pozycja przegrywająca (P), np. (1,2), (3,5), (8,13), (12,20); z innych pozycji jednym ruchem dojdziesz do P, a z P każdy ruch wraca do wygrywającej. Trudny zawsze wraca do P; aby wygrać, Ty też musisz wracać do P. \'Podpowiedź\' podaje ruch wygrywający i wyjaśnia wzór; jeśli już P, to brak ruchu wygrywającego. Podpowiedzi: łatwy 3, normalny 2, trudny 1.',
     ],
+    uk: [
+      'Гра Вітгофа: дві купки камінців, спершу в них така кількість (легко — 5 і 8, звичайно — 9 і 14, складно — 13 і 21). Той, чия черга, має взяти будь-яку додатну кількість камінців із купки A, або з купки B, або однакову кількість з обох купок одразу; перемагає той, хто забирає останні камінці (або спорожнює обидві купки)',
+      'Керування: спершу виберіть «Купка A», «Купка B» або «Обидві купки», потім кнопками − / ＋ встановіть кількість і натисніть «Взяти», щоб підтвердити; далі відповідає комп’ютер. Коли камінці закінчуються, одразу підбивається підсумок: якщо їх забрали ви → проходження (100 очок); якщо комп’ютер → ви програєте цю партію, а очки дорівнюють кількості камінців, яку ви взяли за цю партію. «Почати заново» починає нову партію',
+      'Чому складний комп’ютер так важко перемогти? Коли купки відрізняються на d, позиція, де менша з них дорівнює рівно ⌊d×φ⌋ (φ≈1.618), є програшною (P-позиція), наприклад (1,2), (3,5), (8,13), (12,20); з будь-якої іншої позиції завжди можна одним ходом дійти до P-позиції, а з P-позиції будь-який хід повертає до виграшної. Складний комп’ютер щоразу повертає позицію до P; щоб перемогти його, ви теж маєте кожним ходом повертати позицію до P. «Підказка» показує виграшний хід і пояснює цю формулу; якщо позиція вже P, вона повідомляє, що виграшного ходу немає. Кількість підказок: легко — 3, звичайно — 2, складно — 1.'
+    ],
+    sv: [
+      'Wythoffs spel: två högar med stenar som från början har ett visst antal (lätt 5 och 8, normal 9 och 14, svår 13 och 21). Den vars tur det är måste ta valfritt positivt antal stenar från hög A, eller från hög B, eller samma antal från båda högarna samtidigt; den som tar de sista stenarna (eller tömmer båda högarna) vinner',
+      'Styrning: tryck först på ”Hög A”, ”Hög B” eller ”Båda högarna”, ställ sedan in antalet med − / ＋ och tryck på ”Ta” för att bekräfta; därefter svarar datorn. När stenarna tar slut görs omedelbar avräkning: tar du de sista → klart (100 poäng); tar datorn de sista → du förlorar partiet och poängen är antalet stenar du tog under partiet. ”Starta om” börjar ett nytt parti',
+      'Varför är den svåra datorn så svår att slå? När högarna skiljer sig med d handlar det om ställningen där den mindre är exakt ⌊d×φ⌋ (φ≈1.618), vilket är en förlorande ställning (P-position), till exempel (1,2), (3,5), (8,13), (12,20); från alla andra ställningar kan man alltid nå en P-position i ett drag, medan varje drag från P för tillbaka till en vinnande ställning. Den svåra datorn lämnar alltid tillbaka P-positionen; för att slå den måste du också lämna tillbaka P-positionen varje drag. ”Ledtråd” visar det vinnande draget och förklarar formeln; är läget redan P säger den att inget vinnande drag finns. Antal ledtrådar: lätt 3, normal 2, svår 1.'
+    ]
   },
   'euclid': {
     zh: [
@@ -25795,6 +30415,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Operacja: Interfejs pokazuje przyciski wszystkich dozwolonych wielokrotności (np. \'odejmij 1×\', \'odejmij 2×\'). Kliknięcie wykonuje ruch, komputer odpowiada. Jeśli Ty sprowadzisz do 0 → zaliczone (100 pkt); jeśli komputer → przegrywasz, wynik = liczba Twoich ruchów × 10. \'Restart\' zaczyna od nowa.',
       'Dlaczego złoty podział? Gdy liczby różne i większa/mniejsza < φ (φ≈1.618) to pozycja przegrywająca: możesz tylko odjąć 1× i oddajesz wygraną przeciwnikowi. Gdy ≥ φ, istnieje ruch przywracający pozycję przegrywającą. Trudny komputer zawsze to robi; \'Podpowiedź\' podaje wielokrotność i wyjaśnia warunek; jeśli większa jest wielokrotnością mniejszej, podpowiada odjęcie do 0. Podpowiedzi: łatwy 3, normalny 2, trudny 1.',
     ],
+    uk: [
+      'Гра Евкліда: початкові пари чисел — (7,2) легко, (12,5) звичайно, (18,5) складно. За хід можна лише відняти від більшого числа будь-яке додатне кратне меншого (можна 1 кратне, 2 кратні… аж поки результат не стане від’ємним); коли одне з чисел стає 0, той, хто зробив цей хід, одразу перемагає',
+      'Керування: інтерфейс показує всі поточні кнопки з допустимими кратними (наприклад, «−1 раз» «−2 рази»); натискання кнопки виконує хід, далі відповідає комп’ютер. Щойно число зменшено до 0, підбивається підсумок: якщо до 0 дійшли ви → проходження (100 очок); якщо комп’ютер → ви програєте цю партію, а очки = кількість ваших ходів за партію × 10. «Почати заново» починає нову партію.',
+      'До чого тут золотий перетин? Якщо числа не рівні й більше / менше < φ (φ≈1.618), це програшна позиція: тоді можна відняти лише 1 кратне, і ви віддаєте виграшну позицію суперникові; щойно більше / менше ≥ φ, є хід із певним кратним, щоб повернути позицію до програшної. Складний комп’ютер щоразу робить саме такий хід; «Підказка» підказує, яке кратне відняти, й пояснює умову на відношення; якщо більше число точно кратне меншому, підказка нагадає одразу відняти до 0 й перемогти. Кількість підказок: легко — 3, звичайно — 2, складно — 1.'
+    ],
+    sv: [
+      'Euklides spel: startparen är (7,2) lätt, (12,5) normal, (18,5) svår. Varje drag får bara subtrahera valfri positiv multipel av det mindre talet från det större (1 gånger, 2 gånger ... så länge resultatet inte blir negativt); när ett av talen blir 0 vinner den som gjorde draget genast',
+      'Styrning: gränssnittet listar alla giltiga multipelknappar (till exempel ”−1 gång”, ”−2 gånger”); ett tryck på en knapp utför ett drag, och sedan svarar datorn. När ett tal nått 0 görs avräkning: du når 0 → klart (100 poäng); datorn når 0 → du förlorar partiet och poäng = dina drag i partiet × 10. ”Starta om” börjar ett nytt parti.',
+      'Vad har det med gyllene snittet att göra? Om talen är olika och större / mindre < φ (φ≈1.618) är det en förlorande ställning: då kan man bara subtrahera 1 gång, vilket ger motståndaren en vinnande position; så snart större / mindre ≥ φ finns ett drag med en viss multipel som för tillbaka ställningen till en förlorande. Den svåra datorn gör alltid det draget; ”Ledtråd” anger vilken multipel du ska subtrahera och förklarar kvotvillkoret; om det större talet är en exakt multipel av det mindre påminner ledtråden dig om att subtrahera direkt till 0 och vinna. Antal ledtrådar: lätt 3, normal 2, svår 1.'
+    ]
   },
   'goofspiel': {
     zh: [
@@ -25857,6 +30487,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Obsługa: Gdy jest twoja tura, kliknij przycisk \'Licytuj N\', aby złożyć ofertę; następnie zobaczysz, ile ty i komputer zaoferowaliście w tej rundzie, kto wygrał nagrodę oraz aktualny wynik. Jeśli to nie ostatnia runda, kliknij \'Następna runda\', aby odkryć kolejną kartę nagrody. Kolejność kart nagród i kolejność odkrywania są losowe; użyte karty licytacyjne są odrzucane. Przycisk podpowiedzi sugeruje, na podstawie twoich pozostałych kart i sumy pozostałych nagród, którą kartę warto zagrać w tej rundzie (każde użycie kosztuje jedną podpowiedź). \'Restart\' rozpoczyna grę od nowa i tasuje karty nagród.',
       'Mała strategia: Musisz licytować wyżej niż komputer, aby zdobyć nagrodę; remis daje zero punktów obu. Wysoka nagroda jest warta wysokiej oferty, ale duże karty są jednorazowe: jeśli przewidujesz przegraną w tej rundzie, zagraj najmniejszą kartę, aby ograniczyć straty, a duże zachowaj na większe nagrody; odwrotnie, gdy rozpoznasz schemat komputera, możesz przejąć nagrodę najmniejszą kartą o jeden wyższą od jego. Komputer licytuje wyłącznie na podstawie publicznych informacji (nagroda w tej rundzie, suma pozostałych nagród, własne pozostałe karty) i nie widzi twojego wyboru; podpowiedź również opiera się tylko na twoich pozostałych kartach i nie ujawnia tajnej oferty komputera.',
     ],
+    uk: [
+      'Аукціонна війна (Goofspiel, чисто стратегічна карткова гра): у кожного гравця є картки ставок 1..N, а картки-нагороди 1..N перетасовують і відкривають по одній щораунду. Щораунду обидві сторони таємно викладають по одній невикористаній картці ставки: вища ставка забирає нагороду раунду, за нічиєї ніхто не отримує очок, а використані картки скидають. Після N раундів перемагає той, у кого більша загальна сума; нічия не є перемогою. Складність: легко — N=5 / 3 підказки / комп’ютер ставить випадково; звичайно — N=7 / 2 підказки / комп’ютер викладає картку, найближчу до номіналу нагороди цього раунду; складно — N=9 / 1 підказка / комп’ютер викладає картку, найближчу до «нагорода раунду × сума власних карток ставок, що лишилися ÷ сума нагород, що лишилися»',
+      'Керування: у свій хід натисніть одну з кнопок «Ставка N», щоб зробити ставку; потім буде показано, що виклали ви й комп’ютер цього раунду, хто виграв нагороду та поточний рахунок. Якщо це не останній раунд, натисніть «Наступний раунд», щоб відкрити наступну картку-нагороду. Порядок номіналів нагород і порядок їх відкриття випадкові; використані картки ставок одразу скидаються. Кнопка підказки на основі ваших карток, що лишилися, і загальної суми нагород, що лишилися, порадить найкращу ставку цього раунду (кожне використання витрачає одну підказку). «Почати заново» починає гру спочатку й перетасовує нагороди.',
+      'Маленька стратегія: щоб отримати нагороду, ваша ставка має бути вищою за ставку комп’ютера; за нічиєї очок не отримує ніхто. Висока нагорода варта високої ставки, але великих карток щоразу меншає: якщо цього раунду ви очікуєте поразки, можна викласти найменшу картку, щоб зменшити втрати, і зберегти великі для більших нагород; навпаки, розібравшись у закономірностях комп’ютера, можна забрати нагороду найменшою карткою, що б’є його ставку на один щабель. Комп’ютер робить ставку лише за відкритою інформацією (нагорода раунду, сума нагород, що лишилися, його власні картки, що лишилися) і не підглядає ваш вибір цього раунду; підказка теж радить лише за вашими картками, що лишилися, і не розкриває таємну ставку комп’ютера.'
+    ],
+    sv: [
+      'Budgivningskrig (Goofspiel, rent strategiskt kortspel): varje spelare har budkort 1..N, och pris-korten 1..N blandas och vänds upp ett per runda. Varje runda lägger båda sidor i hemlighet ett oanvänt budkort: högsta budet vinner rundans prissumma, vid lika får ingen poäng, och använda kort kastas. Efter N rundor vinner den med högst totalsumma; oavgjort räknas inte som vinst. Svårighetsgrad: Lätt N=5 / 3 ledtrådar / datorn bjuder slumpmässigt; Normal N=7 / 2 ledtrådar / datorn bjuder det kort som ligger närmast rundans prisvärde; Svår N=9 / 1 ledtråd / datorn bjuder det kort som ligger närmast ”rundans pris × summan av egna kvarvarande budkort ÷ summan av kvarvarande priser”',
+      'Styrning: på din tur trycker du på en knapp ”Bjud N” för att lägga budet; sedan visas vad du och datorn bjöd i rundan, vem som vann priset och aktuell ställning. Om det inte är sista rundan trycker du på ”Nästa runda” för att vända upp nästa priskort. Prisens ordning och ordningen de vänds upp i är slumpmässiga; använda budkort kastas direkt. Ledtrådsknappen föreslår, utifrån dina återstående kort och summan av återstående priser, det mest värdefulla kortet att bjuda den här rundan (varje användning kostar en ledtråd). ”Starta om” börjar om och blandar om priskorten.',
+      'Liten strategi: du måste bjuda högre än datorn för att få priset, och vid lika får ingen poäng. Högt värderade priser är värda höga bud, men stora kort tar slut: om du räknar med att förlora rundan kan du lägga ditt minsta kort för att begränsa förlusten och spara de stora till större priser; omvänt kan du, när du genomskådat datorns mönster, ta priset med det minsta kort som slår datorns bud med ett steg. Datorn bjuder bara utifrån offentlig information (rundans pris, summan av återstående priser och sina egna återstående kort) och ser aldrig ditt val den här rundan; ledtråden ger också bara råd utifrån dina egna återstående kort och avslöjar inte datorns hemliga bud.'
+    ]
   },
   'hearts': {
     zh: [
@@ -25919,6 +30559,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Zasada specjalna: gracz z ♣2 w pierwszej lewie gra ♣2; w pierwszej lewie nie można grać kierów ani damy pik (chyba że masz tylko karty karne). Kiery są \'złamane\' po pierwszym dołożeniu, wtedy można je wyjść (jeśli masz tylko kiery, dozwolone). Jeśli ktoś zbierze wszystkie 13 kierów i damę pik (oryginalnie 26 punktów), następuje \'zbieranie wszystkiego\': on dostaje 0, pozostali po 26.',
       'Obsługa i punktacja: na górze widać bieżącą lewę, twoje punkty karne i liczbę podpowiedzi. Gdy twoja tura, klikasz kartę: jasnofioletowa jest dozwolona, szara nie (musisz dokładać do koloru itp.). \'Podpowiedź\' radzi, jaką kartę zagrać i dlaczego (dokładanie, wyrzucanie lub wyjście), używając strategii trudnego komputera; liczba: łatwy 3 / średni 2 / trudny 1. \'Restart\' rozdaje od nowa. Po 13 lewach wygrywa najniższa liczba punktów, remis też zaliczony; wynik = max(20, 100 − 5 × twój końcowy wynik). Komputer gra tylko na podstawie swojej ręki i otwartych kart, nie podgląda twoich.',
     ],
+    uk: [
+      'Хартс (Hearts, варіант без передачі карт): 4 гравці (ви + 3 комп’ютери), 52 карти, по 13 кожному, усього 13 узяток. У кожній узятці кожен кладе одну карту й має піти в масть першої карти; якщо такої масті немає, можна скинути будь-яку карту. Кожна чирва дає 1 штрафне очко, дама пік — 13 штрафних очок; що менше штрафних очок, то краще.',
+      'Особливі правила: гравець, у якого ♣2, робить перший хід у першій узятці, викладаючи ♣2; у першій узятці не можна ходити чирвою або дамою пік (крім випадку, коли на руці лишилися самі штрафні карти). Чирву можна свідомо ходити в масть лише після того, як її одного разу скинули й вона «відкрита» (якщо у вас лишилися самі чирви, це дозволено). Якщо одна людина зібрала всі 13 чирв і даму пік (первісні 26 очок), спрацьовує «зібрано тринадцять»: вона отримує 0 очок, а решта трьох — по 26 очок.',
+      'Керування й підрахунок: угорі показано номер поточної узятки, ваші поточні штрафні очки та кількість підказок. Натискати на карти можна лише у свій хід: яскраво-фіолетові — легальні для ходу, сірі — зараз недоступні (через обов’язок іти в масть першої карти тощо). «Підказка» радить, яку карту викласти цього ходу, за тією самою стратегією, що й складний комп’ютер, і пояснює причину (піти в масть, скинути чи зробити перший хід); кількість: легко — 3 / звичайно — 2 / складно — 1; «Почати заново» роздає карти заново. Після 13 узяток перемагає той, у кого найменше штрафних очок, а нічия за найменшим результатом теж зараховується як проходження; очки = max(20, 100 − 5 × ваші остаточні штрафні очки). Комп’ютер ходить лише за власними картами та відкритою партією й не підглядає ваші карти.'
+    ],
+    sv: [
+      'Hearts (variant utan kortbyte): 4 spelare (du + 3 datorer), 52 kort, 13 var, totalt 13 stick. I varje stick lägger var och en ett kort och måste följa färgen på första kortet; saknar du färgen får du kasta valfritt kort. Varje hjärter kostar 1 straffpoäng och spader dam 13 straffpoäng; lägre straffpoäng är bättre.',
+      'Särskilda regler: spelaren som har ♣2 inleder första sticket med ♣2; i första sticket får man inte spela hjärter eller spader dam (utom om bara straffkort återstår på hand). Hjärter får spelas som utspel först efter att de en gång kastats och därmed ”brutits” (har du bara hjärter kvar är det tillåtet). Om samma person samlar ihop alla 13 hjärter och spader dam (ursprungliga 26 poäng) utlöses ”alla tretton”: personen får 0 poäng och övriga tre får 26 poäng var.',
+      'Styrning och poäng: högst upp visas aktuellt sticknummer, dina löpande straffpoäng och antalet ledtrådar. Du kan bara trycka på kort på din tur: lila kort är lagliga att spela, grå kort är just nu otillåtna (till exempel för att du måste följa färg). ”Ledtråd” föreslår vilket kort du ska spela den här turen med samma strategi som den svåra datorn och förklarar varför (följa färg, kasta eller spela ut); antal: lätt 3 / normal 2 / svår 1. ”Dela om” delar ut korten på nytt. Efter 13 stick vinner den med lägst straffpoäng, och delad lägsta plats räknas också som klarat; poäng = max(20, 100 − 5 × dina slutliga straffpoäng). Datorn spelar bara utifrån sin egen hand och öppen information och tjuvkikar inte på dina kort.'
+    ]
   },
   'kayles': {
     zh: [
@@ -25981,6 +30631,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Obsługa i trudność: w twojej turze na dole są wszystkie legalne ruchy: pojedynczy \'przewróć 5\' lub podwójny \'przewróć 8+9\', kliknięcie wykonuje. Na górze liczba przewróconych, tura i liczba podpowiedzi; \'Podpowiedź\' daje najlepszy ruch według dokładnej analizy trudnej; \'Restart\' zaczyna od nowa. Łatwy: komputer całkowicie losowy (3 podpowiedzi); Normalny: zachłanny—przewraca najbliższą parę, inaczej najbliższy pojedynczy (2 podpowiedzi); Trudny: używa wartości Sprague–Grundy (1 podpowiedź).',
       'Strategia i punkty: podziel stojące kręgle na ciągłe segmenty, każdy o długości n ma stałą wartość SG g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. SG całej pozycji to xor wszystkich g. xor 0 to pozycja przegrana: kto ma 0, przegra, jeśli przeciwnik gra dobrze. Na starcie 13 kręgli ma SG=1, więc pierwszy ma ruch wygrywający—przewrócenie kręgla 3, 5, 7, 9 lub 11 daje 0 (trudna podpowiedź wybiera najbliższy 3). Po każdym ruchu staraj się dać przeciwnikowi xor 0; jeśli niemożliwe, wybierz ruch dający najmniejszy xor. Wygrana = 100 punktów, przegrana = 20.',
     ],
+    uk: [
+      'Правила: ряд із 13 кеглів, пронумерованих 1..13 зліва направо. Ви й комп’ютер ходите по черзі: за хід можна збити 1 кеглю, що ще стоїть, або 2 сусідні кеглі, що ще стоять (якщо між ними є вже збитий кегель, вони не сусідні). Хто зіб’є останній кегель, той перемагає — нічиїх і жодного іншого способу набрати очки немає.',
+      'Керування й складність: у свій хід унизу перелічено всі поточні легальні дії: один кегель «Збити 5» або пара сусідніх «Збити 8+9» — натисніть, щоб виконати. Угорі показано кількість збитих кеглів, поточний хід і кількість підказок; «Підказка» дає найкращий хід за точним аналізом складного рівня й пояснює його; «Почати заново» починає спочатку. Легкий комп’ютер ходить цілком випадково (3 підказки); звичайний — жадібно: якщо є пара сусідніх кеглів, збиває найлівішу пару, інакше — найлівіший кегель (2 підказки); складний комп’ютер і підказки користуються значеннями Шпрага–Ґранді (Sprague–Grundy) (1 підказка).',
+      'Стратегія й підрахунок: розбийте кеглі, що стоять, на неперервні відрізки; для відрізка довжиною n є фіксоване значення SG g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Значення SG усієї позиції — це побітове XOR (виключне АБО) значень g усіх відрізків. XOR, що дорівнює 0, — це «програшна позиція»: хто стикається з 0, той зрештою програє, якщо суперник не помиляється. На старті з 13 кеглями значення SG дорівнює 1, тож у першого гравця є виграшний хід — збивши 3-й, 5-й, 7-й, 9-й або 11-й кегель, ви залишите суперникові 0 (складна підказка вибере найлівіший — 3-й). Після кожного ходу намагайтеся залишити суперникові xor 0; якщо такого ходу немає, виберіть той, що дає суперникові найменший xor. Перемога дає 100 очок, поразка — 20 очок.'
+    ],
+    sv: [
+      'Regler: en rad med 13 käglor, numrerade 1..13 från vänster till höger. Du och datorn turas om: varje tur får du slå ner 1 kägla som står kvar, eller 2 intilliggande käglor som står kvar (ligger en redan fallen kägla emellan är de inte intilliggande). Den som slår ner den sista käglan vinner – inga remier och inget annat sätt att få poäng.',
+      'Styrning och svårighetsgrad: på din tur listas alla lagliga drag nedan: en kägla ”Slå 5” eller ett intilliggande par ”Slå 8+9”, tryck för att utföra. Högst upp visas antal fallna käglor, vems tur det är och antalet ledtrådar; ”Ledtråd” ger det bästa draget enligt den svåra nivåns exakta analys och förklarar det; ”Starta om” börjar om. Lätt dator spelar helt slumpmässigt (3 ledtrådar); Normal dator är girig: finns ett intilliggande par slår den ner det vänstraste paret, annars den vänstraste enskilda käglan (2 ledtrådar); Svår dator och ledtrådar använder Sprague–Grundy-värden (1 ledtråd).',
+      'Strategi och poäng: dela upp käglorna som står i sammanhängande segment; för ett segment med längden n finns ett fast SG-värde g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Hela ställningens SG-värde är XOR-summan av segmentens g-värden. XOR 0 är en ”förlorande ställning”: den som står inför 0 förlorar till slut om motståndaren spelar felfritt. Starten med 13 käglor har SG-värdet 1, så förstaspelaren har vinnande drag – att slå ner kägla 3, 5, 7, 9 eller 11 lämnar 0 till motståndaren (den svåra ledtråden väljer den vänstraste, 3). Försök efter varje drag lämna xor 0 till motståndaren; finns inget sådant drag väljer du det som ger motståndaren lägst xor. Vinst ger 100 poäng och förlust 20 poäng.'
+    ]
   },
   'chopsticks': {
     zh: [
@@ -26043,6 +30703,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Obsługa i trudność: W twojej turze na dole są wszystkie legalne ruchy: A→B oznacza twoją ręką A uderz rękę B przeciwnika, ⇄x+y oznacza podział na x i y; kliknij przycisk. Na górze wartości rąk (0 to martwa), bieżąca tura i liczba podpowiedzi. Łatwy: komputer losuje legalny ruch (3 podpowiedzi); normalny: zachłanny—jeśli może zabić rękę, zabija najcenniejszą (minimalizując sumę pozostałych), inaczej stała kolejność (najpierw atak, potem podział, mniejsza wartość pierwsza) (2 podpowiedzi); trudny: pełna dokładna analiza wsteczna (1 podpowiedź). \'Podpowiedź\' mówi, czy po tym ruchu przeciwnik przegra, czy może wygrać; \'Restart\' zaczyna od nowa.',
       'Strategia i punkty: Wszystkie 225 legalnych pozycji (każde dwie ręce od małej do dużej, wartości 0–4) dzielą się na wygrywające lub przegrywające, bez teoretycznego remisu: 160 wygrywających, 65 przegrywających. Start (1,1) vs (1,1) to pozycja przegrywająca: pierwszy ma tylko 1→1, potem przeciwnik ma wygrywającą odpowiedź—więc trudny komputer wygrywa jako pierwszy; aby doświadczyć wygranej, wybierz normalny lub łatwy. Kluczowa myśl: zawsze zostawiaj przeciwnikowi pozycję przegrywającą; w pozycji przegrywającej wybierz najbardziej oporny ruch. Wygrana 100 punktów, przegrana lub trzykrotny remis 20 punktów.',
     ],
+    uk: [
+      'Правила: у кожної сторони по дві руки, спершу на кожній по 1. Ходять по черзі: атака — торкніться однією своєю живою рукою однієї живої руки суперника; до торкнутої руки додається кількість пальців вашої руки, і якщо сума досягає 5 або більше, рука гине й стає 0; поділ — коли обидві руки живі, можна перерозподілити загальну кількість пальців на дві руки, кожна щонайменше по 1 і щонайбільше по 4 (наприклад, 2+2 можна поділити на 1+3, а 2+3 — на 1+4), але результат, однаковий із поточним, не вважається ходом. Мертва рука не може атакувати, її не можна бити, і поділом її не оживити. Той, у кого обидві руки мертві, програє; хід, що вбиває обидві руки суперника, одразу приносить перемогу. Якщо та сама позиція (та сама сторона ходить, усі чотири руки однакові) виникає втретє, оголошується нічия.',
+      'Керування й складність: у свій хід унизу перелічено всі легальні дії: A→B означає вдарити своєю рукою A по руці B суперника, ⇄x+y — поділити руки на x і y; натисніть кнопку, щоб виконати. Угорі показано кількість пальців обох сторін (0 — мертва рука), поточний хід і кількість підказок. Легкий комп’ютер вибирає легальний хід випадково (3 підказки); звичайний — жадібний: якщо може вбити одну руку суперника, першим ділом убиває найціннішу (щоб сума значень рук, які лишилися в суперника, була найменшою), інакше ходить у фіксованому порядку (спершу атака, потім поділ, менші значення першими; 2 підказки); складний рівень і підказки використовують повний точний зворотний аналіз виграшу й поразки (1 підказка). «Підказка» пояснює, чи суперник після цього ходу приречений, чи ще може виграти; «Почати заново» починає спочатку.',
+      'Стратегія й підрахунок: усі 225 легальних позицій (дві руки кожного гравця впорядковані від меншої до більшої, значення 0–4) поділяються на виграшні та програшні, теоретичних нічиїх немає: 160 виграшних і 65 програшних. Початкова позиція (1,1) проти (1,1) програшна: у першого гравця є лише хід 1→1, після якого суперник має виграшну відповідь — тому складний комп’ютер, ходячи першим, перемагає; щоб відчути перемогу, виберіть звичайний або легкий рівень комп’ютера. Головна ідея: щоразу намагайтеся залишити суперникові програшну позицію, а в програшній позиції обирайте найупертіший хід. Перемога — 100 очок, поразка або нічия через триразове повторення — 20 очок.'
+    ],
+    sv: [
+      'Regler: båda sidor har två händer, som från början har 1 finger var. Ni turas om: anfall – rör vid en av motståndarens levande händer med en av dina levande händer; din hands fingrar adderas till den träffade handen, och når den 5 eller mer dör den och blir 0; dela – när båda händerna lever får du fördela om det totala antalet fingrar till två händer med minst 1 och högst 4 var (till exempel kan 2+2 delas till 1+3 och 2+3 till 1+4), men ett resultat som är identiskt med nuvarande räknas inte som ett drag. En död hand kan inte anfalla, inte bli träffad och inte återupplivas genom delning. Den som har båda händerna döda förlorar; draget som dödar båda motståndarens händer vinner genast. Om samma ställning (samma sida att spela, alla fyra händer identiska) uppträder en tredje gång blir det oavgjort.',
+      'Styrning och svårighetsgrad: på din tur listas alla lagliga drag nedan: A→B betyder att din hand A slår motståndarens hand B, ⇄x+y betyder att dela upp i x och y; tryck på knappen för att utföra. Högst upp visas båda sidornas fingerantal (0 = död hand), vems tur det är och antalet ledtrådar. Lätt dator väljer ett slumpmässigt lagligt drag (3 ledtrådar); Normal dator är girig: kan den döda en av motståndarens händer prioriterar den att döda den mest värdefulla (så att summan av motståndarens kvarvarande händer blir minst), annars följer den en fast ordning (först anfall, sedan dela, lägre värden först; 2 ledtrådar); Svår nivå och ledtrådar använder fullständig exakt baklängesanalys av vinst och förlust (1 ledtråd). ”Ledtråd” förklarar om motståndaren är dödsdömd eller fortfarande kan vinna efter draget; ”Starta om” börjar om.',
+      'Strategi och poäng: alla 225 lagliga ställningar (varje spelares två händer sorterade från minsta till största, värden 0–4) delas in i vinnande eller förlorande, och några teoretiska remier finns inte: 160 vinnande och 65 förlorande. Startställningen (1,1) mot (1,1) är förlorande: förstaspelaren har bara draget 1→1, varefter motståndaren har ett vinnande svar – därför vinner den svåra datorn när den börjar; vill du uppleva en vinst kan du välja Normal eller Lätt dator. Huvudidén: försök varje gång lämna en förlorande ställning till motståndaren, och i en förlorande ställning väljer du det mest envisa draget. Vinst ger 100 poäng, förlust eller remi efter trefaldig upprepning ger 20 poäng.'
+    ]
   },
   'treblecross': {
     zh: [
@@ -26130,6 +30800,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Obsługa i trudność: W swojej turze kliknij puste pole z numerem; pokaże X. Na górze widać ruchy, turę i podpowiedzi. \'Podpowiedź\' daje ruch według dokładnej analizy trudnej; \'Nowa\' restartuje. Łatwy: losowy (podpowiedzi 3). Normalny: natychmiast wygrywa, jeśli może, inaczej wybiera ruch dający przeciwnikowi najmniej szans na natychmiastowe wygranie (podpowiedzi 2). Trudny: dokładne W/L/D dla wszystkich 4096 stanów, najszybsza wygrana, najdłuższa przegrana (podpowiedzi 1).',
       'Strategia i punkty: Zostawienie przeciwnikowi \'pola do natychmiastowego XXX\' to oddanie zwycięstwa. Na pustej planszy 12 pól pierwszy gracz przegrywa, drugi wygrywa (optymalnie 6 ruchów). Przy trudnym jako pierwszy, podpowiedź wskaże najtrudniejszy ruch; aby doświadczyć wygrywającej strategii, wybierz drugiego (lub pozwól łatwemu/normalnemu zacząć). Wygrana 100 punktów, przegrana/remis 20.',
     ],
+    uk: [
+      'Правила: 12 клітинок у ряд (пронумеровані зліва направо 1–12). Двоє по черзі ставлять X у порожні клітинки — обидва ставлять однаковий знак X, і в зайняту клітинку ходити вже не можна. Хто після свого ходу отримає три X поспіль у ряді (XXX), той одразу перемагає. Ще до заповнення всіх 12 клітинок трійка неминуче з’явиться (найдовша розстановка без трійки — 8 X і 4 порожні клітинки), тож нічиїх у цій грі немає.',
+      'Керування й складність: у свій хід натисніть будь-яку порожню клітинку з номером, щоб поставити X; після ходу в клітинці з’являється X. Угорі показано кількість зроблених ходів, поточний хід і кількість підказок; «Підказка» дає точний хід за аналізом складного рівня й пояснює причину; «Почати заново» починає спочатку. Легкий комп’ютер ставить X випадково (3 підказки); звичайний, якщо може одразу скласти трійку, одразу перемагає, інакше намагається вибрати позицію, після якої в суперника найменше клітинок для миттєвої трійки (2 підказки); складний рівень використовує точний зворотний аналіз W/L/D (виграш/поразка/нічия) для всіх 4096 станів 12 клітинок і за наявності виграшу перемагає якнайшвидше, а в програшній позиції обирає хід, що найдовше опирається (1 підказка).',
+      'Стратегія й підрахунок: оскільки обидва гравці ставлять X в один ряд, залишити суперникові «клітинку, з якої наступним ходом складеться XXX», — те саме, що подарувати перемогу. Точний результат порожньої дошки з 12 клітинок: перший гравець програє, другий перемагає (за оптимальної гри партія триває 6 ходів): хоч би куди пішов перший, у другого є виграшна відповідь. Якщо ви на складному рівні й ходите першим, підказка вкаже найупертіший хід; щоб відчути виграшну стратегію, візьміть собі другий хід (або дайте перший хід звичайному чи легкому комп’ютеру). Перемога дає 100 очок, поразка чи нічия — 20 очок.'
+    ],
+    sv: [
+      'Regler: 12 rutor i rad (numrerade 1–12 från vänster till höger). Två spelare turas om att skriva X i tomma rutor – båda skriver X, och en använd ruta får inte användas igen. Den som efter sitt drag får tre X i rad (XXX) vinner genast. Innan alla 12 rutor fyllts måste en trippel uppstå (den längsta uppställningen utan trippel är 8 X plus 4 tomma rutor), så det finns inga remier i spelet.',
+      'Styrning och svårighetsgrad: på din tur trycker du på valfri tom ruta med siffra för att placera X; efter draget visar rutan X. Högst upp visas antal gjorda drag, vems tur det är och antalet ledtrådar; ”Ledtråd” ger det exakta draget enligt den svåra nivåns analys och förklarar varför; ”Starta om” börjar om. Lätt dator placerar X slumpmässigt (3 ledtrådar); Normal dator vinner genast om den kan göra tre i rad, annars väljer den helst den ruta efter vilken motståndaren har minst antal rutor för omedelbar trippel (2 ledtrådar); Svår nivå använder exakt baklängesanalys av W/L/D (vinst/förlust/oavgjort) för alla 4096 tillstånd av de 12 rutorna och vinner snabbast möjligt när den kan vinna, medan den i förlorande läge väljer det drag som drar ut längst (1 ledtråd).',
+      'Strategi och poäng: eftersom båda spelarna skriver X i samma rad är det att lämna en ruta där motståndaren kan göra XXX nästa drag detsamma som att skänka bort segern. Det exakta resultatet för en tom rad med 12 rutor är att förstaspelaren förlorar och andraspelaren vinner (med optimalt spel tar partiet 6 drag): vilken ruta förstaspelaren än väljer har andraspelaren ett vinnande svar. Spelar du som förstaspelare på Svår nivå visar ledtråden det mest envisa draget; vill du uppleva den vinnande strategin kan du ta andradraget (eller låta Normal eller Lätt dator börja). Vinst ger 100 poäng, förlust eller remi ger 20 poäng.'
+    ]
   },
   'grundy': {
     zh: [
@@ -26217,6 +30897,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Obsługa i trudność: na górze rząd klocków dla wszystkich stosów – liczba to kamienie, szerszy klocek = większy stos; na dole XOR SG bieżącej pozycji. W twoim ruchu na dole są wszystkie legalne podziały (np. „20→9+11”), kliknij, aby wykonać; „Podpowiedź” daje najlepszy ruch według analizy trudnej; „Nowa gra” restartuje. Łatwy: komputer losuje (3 podpowiedzi); normalny: komputer zawsze dzieli największy stos, tylko na 1 (np. 20→1+19, 12→1+11), deterministycznie (2 podpowiedzi); trudny: komputer i podpowiedź używają dokładnych wartości Sprague–Grundy (1 podpowiedź).',
       'Strategia i punkty: wartość SG g(n) dla stosu n to najmniejsza nieujemna liczba całkowita nie występująca w XOR-ach wszystkich podziałów na dwa różne dodatnie całkowite: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; SG całej pozycji = XOR wszystkich g(h). XOR 0 to pozycja przegrywająca (kto ma 0, przegra, jeśli przeciwnik nie popełni błędu). Start z 20: XOR=0, więc pierwszy przegrywa, drugi wygrywa; z 9 pierwszych ruchów 8 daje XOR=3, a 20→2+18 daje XOR=4 (żaden nie zostawia 0). Trudny komputer jako drugi wygrywa; jako pierwszy podpowiedź pokazuje najodporniejszy ruch. Po każdym ruchu staraj się zostawić przeciwnikowi XOR 0; przy remisie trudny wybiera bardziej zrównoważony podział. Wygrana=100 punktów, przegrana=20.',
     ],
+    uk: [
+      'Правила: на старті є лише одна купка з 20 камінців. Двоє по черзі вибирають купку, у якій щонайменше 3 камінці, і розбивають її на дві купки з різними натуральними числами камінців (наприклад, 3→1+2, 4→1+3 (не 2+2), 5→1+4 або 2+3, 20→9+11). Купку з 1 або 2 камінців більше не можна розбити; хто не має жодної купки, яку можна розбити, той програє. Нічиїх і жодного іншого способу набрати очки тут немає.',
+      'Керування й складність: угорі низкою блоків показано всі купки — число на блоці означає кількість камінців, а що ширший блок, то більша купка; унизу показано поточну XOR-суму SG. У свій хід унизу перелічено всі легальні розбиття (як-от «20→9+11») — натисніть, щоб виконати; «Підказка» дає найкращий хід за точним аналізом складного рівня й пояснює його; «Почати заново» починає спочатку. Легкий комп’ютер вибирає легальне розбиття випадково (3 підказки); звичайний завжди розбиває найбільшу купку, відділяючи лише 1 (наприклад, 20→1+19, 12→1+11), детерміновано (2 підказки); складний комп’ютер і підказки використовують точні значення Шпрага–Ґранді (Sprague–Grundy) (1 підказка).',
+      'Стратегія й підрахунок: значення SG g(n) для купки з n камінців — це найменше невід’ємне ціле, якого немає серед XOR-значень двох нерівних частин, на які розбивають n: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; значення SG усієї позиції = побітове XOR усіх g(h). XOR 0 — програшна позиція (хто стикається з 0, той зрештою програє, якщо суперник не помиляється). На старті з 20 камінцями XOR дорівнює 0: перший гравець програє, другий перемагає, і після кожного з 9 можливих стартових розбиттів XOR не дорівнює 0 (8 варіантів дають 3, а 20→2+18 дає 4). Тому на складному рівні, граючи другим, можна певно перемогти; граючи першим, підказка підкаже найнадійніший затятий опір, або можна змінити рівень на звичайний/легкий чи дати комп’ютеру хід першим, щоб відчути перемогу. Після кожного ходу намагайтеся залишити суперникові XOR 0; за рівних варіантів складний рівень вибирає більш збалансоване розбиття. Перемога дає 100 очок, поразка — 20 очок.'
+    ],
+    sv: [
+      'Regler: från början finns bara en hög med 20 stenar. Två spelare turas om att välja en hög med minst 3 stenar och dela den i två högar med olika positiva heltal stenar (till exempel 3→1+2, 4→1+3 (inte 2+2), 5→1+4 eller 2+3, 20→9+11). Högar med 1 eller 2 stenar kan inte delas vidare; den som inte har någon hög kvar att dela förlorar. Spelet har inga remier och inget annat sätt att få poäng.',
+      'Styrning och svårighetsgrad: högst upp visas alla högar som en rad block – siffran på blocket är antalet stenar och ju bredare block, desto större hög; nedanför visas aktuell SG-XOR-summa. På din tur listas alla lagliga delningar (till exempel ”20→9+11”) – tryck för att utföra; ”Ledtråd” ger det bästa draget enligt den svåra nivåns exakta analys och förklarar det; ”Starta om” börjar om. Lätt dator väljer en slumpmässig laglig delning (3 ledtrådar); Normal dator delar alltid den största högen och bryter bara ut 1 (till exempel 20→1+19, 12→1+11), deterministiskt (2 ledtrådar); Svår dator och ledtrådar använder exakta Sprague–Grundy-värden (1 ledtråd).',
+      'Strategi och poäng: SG-värdet g(n) för en hög med n stenar är det minsta icke-negativa heltal som inte förekommer bland XOR-värdena av de två olika delar som n delas i: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; hela ställningens SG-värde = XOR av alla g(h). XOR 0 är en förlorande ställning (den som står inför 0 förlorar till slut om motståndaren spelar felfritt). Starten med 20 stenar har XOR 0: förstaspelaren förlorar, andraspelaren vinner, och efter alla 9 möjliga startdelningar är XOR inte 0 (8 ger 3 och 20→2+18 ger 4). Därför kan du på Svår nivå vinna säkert som andraspelare; som förstaspelare visar ledtråden det mest pålitliga envisa motståndet, eller så kan du byta till Normal/Lätt nivå eller låta datorn börja för att uppleva en vinst. Försök efter varje drag lämna XOR 0 till motståndaren; vid lika väljer Svår nivå den mer balanserade delningen. Vinst ger 100 poäng, förlust 20 poäng.'
+    ]
   },
   'pig': {
     zh: [
@@ -26304,6 +30994,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Obsługa i trudność: na górze wyniki, runda i pozostałe podpowiedzi; na środku duża kość pokazuje ostatni rzut, poniżej \'punkty rundy\'. W swojej turze kliknij \'rzuć\' lub \'zatrzymaj\' (nie można zatrzymać przy 0 punktach rundy). \'Podpowiedź\' daje radę z uzasadnieniem; \'restart\' zaczyna od nowa. Trzy poziomy z progiem zatrzymania: łatwy ≥10 (3 podpowiedzi), normalny ≥15 (2), trudny ≥20 (1). Jeśli punkty rundy dają łącznie 100, zawsze zatrzymuje.',
       'Strategia i punktacja: każdy rzut ma prawdopodobieństwo 1/6 wyrzucenia 1, co zeruje wszystkie punkty zgromadzone w tej turze; oczekiwany zysk punktowy z jednego rzutu to (2+3+4+5+6)/6 = 3.33 pkt (przy wyrzuceniu 1 zysk ten wynosi 0, nie uwzględniono utraty punktów tury przy trafieniu 1; przy braku trafienia 1, średnia warunkowa dla pięciu ścianek 2–6 wynosi 4 pkt). Wskazówka oparta na progu zatrzymania 20 radzi: jeśli w tej turze masz ≥20 pkt lub suma wyniku całkowitego i punktów tury wynosi ≥100, zatrzymaj się; w przeciwnym razie radzi rzucać dalej i podaje, ile brakuje do 20. Poziom łatwy zatrzymuje się wcześniej i zdobywa punkty wolniej; poziom trudny ma próg bliższy optymalnemu i wyższą długoterminową skuteczność (przy stałym losowaniu, 400 gier: trudny vs łatwy ok. 73.5%, trudny vs średni 60%, średni vs łatwy 68.8%). Wygrana daje 100 pkt, przegrana 20 pkt; każda gra jest niezależna, restart lub nowa gra zaczyna od nowa.',
     ],
+    uk: [
+      'Правила: один кубик, ціль — 100 очок, ви й комп’ютер ходите по черзі. У свій хід можна вибрати «Кинути кубик» або «Зупинитися». Випало 2–6: очки додаються до суми цього ходу, і ви можете кидати далі або будь-коли зупинитися; випала 1: уся сума цього ходу згорає, і хід переходить до комп’ютера. Зупинитися: сума цього ходу назавжди додається до вашого загального рахунку; перемагає той, хто першим набере 100 очок або більше, нічиїх немає. Комп’ютер у свій хід автоматично кидає або зупиняється залежно від складності й так само дотримується правила, що 1 обнуляє суму.',
+      'Керування й складність: угорі показано ваш і комп’ютерний загальний рахунок, чий хід і скільки підказок лишилося; посередині великий кубик показує щойно випале значення, а нижче — «Очки цього ходу». У свій хід натисніть «Кинути кубик», щоб кинути один раз, або «Зупинитися», щоб покласти очки в кишеню (за 0 очок цього ходу зупинитися не можна); «Підказка» радить кинути чи зупинитися й пояснює чому; «Почати заново» починає спочатку. Три рівні комп’ютера діють за власними порогами зупинки: легкий зупиняється, коли за хід ≥10 очок (3 підказки); звичайний — коли ≥15 (2 підказки); складний — коли ≥20 (1 підказка); якщо очок цього ходу вже достатньо, щоб загальний рахунок сягнув 100, він неодмінно зупиняється.',
+      'Стратегія й підрахунок: кожен кидок із імовірністю 1/6 дає 1 і обнуляє всі накопичені за хід очки; очікуваний приріст очок за один кидок — (2+3+4+5+6)/6 = 3.33 очка (за випадання 1 приріст цього кидка дорівнює 0, без урахування втрати накопиченої за хід суми; якщо 1 не випадає, умовне середнє для п’яти граней 2–6 становить 4 очки). Підказка радить за порогом зупинки 20 очок: якщо за хід ≥20 очок або загальний рахунок плюс очки цього ходу вже ≥100, радить зупинитися; інакше радить кидати далі й каже, скільки очок бракує до 20. Легкий рівень зупиняється рано й набирає повільно; складний рівень має поріг, ближчий до оптимального, і виграє частіше в довгій грі (контроль на 400 партіях із фіксованою випадковістю: складний проти легкого — близько 73.5%, складний проти звичайного — 60%, звичайний проти легкого — 68.8%). Перемога дає 100 очок, поразка — 20 очок; кожна партія випадкова й незалежна, а «Почати заново» чи нова гра запускає все спочатку.'
+    ],
+    sv: [
+      'Regler: en tärning, målet är 100 poäng, och du och datorn turas om. På din tur väljer du ”Slå tärningen” eller ”Stanna”. Slår du 2–6 adderas värdet till rundans poäng och du får slå igen eller stanna när du vill; slår du 1 förloras hela rundans poäng och turen går över till datorn. Stanna: rundans poäng läggs permanent till din total; den som först når 100 poäng eller mer vinner, och det finns inga oavgjorda. Datorn slår och stannar automatiskt beroende på svårighetsgrad och följer samma regel att 1 nollställer poängen.',
+      'Styrning och svårighetsgrad: högst upp visas din och datorns totalpoäng, vems tur det är och återstående ledtrådar; i mitten visar den stora tärningen senaste slaget och nedanför står ”Rundans poäng”. På din tur trycker du på ”Slå tärningen” för att slå en gång eller ”Stanna” för att ta hem poängen (du kan inte stanna vid 0 poäng i rundan); ”Ledtråd” ger råd om att slå eller stanna med en förklaring; ”Starta om” börjar om. Datorns tre nivåer använder sina egna stoppgränser: Lätt stannar vid ≥10 poäng i rundan (3 ledtrådar); Normal vid ≥15 (2 ledtrådar); Svår vid ≥20 (1 ledtråd); räcker rundans poäng för att nå 100 totalt stannar den alltid.',
+      'Strategi och poäng: varje slag ger 1 med sannolikheten 1/6 och nollställer då alla poäng som samlats under rundan; den förväntade poängökningen per slag är (2+3+4+5+6)/6 = 3.33 poäng (vid 1 är ökningen 0 för det slaget, utan hänsyn till förlusten av rundans sparade poäng; om 1 inte slås är medelvärdet för de fem sidorna 2–6 villkorat 4 poäng). Ledtråden utgår från stoppgränsen 20 poäng: har du ≥20 poäng i rundan, eller är totalen plus rundans poäng redan ≥100, råder den dig att stanna; annars råder den dig att slå igen och säger hur många poäng du saknar till 20. Lätt nivå stannar tidigt och får poäng långsamt; Svår nivå har en gräns närmare optimum och vinner oftare i längden (kontroll med 400 partier och fast slump: Svår mot Lätt cirka 73.5%, Svår mot Normal 60%, Normal mot Lätt 68.8%). Vinst ger 100 poäng, förlust 20 poäng; varje parti är slumpmässigt och oberoende, och ”Starta om” eller ett nytt parti börjar om från början.'
+    ]
   },
   'pente': {
     zh: [
@@ -26391,6 +31091,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sterowanie i poziomy trudności: Na górze wyświetlana jest liczba zbitych par twoich i komputera, aktualna tura oraz pozostałe podpowiedzi; na środkowej planszy 9×9, ● to twoje czarne kamienie, ○ to białe kamienie komputera, · to puste pola. W swojej turze kliknij dowolne puste pole, aby postawić kamień; komputer następnie automatycznie wykonuje ruch. „Podpowiedź” daje sugerowany ruch z uzasadnieniem, „Nowa gra” rozpoczyna od nowa. Trzy poziomy komputera: Łatwy wykonuje tylko 1-poziomową ocenę własnych korzyści (patrzy tylko na własne linie i zyski ze zbijania, może nie blokować); Normalny wykonuje 2-poziomowe przeszukiwanie α-β, blokuje twoje natychmiastowe zwycięskie ruchy; Trudny wykonuje 4-poziomowe przeszukiwanie α-β i ocenia wzorce (otwarta czwórka, zamknięta czwórka, otwarta trójka, pary do zbicia itp.), dąży do zajęcia inicjatywy, blokuje zagrożenia i szuka podwójnych zagrożeń. AI czyta tylko publiczną planszę, nie oszukuje; na każdym poziomie, jeśli może natychmiast wygrać, robi to.',
       'Strategia i punktacja: Układanie pięciu to główny cel, zbijanie to sposób na niszczenie linii przeciwnika i budowanie drugiej ścieżki do zwycięstwa – zbicie 5 par daje natychmiastową wygraną tak samo jak pięć w linii. Ważne wskazówki: Postawienie kamienia tworzącego otwartą czwórkę (cztery w linii z obu otwartymi końcami) jest prawie niemożliwe do obrony; stworzenie „podwójnego zagrożenia” (następny ruch ma dwa zwycięskie punkty) pokonuje przeciwnika, który może zablokować tylko jedno; jeśli przeciwnik ma czwórkę, musisz najpierw zablokować jego natychmiastowy zwycięski ruch lub rozbić ją przez zbicie; zbijanie działa tylko na „dokładnie dwa sąsiednie” kamienie przeciwnika – trzy kamienie w linii nie mogą być zbite. Podpowiedź działa według kolejności: ① miejsca, które dają natychmiastową wygraną (pięć lub zbicie 5 par); ② miejsca tworzące podwójne zagrożenie, gdy przeciwnik nie ma natychmiastowej wygranej; ③ miejsca neutralizujące wszystkie natychmiastowe zwycięskie ruchy przeciwnika (w przeciwnym razie ostrzega, że trudno będzie zapobiec); ④ miejsca, gdzie można zbić parę; ⑤ w pozostałych przypadkach podaje ofensywny punkt na podstawie 1-poziomowej oceny. Punktacja: wygrana 100 punktów, remis 40 punktów, porażka 20 punktów; nowa gra lub zagranie ponownie zaczyna od zera.',
     ],
+    uk: [
+      'Правила: дошка 9×9 (стовпці A–I зліва направо, рядки 1–9 згори донизу); ви граєте чорними й ходите першими, комп’ютер — білими й ходить другим. Щоходу ставте одну фішку на порожню клітинку; після того як фішку поставлено, вона не рухається. Після ходу, якщо по горизонталі, вертикалі чи діагоналі безпосередньо поруч із новою фішкою стоять рівно дві сусідні фішки суперника, а з іншого боку цих двох безпосередньо стоїть ваша фішка, ці дві фішки затискаються, з’їдаються й одразу прибираються. Одним ходом можна з’їсти кілька пар у різних напрямках або з обох боків однієї лінії (зараховуються лише пари, безпосередньо пов’язані зі щойно поставленою фішкою, без ланцюгових реакцій). Ви перемагаєте, якщо виставили п’ять своїх фішок поспіль по горизонталі, вертикалі або діагоналі; також перемога настає одразу, коли загалом з’їдено 5 пар (10 фішок). Якщо всі 81 клітинка заповнені, а жодна сторона не зібрала п’ять у ряд і в обох з’їдено менше ніж 5 пар, оголошується нічия.',
+      'Керування й складність: угорі показано кількість з’їдених пар у вас і в комп’ютера, поточний хід і скільки підказок лишилося; посередині на дошці 9×9 ● — ваші чорні фішки, ○ — білі фішки комп’ютера, · — порожні клітинки. У свій хід натисніть на будь-яку порожню клітинку, щоб поставити фішку; потім комп’ютер автоматично робить свій хід. «Підказка» дає пораду з поясненням, «Почати заново» починає гру спочатку. Три рівні комп’ютера: легкий робить лише 1-рівневу оцінку власної вигоди (дивиться тільки на власні лінії та вигоду від з’їдених пар і може пропустити захист); звичайний виконує 2-рівневий пошук α-β і блокує ваші точки негайної перемоги; складний виконує 4-рівневий пошук α-β й оцінює конфігурації (відкрита четвірка, чотири з закритим кінцем, відкрита трійка, пари для з’їдання тощо), намагається захопити ініціативу, блокує загрози й шукає подвійні загрози. ШІ читає лише відкриту дошку й не шахраює; усі рівні, коли є можливість негайно перемогти, одразу перемагають.',
+      'Стратегія й підрахунок: п’ять у ряд — головний шлях, а з’їдання пар — спосіб руйнувати лінії суперника й накопичувати другий шлях до перемоги: з’їсти 5 пар — така сама миттєва перемога, як і п’ять у ряд. Типові моменти: фішка, що створює відкриту четвірку (чотири поспіль із порожніми клітинками з обох кінців), майже не захищається; створення «подвійної загрози» (коли наступним ходом є дві виграшні точки одночасно) перемагає суперника, який може закрити лише одну; якщо в суперника четвірка, треба спершу закрити його точку негайної перемоги або нейтралізувати її з’їданням; з’їдання працює лише проти рівно двох сусідніх фішок суперника — три з’єднані ворогі фішки не з’їдаються. Підказка видає поради в такому порядку: ① клітинка, що дає негайну перемогу (п’ять у ряд або 5 з’їдених пар); ② клітинка, що створює подвійну загрозу, коли в суперника немає негайної перемоги; ③ клітинка, що нейтралізує всі точки негайної перемоги суперника (інакше попереджає, що зупинити важко); ④ клітинка, де можна з’їсти пару; ⑤ в інших випадках — наступальна порада за 1-рівневою оцінкою. Підрахунок: перемога — 100 очок, нічия — 40 очок, поразка — 20 очок; «Почати заново» або нова гра запускає все спочатку.'
+    ],
+    sv: [
+      'Regler: ett 9×9-bräde (kolumner A–I från vänster till höger, rader 1–9 uppifrån och ner); du spelar svart och börjar, datorn spelar vitt och gör andra draget. Varje drag placerar du en pjäs på en tom ruta, och efter placeringen flyttas pjäserna inte. Efter draget: om det i horisontell, vertikal eller diagonal riktning finns exakt två intilliggande motståndarpjäser direkt bredvid din nya pjäs, och på andra sidan av dessa två finns en av dina pjäser, så fångas de två och tas bort direkt. Ett drag kan fånga flera par i olika riktningar eller på båda sidor om samma linje (bara par som har direkt samband med den nyplacerade pjäsen räknas, inga kedjereaktioner). Du vinner genom att få fem av dina egna pjäser i rad horisontellt, vertikalt eller diagonalt; att sammanlagt fånga 5 par (10 pjäser) ger också omedelbar vinst. Om alla 81 rutor fylls utan att någon sida får fem i rad och båda har fångat färre än 5 par blir det oavgjort.',
+      'Styrning och svårighetsgrad: högst upp visas hur många par du och datorn har fångat, vems tur det är och återstående ledtrådar; på 9×9-brädet i mitten är ● dina svarta pjäser, ○ datorns vita pjäser och · tomma rutor. På din tur trycker du på valfri tom ruta för att placera en pjäs; datorn gör sedan sitt drag automatiskt. ”Ledtråd” ger ett förslag med en förklaring och ”Starta om” börjar om från början. Datorn har tre nivåer: Lätt gör bara en 1-lagers egenvärdering (tittar bara på sina egna linjer och fångstvinster och kan missa försvar); Normal gör en 2-lagers α-β-sökning och blockerar dina omedelbara vinstpunkter; Svår gör en 4-lagers α-β-sökning och utvärderar mönster (öppen fyra, halvöppen fyra, öppen trea, fångstpar med mera), tar initiativet, blockerar hot och letar efter dubbelhot. AI:n läser bara det offentliga brädet och fuskar inte; alla nivåer tar en omedelbar vinst när den finns.',
+      'Strategi och poäng: fem i rad är huvudvägen, medan fångster är sättet att bryta motståndarens linjer och bygga en andra väg till seger – att fånga 5 par ger lika omedelbar vinst som fem i rad. Vanliga punkter: ett drag som bildar en öppen fyra (fyra i rad med öppna rutor i båda ändar) går nästan inte att försvara; att skapa ett ”dubbelhot” (där nästa drag har två vinstpunkter samtidigt) slår en motståndare som bara kan blockera en; har motståndaren en fyra måste du först blockera dennes omedelbara vinstpunkt eller lösa upp den genom fångst; fångst fungerar bara mot exakt två intilliggande motståndarpjäser – tre sammanhängande motståndarpjäser kan inte fångas. Ledtråden prioriterar så här: ① drag som vinner genast (fem i rad eller 5 fångade par); ② drag som skapar ett dubbelhot när motståndaren inte har någon omedelbar vinst; ③ drag som blockerar alla motståndarens omedelbara vinstpunkter (annars varnar den för att det är svårt att stoppa); ④ drag som fångar ett par; ⑤ i övriga fall en offensiv punkt enligt 1-lagersvärdering. Poäng: vinst 100 poäng, oavgjort 40 poäng, förlust 20 poäng; starta om eller spela igen börjar från början.'
+    ]
   },
   'ataxx': {
     zh: [
@@ -26478,6 +31188,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Operacja i poziom trudności: Na górze wyświetlana jest liczba pionków obu stron, aktualna tura i pozostałe podpowiedzi; na środkowej planszy 7×7, ● to twoje czarne pionki, ○ to białe pionki komputera, · to puste pola. Gdy nadejdzie twoja tura, najpierw kliknij swój czarny pionek, aby go zaznaczyć, a następnie kliknij docelowe puste pole; możesz też kliknąć bezpośrednio puste pole – system wtedy w pierwszej kolejności użyje sąsiedniego czarnego pionka do klonowania, a w przeciwnym razie użyje czarnego pionka oddalonego o dwa pola do przeskoku. „Podpowiedź\' daje sugerowany ruch wraz z uzasadnieniem, „Restart\' zaczyna od nowa. Trzy poziomy trudności komputera: łatwy wykonuje 1-poziomową ocenę intuicyjną (bierze pod uwagę siłę pionków i zyski z odwracania, może zostać skontrowany); normalny wykonuje 2-poziomowe przeszukiwanie α-β; trudny wykonuje 3-poziomowe przeszukiwanie α-β i ocenia siłę pionków, wartość narożników, mobilność oraz ryzyko odsłonięcia. AI czyta tylko publiczną planszę i nie oszukuje.',
       'Strategia i punktacja: wygrywa gracz z większą liczbą pionków, dlatego każdy ruch wymaga przeliczenia „różnicy sił\' – odwrócenie jednego pionka przeciwnika zmienia różnicę o 2 pionki, klonowanie dodatkowo daje jeden nowy pionek, a skok nie zwiększa liczby pionków, służy zwykle do zajęcia kluczowego pola lub odwrócenia wielu naraz. Narożniki i krawędzie są trudniejsze do otoczenia i stanowią stabilne punkty oparcia; jeśli wokół pola docelowego znajduje się gęsto ustawionych pionków przeciwnika, można odwrócić ich wiele naraz. Należy jednak uważać: jeśli po własnym ruchu nasz pionek sąsiaduje z pustym polem, na które przeciwnik może wejść, w następnym ruchu może zostać odwrócony cały ich blok – lepiej unikać gromadzenia pionków wokół przeciwnika i rozwijać się z bezpiecznego kierunku. Gdy brak legalnych ruchów, następuje automatyczne pominięcie tury; gra kończy się, gdy plansza jest pełna lub obaj gracze nie mają żadnego ruchu: wygrywa ten z większą liczbą pionków, przy równej liczbie jest remis. Punktacja: zwycięstwo 100 punktów, remis 40 punktów, porażka 20 punktów; podpowiedź uzasadnia według: „ruch końcowy natychmiast przesądzający o zwycięstwie → pole odwracające najwięcej i najbardziej korzystne → ekspansja przez klonowanie → skok w celu zajęcia pola\'.',
     ],
+    uk: [
+      'Правила: Ataxx (атакс, гра-поглинач) проводиться на дошці 7×7, у кожному з чотирьох кутів стоїть по одній фішці: білі займають верхній лівий (A1) і нижній правий (G7) кути, чорні — верхній правий (G1) і нижній лівий (A7). Ви граєте чорними й ходите першими, комп’ютер — білими. Щоходу ви маєте перемістити одну свою фішку, обираючи одне з двох: ① клонування — перехід на сусідню порожню клітинку (по горизонталі, вертикалі чи діагоналі, відстань Чебишова 1), фішка на старому місці лишається, тобто стає на одну більше; ② стрибок — перехід на клітинку завдовжки рівно дві клітинки (по горизонталі, вертикалі, діагоналі або ходом коня, відстань Чебишова 2), початкова клітинка звільняється, а кількість фішок не змінюється. Клітинка призначення має бути порожньою. Після приземлення всі ворожі фішки в 8 навколишніх клітинках безпосередньо біля місця призначення одразу перевертаються у ваш колір; перевертаються лише ворожі фішки, сусідні з клітинкою призначення, а ворожі фішки біля початкової клітинки не зачіпаються.',
+      'Керування й складність: угорі показано кількість фішок обох сторін, поточний хід і скільки підказок лишилося; посередині на дошці 7×7 ● — ваші чорні фішки, ○ — білі фішки комп’ютера, · — порожні клітинки. У свій хід спершу натисніть на свою чорну фішку, щоб вибрати її, а потім на цільову порожню клітинку; можна також натиснути на порожню клітинку одразу, і система насамперед спробує клонуватися сусідньою чорною фішкою, а якщо не вийде — стрибнути чорною фішкою за дві клітинки. «Підказка» пропонує клітинку з поясненням, «Почати заново» починає спочатку. Три рівні комп’ютера: легкий робить 1-рівневу інтуїтивну оцінку (зважає на силу фішок і вигоду від перевертання, може бути переграний); звичайний виконує 2-рівневий пошук α-β; складний виконує 3-рівневий пошук α-β й оцінює матеріал, цінність кутів і країв, мобільність та ризик підставлення. ШІ читає лише відкриту дошку й не шахраює.',
+      'Стратегія й підрахунок: перемагає той, у кого більше фішок, тож кожен хід треба прораховувати «різницю сил» — перевертання однієї ворожої фішки змінює різницю на 2, клонування додає ще одну фішку, а стрибок кількості не збільшує й часто служить для захоплення ключових точок або перевертання кількох фішок одразу. Кути й краї важче оточити, це надійні опорні пункти; якщо біля місця приземлення щільно стоять ворожі фішки, за один раз можна перевернути багато. Але стережіться: якщо після ходу ваша фішка межує з порожньою клітинкою, куди суперник може походити, наступним ходом він може перевернути цілу групу назад — тож не скупчуйте фішки біля суперника, а розширюйтеся з безпечних напрямків. Якщо легального ходу немає, черга переходить автоматично; гра закінчується, коли дошку заповнено або коли жодна сторона не може ходити: перемагає той, у кого більше фішок, а за рівної кількості — нічия. Підрахунок: перемога — 100 очок, нічия — 40 очок, поразка — 20 очок; підказки з поясненням видаються в порядку: «ендшпільний хід, який одразу закріплює перемогу → клітинка, що перевертає найбільше й найвигідніше → клонування для розширення → стрибок для захоплення точки».'
+    ],
+    sv: [
+      'Regler: Ataxx spelas på ett 7×7-bräde med en pjäs i varje hörn: vit står uppe till vänster (A1) och nere till höger (G7), svart uppe till höger (G1) och nere till vänster (A7). Du spelar svart och börjar, datorn spelar vitt. Varje tur måste du flytta en av dina pjäser och välja ett av två alternativ: ① klona – flytta till en angränsande tom ruta (horisontellt, vertikalt eller diagonalt, Tjebysjovavstånd 1), pjäsen på ursprungsrutan står kvar, vilket ger en pjäs extra; ② hoppa – flytta till en ruta exakt två steg bort (horisontellt, vertikalt, diagonalt eller som en riddare, Tjebysjovavstånd 2), ursprungsrutan töms och antalet pjäser förblir detsamma. Målet måste vara tomt. Efter landningen vänds alla angränsande fiendepjäser inom de 8 rutorna runt målet genast till din färg; bara fiendepjäser intill landningsrutan vänds, och fiendepjäser intill ursprungsrutan påverkas inte.',
+      'Styrning och svårighetsgrad: högst upp visas båda sidornas pjäsantal, vems tur det är och återstående ledtrådar; på 7×7-brädet i mitten är ● dina svarta pjäser, ○ datorns vita pjäser och · tomma rutor. På din tur trycker du först på din svarta pjäs för att välja den och sedan på målrutan; du kan också trycka direkt på en tom ruta, och systemet klonar då i första hand med en angränsande svart pjäs och hoppar annars med en svart pjäs två rutor bort. ”Ledtråd” föreslår en ruta med en förklaring och ”Starta om” börjar om. Datorn har tre nivåer: Lätt gör en 1-lagers intuitiv värdering (väger pjässtyrka och vinsten av vändningar och kan bli motspelad); Normal gör en 2-lagers α-β-sökning; Svår gör en 3-lagers α-β-sökning och värderar pjässtyrka, hörn- och kantvärde, rörlighet och risken att bli utsatt. AI:n läser bara det offentliga brädet och fuskar inte.',
+      'Strategi och poäng: den med flest pjäser vinner, så varje drag måste räkna ut ”pjässkillnaden” – att vända en fiendepjäs svänger skillnaden med 2, kloning ger en extra pjäs, medan hopp inte ökar antalet och ofta används för att ta viktiga punkter eller vända flera pjäser på en gång. Hörn och kanter är svårare att omringa och fungerar som stabila fästen; står det tätt med fiendepjäser runt landningsrutan kan du vända många på en gång. Men akta dig: om din pjäs hamnar intill en tom ruta där motståndaren kan spela kan nästa drag vända tillbaka en hel grupp – lägg därför inte pjäser på hög nära motståndaren och expandera hellre från säkra håll. Saknas lagliga drag går turen automatiskt vidare; spelet slutar när brädet är fullt eller när båda sidor saknar drag: flest pjäser vinner och lika antal ger oavgjort. Poäng: vinst 100 poäng, oavgjort 40 poäng, förlust 20 poäng; ledtrådarna anger orsaken i ordningen ”slutdrag som genast säkrar segern → landningsruta som vänder flest och mest fördelaktigt → klona för att expandera → hoppa för att ta punkter”.'
+    ]
   },
   'gobblet': {
     zh: [
@@ -26565,6 +31285,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Operacje i poziomy trudności: Na górze ekranu widać liczbę widocznych górnych pionków obu stron oraz informację, czyja jest tura. Poniżej tytułu znajdują się dwa rzędy ręki (czerwony – ty, niebieski – komputer) ułożone od dużych do małych; zużyte pionki są przyciemnione. Gdy jest twoja tura: kliknij pionek w swojej ręce, który jest dostępny, a następnie kliknij pole docelowe na planszy, aby go położyć; albo kliknij swój widoczny górny pionek na planszy, a potem pole docelowe, aby go przesunąć (ponowne kliknięcie zaznaczonego pionka anuluje wybór). Przycisk „Podpowiedź” podświetla sugerowany start i cel oraz podaje krótkie uzasadnienie; „Restart” zaczyna grę od nowa. Komputer ma trzy poziomy: łatwy wykonuje tylko 1-poziomową ocenę intuicyjną (można go przechytrzyć); normalny używa 2-poziomowego przeszukiwania α-β; trudny – 3-poziomowego α-β. AI czyta wyłącznie publiczną planszę i ręce obu graczy, jest deterministyczna, nie oszukuje i nie oddaje pionków celowo.',
       'Strategia i punktacja: Wygrywa ten, kto pierwszy ustawi 3 swoje widoczne górne pionki w linii poziomej, pionowej lub ukośnej; jeśli po jednym ruchu obaj gracze mają jednocześnie trzy w linii, zgodnie z zasadami tej gry wygrywa gracz wykonujący ruch; jeśli ta sama pozycja (ułożenie stosów na planszy, ręce obu graczy i strona do ruchu) pojawi się po raz trzeci, następuje remis. Duże pionki są najpotężniejsze, ale masz tylko 2 – oszczędzaj je: mogą przykryć kluczowy górny pionek przeciwnika, a także ukryć twoje małe pionki na później. Przesunięcie górnego pionka może zmienić przynależność dwóch linii – odkrycie pionka pod spodem może ujawnić twój własny pionek i dopełnić trójkę, ale może też odsłonić pionek przeciwnika i pomóc jemu; przed ruchem dokładnie sprawdź stosy. Umieszczaj małe pionki na środku lub w rogach, aby sprowokować przeciwnika do użycia dużych; jednocześnie obserwuj, jakie średnie i duże pionki ma w ręce rywal, i nie pozwól, aby twoja para została przykryta większym pionkiem. Punktacja: wygrana 100 punktów, remis 40, porażka 20.',
     ],
+    uk: [
+      'Правила: Gobblet Gobblers («плазуни», шашки-ковтачі) грається на дошці 3×3, у кожної сторони по 6 фішок: по 2 великі, середні й малі, на старті всі вони в руці. Ви граєте червоними й ходите першими, комп’ютер — синіми. Щоходу обов’язково треба зробити одну дію, обираючи з двох: ① узяти з руки одну свою фішку й поставити її на будь-яку порожню клітинку або накрити будь-яку меншу за неї фішку (чужу або свою; велика може накрити середню чи малу, середня — лише малу, мала ставиться лише на порожню клітинку); ② перемістити видиму верхню фішку на дошці на іншу порожню клітинку або накрити нею меншу фішку (так само можна накривати свою або суперникову). Якщо під знятою верхньою фішкою ще лежить фішка, вона одразу знову стає видимою, а видима верхня фішка належить тій стороні, чий колір вона має. Не можна накривати фішку того самого або більшого розміру й не можна пропускати чужий хід.',
+      'Керування й складність: угорі показано кількість видимих верхніх фішок обох сторін і поточний хід; під заголовком два ряди фішок у руці (червоні — ваші, сині — комп’ютера), розставлених від більших до менших, а вже використані фішки тьмяніють. У свій хід виберіть у руці фішку, яка ще лишилася, й натисніть на цільову клітинку дошки, щоб поставити її; або натисніть на свою верхню фішку на дошці, а потім на цільову клітинку, щоб перемістити її (повторне натискання на вибрану фішку скасовує вибір). «Підказка» підсвічує запропоновану початкову й кінцеву клітинки й одним реченням пояснює причину; «Почати заново» починає нову партію. Три рівні комп’ютера: легкий робить лише 1-рівневу інтуїтивну оцінку (може бути переграний); звичайний виконує 2-рівневий пошук α-β; складний виконує 3-рівневий пошук α-β. ШІ читає лише відкриту дошку та обидві руки, діє детерміновано, не шахраює й не піддає фішки навмисно.',
+      'Стратегія й підрахунок: хто першим виставить 3 свої видимі верхні фішки по горизонталі, вертикалі чи діагоналі, той одразу перемагає; якщо після якогось ходу трійка з’являється в обох сторін одночасно, за правилами цієї гри перемагає сторона, що зробила хід; якщо та сама позиція (розташування стопок на дошці, обидві руки й сторона, чия черга, повністю збігаються) виникає втретє, оголошується нічия. Великі фішки найпотужніші, але їх лише 2, тож їх треба берегти: вони й накривають ключову верхню фішку суперника, і ховають ваші малі фішки як запасний варіант. Переміщення верхньої фішки може змінити належність одразу двох ліній — знімаючи свою верхню фішку, ви відкриваєте нижню, і це може показати вашу приховану фішку, що доповнить трійку, або відкрити фішку суперника й допомогти йому з’єднати лінію, тож перед ходом уважно дивіться на стопки. Ставте малі фішки в центрі або по кутах для проби, змушуючи суперника витрачати великі; водночас стежте за середніми й великими фішками в руці суперника, щоб вашу пару не накрила більша фішка. Підрахунок: перемога — 100 очок, нічия — 40, поразка — 20.'
+    ],
+    sv: [
+      'Regler: Gobblet Gobblers spelas på ett 3×3-bräde och båda sidor har 6 pjäser: 2 stora, 2 medelstora och 2 små, alla på hand från början. Du spelar rött och börjar, datorn spelar blått. Varje tur måste du göra exakt en åtgärd, ett av två alternativ: ① ta en av dina pjäser från handen och placera den på valfri tom ruta, eller täck över valfri pjäs som är mindre (motståndarens eller din egen; stor kan täcka medel eller liten, medel kan bara täcka liten, liten kan bara placeras på tom ruta); ② flytta en av dina synliga toppjäser på brädet till en annan tom ruta, eller över en mindre pjäs (även här får du täcka din egen eller motståndarens); om det ligger en pjäs under toppjäsen som flyttas bort blir den underliggande pjäsen genast synlig igen, och en synlig toppjäs tillhör den sida vars färg den visar. Du får inte täcka en pjäs av samma storlek eller större och inte hoppa över motståndarens tur.',
+      'Styrning och svårighetsgrad: högst upp visas antalet synliga toppjäser för varje sida och vems tur det är; under rubriken ligger två rader handpjäser (röda för dig, blå för datorn) ordnade från störst till minst, och pjäser som redan använts blir blekare. På din tur: tryck på en pjäs som finns kvar på handen och sedan på målrutan på brädet för att placera den; eller tryck direkt på din egen toppjäs på brädet och sedan på målrutan för att flytta den (trycker du en gång till på den valda pjäsen avbryts valet). ”Ledtråd” markerar den föreslagna start- och målrutan och förklarar orsaken i en mening; ”Starta om” börjar ett nytt parti. Datorn har tre nivåer: Lätt gör bara en 1-lagers intuitiv värdering (kan bli motspelad); Normal gör en 2-lagers α-β-sökning; Svår gör en 3-lagers α-β-sökning. AI:n läser bara det offentliga brädet och båda spelarnas händer, är deterministisk, fuskar inte och ger inte bort pjäser med avsikt.',
+      'Strategi och poäng: den som först får 3 av sina synliga toppjäser i rad, kolumn eller diagonal vinner genast; om båda sidor får tre i rad samtidigt efter ett drag vinner enligt den här spelens regler den sida som gjorde draget; om samma ställning (brädets staplar, båda händerna och vems tur det är helt identiska) uppträder en tredje gång blir det oavgjort. Stora pjäser är mäktigast men du har bara 2, så spara dem: de kan både täcka motståndarens viktigaste toppjäs och gömma dina egna små pjäser som reserv. Att flytta en toppjäs kan ändra tillhörigheten för två linjer samtidigt – tar du bort din toppjäs avslöjas pjäsen under, vilket kan visa en egen gömd pjäs som fullbordar en trea, eller visa en motståndarpjäs som hjälper motståndaren att få tre i rad, så titta noga på staplarna innan du flyttar. Placera små pjäser i mitten eller i hörnen som sonderingsdrag för att tvinga motståndaren att använda sina stora pjäser; håll samtidigt koll på motståndarens medelstora och stora pjäser på hand, så att din tvåa inte täcks av en större pjäs. Poäng: vinst 100 poäng, oavgjort 40 poäng, förlust 20 poäng.'
+    ]
   },
   'liars_dice': {
     zh: [
@@ -26652,6 +31382,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Operacje i poziomy trudności: Na górze widać liczbę pozostałych kości obu graczy, na środku Twoje wyniki (kości komputera są ukryte do czasu wyzwania, potem ujawniane); „Aktualna deklaracja” pokazuje najwyższą dotychczasową. W Twojej turze użyj „Liczba −/+” i „Wartość −/+”, aby ustawić kombinację, kliknij „Zadeklaruj”, aby wysłać; aby wyzwać, kliknij „Wyzwanie”. Po wyzwaniu przeczytaj wynik, kliknij „Następna runda”, aby kontynuować; „Restart” zaczyna od nowa. Podpowiedzi obliczają prawdopodobieństwo deklaracji na podstawie Twoich kości i sugerują wyzwanie lub podbicie, z ograniczoną liczbą w zależności od trudności (łatwy 3, normalny 2, trudny 1). Komputer w trzech trybach: łatwy rzadko wyzywa, podbija z losowością; normalny szacuje prawdopodobieństwo i wyzywa poniżej ok. 38%; trudny wyzywa poniżej ok. 50% i wybiera podbicia pewne i wywierające presję. Komputer używa tylko swoich kości, liczby kości obu graczy i publicznych deklaracji – nie podgląda Twoich.',
       'Strategia i punktacja: Kluczem jest prawdopodobieństwo i blef – im więcej masz danej wartości, tym bezpieczniej ją deklarować; nagły duży podbój przeciwnika może oznaczać, że ma wiele tych kości, albo że blefuje. Przed wyzwaniem policz: jeśli deklarowana liczba minus liczba tych kości u Ciebie przekracza pozostałe kości komputera, to na pewno blef – wyzywaj; odwrotnie, jeśli wymaga, aby prawie wszystkie kości przeciwnika były tą wartością, też warto wyzwać. Nie zawsze deklaruj swoją najczęstszą wartość – czasem zmieniaj wartość lub podnoś liczbę, aby utrudnić komputerowi odgadnięcie Twoich kości; ale podbicie nie może przekroczyć łącznej liczby kości na stole, a przy tej samej liczbie musisz podać wyższą wartość. Zasady: w pierwszej rundzie zaczynasz Ty, potem zaczyna przegrany poprzedniej rundy; 1 nie jest uniwersalne; nie ma remisów. Wynik: wygrana 100 punktów, przegrana 20.',
     ],
+    uk: [
+      'Правила: «Брехливі кістки» — це гра двох гравців у блеф із кубиками, ви й комп’ютер починаєте з 5 кубиків кожен. На початку кожного раунду обидві сторони кидають свої кубики, що лишилися, й ховають їх, тож ви бачите лише свої значення (1 не є універсальною й рахується як звичайне число). У свій хід можна зробити ставку або відкрити: ставка — це заява, що серед усіх кубиків на столі щонайменше q кубиків показують f (f від 1 до 6); наступна заява має бути більшою за попередню — або більша кількість, або та сама кількість із більшим числом. Відкрити — означає поставити під сумнів попередню заяву: обидві сторони показують усі кубики й рахують загальну кількість кубиків із цим числом; якщо вона досягає заявленої кількості, ставка визнається, і той, хто відкривав, втрачає 1 кубик; якщо не дотягує, ставка не визнається, і 1 кубик втрачає той, хто її робив. Сторона, яка втратить усі кубики, програє.',
+      'Керування й складність: угорі показано кількість кубиків, що лишилися в обох сторін, посередині — ваші значення на кубиках (кубики комп’ютера до відкриття закриті, а під час відкриття показуються); «Поточна ставка» показує найвищу наразі ставку. У свій хід налаштуйте комбінацію кнопками «Кількість −/＋» і «Число −/＋» та натисніть «Зробити ставку», щоб надіслати її; хочете поставити під сумнів — натисніть «Відкрити». Після відкриття прочитайте результат і натисніть «Наступний раунд», щоб продовжити; «Почати заново» починає спочатку. Підказка обчислює ймовірність того, що ставка виправдається, на основі ваших кубиків і радить відкрити чи підвищити, а кількість використань обмежена складністю (легко — 3, звичайно — 2, складно — 1). Три рівні комп’ютера: легкий рідко відкриває й підвищує з елементом випадковості; звичайний оцінює ймовірність і відкриває, лише коли вона нижча за приблизно 38%; складний відкриває, коли вона нижча за приблизно 50%, і надає перевагу підвищенням, у яких високий шанс успіху й достатній тиск. Комп’ютер ухвалює рішення лише за власними кубиками, кількістю кубиків обох сторін і відкритими ставками й не підглядає ваші кубики.',
+      'Стратегія й підрахунок: ключ до ставок — імовірність і психологія: що більше в руці кубиків із певним числом, то безпечніше його називати; якщо суперник раптом різко підвищує ставку, він або справді має багато таких кубиків, або просто вас лякає. Перед відкриттям порахуйте: якщо заявлена суперником кількість мінус кількість таких кубиків у вас усе ще перевищує число кубиків, що лишилися в комп’ютера, це неодмінно блеф — рішуче відкривайте; з іншого боку, якщо для виправдання ставки потрібно, щоб майже всі кубики суперника показували це число, теж варто відкрити. Не називайте завжди число, якого у вас найбільше; іноді змінюйте число чи підвищуйте кількість, щоб комп’ютеру було важче зрозуміти ваші приховані кубики; але підвищення не може перевищувати загальну кількість кубиків на столі, а за однакової кількості треба називати більше число. Правила гри: у першому раунді ставку робите ви, а далі кожен раунд починає той, хто програв попередній; 1 не універсальна; нічиїх немає. Результат: перемога — 100 очок, поразка — 20 очок.'
+    ],
+    sv: [
+      'Regler: Lögnarnas tärning är ett tvåspelarspel i bluff med tärningar där du och datorn börjar med 5 tärningar var. I början av varje runda slår båda sidorna sina kvarvarande tärningar och gömmer dem, så du ser bara dina egna värden (1 är inte joker utan räknas som vanligt värde). På din tur kan du bjuda eller syna: ett bud är ett påstående att minst q av alla tärningar på bordet visar f (f från 1 till 6); nästa bud måste vara högre än det föregående – antingen större antal, eller samma antal med högre värde. Att syna innebär att ifrågasätta föregående bud: båda sidor visar alla tärningar och räknar det totala antalet av det värdet; når antalet upp till det bjudna antalet står budet kvar och utmanaren förlorar 1 tärning; räcker det inte faller budet och budgivaren förlorar 1 tärning. Den sida som förlorar alla sina tärningar förlorar spelet.',
+      'Styrning och svårighetsgrad: högst upp visas hur många tärningar varje sida har kvar, i mitten ser du dina tärningar (datorns tärningar är dolda till synen och visas vid avslöjandet); ”Aktuellt bud” visar det högsta budet hittills. På din tur justerar du kombinationen med ”Antal −/＋” och ”Värde −/＋” och trycker på ”Bjud” för att skicka budet; vill du utmana trycker du på ”Syna”. Efter avslöjandet läser du resultatet och trycker på ”Nästa runda” för att fortsätta; ”Starta om” börjar om. Ledtråden beräknar sannolikheten att budet håller utifrån dina tärningar och föreslår om du ska syna eller höja, med antal begränsat av svårighetsgraden (lätt 3, normal 2, svår 1). Datorns tre nivåer: Lätt synar mer sällan och höjer med slump; Normal uppskattar sannolikheten och synar bara under cirka 38%; Svår synar under cirka 50% och föredrar höjningar med god chans och tillräcklig press. Datorn använder bara sina egna tärningar, båda sidornas antal tärningar och offentliga bud – den tjuvkikar aldrig på dina tärningar.',
+      'Strategi och poäng: nyckeln till budgivningen är sannolikhet och psykologi – ju fler av ett visst värde du har på hand, desto säkrare är det att bjuda det; höjer motståndaren plötsligt kraftigt kan det betyda att motståndaren verkligen har många sådana, eller att det är en bluff. Räkna innan du synar: om motståndarens bjudna antal minus dina egna tärningar av det värdet fortfarande överstiger datorns kvarvarande tärningar är det garanterat en lögn – syna direkt; omvänt, om budet kräver att nästan alla motståndarens tärningar visar det värdet är det också värt att syna. Bjud inte alltid det värde du har flest av; byt ibland värde eller höj antalet för att göra det svårare för datorn att läsa din hand; men höjningen får aldrig överstiga det totala antalet tärningar på bordet, och vid samma antal måste du bjuda ett högre värde. Spelets regler: du bjuder först i runda 1, och därefter börjar förloraren av föregående runda; 1 är inte joker; inga oavgjorda. Utfall: vinst 100 poäng, förlust 20 poäng.'
+    ]
   },
   'yote': {
     zh: [
@@ -26756,6 +31496,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Strategia i punktacja: liczba pionków (w ręce + na planszy) to siła – każde bicie zabiera przeciwnikowi dwa pionki, więc nie ustawiaj dwóch swoich w jednej linii, by nie dać mu podwójnej okazji. Stawiaj pionki blisko środka, zostawiając sobie wolne pola; ręka to rezerwa, a gdy plansza jest ciasna, lepiej przesuwać pionki. Remis następuje, gdy obie strony mają ≤3 pionki – unikaj wpadnięcia w tę sytuację, gdy prowadzisz; remis też przy trzecim powtórzeniu tej samej pozycji (plansza, ręce, strona do ruchu). Strona bez legalnego ruchu przegrywa. Wygrywasz, eliminując wszystkie 12 pionków przeciwnika (w tym te w ręce). Punktacja: wygrana 100, remis 40, porażka 20.',
       'Tryb LAN: w tej samej sieci Wi-Fi gospodarz tworzy lobby, a gość dołącza. Gospodarz gra fioletowym i zaczyna, gość bursztynowym i gra drugi. W swojej turze kładziesz pionek, przesuwasz o krok lub bijesz skokiem, wybierając cel dodatkowego usunięcia. Każda pełna akcja synchronizuje się automatycznie, a druga strona ją weryfikuje i stosuje. Dostępne: pauza/wznów, głosowanie nad restartem, emotki, widzowie i wspólny podgląd partii. Podpowiedzi działają też w LAN (liczone dla lokalnego koloru), a wynik liczony jest z perspektywy lokalnej.',
     ],
+    uk: [
+      'Правила: Йоте (Yoté) — традиційна західноафриканська двогравцева стратегічна гра на дошці з 5 рядків × 6 стовпців. У кожної сторони по 12 фішок; на старті всі вони в руці, а дошка порожня. Ви граєте фіолетовими й ходите першими, комп’ютер — бурштиновими й ходить другим. Щоходу ви маєте вибрати одне з трьох: ① поставити фішку — взяти одну фішку з руки й покласти її на будь-яку порожню клітинку; ② зробити крок — пересунути одну свою фішку на дошці вгору, вниз, ліворуч або праворуч на сусідню порожню клітинку; ③ перестрибнути й з’їсти — своя фішка на дошці перестрибує через сусідню (вгорі, внизу, ліворуч або праворуч) ворожу фішку й приземляється на порожню клітинку безпосередньо за нею; перестрибнуту ворожу фішку одразу з’їдають, після чого ви обов’язково маєте вибрати й прибрати ще одну фішку суперника з дошки (крім щойно з’їденої), а якщо інших ворожих фішок на дошці немає, цей крок пропускається. З’їдання не обов’язкове; у цій грі дозволено лише один стрибок (без ланцюжка) і після з’їдання додаткового ходу немає.',
+      'Керування й пояснення: натиснувши на порожню клітинку, можна одразу поставити фішку з руки; спершу натисніть на свою фішку на дошці, щоб вибрати її, а потім на сусідню порожню клітинку, щоб зробити крок, або на сусідню фішку суперника, щоб перестрибнути через неї (клітинка безпосередньо за нею має бути порожньою) й з’їсти її; якщо після стрибка треба додатково прибрати фішку, стан на екрані змінюється на «Виберіть ціль для видалення», і тоді натискання на будь-яку фішку суперника на дошці завершує ваш хід і передає чергу комп’ютеру. «Підказка» за допомогою пошуку підсвічує запропоновані початкову клітинку, кінцеву клітинку й додаткову ціль для видалення та додає одне пояснення; кількість використань залежить від складності (легко — 3, звичайно — 2, складно — 1), а коли підказки вичерпано, кнопка підказки більше не дає порад. «Почати заново» починає нову партію. Три рівні комп’ютера: легкий робить лише 1-рівневу жадібну оцінку й іноді ходить випадково; звичайний виконує 2-рівневий пошук α-β; складний виконує 3-рівневий пошук α-β із пріоритетним сортуванням ходів зі з’їданням; усі три рівні читають лише відкриту дошку й кількість фішок у руках обох сторін, ходять легально, детерміновано й не підглядають.',
+      'Стратегія й підрахунок: справжня сила — загальна кількість фішок (рука + дошка): кожен стрибок зі з’їданням забирає в суперника дві фішки з дошки, тож не дозволяйте двом фішкам вишикуватися в лінію й стати трампліном для суперника, а ще пильнуйте моменти, коли суперник одним ходом може з’їсти дві фішки. Під час розстановки намагайтеся тримати фішки ближче до центру й так, щоб між ними були порожні клітинки для ходів; рука — це резерв, і якщо дошка занадто тісна, варто спершу зробити крок і скоригувати позицію. Коли в обох сторін лишається не більше трьох фішок, партія одразу закінчується нічиєю, тож, ведучи в рахунку, не давайте обом сторонам разом опуститися до трьох чи менше фішок; якщо та сама позиція (дошка, руки обох сторін і сторона, чия черга, повністю збігаються) виникає втретє, теж оголошується нічия; сторона, яка не має жодної легальної дії (рука порожня, а всі фішки на дошці заблоковані), програє. Перемога — з’їсти всі 12 фішок суперника (включно з тими, що ще не виставлені з руки). Підрахунок: перемога — 100 очок, нічия — 40 очок, поразка — 20 очок.',
+      'Гра в мережі LAN: у межах одного Wi-Fi створіть кімнату в лобі або приєднайтеся до неї; господар кімнати грає фіолетовими й ходить першими, а той, хто приєднався, — бурштиновими й ходить другим; у свій хід обидві сторони ставлять фішку, роблять крок або стрибок зі з’їданням і вибирають додаткову ціль для видалення, а кожна повна дія автоматично синхронізується й застосовується після перевірки на боці суперника; підтримуються пауза/продовження, голосування за перезапуск, обмін емодзі-репліками, спостереження й спільний перегляд повторів; підказки в мережевій грі також доступні (обчислюються за вашим локальним кольором), а результат зараховується з вашої локальної точки зору.'
+    ],
+    sv: [
+      'Regler: Yoté är ett traditionellt västafrikanskt tvåspelarspel i strategi på ett bräde med 5 rader × 6 kolumner. Båda sidor har 12 pjäser, alla på hand från början, och brädet är tomt; du spelar lila och börjar, datorn spelar bärnsten och gör andra draget. Varje tur måste du välja ett av tre alternativ: ① placera – ta en pjäs från din hand och lägg den på valfri tom ruta; ② flytta – flytta en av dina pjäser på brädet upp, ner, vänster eller höger till en angränsande tom ruta; ③ hoppa och slå – en av dina pjäser på brädet hoppar över en angränsande motståndarpjäs (upptill, nedtill, till vänster eller till höger) och landar på den tomma rutan direkt bakom; den överhoppade motståndarpjäsen slås genast, och därefter måste du ta bort ytterligare en av motståndarens pjäser från brädet (utom den som just slagits); finns inga andra motståndarpjäser på brädet hoppar du över det steget. Att slå är inte obligatoriskt; i den här versionen gäller ett enda hopp (inga kedjehopp) och inget extra drag efter slag.',
+      'Styrning och förklaring: genom att trycka på en tom ruta placerar du direkt en pjäs från handen; tryck först på din pjäs på brädet för att välja den och sedan på en angränsande tom ruta för att flytta ett steg, eller på en angränsande motståndarpjäs för att hoppa över den (rutan direkt bakom måste vara tom) och slå den; om ytterligare en pjäs ska tas bort efter hoppet ändras statusen på skärmen till ”Välj pjäs att ta bort”, och då avslutar ett tryck på valfri motståndarpjäs på brädet din tur och turen går över till datorn. ”Ledtråd” markerar med hjälp av sökning den föreslagna startrutan, målrutan och det extra borttagningsmålet och ger en kort förklaring; antalet beror på svårighetsgraden (lätt 3, normal 2, svår 1), och när ledtrådarna är slut ger knappen inga fler förslag. ”Starta om” börjar ett nytt parti. Datorns tre nivåer: Lätt gör bara en 1-lagers girig värdering och spelar ibland slumpmässigt; Normal gör en 2-lagers α-β-sökning; Svår gör en 3-lagers α-β-sökning med fångster sorterade först; alla tre nivåer läser bara det offentliga brädet och antalet pjäser på båda händerna, är lagliga, deterministiska och tjuvkikar inte.',
+      'Strategi och poäng: det är den totala pjäsmängden (hand + bräde) som är styrkan – varje hoppfångst tar med sig två av motståndarens pjäser från brädet, så låt inte två pjäser stå på rad och bli en språngbräda för motståndaren, och var extra uppmärksam på tillfällen där motståndaren kan slå två pjäser i ett drag. Placera helst pjäserna nära mitten med tomma rutor mellan dem så att de kan röra sig; handen är reservtrupp, och om brädet är för trångt kan det löna sig att först flytta och justera positionen. När båda sidor har högst tre pjäser kvar slutar partiet omedelbart med oavgjort, så om du leder ska du undvika att båda sidorna tillsammans hamnar på tre eller färre pjäser; om samma ställning (bräde, båda händernas pjäser och vems tur det är helt identiska) uppträder en tredje gång blir det också oavgjort; en sida som saknar lagliga handlingar (tom hand och alla pjäser på brädet blockerade) förlorar. Att slå ut alla motståndarens 12 pjäser (inklusive de som ännu inte placerats från handen) är seger. Poäng: vinst 100 poäng, oavgjort 40 poäng, förlust 20 poäng.',
+      'LAN-spel: skapa ett rum i lobbyn eller gå med i ett inom samma Wi-Fi; rumsvärden spelar lila och börjar, den som anslutit spelar bärnsten och gör andra draget; på sin tur placerar, flyttar eller hoppar och slår båda sidorna och väljer sedan den extra pjäsen att ta bort, och varje fullständig åtgärd synkroniseras automatiskt och tillämpas efter kontroll hos motspelaren; det finns stöd för paus/fortsätt, röstning om omstart, emoji-chatt, åskådarläge och delade repriser; ledtrådar fungerar även i LAN (beräknas utifrån din lokala färg), och resultatet räknas från ditt lokala perspektiv.'
+    ]
   },
   'triad': {
     zh: [
@@ -26860,6 +31612,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Poziomy trudności i podpowiedzi: Poziom łatwy ma 36 kart (12 na stole + 24 w stosie) i 3 podpowiedzi; normalny — 54 karty i 2 podpowiedzi; trudny — 81 kart i 1 podpowiedź. Podpowiedź korzysta z dokładnego solvera, który znajduje triadę na widocznym stole, podświetla trzy karty złotą ramką i odejmuje jeden użyty zasób; nie wybiera kart za Ciebie ani nie odejmuje punktów. Gdy podpowiedzi się skończą, przycisk jest nieaktywny, ale stół zawsze ma rozwiązanie — musisz polegać na własnym spostrzegawczości. W każdej chwili możesz zacząć nową grę. Podpowiedzi i ocena czytają tylko aktualny, jawny stół; są deterministyczne i nie oszukują.',
       'Wskazówki: Sprawdzaj atrybuty po kolei — najpierw posegreguj trzy karty według jednego atrybutu (np. koloru), potem sprawdź kształt, liczbę i rozmiar, czy też są „wszystkie takie same lub wszystkie różne”; dopiero gdy wszystkie cztery atrybuty spełniają warunek, masz triadę. Pamiętaj, że „takie same lub różne” można mieszać — np. trzy karty o tym samym kształcie, różnych kolorach, różnych liczbach i tym samym rozmiarze. Szukaj najpierw oczywistych zestawień, ale zwróć uwagę, że ta sama karta często pasuje do wielu triad; gdy na stole nie ma triady, gra automatycznie przetasuje, więc nie musisz się martwić o blokadę. Często zmiana tylko jednej karty zamienia „prawie” w triadę: widząc dwie karty, możesz wywnioskować, jakie wartości musi mieć trzecia, aby powstała triada.',
     ],
+    uk: [
+      'Правила: Тріада (Triad) — оригінальна однокористувацька карткова головоломка, побудована на ознаках. Колода містить 81 унікальну карту, кожна з яких складається з чотирьох ознак, кожна з трьома варіантами: колір (фіолетовий/помаранчевий/бірюзовий), форма (коло/трикутник/квадрат), кількість (1/2/3), розмір (малий/середній/великий). Виберіть будь-які три карти: якщо за кожною з чотирьох ознак вони або всі однакові, або всі різні, це тріада; ознаки перевіряються незалежно, тож однаковість і відмінність можуть поєднуватися. Наприклад, три карти всі фіолетові (колір однаковий), але форми в них коло, трикутник і квадрат по одній (форма різна) — це правильна тріада.',
+      'Ігровий процес і підрахунок: на старті на поле викладають 12 карт, решта утворює колоду. Вибір 3 карт автоматично перевіряється: якщо вони складають тріаду, ви отримуєте +3 очки, ці 3 карти прибираються з поля, а порожні місця заповнюються з колоди; якщо це не тріада, ви отримуєте −1 очко (рахунок ніколи не опускається нижче 0), отримуєте один промах, а вибір скидається. Після кожного поповнення, якщо на полі немає тріади, але серед карт, що лишилися (поле плюс колода), тріада ще є, поле автоматично перетасовується, і на нього викладають 12 карт, серед яких є розв’язок (або всі, якщо їх менше). Якщо серед карт, що лишилися, тріади вже немає взагалі, партія закінчується. За повне очищення поля, включно з останньою картою, додатково +10, а за гру без жодного промаху — ще +5.',
+      'Складність і підказки: легкий рівень — усього 36 карт (12 на полі + 24 в колоді) і 3 підказки; звичайний — 54 карти й 2 підказки; складний — 81 карта й 1 підказка. Підказку генерує точний перебірний розв’язувач: він знаходить на видимому полі справжню тріаду й підсвічує три карти-кандидати золотими рамками, витрачаючи одну підказку; він не вибирає карти за вас і не знімає очок. Коли підказки вичерпано, кнопка підказки стає сірою, але на полі завжди є розв’язок, тож шукайте тріади власним оком. «Почати заново» будь-коли відкриває нову партію. Підказки й перевірка читають лише поточне відкрите поле, діють детерміновано й не шахраюють.',
+      'Поради: перевіряйте ознаки по черзі — спершу розподіліть три карти за однією ознакою (наприклад, кольором), а тоді перевірте, чи форма, кількість і розмір також «усі однакові або всі різні»; тріада зараховується лише тоді, коли пройдено всі чотири ознаки. Пам’ятайте, що «усі однакові або всі різні» можна поєднувати: наприклад, у трьох карт форма однакова, колір різний, кількість різна, а розмір однаковий. Спершу шукайте очевидні комбінації, але майте на увазі, що одна карта часто входить у кілька тріад; якщо на полі немає тріади, воно автоматично перетасується, тож застрягти не страшно. Часто достатньо замінити лише одну карту, щоб дві «майже підходящі» карти склали тріаду: побачивши дві карти, можна обчислити єдине потрібне значення ознак для третьої.'
+    ],
+    sv: [
+      'Regler: Triad är ett originellt solospel i kortpussel med attribut. Kortleken innehåller 81 unika kort, och varje kort består av fyra attribut med tre möjliga värden vardera – färg (violett/orange/turkos), form (cirkel/triangel/kvadrat), antal (1/2/3) och storlek (liten/medelstor/stor). Välj vilka tre kort som helst: om de för varje attribut antingen är alla lika eller alla olika bildar de en triad; attributen bedöms oberoende av varandra, så lika och olika kan blandas. Till exempel är tre kort som alla är violetta (färgen lika) men har formerna cirkel, triangel och kvadrat ett var (formen olika) en giltig triad.',
+      'Spel och poäng: i början delas 12 kort ut på bordet och resten bildar en hög. När du väljer 3 kort bedöms de automatiskt: bildar de en triad får du +3 poäng, de 3 korten tas bort från bordet och tomma platser fylls på från högen; är det ingen triad får du −1 poäng (poängen går aldrig under 0), får en miss och valet rensas. Efter varje påfyllning: om bordet saknar triad men det fortfarande finns en triad bland de återstående korten (bordet plus högen), blandas korten automatiskt om och 12 kort med en lösning läggs ut på bordet (eller alla om färre återstår). Om det inte längre finns någon triad alls bland de återstående korten avslutas rundan. Att rensa hela bordet, inklusive det sista kortet, ger ytterligare +10, och att klara hela spelet utan någon miss ger ytterligare +5.',
+      'Svårighetsgrad och ledtrådar: Lätt använder totalt 36 kort (12 på bordet + 24 i högen) och ger 3 ledtrådar; Normal använder 54 kort och 2 ledtrådar; Svår använder 81 kort och 1 ledtråd. En ledtråd tas fram av en exakt uppräknande lösare som hittar en riktig triad på det synliga bordet, markerar de tre kandidatkorten med gyllene ramar och drar av en ledtråd; den väljer inte ut korten åt dig och drar inte av poäng. När ledtrådarna är slut blir ledtrådsknappen grå, men bordet har alltid en lösning – lita på din egen blick och fortsätt leta triader. Du kan när som helst starta om för en ny omgång. Ledtrådar och bedömning läser bara det aktuella offentliga bordet, är deterministiska och fuskar aldrig.',
+      'Tips: kontrollera attributen ett i taget – sortera först de tre korten efter ett attribut (till exempel färg) och kontrollera sedan att form, antal och storlek också är ”alla lika eller alla olika”; alla fyra måste stämma för att det ska bli en triad. Tänk på att ”alla lika eller alla olika” kan blandas: tre kort kan till exempel ha samma form men olika färg, olika antal och samma storlek. Leta först efter uppenbara kombinationer, men notera att samma kort ofta ingår i flera triader; saknar bordet en triad blandas det automatiskt om, så du behöver inte oroa dig för att fastna. Ofta räcker det att byta ut bara ett kort för att två kort som ”nästan passar” ska bilda en triad: när du ser två kort kan du räkna baklänges fram det enda attributvärde som det tredje kortet behöver.'
+    ]
   },
   'hidato': {
     zh: [
@@ -26964,6 +31728,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Poziomy trudności i podpowiedzi: Wszystkie trzy poziomy mają planszę 5×5, różnią się liczbą podanych wskazówek i dostępnych podpowiedzi: łatwy daje 18–20 wskazówek i 3 podpowiedzi, normalny 16–17 wskazówek i 2 podpowiedzi, trudny 10–15 wskazówek i 1 podpowiedź. Im mniej wskazówek, tym więcej sąsiedztw musisz wywnioskować samodzielnie. Naciśnięcie podpowiedzi podświetla właściwe pole na następną liczbę i kosztuje 5 punktów, ale nie wpisuje liczby; po wykorzystaniu wszystkich przycisk podpowiedzi jest nieaktywny. Podpowiedzi i ocena opierają się wyłącznie na aktualnej widocznej planszy i unikalnym rozwiązaniu – są deterministyczne i nie oszukują.',
       'Wskazówki: Zacznij od ciągłych podanych liczb, np. jeśli masz 9 i 12, to 10 i 11 muszą leżeć na łączącej je ścieżce sąsiedztwa. Analizuj rogi, krawędzie i końce przy liczbach 1 i 25 – tam jest mniej możliwych kierunków. Liczbę, która ma tylko jedno możliwe sąsiednie pole, możesz wpisać od razu; jeśli jakieś puste pole uniemożliwiłoby połączenie kolejnych liczb, wyklucz je. Gdy utkniesz, użyj podpowiedzi, aby potwierdzić następne pole, i przesuwaj się dalej „mostami” między znanymi liczbami.',
     ],
+    uk: [
+      'Правила: Хідато (Hidato) — однокористувацька логічна головоломка з послідовними числами. На дошці 5×5 заповніть кожне число від 1 до 25 рівно один раз; будь-які два сусідні числа (наприклад, 7 і 8) мають стояти впритул по горизонталі, вертикалі або діагоналі (один крок короля), а в кожній клітинці може бути лише одне число. В умові наперед дано кілька чисел (завжди включно з 1 і 25), а повне заповнення існує лише одне.',
+      'Ігровий процес і підрахунок: починаючи з 1, послідовно заповнюйте наступні числа: найменше незаповнене число на дошці — це «наступне число». Натискайте на порожню клітинку, сусідню з попереднім числом: якщо саме тут має стояти наступне число, воно туди запишеться; помилкове натискання нічого не записує й щоразу коштує 2 очки (мінімум 20 очок); натискання на вже дане в умові число очок не знімає. Щоб пройти, заповніть усі 25 клітинок. Підсумкові очки = max(20, 100 − 2×кількість помилкових виборів − 5×кількість підказок). «Почати заново» будь-коли дає нове завдання.',
+      'Складність і підказки: усі три рівні мають дошку 5×5, а різняться кількістю вже даних чисел і кількістю підказок: легкий дає 18–20 чисел і 3 підказки; звичайний — 16–17 чисел і 2 підказки; складний — 10–15 чисел і 1 підказку. Що менше даних чисел, то більше сусідніх зв’язків треба вивести самому. Натискання «Підказка» підсвічує правильну клітинку для наступного числа й знімає 5 очок, але не заповнює її за вас; коли підказки вичерпано, кнопка стає сірою. Підказки й перевірка читають лише поточну відкриту дошку й єдиний розв’язок завдання, діють детерміновано й не шахраюють.',
+      'Поради: спершу погляньте на послідовні відомі числа: наприклад, якщо дано 9 і 12, то 10 і 11 мають лежати на сусідньому шляху, що їх з’єднує; починайте з кутів, країв і кінцевих точок — чисел 1 і 25, де напрямків для наступного кроку менше. Число, у якого є лише одна можлива сусідня клітинка, можна одразу вписати; далі відкидайте порожні клітинки, у яких попереднє й наступне числа не змогли б опинитися поруч. Коли застрягли, скористайтеся підказкою, щоб підтвердити наступну клітинку, і рухайтеся далі відрізками по «мостах» між відомими числами.'
+    ],
+    sv: [
+      'Regler: Hidato är ett solospels logikpussel med följder av tal. På ett 5×5-bräde ska du fylla i varje tal från 1 till 25 exakt en gång; två tal som följer på varandra (till exempel 7 och 8) måste ligga intill varandra horisontellt, vertikalt eller diagonalt (ett kungssteg), och varje ruta får bara innehålla ett tal. Pusslet har några tal förifyllda (alltid inklusive 1 och 25), och den kompletta lösningen är unik.',
+      'Spel och poäng: börja från 1 och fyll i nästa tal i följd: det minsta ofyllda talet på brädet är ”nästa tal”. Tryck på en tom ruta intill det föregående talet; om det är rätt plats för nästa tal fylls det i, medan ett felaktigt tryck inte fyller i något och kostar 2 poäng varje gång (lägst 20 poäng); att trycka på ett tal som redan står i pusslet kostar inget. Fyll alla 25 rutor för att klara det. Slutpoäng = max(20, 100 − 2×antal felval − 5×antal ledtrådar). Med ”Starta om” får du när som helst ett nytt pussel.',
+      'Svårighetsgrad och ledtrådar: alla tre nivåer använder 5×5, och skillnaden ligger i antalet förifyllda tal och hur många ledtrådar du får: Lätt ger 18–20 givna tal och 3 ledtrådar; Normal ger 16–17 givna tal och 2 ledtrådar; Svår ger 10–15 givna tal och 1 ledtråd. Ju färre givna tal, desto fler grannrelationer måste du själv räkna ut. Att trycka på ”Ledtråd” markerar rätt ruta för nästa tal och kostar 5 poäng, utan att fylla i något åt dig; när ledtrådarna är slut blir knappen grå. Ledtrådar och kontroller läser bara det aktuella offentliga brädet och pusslets unika lösning, är deterministiska och fuskar inte.',
+      'Tips: titta först på kända tal som följer på varandra – om till exempel 9 och 12 är givna måste 10 och 11 ligga på en sammanhängande angränsande väg mellan dem; börja i hörn, vid kanter och vid ändpunkterna 1 och 25, där nästa steg har färre riktningar. Ett tal som bara har en möjlig angränsande ruta kan du fylla i direkt; uteslut sedan tomma rutor där föregående och nästa tal inte skulle kunna ligga intill varandra. När du kör fast kan du använda en ledtråd för att bekräfta nästa ruta och sedan arbeta dig framåt segment för segment längs ”broarna” mellan kända tal.'
+    ]
   },
   'bagh_chal': {
     zh: [
@@ -27068,6 +31844,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Poziom trudności, podpowiedzi i punktacja: trzy poziomy wpływają tylko na głębokość przeszukiwania komputerowych kóz i liczbę twoich podpowiedzi; komputer zawsze wykonuje tylko legalne ruchy, bez oszukiwania. Łatwy: kozy patrzą o jeden ruch, masz trzy podpowiedzi; Normalny: kozy patrzą o dwa ruchy, masz dwie podpowiedzi; Trudny: kozy przeszukują cztery ruchy, masz tylko jedną podpowiedź. Po kliknięciu podpowiedzi migający niebieski pierścień wskaże tygrysa, od którego warto zacząć, zielony pierścień wskaże pole docelowe; jeśli ten ruch to skok ze zbiciem, czerwony pierścień wskaże kozę do zbicia, a poniżej pojawi się uzasadnienie; kosztuje to pięć punktów. Gdy podpowiedzi się skończą, przycisk jest nieaktywny. Wynik końcowy: wygrana 100 punktów, remis 40, przegrana 20, a każda podpowiedź odejmuje 5, z minimum 20 punktów. Przycisk restartu pozwala zacząć nową grę w dowolnym momencie.',
       'Wskazówki: siła tygrysów tkwi w skokach ze zbiciem, ale każde zbicie to tylko jedna koza, więc twórz sytuacje z dwoma możliwymi skokami naraz, aby kozy nie mogły obronić wszystkiego; zajmij centrum i kluczowe punkty na wewnętrznych przekątnych, aby mieć więcej kierunków ataku, i unikaj wchodzenia w narożniki, gdzie możesz być całkowicie zablokowany. Kluczem dla kóz jest blokowanie, a nie zbieranie: stawiaj kozy na ważnych polach sąsiadujących z tygrysami, zwłaszcza unikaj umieszczania kozy na linii skoku tygrysa; stopniowo ograniczaj legalne ruchy tygrysów sąsiednimi kozami, ale nie zbliżaj się tak, aby dać tygrysowi łatwe zbicie. Po każdym ruchu policz, dokąd tygrysy mogą jeszcze pójść, i szukaj obrony, która zmniejsza ich możliwości, nie dając natychmiastowego skoku.',
     ],
+    uk: [
+      'Правила й дошка: Баг-Чал (Bagh-Chal) — непальська двогравцева стратегічна гра, що передається вже тисячу років. Дошка — 5×5, усього 25 точок, з’єднаних усіма горизонтальними й вертикальними лініями, двома великими діагоналями та чотирма лініями ромба, що проходять через середини чотирьох країв; фішки рухаються лише накресленими лініями. Одна сторона — чотири тигри, які на старті займають чотири кути дошки; інша — двадцять кіз, які на старті всі в руці. Ви керуєте тиграми, комп’ютер керує козами. Тиграм, щоб перемогти, треба стрибками з’їсти п’ять кіз; козам — оточити всіх чотирьох тигрів так, щоб у них не було жодного легального ходу.',
+      'Ходи й черговість: кози ходять першими. Поки всі двадцять кіз не виставлено на дошку, сторона кіз щоходу має ставити одну козу на будь-яку порожню точку; коли всі двадцять виставлено, сторона кіз щоходу пересуває одну козу вздовж сусідньої лінії на сусідню порожню точку. У хід тигра ви можете перемістити одного тигра на сусідню порожню точку або перестрибнути по прямій через сусідню козу на порожню точку безпосередньо за нею й з’їсти цю козу. За хід можна з’їсти щонайбільше одну козу; не можна перестрибувати через тигра й не можна стрибати кілька разів поспіль. З’ївши п’ять кіз, тигри одразу перемагають; якщо жоден із чотирьох тигрів не має легального ходу, перемагають кози; якщо черга кіз, але їм нікуди ходити, перемога присуджується тиграм; якщо та сама позиція (включно з чергою й кількістю кіз, яких ще треба виставити) виникає втретє або впродовж ста ходів поспіль нікого не з’їдено, оголошується нічия.',
+      'Складність, підказки й підрахунок: три рівні складності впливають лише на глибину пошуку комп’ютерних кіз і на вашу кількість підказок; комп’ютер завжди ходить лише легально й не шахраює. Легко: кози дивляться на один хід уперед, у вас 3 підказки; звичайно: кози дивляться на два ходи вперед, у вас 2 підказки; складно: кози шукають на чотири ходи, у вас лише 1 підказка. Натискання «Підказка» позначає блимаючим синім колом запропонованого тигра на початку, зеленим колом — клітинку призначення; якщо цей хід може з’їсти козу, червоним колом позначається й коза, яку буде з’їдено, а внизу наводиться причина; при цьому знімається 5 очок. Коли підказки вичерпано, кнопка стає сірою. Підсумкові очки: перемога — 100 очок, нічия — 40, поразка — 20, і за кожну підказку мінус 5 очок, але не нижче 20. «Почати заново» будь-коли дає нову партію.',
+      'Поради: сила тигрів — у стрибках зі з’їданням, але за раз вони можуть з’їсти лише одну козу, тож створюйте дві можливості для стрибка одночасно, щоб кози не встигали захистити все; займаючи центр і ключові точки внутрішніх діагоналей, тигри дістають більше напрямків, і їм варто уникати кутів, де їх можуть замкнути клітинка за клітинкою. Для кіз головне — блокування, а не гонитва за кількістю: виставляючи кіз, насамперед займайте ключові сусідні точки біля тигрів і особливо не ставте козу на лінію прямого стрибка тигра; сусідніми козами крок за кроком звужуйте легальні клітинки тигрів, але не підходьте так близько, щоб віддати козу на з’їдання. Після кожного ходу рахуйте, куди ще можуть піти тигри, і шукайте захист, який зменшує їхні варіанти й водночас не дає одразу їх з’їсти.'
+    ],
+    sv: [
+      'Regler och bräde: Bagh-Chal är ett nepalesiskt tvåspelarspel i strategi som har förts vidare i tusen år. Brädet är 5×5 med totalt 25 punkter, förbundna av alla vågräta och lodräta linjer, båda stora diagonalerna samt fyra romblinjer som går genom de fyra ytterkanternas mittpunkter; pjäserna flyttas bara längs de ritade linjerna. Den ena sidan är fyra tigrar som från början står i brädets fyra hörn; den andra är tjugo getter som från början alla är på hand. Du styr tigrarna och datorn styr getterna. Tigrarna vinner genom att hoppa och slå fem getter; getterna vinner genom att omringa alla fyra tigrarna så att de inte har något lagligt drag.',
+      'Tur och drag: getterna börjar. Så länge alla tjugo getter inte placerats på brädet måste getternas sida varje tur sätta en get på valfri tom punkt; när alla tjugo är utplacerade flyttar getternas sida varje tur en get längs en angränsande linje till en angränsande tom punkt. På tigrarnas tur får du flytta en tiger till en angränsande tom punkt, eller hoppa längs en rak linje över en angränsande get till den tomma punkten direkt bakom och slå den geten. Du får slå högst en get per tur, aldrig hoppa över en tiger och aldrig göra kedjehopp. Efter fem slagna getter vinner tigrarna genast; om ingen av de fyra tigrarna har något lagligt drag vinner getterna; om det är getternas tur men de saknar lagligt drag tilldöms tigrarna segern; om samma ställning (inklusive vems tur det är och hur många getter som återstår att placera) uppträder en tredje gång, eller om hundra drag i följd passerar utan att någon slås, blir det oavgjort.',
+      'Svårighetsgrad, ledtrådar och poäng: de tre nivåerna påverkar bara datorns getters sökdjup och antalet ledtrådar du får; datorn spelar alltid lagliga drag och fuskar aldrig. Lätt: getterna tittar ett drag framåt och du har 3 ledtrådar; Normal: getterna tittar två drag framåt och du har 2 ledtrådar; Svår: getterna söker fyra drag framåt och du har bara 1 ledtråd. När du trycker på ”Ledtråd” markeras den föreslagna tigern med en blinkande blå ring och målrutan med en grön ring; kan draget slå en get markeras även geten som slås med en röd ring, och orsaken visas nedanför, samtidigt som 5 poäng dras av. När ledtrådarna är slut blir knappen grå. Slutpoäng: vinst 100 poäng, oavgjort 40 poäng, förlust 20 poäng, minus 5 poäng per ledtråd, med ett golv på 20 poäng. Med ”Starta om” får du när som helst en ny omgång.',
+      'Tips: tigrarnas styrka ligger i hoppfångster, men de kan bara slå en get per tur, så skapa två samtidiga hoppmöjligheter så att getterna inte hinner försvara båda; genom att ta centrum och viktiga punkter på de inre diagonalerna får tigrarna fler riktningar, och de bör undvika hörn där de kan stängas in ruta för ruta. För getterna är nyckeln att blockera, inte att samla: när du placerar getter ska du först ta viktiga grannpunkter nära tigrarna och särskilt undvika att sätta en get på en rak hopplinje för en tiger; med intilliggande getter trycker du steg för steg ihop tigrarnas lagliga landningsrutor, men gå inte så nära att du bjuder på ett hopp. Räkna efter varje drag vart tigrarna fortfarande kan gå och hitta ett försvar som minskar deras möjligheter utan att genast bli slagen.'
+    ]
   },
 };
 

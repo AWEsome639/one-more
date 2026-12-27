@@ -55,13 +55,15 @@ const T_TODAY_YET: Record<string, string> = {
   'zh': '今天还没玩', 'zh-Hant': '今天還沒玩', 'en': 'Not played today',
   'ja': '今日はまだ', 'ko': '오늘 아직 안 함', 'fr': 'Pas encore joué',
   'de': 'Heute noch nicht', 'es': 'Sin jugar hoy', 'ru': 'Сегодня ещё нет',
-  'ar': 'لم تلعب اليوم', 'pt': 'Ainda não jogou', 'it': 'Non ancora giocato'
+  'ar': 'لم تلعب اليوم', 'pt': 'Ainda não jogou', 'it': 'Non ancora giocato',
+  'uk': 'Сьогодні ще не грали', 'sv': 'Inte spelat i dag'
 };
 const T_TODAY_DONE: Record<string, string> = {
   'zh': '今日已打卡', 'zh-Hant': '今日已打卡', 'en': 'Checked in today',
   'ja': '今日クリア', 'ko': '오늘 완료', 'fr': 'Fait aujourd’hui',
   'de': 'Heute erledigt', 'es': 'Hecho hoy', 'ru': 'Сегодня есть',
-  'ar': 'أُنجز اليوم', 'pt': 'Feito hoje', 'it': 'Fatto oggi'
+  'ar': 'أُنجز اليوم', 'pt': 'Feito hoje', 'it': 'Fatto oggi',
+  'uk': 'Сьогодні вже зараховано', 'sv': 'Incheckad i dag'
 };
 
 /** 卡片底部一行：累计 X 局 · 点我开一局 */
@@ -71,7 +73,8 @@ const T_FOOTER: Record<string, string> = {
   'ko': '누적 {n}판 · 탭하여 시작', 'fr': '{n} parties · appuyez pour jouer',
   'de': '{n} Runden · tippen zum Spielen', 'es': '{n} partidas · toca para jugar',
   'ru': 'Раундов: {n} · нажмите', 'ar': '{n} جولة · اضغط للعب',
-  'pt': '{n} rondas · toque para jogar', 'it': '{n} partite · tocca per giocare'
+  'pt': '{n} rondas · toque para jogar', 'it': '{n} partite · tocca per giocare',
+  'uk': 'Загалом {n} партій · торкніться, щоб почати', 'sv': 'Totalt {n} omgångar · tryck för att spela'
 };
 
 /** 称号七档（下标 0 最低） */
@@ -87,7 +90,9 @@ const T_TIERS: Record<string, string[]> = {
   'ru': ['Новичок', 'Первые шаги', 'В форме', 'Хорошо', 'Знаток', 'Эксперт', 'Гроссмейстер'],
   'ar': ['مبتدئ', 'خطوات أولى', 'في تحسّن', 'جيد', 'بارع', 'خبير', 'أستاذ كبير'],
   'pt': ['Iniciante', 'Primeiros passos', 'Em forma', 'Bom nível', 'Adepto', 'Especialista', 'Grão-mestre'],
-  'it': ['Principiante', 'Primi passi', 'In forma', 'Buon livello', 'Adepto', 'Esperto', 'Gran maestro']
+  'it': ['Principiante', 'Primi passi', 'In forma', 'Buon livello', 'Adepto', 'Esperto', 'Gran maestro'],
+  'uk': ['Початківець', 'Перші кроки', 'Увійшли в ритм', 'Перші успіхи', 'Майстер головоломок', 'Експерт із загадок', 'Гросмейстер ігор'],
+  'sv': ['Nybörjare', 'Första stegen', 'Hittar formen', 'På god väg', 'Pusselproffs', 'Pusselexpert', 'Stormästare']
 };
 
 /** 按语言取字符串：缺项退英文，再缺退中文 */

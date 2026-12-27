@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT">
 </p>
 
-> **版本状态**：**v2.0.1 已发布**（355 款游戏 / 12 语言 / 420 个 `.ets`） · **v2.1.0 开发中**（437 款游戏 / 18 语言 / 508 个 `.ets`，每日推进）。下文数字描述的是开发中的 v2.1.0。
+> **版本状态**：**v2.0.1 已发布**（355 款游戏 / 12 语言 / 420 个 `.ets`） · **v2.1.0 开发中**（437 款游戏 / 20 语言 / 508 个 `.ets`，每日推进）。下文数字描述的是开发中的 v2.1.0。
 
 
 
@@ -48,7 +48,7 @@
 | 🎮 **437 款游戏** | 数字 / 逻辑 / 文字 / 记忆 / 反应 / 棋类 / 卡牌 / 街机 / 策略 / 经营 / 空间 / 聚会，一局一个 |
 | 📴 **完全离线** | 437 款游戏都不用联网也能玩。网络权限只用于两件事：同一 Wi-Fi 下的局域网对战，与华为游戏服务的账号校验 |
 | 🛰️ **局域网对战** | 同一 Wi-Fi 直接建房/加入，无服务器、不上传数据；已接入 **55 款**（棋类/牌类/骰子/竞速；完整名单见 `LanLobby.LAN_GAMES` 白名单；2026-12-19 新增 #435 约特棋，房主执紫先手/加入方执琥珀后手，协议 `m<kind>,<from>,<to>,<bonus>`，含暂停/投票重开/快捷喊话/观战/复盘） |
-| 🌍 **18 种语言** | 简繁中文、英、日、韩、法、德、俄、西、葡、意、阿拉伯、土耳其、越南、印尼、印地、荷兰、波兰 |
+| 🌍 **20 种语言** | 简繁中文、英、日、韩、法、德、俄、西、葡、意、阿拉伯、土耳其、越南、印尼、印地、荷兰、波兰、乌克兰、瑞典 |
 | 🎨 **皮肤系统** | 经典 / 木质 / 纸张 / 霓虹 / 像素 / 护眼，全局与小游戏棋盘一起换，持久化 |
 | 🤖 **AI 与提示** | 棋类分级 AI、提示与「为什么这一步」、找游戏对话（端侧规则优先，云端为可选增强） |
 | 🔒 **零采集** | 不收集、不上传任何信息；游戏记录只存在你自己的手机上 |
@@ -72,7 +72,7 @@ entry/src/main/ets/
 ├── core/              核心层
 │   ├── GameRegistry   437 款游戏的元数据注册表
 │   ├── ProgressStore  进度/统计/73 个成就
-│   ├── I18n           18 语言字典 + 系统语言检测
+│   ├── I18n           20 语言字典 + 系统语言检测
 │   ├── Skin           皮肤系统
 │   ├── LanMatch       局域网对局协议
 │   ├── AppClock       全局前台时钟（切后台暂停计时）
@@ -109,11 +109,11 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 |---|---|
 | 游戏款数 | **437** |
 | 成就 | **100** |
-| 支持语言 | **18** |
+| 支持语言 | **20** |
 | 界面文案语种 | **5324 条全 ≥16 语** |
-| 规则页语种 | **每款 ≥12 语**（437/437） |
+| 规则页语种 | **每款 ≥14 语**（437/437） |
 | 局域网棋类 | **55** 款 |
-| 文本门禁 | **49/49**（`tools/check_all.py`；含第 44 道「游戏查重」`check_game_dupes.py`、第 45 道「占位符一致」`check_i18n_placeholders.py`（占位符集 + 每键 ≥17 语）、第 46 道「多语言覆盖」`check_i18n_coverage.py`（HowTo 规定 12 语每语 ≥3 段非空 + GAME_NAME/GAME_TAGLINE extra15 全齐非空 + enName/enTagline 非空；`--selftest` 13 例）、第 47 道「多语言表归属」`check_i18n_orphans.py`（GAME_NAME/GAME_TAGLINE 反向检查：不得有未豁免孤立行、每款须有行；历史豁免 life/sieve；`--selftest` 8 例）、第 48 道「译文语种卫生」`check_i18n_language_hygiene.py`（非 ja/zh 列禁汉字/假名；ru/ar/hi/ko/ja 值中凡含拉丁字母须有本土文字（v2 任意长度，短词也查；12 项合理缩写入 `LATIN_ALLOW`）；历史豁免已于 RC495–RC499 清零；过期豁免检测保留；`--selftest` 22 例）、第 49 道「名称标语语种」`check_i18n_titles_hygiene.py`（GAME_NAME/GAME_TAGLINE 逐行 JSON：非 ja/zh 禁汉字/假名；ru/ar/hi/ko/ja 禁纯拉丁（任意长度）；9 个专名白名单（Y / Go-No-Go / N-back）；过期豁免与空行检测；`--selftest` 20 例）；§1062/§1068/§1069/§1082/§1083/§1089/§1091/§1097） |
+| 文本门禁 | **49/49**（`tools/check_all.py`；含第 44 道「游戏查重」`check_game_dupes.py`、第 45 道「占位符一致」`check_i18n_placeholders.py`（占位符集 + 每键 ≥19 语）、第 46 道「多语言覆盖」`check_i18n_coverage.py`（HowTo 规定 14 语每语 ≥3 段非空 + GAME_NAME/GAME_TAGLINE extra15 全齐非空 + enName/enTagline 非空；`--selftest` 13 例）、第 47 道「多语言表归属」`check_i18n_orphans.py`（GAME_NAME/GAME_TAGLINE 反向检查：不得有未豁免孤立行、每款须有行；历史豁免 life/sieve；`--selftest` 8 例）、第 48 道「译文语种卫生」`check_i18n_language_hygiene.py`（非 ja/zh 列禁汉字/假名；ru/ar/hi/ko/ja 值中凡含拉丁字母须有本土文字（v2 任意长度，短词也查；12 项合理缩写入 `LATIN_ALLOW`）；历史豁免已于 RC495–RC499 清零；过期豁免检测保留；`--selftest` 22 例）、第 49 道「名称标语语种」`check_i18n_titles_hygiene.py`（GAME_NAME/GAME_TAGLINE 逐行 JSON：非 ja/zh 禁汉字/假名；ru/ar/hi/ko/ja 禁纯拉丁（任意长度）；9 个专名白名单（Y / Go-No-Go / N-back）；过期豁免与空行检测；`--selftest` 20 例）；§1062/§1068/§1069/§1082/§1083/§1089/§1091/§1097） |
 | ArkTS 源码 | **514 个 `.ets` 文件** |
 | 源码体积 | ≈ 20.0 MiB |
 | 调试安装包 | ≈ 120.199 MiB（RC693：126,037,277 B）|
@@ -2496,6 +2496,8 @@ EN最终初始205,603B/选中203,386B沿用RC639 E073终证：`Hint／Undo／2 p
 - **清理**：验收完force-stop，把本轮注入前原始自然prefs3024B写回并重拉，逐字节一致；未改变原始真实账本，恢复后无title拥有/佩戴/合成games。emu0/crash0、cfg3072，release仅最终RC692+两md。
 
 **三、最终包与边界**：最终[RC692 HAP](<D:/work/one-more/release/onemore-2.1.0-rc692-debug-signed.hap>) **126,037,109B／≈120.198MiB／mtime17:44:52／SHA-256 `736b53887d3c28232ff05ded5a73f020c05124d8c139b14bc2dca75fae19d05a`**。**展示范围**：称号身份带目前只在设置「周期任务」卡顶部和统计页身份区出现；未接入首页头卡、个人资料独立页、分享卡或游戏内名片。RC690权益规则/夹具归属不变：只有已有owned title可佩戴，自然真实进度未取得title，EN/DE佩戴与本次Stats跨页均基于明确受控夹具非真实玩家成就；装饰/徽章仍无应用、无收藏馆/历史/提醒。其它目标语未逐语截图，继续由全18语字典门禁覆盖。
+
+> **RC755（2026-12-27 清晨，最新可安装包）：全球语言扩容 A 批竖切片 —— 随包语言 18→20：新增 **乌克兰语（uk）** 与 **瑞典语（sv）**，两语补齐 **19,968 格**（DICT 7,180×2 + GAME_TAGLINE 437×2 + GAME_NAME 439×2 + EXTRA 573×2 + HowTo 1,345×2 + 桌面卡片 10×2）；`Lang`/`LANGS` 20 语、`fl_ua.png`/`fl_se.png` 旗帜、`GuidePage.tipsForLang`/`HowTo`/`StatsCardAbility` 接线；15 个门禁/自检工具同步 20 语并新增 RC755 护栏（自检 97→98）；真机 24/24（猜球浅 zh/ja/uk/sv + 深全 20 语；uk/sv `art=default` 回退原图）+ 首页/设置语言区（20 芯片含 Українська、Svenska 与新旗）/规则页 HowTo 实测；GATES 51/51、SELFCHECK 98/98、AICHECK 57/57；HAP **318,328,775 B** SHA `e66ed3c56e40c431a6745f4d93795819ff93c7e7ff3045573bd71d08f7d7394d`。** 详见 `docs/RC755-全球语言扩容竖切片-uk乌克兰语与sv瑞典语接入-20语随包-真机24样本.md`。
 
 > **RC754（2026-12-27 凌晨，最新可安装包）：语言文化背景 · 18 语深色专属版——豆包新生成 18 张深色文化背景（`culture_bg_<key>_dark.png`），`LangCultureBg.art()` 读全局 `AppStorage 'themeDark'` 自动切深色版（26 款已接入游戏零改动生效；真机 22/22：深色全 18 语 + 浅色抽查 zh/ja/ar/fr）。** 按 `lang_culture_backgrounds.md` 深色方案（各语 `paletteNotes.dark` 深底色+点缀色细线）用豆包官方 CLI 2.40.2 三波并发 6+6+6（fr 二次补跑，首波切分漏索引 6 已补）生成深色版；逐张联系表目视（深底+低饱和细线/淡彩文化纹样、中央留白、无文字/水印/符号/人物/第三方 IP）；PIL+numpy 统一 1080×1920 RGB PNG，以中央中位色为底计算偏差 p99.5，自适应增益 clamp(105/p99.5,1,5)——实测 18 语 p99.5 166–221 → 全部 gain=1.0；18 张共 52,963,945B 入库（累计文化背景图 36 张 = 浅 18 43,636,536B + 深 18 52,963,945B = 96,600,481B）；0.16 层叠深底 (13,19,32) 合成校验 纹样峰值 p99.5 +28.8~+38.7。`LangCultureBg.ets` `art()` 新增 `const dark: boolean = AppStorage.get<boolean>('themeDark') ?? false;` + `if (dark) { 18 深色分支 + fallback }` + 原 18 浅色分支 + `return fallback;`（SLICE/tag 不变，26 款调用点/日志/透明度 0.16:0.62 全无需改）。自检：RC749/750 断言 `$r('app.media.culture_bg_` 计数 18→36 并加 themeDark/if(dark) 断言；新增 RC754 护栏（18 深色分支+18 浅色分支+2 fallback+SLICE+themeDark+18 深色图逐张 bytes+SHA-256+1080×1920+bitDepth8+colorType2），总 96→97。增量构建 `HVIGOR_EXIT=0`，`BUILD SUCCESSFUL in 1 min 300 ms`（05:37:01.35→05:38:07.33；CompileArkTS 33.1s/CompileResource 1.8s/PackageHap 4.6s）；最终 HAP **316,187,467B≈301.54MiB SHA-256 `3aabf1ceca5c5f9ced5e54cc198515e14d6bcd84c225c46d387a72b8722bb8ab`**（release=entry 同 SHA，较 RC753 +52,968,790B）；onemore7 updateTime1798321243171 version2.1.0/2100001。真机冒烟（onemore7，猜球 GShellGame，out/rc754_smoke.cjs 三段：part1 light×[zh,ja,ar,fr] 4 + part2 dark×前9语 + part3 dark×后9语；hilog LANGBG 读 art）：**22/22 ready、22/22 match、22/22 bigOk**——深色全部 18 语 `art` 各为自身语言、浅色 4 语同样命中；背景层 bounds 全部 `[60,285][1020,1995]`（960×1710）且==origBounds；22 截图 SHA 互异（1,208,817/1,246,878/1,274,720/1,490,369 四组字节数属编码现象）；背景区角亮度 浅190.2–195.2/深36.5–51.1；目视 dark_zh（墨青远山轮廓+竹+月洞门漏窗+水波）、dark_ja（墨蓝浮世绘海浪+樱+麻叶纹+手鞠折纸）、dark_en（墨绿花园+蕨叶忍冬）、dark_ar（深蓝星纹沙丘棕榈+蔓藤咖啡壶，RTL 正常），其余 18 张仅程序冒烟。自检**97/97**、GATES**51/51**、AICHECK57/57、I18N7180/2036 不变；累计原生游戏插画仍24张/24款、背景化26/26 不变；文化背景图 36 张（浅18+深18）。边界：深色真机矩阵仅猜球全 18 语（其余 25 款共用同一 helper/样式未逐款实拍深色）；浅色仅抽查 4 语；深色版为同主题近似同构图重绘非像素对齐；深色 18 张中仅 4 张真机目视（原图联系表 18 张全目视）；对比度仅目视；横屏/折叠未验。详见[RC754验收说明](docs/RC754-语言文化背景深色专属版-18语深色文化图与themeDark自动切换-真机22样本.md)。
 
