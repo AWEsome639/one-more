@@ -32,6 +32,7 @@
  *      最后把「深色模式」这个外观偏好写回 —— 重置的是进度，不该顺手改外观。
  */
 
+import { RotateBgLayer } from './RotateBgLayer';
 import { LengthMetrics } from '@kit.ArkUI';
 import { TG } from '../core/GameI18n';
 import { Sound } from '../core/Sound';
@@ -230,6 +231,8 @@ export struct SettingsTab {
   @StorageProp('displaySize') private displaySize: string = 'system';
   @StorageProp('colorTemp') private colorTemp: string = 'system';
   @StorageProp('paperMode') private paperMode: string = 'default';
+  /** ★ RC764：背景图轮换开关（EntryAbility 首帧前恢复，setPref 写盘） */
+  @StorageProp('bgRotateOn') private bgRotateOn: boolean = true;
   /** ★ RC763：显示大小滑块拖动中的刻度（-1 = 未拖动，取已保存值）；松手才提交 */
   @State private sizeDragIdx: number = -1;
   private sizeRampW: number = 0;
@@ -546,6 +549,9 @@ export struct SettingsTab {
       ProgressStore.setThemeDark(v);
     } else if (storeKey === 'bgmOn') {
       ProgressStore.setBgm(v);
+    } else if (storeKey === 'bgRotateOn') {
+      AppStorage.setOrCreate('bgRotateOn', v);
+      ProgressStore.saveBgRotate(v);
     } else {
       AppStorage.setOrCreate(storeKey, v);
     }
@@ -707,6 +713,12 @@ export struct SettingsTab {
   }
 
 build() {
+    Stack({ alignContent: Alignment.Top }) {
+    Column()
+      .width('100%')
+      .height('100%')
+      .backgroundColor(Skin.pageBg(this.theme().bg))
+    RotateBgLayer()
     Scroll(this.scroller) {
       Column({ space: Space.sm }) {
         this.pageHeader()
@@ -754,6 +766,11 @@ build() {
         this.displaySizePicker()
         this.colorTempPicker()
         this.paperPicker()
+        this.switchRow({
+          icon: '🎨', zh: '背景图轮换', en: 'Background rotation',
+          subZh: '每次打开换一张原创水彩背景', subEn: 'A new original watercolor background each launch',
+          on: this.bgRotateOn, storeKey: 'bgRotateOn'
+        })
         this.periodicWeekPicker()
         this.periodicXpTasks()
         this.diffSelfCheck()
@@ -871,7 +888,9 @@ build() {
     .height('100%')
     .scrollBar(BarState.Off)
     .edgeEffect(EdgeEffect.Spring)
-    .backgroundColor(Skin.pageBg(this.theme().bg))
+    }
+    .width('100%')
+    .height('100%')
   }
 
   /** 页头 */

@@ -1688,6 +1688,7 @@ ProgressStore.ready = true;
       let keepDisplaySize: string = '';
       let keepColorTemp: string = '';
       let keepPaperMode: string = '';
+      let keepBgRotate: string = '';
       try {
         keepLang = (pr.getSync('lang', '') as string) ?? '';
         keepAccent = (pr.getSync('accent', '') as string) ?? '';
@@ -1699,6 +1700,7 @@ ProgressStore.ready = true;
         keepDisplaySize = (pr.getSync('displaySize', '') as string) ?? '';
         keepColorTemp = (pr.getSync('colorTemp', '') as string) ?? '';
         keepPaperMode = (pr.getSync('paperMode', '') as string) ?? '';
+        keepBgRotate = (pr.getSync('bgRotateOn', '') as string) ?? '';
       } catch (e0) {
       }
       try {
@@ -1715,6 +1717,7 @@ ProgressStore.ready = true;
           if (keepDisplaySize.length > 0) { pr.putSync('displaySize', keepDisplaySize); }
           if (keepColorTemp.length > 0) { pr.putSync('colorTemp', keepColorTemp); }
           if (keepPaperMode.length > 0) { pr.putSync('paperMode', keepPaperMode); }
+          if (keepBgRotate.length > 0) { pr.putSync('bgRotateOn', keepBgRotate); }
           pr.flushSync();
         } catch (e1) {
         }
@@ -1854,6 +1857,11 @@ ProgressStore.ready = true;
   /** 主题色落盘（点色块时调）—— 同 saveLang 的理由 */
   static saveAccent(id: string): void {
     ProgressStore.putString('accent', id);
+  }
+
+  /** ★ RC764：背景图轮换开关落盘（'1' 开 / '0' 关；EntryAbility 首帧前读取） */
+  static saveBgRotate(v: boolean): void {
+    ProgressStore.putString('bgRotateOn', v ? '1' : '0');
   }
 
   /**

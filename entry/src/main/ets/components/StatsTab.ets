@@ -14,6 +14,7 @@
  * 拾海 2026-10-10
  */
 
+import { RotateBgLayer } from './RotateBgLayer';
 import { LengthMetrics } from '@kit.ArkUI';
 import { Skin } from '../core/Skin';
 import { PeriodicRewardArt } from '../core/PeriodicTasks';
@@ -501,6 +502,12 @@ export struct StatsTab {
   }
 
 build() {
+    Stack({ alignContent: Alignment.Top }) {
+    Column()
+      .width('100%')
+      .height('100%')
+      .backgroundColor(Skin.pageBg(this.theme().bg))
+    RotateBgLayer()
     Scroll() {
       Column({ space: Space.lg }) {
         // ★ 2026-10-13 巡检发现：统计页缺等级展示（首页有 LV/经验/火焰，这里直接跳到成就）
@@ -561,13 +568,15 @@ build() {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(Skin.pageBg(this.theme().bg))
     .scrollBar(BarState.Off)
     .edgeEffect(EdgeEffect.Spring)
     // ★★★ 2026-11-08 RTL：**必须在每个 Tab 的根上加** —— 实测 `direction` 不会从
     //   Index 那一层继承进 `Tabs/TabContent`（真机验证：阿语下箭头镜像了、
     //   但标题仍在左、模式胶囊仍是 LTR 顺序 ⇒ 继承没穿透到自定义组件）。
     .direction(this.rtl() ? Direction.Rtl : Direction.Ltr)
+    }
+    .width('100%')
+    .height('100%')
   }
 
   /**

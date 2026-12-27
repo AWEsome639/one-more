@@ -2085,10 +2085,47 @@ def main():
     ))
     checks.append(('RC763 display size slider + screen colour temperature + reading modes (eye/green/parchment): ViewTune slider prefs & paper palettes; Skin paper overrides; EntryAbility preload/persist; ProgressStore keep; Index+4 pages veil siblings; SettingsTab ramp/checkbox/paper grid; 19 EXTRA keys x 30 locales', rc763_ok))
 
+    # RC764: Doubao CLI original backgrounds + 4-slot rotation layer on GamesTab/StatsTab/SettingsTab + persisted switch.
+    rc764_rb = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'RotateBg.ets'), encoding='utf-8').read()
+    rc764_layer = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'RotateBgLayer.ets'), encoding='utf-8').read()
+    rc764_gt = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'GamesTab.ets'), encoding='utf-8').read()
+    rc764_stt = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'StatsTab.ets'), encoding='utf-8').read()
+    rc764_st = rc763_st
+    rc764_ea = rc763_ea
+    rc764_ps = rc763_ps
+    rc764_i18n_lines = rc763_i18n.splitlines()
+    rc764_keys = ['背景图轮换', '每次打开换一张原创水彩背景']
+    rc764_langs = ['zh-Hant', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'tr', 'vi', 'id', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'ar', 'fa', 'ur', 'he', 'hi', 'mr']
+    rc764_extra_ok = True
+    for rc764_k in rc764_keys:
+        rc764_line = next((ln for ln in rc764_i18n_lines if ln.startswith('  "' + rc764_k + '": {')), '')
+        rc764_extra_ok = rc764_extra_ok and bool(rc764_line) and all(('"' + rc764_l + '":') in rc764_line for rc764_l in rc764_langs)
+    rc764_assets_ok = True
+    for rc764_fn, rc764_bytes, rc764_sha in [('bg_rot_dawn_light.png', 3130038, '20ce3fae6847b8851dffc610593745729d3929b54b17f4451c0eb9b4cf4d9728'), ('bg_rot_dawn_dark.png', 2242973, 'a4b537f4bf09330f626c5d0fcfa71bc9b2b9745ef387820c5ec8e52a5646e261'), ('bg_rot_tide_light.png', 3404772, '6cf8ad01a8b89f6f7d7c325911cf9aec016cb441d8b62ee8b4a06ddce4c59260'), ('bg_rot_tide_dark.png', 2967611, 'cbbf47721bd635a7eb5489096b8ef33318b1f14bea19fd9e8a2ca58331ae2a1f'), ('bg_rot_garden_light.png', 2483129, '230e5aa66e763edb5ce5802be8d119aa514e6c3cfe966c5c8d92fcb955a1ace2'), ('bg_rot_garden_dark.png', 3373773, 'a368a1ae2e00c3a16bb67db578c6c7d5c757b033289fd27004d81d7282221f96'), ('bg_rot_aurora_light.png', 3418905, '1519c033364e7009dc8815032c82e9e5e24f7ee3157c2c504f115db662690f90'), ('bg_rot_aurora_dark.png', 3059451, '1cdc4754a0b100f722e7626fb0f2acbe8f40983ff79f48cb8469084c61407e37')]:
+        rc764_p = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', rc764_fn)
+        rc764_b = io.open(rc764_p, 'rb').read() if os.path.exists(rc764_p) else b''
+        rc764_assets_ok = rc764_assets_ok and len(rc764_b) == rc764_bytes and hashlib.sha256(rc764_b).hexdigest() == rc764_sha and rc764_b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(rc764_b[16:20], 'big') == 1024 and int.from_bytes(rc764_b[20:24], 'big') == 1536
+    rc764_ok = all((
+        "static readonly IDS: string[] = ['dawn', 'tide', 'garden', 'aurora'];" in rc764_rb and "static readonly OPACITY_LIGHT: number = 0.62;" in rc764_rb and "static readonly OPACITY_DARK: number = 0.86;" in rc764_rb and "static readonly OPACITY_PAPER_FACTOR: number = 0.62;" in rc764_rb,
+        "static readonly PERIOD_MS: number = 6 * 3600 * 1000;" in rc764_rb and "static slotForLaunch(seq: number): number {" in rc764_rb and "const bucket: number = Math.floor(Date.now() / RotateBg.PERIOD_MS);" in rc764_rb and "return RotateBg.normalizeSlot(bucket + seq);" in rc764_rb,
+        all(("$r('app.media.bg_rot_" + x + "')") in rc764_rb for x in ('dawn_light', 'tide_light', 'garden_light', 'aurora_light', 'dawn_dark', 'tide_dark', 'garden_dark', 'aurora_dark')),
+        "static opacityFor(dark: boolean, paperMode: string): number {" in rc764_rb and "op = op * RotateBg.OPACITY_PAPER_FACTOR;" in rc764_rb and "static enabled(): boolean {" in rc764_rb,
+        "import { RotateBg } from '../core/RotateBg';" in rc764_layer and "@StorageProp('bgRotateOn') bgOn: boolean = true;" in rc764_layer and "@StorageProp('bgSlotIdx') slotIdx: number = 0;" in rc764_layer and "@StorageProp('forcedBgSlot') forcedSlot: string = '';" in rc764_layer and "@StorageProp('paperMode') paperMode: string = 'default';" in rc764_layer,
+        "Image(this.dark ? RotateBg.darkRes(this.curSlot()) : RotateBg.lightRes(this.curSlot()))" in rc764_layer and ".objectFit(ImageFit.Cover)" in rc764_layer and ".opacity(RotateBg.opacityFor(this.dark, this.paperMode))" in rc764_layer and ".hitTestBehavior(HitTestMode.None)" in rc764_layer,
+        "import { RotateBgLayer } from './RotateBgLayer';" in rc764_gt and "RotateBgLayer()" in rc764_gt and ".backgroundColor(Skin.pageBg(this.theme().bg))" in rc764_gt,
+        "import { RotateBgLayer } from './RotateBgLayer';" in rc764_stt and "RotateBgLayer()" in rc764_stt and "Stack({ alignContent: Alignment.Top }) {" in rc764_stt and "build() {\n    Stack({ alignContent: Alignment.Top }) {\n    Column()" in rc764_stt,
+        "import { RotateBgLayer } from './RotateBgLayer';" in rc764_st and "RotateBgLayer()" in rc764_st and "build() {\n    Stack({ alignContent: Alignment.Top }) {\n    Column()" in rc764_st and ".scrollBar(BarState.Off)\n    .edgeEffect(EdgeEffect.Spring)\n    }\n    .width('100%')\n    .height('100%')" in rc764_st,
+        "zh: '背景图轮换', en: 'Background rotation'" in rc764_st and "subZh: '每次打开换一张原创水彩背景'" in rc764_st and "on: this.bgRotateOn, storeKey: 'bgRotateOn'" in rc764_st and "@StorageProp('bgRotateOn') private bgRotateOn: boolean = true;" in rc764_st and "ProgressStore.saveBgRotate(v);" in rc764_st,
+        "import { RotateBg } from '../core/RotateBg';" in rc764_ea and "pr.getSync('bgLaunchSeq', 0) as number" in rc764_ea and "RotateBg.slotForLaunch(seq)" in rc764_ea and "AppStorage.setOrCreate<boolean>('bgRotateOn', br !== '0' && br !== 'false');" in rc764_ea and "AppStorage.setOrCreate<string>('forcedBgSlot', bgs);" in rc764_ea,
+        "static saveBgRotate(v: boolean): void {" in rc764_ps and "keepBgRotate = (pr.getSync('bgRotateOn', '') as string) ?? '';" in rc764_ps and "if (keepBgRotate.length > 0) { pr.putSync('bgRotateOn', keepBgRotate); }" in rc764_ps,
+        rc764_extra_ok and rc764_assets_ok,
+    ))
+    checks.append(('RC764 Doubao original backgrounds + 4-slot rotation (dawn/tide/garden/aurora light+dark) on GamesTab/StatsTab/SettingsTab via RotateBgLayer; launch-seq+6h slot; persisted bgRotateOn switch; 8 PNGs 1024x1536 SHA-locked; 2 EXTRA keys x 30 locales', rc764_ok))
+
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC763_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC764_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

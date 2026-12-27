@@ -9,6 +9,7 @@
  *   「一搜索整个列表区就不渲染」——根因是补丁残留，不是逻辑）
  */
 
+import { RotateBgLayer } from './RotateBgLayer';
 import { LengthMetrics } from '@kit.ArkUI';
 import { Skin } from '../core/Skin';
 import { ChatFinder, Intent, Suggestion } from '../core/ChatFinder';
@@ -1009,6 +1010,8 @@ build() {
       .width('100%')
       .height('100%')
       .backgroundColor(Skin.pageBg(this.theme().bg))
+    // ★ RC764：淡雅背景图轮换层（位于底色之上、全部内容之下；HitTestMode.None 不拦触摸）
+    RotateBgLayer()
     // ★ 判据 1766：`chatPanel()` 从嵌套 else 分支**提到 Stack 直接子级**（试修）
     if (this.chatOpen) {
       // ★ 判据 1768 的第二层根因：面板渲染了，但 **`Column` 在 Stack 里后渲染、盖住了它**
@@ -1429,12 +1432,12 @@ build() {
       //      快速甩动不易甩出缓存；而 20（=80 张）等于把刚省下的节点又建回去，**12 已省 40%**。
       //   ④ 换 3 列/2 列（手机/手表）时预建量按 ×列数 自动下降，**不用另调**。
       .cachedCount(12)
-      .backgroundColor(Skin.pageBg(this.theme().bg))
+      .backgroundColor(Color.Transparent)
       }
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(Skin.pageBg(this.theme().bg))
+    .backgroundColor(Color.Transparent)
 
     // ═══ 2026-10-30（PC / 2in1）：右键菜单 ═══
     //   为什么不直接弹系统菜单：ArkUI 的 `bindContextMenu` 绑定在组件上，

@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 
+import { RotateBg } from '../core/RotateBg';
 import { Diag } from '../core/Diag';
 import { Sound } from '../core/Sound';
 import { Bp, BpDev } from '../core/Bp';
@@ -112,6 +113,14 @@ export default class EntryAbility extends UIAbility {
     try {
       const fsm: string = ((want.parameters ?? {}) as Record<string, Object>)['fontSmoke'] as string;
       if (fsm === '1') { AppStorage.setOrCreate<string>('fontSmoke', '1'); }
+    } catch (err) { /* 忽略 */ }
+
+    // ★ RC764：背景图槽位强制（`--ps bgSlot 0..3`，只用于真机截图验收；默认无影响）
+    try {
+      const bgs: string = ((want.parameters ?? {}) as Record<string, Object>)['bgSlot'] as string;
+      if (bgs !== undefined && bgs !== null && bgs.length > 0) {
+        AppStorage.setOrCreate<string>('forcedBgSlot', bgs);
+      }
     } catch (err) { /* 忽略 */ }
 
     // ★ 2026-12-09：调试直达 —— `aa start … --ps gameId dominoes` 时首页自动进该游戏
@@ -375,6 +384,16 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate<string>('displaySize', ViewTune.normalizeSize(ds));
       AppStorage.setOrCreate<string>('colorTemp', ViewTune.normalizeTemp(ct));
       AppStorage.setOrCreate<string>('paperMode', ViewTune.normalizePaper(pm));
+      // ★ RC764：背景图轮换 —— 开关（默认开）与冷启动序号；序号递增后与 6 小时时段共同决定背景槽位
+      const br: string = pr.getSync('bgRotateOn', '1') as string;
+      AppStorage.setOrCreate<boolean>('bgRotateOn', br !== '0' && br !== 'false');
+      let seq: number = pr.getSync('bgLaunchSeq', 0) as number;
+      if (isNaN(seq) || seq < 0) { seq = 0; }
+      seq = seq + 1;
+      pr.putSync('bgLaunchSeq', seq);
+      pr.flush();
+      AppStorage.setOrCreate<number>('bgSlotIdx', RotateBg.slotForLaunch(seq));
+      hilog.info(DOMAIN, 'testTag', 'bgRotateOn = %{public}s bgSlot = %{public}d seq = %{public}d', br, RotateBg.slotForLaunch(seq), seq);
       UiModeMgr.apply(mode);
       hilog.info(DOMAIN, 'testTag', 'uiMode = %{public}s', mode);
     } catch (e) {
