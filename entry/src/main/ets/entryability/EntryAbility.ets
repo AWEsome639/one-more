@@ -107,6 +107,12 @@ export default class EntryAbility extends UIAbility {
       if (ld === 'true') { AppStorage.setOrCreate<string>('lanDemo', 'true'); }
     } catch (err) { /* 忽略 */ }
 
+    // ★ 2026-12-27 RC761：C 批字体冒烟 —— `--ps fontSmoke 1` 时首页跳转字体样张页（只用于真机验证渲染，默认无影响）
+    try {
+      const fsm: string = ((want.parameters ?? {}) as Record<string, Object>)['fontSmoke'] as string;
+      if (fsm === '1') { AppStorage.setOrCreate<string>('fontSmoke', '1'); }
+    } catch (err) { /* 忽略 */ }
+
     // ★ 2026-12-09：调试直达 —— `aa start … --ps gameId dominoes` 时首页自动进该游戏
     //   只用于真机验证（跑游戏自测/截图），默认参数为空 ⇒ 正常启动零影响
     try {

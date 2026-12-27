@@ -220,6 +220,12 @@ struct Index {
         AppStorage.setOrCreate<string>('bootGameId', '');
         router.pushUrl({ url: 'pages/GameHost', params: { id: gid } });
       }
+      // RC761：C 批字体冒烟（debug-only，`--ps fontSmoke 1`）—— 正常启动该键为空，零影响
+      const fsm: string = AppStorage.get<string>('fontSmoke') ?? '';
+      if (fsm === '1') {
+        AppStorage.setOrCreate<string>('fontSmoke', '');
+        router.pushUrl({ url: 'pages/FontSmoke' });
+      }
     }, 700);
     setTimeout(() => { this.maybeShowPrivacy(); }, 800);
     // ★★★ 2026-10-29 真机抓到的**真因**：showWelcome 从来没有被设成 true

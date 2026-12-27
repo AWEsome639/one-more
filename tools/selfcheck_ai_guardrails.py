@@ -1996,10 +1996,24 @@ def main():
         rc760_ok = rc760_ok and len(rc760_b) == rc760_bytes and hashlib.sha256(rc760_b).hexdigest() == rc760_sha and rc760_b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(rc760_b[16:20], 'big') == 96 and int.from_bytes(rc760_b[20:24], 'big') == 64
     checks.append(('RC760 global language expansion B-batch RTL (fa Persian + ur Urdu + he Hebrew): 31 languages in Lang/LANGS; isRTL covers ar/fa/ur/he; hygiene/titles SCRIPT_LANGS fa/ur Arabic + he Hebrew; DICT 7180 rows full 30 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(437 games) + GuidePage tips + StatsCard 4 tables + fl_ir/fl_pk/fl_il flags wired', rc760_ok))
 
+    # RC761: C-batch font-first smoke slice — debug-only FontSmoke page (--ps fontSmoke 1) renders 7 upcoming scripts in ArkUI Text styles + Canvas sans-serif strips; registered in main_pages; normal launch unaffected.
+    rc761_fs = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'FontSmoke.ets'), encoding='utf-8').read()
+    rc761_mp = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'profile', 'main_pages.json'), encoding='utf-8').read()
+    rc761_ea = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'entryability', 'EntryAbility.ets'), encoding='utf-8').read()
+    rc761_idx = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'Index.ets'), encoding='utf-8').read()
+    rc761_ok = all((
+        all(("code: '" + c + "'") in rc761_fs for c in ['mr', 'th', 'bn', 'ta', 'te', 'gu', 'pa']),
+        rc761_fs.count('Canvas(this.ctxA)') == 1 and rc761_fs.count('Canvas(this.ctxB)') == 1 and "ctx.font = (bold ? 'bold 20px sans-serif' : '17px sans-serif');" in rc761_fs,
+        '"pages/FontSmoke"' in rc761_mp,
+        "['fontSmoke'] as string" in rc761_ea and "AppStorage.setOrCreate<string>('fontSmoke', '1')" in rc761_ea,
+        "const fsm: string = AppStorage.get<string>('fontSmoke') ?? '';" in rc761_idx and "router.pushUrl({ url: 'pages/FontSmoke' });" in rc761_idx,
+    ))
+    checks.append(('RC761 C-batch font-first smoke slice: debug-only pages/FontSmoke registered (main_pages) and reachable only via --ps fontSmoke 1 (EntryAbility + Index hook); renders 7 upcoming scripts (mr/th/bn/ta/te/gu/pa) in ArkUI Text/button/ellipsis styles + Canvas 17px & bold 20px sans-serif strips; normal launch unaffected', rc761_ok))
+
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC760_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC761_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
