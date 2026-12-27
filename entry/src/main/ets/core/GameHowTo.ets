@@ -52,6 +52,8 @@ export interface HowTo {
   nb?: string[];
   ms?: string[];
   el?: string[];
+  fi?: string[];
+  cs?: string[];
 }
 
 /**
@@ -151,6 +153,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε ένα πετράδι και μετά ένα διπλανό του — τα δύο ανταλλάσσουν θέσεις',
       'Μετά την ανταλλαγή, 3 ή περισσότερα πετράδια ίδιου χρώματος σε ευθεία γραμμή εξαφανίζονται· κάθε πετράδι δίνει +10 και οι μεγαλύτερες αλυσιδωτές αντιδράσεις δίνουν μεγαλύτερο πολλαπλασιαστή',
       'Συγκεντρώστε 600 πόντους μέσα σε 20 κινήσεις (Κανονικό) για να περάσετε το επίπεδο'
+    ],
+    fi: [
+      'Napauta jalokiveä ja sitten sen viereistä jalokiveä – kaksi jalokiveä vaihtaa paikkaa.',
+      'Vaihdon jälkeen vähintään 3 samanväristä suoraan riviin osuvaa kiveä poistuu; jokaisesta poistetusta kivestä +10 ja ketjupoistot kasvattavat kerrointa.',
+      'Läpäiset tason, kun saat 600 pistettä 20 siirron kuluessa (Normaali).'
+    ],
+    cs: [
+      'Klepněte na drahokam a potom na sousední – oba drahokamy si vymění místo.',
+      'Po výměně zmizí tři nebo více drahokamů stejné barvy v řadě; každý odstraněný drahokam je +10 a čím delší řetěz, tím vyšší násobitel.',
+      'Úroveň splníte, když získáte 600 bodů do 20 tahů (Střední).'
     ]
   },
   'g2048': {
@@ -246,6 +258,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σύρετε το ταμπλό προς μία από τις τέσσερις κατευθύνσεις — όλα τα πλακίδια με αριθμούς γλιστρούν μαζί προς τα εκεί',
       'Δύο πλακίδια με τον ίδιο αριθμό που συγκρούονται ενώνονται σε ένα και η αξία τους διπλασιάζεται',
       'Μετά από κάθε έγκυρη κίνηση εμφανίζεται τυχαία ένα νέο 2 ή 4 σε ένα κενό κελί'
+    ],
+    fi: [
+      'Pyyhkäise lautaa neljään suuntaan – kaikki numerolaatat liukuvat samaan suuntaan.',
+      'Kaksi samannumeroista laattaa törmätessään sulautuu yhdeksi ja luku kaksinkertaistuu.',
+      'Jokaisen tehokkaan siirron jälkeen tyhjään ruutuun ilmestyy satunnaisesti 2 tai 4.'
+    ],
+    cs: [
+      'Přejeďte prstem po desce ve čtyřech směrech – všechny číselné dlaždice se posunou najednou.',
+      'Dvě dlaždice se stejným číslem se při srážce spojí do jedné a číslo se zdvojnásobí.',
+      'Po každém platném tahu se do prázdného pole objeví náhodně 2 nebo 4.'
     ]
   },
   'breakout': {
@@ -340,6 +362,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε και σύρετε το δάχτυλό σας οριζόντια στην οθόνη — η ρακέτα ακολουθεί το δάχτυλό σας',
       'Το σημείο όπου η μπάλα χτυπά τη ρακέτα καθορίζει τη γωνία με την οποία αναπηδά',
       'Καθαρίστε και τα 40 τούβλα (5 σειρές × 8 στήλες) για να κερδίσετε· αν η μπάλα πέσει κάτω, χάνετε'
+    ],
+    fi: [
+      'Pidä sormea näytöllä ja vedä sivusuunnassa – maila seuraa sormeasi.',
+      'Pallon osumakohta mailaan määrää palautuskulman.',
+      'Voitat, kun tyhjennät kaikki 40 tiiltä (5 riviä × 8 saraketta); jos pallo putoaa pohjalle, häviät.'
+    ],
+    cs: [
+      'Podržte prst na obrazovce a táhněte do stran – pálka následuje váš prst.',
+      'Místo, kam míček na pálce dopadne, určuje úhel jeho odrazu.',
+      'Vyhrajete, když odstraníte všech 40 cihel (5 řad × 8 sloupců); pokud míček spadne ke dnu, prohráváte.'
     ]
   },
   'bubble_shooter': {
@@ -434,6 +466,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε οποιαδήποτε στήλη από τον τοίχο φυσαλίδων — η φυσαλίδα που περιμένει να εκτοξευθεί κάτω ανεβαίνει κατά μήκος αυτής της στήλης',
       'Σταματά ακριβώς κάτω από τη χαμηλότερη φυσαλίδα εκεί· αν 3 ή περισσότερες φυσαλίδες ίδιου χρώματος που αγγίζονται βρίσκονται γύρω από το σημείο πρόσδεσης, σκάνε όλες μαζί',
       'Κάθε φυσαλίδα που σκάει δίνει 10 πόντους και κάθε ομάδα που σκάει δίνει επιπλέον +50· αν τελειώσουν οι βολές πριν καθαρίσετε τον τοίχο, χάνετε'
+    ],
+    fi: [
+      'Napauta kuplaseinän mitä tahansa saraketta – alhaalla odottava kupla nousee ylös sitä saraketta pitkin.',
+      'Se pysähtyy kyseisen sarakkeen alimman kuplan alle; jos osumakohdan ympärillä on vähintään 3 yhteen liittyvää samanväristä kuplaa, ne puhkeavat yhdessä.',
+      'Jokaisesta kuplasta 10 pistettä ja yhden ryhmän räjähtämisestä vielä +50; jos laukaukset loppuvat ennen kuin seinä on tyhjä, häviät.'
+    ],
+    cs: [
+      'Klepněte na libovolný sloupec stěny bublin – bublina čekající dole vystoupí nahoru tímto sloupcem.',
+      'Zastaví se pod nejspodnější bublinou v daném sloupci; pokud kolem místa dopadu sousedí alespoň 3 bubliny stejné barvy, všechny společně prasknou.',
+      'Každá bublina je 10 bodů, navíc +50 za prasklou skupinu; pokud se vám vyčerpají výstřely, než stěnu vyčistíte, prohráváte.'
     ]
   },
   'compound_connect': {
@@ -528,6 +570,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ξεκινήστε από την επάνω αριστερή γωνία και πατήστε γειτονικά κελιά για να επεκτείνετε τη γραμμή (μόνο πάνω, κάτω, αριστερά ή δεξιά από το άκρο της)',
       'Για να φτάσετε στον προορισμό πρέπει να ισχύουν ταυτόχρονα δύο προϋποθέσεις: το άθροισμα των ψηφίων στη διαδρομή = τιμή στόχος και ο αριθμός κινήσεων ≤ το όριο',
       'Πατήστε ξανά το τελευταίο κελί για να αναιρέσετε ένα βήμα· έχετε το πολύ 5 αποτυχημένες προσπάθειες ανά γύρο'
+    ],
+    fi: [
+      'Aloita vasemmasta yläkulmasta ja napauta viereisiä ruutuja jatkaaksesi viivaa (vain ylös, alas, vasemmalle tai oikealle nykyisestä päästä).',
+      'Maaliin pääseminen vaatii molemmat ehdot yhtä aikaa: polun numeroiden summa = tavoiteluku ja siirtojen määrä ≤ raja.',
+      'Napauttamalla päätepisteen ruutua voit perua yhden askeleen; voit epäonnistua enintään 5 kertaa per peli.'
+    ],
+    cs: [
+      'Začněte v levém horním rohu a klepáním na sousední políčka prodlužujte čáru (jen nahoru, dolů, doleva nebo doprava z aktuálního konce).',
+      'Pro dosažení cíle musí současně platit obě podmínky: součet čísel na cestě = cílové číslo a počet kroků ≤ limit.',
+      'Klepnutím na koncové políčko se vrátíte o jeden krok zpět; v jednom kole můžete neuspět nejvýše 5krát.'
     ]
   },
   'connect_four': {
@@ -622,6 +674,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε οποιαδήποτε στήλη και το 🔴 σας πέφτει στο χαμηλότερο κενό σημείο της',
       'Έπειτα ο υπολογιστής απαντά αμέσως με ένα 🟡· παίζετε εναλλάξ',
       'Όποιος πρώτος σχηματίσει τέσσερα σε σειρά — οριζόντια, κάθετα ή διαγώνια — κερδίζει· αν γεμίσει το ταμπλό χωρίς τέσσερα, είναι ισοπαλία και μετράει ως ήττα σας'
+    ],
+    fi: [
+      'Napauta mitä tahansa saraketta – sinun 🔴 putoaa sarakkeen alimpaan vapaaseen paikkaan.',
+      'Sitten tietokone vastaa heti 🟡-napilla; pelaatte vuorotellen.',
+      'Se, joka saa ensin neljä peräkkäin (vaaka-, pysty- tai vinorivi), voittaa; jos lauta täyttyy ilman neljää, tasapeli lasketaan sinun tappioksesi.'
+    ],
+    cs: [
+      'Klepněte na libovolný sloupec – vaše 🔴 spadne na nejnižší volné místo v tomto sloupci.',
+      'Poté počítač okamžitě odpoví 🟡; hrajete střídavě.',
+      'Vyhrává ten, kdo první vytvoří čtyři v řadě (vodorovně, svisle i šikmo); pokud se deska zaplní bez čtyř v řadě, je to remíza, která se počítá jako vaše prohra.'
     ]
   },
   'continuous_recognition': {
@@ -716,6 +778,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σχήματα εμφανίζονται ένα ένα στην οθόνη· πρέπει να κρίνετε αν μόλις είδατε ξανά αυτό το σχήμα',
       'Ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία· περνάτε αν πιάσετε το απαιτούμενο ποσοστό σωστών απαντήσεων',
       '6 λάθος απαντήσεις συνολικά και χάνετε'
+    ],
+    fi: [
+      'Näytölle ilmestyy kuvioita peräkkäin; sinun on päätettävä, oletko juuri nähnyt saman kuvion aiemmin.',
+      'Kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan; läpäiset, kun oikeiden vastausten osuus saavuttaa vaaditun tason.',
+      'Kuusi väärää vastausta yhteensä ja häviät.'
+    ],
+    cs: [
+      'Na obrazovce se jeden po druhém objevují tvary; rozhodujete, zda se právě tento tvar už předtím objevil.',
+      'Počet otázek a hranice pro úspěch se mění podle obtížnosti; úroveň splníte, když dosáhnete požadované úspěšnosti.',
+      'Po šesti chybných odpovědích celkem prohráváte.'
     ]
   },
   'doodle_jump': {
@@ -810,6 +882,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μόλις πατήσετε σε πλατφόρμα αναπηδάτε αυτόματα προς τα πάνω — δεν χρειάζεται κουμπί άλματος',
       'Χρησιμοποιήστε τα ◀ ▶ στην οθόνη για να μετακινηθείτε αριστερά και δεξιά και να βρείτε την επόμενη πλατφόρμα',
       'Φτάστε στο ύψος με την ένδειξη GOAL για να περάσετε το επίπεδο· αν πέσετε έξω από το κάτω μέρος της οθόνης, τελειώνει το παιχνίδι'
+    ],
+    fi: [
+      'Kun osut tasanteelle, hyppäät automaattisesti ylös – hyppypainiketta ei tarvita.',
+      'Liiku sivusuunnassa näytön ◀ ▶ -painikkeilla ja etsi seuraava tasanne.',
+      'Läpäiset, kun nouset GOAL-merkinnän korkeudelle; jos putoat näytön alareunan ulkopuolelle, peli päättyy.'
+    ],
+    cs: [
+      'Když dopadnete na plošinu, automaticky se odrazíte nahoru – žádné tlačítko skoku není.',
+      'Pomocí tlačítek ◀ ▶ na obrazovce se posouvejte do stran a hledejte další plošinu.',
+      'Úroveň splníte, když vystoupáte do výšky označené GOAL; pokud vypadnete ze spodní části obrazovky, hra končí.'
     ]
   },
   'block_escape': {
@@ -904,6 +986,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε ένα μπλοκ για να το επιλέξετε και μετά πατήστε ← ↑ ↓ → για να το σπρώξετε ένα βήμα κατά μήκος του άξονά του (το αυτοκίνητο κινείται μόνο κατά μήκος του αμαξώματός του)',
       'Στόχος σας είναι να μετακινήσετε το 🚗 στην έξοδο στη δεξιά άκρη',
       'Αν έχετε κάνει πολλές κινήσεις, μπορείτε να ξεκινήσετε ξανά αμέσως· και η επιλογή «Παραδίνομαι» τερματίζει τον γύρο'
+    ],
+    fi: [
+      'Valitse ensin palikka napauttamalla ja työnnä sitä sitten yksi ruutu omassa suunnassaan painikkeilla ← ↑ ↓ → (auto liikkuu vain pituussuunnassaan).',
+      'Tavoite on siirtää 🚗 oikean reunan uloskäyntiin.',
+      'Jos siirtoja kertyy liikaa, voit aloittaa suoraan alusta; myös luovuttaminen päättää kierroksen.'
+    ],
+    cs: [
+      'Nejprve klepnutím vyberte blok a poté ho posuňte o jedno pole jeho vlastním směrem pomocí ← ↑ ↓ → (auto se pohybuje pouze podélně).',
+      'Cílem je přesunout 🚗 k východu na pravém okraji.',
+      'Pokud je tahů příliš mnoho, můžete začít znovu; kolo ukončí i vzdání se.'
     ]
   },
   'continuous_paired_associate': {
@@ -998,6 +1090,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρώτα δείτε τα ζευγάρια αυτού του επιπέδου (Κανονικό: 4 ζευγάρια· κάθε στοιχείο αριστερά αντιστοιχεί σε ένα δεξιά), απομνημονεύστε τα και μετά πατήστε «Τα θυμάμαι» για να ξεκινήσετε τις ερωτήσεις',
       'Έπειτα εμφανίζονται συνεχόμενα οι ερωτήσεις (Κανονικό: 8 ερωτήσεις): σας δίνεται το αριστερό στοιχείο και πρέπει να διαλέξετε το ταίρι του από 4 στοιχεία στα δεξιά',
       'Αν κάνετε 3 λάθη στη μέση, αποτυγχάνετε· αν απαντήσετε όλες τις ερωτήσεις του επιπέδου (Κανονικό: 8 ερωτήσεις), περνάτε'
+    ],
+    fi: [
+      'Katso ensin tämän tason parit (Normaali: 4 paria; vasen ja oikea puoli vastaavat toisiaan), paina ne mieleen ja aloita vastaaminen painamalla muistan-painiketta.',
+      'Sen jälkeen tulee tason mukainen määrä kysymyksiä (Normaali: 8): sinulle näytetään vasemman puolen kohde, ja valitset 4 oikean puolen vaihtoehdosta sen, joka oli aiemmin parina.',
+      'Kolme väärää vastausta kesken pelin ja epäonnistut; kun vastaat kaikki tason kysymykset (Normaali: 8), läpäiset.'
+    ],
+    cs: [
+      'Nejprve si prohlédněte dvojice této úrovně (Střední: 4 dvojice; levá a pravá strana k sobě patří), zapamatujte si je a klepnutím na tlačítko Zapamatováno začněte odpovídat.',
+      'Poté přijde počet otázek podle úrovně (Střední: 8): zobrazí se vám levá položka a ze 4 pravých možností vyberete tu, která k ní byla přiřazená.',
+      'Při třech chybných odpovědích během hry selžete; když zodpovíte všechny otázky úrovně (Střední: 8), úroveň splníte.'
     ]
   },
   'double_trouble': {
@@ -1092,6 +1194,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δύο εργασίες εμφανίζονται ταυτόχρονα σε μία οθόνη: αριθμητική στα αριστερά, αναγνώριση χρώματος στα δεξιά',
       'Η ερώτηση χρώματος δείχνει μια λέξη της οποίας η σημασία δεν ταιριάζει με το χρώμα της (π.χ. «κόκκινο» γραμμένο με πράσινο μελάνι)· πρέπει να πατήσετε το χρώμα του μελανιού, όχι τη λέξη',
       'Και οι δύο απαντήσεις πρέπει να είναι σωστές για να περάσετε έναν γύρο· 3 λάθη σας αφαιρούν όλες τις ζωές και αν βγάλετε 8 γύρους περνάτε'
+    ],
+    fi: [
+      'Yhdellä näytöllä on kaksi tehtävää samaan aikaan: vasemmalla lasketaan ja oikealla tunnistetaan värejä.',
+      'Väritehtävässä näytetään sana, jonka merkitys ja väri eivät täsmää (esim. punainen vihreällä musteella) – napauta musteen väriä, et itse sanaa.',
+      'Kierros menee läpi vain, jos molemmat vastaukset ovat oikein; 3 virhettä vie kaikki elämät, ja 8 kierroksen selviäminen läpäisee tason.'
+    ],
+    cs: [
+      'Na jedné obrazovce jsou současně dva úkoly: vlevo se počítá a vpravo se poznávají barvy.',
+      'V barevném úkolu se zobrazí slovo, jehož význam neodpovídá barvě (např. červená napsaná zeleným inkoustem) – klepněte na barvu inkoustu, ne na slovo.',
+      'Kolo se počítá jen při obou správných odpovědích; 3 chyby vás připraví o všechny životy a přežití 8 kol úroveň splní.'
     ]
   },
   'dual_mirror': {
@@ -1186,6 +1298,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δύο πίνακες φώτων 4×4· ένα πάτημα αλλάζει ένα κελί και στους δύο πίνακες, σε θέσεις κατοπτρικές ως προς αριστερά-δεξιά',
       'Πατήστε ένα κελί (γραμμή, στήλη) στον αριστερό πίνακα και αλλάζει ταυτόχρονα αυτό το κελί και το κατοπτρικό του στον δεξιό πίνακα· το ίδιο ισχύει και για τον δεξιό πίνακα',
       'Στόχος είναι να σβήσετε όλα τα φώτα και στους δύο πίνακες· αν τελειώσουν οι κινήσεις πριν συμβεί αυτό, χάνετε'
+    ],
+    fi: [
+      'Kaksi 4×4-valotaulua; yksi napautus kääntää tilan molemmista tauluista peilikuvapaikoista.',
+      'Kun napautat vasemman taulun ruutua (rivi, sarake), samalla kääntyy vasemman taulun tämä ruutu ja oikean taulun peiliruutu; sama pätee oikean taulun napauttamiseen.',
+      'Tavoite on sammuttaa kaikki valot molemmilta tauluilta; jos siirrot loppuvat ennen sitä, häviät.'
+    ],
+    cs: [
+      'Dvě světelné desky 4×4; jedno klepnutí překlopí políčko na obou deskách, a to na zrcadlově odpovídajících pozicích.',
+      'Klepnutím na políčko (řádek, sloupec) na levé desce překlopíte toto políčko na levé desce i jeho zrcadlový protějšek na pravé desce; u pravé desky to platí stejně.',
+      'Cílem je zhasnout všechna světla na obou deskách; pokud se vám to nepodaří před vyčerpáním tahů, prohráváte.'
     ]
   },
   'flappy': {
@@ -1280,6 +1402,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε πάτημα δίνει ώθηση προς τα πάνω· αν δεν πατάτε, πέφτετε συνεχώς',
       'Περάστε μέσα από τους σωλήνες· αν αγγίξετε σωλήνα ή το έδαφος, το παιχνίδι τελειώνει',
       'Περάστε τον καθορισμένο αριθμό σωλήνων για να περάσετε το επίπεδο'
+    ],
+    fi: [
+      'Jokainen napautus antaa ylöspäin suuntautuvan työnnön; jos et napauta, putoat jatkuvasti.',
+      'Lennä putkien läpi; putkeen tai maahan osuminen päättää pelin.',
+      'Läpäiset, kun olet lentänyt vaaditun määrän putkia.'
+    ],
+    cs: [
+      'Každé klepnutí dodá impuls nahoru; když neklepete, neustále padáte dolů.',
+      'Prolétávejte trubkami; dotyk trubky nebo země hru ukončí.',
+      'Úroveň splníte, když proletíte požadovaný počet trubek.'
     ]
   },
   'freecell': {
@@ -1374,6 +1506,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δύο χρώματα, το καθένα από A έως 8, 16 κάρτες συνολικά· οι θέσεις «σπιτιού» πάνω δεξιά μαζεύουν τις κάρτες με σειρά A→8',
       'Σε μια στήλη, μια κάρτα μπορεί να μπει μόνο πάνω σε κάρτα «ακριβώς μία τάξη ψηλότερη» (μαύρο και κόκκινο εναλλάσσονται φυσικά)· τα 4 ελεύθερα κελιά χωρούν από 1 κάρτα το καθένα',
       'Αν και τα δύο χρώματα επιστρέψουν όλα στο σπίτι, περνάτε· αν δεν κινείται πια τίποτα, χάνετε'
+    ],
+    fi: [
+      'Kaksi maata, kussakin A–8, yhteensä 16 korttia; oikeassa yläkulmassa olevat kotipaikat keräävät kortit järjestyksessä A→8.',
+      'Sarakkeessa kortin päälle saa laittaa vain täsmälleen yhtä arvoa pienemmän kortin (musta ja punainen vaihtelevat luonnostaan); 4 vapaata ruutua voivat kukin säilyttää 1 kortin.',
+      'Läpäiset, kun molempien maiden kaikki kortit ovat kotona; jos mitään ei voi enää siirtää, häviät.'
+    ],
+    cs: [
+      'Dvě barvy, v každé A až 8, celkem 16 karet; domovská místa v pravém horním rohu přijímají karty v pořadí A→8.',
+      'Ve sloupci lze na kartu položit jen kartu přesně o jednu hodnotu nižší (černá a červená se přirozeně střídají); 4 volná pole pojmou vždy 1 kartu.',
+      'Úroveň splníte, když všechny karty obou barev dojdou domů; pokud už není možné táhnout, prohráváte.'
     ]
   },
   'reflex_tap': {
@@ -1468,6 +1610,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μόλις ανάψει μια στρογγυλή κουκκίδα στην οθόνη, πατήστε την αμέσως',
       'Ο αριθμός των προσπαθειών εξαρτάται από τη δυσκολία (6 / 8 / 10 φορές) και υπολογίζεται ο μέσος χρόνος αντίδρασης και ο ταχύτερος',
       'Περνάτε με μέσο χρόνο αντίδρασης κάτω από 550 ms και το πολύ 2 αστοχίες'
+    ],
+    fi: [
+      'Heti kun näytöllä syttyy piste, napauta sitä välittömästi.',
+      'Toistojen määrä riippuu vaikeustasosta (6 / 8 / 10); peli laskee keskimääräisen reaktioaikasi ja nopeimman.',
+      'Läpäiset, kun keskimääräinen reaktioaika on alle 550 ms ja ohilyöntejä enintään 2.'
+    ],
+    cs: [
+      'Jakmile se na obrazovce rozsvítí tečka, okamžitě na ni klepněte.',
+      'Počet opakování závisí na obtížnosti (6 / 8 / 10); měří se vaše průměrná reakční doba a nejrychlejší pokus.',
+      'Úroveň splníte s průměrnou reakcí pod 550 ms a nejvýše 2 kliknutími mimo cíl.'
     ]
   },
   'choice_reaction_time': {
@@ -1562,6 +1714,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μόλις εμφανιστεί ο αριθμός, αποφασίστε αμέσως αν είναι μονός ή ζυγός και πατήστε «Μονός» ή «Ζυγός»',
       'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία· υπολογίζεται ο μέσος χρόνος αντίδρασής σας',
       'Περνάτε με μέσο χρόνο κάτω από 900 ms και το πολύ 1 λάθος απάντηση'
+    ],
+    fi: [
+      'Kun luku ilmestyy, päätä heti, onko se pariton vai parillinen, ja paina joko pariton tai parillinen.',
+      'Kysymysten määrä vaihtelee vaikeustason mukaan; peli laskee keskimääräisen reaktioaikasi.',
+      'Läpäiset, kun keskiarvo on alle 900 ms ja vääriä vastauksia enintään 1.'
+    ],
+    cs: [
+      'Jakmile se objeví číslo, ihned rozhodněte, zda je liché, nebo sudé, a stiskněte Liché nebo Sudé.',
+      'Počet otázek se mění podle obtížnosti; měří se vaše průměrná reakční doba.',
+      'Úroveň splníte s průměrem pod 900 ms a nejvýše 1 chybnou odpovědí.'
     ]
   },
   'odd_even_flash': {
@@ -1656,6 +1818,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένας αριθμός αναβοσβήνει στην οθόνη και εξαφανίζεται· πρέπει να κρίνετε αν ήταν μονός ή ζυγός',
       'Ο χρόνος εμφάνισης γίνεται όλο και μικρότερος, έτσι αργότερα είναι όλο και πιο δύσκολο να τον δείτε',
       'Κανονικό: 18 ερωτήσεις συνολικά, χρειάζονται τουλάχιστον 13 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Luku välähtää näytöllä ja katoaa; sinun on päätettävä, oliko se pariton vai parillinen.',
+      'Välähdyksen kesto lyhenee koko ajan, joten myöhemmät kierrokset ovat vaikeampia havaita.',
+      'Normaali: yhteensä 18 kysymystä, vähintään 13 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Číslo na obrazovce blikne a zmizí; rozhodujete, zda bylo liché, nebo sudé.',
+      'Doba bliknutí se stále zkracuje, takže pozdější kola jsou hůře vidět.',
+      'Střední: celkem 18 otázek, alespoň 13 správných odpovědí úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'go_no_go': {
@@ -1749,6 +1921,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε γρήγορα όταν εμφανίζεται πράσινο φως· κρατηθείτε και μην πατήσετε όταν εμφανίζεται κόκκινο',
       'Το πάτημα στο κόκκινο είναι λαθεμένο πάτημα και αφαιρεί βαθμούς',
       'Κανονικό: τουλάχιστον 17 σωστές σε 20 δοκιμές και το πολύ 1 λανθασμένο πάτημα για να περάσετε· ο αριθμός δοκιμών και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Vihreän valon ilmestyessä napauta heti; punaisen valon ilmestyessä pidättele, älä napauta.',
+      'Punaisen napauttaminen on virheellinen osuma ja vähentää pisteitä.',
+      'Normaali: läpäiset, kun 20 yrityksestä vähintään 17 menee oikein eikä virheellisiä osumia ole enempää kuin 1; kokeiden määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Když se objeví zelené světlo, hned klepněte; když se objeví červené, zdržte se a neklepejte.',
+      'Klepnutí na červenou je falešný poplach a odečítá body.',
+      'Střední: úroveň splníte s alespoň 17 správnými z 20 pokusů a nejvýše 1 falešným poplachem; počet pokusů a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'stop_signal': {
@@ -1842,6 +2024,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Οι περισσότεροι γύροι λένε «Πήγαινε» — μόλις το δείτε, πατήστε αμέσως',
       'Πού και πού ανάβει κόκκινο σήμα· αν πατήσετε τότε, είναι λάθος',
       'Ο αριθμός γύρων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία (8/12/16 γύροι, περίπου εβδομήντα τοις εκατό), και η μέση αντίδραση στο «Πήγαινε» πρέπει να είναι κάτω από 800 ms για να περάσετε'
+    ],
+    fi: [
+      'Useimmat kierrokset ovat mene-kierroksia – napauta heti kun näet sen.',
+      'Välillä syttyy punainen valo; silloin painaminen lasketaan virheeksi.',
+      'Kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan (8/12/16 kierrosta, noin 70 %), ja läpäistäksesi keskimääräisen mene-reaktion on oltava alle 800 ms.'
+    ],
+    cs: [
+      'Většina kol znamená jeď – jakmile to uvidíte, hned klepněte.',
+      'Občas se rozsvítí červený signál; stisknutí v tu chvíli je chyba.',
+      'Počet kol a hranice pro úspěch se mění podle obtížnosti (8/12/16 kol, zhruba 70 %) a úroveň splníte s průměrnou reakcí na jeď pod 800 ms.'
     ]
   },
   'vigilance_task': {
@@ -1935,6 +2127,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σύμβολα εμφανίζονται αστραπιαία το ένα μετά το άλλο· πατήστε το κουμπί μόνο όταν δείτε ◆',
       'Όταν δείτε άλλο σύμβολο πρέπει να κρατηθείτε — αν πατήσετε, είναι ψευδής συναγερμός',
       'Περνάτε με αρκετές επιτυχίες και λίγους ψευδείς συναγερμούς (ο αριθμός ερεθισμάτων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία)'
+    ],
+    fi: [
+      'Symboleja välkkyy peräkkäin; paina painiketta vain, kun näet ◆.',
+      'Muiden symbolien kohdalla sinun on pidäteltävä – napauttaminen on väärä hälytys.',
+      'Läpäiset, kun osumia on tarpeeksi ja vääriä hälytyksiä tarpeeksi vähän (ärsykkeiden määrä ja läpäisyraja vaihtelevat vaikeustason mukaan).'
+    ],
+    cs: [
+      'Symboly se objevují jeden po druhém; stiskněte tlačítko jen tehdy, když uvidíte ◆.',
+      'U jiných symbolů se musíte zdržet – klepnutí je falešný poplach.',
+      'Úroveň splníte s dostatkem zásahů a málo falešnými poplachy (počet podnětů a hranice pro úspěch se mění podle obtížnosti).'
     ]
   },
   'stroop_test': {
@@ -2028,6 +2230,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια λέξη χρώματος, τυπωμένη όμως με άλλο χρώμα (π.χ. η λέξη «κόκκινο» τυπωμένη με πράσινο)',
       'Πρέπει να απαντήσετε το χρώμα του μελανιού, όχι τι λέει η λέξη',
       'Κανονικό: τουλάχιστον 10 σωστές από 12 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Näytöllä on värisana, joka on painettu toisella värillä (esimerkiksi sana punainen vihreällä).',
+      'Vastaa musteen värin mukaan, ei sen mukaan, mitä sana sanoo.',
+      'Normaali: 12 kysymyksestä vähintään 10 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Na obrazovce je slovo označující barvu, ale vytištěné jinou barvou (například slovo červená zeleně).',
+      'Odpovíte barvou inkoustu, ne tím, co je napsáno.',
+      'Střední: z 12 otázek alespoň 10 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'reverse_stroop': {
@@ -2121,6 +2333,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πάλι μια λέξη όπου η σημασία και το χρώμα του μελανιού δεν ταιριάζουν, αλλά αυτή τη φορά ανάποδα',
       'Πρέπει να απαντήσετε τι λέει η λέξη, όχι το χρώμα του μελανιού',
       'Κανονικό: τουλάχιστον 10 σωστές από 12 και μέσος χρόνος αντίδρασης κάτω από 1800 ms για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Samanlaisia sanoja, joiden merkitys ja musteen väri eivät täsmää, mutta tällä kertaa toisin päin.',
+      'Vastaa sen mukaan, mitä sana sanoo, ei musteen värin mukaan.',
+      'Normaali: läpäiset, kun 12 kysymyksestä vähintään 10 on oikein ja keskimääräinen reaktioaika on alle 1800 ms; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Stejný typ slov, kde význam a barva inkoustu nesouhlasí, ale tentokrát obráceně.',
+      'Odpovíte tím, co slovo říká, ne barvou inkoustu.',
+      'Střední: úroveň splníte s alespoň 10 správnými z 12 otázek a průměrnou reakční dobou pod 1800 ms; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'stroop_number_size': {
@@ -2214,6 +2436,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Εμφανίζεται ένα ψηφίο, αλλά το μέγεθος της γραμματοσειράς του μπερδεύει επίτηδες (μικρές τιμές μεγάλες, μεγάλες τιμές μικρές)',
       'Δείτε μόνο τον αριθμό — είναι μεγαλύτερος ή μικρότερος από το 5',
       'Κανονικό: τουλάχιστον 10 σωστές από 12 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Näytölle ilmestyy numero, mutta sen kirjasinkoko on tarkoituksella harhaanjohtava (pienet arvot suurella koolla, suuret pienellä).',
+      'Katso vain itse numeroa – onko se suurempi vai pienempi kuin 5?',
+      'Normaali: 12 kysymyksestä vähintään 10 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Objeví se číslo, ale jeho velikost písma je záměrně zavádějící (malé hodnoty velké, velké hodnoty malé).',
+      'Dívejte se jen na samotné číslo – je větší, nebo menší než 5?',
+      'Střední: z 12 otázek alespoň 10 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'color_word_match_up': {
@@ -2307,6 +2539,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κρίση τύπου Στρούπ ανάμεσα σε «σημασία λέξης και χρώμα μελανιού», με τους δύο τύπους ερωτήσεων να εναλλάσσονται',
       'Προσέξτε αν η ερώτηση ζητά τη «λέξη» ή το «χρώμα του μελανιού» και μετά διαλέξτε',
       'Ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία· 6 λάθη σημαίνουν ήττα'
+    ],
+    fi: [
+      'Stroop-tyylinen arviointi sanan merkityksestä ja musteen väristä; kysymys vaihtelee näiden kahden välillä.',
+      'Lue tarkasti, kysytäänkö sanan sisältöä vai musteen väriä, ja valitse vasta sitten.',
+      'Kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan; 6 väärää vastausta ja häviät.'
+    ],
+    cs: [
+      'Stroopovské posuzování významu slova proti barvě inkoustu; otázka se střídavě ptá na obojí.',
+      'Pozorně si přečtěte, zda se ptá na slovo, nebo na barvu inkoustu, a teprve potom vybírejte.',
+      'Počet otázek a hranice pro úspěch se mění podle obtížnosti; po 6 chybách prohráváte.'
     ]
   },
   'dynamic_salience': {
@@ -2401,6 +2643,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα τετράγωνο ανάμεσα σε πολλά στην οθόνη ανάβει — πατήστε το για να κερδίσετε πόντους',
       'Αφού το πατήσετε, αλλάζει μόνο του θέση και ξανανάβει',
       'Περνάτε με αρκετές επιτυχίες (το χρονικό όριο και ο στόχος επιτυχιών αλλάζουν ανάλογα με τη δυσκολία)· τα λάθος πατήματα δεν αφαιρούν χρόνο, αλλά καταγράφονται'
+    ],
+    fi: [
+      'Yksi ruudukon neliöistä syttyy; napauta sitä ja saat pisteitä.',
+      'Kun olet napauttanut sitä, se siirtyy toiseen paikkaan ja syttyy uudelleen.',
+      'Läpäiset, kun osumia on tarpeeksi (aikaraja ja tavoitemäärä vaihtelevat vaikeustason mukaan); väärät napautukset eivät vie aikaa, mutta ne lasketaan.'
+    ],
+    cs: [
+      'Jeden ze čtverců na obrazovce se rozsvítí – klepněte na něj a získáte body.',
+      'Poté, co na něj kliknete, přesune se na jiné místo a znovu se rozsvítí.',
+      'Úroveň splníte s dostatkem zásahů (časový limit a cílový počet se mění podle obtížnosti); chybná kliknutí neubírají čas, ale počítají se.'
     ]
   },
   'blink_detector': {
@@ -2495,6 +2747,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα μάτια στην οθόνη ανοιγοκλείνουν πού και πού γρήγορα (περίπου 0.2 δευτερόλεπτα)',
       'Μόλις δείτε να ανοιγοκλείνουν, πατήστε αμέσως το κουμπί· αν δεν ανοιγοκλείνουν, μην πατάτε',
       'Περνάτε με τουλάχιστον 6 επιτυχίες σε 10 ανοιγοκλεισίματα και το πολύ 3 ψευδείς συναγερμούς'
+    ],
+    fi: [
+      'Näytön silmät räpäyttävät välillä nopeasti (noin 0,2 sekuntia).',
+      'Kun näet räpäyksen, paina painiketta heti; jos silmät eivät räpäytä, älä paina.',
+      'Läpäiset, kun 10 räpäyksestä osut vähintään 6 kertaa eikä väärä hälytyksiä ole enempää kuin 3.'
+    ],
+    cs: [
+      'Oči na obrazovce občas rychle mrknou (asi 0,2 sekundy).',
+      'Jakmile uvidíte mrknutí, hned stiskněte tlačítko; když mrknutí není, neklepejte.',
+      'Úroveň splníte s alespoň 6 zásahy z 10 mrknutí a nejvýše 3 falešnými poplachy.'
     ]
   },
   'focus_tunnel': {
@@ -2589,6 +2851,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε ένα σκοτεινό ταμπλό 5×5 μόνο τα κελιά μέσα στην ακτίνα του κεντρικού «τούνελ» είναι φωτισμένα και ο στόχος 🎯 κρύβεται πάντα μέσα στο φωτεινό σημείο',
       'Κάθε φορά που τον βρίσκετε, το τούνελ στενεύει κατά έναν δακτύλιο και οι γύρω περισπασμοί γίνονται όλο και πιο σκοτεινοί',
       'Βρείτε 6 στόχους για να περάσετε· 3 λάθος πατήματα και αποτυγχάνετε'
+    ],
+    fi: [
+      '5×5-hämärässä kentässä vain keskustunnelin säteellä olevat ruudut palavat, ja kohde 🎯 on aina valaistulla alueella.',
+      'Joka kerta kun löydät kohteen, tunneli kapenee yhden renkaan ja ympäröivät häiriötekijät himmenevät yhä enemmän.',
+      'Löydä 6 kohdetta, niin läpäiset; 3 väärää napautusta ja epäonnistut.'
+    ],
+    cs: [
+      'Na tmavé desce 5×5 svítí jen políčka v okruhu centrálního tunelu a cíl 🎯 je vždy uvnitř osvětlené oblasti.',
+      'Pokaždé, když cíl najdete, tunel se zúží o jeden kruh a okolní rušivé prvky jsou stále tmavší.',
+      'Najděte 6 cílů a úroveň splníte; 3 chybná kliknutí znamenají neúspěch.'
     ]
   },
   'spatial_conflict': {
@@ -2683,6 +2955,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε ένα βέλος τρία πράγματα σας μπερδεύουν: «η κατεύθυνση / η λέξη / η θέση» (π.χ. γράφει αριστερά, δείχνει δεξιά, βρίσκεται πάνω)',
       'Ακολουθήστε μόνο την πραγματική κατεύθυνση του βέλους και αγνοήστε τη λέξη που γράφει',
       'Κανονικό: τουλάχιστον 9 σωστές από 12 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Nuolen suunta, teksti ja sijainti sotkevat toisiaan (esimerkiksi teksti sanoo vasen, nuoli osoittaa oikealle ja se on ylhäällä).',
+      'Noudata vain nuolen todellista suuntaa, älä välitä sen tekstistä.',
+      'Normaali: 12 kysymyksestä vähintään 9 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Směr, text a poloha šipky si navzájem odporují (například text říká vlevo, šipka ukazuje doprava a je nahoře).',
+      'Řiďte se jen skutečným směrem šipky a nehleďte na její text.',
+      'Střední: z 12 otázek alespoň 9 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'typoglycemia_decoder': {
@@ -2777,6 +3059,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε λέξη κρατά μόνο το πρώτο και το τελευταίο γράμμα, ενώ τα μεσαία είναι όλα ανακατεμένα (όπως το tihs)',
       'Διαβάστε ολόκληρη την πρόταση με το ένστικτο και μετά διαλέξτε τη σωστή από τις επιλογές',
       'Κανονικό: τουλάχιστον 4 σωστές από 6 προτάσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Jokaisesta sanasta jätetään ensimmäinen ja viimeinen kirjain, ja keskiosa sekoitetaan (esim. tihs).',
+      'Lue koko lause kielen tuntuman avulla ja valitse sitten vaihtoehdoista oikea lause.',
+      'Normaali: 6 lauseesta vähintään 4 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Z každého slova zůstane první a poslední písmeno, prostředek je zamíchaný (např. tihs).',
+      'Podle jazykového citu přečtěte celou větu a poté z možností vyberte tu správnou.',
+      'Střední: ze 6 vět alespoň 4 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'homophone_hunt': {
@@ -2871,6 +3163,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σας δίνεται μια προφορά (π.χ. /aɪ/) και πρέπει να διαλέξετε ανάμεσα σε τέσσερις λέξεις εκείνη που ακούγεται το ίδιο',
       'Στην ίδια ερώτηση μπαίνουν επίτηδες λέξεις με παρόμοια ορθογραφία αλλά διαφορετική προφορά',
       'Δώστε αρκετές σωστές απαντήσεις για να περάσετε (ο αριθμός ερωτήσεων και το χρονικό όριο αλλάζουν ανάλογα με τη δυσκολία)· ένα λάθος πάτημα κοστίζει 2 δευτερόλεπτα'
+    ],
+    fi: [
+      'Sinulle annetaan ääntämisvihje (esim. /aɪ/) ja valitset neljästä sanasta sen, joka ääntyy samalla tavalla.',
+      'Samassa tehtävässä on mukana samannäköisiä sanoja, jotka ääntyvät eri tavalla.',
+      'Läpäiset, kun vastaat oikein tarpeeksi moneen kysymykseen (kysymysten määrä ja aikaraja vaihtelevat vaikeustason mukaan); väärä napautus maksaa 2 sekuntia.'
+    ],
+    cs: [
+      'Dostanete zvukovou nápovědu (např. /aɪ/) a ze čtyř slov vyberete to, které zní stejně.',
+      'Ve stejné otázce jsou přimíchaná slova s podobným pravopisem, ale jinou výslovností.',
+      'Úroveň splníte s dostatkem správných odpovědí (počet otázek a časový limit se mění podle obtížnosti); chybné kliknutí stojí 2 sekundy.'
     ]
   },
   'math_guess': {
@@ -2965,6 +3267,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένας μυστικός αριθμός βρίσκεται ανάμεσα στο 1 και το 100 και έχετε 7 ευκαιρίες',
       'Μετά από κάθε εικασία σας λέει αν πέσατε πιο ψηλά ή πιο χαμηλά — στενέψτε το εύρος σαν δυαδική αναζήτηση',
       'Βρείτε τον σωστό αριθμό μέσα σε 7 προσπάθειες για να περάσετε· αν εξαντληθούν οι προσπάθειες, αποτυγχάνετε'
+    ],
+    fi: [
+      'Salainen luku on välillä 1–100, ja sinulla on 7 arvausta.',
+      'Jokaisen arvauksen jälkeen kerrotaan, menikö liian suureksi vai pieneksi – kavenna aluetta puolitusmenetelmällä.',
+      'Arvaa oikein 7 yrityksen kuluessa, niin läpäiset; kun arvaukset loppuvat, epäonnistut.'
+    ],
+    cs: [
+      'Tajné číslo je mezi 1 a 100 a máte 7 pokusů.',
+      'Po každém tipu se dozvíte, zda je číslo větší, nebo menší – zužujte rozsah jako při binárním hledání.',
+      'Uhodněte číslo do 7 pokusů a úroveň splníte; po vyčerpání pokusů selžete.'
     ]
   },
   'quick_math': {
@@ -3059,6 +3371,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Νοητική αριθμητική με χρονόμετρο, τη μία ερώτηση μετά την άλλη (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)',
       'Οι σωστές απαντήσεις δίνουν πόντους, οι λάθος αφαιρούν χρόνο — όσο πιο γρήγορα πάτε, τόσο πιο ψηλά φτάνετε',
       'Φτάστε στους 100 πόντους για να περάσετε'
+    ],
+    fi: [
+      'Aikarajoitettu päässälaskukilpailu, jossa tehtäviä tulee peräkkäin (aikaraja vaihtelee vaikeustason mukaan).',
+      'Oikea vastaus tuo pisteitä, väärä vie aikaa – mitä nopeammin pelaat, sitä enemmän pisteitä kertyy.',
+      'Saavuta 100 pistettä, niin pääset läpi.'
+    ],
+    cs: [
+      'Časově limitované rychlé počítání z hlavy, otázka za otázkou (časový limit se mění podle obtížnosti).',
+      'Správná odpověď přidává body, chybná ubírá čas – čím rychleji jedete, tím výše stoupáte.',
+      'Získejte 100 bodů a úroveň splníte.'
     ]
   },
   'target_number': {
@@ -3153,6 +3475,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σας δίνονται τρεις αριθμοί και μια τιμή στόχος, με 4 εκφράσεις από κάτω',
       'Διαλέξτε την έκφραση που το αποτέλεσμά της ισούται ακριβώς με τον στόχο',
       'Κανονικό: τουλάχιστον 5 σωστές από 6 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Sinulle annetaan kolme lukua ja tavoiteluku, ja alla on 4 lauseketta.',
+      'Valitse lauseke, jonka tulos on täsmälleen tavoiteluku.',
+      'Normaali: 6 kysymyksestä vähintään 5 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Dostanete tři čísla a cílovou hodnotu a dole 4 výrazy.',
+      'Vyberte výraz, jehož výsledek je přesně cílové číslo.',
+      'Střední: ze 6 otázek alespoň 5 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'missing_operator': {
@@ -3247,6 +3579,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε μια εξίσωση λείπει ένα από τα + − × ÷· διαλέξτε εκείνο που την κάνει σωστή',
       'Απαντήστε με χρονόμετρο — όσο πιο γρήγορα απαντάτε, τόσο περισσότερες ερωτήσεις βλέπετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)',
       'Δώστε αρκετές σωστές απαντήσεις για να περάσετε (ο αριθμός ερωτήσεων και το χρονικό όριο αλλάζουν ανάλογα με τη δυσκολία)· όταν ο χρόνος μηδενιστεί, αποτυγχάνετε'
+    ],
+    fi: [
+      'Yhtälöstä puuttuu yksi merkki (+ − × ÷); valitse se, joka tekee yhtälöstä toden.',
+      'Vastaa aikarajan puitteissa – mitä nopeammin vastaat, sitä useampia tehtäviä ehdit saada (aikaraja vaihtelee vaikeustason mukaan).',
+      'Läpäiset, kun vastaat oikein tarpeeksi moneen kysymykseen (kysymysten määrä ja aikaraja vaihtelevat vaikeustason mukaan); kun aika loppuu, epäonnistut.'
+    ],
+    cs: [
+      'V rovnici chybí jeden z operatorů + − × ÷ – vyberte ten, díky kterému bude rovnice platit.',
+      'Odpovídejte v časovém limitu – čím rychleji, tím více otázek stihnete (časový limit se mění podle obtížnosti).',
+      'Úroveň splníte s dostatkem správných odpovědí (počet otázek a časový limit se mění podle obtížnosti); když čas dojde na nulu, selžete.'
     ]
   },
   'digit_span_reverse': {
@@ -3341,6 +3683,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα ψηφία εμφανίζονται αστραπιαία το ένα μετά το άλλο· μετά πατήστε τα πάλι με αντίστροφη σειρά από μνήμης (το 1 2 3 γίνεται 3 2 1)',
       'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 6 γύροι) και κάθε δύο γύρους προστίθεται ένα ψηφίο',
       'Κανονικό: τουλάχιστον 5 σωστοί γύροι για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Numerot välähtävät yksi kerrallaan; napauta ne sen jälkeen muistista käänteisessä järjestyksessä (1 2 3 → napauta 3 2 1).',
+      'Kierrosten määrä vaihtelee vaikeustason mukaan (Normaali: 6 kierrosta); kahden kierroksen välein numeroihin lisätään yksi numero.',
+      'Normaali: vähintään 5 kierrosta oikein läpäisee; kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Číslice blikají jedna po druhé; poté je z paměti naklepejte v opačném pořadí (1 2 3 znamená 3 2 1).',
+      'Počet kol se mění podle obtížnosti (Střední: 6 kol); každá dvě kola přibude jedna číslice.',
+      'Střední: alespoň 5 správných kol úroveň splní; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'probe_digit_span': {
@@ -3435,6 +3787,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα ψηφία εμφανίζονται ένα ένα· αφού εξαφανιστούν, σας ρωτά «ποιο ήταν το k-οστό ψηφίο;»',
       'Απαντήστε με το πληκτρολόγιο της οθόνης· αν είναι σωστό, προστίθεται ένα ακόμη ψηφίο και συνεχίζετε',
       'Το ανώτατο μήκος ψηφίων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 ψηφία)· μία λάθος απάντηση στη μέση τερματίζει τον γύρο'
+    ],
+    fi: [
+      'Numerot välähtävät yksi kerrallaan, ja sen jälkeen kysytään, mikä numero oli k:nnellä paikalla.',
+      'Vastaa näytön näppäimistöllä; oikea vastaus pidentää sarjaa yhdellä numerolla.',
+      'Numeroiden enimmäismäärä vaihtelee vaikeustason mukaan (Normaali: 8 numeroa); yksi väärä vastaus kesken pelin päättää yrityksen.'
+    ],
+    cs: [
+      'Číslice blikají jedna po druhé a poté se zeptá, která číslice byla na k-tém místě.',
+      'Odpovězte na klávesnici na obrazovce; správná odpověď přidá další číslici a pokračuje se.',
+      'Maximální počet číslic se mění podle obtížnosti (Střední: 8 číslic); jedna chybná odpověď během hry ukončí pokus.'
     ]
   },
   'shell_game': {
@@ -3529,6 +3891,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρώτα προσέξτε κάτω από ποιο ποτήρι βρίσκεται η μπάλα',
       'Έπειτα τα ποτήρια αρχίζουν να ανακατεύονται· όταν σταματήσουν, πατήστε πού βρίσκεται η μπάλα',
       'Περνάτε αν βρείτε σωστά συνεχόμενα τόσους γύρους όσους ορίζει το επίπεδο (4 / 5 / 7 γύροι) και κάθε γύρος που περνάτε προσθέτει 2 ακόμη ανακατέματα'
+    ],
+    fi: [
+      'Katso ensin tarkasti, minkä kupin alla pallo on.',
+      'Sitten kupit sekoitetaan; kun ne pysähtyvät, napauta pallon paikka.',
+      'Läpäiset, kun arvaat oikein tason mukaisen määrän kierroksia peräkkäin (4 / 5 / 7); jokainen läpäisty kierros lisää 2 sekoitusta.'
+    ],
+    cs: [
+      'Nejprve se dobře podívejte, pod kterou miskou je míček.',
+      'Poté se misky začnou míchat; až se zastaví, klepněte na místo, kde je míček.',
+      'Úroveň splníte, když uhodnete správně všechna kola dané obtížnosti v řadě (4 / 5 / 7); každé splněné kolo přidá 2 další míchání.'
     ]
   },
   'orbit_tap': {
@@ -3623,6 +3995,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '12 σημεία είναι τοποθετημένα σε κυκλική τροχιά και ο στόχος 🛰️ πηδά αλλού κάθε 1.1 δευτερόλεπτα',
       'Κάθε επιτυχημένο πάτημα +1 και τα άστοχα πατήματα καταγράφονται',
       'Περνάτε με 10 επιτυχίες μέσα στον χρόνο (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· όταν τελειώσει ο χρόνος, αποτυγχάνετε'
+    ],
+    fi: [
+      'Kehäradalla on 12 napautuspistettä, ja kohde 🛰️ hyppää toiseen paikkaan 1,1 sekunnin välein.',
+      'Jokainen osuma on +1, ja hudit lasketaan.',
+      'Läpäiset, kun osut 10 kertaa aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan); kun aika loppuu, epäonnistut.'
+    ],
+    cs: [
+      'Na kruhové dráze je 12 bodů a cíl 🛰️ každých 1,1 sekundy přeskočí jinam.',
+      'Každý zásah je +1 a minutí se počítají.',
+      'Úroveň splníte s 10 zásahy před vypršením času (časový limit se mění podle obtížnosti); když čas dojde, selžete.'
     ]
   },
   'game24': {
@@ -3717,6 +4099,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην αρχή σας δίνονται 4 αριθμοί· χρησιμοποιήστε τους όλους με + − × ÷ για να φτάσετε ακριβώς στο 24',
       'Πατήστε έναν αριθμό, μετά άλλον και τέλος έναν τελεστή — οι δύο αριθμοί ενώνονται σε ένα αποτέλεσμα',
       'Κάθε γρίφος έχει ελεγχθεί εξαντλητικά, οπότε η λύση υπάρχει πάντα'
+    ],
+    fi: [
+      'Alussa saat 4 lukua; käytä ne kaikki merkeillä + − × ÷ ja muodosta tulos 24.',
+      'Napauta yhtä lukua, sitten toista ja lopuksi operaattoria – kaksi lukua yhdistyvät yhdeksi tulokseksi.',
+      'Jokainen peli on tarkistettu tyhjentävästi, joten ratkaisu on taattu.'
+    ],
+    cs: [
+      'Na začátku dostanete 4 čísla – použijte je všechna s operátory + − × ÷ a dostanete 24.',
+      'Klepněte na jedno číslo, potom na druhé a nakonec na operátor – dvě čísla se spojí do jednoho výsledku.',
+      'Každá hra je důkladně ověřená, takže řešení vždy existuje.'
     ]
   },
   'gomoku': {
@@ -3811,6 +4203,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το ταμπλό είναι 11×11 / 15×15 / 20×20 ανάλογα με τη δυσκολία· παίζετε με τα μαύρα και κάνετε την πρώτη κίνηση, με στόχο πέντε πούλια σε μία γραμμή (οριζόντια, κάθετα ή διαγώνια)',
       'Ο υπολογιστής βαθμολογεί ευρετικά: αν μπορεί να κάνει πέντε, κερδίζει αμέσως· αν εσείς μπορείτε να κάνετε πέντε, σας μπλοκάρει πρώτα',
       'Όποιος σχηματίσει πρώτος πέντε σε σειρά κερδίζει'
+    ],
+    fi: [
+      'Lauta on vaikeustason mukaan 11×11 / 15×15 / 20×20; pelaat mustilla ja aloitat, ja tavoite on saada viisi kiveä peräkkäin (vaaka-, pysty- tai vinorivi).',
+      'Tietokone käyttää heuristista pisteytystä: se voittaa heti jos pystyy, ja jos sinä olisit saamassa viisi, se tukkii sinut ensin.',
+      'Se, joka saa ensimmäisenä viisi peräkkäin, voittaa.'
+    ],
+    cs: [
+      'Deska má podle obtížnosti 11×11 / 15×15 / 20×20; hrajete černými a začínáte, cílem je spojit pět kamenů v řadu (vodorovně, svisle i šikmo).',
+      'Počítač používá heuristické hodnocení: když může vytvořit pětku, hned vyhraje, a když byste pětku tvořili vy, nejdřív vás zablokuje.',
+      'Vyhrává ten, kdo první spojí pět kamenů v řadu.'
     ]
   },
   'hanoi': {
@@ -3905,6 +4307,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μετακινείτε έναν δίσκο τη φορά και ένας μεγαλύτερος δίσκος δεν επιτρέπεται να κάθεται πάνω σε μικρότερο',
       'Στόχος είναι να μεταφέρετε όλους τους δίσκους από τον αριστερότερο στύλο στον δεξιότερο στύλο',
       'Περνάτε όταν ο δεξιός στύλος έχει όλους τους δίσκους'
+    ],
+    fi: [
+      'Siirrä vain yksi levy kerrallaan, eikä suurempi levy saa koskaan olla pienemmän päällä.',
+      'Tavoite on siirtää kaikki levyt vasemmanpuoleisesta tangosta oikeanpuoleiseen.',
+      'Läpäiset, kun oikealla tangolla on kaikki levyt.'
+    ],
+    cs: [
+      'Přesouvat lze jen jeden kotouč najednou a větší kotouč nikdy nesmí ležet na menším.',
+      'Cílem je přesunout všechny kotouče z levé tyčky na pravou.',
+      'Úroveň splníte, když je na pravé tyčce všech kotoučů stejně jako celkem.'
     ]
   },
   'mahjong_solitaire': {
@@ -4002,6 +4414,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '4×4, 16 πλακίδια συνολικά (1~4 από δύο σειρές, δύο από το καθένα)· πατήστε δύο ίδια πλακίδια για να τα ταιριάξετε',
       'Δύο πλακίδια εξαφανίζονται μόνο αν ενώνονται με διαδρομή που κάνει το πολύ δύο στροφές και περνά μόνο από κενά',
       'Καθαρίστε όλα τα πλακίδια για να περάσετε· αν μετά από αρκετές ανακατατάξεις δεν υπάρχει λύση, αποτυγχάνετε'
+    ],
+    fi: [
+      '4×4-ruudukossa on yhteensä 16 laattaa (kaksi maata, kummassakin luvut 1–4, kutakin kaksi); napauta kaksi samanlaista laattaa pariksi.',
+      'Kaksi laattaa poistuu vain, jos niiden väliin löytyy reitti, jossa on enintään kaksi käännöstä ja joka kulkee vain tyhjien ruutujen kautta.',
+      'Läpäiset, kun kaikki laatat on poistettu; jos sekoitukset eivät auta ja peli juuttuu, epäonnistut.'
+    ],
+    cs: [
+      'Ve čtverci 4×4 je celkem 16 karet (dvě barvy, v každé 1–4, od každé dvě); klepněte na dvě stejné karty, aby vytvořily pár.',
+      'Obě karty zmizí jen tehdy, když je spojí cesta s nejvýše dvěma ohyby, která vede pouze přes prázdná políčka.',
+      'Úroveň splníte, když odstraníte všechny karty; pokud ani po opakovaném zamíchání nemáte tah, selžete.'
     ]
   },
   'mancala': {
@@ -4096,6 +4518,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στη σειρά σας διαλέξτε ένα δικό σας λάκκο και σπείρετε τις πέτρες του μία μία στους επόμενους λάκκους (παρακάμπτοντας την αποθήκη του αντιπάλου)',
       'Αν η τελευταία πέτρα πέσει στη δική σας αποθήκη, παίζετε ξανά',
       'Αν πέσει σε δικό σας άδειο λάκκο, μαζεύετε και τις πέτρες από τον λάκκο του αντιπάλου ακριβώς απέναντι'
+    ],
+    fi: [
+      'Vuorollasi valitset yhden omista kuopistasi ja kylvät sen kivet yksitellen seuraaviin kuoppiin (ohittaen vastustajan varaston).',
+      'Jos viimeinen kivi putoaa omaan varastoon, saat toisen vuoron.',
+      'Jos viimeinen kivi putoaa omaan tyhjään kuoppaasi, otat myös vastustajan täsmälleen vastapäätä olevan kuopan kivet.'
+    ],
+    cs: [
+      'Při svém tahu vyberte jednu ze svých jamek a její kameny rozsévejte jeden po druhém do následujících jamek (přes protihráčovu banku se přeskakuje).',
+      'Pokud poslední kámen skončí ve vaší bance, získáte další tah.',
+      'Pokud poslední kámen skončí ve vaší prázdné jamce, získáte i kameny z protihráčovy jamky přímo naproti.'
     ]
   },
   'mastermind': {
@@ -4190,6 +4622,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ο αριθμός θέσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 4 θέσεις), με 6 χρώματα που μπορούν να επαναληφθούν· σε κάθε γύρο βάζετε μια πρόταση',
       'Μετά την υποβολή παίρνετε ανατροφοδότηση: ● σωστό χρώμα και σωστή θέση, ○ σωστό χρώμα αλλά λάθος θέση',
       'Βρείτε τον σωστό συνδυασμό μέσα σε 10 προσπάθειες για να περάσετε· αν τελειώσουν οι 10 και δεν τον βρήκατε, αποτυγχάνετε'
+    ],
+    fi: [
+      'Paikkojen määrä vaihtelee vaikeustason mukaan (Normaali: 4 paikkaa), värejä on 6 ja ne voivat toistua; aseta joka kierroksella yksi arvausyhdistelmä.',
+      'Lähetyksen jälkeen saat palautteen: ● väri ja paikka oikein, ○ väri oikein mutta paikka väärin.',
+      'Arvaa oikein 10 yrityksen kuluessa, niin läpäiset; jos 10 yritystä loppuvat eikä osumaa tule, epäonnistut.'
+    ],
+    cs: [
+      'Počet pozic se mění podle obtížnosti (Střední: 4 pozice), barev je 6 a mohou se opakovat; v každém kole vyskládejte jeden tip.',
+      'Po odeslání dostanete zpětnou vazbu: ● správná barva i pozice, ○ správná barva, ale špatná pozice.',
+      'Uhodněte do 10 pokusů a úroveň splníte; pokud 10 pokusů vyčerpáte bez úspěchu, selžete.'
     ]
   },
   'kakuro_mini': {
@@ -4284,6 +4726,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Συμπληρώστε ένα πλέγμα 3×3 με 1~9, χωρίς επαναλήψεις σε κάθε γραμμή και στήλη',
       'Το άθροισμα των αριθμών κάθε γραμμής και στήλης πρέπει να ισούται με τον αριθμό-ένδειξη δίπλα της',
       'Πρέπει να ικανοποιούνται και οι έξι γραμμές (3 γραμμές, 3 στήλες) για να περάσετε· αν περάσετε τις 40 κινήσεις χωρίς λύση, αποτυγχάνετε'
+    ],
+    fi: [
+      'Täytä 3×3-ruudukon jokaiseen ruutuun luku 1–9; saman rivin ja sarakkeen numerot eivät saa toistua.',
+      'Jokaisen rivin ja sarakkeen numeroiden summan on oltava yhtä suuri kuin vieressä annettu vihjeluku.',
+      'Läpäiset, kun kaikki kuusi linjaa (3 riviä ja 3 saraketta) täyttyvät; jos ratkaisu ei valmistu 40 siirrossa, epäonnistut.'
+    ],
+    cs: [
+      'Do každého pole mřížky 3×3 doplňte číslo 1–9; čísla v žádném řádku ani sloupci se nesmí opakovat.',
+      'Součet čísel v každém řádku a sloupci musí být roven nápovědnému číslu uvedenému vedle.',
+      'Úroveň splníte, když splníte všech šest linií (3 řádky a 3 sloupce); pokud řešení nenajdete do 40 tahů, selžete.'
     ]
   },
   'life_game': {
@@ -4378,6 +4830,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε κύτταρο κοιτά τα 8 γειτονικά του κελιά: ένα ζωντανό κύτταρο με 2~3 ζωντανούς γείτονες επιβιώνει και ένα νεκρό κύτταρο με ακριβώς 3 ζωντανούς γείτονες γεννιέται',
       'Πατήστε κελιά οποιαδήποτε στιγμή για να επέμβετε με το χέρι — προσθέστε ή αφαιρέστε ένα κύτταρο',
       'Περνάτε αν επιβιώσει για 60 γενιές χωρίς να εξαφανιστεί· αν όλα πεθάνουν στη μέση, αποτυγχάνετε'
+    ],
+    fi: [
+      'Jokainen solu katsoo 8 ympäröivää ruutua: elävä solu, jolla on 2–3 elävää naapuria, jää eloon, ja kuollut solu syntyy, kun eläviä naapureita on täsmälleen 3.',
+      'Voit puuttua peliin milloin tahansa napauttamalla ruutua ja lisäämällä tai poistamalla yhden solun.',
+      'Läpäiset, kun selviät 60 sukupolvea sammumatta; jos kaikki kuolevat kesken, epäonnistut.'
+    ],
+    cs: [
+      'Každá buňka sleduje 8 sousedních polí: živá buňka s 2–3 živými sousedy přežije, mrtvá buňka se narodí, když má přesně 3 živé sousedy.',
+      'Klepnutím na políčko můžete kdykoli zasáhnout a přidat nebo odebrat jednu buňku.',
+      'Úroveň splníte, když přežijete 60 generací bez vyhynutí; pokud všechno během cesty vymře, selžete.'
     ]
   },
   'lock_pattern': {
@@ -4472,6 +4934,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Εννέα κουκκίδες σε σχέδιο 3×3· το παιχνίδι δείχνει μια διαδρομή για μια στιγμή και μετά εσείς ζωγραφίζετε την ίδια',
       'Πρέπει να τα ενώσετε με την ίδια σειρά· μία λάθος κουκκίδα τερματίζει το παιχνίδι',
       'Περνάτε αν ολοκληρώσετε σωστά 5 επίπεδα, με τη διαδρομή να μεγαλώνει από 3 κουκκίδες έως 7'
+    ],
+    fi: [
+      '3×3-ruudukossa on yhteensä yhdeksän pistettä; järjestelmä väläyttää ensin kuvion, ja sitten sinä piirrät saman kuvion.',
+      'Yhdistä pisteet samassa järjestyksessä; yksi väärä piste päättää yrityksen.',
+      'Läpäiset, kun selviät 5 kierrosta peräkkäin; kuvio kasvaa 3 pisteestä aina 7 pisteeseen.'
+    ],
+    cs: [
+      'V mřížce 3×3 je celkem devět bodů; systém nejprve blikne vzorem a poté stejný vzor nakreslíte vy.',
+      'Spojte body ve stejném pořadí; jeden špatný bod pokus ukončí.',
+      'Úroveň splníte, když správně zvládnete 5 kol v řadě; vzor roste od 3 bodů až po 7 bodů.'
     ]
   },
   'mandelbrot': {
@@ -4566,6 +5038,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε ερώτηση δίνει ένα μεγεθυμένο τμήμα του φράκταλ και το + στο κέντρο της εικόνας είναι το σημείο που πρέπει να κρίνετε',
       'Κρίνετε αν αυτό το σημείο ανήκει στο σύνολο Μάντελμπροτ (ανήκει αν η επανάληψη δεν διαφύγει)',
       'Κρίνετε από τα σχέδια στις άκρες του σχήματος — όσο πιο κοντά στο σύνορο, τόσο πιο δύσκολο'
+    ],
+    fi: [
+      'Jokaisessa tehtävässä näytetään suurennettu pala fraktaalista; kuvan keskellä oleva ＋ on arvioitava piste.',
+      'Päätä, kuuluuko piste Mandelbrotin joukkoon (se kuuluu, jos iteraatio ei karkaa).',
+      'Päättele kuvan reunan kuvioinnin perusteella – mitä lähempänä rajaa ollaan, sitä vaikeampaa se on.'
+    ],
+    cs: [
+      'V každé úloze se zobrazí zvětšený výřez fraktálu; ＋ přesně uprostřed označuje posuzovaný bod.',
+      'Rozhodněte, zda bod patří do Mandelbrotovy množiny (patří, pokud iterace neuteče).',
+      'Poznejte to podle textury na okrajích obrazce – čím blíž k hranici, tím těžší to je.'
     ]
   },
   'match3': {
@@ -4660,6 +5142,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε ένα φρούτο και μετά ένα διπλανό του πάνω, κάτω, αριστερά ή δεξιά — τα δύο ανταλλάσσουν θέσεις',
       'Η ανταλλαγή μετράει και τα φρούτα εξαφανίζονται μόνο αν σχηματιστούν 3 ή περισσότερα ίδιου χρώματος· αλλιώς επιστρέφουν στη θέση τους',
       'Μετά την εξαφάνιση, φρούτα από πάνω πέφτουν και γεμίζουν τα κενά· όσο μεγαλύτερη είναι η αλυσιδωτή εξαφάνιση, τόσο περισσότερους πόντους κερδίζετε'
+    ],
+    fi: [
+      'Napauta yhtä hedelmää ja sitten sen ylä-, ala-, vasen- tai oikeapuoleista naapuria – kaksi vaihtaa paikkaa.',
+      'Vaihto toimii ja poistaa hedelmät vain, jos niitä syntyy vähintään 3 samanväristä peräkkäin; muuten ne vaihtuvat takaisin.',
+      'Poistettujen tilalle putoaa ylhäältä uusia hedelmiä, ja mitä pidempi ketju, sitä enemmän pisteitä kertyy.'
+    ],
+    cs: [
+      'Klepněte na jedno ovoce a potom na sousední nahoře, dole, vlevo nebo vpravo – obě si vymění místo.',
+      'Výměna platí a ovoce zmizí, jen když se vytvoří alespoň 3 stejné barvy v řadě; jinak se vrátí zpět.',
+      'Po odstranění ovoce shora dopadne nové a čím delší řetěz, tím vyšší skóre.'
     ]
   },
   'minesweeper': {
@@ -4754,6 +5246,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε ένα ναρκοπέδιο 9×9 κρύβονται 10 νάρκες· πατήστε ένα κελί για να το ανοίξετε',
       'Το πρώτο πάτημα είναι πάντα ασφαλές και ανοίγει αυτόματα μια κενή περιοχή γύρω του',
       'Ο αριθμός δείχνει πόσες νάρκες υπάρχουν στα 8 γειτονικά κελιά· με βάση αυτό συμπεραίνετε πού βρίσκονται οι υπόλοιπες'
+    ],
+    fi: [
+      '9×9-miinoitetulla alueella on 10 miinaa; napauta ruutua avataksesi sen.',
+      'Ensimmäinen napautus on aina turvallinen, ja sen ympärille avautuu automaattisesti tyhjä alue.',
+      'Numero kertoo, kuinka monta miinaa sen 8 naapuriruudussa on; päättele sen avulla, missä loput miinat ovat.'
+    ],
+    cs: [
+      'Na minovém poli 9×9 je ukryto 10 min – klepnutím políčko odkryjete.',
+      'První kliknutí je vždy bezpečné a automaticky se kolem něj odkryje prázdná oblast.',
+      'Číslo udává, kolik min je v jeho 8 sousedních polích; podle toho odvoďte, kde jsou zbývající miny.'
     ]
   },
   'peg_solitaire': {
@@ -4848,6 +5350,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε ένα πούλι για να το επιλέξετε και μετά πατήστε ένα κενό δύο θέσεις μακριά στην ίδια ευθεία',
       'Αφού πηδήξει, το πούλι που υπερπήδησε αφαιρείται',
       'Το παιχνίδι τελειώνει όταν δεν υπάρχει πια κανένα άλμα· αν μείνει μόνο 1 πούλι, περνάτε'
+    ],
+    fi: [
+      'Napauta nappulaa valitaksesi sen ja sitten samalla suoralla olevaa tyhjää reikää kahden askeleen päässä.',
+      'Hypättyään nappula ylittää viereisen nappulan, ja ylihypätty nappula poistetaan.',
+      'Peli päättyy, kun yhtään hyppyä ei ole enää mahdollista; läpäiset, jos jäljelle jää täsmälleen 1 nappula.'
+    ],
+    cs: [
+      'Klepněte na kámen, čímž ho vyberete, a potom na prázdnou dírku o dvě pole dál ve stejné přímce.',
+      'Kámen přeskočí sousední kámen a přeskočený kámen se odstraní.',
+      'Hra skončí, když už není možné žádný skok; úroveň splníte, když zůstane přesně 1 kámen.'
     ]
   },
   'go9': {
@@ -4942,6 +5454,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τοποθετείτε πέτρες στις διασταυρώσεις 9×9 (όχι μέσα στα τετράγωνα)· παίζετε μαύρα και κάνετε την πρώτη κίνηση, ενώ η ΤΝ παίζει λευκά',
       'Ελευθερίες είναι τα κενά σημεία που γειτονεύουν πάνω, κάτω, αριστερά και δεξιά· μια ομάδα χωρίς ελευθερίες αιχμαλωτίζεται',
       'Η καταμέτρηση γίνεται με τους κινεζικούς κανόνες — όποιος ελέγχει περισσότερη περιοχή κερδίζει'
+    ],
+    fi: [
+      'Pelaa 9×9-ruudukon risteyskohdissa (ei ruuduissa); pelaat mustilla ja aloitat, tekoäly pelaa valkeilla.',
+      'Vapaudet ovat kiven viereisiä tyhjiä pisteitä ylhäällä, alhaalla, vasemmalla ja oikealla; ryhmä, jolla ei ole vapauksia, poistetaan.',
+      'Pisteytys noudattaa kiinalaisia sääntöjä – enemmän aluetta hallitseva voittaa.'
+    ],
+    cs: [
+      'Hrajte na průsečících desky 9×9 (ne do čtverců); hrajete černými a začínáte, AI hraje bílými.',
+      'Svobody jsou prázdné body sousedící s kamenem nahoře, dole, vlevo a vpravo; skupina bez svobod se zajme.',
+      'Skórování se řídí čínskými pravidly – vyhrává ten, kdo ovládá více území.'
     ]
   },
   'tetris': {
@@ -5036,6 +5558,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '→ κίνηση αριστερά και δεξιά, ↻ περιστροφή, ⤓ γρήγορη πτώση· το σχήμα σταθεροποιείται μόλις φτάσει κάτω',
       'Μια πλήρης σειρά εξαφανίζεται· καθαρίστε 10 σειρές για να περάσετε',
       'Όσο υψηλότερο το επίπεδο, τόσο πιο γρήγορα πέφτουν τα σχήματα· αν ο σωρός φτάσει στην κορυφή, αποτυγχάνετε'
+    ],
+    fi: [
+      '← → liikuttaa sivusuunnassa, ↻ kiertää, ⤓ pudottaa nopeasti; palikka kiinnittyy osuttuaan pohjalle.',
+      'Täysi rivi poistuu; läpäiset, kun olet poistanut 10 riviä.',
+      'Korkeammalla tasolla palikat putoavat nopeammin; jos pino yltää huippuun, epäonnistut.'
+    ],
+    cs: [
+      '← → pohyb do stran, ↻ otáčení, ⤓ rychlé spuštění; kostka se po dopadu na dno zafixuje.',
+      'Zcela zaplněná řada zmizí – úroveň splníte, když odstraníte 10 řad.',
+      'Čím vyšší úroveň, tím rychleji kostky padají; pokud hromada dosáhne vrcholu, selžete.'
     ]
   },
   'snake': {
@@ -5130,6 +5662,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το φίδι προχωρά αυτόματα ένα κελί κάθε 200 ms· σύρετε στο ταμπλό ή πατήστε τα πλήκτρα κατεύθυνσης για να στρίψει',
       'Τρώγοντας φαγητό το σώμα του μακραίνει κατά ένα τμήμα',
       'Φάτε τον αριθμό στόχο φαγητών για να περάσετε· αν χτυπήσετε τοίχο ή δαγκώσετε το σώμα σας, το παιχνίδι τελειώνει'
+    ],
+    fi: [
+      'Käärme liikkuu automaattisesti yhden ruudun 200 ms:n välein; käännä sitä pyyhkäisemällä lautaa tai napauttamalla suuntapainiketta.',
+      'Ruoan syöminen pidentää kehoa yhdellä ruudulla.',
+      'Läpäiset, kun olet syönyt tavoitemäärän ruokaa; seinään törmääminen tai omaan kehoon pureminen päättää pelin.'
+    ],
+    cs: [
+      'Had se automaticky posune o jedno pole každých 200 ms – otáčejte ho přejetím po desce nebo klepnutím na šipku.',
+      'Snědením potravy se tělo prodlouží o jedno pole.',
+      'Úroveň splníte, když sníte cílový počet potravin; náraz do zdi nebo kousnutí do sebe hru ukončí.'
     ]
   },
   'pong': {
@@ -5224,6 +5766,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σύρετε το δάχτυλό σας πάνω και κάτω στο γήπεδο για να κινήσετε την αριστερή ρακέτα σας',
       'Η δεξιά ρακέτα ελέγχεται από τον υπολογιστή και ακολουθεί την μπάλα',
       'Φτάστε πρώτοι στους 5 πόντους για να περάσετε· αν ο υπολογιστής φτάσει πρώτος στους 5, αποτυγχάνετε'
+    ],
+    fi: [
+      'Vedä kentällä sormea ylös ja alas liikuttaaksesi vasenta mailaa.',
+      'Oikeaa mailaa ohjaa tietokone, ja se seuraa palloa.',
+      'Läpäiset, kun saavutat ensin 5 pistettä; jos tietokone saa ensin 5 pistettä, epäonnistut.'
+    ],
+    cs: [
+      'Táhejte prstem po hřišti nahoru a dolů a pohybujte levou pálkou.',
+      'Pravou pálku ovládá počítač a sleduje míček.',
+      'Úroveň splníte, když první získáte 5 bodů; pokud počítač dosáhne 5 bodů první, selžete.'
     ]
   },
   'tic_tac_toe': {
@@ -5318,6 +5870,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Παίζετε με ✕ και κάνετε την πρώτη κίνηση, ο υπολογιστής παίζει με ○· πατήστε ένα κενό τετράγωνο',
       'Ο υπολογιστής απαντά με τον αλγόριθμο ελαχιστοποίησης-μεγιστοποίησης (minimax) — δεν κάνει ποτέ λάθος',
       'Σχηματίστε πρώτοι τρία σε σειρά για να περάσετε· αν σχηματίσει τρία ο υπολογιστής ή αν έρθει ισοπαλία, ο γύρος δεν μετράει ως νίκη'
+    ],
+    fi: [
+      'Pelaat ✕ ja aloitat, tietokone pelaa ○; napauta tyhjää ruutua asettaaksesi merkkisi.',
+      'Tietokone vastaa minimax-algoritmilla – se ei tee virheitä.',
+      'Läpäiset, kun saat ensin kolme peräkkäin; tietokoneen voitto tai tasapeli lasketaan molemmat sen kierroksen häviöksi.'
+    ],
+    cs: [
+      'Hrajete ✕ a začínáte, počítač hraje ○ – klepněte na prázdné pole.',
+      'Počítač odpovídá algoritmem minimax – neudělá chybu.',
+      'Úroveň splníte, když první spojíte tři v řadu; výhra počítače i remíza se počítají jako nevyhrané kolo.'
     ]
   },
   'slide15': {
@@ -5412,6 +5974,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε ένα πλέγμα 4×4 βρίσκονται οι αριθμοί 1~15, με την κάτω δεξιά γωνία κενή',
       'Πατήστε ένα πλακίδιο δίπλα στο κενό για να το γλιστρήσετε μέσα σε αυτό',
       'Βάλτε τους αριθμούς 1~15 πάλι στη σειρά με το κενό ακόμη στην κάτω δεξιά γωνία για να περάσετε'
+    ],
+    fi: [
+      '4×4-ruudukossa on luvut 1–15, ja oikea alakulma on tyhjä.',
+      'Napauta tyhjän ruudun vieressä olevaa palikkaa liu\'uttaaksesi sen tyhjään tilaan.',
+      'Läpäiset, kun luvut 1–15 ovat jälleen järjestyksessä ja oikea alakulma on yhä tyhjä.'
+    ],
+    cs: [
+      'V mřížce 4×4 jsou čísla 1–15 a pravý dolní roh je prázdný.',
+      'Klepněte na dlaždici vedle mezery a posunete ji do prázdného místa.',
+      'Úroveň splníte, když čísla 1–15 vrátíte do pořadí a pravý dolní roh zůstane prázdný.'
     ]
   },
   'sokoban': {
@@ -5506,6 +6078,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα κουτιά μόνο σπρώχνονται, δεν τραβιούνται· πλησιάστε ένα κουτί και κινηθείτε προς το μέρος του για να το σπρώξετε ένα βήμα',
       'Στόχος είναι να σπρώξετε όλα τα κουτιά πάνω στα σημαδεμένα σημεία',
       'Όταν όλα τα κουτιά βρεθούν στη θέση τους, το επίπεδο ολοκληρώνεται και μπορείτε να προχωρήσετε στο επόμενο'
+    ],
+    fi: [
+      'Laatikoita voi vain työntää, ei vetää; kävele laatikon viereen ja astu sitä kohti työntääksesi sitä yhden ruudun.',
+      'Tavoite on työntää kaikki laatikot merkityille paikoille.',
+      'Kun kaikki laatikot ovat paikoillaan, kenttä on läpäisty ja voit jatkaa seuraavaan.'
+    ],
+    cs: [
+      'Bedny lze jen tlačit, ne táhnout – dojděte vedle bedny a stupte směrem k ní, čímž ji posunete o jedno pole.',
+      'Cílem je dostat všechny bedny na označená místa.',
+      'Když jsou všechny bedny na svých místech, úroveň je splněná a můžete pokračovat další.'
     ]
   },
   'ludo': {
@@ -5616,6 +6198,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αν προσγειωθείτε σε θέση αντιπάλου αεροπλάνου (εκτός από ασφαλές κελί), τον στέλνετε πίσω στο υπόστεγο',
       'Αφού διανύσετε 51 βήματα μπαίνετε στη λωρίδα επιστροφής· το τελευταίο βήμα πρέπει να είναι ακριβές',
       'Ολοκληρώνετε όταν φτάσουν και τα 4 αεροπλάνα στο σπίτι· όποιος ολοκληρώσει πρώτος κερδίζει'
+    ],
+    fi: [
+      'Nopasta on tultava 6, jotta lentokone lähtee ilmaan; kuutonen antaa myös uuden heiton.',
+      'Vastustajan lentokoneen ruutuun laskeutuminen (turvaruutuja lukuun ottamatta) lähettää vastustajan takaisin tukikohtaan.',
+      'Kun olet edennyt 51 ruutua, saavut kotireitille; maaliin on päästävä täsmälleen oikealla silmäluvulla.',
+      'Kun kaikki 4 lentokonetta ovat kotona, olet valmis; se, joka valmistuu ensin, voittaa.'
+    ],
+    cs: [
+      'Aby letadlo vzlétlo, musíte hodit 6; šestka vám dává další hod.',
+      'Přistání na políčku soupeřova letadla (kromě bezpečných políček) pošle soupeře zpět do hangáru.',
+      'Po 51 krocích vstoupíte do domácí dráhy; do cíle musíte vstoupit přesně přesným počtem bodů.',
+      'Až všechny 4 letadla doletí domů, máte hotovo; kdo skončí první, vyhrává.'
     ]
   },
   'xiangqi': {
@@ -5730,6 +6324,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το άλογο κινείται σε σχήμα L, ο ελέφαντας κινείται δύο θέσεις διαγώνια, το κανόνι αιχμαλωτίζει πηδώντας πάνω από ένα πούλι· οι στρατιώτες μπορούν να κινηθούν πλάγια αφού περάσουν το ποτάμι',
       'Οι δύο στρατηγοί δεν επιτρέπεται να βρεθούν αντιμέτωποι στην ίδια στήλη χωρίς πούλι ανάμεσά τους (ικανός στρατηγός)',
       'Όταν ο στρατηγός σας απειλείται με σαχ, πρέπει να απαντήσετε· σαχ ματ ή αδυναμία νόμιμης κίνησης σημαίνει ήττα'
+    ],
+    fi: [
+      'Pelaat punaisilla ja aloitat; napauta omaa nappulaa ja sitten sinistä pistettä siirtääksesi sen.',
+      'Hevonen liikkuu 2×1-askeleen (kuten shakissa), norsu kaksi ruutua vinottain, tykki syö hyppäämällä yhden nappulan yli ja sotilas voi joen ylitettyään liikkua myös sivuttain.',
+      'Kenraali ei saa olla vastustajan kenraalin kanssa samassa sarakkeessa ilman välissä olevaa nappulaa (lentävä kenraali).',
+      'Šakkiin on vastattava; shakkimatti tai liikkumiskyvyttömyys tarkoittaa häviötä.'
+    ],
+    cs: [
+      'Hrajete červenými a začínáte: klepněte na svou figurku a poté na modrou tečku, kam ji chcete umístit.',
+      'Kůň se pohybuje tahem 2×1 (jako v šachu), slon o dvě pole diagonálně, dělo zajímá přes jednu figurku jako přes zástěnu; pěšec po přechodu řeky může i do strany.',
+      'Generálové nesmí stát proti sobě ve stejném sloupci bez figurky mezi nimi (létající generál).',
+      'Na šach se musí odpovědět; mat nebo pat znamená prohru.'
     ]
   },
   'shogi': {
@@ -5839,6 +6445,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ο στρατιώτης, το δόρυ, το άλογο, ο ασημένιος, ο επίσκοπος και ο πύργος προάγονται όταν μπαίνουν στη ζώνη προαγωγής (εδώ αυτόματα)',
       'Τα αιχμαλωτισμένα πούλια περνούν στο χέρι σας και μπορούν να τοποθετηθούν σε οποιοδήποτε κενό τετράγωνο',
       'Περιορισμοί τοποθέτησης: όχι δύο στρατιώτες στην ίδια στήλη, ο στρατιώτης και το δόρυ δεν επιτρέπονται στην τελευταία γραμμή, το άλογο όχι στις δύο τελευταίες· όταν σας απειλούν με σαχ πρέπει να απαντήσετε'
+    ],
+    fi: [
+      'Pelaat punaisilla ja aloitat; 9×9-lauta, kummallakin puolella 20 nappulaa.',
+      'Sotilas, keihäs, ratsu, hopea, lähetti ja torni ylentyvät, kun ne saapuvat ylennysalueelle (täällä ylennys tapahtuu automaattisesti).',
+      'Lyödyt nappulat päätyvät käteesi, ja voit pudottaa ne mille tahansa tyhjälle ruudulle.',
+      'Pudotusrajoitukset: samaan sarakkeeseen ei kahta sotilasta, sotilasta ja keihästä ei viimeiselle riville, ratsua ei kahdelle viimeiselle riville; shakkiin on vastattava.'
+    ],
+    cs: [
+      'Hrajete červenými a začínáte; deska 9×9, každá strana má 20 figurek.',
+      'Pěšec, kopí, jezdec, stříbro, střelec a věž se v oblasti proměny promění (zde automaticky).',
+      'Zajaté figurky jdou do ruky a můžete je položit na libovolné prázdné pole.',
+      'Omezení pokládání: žádní dva pěšci ve sloupci, pěšec ani kopí na poslední řadu, jezdec na dvě poslední řady; na šach se musí odpovědět.'
     ]
   },
   'chinese_checkers': {
@@ -5949,6 +6567,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κινηθείτε σε διπλανή κενή θέση ή πηδήξτε πάνω από οποιοδήποτε διπλανό πούλι και προσγειωθείτε στην κενή θέση πίσω του',
       'Μπορείτε να κάνετε συνεχόμενα άλματα και να σταματήσετε στη μέση· τα πούλια που πηδάτε δεν αφαιρούνται',
       'Όποιος βάλει πρώτος και τα 10 πούλια του στην αντικριστή γωνία-αστέρι κερδίζει'
+    ],
+    fi: [
+      'Pelaat punaisella; pelaajia voi olla 2/3/4/6, ja muut paikat täyttää tekoäly.',
+      'Siirry viereiseen tyhjään reikään tai hyppää viereisen nappulan yli sen takana olevaan tyhjään reikään.',
+      'Voit ketjuttaa hyppyjä vapaasti ja pysähtyä myös kesken; ylihypättyjä nappuloita ei poisteta.',
+      'Se, joka saa ensin kaikki 10 nappulaa vastapäiseen tähtikärkeen, voittaa.'
+    ],
+    cs: [
+      'Hrajete červenými; hráčů může být 2/3/4/6, zbývající místa doplní AI.',
+      'Přesuňte se do sousední prázdné dírky nebo přeskočte sousední kámen na prázdnou dírku za ním.',
+      'Můžete řetězit skoky, jak chcete, i se zastavit uprostřed; přeskočené kameny se neodstraňují.',
+      'Vyhrává ten, kdo první dostane všech 10 kamenů do protějšího hvězdicového cípu.'
     ]
   },
   'junqi': {
@@ -6026,6 +6656,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Οι νάρκες δεν κινούνται και μόνο οι μηχανικοί μπορούν να τις εξουδετερώσουν· τα άλλα κομμάτια που αγγίζουν νάρκη αλληλοεξοντώνονται',
       'Οι σιδηροδρομικές γραμμές επιτρέπουν ολίσθηση σε ευθεία (οι μηχανικοί μπορούν να στρίψουν)· τα κομμάτια μέσα σε καταυλισμό δεν δέχονται επίθεση· αιχμαλωτίστε τη σημαία για να κερδίσετε',
       'Σκάκι αναστροφής: σε κάθε γύρο γυρίστε ένα κλειστό κομμάτι ή κινήστε ένα βήμα ένα δικό σας αποκαλυμμένο κομμάτι· το κομμάτι που γυρίζει ανήκει στην πλευρά του χρώματός του και η κατάληψη της σημαίας δίνει νίκη'
+    ],
+    fi: [
+      'Kolme pelitilaa: pimeä (oletus, vastustajan nappulat tuntemattomia, paljastuvat liikkeellä tai hyökkäyksellä), avoin (kaikki paljastettu) ja käännettävä (50 nappulaa sekoitetaan kuvapuoli alaspäin).',
+      'Suurempi arvo voittaa pienemmän, samanarvoiset tuhoutuvat molemmat; pommi tuhoaa itsensä ja minkä tahansa nappulan.',
+      'Miina ei voi liikkua, ja vain pioneeri voi purkaa sen; muut nappulat tuhoutuvat osuessaan miinaan.',
+      'Rautateillä voi liukua suoraan (pioneeri voi kääntyä); leirissä olevia nappuloita ei voi hyökätä; lippu syömällä voitat.',
+      'Käännettävä peli: joka vuorolla käännä yksi kuvapuoli alaspäin oleva nappula tai liiku yhdellä omalla paljastetulla nappulallasi; käännetty nappula kuuluu värinsä puolelle, ja lipun valtaaminen voittaa.'
+    ],
+    cs: [
+      'Tři režimy: tmavý (výchozí, soupeřovy figurky neznámé, odhalí se pohybem nebo útokem), otevřený (všechny odkryté) a otáčecí (50 figurek zamíchaných lícem dolů).',
+      'Vyšší hodnost poráží nižší, stejné hodnosti zaniknou obě; bomba zničí sebe i jakoukoli figurku.',
+      'Miny se nemohou pohybovat a jen ženista je dokáže zneškodnit; ostatní figurky na mině zaniknou.',
+      'Po železnici lze klouzat rovně (ženista může zatočit); na figurky v táboře nelze útočit; zajetím vlajky vyhráváte.',
+      'Otáčecí hra: každý tah otočte jednu skrytou figurku nebo pohněte jednou svou odkrytou figurkou; otočená figurka patří straně své barvy a zmocněním se vlajky vyhrajete.'
     ]
   },
   'ultimate_tic_tac_toe': {
@@ -6119,6 +6763,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '9 μικρά ταμπλό σχηματίζουν 3×3· το κελί όπου παίζετε καθορίζει σε ποιο μικρό ταμπλό πρέπει να παίξει ο αντίπαλος στην επόμενη κίνηση',
       'Αν το ταμπλό-στόχος έχει ήδη κριθεί ή γεμίσει, ο αντίπαλος μπορεί να παίξει σε οποιοδήποτε ανοιχτό μικρό ταμπλό',
       'Κερδίζετε ένα μικρό ταμπλό με τρία σε σειρά· κερδίζετε το παιχνίδι όταν πάρετε τρία μικρά ταμπλό σε μία γραμμή'
+    ],
+    fi: [
+      'Yhdeksän pientä lautaa muodostaa 3×3-ruudukon; ruutu, johon pelaat, määrää, mihin pieneen lautaan vastustajan on seuraavaksi pelattava.',
+      'Jos kohdelauta on jo ratkennut tai täynnä, vastustaja saa pelata mihin tahansa keskeneräiseen pieneen lautaan.',
+      'Kolme peräkkäin pienellä laudalla voittaa sen laudan; se, joka voittaa kolme pientä lautaa riviin isolla laudalla, voittaa ottelun.'
+    ],
+    cs: [
+      'Devět malých desek tvoří mřížku 3×3; políčko, kam zahrajete, určuje, na kterou malou desku musí soupeř zahrát příště.',
+      'Je-li cílová deska již rozhodnutá nebo plná, soupeř může hrát na libovolnou nedohranou malou desku.',
+      'Tři v řadě na malé desce ji vyhrají; kdo vyhraje tři malé desky v řadě na velké desce, vyhrává zápas.'
     ]
   },
   'dominoes': {
@@ -6181,6 +6835,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα σετ ντόμινο διπλό-έξι έχει 28 πλακίδια· κάθε παίκτης παίρνει 7 και τα υπόλοιπα 14 μένουν στην τράπουλα· η θερμή πλευρά παίζει πρώτη',
       'Το πλακίδιο που παίζετε πρέπει να ταιριάζει με ένα άκρο του τραπεζιού και το άκρο αυτό αλλάζει στο άλλο μισό του· αν δεν έχετε ταίρι τραβάτε ένα· αν πάλι δεν ταιριάζει, χάνετε τη σειρά σας',
       'Όποιος αδειάσει πρώτος το χέρι του κερδίζει· αν και οι δύο κολλήσουν, το παιχνίδι κλείνει και κερδίζει όποιος έχει λιγότερους πόντους· οι πόντοι του νικητή = το άθροισμα των πόντων των καρτών που έμειναν στον αντίπαλο'
+    ],
+    fi: [
+      'Tuplakuutonen: 28 laattaa; kumpikin nostaa 7 ja 14 jää nostopakaksi; lämmin väri aloittaa.',
+      'Pelattavan laatan toisen pään on vastattava pöydän jotakin avointa päätä, ja liitetty pää muuttuu laatan toiseksi puoliskoksi; jos ei ole sopivaa, nosta yksi laatta, ja jos sekään ei sovi, jätä vuoro väliin.',
+      'Se, joka pääsee ensin eroon käsistään, voittaa; jos kumpikaan ei voi jatkaa, peli sulkeutuu ja vähemmän pisteitä kädessään oleva voittaa; voittajan pistemäärä = vastustajan jäljellä olevien laattojen pisteiden summa.'
+    ],
+    cs: [
+      'Dvojitá šestka má 28 kostek; každý si vezme 7 a 14 zůstane v balíčku; teplá barva začíná.',
+      'Kostka musí odpovídat jednomu z otevřených konců na stole a po přiložení se tento konec změní na druhou polovinu kostky; když nemáte čím přiložit, vezměte si jednu kostku, a pokud stále nemůžete, tah vynecháte.',
+      'Vyhrává ten, kdo se první zbaví karet; pokud nemůže pokračovat ani jeden, hra se uzavře a vyhrává ten s menším počtem bodů; skóre vítěze = součet bodů zbývajících kostek soupeře.'
     ]
   },
   'video_poker': {
@@ -6235,6 +6899,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τράπουλα 52 καρτών ανακατεύεται και μοιράζονται 5· πατήστε κάρτες για να τις κρατήσετε και οι υπόλοιπες αλλάζουν μία φορά· κάθε γύρος στοίχημα 10, με 100 μάρκες στην αρχή',
       'Η πληρωμή γίνεται με βάση τον τελικό συνδυασμό: ρογιάλ φλας 250, στρέιτ φλας 50, καρέ 25, φουλ χάουζ 9, φλος 6, κέντα 4, τρία ίδια 3, δύο ζεύγη 2, ζευγάρι J ή καλύτερο 1',
       'Ζευγάρι 10 ή χαμηλότερο δεν πληρώνει· τα κέρδη επιστρέφουν στις μάρκες με τον πολλαπλασιαστή του στοιχήματος και μπορείτε να εξαργυρώσετε όποτε θέλετε'
+    ],
+    fi: [
+      '52 kortin pakka sekoitetaan ja jaetaan 5 korttia; napauta kortteja, jotka pidät, ja loput vaihdetaan vain kerran; panos on 10 per peli, ja pelimerkkejä on aluksi 100.',
+      'Maksut lopullisen käden mukaan: kuningasväri 250, värisuora 50, nelikko 25, täyskäsi 9, väri 6, suora 4, kolmoset 3, kaksi paria 2, pari J tai korkeampi 1.',
+      'Pari kymppiä tai sitä pienempää ei maksa mitään; voitot lisätään pelimerkkeihin panoksen kertoimella, ja voit lopettaa milloin tahansa.'
+    ],
+    cs: [
+      'Zamíchaný balíček 52 karet rozdá 5 karet; klepnutím karty označíte k těm, které si necháte, ostatní se vymění jen jednou; sázka je 10 na hru a na začátku máte 100 žetonů.',
+      'Výplaty podle finální kombinace: královská postupka 250, postupka v barvě 50, čtyřka 25, full house 9, barva 6, postupka 4, trojice 3, dva páry 2, pár J a výše 1.',
+      'Pár desítek či nižších karet nic nevyplácí; výhry se přičtou k žetonům v násobku sázky a kdykoli můžete skončit.'
     ]
   },
   'blackjack': {
@@ -6290,6 +6964,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τράπουλα 52 καρτών ανακατεύεται· εσείς και ο μοιραστής παίρνετε δύο κάρτες ο καθένας, με μία κάρτα του μοιραστή κρυφή· κάθε γύρος στοίχημα 10, με 100 μάρκες στην αρχή',
       'Ζητάτε κάρτες ώσπου να σταματήσετε ή να ξεπεράσετε τους 21 πόντους (αν καείτε χάνετε αμέσως)· αφού σταματήσετε, ο μοιραστής τραβά κάρτες μέχρι τους 17 πόντους (σταματά στο μαλακό 17)',
       'Όποιος έχει μεγαλύτερο σύνολο κερδίζει, ίσο σύνολο είναι ισοπαλία· 21 πόντοι από δύο αρχικές κάρτες (Blackjack) πληρώνουν 1.5 φορά· μπορείτε να σταματήσετε και να εξαργυρώσετε όποτε θέλετε'
+    ],
+    fi: [
+      '52 kortin pakka sekoitetaan; sinä ja jakaja saatte kumpikin kaksi korttia, joista jakajan yksi on kuvapuoli alaspäin; panos on 10 per peli, ja pelimerkkejä on aluksi 100.',
+      'Ota kortteja, kunnes pysähdyt tai ylität 21 pistettä (ylitys häviää heti); kun pysähdyt, jakaja nostaa 17 pisteeseen (pehmeä 17 riittää).',
+      'Suurempi pistemäärä voittaa, tasatilanne on tasapeli; kahden kortin 21 pistettä (Blackjack) maksaa 1,5-kertaisena; voit lopettaa ja tilittää milloin tahansa.'
+    ],
+    cs: [
+      'Zamíchaný balíček 52 karet; vy i krupiér dostanete po dvou kartách, jedna krupiérova je lícem dolů; sázka je 10 na hru a na začátku máte 100 žetonů.',
+      'Berete karty, dokud nepřestanete nebo nepřekročíte 21 bodů (překročení okamžitě prohrává); po vašem zastavení krupiér dobírá do 17 bodů (měkká 17 stačí).',
+      'Vyhrává vyšší součet, stejný je remíza; dvě karty dávající 21 bodů (Blackjack) se vyplácejí 1,5násobkem; kdykoli můžete skončit a nechat si vyplatit.'
     ]
   },
   'y_game': {
@@ -6357,6 +7041,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τριγωνικό ταμπλό με 9 σημεία σε κάθε πλευρά (45 συνολικά)· οι παίκτες τοποθετούν εναλλάξ σε κενά σημεία',
       'Ενώστε τα δικά σας πούλια σε μία ομάδα που αγγίζει ταυτόχρονα τις τρεις πλευρές — αριστερά, δεξιά και κάτω — για να κερδίσετε',
       'Θεωρητικά το Y δεν έχει ισοπαλίες· αν γεμίσει το ταμπλό χωρίς ομάδα που αγγίζει και τις τρεις πλευρές, είναι ισοπαλία'
+    ],
+    fi: [
+      'Kolmionmuotoinen lauta, jossa on 9 pistettä kullakin sivulla (yhteensä 45 pistettä); pelaajat asettavat vuorotellen nappulan tyhjään pisteeseen.',
+      'Yhdistä samanväriset nappulasi yhdeksi kokonaisuudeksi, joka koskettaa samanaikaisesti vasenta, oikeaa ja alareunaa – silloin voitat.',
+      'Y:ssä ei teoriassa ole tasapelejä; jos lauta täyttyy eikä kolmen reunan yhteyttä synny, tuomitaan tasapeliksi.'
+    ],
+    cs: [
+      'Trojúhelníková deska s 9 body na každé straně (celkem 45 bodů); hráči střídavě pokládají kámen na prázdný bod.',
+      'Spojte své kameny stejné barvy v jeden celek, který se současně dotýká levé, pravé i spodní strany – pak vyhráváte.',
+      'Y teoreticky nemá remízy; pokud se deska zaplní a žádné spojení tří stran nevznikne, je to remíza.'
     ]
   },
   'alquerque': {
@@ -6419,6 +7113,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ταμπλό 5×5 με 25 σημεία, καθένα ενωμένο με τα γειτονικά του σε οκτώ κατευθύνσεις (και διαγώνια)· από 10 πούλια η κάθε πλευρά',
       'Κινήστε ένα πούλι κατά μήκος γραμμής σε διπλανό κενό σημείο· πηδήξτε πάνω από διπλανό εχθρικό πούλι στο κενό σημείο πίσω του για να το φάτε',
       'Όταν υπάρχει δυνατότητα αιχμαλωσίας είστε υποχρεωμένοι να την κάνετε· κερδίζετε αν φάτε όλα τα πούλια του αντιπάλου ή τον μπλοκάρετε· 40 κινήσεις χωρίς αιχμαλωσία είναι ισοπαλία'
+    ],
+    fi: [
+      '5×5-ruudukossa on 25 pistettä, ja jokainen piste on yhteydessä kahdeksaan suuntaan ympärillään oleviin pisteisiin (myös vinottain); kummallakin on 10 nappulaa.',
+      'Siirrä nappulaa viivaa pitkin viereiseen tyhjään pisteeseen; hyppää viereisen vihollisen yli sen taakse tyhjään pisteeseen ja syö se.',
+      'Syöminen on pakollista; voitat, kun syöt tai saat saarroksiin kaikki vastustajan nappulat; 40 siirtoa ilman syöntiä on tasapeli.'
+    ],
+    cs: [
+      'Deska 5×5 má 25 bodů a každý bod je propojen se sousedy v osmi směrech (i diagonálně); každá strana má 10 kamenů.',
+      'Pohybujte kamenem po spojnici na sousední prázdný bod; přeskočte sousední soupeřův kámen na prázdný bod za ním a zajmete ho.',
+      'Zajímání je povinné; vyhrajete, když soupeři vezmete nebo zablokujete všechny kameny; 40 tahů bez zajetí je remíza.'
     ]
   },
   'oware': {
@@ -6474,6 +7178,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '2 σειρές με 6 λάκκους η καθεμία, 4 σπόροι σε κάθε λάκκο· σπείρετε αντίστροφα από τους δείκτες του ρολογιού: παίρνετε όλους τους σπόρους ενός λάκκου και βάζετε έναν σε κάθε επόμενο λάκκο',
       'Αν ο τελευταίος σπόρος πέσει σε λάκκο του αντιπάλου που έχει ακριβώς 2–3 σπόρους, τους παίρνετε· αν και ο προηγούμενος λάκκος πληροί την προϋπόθεση, συνεχίζετε να παίρνετε',
       'Το παιχνίδι τελειώνει όταν ένας παίκτης δεν έχει σπόρους να σπείρει· νικά όποιος μάζεψε περισσότερους σπόρους· κίνηση «γκραν σλαμ» που θα έπαιρνε όλους τους σπόρους του αντιπάλου δεν επιτρέπεται'
+    ],
+    fi: [
+      '2×6 kuoppaa, jokaisessa 4 siementä; kylvö vastapäivään: ota yhden kuopan kaikki siemenet ja laita jokaiseen kuoppaan yksi.',
+      'Jos viimeinen siemen osuu vastustajan kuoppaan, jossa on sen jälkeen täsmälleen 2–3 siementä, ne kerätään; jos myös edellinen kuoppa täyttää ehdon, kerääminen jatkuu.',
+      'Peli päättyy, kun jommalla kummalla ei ole siemeniä kylvettäväksi; enemmän kerännyt voittaa; siirto, joka veisi vastustajalta kaikki siemenet, ei ole sallittu.'
+    ],
+    cs: [
+      '2×6 jamek, v každé 4 semena; setí proti směru hodinových ručiček: vezměte všechna semena z jedné jamky a do každé další jamky položte jedno.',
+      'Pokud poslední semeno dopadne do soupeřovy jamky, která má právě 2–3 semena, vezmete je; pokud i předchozí jamka splňuje podmínku, zajímáte dál.',
+      'Hra končí, když jeden z hráčů nemá co zasít; vyhrává ten, kdo sebral více semen; tah, který by soupeři vzal všechna semena, není povolen.'
     ]
   },
   'santorini': {
@@ -6541,6 +7255,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ταμπλό 5×5· κάθε πλευρά έχει 2 οικοδόμους, που τοποθετούνται εναλλάξ στην αρχή',
       'Κάθε γύρο: μετακινήστε έναν οικοδόμο ένα βήμα (οκτώ κατευθύνσεις, άνοδος το πολύ 1 επίπεδο, όχι μέσα σε θόλο) και μετά χτίστε ένα επίπεδο σε διπλανό κελί',
       'Οποιοσδήποτε οικοδόμος φτάσει στο 3ο επίπεδο κερδίζει· αν στη σειρά σας δεν υπάρχει νόμιμη κίνηση ή χτίσιμο, χάνετε'
+    ],
+    fi: [
+      '5×5-lauta; kummallakin puolella on 2 rakentajaa, jotka sijoitetaan alussa vuorotellen.',
+      'Joka vuorolla: valitse rakentaja ja siirrä sitä yhden askeleen (kahdeksan suuntaa, korkeintaan 1 kerros ylöspäin, ei kupoliin), ja rakenna sitten yksi kerros viereiseen ruutuun.',
+      'Voitat, kun kumpi tahansa rakentajistasi saavuttaa 3. kerroksen; jos sinulla ei vuorollasi ole laillista siirtoa tai rakennusta, häviät.'
+    ],
+    cs: [
+      'Deska 5×5; každá strana má 2 stavebníky, kteří se na začátku střídavě rozmístí.',
+      'Každý tah: posuňte jednoho stavebníka o jeden krok (osm směrů, nejvýše o 1 úroveň nahoru, nikdy do kupole) a poté postavte jednu úroveň na sousední políčko.',
+      'Vyhrajete, když některý stavebník dosáhne 3. úrovně; kdo ve svém tahu nemá platný pohyb ani stavbu, prohrává.'
     ]
   },
   'yavalath': {
@@ -6593,6 +7317,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Εξαγωνικό ταμπλό (ακτίνα 4, 61 κελιά)· οι παίκτες τοποθετούν εναλλάξ σε κενό κελί',
       'Όποιος σχηματίσει πρώτος 4 πούλια σε σειρά (έξι κατευθύνσεις) κερδίζει',
       'Αν όμως η κίνησή σας σχηματίσει πρώτα 3 πούλια σε σειρά (και όχι 4), χάνετε αμέσως — άρα δεν αρκεί να επιτίθεστε μόνο· αν γεμίσει το ταμπλό χωρίς 4 σε σειρά, είναι ισοπαλία'
+    ],
+    fi: [
+      'Kuusikulmainen lauta (säde 4, yhteensä 61 ruutua); pelaajat asettavat vuorotellen nappulan tyhjään ruutuun.',
+      'Se, joka saa ensin 4 nappulaa peräkkäin (kuuteen suuntaan), voittaa.',
+      'Mutta jos siirtosi muodostaa ensin 3 peräkkäin (eikä 4:ää), häviät heti – pelkkä hyökkääminen ei siis riitä; jos lauta täyttyy ilman 4:n suoraa, tuomitaan tasapeli.'
+    ],
+    cs: [
+      'Šestihranná deska (poloměr 4, celkem 61 polí); hráči střídavě pokládají kámen na prázdné pole.',
+      'Vyhrává ten, kdo první spojí 4 kameny v řadu (v šesti směrech).',
+      'Pokud ale váš tah nejdřív vytvoří 3 v řadě (a ne 4), okamžitě prohráváte – proto nestačí jen útočit; když se deska zaplní bez čtyř v řadě, je to remíza.'
     ]
   },
   'battleship': {
@@ -6651,6 +7385,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Θαλάσσιος χάρτης 10×10· κάθε πλευρά έχει 5 πλοία: 5 / 4 / 3 / 3 / 2 κελιά, τοποθετημένα οριζόντια ή κάθετα χωρίς επικάλυψη',
       'Εναλλάξ πυροβολείτε ένα κελί· τα κελιά πλοίων που χτυπιούνται σημειώνονται με κόκκινο σταυρό και οι αστοχίες με κουκκίδα· ο παίκτης ξεκινά πρώτος',
       'Χτυπήστε και τα 17 κελιά των πλοίων του αντιπάλου για να κερδίσετε· αν ο αντίπαλος χτυπήσει όλα τα δικά σας κελιά, χάνετε'
+    ],
+    fi: [
+      '10×10-merikartta; kummallakin on 5 laivaa: 5 / 4 / 3 / 3 / 2 ruutua, sijoitettuna vaaka- tai pystysuoraan eivätkä ne mene päällekkäin.',
+      'Ampuvat vuorotellen yhteen ruutuun; osuma laivaruutuun merkitään punaisella rastilla, ohi mennyt pisteellä; pelaaja aloittaa.',
+      'Voitat, kun ammut kaikki vastustajan 17 laivaruutua; jos vastustaja ampuu kaikki sinun laivaruutusi, häviät.'
+    ],
+    cs: [
+      'Námořní mapa 10×10; každá strana má 5 lodí o velikosti 5 / 4 / 3 / 3 / 2 polí, umístěných vodorovně nebo svisle a nepřekrývajících se.',
+      'Střídavě se střílí na jedno pole; zásah do lodního pole se označí červeným křížkem, minutí tečkou; hráč střílí první.',
+      'Vyhrajete, když zasáhnete všech 17 soupeřových lodních polí; pokud soupeř zasáhne všechna vaše lodní pole, prohráváte.'
     ]
   },
   'hex': {
@@ -6705,6 +7449,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ρομβικό ταμπλό 11×11· ο πρώτος (θερμό χρώμα) πρέπει να ενώσει αριστερά με δεξιά και ο δεύτερος (ψυχρό χρώμα) πάνω με κάτω',
       'Κάθε γύρο τοποθετείτε ένα πούλι σε οποιοδήποτε κενό κελί· ίδια χρώματα που γειτονεύουν σε έξι κατευθύνσεις σχηματίζουν ομάδα',
       'Όποιος ενώσει πρώτος τις δύο απέναντι πλευρές του κερδίζει· η εξαγωνική τοπολογία εγγυάται ότι δεν υπάρχουν ισοπαλίες'
+    ],
+    fi: [
+      '11×11-rombulauta; ensimmäisenä pelaava lämmin väri yhdistää vasemman ja oikean reunan, toisena pelaava kylmä väri yhdistää ylä- ja alareunan.',
+      'Joka vuorolla asetetaan yksi nappula mihin tahansa tyhjään ruutuun; samanväriset naapurit kuudessa suunnassa muodostavat yhtenäisen ryhmän.',
+      'Se, joka yhdistää ensimmäisenä omat vastakkaiset reunansa yhteen, voittaa; kuusikulmioiden topologia takaa, ettei tasapelejä tule.'
+    ],
+    cs: [
+      'Kosočtverečná deska 11×11; teplá barva hrající první spojuje levou a pravou stranu, chladná barva hrající druhá spojuje horní a spodní stranu.',
+      'Každý tah položíte jeden kámen na libovolné prázdné pole; stejná barva sousedící v šesti směrech tvoří jeden celek.',
+      'Vyhrává ten, kdo první spojí své dvě protilehlé strany; topologie šestiúhelníků zaručuje, že remíza nenastane.'
     ]
   },
   'nine_holes': {
@@ -6767,6 +7521,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ταμπλό 3×3· κάθε πλευρά έχει 3 πούλια και πρώτα τοποθετεί και τα 3 σε κενά κελιά',
       'Μετά την τοποθέτηση οι παίκτες κινούν εναλλάξ: πατήστε ένα πούλι σας και μετά ένα διπλανό κενό κελί (πάνω, κάτω, αριστερά, δεξιά, χωρίς διαγώνια)',
       'Όποιος σχηματίσει πρώτος 3 πούλια σε οποιαδήποτε γραμμή, στήλη ή διαγώνιο κερδίζει· αν δεν υπάρχει κίνηση και δεν έχει σχηματιστεί γραμμή, είναι ισοπαλία'
+    ],
+    fi: [
+      '3×3-lauta; kummallakin on 3 nappulaa; aluksi asetetaan kaikki 3 tyhjiin ruutuihin.',
+      'Asettamisen jälkeen siirretään vuorotellen: napauta omaa nappulaa ja sitten viereistä tyhjää ruutua (ylös, alas, vasemmalle tai oikealle, ei vinottain).',
+      'Se, joka saa ensin 3 nappulaa peräkkäin millä tahansa rivillä, sarakkeella tai vinorivillä, voittaa; jos kumpikaan ei voi siirtää eikä riviä synny, tuomitaan tasapeli.'
+    ],
+    cs: [
+      'Deska 3×3; každá strana má 3 kameny; nejprve všech 3 umístí na prázdná pole.',
+      'Po rozmístění se střídavě tahá: klepněte na svůj kámen a potom na sousední prázdné pole (nahoru, dolů, doleva nebo doprava, ne diagonálně).',
+      'Vyhrává ten, kdo první spojí 3 kameny v libovolné řadě, sloupci nebo diagonále; pokud není možné táhnout a žádná řada nevznikne, je to remíza.'
     ]
   },
   'order_chaos': {
@@ -6824,6 +7588,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ταμπλό 6×6· σε κάθε κίνηση οποιαδήποτε πλευρά μπορεί να βάλει X ή O, επιλέγοντας η ίδια το σύμβολο',
       'Η πλευρά της Τάξης θέλει να εμφανιστεί οποιαδήποτε πεντάδα σε σειρά (οριζόντια, κάθετα ή διαγώνια, ανεξάρτητα από X ή O)· η πλευρά του Χάους πρέπει να το εμποδίσει',
       'Μόλις εμφανιστεί πεντάδα σε σειρά, η Τάξη κερδίζει αμέσως· αν γεμίσει το ταμπλό χωρίς πεντάδα, κερδίζει το Χάος'
+    ],
+    fi: [
+      '6×6-lauta; kumpikin voi joka siirrolla asettaa X:n tai O:n, merkin saa valita itse.',
+      'Järjestys haluaa laudalle minkä tahansa viiden suoran (vaaka, pysty tai vino, X/O:lla ei väliä); Kaaos yrittää estää sen.',
+      'Heti kun viiden suora syntyy, Järjestys voittaa; jos lauta täyttyy ilman viiden suoraa, Kaaos voittaa.'
+    ],
+    cs: [
+      'Deska 6×6; obě strany mohou každým tahem položit X nebo O, symbol si volí samy.',
+      'Řád chce, aby na desce vznikla libovolná pětka v řadě (vodorovně, svisle nebo šikmo, bez rozdílu X/O); Chaos se tomu snaží zabránit.',
+      'Jakmile pětka v řadě vznikne, Řád okamžitě vyhrává; pokud se deska zaplní bez pětky, vyhrává Chaos.'
     ]
   },
   'sim': {
@@ -6886,6 +7660,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 σημεία σχηματίζουν κανονικό εξάγωνο και κάθε ζευγάρι σημείων ενώνεται με μία ακμή, 15 ακμές συνολικά',
       'Δύο παίκτες χρωματίζουν εναλλάξ μία άβαφη ακμή με το χρώμα τους· όποιος σχηματίσει πρώτος τρίγωνο με το δικό του χρώμα χάνει',
       'Όταν βαφτούν και οι 15 ακμές είναι αδύνατο να μη σχηματιστεί μονόχρωμο τρίγωνο, άρα πάντα υπάρχει νικητής και δεν υπάρχει ισοπαλία'
+    ],
+    fi: [
+      '6 pistettä muodostavat säännöllisen kuusikulmion, ja jokaisen pisteparin välillä on yhteys – yhteensä 15 särmää.',
+      'Pelaajat värittävät vuorotellen yhden värittämättömän särmän omalla värillään; se, joka saa ensimmäisenä omanvärisen kolmion valmiiksi, häviää.',
+      'Kun kaikki 15 särmää on väritetty, yksiväriseltä kolmiolta ei voi välttyä, joten peli ratkeaa aina eikä tasapelejä ole.'
+    ],
+    cs: [
+      '6 bodů tvoří pravidelný šestiúhelník a mezi každými dvěma body vede hrana – celkem 15 hran.',
+      'Hráči střídavě barví jednu neobarvenou hranu svou barvou; kdo první dokončí trojúhelník ve své barvě, prohrává.',
+      'Když je obarveno všech 15 hran, jednobarevnému trojúhelníku se nelze vyhnout, takže hra vždy skončí vítězně a remíza není možná.'
     ]
   },
   'quarto': {
@@ -6958,6 +7742,20 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 πούλια σε οποιαδήποτε γραμμή, στήλη ή διαγώνιο που μοιράζονται οποιοδήποτε χαρακτηριστικό (χρώμα, σχήμα, ύψος, κούφιο) δίνουν νίκη',
       'Αν γεμίσουν και τα 16 κελιά χωρίς γραμμή, είναι ισοπαλία',
       'ΤΝ: όταν διαλέγει πούλι, δίνει στον αντίπαλο το πούλι με τις «λιγότερες πιθανότητες να σχηματίσει γραμμή», και όταν τοποθετεί ψάχνει πρώτα θέση που σχηματίζει αμέσως γραμμή'
+    ],
+    fi: [
+      '4×4-lauta ja 16 nappulaa; jokaisella nappulalla on neljä kaksijakoista ominaisuutta: vaalea/tumma, pyöreä/neliö, matala/korkea ja täysi/ontto.',
+      'Vuorollasi annat ensin käyttämättömän nappulan vastustajalle, jonka on asetettava se tyhjään ruutuun; sitten vastustaja valitsee sinulle nappulan.',
+      'Voitat, kun jollakin rivillä, sarakkeella tai vinorivillä on 4 nappulaa, joilla on jokin yhteinen ominaisuus (väri, muoto, korkeus tai ontto).',
+      'Jos kaikki 16 ruutua täyttyvät eikä riviä synny, tuomitaan tasapeli.',
+      'Tekoäly: valitessaan nappulaa se antaa vastustajalle nappulan, joka tarjoaa vähiten voittomahdollisuuksia, ja asettaessaan se etsii ensin paikan, joka tekee rivin heti.'
+    ],
+    cs: [
+      'Deska 4×4 a 16 figurek; každá má čtyři dvojicové vlastnosti: světlá/tmavá, kulatá/hranatá, nízká/vysoká a plná/dutá.',
+      'Při svém tahu nejprve předáte nepoužitou figurku soupeři, který ji musí položit na prázdné pole; poté soupeř vybere figurku vám.',
+      'Vyhrajete, když 4 figurky v libovolné řadě, sloupci nebo diagonále sdílejí některou vlastnost (barvu, tvar, výšku či dutost).',
+      'Pokud se všech 16 polí zaplní bez řady, je to remíza.',
+      'AI: při výběru figurky dává soupeři tu s nejmenší šancí na dokončení řady a při pokládání nejprve hledá místo, kde řadu dokončí hned.'
     ]
   },
   'quoridor': {
@@ -7024,6 +7822,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αν ο αντίπαλος είναι δίπλα και το σημείο προσγείωσης είναι κενό, μπορείτε να τον πηδήξετε· αν το άλμα δεν γίνεται, μπορείτε να κινηθείτε διαγώνια στα κενά δίπλα του',
       'Ο τοίχος έχει μήκος 2 κελιά, δεν επιτρέπεται να επικαλύπτεται ή να διασταυρώνεται και δεν επιτρέπεται να κλείσει εντελώς καμία πλευρά (πριν μπει τοίχος ελέγχεται η διαδρομή και των δύο)',
       'Όποιος φτάσει πρώτος στη γραμμή του αντιπάλου κερδίζει· αν μετά από 200 κινήσεις δεν υπάρχει νικητής, είναι ισοπαλία'
+    ],
+    fi: [
+      '9×9-lauta; punainen aloittaa alhaalta keskeltä ja pyrkii ylimmälle riville; keltainen päinvastoin.',
+      'Joka vuorolla valitaan kahdesta: siirry yksi ruutu (ylös, alas, vasemmalle tai oikealle) tai aseta seinä; kummallakin on 10 seinää.',
+      'Jos vastustaja on viereisessä ruudussa ja laskeutumisruutu on tyhjä, voit hypätä sen yli; jos hyppy on estetty, voit siirtyä vinottain vastustajan sivuilla oleviin tyhjiin ruutuihin.',
+      'Seinä on 2 ruudun pituinen; se ei saa mennä päällekkäin tai ristikkäin, eikä kumpaakaan saa sulkea kokonaan (ennen seinän asettamista kummallekin tehdään reitinhaku).',
+      'Se, joka pääsee ensin vastustajan takariville, voittaa; jos 200 siirron jälkeen ei ole voittajaa, tuomitaan tasapeli.'
+    ],
+    cs: [
+      'Deska 9×9; červený začíná dole uprostřed a snaží se dostat na horní řadu; žlutý opačně.',
+      'Každý tah máte dvě možnosti: posunout se o jedno pole (nahoru, dolů, doleva nebo doprava), nebo postavit zeď; každá strana má 10 zdí.',
+      'Je-li soupeř na sousedním poli a cílové pole je prázdné, můžete ho přeskočit; když je skok blokovaný, můžete uhnout diagonálně na prázdné pole po jeho boku.',
+      'Zeď je dlouhá 2 pole, nesmí se překrývat ani křížit a nesmí nikoho zcela uzavřít (před položením zdi se oběma stranám ověří průchodnost).',
+      'Vyhrává ten, kdo první dojde na soupeřovu základní řadu; pokud po 200 tazích není vítěze, je to remíza.'
     ]
   },
   'dots_boxes': {
@@ -7083,6 +7895,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Οι παίκτες σχεδιάζουν εναλλάξ μία ασχεδίαστη ακμή· όποιος συμπληρώσει την 4η πλευρά ενός τετραγώνου παίρνει 1 τετράγωνο και ξαναπαίζει αμέσως',
       'Τελειώνει όταν αποκτήσουν ιδιοκτήτη και τα 25 τετράγωνα· νικά όποιος έχει τα περισσότερα (το 25 είναι μονός, άρα δεν υπάρχει ισοπαλία)',
       'ΤΝ: προτεραιότητα στην ολοκλήρωση τετραγώνων και μετά αποφυγή του να δώσει στον αντίπαλο την 3η πλευρά'
+    ],
+    fi: [
+      '6×6 pistettä, ja viivat piirretään vierekkäisten pisteiden välille; yhteensä 60 viivaa.',
+      'Pelaajat piirtävät vuorotellen yhden piirtämättömän viivan; kun täydennät ruudun 4. sivun, saat yhden ruudun ja voit heti pelata uudelleen.',
+      'Peli päättyy, kun kaikilla 25 ruudulla on omistaja; enemmän ruutuja saanut voittaa (25 on pariton, joten tasapeliä ei tule).',
+      'Tekoäly: täydentää ensin ruutuja ja välttää sitten antamasta vastustajalle kolmatta sivua.'
+    ],
+    cs: [
+      '6×6 bodů a čáry se kreslí mezi sousedními body; celkem 60 čar.',
+      'Hráči střídavě kreslí jednu nenakreslenou hranu; doplněním 4. strany políčka získáte jedno políčko a ihned hrajete znovu.',
+      'Hra skončí, když všech 25 políček najde svého majitele; vyhrává ten s více políčky (25 je liché, takže remíza nenastane).',
+      'AI: nejprve doplní políčka, potom se vyhýbá tomu, aby soupeři darovala třetí stranu.'
     ]
   },
   'tripod': {
@@ -7142,6 +7966,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε γύρο: κινηθείτε ένα κελί σε διπλανό κενό ή πηδήξτε πάνω από διπλανό εχθρικό πούλι στο 2ο κελί προς την ίδια κατεύθυνση (πρέπει να είναι κενό)',
       'Το εχθρικό πούλι που πηδήχτηκε αφαιρείται· αιχμαλωσία +1· αν το θύμα ήταν ο μοναδικός με την υψηλότερη βαθμολογία ανάμεσα στους παίκτες που παραμένουν, επιπλέον +1 μπόνους',
       'Όποιος φτάσει πρώτος στους 4 βαθμούς κερδίζει· κερδίζει και όποιος μείνει τελευταίος με πούλια· μετά από 72 κινήσεις συγκρίνεται πρώτα το σκορ και μετά τα πούλια στο ταμπλό, ενώ αν παραμένουν ίσα είναι ισοπαλία'
+    ],
+    fi: [
+      'Kolmiolauta, 28 ruutua; kolmella osapuolella on kummallakin 3 nappulaa, vuorot kiertävät A→B→C; naapuruus kuuteen suuntaan.',
+      'Joka vuorolla: siirry yksi ruutu viereiseen tyhjään ruutuun tai hyppää viereisen vihollisen yli samaan suuntaan 2. ruutuun (jonka on oltava tyhjä).',
+      'Ylihypätty vihollinen poistetaan; syönnistä +1; jos syöty oli sillä hetkellä ainoa korkeimman pistemäärän omaava jäljellä oleva pelaaja, lisäksi +1 bonus.',
+      'Ensimmäisenä 4 pisteeseen päässyt voittaa; myös viimeinen nappuloita omaava voittaa; 72 siirron jälkeen verrataan pisteitä, sitten laudalla olevien nappuloiden määrää, ja jos vielä sama, tulee tasapeli.'
+    ],
+    cs: [
+      'Trojúhelníková deska s 28 poli; tři strany mají po 3 kamenech, tahy se střídají A→B→C; sousedství v šesti směrech.',
+      'Každý tah: popojděte o jedno pole na sousední prázdné pole nebo přeskočte sousedního nepřítele na 2. pole ve stejném směru (musí být prázdné).',
+      'Přeskočený nepřítel se odstraní; zajetí +1; pokud oběť byla v tu chvíli jediným hráčem ve hře s nejvyšším skóre, další +1 bonus.',
+      'Vyhrává ten, kdo první dosáhne 4 bodů; vyhrává i poslední hráč s kameny; po 72 tazích se porovná skóre, potom počet kamenů na desce, a pokud je stále stejný, je remíza.'
     ]
   },
   'haul': {
@@ -7201,6 +8037,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε γύρο διαλέγετε ένα από τρία: άλμα (ο ιππότης πηδά σε σχήμα L σε κενό κελί) / σπρώξιμο (το διπλανό κουτί σπρώχνεται 1 κελί μπροστά) / τράβηγμα (ο ιππότης πάει 1 κελί πίσω και το κουτί τον ακολουθεί στην παλιά του θέση)',
       'Τα κουτιά δεν βγαίνουν από το ταμπλό ούτε στοιβάζονται· μπορείτε να σπρώξετε ή να τραβήξετε το κουτί του αντιπάλου· αν μετά την ενέργεια το κουτί σας βρίσκεται πάνω στον στόχο σας, κερδίζετε',
       'Αν στην αρχή της σειράς σας το κουτί σας βρίσκεται ήδη στον στόχο σας (σπρωγμένο εκεί από τον αντίπαλο), κερδίζετε επίσης· 60 κινήσεις ο καθένας χωρίς νικητή ή δύο συνεχόμενοι γύροι χωρίς νόμιμη ενέργεια από καμία πλευρά σημαίνουν ισοπαλία'
+    ],
+    fi: [
+      '6×6; kummallakin on 1 ritari, 1 laatikko ja 1 maali; punainen aloittaa.',
+      'Joka vuorolla valitaan kolmesta: hyppy (ritari hyppää L-muodossa tyhjään ruutuun) / työntö (viereistä laatikkoa työnnetään suoraan taaksepäin 1 ruutu) / veto (ritari perääntyy 1 ruudun ja laatikko seuraa sen vanhaan ruutuun).',
+      'Laatikot eivät saa poistua laudalta eivätkä mennä päällekkäin; voit työntää tai vetää vastustajan laatikkoa; voitat, kun oma laatikko on toimintosi päätteeksi omalla maalillaan.',
+      'Voitat myös, jos oma laatikko on vuoron alussa jo maalilla (vastustajan sinne työntämänä); jos kumpikin on tehnyt 60 siirtoa ilman ratkaisua tai molemmilla on kaksi peräkkäistä kierrosta ilman laillista toimintoa, tuomitaan tasapeli.'
+    ],
+    cs: [
+      '6×6; každá strana má 1 rytíře, 1 bednu a 1 cíl; červený začíná.',
+      'Každý tah vyberte jedno ze tří: skok (rytíř skočí ve tvaru L na prázdné pole) / tlak (sousední bedna se posune přímo vzad o 1 pole) / tah (rytíř ustoupí o 1 pole a bedna ho následuje na jeho původní pole).',
+      'Bedny nesmí opustit desku ani se překrývat; můžete tlačit či táhnout soupeřovu bednu; vyhrajete, když vaše bedna po vašem tahu stojí na vašem cíli.',
+      'Vyhrajete také, když vaše bedna stojí na cíli již na začátku tahu (poté, co ji tam soupeř dotlačil); 60 tahů každého bez vítěze nebo dvě po sobě jdoucí kola bez platné akce na obou stranách znamenají remízu.'
     ]
   },
   'muster': {
@@ -7255,6 +8103,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην αρχή του γύρου βλέπετε 4 κάρτες στη βάση: διαλέγετε μόνο κάρτα διαταγής για την οποία «έχετε αυτό το είδος πούλιού και υπάρχει νόμιμη κίνηση» και μετά κινείτε ένα πούλι αυτού του είδους',
       'Μετά την κίνηση πετάτε την κάρτα, η βάση μετακινείται αριστερά και τραβάτε μία νέα· όταν αδειάσει η τράπουλα, οι πεταμένες κάρτες ανακατεύονται ξανά· αν φάτε τον Στρατηγό, κερδίζετε αμέσως',
       'Αν καμία από τις τέσσερις κάρτες δεν έχει πούλι που να κινείται: πετάτε την αριστερότερη, τραβάτε μία νέα και αλλάζετε σειρά· 40 συνεχόμενες κινήσεις χωρίς αιχμαλωσία είναι ισοπαλία'
+    ],
+    fi: [
+      '5×5, punainen alhaalla, musta ylhäällä; kummallakin on kuningas, torni, ratsu ja sotilas; 12 käskykorttia (kolme kutakin neljää tyyppiä).',
+      'Vuoron alussa katso telineen 4 korttia: voit valita vain kortin, jonka nappula sinulla on ja jolla on laillinen siirto, ja siirtää yhtä sen tyypin nappulaa.',
+      'Siirron jälkeen käsky hylätään, telinettä siirretään vasemmalle ja nostetaan yksi kortti; kun nostopakka loppuu, hylätyt sekoitetaan takaisin; kuninkaan syöminen voittaa heti.',
+      'Jos mikään neljästä käskystä ei voi liikuttaa nappulaa: hylkää vasemmanpuoleisin, nosta yksi ja vaihda vuoroa; 40 peräkkäistä siirtoa ilman syöntiä on tasapeli.'
+    ],
+    cs: [
+      '5×5, červený dole, černý nahoře; každá strana má krále, věž, jezdce a pěšce; 12 karet rozkazů (po třech od každého ze čtyř druhů).',
+      'Na začátku tahu se podívejte na 4 karty v držáku: můžete vybrat jen kartu, jejíž figurku máte a která má platný tah, a pohnout jednou figurkou tohoto druhu.',
+      'Po tahu se karta odhodí, držák se posune doleva a doplní se jedna karta; když je balíček prázdný, odhozené karty se zamíchají zpět; zajetí krále okamžitě vyhrává.',
+      'Pokud žádná ze čtyř karet nemůže táhnout: odhoďte nejlevější, doplňte jednu a předejte tah; 40 tahů v řadě bez zajetí je remíza.'
     ]
   },
   'the_green': {
@@ -7310,6 +8170,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε το σημείο προσγείωσης: διαλέξτε μία από οκτώ κατευθύνσεις και κινηθείτε ακριβώς όσα κελιά δείχνει «ο αριθμός κάτω από τα πόδια σας»· ούτε η διαδρομή ούτε το σημείο προσγείωσης επιτρέπεται να περνούν από άμμο',
       'Πρέπει να προσγειωθείτε ακριβώς πάνω στην τρύπα για να μπείτε· σε κάθε τρύπα par = οι λιγότερες δυνατές κινήσεις και ο προϋπολογισμός είναι par+3',
       'Περνάτε τουλάχιστον τις 7 από τις 9 τρύπες· κάθε τρύπα δίνει 100 πόντους και κάθε πλεονάζουσα κίνηση του προϋπολογισμού +10'
+    ],
+    fi: [
+      '7×7-ruudukon jokaisessa ruudussa on numero 1–3, ja noin 8 % on hiekkaesteitä; lähtöalusta S on kiinteä, ja reikä H on vähintään 5 ruudun päässä S:stä.',
+      'Napauta laskeutumispaikka: valitse yksi kahdeksasta suunnasta ja kulje täsmälleen jalkojesi alla olevan numeron verran ruutuja; reitti ja laskeutumisruutu eivät saa ylittää hiekkaa.',
+      'Reiän saa vain osuessasi täsmälleen siihen; jokaisen reiän par = lyhin lyöntimäärä, ja budjetti on par+3.',
+      'Läpäiset, kun pääset 9 reiästä vähintään 7; jokaisesta reiästä 100 pistettä ja jokaisesta käyttämättömästä budjettilyönnistä +10.'
+    ],
+    cs: [
+      'Každé pole mřížky 7×7 má číslo 1–3 a asi 8 % jsou písečné překážky; odpalovací místo S je pevné a jamka H je od S nejméně 5 polí daleko.',
+      'Klepněte na cílové místo: vyberte jeden z osmi směrů a ujděte přesně tolik polí, kolik je číslo pod vámi; cesta ani místo dopadu nesmí projít pískem.',
+      'Do jamky se počítá jen přesné přistání na ní; par každé jamky = nejkratší počet ran a rozpočet je par+3.',
+      'Úroveň splníte, když z 9 jamek zvládnete alespoň 7; každá jamka je 100 bodů a každá nevyužitá rána z rozpočtu +10.'
     ]
   },
   'curb_kiss': {
@@ -7365,6 +8237,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στο τέλος της διαδρομής υπάρχουν ζώνες πόντων, όσο πιο πίσω τόσο περισσότεροι πόντοι (50/100/200/300)',
       'Το εξωτερικό άκρο της τελευταίας ζώνης είναι η γραμμή του γκρεμού: αν σταματήσετε πέρα από την κόκκινη γραμμή, ο γύρος δίνει 0 πόντους· αν δεν φτάσετε στην πρώτη ζώνη, μόνο 10 πόντους',
       'Ένα παιχνίδι έχει 5 γύρους με συνολικό σκορ· όσο πιο κοντά στην κόκκινη γραμμή, τόσο πιο συναρπαστικό'
+    ],
+    fi: [
+      'Pidä painettuna ladataksesi voimaa; kun vapautat, auto liukuu alkunopeudellaan ja hidastuu kitkan vaikutuksesta pysähtyen lopulta.',
+      'Radan päässä on useita pistevyöhykkeitä, ja mitä kauempana ne ovat, sitä enemmän pisteitä saa (50/100/200/300).',
+      'Viimeisen vyöhykkeen ulkoreuna on jyrkänteen raja: punaisen viivan ulkopuolelle pysähtyminen antaa tältä kierrokselta 0 pistettä; ennen ensimmäistä vyöhykettä saa vain 10 pistettä.',
+      'Yksi peli on 5 kierrosta ja pisteet lasketaan yhteen; mitä lähempänä punaista viivaa olet, sitä jännittävämpää se on.'
+    ],
+    cs: [
+      'Podržte pro nabití; po uvolnění auto sjíždí počáteční rychlostí a třením zpomaluje, až se zastaví.',
+      'Na konci dráhy je několik bodových pásem; čím dále, tím více bodů (50/100/200/300).',
+      'Vnější okraj posledního pásma je hrana propasti: zastavení za červenou čarou znamená v tomto kole 0 bodů; před prvním pásmem je jen 10 bodů.',
+      'Jedna hra má 5 kol a celkové skóre se sčítá; čím blíž k červené čáře, tím napínavější to je.'
     ]
   },
   'pentago': {
@@ -7420,6 +8304,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Η περιστροφή γίνεται δεξιόστροφα ή αριστερόστροφα· αλλάζει ταυτόχρονα τις θέσεις των γυαλιών και των δύο πλευρών',
       'Αφού ολοκληρωθούν και τα δύο βήματα ελέγχεται η πεντάδα σε σειρά (οριζόντια/κάθετα/διαγώνια ≥5)· μόνο η πεντάδα του παίκτη που κινήθηκε δίνει νίκη',
       'Αν μετά την περιστροφή και οι δύο πλευρές έχουν πεντάδα, κερδίζει ο παίκτης που κινήθηκε· αν γεμίσει το ταμπλό χωρίς πεντάδα, είναι ισοπαλία'
+    ],
+    fi: [
+      '6×6-lauta on jaettu neljään 3×3-neljännekseen; joka vuorolla aseta ensin yksi nappula ja käännä sitten yhtä neljännestä 90° (käännös on pakollinen).',
+      'Käännä joko myötä- tai vastapäivään; käännös muuttaa samalla molempien osapuolten nappuloiden paikkoja.',
+      'Kun molemmat vaiheet on tehty, tarkistetaan viiden suora (vaaka, pysty tai vino ≥5); vain vuorossa olevan pelaajan viisi voittaa.',
+      'Jos käännöksen jälkeen molemmilla on viisi, vuorossa ollut voittaa; jos lauta täyttyy eikä kellään ole viittä, tulee tasapeli.'
+    ],
+    cs: [
+      'Deska 6×6 je rozdělena na čtyři kvadranty 3×3; každý tah nejprve položte kámen a poté otočte jeden kvadrant o 90° (otočení je povinné).',
+      'Otáčet lze po i proti směru hodinových ručiček; otočení současně změní pozice kamenů obou stran.',
+      'Po dokončení obou kroků se kontroluje pětka v řadě (vodorovně, svisle nebo šikmo ≥5); vyhrává jen pětka hráče na tahu.',
+      'Pokud mají po otočení pětku obě strany, vyhrává hráč na tahu; pokud se deska zaplní a nikdo nemá pětku, je to remíza.'
     ]
   },
   'banqi': {
@@ -7475,6 +8371,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ο πρώτος γυρίζει ένα κομμάτι και ορίζονται τα χρώματα· μετά, κάθε γύρο μπορείτε να γυρίσετε ένα κλειστό κομμάτι, να κινήσετε ένα βήμα ή να φάτε ένα διπλανό εχθρικό κομμάτι',
       'Ιεραρχία: Στρατηγός > Σύμβουλος > Ελέφαντας > Άρμα > Άλογο > Κανόνι > Στρατιώτης· ο Στρατιώτης τρώει τον Στρατηγό, αλλά ο Στρατηγός δεν τρώει τον Στρατιώτη· το Κανόνι τρώει πηδώντας πάνω από ακριβώς ένα κομμάτι και δεν τρώει διπλανό',
       'Τα κλειστά κομμάτια πρέπει πρώτα να γυρίσουν για να φαγωθούν· κερδίζετε αν μειώσετε τα κομμάτια του αντιπάλου στα 0· 60 συνεχόμενες κινήσεις χωρίς αιχμαλωσία είναι ισοπαλία'
+    ],
+    fi: [
+      '4×8-lauta ja 32 kiinalaisen shakin nappulaa kaikki kuvapuoli alaspäin; punaisia ja mustia on kumpiakin 16.',
+      'Ensimmäinen pelaaja kääntää yhden nappulan, mikä määrää hänen värinsä; sen jälkeen joka vuorolla voi kääntää yhden kuvapuoli alaspäin olevan nappulan, siirtyä yhden ruudun tai syödä viereisen vihollisen.',
+      'Arvojärjestys: kenraali > neuvonantaja > norsu > vaunu > hevonen > tykki > sotilas; sotilas voi syödä kenraalin, kenraali ei voi syödä sotilasta; tykki syö hyppäämällä täsmälleen yhden nappulan yli eikä voi syödä viereistä.',
+      'Kuvapuoli alaspäin oleva nappula on käännettävä ennen kuin sen voi syödä; voitat, kun vastustajaltasi ei jää yhtään nappulaa; 60 peräkkäistä siirtoa ilman syöntiä on tasapeli.'
+    ],
+    cs: [
+      'Deska 4×8 a 32 figurek čínského šachu všechny lícem dolů; červených i černých je po 16.',
+      'První hráč otočí jednu figurku a tím určí svou barvu; poté může každý tah otočit jednu skrytou figurku, pohnout se o jedno pole nebo zajmout sousedního nepřítele.',
+      'Hodnosti: generál > rádce > slon > vůz > kůň > dělo > pěšec; pěšec může zajmout generála, generál nemůže zajmout pěšce; dělo zajímá skokem přes přesně jednu figurku a nemůže brát sousední.',
+      'Skrytou figurku je nutné nejprve otočit, než ji lze zajmout; vyhrajete, když soupeři nezůstane žádná figurka; 60 tahů v řadě bez zajetí je remíza.'
     ]
   },
   'nine_morris': {
@@ -7530,6 +8438,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τρία σε σειρά (τρία πούλια στην ίδια γραμμή) τρώνε αμέσως 1 πούλι του αντιπάλου· επιτρέπεται να σπάσετε τριάδα του αντιπάλου μόνο αν όλα τα πούλια του βρίσκονται σε τριάδες',
       'Όταν μια πλευρά έχει μόνο 3 πούλια, μπορεί να πετάξει σε οποιοδήποτε κενό σημείο — λέγεται «πέταγμα»',
       'Κερδίζετε αν μειώσετε τον αντίπαλο σε λιγότερα από τρία πούλια ή του κλείσετε όλες τις κινήσεις· 50 συνεχόμενες κινήσεις χωρίς αιχμαλωσία είναι ισοπαλία'
+    ],
+    fi: [
+      '24 pistettä ja kummallakin 9 nappulaa; ensin asetetaan vuorotellen, sitten siirretään viivoja pitkin viereisiin pisteisiin.',
+      'Kolme peräkkäin (mylly) syö heti yhden vastustajan nappulan; vastustajan kolmen suoran saa rikkoa vain, jos kaikki hänen nappulansa ovat kolmen suorissa.',
+      'Kun pelaajalla on jäljellä vain 3 nappulaa, hän voi lentää mihin tahansa tyhjään pisteeseen – tätä kutsutaan lentämiseksi.',
+      'Voitat, kun vastustajalla on alle kolme nappulaa tai ei yhtään laillista siirtoa; 50 peräkkäistä siirtoa ilman syöntiä on tasapeli.'
+    ],
+    cs: [
+      '24 bodů a každá strana má 9 kamenů; nejprve se střídavě pokládají, poté se tahá po spojnicích na sousední body.',
+      'Tři v řadě (mlýn) okamžitě zajmou jednu soupeřovu figurku; soupeřův mlýn smíte rozbít jen tehdy, když jsou všechny jeho figurky v mlýnech.',
+      'Když hráči zbývají jen 3 figurky, může přeletět na libovolný prázdný bod – tomu se říká létání.',
+      'Vyhrajete, když soupeři zbývají méně než tři figurky nebo nemá žádný tah; 50 tahů v řadě bez zajetí je remíza.'
     ]
   },
   'tidal_four': {
@@ -7640,6 +8560,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τοποθέτηση: διαλέξτε μια στήλη και το πούλι πέφτει στο χαμηλότερο κενό κελί της',
       'Παλίρροια: ολόκληρη η σειρά μετατοπίζεται ένα κελί και είναι νόμιμη μόνο αν η πλευρά προς την οποία σπρώχνεται είναι κενή· η ώθηση δεν ενεργοποιεί βαρύτητα, οπότε τα πούλια μπορούν να μείνουν μετέωρα',
       'Μετά την ενέργεια ελέγχεται αμέσως η τετράδα: μόνο η δική σας τετράδα σας δίνει νίκη· αν σπρώξετε τον αντίπαλο ώστε να σχηματίσει τετράδα, χάνετε· αν και οι δύο σχηματίσουν τετράδα ταυτόχρονα, είναι ισοπαλία'
+    ],
+    fi: [
+      '7×7-lauta, punainen aloittaa ja keltainen seuraa; joka vuorolla joko pudotetaan nappula tai työnnetään riviä.',
+      'Pudotus: valitse sarake, ja nappula putoaa sarakkeen alimpaan tyhjään ruutuun.',
+      'Vuoroveden työntö: koko rivi siirtyy yhden ruudun, ja se on laillista vain, jos ulos työnnettävä reuna on tyhjä; työntö ei laukaise painovoimaa, joten nappulat voivat jäädä ilmaan.',
+      'Toiminnon jälkeen tarkistetaan heti neljän suora: vain sinun neljäsi voittaa; jos työnnät vastustajan neljän suoraan, se lasketaan sinun tappioksesi; jos molemmilla on neljä samanaikaisesti, tulee tasapeli.'
+    ],
+    cs: [
+      'Deska 7×7, červený začíná a žlutý následuje; každý tah se buď položí kámen, nebo posune řada.',
+      'Položení: vyberte sloupec a kámen spadne do nejnižšího prázdného pole tohoto sloupce.',
+      'Posun přílivu: celá řada se posune o jedno pole a platí jen tehdy, když je krajní pole na vytlačované straně prázdné; posun nespustí gravitaci, takže kameny mohou zůstat ve vzduchu.',
+      'Po tahu se ihned kontroluje čtyřka v řadě: vyhrává jen vaše čtyřka; když soupeře posunete do čtyřky, počítá se to jako vaše prohra; čtyřka na obou stranách současně znamená remízu.'
     ]
   },
   'one_line': {
@@ -7750,6 +8682,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ξεκινήστε από τον φωτισμένο κόμβο και κινείστε μόνο σε γειτονικές ακμές που δεν έχετε περάσει',
       'Πατήστε κόμβους για να προχωρήσετε· μια λάθος κίνηση αναιρείται και η αλλαγή γρίφου δημιουργεί νέο γράφο',
       'Καλύψτε όλες τις ακμές για να περάσετε· οι πόντοι υπολογίζονται με βάση τον αριθμό των ακμών'
+    ],
+    fi: [
+      'Lauta on ruudukkograafi, jonka särmät luodaan satunnaisesti ja jossa taataan olevan yhdellä vedolla kuljettava reitti.',
+      'Aloita korostetusta aloituspisteestä ja kulje vain viereisiä, vielä käyttämättömiä särmiä pitkin.',
+      'Napauta solmua edetäksesi; väärän askeleen voi kumota, ja uusi tehtävä luo uuden graafin.',
+      'Läpäiset, kun olet kulkenut kaikki särmät; pistemäärä lasketaan särmien lukumäärän mukaan.'
+    ],
+    cs: [
+      'Deska je mřížkový graf, jehož hrany se generují náhodně a je zaručeno, že existuje cesta, kterou lze projít jedním tahem.',
+      'Začněte ve zvýrazněném výchozím bodě a jděte jen po sousedních dosud nepoužitých hranách.',
+      'Klepnutím na uzel postoupíte; chybný krok lze vrátit zpět a nová úloha vygeneruje nový graf.',
+      'Úroveň splníte, když projdete všechny hrany; skóre se počítá podle počtu hran.'
     ]
   },
   'one_more_run': {
@@ -7877,6 +8821,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αν αποτύχετε και έχετε ασπίδα, δοκιμάζετε ξανά· αλλιώς το σερί τελειώνει· φτάστε στις 10 πίστες για να κερδίσετε',
       'Πόντοι = πίστες + χρόνος που απομένει, και όσο προχωράτε γίνεται όλο και πιο γρήγορο',
       'Κάθε σερί παίρνει τυχαία παραλλαγή: Κανονικό / Θύελλα / Σιδερένιος / Αφθονία'
+    ],
+    fi: [
+      'Yksi kierros loppuun asti: reaktiomaalit, muistisarjat ja pikälasku vuorottelevat kolmena lajina.',
+      'Jokaisella tasolla on aikaraja; onnistuttuasi valitse vahvistus: kilpi / hitaampi / tason ohitus.',
+      'Jos sinulla on kilpi, voit yrittää uudelleen epäonnistuttuasi, muuten putki päättyy; kun olet selvinnyt 10 tasoa, läpäiset.',
+      'Pisteet = taso + jäljellä oleva aika; mitä pidemmälle pääset, sitä nopeammaksi peli muuttuu.',
+      'Jokaisessa pelissä on satunnainen variantti: standardi / myrsky / rautamies / runsaus.'
+    ],
+    cs: [
+      'Jeden běh až do konce: reakční cíle, paměťové sekvence a rychlé počítání se střídají ve třech typech.',
+      'Každá úroveň má časový limit; po úspěchu vyberte vylepšení: štít / pomaleji / přeskočení úrovně.',
+      'Při neúspěchu vám štít umožní další pokus, jinak běh končí; po zdolání 10 úrovní úroveň splníte.',
+      'Skóre = úroveň + zbývající čas; čím dál jdete, tím rychleji to běží.',
+      'Každá hra má náhodnou variantu: standardní / vichr / železný muž / hojnost.'
     ]
   },
   'junqi4': {
@@ -8005,6 +8963,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κινηθείτε ένα κελί δίπλα ή γλιστρήστε ευθεία κατά μήκος σιδηροδρομικής γραμμής· οι μηχανικοί μπορούν να στρίψουν ελεύθερα μέσα από κενά κελιά',
       'Ο μεγαλύτερος βαθμός τρώει τον μικρότερο και ίσοι βαθμοί αλληλοεξοντώνονται· η βόμβα εξοντώνει και τους δύο· τις νάρκες εξουδετερώνουν μόνο οι μηχανικοί· η πλευρά της οποίας καταλήφθηκε η σημαία αποκλείεται',
       'Καταλάβετε και τις δύο σημαίες των αντιπάλων για να κερδίσετε'
+    ],
+    fi: [
+      'Neljä pelaajaa, kaksi joukkuetta: sinä pelaat punaisilla (alhaalla), vastapäätä on joukkuetoverisi ja vasemmalla ja oikealla ovat viholliset.',
+      'Kummallakin puolella on 25 nappulaa, ja lippu on päämajassa; leirissä olevia nappuloita ei voi hyökätä, eivätkä päämajassa olevat nappulat voi liikkua.',
+      'Siirry viereiseen ruutuun tai liu\'u rautateitä pitkin suoraan; pioneeri voi kääntyä vapaasti tyhjien ruutujen kautta.',
+      'Suurempi syö pienemmän, samanarvoiset tuhoutuvat molemmat; pommi tuhoaa molemmat; miinan voi purkaa vain pioneeri; lipun valtaaminen pudottaa kyseisen osapuolen pelistä.',
+      'Voitat, kun valtaat molempien vihollisosapuolten liput.'
+    ],
+    cs: [
+      'Čtyři hráči, dva týmy: hrajete červenými (dole), naproti sedí váš spoluhráč a vlevo a vpravo jsou nepřátelé.',
+      'Každá strana má 25 figurek a vlajka je v hlavním stanu; na figurky v táboře nelze útočit a figurky v hlavním stanu se nemohou pohybovat.',
+      'Pohyb na sousední pole nebo klouzání rovně po železnici; ženista může libovolně zatáčet přes prázdná pole.',
+      'Vyšší hodnost poráží nižší, stejné zaniknou obě; bomba zničí obě; minu může zneškodnit jen ženista; zmocnění se vlajky vyřadí danou stranu ze hry.',
+      'Vyhrajete, když se zmocníte vlajek obou nepřátelských stran.'
     ]
   },
   'draughts': {
@@ -8115,6 +9087,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ο στρατιώτης κινείται ένα κελί διαγώνια προς τα μπροστά· οι αιχμαλωσίες πηδούν μπροστά ή πίσω',
       'Όταν υπάρχει αιχμαλωσία είστε υποχρεωμένοι να την κάνετε και πρέπει να διαλέξετε την ακολουθία που παίρνει τα περισσότερα πούλια',
       'Ο στρατιώτης γίνεται βασιλιάς φτάνοντας στην τελευταία γραμμή και ο βασιλιάς κινείται ή τρώει ελεύθερα διαγώνια· κερδίζετε αν φάτε όλα τα πούλια του αντιπάλου ή τον μπλοκάρετε'
+    ],
+    fi: [
+      'Pelaat valkoisilla ja aloitat: napauta omaa nappulaa ja sitten sinistä pistettä.',
+      'Sotilas liikkuu yhden askeleen vinottain eteenpäin; syödessä se voi hypätä eteen- tai taaksepäin.',
+      'Syöminen on pakollista, ja sinun on valittava eniten nappuloita syövä siirtosarja.',
+      'Sotilas kruunataan kuninkaaksi viimeisellä rivillä, ja kuningas voi liikkua ja syödä vinottain minkä tahansa matkan; voitat, kun syöt tai suljet vastustajan kaikki nappulat.'
+    ],
+    cs: [
+      'Hrajete bílými a začínáte: klepněte na svou figurku a poté na modrou tečku.',
+      'Pěšec se pohybuje o jedno pole diagonálně vpřed; při zajímání může skočit vpřed i vzad.',
+      'Zajímání je povinné a musíte zvolit tah, který zajme nejvíce figurek.',
+      'Pěšec se na poslední řadě promění v krále a král může po diagonálách táhnout i brát na libovolnou vzdálenost; vyhrajete, když soupeři vezmete nebo zablokujete všechny figurky.'
     ]
   },
   'three_kingdoms': {
@@ -8185,6 +9169,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα μεγαλύτερα πούλια τρώνε τα μικρότερα και ίσα πούλια αλληλοεξοντώνονται· η σημαία δεν κινείται και οποιοδήποτε εχθρικό πούλι της επιτεθεί την καταλαμβάνει',
       'Η τελευταία πλευρά που διατηρεί τη σημαία της κερδίζει· αν όλες οι επιζώσες πλευρές δεν έχουν κινήσεις, είναι ισοπαλία',
       'Η πλευρά που δεν έχει κινήσεις παραλείπεται αυτόματα· αν όλες οι επιζώσες πλευρές δεν έχουν κινήσεις, το παιχνίδι κηρύσσεται ισοπαλία'
+    ],
+    fi: [
+      'Kolmella osapuolella on kullakin yhdeksän nappulaa, ja vuorotellen siirrytään yksi ruutu; lipun valtaaminen pudottaa yhden osapuolen pelistä.',
+      'Suurempi syö pienemmän, samanarvoiset tuhoutuvat molemmat; lippu ei voi liikkua, ja kuka tahansa vihollisnappula voi vallata sen hyökkäämällä.',
+      'Se, jolla on viimeisenä lippu jäljellä, voittaa; jos kaikilla jäljellä olevilla osapuolilla ei ole siirtoja, peli on tasapeli.',
+      'Osapuoli, joka ei voi siirtää, ohitetaan automaattisesti; jos kaikki jäljellä olevat osapuolet eivät voi siirtää, tuomitaan tasapeli.'
+    ],
+    cs: [
+      'Tři strany mají po devíti figurkách a střídavě se pohybují o jedno pole; zmocnění se vlajky jednu stranu vyřadí.',
+      'Vyšší poráží nižší, stejné zaniknou obě; vlajka se nemůže pohybovat a kterákoli nepřátelská figurka ji může útokem získat.',
+      'Vyhrává ten, komu zůstane vlajka jako poslednímu; pokud žádná z přeživších stran nemá tah, je to remíza.',
+      'Strana, která nemá tah, se automaticky přeskočí; pokud nemá tah žádná z přeživších stran, je vyhlášena remíza.'
     ]
   },
 
@@ -8296,6 +9292,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα μεγαλύτερα ζώα τρώνε τα μικρότερα και ίσα ζώα τρώγονται μεταξύ τους· ο αρουραίος τρώει τον ελέφαντα, αλλά ο ελέφαντας όχι τον αρουραίο',
       'Μόνο ο αρουραίος μπορεί να μπει στο νερό· ο αρουραίος μέσα στο νερό δεν τρώει πούλια στη στεριά',
       'Το λιοντάρι/η τίγρη μπορεί να πηδήξει πάνω από το ποτάμι (αν υπάρχει αρουραίος στο ποτάμι δεν μπορεί να πηδήξει)· μπείτε στη φωλιά του αντιπάλου για να κερδίσετε'
+    ],
+    fi: [
+      'Pelaat punaisilla ja aloitat: napauta omaa eläintäsi ja sitten sinistä pistettä.',
+      'Suurempi syö pienemmän ja samanarvoiset syövät toisensa; rotta voi syödä norsun, mutta norsu ei voi syödä rottaa.',
+      'Vain rotta voi mennä veteen; vedessä oleva rotta ei voi syödä rannalla olevaa nappulaa.',
+      'Leijona ja tiikeri voivat hypätä joen yli (jos joessa on rotta, hyppy on estetty); voitat, kun pääset vastustajan pesään.'
+    ],
+    cs: [
+      'Hrajete červenými a začínáte: klepněte na své zvíře a poté na modrou tečku.',
+      'Vyšší poráží nižší a stejné se navzájem zajímají; krysa může zajmout slona, ale slon krysu ne.',
+      'Do vody může jen krysa; krysa ve vodě nemůže zajmout figurku na břehu.',
+      'Lev a tygr mohou přeskočit řeku (když je v řece krysa, skočit nelze); vyhrajete, když dojdete do soupeřova doupěte.'
     ]
   },
   'chess': {
@@ -8406,6 +9414,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το άλογο κινείται σε σχήμα L, ο αξιωματικός διαγώνια, ο πύργος ευθεία, η βασίλισσα και τα δύο, και ο βασιλιάς ένα κελί',
       'Ροκέ: ο βασιλιάς και ο πύργος δεν έχουν κινηθεί, δεν υπάρχουν πούλια ανάμεσά τους και ο βασιλιάς δεν περνά από απειλούμενο κελί',
       'Ο στρατιώτης προάγεται φτάνοντας στην τελευταία γραμμή· όταν σας απειλούν με σαχ πρέπει να απαντήσετε, και το σαχ ματ δίνει νίκη'
+    ],
+    fi: [
+      'Pelaat valkoisilla ja aloitat: napauta omaa nappulaa ja sitten sinistä pistettä siirtääksesi sen.',
+      'Ratsu hyppää L-muodossa, lähetti kulkee vinottain, torni suoraan, kuningatar kumpaakin tapaa ja kuningas yhden askeleen.',
+      'Linnoitus: kuningas ja torni eivät ole liikkuneet, niiden välissä ei ole nappuloita eikä kuningas kulje hyökkäyksen alaisen ruudun kautta.',
+      'Sotilas voi ylentyä viimeisellä rivillä; shakkiin on vastattava, ja shakkimatti voittaa.'
+    ],
+    cs: [
+      'Hrajete bílými a začínáte: klepněte na svou figurku a poté na modrou tečku, kam ji chcete umístit.',
+      'Jezdec skáče, střelec chodí diagonálně, věž rovně, dáma obojím způsobem a král o jedno pole.',
+      'Rošáda: král ani věž se ještě nepohnuli, mezi nimi nestojí figurka a král neprochází polem, na které útočí soupeř.',
+      'Pěšec se na poslední řadě může proměnit; na šach je třeba odpovědět a mat znamená výhru.'
     ]
   },
   'reversi': {
@@ -8500,6 +9520,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Παίζετε με τα μαύρα και κάνετε την πρώτη κίνηση· μετά την τοποθέτηση, όλα τα λευκά πούλια που παγιδεύονται στην ίδια γραμμή γίνονται μαύρα',
       'Μπορείτε να παίξετε μόνο όπου παγιδεύετε πούλια του αντιπάλου· αν δεν έχετε νόμιμη κίνηση, χάνετε αυτόματα τη σειρά σας',
       'Όταν καμία πλευρά δεν έχει κίνηση (ή γεμίσει το ταμπλό) γίνεται καταμέτρηση· αν τα μαύρα είναι περισσότερα, περνάτε'
+    ],
+    fi: [
+      'Pelaat mustilla ja aloitat; siirron jälkeen kaikki samalla linjalla väliin jääneet valkoiset nappulat käännetään mustiksi.',
+      'Voit asettaa nappulan vain, jos saat sen avulla vastustajan nappuloita väliin; jos laillista siirtoa ei ole, vuoro ohitetaan automaattisesti.',
+      'Kun kummallakaan ei ole siirtoa (tai lauta täyttyy), lasketaan nappulat; jos mustia on enemmän, läpäiset.'
+    ],
+    cs: [
+      'Hrajete černými a začínáte; po tahu se všechny bílé figurky sevřené na stejné linii otočí na černé.',
+      'Kámen smíte položit jen tam, kde sevřete soupeřovy figurky; když nemáte platný tah, tah se automaticky přeskočí.',
+      'Když ani jedna strana nemůže hrát (nebo se deska zaplní), spočítají se kameny; více černých znamená splněnou úroveň.'
     ]
   },
   'sudoku_hex': {
@@ -8594,6 +9624,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το πλέγμα είναι 4×4 / 6×6 / 8×8 ανάλογα με τη δυσκολία· κάθε γραμμή και στήλη πρέπει να περιέχει 1~N χωρίς επαναλήψεις',
       'Οι αριθμοί μέσα σε κάθε χοντρογραμμισμένο κουτί δεν επιτρέπεται να επαναλαμβάνονται',
       'Πατήστε ένα κενό κελί για να το επιλέξετε και μετά έναν αριθμό από κάτω για να τον βάλετε, ή πατήστε «✕» για διαγραφή· 5 λάθη και αποτυγχάνετε'
+    ],
+    fi: [
+      'Ruudukko on vaikeustason mukaan 4×4 / 6×6 / 8×8; jokaisella rivillä ja sarakkeella on oltava luvut 1–N ilman toistoja.',
+      'Myöskään paksujen viivojen rajaamissa laatikoissa numerot eivät saa toistua.',
+      'Valitse tyhjä ruutu napauttamalla ja täytä se napauttamalla alla olevaa numeroa; napauta ✕ pyyhkiäksesi; 5 virheen jälkeen epäonnistut.'
+    ],
+    cs: [
+      'Mřížka má podle obtížnosti 4×4 / 6×6 / 8×8; každý řádek a sloupec musí obsahovat čísla 1–N bez opakování.',
+      'Ani čísla v jednotlivých silně orámovaných oddílech se nesmí opakovat.',
+      'Klepnutím vyberte prázdné pole a vyplňte ho klepnutím na číslici dole, ✕ jím vymažete; po 5 chybách selžete.'
     ]
   },
   'wordle': {
@@ -8688,6 +9728,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μαντέψτε μια αγγλική λέξη 5 γραμμάτων, με 5 προσπάθειες συνολικά',
       'Πληκτρολογήστε στο πληκτρολόγιο της οθόνης και μετά πατήστε ⏎ για υποβολή',
       'Πράσινο = σωστό γράμμα στη σωστή θέση, κίτρινο = σωστό γράμμα σε λάθος θέση, γκρι = το γράμμα δεν υπάρχει στη λέξη'
+    ],
+    fi: [
+      'Arvaa 5-kirjaiminen englannin kielen sana; yrityksiä on yhteensä 5.',
+      'Kirjoita sana näytön näppäimistöllä ja lähetä napauttamalla ⏎.',
+      'Vihreä = kirjain ja paikka oikein, keltainen = kirjain oikein mutta väärässä paikassa, harmaa = kirjainta ei ole sanassa.'
+    ],
+    cs: [
+      'Uhodněte pětipísmenné anglické slovo; máte celkem 5 pokusů.',
+      'Napište slovo na klávesnici na obrazovce a odešlete klepnutím na ⏎.',
+      'Zelená = správné písmeno i pozice, žlutá = správné písmeno na špatné pozici, šedá = slovo toto písmeno neobsahuje.'
     ]
   },
   'schulte': {
@@ -8782,6 +9832,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Οι αριθμοί 1~25 είναι ανακατεμένοι σε ένα πλέγμα και πρέπει να τους πατήσετε με σειρά από το 1 έως το 25',
       'Ένα λάθος πάτημα αναβοσβήνει κόκκινο και ο χρόνος σας καταγράφεται',
       'Πατήστε τον τελευταίο αριθμό για να περάσετε το επίπεδο'
+    ],
+    fi: [
+      'Ruudukkoon on sekoitettu luvut 1–25, ja sinun on napautettava ne järjestyksessä 1:stä 25:een.',
+      'Väärä napautus välähtää punaisena, ja aika kirjataan.',
+      'Kun olet napauttanut viimeisen numeron, läpäiset.'
+    ],
+    cs: [
+      'V mřížce jsou zamíchaná čísla 1–25 a vy je musíte postupně klepat v pořadí od 1 do 25.',
+      'Chybné kliknutí blikne červeně a čas se zaznamená.',
+      'Po naklepání posledního čísla je úroveň splněná.'
     ]
   },
   'simon_says': {
@@ -8876,6 +9936,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τέσσερα χρωματιστά πλακίδια ανάβουν το ένα μετά το άλλο και πρέπει να τα πατήσετε πάλι με την ίδια σειρά',
       'Κάθε φορά που περνάτε ένα επίπεδο, η ακολουθία μακραίνει κατά ένα βήμα',
       'Ένα λάθος πάτημα σημαίνει αποτυχία· φτάστε στον 12ο γύρο για να περάσετε'
+    ],
+    fi: [
+      'Neljä väriruutua syttyvät peräkkäin, ja sinun on napautettava ne takaisin samassa järjestyksessä.',
+      'Jokainen läpäisty kierros pidentää sarjaa yhdellä askelella.',
+      'Yksi väärä napautus päättää yrityksen; kun selviät 12. kierrokselle asti, läpäiset.'
+    ],
+    cs: [
+      'Čtyři barevná pole se postupně rozsvítí a vy je musíte naklepat zpět ve stejném pořadí.',
+      'Každé splněné kolo prodlouží sekvenci o jeden krok.',
+      'Jedno chybné kliknutí ukončí pokus; když vydržíte do 12. kola, úroveň splníte.'
     ]
   },
   'solitaire': {
@@ -8970,6 +10040,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Οι 7 στοίβες χτίζονται με «αντίθετο χρώμα και φθίνουσα αξία»',
       'Σε άδεια στήλη επιτρέπεται να μπει μόνο K',
       'Περνάτε όταν και οι 52 κάρτες μπουν στις βασικές στοίβες· αν δεν υπάρχει κάρτα να γυρίσετε ούτε κίνηση να κάνετε, αποτυγχάνετε'
+    ],
+    fi: [
+      'Seitsemän pöytäpinoa on kasattava niin, että värit vaihtelevat ja arvot pienenevät.',
+      'Tyhjään sarakkeeseen voi laittaa vain K:n.',
+      'Läpäiset, kun kaikki 52 korttia ovat peruspakoissa; jos et voi kääntää korttia etkä siirtää mitään, epäonnistut.'
+    ],
+    cs: [
+      'Sedm sloupců se skládá tak, aby se barvy střídaly a hodnoty klesaly.',
+      'Do prázdného sloupce lze položit jen K.',
+      'Úroveň splníte, když všech 52 karet skončí v základních balíčcích; když nemůžete otočit ani nikam položit kartu, selžete.'
     ]
   },
   'memory': {
@@ -9064,6 +10144,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αναποδογυρίστε δύο κάρτες τη φορά, με τις όψεις να εικονίζονται με emoji',
       'Αν δύο κάρτες έχουν το ίδιο σχέδιο μένουν ανοιχτές, αν διαφέρουν γυρίζουν πίσω',
       'Σχηματίστε όλα τα ζευγάρια για να περάσετε'
+    ],
+    fi: [
+      'Käännä kaksi korttia kerrallaan; korttien kuvat ovat emojeita.',
+      'Jos kuvat ovat samat, kortit jäävät kuvapuoli ylöspäin; jos eri, ne käännetään takaisin.',
+      'Kun kaikki kortit on paritettu, läpäiset.'
+    ],
+    cs: [
+      'Otáčejte dvě karty najednou; líce karet jsou emoji.',
+      'Když jsou obrázky stejné, karty zůstanou lícem nahoru; když různé, otočí se zpět.',
+      'Když jsou všechny karty spárované, úroveň splníte.'
     ]
   },
   'nim': {
@@ -9158,6 +10248,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τρεις στοίβες με 3, 5 και 7 πέτρες· εναλλάξ αφαιρείτε όσες θέλετε από οποιαδήποτε μία στοίβα',
       'Το πάτημα της k-οστής πέτρας = αφαίρεση k πετρών από αυτή τη στοίβα',
       'Όποιος παίρνει την τελευταία πέτρα χάνει — κάντε την ΤΝ να πάρει την τελευταία για να περάσετε'
+    ],
+    fi: [
+      'Kolme kasaa, joissa on 3, 5 ja 7 kiveä; vuorotellen otetaan mikä tahansa määrä kiviä yhdestä kasasta.',
+      'Kun napautat k:nnen kiven, otat siitä kasasta k kiveä.',
+      'Se, joka ottaa viimeisen kiven, häviää – läpäiset, kun saat tekoälyn ottamaan viimeisen kiven.'
+    ],
+    cs: [
+      'Tři hromádky s 3, 5 a 7 kameny; střídavě se odebírá libovolné množství kamenů z jedné hromádky.',
+      'Klepnutím na k-tý kámen odeberete z této hromádky k kamenů.',
+      'Kdo vezme poslední kámen, prohrává – úroveň splníte, když poslední kámen vezme AI.'
     ]
   },
   'phonetic_guess': {
@@ -9252,6 +10352,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σας δίνεται μια φωνητική μεταγραφή· διαλέξτε τη λέξη που της αντιστοιχεί ανάμεσα σε 4 λέξεις',
       'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 ερωτήσεις)',
       'Περνάτε με τουλάχιστον 6 σωστές απαντήσεις'
+    ],
+    fi: [
+      'Sinulle annetaan kansainvälinen foneettinen merkintä, ja valitset neljästä sanasta sitä vastaavan.',
+      'Kysymysten määrä vaihtelee vaikeustason mukaan (Normaali: 8 kysymystä).',
+      'Läpäiset, kun vastaat oikein vähintään 6 kysymykseen.'
+    ],
+    cs: [
+      'Dostanete mezinárodní fonetický přepis a ze 4 slov vyberete to, které mu odpovídá.',
+      'Počet otázek se mění podle obtížnosti (Střední: 8 otázek).',
+      'Úroveň splníte s alespoň 6 správnými odpověďmi.'
     ]
   },
   'sieve_visualizer': {
@@ -9346,6 +10456,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δείτε πώς το Κόσκινο του Ερατοσθένη ξεχωρίζει τους πρώτους αριθμούς',
       'Βρείτε τον μικρότερο αριθμό που δεν έχει διαγραφεί p (αυτός είναι πρώτος) και διαγράψτε έναν έναν τα πολλαπλάσια του από το p² και πάνω',
       'Όταν το p² ξεπεράσει το 100, σταματάτε· ολοκληρώνοντας το κόσκινο περνάτε και οι πόντοι δίνονται με βάση το πλήθος των πρώτων αριθμών που βρήκατε'
+    ],
+    fi: [
+      'Katso, miten Eratostheneen seula paljastaa alkuluvut.',
+      'Etsi pienin yliviivaamaton luku p (se on alkuluku) ja yliviivaa sen monikerrat p²:stä alkaen yksi kerrallaan.',
+      'Lopeta, kun p² ylittää 100; kun seula on valmis, läpäiset, ja pisteet lasketaan löydettyjen alkulukujen määrän mukaan.'
+    ],
+    cs: [
+      'Podívejte se, jak Eratosthenovo síto odhaluje prvočísla.',
+      'Najděte nejmenší neškrtnuté číslo p (to je prvočíslo) a od p² výše postupně škrtněte jeho násobky.',
+      'Skončete, jakmile p² překročí 100; po dokončení síta je úroveň splněná a skóre se počítá podle počtu nalezených prvočísel.'
     ]
   },
   'snake_3d': {
@@ -9440,6 +10560,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τρισδιάστατο κουτί 3 επιπέδων × 4×4, συνολικά 48 κελιά· κινηθείτε με πάνω, κάτω, αριστερά και δεξιά, καθώς και δύο επιπλέον κουμπιά «ανέβασμα / κατέβασμα επιπέδου»',
       'Τρώγοντας φαγητό το σώμα μακραίνει',
       'Φτάστε στα 8 τμήματα για να περάσετε· αν χτυπήσετε τοίχο ή δαγκώσετε τον εαυτό σας, αποτυγχάνετε'
+    ],
+    fi: [
+      'Kolmiulotteinen laatikko, jossa on 3 kerrosta × 4×4 eli yhteensä 48 ruutua; liiku ylös, alas, vasemmalle ja oikealle, ja käytä lisäksi kahta painiketta kerroksen nostamiseen ja laskemiseen.',
+      'Ruoan syöminen pidentää kehoa.',
+      'Läpäiset, kun kehossa on 8 osaa; seinään törmääminen tai itseensä pureminen päättää yrityksen.'
+    ],
+    cs: [
+      'Prostorová krabice o 3 vrstvách × 4×4, celkem 48 polí; pohybujte se nahoru, dolů, doleva a doprava a použijte dva další klávesy pro vzestup a sestup o vrstvu.',
+      'Snědením potravy se tělo prodlouží.',
+      'Úroveň splníte, když dosáhnete 8 dílků; náraz do zdi nebo kousnutí do sebe znamená neúspěch.'
     ]
   },
   'sorting_visualizer': {
@@ -9534,6 +10664,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '12 ράβδοι τυχαίου ύψους· διαλέξτε έναν αλγόριθμο (φυσαλίδας / εισαγωγής / επιλογής / γρήγορο)',
       'Αναπαράγετε αυτόματα ή βήμα-βήμα κάθε «σύγκριση» και «ανταλλαγή» — το πορτοκαλί δείχνει τι συγκρίνεται και το πράσινο τι έχει τακτοποιηθεί',
       'Η πλήρης ταξινόμηση σημαίνει ότι περνάτε· όσο λιγότερες συγκρίσεις και ανταλλαγές, τόσο υψηλότεροι οι πόντοι'
+    ],
+    fi: [
+      '12 satunnaisen korkuista pylvästä; valitse algoritmi (kuplalajittelu / lisäyslajittelu / valintalajittelu / pikalajittelu).',
+      'Toista jokainen vertailu ja vaihto automaattisesti tai askel askeleelta – oranssi on vertailussa, vihreä on jo järjestyksessä.',
+      'Kun koko jono on järjestyksessä, läpäiset; mitä vähemmän vertailuja ja vaihtoja, sitä enemmän pisteitä.'
+    ],
+    cs: [
+      '12 sloupců náhodné výšky; vyberte algoritmus (bublinkové / vkládací / výběrové / rychlé řazení).',
+      'Přehrávejte každé porovnání a výměnu automaticky nebo krok za krokem – oranžová znamená porovnávání, zelená už je seřazená.',
+      'Když je celá řada seřazená, úroveň splníte; čím méně porovnání a výměn, tím vyšší skóre.'
     ]
   },
   'spider_solitaire': {
@@ -9628,6 +10768,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 τράπουλες μπαστούνια A~K, 104 κάρτες συνολικά, απλωμένες σε 10 στήλες',
       'Μπορείτε να μετακινήσετε ολόκληρη ακολουθία ανοιχτών καρτών με «φθίνουσα αξία» πάνω σε κάρτα μία τάξη μεγαλύτερη· σε κενή στήλη μπαίνει οποιαδήποτε κάρτα',
       'Μόλις συγκεντρώσετε μια πλήρη σειρά K→A, μαζεύεται αυτόματα· συγκεντρώστε τον απαιτούμενο αριθμό σειρών του επιπέδου για να περάσετε'
+    ],
+    fi: [
+      '8 pakkaa pataa, A–K, yhteensä 104 korttia jaettuna 10 sarakkeeseen.',
+      'Voit siirtää kokonaisen laskevan arvosarjan kuvapuoli ylöspäin olevia kortteja yhtä arvoa suuremman kortin päälle; tyhjään sarakkeeseen voi laittaa minkä tahansa kortin.',
+      'Kun K→A-kokonaisuus on koossa, se kerätään automaattisesti pois; kun olet kerännyt tason vaatiman määrän sarjoja, läpäiset.'
+    ],
+    cs: [
+      '8 balíčků pikí, A až K, celkem 104 karet rozložených do 10 sloupců.',
+      'Můžete přesunout celou sestupnou řadu karet lícem nahoru na kartu o jednu hodnotu vyšší; na prázdný sloupec lze položit jakoukoli kartu.',
+      'Jakmile je kompletní sestava K→A hotová, automaticky se odebere; když nasbíráte požadovaný počet sestav, úroveň splníte.'
     ]
   },
   'akari': {
@@ -9722,6 +10872,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένας λαμπτήρας φωτίζει το κελί του και λάμπει ευθεία πάνω, κάτω, αριστερά και δεξιά, ώσπου να τον σταματήσει μαύρος τοίχος',
       'Δύο λαμπτήρες δεν επιτρέπεται να βλέπει ο ένας τον άλλον (πρέπει να υπάρχει τοίχος ανάμεσά τους)',
       'Ο αριθμός στον τοίχο = το πλήθος των λαμπτήρων που τον αγγίζουν και πρέπει να είναι ακριβώς ίσος· φωτίστε κάθε κενό κελί και ικανοποιήστε κάθε αριθμό για να περάσετε· 8 παραβιάσεις και αποτυγχάνετε'
+    ],
+    fi: [
+      'Lamppu valaisee oman ruutunsa ja loistaa suoraan ylös, alas, vasemmalle ja oikealle pysähtyen mustaan seinään.',
+      'Kaksi lamppua eivät saa nähdä toisiaan (välissä on oltava seinä).',
+      'Seinän numero = siihen suoraan koskettavien lamppujen määrä, jonka on oltava täsmälleen sama; läpäiset, kun kaikki tyhjät ruudut on valaistu ja kaikki numerot täyttyvät; 8 rikkomusta ja epäonnistut.'
+    ],
+    cs: [
+      'Lampu osvětluje své pole a svítí přímo nahoru, dolů, doleva a doprava, dokud nenarazí na černou stěnu.',
+      'Dvě lampy na sebe nesmí vidět (mezi nimi musí být zeď).',
+      'Číslo na stěně = počet lamp, které se jí přímo dotýkají, a musí být přesně stejný; úroveň splníte, když jsou všechna prázdná pole osvětlená a všechna čísla splněná; po 8 porušeních selžete.'
     ]
   },
   'binary_puzzle': {
@@ -9816,6 +10976,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πλέγμα 6×6, κάθε κελί περιέχει 0 ή 1',
       'Κάθε γραμμή και στήλη πρέπει να έχει ακριβώς 3 μηδενικά (0) και 3 άσους (1)',
       'Καμία γραμμή ή στήλη δεν επιτρέπεται να περιέχει τρεις ίδιους αριθμούς στη σειρά'
+    ],
+    fi: [
+      '6×6-ruudukko, jonka jokaiseen ruutuun täytetään 0 tai 1.',
+      'Jokaisessa rivissä ja sarakkeessa on oltava täsmälleen 3 nollaa ja 3 ykköstä.',
+      'Missään rivissä tai sarakkeessa ei saa olla kolmea samaa numeroa peräkkäin.'
+    ],
+    cs: [
+      'Mřížka 6×6, do každého pole se doplní 0 nebo 1.',
+      'Každý řádek a sloupec musí obsahovat přesně 3 nuly a 3 jedničky.',
+      'V žádném řádku ani sloupci nesmí být tři stejné číslice v řadě.'
     ]
   },
   'bridges': {
@@ -9910,6 +11080,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μόνο δύο νησιά στην ίδια γραμμή ή στήλη μπορούν να ενωθούν με γέφυρα, χωρίς άλλο νησί ανάμεσά τους',
       'Ανάμεσα σε δύο νησιά επιτρέπονται το πολύ 2 γέφυρες και οι γέφυρες δεν διασταυρώνονται',
       'Ο αριθμός σε κάθε νησί = το πλήθος των γεφυρών που καταλήγουν σε αυτό και πρέπει να είναι ακριβώς ίσος· ικανοποιήστε τους όλους και κρατήστε όλα τα νησιά ενωμένα για να περάσετε'
+    ],
+    fi: [
+      'Siltoja voi yhdistää vain kaksi saarta, jotka ovat samalla rivillä tai sarakkeella eikä niiden välissä ole muita saaria.',
+      'Kahden saaren välillä saa olla enintään 2 siltaa, eivätkä sillat saa ylittää toisiaan.',
+      'Saaren numero = siihen yhdistettyjen siltojen määrä, jonka on oltava täsmälleen sama; läpäiset, kun kaikki ehdot täyttyvät ja kaikki saaret ovat yhteydessä toisiinsa.'
+    ],
+    cs: [
+      'Mostem lze spojit jen dva ostrovy ve stejném řádku nebo sloupci, mezi nimiž nestojí jiný ostrov.',
+      'Mezi dvěma ostrovy mohou být nejvýše 2 mosty a mosty se nesmí křížit.',
+      'Číslo na ostrově = počet mostů k němu připojených a musí přesně odpovídat; úroveň splníte, když jsou všechna čísla splněná a všechny ostrovy tvoří jeden celek.'
     ]
   },
   'color_flood': {
@@ -10004,6 +11184,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Η επάνω αριστερή γωνία είναι το σημείο εκκίνησης της «πλημμύρας»· κάθε βήμα διαλέγετε ένα χρώμα',
       'Ολόκληρη η περιοχή που συνδέεται με την επάνω αριστερή γωνία βάφεται με αυτό το χρώμα',
       'Ενώστε ολόκληρο το ταμπλό σε ένα χρώμα μέσα στο όριο κινήσεων για να περάσετε· αν τελειώσουν οι κινήσεις χωρίς να ενωθεί, αποτυγχάνετε'
+    ],
+    fi: [
+      'Vasen yläkulma on tulvan lähtöpiste, ja jokaisella askeleella valitaan yksi väri.',
+      'Koko vasempaan yläkulmaan yhteydessä oleva alue värjätään sillä värillä.',
+      'Läpäiset, kun saat koko laudan samanväriseksi siirtojen enimmäismäärän kuluessa; jos siirrot loppuvat ennen yhtenäisyyttä, epäonnistut.'
+    ],
+    cs: [
+      'Levý horní roh je výchozím bodem povodně a každý krok zvolíte jednu barvu.',
+      'Celá oblast spojená s levým horním rohem se obarví touto barvou.',
+      'Úroveň splníte, když celou desku sjednotíte na jednu barvu v rámci limitu tahů; pokud tahy dojdou před sjednocením, selžete.'
     ]
   },
   'crown': {
@@ -10098,6 +11288,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε γραμμή, κάθε στήλη και κάθε χρωματισμένη περιοχή περιέχει ακριβώς ένα στέμμα',
       'Δύο στέμματα δεν επιτρέπεται να εφάπτονται — ούτε οριζόντια, ούτε κάθετα, ούτε διαγώνια',
       'Ικανοποιήστε όλες τις απαιτήσεις για να περάσετε'
+    ],
+    fi: [
+      'Jokaiseen riviin, sarakkeeseen ja samanväriseen alueeseen on sijoitettava täsmälleen yksi kruunu.',
+      'Kaksi kruunua ei saa olla vierekkäin – ei ylös, alas, vasemmalle, oikealle eikä vinottain.',
+      'Kun kaikki vaatimukset täyttyvät, läpäiset.'
+    ],
+    cs: [
+      'Do každého řádku, sloupce i barevné oblasti se umístí právě jedna koruna.',
+      'Žádné dvě koruny nesmí sousedit – ani vodorovně, svisle, ani diagonálně.',
+      'Když jsou splněny všechny podmínky, úroveň splníte.'
     ]
   },
   'dominosa': {
@@ -10192,6 +11392,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε δύο γειτονικά κελιά για να τα ταιριάξετε σε ένα ντόμινο',
       'Κάθε συνδυασμός αριθμών (0-0 έως 3-3, 10 είδη συνολικά) χρησιμοποιείται μόνο μία φορά',
       'Καλύψτε όλο το ταμπλό με 10 διαφορετικά ντόμινο για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
+    ],
+    fi: [
+      'Napauta kahta vierekkäistä ruutua ja yhdistä ne dominolaataksi.',
+      'Jokaista pisteyhdistelmää (0-0:sta 3-3:een, yhteensä 10 lajia) saa käyttää vain kerran.',
+      'Läpäiset, kun lauta on peitetty ja kaikki 10 dominolaattaa ovat erilaisia; kun siirrot loppuvat, epäonnistut.'
+    ],
+    cs: [
+      'Klepněte na dvě sousední pole a spojte je v domino.',
+      'Každou kombinaci teček (0-0 až 3-3, celkem 10 druhů) lze použít jen jednou.',
+      'Úroveň splníte, když je deska pokrytá a všech 10 domina je různých; když tahy dojdou, selžete.'
     ]
   },
   'futoshiki': {
@@ -10286,6 +11496,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '5×5, κάθε γραμμή και στήλη συμπληρώνεται με 1~5 χωρίς επαναλήψεις',
       'Πρέπει επίσης να ισχύουν τα σημεία ανισότητας που σημειώνονται ανάμεσα στα κελιά',
       'Συμπληρώστε το χωρίς επαναλήψεις και με όλα τα σημεία ανισότητας να ισχύουν για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
+    ],
+    fi: [
+      '5×5-ruudukon jokaiseen riviin ja sarakkeeseen on täytettävä luvut 1–5 ilman toistoja.',
+      'Lisäksi on noudatettava ruutujen väliin merkittyjä epäyhtälömerkkejä.',
+      'Läpäiset, kun ruudukko on täynnä, riveissä ja sarakkeissa ei ole toistoja ja kaikki epäyhtälöt pitävät; kun siirrot loppuvat, epäonnistut.'
+    ],
+    cs: [
+      'Do každého řádku a sloupce mřížky 5×5 doplňte čísla 1–5 bez opakování.',
+      'Navíc musí platit znaménka nerovnosti vyznačená mezi políčky.',
+      'Úroveň splníte, když je vyplněno bez opakování v řádcích a sloupcích a všechny nerovnosti platí; když tahy dojdou, selžete.'
     ]
   },
   'gokigen_naname': {
@@ -10380,6 +11600,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σχεδιάστε μία διαγώνιο σε κάθε τετράγωνο (╲ ή ╱)',
       'Ο αριθμός σε κάθε κουκκίδα = το πλήθος των διαγωνίων που συναντώνται σε αυτό το σημείο',
       'Οι διαγώνιοι δεν επιτρέπεται να σχηματίζουν κανέναν κλειστό βρόχο· ικανοποιήστε τα όλα για να περάσετε'
+    ],
+    fi: [
+      'Piirrä jokaiseen ruutuun yksi vinoviiva (╲ tai ╱).',
+      'Jokaisen pisteen numero = siihen pisteeseen kokoontuvien vinoviivojen lukumäärä.',
+      'Vinoviivat eivät saa muodostaa yhtään suljettua silmukkaa; kun kaikki ehdot täyttyvät, läpäiset.'
+    ],
+    cs: [
+      'Do každého čtverce nakreslete jednu diagonálu (╲ nebo ╱).',
+      'Číslo na každém bodě = počet diagonál, které se v tomto bodě stýkají.',
+      'Diagonály nesmí vytvořit žádnou uzavřenou smyčku; když je vše splněno, úroveň splníte.'
     ]
   },
   'heyawake': {
@@ -10474,6 +11704,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μαυρίστε μερικά κελιά: το πλήθος των μαύρων κελιών σε κάθε περιοχή πρέπει να ισούται με τον αριθμό στη γωνία της',
       'Τα μαύρα κελιά δεν επιτρέπεται να εφάπτονται οριζόντια ή κάθετα· όλα τα λευκά κελιά πρέπει να είναι ενωμένα σε ένα σύνολο',
       'Μια συνεχόμενη σειρά λευκών κελιών σε γραμμή ή στήλη δεν επιτρέπεται να διασχίζει δύο ή περισσότερα σύνορα περιοχών'
+    ],
+    fi: [
+      'Väritä joitakin ruutuja mustiksi: jokaisessa alueessa on oltava mustia ruutuja täsmälleen sen kulmaan merkitty määrä.',
+      'Mustat ruudut eivät saa koskettaa toisiaan sivuttain, ja kaikkien valkoisten ruutujen on muodostettava yhtenäinen alue.',
+      'Rivin tai sarakkeen peräkkäiset valkoiset ruudut eivät saa ylittää yhtä useampaa alueen rajaa.'
+    ],
+    cs: [
+      'Vybarvěte některá pole černě: v každé oblasti musí být přesně tolik černých polí, kolik je uvedeno v jejím rohu.',
+      'Černá pole se nesmí dotýkat stranou a všechna bílá pole musí tvořit jeden celek.',
+      'Souvislá řada bílých polí v řádku nebo sloupci nesmí překročit více než jednu hranici oblasti.'
     ]
   },
   'hitori': {
@@ -10568,6 +11808,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μαυρίστε κελιά ώστε οι αριθμοί που δεν έχουν μαυριστεί σε κάθε γραμμή και στήλη να μην επαναλαμβάνονται',
       'Τα μαύρα κελιά δεν επιτρέπεται να εφάπτονται οριζόντια ή κάθετα',
       'Όλα τα κελιά που δεν έχουν μαυριστεί πρέπει να ενώνονται σε ένα σύνολο· ικανοποιήστε και τους τρεις κανόνες για να περάσετε'
+    ],
+    fi: [
+      'Väritä joitakin ruutuja mustiksi niin, etteivät rivien ja sarakkeiden jäljelle jäävät numerot toistu.',
+      'Mustat ruudut eivät saa olla vierekkäin sivusuunnassa tai pystysuunnassa.',
+      'Kaikkien mustaamatta jääneiden ruutujen on muodostettava yhtenäinen alue; kun kaikki kolme ehtoa täyttyvät, läpäiset.'
+    ],
+    cs: [
+      'Vybarvěte některá pole černě tak, aby se nevybarvená čísla v žádném řádku ani sloupci neopakovala.',
+      'Černá pole se nesmí dotýkat stranou.',
+      'Všechna nevybarvená pole musí tvořit jeden celek; když jsou splněny všechny tři podmínky, úroveň splníte.'
     ]
   },
   'kakurasu_sums': {
@@ -10662,6 +11912,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε κελί μπορεί να μαυριστεί ή να μείνει λευκό, με τους αριθμούς γραμμών και στηλών να μετρούν από το 1',
       'Ο αριθμός αριστερά της γραμμής r = το άθροισμα των αριθμών των στηλών όπου βρίσκονται τα μαύρα κελιά αυτής της γραμμής',
       'Ο αριθμός πάνω από τη στήλη c = το άθροισμα των αριθμών των γραμμών όπου βρίσκονται τα μαύρα κελιά αυτής της στήλης'
+    ],
+    fi: [
+      'Jokainen ruutu voidaan värittää mustaksi tai jättää valkoiseksi; rivi- ja sarakenumerot alkavat ykkösestä.',
+      'Rivin r vasemmalla puolella oleva luku = niiden sarakkeiden numeroiden summa, joissa tämän rivin mustat ruudut ovat.',
+      'Sarakkeen c yläpuolella oleva luku = niiden rivien numeroiden summa, joissa tämän sarakkeen mustat ruudut ovat.'
+    ],
+    cs: [
+      'Každé pole lze vybarvit černě nebo nechat bílé; čísla řádků a sloupců se počítají od 1.',
+      'Číslo vlevo od řádku r = součet čísel sloupců, ve kterých jsou černá pole tohoto řádku.',
+      'Číslo nad sloupcem c = součet čísel řádků, ve kterých jsou černá pole tohoto sloupce.'
     ]
   },
   'kakuro': {
@@ -10756,6 +12016,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σταυρόλεξο πλέγμα 4×4· συμπληρώστε τα λευκά κελιά με 1~9 και τα μαύρα κελιά είναι οι ενδείξεις',
       'Σε κάθε οριζόντια ή κάθετη συνεχόμενη σειρά οι αριθμοί δεν επαναλαμβάνονται και το άθροισμά τους ισούται με την ένδειξη στην αρχή της σειράς',
       'Ικανοποιήστε και τις τέσσερις σειρές για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
+    ],
+    fi: [
+      '4×4-ristikkolauta, jossa valkoisiin ruutuihin täytetään luvut 1–9 ja mustat ruudut ovat vihjepaikkoja.',
+      'Jokaisessa vaaka- tai pystysuorassa peräkkäisessä jonossa numerot eivät saa toistua, ja summan on oltava yhtä suuri kuin jonon alussa oleva vihjeluku.',
+      'Läpäiset, kun kaikki neljä jonoa täyttyvät; kun siirrot loppuvat, epäonnistut.'
+    ],
+    cs: [
+      'Křížovková deska 4×4, do bílých polí se doplňují čísla 1–9, černá pole jsou místy nápovědy.',
+      'V každé vodorovné nebo svislé souvislé řadě se čísla nesmí opakovat a jejich součet musí být roven nápovědnému číslu na jejím začátku.',
+      'Úroveň splníte, když vyhovíte všem čtyřem řadám; když tahy dojdou, selžete.'
     ]
   },
   'kenken': {
@@ -10850,6 +12120,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πλέγμα 4×4, κάθε γραμμή και στήλη περιέχει τους αριθμούς 1~4 από μία φορά',
       'Οι αριθμοί σε κάθε «κλουβί» ίδιου χρώματος (ομάδα γειτονικών κελιών) πρέπει να δίνουν την τιμή-στόχο με την πράξη που σημειώνεται στην επάνω αριστερή γωνία του',
       'Το κλουβί ενός κελιού είναι απλώς ο ίδιος ο αριθμός· ικανοποιήστε τις γραμμές, τις στήλες και κάθε κλουβί για να περάσετε'
+    ],
+    fi: [
+      '4×4-ruudukossa jokaisella rivillä ja sarakkeella on oltava luvut 1–4 kukin kerran.',
+      'Jokaisen samanvärisen häkin (vierekkäisten ruutujen ryhmän) numerot on laskettava vasemmassa yläkulmassa näkyvällä laskutoimituksella tavoitelukuun.',
+      'Yhden ruudun häkki on suoraan se luku itse; läpäiset, kun rivit ja sarakkeet ovat lailliset ja kaikki häkit täyttyvät.'
+    ],
+    cs: [
+      'V mřížce 4×4 musí být v každém řádku a sloupci každé z čísel 1–4 právě jednou.',
+      'Čísla v každé barevné kleci (skupině sousedních polí) musí pomocí operace uvedené vlevo nahoře dát cílovou hodnotu.',
+      'Klec z jednoho pole obsahuje přímo toto číslo; úroveň splníte, když jsou řádky a sloupce v pořádku a všechny klece splněné.'
     ]
   },
   'klotski': {
@@ -10944,6 +12224,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Η κλασική διάταξη Κλοτσκί: ο Cao Cao 2×2 στο επάνω κέντρο, τέσσερις στρατηγοί όρθιοι στις πλευρές, ο Guan Yu ξαπλωμένος στη μέση και τέσσερις στρατιώτες να φυλάνε το κάτω μέρος',
       'Πατήστε ένα μπλοκ για να το επιλέξετε και μετά πατήστε ένα πλήκτρο κατεύθυνσης για να το σπρώξετε στο διπλανό κενό κελί (ένα κελί τη φορά)',
       'Όταν η επάνω αριστερή γωνία του Cao Cao φτάσει στο κενό στο κάτω κέντρο, περνάτε· αν ξεπεράσετε το όριο κινήσεων, αποτυγχάνετε'
+    ],
+    fi: [
+      'Klassinen asetelma: 2×2-kokoinen Cao Cao on ylhäällä keskellä, neljä kenraalia seisoo pystyssä sivuilla, Guan Yu makaa vaakasuorassa keskellä ja neljä sotilasta vartioi alareunaa.',
+      'Valitse palikka napauttamalla ja työnnä se sitten suuntapainikkeella viereiseen tyhjään ruutuun (yksi ruutu kerrallaan).',
+      'Läpäiset, kun Cao Caon vasen yläkulma pääsee alimmalle riville keskelle; jos siirrot ylittävät rajan, epäonnistut.'
+    ],
+    cs: [
+      'Klasické rozestavení: 2×2 Cao Cao stojí nahoře uprostřed, čtyři generálové stojí svisle po stranách, Guan Yu leží vodorovně uprostřed a čtyři vojáci hlídají spodní řadu.',
+      'Klepnutím vyberte blok a poté ho směrovým tlačítkem posuňte do sousedního prázdného pole (vždy o jedno pole).',
+      'Úroveň splníte, když levý horní roh Cao Caa sjede na nejspodnější řadu doprostřed; když překročíte limit tahů, selžete.'
     ]
   },
   'kurodoko': {
@@ -11038,6 +12328,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε κελί μπορεί να μαυριστεί ή να μείνει λευκό· κάθε κελί με αριθμό είναι πάντα λευκό',
       'Ο αριθμός = το πλήθος των μαύρων κελιών που φαίνονται από αυτό το κελί προς όλες τις τέσσερις κατευθύνσεις (η ματιά σταματά στο πρώτο μαύρο κελί)',
       'Δύο μαύρα κελιά δεν επιτρέπεται να εφάπτονται οριζόντια ή κάθετα και όλα τα λευκά κελιά πρέπει να είναι ενωμένα σε ένα σύνολο'
+    ],
+    fi: [
+      'Jokainen ruutu voidaan värittää mustaksi tai jättää valkoiseksi; numeron sisältävä ruutu on aina valkoinen.',
+      'Numero = mustien ruutujen määrä, jotka näkyvät tästä ruudusta ylös, alas, vasemmalle ja oikealle (näkölinja pysähtyy ensimmäiseen mustaan ruutuun).',
+      'Kaksi mustaa ruutua eivät saa olla vierekkäin sivusuunnassa tai pystysuunnassa, ja kaikkien valkoisten ruutujen on muodostettava yhtenäinen alue.'
+    ],
+    cs: [
+      'Každé pole lze vybarvit černě nebo nechat bílé; pole s číslem je vždy bílé.',
+      'Číslo = počet černých polí viditelných z tohoto pole nahoru, dolů, doleva a doprava (pohled se zastaví na prvním černém poli).',
+      'Dvě černá pole nesmí sousedit stranou a všechna bílá pole musí tvořit jeden celek.'
     ]
   },
   'lighthouses': {
@@ -11132,6 +12432,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ύφαλοι 🪨 και πλοία 🚢 είναι σκορπισμένοι στη θάλασσα· τοποθετήστε φάρους 💡 στα κενά κελιά νερού',
       'Κάθε πλοίο πρέπει να φωτίζεται από τουλάχιστον έναν φάρο (η δέσμη του πάει ευθεία πάνω, κάτω, αριστερά και δεξιά και σταματά σε ύφαλο)',
       'Δύο φάροι δεν επιτρέπεται να βλέπει ο ένας τον άλλον· φωτίστε όλα τα πλοία με φάρους που δεν συναντιούνται για να περάσετε'
+    ],
+    fi: [
+      'Merellä on hajallaan riuttoja 🪨 ja laivoja 🚢; tyhjiin vesiruutuihin on sijoitettava majakoita 💡.',
+      'Jokaisen laivan on saatava valoa vähintään yhdestä majakasta (valo kulkee suoraan ylös, alas, vasemmalle ja oikealle ja pysähtyy riuttaan).',
+      'Kaksi majakkaa eivät saa valaista toisiaan; läpäiset, kun kaikki laivat on valaistu eivätkä majakat näe toisiaan.'
+    ],
+    cs: [
+      'Po moři jsou rozesety útesy 🪨 a lodě 🚢; do prázdných vodních polí je třeba umístit majáky 💡.',
+      'Každá loď musí být osvětlena alespoň jedním majákem (světlo jde přímo nahoru, dolů, doleva a doprava a zastaví ho útes).',
+      'Dva majáky na sebe nesmí svítit; úroveň splníte, když jsou všechny lodě osvětlené a majáky se navzájem nevidí.'
     ]
   },
   'lights_out': {
@@ -11226,6 +12536,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πίνακας φώτων 5×5· το πάτημα ενός κελιού αλλάζει μαζί το ίδιο και τα τέσσερα γειτονικά του κελιά πάνω, κάτω, αριστερά, δεξιά «αναμμένο ↔ σβηστό»',
       'Κάθε πάτημα αναποδογυρίζει ταυτόχρονα αυτά τα πέντε κελιά, χωρίς εξαίρεση',
       'Σβήστε τα όλα για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
+    ],
+    fi: [
+      '5×5-valotaulu; yhden ruudun napauttaminen vaihtaa sen itsensä ja neljä viereistä ruutua ylhäällä, alhaalla, vasemmalla ja oikealla tilaa valo ↔ pimeä.',
+      'Jokainen napautus kääntää täsmälleen nämä viisi ruutua samanaikaisesti, ilman poikkeuksia.',
+      'Läpäiset, kun koko taulu on sammunut; kun siirrot loppuvat, epäonnistut.'
+    ],
+    cs: [
+      'Světelná deska 5×5; klepnutí na pole přepne jeho i čtyři sousední pole nahoru, dolů, doleva a doprava mezi stavem svítí ↔ nesvítí.',
+      'Každé kliknutí překlopí přesně těchto pět polí najednou, bez výjimky.',
+      'Úroveň splníte, když celá deska zhasne; když tahy dojdou, selžete.'
     ]
   },
   'magnets': {
@@ -11320,6 +12640,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το ταμπλό χωρίζεται σε 8 ζεύγη οριζόντιων γειτονικών κελιών, όπου κάθε ζεύγος είναι τα δύο άκρα ενός μαγνήτη',
       'Κάθε μαγνήτης πρέπει να έχει στο ένα άκρο θετικό πόλο + και στο άλλο αρνητικό πόλο −, όχι ίδιο πόλο στα δύο άκρα',
       'Ο αριθμός στην τελευταία στήλη = το πλήθος των θετικών πόλων σε αυτή τη γραμμή και ο αριθμός στην τελευταία γραμμή = το πλήθος των θετικών πόλων σε αυτή τη στήλη'
+    ],
+    fi: [
+      'Lauta on jaettu 8:aan vaakasuoraan vierekkäiseen ruutupariin, ja jokainen pari on yhden magneetin kaksi päätä.',
+      'Jokaisessa magneetissa on oltava toisessa päässä plusnapa ＋ ja toisessa miinusnapa －; molemmat päät eivät saa olla samanmerkkiset.',
+      'Oikeimman sarakkeen numero = kyseisen rivin plusnapojen määrä, ja alimman rivin numero = kyseisen sarakkeen plusnapojen määrä.'
+    ],
+    cs: [
+      'Deska je rozdělena na 8 dvojic vodorovně sousedících polí a každá dvojice tvoří dva konce jednoho magnetu.',
+      'Každý magnet musí mít na jednom konci kladný pól ＋ a na druhém záporný pól －; oba konce nesmí být stejné.',
+      'Čísla v nejpravějším sloupci = počet kladných pólů v daném řádku a čísla ve spodní řadě = počet kladných pólů v daném sloupci.'
     ]
   },
   'masyu': {
@@ -11414,6 +12744,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Χρησιμοποιήστε έναν κλειστό βρόχο που δεν διασταυρώνεται και δεν τέμνει τον εαυτό του για να περάσει από όλους τους κύκλους',
       'Στον μαύρο κύκλο ⚫ η διαδρομή πρέπει να στρίβει (τα δύο κελιά γύρω του βρίσκονται σε κάθετες μεταξύ τους κατευθύνσεις)',
       'Στον λευκό κύκλο ⚪ η διαδρομή πρέπει να είναι ευθεία (τα δύο κελιά γύρω του στην ίδια ευθεία)· κλείστε τον βρόχο με όλους τους κανόνες των κύκλων να ισχύουν για να περάσετε'
+    ],
+    fi: [
+      'Kulje yksi suljettu silmukka kaikkien ympyröiden läpi niin, ettei se risteä eikä leikkaa itseään.',
+      '⚫ Mustassa ympyrässä on käännyttävä (edellinen ja seuraava ruutu ovat sitä vasten kohtisuorassa).',
+      '⚪ Valkoisessa ympyrässä on mentävä suoraan (edellinen ja seuraava ruutu ovat samalla suoralla); läpäiset, kun silmukka sulkeutuu ja kaikki ympyräsäännöt täyttyvät.'
+    ],
+    cs: [
+      'Projděte jedním uzavřeným okruhem všechny kruhy – nesmí se křížit ani sám sebe protínat.',
+      'U ⚫ černého kruhu se musí zatočit (předchozí a následující pole jsou vůči němu kolmá).',
+      'U ⚪ bílého kruhu se musí jít rovně (předchozí a následující pole leží na jedné přímce); úroveň splníte, když se okruh uzavře a všechna pravidla kruhů platí.'
     ]
   },
   'math_maze': {
@@ -11508,6 +12848,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Προχωρήστε από την επάνω αριστερή γωνία στο 🏁 της κάτω δεξιάς γωνίας, κινούμενοι μόνο πάνω, κάτω, αριστερά και δεξιά και χωρίς να γυρίσετε πίσω',
       'Όλοι οι αριθμοί των κελιών που περνάτε αθροίζονται',
       'Όταν φτάσετε στον προορισμό, το συνολικό άθροισμα της διαδρομής πρέπει να ισούται ακριβώς με τον αριθμό στόχο· αν τον ξεπεράσετε στη μέση, αν τελειώσουν οι κινήσεις ή αν φτάσετε με λάθος άθροισμα, αποτυγχάνετε'
+    ],
+    fi: [
+      'Kulje vasemmasta yläkulmasta oikeaan alakulmaan 🏁 vain ylös, alas, vasemmalle tai oikealle äläkä palaa takaisin.',
+      'Kaikkien kuljettujen ruutujen numerot lasketaan yhteen.',
+      'Maaliin saapuessa polun summan on oltava täsmälleen tavoiteluku; kesken ylittäminen, siirtojen loppuminen tai maaliin pääsy väärällä summalla lasketaan kaikki epäonnistumisiksi.'
+    ],
+    cs: [
+      'Jděte z levého horního rohu do pravého dolního 🏁 jen nahoru, dolů, doleva nebo doprava a nevracejte se zpět.',
+      'Všechna čísla polí, kterými projdete, se sečtou.',
+      'Při dosažení cíle musí být celkový součet cesty přesně cílové číslo; překročení během cesty, vyčerpání tahů nebo doraz do cíle se špatným součtem znamenají neúspěch.'
     ]
   },
   'nurikabe': {
@@ -11602,6 +12952,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε αριθμός είναι ένα «νησί» και το πλήθος των κελιών του νησιού πρέπει να ισούται ακριβώς με αυτόν τον αριθμό',
       'Τα υπόλοιπα κελιά μαυρίζονται και όλα τα μαύρα κελιά πρέπει να σχηματίζουν ένα ενιαίο τείχος',
       'Το τείχος δεν επιτρέπεται να περιέχει ολόκληρο μαύρο μπλοκ 2×2· με 3 μη αναστρέψιμα λάθη αποτυγχάνετε'
+    ],
+    fi: [
+      'Jokainen numero on saari, ja saaren ruutujen määrän on oltava täsmälleen tuo luku.',
+      'Muut ruudut väritetään mustiksi, ja kaikkien mustien ruutujen on muodostettava yksi yhtenäinen seinä.',
+      'Seinässä ei saa olla yhtään täyttä 2×2-musta lohkoa; 3 peruuttamatonta virheliikettä ja epäonnistut.'
+    ],
+    cs: [
+      'Každé číslo je ostrov a počet polí ostrova musí být přesně roven tomuto číslu.',
+      'Ostatní pole se vybarví černě a všechna černá pole musí tvořit jednu souvislou zeď.',
+      'Ve zdi nesmí být žádný plný černý blok 2×2; po 3 nevratných chybných tazích selžete.'
     ]
   },
   'norinori': {
@@ -11696,6 +13056,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε περιοχή περιέχει ακριβώς 2 μαύρα κελιά',
       'Όλα τα μαύρα κελιά πρέπει να σχηματίζουν ζευγάρια ντόμινο (κάθε ζευγάρι οριζόντια ή κάθετα γειτονικό)',
       'Περνάτε όταν οι 4 περιοχές έχουν από 2 μαύρα κελιά και όλα τα μαύρα κελιά είναι ζευγαρωμένα· 5 μη έγκυρες κινήσεις και αποτυγχάνετε'
+    ],
+    fi: [
+      'Jokaiseen alueeseen sijoitetaan täsmälleen 2 mustaa ruutua.',
+      'Kaikkien mustien ruutujen on muodostettava pareittain dominoja (kukin pari on vaakasuoraan tai pystysuoraan vierekkäin).',
+      'Läpäiset, kun 4 alueessa on kussakin 2 mustaa ruutua ja kaikki mustat ruudut ovat pareittain; 5 laillisuuden vastaista sijoitusta ja epäonnistut.'
+    ],
+    cs: [
+      'Do každé oblasti se umístí přesně 2 černá pole.',
+      'Všechna černá pole musí vytvořit dvojice domina (každá dvojice sousedí vodorovně nebo svisle).',
+      'Úroveň splníte, když každá ze 4 oblastí má 2 černá pole a všechna černá pole tvoří dvojice; po 5 neplatných umístěních selžete.'
     ]
   },
   'shikaku': {
@@ -11790,6 +13160,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Χωρίστε ολόκληρο το ταμπλό σε ορθογώνια',
       'Κάθε ορθογώνιο περιέχει ακριβώς έναν αριθμό και το πλήθος των κελιών του ισούται με αυτόν τον αριθμό',
       'Περνάτε όταν και τα 25 κελιά καλύπτονται από νόμιμα ορθογώνια· 3 μη έγκυρες προσπάθειες και αποτυγχάνετε'
+    ],
+    fi: [
+      'Jaa koko lauta useiksi suorakaiteiksi.',
+      'Jokaisessa suorakaiteessa on oltava täsmälleen yksi numero, ja suorakaiteen ruutujen määrän on oltava yhtä suuri kuin tuo numero.',
+      'Läpäiset, kun kaikki 25 ruutua on peitetty laillisilla suorakaiteilla; 3 laillisuuden vastaista yritystä ja epäonnistut.'
+    ],
+    cs: [
+      'Rozdělte celou desku na několik obdélníků.',
+      'Každý obdélník musí obsahovat právě jedno číslo a počet jeho polí musí být roven tomuto číslu.',
+      'Úroveň splníte, když je všech 25 polí pokryto platnými obdélníky; po 3 neplatných pokusech selžete.'
     ]
   },
   'alphabet_sudoku': {
@@ -11884,6 +13264,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πλέγμα 6×6 που χρησιμοποιεί A~F αντί για αριθμούς, με κουτί 3 γραμμές × 2 στήλες',
       'Πατήστε ένα κενό κελί για να το επιλέξετε και μετά ένα γράμμα A~F από κάτω για να το βάλετε· πατήστε «✕» για διαγραφή',
       'Περνάτε όταν γεμίσουν και τα 36 κελιά χωρίς επαναλήψεις σε γραμμή, στήλη ή κουτί· 5 λάθη και αποτυγχάνετε'
+    ],
+    fi: [
+      '6×6-ruudukko, jossa numerojen sijasta käytetään kirjaimia A–F ja yksi alue on 3 riviä × 2 saraketta.',
+      'Valitse tyhjä ruutu napauttamalla ja täytä se napauttamalla alla olevaa kirjainta A–F; napauta ✕ pyyhkiäksesi.',
+      'Läpäiset, kun kaikki 36 ruutua on täytetty eikä riveissä, sarakkeissa tai alueissa ole toistoja; 5 virhettä ja epäonnistut.'
+    ],
+    cs: [
+      'Mřížka 6×6, kde se místo číslic používají písmena A–F a jeden oddíl má 3 řádky × 2 sloupce.',
+      'Klepnutím vyberte prázdné pole a vyplňte ho klepnutím na písmeno A–F dole; ✕ jím vymažete.',
+      'Úroveň splníte, když je všech 36 polí vyplněno bez opakování v řádcích, sloupcích ani oddílech; po 5 chybách selžete.'
     ]
   },
   'bridges_all': {
@@ -11978,6 +13368,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μεγαλύτερο ταμπλό 7×7 με 11 νησιά — ίδιοι κανόνες με τις «Γέφυρες», μόνο πιο πυκνό',
       'Ενώνονται μόνο νησιά στην ίδια γραμμή ή στήλη χωρίς άλλο νησί ανάμεσά τους· έως 2 γέφυρες ανά ζευγάρι, που δεν διασταυρώνονται',
       'Ο αριθμός σε κάθε νησί = το πλήθος των γεφυρών που καταλήγουν σε αυτό· ικανοποιήστε τους όλους και κρατήστε όλα τα νησιά ενωμένα για να περάσετε'
+    ],
+    fi: [
+      'Suurempi 7×7-lauta ja 11 saarta; säännöt ovat samat kuin sillat-pelissä, mutta asetelma on tiheämpi.',
+      'Yhdistää voi vain saaria, jotka ovat samalla rivillä tai sarakkeella eikä niiden välissä ole muita saaria; kahden saaren välillä saa olla enintään 2 siltaa, eivätkä sillat saa ristetä.',
+      'Saaren numero = siihen yhdistettyjen siltojen määrä; läpäiset, kun kaikki ehdot täyttyvät ja kaikki saaret ovat yhteydessä toisiinsa.'
+    ],
+    cs: [
+      'Větší deska 7×7 a 11 ostrovů – stejná pravidla jako u mostů, jen hustěji.',
+      'Spojit lze jen ostrovy ve stejném řádku nebo sloupci, mezi nimiž není jiný ostrov; mezi dvěma ostrovy mohou být nejvýše 2 mosty a mosty se nesmí křížit.',
+      'Číslo na ostrově = počet mostů, které k němu vedou; úroveň splníte, když jsou všechna čísla splněná a všechny ostrovy tvoří jeden celek.'
     ]
   },
   'fillomino': {
@@ -12072,6 +13472,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Συμπληρώστε όλα τα κενά κελιά με αριθμούς',
       'Σε κάθε συνδεδεμένη ομάδα ίδιων αριθμών, το πλήθος των κελιών πρέπει να ισούται ακριβώς με αυτόν τον αριθμό',
       'Για παράδειγμα, ο αριθμός 4 μπορεί να εμφανίζεται μόνο σε ένα μπλοκ από 4 συνδεδεμένα κελιά'
+    ],
+    fi: [
+      'Täytä kaikki tyhjät ruudut numeroilla.',
+      'Saman numeron yhtenäisessä ryhmässä on oltava täsmälleen sen numeron ilmoittama määrä ruutuja.',
+      'Esimerkiksi numero 4 saa esiintyä vain 4 ruudun yhtenäisessä palassa.'
+    ],
+    cs: [
+      'Doplňte do všech prázdných polí čísla.',
+      'Souvislý blok stejných čísel musí mít přesně tolik polí, kolik je dané číslo.',
+      'Například číslo 4 se může vyskytovat jen v bloku ze 4 spojených polí.'
     ]
   },
   'hitori_all': {
@@ -12166,6 +13576,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Προχωρημένη έκδοση του Χιτόρι σε 8×8, με τους ίδιους κανόνες όπως στο ταμπλό 5×5',
       'Μετά το μαύρισμα, οι αριθμοί που απομένουν σε κάθε γραμμή και στήλη είναι μοναδικοί',
       'Τα μαύρα κελιά δεν επιτρέπεται να εφάπτονται οριζόντια ή κάθετα και όλα τα λευκά κελιά πρέπει να είναι ενωμένα σε ένα σύνολο'
+    ],
+    fi: [
+      'Hitorin edistyneempi 8×8-versio, jossa on samat säännöt kuin pienessä 5×5-pelissä.',
+      'Mustaamisen jälkeen rivien ja sarakkeiden jäljelle jääneet numerot eivät saa toistua.',
+      'Mustat ruudut eivät saa olla vierekkäin sivusuunnassa tai pystysuunnassa, ja kaikkien valkoisten ruutujen on muodostettava yhtenäinen alue.'
+    ],
+    cs: [
+      'Pokročilejší verze Hitori 8×8 se stejnými pravidly jako u menší desky 5×5.',
+      'Po vybarvení se zbývající čísla v každém řádku a sloupci nesmí opakovat.',
+      'Černá pole nesmí sousedit stranou a všechna bílá pole musí tvořit jeden celek.'
     ]
   },
   'math_path': {
@@ -12260,6 +13680,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε πλέγμα 4×4 υπάρχουν αριθμοί ή τελεστές (+, −, ×)',
       'Ξεκινήστε από οποιοδήποτε κελί και πατήστε διαδοχικά γειτονικά κελιά για να σχηματίσετε μια διαδρομή',
       'Η διαδρομή πρέπει να εναλλάσσεται αυστηρά: «αριθμός → τελεστής → αριθμός → … → αριθμός»'
+    ],
+    fi: [
+      '4×4-ruudukon ruuduissa on numeroita tai operaattoreita (＋ － ×).',
+      'Aloita mistä tahansa ruudusta ja napauta vierekkäisiä ruutuja peräkkäin muodostaaksesi polun.',
+      'Polun on vaihdeltava tarkasti: numero → operaattori → numero → … → numero.'
+    ],
+    cs: [
+      'V polích mřížky 4×4 jsou čísla nebo operátory (＋ － ×).',
+      'Začněte v libovolném poli a postupným klepáním na sousední pole sestavte cestu.',
+      'Cesta se musí přesně střídat: číslo → operátor → číslo → … → číslo.'
     ]
   },
   'nonogram': {
@@ -12354,6 +13784,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πλέγμα 5×5 με αριθμητικές ενδείξεις στην αρχή κάθε γραμμής και στήλης',
       'Η ένδειξη δίνει τα μήκη των συνεχόμενων μαύρων τμημάτων σε αυτή τη γραμμή/στήλη (π.χ. «2 1» = 2 μαύρα κελιά, ένα κενό, μετά 1 μαύρο κελί)',
       'Ικανοποιήστε όλες τις ενδείξεις γραμμών και στηλών ώστε να αποκαλυφθεί η εικόνα για να περάσετε· 3 λάθος χρωματισμοί και αποτυγχάνετε'
+    ],
+    fi: [
+      '5×5-ruudukko, jonka rivien alussa ja sarakkeiden yläpuolella on numerovihjeet.',
+      'Vihje ilmoittaa kyseisen rivin tai sarakkeen peräkkäisten mustien jaksojen pituudet (esim. 2 1 = ensin 2 ruutua, väli, sitten 1 ruutu).',
+      'Läpäiset, kun kaikki rivi- ja sarakevihjeet täyttyvät ja kuva paljastuu; 3 väärää värittämistä ja epäonnistut.'
+    ],
+    cs: [
+      'Mřížka 5×5 s číselnými nápovědami na začátku řádků a nad sloupci.',
+      'Nápověda udává délky souvislých vybarvených úseků v daném řádku nebo sloupci (např. 2 1 = nejprve 2 pole, mezera, potom 1 pole).',
+      'Úroveň splníte, když jsou splněny všechny nápovědy řádků a sloupců a obrazec se vykreslí; po 3 chybných vybarveních selžete.'
     ]
   },
   'path_finder': {
@@ -12448,6 +13888,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Λαβύρινθος 7×7 — ταξιδέψτε από την επάνω αριστερή γωνία στην κάτω δεξιά',
       'Πατήστε γειτονικά κελιά για να κινείστε βήμα-βήμα',
       'Φτάστε στον προορισμό για να περάσετε· αν ξεπεράσετε το όριο κινήσεων, αποτυγχάνετε'
+    ],
+    fi: [
+      '7×7-sokkelo, jossa kuljetaan vasemmasta yläkulmasta oikeaan alakulmaan.',
+      'Liiku askel askeleelta napauttamalla viereisiä ruutuja.',
+      'Läpäiset, kun pääset maaliin; jos siirrot ylittävät rajan, epäonnistut.'
+    ],
+    cs: [
+      'Bludiště 7×7 – jděte z levého horního rohu do pravého dolního.',
+      'Pohybujte se krok za krokem klepáním na sousední pole.',
+      'Úroveň splníte, když dojdete do cíle; když překročíte limit tahů, selžete.'
     ]
   },
   'path_intersect': {
@@ -12542,6 +13992,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε ταμπλό 5×5 υπάρχουν 4 ζεύγη άκρων ίδιου χρώματος',
       'Ενώστε τα δύο άκρα κάθε ζεύγους με μια γραμμή',
       'Οι γραμμές δεν επιτρέπεται να μοιράζονται κελί (να διασταυρώνονται)· συνδέστε και τα 4 ζεύγη για να περάσετε'
+    ],
+    fi: [
+      '5×5-laudalla on 4 paria samanvärisiä päätepisteitä.',
+      'Yhdistä jokaisen parin molemmat päät viivalla.',
+      'Viivat eivät saa käyttää samaa ruutua (eivätkä ristetä), ja läpäiset, kun kaikki 4 paria on yhdistetty.'
+    ],
+    cs: [
+      'Na desce 5×5 jsou 4 dvojice stejně barevných koncových bodů.',
+      'Spojte oba konce každé dvojice čárou.',
+      'Čáry nesmí sdílet pole (nesmí se křížit); úroveň splníte, když jsou všechny 4 dvojice propojené.'
     ]
   },
   'pipes': {
@@ -12636,6 +14096,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σωλήνες σε πλέγμα 5×5 — το πάτημα ενός κελιού το περιστρέφει 90°',
       'Στόχος είναι να ενώσετε κάθε σύνδεσμο',
       'Κάθε άνοιγμα πρέπει να ενώνεται με το ταίρι του χωρίς διαρροή για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
+    ],
+    fi: [
+      '5×5-putkisto; ruudun napauttaminen kiertää sitä 90°.',
+      'Tavoite on saada kaikki liitännät yhdistettyä toisiinsa.',
+      'Läpäiset, kun kaikki aukot kohtaavat pareittain eikä vettä vuoda; kun siirrot loppuvat, epäonnistut.'
+    ],
+    cs: [
+      'Potrubí 5×5; klepnutím na pole ho otočíte o 90°.',
+      'Cílem je propojit všechna ústí.',
+      'Úroveň splníte, když všechna ústí do sebe zapadnou a nikde neteče; když tahy dojdou, selžete.'
     ]
   },
   'skyscrapers': {
@@ -12730,6 +14200,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πλέγμα 4×4, κάθε γραμμή και στήλη πρέπει να περιέχει 1~4 χωρίς επαναλήψεις',
       'Οι αριθμοί έξω από το πλέγμα είναι τα κτίρια που φαίνονται από εκείνη την κατεύθυνση (τα ψηλότερα κρύβουν τα πιο κοντά)',
       'Περνάτε όταν ισχύει το λατινικό τετράγωνο και όλες οι ενδείξεις των τεσσάρων πλευρών είναι σωστές· 5 λάθη και αποτυγχάνετε'
+    ],
+    fi: [
+      '4×4-ruudukon jokaiseen riviin ja sarakkeeseen on täytettävä luvut 1–4 ilman toistoja.',
+      'Laudan ulkopuolella olevat numerot kertovat, kuinka monta taloa siitä suunnasta katsottuna näkyy (korkea peittää alleen matalan).',
+      'Läpäiset, kun latinalainen neliö on voimassa ja kaikki reunavihjeet täyttyvät; 5 virheliikettä ja epäonnistut.'
+    ],
+    cs: [
+      'Do každého řádku a sloupce mřížky 4×4 doplňte čísla 1–4 bez opakování.',
+      'Čísla mimo desku říkají, kolik budov je vidět z daného směru (vyšší zakrývají nižší).',
+      'Úroveň splníte, když platí latinský čtverec a všechny okrajové nápovědy sedí; po 5 chybných tazích selžete.'
     ]
   },
   'slide_puzzle': {
@@ -12824,6 +14304,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Παζλ ολίσθησης 3×3 με τα πλακίδια 1~8 ανακατεμένα και την κάτω δεξιά γωνία κενή',
       'Πατήστε ένα πλακίδιο δίπλα στο κενό για να το γλιστρήσετε μέσα',
       'Βάλτε τους αριθμούς 1~8 πάλι στη σειρά για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
+    ],
+    fi: [
+      '3×3-liukupalapeli, jossa luvut 1–8 on sekoitettu ja oikea alakulma on tyhjä.',
+      'Napauta tyhjän ruudun vieressä olevaa palikkaa liu\'uttaaksesi sen tyhjään tilaan.',
+      'Läpäiset, kun luvut 1–8 ovat jälleen järjestyksessä; kun siirrot loppuvat, epäonnistut.'
+    ],
+    cs: [
+      'Klouzavá hra 3×3 s čísly 1–8 zamíchanými a prázdným pravým dolním rohem.',
+      'Klepněte na dlaždici vedle mezery a posunete ji do prázdného místa.',
+      'Úroveň splníte, když čísla 1–8 vrátíte do pořadí; když tahy dojdou, selžete.'
     ]
   },
   'slitherlink': {
@@ -12918,6 +14408,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ταμπλό 5×5· σχεδιάστε γραμμές στις πλευρές των κελιών για να σχηματίσετε έναν κλειστό βρόχο',
       'Ο αριθμός μέσα σε κάθε κελί = το πλήθος των πλευρών του που έχουν γραμμή',
       'Όλες οι ενδείξεις σωστές και ο βρόχος κλειστός, με έναν μόνο κύκλο, σημαίνει ότι περνάτε'
+    ],
+    fi: [
+      '5×5-ruudukko, jossa ruutujen reunoille piirretään viivoja yhdeksi suljetuksi silmukaksi.',
+      'Jokaisen ruudun numero = kuinka moni ruudun neljästä reunasta on piirretty viivalla.',
+      'Läpäiset, kun kaikki vihjeet täyttyvät, silmukka on suljettu ja silmukoita on vain yksi.'
+    ],
+    cs: [
+      'Deska 5×5, na hrany polí se kreslí čáry, které vytvoří jednu uzavřenou smyčku.',
+      'Číslo v každém poli = počet jeho čtyř hran, na kterých je nakreslená čára.',
+      'Úroveň splníte, když všechny nápovědy sedí, smyčka je uzavřená a existuje jen jeden okruh.'
     ]
   },
   'sudoku': {
@@ -13012,6 +14512,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κλασικό σουντόκου 9×9 — κάθε γραμμή και στήλη πρέπει να περιέχει 1~9 ακριβώς μία φορά',
       'Κάθε κουτί 3×3 πρέπει επίσης να περιέχει 1~9 ακριβώς μία φορά',
       'Συμπληρώστε το ταμπλό χωρίς συγκρούσεις σε γραμμή, στήλη ή κουτί για να περάσετε'
+    ],
+    fi: [
+      '9×9-sudoku, jossa jokaisella rivillä ja sarakkeella on oltava luvut 1–9 ilman toistoja.',
+      '3×3-ruutu on yksi alue, ja jokaisessa alueessa on myös oltava luvut 1–9 kukin kerran.',
+      'Läpäiset, kun ruudukko on täynnä eikä riveissä, sarakkeissa tai alueissa ole ristiriitoja.'
+    ],
+    cs: [
+      'Sudoku 9×9, každý řádek a sloupec musí obsahovat čísla 1–9 bez opakování.',
+      'Jeden oddíl má 3×3 pole a v každém oddílu musí být také čísla 1–9 každé jednou.',
+      'Úroveň splníte, když je vyplněno a v řádcích, sloupcích ani oddílech nejsou konflikty.'
     ]
   },
   'sum_snake': {
@@ -13106,6 +14616,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα φίδι ξεκινά από το κεφάλι του σε ταμπλό 4×4 και επεκτείνεται μέσα από γειτονικά κελιά',
       'Οι αριθμοί κατά μήκος της διαδρομής προστίθενται',
       'Περνάτε όταν το άθροισμα ισούται ακριβώς με τον στόχο· αν τον ξεπεράσετε σκάει και αποτυγχάνετε (όλοι οι αριθμοί είναι θετικοί και μπορείτε μόνο να κάνετε πίσω)'
+    ],
+    fi: [
+      '4×4-laudalla on käärme, joka lähtee käärmeen päästä ja jatkuu viereisiä ruutuja pitkin.',
+      'Polulla vastaan tulevat numerot lasketaan yhteen.',
+      'Läpäiset, kun summa on täsmälleen tavoitteen mukainen; jos ylität tavoitteen, käärme halkeaa ja epäonnistut (kaikki numerot ovat positiivisia, joten voit vain perua).'
+    ],
+    cs: [
+      'Na desce 4×4 je had, který začíná u hlavy a prodlužuje se přes sousední pole.',
+      'Čísla na cestě se sčítají.',
+      'Úroveň splníte, když součet přesně odpovídá cíli; pokud cíl překročíte, had praskne a selžete (všechna čísla jsou kladná, takže můžete jen couvat).'
     ]
   },
   'tangle_fix': {
@@ -13200,6 +14720,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Έξι κόμβοι σε μία σειρά, με πολλές γραμμές που διασταυρώνονται μεταξύ τους',
       'Πατήστε δύο κόμβους για να ανταλλάξετε τις θέσεις τους',
       'Μειώστε τις διασταυρώσεις στο 0 για να περάσετε· αν τελειώσουν οι κινήσεις και απομένει διασταύρωση, αποτυγχάνετε'
+    ],
+    fi: [
+      'Kuusi solmua on rivissä, ja niiden välissä on paljon toisiaan leikkaavia viivoja.',
+      'Napauta kahta solmua vaihtaaksesi niiden paikkoja.',
+      'Läpäiset, kun leikkauskohtien määrä on 0; jos siirrot loppuvat ja leikkauksia on vielä, epäonnistut.'
+    ],
+    cs: [
+      'Šest uzlů stojí v řadě a mezi nimi je mnoho vzájemně se křížících čar.',
+      'Klepnutím na dva uzly vyměníte jejich pozice.',
+      'Úroveň splníte, když počet křížení klesne na 0; pokud tahy dojdou a nějaké křížení zůstane, selžete.'
     ]
   },
   'tapa': {
@@ -13294,6 +14824,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ταμπλό 5×5· μαυρίστε μερικά κελιά',
       'Στη γειτονιά των οκτώ κελιών κάθε αριθμητικού κελιού, τα μαύρα κελιά πρέπει να σχηματίζουν συνεχόμενα τμήματα σύμφωνα με τους αριθμούς (π.χ. «1 2» = ένα τμήμα 1 κελιού, κενό, μετά ένα τμήμα 2 κελιών)',
       'Τα μαύρα κελιά πρέπει να είναι ενωμένα, χωρίς μαύρο μπλοκ 2×2, και τα αριθμητικά κελιά δεν μαυρίζονται· αν η αντίστροφη μέτρηση των 180 δευτερολέπτων φτάσει στο μηδέν, αποτυγχάνετε'
+    ],
+    fi: [
+      '5×5-lauta, jolle väritetään joitakin ruutuja mustiksi.',
+      'Jokaisen numeroruudun kahdeksan naapurin joukossa mustien ruutujen on muodostettava numeroiden mukaiset jakson pituudet (esim. 1 2 = yksi 1 ruudun jakso, väli ja sitten 2 ruudun jakso).',
+      'Mustien ruutujen on oltava yhtenäisiä, 2×2-mustaa lohkoa ei saa syntyä eikä numeroruutuja saa värittää mustiksi; kun 180 sekunnin ajastin menee nollaan, epäonnistut.'
+    ],
+    cs: [
+      'Deska 5×5, na které se některá pole vybarví černě.',
+      'V osmi sousedech každého pole s číslem musí černá pole tvořit úseky odpovídající číslicím (např. 1 2 = úsek 1 pole, mezera a potom úsek 2 pole).',
+      'Černá pole musí tvořit jeden celek, nesmí vzniknout blok 2×2 a pole s číslem nelze vybarvit černě; když 180sekundový odpočet dojde k nule, selžete.'
     ]
   },
   'tenner_grid': {
@@ -13388,6 +14928,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το ταμπλό είναι 7×7 / 10×10 / 13×13 ανάλογα με τη δυσκολία· κάθε γραμμή και στήλη πρέπει να περιέχει 0 έως N-1 ακριβώς μία φορά',
       'Πατήστε ένα κελί και μετά έναν αριθμό για να το συμπληρώσετε· αν πατήσετε ξανά τον ίδιο αριθμό, διαγράφεται',
       'Κανονικό: συμπληρώστε κάθε κελί αυτού του ταμπλό χωρίς σύγκρουση για να περάσετε· 3 συγκρούσεις και αποτυγχάνετε (ένας αριθμός που συγκρούεται δεν τοποθετείται)· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Lauta on vaikeustason mukaan 7×7 / 10×10 / 13×13; jokaisella rivillä ja sarakkeella on oltava luvut 0:sta N-1:een kukin kerran.',
+      'Valitse tyhjä ruutu napauttamalla ja täytä se napauttamalla numeronäppäimistöä; saman numeron napauttaminen uudelleen pyyhkii sen.',
+      'Normaali: läpäiset, kun kaikki tämän tason ruudut on täytetty ilman ristiriitoja; 3 ristiriitaa ja epäonnistut (ristiriitainen numero ei jää laudalle); kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Deska má podle obtížnosti 7×7 / 10×10 / 13×13; každý řádek a sloupec musí obsahovat čísla 0 až N-1 každé jednou.',
+      'Klepnutím vyberte prázdné pole a vyplňte ho klepnutím na číslo na klávesnici; opětovným klepnutím na stejné číslo ho vymažete.',
+      'Střední: úroveň splníte, když vyplníte všechna pole této desky bez konfliktů; po 3 konfliktech selžete (konfliktní číslice se na desku neuloží); počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'tents_and_trees': {
@@ -13482,6 +15032,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε ταμπλό 6×6, κάθε δέντρο χρειάζεται ακριβώς μία σκηνή δίπλα του',
       'Οι σκηνές δεν επιτρέπεται να εφάπτονται — ούτε οριζόντια, ούτε κάθετα, ούτε διαγώνια',
       'Οι αριθμοί στις άκρες δίνουν το σύνολο των σκηνών σε κάθε γραμμή/στήλη· ικανοποιήστε τα όλα για να περάσετε και 3 μη νόμιμες τοποθετήσεις σημαίνουν αποτυχία'
+    ],
+    fi: [
+      '6×6-laudalla jokaisen puun viereen on sijoitettava täsmälleen yksi teltta.',
+      'Teltat eivät saa olla vierekkäin – ei ylös, alas, vasemmalle, oikealle eikä vinottain.',
+      'Rivien ja sarakkeiden reunoilla olevat numerot ovat kyseisen rivin tai sarakkeen telttamäärä; läpäiset, kun kaikki ehdot täyttyvät, ja 3 laillisuuden vastaista sijoitusta merkitsee epäonnistumista.'
+    ],
+    cs: [
+      'Na desce 6×6 musí u každého stromu stát právě jeden stan.',
+      'Stany nesmí sousedit – ani vodorovně, svisle, ani diagonálně.',
+      'Čísla na okrajích řádků a sloupců udávají celkový počet stanů v daném řádku nebo sloupci; úroveň splníte, když vše sedí, a 3 neplatná umístění znamenají neúspěch.'
     ]
   },
   'water_sort': {
@@ -13576,6 +15136,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα χρώματα στους δοκιμαστικούς σωλήνες είναι στρωμένα σε επίπεδα',
       'Πατήστε έναν σωλήνα για να τον επιλέξετε και μετά άλλον για να ρίξετε το επάνω στρώμα — μόνο σε ίδιο χρώμα ή σε άδειο σωλήνα',
       'Κάθε σωλήνας πρέπει να μείνει με ένα χρώμα για να περάσετε· αν δεν κινείται τίποτα, αποτυγχάνετε'
+    ],
+    fi: [
+      'Koeputkissa on värejä kerroksittain päällekkäin.',
+      'Valitse putki napauttamalla ja napauta sitten toista kaataaksesi päällimmäisen kerroksen sinne (vain samanvärinen tai tyhjä putki ottaa vastaan).',
+      'Läpäiset, kun jokaisessa putkessa on enää vain yhtä väriä; jos yhtään siirtoa ei voi tehdä, epäonnistut.'
+    ],
+    cs: [
+      'Ve zkumavkách jsou barvy naskládané ve vrstvách.',
+      'Klepnutím vyberte zkumavku a poté klepněte na jinou, kam přelijete vrchní vrstvu (přijme jen stejnou barvu nebo prázdná zkumavka).',
+      'Úroveň splníte, když v každé zkumavce zbude jen jedna barva; když není možné udělat žádný tah, selžete.'
     ]
   },
   'yajilin': {
@@ -13670,6 +15240,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε λευκά κελιά για να τα μαυρίσετε',
       'Οι ενδείξεις με βέλος δεν ακυρώνονται — η καθεμία λέει πόσα μαύρα κελιά βρίσκονται προς εκείνη την κατεύθυνση',
       'Ολοκληρώστε και τους 4 γρίφους ως νόμιμους βρόχους για να περάσετε'
+    ],
+    fi: [
+      'Napauta valkoista ruutua värittääksesi sen mustaksi.',
+      'Nuolellisia vihjeruutuja ei voi perua; ne kertovat, kuinka monta mustaa ruutua kyseisessä suunnassa on.',
+      'Läpäiset, kun kaikki 4 tehtävää on tehty laillisiksi silmukoiksi.'
+    ],
+    cs: [
+      'Klepnutím na bílé pole ho vybarvíte černě.',
+      'Nápovědná pole se šipkou nelze zrušit; říkají, kolik černých polí leží v daném směru.',
+      'Úroveň splníte, když ze všech 4 úloh vytvoříte platné okruhy.'
     ]
   },
   'algebraic_balance': {
@@ -13764,6 +15344,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια γραμμική εξίσωση μίας μεταβλητής, της μορφής a·x + b = c (μπορεί να έχει και μείον)',
       'Από 4 υποψήφιες τιμές, πατήστε τη λύση του x',
       'Κανονικό: 10 ερωτήσεις συνολικά, χρειάζονται τουλάχιστον 7 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Näytöllä on yhden muuttujan lineaarinen yhtälö muodossa a·x + b = c (myös miinusmerkki voi esiintyä).',
+      'Valitse x:n ratkaisu neljästä ehdokasarvosta napauttamalla.',
+      'Normaali: yhteensä 10 kysymystä, vähintään 7 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Na obrazovce je lineární rovnice o jedné neznámé ve tvaru a·x + b = c (může se objevit i minus).',
+      'Z 4 kandidátních hodnot klepnutím vyberte řešení pro x.',
+      'Střední: celkem 10 otázek, alespoň 7 správných odpovědí úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'arithmetic_chain': {
@@ -13858,6 +15448,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ξεκινήστε από έναν αρχικό αριθμό και πατήστε τελεστές ο έναν μετά τον άλλο, το πολύ 4 βήματα',
       'Κάθε φορά που πατάτε έναν τελεστή, η τρέχουσα τιμή αλλάζει σύμφωνα με αυτόν',
       'Κανονικό: κάντε το αποτέλεσμα να πέσει ακριβώς στον αριθμό στόχο· περάστε 4 από τις 5 πίστες για να προχωρήσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Lähde aloitusluvusta ja napauta operaattoreita peräkkäin, enintään 4 askelta.',
+      'Jokainen napautettu operaattori muuttaa nykyistä lukua kerran sen mukaisesti.',
+      'Normaali: anna tuloksen osua täsmälleen tavoitelukuun; läpäiset, kun selviät 4:stä 5:stä tasosta; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Začněte z výchozího čísla a postupně klepejte na operátory, nejvýše 4 kroky.',
+      'Každý klepnutý operátor jednou změní aktuální číslo podle sebe.',
+      'Střední: přiveďte výsledek přesně na cílové číslo; úroveň splníte, když zvládnete 4 z 5 kol; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'balance_scale': {
@@ -13952,6 +15552,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το αντικείμενο που ζυγίζεται βρίσκεται στο αριστερό ταψί και το βάρος του είναι σημειωμένο',
       'Φορτώστε μόνοι σας τα σταθμά στο δεξιό ταψί — πατήστε μία φορά για να το βάλετε και ξανά για να το πάρετε πίσω',
       'Όταν τα σταθμά στο δεξιό ταψί ισούνται ακριβώς με το βάρος του αντικειμένου, περνάτε την πίστα· περάστε συνεχόμενα όσες πίστες ορίζει το επίπεδο (4 / 5 / 7 πίστες) για να ολοκληρώσετε· αν σε οποιαδήποτε πίστα το δεξιό ταψί είναι υπερφορτωμένο, η ζυγαριά γέρνει αμέσως και αποτυγχάνετε επί τόπου'
+    ],
+    fi: [
+      'Vasemmalla vaa\'alla on punnittava esine, jonka paino on jo ilmoitettu.',
+      'Valitse oikealle vaa\'alle itse punnukset – napauta lisätäksesi ja napauta uudelleen ottaaksesi pois.',
+      'Kierros menee läpi, kun oikean vaa\'an punnukset ovat täsmälleen esineen painon verran; läpäiset, kun selviät tason mukaisen määrän kierroksia (4 / 5 / 7); jos oikea puoli ylittää painon yhdessäkin kierroksessa, vaaka kääntyy heti ja epäonnistut suoraan.'
+    ],
+    cs: [
+      'Na levé misce je předmět k vážení a jeho hmotnost je již uvedena.',
+      'Pravou misku naplňte závažími sami – klepnutím přidáte, dalším klepnutím odeberete.',
+      'Kolo projde, když závaží na pravé misce přesně odpovídají hmotnosti předmětu; úroveň splníte, když zvládnete požadovaný počet kol (4 / 5 / 7); pokud pravá miska byť v jednom kole převáží, váha se okamžitě převrhne a přímo selžete.'
     ]
   },
   'base_conversion_run': {
@@ -14046,6 +15656,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μετατρέψτε μεταξύ δεκαδικού και δυαδικού, οκταδικού ή δεκαεξαδικού συστήματος',
       'Απαντήστε μία από τέσσερις επιλογές· οι σωστές απαντήσεις χτίζουν κόμπο και οι λάθος αφαιρούν 3 δευτερόλεπτα',
       'Δώστε αρκετές σωστές απαντήσεις για να περάσετε (ο αριθμός ερωτήσεων και το χρονικό όριο αλλάζουν ανάλογα με τη δυσκολία)· αν τελειώσει ο χρόνος πριν φτάσετε στον στόχο, αποτυγχάνετε'
+    ],
+    fi: [
+      'Muunna kymmenjärjestelmän ja binääri-, oktaali- tai heksadesimaalijärjestelmän välillä.',
+      'Valitse neljästä vaihtoehdosta; oikeat vastaukset kasvattavat putkea ja tuovat pisteitä, väärä vastaus vähentää 3 sekuntia.',
+      'Läpäiset, kun vastaat oikein tarpeeksi moneen kysymykseen (kysymysten määrä ja aikaraja vaihtelevat vaikeustason mukaan); jos aika loppuu ennen tavoitetta, epäonnistut.'
+    ],
+    cs: [
+      'Převádějte mezi desítkovou a binární, osmičkovou nebo šestnáctkovou soustavou.',
+      'Vyberte jednu ze čtyř odpovědí; správné odpovědi budují kombo a přidávají body, chybná odečte 3 sekundy.',
+      'Úroveň splníte s dostatkem správných odpovědí (počet otázek a časový limit se mění podle obtížnosti); když čas dojde dřív než cíl, selžete.'
     ]
   },
   'binary_code': {
@@ -14140,6 +15760,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνεται ένας αριθμός στόχος (δεκαδικός 1~255)',
       'Ανάψτε 8 διακόπτες bit για να τον σχηματίσετε — κάθε διακόπτης είναι ένα δυαδικό ψηφίο',
       'Με σωστό αποτέλεσμα προχωράτε αυτόματα στην επόμενη πίστα· περάστε 6 πίστες σωστά μέσα στον χρόνο για να ολοκληρώσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
+    ],
+    fi: [
+      'Sinulle annetaan tavoiteluku (desimaaliluku 1–255).',
+      'Sytytä 8 bittikytkintä muodostaaksesi sen – jokainen kytkin on yksi binäärinumero.',
+      'Oikea tulos siirtää automaattisesti seuraavalle tasolle; läpäiset, kun saat 6 tasoa oikein aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan).'
+    ],
+    cs: [
+      'Dostanete cílové číslo (desítkově 1–255).',
+      'Rozsviťte 8 bitových přepínačů, abyste ho složili – každý přepínač je jeden binární bit.',
+      'Správné složení automaticky postoupí na další úroveň; úroveň splníte, když v časovém limitu složíte správně 6 úrovní (časový limit se mění podle obtížnosti).'
     ]
   },
   'binomial_match': {
@@ -14234,6 +15864,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνεται το (a+b)ⁿ· η αριστερή στήλη έχει 4 όρους ανάπτυξης aᵏb^(n−k) και η δεξιά στήλη τους 4 συντελεστές ανακατεμένους',
       'Πατήστε έναν από αριστερά και έναν από δεξιά — αν το ζευγάρι είναι σωστό, κλειδώνει',
       'Ταιριάξτε και τα 4 ζευγάρια για να περάσετε· 3 λάθη και αποτυγχάνετε'
+    ],
+    fi: [
+      'Annettu (a+b)ⁿ: vasemmassa sarakkeessa on 4 kehitelmän termiä aᵏb^(n−k) ja oikeassa sarakkeessa 4 sekoitettua kerrointa.',
+      'Napauta yhtä vasemmalta ja yhtä oikealta; oikea pari lukittuu.',
+      'Läpäiset, kun kaikki 4 paria on yhdistetty; 3 virhettä ja epäonnistut.'
+    ],
+    cs: [
+      'Je dáno (a+b)ⁿ, v levém sloupci jsou 4 členy rozvoje aᵏb^(n−k) a v pravém sloupci 4 zamíchané koeficienty.',
+      'Klepněte na jeden vlevo a jeden vpravo – správná dvojice se uzamkne.',
+      'Úroveň splníte, když jsou všechny 4 dvojice spárované; po 3 chybách selžete.'
     ]
   },
   'calculation_sprint': {
@@ -14328,6 +15968,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Νοητική αριθμητική με πρόσθεση, αφαίρεση, πολλαπλασιασμό και διαίρεση, τη μία ερώτηση μετά την άλλη',
       'Απαντήστε μία από τέσσερις επιλογές· οι σωστές απαντήσεις χτίζουν κόμπο και οι λάθος αφαιρούν 3 δευτερόλεπτα',
       'Δώστε 15 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· αν τελειώσει ο χρόνος πριν φτάσετε στον στόχο, αποτυγχάνετε'
+    ],
+    fi: [
+      'Päässälaskua – yhteen-, vähennys-, kerto- ja jakolaskuja – tehtävä toisensa jälkeen.',
+      'Valitse neljästä vaihtoehdosta; oikeat vastaukset kasvattavat putkea ja tuovat pisteitä, väärä vastaus vähentää 3 sekuntia.',
+      'Läpäiset, kun vastaat oikein 15 kysymykseen aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan); jos aika loppuu ennen tavoitetta, epäonnistut.'
+    ],
+    cs: [
+      'Počítání z hlavy – sčítání, odčítání, násobení a dělení – otázka za otázkou.',
+      'Vyberte jednu ze čtyř odpovědí; správné odpovědi budují kombo a přidávají body, chybná odečte 3 sekundy.',
+      'Úroveň splníte s 15 správnými odpověďmi před vypršením času (časový limit se mění podle obtížnosti); když čas dojde dřív než cíl, selžete.'
     ]
   },
   'collatz': {
@@ -14422,6 +16072,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ξεκινήστε από έναν τυχαίο αριθμό και σε κάθε βήμα διαλέξτε τον σωστό επόμενο όρο ανάμεσα σε 4 υποψηφίους',
       'Ο κανόνας είναι απλός: ο άρτιος διαιρείται με το 2, ο περιττός πολλαπλασιάζεται επί 3 και προστίθεται 1',
       'Φτάστε στο 1 για να περάσετε· 3 λάθη και αποτυγχάνετε'
+    ],
+    fi: [
+      'Lähde satunnaisesta aloitusluvusta ja valitse jokaisella askeleella oikea seuraava termi 4 ehdokkaan joukosta.',
+      'Sääntö on yksinkertainen: parillinen luku jaetaan 2:lla, pariton kerrotaan 3:lla ja siihen lisätään 1.',
+      'Läpäiset, kun pääset 1:een asti; 3 virhettä ja epäonnistut.'
+    ],
+    cs: [
+      'Začněte z náhodného čísla a v každém kroku vyberte správný další člen ze 4 kandidátů.',
+      'Pravidlo je jednoduché: sudé číslo vydělte 2, liché vynásobte 3 a přičtěte 1.',
+      'Úroveň splníte, když dojdete až k 1; po 3 chybách selžete.'
     ]
   },
   'countdown_math': {
@@ -14516,6 +16176,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε έναν αριθμό → έναν τελεστή → άλλον έναν αριθμό και υπολογίστε βήμα-βήμα τον αριθμό στόχο',
       'Ο αριθμός στόχος εμφανίζεται στο πάνω μέρος της οθόνης και τα ενδιάμεσα αποτελέσματα διατηρούνται για τη συνέχεια',
       'Λύστε τουλάχιστον 3 ερωτήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
+    ],
+    fi: [
+      'Napauta numeroa → napauta operaattoria → napauta toista numeroa ja laske askel askeleelta tavoitelukuun.',
+      'Tavoiteluku näkyy näytön yläosassa; välitulokset säilyvät ja jatkavat laskemista.',
+      'Läpäiset, kun ratkaiset vähintään 3 tehtävää aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan).'
+    ],
+    cs: [
+      'Klepněte na číslo → klepněte na operátor → klepněte na další číslo a krok za krokem dojděte k cílovému číslu.',
+      'Cílové číslo je nahoře na obrazovce; mezivýsledky zůstávají a pokračuje se s nimi v počítání.',
+      'Úroveň splníte, když v časovém limitu vyřešíte alespoň 3 úlohy (časový limit se mění podle obtížnosti).'
     ]
   },
   'crypto_arithmetic': {
@@ -14610,6 +16280,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε μια κάθετη πράξη, κάθε γράμμα αντιπροσωπεύει ένα ψηφίο και το ίδιο γράμμα αντιπροσωπεύει πάντα το ίδιο ψηφίο',
       'Αναθέστε στα πέντε γράμματα διαφορετικά ψηφία μεταξύ τους, και το πρώτο ψηφίο ενός πολυψήφιου αριθμού δεν μπορεί να είναι 0',
       'Κανονικό: λύστε τουλάχιστον 4 από τις 5 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Laskutoimituksessa useat kirjaimet edustavat kukin yhtä numeroa, ja sama kirjain on aina sama numero.',
+      'Anna viidelle kirjaimelle toisistaan poikkeavat numerot, eikä moninumeroisen luvun ensimmäinen numero saa olla 0.',
+      'Normaali: läpäiset, kun ratkaiset 5 tehtävästä vähintään 4; tehtävien määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'V písemném součtu několik písmen zastupuje vždy jedno číslo a stejné písmeno znamená stále stejné číslo.',
+      'Přiřaďte pěti písmenům navzájem různá čísla a víceciferné číslo nesmí začínat nulou.',
+      'Střední: úroveň splníte, když z 5 úloh vyřešíte alespoň 4; počet úloh a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'digit_swap_eq': {
@@ -14704,6 +16384,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη υπάρχουν μερικές λανθασμένες εξισώσεις με «ανταλλαγμένα ψηφία»',
       'Πατήστε δύο πλακίδια ψηφίων για να ανταλλάξετε τις θέσεις τους',
       'Διορθώστε τις εξισώσεις· διορθώστε τουλάχιστον 5 μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
+    ],
+    fi: [
+      'Näytöllä on useita virheellisiä yhtälöitä, joiden numeroita on vaihdettu keskenään.',
+      'Napauta kahta numeropalikkaa vaihtaaksesi niiden paikkoja.',
+      'Korjaa yhtälöt oikeiksi; läpäiset, kun korjaat vähintään 5 aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan).'
+    ],
+    cs: [
+      'Na obrazovce je několik chybných rovnic, ve kterých jsou číslice prohozené.',
+      'Klepnutím na dvě číselné dlaždice vyměníte jejich pozice.',
+      'Opravte rovnice – úroveň splníte, když jich v časovém limitu opravíte alespoň 5 (časový limit se mění podle obtížnosti).'
     ]
   },
   'divisibility_dash': {
@@ -14798,6 +16488,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζονται ένας αριθμός και ένας διαιρέτης',
       'Αποφασίστε γρήγορα αν «διαιρείται ακριβώς» ή «δεν διαιρείται ακριβώς»',
       'Δώστε τουλάχιστον 12 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
+    ],
+    fi: [
+      'Näytöllä on luku ja jakaja.',
+      'Päätä nopeasti, meneekö jako tasan vai ei.',
+      'Läpäiset, kun vastaat oikein vähintään 12 kysymykseen aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan).'
+    ],
+    cs: [
+      'Na obrazovce je číslo a dělitel.',
+      'Rychle rozhodněte, zda se dělí beze zbytku, nebo ne.',
+      'Úroveň splníte, když v časovém limitu odpovíte správně alespoň na 12 otázek (časový limit se mění podle obtížnosti).'
     ]
   },
   'exponent_tower': {
@@ -14892,6 +16592,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται ένας πύργος δυνάμεων a^(b^c)',
       'Υπολογίστε την τιμή του και διαλέξτε μία από 4 επιλογές',
       'Κανονικό: προσοχή, υπολογίζεται από πάνω προς τα κάτω: πρώτα το b^c και μετά αυτό γίνεται ο εκθέτης. Τουλάχιστον 6 σωστές από 8 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Näytöllä on potenssitorni a^(b^c).',
+      'Laske sen arvo ja valitse yksi 4 ehdokkaasta.',
+      'Normaali: huomaa, että lasketaan ylhäältä alas: laske ensin b^c ja käytä sitä sitten eksponenttina. 8 kysymyksestä vähintään 6 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Na obrazovce je věž mocnin a^(b^c).',
+      'Vypočítejte její hodnotu a vyberte jednu ze 4 možností.',
+      'Střední: pozor, počítá se shora dolů – nejprve spočítejte b^c a potom ho použijte jako exponent. Z 8 otázek alespoň 6 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'factor_finder': {
@@ -14986,6 +16696,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη υπάρχει ένας αριθμός n, με 12 κελιά υποψήφιων αριθμών από κάτω',
       'Πατήστε όλους τους διαιρέτες του n· αν πατήσετε αριθμό που δεν είναι διαιρέτης, χάνετε μία ζωή',
       'Περάστε και τις 4 πίστες με 3 ζωές για να ολοκληρώσετε'
+    ],
+    fi: [
+      'Näytöllä on luku n, ja sen alla on 12 ehdokaslukua.',
+      'Napauta kaikki n:n tekijät; jos osut lukuun, joka ei ole tekijä, menetät yhden elämän.',
+      'Läpäiset, kun selviät 4 tasosta menettämättä kaikkia 3 elämää.'
+    ],
+    cs: [
+      'Na obrazovce je číslo n a pod ním 12 kandidátních čísel.',
+      'Klepněte na všechny dělitele čísla n; kliknutí na číslo, které dělitelem není, vás stojí jeden život.',
+      'Úroveň splníte, když zvládnete všechny 4 úrovně bez ztráty všech 3 životů.'
     ]
   },
   'fibonacci_merge': {
@@ -15080,6 +16800,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε δύο γειτονικά κελιά',
       'Αν το άθροισμα των δύο αριθμών είναι επίσης αριθμός Φιμπονάτσι, ενώνονται σε αυτό το άθροισμα και το άλλο κελί παίρνει έναν νέο αριθμό',
       'Συνδυάστε τους μέχρι να φτάσετε στο 21 για να περάσετε· 3 λάθη και αποτυγχάνετε'
+    ],
+    fi: [
+      'Napauta kahta vierekkäistä ruutua.',
+      'Jos kahden luvun summa on myös Fibonacci-luku, ne sulautuvat summaksi ja toiseen ruutuun tulee uusi luku.',
+      'Läpäiset, kun saat yhdistettyä 21:n; 3 virhettä ja epäonnistut.'
+    ],
+    cs: [
+      'Klepněte na dvě sousední pole.',
+      'Pokud je součet obou čísel také Fibonacciho číslo, spojí se do tohoto součtu a do druhého pole přijde nové číslo.',
+      'Úroveň splníte, když složíte 21; po 3 chybách selžete.'
     ]
   },
   'fraction_match': {
@@ -15174,6 +16904,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 κάρτες σχηματίζουν τέσσερα ζευγάρια — κάθε ζευγάρι είναι δύο ισοδύναμα κλάσματα (π.χ. 1/2 και 2/4)',
       'Γυρίστε δύο κάρτες τη φορά· αν ταιριάξουν, κλειδώνουν',
       'Ταιριάξτε και τα 4 ζευγάρια μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· αν λήξει ο χρόνος, αποτυγχάνετε'
+    ],
+    fi: [
+      '8 korttia muodostaa pareittain 4 paria, joista jokainen on kaksi yhtä suurta murtolukua (esim. 1/2 ja 2/4).',
+      'Käännä kaksi korttia kerrallaan; osuma lukittuu.',
+      'Läpäiset, kun saat kaikki 4 paria kokoon aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan); jos aika ylittyy, epäonnistut.'
+    ],
+    cs: [
+      '8 karet tvoří čtyři dvojice a každá dvojice jsou dva rovnocenné zlomky (např. 1/2 a 2/4).',
+      'Otáčejte dvě karty najednou; správná dvojice se uzamkne.',
+      'Úroveň splníte, když v časovém limitu spárujete všechny 4 dvojice (časový limit se mění podle obtížnosti); při překročení času selžete.'
     ]
   },
   'inequality_dash': {
@@ -15268,6 +17008,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια ανίσωση ax + c ⋚ k',
       'Λύστε την ως εύρος τιμών για το x και διαλέξτε μία από τέσσερις απαντήσεις',
       'Δώστε 8 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· αν τελειώσει ο χρόνος πριν φτάσετε στον στόχο, αποτυγχάνετε'
+    ],
+    fi: [
+      'Näytöllä on epäyhtälö ax + c ⋚ k.',
+      'Ratkaise se x:n vaihteluväliksi ja valitse yksi neljästä.',
+      'Läpäiset, kun vastaat oikein 8 kysymykseen aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan); jos aika loppuu ennen tavoitetta, epäonnistut.'
+    ],
+    cs: [
+      'Na obrazovce je nerovnice ax + c ⋚ k.',
+      'Vyřešte ji na rozsah pro x a vyberte jednu ze čtyř odpovědí.',
+      'Úroveň splníte s 8 správnými odpověďmi v časovém limitu (časový limit se mění podle obtížnosti); když čas vyprší před dosažením cíle, selžete.'
     ]
   },
   'magic_squares': {
@@ -15362,6 +17112,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 κελιά λείπουν από ένα μαγικό τετράγωνο 3×3 — διαλέξτε αριθμούς από τον δίσκο για να τα συμπληρώσετε',
       'Αφού συμπληρωθεί, ελέγχεται αν και οι οκτώ γραμμές (3 σειρές + 3 στήλες + 2 διαγώνιοι) έχουν το ίδιο άθροισμα',
       'Περάστε 3 πίστες μέσα στον χρόνο για να ολοκληρώσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· αν λήξει ο χρόνος ή κάνετε 4 λάθη, αποτυγχάνετε'
+    ],
+    fi: [
+      '3×3-taikaneliöstä puuttuu 4 ruutua; valitse luvut tarjottimelta ja täytä ne takaisin.',
+      'Kun se on täynnä, tarkistetaan, ovatko kaikkien kahdeksan linjan (3 riviä + 3 saraketta + 2 lävistäjää) summat yhtä suuret.',
+      'Läpäiset, kun selviät 3 tasoa aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan); ajan ylittyminen tai 4 virhettä merkitsee epäonnistumista.'
+    ],
+    cs: [
+      'Z magického čtverce 3×3 chybí 4 pole – vyberte čísla z tácu a doplňte je zpět.',
+      'Po vyplnění se ověří, zda všech osm linií (3 řádky + 3 sloupce + 2 diagonály) má stejný součet.',
+      'Úroveň splníte, když v časovém limitu zvládnete 3 úrovně (časový limit se mění podle obtížnosti); překročení času nebo 4 chyby znamenají neúspěch.'
     ]
   },
   'mental_abacus': {
@@ -15456,6 +17216,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια σειρά αριθμών που προστίθενται και αφαιρούνται διαδοχικά (τοποθετημένοι σαν χάντρες αβάκου)',
       'Υπολογίστε νοητικά το τελικό αποτέλεσμα πέντε αριθμών που προστίθενται και αφαιρούνται διαδοχικά',
       'Απαντήστε μία από τέσσερις επιλογές· δώστε 8 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
+    ],
+    fi: [
+      'Näytöllä on peräkkäin yhteen- ja vähennyslaskuja (helmitaulun tavoin rivitettynä).',
+      'Laske päässä viiden luvun yhteen- ja vähennyslaskun lopputulos.',
+      'Valitse yksi neljästä; läpäiset, kun vastaat oikein 8 kysymykseen aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan).'
+    ],
+    cs: [
+      'Na obrazovce je řada sčítání a odčítání (rozložená jako korálky na počítadle).',
+      'Vypočítejte z hlavy konečný výsledek řetězce pěti čísel.',
+      'Vyberte jednu ze čtyř odpovědí; úroveň splníte s 8 správnými odpověďmi v časovém limitu (časový limit se mění podle obtížnosti).'
     ]
   },
   'mental_calendar': {
@@ -15550,6 +17320,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνεται μια ημερομηνία (οποιαδήποτε ημέρα μεταξύ του 1995 και του 2035)',
       'Από τις επτά ημέρες της εβδομάδας, διαλέξτε ποια ημέρα ήταν πραγματικά',
       'Δώστε 6 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
+    ],
+    fi: [
+      'Sinulle annetaan päivämäärä (mikä tahansa päivä vuosien 1995 ja 2035 väliltä).',
+      'Valitse seitsemästä viikonpäivästä se, joka päivämäärällä todella oli.',
+      'Läpäiset, kun vastaat oikein 6 kysymykseen aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan).'
+    ],
+    cs: [
+      'Dostanete datum (libovolný den mezi lety 1995 a 2035).',
+      'Ze sedmi dnů v týdnu vyberte ten, který danému datu skutečně odpovídá.',
+      'Úroveň splníte s 6 správnými odpověďmi v časovém limitu (časový limit se mění podle obtížnosti).'
     ]
   },
   'modulo_clock': {
@@ -15644,6 +17424,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τώρα είναι N η ώρα — τι ώρα θα είναι σε M ώρες (ή πριν από M ώρες);',
       'Υπολογίστε με modulo 12 — μετά το 12 ο κύκλος ξαναρχίζει',
       'Κανονικό: 8 ερωτήσεις με τέσσερις επιλογές η καθεμία· τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Kello on nyt N, paljonko kello on M tunnin kuluttua (tai M tuntia sitten)?',
+      'Laske modulo 12 – 12:n jälkeen kello kiertyy takaisin alkuun.',
+      'Normaali: valitse yksi neljästä, yhteensä 8 kysymystä; vähintään 6 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Teď je N hodin – kolik bude hodin za M hodin (nebo před M hodinami)?',
+      'Počítejte modulo 12 – po 12. hodině se ciferník vrátí na začátek.',
+      'Střední: výběr jedné ze čtyř odpovědí, celkem 8 otázek; alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'number_bonds': {
@@ -15738,6 +17528,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένας αριθμός στόχος πρέπει να χωριστεί σε δύο μέρη',
       'Το ένα μέρος δίνεται ήδη — συμπληρώστε το άλλο μέρος από τέσσερις επιλογές',
       'Κανονικό: 10 ερωτήσεις συνολικά, τουλάχιστον 8 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Tavoiteluku on jaettava kahteen osaan.',
+      'Toinen osa on jo annettu; valitse toinen osa neljästä vaihtoehdosta.',
+      'Normaali: yhteensä 10 kysymystä, vähintään 8 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Cílové číslo se musí rozdělit na dvě části.',
+      'Jedna část je již dána – doplňte druhou ze čtyř možností.',
+      'Střední: celkem 10 otázek, alespoň 8 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'numerical_estimation': {
@@ -15832,6 +17632,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνεται μια παράσταση πολλαπλασιασμού, διαίρεσης ή ποσοστού',
       'Δεν χρειάζεται ακριβής τιμή — διαλέξτε την πιο κοντινή εκτίμηση από τέσσερις επιλογές',
       'Ο αριθμός ερωτήσεων εξαρτάται από τη δυσκολία (6 / 8 / 10 ερωτήσεις)· χρειάζονται περίπου εβδομήντα τοις εκατό σωστές για να περάσετε'
+    ],
+    fi: [
+      'Sinulle annetaan kerto-, jako- tai prosenttilasku.',
+      'Tarkkaa arvoa ei tarvitse laskea – valitse neljästä vaihtoehdosta lähin arvio.',
+      'Kysymysten määrä riippuu vaikeustasosta (6 / 8 / 10 kysymystä), ja noin 70 % oikein läpäisee.'
+    ],
+    cs: [
+      'Dostanete výraz s násobením, dělením nebo procenty.',
+      'Přesnou hodnotu počítat nemusíte – ze čtyř možností vyberte nejbližší odhad.',
+      'Počet otázek závisí na obtížnosti (6 / 8 / 10 otázek) a k úspěchu stačí zhruba 70 % správných odpovědí.'
     ]
   },
   'percentage_peak': {
@@ -15926,6 +17736,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Απαντήστε συνεχόμενα ερωτήσεις ποσοστών μέσα στον χρόνο — βρείτε ένα ποσοστό ή βρείτε το μερίδιο (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)',
       'Απαντήστε μία από τέσσερις επιλογές',
       'Δώστε 12 σωστές απαντήσεις για να περάσετε· αν μηδενιστεί ο χρόνος χωρίς να φτάσετε στον στόχο, αποτυγχάνετε'
+    ],
+    fi: [
+      'Vastaa prosenttitehtäviin putkeen aikarajan puitteissa: laske, kuinka monta prosenttia jokin on, tai selvitä osuus (aikaraja vaihtelee vaikeustason mukaan).',
+      'Valitse yksi neljästä.',
+      'Läpäiset, kun vastaat oikein 12 kysymykseen; jos aika menee nollaan ennen tavoitetta, epäonnistut.'
+    ],
+    cs: [
+      'Odpovídejte v časovém limitu nonstop na procentové otázky: zjistěte, kolik procent to je, nebo určete podíl (časový limit se mění podle obtížnosti).',
+      'Vyberte jednu ze čtyř odpovědí.',
+      'Úroveň splníte s 12 správnými odpověďmi; když čas dojde na nulu před dosažením cíle, selžete.'
     ]
   },
   'algebraic_inequality_solver': {
@@ -16020,6 +17840,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια γραμμική ανίσωση μίας μεταβλητής',
       'Βρείτε το σύνολο λύσεων και πατήστε το σωστό ανάμεσα σε 4 σύνολα λύσεων',
       'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 10 ερωτήσεις)· χρειάζονται περίπου επτά στις δέκα σωστές για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä on yhden muuttujan lineaarinen epäyhtälö.',
+      'Laske sen ratkaisujoukko ja napauta oikea 4 ratkaisujoukon joukosta.',
+      'Kysymysten määrä vaihtelee vaikeustason mukaan (Normaali: 10 kysymystä); noin 70 % oikein läpäisee.'
+    ],
+    cs: [
+      'Na obrazovce je lineární nerovnice o jedné neznámé.',
+      'Vypočítejte její množinu řešení a klepnutím vyberte správnou ze 4 možností.',
+      'Počet otázek se mění podle obtížnosti (Střední: 10 otázek); k úspěchu stačí zhruba 70 % správných odpovědí.'
     ]
   },
   'base_shift': {
@@ -16114,6 +17944,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στη βάση b, «μετακινήστε έναν αριθμό αριστερά κατά k θέσεις», δηλαδή προσθέστε k μηδενικά (0) στο τέλος του',
       'Διαλέξτε τη δεκαδική του τιμή — η προσθήκη k μηδενικών (0) ισοδυναμεί με πολλαπλασιασμό επί b στη δύναμη k',
       'Κανονικό: τέσσερις επιλογές, 10 ερωτήσεις· τουλάχιστον 7 σωστές για να περάσετε, αλλά 3 λάθη και αποτυγχάνετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Siirretään lukua kantalukuun b nähden vasemmalle k paikkaa eli lisätään loppuun k nollaa.',
+      'Valitse sitä vastaava desimaaliarvo – k:n nollan lisääminen vastaa kertomista b:llä k:nteen potenssiin.',
+      'Normaali: neljä vaihtoehtoa, 10 kysymyksestä vähintään 7 oikein läpäisee; 3 väärää vastausta ja epäonnistut; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Číslo v soustavě o základu b se posune doleva o k míst – na konec se přidá k nul.',
+      'Vyberte jeho desítkovou hodnotu – přidání k nul znamená vynásobení b na k-tou.',
+      'Střední: čtyři možnosti, z 10 otázek alespoň 7 správně úroveň splní; po 3 chybných odpovědích však selžete; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'binary_matrix_rank': {
@@ -16208,6 +18048,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνεται ένας πίνακας 4×4 με 0 και 1',
       'Βρείτε την τάξη του modulo 2 (GF(2)), δηλαδή τον αριθμό των μη μηδενικών γραμμών μετά την απαλοιφή Γκάους',
       'Κανονικό: modulo 2 η «απαλοιφή ίδιας στήλης» είναι απλώς bitwise XOR· τέσσερις επιλογές, 8 ερωτήσεις, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Sinulle annetaan 4×4-matriisi, jossa on 0 ja 1.',
+      'Laske sen aste modulo 2 (GF(2)), eli nollasta poikkeavien rivien määrä Gaussin eliminoinnin jälkeen.',
+      'Normaali: modulo 2 -laskennassa saman sarakkeen kumoaminen on bittitason XOR; neljä vaihtoehtoa, 8 kysymyksestä vähintään 6 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Dostanete matici 4×4 složenou z 0 a 1.',
+      'Vypočítejte její hodnost nad modulo 2 (GF(2)), tedy počet nenulových řádků po Gaussově eliminaci.',
+      'Střední: v modulo 2 je rušení stejného sloupce bitový XOR; čtyři možnosti, z 8 otázek alespoň 6 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'binary_scale_balance': {
@@ -16302,6 +18152,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το δεξιό ταψί έχει μόνο από ένα σταθμά για τις τιμές 1, 2, 4, 8, 16, 32 και 64',
       'Κάθε σταθμά «μέσα = 1, έξω = 0»· ρυθμίστε τους διακόπτες ώστε το σύνολο να ισούται ακριβώς με το βάρος του αντικειμένου',
       'Περάστε συνεχόμενα όσες πίστες ορίζει το επίπεδο (4 / 6 / 8 πίστες) για να ολοκληρώσετε· αν σε οποιαδήποτε πίστα υπερφορτωθεί, η ζυγαριά γέρνει αμέσως και αποτυγχάνετε επί τόπου'
+    ],
+    fi: [
+      'Oikealla vaa\'alla on vain yksi punnus kutakin painoa: 1, 2, 4, 8, 16, 32 ja 64.',
+      'Kukin punnus on laitettu = 1 tai pois = 0; aseta kytkimet niin, että summa on täsmälleen esineen paino.',
+      'Läpäiset, kun selviät tason mukaisen määrän kierroksia putkeen (4 / 6 / 8); jos jokin kierros ylittää painon, vaaka kääntyy heti ja epäonnistut suoraan.'
+    ],
+    cs: [
+      'Pravá miska má pouze po jednom závaží 1, 2, 4, 8, 16, 32 a 64.',
+      'Každé závaží je vloženo = 1, vyjmuto = 0; přepněte spínače tak, aby součet přesně odpovídal hmotnosti předmětu.',
+      'Úroveň splníte, když v řadě zvládnete požadovaný počet kol (4 / 6 / 8); pokud kterékoli kolo převáží, váha se okamžitě převrhne a přímo selžete.'
     ]
   },
   'common_denominator': {
@@ -16396,6 +18256,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνονται δύο κλάσματα',
       'Διαλέξτε τον ελάχιστο κοινό παρονομαστή τους (το ελάχιστο κοινό πολλαπλάσιο = γινόμενο των δύο παρονομαστών ÷ τον μέγιστο κοινό διαιρέτη)',
       'Κανονικό: τέσσερις επιλογές και μετά την επιλογή εμφανίζονται και τα κλάσματα με κοινό παρονομαστή· τουλάχιστον 6 σωστές από 8 για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Sinulle annetaan kaksi murtolukua.',
+      'Valitse niiden pienin yhteinen nimittäjä (pienin yhteinen monikerta = nimittäjien tulo ÷ suurin yhteinen tekijä).',
+      'Normaali: neljä vaihtoehtoa, ja valinnan jälkeen näytetään myös lavennettu tulos; 8 kysymyksestä vähintään 6 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Dostanete dva zlomky.',
+      'Vyberte jejich nejmenší společný jmenovatel (nejmenší společný násobek = součin obou jmenovatelů ÷ největší společný dělitel).',
+      'Střední: čtyři možnosti a po výběru se zobrazí i převedené zlomky; z 8 otázek alespoň 6 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'fraction_matcher': {
@@ -16490,6 +18360,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνεται ένα κλάσμα',
       'Από τέσσερα κλάσματα διαλέξτε αυτό που ισούται με αυτό (π.χ. 1/2 και 2/4)',
       'Κανονικό: 8 ερωτήσεις συνολικά, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Sinulle annetaan yksi murtoluku.',
+      'Valitse neljästä murtoluvusta se, joka on yhtä suuri (esim. 1/2 ja 2/4).',
+      'Normaali: yhteensä 8 kysymystä, vähintään 6 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Je zadaný jeden zlomek.',
+      'Ze čtyř zlomků vyberte ten, který je rovnocenný (např. 1/2 a 2/4).',
+      'Střední: celkem 8 otázek, alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'fractional_pizza': {
@@ -16584,6 +18464,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Η ερώτηση δίνει ένα κλάσμα',
       'Ανάψτε τόσες φέτες πίτσας όσες λέει το κλάσμα και πατήστε «Επιβεβαίωση» για έλεγχο',
       'Ο αριθμός γύρων εξαρτάται από τη δυσκολία (Εύκολο 4, Κανονικό 6, Δύσκολο 8) — φτάστε στο όριο επιτυχίας (3, 5 ή 7) για να περάσετε'
+    ],
+    fi: [
+      'Tehtävässä annetaan murtoluku.',
+      'Valaise murtoluvun mukainen määrä pizzaviipaleita ja tarkista napauttamalla vahvistus.',
+      'Tehtävien määrä riippuu vaikeustasosta (Helppo 4 / Normaali 6 / Vaikea 8); läpäiset, kun oikeita vastauksia on läpäisyrajan verran (3 / 5 / 7).'
+    ],
+    cs: [
+      'Úloha zadá zlomek.',
+      'Rozsviťte odpovídající počet kousků pizzy podle daného zlomku a potvrďte klepnutím na Potvrdit.',
+      'Počet otázek závisí na obtížnosti (Lehká 4 / Střední 6 / Těžká 8); úroveň splníte, když správnými odpověďmi dosáhnete hranice (3 / 5 / 7).'
     ]
   },
   'inequality_balance_ops': {
@@ -16678,6 +18568,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε πλευρά της ζυγαριάς έχει μια παράσταση',
       'Συγκρίνετε τα δύο και διαλέξτε το σωστό <, = ή >',
       'Κανονικό: 8 ερωτήσεις συνολικά, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Vaa\'an kummallakin puolella on lauseke.',
+      'Vertaa niiden suuruutta ja valitse oikea merkki <, = tai >.',
+      'Normaali: yhteensä 8 kysymystä, vähintään 6 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Na každé misce váhy je jeden výraz.',
+      'Porovnejte je a vyberte správné <, = nebo >.',
+      'Střední: celkem 8 otázek, alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'matrix_multiplier': {
@@ -16772,6 +18672,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνονται δύο πίνακες 2×2, A και B',
       'Βρείτε ένα συγκεκριμένο στοιχείο του γινομένου C — η αντίστοιχη γραμμή του A και στήλη του B φωτίζονται',
       'Δώστε 8 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· όταν ο χρόνος μηδενιστεί, αποτυγχάνετε'
+    ],
+    fi: [
+      'Sinulle annetaan kaksi 2×2-matriisia, A ja B.',
+      'Laske tulon C määrätty alkio – A:n kyseinen rivi ja B:n kyseinen sarake korostetaan.',
+      'Läpäiset, kun vastaat oikein 8 kysymykseen aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan); kun aika menee nollaan, epäonnistut.'
+    ],
+    cs: [
+      'Dostanete dvě matice 2×2, A a B.',
+      'Vypočítejte určený prvek součinu C – odpovídající řádek matice A a sloupec matice B se zvýrazní.',
+      'Úroveň splníte s 8 správnými odpověďmi v časovém limitu (časový limit se mění podle obtížnosti); když čas dojde na nulu, selžete.'
     ]
   },
   'matrix_multiplier_match': {
@@ -16870,6 +18780,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αριστερά υπάρχουν 3 εκφράσεις «A × B» και κάτω 3 πίνακες γινομένων ανακατεμένοι',
       'Πατήστε έναν από αριστερά και έναν από δεξιά — αν το ζευγάρι είναι σωστό, κλειδώνει',
       'Ολοκληρώστε 3 πίνακες (ο καθένας με 3 ζευγάρια) μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
+    ],
+    fi: [
+      'Vasemmalla on 3 A × B -lauseketta ja alla 3 sekoitetussa järjestyksessä olevaa tulomatriisia.',
+      'Napauta yhtä vasemmalla ja yhtä oikealla; oikea pari lukittuu.',
+      'Läpäiset, kun saat valmiiksi 3 tehtävätaulua (kussakin 3 paria) aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan).'
+    ],
+    cs: [
+      'Vlevo jsou 3 výrazy A × B a dole 3 zamíchané matice součinu.',
+      'Klepněte na jeden vlevo a jeden vpravo – správná dvojice se uzamkne.',
+      'Úroveň splníte, když v časovém limitu dokončíte 3 tabule (na každé 3 dvojice) (časový limit se mění podle obtížnosti).'
     ]
   },
   'matrix_reasoning': {
@@ -16968,6 +18888,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα πλέγμα αριθμών 3×3 με ένα κελί να λείπει',
       'Σε κάθε γραμμή ο τρίτος αριθμός προκύπτει από τους δύο πρώτους με τον ίδιο κανόνα',
       'Βρείτε τον κανόνα και συμπληρώστε το κενό· δώστε 8 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
+    ],
+    fi: [
+      '3×3-numeroruudukko, josta yksi ruutu on poistettu.',
+      'Jokaisen rivin kolmas luku on saatu kahdesta ensimmäisestä samalla säännöllä.',
+      'Selvitä tämä sääntö ja täytä puuttuva ruutu; läpäiset, kun vastaat oikein 8 kysymykseen aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan).'
+    ],
+    cs: [
+      'Číselná mřížka 3×3, ve které jedno pole chybí.',
+      'Třetí číslo v každém řádku vzniká z prvních dvou podle stejného pravidla.',
+      'Najděte toto pravidlo a doplňte chybějící pole; úroveň splníte s 8 správnými odpověďmi v časovém limitu (časový limit se mění podle obtížnosti).'
     ]
   },
   'modular_clock_arithmetic': {
@@ -17066,6 +18996,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα ρολόι δείχνει κάποια ώρα',
       'Προχωρήστε ή γυρίστε πίσω ορισμένες ώρες και διαλέξτε πού καταλήγει ο δείκτης (modulo 12)',
       'Δώστε αρκετές σωστές απαντήσεις για να περάσετε (ο αριθμός ερωτήσεων και το χρονικό όριο αλλάζουν ανάλογα με τη δυσκολία)· όταν ο χρόνος μηδενιστεί, αποτυγχάνετε'
+    ],
+    fi: [
+      'Kellotaulu osoittaa jotain tuntia.',
+      'Siirrä kelloa eteen- tai taaksepäin tietty määrä tunteja ja valitse, mihin kohtaan se lopulta osuu (modulo 12).',
+      'Läpäiset, kun vastaat oikein tarpeeksi moneen kysymykseen (kysymysten määrä ja aikaraja vaihtelevat vaikeustason mukaan); kun aika menee nollaan, epäonnistut.'
+    ],
+    cs: [
+      'Ciferník ukazuje určitou hodinu.',
+      'Posuňte ručičky dopředu nebo dozadu o daný počet hodin a vyberte, na kterou hodinu nakonec ukáží (modulo 12).',
+      'Úroveň splníte s dostatkem správných odpovědí (počet otázek a časový limit se mění podle obtížnosti); když čas dojde na nulu, selžete.'
     ]
   },
   'modulo_path': {
@@ -17160,6 +19100,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε πλέγμα 5×5 κρύβεται μια διαδρομή και η αρχή της δίνεται',
       'Κάθε φορά μπορείτε να κινηθείτε μόνο σε γειτονικό κελί πάνω, κάτω, αριστερά ή δεξιά με τιμή ακριβώς +1 (μετά το 8 επιστρέφει στο 0)',
       'Διαβείτε ολόκληρη τη διαδρομή· 6 κελιά σημαίνουν ότι περνάτε, ενώ 3 λάθος βήματα σημαίνουν αποτυχία'
+    ],
+    fi: [
+      '5×5-ruudukkoon on kätketty polku, ja lähtöpiste on annettu.',
+      'Voit siirtyä vain sellaiseen ylös, alas, vasemmalle tai oikealle viereiseen ruutuun, jonka arvo on täsmälleen +1 (8:n jälkeen palataan 0:aan).',
+      'Kulje koko polku; 6 ruutua läpäisee, ja 3 väärää askelta tarkoittaa epäonnistumista.'
+    ],
+    cs: [
+      'V mřížce 5×5 se skrývá cesta a její start je zadán.',
+      'Smíte jít jen na sousední pole nahoru, dolů, doleva nebo doprava, jehož hodnota je přesně +1 (po 8 se pokračuje od 0).',
+      'Projděte celou cestu – 6 polí znamená splnění a 3 chybné kroky neúspěch.'
     ]
   },
   'number_bonds_all': {
@@ -17254,6 +19204,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ο στόχος είναι n, και κάθε αριθμός από το 1 έως το n εμφανίζεται δύο φορές στο ταμπλό',
       'Πατήστε δύο πλακίδια κάθε φορά· αν το άθροισμά τους = n, σχηματίζεται ένα ζευγάρι και τα δύο ακυρώνονται αμέσως',
       'Βρείτε όλους τους συνδυασμούς για να περάσετε· 3 λάθος πατήματα και αποτυγχάνετε'
+    ],
+    fi: [
+      'Tavoiteluku on n, ja laudalla jokainen luku 1:stä n:ään esiintyy kahdesti.',
+      'Napauta kahta palikkaa; jos niiden summa = n, ne muodostavat parin ja poistuvat heti.',
+      'Läpäiset, kun löydät kaikki parit; 3 väärää napautusta ja epäonnistut.'
+    ],
+    cs: [
+      'Cílové číslo je n a na desce se každé číslo od 1 do n objeví dvakrát.',
+      'Klepněte na dvě dlaždice – pokud je jejich součet = n, vytvoří dvojici a obě okamžitě zmizí.',
+      'Úroveň splníte, když najdete všechna spárování; po 3 chybných kliknutích selžete.'
     ]
   },
   'pattern_sequence_draw': {
@@ -17348,6 +19308,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πλέγμα 3×3 με αρίθμηση από το 1 έως το 9',
       'Ξεκινήστε από το 1 και προχωράτε k κελιά κάθε φορά (μετά το 9 επιστρέφετε στο 1) — πατήστε τα κελιά με αυτή τη σειρά',
       'Ανάψτε και τα 9 κελιά με τη σωστή σειρά για να περάσετε· 3 λάθος πατήματα και αποτυγχάνετε'
+    ],
+    fi: [
+      '3×3-ruudukko on numeroitu 1:stä 9:ään.',
+      'Aloita 1:stä ja etene joka kerta k ruutua (9:n jälkeen palataan 1:een) ja napauta ruutuja tässä järjestyksessä.',
+      'Läpäiset, kun kaikki 9 ruutua on sytytetty järjestyksessä; 3 väärää napautusta ja epäonnistut.'
+    ],
+    cs: [
+      'Mřížka 3×3 je očíslována od 1 do 9.',
+      'Začněte od 1 a pokaždé postupte o k polí (po 9 se vrací 1) – klepejte na pole v tomto pořadí.',
+      'Úroveň splníte, když všech 9 polí rozsvítíte ve správném pořadí; po 3 chybných kliknutích selžete.'
     ]
   },
   'percentage_shopping': {
@@ -17442,6 +19412,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζονται η αρχική τιμή και η έκπτωση ενός προϊόντος',
       'Υπολογίστε την τιμή μετά την έκπτωση και διαλέξτε την από 4 επιλογές',
       'Κανονικό: 6 προϊόντα συνολικά, τουλάχιστον 5 σωστά για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Näytöllä on tuotteen alkuperäinen hinta ja alennus.',
+      'Laske alennettu hinta ja valitse se 4 vaihtoehdosta.',
+      'Normaali: yhteensä 6 tuotetta, vähintään 5 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Na obrazovce je původní cena výrobku a sleva.',
+      'Vypočítejte cenu po slevě a vyberte ji ze 4 možností.',
+      'Střední: celkem 6 výrobků, alespoň 5 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'prime_factor_trees': {
@@ -17536,6 +19516,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται ένας σύνθετος αριθμός που πρέπει να αναλυθεί σε πρώτους παράγοντες',
       'Κάθε φορά διαλέξτε έναν πρώτο αριθμό που τον διαιρεί ακριβώς και συνεχίστε μέχρι τέλους',
       'Κανονικό: διασπάστε σωστά 4 από τα 5 δέντρα πρώτων παραγόντων για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Näytöllä on yhdistetty luku, joka on purettava alkutekijöihinsä.',
+      'Valitse joka kerta alkuluku, joka jakaa sen, ja jatka loppuun asti.',
+      'Normaali: läpäiset, kun saat 5 alkutekijäpuusta vähintään 4 oikein purettua; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Na obrazovce je složené číslo, které je třeba rozložit na prvočinitele.',
+      'Pokaždé vyberte prvočíslo, které ho dělí, a pokračujte až do konce.',
+      'Střední: úroveň splníte, když správně rozložíte 4 z 5 stromů prvočinitelů; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'prime_gap_hunt': {
@@ -17630,6 +19620,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Βρείτε τη διαφορά ανάμεσα σε δύο διαδοχικούς πρώτους αριθμούς',
       'Για παράδειγμα, ανάμεσα στο 7 και το 11 υπάρχει διαφορά 4',
       'Κανονικό: 10 ερωτήσεις συνολικά, τουλάχιστον 7 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Etsi kahden peräkkäisen alkuluvun erotus.',
+      'Esimerkiksi 7:n ja 11:n välissä on 4.',
+      'Normaali: yhteensä 10 kysymystä, vähintään 7 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Najděte rozdíl mezi dvěma sousedními prvočísly.',
+      'Například mezi 7 a 11 je rozdíl 4.',
+      'Střední: celkem 10 otázek, alespoň 7 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'prime_hunter': {
@@ -17724,6 +19724,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα πλέγμα αριθμών 5×5',
       'Πατήστε όλους τους πρώτους αριθμούς που περιέχει και προσέξτε να μην πατήσετε σύνθετο αριθμό',
       'Πιάστε 2 γύρους για να περάσετε (ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία: 2 / 3 / 4 γύροι)'
+    ],
+    fi: [
+      '5×5-numeroruudukko.',
+      'Napauta kaikki siinä olevat alkuluvut ja varo osumasta yhdistettyihin lukuihin.',
+      'Läpäiset, kun olet metsästänyt 2 kierrosta (kierrosten määrä vaihtelee vaikeustason mukaan: 2 / 3 / 4).'
+    ],
+    cs: [
+      'Číselná mřížka 5×5.',
+      'Naklepejte všechna prvočísla v ní a dávejte pozor, ať neklepnete na číslo složené.',
+      'Úroveň splníte, když ulovíte 2 kola (počet kol se mění podle obtížnosti: 2 / 3 / 4).'
     ]
   },
   'pythagorean_triple_builder': {
@@ -17818,6 +19828,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρέπει να κατασκευάσετε μια πυθαγόρεια τριάδα — τρεις πλευρές που ικανοποιούν a² + b² = c²',
       'Συνθέστε τα μήκη των τριών πλευρών όπως ζητά η ερώτηση',
       'Οι γύροι εξαρτώνται από τη δυσκολία (Εύκολο 4, Κανονικό 6, Δύσκολο 8) — φτάστε στο όριο επιτυχίας (3, 5 ή 7) για να περάσετε'
+    ],
+    fi: [
+      'Rakenna Pythagoraan kolmikko (kolme sivua, joille pätee a² + b² = c²).',
+      'Kokoa tehtävän vaatimat kolme sivun pituutta.',
+      'Kierrosten määrä riippuu vaikeustasosta (Helppo 4 / Normaali 6 / Vaikea 8); läpäiset, kun ratkaisuja on läpäisyrajan verran (3 / 5 / 7).'
+    ],
+    cs: [
+      'Sestavte Pythagorejskou trojici (tři strany splňující a² + b² = c²).',
+      'Sestavte délky tří stran podle zadání úlohy.',
+      'Počet kol závisí na obtížnosti (Lehká 4 / Střední 6 / Těžká 8); úroveň splníte, když vyřešíte hranici (3 / 5 / 7).'
     ]
   },
   'radical_roots': {
@@ -17912,6 +19932,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Απλοποιήστε μια ρίζα √n στη μορφή a√b',
       'Βγάλτε έξω όλους τους τέλειους τετραγωνικούς παράγοντες του n',
       'Κανονικό: 8 ερωτήσεις συνολικά, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Muunna juuri √n muotoon a√b.',
+      'Ota kaikki n:n neliötekijät juuren ulkopuolelle.',
+      'Normaali: yhteensä 8 kysymystä, vähintään 6 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Upravte odmocninu √n do tvaru a√b.',
+      'Vytkněte z n před odmocninu všechny čtvercové faktory.',
+      'Střední: celkem 8 otázek, alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'roman_arithmetic': {
@@ -18006,6 +20036,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια αριθμητική παράσταση γραμμένη με ρωμαϊκά ψηφία',
       'Υπολογίστε το αποτέλεσμα ή διαλέξτε τη σωστή απάντηση σε ρωμαϊκούς αριθμούς',
       'Κανονικό: 8 ερωτήσεις συνολικά, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Näytöllä on roomalaisilla numeroilla kirjoitettu laskutoimitus.',
+      'Laske tulos tai valitse oikea roomalaisilla numeroilla kirjoitettu vastaus.',
+      'Normaali: yhteensä 8 kysymystä, vähintään 6 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Na obrazovce je početní příklad zapsaný římskými číslicemi.',
+      'Vypočítejte výsledek nebo vyberte správnou odpověď v římských číslicích.',
+      'Střední: celkem 8 otázek, alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'sequence_sleuth': {
@@ -18100,6 +20140,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Οι πέντε πρώτοι όροι μιας ακολουθίας εμφανίζονται σε σειρά',
       'Βρείτε τον κανόνα πίσω από αυτούς και υπολογίστε τον έκτο όρο',
       'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 ερωτήσεις)· χρειάζονται περίπου επτά στις δέκα σωστές για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä on jonon ensimmäiset viisi termiä rivissä.',
+      'Selvitä niiden takana oleva sääntö ja päättele kuudes termi.',
+      'Kysymysten määrä vaihtelee vaikeustason mukaan (Normaali: 8 kysymystä); noin 70 % oikein läpäisee.'
+    ],
+    cs: [
+      'Na obrazovce je v řadě prvních pět členů posloupnosti.',
+      'Najděte pravidlo, které za nimi stojí, a odvoďte šestý člen.',
+      'Počet otázek se mění podle obtížnosti (Střední: 8 otázek); k úspěchu stačí zhruba 70 % správných odpovědí.'
     ]
   },
   'sequence_stack': {
@@ -18194,6 +20244,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια ακολουθία αριθμών ήδη στοιβαγμένη',
       'Διαλέξτε τον επόμενο όρο από 4 υποψηφίους (ο κανόνας είναι αριθμητική ή γεωμετρική πρόοδος)',
       'Στοιβάξτε 8 επίπεδα για να περάσετε· 3 λάθη και αποτυγχάνετε'
+    ],
+    fi: [
+      'Näytöllä näkyy jo kasattu lukujono.',
+      'Valitse seuraava termi 4 ehdokkaasta (sääntö on aritmeettinen tai geometrinen).',
+      'Läpäiset, kun pinoon on kertynyt 8 kerrosta; 3 virhettä ja epäonnistut.'
+    ],
+    cs: [
+      'Na obrazovce je již naskládaná číselná řada.',
+      'Ze 4 kandidátů vyberte další člen (pravidlo je aritmetické nebo geometrické).',
+      'Úroveň splníte, když naskládáte všech 8 úrovní; po 3 chybách selžete.'
     ]
   },
   'set_theory_venn': {
@@ -18288,6 +20348,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνονται τα σύνολα A, B και ένας αριθμός',
       'Κρίνετε σε ποια περιοχή πέφτει αυτός ο αριθμός: μόνο στο A, μόνο στο B, και στα δύο ή σε κανένα',
       'Κανονικό: 8 ερωτήσεις συνολικά, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Sinulle annetaan joukot A ja B sekä yksi luku.',
+      'Päätä, mihin alueeseen luku kuuluu: vain A:han, vain B:hen, molempiin vai kumpaankaan ei.',
+      'Normaali: yhteensä 8 kysymystä, vähintään 6 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Dostanete množiny A a B a jedno číslo.',
+      'Rozhodněte, kam číslo patří: jen do A, jen do B, do obou, nebo ani do jednoho.',
+      'Střední: celkem 8 otázek, alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'sum_pyramid': {
@@ -18382,6 +20452,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Η κάτω σειρά με 4 αριθμούς δίνεται',
       'Συμπληρώστε την πυραμίδα από κάτω προς τα πάνω — κάθε κελί είναι το άθροισμα των δύο διπλανών κελιών από κάτω',
       'Συμπληρώστε σωστά και τα 6 κελιά για να περάσετε· 3 λάθη και αποτυγχάνετε'
+    ],
+    fi: [
+      'Alimman kerroksen 4 lukua on jo annettu.',
+      'Täytä pyramidi alhaalta ylöspäin – jokainen ruutu on sen alla olevien kahden vierekkäisen luvun summa.',
+      'Läpäiset, kun kaikki 6 ruutua on täytetty oikein; 3 virhettä ja epäonnistut.'
+    ],
+    cs: [
+      'Spodní řada 4 čísel je již zadaná.',
+      'Vyplňte pyramidu zdola nahoru – každé pole je součtem dvou sousedních čísel pod ním.',
+      'Úroveň splníte, když správně vyplníte všech 6 polí; po 3 chybách selžete.'
     ]
   },
   'target_10': {
@@ -18476,6 +20556,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πλέγμα αριθμών 4×5',
       'Πατήστε δύο πλακίδια που αθροίζουν ακριβώς 10 για να τα εξαφανίσετε',
       'Καθαρίστε τα όλα μέσα στον χρόνο για να κερδίσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· αν απομένουν πλακίδια όταν λήξει ο χρόνος, αποτυγχάνετε'
+    ],
+    fi: [
+      '4×5-numeroruudukko.',
+      'Napauta kahta palikkaa, joiden summa on täsmälleen 10, ja poista ne.',
+      'Läpäiset, kun kaikki on poistettu aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan); jos aika loppuu ja palikoita on jäljellä, epäonnistut.'
+    ],
+    cs: [
+      'Číselná mřížka 4×5.',
+      'Klepněte na dvě dlaždice, jejichž součet je přesně 10, a odstraňte je.',
+      'Úroveň splníte, když všechno odstraníte v časovém limitu (časový limit se mění podle obtížnosti); když čas vyprší a nějaké dlaždice zbývají, selžete.'
     ]
   },
   'unit_converter_pro': {
@@ -18570,6 +20660,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνεται μια τιμή με τη μονάδα της',
       'Διαλέξτε το σωστό αποτέλεσμα μετατροπής από 4 επιλογές',
       'Κανονικό: 10 ερωτήσεις συνολικά, τουλάχιστον 8 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Sinulle annetaan luku, jolla on yksikkö.',
+      'Valitse 4 vaihtoehdosta oikein muunnettu tulos.',
+      'Normaali: yhteensä 10 kysymystä, vähintään 8 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Dostanete hodnotu s jednotkou.',
+      'Ze 4 možností vyberte správně převedený výsledek.',
+      'Střední: celkem 10 otázek, alespoň 8 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'vector_dot_product': {
@@ -18664,6 +20764,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνονται δύο διανύσματα (2 διαστάσεων ή 3 διαστάσεων)',
       'Υπολογίστε το εσωτερικό τους γινόμενο',
       'Κανονικό: επιλέξτε από 4 επιλογές· 8 ερωτήσεις συνολικά, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Sinulle annetaan kaksi vektoria (2- tai 3-ulotteista).',
+      'Laske niiden pistetulo.',
+      'Normaali: valitse 4 vaihtoehdosta; yhteensä 8 kysymystä, vähintään 6 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Dostanete dva vektory (2D nebo 3D).',
+      'Vypočítejte jejich skalární součin.',
+      'Střední: vyberte ze 4 možností; celkem 8 otázek, alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'vector_grid_alignment': {
@@ -18758,6 +20868,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε πλέγμα σημειώνονται το σημείο εκκίνησης και το κελί στόχος',
       'Πατήστε τα πλήκτρα κατεύθυνσης για να κινηθείτε όσα βήματα λέει το «διάνυσμα (dx, dy)» και βάλτε το σημείο μέσα στο κελί στόχο',
       'Ευθυγραμμίστε και τα 5 διανύσματα για να περάσετε· αν σε κάποιο γύρο τελειώσουν τα βήματα πριν ευθυγραμμιστεί, αποτυγχάνετε'
+    ],
+    fi: [
+      'Ruudukolla on merkitty lähtöruutu ja tavoiteruutu.',
+      'Siirry suuntapainikkeilla vektorin (dx, dy) verran askeleita ja vie piste tavoiteruutuun.',
+      'Läpäiset, kun kaikki 5 vektoria on kohdistettu; jos jossakin kierroksessa askeleet loppuvat ennen kohdistusta, epäonnistut.'
+    ],
+    cs: [
+      'Na mřížce je vyznačen start a cílové pole.',
+      'Pomocí směrových tlačítek ujděte vektor (dx, dy) a dostanete bod do cílového pole.',
+      'Úroveň splníte, když seřadíte všech 5 vektorů; pokud v některém kole dojdou kroky před srovnáním, selžete.'
     ]
   },
   'vektor_vector': {
@@ -18852,6 +20972,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνονται δύο διανύσματα του επιπέδου',
       'Υπολογίστε το a ± b και διαλέξτε τις σωστές συνιστώσες από τέσσερις επιλογές',
       'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 ερωτήσεις)· συγκεντρώστε πάνω από 600 πόντους για να περάσετε'
+    ],
+    fi: [
+      'Sinulle annetaan kaksi tasovektoria.',
+      'Laske a ± b ja valitse oikeat komponentit neljästä ehdokkaasta.',
+      'Kysymysten määrä vaihtelee vaikeustason mukaan (Normaali: 8 kysymystä); läpäiset, kun saat vähintään 600 pistettä.'
+    ],
+    cs: [
+      'Dostanete dva rovinné vektory.',
+      'Vypočítejte a ± b a ze čtyř kandidátů vyberte správné složky.',
+      'Počet otázek se mění podle obtížnosti (Střední: 8 otázek); úroveň splníte se skóre 600 bodů a více.'
     ]
   },
   'venn_numbers': {
@@ -18946,6 +21076,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δύο σύνολα: το A περιέχει πολλαπλάσια του 3, το B άρτιους αριθμούς',
       'Τοποθετήστε κάθε αριθμό στην περιοχή που του ανήκει',
       'Περνάτε όταν και οι 6 αριθμοί τοποθετηθούν σωστά και δεν κάνετε περισσότερα από 3 λάθη'
+    ],
+    fi: [
+      'Kaksi joukkoa: A on 3:n monikerrat ja B parilliset luvut.',
+      'Napauta jokainen luku sille kuuluvalle alueelle.',
+      'Läpäiset, kun kaikki 6 lukua ovat oikeilla paikoillaan eikä vääriä vastauksia ole enempää kuin 3.'
+    ],
+    cs: [
+      'Dvě množiny: A jsou násobky 3 a B sudá čísla.',
+      'Každé číslo klepnutím vložte do oblasti, kam patří.',
+      'Úroveň splníte, když všech 6 čísel skončí správně a chyb nebude více než 3.'
     ]
   },
   'associative_pairs': {
@@ -19040,6 +21180,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια λέξη',
       'Από τέσσερις λέξεις διαλέξτε αυτή που ταιριάζει μαζί της (συσχετισμός, π.χ. «στυλό» με «χαρτί»)',
       'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 ερωτήσεις)· συγκεντρώστε πάνω από 600 πόντους για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä näkyy yksi sana.',
+      'Valitse neljästä sanasta se, joka muodostaa parin sen kanssa (mielleyhtymä, esim. kynä ja paperi).',
+      'Kysymysten määrä vaihtelee vaikeustason mukaan (Normaali: 8 kysymystä); läpäiset, kun saat vähintään 600 pistettä.'
+    ],
+    cs: [
+      'Na obrazovce se objeví jedno slovo.',
+      'Ze čtyř slov vyberte to, které se k němu hodí (asociace, např. pero a papír).',
+      'Počet otázek se mění podle obtížnosti (Střední: 8 otázek); úroveň splníte se skóre 600 bodů a více.'
     ]
   },
   'attentional_blink': {
@@ -19134,6 +21284,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια σειρά χαρακτήρων περνά αστραπιαία ο ένας μετά τον άλλο',
       'Ένας από αυτούς είναι ψηφίο — πρέπει να βρείτε ποιο',
       'Κανονικό: τουλάχιστον 4 σωστοί από 5 γύρους για να περάσετε, με κάθε γύρο να έρχεται 40 ms πιο γρήγορα· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Merkkijono välähtää ohi nopeasti merkki kerrallaan.',
+      'Yksi niistä on numero; sinun on selvitettävä, mikä numero se on.',
+      'Normaali: läpäiset, kun vastaat oikein vähintään 4:ään 5 kierroksesta; jokainen kierros tulee 40 ms nopeammin; kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Řetězec znaků rychle problikává jeden po druhém.',
+      'Jeden z nich je číslice – zjistěte, která.',
+      'Střední: úroveň splníte, když správně odpovíte alespoň ve 4 z 5 kol a každé kolo přijde o 40 ms rychleji; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'card_counting_memory': {
@@ -19228,6 +21388,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 κάρτες περνούν γρήγορα και μία από αυτές εμφανίζεται δύο φορές',
       'Μετά την εμφάνιση, πατήστε την κάρτα που επαναλήφθηκε',
       'Κανονικό: τουλάχιστον 6 σωστοί από 8 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      '8 korttia välähtävät nopeasti ohi, ja yksi niistä esiintyy kahdesti.',
+      'Kun kortit ovat ohittaneet, napauta se kortti, joka toistui.',
+      'Normaali: läpäiset, kun vastaat oikein vähintään 6:een 8 kierroksesta; kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      '8 karet rychle proběhne a jedna z nich se objeví dvakrát.',
+      'Po proběhnutí klepněte na kartu, která se opakovala.',
+      'Střední: úroveň splníte, když správně odpovíte alespoň v 6 z 8 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'change_blindness': {
@@ -19322,6 +21492,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα πλέγμα εννέα κελιών αναβοσβήνει για 1.3 δευτερόλεπτα για να το απομνημονεύσετε',
       'Όταν η οθόνη γυρίσει και εμφανιστεί δεύτερη φορά, ένα κελί αλλάζει αθόρυβα',
       'Κανονικό: δείξτε ποιο κελί άλλαξε· τουλάχιστον 4 σωστοί από 6 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      '3×3-ruudukko välähtää ensin 1,3 sekunniksi, jotta voit painaa sen mieleesi.',
+      'Kun näkymä käännetään ja esitetään toisen kerran, yksi ruutu on huomaamatta vaihdettu.',
+      'Normaali: osoita, mikä ruutu vaihtui; läpäiset, kun vastaat oikein vähintään 4:ään 6 kierroksesta; kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Mřížka 3×3 nejprve blikne na 1,3 sekundy k zapamatování.',
+      'Když se obraz po přetočení ukáže podruhé, jedno pole je potichu vyměněné.',
+      'Střední: určete, které pole se změnilo; úroveň splníte, když správně odpovíte alespoň ve 4 z 6 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'conjunction_search': {
@@ -19416,6 +21596,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρέπει να βρείτε τον στόχο σε ένα πεδίο όπου τόσο το χρώμα όσο και το σχήμα ποικίλλουν',
       'Πρέπει να ταιριάζουν και τα δύο χαρακτηριστικά, χρώμα και σχήμα — δεν αρκεί να κοιτάτε μόνο το ένα',
       'Περάστε συνεχόμενα όσους γύρους ορίζει το επίπεδο (4 / 6 / 8 γύροι) για να ολοκληρώσετε· 3 λάθος πατήματα και χάνετε'
+    ],
+    fi: [
+      'Etsi kohde kentältä, jossa sekä värit että muodot ovat sekaisin.',
+      'Sekä värin että muodon on täsmättävä; pelkän yhden ominaisuuden katsominen johtaa harhaan.',
+      'Läpäiset, kun selviät tason mukaisen määrän kierroksia putkeen (4 / 6 / 8); 3 väärää napautusta ja häviät.'
+    ],
+    cs: [
+      'Najděte cíl v poli, kde jsou promíchané jak barvy, tak tvary.',
+      'Musí sedět oba znaky – barva i tvar – nestačí sledovat jen jeden.',
+      'Úroveň splníte, když v řadě zvládnete požadovaný počet kol (4 / 6 / 8); po 3 chybných kliknutích prohráváte.'
     ]
   },
   'corsi_blocks': {
@@ -19510,6 +21700,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα τετράγωνα ανάβουν το ένα μετά το άλλο',
       'Πατήστε τα πάλι με την ίδια σειρά (προς τα εμπρός, όχι ανάποδα)',
       'Περνάτε αν απαντήσετε σωστά έναν γύρο μήκους 6· αν χαθούν και οι 2 ζωές, χάνετε'
+    ],
+    fi: [
+      'Palikat syttyvät peräkkäin.',
+      'Napauta ne takaisin samassa järjestyksessä (eteenpäin, ei takaperin).',
+      'Läpäiset, kun toistat oikein 6:n pituisen kierroksen; kun 2 elämää loppuvat, häviät.'
+    ],
+    cs: [
+      'Bloky se rozsvěcují jeden po druhém.',
+      'Naklepejte je zpět ve stejném pořadí (dopředu, ne pozpátku).',
+      'Úroveň splníte, když správně zopakujete kolo o délce 6; když vyčerpáte 2 životy, prohráváte.'
     ]
   },
   'counting_span': {
@@ -19604,6 +21804,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μετρήστε και θυμηθείτε μαζί: κάθε κάρτα έχει μερικές κίτρινες κουκκίδες — μετρήστε τις πρώτα',
       'Αφού τελειώσουν όλες οι κάρτες, θυμηθείτε το πλήθος κάθε κάρτας με τη σειρά',
       'Κανονικό: περάστε με όλα σωστά έως τις 5 κάρτες· αν χαθούν και οι 2 ζωές, χάνετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Laske ja muista samalla: jokaisessa kortissa on joukko keltaisia pisteitä – laske ne ensin.',
+      'Kun kaikki on laskettu, palauta mieleen jokaisen kortin määrä järjestyksessä.',
+      'Normaali: läpäiset, kun kaikki menee oikein ja kortteja on 5; kun 2 elämää loppuvat, häviät; kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Počítejte a pamatujte současně: každá karta má několik žlutých teček – nejprve je spočítejte.',
+      'Až dokončíte všechny karty, vybavte si jejich počty v pořadí.',
+      'Střední: úroveň splníte, když vše odpovídá a počet karet dosáhne 5; když vyčerpáte 2 životy, prohráváte; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'd2_attention': {
@@ -19698,6 +21908,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δοκιμασία διαγραφής: σε μια οθόνη χαρακτήρων πατήστε κάθε «d που φέρει ακριβώς δύο μικρές πινελιές»',
       'Όσα έχουν λάθος πλήθος πινελιών ή λάθος γράμμα δεν πρέπει να πατηθούν',
       'Βρείτε και τους 6 στόχους μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· όταν λήξει ο χρόνος, χάνετε'
+    ],
+    fi: [
+      'Yliviivaustesti: napauta näytön merkkien joukosta kaikki d-kirjaimet, joissa on täsmälleen kaksi pientä merkkiä.',
+      'Väärällä määrällä merkkejä varustettua tai väärää kirjainta ei saa napauttaa.',
+      'Läpäiset, kun löydät kaikki 6 kohdetta aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan); kun aika loppuu, häviät.'
+    ],
+    cs: [
+      'Test škrtání: na obrazovce znaků naklepejte všechna písmena d s přesně dvěma malými značkami.',
+      'Písmeno se špatným počtem značek nebo špatné písmeno neklepejte.',
+      'Úroveň splníte, když v časovém limitu najdete všech 6 cílů (časový limit se mění podle obtížnosti); když čas vyprší, prohráváte.'
     ]
   },
   'delayed_match_sample': {
@@ -19792,6 +22012,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δείτε για μια στιγμή ένα δείγμα σχήματος',
       'Μετά από λίγο, διαλέξτε αυτό το σχήμα ανάμεσα σε 4 σχήματα',
       'Κανονικό: τουλάχιστον 6 σωστές από 8 ερωτήσεις για να περάσετε· 3 λάθη και χάνετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Katso ensin hetki esimerkkikuviota.',
+      'Pienen hetken kuluttua valitse 4 kuviosta se, joka oli juuri äsken näkyvissä.',
+      'Normaali: 8 kysymyksestä vähintään 6 oikein läpäisee; 3 väärää vastausta ja häviät; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Nejprve se na chvíli podívejte na ukázkový tvar.',
+      'Po krátké chvilce ze 4 tvarů vyberte ten, který jste právě viděli.',
+      'Střední: z 8 otázek alespoň 6 správně úroveň splní; po 3 chybných odpovědích prohráváte; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'divided_attention': {
@@ -19886,6 +22116,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δύο ρεύματα συμβόλων αλλάζουν ταυτόχρονα, αριστερά και δεξιά',
       'Σε όποια πλευρά εμφανιστεί το 🎯, πατήστε εκείνη την πλευρά',
       'Περνάτε με τουλάχιστον 7 επιτυχίες και το πολύ 2 ψευδείς συναγερμούς (ο αριθμός των παλμών αλλάζει ανάλογα με τη δυσκολία)'
+    ],
+    fi: [
+      'Vasemman ja oikean kanavan symbolit vaihtuvat samanaikaisesti.',
+      'Napauta sitä puolta, jolla 🎯 ilmestyy.',
+      'Läpäiset, kun osumia on vähintään 7 eikä väärä hälytyksiä ole enempää kuin 2 (iskujen määrä vaihtelee vaikeustason mukaan).'
+    ],
+    cs: [
+      'Symboly na levé i pravé straně se mění současně.',
+      'Klepněte na tu stranu, kde se objeví 🎯.',
+      'Úroveň splníte s alespoň 7 zásahy a nejvýše 2 falešnými poplachy (počet dob se mění podle obtížnosti).'
     ]
   },
   'dnms': {
@@ -19980,6 +22220,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρώτα απομνημονεύστε μια ομάδα δειγμάτων σχημάτων',
       'Έπειτα από τις επιλογές διαλέξτε εκείνο που «δεν έχετε δει μόλις τώρα»',
       'Κανονικό: τουλάχιστον 5 σωστοί από 6 γύρους για να περάσετε, με περισσότερα δείγματα σε κάθε γύρο· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Paina ensin mieleesi joukko esimerkkikuvioita.',
+      'Valitse sitten vaihtoehdoista se, jota et juuri nähnyt.',
+      'Normaali: läpäiset, kun vastaat oikein vähintään 5:een 6 kierroksesta; esimerkkien määrä kasvaa kierros kierrokselta; kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Nejprve si zapamatujte sadu ukázkových tvarů.',
+      'Poté z možností vyberte ten, který jste právě neviděli.',
+      'Střední: úroveň splníte, když správně odpovíte alespoň v 5 z 6 kol; počet ukázek roste každé kolo; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'double_n_back': {
@@ -20074,6 +22324,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δύο κανάλια προχωρούν ταυτόχρονα — ένα για θέσεις και ένα για γράμματα',
       'Το καθένα πρέπει να συγκριθεί με αυτό που ήταν N βήματα πριν, για να δείτε αν είναι ίδιο',
       'Με N = 2, τουλάχιστον 15 σωστές από 20 κρίσεις για να περάσετε'
+    ],
+    fi: [
+      'Kaksi kanavaa – sijainti ja kirjain – etenevät samanaikaisesti.',
+      'Kummassakin kanavassa on verrattava siihen, mikä oli N askelta aiemmin, ja katsottava, onko sama.',
+      'N = 2; läpäiset, kun vastaat oikein vähintään 15:een 20 arviosta.'
+    ],
+    cs: [
+      'Dva kanály – pozice a písmeno – běží současně.',
+      'V každém kanálu se porovnává s tím, co bylo před N kroky, zda je to stejné.',
+      'N = 2; úroveň splníte, když správně odpovíte alespoň na 15 z 20 posouzení.'
     ]
   },
   'dual_coding': {
@@ -20168,6 +22428,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Λέξεις και εικόνες παρουσιάζονται μαζί — πρέπει να θυμηθείτε και τα δύο κανάλια',
       'Έπειτα, με βάση τη λέξη, βρείτε την εικόνα που της αντιστοιχεί',
       '6 ερωτήσεις συνολικά, τουλάχιστον 5 σωστές για να περάσετε'
+    ],
+    fi: [
+      'Sanat ja kuvat esitetään yhdessä, ja sinun on muistettava molemmat kanavat.',
+      'Sen jälkeen sinulle annetaan sana, ja sinun on löydettävä sitä vastaava kuva.',
+      'Yhteensä 6 kysymystä; vähintään 5 oikein läpäisee.'
+    ],
+    cs: [
+      'Slova se zobrazují společně s obrázky a vy si musíte zapamatovat oba kanály.',
+      'Poté dostanete slovo a musíte k němu najít odpovídající obrázek.',
+      'Celkem 6 otázek; alespoň 5 správných úroveň splní.'
     ]
   },
   'dual_task_memory': {
@@ -20262,6 +22532,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρώτα απομνημονεύστε 4 ψηφία',
       'Στη μέση παρεμβάλλεται λίγη νοητική αριθμητική — πρέπει να κρατάτε τα 4 ψηφία ενώ υπολογίζετε',
       'Κανονικό: στο τέλος θυμηθείτε τα ψηφία· σε 3 γύρους (12 ψηφία συνολικά), τουλάχιστον 9 σωστά για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Paina ensin mieleesi 4 numeroa.',
+      'Välissä tulee päässälaskutehtävä; sinun on laskettava ja pidettävä samalla ne 4 numeroa mielessä.',
+      'Normaali: palauta lopuksi numerot mieleen; 3 kierrosta on yhteensä 12 numeroa, ja vähintään 9 oikein läpäisee; kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Nejprve si zapamatujte 4 číslice.',
+      'Uprostřed přijde počítání z hlavy – musíte počítat a přitom udržet ty 4 číslice.',
+      'Střední: na konci si číslice vybavte; 3 kola mají celkem 12 číslic a alespoň 9 správně úroveň splní; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'event_timeline_memory': {
@@ -20356,6 +22636,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αρκετά γεγονότα εμφανίζονται με τη σειρά, ένα ένα',
       'Έπειτα ανακατεύονται και πρέπει να τα πατήσετε πάλι με την αρχική σειρά',
       'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 3 γύροι)· τουλάχιστον 2 σωστοί γύροι για να περάσετε — ένας γύρος μετράει μόνο αν και τα 4 γεγονότα είναι σωστά'
+    ],
+    fi: [
+      'Useita tapahtumia esiintyy yksi kerrallaan järjestyksessä.',
+      'Sen jälkeen ne sekoitetaan, ja sinun on napautettava ne takaisin alkuperäisessä järjestyksessä.',
+      'Kierrosten määrä vaihtelee vaikeustason mukaan (Normaali: 3 kierrosta); läpäiset, kun saat vähintään 2 kierrosta oikein – kierros lasketaan oikeaksi vain, jos kaikki 4 tapahtumaa ovat oikeassa järjestyksessä.'
+    ],
+    cs: [
+      'Několik událostí se objeví postupně jedna po druhé.',
+      'Poté se zamíchají a vy je musíte naklepat zpět v původním pořadí.',
+      'Počet kol se mění podle obtížnosti (Střední: 3 kola); úroveň splníte, když správně zvládnete alespoň 2 kola – kolo se počítá jen tehdy, když jsou všechny 4 události ve správném pořadí.'
     ]
   },
   'face_name_association': {
@@ -20450,6 +22740,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρώτα απομνημονεύστε το όνομα καθενός από 6 πρόσωπα',
       'Έπειτα εμφανίζεται ένα πρόσωπο τη φορά και πρέπει να το ταιριάξετε με το σωστό όνομα',
       'Από 6 ερωτήσεις, τουλάχιστον 5 σωστές για να περάσετε'
+    ],
+    fi: [
+      'Paina ensin mieleesi kuuden kasvon nimet.',
+      'Sen jälkeen kasvot näytetään yksi kerrallaan, ja sinun on yhdistettävä ne oikeaan nimeen.',
+      '6 kysymyksestä vähintään 5 oikein läpäisee.'
+    ],
+    cs: [
+      'Nejprve si zapamatujte jména šesti tváří.',
+      'Poté se tváře ukazují jedna po druhé a vy k nim musíte přiřadit správné jméno.',
+      'Z 6 otázek alespoň 5 správně úroveň splní.'
     ]
   },
   'face_trait_association': {
@@ -20544,6 +22844,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρώτα απομνημονεύστε το «χαρακτηριστικό» καθενός από 6 πρόσωπα (π.χ. ετικέτα επαγγέλματος ή χόμπι)',
       'Έπειτα, βλέποντας το πρόσωπο, θυμηθείτε ποιο χαρακτηριστικό του αντιστοιχεί',
       'Από 6 ερωτήσεις, τουλάχιστον 5 σωστές για να περάσετε'
+    ],
+    fi: [
+      'Paina ensin mieleesi kuuden kasvon piirre (esimerkiksi ammattiin tai harrastukseen viittaava nimike).',
+      'Sen jälkeen katso kasvoja ja palauta mieleen, mikä piirre siihen kuuluu.',
+      '6 kysymyksestä vähintään 5 oikein läpäisee.'
+    ],
+    cs: [
+      'Nejprve si zapamatujte vlastnost každé ze šesti tváří (například štítek povolání nebo koníčku).',
+      'Poté se podle tváře rozpomeňte, která vlastnost k ní patří.',
+      'Z 6 otázek alespoň 5 správně úroveň splní.'
     ]
   },
   'feature_matrix_recall': {
@@ -20638,6 +22948,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε πλέγμα 4×4 ανάβουν 3 κόκκινα κελιά και 3 μπλε κελιά',
       'Αφού καλυφθούν, πατήστε μόνο το χρώμα που σας ζητήθηκε',
       'Και τα 3 κελιά που θα διαλέξετε πρέπει να είναι σωστά για να περάσετε'
+    ],
+    fi: [
+      '4×4-ruudukossa syttyy 3 punaista ja 3 sinistä ruutua.',
+      'Kun ne on peitetty, napauta vain se väri, joka sinulta pyydettiin.',
+      'Läpäiset, kun kaikki 3 valitsemaasi ruutua ovat oikein.'
+    ],
+    cs: [
+      'V mřížce 4×4 se rozsvítí 3 červená a 3 modrá pole.',
+      'Po zakrytí klepejte jen na tu barvu, která byla určena.',
+      'Úroveň splníte, když jsou všechna 3 vybraná pole správně.'
     ]
   },
   'flanker_test': {
@@ -20732,6 +23052,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Εμφανίζεται μια σειρά βελών και μόνο το μεσαίο είναι ο στόχος',
       'Τα βέλη στις δύο πλευρές μπορεί να δείχνουν προς την ίδια ή την αντίθετη κατεύθυνση — αγνοήστε τα',
       'Κανονικό: τουλάχιστον 11 σωστές από 12 και μέσος χρόνος αντίδρασης κάτω από 900 ms για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Rivissä ilmestyy nuolia, joista vain keskimmäinen on kohde.',
+      'Sivuilla olevat nuolet voivat osoittaa samaan suuntaan tai päinvastoin – jätä ne huomiotta.',
+      'Normaali: läpäiset, kun 12 kysymyksestä vähintään 11 on oikein ja keskimääräinen reaktioaika on alle 900 ms; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Objeví se řada šipek a cílem je jen ta prostřední.',
+      'Šipky po stranách mohou ukazovat stejně nebo opačně – ignorujte je.',
+      'Střední: úroveň splníte s alespoň 11 správnými z 12 otázek a průměrnou reakční dobou pod 900 ms; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'frequency_tap': {
@@ -20830,6 +23160,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε τον δίσκο στον ρυθμό 100 BPM',
       'Προσπαθήστε να πετύχετε τον παλμό — το σφάλμα σας καταγράφεται σε κάθε πάτημα',
       'Κανονικό: τουλάχιστον 16 επιτυχίες σε 20 παλμούς για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Napauta kiekkoa 100 BPM:n tahdissa.',
+      'Yritä osua täsmälleen iskulle; järjestelmä kirjaa jokaisen ajoitusvirheesi.',
+      'Normaali: läpäiset, kun osut vähintään 16:een 20 iskusta; iskujen määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Klepejte na kotouč v rytmu 100 BPM.',
+      'Snažte se trefit přesně dobu; systém zaznamenává každou vaši časovou odchylku.',
+      'Střední: úroveň splníte, když správně trefíte alespoň 16 z 20 dob; počet dob a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'ghost_tap': {
@@ -20924,6 +23264,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα φάντασμα εμφανίζεται για μια στιγμή σε πλέγμα 4×4',
       'Πατήστε το όσο είναι ακόμη εκεί — και όσο προχωράτε εμφανίζεται όλο και πιο γρήγορα',
       'Το σύνολο των φαντασμάτων εξαρτάται από τη δυσκολία (11 / 15 / 20), και περνάτε πιάνοντας περίπου ογδόντα τοις εκατό'
+    ],
+    fi: [
+      '4×4-ruudukossa välähtää aave hetkeksi.',
+      'Napauta sitä, kun se on vielä näkyvissä; mitä pidemmälle menet, sitä nopeammin se välähtää.',
+      'Aaveiden kokonaismäärä riippuu vaikeustasosta (11 / 15 / 20), ja noin 80 %:n kiinni saaminen läpäisee.'
+    ],
+    cs: [
+      'V mřížce 4×4 na okamžik blikne duch.',
+      'Klepněte na něj, dokud je ještě vidět – čím dál jdete, tím rychleji bliká.',
+      'Celkový počet duchů závisí na obtížnosti (11 / 15 / 20) a k úspěchu stačí chytit zhruba 80 %.'
     ]
   },
   'grocery_list': {
@@ -21018,6 +23368,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρώτα απομνημονεύστε μια λίστα αγορών',
       'Έπειτα απαντάτε μία ερώτηση τη φορά: «ήταν αυτό το είδος στη λίστα;»',
       'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 3 γύροι)· τουλάχιστον 75% σωστές για να περάσετε'
+    ],
+    fi: [
+      'Paina ensin mieleesi ostoslista.',
+      'Sen jälkeen vastaa kysymys kerrallaan: oliko tämä asia listalla?',
+      'Kierrosten määrä vaihtelee vaikeustason mukaan (Normaali: 3 kierrosta); vähintään 75 % oikein läpäisee.'
+    ],
+    cs: [
+      'Nejprve si zapamatujte nákupní seznam.',
+      'Poté odpovídejte otázku po otázce: byla tato věc na seznamu?',
+      'Počet kol se mění podle obtížnosti (Střední: 3 kola); k úspěchu stačí alespoň 75 % správných odpovědí.'
     ]
   },
   'mandala_recall': {
@@ -21112,6 +23472,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα χρωματιστά κελιά ανάβουν για 2 δευτερόλεπτα και μετά σβήνουν',
       'Από μνήμης, πατήστε ξανά όλα τα κελιά που είχαν ανάψει',
       'Περάστε συνεχόμενα όσους γύρους ορίζει το επίπεδο (3 / 4 / 5 γύροι) για να ολοκληρώσετε· ένα λάθος και χάνετε'
+    ],
+    fi: [
+      'Väriruudut syttyvät 2 sekunniksi ja sammuvat sitten.',
+      'Napauta muistista takaisin kaikki ruudut, jotka olivat valaistuina.',
+      'Läpäiset, kun selviät tason mukaisen määrän kierroksia putkeen (3 / 4 / 5); yksi virhe ja häviät.'
+    ],
+    cs: [
+      'Barevná pole se rozsvítí na 2 sekundy a potom zhasnou.',
+      'Z paměti naklepejte zpět všechna pole, která svítila.',
+      'Úroveň splníte, když v řadě zvládnete požadovaný počet kol (3 / 4 / 5); jedna chyba znamená prohru.'
     ]
   },
   'memory_matrix': {
@@ -21206,6 +23576,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια ομάδα κελιών αναβοσβήνει μία φορά',
       'Από μνήμης, πατήστε τα όλα',
       'Περάστε 5 γύρους για να κερδίσετε· 3 λάθος πατήματα και αποτυγχάνετε'
+    ],
+    fi: [
+      'Joukko ruutuja välähtää kerran.',
+      'Napauta ne kaikki muistista.',
+      'Läpäiset, kun selviät 5 kierrosta; 3 väärää napautusta ja epäonnistut.'
+    ],
+    cs: [
+      'Skupina polí jednou blikne.',
+      'Naklepejte je všechny z paměti.',
+      'Úroveň splníte, když zvládnete 5 kol; po 3 chybných kliknutích selžete.'
     ]
   },
   'multiple_object_tracking': {
@@ -21300,6 +23680,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μερικές κουκκίδες φωτίζονται για λίγο — αυτοί είναι οι στόχοι που πρέπει να παρακολουθείτε',
       'Όταν σβήσει η επισήμανση, ανακατεύονται με τις άλλες κουκκίδες και κινούνται μαζί τους',
       'Κανονικό: όταν σταματήσουν, δείξτε τους αρχικούς στόχους· τουλάχιστον 2 από 3 γύρους απόλυτα σωστούς για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Muutama piste korostuu hetkeksi – ne ovat kohteita, joita sinun on seurattava.',
+      'Kun korostus katoaa, ne sekoittuvat muihin pisteisiin ja liikkuvat yhdessä niiden kanssa.',
+      'Normaali: kun liike pysähtyy, osoita juuri ne aiemmat kohteet; läpäiset, kun 3 kierroksesta vähintään 2 menee kokonaan oikein; kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Několik teček se nejprve na chvíli zvýrazní – to jsou cíle, které musíte sledovat.',
+      'Po zmizení zvýraznění se smíchají s ostatními tečkami a pohybují se společně s nimi.',
+      'Střední: až se vše zastaví, označte původní cíle; úroveň splníte, když alespoň 2 ze 3 kol dopadnou celá správně; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'n_back': {
@@ -21394,6 +23784,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα γράμματα εμφανίζονται ένα ένα',
       'Κάθε φορά κρίνετε αν το τρέχον γράμμα είναι ίδιο με αυτό που ήταν 2 βήματα πριν',
       'Κανονικό: 12 δοκιμές συνολικά, τουλάχιστον 9 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Kirjaimet ilmestyvät yksi kerrallaan.',
+      'Päätä joka kerta, onko nykyinen kirjain sama kuin 2 askelta aiemmin ollut.',
+      'Normaali: yhteensä 12 koetta, vähintään 9 oikein läpäisee; kokeiden määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Písmena se objevují jedno po druhém.',
+      'Pokaždé rozhodněte, zda je aktuální písmeno stejné jako to před 2 kroky.',
+      'Střední: celkem 12 pokusů, alespoň 9 správně úroveň splní; počet pokusů a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'narrative_recall': {
@@ -21488,6 +23888,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Διαβάστε μια πολύ σύντομη ιστορία',
       'Μετά την ανάγνωση, απαντήστε από μνήμης ερωτήσεις λεπτομερειών (3 ανά ιστορία)',
       'Η δυσκολία καθορίζει το όριο επιτυχίας: Εύκολο 4 ερωτήσεις / Κανονικό 5 ερωτήσεις / Δύσκολο 6 ερωτήσεις (συνολικά διατίθενται 6 ερωτήσεις)'
+    ],
+    fi: [
+      'Lue hyvin lyhyt tarina.',
+      'Luettuasi vastaa muistista yksityiskohtakysymyksiin (3 kysymystä per tarina).',
+      'Vaikeustaso määrää läpäisyrajan: Helppo 4 / Normaali 5 / Vaikea 6 kysymystä (koko pelissä on 6 kysymystä).'
+    ],
+    cs: [
+      'Přečtěte si velmi krátký příběh.',
+      'Po přečtení odpovězte z paměti na otázky na detaily (3 otázky na příběh).',
+      'Obtížnost určuje hranici pro úspěch: Lehká 4 / Střední 5 / Těžká 6 otázek (v celé hře je k dispozici 6 otázek).'
     ]
   },
   'negative_space_detection': {
@@ -21582,6 +23992,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Η οθόνη είναι γεμάτη χρωματιστά μπλοκ, αλλά τα κενά ανάμεσά τους σχηματίζουν ένα σχήμα',
       'Πρέπει να αναγνωρίσετε ποιο σχήμα σχηματίζει αυτός ο «αρνητικός χώρος»',
       'Οι γύροι εξαρτώνται από τη δυσκολία (Εύκολο 4, Κανονικό 6, Δύσκολο 8) — φτάστε στο όριο επιτυχίας (3, 5 ή 7) για να περάσετε'
+    ],
+    fi: [
+      'Koko näyttö on täynnä väripalikoita, mutta tyhjäksi jäävä osa muodostaa muodon.',
+      'Tunnista, mikä muoto tästä negatiivisesta tilasta syntyy.',
+      'Kierrosten määrä riippuu vaikeustasosta (Helppo 4 / Normaali 6 / Vaikea 8); läpäiset, kun oikeita vastauksia on läpäisyrajan verran (3 / 5 / 7).'
+    ],
+    cs: [
+      'Celá obrazovka je plná barevných bloků, ale prázdné místo mezi nimi tvoří tvar.',
+      'Rozpoznejte, který tvar tento negativní prostor vytváří.',
+      'Počet kol závisí na obtížnosti (Lehká 4 / Střední 6 / Těžká 8); úroveň splníte, když správnými odpověďmi dosáhnete hranice (3 / 5 / 7).'
     ]
   },
   'object_displacement': {
@@ -21676,6 +24096,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '5 αντικείμενα βρίσκονται σε 6 κελιά',
       'Αφού αναβοσβήσει το κάλυμμα, ένα από αυτά αλλάζει κρυφά κελί',
       'Κανονικό: δείξτε ποιο μετακινήθηκε· τουλάχιστον 6 σωστοί από 8 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Kuudessa ruudussa on 5 esinettä.',
+      'Kun peite välähtää, yksi niistä vaihtaa huomaamatta ruutua.',
+      'Normaali: osoita, mikä niistä liikkui; läpäiset, kun vastaat oikein vähintään 6:een 8 kierroksesta; kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'V šesti polích je rozmístěno 5 předmětů.',
+      'Po bliknutí krytu se jeden z nich potichu přesune na jiné pole.',
+      'Střední: určete, který se pohnul; úroveň splníte, když správně odpovíte alespoň v 6 z 8 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'object_shuffle': {
@@ -21770,6 +24200,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρώτα προσέξτε κάτω από ποιο κουτί βρίσκεται το 💎',
       'Τα κουτιά αρχίζουν να ανταλλάσσουν θέσεις ανά δύο — μην χάνετε από τα μάτια σας πού καταλήγει',
       'Κανονικό: τουλάχιστον 6 σωστοί από 8 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Katso ensin tarkasti, minkä laatikon alla 💎 on.',
+      'Laatikot alkavat vaihtaa paikkoja pareittain; seuraa koko ajan, mihin se päätyy.',
+      'Normaali: läpäiset, kun arvaat oikein vähintään 6:een 8 kierroksesta; kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Nejprve se dobře podívejte, pod kterou krabicí je 💎.',
+      'Krabice si začnou ve dvojicích vyměňovat místa – neustále sledujte, kam dopadne.',
+      'Střední: úroveň splníte, když správně uhodnete alespoň v 6 z 8 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'operation_span': {
@@ -21864,6 +24304,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια ομάδα μικρών προβλημάτων εμφανίζεται με σειρά — υπολογίστε το καθένα',
       'Θυμηθείτε κάθε αποτέλεσμα όπως το υπολογίζετε',
       'Όταν τελειώσουν όλα, θυμηθείτε αυτά τα αποτελέσματα με την αρχική σειρά· περάστε όλα τα μεγέθη ομάδων 2 → 3 → 4 για να ολοκληρώσετε'
+    ],
+    fi: [
+      'Joukko pieniä tehtäviä ilmestyy järjestyksessä, ja sinun on laskettava ne yksi kerrallaan.',
+      'Jokainen laskettu tulos on muistettava.',
+      'Kun kaikki tehtävät on tehty, palauta tulokset mieleen alkuperäisessä järjestyksessä; läpäiset, kun selviät ryhmäpituudet 2 → 3 → 4.'
+    ],
+    cs: [
+      'Skupina malých příkladů se objeví v pořadí a vy je musíte jeden po druhém vypočítat.',
+      'Každý vypočtený výsledek si musíte zapamatovat.',
+      'Až jsou všechny příklady hotové, vybavte výsledky v původním pořadí; úroveň splníte, když zvládnete délky skupin 2 → 3 → 4.'
     ]
   },
   'peripheral_focus': {
@@ -21958,6 +24408,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κρατήστε τα μάτια σας καρφωμένα στο ➕ στο κέντρο της οθόνης',
       'Χρησιμοποιήστε την περιφερειακή σας όραση για να αναγνωρίσετε το σύμβολο που αναβοσβήνει γύρω σας',
       'Ο αριθμός προσπαθειών αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 14 φορές)· χρειάζονται περίπου επτά στις δέκα σωστές για να περάσετε'
+    ],
+    fi: [
+      'Pidä katse koko ajan näytön keskellä olevassa ➕-merkissä.',
+      'Tunnista sivusilmällä reunoilla välähtävä symboli.',
+      'Toistojen määrä vaihtelee vaikeustason mukaan (Normaali: 14 kertaa); noin 70 % oikein läpäisee.'
+    ],
+    cs: [
+      'Držte oči pevně na ➕ uprostřed obrazovky a neodvracejte je.',
+      'Periferním viděním rozpoznejte symbol, který blikne po stranách.',
+      'Počet opakování se mění podle obtížnosti (Střední: 14krát); k úspěchu stačí zhruba 70 % správných odpovědí.'
     ]
   },
   'posner_spatial_cueing': {
@@ -22052,6 +24512,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρώτα καρφώστε το βλέμμα σας στο σημείο προσοχής στο κέντρο',
       'Έπειτα εμφανίζεται μια κατευθυντική ένδειξη και μετά ο στόχος',
       'Κανονικό: πατήστε την πλευρά όπου εμφανίστηκε ο στόχος όσο πιο γρήγορα μπορείτε· τουλάχιστον 12 σωστές από 16 για να περάσετε (όσο ταχύτερα, τόσο υψηλότεροι οι πόντοι)· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Tuijota ensin keskellä olevaa kiintopistettä.',
+      'Sitten annetaan suuntavihje ja sen jälkeen ilmestyy kohde.',
+      'Normaali: napauta mahdollisimman nopeasti se puoli, jolla kohde on; läpäiset, kun 16 kerrasta vähintään 12 menee oikein (nopeampi antaa enemmän pisteitä); toistojen määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Nejprve upřete zrak na středový bod.',
+      'Poté se objeví směrová nápověda a následně cíl.',
+      'Střední: co nejrychleji klepněte na stranu, kde se cíl objevil; úroveň splníte s alespoň 12 správnými z 16 pokusů (rychlejší = vyšší skóre); počet pokusů a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'reading_span': {
@@ -22146,6 +24616,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Διαβάστε προτάσεις μία τη φορά κρίνοντας αν καθεμία βγάζει νόημα',
       'Αφού διαβάσετε ένα σύνολο, θυμηθείτε τη λέξη-κλειδί κάθε πρότασης με τη σειρά',
       'Περάστε όλα τα μεγέθη ομάδων 2 → 3 → 4 για να ολοκληρώσετε· λάθος κρίση ή λάθος σειρά ανάκλησης σημαίνει αποτυχία'
+    ],
+    fi: [
+      'Lue lause kerrallaan ja päätä jokaisesta, onko se järkevä.',
+      'Kun yksi sarja on luettu, palauta mieleen jokaisen lauseen avainsana järjestyksessä.',
+      'Läpäiset, kun selviät ryhmäpituudet 2 → 3 → 4; väärä arvio tai väärä muistelujärjestys lasketaan epäonnistumiseksi.'
+    ],
+    cs: [
+      'Čtěte větu po větě a u každé posuďte, zda dává smysl.',
+      'Po přečtení jedné skupiny si v pořadí vybavte klíčové slovo každé věty.',
+      'Úroveň splníte, když zvládnete délky skupin 2 → 3 → 4; chybné posouzení nebo špatné pořadí při vybavování znamená neúspěch.'
     ]
   },
   'relational_memory': {
@@ -22240,6 +24720,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρώτα απομνημονεύστε τα ζευγάρια αυτού του επιπέδου (Κανονικό: 6 ζευγάρια)',
       'Έπειτα σας δίνεται το ένα μισό και από μνήμης πατάτε το σωστό ταίρι',
       'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 6 ερωτήσεις)· χρειάζονται περίπου οκτώ στις δέκα σωστές για να περάσετε'
+    ],
+    fi: [
+      'Paina ensin mieleesi tämän tason parit (Normaali: 6 paria).',
+      'Sen jälkeen näytetään toinen puoli, ja sinun on muistista napautettava oikea vastinpari.',
+      'Kysymysten määrä vaihtelee vaikeustason mukaan (Normaali: 6 kysymystä); noin 80 % oikein läpäisee.'
+    ],
+    cs: [
+      'Nejprve si zapamatujte dvojice této úrovně (Střední: 6 dvojic).',
+      'Poté se ukáže jedna polovina a vy musíte z paměti naklepat tu správnou druhou.',
+      'Počet otázek se mění podle obtížnosti (Střední: 6 otázek); k úspěchu stačí zhruba 80 % správných odpovědí.'
     ]
   },
   'rhythm_master': {
@@ -22334,6 +24824,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρώτα δείτε 4 παλμούς επίδειξης και προσέξτε το διάστημα ανάμεσά τους',
       'Έπειτα χτυπήστε μόνοι σας 4 παλμούς στο ίδιο διάστημα',
       'Περνάτε αν το μέσο σφάλμα διαστήματος δεν ξεπερνά τα 150 ms'
+    ],
+    fi: [
+      'Katso ensin 4 mallilyöntiä ja pane merkille niiden väli.',
+      'Napauta sitten itse 4 lyöntiä samalla välillä.',
+      'Läpäiset, kun keskimääräinen ajoitusvirhe on enintään 150 ms.'
+    ],
+    cs: [
+      'Nejprve sledujte 4 ukázkové doby a všimněte si jejich rozestupu.',
+      'Poté stejným rozestupem klepněte 4 doby sami.',
+      'Úroveň splníte, pokud průměrná odchylka rozestupu není větší než 150 ms.'
     ]
   },
   'attentional_blink_probe': {
@@ -22428,6 +24928,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια σειρά χαρακτήρων περνά γρήγορα, με ένα ψηφίο μέσα της (T1)',
       'Πρέπει να απαντήσετε σε δύο πράγματα: ποιο ήταν αυτό το ψηφίο; Και εμφανίστηκε μετά ένας «ανιχνευτής ✦»;',
       'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 4 γύροι, 8 πόντοι συνολικά)· συγκεντρώστε περίπου 75% των πόντων για να περάσετε'
+    ],
+    fi: [
+      'Merkkijono välähtää nopeasti ohi, ja siinä on yksi numero (T1).',
+      'Sinun on vastattava kahteen asiaan: mikä numero se oli? Välähtikö sen jälkeen koetin ✦?',
+      'Kierrosten määrä vaihtelee vaikeustason mukaan (Normaali: 4 kierrosta, yhteensä 8 pistettä); läpäiset, kun saat noin 75 % pisteistä.'
+    ],
+    cs: [
+      'Řetězec znaků rychle proběhne a je v něm jedna číslice (T1).',
+      'Musíte odpovědět na dvě věci: která číslice to byla? A blikl po ní sondovací znak ✦?',
+      'Počet kol se mění podle obtížnosti (Střední: 4 kola, celkem 8 bodů); úroveň splníte, když získáte zhruba 75 % bodů.'
     ]
   },
   'corsi_backward_span': {
@@ -22522,6 +25032,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα τετράγωνα ανάβουν το ένα μετά το άλλο',
       'Αυτή τη φορά πατήστε τα πάλι με αντίστροφη σειρά (ανάποδα, όχι προς τα εμπρός)',
       'Περνάτε αν απαντήσετε σωστά έναν γύρο μήκους 5· αν χαθούν και οι 2 ζωές, χάνετε'
+    ],
+    fi: [
+      'Palikat syttyvät peräkkäin.',
+      'Tällä kertaa ne on napautettava takaisin käänteisessä järjestyksessä (takaperin, ei eteenpäin).',
+      'Läpäiset, kun toistat oikein 5:n pituisen kierroksen; kun 2 elämää loppuvat, häviät.'
+    ],
+    cs: [
+      'Bloky se rozsvěcují jeden po druhém.',
+      'Tentokrát je musíte naklepat zpět v opačném pořadí (pozpátku, ne dopředu).',
+      'Úroveň splníte, když správně zopakujete kolo o délce 5; když vyčerpáte 2 životy, prohráváte.'
     ]
   },
   'feature_matrix_recall_all': {
@@ -22616,6 +25136,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε πλέγμα 4×4 ανάβουν 6 κελιά',
       'Αφού καλυφθούν, πρέπει να πατήσετε ξανά «όλα» τα 6 κελιά',
       'Και τα 6 κελιά πρέπει να είναι απόλυτα σωστά για να περάσετε'
+    ],
+    fi: [
+      '4×4-ruudukossa syttyy 6 ruutua.',
+      'Kun ne on peitetty, kaikki 6 ruutua on napautettava takaisin.',
+      'Läpäiset, kun kaikki 6 ruutua ovat täysin oikein.'
+    ],
+    cs: [
+      'V mřížce 4×4 se rozsvítí 6 polí.',
+      'Po zakrytí musíte naklepat zpět všechna tato 6 pole.',
+      'Úroveň splníte, když je všech 6 polí zcela správně.'
     ]
   },
   'memory_palace': {
@@ -22710,6 +25240,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '3 αντικείμενα τοποθετούνται σε 9 κελιά — θυμηθείτε πρώτα τις θέσεις τους',
       'Όταν εξαφανιστούν, θυμηθείτε τις θέσεις τους',
       'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 3 γύροι, 9 ερωτήσεις συνολικά)· απαντήστε σωστά περίπου 75% για να περάσετε'
+    ],
+    fi: [
+      '3 esinettä sijoitetaan 9 ruutuun; paina ensin niiden paikat mieleesi.',
+      'Kun ne sammuvat, palauta paikat mieleen.',
+      'Kierrosten määrä vaihtelee vaikeustason mukaan (Normaali: 3 kierrosta, yhteensä 9 kysymystä); noin 75 % oikein läpäisee.'
+    ],
+    cs: [
+      '3 předměty se umístí do 9 polí – nejprve si zapamatujte jejich pozice.',
+      'Poté, co zhasnou, si je vybavte podle pozic.',
+      'Počet kol se mění podle obtížnosti (Střední: 3 kola, celkem 9 otázek); k úspěchu stačí zhruba 75 % správných odpovědí.'
     ]
   },
   'rule_switcher': {
@@ -22804,6 +25344,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ο κανόνας αλλάζει κάθε 3 ερωτήσεις: εναλλάσσεται ανάμεσα σε «μονό ή ζυγό» και «μεγαλύτερο ή μικρότερο»',
       'Ελέγξτε ποιος κανόνας ισχύει αυτή τη στιγμή πριν απαντήσετε',
       'Κανονικό: τουλάχιστον 12 σωστές από 15 και μέσος χρόνος αντίδρασης κάτω από 1600 ms για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Sääntö vaihtuu 3 kysymyksen välein: se vaihtelee parillisuuden ja suuruusvertailun välillä.',
+      'Tarkista ennen vastaamista, kumpi sääntö on nyt voimassa.',
+      'Normaali: läpäiset, kun 15 kysymyksestä vähintään 12 on oikein ja keskimääräinen reaktioaika on alle 1600 ms; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Pravidlo se mění každé 3 otázky: střídavě se rozhoduje mezi sudostí/lichostí a porovnáním velikosti.',
+      'Před odpovědí se podívejte, které pravidlo právě platí.',
+      'Střední: úroveň splníte s alespoň 12 správnými z 15 otázek a průměrnou reakční dobou pod 1600 ms; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'running_memory_span': {
@@ -22898,6 +25448,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα ψηφία περνούν ένα ένα και πρέπει να τα παρακολουθείτε σε όλη τη διαδρομή',
       'Στο τέλος χρειάζεται μόνο να πατήσετε με σειρά «τα τελευταία N»',
       'Περάστε και τα τρία επίπεδα εύρους 3 → 4 → 5 για να ολοκληρώσετε'
+    ],
+    fi: [
+      'Numerot välähtävät yksi toisensa jälkeen, ja sinun on pysyttävä mukana koko ajan.',
+      'Lopuksi sinun tarvitsee napauttaa järjestyksessä vain viimeiset N.',
+      'Läpäiset, kun selviät kolme vaihetta laajuuksilla 3 → 4 → 5.'
+    ],
+    cs: [
+      'Číslice blikají jedna po druhé a vy je musíte sledovat celou dobu.',
+      'Na konci stačí naklepat v pořadí jen posledních N.',
+      'Úroveň splníte, když zvládnete tři úrovně s rozsahem 3 → 4 → 5.'
     ]
   },
   'sdmt': {
@@ -22992,6 +25552,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στο πάνω μέρος της οθόνης υπάρχει ένα κλειδί: κάθε σύμβολο αντιστοιχεί σε ένα ψηφίο',
       'Χρησιμοποιήστε το κλειδί για να μετατρέψετε σύμβολα σε ψηφία, τη μία ερώτηση μετά την άλλη',
       'Δώστε 25 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
+    ],
+    fi: [
+      'Näytön yläosassa on selite: jokaista symbolia vastaa yksi numero.',
+      'Muunna symbolit numeroiksi selitteen mukaan, tehtävä toisensa jälkeen.',
+      'Läpäiset, kun vastaat oikein 25 kysymykseen aikarajan puitteissa (aikaraja vaihtelee vaikeustason mukaan).'
+    ],
+    cs: [
+      'Nahoře na obrazovce je legenda: každému symbolu odpovídá jedno číslo.',
+      'Podle legendy převádějte symboly na čísla, otázku po otázce.',
+      'Úroveň splníte, když v časovém limitu odpovíte správně na 25 otázek (časový limit se mění podle obtížnosti).'
     ]
   },
   'sopt': {
@@ -23086,6 +25656,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Οι αριθμοί 1 έως 9 είναι σκορπισμένοι τυχαία σε 9 τετράγωνα',
       'Πατήστε τους με σειρά 1→9 και η διάταξη ανακατεύεται ξανά σε κάθε γύρο',
       'Αντέξτε όσους γύρους ορίζει το επίπεδο (2 / 3 / 4 γύροι) για να περάσετε· 3 λάθος πατήματα και αποτυγχάνετε'
+    ],
+    fi: [
+      'Yhdeksässä ruudussa on satunnaisesti luvut 1–9.',
+      'Napauta ne järjestyksessä 1→9; järjestys sekoitetaan uudelleen joka kierroksella.',
+      'Läpäiset, kun selviät tason mukaisen määrän kierroksia (2 / 3 / 4); 3 väärää napautusta ja epäonnistut.'
+    ],
+    cs: [
+      'V devíti polích jsou náhodně rozmístěna čísla 1 až 9.',
+      'Klepejte je v pořadí 1→9; v každém kole se rozmístění znovu zamíchá.',
+      'Úroveň splníte, když vydržíte požadovaný počet kol (2 / 3 / 4); po 3 chybných kliknutích selžete.'
     ]
   },
   'spatial_cabinet_memory': {
@@ -23180,6 +25760,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αρκετά αντικείμενα εμφανίζονται σε έξι κελιά για 1.5 δευτερόλεπτα',
       'Έπειτα κρύβονται και σας ρωτούν «σε ποιο κελί βρισκόταν ένα συγκεκριμένο αντικείμενο;»',
       'Τουλάχιστον 5 σωστοί από 6 γύρους για να περάσετε'
+    ],
+    fi: [
+      'Kuudessa ruudussa välähtää useita esineitä 1,5 sekunnin ajaksi.',
+      'Sen jälkeen ne piilotetaan, ja sinulta kysytään, missä ruudussa jokin esine oli.',
+      'Läpäiset, kun vastaat oikein vähintään 5:een 6 kierroksesta.'
+    ],
+    cs: [
+      'V šesti polích se na 1,5 sekundy ukáže několik předmětů.',
+      'Poté se ukryjí a zeptá se, ve kterém poli byl určitý předmět.',
+      'Úroveň splníte, když správně odpovíte alespoň v 5 z 6 kol.'
     ]
   },
   'spotlight_track': {
@@ -23274,6 +25864,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια φωτεινή κηλίδα κινείται πέρα-δώθε σε πλέγμα 4×5',
       'Όταν σταματήσει, πατήστε το κελί όπου κατέληξε',
       'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 γύροι)· απαντήστε σωστά περίπου επτά στις δέκα για να περάσετε· όσο προχωρούν οι γύροι, τόσο περισσότερο κινείται'
+    ],
+    fi: [
+      'Valopilkku liikkuu edestakaisin 4×5-ruudukossa.',
+      'Kun se pysähtyy, napauta ruutu, johon se lopulta pysähtyi.',
+      'Kierrosten määrä vaihtelee vaikeustason mukaan (Normaali: 8 kierrosta); noin 70 % oikein läpäisee; mitä korkeampi kierros, sitä enemmän se liikkuu.'
+    ],
+    cs: [
+      'Světelná skvrna se pohybuje sem a tam v mřížce 4×5.',
+      'Až se zastaví, klepněte na pole, na kterém skončila.',
+      'Počet kol se mění podle obtížnosti (Střední: 8 kol); k úspěchu stačí zhruba 70 % správných odpovědí; čím vyšší kolo, tím více se pohybuje.'
     ]
   },
   'staircase_memory': {
@@ -23368,6 +25968,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα σκαλιά ανάβουν ένα ένα, σχηματίζοντας μια ανερχόμενη διαδρομή (ο αριθμός τους εξαρτάται από τη δυσκολία, 3~7)',
       'Αφού σβήσουν, πατήστε τα πάλι με τη σειρά',
       'Τόσο οι πίστες όσο και τα σκαλιά αυξάνονται με τη δυσκολία — περάστε τα όλα για να ολοκληρώσετε· ένα λάθος σκαλί και αποτυγχάνετε'
+    ],
+    fi: [
+      'Portaat syttyvät yksi kerrallaan muodostaen nousevan reitin (tasojen määrä vaihtelee vaikeustason mukaan 3–7).',
+      'Kun ne sammuvat, napauta portaat takaisin samassa järjestyksessä.',
+      'Sekä kenttien määrä että tasojen määrä kasvavat vaikeustason myötä; läpäiset, kun selviät kaikki; yksi väärä taso ja epäonnistut.'
+    ],
+    cs: [
+      'Schody se rozsvěcují jeden po druhém a tvoří vzestupnou trasu (počet úrovní se mění podle obtížnosti 3–7).',
+      'Poté, co zhasnou, naklepejte schody zpět v tomto pořadí.',
+      'Počet úrovní i počet schodů roste s obtížností – úroveň splníte, když zvládnete vše; jeden chybný stupeň znamená neúspěch.'
     ]
   },
   'subitizing_rush': {
@@ -23462,6 +26072,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια ομάδα κουκκίδων εμφανίζεται μόνο για 420 χιλιοστά του δευτερολέπτου',
       'Δεν προλαβαίνετε να τα μετρήσετε ένα ένα — πρέπει να «δείτε με μια ματιά» πόσα είναι',
       'Κανονικό: τουλάχιστον 8 σωστές από 10 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Ryhmä pisteitä näkyy vain 420 millisekuntia.',
+      'Aikaa ei ole laskea yksitellen – sinun on nähtävä yhdellä silmäyksellä, kuinka monta niitä on.',
+      'Normaali: 10 kysymyksestä vähintään 8 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Skupina teček se ukáže jen na 420 milisekund.',
+      'Není čas počítat je po jednom – musíte na první pohled poznat, kolik jich je.',
+      'Střední: z 10 otázek alespoň 8 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'switch_task': {
@@ -23556,6 +26176,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Εμφανίζεται ο ίδιος αριθμός και η ένδειξη στην οθόνη καθορίζει πώς θα απαντήσετε',
       'Η ένδειξη εναλλάσσεται ανάμεσα σε «μεγαλύτερο ή μικρότερο» και «μονό ή ζυγό»',
       'Κανονικό: τουλάχιστον 9 σωστοί από 12 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Näytöllä on sama numero, ja vastaustavan määrää näytön vihje.',
+      'Vihje vaihtelee suuruusvertailun ja parillisuuden välillä.',
+      'Normaali: läpäiset, kun vastaat oikein vähintään 9:ään 12 kierroksesta; kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Objeví se stejné číslo a o způsobu odpovědi rozhoduje pokyn na obrazovce.',
+      'Pokyn se střídavě přepíná mezi porovnáním velikosti a sudostí/lichostí.',
+      'Střední: úroveň splníte, když správně odpovíte alespoň v 9 z 12 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'symbol_digit_assoc': {
@@ -23650,6 +26280,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στο πάνω μέρος της οθόνης υπάρχει πίνακας αντιστοίχισης: κάθε σύμβολο αντιστοιχεί σε ένα ψηφίο',
       'Δίνεται ένα σύμβολο· διαλέξτε το ψηφίο που του αντιστοιχεί',
       'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 12 ερωτήσεις)· απαντήστε σωστά περίπου τρία τέταρτα για να περάσετε'
+    ],
+    fi: [
+      'Näytön yläosassa on vastaavuustaulukko: jokaista symbolia vastaa yksi numero.',
+      'Sinulle annetaan symboli; valitse sitä vastaava numero.',
+      'Kysymysten määrä vaihtelee vaikeustason mukaan (Normaali: 12 kysymystä); noin 75 % oikein läpäisee.'
+    ],
+    cs: [
+      'Nahoře na obrazovce je převodní tabulka: každému symbolu odpovídá jedno číslo.',
+      'Dostanete symbol – vyberte číslo, které mu odpovídá.',
+      'Počet otázek se mění podle obtížnosti (Střední: 12 otázek); k úspěchu stačí zhruba 75 % správných odpovědí.'
     ]
   },
   'symbol_logic': {
@@ -23744,6 +26384,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Προβλήματα άλγεβρας όπου σύμβολα αντικαθιστούν αριθμούς',
       'Από τις δύο ενδείξεις που δίνονται, βρείτε πόσο κάνει το πρώτο σύμβολο (τύπος πρόσθεσης ή αφαίρεσης)',
       'Ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία (περίπου εβδομήντα τοις εκατό για να περάσετε)'
+    ],
+    fi: [
+      'Algebratehtävä, jossa symbolit korvaavat numerot.',
+      'Päättele kahdesta annetusta vihjeestä, mikä luku ensimmäinen symboli on (yhteen- tai vähennyslasku).',
+      'Kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan (noin 70 % oikein läpäisee).'
+    ],
+    cs: [
+      'Algebraická úloha, ve které symboly zastupují čísla.',
+      'Ze dvou zadaných vodítek odvoďte, jaké číslo je první symbol (typ sčítání nebo odčítání).',
+      'Počet otázek a hranice pro úspěch se mění podle obtížnosti (zhruba 70 % správných odpovědí úroveň splní).'
     ]
   },
   'symbolic_flanker': {
@@ -23838,6 +26488,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Εμφανίζεται μια σειρά βελών — κοιτάξτε μόνο την κατεύθυνση του μεσαίου',
       'Τα βέλη στις δύο πλευρές είναι αποκλειστικά περισπασμός, όπου κι αν δείχνουν',
       'Κανονικό: τουλάχιστον 13 σωστοί από 16 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Rivissä ilmestyy nuolia; katso vain keskimmäisen suuntaa.',
+      'Sivuilla olevat nuolet ovat aina häiriötekijöitä, osoittivatpa ne mihin tahansa.',
+      'Normaali: läpäiset, kun vastaat oikein vähintään 13:een 16 kierroksesta; kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Objeví se řada šipek – dívejte se jen na směr prostřední.',
+      'Šipky po stranách jsou vždy jen rušivé, ať ukazují kterýmkoli směrem.',
+      'Střední: úroveň splníte, když správně odpovíte alespoň ve 13 z 16 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'task_switching': {
@@ -23932,6 +26592,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα ίδιο ερέθισμα και η ένδειξη σάς κάνει να εναλλάσσεστε ανάμεσα σε «κρίση σχήματος» και «κρίση χρώματος»',
       'Το παιχνίδι συγκρίνει τον χρόνο αντίδρασής σας όταν ο κανόνας επαναλαμβάνεται με όταν μόλις έχει αλλάξει',
       'Κανονικό: τουλάχιστον 12 σωστοί από 16 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Sama ärsyke, ja vihje käskee vaihtelemaan muodon ja värin arvioimisen välillä.',
+      'Järjestelmä vertaa reaktioaikaasi, kun sääntö toistuu, ja kun se juuri vaihtui.',
+      'Normaali: läpäiset, kun vastaat oikein vähintään 12:een 16 kierroksesta; kierrosten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Stejný podnět a pokyn vás nutí přepínat mezi posuzováním tvaru a posuzováním barvy.',
+      'Systém porovnává vaši reakční dobu, když se pravidlo opakuje, a když se právě přepnulo.',
+      'Střední: úroveň splníte, když správně odpovíte alespoň ve 12 z 16 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'trail_making': {
@@ -24026,6 +26696,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε τα κελιά εναλλάσσοντας αριθμούς και γράμματα: 1 → A → 2 → B και ούτω καθεξής',
       'Συνεχίστε μέχρι το 13 και το L',
       'Συνδέστε και τα 25 με το πολύ 4 λάθη για να περάσετε· το 5ο λάθος τερματίζει το παιχνίδι αμέσως'
+    ],
+    fi: [
+      'Napauta ruudut vuorotellen numeroiden ja kirjaimien järjestyksessä: 1 → A → 2 → B → …',
+      'Jatka aina 13:een ja L:ään asti.',
+      'Läpäiset, kun kaikki 25 on yhdistetty eikä virheitä ole enempää kuin 4; viides virhe päättää pelin heti.'
+    ],
+    cs: [
+      'Klepejte na pole střídavě v pořadí číslic a písmen: 1 → A → 2 → B → …',
+      'Pokračujte až k 13 a L.',
+      'Úroveň splníte, když spojíte všech 25 a chyb nebude více než 4; pátá chyba hru okamžitě ukončí.'
     ]
   },
   'visual_crowding_acuity': {
@@ -24120,6 +26800,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Απαντήστε μόνο ποιο είναι το γράμμα στο κέντρο',
       'Τα γράμματα-περισπασμός στις δύο πλευρές πλησιάζουν όλο και περισσότερο, κάνοντάς τα όλο και πιο δύσκολο να διαβαστούν',
       'Κανονικό: τουλάχιστον 6 σωστές από 8 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Vastaa vain, mikä kirjain on täsmälleen keskellä.',
+      'Sivuilla olevat häiriökirjaimet tulevat yhä lähemmäs, ja mitä tiiviimmin ne ovat, sitä vaikeampi ne on erottaa.',
+      'Normaali: 8 kysymyksestä vähintään 6 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Odpovězte jen, jaké písmeno je přesně uprostřed.',
+      'Rušivá písmena po stranách se tlačí stále blíž a čím těsněji jsou, tím hůř se čtou.',
+      'Střední: z 8 otázek alespoň 6 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'visual_search': {
@@ -24214,6 +26904,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ανάμεσα σε μια οθόνη γεμάτη περισπασμούς, ένας διαφέρει από όλους τους άλλους',
       'Εντοπίστε το με μια ματιά και πατήστε το',
       'Κανονικό: βρείτε τουλάχιστον 6 από 8 γύρους για να περάσετε· κάθε γύρος δίνει 8 δευτερόλεπτα και ένα λάθος πάτημα κοστίζει 1.2· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Koko näytön häiriötekijöiden joukossa yksi on erilainen kuin muut.',
+      'Bongaa se yhdellä silmäyksellä ja napauta sitä.',
+      'Normaali: läpäiset, kun löydät vähintään 6:sta 8 pelistä; jokaisessa on 8 sekuntia, ja väärä napautus maksaa 1,2 sekuntia; pelien määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Mezi celou obrazovkou rušivých prvků je jeden jiný než ostatní.',
+      'Najděte ho na první pohled a klepněte na něj.',
+      'Střední: úroveň splníte, když najdete alespoň 6 z 8 kol; každé kolo má 8 sekund, chybné kliknutí stojí 1,2 sekundy; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'visual_search_conjunction': {
@@ -24308,6 +27008,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ο στόχος πρέπει να ταιριάζει ταυτόχρονα σε «σχήμα + χρώμα»',
       'Κάθε περισπασμός ταιριάζει μόνο σε ένα από τα δύο — γι\' αυτό αν κοιτάτε μόνο ένα χαρακτηριστικό θα κάνετε λάθος',
       'Κανονικό: βρείτε σωστά τουλάχιστον 5 από 6 γύρους για να περάσετε· κάθε γύρος δίνει 9 δευτερόλεπτα και ένα λάθος πάτημα κοστίζει 1.5· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Kohteen on täsmättävä samanaikaisesti sekä muodoltaan että väriltään.',
+      'Jokaisella häiriötekijällä on vain toinen ominaisuuksista – pelkän yhden katsominen johtaa siis harhaan.',
+      'Normaali: läpäiset, kun löydät oikein vähintään 5:stä 6 pelistä; jokaisessa on 9 sekuntia, ja väärä napautus maksaa 1,5 sekuntia; pelien määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Cíl musí současně odpovídat oběma znakům – tvarem i barvou.',
+      'Každý rušivý prvek má jen jeden z nich – kdo sleduje jen jeden znak, splete se.',
+      'Střední: úroveň splníte, když správně vyřešíte alespoň 5 z 6 kol; každé kolo má 9 sekund, chybné kliknutí stojí 1,5 sekundy; počet kol a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'wisconsin_card_sorting': {
@@ -24402,6 +27112,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ταξινομήστε κάρτες σε στοίβες ακολουθώντας έναν κρυφό κανόνα',
       'Ο κανόνας κρύβεται σε ένα από τα «χρώμα / σχήμα / πλήθος» και τα τρία χαρακτηριστικά των στοιβών αναφοράς αντιστοιχούν ακριβώς σε τρεις κάρτες',
       'Μετά από 4 συνεχόμενες σωστές απαντήσεις ο κανόνας αλλάζει αθόρυβα — πρέπει να προσαρμοστείτε'
+    ],
+    fi: [
+      'Lajittele kortit pinoihin salaisen säännön mukaan.',
+      'Sääntö on yksi kolmesta – väri, muoto tai lukumäärä – ja kolmen vertailupinon ominaisuudet vastaavat kutakin kolmea korttia.',
+      'Kun olet vastannut oikein 4 kertaa peräkkäin, sääntö vaihtuu huomaamatta – sinun on muututtava sen mukaan.'
+    ],
+    cs: [
+      'Třiďte karty do hromádek podle skrytého pravidla.',
+      'Pravidlo je jedno ze tří – barva, tvar nebo počet – a tři vlastnosti referenčních hromádek odpovídají třem kartám.',
+      'Po čtyřech správných odpovědích v řadě se pravidlo potichu změní – musíte se přizpůsobit.'
     ]
   },
   'word_pair_associate_memory': {
@@ -24496,6 +27216,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρώτα απομνημονεύστε 6 ζευγάρια λέξεων',
       'Έπειτα εμφανίζεται μια λέξη και από μνήμης διαλέγετε το ταίρι της',
       'Κανονικό: τουλάχιστον 5 σωστές από 6 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Paina ensin mieleesi 6 sanaparia.',
+      'Sen jälkeen annetaan yksi sana, ja valitset sen parin muistista.',
+      'Normaali: 6 kysymyksestä vähintään 5 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Nejprve si zapamatujte 6 dvojic slov.',
+      'Poté se objeví jedno slovo a vy z paměti vyberete jeho partnera.',
+      'Střední: z 6 otázek alespoň 5 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'affix_factory': {
@@ -24590,6 +27320,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια ρίζα λέξης μαζί με τη σημασία της στα κινεζικά',
       'Προσθέστε το σωστό πρόσφυμα (πρόθεμα ή επίθημα) στη ρίζα για να σχηματίσετε τη λέξη που ταιριάζει με τη σημασία',
       'Κανονικό: τουλάχιστον 6 σωστές από 8 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Näytöllä on sanan juuri ja sen kiinankielinen merkitys.',
+      'Liitä juureen oikea affiksi (etuliite tai jälkiliite) ja muodosta merkityksen mukainen sana.',
+      'Normaali: 8 kysymyksestä vähintään 6 oikein läpäisee; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Na obrazovce je kořen slova a jeho čínský význam.',
+      'Připojte ke kořenu správný afix (předponu nebo příponu) a vytvořte slovo odpovídající významu.',
+      'Střední: z 8 otázek alespoň 6 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'anagram_definition': {
@@ -24683,6 +27423,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια σημασία στα κινεζικά',
       'Πατήστε τα γράμματα με σειρά για να σχηματίσετε τη σωστή λέξη',
       'Τουλάχιστον 4 σωστές από 6 ερωτήσεις για να περάσετε· κάθε ερώτηση έχει αντίστροφη μέτρηση και ένα λάθος πάτημα κοστίζει 3 δευτερόλεπτα'
+    ],
+    fi: [
+      'Näytöllä on kiinankielinen määritelmä.',
+      'Napauta kirjaimia järjestyksessä ja kirjoita vastaava sana.',
+      '6 kysymyksestä vähintään 4 oikein läpäisee; jokaisessa on ajastin, ja väärä napautus maksaa 3 sekuntia.'
+    ],
+    cs: [
+      'Na obrazovce je čínská definice.',
+      'Klepněte na písmena v pořadí a složte odpovídající slovo.',
+      'Z 6 otázek alespoň 4 správně úroveň splní; každá má časovač a chybné kliknutí stojí 3 sekundy.'
     ]
   },
   'category_fluency': {
@@ -24776,6 +27526,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αναφέρετε λέξεις της ίδιας κατηγορίας μέσα στον χρόνο',
       'Πληκτρολογήστε και πατήστε Enter για υποβολή — οι επαναλήψεις και οι λέξεις εκτός λίστας δεν μετράνε',
       'Αναφέρετε τουλάχιστον 8 έγκυρες λέξεις από τις 4 κατηγορίες για να περάσετε'
+    ],
+    fi: [
+      'Luettele samaan kategoriaan kuuluvia sanoja aikarajan puitteissa.',
+      'Kirjoita sana ja lähetä painamalla Enter – toistuvat ja sanastoon kuulumattomat sanat eivät kartuta pisteitä.',
+      'Läpäiset, kun olet listannut 4 kategoriasta yhteensä vähintään 8 kelvollista sanaa.'
+    ],
+    cs: [
+      'Vypište slova z dané kategorie před vypršením času.',
+      'Napište slovo a odešlete Enterem – opakování a slova mimo slovník se nepočítají.',
+      'Úroveň splníte, když napříč 4 kategoriemi vypíšete alespoň 8 platných slov.'
     ]
   },
   'chalk_and_talk': {
@@ -24869,6 +27629,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δύο εργασίες ταυτόχρονα: κρίνετε την κατηγορία κάθε λέξης (πείτε την) και γράφετε όταν ο κέρσορας περάσει από το ✦',
       'Σωστή απάντηση +2, λάθος −2· σωστό γράψιμο +1, άστοχο γράψιμο −1',
       'Περνάτε όταν το σκορ φτάσει στο όριο του επιπέδου (8 / 12 / 16 ανάλογα με τη δυσκολία) και σημειώσετε τουλάχιστον 3 επιτυχημένα γραψίματα'
+    ],
+    fi: [
+      'Kaksoistehtävä: toisaalta arvioi sanan kategoria (sano se ääneen) ja toisaalta kirjoita, kun kohdistin osuu ✦-merkkiin.',
+      'Oikea arvio +2, väärä −2; oikein ajoitettu kirjoitus +1, väärin ajoitettu −1.',
+      'Läpäiset, kun pisteesi saavuttavat tason kynnyksen (vaikeustason mukaan 8 / 12 / 16) ja olet kirjoittanut onnistuneesti vähintään 3 kertaa.'
+    ],
+    cs: [
+      'Dvojúkol: na jedné straně posuzujete kategorii slova (vyslovíte ji) a na druhé píšete, když kurzor trefí ✦.',
+      'Správné posouzení +2, chybné −2; správně načasované napsání +1, špatně načasované −1.',
+      'Úroveň splníte, když skóre dosáhne prahu dané obtížnosti (8 / 12 / 16) a úspěšně napíšete alespoň 3krát.'
     ]
   },
   'chimp_test': {
@@ -24962,6 +27732,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Οι αριθμοί εμφανίζονται σε διαφορετικές θέσεις — πατήστε πρώτα το 1',
       'Μόλις πατήσετε το 1, όλοι οι αριθμοί κρύβονται, αλλά πρέπει ακόμη να τους ολοκληρώσετε με αύξουσα σειρά',
       'Περάστε συνεχόμενα όσους γύρους ορίζει το επίπεδο (5 / 7 / 9 γύροι, ξεκινώντας από 4 αριθμούς) για να κερδίσετε· ένα λάθος πάτημα χάνει μία ζωή και αν χαθούν όλες αποτυγχάνετε'
+    ],
+    fi: [
+      'Numerot ilmestyvät eri paikkoihin; napauta ensin 1.',
+      'Heti kun napautat 1:tä, kaikki numerot piilotetaan, mutta sinun on silti napautettava ne nousevassa järjestyksessä loppuun.',
+      'Läpäiset, kun selviät tason mukaisen määrän kierroksia putkeen (5 / 7 / 9, numerot alkavat 4:stä); väärä napautus vähentää yhden elämän, ja kun elämät loppuvat, epäonnistut.'
+    ],
+    cs: [
+      'Čísla se objeví na různých místech – nejprve klepněte na 1.',
+      'Jakmile klepnete na 1, všechna čísla se skryjí, ale vy je přesto musíte doklepat ve vzestupném pořadí.',
+      'Úroveň splníte, když v řadě zvládnete požadovaný počet kol (5 / 7 / 9, čísla začínají na 4); chybné kliknutí stojí jeden život a po vyčerpání životů selžete.'
     ]
   },
   'cognate_catch': {
@@ -25055,6 +27835,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται ένα ζευγάρι λέξεων',
       'Κρίνετε αν είναι συγγενείς (αν προέρχονται από την ίδια αρχαία ρίζα)',
       'Κανονικό: τουλάχιστον 8 σωστές από 12 ερωτήσεις για να περάσετε, και κάθε απάντηση συνοδεύεται από μια σύντομη σημείωση ετυμολογίας· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Näytöllä on sanapari.',
+      'Päätä, ovatko ne sukulaissanoja (tulevatko ne samasta muinaisesta juuresta).',
+      'Normaali: 12 kysymyksestä vähintään 8 oikein läpäisee; jokaisen vastauksen jälkeen näytetään lyhyt etymologiahuomautus; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Na obrazovce se objeví dvojice slov.',
+      'Rozhodněte, zda jsou příbuzná (zda pocházejí ze stejného starobylého kořene).',
+      'Střední: z 12 otázek alespoň 8 správně úroveň splní; po každé odpovědi se zobrazí krátká etymologická poznámka; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'consonant_reconstruct': {
@@ -25148,6 +27938,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Όλα τα φωνήεντα της λέξης έχουν αντικατασταθεί από κάτω παύλα',
       'Χρησιμοποιήστε τον σκελετό συμφώνων που απομένει και την κινεζική ένδειξη για να ανασυνθέσετε ολόκληρη τη λέξη',
       'Ανασυνθέστε και τις 6 λέξεις για να περάσετε· λάθος απάντηση ή παράλειψη χάνει μία ζωή και αν χαθούν όλες αποτυγχάνετε'
+    ],
+    fi: [
+      'Sanan kaikki vokaalit on korvattu alleviivauksella.',
+      'Palauta koko sana jäljelle jääneen konsonanttirungon ja kiinankielisen vihjeen avulla.',
+      'Läpäiset, kun kaikki 6 sanaa on palautettu; väärä vastaus tai ohitus vähentää yhden elämän, ja kun elämät loppuvat, epäonnistut.'
+    ],
+    cs: [
+      'Všechny samohlásky ve slově jsou nahrazeny podtržítkem.',
+      'Podle zbylé kostry souhlásek a čínské nápovědy složte celé slovo zpět.',
+      'Úroveň splníte, když obnovíte všech 6 slov; chybná odpověď nebo přeskočení stojí jeden život a po vyčerpání životů selžete.'
     ]
   },
   'context_clues': {
@@ -25242,6 +28042,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Διαβάστε μια πρόταση-παράδειγμα στα αγγλικά',
       'Από τα συμφραζόμενα συμπεράνετε τη σημασία της άγνωστης λέξης, μία από τέσσερις επιλογές',
       'Κανονικό: τουλάχιστον 8 σωστές από 10 ερωτήσεις για να περάσετε· 3 λάθη και αποτυγχάνετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Lue englanninkielinen esimerkkilause.',
+      'Päättele asiayhteydestä, mitä siinä oleva tuntematon sana tarkoittaa, ja valitse yksi neljästä.',
+      'Normaali: 10 kysymyksestä vähintään 8 oikein läpäisee; 3 virhettä ja epäonnistut; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Přečtěte si anglickou ukázkovou větu.',
+      'Z kontextu odvoďte význam neznámého slova a vyberte jednu ze čtyř možností.',
+      'Střední: z 10 otázek alespoň 8 správně úroveň splní; po 3 chybách selžete; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'conundrum_anagram': {
@@ -25336,6 +28146,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Διαβάστε έναν αγγλικό γρίφο και μαντέψτε μια λέξη',
       'Αν κολλήσετε, μπορείτε να δείτε τα ανακατεμένα γράμματα (anagram) ως βοήθεια',
       'Κανονικό: λύστε τουλάχιστον 5 από 6 γρίφους για να περάσετε· 3 λάθη ή συνεχής εγκατάλειψη σημαίνουν αποτυχία· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Lue englanninkielinen arvoitus ja arvaa sana, jota se kuvaa.',
+      'Jos jäät jumiin, voit katsoa vihjeeksi kirjainten sekoituksen (anagrammi).',
+      'Normaali: läpäiset, kun arvaat oikein vähintään 5:stä 6 arvoituksesta; 3 virhettä tai jatkuva luovuttaminen merkitsee epäonnistumista; arvoitusten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Přečtěte si anglickou hádanku a uhodněte slovo, které popisuje.',
+      'Když se zaseknete, můžete si jako nápovědu zobrazit přesmyčku (anagram).',
+      'Střední: úroveň splníte, když vyřešíte alespoň 5 z 6 hádanek; 3 chyby nebo neustálé vzdávání znamenají neúspěch; počet hádanek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'crossword': {
@@ -25430,6 +28250,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μίνι σταυρόλεξο 5×5 — διαλέξτε λέξεις από την τράπεζα λέξεων σύμφωνα με τις ενδείξεις',
       'Συμπληρώστε τις σειρές μία μία',
       'Το μυστικό: οι πέντε πρώτες λέξεις διαβάζονται ως λέξεις και οριζόντια και κάθετα (τετράγωνο λέξεων)'
+    ],
+    fi: [
+      '5×5-miniristikko; valitse sanapankista vihjeiden mukaiset sanat.',
+      'Täytä rivit yksi kerrallaan.',
+      'Salaisuus: ensimmäiset viisi sanaa ovat sanoja sekä vaaka- että pystysuunnassa (sananeilö).'
+    ],
+    cs: [
+      'Mini křížovka 5×5 – podle nápověd vybírejte slova ze zásoby.',
+      'Vyplňte řádky jeden po druhém.',
+      'Tajemství: prvních pět slov tvoří slova vodorovně i svisle (slovní čtverec).'
     ]
   },
   'cryptogram': {
@@ -25524,6 +28354,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Όλο το κείμενο είναι κρυπτογραφημένο με μετατόπιση Καίσαρα (κάθε γράμμα μετατοπίζεται κατά ορισμένες θέσεις)',
       'Χρησιμοποιήστε τις αντιστοιχίσεις απλού κειμένου που έχετε ήδη αποκαλύψει για να αποκρυπτογραφήσετε τα υπόλοιπα',
       'Κανονικό: λύστε τουλάχιστον 6 από 8 γύρους για να περάσετε· 3 λάθη σημαίνουν αποτυχία και κάθε αποκάλυψη αντιστοίχισης «κρυπτοκείμενο→απλό κείμενο» αφαιρεί 30 πόντους· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Koko teksti on salattu Caesar-siirrolla (jokaista kirjainta on siirretty aakkosissa saman verran).',
+      'Palauta loput salatekstistä jo paljastettujen selkokieli-vastaavuuksien avulla.',
+      'Normaali: läpäiset, kun ratkaiset vähintään 6:sta 8 tasosta; 3 virhettä ja epäonnistut; jokainen paljastettu salateksti→selkokieli-vastaavuus vähentää 30 pistettä; tasojen määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Celý text je zašifrován Caesarovou posunutou šifrou (každé písmeno je posunuto v abecedě o stejný počet míst).',
+      'Podle již odhalených mapování šifra–plaintext dešifrujte zbytek.',
+      'Střední: úroveň splníte, když vyřešíte alespoň 6 z 8 úrovní; po 3 chybách selžete; každé odhalené mapování šifra→plaintext stojí 30 bodů; počet úrovní a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'definition_dash': {
@@ -25618,6 +28458,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Επιλέξτε τη σωστή σημασία με χρονόμετρο — συνολικά 60 δευτερόλεπτα',
       'Όσο πιο γρήγορα απαντάτε, τόσο περισσότερους πόντους παίρνετε, και μετά την απάντηση έρχεται αμέσως η επόμενη ερώτηση',
       'Κανονικό: τουλάχιστον 8 σωστές για να περάσετε· 3 λάθη ή εξάντληση του χρόνου σημαίνουν αποτυχία· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Valitse oikea määritelmä aikarajalla; koko peli kestää 60 sekuntia.',
+      'Mitä nopeammin vastaat, sitä enemmän pisteitä saat, ja seuraava kysymys tulee heti.',
+      'Normaali: vähintään 8 oikein läpäisee; 3 virhettä tai ajan loppuminen merkitsee epäonnistumista; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Vybírejte správnou definici v časovém limitu – celá hra trvá 60 sekund.',
+      'Čím rychleji odpovíte, tím vyšší skóre získáte, a další otázka přijde hned.',
+      'Střední: alespoň 8 správných odpovědí úroveň splní; 3 chyby nebo vypršení času znamenají neúspěch; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'etymology_origin': {
@@ -25712,6 +28562,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια αγγλική λέξη',
       'Μαντέψτε από ποια γλώσσα δανείστηκε αρχικά',
       'Τουλάχιστον 8 σωστές μέσα σε 60 δευτερόλεπτα για να περάσετε· μια λάθος απάντηση αφαιρεί 3 δευτερόλεπτα και 4 λάθη σημαίνουν ήττα'
+    ],
+    fi: [
+      'Näytöllä on englanninkielinen sana.',
+      'Arvaa, mistä kielestä se on lainattu.',
+      'Läpäiset, kun vastaat oikein vähintään 8 kysymykseen 60 sekunnin kuluessa; väärä vastaus vähentää 3 sekuntia, ja 4 väärää vastausta merkitsee häviötä.'
+    ],
+    cs: [
+      'Na obrazovce se objeví anglické slovo.',
+      'Uhodněte, z kterého jazyka bylo převzato.',
+      'Úroveň splníte s alespoň 8 správnými odpověďmi do 60 sekund; chybná odpověď odečte 3 sekundy a 4 chyby znamenají prohru.'
     ]
   },
   'etymon_oddball': {
@@ -25806,6 +28666,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζονται τέσσερις λέξεις',
       'Διαλέξτε το παράταιρο — αυτό που «η ρίζα του δεν ανήκει στην ίδια οικογένεια»',
       'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 γύροι)· απαντήστε σωστά περίπου έξι στις δέκα για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä on neljä sanaa.',
+      'Valitse se, joka on joukosta poikkeava – jonka juuri ei kuulu samaan sanapesyeeseen.',
+      'Kierrosten määrä vaihtelee vaikeustason mukaan (Normaali: 8 kierrosta); noin 60 % oikein läpäisee.'
+    ],
+    cs: [
+      'Na obrazovce jsou čtyři slova.',
+      'Vyberte to, které mezi ostatní nepatří – jeho kořen nepatří do stejné čeledi.',
+      'Počet kol se mění podle obtížnosti (Střední: 8 kol); k úspěchu stačí zhruba 60 % správných odpovědí.'
     ]
   },
   'find_word': {
@@ -25900,6 +28770,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Λέξεις από την τράπεζα λέξεων κρύβονται σε πίνακα γραμμάτων 6×6',
       'Πατήστε γράμματα με σειρά για να τις σχηματίσετε',
       'Βρείτε τουλάχιστον 5 μέσα σε 60 δευτερόλεπτα για να περάσετε'
+    ],
+    fi: [
+      '6×6-kirjainruudukkoon on kätketty sanaston sanoja.',
+      'Napauta kirjaimia peräkkäin ja kirjoita ne.',
+      'Löydä vähintään 5 sanaa 60 sekunnin kuluessa, niin läpäiset.'
+    ],
+    cs: [
+      'V mřížce písmen 6×6 jsou ukrytá slova ze slovníku.',
+      'Klepejte na písmena v pořadí a složte je.',
+      'Najděte alespoň 5 slov do 60 sekund a úroveň splníte.'
     ]
   },
   'grammar_police': {
@@ -25994,6 +28874,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε πρόταση περιέχει μία λέξη που χρησιμοποιείται λανθασμένα',
       'Εντοπίστε τη — αν η πρόταση είναι σωστή, πατήστε «Χωρίς λάθος»',
       'Τουλάχιστον 5 σωστές από 8 ερωτήσεις για να περάσετε· ένα λάθος πάτημα κοστίζει 3 δευτερόλεπτα'
+    ],
+    fi: [
+      'Jokaisessa lauseessa on yksi väärin käytetty sana.',
+      'Valitse se; jos lauseessa ei olekaan virhettä, napauta ei virhettä.',
+      '8 kysymyksestä vähintään 5 oikein läpäisee; väärä napautus maksaa 3 sekuntia.'
+    ],
+    cs: [
+      'V každé větě je jedno slovo použité chybně.',
+      'Vyberte ho; pokud je věta sama o sobě správně, klepněte na žádná chyba.',
+      'Z 8 otázek alespoň 5 správně úroveň splní; chybné kliknutí stojí 3 sekundy.'
     ]
   },
   'grammar_sort': {
@@ -26088,6 +28978,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνεται μια παρτίδα λέξεων',
       'Χωρίστε τις σε τέσσερις κάδους: «ουσιαστικό / ρήμα / επίθετο / επίρρημα»',
       'Κανονικό: ταξινομήστε σωστά τουλάχιστον 12 από τις 16 λέξεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Sinulle annetaan joukko sanoja.',
+      'Lajittele ne neljään koriin: substantiivi / verbi / adjektiivi / adverbi.',
+      'Normaali: läpäiset, kun luokittelet 16 sanasta vähintään 12 oikein; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Dostanete sadu slov.',
+      'Roztřiďte je do čtyř košů: podstatné jméno / sloveso / přídavné jméno / příslovce.',
+      'Střední: úroveň splníte, když ze 16 slov správně zařadíte alespoň 12; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'letter_bridge': {
@@ -26182,6 +29082,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια λέξη έχει χάσει ένα γράμμα',
       'Από τέσσερις υποψηφίους, συμπληρώστε το γράμμα που λείπει',
       'Τουλάχιστον 5 σωστές από 8 ερωτήσεις για να περάσετε· ένα λάθος πάτημα κοστίζει 2 δευτερόλεπτα'
+    ],
+    fi: [
+      'Sanasta puuttuu yksi kirjain.',
+      'Täytä puuttuva kirjain neljästä ehdokkaasta.',
+      '8 kysymyksestä vähintään 5 oikein läpäisee; väärä napautus maksaa 2 sekuntia.'
+    ],
+    cs: [
+      'Ve slově chybí jedno písmeno.',
+      'Doplňte chybějící písmeno ze čtyř kandidátů.',
+      'Z 8 otázek alespoň 5 správně úroveň splní; chybné kliknutí stojí 2 sekundy.'
     ]
   },
   'letter_cancellation': {
@@ -26276,6 +29186,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα γράμματα-στόχοι είναι σκορπισμένα μέσα σε πίνακα γραμμάτων',
       'Διαγράψτε τα ένα ένα· όσα παραλείπετε αφαιρούν από τον χρόνο που απομένει και ένα λάθος πάτημα κοστίζει απευθείας 3 δευτερόλεπτα',
       'Ολοκληρώστε 3 πίνακες για να περάσετε'
+    ],
+    fi: [
+      'Kirjainruudukossa on siellä täällä määrättyjä kohdekirjaimia.',
+      'Yliviivaa ne yksi kerrallaan; väliin jääneet vähentävät jäljellä olevaa aikaa, ja väärä napautus vähentää suoraan 3 sekuntia.',
+      'Läpäiset, kun saat 3 taulua valmiiksi.'
+    ],
+    cs: [
+      'V mřížce písmen jsou rozesetá zadaná cílová písmena.',
+      'Škrtněte je jeden po druhém; vynechaná ubírají zbývající čas a chybné kliknutí rovnou stojí 3 sekundy.',
+      'Úroveň splníte, když dokončíte 3 desky.'
     ]
   },
   'letter_frequency_scan': {
@@ -26370,6 +29290,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια σειρά γραμμάτων',
       'Μετρήστε πόσες φορές εμφανίζεται ένα συγκεκριμένο γράμμα μέσα της',
       'Τουλάχιστον 5 σωστές από 8 ερωτήσεις για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä on kirjainjono.',
+      'Laske, kuinka monta kertaa tietty kirjain esiintyy siinä.',
+      '8 kysymyksestä vähintään 5 oikein läpäisee.'
+    ],
+    cs: [
+      'Na obrazovce je řetězec písmen.',
+      'Spočítejte, kolikrát se v něm určité písmeno vyskytuje.',
+      'Z 8 otázek alespoň 5 správně úroveň splní.'
     ]
   },
   'letter_grid_swapper': {
@@ -26464,6 +29394,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια ομάδα γραμμάτων βρίσκεται σε πλέγμα 3×3',
       'Πατήστε δύο γράμματα για να ανταλλάξετε τις θέσεις τους',
       'Τακτοποιήστε κάθε σειρά ώστε να σχηματίζει τη λέξη-στόχο για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
+    ],
+    fi: [
+      '3×3-ruudukossa on joukko kirjaimia.',
+      'Napauta kahta kirjainta vaihtaaksesi niiden paikkoja.',
+      'Läpäiset, kun jokainen rivi on järjestetty tavoitesanaksi; kun siirrot loppuvat, epäonnistut.'
+    ],
+    cs: [
+      'V mřížce 3×3 je sada písmen.',
+      'Klepnutím na dvě písmena vyměníte jejich pozice.',
+      'Úroveň splníte, když každý řádek uspořádáte do cílového slova; když tahy dojdou, selžete.'
     ]
   },
   'missing_vowels': {
@@ -26558,6 +29498,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Όλα τα φωνήεντα της λέξης έχουν αφαιρεθεί',
       'Συμπληρώστε τα ξανά με τη σωστή σειρά',
       'Ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία (περίπου εβδομήντα τοις εκατό για να περάσετε)'
+    ],
+    fi: [
+      'Sanan kaikki vokaalit on poistettu.',
+      'Täydennä ne takaisin oikeassa järjestyksessä.',
+      'Kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan (noin 70 % oikein läpäisee).'
+    ],
+    cs: [
+      'Všechny samohlásky ve slově byly odstraněny.',
+      'Doplňte je zpět ve správném pořadí.',
+      'Počet otázek a hranice pro úspěch se mění podle obtížnosti (zhruba 70 % správných odpovědí úroveň splní).'
     ]
   },
   'one_letter_shift': {
@@ -26652,6 +29602,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δύο λέξεις διαφέρουν κατά ένα μόνο γράμμα',
       'Πατήστε μέσα στον χρόνο τη θέση που πρέπει να αλλάξει',
       'Τουλάχιστον 5 σωστές από 8 ερωτήσεις για να περάσετε'
+    ],
+    fi: [
+      'Kaksi sanaa eroaa vain yhden kirjaimen verran.',
+      'Napauta aikarajan puitteissa se kohta, joka on vaihdettava.',
+      '8 kysymyksestä vähintään 5 oikein läpäisee.'
+    ],
+    cs: [
+      'Dvě slova se liší jen jedním písmenem.',
+      'V časovém limitu klepněte na pozici, kterou je třeba vyměnit.',
+      'Z 8 otázek alespoň 5 správně úroveň splní.'
     ]
   },
   'oxymoron_hunt': {
@@ -26746,6 +29706,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζονται τέσσερις συνδυασμοί λέξεων',
       'Διαλέξτε τον αυτοαντιφατικό (π.χ. «εκκωφαντική σιωπή»)',
       'Τουλάχιστον 4 σωστές από 6 ερωτήσεις για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä on neljä sanaliittoa.',
+      'Valitse se, joka on itsensä kanssa ristiriidassa (esim. korviahuumaava hiljaisuus).',
+      '6 kysymyksestä vähintään 4 oikein läpäisee.'
+    ],
+    cs: [
+      'Na obrazovce jsou čtyři spojení.',
+      'Vyberte to, které si samo sobě odporuje (např. ohlušující ticho).',
+      'Z 6 otázek alespoň 4 správně úroveň splní.'
     ]
   },
   'palindrome_builder': {
@@ -26840,6 +29810,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνεται μια ομάδα γραμμάτων',
       'Συνθέστε τα σε ένα παλίνδρομο (διαβάζεται το ίδιο μπρος και πίσω)',
       'Λύστε τουλάχιστον 4 από 6 ερωτήσεις για να περάσετε'
+    ],
+    fi: [
+      'Sinulle annetaan joukko kirjaimia.',
+      'Muodosta niistä palindromi (sana, joka luetaan samoin molempiin suuntiin).',
+      '6 tehtävästä vähintään 4 ratkaistu läpäisee.'
+    ],
+    cs: [
+      'Dostanete sadu písmen.',
+      'Sestavte z nich palindrom (čte se stejně dopředu i pozpátku).',
+      'Z 6 úloh alespoň 4 vyřešené úroveň splní.'
     ]
   },
   'pangram_sprint': {
@@ -26934,6 +29914,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Έχουν αφαιρεθεί μερικά γράμματα από ένα πάγγραμμα (πρόταση που περιέχει όλα τα γράμματα της αλφαβήτου)',
       'Από το A έως το Z διαλέξτε τα γράμματα που λείπουν για να το αποκαταστήσετε',
       'Τουλάχιστον 4 σωστές από 6 ερωτήσεις για να περάσετε'
+    ],
+    fi: [
+      'Pangrammista (kaikki aakkoset sisältävästä lauseesta) on poistettu useita kirjaimia.',
+      'Valitse puuttuvat kirjaimet A:sta Z:aan ja lisää ne takaisin.',
+      '6 kysymyksestä vähintään 4 oikein läpäisee.'
+    ],
+    cs: [
+      'Z pangramu (věty obsahující všechna písmena abecedy) bylo odstraněno několik písmen.',
+      'Vyberte chybějící písmena od A do Z a doplňte je zpět.',
+      'Z 6 otázek alespoň 4 správně úroveň splní.'
     ]
   },
   'portmanteau_split': {
@@ -27028,6 +30018,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια λέξη-βαλίτσα (όπως brunch)',
       'Διαλέξτε από ποιες δύο λέξεις σχηματίστηκε',
       'Τουλάχιστον 4 σωστές από 6 ερωτήσεις για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä on kontaminaatiosana (esim. brunch).',
+      'Valitse, mitkä kaksi sanaa siitä on yhdistetty.',
+      '6 kysymyksestä vähintään 4 oikein läpäisee.'
+    ],
+    cs: [
+      'Na obrazovce je složené slovo (např. brunch).',
+      'Vyberte, ze kterých dvou slov je složeno.',
+      'Z 6 otázek alespoň 4 správně úroveň splní.'
     ]
   },
   'rhyme_master': {
@@ -27122,6 +30122,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια λέξη-στόχος',
       'Διαλέξτε μία από τέσσερις λέξεις που κάνει ρίμα μαζί της',
       'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 ερωτήσεις)· απαντήστε σωστά περίπου τρία τέταρτα για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä on tavitesana.',
+      'Valitse neljästä se sana, joka riimiytyy sen kanssa.',
+      'Kysymysten määrä vaihtelee vaikeustason mukaan (Normaali: 8 kysymystä); noin 75 % oikein läpäisee.'
+    ],
+    cs: [
+      'Na obrazovce je cílové slovo.',
+      'Ze čtyř vyberte to slovo, které se s ním rýmuje.',
+      'Počet otázek se mění podle obtížnosti (Střední: 8 otázek); k úspěchu stačí zhruba 75 % správných odpovědí.'
     ]
   },
   'semantic_association': {
@@ -27216,6 +30226,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια λέξη-ένδειξη',
       'Από τους υποψηφίους διαλέξτε τη λέξη που σχετίζεται στενότερα μαζί της',
       'Ο αριθμός ερωτήσεων εξαρτάται από τη δυσκολία (7 / 10 / 13 ερωτήσεις)· χρειάζονται περίπου εβδομήντα τοις εκατό σωστές για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä on vihjesana.',
+      'Valitse ehdokkaista se pari, joka liittyy siihen kaikkein kiinteimmin.',
+      'Kysymysten määrä riippuu vaikeustasosta (7 / 10 / 13 kysymystä), ja noin 70 % oikein läpäisee.'
+    ],
+    cs: [
+      'Na obrazovce je návodné slovo.',
+      'Z kandidátů vyberte slovo, které se k němu váže nejtěsněji.',
+      'Počet otázek závisí na obtížnosti (7 / 10 / 13 otázek) a k úspěchu stačí zhruba 70 % správných odpovědí.'
     ]
   },
   'semantic_distance': {
@@ -27310,6 +30330,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζονται μια λέξη-άγκυρα και δύο υποψήφιες λέξεις',
       'Κρίνετε ποια από τις δύο είναι πιο κοντά στη σημασία με τη λέξη-άγκυρα',
       'Ο αριθμός ερωτήσεων εξαρτάται από τη δυσκολία (7 / 10 / 13 ερωτήσεις)· χρειάζονται περίπου εβδομήντα τοις εκατό σωστές για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä on ankkurisana ja kaksi ehdokassanaa.',
+      'Päätä, kumpi ehdokas on merkitykseltään lähempänä ankkurisanaa.',
+      'Kysymysten määrä riippuu vaikeustasosta (7 / 10 / 13 kysymystä), ja noin 70 % oikein läpäisee.'
+    ],
+    cs: [
+      'Na obrazovce je kotevní slovo a dva kandidáti.',
+      'Rozhodněte, který kandidát má významově blíž ke kotevnímu slovu.',
+      'Počet otázek závisí na obtížnosti (7 / 10 / 13 otázek) a k úspěchu stačí zhruba 70 % správných odpovědí.'
     ]
   },
   'semantic_link': {
@@ -27404,6 +30434,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια σημασιολογική αλυσίδα συνδέεται κρίκο με κρίκο',
       'Κάθε φορά διαλέξτε τη λέξη που συνδέεται με τον επόμενο κρίκο',
       'Συνδέστε ολόκληρη την αλυσίδα των 6 λέξεων για να περάσετε· αν εξαντληθούν οι ζωές, αποτυγχάνετε'
+    ],
+    fi: [
+      'Semanttinen ketju etenee lenkki lenkiltä.',
+      'Valitse joka kerta sana, joka sopii ketjun seuraavaksi lenkiksi.',
+      'Läpäiset, kun saat koko 6 sanan ketjun valmiiksi; kun elämät loppuvat, epäonnistut.'
+    ],
+    cs: [
+      'Sémantický řetěz je poskládaný článek za článkem.',
+      'Pokaždé vyberte slovo, které naváže na další článek.',
+      'Úroveň splníte, když propojíte celý řetěz 6 slov; po vyčerpání životů selžete.'
     ]
   },
   'sentence_unscramble': {
@@ -27498,6 +30538,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 λέξεις έχουν ανακατευτεί',
       'Πατήστε τις πάλι μία μία με τη σωστή σειρά της πρότασης',
       'Κανονικό: τουλάχιστον 4 σωστές από 5 προτάσεις για να περάσετε· 3 λάθη και αποτυγχάνετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      '6 sanan järjestys on sekoitettu.',
+      'Napauta ne takaisin oikeaan lausejärjestykseen yksi kerrallaan.',
+      'Normaali: läpäiset, kun saat 5 lauseesta vähintään 4 oikein; 3 virhettä ja epäonnistut; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      '6 slov je pomíchaných.',
+      'Naklepejte je zpět do správného pořadí věty jeden po druhém.',
+      'Střední: úroveň splníte, když správně sestavíte alespoň 4 z 5 vět; po 3 chybách selžete; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'silent_letter_search': {
@@ -27592,6 +30642,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα άφωνο γράμμα κρύβεται μέσα σε πλέγμα γραμμάτων',
       'Πατήστε το γράμμα που δεν προφέρεται',
       'Κανονικό: τουλάχιστον 7 σωστές από 10 ερωτήσεις για να περάσετε· 3 λάθη και αποτυγχάνετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Kirjainruudukkoon on kätketty yksi mykkä kirjain.',
+      'Napauta se mykkä kirjain.',
+      'Normaali: 10 kysymyksestä vähintään 7 oikein läpäisee; 3 virhettä ja epäonnistut; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'V mřížce písmen se skrývá jedno nevyslovované písmeno.',
+      'Klepněte na to nevyslovované písmeno.',
+      'Střední: z 10 otázek alespoň 7 správně úroveň splní; po 3 chybách selžete; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'spelling_sprint': {
@@ -27686,6 +30746,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κοιτάξτε τη σημασία στα κινεζικά',
       'Πληκτρολογήστε τη σωστή αγγλική λέξη μέσα σε 60 δευτερόλεπτα',
       'Κανονικό: τουλάχιστον 8 σωστές για να περάσετε· η υπέρβαση χρόνου ή 3 λάθη σημαίνουν αποτυχία· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
+    ],
+    fi: [
+      'Näytöllä on kiinankielinen määritelmä.',
+      'Kirjoita sitä vastaava englanninkielinen sana 60 sekunnin kuluessa.',
+      'Normaali: vähintään 8 oikein läpäisee; ajan ylittyminen tai 3 virhettä merkitsee epäonnistumista; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan.'
+    ],
+    cs: [
+      'Na obrazovce je čínská definice.',
+      'Do 60 sekund napište odpovídající anglické slovo.',
+      'Střední: alespoň 8 správných odpovědí úroveň splní; překročení času nebo 3 chyby znamenají neúspěch; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
     ]
   },
   'spoonerism_solver': {
@@ -27780,6 +30850,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σουνερισμός: ανταλλάσσει τα αρχικά σύμφωνα δύο λέξεων',
       'Επιλέξτε το ζευγάρι λέξεων που προκύπτει μετά την ανταλλαγή',
       'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (6 στο Κανονικό)· χρειάζεται περίπου 70% σωστές απαντήσεις για να περάσετε'
+    ],
+    fi: [
+      'Spoonerismi: vaihda kahden sanan alkukonsonantit keskenään',
+      'Valitse pari, joka syntyy vaihdon jälkeen',
+      'Kysymysten määrä vaihtelee vaikeustason mukaan (Normaali: 6); läpäiset, kun noin seitsemän kymmenestä vastauksesta on oikein'
+    ],
+    cs: [
+      'Spoonerismus: vyměňte počáteční souhlásky dvou slov',
+      'Vyberte dvojici slov, která vznikne po výměně',
+      'Počet otázek závisí na obtížnosti (Střední: 6); pro úspěch potřebujete zhruba sedm z deseti správných odpovědí'
     ]
   },
   'story_builder': {
@@ -27874,6 +30954,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αρκετές προτάσεις που αφηγούνται την ίδια ιστορία εμφανίζονται ανακατεμένες',
       'Ανασυνθέστε τες με τη σειρά που συνέβησαν τα γεγονότα, τμήμα προς τμήμα, για να φτιάξετε την πλήρη ιστορία',
       'Συνθέστε 3 ιστορίες για να περάσετε· 3 λάθος συνδέσεις και αποτυγχάνετε'
+    ],
+    fi: [
+      'Muutama samaa asiaa kertova lause on sekoitettu',
+      'Järjestä ne tapahtumien kulun mukaan ja kokoa koko tarina vaihe vaiheelta',
+      'Kokoa 3 tarinaa läpäistäksesi; kolme väärää yhdistämistä ja häviät'
+    ],
+    cs: [
+      'Několik vět vyprávějících o téže události je pomícháno',
+      'Seřaďte je podle toho, co se stalo dřív, a složte postupně celý příběh',
+      'Sestavte 3 příběhy a projdete; tři chybná spojení a prohráváte'
     ]
   },
   'syllable_stack': {
@@ -27968,6 +31058,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζονται μια κινεζική υπόδειξη και ένα σύνολο ανακατεμένων συλλαβών',
       'Στοιβάξτε τις συλλαβές με τη σωστή σειρά για να σχηματίσετε μια αγγλική λέξη',
       'Σχηματίστε σωστά και τις 6 λέξεις για να περάσετε· 3 λάθος στοιβάξεις και αποτυγχάνετε'
+    ],
+    fi: [
+      'Näytöllä on kiinankielinen vihje ja joukko sekoitettuja tavuja',
+      'Pinoa tavut oikeaan järjestykseen ja muodosta englanninkielinen sana',
+      'Rakenna kaikki 6 sanaa oikein läpäistäksesi; kolme väärää pinoa ja häviät'
+    ],
+    cs: [
+      'Na obrazovce se objeví čínská nápověda a sada promíchaných slabik',
+      'Skládejte slabiky ve správném pořadí a sestavte anglické slovo',
+      'Sestavte správně všech 6 slov a projdete; tři chybná složení a prohráváte'
     ]
   },
   'typing_speed': {
@@ -28062,6 +31162,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη εμφανίζεται μια πρόταση· πληκτρολογήστε την όπως είναι',
       'Το σύστημα υπολογίζει ζωντανά τις λέξεις ανά λεπτό (WPM) και την ακρίβειά σας',
       'Πληκτρολογήστε και τις 5 προτάσεις μέσα σε 25 δευτερόλεπτα η καθεμία, με ακρίβεια 90% ή περισσότερο, για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä on lause, kirjoita se sellaisenaan',
+      'Järjestelmä seuraa reaaliajassa WPM-lukemaasi (sanoja minuutissa) ja tarkkuuttasi',
+      'Kirjoita kaikki 5 lausetta 25 sekunnin sisällä ja vähintään 90 prosentin tarkkuudella, niin läpäiset'
+    ],
+    cs: [
+      'Na obrazovce se objeví věta, napište ji přesně',
+      'Systém v reálném čase sleduje vaše WPM (slova za minutu) a přesnost',
+      'Napište všech 5 vět do 25 sekund a s přesností alespoň 90 %, pak projdete'
     ]
   },
   'verbal_analogies': {
@@ -28156,6 +31266,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Η ερώτηση έχει τη μορφή «Το A είναι στο B ό,τι το C στο ?»',
       'Επιλέξτε από τους τέσσερις υποψηφίους αυτόν που συμπληρώνει σωστά τη σχέση',
       'Απαντήστε σωστά τουλάχιστον 6 από τα 8 για να περάσετε· 3 λάθος απαντήσεις και αποτυγχάνετε'
+    ],
+    fi: [
+      'Tehtävänä on täydentää suhde: A on B:lle kuin C on ?:lle',
+      'Valitse neljästä ehdokkaasta se, joka täydentää suhteen oikein',
+      'Vastaa vähintään 6/8 oikein läpäistäksesi; kolme väärää vastausta ja häviät'
+    ],
+    cs: [
+      'Zadání zní: A je k B jako C k ?',
+      'Ze čtyř možností vyberte tu, která vztah správně doplňuje',
+      'Získejte alespoň 6 správných z 8 a projdete; tři chybné odpovědi a prohráváte'
     ]
   },
   'vocabulary_builder': {
@@ -28249,6 +31369,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Εμφανίζονται μια κινεζική ερμηνεία και το μέρος του λόγου',
       'Επιλέξτε το σωστό παράγωγο της ίδιας ρίζας (πρέπει να διακρίνετε προθέματα και επιθέματα)',
       'Απαντήστε σωστά τουλάχιστον 6 από τα 8 για να περάσετε· 3 λάθος απαντήσεις και αποτυγχάνετε'
+    ],
+    fi: [
+      'Annetaan kiinankielinen merkitys ja sanaluokka',
+      'Valitse samasta kantasanasta oikea johdos (etuliitteet ja jälkiliitteet on erotettava toisistaan)',
+      'Vastaa vähintään 6/8 oikein läpäistäksesi; kolme väärää vastausta ja häviät'
+    ],
+    cs: [
+      'Zobrazí se čínský význam a slovní druh',
+      'Vyberte správný odvozený výraz od stejného kořene (musíte rozlišit předpony a přípony)',
+      'Získejte alespoň 6 správných z 8 a projdete; tři chybné odpovědi a prohráváte'
     ]
   },
   'vowel_reconstruct': {
@@ -28342,6 +31472,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε φωνήεν της λέξης έχει μετατοπιστεί κατά μερικές θέσεις στη σειρά AEIOU',
       'Πατήστε ένα φωνήεν για να το γυρίσετε βήμα-βήμα πίσω στη σωστή θέση',
       'Ο αριθμός των γύρων εξαρτάται από τη δυσκολία (4 Εύκολο, 6 Κανονικό, 8 Δύσκολο)· επαναφέρετε 3, 5 ή 7 για να περάσετε'
+    ],
+    fi: [
+      'Sanan kaikkia vokaaleja on siirretty AEIOU-kaaviossa kiinteä määrä askelia',
+      'Kosketa vokaalia ja kierrä sitä askel kerrallaan takaisin oikealle paikalle',
+      'Tehtävien määrä vaihtelee vaikeustason mukaan (Helppo 4 / Normaali 6 / Vaikea 8); läpäiset, kun saat palautettua 3 / 5 / 7 sanaa'
+    ],
+    cs: [
+      'Všechny samohlásky slova byly posunuty o pevný počet míst v pořadí AEIOU',
+      'Klikněte na samohlásku a otáčejte ji krok za krokem zpět na správné místo',
+      'Počet úloh závisí na obtížnosti (Lehká 4 / Střední 6 / Těžká 8); projdete, když obnovíte 3 / 5 / 7 slov'
     ]
   },
   'word_association_recall': {
@@ -28435,6 +31575,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πρώτα απομνημονεύστε 6 ζευγάρια «λέξη - συσχετιζόμενη λέξη»',
       'Έπειτα, από μνήμης, ταιριάξτε ξανά κάθε λέξη με τη συσχετιζόμενη λέξη της',
       'Θυμηθείτε σωστά τουλάχιστον 4 από τα 6 για να περάσετε'
+    ],
+    fi: [
+      'Muista ensin 6 sana–assosiaatio-paria',
+      'Yhdistä sen jälkeen muistista jokainen sana uudelleen sen assosiaatioon',
+      'Muista vähintään 4/6 oikein ja läpäiset'
+    ],
+    cs: [
+      'Nejprve si zapamatujte 6 dvojic slovo a přidružené slovo',
+      'Poté z paměti přiřaďte každé slovo zpět k jeho přidruženému slovu',
+      'Vzpomeňte si správně alespoň na 4 z 6 a projdete'
     ]
   },
   'word_grid_connection': {
@@ -28528,6 +31678,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Λέξεις είναι διάσπαρτες σε ένα πλέγμα 4×4',
       'Πατήστε δύο λέξεις με παρόμοια σημασία για να τις συνδέσετε σε ζευγάρι',
       'Συνδέστε και τα 8 ζευγάρια για να περάσετε· 5 λάθος συνδέσεις και αποτυγχάνετε'
+    ],
+    fi: [
+      '4×4-ruudukossa on useita sanoja siellä täällä',
+      'Napauta kahta samaa tarkoittavaa sanaa ja yhdistä ne pariksi',
+      'Yhdistä kaikki 8 paria läpäistäksesi; viisi väärää yhdistämistä ja häviät'
+    ],
+    cs: [
+      'V mřížce 4×4 je rozeseto několik slov',
+      'Klepněte na dvě slova s podobným významem a spojte je do dvojice',
+      'Spojte všech 8 dvojic a projdete; pět chybných spojení a prohráváte'
     ]
   },
   'word_ladder': {
@@ -28622,6 +31782,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Προχωρήστε από τη λέξη αφετηρία στη λέξη στόχο',
       'Κάθε κίνηση αλλάζει μόνο ένα γράμμα και το αποτέλεσμα πρέπει να είναι πραγματική λέξη του λεξικού',
       'Φτάστε στη λέξη στόχο εντός του ορίου κινήσεων για να περάσετε· αν εξαντληθούν οι κινήσεις πριν φτάσετε, αποτυγχάνετε'
+    ],
+    fi: [
+      'Etene aloitussanasta tavoitesanaan',
+      'Jokainen askel muuttaa täsmälleen yhtä kirjainta, ja tuloksen on oltava sanastossa oleva oikea sana',
+      'Saavuta tavoitesana siirtojen enimmäismäärän sisällä, niin läpäiset; jos siirrot loppuvat kesken, häviät'
+    ],
+    cs: [
+      'Dostaňte se z počátečního slova k cílovému slovu',
+      'Každý krok změní právě jedno písmeno a výsledek musí být skutečné slovo ve slovníku',
+      'Dostaňte se k cílovému slovu v rámci maximálního počtu tahů, pak projdete; když tahy dojdou, prohráváte'
     ]
   },
   'word_ladder_step': {
@@ -28716,6 +31886,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε ερώτηση δίνει τέσσερις υποψήφιες λέξεις',
       'Επιλέξτε αυτή που διαφέρει μόνο σε ένα γράμμα και είναι η ίδια πραγματική λέξη',
       'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (10 στο Κανονικό)· περάστε χωρίς να χάσετε όλες τις ζωές σας· αν εξαντληθούν οι ζωές, αποτυγχάνετε'
+    ],
+    fi: [
+      'Jokaisessa tehtävässä on neljä ehdokassanaa',
+      'Valitse se, joka eroaa vain yhdellä kirjaimella ja on itse oikea sana',
+      'Tehtävien määrä vaihtelee vaikeustason mukaan (Normaali: 10); läpäiset, jos elämät eivät lopu kesken, ja häviät, jos elämät loppuvat'
+    ],
+    cs: [
+      'V každé úloze se nabízejí čtyři kandidátní slova',
+      'Vyberte to, které se liší jediným písmenem a samo je skutečným slovem',
+      'Počet otázek závisí na obtížnosti (Střední: 10); projdete, pokud nepřijdete o všechny životy, a prohráváte, když životy dojdou'
     ]
   },
   'word_mastermind': {
@@ -28810,6 +31990,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια λέξη 5 γραμμάτων είναι κρυμμένη και πρέπει να τη μαντέψετε',
       'Μετά από κάθε μαντεψιά, κάθε κελί δίνει ανατροφοδότηση: σωστή θέση / σωστό γράμμα σε λάθος θέση / κανένα',
       'Ο αριθμός των προσπαθειών εξαρτάται από τη δυσκολία (7 στο Κανονικό)· βρείτε τη λέξη για να περάσετε· αν τελειώσουν οι προσπάθειες χωρίς επιτυχία, αποτυγχάνετε'
+    ],
+    fi: [
+      'Viisikirjaiminen sana on piilotettu, ja sinun on arvattava se',
+      'Jokaisen arvauksen jälkeen jokainen ruutu kertoo: oikea kirjain oikealla paikalla / kirjain on mutta väärällä paikalla / kirjainta ei ole',
+      'Yritysten määrä vaihtelee vaikeustason mukaan (Normaali: 7); läpäiset, kun arvaat sanan, ja häviät, kun yritykset loppuvat'
+    ],
+    cs: [
+      'Je ukryto pětipísmenné slovo a vy ho musíte uhodnout',
+      'Po každém tipu každé políčko hlásí: správné písmeno na správném místě / písmeno tam je, ale na špatném místě / písmeno chybí',
+      'Počet pokusů závisí na obtížnosti (Střední: 7); projdete, když slovo uhodnete, a prohráváte, když pokusy dojdou'
     ]
   },
   'word_scramble': {
@@ -28904,6 +32094,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τα γράμματα είναι ανακατεμένα και μια κινεζική ερμηνεία δίνει την ένδειξη',
       'Πατήστε τα γράμματα με τη σωστή σειρά για να σχηματίσετε τη λέξη',
       'Σχηματίστε σωστά 8 λέξεις μέσα σε 150 δευτερόλεπτα για να περάσετε· αν λήξει ο χρόνος, αποτυγχάνετε'
+    ],
+    fi: [
+      'Kirjaimet ovat sekaisin, ja kiinankielinen merkitys antaa vihjeen',
+      'Napauta kirjaimet takaisin oikeaan järjestykseen ja muodosta sana',
+      'Muodosta 8 sanaa oikein 150 sekunnissa läpäistäksesi; ajan loppuminen merkitsee häviötä'
+    ],
+    cs: [
+      'Písmena jsou promíchána a čínský význam dává nápovědu',
+      'Klepněte na písmena ve správném pořadí a sestavte slovo',
+      'Sestavte správně 8 slov během 150 sekund a projdete; vypršení času znamená prohru'
     ]
   },
   'word_search': {
@@ -28998,6 +32198,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τέσσερις λέξεις κρύβονται σε ένα πλέγμα γραμμάτων 8×8',
       'Πατήστε το πρώτο και το τελευταίο κελί κάθε λέξης για να την κυκλώσετε',
       'Βρείτε και τις 4 μέσα σε 90 δευτερόλεπτα για να περάσετε· αν λήξει ο χρόνος, αποτυγχάνετε'
+    ],
+    fi: [
+      '8×8-kirjainruudukkoon on piilotettu 4 sanaa',
+      'Napauta kunkin sanan ensimmäistä ja viimeistä ruutua ympyröidäksesi sen',
+      'Löydä kaikki 4 sanaa 90 sekunnissa läpäistäksesi; ajan loppuminen merkitsee häviötä'
+    ],
+    cs: [
+      'V mřížce písmen 8×8 jsou ukryta 4 slova',
+      'Klepněte na první a poslední políčko každého slova, čímž ho zakroužkujete',
+      'Najděte všech 4 slova do 90 sekund a projdete; vypršení času znamená prohru'
     ]
   },
   'word_snake_trail': {
@@ -29092,6 +32302,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Οδηγήστε ένα φίδι μέσα στο πλέγμα με τα πλήκτρα κατεύθυνσης',
       'Φάτε τα γράμματα με τη σωστή σειρά για να σχηματίσετε τη λέξη στόχο',
       'Σχηματίστε 3 λέξεις για να περάσετε· αν χάσετε όλες τις ζωές (λάθος γράμμα, τοίχος ή δάγκωμα της ουράς σας), αποτυγχάνετε'
+    ],
+    fi: [
+      'Ohjaa käärmettä ruudukossa nuolinäppäimillä',
+      'Syö kirjaimet oikeassa järjestyksessä ja muodosta tavoitesana',
+      'Muodosta 3 sanaa läpäistäksesi; jos elämät loppuvat (väärä kirjain, seinä tai oma häntä), häviät'
+    ],
+    cs: [
+      'Ovládejte hada v mřížce šipkovými klávesami',
+      'Snězte písmena ve správném pořadí a sestavte cílové slovo',
+      'Sestavte 3 slova a projdete; když ztratíte všechny životy (špatné písmeno, zeď nebo vlastní ocas), prohráváte'
     ]
   },
   'word_surge': {
@@ -29186,6 +32406,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Απαντήστε αγγλικές λέξεις από την κινεζική ερμηνεία τους μέσα σε 60 δευτερόλεπτα',
       'Όσο πιο γρήγορα απαντάτε και όσο μεγαλύτερο είναι το σερί σας, τόσο περισσότερους πόντους κερδίζετε',
       'Απαντήστε σωστά σε 12 για να περάσετε· αν εξαντληθεί ο χρόνος, αποτυγχάνετε'
+    ],
+    fi: [
+      'Vastaa 60 sekunnin ajan englanninkielisiä sanoja niiden kiinankielisten merkitysten perusteella',
+      'Mitä nopeammin vastaat ja mitä pidempi putki sinulla on, sitä korkeammat pisteet saat',
+      'Vastaa oikein 12 ja läpäiset; ajan loppuminen merkitsee häviötä'
+    ],
+    cs: [
+      'Po dobu 60 sekund odpovídejte anglická slova podle jejich čínských významů',
+      'Čím rychleji odpovídáte a čím delší máte sérii, tím vyšší skóre získáte',
+      'Získejte 12 správných odpovědí a projdete; vypršení času znamená prohru'
     ]
   },
   'word_wheel': {
@@ -29280,6 +32510,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σχηματίστε αγγλικές λέξεις από 6 γράμματα',
       'Κάθε γράμμα μπορεί να χρησιμοποιηθεί μόνο μία φορά ανά γύρο',
       'Βρείτε και τις 5 λέξεις για να περάσετε· 3 λάθος προσπάθειες και αποτυγχάνετε'
+    ],
+    fi: [
+      'Muodosta englanninkielisiä sanoja kuudesta kirjaimesta',
+      'Kutakin kirjainta saa käyttää vain kerran kierroksella',
+      'Löydä kaikki 5 sanaa läpäistäksesi; kolme väärää yritystä ja häviät'
+    ],
+    cs: [
+      'Sestavujte anglická slova ze šesti písmen',
+      'Každé písmeno lze v jednom kole použít jen jednou',
+      'Najděte všech 5 slov a projdete; tři chybné pokusy a prohráváte'
     ]
   },
   'ab_reversal_oddball': {
@@ -29374,6 +32614,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κύκλοι και ρόμβοι εναλλάσσονται, και πού και πού το ίδιο σχήμα εμφανίζεται δύο φορές στη σειρά - αυτή είναι η «αντιστροφή»',
       'Πατήστε «Αντιστροφή!» μόλις εντοπίσετε μια αντιστροφή· μην πατάτε στην κανονική εναλλαγή (τότε θεωρείται ψευδής συναγερμός)',
       'Περάστε με τουλάχιστον 4 επιτυχίες σε 24 καρέ και το πολύ 2 ψευδείς συναγερμούς'
+    ],
+    fi: [
+      'Ympyrät ja salmiakit vuorottelevat, mutta välillä sama kuvio tulee kahdesti peräkkäin – se on käänne',
+      'Napauta painiketta Käänne! heti kun huomaat sellaisen; pelkässä vuorottelussa älä napauta – napautus lasketaan vääräksi hälytykseksi',
+      'Läpäiset, kun osut 24 ruudun aikana vähintään 4 kertaa etkä tee enempää kuin 2 väärää hälytystä'
+    ],
+    cs: [
+      'Kruhy a kosočtverce se střídají a občas se stejný tvar objeví dvakrát za sebou – to je obrat',
+      'Klepněte na tlačítko Obrat!, jakmile nějaký spatříte; při běžném střídání neklepejte – klepnutí se počítá jako planý poplach',
+      'Projdete, když během 24 snímků zasáhnete alespoň 4krát a neuděláte více než 2 plané poplachy'
     ]
   },
   'angle_finder': {
@@ -29468,6 +32718,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνεται ένα πολύγωνο με μερικές από τις γωνίες του γνωστές',
       'Χρησιμοποιήστε τον τύπο αθροίσματος εσωτερικών γωνιών (n−2)×180° και αφαιρέστε τις γνωστές γωνίες για να βρείτε την τελευταία',
       'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (8 στο Κανονικό)· χρειάζεται περίπου 75% σωστές απαντήσεις για να περάσετε'
+    ],
+    fi: [
+      'Tehtävässä annetaan monikulmio, jonka eräiden kulmien asteluvut tunnetaan',
+      'Laske sisäkulmien summan kaavalla (n−2)×180° tunnetut kulmat vähentäen viimeinen kulma',
+      'Tehtävien määrä vaihtelee vaikeustason mukaan (Normaali: 8); läpäiset, kun noin kolme neljästä vastauksesta on oikein'
+    ],
+    cs: [
+      'V úloze se zobrazí mnohoúhelník, u něhož jsou známy velikosti několika úhlů',
+      'Použijte vzorec pro součet vnitřních úhlů (n−2)×180°, odečtěte známé úhly a najděte poslední úhel',
+      'Počet otázek závisí na obtížnosti (Střední: 8); projdete, když zhruba tři čtvrtiny odpovědí jsou správné'
     ]
   },
   'area_perimeter_match': {
@@ -29562,6 +32822,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δύο ορθογώνια σχεδιάζονται σε πραγματική κλίμακα, ώστε να μπορείτε να τα συγκρίνετε με το μάτι',
       'Η ερώτηση ζητά τυχαία σύγκριση εμβαδού (μήκος × πλάτος) ή περιμέτρου (2 × (μήκος + πλάτος))',
       'Απαντήστε σωστά τουλάχιστον 7 από τα 10 για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä on kaksi suoraan mittakaavaan piirrettyä suorakulmiota, joten voit arvioida silmämääräisesti',
+      'Tehtävässä kysytään satunnaisesti joko pinta-alan (pituus × leveys) tai piirin (2 × (pituus + leveys)) vertailua',
+      'Vastaa vähintään 7/10 oikein ja läpäiset'
+    ],
+    cs: [
+      'Na obrazovce jsou dva obdélníky nakreslené v pravém měřítku, takže je můžete odhadnout okem',
+      'Úloha se náhodně ptá na porovnání obsahu (délka × šířka) nebo obvodu (2 × (délka + šířka))',
+      'Zodpovězte správně alespoň 7 z 10 a projdete'
     ]
   },
   'block_count_3d': {
@@ -29656,6 +32926,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πύργοι από κύβους διαφορετικού ύψους στέκονται σε βάση 3×3',
       'Μετρήστε πόσοι κύβοι υπάρχουν συνολικά - προσθέστε το ύψος κάθε πύργου',
       'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (8 στο Κανονικό)· χρειάζεται περίπου 75% σωστές απαντήσεις για να περάσετε'
+    ],
+    fi: [
+      '3×3-pohjalle on pinottu erikorkuisia kuutiotorneja',
+      'Laske, kuinka monta kuutiota on yhteensä – laske jokaisen tornin korkeus yhteen',
+      'Tehtävien määrä vaihtelee vaikeustason mukaan (Normaali: 8); läpäiset, kun noin kolme neljästä vastauksesta on oikein'
+    ],
+    cs: [
+      'Na základně 3×3 stojí věže z kostek různých výšek',
+      'Spočítejte, kolik kostek je celkem – sečtěte výšku každé věže',
+      'Počet otázek závisí na obtížnosti (Střední: 8); projdete, když zhruba tři čtvrtiny odpovědí jsou správné'
     ]
   },
   'box_completion': {
@@ -29750,6 +33030,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κελιά είναι διάσπαρτα στον πίνακα και ακριβώς 12 από αυτά σχηματίζουν το περίγραμμα ενός ορθογωνίου',
       'Φωτίστε κελιά για να συμπληρώσετε αυτό το περίγραμμα',
       'Περάστε φωτίζοντας ακριβώς 12 κελιά, όλα πάνω στο περίγραμμα ενός ορθογωνίου· αν περάσετε τα 12 κελιά, αποτυγχάνετε'
+    ],
+    fi: [
+      'Pelilaudalla on hajallaan ruutuja, joista täsmälleen 12 muodostaa suorakulmion kehän',
+      'Sytytä ruudut ja täydennä kehä',
+      'Läpäiset, kun sytytät täsmälleen 12 ruutua ja kaikki osuvat saman suorakulmion kehälle; yli 12 ruutua merkitsee häviötä'
+    ],
+    cs: [
+      'Na desce je rozeseto několik políček, z nichž přesně 12 tvoří obvod jednoho obdélníku',
+      'Rozsviťte políčka a doplňte obvod',
+      'Projdete, když rozsvítíte přesně 12 políček a všechna leží na obvodu téhož obdélníku; více než 12 políček znamená prohru'
     ]
   },
   'circuit_connect': {
@@ -29844,6 +33134,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ο πίνακας των στοιχείων είναι 3×3 / 4×4 / 5×5 ανάλογα με τη δυσκολία - κάθε πάτημα περιστρέφει το στοιχείο 90° δεξιόστροφα',
       'Το ρεύμα μπαίνει από την αριστερή πλευρά του πάνω αριστερού κελιού· στόχος σας είναι να το φτάσετε στο κάτω δεξί κελί',
       'Περνάτε όταν το ρεύμα φτάσει στο κάτω δεξί κελί και βγει προς τα δεξιά· αν εξαντληθούν οι κινήσεις χωρίς σύνδεση, αποτυγχάνετε'
+    ],
+    fi: [
+      'Komponenttilevy on vaikeustason mukaan 3×3 / 4×4 / 5×5, ja yhdellä napautuksella kyseinen komponentti kääntyy 90° myötäpäivään',
+      'Virta tulee sisään vasemmasta yläkulmasta vasemmalta puolelta, ja tavoitteena on saada virta oikean alakulman ruutuun',
+      'Läpäiset, kun virta saapuu oikeaan alakulmaan ja poistuu oikealle; jos siirrot loppuvat ennen yhteyttä, häviät'
+    ],
+    cs: [
+      'Deska součástek má podle obtížnosti rozměry 3×3 / 4×4 / 5×5 a jedním klepnutím se daná součástka otočí o 90° po směru hodinových ručiček',
+      'Proud vstupuje z levé strany levého horního políčka a cílem je přivést ho do pravého dolního políčka',
+      'Projdete, když proud dorazí do pravého dolního políčka a vystoupí doprava; když tahy dojdou před spojením, prohráváte'
     ]
   },
   'classic_maze': {
@@ -29938,6 +33238,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένας λαβύρινθος 9×9 με μοναδική διαδρομή',
       'Σύρετε την οθόνη ή χρησιμοποιήστε τα πλήκτρα κατεύθυνσης για να κινήσετε την μπάλα· αν πέσει σε τοίχο, μένει στη θέση της',
       'Φτάστε στην έξοδο στην κάτω δεξιά γωνία για να περάσετε· αν ξεπεράσετε το όριο κινήσεων, αποτυγχάνετε'
+    ],
+    fi: [
+      '9×9-sokkelo, jossa on vain yksi reitti',
+      'Pyyhkäise näytöllä tai liikuta palloa nuolinäppäimillä; seinää päin mentäessä pallo ei liiku',
+      'Läpäiset, kun pääset oikean alakulman uloskäyntiin; siirtojen enimmäismäärän ylittyminen merkitsee häviötä'
+    ],
+    cs: [
+      'Bludiště 9×9 s jedinou cestou',
+      'Přejeďte prstem po obrazovce nebo pohybujte koulí šipkovými klávesami; při nárazu do zdi zůstanete na místě',
+      'Projdete, když dojdete k východu v pravém dolním rohu; překročení maximálního počtu tahů znamená prohru'
     ]
   },
   'color_maze_nav': {
@@ -30032,6 +33342,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πίνακας από χρωματιστά πλακίδια 6×6, με τυχαία αφετηρία',
       'Μπορείτε να πατήσετε μόνο σε γειτονικό πλακίδιο (πάνω, κάτω, αριστερά, δεξιά) με το ΙΔΙΟ χρώμα με αυτό που πατάτε - το χρώμα αναφοράς αλλάζει σε κάθε βήμα',
       'Πατήστε τον τερματισμό 🏁 για να περάσετε· αν ξεπεράσετε το όριο κινήσεων, αποτυγχάνετε'
+    ],
+    fi: [
+      '6×6 värilaatoista koostuva pelilauta, lähtöpaikka arvotaan',
+      'Saat astua vain viereiselle (ylös, alas, vasen, oikea) ruudulle, joka on samanvärinen kuin jalkojesi alla oleva – jokaisen askeleen jälkeen värivertailun perustaksi vaihtuu uusi ruutu',
+      'Saavuta maali 🏁 ja läpäiset; siirtojen enimmäismäärän ylittyminen merkitsee häviötä'
+    ],
+    cs: [
+      'Deska 6×6 z barevných dlaždic s náhodným startem',
+      'Můžete vstoupit jen na sousední políčko (nahoru, dolů, vlevo, vpravo) stejné barvy, jako je to, na kterém stojíte – s každým krokem se referenční barva mění na nové políčko',
+      'Dojděte na cíl 🏁 a projdete; překročení maximálního počtu tahů znamená prohru'
     ]
   },
   'compass_maze': {
@@ -30126,6 +33446,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένας λαβύρινθος 7×7 που εγγυημένα έχει λύση',
       'Στο κάτω μέρος υπάρχει μια λωρίδα οδηγιών πυξίδας: πατήστε «Βήμα» για να κινηθείτε προς την τρέχουσα κατεύθυνση, και ο τοίχος σας κοστίζει επίσης το βήμα',
       'Πατήστε ⇄ για να αντιστρέψετε ολόκληρη τη λωρίδα (για να ξεμπερδέψετε τη διαδρομή - δεν κοστίζει βήματα)· φτάστε στην κάτω δεξιά έξοδο για να περάσετε, ή αν εξαντληθούν τα βήματα, αποτυγχάνετε'
+    ],
+    fi: [
+      '7×7-sokkelo, jonka läpäisemiseen on taatusti reitti',
+      'Alareunassa on kompassinauha: napauttamalla askelpainiketta liikut senhetkisen kompassin osoittamaan suuntaan; myös seinään törmääminen kuluttaa askeleen',
+      'Napauta ⇄ kääntääksesi koko kompassinauhan (virheiden selvittämiseen, ei kuluta askelia); läpäiset päästessäsi oikean alakulman uloskäyntiin, ja häviät, kun askeleet loppuvat'
+    ],
+    cs: [
+      'Bludiště 7×7, u kterého je zaručeno, že má řešení',
+      'Dole je stuha kompasu: klepnutím na tlačítko kroku se pohnete směrem, který kompas právě ukazuje; i náraz do zdi vás stojí krok',
+      'Klepnutím na ⇄ otočíte celou stuhu kompasu (pro rozmotání chyb, nestojí to žádné kroky); projdete, když dojdete k východu vpravo dole, a prohráváte, když vám dojdou kroky'
     ]
   },
   'cube_net_fold': {
@@ -30220,6 +33550,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το ανάπτυγμα ενός κύβου, με τις έξι έδρες του ανά δύο ζευγαρωμένες',
       'Πατήστε ένα κελί για να αλλάζετε κυκλικά το γράμμα μεταξύ A / B / C, τοποθετώντας τα ταιριαστά γράμματα στα σωστά κελιά',
       'Τοποθετήστε τα όλα σωστά για να περάσετε έναν γύρο· ο αριθμός των γύρων εξαρτάται από τη δυσκολία (4 / 6 / 8 γύροι), περάστε περίπου το 70% για να κερδίσετε συνολικά'
+    ],
+    fi: [
+      'Kuution avattu tasokuva, jossa kuusi tahkoa ovat pareittain',
+      'Napauta ruutua vaihtaaksesi sen kirjainta syklisesti A / B / C ja sijoita parien kirjaimet oikeisiin ruutuihin',
+      'Kaikki oikein sijoitettuna läpäisee kierroksen; kierrosten määrä vaihtelee vaikeustason mukaan (4 / 6 / 8), ja noin 70 % oikein riittää kokonaisvoittoon'
+    ],
+    cs: [
+      'Síť krychle rozložená do roviny, jejích šest stěn tvoří tři dvojice',
+      'Klepnutím na políčko přepínáte písmeno cyklicky mezi A, B a C a umístěte odpovídající písmena do správných políček',
+      'Správné umístění všech políček znamená absolvování kola; počet kol závisí na obtížnosti (4 / 6 / 8), k celkovému vítězství stačí zhruba 70 %'
     ]
   },
   'gear_rotation': {
@@ -30314,6 +33654,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το γρανάζι A είναι το κινητήριο και η φορά του δίνεται· το B είναι αυτό που πρέπει να κρίνετε',
       'Ελέγξτε αν το A και το B «συμπλέκονται» (γρανάζια σε άμεση επαφή) ή «συνδέονται με ιμάντα»',
       'Κανόνας: συμπλεκόμενα αντίθετη φορά, με ιμάντα ίδια φορά· απαντήστε σε όλες τις ερωτήσεις του γύρου (8 στο Κανονικό) για να περάσετε, 3 λάθος απαντήσεις και αποτυγχάνετε'
+    ],
+    fi: [
+      'A on käyttävä hammaspyörä, jonka pyörimissuunta on annettu; B on se, jonka suunnan sinun on pääteltävä',
+      'Katso, ovatko A ja B suoraan ristissä (hammaspyörät koskettavat toisiaan) vai hihnalla yhdistetyt',
+      'Sääntö: suorassa kosketuksessa suunta on vastakkainen, hihnalla samansuuntainen; läpäiset, kun saat kaikki tämän tason kysymykset oikein (Normaali: 8), ja häviät kolmesta väärästä vastauksesta'
+    ],
+    cs: [
+      'Ozubené kolo A je hnací a jeho směr je zadán; B je to, u kterého musíte určit směr',
+      'Zjistěte, zda jsou A a B v přímém záběru (ozubená kola se dotýkají) nebo spojené řemenem',
+      'Pravidlo: přímý záběr otáčí opačně, řemen stejným směrem; projdete, když zvládnete všechny otázky této úrovně (Střední: 8), a prohráváte po třech chybných odpovědích'
     ]
   },
   'grid_displacement': {
@@ -30408,6 +33758,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στην οθόνη δίνονται ένα σημείο αφετηρίας και μια σειρά εντολών μετατόπισης (πόσα βήματα πάνω/κάτω/αριστερά/δεξιά)',
       'Εκτελέστε νοερά αυτές τις εντολές για να βρείτε σε ποιο κελί καταλήγετε',
       'Πατήστε αυτό το κελί· ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (6 στο Κανονικό), χρειάζεται περίπου 70% σωστές απαντήσεις για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä on lähtöruutu ja sarja siirtymäkäskyjä (ylös / alas / vasen / oikea, kullakin askelmäärä)',
+      'Suorita käskysarja päässäsi ja laske, mihin ruutuun lopulta päädyt',
+      'Napauta kyseistä ruutua; kysymysten määrä vaihtelee vaikeustason mukaan (Normaali: 6), ja läpäiset, kun noin seitsemän kymmenestä vastauksesta on oikein'
+    ],
+    cs: [
+      'Na obrazovce se objeví výchozí políčko a řada pokynů k posunu (nahoru / dolů / vlevo / vpravo, vždy o daný počet kroků)',
+      'Proveďte tuto sérii pokynů v hlavě a spočítejte, na které políčko nakonec dopadnete',
+      'Klepněte na toto políčko; počet otázek závisí na obtížnosti (Střední: 6), projdete, když zhruba sedm z deseti odpovědí je správných'
     ]
   },
   'hue_sort': {
@@ -30502,6 +33862,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δεκαέξι χρωματιστά πλακίδια βρίσκονται ανακατεμένα σε ένα πλέγμα',
       'Πατήστε δύο κελιά για να ανταλλάξετε τη θέση τους',
       'Τακτοποιήστε τα πλακίδια κατά απόχρωση σε ένα αυστηρά αύξον ουράνιο τόξο εντός του ορίου κινήσεων (27 Εύκολο, 18 Κανονικό, 15 Δύσκολο) για να περάσετε'
+    ],
+    fi: [
+      '16 väripalaa on sekoitettu ruudukkoon',
+      'Napauttamalla kahta ruutua voit vaihtaa niiden sisällön',
+      'Järjestä väripalat tiukasti nousevaksi sateenkaareksi siirtojen enimmäismäärän sisällä läpäistäksesi (Helppo 27 siirtoa / Normaali 18 / Vaikea 15)'
+    ],
+    cs: [
+      '16 barevných dlaždic je v mřížce promícháno',
+      'Klepnutím na dvě políčka vyměníte jejich obsah',
+      'Srovnejte dlaždice do přísně vzestupné duhy v rámci maximálního počtu tahů a projdete (Lehká 27 tahů / Střední 18 / Těžká 15)'
     ]
   },
   'interlock_puzzle': {
@@ -30596,6 +33966,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αρκετά εξαρτήματα που αλληλοσυνδέονται είναι στριμωγμένα μαζί',
       'Μπορείτε να τραβήξετε μόνο το εξάρτημα που δεν το πιέζει κάτι άλλο',
       'Αφαιρέστε όλα τα εξαρτήματα εντός του προϋπολογισμού κινήσεων για να περάσετε (12 Εύκολο, 8 Κανονικό, 6 Δύσκολο)'
+    ],
+    fi: [
+      'Useat lukitusosat tarttuvat toisiinsa ja ovat painettuina päällekkäin',
+      'Voit vetää pois vain osan, jonka päällä ei ole mitään muuta',
+      'Läpäiset, kun vedät kaikki pois siirtobudjetin sisällä (Helppo 12 siirtoa / Normaali 8 / Vaikea 6)'
+    ],
+    cs: [
+      'Několik do sebe zapadajících dílů je zaklíněno přes sebe',
+      'Vytáhnout můžete jen díl, na kterém nic jiného netlačí',
+      'Projdete, když vytáhnete všechny díly v rámci rozpočtu tahů (Lehká 12 tahů / Střední 8 / Těžká 6)'
     ]
   },
   'laser_link': {
@@ -30690,6 +34070,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στον πίνακα υπάρχουν κάτοπτρα και δύο δέσμες λέιζερ',
       'Πατήστε ένα κάτοπτρο για να το περιστρέψετε και να οδηγήσετε κάθε δέσμη στον δέκτη της (/ δεξιά→πάνω, πάνω→δεξιά· \\ δεξιά→κάτω, κάτω→δεξιά)',
       'Φωτίστε όλους τους δέκτες μέσα σε 14 κινήσεις για να περάσετε'
+    ],
+    fi: [
+      'Pelilaudalla on peilejä ja kaksi lasersädettä',
+      'Napauta peiliä kääntääksesi sen ja ohjaa laser omaan vastaanottimeensa (／: oikea→ylös, ylös→oikea; ＼: oikea→alas, alas→oikea)',
+      'Sytytä kaikki vastaanottimet 14 siirron sisällä ja läpäiset'
+    ],
+    cs: [
+      'Na desce jsou zrcadla a dva laserové paprsky',
+      'Klepnutím na zrcadlo ho otočíte a navedete laser do jeho přijímače (／: vpravo→nahoru, nahoru→vpravo; ＼: vpravo→dolů, dolů→vpravo)',
+      'Rozsviťte všechny přijímače do 14 tahů a projdete'
     ]
   },
   'laser_reflect': {
@@ -30784,6 +34174,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αυτή η έκδοση έχει μακρύτερες και πιο μπερδεμένες διαδρομές - έξι κάτοπτρα οδηγούν δύο δέσμες',
       'Πατήστε τα κάτοπτρα για να τα περιστρέψετε και να οδηγήσετε και τις δύο δέσμες λέιζερ στους δέκτες τους',
       'Φωτίστε όλους τους δέκτες μέσα σε 18 κινήσεις για να περάσετε'
+    ],
+    fi: [
+      'Tässä versiossa valopolut ovat pidempiä ja mutkikkaampia, ja kuuden peilin avulla ohjataan kahta sädettä',
+      'Napauta peilejä kääntääksesi niitä ja taivuta molemmat lasersäteet vastaanottimiin',
+      'Sytytä kaikki vastaanottimet 18 siirron sisällä ja läpäiset'
+    ],
+    cs: [
+      'V této verzi jsou světelné dráhy delší a klikatější – šest zrcadel vede dva paprsky',
+      'Klepnutím na zrcadla je otáčíte a navedete oba paprsky do jejich přijímačů',
+      'Rozsviťte všechny přijímače do 18 tahů a projdete'
     ]
   },
   'mental_mapping': {
@@ -30878,6 +34278,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αρκετά ορόσημα (emoji) φωτίζονται σε ένα πλέγμα 3×3 - απομνημονεύστε πού βρίσκονται και μετά εξαφανίζονται',
       'Έπειτα σας ζητείται προς ποια κατεύθυνση να πάτε από το A στο B',
       'Πατήστε αυτή την κατεύθυνση από μνήμης'
+    ],
+    fi: [
+      'Näytöllä välähtää ensin useita paikkoja (emoji) 3×3-ruudukossa; muista ne, sillä sitten ne katoavat',
+      'Sen jälkeen tehtävä kysyy, mihin suuntaan A:sta mennään B:hen',
+      'Napauta kyseinen suunta muistin varassa'
+    ],
+    cs: [
+      'Na obrazovce se nejprve rozsvítí několik míst (emoji) v mřížce 3×3 – zapamatujte si je, poté zmizí',
+      'Poté se otázka zeptá, kterým směrem se jde z A do B',
+      'Klepněte na tento směr podle paměti'
     ]
   },
   'mental_rotation': {
@@ -30972,6 +34382,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα σχήμα βρίσκεται αριστερά και ένα άλλο δεξιά',
       'Αποφασίστε αν το δεξί είναι «καθαρή περιστροφή» του αριστερού ή έχει κρυφά κατοπτριστεί',
       'Κανονικό: απαντήστε σωστά τουλάχιστον 8 από τα 10 για να περάσετε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
+    ],
+    fi: [
+      'Vasemmalla on kuviojoukko, oikealla toinen',
+      'Päättele, onko oikeanpuoleinen vasemman puhdas kierros vai onko se salaa peilattu',
+      'Normaali: vastaa vähintään 8/10 oikein ja läpäiset; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan'
+    ],
+    cs: [
+      'Vlevo je skupina obrazců, vpravo jiná',
+      'Určete, zda je pravý obrazec čistou rotací levého, nebo byl potají zrcadlově převrácen',
+      'Střední: zodpovězte správně alespoň 8 z 10 a projdete; počet otázek a hranice pro úspěch závisí na obtížnosti'
     ]
   },
   'mirror_image': {
@@ -31066,6 +34486,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα σχήμα αριστερά, ένα σχήμα δεξιά',
       'Αποφασίστε αν το δεξί είναι πραγματικό κατοπτρικό είδωλο του αριστερού, αναστραμμένο γύρω από τον κεντρικό άξονα',
       'Κανονικό: απαντήστε σωστά τουλάχιστον 8 από τα 10 για να περάσετε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
+    ],
+    fi: [
+      'Vasemmalla yksi kuvio, oikealla yksi kuvio',
+      'Päättele, onko oikeanpuoleinen vasemman todellinen peilikuvio keskiakselin yli käännettynä',
+      'Normaali: vastaa vähintään 8/10 oikein ja läpäiset; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan'
+    ],
+    cs: [
+      'Vlevo jeden obrazec, vpravo jeden obrazec',
+      'Určete, zda je pravý skutečným zrcadlovým obrazem levého, převráceným přes osu',
+      'Střední: zodpovězte správně alespoň 8 z 10 a projdete; počet otázek a hranice pro úspěch závisí na obtížnosti'
     ]
   },
   'mirror_maze': {
@@ -31160,6 +34590,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Η οθόνη δείχνει έναν κόσμο καθρέφτη - αριστερά και δεξιά είναι αντεστραμμένα',
       'Έτσι, πατώντας «αριστερά» κινείστε στην πραγματικότητα δεξιά και «δεξιά» κινείστε αριστερά',
       'Φτάστε στο 🏁 για να περάσετε· αν εξαντληθούν τα βήματα, αποτυγχάνετε'
+    ],
+    fi: [
+      'Näyttö on peilimaailma – vasen ja oikea ovat vaihtuneet',
+      'Siksi vasen-painike viekin oikealle ja oikea-painike vasemmalle',
+      'Saavuta 🏁 ja läpäiset; kun askeleet loppuvat, häviät'
+    ],
+    cs: [
+      'Obrazovka ukazuje zrcadlový svět – vlevo a vpravo je prohozeno',
+      'Stisknutím vlevo tedy ve skutečnosti jdete vpravo a stisknutím vpravo vlevo',
+      'Dojděte k 🏁 a projdete; když vám dojdou kroky, prohráváte'
     ]
   },
   'mirror_tracing': {
@@ -31254,6 +34694,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σχεδιάζετε πάνω σε έναν καθρέφτη - πατάτε αριστερά και η γραμμή εμφανίζεται δεξιά',
       'Διαγράψτε γύρω από το σχήμα στόχο σιγά σιγά',
       'Ο αριθμός των γύρων εξαρτάται από τη δυσκολία (2 / 3 / 4 γύροι)· ολοκληρώστε τους όλους για να περάσετε· αν εξαντληθούν οι γραμμές, αποτυγχάνετε (μπορείτε να «Σβήσετε» για αναίρεση)'
+    ],
+    fi: [
+      'Piirrät viivaa peilillä – kun napautat vasemmalla, viiva syntyy oikealle',
+      'Piirrä tavoitemuodon ääriviivaa vähitellen',
+      'Kierrosten määrä vaihtelee vaikeustason mukaan (2 / 3 / 4); läpäiset, kun saat kaikki piirrettyä, ja häviät, kun piirtokerrat loppuvat (voit perua pyyhkimällä)'
+    ],
+    cs: [
+      'Kreslíte čáru na zrcadle – klepnete vlevo a čára se objeví vpravo',
+      'Obkreslujte cílový tvar kousek po kousku',
+      'Počet kol závisí na obtížnosti (2 / 3 / 4); projdete, když všechna dokreslíte, a prohráváte, když vám dojdou tahy (můžete mazat a vrátit zpět)'
     ]
   },
   'navon_hierarchical': {
@@ -31348,6 +34798,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σε μια εικόνα, το μεγάλο σχήμα είναι ένα γράμμα, ενώ τα μικρά σχήματα που το συνθέτουν σχηματίζουν ένα άλλο γράμμα',
       'Κάθε ερώτηση ζητά και τα δύο: ποιο είναι το μεγάλο γράμμα και ποιο το μικρό;',
       'Μια ερώτηση βαθμολογείται μόνο αν απαντήσετε σωστά και στα δύο· σκοράρετε 8 από τα 12 για να περάσετε (το χρονικό όριο εξαρτάται από τη δυσκολία)'
+    ],
+    fi: [
+      'Kuvassa suuri muoto on yksi kirjain ja sen muodostavat pienet muodot ovat toinen kirjain',
+      'Jokaisessa tehtävässä on kaksi kysymystä: mikä on iso kirjain ja mikä pieni?',
+      'Tehtävä pisteytyy vain, jos molemmat vastaukset ovat oikein; läpäiset, kun saat vähintään 8/12 tehtävää oikein (aikaraja vaihtelee vaikeustason mukaan)'
+    ],
+    cs: [
+      'Na jednom obrázku je velký tvar jedním písmenem a malé tvary, z nichž se skládá, dalším písmenem',
+      'Každá otázka má dvě části: jaké je velké písmeno a jaké je malé?',
+      'Otázka se započítá jen tehdy, když jsou obě odpovědi správné; projdete, když správně zodpovíte alespoň 8 z 12 (časový limit závisí na obtížnosti)'
     ]
   },
   'odd_one_out': {
@@ -31442,6 +34902,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα πλέγμα είναι γεμάτο με όμοιους χαρακτήρες',
       'Ένας διαφορετικός χαρακτήρας κρύβεται ανάμεσά τους',
       'Κανονικό: πατήστε τον· απαντήστε σωστά τουλάχιστον 8 από τα 10 για να περάσετε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
+    ],
+    fi: [
+      'Ruudussa on tiiviisti riveittäin joukko samoja merkkejä',
+      'Niiden joukkoon on piilotettu yksi erilainen merkki',
+      'Normaali: napauta se; vastaa vähintään 8/10 oikein ja läpäiset; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan'
+    ],
+    cs: [
+      'V mřížce je hustě naskládána řada stejných znaků',
+      'Mezi nimi je ukryt jeden odlišný znak',
+      'Střední: klepněte na něj; zodpovězte správně alespoň 8 z 10 a projdete; počet otázek a hranice pro úspěch závisí na obtížnosti'
     ]
   },
   'paper_folding': {
@@ -31536,6 +35006,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το χαρτί έχει διπλωθεί δύο φορές, οπότε βλέπετε μόνο το πάνω αριστερό τέταρτο',
       'Ανοίξτε τρύπες στο διπλωμένο χαρτί',
       'Όταν ξεδιπλωθεί, κάθε τρύπα καθρεφτίζεται σε τέσσερις - ταιριάξτε ακριβώς το μοτίβο στόχο για να περάσετε, ή αν εξαντληθούν οι κινήσεις πριν ταιριάξετε, αποτυγχάνετε'
+    ],
+    fi: [
+      'Paperi on taitettu kahdesti, joten näet vain vasemman yläkulman neljänneksen',
+      'Tee reikiä taitettuun paperiin',
+      'Avattuna jokainen reikä peilautuu neljäksi; läpäiset, kun kuvio on täsmälleen tavoitteen mukainen, ja häviät, jos siirrot loppuvat ennen osumista'
+    ],
+    cs: [
+      'Papír je dvakrát přeložený, takže vidíte jen levou horní čtvrtinu',
+      'Vytvořte do přeloženého papíru dírky',
+      'Po rozložení se každá dírka zrcadlí na čtyři – projdete, když přesně odpovídá cílovému vzoru, a prohráváte, když vám dojdou tahy a stále nesedí'
     ]
   },
   'perspective_taking': {
@@ -31630,6 +35110,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένας παρατηρητής στέκεται στο δωμάτιο και ένα βέλος δείχνει προς τα πού κοιτάει',
       'Απαντήστε από τη δική ΤΟΥ οπτική γωνία, όχι τη δική σας',
       'Επιλέξτε το αντικείμενο που βλέπει εκείνος· απαντήστε σωστά τουλάχιστον 6 από τα 8 για να περάσετε'
+    ],
+    fi: [
+      'Huoneessa seisoo tarkkailija, ja nuoli näyttää hänen katsomissuuntansa',
+      'Valitse sen mukaan, minkä hän näkee, ei oman näkökulmasi mukaan',
+      'Valitse esine, joka on hänen näkökentässään; vastaa vähintään 6/8 oikein ja läpäiset'
+    ],
+    cs: [
+      'V místnosti stojí pozorovatel a šipka ukazuje, kterým směrem se dívá',
+      'Odpovídejte z JEHO pohledu, ne ze svého',
+      'Vyberte předmět v jeho zorném poli; zodpovězte správně alespoň 6 z 8 a projdete'
     ]
   },
   'pixel_mimic': {
@@ -31724,6 +35214,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Στα αριστερά υπάρχει μια εικόνα-στόχος από εικονοστοιχεία',
       'Πατήστε κελιά στα δεξιά για να αναπαράγετε το ίδιο μοτίβο (πατήστε ξανά για να σβήσετε)',
       'Ταιριάξτε και τα 64 κελιά για να περάσετε· αν εξαντληθούν οι κινήσεις πριν τα καταφέρετε, αποτυγχάνετε'
+    ],
+    fi: [
+      'Vasemmalla on tavoitteena oleva pikselikuva',
+      'Napauta ruutuja oikealla ja piirrä sama kuvio (uudelleen napauttaminen pyyhkii)',
+      'Läpäiset, kun kaikki 64 ruutua täsmäävät; häviät, jos siirrot loppuvat ennen kuin kuva on oikein'
+    ],
+    cs: [
+      'Vlevo je cílová pixelová předloha',
+      'Klepáním na políčka vpravo nakreslete stejný obrazec (dalším klepnutím ho smažete)',
+      'Projdete, když všech 64 políček odpovídá předloze; prohráváte, když vám dojdou tahy dřív, než obrazec dokončíte'
     ]
   },
   'polyomino_tiling': {
@@ -31818,6 +35318,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Επιλέξτε ένα πολυόμινο και πατήστε το ταμπλό για να το τοποθετήσετε (πατήστε ένα τοποθετημένο κομμάτι για να το πάρετε πίσω)',
       'Τα γκρι κελιά είναι τοίχοι και δεν μπορούν να χρησιμοποιηθούν',
       'Καλύψτε όλα τα άδεια κελιά για να περάσετε· αν εξαντληθούν οι κινήσεις πριν τα καλύψετε όλα, αποτυγχάνετε'
+    ],
+    fi: [
+      'Valitse polyomino ja napauta pelilautaa asettaaksesi sen (jo asetettua palaa napauttamalla voit nostaa sen)',
+      'Harmaaruudut ovat seiniä, joihin ei voi asettaa',
+      'Läpäiset, kun kaikki tyhjät ruudut on peitetty; häviät, jos siirrot loppuvat ennen täyttämistä'
+    ],
+    cs: [
+      'Vyberte polyomino a klepnutím na desku ho položte (klepnutím na již položený díl ho znovu zvednete)',
+      'Šedá políčka jsou zdi a nelze na ně pokládat',
+      'Projdete, když zakryjete všechna prázdná políčka; prohráváte, když vám dojdou tahy dřív, než je vyplníte'
     ]
   },
   'shadow_pivot': {
@@ -31912,6 +35422,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνεται ένα αρχικό σχήμα και η γωνία κατά την οποία έχει στραφεί η πηγή φωτός',
       'Επιλέξτε τη σκιά από τις τέσσερις που δείχνει ακριβώς αυτή την περιστροφή',
       'Απαντήστε σωστά τουλάχιστον 4 από τα 6 για να περάσετε'
+    ],
+    fi: [
+      'Annetaan alkuperäinen muoto ja kulma, jonka valonlähde on kääntynyt',
+      'Valitse neljästä siluetista se, joka näyttää täsmälleen tämän kierron',
+      'Vastaa vähintään 4/6 oikein ja läpäiset'
+    ],
+    cs: [
+      'Je zadán původní tvar a úhel, o který se otočil zdroj světla',
+      'Ze čtyř siluet vyberte tu, která ukazuje přesně toto otočení',
+      'Zodpovězte správně alespoň 4 z 6 a projdete'
     ]
   },
   'shape_shifter': {
@@ -32006,6 +35526,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τέσσερα σχήματα πλέγματος εμφανίζονται διαδοχικά',
       'Βρείτε τον κανόνα μετασχηματισμού μεταξύ τους - κάθε βήμα περιστρέφει 90°, μετατοπίζει δεξιά ένα κελί ή μεγαλώνει κατά ένα;',
       'Επιλέξτε το πέμπτο· απαντήστε σωστά τουλάχιστον 4 από τα 6 για να περάσετε'
+    ],
+    fi: [
+      'Annetaan peräkkäin 4 ruudukkokuvioita',
+      'Selvitä niiden välinen muunnossääntö (kääntyykö 90°? siirtyykö oikealle yhden? kasvaako yhden ruudun?)',
+      'Valitse viides; vastaa vähintään 4/6 oikein ja läpäiset'
+    ],
+    cs: [
+      'Postupně se zobrazí 4 obrazce v mřížce',
+      'Najděte pravidlo přeměny mezi nimi (každý krok otočí o 90°? posune doprava o jedno? zvětší o jedno?)',
+      'Vyberte pátý; zodpovězte správně alespoň 4 z 6 a projdete'
     ]
   },
   'silhouette_match': {
@@ -32100,6 +35630,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το χρώμα και το μοτίβο δεν μετράνε εδώ',
       'Μόνο το περίγραμμα μετράει - επιλέξτε τη σκιά που ταιριάζει ακριβώς (μια περιστραμμένη δεν μετράει)',
       'Απαντήστε σωστά τουλάχιστον 4 από τα 6 για να περάσετε'
+    ],
+    fi: [
+      'Palikoiden väreillä ja kuvioilla ei ole merkitystä',
+      'Siluetissa ratkaisee vain ääriviiva – valitse se, jonka muoto on täsmälleen sama (käännetty ei kelpaa)',
+      'Vastaa vähintään 4/6 oikein ja läpäiset'
+    ],
+    cs: [
+      'Barvy ani vzory kostek se nepočítají',
+      'U siluety rozhoduje jen obrys – vyberte tu, jejíž tvar je přesně stejný (otočená neplatí)',
+      'Zodpovězte správně alespoň 4 z 6 a projdete'
     ]
   },
   'symmetry': {
@@ -32194,6 +35734,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα μοτίβο 4×4 εμφανίζεται στην οθόνη',
       'Αποφασίστε ως προς ποιον άξονα είναι συμμετρικό',
       'Κάθε ερώτηση έχει ακριβώς μία σωστή απάντηση· απαντήστε σωστά τουλάχιστον 6 από τα 8 για να περάσετε'
+    ],
+    fi: [
+      'Näytöllä on 4×4-kuvio',
+      'Päättele, minkä akselin suhteen se on symmetrinen',
+      'Jokaisessa tehtävässä on vain yksi oikea vastaus; vastaa vähintään 6/8 oikein ja läpäiset'
+    ],
+    cs: [
+      'Na obrazovce se objeví vzor 4×4',
+      'Určete, podle které osy je souměrný',
+      'Každá otázka má jen jednu správnou odpověď; zodpovězte správně alespoň 6 z 8 a projdete'
     ]
   },
   'tangram': {
@@ -32288,6 +35838,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τοποθετήστε τέσσερα πλακίδια στο σχήμα-σκιά χωρίς κενά',
       'Πατήστε ένα τοποθετημένο πλακίδιο για να το πάρετε πίσω και να το επανατοποθετήσετε',
       'Καλύψτε το πλήρως για να περάσετε· αν εξαντληθούν οι 12 προσπάθειές σας χωρίς να το καλύψετε, αποτυγχάνετε'
+    ],
+    fi: [
+      'Sovita 4 palaa varjokuvioon ilman rakoja',
+      'Jo asetettua palaa napauttamalla voit ottaa sen takaisin ja siirtää uudelleen',
+      'Läpäiset, kun peität kuvion kokonaan; häviät, jos 12 yritystä loppuvat ennen täyttämistä'
+    ],
+    cs: [
+      'Vložte 4 dílky do siluety tak, aby nikde nezbyla mezera',
+      'Klepnutím na položený dílek ho vezmete zpět a můžete ho umístit jinam',
+      'Projdete, když siluetu zcela vyplníte; prohráváte, když vám dojde 12 pokusů a stále není vyplněná'
     ]
   },
   'topology': {
@@ -32382,6 +35942,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αγνοήστε το σχήμα και μετρήστε τις «τρύπες»',
       'Δύο σχήματα με τον ίδιο αριθμό τρυπών είναι τοπολογικά ισοδύναμα - το ένα μπορεί να τεντωθεί και να γίνει το άλλο',
       'Ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%) για να περάσετε'
+    ],
+    fi: [
+      'Älä katso muotoa, katso vain reikiä',
+      'Kaksi kuviota, joissa on sama määrä reikiä, ovat topologisesti ekvivalentteja (ne voi venyttää toisikseen)',
+      'Kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan (noin 70 %)'
+    ],
+    cs: [
+      'Nedívejte se na tvar, počítejte jen díry',
+      'Dva obrazce se stejným počtem děr jsou topologicky ekvivalentní (lze je na sebe natáhnout)',
+      'Počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
     ]
   },
   'tower_of_hanoi': {
@@ -32476,6 +36046,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μετακινήστε ολόκληρη τη στοίβα δίσκων από τον αριστερότερο στύλο στον δεξιότερο',
       'Ένας μεγαλύτερος δίσκος δεν μπορεί να βρίσκεται πάνω σε μικρότερο και μετακινείτε έναν κάθε φορά',
       'Ολοκληρώστε τη μεταφορά για να περάσετε· αν 40 κινήσεις δεν αρκούν, αποτυγχάνετε'
+    ],
+    fi: [
+      'Siirrä koko levypino vasemmanpuoleisesta tangosta oikeanpuoleiseen',
+      'Iso levy ei saa koskaan olla pienen levyn päällä, ja kerrallaan siirretään vain yksi',
+      'Läpäiset, kun siirto on valmis; jos 40 askelta ei riitä, häviät'
+    ],
+    cs: [
+      'Přesuňte celou hromadu disků z levé tyčky na pravou',
+      'Větší disk nesmí nikdy ležet na menším a přesouvá se vždy jen jeden',
+      'Projdete, když přesun dokončíte; pokud 40 kroků nestačí, prohráváte'
     ]
   },
   'tower_of_london': {
@@ -32574,6 +36154,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μετακινείτε μία μπάλα κάθε φορά και μια μεγαλύτερη μπάλα δεν επιτρέπεται να βρίσκεται πάνω σε μικρότερη',
       'Τακτοποιήστε τις τρεις μπάλες ώστε να ταιριάξουν με τον στόχο',
       'Ταιριάξτε το για να περάσετε· αν ξεπεράσετε τον ελάχιστο αριθμό κινήσεων συν 5, αποτυγχάνετε'
+    ],
+    fi: [
+      'Siirrä yksi pallo kerrallaan, eikä iso pallo saa olla pienen päällä',
+      'Aseta kolme palloa tavoitteen mukaiseen järjestykseen',
+      'Läpäiset, kun järjestys täsmää; häviät, jos siirrot ylittävät minimimäärän + 5'
+    ],
+    cs: [
+      'Přesouvejte vždy jednu kouli a větší koule nesmí ležet na menší',
+      'Uspořádejte tři koule tak, aby odpovídaly cíli',
+      'Projdete, když uspořádání odpovídá cíli; prohráváte, pokud překročíte minimální počet tahů + 5'
     ]
   },
   'trace_path': {
@@ -32672,6 +36262,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Παρακολουθήστε μια διαδρομή που φωτίζεται μία φορά και μετά σβήνει',
       'Ξεκινώντας από το 🚩, πατήστε τη διαδρομή κελί προς κελί· ένα λάθος σπάει τη γραμμή και την ξαναρχίζει',
       'Διατρέξτε και τις 3 διαδρομές για να περάσετε· 4 σπασίματα και αποτυγχάνετε'
+    ],
+    fi: [
+      'Katso ensin syttyvä reitti, sitten se sammuu',
+      'Aloita 🚩-merkistä ja napauta reitti ruutu ruudulta alkuperäisen mukaan; väärä napautus katkaisee viivan ja aloitat alusta',
+      'Piirrä kaikki 3 reittiä läpäistäksesi; neljä katkeamista ja häviät'
+    ],
+    cs: [
+      'Nejprve se rozsvítí trasa, poté zhasne',
+      'Začněte od 🚩 a klepejte trasu políčko po políčku podle původní cesty; chybné klepnutí přeruší čáru a začínáte znovu',
+      'Obkreslete všechny 3 trasy a projdete; čtyři přerušení a prohráváte'
     ]
   },
   'action_sequence_recall': {
@@ -32766,6 +36366,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα ρομπότ εκτελεί μερικές ενέργειες διαδοχικά',
       'Προσέξτε τη σειρά και μετά πατήστε ξανά τις ίδιες ενέργειες με αυτή τη σειρά',
       'Ολοκληρώστε τον αριθμό γύρων του επιπέδου (4 / 6 / 8 γύροι)· 3 λάθη και αποτυγχάνετε'
+    ],
+    fi: [
+      'Näytöllä robotti tekee peräkkäin muutaman liikkeen',
+      'Katso järjestys tarkkaan ja napauta sitten samat liikkeet samassa järjestyksessä',
+      'Läpäiset, kun suoritat tämän tason kierrosmäärän (4 / 6 / 8 kierrosta); kolme virhettä ja häviät'
+    ],
+    cs: [
+      'Na obrazovce robot postupně provede několik pohybů',
+      'Sledujte pořadí a poté klepejte stejné pohyby ve stejném pořadí',
+      'Projdete, když zvládnete stanovený počet kol této úrovně (4 / 6 / 8 kol); tři chyby a prohráváte'
     ]
   },
   'binary_matrix_rank_all': {
@@ -32860,6 +36470,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένας πίνακας 0/1 μεγέθους 6×6',
       'Πατήστε μια γραμμή για να την επιλέξετε και μετά άλλη μια ώστε η δεύτερη να γίνει XOR με την πρώτη (η τάξη δεν αλλάζει· επαναλάβετε το ίδιο ζευγάρι γραμμών για επαναφορά)',
       'Χρησιμοποιήστε το για να βρείτε την τάξη του πίνακα πάνω από το GF(2)· απαντήστε σωστά τουλάχιστον 4 από τα 6 για να περάσετε'
+    ],
+    fi: [
+      '6×6-matriisi, jossa on nollia ja ykkösiä',
+      'Napauta riviä valitaksesi sen ja sitten toista riviä, niin jälkimmäiseen lisätään XOR-operaatiolla edellinen (järjestys säilyy; samat kaksi riviä uudelleen napauttamalla palautuu ennalleen)',
+      'Laske tällä tavalla matriisin aste modulo 2; vastaa vähintään 4/6 oikein ja läpäiset'
+    ],
+    cs: [
+      'Matice 6×6 složená z nul a jedniček',
+      'Klepnutím na řádek ho označíte, klepnutím na druhý řádek do něj pomocí XOR přičtete první (hodnost se nezmění; opětovným klepnutím na tytéž dva řádky se stav obnoví)',
+      'Tímto způsobem spočítejte hodnost matice nad GF(2); zodpovězte správně alespoň 4 z 6 a projdete'
     ]
   },
   'block_stacking_physics': {
@@ -32954,6 +36574,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τρεις κολόνες, η καθεμία με δικό της εσωτερικό πλάτος και όριο ύψους',
       'Ένα μπλοκ χωράει μόνο όταν το πλάτος του ταιριάζει ακριβώς με το εσωτερικό πλάτος της κολόνας - χωρίς προεξέχοντα άκρα',
       'Τοποθετήστε όλα τα μπλοκ της λίστας για να περάσετε· αν οποιαδήποτε κολόνα υπερφορτωθεί και πέσει, αποτυγχάνετε'
+    ],
+    fi: [
+      'Kolme pylvästä, joilla kullakin on oma sisäleveytensä ja korkeusrajansa',
+      'Palikka mahtuu sisään vain, jos sen leveys on täsmälleen sama kuin pylvään sisäleveys – reunat eivät saa jäädä roikkumaan',
+      'Läpäiset, kun olet asettanut kaikki listan palikat; jos jokin pylväs ylitäyttyy ja kaatuu, häviät'
+    ],
+    cs: [
+      'Tři sloupce, každý s vlastní vnitřní šířkou a výškovým limitem',
+      'Kvádr se vejde jen tam, kde jeho šířka přesně odpovídá vnitřní šířce sloupce – žádné přečnívající okraje',
+      'Projdete, když umístíte všechny kvádry ze seznamu; pokud se některý sloupec přeplní a převrhne, prohráváte'
     ]
   },
   'chain_reaction': {
@@ -33048,6 +36678,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε κελί του ταμπλό έχει τη δική του χωρητικότητα (ίση με τον αριθμό των γειτόνων του)',
       'Ένα πάτημα προσθέτει ένα φωτεινό σημείο σε ένα κελί· μόλις ξεπεράσει τη χωρητικότητα «σκάει» - το κελί αδειάζει και κάθε γείτονας παίρνει +1, κάτι που μπορεί να προκαλέσει αλυσιδωτές εκρήξεις',
       'Περάστε με ένα μόνο πάτημα που κάνει κάθε κελί του ταμπλό να σκάσει· αν εξαντληθούν οι κινήσεις, αποτυγχάνετε'
+    ],
+    fi: [
+      'Jokaisella ruudulla on oma kapasiteettinsa (yhtä suuri kuin sen naapurien määrä)',
+      'Napautus lisää ruutuun yhden valopisteen; heti kun kapasiteetti ylittyy, se räjähtää – ruutu tyhjenee ja kukin neljästä naapurista saa +1, mikä voi ketjuuntua',
+      'Läpäiset, kun yksi napautus saa koko laudan jokaisen ruudun räjähtämään; jos siirrot loppuvat, häviät'
+    ],
+    cs: [
+      'Každé políčko má svou kapacitu (rovnou počtu jeho sousedů)',
+      'Klepnutí přidá do políčka jeden světelný bod; jakmile překročí kapacitu, vybouchne – políčko se vyprázdní a každý ze čtyř sousedů získá +1, což se může řetězově šířit',
+      'Projdete, když jediné klepnutí způsobí výbuch všech políček na desce; když vám dojdou tahy, prohráváte'
     ]
   },
   'color_match': {
@@ -33142,6 +36782,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα ταμπλό χρωμάτων 5×5',
       'Αν το κελί που πατάτε έχει γείτονα ίδιου χρώματος, ολόκληρη η συνδεδεμένη περιοχή του ίδιου χρώματος εξαφανίζεται μαζί',
       'Μετά την εξαφάνιση, τα υπόλοιπα πέφτουν, οι άδειες στήλες μετακινούνται αριστερά και νέα χρώματα πέφτουν από πάνω· φτάστε στον στόχο πόντων εντός του ορίου κινήσεων για να περάσετε'
+    ],
+    fi: [
+      '5×5-värilauta',
+      'Jos napautetulla ruudulla on samanvärinen vierusruutu, koko yhtenäinen samanvärinen alue poistuu',
+      'Poistamisen jälkeen palat romahtavat alas, tyhjät sarakkeet siirtyvät vasemmalle ja ylhäältä tulee uusia värejä; läpäiset, kun saavutat tavoitepisteet siirtojen sisällä'
+    ],
+    cs: [
+      'Barevná deska 5×5',
+      'Pokud má klepnuté políčko souseda stejné barvy, celá souvislá plocha této barvy zmizí',
+      'Po vymazání se zbytek sesune dolů, prázdné sloupce se posunou doleva a shora přibudou nové barvy; projdete, když v rámci počtu tahů dosáhnete cílového skóre'
     ]
   },
   'complex_folding_nets': {
@@ -33236,6 +36886,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια λωρίδα χαρτιού διπλώνεται κατά μήκος σημαδεμένων γραμμών η μία μετά την άλλη (η πτυχή μπορεί να είναι στη μέση ή στο ένα τέταρτο)',
       'Κάθε δίπλωμα διπλασιάζει τα στρώματα του χαρτιού',
       'Πείτε πόσα στρώματα βρίσκονται στο σημαδεμένο σημείο· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%)'
+    ],
+    fi: [
+      'Paperiliuska taitetaan merkkien kohdalta peräkkäin (taite voi olla keskellä tai neljänneksen kohdalla)',
+      'Jokainen taite kaksinkertaistaa paperikerrosten määrän',
+      'Kerro, kuinka monta kerrosta on merkityssä kohdassa; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan (noin 70 %)'
+    ],
+    cs: [
+      'Proužek papíru se postupně překládá podle vyznačených čar (přeložení může být uprostřed nebo ve čtvrtině)',
+      'Každé přeložení zdvojnásobí počet vrstev papíru',
+      'Určete, kolik vrstev je v označeném místě; počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
     ]
   },
   'counting_sheep': {
@@ -33329,6 +36989,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Λύκοι κρύβονται ανάμεσα στα πρόβατα: κάθε πρόβατο 🐑 πιάνει ένα κελί, κάθε λύκος 🐺 πιάνει δύο',
       'Ο ένας τύπος ερώτησης ρωτά πόσα κελιά καταλαμβάνονται· ο άλλος ρωτά πόσα είναι τα πραγματικά πρόβατα',
       'Κανονικό: απαντήστε σωστά τουλάχιστον 7 από τα 10 για να περάσετε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
+    ],
+    fi: [
+      'Susien lampaannahoissa on hiipinyt lampaiden joukkoon: yksi lammas 🐑 vie 1 ruudun, yksi susi 🐺 vie 2 ruutua',
+      'Kysymystyyppi 1 ruutujen mukaan: kuinka monta ruutua on yhteensä käytössä; kysymystyyppi 2 yksilöiden mukaan: kuinka monta aitoa lammasta on',
+      'Normaali: vastaa vähintään 7/10 oikein ja läpäiset; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan'
+    ],
+    cs: [
+      'Vlci v ovčí kůži se vetřeli mezi ovce: jedna ovce 🐑 zabírá 1 políčko, jeden vlk 🐺 zabírá 2 políčka',
+      'Typ otázky 1 podle políček: kolik políček je celkem obsazeno; typ otázky 2 podle jedinců: kolik je skutečných ovcí',
+      'Střední: zodpovězte správně alespoň 7 z 10 a projdete; počet otázek a hranice pro úspěch závisí na obtížnosti'
     ]
   },
   'cross_section_slice': {
@@ -33423,6 +37093,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια στοίβα κύβων 5×5×5, όπου σχεδιάζεται μόνο η κάτοψη του επιπέδου h (τα μαύρα κελιά έχουν κύβους, τα γκρι είναι άδεια)',
       'Συμπεράνετε από αυτή την κάτοψη πόσοι κύβοι βρίσκονται σε αυτό το επίπεδο',
       'Κανονικό: απαντήστε σωστά τουλάχιστον 6 από τα 8 για να περάσετε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
+    ],
+    fi: [
+      '5×5×5-kuutiopino, josta piirretään vain kerroksen h tasokuva (mustat ruudut sisältävät kuutioita, harmaat ovat tyhjiä)',
+      'Päättele tästä tasokuvasta, kuinka monta kuutiota tässä kerroksessa on yhteensä',
+      'Normaali: vastaa vähintään 6/8 oikein ja läpäiset; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan'
+    ],
+    cs: [
+      'Hromada kostek 5×5×5, z níž je nakreslen jen půdorys vrstvy h (černá políčka obsahují kostky, šedá jsou prázdná)',
+      'Z tohoto půdorysu odvoďte, kolik kostek je v této vrstvě celkem',
+      'Střední: zodpovězte správně alespoň 6 z 8 a projdete; počet otázek a hranice pro úspěch závisí na obtížnosti'
     ]
   },
   'cryptogram_all': {
@@ -33517,6 +37197,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα κρυπτογράφημα με μετατόπιση Καίσαρα - κάθε γράμμα έχει μετατοπιστεί κατά k θέσεις',
       'Μόνο λίγα γράμματα του κλειδιού αποκαλύπτονται - βρείτε τα υπόλοιπα συμπεραίνοντας από τέσσερις υποψήφιες λέξεις',
       'Βρείτε την αρχική λέξη· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%)'
+    ],
+    fi: [
+      'Caesar-siirretty salakirjoitusteksti – jokaista kirjainta on siirretty k paikkaa',
+      'Avaimesta näkyy vain muutama kirjain, loput on pääteltävä neljän ehdokassanan avulla',
+      'Päättele alkuperäinen sana; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan (noin 70 %)'
+    ],
+    cs: [
+      'Text zašifrovaný Caesarovou šifrou – každé písmeno je posunuto o k míst',
+      'Z klíče je odhaleno jen několik písmen, zbytek musíte odvodit ze čtyř kandidátních slov',
+      'Odvoďte původní slovo; počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
     ]
   },
   'directions_recall': {
@@ -33611,6 +37301,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια σειρά από βέλη αναβοσβήνει διαδοχικά',
       'Πατήστε τα ξανά με την αρχική σειρά από μνήμης',
       'Πέντε γύροι, με μήκος που αυξάνεται από 3 σε 7 βέλη· ένα λάθος πάτημα αποτυγχάνει τον γύρο και προχωράτε στον επόμενο (η επανάληψη δεν κοστίζει)'
+    ],
+    fi: [
+      'Nuolten sarja välähtää näytölle yksi kerrallaan',
+      'Napauta ne takaisin alkuperäisessä järjestyksessä muistin varassa',
+      'Yhteensä 5 kierrosta, pituus kasvaa 3:sta 7:ään; väärä napautus epäonnistuttaa kyseisen kierroksen ja siirryt automaattisesti seuraavaan (toistaminen ei vähennä pisteitä)'
+    ],
+    cs: [
+      'Řada šipek se postupně objeví na obrazovce',
+      'Klepejte je zpět v původním pořadí podle paměti',
+      'Celkem 5 kol, délka roste ze 3 na 7; chybné klepnutí zkazí dané kolo a automaticky postoupíte dál (přehrání nic nestojí)'
     ]
   },
   'distractor_matrix': {
@@ -33705,6 +37405,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δύο είδη συμβόλων είναι ανακατεμένα σε έναν πίνακα 4×4',
       'Μετρήστε πόσα υπάρχουν από το είδος-στόχο κόντρα στον χρόνο',
       'Οι περισπασμοί αυξάνονται όσο προχωράτε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%)'
+    ],
+    fi: [
+      '4×4-symbolimatriisissa on sekaisin kahta eri symbolia',
+      'Laske ajan kanssa, kuinka monta kohdesymbolia on',
+      'Häiriöitä tulee koko ajan lisää; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan (noin 70 %)'
+    ],
+    cs: [
+      'V matici symbolů 4×4 jsou promíchány dva druhy symbolů',
+      'V časovém limitu spočítejte, kolik je symbolů cílového druhu',
+      'Rušivých prvků postupně přibývá; počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
     ]
   },
   'einstein_riddle': {
@@ -33799,6 +37509,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τρία σπίτια στη σειρά και τρία κατοικίδια, με μερικές ενδείξεις',
       'Όλες οι ενδείξεις μαζί οδηγούν σε μία μόνο διάταξη',
       'Πατήστε ένα κελί για να αλλάζετε κυκλικά το κατοικίδιο (🐱🐟🐦, χωρίς επαναλήψεις)· συμπληρώστε και τα τρία σωστά για να περάσετε'
+    ],
+    fi: [
+      'Kolme rivitaloa ja kolme lemmikkiä, arvoituksessa annetaan joitakin vihjeitä',
+      'Kaikki vihjeet yhdessä johtavat vain yhteen mahdolliseen ratkaisuun',
+      'Napauta ruutua vaihtaaksesi lemmikkiä syklisesti (🐱🐟🐦, ei toistoja); läpäiset, kun kaikki kolme on täytetty oikein'
+    ],
+    cs: [
+      'Tři domy v řadě a tři mazlíčci, hádanka dává několik vodítek',
+      'Všechna vodítka dohromady vedou k jedinému možnému řešení',
+      'Klepnutím na políčko přepínáte mazlíčka cyklicky (🐱🐟🐦, bez opakování); projdete, když všechna tři vyplníte správně'
     ]
   },
   'fact_binder': {
@@ -33893,6 +37613,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πέντε γεγονότα στα αριστερά και πέντε απαντήσεις (ανακατεμένες) στα δεξιά',
       'Πατήστε ένα από κάθε πλευρά για να τα δέσετε· το σωστό ζευγάρι γίνεται πράσινο',
       'Δέστε και τα 5 ζευγάρια για να περάσετε· 3 λάθη και αποτυγχάνετε'
+    ],
+    fi: [
+      'Vasemmassa sarakkeessa on 5 tosiasiaa, oikeassa 5 vastausta (sekoitettuna)',
+      'Napauta yhtä kummaltakin puolelta, niin pari muodostuu; oikea pari muuttuu vihreäksi',
+      'Läpäiset, kun kaikki 5 paria on yhdistetty; kolme virhettä ja häviät'
+    ],
+    cs: [
+      'V levém sloupci je 5 faktů, v pravém 5 odpovědí (promíchaných)',
+      'Klepněte na jedno z každé strany a vytvoříte dvojici; správná dvojice zezelená',
+      'Projdete, když spojíte všech 5 dvojic; tři chyby a prohráváte'
     ]
   },
   'gear_train_direction': {
@@ -33987,6 +37717,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια σειρά γραναζιών ενωμένων άκρη με άκρη',
       'Ελέγξτε αν κάθε σύνδεση είναι συμπλεκόμενη (αντίθετη φορά) ή με ιμάντα (ίδια φορά)',
       'Συλλογιστείτε βήμα-βήμα ως το τελευταίο γρανάζι· απαντήστε σε όλες τις ερωτήσεις του γύρου (8 στο Κανονικό) για να περάσετε, 3 λάθος απαντήσεις και αποτυγχάνετε'
+    ],
+    fi: [
+      'Sarja hammaspyöriä kytkettynä päästä päähän',
+      'Katso, onko kukin liitos suora hammaskosketus (vastakkainen suunta) vai hihna (sama suunta)',
+      'Päättele vaihe vaiheelta ketjun viimeisen hammaspyörän pyörimissuunta; läpäiset, kun saat kaikki tämän tason kysymykset oikein (Normaali: 8), ja häviät kolmesta väärästä vastauksesta'
+    ],
+    cs: [
+      'Řada ozubených kol spojených za sebou',
+      'U každého spojení zkontrolujte, zda jde o přímý záběr (opačný směr) nebo řemen (stejný směr)',
+      'Postupně po řetězu odvoďte směr otáčení posledního kola; projdete, když zvládnete všechny otázky této úrovně (Střední: 8), a prohráváte po třech chybných odpovědích'
     ]
   },
   'geometric_vision': {
@@ -34081,6 +37821,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δύο σχήματα A και B, το καθένα φτιαγμένο από μερικά κελιά ενός πλέγματος 12 κελιών',
       'Αποφασίστε ποιο καλύπτει περισσότερα κελιά',
       'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (10 στο Κανονικό)· απαντήστε σε όλες για να κερδίσετε, 3 λάθος απαντήσεις και αποτυγχάνετε'
+    ],
+    fi: [
+      'Kaksi kuviota A ja B, kumpikin koottu 12 ruudun ruudukon joistakin ruuduista',
+      'Vertaa, kumpi peittää enemmän ruutuja',
+      'Kysymysten määrä vaihtelee vaikeustason mukaan (Normaali: 10); läpäiset, kun saat kaikki oikein, ja häviät kolmesta väärästä vastauksesta'
+    ],
+    cs: [
+      'Dva obrazce A a B, každý složený z některých políček mřížky z 12 políček',
+      'Porovnejte, který z nich zabírá více políček',
+      'Počet otázek závisí na obtížnosti (Střední: 10); projdete, když zvládnete všechny, a prohráváte po třech chybných odpovědích'
     ]
   },
   'graph_coordinate_plot': {
@@ -34175,6 +37925,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το πλέγμα είναι ένας καμβάς 5×5',
       'Πατήστε τα κελιά με τη σειρά των συντεταγμένων που δίνεται',
       'Φωτίστε και τα 8 σημεία με τη σειρά και σχηματίζεται ένας ρόμβος· σημειώστε τα όλα για να περάσετε, 3 λάθος πατήματα και αποτυγχάνετε'
+    ],
+    fi: [
+      'Ruudukko on 5×5-piirtoalusta',
+      'Napauta ruutuja annetussa koordinaattijärjestyksessä',
+      'Kun kaikki 8 pistettä syttyvät järjestyksessä, syntyy timantti; läpäiset, kun kaikki on napautettu, ja häviät kolmesta väärästä napautuksesta'
+    ],
+    cs: [
+      'Mřížka je plátno 5×5',
+      'Klepejte na políčka v zadaném pořadí souřadnic',
+      'Když všech 8 bodů postupně rozsvítíte, vznikne kosočtverec; projdete, když je všechny zakreslíte, a prohráváte po třech chybných klepnutích'
     ]
   },
   'gravity_sort': {
@@ -34269,6 +38029,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε μια στήλη και ολόκληρη η στήλη καταρρέει λόγω βαρύτητας',
       'Χρώματα που ενώνονται μαζί εξαφανίζονται',
       'Αδειάστε το ταμπλό μέσα σε 22 κινήσεις για να περάσετε'
+    ],
+    fi: [
+      'Napauta saraketta, niin koko sarake romahtaa painovoiman mukaisesti',
+      'Samanväriset palat, jotka osuvat yhteen, poistuvat',
+      'Läpäiset, kun tyhjennät laudan 22 siirron sisällä'
+    ],
+    cs: [
+      'Klepněte na sloupec a celý sloupec se působením gravitace sesune',
+      'Dlaždice stejné barvy, které se setkají, zmizí',
+      'Projdete, když vyčistíte desku do 22 tahů'
     ]
   },
   'logical_syllogisms': {
@@ -34363,6 +38133,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνονται δύο προκείμενες και ένα συμπέρασμα',
       'Αποφασίστε αν το επιχείρημα στέκει - προκύπτει πραγματικά το συμπέρασμα από τις προκείμενες;',
       'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (6 στο Κανονικό)· χρειάζεται περίπου 70% σωστές απαντήσεις για να περάσετε'
+    ],
+    fi: [
+      'Annetaan kaksi premissiä ja johtopäätös',
+      'Päättele, pitääkö päättely paikkansa – seuraako johtopäätös todella premisseistä',
+      'Kysymysten määrä vaihtelee vaikeustason mukaan (Normaali: 6); läpäiset, kun noin seitsemän kymmenestä vastauksesta on oikein'
+    ],
+    cs: [
+      'Jsou zadány dva předpoklady a závěr',
+      'Rozhodněte, zda úvaha obstojí – zda závěr skutečně vyplývá z předpokladů',
+      'Počet otázek závisí na obtížnosti (Střední: 6); projdete, když zhruba sedm z deseti odpovědí je správných'
     ]
   },
   'maze_nav_3d': {
@@ -34457,6 +38237,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένας τρισδιάστατος λαβύρινθος 5×5×3',
       'Χρησιμοποιήστε τα πλήκτρα κατεύθυνσης για κίνηση στο ίδιο επίπεδο και τα κουμπιά ↑↓ για να αλλάξετε όροφο',
       'Πηγαίνετε από την αφετηρία στον τερματισμό για να περάσετε· λιγότερες κινήσεις δίνουν περισσότερους πόντους'
+    ],
+    fi: [
+      '5×5×3-kolmiulotteinen sokkelo',
+      'Liiku vaakasuunnassa nuolinäppäimillä ja vaihda kerrosta ↑↓-painikkeilla',
+      'Läpäiset, kun pääset alusta maaliin; mitä vähemmän askelia, sitä korkeammat pisteet'
+    ],
+    cs: [
+      'Trojrozměrné bludiště 5×5×3',
+      'Pohybujte se ve vodorovné rovině šipkovými klávesami a přepínejte patra tlačítky ↑↓',
+      'Projdete, když dojdete ze startu do cíle; čím méně kroků, tím vyšší skóre'
     ]
   },
   'multi_track_counter': {
@@ -34551,6 +38341,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πράγματα αυξάνονται συνεχώς σε τρεις ξεχωριστές διαδρομές',
       'Δεν μπορείτε να τα μετρήσετε ένα-ένα - πρέπει να παρακολουθείτε και τις τρεις διαδρομές ταυτόχρονα με το μάτι και να πείτε το σύνολο',
       'Τρεις γύροι, με την ταχύτητα να αυξάνεται κατά 1 κάθε γύρο· περάστε με σφάλμα έως 2'
+    ],
+    fi: [
+      'Kolmea eri rataa pitkin asioita kasvaa koko ajan',
+      'Et voi laskea niitä yksi kerrallaan – seuraa kaikkia kolmea silmämääräisesti ja ilmoita kokonaismäärä',
+      '3 kierrosta, joka kierroksella nopeus +1; läpäiset, kun virhe on enintään 2'
+    ],
+    cs: [
+      'Po třech oddělených drahách neustále přibývají věci',
+      'Nemůžete je počítat po jednom – sledujte všechny tři najednou a nahlaste celkový počet',
+      '3 kola, v každém kole rychlost +1; projdete, když je chyba nejvýše 2'
     ]
   },
   'odd_rotation': {
@@ -34645,6 +38445,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα πλέγμα είναι γεμάτο με όμοια σχήματα',
       'Ακριβώς ένα από αυτά είναι περιστραμμένο 90°, ενώ τα υπόλοιπα βρίσκονται στην ίδια γωνία',
       'Κανονικό: πατήστε το περιστραμμένο· απαντήστε σωστά τουλάχιστον 8 από τα 10 για να περάσετε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
+    ],
+    fi: [
+      'Ruudukko on täynnä samanlaisia kuvioita',
+      'Vain yksi niistä on käännetty 90°, loput ovat samassa kulmassa',
+      'Normaali: napauta käännetty kuvio; vastaa vähintään 8/10 oikein ja läpäiset; kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan'
+    ],
+    cs: [
+      'Mřížka je vyplněna stejnými obrazci',
+      'Právě jeden z nich je otočen o 90°, ostatní zůstávají ve stejném úhlu',
+      'Střední: klepněte na otočený obrazec; zodpovězte správně alespoň 8 z 10 a projdete; počet otázek a hranice pro úspěch závisí na obtížnosti'
     ]
   },
   'path_recall': {
@@ -34739,6 +38549,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κελιά φωτίζονται το ένα μετά το άλλο, σχηματίζοντας μια διαδρομή',
       'Στη συνέχεια, πατήστε ξανά αυτή τη διαδρομή με την ίδια σειρά',
       'Περάστε 6 γύρους (η διαδρομή μεγαλώνει από 3 κελιά σε 8) για να κερδίσετε· ένα λάθος κελί και αποτυγχάνετε'
+    ],
+    fi: [
+      'Ruudut syttyvät peräkkäin muodostaen polun',
+      'Kun olet katsonut, napauta sama polku samassa järjestyksessä',
+      'Läpäiset, kun suoritat 6 kierrosta putkeen (polku kasvaa 3 ruudusta 8:aan); yksi väärä ruutu ja häviät'
+    ],
+    cs: [
+      'Políčka se postupně rozsvěcují a tvoří cestu',
+      'Poté, co se podíváte, klepejte tuto cestu zpět ve stejném pořadí',
+      'Projdete, když zvládnete 6 kol v řadě (cesta roste ze 3 políček na 8); jedno chybné políčko a prohráváte'
     ]
   },
   'perspective_shift_view': {
@@ -34833,6 +38653,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνεται μια κάτοψη από πάνω και μια κατεύθυνση θέασης',
       'Επιλέξτε τη διάταξη που θα βλέπατε κοιτάζοντας από εκείνη την πλευρά',
       'Ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%) για να περάσετε'
+    ],
+    fi: [
+      'Annetaan ylhäältä näkyvä kuva ja katselusuunta',
+      'Valitse järjestely, jonka näkisit katsottuna siltä puolelta',
+      'Kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan (noin 70 %)'
+    ],
+    cs: [
+      'Je zadán pohled shora a směr pozorování',
+      'Vyberte uspořádání, které byste viděli při pohledu z této strany',
+      'Počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
     ]
   },
   'room_inspector': {
@@ -34927,6 +38757,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δύο δωμάτια εμφανίζονται, ένα πάνω και ένα κάτω',
       'Το κάτω δωμάτιο έχει 3 αντικείμενα τοποθετημένα διαφορετικά',
       'Εντοπίστε και τα 3 για να περάσετε· 3 λάθος πατήματα ή υπέρβαση του χρονικού ορίου (που εξαρτάται από τη δυσκολία) και αποτυγχάνετε'
+    ],
+    fi: [
+      'Näytöllä on kaksi huonetta, yksi ylhäällä ja yksi alhaalla',
+      'Alemassa huoneessa on 3 esinettä eri tavalla kuin ylemmässä',
+      'Läpäiset, kun osoitat kaikki 3; kolme väärää napautusta tai aikarajan ylitys (raja vaihtelee vaikeustason mukaan) merkitsee häviötä'
+    ],
+    cs: [
+      'Na obrazovce jsou dva pokoje, jeden nahoře a jeden dole',
+      'Spodní pokoj má 3 předměty uspořádané jinak než horní',
+      'Projdete, když najdete všechny 3; tři chybná klepnutí nebo překročení časového limitu (který závisí na obtížnosti) znamená prohru'
     ]
   },
   'rotating_maze': {
@@ -35021,6 +38861,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένας λαβύρινθος 7×7 - αλλά κάθε 2 βήματα ολόκληρος ο λαβύρινθος περιστρέφεται 90° δεξιόστροφα',
       'Έτσι, η διαδρομή που μόλις απομνημονεύσατε γυρίζει μακριά κάτω από τα πόδια σας',
       'Φτάστε στην έξοδο 🏁 για να περάσετε· αν εξαντληθούν τα βήματα, αποτυγχάνετε'
+    ],
+    fi: [
+      '7×7-sokkelo, mutta aina 2 askeleen välein koko sokkelo kääntyy 90° myötäpäivään',
+      'Siksi juuri mieleen painamasi reitti kääntyy pois jalkojesi alta',
+      'Saavuta uloskäynti 🏁 ja läpäiset; kun askeleet loppuvat, häviät'
+    ],
+    cs: [
+      'Bludiště 7×7 – ale každé 2 kroky se celé bludiště otočí o 90° po směru hodinových ručiček',
+      'Cesta, kterou jste si právě zapamatovali, se vám tedy pod nohama otočí jinam',
+      'Dojděte k východu 🏁 a projdete; když vám dojdou kroky, prohráváte'
     ]
   },
   'silhouette_match_ortho': {
@@ -35115,6 +38965,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τρία επίπεδα κύβων 3×3 είναι στοιβαγμένα',
       'Ποια σκιά προκύπτει κοιτάζοντας κάθετα από πάνω (ορθή προβολή); Ένα κελί μετράει αν οποιοδήποτε επίπεδο έχει κύβο εκεί',
       'Ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%) για να περάσετε'
+    ],
+    fi: [
+      'Kolme 3×3-ruudukkokerrosta on pinottu päällekkäin',
+      'Minkä siluetin saat katsottaessa suoraan ylhäältä (ortogonaaliprojektio)? Ruutu lasketaan mukaan, jos siinä on palikka yhdessäkin kerroksessa',
+      'Kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan (noin 70 %)'
+    ],
+    cs: [
+      'Tři vrstvy 3×3 políček jsou naskládány na sebe',
+      'Jakou siluetu dostanete při pohledu přímo shora (ortogonální průmět)? Políčko se počítá, pokud v něm v některé vrstvě je kostka',
+      'Počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
     ]
   },
   'simon_command': {
@@ -35209,6 +39069,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Οδηγίες εμφανίζονται διαδοχικά στην οθόνη',
       'Να υπακούτε μόνο σε όσες ξεκινούν με «Ο Σάιμον λέει»· αν η φράση λείπει, πρέπει να πατήσετε «Μην κάνετε τίποτα ✋»',
       'Κάθε ερώτηση έχει όριο 2.2 δευτερολέπτου· ο αριθμός επιτυχιών που απαιτείται εξαρτάται από τη δυσκολία (περίπου 70%), 3 λάθη και αποτυγχάνετε'
+    ],
+    fi: [
+      'Näytöllä annetaan käskyjä peräkkäin',
+      'Noudata vain niitä, jotka alkavat sanoilla Simon sanoo; jos tätä lausetta ei ole, sinun on napautettava painiketta En tee mitään ✋',
+      'Jokainen tehtävä on rajattu 2,2 sekuntiin; läpäisyyn vaadittava oikeiden määrä vaihtelee vaikeustason mukaan (noin 70 %), ja kolme virhettä merkitsee häviötä'
+    ],
+    cs: [
+      'Na obrazovce se postupně objevují pokyny',
+      'Poslechněte jen ty, které začínají slovy Simon říká; pokud tato věta chybí, musíte klepnout na Nedělám nic ✋',
+      'Každá úloha má limit 2,2 sekundy; počet potřebný k úspěchu závisí na obtížnosti (zhruba 70 %) a tři chyby znamenají prohru'
     ]
   },
   'simon_sequence': {
@@ -35303,6 +39173,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Έξι αριθμημένα κελιά φωτίζονται διαδοχικά',
       'Πατήστε τα ξανά με τη σειρά που φωτίστηκαν',
       'Κάθε γύρος προσθέτει ένα ακόμη βήμα· φτάστε σε μήκος 8 για να περάσετε· ένα λάθος πάτημα και αποτυγχάνετε'
+    ],
+    fi: [
+      '6 numeroruutua syttyvät järjestyksessä',
+      'Napauta ne takaisin siinä järjestyksessä, jossa ne syttyivät',
+      'Jokainen kierros pidentää sarjaa yhdellä askeleella; läpäiset, kun pituus yltää 8:aan, ja häviät yhdestä väärästä napautuksesta'
+    ],
+    cs: [
+      'Šest očíslovaných políček se postupně rozsvítí',
+      'Klepejte je zpět v pořadí, v jakém se rozsvítila',
+      'Každé kolo prodlouží sekvenci o jeden krok; projdete, když délka dosáhne 8, a prohráváte po jediném chybném klepnutí'
     ]
   },
   'source_monitoring': {
@@ -35397,6 +39277,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Απομνημονεύστε ποιος είπε καθένα από τα 5 μηνύματα (σε 8 δευτερόλεπτα)',
       'Έπειτα εμφανίζεται κάθε μήνυμα και σας ζητείται ποιος το είπε',
       'Ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%) για να περάσετε'
+    ],
+    fi: [
+      'Muista ensin, kuka sanoi kunkin 5 viestistä (aikaa 8 sekuntia)',
+      'Sen jälkeen viestit näytetään yksi kerrallaan ja kysytään, kuka tämän sanoi',
+      'Kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan (noin 70 %)'
+    ],
+    cs: [
+      'Nejprve si zapamatujte, kdo řekl kterou z 5 zpráv (limit 8 sekund)',
+      'Poté se zprávy zobrazují jednu po druhé a ptá se, kdo ji řekl',
+      'Počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
     ]
   },
   'sternberg_task': {
@@ -35491,6 +39381,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Απομνημονεύστε ένα σύνολο από τέσσερα φρούτα',
       'Έπειτα εμφανίζεται ένα φρούτο-δείκτης - αποφασίστε αν ήταν στο σύνολο που απομνημονεύσατε',
       'Κανονικό: απαντήστε σωστά τουλάχιστον 7 από τα 10 για να περάσετε (πιο γρήγορα δίνει περισσότερους πόντους)· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
+    ],
+    fi: [
+      'Muista ensin joukko, jossa on 4 hedelmää',
+      'Sen jälkeen näytetään koehedelmä, ja päättele, kuuluiko se muistamaasi joukkoon',
+      'Normaali: vastaa oikein vähintään 7/10 (nopeampi vastaus antaa enemmän pisteitä); kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan'
+    ],
+    cs: [
+      'Nejprve si zapamatujte sadu 4 ovoce',
+      'Poté se objeví zkušební ovoce – rozhodněte, zda bylo v sadě, kterou jste si zapamatovali',
+      'Střední: zodpovězte správně alespoň 7 z 10 (rychlejší odpověď dává vyšší skóre); počet otázek a hranice pro úspěch závisí na obtížnosti'
     ]
   },
   'symmetry_span': {
@@ -35585,6 +39485,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα μοτίβο συμμετρικό ως προς αριστερά-δεξιά',
       'Απομνημονεύστε τα τέσσερα φωτισμένα κελιά και μετά επαναφέρετέ τα από μνήμης',
       'Επαναφέρετε σωστά τουλάχιστον 4 από τα 6 για να περάσετε'
+    ],
+    fi: [
+      'Vasen-oikea-symmetrinen kuvio',
+      'Muista ensin 4 syttyvää ruutua ja palauta ne sitten muistin varassa',
+      'Läpäiset, kun palautat oikein vähintään 4/6 tehtävää'
+    ],
+    cs: [
+      'Vzor souměrný zleva doprava',
+      'Nejprve si zapamatujte 4 rozsvícená políčka a poté je podle paměti obnovte',
+      'Projdete, když správně obnovíte alespoň 4 z 6'
     ]
   },
   'temporal_order': {
@@ -35679,6 +39589,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τέσσερα γεγονότα εμφανίζονται ανακατεμένα',
       'Πατήστε τα με τη σειρά που συνέβησαν',
       'Ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%) για να περάσετε'
+    ],
+    fi: [
+      '4 tapahtumaa näytetään sekaisessa järjestyksessä',
+      'Napauta ne siinä järjestyksessä, jossa ne tapahtuivat',
+      'Kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan (noin 70 %)'
+    ],
+    cs: [
+      '4 události se zobrazí v nesprávném pořadí',
+      'Klepejte na ně v pořadí, v jakém se staly',
+      'Počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
     ]
   },
   'temporal_order_judgment': {
@@ -35773,6 +39693,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ένα σχήμα φωτίζεται αριστερά και ένα άλλο δεξιά, το ένα μετά το άλλο',
       'Αποφασίστε ποιο εμφανίστηκε πρώτο',
       'Κανονικό: απαντήστε σωστά τουλάχιστον 7 από τα 10 για να περάσετε (πιο γρήγορα δίνει περισσότερους πόντους)· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
+    ],
+    fi: [
+      'Vasemmalle ja oikealle syttyvät kuviot yksi kerrallaan, peräkkäin',
+      'Päättele, kumpi ilmestyi ensin',
+      'Normaali: vastaa oikein vähintään 7/10 (nopeampi vastaus antaa enemmän pisteitä); kysymysten määrä ja läpäisyraja vaihtelevat vaikeustason mukaan'
+    ],
+    cs: [
+      'Vlevo a vpravo se postupně rozsvítí vždy jeden obrazec',
+      'Určete, který se objevil dřív',
+      'Střední: zodpovězte správně alespoň 7 z 10 (rychlejší odpověď dává vyšší skóre); počet otázek a hranice pro úspěch závisí na obtížnosti'
     ]
   },
   'triple_sequence': {
@@ -35867,6 +39797,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τρεις σειρές φώτων επαναλαμβάνονται η καθεμία με τον δικό της σταθερό ρυθμό (περίοδοι 2, 3 ή 4)',
       'Πρέπει να μαντέψετε ταυτόχρονα την επόμενη θέση και στις τρεις σειρές',
       'Μαντέψτε σωστά τουλάχιστον 11 από τα 15 σε 5 ρυθμούς για να περάσετε'
+    ],
+    fi: [
+      'Kolme valopisteriviä toistaa kukin omaa kiinteää rytmiään (jaksot 2 / 3 / 4)',
+      'Sinun on arvattava kerralla kaikkien kolmen rivin seuraavan tahdin sijainti',
+      'Viidestä tahdista vähintään 11 oikein ja läpäiset'
+    ],
+    cs: [
+      'Tři řady světelných bodů se každá opakují ve vlastním pevném rytmu (perioda 2 / 3 / 4)',
+      'Najednou musíte uhodnout polohu dalšího taktu ve všech třech řadách',
+      'Z 5 taktů uhádněte alespoň 11 správně a projdete'
     ]
   },
   'triplets_logic': {
@@ -35961,6 +39901,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνονται τρεις δηλώσεις για το ποιος είναι ψηλότερος από ποιον',
       'Επιλέξτε τη μοναδική σειρά από τον ψηλότερο στον κοντύτερο που ταιριάζει σε όλες',
       'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (6 στο Κανονικό)· χρειάζεται περίπου 70% σωστές απαντήσεις για να περάσετε'
+    ],
+    fi: [
+      'Tehtävässä annetaan kolme väitettä siitä, kuka on ketä pidempi',
+      'Valitse näistä kolmesta ainoa järkevä järjestys pisimmästä lyhimpään',
+      'Kysymysten määrä vaihtelee vaikeustason mukaan (Normaali: 6); läpäiset, kun noin seitsemän kymmenestä vastauksesta on oikein'
+    ],
+    cs: [
+      'Úloha uvádí tři tvrzení o tom, kdo je vyšší než kdo',
+      'Z těchto tří vyberte jediné smysluplné pořadí od nejvyššího po nejnižší',
+      'Počet otázek závisí na obtížnosti (Střední: 6); projdete, když zhruba sedm z deseti odpovědí je správných'
     ]
   },
   'visual_search_all': {
@@ -36055,6 +40005,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια οθόνη γεμάτη παρόμοια φρούτα κρύβει αρκετά 🍎',
       'Πατήστε καθένα από αυτά· ένα λάθος πάτημα κοστίζει 2 δευτερόλεπτα',
       'Ο αριθμός των γύρων εξαρτάται από τη δυσκολία (3 στο Κανονικό)· κάθε γύρος έχει περισσότερους στόχους και το χρονόμετρο επαναφέρεται· βρείτε τους όλους για να περάσετε, αλλά αν λήξει ο χρόνος οπουδήποτε, αποτυγχάνετε'
+    ],
+    fi: [
+      'Koko näytön täyttävien samanlaisten hedelmien joukkoon on piilotettu useita 🍎',
+      'Napauta jokainen 🍎 pois; väärä napautus vähentää 2 sekuntia',
+      'Kierrosten määrä vaihtelee vaikeustason mukaan (Normaali: 3 kierrosta); jokaisella kierroksella kohteita on enemmän ja aika nollautuu; läpäiset, kun löydät kaikki, mutta jos aika loppuu missä tahansa vaiheessa, häviät'
+    ],
+    cs: [
+      'Mezi podobnými plody, které zaplňují celou obrazovku, je ukryto několik 🍎',
+      'Klepněte na každé 🍎 a odstraňte ho; chybné klepnutí ubere 2 sekundy',
+      'Počet kol závisí na obtížnosti (Střední: 3 kola); v každém kole je více cílů a čas se resetuje; projdete, když najdete všechny, ale pokud čas vyprší v kterékoli fázi, prohráváte'
     ]
   },
   'visual_statistical_learning': {
@@ -36149,6 +40109,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια σειρά σχημάτων εμφανίζεται αστραπιαία ένα-ένα',
       'Τρία από αυτά εμφανίζονται πάντα μαζί στη σειρά',
       'Έπειτα επιλέξτε αυτή την τριάδα από τέσσερις επιλογές· απαντήστε σωστά σε τουλάχιστον 2 από 3 γύρους για να περάσετε'
+    ],
+    fi: [
+      'Sarja kuvioita välähtää yksi kerrallaan',
+      'Eräät kolme niistä esiintyvät aina peräkkäin yhdessä',
+      'Valitse katsottuasi kyseinen kolmikko neljästä vaihtoehdosta; läpäiset, kun saat vähintään 2/3 kierrosta oikein'
+    ],
+    cs: [
+      'Řada obrazců se objevuje jeden po druhém',
+      'Určité tři z nich se vždy objevují společně za sebou',
+      'Po zhlédnutí vyberte tuto trojici ze čtyř možností; projdete, když správně určíte alespoň 2 ze 3 kol'
     ]
   },
   'wireframe_3d_rotation': {
@@ -36243,6 +40213,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Δίνεται ένα στερεό σχήμα φτιαγμένο από τέσσερις κύβους',
       'Μόνο ένα από τέσσερα σχέδια σημείων είναι η ορθή προβολή του ύστερα από περιστροφή',
       'Απαντήστε σωστά τουλάχιστον 3 από τα 4 για να περάσετε'
+    ],
+    fi: [
+      'Tehtävässä on neljästä kuutiosta koottu kolmiulotteinen muoto',
+      'Neljästä pistekuviosta vain yksi on sen ortogonaalinen projektio, kun sitä on käännetty toiseen suuntaan',
+      'Vastaa vähintään 3/4 oikein ja läpäiset'
+    ],
+    cs: [
+      'V úloze je prostorový útvar složený ze 4 kostek',
+      'Ze čtyř tečkovaných vzorů je pouze jeden jeho ortogonálním průmětem po otočení jiným směrem',
+      'Zodpovězte správně alespoň 3 ze 4 a projdete'
     ]
   },
   'checkers': {
@@ -36354,6 +40334,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πηδήξτε πάνω από ένα πιόνι του αντιπάλου στο κενό τετράγωνο πίσω του για να το φάτε· συνεχίστε να πηδάτε όσο μπορείτε',
       'Αν υπάρχει διαθέσιμη σύλληψη, πρέπει να τη κάνετε· φτάστε στην τελευταία γραμμή για να γίνετε βασιλιάς, και ο βασιλιάς μπορεί να κινηθεί προς τα πίσω',
       'Κερδίζετε όταν ο αντίπαλος δεν έχει πιόνια ή δεν έχει νόμιμη κίνηση'
+    ],
+    fi: [
+      'Napauta omaa nappulaasi ja sitten korostettua ruutua – liikut yhden askeleen vinottain',
+      'Hyppää vastustajan nappulan yli sen taakse tyhjään ruutuun ja syö se; jos voit jatkaa hyppimistä, jatka',
+      'Jos syöminen on mahdollista, se on pakko tehdä; vastustajan takariville päässyt nappula korottuu kuninkaaksi, joka voi liikkua myös taaksepäin',
+      'Voitat, kun vastustajalla ei ole nappuloita tai sillä ei ole laillista siirtoa'
+    ],
+    cs: [
+      'Klepněte na svou figurku a poté na zvýrazněné políčko – pohybujete se o jeden krok diagonálně',
+      'Přeskočte soupeřovu figurku na prázdné políčko za ní a zajměte ji; pokud můžete skákat dál, pokračujte',
+      'Když je k dispozici braní, musíte ho provést; figurka, která dojde na poslední řadu soupeře, se stane králem a může se pohybovat i vzad',
+      'Vyhrajete, když soupeř nemá žádné figurky nebo žádný povolený tah'
     ]
   },
 
@@ -36411,6 +40403,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '24 σημεία, 15 πιόνια ο καθένας· τα λευκά κινούνται προς το σημείο 0, τα μαύρα προς το 23',
       'Σε κάθε σειρά ρίχνετε δύο ζάρια και κινείστε ένα βήμα για κάθε ζάρι· τα διπλά δίνουν τέσσερις κινήσεις· αν υπάρχει 1 πιόνι του αντιπάλου στο σημείο άφιξης, στέλνεται στη μέση (bar)',
       'Και τα 15 πιόνια πρέπει να βρίσκονται στο σπίτι σας πριν αρχίσετε να τα βγάζετε· όποιος βγάλει πρώτος και τα 15 κερδίζει'
+    ],
+    fi: [
+      '24 pistettä, kummallakin 15 nappulaa; valkoinen etenee kohti pistettä 0, musta kohti pistettä 23',
+      'Jokaisella vuorolla heitetään kahta noppaa ja liikutaan kummankin silmäluvun mukaan yksi askel; tuplat antavat neljä siirtoa; jos kohteessa on yksi vastustajan nappula, se lähetetään keskelle (bar)',
+      'Kaikkien 15 nappulan on oltava omassa kotialueessaan ennen kuin ne voi poistaa pelistä; se, joka saa kaikki 15 nappulaa pois ensin, voittaa'
+    ],
+    cs: [
+      '24 bodů, každý hráč má 15 kamenů; bílý postupuje směrem k bodu 0, černý k bodu 23',
+      'V každém tahu se hází dvěma kostkami a podle každé hodnoty se udělá jeden krok; dublety dávají čtyři tahy; pokud je v cíli jediný soupeřův kámen, pošle se do středu (bar)',
+      'Všech 15 kamenů musí být nejprve ve vaší domácí části, teprve potom je lze sundat z desky; kdo první sundá všech 15 kamenů, vyhrává'
     ]
   },
 
@@ -36504,6 +40506,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ταμπλό 10×10, κάθε πλευρά έχει δύο «Αμαζόνες»· κινούνται όπως η βασίλισσα στο σκάκι, οριζόντια, κάθετα ή διαγώνια σε οποιαδήποτε απόσταση, χωρίς να περνούν μέσα από πιόνια ή βέλη',
       'Κάθε σειρά έχει δύο βήματα: πρώτα μετακινήστε μια Αμαζόνα σε άδειο τετράγωνο και μετά ρίξτε ένα βέλος από το τετράγωνο άφιξης σε άδειο τετράγωνο· το τετράγωνο όπου προσγειώνεται το βέλος μπλοκάρεται μόνιμα',
       'Ο παίκτης που δεν έχει νόμιμη κίνηση χάνει (δεν υπάρχουν ισοπαλίες)· πρώτος παίζει ο Λευκός'
+    ],
+    fi: [
+      '10×10-pelilauta, kummallakin kaksi amazonia; liikkuminen kuten shakissa kuningatar, vaaka-, pysty- tai vinottain minkä tahansa etäisyyden, nappuloiden tai nuolten läpi ei voi mennä',
+      'Jokaisessa vuorossa on kaksi vaihetta: ensin siirrä yksi amazon tyhjään ruutuun, sitten ammu nuoli siitä ruudusta tyhjään ruutuun; nuolen osumaruudusta tulee pysyvästi estetty',
+      'Pelaaja, jolla ei ole laillista siirtoa, häviää (tasapeliä ei ole); valkoinen aloittaa'
+    ],
+    cs: [
+      'Deska 10×10, každá strana má dvě amazonky; pohybují se jako šachová dáma, vodorovně, svisle nebo šikmo na libovolnou vzdálenost, nesmí projít přes kameny ani šípy',
+      'Každý tah má dva kroky: nejprve přesuňte jednu amazonku na prázdné políčko, poté z tohoto políčka vystřelte šíp na prázdné políčko; políčko, kam šíp dopadne, je trvale zablokované',
+      'Hráč, který nemá žádný povolený tah, prohrává (remízy neexistují); první hraje bílý'
     ]
   },
   'breakthrough': {
@@ -36596,6 +40608,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ταμπλό 8×8, κάθε πλευρά έχει 16 πιόνια που γεμίζουν τις δύο δικές της γραμμές· τα λευκά κάτω, τα μαύρα πάνω',
       'Μια κίνηση είναι ένα βήμα ευθεία μπροστά ή ένα βήμα στο πλάι (μόνο σε άδειο τετράγωνο)· αν υπάρχει πιόνι του αντιπάλου διαγώνια μπροστά, μπορεί να συλληφθεί',
       'Οποιοδήποτε πιόνι φτάσει στην τελευταία γραμμή του αντιπάλου κερδίζει αμέσως· αν φάτε όλα τα πιόνια του αντιπάλου κερδίζετε επίσης (δεν υπάρχουν ισοπαλίες)'
+    ],
+    fi: [
+      '8×8-pelilauta, kummallakin 16 nappulaa täyttämässä omat kaksi riviään; valkoinen alhaalla, musta ylhäällä',
+      'Askeleen voi mennä suoraan eteenpäin tai sivulle (vain tyhjään ruutuun); jos vinottain edessä on vastustajan nappula, sen voi syödä',
+      'Heti kun mikä tahansa nappula pääsee vastustajan takariville, voitat; myös kaikkien vastustajan nappuloiden syöminen voittaa (tasapeliä ei ole)'
+    ],
+    cs: [
+      'Deska 8×8, každá strana má 16 kamenů vyplňujících její dvě řady; bílý dole, černý nahoře',
+      'Krok lze udělat přímo vpřed nebo stranou (jen na prázdné políčko); pokud je šikmo vpředu soupeřův kámen, lze ho zajmout',
+      'Jakmile jakýkoli kámen dosáhne poslední řady soupeře, okamžitě vyhráváte; vyhráváte i když zajmete všechny soupeřovy kameny (remízy neexistují)'
     ]
   },
   'konane': {
@@ -36688,6 +40710,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ταμπλό 8×8 γεμάτο με ασπρόμαυρα πιόνια εναλλάξ (32 μαύρα + 32 λευκά), πρώτα τα μαύρα· τα μαύρα αφαιρούν πρώτα ένα οποιοδήποτε μαύρο πιόνι και μετά τα λευκά αφαιρούν ένα λευκό πιόνι δίπλα στο κενό',
       'Μετά εναλλάσσονται στα άλματα: ένα πιόνι σας πηδά οριζόντια ή κάθετα πάνω από γειτονικό πιόνι του αντιπάλου σε κενό τετράγωνο και το πιόνι που πηδήχθηκε αφαιρείται· επιτρέπονται πολλαπλά άλματα στην ίδια σειρά',
       'Ο παίκτης που δεν έχει νόμιμο άλμα χάνει· αν τα λευκά δεν βρουν λευκό πιόνι δίπλα στο κενό, τα μαύρα κερδίζουν αμέσως'
+    ],
+    fi: [
+      '8×8-lauta täynnä vuorotellen mustia ja valkoisia nappuloita (32 mustaa + 32 valkoista), musta aloittaa; musta poistaa ensin minkä tahansa mustan nappulan, sitten valkoinen poistaa tyhjän ruudun vieressä olevan valkoisen nappulan',
+      'Sen jälkeen hypätään vuorotellen: oma nappula hyppää ylös, alas, vasemmalle tai oikealle viereisen vastustajan nappulan yli tyhjään ruutuun ja yli hypätty nappula poistetaan; samalla vuorolla voi hypätä useita kertoja peräkkäin',
+      'Pelaaja, jolla ei ole laillista hyppyä, häviää; jos valkoinen ei löydä tyhjän ruudun vieressä olevaa valkoista nappulaa, musta voittaa suoraan'
+    ],
+    cs: [
+      'Deska 8×8 je plná střídavě černých a bílých kamenů (32 černých + 32 bílých), černý začíná; černý nejprve odebere libovolný černý kámen, poté bílý odebere bílý kámen sousedící s prázdným políčkem',
+      'Poté se střídavě skáče: vlastní kámen přeskočí vodorovně nebo svisle přes sousední soupeřův kámen na prázdné políčko a přeskakovaný kámen se odebere; v jednom tahu lze skákat vícekrát za sebou',
+      'Hráč, který nemá povolený skok, prohrává; pokud bílý nenajde bílý kámen sousedící s prázdným políčkem, černý okamžitě vyhrává'
     ]
   },
   'tafl': {
@@ -36780,6 +40812,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ταμπλό 11×11: ο βασιλιάς στο κέντρο, 12 λευκά πιόνια του αμυνόμενου περικυκλώνουν τον βασιλιά και 24 μαύρα πιόνια του επιτιθέμενου τοποθετούνται στις τέσσερις πλευρές',
       'Όλα τα πιόνια κινούνται σαν πύργοι (σε οποιαδήποτε απόσταση οριζόντια ή κάθετα, χωρίς να πηδούν πάνω από πιόνια)· μετά την κίνηση, αν ένα πιόνι του αντιπάλου παγιδευτεί ανάμεσα σε «δικό σας πιόνι + δικό σας πιόνι/άκρο», συλλαμβάνεται (ο βασιλιάς συλλαμβάνεται μόνο όταν περικυκλωθεί από όλες τις πλευρές)',
       'Ο αμυνόμενος κερδίζει φέρνοντας τον βασιλιά σε οποιαδήποτε από τις τέσσερις γωνίες· ο επιτιθέμενος κερδίζει συλλαμβάνοντας τον βασιλιά ή αφήνοντας τον αμυνόμενο χωρίς νόμιμη κίνηση'
+    ],
+    fi: [
+      '11×11-pelilauta: kuningas on keskellä, puolustajan 12 valkoista nappulaa ympäröivät kuninkaan ja hyökkääjän 24 mustaa nappulaa on asetettu neljälle reunalle',
+      'Kaikki nappulat liikkuvat kuin torni (vaaka- tai pystysuoraan kuinka monta ruutua tahansa, nappuloiden läpi ei saa mennä); siirron jälkeen, jos saat vastustajan nappulan oman nappulasi ja toisen oman nappulasi tai laudan reunan väliin, se syödään (kuningas syödään vasta, kun se on suljettu joka puolelta)',
+      'Puolustaja voittaa, kun kuningas pääsee johonkin neljästä kulmasta; hyökkääjä voittaa syömällä kuninkaan tai jättämällä puolustajan ilman laillista siirtoa'
+    ],
+    cs: [
+      'Deska 11×11: král stojí uprostřed, 12 bílých kamenů obránce ho obklopuje a 24 černých kamenů útočníka je rozmístěno na čtyřech okrajích',
+      'Všechny kameny se pohybují jako věže (vodorovně nebo svisle libovolný počet políček, nesmí skákat přes kameny); po tahu, pokud uvězníte soupeřův kámen mezi svůj kámen a další svůj kámen nebo okraj desky, je zajat (král je zajat jen tehdy, když je obklíčen ze všech čtyř stran)',
+      'Obránce vyhrává, když král dojde do kteréhokoli ze čtyř rohů; útočník vyhrává, když krále zajme nebo obránci nezůstane žádný povolený tah'
     ]
   },
   'beat_track': {
@@ -36872,6 +40914,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Τέσσερις διαδρομές, νότες πέφτουν από πάνω με τον ρυθμό· όταν μια νότα φτάσει στη γραμμή κρίσης, πατήστε το κουμπί της αντίστοιχης διαδρομής',
       'Κρίση: απόκλιση ≤30 pixel είναι Τέλεια (+100), ≤60 pixel είναι Καλή (+60)· αν περάσει τη γραμμή κατά 60 pixel χωρίς να πατηθεί, μετράει ως αστοχία και χάνετε 1 ζωή',
       'Το παιχνίδι τελειώνει όταν εξαντληθούν οι 3 ζωές· πιάστε όλες τις νότες για να περάσετε, με μπόνους πόντους ανάλογα με τις ζωές που απομένουν· η δυσκολία επηρεάζει την ταχύτητα πτώσης και την πυκνότητα των νοτών'
+    ],
+    fi: [
+      'Neljä rataa, nuotit putoavat ylhäältä tahdissa; kun nuotti saavuttaa arvostelulinjan, napauta vastaavan radan painiketta',
+      'Arvostelu: poikkeama ≤30 pikseliä on täydellinen (+100), ≤60 pikseliä on hyvä (+60); jos nuotti ylittää 60 pikseliä ilman napautusta, se lasketaan ohilaukaisuksi ja menetät 1 elämän',
+      'Peli päättyy, kun 3 elämää on käytetty; läpäiset, kun otat kiinni kaikki nuotit, ja saat lisäpisteitä jäljellä olevista elämistä; vaikeustaso vaikuttaa putoamisnopeuteen ja nuottien tiheyteen'
+    ],
+    cs: [
+      'Čtyři dráhy, noty padají shora do rytmu; když nota dorazí k hodnoticí linii, klepněte na tlačítko příslušné dráhy',
+      'Hodnocení: odchylka ≤30 pixelů je perfektní (+100), ≤60 pixelů je dobré (+60); pokud nota překročí 60 pixelů bez klepnutí, počítá se jako minutí a ztratíte 1 život',
+      'Hra končí, když se spotřebují 3 životy; projdete, když chytíte všechny noty, a získáte bonusové body podle zbývajících životů; obtížnost ovlivňuje rychlost pádu a hustotu not'
     ]
   },
   'kalah': {
@@ -36964,6 +41016,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το ταμπλό έχει 14 λακκούβες: οι 6 δικές σας κάτω (η αποθήκη σας στο δεξί άκρο), οι 6 του αντιπάλου πάνω (η αποθήκη του στο αριστερό άκρο)· ξεκινάτε με 4 σπόρους ανά λακκούβα και παίζετε πρώτοι',
       'Επιλέξτε μια μη άδεια λακκούβα σας και σπείρετε τους σπόρους έναν-έναν δεξιόστροφα σε κάθε λακκούβα (παρακάμπτοντας την αποθήκη του αντιπάλου)· αν ο τελευταίος σπόρος πέσει στην αποθήκη σας, παίζετε ξανά· αν πέσει σε άδεια δική σας λακκούβα και η απέναντι λακκούβα δεν είναι άδεια, μαζεύετε και τις δύο στην αποθήκη σας',
       'Το παιχνίδι τελειώνει όταν αδειάσουν και οι έξι λακκούβες μιας πλευράς· οι υπόλοιποι σπόροι πηγαίνουν στις αντίστοιχες αποθήκες· κερδίζει όποιος έχει περισσότερους σπόρους στην αποθήκη του (ίσοι σημαίνει ισοπαλία)'
+    ],
+    fi: [
+      'Laudalla on 14 kuoppaa: alhaalla sinun 6 kuoppaasi (oikeassa päässä on sinun varastosi), ylhäällä vastustajan 6 kuoppaa (vasemmassa päässä on vastustajan varasto); alussa jokaisessa kuopassa on 4 kiveä, ja sinä aloitat',
+      'Valitse yksi oma kuoppa, jossa on kiviä, ja kylvä kivet myötäpäivään yksi kerrallaan joka kuoppaan (ohita vastustajan varasto); jos viimeinen kivi putoaa omaan varastoosi, saat siirtää uudelleen; jos se putoaa omaan tyhjään kuoppaasi ja vastapäinen kuoppa ei ole tyhjä, kerää molempien kuoppien kivet omaan varastoosi',
+      'Peli päättyy, kun toisen osapuolen kaikki kuusi kuoppaa ovat tyhjiä, ja jäljellä olevat kivet menevät kunkin omaan varastoon; se, jolla on enemmän kiviä varastossa, voittaa (tasan on tasapeli)'
+    ],
+    cs: [
+      'Deska má 14 důlků: dole vašich 6 důlků (váš sklad je na pravém konci), nahoře soupeřových 6 důlků (jeho sklad je na levém konci); na začátku je v každém důlku 4 kameny a začínáte vy',
+      'Vyberte jeden ze svých neprázdných důlků a rozsévejte kameny po jednom ve směru hodinových ručiček do každého důlku (přeskočte soupeřův sklad); pokud poslední kámen spadne do vašeho skladu, hrajete znovu; pokud spadne do vašeho prázdného důlku a protější důlek není prázdný, seberte oba do svého skladu',
+      'Hra končí, když je všech šest důlků jedné strany prázdných; zbývající kameny jdou do příslušných skladů; vyhrává hráč s více kameny ve svém skladu (rovnost je remíza)'
     ]
   },
   'abalone': {
@@ -37056,6 +41118,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Εξαγωνικό ταμπλό 61 κελιών· παίζετε μαύρα (14 πιόνια κάτω) και κινείστε πρώτοι, ο υπολογιστής παίζει λευκά (14 πιόνια πάνω)',
       'Σε κάθε σειρά μετακινείτε 1 πιόνι σας (προς οποιοδήποτε από τα 6 γειτονικά κελιά) ή σπρώχνετε 2 έως 3 πιόνια σας σε ευθεία γραμμή κατά 1 κελί προς τα εμπρός· αν συγκρούεστε με αντίπαλο, μπορείτε να σπρώξετε μόνο αν έχετε περισσότερα (τα περισσότερα σπρώχνουν τα λιγότερα)· αν το τελευταίο σπρωγμένο πιόνι του αντιπάλου βρεθεί έξω από το ταμπλό, βγαίνει από το παιχνίδι',
       'Κερδίζετε σπρώχνοντας 6 πιόνια του αντιπάλου έξω από το ταμπλό· αν σημειωθούν 80 συνεχόμενες κινήσεις και των δύο πλευρών χωρίς καμία απομάκρυνση, το παιχνίδι είναι ισοπαλία'
+    ],
+    fi: [
+      'Kuusikulmainen lauta, 61 ruutua; sinä pelaat mustilla (alhaalla 14 nappulaa) ja aloitat, tietokone pelaa valkoisilla (ylhäällä 14 nappulaa)',
+      'Jokaisella vuorolla liikutat yhtä omaa nappulaasi (voit mennä mihin tahansa 6 viereisestä ruudusta) tai työnnät suorassa linjassa olevaa 2–3 oman nappulan riviä yhden ruudun eteenpäin linjan suuntaisesti; kun törmäät vastustajaan, työntäminen onnistuu vain, jos omia on enemmän kuin vastustajan (enemmistö työntää vähemmistöä), ja jos viimeksi työnnetty vastustajan nappula joutuu laudan ulkopuolelle, se poistetaan laudalta',
+      'Voitat, kun olet ensin työntänyt 6 vastustajan nappulaa pois laudalta; jos molemmat osapuolet tekevät 80 peräkkäistä siirtoa ilman poistoa, peli on tasapeli'
+    ],
+    cs: [
+      'Šestiboká deska s 61 políčky; hrajete černými (dole 14 kamenů) a začínáte, počítač hraje bílými (nahoře 14 kamenů)',
+      'Každý tah pohnete jednou svou figurkou (na kterékoli ze 6 sousedních políček) nebo posunete přímou řadu 2–3 svých figurek o 1 políčko vpřed po této linii; při střetu se soupeřem můžete tlačit jen tehdy, když je vašich figurek více (většina tlačí menšinu), a pokud poslední vytlačená soupeřova figurka skončí za okrajem desky, je z desky odstraněna',
+      'Vyhrajete, když jako první vytlačíte 6 soupeřových figurek z desky; pokud obě strany odehrají 80 po sobě jdoucích tahů bez odstranění, hra je remíza'
     ]
   },
   'domineering': {
@@ -37148,6 +41220,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ταμπλό 8×8· παίζετε κάθετα ντόμινο και κινείστε πρώτοι (κάθε κομμάτι καλύπτει δύο κάθετα γειτονικά κελιά), ο υπολογιστής παίζει οριζόντια ντόμινο (κάθε κομμάτι καλύπτει δύο οριζόντια γειτονικά κελιά)',
       'Εναλλάξ πατάτε δύο κελιά για να τοποθετήσετε το ντόμινο σας: πρώτα το πρώτο κελί και μετά το δεύτερο γειτονικό κελί· τα κατειλημμένα κελιά δεν μπορούν να χρησιμοποιηθούν ξανά και δεν μπορείτε να περάσετε τη σειρά σας',
       'Αν έρθει η σειρά σας και δεν έχετε κάθετο ντόμινο να τοποθετήσετε, χάνετε (δεν υπάρχουν ισοπαλίες)· αν ο υπολογιστής δεν έχει οριζόντιο ντόμινο να τοποθετήσει, κερδίζετε'
+    ],
+    fi: [
+      '8×8-pelilauta; sinä pelaat pystysuorilla dominopalikoilla ja aloitat (kukin peittää kaksi pystysuoraan vierekkäistä ruutua), tietokone pelaa vaakasuorilla palikoilla (kukin peittää kaksi vaakasuoraan vierekkäistä ruutua)',
+      'Aseta paliksesi vuorotellen napauttamalla kahta ruutua: ensin ensimmäistä ruutua, sitten viereistä toista ruutua; jo varattuja ruutuja ei voi käyttää, eikä vuoroa voi jättää väliin',
+      'Jos vuorollasi sinulla ei ole yhtään pystypalikkaa asetettavaksi, häviät (tasapeliä ei ole); jos tietokoneella ei ole vaakapalikkaa asetettavaksi, sinä voitat'
+    ],
+    cs: [
+      'Deska 8×8; hrajete svislými dominovými kameny a začínáte (každý kryje dvě svisle sousedící políčka), počítač hraje vodorovnými kameny (každý kryje dvě vodorovně sousedící políčka)',
+      'Střídavě pokládejte svůj kámen klepnutím na dvě políčka: nejprve klepněte na první políčko, poté na sousední druhé; obsazená políčka nelze použít a tah nelze přeskočit',
+      'Pokud na svém tahu nemáte kam umístit žádný svislý kámen, prohráváte (remízy neexistují); pokud počítač nemá kam umístit vodorovný kámen, vyhráváte'
     ]
   },
   'chomp': {
@@ -37240,6 +41322,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Μια σοκολάτα 8×8 τετραγώνων, με το κομμάτι πάνω αριστερά δηλητηριασμένο· παίζετε πρώτοι και οι παίκτες τρώνε εναλλάξ απλά κομμάτια',
       'Κάθε φορά πατάτε ένα αφάγωτο τετράγωνο: αυτό, όλα τα τετράγωνα δεξιά του στην ίδια γραμμή και όλα τα τετράγωνα από κάτω του σε στήλες όχι πιο αριστερές από αυτό τρώγονται μαζί (το σχήμα που απομένει παραμένει πάντα κολλημένο στην πάνω αριστερή γωνία)',
       'Όποιος φάει το δηλητηριασμένο κομμάτι χάνει· όταν έρθει η σειρά σας και έχει μείνει μόνο το δηλητηριασμένο κομμάτι, χάνετε'
+    ],
+    fi: [
+      '8×8-ruudukko suklaata, vasemmassa yläkulmassa oleva pala on myrkytetty; sinä aloitat ja syötte vuorotellen tavallisia paloja',
+      'Napauta joka vuorolla yhtä syömätöntä palaa: se itse, kaikki sen oikealla puolella samassa rivissä olevat palat sekä kaikki sen alapuolella olevat palat sarakkeissa, jotka ovat tästä sarakkeesta oikealle, syödään yhdessä (jäljelle jäävä muoto pysyy aina kiinni vasemmassa yläkulmassa)',
+      'Se, joka syö myrkytetyn palan, häviää; kun olet vuorossa ja jäljellä on vain myrkytetty pala, häviät'
+    ],
+    cs: [
+      'Čokoláda 8×8, levý horní kousek je otrávený; začínáte vy a střídavě jíte běžné kousky',
+      'Každý tah klepněte na jeden nesnězený kousek: on sám, všechny kousky napravo od něj ve stejné řadě a všechny kousky pod ním ve sloupcích od tohoto sloupce vpravo se snědí společně (zbývající tvar vždy zůstává u levého horního rohu)',
+      'Kdo sní otrávený kousek, prohrává; když jste na tahu a zbývá jen otrávený kousek, prohráváte'
     ]
   },
   'yahtzee': {
@@ -37332,6 +41424,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ρίχνετε τα ζάρια έως 3 φορές ανά γύρο: πρώτα ρίχνετε 5 ζάρια, μετά πατάτε ζάρια για «κράτημα» (γίνονται μωβ) και πατάτε «Ρίξιμο» για να ξαναρίξετε μόνο όσα δεν κρατήσατε',
       'Αφού ρίξετε (ή αποφασίσετε να σταματήσετε νωρίτερα), πατήστε ένα κενό κουτί στο δελτίο βαθμολογίας: το πάνω μέρος «Ένα έως Έξι» καταγράφει το άθροισμα των ζαριών που δείχνουν αυτόν τον αριθμό· αν το σύνολο του πάνω μέρους είναι ≥63, μπόνους 35 πόντοι',
       'Κάτω μέρος: Τρία Ίδια / Τέσσερα Ίδια δίνουν το άθροισμα και των 5 ζαριών αν 3 ή 4 ζάρια είναι ίδια· Φουλ Χάουζ (3+2) 25 πόντοι· Μικρή Σειρά 30· Μεγάλη Σειρά 40· Γιάτσι (5 ίδια) 50· Ευκαιρία δίνει το άθροισμα και των 5 ζαριών· τα κουτιά που δεν πληρούν την προϋπόθεση δίνουν 0 πόντους· αφού και οι δύο συμπληρώσουν 13 κουτιά, κερδίζει το μεγαλύτερο σύνολο'
+    ],
+    fi: [
+      'Vuorolla saa heittää noppia enintään 3 kertaa: ensin heitetään 5 noppaa, sen jälkeen noppia voi napauttaa säilytettäviksi (ne muuttuvat violetiksi) ja napauttaa Heitä uudelleen, jolloin vain säilyttämättömät heitetään uudelleen',
+      'Heittämisen jälkeen (tai jos päätät lopettaa aikaisin) napauta pistetaulusta vielä täyttämätöntä ruutua: yläosassa Ykköset–Kuutoset kirjaa kyseistä silmälukua näyttävien noppien summan; jos yläosan yhteissumma on ≥63, saat 35 pisteen bonuksen',
+      'Alaosa: kolmoset/neloset kirjaavat kaikkien 5 nopan summan, jos 3 tai 4 noppaa näyttävät samaa; täyskäsi (3+2) 25 pistettä; pieni suora 30; suuri suora 40; Yahtzee (5 samaa) 50; Sattuma kirjaa kaikkien 5 nopan summan; täyttämättä jääneet ehdot kirjaavat 0 pistettä; kun molemmat ovat täyttäneet 13 ruutua, suuremman kokonaispistemäärän saanut voittaa'
+    ],
+    cs: [
+      'V tahu lze házet kostkami nejvýše 3krát: nejprve se hází 5 kostkami, poté můžete kostky klepnutím ponechat (zbarví se fialově) a klepnout na Hoď znovu, čímž se přehazují jen neponechané kostky',
+      'Po hodech (nebo když se rozhodnete skončit dříve) klepněte na dosud nevyplněný řádek bodovací tabulky: v horní části Jedničky–Šestky zaznamená součet kostek ukazujících dané číslo; pokud je součet horní části ≥63, získáte bonus 35 bodů',
+      'Dolní část: Tři/Čtyři stejné započítají součet všech 5 kostek, pokud 3 nebo 4 kostky ukazují stejné číslo; Full House (3+2) 25; Malá postupka 30; Velká postupka 40; Yahtzee (5 stejných) 50; Náhoda započítá součet všech 5 kostek; nesplněné podmínky započítají 0 bodů; poté, co oba vyplní 13 políček, vyhrává vyšší celkový součet'
     ]
   },
   'crazy_eights': {
@@ -37424,6 +41526,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '52 κάρτες, κάθε παίκτης ξεκινά με 5, και ανοίγεται μία κορυφαία κάρτα από την τράπουλα· στη σειρά σας παίζετε μια κάρτα ίδιου χρώματος ή ίδιας αξίας με την κορυφαία',
       'Το 8 είναι άγρια κάρτα: παίζεται οποτεδήποτε και ο παίκτης που την παίζει ορίζει το χρώμα που ακολουθεί· αν δεν έχετε κάρτα να παίξετε, πατήστε «Τράβηγμα» για να τραβήξετε 1 κάρτα και η σειρά σας τελειώνει (αν αδειάσει η τράπουλα, ανακατέψτε ξανά τον σωρό απόρριψης εκτός από την κορυφαία κάρτα)',
       'Ο πρώτος παίκτης που θα αδειάσει το χέρι του κερδίζει (εσείς ή ο υπολογιστής)'
+    ],
+    fi: [
+      '52 korttia, kummallakin kädessä 5 korttia, pakasta käännetään yksi pöytäkortti; vuorollasi pelaat kortin, joka on samaa maata tai samaa arvoa kuin pöytäkortti',
+      '8 on jokeri: sen voi pelata milloin tahansa, ja pelaaja määrää seuraavan maan; jos ei ole pelattavaa korttia, napauta Nosta ja nosta 1 kortti, minkä jälkeen vuorosi päättyy (jos pakka on tyhjä, sekoita poistopakka uudelleen paitsi pöytäkortti)',
+      'Se, joka pääsee eroon käsikorteistaan ensin, voittaa (sinä tai tietokone)'
+    ],
+    cs: [
+      '52 karet, každý hráč začíná s 5 kartami, z balíčku se otočí jedna vrchní karta; ve svém tahu vyložíte kartu stejné barvy nebo stejné hodnoty jako vrchní karta',
+      'Osmička je divoká karta: lze ji zahrát kdykoli a hráč určí následující barvu; pokud nemáte čím přiložit, klepněte na Líznout a lízněte 1 kartu, poté váš tah končí (pokud je balíček prázdný, zamíchejte odhazovací hromádku kromě vrchní karty zpět)',
+      'Kdo se jako první zbaví všech karet z ruky, vyhrává (vy nebo počítač)'
     ]
   },
   'go_fish': {
@@ -37516,6 +41628,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Από 52 κάρτες, κάθε παίκτης ξεκινά με 7 και οι υπόλοιπες σχηματίζουν την τράπουλα· όταν έχετε 4 κάρτες ίδιας αξίας στο χέρι, σχηματίζουν αμέσως αυτόματα ένα «βιβλίο»',
       'Στη σειρά σας πατάτε μια κάρτα στο χέρι σας και ρωτάτε τον αντίπαλο αν έχει αυτή την αξία: αν έχει, σας δίνει όλες και συνεχίζετε να ρωτάτε· αν δεν έχει, τραβάτε 1 κάρτα από την τράπουλα - αν είναι η αξία που ζητήσατε συνεχίζετε να ρωτάτε, αλλιώς η σειρά περνά στον αντίπαλο',
       'Αν έρθει η σειρά σας και δεν έχετε κάρτες, τραβάτε πρώτα 1· αν αδειάσει και η τράπουλα, το παιχνίδι τελειώνει - κερδίζει όποιος έχει περισσότερα βιβλία (τέσσερις κάρτες ίδιας αξίας), ίσος αριθμός σημαίνει ισοπαλία'
+    ],
+    fi: [
+      '52 korttia, kummallakin 7 korttia, loput muodostavat nostopakan; kun kädessä on 4 saman arvon korttia, niistä tulee heti automaattisesti kirja (book)',
+      'Vuorollasi osoita kädestäsi kortti ja kysy vastustajalta, onko hänellä sen arvoa: jos on, hän antaa kaikki ne sinulle ja saat kysyä uudelleen; jos ei, nosta 1 kortti pakasta – jos se on kysyttyä arvoa, saat kysyä uudelleen, muuten vuoro siirtyy vastustajalle',
+      'Jos olet vuorossa eikä sinulla ole kortteja, nosta ensin 1; jos myös nostopakka on tyhjä, peli päättyy; se, jolla on enemmän kirjoja (neljä samaa), voittaa, ja tasan on tasapeli'
+    ],
+    cs: [
+      '52 karet, každý hráč začíná se 7 kartami, zbytek tvoří balíček; když máte v ruce 4 karty stejné hodnoty, okamžitě z nich automaticky vznikne kniha (book)',
+      'Ve svém tahu ukažte kartu v ruce a zeptejte se soupeře, zda má stejnou hodnotu: pokud ano, dá vám všechny takové karty a můžete se ptát dál; pokud ne, lízněte 1 kartu z balíčku – pokud odpovídá tázané hodnotě, můžete se ptát dál, jinak je na tahu soupeř',
+      'Pokud jste na tahu a nemáte žádné karty, nejprve lízněte 1; pokud je prázdný i balíček, hra končí; vyhrává hráč s více knihami (čtveřicemi stejné hodnoty), při rovnosti je remíza'
     ]
   },
   'old_maid': {
@@ -37608,6 +41730,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '53 κάρτες (52 κανονικές + 1 τζόκερ 🃏), ο παίκτης ξεκινά με 27 κάρτες και ο υπολογιστής με 26· μετά το μοίρασμα, όλα τα ζευγάρια ίδιας αξίας στο χέρι απορρίπτονται αυτόματα (ανεξάρτητα από το χρώμα)',
       'Στη σειρά σας πατάτε μια κλειστή κάρτα του αντιπάλου για να την τραβήξετε: αν η κάρτα που τραβήξατε έχει ίδια αξία με κάποια στο χέρι σας, το ζευγάρι απορρίπτεται αμέσως και συνεχίζετε να τραβάτε· αν δεν ταιριάζει, η σειρά περνά στον αντίπαλο',
       'Ο πρώτος που θα αδειάσει το χέρι του κερδίζει (η τελευταία κάρτα που μένει στον αντίπαλο είναι ο τζόκερ «χελώνα»)'
+    ],
+    fi: [
+      '53 korttia (52 tavallista + 1 jokeri 🃏), pelaajalla 27 ja tietokoneella 26 korttia; jaon jälkeen kaikki kädessä olevat saman arvon parit poistetaan automaattisesti (maasta riippumatta)',
+      'Vuorollasi napauta yhtä vastustajan kuvapuoli alaspäin olevaa korttia ja nosta se: jos se on samaa arvoa kuin jokin kädessäsi oleva kortti, pari poistetaan heti ja saat nostaa uudelleen; jos ei, vuoro siirtyy vastustajalle',
+      'Se, joka pääsee eroon käsikorteistaan ensin, voittaa (vastustajan viimeiseksi jäävä kortti on jokeri eli kilpikonna)'
+    ],
+    cs: [
+      '53 karet (52 standardních + 1 žolík 🃏), hráč začíná s 27 a počítač s 26 kartami; po rozdání se automaticky vyloží všechny dvojice stejné hodnoty v ruce (bez ohledu na barvu)',
+      'Ve svém tahu klepněte na jednu soupeřovu kartu otočenou lícem dolů a vezměte si ji: pokud se hodnotou shoduje s některou kartou ve vaší ruce, dvojice se okamžitě odloží a můžete líznout znovu; pokud ne, váš tah končí',
+      'Kdo se jako první zbaví všech karet z ruky, vyhrává (poslední zbývající karta soupeře je žolík, tedy želva)'
     ]
   },
   'farkle': {
@@ -37700,6 +41832,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε γύρος ξεκινά με ρίψη 6 ζαριών· επιλέξτε ένα σύνολο ζαριών που βαθμολογείται: ένα 1 = 100, ένα 5 = 50· τρία ίδια 200-600 (τρία 1 = 300)· τέσσερα/πέντε/έξι ίδια 1000/2000/3000· σειρά 1-6 σε μία ρίψη 1500· τρία ζευγάρια 1500',
       'Αφού επιλέξετε, μπορείτε να «Σταματήσετε και να σημειώσετε» (το άθροισμα του γύρου + η τρέχουσα επιλογή προστίθενται στο σύνολο πόντων και ο γύρος τελειώνει) ή να «Κλειδώσετε και ξαναρίξετε» (ξαναρίχνονται τα μη κλειδωμένα ζάρια· αν είναι όλα κλειδωμένα, ξαναρίχνονται και τα 6)· αν η νέα ρίψη δεν έχει κανέναν συνδυασμό που βαθμολογείται, «σκάτε» και οι πόντοι του γύρου χάνονται',
       'Ο πρώτος που φτάνει σύνολο 5000 πόντων κερδίζει (ελέγχεται όταν σταματάει και σημειώνει στη σειρά του)'
+    ],
+    fi: [
+      'Jokaisella vuorolla heitetään ensin 6 noppaa; valitse joukko pisteyttäviä noppia: yksittäinen 1=100, yksittäinen 5=50; kolme samaa 200–600 (kolme 1:stä 300); neljä/viisi/kuusi samaa 1000/2000/3000; kertaheitolla 1–6-suora 1500; kolme paria 1500',
+      'Valittuasi voit joko pysähtyä ja kirjata pisteet (tämän vuoron kertynyt summa + valittu yhdistelmä lisätään kokonaispisteisiin ja vuoro päättyy) tai lukita ja heittää uudelleen (lukitsemattomat nopat heitetään uudelleen; jos kaikki on lukittu, heitetään kaikki 6); jos uudessa heitossa ei ole yhtään pisteyttävää yhdistelmää, vuoro menee puihin ja tämän vuoron kertyneet pisteet mitätöityvät',
+      'Se, joka saavuttaa ensimmäisenä 5000 pistettä, voittaa (tarkistetaan, kun lopetat ja kirjaat pisteet omalla vuorollasi)'
+    ],
+    cs: [
+      'V každém tahu se nejprve hází 6 kostkami; vyberte skupinu bodujících kostek: samotná 1=100, samotná 5=50; tři stejné 200–600 (tři jedničky 300); čtyři/pět/šest stejných 1000/2000/3000; postupka 1–6 na jeden hod 1500; tři páry 1500',
+      'Po výběru můžete buď ukončit a zapsat body (součet dosažený v tomto kole + vybrané kostky se připočtou k celkovému skóre a tah skončí), nebo zamknout a házet znovu (přehazují se nezamknuté kostky; pokud jsou zamknuté všechny, hází se všemi 6); pokud nový hod neobsahuje žádnou bodující kombinaci, ztrácíte vše, co jste v tomto tahu nasbírali',
+      'Vyhrává ten, kdo první dosáhne celkových 5000 bodů (kontroluje se při ukončení a zapsání bodů ve vašem tahu)'
     ]
   },
   'toadfrog': {
@@ -37792,6 +41934,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αρχική θέση T…T _ F…F (T = φρύνος, F = βάτραχος, μόνο ένα κενό στη μέση)· στόχος είναι να ανταλλαγούν πλήρως οι δύο πλευρές: F…F _ T…T',
       'Πατήστε ένα πιόνι: αν υπάρχει μόνο μία νόμιμη κίνηση, κινείται αυτόματα· αν υπάρχουν δύο, πατήστε το επισημασμένο κενό για να τοποθετηθεί. Οι φρύνοι κινούνται μόνο δεξιά και οι βάτραχοι μόνο αριστερά· μπορούν να γλιστρήσουν σε γειτονικό κενό ή να πηδήξουν πάνω από ένα γειτονικό πιόνι του αντιπάλου σε κενό (δεν επιτρέπεται πήδημα πάνω από ίδιο είδος)',
       'Ο βέλτιστος αριθμός κινήσεων κάθε επιπέδου είναι «ζευγάρια² + 2×ζευγάρια»: 2 ζευγάρια = 8 κινήσεις, 3 = 15, 4 = 24, 5 = 35. Η «Υπόδειξη» χρησιμοποιεί BFS για να δείξει τις ελάχιστες κινήσεις που απομένουν και επισημαίνει την επόμενη· η «Αναίρεση κίνησης» επιτρέπει επιστροφή (όχι μετά την ολοκλήρωση)'
+    ],
+    fi: [
+      'Alkuasetelma: T…T _ F…F (T = rupikonna, F = sammakko, keskellä vain yksi tyhjä paikka); tavoitteena on vaihtaa puolet täysin: F…F _ T…T',
+      'Napauta nappulaa: jos laillisia siirtoja on vain yksi, se siirtyy automaattisesti; jos niitä on kaksi, napauta korostettua tyhjää ruutua. Rupikonnat liikkuvat vain oikealle, sammakot vain vasemmalle; voit liukua viereiseen tyhjään ruutuun tai hypätä yhden viereisen vastustajan nappulan yli tyhjään ruutuun (samanlaisen yli ei saa hypätä)',
+      'Jokaisen tason optimaalinen siirtomäärä on parien määrä potenssiin 2 + 2 × parien määrä: 2 paria = 8 siirtoa, 3 = 15, 4 = 24, 5 = 35. Vihje käyttää BFS:ää ja kertoo, kuinka monta siirtoa vähintään tarvitaan, sekä korostaa seuraavan siirron; Kumoa palauttaa edellisen (valmistumisen jälkeen ei voi kumota)'
+    ],
+    cs: [
+      'Výchozí postavení: T…T _ F…F (T = ropucha, F = žába, uprostřed jen jedno prázdné místo); cílem je zcela vyměnit strany: F…F _ T…T',
+      'Klepněte na figurku: pokud existuje jen jeden povolený tah, pohne se automaticky; pokud jsou dva, klepněte na zvýrazněné prázdné políčko. Ropuchy se pohybují jen doprava, žáby jen doleva; můžete sklouznout na sousední prázdné políčko nebo přeskočit jednu sousední soupeřovu figurku na prázdné políčko (přes stejný druh skákat nelze)',
+      'Optimální počet tahů každé úrovně je počet dvojic na druhou + 2 × počet dvojic: 2 dvojice = 8 tahů, 3 = 15, 4 = 24, 5 = 35. Nápověda pomocí BFS ukáže minimální zbývající počet tahů a zvýrazní další tah; Zpět může vrátit krok (po dokončení už ne)'
     ]
   },
   'shutbox': {
@@ -37884,6 +42036,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε πλευρά έχει εννέα ανοιχτές κάρτες 1–9. Στη σειρά σας ρίχνετε δύο ζάρια επανειλημμένα: το άθροισμά τους είναι ο στόχος και κλείνετε με τις ανοιχτές κάρτες σας - είτε μία κάρτα ίση με το άθροισμα είτε αρκετές που αθροίζουν σε αυτό· πατήστε κάρτες για να εναλλάσσετε την επιλογή και όταν το άθροισμα των επιλεγμένων ισούται ακριβώς με τα ζάρια, κλείνουν αυτόματα',
       'Αν το άθροισμα μιας ρίψης δεν μπορεί να σχηματιστεί με τις κάρτες που απομένουν, «σκάτε»: η σειρά σας τελειώνει και το υπόλοιπο άθροισμά σας είναι το άθροισμα των αριθμών των κλειστών καρτών· μετά ο υπολογιστής παίζει τη δική του σειρά (ρίχνοντας μέχρι να κλείσει όλα ή να σκάσει)· ο πρώτος που κλείνει και τις εννέα κάρτες κερδίζει αμέσως',
       'Αν σκάσουν και οι δύο, κερδίζει όποιος έχει το μικρότερο υπόλοιπο άθροισμα και ίσο σημαίνει ισοπαλία. Η «Υπόδειξη» δίνει με βέλτιστη αναμενόμενη αξία ποιες κάρτες να κλείσετε τώρα· το «Ρίξιμο» φωτίζεται στη σειρά σας· η «Επανεκκίνηση» ξεκινά από την αρχή'
+    ],
+    fi: [
+      'Kummallakin on 1–9 yhdeksän avointa korttia. Vuorollasi heität kahta noppaa toistamiseen: silmälukujen summa on tavoite, ja suljet sen omilla avoimilla korteillasi – voit valita yhden summaa vastaavan kortin tai useita kortteja, joiden summa on sama; napauta kortteja valitaksesi ne, ja kun valittujen lukujen summa osuu täsmälleen silmälukuihin, ne sulkeutuvat automaattisesti',
+      'Jos heiton summaa ei saa muodostettua jäljellä olevilla korteilla, vuorosi päättyy (bust) ja jäljellä oleva pistesumma on avoimien korttien lukujen summa; sitten tietokone aloittaa oman vuoronsa (samoin se heittää, kunnes sulkee kaikki tai menee yli); se, joka sulkee kaikki yhdeksän korttia ensin, voittaa heti',
+      'Jos molemmat menevät yli, pienemmän jäljellä olevan pistesumman saanut voittaa ja tasan on tasapeli. Vihje antaa parhaan odotusarvon mukaisesti, mitkä kortit kannattaa sulkea tällä siirrolla; Heitä syttyy, kun on sinun vuorosi; Aloita alusta aloittaa pelin uudelleen'
+    ],
+    cs: [
+      'Každý má devět odkrytých karet 1–9. Ve svém tahu opakovaně házejte dvěma kostkami: součet je cíl, který zavřete svými odkrytými kartami – můžete vybrat jednu kartu rovnou součtu nebo několik karet, jejichž součet odpovídá; klepáním na karty je vybíráte, a když vybraný součet přesně odpovídá hodu, karty se automaticky zavřou',
+      'Pokud součet některého hodu nelze ze zbývajících karet nijak složit, praskáte (bust): váš tah skončí a váš zbývající součet je součtem čísel neuzavřených karet; poté počítač začne svůj tah (stejně hází, dokud všechny nezavře nebo nepraskne); kdo jako první zavře všech devět karet, okamžitě vyhrává',
+      'Pokud oba prasknou, vyhrává ten s menším zbývajícím součtem, při rovnosti je remíza. Nápověda podle nejlepší očekávané hodnoty ukáže, které karty teď zavřít; Hodit se rozsvítí během vašeho tahu; Restart začne znovu'
     ]
   },
   'thirty': {
@@ -37976,6 +42138,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ξεκινώντας από το 1, οι παίκτες εναλλάσσονται στη φωνή αριθμών: στη σειρά σας μπορείτε να πείτε τους επόμενους 1, 2 ή 3 διαδοχικούς ακέραιους (πρέπει να συνεχίζουν τον προηγούμενο αριθμό, χωρίς παράλειψη)· όποιος πει το 30 κερδίζει',
       'Αυτό είναι παιχνίδι αφαίρεσης «πάρτε 1–3 κάθε φορά, κερδίζει όποιος πάρει το τελευταίο»: για να κερδίσετε, τελειώστε κάθε σειρά σας σε πολλαπλάσιο του 4 συν 2 - 2, 6, 10, 14, 18, 22, 26, 30· στην αρχή πείτε 1 και 2 για να κατακτήσετε τη θέση νίκης',
       'Η «Υπόδειξη» σας λέει πόσους αριθμούς να πείτε τώρα για να ξανακερδίσετε θέση νίκης (αν ο αντίπαλος βρίσκεται ήδη σε θέση νίκης, σας λέει να περιμένετε το λάθος του)· η «Επανεκκίνηση» ξεκινά από την αρχή. Τρεις βαθμίδες υπολογιστή: Εύκολο λέει 1–3 αριθμούς τυχαία, Κανονικό προσπαθεί να πει 3 κάθε φορά, Δύσκολο παίρνει πάντα τη θέση νίκης'
+    ],
+    fi: [
+      'Aloitetaan luvusta 1 ja huudetaan lukuja vuorotellen: vuorollasi voit huutaa seuraavat 1, 2 tai 3 peräkkäistä kokonaislukua (niiden on jatkettava edellisestä luvusta, ei hyppimistä); se, joka huutaa 30, voittaa',
+      'Tämä on ottelupeli, jossa otetaan 1–3 esinettä ja viimeisen ottanut voittaa: voittaaksesi lopeta jokainen vuorosi lukuun, joka on 4:n monikerta plus 2 – 2, 6, 10, 14, 18, 22, 26, 30; aloita huutamalla 1 ja 2, niin saat voittavan aseman',
+      'Vihje kertoo, kuinka monta lukua nyt kannattaa huutaa voittavan aseman saamiseksi (jos vastustaja on jo voittavassa asemassa, se neuvoo odottamaan hänen virhettään); Aloita alusta aloittaa alusta. Tietokoneen tasot: Helppo huutaa satunnaisesti 1–3 lukua, Normaali yrittää huutaa 3 lukua joka kerta, Vaikea ottaa aina voittavan aseman'
+    ],
+    cs: [
+      'Začíná se od 1 a čísla se vyvolávají střídavě: ve svém tahu můžete vyvolat další 1, 2 nebo 3 po sobě jdoucí celá čísla (musí navazovat na předchozí číslo, nelze přeskakovat); kdo vyvolá 30, vyhrává',
+      'Jde o hru, kde se odebírá 1–3 předmětů a kdo vezme poslední, vyhrává: chcete-li vyhrát, ukončete každý svůj tah na násobku 4 plus 2 – 2, 6, 10, 14, 18, 22, 26, 30; začněte vyvoláním 1 a 2 a získáte vítěznou pozici',
+      'Nápověda řekne, kolik čísel teď vyvolat pro získání vítězné pozice (pokud soupeř už na vítězné pozici stojí, poradí počkat na jeho chybu); Restart začne znovu. Úrovně počítače: Lehká náhodně vyvolá 1–3 čísla, Střední se pokusí vyvolat 3 čísla pokaždé, Těžká vždy zaujme vítěznou pozici'
     ]
   },
   'rps': {
@@ -38068,6 +42240,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε πλευρά δείχνει μια χειρονομία: ✊ πέτρα, ✌️ ψαλίδι, ✋ χαρτί. Η πέτρα κερδίζει το ψαλίδι, το ψαλίδι κερδίζει το χαρτί, το χαρτί κερδίζει την πέτρα· αν είναι ίδιες, είναι ισοπαλία, ο γύρος δεν μετράει και επαναλαμβάνεται αμέσως',
       'Ο πρώτος που κερδίζει 3 γύρους νικά (το πολύ πέντε γύρους). Πατήστε ένα από τα τρία μεγάλα κουμπιά κάτω για να παίξετε· κάθε γύρος δείχνει τι έπαιξαν και οι δύο, ποιος κέρδισε και το σύμβολο του αποτελέσματος (✅ κερδίζετε / ❌ κερδίζει ο υπολογιστής / ➖ ισοπαλία)',
       'Ο υπολογιστής μαθαίνει τις συνήθειές σας: το Κανονικό μετράει ποια χειρονομία παίζετε πιο συχνά και την αντιμετωπίζει ειδικά· το Δύσκολο θυμάται επίσης «τι παίζετε συχνότερα μετά την τελευταία σας κίνηση» για να προβλέψει την επόμενη (χρησιμοποιεί μόνο ό,τι έχει ήδη συμβεί, δεν κρυφοκοιτάει τον τρέχοντα γύρο). Για να νικήσετε το Δύσκολο, κάντε τις κινήσεις σας χωρίς εμφανές μοτίβο!'
+    ],
+    fi: [
+      'Kumpikin näyttää yhden eleen: ✊ kivi, ✌️ sakset, ✋ paperi. Kivi voittaa sakset, sakset voittavat paperin, paperi voittaa kiven; jos molemmat näyttävät samaa, on tasapeli, tästä pelistä ei tule pistettä ja uusi peli alkaa heti',
+      'Se, joka voittaa ensin 3 peliä, voittaa (enintään viisi peliä). Lyö yksi kolmesta isosta painikkeesta; jokainen peli näyttää molempien eleet, kuka voitti sekä ottelun tilan symbolin (✅ sinä voitat / ❌ tietokone voittaa / ➖ tasapeli)',
+      'Tietokone oppii tavoistasi: Normaali laskee yleisimmän eleesi ja vastaa siihen kohdistetulla eleellä; Vaikea muistaa lisäksi, mitä yleensä pelaat viime tekosi jälkeen, ja ennustaa seuraavan siirron sen avulla (käyttää vain jo tapahtuneita tietoja, ei kurki tätä peliä). Voittaaksesi Vaikean sinun on pelattava arvaamattomasti!'
+    ],
+    cs: [
+      'Každá strana ukáže jedno gesto: ✊ kámen, ✌️ nůžky, ✋ papír. Kámen poráží nůžky, nůžky porážejí papír, papír poráží kámen; pokud oba ukážou totéž, je to remíza, bod se nepřizná a hned se hraje znovu',
+      'Kdo první vyhraje 3 kola, vyhrává (nejvýše pět kol). Klepněte na jedno ze tří velkých tlačítek; každé kolo ukáže obě gesta, kdo vyhrál, a symbol stavu zápasu (✅ vyhráváte / ❌ vyhrává počítač / ➖ remíza)',
+      'Počítač se učí vaše návyky: Střední spočítá vaše nejčastější gesto a cíleně ho přebije; Těžká si navíc pamatuje, co nejčastěji hrajete po svém posledním tahu, a podle toho předpovídá další krok (používá jen dosavadní záznamy, nenahlíží do této hry). Chcete-li porazit Těžkou, hrajte nepředvídatelně!'
     ]
   },
   'bulls_cows': {
@@ -38160,6 +42342,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ο υπολογιστής σκέφτεται έναν τετραψήφιο αριθμό χωρίς επαναλαμβανόμενα ψηφία (το πρώτο ψηφίο μπορεί να είναι 0). Κάθε φορά εισάγετε έναν τετραψήφιο αριθμό χωρίς επαναλήψεις ως μαντεψιά και ο υπολογιστής απαντά «xA yB»: A σημαίνει σωστό ψηφίο και θέση, B σημαίνει σωστό ψηφίο σε λάθος θέση',
       'Κερδίζετε μαντεύοντας 4A0B· έχετε έως 8 μαντεψιές. Για παράδειγμα, αν μαντέψετε 1234 και πάρετε 1A2B, σημαίνει ότι ένα ψηφίο είναι στη σωστή θέση και ένα άλλο υπάρχει στην απάντηση αλλά σε λάθος θέση. Κάθε ανατροφοδότηση βοηθά να αποκλείσετε αδύνατους συνδυασμούς ψηφίων',
       'Η «Υπόδειξη» υπολογίζει πρώτα όλες τις ακόμη πιθανές απαντήσεις (υποψηφίους), μετά προτείνει τον καλύτερο τετραψήφιο αριθμό για μαντεψιά και σας λέει «πόσους υποψηφίους αφήνει ακόμη και η χειρότερη ανατροφοδότηση» - μικρότερος αριθμός σημαίνει περισσότερη πληροφορία. Το Εύκολο προτείνει μόνο έναν εναπομείναντα υποψήφιο· το Κανονικό και το Δύσκολο επιλέγουν καλύτερη μαντεψιά από τους υποψηφίους ή από σταθερή δεξαμενή ανοίγματος με βάση τη χειρότερη περίπτωση (το Δύσκολο λύνει τις ισοπαλίες με ομαλότητα κατανομής). Μετά την εισαγωγή, πατήστε «Διαγραφή» για διαγραφή προς τα πίσω και «Επανεκκίνηση» για νέο γύρο'
+    ],
+    fi: [
+      'Tietokone valitsee nelinumeroisen luvun, jossa ei ole toistuvia numeroita (ensimmäinen numero voi olla 0). Jokaisella arvauksella syötät nelinumeroisen luvun ilman toistoja, ja tietokone vastaa muodossa xA yB: A tarkoittaa, että numero ja paikka ovat oikein, B tarkoittaa, että numero on oikein mutta paikka väärin',
+      'Voitat, kun saat 4A0B; arvauksia on enintään 8. Esimerkiksi arvaus 1234 antaa 1A2B: yksi numero on oikealla paikalla ja toinen numero on vastauksessa mutta väärässä paikassa. Jokainen palaute auttaa sulkemaan pois mahdottomia yhdistelmiä',
+      'Vihje laskee ensin kaikki vielä mahdolliset vastaukset (ehdokkaat), suosittelee sitten parhaiten arvattavaa nelinumeroista lukua ja kertoo, kuinka monta ehdokasta pahimmassa tapauksessa jää jäljelle – mitä pienempi luku, sitä enemmän tietoa arvaus antaa. Helppo suosittelee vain yhtä jäljellä olevaa ehdokasta; Normaali ja Vaikea valitsevat paremman arvauksen ehdokkaista tai kiinteästä aloituspoolista pahimman tapauksen mukaan (Vaikea ratkaisee tasatilanteet jakauman tasaisuudella). Syötettyäsi voit painaa Poista pyyhkiäksesi viimeisen numeron ja Aloita alusta antaa uuden tehtävän'
+    ],
+    cs: [
+      'Počítač si vymyslí čtyřciferné číslo bez opakujících se číslic (první číslice může být 0). Při každém tipu zadáte čtyřciferné číslo bez opakování a počítač odpoví ve tvaru xA yB: A znamená správnou číslici i pozici, B znamená správnou číslici na špatné pozici',
+      'Vyhrajete, když získáte 4A0B; máte nejvýše 8 tipů. Například tip 1234 dá 1A2B: jedna číslice je správně na svém místě a další číslice je v odpovědi, ale na špatném místě. Každá zpětná vazba pomáhá vyloučit nemožné kombinace',
+      'Nápověda nejprve spočítá všechny stále možné odpovědi (kandidáty), poté doporučí nejvýhodnější čtyřciferný tip a řekne, kolik kandidátů zůstane v nejhorším případě – čím menší číslo, tím více informací tip přináší. Lehká doporučí jen jednoho zbývajícího kandidáta; Střední a Těžká vyberou lepší tip z kandidátů nebo z pevného počátečního fondu podle nejhoršího případu (Těžká řeší shody rovnoměrností rozdělení). Po zadání můžete klepnout na Smazat pro smazání poslední číslice a Restart pro novou úlohu'
     ]
   },
   'lemonade': {
@@ -38252,6 +42444,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Διατηρείτε έναν πάγκο λεμονάδας για 7 ημέρες, ξεκινώντας με 40 χρυσά νομίσματα. Κάθε μέρα βλέπετε πρώτα τον καιρό και τη θερμοκρασία, μετά επιλέγετε από προεπιλογές «τεμάχια απόθεμα» και «τιμή ανά τεμάχιο» και πατάτε «Άνοιγμα» για να διακανονίσετε τη μέρα',
       'Κάθε τεμάχιο αποθέματος κοστίζει 1 χρυσό νόμισμα και ό,τι δεν πουληθεί χάνεται την ίδια μέρα· τα έσοδα ανά τεμάχιο είναι η τιμή σας. Όσο πιο ζεστός και ηλιόλουστος είναι ο καιρός, τόσο περισσότεροι θέλουν να πιουν· όσο υψηλότερη η τιμή, τόσο λιγότεροι αγοραστές - η πραγματική ζήτηση κυμαίνεται περίπου 30% πάνω και κάτω από την προβλεπόμενη τιμή',
       'Η «Υπόδειξη» είναι ο επιχειρηματικός σύμβουλος: υπολογίζει το αναμενόμενο κέρδος για όλους τους προσιτούς συνδυασμούς αποθέματος και τιμής (μέσος όρος σημείο προς σημείο της διακύμανσης ζήτησης από −30% έως +30%), προτείνει τον συνδυασμό με το μεγαλύτερο αναμενόμενο κέρδος και σας λέει την αναμενόμενη ζήτηση και το αναμενόμενο κέρδος. Με λιγότερα από 10 χρυσά νομίσματα δεν μπορείτε να αγοράσετε ξανά απόθεμα και κλείνετε νωρίτερα· μετά από 7 ημέρες, μετρητά πάνω από τα αρχικά 40 χρυσά νομίσματα σημαίνουν κέρδος και η «Επανεκκίνηση» ξεκινά νέες 7 ημέρες'
+    ],
+    fi: [
+      'Sinulla on pieni limonadikoju, joka on auki yhteensä 7 päivää, ja aloitat 40 kultakolikolla. Joka päivä katso ensin päivän sää ja lämpötila, valitse sitten valmiista vaihtoehdoista varattavien annosten määrä ja hinta per annos ja napauta Avaa liike laskeaksesi päivän',
+      'Jokainen varastoitu annos maksaa 1 kultakolikon, ja myymättömät annokset vanhenevat samana päivänä; yhden myydyn annoksen tuotto on valitsemasi hinta. Mitä kuumempi ja aurinkoisempi sää, sitä useampi haluaa juoda; mitä korkeampi hinta, sitä harvempi ostaa – todellinen kysyntä vaihtelee ennusteen ympärillä noin kolmanneksen',
+      'Vihje on liikkeen neuvonantaja: se laskee odotetun voiton kaikille maksettavissa oleville varasto- ja hintayhdistelmille (keskiarvottaen kysynnän vaihtelun −30 %:sta +30 %:iin), suosittelee korkeimman odotusarvon yhdistelmää ja kertoo odotetun kysynnän ja odotetun voiton. Alle 10 kultakolikolla et voi enää ostaa varastoa ja liike sulkeutuu etuajassa; 7 päivän jälkeen yli 40 kultakolikon käteinen on voittoa, ja Aloita alusta aloittaa uudet 7 päivää'
+    ],
+    cs: [
+      'Máte malý stánek s limonádou, celkem 7 dní otevřeno, a začínáte se 40 zlaťáky. Každý den nejprve zkontrolujte počasí a teplotu, poté z předvoleb vyberte počet porcí na sklad a cenu za porci a klepnutím na Otevřít obchod uzavřete daný den',
+      'Každá porce na sklad stojí 1 zlaťák a neprodané porce ten den propadají; výnos z jedné prodané porce je vaše cena. Čím tepleji a slunečněji, tím více lidí chce pít; čím vyšší cena, tím méně kupujících – skutečná poptávka kolísá kolem odhadu zhruba o 30 %',
+      'Nápověda je váš poradce: spočítá očekávaný zisk pro všechny dostupné kombinace skladu a ceny (zprůměrováním poptávky od −30 % do +30 %), doporučí kombinaci s nejvyšším očekávaným ziskem a ukáže očekávanou poptávku a zisk. S méně než 10 zlaťáky už nelze nakoupit a zavřete dříve; po 7 dnech je hotovost nad 40 zlaťáků ziskem a Restart začne nových 7 dní'
     ]
   },
   'whac': {
@@ -38344,6 +42546,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πατήστε «Έναρξη παιχνιδιού» για να ξεκινήσει το χρονόμετρο των 30 δευτερολέπτων. Ένας τυφλοπόντικας βγαίνει τυχαία από μία από τις 3×3 τρύπες (ποτέ δύο φορές στη σειρά από την ίδια τρύπα)· πατήστε τον όσο είναι ορατός για να κερδίσετε 1 πόντο και κρύβεται αμέσως· το πάτημα άδειας τρύπας δεν κοστίζει',
       'Μετά τα 30 δευτερόλεπτα, η επιτυχία κρίνεται από τον στόχο πόντων: Εύκολο 8, Κανονικό 12, Δύσκολο 16. Όσο υψηλότερη η δυσκολία, τόσο μικρότερος ο χρόνος παραμονής του τυφλοπόντικα (1000 / 850 / 650 χιλιοστά του δευτερολέπτου) και τόσο μικρότερο το διάστημα ως την επόμενη εμφάνιση (700 / 560 / 420 χιλιοστά του δευτερολέπτου), γι\' αυτό και οι στόχοι είναι υψηλότεροι',
       'Κάθε τυφλοπόντικας μένει ορατός λιγότερο από ένα δευτερόλεπτο - πατήστε τον 🐹 αμέσως! Η «Επανεκκίνηση» μηδενίζει τους πόντους και επιστρέφει στην κατάσταση αναμονής· στο τέλος του γύρου εμφανίζονται οι εύστοχες και άστοχες προσπάθειες, μαζί με τους πόντους και την εμπειρία που κερδίσατε'
+    ],
+    fi: [
+      'Napauta Aloita peli aloittaaksesi 30 sekunnin ajastuksen. 3×3-reikäruudukkoon ilmestyy satunnaisesti yksi myyrä (ei koskaan kaksi kertaa peräkkäin samasta reiästä); kun se pistää päänsä esiin, napauttamalla sitä saat 1 pisteen ja se vetäytyy heti; tyhjän reiän napauttaminen ei vähennä pisteitä',
+      'Kun 30 sekuntia on kulunut, läpäisy arvioidaan tavoitepisteiden mukaan: Helppo 8 pistettä, Normaali 12, Vaikea 16. Mitä vaikeampi taso, sitä lyhyempi aika myyrän näkyvissäololle (1000 / 850 / 650 ms) ja sitä lyhyempi väli seuraavaan ilmestymiseen (700 / 560 / 420 ms), joten myös tavoitepisteet ovat korkeammat',
+      'Jokainen myyrä pysyy esillä alle sekunnin – napauta 🐹 heti kun näet sen! Aloita alusta nollaa pisteet ja palauttaa alkutilaan; kierroksen päätyttyä näytetään osumat ja ohilyönnit sekä kirjataan tämän pelin pisteet ja kokemus'
+    ],
+    cs: [
+      'Klepnutím na Začít hru spustíte 30sekundový časomírač. V mřížce 3×3 děr se náhodně objeví jeden krtek (nikdy ne ze stejné díry dvakrát po sobě); když vystrčí hlavu, klepnutím na něj získáte 1 bod a hned se schová; klepnutí na prázdnou díru nic nestojí',
+      'Po 30 sekundách se úspěch posuzuje podle cílového skóre: Lehká 8 bodů, Střední 12, Těžká 16. Čím vyšší obtížnost, tím kratší doba viditelnosti krtka (1000 / 850 / 650 ms) a kratší interval do dalšího objevení (700 / 560 / 420 ms), proto jsou i cílové body vyšší',
+      'Každý krtek zůstává vidět necelou sekundu – jakmile uvidíte 🐹, hned klepněte! Restart vynuluje skóre a vrátí do stavu před spuštěním; po skončení kola se zobrazí zásahy a minutí a zaznamená se skóre a zkušenosti z této hry'
     ]
   },
   'slingshot': {
@@ -38436,6 +42648,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Αυτό είναι ένα παιχνίδι στόχων με φυσική βλήματος: 5 βέλη ανά γύρο, και κάθε στόχος έχει απόσταση d (8–20 μέτρα) και ύψος κέντρου h (μέτρα). Επιλέγετε μία γωνία από (20°,35°,45°,55°,70°) και μία ταχύτητα από (10,12,14,16,18) m/s και μετά πατάτε «Εκτόξευση»',
       'Η βαρύτητα λαμβάνεται ως 10 m/s² και η τροχιά του βέλους είναι η παραβολή y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Αντικαθιστώντας x=d παίρνετε το ύψος y του βέλους στην απόσταση του στόχου· |y−h| ≤ ανοχή σημαίνει εύστοχη βολή. Ανοχή και απαιτούμενες εύστοχες βολές: Εύκολο 0.5 μέτρα / 2 βέλη, Κανονικό 0.3 μέτρα / 3 βέλη, Δύσκολο 0.18 μέτρα / 4 βέλη',
       'Η «Υπόδειξη» είναι ο σύμβουλος φυσικής: απαριθμεί και τους 25 συνδυασμούς γωνίας × ταχύτητας, προτεραιοποιεί όσους μπορούν να πετύχουν τον στόχο, μετά επιλέγει το μικρότερο σφάλμα και σας λέει «στα d μέτρα το βέλος έχει ύψος περίπου y μέτρα, το κέντρο του στόχου h μέτρα, σφάλμα e μέτρα». Κάθε βέλος δείχνει τον συνδυασμό σας, το προβλεπόμενο ύψος, το σφάλμα και αν πέτυχε, και μετά από 5 βέλη γίνεται ο απολογισμός· η «Επανεκκίνηση» ξεκινά νέο γύρο'
+    ],
+    fi: [
+      'Tämä on projektiilifysiikan maaliammuntapeli: jokaisessa pelissä on 5 nuolta, ja kullakin nuolella on maalin etäisyys d (8–20 m) ja maalin korkeus h (m). Valitse kulma (20°, 35°, 45°, 55°, 70°) ja nopeus (10, 12, 14, 16, 18) m/s, sitten napauta Ammu',
+      'Painovoima on 10 m/s², ja nuolen rata on paraabeli y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Sijoittamalla x=d saat nuolen korkeuden y maalin etäisyydellä; |y−h| ≤ toleranssi tarkoittaa osumaa. Toleranssi ja vaadittavat osumat: Helppo 0,5 m / 2 nuolta, Normaali 0,3 m / 3, Vaikea 0,18 m / 4',
+      'Vihje on fysiikan neuvonantaja: se käy läpi kaikki 25 kulma×nopeus-yhdistelmää, valitsee ensisijaisesti osumaan yltävät ja sitten pienimmän virheen, ja kertoo, että d metrissä nuolen korkeus on noin y metriä, maalin korkeus h metriä ja virhe e metriä. Jokainen nuoli näyttää valitsemasi yhdistelmän, ennustetun korkeuden, virheen ja osumisen; 5 nuolen jälkeen lasketaan tulos; Aloita alusta aloittaa uuden pelin'
+    ],
+    cs: [
+      'Toto je fyzikální střelecká hra s projektilem: v každé hře je 5 šípů a každý cíl má vzdálenost d (8–20 m) a výšku středu h (m). Vyberte si úhel (20°, 35°, 45°, 55°, 70°) a rychlost (10, 12, 14, 16, 18) m/s, poté klepněte na Vystřelit',
+      'Gravitace je 10 m/s² a dráha šípu je parabola y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Dosazením x=d získáte výšku šípu y ve vzdálenosti cíle; |y−h| ≤ tolerance znamená zásah. Tolerance a požadované zásahy: Lehká 0,5 m / 2 šípy, Střední 0,3 m / 3, Těžká 0,18 m / 4',
+      'Nápověda je fyzikální poradce: projde všech 25 kombinací úhel×rychlost, přednostně vybere ty, které zasáhnou, pak nejmenší chybu, a řekne, že v d metrech je výška šípu přibližně y metrů, cíl h metrů a chyba e metrů. Každý šíp ukáže vaši kombinaci, předpokládanou výšku, chybu a zásah; po 5 šípech se spočítá výsledek; Restart začne novou hru'
     ]
   },
   'knight': {
@@ -38528,6 +42750,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Περιοδεία του Ίππου: ο ίππος κινείται σε σχήμα L (2 οριζόντια και 1 κάθετα ή 1 οριζόντια και 2 κάθετα) και μπορεί να πηδά πάνω από άλλα πιόνια· ξεκινώντας από το A1, κάθε κίνηση πρέπει να προσγειώνεται σε αδιάβαστο τετράγωνο και κάθε τετράγωνο να επισκέπτεται ακριβώς μία φορά. Επισκεφθείτε όλα τα τετράγωνα για να περάσετε',
       'Αν δεν υπάρχει νόμιμος προορισμός πριν καλύψετε όλο το ταμπλό, χάνετε (αδιέξοδο). Το πάτημα ενός κελιού που έχει ήδη επισκεφθεί ή που δεν αποτελεί κίνηση L δίνει μόνο προειδοποίηση χωρίς ποινή. Εύκολο: 5×5 με 25 κελιά, 5 υποδείξεις· Κανονικό: 5×5, 2 υποδείξεις· Δύσκολο: 6×6 με 36 κελιά, 1 υπόδειξη',
       'Η «Υπόδειξη» χρησιμοποιεί τον κανόνα Warnsdorff (προτεραιότητα στα κελιά με τις λιγότερες επόμενες διεξόδους) μαζί με οπισθοδρόμηση για να βρει διαδρομή που καλύπτει ό,τι απομένει από το ταμπλό και σας λέει από ποιο κελί σε ποιο κελί είναι το επόμενο άλμα και πόσα κελιά απομένουν· πατήστε το επισημασμένο κελί για να κινηθείτε. Όταν τελειώσουν οι υποδείξεις ή η θέση δεν έχει λύση, εμφανίζεται εξήγηση· η «Επανεκκίνηση» ξεκινά από την αρχή'
+    ],
+    fi: [
+      'Ratsun kierros: ratsu liikkuu L-kirjaimen muotoisesti (2 vaakaan + 1 pystyyn tai 1 vaakaan + 2 pystyyn) ja voi hypätä muiden nappuloiden yli; aloita ruudusta A1, jokaisen siirron on laskeuduttava vielä käymättömälle ruudulle ja jokainen ruutu käydään täsmälleen kerran. Kun kaikki ruudut on käyty, läpäiset',
+      'Jos laillisia siirtoja ei ole jäljellä ennen kuin koko lauta on käyty läpi, häviät (ei pääse eteenpäin). Jo käydyn ruudun tai ei-L-muotoisen ruudun napauttaminen vain varoittaa eikä vähennä siirtoja. Helppo: 5×5, yhteensä 25 ruutua, 5 vihjettä; Normaali: 5×5, 2 vihjettä; Vaikea: 6×6, yhteensä 36 ruutua, 1 vihje',
+      'Vihje käyttää Warnsdorffin sääntöä (suosi ruutuja, joista on vähiten jatkosiirtoja) ja paluuperuutusta löytääkseen reitin, joka kattaa kaikki jäljellä olevat ruudut, ja kertoo seuraavan hypyn sekä jäljellä olevien ruutujen määrän; siirry napauttamalla korostettua ruutua. Kun vihjeet loppuvat tai tilanne on ratkaisematon, siitä kerrotaan; Aloita alusta aloittaa alusta'
+    ],
+    cs: [
+      'Rytířská prohlídka: kůň se pohybuje ve tvaru L (2+1 nebo 1+2) a může skákat přes ostatní kameny; začněte na A1, každý tah musí přistát na dosud nenavštíveném políčku a každé políčko se navštíví přesně jednou. Když projdete všechna políčka, vyhrajete',
+      'Pokud před projitím celé desky neexistuje žádný povolený tah, prohráváte (uvízli jste). Klepnutí na již navštívené políčko nebo na políčko mimo tah L jen varuje a nestojí krok. Lehká: 5×5, celkem 25 políček, 5 nápověd; Střední: 5×5, 2 nápovědy; Těžká: 6×6, celkem 36 políček, 1 nápověda',
+      'Nápověda pomocí Warnsdorffova pravidla (upřednostňuje políčka s nejmenším počtem dalších tahů) a backtrackingu najde cestu pokrývající všechna zbývající políčka a řekne další skok a počet zbývajících políček; klepnutím na zvýrazněné políčko se pohnete. Když nápovědy dojdou nebo situace nemá řešení, zobrazí se zpráva; Restart začne znovu'
     ]
   },
   'n_queens': {
@@ -38620,6 +42852,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'N Βασίλισσες: τοποθετήστε N βασίλισσες σε ταμπλό N×N ώστε να μη μοιράζονται γραμμή, στήλη ή διαγώνιο (καμία βασίλισσα δεν μπορεί να βρίσκεται στην ίδια γραμμή, στήλη ή διαγώνιο με άλλη). Πατήστε άδειο κελί για να τοποθετήσετε βασίλισσα και πατήστε μια τοποθετημένη βασίλισσα για να την αφαιρέσετε· τοποθετήστε N βασίλισσες που δεν επιτίθενται μεταξύ τους για να περάσετε',
       'Αν το κελί που πατάτε δέχεται επίθεση από τοποθετημένη βασίλισσα, δείχνει ποια βασίλισσα συγκρούεται και δεν τοποθετεί τίποτα. Δυσκολία: Εύκολο 4×4 (2 λύσεις), 5 υποδείξεις· Κανονικό 6×6 (4 λύσεις), 2 υποδείξεις· Δύσκολο 8×8 (92 λύσεις), 1 υπόδειξη. Πόντοι = το τετράγωνο του αριθμού των τοποθετημένων βασιλισσών (γεμάτο ταμπλό 16 / 36 / 64)',
       'Η «Υπόδειξη» θεωρεί τις τοποθετημένες βασίλισσες σταθερές και με οπισθοδρόμηση γραμμή προς γραμμή βρίσκει λύση που συμπληρώνει και τις N γραμμές: σας λέει σε ποια στήλη να βάλετε βασίλισσα στην πρώτη άδεια γραμμή και επισημαίνει το κελί (χωρίς σύγκρουση και με δυνατότητα ολοκλήρωσης). Αν η τρέχουσα διάταξη δεν έχει λύση, προτείνει να αφαιρέσετε μερικές και να δοκιμάσετε ξανά, χωρίς να χρεώνει υπόδειξη· όταν τελειώσουν οι υποδείξεις, σας ενημερώνει. Η «Επανεκκίνηση» αδειάζει το ταμπλό'
+    ],
+    fi: [
+      'N kuningatarta: aseta N kuningatarta N×N-laudalle niin, etteivät ne ole samalla rivillä, sarakkeessa tai vinorivillä (yksikään kaksi kuningatarta ei saa olla samalla rivillä, sarakkeessa tai vinorivillä). Napauta tyhjää ruutua asettaaksesi kuningattaren, napauta asetettua kuningatarta ottaaksesi sen pois; läpäiset, kun N kuningatarta on asetettu eivätkä ne uhkaa toisiaan',
+      'Jos napautettu paikka on jo asetetun kuningattaren uhkaama, näytetään, minkä kuningattaren kanssa syntyy ristiriita, eikä nappulaa aseteta. Vaikeustasot: Helppo 4×4 (2 ratkaisua), 5 vihjettä; Normaali 6×6 (4 ratkaisua), 2 vihjettä; Vaikea 8×8 (92 ratkaisua), 1 vihje. Pisteet = asetettujen kuningatarten määrä toiseen potenssiin (täysi lauta 16 / 36 / 64)',
+      'Vihje pitää asetettuja kuningattaria kiinteinä ehtoina ja löytää riviriviltä paluuperuutuksella ratkaisun, joka täyttää kaikki N riviä: se kertoo, mihin sarakkeeseen pienimmän tyhjän rivin kuningatar pitää asettaa, ja korostaa ruudun (ei ristiriitaa asetettujen kanssa ja täydentää kaikki rivit). Jos nykyinen asetelma on jo ratkaisematon, se ehdottaa joidenkin poistamista ja yrittämistä uudelleen eikä kuluta vihjekertoja; kun vihjeet loppuvat, siitä kerrotaan. Aloita alusta tyhjentää laudan'
+    ],
+    cs: [
+      'N dam: Umístěte N dam na desku N×N tak, aby žádné nesdílely řadu, sloupec ani diagonálu (žádné dvě dámy nesmí být ve stejné řadě, sloupci ani diagonále). Klepnutím na prázdné políčko umístíte dámu, klepnutím na umístěnou dámu ji odeberete; vyhrajete, když je umístěno N dam, které se navzájem neohrožují',
+      'Pokud klepnuté místo napadá již umístěná dáma, zobrazí se, se kterou dámou je konflikt, a dáma se neumístí. Obtížnosti: Lehká 4×4 (2 řešení), 5 nápověd; Střední 6×6 (4 řešení), 2 nápovědy; Těžká 8×8 (92 řešení), 1 nápověda. Skóre = počet umístěných dam na druhou (plná deska 16 / 36 / 64)',
+      'Nápověda bere umístěné dámy jako pevné podmínky a pomocí řádkového backtrackingu najde řešení, které doplní všech N řad: řekne, do kterého sloupce umístit dámu v nejmenším prázdném řádku, a políčko zvýrazní (bez konfliktu s umístěnými a lze dokončit). Pokud je aktuální rozestavení už neřešitelné, navrhne některé dámy odebrat a zkusit znovu, aniž by se odečetla nápověda; když nápovědy dojdou, dá vědět. Restart vyčistí desku'
     ]
   },
   'monty_hall': {
@@ -38712,6 +42954,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το πρόβλημα του Μόντι Χολ: κάθε γύρος έχει 3 πόρτες, πίσω από τις οποίες κρύβονται τυχαία 1 αυτοκίνητο και 2 κατσίκες. Επιλέγετε πρώτα μια πόρτα· ο παρουσιαστής που γνωρίζει πού είναι το αυτοκίνητο ανοίγει πάντα μια άλλη πόρτα με κατσίκα πίσω της (δεν ανοίγει τη δική σας πόρτα ούτε την πόρτα του αυτοκινήτου). Μετά αποφασίζετε: να μείνετε στην αρχική πόρτα ή να αλλάξετε στην υπόλοιπη κλειστή πόρτα',
       'Μετά την αποκάλυψη καταγράφεται η νίκη ή ήττα του γύρου (η αλλαγή ή η παραμονή επιλέγεται με κουμπί), συνολικά 10 / 12 / 18 γύροι (Εύκολο / Κανονικό / Δύσκολο) και περνάτε με 5 / 8 / 12 νίκες· στο τέλος κάθε γύρου πατήστε «Επόμενος γύρος» για συνέχεια και μετά την αποκάλυψη του τελευταίου γύρου γίνεται αυτόματος απολογισμός. Πόντοι = νίκες × 10',
       'Γιατί είναι καλύτερο να αλλάξετε; Η πιθανότητα να διαλέξετε το αυτοκίνητο με την πρώτη είναι 1/3 και την κατσίκα 2/3· αν διαλέξετε αρχικά κατσίκα, ο παρουσιαστής μπορεί να ανοίξει μόνο την άλλη πόρτα με κατσίκα, άρα η υπόλοιπη πόρτα είναι σίγουρα το αυτοκίνητο. Επομένως με αλλαγή κερδίζετε με πιθανότητα 2/3, ενώ μένοντας μόνο 1/3. Η «Υπόδειξη» εξηγεί σταδιακά αυτή την πιθανότητα και προτείνει αλλαγή, με 4 / 2 / 1 υποδείξεις ανά δυσκολία· η «Επανεκκίνηση» μηδενίζει το ιστορικό και ξεκινά από την αρχή. Κάθε γύρος είναι ανεξάρτητος και τυχαίος, οπότε βραχυπρόθεσμα η τύχη μπορεί να κυμαίνεται'
+    ],
+    fi: [
+      'Monty Hallin ongelma: jokaisessa kierroksessa on 3 ovea, joiden takana on satunnaisesti 1 auto ja 2 vuohta. Valitset ensin yhden oven; juontaja, joka tietää auton paikan, avaa varmasti toisen oven, jonka takana on vuohi (ei valitsemaasi ovea eikä auto-ovea). Sen jälkeen sinun on päätettävä: pidätkö alkuperäisen ovesi vai vaihdatko jäljellä olevaan avaamattomaan oveen',
+      'Jokaisen kierroksen paljastuttua kirjataan voitto tai häviö (vaihtamisen tai pitämisen valitset painikkeella); kierroksia pelataan yhteensä 10 / 12 / 18 (Helppo / Normaali / Vaikea), ja läpäiset, kun voitat 5 / 8 / 12 kierrosta; jokaisen kierroksen jälkeen paina Seuraava kierros jatkaaksesi, ja viimeisen kierroksen paljastuttua tulos lasketaan automaattisesti. Pisteet = voitot × 10',
+      'Miksi vaihtaminen on parempi? Ensimmäisellä valinnalla auton osuu todennäköisyydellä 1/3 ja vuohen 2/3; jos valitsit vuohen, juontaja voi avata vain toisen vuohioven, joten jäljelle jäävä ovi on varmasti auto. Siksi vaihtamalla voitat todennäköisyydellä 2/3 ja pitämällä vain 1/3. Vihje selittää tämän todennäköisyyden vaiheittain ja suosittelee vaihtamista; kullakin vaikeustasolla on 4 / 2 / 1 vihjettä; Aloita alusta nollaa tilastot. Jokainen kierros on satunnainen ja riippumaton, joten lyhyellä aikavälillä tuuri voi vaihdella'
+    ],
+    cs: [
+      'Monty Hallův problém: v každém kole jsou 3 dveře, za nimiž se náhodně skrývá 1 auto a 2 kozy. Nejprve vyberete jedny dveře; moderátor, který zná polohu auta, vždy otevře jiné dveře, za nimiž je koza (ne vaše dveře ani dveře s autem). Poté se rozhodnete: ponecháte si své dveře, nebo přejdete na zbývající neotevřené dveře',
+      'Po odhalení se zaznamená výhra či prohra v daném kole (výměnu nebo ponechání zvolíte tlačítkem); hraje se celkem 10 / 12 / 18 kol (Lehká / Střední / Těžká) a projdete, když vyhrajete 5 / 8 / 12 kol; po každém kole klepněte na Další kolo pro pokračování a po odhalení posledního kola se výsledek spočítá automaticky. Skóre = výhry × 10',
+      'Proč je výměna lepší? Při prvním výběru je pravděpodobnost auta 1/3 a kozy 2/3; pokud jste vybrali kozu, moderátor může otevřít jen druhé dveře s kozou, takže zbývající dveře jsou jistě auto. Výměnou tedy vyhrajete s pravděpodobností 2/3, setrváním jen 1/3. Nápověda tuto pravděpodobnost vysvětlí po fázích a doporučí výměnu; každá obtížnost má 4 / 2 / 1 nápověd; Restart vynuluje statistiky. Každé kolo je nezávislé, krátkodobě může štěstí kolísat'
     ]
   },
   'knights_knaves': {
@@ -38804,6 +43056,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κάθε κάτοικος του νησιού είναι είτε ιππότης που λέει πάντα την αλήθεια είτε απατεώνας που λέει πάντα ψέματα· ο καθένας λέει μια πρόταση για την ταυτότητα κάποιου άλλου (π.χ. «Ο B είναι ιππότης» ή «Εγώ και ο C δεν είμαστε του ίδιου τύπου»). Τα λόγια των ιπποτών πρέπει να είναι αληθινά και των απατεώνων ψεύτικα - διαβάζοντας όλες τις δηλώσεις, η ταυτότητα του καθενός προσδιορίζεται μοναδικά',
       'Αφού ορίσετε «Ιππότης» ή «Απατεώνας» για κάθε κάτοικο, πατήστε «Υποβολή»: αν όλα είναι σωστά, περάσατε· αν κάνετε λάθος, μπορείτε να διορθώσετε και να υποβάλετε ξανά χωρίς όριο προσπαθειών. Κάθε λάθος υποβολή ή κάθε χρήση υπόδειξης μειώνει την τελική βαθμολογία κατά 15 πόντους (ελάχιστο 20 πόντους). Η δυσκολία καθορίζει το γρίφο: Εύκολο 3 άτομα και 3 δηλώσεις, 3 υποδείξεις· Κανονικό 4 άτομα και 4 δηλώσεις, 2 υποδείξεις· Δύσκολο 5 άτομα και 6 δηλώσεις, 1 υπόδειξη, με εγγυημένη μοναδική λύση σε κάθε γρίφο',
       'Η «Υπόδειξη» ονομάζει ένα άτομο που δεν έχετε κρίνει ακόμη σωστά και για το οποίο δεν έχει δοθεί υπόδειξη, λέγοντάς σας ευθέως αν είναι ιππότης ή απατεώνας - κάθε χρήση καταναλώνει μία υπόδειξη· αν έχετε κρίνει σωστά όλους, η υπόδειξη σας υπενθυμίζει να υποβάλετε. Πατώντας «Επανεκκίνηση» αλλάζετε σε νέο τυχαίο γρίφο και καθαρίζετε τις απαντήσεις. Προσοχή: τα λόγια των απατεώνων δεν πρέπει να λαμβάνονται κατά λέξη - το κλειδί είναι να θεωρείτε ως συνθήκη το «τι θα έλεγε ο καθένας» για να εξαλείψετε αντιφάσεις'
+    ],
+    fi: [
+      'Saaren jokainen asukas on joko aina totta puhuva ritari tai aina valhetta puhuva roisto; kukin sanoo yhden lauseen toistensa henkilöllisyydestä (esim. B on ritari tai minä ja C emme ole samaa tyyppiä). Ritarin lauseen on oltava tosi ja roiston väärä – luettuasi kaikki väitteet voit määrittää jokaisen henkilöllisyyden yksiselitteisesti',
+      'Kun olet valinnut jokaiselle asukkaalle joko ritari tai roisto, napauta Lähetä: jos kaikki ovat oikein, läpäiset; väärää vastausta voi muokata ja lähettää uudelleen ilman rajaa. Jokainen väärä lähetys tai käytetty vihje vähentää loppupisteitä 15 pisteellä (vähintään 20 pistettä). Vaikeustaso määrää tehtävän: Helppo 3 henkilöä, 3 lausetta, 3 vihjettä; Normaali 4 henkilöä, 4 lausetta, 2 vihjettä; Vaikea 5 henkilöä, 6 lausetta, 1 vihje, ja jokaisessa on taattu yksiselitteinen ratkaisu',
+      'Vihje nimeää yhden henkilön, jota et ole vielä arvioinut oikein etkä ole saanut hänestä vihjettä, ja kertoo suoraan, onko hän ritari vai roisto – jokainen käyttö kuluttaa yhden vihjeen; jos kaikki on jo arvioitu oikein, vihje muistuttaa lähettämään. Napauta Aloita alusta saadaksesi uuden satunnaistehtävän ja tyhjentääksesi vastaukset. Huomio: roistojen sanoja ei pidä ottaa kirjaimellisesti – kun käsittelet jokaisen henkilön mahdollista sanomista ehtona ja suljet pois ristiriidat, löydät ratkaisun'
+    ],
+    cs: [
+      'Každý obyvatel ostrova je buď rytíř, který vždy mluví pravdu, nebo padouch, který vždy lže; každý pronese jeden výrok o identitě ostatních (např. B je rytíř nebo já a C nejsme stejného typu). Výroky rytířů musí být pravdivé a padouchů nepravdivé – po přečtení všech výroků lze identitu každého jednoznačně určit',
+      'Když každému obyvateli přiřadíte rytíře nebo padoucha, klepněte na Odeslat: pokud je vše správně, vyhrajete; chybnou odpověď lze upravit a odeslat znovu bez omezení. Každé chybné odeslání nebo použitá nápověda sníží konečné skóre o 15 bodů (nejméně 20 bodů). Obtížnost určuje úlohu: Lehká 3 lidé, 3 výroky, 3 nápovědy; Střední 4 lidé, 4 výroky, 2 nápovědy; Těžká 5 lidí, 6 výroků, 1 nápověda, každá má zaručeno jediné řešení',
+      'Nápověda jmenuje jednoho člověka, kterého jste ještě neposoudili správně a na kterého jste ještě nedostali nápovědu, a přímo řekne, zda je rytíř, nebo padouch – každé použití spotřebuje jednu nápovědu; pokud už jsou všichni správně, nápověda připomene odeslání. Klepnutím na Restart získáte novou náhodnou úlohu a vymažou se odpovědi. Poznámka: slova padouchů nelze brát doslova – klíčem je brát to, co by každý řekl, jako podmínku a vylučovat rozpory'
     ]
   },
   'wythoff': {
@@ -38896,6 +43158,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το παιχνίδι του Γουάιθοφ: δύο σωροί από πέτρες ξεκινούν με ορισμένο αριθμό (Εύκολο 5 και 8, Κανονικό 9 και 14, Δύσκολο 13 και 21). Ο παίκτης που έχει σειρά πρέπει να πάρει οποιονδήποτε θετικό αριθμό πετρών από τον σωρό A, ή από τον σωρό B, ή τον ίδιο αριθμό από τους δύο σωρούς ταυτόχρονα· όποιος παίρνει την τελευταία πέτρα (ή αδειάζει και τους δύο σωρούς) κερδίζει',
       'Χειρισμός: πρώτα πατήστε «Σωρός A», «Σωρός B» ή «Και οι δύο σωροί», μετά χρησιμοποιήστε − / + για να ορίσετε την ποσότητα και πατήστε «Πάρε» για επιβεβαίωση· ο υπολογιστής απαντά στη συνέχεια. Όταν αδειάσουν οι πέτρες γίνεται άμεσος απολογισμός: αν αδειάσετε εσείς → νίκη (100 πόντοι)· αν αδειάσει ο υπολογιστής → χάνετε αυτόν τον γύρο και η βαθμολογία σας είναι οι πέτρες που πήρατε στον γύρο. Η «Επανεκκίνηση» ξεκινά νέο παιχνίδι.',
       'Γιατί είναι τόσο δύσκολο να νικήσετε τον υπολογιστή στο Δύσκολο; Όταν οι δύο σωροί διαφέρουν κατά d, η θέση όπου ο μικρότερος είναι ακριβώς ⌊d×φ⌋ (φ≈1.618) είναι θέση ήττας (θέση P), όπως (1,2), (3,5), (8,13), (12,20)· από οποιαδήποτε άλλη θέση υπάρχει πάντα κίνηση σε θέση P, ενώ από θέση P οποιαδήποτε κίνηση επιστρέφει σε θέση νίκης. Ο υπολογιστής στο Δύσκολο επιστρέφει πάντα τη θέση σε P· για να τον νικήσετε, πρέπει κι εσείς κάθε φορά να επιστρέφετε τη θέση σε P. Η «Υπόδειξη» δίνει την κερδισμένη κίνηση και εξηγεί τον τύπο· αν η θέση είναι ήδη P, σας λέει ότι δεν υπάρχει αναγκαστική νίκη. Αριθμός υποδείξεων: Εύκολο 3, Κανονικό 2, Δύσκολο 1.'
+    ],
+    fi: [
+      'Wythoffin peli: kahdessa kasassa on alussa tietty määrä kiviä (Helppo 5 ja 8, Normaali 9 ja 14, Vaikea 13 ja 21). Vuorossa olevan on otettava A-kasasta mikä tahansa positiivinen määrä, tai B-kasasta mikä tahansa positiivinen määrä, tai molemmista kasoista saman verran; se, joka ottaa viimeisen kiven (tai tyhjentää molemmat kasat), voittaa',
+      'Ohjaus: valitse ensin A-kasa, B-kasa tai Molemmat kasat, säädä sitten − / + -painikkeilla otettava määrä ja vahvista painamalla Ota; tietokone vastaa sen jälkeen. Kun kivet loppuvat, tulos lasketaan heti: jos sinä tyhjensit, läpäiset (100 pistettä); jos tietokone tyhjensi, häviät tämän pelin ja pisteesi on tässä pelissä ottamiesi kivien määrä. Aloita alusta aloittaa uuden pelin',
+      'Miksi vaikeaa tietokonetta on vaikea voittaa? Kun kasojen ero on d, tilanne, jossa pienempi on täsmälleen ⌊d×φ⌋ (φ≈1,618), on häviöasema (P-asema), esimerkiksi (1,2), (3,5), (8,13), (12,20); muista tilanteista pääsee aina yhdellä siirrolla P-asemaan, kun taas P-asemasta mikä tahansa siirto palauttaa voittavaan tilanteeseen. Vaikea tietokone palauttaa tilanteen joka siirrolla P-asemaan; voittaaksesi sen sinunkin on palautettava tilanne joka siirrolla P-asemaan. Vihje antaa voittavan siirron ja selittää kaavan; jos tilanne on jo P-asema, se kertoo, ettei voittavaa siirtoa ole. Vihjeiden määrä: Helppo 3, Normaali 2, Vaikea 1'
+    ],
+    cs: [
+      'Wythoffova hra: dvě hromádky na začátku obsahují určitý počet kamenů (Lehká 5 a 8, Střední 9 a 14, Těžká 13 a 21). Hráč na tahu musí odebrat libovolný kladný počet z hromádky A, nebo z hromádky B, nebo stejný počet z obou hromádek; kdo vezme poslední kámen (nebo vyprázdní obě hromádky), vyhrává',
+      'Ovládání: nejprve klepněte na A-hromádka, B-hromádka nebo Obě hromádky, poté tlačítky − / + nastavte odebírané množství a potvrďte klepnutím na Odebrat; počítač poté odpoví. Když kameny dojdou, výsledek se spočítá okamžitě: pokud jste je vyprázdnili vy, vyhráváte (100 bodů); pokud je vyprázdnil počítač, tuto hru prohráváte a vaše skóre je počet kamenů, které jste v této hře odebrali. Restart začne novou hru',
+      'Proč je těžký počítač těžké porazit? Když se hromádky liší o d, pozice, kde menší hodnota je přesně ⌊d×φ⌋ (φ≈1,618), je prohrávající pozicí (P-pozice), např. (1,2), (3,5), (8,13), (12,20); z každé jiné pozice lze jedním tahem dojít do P-pozice, zatímco z P-pozice jakýkoli tah vrátí hru do vyhrávající pozice. Těžký počítač vždy vrací pozici do P; abyste ho porazili, musíte každým tahem také vracet pozici do P. Nápověda ukáže vítězný tah a vysvětlí vzorec; pokud už jde o P-pozici, sdělí, že vítězný tah neexistuje. Počet nápověd: Lehká 3, Střední 2, Těžká 1'
     ]
   },
   'euclid': {
@@ -38988,6 +43260,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Το παιχνίδι του Ευκλείδη: δύο αριθμοί ξεκινούν ως (7,2) Εύκολο, (12,5) Κανονικό, (18,5) Δύσκολο. Κάθε κίνηση αφαιρεί από τον μεγαλύτερο οποιοδήποτε θετικό πολλαπλάσιο του μικρότερου (1 φορά, 2 φορές... μέχρι το αποτέλεσμα να μη είναι αρνητικό)· όταν ένας αριθμός γίνει 0, ο παίκτης που έκανε αυτή την κίνηση κερδίζει αμέσως',
       'Χειρισμός: η οθόνη εμφανίζει όλα τα τρέχοντα έγκυρα κουμπιά πολλαπλασίου (π.χ. «Αφαίρεση 1 φορά», «Αφαίρεση 2 φορές»)· πατήστε ένα κουμπί για να κάνετε μια κίνηση και ο υπολογιστής απαντά στη συνέχεια. Όταν ένας αριθμός γίνει 0 γίνεται ο απολογισμός: αν τον μηδενίσετε εσείς → νίκη (100 πόντοι)· αν τον μηδενίσει ο υπολογιστής → χάνετε αυτόν τον γύρο και η βαθμολογία = οι κινήσεις σας × 10. Η «Επανεκκίνηση» ξεκινά νέο παιχνίδι.',
       'Γιατί σχετίζεται με τη χρυσή αναλογία; Όταν οι δύο αριθμοί είναι άνισοι και ο μεγάλος / ο μικρός < φ (φ≈1.618), είναι θέση ήττας: τότε μπορείτε μόνο να αφαιρέσετε 1 φορά, κάτι που δίνει τη θέση νίκης στον αντίπαλο· όσο ο μεγάλος / ο μικρός ≥ φ, υπάρχει πάντα κίνηση αφαίρεσης κάποιου πολλαπλασίου που επιστρέφει τη θέση σε θέση ήττας. Ο υπολογιστής στο Δύσκολο κάνει πάντα αυτή την κίνηση· η «Υπόδειξη» δίνει το πολλαπλάσιο που πρέπει να αφαιρεθεί και εξηγεί τη συνθήκη του λόγου· αν ο μεγάλος είναι ακριβώς ακέραιο πολλαπλάσιο του μικρού, η υπόδειξη σας λέει να αφαιρέσετε κατευθείαν ως το 0 για να κερδίσετε. Αριθμός υποδείξεων: Εύκολο 3, Κανονικό 2, Δύσκολο 1.'
+    ],
+    fi: [
+      'Eukleideen peli: aloitusparit ovat (7,2) helppo, (12,5) normaali, (18,5) vaikea. Jokaisella siirrolla suuremmasta luvusta saa vähentää pienemmän minkä tahansa positiivisen monikerran (1×, 2×… kunnes tulos ei ole negatiivinen); kun toinen luku saadaan nollaan, siirron tekijä voittaa heti',
+      'Ohjaus: käyttöliittymä listaa kaikki tämänhetkiset lailliset monikertapainikkeet (esim. Vähennä 1×, Vähennä 2×); painikkeen napauttaminen tekee yhden siirron, jonka jälkeen tietokone vastaa. Kun luku saadaan nollaan, tulos lasketaan: jos sinä veit nollaan, läpäiset (100 pistettä); jos tietokone vei nollaan, häviät tämän pelin ja pisteesi on tässä pelissä tekemiesi siirtojen määrä × 10. Aloita alusta aloittaa uuden pelin',
+      'Miksi tämä liittyy kultaiseen leikkaukseen? Kun luvut ovat erisuuruiset ja suurempi / pienempi < φ (φ≈1,618), on häviöasema: silloin voi vähentää vain 1×, ja se antaa voittavan aseman vastustajalle; aina kun suurempi / pienempi ≥ φ, on olemassa siirto, jolla voi vähentää sopivan monikerran ja palauttaa tilanteen häviöasemaan. Vaikea tietokone tekee tämän siirron joka kerta; Vihje kertoo vähennettävän monikerran ja selittää suhde-ehdon; jos suurempi on täsmälleen pienemmän kokonaislukumonikerta, vihje muistuttaa vähentämään suoraan nollaan ja voittamaan. Vihjeiden määrä: Helppo 3, Normaali 2, Vaikea 1'
+    ],
+    cs: [
+      'Euklidova hra: počáteční dvojice jsou (7,2) lehká, (12,5) střední, (18,5) těžká. V každém tahu lze od většího čísla odečíst libovolný kladný násobek menšího (1×, 2×… dokud výsledek není záporný); když jedno číslo klesne na 0, hráč, který tah provedl, okamžitě vyhrává',
+      'Ovládání: rozhraní vypíše všechny aktuálně povolené násobkové tlačítka (např. Odečíst 1×, Odečíst 2×); klepnutím na tlačítko provedete tah a počítač poté odpoví. Když číslo klesne na 0, výsledek se spočítá: pokud jste na 0 dostali vy, vyhráváte (100 bodů); pokud na 0 dostal počítač, tuto hru prohráváte a vaše skóre = počet tahů, které jste v této hře udělali × 10. Restart začne novou hru',
+      'Proč to souvisí se zlatým řezem? Když jsou čísla různá a větší / menší < φ (φ≈1,618), jde o prohrávající pozici: lze odečíst jen 1×, což soupeři předá vyhrávající pozici; kdykoli je větší / menší ≥ φ, existuje tah, kterým lze odečíst vhodný násobek a vrátit pozici do prohrávající. Těžký počítač tento tah dělá vždy; Nápověda ukáže násobek a vysvětlí podmínku poměru; pokud je větší přesným celočíselným násobkem menšího, nápověda připomene odečíst rovnou na 0 a vyhrát. Počet nápověd: Lehká 3, Střední 2, Těžká 1'
     ]
   },
   'goofspiel': {
@@ -39080,6 +43362,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Πόλεμος προσφορών (Goofspiel, παιχνίδι καρτών καθαρής στρατηγικής): κάθε παίκτης έχει κάρτες προσφοράς 1..N και οι κάρτες βραβείου 1..N ανακατεύονται και αποκαλύπτονται μία ανά γύρο. Σε κάθε γύρο και οι δύο παίζουν κρυφά μία αχρησιμοποίητη κάρτα προσφοράς: η υψηλότερη προσφορά κερδίζει τους πόντους του βραβείου του γύρου, η ισοπαλία δεν δίνει πόντους σε κανέναν και οι χρησιμοποιημένες κάρτες πετιούνται. Μετά από N γύρους, κερδίζει όποιος έχει μεγαλύτερο σύνολο· η ισοπαλία δεν είναι νίκη. Δυσκολία: Εύκολο N=5 / 3 υποδείξεις / ο υπολογιστής προσφέρει τυχαία· Κανονικό N=7 / 2 υποδείξεις / ο υπολογιστής παίζει την κάρτα πιο κοντά στην αξία του βραβείου του γύρου· Δύσκολο N=9 / 1 υπόδειξη / ο υπολογιστής παίζει την κάρτα πιο κοντά στο «βραβείο γύρου × άθροισμα δικών του υπόλοιπων καρτών προσφοράς ÷ άθροισμα υπόλοιπων βραβείων»',
       'Χειρισμός: στη σειρά σας πατήστε ένα κουμπί «Προσφορά N» για να κάνετε την προσφορά σας· έπειτα εμφανίζονται τι έπαιξαν εσείς και ο υπολογιστής στον γύρο, ποιος κέρδισε το βραβείο και το τρέχον σκορ. Αν δεν είναι ο τελευταίος γύρος, πατήστε «Επόμενος γύρος» για να αποκαλυφθεί η επόμενη κάρτα βραβείου. Η σειρά μεγέθους των καρτών βραβείου και η σειρά αποκάλυψης είναι τυχαίες· οι χρησιμοποιημένες κάρτες προσφοράς πετιούνται. Το κουμπί υπόδειξης προτείνει την καλύτερη κάρτα για αυτόν τον γύρο με βάση τις υπόλοιπες κάρτες σας και το άθροισμα των υπόλοιπων βραβείων (κάθε υπόδειξη καταναλώνει μία χρήση). Η «Επανεκκίνηση» ξεκινά από την αρχή και ανακατεύει ξανά τις κάρτες βραβείου.',
       'Μικρή στρατηγική: πρέπει να προσφέρετε περισσότερο από τον υπολογιστή για να πάρετε το βραβείο, και η ισοπαλία δεν δίνει πόντους σε κανέναν. Τα βραβεία υψηλής αξίας αξίζουν υψηλή προσφορά, αλλά οι μεγάλες κάρτες λιγοστεύουν: αν περιμένετε να χάσετε από τον υπολογιστή σε αυτόν τον γύρο, μπορείτε να παίξετε τη μικρότερη κάρτα για να περιορίσετε τη ζημιά και να κρατήσετε τις μεγάλες για μεγαλύτερα βραβεία· αντίστροφα, αφού διαβάσετε το μοτίβο του υπολογιστή, μπορείτε να πάρετε ένα βραβείο με τη μικρότερη κάρτα που τον ξεπερνά κατά ένα. Ο υπολογιστής προσφέρει μόνο με βάση δημόσιες πληροφορίες (το βραβείο του γύρου, το άθροισμα των υπόλοιπων βραβείων, τις δικές του υπόλοιπες κάρτες) και δεν κρυφοκοιτάει την επιλογή σας· ούτε η υπόδειξη αποκαλύπτει τι θα προσφέρει κρυφά ο υπολογιστής, μόνο προτείνει με βάση τις δικές σας υπόλοιπες κάρτες.'
+    ],
+    fi: [
+      'Tarjouskilpailu (Goofspiel, puhdas strategiakorttipeli): kummallakin pelaajalla on tarjouskortit 1..N, ja palkintokortit 1..N sekoitetaan ja paljastetaan yksi per kierros. Jokaisella kierroksella molemmat pelaavat salaa yhden käyttämättömän tarjouskortin: korkeampi tarjous voittaa kierroksen palkintopisteet, tasapelistä ei kumpikaan saa pisteitä, ja käytetyt kortit poistetaan. N kierroksen jälkeen suuremman kokonaispistemäärän saanut voittaa; tasapeli ei ole voitto. Vaikeustasot: Helppo N=5 / 3 vihjettä / tietokone tarjoaa satunnaisesti; Normaali N=7 / 2 vihjettä / tietokone tarjoaa lähimpänä kierroksen palkintoarvoa olevan kortin; Vaikea N=9 / 1 vihje / tietokone tarjoaa lähimpänä arvoa (kierroksen palkinto × omien jäljellä olevien tarjouskorttien summa ÷ jäljellä olevien palkintojen summa) olevan kortin',
+      'Ohjaus: kun on sinun vuorosi, napauta yhtä Tarjoa N -painiketta tehdäksesi tarjouksen; sen jälkeen näytetään, mitä sinä ja tietokone tarjositte tällä kierroksella, kuka voitti palkinnon ja tämänhetkinen tilanne. Jos kierros ei ole viimeinen, napauta Seuraava kierros paljastaaksesi seuraavan palkintokortin. Palkintokorttien suuruusjärjestys ja paljastusjärjestys ovat satunnaisia; käytetyt tarjouskortit poistetaan. Vihjepainike ehdottaa parasta tarjousta tälle kierrokselle jäljellä olevien korttiesi ja jäljellä olevan palkintosumman perusteella (jokainen käyttö kuluttaa yhden vihjeen). Aloita alusta aloittaa alusta ja sekoittaa palkintokortit uudelleen',
+      'Pieni strategia: saadaksesi palkinnon sinun on tarjottava enemmän kuin tietokone, ja tasapelistä ei kumpikaan saa pisteitä. Korkea palkinto kannattaa ostaa korkealla tarjouksella, mutta suuria kortteja on rajallinen määrä: jos arvelet häviäväsi tämän kierroksen tietokoneelle, voit pelata pienimmän kortin ja rajoittaa tappiota säästääksesi suuret kortit arvokkaampiin palkintoihin; toisaalta, kun olet oppinut tietokoneen säännön, voit napata palkinnon pienimmällä kortilla, joka voittaa sen yhdellä pykälällä. Tietokone käyttää vain julkista tietoa (tämän kierroksen palkinto, jäljellä olevien palkintojen summa, omat jäljellä olevat korttinsa) eikä kurki tämän kierroksen valintaasi; myöskään vihje ei käytä muuta kuin omia jäljellä olevia korttejasi eikä paljasta tietokoneen salaista tarjousta'
+    ],
+    cs: [
+      'Dražební válka (Goofspiel, čistě strategická karetní hra): každý hráč má nabídkové karty 1..N a cenové karty 1..N se zamíchají a odhalují jedna za kolo. V každém kole oba tajně vyloží jednu nepoužitou nabídkovou kartu: vyšší nabídka získá body ceny kola, remíza nedá nikomu nic a použité karty se odkládají. Po N kolech vyhrává vyšší celkový součet; remíza není výhra. Obtížnost: Lehká N=5 / 3 nápovědy / počítač nabízí náhodně; Střední N=7 / 2 nápovědy / počítač nabídne kartu nejbližší hodnotě ceny kola; Těžká N=9 / 1 nápověda / počítač nabídne kartu nejbližší hodnotě (cena kola × součet vlastních zbývajících nabídkových karet ÷ součet zbývajících cen)',
+      'Ovládání: když jste na tahu, klepněte na jedno tlačítko Nabídnout N a proveďte nabídku; poté se ukáže, co jste vy a počítač v tomto kole nabídli, kdo získal cenu, a aktuální skóre. Pokud nejde o poslední kolo, klepněte na Další kolo a odhalte další cenovou kartu. Pořadí cenových karet a pořadí odhalování jsou náhodné; použité nabídky se odkládají. Tlačítko nápovědy navrhne nejlepší nabídku pro toto kolo podle vašich zbývajících karet a zbývajícího součtu cen (každé použití spotřebuje jednu nápovědu). Restart začne znovu a znovu zamíchá cenové karty',
+      'Malá strategie: abyste získali cenu, musíte nabídnout více než počítač; remíza nedá nikomu nic. Vysoká cena stojí za vysokou nabídku, ale velkých karet je omezeně: pokud v tomto kole očekáváte prohru s počítačem, můžete zahrát nejmenší kartu a omezit ztrátu, abyste velké karty ušetřili na větší ceny; naopak, když pochopíte pravidlo počítače, můžete cenu sebrat nejmenší kartou, která ho porazí o jeden stupeň. Počítač používá jen veřejné informace (cena tohoto kola, součet zbývajících cen, vlastní zbývající karty) a nikdy nevidí vaši aktuální volbu; ani nápověda nepoužívá nic jiného než vaše vlastní zbývající karty a neprozradí počítačovu tajnou nabídku'
     ]
   },
   'hearts': {
@@ -39172,6 +43464,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Χαρτιά (Hearts, παραλλαγή χωρίς πάσα): 4 παίκτες (εσείς + 3 υπολογιστές), 52 κάρτες με 13 κάρτες ο καθένας, συνολικά 13 λεβέ. Σε κάθε λεβέ ο καθένας παίζει μία κάρτα και πρέπει να ακολουθήσει το χρώμα της πρώτης κάρτας· αν δεν έχει αυτό το χρώμα μπορεί να πετάξει όποια κάρτα θέλει. Κάθε κούπα έχει ποινή 1 πόντο και η ντάμα μπαστούνι ποινή 13 πόντους· όσο λιγότεροι οι πόντοι ποινής τόσο καλύτερα.',
       'Ειδικοί κανόνες: ο παίκτης που κρατά το ♣2 ανοίγει το πρώτο λεβέ με ♣2· στο πρώτο λεβέ δεν επιτρέπεται κούπα ή ντάμα μπαστούνι (εκτός αν έχει μόνο κάρτες ποινής). Οι κούπες μπορούν να ανοιχθούν μόνο αφού «σπάσουν» πετώντας μία φορά κούπα (επιτρέπεται αν έχετε μόνο κούπες). Αν ο ίδιος παίκτης μαζέψει και τις 13 κούπες και τη ντάμα μπαστούνι (αρχικά 26 πόντοι), ενεργοποιείται το «μαζεύω δεκατρείς»: παίρνει 0 πόντους και οι άλλοι τρεις παίρνουν 26 πόντους ο καθένας.',
       'Χειρισμός και βαθμολογία: το πάνω μέρος δείχνει τον αριθμό του τρέχοντος λεβέ, τους ζωντανούς πόντους ποινής σας και τις υπόλοιπες υποδείξεις. Μπορείτε να πατήσετε κάρτα μόνο στη σειρά σας: οι φωτεινές μωβ κάρτες είναι νόμιμες, οι γκρι δεν επιτρέπονται τώρα (υποχρέωση να ακολουθήσετε το πρώτο χρώμα κ.λπ.). Η «Υπόδειξη» προτείνει κάρτα με την ίδια στρατηγική με τον υπολογιστή στο Δύσκολο και εξηγεί τον λόγο (ακολούθηση, πέταμα ή άνοιγμα), με χρήσεις Εύκολο 3 / Κανονικό 2 / Δύσκολο 1· η «Επανεκκίνηση» μοιράζει ξανά. Μετά από 13 λεβέ κερδίζει ο παίκτης με τη μικρότερη ποινή, και ισοπαλία στην τελευταία θέση επίσης περνά· πόντοι = max(20, 100 − 5 × τελική ποινή σας). Ο υπολογιστής παίζει μόνο με βάση το χέρι του και τη δημόσια κατάσταση του παιχνιδιού, χωρίς να κρυφοκοιτάει τις κάρτες σας.'
+    ],
+    fi: [
+      'Hearts (versio ilman korttien vaihtoa): 4 pelaajaa (sinä + 3 tietokonetta), 52 korttia, 13 korttia kullekin, yhteensä 13 tikkiä. Jokaisessa tikissä kukin pelaa yhden kortin ja hänen on seurattava avauskortin maata; jos hänellä ei ole sitä maata, hän voi heittää minkä tahansa kortin. Jokainen hertta on 1 rangaistuspiste ja patakuningatar 13 pistettä; mitä pienempi rangaistussumma, sitä parempi',
+      'Erikoissäännöt: ♣2:n haltija avaa ensimmäisen tikin pelaamalla ♣2:n; ensimmäisessä tikissä ei saa pelata herttaa eikä patakuningatarta (paitsi jos kädessä on vain rangaistuskortteja). Hertat ovat rikki vasta, kun ne on heitetty kerran, minkä jälkeen hertan saa avata (jos kädessä on vain herttoja, se on sallittua). Jos sama pelaaja kerää kaikki 13 herttaa ja patakuningattaren (alkuperäiset 26 pistettä), syntyy tilanne, jossa hän saa 0 pistettä ja muut kolme saavat 26 pistettä',
+      'Ohjaus ja pisteytys: yläreunassa näkyvät tämänhetkinen tikki, reaaliaikainen rangaistussummasi ja vihjeiden määrä. Voit napauttaa kortteja vain omalla vuorollasi: kirkkaan violetit kortit ovat laillisia pelattavia kortteja ja harmaat ovat kortteja, joita et voi nyt pelata (esim. avausmaan seuraamisvelvoite). Vihje ehdottaa tähän siirtoon korttia samalla strategialla kuin vaikea tietokone ja selittää syyn (seuraaminen, heittäminen tai avaaminen); vihjeitä on Helppo 3 / Normaali 2 / Vaikea 1; Aloita alusta jakaa kortit uudelleen. 13 tikin jälkeen pienimmän rangaistussumman saanut voittaa, ja tasatilanne pienimmästä myös läpäisee; pisteet = max(20, 100 − 5 × lopullinen rangaistussummasi). Tietokone pelaa vain oman kätensä ja julkisen pelitilanteen perusteella eikä kurki korttejasi'
+    ],
+    cs: [
+      'Hearts (varianta bez předávání karet): 4 hráči (vy + 3 počítače), 52 karet, 13 každému, celkem 13 zdvihů. V každém zdvihu každý zahraje jednu kartu a musí se držet barvy první karty; pokud danou barvu nemá, může odhodit libovolnou kartu. Každé srdce je 1 trestný bod, pikovou dámu 13 bodů; čím nižší součet trestných bodů, tím lépe',
+      'Zvláštní pravidla: držitel ♣2 zahajuje první zdvih vyložením ♣2; v prvním zdvihu nelze hrát srdce ani pikovou dámu (ledaže v ruce zbývají jen trestné karty). Srdce jsou zlomená poté, co byla jednou odhozena, a pak lze srdcem zahajovat (pokud vám zbývají jen srdce, je to dovoleno). Pokud jeden hráč posbírá všech 13 srdcí a pikovou dámu (původních 26 bodů), nastane situace, kdy získá 0 bodů a ostatní tři dostanou po 26 bodech',
+      'Ovládání a bodování: nahoře se zobrazuje číslo aktuálního zdvihu, váš průběžný trestný součet a počet nápověd. Karty můžete klepat jen ve svém tahu: světle fialové jsou povolené karty, šedé jsou karty, které teď nelze zahrát (např. kvůli povinnosti držet barvu). Nápověda navrhne kartu pro tento tah se stejnou strategií jako těžký počítač a vysvětlí důvod (následovat, odhodit nebo zahájit); nápovědy: Lehká 3 / Střední 2 / Těžká 1; Restart znovu rozdá. Po 13 zdvizích vyhrává nejnižší trestný součet, shoda na nejnižším také prochází; skóre = max(20, 100 − 5 × váš konečný trestný součet). Počítač hraje jen ze své ruky a veřejného stavu hry, nenahlíží vám do karet'
     ]
   },
   'kayles': {
@@ -39264,6 +43566,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κανόνας: 13 κορύνες μπόουλινγκ σε μια σειρά, αριθμημένες 1..13 από αριστερά προς δεξιά. Εσείς και ο υπολογιστής εναλλάσσεστε: σε κάθε σειρά μπορείτε να ρίξετε 1 όρθια κορύνα ή 2 γειτονικές όρθιες κορύνες (αν τις χωρίζει πεσμένη κορύνα δεν θεωρούνται γειτονικές). Όποιος ρίξει την τελευταία κορύνα κερδίζει - δεν υπάρχουν ισοπαλίες ούτε άλλος τρόπος βαθμολόγησης.',
       'Χειρισμός και δυσκολία: στη σειρά σας, στο κάτω μέρος εμφανίζονται όλες οι τρέχουσες νόμιμες κινήσεις: μία κορύνα «Ρίξε 5» ή δύο γειτονικές «Ρίξε 8+9»· πατήστε μία φορά για να εκτελεστεί. Το πάνω μέρος δείχνει πόσες κορύνες έχουν πέσει, τη σειρά και τον αριθμό υποδείξεων· η «Υπόδειξη» δίνει την καλύτερη κίνηση με την ακριβή ανάλυση του Δύσκολου και την εξηγεί· η «Επανεκκίνηση» ξεκινά από την αρχή. Ο υπολογιστής στο Εύκολο παίζει εντελώς τυχαία (3 υποδείξεις)· στο Κανονικό είναι άπληστος: αν υπάρχει γειτονικό ζευγάρι ρίχνει το αριστερότερο ζευγάρι, αλλιώς την αριστερότερη μονή κορύνα (2 υποδείξεις)· στο Δύσκολο ο υπολογιστής και οι υποδείξεις χρησιμοποιούν τιμές Sprague–Grundy (1 υπόδειξη).',
       'Στρατηγική και βαθμολογία: χωρίστε τις όρθιες κορύνες σε συνεχόμενα τμήματα· κάθε τμήμα μήκους n έχει σταθερή τιμή SG g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Η τιμή SG ολόκληρης της θέσης είναι το XOR των τιμών g των τμημάτων. XOR 0 είναι «θέση ήττας»: όποιος βρεθεί αντιμέτωπος με 0 θα χάσει τελικά αν ο αντίπαλος δεν κάνει λάθος. Στην αρχή, η τιμή SG των 13 κορυνών είναι 1, άρα ο πρώτος παίκτης έχει κερδισμένη κίνηση - ρίχνοντας την κορύνα 3, 5, 7, 9 ή 11 αφήνει 0 στον αντίπαλο (η υπόδειξη στο Δύσκολο επιλέγει την αριστερότερη, την 3). Μετά από κάθε κίνηση, προσπαθήστε να αφήσετε XOR 0 στον αντίπαλο· αν δεν υπάρχει τέτοια κίνηση, επιλέξτε αυτή που δίνει στον αντίπαλο το μικρότερο XOR. Νίκη = 100 πόντοι, ήττα = 20 πόντοι.'
+    ],
+    fi: [
+      'Säännöt: rivissä on 13 keilaa, numerot 1..13 vasemmalta oikealle. Sinä ja tietokone pelaatte vuorotellen: jokaisella vuorolla voi kaataa 1 pystyssä olevan keilan tai 2 vierekkäistä pystyssä olevaa keilaa (jos välissä on jo kaatunut keila, ne eivät ole vierekkäisiä). Se, joka kaataa viimeisen keilan, voittaa – tasapeliä ei ole eikä muita pisteytystapoja',
+      'Ohjaus ja vaikeustaso: kun on sinun vuorosi, alhaalla listataan kaikki lailliset siirrot: yksittäinen keila Kaada 5 tai vierekkäinen pari Kaada 8+9; napauttamalla siirto suoritetaan. Yläreunassa näkyvät kaatuneiden määrä, tämänhetkinen vuoro ja vihjeiden määrä; Vihje antaa vaikean tason eksaktin analyysin parhaan siirron ja selittää sen; Aloita alusta aloittaa alusta. Helppo: tietokone on täysin satunnainen (3 vihjettä); Normaali: ahne – jos vierekkäisiä pareja on, kaataa vasemmanpuoleisimman parin, muuten vasemmanpuoleisimman yksittäisen (2 vihjettä); Vaikea: tietokone ja vihjeet käyttävät Sprague–Grundy-arvoja (1 vihje)',
+      'Strategia ja pisteytys: jaa pystyssä olevat keilat peräkkäisiin jaksoihin; kunkin jakson pituudella n on kiinteä SG-arvo g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Koko aseman SG-arvo on jaksojen g-arvojen XOR-summa. XOR 0 on häviöasema: se, joka joutuu kohtaamaan 0:n, häviää lopulta, jos vastustaja ei tee virheitä. Alussa 13 keilan SG-arvo on 1, joten ensimmäisellä pelaajalla on voittosiirtoja – keilan 3, 5, 7, 9 tai 11 kaataminen jättää vastustajalle 0:n (vaikea vihje valitsee vasemmanpuoleisimman eli 3:n). Pyri jokaisen siirron jälkeen jättämään vastustajalle XOR 0; jos sellaista siirtoa ei ole, valitse siirto, joka antaa vastustajalle pienimmän XOR-arvon. Voitosta 100 pistettä, häviöstä 20 pistettä'
+    ],
+    cs: [
+      'Pravidla: v řadě je 13 kuželek, očíslovaných 1..13 zleva doprava. Vy a počítač se střídáte: v každém tahu můžete srazit 1 stojící kuželku nebo 2 sousední stojící kuželky (mezi nimiž je sražená kuželka, už nejsou sousední). Kdo srazí poslední kuželku, vyhrává – remízy neexistují a jiné bodování není',
+      'Ovládání a obtížnost: ve svém tahu se dole vypíšou všechny povolené tahy: jednotlivá kuželka Srazit 5 nebo sousední dvojice Srazit 8+9; klepnutím se tah provede. Nahoře se zobrazuje počet sražených, aktuální kolo a počet nápověd; Nápověda dá nejlepší tah podle přesné analýzy těžké úrovně a vysvětlí ho; Restart začne znovu. Lehká: počítač je zcela náhodný (3 nápovědy); Střední: chamtivý – pokud existuje sousední dvojice, srazí nejlevější pár, jinak nejlevější jednotlivou kuželku (2 nápovědy); Těžká: počítač a nápovědy používají Spragueovy–Grundyho hodnoty (1 nápověda)',
+      'Strategie a bodování: rozdělte stojící kuželky na souvislé úseky. Pro úsek délky n platí pevná SG hodnota g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. SG celé pozice je XOR součet g hodnot úseků. XOR 0 je prohrávající pozice: kdo čelí 0, nakonec prohraje, pokud soupeř nechybuje. Na začátku má 13 kuželek SG=1, takže první hráč má vítězné tahy – sražení kuželky 3, 5, 7, 9 nebo 11 nechá soupeři 0 (těžká nápověda vybere nejlevější, tedy 3). Po každém tahu se snažte nechat soupeři XOR 0; pokud to nejde, vyberte tah, který soupeři dá nejmenší XOR. Výhra 100 bodů, prohra 20 bodů'
     ]
   },
   'chopsticks': {
@@ -39356,6 +43668,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κανόνες: κάθε παίκτης έχει δύο χέρια, το καθένα ξεκινά με 1. Εναλλάξ: Επίθεση - αγγίξτε ένα ζωντανό χέρι του αντιπάλου με ένα δικό σας ζωντανό χέρι· το χέρι που αγγίχθηκε προσθέτει την τιμή του δικού σας χεριού και αν φτάσει 5 ή περισσότερο πεθαίνει και γίνεται 0· Μοίρασμα - όταν και τα δύο χέρια είναι ζωντανά, το συνολικό άθροισμα των δακτύλων μπορεί να ξαναμοιραστεί σε δύο χέρια με τουλάχιστον 1 και το πολύ 4 το καθένα (π.χ. 2+2 μπορεί να γίνει 1+3, 2+3 μπορεί να γίνει 1+4)· αποτέλεσμα ίδιο με το τρέχον δεν μετράει ως κίνηση. Τα νεκρά χέρια δεν επιτίθενται, δεν δέχονται επίθεση και δεν ανασταίνονται με μοίρασμα. Ο παίκτης με νεκρά και τα δύο χέρια χάνει· η κίνηση που σκοτώνει και τα δύο χέρια του αντιπάλου κερδίζει αμέσως. Αν η ίδια θέση (ίδιος παίκτης να παίζει, και τα τέσσερα χέρια ίδια) εμφανιστεί για τρίτη φορά, είναι ισοπαλία.',
       'Χειρισμός και δυσκολία: στη σειρά σας, στο κάτω μέρος εμφανίζονται όλες οι νόμιμες κινήσεις: A→B σημαίνει χρησιμοποιείς το χέρι A σου για να χτυπήσεις το χέρι B του αντιπάλου, ⇄x+y σημαίνει μοίρασμα σε x και y· πατήστε το κουμπί για να εκτελεστεί. Το πάνω μέρος δείχνει τις τιμές των χεριών και των δύο παικτών (0 = νεκρό χέρι), τη σειρά και τον αριθμό υποδείξεων. Το Εύκολο επιλέγει τυχαία νόμιμη κίνηση (3 υποδείξεις)· το Κανονικό είναι άπληστος: αν μπορεί να σκοτώσει ένα χέρι του αντιπάλου, προτεραιοποιεί να σκοτώσει το χέρι με τη μεγαλύτερη αξία (ελαχιστοποιώντας το άθροισμα των υπόλοιπων χεριών του αντιπάλου), αλλιώς ακολουθεί σταθερή σειρά (πρώτα επίθεση, μετά μοίρασμα, μικρότερες τιμές πρώτες) (2 υποδείξεις)· το Δύσκολο και οι υποδείξεις χρησιμοποιούν πλήρη και ακριβή ανάδρομη ανάλυση νίκης/ήττας (1 υπόδειξη). Η «Υπόδειξη» εξηγεί αν μετά από αυτή την κίνηση ο αντίπαλος είναι καταδικασμένος ή μπορεί ακόμη να κερδίσει· η «Επανεκκίνηση» ξεκινά από την αρχή.',
       'Στρατηγική και βαθμολογία: και οι 225 νόμιμες θέσεις (τα δύο χέρια κάθε παίκτη ταξινομημένα από μικρότερο σε μεγαλύτερο, τιμές 0–4) χωρίζονται σε θέσεις νίκης ή ήττας, χωρίς θεωρητικές ισοπαλίες: 160 θέσεις νίκης και 65 θέσεις ήττας. Η αρχική θέση (1,1) εναντίον (1,1) είναι θέση ήττας: ο πρώτος έχει μόνο την κίνηση 1→1 και μετά ο αντίπαλος έχει απάντηση που κερδίζει - άρα ο υπολογιστής στο Δύσκολο κερδίζει ως πρώτος· για να νιώσετε τη νίκη, επιλέξτε υπολογιστή Κανονικό ή Εύκολο. Κεντρική ιδέα: κάθε φορά προσπαθήστε να αφήσετε θέση ήττας στον αντίπαλο· μέσα σε θέση ήττας επιλέξτε την πιο επίμονη κίνηση. Νίκη 100 πόντοι, ήττα ή ισοπαλία από τριπλή επανάληψη 20 πόντοι.'
+    ],
+    fi: [
+      'Säännöt: kummallakin on kaksi kättä, alussa kummassakin 1. Vuorotellen: hyökkäys – kosketa yhtä omaa elävää kättäsi vastustajan yhteen elävään käteen; kosketettu käsi lisää siihen oman kätesi sormimäärän, ja jos se saavuttaa 5 tai enemmän, se kuolee ja muuttuu 0:ksi. Jako – kun molemmat kädet ovat eläviä, voit jakaa niiden yhteenlasketun sormimäärän uudelleen kahdeksi kädeksi, kumpikin vähintään 1 ja enintään 4 (esim. 2+2 → 1+3, 2+3 → 1+4); nykyisen kaltainen tulos ei kelpaa siirroksi. Kuollut käsi ei voi hyökätä, sitä ei voi lyödä eikä sitä voi elvyttää jakamalla. Se, jonka molemmat kädet ovat kuolleet, häviää; siirto, joka tappaa vastustajan molemmat kädet, voittaa heti. Jos sama asema (sama pelaaja vuorossa, kaikki neljä kättä samat) esiintyy kolmannen kerran, peli on tasapeli',
+      'Ohjaus ja vaikeustaso: vuorollasi alhaalla listataan kaikki lailliset siirrot: A→B tarkoittaa, että lyöt A-kädelläsi vastustajan B-kättä, ja ⇄x+y tarkoittaa jakamista x:ksi ja y:ksi; napauta painiketta suorittaaksesi siirron. Yläreunassa näkyvät molempien sormimäärät (0 = kuollut käsi), tämänhetkinen vuoro ja vihjeiden määrä. Helppo: tietokone valitsee satunnaisen laillisen siirron (3 vihjettä); Normaali: tietokone on ahne – jos se voi tappaa vastustajan yhden käden, se tappaa ensisijaisesti suurimman (jättäen vastustajan jäljellä olevien käsien summaksi pienimmän), muuten se noudattaa kiinteää järjestystä (ensin hyökkäys, sitten jako, pienemmät arvot ensin) (2 vihjettä); Vaikea ja vihjeet käyttävät täysin eksaktia voitto/häviö-takaisinpäinlaskentaa (1 vihje). Vihje selittää, onko vastustaja tämän siirron jälkeen tappiolla vai voiko hän yhä voittaa; Aloita alusta aloittaa alusta',
+      'Strategia ja pisteytys: kaikki 225 laillista asemaa (kunkin pelaajan kaksi kättä pienimmästä suurimpaan, arvot 0–4) voidaan jakaa voittaviin tai häviäviin asemiin, eikä teoreettisia tasapelejä ole: 160 voittavaa, 65 häviävää. Alkuasema (1,1) vastaan (1,1) on häviöasema: ensimmäisellä pelaajalla on vain siirto 1→1, minkä jälkeen vastustajalla on voittava vastaus – siksi vaikea tietokone voittaa aloittaessaan; jos haluat kokea voiton, valitse normaali tai helppo tietokone. Keskeinen ajatus: yritä aina jättää vastustajalle häviöasema; häviöasemissa valitse sitkein siirto. Voitosta 100 pistettä, häviöstä tai kolmannen toiston tasapelistä 20 pistettä'
+    ],
+    cs: [
+      'Pravidla: každý hráč má dvě ruce, na začátku každou za 1. Střídavě: útok – dotkněte se jednou svou živou rukou jedné živé ruky soupeře; dotčená ruka přičte hodnotu vaší ruky, a pokud dosáhne 5 nebo více, zemře a změní se na 0. Rozdělení – když jsou obě ruce živé, můžete celkový počet prstů přerozdělit na dvě ruce, každou nejméně 1 a nejvýše 4 (např. 2+2 → 1+3, 2+3 → 1+4); výsledek stejný jako současný se nepočítá jako tah. Mrtvá ruka nemůže útočit, nelze ji napadnout ani oživit rozdělením. Hráč, kterému obě ruce zemřely, prohrává; tah, který zabije obě soupeřovy ruce, okamžitě vyhrává. Pokud se stejná pozice (stejný hráč na tahu, všechny čtyři ruce shodné) objeví potřetí, je to remíza',
+      'Ovládání a obtížnost: ve svém tahu se dole vypíšou všechny povolené tahy: A→B znamená, že svou rukou A udeříte soupeřovu ruku B, a ⇄x+y znamená rozdělení na x a y; klepnutím na tlačítko tah provedete. Nahoře se zobrazují hodnoty rukou obou hráčů (0 = mrtvá ruka), aktuální kolo a počet nápověd. Lehká: počítač vybere náhodný povolený tah (3 nápovědy); Střední: počítač je chamtivý – pokud může zabít jednu soupeřovu ruku, přednostně zabije tu s nejvyšší hodnotou (čímž minimalizuje součet zbývajících soupeřových rukou), jinak dodržuje pevné pořadí (nejprve útok, pak rozdělení, menší hodnoty první) (2 nápovědy); Těžká a nápovědy používají naprosto přesnou zpětnou analýzu výhry/prohry (1 nápověda). Nápověda vysvětlí, zda je soupeř po tomto tahu odsouzen k prohře, nebo ještě může vyhrát; Restart začne znovu',
+      'Strategie a bodování: všech 225 povolených pozic (dvě ruce každého hráče seřazené vzestupně, hodnoty 0–4) lze rozdělit na vyhrávající a prohrávající, teoretické remízy neexistují: 160 vyhrávajících, 65 prohrávajících. Výchozí (1,1) proti (1,1) je prohrávající: první hráč má jen tah 1→1, načež má soupeř vítěznou odpověď – proto těžký počítač jako první vyhrává; chcete-li zažít vítězství, vyberte střední nebo lehký počítač. Klíčová myšlenka: vždy se snažte nechat soupeři prohrávající pozici; v prohrávajících pozicích zvolte nejtvrdší tah. Výhra 100 bodů, prohra nebo remíza po třetím zopakování 20 bodů'
     ]
   },
   'treblecross': {
@@ -39473,6 +43795,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κανόνας: 12 κελιά σε μια σειρά (αριθμημένα 1–12 από αριστερά προς δεξιά). Οι δύο παίκτες εναλλάσσονται γράφοντας X σε άδειο κελί - και οι δύο γράφουν X και τα χρησιμοποιημένα κελιά δεν ξαναχρησιμοποιούνται. Όποιος με την κίνησή του κάνει τρία συνεχόμενα κελιά οριζόντια να είναι όλα X (XXX) κερδίζει αμέσως. Πριν γεμίσουν τα 12 κελιά, τρία συνεχόμενα εμφανίζονται αναγκαστικά (η μεγαλύτερη διάταξη χωρίς τριάδα είναι 8 X συν 4 άδεια κελιά), άρα δεν υπάρχει ισοπαλία.',
       'Χειρισμός και δυσκολία: στη σειρά σας πατήστε οποιοδήποτε αριθμημένο άδειο κελί για να βάλετε X· μετά το κελί δείχνει X. Το πάνω μέρος δείχνει πόσες κινήσεις έχουν γίνει, τη σειρά και τον αριθμό υποδείξεων· η «Υπόδειξη» δίνει το σημείο με την ακριβή ανάλυση του Δύσκολου και εξηγεί τον λόγο· η «Επανεκκίνηση» ξεκινά από την αρχή. Το Εύκολο παίζει τυχαία (3 υποδείξεις)· το Κανονικό κερδίζει αμέσως αν μπορεί να κάνει τριάδα, αλλιώς επιλέγει τη θέση με τα λιγότερα κελιά που επιτρέπουν στον αντίπαλο να κάνει τριάδα αμέσως μετά (2 υποδείξεις)· το Δύσκολο χρησιμοποιεί ακριβή ανάδρομη ανάλυση νίκης/ήττας/ισοπαλίας για τις 4096 καταστάσεις των 12 κελιών, κερδίζοντας όσο πιο γρήγορα γίνεται όταν είναι νικηφόρο και επιλέγοντας την πιο καθυστερητική κίνηση όταν είναι χαμένο (1 υπόδειξη).',
       'Στρατηγική και βαθμολογία: επειδή και οι δύο γράφουν X στην ίδια σειρά, το να αφήσεις στον αντίπαλο «κελί που του επιτρέπει να σχηματίσει XXX στην επόμενη κίνηση» ισοδυναμεί με το να του χαρίσεις τη νίκη. Το ακριβές αποτέλεσμα για το άδειο ταμπλό των 12 κελιών είναι ήττα του πρώτου και νίκη του δεύτερου (η βέλτιστη παρτίδα τελειώνει σε 6 κινήσεις): όπου κι αν παίξει ο πρώτος, ο δεύτερος έχει απάντηση που κερδίζει. Αν παίξετε στο Δύσκολο ως πρώτος, η υπόδειξη δείχνει την πιο επίμονη κίνηση· για να δείτε την ιδέα της νίκης, επιλέξτε να παίξετε δεύτεροι (ή αφήστε το Κανονικό/Εύκολο να παίξει πρώτο). Νίκη 100 πόντοι, ήττα ή ισοπαλία 20 πόντοι.'
+    ],
+    fi: [
+      'Säännöt: 12 ruutua rivissä (numerot 1–12 vasemmalta oikealle). Kaksi pelaajaa kirjoittaa vuorotellen X:n tyhjään ruutuun – molemmat kirjoittavat X:n, eikä käytettyyn ruutuun voi kirjoittaa uudelleen. Se, joka saa siirrollaan aikaan kolme peräkkäistä X:ää (XXX) rivissä, voittaa heti. Ennen kuin kaikki 12 ruutua täyttyvät, kolmen sarja syntyy varmasti (pisimmillään voi asettaa 8 X:ää ja 4 tyhjää ruutua ilman kolmen sarjaa), joten tasapeliä ei ole',
+      'Ohjaus ja vaikeustaso: vuorollasi napauta mitä tahansa numerolla merkittyä tyhjää ruutua ja aseta X; siirron jälkeen ruutu näyttää X:n. Yläreunassa näkyvät tehtyjen siirtojen määrä, tämänhetkinen vuoro ja vihjeiden määrä; Vihje antaa vaikean tason eksaktin analyysin mukaisen ruudun ja selittää syyn; Aloita alusta aloittaa alusta. Helppo: tietokone valitsee satunnaisen ruudun (3 vihjettä); Normaali: tietokone voittaa heti jos voi muodostaa kolmen sarjan, muuten valitsee kohdan, jolla on vähiten ruutuja, joista vastustaja voisi seuraavalla siirrollaan tehdä kolmen sarjan (2 vihjettä); Vaikea käyttää eksaktia W/L/D-takaisinpäinlaskentaa kaikille 12 ruudun 4096 tilalle ja voittaessaan voittaa nopeimmin sekä hävitessään valitsee eniten viivyttävän siirron (1 vihje)',
+      'Strategia ja pisteytys: koska molemmat kirjoittavat X:ää samaan riviin, vastustajalle jätetty ruutu, josta hän voi seuraavalla siirrolla tehdä XXX:n, antaa voiton hänelle. Tyhjän 12 ruudun laudan eksakti tulos on, että ensimmäinen pelaaja häviää ja toinen voittaa (optimaalisessa pelissä 6 siirtoa): mihin tahansa ruutuun ensimmäinen pelaaja asettaa X:n, toisella on voittava vastaus. Kun pelaat vaikeaa tietokonetta vastaan ensimmäisenä, vihje näyttää sitkeimmän siirron; jos haluat kokea voittostrategian, valitse toinen vuoro (tai anna helppo/normaali tietokone ensimmäiseksi). Voitosta 100 pistettä, häviöstä tai tasapelistä 20 pistettä'
+    ],
+    cs: [
+      'Pravidla: 12 políček v řadě (očíslovaných 1–12 zleva doprava). Dva hráči střídavě píšou X do prázdného políčka – oba píšou X a použité políčko nelze použít znovu. Kdo svým tahem vytvoří tři po sobě jdoucí X (XXX) v řadě, okamžitě vyhrává. Než se všech 12 políček zaplní, trojice se nutně objeví (nejdéle lze umístit 8 X a 4 prázdná políčka bez trojice), takže remíza neexistuje',
+      'Ovládání a obtížnost: ve svém tahu klepněte na libovolné prázdné políčko s číslem a vložte X; po tahu se v políčku zobrazí X. Nahoře se zobrazují počet tahů, aktuální kolo a počet nápověd; Nápověda dá tah podle přesné analýzy těžké úrovně a vysvětlí důvod; Restart začne znovu. Lehká: počítač hraje náhodně (3 nápovědy); Střední: počítač okamžitě vyhraje, může-li vytvořit trojici, jinak vybere místo, po kterém má soupeř nejméně políček k okamžitému vytvoření trojice (2 nápovědy); Těžká používá přesnou W/L/D zpětnou analýzu všech 4096 stavů 12 políček a při výhře vyhrává nejrychleji, při prohře volí nejvíce zdržující tah (1 nápověda)',
+      'Strategie a bodování: protože oba píšou X do stejné řady, ponechat soupeři políčko, ze kterého příštím tahem udělá XXX, znamená darovat mu výhru. Přesný výsledek prázdné desky 12 políček je prohra prvního a výhra druhého hráče (optimální hra končí po 6 tazích): ať první hráč položí X kamkoli, druhý má vítěznou odpověď. Když hrajete těžký počítač jako první, nápověda ukáže nejtvrdší tah; chcete-li zažít vítěznou strategii, zvolte druhý tah (nebo nechte lehký/střední počítač začít). Výhra 100 bodů, prohra nebo remíza 20 bodů'
     ]
   },
   'grundy': {
@@ -39590,6 +43922,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κανόνας: το παιχνίδι ξεκινά με έναν μόνο σωρό 20 πετρών. Οι δύο παίκτες εναλλάσσονται επιλέγοντας έναν σωρό με τουλάχιστον 3 πέτρες και τον χωρίζουν σε δύο ΑΝΙΣΟΥΣ θετικούς ακέραιους (π.χ. 3→1+2, 4→1+3 (όχι 2+2), 5→1+4 ή 2+3, 20→9+11). Οι σωροί με 1 ή 2 πέτρες δεν χωρίζονται άλλο· όποιος έχει σειρά χωρίς κανέναν σωρό να χωριστεί χάνει. Δεν υπάρχουν ισοπαλίες ούτε άλλος τρόπος βαθμολόγησης.',
       'Χειρισμός και δυσκολία: το πάνω μέρος δείχνει όλους τους σωρούς ως σειρά μπλοκ - ο αριθμός στο μπλοκ είναι οι πέτρες και πλατύτερο μπλοκ σημαίνει μεγαλύτερος σωρός· το κάτω μέρος δείχνει το τρέχον άθροισμα XOR των SG. Στη σειρά σας, στο κάτω μέρος εμφανίζονται όλα τα νόμιμα σπασίματα (π.χ. «20→9+11»), πατήστε μία φορά για να εκτελεστεί· η «Υπόδειξη» δίνει την καλύτερη κίνηση με την ακριβή ανάλυση του Δύσκολου και την εξηγεί· η «Επανεκκίνηση» ξεκινά από την αρχή. Το Εύκολο επιλέγει τυχαία νόμιμο σπάσιμο (3 υποδείξεις)· το Κανονικό σπάει πάντα τον μεγαλύτερο σωρό βγάζοντας μόνο 1 (π.χ. 20→1+19, 12→1+11), ντετερμινιστικά (2 υποδείξεις)· το Δύσκολο και οι υποδείξεις χρησιμοποιούν τις ακριβείς τιμές Sprague–Grundy (1 υπόδειξη).',
       'Στρατηγική και βαθμολογία: η τιμή SG g(n) για κάθε σωρό n πετρών είναι ο μικρότερος μη αρνητικός ακέραιος που δεν εμφανίζεται μεταξύ των XOR των SG των δύο σωρών που προκύπτουν από το σπάσιμο του n σε δύο άνισους θετικούς ακέραιους: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0· η τιμή SG ολόκληρης της θέσης = το XOR των g(h) όλων των σωρών. XOR 0 είναι θέση ήττας (όποιος έχει σειρά και βλέπει 0 θα χάσει τελικά αν ο αντίπαλος δεν κάνει λάθος). Στην αρχή, το XOR για τις 20 πέτρες είναι 0: ο πρώτος χάνει και ο δεύτερος κερδίζει, και μετά από όλα τα 9 σπασίματα της αρχικής θέσης το XOR δεν είναι ποτέ 0 (8 δίνουν 3 και το 20→2+18 δίνει 4). Άρα το Δύσκολο ως δεύτερος παίκτης κερδίζει σίγουρα· ως πρώτος, η υπόδειξη σας λέει την πιο σταθερή επίμονη αντίσταση, ή μπορείτε να αλλάξετε σε Κανονικό/Εύκολο ή να αφήσετε τον υπολογιστή να παίξει πρώτος για να νιώσετε τη νίκη. Μετά από κάθε κίνηση προσπαθήστε να αφήσετε XOR 0 στον αντίπαλο· σε ισοπαλία το Δύσκολο επιλέγει πιο ισορροπημένο σπάσιμο. Νίκη 100 πόντοι, ήττα 20 πόντοι.'
+    ],
+    fi: [
+      'Säännöt: alussa on vain yksi kasa, jossa on 20 kiveä. Kaksi pelaajaa valitsee vuorotellen kasan, jossa on vähintään 3 kiveä, ja jakaa sen kahdeksi erisuuruiseksi positiiviseksi kokonaisluvuksi (esim. 3→1+2, 4→1+3 (ei 2+2), 5→1+4 tai 2+3, 20→9+11). Yhden tai kahden kiven kasaa ei voi jakaa enää; se, joka on vuorossa eikä voi jakaa mitään kasaa, häviää. Tässä pelissä ei ole tasapelejä eikä muita pisteytystapoja',
+      'Ohjaus ja vaikeustaso: yläreunassa näkyvät kaikki kasat riveinä laatikoita – laatikon numero on kivien määrä ja leveämpi laatikko tarkoittaa suurempaa kasaa; alapuolella näkyy tämänhetkisen aseman SG-XOR-summa. Vuorollasi alhaalla listataan kaikki lailliset jaot (esim. 20→9+11), ja napauttamalla jako suoritetaan; Vihje antaa vaikean tason eksaktin analyysin parhaan siirron ja selittää sen; Aloita alusta aloittaa alusta. Helppo: tietokone valitsee satunnaisen laillisen jaon (3 vihjettä); Normaali: tietokone jakaa aina suurimman kasan ja erottaa siitä vain 1:n (esim. 20→1+19, 12→1+11), deterministisesti (2 vihjettä); Vaikea: tietokone ja vihjeet käyttävät eksakteja Sprague–Grundy-arvoja (1 vihje)',
+      'Strategia ja pisteytys: kunkin n kiven kasan SG-arvo g(n) on pienin ei-negatiivinen kokonaisluku, jota ei esiinny jaettaessa n kahdeksi erisuuruiseksi positiiviseksi kokonaisluvuksi saatavien osien SG-arvojen XOR-summissa: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; koko aseman SG-arvo = kaikkien kasojen g(h)-arvojen XOR-summa. XOR 0 on häviöasema (se, joka kohtaa 0:n, häviää lopulta, jos vastustaja ei tee virheitä). Alussa 20 kiven XOR on 0: ensimmäinen pelaaja häviää ja toinen voittaa, ja kaikista 9 alkuperäisestä jakotavasta jokaisen jälkeen XOR on eri kuin 0 (8:ssa tapauksessa 3, ja 20→2+18 antaa 4). Siksi vaikea tietokone toisena pelaajana voittaa varmasti; ollessasi ensimmäinen vihje kertoo sitkeimmän vastarinnan, ja voit myös vaihtaa normaaliin/helppoon tietokoneeseen tai antaa tietokoneen aloittaa kokeaksesi voiton. Pyri jokaisen siirron jälkeen jättämään vastustajalle XOR 0; tasatilanteessa vaikea taso valitsee tasapainoisemman jaon. Voitosta 100 pistettä, häviöstä 20 pistettä'
+    ],
+    cs: [
+      'Pravidla: na začátku je jen jedna hromádka s 20 kameny. Dva hráči střídavě vyberou hromádku s alespoň 3 kameny a rozdělí ji na dvě nestejná kladná celá čísla (např. 3→1+2, 4→1+3 (ne 2+2), 5→1+4 nebo 2+3, 20→9+11). Hromádky s 1 nebo 2 kameny už nelze dělit; hráč, který nemá co rozdělit, prohrává. Remízy neexistují a jiné bodování není',
+      'Ovládání a obtížnost: nahoře se zobrazují všechny hromádky jako řada bloků – číslo na bloku je počet kamenů a širší blok znamená větší hromádku; dole je aktuální SG XOR součet. Ve svém tahu se dole vypíšou všechna povolená rozdělení (např. 20→9+11), klepnutím se provedou; Nápověda dá nejlepší tah podle přesné analýzy těžké úrovně a vysvětlí ho; Restart začne znovu. Lehká: počítač vybere náhodné povolené rozdělení (3 nápovědy); Střední: počítač vždy rozdělí největší hromádku a oddělí jen 1 (např. 20→1+19, 12→1+11), deterministicky (2 nápovědy); Těžká: počítač a nápovědy používají přesné Spragueovy–Grundyho hodnoty (1 nápověda)',
+      'Strategie a bodování: pro hromádku n kamenů je SG hodnota g(n) nejmenší nezáporné celé číslo, které se nevyskytuje mezi XOR součty SG hodnot dvou nestejných částí po rozdělení n: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; SG celé pozice = XOR součet g(h) všech hromádek. XOR 0 je prohrávající pozice (kdo čelí 0, nakonec prohraje, pokud soupeř nechybuje). Výchozích 20 má XOR 0: první hráč prohrává a druhý vyhrává, a ze všech 9 počátečních rozdělení má po každém XOR jiný než 0 (v 8 případech 3 a 20→2+18 dává 4). Proto těžký počítač jako druhý vyhrává jistě; jako první vám nápověda ukáže nejtvrdší odpor a můžete přepnout na střední/lehký nebo nechat počítač začít a zažít výhru. Po každém tahu se snažte nechat soupeři XOR 0; při shodě těžká úroveň vybere vyváženější rozdělení. Výhra 100 bodů, prohra 20 bodů'
     ]
   },
   'pig': {
@@ -39707,6 +44049,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κανόνες: ένα ζάρι, στόχος 100 πόντοι, εσείς και ο υπολογιστής εναλλάσσεστε. Στη σειρά σας επιλέγετε «Ρίξιμο ζαριού» ή «Σταμάτημα». Αν φέρει 2–6: οι πόντοι προστίθενται στο σκορ του γύρου και μπορείτε να ξαναρίξετε ή να σταματήσετε οποτεδήποτε· αν φέρει 1: όλοι οι πόντοι του γύρου χάνονται και η σειρά περνά στον υπολογιστή. Σταμάτημα: το σκορ του γύρου προστίθεται μόνιμα στο σύνολό σας· όποιος φτάσει πρώτος 100 πόντους ή περισσότερους κερδίζει, χωρίς ισοπαλία. Η σειρά του υπολογιστή ρίχνει/σταματά αυτόματα ανάλογα με τη δυσκολία, με τον ίδιο κανόνα μηδενισμού στο 1.',
       'Χειρισμός και δυσκολία: το πάνω μέρος δείχνει το σύνολό σας και του υπολογιστή, τη σειρά και τις υπόλοιπες υποδείξεις· το μεγάλο ζάρι στη μέση δείχνει την τελευταία ζαριά και από κάτω είναι «το σκορ του γύρου». Στη σειρά σας πατήστε «Ρίξιμο ζαριού» για μία ζαριά ή «Σταμάτημα» για να το κλειδώσετε (δεν επιτρέπεται όταν το σκορ του γύρου είναι 0)· η «Υπόδειξη» δίνει συμβουλή και αιτιολογία για ρίξιμο ή σταμάτημα· η «Επανεκκίνηση» ξεκινά από την αρχή. Οι τρεις βαθμίδες του υπολογιστή αποφασίζουν με το δικό τους όριο σταματήματος: Εύκολο σταματά όταν το σκορ του γύρου ≥10 (3 υποδείξεις)· Κανονικό όταν ≥15 (2 υποδείξεις)· Δύσκολο όταν ≥20 (1 υπόδειξη)· αν το σκορ του γύρου αρκεί για να φτάσει το σύνολο 100, σταματά οπωσδήποτε.',
       'Στρατηγική και βαθμολογία: κάθε ζαριά έχει πιθανότητα 1/6 να φέρει 1, που μηδενίζει όλους τους πόντους που μαζεύτηκαν στον γύρο· η αναμενόμενη αύξηση πόντων ανά ζαριά είναι (2+3+4+5+6)/6 = 3.33 πόντοι (στο 1 η αύξηση είναι 0, χωρίς να μετράει η απώλεια των πόντων του γύρου· αν δεν σκάσει, ο μέσος όρος υπό συνθήκη των πέντε πλευρών 2–6 είναι 4 πόντοι). Η υπόδειξη ακολουθεί τη γραμμή σταματήματος των 20 πόντων: αν το σκορ του γύρου είναι ≥20 πόντοι, ή το σύνολο συν το σκορ του γύρου είναι ήδη ≥100, προτείνει σταμάτημα· αλλιώς προτείνει να ξαναρίξετε και σας λέει πόσοι πόντοι λείπουν για τα 20. Το Εύκολο σταματά νωρίς και σκοράρει αργά· η γραμμή του Δύσκολου είναι πιο κοντά στη βέλτιστη και έχει υψηλότερο ποσοστό νικών μακροπρόθεσμα (σύγκριση 400 παρτίδων με σταθερή γεννήτρια τυχαίων αριθμών: Δύσκολο εναντίον Εύκολου περίπου 73.5%, Δύσκολο εναντίον Κανονικού 60%, Κανονικό εναντίον Εύκολου 68.8%). Νίκη 100 πόντοι, ήττα 20 πόντοι· κάθε παρτίδα είναι ανεξάρτητη και τυχαία, και η επανεκκίνηση ή το «παίξε ξανά» ξεκινά νέα παρτίδα.'
+    ],
+    fi: [
+      'Säännöt: yksi noppa, tavoite 100 pistettä, sinä ja tietokone vuorotellen. Vuorollasi voit valita Heitä noppaa tai Lopeta. Heitto 2–6: silmäluku lisätään tämän vuoron pisteisiin, ja voit jatkaa heittämistä tai lopettaa milloin tahansa; heitto 1: tämän vuoron pisteet mitätöityvät kokonaan ja vuoro siirtyy tietokoneelle. Lopeta: tämän vuoron pisteet lisätään pysyvästi kokonaispisteisiisi; se, joka saa ensin 100 pistettä tai enemmän, voittaa, eikä tasapelejä ole. Tietokone heittää ja lopettaa automaattisesti vaikeustason mukaan samaa ykkösen nollaussääntöä noudattaen',
+      'Ohjaus ja vaikeustaso: yläreunassa näkyvät sinun ja tietokoneen kokonaispisteet, vuoro ja jäljellä olevat vihjeet; keskellä iso noppa näyttää viimeisen heiton ja sen alla on tämän vuoron pisteet. Vuorollasi napauta Heitä noppaa heittääksesi kerran tai Lopeta kirjataksesi pisteet (ei käytössä, kun vuoron pisteet ovat 0); Vihje antaa suosituksen heittää tai lopettaa sekä perustelun; Aloita alusta aloittaa alusta. Kolme tietokonetasoa tekevät päätöksen omien lopetusrajojensa mukaan: Helppo lopettaa, kun tämän vuoron pisteet ovat ≥10 (3 vihjettä); Normaali, kun ≥15 (2 vihjettä); Vaikea, kun ≥20 (1 vihje); jos vuoron pisteet riittävät kokonaispisteiden nostamiseen 100:aan, se lopettaa aina',
+      'Strategia ja pisteytys: jokaisella heitolla on 1/6:n todennäköisyys saada 1, joka nollaa kaikki tämän vuoron keräämät pisteet; yhden heiton odotettu silmälukujen lisäys on (2+3+4+5+6)/6 = 3,33 pistettä (heitolla 1 lisäys on 0, eikä siinä lasketa menetettyjä vuoropisteitä; jos ei tule ykköstä, viiden 2–6-silmän ehdollinen keskiarvo on 4 pistettä). Vihje antaa suosituksen 20 pisteen lopetusrajan mukaan: kun tämän vuoron pisteet ovat ≥20 tai kokonaispisteet plus vuoron pisteet ovat ≥100, suositellaan lopettamista; muuten suositellaan heittämistä uudelleen ja kerrotaan, kuinka monta pistettä 20:een on vielä matkaa. Helppo lopettaa aikaisin ja kerää hitaasti; Vaikean lopetusraja on lähempänä optimia ja sen pitkän aikavälin voittoprosentti on korkeampi (kiinteällä satunnaislukusarjalla 400 peliä: Vaikea vs Helppo noin 73,5 %, Vaikea vs Normaali 60 %, Normaali vs Helppo 68,8 %). Voitosta 100 pistettä, häviöstä 20 pistettä; jokainen peli on satunnainen ja riippumaton, ja Aloita alusta tai pelaa uudelleen aloittaa alusta'
+    ],
+    cs: [
+      'Pravidla: jedna kostka, cíl 100 bodů, vy a počítač se střídáte. Ve svém tahu můžete zvolit Hodit kostkou nebo Ukončit. Hod 2–6: hodnota se přičte k bodům tohoto kola a můžete házet dál nebo kdykoli ukončit; hod 1: body tohoto kola se celé zruší a na řadu jde počítač. Ukončit: body tohoto kola se trvale přičtou k vašemu celkovému skóre; kdo první dosáhne 100 nebo více bodů, vyhrává, remízy neexistují. Počítač hází a ukončuje automaticky podle obtížnosti a dodržuje stejné pravidlo nulování při jedničce',
+      'Ovládání a obtížnost: nahoře se zobrazují vaše celkové skóre, celkové skóre počítače, kdo je na tahu a zbývající nápovědy; uprostřed velká kostka ukazuje poslední hod a pod ní jsou body tohoto kola. Ve svém tahu klepněte na Hodit kostkou pro jeden hod nebo na Ukončit pro uložení bodů (není dostupné při 0 bodech kola); Nápověda dá radu hodit nebo ukončit i s odůvodněním; Restart začne znovu. Tři úrovně počítače se rozhodují podle vlastní hranice ukončení: Lehká ukončí při ≥10 bodech kola (3 nápovědy); Střední při ≥15 (2 nápovědy); Těžká při ≥20 (1 nápověda); pokud body kola stačí k dosažení 100 celkových bodů, vždy ukončí',
+      'Strategie a bodování: každý hod má pravděpodobnost 1/6, že padne 1, což vynuluje všechny dosud nasbírané body tohoto kola; očekávaný přírůstek bodů na hod je (2+3+4+5+6)/6 = 3,33 bodu (při hodu 1 je přírůstek 0 a nepočítá se do něj ztráta uložených bodů kola; podmíněně na to, že nepadne 1, je průměr pěti stran 2–6 roven 4 bodům). Nápověda se řídí hranicí ukončení 20 bodů: pokud jsou body tohoto kola ≥20 nebo jsou celkové body plus body kola ≥100, doporučí ukončit; jinak doporučí házet dál a řekne, kolik bodů do 20 ještě chybí. Lehká ukončuje brzy a skóruje pomalu; hranice Těžké je blíže optimu a má vyšší dlouhodobou úspěšnost (pevná náhodná sekvence, 400 her: Těžká vs Lehká asi 73,5 %, Těžká vs Střední 60 %, Střední vs Lehká 68,8 %). Výhra 100 bodů, prohra 20 bodů; každá hra je nezávislá a náhodná, Restart nebo Hrát znovu začne znovu'
     ]
   },
   'pente': {
@@ -39824,6 +44176,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κανόνες: ταμπλό 9×9 (στήλες A–I από αριστερά προς δεξιά, γραμμές 1–9 από πάνω προς κάτω), παίζετε μαύρα και κινείστε πρώτοι, ο υπολογιστής παίζει λευκά και κινείται δεύτερος. Κάθε κίνηση τοποθετεί μία πέτρα σε άδειο σημείο και μετά την τοποθέτηση οι πέτρες δεν κινούνται. Μετά την τοποθέτηση, αν σε οριζόντια, κάθετη ή διαγώνια γραμμή υπάρχουν ακριβώς δύο γειτονικές πέτρες του αντιπάλου αμέσως δίπλα στη νέα σας πέτρα και στην άλλη πλευρά τους βρίσκεται δική σας πέτρα, οι δύο αυτές περικυκλώνονται, αιχμαλωτίζονται και αφαιρούνται αμέσως· μία κίνηση μπορεί να αιχμαλωτίσει πολλά ζευγάρια σε διάφορες κατευθύνσεις ή και στις δύο πλευρές της ίδιας γραμμής (υπολογίζονται μόνο ζευγάρια που σχετίζονται άμεσα με τη νέα πέτρα, χωρίς αλυσιδωτές αντιδράσεις). Πέντε δικές σας πέτρες στη σειρά οριζόντια, κάθετα ή διαγώνια κερδίζουν· και η συλλογή 5 ζευγαριών (10 πέτρες) που αιχμαλωτίστηκαν κερδίζει αμέσως. Αν γεμίσουν και τα 81 σημεία χωρίς κανείς να σχηματίσει πέντε στη σειρά και κανείς δεν έχει φτάσει τα 5 ζευγάρια αιχμαλωσιών, το παιχνίδι είναι ισοπαλία.',
       'Χειρισμός και δυσκολία: το πάνω μέρος δείχνει τον αριθμό αιχμαλωτισμένων ζευγαριών και των δύο πλευρών, τη σειρά και τις υπόλοιπες υποδείξεις· στο ταμπλό 9×9 στη μέση, το ● είναι η μαύρη πέτρα σας, το ○ η λευκή πέτρα του υπολογιστή και το · άδειο σημείο. Στη σειρά σας πατήστε οποιοδήποτε άδειο σημείο για να τοποθετήσετε πέτρα· ο υπολογιστής παίζει μετά αυτόματα. Η «Υπόδειξη» δίνει πρόταση με αιτιολογία και η «Επανεκκίνηση» ξεκινά νέο παιχνίδι. Τρεις βαθμίδες υπολογιστή: το Εύκολο κάνει μόνο αξιολόγηση ιδίου οφέλους 1 βήματος (κοιτάει μόνο τις δικές του γραμμές και τα κέρδη αιχμαλωσίας, μπορεί να αμελήσει άμυνα)· το Κανονικό κάνει αναζήτηση α-β 2 βημάτων και μπλοκάρει τα άμεσα νικηφόρα σημεία σας· το Δύσκολο κάνει αναζήτηση α-β 4 βημάτων και αξιολογεί μοτίβα (ζωντανά τέσσερα, επιθετικά τέσσερα, ζωντανά τρία, ζευγάρια αιχμαλωσίας κ.λπ.), παίρνει πρωτοβουλία, μπλοκάρει απειλές και ψάχνει διπλές απειλές. Το AI διαβάζει μόνο το δημόσιο ταμπλό και δεν κλέβει· όλες οι βαθμίδες παίρνουν αμέσως τη νίκη όταν υπάρχει.',
       'Στρατηγική και βαθμολογία: τα πέντε στη σειρά είναι ο κύριος δρόμος, ενώ οι αιχμαλωσίες είναι μέσο για να σπάσετε τις γραμμές του αντιπάλου και να χτίσετε δεύτερη οδό νίκης - η συλλογή 5 ζευγαριών δίνει νίκη εξίσου άμεσα με τα πέντε στη σειρά. Συνήθη σημεία: η τοποθέτηση που σχηματίζει ζωντανά τέσσερα (τέσσερα με ανοιχτά και τα δύο άκρα) είναι σχεδόν αδύνατο να αμυνθεί· η δημιουργία «διπλής απειλής» (δύο νικηφόρα σημεία ταυτόχρονα στην επόμενη κίνηση) νικά αντίπαλο που μπορεί να μπλοκάρει μόνο ένα· αν ο αντίπαλος έχει τέσσερα στη σειρά, πρέπει πρώτα να μπλοκάρετε το άμεσο νικηφόρο σημείο του ή να το εξουδετερώσετε με αιχμαλωσία· η αιχμαλωσία ισχύει μόνο για «ακριβώς δύο γειτονικές» πέτρες του αντιπάλου, τρεις συνδεδεμένες πέτρες δεν αιχμαλωτίζονται. Η υπόδειξη δίνεται με την εξής σειρά: ① σημεία που κερδίζουν αμέσως (πέντε στη σειρά ή συλλογή 5 ζευγαριών)· ② σημεία που δημιουργούν διπλή απειλή όταν ο αντίπαλος δεν έχει άμεση νίκη· ③ σημεία που εξουδετερώνουν όλα τα άμεσα νικηφόρα σημεία του αντιπάλου (αλλιώς προειδοποιεί ότι είναι δύσκολο να σταματήσει)· ④ σημεία που κάνουν αιχμαλωσία· ⑤ σε άλλη περίπτωση, επιθετικό σημείο με αξιολόγηση 1 βήματος. Βαθμολογία: νίκη 100 πόντοι, ισοπαλία 40 πόντοι, ήττα 20 πόντοι· η επανεκκίνηση ή το «παίξε ξανά» ξεκινά νέο παιχνίδι.'
+    ],
+    fi: [
+      'Säännöt: 9×9-lauta (sarakkeet A–I vasemmalta oikealle, rivit 1–9 ylhäältä alas), sinä pelaat mustilla ja aloitat, tietokone valkoisilla ja siirtyy toisena. Jokaisella vuorolla asetetaan yksi kivi tyhjään risteyskohtaan, eikä asetettuja kiviä voi siirtää. Asettamisen jälkeen, jos vaaka-, pysty- tai vinorivillä on välittömästi uuden kiven vieressä täsmälleen kaksi vierekkäistä vastustajan kiveä ja näiden toisella puolella on välittömästi oma kivesi, ne kaksi jäävät väliin ja poistetaan heti. Yksi siirto voi kaapata useita pareja eri suunnissa tai saman suoran molemmilta puolilta (vain uuden kiven kanssa suoraan yhteydessä olevat parit ratkaistaan, ketjureaktioita ei ole). Voitat, kun saat viisi omaa kiveä peräkkäin vaaka-, pysty- tai vinoriville; myös yhteensä 5 parin (10 kiven) kaappaaminen voittaa heti. Jos kaikki 81 ruutua täyttyvät ilman, että kumpikaan saa viittä peräkkäin ja kummankin kaappaukset jäävät alle 5 parin, peli on tasapeli',
+      'Ohjaus ja vaikeustaso: yläreunassa näkyvät sinun ja tietokoneen kaappaamien parien määrät, tämänhetkinen vuoro ja jäljellä olevat vihjeet; keskellä 9×9-laudalla ● on sinun musta kivesi, ○ tietokoneen valkoinen kivesi ja · tyhjä kohta. Vuorollasi napauta mitä tahansa tyhjää kohtaa asettaaksesi kiven; tietokone siirtyy sen jälkeen automaattisesti. Vihje antaa perustellun suosituksen ja Aloita alusta aloittaa uuden pelin. Kolme tietokonetasoa: Helppo tekee vain 1 kerroksen omaa hyötyä arvioivan laskennan (katsoo vain omia linjojaan ja kaappaushyötyjään ja voi jättää puolustamatta); Normaali tekee 2 kerroksen α-β-haun ja estää välittömät voittosiirrot; Vaikea tekee 4 kerroksen α-β-haun ja arvioi kuvioita (avoin nelonen, pakotettu nelonen, avoin kolmonen, kaappausparit jne.) ja pyrkii aloitteeseen, estää uhkia ja etsii kaksoisuhkia. Tekoäly lukee vain julkista lautaa eikä huijaa; kaikki tasot voittavat heti, jos välitön voitto on tarjolla',
+      'Strategia ja pisteytys: viisi peräkkäin on pääreitti, ja kaappaaminen on keino rikkoa vastustajan linjoja ja koota toinen voittotapa – 5 parin syöminen voittaa yhtä välittömästi kuin viisi peräkkäin. Yleisiä kohtia: kiven asettaminen avoimen nelosen muodostamiseksi (neljä peräkkäin, molemmat päät avoimina) on lähes mahdotonta puolustaa; kaksoisuhan (siirto, joka luo kaksi voittopistettä seuraavalle vuorolle) luominen voittaa vastustajan, joka pystyy estämään vain yhden; jos vastustajalla on nelonen, sinun on estettävä hänen välitön voittopisteensä tai purettava se kaappaamalla; kaappaaminen toimii vain täsmälleen kahteen vierekkäiseen vastustajan kiveen – kolmea yhtenäistä vastustajan kiveä ei voi kaapata. Vihje ehdottaa seuraavassa järjestyksessä: ① siirto, joka voittaa heti (viisi peräkkäin tai 5 parin kaappaaminen); ② siirto, joka luo kaksoisuhan, kun vastustajalla ei ole välitöntä voittoa; ③ siirto, joka estää kaikki vastustajan välittömät voittopisteet (muuten se varoittaa, että estäminen on vaikeaa); ④ kaappaava siirto; ⑤ muissa tapauksissa hyökkäyskohta 1 kerroksen arvion perusteella. Pisteytys: voitto 100 pistettä, tasapeli 40 pistettä, häviö 20 pistettä; Aloita alusta tai pelaa uudelleen aloittaa alusta'
+    ],
+    cs: [
+      'Pravidla: deska 9×9 (sloupce A–I zleva doprava, řady 1–9 shora dolů), hrajete černými a začínáte, počítač hraje bílými jako druhý. V každém tahu položte jeden kámen na prázdný průsečík; položené kameny se už nepohybují. Po položení, pokud ve vodorovné, svislé nebo šikmé linii leží přímo vedle nového kamene právě dva sousední soupeřovy kameny a na jejich druhé straně je přímo váš kámen, ty dva se sevřou a okamžitě odstraní. Jeden tah může sevřít více dvojic v různých směrech nebo na obou stranách téže linie (řeší se jen dvojice přímo související s nově položeným kamenem, žádné řetězové reakce). Vyhrajete, když vytvoříte pět svých kamenů v řadě vodorovně, svisle nebo šikmo; také okamžitě vyhrává nasbírání celkem 5 sevřených dvojic (10 kamenů). Pokud se všech 81 průsečíků zaplní, aniž by někdo dosáhl pěti v řadě a oba mají méně než 5 sevřených dvojic, hra je remíza',
+      'Ovládání a obtížnost: nahoře se zobrazují počty sevřených dvojic vás a počítače, aktuální kolo a zbývající nápovědy. Na desce 9×9 uprostřed je ● váš černý kámen, ○ bílý kámen počítače a · prázdný průsečík. Ve svém tahu klepněte na libovolný prázdný průsečík a položte kámen; počítač pak táhne automaticky. Nápověda dá návrh s odůvodněním a Restart začne novou hru. Tři úrovně počítače: Lehká dělá jen jednostupňové hodnocení vlastního prospěchu (sleduje jen své linie a zisky z braní a může opomenout obranu); Střední dělá dvouúrovňové hledání α-β a zablokuje vaše okamžité vítězné tahy; Těžká dělá čtyřúrovňové hledání α-β a hodnotí vzorce (volná čtyřka, nucená čtyřka, volná trojka, dvojice k sevření atd.), chopí se iniciativy, blokuje hrozby a hledá dvojité hrozby. AI čte jen veřejnou desku a nepodvádí; všechny úrovně okamžitě vyhrají, pokud je vítězný tah k dispozici',
+      'Strategie a bodování: pět v řadě je hlavní cesta a sevření je způsob, jak narušit soupeřovy linie a budovat druhou cestu k výhře – sevření 5 dvojic vyhrává stejně okamžitě jako pět v řadě. Časté body: položení kamene do volné čtyřky (čtyři v řadě s oběma konci volnými) je téměř nemožné ubránit; vytvoření dvojité hrozby (tah, který připraví dva vítězné body na příští tah) porazí soupeře, který dokáže zablokovat jen jeden; když má soupeř čtyřku, musíte zablokovat jeho okamžitý vítězný bod nebo ji zrušit sevřením; sevření funguje jen na právě dva sousední soupeřovy kameny – tři spojené soupeřovy kameny sevřít nelze. Nápověda navrhuje v tomto pořadí: ① tahy, které okamžitě vyhrají (pět v řadě nebo 5 sevřených dvojic); ② tahy, které vytvoří dvojitou hrozbu, když soupeř nemá okamžitou výhru; ③ tahy, které zablokují všechny soupeřovy okamžité vítězné body (jinak varuje, že je těžké je zastavit); ④ tahy se sevřením; ⑤ jinak útočný bod podle jednostupňového hodnocení. Bodování: výhra 100 bodů, remíza 40 bodů, prohra 20 bodů; Restart nebo Hrát znovu začne znovu'
     ]
   },
   'ataxx': {
@@ -39941,6 +44303,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κανόνες: Το Ataxx παίζεται σε ταμπλό 7×7 με μία πέτρα σε κάθε γωνία: τα λευκά κατέχουν την πάνω αριστερή (A1) και την κάτω δεξιά (G7), τα μαύρα την πάνω δεξιά (G1) και την κάτω αριστερή (A7). Παίζετε μαύρα και κινείστε πρώτοι, ο υπολογιστής παίζει λευκά. Κάθε κίνηση μετακινεί υποχρεωτικά μία δική σας πέτρα, με δύο επιλογές: ① Κλωνοποίηση - μετακίνηση σε άδειο γειτονικό κελί (οριζόντια, κάθετα ή διαγώνια, απόσταση Chebyshev 1), η πέτρα στην αρχική θέση παραμένει, δηλαδή αποκτάτε μία επιπλέον πέτρα· ② Άλμα - μετακίνηση σε άδειο κελί ακριβώς δύο κελιά μακριά (οριζόντια, κάθετα, διαγώνια ή σαν κίνηση ίππου, απόσταση Chebyshev 2), η αρχική θέση αδειάζει και ο αριθμός πετρών μένει ίδιος. Το κελί προορισμού δεν πρέπει να έχει πέτρα. Μετά την προσγείωση, όλες οι γειτονικές πέτρες του αντιπάλου μέσα στα 8 κελιά γύρω από τον προορισμό αλλάζουν αμέσως σε δικό σας χρώμα· αλλάζουν μόνο οι γειτονικές στον προορισμό πέτρες, όσες βρίσκονται δίπλα στην αρχική θέση δεν επηρεάζονται.',
       'Χειρισμός και δυσκολία: το πάνω μέρος δείχνει τον αριθμό πετρών και των δύο πλευρών, τη σειρά και τις υπόλοιπες υποδείξεις· στο ταμπλό 7×7 στη μέση, το ● είναι η μαύρη πέτρα σας, το ○ η λευκή πέτρα του υπολογιστή και το · άδειο κελί. Στη σειρά σας πατήστε πρώτα τη μαύρη πέτρα σας για να την επιλέξετε και μετά το άδειο κελί προορισμού· μπορείτε και να πατήσετε απευθείας το άδειο κελί και το σύστημα θα προτιμήσει κλωνοποίηση με γειτονική μαύρη πέτρα, αλλιώς άλμα με μαύρη πέτρα δύο κελιά μακριά. Η «Υπόδειξη» δίνει προτεινόμενο προορισμό με αιτιολογία και η «Επανεκκίνηση» ξεκινά από την αρχή. Τρεις βαθμίδες υπολογιστή: το Εύκολο κάνει διαισθητική αξιολόγηση 1 βήματος (ζυγίζει δύναμη πετρών και κέρδος μετατροπής, μπορεί να αντιμετωπιστεί)· το Κανονικό κάνει αναζήτηση α-β 2 βημάτων· το Δύσκολο κάνει αναζήτηση α-β 3 βημάτων και αξιολογεί δύναμη πετρών, αξία γωνιών και άκρων, κινητικότητα και κίνδυνο έκθεσης. Το AI διαβάζει μόνο το δημόσιο ταμπλό και δεν κλέβει.',
       'Στρατηγική και βαθμολογία: κερδίζει όποιος έχει περισσότερες πέτρες, άρα κάθε κίνηση πρέπει να υπολογίζει τη «διαφορά πετρών» - η μετατροπή μίας πέτρας του αντιπάλου αλλάζει τη διαφορά κατά 2, η κλωνοποίηση προσθέτει μία επιπλέον πέτρα και το άλμα δεν αυξάνει τον αριθμό πετρών, χρησιμοποιείται συχνά για να κατακτήσετε κρίσιμα σημεία ή να μετατρέψετε πολλές πέτρες μαζί. Οι γωνίες και τα άκρα περικυκλώνονται δυσκολότερα και αποτελούν σταθερά οχυρά· αν γύρω από το σημείο προσγείωσης υπάρχουν πολλές εχθρικές πέτρες, μπορείτε να μετατρέψετε πολλές μαζί. Προσοχή όμως: αν μετά την τοποθέτηση η πέτρα σας είναι δίπλα σε άδειο κελί όπου μπορεί να παίξει ο αντίπαλος, η επόμενη κίνηση μπορεί να μετατρέψει πίσω μεγάλη ομάδα - αποφύγετε να στοιβάζετε πέτρες γύρω από τον αντίπαλο και επεκταθείτε από ασφαλείς κατευθύνσεις. Αν δεν υπάρχει νόμιμη κίνηση, η σειρά περνά αυτόματα· το παιχνίδι τελειώνει όταν γεμίσει το ταμπλό ή όταν καμία πλευρά δεν έχει κίνηση: κερδίζει όποιος έχει περισσότερες πέτρες και ίσος αριθμός σημαίνει ισοπαλία. Βαθμολογία: νίκη 100 πόντοι, ισοπαλία 40 πόντοι, ήττα 20 πόντοι· η υπόδειξη δίνει αιτιολογία με σειρά «κίνηση τέλους που κλειδώνει αμέσως τη νίκη → προορισμός που μετατρέπει τις περισσότερες και πιο συμφέρουσες πέτρες → κλωνοποίηση για επέκταση → άλμα για κατάκτηση σημείων».'
+    ],
+    fi: [
+      'Säännöt: Ataxxia (imupeli) pelataan 7×7-laudalla, ja kussakin neljässä kulmassa on yksi nappula: valkoisella on vasen yläkulma (A1) ja oikea alakulma (G7), mustalla oikea yläkulma (G1) ja vasen alakulma (A7). Sinä pelaat mustilla ja aloitat; tietokone pelaa valkoisilla. Jokaisella vuorolla sinun on siirrettävä yhtä omaa nappulaasi valiten kahdesta vaihtoehdosta: ① kloonaus – siirrä viereiseen tyhjään ruutuun (vaaka-, pysty- tai vinottain, Chebyshev-etäisyys 1), jolloin alkuperäinen nappula jää paikalleen ja nappuloita on tavallaan yksi enemmän; ② hyppy – siirrä täsmälleen kahden ruudun päähän olevaan tyhjään ruutuun (vaaka-, pysty-, vinottain tai ratsun tapaan, Chebyshev-etäisyys 2), jolloin lähtöruutu tyhjenee eikä nappuloiden määrä muutu. Kohderuudussa ei saa olla nappulaa. Laskeutumisen jälkeen kaikki kohderuudun ympärillä olevan 8 ruudun alueella olevat viereiset vihollisnappulat kääntyvät välittömästi omalle värille; vain laskeutumisruudun vieressä olevat vihollisnappulat kääntyvät, eivät alkuperäisen ruudun vieressä olevat',
+      'Ohjaus ja vaikeustaso: yläreunassa näkyvät molempien nappulamäärät, tämänhetkinen vuoro ja jäljellä olevat vihjeet; keskellä 7×7-laudalla ● on sinun musta nappulasi, ○ tietokoneen valkoinen nappula ja · tyhjä ruutu. Vuorollasi napauta ensin omaa mustaa nappulaasi valitaksesi sen ja sitten kohdetyhjää ruutua; voit myös napauttaa suoraan tyhjää ruutua, jolloin järjestelmä kloonaa ensisijaisesti viereisellä mustalla nappulalla ja muuten hyppää kahden ruudun päässä olevalla mustalla nappulalla. Vihje antaa perustellun suositusruudun ja Aloita alusta aloittaa alusta. Kolme tietokonetasoa: Helppo tekee 1 kerroksen intuitiivisen arvion (painottaa nappulamäärää ja kääntöhyötyä, ja sen voi kukistaa); Normaali tekee 2 kerroksen α-β-haun; Vaikea tekee 3 kerroksen α-β-haun ja arvioi nappulamäärää, kulmien arvoa, liikkuvuutta ja altistumisriskiä. Tekoäly lukee vain julkista lautaa eikä huijaa',
+      'Strategia ja pisteytys: enemmän nappuloita saanut voittaa, joten jokaisessa siirrossa on laskettava nappulaero – yhden vihollisen nappulan kääntäminen heilauttaa eroa 2 nappulalla, kloonaus lisää yhden ylimääräisen nappulan ja hyppy ei lisää nappuloita, ja sitä käytetään usein tärkeiden pisteiden valtaamiseen tai useiden nappuloiden kääntämiseen kerralla. Kulmat ja reunat on vaikeampi piirittää, ja ne ovat tukevia tukikohtia; jos laskeutumispaikan ympärillä on tiheästi vihollisnappuloita, voit kääntää monta kerralla. Mutta varo: jos nappulasi on laskeutumisen jälkeen vierekkäin tyhjän ruudun kanssa, johon vastustaja voi laskeutua, seuraava siirto voi kääntää suuren joukon takaisin – vältä nappuloiden kasamista vastustajan ympärille ja laajenna turvallisista suunnista. Jos laillista siirtoa ei ole, vuoro siirtyy automaattisesti; peli päättyy, kun lauta täyttyy tai kummallakaan ei ole siirtoja: enemmän nappuloita saanut voittaa ja tasatilanne on tasapeli. Pisteytys: voitto 100 pistettä, tasapeli 40 pistettä, häviö 20 pistettä; vihje perustelee järjestyksessä: välitön pelin ratkaiseva loppusiirto → eniten kääntävä ja hyödyllisin laskeutumispaikka → kloonaus laajentamiseen → hyppy tärkeiden pisteiden valtaamiseen'
+    ],
+    cs: [
+      'Pravidla: Ataxx se hraje na desce 7×7 a v každém ze čtyř rohů je jeden kámen: bílý obsadil levý horní roh (A1) a pravý dolní roh (G7), černý pravý horní roh (G1) a levý dolní roh (A7). Hrajete černými a začínáte, počítač hraje bílými. Každý tah musíte pohnout jedním svým kamenem a vybrat jednu ze dvou možností: ① klonování – přesuňte kámen na sousední prázdné pole (vodorovně, svisle nebo šikmo, Chebyshevova vzdálenost 1), původní kámen zůstane stát, takže fakticky přibude jeden kámen; ② skok – přesuňte kámen na pole přesně dvě pole daleko (vodorovně, svisle, šikmo nebo jako kůň, Chebyshevova vzdálenost 2), původní pole se uvolní a počet kamenů zůstane stejný. Cílové pole musí být prázdné. Po přistání se všechny sousední nepřátelské kameny v okolí 8 polí kolem cílového pole okamžitě obrátí na vaši barvu; obrátí se jen nepřátelské kameny sousedící s cílovým polem, kameny sousedící s původním polem zůstanou nedotčené',
+      'Ovládání a obtížnost: nahoře se zobrazují počty kamenů obou stran, aktuální kolo a zbývající nápovědy; na prostřední desce 7×7 je ● váš černý kámen, ○ bílý kámen počítače a · prázdné pole. Ve svém tahu nejprve klepněte na svůj černý kámen, čímž ho vyberete, a poté na cílové prázdné pole; můžete také klepnout přímo na prázdné pole a systém přednostně zklonuje sousedním černým kamenem, jinak skočí černým kamenem vzdáleným dvě pole. Nápověda dá navrhované pole s odůvodněním a Restart začne znovu. Tři úrovně počítače: Lehká dělá jednostupňové intuitivní hodnocení (sleduje sílu kamenů a zisky z otáčení a může být přelstěna); Střední dělá dvouúrovňové hledání α-β; Těžká dělá tříúrovňové hledání α-β a hodnotí sílu kamenů, hodnotu rohů, pohyblivost a riziko vystavení. AI čte jen veřejnou desku a nepodvádí',
+      'Strategie a bodování: vyhrává hráč s více kameny, proto je třeba u každého tahu spočítat rozdíl sil – otočení jednoho nepřátelského kamene pohne rozdílem o 2 kameny, klonování přidá jeden kámen navíc a skok počet kamenů nezvyšuje, často slouží k obsazení klíčových bodů nebo otočení více kamenů najednou. Rohy a okraje se obtížněji obklopují a jsou pevnými opěrnými body; pokud je kolem cílového pole hustě nepřátelských kamenů, můžete jich otočit mnoho najednou. Ale pozor: pokud váš kámen po položení sousedí s prázdným polem, kam může soupeř zahrát, další tah může velkou skupinu otočit zpět – nehromadte kameny kolem soupeře a šiřte se z bezpečných směrů. Když není povolený tah, kolo automaticky přejde; hra končí, když se deska zaplní nebo obě strany nemají tah: vyhrává hráč s více kameny a při rovnosti je remíza. Bodování: výhra 100 bodů, remíza 40 bodů, prohra 20 bodů; nápověda uvádí důvody v pořadí: okamžitě rozhodující koncový tah → cílové pole, které otočí nejvíce a nejvýhodněji → klonování k rozšíření → skok k obsazení klíčových bodů'
     ]
   },
   'gobblet': {
@@ -40058,6 +44430,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κανόνες: Το Gobblet Gobblers (τρίλιζα με κατάποση) παίζεται σε ταμπλό 3×3 και κάθε πλευρά έχει 6 πιόνια: 2 μεγάλα, 2 μεσαία και 2 μικρά, όλα στο χέρι στην αρχή. Παίζετε κόκκινα και κινείστε πρώτοι, ο υπολογιστής παίζει μπλε. Κάθε σειρά πρέπει να κάνετε μία ενέργεια, με δύο επιλογές: ① Παίρνετε ένα δικό σας πιόνι από το χέρι και το βάζετε σε οποιοδήποτε άδειο κελί ή πάνω από οποιοδήποτε μικρότερο πιόνι (του αντιπάλου ή δικό σας· το μεγάλο καλύπτει μεσαίο ή μικρό, το μεσαίο μόνο μικρό, το μικρό μόνο σε άδειο κελί)· ② Μετακινείτε ένα ορατό κορυφαίο πιόνι σας από το ταμπλό σε άλλο άδειο κελί ή πάνω από μικρότερο πιόνι (επίσης δικό σας ή του αντιπάλου)· αν κάτω από το κορυφαίο πιόνι που μετακινείται υπάρχει άλλο πιόνι, αυτό αποκαλύπτεται αμέσως ξανά, και το ορατό κορυφαίο πιόνι ανήκει στον παίκτη του χρώματος που δείχνει. Δεν επιτρέπεται να καλύψετε πιόνι ίδιου ή μεγαλύτερου μεγέθους ούτε να παραλείψετε τη σειρά του αντιπάλου.',
       'Χειρισμός και δυσκολία: το πάνω μέρος δείχνει τον αριθμό των ορατών κορυφαίων πιονιών και των δύο πλευρών στο ταμπλό και τη σειρά· κάτω από τον τίτλο, δύο σειρές πιονιών στο χέρι (κόκκινα για εσάς, μπλε για τον υπολογιστή) είναι ταξινομημένες από μεγάλα, μεσαία σε μικρά και όσα έχουν χρησιμοποιηθεί εμφανίζονται ξεθωριασμένα. Στη σειρά σας: πατήστε ένα πιόνι που υπάρχει ακόμη στο χέρι και μετά το κελί προορισμού στο ταμπλό για να το τοποθετήσετε· ή πατήστε απευθείας ένα δικό σας κορυφαίο πιόνι στο ταμπλό και μετά το κελί προορισμού για να το μετακινήσετε (πατήστε ξανά το επιλεγμένο πιόνι για ακύρωση). Η «Υπόδειξη» επισημαίνει το προτεινόμενο σημείο εκκίνησης και προορισμού και εξηγεί τον λόγο με μία πρόταση· η «Επανεκκίνηση» ξεκινά νέο παιχνίδι. Τρεις βαθμίδες υπολογιστή: το Εύκολο κάνει μόνο διαισθητική αξιολόγηση 1 βήματος (μπορεί να αντιμετωπιστεί)· το Κανονικό κάνει αναζήτηση α-β 2 βημάτων· το Δύσκολο κάνει αναζήτηση α-β 3 βημάτων. Το AI διαβάζει μόνο το δημόσιο ταμπλό και τα χέρια και των δύο παικτών, είναι ντετερμινιστικό, δεν κλέβει και δεν χαρίζει πιόνια επίτηδες.',
       'Στρατηγική και βαθμολογία: ο πρώτος που θα ευθυγραμμίσει 3 δικά του κορυφαία πιόνια σε γραμμή, στήλη ή διαγώνιο κερδίζει αμέσως· αν μετά από μια κίνηση και οι δύο πλευρές έχουν ταυτόχρονα τριάδα, σύμφωνα με τους κανόνες αυτού του παιχνιδιού κερδίζει ο παίκτης που κινήθηκε· αν η ίδια θέση (ίδια στοίβαξη στο ταμπλό, ίδια χέρια και ίδιος παίκτης να παίζει) εμφανιστεί τρίτη φορά, είναι ισοπαλία. Τα μεγάλα πιόνια είναι τα πιο ισχυρά αλλά έχετε μόνο 2, γι\' αυτό χρησιμοποιήστε τα με φειδώ: μπορούν να καλύψουν κρίσιμα κορυφαία πιόνια του αντιπάλου και να κρύψουν τα δικά σας μικρά για αργότερα. Η μετακίνηση κορυφαίου πιονιού μπορεί να αλλάξει την κυριαρχία δύο γραμμών - αφαιρώντας το κορυφαίο σας πιόνι αποκαλύπτεται ό,τι βρίσκεται από κάτω, ίσως κρυμμένο δικό σας πιόνι που συμπληρώνει τριάδα ή πιόνι του αντιπάλου που τον βοηθά να ενωθεί, γι\' αυτό ελέγχετε προσεκτικά τις στοιβάξεις πριν κινηθείτε. Βάλτε μικρά πιόνια στο κέντρο ή στις γωνίες για ανίχνευση, αναγκάζοντας τον αντίπαλο να ξοδέψει μεγάλα πιόνια· ταυτόχρονα προσέχετε τα μεσαία και μεγάλα πιόνια στο χέρι του αντιπάλου και μην αφήσετε τα δύο στη σειρά σας να καλυφθούν από μεγαλύτερο πιόνι. Βαθμολογία: νίκη 100 πόντοι, ισοπαλία 40 πόντοι, ήττα 20 πόντοι.'
+    ],
+    fi: [
+      'Säännöt: Gobblet Gobblers (nielaiseva ristinolla) pelataan 3×3-laudalla, ja kummallakin on 6 nappulaa: 2 suurta, 2 keskikokoista ja 2 pientä, alussa kaikki kädessä. Sinä pelaat punaisilla ja aloitat, tietokone pelaa sinisillä. Jokaisella vuorolla on tehtävä yksi siirto kahdesta vaihtoehdosta: ① ota kädestä yksi oma nappula ja aseta se mihin tahansa tyhjään ruutuun tai minkä tahansa itseäsi pienemmän nappulan päälle (voi olla vastustajan tai oma; suuri peittää keskikokoisen tai pienen, keskikokoinen vain pienen ja pieni vain tyhjään ruutuun); ② siirrä laudalla olevaa omaa näkyvää päällimmäistä nappulaa toiseen tyhjään ruutuun tai pienemmän nappulan päälle (sama nappula voi peittää oman tai vastustajan); kun päällimmäinen nappula siirretään pois, sen alla mahdollisesti oleva nappula paljastuu heti, ja näkyvä päällimmäinen nappula lasketaan sen väriseksi, jonka värinen se on. Samankokoista tai suurempaa nappulaa ei saa peittää, eikä vastustajan vuoroa saa ohittaa',
+      'Ohjaus ja vaikeustaso: yläreunassa näkyvät molempien laudalla näkyvien päällimmäisten nappuloiden määrät ja tämänhetkinen vuoro; otsikon alla kaksi riviä käsikortteja (punaiset sinulle, siniset tietokoneelle) on järjestetty suuresta pieneen, ja käytetyt nappulat himmenevät. Vuorollasi: napauta kädestä vielä jäljellä olevaa nappulaa ja sitten laudan kohderuutua asettaaksesi sen; tai napauta suoraan laudalla omaa päällimmäistä nappulaasi ja sitten kohderuutua siirtääksesi sen (uudelleen napauttaminen peruu valinnan). Vihje korostaa ehdotetun lähtö- ja kohdepisteen ja selittää syyn yhdellä lauseella; Aloita alusta aloittaa uuden pelin. Tietokoneen kolme tasoa: Helppo tekee vain 1 kerroksen intuitiivisen arvion (sen voi kukistaa); Normaali tekee 2 kerroksen α-β-haun; Vaikea tekee 3 kerroksen α-β-haun. Tekoäly lukee vain julkisen laudan ja molempien kädet, on deterministinen, ei huijaa eikä anna nappuloita tahallaan',
+      'Strategia ja pisteytys: se, joka saa ensin 3 omaa päällimmäistä nappulaansa vaaka-, pysty- tai vinoriville, voittaa heti; jos jokin siirto saa molemmat osapuolet samanaikaisesti kolmen suoraan, tämän pelin sääntöjen mukaan siirron tekijä voittaa; jos sama asema (laudan pinot, molempien kädet ja vuorossa oleva pelaaja täysin samat) esiintyy kolmannen kerran, peli on tasapeli. Suuret nappulat ovat tehokkaimpia, mutta niitä on vain 2, joten käytä ne säästeliäästi: ne voivat peittää vastustajan tärkeän päällimmäisen nappulan ja myös kätkeä omat pienet nappulasi myöhempää käyttöä varten. Päällimmäisen nappulan siirtäminen voi muuttaa kahden linjan omistajuutta – oman päällimmäisen nappulan poistaminen paljastaa alla olevan nappulan, joka voi olla oma piilotettu nappula, joka täydentää kolmen suoran, tai vastustajan nappula, joka auttaa vastustajaa yhdistämään; katso pinot tarkkaan ennen siirtoa. Aseta pieniä nappuloita keskelle tai kulmiin kokeillaksesi ja pakottaaksesi vastustajan käyttämään suuria nappuloitaan; seuraa samalla vastustajan kädessä olevia keskikokoisia ja suuria nappuloita, äläkä anna kahden suorasi peittyä suuremmalla nappulalla. Pisteytys: voitto 100 pistettä, tasapeli 40 pistettä, häviö 20 pistettä'
+    ],
+    cs: [
+      'Pravidla: Gobblet Gobblers se hraje na desce 3×3 a každý hráč má 6 kamenů: 2 velké, 2 střední a 2 malé, na začátku všechny v ruce. Hrajete červenými a začínáte, počítač hraje modrými. V každém tahu musíte provést právě jednu akci ze dvou možností: ① vezměte kámen z ruky a položte ho na libovolné prázdné pole nebo na jakýkoli menší kámen (může být soupeřův i váš; velký překryje střední nebo malý, střední jen malý a malý lze položit jen na prázdné pole); ② přesuňte svůj viditelný vrchní kámen na desce na jiné prázdné pole nebo na menší kámen (opět může překrýt svůj i soupeřův); když se vrchní kámen přesune, kámen pod ním se okamžitě znovu odhalí a viditelný vrchní kámen se počítá podle barvy, kterou ukazuje. Stejně velký nebo větší kámen překrýt nelze a soupeřův tah nelze přeskočit',
+      'Ovládání a obtížnost: nahoře se zobrazují počty viditelných vrchních kamenů obou stran a aktuální kolo; pod nadpisem jsou dvě řady karet v ruce (červené pro vás, modré pro počítač) seřazené od velkých po malé a použité kameny jsou ztlumené. Ve svém tahu: klepněte na kámen, který ještě máte v ruce, a poté na cílové pole desky; nebo klepněte přímo na svůj vrchní kámen na desce a poté na cílové pole; opětovným klepnutím na vybraný kámen výběr zrušíte. Nápověda zvýrazní navrhovaný výchozí bod a cíl a jednou větou vysvětlí důvod; Restart začne novou hru. Tři úrovně počítače: Lehká dělá jen jednostupňové intuitivní hodnocení (a může být přelstěna); Střední dělá dvouúrovňové hledání α-β; Těžká dělá tříúrovňové hledání α-β. AI čte jen veřejnou desku a karty obou hráčů v ruce, je deterministická, nepodvádí a nikdy záměrně nedaruje kameny',
+      'Strategie a bodování: kdo jako první dostane 3 své viditelné vrchní kameny do řady, sloupce nebo diagonály, okamžitě vyhrává; pokud po nějakém tahu mají oba hráči současně tři v řadě, podle pravidel této hry vyhrává hráč, který tah provedl; pokud se stejná pozice (uspořádání stohů na desce, karty v rukou obou hráčů a hráč na tahu jsou zcela shodné) objeví potřetí, hra je remíza. Velké kameny jsou nejmocnější, ale máte jen dva, proto s nimi šetřete: mohou překrýt soupeřův klíčový vrchní kámen a také ukrýt vaše malé kameny na později. Přesunutí vrchního kamene může změnit vlastnictví dvou linií najednou – odebrání vlastního vrchního kamene odkryje kámen pod ním, což může odhalit váš skrytý kámen a dokončit trojici, nebo odhalit soupeřův kámen a pomoci jemu spojit řadu, proto před tahem stohy pečlivě zkontrolujte. Umisťujte malé kameny doprostřed nebo do rohů na průzkum a donuťte soupeře utratit velké kameny; zároveň sledujte střední a velké kameny v soupeřově ruce a nenechte svou dvojici v řadě překrýt větším kamenem. Bodování: výhra 100 bodů, remíza 40 bodů, prohra 20 bodů'
     ]
   },
   'liars_dice': {
@@ -40175,6 +44557,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Κανόνες: Το Liar\'s Dice είναι παιχνίδι μπλόφας με ζάρια για δύο παίκτες· εσείς και ο υπολογιστής ξεκινάτε ο καθένας με 5 ζάρια. Στην αρχή κάθε γύρου και οι δύο ρίχνετε τα υπόλοιπα ζάρια σας και τα κρύβετε, βλέποντας μόνο τα δικά σας (το 1 δεν είναι άγριο, μετράει ως κανονική πλευρά). Στη σειρά σας μπορείτε να κάνετε προσφορά ή να αμφισβητήσετε: η προσφορά δηλώνει ότι σε όλα τα ζάρια του τραπεζιού υπάρχουν τουλάχιστον q ζάρια με πλευρά f (f από 1 έως 6)· η επόμενη προσφορά πρέπει να είναι αυστηρά μεγαλύτερη - μεγαλύτερη ποσότητα ή ίδια ποσότητα με μεγαλύτερη πλευρά. Η αμφισβήτηση αφορά την προηγούμενη προσφορά: και οι δύο αποκαλύπτουν όλα τα ζάρια και μετρούν το σύνολο των ζαριών με αυτή την πλευρά· αν φτάνει την ποσότητα της προσφοράς, η προσφορά ισχύει και ο αμφισβητών χάνει 1 ζάρι· αν υπολείπεται, η προσφορά πέφτει και ο παίκτης που πρότεινε χάνει 1 ζάρι. Όποιος χάσει όλα του τα ζάρια χάνει το παιχνίδι.',
       'Χειρισμός και δυσκολία: το πάνω μέρος δείχνει τα υπόλοιπα ζάρια και των δύο πλευρών και στη μέση είναι τα δικά σας ζάρια (τα ζάρια του υπολογιστή είναι κρυφά πριν από την αμφισβήτηση και αποκαλύπτονται κατά την αμφισβήτηση)· η «Τρέχουσα προσφορά» δείχνει τη μεγαλύτερη προσφορά μέχρι τώρα. Στη σειρά σας χρησιμοποιήστε «Ποσότητα −/+» και «Πλευρά −/+» για να ρυθμίσετε τον συνδυασμό και πατήστε «Προσφορά» για να τον στείλετε· αν θέλετε να αμφισβητήσετε, πατήστε «Αμφισβήτηση». Μετά την αποκάλυψη διαβάστε το αποτέλεσμα και πατήστε «Επόμενος γύρος» για συνέχεια· η «Επανεκκίνηση» ξεκινά από την αρχή. Η υπόδειξη υπολογίζει την πιθανότητα να είναι αληθινή η προσφορά με βάση τα ζάρια σας και προτείνει αμφισβήτηση ή αύξηση, με όριο χρήσεων ανά δυσκολία (Εύκολο 3, Κανονικό 2, Δύσκολο 1). Τρεις βαθμίδες υπολογιστή: το Εύκολο σπάνια αμφισβητεί και αυξάνει τυχαία· το Κανονικό εκτιμά πιθανότητες και αμφισβητεί μόνο κάτω από περίπου 38%· το Δύσκολο αμφισβητεί κάτω από περίπου 50% και προτιμά αυξήσεις με σιγουριά και αρκετή πίεση. Ο υπολογιστής αποφασίζει μόνο με τα δικά του ζάρια, τον αριθμό ζαριών και των δύο πλευρών και τις δημόσιες προσφορές, χωρίς να κρυφοκοιτάει τα δικά σας ζάρια.',
       'Στρατηγική και βαθμολογία: το κλειδί της προσφοράς είναι η πιθανότητα και η ψυχολογία - όσα περισσότερα ζάρια με μια πλευρά κρατάτε, τόσο ασφαλέστερο είναι να την προσφέρετε· αν ο αντίπαλος ανεβάσει ξαφνικά πολύ την προσφορά, μπορεί πράγματι να έχει πολλά τέτοια ζάρια ή μπορεί να σας τρομάζει. Πριν αμφισβητήσετε, υπολογίστε: αν η ποσότητα της προσφοράς του αντιπάλου μείον τα δικά σας ζάρια αυτής της πλευράς ξεπερνά ακόμη τα υπόλοιπα ζάρια του υπολογιστή, είναι σίγουρα ψεύτικη προσφορά - αμφισβητήστε αμέσως· αντίστροφα, αν για να ισχύσει χρειάζεται σχεδόν όλα τα ζάρια του αντιπάλου να έχουν αυτή την πλευρά, αξίζει επίσης να αμφισβητήσετε. Μην προσφέρετε πάντα την πλευρά που έχετε περισσότερη· πού και πού αλλάξτε πλευρά ή ανεβάστε ποσότητα για να δυσκολέψετε τον υπολογιστή να μαντέψει τα κρυφά σας· αλλά η αύξηση δεν μπορεί να ξεπεράσει το συνολικό αριθμό ζαριών στο τραπέζι και με ίδια ποσότητα πρέπει να προσφέρετε μεγαλύτερη πλευρά. Κανόνες αυτού του παιχνιδιού: στον πρώτο γύρο προσφέρετε πρώτοι, μετά κάθε γύρο ξεκινά ο χαμένος του προηγούμενου γύρου· το 1 δεν είναι άγριο· δεν υπάρχουν ισοπαλίες. Νίκη ή ήττα: νίκη 100 πόντοι, ήττα 20 πόντοι.'
+    ],
+    fi: [
+      'Säännöt: Liar\'s Dice on kahden pelaajan noppahuijauspeli, jossa sinulla ja tietokoneella on alussa kummallakin 5 noppaa. Jokaisen kierroksen alussa molemmat heittävät jäljellä olevat noppansa ja piilottavat ne, ja näet vain omat silmälukusi (1 ei ole jokeri, vaan tavallinen silmäluku). Vuorollasi voit korottaa tarjousta tai avata: tarjous väittää, että kaikkien pöydällä olevien noppien joukossa on vähintään q kappaletta silmälukua f (f on 1–6); seuraavan tarjouksen on oltava suurempi – joko suurempi määrä tai sama määrä suuremmalla silmäluvulla. Avaaminen kyseenalaistaa edellisen tarjouksen: molemmat paljastavat kaikki noppansa ja lasketaan, kuinka monta kyseistä silmälukua on yhteensä; jos määrä saavutetaan, tarjous on voimassa ja haastaja menettää 1 nopan; jos ei, tarjous ei pidä ja tarjouksen tekijä menettää 1 nopan. Se, joka menettää kaikki noppansa, häviää',
+      'Ohjaus ja vaikeustaso: yläreunassa näkyvät molempien jäljellä olevien noppien määrät, keskellä sinun noppiesi silmäluvut (tietokoneen nopat ovat piilossa avaamiseen asti ja paljastetaan avattaessa); Tämänhetkinen tarjous näyttää tällä hetkellä suurimman tarjouksen. Vuorollasi säädä Määrä −/＋ ja Silmäluku −/＋ -painikkeilla yhdistelmää ja napauta Tarjoa lähettääksesi sen; jos haluat kyseenalaistaa, napauta Avaa. Avaamisen jälkeen lue paljastuva tulos ja napauta Seuraava kierros jatkaaksesi; Aloita alusta aloittaa alusta. Vihje laskee kädessäsi olevien noppien perusteella todennäköisyyden, että tarjous pitää, ja suosittelee avaamista tai korottamista, ja käyttöjä on rajoitettu vaikeustason mukaan (Helppo 3, Normaali 2, Vaikea 1). Tietokoneen kolme tasoa: Helppo kyseenalaistaa harvoin ja korottaa satunnaisesti; Normaali arvioi todennäköisyyden ja kyseenalaistaa vasta, kun se on alle noin 38 %; Vaikea kyseenalaistaa jo alle noin 50 %:n kohdalla ja suosii korotuksia, joissa on sekä riittävä varmuus että painetta. Tietokone käyttää päätöksissään vain omia noppiaan, molempien noppien määriä ja julkisia tarjouksia eikä kurki sinun noppiesi lukuja',
+      'Strategia ja pisteytys: tarjoamisen ydin on todennäköisyys ja psykologia – mitä enemmän sinulla on kädessäsi tiettyä silmälukua, sitä turvallisempaa sen tarjoaminen on; vastustajan yhtäkkinen suuri korotus voi tarkoittaa, että hänellä todella on paljon kyseistä silmälukua, tai se voi olla bluffi. Ennen avaamista laske: jos vastustajan tarjoama määrä miinus sinulla olevien kyseisen silmäluvun noppien määrä ylittää yhä tietokoneen jäljellä olevien noppien määrän, se on varmasti väärä tarjous – avaa päättäväisesti; toisaalta, jos tarjouksen toteutuminen vaatisi, että lähes kaikki vastustajan nopat ovat kyseistä silmälukua, myös avaaminen kannattaa. Älä tarjoa aina yleisintä silmälukuasi; vaihtamalla välillä silmälukua tai nostamalla määrää voit vaikeuttaa tietokoneen arvausta kädessäsi olevista nopista; tarjous ei kuitenkaan saa ylittää pöydällä olevien noppien kokonaismäärää, ja samalla määrällä on tarjottava suurempi silmäluku. Tämän pelin säännöt: ensimmäisellä kierroksella sinä tarjoat ensin, ja sen jälkeen kunkin kierroksen aloittaa edellisen kierroksen häviäjä; 1 ei ole jokeri; tasapelejä ei ole. Pisteytys: voitto 100 pistettä, häviö 20 pistettä'
+    ],
+    cs: [
+      'Pravidla: Liar\'s Dice je dvouhráčská bluffovací kostková hra, ve které vy a počítač začínáte každý s 5 kostkami. Na začátku každého kola oba hodíte zbývajícími kostkami a skryjete je, vidíte jen své vlastní hodnoty (1 není divoká, počítá se jako běžná hodnota). Ve svém tahu můžete buď zvýšit nabídku, nebo ji zpochybnit: nabídka tvrdí, že mezi všemi kostkami na stole je alespoň q kostek s hodnotou f (f od 1 do 6); další nabídka musí být vyšší – buď větší počet, nebo stejný počet s vyšší hodnotou. Zpochybnění napadne poslední nabídku: oba odhalí všechny kostky a spočítá se celkový počet dané hodnoty; pokud počet dosáhne nabídky, nabídka platí a zpochybňující hráč ztrácí 1 kostku; pokud ne, nabídka neplatí a hráč, který ji učinil, ztrácí 1 kostku. Kdo ztratí všechny kostky, prohrává',
+      'Ovládání a obtížnost: nahoře se zobrazují počty zbývajících kostek obou stran, uprostřed vaše kostky (kostky počítače jsou skryté až do zpochybnění); Aktuální nabídka ukazuje zatím nejvyšší nabídku. Ve svém tahu upravte kombinaci tlačítky Počet −/＋ a Hodnota −/＋ a klepnutím na Nabídnout ji odešlete; chcete-li zpochybnit, klepněte na Zpochybnit. Po odhalení si přečtěte výsledek a klepněte na Další kolo pro pokračování; Restart začne znovu. Nápověda spočítá pravděpodobnost, že nabídka platí, podle kostek ve vaší ruce, a doporučí zpochybnit nebo zvýšit, s počtem použití podle obtížnosti (Lehká 3, Střední 2, Těžká 1). Tři úrovně počítače: Lehká zpochybňuje zřídka a zvyšuje s náhodou; Střední odhaduje pravděpodobnost a zpochybní jen pod asi 38 %; Těžká zpochybní už pod asi 50 % a preferuje zvýšení, která jsou jistá i dostatečně tlaková. Počítač se rozhoduje jen podle svých kostek, počtů kostek obou stran a veřejných nabídek – nikdy nenahlíží na vaše kostky',
+      'Strategie a bodování: jádrem nabídek je pravděpodobnost a psychologie – čím více kostek určité hodnoty držíte, tím bezpečnější je na ni nabídnout; náhlé velké zvýšení soupeře může znamenat, že jich skutečně má hodně, nebo to může být bluff. Před zpochybněním spočítejte: pokud soupeřem nabídnutý počet mínus počet vašich kostek dané hodnoty stále převyšuje počet zbývajících kostek počítače, musí to být lež – okamžitě zpochybněte; naopak, pokud by splnění nabídky vyžadovalo, aby téměř všechny soupeřovy kostky měly danou hodnotu, také se vyplatí zpochybnit. Nenabízejte vždy svou nejčastější hodnotu; občasné střídání hodnot nebo zvyšování počtu ztíží počítači odhad vašich karet, ale nabídka nesmí překročit celkový počet kostek na stole a při stejném počtu musíte nabídnout vyšší hodnotu. Pravidla této hry: v prvním kole nabízíte první vy a v dalších kolech začíná vždy poražený z předchozího kola; 1 není divoká; remízy neexistují. Bodování: výhra 100 bodů, prohra 20 bodů'
     ]
   },
   'yote': {
@@ -40315,6 +44707,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Χειρισμός και εξηγήσεις: πατήστε άδειο κελί για να τοποθετήσετε απευθείας πιόνι από το χέρι· πατήστε πρώτα δικό σας πιόνι στο ταμπλό για να το επιλέξετε και μετά γειτονικό άδειο κελί για να κινηθείτε ένα βήμα, ή πατήστε γειτονικό πιόνι του αντιπάλου για να πηδήξετε πάνω από αυτό (το ακριβώς πίσω κελί πρέπει να είναι άδειο) και να ολοκληρώσετε το άλμα-αιχμαλωσία· αν μετά το άλμα απαιτείται επιπλέον αφαίρεση, η κατάσταση αλλάζει σε «Επιλέξτε στόχο για αφαίρεση» και τότε πατάτε οποιοδήποτε πιόνι του αντιπάλου στο ταμπλό για να ολοκληρώσετε τη σειρά σας και να περάσει στον υπολογιστή. Η «Υπόδειξη» με αναζήτηση επισημαίνει το προτεινόμενο σημείο εκκίνησης, προορισμού και επιπλέον στόχο αφαίρεσης και δίνει μία πρόταση εξήγησης, με χρήσεις ανά δυσκολία (Εύκολο 3, Κανονικό 2, Δύσκολο 1)· όταν τελειώσουν, το κουμπί υπόδειξης δεν δίνει άλλη πρόταση. Η «Επανεκκίνηση» ξεκινά νέο παιχνίδι. Τρεις βαθμίδες υπολογιστή: το Εύκολο κάνει μόνο άπληστη αξιολόγηση 1 βήματος και πού και πού τυχαία κίνηση· το Κανονικό κάνει αναζήτηση α-β 2 βημάτων· το Δύσκολο κάνει αναζήτηση α-β 3 βημάτων με σειρά προτεραιότητας αιχμαλωσίας πρώτα· και οι τρεις διαβάζουν μόνο το δημόσιο ταμπλό και τον αριθμό πιονιών στα χέρια, νόμιμα, ντετερμινιστικά και χωρίς να κρυφοκοιτούν.',
       'Στρατηγική και βαθμολογία: ο συνολικός αριθμός πιονιών (χέρι + ταμπλό) είναι η πραγματική δύναμη - κάθε άλμα-αιχμαλωσία αφαιρεί δύο πιόνια του αντιπάλου από το ταμπλό, γι\' αυτό μην αφήνετε δύο πιόνια στριμωγμένα στην ίδια γραμμή να γίνουν εφαλτήριο άλματος για τον αντίπαλο, και προσέχετε ακόμη περισσότερο τις ευκαιρίες όπου ο αντίπαλος μπορεί να πάρει δύο πιόνια σε μία κίνηση. Όταν τοποθετείτε, κρατάτε τα πιόνια κοντά στο κέντρο με άδεια κελιά για κίνηση· το χέρι είναι εφεδρεία, γι\' αυτό αν το ταμπλό είναι πολύ γεμάτο, μπορείτε πρώτα να κινηθείτε για να ρυθμίσετε θέσεις. Όταν και οι δύο πλευρές έχουν τρία πιόνια ή λιγότερα, το παιχνίδι γίνεται αμέσως ισοπαλία, άρα όταν προηγείστε αποφεύγετε να πέσουν και οι δύο πλευρές ταυτόχρονα σε αυτό το όριο· η ίδια θέση (ταμπλό, χέρια και παίκτης που κινείται ίδια) που εμφανίζεται τρίτη φορά είναι επίσης ισοπαλία· όποια πλευρά έχει σειρά χωρίς νόμιμη ενέργεια (άδειο χέρι και όλα τα πιόνια στο ταμπλό μπλοκαρισμένα) χάνει. Η εξάλειψη και των 12 πιονιών του αντιπάλου (μαζί με τα πιόνια στο χέρι που δεν έχουν τοποθετηθεί) είναι νίκη. Βαθμολογία: νίκη 100 πόντοι, ισοπαλία 40 πόντοι, ήττα 20 πόντοι.',
       'Παιχνίδι μέσω τοπικού δικτύου (LAN): στο ίδιο Wi-Fi, δημιουργείτε δωμάτιο ή μπαίνετε από το λόμπι· ο οικοδεσπότης παίζει μοβ και κινείται πρώτος, ο επισκέπτης παίζει κεχριμπαρένια και κινείται δεύτερος· και οι δύο στη σειρά τους τοποθετούν, κινούν ή πηδούν-αιχμαλωτίζουν και επιλέγουν τον στόχο πρόσθετης αφαίρεσης, κάθε πλήρης ενέργεια συγχρονίζεται αυτόματα και εφαρμόζεται αφού επικυρωθεί από τον αντίπαλο· υποστηρίζονται παύση/συνέχεια, ψηφοφορία για επανεκκίνηση, συνομιλία με emoji, παρακολούθηση και κοινή χρήση επαναλήψεων· οι υποδείξεις λειτουργούν και στο LAN (υπολογίζονται με βάση το τοπικό σας χρώμα) και τα αποτελέσματα του LAN βαθμολογούνται από την τοπική σας οπτική.'
+    ],
+    fi: [
+      'Säännöt: Yoté on länsiafrikkalainen perinteinen kahden pelaajan strategiapeli, jota pelataan 5 rivin × 6 sarakkeen laudalla. Kummallakin on 12 nappulaa, alussa kaikki kädessä ja lauta on tyhjä; sinä pelaat violetilla ja aloitat, tietokone pelaa meripihkan värisellä ja siirtyy toisena. Jokaisella vuorolla sinun on valittava yksi kolmesta: ① aseta nappula kädestä mihin tahansa tyhjään ruutuun; ② siirrä laudalla olevaa omaa nappulaa ylös, alas, vasemmalle tai oikealle viereiseen tyhjään ruutuun; ③ hyppää yhden viereisen vastustajan nappulan yli suoraan sen takana olevaan viereiseen tyhjään ruutuun; yli hypätty vastustajan nappula syödään heti, minkä jälkeen sinun on vielä poistettava yksi vastustajan laudalla oleva nappula (ei juuri syötyä) – jos laudalla ei ole muita vastustajan nappuloita, tämä vaihe ohitetaan. Syöminen ei ole pakollista; tässä pelissä on vain yksittäinen hyppy (ei ketjuhyppyjä) eikä syömisen jälkeen tule lisävuoroa',
+      'Ohjaus ja ohjeet: napauttamalla tyhjää ruutua voit asettaa nappulan suoraan kädestä; napauta ensin omaa laudalla olevaa nappulaasi valitaksesi sen ja sitten viereistä tyhjää ruutua siirtyäksesi tai viereistä vastustajan nappulaa hypätäksesi sen yli (suoraan takana olevan ruudun on oltava tyhjä). Jos hypyn jälkeen tarvitaan vielä ylimääräinen poisto, tilanäyttöön tulee Valitse poistettava kohde; silloin minkä tahansa vastustajan laudalla olevan nappulan napauttaminen päättää vuorosi ja siirtää vuoron tietokoneelle. Vihje korostaa haun avulla ehdotetun lähtö- ja kohdepisteen sekä ylimääräisen poistokohteen ja antaa yhden lauseen selityksen; käyttökertoja on vaikeustason mukaan (Helppo 3, Normaali 2, Vaikea 1), ja käytettyään kaikki vihjeet painike ei enää anna ehdotuksia. Aloita alusta aloittaa uuden pelin. Tietokoneen kolme tasoa: Helppo tekee 1 kerroksen ahneen arvion ja siirtyy joskus satunnaisesti; Normaali tekee 2 kerroksen α-β-haun; Vaikea tekee 3 kerroksen α-β-haun ja järjestää syöntisiirrot etusijalle; kaikki kolme lukevat vain julkisen laudan ja molempien käsissä olevien nappuloiden määrät, pelaavat laillisesti, deterministisesti eivätkä kurki',
+      'Strategia ja pisteytys: nappuloiden kokonaismäärä (kädessä + laudalla) on todellinen vahvuus – jokainen hyppy vie vastustajalta kaksi laudalla olevaa nappulaa, joten älä anna kahden nappulan ahdautua samalle suoralle vastustajan hyppylaudaksi ja seuraa erityisesti tilanteita, joissa vastustaja voi yhdellä siirrolla syödä kaksi. Asettaessa kannattaa pitää nappulat lähellä keskustaa ja jättää niiden väliin tyhjiä ruutuja liikkumista varten; kädessä olevat nappulat ovat reservi, ja jos lauta on liian täynnä, kannattaa ensin siirtää nappuloita asennon korjaamiseksi. Kun molemmilla on enää enintään kolme nappulaa, peli päättyy heti tasapeliin, joten johdossa ollessasi vältä tilannetta, jossa molemmat putoavat kolmen tai alle. Myös sama asema (lauta, molempien kädet ja vuorossa oleva pelaaja täysin samat) kolmannen kerran on tasapeli; jos pelaajalla ei ole vuorollaan laillista siirtoa (käsi tyhjä ja kaikki laudan nappulat estetty), hän häviää. Voitat, kun syöt kaikki vastustajan 12 nappulaa (mukaan lukien vielä kädessä olevat). Pisteytys: voitto 100 pistettä, tasapeli 40 pistettä, häviö 20 pistettä',
+      'Lähiverkkopeli: samassa Wi-Fi-verkossa voit luoda huoneen tai liittyä siihen; huoneen isäntä pelaa violetilla ja aloittaa, liittyjä pelaa meripihkan värisellä ja siirtyy toisena. Kumpikin asettaa, siirtää tai hyppää ja valitsee lisäpoiston kohteen omalla vuorollaan; jokainen kokonainen siirto synkronoituu automaattisesti, ja vastapuoli tarkistaa sen ja soveltaa sitä. Tukee taukoa/jatkamista, äänestysuudelleenaloitusta, emoji-huutoja, katsomista ja yhteisiä uusintoja; vihjeet toimivat myös lähiverkossa (laskettuna paikallisen värin mukaan), ja lähiverkkotulos pisteytetään paikallisesta näkökulmasta'
+    ],
+    cs: [
+      'Pravidla: Yoté je tradiční západoafrická dvouhráčská strategická hra hraná na desce 5 řad × 6 sloupců. Každý hráč má 12 kamenů, na začátku všechny v ruce a deska je prázdná; hrajete purpurovými a začínáte, počítač hraje jantarovými jako druhý. V každém tahu musíte zvolit jednu ze tří akcí: ① položte kámen z ruky na libovolné prázdné pole; ② přesuňte svůj kámen na desce nahoru, dolů, doleva nebo doprava na sousední prázdné pole; ③ přeskočte sousední soupeřův kámen na sousední prázdné pole přímo za ním; přeskočený soupeřův kámen se okamžitě odebere a poté musíte odebrat ještě jeden další soupeřův kámen z desky (kromě právě sebraného) – pokud na desce žádný jiný soupeřův kámen není, tento krok se vynechá. Braní není povinné; v této hře je jen jednoduchý skok (žádné řetězové skoky) a po braní není žádný tah navíc',
+      'Ovládání a nápověda: klepnutím na prázdné pole můžete položit kámen přímo z ruky; nejprve klepněte na svůj kámen na desce, čímž ho vyberete, a poté na sousední prázdné pole pro pohyb nebo na sousední soupeřův kámen pro přeskočení (pole přímo za ním musí být prázdné). Pokud je po skoku potřeba ještě jedno odebrání, stav se změní na Vyberte cíl k odebrání; klepnutím na libovolný soupeřův kámen na desce dokončíte tah a na řadu přijde počítač. Nápověda pomocí prohledávání zvýrazní navrhovaný výchozí bod, cíl a dodatečný cíl odebrání a přidá jedno větné vysvětlení; počet použití závisí na obtížnosti (Lehká 3, Střední 2, Těžká 1) a po vyčerpání už tlačítko nenabízí návrhy. Restart začne novou hru. Tři úrovně počítače: Lehká dělá jednostupňové chamtivé hodnocení a občas hraje náhodně; Střední dělá dvouúrovňové hledání α-β; Těžká dělá tříúrovňové hledání α-β s prioritním řazením braní; všechny tři čtou jen veřejnou desku a počty karet v rukou, hrají legálně, deterministicky a nepodvádějí',
+      'Strategie a bodování: celkový počet kamenů (v ruce + na desce) je skutečná síla – každý skok odebere soupeři dva kameny z desky, proto nenechte dva kameny seřadit v řadě jako odrazový můstek pro skok a sledujte zejména situace, kdy soupeř může jedním tahem sebrat dva. Při pokládání se snažte mít kameny blízko středu a mezi nimi prázdná pole pro pohyb; karty v ruce jsou záloha, a když je deska příliš přeplněná, raději nejprve tahem upravte postavení. Když obě strany mají tři nebo méně kamenů, hra okamžitě končí remízou, proto se ve vedení vyhýbejte tomu, aby obě strany klesly na tuto hranici. Remízou končí i stejná pozice (deska, ruce obou hráčů a hráč na tahu zcela shodné) potřetí; hráč, který na svém tahu nemá žádný povolený tah (prázdná ruka a všechny kameny na desce zablokované), prohrává. Vyhrajete, když seberete všech 12 soupeřových kamenů (včetně těch ještě v ruce). Bodování: výhra 100 bodů, remíza 40 bodů, prohra 20 bodů',
+      'Hra v místní síti: ve stejné Wi-Fi síti můžete vytvořit lobby nebo se připojit; hostitel hraje purpurovými a začíná, připojující hráč hraje jantarovými jako druhý. Každý na svém tahu položí kámen, pohne se nebo skočí a vybere cíl dodatečného odebrání; každá celá akce se automaticky synchronizuje a protistrana ji ověří a použije. Podporuje pauzu/pokračování, hlasování o restartu, emoji výkřiky, sledování a sdílené záznamy; nápověda funguje i v místní síti (počítá se podle místní barvy) a výsledek se boduje z místního pohledu'
     ]
   },
   'triad': {
@@ -40455,6 +44859,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Παιχνίδι και βαθμολογία: στην αρχή μοιράζονται 12 κάρτες στο ταμπλό και οι υπόλοιπες σχηματίζουν την τράπουλα. Η επιλογή 3 καρτών αξιολογείται αυτόματα: αν σχηματίζουν τριάδα, +3 πόντοι, οι 3 κάρτες αφαιρούνται από το ταμπλό και αναπληρώνονται από την τράπουλα στα κενά· αν δεν είναι τριάδα, −1 πόντος (το σκορ δεν πέφτει κάτω από το 0), μετράει ως λάθος και η επιλογή καθαρίζει. Μετά από κάθε αναπλήρωση, αν το ταμπλό δεν έχει τριάδα αλλά υπάρχει ακόμη τριάδα ανάμεσα στις υπόλοιπες κάρτες (ταμπλό συν τράπουλα), γίνεται αυτόματη αναδιάταξη και μοιράζονται στο ταμπλό 12 κάρτες που έχουν λύση (ή όλες αν είναι λιγότερες)· αν στις υπόλοιπες κάρτες δεν υπάρχει πλέον καμία τριάδα, ο γύρος τελειώνει. Το καθάρισμα της τελευταίας κάρτας δίνει επιπλέον +10 και η ολοκλήρωση χωρίς κανένα λάθος δίνει επιπλέον +5.',
       'Δυσκολία και υποδείξεις: το Εύκολο έχει συνολικά 36 κάρτες (12 στο ταμπλό + 24 στην τράπουλα) και 3 υποδείξεις· το Κανονικό έχει 54 κάρτες και 2 υποδείξεις· το Δύσκολο έχει 81 κάρτες και 1 υπόδειξη. Η υπόδειξη παράγεται από ακριβή επιλυτή απαρίθμησης που βρίσκει μια πραγματική τριάδα στο ορατό ταμπλό, επισημαίνει τις τρεις υποψήφιες κάρτες με χρυσό περίγραμμα και αφαιρεί μία χρήση υπόδειξης· δεν επιλέγει για εσάς ούτε σας τιμωρεί. Όταν τελειώσουν οι υποδείξεις, το κουμπί υπόδειξης γίνεται γκρι, αλλά το ταμπλό έχει πάντα λύση, οπότε συνεχίστε να βρίσκετε τριάδες με τη δική σας παρατηρητικότητα. Η επανεκκίνηση ξεκινά νέο παιχνίδι οποτεδήποτε. Οι υποδείξεις και η αξιολόγηση διαβάζουν μόνο το τρέχον δημόσιο ταμπλό, είναι ντετερμινιστικές και δεν κλέβουν.',
       'Συμβουλές: ελέγξτε τις ιδιότητες μία προς μία - πρώτα ταξινομήστε τις τρεις κάρτες κατά μία ιδιότητα (π.χ. χρώμα) και μετά ελέγξτε αν το σχήμα, το πλήθος και το μέγεθος ικανοποιούν επίσης «όλα ίδια ή όλα διαφορετικά»· και οι τέσσερις πρέπει να περάσουν για να σχηματιστεί τριάδα. Προσέξτε ότι το «όλα ίδια ή όλα διαφορετικά» μπορεί να συνδυαστεί, για παράδειγμα τρεις κάρτες με ίδιο σχήμα, όλα διαφορετικά χρώματα, όλα διαφορετικά πλήθη και ίδιο μέγεθος. Δώστε προτεραιότητα σε προφανείς συνδυασμούς και ταυτόχρονα προσέξτε ότι η ίδια κάρτα συχνά συμμετέχει σε πολλές τριάδες· αν το ταμπλό δεν έχει τριάδα, αναδιατάσσεται αυτόματα, οπότε μη φοβάστε ότι θα κολλήσετε. Συχνά αλλάζοντας μόνο μία κάρτα μπορείτε να μετατρέψετε δύο κάρτες που «λείπουν λίγο» σε τριάδα: όταν βλέπετε δύο κάρτες, μπορείτε να συμπεράνετε τη μοναδική τιμή ιδιότητας που χρειάζεται η τρίτη.'
+    ],
+    fi: [
+      'Säännöt: Triad on omaperäinen yksinpelattava ominaisuuskorttipulma. Pakassa on 81 toisistaan eroavaa korttia, ja jokainen koostuu neljästä ominaisuudesta, joista kussakin on kolme vaihtoehtoa – väri (violetti/oranssi/turkoosi), muoto (ympyrä/kolmio/neliö), määrä (1/2/3 kappaletta) ja koko (pieni/keskikokoinen/suuri). Valitse mitkä tahansa kolme korttia: jos jokaisessa ominaisuudessa kolme korttia ovat joko kaikki samoja tai kaikki erilaisia, kyseessä on triadi; ominaisuudet arvioidaan erikseen, ja samat ja erilaiset kuviot voivat sekoittua. Esimerkiksi kolme korttia, jotka ovat kaikki violetteja (väri sama), mutta joiden muodot ovat ympyrä, kolmio ja neliö (muoto kaikilla eri), muodostavat kelvollisen triadin',
+      'Pelitapa ja pisteytys: alussa pöydälle jaetaan 12 korttia ja loput muodostavat pakan. Kolmen kortin valinta arvioidaan automaattisesti: jos ne muodostavat triadin, saat +3 pistettä, nämä 3 korttia poistetaan pöydältä ja tyhjät paikat täytetään pakasta; jos ne eivät ole triadi, menetät 1 pisteen (pisteet eivät koskaan laske alle 0:n), kirjataan yksi virhe ja valinta tyhjennetään. Jokaisen täydennyksen jälkeen, jos pöydällä ei ole triadia mutta jäljellä olevissa korteissa (pöytä + pakka) on yhä triadi, peli sekoittaa automaattisesti uudelleen ja jakaa pöydälle 12 ratkaistavissa olevaa korttia (tai kaikki jäljellä olevat, jos niitä on vähemmän). Jos jäljellä olevissa korteissa ei ole enää yhtään triadia, peli päättyy. Kun viimeinenkin kortti on poistettu, saat lisäksi +10 pistettä, ja koko pelin ilman virheitä suorittaminen antaa lisäksi +5 pistettä',
+      'Vaikeustaso ja vihjeet: Helppo-pelissä on yhteensä 36 korttia (12 pöydällä + 24 pakassa) ja 3 vihjettä; Normaali 54 korttia ja 2 vihjettä; Vaikea 81 korttia ja 1 vihje. Vihje löytää eksaktilla luettelointiratkaisijalla pöydältä yhden triadin, korostaa kolme ehdokaskorttia kultaisella kehyksellä ja vähentää yhden vihjekerran; se ei valitse puolestasi eikä vähennä pisteitä. Kun vihjeet on käytetty, vihjepainike harmaantuu, mutta pöytä on aina ratkaistavissa – jatka triadin etsimistä omalla havainnollasi. Voit aloittaa uuden pelin milloin tahansa painamalla Aloita alusta. Vihjeet ja arviointi lukevat vain tämänhetkisen julkisen pöydän, ovat deterministisiä eivätkä huijaa',
+      'Vinkit: Tarkista ominaisuudet yksi kerrallaan – luokittele kolme korttia ensin yhden ominaisuuden (esim. värin) mukaan ja tarkista sitten, että myös muoto, määrä ja koko ovat kaikki samoja tai kaikki erilaisia; kaikkien neljän on täytyttävä, jotta kyseessä on triadi. Huomaa, että samat tai erilaiset voivat sekoittua: esimerkiksi kolme korttia, joilla on sama muoto, eri värit, eri määrät ja sama koko. Etsi ensin ilmeisiä yhdistelmiä ja pidä mielessä, että sama kortti voi kuulua useaan triadiin; jos pöydällä ei ole triadia, se sekoitetaan automaattisesti, joten jumiutumista ei tarvitse pelätä. Usein vain yhden kortin vaihtaminen riittää tekemään kahdesta melkein sopivasta kortista triadin: kun näet kaksi korttia, voit päätellä kolmannen kortin ainoat tarvittavat ominaisuusarvot'
+    ],
+    cs: [
+      'Pravidla: Triad je originální jednohráčská logická karetní hádanka založená na atributech. Balíček obsahuje 81 jedinečných karet a každá se skládá ze čtyř atributů, každý se třemi možnostmi – barva (purpurová/oranžová/tyrkysová), tvar (kruh/trojúhelník/čtverec), počet (1/2/3 kusy) a velikost (malá/střední/velká). Vyberte libovolné tři karty: pokud jsou u každého atributu všechny tři karty buď stejné, nebo všechny různé, tvoří trojici (triad); atributy se posuzují nezávisle a vzory stejné/různé se mohou míchat. Například tři karty všechny purpurové (barva stejná), ale s tvary kruh, trojúhelník a čtverec (tvar všechny různé), tvoří platnou trojici',
+      'Hratelnost a bodování: na začátku se na desku rozdá 12 karet a zbytek tvoří balíček. Výběr 3 karet se vyhodnotí automaticky: pokud tvoří trojici, získáte +3 body, tyto 3 karty se z desky odstraní a prázdná místa se doplní z balíčku; pokud trojici netvoří, ztratíte 1 bod (skóre nikdy neklesne pod 0), započítá se chyba a výběr se vymaže. Po každém doplnění, pokud deska neobsahuje trojici, ale mezi zbývajícími kartami (deska + balíček) nějaká trojice stále existuje, hra automaticky znovu zamíchá a rozdá na desku 12 řešitelných karet (nebo všechny zbývající, je-li jich méně). Pokud mezi zbývajícími kartami už žádná trojice neexistuje, kolo končí. Vyčištění celé desky přináší bonus +10 a dokončení bez jediné chyby dalších +5',
+      'Obtížnost a nápověda: Lehká má celkem 36 karet (12 na desce + 24 v balíčku) a 3 nápovědy; Střední 54 karet a 2 nápovědy; Těžká 81 karet a 1 nápovědu. Nápověda pomocí přesného výčtového řešitele najde na viditelné desce skutečnou trojici, zvýrazní tři kandidátní karty zlatým rámečkem a odečte jedno použití nápovědy. Nevybírá za vás ani nestrhává body. Po vyčerpání nápověd tlačítko zešedne, ale deska zůstává vždy řešitelná – pokračujte ve hledání trojic vlastním pozorováním. Novou hru můžete kdykoli restartovat. Nápověda a vyhodnocení čtou jen aktuální veřejnou desku, jsou deterministické a nepodvádějí',
+      'Tipy: Kontrolujte atributy jeden po druhém – nejprve roztřiďte tři karty podle jednoho atributu (např. barvy) a poté ověřte, zda i tvar, počet a velikost splňují vše stejné nebo vše různé; všechny čtyři musí projít, aby vznikla trojice. Pamatujte, že vzory stejné nebo různé se mohou míchat: například tři karty se stejným tvarem, různými barvami, různými počty a stejnou velikostí. Upřednostňujte zřejmé kombinace a všimněte si, že stejná karta často patří do více trojic; pokud deska trojici nemá, automaticky se zamíchá, takže se nemusíte bát zaseknutí. Často stačí změnit jedinou kartu a dvě téměř vhodné karty vytvoří trojici: když vidíte dvě karty, můžete odvodit jediné potřebné hodnoty atributů třetí karty'
     ]
   },
   'hidato': {
@@ -40595,6 +45011,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Παιχνίδι και βαθμολογία: ξεκινώντας από το 1, συμπληρώνετε τον επόμενο αριθμό με τη σειρά: ο μικρότερος ασυμπλήρωτος αριθμός στο ταμπλό είναι ο «επόμενος αριθμός». Πατήστε ένα άδειο κελί δίπλα στον προηγούμενο αριθμό· αν είναι η σωστή θέση του επόμενου αριθμού, τοποθετείται· ένα λάθος πάτημα δεν τοποθετεί τίποτα και κοστίζει 2 πόντους κάθε φορά (ελάχιστο 20 πόντους)· το πάτημα αριθμού που δίνεται ήδη από το παζλ δεν κοστίζει. Συμπληρώστε και τα 25 κελιά για να περάσετε. Τελική βαθμολογία = max(20, 100 − 2×λάθος επιλογές − 5×υποδείξεις). Η επανεκκίνηση δίνει νέο παζλ οποτεδήποτε.',
       'Δυσκολία και υποδείξεις: και οι τρεις βαθμίδες χρησιμοποιούν ταμπλό 5×5 και διαφέρουν στον αριθμό των δεδομένων ενδείξεων και των υποδείξεων: το Εύκολο δίνει 18–20 ενδείξεις και 3 υποδείξεις· το Κανονικό 16–17 ενδείξεις και 2 υποδείξεις· το Δύσκολο 10–15 ενδείξεις και 1 υπόδειξη. Όσο λιγότερες οι ενδείξεις, τόσο περισσότερες γειτονικές σχέσεις πρέπει να συμπεράνετε μόνοι σας. Το πάτημα υπόδειξης επισημαίνει το σωστό κελί του επόμενου αριθμού και κοστίζει 5 πόντους, χωρίς να το συμπληρώνει· όταν τελειώσουν οι υποδείξεις, το κουμπί γίνεται γκρι. Οι υποδείξεις και ο έλεγχος διαβάζουν μόνο το τρέχον δημόσιο ταμπλό και τη μοναδική λύση του παζλ, ντετερμινιστικά και δίκαια.',
       'Συμβουλή: κοιτάξτε πρώτα τους διαδοχικούς γνωστούς αριθμούς, για παράδειγμα αν δίνονται το 9 και το 12, τότε το 10 και το 11 πρέπει να βρίσκονται σε γειτονικό μονοπάτι που τα συνδέει· ξεκινήστε από γωνίες, άκρα και τελικά σημεία όπως το 1 και το 25, όπου οι κατευθύνσεις του επόμενου βήματος είναι λιγότερες. Ένας αριθμός με ένα μόνο πιθανό γειτονικό κελί μπορεί να συμπληρωθεί αναγκαστικά πρώτα· μετά ελέγξτε κάθε άδειο κελί που αν συμπληρωθεί θα εμπόδιζε τους γειτονικούς αριθμούς να ενωθούν και αποκλείστε το. Όταν κολλήσετε, χρησιμοποιήστε υπόδειξη για να επιβεβαιώσετε το επόμενο κελί και μετά προχωρήστε τμήμα προς τμήμα κατά μήκος των «γεφυρών» ανάμεσα στους γνωστούς αριθμούς.'
+    ],
+    fi: [
+      'Säännöt: Hidato on yksinpelattava peräkkäisten numeroiden logiikkapulma. Täytä 5×5-laudalle jokainen luku 1:stä 25:een täsmälleen kerran; minkä tahansa kahden peräkkäisen luvun (esim. 7 ja 8) on oltava vierekkäin vaaka-, pysty- tai vinottain (kuninkaan askel), ja jokaisessa ruudussa saa olla vain yksi luku. Tehtävässä annetaan valmiiksi joitakin lukuja (aina mukana 1 ja 25), ja täydellinen täyttötapa on yksiselitteinen',
+      'Pelitapa ja pisteytys: aloita 1:stä ja täytä seuraava luku järjestyksessä: laudalla pienin täyttämätön luku on seuraava luku. Napauta edellisen luvun vieressä olevaa tyhjää ruutua; jos se on seuraavan luvun oikea paikka, luku asetetaan siihen; väärä napautus ei aseta mitään ja vähentää 2 pistettä (vähintään 20 pistettä); tehtävässä jo annetun luvun napauttaminen ei vähennä pisteitä. Kun kaikki 25 ruutua on täytetty, läpäiset. Loppupisteet = max(20, 100 − 2×virheelliset valinnat − 5×käytetyt vihjeet). Aloita alusta vaihtaa tehtävän milloin tahansa',
+      'Vaikeustaso ja vihjeet: kaikki kolme tasoa käyttävät 5×5-lautaa, ja ero on annettujen vihjeiden määrässä ja vihjekertoissa: Helppo antaa 18–20 vihjettä ja 3 vihjekertaa; Normaali 16–17 vihjettä ja 2 vihjekertaa; Vaikea 10–15 vihjettä ja 1 vihjekerran. Mitä vähemmän vihjeitä, sitä enemmän vierekkäisyyssuhteita sinun on pääteltävä itse. Vihjeen napauttaminen korostaa seuraavan luvun oikean ruudun ja vähentää 5 pistettä, mutta ei täytä sitä puolestasi; kun vihjeet loppuvat, painike harmaantuu. Vihjeet ja tarkistus lukevat vain tämänhetkisen julkisen laudan ja tehtävän ainoan ratkaisun, ovat deterministisiä eivätkä huijaa',
+      'Vinkit: Katso ensin peräkkäisiä tunnettuja lukuja: esimerkiksi jos 9 ja 12 on annettu, lukujen 10 ja 11 on oltava niitä yhdistävällä vierekkäisellä polulla; aloita kulmista, reunoilta ja päätepisteistä kuten 1 ja 25, joissa seuraavalla askeleella on vähemmän suuntia. Jos luvulla on vain yksi mahdollinen viereinen ruutu, täytä se pakolla; sulje sitten pois tyhjä ruutu, jonka täyttäminen estäisi peräkkäisiä lukuja yhdistymästä. Jos juutut, käytä vihjettä seuraavan ruudun varmistamiseen ja etene sitten jakso kerrallaan tunnettujen lukujen välisiä siltoja pitkin'
+    ],
+    cs: [
+      'Pravidla: Hidato je jednohráčská logická hádanka s po sobě jdoucími čísly. Na desce 5×5 vyplňte každé číslo od 1 do 25 přesně jednou; jakákoli dvě po sobě jdoucí čísla (např. 7 a 8) musí sousedit vodorovně, svisle nebo šikmo (královský krok) a v každém políčku může být jen jedno číslo. Hádanka předvyplňuje několik čísel (vždy včetně 1 a 25) a úplné řešení je jedinečné',
+      'Hratelnost a bodování: začněte od 1 a vyplňujte další číslo postupně: nejmenší nevyplněné číslo na desce je další číslo. Klepněte na prázdné políčko sousedící s předchozím číslem; pokud je to správné místo pro další číslo, číslo se tam vloží; chybné klepnutí nic nevloží a odečte 2 body (nejméně 20 bodů); klepnutí na již zadané číslo nic nestojí. Vyplňte všech 25 políček a vyhrajete. Konečné skóre = max(20, 100 − 2×chybná klepnutí − 5×použité nápovědy). Restart kdykoli změní hádanku',
+      'Obtížnost a nápověda: všechny tři úrovně používají desku 5×5 a liší se počtem zadaných vodítek a dostupností nápověd: Lehká dává 18–20 vodítek a 3 nápovědy; Střední 16–17 vodítek a 2 nápovědy; Těžká 10–15 vodítek a 1 nápovědu. Méně vodítek znamená více sousedních vztahů, které musíte odvodit sami. Klepnutím na Nápověda se zvýrazní správné políčko pro další číslo a odečte se 5 bodů, ale číslo se nedoplní; po vyčerpání nápověd tlačítko zešedne. Nápověda a kontroly čtou jen aktuální veřejnou desku a jedinečné řešení hádanky – jsou deterministické a férové',
+      'Tipy: Nejprve se podívejte na po sobě jdoucí známá čísla – například pokud jsou zadány 9 a 12, pak 10 a 11 musí ležet na sousední cestě, která je spojuje; začněte od rohů, okrajů a krajních bodů jako 1 a 25, kde má další krok méně směrů. Pokud má číslo jen jedno možné sousední políčko, vynuťte jeho vyplnění; poté vylučte prázdné políčko, jehož vyplnění by znemožnilo spojení po sobě jdoucích čísel. Když se zaseknete, použijte nápovědu k potvrzení dalšího políčka a poté postupujte úsek po úseku po mostech mezi známými čísly'
     ]
   },
   'bagh_chal': {
@@ -40735,6 +45163,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Σειρά και κινήσεις: οι κατσίκες κινούνται πρώτες. Όσο και οι είκοσι κατσίκες δεν έχουν τοποθετηθεί όλες στο ταμπλό, η πλευρά των κατσικιών πρέπει σε κάθε σειρά να τοποθετεί μία κατσίκα σε οποιοδήποτε άδειο σημείο· αφού τοποθετηθούν και οι είκοσι, η πλευρά των κατσικιών μετακινεί μία κατσίκα κατά μήκος γραμμής σε γειτονικό άδειο σημείο σε κάθε σειρά. Όταν έρθει η σειρά των τίγρεων, μπορείτε να μετακινήσετε μία τίγρη σε γειτονικό άδειο σημείο ή να πηδήξετε σε ευθεία γραμμή πάνω από μία γειτονική κατσίκα στο άδειο σημείο ακριβώς πίσω της και να την αιχμαλωτίσετε. Κάθε σειρά αιχμαλωτίζεται το πολύ μία κατσίκα, δεν επιτρέπεται πήδημα πάνω από τίγρη ούτε αλυσιδωτά πηδήματα. Η αιχμαλωσία πέντε κατσικιών δίνει αμέσως τη νίκη στις τίγρεις· αν και οι τέσσερις τίγρεις δεν έχουν νόμιμη κίνηση, κερδίζουν οι κατσίκες· αν έρθει η σειρά των κατσικιών και δεν έχουν κίνηση, κερδίζουν οι τίγρεις· αν η ίδια θέση (μαζί με τη σειρά και τις κατσίκες που απομένουν να τοποθετηθούν) εμφανιστεί τρίτη φορά ή περάσουν εκατό συνεχόμενες κινήσεις χωρίς αιχμαλωσία, είναι ισοπαλία.',
       'Δυσκολία, υποδείξεις και βαθμολογία: και οι τρεις βαθμίδες δυσκολίας επηρεάζουν μόνο το βάθος αναζήτησης του υπολογιστή-κοπαδιού και τον αριθμό των υποδείξεών σας· ο υπολογιστής παίζει πάντα νόμιμες κινήσεις και δεν κλέβει. Εύκολο: οι κατσίκες κοιτούν ένα βήμα μπροστά, έχετε τρεις υποδείξεις· Κανονικό: οι κατσίκες κοιτούν δύο βήματα μπροστά, έχετε δύο υποδείξεις· Δύσκολο: οι κατσίκες ψάχνουν τέσσερα βήματα, έχετε μόνο μία υπόδειξη. Πατώντας υπόδειξη, μια που αναβοσβήνει μπλε κορώνα σημαδεύει την προτεινόμενη αφετηρία της τίγρης, μια πράσινη κορώνα τον προορισμό· αν η κίνηση είναι άλμα-αιχμαλωσία, μια κόκκινη κορώνα σημαδεύει την κατσίκα που θα αιχμαλωτιστεί και από κάτω δίνεται η αιτιολογία, ενώ αφαιρούνται πέντε πόντοι. Όταν τελειώσουν οι υποδείξεις, το κουμπί απενεργοποιείται. Τελική βαθμολογία: νίκη 100, ισοπαλία 40, ήττα 20, μείον 5 ανά υπόδειξη, με ελάχιστο 20. Η επανεκκίνηση ξεκινά νέο παιχνίδι οποτεδήποτε.',
       'Συμβουλή: η δύναμη των τίγρεων πηγάζει από τα άλματα-αιχμαλωσία, αλλά κάθε φορά τρώνε μόνο μία κατσίκα, γι\' αυτό δημιουργήστε δύο ταυτόχρονες ευκαιρίες άλματος ώστε οι κατσίκες να μην μπορούν να καλύψουν και τις δύο· καταλαμβάνοντας κεντρικά και εσωτερικά διαγώνια κρίσιμα σημεία ακτινοβολείτε προς περισσότερες κατευθύνσεις και αποφεύγετε όσο γίνεται να εγκλωβιστείτε σε γωνία που κλείνει κελί-κελί. Το κλειδί για τις κατσίκες είναι ο αποκλεισμός και όχι η απληστία: όταν τοποθετείτε, προτεραιοποιήστε κρίσιμα γειτονικά σημεία δίπλα στις τίγρεις, ειδικά αποφύγετε να βάζετε κατσίκα σε ευθεία γραμμή άλματος τίγρης· χρησιμοποιήστε γειτονικές κατσίκες για να περιορίζετε βήμα-βήμα τους νόμιμους προορισμούς των τίγρεων, χωρίς να πλησιάζετε τόσο ώστε να χαρίζετε άλμα-αιχμαλωσία. Μετά από κάθε κίνηση μετρήστε πού μπορούν ακόμη να πάνε οι τίγρεις και βρείτε άμυνα που μειώνει τις επιλογές τους χωρίς να αιχμαλωτίζεται αμέσως.'
+    ],
+    fi: [
+      'Säännöt ja lauta: Bagh-Chal (tiikeri ja vuohet) on nepalilainen perinteinen kahden pelaajan strategiapeli, jota on pelattu tuhat vuotta. Lauta on 5×5 eli 25 pistettä, ja pisteet on yhdistetty kaikilla vaaka- ja pystysuorilla viivoilla, kahdella suurella lävistäjällä sekä neljän sivun keskipisteiden kautta kulkevilla neljällä vinoneliön sivulla; nappulat liikkuvat vain piirrettyjä viivoja pitkin. Toisella osapuolella on neljä tiikeriä, jotka alussa ovat laudan neljässä kulmassa; toisella on kaksikymmentä vuohta, alussa kaikki kädessä. Sinä ohjaat tiikereitä, tietokone ohjaa vuohilaumaa. Tiikerien on hypättävä ja syötävä viisi vuohta voittaakseen; vuohien on saatava kaikki neljä tiikeriä piiritetyiksi niin, ettei niillä ole yhtään laillista siirtoa',
+      'Vuorot ja siirrot: vuohet aloittavat. Niin kauan kuin kaikki kaksikymmentä vuohta eivät ole laudalla, vuohipelaajan on joka vuorolla asetettava yksi vuohi mihin tahansa tyhjään pisteeseen; kun kaikki kaksikymmentä on asetettu, vuohipelaaja siirtää joka vuorolla yhden vuohen viivaa pitkin viereiseen tyhjään pisteeseen. Tiikerin vuorolla voit siirtää yhtä tiikeriä viereiseen tyhjään pisteeseen tai hypätä suoraa viivaa pitkin yhden viereisen vuohen yli suoraan sen takana olevaan viereiseen tyhjään pisteeseen ja syödä kyseisen vuohen. Vuorolla saa syödä enintään yhden vuohen, tiikerin yli ei saa hypätä eikä peräkkäisiä hyppyjä saa tehdä. Viiden vuohen syöminen voittaa tiikereille heti; jos kaikilla neljällä tiikerillä ei ole laillista siirtoa, vuohet voittavat; jos vuohien vuorolla ei ole laillista siirtoa, tiikerit voittavat; jos sama asema (mukaan lukien vuorossa oleva osapuoli ja asetettavaksi jäävien vuohien määrä) esiintyy kolmannen kerran tai sadan peräkkäisen siirron aikana ei syödä yhtään vuohta, peli on tasapeli',
+      'Vaikeustaso, vihjeet ja pisteytys: kolme vaikeustasoa vaikuttavat vain tietokoneen vuohilauman hakusyvyyteen ja sinun vihjemäärääsi; tietokone pelaa aina laillisia siirtoja eikä huijaa. Helppo: vuohet katsovat yhden askeleen eteenpäin, sinulla on kolme vihjettä; Normaali: vuohet katsovat kaksi kerrosta eteenpäin, sinulla on kaksi vihjettä; Vaikea: vuohet hakevat neljä kerrosta, sinulla on vain yksi vihje. Vihjeen napauttaminen merkitsee ehdotetun lähtötiikerin vilkkuvalla sinisellä renkaalla ja kohdepisteen vihreällä renkaalla; jos siirto on hyppisyönti, syötävä vuohi merkitään punaisella renkaalla, ja alapuolella annetaan perustelu, ja samalla vähennetään viisi pistettä. Kun vihjeet on käytetty, painike harmaantuu. Loppupisteet: voitto sata pistettä, tasapeli neljäkymmentä pistettä, häviö kaksikymmentä pistettä, jokaisesta vihjeestä vielä miinus viisi pistettä, kuitenkin vähintään kaksikymmentä pistettä. Aloita alusta vaihtaa pelin milloin tahansa',
+      'Vinkit: Tiikerin vahvuus on hyppysyönti, mutta kerrallaan voi syödä vain yhden, joten luo kaksi yhtäaikaista hyppymahdollisuutta saadaksesi vuohet hämilleen; hallitsemalla keskustan ja sisäkehän vinoviivojen tärkeitä pisteitä voit vaikuttaa useampiin suuntiin, ja vältä joutumista nurkkaan, joka suljetaan askel askeleelta. Vuohien avain on sulkeminen, ei ahneus: aseta vuohet ensisijaisesti tiikerien tärkeille naapureille ja vältä erityisesti vuohien asettamista tiikerin suoran hyppylinjan päähän; purista tiikerien laillisia siirtopisteitä naapureina olevien vuohien avulla, mutta älä mene niin lähelle, että tarjoat hyppysyönnin. Laske jokaisen siirron jälkeen, mihin tiikerit voivat vielä mennä, ja etsi puolustus, joka vähentää niiden siirtomahdollisuuksia ilman, että joudut välittömästi syödyksi'
+    ],
+    cs: [
+      'Pravidla a deska: Bagh-Chal (tygři a kozy) je nepálská tradiční dvouhráčská strategická hra s tisíciletou historií. Deska má 5×5, tedy 25 bodů, spojených všemi vodorovnými a svislými liniemi, oběma hlavními diagonálami a čtyřmi stranami kosočtverce přes středy čtyř okrajů; kameny se pohybují jen po nakreslených liniích. Jedna strana má čtyři tygry, kteří na začátku stojí ve čtyřech rozích desky; druhá strana má dvacet koz, na začátku všechny v ruce. Vy ovládáte tygry, počítač ovládá stádo koz. Tygři musí skoky sníst pět koz, aby vyhráli; kozy musí obklíčit všechny čtyři tygry tak, aby neměli žádný povolený tah',
+      'Tahy a pohyby: kozy začínají. Dokud není všech dvacet koz na desce, musí strana koz každý tah položit jednu kozu na libovolný prázdný bod; po položení všech dvaceti koza každý tah přesune jednu kozu po linii na sousední prázdný bod. Ve svém tahu tygra můžete přesunout jednoho tygra na sousední prázdný bod nebo skočit po přímé linii přes jednu sousední kozu na prázdný bod přímo za ní a tuto kozu sebrat. V jednom tahu lze sebrat nejvýše jednu kozu, přes tygra se skákat nesmí a řetězové skoky nejsou povoleny. Sebrání pěti koz okamžitě vyhrává tygrům; pokud žádný ze čtyř tygrů nemá povolený tah, vyhrávají kozy; pokud kozy na svém tahu nemají povolený tah, vyhrávají tygři; pokud se stejná pozice (včetně strany na tahu a počtu koz zbývajících k položení) objeví potřetí nebo po sto po sobě jdoucích půltazech nedojde k žádnému braní, hra je remíza',
+      'Obtížnost, nápověda a bodování: tři úrovně obtížnosti ovlivňují jen hloubku hledání AI koz a počet vašich nápověd; počítač vždy hraje povolené tahy a nepodvádí. Lehká: kozy hledí jeden půltah dopředu, máte tři nápovědy; Střední: kozy hledí dva půltahy dopředu, máte dvě nápovědy; Těžká: kozy hledají čtyři půltahy, máte jen jednu nápovědu. Klepnutím na Nápověda se navržený tygr označí blikajícím modrým kroužkem, cíl zeleným kroužkem a pokud je tah skokovým braním, koza k sebrání červeným kroužkem, dole se zobrazí odůvodnění a odečte se pět bodů. Po vyčerpání nápověd se tlačítko ztlumí. Konečné skóre: výhra sto bodů, remíza čtyřicet bodů, prohra dvacet bodů, za každou nápovědu mínus pět bodů, nejméně dvacet bodů. Restart kdykoli začne novou hru',
+      'Tipy: Síla tygrů spočívá ve skokovém braní, ale v jednom tahu lze sebrat jen jednu koza, proto vytvářejte dvě současné skokové hrozby, aby kozy nemohly ubránit obě. Obsazujte klíčové body středu a vnitřních diagonál, abyste působili více směry, a vyhýbejte se rohům, kde vás lze krok za krokem uzavřít. Pro kozy je klíčové blokovat, ne hrabat: umisťujte kozy přednostně na důležité sousední body tygrů a hlavně se vyhýbejte položení kozy na přímou skokovou linii tygra; sousedními kozami postupně zmenšujte legální cíle tygrů, ale nepřibližujte se natolik, abyste nabídli skokové braní. Po každém tahu spočítejte, kam tygři ještě mohou jít, a najděte obranu, která omezí jejich možnosti, aniž by okamžitě vedla k sežrání'
     ]
   },
 };

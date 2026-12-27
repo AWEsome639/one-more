@@ -40,7 +40,7 @@ I18N = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets')
 HAN_KANA = re.compile(r'[\u3400-\u9fff\u3040-\u30ff]')
 LATIN = re.compile(r'[A-Za-z]')
 LETTER = re.compile(r'[A-Za-z\u0400-\u04ff\u0600-\u06ff\u0900-\u097f\uac00-\ud7af\u3040-\u30ff\u3400-\u9fff]')
-TARGET15 = ['en', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el']
+TARGET15 = ['en', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs']
 SCRIPT_LANGS = {
     'ru': re.compile(r'[\u0400-\u04ff]'),
     'uk': re.compile(r'[\u0400-\u04ff]'),

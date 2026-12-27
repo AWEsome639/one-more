@@ -58,7 +58,8 @@ const T_TODAY_YET: Record<string, string> = {
   'ar': 'لم تلعب اليوم', 'pt': 'Ainda não jogou', 'it': 'Non ancora giocato',
   'uk': 'Сьогодні ще не грали', 'sv': 'Inte spelat i dag',
   'da': 'Ikke spillet i dag', 'nb': 'Ikke spilt i dag',
-  'ms': 'Belum bermain hari ini', 'el': 'Δεν έχετε παίξει σήμερα'
+  'ms': 'Belum bermain hari ini', 'el': 'Δεν έχετε παίξει σήμερα',
+  'fi': 'Tänään ei vielä pelattu', 'cs': 'Dnes ještě nehráno'
 };
 const T_TODAY_DONE: Record<string, string> = {
   'zh': '今日已打卡', 'zh-Hant': '今日已打卡', 'en': 'Checked in today',
@@ -67,7 +68,8 @@ const T_TODAY_DONE: Record<string, string> = {
   'ar': 'أُنجز اليوم', 'pt': 'Feito hoje', 'it': 'Fatto oggi',
   'uk': 'Сьогодні вже зараховано', 'sv': 'Incheckad i dag',
   'da': 'Tjekket ind i dag', 'nb': 'Sjekket inn i dag',
-  'ms': 'Sudah daftar hari ini', 'el': 'Καταχωρήθηκε σήμερα'
+  'ms': 'Sudah daftar hari ini', 'el': 'Καταχωρήθηκε σήμερα',
+  'fi': 'Tänään käyty', 'cs': 'Dnes odškrtnuto'
 };
 
 /** 卡片底部一行：累计 X 局 · 点我开一局 */
@@ -80,7 +82,8 @@ const T_FOOTER: Record<string, string> = {
   'pt': '{n} rondas · toque para jogar', 'it': '{n} partite · tocca per giocare',
   'uk': 'Загалом {n} партій · торкніться, щоб почати', 'sv': 'Totalt {n} omgångar · tryck för att spela',
   'da': 'I alt {n} runder · tryk for at spille', 'nb': 'Totalt {n} runder · trykk for å spille',
-  'ms': 'Jumlah {n} pusingan · ketik saya untuk mula satu pusingan', 'el': 'Σύνολο {n} γύροι · πατήστε με για έναν γύρο'
+  'ms': 'Jumlah {n} pusingan · ketik saya untuk mula satu pusingan', 'el': 'Σύνολο {n} γύροι · πατήστε με για έναν γύρο',
+  'fi': 'Yhteensä {n} peliä · napauta ja pelaa', 'cs': 'Celkem {n} her · klepněte a hrajte'
 };
 
 /** 称号七档（下标 0 最低） */
@@ -102,7 +105,9 @@ const T_TIERS: Record<string, string[]> = {
   'da': ['Kom i gang', 'Første skridt', 'Finder formen', 'Begynder at blive god', 'Puslespilproffs', 'Puslespilekspert', 'Stormester'],
   'nb': ['Kom i gang', 'Første steg', 'Finner formen', 'Begynner å bli god', 'Puslespillproffs', 'Puslespilekspert', 'Stormester'],
   'ms': ['Pemula', 'Mula mengenal', 'Semakin baik', 'Sedikit kejayaan', 'Cekap teka-teki', 'Pakar teka-teki', 'Guru permainan'],
-  'el': ['Αρχάριος', 'Πρώτη γνωριμία', 'Σε καλή πορεία', 'Μικρή επιτυχία', 'Μάστορας παζλ', 'Εξπέρ γρίφων', 'Μέγας δάσκαλος παιχνιδιών']
+  'el': ['Αρχάριος', 'Πρώτη γνωριμία', 'Σε καλή πορεία', 'Μικρή επιτυχία', 'Μάστορας παζλ', 'Εξπέρ γρίφων', 'Μέγας δάσκαλος παιχνιδιών'],
+  'fi': ['Aloittelija', 'Ensiaskeleet', 'Vauhtiin päässyt', 'Pikkumestari', 'Pulmataituri', 'Pulmaekspertti', 'Pelimestari'],
+  'cs': ['Začátečník', 'První krůčky', 'Chytá formu', 'Malý mistr', 'Mistr hlavolamů', 'Expert na hádanky', 'Velmistr her']
 };
 
 /** 按语言取字符串：缺项退英文，再缺退中文 */

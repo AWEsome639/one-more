@@ -30,8 +30,8 @@ REG = os.path.join(ETS, 'core', 'GameRegistry.ets')
 I18N = os.path.join(ETS, 'core', 'I18n.ets')
 HOWTO = os.path.join(ETS, 'core', 'GameHowTo.ets')
 
-REQ12 = ['zh', 'en', 'ko', 'es', 'fr', 'de', 'pt', 'it', 'ar', 'tr', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el']
-EX15 = ['ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el']
+REQ12 = ['zh', 'en', 'ko', 'es', 'fr', 'de', 'pt', 'it', 'ar', 'tr', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs']
+EX15 = ['ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs']
 MIN_PARAS = 3
 
 
