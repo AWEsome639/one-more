@@ -319,6 +319,9 @@ export struct GShellGame {
         Text((this.phase === 'shuffle' ? TG('洗牌') : (this.phase === 'pick' ? TG('快选') : TG('看球')))).fontSize(FontSize.lg).fontWeight(FontWeight.Bold).fontColor(this.theme.ink).maxLines(1).minFontSize(8).maxFontSize(FontSize.lg).heightAdaptivePolicy(TextHeightAdaptivePolicy.MIN_FONT_SIZE_FIRST).textOverflow({ overflow: TextOverflow.Ellipsis })
         }.layoutWeight(1).padding(Space.sm).backgroundColor(this.theme.surface).borderRadius(Radius.md).shadow(Shadow.card)
       }.width('100%')
+      // RC757：奥森反馈「游戏界面偏上、画面不协调」——提示/统计固定在顶部；三杯 + 提示语 + 重开 + 判定收进下方弹性块，
+      // 在剩余高度内垂直居中（矮屏仍从顶部紧凑排布），消除底部大片留白；纯展示层，不改玩法/判定/计分。
+      Column({ space: Bp.isShort() ? Space.sm : Space.md }) {
       Row({ space: Space.md }) {
         ForEach([0, 1, 2], (slot: number) => {
           Column({ space: Space.xs }) {
@@ -354,6 +357,9 @@ export struct GShellGame {
       // ★ 2026-11-29：连中关数随难度 4/5/7，文案写死 5 是错的。
   Text(TG2('判定：连中 {0} 关通关；每过一关多洗 2 次', Digits(String(this.diffTotal), this.langCode)))
         .fontSize(FontSize.xxs).fontColor(this.theme.inkFaint).textAlign(TextAlign.Center).width('100%')
+      }
+      .width('100%').layoutWeight(1)
+      .justifyContent(Bp.isShort() ? FlexAlign.Start : FlexAlign.Center)
 
     }
     .onTouch((e: TouchEvent) => {

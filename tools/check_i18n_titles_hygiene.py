@@ -37,6 +37,7 @@ LATIN = re.compile(r'[A-Za-z]')
 SCRIPT_LANGS = {
     'ru': re.compile(r'[\u0400-\u04ff]'),
     'uk': re.compile(r'[\u0400-\u04ff]'),
+    'el': re.compile(r'[\u0370-\u03ff]'),
     'ar': re.compile(r'[\u0600-\u06ff]'),
     'hi': re.compile(r'[\u0900-\u097f]'),
     'ko': re.compile(r'[\uac00-\ud7af]'),

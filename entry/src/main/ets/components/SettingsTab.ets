@@ -188,6 +188,8 @@ export struct SettingsTab {
     if (code === 'sv') { return $r('app.media.fl_se'); }
     if (code === 'da') { return $r('app.media.fl_dk'); }
     if (code === 'nb') { return $r('app.media.fl_no'); }
+    if (code === 'ms') { return $r('app.media.fl_my'); }
+    if (code === 'el') { return $r('app.media.fl_gr'); }
     return $r('app.media.fl_gb');
   }
 

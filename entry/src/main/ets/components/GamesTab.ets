@@ -2113,7 +2113,8 @@ build() {
         : this.t('已选 {n} 个条件', '{n} filters on').replace('{n}', String(this.picked.length)))
         .fontSize(FontSize.sm).fontWeight(FontWeight.Bold)
         .fontColor(this.picked.length > 0 ? Accent.textOn(this.theme().isDark, this.accentColor()) : Skin.inkColor(this.theme().ink))
-      Blank()
+        // RC757：长语种（ms/el 等）标题过长时原先把右侧「展开 ▼/收起 ▲」挤出屏幕——标题占弹性宽度并单行省略，切换按钮始终完整可见
+        .layoutWeight(1).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
       if (this.picked.length > 0) {
         Text(this.t('清空', 'Clear'))
           .fontSize(FontSize.xxs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
@@ -3049,4 +3050,3 @@ build() {
             .animation({ duration: Motion.base, curve: Motion.spring() })))
   }
 }
-

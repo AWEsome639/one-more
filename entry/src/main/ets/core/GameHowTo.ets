@@ -50,6 +50,8 @@ export interface HowTo {
   sv?: string[];
   da?: string[];
   nb?: string[];
+  ms?: string[];
+  el?: string[];
 }
 
 /**
@@ -139,6 +141,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på en edelsten, og trykk deretter på en tilstøtende – de to bytter plass.',
       '3 eller flere av samme farge på rad forsvinner; hver stein gir +10, og ved kjeder mangedobles poengene.',
       'Nå 600 poeng innen 20 trekk (Normal) for å klare nivået.'
+    ],
+    ms: [
+      'Tekan satu permata, kemudian tekan permata bersebelahan dengannya — kedua-duanya bertukar tempat',
+      'Selepas pertukaran, 3 permata atau lebih yang sama warna dalam satu baris lurus akan lenyap; setiap permata yang lenyap +10, dan rantaian yang lebih panjang memberi pengganda yang lebih tinggi',
+      'Kumpul 600 mata dalam 20 langkah (tahap Biasa) untuk menamatkan tahap'
+    ],
+    el: [
+      'Πατήστε ένα πετράδι και μετά ένα διπλανό του — τα δύο ανταλλάσσουν θέσεις',
+      'Μετά την ανταλλαγή, 3 ή περισσότερα πετράδια ίδιου χρώματος σε ευθεία γραμμή εξαφανίζονται· κάθε πετράδι δίνει +10 και οι μεγαλύτερες αλυσιδωτές αντιδράσεις δίνουν μεγαλύτερο πολλαπλασιαστή',
+      'Συγκεντρώστε 600 πόντους μέσα σε 20 κινήσεις (Κανονικό) για να περάσετε το επίπεδο'
     ]
   },
   'g2048': {
@@ -224,6 +236,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sveip opp, ned, venstre eller høyre – alle brikker glir samme vei samtidig.',
       'To brikker med samme tall smelter sammen til én, og verdien dobles.',
       'Etter hvert gyldige trekk dukker et nytt 2 eller 4 opp i en tilfeldig tom rute.'
+    ],
+    ms: [
+      'Leret papan ke empat arah — semua jubin nombor bergerak serentak ke arah itu',
+      'Dua jubin dengan nombor yang sama yang berlanggar akan bercantum menjadi satu dan nilainya berganda',
+      'Selepas setiap gerakan yang sah, satu 2 atau 4 baharu muncul secara rawak di petak kosong'
+    ],
+    el: [
+      'Σύρετε το ταμπλό προς μία από τις τέσσερις κατευθύνσεις — όλα τα πλακίδια με αριθμούς γλιστρούν μαζί προς τα εκεί',
+      'Δύο πλακίδια με τον ίδιο αριθμό που συγκρούονται ενώνονται σε ένα και η αξία τους διπλασιάζεται',
+      'Μετά από κάθε έγκυρη κίνηση εμφανίζεται τυχαία ένα νέο 2 ή 4 σε ένα κενό κελί'
     ]
   },
   'breakout': {
@@ -308,6 +330,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hold fingeren på skjermen og dra sidelengs – paddelen følger fingeren.',
       'Hvor ballen treffer paddelen, avgjør vinkelen den spretter tilbake med.',
       'Fjern alle 40 klosser (5 rader × 8 kolonner) for å vinne; faller ballen forbi deg, taper du.'
+    ],
+    ms: [
+      'Tekan dan seret jari secara mendatar di skrin — papan pemukul mengikut jari anda',
+      'Tempat bola mengenai papan pemukul menentukan sudut lantunannya semula',
+      'Kosongkan kesemua 40 bata (5 baris × 8 lajur) untuk menang; jika bola jatuh ke bawah, anda kalah'
+    ],
+    el: [
+      'Πατήστε και σύρετε το δάχτυλό σας οριζόντια στην οθόνη — η ρακέτα ακολουθεί το δάχτυλό σας',
+      'Το σημείο όπου η μπάλα χτυπά τη ρακέτα καθορίζει τη γωνία με την οποία αναπηδά',
+      'Καθαρίστε και τα 40 τούβλα (5 σειρές × 8 στήλες) για να κερδίσετε· αν η μπάλα πέσει κάτω, χάνετε'
     ]
   },
   'bubble_shooter': {
@@ -392,6 +424,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på en valgfri kolonne i bobleveggen – boblen som er klar til skudd, flyr oppover den kolonnen.',
       'Den stopper rett under den nederste boblen der; 3 eller flere sammenhengende bobler i samme farge popper sammen.',
       'Hver boble gir 10 poeng, og en sprengt klynge gir ekstra +50; går du tom for skudd før veggen er ryddet, taper du.'
+    ],
+    ms: [
+      'Tekan mana-mana lajur dinding gelembung — gelembung yang menunggu untuk ditembak di bahagian bawah akan naik sepanjang lajur itu',
+      'Ia berhenti di bawah gelembung paling bawah di situ; jika 3 atau lebih gelembung sama warna yang bersambung di sekeliling titik pendaratan, semuanya pecah serentak',
+      'Setiap gelembung yang pecah bernilai 10 mata, dan setiap kelompok yang pecah memberi +50 tambahan; jika tembakan habis sebelum dinding dikosongkan, anda kalah'
+    ],
+    el: [
+      'Πατήστε οποιαδήποτε στήλη από τον τοίχο φυσαλίδων — η φυσαλίδα που περιμένει να εκτοξευθεί κάτω ανεβαίνει κατά μήκος αυτής της στήλης',
+      'Σταματά ακριβώς κάτω από τη χαμηλότερη φυσαλίδα εκεί· αν 3 ή περισσότερες φυσαλίδες ίδιου χρώματος που αγγίζονται βρίσκονται γύρω από το σημείο πρόσδεσης, σκάνε όλες μαζί',
+      'Κάθε φυσαλίδα που σκάει δίνει 10 πόντους και κάθε ομάδα που σκάει δίνει επιπλέον +50· αν τελειώσουν οι βολές πριν καθαρίσετε τον τοίχο, χάνετε'
     ]
   },
   'compound_connect': {
@@ -476,6 +518,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Start i øverste venstre hjørne og trykk på naboceller for å forlenge linjen (bare opp, ned, venstre eller høyre fra enden).',
       'For å nå målet må to betingelser oppfylles samtidig: tallene langs stien summerer til målverdien, og antall trekk holder seg innenfor grensen.',
       'Trykk på den siste cellen igjen for å angre ett trekk; du har høyst 5 feilede forsøk per runde.'
+    ],
+    ms: [
+      'Mula dari sudut kiri atas dan tekan sel bersebelahan untuk memanjangkan garisan (hanya atas, bawah, kiri atau kanan dari hujung semasa)',
+      'Untuk sampai ke garisan penamat, dua syarat mesti dipenuhi serentak: jumlah digit di sepanjang laluan = nilai sasaran, dan bilangan langkah ≤ had',
+      'Tekan sekali lagi sel di hujung untuk berundur satu langkah; anda hanya boleh gagal paling banyak 5 kali dalam satu pusingan'
+    ],
+    el: [
+      'Ξεκινήστε από την επάνω αριστερή γωνία και πατήστε γειτονικά κελιά για να επεκτείνετε τη γραμμή (μόνο πάνω, κάτω, αριστερά ή δεξιά από το άκρο της)',
+      'Για να φτάσετε στον προορισμό πρέπει να ισχύουν ταυτόχρονα δύο προϋποθέσεις: το άθροισμα των ψηφίων στη διαδρομή = τιμή στόχος και ο αριθμός κινήσεων ≤ το όριο',
+      'Πατήστε ξανά το τελευταίο κελί για να αναιρέσετε ένα βήμα· έχετε το πολύ 5 αποτυχημένες προσπάθειες ανά γύρο'
     ]
   },
   'connect_four': {
@@ -560,6 +612,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på en valgfri kolonne, og 🔴-brikken din faller ned i den laveste ledige plassen der.',
       'Deretter svarer datamaskinen umiddelbart med en 🟡; dere bytter på å trekke.',
       'Den som først får fire på rad – vannrett, loddrett eller diagonalt – vinner; er brettet fullt uten fire på rad, taper du.'
+    ],
+    ms: [
+      'Tekan mana-mana lajur dan 🔴 anda akan jatuh ke ruang kosong paling bawah dalam lajur itu',
+      'Kemudian komputer segera membalas dengan 🟡; anda dan komputer bergilir-gilir',
+      'Sesiapa yang pertama menyusun empat — mendatar, menegak atau menyerong — menang; jika papan penuh tanpa empat sebaris, ia seri dan anda dikira kalah'
+    ],
+    el: [
+      'Πατήστε οποιαδήποτε στήλη και το 🔴 σας πέφτει στο χαμηλότερο κενό σημείο της',
+      'Έπειτα ο υπολογιστής απαντά αμέσως με ένα 🟡· παίζετε εναλλάξ',
+      'Όποιος πρώτος σχηματίσει τέσσερα σε σειρά — οριζόντια, κάθετα ή διαγώνια — κερδίζει· αν γεμίσει το ταμπλό χωρίς τέσσερα, είναι ισοπαλία και μετράει ως ήττα σας'
     ]
   },
   'continuous_recognition': {
@@ -644,6 +706,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Figurer dukker opp én etter én på skjermen; avgjør om du nettopp har sett akkurat denne før.',
       'Antall spørsmål og grensen for å bestå avhenger av vanskelighetsgraden; du består ved å nå den påkrevde treffsikkerheten.',
       '6 gale svar, og du har tapt.'
+    ],
+    ms: [
+      'Bentuk muncul satu demi satu di skrin; anda perlu menentukan sama ada bentuk itu baru sahaja muncul sebentar tadi',
+      'Bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran; capai kadar jawapan betul yang ditetapkan untuk lulus',
+      'Kumpul 6 jawapan salah dan anda dikira kalah'
+    ],
+    el: [
+      'Σχήματα εμφανίζονται ένα ένα στην οθόνη· πρέπει να κρίνετε αν μόλις είδατε ξανά αυτό το σχήμα',
+      'Ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία· περνάτε αν πιάσετε το απαιτούμενο ποσοστό σωστών απαντήσεων',
+      '6 λάθος απαντήσεις συνολικά και χάνετε'
     ]
   },
   'doodle_jump': {
@@ -728,6 +800,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Når du lander på en plattform, spretter du automatisk opp – det finnes ingen hoppeknapp.',
       'Bruk ◀ ▶ på skjermen til å gli mot venstre og høyre og treffe den neste plattformen.',
       'Nå høyden merket GOAL for å klare det; faller du ut nederst på skjermen, er det over.'
+    ],
+    ms: [
+      'Mendarat di pelantar akan melantunkan anda ke atas secara automatik — tiada butang lompat',
+      'Guna butang ◀ ▶ di skrin untuk bergerak ke kiri dan kanan mencari pelantar seterusnya',
+      'Capai ketinggian yang bertanda GOAL untuk menamatkan tahap; jika jatuh ke luar bahagian bawah skrin, permainan tamat'
+    ],
+    el: [
+      'Μόλις πατήσετε σε πλατφόρμα αναπηδάτε αυτόματα προς τα πάνω — δεν χρειάζεται κουμπί άλματος',
+      'Χρησιμοποιήστε τα ◀ ▶ στην οθόνη για να μετακινηθείτε αριστερά και δεξιά και να βρείτε την επόμενη πλατφόρμα',
+      'Φτάστε στο ύψος με την ένδειξη GOAL για να περάσετε το επίπεδο· αν πέσετε έξω από το κάτω μέρος της οθόνης, τελειώνει το παιχνίδι'
     ]
   },
   'block_escape': {
@@ -812,6 +894,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på en kloss for å velge den, og trykk deretter ← ↑ ↓ → for å dytte den ett felt langs sin egen akse (en bil kan bare bevege seg på langs).',
       'Målet er å få 🚗 ut gjennom utgangen i høyre kant.',
       'Bruker du for mange trekk, kan du bare starte på nytt; «gi opp» avslutter også runden.'
+    ],
+    ms: [
+      'Tekan satu blok untuk memilihnya, kemudian tekan ← ↑ ↓ → untuk menolaknya satu petak mengikut arah blok itu sendiri (kereta hanya boleh bergerak mengikut panjang badannya)',
+      'Matlamat anda ialah menggerakkan 🚗 ke pintu keluar di hujung kanan',
+      'Jika terlalu banyak langkah, anda boleh mula semula terus; pilih «Menyerah» untuk menamatkan pusingan ini'
+    ],
+    el: [
+      'Πατήστε ένα μπλοκ για να το επιλέξετε και μετά πατήστε ← ↑ ↓ → για να το σπρώξετε ένα βήμα κατά μήκος του άξονά του (το αυτοκίνητο κινείται μόνο κατά μήκος του αμαξώματός του)',
+      'Στόχος σας είναι να μετακινήσετε το 🚗 στην έξοδο στη δεξιά άκρη',
+      'Αν έχετε κάνει πολλές κινήσεις, μπορείτε να ξεκινήσετε ξανά αμέσως· και η επιλογή «Παραδίνομαι» τερματίζει τον γύρο'
     ]
   },
   'continuous_paired_associate': {
@@ -896,6 +988,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Først ser du rundens par (4 på Normal; hvert element til venstre hører til ett til høyre); pugg dem, og trykk deretter på «forstått» for å begynne.',
       'Deretter kommer rundens spørsmål på rad (8 på Normal): du får vist elementet til venstre og må velge partneren blant 4 elementer til høyre.',
       '3 gale svar underveis, og du feiler; besvar hele runden (8 på Normal) for å bestå.'
+    ],
+    ms: [
+      'Mula-mula lihat pasangan untuk tahap ini (Biasa: 4 pasang; setiap item kiri sepadan dengan satu item kanan); hafalkan kemudian tekan «Sudah ingat» untuk mula menjawab',
+      'Selepas itu soalan keluar berturut-turut (Biasa: 8 soalan): item kiri diberi, dan anda perlu memilih pasangannya yang tadi daripada 4 pilihan di sebelah kanan',
+      'Jika tersalah 3 soalan di tengah jalan, anda gagal; jawab semua soalan tahap ini (Biasa: 8 soalan) untuk lulus'
+    ],
+    el: [
+      'Πρώτα δείτε τα ζευγάρια αυτού του επιπέδου (Κανονικό: 4 ζευγάρια· κάθε στοιχείο αριστερά αντιστοιχεί σε ένα δεξιά), απομνημονεύστε τα και μετά πατήστε «Τα θυμάμαι» για να ξεκινήσετε τις ερωτήσεις',
+      'Έπειτα εμφανίζονται συνεχόμενα οι ερωτήσεις (Κανονικό: 8 ερωτήσεις): σας δίνεται το αριστερό στοιχείο και πρέπει να διαλέξετε το ταίρι του από 4 στοιχεία στα δεξιά',
+      'Αν κάνετε 3 λάθη στη μέση, αποτυγχάνετε· αν απαντήσετε όλες τις ερωτήσεις του επιπέδου (Κανονικό: 8 ερωτήσεις), περνάτε'
     ]
   },
   'double_trouble': {
@@ -980,6 +1082,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'To oppgaver samtidig på én skjerm: regning til venstre, fargenavn til høyre.',
       'Fargeoppgaven viser et ord der betyr noe annet enn blekkfargen (for eksempel «rød» trykt i grønt) – trykk på blekkfargen, ikke på ordet.',
       'Begge må være riktige for å bestå en runde; 3 feil koster deg alle livene, og overlever du 8 runder, har du klart det.'
+    ],
+    ms: [
+      'Dua tugasan muncul serentak pada satu skrin: kira aritmetik di kiri, kenal warna di kanan',
+      'Soalan warna memberi satu perkataan yang maknanya tidak sepadan dengan warnanya (contohnya «merah» ditulis dengan dakwat hijau); anda perlu menekan warna dakwat, bukan perkataan itu',
+      'Kedua-duanya mesti betul untuk melepasi satu pusingan; 3 kesilapan menghabiskan semua nyawa, dan bertahan 8 pusingan bermakna lulus'
+    ],
+    el: [
+      'Δύο εργασίες εμφανίζονται ταυτόχρονα σε μία οθόνη: αριθμητική στα αριστερά, αναγνώριση χρώματος στα δεξιά',
+      'Η ερώτηση χρώματος δείχνει μια λέξη της οποίας η σημασία δεν ταιριάζει με το χρώμα της (π.χ. «κόκκινο» γραμμένο με πράσινο μελάνι)· πρέπει να πατήσετε το χρώμα του μελανιού, όχι τη λέξη',
+      'Και οι δύο απαντήσεις πρέπει να είναι σωστές για να περάσετε έναν γύρο· 3 λάθη σας αφαιρούν όλες τις ζωές και αν βγάλετε 8 γύρους περνάτε'
     ]
   },
   'dual_mirror': {
@@ -1064,6 +1176,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'To 4×4 lysbrett; ett trykk får en rute til å skifte på begge brettene, på speilvendte posisjoner.',
       'Trykker du på en rute på venstre brett, skifter både den ruten og speilruten på høyre brett; motsatt gjelder det samme for høyre brett.',
       'Målet er å slukke alle lys på begge brett; går du tom for trekk før det, taper du.'
+    ],
+    ms: [
+      'Dua papan lampu 4×4; satu tekanan menukar keadaan satu sel pada kedua-dua papan, pada kedudukan cermin kiri-kanan',
+      'Tekan sel (baris, lajur) pada papan kiri akan menukar sel itu di papan kiri dan sel cerminnya di papan kanan serentak; sama juga bila menekan papan kanan',
+      'Matlamatnya ialah memadamkan semua lampu pada kedua-dua papan; jika langkah habis sebelum semua padam, anda kalah'
+    ],
+    el: [
+      'Δύο πίνακες φώτων 4×4· ένα πάτημα αλλάζει ένα κελί και στους δύο πίνακες, σε θέσεις κατοπτρικές ως προς αριστερά-δεξιά',
+      'Πατήστε ένα κελί (γραμμή, στήλη) στον αριστερό πίνακα και αλλάζει ταυτόχρονα αυτό το κελί και το κατοπτρικό του στον δεξιό πίνακα· το ίδιο ισχύει και για τον δεξιό πίνακα',
+      'Στόχος είναι να σβήσετε όλα τα φώτα και στους δύο πίνακες· αν τελειώσουν οι κινήσεις πριν συμβεί αυτό, χάνετε'
     ]
   },
   'flappy': {
@@ -1148,6 +1270,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hvert trykk gir et lite dytt oppover – slutter du å trykke, faller du.',
       'Fly gjennom rørene; berører du et rør eller bakken, er turen over.',
       'Kom deg gjennom det påkrevde antall rør for å klare det.'
+    ],
+    ms: [
+      'Setiap tekanan memberi tujahan ke atas; jika tidak menekan, anda akan terus jatuh ke bawah',
+      'Terbang melalui paip-paip; menyentuh paip atau tanah menamatkan permainan',
+      'Lulusi bilangan paip yang ditetapkan untuk menamatkan tahap'
+    ],
+    el: [
+      'Κάθε πάτημα δίνει ώθηση προς τα πάνω· αν δεν πατάτε, πέφτετε συνεχώς',
+      'Περάστε μέσα από τους σωλήνες· αν αγγίξετε σωλήνα ή το έδαφος, το παιχνίδι τελειώνει',
+      'Περάστε τον καθορισμένο αριθμό σωλήνων για να περάσετε το επίπεδο'
     ]
   },
   'freecell': {
@@ -1232,6 +1364,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'To farger, A til 8, 16 kort i alt; «hjem»-feltene øverst til høyre samler dem i rekkefølgen A→8.',
       'I en kolonne kan et kort bare ligge på et kort som er nøyaktig én rang høyere (svart og rødt veksler naturlig); de 4 frie feltene kan hver holde 1 kort.',
       'Få begge fargene helt hjem for å klare det; kan ingenting lenger flyttes, har du tapt.'
+    ],
+    ms: [
+      'Dua daun, setiap satu A hingga 8, jumlahnya 16 kad; slot «rumah» di kanan atas mengumpul kad mengikut urutan A→8',
+      'Dalam lajur, kad hanya boleh diletakkan di atas kad yang «tepat satu lebih tinggi» (hitam dan merah bergilir secara semula jadi); 4 sel bebas masing-masing boleh menyimpan 1 kad',
+      'Jika kedua-dua daun sudah pulang ke rumah sepenuhnya, anda lulus; jika tiada lagi langkah yang boleh dibuat, anda kalah'
+    ],
+    el: [
+      'Δύο χρώματα, το καθένα από A έως 8, 16 κάρτες συνολικά· οι θέσεις «σπιτιού» πάνω δεξιά μαζεύουν τις κάρτες με σειρά A→8',
+      'Σε μια στήλη, μια κάρτα μπορεί να μπει μόνο πάνω σε κάρτα «ακριβώς μία τάξη ψηλότερη» (μαύρο και κόκκινο εναλλάσσονται φυσικά)· τα 4 ελεύθερα κελιά χωρούν από 1 κάρτα το καθένα',
+      'Αν και τα δύο χρώματα επιστρέψουν όλα στο σπίτι, περνάτε· αν δεν κινείται πια τίποτα, χάνετε'
     ]
   },
   'reflex_tap': {
@@ -1316,6 +1458,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Så snart en prikk lyser opp på skjermen, må du trykke på den med en gang.',
       'Antallet avhenger av vanskelighetsgraden (6 / 8 / 10), og gjennomsnittlig og raskeste reaksjonstid måles.',
       'Du klarer det med et gjennomsnitt under 550 ms og høyst 2 feilskudd.'
+    ],
+    ms: [
+      'Sebaik sahaja satu titik bulat menyala di skrin, tekanlah ia dengan segera',
+      'Bilangan cubaan bergantung pada tahap kesukaran (6 / 8 / 10 kali), dan masa tindak balas purata serta yang terpantas akan dikira',
+      'Purata masa tindak balas di bawah 550ms dan tidak lebih 2 kali tersasar dikira lulus'
+    ],
+    el: [
+      'Μόλις ανάψει μια στρογγυλή κουκκίδα στην οθόνη, πατήστε την αμέσως',
+      'Ο αριθμός των προσπαθειών εξαρτάται από τη δυσκολία (6 / 8 / 10 φορές) και υπολογίζεται ο μέσος χρόνος αντίδρασης και ο ταχύτερος',
+      'Περνάτε με μέσο χρόνο αντίδρασης κάτω από 550 ms και το πολύ 2 αστοχίες'
     ]
   },
   'choice_reaction_time': {
@@ -1400,6 +1552,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Så snart et tall lyser opp, må du straks avgjøre om det er oddetall eller partall, og trykke på «Oddetall» eller «Partall».',
       'Antall spørsmål avhenger av vanskelighetsgraden; gjennomsnittlig reaksjonstid måles.',
       'Du klarer det med et gjennomsnitt under 900 ms og høyst 1 galt svar.'
+    ],
+    ms: [
+      'Sebaik sahaja nombor muncul, terus tentukan sama ada ia ganjil atau genap, kemudian tekan «Ganjil» atau «Genap»',
+      'Bilangan soalan berubah mengikut tahap kesukaran; masa tindak balas purata anda akan dikira',
+      'Purata di bawah 900ms dengan tidak lebih 1 jawapan salah dikira lulus'
+    ],
+    el: [
+      'Μόλις εμφανιστεί ο αριθμός, αποφασίστε αμέσως αν είναι μονός ή ζυγός και πατήστε «Μονός» ή «Ζυγός»',
+      'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία· υπολογίζεται ο μέσος χρόνος αντίδρασής σας',
+      'Περνάτε με μέσο χρόνο κάτω από 900 ms και το πολύ 1 λάθος απάντηση'
     ]
   },
   'odd_even_flash': {
@@ -1484,6 +1646,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et tall blinker på skjermen og forsvinner – avgjør om det var oddetall eller partall.',
       'Blinket blir kortere og kortere jo lenger du kommer, så senere runder er vanskeligere å få med seg.',
       'Normal: 18 spørsmål i alt – få minst 13 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Nombor berkelip sepintas lalu dan hilang dari skrin; anda perlu menentukan sama ada ia tadi ganjil atau genap',
+      'Masa kelipan semakin pendek, jadi semakin ke belakang semakin sukar untuk dilihat',
+      'Tahap Biasa: 18 soalan kesemuanya, jawab betul 13 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ένας αριθμός αναβοσβήνει στην οθόνη και εξαφανίζεται· πρέπει να κρίνετε αν ήταν μονός ή ζυγός',
+      'Ο χρόνος εμφάνισης γίνεται όλο και μικρότερος, έτσι αργότερα είναι όλο και πιο δύσκολο να τον δείτε',
+      'Κανονικό: 18 ερωτήσεις συνολικά, χρειάζονται τουλάχιστον 13 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'go_no_go': {
@@ -1567,6 +1739,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk når lyset er grønt; hold igjen og trykk ikke på rødt.',
       'Å trykke på rødt er falsk alarm og regnes imot deg.',
       'Normal: bestå med minst 17 riktige av 20 forsøk og høyst 1 falsk alarm; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Tekan dengan cepat bila lampu hijau muncul; tahan diri daripada menekan bila lampu merah muncul',
+      'Menekan lampu merah ialah tersasar dan akan ditolak mata',
+      'Tahap Biasa: betul 17 kali atau lebih daripada 20 percubaan dan tidak lebih 1 kali tersasar dikira lulus; bilangan percubaan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Πατήστε γρήγορα όταν εμφανίζεται πράσινο φως· κρατηθείτε και μην πατήσετε όταν εμφανίζεται κόκκινο',
+      'Το πάτημα στο κόκκινο είναι λαθεμένο πάτημα και αφαιρεί βαθμούς',
+      'Κανονικό: τουλάχιστον 17 σωστές σε 20 δοκιμές και το πολύ 1 λανθασμένο πάτημα για να περάσετε· ο αριθμός δοκιμών και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'stop_signal': {
@@ -1650,6 +1832,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'De fleste runder sier «kjør» – trykk så snart du ser det.',
       'Innimellom lyser et rødt stoppsignal opp; trykker du da, er det en feil.',
       'Antall runder og grensen for å bestå avhenger av vanskelighetsgraden (8/12/16 runder, rundt 70 %), og gjennomsnittlig reaksjonstid på «kjør» må være under 800 ms.'
+    ],
+    ms: [
+      'Kebanyakan pusingan ialah «Pergi» — sebaik sahaja nampak, tekan dengan segera',
+      'Sekali-sekala lampu merah menyala; menekan pada masa itu dikira salah',
+      'Bilangan pusingan dan garisan lulus berubah mengikut tahap kesukaran (8/12/16 pusingan, kira-kira tujuh puluh peratus), dan purata masa tindak balas «Pergi» mesti di bawah 800ms untuk lulus'
+    ],
+    el: [
+      'Οι περισσότεροι γύροι λένε «Πήγαινε» — μόλις το δείτε, πατήστε αμέσως',
+      'Πού και πού ανάβει κόκκινο σήμα· αν πατήσετε τότε, είναι λάθος',
+      'Ο αριθμός γύρων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία (8/12/16 γύροι, περίπου εβδομήντα τοις εκατό), και η μέση αντίδραση στο «Πήγαινε» πρέπει να είναι κάτω από 800 ms για να περάσετε'
     ]
   },
   'vigilance_task': {
@@ -1733,6 +1925,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Symboler blinker frem ett om gangen; trykk bare på knappen når du ser ◆.',
       'Ser du et annet symbol, må du holde igjen – trykker du, er det falsk alarm.',
       'Du består med nok treff og få falske alarmer (antall stimuli og grensen avhenger av vanskelighetsgraden).'
+    ],
+    ms: [
+      'Simbol berkelip satu demi satu; tekan butang hanya apabila nampak ◆',
+      'Jika nampak simbol lain, anda mesti menahan diri — menekan ialah laporan palsu',
+      'Capai cukup hit dan cukup sedikit laporan palsu untuk lulus (bilangan rangsangan dan garisan lulus berubah mengikut tahap kesukaran)'
+    ],
+    el: [
+      'Σύμβολα εμφανίζονται αστραπιαία το ένα μετά το άλλο· πατήστε το κουμπί μόνο όταν δείτε ◆',
+      'Όταν δείτε άλλο σύμβολο πρέπει να κρατηθείτε — αν πατήσετε, είναι ψευδής συναγερμός',
+      'Περνάτε με αρκετές επιτυχίες και λίγους ψευδείς συναγερμούς (ο αριθμός ερεθισμάτων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία)'
     ]
   },
   'stroop_test': {
@@ -1816,6 +2018,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På skjermen står et fargeord, men trykt i en annen farge (for eksempel «rød» trykt i grønt).',
       'Du skal svare med blekkfargen, ikke med det som står.',
       'Normal: bestå med minst 10 riktige av 12; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Di skrin ada satu perkataan warna, tetapi dicetak dengan warna lain (contohnya perkataan «merah» dicetak hijau)',
+      'Yang perlu dijawab ialah warna dakwatnya, bukan apa yang tertulis',
+      'Tahap Biasa: jawab betul 10 daripada 12 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια λέξη χρώματος, τυπωμένη όμως με άλλο χρώμα (π.χ. η λέξη «κόκκινο» τυπωμένη με πράσινο)',
+      'Πρέπει να απαντήσετε το χρώμα του μελανιού, όχι τι λέει η λέξη',
+      'Κανονικό: τουλάχιστον 10 σωστές από 12 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'reverse_stroop': {
@@ -1899,6 +2111,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Samme type ord, der betydning og blekkfarge ikke passer sammen – men denne gangen motsatt.',
       'Du skal svare med det som står, ikke med blekkfargen.',
       'Normal: bestå med minst 10 riktige av 12 og et gjennomsnitt under 1800 ms; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Sama juga perkataan yang maknanya tidak sepadan dengan warna dakwatnya, tetapi kali ini diterbalikkan',
+      'Yang perlu dijawab ialah apa yang tertulis, bukan warna dakwatnya',
+      'Tahap Biasa: betul 10 daripada 12 soalan atau lebih dan purata masa tindak balas di bawah 1800ms untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Πάλι μια λέξη όπου η σημασία και το χρώμα του μελανιού δεν ταιριάζουν, αλλά αυτή τη φορά ανάποδα',
+      'Πρέπει να απαντήσετε τι λέει η λέξη, όχι το χρώμα του μελανιού',
+      'Κανονικό: τουλάχιστον 10 σωστές από 12 και μέσος χρόνος αντίδρασης κάτω από 1800 ms για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'stroop_number_size': {
@@ -1982,6 +2204,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et tall dukker opp, men skriftstørrelsen er bevisst misvisende (små tall i kjempe stor skrift, store tall i bittesmå).',
       'Se bare på selve tallet – er det større eller mindre enn 5?',
       'Normal: bestå med minst 10 riktige av 12; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Satu digit muncul, tetapi saiz hurufnya sengaja mengelirukan (nilai kecil dicetak besar, nilai besar dicetak kecil)',
+      'Lihat nombornya sahaja — adakah ia lebih besar atau lebih kecil daripada 5',
+      'Tahap Biasa: jawab betul 10 daripada 12 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Εμφανίζεται ένα ψηφίο, αλλά το μέγεθος της γραμματοσειράς του μπερδεύει επίτηδες (μικρές τιμές μεγάλες, μεγάλες τιμές μικρές)',
+      'Δείτε μόνο τον αριθμό — είναι μεγαλύτερος ή μικρότερος από το 5',
+      'Κανονικό: τουλάχιστον 10 σωστές από 12 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'color_word_match_up': {
@@ -2065,6 +2297,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Stroop-lignende vurdering av «ordbetydning mot blekkfarge», der de to spørsmålsformene veksler.',
       'Les nøye om spørsmålet gjelder ordet eller blekkfargen, og velg deretter.',
       'Antall spørsmål og grensen avhenger av vanskelighetsgraden; 6 feil, og du feiler.'
+    ],
+    ms: [
+      'Penilaian gaya Stroop antara «makna perkataan vs warna dakwat», dan dua jenis soalan akan bergilir muncul',
+      'Perhatikan betul-betul sama ada soalan bertanya tentang «perkataan» atau «warna dakwat», kemudian baru pilih jawapan',
+      'Bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran; tersalah 6 soalan bermakna kalah'
+    ],
+    el: [
+      'Κρίση τύπου Στρούπ ανάμεσα σε «σημασία λέξης και χρώμα μελανιού», με τους δύο τύπους ερωτήσεων να εναλλάσσονται',
+      'Προσέξτε αν η ερώτηση ζητά τη «λέξη» ή το «χρώμα του μελανιού» και μετά διαλέξτε',
+      'Ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία· 6 λάθη σημαίνουν ήττα'
     ]
   },
   'dynamic_salience': {
@@ -2149,6 +2391,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Én rute blant mange på skjermen lyser opp – trykk på den for å få poeng.',
       'Når du har truffet den, flytter den til et nytt sted og lyser opp igjen.',
       'Du består med nok treff (tidsgrensen og målet for antall treff avhenger av vanskelighetsgraden); feiltrykk koster ikke tid, men telles som bom.'
+    ],
+    ms: [
+      'Antara petak-petak di skrin, satu akan menyala; tekan ia untuk mendapat mata',
+      'Selepas anda menekannya, ia akan bertukar tempat dengan sendirinya dan menyala semula',
+      'Capai bilangan hit yang cukup untuk lulus (had masa dan sasaran hit berubah mengikut tahap kesukaran); salah tekan tidak menolak masa, tetapi dikira sebagai tersasar'
+    ],
+    el: [
+      'Ένα τετράγωνο ανάμεσα σε πολλά στην οθόνη ανάβει — πατήστε το για να κερδίσετε πόντους',
+      'Αφού το πατήσετε, αλλάζει μόνο του θέση και ξανανάβει',
+      'Περνάτε με αρκετές επιτυχίες (το χρονικό όριο και ο στόχος επιτυχιών αλλάζουν ανάλογα με τη δυσκολία)· τα λάθος πατήματα δεν αφαιρούν χρόνο, αλλά καταγράφονται'
     ]
   },
   'blink_detector': {
@@ -2233,6 +2485,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Øynene på skjermen blunker innimellom raskt – rundt 0,2 sekunder.',
       'Trykk straks på knappen når du fanger et blunk; er det ikke noe blunk, la være.',
       'Du består med minst 6 treff av 10 blunk og høyst 3 falske alarmer.'
+    ],
+    ms: [
+      'Mata di skrin sekali-sekala berkelip dengan cepat (kira-kira 0.2 saat)',
+      'Sebaik sahaja nampak mata berkelip, tekan butang dengan segera; jika tidak berkelip, jangan tekan',
+      'Dalam 10 kali kelipan mata, capai 6 hit atau lebih dan tidak lebih 3 laporan palsu untuk lulus'
+    ],
+    el: [
+      'Τα μάτια στην οθόνη ανοιγοκλείνουν πού και πού γρήγορα (περίπου 0.2 δευτερόλεπτα)',
+      'Μόλις δείτε να ανοιγοκλείνουν, πατήστε αμέσως το κουμπί· αν δεν ανοιγοκλείνουν, μην πατάτε',
+      'Περνάτε με τουλάχιστον 6 επιτυχίες σε 10 ανοιγοκλεισίματα και το πολύ 3 ψευδείς συναγερμούς'
     ]
   },
   'focus_tunnel': {
@@ -2317,6 +2579,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På et 5×5 mørkt brett er bare rutene innenfor en sentral «tunnel» tent, og 🎯 ligger alltid inne i lyset.',
       'Hver gang du finner den, smalner tunnelen inn med én ring, så forstyrrelsene rundt blir svakere.',
       'Finn 6 mål for å bestå; 3 feiltrykk, og du feiler.'
+    ],
+    ms: [
+      'Dalam medan gelap 5×5, hanya sel dalam radius «terowong» di tengah yang menyala, dan sasaran 🎯 pasti tersembunyi di kawasan yang menyala itu',
+      'Setiap kali anda menjumpainya, terowong mengecil satu lapis dan pengganggu di sekeliling menjadi semakin malap',
+      'Jumpa 6 sasaran untuk lulus; tersalah tekan 3 kali bermakna gagal'
+    ],
+    el: [
+      'Σε ένα σκοτεινό ταμπλό 5×5 μόνο τα κελιά μέσα στην ακτίνα του κεντρικού «τούνελ» είναι φωτισμένα και ο στόχος 🎯 κρύβεται πάντα μέσα στο φωτεινό σημείο',
+      'Κάθε φορά που τον βρίσκετε, το τούνελ στενεύει κατά έναν δακτύλιο και οι γύρω περισπασμοί γίνονται όλο και πιο σκοτεινοί',
+      'Βρείτε 6 στόχους για να περάσετε· 3 λάθος πατήματα και αποτυγχάνετε'
     ]
   },
   'spatial_conflict': {
@@ -2401,6 +2673,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pilens «retning / tekst / plassering» motarbeider hverandre (for eksempel skrevet venstre, tegnet mot høyre, plassert øverst).',
       'Følg bare pilens faktiske retning, og ignorer teksten.',
       'Normal: bestå med minst 9 riktige av 12; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Tiga perkara pada anak panah saling mengelirukan: «arah tujuannya / teksnya / kedudukannya» (contohnya tertulis kiri, dilukis ke kanan, kedudukan di atas)',
+      'Ikut arah tuju anak panah yang sebenar sahaja, abaikan perkataan yang tertulis padanya',
+      'Tahap Biasa: betul 9 daripada 12 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Σε ένα βέλος τρία πράγματα σας μπερδεύουν: «η κατεύθυνση / η λέξη / η θέση» (π.χ. γράφει αριστερά, δείχνει δεξιά, βρίσκεται πάνω)',
+      'Ακολουθήστε μόνο την πραγματική κατεύθυνση του βέλους και αγνοήστε τη λέξη που γράφει',
+      'Κανονικό: τουλάχιστον 9 σωστές από 12 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'typoglycemia_decoder': {
@@ -2485,6 +2767,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hvert ord beholder bare første og siste bokstav, mens midten er blandet (som tihs).',
       'Les hele setningen på følelsen, og velg den riktige blant alternativene.',
       'Normal: les minst 4 av 6 setninger riktig for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Setiap perkataan hanya mengekalkan huruf pertama dan terakhirnya, manakala bahagian tengah dikacau sepenuhnya (seperti tihs)',
+      'Baca keseluruhan ayat secara gerak hati, kemudian pilih ayat yang betul daripada pilihan',
+      'Tahap Biasa: baca betul 4 daripada 6 ayat atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Κάθε λέξη κρατά μόνο το πρώτο και το τελευταίο γράμμα, ενώ τα μεσαία είναι όλα ανακατεμένα (όπως το tihs)',
+      'Διαβάστε ολόκληρη την πρόταση με το ένστικτο και μετά διαλέξτε τη σωστή από τις επιλογές',
+      'Κανονικό: τουλάχιστον 4 σωστές από 6 προτάσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'homophone_hunt': {
@@ -2569,6 +2861,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får en lydanvisning (for eksempel /aɪ/) og skal blant fire ord velge det som lyder likt.',
       'Ord med lignende stavemåte, men annen uttale, blandes bevisst inn i samme spørsmål.',
       'Få nok riktige for å bestå (antall spørsmål og tidsgrensen avhenger av vanskelighetsgraden); et feiltrykk koster 2 sekunder.'
+    ],
+    ms: [
+      'Petunjuk sebutan diberi (contohnya /aɪ/); pilih satu perkataan daripada empat yang sama bunyinya dengan petunjuk itu',
+      'Dalam soalan yang sama, perkataan yang ejaannya hampir sama tetapi bunyinya berbeza akan dicampurkan',
+      'Jawab cukup banyak soalan dengan betul untuk lulus (bilangan soalan dan had masa berubah mengikut tahap kesukaran); salah tekan didenda 2 saat'
+    ],
+    el: [
+      'Σας δίνεται μια προφορά (π.χ. /aɪ/) και πρέπει να διαλέξετε ανάμεσα σε τέσσερις λέξεις εκείνη που ακούγεται το ίδιο',
+      'Στην ίδια ερώτηση μπαίνουν επίτηδες λέξεις με παρόμοια ορθογραφία αλλά διαφορετική προφορά',
+      'Δώστε αρκετές σωστές απαντήσεις για να περάσετε (ο αριθμός ερωτήσεων και το χρονικό όριο αλλάζουν ανάλογα με τη δυσκολία)· ένα λάθος πάτημα κοστίζει 2 δευτερόλεπτα'
     ]
   },
   'math_guess': {
@@ -2653,6 +2955,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Det hemmelige tallet ligger mellom 1 og 100, og du har 7 forsøk.',
       'Etter hvert gjett får du vite om det er for høyt eller for lavt – snevre inn området som et binærsøk.',
       'Gjett riktig innen 7 forsøk for å bestå; går du tom, feiler du.'
+    ],
+    ms: [
+      'Nombor rahsia berada antara 1 hingga 100 dan anda diberi 7 peluang',
+      'Selepas setiap tekaan, anda akan diberitahu sama ada terlalu besar atau terlalu kecil — sempitkan julat seperti carian binari',
+      'Teka dengan betul dalam 7 cubaan untuk lulus; jika cubaan habis, anda gagal'
+    ],
+    el: [
+      'Ένας μυστικός αριθμός βρίσκεται ανάμεσα στο 1 και το 100 και έχετε 7 ευκαιρίες',
+      'Μετά από κάθε εικασία σας λέει αν πέσατε πιο ψηλά ή πιο χαμηλά — στενέψτε το εύρος σαν δυαδική αναζήτηση',
+      'Βρείτε τον σωστό αριθμό μέσα σε 7 προσπάθειες για να περάσετε· αν εξαντληθούν οι προσπάθειες, αποτυγχάνετε'
     ]
   },
   'quick_math': {
@@ -2737,6 +3049,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hoderegning mot klokken, det ene spørsmålet etter det andre (tidsgrensen avhenger av vanskelighetsgraden).',
       'Riktige svar gir poeng, gale koster tid – jo raskere du er, jo høyere kommer du.',
       'Nå 100 poeng for å bestå.'
+    ],
+    ms: [
+      'Aritmetik mental bermasa, soalan demi soalan (had masa berubah mengikut tahap kesukaran)',
+      'Jawapan betul menambah mata, jawapan salah menolak masa — semakin cepat rentaknya, semakin tinggi mata anda',
+      'Dapatkan 100 mata untuk lulus'
+    ],
+    el: [
+      'Νοητική αριθμητική με χρονόμετρο, τη μία ερώτηση μετά την άλλη (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)',
+      'Οι σωστές απαντήσεις δίνουν πόντους, οι λάθος αφαιρούν χρόνο — όσο πιο γρήγορα πάτε, τόσο πιο ψηλά φτάνετε',
+      'Φτάστε στους 100 πόντους για να περάσετε'
     ]
   },
   'target_number': {
@@ -2821,6 +3143,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får tre tall og en målverdi, og nedenfor står 4 uttrykk.',
       'Velg det uttrykket hvis resultat er nøyaktig lik målet.',
       'Normal: bestå med minst 5 riktige av 6; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Anda diberi tiga nombor dan satu nilai sasaran, dengan 4 ungkapan di bawah',
+      'Pilih ungkapan yang hasilnya tepat sama dengan nilai sasaran',
+      'Tahap Biasa: betul 5 daripada 6 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Σας δίνονται τρεις αριθμοί και μια τιμή στόχος, με 4 εκφράσεις από κάτω',
+      'Διαλέξτε την έκφραση που το αποτέλεσμά της ισούται ακριβώς με τον στόχο',
+      'Κανονικό: τουλάχιστον 5 σωστές από 6 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'missing_operator': {
@@ -2905,6 +3237,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ligningen mangler en av + − × ÷ – velg den som gjør den riktig.',
       'Svar mot klokken – jo raskere du svarer, jo flere spørsmål får du (tidsgrensen avhenger av vanskelighetsgraden).',
       'Få nok riktige for å bestå (antall spørsmål og tidsgrensen avhenger av vanskelighetsgraden); når tiden går ut, feiler du.'
+    ],
+    ms: [
+      'Satu persamaan kekurangan salah satu daripada + − × ÷; pilih yang menjadikannya benar',
+      'Jawab dalam had masa; semakin cepat anda menjawab, semakin banyak soalan (had masa berubah mengikut tahap kesukaran)',
+      'Jawab cukup banyak soalan dengan betul untuk lulus (bilangan soalan dan had masa berubah mengikut tahap kesukaran); apabila masa tamat, anda gagal'
+    ],
+    el: [
+      'Σε μια εξίσωση λείπει ένα από τα + − × ÷· διαλέξτε εκείνο που την κάνει σωστή',
+      'Απαντήστε με χρονόμετρο — όσο πιο γρήγορα απαντάτε, τόσο περισσότερες ερωτήσεις βλέπετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)',
+      'Δώστε αρκετές σωστές απαντήσεις για να περάσετε (ο αριθμός ερωτήσεων και το χρονικό όριο αλλάζουν ανάλογα με τη δυσκολία)· όταν ο χρόνος μηδενιστεί, αποτυγχάνετε'
     ]
   },
   'digit_span_reverse': {
@@ -2989,6 +3331,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tall blinker frem ett om gangen; etterpå skal du trykke dem i motsatt rekkefølge (1 2 3 blir 3 2 1).',
       'Antall runder avhenger av vanskelighetsgraden (6 på Normal), og for hver andre runde kommer det ett siffer mer.',
       'Normal: få minst 5 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Digit berkelip satu demi satu; selepas habis, tekan semula mengikut urutan terbalik dari ingatan (1 2 3 menjadi 3 2 1)',
+      'Bilangan pusingan berubah mengikut tahap kesukaran (Biasa: 6 pusingan), dan satu digit ditambah setiap dua pusingan',
+      'Tahap Biasa: jawab betul 5 pusingan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Τα ψηφία εμφανίζονται αστραπιαία το ένα μετά το άλλο· μετά πατήστε τα πάλι με αντίστροφη σειρά από μνήμης (το 1 2 3 γίνεται 3 2 1)',
+      'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 6 γύροι) και κάθε δύο γύρους προστίθεται ένα ψηφίο',
+      'Κανονικό: τουλάχιστον 5 σωστοί γύροι για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'probe_digit_span': {
@@ -3073,6 +3425,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sifre blinker frem ett om gangen; når de er borte, blir du spurt: «Hva var det k-te sifferet?»',
       'Svar på tastaturet på skjermen – et riktig svar legger til ett siffer til.',
       'Maksimal lengde avhenger av vanskelighetsgraden (8 på Normal); ett galt svar underveis, og du feiler.'
+    ],
+    ms: [
+      'Digit berkelip satu demi satu; selepas habis, anda ditanya «apakah digit ke-k»',
+      'Jawab menggunakan papan kekunci di skrin; jika betul, satu digit lagi ditambah dan permainan diteruskan',
+      'Had bilangan digit berubah mengikut tahap kesukaran (Biasa: 8 digit); satu jawapan salah di tengah jalan menamatkan permainan'
+    ],
+    el: [
+      'Τα ψηφία εμφανίζονται ένα ένα· αφού εξαφανιστούν, σας ρωτά «ποιο ήταν το k-οστό ψηφίο;»',
+      'Απαντήστε με το πληκτρολόγιο της οθόνης· αν είναι σωστό, προστίθεται ένα ακόμη ψηφίο και συνεχίζετε',
+      'Το ανώτατο μήκος ψηφίων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 ψηφία)· μία λάθος απάντηση στη μέση τερματίζει τον γύρο'
     ]
   },
   'shell_game': {
@@ -3157,6 +3519,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Legg først merke til hvilken skål ballen ligger under.',
       'Så blandes skålene; når de stopper, skal du trykke hvor ballen er.',
       'Du klarer det ved å treffe riktig i dette nivåets antall runder på rad (4 / 5 / 7), og for hvert nivå kommer det 2 blandinger mer.'
+    ],
+    ms: [
+      'Mula-mula perhatikan di bawah mangkuk mana bola itu berada',
+      'Kemudian mangkuk-mangkuk mula dikocok; apabila berhenti, tekan tempat bola itu',
+      'Teka betul berturut-turut sebanyak bilangan tahap untuk tahap ini (4 / 5 / 7 tahap) untuk lulus; setiap tahap yang dilepasi menambah 2 kali kocokan lagi'
+    ],
+    el: [
+      'Πρώτα προσέξτε κάτω από ποιο ποτήρι βρίσκεται η μπάλα',
+      'Έπειτα τα ποτήρια αρχίζουν να ανακατεύονται· όταν σταματήσουν, πατήστε πού βρίσκεται η μπάλα',
+      'Περνάτε αν βρείτε σωστά συνεχόμενα τόσους γύρους όσους ορίζει το επίπεδο (4 / 5 / 7 γύροι) και κάθε γύρος που περνάτε προσθέτει 2 ακόμη ανακατέματα'
     ]
   },
   'orbit_tap': {
@@ -3241,6 +3613,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På en ringformet bane ligger 12 standpunkter, og målet 🛰️ hopper til et nytt sted hvert 1,1 sekund.',
       'Hvert treff gir +1, og bom telles.',
       'Du består ved å treffe 10 ganger innen tiden (tidsgrensen avhenger av vanskelighetsgraden); går tiden ut, feiler du.'
+    ],
+    ms: [
+      'Sebanyak 12 titik berbaris di atas trek berbentuk bulatan, dan sasaran 🛰️ melompat ke tempat lain setiap 1.1 saat',
+      'Setiap tekanan tepat +1, dan tekanan kosong akan dikira',
+      'Tekan tepat 10 kali dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran); jika masa habis, anda gagal'
+    ],
+    el: [
+      '12 σημεία είναι τοποθετημένα σε κυκλική τροχιά και ο στόχος 🛰️ πηδά αλλού κάθε 1.1 δευτερόλεπτα',
+      'Κάθε επιτυχημένο πάτημα +1 και τα άστοχα πατήματα καταγράφονται',
+      'Περνάτε με 10 επιτυχίες μέσα στον χρόνο (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· όταν τελειώσει ο χρόνος, αποτυγχάνετε'
     ]
   },
   'game24': {
@@ -3325,6 +3707,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får 4 tall ved starten; bruk dem alle med + − × ÷ og treff nøyaktig 24.',
       'Trykk på ett tall, deretter på et annet og til slutt på en regneart – de to tallene smelter sammen til ett resultat.',
       'Hver oppgave er gjennomgått med full uttømming, så det finnes alltid en løsning.'
+    ],
+    ms: [
+      'Anda diberi 4 nombor; gunakan kesemuanya dengan + − × ÷ untuk mendapat tepat 24',
+      'Tekan satu nombor, kemudian nombor lain, dan akhirnya operator — kedua-dua nombor bercantum menjadi satu hasil',
+      'Setiap pusingan telah disemak secara menyeluruh, jadi penyelesaiannya pasti ada'
+    ],
+    el: [
+      'Στην αρχή σας δίνονται 4 αριθμοί· χρησιμοποιήστε τους όλους με + − × ÷ για να φτάσετε ακριβώς στο 24',
+      'Πατήστε έναν αριθμό, μετά άλλον και τέλος έναν τελεστή — οι δύο αριθμοί ενώνονται σε ένα αποτέλεσμα',
+      'Κάθε γρίφος έχει ελεγχθεί εξαντλητικά, οπότε η λύση υπάρχει πάντα'
     ]
   },
   'gomoku': {
@@ -3409,6 +3801,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Brettet er 11×11 / 15×15 / 20×20 avhengig av vanskelighetsgrad; du spiller svart og begynner – få fem på rad (vannrett, loddrett eller diagonalt).',
       'Datamaskinen bruker heuristisk poenggiving: kan den selv få fem, vinner den straks; kan du få fem, blokkerer den først.',
       'Den som først får fem på rad, vinner.'
+    ],
+    ms: [
+      'Saiz papan mengikut tahap kesukaran ialah 11×11 / 15×15 / 20×20; anda memegang hitam dan bermain dahulu, dan matlamatnya ialah menyusun lima buah dalam satu garisan (mendatar, menegak atau menyerong)',
+      'Komputer menggunakan penilaian heuristik: jika boleh membentuk lima, ia terus menang; jika anda boleh membentuk lima, ia akan menyekat dahulu',
+      'Sesiapa yang pertama menyusun lima buah, dia menang'
+    ],
+    el: [
+      'Το ταμπλό είναι 11×11 / 15×15 / 20×20 ανάλογα με τη δυσκολία· παίζετε με τα μαύρα και κάνετε την πρώτη κίνηση, με στόχο πέντε πούλια σε μία γραμμή (οριζόντια, κάθετα ή διαγώνια)',
+      'Ο υπολογιστής βαθμολογεί ευρετικά: αν μπορεί να κάνει πέντε, κερδίζει αμέσως· αν εσείς μπορείτε να κάνετε πέντε, σας μπλοκάρει πρώτα',
+      'Όποιος σχηματίσει πρώτος πέντε σε σειρά κερδίζει'
     ]
   },
   'hanoi': {
@@ -3493,6 +3895,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du kan bare flytte én skive om gangen, og en større skive må aldri ligge oppå en mindre.',
       'Målet er å flytte alle skivene fra pinnen lengst til venstre til pinnen lengst til høyre.',
       'Du klarer det når pinnen til høyre har alle skivene.'
+    ],
+    ms: [
+      'Hanya satu cakera boleh digerakkan pada satu masa, dan cakera besar tidak boleh diletakkan di atas cakera kecil',
+      'Matlamatnya ialah memindahkan semua cakera dari tiang paling kiri ke tiang paling kanan',
+      'Anda lulus apabila bilangan cakera di tiang kanan sama dengan jumlah keseluruhan'
+    ],
+    el: [
+      'Μετακινείτε έναν δίσκο τη φορά και ένας μεγαλύτερος δίσκος δεν επιτρέπεται να κάθεται πάνω σε μικρότερο',
+      'Στόχος είναι να μεταφέρετε όλους τους δίσκους από τον αριστερότερο στύλο στον δεξιότερο στύλο',
+      'Περνάτε όταν ο δεξιός στύλος έχει όλους τους δίσκους'
     ]
   },
   'mahjong_solitaire': {
@@ -3580,6 +3992,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '16 brikker i et 4×4-rutenett (1–4 i 2 farger, 2 av hver); trykk på 2 like brikker for å pare dem.',
       'De forsvinner bare hvis en vei forbinder dem med høyst to sving og bare gjennom tomme ruter.',
       'Fjern alle brikkene for å bestå; hjelper gjentatte omstokking ikke, feiler du.'
+    ],
+    ms: [
+      '4×4, jumlah 16 jubin (1~4 bagi setiap dua jenis sut, dua keping setiap satu); tekan dua jubin yang sama untuk berpasangan',
+      'Dua jubin hanya boleh dihapuskan jika boleh disambungkan dengan laluan yang tidak melebihi dua selekoh dan hanya melalui ruang kosong',
+      'Habiskan semua jubin untuk lulus; jika selepas beberapa kali susun semula masih tiada jalan keluar, anda gagal'
+    ],
+    el: [
+      '4×4, 16 πλακίδια συνολικά (1~4 από δύο σειρές, δύο από το καθένα)· πατήστε δύο ίδια πλακίδια για να τα ταιριάξετε',
+      'Δύο πλακίδια εξαφανίζονται μόνο αν ενώνονται με διαδρομή που κάνει το πολύ δύο στροφές και περνά μόνο από κενά',
+      'Καθαρίστε όλα τα πλακίδια για να περάσετε· αν μετά από αρκετές ανακατατάξεις δεν υπάρχει λύση, αποτυγχάνετε'
     ]
   },
   'mancala': {
@@ -3664,6 +4086,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Når det er din tur, velger du en av dine groper og sår steinene derfra én for én i de følgende gropene (du hopper over motstanderens skål).',
       'Lander den siste steinen i din egen skål, får du en tur til.',
       'Lander den i en av dine tomme groper, tar du også steinene i motstanderens grop rett overfor.'
+    ],
+    ms: [
+      'Bila tiba giliran anda, pilih satu lubang anda sendiri dan taburkan batu-batu di dalamnya satu demi satu ke lubang seterusnya (melangkau stor pihak lawan)',
+      'Jika batu terakhir jatuh ke dalam stor anda sendiri, anda mendapat satu giliran lagi',
+      'Jika batu terakhir jatuh ke dalam lubang kosong anda sendiri, anda juga merampas batu-batu di lubang pihak lawan yang bertentangan dengannya'
+    ],
+    el: [
+      'Στη σειρά σας διαλέξτε ένα δικό σας λάκκο και σπείρετε τις πέτρες του μία μία στους επόμενους λάκκους (παρακάμπτοντας την αποθήκη του αντιπάλου)',
+      'Αν η τελευταία πέτρα πέσει στη δική σας αποθήκη, παίζετε ξανά',
+      'Αν πέσει σε δικό σας άδειο λάκκο, μαζεύετε και τις πέτρες από τον λάκκο του αντιπάλου ακριβώς απέναντι'
     ]
   },
   'mastermind': {
@@ -3748,6 +4180,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Antall plasser avhenger av vanskelighetsgraden (4 på Normal), det er 6 farger, og fargene kan gjentas; legg frem en gjettekombinasjon hver runde.',
       'Når du har levert, får du tilbakemelding: ● riktig farge og riktig plass, ○ riktig farge men feil plass.',
       'Gjett riktig innen 10 forsøk for å bestå; har du brukt alle 10 uten å treffe, feiler du.'
+    ],
+    ms: [
+      'Bilangan kedudukan berubah mengikut tahap kesukaran (Biasa: 4 kedudukan), 6 warna dan warna boleh berulang; setiap pusingan susun satu kombinasi tekaan',
+      'Selepas dihantar, anda dapat maklum balas: ● warna dan kedudukan betul, ○ warna betul tetapi kedudukan salah',
+      'Teka dengan betul dalam 10 cubaan untuk lulus; jika 10 cubaan habis tanpa berjaya, anda gagal'
+    ],
+    el: [
+      'Ο αριθμός θέσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 4 θέσεις), με 6 χρώματα που μπορούν να επαναληφθούν· σε κάθε γύρο βάζετε μια πρόταση',
+      'Μετά την υποβολή παίρνετε ανατροφοδότηση: ● σωστό χρώμα και σωστή θέση, ○ σωστό χρώμα αλλά λάθος θέση',
+      'Βρείτε τον σωστό συνδυασμό μέσα σε 10 προσπάθειες για να περάσετε· αν τελειώσουν οι 10 και δεν τον βρήκατε, αποτυγχάνετε'
     ]
   },
   'kakuro_mini': {
@@ -3832,6 +4274,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fyll et 3×3-rutenett med 1–9; tallene kan ikke gjentas i noen rad eller kolonne.',
       'Summen av tallene i hver rad og kolonne må være lik ledetrådtallet som står ved siden av.',
       'Oppfyll alle seks linjer (3 rader, 3 kolonner) for å bestå; mer enn 40 trekk uten løsning, og du feiler.'
+    ],
+    ms: [
+      'Isi grid 3×3 dengan 1~9; nombor dalam setiap baris dan lajur tidak boleh berulang',
+      'Jumlah nombor dalam setiap baris dan lajur mesti sama dengan nombor petunjuk yang diberi di sisinya',
+      'Keenam-enam garisan (3 baris, 3 lajur) mesti berpuas hati untuk lulus; jika lebih 40 langkah masih belum selesai, anda gagal'
+    ],
+    el: [
+      'Συμπληρώστε ένα πλέγμα 3×3 με 1~9, χωρίς επαναλήψεις σε κάθε γραμμή και στήλη',
+      'Το άθροισμα των αριθμών κάθε γραμμής και στήλης πρέπει να ισούται με τον αριθμό-ένδειξη δίπλα της',
+      'Πρέπει να ικανοποιούνται και οι έξι γραμμές (3 γραμμές, 3 στήλες) για να περάσετε· αν περάσετε τις 40 κινήσεις χωρίς λύση, αποτυγχάνετε'
     ]
   },
   'life_game': {
@@ -3916,6 +4368,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver celle ser på sine 8 naboer: en levende celle med 2–3 levende naboer overlever, en død celle med nøyaktig 3 levende naboer blir født.',
       'Ved å trykke på ruter kan du når som helst gripe inn for hånden og legge til eller fjerne en celle.',
       'Hold ut i 60 generasjoner uten å dø ut for å bestå; dør alt underveis, feiler du.'
+    ],
+    ms: [
+      'Setiap sel melihat 8 sel di sekelilingnya: sel hidup dengan 2~3 jiran hidup terus hidup, manakala sel mati dengan tepat 3 jiran hidup dilahirkan',
+      'Tekan sel pada bila-bila masa untuk campur tangan secara manual — tambah atau buang satu sel',
+      'Bertahan 60 generasi tanpa pupus untuk lulus; jika semuanya mati di tengah jalan, anda gagal'
+    ],
+    el: [
+      'Κάθε κύτταρο κοιτά τα 8 γειτονικά του κελιά: ένα ζωντανό κύτταρο με 2~3 ζωντανούς γείτονες επιβιώνει και ένα νεκρό κύτταρο με ακριβώς 3 ζωντανούς γείτονες γεννιέται',
+      'Πατήστε κελιά οποιαδήποτε στιγμή για να επέμβετε με το χέρι — προσθέστε ή αφαιρέστε ένα κύτταρο',
+      'Περνάτε αν επιβιώσει για 60 γενιές χωρίς να εξαφανιστεί· αν όλα πεθάνουν στη μέση, αποτυγχάνετε'
     ]
   },
   'lock_pattern': {
@@ -4000,6 +4462,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ni prikker i et 3×3-rutenett; systemet blinker først et mønster, og deretter skal du tegne det samme.',
       'Du må følge samme rekkefølge – én feil prikk avslutter runden.',
       'Klare 5 runder på rad for å bestå, der mønsteret vokser fra 3 prikker helt opp til 7.'
+    ],
+    ms: [
+      'Sembilan titik dalam 3×3; sistem memaparkan satu corak sepintas lalu, kemudian anda perlu melukis corak yang sama',
+      'Anda mesti menyambungkannya mengikut urutan yang sama; satu titik salah dan permainan tamat',
+      'Sambung betul 5 tahap untuk lulus; corak akan berkembang daripada 3 titik hingga 7 titik'
+    ],
+    el: [
+      'Εννέα κουκκίδες σε σχέδιο 3×3· το παιχνίδι δείχνει μια διαδρομή για μια στιγμή και μετά εσείς ζωγραφίζετε την ίδια',
+      'Πρέπει να τα ενώσετε με την ίδια σειρά· μία λάθος κουκκίδα τερματίζει το παιχνίδι',
+      'Περνάτε αν ολοκληρώσετε σωστά 5 επίπεδα, με τη διαδρομή να μεγαλώνει από 3 κουκκίδες έως 7'
     ]
   },
   'mandelbrot': {
@@ -4084,6 +4556,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver oppgave viser et forstørret utsnitt av fraktalen; + midt i bildet markerer punktet som skal vurderes.',
       'Avgjør om punktet hører til Mandelbrot-mengden (det gjør det hvis iterasjonen aldri unnslipper).',
       'Døm ut fra mønsteret langs kantene – jo nærmere grensen, jo vanskeligere.'
+    ],
+    ms: [
+      'Setiap soalan memberi satu bahagian fraktal yang diperbesarkan, dan + di tengah-tengah skrin ialah titik yang perlu ditentukan',
+      'Tentukan sama ada titik itu tergolong dalam set Mandelbrot (tergolong jika iterasinya tidak terlepas)',
+      'Nilai berdasarkan corak di pinggir rajah — semakin hampir ke sempadan, semakin sukar'
+    ],
+    el: [
+      'Κάθε ερώτηση δίνει ένα μεγεθυμένο τμήμα του φράκταλ και το + στο κέντρο της εικόνας είναι το σημείο που πρέπει να κρίνετε',
+      'Κρίνετε αν αυτό το σημείο ανήκει στο σύνολο Μάντελμπροτ (ανήκει αν η επανάληψη δεν διαφύγει)',
+      'Κρίνετε από τα σχέδια στις άκρες του σχήματος — όσο πιο κοντά στο σύνορο, τόσο πιο δύσκολο'
     ]
   },
   'match3': {
@@ -4168,6 +4650,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på en frukt, og trykk deretter på en nabofrukt over, under, til venstre eller til høyre – de to bytter plass.',
       'Byttet virker bare hvis det deretter står 3 eller flere av samme farge på rad; ellers bytter de tilbake.',
       'Når fruktene forsvinner, faller nye ned ovenfra, og jo lengre kjeder, jo høyere poeng.'
+    ],
+    ms: [
+      'Tekan satu buah, kemudian tekan buah bersebelahan di atas, bawah, kiri atau kanan — kedua-duanya bertukar tempat',
+      'Pertukaran hanya berkesan dan dihapuskan jika selepas itu terbentuk 3 atau lebih buah yang sama warna; jika tidak, ia bertukar balik',
+      'Selepas dihapuskan, buah dari atas jatuh mengisi ruang; semakin panjang rantaian yang dihapuskan sekali gus, semakin tinggi mata yang diperoleh'
+    ],
+    el: [
+      'Πατήστε ένα φρούτο και μετά ένα διπλανό του πάνω, κάτω, αριστερά ή δεξιά — τα δύο ανταλλάσσουν θέσεις',
+      'Η ανταλλαγή μετράει και τα φρούτα εξαφανίζονται μόνο αν σχηματιστούν 3 ή περισσότερα ίδιου χρώματος· αλλιώς επιστρέφουν στη θέση τους',
+      'Μετά την εξαφάνιση, φρούτα από πάνω πέφτουν και γεμίζουν τα κενά· όσο μεγαλύτερη είναι η αλυσιδωτή εξαφάνιση, τόσο περισσότερους πόντους κερδίζετε'
     ]
   },
   'minesweeper': {
@@ -4252,6 +4744,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '10 miner ligger skjult i et 9×9-felt – trykk på en rute for å åpne den.',
       'Ditt første trykk er alltid trygt og rydder automatisk et åpent område rundt det.',
       'Et tall viser hvor mange miner som er blant de 8 naborutene; bruk det til å utlede hvor resten ligger.'
+    ],
+    ms: [
+      'Dalam medan periuk api 9×9 terdapat 10 bom; tekan sel untuk membukanya',
+      'Tekanan pertama pasti selamat, dan kawasan kosong di sekelilingnya akan dibuka secara automatik',
+      'Nombor menunjukkan berapa banyak bom dalam 8 sel di sekelilingnya; gunakannya untuk meneka di mana bom selebihnya berada'
+    ],
+    el: [
+      'Σε ένα ναρκοπέδιο 9×9 κρύβονται 10 νάρκες· πατήστε ένα κελί για να το ανοίξετε',
+      'Το πρώτο πάτημα είναι πάντα ασφαλές και ανοίγει αυτόματα μια κενή περιοχή γύρω του',
+      'Ο αριθμός δείχνει πόσες νάρκες υπάρχουν στα 8 γειτονικά κελιά· με βάση αυτό συμπεραίνετε πού βρίσκονται οι υπόλοιπες'
     ]
   },
   'peg_solitaire': {
@@ -4336,6 +4838,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på en brikke for å velge den, og trykk deretter på et tomt hull to felt unna på samme rette linje.',
       'Brikken hopper over nabobrikken, og brikken som ble hoppet over, fjernes.',
       'Spillet gjør opp når det ikke er flere hopp igjen; avslutt med nøyaktig 1 brikke for å bestå.'
+    ],
+    ms: [
+      'Tekan satu buah untuk memilihnya, kemudian tekan lubang kosong dua langkah jauhnya dalam garisan yang sama',
+      'Selepas melompat, buah yang dilangkau akan dikeluarkan',
+      'Permainan dikira selesai apabila tiada lagi lompatan boleh dibuat; tinggal 1 buah sahaja bermakna lulus'
+    ],
+    el: [
+      'Πατήστε ένα πούλι για να το επιλέξετε και μετά πατήστε ένα κενό δύο θέσεις μακριά στην ίδια ευθεία',
+      'Αφού πηδήξει, το πούλι που υπερπήδησε αφαιρείται',
+      'Το παιχνίδι τελειώνει όταν δεν υπάρχει πια κανένα άλμα· αν μείνει μόνο 1 πούλι, περνάτε'
     ]
   },
   'go9': {
@@ -4420,6 +4932,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spill på 9×9-skjæringspunktene (ikke i rutene); du har svart og begynner, AI-en har hvitt.',
       'Friheter er de tomme punktene ved siden av en stein (opp, ned, venstre, høyre); en gruppe uten friheter blir fanget.',
       'Det telles etter kinesiske regler – den som dekker mest område, vinner.'
+    ],
+    ms: [
+      'Letakkan batu di persilangan 9×9 (bukan di dalam petak); anda memegang hitam dan bermain dahulu, AI memegang putih',
+      'Kebebasan (qi) ialah titik kosong yang bersebelahan atas, bawah, kiri dan kanan; sekumpulan batu tanpa kebebasan akan ditangkap',
+      'Pengiraan mengikut peraturan China — pihak yang menguasai wilayah lebih luas menang'
+    ],
+    el: [
+      'Τοποθετείτε πέτρες στις διασταυρώσεις 9×9 (όχι μέσα στα τετράγωνα)· παίζετε μαύρα και κάνετε την πρώτη κίνηση, ενώ η ΤΝ παίζει λευκά',
+      'Ελευθερίες είναι τα κενά σημεία που γειτονεύουν πάνω, κάτω, αριστερά και δεξιά· μια ομάδα χωρίς ελευθερίες αιχμαλωτίζεται',
+      'Η καταμέτρηση γίνεται με τους κινεζικούς κανόνες — όποιος ελέγχει περισσότερη περιοχή κερδίζει'
     ]
   },
   'tetris': {
@@ -4504,6 +5026,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '← → flytter sidelengs, ↻ roterer, ⤓ får til å falle raskt; en brikke låses når den lander.',
       'En helt fylt rad forsvinner – fjern 10 rader for å bestå.',
       'Jo høyere nivå, jo raskere faller brikkene; når stabelen når toppen, feiler du.'
+    ],
+    ms: [
+      '← → gerak kiri dan kanan, ↻ putar, ⤓ jatuh laju; blok akan tetap di tempatnya setelah mendarat di bawah',
+      'Baris yang penuh akan dihapuskan; hapuskan 10 baris untuk lulus',
+      'Semakin tinggi tahap, semakin cepat blok jatuh; jika timbunan mencapai bumbung, anda gagal'
+    ],
+    el: [
+      '→ κίνηση αριστερά και δεξιά, ↻ περιστροφή, ⤓ γρήγορη πτώση· το σχήμα σταθεροποιείται μόλις φτάσει κάτω',
+      'Μια πλήρης σειρά εξαφανίζεται· καθαρίστε 10 σειρές για να περάσετε',
+      'Όσο υψηλότερο το επίπεδο, τόσο πιο γρήγορα πέφτουν τα σχήματα· αν ο σωρός φτάσει στην κορυφή, αποτυγχάνετε'
     ]
   },
   'snake': {
@@ -4588,6 +5120,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Slangen beveger seg automatisk ett felt hvert 200 ms – sveip på brettet eller trykk på en retningspil for å snu.',
       'Spiser den mat, blir den ett ledd lenger.',
       'Spis det målsatte antallet matbiter for å bestå; treffer du en vegg eller biter i deg selv, er runden over.'
+    ],
+    ms: [
+      'Ular bergerak satu petak secara automatik setiap 200ms; leret papan atau tekan kekunci anak panah untuk membelok',
+      'Memakan makanan menjadikan badannya satu petak lebih panjang',
+      'Makan sebanyak bilangan makanan sasaran untuk lulus; melanggar dinding atau menggigit badan sendiri menamatkan permainan'
+    ],
+    el: [
+      'Το φίδι προχωρά αυτόματα ένα κελί κάθε 200 ms· σύρετε στο ταμπλό ή πατήστε τα πλήκτρα κατεύθυνσης για να στρίψει',
+      'Τρώγοντας φαγητό το σώμα του μακραίνει κατά ένα τμήμα',
+      'Φάτε τον αριθμό στόχο φαγητών για να περάσετε· αν χτυπήσετε τοίχο ή δαγκώσετε το σώμα σας, το παιχνίδι τελειώνει'
     ]
   },
   'pong': {
@@ -4672,6 +5214,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dra opp og ned på banen med fingeren for å flytte venstre racket.',
       'Det høyre racketet styres av datamaskinen, som følger ballen.',
       'Du klarer det hvis du først får 5 poeng; når datamaskinen først når 5, feiler du.'
+    ],
+    ms: [
+      'Seret jari ke atas dan ke bawah di gelanggang untuk menggerakkan pemukul kiri anda',
+      'Pemukul di kanan dikawal oleh komputer dan akan mengikut bola',
+      'Dapatkan 5 mata dahulu untuk lulus; jika komputer mencapai 5 mata dahulu, anda gagal'
+    ],
+    el: [
+      'Σύρετε το δάχτυλό σας πάνω και κάτω στο γήπεδο για να κινήσετε την αριστερή ρακέτα σας',
+      'Η δεξιά ρακέτα ελέγχεται από τον υπολογιστή και ακολουθεί την μπάλα',
+      'Φτάστε πρώτοι στους 5 πόντους για να περάσετε· αν ο υπολογιστής φτάσει πρώτος στους 5, αποτυγχάνετε'
     ]
   },
   'tic_tac_toe': {
@@ -4756,6 +5308,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du spiller ✕ og begynner, datamaskinen spiller ○ – trykk på en tom rute.',
       'Datamaskinen svarer med minimax-algoritmen – den gjør aldri feil.',
       'Få tre på rad først for å bestå; vinner datamaskinen eller blir det uavgjort, teller runden ikke som seier.'
+    ],
+    ms: [
+      'Anda memegang ✕ dan bermain dahulu, komputer memegang ○; tekan petak kosong untuk meletakkan buah',
+      'Komputer bertindak dengan algoritma minimaks (minimax) — ia tidak pernah melakukan kesilapan',
+      'Anda perlu menyusun tiga buah dahulu untuk lulus; jika komputer menyusun tiga atau seri, pusingan ini dikira tidak menang'
+    ],
+    el: [
+      'Παίζετε με ✕ και κάνετε την πρώτη κίνηση, ο υπολογιστής παίζει με ○· πατήστε ένα κενό τετράγωνο',
+      'Ο υπολογιστής απαντά με τον αλγόριθμο ελαχιστοποίησης-μεγιστοποίησης (minimax) — δεν κάνει ποτέ λάθος',
+      'Σχηματίστε πρώτοι τρία σε σειρά για να περάσετε· αν σχηματίσει τρία ο υπολογιστής ή αν έρθει ισοπαλία, ο γύρος δεν μετράει ως νίκη'
     ]
   },
   'slide15': {
@@ -4840,6 +5402,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Brikkene 1–15 ligger i et 4×4-rutenett med nederste høyre hjørne tomt.',
       'Trykk på en brikke ved siden av hullet for å skyve den inn i plassen.',
       'Få 1–15 tilbake på plass i rekkefølge, med hullet fortsatt i hjørnet, for å bestå.'
+    ],
+    ms: [
+      'Dalam grid 4×4 terdapat nombor 1~15, dengan sudut kanan bawah dikosongkan',
+      'Tekan jubin di sebelah ruang kosong untuk menggelongsorkannya ke ruang itu',
+      'Susun 1~15 kembali mengikut urutan dengan sudut kanan bawah masih kosong untuk lulus'
+    ],
+    el: [
+      'Σε ένα πλέγμα 4×4 βρίσκονται οι αριθμοί 1~15, με την κάτω δεξιά γωνία κενή',
+      'Πατήστε ένα πλακίδιο δίπλα στο κενό για να το γλιστρήσετε μέσα σε αυτό',
+      'Βάλτε τους αριθμούς 1~15 πάλι στη σειρά με το κενό ακόμη στην κάτω δεξιά γωνία για να περάσετε'
     ]
   },
   'sokoban': {
@@ -4924,6 +5496,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kasser kan bare dyttes, aldrig trekkes – gå bort til en kasse og gå i dens retning for å dytte den ett felt.',
       'Målet er å få alle kassene på de markerte plassene.',
       'Får du alle kasser på plass, er nivået klart, og du kan gå videre til det neste.'
+    ],
+    ms: [
+      'Kotak hanya boleh ditolak, tidak boleh ditarik; hampiri kotak dan bergerak ke arahnya untuk menolaknya satu petak',
+      'Matlamatnya ialah menolak semua kotak ke tempat yang bertanda',
+      'Apabila semua kotak berada di tempatnya, tahap itu selesai dan anda boleh meneruskan ke tahap seterusnya'
+    ],
+    el: [
+      'Τα κουτιά μόνο σπρώχνονται, δεν τραβιούνται· πλησιάστε ένα κουτί και κινηθείτε προς το μέρος του για να το σπρώξετε ένα βήμα',
+      'Στόχος είναι να σπρώξετε όλα τα κουτιά πάνω στα σημαδεμένα σημεία',
+      'Όταν όλα τα κουτιά βρεθούν στη θέση τους, το επίπεδο ολοκληρώνεται και μπορείτε να προχωρήσετε στο επόμενο'
     ]
   },
   'ludo': {
@@ -5022,6 +5604,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Lander du på en motstanders fly (unntatt på et trygt felt), sender du det tilbake til hangaren.',
       'Etter 51 felter kommer du inn i hjemveien din, og det siste steget må treffe nøyaktig.',
       'Få alle 4 fly hjem for å fullføre; den som blir først ferdig, vinner.'
+    ],
+    ms: [
+      'Dapatkan 6 untuk berlepas; mendapat 6 juga memberi satu lemparan lagi',
+      'Mendarat di petak kapal terbang pihak lawan (kecuali petak selamat) akan menghantarnya balik ke hangar',
+      'Selepas bergerak 51 petak, anda masuk ke lorong pulang; mesti mendapat angka tepat untuk masuk ke garisan penamat',
+      'Selesaikan apabila kesemua 4 buah kapal terbang sampai ke rumah; yang pertama selesai menang'
+    ],
+    el: [
+      'Χρειάζεστε 6 για να απογειωθείτε· με 6 ξαναρίχνετε',
+      'Αν προσγειωθείτε σε θέση αντιπάλου αεροπλάνου (εκτός από ασφαλές κελί), τον στέλνετε πίσω στο υπόστεγο',
+      'Αφού διανύσετε 51 βήματα μπαίνετε στη λωρίδα επιστροφής· το τελευταίο βήμα πρέπει να είναι ακριβές',
+      'Ολοκληρώνετε όταν φτάσουν και τα 4 αεροπλάνα στο σπίτι· όποιος ολοκληρώσει πρώτος κερδίζει'
     ]
   },
   'xiangqi': {
@@ -5124,6 +5718,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hesten springer (2+1), elefanten to diagonalt, kanonen slår over en mellomliggende brikke; bønder kan gå sidelengs etter elven.',
       'De to generalene må aldri stå overfor hverandre i samme åpne linje (flyvende general).',
       'Står du i sjakk, må du svare; sjakkmatt eller en helt blokkert stilling gir tap.'
+    ],
+    ms: [
+      'Anda memegang merah dan bermain dahulu; tekan buah anda, kemudian tekan titik biru untuk meletakkannya',
+      'Kuda bergerak dalam bentuk L, gajah bergerak dua petak menyerong, meriam menangkap dengan melangkau satu buah; tentera boleh bergerak ke sisi selepas menyeberangi sungai',
+      'Jeneral tidak boleh berhadapan dengan jeneral lawan dalam lajur yang sama tanpa sebarang buah di antaranya (jeneral terbang)',
+      'Apabila jeneral disekak, anda mesti menjawabnya; sekak mat atau tidak ada langkah sah bermakna kalah'
+    ],
+    el: [
+      'Παίζετε με τα κόκκινα και κάνετε την πρώτη κίνηση: πατήστε ένα πούλι σας και μετά μια μπλε κουκκίδα',
+      'Το άλογο κινείται σε σχήμα L, ο ελέφαντας κινείται δύο θέσεις διαγώνια, το κανόνι αιχμαλωτίζει πηδώντας πάνω από ένα πούλι· οι στρατιώτες μπορούν να κινηθούν πλάγια αφού περάσουν το ποτάμι',
+      'Οι δύο στρατηγοί δεν επιτρέπεται να βρεθούν αντιμέτωποι στην ίδια στήλη χωρίς πούλι ανάμεσά τους (ικανός στρατηγός)',
+      'Όταν ο στρατηγός σας απειλείται με σαχ, πρέπει να απαντήσετε· σαχ ματ ή αδυναμία νόμιμης κίνησης σημαίνει ήττα'
     ]
   },
   'shogi': {
@@ -5221,6 +5827,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bonde, lanse, springer, sølvgeneral, løper og tårn forvandles når de kommer inn i forvandlingssonen (skjer automatisk her).',
       'Slåtte brikker blir til brikker på hånden, som kan settes inn på en hvilken som helst tom rute.',
       'Innsettingsbegrensninger: ikke to bønder i samme linje, bonde/lanse ikke på ytterste rad, springer ikke på de siste to radene; sjakk må besvares.'
+    ],
+    ms: [
+      'Anda memegang merah dan bermain dahulu; papan 9×9 dengan 20 buah bagi setiap pihak',
+      'Askar, tombak, kuda, perak, gajah dan benteng menjadi buah promosi apabila masuk ke zon promosi (di sini ia berlaku secara automatik)',
+      'Buah yang dimakan menjadi buah simpanan, dan boleh dijatuhkan ke mana-mana petak kosong',
+      'Had jatuhan: tidak boleh dua askar dalam satu fail, askar dan tombak tidak boleh dijatuhkan di baris terakhir, kuda tidak boleh di baris dua terakhir; apabila disekak anda mesti menjawabnya'
+    ],
+    el: [
+      'Παίζετε με τα κόκκινα και κάνετε την πρώτη κίνηση· ταμπλό 9×9 με 20 πούλια για κάθε πλευρά',
+      'Ο στρατιώτης, το δόρυ, το άλογο, ο ασημένιος, ο επίσκοπος και ο πύργος προάγονται όταν μπαίνουν στη ζώνη προαγωγής (εδώ αυτόματα)',
+      'Τα αιχμαλωτισμένα πούλια περνούν στο χέρι σας και μπορούν να τοποθετηθούν σε οποιοδήποτε κενό τετράγωνο',
+      'Περιορισμοί τοποθέτησης: όχι δύο στρατιώτες στην ίδια στήλη, ο στρατιώτης και το δόρυ δεν επιτρέπονται στην τελευταία γραμμή, το άλογο όχι στις δύο τελευταίες· όταν σας απειλούν με σαχ πρέπει να απαντήσετε'
     ]
   },
   'chinese_checkers': {
@@ -5319,6 +5937,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flytt til et tilstøtende tomt hull, eller hopp over en valgfri nabobrikke ned i det tomme hullet bak den.',
       'Du kan hoppe flere ganger etter hverandre og også stoppe underveis; brikker du hopper over, tas ikke.',
       'Den som først får alle 10 brikkene inn i stjernepunktet rett overfor, vinner.'
+    ],
+    ms: [
+      'Anda memegang merah; boleh 2/3/4/6 pemain, dan kerusi selebihnya diisi oleh AI',
+      'Bergerak ke lubang kosong bersebelahan, atau melompati mana-mana buah bersebelahan dan mendarat di lubang kosong di belakangnya',
+      'Anda boleh melompat berturut-turut dan juga berhenti di tengah jalan; buah yang dilompati tidak diambil',
+      'Sesiapa yang pertama memindahkan kesemua 10 buah ke bintang sudut yang bertentangan terus dengannya menang'
+    ],
+    el: [
+      'Παίζετε με τα κόκκινα· 2/3/4/6 παίκτες, με την ΤΝ να συμπληρώνει τις υπόλοιπες θέσεις',
+      'Κινηθείτε σε διπλανή κενή θέση ή πηδήξτε πάνω από οποιοδήποτε διπλανό πούλι και προσγειωθείτε στην κενή θέση πίσω του',
+      'Μπορείτε να κάνετε συνεχόμενα άλματα και να σταματήσετε στη μέση· τα πούλια που πηδάτε δεν αφαιρούνται',
+      'Όποιος βάλει πρώτος και τα 10 πούλια του στην αντικριστή γωνία-αστέρι κερδίζει'
     ]
   },
   'junqi': {
@@ -5382,6 +6012,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Landminer kan ikke flyttes, og bare ingeniører kan rydde dem; andre brikker går til grunne hvis de prøver.',
       'Jernbaner tillater glid rett ut (ingeniører kan svinge); brikker i leire kan ikke angripes; erobrer du fanen, vinner du.',
       'Vendespill: Hver tur snur du en skjult brikke eller flytter én av dine egne viste brikker ett steg; den vendte brikken tilhører sin farges side, og du vinner ved å erobre fanen.'
+    ],
+    ms: [
+      'Tiga mod: Catur gelap (lalai, buah musuh tidak diketahui, bergerak/menyerang untuk membukanya), Catur terbuka (semua buah didedahkan), Catur terbalik (50 buah dikocok dengan muka ke bawah)',
+      'Pangkat lebih tinggi menang ke atas yang lebih rendah; pangkat sama memusnahkan kedua-duanya; bom memusnahkan dirinya bersama mana-mana buah',
+      'Ranjau tidak boleh bergerak dan hanya jurutera boleh mengoreknya; buah lain yang menyentuh ranjau memusnahkan kedua-duanya',
+      'Landasan kereta api membolehkan gelongsoran lurus (jurutera boleh membelok); buah dalam kubu tidak boleh diserang; makan panji tentera untuk menang',
+      'Catur terbalik: setiap giliran, buka satu buah tertutup, atau gerakkan satu langkah buah anda yang sudah terbuka; buah yang dibuka menjadi milik pihak mengikut warnanya, dan merampas panji bererti menang'
+    ],
+    el: [
+      'Τρεις καταστάσεις: Σκοτεινό σκάκι (προεπιλογή, τα κομμάτια του αντιπάλου είναι άγνωστα, κινηθείτε/επιτεθείτε για να τα αποκαλύψετε), Ανοιχτό σκάκι (όλα τα κομμάτια αποκαλυμμένα), Σκάκι αναστροφής (50 κομμάτια ανακατεμένα με την όψη προς τα κάτω)',
+      'Οι μεγαλύτεροι βαθμοί νικούν τους μικρότερους· ίσοι βαθμοί αλληλοεξοντώνονται· η βόμβα εξοντώνει και την ίδια και οποιοδήποτε κομμάτι',
+      'Οι νάρκες δεν κινούνται και μόνο οι μηχανικοί μπορούν να τις εξουδετερώσουν· τα άλλα κομμάτια που αγγίζουν νάρκη αλληλοεξοντώνονται',
+      'Οι σιδηροδρομικές γραμμές επιτρέπουν ολίσθηση σε ευθεία (οι μηχανικοί μπορούν να στρίψουν)· τα κομμάτια μέσα σε καταυλισμό δεν δέχονται επίθεση· αιχμαλωτίστε τη σημαία για να κερδίσετε',
+      'Σκάκι αναστροφής: σε κάθε γύρο γυρίστε ένα κλειστό κομμάτι ή κινήστε ένα βήμα ένα δικό σας αποκαλυμμένο κομμάτι· το κομμάτι που γυρίζει ανήκει στην πλευρά του χρώματός του και η κατάληψη της σημαίας δίνει νίκη'
     ]
   },
   'ultimate_tic_tac_toe': {
@@ -5465,6 +6109,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '9 små brett former et 3×3-rutenett; ruten du spiller i, bestemmer hvilket lite brett motstanderen må spille i neste gang.',
       'Er det lille brettet allerede avgjort eller fullt, kan motstanderen spille på et hvilket som helst åpent brett.',
       'Vinn et lite brett med tre på rad; vinn kampen ved å ta tre små brett på rad.'
+    ],
+    ms: [
+      '9 papan kecil disusun 3×3; kedudukan dalam papan kecil tempat anda meletakkan buah menentukan papan kecil mana yang boleh dimainkan oleh lawan pada langkah seterusnya',
+      'Jika papan kecil sasaran sudah ada pemenang atau penuh, lawan boleh bermain di mana-mana papan kecil yang belum selesai',
+      'Susun tiga buah sebaris dalam satu papan kecil untuk memenanginya; sesiapa yang memenangi tiga papan kecil berturut-turut dalam satu garisan pada papan besar akan menang'
+    ],
+    el: [
+      '9 μικρά ταμπλό σχηματίζουν 3×3· το κελί όπου παίζετε καθορίζει σε ποιο μικρό ταμπλό πρέπει να παίξει ο αντίπαλος στην επόμενη κίνηση',
+      'Αν το ταμπλό-στόχος έχει ήδη κριθεί ή γεμίσει, ο αντίπαλος μπορεί να παίξει σε οποιοδήποτε ανοιχτό μικρό ταμπλό',
+      'Κερδίζετε ένα μικρό ταμπλό με τρία σε σειρά· κερδίζετε το παιχνίδι όταν πάρετε τρία μικρά ταμπλό σε μία γραμμή'
     ]
   },
   'dominoes': {
@@ -5517,6 +6171,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et dobbel-seks-sett har 28 brikker; hver spiller trekker 7, og 14 blir i bunken; den varme siden begynner.',
       'En brikke må matche en åpen ende og snur da den enden til sin andre halvdel; kan du ikke matche, trekker du én; kan du fortsatt ikke, står du over.',
       'Den som først blir kvitt brikkene sine, vinner; er begge blokkert, vinner den med færrest øyne; vinnerens poeng = summen av motstanderens gjenværende øyne.'
+    ],
+    ms: [
+      'Set domino ganda-enam mengandungi 28 keping; setiap pemain mengambil 7 keping dan 14 lagi kekal sebagai timbunan; pihak warna hangat bermain dahulu',
+      'Keping yang dimainkan mesti sepadan dengan mata di salah satu hujung meja, dan hujung itu bertukar kepada separuh yang satu lagi; jika tiada keping sepadan, ambil satu dahulu; jika masih tidak boleh, lepaskan giliran',
+      'Yang pertama menghabiskan kad di tangan menang; jika kedua-dua pihak tersekat, permainan ditutup dan yang mempunyai mata lebih sedikit menang; mata pemenang = jumlah mata kad yang tinggal di tangan lawan'
+    ],
+    el: [
+      'Ένα σετ ντόμινο διπλό-έξι έχει 28 πλακίδια· κάθε παίκτης παίρνει 7 και τα υπόλοιπα 14 μένουν στην τράπουλα· η θερμή πλευρά παίζει πρώτη',
+      'Το πλακίδιο που παίζετε πρέπει να ταιριάζει με ένα άκρο του τραπεζιού και το άκρο αυτό αλλάζει στο άλλο μισό του· αν δεν έχετε ταίρι τραβάτε ένα· αν πάλι δεν ταιριάζει, χάνετε τη σειρά σας',
+      'Όποιος αδειάσει πρώτος το χέρι του κερδίζει· αν και οι δύο κολλήσουν, το παιχνίδι κλείνει και κερδίζει όποιος έχει λιγότερους πόντους· οι πόντοι του νικητή = το άθροισμα των πόντων των καρτών που έμειναν στον αντίπαλο'
     ]
   },
   'video_poker': {
@@ -5561,6 +6225,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En stokket kortstokk med 52 kort deler ut 5; trykk på kort for å beholde dem, og resten byttes 1 gang; innsatsen er 10 per spill, og du starter med 100 sjetonger.',
       'Etter endelig hånd: royal flush 250, straight flush 50, fire like 25, fullt hus 9, flush 6, straight 4, tre like 3, to par 2, par av knekt eller høyere 1.',
       'Et par under 10 (knekt) gir ingenting; gevinster legges tilbake med innsatsens faktor, og du kan stoppe når som helst.'
+    ],
+    ms: [
+      '52 kad dikocok dan 5 diedarkan; tekan kad untuk disimpan, yang lain diganti sekali sahaja; setiap pusingan pertaruhan 10, bermula dengan 100 cip',
+      'Bayaran mengikut kombinasi akhir: straight flush diraja 250, straight flush 50, empat sejenis 25, full house 9, flush 6, straight 4, tiga sejenis 3, dua pasangan 2, satu pasangan J ke atas 1',
+      'Pasangan bawah J (10 atau ke bawah) tidak dibayar; kemenangan ditambah semula ke cip mengikut gandaan pertaruhan, dan anda boleh berhenti bila-bila masa'
+    ],
+    el: [
+      'Τράπουλα 52 καρτών ανακατεύεται και μοιράζονται 5· πατήστε κάρτες για να τις κρατήσετε και οι υπόλοιπες αλλάζουν μία φορά· κάθε γύρος στοίχημα 10, με 100 μάρκες στην αρχή',
+      'Η πληρωμή γίνεται με βάση τον τελικό συνδυασμό: ρογιάλ φλας 250, στρέιτ φλας 50, καρέ 25, φουλ χάουζ 9, φλος 6, κέντα 4, τρία ίδια 3, δύο ζεύγη 2, ζευγάρι J ή καλύτερο 1',
+      'Ζευγάρι 10 ή χαμηλότερο δεν πληρώνει· τα κέρδη επιστρέφουν στις μάρκες με τον πολλαπλασιαστή του στοιχήματος και μπορείτε να εξαργυρώσετε όποτε θέλετε'
     ]
   },
   'blackjack': {
@@ -5606,6 +6280,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En stokket kortstokk med 52 kort; du og dealerne får to kort hver, og dealerne har ett skjult kort; innsatsen er 10 per spill, og du starter med 100 sjetonger.',
       'Ta kort til du står, eller du går over 21 (bust taper straks); når du står, trekker dealerne til 17 (myk 17 stopper).',
       'Høyere sum vinner, lik sum er uavgjort; to kort på 21 (Blackjack) betaler 1,5×; du kan når som helst stoppe og gjøre opp.'
+    ],
+    ms: [
+      '52 kad dikocok; anda dan peniaga masing-masing dua kad, dengan satu kad peniaga tertutup; setiap pusingan pertaruhan 10, bermula dengan 100 cip',
+      'Anda boleh minta kad sehingga berhenti atau melebihi 21 mata (meletup terus kalah); selepas anda berhenti, peniaga menarik kad sehingga 17 mata (17 lembut berhenti)',
+      'Jumlah lebih tinggi menang, sama bermakna seri; 21 mata daripada dua kad pembukaan (Blackjack) dibayar 1.5 kali; anda boleh berhenti dan mengira hasil bila-bila masa'
+    ],
+    el: [
+      'Τράπουλα 52 καρτών ανακατεύεται· εσείς και ο μοιραστής παίρνετε δύο κάρτες ο καθένας, με μία κάρτα του μοιραστή κρυφή· κάθε γύρος στοίχημα 10, με 100 μάρκες στην αρχή',
+      'Ζητάτε κάρτες ώσπου να σταματήσετε ή να ξεπεράσετε τους 21 πόντους (αν καείτε χάνετε αμέσως)· αφού σταματήσετε, ο μοιραστής τραβά κάρτες μέχρι τους 17 πόντους (σταματά στο μαλακό 17)',
+      'Όποιος έχει μεγαλύτερο σύνολο κερδίζει, ίσο σύνολο είναι ισοπαλία· 21 πόντοι από δύο αρχικές κάρτες (Blackjack) πληρώνουν 1.5 φορά· μπορείτε να σταματήσετε και να εξαργυρώσετε όποτε θέλετε'
     ]
   },
   'y_game': {
@@ -5663,6 +6347,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et trekantet brett med 9 punkter per side (45 i alt); dere bytter på å legge brikker på tomme punkter.',
       'Forbind brikkene dine til én sammenhengende gruppe som samtidig berører venstre, høyre og nederste side, for å vinne.',
       'Y har teoretisk sett ingen uavgjorte spill; er brettet fullt uten en gruppe som berører alle tre sider, dømmes det uavgjort.'
+    ],
+    ms: [
+      'Papan segi tiga dengan 9 titik pada setiap sisi (jumlah 45 titik); pemain bergilir meletakkan buah di titik kosong',
+      'Satukan buah sebentuk menjadi satu kumpulan yang menyentuh ketiga-tiga sisi kiri, kanan dan bawah serentak untuk menang',
+      'Secara teori Y tiada seri; jika papan penuh dan masih tiada kumpulan yang menyentuh ketiga-tiga sisi, ia dikira seri'
+    ],
+    el: [
+      'Τριγωνικό ταμπλό με 9 σημεία σε κάθε πλευρά (45 συνολικά)· οι παίκτες τοποθετούν εναλλάξ σε κενά σημεία',
+      'Ενώστε τα δικά σας πούλια σε μία ομάδα που αγγίζει ταυτόχρονα τις τρεις πλευρές — αριστερά, δεξιά και κάτω — για να κερδίσετε',
+      'Θεωρητικά το Y δεν έχει ισοπαλίες· αν γεμίσει το ταμπλό χωρίς ομάδα που αγγίζει και τις τρεις πλευρές, είναι ισοπαλία'
     ]
   },
   'alquerque': {
@@ -5715,6 +6409,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 5×5-brett med 25 punkter, der hvert punkt er forbundet med sine 8 naboer; 10 brikker per side.',
       'Flytt langs linjen til et tilstøtende tomt punkt; hopp over en tilstøtende fiendtlig brikke til det tomme punktet bak for å slå den.',
       'Du må slå når du kan; slå alle motstanderens brikker eller sperr dem inne for å vinne; 40 trekk uten slag gir uavgjort.'
+    ],
+    ms: [
+      '5×5 dengan 25 titik, setiap titik bersambung dengan titik di lapan arah sekelilingnya (termasuk pepenjuru); setiap pihak 10 buah',
+      'Gerakkan buah di sepanjang garis ke titik kosong bersebelahan; lompati buah musuh yang bersebelahan dan mendarat di titik kosong di belakangnya untuk memakannya',
+      'Jika ada peluang memakan, anda mesti memakannya; makan semua buah lawan atau kurung lawan untuk menang; 40 langkah tanpa tangkapan dikira seri'
+    ],
+    el: [
+      'Ταμπλό 5×5 με 25 σημεία, καθένα ενωμένο με τα γειτονικά του σε οκτώ κατευθύνσεις (και διαγώνια)· από 10 πούλια η κάθε πλευρά',
+      'Κινήστε ένα πούλι κατά μήκος γραμμής σε διπλανό κενό σημείο· πηδήξτε πάνω από διπλανό εχθρικό πούλι στο κενό σημείο πίσω του για να το φάτε',
+      'Όταν υπάρχει δυνατότητα αιχμαλωσίας είστε υποχρεωμένοι να την κάνετε· κερδίζετε αν φάτε όλα τα πούλια του αντιπάλου ή τον μπλοκάρετε· 40 κινήσεις χωρίς αιχμαλωσία είναι ισοπαλία'
     ]
   },
   'oware': {
@@ -5760,6 +6464,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '2 rader med 6 groper, 4 frø i hver; så mot klokken med 1 frø i hver grop.',
       'Lander det siste frøet i en motstandergrop med nøyaktig 2–3 frø, tas de; fortsett bakover med å ta så lenge betingelsen holder.',
       'Spillet slutter når en spiller ikke har frø å så; flest erobrede frø vinner, og et trekk som ville ta alle motstanderens frø, er ulovlig.'
+    ],
+    ms: [
+      '2×6 lubang, setiap lubang 4 biji benih; tabur melawan arah jam: ambil semua biji dalam satu lubang dan letakkan sebutir ke dalam setiap lubang seterusnya',
+      'Jika biji terakhir jatuh dalam lubang lawan dan lubang itu mempunyai tepat 2–3 biji, anda merampasnya; jika lubang sebelumnya juga memenuhi syarat, teruskan merampas',
+      'Permainan tamat apabila satu pihak tiada lagi biji untuk ditabur; yang mengumpul biji lebih banyak menang; langkah yang akan merampas semua biji lawan (grand slam) tidak dibenarkan'
+    ],
+    el: [
+      '2 σειρές με 6 λάκκους η καθεμία, 4 σπόροι σε κάθε λάκκο· σπείρετε αντίστροφα από τους δείκτες του ρολογιού: παίρνετε όλους τους σπόρους ενός λάκκου και βάζετε έναν σε κάθε επόμενο λάκκο',
+      'Αν ο τελευταίος σπόρος πέσει σε λάκκο του αντιπάλου που έχει ακριβώς 2–3 σπόρους, τους παίρνετε· αν και ο προηγούμενος λάκκος πληροί την προϋπόθεση, συνεχίζετε να παίρνετε',
+      'Το παιχνίδι τελειώνει όταν ένας παίκτης δεν έχει σπόρους να σπείρει· νικά όποιος μάζεψε περισσότερους σπόρους· κίνηση «γκραν σλαμ» που θα έπαιρνε όλους τους σπόρους του αντιπάλου δεν επιτρέπεται'
     ]
   },
   'santorini': {
@@ -5817,6 +6531,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 5×5-brett; hver side har 2 byggmestre, som plasseres annenhver gang ved starten.',
       'Hver tur: flytt 1 byggmester 1 steg (8 retninger, høyst 1 nivå opp, aldri inn i en kuppel), og bygg deretter 1 nivå på en tilstøtende rute.',
       'Når en byggmester når nivå 3, vinner du; har du ingen lovlige trekk eller bygg på din tur, taper du.'
+    ],
+    ms: [
+      'Papan 5×5, setiap pihak mempunyai 2 pekerja; pada awal permainan, pemain bergilir meletakkan pekerja',
+      'Setiap giliran: gerakkan satu pekerja satu langkah (lapan arah, naik paling banyak 1 tingkat, tidak boleh masuk kubah), kemudian bina satu tingkat di petak bersebelahan',
+      'Mana-mana pekerja yang sampai ke tingkat 3 menang; jika pada giliran anda tiada langkah atau binaan sah, anda kalah'
+    ],
+    el: [
+      'Ταμπλό 5×5· κάθε πλευρά έχει 2 οικοδόμους, που τοποθετούνται εναλλάξ στην αρχή',
+      'Κάθε γύρο: μετακινήστε έναν οικοδόμο ένα βήμα (οκτώ κατευθύνσεις, άνοδος το πολύ 1 επίπεδο, όχι μέσα σε θόλο) και μετά χτίστε ένα επίπεδο σε διπλανό κελί',
+      'Οποιοσδήποτε οικοδόμος φτάσει στο 3ο επίπεδο κερδίζει· αν στη σειρά σας δεν υπάρχει νόμιμη κίνηση ή χτίσιμο, χάνετε'
     ]
   },
   'yavalath': {
@@ -5859,6 +6583,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et heksagonalt brett (radius 4, 61 ruter); dere bytter på å legge en brikke på en tom rute.',
       'Den som først får 4 brikker på rad (i seks retninger), vinner.',
       'Men hvis trekket ditt først danner 3 på rad (og ikke 4), taper du straks – så du kan ikke bare angripe; er brettet fullt uten 4 på rad, er det uavgjort.'
+    ],
+    ms: [
+      'Papan heksagon (jejari 4, jumlah 61 petak); pemain bergilir meletakkan buah di petak kosong',
+      'Sesiapa yang pertama menyusun 4 buah sebaris (enam arah) menang',
+      'Tetapi jika langkah anda membentuk 3 buah sebaris dahulu (dan bukan 4 berturut-turut), anda terus kalah — jadi anda tidak boleh menyerang sahaja; jika papan penuh tanpa 4 berturut-turut, ia dikira seri'
+    ],
+    el: [
+      'Εξαγωνικό ταμπλό (ακτίνα 4, 61 κελιά)· οι παίκτες τοποθετούν εναλλάξ σε κενό κελί',
+      'Όποιος σχηματίσει πρώτος 4 πούλια σε σειρά (έξι κατευθύνσεις) κερδίζει',
+      'Αν όμως η κίνησή σας σχηματίσει πρώτα 3 πούλια σε σειρά (και όχι 4), χάνετε αμέσως — άρα δεν αρκεί να επιτίθεστε μόνο· αν γεμίσει το ταμπλό χωρίς 4 σε σειρά, είναι ισοπαλία'
     ]
   },
   'battleship': {
@@ -5907,6 +6641,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 10×10-sjøkart; hver side har fem skip på 5 / 4 / 3 / 3 / 2 ruter, plassert vannrett eller loddrett uten overlapp.',
       'Dere bytter på å skyte på én rute; trufne skip-ruter markeres med et rødt kryss, bom med en prikk; du skyter først.',
       'Senk alle motstanderens 17 skip-ruter for å vinne; mister du alle dine egne skip-ruter, taper du.'
+    ],
+    ms: [
+      'Peta laut 10×10; setiap pihak mempunyai 5 kapal: 5 / 4 / 3 / 3 / 2 petak, diletakkan mendatar atau menegak tanpa bertindih',
+      'Bergilir menembak satu petak; petak kapal yang terkena ditanda pangkah merah, yang tersasar ditanda titik bulat; pemain menembak dahulu',
+      'Tembak kesemua 17 petak kapal lawan untuk menang; jika lawan menembak kesemua petak kapal anda, anda kalah'
+    ],
+    el: [
+      'Θαλάσσιος χάρτης 10×10· κάθε πλευρά έχει 5 πλοία: 5 / 4 / 3 / 3 / 2 κελιά, τοποθετημένα οριζόντια ή κάθετα χωρίς επικάλυψη',
+      'Εναλλάξ πυροβολείτε ένα κελί· τα κελιά πλοίων που χτυπιούνται σημειώνονται με κόκκινο σταυρό και οι αστοχίες με κουκκίδα· ο παίκτης ξεκινά πρώτος',
+      'Χτυπήστε και τα 17 κελιά των πλοίων του αντιπάλου για να κερδίσετε· αν ο αντίπαλος χτυπήσει όλα τα δικά σας κελιά, χάνετε'
     ]
   },
   'hex': {
@@ -5951,6 +6695,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et rombeformet 11×11-brett; den varme førstespilleren skal forbinde venstre og høyre side, den kalde andrespiller topp og bunn.',
       'Hver tur legger du én brikke på en valgfri tom rute; brikker av samme farge som ligger inntil hverandre i seks retninger, danner en gruppe.',
       'Den som først forbinder sine to motstående sider til ett hele, vinner; den heksagonale topologien utelukker uavgjorte spill.'
+    ],
+    ms: [
+      'Papan belah ketupat 11×11; pemain pertama (warna hangat) perlu menyambungkan sisi kiri dan kanan, manakala pemain kedua (warna sejuk) perlu menyambungkan sisi atas dan bawah',
+      'Setiap giliran letakkan satu buah di mana-mana petak kosong; buah sama warna yang bersebelahan dalam enam arah membentuk satu kumpulan',
+      'Sesiapa yang pertama menyambungkan kedua-dua sisinya yang bertentangan menjadi satu menang; topologi petak heksagon menjamin tiada seri'
+    ],
+    el: [
+      'Ρομβικό ταμπλό 11×11· ο πρώτος (θερμό χρώμα) πρέπει να ενώσει αριστερά με δεξιά και ο δεύτερος (ψυχρό χρώμα) πάνω με κάτω',
+      'Κάθε γύρο τοποθετείτε ένα πούλι σε οποιοδήποτε κενό κελί· ίδια χρώματα που γειτονεύουν σε έξι κατευθύνσεις σχηματίζουν ομάδα',
+      'Όποιος ενώσει πρώτος τις δύο απέναντι πλευρές του κερδίζει· η εξαγωνική τοπολογία εγγυάται ότι δεν υπάρχουν ισοπαλίες'
     ]
   },
   'nine_holes': {
@@ -6003,6 +6757,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 3×3-brett; hver side har 3 brikker og plasserer først alle tre på tomme ruter.',
       'Deretter flytter dere på tur: trykk på brikken din og deretter på en tilstøtende tom rute (vannrett eller loddrett, ikke diagonalt).',
       'Den som først får 3 brikker på rad i en rad, kolonne eller diagonal, vinner; kan en spiller ikke flytte og det ikke finnes noen rad, er det uavgjort.'
+    ],
+    ms: [
+      'Papan 3×3, setiap pihak mempunyai 3 buah; mula-mula kedua-dua pihak meletakkan kesemua 3 buah di petak kosong',
+      'Selepas selesai meletakkan, pemain bergilir menggerakkan buah: tekan buah sendiri, kemudian tekan petak kosong bersebelahan (atas, bawah, kiri, kanan; bukan menyerong)',
+      'Sesiapa yang pertama menyusun 3 buah sebaris dalam mana-mana baris, lajur atau pepenjuru menang; jika tiada langkah boleh dibuat dan tiada garisan terbentuk, ia dikira seri'
+    ],
+    el: [
+      'Ταμπλό 3×3· κάθε πλευρά έχει 3 πούλια και πρώτα τοποθετεί και τα 3 σε κενά κελιά',
+      'Μετά την τοποθέτηση οι παίκτες κινούν εναλλάξ: πατήστε ένα πούλι σας και μετά ένα διπλανό κενό κελί (πάνω, κάτω, αριστερά, δεξιά, χωρίς διαγώνια)',
+      'Όποιος σχηματίσει πρώτος 3 πούλια σε οποιαδήποτε γραμμή, στήλη ή διαγώνιο κερδίζει· αν δεν υπάρχει κίνηση και δεν έχει σχηματιστεί γραμμή, είναι ισοπαλία'
     ]
   },
   'order_chaos': {
@@ -6050,6 +6814,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 6×6-brett; hver tur kan begge sider legge enten en X eller en O.',
       'Orden vil ha en vilkårlig rekke av fem (vannrett, loddrett eller diagonalt, uansett X/O); Kaos vil forhindre det.',
       'Så snart det er fem på rad, vinner Orden straks; er brettet fullt uten fem på rad, vinner Kaos.'
+    ],
+    ms: [
+      'Papan 6×6; setiap langkah, mana-mana pihak boleh meletakkan X atau O, simbol dipilih sendiri',
+      'Pihak Order mahu munculnya mana-mana lima sebaris di papan (mendatar, menegak atau menyerong, tanpa mengira X atau O); pihak Chaos perlu menghalangnya',
+      'Sebaik sahaja lima sebaris muncul, Order terus menang; jika papan penuh dan masih tiada lima sebaris, Chaos menang'
+    ],
+    el: [
+      'Ταμπλό 6×6· σε κάθε κίνηση οποιαδήποτε πλευρά μπορεί να βάλει X ή O, επιλέγοντας η ίδια το σύμβολο',
+      'Η πλευρά της Τάξης θέλει να εμφανιστεί οποιαδήποτε πεντάδα σε σειρά (οριζόντια, κάθετα ή διαγώνια, ανεξάρτητα από X ή O)· η πλευρά του Χάους πρέπει να το εμποδίσει',
+      'Μόλις εμφανιστεί πεντάδα σε σειρά, η Τάξη κερδίζει αμέσως· αν γεμίσει το ταμπλό χωρίς πεντάδα, κερδίζει το Χάος'
     ]
   },
   'sim': {
@@ -6102,6 +6876,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 prikker danner en sekskant; hvert par av prikker er forbundet, 15 kanter i alt.',
       'Spillerne bytter på å fargelegge én ledig kant med sin egen farge; den som først danner en trekant i sin egen farge, taper.',
       'Når alle 15 kantene er fargelagt, er en ensfarget trekant uunngåelig, så hvert spill har en vinner – ingen uavgjorte.'
+    ],
+    ms: [
+      '6 titik disusun sebagai heksagon sekata dan setiap pasangan titik disambungkan dengan satu sisi, jumlahnya 15 sisi',
+      'Dua pemain bergilir mewarnakan satu sisi yang belum berwarna dengan warna masing-masing; sesiapa yang pertama melengkapkan segi tiga dengan warnanya sendiri akan kalah',
+      'Apabila kesemua 15 sisi telah diwarnakan, mustahil tiada segi tiga satu warna, jadi pasti ada pemenang dan tiada seri'
+    ],
+    el: [
+      '6 σημεία σχηματίζουν κανονικό εξάγωνο και κάθε ζευγάρι σημείων ενώνεται με μία ακμή, 15 ακμές συνολικά',
+      'Δύο παίκτες χρωματίζουν εναλλάξ μία άβαφη ακμή με το χρώμα τους· όποιος σχηματίσει πρώτος τρίγωνο με το δικό του χρώμα χάνει',
+      'Όταν βαφτούν και οι 15 ακμές είναι αδύνατο να μη σχηματιστεί μονόχρωμο τρίγωνο, άρα πάντα υπάρχει νικητής και δεν υπάρχει ισοπαλία'
     ]
   },
   'quarto': {
@@ -6160,6 +6944,20 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 brikker på rad, i en kolonne eller diagonal, som deler 1 egenskap (farge, form, høyde eller hulhet), gir seier.',
       'Er alle 16 rutene fylt uten en rad, er det uavgjort.',
       'AI: når den velger brikke, gir den motstanderen brikken med færrest muligheter for å danne en rad, og når den plasserer, leter den først etter et sted som straks danner en rad.'
+    ],
+    ms: [
+      'Papan 4×4 dengan 16 buah; setiap buah mempunyai empat ciri binari: cerah/gelap, bulat/segi empat, rendah/tinggi, padat/kosong',
+      'Setiap giliran, serahkan satu buah yang belum digunakan kepada lawan, dan lawan mesti meletakkannya di petak kosong; kemudian giliran lawan memilih buah untuk anda',
+      'Mana-mana 4 buah dalam satu baris, lajur atau pepenjuru yang berkongsi mana-mana satu ciri (warna, bentuk, tinggi-rendah, kosong-padat) bermakna menang',
+      'Jika kesemua 16 petak penuh dan masih tiada garisan, ia dikira seri',
+      'AI: apabila memilih buah, beri lawan buah dengan «peluang paling sedikit untuk membentuk garisan»; apabila meletakkan, cari dahulu kedudukan yang boleh terus membentuk garisan'
+    ],
+    el: [
+      'Ταμπλό 4×4 με 16 πούλια· καθένα συνδυάζει τέσσερα δυαδικά χαρακτηριστικά: φωτεινό/σκούρο, στρογγυλό/τετράγωνο, κοντό/ψηλό, συμπαγές/κούφιο',
+      'Σε κάθε γύρο δίνετε πρώτα ένα αχρησιμοποίητο πούλι στον αντίπαλο, ο οποίος πρέπει να το βάλει σε κενό κελί· μετά ο αντίπαλος διαλέγει πούλι για εσάς',
+      '4 πούλια σε οποιαδήποτε γραμμή, στήλη ή διαγώνιο που μοιράζονται οποιοδήποτε χαρακτηριστικό (χρώμα, σχήμα, ύψος, κούφιο) δίνουν νίκη',
+      'Αν γεμίσουν και τα 16 κελιά χωρίς γραμμή, είναι ισοπαλία',
+      'ΤΝ: όταν διαλέγει πούλι, δίνει στον αντίπαλο το πούλι με τις «λιγότερες πιθανότητες να σχηματίσει γραμμή», και όταν τοποθετεί ψάχνει πρώτα θέση που σχηματίζει αμέσως γραμμή'
     ]
   },
   'quoridor': {
@@ -6212,6 +7010,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Står motstanderen ved siden av, og landingsruten er tom, kan du hoppe; er hoppet blokkert, kan du gå diagonalt til en tom rute ved siden av motstanderen.',
       'En mur er 2 ruter lang; murer kan ikke overlappe eller krysse, og du kan ikke sperre noen av spillerne helt inne (begges vei sjekkes før muren legges).',
       'Den som først når motstanderens bakerste rad, vinner; 200 trekk uten vinner gir uavgjort.'
+    ],
+    ms: [
+      'Papan 9×9; pihak Merah bermula di tengah bahagian bawah dan matlamatnya ialah sampai ke baris paling atas; pihak Kuning sebaliknya',
+      'Setiap giliran pilih satu daripada dua: bergerak satu petak (atas, bawah, kiri, kanan), atau letakkan satu dinding; setiap pihak mempunyai 10 dinding',
+      'Jika ada lawan bersebelahan dan petak pendaratan kosong, anda boleh melompatinya; jika tidak boleh melompat, anda boleh bergerak menyerong ke petak kosong di sisi lawan',
+      'Dinding panjangnya 2 petak, tidak boleh bertindih atau bersilang, dan tidak boleh menyekat mana-mana pihak sepenuhnya (sebelum dinding diletakkan, kedua-dua pihak diperiksa laluannya)',
+      'Sesiapa yang pertama sampai ke baris belakang lawan menang; jika selepas 200 langkah masih tiada pemenang, ia dikira seri'
+    ],
+    el: [
+      'Ταμπλό 9×9· τα Κόκκινα ξεκινούν από τη μέση της κάτω πλευράς και στόχος τους είναι η επάνω γραμμή· τα Κίτρινα το αντίθετο',
+      'Κάθε γύρο διαλέγετε ένα από δύο: κινείστε ένα τετράγωνο (πάνω, κάτω, αριστερά, δεξιά) ή τοποθετείτε έναν τοίχο· κάθε πλευρά έχει 10 τοίχους',
+      'Αν ο αντίπαλος είναι δίπλα και το σημείο προσγείωσης είναι κενό, μπορείτε να τον πηδήξετε· αν το άλμα δεν γίνεται, μπορείτε να κινηθείτε διαγώνια στα κενά δίπλα του',
+      'Ο τοίχος έχει μήκος 2 κελιά, δεν επιτρέπεται να επικαλύπτεται ή να διασταυρώνεται και δεν επιτρέπεται να κλείσει εντελώς καμία πλευρά (πριν μπει τοίχος ελέγχεται η διαδρομή και των δύο)',
+      'Όποιος φτάσει πρώτος στη γραμμή του αντιπάλου κερδίζει· αν μετά από 200 κινήσεις δεν υπάρχει νικητής, είναι ισοπαλία'
     ]
   },
   'dots_boxes': {
@@ -6259,6 +7071,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spillerne bytter på å tegne en kant som ikke er tegnet; fullfører du den 4. kanten i en rute, får du 1 rute og straks en tur til.',
       'Spillet slutter når alle 25 rutene har en eier; flest ruter vinner (25 er oddetall, så det blir ikke uavgjort).',
       'AI: tar ruter først og unngår ellers å gi motstanderen en 3. kant.'
+    ],
+    ms: [
+      '6×6 titik, lukis garisan antara titik bersebelahan; jumlahnya 60 sisi',
+      'Pemain bergilir melukis satu sisi yang belum dilukis; melengkapkan sisi ke-4 sesuatu petak memberi 1 petak dan satu giliran lagi serta-merta',
+      'Tamat apabila kesemua 25 petak ada pemiliknya; yang memiliki lebih banyak petak menang (25 ialah nombor ganjil, jadi tiada seri)',
+      'AI: utamakan melengkapkan petak, dan seterusnya elakkan memberi lawan sisi ke-3'
+    ],
+    el: [
+      '6×6 κουκκίδες· σχεδιάστε γραμμές ανάμεσα σε γειτονικές κουκκίδες, 60 ακμές συνολικά',
+      'Οι παίκτες σχεδιάζουν εναλλάξ μία ασχεδίαστη ακμή· όποιος συμπληρώσει την 4η πλευρά ενός τετραγώνου παίρνει 1 τετράγωνο και ξαναπαίζει αμέσως',
+      'Τελειώνει όταν αποκτήσουν ιδιοκτήτη και τα 25 τετράγωνα· νικά όποιος έχει τα περισσότερα (το 25 είναι μονός, άρα δεν υπάρχει ισοπαλία)',
+      'ΤΝ: προτεραιότητα στην ολοκλήρωση τετραγώνων και μετά αποφυγή του να δώσει στον αντίπαλο την 3η πλευρά'
     ]
   },
   'tripod': {
@@ -6306,6 +7130,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver tur: gå ett felt til en tilstøtende tom rute, eller hopp over en tilstøtende fiende ned på det 2. feltet i samme retning (må være tomt).',
       'Den overhoppede fienden fjernes; et slag gir +1; hvis den slåtte var den eneste gjenlevende med høyest poeng, gis ytterligere +1 i dusør.',
       'Først til 4 poeng vinner; også den siste med brikker igjen vinner; etter 72 trekk sammenlignes poeng, deretter brikker på brettet, og er de fortsatt like, er det uavgjort.'
+    ],
+    ms: [
+      'Papan segi tiga 28 petak; tiga pihak masing-masing 3 buah, giliran A→B→C; bersebelahan dalam enam arah',
+      'Setiap giliran: bergerak satu petak ke petak kosong bersebelahan, atau melompati buah musuh bersebelahan dan mendarat di petak ke-2 dalam arah yang sama (mesti kosong)',
+      'Buah musuh yang dilompati dikeluarkan; tangkapan +1; jika buah yang dimakan itu satu-satunya pemegang mata tertinggi yang masih berada di papan, tambah +1 ganjaran',
+      'Yang pertama mencapai 4 mata menang; jika hanya satu pihak masih mempunyai buah, dia juga menang; selepas 72 langkah, bandingkan mata → bandingkan bilangan buah di papan → jika masih sama, seri'
+    ],
+    el: [
+      'Τριγωνικό ταμπλό 28 κελιών· τρεις πλευρές με 3 πούλια η καθεμία, σειρά A→B→C· γειτνίαση σε έξι κατευθύνσεις',
+      'Κάθε γύρο: κινηθείτε ένα κελί σε διπλανό κενό ή πηδήξτε πάνω από διπλανό εχθρικό πούλι στο 2ο κελί προς την ίδια κατεύθυνση (πρέπει να είναι κενό)',
+      'Το εχθρικό πούλι που πηδήχτηκε αφαιρείται· αιχμαλωσία +1· αν το θύμα ήταν ο μοναδικός με την υψηλότερη βαθμολογία ανάμεσα στους παίκτες που παραμένουν, επιπλέον +1 μπόνους',
+      'Όποιος φτάσει πρώτος στους 4 βαθμούς κερδίζει· κερδίζει και όποιος μείνει τελευταίος με πούλια· μετά από 72 κινήσεις συγκρίνεται πρώτα το σκορ και μετά τα πούλια στο ταμπλό, ενώ αν παραμένουν ίσα είναι ισοπαλία'
     ]
   },
   'haul': {
@@ -6353,6 +7189,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver tur velger du ett av tre: hopp (springeren hopper i L-form til en tom rute) / dytt (en tilstøtende kasse dyttes 1 felt frem hvis det er ledig bak) / dra (springeren går 1 felt tilbake, og kassen følger etter til den gamle ruten).',
       'Kasser kan ikke forlate brettet eller stables; du kan dytte eller dra motstanderens kasse; når trekket er over, og din egen kasse står på ditt mål, vinner du.',
       'Hvis kassen din allerede står på målet ved turens start (dyttet dit av motstanderen), vinner du også; 60 trekk hver uten avgjørelse, eller to hele runder på rad uten lovlige handlinger, gir uavgjort.'
+    ],
+    ms: [
+      '6×6, setiap pihak mempunyai 1 kesateria, 1 kotak dan 1 sasaran; merah bermain dahulu',
+      'Setiap giliran pilih satu daripada tiga: lompat (kesateria melompat dalam bentuk L ke petak kosong) / tolak (kotak bersebelahan ditolak 1 petak ke depan) / tarik (kesateria berundur 1 petak dan kotak mengikut ke petak asalnya)',
+      'Kotak tidak boleh keluar dari papan atau bertindih; anda boleh menolak atau menarik kotak lawan; jika selepas tindakan kotak anda berada di atas sasaran anda, anda menang',
+      'Jika pada awal giliran kotak anda sudah berada di atas sasaran (ditolak ke sana oleh lawan), anda juga menang; jika setiap pihak telah membuat 60 langkah tanpa pemenang, atau kedua-dua pihak tidak mempunyai tindakan sah selama dua pusingan berturut-turut, ia dikira seri'
+    ],
+    el: [
+      '6×6· κάθε πλευρά έχει 1 ιππότη, 1 κουτί και 1 στόχο· τα κόκκινα ξεκινούν',
+      'Κάθε γύρο διαλέγετε ένα από τρία: άλμα (ο ιππότης πηδά σε σχήμα L σε κενό κελί) / σπρώξιμο (το διπλανό κουτί σπρώχνεται 1 κελί μπροστά) / τράβηγμα (ο ιππότης πάει 1 κελί πίσω και το κουτί τον ακολουθεί στην παλιά του θέση)',
+      'Τα κουτιά δεν βγαίνουν από το ταμπλό ούτε στοιβάζονται· μπορείτε να σπρώξετε ή να τραβήξετε το κουτί του αντιπάλου· αν μετά την ενέργεια το κουτί σας βρίσκεται πάνω στον στόχο σας, κερδίζετε',
+      'Αν στην αρχή της σειράς σας το κουτί σας βρίσκεται ήδη στον στόχο σας (σπρωγμένο εκεί από τον αντίπαλο), κερδίζετε επίσης· 60 κινήσεις ο καθένας χωρίς νικητή ή δύο συνεχόμενοι γύροι χωρίς νόμιμη ενέργεια από καμία πλευρά σημαίνουν ισοπαλία'
     ]
   },
   'muster': {
@@ -6395,6 +7243,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ved starten av turen ser du 4 kort på holderen: du kan bare velge en ordre der du har den brikken og et lovlig trekk, og flytte én brikke av den typen.',
       'Etter trekket kastes ordren, holderen skyves mot venstre, og det trekkes ett nytt kort; er trekkbunken tom, stokkes de kasserte kortene tilbake; slår du kongen, vinner du straks.',
       'Kan ingen av de fire ordrene flyttes: kast det venstreste kortet, trekk et nytt, og bytt tur; 40 trekk på rad uten slag gir uavgjort.'
+    ],
+    ms: [
+      '5×5, merah di bawah dan hitam di atas; setiap pihak mempunyai satu Jeneral, satu benteng, satu kuda dan satu askar; 12 kad perintah (3 kad bagi setiap empat jenis buah)',
+      'Pada awal giliran, lihat 4 kad di rak: anda hanya boleh memilih satu kad perintah yang «anda ada buah jenis itu dan ada petak sah untuknya», kemudian gerakkan satu buah jenis tersebut',
+      'Selepas bergerak, buang kad itu, rak bergerak ke kiri dan satu kad baharu ditambah; jika timbunan cabutan kosong, kad buangan dikocok semula; makan Jeneral lawan bermakna terus menang',
+      'Jika keempat-empat kad perintah tiada buah yang boleh digerakkan: buang kad paling kiri, tambah satu kad, dan tukar giliran; 40 langkah berturut-turut tanpa tangkapan dikira seri'
+    ],
+    el: [
+      '5×5, τα κόκκινα κάτω και τα μαύρα πάνω· κάθε πλευρά έχει έναν Στρατηγό, έναν Πύργο, ένα Άλογο και έναν Στρατιώτη· 12 κάρτες διαταγής (3 για καθένα από τα τέσσερα είδη)',
+      'Στην αρχή του γύρου βλέπετε 4 κάρτες στη βάση: διαλέγετε μόνο κάρτα διαταγής για την οποία «έχετε αυτό το είδος πούλιού και υπάρχει νόμιμη κίνηση» και μετά κινείτε ένα πούλι αυτού του είδους',
+      'Μετά την κίνηση πετάτε την κάρτα, η βάση μετακινείται αριστερά και τραβάτε μία νέα· όταν αδειάσει η τράπουλα, οι πεταμένες κάρτες ανακατεύονται ξανά· αν φάτε τον Στρατηγό, κερδίζετε αμέσως',
+      'Αν καμία από τις τέσσερις κάρτες δεν έχει πούλι που να κινείται: πετάτε την αριστερότερη, τραβάτε μία νέα και αλλάζετε σειρά· 40 συνεχόμενες κινήσεις χωρίς αιχμαλωσία είναι ισοπαλία'
     ]
   },
   'the_green': {
@@ -6438,6 +7298,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på landingsstedet: velg én av åtte retninger, og fly nøyaktig antallet av ruter som står under deg; både ruten og landingsstedet må være fritt for sand.',
       'Du må lande nøyaktig på hullet for å være i hull; par for hvert hull = det korteste antall slag, og budsjettet er par+3.',
       'Du består ved å klare minst 7 av 9 hull; 100 poeng per hull, og +10 for hvert ubrukte slag i budsjettet.'
+    ],
+    ms: [
+      '7×7, setiap petak mempunyai nombor 1–3 dan kira-kira 8% ialah perangkap pasir; teeing ground S tetap, dan lubang H sekurang-kurangnya 5 petak jauhnya dari S',
+      'Tekan titik pendaratan: pilih satu daripada lapan arah dan bergerak tepat sebanyak «nombor di bawah kaki», dan laluan serta titik pendaratan tidak boleh melalui pasir',
+      'Anda mesti mendarat tepat di atas lubang untuk masuk; bagi setiap lubang, par = bilangan pukulan paling sedikit, dan bajet ialah par+3',
+      'Lulus sekurang-kurangnya 7 daripada 9 lubang untuk menamatkan permainan; setiap lubang 100 mata, dan setiap pukulan yang tinggal dalam bajet +10'
+    ],
+    el: [
+      '7×7, κάθε κελί έχει αριθμό 1–3 και περίπου το 8% είναι αμμοπαγίδες· το σημείο εκκίνησης S είναι σταθερό και η τρύπα H απέχει τουλάχιστον 5 κελιά από το S',
+      'Πατήστε το σημείο προσγείωσης: διαλέξτε μία από οκτώ κατευθύνσεις και κινηθείτε ακριβώς όσα κελιά δείχνει «ο αριθμός κάτω από τα πόδια σας»· ούτε η διαδρομή ούτε το σημείο προσγείωσης επιτρέπεται να περνούν από άμμο',
+      'Πρέπει να προσγειωθείτε ακριβώς πάνω στην τρύπα για να μπείτε· σε κάθε τρύπα par = οι λιγότερες δυνατές κινήσεις και ο προϋπολογισμός είναι par+3',
+      'Περνάτε τουλάχιστον τις 7 από τις 9 τρύπες· κάθε τρύπα δίνει 100 πόντους και κάθε πλεονάζουσα κίνηση του προϋπολογισμού +10'
     ]
   },
   'curb_kiss': {
@@ -6481,6 +7353,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ved enden av banen ligger flere poengsoner; jo lenger fremme, jo høyere poeng (50/100/200/300).',
       'Ytterkanten av den siste sonen er stupet: stopper du utenfor den røde linjen, gir runden 0 poeng; før den første sonen får du bare 10.',
       '5 runder per spill med samlet poengsum; jo nærmere den røde linjen, jo mer spenning.'
+    ],
+    ms: [
+      'Tekan dan tahan untuk mengumpul kuasa; selepas dilepaskan, kereta meluncur mengikut kelajuan awal dan perlahan akibat geseran sehingga berhenti',
+      'Di hujung trek terdapat beberapa jalur mata, semakin ke belakang semakin tinggi mata (50/100/200/300)',
+      'Tepi luar jalur terakhir ialah garisan jurang: jika berhenti di luar garisan merah, pusingan ini 0 mata; jika tidak sampai jalur pertama, hanya 10 mata',
+      'Satu permainan 5 pusingan dengan jumlah mata terkumpul; semakin hampir ke garisan merah, semakin mendebarkan'
+    ],
+    el: [
+      'Κρατήστε πατημένο για να φορτίσετε· μόλις αφήσετε, το αυτοκίνητο γλιστρά με την αρχική ταχύτητα και η τριβή το επιβραδύνει ώσπου να σταματήσει',
+      'Στο τέλος της διαδρομής υπάρχουν ζώνες πόντων, όσο πιο πίσω τόσο περισσότεροι πόντοι (50/100/200/300)',
+      'Το εξωτερικό άκρο της τελευταίας ζώνης είναι η γραμμή του γκρεμού: αν σταματήσετε πέρα από την κόκκινη γραμμή, ο γύρος δίνει 0 πόντους· αν δεν φτάσετε στην πρώτη ζώνη, μόνο 10 πόντους',
+      'Ένα παιχνίδι έχει 5 γύρους με συνολικό σκορ· όσο πιο κοντά στην κόκκινη γραμμή, τόσο πιο συναρπαστικό'
     ]
   },
   'pentago': {
@@ -6524,6 +7408,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du kan rotere med eller mot klokken; en rotasjon flytter begge spilleres kuler.',
       'Når begge trinnene er utført, sjekkes fem på rad (vannrett, loddrett eller diagonalt ≥5); bare den som flyttet, kan vinne med fem.',
       'Hvis både den ene og den andre har fem etter rotasjonen, vinner den som flyttet; er brettet fullt uten fem på rad, er det uavgjort.'
+    ],
+    ms: [
+      'Papan 6×6 dibahagikan kepada empat kuadran 3×3; setiap giliran, letakkan satu guli dahulu, kemudian putar satu kuadran 90° (wajib)',
+      'Putaran boleh mengikut arah jam atau melawan arah jam; putaran menukar kedudukan guli kedua-dua pihak serentak',
+      'Selepas kedua-dua langkah selesai, semak lima sebaris (mendatar/menegak/menyerong ≥5); hanya lima sebaris milik pihak yang bergerak dikira menang',
+      'Jika selepas putaran kedua-dua pihak membentuk lima, pihak yang bergerak menang; jika papan penuh tanpa lima sebaris, ia seri'
+    ],
+    el: [
+      'Ταμπλό 6×6 χωρισμένο σε τέσσερα τεταρτημόρια 3×3· κάθε γύρο τοποθετείτε πρώτα ένα γυαλί και μετά περιστρέφετε ένα τεταρτημόριο 90° (υποχρεωτικά)',
+      'Η περιστροφή γίνεται δεξιόστροφα ή αριστερόστροφα· αλλάζει ταυτόχρονα τις θέσεις των γυαλιών και των δύο πλευρών',
+      'Αφού ολοκληρωθούν και τα δύο βήματα ελέγχεται η πεντάδα σε σειρά (οριζόντια/κάθετα/διαγώνια ≥5)· μόνο η πεντάδα του παίκτη που κινήθηκε δίνει νίκη',
+      'Αν μετά την περιστροφή και οι δύο πλευρές έχουν πεντάδα, κερδίζει ο παίκτης που κινήθηκε· αν γεμίσει το ταμπλό χωρίς πεντάδα, είναι ισοπαλία'
     ]
   },
   'banqi': {
@@ -6567,6 +7463,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Det første trekket snur en brikke og avgjør fargene; deretter kan hver tur snu en skjult brikke, gå ett felt eller slå en tilstøtende fiende.',
       'Rang: General > Rådgiver > Elefant > Stridsvogn > Hest > Kanon > Soldat; soldaten kan slå generalen, men generalen kan ikke slå soldaten; kanonen hopper over nøyaktig én brikke og slår, og kan ikke slå naboer.',
       'Skjulte brikker må snus før de kan slås; slå motstanderens brikker ned til 0 for å vinne; 60 trekk på rad uten slag gir uavgjort.'
+    ],
+    ms: [
+      'Papan 4×8, kesemua 32 buah catur Xiangqi dalam keadaan muka ke bawah; merah dan hitam masing-masing 16 buah',
+      'Pemain pertama membuka satu buah untuk menentukan warna; selepas itu setiap giliran boleh membuka satu buah tertutup, bergerak satu petak, atau makan buah musuh bersebelahan',
+      'Pangkat: Jeneral > Penasihat > Gajah > Kereta > Kuda > Meriam > Askar; Askar boleh makan Jeneral, tetapi Jeneral tidak boleh makan Askar; Meriam melompat makan dengan tepat satu buah sebagai penyekat dan tidak boleh makan buah bersebelahan',
+      'Buah tertutup mesti dibuka dahulu sebelum boleh dimakan; habiskan buah lawan hingga 0 untuk menang; 60 langkah berturut-turut tanpa tangkapan dikira seri'
+    ],
+    el: [
+      'Ταμπλό 4×8, και τα 32 κομμάτια του σιανγκτσί είναι όλα με την όψη προς τα κάτω· 16 κόκκινα και 16 μαύρα',
+      'Ο πρώτος γυρίζει ένα κομμάτι και ορίζονται τα χρώματα· μετά, κάθε γύρο μπορείτε να γυρίσετε ένα κλειστό κομμάτι, να κινήσετε ένα βήμα ή να φάτε ένα διπλανό εχθρικό κομμάτι',
+      'Ιεραρχία: Στρατηγός > Σύμβουλος > Ελέφαντας > Άρμα > Άλογο > Κανόνι > Στρατιώτης· ο Στρατιώτης τρώει τον Στρατηγό, αλλά ο Στρατηγός δεν τρώει τον Στρατιώτη· το Κανόνι τρώει πηδώντας πάνω από ακριβώς ένα κομμάτι και δεν τρώει διπλανό',
+      'Τα κλειστά κομμάτια πρέπει πρώτα να γυρίσουν για να φαγωθούν· κερδίζετε αν μειώσετε τα κομμάτια του αντιπάλου στα 0· 60 συνεχόμενες κινήσεις χωρίς αιχμαλωσία είναι ισοπαλία'
     ]
   },
   'nine_morris': {
@@ -6610,6 +7518,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre på rad (mølle) tar straks 1 av motstanderens brikker; bare hvis alle motstanderens brikker står i møller, kan du bryte en mølle.',
       'Når en spiller bare har 3 brikker igjen, kan den fly til et vilkårlig tomt punkt – kalt «flygende brikker».',
       'Du vinner ved å redusere motstanderen til under 3 brikker eller blokkere alle trekkene; 50 trekk på rad uten slag gir uavgjort.'
+    ],
+    ms: [
+      '24 titik, setiap pihak 9 buah; mula-mula bergilir meletakkan buah, kemudian menggerakkan buah di sepanjang garis bersebelahan',
+      'Membentuk tiga sebaris (tiga buah dalam satu garisan) terus memakan 1 buah lawan; anda hanya boleh memecahkan tiga sebaris lawan jika semua buah lawan berada dalam tiga sebaris',
+      'Apabila satu pihak hanya tinggal 3 buah, ia boleh terbang ke mana-mana titik kosong — dipanggil «terbang»',
+      'Kalahkan lawan dengan mengurangkannya kepada kurang daripada tiga buah atau menyekat semua langkahnya untuk menang; 50 langkah berturut-turut tanpa tangkapan dikira seri'
+    ],
+    el: [
+      '24 σημεία, 9 πούλια η κάθε πλευρά· πρώτα τοποθετούν εναλλάξ και μετά κινούν κατά μήκος γειτονικών γραμμών',
+      'Τρία σε σειρά (τρία πούλια στην ίδια γραμμή) τρώνε αμέσως 1 πούλι του αντιπάλου· επιτρέπεται να σπάσετε τριάδα του αντιπάλου μόνο αν όλα τα πούλια του βρίσκονται σε τριάδες',
+      'Όταν μια πλευρά έχει μόνο 3 πούλια, μπορεί να πετάξει σε οποιοδήποτε κενό σημείο — λέγεται «πέταγμα»',
+      'Κερδίζετε αν μειώσετε τον αντίπαλο σε λιγότερα από τρία πούλια ή του κλείσετε όλες τις κινήσεις· 50 συνεχόμενες κινήσεις χωρίς αιχμαλωσία είναι ισοπαλία'
     ]
   },
   'tidal_four': {
@@ -6708,6 +7628,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Legg: velg en kolonne, og brikken faller ned i den laveste ledige ruten i kolonnen.',
       'Dytt: en hel rad flyttes ett felt; det er bare lovlig hvis ruten som dyttes ut på den ene siden, er tom; et dytt utløser ikke tyngdekraft, så brikker kan henge i luften.',
       'Etter handlingen sjekkes fire på rad straks: bare din egen fire gir seier; dytter du motstanderen til fire, taper du; fire til begge samtidig gir uavgjort.'
+    ],
+    ms: [
+      'Papan 7×7, merah dahulu kemudian kuning; setiap giliran letakkan satu buah atau tolak satu baris',
+      'Letak: pilih satu lajur dan buah jatuh ke petak kosong paling bawah dalam lajur itu',
+      'Tolak pasang: seluruh baris beralih satu petak, dan hanya sah jika sisi yang ditolak keluar kosong; tolakan tidak mencetuskan graviti, jadi buah boleh tergantung di ruang kosong',
+      'Selepas tindakan, semak empat sebaris serta-merta: hanya empat anda sendiri yang memberi kemenangan; jika anda menolak lawan sehingga membentuk empat, anda dikira kalah; jika kedua-dua pihak membentuk empat serentak, ia seri'
+    ],
+    el: [
+      'Ταμπλό 7×7, πρώτα τα κόκκινα μετά τα κίτρινα· κάθε γύρο τοποθετείτε ένα πούλι ή σπρώχνετε μία σειρά',
+      'Τοποθέτηση: διαλέξτε μια στήλη και το πούλι πέφτει στο χαμηλότερο κενό κελί της',
+      'Παλίρροια: ολόκληρη η σειρά μετατοπίζεται ένα κελί και είναι νόμιμη μόνο αν η πλευρά προς την οποία σπρώχνεται είναι κενή· η ώθηση δεν ενεργοποιεί βαρύτητα, οπότε τα πούλια μπορούν να μείνουν μετέωρα',
+      'Μετά την ενέργεια ελέγχεται αμέσως η τετράδα: μόνο η δική σας τετράδα σας δίνει νίκη· αν σπρώξετε τον αντίπαλο ώστε να σχηματίσει τετράδα, χάνετε· αν και οι δύο σχηματίσουν τετράδα ταυτόχρονα, είναι ισοπαλία'
     ]
   },
   'one_line': {
@@ -6806,6 +7738,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Start fra det uthevede startpunktet, og beveg deg bare langs tilstøtende kanter som ikke er brukt ennå.',
       'Trykk på knutepunkter for å komme videre; et feil steg kan angres, og et nytt spill genererer en ny graf.',
       'Dekk alle kanter for å bestå; poengene beregnes etter antallet av kanter.'
+    ],
+    ms: [
+      'Papan ialah graf grid yang sisinya dijana secara rawak, dengan jaminan wujud laluan yang boleh dilalui dalam satu tarikan',
+      'Mula dari titik permulaan yang diserlahkan dan hanya boleh melalui sisi bersebelahan yang belum dilalui',
+      'Tekan nod untuk bergerak ke hadapan; langkah salah boleh dibatalkan, dan menukar soalan akan menjana graf baharu',
+      'Lalui kesemua sisi untuk lulus; mata dikira berdasarkan bilangan sisi'
+    ],
+    el: [
+      'Το ταμπλό είναι ένας γράφος πλέγματος με τυχαία παραγόμενες ακμές, όπου εγγυημένα υπάρχει διαδρομή που καλύπτει τα πάντα με μία συνεχή κίνηση',
+      'Ξεκινήστε από τον φωτισμένο κόμβο και κινείστε μόνο σε γειτονικές ακμές που δεν έχετε περάσει',
+      'Πατήστε κόμβους για να προχωρήσετε· μια λάθος κίνηση αναιρείται και η αλλαγή γρίφου δημιουργεί νέο γράφο',
+      'Καλύψτε όλες τις ακμές για να περάσετε· οι πόντοι υπολογίζονται με βάση τον αριθμό των ακμών'
     ]
   },
   'one_more_run': {
@@ -6919,6 +7863,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Feiler du med et skjold, kan du prøve igjen; ellers slutter runden; fullfør 10 nivåer for å bestå.',
       'Poeng = nivå + gjenstående tid; jo lenger du kommer, jo raskere går det.',
       'Hver runde får en tilfeldig variant: Standard / Storm / Ironman / Overflod.'
+    ],
+    ms: [
+      'Satu larian hingga habis: sasaran tindak balas, urutan ingatan dan kiraan pantas bergilir-gilir',
+      'Setiap peringkat ada had masa; jika berjaya, pilih pengukuhan: perisai / perlahan sedikit / lompat peringkat',
+      'Jika gagal dan ada perisai, anda boleh cuba lagi; jika tidak, larian tamat; lengkapkan 10 peringkat untuk lulus',
+      'Mata = peringkat + masa berbaki, dan semakin ke belakang semakin cepat',
+      'Setiap larian mendapat varian rawak: Standard / Angin Kencang / Ironman / Limpah'
+    ],
+    el: [
+      'Ένα σερί μέχρι τέλους: στόχοι αντίδρασης, ακολουθίες μνήμης και γρήγορη αριθμητική εναλλάσσονται',
+      'Κάθε πίστα έχει χρονικό όριο· αν τα καταφέρετε διαλέγετε ενίσχυση: ασπίδα / λίγο πιο αργά / παράλειψη πίστας',
+      'Αν αποτύχετε και έχετε ασπίδα, δοκιμάζετε ξανά· αλλιώς το σερί τελειώνει· φτάστε στις 10 πίστες για να κερδίσετε',
+      'Πόντοι = πίστες + χρόνος που απομένει, και όσο προχωράτε γίνεται όλο και πιο γρήγορο',
+      'Κάθε σερί παίρνει τυχαία παραλλαγή: Κανονικό / Θύελλα / Σιδερένιος / Αφθονία'
     ]
   },
   'junqi4': {
@@ -7033,6 +7991,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flytt ett felt til en nabo, eller glid rett ut langs jernbaner; ingeniører kan svinge fritt rundt hjørner gjennom tomme ruter.',
       'Høyere slår lavere, lik rang går til grunne sammen; bomber går til grunne sammen med alt; landminer kan bare ryddes av ingeniører; erobres en fane, er den siden ute.',
       'Erobre begge fiendtlige faner for å vinne.'
+    ],
+    ms: [
+      'Empat pemain dalam dua pasukan: anda memegang merah (bawah), bertentangan ialah rakan sepasukan, kiri dan kanan ialah musuh',
+      'Setiap pihak 25 buah, dan panji tentera berada di markas utama; buah dalam kubu tidak boleh diserang, dan buah di markas utama tidak boleh bergerak',
+      'Bergerak satu petak bersebelahan atau meluncur lurus di sepanjang landasan kereta api; jurutera boleh membelok sesuka hati melalui petak kosong',
+      'Pangkat besar makan yang kecil, pangkat sama saling memusnahkan; bom memusnahkan kedua-duanya; ranjau hanya boleh dikorek oleh jurutera; pihak yang panjinya dirampas tersingkir',
+      'Rampas kedua-dua panji pihak musuh untuk menang'
+    ],
+    el: [
+      'Τέσσερις παίκτες σε δύο ομάδες: εσείς είστε τα κόκκινα (κάτω), απέναντι είναι ο συμπαίκτης σας και αριστερά-δεξιά οι αντίπαλοι',
+      'Κάθε πλευρά έχει 25 κομμάτια και η σημαία βρίσκεται στο αρχηγείο· τα κομμάτια μέσα σε καταυλισμό δεν δέχονται επίθεση και τα κομμάτια στο αρχηγείο δεν κινούνται',
+      'Κινηθείτε ένα κελί δίπλα ή γλιστρήστε ευθεία κατά μήκος σιδηροδρομικής γραμμής· οι μηχανικοί μπορούν να στρίψουν ελεύθερα μέσα από κενά κελιά',
+      'Ο μεγαλύτερος βαθμός τρώει τον μικρότερο και ίσοι βαθμοί αλληλοεξοντώνονται· η βόμβα εξοντώνει και τους δύο· τις νάρκες εξουδετερώνουν μόνο οι μηχανικοί· η πλευρά της οποίας καταλήφθηκε η σημαία αποκλείεται',
+      'Καταλάβετε και τις δύο σημαίες των αντιπάλων για να κερδίσετε'
     ]
   },
   'draughts': {
@@ -7131,6 +8103,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bønder går ett steg diagonalt frem; slag kan hoppe frem eller tilbake.',
       'Du må slå når du kan, og du må velge den slagsekvensen som tar flest brikker.',
       'Bønder kroner på siste rad; konger kan fly langs diagonalene; du vinner ved å slå alle motstanderens brikker eller sperre dem.'
+    ],
+    ms: [
+      'Anda memegang putih dan bermain dahulu: tekan buah anda, kemudian tekan titik biru',
+      'Askar bergerak satu petak menyerong ke hadapan; tangkapan boleh melompat ke hadapan atau ke belakang',
+      'Jika ada tangkapan, anda mesti menangkap, dan anda mesti memilih urutan yang memakan paling banyak buah',
+      'Askar menjadi raja apabila tiba di baris paling belakang, dan raja boleh bergerak atau makan sejauh mana pun secara menyerong; makan semua buah lawan atau kurung lawan untuk menang'
+    ],
+    el: [
+      'Παίζετε με τα λευκά και κάνετε την πρώτη κίνηση: πατήστε ένα πούλι σας και μετά μια μπλε κουκκίδα',
+      'Ο στρατιώτης κινείται ένα κελί διαγώνια προς τα μπροστά· οι αιχμαλωσίες πηδούν μπροστά ή πίσω',
+      'Όταν υπάρχει αιχμαλωσία είστε υποχρεωμένοι να την κάνετε και πρέπει να διαλέξετε την ακολουθία που παίρνει τα περισσότερα πούλια',
+      'Ο στρατιώτης γίνεται βασιλιάς φτάνοντας στην τελευταία γραμμή και ο βασιλιάς κινείται ή τρώει ελεύθερα διαγώνια· κερδίζετε αν φάτε όλα τα πούλια του αντιπάλου ή τον μπλοκάρετε'
     ]
   },
   'three_kingdoms': {
@@ -7189,6 +8173,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Større brikker slår mindre, mens like brikker utsletter hverandre; fanen kan ikke flyttes, og enhver fiendtlig brikke som angriper den, erobrer den.',
       'Den siste siden som har fanen sin igjen, vinner; hvis ingen av de overlevende sidene kan flytte, er det uavgjort.',
       'En side uten lovlige trekk hoppes automatisk over; hvis ingen av de overlevende sidene kan flytte, erklæres det uavgjort.'
+    ],
+    ms: [
+      'Tiga pihak masing-masing memegang sembilan buah dan bergilir bergerak satu petak; merampas panji menyingkirkan satu pihak',
+      'Buah besar makan buah kecil, pangkat sama musnah kedua-duanya; panji tidak boleh bergerak, dan mana-mana buah musuh yang menyerang panji akan merampasnya',
+      'Pihak terakhir yang masih mempunyai panji menang; jika semua pihak yang masih bertahan tiada langkah, ia dikira seri',
+      'Pihak yang tiada langkah sah akan dilangkau secara automatik; jika semua pihak yang masih bertahan tiada langkah, ia dikira seri'
+    ],
+    el: [
+      'Τρεις πλευρές με εννέα πούλια η καθεμία κινούν εναλλάξ ένα κελί· η κατάληψη σημαίας αποκλείει μια πλευρά',
+      'Τα μεγαλύτερα πούλια τρώνε τα μικρότερα και ίσα πούλια αλληλοεξοντώνονται· η σημαία δεν κινείται και οποιοδήποτε εχθρικό πούλι της επιτεθεί την καταλαμβάνει',
+      'Η τελευταία πλευρά που διατηρεί τη σημαία της κερδίζει· αν όλες οι επιζώσες πλευρές δεν έχουν κινήσεις, είναι ισοπαλία',
+      'Η πλευρά που δεν έχει κινήσεις παραλείπεται αυτόματα· αν όλες οι επιζώσες πλευρές δεν έχουν κινήσεις, το παιχνίδι κηρύσσεται ισοπαλία'
     ]
   },
 
@@ -7288,6 +8284,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Større slår mindre, lik rang slår hverandre; rotten kan slå elefanten, men elefanten kan ikke slå rotten.',
       'Bare rotten kan gå i vannet; en rot i vannet kan ikke slå brikker på land.',
       'Løve og tiger kan hoppe over elven (kan ikke hvis det er en rot i elven); når du inn i motstanderens hule, vinner du.'
+    ],
+    ms: [
+      'Anda memegang merah dan bermain dahulu: tekan haiwan anda, kemudian tekan titik biru',
+      'Haiwan besar makan yang kecil dan pangkat sama boleh saling makan; tikus boleh makan gajah, tetapi gajah tidak boleh makan tikus',
+      'Hanya tikus boleh masuk ke dalam air; tikus di dalam air tidak boleh makan buah di darat',
+      'Singa/harimau boleh melompat menyeberangi sungai (tidak boleh melompat jika ada tikus di dalam sungai); masuk ke sarang haiwan lawan untuk menang'
+    ],
+    el: [
+      'Παίζετε με τα κόκκινα και κάνετε την πρώτη κίνηση: πατήστε ένα ζώο σας και μετά μια μπλε κουκκίδα',
+      'Τα μεγαλύτερα ζώα τρώνε τα μικρότερα και ίσα ζώα τρώγονται μεταξύ τους· ο αρουραίος τρώει τον ελέφαντα, αλλά ο ελέφαντας όχι τον αρουραίο',
+      'Μόνο ο αρουραίος μπορεί να μπει στο νερό· ο αρουραίος μέσα στο νερό δεν τρώει πούλια στη στεριά',
+      'Το λιοντάρι/η τίγρη μπορεί να πηδήξει πάνω από το ποτάμι (αν υπάρχει αρουραίος στο ποτάμι δεν μπορεί να πηδήξει)· μπείτε στη φωλιά του αντιπάλου για να κερδίσετε'
     ]
   },
   'chess': {
@@ -7386,6 +8394,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Springere hopper i L-form, løpere går diagonalt, tårn rett, dronninger begge deler, og konger går ett felt.',
       'Rokade: både konge og tårn må være urørt, rutene imellom tomme, og kongen må ikke passere en rute som er angrepet.',
       'Bønder kan forvandles på siste rad; står du i sjakk, må du svare, og sjakkmatt er seier.'
+    ],
+    ms: [
+      'Anda memegang putih dan bermain dahulu: tekan buah anda, kemudian tekan titik biru untuk meletakkannya',
+      'Kuda bergerak dalam bentuk L, gajah bergerak menyerong, benteng bergerak lurus, permaisuri boleh kedua-duanya, dan raja bergerak satu petak',
+      'Rok: raja dan benteng kedua-duanya belum bergerak, tiada buah di antaranya, dan raja tidak melalui petak yang diserang',
+      'Askar boleh naik pangkat apabila tiba di baris terakhir; apabila disekak anda mesti menjawabnya, dan sekak mat bermakna menang'
+    ],
+    el: [
+      'Παίζετε με τα λευκά και κάνετε την πρώτη κίνηση: πατήστε ένα πούλι σας και μετά μια μπλε κουκκίδα',
+      'Το άλογο κινείται σε σχήμα L, ο αξιωματικός διαγώνια, ο πύργος ευθεία, η βασίλισσα και τα δύο, και ο βασιλιάς ένα κελί',
+      'Ροκέ: ο βασιλιάς και ο πύργος δεν έχουν κινηθεί, δεν υπάρχουν πούλια ανάμεσά τους και ο βασιλιάς δεν περνά από απειλούμενο κελί',
+      'Ο στρατιώτης προάγεται φτάνοντας στην τελευταία γραμμή· όταν σας απειλούν με σαχ πρέπει να απαντήσετε, και το σαχ ματ δίνει νίκη'
     ]
   },
   'reversi': {
@@ -7470,6 +8490,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du spiller svart og begynner; etter trekket ditt snus alle hvite brikker som er fanget i en linje mellom dine brikker, til svarte.',
       'Du kan bare legge brikker der du kan fange motstanderens brikker – har du ingen lovlige trekk, hopper du automatisk over.',
       'Når ingen av sidene kan trekke (eller brettet er fullt), telles brikkene; flest svart betyr at du består.'
+    ],
+    ms: [
+      'Anda memegang hitam dan bermain dahulu; selepas meletakkan buah, semua buah putih yang terapit pada baris yang sama akan bertukar menjadi hitam',
+      'Anda hanya boleh meletakkan buah jika boleh mengapit buah lawan; jika tiada tempat sah, giliran dilangkau secara automatik',
+      'Apabila kedua-dua pihak tiada tempat sah (atau papan penuh), buah dikira; jika hitam lebih banyak, anda dikira lulus'
+    ],
+    el: [
+      'Παίζετε με τα μαύρα και κάνετε την πρώτη κίνηση· μετά την τοποθέτηση, όλα τα λευκά πούλια που παγιδεύονται στην ίδια γραμμή γίνονται μαύρα',
+      'Μπορείτε να παίξετε μόνο όπου παγιδεύετε πούλια του αντιπάλου· αν δεν έχετε νόμιμη κίνηση, χάνετε αυτόματα τη σειρά σας',
+      'Όταν καμία πλευρά δεν έχει κίνηση (ή γεμίσει το ταμπλό) γίνεται καταμέτρηση· αν τα μαύρα είναι περισσότερα, περνάτε'
     ]
   },
   'sudoku_hex': {
@@ -7554,6 +8584,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rutenettet er 4×4 / 6×6 / 8×8 avhengig av vanskelighetsgrad; hver rad og kolonne må inneholde 1–N uten gjentakelser.',
       'Tallene i hver rute med tykke streker kan heller ikke gjentas.',
       'Trykk på en tom rute og deretter på et tall nedenfor for å fylle den, eller «✕» for å slette; 5 feil, og du feiler.'
+    ],
+    ms: [
+      'Grid mengikut tahap kesukaran ialah 4×4 / 6×6 / 8×8; setiap baris dan lajur mesti mengandungi 1~N tanpa ulangan',
+      'Nombor dalam setiap kotak bergaris tebal juga tidak boleh berulang',
+      'Tekan sel kosong untuk memilihnya, kemudian tekan nombor di bawah untuk mengisinya, atau tekan «✕» untuk memadam; 5 kesilapan bermakna gagal'
+    ],
+    el: [
+      'Το πλέγμα είναι 4×4 / 6×6 / 8×8 ανάλογα με τη δυσκολία· κάθε γραμμή και στήλη πρέπει να περιέχει 1~N χωρίς επαναλήψεις',
+      'Οι αριθμοί μέσα σε κάθε χοντρογραμμισμένο κουτί δεν επιτρέπεται να επαναλαμβάνονται',
+      'Πατήστε ένα κενό κελί για να το επιλέξετε και μετά έναν αριθμό από κάτω για να τον βάλετε, ή πατήστε «✕» για διαγραφή· 5 λάθη και αποτυγχάνετε'
     ]
   },
   'wordle': {
@@ -7638,6 +8678,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gjett et engelsk ord på 5 bokstaver – du har 5 forsøk i alt.',
       'Skriv det på tastaturet på skjermen, og trykk på ⏎ for å sende.',
       'Grønn = riktig bokstav på riktig plass, gul = riktig bokstav på feil plass, grå = ordet inneholder ikke bokstaven.'
+    ],
+    ms: [
+      'Teka satu perkataan bahasa Inggeris yang mempunyai 5 huruf, dengan jumlah 5 peluang',
+      'Taip menggunakan papan kekunci di skrin, kemudian tekan ⏎ untuk menghantar',
+      'Hijau = huruf dan kedudukan betul, kuning = huruf betul tetapi kedudukan salah, kelabu = huruf itu tiada dalam perkataan ini'
+    ],
+    el: [
+      'Μαντέψτε μια αγγλική λέξη 5 γραμμάτων, με 5 προσπάθειες συνολικά',
+      'Πληκτρολογήστε στο πληκτρολόγιο της οθόνης και μετά πατήστε ⏎ για υποβολή',
+      'Πράσινο = σωστό γράμμα στη σωστή θέση, κίτρινο = σωστό γράμμα σε λάθος θέση, γκρι = το γράμμα δεν υπάρχει στη λέξη'
     ]
   },
   'schulte': {
@@ -7722,6 +8772,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tallene 1–25 ligger spredt i et kvadrat; trykk på dem i rekkefølge fra 1 til 25.',
       'Et feiltrykk blinker rødt, og tiden din registreres.',
       'Trykk på det siste tallet for å bestå.'
+    ],
+    ms: [
+      'Nombor 1~25 tersusun secara rawak dalam satu grid, dan anda perlu menekannya mengikut urutan 1 hingga 25',
+      'Tekanan salah akan berkelip merah, dan masa anda akan direkodkan',
+      'Tekan nombor terakhir untuk menamatkan tahap'
+    ],
+    el: [
+      'Οι αριθμοί 1~25 είναι ανακατεμένοι σε ένα πλέγμα και πρέπει να τους πατήσετε με σειρά από το 1 έως το 25',
+      'Ένα λάθος πάτημα αναβοσβήνει κόκκινο και ο χρόνος σας καταγράφεται',
+      'Πατήστε τον τελευταίο αριθμό για να περάσετε το επίπεδο'
     ]
   },
   'simon_says': {
@@ -7806,6 +8866,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fire fargefelt lyser opp ett om gangen – trykk dem tilbake i samme rekkefølge.',
       'Hver runde du klarer, forlenger sekvensen med ett steg.',
       'Ett feiltrykk avslutter runden; hold ut til runde 12 for å bestå.'
+    ],
+    ms: [
+      'Empat petak berwarna akan menyala satu demi satu, dan anda perlu menekannya semula mengikut urutan yang sama',
+      'Setiap kali melepasi satu tahap, urutan bertambah satu langkah',
+      'Satu tekanan salah bermakna gagal; bertahan hingga tahap ke-12 untuk lulus'
+    ],
+    el: [
+      'Τέσσερα χρωματιστά πλακίδια ανάβουν το ένα μετά το άλλο και πρέπει να τα πατήσετε πάλι με την ίδια σειρά',
+      'Κάθε φορά που περνάτε ένα επίπεδο, η ακολουθία μακραίνει κατά ένα βήμα',
+      'Ένα λάθος πάτημα σημαίνει αποτυχία· φτάστε στον 12ο γύρο για να περάσετε'
     ]
   },
   'solitaire': {
@@ -7890,6 +8960,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'De 7 kolonnene bygges nedover med vekslende farger.',
       'En tom kolonne kan bare få en K.',
       'Få alle 52 kortene opp i grunnbunkene for å bestå; kan du verken snu eller flytte, feiler du.'
+    ],
+    ms: [
+      '7 susunan kad perlu ditindih mengikut cara «warna bertentangan, nilai menurun»',
+      'Lajur yang kosong hanya boleh diisi dengan K',
+      'Semua 52 kad mesti masuk ke timbunan asas untuk lulus; jika tiada kad boleh dibuka dan tiada tempat untuk meletakkannya, anda gagal'
+    ],
+    el: [
+      'Οι 7 στοίβες χτίζονται με «αντίθετο χρώμα και φθίνουσα αξία»',
+      'Σε άδεια στήλη επιτρέπεται να μπει μόνο K',
+      'Περνάτε όταν και οι 52 κάρτες μπουν στις βασικές στοίβες· αν δεν υπάρχει κάρτα να γυρίσετε ούτε κίνηση να κάνετε, αποτυγχάνετε'
     ]
   },
   'memory': {
@@ -7974,6 +9054,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Snu to kort om gangen; forsidene viser emoji.',
       'To like bilder blir liggende med forsiden opp; ulike snus tilbake.',
       'Pare alle kortene for å bestå.'
+    ],
+    ms: [
+      'Buka dua kad pada satu masa, dengan muka kad diwakili emoji',
+      'Jika dua kad mempunyai gambar yang sama, ia kekal terbuka; jika berbeza, ia ditutup semula',
+      'Padankan kesemuanya untuk lulus'
+    ],
+    el: [
+      'Αναποδογυρίστε δύο κάρτες τη φορά, με τις όψεις να εικονίζονται με emoji',
+      'Αν δύο κάρτες έχουν το ίδιο σχέδιο μένουν ανοιχτές, αν διαφέρουν γυρίζουν πίσω',
+      'Σχηματίστε όλα τα ζευγάρια για να περάσετε'
     ]
   },
   'nim': {
@@ -8058,6 +9148,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre hauger med henholdsvis 3, 5 og 7 steiner; dere bytter på å fjerne et valgfritt antall fra én valgfri haug.',
       'Å trykke på den k-te steinen = å fjerne k steiner fra den haugen.',
       'Den som tar den siste steinen, taper – få AI-en til å ta den siste steinen for å bestå.'
+    ],
+    ms: [
+      'Tiga longgokan batu, masing-masing 3, 5 dan 7 biji; bergilir mengambil mana-mana bilangan daripada mana-mana satu longgokan',
+      'Menekan batu ke-k = mengambil k biji daripada longgokan itu',
+      'Sesiapa yang mengambil batu terakhir akan kalah — buat AI mengambil batu terakhir untuk lulus'
+    ],
+    el: [
+      'Τρεις στοίβες με 3, 5 και 7 πέτρες· εναλλάξ αφαιρείτε όσες θέλετε από οποιαδήποτε μία στοίβα',
+      'Το πάτημα της k-οστής πέτρας = αφαίρεση k πετρών από αυτή τη στοίβα',
+      'Όποιος παίρνει την τελευταία πέτρα χάνει — κάντε την ΤΝ να πάρει την τελευταία για να περάσετε'
     ]
   },
   'phonetic_guess': {
@@ -8142,6 +9242,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får en internasjonal fonetisk skrift og skal velge det tilsvarende ordet blant 4.',
       'Antall spørsmål avhenger av vanskelighetsgraden (8 på Normal).',
       'Bestå med minst 6 riktige.'
+    ],
+    ms: [
+      'Satu transkripsi fonetik diberi; pilih perkataan yang sepadan daripada 4 perkataan',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa: 8 soalan)',
+      'Jawab betul 6 soalan atau lebih untuk lulus'
+    ],
+    el: [
+      'Σας δίνεται μια φωνητική μεταγραφή· διαλέξτε τη λέξη που της αντιστοιχεί ανάμεσα σε 4 λέξεις',
+      'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 ερωτήσεις)',
+      'Περνάτε με τουλάχιστον 6 σωστές απαντήσεις'
     ]
   },
   'sieve_visualizer': {
@@ -8226,6 +9336,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se hvordan Eratosthenes\' sil finner primtallene.',
       'Finn det minste tallet p som ikke er strøket over (det er et primtall), og stryk deretter multiplene fra p² og oppover ett om gangen.',
       'Stopp når p² overstiger 100; når silingen er ferdig, har du bestått, og poengene gis etter antallet av funne primtall.'
+    ],
+    ms: [
+      'Lihat bagaimana Ayakan Eratosthenes menapis nombor perdana',
+      'Cari nombor terkecil yang belum dipangkah p (itulah nombor perdana), kemudian pangkahkan gandaan bermula dari p² satu demi satu',
+      'Berhenti apabila p² melebihi 100; selesai menapis bermakna lulus, dan mata diberi berdasarkan bilangan nombor perdana yang dijumpai'
+    ],
+    el: [
+      'Δείτε πώς το Κόσκινο του Ερατοσθένη ξεχωρίζει τους πρώτους αριθμούς',
+      'Βρείτε τον μικρότερο αριθμό που δεν έχει διαγραφεί p (αυτός είναι πρώτος) και διαγράψτε έναν έναν τα πολλαπλάσια του από το p² και πάνω',
+      'Όταν το p² ξεπεράσει το 100, σταματάτε· ολοκληρώνοντας το κόσκινο περνάτε και οι πόντοι δίνονται με βάση το πλήθος των πρώτων αριθμών που βρήκατε'
     ]
   },
   'snake_3d': {
@@ -8310,6 +9430,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En tredimensjonal boks med 3 lag × 4×4 (48 ruter); beveg deg med opp/ned/venstre/høyre og to ekstra taster for å heve eller senke lag.',
       'Spiser du mat, blir du lengre.',
       'Nå 8 ledd for å bestå; treffer du en vegg eller deg selv, er runden over.'
+    ],
+    ms: [
+      'Kotak tiga dimensi 3 lapisan × 4×4, jumlah 48 petak; bergerak dengan atas, bawah, kiri dan kanan, serta dua butang tambahan «naik lapisan / turun lapisan»',
+      'Memakan makanan menjadikan badan lebih panjang',
+      'Capai 8 ruas untuk lulus; melanggar dinding atau menggigit diri sendiri bermakna gagal'
+    ],
+    el: [
+      'Τρισδιάστατο κουτί 3 επιπέδων × 4×4, συνολικά 48 κελιά· κινηθείτε με πάνω, κάτω, αριστερά και δεξιά, καθώς και δύο επιπλέον κουμπιά «ανέβασμα / κατέβασμα επιπέδου»',
+      'Τρώγοντας φαγητό το σώμα μακραίνει',
+      'Φτάστε στα 8 τμήματα για να περάσετε· αν χτυπήσετε τοίχο ή δαγκώσετε τον εαυτό σας, αποτυγχάνετε'
     ]
   },
   'sorting_visualizer': {
@@ -8394,6 +9524,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '12 søyler i tilfeldig høyde – velg en algoritme (boble / innsetting / utvalg / hurtig).',
       'Spill av hver «sammenligning» og «bytting» automatisk eller steg for steg – oransje sammenlignes, grønn er sortert.',
       'Å få hele raden sortert gir bestått; færre sammenligninger og byttinger gir høyere poeng.'
+    ],
+    ms: [
+      '12 batang dengan ketinggian rawak; pilih satu algoritma (gelembung / sisipan / pilihan / pantas)',
+      'Mainkan setiap «perbandingan» dan «pertukaran» secara automatik atau langkah demi langkah — oren bermaksud sedang dibandingkan, hijau bermaksud sudah tersusun',
+      'Susunan penuh tersusun bermakna lulus; semakin sedikit bilangan perbandingan dan pertukaran, semakin tinggi mata'
+    ],
+    el: [
+      '12 ράβδοι τυχαίου ύψους· διαλέξτε έναν αλγόριθμο (φυσαλίδας / εισαγωγής / επιλογής / γρήγορο)',
+      'Αναπαράγετε αυτόματα ή βήμα-βήμα κάθε «σύγκριση» και «ανταλλαγή» — το πορτοκαλί δείχνει τι συγκρίνεται και το πράσινο τι έχει τακτοποιηθεί',
+      'Η πλήρης ταξινόμηση σημαίνει ότι περνάτε· όσο λιγότερες συγκρίσεις και ανταλλαγές, τόσο υψηλότεροι οι πόντοι'
     ]
   },
   'spider_solitaire': {
@@ -8478,6 +9618,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 kortstokker spar, A til K, 104 kort lagt ut i 10 kolonner.',
       'Du kan flytte en hel rekke av synkende åpne kort over på et kort som er én rang høyere; en tom kolonne kan ta imot hva som helst.',
       'En komplett K→A-serie samles automatisk – samle antallet av serier som nivået krever, for å bestå.'
+    ],
+    ms: [
+      '8 set daun penyodok A~K, jumlah 104 kad, dibentangkan dalam 10 lajur',
+      'Anda boleh memindahkan keseluruhan turutan kad terbuka yang «nilainya menurun» ke atas kad yang nilainya satu lebih tinggi; lajur kosong boleh menerima mana-mana kad',
+      'Kumpul satu turutan lengkap K→A dan ia akan disimpan secara automatik; kumpul sebanyak bilangan set untuk tahap ini untuk lulus'
+    ],
+    el: [
+      '8 τράπουλες μπαστούνια A~K, 104 κάρτες συνολικά, απλωμένες σε 10 στήλες',
+      'Μπορείτε να μετακινήσετε ολόκληρη ακολουθία ανοιχτών καρτών με «φθίνουσα αξία» πάνω σε κάρτα μία τάξη μεγαλύτερη· σε κενή στήλη μπαίνει οποιαδήποτε κάρτα',
+      'Μόλις συγκεντρώσετε μια πλήρη σειρά K→A, μαζεύεται αυτόματα· συγκεντρώστε τον απαιτούμενο αριθμό σειρών του επιπέδου για να περάσετε'
     ]
   },
   'akari': {
@@ -8562,6 +9712,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En lampe lyser opp sin egen rute og skinner rett opp, ned, til venstre og til høyre, til en svart vegg stopper den.',
       'To lamper må aldri kunne se hverandre – det må være en vegg imellom.',
       'Et tall på en vegg = antallet av lamper som berører den, og det må stemme nøyaktig; alle tomme ruter må være opplyst, og alle tall oppfylt for å bestå; 8 regelbrudd, og du feiler.'
+    ],
+    ms: [
+      'Lampu menerangi petaknya sendiri dan bersinar lurus ke atas, bawah, kiri dan kanan sehingga terhenti oleh dinding hitam',
+      'Dua lampu tidak boleh saling menerangi (mesti ada dinding yang menghalang di antaranya)',
+      'Nombor pada dinding = bilangan lampu yang bersebelahan dengannya, dan mesti tepat sama; semua petak kosong mesti diterangi dan semua nombor dipenuhi untuk lulus; 8 pelanggaran bermakna gagal'
+    ],
+    el: [
+      'Ένας λαμπτήρας φωτίζει το κελί του και λάμπει ευθεία πάνω, κάτω, αριστερά και δεξιά, ώσπου να τον σταματήσει μαύρος τοίχος',
+      'Δύο λαμπτήρες δεν επιτρέπεται να βλέπει ο ένας τον άλλον (πρέπει να υπάρχει τοίχος ανάμεσά τους)',
+      'Ο αριθμός στον τοίχο = το πλήθος των λαμπτήρων που τον αγγίζουν και πρέπει να είναι ακριβώς ίσος· φωτίστε κάθε κενό κελί και ικανοποιήστε κάθε αριθμό για να περάσετε· 8 παραβιάσεις και αποτυγχάνετε'
     ]
   },
   'binary_puzzle': {
@@ -8646,6 +9806,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 6×6-brett der hver rute inneholder 0 eller 1.',
       'Hver rad og hver kolonne må inneholde nøyaktig 3 0-er og 3 1-ere.',
       'Ingen rad eller kolonne kan inneholde tre like tall på rad.'
+    ],
+    ms: [
+      'Papan 6×6, setiap petak diisi dengan 0 atau 1',
+      'Setiap baris dan lajur mesti mempunyai tepat 3 angka 0 dan 3 angka 1',
+      'Tiada baris atau lajur boleh mengandungi tiga nombor sama berturut-turut'
+    ],
+    el: [
+      'Πλέγμα 6×6, κάθε κελί περιέχει 0 ή 1',
+      'Κάθε γραμμή και στήλη πρέπει να έχει ακριβώς 3 μηδενικά (0) και 3 άσους (1)',
+      'Καμία γραμμή ή στήλη δεν επιτρέπεται να περιέχει τρεις ίδιους αριθμούς στη σειρά'
     ]
   },
   'bridges': {
@@ -8730,6 +9900,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bare to øyer i samme rad eller kolonne kan forbindes med en bro, og det må ikke ligge andre øyer imellom.',
       'Det kan høyst være 2 broer mellom to øyer, og broer kan ikke krysse hverandre.',
       'Et talls verdi på en øy = antallet av broer som når den, og det må stemme nøyaktig; oppfyll alle tall, og sørg for at alle øyer henger sammen, for å bestå.'
+    ],
+    ms: [
+      'Hanya dua pulau dalam baris atau lajur yang sama boleh disambungkan dengan jambatan, dan tiada pulau lain di antaranya',
+      'Antara dua pulau paling banyak 2 jambatan, dan jambatan tidak boleh bersilang',
+      'Nombor pada pulau = bilangan jambatan yang bersambung dengannya, dan mesti tepat sama; penuhi semuanya dan pastikan semua pulau bersambung menjadi satu untuk lulus'
+    ],
+    el: [
+      'Μόνο δύο νησιά στην ίδια γραμμή ή στήλη μπορούν να ενωθούν με γέφυρα, χωρίς άλλο νησί ανάμεσά τους',
+      'Ανάμεσα σε δύο νησιά επιτρέπονται το πολύ 2 γέφυρες και οι γέφυρες δεν διασταυρώνονται',
+      'Ο αριθμός σε κάθε νησί = το πλήθος των γεφυρών που καταλήγουν σε αυτό και πρέπει να είναι ακριβώς ίσος· ικανοποιήστε τους όλους και κρατήστε όλα τα νησιά ενωμένα για να περάσετε'
     ]
   },
   'color_flood': {
@@ -8814,6 +9994,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Øverste venstre hjørne er «flommens» utgangspunkt; hvert steg velger du en farge.',
       'Hele området som henger sammen med øverste venstre hjørne, farges i den fargen.',
       'Gjør hele brettet ensfarget innenfor trekk-grensen for å bestå; er trekkene brukt opp uten at det er ensfarget, feiler du.'
+    ],
+    ms: [
+      'Sudut kiri atas ialah titik permulaan «banjir»; setiap langkah pilih satu warna',
+      'Keseluruhan kawasan yang bersambung dengan sudut kiri atas akan diwarnakan dengan warna itu',
+      'Warnakan keseluruhan papan menjadi satu warna dalam had langkah untuk lulus; jika langkah habis sebelum bersatu, anda gagal'
+    ],
+    el: [
+      'Η επάνω αριστερή γωνία είναι το σημείο εκκίνησης της «πλημμύρας»· κάθε βήμα διαλέγετε ένα χρώμα',
+      'Ολόκληρη η περιοχή που συνδέεται με την επάνω αριστερή γωνία βάφεται με αυτό το χρώμα',
+      'Ενώστε ολόκληρο το ταμπλό σε ένα χρώμα μέσα στο όριο κινήσεων για να περάσετε· αν τελειώσουν οι κινήσεις χωρίς να ενωθεί, αποτυγχάνετε'
     ]
   },
   'crown': {
@@ -8898,6 +10088,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver rad, hver kolonne og hvert fargede område skal romme nøyaktig én krone.',
       'Ingen to kroner kan være ved siden av hverandre – verken vannrett, loddrett eller diagonalt.',
       'Oppfyll alle krav for å bestå.'
+    ],
+    ms: [
+      'Setiap baris, setiap lajur dan setiap kawasan berwarna mesti mengandungi tepat satu mahkota',
+      'Mana-mana dua mahkota tidak boleh bersebelahan — sama ada atas bawah, kiri kanan atau menyerong',
+      'Penuhi semua syarat untuk lulus'
+    ],
+    el: [
+      'Κάθε γραμμή, κάθε στήλη και κάθε χρωματισμένη περιοχή περιέχει ακριβώς ένα στέμμα',
+      'Δύο στέμματα δεν επιτρέπεται να εφάπτονται — ούτε οριζόντια, ούτε κάθετα, ούτε διαγώνια',
+      'Ικανοποιήστε όλες τις απαιτήσεις για να περάσετε'
     ]
   },
   'dominosa': {
@@ -8982,6 +10182,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på to tilstøtende ruter for å pare dem til en domino.',
       'Hver tallkombinasjon (0-0 til 3-3, 10 slag i alt) kan bare brukes 1 gang.',
       'Dekk hele brettet med alle 10 forskjellige dominobrikkene for å bestå; går trekkene tom, feiler du.'
+    ],
+    ms: [
+      'Tekan dua petak bersebelahan untuk memadankannya menjadi satu domino',
+      'Setiap kombinasi nombor (0-0 hingga 3-3, jumlah 10 jenis) hanya boleh digunakan sekali',
+      'Tutup keseluruhan papan dengan kesemua 10 jenis domino yang berbeza untuk lulus; jika langkah habis, anda gagal'
+    ],
+    el: [
+      'Πατήστε δύο γειτονικά κελιά για να τα ταιριάξετε σε ένα ντόμινο',
+      'Κάθε συνδυασμός αριθμών (0-0 έως 3-3, 10 είδη συνολικά) χρησιμοποιείται μόνο μία φορά',
+      'Καλύψτε όλο το ταμπλό με 10 διαφορετικά ντόμινο για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
     ]
   },
   'futoshiki': {
@@ -9066,6 +10276,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 5×5-rutenett der hver rad og kolonne må inneholde 1–5 uten gjentakelser.',
       'Ulikhetstegnene mellom rutene må også holde.',
       'Fyll det ut uten gjentakelser og med alle tegn oppfylt for å bestå; går trekkene tom, feiler du.'
+    ],
+    ms: [
+      '5×5, setiap baris dan lajur mesti diisi dengan 1~5 tanpa ulangan',
+      'Anda juga mesti memenuhi tanda ketaksamaan yang ditanda antara petak',
+      'Isi penuh tanpa ulangan dalam baris dan lajur serta semua tanda ketaksamaan benar untuk lulus; jika langkah habis, anda gagal'
+    ],
+    el: [
+      '5×5, κάθε γραμμή και στήλη συμπληρώνεται με 1~5 χωρίς επαναλήψεις',
+      'Πρέπει επίσης να ισχύουν τα σημεία ανισότητας που σημειώνονται ανάμεσα στα κελιά',
+      'Συμπληρώστε το χωρίς επαναλήψεις και με όλα τα σημεία ανισότητας να ισχύουν για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
     ]
   },
   'gokigen_naname': {
@@ -9150,6 +10370,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tegn én diagonal i hver rute (╲ eller ╱).',
       'Tallet på hver prikk = antallet av diagonaler som møtes i det punktet.',
       'Diagonalene må ikke danne noen lukket løkke; oppfyll alt for å bestå.'
+    ],
+    ms: [
+      'Lukis satu garis menyerong dalam setiap petak (╲ atau ╱)',
+      'Nombor pada setiap titik bulat = bilangan garis menyerong yang bertemu di titik itu',
+      'Semua garis menyerong tidak boleh membentuk sebarang gelung tertutup; penuhi semuanya untuk lulus'
+    ],
+    el: [
+      'Σχεδιάστε μία διαγώνιο σε κάθε τετράγωνο (╲ ή ╱)',
+      'Ο αριθμός σε κάθε κουκκίδα = το πλήθος των διαγωνίων που συναντώνται σε αυτό το σημείο',
+      'Οι διαγώνιοι δεν επιτρέπεται να σχηματίζουν κανέναν κλειστό βρόχο· ικανοποιήστε τα όλα για να περάσετε'
     ]
   },
   'heyawake': {
@@ -9234,6 +10464,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sortér noen ruter slik at hvert område inneholder nøyaktig antallet av sorte ruter som står i hjørnet.',
       'Sorte ruter kan ikke være ved siden av hverandre vannrett eller loddrett; alle hvite ruter må henge sammen i ett stykke.',
       'En sammenhengende rekke av hvite ruter i en rad eller kolonne kan ikke krysse mer enn én områdegrense.'
+    ],
+    ms: [
+      'Hitamkan beberapa petak: bilangan petak hitam dalam setiap kawasan mesti sama dengan nombor yang tertulis di sudutnya',
+      'Petak hitam tidak boleh bersebelahan atas bawah atau kiri kanan; semua petak putih mesti bersambung menjadi satu',
+      'Rentetan petak putih yang berturut-turut dalam satu baris atau lajur tidak boleh melangkaui dua atau lebih sempadan kawasan'
+    ],
+    el: [
+      'Μαυρίστε μερικά κελιά: το πλήθος των μαύρων κελιών σε κάθε περιοχή πρέπει να ισούται με τον αριθμό στη γωνία της',
+      'Τα μαύρα κελιά δεν επιτρέπεται να εφάπτονται οριζόντια ή κάθετα· όλα τα λευκά κελιά πρέπει να είναι ενωμένα σε ένα σύνολο',
+      'Μια συνεχόμενη σειρά λευκών κελιών σε γραμμή ή στήλη δεν επιτρέπεται να διασχίζει δύο ή περισσότερα σύνορα περιοχών'
     ]
   },
   'hitori': {
@@ -9318,6 +10558,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sortér noen ruter slik at tallene som ikke er sorte, ikke gjentas i noen rad eller kolonne.',
       'Sorte ruter kan ikke være ved siden av hverandre vannrett eller loddrett.',
       'Alle rutene som ikke er sorte, må henge sammen i ett stykke; oppfyll alle tre for å bestå.'
+    ],
+    ms: [
+      'Hitamkan beberapa petak supaya nombor yang tidak dihitamkan dalam setiap baris dan lajur tidak berulang',
+      'Petak hitam tidak boleh bersebelahan atas bawah atau kiri kanan',
+      'Semua petak yang tidak dihitamkan mesti bersambung menjadi satu; penuhi ketiga-tiga syarat untuk lulus'
+    ],
+    el: [
+      'Μαυρίστε κελιά ώστε οι αριθμοί που δεν έχουν μαυριστεί σε κάθε γραμμή και στήλη να μην επαναλαμβάνονται',
+      'Τα μαύρα κελιά δεν επιτρέπεται να εφάπτονται οριζόντια ή κάθετα',
+      'Όλα τα κελιά που δεν έχουν μαυριστεί πρέπει να ενώνονται σε ένα σύνολο· ικανοποιήστε και τους τρεις κανόνες για να περάσετε'
     ]
   },
   'kakurasu_sums': {
@@ -9402,6 +10652,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver rute kan være sort eller hvit; rader og kolonner telles fra 1.',
       'Tallet til venstre for rad r = summen av kolonnenumrene for den radens sorte ruter.',
       'Tallet over kolonne c = summen av radnumrene for den kolonnens sorte ruter.'
+    ],
+    ms: [
+      'Setiap petak boleh dihitamkan atau dibiarkan putih, dan nombor baris serta lajur dikira bermula dari 1',
+      'Nombor di sebelah kiri baris r = jumlah nombor lajur bagi petak hitam dalam baris itu',
+      'Nombor di atas lajur c = jumlah nombor baris bagi petak hitam dalam lajur itu'
+    ],
+    el: [
+      'Κάθε κελί μπορεί να μαυριστεί ή να μείνει λευκό, με τους αριθμούς γραμμών και στηλών να μετρούν από το 1',
+      'Ο αριθμός αριστερά της γραμμής r = το άθροισμα των αριθμών των στηλών όπου βρίσκονται τα μαύρα κελιά αυτής της γραμμής',
+      'Ο αριθμός πάνω από τη στήλη c = το άθροισμα των αριθμών των γραμμών όπου βρίσκονται τα μαύρα κελιά αυτής της στήλης'
     ]
   },
   'kakuro': {
@@ -9486,6 +10746,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 4×4 kryssordlignende brett – fyll de hvite rutene med 1–9, mens de sorte rutene har ledetrådene.',
       'I hver vannrette eller loddrette serie kan tallene ikke gjentas, og summen må være lik ledetrådtallet i starten av serien.',
       'Oppfyll alle fire seriene for å bestå; går trekkene tom, feiler du.'
+    ],
+    ms: [
+      'Papan silang 4×4; isi petak putih dengan 1~9 dan petak hitam ialah petak petunjuk',
+      'Dalam setiap rentetan mendatar atau menegak yang berturut-turut, nombor tidak boleh berulang dan jumlahnya mesti sama dengan nombor petunjuk di kepala rentetan itu',
+      'Penuhi keempat-empat rentetan untuk lulus; jika langkah habis, anda gagal'
+    ],
+    el: [
+      'Σταυρόλεξο πλέγμα 4×4· συμπληρώστε τα λευκά κελιά με 1~9 και τα μαύρα κελιά είναι οι ενδείξεις',
+      'Σε κάθε οριζόντια ή κάθετη συνεχόμενη σειρά οι αριθμοί δεν επαναλαμβάνονται και το άθροισμά τους ισούται με την ένδειξη στην αρχή της σειράς',
+      'Ικανοποιήστε και τις τέσσερις σειρές για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
     ]
   },
   'kenken': {
@@ -9570,6 +10840,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 4×4-brett der hver rad og kolonne må inneholde 1–4 nøyaktig én gang.',
       'Tallene i hvert fargede «bur» (en gruppe tilstøtende ruter) må ved hjelp av regnearten i øverste venstre hjørne gi målverdien.',
       'Et bur med én rute er bare tallet selv; rader, kolonner og alle bur må være gyldige for å bestå.'
+    ],
+    ms: [
+      'Papan 4×4, setiap baris dan lajur mesti mengandungi 1~4 masing-masing sekali',
+      'Nombor dalam setiap «sangkar» sebentuk (sekumpulan petak bersebelahan) mesti menghasilkan nilai sasaran menggunakan operasi yang ditanda di sudut kiri atasnya',
+      'Sangkar satu petak ialah nombor itu sendiri; baris dan lajur sah serta semua sangkar dipenuhi bermakna lulus'
+    ],
+    el: [
+      'Πλέγμα 4×4, κάθε γραμμή και στήλη περιέχει τους αριθμούς 1~4 από μία φορά',
+      'Οι αριθμοί σε κάθε «κλουβί» ίδιου χρώματος (ομάδα γειτονικών κελιών) πρέπει να δίνουν την τιμή-στόχο με την πράξη που σημειώνεται στην επάνω αριστερή γωνία του',
+      'Το κλουβί ενός κελιού είναι απλώς ο ίδιος ο αριθμός· ικανοποιήστε τις γραμμές, τις στήλες και κάθε κλουβί για να περάσετε'
     ]
   },
   'klotski': {
@@ -9654,6 +10934,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Det klassiske «Sverd på tvers, hest klar»-oppsettet: Cao Cao på 2×2 står øverst i midten, fire generaler står oppreist på sidene, Guan Yu ligger vannrett i midten, og fire soldater vokter bunnen.',
       'Trykk på en brikke for å velge den, og trykk deretter på en retningstast for å skyve den inn i den tilstøtende tomme ruten (ett felt om gangen).',
       'Få Cao Caos øverste venstre hjørne ned til det nederste midterste feltet for å bestå; overskrider du trekk-grensen, feiler du.'
+    ],
+    ms: [
+      'Susunan klasik «pedang melintang, kuda berdiri»: Cao Cao 2×2 di tengah atas, empat jeneral berdiri menegak di kedua-dua sisi, Guan Yu terbaring mendatar di tengah, dan empat askar menjaga bahagian bawah',
+      'Tekan satu blok untuk memilihnya, kemudian tekan kekunci arah untuk menolaknya ke petak kosong bersebelahan (satu petak setiap kali)',
+      'Jika sudut kiri atas Cao Cao sampai ke petak tengah paling bawah, anda lulus; jika langkah melebihi had, anda gagal'
+    ],
+    el: [
+      'Η κλασική διάταξη Κλοτσκί: ο Cao Cao 2×2 στο επάνω κέντρο, τέσσερις στρατηγοί όρθιοι στις πλευρές, ο Guan Yu ξαπλωμένος στη μέση και τέσσερις στρατιώτες να φυλάνε το κάτω μέρος',
+      'Πατήστε ένα μπλοκ για να το επιλέξετε και μετά πατήστε ένα πλήκτρο κατεύθυνσης για να το σπρώξετε στο διπλανό κενό κελί (ένα κελί τη φορά)',
+      'Όταν η επάνω αριστερή γωνία του Cao Cao φτάσει στο κενό στο κάτω κέντρο, περνάτε· αν ξεπεράσετε το όριο κινήσεων, αποτυγχάνετε'
     ]
   },
   'kurodoko': {
@@ -9738,6 +11028,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver rute kan være sort eller hvit; ruter med tall er alltid hvite.',
       'Tallet = antallet av sorte ruter som er synlige fra denne ruten i alle fire retninger (synslinjen stopper ved den første sorte ruten).',
       'To sorte ruter kan ikke være ved siden av hverandre vannrett eller loddrett, og alle hvite ruter må henge sammen i ett stykke.'
+    ],
+    ms: [
+      'Setiap petak boleh dihitamkan atau dibiarkan putih; petak yang mempunyai nombor pasti petak putih',
+      'Nombor = bilangan petak hitam yang dapat dilihat dari petak ini ke atas, bawah, kiri dan kanan (pandangan berhenti pada petak hitam pertama)',
+      'Dua petak hitam tidak boleh bersebelahan atas bawah atau kiri kanan, dan semua petak putih mesti bersambung menjadi satu'
+    ],
+    el: [
+      'Κάθε κελί μπορεί να μαυριστεί ή να μείνει λευκό· κάθε κελί με αριθμό είναι πάντα λευκό',
+      'Ο αριθμός = το πλήθος των μαύρων κελιών που φαίνονται από αυτό το κελί προς όλες τις τέσσερις κατευθύνσεις (η ματιά σταματά στο πρώτο μαύρο κελί)',
+      'Δύο μαύρα κελιά δεν επιτρέπεται να εφάπτονται οριζόντια ή κάθετα και όλα τα λευκά κελιά πρέπει να είναι ενωμένα σε ένα σύνολο'
     ]
   },
   'lighthouses': {
@@ -9822,6 +11122,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rev 🪨 og skip 🚢 ligger spredt i havet – plasser fyrtårn 💡 i de tomme vannrutene.',
       'Hvert skip må være opplyst av minst ett fyrtårn (lyset skinner rett til alle fire sider og stoppes av rev).',
       'To fyrtårn kan ikke se hverandre; alle skip opplyst og ingen fyrtårn som ser hverandre, gir bestått.'
+    ],
+    ms: [
+      'Batu karang 🪨 dan kapal 🚢 bertaburan di permukaan laut; letakkan rumah api 💡 di petak air yang kosong',
+      'Setiap kapal mesti diterangi oleh sekurang-kurangnya satu rumah api (cahayanya bersinar lurus atas, bawah, kiri dan kanan, dan terhalang oleh batu karang)',
+      'Dua rumah api tidak boleh saling menerangi; semua kapal diterangi dan rumah api tidak saling menerangi bermakna lulus'
+    ],
+    el: [
+      'Ύφαλοι 🪨 και πλοία 🚢 είναι σκορπισμένοι στη θάλασσα· τοποθετήστε φάρους 💡 στα κενά κελιά νερού',
+      'Κάθε πλοίο πρέπει να φωτίζεται από τουλάχιστον έναν φάρο (η δέσμη του πάει ευθεία πάνω, κάτω, αριστερά και δεξιά και σταματά σε ύφαλο)',
+      'Δύο φάροι δεν επιτρέπεται να βλέπει ο ένας τον άλλον· φωτίστε όλα τα πλοία με φάρους που δεν συναντιούνται για να περάσετε'
     ]
   },
   'lights_out': {
@@ -9906,6 +11216,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 5×5 lysbrett; et trykk får ruten selv og de fire naboene opp, ned, til venstre og til høyre til å veksle mellom «på ↔ av».',
       'Hvert trykk snur nøyaktig de fem rutene samtidig, uten unntak.',
       'Slå alt av på brettet for å bestå; går trekkene tom, feiler du.'
+    ],
+    ms: [
+      'Papan lampu 5×5; menekan satu petak akan menukar keadaan petak itu sendiri dan empat petak bersebelahan atas, bawah, kiri, kanan serentak «cerah ↔ gelap»',
+      'Setiap tekanan menukar kelima-lima petak itu serentak, tanpa pengecualian',
+      'Padamkan keseluruhan papan untuk lulus; jika langkah habis, anda gagal'
+    ],
+    el: [
+      'Πίνακας φώτων 5×5· το πάτημα ενός κελιού αλλάζει μαζί το ίδιο και τα τέσσερα γειτονικά του κελιά πάνω, κάτω, αριστερά, δεξιά «αναμμένο ↔ σβηστό»',
+      'Κάθε πάτημα αναποδογυρίζει ταυτόχρονα αυτά τα πέντε κελιά, χωρίς εξαίρεση',
+      'Σβήστε τα όλα για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
     ]
   },
   'magnets': {
@@ -9990,6 +11310,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Brettet er skåret opp i 8 grupper med to vannrett tilstøtende ruter; hver gruppe er de to endene av én magnet.',
       'Hver magnet må ha én positiv pol + i den ene enden og én negativ pol − i den andre; begge endene kan ikke være like.',
       'Tallene i den høyreste kolonnen = antallet av positive poler i den raden, og tallene i den nederste raden = antallet av positive poler i den kolonnen.'
+    ],
+    ms: [
+      'Papan dipotong menjadi 8 pasang petak mendatar yang bersebelahan, dan setiap pasangan ialah dua hujung satu magnet',
+      'Setiap magnet mesti mempunyai satu hujung kutub positif + dan satu hujung kutub negatif −, tidak boleh kedua-dua hujung sama kutub',
+      'Nombor di lajur paling kanan = bilangan kutub positif dalam baris itu, dan nombor di baris paling bawah = bilangan kutub positif dalam lajur itu'
+    ],
+    el: [
+      'Το ταμπλό χωρίζεται σε 8 ζεύγη οριζόντιων γειτονικών κελιών, όπου κάθε ζεύγος είναι τα δύο άκρα ενός μαγνήτη',
+      'Κάθε μαγνήτης πρέπει να έχει στο ένα άκρο θετικό πόλο + και στο άλλο αρνητικό πόλο −, όχι ίδιο πόλο στα δύο άκρα',
+      'Ο αριθμός στην τελευταία στήλη = το πλήθος των θετικών πόλων σε αυτή τη γραμμή και ο αριθμός στην τελευταία γραμμή = το πλήθος των θετικών πόλων σε αυτή τη στήλη'
     ]
   },
   'masyu': {
@@ -10074,6 +11404,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trekk én lukket løkke gjennom alle sirkler – uten kryss og uten selvskjæring.',
       'Ved en ⚫ svart sirkel må løkken svinge (de to naborutene ligger vinkelrett på hverandre).',
       'Ved en ⚪ hvit sirkel må den gå rett frem (de to naborutene ligger på samme linje); løkken må være lukket, og alle sirkelregler oppfylt for å bestå.'
+    ],
+    ms: [
+      'Gunakan satu gelung tertutup yang tidak bersilang dan tidak memotong dirinya sendiri untuk melalui semua bulatan',
+      'Di bulatan hitam ⚫, laluan mesti membelok (dua petak sebelum dan selepasnya berada dalam arah yang berserenjang dengannya)',
+      'Di bulatan putih ⚪, laluan mesti lurus (dua petak sebelum dan selepasnya berada pada garisan yang sama); gelung tertutup dan semua peraturan bulatan dipenuhi bermakna lulus'
+    ],
+    el: [
+      'Χρησιμοποιήστε έναν κλειστό βρόχο που δεν διασταυρώνεται και δεν τέμνει τον εαυτό του για να περάσει από όλους τους κύκλους',
+      'Στον μαύρο κύκλο ⚫ η διαδρομή πρέπει να στρίβει (τα δύο κελιά γύρω του βρίσκονται σε κάθετες μεταξύ τους κατευθύνσεις)',
+      'Στον λευκό κύκλο ⚪ η διαδρομή πρέπει να είναι ευθεία (τα δύο κελιά γύρω του στην ίδια ευθεία)· κλείστε τον βρόχο με όλους τους κανόνες των κύκλων να ισχύουν για να περάσετε'
     ]
   },
   'math_maze': {
@@ -10158,6 +11498,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gå fra øverste venstre hjørne til 🏁 nederste høyre hjørne; du kan bare gå opp, ned, til venstre eller til høyre og aldri tilbake samme vei.',
       'Tallene i alle rutene du går gjennom, legges sammen underveis.',
       'Når du kommer frem, må den samlede summen være nøyaktig lik måltallet; å overskride det underveis, gå tom for trekk eller komme frem med feil sum teller som feil.'
+    ],
+    ms: [
+      'Bergerak dari sudut kiri atas ke 🏁 di sudut kanan bawah, hanya boleh bergerak atas, bawah, kiri dan kanan, dan tidak boleh berpatah balik',
+      'Semua nombor dalam petak yang dilalui akan dijumlahkan',
+      'Apabila tiba di garisan penamat, jumlah keseluruhan laluan mesti tepat sama dengan nombor sasaran; jika melebihi di tengah jalan, langkah habis, atau sampai tetapi jumlahnya salah, anda gagal'
+    ],
+    el: [
+      'Προχωρήστε από την επάνω αριστερή γωνία στο 🏁 της κάτω δεξιάς γωνίας, κινούμενοι μόνο πάνω, κάτω, αριστερά και δεξιά και χωρίς να γυρίσετε πίσω',
+      'Όλοι οι αριθμοί των κελιών που περνάτε αθροίζονται',
+      'Όταν φτάσετε στον προορισμό, το συνολικό άθροισμα της διαδρομής πρέπει να ισούται ακριβώς με τον αριθμό στόχο· αν τον ξεπεράσετε στη μέση, αν τελειώσουν οι κινήσεις ή αν φτάσετε με λάθος άθροισμα, αποτυγχάνετε'
     ]
   },
   'nurikabe': {
@@ -10242,6 +11592,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hvert tall er en «øy», og øyas antall ruter må være nøyaktig lik tallet.',
       'Resten av rutene gjøres sorte, og alle sorte ruter må danne én sammenhengende mur.',
       'Muren kan ikke inneholde et helt sort 2×2-område; 3 uopprettelige feilgrep, og du feiler.'
+    ],
+    ms: [
+      'Setiap nombor ialah satu «pulau», dan bilangan petak pulau itu mesti tepat sama dengan nombor tersebut',
+      'Petak-petak lain dihitamkan, dan semua petak hitam mesti bersambung menjadi satu dinding penuh',
+      'Dalam dinding tidak boleh muncul blok 2×2 yang keseluruhannya hitam; 3 kesilapan yang tidak boleh dipulihkan bermakna gagal'
+    ],
+    el: [
+      'Κάθε αριθμός είναι ένα «νησί» και το πλήθος των κελιών του νησιού πρέπει να ισούται ακριβώς με αυτόν τον αριθμό',
+      'Τα υπόλοιπα κελιά μαυρίζονται και όλα τα μαύρα κελιά πρέπει να σχηματίζουν ένα ενιαίο τείχος',
+      'Το τείχος δεν επιτρέπεται να περιέχει ολόκληρο μαύρο μπλοκ 2×2· με 3 μη αναστρέψιμα λάθη αποτυγχάνετε'
     ]
   },
   'norinori': {
@@ -10326,6 +11686,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hvert område skal inneholde nøyaktig 2 sorte ruter.',
       'Alle sorte ruter må pares to og to til dominoer (hvert par ligger vannrett eller loddrett ved siden av hverandre).',
       '2 sorte ruter i hvert av de 4 områdene, og alle sorte ruter paret, gir bestått; 5 ulovlige plasseringer, og du feiler.'
+    ],
+    ms: [
+      'Setiap kawasan mesti mengandungi tepat 2 petak hitam',
+      'Semua petak hitam mesti berpasangan menjadi domino (setiap pasangan bersebelahan mendatar atau menegak)',
+      '4 kawasan masing-masing dengan 2 petak hitam dan semua petak hitam berpasangan bermakna lulus; 5 langkah tidak sah bermakna gagal'
+    ],
+    el: [
+      'Κάθε περιοχή περιέχει ακριβώς 2 μαύρα κελιά',
+      'Όλα τα μαύρα κελιά πρέπει να σχηματίζουν ζευγάρια ντόμινο (κάθε ζευγάρι οριζόντια ή κάθετα γειτονικό)',
+      'Περνάτε όταν οι 4 περιοχές έχουν από 2 μαύρα κελιά και όλα τα μαύρα κελιά είναι ζευγαρωμένα· 5 μη έγκυρες κινήσεις και αποτυγχάνετε'
     ]
   },
   'shikaku': {
@@ -10410,6 +11780,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Del hele brettet opp i rektangler.',
       'Hvert rektangel må inneholde nøyaktig ett tall, og rektangelets antall ruter må være lik tallet.',
       'Dekk alle 25 rutene med lovlige rektangler for å bestå; 3 ulovlige forsøk, og du feiler.'
+    ],
+    ms: [
+      'Potong keseluruhan papan kepada beberapa segi empat tepat',
+      'Setiap segi empat tepat mesti mengandungi tepat satu nombor, dan bilangan petaknya mesti sama dengan nombor itu',
+      'Kesemua 25 petak ditutupi oleh segi empat tepat yang sah bermakna lulus; 3 cubaan tidak sah bermakna gagal'
+    ],
+    el: [
+      'Χωρίστε ολόκληρο το ταμπλό σε ορθογώνια',
+      'Κάθε ορθογώνιο περιέχει ακριβώς έναν αριθμό και το πλήθος των κελιών του ισούται με αυτόν τον αριθμό',
+      'Περνάτε όταν και τα 25 κελιά καλύπτονται από νόμιμα ορθογώνια· 3 μη έγκυρες προσπάθειες και αποτυγχάνετε'
     ]
   },
   'alphabet_sudoku': {
@@ -10494,6 +11874,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 6×6-brett der A–F brukes i stedet for tall, og 3 rader × 2 kolonner utgjør en boks.',
       'Trykk på en tom rute og deretter på en bokstav fra A–F nedenfor for å fylle den; trykk på «✕» for å slette.',
       'Fyll alle 36 rutene uten gjentakelser i noen rad, kolonne eller boks for å bestå; 5 feil, og du feiler.'
+    ],
+    ms: [
+      'Papan 6×6 dengan A~F menggantikan nombor, dan 3 baris × 2 lajur membentuk satu kotak',
+      'Tekan petak kosong untuk memilihnya, kemudian tekan A~F di bawah untuk mengisinya; tekan «✕» untuk memadam',
+      'Kesemua 36 petak diisi dan tiada ulangan dalam baris, lajur atau kotak bermakna lulus; 5 kesilapan bermakna gagal'
+    ],
+    el: [
+      'Πλέγμα 6×6 που χρησιμοποιεί A~F αντί για αριθμούς, με κουτί 3 γραμμές × 2 στήλες',
+      'Πατήστε ένα κενό κελί για να το επιλέξετε και μετά ένα γράμμα A~F από κάτω για να το βάλετε· πατήστε «✕» για διαγραφή',
+      'Περνάτε όταν γεμίσουν και τα 36 κελιά χωρίς επαναλήψεις σε γραμμή, στήλη ή κουτί· 5 λάθη και αποτυγχάνετε'
     ]
   },
   'bridges_all': {
@@ -10578,6 +11968,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et større 7×7-brett med 11 øyer – samme regler som «Broer», bare tettere.',
       'Bare øyer i samme rad eller kolonne uten andre øyer imellom kan forbindes; høyst 2 broer mellom to øyer, og broer kan ikke krysse hverandre.',
       'Et talls verdi på en øy = antallet av broer som når den; oppfyll alle tall, og sørg for at alle øyer henger sammen, for å bestå.'
+    ],
+    ms: [
+      'Papan besar 7×7 dengan 11 pulau; peraturannya sama seperti «Jambatan», hanya lebih padat',
+      'Hanya pulau dalam baris atau lajur yang sama tanpa pulau lain di antaranya boleh disambungkan; paling banyak 2 jambatan antara dua pulau, dan jambatan tidak bersilang',
+      'Nombor pada pulau = bilangan jambatan yang bersambung dengannya; penuhi semuanya dan pastikan semua pulau bersambung menjadi satu untuk lulus'
+    ],
+    el: [
+      'Μεγαλύτερο ταμπλό 7×7 με 11 νησιά — ίδιοι κανόνες με τις «Γέφυρες», μόνο πιο πυκνό',
+      'Ενώνονται μόνο νησιά στην ίδια γραμμή ή στήλη χωρίς άλλο νησί ανάμεσά τους· έως 2 γέφυρες ανά ζευγάρι, που δεν διασταυρώνονται',
+      'Ο αριθμός σε κάθε νησί = το πλήθος των γεφυρών που καταλήγουν σε αυτό· ικανοποιήστε τους όλους και κρατήστε όλα τα νησιά ενωμένα για να περάσετε'
     ]
   },
   'fillomino': {
@@ -10662,6 +12062,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fyll alle tomme ruter med et tall.',
       'En sammenhengende blokk av like tall må inneholde nøyaktig så mange ruter som tallet viser.',
       'For eksempel kan et 4-tall bare stå i en blokk av 4 sammenhengende ruter.'
+    ],
+    ms: [
+      'Isi semua petak kosong dengan nombor',
+      'Bagi blok bersambung dengan nombor yang sama, bilangan petaknya mesti tepat sama dengan nombor itu',
+      'Contohnya, nombor 4 hanya boleh muncul dalam satu blok yang terdiri daripada 4 petak bersambung'
+    ],
+    el: [
+      'Συμπληρώστε όλα τα κενά κελιά με αριθμούς',
+      'Σε κάθε συνδεδεμένη ομάδα ίδιων αριθμών, το πλήθος των κελιών πρέπει να ισούται ακριβώς με αυτόν τον αριθμό',
+      'Για παράδειγμα, ο αριθμός 4 μπορεί να εμφανίζεται μόνο σε ένα μπλοκ από 4 συνδεδεμένα κελιά'
     ]
   },
   'hitori_all': {
@@ -10746,6 +12156,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En avansert 8×8-versjon av Hitori med samme regler som på det mindre 5×5-brettet.',
       'Etter sortleggingen kan de gjenværende tallene i hver rad og kolonne ikke gjentas.',
       'Sorte ruter kan ikke være ved siden av hverandre vannrett eller loddrett, og alle hvite ruter må henge sammen i ett stykke.'
+    ],
+    ms: [
+      'Versi lanjutan Hitori 8×8, dengan peraturan yang sama seperti papan 5×5',
+      'Selepas dihitamkan, nombor yang tidak dihitamkan dalam setiap baris dan lajur tidak berulang',
+      'Petak hitam tidak boleh bersebelahan atas bawah atau kiri kanan, dan semua petak putih mesti bersambung menjadi satu'
+    ],
+    el: [
+      'Προχωρημένη έκδοση του Χιτόρι σε 8×8, με τους ίδιους κανόνες όπως στο ταμπλό 5×5',
+      'Μετά το μαύρισμα, οι αριθμοί που απομένουν σε κάθε γραμμή και στήλη είναι μοναδικοί',
+      'Τα μαύρα κελιά δεν επιτρέπεται να εφάπτονται οριζόντια ή κάθετα και όλα τα λευκά κελιά πρέπει να είναι ενωμένα σε ένα σύνολο'
     ]
   },
   'math_path': {
@@ -10830,6 +12250,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'I et 4×4-rutenett står det enten tall eller regnetegn (+, −, ×).',
       'Start i en valgfri rute, og trykk deretter på tilstøtende ruter én etter én for å bygge en sti.',
       'Stien må veksle strengt: tall → regnetegn → tall → … → tall.'
+    ],
+    ms: [
+      'Dalam grid 4×4 terdapat nombor atau operator (+, −, ×)',
+      'Mula dari mana-mana petak dan tekan petak bersebelahan satu demi satu untuk membentuk satu laluan',
+      'Laluan mesti berselang-seli seperti «nombor → operator → nombor → … → nombor»'
+    ],
+    el: [
+      'Σε πλέγμα 4×4 υπάρχουν αριθμοί ή τελεστές (+, −, ×)',
+      'Ξεκινήστε από οποιοδήποτε κελί και πατήστε διαδοχικά γειτονικά κελιά για να σχηματίσετε μια διαδρομή',
+      'Η διαδρομή πρέπει να εναλλάσσεται αυστηρά: «αριθμός → τελεστής → αριθμός → … → αριθμός»'
     ]
   },
   'nonogram': {
@@ -10914,6 +12344,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 5×5-rutenett med talltips langs toppen og venstre side.',
       'Et tips angir lengden av sammenhengende fylte ruter i den linjen (for eksempel «2 1» = først 2 ruter, så et mellomrom, så 1 rute).',
       'Oppfyll alle rad- og kolonnetips slik at bildet fremkommer, for å bestå; 3 feil utfyllinger, og du feiler.'
+    ],
+    ms: [
+      'Grid 5×5 dengan petunjuk nombor di kepala setiap baris dan lajur',
+      'Petunjuk menunjukkan panjang segmen hitam berturut-turut dalam baris/lajur itu (contohnya «2 1» = hitamkan 2 petak, jarak, kemudian hitamkan 1 petak)',
+      'Penuhi semua petunjuk baris dan lajur sehingga corak terbentuk untuk lulus; 3 kesilapan mewarnakan bermakna gagal'
+    ],
+    el: [
+      'Πλέγμα 5×5 με αριθμητικές ενδείξεις στην αρχή κάθε γραμμής και στήλης',
+      'Η ένδειξη δίνει τα μήκη των συνεχόμενων μαύρων τμημάτων σε αυτή τη γραμμή/στήλη (π.χ. «2 1» = 2 μαύρα κελιά, ένα κενό, μετά 1 μαύρο κελί)',
+      'Ικανοποιήστε όλες τις ενδείξεις γραμμών και στηλών ώστε να αποκαλυφθεί η εικόνα για να περάσετε· 3 λάθος χρωματισμοί και αποτυγχάνετε'
     ]
   },
   'path_finder': {
@@ -10998,6 +12438,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En 7×7-labyrint – gå fra øverste venstre hjørne til nederste høyre.',
       'Trykk på tilstøtende ruter for å flytte deg steg for steg.',
       'Nå målet for å bestå; overskrider du trekk-grensen, feiler du.'
+    ],
+    ms: [
+      'Labirin 7×7, bergerak dari sudut kiri atas ke sudut kanan bawah',
+      'Tekan petak bersebelahan untuk bergerak langkah demi langkah',
+      'Sampai ke garisan penamat untuk lulus; jika langkah melebihi had, anda gagal'
+    ],
+    el: [
+      'Λαβύρινθος 7×7 — ταξιδέψτε από την επάνω αριστερή γωνία στην κάτω δεξιά',
+      'Πατήστε γειτονικά κελιά για να κινείστε βήμα-βήμα',
+      'Φτάστε στον προορισμό για να περάσετε· αν ξεπεράσετε το όριο κινήσεων, αποτυγχάνετε'
     ]
   },
   'path_intersect': {
@@ -11082,6 +12532,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På et 5×5-brett ligger 4 par av like endepunkter.',
       'Forbind hvert pars to ender med en linje.',
       'Linjer kan ikke dele rute (de kan ikke krysse hverandre); få alle 4 parene forbundet for å bestå.'
+    ],
+    ms: [
+      'Di papan 5×5 terdapat 4 pasang titik hujung yang sama warna',
+      'Sambungkan kedua-dua hujung setiap kumpulan dengan garisan',
+      'Garisan tidak boleh berkongsi petak (tidak boleh bersilang); kesemua 4 kumpulan bersambung bermakna lulus'
+    ],
+    el: [
+      'Σε ταμπλό 5×5 υπάρχουν 4 ζεύγη άκρων ίδιου χρώματος',
+      'Ενώστε τα δύο άκρα κάθε ζεύγους με μια γραμμή',
+      'Οι γραμμές δεν επιτρέπεται να μοιράζονται κελί (να διασταυρώνονται)· συνδέστε και τα 4 ζεύγη για να περάσετε'
     ]
   },
   'pipes': {
@@ -11166,6 +12626,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 5×5-rørnett – trykk på en rute for å rotere den 90°.',
       'Målet er å få alle koblingene til å passe sammen.',
       'Alle åpninger må møte partneren sin uten lekkasje for å bestå; går trekkene tom, feiler du.'
+    ],
+    ms: [
+      'Paip 5×5; menekan satu petak akan memutarkannya 90°',
+      'Matlamatnya ialah menyambungkan semua penyambung',
+      'Semua bukaan mesti bersambung berpasangan dan tiada kebocoran untuk lulus; jika langkah habis, anda gagal'
+    ],
+    el: [
+      'Σωλήνες σε πλέγμα 5×5 — το πάτημα ενός κελιού το περιστρέφει 90°',
+      'Στόχος είναι να ενώσετε κάθε σύνδεσμο',
+      'Κάθε άνοιγμα πρέπει να ενώνεται με το ταίρι του χωρίς διαρροή για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
     ]
   },
   'skyscrapers': {
@@ -11250,6 +12720,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 4×4-brett der hver rad og kolonne må inneholde 1–4 uten gjentakelser.',
       'Tallene utenfor brettet angir hvor mange bygninger som er synlige fra den retningen (høye bygninger skjuler lave).',
       'Et gyldig latinsk kvadrat der alle kanttips stemmer, gir bestått; 5 feilgrep, og du feiler.'
+    ],
+    ms: [
+      'Papan 4×4, setiap baris dan lajur mesti diisi dengan 1~4 tanpa ulangan',
+      'Nombor di luar papan ialah bilangan bangunan yang dapat dilihat dari arah itu (yang tinggi menghalang yang rendah)',
+      'Segi empat Latin sah dan semua petunjuk di keempat-empat sisi betul bermakna lulus; 5 kesilapan bermakna gagal'
+    ],
+    el: [
+      'Πλέγμα 4×4, κάθε γραμμή και στήλη πρέπει να περιέχει 1~4 χωρίς επαναλήψεις',
+      'Οι αριθμοί έξω από το πλέγμα είναι τα κτίρια που φαίνονται από εκείνη την κατεύθυνση (τα ψηλότερα κρύβουν τα πιο κοντά)',
+      'Περνάτε όταν ισχύει το λατινικό τετράγωνο και όλες οι ενδείξεις των τεσσάρων πλευρών είναι σωστές· 5 λάθη και αποτυγχάνετε'
     ]
   },
   'slide_puzzle': {
@@ -11334,6 +12814,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 3×3-skyvespill med brikkene 1–8 stokket og nederste høyre hjørne tomt.',
       'Trykk på en brikke ved siden av hullet for å skyve den inn.',
       'Få 1–8 tilbake på plass i rekkefølge for å bestå; går trekkene tom, feiler du.'
+    ],
+    ms: [
+      'Teka-teki luncur 3×3 dengan jubin 1~8 yang dikocok, dan sudut kanan bawah dibiarkan kosong',
+      'Tekan jubin di sebelah ruang kosong untuk menggelongsorkannya ke ruang itu',
+      'Susun 1~8 kembali mengikut urutan untuk lulus; jika langkah habis, anda gagal'
+    ],
+    el: [
+      'Παζλ ολίσθησης 3×3 με τα πλακίδια 1~8 ανακατεμένα και την κάτω δεξιά γωνία κενή',
+      'Πατήστε ένα πλακίδιο δίπλα στο κενό για να το γλιστρήσετε μέσα',
+      'Βάλτε τους αριθμούς 1~8 πάλι στη σειρά για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
     ]
   },
   'slitherlink': {
@@ -11418,6 +12908,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tegn langs kantene av rutene på et 5×5-brett for å danne én lukket løkke.',
       'Tallet i en rute = antallet av rutens fire kanter som har en linje.',
       'Alle tips må stemme, og løkken må være lukket med bare én ring, for å bestå.'
+    ],
+    ms: [
+      'Papan 5×5; lukis garisan di tepi petak untuk membentuk satu gelung tertutup',
+      'Nombor dalam setiap petak = bilangan sisi yang dilukis antara empat sisi petak itu',
+      'Semua petunjuk betul, gelung tertutup, dan hanya ada satu gelung bermakna lulus'
+    ],
+    el: [
+      'Ταμπλό 5×5· σχεδιάστε γραμμές στις πλευρές των κελιών για να σχηματίσετε έναν κλειστό βρόχο',
+      'Ο αριθμός μέσα σε κάθε κελί = το πλήθος των πλευρών του που έχουν γραμμή',
+      'Όλες οι ενδείξεις σωστές και ο βρόχος κλειστός, με έναν μόνο κύκλο, σημαίνει ότι περνάτε'
     ]
   },
   'sudoku': {
@@ -11502,6 +13002,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klassisk 9×9-sudoku – hver rad og kolonne må inneholde 1–9 nøyaktig én gang.',
       '3×3 utgjør en boks, og hver boks skal også ha 1–9 én gang hver.',
       'Fyll brettet uten konflikter i noen rad, kolonne eller boks for å bestå.'
+    ],
+    ms: [
+      'Sudoku 9×9 klasik — setiap baris dan lajur mesti mengandungi 1~9 masing-masing sekali',
+      'Setiap kotak 3×3 juga mesti mengandungi 1~9 masing-masing sekali',
+      'Isi penuh tanpa konflik dalam mana-mana baris, lajur atau kotak untuk lulus'
+    ],
+    el: [
+      'Κλασικό σουντόκου 9×9 — κάθε γραμμή και στήλη πρέπει να περιέχει 1~9 ακριβώς μία φορά',
+      'Κάθε κουτί 3×3 πρέπει επίσης να περιέχει 1~9 ακριβώς μία φορά',
+      'Συμπληρώστε το ταμπλό χωρίς συγκρούσεις σε γραμμή, στήλη ή κουτί για να περάσετε'
     ]
   },
   'sum_snake': {
@@ -11586,6 +13096,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På et 4×4-brett ligger en slange som starter ved hodet og strekker seg gjennom tilstøtende ruter.',
       'Tallene langs stien legges sammen etter hvert som slangen vokser.',
       'Treff nøyaktig målet for å bestå; går du over målet, sprekker den (alle tall er positive, og du kan bare gå tilbake).'
+    ],
+    ms: [
+      'Seekor ular bermula dari kepalanya di papan 4×4 dan memanjang melalui petak bersebelahan',
+      'Nombor yang dilalui di sepanjang laluan akan dijumlahkan',
+      'Jumlah yang tepat sama dengan sasaran bermakna lulus; jika melebihi sasaran ia meletup dan anda gagal (semua nombor positif, jadi anda hanya boleh berundur)'
+    ],
+    el: [
+      'Ένα φίδι ξεκινά από το κεφάλι του σε ταμπλό 4×4 και επεκτείνεται μέσα από γειτονικά κελιά',
+      'Οι αριθμοί κατά μήκος της διαδρομής προστίθενται',
+      'Περνάτε όταν το άθροισμα ισούται ακριβώς με τον στόχο· αν τον ξεπεράσετε σκάει και αποτυγχάνετε (όλοι οι αριθμοί είναι θετικοί και μπορείτε μόνο να κάνετε πίσω)'
     ]
   },
   'tangle_fix': {
@@ -11670,6 +13190,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Seks knutepunkter står på en rad med mange linjer som krysser mellom dem.',
       'Trykk på to knutepunkter for å bytte plassene deres.',
       'Bring antallet av kryssinger ned på 0 for å bestå; er det fortsatt kryssinger når trekkene er brukt opp, feiler du.'
+    ],
+    ms: [
+      'Enam nod disusun dalam satu baris, dengan banyak garisan yang bersilang di antaranya',
+      'Tekan dua nod untuk menukar kedudukan mereka',
+      'Kurangkan bilangan persilangan kepada 0 untuk lulus; jika langkah habis dan masih ada persilangan, anda gagal'
+    ],
+    el: [
+      'Έξι κόμβοι σε μία σειρά, με πολλές γραμμές που διασταυρώνονται μεταξύ τους',
+      'Πατήστε δύο κόμβους για να ανταλλάξετε τις θέσεις τους',
+      'Μειώστε τις διασταυρώσεις στο 0 για να περάσετε· αν τελειώσουν οι κινήσεις και απομένει διασταύρωση, αποτυγχάνετε'
     ]
   },
   'tapa': {
@@ -11754,6 +13284,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sortér noen ruter på et 5×5-brett.',
       'I hver talfeltes åtte naboruter må de sorte rutene danne sammenhengende serier som svarer til tallene (for eksempel «1 2» = en serie på 1 rute, et mellomrom og deretter en serie på 2 ruter).',
       'Sorte ruter må henge sammen uten en sort 2×2-blokk, og talfeltene selv må ikke farges sorte; går nedtellingen på 180 sekunder ut, feiler du.'
+    ],
+    ms: [
+      'Papan 5×5; hitamkan beberapa petak',
+      'Dalam lapan jiran setiap petak nombor, petak hitam mesti membentuk segmen mengikut nombor itu (contohnya «1 2» = satu segmen 1 petak, jarak, kemudian satu segmen 2 petak)',
+      'Petak hitam mesti bersambung menjadi satu, tiada blok hitam 2×2, dan petak nombor sendiri tidak boleh dihitamkan; jika pemasa undur 180 saat mencapai sifar, anda gagal'
+    ],
+    el: [
+      'Ταμπλό 5×5· μαυρίστε μερικά κελιά',
+      'Στη γειτονιά των οκτώ κελιών κάθε αριθμητικού κελιού, τα μαύρα κελιά πρέπει να σχηματίζουν συνεχόμενα τμήματα σύμφωνα με τους αριθμούς (π.χ. «1 2» = ένα τμήμα 1 κελιού, κενό, μετά ένα τμήμα 2 κελιών)',
+      'Τα μαύρα κελιά πρέπει να είναι ενωμένα, χωρίς μαύρο μπλοκ 2×2, και τα αριθμητικά κελιά δεν μαυρίζονται· αν η αντίστροφη μέτρηση των 180 δευτερολέπτων φτάσει στο μηδέν, αποτυγχάνετε'
     ]
   },
   'tenner_grid': {
@@ -11838,6 +13378,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Brettet er 7×7 / 10×10 / 13×13 avhengig av vanskelighetsgrad; hver rad og kolonne må inneholde 0 til N-1 nøyaktig én gang.',
       'Trykk på en tom rute og deretter på et tall på tastaturet for å fylle den; trykk på samme tall igjen for å slette.',
       'Normal: fyll alle rutene på brettet uten konflikter for å bestå; 3 konflikter, og du feiler (et tall med konflikt lander aldri); antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Papan mengikut tahap kesukaran ialah 7×7 / 10×10 / 13×13; setiap baris dan lajur mesti mengandungi 0 hingga N-1 masing-masing sekali',
+      'Tekan petak kosong untuk memilihnya, kemudian tekan nombor pada papan kekunci untuk mengisinya; tekan nombor yang sama sekali lagi untuk memadam',
+      'Tahap Biasa: isi kesemua petak papan ini tanpa konflik untuk lulus; 3 konflik bermakna gagal (nombor yang berkonflik tidak akan dimasukkan); bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Το ταμπλό είναι 7×7 / 10×10 / 13×13 ανάλογα με τη δυσκολία· κάθε γραμμή και στήλη πρέπει να περιέχει 0 έως N-1 ακριβώς μία φορά',
+      'Πατήστε ένα κελί και μετά έναν αριθμό για να το συμπληρώσετε· αν πατήσετε ξανά τον ίδιο αριθμό, διαγράφεται',
+      'Κανονικό: συμπληρώστε κάθε κελί αυτού του ταμπλό χωρίς σύγκρουση για να περάσετε· 3 συγκρούσεις και αποτυγχάνετε (ένας αριθμός που συγκρούεται δεν τοποθετείται)· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'tents_and_trees': {
@@ -11922,6 +13472,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På et 6×6-brett må hvert tre ha nøyaktig ett telt ved siden av seg.',
       'Telt kan ikke stå ved siden av hverandre – verken vannrett, loddrett eller diagonalt.',
       'Tallene utenfor brettet angir samlet antall telt i den raden eller kolonnen; når alt stemmer, har du bestått, og 3 ulovlige plasseringer betyr feil.'
+    ],
+    ms: [
+      'Di papan 6×6, setiap pokok mesti mempunyai tepat satu khemah di sisinya',
+      'Khemah tidak boleh bersebelahan antara satu sama lain — sama ada atas bawah, kiri kanan atau menyerong',
+      'Nombor di tepi baris dan lajur ialah jumlah khemah dalam baris/lajur itu; penuhi semuanya untuk lulus, dan 3 letakan tidak sah bermakna gagal'
+    ],
+    el: [
+      'Σε ταμπλό 6×6, κάθε δέντρο χρειάζεται ακριβώς μία σκηνή δίπλα του',
+      'Οι σκηνές δεν επιτρέπεται να εφάπτονται — ούτε οριζόντια, ούτε κάθετα, ούτε διαγώνια',
+      'Οι αριθμοί στις άκρες δίνουν το σύνολο των σκηνών σε κάθε γραμμή/στήλη· ικανοποιήστε τα όλα για να περάσετε και 3 μη νόμιμες τοποθετήσεις σημαίνουν αποτυχία'
     ]
   },
   'water_sort': {
@@ -12006,6 +13566,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fargene ligger lag på lag i reagensglassene.',
       'Trykk på ett reagensglass for å velge det, og trykk deretter på et annet for å helle det øverste laget over (bare til samme farge eller et tomt glass).',
       'Få hvert reagensglass ned til én enkelt farge for å bestå; kan ingenting flyttes, feiler du.'
+    ],
+    ms: [
+      'Warna-warna dalam tabung uji tersusun berlapis-lapis',
+      'Tekan satu tabung untuk memilihnya, kemudian tekan tabung lain untuk menuangkan lapisan paling atas ke sana (hanya diterima jika warna sama atau tabung kosong)',
+      'Setiap tabung hanya tinggal satu warna bermakna lulus; jika tiada satu langkah pun boleh dibuat, anda gagal'
+    ],
+    el: [
+      'Τα χρώματα στους δοκιμαστικούς σωλήνες είναι στρωμένα σε επίπεδα',
+      'Πατήστε έναν σωλήνα για να τον επιλέξετε και μετά άλλον για να ρίξετε το επάνω στρώμα — μόνο σε ίδιο χρώμα ή σε άδειο σωλήνα',
+      'Κάθε σωλήνας πρέπει να μείνει με ένα χρώμα για να περάσετε· αν δεν κινείται τίποτα, αποτυγχάνετε'
     ]
   },
   'yajilin': {
@@ -12090,6 +13660,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på hvite ruter for å gjøre dem sorte.',
       'Ledetrådsruter med piler kan ikke fjernes – de forteller hvor mange sorte ruter som ligger i den retningen.',
       'Løs alle 4 oppgavene som gyldige løkker for å bestå.'
+    ],
+    ms: [
+      'Tekan petak putih untuk menghitamkannya',
+      'Petak petunjuk dengan anak panah tidak boleh dibatalkan; ia memberitahu berapa banyak petak hitam dalam arah itu',
+      'Selesaikan kesemua 4 soalan sebagai gelung yang sah untuk lulus'
+    ],
+    el: [
+      'Πατήστε λευκά κελιά για να τα μαυρίσετε',
+      'Οι ενδείξεις με βέλος δεν ακυρώνονται — η καθεμία λέει πόσα μαύρα κελιά βρίσκονται προς εκείνη την κατεύθυνση',
+      'Ολοκληρώστε και τους 4 γρίφους ως νόμιμους βρόχους για να περάσετε'
     ]
   },
   'algebraic_balance': {
@@ -12174,6 +13754,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På skjermen står en lineær ligning med én ukjent, formet som a·x + b = c (det kan også stå et minustegn).',
       'Finn x og trykk på løsningen blant 4 kandidatverdier.',
       'Normal: 10 spørsmål i alt – få minst 7 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Satu persamaan linear satu pemboleh ubah muncul di skrin, dalam bentuk a·x + b = c (mungkin juga ada tanda tolak)',
+      'Antara 4 nilai calon, tekan penyelesaian bagi x',
+      'Tahap Biasa: 10 soalan kesemuanya, jawab betul 7 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια γραμμική εξίσωση μίας μεταβλητής, της μορφής a·x + b = c (μπορεί να έχει και μείον)',
+      'Από 4 υποψήφιες τιμές, πατήστε τη λύση του x',
+      'Κανονικό: 10 ερωτήσεις συνολικά, χρειάζονται τουλάχιστον 7 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'arithmetic_chain': {
@@ -12258,6 +13848,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Start fra et gitt tall, og trykk deretter på regnetegn etter hverandre, høyst 4 steg.',
       'Hver gang du trykker på et regnetegn, endres den aktuelle verdien etter det.',
       'Normal: få resultatet til å lande nøyaktig på måltallet; klar 4 av 5 nivåer for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Mula dari satu nombor permulaan dan tekan operator satu demi satu, paling banyak 4 langkah',
+      'Setiap kali anda menekan satu operator, nombor semasa berubah mengikutnya sekali',
+      'Tahap Biasa: buat keputusan mendarat tepat pada nombor sasaran; lulus 4 daripada 5 tahap untuk menamatkan permainan; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ξεκινήστε από έναν αρχικό αριθμό και πατήστε τελεστές ο έναν μετά τον άλλο, το πολύ 4 βήματα',
+      'Κάθε φορά που πατάτε έναν τελεστή, η τρέχουσα τιμή αλλάζει σύμφωνα με αυτόν',
+      'Κανονικό: κάντε το αποτέλεσμα να πέσει ακριβώς στον αριθμό στόχο· περάστε 4 από τις 5 πίστες για να προχωρήσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'balance_scale': {
@@ -12342,6 +13942,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gjenstanden som skal veies, ligger på venstre skål, og vekten er oppgitt.',
       'Velg selv loddene til høyre skål – trykk én gang for å legge på, og trykk igjen for å ta tilbake.',
       'Loddene på høyre skål må være nøyaktig lik gjenstandens vekt for å bestå; klar nivåets antall runder (4 / 5 / 7 runder) for å bestå; overbelastes høyre skål i en enkelt runde, tipper vekten straks, og du feiler på stedet.'
+    ],
+    ms: [
+      'Objek yang hendak ditimbang berada di atas dulang kiri, dan beratnya telah ditanda',
+      'Anda sendiri memilih pemberat untuk dulang kanan — tekan sekali untuk meletakkannya, tekan lagi untuk mengambilnya semula',
+      'Jika jumlah pemberat di dulang kanan tepat sama dengan berat objek, anda lulus satu tahap; lulus berturut-turut sebanyak bilangan tahap untuk tahap ini (4 / 5 / 7 tahap) untuk menamatkan permainan; jika dalam mana-mana tahap dulang kanan terlebih berat, neraca terus terbalik dan anda gagal serta-merta'
+    ],
+    el: [
+      'Το αντικείμενο που ζυγίζεται βρίσκεται στο αριστερό ταψί και το βάρος του είναι σημειωμένο',
+      'Φορτώστε μόνοι σας τα σταθμά στο δεξιό ταψί — πατήστε μία φορά για να το βάλετε και ξανά για να το πάρετε πίσω',
+      'Όταν τα σταθμά στο δεξιό ταψί ισούνται ακριβώς με το βάρος του αντικειμένου, περνάτε την πίστα· περάστε συνεχόμενα όσες πίστες ορίζει το επίπεδο (4 / 5 / 7 πίστες) για να ολοκληρώσετε· αν σε οποιαδήποτε πίστα το δεξιό ταψί είναι υπερφορτωμένο, η ζυγαριά γέρνει αμέσως και αποτυγχάνετε επί τόπου'
     ]
   },
   'base_conversion_run': {
@@ -12426,6 +14036,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Konverter frem og tilbake mellom desimal og binær, oktal eller heksadesimal.',
       'Velg ett av fire svar; riktige svar gir kombopoeng, gale koster 3 sekunder.',
       'Få nok riktige for å bestå (antall spørsmål og tidsgrensen avhenger av vanskelighetsgraden); går tiden ut før målet er nådd, feiler du.'
+    ],
+    ms: [
+      'Tukar antara perpuluhan dengan perduaan, perlapanan dan perenambelasan',
+      'Jawab satu daripada empat pilihan; jawapan betul menambah mata kombo, jawapan salah menolak 3 saat',
+      'Jawab cukup banyak soalan dengan betul untuk lulus (bilangan soalan dan had masa berubah mengikut tahap kesukaran); jika masa tamat sebelum mencapai sasaran, anda gagal'
+    ],
+    el: [
+      'Μετατρέψτε μεταξύ δεκαδικού και δυαδικού, οκταδικού ή δεκαεξαδικού συστήματος',
+      'Απαντήστε μία από τέσσερις επιλογές· οι σωστές απαντήσεις χτίζουν κόμπο και οι λάθος αφαιρούν 3 δευτερόλεπτα',
+      'Δώστε αρκετές σωστές απαντήσεις για να περάσετε (ο αριθμός ερωτήσεων και το χρονικό όριο αλλάζουν ανάλογα με τη δυσκολία)· αν τελειώσει ο χρόνος πριν φτάσετε στον στόχο, αποτυγχάνετε'
     ]
   },
   'binary_code': {
@@ -12510,6 +14130,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et måltall vises (desimalt 1–255).',
       'Tenk de 8 bitbryterne for å bygge det – hver bryter er én binær bit.',
       'Er det riktig, går du automatisk videre til neste nivå; klar 6 nivåer innen tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
+    ],
+    ms: [
+      'Satu nombor sasaran diberi (perpuluhan 1~255)',
+      'Hidupkan 8 suis bit untuk membentuknya — setiap suis ialah satu bit perduaan',
+      'Jika betul, anda terus mara ke tahap seterusnya; lengkapkan 6 tahap dengan betul dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran)'
+    ],
+    el: [
+      'Δίνεται ένας αριθμός στόχος (δεκαδικός 1~255)',
+      'Ανάψτε 8 διακόπτες bit για να τον σχηματίσετε — κάθε διακόπτης είναι ένα δυαδικό ψηφίο',
+      'Με σωστό αποτέλεσμα προχωράτε αυτόματα στην επόμενη πίστα· περάστε 6 πίστες σωστά μέσα στον χρόνο για να ολοκληρώσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
     ]
   },
   'binomial_match': {
@@ -12594,6 +14224,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gitt (a+b)ⁿ: venstre kolonne har 4 ledd aᵏb^(n−k), og højre kolonne har de 4 tilhørende koeffisientene i tilfeldig rekkefølge.',
       'Trykk på ett til venstre og ett til høyre – et riktig par låses fast.',
       'Match alle 4 parene for å bestå; 3 feil, og du feiler.'
+    ],
+    ms: [
+      'Diberi (a+b)ⁿ; lajur kiri mengandungi 4 sebutan kembangan aᵏb^(n−k) dan lajur kanan mengandungi 4 pekali yang dikocok',
+      'Tekan satu di kiri dan satu di kanan; jika pasangan betul, ia dikunci',
+      'Padankan kesemua 4 pasangan untuk lulus; 3 kesilapan bermakna gagal'
+    ],
+    el: [
+      'Δίνεται το (a+b)ⁿ· η αριστερή στήλη έχει 4 όρους ανάπτυξης aᵏb^(n−k) και η δεξιά στήλη τους 4 συντελεστές ανακατεμένους',
+      'Πατήστε έναν από αριστερά και έναν από δεξιά — αν το ζευγάρι είναι σωστό, κλειδώνει',
+      'Ταιριάξτε και τα 4 ζευγάρια για να περάσετε· 3 λάθη και αποτυγχάνετε'
     ]
   },
   'calculation_sprint': {
@@ -12678,6 +14318,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hoderegning med pluss, minus, gange og dele – det ene spørsmålet etter det andre.',
       'Velg ett av fire svar; riktige svar gir kombopoeng, gale koster 3 sekunder.',
       'Få 15 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden); er du ikke i mål når tiden går ut, feiler du.'
+    ],
+    ms: [
+      'Aritmetik mental tambah, tolak, darab dan bahagi, soalan demi soalan',
+      'Jawab satu daripada empat pilihan; jawapan betul menambah mata kombo, jawapan salah menolak 3 saat',
+      'Jawab betul 15 soalan dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran); jika masa tamat sebelum mencapai sasaran, anda gagal'
+    ],
+    el: [
+      'Νοητική αριθμητική με πρόσθεση, αφαίρεση, πολλαπλασιασμό και διαίρεση, τη μία ερώτηση μετά την άλλη',
+      'Απαντήστε μία από τέσσερις επιλογές· οι σωστές απαντήσεις χτίζουν κόμπο και οι λάθος αφαιρούν 3 δευτερόλεπτα',
+      'Δώστε 15 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· αν τελειώσει ο χρόνος πριν φτάσετε στον στόχο, αποτυγχάνετε'
     ]
   },
   'collatz': {
@@ -12762,6 +14412,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Start fra et tilfeldig tall, og velg det riktige neste leddet blant 4 kandidater ved hvert steg.',
       'Regelen er enkel: partall divideres med 2, oddetall ganges med 3 og 1 legges til.',
       'Nå 1 for å bestå; 3 feil, og du feiler.'
+    ],
+    ms: [
+      'Mula dari titik permulaan rawak; setiap langkah, pilih sebutan seterusnya yang betul daripada 4 calon',
+      'Peraturannya mudah: nombor genap dibahagi 2, nombor ganjil didarab 3 kemudian ditambah 1',
+      'Teruskan hingga mencapai 1 untuk lulus; 3 kesilapan bermakna gagal'
+    ],
+    el: [
+      'Ξεκινήστε από έναν τυχαίο αριθμό και σε κάθε βήμα διαλέξτε τον σωστό επόμενο όρο ανάμεσα σε 4 υποψηφίους',
+      'Ο κανόνας είναι απλός: ο άρτιος διαιρείται με το 2, ο περιττός πολλαπλασιάζεται επί 3 και προστίθεται 1',
+      'Φτάστε στο 1 για να περάσετε· 3 λάθη και αποτυγχάνετε'
     ]
   },
   'countdown_math': {
@@ -12846,6 +14506,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på et tall → trykk på et regnetegn → trykk på et nytt tall, og regn deg steg for steg frem til måltallet.',
       'Måltallet vises øverst på skjermen; mellomresultater bevares og brukes i neste regneoperasjon.',
       'Løs minst 3 oppgaver før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
+    ],
+    ms: [
+      'Tekan satu nombor → tekan satu operator → tekan satu nombor lagi, dan kira nombor sasaran langkah demi langkah',
+      'Nombor sasaran dipaparkan di bahagian atas skrin; hasil perantaraan disimpan untuk pengiraan seterusnya',
+      'Selesaikan sekurang-kurangnya 3 soalan dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran)'
+    ],
+    el: [
+      'Πατήστε έναν αριθμό → έναν τελεστή → άλλον έναν αριθμό και υπολογίστε βήμα-βήμα τον αριθμό στόχο',
+      'Ο αριθμός στόχος εμφανίζεται στο πάνω μέρος της οθόνης και τα ενδιάμεσα αποτελέσματα διατηρούνται για τη συνέχεια',
+      'Λύστε τουλάχιστον 3 ερωτήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
     ]
   },
   'crypto_arithmetic': {
@@ -12930,6 +14600,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'I en loddrett sum står hver bokstav for et siffer, og samme bokstav er alltid samme siffer.',
       'Tildel fem bokstaver fem forskjellige sifre, og husk at et flersifret tall ikke kan begynne med 0.',
       'Normal: løs minst 4 av de 5 oppgavene for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Dalam satu operasi menegak, setiap huruf mewakili satu digit, dan huruf yang sama mewakili digit yang sama',
+      'Berikan lima huruf digit yang berbeza antara satu sama lain, dan digit pertama nombor berbilang digit tidak boleh 0',
+      'Tahap Biasa: selesaikan 4 daripada 5 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Σε μια κάθετη πράξη, κάθε γράμμα αντιπροσωπεύει ένα ψηφίο και το ίδιο γράμμα αντιπροσωπεύει πάντα το ίδιο ψηφίο',
+      'Αναθέστε στα πέντε γράμματα διαφορετικά ψηφία μεταξύ τους, και το πρώτο ψηφίο ενός πολυψήφιου αριθμού δεν μπορεί να είναι 0',
+      'Κανονικό: λύστε τουλάχιστον 4 από τις 5 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'digit_swap_eq': {
@@ -13014,6 +14694,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På skjermen står flere ligninger med ombyttede sifre, slik at de er gale.',
       'Trykk på to sifferbrikker for å bytte plassene deres.',
       'Rett ligningene – få minst 5 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
+    ],
+    ms: [
+      'Di skrin terdapat beberapa persamaan salah yang «digitnya telah ditukar»',
+      'Tekan dua petak digit untuk menukar kedudukan mereka',
+      'Betulkan persamaan; betulkan 5 atau lebih dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran)'
+    ],
+    el: [
+      'Στην οθόνη υπάρχουν μερικές λανθασμένες εξισώσεις με «ανταλλαγμένα ψηφία»',
+      'Πατήστε δύο πλακίδια ψηφίων για να ανταλλάξετε τις θέσεις τους',
+      'Διορθώστε τις εξισώσεις· διορθώστε τουλάχιστον 5 μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
     ]
   },
   'divisibility_dash': {
@@ -13098,6 +14788,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et tall og en divisor vises sammen.',
       'Avgjør raskt om det går opp, eller ikke.',
       'Få minst 12 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
+    ],
+    ms: [
+      'Di skrin terdapat satu nombor dan satu pembahagi',
+      'Tentukan dengan cepat sama ada «boleh dibahagi tepat» atau «tidak boleh dibahagi tepat»',
+      'Jawab betul 12 soalan atau lebih dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran)'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζονται ένας αριθμός και ένας διαιρέτης',
+      'Αποφασίστε γρήγορα αν «διαιρείται ακριβώς» ή «δεν διαιρείται ακριβώς»',
+      'Δώστε τουλάχιστον 12 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
     ]
   },
   'exponent_tower': {
@@ -13182,6 +14882,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et potenstårn a^(b^c) vises på skjermen.',
       'Regn ut verdien, og velg den blant 4 kandidater.',
       'Normal: husk at det regnes ovenfra og ned: først b^c, og deretter a opphøyd i det. Få minst 6 av 8 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Di skrin terdapat menara kuasa a^(b^c)',
+      'Kira nilainya dan pilih satu daripada 4 calon',
+      'Tahap Biasa: perhatikan bahawa ia dikira dari atas ke bawah: kira b^c dahulu, kemudian jadikannya eksponen. Jawab betul 6 daripada 8 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται ένας πύργος δυνάμεων a^(b^c)',
+      'Υπολογίστε την τιμή του και διαλέξτε μία από 4 επιλογές',
+      'Κανονικό: προσοχή, υπολογίζεται από πάνω προς τα κάτω: πρώτα το b^c και μετά αυτό γίνεται ο εκθέτης. Τουλάχιστον 6 σωστές από 8 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'factor_finder': {
@@ -13266,6 +14976,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et tall n vises på skjermen med 12 kandidattall nedenfor.',
       'Trykk på alle faktorene i n; treffer du et tall som ikke er en faktor, koster det ett liv.',
       'Klar alle 4 nivåene før du mister de 3 livene dine for å bestå.'
+    ],
+    ms: [
+      'Di skrin ada satu nombor n, dengan 12 petak nombor calon di bawahnya',
+      'Tekan semua faktor bagi n; memilih nombor yang bukan faktor menolak satu nyawa',
+      'Lengkapkan kesemua 4 tahap dengan 3 nyawa untuk lulus'
+    ],
+    el: [
+      'Στην οθόνη υπάρχει ένας αριθμός n, με 12 κελιά υποψήφιων αριθμών από κάτω',
+      'Πατήστε όλους τους διαιρέτες του n· αν πατήσετε αριθμό που δεν είναι διαιρέτης, χάνετε μία ζωή',
+      'Περάστε και τις 4 πίστες με 3 ζωές για να ολοκληρώσετε'
     ]
   },
   'fibonacci_merge': {
@@ -13350,6 +15070,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på to tilstøtende ruter.',
       'Hvis summen av de to tallene også er et fibonaccitall, smelter de sammen til summen, og den andre ruten får et nytt tall.',
       'Få 21 ved å smelte sammen for å bestå; 3 feil, og du feiler.'
+    ],
+    ms: [
+      'Tekan dua petak bersebelahan',
+      'Jika jumlah kedua-dua nombor itu juga nombor Fibonacci, ia bercantum menjadi jumlah tersebut, dan petak satu lagi diisi nombor baharu',
+      'Gabungkan hingga mendapat 21 untuk lulus; 3 kesilapan bermakna gagal'
+    ],
+    el: [
+      'Πατήστε δύο γειτονικά κελιά',
+      'Αν το άθροισμα των δύο αριθμών είναι επίσης αριθμός Φιμπονάτσι, ενώνονται σε αυτό το άθροισμα και το άλλο κελί παίρνει έναν νέο αριθμό',
+      'Συνδυάστε τους μέχρι να φτάσετε στο 21 για να περάσετε· 3 λάθη και αποτυγχάνετε'
     ]
   },
   'fraction_match': {
@@ -13434,6 +15164,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 kort danner 4 par – hvert par er 2 brøker med samme verdi (for eksempel 1/2 og 2/4).',
       'Snu to kort om gangen; et match låses fast.',
       'Match alle 4 parene før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden); går tiden ut, feiler du.'
+    ],
+    ms: [
+      '8 kad berpasangan dua-dua, dan setiap pasangan ialah dua pecahan yang sama nilai (contohnya 1/2 dan 2/4)',
+      'Setiap kali buka dua kad; jika padan, ia dikunci',
+      'Padankan kesemua 4 pasangan dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran); jika masa tamat, anda gagal'
+    ],
+    el: [
+      '8 κάρτες σχηματίζουν τέσσερα ζευγάρια — κάθε ζευγάρι είναι δύο ισοδύναμα κλάσματα (π.χ. 1/2 και 2/4)',
+      'Γυρίστε δύο κάρτες τη φορά· αν ταιριάξουν, κλειδώνουν',
+      'Ταιριάξτε και τα 4 ζευγάρια μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· αν λήξει ο χρόνος, αποτυγχάνετε'
     ]
   },
   'inequality_dash': {
@@ -13518,6 +15258,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En ulikhet ax + c ⋚ k vises.',
       'Løs den til et område for x, og velg ett av fire svar.',
       'Få 8 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden); er du ikke i mål når tiden er ute, feiler du.'
+    ],
+    ms: [
+      'Di skrin terdapat satu ketaksamaan ax + c ⋚ k',
+      'Selesaikannya menjadi julat bagi x, dan pilih satu daripada empat',
+      'Jawab betul 8 soalan dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran); jika masa tamat sebelum mencapai sasaran, anda gagal'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια ανίσωση ax + c ⋚ k',
+      'Λύστε την ως εύρος τιμών για το x και διαλέξτε μία από τέσσερις απαντήσεις',
+      'Δώστε 8 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· αν τελειώσει ο χρόνος πριν φτάσετε στον στόχο, αποτυγχάνετε'
     ]
   },
   'magic_squares': {
@@ -13602,6 +15352,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 ruter mangler i et 3×3-magisk kvadrat – velg tall fra brettet for å fylle dem.',
       'Når det er fylt, kontrolleres det om alle åtte linjer (3 rader + 3 kolonner + 2 diagonaler) har samme sum.',
       'Klar 3 nivåer før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden); går tiden ut, eller gjør du 4 feil, feiler du.'
+    ],
+    ms: [
+      '4 petak telah dikeluarkan daripada segi empat ajaib 3×3; pilih nombor daripada dulang untuk mengisinya semula',
+      'Selepas penuh, ia akan menyemak sama ada jumlah kelapan-lapan garisan (3 baris + 3 lajur + 2 pepenjuru) adalah sama',
+      'Lulus 3 tahap dalam had masa untuk menamatkan permainan (had masa berubah mengikut tahap kesukaran); jika masa tamat atau tersalah 4 kali, anda gagal'
+    ],
+    el: [
+      '4 κελιά λείπουν από ένα μαγικό τετράγωνο 3×3 — διαλέξτε αριθμούς από τον δίσκο για να τα συμπληρώσετε',
+      'Αφού συμπληρωθεί, ελέγχεται αν και οι οκτώ γραμμές (3 σειρές + 3 στήλες + 2 διαγώνιοι) έχουν το ίδιο άθροισμα',
+      'Περάστε 3 πίστες μέσα στον χρόνο για να ολοκληρώσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· αν λήξει ο χρόνος ή κάνετε 4 λάθη, αποτυγχάνετε'
     ]
   },
   'mental_abacus': {
@@ -13686,6 +15446,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En rekke tall legges sammen og trekkes fra på rad (stilt opp som perler på en kuleramme).',
       'Regn ut det endelige resultatet i hodet for en kjede av fem tall som legges sammen og trekkes fra.',
       'Velg ett av fire svar; få 8 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
+    ],
+    ms: [
+      'Di skrin terdapat satu rentetan nombor yang ditambah dan ditolak berturut-turut (disusun seperti biji sempoa)',
+      'Kira secara mental hasil akhir bagi lima nombor yang ditambah dan ditolak berturut-turut',
+      'Jawab satu daripada empat pilihan; jawab betul 8 soalan dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran)'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια σειρά αριθμών που προστίθενται και αφαιρούνται διαδοχικά (τοποθετημένοι σαν χάντρες αβάκου)',
+      'Υπολογίστε νοητικά το τελικό αποτέλεσμα πέντε αριθμών που προστίθενται και αφαιρούνται διαδοχικά',
+      'Απαντήστε μία από τέσσερις επιλογές· δώστε 8 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
     ]
   },
   'mental_calendar': {
@@ -13770,6 +15540,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En dato vises (en vilkårlig dag mellom 1995 og 2035).',
       'Velg blant de sju ukedagene hvilken ukedag det egentlig var.',
       'Få 6 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
+    ],
+    ms: [
+      'Satu tarikh diberi (mana-mana hari antara tahun 1995 hingga 2035)',
+      'Antara tujuh hari dalam seminggu, pilih hari yang sebenarnya untuk tarikh itu',
+      'Jawab betul 6 soalan dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran)'
+    ],
+    el: [
+      'Δίνεται μια ημερομηνία (οποιαδήποτε ημέρα μεταξύ του 1995 και του 2035)',
+      'Από τις επτά ημέρες της εβδομάδας, διαλέξτε ποια ημέρα ήταν πραγματικά',
+      'Δώστε 6 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
     ]
   },
   'modulo_clock': {
@@ -13854,6 +15634,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klokken er N – hva er klokken om M timer (eller M timer siden)?',
       'Regn modulo 12 – passerer du 12, ruller klokken rundt.',
       'Normal: 8 spørsmål med 4 svar hver; få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Sekarang pukul N; pukul berapa M jam kemudian (atau M jam sebelum ini)?',
+      'Kira mengikut modulo 12 — selepas 12 ia berpusing semula',
+      'Tahap Biasa: jawab satu daripada empat pilihan, jumlah 8 soalan; jawab betul 6 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Τώρα είναι N η ώρα — τι ώρα θα είναι σε M ώρες (ή πριν από M ώρες);',
+      'Υπολογίστε με modulo 12 — μετά το 12 ο κύκλος ξαναρχίζει',
+      'Κανονικό: 8 ερωτήσεις με τέσσερις επιλογές η καθεμία· τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'number_bonds': {
@@ -13938,6 +15728,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et måltall skal deles i to deler.',
       'Den ene delen er gitt – velg den manglende delen blant fire alternativer.',
       'Normal: 10 spørsmål i alt; få minst 8 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Satu nombor sasaran perlu dipecahkan kepada dua bahagian',
+      'Satu bahagian telah diberi; lengkapkan bahagian yang satu lagi daripada empat pilihan',
+      'Tahap Biasa: 10 soalan kesemuanya, jawab betul 8 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ένας αριθμός στόχος πρέπει να χωριστεί σε δύο μέρη',
+      'Το ένα μέρος δίνεται ήδη — συμπληρώστε το άλλο μέρος από τέσσερις επιλογές',
+      'Κανονικό: 10 ερωτήσεις συνολικά, τουλάχιστον 8 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'numerical_estimation': {
@@ -14022,6 +15822,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et regnestykke med gange, dele eller prosent vises.',
       'Du trenger ikke den nøyaktige verdien – velg det nærmeste anslaget blant fire alternativer.',
       'Antall spørsmål avhenger av vanskelighetsgraden (6 / 8 / 10); rundt 70 % riktige gir bestått.'
+    ],
+    ms: [
+      'Satu ungkapan darab, bahagi atau peratus diberi',
+      'Tidak perlu mengira nilai tepat — pilih anggaran terdekat daripada empat pilihan',
+      'Bilangan soalan mengikut tahap kesukaran (6 / 8 / 10 soalan), dan jawab betul kira-kira tujuh puluh peratus untuk lulus'
+    ],
+    el: [
+      'Δίνεται μια παράσταση πολλαπλασιασμού, διαίρεσης ή ποσοστού',
+      'Δεν χρειάζεται ακριβής τιμή — διαλέξτε την πιο κοντινή εκτίμηση από τέσσερις επιλογές',
+      'Ο αριθμός ερωτήσεων εξαρτάται από τη δυσκολία (6 / 8 / 10 ερωτήσεις)· χρειάζονται περίπου εβδομήντα τοις εκατό σωστές για να περάσετε'
     ]
   },
   'percentage_peak': {
@@ -14106,6 +15916,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Besvar prosentoppgaver på rad før tiden går ut: finn en prosentdel, eller finn andelen (tidsgrensen avhenger av vanskelighetsgraden).',
       'Fire svar hver gang.',
       'Få 12 riktige for å bestå; når tiden går ut uten å nå målet, feiler du.'
+    ],
+    ms: [
+      'Jawab soalan peratus berturut-turut dalam had masa: cari berapa peratus, atau cari bahagian peratusannya (had masa berubah mengikut tahap kesukaran)',
+      'Jawab satu daripada empat pilihan',
+      'Jawab betul 12 soalan untuk lulus; jika masa tamat sebelum mencapai sasaran, anda gagal'
+    ],
+    el: [
+      'Απαντήστε συνεχόμενα ερωτήσεις ποσοστών μέσα στον χρόνο — βρείτε ένα ποσοστό ή βρείτε το μερίδιο (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)',
+      'Απαντήστε μία από τέσσερις επιλογές',
+      'Δώστε 12 σωστές απαντήσεις για να περάσετε· αν μηδενιστεί ο χρόνος χωρίς να φτάσετε στον στόχο, αποτυγχάνετε'
     ]
   },
   'algebraic_inequality_solver': {
@@ -14190,6 +16010,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På skjermen står en lineær ulikhet med én ukjent.',
       'Finn løsningsmengden, og trykk på den riktige av 4 løsningsmengder.',
       'Antall spørsmål avhenger av vanskelighetsgraden (10 på Normal); rundt 70 % riktige gir bestått.'
+    ],
+    ms: [
+      'Di skrin terdapat satu ketaksamaan linear satu pemboleh ubah',
+      'Kira set penyelesaiannya, dan tekan yang betul antara 4 set penyelesaian',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa: 10 soalan); jawab betul kira-kira tujuh puluh peratus untuk lulus'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια γραμμική ανίσωση μίας μεταβλητής',
+      'Βρείτε το σύνολο λύσεων και πατήστε το σωστό ανάμεσα σε 4 σύνολα λύσεων',
+      'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 10 ερωτήσεις)· χρειάζονται περίπου επτά στις δέκα σωστές για να περάσετε'
     ]
   },
   'base_shift': {
@@ -14274,6 +16104,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'I base b forskyver man et tall «k plasser til venstre», altså legger til k nuller (0-er) på slutten.',
       'Velg dens tilsvarende desimalverdi – å legge til k nuller (0-er) tilsvarer å gange med b i den k-te potens.',
       'Normal: 4 svar, 10 spørsmål; få minst 7 riktige for å bestå, men 3 gale svar, og du feiler; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Dalam asas b, «gerakkan satu nombor ke kiri k digit», iaitu menambah k biji 0 di hujungnya',
+      'Pilih nilai perpuluhannya — menambah k biji 0 sama dengan mendarab dengan b kuasa k',
+      'Tahap Biasa: empat pilihan, jawab betul 7 daripada 10 soalan atau lebih untuk lulus; tetapi 3 jawapan salah bermakna gagal; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Στη βάση b, «μετακινήστε έναν αριθμό αριστερά κατά k θέσεις», δηλαδή προσθέστε k μηδενικά (0) στο τέλος του',
+      'Διαλέξτε τη δεκαδική του τιμή — η προσθήκη k μηδενικών (0) ισοδυναμεί με πολλαπλασιασμό επί b στη δύναμη k',
+      'Κανονικό: τέσσερις επιλογές, 10 ερωτήσεις· τουλάχιστον 7 σωστές για να περάσετε, αλλά 3 λάθη και αποτυγχάνετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'binary_matrix_rank': {
@@ -14358,6 +16198,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En 4×4-matrise av 0-er og 1-ere vises.',
       'Finn rangen dens over GF(2) – antallet av ikke-null rader etter gauss-eliminasjon.',
       'Normal: over GF(2) er eliminasjon bare bitvis XOR; 4 svar, 8 spørsmål, få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Satu matriks 0/1 bersaiz 4×4 diberi',
+      'Kira pangkatnya di bawah modulo 2 (GF(2)), iaitu bilangan baris bukan sifar selepas penyingkiran Gauss',
+      'Tahap Biasa: di bawah modulo 2, «membatalkan lajur yang sama» ialah XOR bitwise; empat pilihan, jawab betul 6 daripada 8 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Δίνεται ένας πίνακας 4×4 με 0 και 1',
+      'Βρείτε την τάξη του modulo 2 (GF(2)), δηλαδή τον αριθμό των μη μηδενικών γραμμών μετά την απαλοιφή Γκάους',
+      'Κανονικό: modulo 2 η «απαλοιφή ίδιας στήλης» είναι απλώς bitwise XOR· τέσσερις επιλογές, 8 ερωτήσεις, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'binary_scale_balance': {
@@ -14442,6 +16292,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Høyre skål har bare ett lodd av hver: 1, 2, 4, 8, 16, 32 og 64.',
       'Hvert lodd er «på = 1, av = 0»; sett bryterne slik at summen passer nøyaktig til gjenstandens vekt.',
       'Klar nivåets antall runder på rad (4 / 6 / 8 runder) for å bestå; overbelastes noen av dem, tipper vekten straks, og du feiler på stedet.'
+    ],
+    ms: [
+      'Dulang kanan hanya mempunyai satu pemberat bagi setiap nilai 1, 2, 4, 8, 16, 32 dan 64',
+      'Setiap pemberat «diletak = 1, tidak diletak = 0»; tetapkan suis supaya jumlahnya tepat sama dengan berat objek',
+      'Lulus berturut-turut sebanyak bilangan tahap untuk tahap ini (4 / 6 / 8 tahap) untuk menamatkan permainan; jika dalam mana-mana tahap terlebih berat, neraca terus terbalik dan anda gagal serta-merta'
+    ],
+    el: [
+      'Το δεξιό ταψί έχει μόνο από ένα σταθμά για τις τιμές 1, 2, 4, 8, 16, 32 και 64',
+      'Κάθε σταθμά «μέσα = 1, έξω = 0»· ρυθμίστε τους διακόπτες ώστε το σύνολο να ισούται ακριβώς με το βάρος του αντικειμένου',
+      'Περάστε συνεχόμενα όσες πίστες ορίζει το επίπεδο (4 / 6 / 8 πίστες) για να ολοκληρώσετε· αν σε οποιαδήποτε πίστα υπερφορτωθεί, η ζυγαριά γέρνει αμέσως και αποτυγχάνετε επί τόπου'
     ]
   },
   'common_denominator': {
@@ -14526,6 +16386,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'To brøker vises.',
       'Velg deres minste felles nevner (minste felles multiplum = de to nevnerne ganget sammen ÷ største felles divisor).',
       'Normal: fire svar, og etterpå vises brøkene med felles nevner; få minst 6 av 8 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Dua pecahan diberi',
+      'Pilih penyebut sepunya terkecil bagi kedua-duanya (gandaan sepunya terkecil = hasil darab kedua-dua penyebut ÷ faktor sepunya terbesar)',
+      'Tahap Biasa: empat pilihan, dan selepas memilih, hasil penyamaan penyebut akan turut dipaparkan; jawab betul 6 daripada 8 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Δίνονται δύο κλάσματα',
+      'Διαλέξτε τον ελάχιστο κοινό παρονομαστή τους (το ελάχιστο κοινό πολλαπλάσιο = γινόμενο των δύο παρονομαστών ÷ τον μέγιστο κοινό διαιρέτη)',
+      'Κανονικό: τέσσερις επιλογές και μετά την επιλογή εμφανίζονται και τα κλάσματα με κοινό παρονομαστή· τουλάχιστον 6 σωστές από 8 για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'fraction_matcher': {
@@ -14610,6 +16480,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Én brøk vises.',
       'Velg den brøken blant fire som har samme verdi (for eksempel 1/2 og 2/4).',
       'Normal: 8 spørsmål i alt; få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Satu pecahan diberi',
+      'Daripada empat pecahan, pilih yang sama nilai dengannya (contohnya 1/2 dan 2/4)',
+      'Tahap Biasa: 8 soalan kesemuanya, jawab betul 6 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Δίνεται ένα κλάσμα',
+      'Από τέσσερα κλάσματα διαλέξτε αυτό που ισούται με αυτό (π.χ. 1/2 και 2/4)',
+      'Κανονικό: 8 ερωτήσεις συνολικά, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'fractional_pizza': {
@@ -14694,6 +16574,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Oppgaven viser en brøk.',
       'Tenk like mange pizzabiter som brøken viser, og trykk på «Bekreft» for å sjekke.',
       'Antall spørsmål avhenger av vanskelighetsgraden (Lett 4 / Normal 6 / Vanskelig 8); du består ved å nå grensen (3 / 5 / 7).'
+    ],
+    ms: [
+      'Soalan memberi satu pecahan',
+      'Nyalakan bilangan hirisan piza yang sama banyak dengan pecahan itu, kemudian tekan «Sahkan» untuk menilai',
+      'Bilangan soalan mengikut tahap kesukaran (Mudah 4 / Biasa 6 / Sukar 8), dan jawab betul sehingga garisan lulus (3 / 5 / 7) untuk lulus'
+    ],
+    el: [
+      'Η ερώτηση δίνει ένα κλάσμα',
+      'Ανάψτε τόσες φέτες πίτσας όσες λέει το κλάσμα και πατήστε «Επιβεβαίωση» για έλεγχο',
+      'Ο αριθμός γύρων εξαρτάται από τη δυσκολία (Εύκολο 4, Κανονικό 6, Δύσκολο 8) — φτάστε στο όριο επιτυχίας (3, 5 ή 7) για να περάσετε'
     ]
   },
   'inequality_balance_ops': {
@@ -14778,6 +16668,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På hver side av vekten står et regnestykke.',
       'Sammenlign dem, og velg det riktige: <, = eller >.',
       'Normal: 8 spørsmål i alt; få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Setiap sisi neraca mengandungi satu ungkapan',
+      'Bandingkan nilai kedua-duanya dan pilih < , = atau > yang betul',
+      'Tahap Biasa: 8 soalan kesemuanya, jawab betul 6 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Κάθε πλευρά της ζυγαριάς έχει μια παράσταση',
+      'Συγκρίνετε τα δύο και διαλέξτε το σωστό <, = ή >',
+      'Κανονικό: 8 ερωτήσεις συνολικά, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'matrix_multiplier': {
@@ -14862,6 +16762,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'To 2×2-matriser A og B vises.',
       'Finn det angitte elementet i produktet C – den relevante raden i A og kolonnen i B utheves.',
       'Få 8 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden); når klokken når null, feiler du.'
+    ],
+    ms: [
+      'Dua matriks 2×2, A dan B, diberi',
+      'Cari unsur tertentu bagi hasil darab C — baris A dan lajur B yang berkenaan akan diserlahkan',
+      'Jawab betul 8 soalan dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran); apabila masa tamat, anda gagal'
+    ],
+    el: [
+      'Δίνονται δύο πίνακες 2×2, A και B',
+      'Βρείτε ένα συγκεκριμένο στοιχείο του γινομένου C — η αντίστοιχη γραμμή του A και στήλη του B φωτίζονται',
+      'Δώστε 8 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· όταν ο χρόνος μηδενιστεί, αποτυγχάνετε'
     ]
   },
   'matrix_multiplier_match': {
@@ -14950,6 +16860,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Til venstre står 3 «A × B»-uttrykk, og nedenfor står 3 produktmatriser i tilfeldig rekkefølge.',
       'Trykk på ett til venstre og ett til høyre – et riktig par låses fast.',
       'Fullfør 3 oppgavetavler (hver med 3 par) før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
+    ],
+    ms: [
+      'Di sebelah kiri ada 3 ungkapan «A × B», dan di bawah ada 3 matriks hasil darab yang disusun secara rawak',
+      'Tekan satu di kiri dan satu di kanan; jika pasangan betul, ia dikunci',
+      'Selesaikan 3 papan soalan (setiap papan 3 pasangan) dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran)'
+    ],
+    el: [
+      'Αριστερά υπάρχουν 3 εκφράσεις «A × B» και κάτω 3 πίνακες γινομένων ανακατεμένοι',
+      'Πατήστε έναν από αριστερά και έναν από δεξιά — αν το ζευγάρι είναι σωστό, κλειδώνει',
+      'Ολοκληρώστε 3 πίνακες (ο καθένας με 3 ζευγάρια) μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
     ]
   },
   'matrix_reasoning': {
@@ -15038,6 +16958,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 3×3-tallrutenett der én rute mangler.',
       'Det tredje tallet i hver rad regnes ut fra de to første etter samme regel.',
       'Finn regelen, og fyll den manglende ruten; få 8 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
+    ],
+    ms: [
+      'Satu susunan nombor 3×3 dengan satu petak dikeluarkan',
+      'Nombor ketiga dalam setiap baris dikira daripada dua nombor pertama menggunakan peraturan yang sama',
+      'Cari peraturan itu dan isi petak yang hilang; jawab betul 8 soalan dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran)'
+    ],
+    el: [
+      'Ένα πλέγμα αριθμών 3×3 με ένα κελί να λείπει',
+      'Σε κάθε γραμμή ο τρίτος αριθμός προκύπτει από τους δύο πρώτους με τον ίδιο κανόνα',
+      'Βρείτε τον κανόνα και συμπληρώστε το κενό· δώστε 8 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
     ]
   },
   'modular_clock_arithmetic': {
@@ -15126,6 +17056,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En urskive peker på et bestemt klokkeslett.',
       'Drei den frem eller tilbake et antall timer, og velg hvor den ender (modulo 12).',
       'Få nok riktige for å bestå (antall spørsmål og tidsgrensen avhenger av vanskelighetsgraden); når klokken når null, feiler du.'
+    ],
+    ms: [
+      'Muka jam menunjuk pada satu angka',
+      'Putar ke hadapan atau ke belakang beberapa jam, dan pilih angka jam yang akhirnya ditunjuk (dikira modulo 12)',
+      'Jawab cukup banyak soalan dengan betul untuk lulus (bilangan soalan dan had masa berubah mengikut tahap kesukaran); apabila masa tamat, anda gagal'
+    ],
+    el: [
+      'Ένα ρολόι δείχνει κάποια ώρα',
+      'Προχωρήστε ή γυρίστε πίσω ορισμένες ώρες και διαλέξτε πού καταλήγει ο δείκτης (modulo 12)',
+      'Δώστε αρκετές σωστές απαντήσεις για να περάσετε (ο αριθμός ερωτήσεων και το χρονικό όριο αλλάζουν ανάλογα με τη δυσκολία)· όταν ο χρόνος μηδενιστεί, αποτυγχάνετε'
     ]
   },
   'modulo_path': {
@@ -15210,6 +17150,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skjult i et 5×5-rutenett løper en sti, og starten er gitt.',
       'Du kan bare gå til en rute opp, ned, til venstre eller til høyre for deg hvis verdi er nøyaktig +1 (etter 8 kommer 0).',
       'Gå hele stien – 6 ruter gir bestått, 3 feil steg, og du feiler.'
+    ],
+    ms: [
+      'Di dalam petak 5×5 tersembunyi satu laluan, dan titik permulaannya telah diberi',
+      'Setiap langkah hanya boleh bergerak ke petak bersebelahan atas, bawah, kiri atau kanan yang nilainya tepat +1 (selepas 8 kembali ke 0)',
+      'Lalui keseluruhan laluan itu; berjalan 6 petak bermakna lulus, dan tersalah langkah 3 kali bermakna gagal'
+    ],
+    el: [
+      'Σε πλέγμα 5×5 κρύβεται μια διαδρομή και η αρχή της δίνεται',
+      'Κάθε φορά μπορείτε να κινηθείτε μόνο σε γειτονικό κελί πάνω, κάτω, αριστερά ή δεξιά με τιμή ακριβώς +1 (μετά το 8 επιστρέφει στο 0)',
+      'Διαβείτε ολόκληρη τη διαδρομή· 6 κελιά σημαίνουν ότι περνάτε, ενώ 3 λάθος βήματα σημαίνουν αποτυχία'
     ]
   },
   'number_bonds_all': {
@@ -15294,6 +17244,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Måltallet er n, og hvert tall fra 1 til n står to ganger på brettet.',
       'Trykk på to brikker om gangen – hvis de summerer til n, danner de et par, og begge fjernes.',
       'Finn alle parringene for å bestå; 3 feiltrykk, og du feiler.'
+    ],
+    ms: [
+      'Nombor sasaran ialah n, dan setiap nombor dari 1 hingga n muncul dua kali di atas papan',
+      'Setiap kali tekan dua petak; jika jumlah kedua-duanya = n, satu pasangan terbentuk dan kedua-dua petak itu terus terbatal',
+      'Cari kesemua pasangan untuk lulus; tersalah tekan 3 kali bermakna gagal'
+    ],
+    el: [
+      'Ο στόχος είναι n, και κάθε αριθμός από το 1 έως το n εμφανίζεται δύο φορές στο ταμπλό',
+      'Πατήστε δύο πλακίδια κάθε φορά· αν το άθροισμά τους = n, σχηματίζεται ένα ζευγάρι και τα δύο ακυρώνονται αμέσως',
+      'Βρείτε όλους τους συνδυασμούς για να περάσετε· 3 λάθος πατήματα και αποτυγχάνετε'
     ]
   },
   'pattern_sequence_draw': {
@@ -15378,6 +17338,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 3×3-rutenett nummerert fra 1 til 9.',
       'Start ved 1, og flytt deg hver gang k ruter frem (etter 9 går du til 1); trykk på rutene i den rekkefølgen.',
       'Tenk alle 9 i rekkefølge for å bestå; 3 feiltrykk, og du feiler.'
+    ],
+    ms: [
+      'Petak 3×3 bernombor 1 hingga 9',
+      'Mula dari 1 dan setiap kali maju k petak (apabila melepasi 9, kembali ke 1); tekan petak-petak mengikut peraturan ini',
+      'Nyalakan kesemua 9 petak mengikut urutan untuk lulus; tersalah tekan 3 kali bermakna gagal'
+    ],
+    el: [
+      'Πλέγμα 3×3 με αρίθμηση από το 1 έως το 9',
+      'Ξεκινήστε από το 1 και προχωράτε k κελιά κάθε φορά (μετά το 9 επιστρέφετε στο 1) — πατήστε τα κελιά με αυτή τη σειρά',
+      'Ανάψτε και τα 9 κελιά με τη σωστή σειρά για να περάσετε· 3 λάθος πατήματα και αποτυγχάνετε'
     ]
   },
   'percentage_shopping': {
@@ -15462,6 +17432,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På skjermen vises en vares opprinnelige pris og en rabatt.',
       'Regn ut salgsprisen, og velg den blant 4 alternativer.',
       'Normal: 6 varer i alt; få minst 5 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Di skrin dipaparkan harga asal dan diskaun bagi satu barang',
+      'Kira harga selepas diskaun dan pilih daripada 4 pilihan',
+      'Tahap Biasa: 6 barang kesemuanya, jawab betul 5 barang atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζονται η αρχική τιμή και η έκπτωση ενός προϊόντος',
+      'Υπολογίστε την τιμή μετά την έκπτωση και διαλέξτε την από 4 επιλογές',
+      'Κανονικό: 6 προϊόντα συνολικά, τουλάχιστον 5 σωστά για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'prime_factor_trees': {
@@ -15546,6 +17526,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et sammensatt tall på skjermen skal splittes helt opp i primfaktorer.',
       'Velg hver gang et primtall som går opp i det, og fortsett til bunnen.',
       'Normal: splitt 4 av de 5 faktortrærne riktig for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Di skrin ada satu nombor komposit yang perlu diuraikan kepada faktor perdana',
+      'Setiap kali pilih nombor perdana yang boleh membahaginya tepat, dan teruskan hingga habis',
+      'Tahap Biasa: uraikan 4 daripada 5 pokok faktor perdana dengan betul untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται ένας σύνθετος αριθμός που πρέπει να αναλυθεί σε πρώτους παράγοντες',
+      'Κάθε φορά διαλέξτε έναν πρώτο αριθμό που τον διαιρεί ακριβώς και συνεχίστε μέχρι τέλους',
+      'Κανονικό: διασπάστε σωστά 4 από τα 5 δέντρα πρώτων παραγόντων για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'prime_gap_hunt': {
@@ -15630,6 +17620,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Finn forskjellen mellom to naboprimtall.',
       'For eksempel er det 4 mellom 7 og 11.',
       'Normal: 10 spørsmål i alt; få minst 7 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Cari beza antara dua nombor perdana yang berturutan',
+      'Contohnya, antara 7 dan 11 ada jarak 4',
+      'Tahap Biasa: 10 soalan kesemuanya, jawab betul 7 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Βρείτε τη διαφορά ανάμεσα σε δύο διαδοχικούς πρώτους αριθμούς',
+      'Για παράδειγμα, ανάμεσα στο 7 και το 11 υπάρχει διαφορά 4',
+      'Κανονικό: 10 ερωτήσεις συνολικά, τουλάχιστον 7 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'prime_hunter': {
@@ -15714,6 +17714,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 5×5-tallrutenett.',
       'Trykk bort alle primtallene i det, og pass på ikke å treffe et sammensatt tall.',
       'Klar 2 runder for å bestå (antall runder avhenger av vanskelighetsgraden: 2 / 3 / 4).'
+    ],
+    ms: [
+      'Satu susunan nombor 5×5',
+      'Tekan kesemua nombor perdana di dalamnya, dan hati-hati jangan tersalah tekan nombor komposit',
+      'Buru 2 tahap untuk lulus (bilangan tahap berubah mengikut tahap kesukaran: 2 / 3 / 4 tahap)'
+    ],
+    el: [
+      'Ένα πλέγμα αριθμών 5×5',
+      'Πατήστε όλους τους πρώτους αριθμούς που περιέχει και προσέξτε να μην πατήσετε σύνθετο αριθμό',
+      'Πιάστε 2 γύρους για να περάσετε (ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία: 2 / 3 / 4 γύροι)'
     ]
   },
   'pythagorean_triple_builder': {
@@ -15798,6 +17808,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du skal konstruere en pytagoreisk trippel – tre sider som oppfyller a² + b² = c².',
       'Sett sammen de tre sidelengdene som oppgaven krever.',
       'Rundene avhenger av vanskelighetsgraden (Lett 4 / Normal 6 / Vanskelig 8); du består ved å nå grensen på 3 / 5 / 7.'
+    ],
+    ms: [
+      'Anda perlu membina satu triple Pythagoras (tiga sisi yang memenuhi a² + b² = c²)',
+      'Susun panjang ketiga-tiga sisi mengikut kehendak soalan',
+      'Bilangan tahap mengikut tahap kesukaran (Mudah 4 / Biasa 6 / Sukar 8), dan selesaikan sehingga garisan lulus (3 / 5 / 7) untuk lulus'
+    ],
+    el: [
+      'Πρέπει να κατασκευάσετε μια πυθαγόρεια τριάδα — τρεις πλευρές που ικανοποιούν a² + b² = c²',
+      'Συνθέστε τα μήκη των τριών πλευρών όπως ζητά η ερώτηση',
+      'Οι γύροι εξαρτώνται από τη δυσκολία (Εύκολο 4, Κανονικό 6, Δύσκολο 8) — φτάστε στο όριο επιτυχίας (3, 5 ή 7) για να περάσετε'
     ]
   },
   'radical_roots': {
@@ -15882,6 +17902,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Forenkle en rot √n til formen a√b.',
       'Du må trekke alle kvadrattallfaktorer ut av n.',
       'Normal: 8 spørsmål i alt; få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Permudahkan satu bentuk punca √n kepada bentuk a√b',
+      'Keluarkan semua faktor kuasa dua daripada n',
+      'Tahap Biasa: 8 soalan kesemuanya, jawab betul 6 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Απλοποιήστε μια ρίζα √n στη μορφή a√b',
+      'Βγάλτε έξω όλους τους τέλειους τετραγωνικούς παράγοντες του n',
+      'Κανονικό: 8 ερωτήσεις συνολικά, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'roman_arithmetic': {
@@ -15966,6 +17996,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På skjermen står et regnestykke skrevet med romertall.',
       'Regn ut resultatet, eller velg det riktige romertallet som svar.',
       'Normal: 8 spørsmål i alt; få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Di skrin terdapat operasi kira-kira yang ditulis dengan angka Rom',
+      'Kira hasilnya, atau pilih jawapan angka Rom yang betul',
+      'Tahap Biasa: 8 soalan kesemuanya, jawab betul 6 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια αριθμητική παράσταση γραμμένη με ρωμαϊκά ψηφία',
+      'Υπολογίστε το αποτέλεσμα ή διαλέξτε τη σωστή απάντηση σε ρωμαϊκούς αριθμούς',
+      'Κανονικό: 8 ερωτήσεις συνολικά, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'sequence_sleuth': {
@@ -16050,6 +18090,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'De første fem leddene i en følge er stilt opp på rad.',
       'Finn regelen bak dem, og utled det sjette leddet.',
       'Antall spørsmål avhenger av vanskelighetsgraden (8 på Normal); rundt 70 % riktige gir bestått.'
+    ],
+    ms: [
+      'Lima sebutan pertama dipaparkan dalam satu baris di skrin',
+      'Cari peraturan di sebaliknya dan tentukan sebutan keenam',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa: 8 soalan); jawab betul kira-kira tujuh puluh peratus untuk lulus'
+    ],
+    el: [
+      'Οι πέντε πρώτοι όροι μιας ακολουθίας εμφανίζονται σε σειρά',
+      'Βρείτε τον κανόνα πίσω από αυτούς και υπολογίστε τον έκτο όρο',
+      'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 ερωτήσεις)· χρειάζονται περίπου επτά στις δέκα σωστές για να περάσετε'
     ]
   },
   'sequence_stack': {
@@ -16134,6 +18184,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skjermen viser en følge som allerede er stablet opp.',
       'Velg det neste leddet blant 4 kandidater (regelen er aritmetisk eller geometrisk).',
       'Stable alle 8 nivåene for å bestå; 3 feil, og du feiler.'
+    ],
+    ms: [
+      'Di skrin dipaparkan satu jujukan nombor yang sudah bertimbun',
+      'Pilih sebutan seterusnya daripada 4 calon (peraturannya ialah beza tetap atau nisbah tetap)',
+      'Susun hingga 8 lapisan untuk lulus; 3 kesilapan bermakna gagal'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια ακολουθία αριθμών ήδη στοιβαγμένη',
+      'Διαλέξτε τον επόμενο όρο από 4 υποψηφίους (ο κανόνας είναι αριθμητική ή γεωμετρική πρόοδος)',
+      'Στοιβάξτε 8 επίπεδα για να περάσετε· 3 λάθη και αποτυγχάνετε'
     ]
   },
   'set_theory_venn': {
@@ -16218,6 +18278,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mengdene A og B og et tall er gitt.',
       'Avgjør hvor tallet hører hjemme: bare i A, bare i B, i begge eller i ingen av dem.',
       'Normal: 8 spørsmål i alt; få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Set A, B dan satu nombor diberi',
+      'Tentukan nombor ini jatuh di kawasan mana: hanya dalam A, hanya dalam B, dalam kedua-duanya, atau tidak dalam kedua-duanya',
+      'Tahap Biasa: 8 soalan kesemuanya, jawab betul 6 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Δίνονται τα σύνολα A, B και ένας αριθμός',
+      'Κρίνετε σε ποια περιοχή πέφτει αυτός ο αριθμός: μόνο στο A, μόνο στο B, και στα δύο ή σε κανένα',
+      'Κανονικό: 8 ερωτήσεις συνολικά, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'sum_pyramid': {
@@ -16302,6 +18372,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bunnraden med 4 tall er gitt.',
       'Fyll pyramiden nedenfra og opp – hver rute er summen av de to tallene rett under den.',
       'Fyll alle 6 rutene riktig for å bestå; 3 feil, og du feiler.'
+    ],
+    ms: [
+      '4 nombor di baris bawah telah diberi',
+      'Isi piramid dari bawah ke atas — setiap petak ialah jumlah dua nombor bersebelahan di bawahnya',
+      'Isi kesemua 6 petak dengan betul untuk lulus; 3 kesilapan bermakna gagal'
+    ],
+    el: [
+      'Η κάτω σειρά με 4 αριθμούς δίνεται',
+      'Συμπληρώστε την πυραμίδα από κάτω προς τα πάνω — κάθε κελί είναι το άθροισμα των δύο διπλανών κελιών από κάτω',
+      'Συμπληρώστε σωστά και τα 6 κελιά για να περάσετε· 3 λάθη και αποτυγχάνετε'
     ]
   },
   'target_10': {
@@ -16386,6 +18466,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 4×5-rutenett av tall.',
       'Trykk på to brikker som summerer til nøyaktig 10, for å fjerne dem.',
       'Fjern alle innen tiden går ut for å bestå (tidsgrensen avhenger av vanskelighetsgraden); er det brikker igjen når tiden er ute, feiler du.'
+    ],
+    ms: [
+      'Grid nombor 4×5',
+      'Tekan dua kad yang jumlahnya tepat 10 untuk menghapuskannya',
+      'Hapuskan kesemuanya dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran); jika masih ada kad apabila masa tamat, anda gagal'
+    ],
+    el: [
+      'Πλέγμα αριθμών 4×5',
+      'Πατήστε δύο πλακίδια που αθροίζουν ακριβώς 10 για να τα εξαφανίσετε',
+      'Καθαρίστε τα όλα μέσα στον χρόνο για να κερδίσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· αν απομένουν πλακίδια όταν λήξει ο χρόνος, αποτυγχάνετε'
     ]
   },
   'unit_converter_pro': {
@@ -16470,6 +18560,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En verdi med en enhet vises.',
       'Velg det korrekt omregnede resultatet blant 4 alternativer.',
       'Normal: 10 spørsmål i alt; få minst 8 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Satu nilai dengan unit diberi',
+      'Pilih hasil penukaran yang betul daripada 4 pilihan',
+      'Tahap Biasa: 10 soalan kesemuanya, jawab betul 8 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Δίνεται μια τιμή με τη μονάδα της',
+      'Διαλέξτε το σωστό αποτέλεσμα μετατροπής από 4 επιλογές',
+      'Κανονικό: 10 ερωτήσεις συνολικά, τουλάχιστον 8 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'vector_dot_product': {
@@ -16554,6 +18654,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'To vektorer er gitt (2D eller 3D).',
       'Regn ut prikkproduktet deres.',
       'Normal: velg blant 4 alternativer; 8 spørsmål, minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Dua vektor diberi (2 dimensi atau 3 dimensi)',
+      'Kira hasil darab titik kedua-duanya',
+      'Tahap Biasa: pilih daripada 4 pilihan; 8 soalan kesemuanya, jawab betul 6 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Δίνονται δύο διανύσματα (2 διαστάσεων ή 3 διαστάσεων)',
+      'Υπολογίστε το εσωτερικό τους γινόμενο',
+      'Κανονικό: επιλέξτε από 4 επιλογές· 8 ερωτήσεις συνολικά, τουλάχιστον 6 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'vector_grid_alignment': {
@@ -16638,6 +18748,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På et rutenett er et startpunkt og en målrute markert.',
       'Bruk piltastene til å gå så mange steg som vektoren (dx, dy), slik at punktet havner i målruten.',
       'Få alle 5 vektorene justert for å bestå; går en runde tom for steg før du er i mål, feiler du.'
+    ],
+    ms: [
+      'Titik permulaan dan petak sasaran diberi di atas grid',
+      'Tekan kekunci arah untuk berjalan sebanyak «vektor (dx, dy)» langkah, dan gerakkan titik itu masuk ke dalam petak sasaran',
+      'Selaraskan kesemua 5 vektor untuk lulus; jika dalam sesuatu pusingan langkah habis sebelum selari, anda gagal'
+    ],
+    el: [
+      'Σε πλέγμα σημειώνονται το σημείο εκκίνησης και το κελί στόχος',
+      'Πατήστε τα πλήκτρα κατεύθυνσης για να κινηθείτε όσα βήματα λέει το «διάνυσμα (dx, dy)» και βάλτε το σημείο μέσα στο κελί στόχο',
+      'Ευθυγραμμίστε και τα 5 διανύσματα για να περάσετε· αν σε κάποιο γύρο τελειώσουν τα βήματα πριν ευθυγραμμιστεί, αποτυγχάνετε'
     ]
   },
   'vektor_vector': {
@@ -16722,6 +18842,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'To plane vektorer er gitt.',
       'Regn ut a ± b, og velg de riktige komponentene blant fire kandidater.',
       'Antall spørsmål avhenger av vanskelighetsgraden (8 på Normal); få over 600 poeng for å bestå.'
+    ],
+    ms: [
+      'Dua vektor satah diberi',
+      'Kira a ± b dan pilih komponen yang betul daripada empat calon',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa: 8 soalan); dapatkan lebih 600 mata untuk lulus'
+    ],
+    el: [
+      'Δίνονται δύο διανύσματα του επιπέδου',
+      'Υπολογίστε το a ± b και διαλέξτε τις σωστές συνιστώσες από τέσσερις επιλογές',
+      'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 ερωτήσεις)· συγκεντρώστε πάνω από 600 πόντους για να περάσετε'
     ]
   },
   'venn_numbers': {
@@ -16806,6 +18936,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'To mengder: A er tallene som er delelige med 3, og B er partallene.',
       'Dra hvert tall inn i området det hører til.',
       'Plasser alle 6 tallene riktig med høyst 3 feil for å bestå.'
+    ],
+    ms: [
+      'Dua set: A ialah gandaan 3, B ialah nombor genap',
+      'Tekan setiap nombor ke kawasan yang sepatutnya',
+      'Kesemua 6 nombor berada di tempatnya dan tidak lebih 3 kesilapan dikira lulus'
+    ],
+    el: [
+      'Δύο σύνολα: το A περιέχει πολλαπλάσια του 3, το B άρτιους αριθμούς',
+      'Τοποθετήστε κάθε αριθμό στην περιοχή που του ανήκει',
+      'Περνάτε όταν και οι 6 αριθμοί τοποθετηθούν σωστά και δεν κάνετε περισσότερα από 3 λάθη'
     ]
   },
   'associative_pairs': {
@@ -16890,6 +19030,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På skjermen vises ett ord.',
       'Velg det ordet blant fire som danner et par med det – en assosiativ forbindelse, som «penn» og «papir».',
       'Antall spørsmål avhenger av vanskelighetsgraden (8 på Normal); få over 600 poeng for å bestå.'
+    ],
+    ms: [
+      'Satu perkataan dipaparkan di skrin',
+      'Daripada empat perkataan, pilih yang berpasangan dengannya (hubungan persatuan, contohnya «pen» dengan «kertas»)',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa: 8 soalan); dapatkan lebih 600 mata untuk lulus'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια λέξη',
+      'Από τέσσερις λέξεις διαλέξτε αυτή που ταιριάζει μαζί της (συσχετισμός, π.χ. «στυλό» με «χαρτί»)',
+      'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 ερωτήσεις)· συγκεντρώστε πάνω από 600 πόντους για να περάσετε'
     ]
   },
   'attentional_blink': {
@@ -16974,6 +19124,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En rekke tegn glimter forbi ett om gangen.',
       'Nøyaktig ett av dem er et siffer – finn ut hvilket.',
       'Normal: få minst 4 av 5 runder riktige for å bestå, og for hver runde blir intervallet 40 ms raskere; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Rentetan aksara berkelip pantas satu demi satu',
+      'Salah satu daripadanya ialah digit, dan anda perlu mengenal pastinya',
+      'Tahap Biasa: jawab betul 4 daripada 5 pusingan atau lebih untuk lulus, dan jarak setiap pusingan menjadi 40ms lebih cepat; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Μια σειρά χαρακτήρων περνά αστραπιαία ο ένας μετά τον άλλο',
+      'Ένας από αυτούς είναι ψηφίο — πρέπει να βρείτε ποιο',
+      'Κανονικό: τουλάχιστον 4 σωστοί από 5 γύρους για να περάσετε, με κάθε γύρο να έρχεται 40 ms πιο γρήγορα· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'card_counting_memory': {
@@ -17058,6 +19218,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 kort glimter raskt forbi, og 1 av dem vises 2 ganger.',
       'Når de er borte, trykker du på kortet som ble gjentatt.',
       'Normal: få minst 6 av 8 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      '8 kad akan berkelip pantas sepintas lalu, dan salah satunya muncul dua kali',
+      'Selepas habis, tekan kad yang berulang itu',
+      'Tahap Biasa: jawab betul 6 daripada 8 pusingan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      '8 κάρτες περνούν γρήγορα και μία από αυτές εμφανίζεται δύο φορές',
+      'Μετά την εμφάνιση, πατήστε την κάρτα που επαναλήφθηκε',
+      'Κανονικό: τουλάχιστον 6 σωστοί από 8 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'change_blindness': {
@@ -17142,6 +19312,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 3×3-rutenett glimter i 1,3 sekunder så du kan huske det.',
       'Etter at bildet snus, kommer det tilbake med én rute stille og rolig byttet ut.',
       'Normal: pek på hvilken rute som ble endret; få minst 4 av 6 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Grid sembilan petak berkelip 1.3 saat dahulu supaya anda mengingatinya',
+      'Apabila skrin berbalik dan dipaparkan kali kedua, satu petaknya ditukar secara senyap',
+      'Tahap Biasa: tunjukkan petak mana yang ditukar; jawab betul 4 daripada 6 pusingan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ένα πλέγμα εννέα κελιών αναβοσβήνει για 1.3 δευτερόλεπτα για να το απομνημονεύσετε',
+      'Όταν η οθόνη γυρίσει και εμφανιστεί δεύτερη φορά, ένα κελί αλλάζει αθόρυβα',
+      'Κανονικό: δείξτε ποιο κελί άλλαξε· τουλάχιστον 4 σωστοί από 6 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'conjunction_search': {
@@ -17226,6 +19406,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Finn målet i et felt der både farge og form varierer.',
       'Både farge og form må stemme – ser du bare på én av dem, blir du lurt.',
       'Klar nivåets antall runder på rad (4 / 6 / 8 runder) for å bestå; 3 feiltrykk, og du taper.'
+    ],
+    ms: [
+      'Anda perlu mencari sasaran dalam medan yang bercampur dari segi warna dan bentuk',
+      'Kedua-dua ciri warna dan bentuk mesti sepadan, tidak boleh melihat salah satu sahaja',
+      'Lulus berturut-turut sebanyak bilangan tahap untuk tahap ini (4 / 6 / 8 tahap) untuk menamatkan permainan; tersalah tekan 3 kali bermakna kalah'
+    ],
+    el: [
+      'Πρέπει να βρείτε τον στόχο σε ένα πεδίο όπου τόσο το χρώμα όσο και το σχήμα ποικίλλουν',
+      'Πρέπει να ταιριάζουν και τα δύο χαρακτηριστικά, χρώμα και σχήμα — δεν αρκεί να κοιτάτε μόνο το ένα',
+      'Περάστε συνεχόμενα όσους γύρους ορίζει το επίπεδο (4 / 6 / 8 γύροι) για να ολοκληρώσετε· 3 λάθος πατήματα και χάνετε'
     ]
   },
   'corsi_blocks': {
@@ -17310,6 +19500,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Blokkene lyser opp ett om gangen.',
       'Trykk dem tilbake i samme rekkefølge (forlengs, ikke baklengs).',
       'Gjenta en serie på 6 riktig for å bestå; mister du de 2 livene, feiler du.'
+    ],
+    ms: [
+      'Petak-petak akan menyala satu demi satu',
+      'Tekan semula mengikut urutan yang sama (ke hadapan, tidak perlu diterbalikkan)',
+      'Jawab betul satu pusingan dengan panjang 6 untuk lulus; jika kedua-dua 2 nyawa habis, anda kalah'
+    ],
+    el: [
+      'Τα τετράγωνα ανάβουν το ένα μετά το άλλο',
+      'Πατήστε τα πάλι με την ίδια σειρά (προς τα εμπρός, όχι ανάποδα)',
+      'Περνάτε αν απαντήσετε σωστά έναν γύρο μήκους 6· αν χαθούν και οι 2 ζωές, χάνετε'
     ]
   },
   'counting_span': {
@@ -17394,6 +19594,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tell og husk samtidig: hvert kort har et antall gule prikker – tell dem først.',
       'Når alle kortene er ferdige, må du huske antallet på hvert kort i rekkefølge.',
       'Normal: alt riktig opptil 5 kort for å bestå; mister du de 2 livene, feiler du; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Kira sambil mengingat: setiap kad mempunyai beberapa titik kuning, kira dahulu jumlahnya',
+      'Selepas semua selesai dikira, ingat semula bilangan setiap kad mengikut urutan',
+      'Tahap Biasa: jawab semua betul sehingga 5 kad untuk lulus; jika kedua-dua 2 nyawa habis, anda kalah; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Μετρήστε και θυμηθείτε μαζί: κάθε κάρτα έχει μερικές κίτρινες κουκκίδες — μετρήστε τις πρώτα',
+      'Αφού τελειώσουν όλες οι κάρτες, θυμηθείτε το πλήθος κάθε κάρτας με τη σειρά',
+      'Κανονικό: περάστε με όλα σωστά έως τις 5 κάρτες· αν χαθούν και οι 2 ζωές, χάνετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'd2_attention': {
@@ -17478,6 +19688,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En kanselleringstest: trykk på alle «d»-er med nøyaktig to små merker på en skjerm full av tegn.',
       'Bokstaver med feil antall merker eller feil bokstav må ikke trykkes på.',
       'Finn alle 6 målene før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden); når tiden er ute, feiler du.'
+    ],
+    ms: [
+      'Ujian pemadaman: dalam satu skrin aksara, tekan semua «d yang mempunyai tepat dua tanda kecil»',
+      'Jika bilangan tanda tidak betul atau hurufnya tidak betul, jangan tekan',
+      'Cari kesemua 6 sasaran dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran); apabila masa tamat, anda kalah'
+    ],
+    el: [
+      'Δοκιμασία διαγραφής: σε μια οθόνη χαρακτήρων πατήστε κάθε «d που φέρει ακριβώς δύο μικρές πινελιές»',
+      'Όσα έχουν λάθος πλήθος πινελιών ή λάθος γράμμα δεν πρέπει να πατηθούν',
+      'Βρείτε και τους 6 στόχους μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)· όταν λήξει ο χρόνος, χάνετε'
     ]
   },
   'delayed_match_sample': {
@@ -17562,6 +19782,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se et øyeblikk på en prøvefigur.',
       'Etter en kort pause skal du peke ut akkurat den figuren blant 4 figurer.',
       'Normal: få minst 6 av 8 riktige for å bestå; 3 gale svar, og du taper; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Lihat sepintas lalu satu bentuk contoh dahulu',
+      'Selepas seketika, pilih bentuk tadi daripada 4 bentuk',
+      'Tahap Biasa: jawab betul 6 daripada 8 soalan atau lebih untuk lulus; tersalah 3 soalan bermakna kalah; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Δείτε για μια στιγμή ένα δείγμα σχήματος',
+      'Μετά από λίγο, διαλέξτε αυτό το σχήμα ανάμεσα σε 4 σχήματα',
+      'Κανονικό: τουλάχιστον 6 σωστές από 8 ερωτήσεις για να περάσετε· 3 λάθη και χάνετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'divided_attention': {
@@ -17646,6 +19876,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'To strømmer av symboler til venstre og høyre skifter samtidig.',
       'På den siden hvor 🎯 dukker opp, skal du trykke.',
       'Du består med minst 7 treff og høyst 2 falske alarmer (antall takter avhenger av vanskelighetsgraden).'
+    ],
+    ms: [
+      'Dua aliran simbol di kiri dan kanan akan melompat serentak',
+      'Di sebelah mana 🎯 muncul, tekan sebelah itu',
+      'Capai 7 hit atau lebih dan tidak lebih 2 laporan palsu untuk lulus (bilangan rentak berubah mengikut tahap kesukaran)'
+    ],
+    el: [
+      'Δύο ρεύματα συμβόλων αλλάζουν ταυτόχρονα, αριστερά και δεξιά',
+      'Σε όποια πλευρά εμφανιστεί το 🎯, πατήστε εκείνη την πλευρά',
+      'Περνάτε με τουλάχιστον 7 επιτυχίες και το πολύ 2 ψευδείς συναγερμούς (ο αριθμός των παλμών αλλάζει ανάλογα με τη δυσκολία)'
     ]
   },
   'dnms': {
@@ -17730,6 +19970,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Husk først et sett med prøvefigurer.',
       'Velg deretter den blant alternativene som du ikke nettopp har sett.',
       'Normal: få minst 5 av 6 runder riktige for å bestå, og antallet av prøver vokser for hver runde; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Mula-mula hafalkan satu set bentuk contoh',
+      'Kemudian daripada pilihan, pilih yang «tidak pernah anda lihat sebentar tadi»',
+      'Tahap Biasa: jawab betul 5 daripada 6 pusingan atau lebih untuk lulus; bilangan contoh bertambah setiap pusingan; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Πρώτα απομνημονεύστε μια ομάδα δειγμάτων σχημάτων',
+      'Έπειτα από τις επιλογές διαλέξτε εκείνο που «δεν έχετε δει μόλις τώρα»',
+      'Κανονικό: τουλάχιστον 5 σωστοί από 6 γύρους για να περάσετε, με περισσότερα δείγματα σε κάθε γύρο· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'double_n_back': {
@@ -17814,6 +20064,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'To kanaler følges samtidig: én for posisjoner og én for bokstaver.',
       'Hver kanal må sammenlignes med det den var N steg tidligere, for å se om det er likt.',
       'Med N = 2 består du hvis du får minst 15 av 20 vurderinger riktige.'
+    ],
+    ms: [
+      'Dua saluran — kedudukan dan huruf — diikuti serentak',
+      'Setiap satu mesti dibandingkan dengan yang N langkah sebelumnya untuk melihat sama ada sama',
+      'N = 2; jawab betul 15 daripada 20 pertimbangan atau lebih untuk lulus'
+    ],
+    el: [
+      'Δύο κανάλια προχωρούν ταυτόχρονα — ένα για θέσεις και ένα για γράμματα',
+      'Το καθένα πρέπει να συγκριθεί με αυτό που ήταν N βήματα πριν, για να δείτε αν είναι ίδιο',
+      'Με N = 2, τουλάχιστον 15 σωστές από 20 κρίσεις για να περάσετε'
     ]
   },
   'dual_coding': {
@@ -17898,6 +20158,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ord og bilder vises sammen, og du må huske begge kanalene.',
       'Deretter får du et ord og skal finne bildet som hører til.',
       '6 spørsmål i alt; få minst 5 riktige for å bestå.'
+    ],
+    ms: [
+      'Perkataan dan gambar dipaparkan bersama, dan anda perlu mengingati kedua-dua saluran itu',
+      'Kemudian berdasarkan perkataan, cari gambar yang sepadan dengannya',
+      'Jumlah 6 soalan, jawab betul 5 soalan atau lebih untuk lulus'
+    ],
+    el: [
+      'Λέξεις και εικόνες παρουσιάζονται μαζί — πρέπει να θυμηθείτε και τα δύο κανάλια',
+      'Έπειτα, με βάση τη λέξη, βρείτε την εικόνα που της αντιστοιχεί',
+      '6 ερωτήσεις συνολικά, τουλάχιστον 5 σωστές για να περάσετε'
     ]
   },
   'dual_task_memory': {
@@ -17982,6 +20252,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Husk 4 sifre først.',
       'Underveis bryter hoderegning inn, og du må regne mens du holder fast på de 4 sifrene.',
       'Normal: husk sifrene til slutt; 3 runder med til sammen 12 sifre – få minst 9 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Mula-mula hafalkan 4 digit',
+      'Di tengah jalan satu sesi aritmetik mental akan diselitkan; anda perlu mengira sambil mengingati 4 digit itu',
+      'Tahap Biasa: akhirnya ingat semula digit-digit itu; 3 pusingan dengan jumlah 12 digit, jawab betul 9 digit atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Πρώτα απομνημονεύστε 4 ψηφία',
+      'Στη μέση παρεμβάλλεται λίγη νοητική αριθμητική — πρέπει να κρατάτε τα 4 ψηφία ενώ υπολογίζετε',
+      'Κανονικό: στο τέλος θυμηθείτε τα ψηφία· σε 3 γύρους (12 ψηφία συνολικά), τουλάχιστον 9 σωστά για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'event_timeline_memory': {
@@ -18066,6 +20346,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flere hendelser dukker opp i rekkefølge, én etter én.',
       'Deretter stokkes de, og du må trykke dem tilbake i den opprinnelige rekkefølgen.',
       'Antall runder avhenger av vanskelighetsgraden (3 på Normal); få minst 2 runder riktige – en runde teller bare hvis alle 4 hendelsene er i riktig rekkefølge.'
+    ],
+    ms: [
+      'Beberapa peristiwa akan muncul satu demi satu mengikut urutan',
+      'Selepas itu ia dikocok, dan anda perlu menekannya semula mengikut urutan asal',
+      'Bilangan pusingan berubah mengikut tahap kesukaran (Biasa: 3 pusingan); jawab betul 2 pusingan atau lebih untuk lulus — satu pusingan dikira betul hanya jika kesemua 4 peristiwa betul'
+    ],
+    el: [
+      'Αρκετά γεγονότα εμφανίζονται με τη σειρά, ένα ένα',
+      'Έπειτα ανακατεύονται και πρέπει να τα πατήσετε πάλι με την αρχική σειρά',
+      'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 3 γύροι)· τουλάχιστον 2 σωστοί γύροι για να περάσετε — ένας γύρος μετράει μόνο αν και τα 4 γεγονότα είναι σωστά'
     ]
   },
   'face_name_association': {
@@ -18150,6 +20440,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Husk først navnene på 6 ansikter.',
       'Deretter vises ansiktene ett om gangen, og du må pare hvert med det riktige navnet.',
       'Få minst 5 av 6 riktige for å bestå.'
+    ],
+    ms: [
+      'Mula-mula hafalkan nama bagi setiap 6 muka',
+      'Selepas itu muka akan diberi satu demi satu, dan anda perlu memadankannya dengan nama yang betul',
+      'Daripada 6 soalan, jawab betul 5 soalan atau lebih untuk lulus'
+    ],
+    el: [
+      'Πρώτα απομνημονεύστε το όνομα καθενός από 6 πρόσωπα',
+      'Έπειτα εμφανίζεται ένα πρόσωπο τη φορά και πρέπει να το ταιριάξετε με το σωστό όνομα',
+      'Από 6 ερωτήσεις, τουλάχιστον 5 σωστές για να περάσετε'
     ]
   },
   'face_trait_association': {
@@ -18234,6 +20534,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Husk først hvert av 6 ansikters «trekk» (for eksempel en jobb- eller hobbyetikett).',
       'Deretter ser du et ansikt og må huske hvilket trekk som hører til.',
       'Få minst 5 av 6 riktige for å bestå.'
+    ],
+    ms: [
+      'Mula-mula hafalkan «ciri» setiap 6 muka (contohnya label pekerjaan atau hobi)',
+      'Kemudian berdasarkan muka, ingat semula ciri yang sepadan dengannya',
+      'Daripada 6 soalan, jawab betul 5 soalan atau lebih untuk lulus'
+    ],
+    el: [
+      'Πρώτα απομνημονεύστε το «χαρακτηριστικό» καθενός από 6 πρόσωπα (π.χ. ετικέτα επαγγέλματος ή χόμπι)',
+      'Έπειτα, βλέποντας το πρόσωπο, θυμηθείτε ποιο χαρακτηριστικό του αντιστοιχεί',
+      'Από 6 ερωτήσεις, τουλάχιστον 5 σωστές για να περάσετε'
     ]
   },
   'feature_matrix_recall': {
@@ -18318,6 +20628,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På et 4×4-rutenett lyser 3 røde og 3 blå ruter opp.',
       'Når de er skjult, skal du bare trykke på den fargen du ble bedt om.',
       'Alle 3 valgte rutene må være riktige for å bestå.'
+    ],
+    ms: [
+      'Dalam grid 4×4, 3 petak merah dan 3 petak biru akan menyala',
+      'Selepas ditutup, tekan hanya warna yang ditetapkan itu',
+      'Kesemua 3 petak yang dipilih mesti betul untuk lulus'
+    ],
+    el: [
+      'Σε πλέγμα 4×4 ανάβουν 3 κόκκινα κελιά και 3 μπλε κελιά',
+      'Αφού καλυφθούν, πατήστε μόνο το χρώμα που σας ζητήθηκε',
+      'Και τα 3 κελιά που θα διαλέξετε πρέπει να είναι σωστά για να περάσετε'
     ]
   },
   'flanker_test': {
@@ -18402,6 +20722,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En rekke piler vises, og bare pilen i midten er målet.',
       'Pilene på sidene kan peke samme vei eller motsatt – dem skal du ignorere.',
       'Normal: du består med minst 11 av 12 riktige og en gjennomsnittlig reaksjon under 900 ms; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Sederet anak panah muncul, dan hanya yang di tengah ialah sasaran',
+      'Anak panah di kedua-dua sisi mungkin searah atau berlawanan arah dengannya — abaikan semuanya',
+      'Tahap Biasa: betul 11 daripada 12 soalan atau lebih dan purata tindak balas di bawah 900ms untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Εμφανίζεται μια σειρά βελών και μόνο το μεσαίο είναι ο στόχος',
+      'Τα βέλη στις δύο πλευρές μπορεί να δείχνουν προς την ίδια ή την αντίθετη κατεύθυνση — αγνοήστε τα',
+      'Κανονικό: τουλάχιστον 11 σωστές από 12 και μέσος χρόνος αντίδρασης κάτω από 900 ms για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'frequency_tap': {
@@ -18490,6 +20820,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på skiven i takt med en 100 BPM-rytme.',
       'Prøv å treffe slaget så presist som mulig – systemet registrerer feilen din ved hvert trykk.',
       'Normal: få minst 16 treff av 20 slag for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Tekan cakera mengikut rentak 100 BPM',
+      'Cuba sedaya upaya menepati rentak, dan sistem akan merekodkan ralat anda setiap kali',
+      'Tahap Biasa: kena 16 rentak atau lebih daripada 20 rentak untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Πατήστε τον δίσκο στον ρυθμό 100 BPM',
+      'Προσπαθήστε να πετύχετε τον παλμό — το σφάλμα σας καταγράφεται σε κάθε πάτημα',
+      'Κανονικό: τουλάχιστον 16 επιτυχίες σε 20 παλμούς για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'ghost_tap': {
@@ -18574,6 +20914,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På et 4×4-rutenett glimter et spøkelse kort forbi.',
       'Trykk på det mens det fortsatt er der – jo lenger du kommer, jo raskere glimter det.',
       'Antall spøkelser avhenger av vanskelighetsgraden (11 / 15 / 20); fang rundt 80 %, og du består.'
+    ],
+    ms: [
+      'Hantu akan muncul sepintas lalu di dalam petak 4×4',
+      'Tekan ia semasa masih ada; semakin ke belakang, semakin cepat ia berkelip',
+      'Jumlah hantu mengikut tahap kesukaran (11 / 15 / 20 ekor), dan tangkap kira-kira lapan puluh peratus untuk lulus'
+    ],
+    el: [
+      'Ένα φάντασμα εμφανίζεται για μια στιγμή σε πλέγμα 4×4',
+      'Πατήστε το όσο είναι ακόμη εκεί — και όσο προχωράτε εμφανίζεται όλο και πιο γρήγορα',
+      'Το σύνολο των φαντασμάτων εξαρτάται από τη δυσκολία (11 / 15 / 20), και περνάτε πιάνοντας περίπου ογδόντα τοις εκατό'
     ]
   },
   'grocery_list': {
@@ -18658,6 +21008,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Husk først en handleliste.',
       'Deretter svarer du på ett spørsmål om gangen: sto denne varen på listen?',
       'Antall runder avhenger av vanskelighetsgraden (3 på Normal); minst 75 % riktige gir bestått.'
+    ],
+    ms: [
+      'Mula-mula hafalkan satu senarai beli-belah',
+      'Kemudian bagi setiap soalan, tentukan «adakah barang ini ada dalam senarai»',
+      'Bilangan pusingan berubah mengikut tahap kesukaran (Biasa: 3 pusingan); jawab betul 75% atau lebih untuk lulus'
+    ],
+    el: [
+      'Πρώτα απομνημονεύστε μια λίστα αγορών',
+      'Έπειτα απαντάτε μία ερώτηση τη φορά: «ήταν αυτό το είδος στη λίστα;»',
+      'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 3 γύροι)· τουλάχιστον 75% σωστές για να περάσετε'
     ]
   },
   'mandala_recall': {
@@ -18742,6 +21102,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fargede ruter lyser i 2 sekunder og slukkes deretter.',
       'Trykk alle rutene som har vært tent, tilbake etter hukommelsen.',
       'Klar nivåets antall runder på rad (3 / 4 / 5 runder) for å bestå; én eneste feil, og du taper.'
+    ],
+    ms: [
+      'Petak berwarna akan menyala selama 2 saat kemudian padam',
+      'Dari ingatan, tekan semula semua petak yang telah menyala',
+      'Lulus berturut-turut sebanyak bilangan tahap untuk tahap ini (3 / 4 / 5 tahap) untuk menamatkan permainan; satu kesilapan bermakna kalah'
+    ],
+    el: [
+      'Τα χρωματιστά κελιά ανάβουν για 2 δευτερόλεπτα και μετά σβήνουν',
+      'Από μνήμης, πατήστε ξανά όλα τα κελιά που είχαν ανάψει',
+      'Περάστε συνεχόμενα όσους γύρους ορίζει το επίπεδο (3 / 4 / 5 γύροι) για να ολοκληρώσετε· ένα λάθος και χάνετε'
     ]
   },
   'memory_matrix': {
@@ -18826,6 +21196,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et sett med ruter blinker én gang.',
       'Trykk dem alle tilbake etter hukommelsen.',
       'Klar 5 runder for å bestå; 3 feiltrykk, og du feiler.'
+    ],
+    ms: [
+      'Sekumpulan petak akan berkelip sekali',
+      'Dari ingatan, tekan kesemuanya',
+      'Lulus 5 tahap untuk menamatkan permainan; tersalah tekan 3 kali bermakna gagal'
+    ],
+    el: [
+      'Μια ομάδα κελιών αναβοσβήνει μία φορά',
+      'Από μνήμης, πατήστε τα όλα',
+      'Περάστε 5 γύρους για να κερδίσετε· 3 λάθος πατήματα και αποτυγχάνετε'
     ]
   },
   'multiple_object_tracking': {
@@ -18910,6 +21290,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Noen prikker lyser kort opp – dem skal du holde øye med.',
       'Når lyset forsvinner, blander de seg med alle de andre prikkene og beveger seg rundt.',
       'Normal: pek på de opprinnelige målene når alt stopper; få minst 2 av 3 runder helt riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Beberapa titik bulat akan diserlahkan dahulu, dan itulah sasaran yang perlu diperhatikan',
+      'Selepas serlahan hilang, ia bercampur dengan titik bulat lain dan bergerak bersama',
+      'Tahap Biasa: selepas berhenti, tunjukkan sasaran tadi; semua betul dalam 2 daripada 3 pusingan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Μερικές κουκκίδες φωτίζονται για λίγο — αυτοί είναι οι στόχοι που πρέπει να παρακολουθείτε',
+      'Όταν σβήσει η επισήμανση, ανακατεύονται με τις άλλες κουκκίδες και κινούνται μαζί τους',
+      'Κανονικό: όταν σταματήσουν, δείξτε τους αρχικούς στόχους· τουλάχιστον 2 από 3 γύρους απόλυτα σωστούς για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'n_back': {
@@ -18994,6 +21384,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bokstaver dukker opp ett om gangen.',
       'Avgjør hver gang om den aktuelle bokstaven er lik den fra 2 steg tilbake.',
       'Normal: 12 forsøk i alt; få minst 9 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Huruf muncul satu demi satu',
+      'Setiap kali, tentukan sama ada huruf semasa ini sama dengan huruf 2 langkah sebelumnya',
+      'Tahap Biasa: jumlah 12 percubaan, jawab betul 9 atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Τα γράμματα εμφανίζονται ένα ένα',
+      'Κάθε φορά κρίνετε αν το τρέχον γράμμα είναι ίδιο με αυτό που ήταν 2 βήματα πριν',
+      'Κανονικό: 12 δοκιμές συνολικά, τουλάχιστον 9 σωστές για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'narrative_recall': {
@@ -19078,6 +21478,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Les en veldig kort historie.',
       'Svar deretter på detaljespørsmål etter hukommelsen (3 per historie).',
       'Vanskelighetsgraden bestemmer grensen: Lett 4 spørsmål / Normal 5 / Vanskelig 6 (til sammen kan det svares på 6 spørsmål).'
+    ],
+    ms: [
+      'Baca satu cerita pendek yang sangat singkat',
+      'Selepas membaca, jawab soalan butiran dari ingatan (3 soalan bagi setiap cerita)',
+      'Tahap kesukaran menentukan garisan lulus: Mudah 4 soalan / Biasa 5 soalan / Sukar 6 soalan (keseluruhan tersedia 6 soalan)'
+    ],
+    el: [
+      'Διαβάστε μια πολύ σύντομη ιστορία',
+      'Μετά την ανάγνωση, απαντήστε από μνήμης ερωτήσεις λεπτομερειών (3 ανά ιστορία)',
+      'Η δυσκολία καθορίζει το όριο επιτυχίας: Εύκολο 4 ερωτήσεις / Κανονικό 5 ερωτήσεις / Δύσκολο 6 ερωτήσεις (συνολικά διατίθενται 6 ερωτήσεις)'
     ]
   },
   'negative_space_detection': {
@@ -19162,6 +21572,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skjermen er fylt med fargeblokker, men mellomrommene danner en figur.',
       'Gjenkjenn hvilken figur dette «negative rommet» danner.',
       'Antall runder avhenger av vanskelighetsgraden (Lett 4 / Normal 6 / Vanskelig 8); du består ved å nå grensen (3 / 5 / 7).'
+    ],
+    ms: [
+      'Skrin penuh dengan blok berwarna, tetapi bahagian yang kosong membentuk satu bentuk',
+      'Anda perlu mengenal pasti bentuk «ruang negatif» ini yang mana satu',
+      'Bilangan tahap mengikut tahap kesukaran (Mudah 4 / Biasa 6 / Sukar 8), dan jawab betul sehingga garisan lulus (3 / 5 / 7) untuk lulus'
+    ],
+    el: [
+      'Η οθόνη είναι γεμάτη χρωματιστά μπλοκ, αλλά τα κενά ανάμεσά τους σχηματίζουν ένα σχήμα',
+      'Πρέπει να αναγνωρίσετε ποιο σχήμα σχηματίζει αυτός ο «αρνητικός χώρος»',
+      'Οι γύροι εξαρτώνται από τη δυσκολία (Εύκολο 4, Κανονικό 6, Δύσκολο 8) — φτάστε στο όριο επιτυχίας (3, 5 ή 7) για να περάσετε'
     ]
   },
   'object_displacement': {
@@ -19246,6 +21666,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '5 gjenstander står i 6 ruter.',
       'Et dekke glimter forbi, og én av dem sniker seg over i en annen rute.',
       'Normal: pek på hvem som flyttet seg; få minst 6 av 8 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Dalam 6 petak terdapat 5 objek',
+      'Selepas penutup berkelip sepintas lalu, salah satunya berpindah petak secara senyap',
+      'Tahap Biasa: tunjukkan siapa yang bergerak; jawab betul 6 daripada 8 pusingan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      '5 αντικείμενα βρίσκονται σε 6 κελιά',
+      'Αφού αναβοσβήσει το κάλυμμα, ένα από αυτά αλλάζει κρυφά κελί',
+      'Κανονικό: δείξτε ποιο μετακινήθηκε· τουλάχιστον 6 σωστοί από 8 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'object_shuffle': {
@@ -19330,6 +21760,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se først hvilken boks 💎 ligger under.',
       'Boksene begynner å bytte plass to og to – hold hele tiden øye med hvor den ender.',
       'Normal: gjett riktig i minst 6 av 8 runder for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Mula-mula perhatikan di bawah kotak mana 💎 berada',
+      'Kotak mula bertukar tempat secara berpasangan, dan anda perlu sentiasa memerhatikan tempat ia berakhir',
+      'Tahap Biasa: teka betul 6 daripada 8 pusingan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Πρώτα προσέξτε κάτω από ποιο κουτί βρίσκεται το 💎',
+      'Τα κουτιά αρχίζουν να ανταλλάσσουν θέσεις ανά δύο — μην χάνετε από τα μάτια σας πού καταλήγει',
+      'Κανονικό: τουλάχιστον 6 σωστοί από 8 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'operation_span': {
@@ -19414,6 +21854,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En rekke små oppgaver vises i rekkefølge – regn ut hver enkelt.',
       'Hvert resultat du regner ut, må du huske.',
       'Når alle oppgavene er ferdige, må du huske resultatene i den opprinnelige rekkefølgen; klare settstørrelsene 2 → 3 → 4 gir bestått.'
+    ],
+    ms: [
+      'Sekumpulan soalan kecil akan muncul mengikut urutan, dan anda perlu mengiranya satu demi satu',
+      'Setiap hasil yang telah dikira mesti diingati',
+      'Selepas semua soalan tamat, ingat semula hasil-hasil itu mengikut urutan asal; lalu ketiga-tiga panjang kumpulan 2 → 3 → 4 dengan jayanya untuk lulus'
+    ],
+    el: [
+      'Μια ομάδα μικρών προβλημάτων εμφανίζεται με σειρά — υπολογίστε το καθένα',
+      'Θυμηθείτε κάθε αποτέλεσμα όπως το υπολογίζετε',
+      'Όταν τελειώσουν όλα, θυμηθείτε αυτά τα αποτελέσματα με την αρχική σειρά· περάστε όλα τα μεγέθη ομάδων 2 → 3 → 4 για να ολοκληρώσετε'
     ]
   },
   'peripheral_focus': {
@@ -19498,6 +21948,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hold blikket festet på ➕ midt på skjermen, og ikke la det flytte seg.',
       'Bruk sidesynet til å gjenkjenne symbolet som glimter forbi ute i periferien.',
       'Antall forsøk avhenger av vanskelighetsgraden (14 på Normal); rundt 70 % riktige gir bestått.'
+    ],
+    ms: [
+      'Jangan alihkan pandangan daripada ➕ di tengah skrin',
+      'Gunakan penglihatan tepi untuk mengenal simbol yang berkelip sepintas lalu di sekeliling',
+      'Bilangan cubaan berubah mengikut tahap kesukaran (Biasa: 14 kali); jawab betul kira-kira tujuh puluh peratus untuk lulus'
+    ],
+    el: [
+      'Κρατήστε τα μάτια σας καρφωμένα στο ➕ στο κέντρο της οθόνης',
+      'Χρησιμοποιήστε την περιφερειακή σας όραση για να αναγνωρίσετε το σύμβολο που αναβοσβήνει γύρω σας',
+      'Ο αριθμός προσπαθειών αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 14 φορές)· χρειάζονται περίπου επτά στις δέκα σωστές για να περάσετε'
     ]
   },
   'posner_spatial_cueing': {
@@ -19582,6 +22042,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fest blikket på fikseringspunktet i midten.',
       'Deretter gis et retningsbestemt hint, og så vises målet.',
       'Normal: trykk så raskt du kan på den siden hvor målet vises; få minst 12 av 16 riktige for å bestå (raskere gir høyere poeng); antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Mula-mula tumpukan pandangan pada titik tumpuan di tengah',
+      'Kemudian satu petunjuk arah akan diberi, dan selepas itu sasaran muncul',
+      'Tahap Biasa: tekan sebelah tempat sasaran muncul secepat mungkin; betul 12 daripada 16 kali atau lebih untuk lulus (lebih cepat lebih tinggi mata); bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Πρώτα καρφώστε το βλέμμα σας στο σημείο προσοχής στο κέντρο',
+      'Έπειτα εμφανίζεται μια κατευθυντική ένδειξη και μετά ο στόχος',
+      'Κανονικό: πατήστε την πλευρά όπου εμφανίστηκε ο στόχος όσο πιο γρήγορα μπορείτε· τουλάχιστον 12 σωστές από 16 για να περάσετε (όσο ταχύτερα, τόσο υψηλότεροι οι πόντοι)· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'reading_span': {
@@ -19666,6 +22136,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Les én setning om gangen, og avgjør for hver om den gir mening.',
       'Når et sett er lest, må du huske nøkkelordet fra hver setning i rekkefølge.',
       'Klare settstørrelsene 2 → 3 → 4 gir bestått; både feil vurdering og feil rekkefølge i gjenkallingen gir feil.'
+    ],
+    ms: [
+      'Baca ayat demi ayat, dan tentukan sama ada setiap ayat itu masuk akal',
+      'Selepas satu set dibaca, ingat semula kata kunci setiap ayat mengikut urutan',
+      'Lalui kesemua panjang kumpulan 2 → 3 → 4 untuk lulus; salah menilai atau salah urutan mengingat semula dikira gagal'
+    ],
+    el: [
+      'Διαβάστε προτάσεις μία τη φορά κρίνοντας αν καθεμία βγάζει νόημα',
+      'Αφού διαβάσετε ένα σύνολο, θυμηθείτε τη λέξη-κλειδί κάθε πρότασης με τη σειρά',
+      'Περάστε όλα τα μεγέθη ομάδων 2 → 3 → 4 για να ολοκληρώσετε· λάθος κρίση ή λάθος σειρά ανάκλησης σημαίνει αποτυχία'
     ]
   },
   'relational_memory': {
@@ -19750,6 +22230,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Husk først rundens par (6 på Normal).',
       'Deretter vises den ene halvparten, og du må etter hukommelsen trykke på den riktige andre halvparten.',
       'Antall spørgsmål avhenger av vanskelighetsgraden (6 på Normal); rundt 80 % riktige gir bestått.'
+    ],
+    ms: [
+      'Mula-mula hafalkan pasangan tahap ini (Biasa: 6 pasang)',
+      'Kemudian separuh daripadanya diberi, dan dari ingatan tekan separuh yang betul',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa: 6 soalan); jawab betul kira-kira lapan puluh peratus untuk lulus'
+    ],
+    el: [
+      'Πρώτα απομνημονεύστε τα ζευγάρια αυτού του επιπέδου (Κανονικό: 6 ζευγάρια)',
+      'Έπειτα σας δίνεται το ένα μισό και από μνήμης πατάτε το σωστό ταίρι',
+      'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 6 ερωτήσεις)· χρειάζονται περίπου οκτώ στις δέκα σωστές για να περάσετε'
     ]
   },
   'rhythm_master': {
@@ -19834,6 +22324,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se først 4 demonstrasjonsslag, og legg merke til intervallet mellom dem.',
       'Slå deretter selv 4 slag med samme intervall.',
       'Du består hvis den gjennomsnittlige feilen i intervallet ikke overstiger 150 ms.'
+    ],
+    ms: [
+      'Mula-mula lihat 4 rentak contoh, dan perhatikan jarak antaranya',
+      'Kemudian ketuk 4 rentak sendiri dengan jarak yang sama',
+      'Purata ralat jarak tidak melebihi 150ms dikira lulus'
+    ],
+    el: [
+      'Πρώτα δείτε 4 παλμούς επίδειξης και προσέξτε το διάστημα ανάμεσά τους',
+      'Έπειτα χτυπήστε μόνοι σας 4 παλμούς στο ίδιο διάστημα',
+      'Περνάτε αν το μέσο σφάλμα διαστήματος δεν ξεπερνά τα 150 ms'
     ]
   },
   'attentional_blink_probe': {
@@ -19918,6 +22418,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En rekke tegn glimter raskt forbi, og ett av dem er et siffer (T1).',
       'Du må svare på to ting: hva var det sifferet, og glimtet det en «sonde ✦» etter det?',
       'Antall runder avhenger av vanskelighetsgraden (4 runder med til sammen 8 poeng på Normal); få rundt 75 % av poengene for å bestå.'
+    ],
+    ms: [
+      'Satu rentetan aksara berkelip pantas, dan di dalamnya ada satu digit (T1)',
+      'Anda perlu menjawab dua perkara: apakah digit itu? Dan adakah satu «pengesan ✦» berkelip selepasnya?',
+      'Bilangan pusingan berubah mengikut tahap kesukaran (Biasa: 4 pusingan dengan jumlah 8 mata); dapatkan kira-kira 75% mata untuk lulus'
+    ],
+    el: [
+      'Μια σειρά χαρακτήρων περνά γρήγορα, με ένα ψηφίο μέσα της (T1)',
+      'Πρέπει να απαντήσετε σε δύο πράγματα: ποιο ήταν αυτό το ψηφίο; Και εμφανίστηκε μετά ένας «ανιχνευτής ✦»;',
+      'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 4 γύροι, 8 πόντοι συνολικά)· συγκεντρώστε περίπου 75% των πόντων για να περάσετε'
     ]
   },
   'corsi_backward_span': {
@@ -20002,6 +22512,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Blokkene lyser opp ett om gangen.',
       'Denne gangen må du trykke dem tilbake i motsatt rekkefølge (baklengs, ikke forlengs).',
       'Gjenta en serie på 5 riktig for å bestå; mister du de 2 livene, feiler du.'
+    ],
+    ms: [
+      'Petak-petak akan menyala satu demi satu',
+      'Kali ini tekan semula mengikut urutan yang bertentangan (terbalik, bukan ke hadapan)',
+      'Jawab betul satu pusingan dengan panjang 5 untuk lulus; jika kedua-dua 2 nyawa habis, anda kalah'
+    ],
+    el: [
+      'Τα τετράγωνα ανάβουν το ένα μετά το άλλο',
+      'Αυτή τη φορά πατήστε τα πάλι με αντίστροφη σειρά (ανάποδα, όχι προς τα εμπρός)',
+      'Περνάτε αν απαντήσετε σωστά έναν γύρο μήκους 5· αν χαθούν και οι 2 ζωές, χάνετε'
     ]
   },
   'feature_matrix_recall_all': {
@@ -20086,6 +22606,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På et 4×4-rutenett lyser 6 ruter opp.',
       'Når de er skjult, må du trykke alle 6 tilbake.',
       'Alle 6 rutene må være helt riktige for å bestå.'
+    ],
+    ms: [
+      'Dalam grid 4×4, 6 petak akan menyala',
+      'Selepas ditutup, anda perlu menekan «kesemua» 6 petak itu semula',
+      'Kesemua 6 petak betul sepenuhnya dikira lulus'
+    ],
+    el: [
+      'Σε πλέγμα 4×4 ανάβουν 6 κελιά',
+      'Αφού καλυφθούν, πρέπει να πατήσετε ξανά «όλα» τα 6 κελιά',
+      'Και τα 6 κελιά πρέπει να είναι απόλυτα σωστά για να περάσετε'
     ]
   },
   'memory_palace': {
@@ -20170,6 +22700,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '3 gjenstander plasseres i 9 ruter – husk hvor.',
       'Når de forsvinner, må du huske posisjonene deres.',
       'Antall runder avhenger av vanskelighetsgraden (3 runder med 9 spørsmål på Normal); rundt 75 % riktige gir bestått.'
+    ],
+    ms: [
+      '3 objek akan diletakkan dalam 9 petak, dan anda perlu mengingati kedudukannya',
+      'Selepas ia hilang, ingat semula berdasarkan kedudukannya',
+      'Bilangan pusingan berubah mengikut tahap kesukaran (Biasa: 3 pusingan dengan jumlah 9 soalan); jawab betul kira-kira 75% untuk lulus'
+    ],
+    el: [
+      '3 αντικείμενα τοποθετούνται σε 9 κελιά — θυμηθείτε πρώτα τις θέσεις τους',
+      'Όταν εξαφανιστούν, θυμηθείτε τις θέσεις τους',
+      'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 3 γύροι, 9 ερωτήσεις συνολικά)· απαντήστε σωστά περίπου 75% για να περάσετε'
     ]
   },
   'rule_switcher': {
@@ -20254,6 +22794,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Regelen bytter for hvert 3. spørsmål og veksler mellom «partall/oddetall» og «større/mindre».',
       'Sjekk hvilken regel som gjelder akkurat nå, før du svarer.',
       'Normal: bestå med minst 12 av 15 riktige og en gjennomsnittlig reaksjon under 1600 ms; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Peraturan bertukar setiap 3 soalan: bertukar antara «tentukan ganjil atau genap» dan «bandingkan besar atau kecil»',
+      'Perhatikan peraturan mana yang sedang digunakan sebelum menjawab',
+      'Tahap Biasa: betul 12 daripada 15 soalan atau lebih dan purata tindak balas di bawah 1600ms untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ο κανόνας αλλάζει κάθε 3 ερωτήσεις: εναλλάσσεται ανάμεσα σε «μονό ή ζυγό» και «μεγαλύτερο ή μικρότερο»',
+      'Ελέγξτε ποιος κανόνας ισχύει αυτή τη στιγμή πριν απαντήσετε',
+      'Κανονικό: τουλάχιστον 12 σωστές από 15 και μέσος χρόνος αντίδρασης κάτω από 1600 ms για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'running_memory_span': {
@@ -20338,6 +22888,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sifre glimter forbi ett etter ett, og du må henge med hele veien.',
       'Til slutt må du bare trykke de «siste N» i rekkefølge.',
       'Klare spennene 3 → 4 → 5 på rad gir bestått.'
+    ],
+    ms: [
+      'Digit berkelip satu demi satu, dan anda perlu mengikutinya sepanjang masa',
+      'Pada akhirnya, anda hanya perlu menekan «N yang terakhir» mengikut urutan',
+      'Lulus ketiga-tiga tahap julat 3 → 4 → 5 untuk menamatkan permainan'
+    ],
+    el: [
+      'Τα ψηφία περνούν ένα ένα και πρέπει να τα παρακολουθείτε σε όλη τη διαδρομή',
+      'Στο τέλος χρειάζεται μόνο να πατήσετε με σειρά «τα τελευταία N»',
+      'Περάστε και τα τρία επίπεδα εύρους 3 → 4 → 5 για να ολοκληρώσετε'
     ]
   },
   'sdmt': {
@@ -20422,6 +22982,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Øverst på skjermen er en nøkkel: hvert symbol svarer til et siffer.',
       'Bruk nøkkelen til å oversette symboler til sifre, det ene spørsmålet etter det andre.',
       'Få 25 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
+    ],
+    ms: [
+      'Di bahagian atas skrin ada petunjuk: setiap simbol sepadan dengan satu digit',
+      'Ikut petunjuk itu untuk menukar simbol kepada digit, soalan demi soalan',
+      'Jawab betul 25 soalan dalam had masa untuk lulus (had masa berubah mengikut tahap kesukaran)'
+    ],
+    el: [
+      'Στο πάνω μέρος της οθόνης υπάρχει ένα κλειδί: κάθε σύμβολο αντιστοιχεί σε ένα ψηφίο',
+      'Χρησιμοποιήστε το κλειδί για να μετατρέψετε σύμβολα σε ψηφία, τη μία ερώτηση μετά την άλλη',
+      'Δώστε 25 σωστές απαντήσεις μέσα στον χρόνο για να περάσετε (το χρονικό όριο αλλάζει ανάλογα με τη δυσκολία)'
     ]
   },
   'sopt': {
@@ -20506,6 +23076,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tallene 1 til 9 ligger tilfeldig fordelt på ni ruter.',
       'Trykk på dem i rekkefølge fra 1 til 9; hver runde stokkes plasseringen på nytt.',
       'Hold ut i nivåets antall runder (2 / 3 / 4 runder) for å bestå; tre feiltrykk, og du feiler.'
+    ],
+    ms: [
+      'Digit 1 hingga 9 bertaburan secara rawak di atas 9 petak',
+      'Tekan mengikut urutan 1→9, dan susunan akan dikocok semula setiap pusingan',
+      'Bertahan sebanyak bilangan pusingan untuk tahap ini (2 / 3 / 4 pusingan) untuk lulus; tersalah tekan 3 kali bermakna gagal'
+    ],
+    el: [
+      'Οι αριθμοί 1 έως 9 είναι σκορπισμένοι τυχαία σε 9 τετράγωνα',
+      'Πατήστε τους με σειρά 1→9 και η διάταξη ανακατεύεται ξανά σε κάθε γύρο',
+      'Αντέξτε όσους γύρους ορίζει το επίπεδο (2 / 3 / 4 γύροι) για να περάσετε· 3 λάθος πατήματα και αποτυγχάνετε'
     ]
   },
   'spatial_cabinet_memory': {
@@ -20590,6 +23170,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flere gjenstander vises i seks ruter i 1,5 sekunder.',
       'Deretter skjules de, og du blir spurt: «Hvilken rute var en bestemt gjenstand i?»',
       'Få minst 5 av 6 runder riktige for å bestå.'
+    ],
+    ms: [
+      'Beberapa objek akan muncul di dalam enam petak selama 1.5 saat',
+      'Selepas itu ia disimpan, dan anda ditanya «di petak mana sesuatu objek itu»',
+      'Jawab betul 5 daripada 6 pusingan atau lebih untuk lulus'
+    ],
+    el: [
+      'Αρκετά αντικείμενα εμφανίζονται σε έξι κελιά για 1.5 δευτερόλεπτα',
+      'Έπειτα κρύβονται και σας ρωτούν «σε ποιο κελί βρισκόταν ένα συγκεκριμένο αντικείμενο;»',
+      'Τουλάχιστον 5 σωστοί από 6 γύρους για να περάσετε'
     ]
   },
   'spotlight_track': {
@@ -20674,6 +23264,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En lysflek beveger seg rundt i et 4×5-rutenett.',
       'Når den stopper, skal du trykke på ruten den endte på.',
       'Antall runder avhenger av vanskelighetsgraden (8 på Normal); rundt 70 % riktige gir bestått; jo høyere runde, jo mer flytter den.'
+    ],
+    ms: [
+      'Satu titik cahaya bergerak ke sana ke mari di dalam grid 4×5',
+      'Selepas berhenti, tekan petak tempat ia akhirnya berhenti',
+      'Bilangan pusingan berubah mengikut tahap kesukaran (Biasa: 8 pusingan); jawab betul kira-kira tujuh puluh peratus untuk lulus; semakin tinggi pusingan, semakin banyak ia bergerak'
+    ],
+    el: [
+      'Μια φωτεινή κηλίδα κινείται πέρα-δώθε σε πλέγμα 4×5',
+      'Όταν σταματήσει, πατήστε το κελί όπου κατέληξε',
+      'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 γύροι)· απαντήστε σωστά περίπου επτά στις δέκα για να περάσετε· όσο προχωρούν οι γύροι, τόσο περισσότερο κινείται'
     ]
   },
   'staircase_memory': {
@@ -20758,6 +23358,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trinnene lyser ett om gangen og tegner en stigende rute (antallet avhenger av vanskelighetsgraden, 3–7).',
       'Når de slukkes, må du trykke på trinnene tilbake i den rekkefølgen.',
       'Både antallet av runder og antallet av trinn vokser med vanskelighetsgraden – klar dem alle; ett feil trinn, og du feiler.'
+    ],
+    ms: [
+      'Tangga akan menyala satu peringkat demi satu peringkat, membentuk laluan menaik (bilangan peringkat mengikut tahap kesukaran 3~7)',
+      'Selepas gelap, tekan semula mengikut urutan',
+      'Bilangan tahap dan peringkat kedua-duanya bertambah mengikut tahap kesukaran, dan lulus semuanya bermakna menamatkan permainan; tersalah satu peringkat bermakna gagal'
+    ],
+    el: [
+      'Τα σκαλιά ανάβουν ένα ένα, σχηματίζοντας μια ανερχόμενη διαδρομή (ο αριθμός τους εξαρτάται από τη δυσκολία, 3~7)',
+      'Αφού σβήσουν, πατήστε τα πάλι με τη σειρά',
+      'Τόσο οι πίστες όσο και τα σκαλιά αυξάνονται με τη δυσκολία — περάστε τα όλα για να ολοκληρώσετε· ένα λάθος σκαλί και αποτυγχάνετε'
     ]
   },
   'subitizing_rush': {
@@ -20842,6 +23452,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En klynge prikker vises bare i 420 millisekunder.',
       'For raskt til å telle dem én for én – du må «se med ett blikk» hvor mange det er.',
       'Normal: få minst 8 av 10 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Sekumpulan titik bulat hanya menyala selama 420 milisaat',
+      'Tidak cukup masa untuk mengira satu per satu — anda perlu «terus nampak» berapa banyak',
+      'Tahap Biasa: jawab betul 8 daripada 10 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Μια ομάδα κουκκίδων εμφανίζεται μόνο για 420 χιλιοστά του δευτερολέπτου',
+      'Δεν προλαβαίνετε να τα μετρήσετε ένα ένα — πρέπει να «δείτε με μια ματιά» πόσα είναι',
+      'Κανονικό: τουλάχιστον 8 σωστές από 10 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'switch_task': {
@@ -20926,6 +23546,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Det samme tallet vises, og instruksen på skjermen avgjør hvordan du skal svare.',
       'Instruksen veksler frem og tilbake mellom «større/mindre» og «partall/oddetall».',
       'Normal: få minst 9 av 12 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Nombor yang sama muncul, dan anda menentukan cara menjawab berdasarkan petunjuk di skrin',
+      'Petunjuk akan bertukar antara «bandingkan besar atau kecil» dan «tentukan ganjil atau genap»',
+      'Tahap Biasa: jawab betul 9 daripada 12 pusingan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Εμφανίζεται ο ίδιος αριθμός και η ένδειξη στην οθόνη καθορίζει πώς θα απαντήσετε',
+      'Η ένδειξη εναλλάσσεται ανάμεσα σε «μεγαλύτερο ή μικρότερο» και «μονό ή ζυγό»',
+      'Κανονικό: τουλάχιστον 9 σωστοί από 12 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'symbol_digit_assoc': {
@@ -21010,6 +23640,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Øverst på skjermen er en oversikt: hvert symbol svarer til et siffer.',
       'Et symbol vises – velg sifferet det svarer til.',
       'Antall spørsmål avhenger av vanskelighetsgraden (12 på Normal); rundt 75 % riktige gir bestått.'
+    ],
+    ms: [
+      'Di bahagian atas skrin ada jadual padanan: setiap simbol sepadan dengan satu digit',
+      'Satu simbol diberi; pilih digit yang sepadan dengannya',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa: 12 soalan); jawab betul kira-kira tujuh puluh lima peratus untuk lulus'
+    ],
+    el: [
+      'Στο πάνω μέρος της οθόνης υπάρχει πίνακας αντιστοίχισης: κάθε σύμβολο αντιστοιχεί σε ένα ψηφίο',
+      'Δίνεται ένα σύμβολο· διαλέξτε το ψηφίο που του αντιστοιχεί',
+      'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 12 ερωτήσεις)· απαντήστε σωστά περίπου τρία τέταρτα για να περάσετε'
     ]
   },
   'symbol_logic': {
@@ -21094,6 +23734,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Algebraoppgaver der symboler står i stedet for tall.',
       'Ut fra to gitte ledetråder må du finne ut hva det første symbolet er (pluss- eller minusoppgaver).',
       'Antall spørsmål og grensen for å bestå avhenger av vanskelighetsgraden (rundt 70 %).'
+    ],
+    ms: [
+      'Soalan algebra yang menggunakan simbol untuk mewakili nombor',
+      'Daripada dua petunjuk yang diberi, tentukan nilai simbol pertama (jenis soalan tambah atau tolak)',
+      'Bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran (kira-kira tujuh puluh peratus untuk lulus)'
+    ],
+    el: [
+      'Προβλήματα άλγεβρας όπου σύμβολα αντικαθιστούν αριθμούς',
+      'Από τις δύο ενδείξεις που δίνονται, βρείτε πόσο κάνει το πρώτο σύμβολο (τύπος πρόσθεσης ή αφαίρεσης)',
+      'Ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία (περίπου εβδομήντα τοις εκατό για να περάσετε)'
     ]
   },
   'symbolic_flanker': {
@@ -21178,6 +23828,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En rekke piler vises – bedøm bare retningen på pilen i midten.',
       'Pilene på sidene er ren forstyrrelse, uansett hvilken vei de peker.',
       'Normal: få minst 13 av 16 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Sederet anak panah muncul; lihat hanya arah anak panah di tengah sekali',
+      'Anak panah di kedua-dua sisi semuanya pengganggu, tidak kira ke arah mana ia menunjuk',
+      'Tahap Biasa: jawab betul 13 daripada 16 pusingan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Εμφανίζεται μια σειρά βελών — κοιτάξτε μόνο την κατεύθυνση του μεσαίου',
+      'Τα βέλη στις δύο πλευρές είναι αποκλειστικά περισπασμός, όπου κι αν δείχνουν',
+      'Κανονικό: τουλάχιστον 13 σωστοί από 16 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'task_switching': {
@@ -21262,6 +23922,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Samme stimulus, og instruksen får deg til å bytte mellom å bedømme form og å bedømme farge.',
       'Spillet sammenligner reaksjonstiden din når regelen gjentas, med når den nettopp er byttet.',
       'Normal: få minst 12 av 16 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Satu rangsangan yang sama; mengikut petunjuk, anda bertukar antara «menilai bentuk» dan «menilai warna»',
+      'Sistem akan membandingkan masa tindak balas antara «mengulang peraturan yang sama» dengan «baru sahaja bertukar»',
+      'Tahap Biasa: jawab betul 12 daripada 16 pusingan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ένα ίδιο ερέθισμα και η ένδειξη σάς κάνει να εναλλάσσεστε ανάμεσα σε «κρίση σχήματος» και «κρίση χρώματος»',
+      'Το παιχνίδι συγκρίνει τον χρόνο αντίδρασής σας όταν ο κανόνας επαναλαμβάνεται με όταν μόλις έχει αλλάξει',
+      'Κανονικό: τουλάχιστον 12 σωστοί από 16 γύρους για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'trail_making': {
@@ -21346,6 +24016,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på rutene i vekslende rekkefølge mellom tall og bokstaver: 1 → A → 2 → B og så videre.',
       'Fortsett hele veien til 13 og L.',
       'Koble sammen alle 25 med høyst 4 feil for å bestå; den 5. feilen avslutter spillet straks.'
+    ],
+    ms: [
+      'Anda perlu menekan petak mengikut urutan berselang-seli antara nombor dan huruf seperti «1 → A → 2 → B → …»',
+      'Teruskan hingga 13 dan L',
+      'Sambungkan kesemua 25 dengan tidak lebih 4 kesilapan dikira lulus; kesilapan ke-5 menamatkan permainan serta-merta'
+    ],
+    el: [
+      'Πατήστε τα κελιά εναλλάσσοντας αριθμούς και γράμματα: 1 → A → 2 → B και ούτω καθεξής',
+      'Συνεχίστε μέχρι το 13 και το L',
+      'Συνδέστε και τα 25 με το πολύ 4 λάθη για να περάσετε· το 5ο λάθος τερματίζει το παιχνίδι αμέσως'
     ]
   },
   'visual_crowding_acuity': {
@@ -21430,6 +24110,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Svar bare på hvilken bokstav som står i midten.',
       'Forstyrrende bokstaver på sidene kommer nærmere og nærmere, og jo nærmere de er, jo vanskeligere er det å lese.',
       'Normal: få minst 6 av 8 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Jawab hanya apakah huruf di tengah sekali',
+      'Huruf pengganggu di kedua-dua sisi semakin rapat dan semakin sukar dikenali',
+      'Tahap Biasa: jawab betul 6 daripada 8 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Απαντήστε μόνο ποιο είναι το γράμμα στο κέντρο',
+      'Τα γράμματα-περισπασμός στις δύο πλευρές πλησιάζουν όλο και περισσότερο, κάνοντάς τα όλο και πιο δύσκολο να διαβαστούν',
+      'Κανονικό: τουλάχιστον 6 σωστές από 8 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'visual_search': {
@@ -21514,6 +24204,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Blant en skjerm full av forstyrrelser skiller én seg ut.',
       'Finn den med ett blikk, og trykk på den.',
       'Normal: finn minst 6 av 8 runder for å bestå; hver runde gir 8 sekunder, og et feiltrykk koster 1,2; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Antara pengganggu yang memenuhi skrin, ada satu yang berbeza daripada yang lain',
+      'Cari dan tekan ia dengan sekali pandang',
+      'Tahap Biasa: cari 6 atau lebih daripada 8 pusingan untuk lulus; setiap pusingan 8 saat, dan salah tekan didenda 1.2 saat; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ανάμεσα σε μια οθόνη γεμάτη περισπασμούς, ένας διαφέρει από όλους τους άλλους',
+      'Εντοπίστε το με μια ματιά και πατήστε το',
+      'Κανονικό: βρείτε τουλάχιστον 6 από 8 γύρους για να περάσετε· κάθε γύρος δίνει 8 δευτερόλεπτα και ένα λάθος πάτημα κοστίζει 1.2· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'visual_search_conjunction': {
@@ -21598,6 +24298,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Målet må stemme på både form og farge.',
       'Hver forstyrrelse matcher bare én av de to – ser du bare på én ting, velger du feil.',
       'Normal: finn riktig i minst 5 av 6 runder for å bestå; hver runde gir 9 sekunder, og et feiltrykk koster 1,5; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Sasaran mesti sepadan pada «bentuk + warna» kedua-dua ciri serentak',
+      'Setiap pengganggu hanya mempunyai salah satu daripadanya — jadi melihat satu ciri sahaja akan menyebabkan kesilapan',
+      'Tahap Biasa: cari dengan betul 5 atau lebih daripada 6 pusingan untuk lulus; setiap pusingan 9 saat, dan salah tekan didenda 1.5 saat; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ο στόχος πρέπει να ταιριάζει ταυτόχρονα σε «σχήμα + χρώμα»',
+      'Κάθε περισπασμός ταιριάζει μόνο σε ένα από τα δύο — γι\' αυτό αν κοιτάτε μόνο ένα χαρακτηριστικό θα κάνετε λάθος',
+      'Κανονικό: βρείτε σωστά τουλάχιστον 5 από 6 γύρους για να περάσετε· κάθε γύρος δίνει 9 δευτερόλεπτα και ένα λάθος πάτημα κοστίζει 1.5· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'wisconsin_card_sorting': {
@@ -21682,6 +24392,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sorter kortene i hauger etter en skjult regel.',
       'Regelen er en av tre: farge, form eller antall – og de tre referansehaugene viser hver én av dem.',
       'Etter 4 riktige på rad byttes regelen stille – du må følge med.'
+    ],
+    ms: [
+      'Asingkan kad kepada longgokan mengikut satu peraturan tersembunyi',
+      'Peraturan tersembunyi dalam salah satu daripada «warna / bentuk / bilangan», dan tiga ciri longgokan rujukan sepadan tepat dengan tiga kad',
+      'Selepas 4 jawapan betul berturut-turut, peraturan akan bertukar secara senyap — anda perlu mengikutinya'
+    ],
+    el: [
+      'Ταξινομήστε κάρτες σε στοίβες ακολουθώντας έναν κρυφό κανόνα',
+      'Ο κανόνας κρύβεται σε ένα από τα «χρώμα / σχήμα / πλήθος» και τα τρία χαρακτηριστικά των στοιβών αναφοράς αντιστοιχούν ακριβώς σε τρεις κάρτες',
+      'Μετά από 4 συνεχόμενες σωστές απαντήσεις ο κανόνας αλλάζει αθόρυβα — πρέπει να προσαρμοστείτε'
     ]
   },
   'word_pair_associate_memory': {
@@ -21766,6 +24486,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Husk først 6 ordpar.',
       'Deretter vises et ord, og du må etter hukommelsen velge partneren.',
       'Normal: få minst 5 av 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Mula-mula hafalkan 6 pasang perkataan',
+      'Kemudian satu perkataan diberi, dan dari ingatan pilih pasangannya',
+      'Tahap Biasa: jawab betul 5 daripada 6 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Πρώτα απομνημονεύστε 6 ζευγάρια λέξεων',
+      'Έπειτα εμφανίζεται μια λέξη και από μνήμης διαλέγετε το ταίρι της',
+      'Κανονικό: τουλάχιστον 5 σωστές από 6 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'affix_factory': {
@@ -21850,6 +24580,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skjermen viser en ordstamme og dens kinesiske betydning.',
       'Sett det riktige affikset (prefiks eller suffiks) på stammen, og dan ordet som passer til betydningen.',
       'Normal: få minst 6 av 8 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Di skrin diberi satu kata akar, berserta maksudnya dalam bahasa Cina',
+      'Cantumkan imbuhan yang betul (awalan atau akhiran) pada kata akar untuk membentuk perkataan yang sepadan dengan maksud itu',
+      'Tahap Biasa: jawab betul 6 daripada 8 soalan atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια ρίζα λέξης μαζί με τη σημασία της στα κινεζικά',
+      'Προσθέστε το σωστό πρόσφυμα (πρόθεμα ή επίθημα) στη ρίζα για να σχηματίσετε τη λέξη που ταιριάζει με τη σημασία',
+      'Κανονικό: τουλάχιστον 6 σωστές από 8 ερωτήσεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'anagram_definition': {
@@ -21933,6 +24673,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skjermen viser en kinesisk betydningsforklaring.',
       'Trykk på bokstavene i rekkefølge for å stave det tilsvarende ordet.',
       'Få minst 4 av 6 riktige for å bestå; hver oppgave har nedtelling, og et feiltrykk koster 3 sekunder.'
+    ],
+    ms: [
+      'Di skrin diberi satu maksud dalam bahasa Cina',
+      'Tekan huruf mengikut urutan untuk mengeja perkataan yang sepadan',
+      'Jawab betul 4 daripada 6 soalan atau lebih untuk lulus; setiap soalan ada pemasa undur, dan salah tekan didenda 3 saat'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια σημασία στα κινεζικά',
+      'Πατήστε τα γράμματα με σειρά για να σχηματίσετε τη σωστή λέξη',
+      'Τουλάχιστον 4 σωστές από 6 ερωτήσεις για να περάσετε· κάθε ερώτηση έχει αντίστροφη μέτρηση και ένα λάθος πάτημα κοστίζει 3 δευτερόλεπτα'
     ]
   },
   'category_fluency': {
@@ -22016,6 +24766,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nevn ord fra en gitt kategori før tiden går ut.',
       'Skriv hvert ord og trykk på Enter for å sende – gjentakelser og ord utenfor ordlisten teller ikke.',
       'Nevn minst 8 gyldige ord fordelt på 4 kategorier for å bestå.'
+    ],
+    ms: [
+      'Senaraikan perkataan dalam satu kategori yang sama dalam had masa',
+      'Taip kemudian tekan Enter untuk menghantar — perkataan berulang dan yang tiada dalam senarai perkataan tidak dikira',
+      'Senaraikan 8 perkataan sah atau lebih daripada kesemua 4 kategori untuk lulus'
+    ],
+    el: [
+      'Αναφέρετε λέξεις της ίδιας κατηγορίας μέσα στον χρόνο',
+      'Πληκτρολογήστε και πατήστε Enter για υποβολή — οι επαναλήψεις και οι λέξεις εκτός λίστας δεν μετράνε',
+      'Αναφέρετε τουλάχιστον 8 έγκυρες λέξεις από τις 4 κατηγορίες για να περάσετε'
     ]
   },
   'chalk_and_talk': {
@@ -22099,6 +24859,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dobbeltopgave: bedøm ordets kategori (si det) og sett samtidig kriten til når markøren treffer ✦ (skriv det).',
       'Riktig vurdering +2, feil −2; skrevet riktig +1, skrevet skjevt −1.',
       'Du består hvis poengene når denne vanskelighetsgradens terskel (8 / 12 / 16), og du har minst 3 vellykkede skriv.'
+    ],
+    ms: [
+      'Dua tugas: menilai kategori setiap perkataan (sebutkan) sambil menunggu kursor mengenai ✦ untuk menulis (tuliskan)',
+      'Sebut betul +2, sebut salah −2; tulis betul +1, tulis tersasar −1',
+      'Skor mencapai ambang tahap ini (mengikut tahap kesukaran 8 / 12 / 16) dan berjaya menulis 3 kali atau lebih dikira lulus'
+    ],
+    el: [
+      'Δύο εργασίες ταυτόχρονα: κρίνετε την κατηγορία κάθε λέξης (πείτε την) και γράφετε όταν ο κέρσορας περάσει από το ✦',
+      'Σωστή απάντηση +2, λάθος −2· σωστό γράψιμο +1, άστοχο γράψιμο −1',
+      'Περνάτε όταν το σκορ φτάσει στο όριο του επιπέδου (8 / 12 / 16 ανάλογα με τη δυσκολία) και σημειώσετε τουλάχιστον 3 επιτυχημένα γραψίματα'
     ]
   },
   'chimp_test': {
@@ -22182,6 +24952,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tallene dukker opp på forskjellige steder – start med å trykke på 1.',
       'I det øyeblikket du trykker på 1, skjules alle tallene, men du må fortsatt trykke dem ferdig i stigende rekkefølge.',
       'Klar nivåets antall runder (5 / 7 / 9 runder, med tall fra 4 og opp) for å bestå; et feiltrykk koster ett liv, og mister du dem alle, feiler du.'
+    ],
+    ms: [
+      'Nombor muncul di pelbagai kedudukan, dan anda menekan 1 dahulu',
+      'Sebaik sahaja anda menekan 1, semua nombor disembunyikan, tetapi anda masih perlu menekannya habis mengikut urutan menaik',
+      'Lulus berturut-turut sebanyak bilangan tahap untuk tahap ini (5 / 7 / 9 tahap, bermula dengan 4 nombor) untuk menamatkan permainan; salah tekan menolak satu nyawa, dan jika nyawa habis anda gagal'
+    ],
+    el: [
+      'Οι αριθμοί εμφανίζονται σε διαφορετικές θέσεις — πατήστε πρώτα το 1',
+      'Μόλις πατήσετε το 1, όλοι οι αριθμοί κρύβονται, αλλά πρέπει ακόμη να τους ολοκληρώσετε με αύξουσα σειρά',
+      'Περάστε συνεχόμενα όσους γύρους ορίζει το επίπεδο (5 / 7 / 9 γύροι, ξεκινώντας από 4 αριθμούς) για να κερδίσετε· ένα λάθος πάτημα χάνει μία ζωή και αν χαθούν όλες αποτυγχάνετε'
     ]
   },
   'cognate_catch': {
@@ -22265,6 +25045,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skjermen viser et par ord.',
       'Avgjør om de er beslektet (om de stammer fra samme gamle rot).',
       'Normal: få minst 8 av 12 riktige for å bestå, og hvert svar følges av en kort etymologisk note; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Di skrin diberi sepasang perkataan',
+      'Tentukan sama ada kedua-duanya seasal (datang daripada kata akar purba yang sama)',
+      'Tahap Biasa: jawab betul 8 daripada 12 soalan atau lebih untuk lulus; setiap jawapan disertakan satu nota etimologi ringkas; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται ένα ζευγάρι λέξεων',
+      'Κρίνετε αν είναι συγγενείς (αν προέρχονται από την ίδια αρχαία ρίζα)',
+      'Κανονικό: τουλάχιστον 8 σωστές από 12 ερωτήσεις για να περάσετε, και κάθε απάντηση συνοδεύεται από μια σύντομη σημείωση ετυμολογίας· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'consonant_reconstruct': {
@@ -22348,6 +25138,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Alle vokaler i ordet er byttet ut med en understrek.',
       'Bruk resten av konsonantskjelettet pluss det kinesiske hintet til å gjenoppbygge hele ordet.',
       'Gjenskap alle 6 ordene for å bestå; et galt svar eller et hopp koster ett liv, og mister du dem alle, feiler du.'
+    ],
+    ms: [
+      'Semua vokal dalam perkataan telah diganti dengan garis bawah',
+      'Gunakan rangka konsonan yang tinggal berserta petunjuk dalam bahasa Cina untuk memulihkan keseluruhan perkataan',
+      'Pulihkan kesemua 6 perkataan untuk lulus; jawapan salah atau melangkau menolak satu nyawa, dan jika nyawa habis anda gagal'
+    ],
+    el: [
+      'Όλα τα φωνήεντα της λέξης έχουν αντικατασταθεί από κάτω παύλα',
+      'Χρησιμοποιήστε τον σκελετό συμφώνων που απομένει και την κινεζική ένδειξη για να ανασυνθέσετε ολόκληρη τη λέξη',
+      'Ανασυνθέστε και τις 6 λέξεις για να περάσετε· λάθος απάντηση ή παράλειψη χάνει μία ζωή και αν χαθούν όλες αποτυγχάνετε'
     ]
   },
   'context_clues': {
@@ -22432,6 +25232,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Les en engelsk eksempelsetning.',
       'Utled betydningen av det ukjente ordet ut fra sammenhengen – velg blant fire.',
       'Normal: få minst 8 av 10 riktige for å bestå; 3 gale svar, og du feiler; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Baca satu ayat contoh bahasa Inggeris',
+      'Daripada konteks, agak maksud perkataan baharu di dalamnya, dan pilih satu daripada empat',
+      'Tahap Biasa: jawab betul 8 daripada 10 soalan atau lebih untuk lulus; 3 kesilapan bermakna gagal; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Διαβάστε μια πρόταση-παράδειγμα στα αγγλικά',
+      'Από τα συμφραζόμενα συμπεράνετε τη σημασία της άγνωστης λέξης, μία από τέσσερις επιλογές',
+      'Κανονικό: τουλάχιστον 8 σωστές από 10 ερωτήσεις για να περάσετε· 3 λάθη και αποτυγχάνετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'conundrum_anagram': {
@@ -22516,6 +25326,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Les en engelsk gåte, og gjett ordet den beskriver.',
       'Står du fast, kan du se bokstavenes omstokking (anagram) som hint.',
       'Normal: løs minst 5 av 6 gåter for å bestå; 3 feil eller gjentatte oppgivelser gir feil; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Baca satu teka-teki bahasa Inggeris dan teka satu perkataan',
+      'Jika tersekat, anda boleh melihat huruf yang dikocok (anagram) sebagai petunjuk',
+      'Tahap Biasa: teka betul 5 daripada 6 teka-teki atau lebih untuk lulus; 3 kesilapan atau terus menyerah bermakna gagal; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Διαβάστε έναν αγγλικό γρίφο και μαντέψτε μια λέξη',
+      'Αν κολλήσετε, μπορείτε να δείτε τα ανακατεμένα γράμματα (anagram) ως βοήθεια',
+      'Κανονικό: λύστε τουλάχιστον 5 από 6 γρίφους για να περάσετε· 3 λάθη ή συνεχής εγκατάλειψη σημαίνουν αποτυχία· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'crossword': {
@@ -22600,6 +25420,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 5×5-mini-kryssord – velg ord fra ordbanken som passer til ledetrådene.',
       'Fyll rad for rad.',
       'Hemmeligheten: de første fem ordene er ord både vannrett og loddrett (et ordkvadrat).'
+    ],
+    ms: [
+      'Teka silang kata mini 5×5; pilih perkataan daripada bank perkataan mengikut petunjuk',
+      'Isi setiap baris satu demi satu',
+      'Rahsianya: lima perkataan pertama membentuk perkataan baik mendatar mahupun menegak (segi empat perkataan)'
+    ],
+    el: [
+      'Μίνι σταυρόλεξο 5×5 — διαλέξτε λέξεις από την τράπεζα λέξεων σύμφωνα με τις ενδείξεις',
+      'Συμπληρώστε τις σειρές μία μία',
+      'Το μυστικό: οι πέντε πρώτες λέξεις διαβάζονται ως λέξεις και οριζόντια και κάθετα (τετράγωνο λέξεων)'
     ]
   },
   'cryptogram': {
@@ -22684,6 +25514,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hele teksten er cæsar-forskjøvet (hver bokstav er flyttet noen plasser i alfabetet).',
       'Bruk klartekst-tilknytningene som allerede er avslørt, til å gjenoppbygge resten av chifferteksten.',
       'Normal: løs minst 6 av 8 runder for å bestå; 3 feil gir feil, og hver avslørte «chiffer→klartekst»-tilknytning koster 30 poeng; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Keseluruhan teks disulitkan dengan anjakan Caesar (setiap huruf dianjak beberapa tempat)',
+      'Gunakan pemetaan teks biasa yang sudah didedahkan untuk memulihkan teks sulit yang selebihnya',
+      'Tahap Biasa: selesaikan 6 daripada 8 tahap atau lebih untuk lulus; 3 kesilapan bermakna gagal; setiap pembongkaran pemetaan «teks sulit→teks biasa» ditolak 30 mata; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Όλο το κείμενο είναι κρυπτογραφημένο με μετατόπιση Καίσαρα (κάθε γράμμα μετατοπίζεται κατά ορισμένες θέσεις)',
+      'Χρησιμοποιήστε τις αντιστοιχίσεις απλού κειμένου που έχετε ήδη αποκαλύψει για να αποκρυπτογραφήσετε τα υπόλοιπα',
+      'Κανονικό: λύστε τουλάχιστον 6 από 8 γύρους για να περάσετε· 3 λάθη σημαίνουν αποτυχία και κάθε αποκάλυψη αντιστοίχισης «κρυπτοκείμενο→απλό κείμενο» αφαιρεί 30 πόντους· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'definition_dash': {
@@ -22768,6 +25608,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Velg riktig betydning mot klokken – hele runden varer 60 sekunder.',
       'Jo raskere du svarer, jo mer poeng får du, og neste spørsmål kommer straks.',
       'Normal: få minst 8 riktige for å bestå; 3 feil eller utløpt tid gir feil; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Pilih maksud dalam had masa; keseluruhan permainan 60 saat',
+      'Semakin cepat menjawab, semakin tinggi mata; selepas menjawab terus bertukar ke soalan seterusnya',
+      'Tahap Biasa: jawab betul 8 soalan atau lebih untuk lulus; 3 kesilapan atau masa habis bermakna gagal; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Επιλέξτε τη σωστή σημασία με χρονόμετρο — συνολικά 60 δευτερόλεπτα',
+      'Όσο πιο γρήγορα απαντάτε, τόσο περισσότερους πόντους παίρνετε, και μετά την απάντηση έρχεται αμέσως η επόμενη ερώτηση',
+      'Κανονικό: τουλάχιστον 8 σωστές για να περάσετε· 3 λάθη ή εξάντληση του χρόνου σημαίνουν αποτυχία· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'etymology_origin': {
@@ -22852,6 +25702,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et engelsk ord vises.',
       'Gjett hvilket språk det opprinnelig ble lånt fra.',
       'Få minst 8 riktige innen 60 sekunder; et galt svar koster 3 sekunder, og 4 feil gir tap.'
+    ],
+    ms: [
+      'Di skrin diberi satu perkataan bahasa Inggeris',
+      'Teka daripada bahasa mana ia dipinjam pada asalnya',
+      'Jawab betul 8 soalan atau lebih dalam 60 saat untuk lulus; jawapan salah menolak 3 saat, dan 4 kesilapan bermakna kalah'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια αγγλική λέξη',
+      'Μαντέψτε από ποια γλώσσα δανείστηκε αρχικά',
+      'Τουλάχιστον 8 σωστές μέσα σε 60 δευτερόλεπτα για να περάσετε· μια λάθος απάντηση αφαιρεί 3 δευτερόλεπτα και 4 λάθη σημαίνουν ήττα'
     ]
   },
   'etymon_oddball': {
@@ -22936,6 +25796,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fire ord vises.',
       'Velg den som skiller seg ut – ordet hvis rot hører til en annen familie.',
       'Antall runder avhenger av vanskelighetsgraden (8 på Normal); rundt 60 % riktige gir bestått.'
+    ],
+    ms: [
+      'Di skrin diberi empat perkataan',
+      'Pilih yang ganjil, iaitu yang «kata akarnya tidak daripada keluarga yang sama»',
+      'Bilangan pusingan berubah mengikut tahap kesukaran (Biasa: 8 pusingan); jawab betul kira-kira enam puluh peratus untuk lulus'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζονται τέσσερις λέξεις',
+      'Διαλέξτε το παράταιρο — αυτό που «η ρίζα του δεν ανήκει στην ίδια οικογένεια»',
+      'Ο αριθμός γύρων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 γύροι)· απαντήστε σωστά περίπου έξι στις δέκα για να περάσετε'
     ]
   },
   'find_word': {
@@ -23020,6 +25890,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ord fra ordbanken er skjult i et 6×6-bokstavrutenett.',
       'Trykk på bokstavene i rekkefølge for å stave dem.',
       'Finn minst 5 innen 60 sekunder for å bestå.'
+    ],
+    ms: [
+      'Perkataan daripada bank perkataan tersembunyi dalam papan huruf 6×6',
+      'Tekan huruf berturut-turut untuk mengejanya',
+      'Cari 5 perkataan atau lebih dalam 60 saat untuk lulus'
+    ],
+    el: [
+      'Λέξεις από την τράπεζα λέξεων κρύβονται σε πίνακα γραμμάτων 6×6',
+      'Πατήστε γράμματα με σειρά για να τις σχηματίσετε',
+      'Βρείτε τουλάχιστον 5 μέσα σε 60 δευτερόλεπτα για να περάσετε'
     ]
   },
   'grammar_police': {
@@ -23104,6 +25984,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver setning inneholder ett ord som er brukt feil.',
       'Velg det – eller trykk på «ingen feil» hvis setningen faktisk er korrekt.',
       'Få minst 5 av 8 riktige for å bestå; et feiltrykk koster 3 sekunder.'
+    ],
+    ms: [
+      'Dalam setiap ayat ada satu perkataan yang digunakan secara salah',
+      'Kenal pastinya; jika ayat itu sendiri tiada kesilapan, tekan «Tiada ralat»',
+      'Jawab betul 5 daripada 8 soalan atau lebih untuk lulus; salah tekan didenda 3 saat'
+    ],
+    el: [
+      'Κάθε πρόταση περιέχει μία λέξη που χρησιμοποιείται λανθασμένα',
+      'Εντοπίστε τη — αν η πρόταση είναι σωστή, πατήστε «Χωρίς λάθος»',
+      'Τουλάχιστον 5 σωστές από 8 ερωτήσεις για να περάσετε· ένα λάθος πάτημα κοστίζει 3 δευτερόλεπτα'
     ]
   },
   'grammar_sort': {
@@ -23188,6 +26078,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En porsjon ord vises.',
       'Sorter dem i de fire bøttene «substantiv / verb / adjektiv / adverb».',
       'Normal: klassifiser minst 12 av de 16 ordene riktig for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Sekumpulan perkataan diberi',
+      'Asingkan ke dalam empat bekas: «kata nama / kata kerja / kata sifat / kata keterangan»',
+      'Tahap Biasa: klasifikasikan 12 daripada 16 perkataan dengan betul atau lebih untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Δίνεται μια παρτίδα λέξεων',
+      'Χωρίστε τις σε τέσσερις κάδους: «ουσιαστικό / ρήμα / επίθετο / επίρρημα»',
+      'Κανονικό: ταξινομήστε σωστά τουλάχιστον 12 από τις 16 λέξεις για να περάσετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'letter_bridge': {
@@ -23272,6 +26172,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et ord mangler én bokstav.',
       'Velg den manglende bokstaven blant fire kandidater.',
       'Få minst 5 av 8 riktige for å bestå; et feiltrykk koster 2 sekunder.'
+    ],
+    ms: [
+      'Satu perkataan kekurangan satu huruf',
+      'Daripada empat calon, pilih huruf yang hilang itu untuk melengkapkannya',
+      'Jawab betul 5 daripada 8 soalan atau lebih untuk lulus; salah tekan didenda 2 saat'
+    ],
+    el: [
+      'Μια λέξη έχει χάσει ένα γράμμα',
+      'Από τέσσερις υποψηφίους, συμπληρώστε το γράμμα που λείπει',
+      'Τουλάχιστον 5 σωστές από 8 ερωτήσεις για να περάσετε· ένα λάθος πάτημα κοστίζει 2 δευτερόλεπτα'
     ]
   },
   'letter_cancellation': {
@@ -23356,6 +26266,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mål-bokstavene ligger spredt i et bokstavrutenett.',
       'Stryk dem ut ett om gangen; oversette bokstaver tærer på gjenstående tid, og et feiltrykk koster straks 3 sekunder.',
       'Fullfør 3 brett for å bestå.'
+    ],
+    ms: [
+      'Huruf sasaran yang ditetapkan bertaburan di dalam papan huruf',
+      'Potong satu demi satu; tertinggal akan menolak masa berbaki, dan salah tekan terus didenda 3 saat',
+      'Habiskan 3 papan untuk lulus'
+    ],
+    el: [
+      'Τα γράμματα-στόχοι είναι σκορπισμένα μέσα σε πίνακα γραμμάτων',
+      'Διαγράψτε τα ένα ένα· όσα παραλείπετε αφαιρούν από τον χρόνο που απομένει και ένα λάθος πάτημα κοστίζει απευθείας 3 δευτερόλεπτα',
+      'Ολοκληρώστε 3 πίνακες για να περάσετε'
     ]
   },
   'letter_frequency_scan': {
@@ -23440,6 +26360,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En rekke bokstaver vises.',
       'Tell hvor mange ganger en bestemt bokstav forekommer i den.',
       'Få minst 5 av 8 riktige for å bestå.'
+    ],
+    ms: [
+      'Di skrin terdapat satu rentetan huruf',
+      'Kira berapa kali sesuatu huruf muncul di dalamnya',
+      'Jawab betul 5 daripada 8 soalan atau lebih untuk lulus'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια σειρά γραμμάτων',
+      'Μετρήστε πόσες φορές εμφανίζεται ένα συγκεκριμένο γράμμα μέσα της',
+      'Τουλάχιστον 5 σωστές από 8 ερωτήσεις για να περάσετε'
     ]
   },
   'letter_grid_swapper': {
@@ -23524,6 +26454,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 3×3-rutenett rommer et sett bokstaver.',
       'Trykk på to bokstaver for å bytte plassene deres.',
       'Ordne hver rad til målordet for å bestå; går trekkene tom, feiler du.'
+    ],
+    ms: [
+      'Sekumpulan huruf tersusun dalam petak 3×3',
+      'Tekan dua huruf untuk menukar kedudukan mereka',
+      'Susun setiap baris menjadi perkataan sasaran untuk lulus; jika langkah habis, anda gagal'
+    ],
+    el: [
+      'Μια ομάδα γραμμάτων βρίσκεται σε πλέγμα 3×3',
+      'Πατήστε δύο γράμματα για να ανταλλάξετε τις θέσεις τους',
+      'Τακτοποιήστε κάθε σειρά ώστε να σχηματίζει τη λέξη-στόχο για να περάσετε· αν τελειώσουν οι κινήσεις, αποτυγχάνετε'
     ]
   },
   'missing_vowels': {
@@ -23608,6 +26548,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Alle vokaler i ordet er fjernet.',
       'Sett dem tilbake i riktig rekkefølge.',
       'Antall spørsmål og grensen for å bestå avhenger av vanskelighetsgraden (rundt 70 %).'
+    ],
+    ms: [
+      'Semua vokal dalam perkataan telah dikosongkan',
+      'Isi semula vokal-vokal itu mengikut urutan',
+      'Bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran (kira-kira tujuh puluh peratus untuk lulus)'
+    ],
+    el: [
+      'Όλα τα φωνήεντα της λέξης έχουν αφαιρεθεί',
+      'Συμπληρώστε τα ξανά με τη σωστή σειρά',
+      'Ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία (περίπου εβδομήντα τοις εκατό για να περάσετε)'
     ]
   },
   'one_letter_shift': {
@@ -23692,6 +26642,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'To ord skiller seg bare ved én bokstav.',
       'Trykk innen tiden på posisjonen som må endres.',
       'Få minst 5 av 8 riktige for å bestå.'
+    ],
+    ms: [
+      'Dua perkataan hanya berbeza satu huruf',
+      'Tekan kedudukan yang perlu ditukar dalam had masa',
+      'Jawab betul 5 daripada 8 soalan atau lebih untuk lulus'
+    ],
+    el: [
+      'Δύο λέξεις διαφέρουν κατά ένα μόνο γράμμα',
+      'Πατήστε μέσα στον χρόνο τη θέση που πρέπει να αλλάξει',
+      'Τουλάχιστον 5 σωστές από 8 ερωτήσεις για να περάσετε'
     ]
   },
   'oxymoron_hunt': {
@@ -23776,6 +26736,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fire vendinger vises.',
       'Velg den selvmotsigende – som «øredøvende stillhet».',
       'Få minst 4 av 6 riktige for å bestå.'
+    ],
+    ms: [
+      'Di skrin diberi empat gabungan perkataan',
+      'Pilih yang bercanggah dengan dirinya sendiri (contohnya «kesunyian yang memekakkan telinga»)',
+      'Jawab betul 4 daripada 6 soalan atau lebih untuk lulus'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζονται τέσσερις συνδυασμοί λέξεων',
+      'Διαλέξτε τον αυτοαντιφατικό (π.χ. «εκκωφαντική σιωπή»)',
+      'Τουλάχιστον 4 σωστές από 6 ερωτήσεις για να περάσετε'
     ]
   },
   'palindrome_builder': {
@@ -23860,6 +26830,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et sett bokstaver er gitt.',
       'Sett dem sammen til et palindrom (et ord som leses likt forfra og bakfra).',
       'Løs minst 4 av 6 for å bestå.'
+    ],
+    ms: [
+      'Di skrin diberi sekumpulan huruf',
+      'Susunnya menjadi satu palindrom (sama dibaca ke hadapan dan ke belakang)',
+      'Selesaikan 4 daripada 6 soalan atau lebih untuk lulus'
+    ],
+    el: [
+      'Δίνεται μια ομάδα γραμμάτων',
+      'Συνθέστε τα σε ένα παλίνδρομο (διαβάζεται το ίδιο μπρος και πίσω)',
+      'Λύστε τουλάχιστον 4 από 6 ερωτήσεις για να περάσετε'
     ]
   },
   'pangram_sprint': {
@@ -23944,6 +26924,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et pangram har fått fjernet noen bokstaver.',
       'Velg de manglende fra A til Z, og sett dem tilbake.',
       'Få minst 4 av 6 riktige for å bestå.'
+    ],
+    ms: [
+      'Beberapa huruf telah dikeluarkan daripada satu pangram (ayat yang mengandungi semua huruf abjad)',
+      'Daripada A hingga Z, pilih huruf yang hilang untuk melengkapkannya semula',
+      'Jawab betul 4 daripada 6 soalan atau lebih untuk lulus'
+    ],
+    el: [
+      'Έχουν αφαιρεθεί μερικά γράμματα από ένα πάγγραμμα (πρόταση που περιέχει όλα τα γράμματα της αλφαβήτου)',
+      'Από το A έως το Z διαλέξτε τα γράμματα που λείπουν για να το αποκαταστήσετε',
+      'Τουλάχιστον 4 σωστές από 6 ερωτήσεις για να περάσετε'
     ]
   },
   'portmanteau_split': {
@@ -24028,6 +27018,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et sammentrukket ord vises (for eksempel brunch).',
       'Velg hvilke to ord det er laget av.',
       'Få minst 4 av 6 riktige for å bestå.'
+    ],
+    ms: [
+      'Di skrin diberi satu perkataan gabungan (contohnya brunch)',
+      'Pilih dua perkataan yang membentuknya',
+      'Jawab betul 4 daripada 6 soalan atau lebih untuk lulus'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια λέξη-βαλίτσα (όπως brunch)',
+      'Διαλέξτε από ποιες δύο λέξεις σχηματίστηκε',
+      'Τουλάχιστον 4 σωστές από 6 ερωτήσεις για να περάσετε'
     ]
   },
   'rhyme_master': {
@@ -24112,6 +27112,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et målord vises.',
       'Velg det ordet blant fire som rimer på det.',
       'Antall spørsmål avhenger av vanskelighetsgraden (8 på Normal); rundt 75 % riktige gir bestått.'
+    ],
+    ms: [
+      'Di skrin diberi satu perkataan sasaran',
+      'Pilih satu daripada empat perkataan yang berima dengannya',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa: 8 soalan); jawab betul kira-kira tujuh puluh lima peratus untuk lulus'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια λέξη-στόχος',
+      'Διαλέξτε μία από τέσσερις λέξεις που κάνει ρίμα μαζί της',
+      'Ο αριθμός ερωτήσεων αλλάζει ανάλογα με τη δυσκολία (Κανονικό: 8 ερωτήσεις)· απαντήστε σωστά περίπου τρία τέταρτα για να περάσετε'
     ]
   },
   'semantic_association': {
@@ -24196,6 +27206,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et signalord vises.',
       'Velg den kandidaten som er tettest forbundet med det.',
       'Antall spørsmål avhenger av vanskelighetsgraden (7 / 10 / 13); rundt 70 % riktige gir bestått.'
+    ],
+    ms: [
+      'Di skrin diberi satu perkataan petunjuk',
+      'Daripada calon, pilih perkataan pasangan yang paling rapat hubungannya dengannya',
+      'Bilangan soalan mengikut tahap kesukaran (7 / 10 / 13 soalan), dan jawab betul kira-kira tujuh puluh peratus untuk lulus'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια λέξη-ένδειξη',
+      'Από τους υποψηφίους διαλέξτε τη λέξη που σχετίζεται στενότερα μαζί της',
+      'Ο αριθμός ερωτήσεων εξαρτάται από τη δυσκολία (7 / 10 / 13 ερωτήσεις)· χρειάζονται περίπου εβδομήντα τοις εκατό σωστές για να περάσετε'
     ]
   },
   'semantic_distance': {
@@ -24280,6 +27300,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et ankringsord og to kandidatord vises.',
       'Avgjør hvilken kandidat som ligger nærmest ankeret i betydning.',
       'Antall spørsmål avhenger av vanskelighetsgraden (7 / 10 / 13); rundt 70 % riktige gir bestått.'
+    ],
+    ms: [
+      'Di skrin diberi satu perkataan sauh dan dua perkataan calon',
+      'Tentukan yang mana lebih dekat dari segi makna dengan perkataan sauh itu',
+      'Bilangan soalan mengikut tahap kesukaran (7 / 10 / 13 soalan), dan jawab betul kira-kira tujuh puluh peratus untuk lulus'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζονται μια λέξη-άγκυρα και δύο υποψήφιες λέξεις',
+      'Κρίνετε ποια από τις δύο είναι πιο κοντά στη σημασία με τη λέξη-άγκυρα',
+      'Ο αριθμός ερωτήσεων εξαρτάται από τη δυσκολία (7 / 10 / 13 ερωτήσεις)· χρειάζονται περίπου εβδομήντα τοις εκατό σωστές για να περάσετε'
     ]
   },
   'semantic_link': {
@@ -24364,6 +27394,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En semantisk kjede henger sammen ledd for ledd.',
       'Velg hver gang ordet som kan koble til det neste leddet.',
       'Få hele kjeden på 6 ord koblet sammen for å bestå; går livene dine tom, feiler du.'
+    ],
+    ms: [
+      'Satu rantaian semantik yang bersambung pautan demi pautan',
+      'Setiap kali, pilih perkataan yang boleh menyambung ke pautan seterusnya',
+      'Sambungkan keseluruhan rantaian 6 perkataan untuk lulus; jika nyawa habis, anda gagal'
+    ],
+    el: [
+      'Μια σημασιολογική αλυσίδα συνδέεται κρίκο με κρίκο',
+      'Κάθε φορά διαλέξτε τη λέξη που συνδέεται με τον επόμενο κρίκο',
+      'Συνδέστε ολόκληρη την αλυσίδα των 6 λέξεων για να περάσετε· αν εξαντληθούν οι ζωές, αποτυγχάνετε'
     ]
   },
   'sentence_unscramble': {
@@ -24448,6 +27488,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 ord kommer i tilfeldig rekkefølge.',
       'Trykk dem tilbake én for én i riktig setningsrekkefølge.',
       'Normal: få minst 4 av 5 setninger riktige for å bestå; 3 feil, og du feiler; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      '6 perkataan telah dikocok urutannya',
+      'Tekan semula satu demi satu mengikut susunan ayat yang betul',
+      'Tahap Biasa: jawab betul 4 daripada 5 ayat atau lebih untuk lulus; 3 kesilapan bermakna gagal; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      '6 λέξεις έχουν ανακατευτεί',
+      'Πατήστε τις πάλι μία μία με τη σωστή σειρά της πρότασης',
+      'Κανονικό: τουλάχιστον 4 σωστές από 5 προτάσεις για να περάσετε· 3 λάθη και αποτυγχάνετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'silent_letter_search': {
@@ -24532,6 +27582,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En stum bokstav gjemmer seg i et bokstavrutenett.',
       'Trykk på bokstaven som ikke uttales.',
       'Normal: få minst 7 av 10 riktige for å bestå; 3 feil, og du feiler; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Satu huruf senyap tersembunyi di dalam petak huruf',
+      'Tekan huruf yang tidak disebut itu',
+      'Tahap Biasa: jawab betul 7 daripada 10 soalan atau lebih untuk lulus; 3 kesilapan bermakna gagal; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ένα άφωνο γράμμα κρύβεται μέσα σε πλέγμα γραμμάτων',
+      'Πατήστε το γράμμα που δεν προφέρεται',
+      'Κανονικό: τουλάχιστον 7 σωστές από 10 ερωτήσεις για να περάσετε· 3 λάθη και αποτυγχάνετε· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'spelling_sprint': {
@@ -24616,6 +27676,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En kinesisk betydningsforklaring vises.',
       'Skriv det tilsvarende engelske ordet innen 60 sekunder.',
       'Normal: få minst 8 riktige for å bestå; utløpt tid eller 3 feil gir feil; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
+    ],
+    ms: [
+      'Lihat maksud dalam bahasa Cina',
+      'Taip perkataan bahasa Inggeris yang sepadan dalam masa 60 saat',
+      'Tahap Biasa: jawab betul 8 soalan atau lebih untuk lulus; masa tamat atau 3 kesilapan bermakna gagal; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Κοιτάξτε τη σημασία στα κινεζικά',
+      'Πληκτρολογήστε τη σωστή αγγλική λέξη μέσα σε 60 δευτερόλεπτα',
+      'Κανονικό: τουλάχιστον 8 σωστές για να περάσετε· η υπέρβαση χρόνου ή 3 λάθη σημαίνουν αποτυχία· ο αριθμός ερωτήσεων και το όριο επιτυχίας αλλάζουν ανάλογα με τη δυσκολία'
     ]
   },
   'spoonerism_solver': {
@@ -24700,6 +27770,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spoonerisme: startkonsonantene i to ord byttes om',
       'Velg ordparet du får etter ombyttingen',
       'Antall spørsmål avhenger av vanskelighetsgraden (6 på Normal); rundt sju av ti riktige er nok til å klare det'
+    ],
+    ms: [
+      'Spoonerisme: menukar bunyi konsonan permulaan dua perkataan',
+      'Pilih pasangan perkataan yang terhasil selepas pertukaran itu',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa 6 soalan); jawab kira-kira 70% dengan betul untuk lulus'
+    ],
+    el: [
+      'Σουνερισμός: ανταλλάσσει τα αρχικά σύμφωνα δύο λέξεων',
+      'Επιλέξτε το ζευγάρι λέξεων που προκύπτει μετά την ανταλλαγή',
+      'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (6 στο Κανονικό)· χρειάζεται περίπου 70% σωστές απαντήσεις για να περάσετε'
     ]
   },
   'story_builder': {
@@ -24784,6 +27864,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flere setninger fra samme historie kommer i feil rekkefølge',
       'Sett dem i rekkefølgen tingene skjedde, og bygg hele historien på nytt',
       'Sett sammen 3 historier for å klare det; 3 feile koblinger, og du taper'
+    ],
+    ms: [
+      'Beberapa ayat yang menceritakan perkara yang sama disusun secara rawak',
+      'Susun semula mengikut urutan kejadian, satu bahagian demi satu bahagian, untuk membina cerita lengkap',
+      'Susun 3 cerita dengan lengkap untuk lulus; 3 sambungan salah dan anda gagal'
+    ],
+    el: [
+      'Αρκετές προτάσεις που αφηγούνται την ίδια ιστορία εμφανίζονται ανακατεμένες',
+      'Ανασυνθέστε τες με τη σειρά που συνέβησαν τα γεγονότα, τμήμα προς τμήμα, για να φτιάξετε την πλήρη ιστορία',
+      'Συνθέστε 3 ιστορίες για να περάσετε· 3 λάθος συνδέσεις και αποτυγχάνετε'
     ]
   },
   'syllable_stack': {
@@ -24868,6 +27958,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skjermen viser et kinesisk hint og en haug med stokede stavelser',
       'Stable stavelsene i riktig rekkefølge og stav det engelske ordet',
       'Bygg alle 6 ordene riktig for å klare det; 3 feile stabler, og du taper'
+    ],
+    ms: [
+      'Skrin memaparkan petunjuk dalam bahasa Cina dan satu set suku kata yang dikacau',
+      'Susun suku kata dalam urutan yang betul untuk membentuk perkataan bahasa Inggeris',
+      'Susun kesemua 6 perkataan dengan betul untuk lulus; 3 susunan salah dan anda gagal'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζονται μια κινεζική υπόδειξη και ένα σύνολο ανακατεμένων συλλαβών',
+      'Στοιβάξτε τις συλλαβές με τη σωστή σειρά για να σχηματίσετε μια αγγλική λέξη',
+      'Σχηματίστε σωστά και τις 6 λέξεις για να περάσετε· 3 λάθος στοιβάξεις και αποτυγχάνετε'
     ]
   },
   'typing_speed': {
@@ -24952,6 +28052,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En setning vises på skjermen – skriv den av',
       'Systemet måler fortløpende din WPM (ord per minutt) og treffsikkerhet',
       'Skriv alle 5 setningene innen 25 sekunder hver med minst 90 % treffsikkerhet for å klare det'
+    ],
+    ms: [
+      'Satu ayat dipaparkan di skrin; taip semula ayat itu dengan tepat',
+      'Sistem mengira WPM (perkataan seminit) dan ketepatan anda secara langsung',
+      'Taip kesemua 5 ayat dalam masa 25 saat setiap satu, dengan ketepatan 90% atau lebih untuk lulus'
+    ],
+    el: [
+      'Στην οθόνη εμφανίζεται μια πρόταση· πληκτρολογήστε την όπως είναι',
+      'Το σύστημα υπολογίζει ζωντανά τις λέξεις ανά λεπτό (WPM) και την ακρίβειά σας',
+      'Πληκτρολογήστε και τις 5 προτάσεις μέσα σε 25 δευτερόλεπτα η καθεμία, με ακρίβεια 90% ή περισσότερο, για να περάσετε'
     ]
   },
   'verbal_analogies': {
@@ -25036,6 +28146,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Oppgaven lyder: «A forholder seg til B, som C forholder seg til ?»',
       'Velg kandidaten blant de fire som fullfører forholdet',
       'Få minst 6 av 8 riktige for å klare det; 3 feil svar, og du taper'
+    ],
+    ms: [
+      'Soalannya berbentuk “A : B = C : ?” (A berbanding B sama seperti C berbanding ?)',
+      'Pilih calon yang melengkapkan hubungan itu daripada empat pilihan',
+      'Jawab sekurang-kurangnya 6 daripada 8 soalan dengan betul untuk lulus; 3 jawapan salah dan anda gagal'
+    ],
+    el: [
+      'Η ερώτηση έχει τη μορφή «Το A είναι στο B ό,τι το C στο ?»',
+      'Επιλέξτε από τους τέσσερις υποψηφίους αυτόν που συμπληρώνει σωστά τη σχέση',
+      'Απαντήστε σωστά τουλάχιστον 6 από τα 8 για να περάσετε· 3 λάθος απαντήσεις και αποτυγχάνετε'
     ]
   },
   'vocabulary_builder': {
@@ -25119,6 +28239,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får en kinesisk forklaring og ordklassen',
       'Velg riktig avledet ord av samme rot (du må skille prefikser og suffikser)',
       'Få minst 6 av 8 riktige for å klare det; 3 feil svar, og du taper'
+    ],
+    ms: [
+      'Maksud dalam bahasa Cina dan golongan kata dipaparkan',
+      'Pilih terbitan yang betul daripada akar kata yang sama (anda perlu membezakan awalan dan akhiran)',
+      'Jawab sekurang-kurangnya 6 daripada 8 soalan dengan betul untuk lulus; 3 jawapan salah dan anda gagal'
+    ],
+    el: [
+      'Εμφανίζονται μια κινεζική ερμηνεία και το μέρος του λόγου',
+      'Επιλέξτε το σωστό παράγωγο της ίδιας ρίζας (πρέπει να διακρίνετε προθέματα και επιθέματα)',
+      'Απαντήστε σωστά τουλάχιστον 6 από τα 8 για να περάσετε· 3 λάθος απαντήσεις και αποτυγχάνετε'
     ]
   },
   'vowel_reconstruct': {
@@ -25202,6 +28332,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Alle vokaler i ordet er forskjøvet et fast antall plasser rundt i AEIOU',
       'Trykk på en vokal, og drei den ett hakk tilbake om gangen',
       'Antall oppgaver følger vanskelighetsgraden (Lett 4 / Normal 6 / Vanskelig 8); gjenopprett 3 / 5 / 7 av dem for å klare det'
+    ],
+    ms: [
+      'Setiap vokal dalam perkataan telah dialihkan beberapa tempat dalam AEIOU',
+      'Tekan vokal untuk memutarkannya kembali satu langkah demi satu langkah ke kedudukan yang betul',
+      'Bilangan soalan mengikut tahap kesukaran (Mudah 4 / Biasa 6 / Sukar 8); pulihkan 3 / 5 / 7 daripadanya untuk lulus'
+    ],
+    el: [
+      'Κάθε φωνήεν της λέξης έχει μετατοπιστεί κατά μερικές θέσεις στη σειρά AEIOU',
+      'Πατήστε ένα φωνήεν για να το γυρίσετε βήμα-βήμα πίσω στη σωστή θέση',
+      'Ο αριθμός των γύρων εξαρτάται από τη δυσκολία (4 Εύκολο, 6 Κανονικό, 8 Δύσκολο)· επαναφέρετε 3, 5 ή 7 για να περάσετε'
     ]
   },
   'word_association_recall': {
@@ -25285,6 +28425,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Husk først 6 par med «ord – assosiert ord»',
       'Koble deretter hvert ord til sitt assosierte ord etter hukommelsen',
       'Husk minst 4 av 6 riktige for å klare det'
+    ],
+    ms: [
+      'Mula-mula hafal 6 pasangan “perkataan - perkataan berkaitan”',
+      'Kemudian, dari ingatan, padankan setiap perkataan dengan perkataan berkaitannya semula',
+      'Ingat semula sekurang-kurangnya 4 daripada 6 dengan betul untuk lulus'
+    ],
+    el: [
+      'Πρώτα απομνημονεύστε 6 ζευγάρια «λέξη - συσχετιζόμενη λέξη»',
+      'Έπειτα, από μνήμης, ταιριάξτε ξανά κάθε λέξη με τη συσχετιζόμενη λέξη της',
+      'Θυμηθείτε σωστά τουλάχιστον 4 από τα 6 για να περάσετε'
     ]
   },
   'word_grid_connection': {
@@ -25368,6 +28518,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'I et 4×4-ordrutenett ligger flere ord spredt',
       'Trykk på to ord med lignende betydning for å koble dem sammen til et par',
       'Koble alle 8 parene for å klare det; 5 feile koblinger, og du taper'
+    ],
+    ms: [
+      'Beberapa perkataan bertaburan dalam grid 4×4',
+      'Tekan dua perkataan yang sama maksudnya untuk mengaitkannya sebagai satu pasangan',
+      'Kaitkan kesemua 8 pasangan untuk lulus; 5 kaitan salah dan anda gagal'
+    ],
+    el: [
+      'Λέξεις είναι διάσπαρτες σε ένα πλέγμα 4×4',
+      'Πατήστε δύο λέξεις με παρόμοια σημασία για να τις συνδέσετε σε ζευγάρι',
+      'Συνδέστε και τα 8 ζευγάρια για να περάσετε· 5 λάθος συνδέσεις και αποτυγχάνετε'
     ]
   },
   'word_ladder': {
@@ -25452,6 +28612,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gå fra startordet til målordet',
       'Hvert steg endrer nøyaktig én bokstav, og resultatet må være et ekte ord i ordboken',
       'Nå målordet innenfor det maksimale antallet trekk for å klare det; går du tom for trekk, taper du'
+    ],
+    ms: [
+      'Bergerak daripada perkataan permulaan kepada perkataan sasaran',
+      'Setiap langkah hanya menukar satu huruf, dan hasilnya mesti perkataan sebenar dalam kamus',
+      'Capai perkataan sasaran dalam had langkah untuk lulus; jika langkah habis sebelum sampai, anda gagal'
+    ],
+    el: [
+      'Προχωρήστε από τη λέξη αφετηρία στη λέξη στόχο',
+      'Κάθε κίνηση αλλάζει μόνο ένα γράμμα και το αποτέλεσμα πρέπει να είναι πραγματική λέξη του λεξικού',
+      'Φτάστε στη λέξη στόχο εντός του ορίου κινήσεων για να περάσετε· αν εξαντληθούν οι κινήσεις πριν φτάσετε, αποτυγχάνετε'
     ]
   },
   'word_ladder_step': {
@@ -25536,6 +28706,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver oppgave gir fire kandidatord',
       'Velg det som bare endrer én bokstav, og som selv er et ekte ord',
       'Antall oppgaver avhenger av vanskelighetsgraden (10 på Normal); du klarer det hvis du ikke mister alle livene; mister du dem, taper du'
+    ],
+    ms: [
+      'Setiap soalan memberikan empat perkataan calon',
+      'Pilih yang berbeza hanya satu huruf dan itu sendiri merupakan perkataan sebenar',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa 10 soalan); kekal tanpa kehabisan nyawa untuk lulus; nyawa habis bermakna anda gagal'
+    ],
+    el: [
+      'Κάθε ερώτηση δίνει τέσσερις υποψήφιες λέξεις',
+      'Επιλέξτε αυτή που διαφέρει μόνο σε ένα γράμμα και είναι η ίδια πραγματική λέξη',
+      'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (10 στο Κανονικό)· περάστε χωρίς να χάσετε όλες τις ζωές σας· αν εξαντληθούν οι ζωές, αποτυγχάνετε'
     ]
   },
   'word_mastermind': {
@@ -25620,6 +28800,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et ord på 5 bokstaver er skjult, og du må gjette det',
       'Etter hvert gjet får du tilbakemelding per rute: riktig plass / bokstaven finnes, men på feil plass / verken eller',
       'Antall forsøk avhenger av vanskelighetsgraden (7 på Normal); gjetter du riktig, klarer du det; går forsøkene tom, taper du'
+    ],
+    ms: [
+      'Satu perkataan 5 huruf tersembunyi dan anda perlu menekanya',
+      'Selepas setiap tekaan, setiap petak memberi maklum balas: kedudukan betul / huruf ada tetapi kedudukan salah / tiada',
+      'Bilangan cubaan berubah mengikut tahap kesukaran (Biasa 7 cubaan); teka dengan betul untuk lulus; cubaan habis tanpa berjaya bermakna anda gagal'
+    ],
+    el: [
+      'Μια λέξη 5 γραμμάτων είναι κρυμμένη και πρέπει να τη μαντέψετε',
+      'Μετά από κάθε μαντεψιά, κάθε κελί δίνει ανατροφοδότηση: σωστή θέση / σωστό γράμμα σε λάθος θέση / κανένα',
+      'Ο αριθμός των προσπαθειών εξαρτάται από τη δυσκολία (7 στο Κανονικό)· βρείτε τη λέξη για να περάσετε· αν τελειώσουν οι προσπάθειες χωρίς επιτυχία, αποτυγχάνετε'
     ]
   },
   'word_scramble': {
@@ -25704,6 +28894,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bokstavene er stokket, og en kinesisk definisjon gir ledetråden',
       'Trykk bokstavene tilbake i riktig rekkefølge og stav ordet',
       'Stav 8 ord riktig innen 150 sekunder for å klare det; går tiden ut, taper du'
+    ],
+    ms: [
+      'Huruf-huruf dikacau dan maksud dalam bahasa Cina memberi petunjuk',
+      'Tekan huruf mengikut urutan yang betul untuk mengeja perkataan',
+      'Bina 8 perkataan dengan betul dalam masa 150 saat untuk lulus; masa tamat bermakna anda gagal'
+    ],
+    el: [
+      'Τα γράμματα είναι ανακατεμένα και μια κινεζική ερμηνεία δίνει την ένδειξη',
+      'Πατήστε τα γράμματα με τη σωστή σειρά για να σχηματίσετε τη λέξη',
+      'Σχηματίστε σωστά 8 λέξεις μέσα σε 150 δευτερόλεπτα για να περάσετε· αν λήξει ο χρόνος, αποτυγχάνετε'
     ]
   },
   'word_search': {
@@ -25788,6 +28988,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 ord gjemmer seg i et 8×8-bokstavrutenett',
       'Trykk på første og siste rute i hvert ord for å ringe det inn',
       'Finn alle 4 innen 90 sekunder for å klare det; går tiden ut, taper du'
+    ],
+    ms: [
+      'Empat perkataan tersembunyi dalam susunan huruf 8×8',
+      'Tekan petak pertama dan terakhir setiap perkataan untuk membulatkannya',
+      'Cari kesemua 4 dalam masa 90 saat untuk lulus; masa tamat bermakna anda gagal'
+    ],
+    el: [
+      'Τέσσερις λέξεις κρύβονται σε ένα πλέγμα γραμμάτων 8×8',
+      'Πατήστε το πρώτο και το τελευταίο κελί κάθε λέξης για να την κυκλώσετε',
+      'Βρείτε και τις 4 μέσα σε 90 δευτερόλεπτα για να περάσετε· αν λήξει ο χρόνος, αποτυγχάνετε'
     ]
   },
   'word_snake_trail': {
@@ -25872,6 +29082,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Styr en slange rundt i rutenettet med piltastene',
       'Spis bokstavene i riktig rekkefølge og stav målordet',
       'Stav 3 ord for å klare det; mister du alle livene (feil bokstav, vegg eller din egen hale), taper du'
+    ],
+    ms: [
+      'Kawal seekor ular di dalam petak menggunakan kekunci anak panah',
+      'Makan huruf-huruf mengikut urutan untuk mengeja perkataan sasaran',
+      'Eja 3 perkataan untuk lulus; kehilangan semua nyawa (huruf salah, langgar dinding atau gigit badan sendiri) bermakna anda gagal'
+    ],
+    el: [
+      'Οδηγήστε ένα φίδι μέσα στο πλέγμα με τα πλήκτρα κατεύθυνσης',
+      'Φάτε τα γράμματα με τη σωστή σειρά για να σχηματίσετε τη λέξη στόχο',
+      'Σχηματίστε 3 λέξεις για να περάσετε· αν χάσετε όλες τις ζωές (λάθος γράμμα, τοίχος ή δάγκωμα της ουράς σας), αποτυγχάνετε'
     ]
   },
   'word_surge': {
@@ -25956,6 +29176,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'I 60 sekunder skal du svare på engelske ord ut fra kinesiske definisjoner',
       'Jo raskere du svarer, og jo lengre rekken din er, jo høyere scorer du',
       'Få 12 riktige for å klare det; går tiden ut, taper du'
+    ],
+    ms: [
+      'Jawab perkataan bahasa Inggeris berdasarkan maksud bahasa Cina dalam masa 60 saat',
+      'Lebih cepat anda menjawab dan lebih panjang rentetan jawapan betul berturut-turut, lebih tinggi mata anda',
+      'Jawab 12 dengan betul untuk lulus; masa habis bermakna anda gagal'
+    ],
+    el: [
+      'Απαντήστε αγγλικές λέξεις από την κινεζική ερμηνεία τους μέσα σε 60 δευτερόλεπτα',
+      'Όσο πιο γρήγορα απαντάτε και όσο μεγαλύτερο είναι το σερί σας, τόσο περισσότερους πόντους κερδίζετε',
+      'Απαντήστε σωστά σε 12 για να περάσετε· αν εξαντληθεί ο χρόνος, αποτυγχάνετε'
     ]
   },
   'word_wheel': {
@@ -26040,6 +29270,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bygg engelske ord av 6 bokstaver',
       'Hver bokstav kan bare brukes én gang per runde',
       'Finn alle 5 ordene for å klare det; 3 feile forsøk, og du taper'
+    ],
+    ms: [
+      'Bina perkataan bahasa Inggeris daripada 6 huruf',
+      'Setiap huruf hanya boleh digunakan sekali dalam setiap pusingan',
+      'Cari kesemua 5 perkataan untuk lulus; 3 cubaan salah dan anda gagal'
+    ],
+    el: [
+      'Σχηματίστε αγγλικές λέξεις από 6 γράμματα',
+      'Κάθε γράμμα μπορεί να χρησιμοποιηθεί μόνο μία φορά ανά γύρο',
+      'Βρείτε και τις 5 λέξεις για να περάσετε· 3 λάθος προσπάθειες και αποτυγχάνετε'
     ]
   },
   'ab_reversal_oddball': {
@@ -26124,6 +29364,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sirkler og romber veksler, og av og til kommer den samme to ganger på rad — det er reverseringen',
       'Trykk på «Reversering!» i det øyeblikket du ser en; ved normal veksling skal du ikke trykke (det teller som falsk alarm)',
       'Klar det med minst 4 treff i løpet av 24 bilder og høyst 2 falske alarmer'
+    ],
+    ms: [
+      'Bulatan dan rombus muncul bertukar-ganti, dan sekali-sekala yang sama muncul dua kali berturut-turut - itulah “pembalikan”',
+      'Tekan “Terbalik!” sebaik sahaja anda melihat pembalikan; jangan tekan semasa pertukaran biasa (menekan ketika itu dikira isyarat palsu)',
+      'Lulus dengan sekurang-kurangnya 4 hit dalam 24 bingkai dan tidak lebih daripada 2 isyarat palsu'
+    ],
+    el: [
+      'Κύκλοι και ρόμβοι εναλλάσσονται, και πού και πού το ίδιο σχήμα εμφανίζεται δύο φορές στη σειρά - αυτή είναι η «αντιστροφή»',
+      'Πατήστε «Αντιστροφή!» μόλις εντοπίσετε μια αντιστροφή· μην πατάτε στην κανονική εναλλαγή (τότε θεωρείται ψευδής συναγερμός)',
+      'Περάστε με τουλάχιστον 4 επιτυχίες σε 24 καρέ και το πολύ 2 ψευδείς συναγερμούς'
     ]
   },
   'angle_finder': {
@@ -26208,6 +29458,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Oppgaven viser en polygon der flere av vinklene er oppgitt',
       'Bruk formelen for vinkelsummen i en polygon (n−2)×180° og trekk fra de kjente vinklene for å finne den siste',
       'Antall oppgaver avhenger av vanskelighetsgraden (8 på Normal); rundt tre firedeler riktige er nok til å klare det'
+    ],
+    ms: [
+      'Satu poligon diberikan dengan beberapa sudutnya diketahui',
+      'Gunakan rumus hasil tambah sudut pedalaman (n−2)×180° dan tolak sudut yang diketahui untuk mencari sudut terakhir',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa 8 soalan); jawab kira-kira 75% dengan betul untuk lulus'
+    ],
+    el: [
+      'Δίνεται ένα πολύγωνο με μερικές από τις γωνίες του γνωστές',
+      'Χρησιμοποιήστε τον τύπο αθροίσματος εσωτερικών γωνιών (n−2)×180° και αφαιρέστε τις γνωστές γωνίες για να βρείτε την τελευταία',
+      'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (8 στο Κανονικό)· χρειάζεται περίπου 75% σωστές απαντήσεις για να περάσετε'
     ]
   },
   'area_perimeter_match': {
@@ -26292,6 +29552,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skjermen viser to rektangler tegnet i riktig målestokk, så du kan vurdere dem med øyet',
       'Oppgaven spørger tilfeldig om du skal sammenligne areal (lengde × bredde) eller omkrets (2 × (lengde + bredde))',
       'Få minst 7 av 10 riktige for å klare det'
+    ],
+    ms: [
+      'Dua segi empat tepat dipaparkan mengikut skala sebenar, jadi anda boleh menilainya dengan mata',
+      'Soalan secara rawak meminta anda membandingkan luas (panjang × lebar) atau perimeter (2 × (panjang + lebar))',
+      'Jawab sekurang-kurangnya 7 daripada 10 soalan dengan betul untuk lulus'
+    ],
+    el: [
+      'Δύο ορθογώνια σχεδιάζονται σε πραγματική κλίμακα, ώστε να μπορείτε να τα συγκρίνετε με το μάτι',
+      'Η ερώτηση ζητά τυχαία σύγκριση εμβαδού (μήκος × πλάτος) ή περιμέτρου (2 × (μήκος + πλάτος))',
+      'Απαντήστε σωστά τουλάχιστον 7 από τα 10 για να περάσετε'
     ]
   },
   'block_count_3d': {
@@ -26376,6 +29646,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På en 3×3-base står tårn av klosser i ulike høyder',
       'Tell hvor mange klosser det er til sammen — legg sammen høyden på hvert tårn',
       'Antall oppgaver avhenger av vanskelighetsgraden (8 på Normal); rundt tre firedeler riktige er nok til å klare det'
+    ],
+    ms: [
+      'Menara blok yang berbeza ketinggian disusun di atas tapak 3×3',
+      'Kira jumlah kesemua blok - jumlahkan ketinggian setiap menara',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa 8 soalan); jawab kira-kira 75% dengan betul untuk lulus'
+    ],
+    el: [
+      'Πύργοι από κύβους διαφορετικού ύψους στέκονται σε βάση 3×3',
+      'Μετρήστε πόσοι κύβοι υπάρχουν συνολικά - προσθέστε το ύψος κάθε πύργου',
+      'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (8 στο Κανονικό)· χρειάζεται περίπου 75% σωστές απαντήσεις για να περάσετε'
     ]
   },
   'box_completion': {
@@ -26460,6 +29740,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På brettet ligger spredte ruter, og nøyaktig 12 av dem danner kanten av et rektangel',
       'Tenn ruter for å fullføre kanten',
       'Du klarer det ved å tenne nøyaktig 12 ruter som alle ligger på kanten av samme rektangel; tenner du mer enn 12, taper du'
+    ],
+    ms: [
+      'Beberapa petak bertaburan di papan, dan tepat 12 daripadanya boleh membentuk bingkai sebuah segi empat tepat',
+      'Tekan petak untuk menyalakannya dan melengkapkan bingkai itu',
+      'Lulus dengan menyalakan tepat 12 petak yang semuanya terletak pada bingkai satu segi empat tepat; melebihi 12 petak bermakna anda gagal'
+    ],
+    el: [
+      'Κελιά είναι διάσπαρτα στον πίνακα και ακριβώς 12 από αυτά σχηματίζουν το περίγραμμα ενός ορθογωνίου',
+      'Φωτίστε κελιά για να συμπληρώσετε αυτό το περίγραμμα',
+      'Περάστε φωτίζοντας ακριβώς 12 κελιά, όλα πάνω στο περίγραμμα ενός ορθογωνίου· αν περάσετε τα 12 κελιά, αποτυγχάνετε'
     ]
   },
   'circuit_connect': {
@@ -26544,6 +29834,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Komponentbrettet er 3×3 / 4×4 / 5×5 avhengig av vanskelighetsgraden — hvert trykk roterer komponenten 90° med klokken',
       'Strømmen kommer inn fra venstre side av ruten øverst til venstre; målet er å føre den til ruten nederst til høyre',
       'Du klarer det når strømmen når ruten nederst til høyre og går ut mot høyre; går trekkene tom før den er koblet, taper du'
+    ],
+    ms: [
+      'Papan komponen bersaiz 3×3 / 4×4 / 5×5 mengikut tahap kesukaran; setiap tekanan memutarkan komponen itu 90° mengikut arah jam',
+      'Bekalan masuk dari tepi kiri petak kiri atas; matlamat anda ialah menghantar arus ke petak kanan bawah',
+      'Lulus apabila arus sampai ke kanan bawah dan keluar ke arah kanan; langkah habis sebelum bersambung bermakna anda gagal'
+    ],
+    el: [
+      'Ο πίνακας των στοιχείων είναι 3×3 / 4×4 / 5×5 ανάλογα με τη δυσκολία - κάθε πάτημα περιστρέφει το στοιχείο 90° δεξιόστροφα',
+      'Το ρεύμα μπαίνει από την αριστερή πλευρά του πάνω αριστερού κελιού· στόχος σας είναι να το φτάσετε στο κάτω δεξί κελί',
+      'Περνάτε όταν το ρεύμα φτάσει στο κάτω δεξί κελί και βγει προς τα δεξιά· αν εξαντληθούν οι κινήσεις χωρίς σύνδεση, αποτυγχάνετε'
     ]
   },
   'classic_maze': {
@@ -26628,6 +29928,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En 9×9-labyrint med bare én eneste vei gjennom',
       'Sveip på skjermen eller bruk piltastene til å flytte ballen; treffer du en vegg, blir du stående',
       'Nå utgangen nederst til høyre for å klare det; overskrider du maksimalt antall trekk, taper du'
+    ],
+    ms: [
+      'Labirin 9×9 dengan hanya satu laluan sahaja',
+      'Seret skrin atau gunakan kekunci anak panah untuk menggerakkan bola; melanggar dinding bermakna ia tidak bergerak',
+      'Sampai ke pintu keluar di sudut kanan bawah untuk lulus; melebihi had langkah bermakna anda gagal'
+    ],
+    el: [
+      'Ένας λαβύρινθος 9×9 με μοναδική διαδρομή',
+      'Σύρετε την οθόνη ή χρησιμοποιήστε τα πλήκτρα κατεύθυνσης για να κινήσετε την μπάλα· αν πέσει σε τοίχο, μένει στη θέση της',
+      'Φτάστε στην έξοδο στην κάτω δεξιά γωνία για να περάσετε· αν ξεπεράσετε το όριο κινήσεων, αποτυγχάνετε'
     ]
   },
   'color_maze_nav': {
@@ -26712,6 +30022,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 6×6-brett med fargede fliser og en tilfeldig start',
       'Du kan bare gå inn på en naboflis (opp, ned, venstre eller høyre) med SAMME farge som den du står på — fargereferansen skifter for hvert steg til flisen du nettopp gikk inn på',
       'Trå på målet 🏁 for å klare det; overskrider du maksimalt antall trekk, taper du'
+    ],
+    ms: [
+      'Papan jubin berwarna 6×6, dengan titik permulaan rawak',
+      'Anda hanya boleh melangkah ke jubin jiran atas, bawah, kiri atau kanan yang SAMA warna dengan jubin yang anda pijak - warna rujukan bertukar kepada jubin baharu pada setiap langkah',
+      'Pijak garisan penamat 🏁 untuk lulus; melebihi had langkah bermakna anda gagal'
+    ],
+    el: [
+      'Πίνακας από χρωματιστά πλακίδια 6×6, με τυχαία αφετηρία',
+      'Μπορείτε να πατήσετε μόνο σε γειτονικό πλακίδιο (πάνω, κάτω, αριστερά, δεξιά) με το ΙΔΙΟ χρώμα με αυτό που πατάτε - το χρώμα αναφοράς αλλάζει σε κάθε βήμα',
+      'Πατήστε τον τερματισμό 🏁 για να περάσετε· αν ξεπεράσετε το όριο κινήσεων, αποτυγχάνετε'
     ]
   },
   'compass_maze': {
@@ -26796,6 +30116,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En 7×7-labyrint der garantert har en vei gjennom',
       'Nederst ligger et kompassbånd: trykk på «ta ett steg» for å gå i retningen det viser; treffer du en vegg, koster det likevel ett steg',
       'Trykk på ⇄ for å snu hele båndet (for feilsøking, koster ingen steg); nå utgangen nederst til høyre for å klare det — går stegene tom, taper du'
+    ],
+    ms: [
+      'Labirin 7×7 yang dijamin mempunyai laluan penyelesaian',
+      'Di bahagian bawah ada jalur arahan kompas: tekan “Langkah” untuk bergerak mengikut arah yang ditunjukkan, dan melanggar dinding tetap menolak satu langkah',
+      'Tekan ⇄ untuk membalikkan keseluruhan jalur arahan (untuk menyahselesaikan kekusutan, tanpa menolak langkah); sampai ke pintu keluar kanan bawah untuk lulus, atau langkah habis bermakna anda gagal'
+    ],
+    el: [
+      'Ένας λαβύρινθος 7×7 που εγγυημένα έχει λύση',
+      'Στο κάτω μέρος υπάρχει μια λωρίδα οδηγιών πυξίδας: πατήστε «Βήμα» για να κινηθείτε προς την τρέχουσα κατεύθυνση, και ο τοίχος σας κοστίζει επίσης το βήμα',
+      'Πατήστε ⇄ για να αντιστρέψετε ολόκληρη τη λωρίδα (για να ξεμπερδέψετε τη διαδρομή - δεν κοστίζει βήματα)· φτάστε στην κάτω δεξιά έξοδο για να περάσετε, ή αν εξαντληθούν τα βήματα, αποτυγχάνετε'
     ]
   },
   'cube_net_fold': {
@@ -26880,6 +30210,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En terning er brettet ut i planet, og de seks sidene er paret to og to',
       'Trykk på en rute for å veksle mellom A / B / C og plassere de matchende bokstavene i riktige ruter',
       'Du klarer en runde når alle plasseringer er riktige; antall runder avhenger av vanskelighetsgraden (4 / 6 / 8), og du klarer det ved å klare rundt 70 %'
+    ],
+    ms: [
+      'Bentangan sebuah kubus, dengan keenam-enam mukanya berpasangan dua-dua',
+      'Tekan petak untuk menukar huruf secara berkitar antara A / B / C, dan letakkan huruf berpasangan di petak yang betul',
+      'Letakkan semuanya dengan betul untuk lulus satu pusingan; bilangan pusingan mengikut tahap kesukaran (4 / 6 / 8 pusingan), lulus kira-kira 70% untuk menamatkan permainan'
+    ],
+    el: [
+      'Το ανάπτυγμα ενός κύβου, με τις έξι έδρες του ανά δύο ζευγαρωμένες',
+      'Πατήστε ένα κελί για να αλλάζετε κυκλικά το γράμμα μεταξύ A / B / C, τοποθετώντας τα ταιριαστά γράμματα στα σωστά κελιά',
+      'Τοποθετήστε τα όλα σωστά για να περάσετε έναν γύρο· ο αριθμός των γύρων εξαρτάται από τη δυσκολία (4 / 6 / 8 γύροι), περάστε περίπου το 70% για να κερδίσετε συνολικά'
     ]
   },
   'gear_rotation': {
@@ -26964,6 +30304,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'A er drivhjulet, og rotasjonsretningen er oppgitt; B er hjulet du skal vurdere',
       'Se om A og B er i direkte inngrep (tannhjulene griper direkte i hverandre), eller om de er forbundet med en rem',
       'Huskeregel: direkte inngrep gir motsatt retning, rem gir samme retning; klar alle spørsmålene i runden (8 på Normal) for å klare det — 3 feil svar, og du taper'
+    ],
+    ms: [
+      'Gear A ialah roda pemacu dan arah putarannya telah diberikan; B ialah roda yang perlu anda tentukan',
+      'Perhatikan sama ada A dan B “bersirat” (gear bersentuhan terus) atau “disambung dengan tali pinggang”',
+      'Rumus: bersirat bertentangan arah, tali pinggang searah; jawab semua soalan dalam pusingan ini (Biasa 8 soalan) untuk lulus, 3 jawapan salah dan anda gagal'
+    ],
+    el: [
+      'Το γρανάζι A είναι το κινητήριο και η φορά του δίνεται· το B είναι αυτό που πρέπει να κρίνετε',
+      'Ελέγξτε αν το A και το B «συμπλέκονται» (γρανάζια σε άμεση επαφή) ή «συνδέονται με ιμάντα»',
+      'Κανόνας: συμπλεκόμενα αντίθετη φορά, με ιμάντα ίδια φορά· απαντήστε σε όλες τις ερωτήσεις του γύρου (8 στο Κανονικό) για να περάσετε, 3 λάθος απαντήσεις και αποτυγχάνετε'
     ]
   },
   'grid_displacement': {
@@ -27048,6 +30398,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skjermen viser en startrute og en rekke forskyvningsinstruksjoner (så og så mange ruter opp / ned / venstre / høyre)',
       'Utfør instruksjonene i hodet og finn ut hvilken rute du ender på',
       'Trykk på ruten; antall oppgaver avhenger av vanskelighetsgraden (6 på Normal), og rundt sju av ti riktige er nok til å klare det'
+    ],
+    ms: [
+      'Skrin memaparkan satu titik permulaan dan satu siri arahan sesaran (berapa langkah atas/bawah/kiri/kanan)',
+      'Laksanakan arahan itu dalam kepala anda dan hitung petak terakhir yang dituju',
+      'Tekan petak itu; bilangan soalan berubah mengikut tahap kesukaran (Biasa 6 soalan), jawab kira-kira 70% dengan betul untuk lulus'
+    ],
+    el: [
+      'Στην οθόνη δίνονται ένα σημείο αφετηρίας και μια σειρά εντολών μετατόπισης (πόσα βήματα πάνω/κάτω/αριστερά/δεξιά)',
+      'Εκτελέστε νοερά αυτές τις εντολές για να βρείτε σε ποιο κελί καταλήγετε',
+      'Πατήστε αυτό το κελί· ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (6 στο Κανονικό), χρειάζεται περίπου 70% σωστές απαντήσεις για να περάσετε'
     ]
   },
   'hue_sort': {
@@ -27132,6 +30492,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '16 fargefliser ligger stokket i et rutenett',
       'Trykk på to ruter for å bytte plasseringen deres',
       'Sorter flisene etter fargetone til en strengt stigende regnbue innenfor det maksimale antallet trekk for å klare det (Lett 27 trekk / Normal 18 / Vanskelig 15)'
+    ],
+    ms: [
+      'Enam belas jubin warna disusun secara rawak dalam satu grid',
+      'Tekan dua petak untuk menukar kedudukan kandungannya',
+      'Susun jubin warna mengikut rona menjadi pelangi yang meningkat dengan ketat dalam had langkah (Mudah 27 langkah / Biasa 18 / Sukar 15) untuk lulus'
+    ],
+    el: [
+      'Δεκαέξι χρωματιστά πλακίδια βρίσκονται ανακατεμένα σε ένα πλέγμα',
+      'Πατήστε δύο κελιά για να ανταλλάξετε τη θέση τους',
+      'Τακτοποιήστε τα πλακίδια κατά απόχρωση σε ένα αυστηρά αύξον ουράνιο τόξο εντός του ορίου κινήσεων (27 Εύκολο, 18 Κανονικό, 15 Δύσκολο) για να περάσετε'
     ]
   },
   'interlock_puzzle': {
@@ -27216,6 +30586,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flere deler med tapper holder hverandre fast og er presset sammen',
       'Du kan bare trekke ut delen som ingen andre deler presser på',
       'Trekk alle delene ut innenfor trekkbudsjettet for å klare det (Lett 12 trekk / Normal 8 / Vanskelig 6)'
+    ],
+    ms: [
+      'Beberapa keping bahagian yang bersirat saling mengunci dan bertindih',
+      'Anda hanya boleh menarik keluar bahagian yang tidak ditindih oleh bahagian lain',
+      'Keluarkan semua bahagian dalam bajet langkah untuk lulus (Mudah 12 langkah / Biasa 8 / Sukar 6)'
+    ],
+    el: [
+      'Αρκετά εξαρτήματα που αλληλοσυνδέονται είναι στριμωγμένα μαζί',
+      'Μπορείτε να τραβήξετε μόνο το εξάρτημα που δεν το πιέζει κάτι άλλο',
+      'Αφαιρέστε όλα τα εξαρτήματα εντός του προϋπολογισμού κινήσεων για να περάσετε (12 Εύκολο, 8 Κανονικό, 6 Δύσκολο)'
     ]
   },
   'laser_link': {
@@ -27300,6 +30680,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På brettet står speil og to laserstråler',
       'Trykk på et speil for å rotere det og lede laserstrålen inn i sin egen mottaker (/: høyre→opp, opp→høyre; \\: høyre→ned, ned→høyre)',
       'Tenn alle mottakere innen 14 trekk for å klare det'
+    ],
+    ms: [
+      'Cermin dan dua pancaran laser diletakkan di atas papan',
+      'Tekan cermin untuk memutarkannya dan memantulkan laser ke pengesannya masing-masing (/ kanan→atas, atas→kanan; \\ kanan→bawah, bawah→kanan)',
+      'Hidupkan semua pengesan dalam masa 14 langkah untuk lulus'
+    ],
+    el: [
+      'Στον πίνακα υπάρχουν κάτοπτρα και δύο δέσμες λέιζερ',
+      'Πατήστε ένα κάτοπτρο για να το περιστρέψετε και να οδηγήσετε κάθε δέσμη στον δέκτη της (/ δεξιά→πάνω, πάνω→δεξιά· \\ δεξιά→κάτω, κάτω→δεξιά)',
+      'Φωτίστε όλους τους δέκτες μέσα σε 14 κινήσεις για να περάσετε'
     ]
   },
   'laser_reflect': {
@@ -27384,6 +30774,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Denne versjonen har lengre og mer krokete strålebaner — seks speil skal lede to stråler',
       'Trykk på speilene for å rotere dem og bøye begge laserstrålene inn i mottakerne',
       'Tenn alle mottakere innen 18 trekk for å klare det'
+    ],
+    ms: [
+      'Versi ini mempunyai laluan cahaya yang lebih panjang dan berliku - enam cermin diperlukan untuk memandu dua pancaran',
+      'Tekan cermin untuk memutarkannya dan memantulkan kedua-dua pancaran laser ke pengesan masing-masing',
+      'Hidupkan semua pengesan dalam masa 18 langkah untuk lulus'
+    ],
+    el: [
+      'Αυτή η έκδοση έχει μακρύτερες και πιο μπερδεμένες διαδρομές - έξι κάτοπτρα οδηγούν δύο δέσμες',
+      'Πατήστε τα κάτοπτρα για να τα περιστρέψετε και να οδηγήσετε και τις δύο δέσμες λέιζερ στους δέκτες τους',
+      'Φωτίστε όλους τους δέκτες μέσα σε 18 κινήσεις για να περάσετε'
     ]
   },
   'mental_mapping': {
@@ -27468,6 +30868,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skjermen viser først hvor noen steder (emoji) ligger i et 3×3-rutenett; husk dem, og de forsvinner',
       'Deretter spør oppgaven: «Hvilken retning må du gå for å komme fra A til B?»',
       'Trykk på den retningen etter hukommelsen'
+    ],
+    ms: [
+      'Beberapa lokasi (emoji) dinyalakan di atas grid 3×3 - hafalkan kedudukannya, kemudian ia hilang',
+      'Kemudian anda ditanya arah mana yang perlu diambil untuk bergerak dari A ke B',
+      'Tekan arah itu dari ingatan'
+    ],
+    el: [
+      'Αρκετά ορόσημα (emoji) φωτίζονται σε ένα πλέγμα 3×3 - απομνημονεύστε πού βρίσκονται και μετά εξαφανίζονται',
+      'Έπειτα σας ζητείται προς ποια κατεύθυνση να πάτε από το A στο B',
+      'Πατήστε αυτή την κατεύθυνση από μνήμης'
     ]
   },
   'mental_rotation': {
@@ -27552,6 +30962,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Til venstre er en figur, til høyre en annen figur',
       'Avgjør om figuren til høyre er en «ren rotasjon» av den til venstre, eller om den i all hemmelighet er blitt speilvendt',
       'Normal: få minst 8 av 10 riktige for å klare det; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
+    ],
+    ms: [
+      'Satu bentuk di sebelah kiri dan satu lagi di sebelah kanan',
+      'Tentukan sama ada yang di kanan ialah “putaran tulen” bagi yang di kiri, atau telah dicerminkan secara tersembunyi',
+      'Biasa: jawab sekurang-kurangnya 8 daripada 10 soalan dengan betul untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ένα σχήμα βρίσκεται αριστερά και ένα άλλο δεξιά',
+      'Αποφασίστε αν το δεξί είναι «καθαρή περιστροφή» του αριστερού ή έχει κρυφά κατοπτριστεί',
+      'Κανονικό: απαντήστε σωστά τουλάχιστον 8 από τα 10 για να περάσετε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
     ]
   },
   'mirror_image': {
@@ -27636,6 +31056,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En figur til venstre, en figur til høyre',
       'Avgjør om figuren til høyre er et ekte speilbilde av den til venstre, vendt om midtaksen',
       'Normal: få minst 8 av 10 riktige for å klare det; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
+    ],
+    ms: [
+      'Satu bentuk di sebelah kiri, satu bentuk di sebelah kanan',
+      'Tentukan sama ada yang di kanan ialah pantulan cermin sebenar bagi yang di kiri yang dibalikkan pada paksi tengah',
+      'Biasa: jawab sekurang-kurangnya 8 daripada 10 soalan dengan betul untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ένα σχήμα αριστερά, ένα σχήμα δεξιά',
+      'Αποφασίστε αν το δεξί είναι πραγματικό κατοπτρικό είδωλο του αριστερού, αναστραμμένο γύρω από τον κεντρικό άξονα',
+      'Κανονικό: απαντήστε σωστά τουλάχιστον 8 από τα 10 για να περάσετε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
     ]
   },
   'mirror_maze': {
@@ -27720,6 +31150,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skjermen viser en speilvendt verden — venstre og høyre er byttet om',
       'Så når du trykker «venstre», går du egentlig til høyre, og «høyre» går til venstre',
       'Nå 🏁 for å klare det; går stegene tom, taper du'
+    ],
+    ms: [
+      'Skrin menunjukkan dunia cermin - kiri dan kanan tertukar',
+      'Jadi menekan “kiri” sebenarnya bergerak ke kanan, dan “kanan” sebenarnya ke kiri',
+      'Sampai ke 🏁 untuk lulus; langkah habis bermakna anda gagal'
+    ],
+    el: [
+      'Η οθόνη δείχνει έναν κόσμο καθρέφτη - αριστερά και δεξιά είναι αντεστραμμένα',
+      'Έτσι, πατώντας «αριστερά» κινείστε στην πραγματικότητα δεξιά και «δεξιά» κινείστε αριστερά',
+      'Φτάστε στο 🏁 για να περάσετε· αν εξαντληθούν τα βήματα, αποτυγχάνετε'
     ]
   },
   'mirror_tracing': {
@@ -27804,6 +31244,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du tegner på et speil — trykker du til venstre, vises streken til høyre',
       'Tegn deg rundt langs målformen, litt etter litt',
       'Antall baner avhenger av vanskelighetsgraden (2 / 3 / 4 baner), og du klarer det ved å tegne alle; går strekene tom, taper du (du kan «viske» for å angre)'
+    ],
+    ms: [
+      'Anda melukis garisan pada cermin - tekan di kiri, tetapi garisan muncul di kanan',
+      'Jejaki bentuk sasaran sedikit demi sedikit',
+      'Bilangan tahap mengikut kesukaran (2 / 3 / 4 tahap); lukis kesemuanya untuk lulus; garisan habis bermakna anda gagal (anda boleh “Padam” untuk membatalkan)'
+    ],
+    el: [
+      'Σχεδιάζετε πάνω σε έναν καθρέφτη - πατάτε αριστερά και η γραμμή εμφανίζεται δεξιά',
+      'Διαγράψτε γύρω από το σχήμα στόχο σιγά σιγά',
+      'Ο αριθμός των γύρων εξαρτάται από τη δυσκολία (2 / 3 / 4 γύροι)· ολοκληρώστε τους όλους για να περάσετε· αν εξαντληθούν οι γραμμές, αποτυγχάνετε (μπορείτε να «Σβήσετε» για αναίρεση)'
     ]
   },
   'navon_hierarchical': {
@@ -27888,6 +31338,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'I ett bilde er den store figuren én bokstav, mens de små figurene den består av, danner en annen bokstav',
       'Hvert spørsmål har to deler: Hva er den store bokstaven? Hva er den lille?',
       'Et spørsmål gir bare poeng hvis begge svarene er riktige; få minst 8 av 12 riktige for å klare det (tidsgrensen avhenger av vanskelighetsgraden)'
+    ],
+    ms: [
+      'Dalam satu imej, bentuk besar ialah satu huruf manakala bentuk-bentuk kecil yang membentuknya ialah huruf lain',
+      'Setiap soalan mengemukakan dua pertanyaan: apakah huruf besar, dan apakah huruf kecil?',
+      'Satu soalan hanya diberi mata jika kedua-dua jawapannya betul; jawab 8 daripada 12 dengan betul untuk lulus (had masa bergantung pada tahap kesukaran)'
+    ],
+    el: [
+      'Σε μια εικόνα, το μεγάλο σχήμα είναι ένα γράμμα, ενώ τα μικρά σχήματα που το συνθέτουν σχηματίζουν ένα άλλο γράμμα',
+      'Κάθε ερώτηση ζητά και τα δύο: ποιο είναι το μεγάλο γράμμα και ποιο το μικρό;',
+      'Μια ερώτηση βαθμολογείται μόνο αν απαντήσετε σωστά και στα δύο· σκοράρετε 8 από τα 12 για να περάσετε (το χρονικό όριο εξαρτάται από τη δυσκολία)'
     ]
   },
   'odd_one_out': {
@@ -27972,6 +31432,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et rutenett er tettpakket med like tegn',
       'Ett «annerledes tegn» har gjemt seg blant dem',
       'Normal: Trykk på det; få minst 8 av 10 riktige for å klare det; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
+    ],
+    ms: [
+      'Satu grid dipenuhi dengan huruf atau simbol yang serupa',
+      'Satu aksara yang berbeza tersembunyi di antaranya',
+      'Biasa: tekan aksara itu; jawab sekurang-kurangnya 8 daripada 10 dengan betul untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ένα πλέγμα είναι γεμάτο με όμοιους χαρακτήρες',
+      'Ένας διαφορετικός χαρακτήρας κρύβεται ανάμεσά τους',
+      'Κανονικό: πατήστε τον· απαντήστε σωστά τουλάχιστον 8 από τα 10 για να περάσετε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
     ]
   },
   'paper_folding': {
@@ -28056,6 +31526,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Papiret er brettet to ganger, så du ser bare det øverste venstre kvartalet',
       'Lag huller i det brettede papir',
       'Når papiret brettes ut, speiles hvert hull til fire huller; du klarer det hvis det matcher målfiguren nøyaktig — går trekkene tom før det passer, taper du'
+    ],
+    ms: [
+      'Kertas dilipat dua kali, jadi anda hanya melihat suku kiri atas',
+      'Tebuk lubang pada kertas yang telah dilipat',
+      'Apabila dibuka, setiap lubang dicerminkan menjadi empat - padankan corak sasaran dengan tepat untuk lulus, atau jika langkah habis sebelum sepadan, anda gagal'
+    ],
+    el: [
+      'Το χαρτί έχει διπλωθεί δύο φορές, οπότε βλέπετε μόνο το πάνω αριστερό τέταρτο',
+      'Ανοίξτε τρύπες στο διπλωμένο χαρτί',
+      'Όταν ξεδιπλωθεί, κάθε τρύπα καθρεφτίζεται σε τέσσερις - ταιριάξτε ακριβώς το μοτίβο στόχο για να περάσετε, ή αν εξαντληθούν οι κινήσεις πριν ταιριάξετε, αποτυγχάνετε'
     ]
   },
   'perspective_taking': {
@@ -28140,6 +31620,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En observatør står i rommet, og en pil viser hvilken vei han vender',
       'Svar ut fra hans synsvinkel, ikke din',
       'Velg gjenstanden som er i hans synsfelt; få minst 6 av 8 riktige for å klare det'
+    ],
+    ms: [
+      'Seorang pemerhati berdiri di dalam bilik, dan anak panah menunjukkan arah yang dihadapinya',
+      'Jawab dari sudut pandangannya, bukan dari sudut pandangan anda',
+      'Pilih objek yang berada dalam pandangannya; jawab sekurang-kurangnya 6 daripada 8 dengan betul untuk lulus'
+    ],
+    el: [
+      'Ένας παρατηρητής στέκεται στο δωμάτιο και ένα βέλος δείχνει προς τα πού κοιτάει',
+      'Απαντήστε από τη δική ΤΟΥ οπτική γωνία, όχι τη δική σας',
+      'Επιλέξτε το αντικείμενο που βλέπει εκείνος· απαντήστε σωστά τουλάχιστον 6 από τα 8 για να περάσετε'
     ]
   },
   'pixel_mimic': {
@@ -28224,6 +31714,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Til venstre er et pikselbilde som er målet',
       'Trykk på ruter til høyre for å tegne samme mønster (trykk igjen for å slette)',
       'Match alle 64 rutene for å klare det; går trekkene tom før du er ferdig, taper du'
+    ],
+    ms: [
+      'Di sebelah kiri ialah imej piksel sasaran',
+      'Tekan petak di sebelah kanan untuk melukis corak yang sama (tekan sekali lagi untuk memadam)',
+      'Padankan kesemua 64 petak untuk lulus; jika langkah habis sebelum berjaya, anda gagal'
+    ],
+    el: [
+      'Στα αριστερά υπάρχει μια εικόνα-στόχος από εικονοστοιχεία',
+      'Πατήστε κελιά στα δεξιά για να αναπαράγετε το ίδιο μοτίβο (πατήστε ξανά για να σβήσετε)',
+      'Ταιριάξτε και τα 64 κελιά για να περάσετε· αν εξαντληθούν οι κινήσεις πριν τα καταφέρετε, αποτυγχάνετε'
     ]
   },
   'polyomino_tiling': {
@@ -28308,6 +31808,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Velg en brikke, og trykk på brettet for å plassere den (trykk på en rute med en plassert brikke for å ta den opp igjen)',
       'Grå ruter er vegger og kan ikke brukes',
       'Dekk alle tomme ruter for å klare det; går trekkene tom før du er ferdig, taper du'
+    ],
+    ms: [
+      'Pilih satu polimino, kemudian tekan papan untuk meletakkannya (tekan kepingan yang sudah diletakkan untuk mengambilnya semula)',
+      'Petak kelabu ialah dinding dan tidak boleh digunakan',
+      'Tutup kesemua petak kosong untuk lulus; jika langkah habis sebelum selesai, anda gagal'
+    ],
+    el: [
+      'Επιλέξτε ένα πολυόμινο και πατήστε το ταμπλό για να το τοποθετήσετε (πατήστε ένα τοποθετημένο κομμάτι για να το πάρετε πίσω)',
+      'Τα γκρι κελιά είναι τοίχοι και δεν μπορούν να χρησιμοποιηθούν',
+      'Καλύψτε όλα τα άδεια κελιά για να περάσετε· αν εξαντληθούν οι κινήσεις πριν τα καλύψετε όλα, αποτυγχάνετε'
     ]
   },
   'shadow_pivot': {
@@ -28392,6 +31902,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får en opprinnelig form og vinkelen lyskilden er dreid',
       'Velg skyggen blant 4 som viser nøyaktig den rotasjonen',
       'Få minst 4 av 6 riktige for å klare det'
+    ],
+    ms: [
+      'Satu bentuk asal ditunjukkan bersama sudut putaran sumber cahaya',
+      'Pilih bayang-bayang yang menunjukkan putaran tepat pada sudut itu daripada 4 pilihan',
+      'Jawab sekurang-kurangnya 4 daripada 6 dengan betul untuk lulus'
+    ],
+    el: [
+      'Δίνεται ένα αρχικό σχήμα και η γωνία κατά την οποία έχει στραφεί η πηγή φωτός',
+      'Επιλέξτε τη σκιά από τις τέσσερις που δείχνει ακριβώς αυτή την περιστροφή',
+      'Απαντήστε σωστά τουλάχιστον 4 από τα 6 για να περάσετε'
     ]
   },
   'shape_shifter': {
@@ -28476,6 +31996,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 rutenettfigurer vises etter hverandre',
       'Finn transformasjonsregelen mellom dem (roterer hvert steg 90°? forskyves én til høyre? blir én lengre?)',
       'Velg nummer 5; få minst 4 av 6 riktige for å klare det'
+    ],
+    ms: [
+      'Empat rajah grid ditunjukkan satu demi satu',
+      'Kenal pasti corak transformasi antaranya - setiap langkah berputar 90°? beralih ke kanan satu petak? bertambah satu petak?',
+      'Pilih yang kelima; jawab sekurang-kurangnya 4 daripada 6 dengan betul untuk lulus'
+    ],
+    el: [
+      'Τέσσερα σχήματα πλέγματος εμφανίζονται διαδοχικά',
+      'Βρείτε τον κανόνα μετασχηματισμού μεταξύ τους - κάθε βήμα περιστρέφει 90°, μετατοπίζει δεξιά ένα κελί ή μεγαλώνει κατά ένα;',
+      'Επιλέξτε το πέμπτο· απαντήστε σωστά τουλάχιστον 4 από τα 6 για να περάσετε'
     ]
   },
   'silhouette_match': {
@@ -28560,6 +32090,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fargene og mønstrene på klossene teller ikke',
       'Silhuetten handler bare om omrisset — velg den med nøyaktig samme form (en rotert utgave teller ikke)',
       'Få minst 4 av 6 riktige for å klare det'
+    ],
+    ms: [
+      'Warna dan corak blok tidak diambil kira',
+      'Hanya garis luar yang penting - pilih bayang-bayang yang bentuknya sepadan dengan tepat (yang diputar tidak dikira)',
+      'Jawab sekurang-kurangnya 4 daripada 6 dengan betul untuk lulus'
+    ],
+    el: [
+      'Το χρώμα και το μοτίβο δεν μετράνε εδώ',
+      'Μόνο το περίγραμμα μετράει - επιλέξτε τη σκιά που ταιριάζει ακριβώς (μια περιστραμμένη δεν μετράει)',
+      'Απαντήστε σωστά τουλάχιστον 4 από τα 6 για να περάσετε'
     ]
   },
   'symmetry': {
@@ -28644,6 +32184,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 4×4-mønster vises på skjermen',
       'Avgjør hvilken akse det er symmetrisk om',
       'Hvert spørsmål har bare ett riktig svar; få minst 6 av 8 riktige for å klare det'
+    ],
+    ms: [
+      'Satu corak 4×4 dipaparkan di skrin',
+      'Tentukan tentang paksi mana ia simetri',
+      'Setiap soalan mempunyai tepat satu jawapan betul; jawab sekurang-kurangnya 6 daripada 8 dengan betul untuk lulus'
+    ],
+    el: [
+      'Ένα μοτίβο 4×4 εμφανίζεται στην οθόνη',
+      'Αποφασίστε ως προς ποιον άξονα είναι συμμετρικό',
+      'Κάθε ερώτηση έχει ακριβώς μία σωστή απάντηση· απαντήστε σωστά τουλάχιστον 6 από τα 8 για να περάσετε'
     ]
   },
   'tangram': {
@@ -28728,6 +32278,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Legg 4 brikker så de dekker silhuetten helt uten mellomrom',
       'Trykk på en plassert brikke for å ta den tilbake og plassere den på nytt',
       'Dekk det helt for å klare det; går dine 12 forsøk tom før det lykkes, taper du'
+    ],
+    ms: [
+      'Isi bentuk bayang-bayang dengan tepat menggunakan 4 keping jubin tanpa celah',
+      'Tekan jubin yang telah diletakkan untuk mengambilnya semula dan meletakkannya di tempat lain',
+      'Tutup keseluruhannya untuk lulus; jika 12 cubaan habis sebelum selesai, anda gagal'
+    ],
+    el: [
+      'Τοποθετήστε τέσσερα πλακίδια στο σχήμα-σκιά χωρίς κενά',
+      'Πατήστε ένα τοποθετημένο πλακίδιο για να το πάρετε πίσω και να το επανατοποθετήσετε',
+      'Καλύψτε το πλήρως για να περάσετε· αν εξαντληθούν οι 12 προσπάθειές σας χωρίς να το καλύψετε, αποτυγχάνετε'
     ]
   },
   'topology': {
@@ -28812,6 +32372,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se bort fra formen, og se bare på «hullene»',
       'To figurer med samme antall huller er topologisk ekvivalente (de kan strekkes over i hverandre)',
       'Antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden; rundt 70 % riktige er nok til å klare det'
+    ],
+    ms: [
+      'Abaikan bentuk dan kira “lubang”',
+      'Dua rajah dengan bilangan lubang yang sama adalah setara secara topologi - satu boleh diregangkan menjadi yang lain',
+      'Bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran (kira-kira 70%) untuk lulus'
+    ],
+    el: [
+      'Αγνοήστε το σχήμα και μετρήστε τις «τρύπες»',
+      'Δύο σχήματα με τον ίδιο αριθμό τρυπών είναι τοπολογικά ισοδύναμα - το ένα μπορεί να τεντωθεί και να γίνει το άλλο',
+      'Ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%) για να περάσετε'
     ]
   },
   'tower_of_hanoi': {
@@ -28896,6 +32466,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flytt hele stabelen av skiver fra pinnen lengst til venstre til pinnen lengst til høyre',
       'En stor skive kan aldri ligge oppå en mindre, og du flytter bare én om gangen',
       'Du klarer det når stabelen er flyttet; er 40 trekk ikke nok, taper du'
+    ],
+    ms: [
+      'Pindahkan keseluruhan longgokan cakera dari pancang paling kiri ke pancang paling kanan',
+      'Cakera besar tidak boleh diletakkan di atas cakera kecil, dan hanya satu cakera boleh dipindahkan setiap kali',
+      'Selesaikan pemindahan untuk lulus; jika 40 langkah tidak mencukupi, anda gagal'
+    ],
+    el: [
+      'Μετακινήστε ολόκληρη τη στοίβα δίσκων από τον αριστερότερο στύλο στον δεξιότερο',
+      'Ένας μεγαλύτερος δίσκος δεν μπορεί να βρίσκεται πάνω σε μικρότερο και μετακινείτε έναν κάθε φορά',
+      'Ολοκληρώστε τη μεταφορά για να περάσετε· αν 40 κινήσεις δεν αρκούν, αποτυγχάνετε'
     ]
   },
   'tower_of_london': {
@@ -28984,6 +32564,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flytt én kule om gangen, og en stor kule kan ikke ligge oppå en mindre',
       'Plasser de tre kulene slik at de ser ut som målet',
       'Du klarer det når de står som målet; overskrider du «minste antall trekk + 5», taper du'
+    ],
+    ms: [
+      'Gerakkan satu bola setiap kali, dan bola besar tidak boleh berada di atas bola kecil',
+      'Susun ketiga-tiga bola supaya sepadan dengan corak sasaran',
+      'Padankan untuk lulus; jika melebihi bilangan langkah minimum tambah 5, anda gagal'
+    ],
+    el: [
+      'Μετακινείτε μία μπάλα κάθε φορά και μια μεγαλύτερη μπάλα δεν επιτρέπεται να βρίσκεται πάνω σε μικρότερη',
+      'Τακτοποιήστε τις τρεις μπάλες ώστε να ταιριάξουν με τον στόχο',
+      'Ταιριάξτε το για να περάσετε· αν ξεπεράσετε τον ελάχιστο αριθμό κινήσεων συν 5, αποτυγχάνετε'
     ]
   },
   'trace_path': {
@@ -29072,6 +32662,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se først på ruten som lyser opp; deretter slukner den',
       'Start fra 🚩, og trykk ruten tilbake rute for rute; et feil trykk bryter linjen, og du starter på nytt',
       'Tegn alle 3 rutene for å klare det; 4 brudd, og du taper'
+    ],
+    ms: [
+      'Lihat satu laluan yang menyala sekali, kemudian ia padam',
+      'Bermula dari 🚩, tekan semula laluan itu petak demi petak; tekanan salah memutuskan garisan dan memulakannya semula',
+      'Jejaki kesemua 3 laluan untuk lulus; 4 kali putus dan anda gagal'
+    ],
+    el: [
+      'Παρακολουθήστε μια διαδρομή που φωτίζεται μία φορά και μετά σβήνει',
+      'Ξεκινώντας από το 🚩, πατήστε τη διαδρομή κελί προς κελί· ένα λάθος σπάει τη γραμμή και την ξαναρχίζει',
+      'Διατρέξτε και τις 3 διαδρομές για να περάσετε· 4 σπασίματα και αποτυγχάνετε'
     ]
   },
   'action_sequence_recall': {
@@ -29156,6 +32756,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En robot utfører flere handlinger etter hverandre på skjermen',
       'Se rekkefølgen, og trykk deretter de samme handlingene i samme rekkefølge',
       'Klar antall baner for denne vanskelighetsgraden (4 / 6 / 8 baner) for å klare det; 3 feil, og du taper'
+    ],
+    ms: [
+      'Seorang robot melakukan beberapa aksi secara berturutan di skrin',
+      'Perhatikan urutannya, kemudian tekan semula aksi-aksi itu mengikut urutan yang sama',
+      'Lulus bilangan pusingan tahap ini (4 / 6 / 8 pusingan); 3 kesilapan dan anda gagal'
+    ],
+    el: [
+      'Ένα ρομπότ εκτελεί μερικές ενέργειες διαδοχικά',
+      'Προσέξτε τη σειρά και μετά πατήστε ξανά τις ίδιες ενέργειες με αυτή τη σειρά',
+      'Ολοκληρώστε τον αριθμό γύρων του επιπέδου (4 / 6 / 8 γύροι)· 3 λάθη και αποτυγχάνετε'
     ]
   },
   'binary_matrix_rank_all': {
@@ -29240,6 +32850,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En 6×6-matrise av 0 og 1',
       'Trykk på en rad for å velge den, og trykk deretter på en annen rad for å XOR-e den inn i den første (rangen er uendret; trykker du de samme to radene igjen, gjenopprettes den)',
       'Bruk metoden til å beregne matrisens rang over GF(2); få minst 4 av 6 riktige for å klare det'
+    ],
+    ms: [
+      'Satu matriks 0/1 bersaiz 6×6',
+      'Tekan satu baris untuk memilihnya, kemudian tekan baris lain supaya baris kedua di-XOR dengan baris pertama (pangkat tidak berubah; ulangi pasangan baris yang sama untuk memulihkannya)',
+      'Gunakan kaedah ini untuk mencari pangkat matriks atas GF(2); jawab sekurang-kurangnya 4 daripada 6 dengan betul untuk lulus'
+    ],
+    el: [
+      'Ένας πίνακας 0/1 μεγέθους 6×6',
+      'Πατήστε μια γραμμή για να την επιλέξετε και μετά άλλη μια ώστε η δεύτερη να γίνει XOR με την πρώτη (η τάξη δεν αλλάζει· επαναλάβετε το ίδιο ζευγάρι γραμμών για επαναφορά)',
+      'Χρησιμοποιήστε το για να βρείτε την τάξη του πίνακα πάνω από το GF(2)· απαντήστε σωστά τουλάχιστον 4 από τα 6 για να περάσετε'
     ]
   },
   'block_stacking_physics': {
@@ -29324,6 +32944,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre søyler, hver med sin egen innvendige bredde og høydegrense',
       'En kloss passer bare hvis bredden er nøyaktig lik søylens innvendige bredde — ingen kanter må henge utover',
       'Plasser alle klossene på listen for å klare det; hvis en søyle blir overfylt og velter, taper du'
+    ],
+    ms: [
+      'Tiga lajur, masing-masing dengan lebar dalam dan had ketinggian tersendiri',
+      'Blok hanya boleh masuk jika lebarnya sama tepat dengan lebar dalam lajur - tiada tepi yang tergantung',
+      'Letakkan kesemua blok dalam senarai untuk lulus; jika mana-mana lajur melebihi ketinggian dan tumbang, anda gagal'
+    ],
+    el: [
+      'Τρεις κολόνες, η καθεμία με δικό της εσωτερικό πλάτος και όριο ύψους',
+      'Ένα μπλοκ χωράει μόνο όταν το πλάτος του ταιριάζει ακριβώς με το εσωτερικό πλάτος της κολόνας - χωρίς προεξέχοντα άκρα',
+      'Τοποθετήστε όλα τα μπλοκ της λίστας για να περάσετε· αν οποιαδήποτε κολόνα υπερφορτωθεί και πέσει, αποτυγχάνετε'
     ]
   },
   'chain_reaction': {
@@ -29408,6 +33038,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver rute på brettet har en kapasitet som tilsvarer antallet av naboer',
       'Et trykk legger til én lysprikk i en rute; når den overstiger kapasiteten, »eksploderer« den — ruten tømmes, og hver av de fire naboene får +1, noe som kan fortsette i kjede',
       'Du klarer det med ett enkelt trykk som får hver rute på hele brettet til å eksplodere; går trekkene tom, taper du'
+    ],
+    ms: [
+      'Setiap petak di papan mempunyai kapasiti sendiri (sama dengan bilangan jirannya)',
+      'Satu tekanan menambah satu titik cahaya pada petak itu; apabila melebihi kapasiti, ia “meletup” - petak dikosongkan dan setiap jiran mendapat +1, yang boleh mencetuskan rantaian',
+      'Lulus dengan satu tekanan yang menyebabkan setiap petak di seluruh papan meletup; langkah habis bermakna anda gagal'
+    ],
+    el: [
+      'Κάθε κελί του ταμπλό έχει τη δική του χωρητικότητα (ίση με τον αριθμό των γειτόνων του)',
+      'Ένα πάτημα προσθέτει ένα φωτεινό σημείο σε ένα κελί· μόλις ξεπεράσει τη χωρητικότητα «σκάει» - το κελί αδειάζει και κάθε γείτονας παίρνει +1, κάτι που μπορεί να προκαλέσει αλυσιδωτές εκρήξεις',
+      'Περάστε με ένα μόνο πάτημα που κάνει κάθε κελί του ταμπλό να σκάσει· αν εξαντληθούν οι κινήσεις, αποτυγχάνετε'
     ]
   },
   'color_match': {
@@ -29492,6 +33132,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 5×5-fargebrett',
       'Hvis ruten du trykker på, har en nabo i samme farge, forsvinner hele det sammenhengende området i den fargen på én gang',
       'Resten faller sammen, tomme kolonner forskyves til venstre, og nye farger faller ned fra toppen; nå målpoengsummen innenfor det maksimale antallet trekk for å klare det'
+    ],
+    ms: [
+      'Papan warna 5×5',
+      'Jika petak yang ditekan bersebelahan dengan jiran yang sama warna, keseluruhan kelompok warna yang bersambung itu hilang serentak',
+      'Selepas hilang, baki akan runtuh, lajur kosong beralih ke kiri dan warna baharu masuk dari atas; capai mata sasaran dalam had langkah untuk lulus'
+    ],
+    el: [
+      'Ένα ταμπλό χρωμάτων 5×5',
+      'Αν το κελί που πατάτε έχει γείτονα ίδιου χρώματος, ολόκληρη η συνδεδεμένη περιοχή του ίδιου χρώματος εξαφανίζεται μαζί',
+      'Μετά την εξαφάνιση, τα υπόλοιπα πέφτουν, οι άδειες στήλες μετακινούνται αριστερά και νέα χρώματα πέφτουν από πάνω· φτάστε στον στόχο πόντων εντός του ορίου κινήσεων για να περάσετε'
     ]
   },
   'complex_folding_nets': {
@@ -29576,6 +33226,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En papirstripe brettes langs markerte linjer én etter én (brettelinjene kan ligge på midten eller ved en fjerdel)',
       'Hver bretting gjør at papirlagene legges oppå hverandre',
       'Oppgi hvor mange lag som ligger ved det markerte stedet; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden (rundt 70 %)'
+    ],
+    ms: [
+      'Satu jalur kertas dilipat sepanjang garisan bertanda satu demi satu (lipatan mungkin di tengah atau di suku)',
+      'Setiap lipatan menggandakan lapisan kertas',
+      'Nyatakan berapa lapisan yang bertindih di titik bertanda; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran (kira-kira 70%)'
+    ],
+    el: [
+      'Μια λωρίδα χαρτιού διπλώνεται κατά μήκος σημαδεμένων γραμμών η μία μετά την άλλη (η πτυχή μπορεί να είναι στη μέση ή στο ένα τέταρτο)',
+      'Κάθε δίπλωμα διπλασιάζει τα στρώματα του χαρτιού',
+      'Πείτε πόσα στρώματα βρίσκονται στο σημαδεμένο σημείο· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%)'
     ]
   },
   'counting_sheep': {
@@ -29659,6 +33319,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ulver har kledd seg ut som sauer og lurt seg inn i innhegningen: en sau 🐑 tar 1 rute, en ulv 🐺 tar 2 ruter',
       'Oppgavetype 1 «etter ruter»: hvor mange ruter er opptatt til sammen; oppgavetype 2 «etter dyr»: hvor mange ekte sauer er det',
       'Normal: Få minst 7 av 10 riktige for å klare det; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
+    ],
+    ms: [
+      'Serigala menyamar dalam kalangan biri-biri: setiap biri-biri 🐑 menempati 1 petak, setiap serigala 🐺 menempati 2 petak',
+      'Satu jenis soalan bertanya berapa petak yang diduduki; satu lagi bertanya berapa ekor biri-biri sebenar yang ada',
+      'Biasa: jawab sekurang-kurangnya 7 daripada 10 dengan betul untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Λύκοι κρύβονται ανάμεσα στα πρόβατα: κάθε πρόβατο 🐑 πιάνει ένα κελί, κάθε λύκος 🐺 πιάνει δύο',
+      'Ο ένας τύπος ερώτησης ρωτά πόσα κελιά καταλαμβάνονται· ο άλλος ρωτά πόσα είναι τα πραγματικά πρόβατα',
+      'Κανονικό: απαντήστε σωστά τουλάχιστον 7 από τα 10 για να περάσετε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
     ]
   },
   'cross_section_slice': {
@@ -29743,6 +33413,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En haug på 5×5×5 klosser, hvor bare lag h er tegnet ovenfra (svarte ruter har klosser, grå ruter er tomme)',
       'Ut fra denne tegningen må du regne baklengs og finne ut hvor mange klosser som er i laget',
       'Normal: Få minst 6 av 8 riktige for å klare det; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
+    ],
+    ms: [
+      'Longgokan blok 5×5×5, dengan hanya pelan lapisan ke-h dilukis (petak hitam mengandungi blok, petak kelabu kosong)',
+      'Deduksikan daripada pelan itu bilangan blok pada lapisan ini',
+      'Biasa: jawab sekurang-kurangnya 6 daripada 8 dengan betul untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Μια στοίβα κύβων 5×5×5, όπου σχεδιάζεται μόνο η κάτοψη του επιπέδου h (τα μαύρα κελιά έχουν κύβους, τα γκρι είναι άδεια)',
+      'Συμπεράνετε από αυτή την κάτοψη πόσοι κύβοι βρίσκονται σε αυτό το επίπεδο',
+      'Κανονικό: απαντήστε σωστά τουλάχιστον 6 από τα 8 για να περάσετε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
     ]
   },
   'cryptogram_all': {
@@ -29827,6 +33507,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En chiffertekst med Caesar-forskyvning — hver bokstav er flyttet k plasser',
       'Nøkkelen viser bare noen få av bokstavene; resten må du utlede baklengs fra fire kandidatord',
       'Finn det opprinnelige ordet; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden (rundt 70 %)'
+    ],
+    ms: [
+      'Satu teks sifer Caesar - setiap huruf telah dialihkan sebanyak k kedudukan',
+      'Hanya beberapa huruf kunci didedahkan - pulihkan selebihnya dengan membuat kesimpulan balik daripada empat perkataan calon',
+      'Pulihkan perkataan asal; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran (kira-kira 70%)'
+    ],
+    el: [
+      'Ένα κρυπτογράφημα με μετατόπιση Καίσαρα - κάθε γράμμα έχει μετατοπιστεί κατά k θέσεις',
+      'Μόνο λίγα γράμματα του κλειδιού αποκαλύπτονται - βρείτε τα υπόλοιπα συμπεραίνοντας από τέσσερις υποψήφιες λέξεις',
+      'Βρείτε την αρχική λέξη· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%)'
     ]
   },
   'directions_recall': {
@@ -29911,6 +33601,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En rekke piler blinker frem etter hverandre',
       'Trykk dem tilbake i opprinnelig rekkefølge etter hukommelsen',
       '5 baner til sammen, der lengden vokser fra 3 til 7; et feil trykk gjør at denne banen mislykkes, og du går automatisk videre til neste bane (avspilling på nytt koster ingen poeng)'
+    ],
+    ms: [
+      'Satu rentetan anak panah berkelip satu demi satu',
+      'Tekan semula anak panah itu mengikut urutan asal dari ingatan',
+      'Lima pusingan, dengan panjang bertambah daripada 3 kepada 7 anak panah; tekanan salah menggagalkan pusingan itu dan anda beralih ke pusingan seterusnya (tayangan semula tidak ditolak mata)'
+    ],
+    el: [
+      'Μια σειρά από βέλη αναβοσβήνει διαδοχικά',
+      'Πατήστε τα ξανά με την αρχική σειρά από μνήμης',
+      'Πέντε γύροι, με μήκος που αυξάνεται από 3 σε 7 βέλη· ένα λάθος πάτημα αποτυγχάνει τον γύρο και προχωράτε στον επόμενο (η επανάληψη δεν κοστίζει)'
     ]
   },
   'distractor_matrix': {
@@ -29995,6 +33695,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'I en 4×4-symbolmatrise er to slags symboler blandet sammen',
       'Du må telle hvor mange det er av den typen som er målet — innenfor tidsgrensen',
       'Forstyrrelsene blir flere og flere; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden (rundt 70 %)'
+    ],
+    ms: [
+      'Dua jenis simbol dicampurkan dalam matriks 4×4',
+      'Kira berapa banyak simbol sasaran dalam had masa',
+      'Pengganggu semakin banyak; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran (kira-kira 70%)'
+    ],
+    el: [
+      'Δύο είδη συμβόλων είναι ανακατεμένα σε έναν πίνακα 4×4',
+      'Μετρήστε πόσα υπάρχουν από το είδος-στόχο κόντρα στον χρόνο',
+      'Οι περισπασμοί αυξάνονται όσο προχωράτε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%)'
     ]
   },
   'einstein_riddle': {
@@ -30079,6 +33789,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre rekkehus og tre kjæledyr, og oppgaven gir en rekke ledetråder',
       'Alle ledetrådene samlet kan bare føre til ett entydig svar',
       'Trykk på en rute for å veksle kjæledyr (🐱🐟🐦, ingen gjentakelser); fyll alle tre riktig for å klare det'
+    ],
+    ms: [
+      'Tiga buah rumah berderet dan tiga jenis haiwan peliharaan, dengan beberapa petunjuk',
+      'Semua petunjuk bersama-sama hanya membawa kepada satu susunan yang unik',
+      'Tekan petak untuk menukar haiwan peliharaan secara berkitar (🐱🐟🐦, tidak boleh berulang); isi kesemua tiga dengan betul untuk lulus'
+    ],
+    el: [
+      'Τρία σπίτια στη σειρά και τρία κατοικίδια, με μερικές ενδείξεις',
+      'Όλες οι ενδείξεις μαζί οδηγούν σε μία μόνο διάταξη',
+      'Πατήστε ένα κελί για να αλλάζετε κυκλικά το κατοικίδιο (🐱🐟🐦, χωρίς επαναλήψεις)· συμπληρώστε και τα τρία σωστά για να περάσετε'
     ]
   },
   'fact_binder': {
@@ -30163,6 +33883,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '5 fakta i venstre kolonne og 5 svar i høyre (allerede stokket)',
       'Trykk på én i hver side for å pare dem; en riktig paring blir grønn',
       'Koble alle 5 parene for å klare det; 3 feil, og du taper'
+    ],
+    ms: [
+      'Lima fakta di lajur kiri dan lima jawapan (telah dikacau) di lajur kanan',
+      'Tekan satu di setiap sisi untuk mengikatnya; pasangan yang betul bertukar menjadi hijau',
+      'Ikat kesemua 5 pasangan untuk lulus; 3 kesilapan dan anda gagal'
+    ],
+    el: [
+      'Πέντε γεγονότα στα αριστερά και πέντε απαντήσεις (ανακατεμένες) στα δεξιά',
+      'Πατήστε ένα από κάθε πλευρά για να τα δέσετε· το σωστό ζευγάρι γίνεται πράσινο',
+      'Δέστε και τα 5 ζευγάρια για να περάσετε· 3 λάθη και αποτυγχάνετε'
     ]
   },
   'gear_train_direction': {
@@ -30247,6 +33977,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En rekke tannhjul som henger sammen ende til ende',
       'Se om hver kobling er inngrep (motsatt retning) eller rem (samme retning)',
       'Resonér deg frem ledd for ledd til det siste tannhjulets rotasjonsretning; klar alle spørsmålene i runden (8 på Normal) for å klare det — 3 feil svar, og du taper'
+    ],
+    ms: [
+      'Satu rantaian gear yang bersambung hujung ke hujung',
+      'Perhatikan sama ada setiap sambungan bersirat (bertentangan arah) atau bertali pinggang (searah)',
+      'Nalar satu bahagian demi satu bahagian untuk menentukan arah gear terakhir; jawab semua soalan dalam pusingan ini (Biasa 8 soalan) untuk lulus, 3 jawapan salah dan anda gagal'
+    ],
+    el: [
+      'Μια σειρά γραναζιών ενωμένων άκρη με άκρη',
+      'Ελέγξτε αν κάθε σύνδεση είναι συμπλεκόμενη (αντίθετη φορά) ή με ιμάντα (ίδια φορά)',
+      'Συλλογιστείτε βήμα-βήμα ως το τελευταίο γρανάζι· απαντήστε σε όλες τις ερωτήσεις του γύρου (8 στο Κανονικό) για να περάσετε, 3 λάθος απαντήσεις και αποτυγχάνετε'
     ]
   },
   'geometric_vision': {
@@ -30331,6 +34071,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'To figurer, A og B, som hver er satt sammen av noen av rutene i et rutenett på 12 ruter',
       'Sammenlign hvilken av dem som dekker flest ruter',
       'Antall oppgaver avhenger av vanskelighetsgraden (10 på Normal); klarer du alle, klarer du det — 3 feil svar, og du taper'
+    ],
+    ms: [
+      'Dua bentuk A dan B, setiap satu dibina daripada beberapa petak dalam grid 12 petak',
+      'Tentukan yang mana satu meliputi lebih banyak petak',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa 10 soalan); jawab semuanya untuk lulus, 3 jawapan salah dan anda gagal'
+    ],
+    el: [
+      'Δύο σχήματα A και B, το καθένα φτιαγμένο από μερικά κελιά ενός πλέγματος 12 κελιών',
+      'Αποφασίστε ποιο καλύπτει περισσότερα κελιά',
+      'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (10 στο Κανονικό)· απαντήστε σε όλες για να κερδίσετε, 3 λάθος απαντήσεις και αποτυγχάνετε'
     ]
   },
   'graph_coordinate_plot': {
@@ -30415,6 +34165,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rutenettet er et 5×5-lerret',
       'Trykk på rutene i den oppgitte koordinatrekkefølgen',
       'Når alle 8 punktene lyser i rekkefølge, danner de en rombe; sett alle punktene, og du klarer det — 3 feil trykk, og du taper'
+    ],
+    ms: [
+      'Grid ialah kanvas 5×5',
+      'Tekan petak mengikut urutan koordinat yang diberikan',
+      'Menyalakan kesemua 8 titik mengikut urutan akan membentuk sebuah rombus; tandakan semuanya untuk lulus, 3 tekanan salah dan anda gagal'
+    ],
+    el: [
+      'Το πλέγμα είναι ένας καμβάς 5×5',
+      'Πατήστε τα κελιά με τη σειρά των συντεταγμένων που δίνεται',
+      'Φωτίστε και τα 8 σημεία με τη σειρά και σχηματίζεται ένας ρόμβος· σημειώστε τα όλα για να περάσετε, 3 λάθος πατήματα και αποτυγχάνετε'
     ]
   },
   'gravity_sort': {
@@ -30499,6 +34259,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på en kolonne, så faller hele kolonnen sammen under tyngdekraften',
       'Når like farger lander oppå hverandre, forsvinner de',
       'Tøm brettet innen 22 trekk for å klare det'
+    ],
+    ms: [
+      'Tekan satu lajur dan keseluruhan lajur itu akan runtuh mengikut graviti',
+      'Warna yang sama yang bergabung akan dihapuskan',
+      'Kosongkan papan dalam masa 22 langkah untuk lulus'
+    ],
+    el: [
+      'Πατήστε μια στήλη και ολόκληρη η στήλη καταρρέει λόγω βαρύτητας',
+      'Χρώματα που ενώνονται μαζί εξαφανίζονται',
+      'Αδειάστε το ταμπλό μέσα σε 22 κινήσεις για να περάσετε'
     ]
   },
   'logical_syllogisms': {
@@ -30583,6 +34353,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får to premisser og en konklusjon',
       'Avgjør om resonnementet holder — følger konklusjonen virkelig av premissene?',
       'Antall oppgaver avhenger av vanskelighetsgraden (6 på Normal); rundt sju av ti riktige er nok til å klare det'
+    ],
+    ms: [
+      'Dua premis dan satu kesimpulan diberikan',
+      'Tentukan sama ada penaakulan ini kukuh - adakah kesimpulan benar-benar boleh diterbitkan daripada premis?',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa 6 soalan); jawab kira-kira 70% dengan betul untuk lulus'
+    ],
+    el: [
+      'Δίνονται δύο προκείμενες και ένα συμπέρασμα',
+      'Αποφασίστε αν το επιχείρημα στέκει - προκύπτει πραγματικά το συμπέρασμα από τις προκείμενες;',
+      'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (6 στο Κανονικό)· χρειάζεται περίπου 70% σωστές απαντήσεις για να περάσετε'
     ]
   },
   'maze_nav_3d': {
@@ -30667,6 +34447,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En tredimensjonal labyrint på 5×5×3',
       'Bruk piltastene til å bevege deg i planet, og ↑↓-knappene til å bytte lag',
       'Gå fra start til mål for å klare det; jo færre trekk, jo høyere poeng'
+    ],
+    ms: [
+      'Labirin tiga dimensi bersaiz 5×5×3',
+      'Gunakan kekunci anak panah untuk bergerak pada satah mendatar dan butang ↑↓ untuk menukar lapisan',
+      'Bergerak dari permulaan ke penamat untuk lulus; lebih sedikit langkah, lebih tinggi mata'
+    ],
+    el: [
+      'Ένας τρισδιάστατος λαβύρινθος 5×5×3',
+      'Χρησιμοποιήστε τα πλήκτρα κατεύθυνσης για κίνηση στο ίδιο επίπεδο και τα κουμπιά ↑↓ για να αλλάξετε όροφο',
+      'Πηγαίνετε από την αφετηρία στον τερματισμό για να περάσετε· λιγότερες κινήσεις δίνουν περισσότερους πόντους'
     ]
   },
   'multi_track_counter': {
@@ -30751,6 +34541,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ting vokser hele tiden på tre spor',
       'Du kan ikke telle dem én for én — du må følge alle tre sporene samtidig og oppgi totalen',
       '3 runder, og farten øker med 1 hver runde; en feil på høyst 2 er nok til å klare det'
+    ],
+    ms: [
+      'Benda terus bertambah pada tiga trek berasingan',
+      'Anda tidak boleh mengira satu per satu - anda perlu mengikuti ketiga-tiga trek serentak dengan mata dan melaporkan jumlahnya',
+      'Tiga pusingan, setiap pusingan kelajuan +1; lulus jika ralat tidak melebihi 2'
+    ],
+    el: [
+      'Πράγματα αυξάνονται συνεχώς σε τρεις ξεχωριστές διαδρομές',
+      'Δεν μπορείτε να τα μετρήσετε ένα-ένα - πρέπει να παρακολουθείτε και τις τρεις διαδρομές ταυτόχρονα με το μάτι και να πείτε το σύνολο',
+      'Τρεις γύροι, με την ταχύτητα να αυξάνεται κατά 1 κάθε γύρο· περάστε με σφάλμα έως 2'
     ]
   },
   'odd_rotation': {
@@ -30835,6 +34635,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et rutenett er fylt med like figurer',
       'Bare én av dem er rotert 90°, mens resten står i samme vinkel',
       'Normal: Trykk på den roterte; få minst 8 av 10 riktige for å klare det; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
+    ],
+    ms: [
+      'Satu grid dipenuhi dengan bentuk-bentuk yang serupa',
+      'Hanya satu daripadanya diputarkan 90°, manakala yang lain kekal pada sudut yang sama',
+      'Biasa: tekan yang diputar; jawab sekurang-kurangnya 8 daripada 10 dengan betul untuk lulus; bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ένα πλέγμα είναι γεμάτο με όμοια σχήματα',
+      'Ακριβώς ένα από αυτά είναι περιστραμμένο 90°, ενώ τα υπόλοιπα βρίσκονται στην ίδια γωνία',
+      'Κανονικό: πατήστε το περιστραμμένο· απαντήστε σωστά τουλάχιστον 8 από τα 10 για να περάσετε· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
     ]
   },
   'path_recall': {
@@ -30919,6 +34729,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rutene lyser etter hverandre og danner en sti',
       'Etterpå skal du trykke samme sti tilbake i samme rekkefølge',
       'Klar 6 runder på rad (stien vokser fra 3 ruter til 8 ruter) for å klare det; én feil rute, og du taper'
+    ],
+    ms: [
+      'Petak-petak menyala satu demi satu, membentuk satu laluan',
+      'Selepas itu, tekan semula laluan itu mengikut urutan yang sama',
+      'Lulus 6 pusingan berturut-turut (laluan bertambah daripada 3 petak kepada 8) untuk menang; satu petak salah dan anda gagal'
+    ],
+    el: [
+      'Κελιά φωτίζονται το ένα μετά το άλλο, σχηματίζοντας μια διαδρομή',
+      'Στη συνέχεια, πατήστε ξανά αυτή τη διαδρομή με την ίδια σειρά',
+      'Περάστε 6 γύρους (η διαδρομή μεγαλώνει από 3 κελιά σε 8) για να κερδίσετε· ένα λάθος κελί και αποτυγχάνετε'
     ]
   },
   'perspective_shift_view': {
@@ -31003,6 +34823,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får et bilde ovenfra og en betraktningsretning',
       'Velg det arrangementet du ville se hvis du så inn fra den siden',
       'Antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden; rundt 70 % riktige er nok til å klare det'
+    ],
+    ms: [
+      'Satu pandangan atas diberikan bersama satu arah pemerhatian',
+      'Pilih susunan yang akan anda lihat apabila melihat dari sisi itu',
+      'Bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran (kira-kira 70%) untuk lulus'
+    ],
+    el: [
+      'Δίνεται μια κάτοψη από πάνω και μια κατεύθυνση θέασης',
+      'Επιλέξτε τη διάταξη που θα βλέπατε κοιτάζοντας από εκείνη την πλευρά',
+      'Ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%) για να περάσετε'
     ]
   },
   'room_inspector': {
@@ -31087,6 +34917,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Øverst og nederst på skjermen er det hvert sitt rom',
       'Det nederste rommet har 3 ting som er annerledes enn i det øverste',
       'Finn alle 3 for å klare det; 3 feil trykk eller overskredet tidsgrense (som avhenger av vanskelighetsgraden), og du taper'
+    ],
+    ms: [
+      'Dua buah bilik dipaparkan, satu di atas dan satu di bawah',
+      'Bilik bawah mempunyai 3 barang yang disusun berbeza daripada bilik atas',
+      'Kesan kesemua 3 untuk lulus; 3 tekanan salah atau melebihi had masa (yang berubah mengikut tahap kesukaran) bermakna anda gagal'
+    ],
+    el: [
+      'Δύο δωμάτια εμφανίζονται, ένα πάνω και ένα κάτω',
+      'Το κάτω δωμάτιο έχει 3 αντικείμενα τοποθετημένα διαφορετικά',
+      'Εντοπίστε και τα 3 για να περάσετε· 3 λάθος πατήματα ή υπέρβαση του χρονικού ορίου (που εξαρτάται από τη δυσκολία) και αποτυγχάνετε'
     ]
   },
   'rotating_maze': {
@@ -31171,6 +35011,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En 7×7-labyrint, men for hvert 2. trekk du tar, roterer hele labyrinten 90° med klokken',
       'Så ruten du nettopp har memorert, svinger bort under føttene på deg',
       'Nå utgangen 🏁 for å klare det; går trekkene tom, taper du'
+    ],
+    ms: [
+      'Labirin 7×7 - tetapi setiap 2 langkah, seluruh labirin berputar 90° mengikut arah jam',
+      'Jadi laluan yang baru anda hafal akan berputar pergi di bawah kaki anda',
+      'Sampai ke pintu keluar 🏁 untuk lulus; langkah habis bermakna anda gagal'
+    ],
+    el: [
+      'Ένας λαβύρινθος 7×7 - αλλά κάθε 2 βήματα ολόκληρος ο λαβύρινθος περιστρέφεται 90° δεξιόστροφα',
+      'Έτσι, η διαδρομή που μόλις απομνημονεύσατε γυρίζει μακριά κάτω από τα πόδια σας',
+      'Φτάστε στην έξοδο 🏁 για να περάσετε· αν εξαντληθούν τα βήματα, αποτυγχάνετε'
     ]
   },
   'silhouette_match_ortho': {
@@ -31255,6 +35105,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre lag med 3×3 klosser er stablet oppå hverandre',
       'Hvilken silhuett får du når du ser rett ned ovenfra (rettvinklet projeksjon)? En rute teller hvis det er en kloss der i noen av lagene',
       'Antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden; rundt 70 % riktige er nok til å klare det'
+    ],
+    ms: [
+      'Tiga lapisan blok 3×3 disusun bertindih',
+      'Bayang-bayang manakah yang terhasil apabila melihat tepat dari atas (ortogon)? Satu petak dikira jika mana-mana lapisan mempunyai blok di situ',
+      'Bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran (kira-kira 70%) untuk lulus'
+    ],
+    el: [
+      'Τρία επίπεδα κύβων 3×3 είναι στοιβαγμένα',
+      'Ποια σκιά προκύπτει κοιτάζοντας κάθετα από πάνω (ορθή προβολή); Ένα κελί μετράει αν οποιοδήποτε επίπεδο έχει κύβο εκεί',
+      'Ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%) για να περάσετε'
     ]
   },
   'simon_command': {
@@ -31339,6 +35199,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Instruksjoner vises etter hverandre på skjermen',
       'Du skal bare gjøre det som begynner med «Simon sier»; står det ikke der, må du trykke på «ingen handling ✋»',
       'Hver oppgave har en tidsgrense på 2,2 sekunder; antallet man må klare, avhenger av vanskelighetsgraden (rundt 70 %); 3 feil, og du taper'
+    ],
+    ms: [
+      'Arahan-arahan muncul di skrin satu demi satu',
+      'Patuhi hanya arahan yang bermula dengan “Simon berkata”; jika frasa itu tiada, anda mesti menekan “Jangan buat apa-apa ✋”',
+      'Setiap soalan mempunyai had 2.2 saat; bilangan soalan untuk lulus berubah mengikut tahap kesukaran (kira-kira 70%), 3 kesilapan dan anda gagal'
+    ],
+    el: [
+      'Οδηγίες εμφανίζονται διαδοχικά στην οθόνη',
+      'Να υπακούτε μόνο σε όσες ξεκινούν με «Ο Σάιμον λέει»· αν η φράση λείπει, πρέπει να πατήσετε «Μην κάνετε τίποτα ✋»',
+      'Κάθε ερώτηση έχει όριο 2.2 δευτερολέπτου· ο αριθμός επιτυχιών που απαιτείται εξαρτάται από τη δυσκολία (περίπου 70%), 3 λάθη και αποτυγχάνετε'
     ]
   },
   'simon_sequence': {
@@ -31423,6 +35293,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 tallruter lyser etter hverandre',
       'Trykk dem tilbake i den rekkefølgen de lyste',
       'For hver bane du klarer, blir sekvensen én rute lengre; en lengde på 8 er nok til å klare det, og ett feil trykk får deg til å tape'
+    ],
+    ms: [
+      'Enam petak bernombor menyala mengikut urutan',
+      'Tekan semula mengikut urutan ia menyala',
+      'Setiap pusingan menambah satu langkah lagi; capai panjang 8 untuk lulus; satu tekanan salah dan anda gagal'
+    ],
+    el: [
+      'Έξι αριθμημένα κελιά φωτίζονται διαδοχικά',
+      'Πατήστε τα ξανά με τη σειρά που φωτίστηκαν',
+      'Κάθε γύρος προσθέτει ένα ακόμη βήμα· φτάστε σε μήκος 8 για να περάσετε· ένα λάθος πάτημα και αποτυγχάνετε'
     ]
   },
   'source_monitoring': {
@@ -31507,6 +35387,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Husk først hvem som sa hver av de 5 meldingene (tidsgrense: 8 sekunder)',
       'Deretter vises meldingene én for én, og du blir spurt: «Hvem sa det?»',
       'Antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden; rundt 70 % riktige er nok til å klare det'
+    ],
+    ms: [
+      'Hafalkan siapa yang mengatakan setiap daripada 5 mesej (had masa 8 saat)',
+      'Kemudian setiap mesej dipaparkan dan anda ditanya siapa yang mengatakannya',
+      'Bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran (kira-kira 70%) untuk lulus'
+    ],
+    el: [
+      'Απομνημονεύστε ποιος είπε καθένα από τα 5 μηνύματα (σε 8 δευτερόλεπτα)',
+      'Έπειτα εμφανίζεται κάθε μήνυμα και σας ζητείται ποιος το είπε',
+      'Ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%) για να περάσετε'
     ]
   },
   'sternberg_task': {
@@ -31591,6 +35481,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Husk først et sett på 4 frukter',
       'Se deretter en prøvefrukt og avgjør om den var med i settet du husket',
       'Normal: Få minst 7 av 10 riktige (jo raskere, jo høyere poeng); antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
+    ],
+    ms: [
+      'Hafalkan satu set yang terdiri daripada 4 buah-buahan',
+      'Kemudian satu buah-buahan ujian dipaparkan - tentukan sama ada ia berada dalam set yang anda hafal',
+      'Biasa: jawab sekurang-kurangnya 7 daripada 10 dengan betul untuk lulus (lebih cepat lebih tinggi mata); bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Απομνημονεύστε ένα σύνολο από τέσσερα φρούτα',
+      'Έπειτα εμφανίζεται ένα φρούτο-δείκτης - αποφασίστε αν ήταν στο σύνολο που απομνημονεύσατε',
+      'Κανονικό: απαντήστε σωστά τουλάχιστον 7 από τα 10 για να περάσετε (πιο γρήγορα δίνει περισσότερους πόντους)· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
     ]
   },
   'symmetry_span': {
@@ -31675,6 +35575,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et venstre-høyre-symmetrisk mønster',
       'Husk først 4 tente ruter, og gjenopprett dem deretter etter hukommelsen',
       'Få minst 4 av 6 riktige for å klare det'
+    ],
+    ms: [
+      'Satu corak yang simetri kiri-kanan',
+      'Hafalkan 4 petak yang menyala, kemudian pulihkannya semula dari ingatan',
+      'Pulihkan sekurang-kurangnya 4 daripada 6 dengan betul untuk lulus'
+    ],
+    el: [
+      'Ένα μοτίβο συμμετρικό ως προς αριστερά-δεξιά',
+      'Απομνημονεύστε τα τέσσερα φωτισμένα κελιά και μετά επαναφέρετέ τα από μνήμης',
+      'Επαναφέρετε σωστά τουλάχιστον 4 από τα 6 για να περάσετε'
     ]
   },
   'temporal_order': {
@@ -31759,6 +35669,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 hendelser vises i feil rekkefølge',
       'Trykk på dem i rekkefølgen de skjedde',
       'Antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden; rundt 70 % riktige er nok til å klare det'
+    ],
+    ms: [
+      'Empat peristiwa dipaparkan dalam susunan yang bercampur',
+      'Tekan mengikut urutan ia berlaku',
+      'Bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran (kira-kira 70%) untuk lulus'
+    ],
+    el: [
+      'Τέσσερα γεγονότα εμφανίζονται ανακατεμένα',
+      'Πατήστε τα με τη σειρά που συνέβησαν',
+      'Ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία (περίπου 70%) για να περάσετε'
     ]
   },
   'temporal_order_judgment': {
@@ -31843,6 +35763,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En figur lyser opp til venstre og en annen til høyre, etter hverandre',
       'Avgjør hvilken som kom først',
       'Normal: Få minst 7 av 10 riktige (jo raskere, jo høyere poeng); antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
+    ],
+    ms: [
+      'Satu bentuk menyala di sebelah kiri dan satu lagi di sebelah kanan, satu demi satu',
+      'Tentukan yang mana satu muncul dahulu',
+      'Biasa: jawab sekurang-kurangnya 7 daripada 10 dengan betul untuk lulus (lebih cepat lebih tinggi mata); bilangan soalan dan garisan lulus berubah mengikut tahap kesukaran'
+    ],
+    el: [
+      'Ένα σχήμα φωτίζεται αριστερά και ένα άλλο δεξιά, το ένα μετά το άλλο',
+      'Αποφασίστε ποιο εμφανίστηκε πρώτο',
+      'Κανονικό: απαντήστε σωστά τουλάχιστον 7 από τα 10 για να περάσετε (πιο γρήγορα δίνει περισσότερους πόντους)· ο αριθμός των ερωτήσεων και το όριο επιτυχίας εξαρτώνται από τη δυσκολία'
     ]
   },
   'triple_sequence': {
@@ -31927,6 +35857,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre rader med lyspunkter sykler hver med sin egen faste takt (perioder på 2 / 3 / 4)',
       'Du må på én gang gjette neste posisjon i alle tre rader',
       'I løpet av 5 takter skal du gjette minst 11 riktige (av i alt 15) for å klare det'
+    ],
+    ms: [
+      'Tiga baris titik cahaya masing-masing berulang mengikut rentak tetapnya sendiri (tempoh 2 / 3 / 4)',
+      'Anda perlu meneka serentak kedudukan rentak seterusnya bagi ketiga-tiga baris',
+      'Teka sekurang-kurangnya 11 daripada 15 dengan betul dalam 5 rentak untuk lulus'
+    ],
+    el: [
+      'Τρεις σειρές φώτων επαναλαμβάνονται η καθεμία με τον δικό της σταθερό ρυθμό (περίοδοι 2, 3 ή 4)',
+      'Πρέπει να μαντέψετε ταυτόχρονα την επόμενη θέση και στις τρεις σειρές',
+      'Μαντέψτε σωστά τουλάχιστον 11 από τα 15 σε 5 ρυθμούς για να περάσετε'
     ]
   },
   'triplets_logic': {
@@ -32011,6 +35951,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Oppgaven gir tre setninger om hvem som er høyere enn hvem',
       'Velg den eneste sorteringen fra høyest til lavest som er mulig ut fra de tre setningene',
       'Antall oppgaver avhenger av vanskelighetsgraden (6 på Normal); rundt sju av ti riktige er nok til å klare det'
+    ],
+    ms: [
+      'Tiga pernyataan tentang siapa yang lebih tinggi daripada siapa diberikan',
+      'Pilih satu-satunya susunan daripada yang tertinggi ke terendah yang selaras dengan ketiga-tiga pernyataan',
+      'Bilangan soalan berubah mengikut tahap kesukaran (Biasa 6 soalan); jawab kira-kira 70% dengan betul untuk lulus'
+    ],
+    el: [
+      'Δίνονται τρεις δηλώσεις για το ποιος είναι ψηλότερος από ποιον',
+      'Επιλέξτε τη μοναδική σειρά από τον ψηλότερο στον κοντύτερο που ταιριάζει σε όλες',
+      'Ο αριθμός των ερωτήσεων εξαρτάται από τη δυσκολία (6 στο Κανονικό)· χρειάζεται περίπου 70% σωστές απαντήσεις για να περάσετε'
     ]
   },
   'visual_search_all': {
@@ -32095,6 +36045,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En skjerm full av like frukter gjemmer på flere 🍎',
       'Trykk på hver eneste 🍎; et feil trykk koster 2 sekunder',
       'Antall runder avhenger av vanskelighetsgraden (3 runder på Normal); for hver runde er det flere mål, og tiden nullstilles; finn alle for å klare det — går tiden ut i en enkelt runde, taper du'
+    ],
+    ms: [
+      'Satu skrin penuh buah-buahan yang serupa menyembunyikan beberapa 🍎',
+      'Tekan setiap 🍎; tekanan salah menolak 2 saat',
+      'Bilangan pusingan berubah mengikut tahap kesukaran (Biasa 3 pusingan); setiap pusingan mempunyai lebih banyak sasaran dan masa ditetapkan semula; cari kesemuanya untuk lulus, tetapi masa tamat pada mana-mana pusingan bermakna anda gagal'
+    ],
+    el: [
+      'Μια οθόνη γεμάτη παρόμοια φρούτα κρύβει αρκετά 🍎',
+      'Πατήστε καθένα από αυτά· ένα λάθος πάτημα κοστίζει 2 δευτερόλεπτα',
+      'Ο αριθμός των γύρων εξαρτάται από τη δυσκολία (3 στο Κανονικό)· κάθε γύρος έχει περισσότερους στόχους και το χρονόμετρο επαναφέρεται· βρείτε τους όλους για να περάσετε, αλλά αν λήξει ο χρόνος οπουδήποτε, αποτυγχάνετε'
     ]
   },
   'visual_statistical_learning': {
@@ -32179,6 +36139,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En rekke figurer blinker forbi én om gangen',
       'Tre av dem opptrer alltid sammen på rad',
       'Velg den gruppen blant fire etterpå; få minst 2 av 3 runder riktig for å klare det'
+    ],
+    ms: [
+      'Satu rentetan bentuk berkelip satu demi satu',
+      'Tiga bentuk tertentu sentiasa muncul bersama berturut-turut',
+      'Selepas menonton, pilih trio itu daripada empat pilihan; jawab sekurang-kurangnya 2 daripada 3 pusingan dengan betul untuk lulus'
+    ],
+    el: [
+      'Μια σειρά σχημάτων εμφανίζεται αστραπιαία ένα-ένα',
+      'Τρία από αυτά εμφανίζονται πάντα μαζί στη σειρά',
+      'Έπειτα επιλέξτε αυτή την τριάδα από τέσσερις επιλογές· απαντήστε σωστά σε τουλάχιστον 2 από 3 γύρους για να περάσετε'
     ]
   },
   'wireframe_3d_rotation': {
@@ -32263,6 +36233,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Oppgaven viser en romlig figur bygget av 4 klosser',
       'Bare ett av fire prikkmønstre er dens ortogonale projeksjon etter en rotasjon',
       'Få minst 3 av 4 riktige for å klare det'
+    ],
+    ms: [
+      'Satu bentuk pepejal yang dibina daripada empat blok ditunjukkan',
+      'Hanya satu daripada empat corak titik ialah unjuran ortogonnya selepas “dipusingkan ke arah lain”',
+      'Jawab sekurang-kurangnya 3 daripada 4 dengan betul untuk lulus'
+    ],
+    el: [
+      'Δίνεται ένα στερεό σχήμα φτιαγμένο από τέσσερις κύβους',
+      'Μόνο ένα από τέσσερα σχέδια σημείων είναι η ορθή προβολή του ύστερα από περιστροφή',
+      'Απαντήστε σωστά τουλάχιστον 3 από τα 4 για να περάσετε'
     ]
   },
   'checkers': {
@@ -32362,6 +36342,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hopp over en motstanderbrikke og land på den tomme ruten bak for å slå den; kan du hoppe videre, så fortsett',
       'Hvis du kan slå en brikke, må du slå den; når en brikke når motstanderens bakerste rad, blir den konge, og kongen kan også gå tilbake',
       'Du vinner når motstanderen ikke har flere brikker eller ikke har noe lovlig trekk'
+    ],
+    ms: [
+      'Tekan buah anda sendiri, kemudian tekan petak yang diserlahkan - bergerak satu langkah menyerong',
+      'Lompat melepasi buah lawan ke petak kosong di belakangnya untuk memakannya; teruskan melompat jika boleh',
+      'Jika ada tangkapan yang boleh dibuat, anda mesti mengambilnya; sampai ke baris paling jauh untuk menjadi raja, dan raja boleh bergerak ke belakang',
+      'Anda menang apabila lawan tiada buah lagi atau tiada langkah sah'
+    ],
+    el: [
+      'Πατήστε το πιόνι σας και μετά ένα επισημασμένο τετράγωνο - κινείστε ένα βήμα διαγώνια',
+      'Πηδήξτε πάνω από ένα πιόνι του αντιπάλου στο κενό τετράγωνο πίσω του για να το φάτε· συνεχίστε να πηδάτε όσο μπορείτε',
+      'Αν υπάρχει διαθέσιμη σύλληψη, πρέπει να τη κάνετε· φτάστε στην τελευταία γραμμή για να γίνετε βασιλιάς, και ο βασιλιάς μπορεί να κινηθεί προς τα πίσω',
+      'Κερδίζετε όταν ο αντίπαλος δεν έχει πιόνια ή δεν έχει νόμιμη κίνηση'
     ]
   },
 
@@ -32409,6 +36401,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '24 spisser og 15 brikker til hver side; hvit spiller mot nummer 0, svart mot nummer 23',
       'Hver tur kaster du to terninger og går ett steg for hver terning; like tall (dobbel) gir fire steg; står det 1 fiendtlig brikke på landingsfeltet, sendes den tilbake til midten',
       'Alle 15 brikkene må være inne i ditt eget hjemområde før du kan føre dem ut; den første som har ført alle 15 brikkene ut, vinner'
+    ],
+    ms: [
+      '24 titik, 15 buah setiap pihak; putih bergerak ke arah titik 0, hitam ke arah titik 23',
+      'Setiap giliran, baling dua dadu dan bergerak satu langkah bagi setiap dadu; nombor sama (dobel) memberi empat langkah; jika titik pendaratan mempunyai 1 buah lawan, ia dihantar ke palang tengah',
+      'Kesemua 15 buah mesti berada dalam papan rumah sendiri sebelum boleh dikeluarkan; yang pertama mengeluarkan kesemua 15 buah menang'
+    ],
+    el: [
+      '24 σημεία, 15 πιόνια ο καθένας· τα λευκά κινούνται προς το σημείο 0, τα μαύρα προς το 23',
+      'Σε κάθε σειρά ρίχνετε δύο ζάρια και κινείστε ένα βήμα για κάθε ζάρι· τα διπλά δίνουν τέσσερις κινήσεις· αν υπάρχει 1 πιόνι του αντιπάλου στο σημείο άφιξης, στέλνεται στη μέση (bar)',
+      'Και τα 15 πιόνια πρέπει να βρίσκονται στο σπίτι σας πριν αρχίσετε να τα βγάζετε· όποιος βγάλει πρώτος και τα 15 κερδίζει'
     ]
   },
 
@@ -32492,6 +36494,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '10×10-brett, hver side har to «amasoner»; de beveger seg som dronningen i sjakk, vannrett, loddrett eller diagonalt i vilkårlig avstand, og kan ikke passere brikker eller piler',
       'Hver tur har to steg: flytt først én amasone til en tom rute, og skyt deretter en pil fra landingsruten til en tom rute; ruten pilen lander på, er permanent blokkert',
       'Spilleren uten lovlig trekk taper (det finnes ingen remis); hvit er førstespiller'
+    ],
+    ms: [
+      'Papan 10×10, setiap pihak mempunyai dua “Amazon”; gerakannya seperti permaisuri catur - mendatar, menegak atau menyerong sebarang jarak, tidak boleh melompati buah atau anak panah',
+      'Setiap giliran ada dua langkah: pertama gerakkan satu Amazon ke petak kosong, kemudian tembakkan anak panah dari petak pendaratan itu ke petak kosong; petak tempat anak panah mendarat kekal terhalang selama-lamanya',
+      'Pihak yang tiada langkah sah kalah (tiada seri); pemain pertama ialah Putih'
+    ],
+    el: [
+      'Ταμπλό 10×10, κάθε πλευρά έχει δύο «Αμαζόνες»· κινούνται όπως η βασίλισσα στο σκάκι, οριζόντια, κάθετα ή διαγώνια σε οποιαδήποτε απόσταση, χωρίς να περνούν μέσα από πιόνια ή βέλη',
+      'Κάθε σειρά έχει δύο βήματα: πρώτα μετακινήστε μια Αμαζόνα σε άδειο τετράγωνο και μετά ρίξτε ένα βέλος από το τετράγωνο άφιξης σε άδειο τετράγωνο· το τετράγωνο όπου προσγειώνεται το βέλος μπλοκάρεται μόνιμα',
+      'Ο παίκτης που δεν έχει νόμιμη κίνηση χάνει (δεν υπάρχουν ισοπαλίες)· πρώτος παίζει ο Λευκός'
     ]
   },
   'breakthrough': {
@@ -32574,6 +36586,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8×8-brett, hver side har 16 brikker som fyller sine to rader; hvit står nederst, svart øverst',
       'Et trekk er ett felt rett frem eller ett felt til siden (bare til tomme ruter); står det en fiendtlig brikke diagonalt foran, kan den slås',
       'Så snart en av brikkene dine når motstanderens bakerste rad, vinner du; du vinner også hvis du slår alle motstanderens brikker (ingen remis)'
+    ],
+    ms: [
+      'Papan 8×8, setiap pihak mempunyai 16 buah yang memenuhi dua barisnya sendiri; putih di bawah, hitam di atas',
+      'Satu langkah boleh bergerak lurus ke depan satu petak atau ke kiri/kanan satu petak (hanya ke petak kosong); jika ada buah lawan di depan menyerong, ia boleh dimakan',
+      'Mana-mana buah yang sampai ke baris belakang lawan terus menang; memakan semua buah lawan juga menang (tiada seri)'
+    ],
+    el: [
+      'Ταμπλό 8×8, κάθε πλευρά έχει 16 πιόνια που γεμίζουν τις δύο δικές της γραμμές· τα λευκά κάτω, τα μαύρα πάνω',
+      'Μια κίνηση είναι ένα βήμα ευθεία μπροστά ή ένα βήμα στο πλάι (μόνο σε άδειο τετράγωνο)· αν υπάρχει πιόνι του αντιπάλου διαγώνια μπροστά, μπορεί να συλληφθεί',
+      'Οποιοδήποτε πιόνι φτάσει στην τελευταία γραμμή του αντιπάλου κερδίζει αμέσως· αν φάτε όλα τα πιόνια του αντιπάλου κερδίζετε επίσης (δεν υπάρχουν ισοπαλίες)'
     ]
   },
   'konane': {
@@ -32656,6 +36678,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Et 8×8-brett er fylt med vekselvis svarte og hvite brikker (32 svarte + 32 hvite), og svart starter; svart fjerner først en vilkårlig svart brikke, deretter fjerner hvit en hvit brikke ved siden av den tomme ruten',
       'Deretter hopper spillerne på skift: din egen brikke hopper vannrett eller loddrett over en tilstøtende motstanderbrikke og lander på en tom rute, og brikken som ble hoppet over, fjernes; flere hopp er tillatt i samme tur',
       'En spiller som ikke har noe lovlig hopp, taper; hvis hvit ikke finner en hvit brikke ved siden av den tomme ruten, vinner svart med en gang'
+    ],
+    ms: [
+      'Papan 8×8 dipenuhi buah hitam dan putih berselang-seli (32 hitam + 32 putih), hitam bermain dahulu; hitam mula-mula membuang mana-mana satu buah hitam, kemudian putih membuang satu buah putih yang bersebelahan dengan petak kosong itu',
+      'Selepas itu, pemain bergilir-gilir melompat: buah sendiri melompat secara menegak atau mendatar melepasi buah lawan yang bersebelahan ke petak kosong, dan buah yang dilompati dibuang; lompatan berganda dibenarkan dalam satu giliran',
+      'Pemain yang tiada lompatan sah akan kalah; jika putih tidak dapat mencari buah putih yang bersebelahan dengan petak kosong, hitam terus menang'
+    ],
+    el: [
+      'Ταμπλό 8×8 γεμάτο με ασπρόμαυρα πιόνια εναλλάξ (32 μαύρα + 32 λευκά), πρώτα τα μαύρα· τα μαύρα αφαιρούν πρώτα ένα οποιοδήποτε μαύρο πιόνι και μετά τα λευκά αφαιρούν ένα λευκό πιόνι δίπλα στο κενό',
+      'Μετά εναλλάσσονται στα άλματα: ένα πιόνι σας πηδά οριζόντια ή κάθετα πάνω από γειτονικό πιόνι του αντιπάλου σε κενό τετράγωνο και το πιόνι που πηδήχθηκε αφαιρείται· επιτρέπονται πολλαπλά άλματα στην ίδια σειρά',
+      'Ο παίκτης που δεν έχει νόμιμο άλμα χάνει· αν τα λευκά δεν βρουν λευκό πιόνι δίπλα στο κενό, τα μαύρα κερδίζουν αμέσως'
     ]
   },
   'tafl': {
@@ -32738,6 +36770,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '11×11-brett: kongen står i midten, forsvarerens 12 hvite brikker omgir kongen, og angriperens 24 svarte brikker står på de fire kantene',
       'Alle brikker beveger seg som tårnet (vilkårlig antall ruter vannrett eller loddrett, men kan ikke hoppe over brikker); etter et trekk, hvis du fanger en fiendtlig brikke mellom din brikke og en annen av dine brikker eller kanten, blir den fiendtlige brikken slått (kongen er først slått når den er omringet på alle fire sider)',
       'Forsvareren vinner ved å føre kongen til et av hjørnene; angriperen vinner ved å slå kongen eller etterlate forsvareren uten lovlige trekk'
+    ],
+    ms: [
+      'Papan 11×11: raja di tengah, 12 buah putih pihak pertahanan mengelilingi raja, dan 24 buah hitam pihak penyerang diletakkan di keempat-empat tepi',
+      'Semua buah bergerak seperti benteng (sebarang petak mendatar atau menegak, tidak boleh melompati buah); selepas bergerak, jika buah lawan terperangkap antara “buah anda + buah anda/tepi”, buah lawan itu dimakan (raja hanya dimakan apabila dikepung di keempat-empat sisi)',
+      'Pihak pertahanan menang dengan membawa raja ke mana-mana satu daripada empat sudut; pihak penyerang menang dengan memakan raja atau menyebabkan pihak pertahanan tiada langkah sah'
+    ],
+    el: [
+      'Ταμπλό 11×11: ο βασιλιάς στο κέντρο, 12 λευκά πιόνια του αμυνόμενου περικυκλώνουν τον βασιλιά και 24 μαύρα πιόνια του επιτιθέμενου τοποθετούνται στις τέσσερις πλευρές',
+      'Όλα τα πιόνια κινούνται σαν πύργοι (σε οποιαδήποτε απόσταση οριζόντια ή κάθετα, χωρίς να πηδούν πάνω από πιόνια)· μετά την κίνηση, αν ένα πιόνι του αντιπάλου παγιδευτεί ανάμεσα σε «δικό σας πιόνι + δικό σας πιόνι/άκρο», συλλαμβάνεται (ο βασιλιάς συλλαμβάνεται μόνο όταν περικυκλωθεί από όλες τις πλευρές)',
+      'Ο αμυνόμενος κερδίζει φέρνοντας τον βασιλιά σε οποιαδήποτε από τις τέσσερις γωνίες· ο επιτιθέμενος κερδίζει συλλαμβάνοντας τον βασιλιά ή αφήνοντας τον αμυνόμενο χωρίς νόμιμη κίνηση'
     ]
   },
   'beat_track': {
@@ -32820,6 +36862,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fire spor, hvor noter faller ned ovenfra i takt; når en note når dommerlinjen, trykker du på knappen til det tilsvarende sporet',
       'Bedømmelse: avvik ≤30 piksler er Perfekt (+100), ≤60 piksler er Bra (+60); passerer den 60 piksler uten å bli trykket, regnes den som bommet, og du mister 1 liv',
       'Spillet slutter når de 3 livene er brukt opp; klarer du alle notene, vinner du, og får bonuspoeng etter hvor mange liv du har igjen; vanskelighetsgraden påvirker fallhastigheten og tettheten av noter'
+    ],
+    ms: [
+      'Empat trek, nota jatuh dari atas mengikut rentak; apabila nota sampai ke garisan pertimbangan, tekan butang trek yang sepadan',
+      'Penilaian: sisihan ≤30 piksel ialah Sempurna (+100), ≤60 piksel ialah Bagus (+60); jika melepasi garisan 60 piksel tanpa ditekan, ia dikira terlepas dan anda kehilangan 1 nyawa',
+      'Permainan tamat apabila 3 nyawa habis; kumpul kesemua nota untuk lulus, dengan mata bonus berdasarkan nyawa yang tinggal; tahap kesukaran mempengaruhi kelajuan jatuh dan kepadatan nota'
+    ],
+    el: [
+      'Τέσσερις διαδρομές, νότες πέφτουν από πάνω με τον ρυθμό· όταν μια νότα φτάσει στη γραμμή κρίσης, πατήστε το κουμπί της αντίστοιχης διαδρομής',
+      'Κρίση: απόκλιση ≤30 pixel είναι Τέλεια (+100), ≤60 pixel είναι Καλή (+60)· αν περάσει τη γραμμή κατά 60 pixel χωρίς να πατηθεί, μετράει ως αστοχία και χάνετε 1 ζωή',
+      'Το παιχνίδι τελειώνει όταν εξαντληθούν οι 3 ζωές· πιάστε όλες τις νότες για να περάσετε, με μπόνους πόντους ανάλογα με τις ζωές που απομένουν· η δυσκολία επηρεάζει την ταχύτητα πτώσης και την πυκνότητα των νοτών'
     ]
   },
   'kalah': {
@@ -32902,6 +36954,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Brettet har 14 ruter: dine 6 groper nederst (lageret ditt i høyre ende) og motstanderens 6 groper øverst (hans lager i venstre ende); ved start ligger det 4 steiner i hver grop, og du begynner',
       'Velg en av dine ikke-tomme groper, og så 1 stein om gangen med klokken ned i hver grop (hopp over motstanderens lager); lander den siste steinen i ditt eget lager, får du en tur til; lander den i en tom grop av dine egne, og gropen rett overfor ikke er tom, tar du steinene fra begge gropene inn i lageret ditt',
       'Spillet slutter når alle seks gropene på én side er tomme, og de resterende steinene går til hver spillers lager; den med flest steiner i lageret vinner (like mange gir remis)'
+    ],
+    ms: [
+      'Papan mempunyai 14 lubang: 6 lubang anda di bawah (stor anda di hujung kanan), 6 lubang lawan di atas (stor lawan di hujung kiri); mulakan dengan 4 biji setiap lubang, anda bermain dahulu',
+      'Pilih satu lubang anda yang tidak kosong dan taburkan sebiji demi sebiji mengikut arah jam ke setiap lubang (melangkaui stor lawan); jika biji terakhir masuk ke stor anda, anda boleh bergerak lagi; jika ia masuk ke lubang kosong anda dan lubang bertentangan tidak kosong, pungut kedua-duanya ke dalam stor anda',
+      'Permainan tamat apabila keenam-enam lubang satu pihak kosong; baki biji masuk ke stor masing-masing; pihak yang mempunyai lebih banyak biji dalam stor menang (sama bermakna seri)'
+    ],
+    el: [
+      'Το ταμπλό έχει 14 λακκούβες: οι 6 δικές σας κάτω (η αποθήκη σας στο δεξί άκρο), οι 6 του αντιπάλου πάνω (η αποθήκη του στο αριστερό άκρο)· ξεκινάτε με 4 σπόρους ανά λακκούβα και παίζετε πρώτοι',
+      'Επιλέξτε μια μη άδεια λακκούβα σας και σπείρετε τους σπόρους έναν-έναν δεξιόστροφα σε κάθε λακκούβα (παρακάμπτοντας την αποθήκη του αντιπάλου)· αν ο τελευταίος σπόρος πέσει στην αποθήκη σας, παίζετε ξανά· αν πέσει σε άδεια δική σας λακκούβα και η απέναντι λακκούβα δεν είναι άδεια, μαζεύετε και τις δύο στην αποθήκη σας',
+      'Το παιχνίδι τελειώνει όταν αδειάσουν και οι έξι λακκούβες μιας πλευράς· οι υπόλοιποι σπόροι πηγαίνουν στις αντίστοιχες αποθήκες· κερδίζει όποιος έχει περισσότερους σπόρους στην αποθήκη του (ίσοι σημαίνει ισοπαλία)'
     ]
   },
   'abalone': {
@@ -32984,6 +37046,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sekskantet brett med 61 ruter; du spiller svart (14 brikker nederst) og begynner, datamaskinen spiller hvit (14 brikker øverst)',
       'Hver tur flytter du enten 1 av brikkene dine (til en av de 6 tilstøtende rutene) eller skyver 2–3 av dine egne brikker som står på linje, 1 felt frem langs linjen; støter du på motstanderen, kan du bare skyve hvis du har flere brikker enn ham (flertall skyver mindretall), og hvis det ikke er plass bak den siste brikken som skyves, blir den skjøvet av brettet',
       'Du vinner ved å skyve 6 av motstanderens brikker av brettet; hvis begge parter i 80 trekk på rad ikke skyver noen brikke av brettet, er det remis'
+    ],
+    ms: [
+      'Papan heksagon 61 petak; anda memainkan hitam (14 buah di bawah) dan bergerak dahulu, komputer memainkan putih (14 buah di atas)',
+      'Setiap giliran, gerakkan 1 buah anda (ke mana-mana 6 petak jiran), atau tolak keseluruhan 2 hingga 3 buah sendiri yang tersusun lurus ke hadapan 1 petak di sepanjang garis itu; apabila berlanggar dengan lawan, anda hanya boleh menolak jika bilangan anda lebih banyak (majoriti menolak minoriti), dan jika buah lawan terakhir yang ditolak berada di luar papan, ia dikeluarkan dari papan',
+      'Anda menang dengan menolak 6 buah lawan keluar dari papan; jika 80 langkah berturut-turut oleh kedua-dua pihak berlaku tanpa sebarang buah dikeluarkan, permainan adalah seri'
+    ],
+    el: [
+      'Εξαγωνικό ταμπλό 61 κελιών· παίζετε μαύρα (14 πιόνια κάτω) και κινείστε πρώτοι, ο υπολογιστής παίζει λευκά (14 πιόνια πάνω)',
+      'Σε κάθε σειρά μετακινείτε 1 πιόνι σας (προς οποιοδήποτε από τα 6 γειτονικά κελιά) ή σπρώχνετε 2 έως 3 πιόνια σας σε ευθεία γραμμή κατά 1 κελί προς τα εμπρός· αν συγκρούεστε με αντίπαλο, μπορείτε να σπρώξετε μόνο αν έχετε περισσότερα (τα περισσότερα σπρώχνουν τα λιγότερα)· αν το τελευταίο σπρωγμένο πιόνι του αντιπάλου βρεθεί έξω από το ταμπλό, βγαίνει από το παιχνίδι',
+      'Κερδίζετε σπρώχνοντας 6 πιόνια του αντιπάλου έξω από το ταμπλό· αν σημειωθούν 80 συνεχόμενες κινήσεις και των δύο πλευρών χωρίς καμία απομάκρυνση, το παιχνίδι είναι ισοπαλία'
     ]
   },
   'domineering': {
@@ -33066,6 +37138,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8×8-brett; du spiller vertikale dominobrikker og begynner (hver brikke dekker to ruter over og under hverandre), datamaskinen spiller horisontale brikker (hver dekker to ruter ved siden av hverandre)',
       'På skift trykker du på to ruter for å plassere brikken din: først den første ruten, deretter den tilstøtende ruten; opptatte ruter kan ikke brukes, og du kan ikke hoppe over',
       'Når det er din tur og du ikke har noen vertikal brikke å legge, taper du (ingen remis); hvis datamaskinen ikke har noen horisontal brikke å legge, vinner du'
+    ],
+    ms: [
+      'Papan 8×8; anda memainkan domino menegak dan bergerak dahulu (setiap keping meliputi dua petak bertindih atas-bawah), komputer memainkan domino mendatar (setiap keping meliputi dua petak bertindih kiri-kanan)',
+      'Bergilir-gilir menekan dua petak untuk meletakkan domino sendiri: tekan petak pertama dahulu, kemudian petak kedua yang bersebelahan; petak yang telah diduduki tidak boleh digunakan lagi, dan anda tidak boleh melangkau giliran',
+      'Jika tiba giliran anda dan tiada domino menegak boleh diletakkan, anda kalah (tiada seri); jika komputer tiada domino mendatar untuk diletakkan, anda menang'
+    ],
+    el: [
+      'Ταμπλό 8×8· παίζετε κάθετα ντόμινο και κινείστε πρώτοι (κάθε κομμάτι καλύπτει δύο κάθετα γειτονικά κελιά), ο υπολογιστής παίζει οριζόντια ντόμινο (κάθε κομμάτι καλύπτει δύο οριζόντια γειτονικά κελιά)',
+      'Εναλλάξ πατάτε δύο κελιά για να τοποθετήσετε το ντόμινο σας: πρώτα το πρώτο κελί και μετά το δεύτερο γειτονικό κελί· τα κατειλημμένα κελιά δεν μπορούν να χρησιμοποιηθούν ξανά και δεν μπορείτε να περάσετε τη σειρά σας',
+      'Αν έρθει η σειρά σας και δεν έχετε κάθετο ντόμινο να τοποθετήσετε, χάνετε (δεν υπάρχουν ισοπαλίες)· αν ο υπολογιστής δεν έχει οριζόντιο ντόμινο να τοποθετήσει, κερδίζετε'
     ]
   },
   'chomp': {
@@ -33148,6 +37230,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En firkantet sjokolade på 8×8 ruter, hvor ruten øverst til venstre er forgiftet; du begynner, og dere spiser vanlige ruter på skift',
       'Hver gang trykker du på en rute som ikke er spist: den selv, alle ruter til høyre for den i samme rad og alle ruter nedenfor den i samme kolonne og i kolonnene til høyre blir spist sammen (den resterende formen henger alltid fast i øverste venstre hjørne)',
       'Den som spiser den forgiftede ruten, taper; når det er din tur og bare den forgiftede ruten er igjen, har du tapt'
+    ],
+    ms: [
+      'Coklat blok 8×8, dengan keping di sudut kiri atas beracun; anda bermain dahulu dan pemain bergilir-gilir memakan keping biasa',
+      'Setiap kali, tekan satu keping yang belum dimakan: keping itu sendiri, semua keping di sebelah kanannya dalam baris yang sama, dan semua keping di bawahnya dalam lajur yang tidak lebih awal daripadanya akan dimakan bersama (bentuk yang tinggal sentiasa melekat di sudut kiri atas)',
+      'Sesiapa yang makan keping beracun kalah; apabila tiba giliran seseorang dan hanya keping beracun yang tinggal, dia kalah'
+    ],
+    el: [
+      'Μια σοκολάτα 8×8 τετραγώνων, με το κομμάτι πάνω αριστερά δηλητηριασμένο· παίζετε πρώτοι και οι παίκτες τρώνε εναλλάξ απλά κομμάτια',
+      'Κάθε φορά πατάτε ένα αφάγωτο τετράγωνο: αυτό, όλα τα τετράγωνα δεξιά του στην ίδια γραμμή και όλα τα τετράγωνα από κάτω του σε στήλες όχι πιο αριστερές από αυτό τρώγονται μαζί (το σχήμα που απομένει παραμένει πάντα κολλημένο στην πάνω αριστερή γωνία)',
+      'Όποιος φάει το δηλητηριασμένο κομμάτι χάνει· όταν έρθει η σειρά σας και έχει μείνει μόνο το δηλητηριασμένο κομμάτι, χάνετε'
     ]
   },
   'yahtzee': {
@@ -33230,6 +37322,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du kan kaste terningene høyst 3 ganger per tur: først kastes 5 terninger, deretter kan du trykke på terninger for å »beholde« dem (de blir lilla), og trykke på »kast« for bare å kaste de ikke-beholdte på nytt',
       'Etter kastet (eller hvis du bestemmer deg for å stoppe tidlig) trykker du på en tom rute i poengskjemaet: i øvre del «Enere til Seksere» noteres summen av terningene med det antallet øyne; hvis summen i øvre del er ≥63, får du 35 bonuspoeng',
       'Nederste del: Tre like/Fire like gir summen av alle 5 hvis 3 eller 4 er like; Hus (3+2) 25; Liten straight 30; Stor straight 40; Yahtzee (5 like) 50; Sjanse gir summen av alle 5; ruter der ikke oppfyller betingelsen, gir 0 poeng; når begge har fylt ut 13 ruter, vinner den med høyest samlet poengsum'
+    ],
+    ms: [
+      'Setiap giliran boleh membaling dadu sehingga 3 kali: pertama, baling 5 dadu, kemudian tekan dadu untuk “kekalkan” (bertukar ungu), dan tekan “Baling” untuk membaling semula hanya dadu yang tidak dikekalkan',
+      'Selepas membaling (atau memutuskan untuk berhenti awal), tekan satu petak kosong dalam jadual mata: bahagian atas “Satu hingga Enam” merekodkan jumlah dadu yang menunjukkan nombor itu; jika jumlah bahagian atas ≥63, bonus 35 mata',
+      'Bahagian bawah: Tiga Sejenis / Empat Sejenis mendapat jumlah kesemua 5 dadu jika 3 atau 4 dadu sama; Rumah Penuh (3+2) 25 mata; Lurus Kecil 30; Lurus Besar 40; Yahtzee (5 dadu sama) 50; Peluang mendapat jumlah kesemua 5 dadu; petak yang syaratnya tidak dipenuhi mendapat 0 mata; selepas kedua-dua pihak mengisi 13 petak, jumlah mata tertinggi menang'
+    ],
+    el: [
+      'Ρίχνετε τα ζάρια έως 3 φορές ανά γύρο: πρώτα ρίχνετε 5 ζάρια, μετά πατάτε ζάρια για «κράτημα» (γίνονται μωβ) και πατάτε «Ρίξιμο» για να ξαναρίξετε μόνο όσα δεν κρατήσατε',
+      'Αφού ρίξετε (ή αποφασίσετε να σταματήσετε νωρίτερα), πατήστε ένα κενό κουτί στο δελτίο βαθμολογίας: το πάνω μέρος «Ένα έως Έξι» καταγράφει το άθροισμα των ζαριών που δείχνουν αυτόν τον αριθμό· αν το σύνολο του πάνω μέρους είναι ≥63, μπόνους 35 πόντοι',
+      'Κάτω μέρος: Τρία Ίδια / Τέσσερα Ίδια δίνουν το άθροισμα και των 5 ζαριών αν 3 ή 4 ζάρια είναι ίδια· Φουλ Χάουζ (3+2) 25 πόντοι· Μικρή Σειρά 30· Μεγάλη Σειρά 40· Γιάτσι (5 ίδια) 50· Ευκαιρία δίνει το άθροισμα και των 5 ζαριών· τα κουτιά που δεν πληρούν την προϋπόθεση δίνουν 0 πόντους· αφού και οι δύο συμπληρώσουν 13 κουτιά, κερδίζει το μεγαλύτερο σύνολο'
     ]
   },
   'crazy_eights': {
@@ -33312,6 +37414,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '52 kort, hver spiller starter med 5, og ett kort vendes som toppkort fra stokken; når det er din tur, legger du et kort i samme farge eller med samme verdi som toppkortet',
       '8 er joker: det kan legges når som helst, og den som legger det, bestemmer fargen som skal følges; har du ikke noe kort du kan legge, trykker du på «trekk» og trekker 1 kort, og deretter er turen din over (er stokken tom, stokkes kastebunken om bortsett fra toppkortet)',
       'Den første som blir kvitt alle kortene sine, vinner (du eller datamaskinen)'
+    ],
+    ms: [
+      '52 kad, setiap pemain bermula dengan 5 kad, dan satu kad atas dibuka dari dek; pada giliran anda, mainkan kad yang sepadan dengan daun atau nilai kad atas',
+      '8 ialah kad bebas: ia boleh dimainkan pada bila-bila masa, dan pemain yang memainkannya menentukan daun yang perlu diikuti seterusnya; jika tiada kad yang boleh disambung, tekan “Cabut” untuk mencabut 1 kad, dan selepas mencabut giliran anda tamat (jika dek kosong, kocok semula longgokan buangan kecuali kad atas)',
+      'Pemain pertama yang menghabiskan kad di tangan menang (anda atau komputer)'
+    ],
+    el: [
+      '52 κάρτες, κάθε παίκτης ξεκινά με 5, και ανοίγεται μία κορυφαία κάρτα από την τράπουλα· στη σειρά σας παίζετε μια κάρτα ίδιου χρώματος ή ίδιας αξίας με την κορυφαία',
+      'Το 8 είναι άγρια κάρτα: παίζεται οποτεδήποτε και ο παίκτης που την παίζει ορίζει το χρώμα που ακολουθεί· αν δεν έχετε κάρτα να παίξετε, πατήστε «Τράβηγμα» για να τραβήξετε 1 κάρτα και η σειρά σας τελειώνει (αν αδειάσει η τράπουλα, ανακατέψτε ξανά τον σωρό απόρριψης εκτός από την κορυφαία κάρτα)',
+      'Ο πρώτος παίκτης που θα αδειάσει το χέρι του κερδίζει (εσείς ή ο υπολογιστής)'
     ]
   },
   'go_fish': {
@@ -33394,6 +37506,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '52 kort, hver spiller starter med 7 kort, og resten er trekkbunken; har du 4 kort med samme verdi på hånden, danner de straks en bok automatisk',
       'Når det er din tur, peker du på et kort på hånden og spør motstanderen om han har den verdien: har han det, gir han deg alle kortene med den verdien, og du får spørre igjen; har han ikke, trekker du 1 kort fra bunken – er det den etterspurte verdien, får du spørre igjen, ellers er turen over',
       'Når det er en spillers tur og spilleren ikke har kort på hånden, trekkes først 1 kort; er bunken også tom, avsluttes spillet, og den med flest bøker (fire kort med samme verdi) vinner; like mange gir remis'
+    ],
+    ms: [
+      'Daripada 52 kad, setiap pemain bermula dengan 7 kad dan selebihnya menjadi dek; apabila anda mempunyai 4 kad dengan nilai yang sama di tangan, ia terus membentuk satu “buku” secara automatik',
+      'Pada giliran anda, tekan satu kad di tangan dan tanya lawan sama ada dia mempunyai nilai itu: jika ada, dia memberikan semuanya kepada anda dan anda boleh bertanya lagi; jika tidak, cabut 1 kad dari dek - jika kad itu ialah nilai yang ditanya, anda boleh bertanya lagi, jika tidak giliran beralih kepada lawan',
+      'Jika tiba giliran anda tetapi tangan anda kosong, cabut 1 kad dahulu; jika dek juga kosong, permainan tamat - pemain dengan lebih banyak buku (empat kad sama nilai) menang, sama banyak bermakna seri'
+    ],
+    el: [
+      'Από 52 κάρτες, κάθε παίκτης ξεκινά με 7 και οι υπόλοιπες σχηματίζουν την τράπουλα· όταν έχετε 4 κάρτες ίδιας αξίας στο χέρι, σχηματίζουν αμέσως αυτόματα ένα «βιβλίο»',
+      'Στη σειρά σας πατάτε μια κάρτα στο χέρι σας και ρωτάτε τον αντίπαλο αν έχει αυτή την αξία: αν έχει, σας δίνει όλες και συνεχίζετε να ρωτάτε· αν δεν έχει, τραβάτε 1 κάρτα από την τράπουλα - αν είναι η αξία που ζητήσατε συνεχίζετε να ρωτάτε, αλλιώς η σειρά περνά στον αντίπαλο',
+      'Αν έρθει η σειρά σας και δεν έχετε κάρτες, τραβάτε πρώτα 1· αν αδειάσει και η τράπουλα, το παιχνίδι τελειώνει - κερδίζει όποιος έχει περισσότερα βιβλία (τέσσερις κάρτες ίδιας αξίας), ίσος αριθμός σημαίνει ισοπαλία'
     ]
   },
   'old_maid': {
@@ -33476,6 +37598,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '53 kort (52 standardkort + 1 joker 🃏); spilleren starter med 27 kort og datamaskinen med 26; etter utdelingen kastes alle par med samme verdi på hånden automatisk (uansett farge)',
       'Når det er din tur, trykker du på et av motstanderens kort med baksiden opp for å trekke det: har det samme verdi som et kort på hånden din, kastes paret straks, og du trekker igjen; ellers er turen over',
       'Den første som blir kvitt alle kortene sine, vinner (motstanderens siste gjenværende kort er jokeren «skilpadden»)'
+    ],
+    ms: [
+      '53 kad (52 kad standard + 1 joker 🃏), pemain bermula dengan 27 kad dan komputer 26; selepas diagihkan, semua pasangan kad dengan nilai yang sama di tangan dibuang secara automatik (tanpa mengira daun)',
+      'Pada giliran anda, tekan satu kad tertutup lawan untuk mencabutnya: jika kad yang dicabut sama nilai dengan salah satu kad di tangan anda, pasangan itu terus dibuang dan anda mencabut lagi; jika tidak sepadan, giliran beralih kepada lawan',
+      'Pemain pertama yang menghabiskan kad di tangan menang (kad terakhir yang tinggal di tangan lawan ialah joker “penyu”)'
+    ],
+    el: [
+      '53 κάρτες (52 κανονικές + 1 τζόκερ 🃏), ο παίκτης ξεκινά με 27 κάρτες και ο υπολογιστής με 26· μετά το μοίρασμα, όλα τα ζευγάρια ίδιας αξίας στο χέρι απορρίπτονται αυτόματα (ανεξάρτητα από το χρώμα)',
+      'Στη σειρά σας πατάτε μια κλειστή κάρτα του αντιπάλου για να την τραβήξετε: αν η κάρτα που τραβήξατε έχει ίδια αξία με κάποια στο χέρι σας, το ζευγάρι απορρίπτεται αμέσως και συνεχίζετε να τραβάτε· αν δεν ταιριάζει, η σειρά περνά στον αντίπαλο',
+      'Ο πρώτος που θα αδειάσει το χέρι του κερδίζει (η τελευταία κάρτα που μένει στον αντίπαλο είναι ο τζόκερ «χελώνα»)'
     ]
   },
   'farkle': {
@@ -33558,6 +37690,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver tur kaster du først 6 terninger; velg et sett som gir poeng: en enkel 1=100, en enkel 5=50; tre like 200-600 (tre 1-ere=300); fire/fem/seks like 1000/2000/3000; en straight 1-6 i ett kast 1500; tre par 1500',
       'Etter valget kan du »stoppe og føre poeng« (den aktuelle turens oppsparte poeng + de valgte legges til totalen, og turen slutter) eller »lås og kast igjen« (ikke-låste terninger kastes på nytt; er alle låst, kastes alle 6 på nytt); gir det nye kastet ingen poenggivende kombinasjon, er det bust, og turens oppsparte poeng går tapt',
       'Den første som får sin samlede poengsum opp til 5000 poeng, vinner (avgjort når du stopper og fører poeng i din egen tur)'
+    ],
+    ms: [
+      'Setiap giliran, mula-mula baling 6 dadu; pilih satu set dadu yang boleh memberi mata: satu 1 = 100, satu 5 = 50; tiga dadu sama nilai 200-600 (tiga 1 = 300); empat/lima/enam dadu sama nilai 1000/2000/3000; lurus 1-6 dalam satu balingan 1500; tiga pasangan 1500',
+      'Selepas memilih, anda boleh “Berhenti dan catat mata” (jumlah terkumpul giliran ini + pilihan semasa ditambah ke jumlah mata, giliran tamat) atau “Kunci dan baling semula” (dadu yang tidak dikunci dibaling semula; jika semua dikunci, kesemua 6 dibaling semula); jika balingan baharu tiada sebarang kombinasi bermata, anda “meletup” dan jumlah terkumpul giliran ini terbatal',
+      'Pemain pertama yang mencapai jumlah 5000 mata menang (ditentukan apabila berhenti dan mencatat mata pada giliran sendiri)'
+    ],
+    el: [
+      'Κάθε γύρος ξεκινά με ρίψη 6 ζαριών· επιλέξτε ένα σύνολο ζαριών που βαθμολογείται: ένα 1 = 100, ένα 5 = 50· τρία ίδια 200-600 (τρία 1 = 300)· τέσσερα/πέντε/έξι ίδια 1000/2000/3000· σειρά 1-6 σε μία ρίψη 1500· τρία ζευγάρια 1500',
+      'Αφού επιλέξετε, μπορείτε να «Σταματήσετε και να σημειώσετε» (το άθροισμα του γύρου + η τρέχουσα επιλογή προστίθενται στο σύνολο πόντων και ο γύρος τελειώνει) ή να «Κλειδώσετε και ξαναρίξετε» (ξαναρίχνονται τα μη κλειδωμένα ζάρια· αν είναι όλα κλειδωμένα, ξαναρίχνονται και τα 6)· αν η νέα ρίψη δεν έχει κανέναν συνδυασμό που βαθμολογείται, «σκάτε» και οι πόντοι του γύρου χάνονται',
+      'Ο πρώτος που φτάνει σύνολο 5000 πόντων κερδίζει (ελέγχεται όταν σταματάει και σημειώνει στη σειρά του)'
     ]
   },
   'toadfrog': {
@@ -33640,6 +37782,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Start: T…T _ F…F (T=padde, F=frosk, bare én tom rute i midten); målet er å bytte sidene helt: F…F _ T…T',
       'Trykk på en brikke: er det bare ett lovlig trekk, flytter den automatisk; er det to, trykker du deretter på den uthevede tomme ruten. Padder kan bare gå til høyre, frosker bare til venstre; de kan gli inn i en tilstøtende tom rute eller hoppe over en tilstøtende motstanderbrikke og lande på en tom rute (man kan ikke hoppe over samme type)',
       'Hvert nivås optimale antall trekk er «par² + 2×par»: 2 par = 8 trekk, 3 = 15, 4 = 24, 5 = 35. «Hint» bruker BFS til å vise hvor mange trekk som minst gjenstår og utheve neste trekk; «Angre trekk» kan rulle tilbake (ikke etter fullføring)'
+    ],
+    ms: [
+      'Permulaan T…T _ F…F (T = kodok, F = katak, hanya satu ruang kosong di tengah); matlamatnya ialah menukar kedua-dua belah sepenuhnya: F…F _ T…T',
+      'Tekan satu buah: jika hanya ada satu langkah sah, ia bergerak automatik; jika ada dua langkah, tekan petak kosong yang diserlahkan untuk mendarat. Kodok hanya boleh bergerak ke kanan dan katak ke kiri; ia boleh menggelongsor ke ruang kosong bersebelahan, atau melompat melepasi satu buah lawan yang bersebelahan ke ruang kosong (tidak boleh melompati jenis yang sama)',
+      'Bilangan langkah optimum setiap tahap ialah “bilangan pasangan² + 2×bilangan pasangan”: 2 pasangan = 8 langkah, 3 = 15 langkah, 4 = 24 langkah, 5 = 35 langkah. “Petunjuk” menggunakan BFS untuk memberitahu bilangan langkah minimum yang masih diperlukan dan menyerlahkan langkah seterusnya; “Batal langkah” boleh berundur (tidak boleh dibatalkan selepas siap)'
+    ],
+    el: [
+      'Αρχική θέση T…T _ F…F (T = φρύνος, F = βάτραχος, μόνο ένα κενό στη μέση)· στόχος είναι να ανταλλαγούν πλήρως οι δύο πλευρές: F…F _ T…T',
+      'Πατήστε ένα πιόνι: αν υπάρχει μόνο μία νόμιμη κίνηση, κινείται αυτόματα· αν υπάρχουν δύο, πατήστε το επισημασμένο κενό για να τοποθετηθεί. Οι φρύνοι κινούνται μόνο δεξιά και οι βάτραχοι μόνο αριστερά· μπορούν να γλιστρήσουν σε γειτονικό κενό ή να πηδήξουν πάνω από ένα γειτονικό πιόνι του αντιπάλου σε κενό (δεν επιτρέπεται πήδημα πάνω από ίδιο είδος)',
+      'Ο βέλτιστος αριθμός κινήσεων κάθε επιπέδου είναι «ζευγάρια² + 2×ζευγάρια»: 2 ζευγάρια = 8 κινήσεις, 3 = 15, 4 = 24, 5 = 35. Η «Υπόδειξη» χρησιμοποιεί BFS για να δείξει τις ελάχιστες κινήσεις που απομένουν και επισημαίνει την επόμενη· η «Αναίρεση κίνησης» επιτρέπει επιστροφή (όχι μετά την ολοκλήρωση)'
     ]
   },
   'shutbox': {
@@ -33722,6 +37874,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver side har ni åpne kort med tallene 1–9. Når det er din tur, kaster du to terninger igjen og igjen: summen er målet ditt, og du skal bruke de åpne kortene til å treffe den — enten ett kort som er lik summen, eller flere kort som til sammen gir summen; trykk på kort for å velge og velge bort, og når summen av de valgte tallene stemmer nøyaktig, lukkes de automatisk',
       'Hvis et kast ikke kan treffes med de gjenværende kortene, »brister« du: turen din slutter, og restsummen din er summen av kortene som ikke er lukket. Deretter begynner datamaskinen sin tur (den kaster til den har lukket alle eller brister); den første som har lukket alle ni kortene, vinner med en gang',
       'Hvis begge brister, vinner den med minst restsum; like store restsummer gir uavgjort. «Hint» viser ut fra beste forventningsverdi hvilke kort som bør lukkes nå; «kast» lyser opp når det er din tur; «Start på nytt» starter på nytt'
+    ],
+    ms: [
+      'Setiap pihak mempunyai sembilan kad terbuka 1–9. Pada giliran anda, baling dua dadu berulang kali: jumlah mata ialah sasaran, dan gunakan kad terbuka di meja anda untuk menutupnya - pilih satu kad yang sama dengan jumlah, atau beberapa kad yang jumlahnya sama dengan jumlah itu; tekan kad untuk menukar pilihan, dan apabila jumlah nombor yang dipilih tepat sama dengan mata dadu, kad itu akan tertutup secara automatik',
+      'Jika mata dadu yang dibaling tidak dapat dibentuk dengan kad yang tinggal, anda “meletup”: giliran anda tamat, dan jumlah mata yang tinggal = jumlah nombor kad yang belum ditutup; kemudian komputer memulakan gilirannya sendiri (juga membaling sehingga semua ditutup atau meletup); yang pertama menutup kesemua sembilan kad terus menang',
+      'Jika kedua-dua pihak meletup, pihak dengan jumlah mata yang tinggal lebih kecil menang, dan sama bermakna seri. “Petunjuk” menggunakan nilai jangkaan optimum untuk mencadangkan kad yang perlu ditutup pada langkah ini; “Baling” menyala pada giliran anda; “Mula semula” memulakan semula permainan'
+    ],
+    el: [
+      'Κάθε πλευρά έχει εννέα ανοιχτές κάρτες 1–9. Στη σειρά σας ρίχνετε δύο ζάρια επανειλημμένα: το άθροισμά τους είναι ο στόχος και κλείνετε με τις ανοιχτές κάρτες σας - είτε μία κάρτα ίση με το άθροισμα είτε αρκετές που αθροίζουν σε αυτό· πατήστε κάρτες για να εναλλάσσετε την επιλογή και όταν το άθροισμα των επιλεγμένων ισούται ακριβώς με τα ζάρια, κλείνουν αυτόματα',
+      'Αν το άθροισμα μιας ρίψης δεν μπορεί να σχηματιστεί με τις κάρτες που απομένουν, «σκάτε»: η σειρά σας τελειώνει και το υπόλοιπο άθροισμά σας είναι το άθροισμα των αριθμών των κλειστών καρτών· μετά ο υπολογιστής παίζει τη δική του σειρά (ρίχνοντας μέχρι να κλείσει όλα ή να σκάσει)· ο πρώτος που κλείνει και τις εννέα κάρτες κερδίζει αμέσως',
+      'Αν σκάσουν και οι δύο, κερδίζει όποιος έχει το μικρότερο υπόλοιπο άθροισμα και ίσο σημαίνει ισοπαλία. Η «Υπόδειξη» δίνει με βέλτιστη αναμενόμενη αξία ποιες κάρτες να κλείσετε τώρα· το «Ρίξιμο» φωτίζεται στη σειρά σας· η «Επανεκκίνηση» ξεκινά από την αρχή'
     ]
   },
   'thirty': {
@@ -33804,6 +37966,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fra 1 teller dere på skift høyt: når det er din tur, kan du si de neste 1, 2 eller 3 hele tallene i rekkefølge (du må fortsette etter det forrige tallet, uten å hoppe over); den som sier 30, vinner',
       'Dette er spillet der man hver gang tar 1–3 tall, og den som tar det siste, vinner: vil du vinne, må hver av turene dine ende på et tall som er et multiplum av 4 pluss 2 — 2, 6, 10, 14, 18, 22, 26, 30; ved å si 1 og 2 som de første to tallene sikrer du deg utgangspunktet',
       '«Hint» forteller hvor mange tall du skal si nå for å gjenerobre en vinnende posisjon (står motstanderen allerede der, sier hintet at du skal vente på en feil); «Start på nytt» starter på nytt. Datamaskinen har tre nivåer: Lett sier tilfeldig 1–3 tall, Normal prøver å si 3 hver gang, Vanskelig tar alltid den vinnende posisjonen'
+    ],
+    ms: [
+      'Bermula dari 1, pemain bergilir-gilir menyebut nombor: pada giliran anda, anda boleh menyebut 1, 2 atau 3 integer berturut-turut yang seterusnya (mesti menyambung nombor sebelumnya, tidak boleh melangkau); sesiapa yang menyebut 30 menang',
+      'Ini ialah permainan mengambil objek “ambil 1–3 setiap kali, yang mengambil terakhir menang”: untuk menang, pastikan setiap giliran anda berakhir pada gandaan 4 tambah 2 - 2, 6, 10, 14, 18, 22, 26, 30; pada permulaan, sebut 1 dan 2 untuk merampas kedudukan kemenangan',
+      '“Petunjuk” memberitahu berapa banyak nombor untuk disebut sekarang bagi merampas semula kedudukan kemenangan (jika lawan sudah berada di kedudukan kemenangan, ia menasihatkan anda menunggu kesilapannya); “Mula semula” memulakan semula. Tiga tahap komputer: Mudah menyebut 1–3 nombor secara rawak, Biasa cuba menyebut 3 nombor setiap kali, Sukar sentiasa merampas kedudukan kemenangan'
+    ],
+    el: [
+      'Ξεκινώντας από το 1, οι παίκτες εναλλάσσονται στη φωνή αριθμών: στη σειρά σας μπορείτε να πείτε τους επόμενους 1, 2 ή 3 διαδοχικούς ακέραιους (πρέπει να συνεχίζουν τον προηγούμενο αριθμό, χωρίς παράλειψη)· όποιος πει το 30 κερδίζει',
+      'Αυτό είναι παιχνίδι αφαίρεσης «πάρτε 1–3 κάθε φορά, κερδίζει όποιος πάρει το τελευταίο»: για να κερδίσετε, τελειώστε κάθε σειρά σας σε πολλαπλάσιο του 4 συν 2 - 2, 6, 10, 14, 18, 22, 26, 30· στην αρχή πείτε 1 και 2 για να κατακτήσετε τη θέση νίκης',
+      'Η «Υπόδειξη» σας λέει πόσους αριθμούς να πείτε τώρα για να ξανακερδίσετε θέση νίκης (αν ο αντίπαλος βρίσκεται ήδη σε θέση νίκης, σας λέει να περιμένετε το λάθος του)· η «Επανεκκίνηση» ξεκινά από την αρχή. Τρεις βαθμίδες υπολογιστή: Εύκολο λέει 1–3 αριθμούς τυχαία, Κανονικό προσπαθεί να πει 3 κάθε φορά, Δύσκολο παίρνει πάντα τη θέση νίκης'
     ]
   },
   'rps': {
@@ -33886,6 +38058,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver side viser en håndbevegelse: ✊ stein, ✌️ saks, ✋ papir. Stein slår saks, saks slår papir, papir slår stein; viser begge det samme, er det uavgjort, runden gir ingen poeng, og dere starter straks på nytt',
       'Den som først vinner 3 runder, vinner (høyst 5 runder). Trykk på en av de tre store knappene nederst for å spille; hver runde viser hva dere begge viste, hvem som vant, og kampens symboler (✅ du vinner / ❌ datamaskinen vinner / ➖ uavgjort)',
       'Datamaskinen lærer vanene dine: på Normal teller den hvilken håndbevegelse du har brukt oftest, og satser på å slå den; på Vanskelig husker den også hva du oftest spiller etter ditt siste trekk, for å forutsi ditt neste (den bruker bare det som allerede har skjedd, og kikker ikke i den pågående runden). Vil du slå Vanskelig, må valgene dine være uten tydelig mønster!'
+    ],
+    ms: [
+      'Setiap pihak menunjukkan satu gerakan tangan: ✊ batu, ✌️ gunting, ✋ kertas. Batu mengalahkan gunting, gunting mengalahkan kertas, kertas mengalahkan batu; jika kedua-duanya sama, ia seri, pusingan itu tidak dikira mata dan terus diulang',
+      'Pemain pertama yang memenangi 3 pusingan menang (maksimum lima pusingan). Tekan salah satu daripada tiga butang besar di bawah untuk bermain; setiap pusingan menunjukkan apa yang dimainkan oleh kedua-dua pihak, siapa yang menang, dan simbol keputusan perlawanan (✅ anda menang / ❌ komputer menang / ➖ seri)',
+      'Komputer mempelajari tabiat anda: mod Biasa mengira gerakan mana yang paling kerap anda gunakan dalam sejarah dan menentangnya secara khusus; mod Sukar juga mengingati “apa yang paling kerap anda mainkan selepas gerakan terakhir anda” untuk meramalkan langkah seterusnya (hanya menggunakan rekod yang sudah berlaku, tidak mengintip pusingan ini). Untuk mengalahkan mod Sukar, jadikan gerakan anda tidak mempunyai corak yang jelas!'
+    ],
+    el: [
+      'Κάθε πλευρά δείχνει μια χειρονομία: ✊ πέτρα, ✌️ ψαλίδι, ✋ χαρτί. Η πέτρα κερδίζει το ψαλίδι, το ψαλίδι κερδίζει το χαρτί, το χαρτί κερδίζει την πέτρα· αν είναι ίδιες, είναι ισοπαλία, ο γύρος δεν μετράει και επαναλαμβάνεται αμέσως',
+      'Ο πρώτος που κερδίζει 3 γύρους νικά (το πολύ πέντε γύρους). Πατήστε ένα από τα τρία μεγάλα κουμπιά κάτω για να παίξετε· κάθε γύρος δείχνει τι έπαιξαν και οι δύο, ποιος κέρδισε και το σύμβολο του αποτελέσματος (✅ κερδίζετε / ❌ κερδίζει ο υπολογιστής / ➖ ισοπαλία)',
+      'Ο υπολογιστής μαθαίνει τις συνήθειές σας: το Κανονικό μετράει ποια χειρονομία παίζετε πιο συχνά και την αντιμετωπίζει ειδικά· το Δύσκολο θυμάται επίσης «τι παίζετε συχνότερα μετά την τελευταία σας κίνηση» για να προβλέψει την επόμενη (χρησιμοποιεί μόνο ό,τι έχει ήδη συμβεί, δεν κρυφοκοιτάει τον τρέχοντα γύρο). Για να νικήσετε το Δύσκολο, κάντε τις κινήσεις σας χωρίς εμφανές μοτίβο!'
     ]
   },
   'bulls_cows': {
@@ -33968,6 +38150,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Datamaskinen tenker på et 4-sifret tall uten gjentatte sifre (første siffer kan være 0). Hver gang du gjetter, skriver du inn et 4-sifret tall uten gjentatte sifre, og datamaskinen svarer «xA yB»: A betyr riktig siffer og riktig plass, B betyr riktig siffer, men feil plass',
       'Du vinner ved å få 4A0B; du har høyst 8 gjet. For eksempel: gjetter du på 1234 og får 1A2B, betyr det at ett siffer har riktig plass, og et annet finnes i svaret, men på feil plass. Hver tilbakemelding kan brukes til å utelukke umulige kombinasjoner',
       '«Hint» beregner først alle fortsatt mulige svar (kandidater), anbefaler deretter et 4-sifret tall som er verdt å gjette, og forteller hvor mange kandidater som høyst gjenstår selv ved det verste svaret – jo mindre tall, jo mer informasjon gir gjetningen. Lett anbefaler bare én av de gjenstående kandidatene; Normal og Vanskelig velger et bedre gjet blant kandidatene eller i en fast åpningspool etter verste tilfelle (Vanskelig avgjør uavgjorte tilfeller etter hvor jevn fordelingen er). Etter innskriving kan du trykke på «Slett» for å slette et siffer, og «Start på nytt» gir en ny oppgave'
+    ],
+    ms: [
+      'Komputer memikirkan satu nombor empat digit tanpa ulangan (digit pertama boleh 0). Setiap kali anda memasukkan nombor empat digit tanpa ulangan sebagai tekaan, komputer menjawab “xA yB”: A bermaksud digit dan kedudukan kedua-duanya betul, B bermaksud digit betul tetapi kedudukan salah',
+      'Teka 4A0B untuk menang; anda boleh meneka sehingga 8 kali. Contohnya, meneka 1234 dan mendapat 1A2B bermakna satu digit berada di kedudukan yang betul dan satu lagi digit ada dalam jawapan tetapi di kedudukan yang salah. Setiap maklum balas boleh digunakan untuk menyingkirkan kombinasi digit yang mustahil',
+      '“Petunjuk” mula-mula mengira semua jawapan yang masih mungkin (calon), kemudian mencadangkan satu nombor empat digit yang paling berbaloi diteka dan memberitahu anda “berapa banyak calon yang akan tinggal walaupun dengan maklum balas terburuk” - lebih kecil nombor itu, lebih banyak maklumat yang dibawa oleh tekaan ini. Mod Mudah hanya mencadangkan satu calon yang tinggal; mod Biasa dan Sukar memilih tekaan yang lebih baik daripada calon atau kolam pembukaan tetap mengikut kes terburuk (mod Sukar memecahkan seri mengikut kesamaan taburan). Selepas memasukkan, tekan “Padam” untuk memadam ke belakang, dan “Mula semula” untuk soalan baharu'
+    ],
+    el: [
+      'Ο υπολογιστής σκέφτεται έναν τετραψήφιο αριθμό χωρίς επαναλαμβανόμενα ψηφία (το πρώτο ψηφίο μπορεί να είναι 0). Κάθε φορά εισάγετε έναν τετραψήφιο αριθμό χωρίς επαναλήψεις ως μαντεψιά και ο υπολογιστής απαντά «xA yB»: A σημαίνει σωστό ψηφίο και θέση, B σημαίνει σωστό ψηφίο σε λάθος θέση',
+      'Κερδίζετε μαντεύοντας 4A0B· έχετε έως 8 μαντεψιές. Για παράδειγμα, αν μαντέψετε 1234 και πάρετε 1A2B, σημαίνει ότι ένα ψηφίο είναι στη σωστή θέση και ένα άλλο υπάρχει στην απάντηση αλλά σε λάθος θέση. Κάθε ανατροφοδότηση βοηθά να αποκλείσετε αδύνατους συνδυασμούς ψηφίων',
+      'Η «Υπόδειξη» υπολογίζει πρώτα όλες τις ακόμη πιθανές απαντήσεις (υποψηφίους), μετά προτείνει τον καλύτερο τετραψήφιο αριθμό για μαντεψιά και σας λέει «πόσους υποψηφίους αφήνει ακόμη και η χειρότερη ανατροφοδότηση» - μικρότερος αριθμός σημαίνει περισσότερη πληροφορία. Το Εύκολο προτείνει μόνο έναν εναπομείναντα υποψήφιο· το Κανονικό και το Δύσκολο επιλέγουν καλύτερη μαντεψιά από τους υποψηφίους ή από σταθερή δεξαμενή ανοίγματος με βάση τη χειρότερη περίπτωση (το Δύσκολο λύνει τις ισοπαλίες με ομαλότητα κατανομής). Μετά την εισαγωγή, πατήστε «Διαγραφή» για διαγραφή προς τα πίσω και «Επανεκκίνηση» για νέο γύρο'
     ]
   },
   'lemonade': {
@@ -34050,6 +38242,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du driver en liten lemonadestand i alt 7 dager og starter med 40 gullmynter. Hver dag ser du først dagens vær og temperatur, deretter velger du »antall varer« og »pris per kopp« blant de faste valgene og trykker på »åpne boden« for å gjøre opp dagens resultat',
       'Det koster 1 gullmynt per vare å ha den på lager, og usolgte varer utgår samme dag; inntekten per solgte kopp er prisen din. Jo varmere og mer solrikt været er, jo flere vil drikke; jo høyere prisen er, jo færre kjøper — den faktiske etterspørselen svinger dessuten rundt det forventede med rundt 30 % opp og ned',
       '«Hint» er din forretningsrådgiver: den beregner forventet overskudd for alle lager- og priskombinasjoner du har råd til (ved å ta gjennomsnitt over etterspørselen fra −30 % til +30 % punkt for punkt), anbefaler den med høyest forventet overskudd og viser den forventede etterspørselen og fortjenesten. Har du under 10 gullmynter, kan du ikke kjøpe nye varer og stenger boden tidlig; etter 7 dager er det en fortjeneste hvis du har mer enn de 40 gullmyntene du startet med, og «Start på nytt» begynner 7 nye dager'
+    ],
+    ms: [
+      'Anda mengendalikan gerai limau ais selama 7 hari, bermula dengan 40 syiling emas. Setiap hari, lihat cuaca dan suhu hari itu dahulu, kemudian pilih “bilangan stok” dan “harga seunit” daripada pratetap, dan tekan “Buka Perniagaan” untuk menyelesaikan hari itu',
+      'Setiap unit stok berharga 1 syiling emas dan stok yang tidak terjual terbatal pada hari itu; hasil jualan setiap unit ialah harga yang anda tetapkan. Lebih panas dan cerah cuaca, lebih ramai orang mahu minum; lebih tinggi harga, lebih sedikit pembeli - permintaan sebenar turut berubah kira-kira 30% di atas dan di bawah nilai jangkaan',
+      '“Petunjuk” ialah penasihat perniagaan: ia mengira jangkaan keuntungan bagi semua gabungan stok dan harga yang mampu dibeli (purata titik demi titik bagi turun naik permintaan dari −30% hingga +30%), mengesyorkan gabungan dengan jangkaan keuntungan tertinggi, dan memberitahu anda jangkaan permintaan serta jangkaan keuntungan. Jika modal kurang daripada 10 syiling emas, anda tidak boleh membeli stok lagi dan gerai ditutup lebih awal; selepas 7 hari, tunai melebihi 40 syiling emas permulaan bermakna anda untung, dan “Mula semula” memulakan 7 hari baharu'
+    ],
+    el: [
+      'Διατηρείτε έναν πάγκο λεμονάδας για 7 ημέρες, ξεκινώντας με 40 χρυσά νομίσματα. Κάθε μέρα βλέπετε πρώτα τον καιρό και τη θερμοκρασία, μετά επιλέγετε από προεπιλογές «τεμάχια απόθεμα» και «τιμή ανά τεμάχιο» και πατάτε «Άνοιγμα» για να διακανονίσετε τη μέρα',
+      'Κάθε τεμάχιο αποθέματος κοστίζει 1 χρυσό νόμισμα και ό,τι δεν πουληθεί χάνεται την ίδια μέρα· τα έσοδα ανά τεμάχιο είναι η τιμή σας. Όσο πιο ζεστός και ηλιόλουστος είναι ο καιρός, τόσο περισσότεροι θέλουν να πιουν· όσο υψηλότερη η τιμή, τόσο λιγότεροι αγοραστές - η πραγματική ζήτηση κυμαίνεται περίπου 30% πάνω και κάτω από την προβλεπόμενη τιμή',
+      'Η «Υπόδειξη» είναι ο επιχειρηματικός σύμβουλος: υπολογίζει το αναμενόμενο κέρδος για όλους τους προσιτούς συνδυασμούς αποθέματος και τιμής (μέσος όρος σημείο προς σημείο της διακύμανσης ζήτησης από −30% έως +30%), προτείνει τον συνδυασμό με το μεγαλύτερο αναμενόμενο κέρδος και σας λέει την αναμενόμενη ζήτηση και το αναμενόμενο κέρδος. Με λιγότερα από 10 χρυσά νομίσματα δεν μπορείτε να αγοράσετε ξανά απόθεμα και κλείνετε νωρίτερα· μετά από 7 ημέρες, μετρητά πάνω από τα αρχικά 40 χρυσά νομίσματα σημαίνουν κέρδος και η «Επανεκκίνηση» ξεκινά νέες 7 ημέρες'
     ]
   },
   'whac': {
@@ -34132,6 +38334,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trykk på «start spill» for å starte en nedtelling på 30 sekunder. En muldvarp dukker tilfeldig opp fra et av hullene i 3×3 (aldri samme hull to ganger på rad); trykk på den mens den er fremme, og du får 1 poeng, hvoretter den straks trekker seg tilbake; å trykke på et tomt hull koster ingen poeng',
       'Når de 30 sekundene er over, avgjøres det ut fra målpoengsummen: Lett 8 poeng, Normal 12, Vanskelig 16. Jo høyere vanskelighetsgrad, jo kortere tid blir muldvarpen fremme (1000 / 850 / 650 millisekunder), og jo kortere blir pausen til neste gang den dukker opp (700 / 560 / 420 millisekunder), så målpoengsummen er også høyere',
       'Hver muldvarp er bare fremme i under ett sekund fra den dukker opp til den forsvinner igjen — trykk med en gang når du ser 🐹! «Start på nytt» nullstiller poengsummen og går tilbake til klar-til-start; når en runde slutter, vises antall treff og antall trykk på tomme hull, og poengsummen og erfaringen din for runden lagres'
+    ],
+    ms: [
+      'Tekan “Mula Permainan” untuk memulakan pemasa 30 saat. Seekor tikus tanah muncul secara rawak dari salah satu daripada 3×3 lubang (tidak akan muncul dari lubang yang sama dua kali berturut-turut); tekan ia semasa muncul untuk mendapat 1 mata dan ia terus menyorok; menekan lubang kosong tidak menolak mata',
+      'Selepas 30 saat tamat, lulus atau gagal ditentukan oleh mata sasaran: Mudah 8 mata, Biasa 12 mata, Sukar 16 mata. Semakin tinggi tahap kesukaran, semakin singkat masa tikus tanah kekal (1000 / 850 / 650 milisaat) dan semakin singkat selang sebelum muncul semula (700 / 560 / 420 milisaat), jadi mata sasaran juga lebih tinggi',
+      'Setiap tikus tanah kekal kurang daripada satu saat dari muncul hingga menyorok - tekan 🐹 dengan segera! “Mula semula” mengosongkan mata dan kembali ke keadaan sedia untuk mula; selepas satu pusingan tamat, bilangan pukulan tepat dan pukulan kosong dipaparkan, bersama mata dan pengalaman yang diperoleh'
+    ],
+    el: [
+      'Πατήστε «Έναρξη παιχνιδιού» για να ξεκινήσει το χρονόμετρο των 30 δευτερολέπτων. Ένας τυφλοπόντικας βγαίνει τυχαία από μία από τις 3×3 τρύπες (ποτέ δύο φορές στη σειρά από την ίδια τρύπα)· πατήστε τον όσο είναι ορατός για να κερδίσετε 1 πόντο και κρύβεται αμέσως· το πάτημα άδειας τρύπας δεν κοστίζει',
+      'Μετά τα 30 δευτερόλεπτα, η επιτυχία κρίνεται από τον στόχο πόντων: Εύκολο 8, Κανονικό 12, Δύσκολο 16. Όσο υψηλότερη η δυσκολία, τόσο μικρότερος ο χρόνος παραμονής του τυφλοπόντικα (1000 / 850 / 650 χιλιοστά του δευτερολέπτου) και τόσο μικρότερο το διάστημα ως την επόμενη εμφάνιση (700 / 560 / 420 χιλιοστά του δευτερολέπτου), γι\' αυτό και οι στόχοι είναι υψηλότεροι',
+      'Κάθε τυφλοπόντικας μένει ορατός λιγότερο από ένα δευτερόλεπτο - πατήστε τον 🐹 αμέσως! Η «Επανεκκίνηση» μηδενίζει τους πόντους και επιστρέφει στην κατάσταση αναμονής· στο τέλος του γύρου εμφανίζονται οι εύστοχες και άστοχες προσπάθειες, μαζί με τους πόντους και την εμπειρία που κερδίσατε'
     ]
   },
   'slingshot': {
@@ -34214,6 +38426,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dette er et skytespill med prosjektfysikk: 5 piler per runde, og hver pil har en skive i avstand d (8–20 m) og en skivehøyde h (m). Du skal velge én vinkel blant (20°, 35°, 45°, 55°, 70°) og én fart blant (10, 12, 14, 16, 18) m/s og deretter trykke på «skyt»',
       'Tyngdeakselerasjonen er 10 m/s², og pilens bane er parabelen y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Sett inn x=d for å få pilens høyde y ved skiven; |y−h| ≤ toleranse betyr treff. Toleranse og antall piler som må treffe: Lett 0,5 m / 2 piler, Normal 0,3 m / 3, Vanskelig 0,18 m / 4',
       '«Hint» er en fysikkrådgiver: den går gjennom alle 25 vinkel×fart-kombinasjoner, velger først dem som treffer, og deretter den med minst feil, og forteller deg «i d meter er pilhøyden ca. y meter, skivehøyden h meter, feil e meter». Hver pil viser kombinasjonen din, forventet høyde, feil og om den traff; etter 5 piler gjøres opp; «Start på nytt» begynner en ny runde'
+    ],
+    ms: [
+      'Ini ialah permainan sasaran fizik projektil: setiap pusingan ada 5 anak panah, dan setiap sasaran mempunyai jarak d (8–20 meter) serta ketinggian pusat sasaran h (meter). Anda perlu memilih satu sudut daripada (20°,35°,45°,55°,70°) dan satu kelajuan daripada (10,12,14,16,18) m/s, kemudian tekan “Tembak”',
+      'Graviti diambil sebagai 10 m/s², dan trajektori anak panah ialah parabola y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Gantikan x=d untuk mendapat ketinggian y anak panah pada jarak sasaran; |y−h| ≤ toleransi dikira sebagai kena. Toleransi dan bilangan anak panah yang perlu kena: Mudah 0.5 meter / 2 anak panah, Biasa 0.3 meter / 3 anak panah, Sukar 0.18 meter / 4 anak panah',
+      '“Petunjuk” ialah penasihat fizik: ia menyenaraikan kesemua 25 gabungan sudut × kelajuan, mengutamakan yang boleh mengenai sasaran, kemudian memilih ralat terkecil, dan memberitahu anda “pada d meter ketinggian anak panah kira-kira y meter, pusat sasaran h meter, ralat e meter”. Setiap anak panah memaparkan gabungan pilihan anda, ketinggian ramalan, ralat dan sama ada kena atau tidak, dan keputusan dikira selepas 5 anak panah; “Mula semula” memulakan pusingan baharu'
+    ],
+    el: [
+      'Αυτό είναι ένα παιχνίδι στόχων με φυσική βλήματος: 5 βέλη ανά γύρο, και κάθε στόχος έχει απόσταση d (8–20 μέτρα) και ύψος κέντρου h (μέτρα). Επιλέγετε μία γωνία από (20°,35°,45°,55°,70°) και μία ταχύτητα από (10,12,14,16,18) m/s και μετά πατάτε «Εκτόξευση»',
+      'Η βαρύτητα λαμβάνεται ως 10 m/s² και η τροχιά του βέλους είναι η παραβολή y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Αντικαθιστώντας x=d παίρνετε το ύψος y του βέλους στην απόσταση του στόχου· |y−h| ≤ ανοχή σημαίνει εύστοχη βολή. Ανοχή και απαιτούμενες εύστοχες βολές: Εύκολο 0.5 μέτρα / 2 βέλη, Κανονικό 0.3 μέτρα / 3 βέλη, Δύσκολο 0.18 μέτρα / 4 βέλη',
+      'Η «Υπόδειξη» είναι ο σύμβουλος φυσικής: απαριθμεί και τους 25 συνδυασμούς γωνίας × ταχύτητας, προτεραιοποιεί όσους μπορούν να πετύχουν τον στόχο, μετά επιλέγει το μικρότερο σφάλμα και σας λέει «στα d μέτρα το βέλος έχει ύψος περίπου y μέτρα, το κέντρο του στόχου h μέτρα, σφάλμα e μέτρα». Κάθε βέλος δείχνει τον συνδυασμό σας, το προβλεπόμενο ύψος, το σφάλμα και αν πέτυχε, και μετά από 5 βέλη γίνεται ο απολογισμός· η «Επανεκκίνηση» ξεκινά νέο γύρο'
     ]
   },
   'knight': {
@@ -34296,6 +38518,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Springerens rundtur: springeren går i L-form (2 vannrett og 1 loddrett eller 1 vannrett og 2 loddrett) og kan hoppe over andre brikker; fra startruten A1 må hvert trekk lande på en rute du ikke har vært på ennå, og hver rute besøkes nøyaktig én gang. Du klarer det når du har vært på alle rutene',
       'Finnes det ingen lovlig landingsrute mens du ennå ikke har vært rundt på hele brettet, taper du (du sitter fast). Trykker du på en rute du allerede har besøkt, eller som ikke er et springertrekk, får du bare en advarsel og mister ingen trekk. Lett: 5×5, i alt 25 ruter, 5 hint; Normal: 5×5, 2 hint; Vanskelig: 6×6, i alt 36 ruter, 1 hint',
       '«Hint» bruker Warnsdorffs idé (gå først til ruten med færrest videre utganger) kombinert med backtracking for å finne en rute som dekker resten av brettet, og forteller hvilken rute du skal hoppe til nå, og hvor mange ruter som gjenstår etterpå; trykk på den uthevede ruten for å gå dit. Når hintene er brukt opp, eller stillingen ikke kan løses, vises en forklaring; «Start på nytt» starter på nytt'
+    ],
+    ms: [
+      'Jelajah Kesateria: kuda bergerak dalam bentuk L (2 mendatar 1 menegak atau 1 mendatar 2 menegak) dan boleh melompati buah lain; bermula dari A1, setiap langkah mesti melompat ke petak yang belum dilawati, dan setiap petak dilawati tepat sekali. Lawati semua petak untuk lulus',
+      'Jika tiada titik pendaratan sah dan anda belum melawati keseluruhan papan, anda gagal (tiada jalan). Menekan petak yang sudah dilawati atau petak yang bukan langkah L hanya memberi amaran tanpa menolak langkah. Mudah: 5×5 dengan 25 petak, 5 petunjuk; Biasa: 5×5, 2 petunjuk; Sukar: 6×6 dengan 36 petak, 1 petunjuk',
+      '“Petunjuk” menggunakan heuristik Warnsdorff (utamakan petak dengan sedikit jalan keluar seterusnya) bersama pengesanan balik untuk mencari laluan yang dapat melengkapkan seluruh baki papan, dan memberitahu anda dari petak mana ke petak mana untuk lompatan seterusnya serta berapa petak yang tinggal; tekan petak yang diserlahkan untuk bergerak. Apabila petunjuk habis atau kedudukan tiada penyelesaian, penjelasan akan diberikan; “Mula semula” memulakan semula'
+    ],
+    el: [
+      'Περιοδεία του Ίππου: ο ίππος κινείται σε σχήμα L (2 οριζόντια και 1 κάθετα ή 1 οριζόντια και 2 κάθετα) και μπορεί να πηδά πάνω από άλλα πιόνια· ξεκινώντας από το A1, κάθε κίνηση πρέπει να προσγειώνεται σε αδιάβαστο τετράγωνο και κάθε τετράγωνο να επισκέπτεται ακριβώς μία φορά. Επισκεφθείτε όλα τα τετράγωνα για να περάσετε',
+      'Αν δεν υπάρχει νόμιμος προορισμός πριν καλύψετε όλο το ταμπλό, χάνετε (αδιέξοδο). Το πάτημα ενός κελιού που έχει ήδη επισκεφθεί ή που δεν αποτελεί κίνηση L δίνει μόνο προειδοποίηση χωρίς ποινή. Εύκολο: 5×5 με 25 κελιά, 5 υποδείξεις· Κανονικό: 5×5, 2 υποδείξεις· Δύσκολο: 6×6 με 36 κελιά, 1 υπόδειξη',
+      'Η «Υπόδειξη» χρησιμοποιεί τον κανόνα Warnsdorff (προτεραιότητα στα κελιά με τις λιγότερες επόμενες διεξόδους) μαζί με οπισθοδρόμηση για να βρει διαδρομή που καλύπτει ό,τι απομένει από το ταμπλό και σας λέει από ποιο κελί σε ποιο κελί είναι το επόμενο άλμα και πόσα κελιά απομένουν· πατήστε το επισημασμένο κελί για να κινηθείτε. Όταν τελειώσουν οι υποδείξεις ή η θέση δεν έχει λύση, εμφανίζεται εξήγηση· η «Επανεκκίνηση» ξεκινά από την αρχή'
     ]
   },
   'n_queens': {
@@ -34378,6 +38610,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'N dronninger: Plasser N dronninger på et N×N-brett slik at ingen deler rad, kolonne eller diagonal (ingen to dronninger kan stå i samme rad, samme kolonne eller på samme diagonal). Trykk på en tom rute for å sette en dronning, og trykk på en plassert dronning for å fjerne den; du klarer det når du har plassert N dronninger som ikke angriper hverandre',
       'Hvis ruten du trykker på, blir angrepet av en allerede plassert dronning, viser spillet hvilken dronning den er i konflikt med, og plasserer ingen brikke. Vanskelighetsgrad: Lett 4×4 (2 løsninger), 5 hint; Normal 6×6 (4 løsninger), 2 hint; Vanskelig 8×8 (92 løsninger), 1 hint. Poeng = antall plasserte dronninger i andre potens (fullt brett 16 / 36 / 64)',
       '«Hint» behandler de plasserte dronningene som faste og bruker rad-for-rad-backtracking for å finne en løsning som kan fylle alle N radene: det forteller hvilken kolonne dronningen skal stå i på den øverste tomme raden, og uthever ruten (uten konflikt med plasserte dronninger og med mulighet for å fylle alle rader etterpå). Hvis den nåværende oppstillingen ikke kan løses, foreslår det å fjerne noen brikker og prøve igjen, uten at det koster et hint; når hintene er brukt opp, får du beskjed. «Start på nytt» tømmer brettet'
+    ],
+    ms: [
+      'N Ratu: letakkan N buah ratu di atas papan N×N supaya tiada yang berkongsi baris, lajur atau pepenjuru (mana-mana dua ratu tidak boleh berada di baris, lajur atau pepenjuru yang sama). Tekan petak kosong untuk meletakkan ratu dan tekan ratu yang telah diletakkan untuk mengambilnya semula; letakkan N ratu yang tidak menyerang antara satu sama lain untuk lulus',
+      'Jika petak yang ditekan diserang oleh ratu yang telah diletakkan, ia menunjukkan ratu mana yang berkonflik dan tidak meletakkan apa-apa. Tahap kesukaran: Mudah 4×4 (2 penyelesaian), 5 petunjuk; Biasa 6×6 (4 penyelesaian), 2 petunjuk; Sukar 8×8 (92 penyelesaian), 1 petunjuk. Mata = kuasa dua bilangan ratu yang diletakkan (papan penuh 16 / 36 / 64)',
+      '“Petunjuk” menganggap ratu yang telah diletakkan sebagai syarat tetap dan menggunakan pengesanan balik baris demi baris untuk mencari penyelesaian yang dapat mengisi kesemua N baris: ia memberitahu lajur mana untuk meletakkan ratu pada baris kosong terkecil dan menyerlahkan petak itu (tidak berkonflik dengan ratu sedia ada dan masih boleh melengkapkan semua baris). Jika susunan semasa sudah tiada penyelesaian, ia mencadangkan mengambil semula beberapa ratu untuk mencuba lagi, tanpa menolak bilangan petunjuk; apabila petunjuk habis, ia akan memberitahu. “Mula semula” mengosongkan papan'
+    ],
+    el: [
+      'N Βασίλισσες: τοποθετήστε N βασίλισσες σε ταμπλό N×N ώστε να μη μοιράζονται γραμμή, στήλη ή διαγώνιο (καμία βασίλισσα δεν μπορεί να βρίσκεται στην ίδια γραμμή, στήλη ή διαγώνιο με άλλη). Πατήστε άδειο κελί για να τοποθετήσετε βασίλισσα και πατήστε μια τοποθετημένη βασίλισσα για να την αφαιρέσετε· τοποθετήστε N βασίλισσες που δεν επιτίθενται μεταξύ τους για να περάσετε',
+      'Αν το κελί που πατάτε δέχεται επίθεση από τοποθετημένη βασίλισσα, δείχνει ποια βασίλισσα συγκρούεται και δεν τοποθετεί τίποτα. Δυσκολία: Εύκολο 4×4 (2 λύσεις), 5 υποδείξεις· Κανονικό 6×6 (4 λύσεις), 2 υποδείξεις· Δύσκολο 8×8 (92 λύσεις), 1 υπόδειξη. Πόντοι = το τετράγωνο του αριθμού των τοποθετημένων βασιλισσών (γεμάτο ταμπλό 16 / 36 / 64)',
+      'Η «Υπόδειξη» θεωρεί τις τοποθετημένες βασίλισσες σταθερές και με οπισθοδρόμηση γραμμή προς γραμμή βρίσκει λύση που συμπληρώνει και τις N γραμμές: σας λέει σε ποια στήλη να βάλετε βασίλισσα στην πρώτη άδεια γραμμή και επισημαίνει το κελί (χωρίς σύγκρουση και με δυνατότητα ολοκλήρωσης). Αν η τρέχουσα διάταξη δεν έχει λύση, προτείνει να αφαιρέσετε μερικές και να δοκιμάσετε ξανά, χωρίς να χρεώνει υπόδειξη· όταν τελειώσουν οι υποδείξεις, σας ενημερώνει. Η «Επανεκκίνηση» αδειάζει το ταμπλό'
     ]
   },
   'monty_hall': {
@@ -34460,6 +38702,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Monty Hall-problemet: Hver runde er det 3 dører, og bak dem gjemmer det seg tilfeldig 1 bil og 2 geiter. Du velger først en dør; programlederen, som vet hvor bilen er, åpner alltid en annen dør med en geit bak (han åpner ikke døren din eller bildøren). Deretter må du bestemme om du beholder døren din eller bytter til den andre døren som fortsatt er lukket',
       'Etter avsløringen registreres rundens utfall (bytte eller beholde avgjøres med knappene), og det spilles i alt 10 / 12 / 18 runder (Lett / Normal / Vanskelig); vinner du minst 5 / 8 / 12 runder, klarer du det; etter hver runde trykker du på «neste runde» for å fortsette, og etter den siste rundens avsløring gjøres resultatet opp automatisk. Poeng = seire × 10',
       'Hvorfor er det bedre å bytte? Sannsynligheten for å velge bilen første gang er 1/3, og for en geit 2/3; hvis du først valgte en geit, kan programlederen bare åpne den andre geitedøren, så den gjenværende døren må være bilen. Derfor er byttets vinnersjanse 2/3, mens det bare gir 1/3 å beholde. «Hint» forklarer denne sannsynligheten trinn for trinn og anbefaler å bytte; hver vanskelighetsgrad har 4 / 2 / 1 hint; «Start på nytt» nullstiller statistikken og starter på nytt. Hver runde er tilfeldig og uavhengig, så korttidsflaksen kan variere'
+    ],
+    ms: [
+      'Masalah Tiga Pintu: setiap pusingan mempunyai 3 pintu, dengan 1 kereta dan 2 kambing disembunyikan secara rawak di belakangnya. Anda memilih satu pintu dahulu; hos yang tahu lokasi kereta pasti akan membuka pintu lain yang ada kambing di belakangnya (dia tidak akan membuka pintu pilihan anda atau pintu kereta). Kemudian anda perlu memutuskan: kekalkan pintu asal atau tukar kepada pintu yang masih tertutup',
+      'Selepas dedahan, keputusan menang atau kalah pusingan ini direkodkan (tukar atau kekal ditentukan oleh butang yang anda tekan); sejumlah 10 / 12 / 18 pusingan dimainkan (Mudah / Biasa / Sukar), dan menang 5 / 8 / 12 pusingan bermakna lulus; pada akhir setiap pusingan tekan “Pusingan seterusnya” untuk meneruskan, dan selepas dedahan pusingan terakhir keputusan dikira secara automatik. Mata = kemenangan × 10',
+      'Mengapa menukar pintu lebih baik? Kebarangkalian memilih kereta pada kali pertama ialah 1/3 dan kambing 2/3; jika anda mula-mula memilih kambing, hos hanya boleh membuka pintu kambing yang satu lagi, jadi pintu yang tinggal pasti kereta. Oleh itu peluang menang dengan menukar ialah 2/3, manakala kekal hanya 1/3. “Petunjuk” menerangkan kebarangkalian ini secara berperingkat dan mencadangkan untuk menukar, dengan 4 / 2 / 1 petunjuk bagi setiap tahap kesukaran; “Mula semula” mengosongkan rekod dan memulakan semula. Setiap pusingan adalah rawak dan bebas, jadi tuah jangka pendek boleh berubah-ubah'
+    ],
+    el: [
+      'Το πρόβλημα του Μόντι Χολ: κάθε γύρος έχει 3 πόρτες, πίσω από τις οποίες κρύβονται τυχαία 1 αυτοκίνητο και 2 κατσίκες. Επιλέγετε πρώτα μια πόρτα· ο παρουσιαστής που γνωρίζει πού είναι το αυτοκίνητο ανοίγει πάντα μια άλλη πόρτα με κατσίκα πίσω της (δεν ανοίγει τη δική σας πόρτα ούτε την πόρτα του αυτοκινήτου). Μετά αποφασίζετε: να μείνετε στην αρχική πόρτα ή να αλλάξετε στην υπόλοιπη κλειστή πόρτα',
+      'Μετά την αποκάλυψη καταγράφεται η νίκη ή ήττα του γύρου (η αλλαγή ή η παραμονή επιλέγεται με κουμπί), συνολικά 10 / 12 / 18 γύροι (Εύκολο / Κανονικό / Δύσκολο) και περνάτε με 5 / 8 / 12 νίκες· στο τέλος κάθε γύρου πατήστε «Επόμενος γύρος» για συνέχεια και μετά την αποκάλυψη του τελευταίου γύρου γίνεται αυτόματος απολογισμός. Πόντοι = νίκες × 10',
+      'Γιατί είναι καλύτερο να αλλάξετε; Η πιθανότητα να διαλέξετε το αυτοκίνητο με την πρώτη είναι 1/3 και την κατσίκα 2/3· αν διαλέξετε αρχικά κατσίκα, ο παρουσιαστής μπορεί να ανοίξει μόνο την άλλη πόρτα με κατσίκα, άρα η υπόλοιπη πόρτα είναι σίγουρα το αυτοκίνητο. Επομένως με αλλαγή κερδίζετε με πιθανότητα 2/3, ενώ μένοντας μόνο 1/3. Η «Υπόδειξη» εξηγεί σταδιακά αυτή την πιθανότητα και προτείνει αλλαγή, με 4 / 2 / 1 υποδείξεις ανά δυσκολία· η «Επανεκκίνηση» μηδενίζει το ιστορικό και ξεκινά από την αρχή. Κάθε γύρος είναι ανεξάρτητος και τυχαίος, οπότε βραχυπρόθεσμα η τύχη μπορεί να κυμαίνεται'
     ]
   },
   'knights_knaves': {
@@ -34542,6 +38794,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hver innbygger på øya er enten en ridder som alltid snakker sant, eller en skurk som alltid lyver; hver sier én setning om hverandres identitet (for eksempel «B er ridder» eller «C og jeg er ikke av samme slag»). Ridderens ord må være sanne, skurkens ord falske — når du har lest alle utsagnene, kan hver persons identitet fastslås entydig',
       'Når du har valgt «ridder» eller «skurk» for hver innbygger, trykker du på «send inn»: er alle riktige, klarer du det; feil svar kan endres og sendes inn igjen, uten grense for antall forsøk. Hver feil innsending eller hvert brukt hint reduserer den endelige poengsummen med 15 poeng (minst 20 poeng). Vanskelighetsgraden bestemmer oppgaven: Lett 3 personer og 3 setninger, 3 hint; Normal 4 personer og 4 setninger, 2 hint; Vanskelig 5 personer og 6 setninger, 1 hint, og hver oppgave har garantert én entydig løsning',
       '«Hint» peker ut en person som du ennå ikke har bedømt riktig, og som ikke har vært nevnt i et hint, og forteller deg direkte om vedkommende er ridder eller skurk — hvert hint bruker ett hint; har du allerede bedømt alle riktig, minner hintet deg på å sende inn. Trykk på «Start på nytt» for å få en ny tilfeldig oppgave og tømme svarene dine. Merk: en skurks ord må ikke tas bokstavelig — nøkkelen til å løse oppgaven er å behandle hver persons «ville si» som en betingelse og utelukke motsigelser'
+    ],
+    ms: [
+      'Setiap penduduk pulau sama ada seorang kesateria yang sentiasa bercakap benar atau seorang penipu yang sentiasa bercakap bohong; setiap orang membuat satu pernyataan tentang identiti orang lain (contohnya “B ialah kesateria” atau “Saya dan C bukan jenis yang sama”). Kata-kata kesateria mesti benar dan kata-kata penipu mesti palsu - selepas membaca semua pernyataan, identiti setiap orang dapat ditentukan secara unik',
+      'Selepas memilih “Kesateria” atau “Penipu” untuk setiap penduduk, tekan “Hantar”: jika semua betul anda lulus; jika salah, anda boleh mengubah dan menghantar semula tanpa had cubaan. Setiap hantaran salah atau setiap penggunaan petunjuk mengurangkan 15 mata daripada mata akhir (minimum 20 mata). Tahap kesukaran menentukan soalan: Mudah 3 orang 3 pernyataan, 3 petunjuk; Biasa 4 orang 4 pernyataan, 2 petunjuk; Sukar 5 orang 6 pernyataan, 1 petunjuk, dan setiap soalan dijamin mempunyai penyelesaian unik',
+      '“Petunjuk” akan menamakan seorang yang belum anda nilai dengan betul dan belum pernah diberi petunjuk, dan terus memberitahu sama ada dia kesateria atau penipu - setiap kali menggunakan satu petunjuk; jika semua orang sudah dinilai dengan betul, petunjuk akan mengingatkan anda untuk terus menghantar. Menekan “Mula semula” akan menukar kepada soalan rawak baharu dan mengosongkan jawapan. Perhatian: kata-kata penipu tidak boleh dipercayai secara harfiah - menganggap “apa yang akan dikatakan oleh setiap orang” sebagai syarat untuk menghapuskan percanggahan ialah kunci penyelesaian'
+    ],
+    el: [
+      'Κάθε κάτοικος του νησιού είναι είτε ιππότης που λέει πάντα την αλήθεια είτε απατεώνας που λέει πάντα ψέματα· ο καθένας λέει μια πρόταση για την ταυτότητα κάποιου άλλου (π.χ. «Ο B είναι ιππότης» ή «Εγώ και ο C δεν είμαστε του ίδιου τύπου»). Τα λόγια των ιπποτών πρέπει να είναι αληθινά και των απατεώνων ψεύτικα - διαβάζοντας όλες τις δηλώσεις, η ταυτότητα του καθενός προσδιορίζεται μοναδικά',
+      'Αφού ορίσετε «Ιππότης» ή «Απατεώνας» για κάθε κάτοικο, πατήστε «Υποβολή»: αν όλα είναι σωστά, περάσατε· αν κάνετε λάθος, μπορείτε να διορθώσετε και να υποβάλετε ξανά χωρίς όριο προσπαθειών. Κάθε λάθος υποβολή ή κάθε χρήση υπόδειξης μειώνει την τελική βαθμολογία κατά 15 πόντους (ελάχιστο 20 πόντους). Η δυσκολία καθορίζει το γρίφο: Εύκολο 3 άτομα και 3 δηλώσεις, 3 υποδείξεις· Κανονικό 4 άτομα και 4 δηλώσεις, 2 υποδείξεις· Δύσκολο 5 άτομα και 6 δηλώσεις, 1 υπόδειξη, με εγγυημένη μοναδική λύση σε κάθε γρίφο',
+      'Η «Υπόδειξη» ονομάζει ένα άτομο που δεν έχετε κρίνει ακόμη σωστά και για το οποίο δεν έχει δοθεί υπόδειξη, λέγοντάς σας ευθέως αν είναι ιππότης ή απατεώνας - κάθε χρήση καταναλώνει μία υπόδειξη· αν έχετε κρίνει σωστά όλους, η υπόδειξη σας υπενθυμίζει να υποβάλετε. Πατώντας «Επανεκκίνηση» αλλάζετε σε νέο τυχαίο γρίφο και καθαρίζετε τις απαντήσεις. Προσοχή: τα λόγια των απατεώνων δεν πρέπει να λαμβάνονται κατά λέξη - το κλειδί είναι να θεωρείτε ως συνθήκη το «τι θα έλεγε ο καθένας» για να εξαλείψετε αντιφάσεις'
     ]
   },
   'wythoff': {
@@ -34624,6 +38886,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Wythoffs spill: To bunker steiner starter med et visst antall hver (Lett 5 og 8, Normal 9 og 14, Vanskelig 13 og 21). Den hvis tur det er, må enten ta et vilkårlig positivt antall steiner fra bunke A, ta et vilkårlig positivt antall fra bunke B eller ta det samme antallet fra begge bunkene på én gang; den som tar den siste steinen (eller tømmer begge bunker), vinner',
       'Slik gjør du: Trykk først på et av valgene «bunke A», «bunke B» eller «begge bunker», still deretter inn antallet med − / +, og bekreft med «ta»; datamaskinen svarer etterpå. Når steinene er borte, gjøres det opp straks: tar du dem alle, klarer du det (100 poeng); tar datamaskinen dem alle, taper du denne runden, og poengsummen din er antallet steiner du tok i runden. «Start på nytt» starter et nytt spill.',
       'Hvorfor er den vanskelige datamaskinen så vanskelig å slå? Når de to bunkene har forskjellen d, er stillinger der den minste bunken er nøyaktig ⌊d×φ⌋ (φ≈1,618), tapsposisjoner (P-posisjoner), for eksempel (1,2), (3,5), (8,13), (12,20); fra alle andre stillinger kan man alltid nå en P-posisjon i ett trekk, mens hvert trekk fra en P-posisjon fører tilbake til en stilling man kan vinne fra. Den vanskelige datamaskinen sender hver gang stillingen tilbake til en P-posisjon; vil du slå den, må du også sende stillingen tilbake til en P-posisjon ved hvert av trekkene dine. «Hint» gir det vinnende trekket og forklarer formelen; er stillingen allerede en P-posisjon, forklarer det at det ikke finnes noe vinnende trekk. Antall hint: Lett 3, Normal 2, Vanskelig 1.'
+    ],
+    ms: [
+      'Permainan Wythoff: dua longgokan batu bermula dengan bilangan tertentu (Mudah 5 dan 8, Biasa 9 dan 14, Sukar 13 dan 21). Pemain yang mendapat giliran mesti mengambil sebarang bilangan positif batu daripada longgokan A, atau daripada longgokan B, atau bilangan yang sama daripada kedua-dua longgokan serentak; pemain yang mengambil batu terakhir (atau mengosongkan kedua-dua longgokan) menang',
+      'Kawalan: mula-mula tekan “Longgokan A”, “Longgokan B” atau “Kedua-dua longgokan”, kemudian gunakan − / + untuk menetapkan jumlah yang hendak diambil dan tekan “Ambil” untuk mengesahkan; komputer kemudian membalas. Apabila batu habis, keputusan dikira serta-merta: anda yang menghabiskan → lulus (100 mata); komputer yang menghabiskan → anda kalah pusingan ini, dan mata anda ialah bilangan batu yang anda ambil dalam pusingan ini. “Mula semula” memulakan permainan baharu.',
+      'Mengapa komputer Sukar begitu sukar dikalahkan? Apabila dua longgokan berbeza sebanyak d, kedudukan di mana yang lebih kecil tepat ⌊d×φ⌋ (φ≈1.618) ialah kedudukan kalah (kedudukan P), seperti (1,2), (3,5), (8,13), (12,20); daripada kedudukan lain sentiasa ada satu langkah ke kedudukan P, dan daripada kedudukan P sebarang langkah akan kembali ke kedudukan menang. Komputer Sukar mengembalikan kedudukan kepada P pada setiap langkah; untuk mengalahkannya, anda juga perlu mengembalikan kedudukan kepada P pada setiap langkah. “Petunjuk” memberikan langkah kemenangan dan menerangkan formula ini; jika kedudukan semasa sudah P, ia menjelaskan tiada langkah pasti untuk menang. Bilangan petunjuk: Mudah 3, Biasa 2, Sukar 1.'
+    ],
+    el: [
+      'Το παιχνίδι του Γουάιθοφ: δύο σωροί από πέτρες ξεκινούν με ορισμένο αριθμό (Εύκολο 5 και 8, Κανονικό 9 και 14, Δύσκολο 13 και 21). Ο παίκτης που έχει σειρά πρέπει να πάρει οποιονδήποτε θετικό αριθμό πετρών από τον σωρό A, ή από τον σωρό B, ή τον ίδιο αριθμό από τους δύο σωρούς ταυτόχρονα· όποιος παίρνει την τελευταία πέτρα (ή αδειάζει και τους δύο σωρούς) κερδίζει',
+      'Χειρισμός: πρώτα πατήστε «Σωρός A», «Σωρός B» ή «Και οι δύο σωροί», μετά χρησιμοποιήστε − / + για να ορίσετε την ποσότητα και πατήστε «Πάρε» για επιβεβαίωση· ο υπολογιστής απαντά στη συνέχεια. Όταν αδειάσουν οι πέτρες γίνεται άμεσος απολογισμός: αν αδειάσετε εσείς → νίκη (100 πόντοι)· αν αδειάσει ο υπολογιστής → χάνετε αυτόν τον γύρο και η βαθμολογία σας είναι οι πέτρες που πήρατε στον γύρο. Η «Επανεκκίνηση» ξεκινά νέο παιχνίδι.',
+      'Γιατί είναι τόσο δύσκολο να νικήσετε τον υπολογιστή στο Δύσκολο; Όταν οι δύο σωροί διαφέρουν κατά d, η θέση όπου ο μικρότερος είναι ακριβώς ⌊d×φ⌋ (φ≈1.618) είναι θέση ήττας (θέση P), όπως (1,2), (3,5), (8,13), (12,20)· από οποιαδήποτε άλλη θέση υπάρχει πάντα κίνηση σε θέση P, ενώ από θέση P οποιαδήποτε κίνηση επιστρέφει σε θέση νίκης. Ο υπολογιστής στο Δύσκολο επιστρέφει πάντα τη θέση σε P· για να τον νικήσετε, πρέπει κι εσείς κάθε φορά να επιστρέφετε τη θέση σε P. Η «Υπόδειξη» δίνει την κερδισμένη κίνηση και εξηγεί τον τύπο· αν η θέση είναι ήδη P, σας λέει ότι δεν υπάρχει αναγκαστική νίκη. Αριθμός υποδείξεων: Εύκολο 3, Κανονικό 2, Δύσκολο 1.'
     ]
   },
   'euclid': {
@@ -34706,6 +38978,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Euklids spill: De to tallene er til å begynne med (7,2) på Lett, (12,5) på Normal og (18,5) på Vanskelig. Hvert trekk må du trekke et vilkårlig positivt multiplum av det minste tallet fra det største (du kan trekke 1 gang, 2 ganger … så lenge resultatet ikke er negativt); når det ene tallet kommer ned på 0, vinner den som tok det trekket, med en gang',
       'Slik gjør du: Skjermen viser alle de aktuelle lovlige multiplumsknappene (for eksempel «trekk 1 gang fra», «trekk 2 ganger fra»); trykk på en knapp for å ta ett trekk, og datamaskinen svarer etterpå. Når et tall er trukket ned til 0, gjøres det opp: trekker du det til 0, klarer du det (100 poeng); trekker datamaskinen det til 0, taper du denne runden, og poengsummen din = antall trekk du tok i runden × 10. «Start på nytt» starter et nytt spill.',
       'Hvorfor har det noe med det gylne snitt å gjøre? Når de to tallene er forskjellige og det største delt på det minste er < φ (φ≈1,618), er det en tapsposisjon: her kan man bare trekke 1 gang fra, og man gir dermed en vinnende stilling til motstanderen; så snart det største delt på det minste er ≥ φ, finnes det et trekk der man trekker et visst multiplum fra og sender stillingen tilbake til en tapsposisjon. Den vanskelige datamaskinen tar dette trekket hver gang; «Hint» oppgir multiplumet som skal trekkes fra, og forklarer betingelsen for forholdet; hvis det største tallet nettopp er et helt multiplum av det minste, minner hintet deg på å trekke rett ned til 0 og vinne. Antall hint: Lett 3, Normal 2, Vanskelig 1.'
+    ],
+    ms: [
+      'Permainan Euclid: dua nombor bermula sebagai (7,2) Mudah, (12,5) Biasa, (18,5) Sukar. Setiap langkah hanya boleh menolak sebarang gandaan positif nombor yang lebih kecil daripada nombor yang lebih besar (boleh tolak 1 kali, 2 kali... sehingga hasilnya bukan negatif); apabila salah satu nombor ditolak menjadi 0, pemain yang membuat langkah itu terus menang',
+      'Kawalan: antara muka menyenaraikan semua butang gandaan sah semasa (contohnya “Tolak 1 kali”, “Tolak 2 kali”); tekan satu butang untuk menyelesaikan satu langkah dan komputer kemudian membalas. Apabila nombor ditolak menjadi 0, keputusan dikira: anda menolak ke 0 → lulus (100 mata); komputer menolak ke 0 → anda kalah pusingan ini, dan mata = bilangan langkah yang anda buat dalam pusingan ini × 10. “Mula semula” memulakan permainan baharu.',
+      'Mengapa ia berkaitan dengan nisbah emas? Apabila dua nombor tidak sama dan nombor besar / nombor kecil < φ (φ≈1.618), ia ialah kedudukan kalah: pada masa itu hanya boleh menolak 1 kali, dan itu akan menyerahkan kedudukan menang kepada lawan; asalkan nombor besar / nombor kecil ≥ φ, sentiasa ada satu langkah menolak gandaan tertentu untuk mengembalikan kedudukan kepada kedudukan kalah. Komputer Sukar sentiasa membuat langkah ini; “Petunjuk” memberikan gandaan yang patut ditolak dan menerangkan syarat nisbah; jika nombor besar tepat merupakan gandaan integer nombor kecil, petunjuk mengingatkan anda supaya terus menolak ke 0 untuk menang. Bilangan petunjuk: Mudah 3, Biasa 2, Sukar 1.'
+    ],
+    el: [
+      'Το παιχνίδι του Ευκλείδη: δύο αριθμοί ξεκινούν ως (7,2) Εύκολο, (12,5) Κανονικό, (18,5) Δύσκολο. Κάθε κίνηση αφαιρεί από τον μεγαλύτερο οποιοδήποτε θετικό πολλαπλάσιο του μικρότερου (1 φορά, 2 φορές... μέχρι το αποτέλεσμα να μη είναι αρνητικό)· όταν ένας αριθμός γίνει 0, ο παίκτης που έκανε αυτή την κίνηση κερδίζει αμέσως',
+      'Χειρισμός: η οθόνη εμφανίζει όλα τα τρέχοντα έγκυρα κουμπιά πολλαπλασίου (π.χ. «Αφαίρεση 1 φορά», «Αφαίρεση 2 φορές»)· πατήστε ένα κουμπί για να κάνετε μια κίνηση και ο υπολογιστής απαντά στη συνέχεια. Όταν ένας αριθμός γίνει 0 γίνεται ο απολογισμός: αν τον μηδενίσετε εσείς → νίκη (100 πόντοι)· αν τον μηδενίσει ο υπολογιστής → χάνετε αυτόν τον γύρο και η βαθμολογία = οι κινήσεις σας × 10. Η «Επανεκκίνηση» ξεκινά νέο παιχνίδι.',
+      'Γιατί σχετίζεται με τη χρυσή αναλογία; Όταν οι δύο αριθμοί είναι άνισοι και ο μεγάλος / ο μικρός < φ (φ≈1.618), είναι θέση ήττας: τότε μπορείτε μόνο να αφαιρέσετε 1 φορά, κάτι που δίνει τη θέση νίκης στον αντίπαλο· όσο ο μεγάλος / ο μικρός ≥ φ, υπάρχει πάντα κίνηση αφαίρεσης κάποιου πολλαπλασίου που επιστρέφει τη θέση σε θέση ήττας. Ο υπολογιστής στο Δύσκολο κάνει πάντα αυτή την κίνηση· η «Υπόδειξη» δίνει το πολλαπλάσιο που πρέπει να αφαιρεθεί και εξηγεί τη συνθήκη του λόγου· αν ο μεγάλος είναι ακριβώς ακέραιο πολλαπλάσιο του μικρού, η υπόδειξη σας λέει να αφαιρέσετε κατευθείαν ως το 0 για να κερδίσετε. Αριθμός υποδείξεων: Εύκολο 3, Κανονικό 2, Δύσκολο 1.'
     ]
   },
   'goofspiel': {
@@ -34788,6 +39070,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Budkrig (Goofspiel, rent strategispill med kort): Hver spiller har budkort 1..N, og premiekortene 1..N stokkes og vendes én per runde. Hver runde legger begge parter hemmelig én ubrukt budkort: høyeste bud vinner rundens premiepoeng, uavgjort gir ingen poeng til noen, og brukte budkort kastes. Etter N runder vinner den med høyest poengsum; uavgjort teller ikke som seier. Vanskelighetsgrad: Lett N=5 / 3 hint / datamaskinen byr tilfeldig; Normal N=7 / 2 hint / datamaskinen byr kortet nærmest rundens premieverdi; Vanskelig N=9 / 1 hint / datamaskinen byr det kortet som ligger nærmest «rundens premie × summen av egne gjenværende budkort ÷ summen av gjenværende premier».',
       'Slik gjør du: Når det er din tur, trykker du på en «by N»-knapp for å by; deretter vises det hva du og datamaskinen bød i runden, hvem som vant premien, og den aktuelle stillingen. Hvis det ikke er siste runde, trykker du på «neste runde» for å vende det neste premiekortet. Premiekortenes rekkefølge etter størrelse og rekkefølgen de vendes i, er tilfeldig; brukte budkort kastes. Hint-knappen foreslår det kortet som er mest verdt å by i denne runden, ut fra de gjenværende kortene dine og summen av de gjenværende premiene (hvert hint bruker ett hint). «Start på nytt» starter på nytt og stokker premiekortene igjen.',
       'Liten strategi: Du må by høyere enn datamaskinen for å få premien; uavgjort gir ingen poeng til noen. Premiere med høy verdi er verdt å by høyt på, men store kort blir det færre og færre av: hvis du forventer å tape runden til datamaskinen, kan du med fordel spille det minste kortet ditt for å begrense tapet og spare de store kortene til større premier; omvendt kan du, når du har gjennomskuet mønsteret til datamaskinen, sikre deg en premie med det minste kortet som så vidt slår budet dens med én. Datamaskinen byr bare ut fra offentlig informasjon (rundens premie, summen av gjenværende premier, egne gjenværende kort) og kikker ikke på valget ditt i denne runden; hintene gir også bare forslag ut fra dine egne gjenværende kort og avslører ikke hva datamaskinen hemmelig byr.'
+    ],
+    ms: [
+      'Peperangan bidaan (Goofspiel, permainan kad strategi tulen): setiap pemain mempunyai kad bidaan 1..N, dan kad hadiah 1..N dikocok dan dibuka satu per pusingan. Setiap pusingan, kedua-dua pihak secara rahsia mengeluarkan satu kad bidaan yang belum digunakan: bidaan tertinggi memenangi mata hadiah pusingan itu, seri bermakna kedua-dua pihak tidak mendapat mata, dan kad bidaan yang digunakan dibuang. Selepas N pusingan, jumlah mata tertinggi menang; seri tidak dikira menang. Tahap kesukaran: Mudah N=5 / 3 petunjuk / komputer membida secara rawak; Biasa N=7 / 2 petunjuk / komputer mengeluarkan kad paling hampir dengan nilai hadiah pusingan ini; Sukar N=9 / 1 petunjuk / komputer mengambil kad yang paling hampir dengan “hadiah pusingan × jumlah kad bidaan sendiri yang tinggal ÷ jumlah hadiah yang tinggal”',
+      'Kawalan: pada giliran anda, tekan satu butang “Bida N” untuk membuat bidaan; selepas itu dipaparkan apa yang anda dan komputer bida pada pusingan ini, siapa yang memenangi hadiah, dan skor semasa. Jika bukan pusingan terakhir, tekan “Pusingan seterusnya” untuk membuka kad hadiah berikutnya. Susunan saiz kad hadiah dan susunan pembukaannya adalah rawak; kad bidaan yang digunakan terus dibuang. Butang petunjuk akan mencadangkan kad yang paling berbaloi dibida pada pusingan ini berdasarkan kad yang tinggal pada anda dan jumlah hadiah yang tinggal (setiap kali menggunakan satu petunjuk). “Mula semula” memulakan semula dan mengocok semula kad hadiah.',
+      'Strategi ringkas: anda perlu membida lebih tinggi daripada komputer untuk mendapat hadiah, dan seri tidak memberi mata kepada mana-mana pihak. Hadiah bernilai tinggi berbaloi dibida tinggi, tetapi kad besar semakin berkurang: jika anda menjangka akan kalah kepada komputer pada pusingan ini, tidak salah mengeluarkan kad terkecil untuk mengurangkan kerugian dan menyimpan kad besar untuk hadiah yang lebih besar; sebaliknya, setelah memahami corak komputer, anda boleh merampas hadiah dengan kad terkecil yang lebih tinggi satu tahap daripadanya. Komputer hanya membida berdasarkan maklumat awam (hadiah pusingan ini, jumlah hadiah yang tinggal, kad sendiri yang tinggal) dan tidak akan mengintip pilihan anda pada pusingan ini; petunjuk juga hanya memberi cadangan berdasarkan kad anda sendiri yang tinggal dan tidak akan mendedahkan apa yang akan dibida komputer secara rahsia.'
+    ],
+    el: [
+      'Πόλεμος προσφορών (Goofspiel, παιχνίδι καρτών καθαρής στρατηγικής): κάθε παίκτης έχει κάρτες προσφοράς 1..N και οι κάρτες βραβείου 1..N ανακατεύονται και αποκαλύπτονται μία ανά γύρο. Σε κάθε γύρο και οι δύο παίζουν κρυφά μία αχρησιμοποίητη κάρτα προσφοράς: η υψηλότερη προσφορά κερδίζει τους πόντους του βραβείου του γύρου, η ισοπαλία δεν δίνει πόντους σε κανέναν και οι χρησιμοποιημένες κάρτες πετιούνται. Μετά από N γύρους, κερδίζει όποιος έχει μεγαλύτερο σύνολο· η ισοπαλία δεν είναι νίκη. Δυσκολία: Εύκολο N=5 / 3 υποδείξεις / ο υπολογιστής προσφέρει τυχαία· Κανονικό N=7 / 2 υποδείξεις / ο υπολογιστής παίζει την κάρτα πιο κοντά στην αξία του βραβείου του γύρου· Δύσκολο N=9 / 1 υπόδειξη / ο υπολογιστής παίζει την κάρτα πιο κοντά στο «βραβείο γύρου × άθροισμα δικών του υπόλοιπων καρτών προσφοράς ÷ άθροισμα υπόλοιπων βραβείων»',
+      'Χειρισμός: στη σειρά σας πατήστε ένα κουμπί «Προσφορά N» για να κάνετε την προσφορά σας· έπειτα εμφανίζονται τι έπαιξαν εσείς και ο υπολογιστής στον γύρο, ποιος κέρδισε το βραβείο και το τρέχον σκορ. Αν δεν είναι ο τελευταίος γύρος, πατήστε «Επόμενος γύρος» για να αποκαλυφθεί η επόμενη κάρτα βραβείου. Η σειρά μεγέθους των καρτών βραβείου και η σειρά αποκάλυψης είναι τυχαίες· οι χρησιμοποιημένες κάρτες προσφοράς πετιούνται. Το κουμπί υπόδειξης προτείνει την καλύτερη κάρτα για αυτόν τον γύρο με βάση τις υπόλοιπες κάρτες σας και το άθροισμα των υπόλοιπων βραβείων (κάθε υπόδειξη καταναλώνει μία χρήση). Η «Επανεκκίνηση» ξεκινά από την αρχή και ανακατεύει ξανά τις κάρτες βραβείου.',
+      'Μικρή στρατηγική: πρέπει να προσφέρετε περισσότερο από τον υπολογιστή για να πάρετε το βραβείο, και η ισοπαλία δεν δίνει πόντους σε κανέναν. Τα βραβεία υψηλής αξίας αξίζουν υψηλή προσφορά, αλλά οι μεγάλες κάρτες λιγοστεύουν: αν περιμένετε να χάσετε από τον υπολογιστή σε αυτόν τον γύρο, μπορείτε να παίξετε τη μικρότερη κάρτα για να περιορίσετε τη ζημιά και να κρατήσετε τις μεγάλες για μεγαλύτερα βραβεία· αντίστροφα, αφού διαβάσετε το μοτίβο του υπολογιστή, μπορείτε να πάρετε ένα βραβείο με τη μικρότερη κάρτα που τον ξεπερνά κατά ένα. Ο υπολογιστής προσφέρει μόνο με βάση δημόσιες πληροφορίες (το βραβείο του γύρου, το άθροισμα των υπόλοιπων βραβείων, τις δικές του υπόλοιπες κάρτες) και δεν κρυφοκοιτάει την επιλογή σας· ούτε η υπόδειξη αποκαλύπτει τι θα προσφέρει κρυφά ο υπολογιστής, μόνο προτείνει με βάση τις δικές σας υπόλοιπες κάρτες.'
     ]
   },
   'hearts': {
@@ -34870,6 +39162,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hjerter (Hearts, variant uten overføring): 4 spillere (du + 3 datamaskiner), 52 kort, 13 kort til hver og i alt 13 stikk. I hvert stikk legger hver spiller ett kort, og man må følge fargen som ble spilt ut; har man ikke den fargen, kan man kaste et vilkårlig kort. Hver hjerter gir 1 straffpoeng, spardame gir 13; jo færre straffpoeng, jo bedre.',
       'Spesielle regler: Spilleren med ♣2 spiller ♣2 ut i første stikk; i første stikk kan man ikke spille hjerter eller spardame (unntatt når man bare har straffpoengkort igjen). Hjerter kan først spilles ut etter at de er blitt »brutt« ved å bli kastet én gang (hvis du bare har hjerter igjen, er det tillatt). Hvis samme spiller samler alle 13 hjerterne og spardame (de opprinnelige 26 poengene), utløses »å samle alle tretten«: vedkommende får 0 poeng, og de tre andre får 26 poeng hver.',
       'Styring og poeng: Øverst vises aktuelt stikknummer, dine løpende straffpoeng og antall hint. Du kan bare trykke på kort når det er din tur: lyse lilla kort er lovlige å spille, grå kort kan du ikke spille akkurat nå (du må følge den utspilte fargen osv.). «Hint» foreslår med samme strategi som den vanskelige datamaskinen hvilket kort du bør spille i denne hånden, og forklarer hvorfor (følge, kaste eller spille ut); antall: Lett 3 / Normal 2 / Vanskelig 1. «Start på nytt» deler ut nye kort. Etter 13 stikk vinner den med færrest straffpoeng, og delt laveste teller også som klart; poengsum = max(20, 100 − 5 × dine endelige straffpoeng). Datamaskinen spiller bare ut fra sin egen hånd og de offentlige kortene, den kikker ikke i kortene dine.'
+    ],
+    ms: [
+      'Hearts (varian tanpa menghantar kad): 4 pemain (anda + 3 komputer), 52 kad dengan 13 kad setiap orang, sejumlah 13 helah. Setiap helah, setiap pemain mengeluarkan satu kad dan mesti mengikut daun kad pertama; jika tiada daun itu, boleh membuang mana-mana kad. Setiap hati dikenakan penalti 1 mata dan Q sekop dikenakan penalti 13 mata; penalti yang lebih rendah lebih baik.',
+      'Peraturan khas: pemain yang memegang ♣2 memulakan helah pertama dengan ♣2; pada helah pertama tidak boleh mengeluarkan hati atau Q sekop (kecuali jika tangan hanya ada kad penalti). Hati hanya boleh dimainkan sebagai kad pembuka selepas ia pernah “dipecahkan” dengan dibuang sekali (dibenarkan jika anda hanya ada hati). Jika orang yang sama mengumpul kesemua 13 hati dan Q sekop (26 mata asal), “mengumpul tiga belas” dicetuskan: dia mendapat 0 mata dan tiga pemain lain masing-masing mendapat 26 mata.',
+      'Kawalan dan mata: bahagian atas memaparkan nombor helah semasa, penalti langsung anda dan bilangan petunjuk. Anda hanya boleh menekan kad pada giliran anda: kad ungu terang ialah kad sah untuk dimainkan, kad kelabu ialah kad yang tidak boleh dimainkan pada masa ini (mesti mengikut daun pertama dan kekangan lain). “Petunjuk” menggunakan strategi yang sama dengan komputer Sukar untuk mencadangkan kad yang perlu dimainkan pada tangan ini berserta sebab (mengikut, membuang atau membuka), dengan bilangan Mudah 3 / Biasa 2 / Sukar 1; “Mula semula” mengagihkan kad semula. Selepas 13 helah, pemain dengan penalti terendah menang, dan seri pada tempat terendah juga dikira lulus; mata = max(20, 100 − 5 × penalti akhir anda). Komputer hanya bermain berdasarkan kad di tangannya sendiri dan permainan awam, tanpa mengintip kad anda.'
+    ],
+    el: [
+      'Χαρτιά (Hearts, παραλλαγή χωρίς πάσα): 4 παίκτες (εσείς + 3 υπολογιστές), 52 κάρτες με 13 κάρτες ο καθένας, συνολικά 13 λεβέ. Σε κάθε λεβέ ο καθένας παίζει μία κάρτα και πρέπει να ακολουθήσει το χρώμα της πρώτης κάρτας· αν δεν έχει αυτό το χρώμα μπορεί να πετάξει όποια κάρτα θέλει. Κάθε κούπα έχει ποινή 1 πόντο και η ντάμα μπαστούνι ποινή 13 πόντους· όσο λιγότεροι οι πόντοι ποινής τόσο καλύτερα.',
+      'Ειδικοί κανόνες: ο παίκτης που κρατά το ♣2 ανοίγει το πρώτο λεβέ με ♣2· στο πρώτο λεβέ δεν επιτρέπεται κούπα ή ντάμα μπαστούνι (εκτός αν έχει μόνο κάρτες ποινής). Οι κούπες μπορούν να ανοιχθούν μόνο αφού «σπάσουν» πετώντας μία φορά κούπα (επιτρέπεται αν έχετε μόνο κούπες). Αν ο ίδιος παίκτης μαζέψει και τις 13 κούπες και τη ντάμα μπαστούνι (αρχικά 26 πόντοι), ενεργοποιείται το «μαζεύω δεκατρείς»: παίρνει 0 πόντους και οι άλλοι τρεις παίρνουν 26 πόντους ο καθένας.',
+      'Χειρισμός και βαθμολογία: το πάνω μέρος δείχνει τον αριθμό του τρέχοντος λεβέ, τους ζωντανούς πόντους ποινής σας και τις υπόλοιπες υποδείξεις. Μπορείτε να πατήσετε κάρτα μόνο στη σειρά σας: οι φωτεινές μωβ κάρτες είναι νόμιμες, οι γκρι δεν επιτρέπονται τώρα (υποχρέωση να ακολουθήσετε το πρώτο χρώμα κ.λπ.). Η «Υπόδειξη» προτείνει κάρτα με την ίδια στρατηγική με τον υπολογιστή στο Δύσκολο και εξηγεί τον λόγο (ακολούθηση, πέταμα ή άνοιγμα), με χρήσεις Εύκολο 3 / Κανονικό 2 / Δύσκολο 1· η «Επανεκκίνηση» μοιράζει ξανά. Μετά από 13 λεβέ κερδίζει ο παίκτης με τη μικρότερη ποινή, και ισοπαλία στην τελευταία θέση επίσης περνά· πόντοι = max(20, 100 − 5 × τελική ποινή σας). Ο υπολογιστής παίζει μόνο με βάση το χέρι του και τη δημόσια κατάσταση του παιχνιδιού, χωρίς να κρυφοκοιτάει τις κάρτες σας.'
     ]
   },
   'kayles': {
@@ -34952,6 +39254,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Reglene: En rad på 13 bowlingkjegler, nummerert 1..13 fra venstre mot høyre. Du og datamaskinen bytter på å kaste: hver gang kan du velte 1 kjegle som fortsatt står, eller 2 tilstøtende kjegler som fortsatt står (står det en felt kjegle mellom, er de ikke tilstøtende). Den som velter den siste kjeglen, vinner — det finnes verken uavgjort eller andre måter å få poeng på.',
       'Styring og vanskelighetsgrad: Når det er din tur, listes alle lovlige kast nederst: enkeltkjegle «velte 5» eller tilstøtende par «velte 8+9», trykk én gang for å utføre. Øverst vises antall veltede kjegler, aktuell tur og antall hint; «Hint» gir det beste trekket ut fra den vanskelige analysens eksakte beregning og forklarer hvorfor; «Start på nytt» starter på nytt. På Lett spiller datamaskinen helt tilfeldig (3 hint); på Normal er datamaskinen grådig: finnes det to tilstøtende kjegler, velter den paret lengst til venstre, ellers den ene kjeglen lengst til venstre (2 hint); på Vanskelig bruker datamaskinen og hintene Sprague–Grundy-verdier (1 hint).',
       'Strategi og poeng: Del kjeglene som fortsatt står, opp i sammenhengende segmenter. For et segment med lengden n finnes en fast SG-verdi g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Hele stillingens SG-verdi er XOR-summen (xor) av segmentenes g-verdier. XOR-sum 0 er en «tapsposisjon»: står man overfor 0, taper man til slutt hvis motstanderen ikke gjør feil. Ved start har de 13 kjeglene SG-verdien 1, så den som begynner, har et vinnende trekk — å velte kjegle 3, 5, 7, 9 eller 11 etterlater 0 til motstanderen (det vanskelige hintet velger den 3. kjeglen lengst til venstre). Etter hvert trekk skal du prøve å etterlate xor 0 til motstanderen; finnes det ikke et slikt trekk, velger du trekket som gir motstanderen den minste xoren. Seier gir 100 poeng, tap gir 20 poeng.'
+    ],
+    ms: [
+      'Peraturan: 13 pin boling dalam satu baris, bernombor 1..13 dari kiri ke kanan. Anda dan komputer bergilir-gilir: setiap giliran boleh menjatuhkan 1 pin yang masih berdiri, atau 2 pin berdiri yang bersebelahan (jika dipisahkan oleh pin yang sudah jatuh, ia tidak dikira bersebelahan). Sesiapa yang menjatuhkan pin terakhir menang - tiada seri dan tiada cara lain untuk mendapat mata.',
+      'Kawalan dan tahap kesukaran: pada giliran anda, semua langkah sah semasa disenaraikan di bawah: satu pin “Jatuhkan 5” atau sepasang pin bersebelahan “Jatuhkan 8+9”; tekan sekali untuk melaksanakannya. Bahagian atas menunjukkan bilangan pin yang telah jatuh, giliran semasa dan bilangan petunjuk; “Petunjuk” memberikan langkah terbaik mengikut analisis tepat tahap Sukar berserta penjelasan; “Mula semula” memulakan semula. Komputer Mudah memilih secara rawak sepenuhnya (3 petunjuk); komputer Biasa bersifat tamak: jika ada dua pin bersebelahan, jatuhkan pasangan paling kiri, jika tidak jatuhkan satu pin paling kiri (2 petunjuk); komputer Sukar dan petunjuk menggunakan nilai Sprague–Grundy (1 petunjuk).',
+      'Strategi dan mata: pecahkan pin yang masih berdiri kepada segmen berturutan; setiap segmen dengan panjang n mempunyai nilai SG tetap g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Nilai SG keseluruhan kedudukan ialah hasil XOR bagi nilai g setiap segmen. XOR 0 ialah “kedudukan kalah”: sesiapa yang mendapat giliran berhadapan 0 akan akhirnya kalah asalkan lawan tidak membuat kesilapan. Pada permulaan, nilai SG bagi 13 pin ialah 1, jadi pemain pertama mempunyai langkah menang - menjatuhkan pin ke-3, ke-5, ke-7, ke-9 atau ke-11 semuanya boleh meninggalkan 0 kepada lawan (petunjuk Sukar akan memilih pin ke-3 yang paling kiri). Selepas setiap langkah, cuba tinggalkan XOR 0 kepada lawan; jika tiada langkah sedemikian, pilih langkah yang memberikan XOR terkecil kepada lawan. Menang mendapat 100 mata, kalah mendapat 20 mata.'
+    ],
+    el: [
+      'Κανόνας: 13 κορύνες μπόουλινγκ σε μια σειρά, αριθμημένες 1..13 από αριστερά προς δεξιά. Εσείς και ο υπολογιστής εναλλάσσεστε: σε κάθε σειρά μπορείτε να ρίξετε 1 όρθια κορύνα ή 2 γειτονικές όρθιες κορύνες (αν τις χωρίζει πεσμένη κορύνα δεν θεωρούνται γειτονικές). Όποιος ρίξει την τελευταία κορύνα κερδίζει - δεν υπάρχουν ισοπαλίες ούτε άλλος τρόπος βαθμολόγησης.',
+      'Χειρισμός και δυσκολία: στη σειρά σας, στο κάτω μέρος εμφανίζονται όλες οι τρέχουσες νόμιμες κινήσεις: μία κορύνα «Ρίξε 5» ή δύο γειτονικές «Ρίξε 8+9»· πατήστε μία φορά για να εκτελεστεί. Το πάνω μέρος δείχνει πόσες κορύνες έχουν πέσει, τη σειρά και τον αριθμό υποδείξεων· η «Υπόδειξη» δίνει την καλύτερη κίνηση με την ακριβή ανάλυση του Δύσκολου και την εξηγεί· η «Επανεκκίνηση» ξεκινά από την αρχή. Ο υπολογιστής στο Εύκολο παίζει εντελώς τυχαία (3 υποδείξεις)· στο Κανονικό είναι άπληστος: αν υπάρχει γειτονικό ζευγάρι ρίχνει το αριστερότερο ζευγάρι, αλλιώς την αριστερότερη μονή κορύνα (2 υποδείξεις)· στο Δύσκολο ο υπολογιστής και οι υποδείξεις χρησιμοποιούν τιμές Sprague–Grundy (1 υπόδειξη).',
+      'Στρατηγική και βαθμολογία: χωρίστε τις όρθιες κορύνες σε συνεχόμενα τμήματα· κάθε τμήμα μήκους n έχει σταθερή τιμή SG g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Η τιμή SG ολόκληρης της θέσης είναι το XOR των τιμών g των τμημάτων. XOR 0 είναι «θέση ήττας»: όποιος βρεθεί αντιμέτωπος με 0 θα χάσει τελικά αν ο αντίπαλος δεν κάνει λάθος. Στην αρχή, η τιμή SG των 13 κορυνών είναι 1, άρα ο πρώτος παίκτης έχει κερδισμένη κίνηση - ρίχνοντας την κορύνα 3, 5, 7, 9 ή 11 αφήνει 0 στον αντίπαλο (η υπόδειξη στο Δύσκολο επιλέγει την αριστερότερη, την 3). Μετά από κάθε κίνηση, προσπαθήστε να αφήσετε XOR 0 στον αντίπαλο· αν δεν υπάρχει τέτοια κίνηση, επιλέξτε αυτή που δίνει στον αντίπαλο το μικρότερο XOR. Νίκη = 100 πόντοι, ήττα = 20 πόντοι.'
     ]
   },
   'chopsticks': {
@@ -35034,6 +39346,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Reglene: Begge parter har to hender, og hver hånd starter med 1. På skift: Angrep — berør en av motstanderens levende hender med en av dine levende hender; den berørte hånden legger til antallet fingre på hånden din, og når den når 5 eller mer, dør den og blir 0; Splitt — når begge hender er levende, kan du omfordele det samlede antallet fingre i to hender som hver har minst 1 og høyst 4 (for eksempel 2+2 → 1+3, 2+3 → 1+4); et resultat som er identisk med det nåværende, teller ikke som et trekk. Døde hender kan verken angripe, angripes eller gjenopplives ved å splitte. Den som har begge hendene døde, taper; trekket som dreper begge motstanderens hender, vinner med en gang. Hvis samme stilling (samme part har turen, alle fire hender identiske) opptrer for tredje gang, er det remis.',
       'Styring og vanskelighetsgrad: Når det er din tur, listes alle lovlige trekk nederst: A→B betyr at du bruker A-hånden din til å slå motstanderens B-hånd, og ⇄x+y betyr splitt i x og y; trykk på knappen for å utføre. Øverst vises begge parters fingerantall (0 = død hånd), aktuell tur og antall hint. På Lett velger datamaskinen et tilfeldig lovlig trekk (3 hint); på Normal er datamaskinen grådig: hvis den kan slå én av motstanderens hender i hjel, dreper den først den med høyest verdi (slik at motstanderens gjenværende sum blir minst mulig), ellers følger den en fast rekkefølge (først angrep, så splitt, minste verdier først) (2 hint); på Vanskelig og i hintene brukes fullstendig eksakt baklengsberegning av seier/tap (1 hint). «Hint» forklarer om motstanderen er dømt til å tape eller fortsatt kan vinne etter dette trekket; «Start på nytt» starter på nytt.',
       'Strategi og poeng: Alle 225 lovlige stillinger (hver spillers to hender sortert fra minst til størst, verdier 0–4) kan deles inn i vinner- eller tapsposisjoner, og det finnes ingen teoretisk remis: 160 vinnerposisjoner og 65 tapsposisjoner. Åpningen (1,1) mot (1,1) er en tapsposisjon: den som begynner, har bare 1→1, hvoretter motstanderen har et vinnende svar — så den vanskelige datamaskinen vinner når den begynner; vil du oppleve en seier, kan du velge Normal eller Lett datamaskin. Nøkkelideen: prøv hver gang å etterlate en tapsposisjon til motstanderen; i tapsposisjoner velger du trekket som er mest gjenstridig. Seier gir 100 poeng; tap eller remis etter tredobbelt gjentakelse gir 20 poeng.'
+    ],
+    ms: [
+      'Peraturan: setiap pihak mempunyai dua tangan, masing-masing bermula dengan 1. Bergilir-gilir: Serang - sentuh satu tangan lawan dengan satu tangan hidup anda; tangan yang disentuh ditambah dengan nilai tangan anda, dan jika mencapai 5 atau lebih ia mati dan menjadi 0; Belah - apabila kedua-dua tangan masih hidup, jumlah jari kedua-dua tangan boleh dibahagikan semula kepada dua tangan yang masing-masing sekurang-kurangnya 1 dan paling banyak 4 (contohnya 2+2 boleh dibahagikan kepada 1+3, 2+3 boleh dibahagikan kepada 1+4); keputusan yang sama dengan semasa tidak dikira satu langkah. Tangan mati tidak boleh menyerang, tidak boleh diserang dan tidak boleh dihidupkan semula melalui pembahagian. Pemain yang kedua-dua tangannya mati kalah; langkah yang menyebabkan kedua-dua tangan lawan mati terus menang. Jika kedudukan yang sama (pihak yang sama bergerak, keempat-empat tangan sama) muncul untuk kali ketiga, ia seri.',
+      'Kawalan dan tahap kesukaran: pada giliran anda, semua langkah sah disenaraikan di bawah: A→B bermaksud menggunakan tangan A anda untuk memukul tangan B lawan, ⇄x+y bermaksud membahagikan kepada x dan y; tekan butang untuk melaksanakannya. Bahagian atas menunjukkan nilai jari kedua-dua pihak (0 = tangan mati), giliran semasa dan bilangan petunjuk. Komputer Mudah memilih langkah sah secara rawak (3 petunjuk); komputer Biasa bersifat tamak: jika boleh mematikan satu tangan lawan, ia mengutamakan mematikan tangan yang bernilai tertinggi (menjadikan jumlah nilai tangan lawan yang tinggal paling kecil), jika tidak ia mengikut urutan tetap (serang dahulu, kemudian belah, nilai kecil diutamakan) (2 petunjuk); tahap Sukar dan petunjuk menggunakan analisis undur menang/kalah yang lengkap dan tepat (1 petunjuk). “Petunjuk” menerangkan sama ada lawan pasti kalah atau masih boleh menang selepas langkah ini; “Mula semula” memulakan semula.',
+      'Strategi dan mata: kesemua 225 kedudukan sah (dua tangan setiap pemain disusun dari kecil ke besar, nilai 0–4) boleh dibahagikan kepada kedudukan menang atau kedudukan kalah, tanpa seri teori: 160 kedudukan menang dan 65 kedudukan kalah. Permulaan (1,1) lawan (1,1) ialah kedudukan kalah: pemain pertama hanya ada satu langkah 1→1, selepas itu lawan mempunyai balasan yang pasti menang - jadi komputer Sukar pasti menang jika bermain dahulu; untuk merasai kemenangan, anda boleh memilih komputer Biasa atau Mudah. Idea utama: setiap kali cuba tinggalkan kedudukan kalah kepada lawan; dalam kedudukan kalah, pilih langkah yang paling degil. Menang 100 mata, kalah atau seri kerana pengulangan tiga kali 20 mata.'
+    ],
+    el: [
+      'Κανόνες: κάθε παίκτης έχει δύο χέρια, το καθένα ξεκινά με 1. Εναλλάξ: Επίθεση - αγγίξτε ένα ζωντανό χέρι του αντιπάλου με ένα δικό σας ζωντανό χέρι· το χέρι που αγγίχθηκε προσθέτει την τιμή του δικού σας χεριού και αν φτάσει 5 ή περισσότερο πεθαίνει και γίνεται 0· Μοίρασμα - όταν και τα δύο χέρια είναι ζωντανά, το συνολικό άθροισμα των δακτύλων μπορεί να ξαναμοιραστεί σε δύο χέρια με τουλάχιστον 1 και το πολύ 4 το καθένα (π.χ. 2+2 μπορεί να γίνει 1+3, 2+3 μπορεί να γίνει 1+4)· αποτέλεσμα ίδιο με το τρέχον δεν μετράει ως κίνηση. Τα νεκρά χέρια δεν επιτίθενται, δεν δέχονται επίθεση και δεν ανασταίνονται με μοίρασμα. Ο παίκτης με νεκρά και τα δύο χέρια χάνει· η κίνηση που σκοτώνει και τα δύο χέρια του αντιπάλου κερδίζει αμέσως. Αν η ίδια θέση (ίδιος παίκτης να παίζει, και τα τέσσερα χέρια ίδια) εμφανιστεί για τρίτη φορά, είναι ισοπαλία.',
+      'Χειρισμός και δυσκολία: στη σειρά σας, στο κάτω μέρος εμφανίζονται όλες οι νόμιμες κινήσεις: A→B σημαίνει χρησιμοποιείς το χέρι A σου για να χτυπήσεις το χέρι B του αντιπάλου, ⇄x+y σημαίνει μοίρασμα σε x και y· πατήστε το κουμπί για να εκτελεστεί. Το πάνω μέρος δείχνει τις τιμές των χεριών και των δύο παικτών (0 = νεκρό χέρι), τη σειρά και τον αριθμό υποδείξεων. Το Εύκολο επιλέγει τυχαία νόμιμη κίνηση (3 υποδείξεις)· το Κανονικό είναι άπληστος: αν μπορεί να σκοτώσει ένα χέρι του αντιπάλου, προτεραιοποιεί να σκοτώσει το χέρι με τη μεγαλύτερη αξία (ελαχιστοποιώντας το άθροισμα των υπόλοιπων χεριών του αντιπάλου), αλλιώς ακολουθεί σταθερή σειρά (πρώτα επίθεση, μετά μοίρασμα, μικρότερες τιμές πρώτες) (2 υποδείξεις)· το Δύσκολο και οι υποδείξεις χρησιμοποιούν πλήρη και ακριβή ανάδρομη ανάλυση νίκης/ήττας (1 υπόδειξη). Η «Υπόδειξη» εξηγεί αν μετά από αυτή την κίνηση ο αντίπαλος είναι καταδικασμένος ή μπορεί ακόμη να κερδίσει· η «Επανεκκίνηση» ξεκινά από την αρχή.',
+      'Στρατηγική και βαθμολογία: και οι 225 νόμιμες θέσεις (τα δύο χέρια κάθε παίκτη ταξινομημένα από μικρότερο σε μεγαλύτερο, τιμές 0–4) χωρίζονται σε θέσεις νίκης ή ήττας, χωρίς θεωρητικές ισοπαλίες: 160 θέσεις νίκης και 65 θέσεις ήττας. Η αρχική θέση (1,1) εναντίον (1,1) είναι θέση ήττας: ο πρώτος έχει μόνο την κίνηση 1→1 και μετά ο αντίπαλος έχει απάντηση που κερδίζει - άρα ο υπολογιστής στο Δύσκολο κερδίζει ως πρώτος· για να νιώσετε τη νίκη, επιλέξτε υπολογιστή Κανονικό ή Εύκολο. Κεντρική ιδέα: κάθε φορά προσπαθήστε να αφήσετε θέση ήττας στον αντίπαλο· μέσα σε θέση ήττας επιλέξτε την πιο επίμονη κίνηση. Νίκη 100 πόντοι, ήττα ή ισοπαλία από τριπλή επανάληψη 20 πόντοι.'
     ]
   },
   'treblecross': {
@@ -35141,6 +39463,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Reglene: 12 ruter i en rad (nummerert 1–12 fra venstre mot høyre). De to spillerne bytter på å skrive X i tomme ruter — begge skriver X, og brukte ruter kan ikke brukes igjen. Den som etter trekket sitt får tre ruter på rad i vannrett retning til å være X (XXX), vinner med en gang. Før alle 12 rutene er fylt, må det nødvendigvis oppstå tre X-er på rad (det lengste man kan fylle uten tre på rad, er 8 X-er pluss 4 tomme ruter), så spillet ender ikke uavgjort.',
       'Styring og vanskelighetsgrad: Når det er din tur, trykker du på en vilkårlig tom rute med et tall for å sette X; etter trekket viser ruten X. Øverst vises antall spilte trekk, aktuell tur og antall hint; «Hint» gir et trekk ut fra den vanskelige analysens eksakte beregning og forklarer hvorfor; «Start på nytt» starter på nytt. På Lett setter datamaskinen X tilfeldig (3 hint); på Normal vinner datamaskinen med en gang hvis den kan lage tre på rad, ellers velger den helst den ruten hvor motstanderen etterpå har færrest ruter som gir øyeblikkelig tre på rad (2 hint); på Vanskelig brukes eksakt W/L/D-baklengsberegning over alle 4096 tilstandene for de 12 rutene, og den vinner raskest mulig når den kan vinne, og velger ellers trekket som drøyer tapet lengst (1 hint).',
       'Strategi og poeng: Siden begge skriver X i samme rad, er det å gi bort seieren å etterlate motstanderen en tom rute der hen i neste trekk kan lage XXX. Den eksakte analysen av det tomme brettet med 12 ruter er at den som begynner, taper, og den som spiller som nummer to, vinner (optimalt spill avsluttes etter 6 trekk): uansett hvilken rute den som begynner velger, har motstanderen et vinnende svar. Spiller du med Vanskelig og har første trekk, peker hintet på det mest gjenstridige trekket; vil du oppleve den vinnende ideen, kan du velge å spille som nummer to (eller la Normal/Lett begynne). Seier gir 100 poeng, tap eller remis gir 20 poeng.'
+    ],
+    ms: [
+      'Peraturan: 12 petak dalam satu baris (bernomor 1–12 dari kiri ke kanan). Kedua-dua pemain bergilir-gilir menulis X dalam petak kosong - kedua-duanya menulis X, dan petak yang sudah ditulis tidak boleh ditulis lagi. Sesiapa yang selepas langkahnya menyebabkan tiga petak berturut-turut secara mendatar semuanya menjadi X (XXX) terus menang. Sebelum 12 petak penuh, tiga berturut-turut pasti akan muncul (susunan terpanjang tanpa tiga berturut-turut ialah 8 X ditambah 4 petak kosong), jadi permainan ini tiada seri.',
+      'Kawalan dan tahap kesukaran: pada giliran anda, tekan mana-mana petak kosong bernombor untuk meletakkan X; selepas itu petak menunjukkan X. Bahagian atas menunjukkan bilangan langkah yang telah dibuat, giliran semasa dan bilangan petunjuk; “Petunjuk” memberikan titik pendaratan mengikut analisis tepat tahap Sukar dan menerangkan sebabnya; “Mula semula” memulakan semula. Komputer Mudah meletakkan secara rawak (3 petunjuk); komputer Biasa terus menang jika boleh menyambung tiga serta-merta, jika tidak ia cuba memilih kedudukan dengan “paling sedikit petak yang membolehkan lawan menyambung tiga serta-merta selepas langkah ini” (2 petunjuk); tahap Sukar menggunakan analisis undur W/L/D yang tepat bagi kesemua 4096 keadaan 12 petak, dan menang secepat mungkin apabila pasti menang serta memilih langkah yang paling dapat melengahkan apabila pasti kalah (1 petunjuk).',
+      'Strategi dan mata: kerana kedua-dua pihak menulis X pada baris yang sama, meninggalkan kepada lawan “petak yang membolehkannya menyambung XXX pada langkah seterusnya” sama seperti menyerahkan kemenangan. Keputusan tepat bagi papan kosong 12 petak pada permulaan ialah pemain pertama kalah dan pemain kedua menang (permainan optimum tamat dalam 6 langkah): di mana sahaja pemain pertama meletakkan, pemain kedua mempunyai balasan yang pasti menang. Apabila bermain di tahap Sukar sebagai pemain pertama, petunjuk akan menunjukkan langkah yang paling degil; untuk merasai idea kemenangan, pilih menjadi pemain kedua (atau biarkan tahap Biasa/Mudah bermain dahulu). Menang mendapat 100 mata, kalah atau seri mendapat 20 mata.'
+    ],
+    el: [
+      'Κανόνας: 12 κελιά σε μια σειρά (αριθμημένα 1–12 από αριστερά προς δεξιά). Οι δύο παίκτες εναλλάσσονται γράφοντας X σε άδειο κελί - και οι δύο γράφουν X και τα χρησιμοποιημένα κελιά δεν ξαναχρησιμοποιούνται. Όποιος με την κίνησή του κάνει τρία συνεχόμενα κελιά οριζόντια να είναι όλα X (XXX) κερδίζει αμέσως. Πριν γεμίσουν τα 12 κελιά, τρία συνεχόμενα εμφανίζονται αναγκαστικά (η μεγαλύτερη διάταξη χωρίς τριάδα είναι 8 X συν 4 άδεια κελιά), άρα δεν υπάρχει ισοπαλία.',
+      'Χειρισμός και δυσκολία: στη σειρά σας πατήστε οποιοδήποτε αριθμημένο άδειο κελί για να βάλετε X· μετά το κελί δείχνει X. Το πάνω μέρος δείχνει πόσες κινήσεις έχουν γίνει, τη σειρά και τον αριθμό υποδείξεων· η «Υπόδειξη» δίνει το σημείο με την ακριβή ανάλυση του Δύσκολου και εξηγεί τον λόγο· η «Επανεκκίνηση» ξεκινά από την αρχή. Το Εύκολο παίζει τυχαία (3 υποδείξεις)· το Κανονικό κερδίζει αμέσως αν μπορεί να κάνει τριάδα, αλλιώς επιλέγει τη θέση με τα λιγότερα κελιά που επιτρέπουν στον αντίπαλο να κάνει τριάδα αμέσως μετά (2 υποδείξεις)· το Δύσκολο χρησιμοποιεί ακριβή ανάδρομη ανάλυση νίκης/ήττας/ισοπαλίας για τις 4096 καταστάσεις των 12 κελιών, κερδίζοντας όσο πιο γρήγορα γίνεται όταν είναι νικηφόρο και επιλέγοντας την πιο καθυστερητική κίνηση όταν είναι χαμένο (1 υπόδειξη).',
+      'Στρατηγική και βαθμολογία: επειδή και οι δύο γράφουν X στην ίδια σειρά, το να αφήσεις στον αντίπαλο «κελί που του επιτρέπει να σχηματίσει XXX στην επόμενη κίνηση» ισοδυναμεί με το να του χαρίσεις τη νίκη. Το ακριβές αποτέλεσμα για το άδειο ταμπλό των 12 κελιών είναι ήττα του πρώτου και νίκη του δεύτερου (η βέλτιστη παρτίδα τελειώνει σε 6 κινήσεις): όπου κι αν παίξει ο πρώτος, ο δεύτερος έχει απάντηση που κερδίζει. Αν παίξετε στο Δύσκολο ως πρώτος, η υπόδειξη δείχνει την πιο επίμονη κίνηση· για να δείτε την ιδέα της νίκης, επιλέξτε να παίξετε δεύτεροι (ή αφήστε το Κανονικό/Εύκολο να παίξει πρώτο). Νίκη 100 πόντοι, ήττα ή ισοπαλία 20 πόντοι.'
     ]
   },
   'grundy': {
@@ -35248,6 +39580,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Reglene: I starten er det bare én haug med 20 steiner. De to spillerne bytter på å velge en haug med minst 3 steiner og dele den i to positive heltall som er forskjellige (for eksempel 3→1+2, 4→1+3 (ikke 2+2), 5→1+4 eller 2+3, 20→9+11). Hauger med 1 eller 2 steiner kan ikke deles mer; den som ikke har noen haug som kan deles, taper. Spillet har ingen remis og ingen andre måter å få poeng på.',
       'Styring og vanskelighetsgrad: Øverst viser en rad ruter alle haugene — tallet på ruten er antallet steiner, og jo bredere ruten er, jo større er haugen; nedenfor vises den aktuelle stillingens SG-xor-sum. Når det er din tur, listes alle lovlige delinger nederst (for eksempel «20→9+11»), og du utfører ved å trykke én gang; «Hint» gir det beste trekket ut fra den vanskelige analysens eksakte beregning og forklarer hvorfor; «Start på nytt» starter på nytt. På Lett velger datamaskinen en tilfeldig lovlig deling (3 hint); på Normal deler datamaskinen alltid den største haugen og deler bare ut 1 (for eksempel 20→1+19, 12→1+11), deterministisk (2 hint); på Vanskelig bruker datamaskinen og hintene eksakte Sprague–Grundy-verdier (1 hint).',
       'Strategi og poeng: SG-verdien g(n) for en haug med n steiner er det minste ikke-negative heltallet som ikke opptrer som XOR-verdi av de to haugene når n deles i to forskjellige positive heltall: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; hele stillingens SG-verdi = XOR-summen av hver haugs g(h). XOR-sum 0 er en tapsposisjon (står man overfor 0, taper man til slutt hvis motstanderen ikke gjør feil). Ved start har de 20 steinene XOR-sum 0: den som begynner, taper, og den som spiller som nummer to, vinner, og etter alle 9 mulige åpningsdelinger er XOR-summen ikke 0 (8 gir 3, og 20→2+18 gir 4). Så den vanskelige datamaskinen som spiller som nummer to, vinner sikkert; har den første trekk, forteller hintet deg den mest solide motstanden, og du kan også bytte til Normal/Lett eller la datamaskinen begynne for å oppleve en seier. Etter hvert trekk skal du prøve å etterlate XOR-sum 0 til motstanderen; står det likt, velger den vanskelige datamaskinen den mest balanserte delingen. Seier gir 100 poeng, tap gir 20 poeng.'
+    ],
+    ms: [
+      'Peraturan: permainan bermula dengan hanya satu longgokan 20 biji batu. Kedua-dua pemain bergilir-gilir memilih satu longgokan yang mempunyai sekurang-kurangnya 3 biji dan membahagikannya kepada dua integer positif yang TIDAK SAMA (contohnya 3→1+2, 4→1+3 (tidak boleh 2+2), 5→1+4 atau 2+3, 20→9+11). Longgokan 1 atau 2 biji tidak boleh dibahagikan lagi; sesiapa yang mendapat giliran tanpa sebarang longgokan yang boleh dibahagikan kalah. Permainan ini tiada seri dan tiada cara lain untuk mendapat mata.',
+      'Kawalan dan tahap kesukaran: bahagian atas memaparkan semua longgokan sebagai barisan blok - nombor pada blok ialah bilangan batu, dan lebih lebar blok bermakna lebih besar longgokan; bahagian bawah memaparkan jumlah XOR SG bagi kedudukan semasa. Pada giliran anda, semua pecahan sah disenaraikan di bawah (contohnya “20→9+11”); tekan sekali untuk melaksanakannya; “Petunjuk” memberikan langkah terbaik mengikut analisis tepat tahap Sukar berserta penjelasan; “Mula semula” memulakan semula. Komputer Mudah memilih secara rawak antara pecahan sah (3 petunjuk); komputer Biasa sentiasa memecahkan longgokan terbesar dan hanya mengeluarkan 1 (contohnya 20→1+19, 12→1+11), bersifat deterministik (2 petunjuk); komputer Sukar dan petunjuk menggunakan nilai tepat Sprague–Grundy (1 petunjuk).',
+      'Strategi dan mata: nilai SG g(n) bagi setiap longgokan n biji ialah integer bukan negatif terkecil yang tidak muncul antara nilai XOR SG kedua-dua longgokan hasil pemecahan n kepada dua integer positif yang tidak sama: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; nilai SG keseluruhan kedudukan ialah hasil XOR bagi g(h) setiap longgokan. XOR 0 ialah kedudukan kalah (sesiapa yang mendapat giliran berhadapan 0 akan akhirnya kalah jika lawan tidak membuat kesilapan). Pada permulaan, XOR bagi 20 biji ialah 0: pemain pertama kalah dan pemain kedua menang, dan selepas kesemua 9 cara pecahan pembukaan, XOR tidak pernah menjadi 0 (8 cara memberi 3, dan 20→2+18 memberi 4). Jadi tahap Sukar sebagai pemain kedua boleh menang dengan pasti; sebagai pemain pertama, petunjuk memberitahu anda tentangan degil yang paling stabil, atau anda boleh menukar ke tahap Biasa/Mudah atau membiarkan komputer bermain dahulu untuk merasai kemenangan. Selepas setiap langkah, cuba tinggalkan XOR 0 kepada lawan; jika seri, tahap Sukar memilih pecahan yang lebih seimbang. Menang mendapat 100 mata, kalah mendapat 20 mata.'
+    ],
+    el: [
+      'Κανόνας: το παιχνίδι ξεκινά με έναν μόνο σωρό 20 πετρών. Οι δύο παίκτες εναλλάσσονται επιλέγοντας έναν σωρό με τουλάχιστον 3 πέτρες και τον χωρίζουν σε δύο ΑΝΙΣΟΥΣ θετικούς ακέραιους (π.χ. 3→1+2, 4→1+3 (όχι 2+2), 5→1+4 ή 2+3, 20→9+11). Οι σωροί με 1 ή 2 πέτρες δεν χωρίζονται άλλο· όποιος έχει σειρά χωρίς κανέναν σωρό να χωριστεί χάνει. Δεν υπάρχουν ισοπαλίες ούτε άλλος τρόπος βαθμολόγησης.',
+      'Χειρισμός και δυσκολία: το πάνω μέρος δείχνει όλους τους σωρούς ως σειρά μπλοκ - ο αριθμός στο μπλοκ είναι οι πέτρες και πλατύτερο μπλοκ σημαίνει μεγαλύτερος σωρός· το κάτω μέρος δείχνει το τρέχον άθροισμα XOR των SG. Στη σειρά σας, στο κάτω μέρος εμφανίζονται όλα τα νόμιμα σπασίματα (π.χ. «20→9+11»), πατήστε μία φορά για να εκτελεστεί· η «Υπόδειξη» δίνει την καλύτερη κίνηση με την ακριβή ανάλυση του Δύσκολου και την εξηγεί· η «Επανεκκίνηση» ξεκινά από την αρχή. Το Εύκολο επιλέγει τυχαία νόμιμο σπάσιμο (3 υποδείξεις)· το Κανονικό σπάει πάντα τον μεγαλύτερο σωρό βγάζοντας μόνο 1 (π.χ. 20→1+19, 12→1+11), ντετερμινιστικά (2 υποδείξεις)· το Δύσκολο και οι υποδείξεις χρησιμοποιούν τις ακριβείς τιμές Sprague–Grundy (1 υπόδειξη).',
+      'Στρατηγική και βαθμολογία: η τιμή SG g(n) για κάθε σωρό n πετρών είναι ο μικρότερος μη αρνητικός ακέραιος που δεν εμφανίζεται μεταξύ των XOR των SG των δύο σωρών που προκύπτουν από το σπάσιμο του n σε δύο άνισους θετικούς ακέραιους: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0· η τιμή SG ολόκληρης της θέσης = το XOR των g(h) όλων των σωρών. XOR 0 είναι θέση ήττας (όποιος έχει σειρά και βλέπει 0 θα χάσει τελικά αν ο αντίπαλος δεν κάνει λάθος). Στην αρχή, το XOR για τις 20 πέτρες είναι 0: ο πρώτος χάνει και ο δεύτερος κερδίζει, και μετά από όλα τα 9 σπασίματα της αρχικής θέσης το XOR δεν είναι ποτέ 0 (8 δίνουν 3 και το 20→2+18 δίνει 4). Άρα το Δύσκολο ως δεύτερος παίκτης κερδίζει σίγουρα· ως πρώτος, η υπόδειξη σας λέει την πιο σταθερή επίμονη αντίσταση, ή μπορείτε να αλλάξετε σε Κανονικό/Εύκολο ή να αφήσετε τον υπολογιστή να παίξει πρώτος για να νιώσετε τη νίκη. Μετά από κάθε κίνηση προσπαθήστε να αφήσετε XOR 0 στον αντίπαλο· σε ισοπαλία το Δύσκολο επιλέγει πιο ισορροπημένο σπάσιμο. Νίκη 100 πόντοι, ήττα 20 πόντοι.'
     ]
   },
   'pig': {
@@ -35355,6 +39697,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Reglene: Én terning, målet er 100 poeng, og du og datamaskinen bytter på å spille. Når det er din tur, kan du velge «kast terning» eller «stopp og før». Kaster du 2–6, legges øynene til turpoengsummen, og du kan kaste igjen eller stoppe og føre når som helst; kaster du 1, mister du hele turpoengsummen, og det blir datamaskinens tur. Stopp og før: turpoengsummen legges permanent til den samlede poengsummen; den første som når 100 poeng eller mer, vinner, og det finnes ingen uavgjort. Datamaskinens tur kaster/fører automatisk etter vanskelighetsgraden og følger samme regel om at 1 nullstiller.',
       'Styring og vanskelighetsgrad: Øverst vises din og datamaskinens samlede poengsum, hvem sin tur det er, og de gjenstående hintene; den store terningen i midten viser det siste kastet, og nedenfor står «turpoengsummen». Når det er din tur, trykker du på «kast terning» for å kaste én gang og på «stopp og før» for å føre (du kan ikke føre ved 0 poeng i turen); «Hint» gir et råd om å kaste eller føre med en begrunnelse; «Start på nytt» starter på nytt. De tre datamaskinnivåene bestemmer etter sin egen stoppgrense: Lett fører ved ≥10 poeng i turen (3 hint); Normal fører ved ≥15 poeng (2 hint); Vanskelig fører ved ≥20 poeng (1 hint); hvis turpoengsummen er nok til å nå 100 til sammen, fører den alltid.',
       'Strategi og poeng: Hvert kast har 1/6 sannsynlighet for å gi 1, som nullstiller alle poengene du har samlet i turen; den forventede gevinsten i øyne per kast er (2+3+4+5+6)/6 = 3,33 poeng (ved 1 er gevinsten i det kastet 0, og tapet av turens oppsparte poeng er ikke regnet med; hvis man ikke slår 1, er gjennomsnittet av de fem sidene 2–6 betinget 4 poeng). Hintet gir råd etter stoppgrensen på 20 poeng: ved ≥20 poeng i turen, eller hvis samlet poengsum pluss turens poeng allerede er ≥100, anbefales det å føre; ellers anbefales det å kaste igjen, og du får vite hvor mange poeng som mangler til 20. Lett fører tidlig og scorer langsomt; Vanskeligs stoppgrense ligger nærmere det optimale og vinner oftere i det lange løp (fast tilfeldighetstall, 400 spill: Vanskelig mot Lett ca. 73,5 %, Vanskelig mot Normal 60 %, Normal mot Lett 68,8 %). Seier gir 100 poeng, tap gir 20 poeng; hvert spill er tilfeldig og uavhengig, og start på nytt eller spill igjen begynner et nytt spill.'
+    ],
+    ms: [
+      'Peraturan: satu dadu, sasaran 100 mata, anda dan komputer bergilir-gilir. Pada giliran anda, pilih “Baling dadu” atau “Berhenti”. Jika membaling 2–6 mata: mata ditambah kepada skor giliran ini, dan anda boleh terus membaling atau berhenti pada bila-bila masa; jika membaling 1 mata: kesemua skor giliran ini terbatal dan giliran beralih kepada komputer. Berhenti: skor giliran ini ditambah secara kekal ke jumlah skor anda; yang pertama mengumpul 100 mata atau lebih menang, tiada seri. Giliran komputer membaling/berhenti secara automatik mengikut tahap kesukaran, dengan peraturan 1 dikosongkan yang sama.',
+      'Kawalan dan tahap kesukaran: bahagian atas memaparkan jumlah skor anda dan komputer, giliran dan baki petunjuk; dadu besar di tengah memaparkan mata yang baru dibaling, dan di bawahnya ialah “skor giliran ini”. Pada giliran anda, tekan “Baling dadu” untuk membaling sekali, atau “Berhenti” untuk mengunci masuk (tidak boleh berhenti jika skor giliran 0); “Petunjuk” memberikan cadangan sama ada membaling atau berhenti berserta sebab; “Mula semula” memulakan semula. Tiga tahap komputer membuat keputusan mengikut garis berhenti masing-masing: Mudah berhenti apabila skor giliran ≥10 (3 petunjuk); Biasa berhenti apabila ≥15 (2 petunjuk); Sukar berhenti apabila ≥20 (1 petunjuk); jika skor giliran sudah cukup untuk menjadikan jumlah skor mencapai 100, ia pasti berhenti.',
+      'Strategi dan mata: setiap balingan mempunyai kebarangkalian 1/6 untuk mendapat 1, yang menolkan semua skor yang telah dikumpul dalam giliran ini; jangkaan pertambahan mata setiap balingan ialah (2+3+4+5+6)/6 = 3.33 mata (apabila mendapat 1, pertambahan itu 0, belum mengambil kira kehilangan skor giliran akibat meletup; jika tidak meletup, min bersyarat bagi lima sisi 2–6 ialah 4 mata). Petunjuk memberi cadangan mengikut garis berhenti 20 mata: jika skor giliran ≥20 mata, atau jumlah skor tambah skor giliran sudah ≥100, cadang untuk berhenti; jika tidak, cadang untuk membaling lagi dan memberitahu berapa mata lagi untuk mencapai 20. Tahap Mudah berhenti awal dan mendapat mata perlahan; garis berhenti tahap Sukar lebih hampir kepada optimum dan kadar kemenangan jangka panjangnya lebih tinggi (perbandingan 400 pusingan dengan nombor rawak tetap: Sukar lawan Mudah kira-kira 73.5%, Sukar lawan Biasa 60%, Biasa lawan Mudah 68.8%). Menang mendapat 100 mata, kalah mendapat 20 mata; setiap pusingan adalah rawak dan bebas, dan mula semula atau main lagi memulakan semula permainan.'
+    ],
+    el: [
+      'Κανόνες: ένα ζάρι, στόχος 100 πόντοι, εσείς και ο υπολογιστής εναλλάσσεστε. Στη σειρά σας επιλέγετε «Ρίξιμο ζαριού» ή «Σταμάτημα». Αν φέρει 2–6: οι πόντοι προστίθενται στο σκορ του γύρου και μπορείτε να ξαναρίξετε ή να σταματήσετε οποτεδήποτε· αν φέρει 1: όλοι οι πόντοι του γύρου χάνονται και η σειρά περνά στον υπολογιστή. Σταμάτημα: το σκορ του γύρου προστίθεται μόνιμα στο σύνολό σας· όποιος φτάσει πρώτος 100 πόντους ή περισσότερους κερδίζει, χωρίς ισοπαλία. Η σειρά του υπολογιστή ρίχνει/σταματά αυτόματα ανάλογα με τη δυσκολία, με τον ίδιο κανόνα μηδενισμού στο 1.',
+      'Χειρισμός και δυσκολία: το πάνω μέρος δείχνει το σύνολό σας και του υπολογιστή, τη σειρά και τις υπόλοιπες υποδείξεις· το μεγάλο ζάρι στη μέση δείχνει την τελευταία ζαριά και από κάτω είναι «το σκορ του γύρου». Στη σειρά σας πατήστε «Ρίξιμο ζαριού» για μία ζαριά ή «Σταμάτημα» για να το κλειδώσετε (δεν επιτρέπεται όταν το σκορ του γύρου είναι 0)· η «Υπόδειξη» δίνει συμβουλή και αιτιολογία για ρίξιμο ή σταμάτημα· η «Επανεκκίνηση» ξεκινά από την αρχή. Οι τρεις βαθμίδες του υπολογιστή αποφασίζουν με το δικό τους όριο σταματήματος: Εύκολο σταματά όταν το σκορ του γύρου ≥10 (3 υποδείξεις)· Κανονικό όταν ≥15 (2 υποδείξεις)· Δύσκολο όταν ≥20 (1 υπόδειξη)· αν το σκορ του γύρου αρκεί για να φτάσει το σύνολο 100, σταματά οπωσδήποτε.',
+      'Στρατηγική και βαθμολογία: κάθε ζαριά έχει πιθανότητα 1/6 να φέρει 1, που μηδενίζει όλους τους πόντους που μαζεύτηκαν στον γύρο· η αναμενόμενη αύξηση πόντων ανά ζαριά είναι (2+3+4+5+6)/6 = 3.33 πόντοι (στο 1 η αύξηση είναι 0, χωρίς να μετράει η απώλεια των πόντων του γύρου· αν δεν σκάσει, ο μέσος όρος υπό συνθήκη των πέντε πλευρών 2–6 είναι 4 πόντοι). Η υπόδειξη ακολουθεί τη γραμμή σταματήματος των 20 πόντων: αν το σκορ του γύρου είναι ≥20 πόντοι, ή το σύνολο συν το σκορ του γύρου είναι ήδη ≥100, προτείνει σταμάτημα· αλλιώς προτείνει να ξαναρίξετε και σας λέει πόσοι πόντοι λείπουν για τα 20. Το Εύκολο σταματά νωρίς και σκοράρει αργά· η γραμμή του Δύσκολου είναι πιο κοντά στη βέλτιστη και έχει υψηλότερο ποσοστό νικών μακροπρόθεσμα (σύγκριση 400 παρτίδων με σταθερή γεννήτρια τυχαίων αριθμών: Δύσκολο εναντίον Εύκολου περίπου 73.5%, Δύσκολο εναντίον Κανονικού 60%, Κανονικό εναντίον Εύκολου 68.8%). Νίκη 100 πόντοι, ήττα 20 πόντοι· κάθε παρτίδα είναι ανεξάρτητη και τυχαία, και η επανεκκίνηση ή το «παίξε ξανά» ξεκινά νέα παρτίδα.'
     ]
   },
   'pente': {
@@ -35462,6 +39814,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Reglene: 9×9-brett (kolonner A–I fra venstre mot høyre, rader 1–9 ovenfra og ned); du spiller svart og begynner, datamaskinen spiller hvit som nummer to. Hvert trekk plasserer du én stein på en tom rute, og etter plasseringen kan steiner ikke flyttes. Etter plasseringen: hvis det i en vannrett, loddrett eller diagonal linje ligger nøyaktig to tilstøtende motstandersteiner rett ved den nye steinen din, og det på den andre siden av de to ligger enda en av dine steiner, blir de to fanget og fjernet med en gang; ett trekk kan fange flere par i forskjellige retninger eller på begge sider av samme linje (det gjøres bare opp par som direkte har med den nye steinen å gjøre, ingen kjedereaksjoner). Du vinner ved å få fem av dine egne steiner på rad i vannrett, loddrett eller diagonal retning, eller ved å fange i alt 5 par (10 steiner) med en gang. Hvis alle 81 rutene fylles uten at noen av partene får fem på rad, og begge har fanget færre enn 5 par, er det remis.',
       'Styring og vanskelighetsgrad: Øverst vises ditt og datamaskinens antall fangede par, aktuell tur og gjenstående hint; på 9×9-brettet i midten er ● dine svarte steiner, ○ datamaskinens hvite steiner og · tomme ruter. Når det er din tur, trykker du på en vilkårlig tom rute for å plassere en stein; datamaskinen plasserer deretter automatisk steinen sin. «Hint» gir et forslag med begrunnelse, og «Start på nytt» starter på nytt. Tre datamaskinnivåer: Lett gjør bare en 1-lags egennyttevurdering (ser bare på egne rader og fangstgevinster og kan overse forsvar); Normal gjør et 2-lags α-β-søk og blokkerer dine øyeblikkelige vinneruter; Vanskelig gjør et 4-lags α-β-søk og vurderer mønstre (åpen fire, tvungen fire, åpen tre, fangede par osv.), tar initiativet, blokkerer trusler og leter etter dobbelttrusler. AI-en leser bare det offentlige brettet og jukser ikke; alle nivåer tar en øyeblikkelig seier hvis den finnes.',
       'Strategi og poeng: Fem på rad er hovedveien, og fangster er middelet til å ødelegge motstanderens rader og bygge opp en annen vei til seier — å fange 5 par vinner like øyeblikkelig som fem på rad. Vanlige hovedpunkter: å plassere en stein slik at det oppstår en åpen fire (fire på rad med begge ender åpne) er nesten umulig å forsvare; å skape en «dobbelttrussel» (et trekk som samtidig gir to vinneruter i neste trekk) kan slå en motstander som bare kan blokkere ett sted; har motstanderen fire på rad, må du først blokkere vedkommendes øyeblikkelige vinnerute eller nøytralisere den med en fangst; fangster virker bare på nøyaktig to tilstøtende motstandersteiner — tre sammenhengende motstandersteiner kan ikke fanges. Hintet prioriterer slik: ① ruter som vinner med en gang (fem på rad eller 5 fangede par); ② ruter som skaper en dobbelttrussel når motstanderen ikke har en øyeblikkelig seier; ③ ruter som blokkerer alle motstanderens øyeblikkelige vinneruter (ellers advares det om at det er vanskelig å stoppe); ④ ruter hvor det kan fanges; ⑤ ellers et offensivt hovedpunkt ut fra en 1-lags vurdering. Poeng: seier 100 poeng, remis 40 poeng, tap 20 poeng; start på nytt eller spill igjen begynner et nytt spill.'
+    ],
+    ms: [
+      'Peraturan: papan 9×9 (lajur A–I dari kiri ke kanan, baris 1–9 dari atas ke bawah); anda memainkan hitam dan bergerak dahulu, komputer memainkan putih dan bergerak kemudian. Setiap langkah meletakkan satu buah di petak kosong, dan selepas diletakkan buah tidak boleh bergerak. Selepas meletakkan, jika dalam arah mendatar, menegak atau menyerong, tepat dua buah lawan yang bersebelahan bersentuhan terus dengan buah baharu anda dan di sebelah lain kedua-dua buah itu bersebelahan dengan buah anda, maka kedua-duanya dikepit, dimakan dan terus dibuang; satu langkah boleh memakan beberapa pasangan serentak dalam beberapa arah atau pada kedua-dua belah garis yang sama (hanya pasangan yang berkaitan terus dengan buah baharu yang diselesaikan, tanpa rantaian). Lima buah sendiri berturut-turut secara mendatar, menegak atau menyerong bermakna menang; mengumpul 5 pasangan (10 buah) yang dimakan juga terus menang. Jika kesemua 81 petak dipenuhi tanpa ada pihak mencapai lima berturut-turut dan kedua-dua pihak mempunyai kurang daripada 5 pasangan yang dimakan, permainan adalah seri.',
+      'Kawalan dan tahap kesukaran: bahagian atas memaparkan bilangan pasangan yang dimakan oleh anda dan komputer, giliran semasa serta baki petunjuk; pada papan 9×9 di tengah, ● ialah buah hitam anda, ○ ialah buah putih komputer dan · ialah petak kosong. Pada giliran anda, tekan mana-mana petak kosong untuk meletakkan buah; komputer kemudian meletakkan secara automatik. “Petunjuk” memberikan cadangan berserta sebab, dan “Mula semula” memulakan semula. Tiga tahap komputer: Mudah hanya membuat penilaian manfaat diri 1 lapis (hanya melihat garisan dan keuntungan tangkapan sendiri, mungkin terlepas pertahanan); Biasa membuat carian α-β 2 lapis dan akan menyekat titik kemenangan serta-merta anda; Sukar membuat carian α-β 4 lapis dan menilai corak permainan (empat hidup, empat serang, tiga hidup, pasangan tangkapan dan lain-lain), akan merebut inisiatif, menyekat serangan dan mencari ancaman berganda. AI hanya membaca papan awam dan tidak menipu; semua tahap akan terus menang apabila kemenangan serta-merta tersedia.',
+      'Strategi dan mata: lima berturut-turut ialah laluan utama, manakala tangkapan ialah cara untuk memusnahkan garisan lawan dan mengumpul laluan kemenangan kedua - memakan 5 pasangan sama seperti lima berturut-turut, kedua-duanya menang serta-merta. Perkara penting biasa: meletakkan buah hingga membentuk empat hidup (empat berturut-turut dengan kedua-dua hujung kosong) hampir mustahil dipertahankan; mencipta “ancaman berganda” (dua titik kemenangan serentak pada langkah seterusnya) boleh mengalahkan lawan yang hanya boleh menyekat satu; jika lawan mempunyai empat berturut-turut, anda mesti menyekat titik kemenangan serta-merta atau meneutralkannya dengan tangkapan; tangkapan hanya berkesan terhadap buah lawan yang “tepat dua berdekatan”, tiga buah lawan yang bersambung tidak boleh dikepit. Petunjuk diberikan mengikut urutan berikut: ① titik yang boleh menang serta-merta (lima berturut-turut atau mengumpul 5 pasangan); ② titik yang boleh mencipta ancaman berganda sedangkan lawan tiada kemenangan serta-merta; ③ titik yang boleh meneutralkan semua titik kemenangan serta-merta lawan (jika tidak, memberi peringatan sukar dihalang); ④ titik yang boleh membuat tangkapan; ⑤ selain itu, titik serangan mengikut penilaian 1 lapis. Mata: menang 100 mata, seri 40 mata, kalah 20 mata; mula semula atau main lagi memulakan semula.'
+    ],
+    el: [
+      'Κανόνες: ταμπλό 9×9 (στήλες A–I από αριστερά προς δεξιά, γραμμές 1–9 από πάνω προς κάτω), παίζετε μαύρα και κινείστε πρώτοι, ο υπολογιστής παίζει λευκά και κινείται δεύτερος. Κάθε κίνηση τοποθετεί μία πέτρα σε άδειο σημείο και μετά την τοποθέτηση οι πέτρες δεν κινούνται. Μετά την τοποθέτηση, αν σε οριζόντια, κάθετη ή διαγώνια γραμμή υπάρχουν ακριβώς δύο γειτονικές πέτρες του αντιπάλου αμέσως δίπλα στη νέα σας πέτρα και στην άλλη πλευρά τους βρίσκεται δική σας πέτρα, οι δύο αυτές περικυκλώνονται, αιχμαλωτίζονται και αφαιρούνται αμέσως· μία κίνηση μπορεί να αιχμαλωτίσει πολλά ζευγάρια σε διάφορες κατευθύνσεις ή και στις δύο πλευρές της ίδιας γραμμής (υπολογίζονται μόνο ζευγάρια που σχετίζονται άμεσα με τη νέα πέτρα, χωρίς αλυσιδωτές αντιδράσεις). Πέντε δικές σας πέτρες στη σειρά οριζόντια, κάθετα ή διαγώνια κερδίζουν· και η συλλογή 5 ζευγαριών (10 πέτρες) που αιχμαλωτίστηκαν κερδίζει αμέσως. Αν γεμίσουν και τα 81 σημεία χωρίς κανείς να σχηματίσει πέντε στη σειρά και κανείς δεν έχει φτάσει τα 5 ζευγάρια αιχμαλωσιών, το παιχνίδι είναι ισοπαλία.',
+      'Χειρισμός και δυσκολία: το πάνω μέρος δείχνει τον αριθμό αιχμαλωτισμένων ζευγαριών και των δύο πλευρών, τη σειρά και τις υπόλοιπες υποδείξεις· στο ταμπλό 9×9 στη μέση, το ● είναι η μαύρη πέτρα σας, το ○ η λευκή πέτρα του υπολογιστή και το · άδειο σημείο. Στη σειρά σας πατήστε οποιοδήποτε άδειο σημείο για να τοποθετήσετε πέτρα· ο υπολογιστής παίζει μετά αυτόματα. Η «Υπόδειξη» δίνει πρόταση με αιτιολογία και η «Επανεκκίνηση» ξεκινά νέο παιχνίδι. Τρεις βαθμίδες υπολογιστή: το Εύκολο κάνει μόνο αξιολόγηση ιδίου οφέλους 1 βήματος (κοιτάει μόνο τις δικές του γραμμές και τα κέρδη αιχμαλωσίας, μπορεί να αμελήσει άμυνα)· το Κανονικό κάνει αναζήτηση α-β 2 βημάτων και μπλοκάρει τα άμεσα νικηφόρα σημεία σας· το Δύσκολο κάνει αναζήτηση α-β 4 βημάτων και αξιολογεί μοτίβα (ζωντανά τέσσερα, επιθετικά τέσσερα, ζωντανά τρία, ζευγάρια αιχμαλωσίας κ.λπ.), παίρνει πρωτοβουλία, μπλοκάρει απειλές και ψάχνει διπλές απειλές. Το AI διαβάζει μόνο το δημόσιο ταμπλό και δεν κλέβει· όλες οι βαθμίδες παίρνουν αμέσως τη νίκη όταν υπάρχει.',
+      'Στρατηγική και βαθμολογία: τα πέντε στη σειρά είναι ο κύριος δρόμος, ενώ οι αιχμαλωσίες είναι μέσο για να σπάσετε τις γραμμές του αντιπάλου και να χτίσετε δεύτερη οδό νίκης - η συλλογή 5 ζευγαριών δίνει νίκη εξίσου άμεσα με τα πέντε στη σειρά. Συνήθη σημεία: η τοποθέτηση που σχηματίζει ζωντανά τέσσερα (τέσσερα με ανοιχτά και τα δύο άκρα) είναι σχεδόν αδύνατο να αμυνθεί· η δημιουργία «διπλής απειλής» (δύο νικηφόρα σημεία ταυτόχρονα στην επόμενη κίνηση) νικά αντίπαλο που μπορεί να μπλοκάρει μόνο ένα· αν ο αντίπαλος έχει τέσσερα στη σειρά, πρέπει πρώτα να μπλοκάρετε το άμεσο νικηφόρο σημείο του ή να το εξουδετερώσετε με αιχμαλωσία· η αιχμαλωσία ισχύει μόνο για «ακριβώς δύο γειτονικές» πέτρες του αντιπάλου, τρεις συνδεδεμένες πέτρες δεν αιχμαλωτίζονται. Η υπόδειξη δίνεται με την εξής σειρά: ① σημεία που κερδίζουν αμέσως (πέντε στη σειρά ή συλλογή 5 ζευγαριών)· ② σημεία που δημιουργούν διπλή απειλή όταν ο αντίπαλος δεν έχει άμεση νίκη· ③ σημεία που εξουδετερώνουν όλα τα άμεσα νικηφόρα σημεία του αντιπάλου (αλλιώς προειδοποιεί ότι είναι δύσκολο να σταματήσει)· ④ σημεία που κάνουν αιχμαλωσία· ⑤ σε άλλη περίπτωση, επιθετικό σημείο με αξιολόγηση 1 βήματος. Βαθμολογία: νίκη 100 πόντοι, ισοπαλία 40 πόντοι, ήττα 20 πόντοι· η επανεκκίνηση ή το «παίξε ξανά» ξεκινά νέο παιχνίδι.'
     ]
   },
   'ataxx': {
@@ -35569,6 +39931,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Reglene: Ataxx spilles på et 7×7-brett med én brikke i hvert hjørne: hvit har øverste venstre hjørne (A1) og nederste høyre hjørne (G7), svart har øverste høyre hjørne (G1) og nederste venstre hjørne (A7). Du spiller svart og begynner, datamaskinen spiller hvit. Hvert trekk skal du flytte én av brikkene dine og velge mellom to muligheter: ① Klon — flytt til en tilstøtende tom rute (vannrett, loddrett eller diagonalt, Chebyshev-avstand 1); brikken på utgangsruten blir stående, så du reelt får én brikke mer; ② Hopp — flytt til en rute nøyaktig to ruter unna (vannrett, loddrett, diagonalt eller som en springer, Chebyshev-avstand 2); utgangsruten blir tom, og antallet brikker er uendret. Landingsruten må ikke allerede ha en brikke. Etter plasseringen blir alle tilstøtende fiendtlige brikker innenfor de 8 rutene rundt landingsruten straks snudd til fargen din; bare fiendtlige brikker som er tilstøtende til landingsruten, snus, mens fiendtlige brikker ved siden av utgangsruten ikke påvirkes.',
       'Styring og vanskelighetsgrad: Øverst vises begge parters antall brikker, aktuell tur og gjenstående hint; på 7×7-brettet i midten er ● dine svarte brikker, ○ datamaskinens hvite brikker og · tomme ruter. Når det er din tur, trykker du først på din egen svarte brikke for å velge den og deretter på den tomme målruten; du kan også trykke direkte på en tom rute, og systemet vil foretrekke å klone med en tilstøtende svart brikke og ellers hoppe med en svart brikke to ruter unna. «Hint» gir et foreslått trekk med begrunnelse, og «Start på nytt» starter på nytt. Tre datamaskinnivåer: Lett gjør en 1-lags intuitiv vurdering (vekter brikkestyrke og gevinster ved å snu brikker og kan bli motsvart); Normal gjør et 2-lags α-β-søk; Vanskelig gjør et 3-lags α-β-søk og vurderer brikkestyrke, hjørneverdi, mobilitet og eksponeringsrisiko. AI-en leser bare det offentlige brettet og jukser ikke.',
       'Strategi og poeng: Den med flest brikker vinner, så hvert trekk må man regne «brikkeforskjellen» klart ut — å snu én fiendtlig brikke tilsvarer at brikkeforskjellen svinger med 2 brikker, et klon gir dessuten én brikke ekstra, og et hopp øker ikke antallet brikker og brukes ofte til å sikre viktige punkter eller snu flere brikker på én gang. Hjørner og kanter er vanskeligere å omringe og er faste høyborger; er det tett med fiendtlige brikker rundt landingsruten, kan man snu mange på én gang. Men pass på: hvis brikken din etter plasseringen ligger tett på en tom rute der motstanderen kan spille, kan neste trekk snu en hel flokk tilbake — unngå å stable brikker rundt motstanderen, og utvid heller fra sikre retninger. Har du ingen lovlig bevegelse, går turen automatisk videre; spillet slutter når brettet er fullt eller når begge parter ikke har noen brikke de kan flytte: den med flest brikker vinner, og like mange gir remis. Poeng: seier 100 poeng, remis 40 poeng, tap 20 poeng; hintet gir begrunnelser i rekkefølgen «avsluttende trekk som straks sikrer seieren → landingsruten som snur flest og er mest fordelaktig → klon for å utvide → hopp for å sikre punkter».'
+    ],
+    ms: [
+      'Peraturan: Ataxx dimainkan di atas papan 7×7, dengan satu buah di setiap sudut: putih menduduki sudut kiri atas (A1) dan kanan bawah (G7), hitam menduduki sudut kanan atas (G1) dan kiri bawah (A7). Anda memainkan hitam dan bergerak dahulu, komputer memainkan putih. Setiap langkah mesti menggerakkan satu buah sendiri, dengan dua pilihan: ① Klon - bergerak ke petak kosong yang bersebelahan (mendatar, menegak atau menyerong, jarak Chebyshev 1), buah di tempat asal kekal, bermakna satu buah tambahan; ② Lompat - bergerak ke petak kosong yang tepat dua petak jauhnya (mendatar, menegak, menyerong atau langkah kuda, jarak Chebyshev 2), petak asal dikosongkan dan bilangan buah tidak berubah. Petak pendaratan tidak boleh sudah mempunyai buah. Selepas mendarat, semua buah lawan yang bersebelahan dalam 8 petak di sekitar petak pendaratan terus bertukar menjadi warna anda; hanya buah lawan yang bersebelahan dengan petak pendaratan yang bertukar, buah lawan di sebelah petak asal tidak terjejas.',
+      'Kawalan dan tahap kesukaran: bahagian atas memaparkan bilangan buah kedua-dua pihak, giliran semasa dan baki petunjuk; pada papan 7×7 di tengah, ● ialah buah hitam anda, ○ ialah buah putih komputer dan · ialah petak kosong. Pada giliran anda, tekan buah hitam anda dahulu untuk memilihnya, kemudian tekan petak kosong sasaran; anda juga boleh terus menekan petak kosong, dan sistem akan mengutamakan mengklon dengan buah hitam bersebelahan, jika tidak melompat dengan buah hitam dua petak jauhnya. “Petunjuk” memberikan cadangan petak pendaratan berserta sebab, dan “Mula semula” memulakan semula. Tiga tahap komputer: Mudah membuat penilaian intuitif 1 lapis (melihat kekuatan buah dan keuntungan pertukaran, mungkin dibalas); Biasa membuat carian α-β 2 lapis; Sukar membuat carian α-β 3 lapis dan menilai kekuatan buah, nilai sudut dan tepi, mobiliti serta risiko terdedah. AI hanya membaca papan awam dan tidak menipu.',
+      'Strategi dan mata: pemain dengan lebih banyak buah menang, jadi setiap langkah perlu mengira “perbezaan buah” dengan jelas - membalikkan satu buah lawan bermakna perbezaan buah berayun sebanyak 2, klon menambah satu buah lagi, dan lompatan tidak menambah bilangan buah serta sering digunakan untuk merampas titik penting atau membalikkan beberapa buah sekali gus. Sudut dan tepi lebih sukar dikepung dan menjadi kubu kukuh; jika sekitar petak pendaratan terdapat buah lawan yang padat, banyak yang boleh dibalikkan sekali gus. Tetapi berhati-hati: jika selepas meletakkan buah, buah anda bersebelahan dengan petak kosong yang boleh dimainkan lawan, langkah seterusnya mungkin membalikkan sekumpulan besar semula - kurangkan menimbun buah di sekitar lawan dan luaskan dari arah yang selamat. Jika tiada langkah sah, giliran berpindah secara automatik; permainan tamat apabila papan penuh atau kedua-dua pihak tiada langkah: yang mempunyai lebih banyak buah menang, sama banyak bermakna seri. Mata: menang 100 mata, seri 40 mata, kalah 20 mata; petunjuk memberi sebab mengikut urutan “langkah akhir yang terus mengunci kemenangan → petak pendaratan yang membalikkan paling banyak dan paling menguntungkan → klon untuk meluaskan → lompat untuk merampas titik”.'
+    ],
+    el: [
+      'Κανόνες: Το Ataxx παίζεται σε ταμπλό 7×7 με μία πέτρα σε κάθε γωνία: τα λευκά κατέχουν την πάνω αριστερή (A1) και την κάτω δεξιά (G7), τα μαύρα την πάνω δεξιά (G1) και την κάτω αριστερή (A7). Παίζετε μαύρα και κινείστε πρώτοι, ο υπολογιστής παίζει λευκά. Κάθε κίνηση μετακινεί υποχρεωτικά μία δική σας πέτρα, με δύο επιλογές: ① Κλωνοποίηση - μετακίνηση σε άδειο γειτονικό κελί (οριζόντια, κάθετα ή διαγώνια, απόσταση Chebyshev 1), η πέτρα στην αρχική θέση παραμένει, δηλαδή αποκτάτε μία επιπλέον πέτρα· ② Άλμα - μετακίνηση σε άδειο κελί ακριβώς δύο κελιά μακριά (οριζόντια, κάθετα, διαγώνια ή σαν κίνηση ίππου, απόσταση Chebyshev 2), η αρχική θέση αδειάζει και ο αριθμός πετρών μένει ίδιος. Το κελί προορισμού δεν πρέπει να έχει πέτρα. Μετά την προσγείωση, όλες οι γειτονικές πέτρες του αντιπάλου μέσα στα 8 κελιά γύρω από τον προορισμό αλλάζουν αμέσως σε δικό σας χρώμα· αλλάζουν μόνο οι γειτονικές στον προορισμό πέτρες, όσες βρίσκονται δίπλα στην αρχική θέση δεν επηρεάζονται.',
+      'Χειρισμός και δυσκολία: το πάνω μέρος δείχνει τον αριθμό πετρών και των δύο πλευρών, τη σειρά και τις υπόλοιπες υποδείξεις· στο ταμπλό 7×7 στη μέση, το ● είναι η μαύρη πέτρα σας, το ○ η λευκή πέτρα του υπολογιστή και το · άδειο κελί. Στη σειρά σας πατήστε πρώτα τη μαύρη πέτρα σας για να την επιλέξετε και μετά το άδειο κελί προορισμού· μπορείτε και να πατήσετε απευθείας το άδειο κελί και το σύστημα θα προτιμήσει κλωνοποίηση με γειτονική μαύρη πέτρα, αλλιώς άλμα με μαύρη πέτρα δύο κελιά μακριά. Η «Υπόδειξη» δίνει προτεινόμενο προορισμό με αιτιολογία και η «Επανεκκίνηση» ξεκινά από την αρχή. Τρεις βαθμίδες υπολογιστή: το Εύκολο κάνει διαισθητική αξιολόγηση 1 βήματος (ζυγίζει δύναμη πετρών και κέρδος μετατροπής, μπορεί να αντιμετωπιστεί)· το Κανονικό κάνει αναζήτηση α-β 2 βημάτων· το Δύσκολο κάνει αναζήτηση α-β 3 βημάτων και αξιολογεί δύναμη πετρών, αξία γωνιών και άκρων, κινητικότητα και κίνδυνο έκθεσης. Το AI διαβάζει μόνο το δημόσιο ταμπλό και δεν κλέβει.',
+      'Στρατηγική και βαθμολογία: κερδίζει όποιος έχει περισσότερες πέτρες, άρα κάθε κίνηση πρέπει να υπολογίζει τη «διαφορά πετρών» - η μετατροπή μίας πέτρας του αντιπάλου αλλάζει τη διαφορά κατά 2, η κλωνοποίηση προσθέτει μία επιπλέον πέτρα και το άλμα δεν αυξάνει τον αριθμό πετρών, χρησιμοποιείται συχνά για να κατακτήσετε κρίσιμα σημεία ή να μετατρέψετε πολλές πέτρες μαζί. Οι γωνίες και τα άκρα περικυκλώνονται δυσκολότερα και αποτελούν σταθερά οχυρά· αν γύρω από το σημείο προσγείωσης υπάρχουν πολλές εχθρικές πέτρες, μπορείτε να μετατρέψετε πολλές μαζί. Προσοχή όμως: αν μετά την τοποθέτηση η πέτρα σας είναι δίπλα σε άδειο κελί όπου μπορεί να παίξει ο αντίπαλος, η επόμενη κίνηση μπορεί να μετατρέψει πίσω μεγάλη ομάδα - αποφύγετε να στοιβάζετε πέτρες γύρω από τον αντίπαλο και επεκταθείτε από ασφαλείς κατευθύνσεις. Αν δεν υπάρχει νόμιμη κίνηση, η σειρά περνά αυτόματα· το παιχνίδι τελειώνει όταν γεμίσει το ταμπλό ή όταν καμία πλευρά δεν έχει κίνηση: κερδίζει όποιος έχει περισσότερες πέτρες και ίσος αριθμός σημαίνει ισοπαλία. Βαθμολογία: νίκη 100 πόντοι, ισοπαλία 40 πόντοι, ήττα 20 πόντοι· η υπόδειξη δίνει αιτιολογία με σειρά «κίνηση τέλους που κλειδώνει αμέσως τη νίκη → προορισμός που μετατρέπει τις περισσότερες και πιο συμφέρουσες πέτρες → κλωνοποίηση για επέκταση → άλμα για κατάκτηση σημείων».'
     ]
   },
   'gobblet': {
@@ -35676,6 +40048,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Reglene: Gobblet Gobblers (en slags tre på rad der brikker kan sluke hverandre) spilles på et 3×3-brett, og hver part har 6 brikker: 2 store, 2 mellomstore og 2 små, som alle ligger på hånden ved start. Du spiller rød og begynner, datamaskinen spiller blå. Hver tur skal du gjøre nøyaktig én handling og velge mellom to muligheter: ① Ta en av brikkene dine fra hånden og sett den på en vilkårlig tom rute eller oppå en vilkårlig brikke som er mindre enn den (det kan være motstanderens eller din egen; en stor kan dekke mellom eller liten, en mellomstor kan bare dekke liten, og en liten kan bare settes på en tom rute); ② Flytt en av de synlige toppbrikkene dine på brettet til en annen tom rute eller oppå en mindre brikke (igjen kan den dekke både din egen og motstanderens). Når en toppbrikke flyttes bort, kommer en eventuell brikke under straks frem igjen, og den synlige toppbrikken tilhører spilleren hvis farge den viser. Du kan ikke dekke en brikke av samme størrelse eller en større, og du kan ikke hoppe over turen din.',
       'Styring og vanskelighetsgrad: Øverst vises begge parters antall synlige toppbrikker på brettet og aktuell tur; under tittelen står to rader håndbrikker (rød for deg, blå for datamaskinen) ordnet fra stor til liten, og brukte brikker blir bleke. Når det er din tur: trykk på en brikke som fortsatt er på hånden, og deretter på målruten på brettet for å plassere den; eller trykk direkte på din egen toppbrikke på brettet og deretter på målruten for å flytte den (trykk igjen på den valgte brikken for å avbryte). «Hint» uthever et foreslått start- og landingspunkt og forklarer hvorfor med én setning; «Start på nytt» starter et nytt spill. Datamaskinen har tre nivåer: Lett gjør bare en 1-lags intuitiv vurdering (kan bli motsvart); Normal gjør et 2-lags α-β-søk; Vanskelig gjør et 3-lags α-β-søk. AI-en leser bare det offentlige brettet og begge parters håndbrikker, er deterministisk, jukser ikke og gir ikke bort brikker med vilje.',
       'Strategi og poeng: Den som først får 3 av sine egne synlige toppbrikker på rad i vannrett, loddrett eller diagonal retning, vinner med en gang; hvis et trekk resulterer i at begge parter samtidig har tre på rad, vinner parten som utførte trekket, etter dette spillets regler; hvis samme stilling (haugene på brettet, begge parters håndbrikker og hvem sin tur det er fullstendig identisk) opptrer for tredje gang, er det remis. Store brikker er de sterkeste, men du har bare 2, så bruk dem med omhu: de kan dekke motstanderens viktige toppbrikke og også skjule dine egne små brikker til senere. Å flytte en toppbrikke kan endre eierskapet av to linjer på én gang — flytter du din egen toppbrikke bort, avsløres det under, noe som kan blottlegge din egen skjulte brikke så den fullfører en rad, eller avsløre en motstanderbrikke og hjelpe motstanderen med å danne rad, så sjekk haugene nøye før du plasserer. Sett små brikker i midten eller i hjørnene som feller og tving motstanderen til å bruke store brikker; hold samtidig øye med mellomstore og store brikker på motstanderens hånd, så din egen toer på rad ikke blir dekket av en større brikke. Poeng: seier 100 poeng, remis 40 poeng, tap 20 poeng.'
+    ],
+    ms: [
+      'Peraturan: Gobblet Gobblers (tic-tac-toe menelan) dimainkan di atas papan 3×3, setiap pihak mempunyai 6 buah: 2 besar, 2 sederhana dan 2 kecil, semuanya dipegang di tangan pada permulaan. Anda memainkan buah merah dan bergerak dahulu, komputer memainkan buah biru. Setiap giliran mesti melakukan satu tindakan, dengan dua pilihan: ① Ambil satu buah sendiri dari tangan, letakkan di mana-mana petak kosong, atau tutup mana-mana buah yang lebih kecil (boleh buah lawan atau buah sendiri; besar boleh menutup sederhana atau kecil, sederhana hanya boleh menutup kecil, kecil hanya boleh diletakkan di petak kosong); ② Gerakkan buah atas yang kelihatan milik anda di papan ke petak kosong lain, atau untuk menutup buah yang lebih kecil (juga boleh menutup buah sendiri atau lawan); jika di bawah buah atas yang digerakkan masih ada buah, buah di bawahnya akan terus terdedah semula, dan buah atas yang kelihatan dikira milik warna siapa ia menunjukkan. Tidak boleh menutup buah yang sama saiz atau lebih besar, dan tidak boleh melangkau giliran pihak lain.',
+      'Kawalan dan tahap kesukaran: bahagian atas memaparkan bilangan buah atas yang kelihatan bagi kedua-dua pihak di papan dan giliran semasa; di bawah tajuk, dua baris kad tangan (merah untuk anda, biru untuk komputer) disusun dari besar, sederhana hingga kecil, dan buah yang telah digunakan menjadi pudar. Pada giliran anda: tekan satu buah yang masih ada di tangan, kemudian tekan petak sasaran di papan untuk meletakkannya; atau terus tekan buah atas anda sendiri di papan, kemudian tekan petak sasaran untuk menggerakkannya (tekan sekali lagi buah yang telah dipilih untuk membatalkan). “Petunjuk” akan menyerlahkan titik permulaan dan titik pendaratan yang dicadangkan serta menerangkan sebabnya dalam satu ayat; “Mula semula” memulakan permainan baharu. Tiga tahap komputer: Mudah hanya membuat penilaian intuitif 1 lapis (mungkin dibalas); Biasa membuat carian α-β 2 lapis; Sukar membuat carian α-β 3 lapis. AI hanya membaca papan awam dan kad tangan kedua-dua pihak, bersifat deterministik, tidak menipu dan tidak sengaja menyerahkan buah.',
+      'Strategi dan mata: pemain pertama yang menyusun 3 buah atasnya sendiri dalam satu baris, lajur atau pepenjuru terus menang; jika selepas sesuatu langkah kedua-dua pihak mempunyai tiga berturut-turut pada masa yang sama, mengikut peraturan permainan ini pihak yang bergerak dikira menang; jika kedudukan yang sama (susunan tindanan papan, kad tangan kedua-dua pihak dan pihak yang mendapat giliran semuanya sama) muncul untuk kali ketiga, ia seri. Buah besar paling berkuasa tetapi hanya ada 2, jadi jimatkan penggunaannya: ia boleh menutup buah atas penting lawan dan juga menyembunyikan buah kecil anda sendiri sebagai simpanan. Menggerakkan buah atas boleh mengubah kepunyaan dua garisan - mengalihkan buah atas sendiri akan mendedahkan buah di bawahnya, mungkin mendedahkan buah tersembunyi sendiri untuk melengkapkan tiga berturut-turut, atau mendedahkan buah lawan yang membantu lawan bersambung, jadi lihat tindanan dengan teliti sebelum bergerak. Letakkan buah kecil di tengah atau sudut untuk menguji dan memaksa lawan menggunakan buah besar; pada masa yang sama perhatikan buah sederhana dan besar dalam tangan lawan, jangan biarkan dua berturut-turut anda ditutup oleh buah yang lebih besar. Mata: menang 100 mata, seri 40 mata, kalah 20 mata.'
+    ],
+    el: [
+      'Κανόνες: Το Gobblet Gobblers (τρίλιζα με κατάποση) παίζεται σε ταμπλό 3×3 και κάθε πλευρά έχει 6 πιόνια: 2 μεγάλα, 2 μεσαία και 2 μικρά, όλα στο χέρι στην αρχή. Παίζετε κόκκινα και κινείστε πρώτοι, ο υπολογιστής παίζει μπλε. Κάθε σειρά πρέπει να κάνετε μία ενέργεια, με δύο επιλογές: ① Παίρνετε ένα δικό σας πιόνι από το χέρι και το βάζετε σε οποιοδήποτε άδειο κελί ή πάνω από οποιοδήποτε μικρότερο πιόνι (του αντιπάλου ή δικό σας· το μεγάλο καλύπτει μεσαίο ή μικρό, το μεσαίο μόνο μικρό, το μικρό μόνο σε άδειο κελί)· ② Μετακινείτε ένα ορατό κορυφαίο πιόνι σας από το ταμπλό σε άλλο άδειο κελί ή πάνω από μικρότερο πιόνι (επίσης δικό σας ή του αντιπάλου)· αν κάτω από το κορυφαίο πιόνι που μετακινείται υπάρχει άλλο πιόνι, αυτό αποκαλύπτεται αμέσως ξανά, και το ορατό κορυφαίο πιόνι ανήκει στον παίκτη του χρώματος που δείχνει. Δεν επιτρέπεται να καλύψετε πιόνι ίδιου ή μεγαλύτερου μεγέθους ούτε να παραλείψετε τη σειρά του αντιπάλου.',
+      'Χειρισμός και δυσκολία: το πάνω μέρος δείχνει τον αριθμό των ορατών κορυφαίων πιονιών και των δύο πλευρών στο ταμπλό και τη σειρά· κάτω από τον τίτλο, δύο σειρές πιονιών στο χέρι (κόκκινα για εσάς, μπλε για τον υπολογιστή) είναι ταξινομημένες από μεγάλα, μεσαία σε μικρά και όσα έχουν χρησιμοποιηθεί εμφανίζονται ξεθωριασμένα. Στη σειρά σας: πατήστε ένα πιόνι που υπάρχει ακόμη στο χέρι και μετά το κελί προορισμού στο ταμπλό για να το τοποθετήσετε· ή πατήστε απευθείας ένα δικό σας κορυφαίο πιόνι στο ταμπλό και μετά το κελί προορισμού για να το μετακινήσετε (πατήστε ξανά το επιλεγμένο πιόνι για ακύρωση). Η «Υπόδειξη» επισημαίνει το προτεινόμενο σημείο εκκίνησης και προορισμού και εξηγεί τον λόγο με μία πρόταση· η «Επανεκκίνηση» ξεκινά νέο παιχνίδι. Τρεις βαθμίδες υπολογιστή: το Εύκολο κάνει μόνο διαισθητική αξιολόγηση 1 βήματος (μπορεί να αντιμετωπιστεί)· το Κανονικό κάνει αναζήτηση α-β 2 βημάτων· το Δύσκολο κάνει αναζήτηση α-β 3 βημάτων. Το AI διαβάζει μόνο το δημόσιο ταμπλό και τα χέρια και των δύο παικτών, είναι ντετερμινιστικό, δεν κλέβει και δεν χαρίζει πιόνια επίτηδες.',
+      'Στρατηγική και βαθμολογία: ο πρώτος που θα ευθυγραμμίσει 3 δικά του κορυφαία πιόνια σε γραμμή, στήλη ή διαγώνιο κερδίζει αμέσως· αν μετά από μια κίνηση και οι δύο πλευρές έχουν ταυτόχρονα τριάδα, σύμφωνα με τους κανόνες αυτού του παιχνιδιού κερδίζει ο παίκτης που κινήθηκε· αν η ίδια θέση (ίδια στοίβαξη στο ταμπλό, ίδια χέρια και ίδιος παίκτης να παίζει) εμφανιστεί τρίτη φορά, είναι ισοπαλία. Τα μεγάλα πιόνια είναι τα πιο ισχυρά αλλά έχετε μόνο 2, γι\' αυτό χρησιμοποιήστε τα με φειδώ: μπορούν να καλύψουν κρίσιμα κορυφαία πιόνια του αντιπάλου και να κρύψουν τα δικά σας μικρά για αργότερα. Η μετακίνηση κορυφαίου πιονιού μπορεί να αλλάξει την κυριαρχία δύο γραμμών - αφαιρώντας το κορυφαίο σας πιόνι αποκαλύπτεται ό,τι βρίσκεται από κάτω, ίσως κρυμμένο δικό σας πιόνι που συμπληρώνει τριάδα ή πιόνι του αντιπάλου που τον βοηθά να ενωθεί, γι\' αυτό ελέγχετε προσεκτικά τις στοιβάξεις πριν κινηθείτε. Βάλτε μικρά πιόνια στο κέντρο ή στις γωνίες για ανίχνευση, αναγκάζοντας τον αντίπαλο να ξοδέψει μεγάλα πιόνια· ταυτόχρονα προσέχετε τα μεσαία και μεγάλα πιόνια στο χέρι του αντιπάλου και μην αφήσετε τα δύο στη σειρά σας να καλυφθούν από μεγαλύτερο πιόνι. Βαθμολογία: νίκη 100 πόντοι, ισοπαλία 40 πόντοι, ήττα 20 πόντοι.'
     ]
   },
   'liars_dice': {
@@ -35783,6 +40165,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Reglene: Løgnerterning er et bløffspill med terninger for to personer, og du og datamaskinen starter med 5 terninger hver. Ved starten av hver runde kaster begge de gjenværende terningene sine og skjuler dem; du kan bare se dine egne øyne (1 er ikke en joker, men teller som et vanlig øye). Når det er din tur, kan du by eller åpne: et bud påstår at det blant alle terningene på bordet er minst q terninger med øynene f (f fra 1 til 6); neste bud må være større enn det forrige — enten flere terninger eller samme antall med høyere øyne. Å åpne er å betvile det siste budet: begge viser alle terningene sine, og man teller hvor mange terninger med det øyet det er i alt; når antallet er minst like stort som budet, står budet, og den som betviler, mister 1 terning; er det færre, holder ikke budet, og den som bød, mister 1 terning. Parten som mister alle terningene sine, taper spillet.',
       'Styring og vanskelighetsgrad: Øverst vises begge parters gjenværende terninger, i midten dine terningøyne (datamaskinens terninger er skjulte inntil en åpning, hvor de vises); «aktuelt bud» viser det hittil høyeste budet. Når det er din tur, justerer du kombinasjonen med «antall −/+» og «øyne −/+» og trykker på «by» for å sende det; vil du betvile, trykker du på «åpne». Etter åpningen leser du resultatet og trykker på «neste runde» for å fortsette; «Start på nytt» starter på nytt. Hintet beregner sannsynligheten for at budet holder, ut fra terningene dine, og foreslår å åpne eller heve budet, med et antall bruk som avhenger av vanskelighetsgraden (Lett 3, Normal 2, Vanskelig 1). Tre datamaskinnivåer: Lett betviler sjelden og hever med tilfeldighet; Normal vurderer sannsynligheten og betviler først under ca. 38 %; Vanskelig betviler allerede under ca. 50 % og foretrekker hevinger som både er trygge og legger nok press. Datamaskinen bruker bare sine egne terninger, begge parters antall terninger og de offentlige budene, og kikker ikke i terningene dine.',
       'Strategi og poeng: Nøkkelen til budgivningen er sannsynlighet og psykologi — jo flere terninger med et bestemt øye du har på hånden, jo tryggere er det å by på det; hever motstanderen plutselig mye, kan det bety at vedkommende virkelig har mange av det øyet, eller at det er en bløff. Før du åpner, kan du regne etter: hvis motstanderens bud minus ditt eget antall av det øyet fortsatt overstiger datamaskinens gjenværende terninger, må det være et falskt bud, så åpne med en gang; omvendt, hvis det krever at nesten alle motstanderens terninger har det øyet for å holde, er det også verdt å åpne. By ikke alltid på det øyet du har flest av; bytt innimellom øye eller hev antallet for å gjøre det vanskelig for datamaskinen å lese de skjulte terningene dine; men budet kan ikke overstige det samlede antallet terninger på bordet, og ved samme antall må man by et høyere øye. Regler i dette spillet: I runde 1 byr du først, og deretter begynner den som tapte forrige runde, hver runde; 1 er ikke en joker; det er ingen remis. Seier: 100 poeng, tap: 20 poeng.'
+    ],
+    ms: [
+      'Peraturan: Liar\'s Dice ialah permainan tipu daya dadu dua pemain, anda dan komputer masing-masing bermula dengan 5 dadu. Pada permulaan setiap pusingan, kedua-dua pihak membaling dadu yang tinggal dan menyembunyikannya, dan hanya boleh melihat mata sendiri (1 bukan wild, dikira sebagai mata biasa). Pada giliran anda, anda boleh membida atau mencabar: bidaan mengisytiharkan bahawa antara semua dadu di meja sekurang-kurangnya ada q dadu yang menunjukkan mata f (f dari 1 hingga 6); bidaan seterusnya mesti lebih tinggi daripada bidaan sebelumnya - kuantiti lebih banyak, atau kuantiti sama dengan mata lebih tinggi. Mencabar ialah mempersoalkan bidaan sebelumnya: kedua-dua pihak mendedahkan semua dadu dan mengira jumlah keseluruhan dadu bermata itu; jika mencapai kuantiti bidaan, bidaan sah dan pencabar kehilangan 1 dadu; jika kurang, bidaan tidak sah dan pembida kehilangan 1 dadu. Pihak yang kehilangan semua dadunya kalah.',
+      'Kawalan dan tahap kesukaran: bahagian atas memaparkan bilangan dadu yang tinggal bagi kedua-dua pihak, dan di tengah ialah mata dadu anda (dadu komputer tertutup sebelum cabaran dan didedahkan semasa cabaran); “Bidaan semasa” memaparkan bidaan tertinggi setakat ini. Pada giliran anda, gunakan “Kuantiti −/+” dan “Mata −/+” untuk menyesuaikan kombinasi dan tekan “Bida” untuk menghantarnya; jika ingin mencabar, tekan “Cabaran”. Selepas cabaran, baca keputusan yang didedahkan dan tekan “Pusingan seterusnya” untuk meneruskan; “Mula semula” memulakan semula. Petunjuk mengira kebarangkalian bidaan menjadi benar berdasarkan dadu di tangan anda, mencadangkan sama ada untuk mencabar atau menaikkan bidaan, dan mengehadkan bilangan mengikut tahap kesukaran (Mudah 3 kali, Biasa 2 kali, Sukar 1 kali). Tiga tahap komputer: Mudah jarang mencabar dan menaikkan bidaan secara rawak; Biasa menganggarkan kebarangkalian dan hanya mencabar apabila di bawah kira-kira 38%; Sukar mencabar apabila di bawah kira-kira 50% dan mengutamakan kenaikan bidaan yang mempunyai keyakinan tinggi dan tekanan yang cukup. Komputer hanya membuat keputusan berdasarkan dadunya sendiri, bilangan dadu kedua-dua pihak dan bidaan awam, tanpa mengintip dadu anda.',
+      'Strategi dan mata: kunci bidaan ialah kebarangkalian dan perang psikologi - lebih banyak dadu bermata tertentu di tangan anda, lebih selamat membidanya; jika lawan tiba-tiba menaikkan bidaan dengan banyak, mungkin dia benar-benar mempunyai banyak dadu bermata itu, atau mungkin dia hanya menakut-nakutkan anda. Sebelum mencabar, kira: jika kuantiti bidaan lawan ditolak bilangan dadu bermata itu di tangan anda masih melebihi bilangan dadu yang tinggal pada komputer, itu pasti bidaan palsu, cabarlah dengan tegas; sebaliknya, jika memerlukan hampir semua dadu lawan bermata itu untuk sah, ia juga berbaloi dicabar. Jangan sentiasa membida mata yang paling banyak di tangan anda; sekali-sekala tukar mata atau naikkan kuantiti boleh menyukarkan komputer meneka kad bawah anda; tetapi kenaikan bidaan tidak boleh melebihi jumlah keseluruhan dadu di meja, dan dengan kuantiti yang sama mesti membida mata yang lebih besar. Peraturan permainan ini: pada pusingan pertama anda membida dahulu, selepas itu setiap pusingan dimulakan oleh pihak yang kalah pada pusingan sebelumnya; 1 bukan wild; tiada seri. Menang atau kalah: menang 100 mata, kalah 20 mata.'
+    ],
+    el: [
+      'Κανόνες: Το Liar\'s Dice είναι παιχνίδι μπλόφας με ζάρια για δύο παίκτες· εσείς και ο υπολογιστής ξεκινάτε ο καθένας με 5 ζάρια. Στην αρχή κάθε γύρου και οι δύο ρίχνετε τα υπόλοιπα ζάρια σας και τα κρύβετε, βλέποντας μόνο τα δικά σας (το 1 δεν είναι άγριο, μετράει ως κανονική πλευρά). Στη σειρά σας μπορείτε να κάνετε προσφορά ή να αμφισβητήσετε: η προσφορά δηλώνει ότι σε όλα τα ζάρια του τραπεζιού υπάρχουν τουλάχιστον q ζάρια με πλευρά f (f από 1 έως 6)· η επόμενη προσφορά πρέπει να είναι αυστηρά μεγαλύτερη - μεγαλύτερη ποσότητα ή ίδια ποσότητα με μεγαλύτερη πλευρά. Η αμφισβήτηση αφορά την προηγούμενη προσφορά: και οι δύο αποκαλύπτουν όλα τα ζάρια και μετρούν το σύνολο των ζαριών με αυτή την πλευρά· αν φτάνει την ποσότητα της προσφοράς, η προσφορά ισχύει και ο αμφισβητών χάνει 1 ζάρι· αν υπολείπεται, η προσφορά πέφτει και ο παίκτης που πρότεινε χάνει 1 ζάρι. Όποιος χάσει όλα του τα ζάρια χάνει το παιχνίδι.',
+      'Χειρισμός και δυσκολία: το πάνω μέρος δείχνει τα υπόλοιπα ζάρια και των δύο πλευρών και στη μέση είναι τα δικά σας ζάρια (τα ζάρια του υπολογιστή είναι κρυφά πριν από την αμφισβήτηση και αποκαλύπτονται κατά την αμφισβήτηση)· η «Τρέχουσα προσφορά» δείχνει τη μεγαλύτερη προσφορά μέχρι τώρα. Στη σειρά σας χρησιμοποιήστε «Ποσότητα −/+» και «Πλευρά −/+» για να ρυθμίσετε τον συνδυασμό και πατήστε «Προσφορά» για να τον στείλετε· αν θέλετε να αμφισβητήσετε, πατήστε «Αμφισβήτηση». Μετά την αποκάλυψη διαβάστε το αποτέλεσμα και πατήστε «Επόμενος γύρος» για συνέχεια· η «Επανεκκίνηση» ξεκινά από την αρχή. Η υπόδειξη υπολογίζει την πιθανότητα να είναι αληθινή η προσφορά με βάση τα ζάρια σας και προτείνει αμφισβήτηση ή αύξηση, με όριο χρήσεων ανά δυσκολία (Εύκολο 3, Κανονικό 2, Δύσκολο 1). Τρεις βαθμίδες υπολογιστή: το Εύκολο σπάνια αμφισβητεί και αυξάνει τυχαία· το Κανονικό εκτιμά πιθανότητες και αμφισβητεί μόνο κάτω από περίπου 38%· το Δύσκολο αμφισβητεί κάτω από περίπου 50% και προτιμά αυξήσεις με σιγουριά και αρκετή πίεση. Ο υπολογιστής αποφασίζει μόνο με τα δικά του ζάρια, τον αριθμό ζαριών και των δύο πλευρών και τις δημόσιες προσφορές, χωρίς να κρυφοκοιτάει τα δικά σας ζάρια.',
+      'Στρατηγική και βαθμολογία: το κλειδί της προσφοράς είναι η πιθανότητα και η ψυχολογία - όσα περισσότερα ζάρια με μια πλευρά κρατάτε, τόσο ασφαλέστερο είναι να την προσφέρετε· αν ο αντίπαλος ανεβάσει ξαφνικά πολύ την προσφορά, μπορεί πράγματι να έχει πολλά τέτοια ζάρια ή μπορεί να σας τρομάζει. Πριν αμφισβητήσετε, υπολογίστε: αν η ποσότητα της προσφοράς του αντιπάλου μείον τα δικά σας ζάρια αυτής της πλευράς ξεπερνά ακόμη τα υπόλοιπα ζάρια του υπολογιστή, είναι σίγουρα ψεύτικη προσφορά - αμφισβητήστε αμέσως· αντίστροφα, αν για να ισχύσει χρειάζεται σχεδόν όλα τα ζάρια του αντιπάλου να έχουν αυτή την πλευρά, αξίζει επίσης να αμφισβητήσετε. Μην προσφέρετε πάντα την πλευρά που έχετε περισσότερη· πού και πού αλλάξτε πλευρά ή ανεβάστε ποσότητα για να δυσκολέψετε τον υπολογιστή να μαντέψει τα κρυφά σας· αλλά η αύξηση δεν μπορεί να ξεπεράσει το συνολικό αριθμό ζαριών στο τραπέζι και με ίδια ποσότητα πρέπει να προσφέρετε μεγαλύτερη πλευρά. Κανόνες αυτού του παιχνιδιού: στον πρώτο γύρο προσφέρετε πρώτοι, μετά κάθε γύρο ξεκινά ο χαμένος του προηγούμενου γύρου· το 1 δεν είναι άγριο· δεν υπάρχουν ισοπαλίες. Νίκη ή ήττα: νίκη 100 πόντοι, ήττα 20 πόντοι.'
     ]
   },
   'yote': {
@@ -35911,6 +40303,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Styring og forklaring: Trykk på en tom rute for å sette en brikke fra hånden; trykk først på din egen brikke på brettet for å velge den, og trykk deretter på en tilstøtende tom rute for å flytte ett steg, eller på en tilstøtende motstanderbrikke for å hoppe over den (ruten rett bak må være tom) og fullføre hopp og fangst; skal det etter hoppet fjernes enda en brikke, skifter statusen på skjermen til «velg brikke som skal fjernes», og du avslutter turen ved å trykke på en vilkårlig motstanderbrikke på brettet, hvoretter det blir datamaskinens tur. «Hint» bruker søk til å utheve et foreslått startpunkt, landingspunkt og ekstra fjernelsesmål og gi én setning som forklaring; antallet avhenger av vanskelighetsgraden (Lett 3, Normal 2, Vanskelig 1), og når de er brukt opp, gir hint-knappen ikke flere forslag. «Start på nytt» starter et nytt spill. Tre datamaskinnivåer: Lett gjør bare en 1-lags grådig vurdering og flytter innimellom tilfeldig; Normal gjør et 2-lags α-β-søk; Vanskelig gjør et 3-lags α-β-søk med fangster prioritert først; alle tre nivåene leser bare det offentlige brettet og begge parters antall håndbrikker, spiller lovlig, deterministisk og kikker ikke i skjulte opplysninger.',
       'Strategi og poeng: Det samlede antallet brikker (hånd + brett) er styrken — hvert hopp og hver fangst tar to av motstanderens brikker på brettet med seg, så la ikke to brikker stå tett sammen på en rett linje som sprangbrett for motstanderen, og vær ekstra oppmerksom på muligheten for at motstanderen med ett trekk kan fange to brikker. Når du plasserer, bør brikkene helst stå nær midten med tomme ruter å gå på; hånden er reserven, og er brettet for fullt, kan du med fordel først flytte litt rundt på posisjonene. Når begge parter har høyst 3 brikker igjen, er spillet straks remis, så når du leder, må du unngå at begge parter faller ned til 3 brikker eller færre; hvis samme stilling (brettet, begge parters håndbrikker og hvem som har turen, fullstendig identisk) opptrer for tredje gang, er det også remis; en part som ikke har noen lovlig handling (tom hånd og alle brikker på brettet blokkert), taper. Du vinner ved å fange alle motstanderens 12 brikker (inklusive dem som ennå ikke er satt på brettet). Poeng: seier 100 poeng, remis 40 poeng, tap 20 poeng.',
       'LAN-flerspiller: På samme Wi-Fi oppretter eller blir man med i et rom i lobbyen; verten spiller lilla og begynner, den som blir med, spiller ravfarget som nummer to; begge parter plasserer, flytter eller hopper og fanger i sin egen tur og velger målet for den ekstra fjerningen; hver fullstendige handling synkroniseres automatisk og brukes etter at motparten har validert den; det støttes pause/fortsett, avstemning om å starte på nytt, emoji-utbrudd, tilskuertilstand og delte gjennomspillinger; hint er også tilgjengelige i LAN (beregnet ut fra din lokale farge), og LAN-resultater scores ut fra ditt lokale synspunkt.'
+    ],
+    ms: [
+      'Peraturan: Yoté ialah permainan strategi tradisional Afrika Barat untuk dua pemain, dimainkan di atas papan 5 baris × 6 lajur. Setiap pihak mempunyai 12 buah, semuanya dipegang di tangan pada permulaan dan papan kosong; anda memainkan ungu dan bergerak dahulu, komputer memainkan ambar dan bergerak kemudian. Setiap giliran anda mesti memilih satu daripada tiga: ① Letak - ambil satu buah dari tangan dan letakkan di mana-mana petak kosong; ② Gerak - gerakkan satu buah sendiri di papan ke atas, bawah, kiri atau kanan ke petak kosong bersebelahan; ③ Lompat dan makan - satu buah sendiri di papan melompat melepasi satu buah lawan yang bersebelahan atas, bawah, kiri atau kanan dan mendarat di petak kosong tepat di belakangnya; buah lawan yang dilompati terus dimakan, kemudian anda mesti memilih satu lagi buah lawan di papan (tidak termasuk yang baru dimakan) untuk dibuang (jika tiada lagi buah lawan di papan, langkah ini dilangkau). Memakan tidak wajib; permainan ini menggunakan lompatan tunggal (tidak boleh lompat berulang) dan tiada giliran tambahan selepas memakan.',
+      'Kawalan dan penerangan: tekan petak kosong untuk terus meletakkan buah dari tangan; tekan buah anda di papan dahulu untuk memilihnya, kemudian tekan petak kosong bersebelahan untuk bergerak satu langkah, atau tekan buah lawan yang bersebelahan untuk melompatinya (tepat di belakangnya mesti kosong) untuk menyelesaikan lompatan dan makan; jika selepas lompatan masih perlu membuang tambahan, status skrin bertukar menjadi “Pilih sasaran untuk dibuang”, dan pada masa itu tekan mana-mana buah lawan di papan untuk menyelesaikan giliran dan beralih kepada komputer. “Petunjuk” menggunakan carian untuk menyerlahkan titik permulaan, titik pendaratan dan sasaran buangan tambahan yang dicadangkan serta memberi satu ayat penjelasan, dengan bilangan mengikut tahap kesukaran (Mudah 3, Biasa 2, Sukar 1); selepas habis, butang petunjuk tidak lagi memberi cadangan. “Mula semula” memulakan permainan baharu. Tiga tahap komputer: Mudah hanya membuat penilaian tamak 1 lapis dan sekali-sekala bergerak rawak; Biasa membuat carian α-β 2 lapis; Sukar membuat carian α-β 3 lapis dengan susunan keutamaan makan dahulu; ketiga-tiga tahap hanya membaca papan awam dan bilangan kad tangan kedua-dua pihak, sah, deterministik dan tidak mengintip.',
+      'Strategi dan mata: jumlah keseluruhan buah (tangan + papan) ialah kekuatan sebenar - setiap lompatan dan makan membawa pergi dua buah lawan di papan, jadi jangan biarkan dua buah bersesak dalam satu garisan untuk dijadikan pijakan lompatan oleh lawan, dan lebih-lebih lagi perhatikan peluang lawan boleh makan dua buah sekali gus dalam satu langkah. Semasa meletakkan, cuba letakkan buah berhampiran tengah dan ada petak kosong untuk bergerak; kad tangan ialah pasukan simpanan, jadi jika papan terlalu sesak, tidak salah bergerak dahulu untuk menyesuaikan kedudukan. Apabila kedua-dua pihak masing-masing tinggal tiga buah atau kurang, permainan terus seri, jadi apabila mendahului elakkan kedua-dua pihak jatuh bersama ke situasi tiga buah atau kurang; kedudukan yang sama (papan, kad tangan kedua-dua pihak dan pihak yang bergerak semuanya sama) yang muncul untuk kali ketiga juga dikira seri; pihak yang mendapat giliran tanpa tindakan sah (tangan kosong dan semua buah di papan tersekat) dikira kalah. Makan kesemua 12 buah lawan (termasuk kad tangan yang belum diletakkan) bermakna menang. Mata: menang 100 mata, seri 40 mata, kalah 20 mata.',
+      'Main rangkaian LAN: di bawah Wi-Fi yang sama, buat bilik atau sertai dari lobi; tuan rumah memainkan ungu dan bergerak dahulu, pihak yang menyertai memainkan ambar dan bergerak kemudian; kedua-dua pihak pada giliran sendiri meletakkan, bergerak atau melompat-makan dan menekan sasaran buangan bonus, setiap tindakan lengkap disegerakkan secara automatik dan disahkan serta digunakan oleh pihak lawan; menyokong jeda/teruskan, undian mula semula, sembang emoji, menonton dan perkongsian ulasan; petunjuk juga boleh digunakan dalam talian (dikira mengikut warna tempatan), dan keputusan dalam talian dikira dari perspektif tempatan.'
+    ],
+    el: [
+      'Κανόνες: Το Yoté είναι παραδοσιακό παιχνίδι στρατηγικής δύο παικτών της Δυτικής Αφρικής, που παίζεται σε ταμπλό 5 γραμμών × 6 στηλών. Κάθε πλευρά έχει 12 πιόνια, όλα στο χέρι στην αρχή, με άδειο ταμπλό· παίζετε μοβ και κινείστε πρώτοι, ο υπολογιστής παίζει κεχριμπαρένια και κινείται δεύτερος. Κάθε σειρά πρέπει να διαλέξετε ένα από τρία: ① Τοποθέτηση - παίρνετε ένα πιόνι από το χέρι σας και το βάζετε σε οποιοδήποτε άδειο κελί· ② Μετακίνηση - μετακινείτε ένα δικό σας πιόνι στο ταμπλό πάνω, κάτω, αριστερά ή δεξιά σε γειτονικό άδειο κελί· ③ Άλμα και αιχμαλωσία - ένα δικό σας πιόνι στο ταμπλό πηδά πάνω από ένα ορθογώνια γειτονικό πιόνι του αντιπάλου και προσγειώνεται στο άδειο κελί ακριβώς πίσω του· το πιόνι που πηδήχθηκε αιχμαλωτίζεται αμέσως και μετά πρέπει να αφαιρέσετε ένα ακόμη πιόνι του αντιπάλου από το ταμπλό (εκτός από αυτό που μόλις αιχμαλωτίστηκε), αν υπάρχει άλλο (αν δεν υπάρχει, παραλείπεται αυτό το βήμα). Η αιχμαλωσία δεν είναι υποχρεωτική· αυτό το παιχνίδι χρησιμοποιεί μονά άλματα (χωρίς αλυσιδωτά άλματα) και δεν δίνει επιπλέον σειρά μετά την αιχμαλωσία.',
+      'Χειρισμός και εξηγήσεις: πατήστε άδειο κελί για να τοποθετήσετε απευθείας πιόνι από το χέρι· πατήστε πρώτα δικό σας πιόνι στο ταμπλό για να το επιλέξετε και μετά γειτονικό άδειο κελί για να κινηθείτε ένα βήμα, ή πατήστε γειτονικό πιόνι του αντιπάλου για να πηδήξετε πάνω από αυτό (το ακριβώς πίσω κελί πρέπει να είναι άδειο) και να ολοκληρώσετε το άλμα-αιχμαλωσία· αν μετά το άλμα απαιτείται επιπλέον αφαίρεση, η κατάσταση αλλάζει σε «Επιλέξτε στόχο για αφαίρεση» και τότε πατάτε οποιοδήποτε πιόνι του αντιπάλου στο ταμπλό για να ολοκληρώσετε τη σειρά σας και να περάσει στον υπολογιστή. Η «Υπόδειξη» με αναζήτηση επισημαίνει το προτεινόμενο σημείο εκκίνησης, προορισμού και επιπλέον στόχο αφαίρεσης και δίνει μία πρόταση εξήγησης, με χρήσεις ανά δυσκολία (Εύκολο 3, Κανονικό 2, Δύσκολο 1)· όταν τελειώσουν, το κουμπί υπόδειξης δεν δίνει άλλη πρόταση. Η «Επανεκκίνηση» ξεκινά νέο παιχνίδι. Τρεις βαθμίδες υπολογιστή: το Εύκολο κάνει μόνο άπληστη αξιολόγηση 1 βήματος και πού και πού τυχαία κίνηση· το Κανονικό κάνει αναζήτηση α-β 2 βημάτων· το Δύσκολο κάνει αναζήτηση α-β 3 βημάτων με σειρά προτεραιότητας αιχμαλωσίας πρώτα· και οι τρεις διαβάζουν μόνο το δημόσιο ταμπλό και τον αριθμό πιονιών στα χέρια, νόμιμα, ντετερμινιστικά και χωρίς να κρυφοκοιτούν.',
+      'Στρατηγική και βαθμολογία: ο συνολικός αριθμός πιονιών (χέρι + ταμπλό) είναι η πραγματική δύναμη - κάθε άλμα-αιχμαλωσία αφαιρεί δύο πιόνια του αντιπάλου από το ταμπλό, γι\' αυτό μην αφήνετε δύο πιόνια στριμωγμένα στην ίδια γραμμή να γίνουν εφαλτήριο άλματος για τον αντίπαλο, και προσέχετε ακόμη περισσότερο τις ευκαιρίες όπου ο αντίπαλος μπορεί να πάρει δύο πιόνια σε μία κίνηση. Όταν τοποθετείτε, κρατάτε τα πιόνια κοντά στο κέντρο με άδεια κελιά για κίνηση· το χέρι είναι εφεδρεία, γι\' αυτό αν το ταμπλό είναι πολύ γεμάτο, μπορείτε πρώτα να κινηθείτε για να ρυθμίσετε θέσεις. Όταν και οι δύο πλευρές έχουν τρία πιόνια ή λιγότερα, το παιχνίδι γίνεται αμέσως ισοπαλία, άρα όταν προηγείστε αποφεύγετε να πέσουν και οι δύο πλευρές ταυτόχρονα σε αυτό το όριο· η ίδια θέση (ταμπλό, χέρια και παίκτης που κινείται ίδια) που εμφανίζεται τρίτη φορά είναι επίσης ισοπαλία· όποια πλευρά έχει σειρά χωρίς νόμιμη ενέργεια (άδειο χέρι και όλα τα πιόνια στο ταμπλό μπλοκαρισμένα) χάνει. Η εξάλειψη και των 12 πιονιών του αντιπάλου (μαζί με τα πιόνια στο χέρι που δεν έχουν τοποθετηθεί) είναι νίκη. Βαθμολογία: νίκη 100 πόντοι, ισοπαλία 40 πόντοι, ήττα 20 πόντοι.',
+      'Παιχνίδι μέσω τοπικού δικτύου (LAN): στο ίδιο Wi-Fi, δημιουργείτε δωμάτιο ή μπαίνετε από το λόμπι· ο οικοδεσπότης παίζει μοβ και κινείται πρώτος, ο επισκέπτης παίζει κεχριμπαρένια και κινείται δεύτερος· και οι δύο στη σειρά τους τοποθετούν, κινούν ή πηδούν-αιχμαλωτίζουν και επιλέγουν τον στόχο πρόσθετης αφαίρεσης, κάθε πλήρης ενέργεια συγχρονίζεται αυτόματα και εφαρμόζεται αφού επικυρωθεί από τον αντίπαλο· υποστηρίζονται παύση/συνέχεια, ψηφοφορία για επανεκκίνηση, συνομιλία με emoji, παρακολούθηση και κοινή χρήση επαναλήψεων· οι υποδείξεις λειτουργούν και στο LAN (υπολογίζονται με βάση το τοπικό σας χρώμα) και τα αποτελέσματα του LAN βαθμολογούνται από την τοπική σας οπτική.'
     ]
   },
   'triad': {
@@ -36039,6 +40443,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spill og poeng: Ved start deles 12 kort ut til brettet, og resten utgjør trekkbunken. Når du velger 3 kort, bedømmes de automatisk: utgjør de en triad, får du +3 poeng, de 3 kortene fjernes fra brettet, og det trekkes nye kort fra bunken til de tomme plassene; er det ikke en triad, mister du 1 poeng (poengsummen kan høyst falle til 0), det teller som en feil, og valget ditt tømmes. Etter hver gjenoppfylling: hvis brettet ikke har noen triad, men det fortsatt finnes en triad blant de gjenværende kortene (brettet pluss bunken), stokkes det automatisk om og deles ut 12 kort med en løsning til brettet (eller alle gjenværende, hvis det er færre); hvis det ikke finnes noen triad i det hele tatt blant de gjenværende kortene, slutter runden. Å tømme det siste kortet gir +10 ekstra, og å fullføre uten en eneste feil gir +5 ekstra.',
       'Vanskelighetsgrad og hint: Lett bruker i alt 36 kort (12 på brettet + 24 i bunken) og 3 hint; Normal bruker i alt 54 kort og 2 hint; Vanskelig bruker i alt 81 kort og 1 hint. Hintet finnes av en eksakt uttømmende løser som finner en triad på det synlige brettet, uthever de tre kandidatkortene med gullkant og trekker fra ett hint; det velger ikke for deg og trekker ikke poeng. Når hintene er brukt opp, blir hint-knappen grå, men brettet har alltid en løsning, så du kan fortsette å finne triader ved hjelp av din egen observasjon. Du kan starte et nytt spill når som helst med «Start på nytt». Hint og bedømmelse leser bare det aktuelle offentlige brettet, er deterministiske og jukser ikke.',
       'Tips: Sjekk attributtene én for én — klassifiser først de tre kortene etter én attributt (for eksempel farge), og sjekk deretter om form, antall og størrelse også hver for seg er «alle like eller alle forskjellige»; alle fire må bestå før det er en triad. Merk at «alle like eller alle forskjellige» kan blandes, for eksempel tre kort med form alle like, farge alle forskjellige, antall alle forskjellige og størrelse alle like. Leter du etter opplagte kombinasjoner, må du samtidig være oppmerksom på at det samme kortet ofte kan inngå i flere triader; når brettet ikke har noen triad, stokkes det automatisk om, så du trenger ikke frykte å gå i stå. Ofte er det nok å endre ett kort for å gjøre et «nesten»-par til en triad: når du ser to kort, kan du regne baklengs og finne de entydige attributtverdiene det tredje kortet må ha.'
+    ],
+    ms: [
+      'Peraturan: Triad ialah teka-teki kad atribut pemain tunggal yang asli. Dek mengandungi 81 kad yang berbeza antara satu sama lain, setiap satu terdiri daripada empat atribut yang masing-masing mempunyai tiga pilihan - warna (ungu/jingga/toska), bentuk (bulatan/segi tiga/segi empat), bilangan (1 kad/2 kad/3 kad) dan saiz (kecil/sederhana/besar). Pilih mana-mana tiga kad; jika bagi setiap atribut ketiga-tiga kad adalah “semua sama” atau “semua berbeza”, ia membentuk satu triad; keempat-empat atribut dinilai secara berasingan dan corak sama/berbeza boleh bercampur. Contohnya, tiga kad semuanya ungu (warna semua sama) tetapi bentuknya bulatan/segi tiga/segi empat masing-masing satu (bentuk semua berbeza) adalah sah.',
+      'Cara bermain dan mata: pada permulaan, 12 kad diagihkan ke papan dan selebihnya menjadi dek. Memilih 3 kad akan dinilai secara automatik: jika membentuk triad, +3 mata, 3 kad itu dikeluarkan dari papan dan diisi semula dari dek mengikut petak kosong; jika bukan triad, −1 mata (mata minimum 0), dikira satu kesilapan dan pilihan dikosongkan. Selepas setiap pengisian semula, jika papan tiada triad tetapi masih wujud triad antara kad yang tinggal (papan tambah dek), ia akan disusun semula secara automatik dan 12 kad yang mempunyai penyelesaian (atau semua jika kurang) diagihkan ke papan; jika antara kad yang tinggal sudah tiada sebarang triad, pusingan tamat. Menghabiskan kad terakhir memberi tambahan +10, dan sifar kesilapan sepanjang permainan memberi tambahan +5.',
+      'Tahap kesukaran dan petunjuk: mod Mudah mempunyai 36 kad (12 kad di papan + 24 kad dalam dek) dan 3 petunjuk; mod Biasa mempunyai 54 kad dan 2 petunjuk; mod Sukar mempunyai 81 kad dan 1 petunjuk. Petunjuk dihasilkan oleh penyelesai penghitungan tepat yang mencari satu triad di papan, menyerlahkan tiga kad calon dengan bingkai emas dan menolak satu penggunaan petunjuk; ia tidak memilih untuk anda dan tidak menolak mata. Selepas petunjuk habis, butang petunjuk menjadi kelabu, tetapi papan sentiasa mempunyai penyelesaian, jadi teruskan mencari triad dengan daya pemerhatian anda sendiri. Mula semula membolehkan anda memulakan pusingan baharu pada bila-bila masa. Petunjuk dan penilaian hanya membaca papan awam semasa, bersifat deterministik dan tidak menipu.',
+      'Petua: periksa atribut satu per satu - mula-mula klasifikasikan tiga kad mengikut satu atribut (contohnya warna), kemudian periksa sama ada bentuk, bilangan dan saiz juga “semua sama atau semua berbeza”; keempat-empatnya mesti lulus untuk menjadi triad. Perhatikan “semua sama atau semua berbeza” boleh dicampurkan, contohnya tiga kad dengan bentuk semua sama, warna semua berbeza, bilangan semua berbeza dan saiz semua sama. Utamakan kombinasi yang jelas, dan pada masa yang sama perhatikan kad yang sama sering boleh menyertai beberapa triad; apabila papan tiada triad ia akan disusun semula secara automatik, jadi tidak perlu bimbang tersekat. Selalunya mengubah satu kad sahaja sudah cukup untuk menjadikan dua kad yang “hampir” menjadi triad: apabila melihat dua kad, anda boleh membuat kesimpulan balik nilai atribut unik yang diperlukan oleh kad ketiga.'
+    ],
+    el: [
+      'Κανόνες: Το Triad είναι πρωτότυπο παιχνίδι παζλ με κάρτες ιδιοτήτων για έναν παίκτη. Η τράπουλα έχει 81 μοναδικές κάρτες, η καθεμία με τέσσερις ιδιότητες που παίρνουν τρεις τιμές - χρώμα (βιολετί/πορτοκαλί/τυρκουάζ), σχήμα (κύκλος/τρίγωνο/τετράγωνο), πλήθος (1 κάρτα/2 κάρτες/3 κάρτες) και μέγεθος (μικρό/μεσαίο/μεγάλο). Διαλέξτε οποιεσδήποτε τρεις κάρτες· αν για κάθε ιδιότητα οι τρεις κάρτες είναι «όλες ίδιες» ή «όλες διαφορετικές», σχηματίζουν μια τριάδα· οι τέσσερις ιδιότητες κρίνονται ανεξάρτητα και τα μοτίβα ίδιο/διαφορετικό μπορούν να συνδυαστούν. Για παράδειγμα, τρεις κάρτες όλες βιολετί (χρώμα ίδιο) αλλά με σχήματα κύκλος/τρίγωνο/τετράγωνο μία καθεμία (σχήμα όλο διαφορετικό) είναι έγκυρες.',
+      'Παιχνίδι και βαθμολογία: στην αρχή μοιράζονται 12 κάρτες στο ταμπλό και οι υπόλοιπες σχηματίζουν την τράπουλα. Η επιλογή 3 καρτών αξιολογείται αυτόματα: αν σχηματίζουν τριάδα, +3 πόντοι, οι 3 κάρτες αφαιρούνται από το ταμπλό και αναπληρώνονται από την τράπουλα στα κενά· αν δεν είναι τριάδα, −1 πόντος (το σκορ δεν πέφτει κάτω από το 0), μετράει ως λάθος και η επιλογή καθαρίζει. Μετά από κάθε αναπλήρωση, αν το ταμπλό δεν έχει τριάδα αλλά υπάρχει ακόμη τριάδα ανάμεσα στις υπόλοιπες κάρτες (ταμπλό συν τράπουλα), γίνεται αυτόματη αναδιάταξη και μοιράζονται στο ταμπλό 12 κάρτες που έχουν λύση (ή όλες αν είναι λιγότερες)· αν στις υπόλοιπες κάρτες δεν υπάρχει πλέον καμία τριάδα, ο γύρος τελειώνει. Το καθάρισμα της τελευταίας κάρτας δίνει επιπλέον +10 και η ολοκλήρωση χωρίς κανένα λάθος δίνει επιπλέον +5.',
+      'Δυσκολία και υποδείξεις: το Εύκολο έχει συνολικά 36 κάρτες (12 στο ταμπλό + 24 στην τράπουλα) και 3 υποδείξεις· το Κανονικό έχει 54 κάρτες και 2 υποδείξεις· το Δύσκολο έχει 81 κάρτες και 1 υπόδειξη. Η υπόδειξη παράγεται από ακριβή επιλυτή απαρίθμησης που βρίσκει μια πραγματική τριάδα στο ορατό ταμπλό, επισημαίνει τις τρεις υποψήφιες κάρτες με χρυσό περίγραμμα και αφαιρεί μία χρήση υπόδειξης· δεν επιλέγει για εσάς ούτε σας τιμωρεί. Όταν τελειώσουν οι υποδείξεις, το κουμπί υπόδειξης γίνεται γκρι, αλλά το ταμπλό έχει πάντα λύση, οπότε συνεχίστε να βρίσκετε τριάδες με τη δική σας παρατηρητικότητα. Η επανεκκίνηση ξεκινά νέο παιχνίδι οποτεδήποτε. Οι υποδείξεις και η αξιολόγηση διαβάζουν μόνο το τρέχον δημόσιο ταμπλό, είναι ντετερμινιστικές και δεν κλέβουν.',
+      'Συμβουλές: ελέγξτε τις ιδιότητες μία προς μία - πρώτα ταξινομήστε τις τρεις κάρτες κατά μία ιδιότητα (π.χ. χρώμα) και μετά ελέγξτε αν το σχήμα, το πλήθος και το μέγεθος ικανοποιούν επίσης «όλα ίδια ή όλα διαφορετικά»· και οι τέσσερις πρέπει να περάσουν για να σχηματιστεί τριάδα. Προσέξτε ότι το «όλα ίδια ή όλα διαφορετικά» μπορεί να συνδυαστεί, για παράδειγμα τρεις κάρτες με ίδιο σχήμα, όλα διαφορετικά χρώματα, όλα διαφορετικά πλήθη και ίδιο μέγεθος. Δώστε προτεραιότητα σε προφανείς συνδυασμούς και ταυτόχρονα προσέξτε ότι η ίδια κάρτα συχνά συμμετέχει σε πολλές τριάδες· αν το ταμπλό δεν έχει τριάδα, αναδιατάσσεται αυτόματα, οπότε μη φοβάστε ότι θα κολλήσετε. Συχνά αλλάζοντας μόνο μία κάρτα μπορείτε να μετατρέψετε δύο κάρτες που «λείπουν λίγο» σε τριάδα: όταν βλέπετε δύο κάρτες, μπορείτε να συμπεράνετε τη μοναδική τιμή ιδιότητας που χρειάζεται η τρίτη.'
     ]
   },
   'hidato': {
@@ -36167,6 +40583,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spill og poeng: Start fra 1 og fyll inn det neste tallet i rekkefølge: det minste ikke-utfylte tallet på brettet er «det neste tallet». Trykk på en tom rute som støter inntil det forrige tallet; hvis det nettopp er plassen til det neste tallet, fylles det inn; trykker du på en feil tom rute, fylles ingenting inn, og du mister 2 poeng hver gang (minst 20 poeng); å trykke på et tall som allerede er gitt i oppgaven, koster ingen poeng. Når alle 25 rutene er fylt, klarer du det. Sluttpoengsum = max(20, 100 − 2×antall feilvalg − 5×antall brukte hint). Med «Start på nytt» kan du når som helst få en ny oppgave.',
       'Vanskelighetsgrad og hint: Alle tre nivåene bruker 5×5, og forskjellen er antallet gitte ledetråder og antallet hint: Lett gir 18–20 ledetråder og 3 hint; Normal 16–17 ledetråder og 2 hint; Vanskelig 10–15 ledetråder og 1 hint. Jo færre ledetråder, jo flere naboforhold må du utlede selv. Trykker du på hint, utheves den riktige ruten til det neste tallet, og du mister 5 poeng; det fyller ikke inn tallet for deg; når hintene er brukt opp, blir knappen grå. Hint og bedømmelse leser bare det aktuelle offentlige brettet og oppgavens entydige løsning, er deterministiske og jukser ikke.',
       'Tips: Se først på fortløpende kjente tall; er for eksempel 9 og 12 gitt, må 10 og 11 ligge på en nabosti som forbinder dem; start ved hjørner, kanter og endepunkter som 1 og 25, hvor neste skritt har færre mulige retninger. Et tall med bare én mulig naborute kan du fylle inn med en gang; sjekk deretter om en tom rute, hvis den fylles inn, ville gjøre det umulig for tallene før og etter å være naboer, og utelukk den i så fall. Sitter du fast, kan du bruke et hint til å bekrefte den neste ruten og deretter arbeide deg frem segment for segment langs «broene» mellom kjente tall.'
+    ],
+    ms: [
+      'Peraturan: Hidato ialah teka-teki logik nombor berturutan untuk seorang pemain. Di atas papan 5×5, isi setiap nombor dari 1 hingga 25 tepat sekali; mana-mana dua nombor berturutan (contohnya 7 dan 8) mesti bersebelahan secara mendatar, menegak atau menyerong (satu langkah raja), dan setiap petak hanya boleh mengandungi satu nombor. Teka-teki memberikan beberapa nombor terlebih dahulu (sentiasa termasuk 1 dan 25), dan penyelesaian lengkapnya hanya ada satu.',
+      'Cara bermain dan mata: bermula dari 1, isi nombor seterusnya secara berturutan: nombor terkecil yang belum diisi di papan ialah “nombor seterusnya”. Tekan petak kosong yang bersebelahan dengan nombor sebelumnya; jika ini tepat kedudukan nombor seterusnya, ia akan diisi; menekan petak salah tidak mengisi apa-apa dan menolak 2 mata setiap kali (minimum 20 mata); menekan nombor yang sudah diberikan oleh soalan tidak menolak mata. Isi kesemua 25 petak untuk lulus. Mata penyelesaian = max(20, 100 − 2×bilangan pilihan salah − 5×bilangan petunjuk). Mula semula boleh menukar kepada soalan baharu pada bila-bila masa.',
+      'Tahap kesukaran dan petunjuk: ketiga-tiga tahap menggunakan papan 5×5, bezanya pada bilangan klu yang diberikan dan bilangan petunjuk: Mudah memberikan 18–20 klu dan 3 petunjuk; Biasa 16–17 klu dan 2 petunjuk; Sukar 10–15 klu dan 1 petunjuk. Lebih sedikit klu, lebih banyak hubungan bersebelahan yang perlu anda deduksikan sendiri. Menekan petunjuk akan menyerlahkan petak yang betul untuk nombor seterusnya dan menolak 5 mata, tanpa mengisi untuk anda; selepas petunjuk habis, butang menjadi kelabu. Petunjuk dan penilaian hanya membaca papan awam semasa dan penyelesaian unik soalan, bersifat deterministik dan tidak menipu.',
+      'Petua: lihat dahulu nombor-nombor diketahui yang berturutan, contohnya jika 9 dan 12 diberikan, maka 10 dan 11 mesti terletak di sepanjang laluan bersebelahan yang menghubungkan kedua-duanya; mulakan dari sudut, sempadan dan titik hujung seperti nombor 1 dan 25, kerana arah langkah seterusnya di hujung lebih sedikit. Nombor yang hanya mempunyai satu petak bersebelahan yang mungkin boleh terus diisi secara paksa; kemudian periksa mana-mana petak kosong yang jika diisi akan menyebabkan nombor sebelum dan selepasnya tidak dapat bersebelahan, dan singkirkannya. Apabila tersekat, gunakan petunjuk untuk mengesahkan petak seterusnya, kemudian maju bahagian demi bahagian di sepanjang “jambatan” antara nombor yang diketahui.'
+    ],
+    el: [
+      'Κανόνες: Το Χιντάτο είναι παζλ λογικής με διαδοχικούς αριθμούς για έναν παίκτη. Σε ταμπλό 5×5 τοποθετήστε κάθε αριθμό από το 1 έως το 25 ακριβώς μία φορά· οποιοιδήποτε δύο διαδοχικοί αριθμοί (π.χ. 7 και 8) πρέπει να είναι γειτονικοί οριζόντια, κάθετα ή διαγώνια (μία κίνηση βασιλιά) και κάθε κελί έχει μόνο έναν αριθμό. Το παζλ δίνει εκ των προτέρων μερικούς αριθμούς (πάντα περιλαμβάνει το 1 και το 25) και η πλήρης λύση είναι μοναδική.',
+      'Παιχνίδι και βαθμολογία: ξεκινώντας από το 1, συμπληρώνετε τον επόμενο αριθμό με τη σειρά: ο μικρότερος ασυμπλήρωτος αριθμός στο ταμπλό είναι ο «επόμενος αριθμός». Πατήστε ένα άδειο κελί δίπλα στον προηγούμενο αριθμό· αν είναι η σωστή θέση του επόμενου αριθμού, τοποθετείται· ένα λάθος πάτημα δεν τοποθετεί τίποτα και κοστίζει 2 πόντους κάθε φορά (ελάχιστο 20 πόντους)· το πάτημα αριθμού που δίνεται ήδη από το παζλ δεν κοστίζει. Συμπληρώστε και τα 25 κελιά για να περάσετε. Τελική βαθμολογία = max(20, 100 − 2×λάθος επιλογές − 5×υποδείξεις). Η επανεκκίνηση δίνει νέο παζλ οποτεδήποτε.',
+      'Δυσκολία και υποδείξεις: και οι τρεις βαθμίδες χρησιμοποιούν ταμπλό 5×5 και διαφέρουν στον αριθμό των δεδομένων ενδείξεων και των υποδείξεων: το Εύκολο δίνει 18–20 ενδείξεις και 3 υποδείξεις· το Κανονικό 16–17 ενδείξεις και 2 υποδείξεις· το Δύσκολο 10–15 ενδείξεις και 1 υπόδειξη. Όσο λιγότερες οι ενδείξεις, τόσο περισσότερες γειτονικές σχέσεις πρέπει να συμπεράνετε μόνοι σας. Το πάτημα υπόδειξης επισημαίνει το σωστό κελί του επόμενου αριθμού και κοστίζει 5 πόντους, χωρίς να το συμπληρώνει· όταν τελειώσουν οι υποδείξεις, το κουμπί γίνεται γκρι. Οι υποδείξεις και ο έλεγχος διαβάζουν μόνο το τρέχον δημόσιο ταμπλό και τη μοναδική λύση του παζλ, ντετερμινιστικά και δίκαια.',
+      'Συμβουλή: κοιτάξτε πρώτα τους διαδοχικούς γνωστούς αριθμούς, για παράδειγμα αν δίνονται το 9 και το 12, τότε το 10 και το 11 πρέπει να βρίσκονται σε γειτονικό μονοπάτι που τα συνδέει· ξεκινήστε από γωνίες, άκρα και τελικά σημεία όπως το 1 και το 25, όπου οι κατευθύνσεις του επόμενου βήματος είναι λιγότερες. Ένας αριθμός με ένα μόνο πιθανό γειτονικό κελί μπορεί να συμπληρωθεί αναγκαστικά πρώτα· μετά ελέγξτε κάθε άδειο κελί που αν συμπληρωθεί θα εμπόδιζε τους γειτονικούς αριθμούς να ενωθούν και αποκλείστε το. Όταν κολλήσετε, χρησιμοποιήστε υπόδειξη για να επιβεβαιώσετε το επόμενο κελί και μετά προχωρήστε τμήμα προς τμήμα κατά μήκος των «γεφυρών» ανάμεσα στους γνωστούς αριθμούς.'
     ]
   },
   'bagh_chal': {
@@ -36295,6 +40723,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Turer og trekk: Geitene begynner. Så lenge ikke alle tjue geitene er satt på brettet, må geitenes part hver tur sette én geit på et vilkårlig tomt punkt; når alle tjue er satt, flytter geitenes part hver tur én geit langs en linje til et tilstøtende tomt punkt. Når det er tigrenes tur, kan du flytte én tiger til et tilstøtende tomt punkt eller hoppe langs en rett linje over én tilstøtende geit og lande på det tomme punktet rett bak og spise den geiten. Du kan høyst spise én geit per tur, kan ikke hoppe over en tiger og kan ikke hoppe flere ganger på rad. Fangst av fem geiter gir tigrene seier med en gang; har alle fire tigrene ingen lovlig bevegelse, vinner geitene; hvis geitene ikke har noen lovlig bevegelse når det er deres tur, vinner tigrene; hvis samme stilling (inklusive hvem sin tur det er, og antallet geiter som ennå ikke er satt) opptrer for tredje gang, eller det går 100 trekk på rad uten en fangst, er det remis.',
       'Vanskelighetsgrad, hint og poeng: De tre vanskelighetsgradene påvirker bare søkedybden til datamaskinens geiter og antallet hint du har; datamaskinen spiller alltid bare lovlige trekk og jukser ikke. Lett: geitene ser ett trekk frem, og du har tre hint; Normal: geitene ser to lag frem, og du har to hint; Vanskelig: geitene søker fire lag, og du har bare ett hint. Når du trykker på hint, markeres den foreslåtte tigeren med en blinkende blå ring og landingspunktet med en grønn ring; hvis trekket er et hopp og fangst, markeres også geiten som vil bli spist, med en rød ring, og nedenfor gis en begrunnelse, mens det trekkes fra 5 poeng. Når hintene er brukt opp, blir knappen grå. Endelig poengsum: seier 100 poeng, remis 40 poeng, tap 20 poeng, og hvert hint trekker fra ytterligere 5 poeng, likevel minst 20 poeng. Med «Start på nytt» kan du når som helst få en ny runde.',
       'Tips: Tigrenes styrke kommer fra hopp og fangst, men de kan bare spise én geit per tur, så du må skape to hoppmuligheter samtidig, slik at geitene ikke kan passe på begge steder. Å besette sentrale punkter og viktige punkter på de indre diagonalene gir flere retninger å true fra, og du bør helst unngå å bli lukket inne i et hjørne der hvert skritt er blokkert. For geitene er nøkkelen å blokkere fremfor å fange så mye som mulig: når du plasserer, bør du først besette viktige nabopunkter rundt tigrene og særlig unngå å sette en geit på et punkt der en tiger kan hoppe rett over den; bruk nabogeiter til skritt for skritt å innsnevre tigrenes lovlige landingspunkter, men kom ikke så nær at du forærer et hopp og fangst. Hver gang du har flyttet, må du telle etter hvor tigrene fortsatt kan gå hen, og finne et forsvar som gir dem færre mulige punkter, uten at du selv blir fanget med en gang.'
+    ],
+    ms: [
+      'Peraturan dan papan: Bagh-Chal ialah permainan strategi dua pemain dari Nepal yang diwarisi selama ribuan tahun. Papan mempunyai 5×5 iaitu 25 titik, disambungkan oleh semua garis mendatar dan menegak, dua pepenjuru besar serta empat sisi rombus yang melalui titik tengah keempat-empat tepi; buah hanya boleh bergerak di sepanjang garisan yang dilukis. Satu pihak mempunyai empat harimau, yang menduduki keempat-empat sudut papan pada permulaan; pihak lain mempunyai dua puluh kambing, semuanya di tangan pada permulaan. Anda mengawal harimau dan komputer mengawal kambing. Harimau perlu melompat dan memakan lima kambing untuk menang; kambing pula perlu mengepung kesemua empat harimau sehingga tiada langkah sah lagi.',
+      'Giliran dan langkah: kambing bergerak dahulu. Selagi kedua puluh kambing belum semuanya diletakkan di papan, pihak kambing mesti meletakkan seekor kambing di mana-mana titik kosong setiap giliran; selepas kesemua dua puluh diletakkan, pihak kambing menggerakkan seekor kambing di sepanjang garisan bersambung ke titik kosong bersebelahan setiap giliran. Apabila tiba giliran harimau, anda boleh menggerakkan seekor harimau ke titik kosong bersebelahan, atau melompat di sepanjang garis lurus melepasi seekor kambing bersebelahan ke titik kosong tepat di belakangnya dan memakan kambing itu. Maksimum seekor kambing boleh dimakan setiap giliran, tidak boleh melompat melepasi harimau dan tidak boleh melompat berulang kali. Memakan lima kambing bermakna harimau terus menang; jika kesemua empat harimau tiada langkah sah, kambing menang; jika tiba giliran kambing tetapi tiada langkah, harimau dikira menang; jika kedudukan yang sama (termasuk giliran dan bilangan kambing yang belum diletakkan) muncul untuk kali ketiga, atau seratus langkah berturut-turut tanpa memakan, ia seri.',
+      'Tahap kesukaran, petunjuk dan mata: ketiga-tiga tahap kesukaran hanya mempengaruhi kedalaman carian kambing komputer dan bilangan petunjuk anda; komputer sentiasa hanya boleh membuat langkah sah dan tidak menipu. Mudah: kambing melihat satu langkah sahaja, anda mempunyai tiga petunjuk; Biasa: kambing melihat dua lapis ke hadapan, anda mempunyai dua petunjuk; Sukar: kambing mencari empat lapis, anda hanya mempunyai satu petunjuk. Menekan petunjuk akan menandakan harimau yang dicadangkan sebagai titik permulaan dengan bulatan biru berkelip dan titik pendaratan dengan bulatan hijau; jika langkah ini boleh melompat dan makan, bulatan merah akan menandakan kambing yang akan dimakan, dan sebabnya diberikan di bawah, sambil menolak lima mata. Selepas bilangan petunjuk habis, butang menjadi kelabu. Mata akhir: menang 100 mata, seri 40 mata, kalah 20 mata, dan setiap petunjuk menolak 5 mata lagi, dengan minimum 20 mata. Mula semula boleh menukar kepada permainan baharu pada bila-bila masa.',
+      'Petua: kekuatan harimau datang daripada lompatan dan makan, tetapi setiap kali hanya satu boleh dimakan, jadi cipta dua peluang lompatan serentak supaya kambing tidak dapat menjaga kedua-duanya; menduduki titik penting di tengah dan pepenjuru bulatan dalam boleh memancar ke lebih banyak arah, dan elakkan sebaik mungkin berjalan ke sudut yang disekat petak demi petak. Kunci kambing ialah menyekat, bukan tamak mengumpul: semasa meletakkan, utamakan menduduki titik jiran penting di sekitar harimau, terutamanya elakkan meletakkan kambing di petak lompatan lurus harimau; gunakan kambing bersebelahan untuk mengecilkan titik pendaratan sah harimau langkah demi langkah, tetapi jangan terlalu dekat sehingga menghadiahkan lompatan dan makan. Setiap kali bergerak, kira ke mana lagi harimau boleh pergi dan cari pertahanan yang mengurangkan titik boleh geraknya tanpa terus dijadikan makanan lompatan.'
+    ],
+    el: [
+      'Κανόνες και ταμπλό: Το Μπαγκ-Τσαλ είναι παιχνίδι στρατηγικής δύο παικτών από το Νεπάλ με ιστορία χιλιάδων ετών. Το ταμπλό έχει 5×5, δηλαδή 25 σημεία, ενωμένα με όλες τις οριζόντιες και κάθετες γραμμές, τις δύο μεγάλες διαγωνίους και τις τέσσερις πλευρές του ρόμβου που περνούν από τα μέσα των τεσσάρων πλευρών· τα πιόνια κινούνται μόνο κατά μήκος των γραμμών που σχεδιάζονται. Η μία πλευρά έχει τέσσερις τίγρεις, που ξεκινούν στις τέσσερις γωνίες του ταμπλό· η άλλη έχει είκοσι κατσίκες, όλες στο χέρι στην αρχή. Εσείς ελέγχετε τις τίγρεις και ο υπολογιστής το κοπάδι. Οι τίγρεις πρέπει να αιχμαλωτίσουν πέντε κατσίκες με άλματα για να κερδίσουν· οι κατσίκες πρέπει να περικυκλώσουν και τις τέσσερις τίγρεις ώστε να μην έχουν καμία νόμιμη κίνηση.',
+      'Σειρά και κινήσεις: οι κατσίκες κινούνται πρώτες. Όσο και οι είκοσι κατσίκες δεν έχουν τοποθετηθεί όλες στο ταμπλό, η πλευρά των κατσικιών πρέπει σε κάθε σειρά να τοποθετεί μία κατσίκα σε οποιοδήποτε άδειο σημείο· αφού τοποθετηθούν και οι είκοσι, η πλευρά των κατσικιών μετακινεί μία κατσίκα κατά μήκος γραμμής σε γειτονικό άδειο σημείο σε κάθε σειρά. Όταν έρθει η σειρά των τίγρεων, μπορείτε να μετακινήσετε μία τίγρη σε γειτονικό άδειο σημείο ή να πηδήξετε σε ευθεία γραμμή πάνω από μία γειτονική κατσίκα στο άδειο σημείο ακριβώς πίσω της και να την αιχμαλωτίσετε. Κάθε σειρά αιχμαλωτίζεται το πολύ μία κατσίκα, δεν επιτρέπεται πήδημα πάνω από τίγρη ούτε αλυσιδωτά πηδήματα. Η αιχμαλωσία πέντε κατσικιών δίνει αμέσως τη νίκη στις τίγρεις· αν και οι τέσσερις τίγρεις δεν έχουν νόμιμη κίνηση, κερδίζουν οι κατσίκες· αν έρθει η σειρά των κατσικιών και δεν έχουν κίνηση, κερδίζουν οι τίγρεις· αν η ίδια θέση (μαζί με τη σειρά και τις κατσίκες που απομένουν να τοποθετηθούν) εμφανιστεί τρίτη φορά ή περάσουν εκατό συνεχόμενες κινήσεις χωρίς αιχμαλωσία, είναι ισοπαλία.',
+      'Δυσκολία, υποδείξεις και βαθμολογία: και οι τρεις βαθμίδες δυσκολίας επηρεάζουν μόνο το βάθος αναζήτησης του υπολογιστή-κοπαδιού και τον αριθμό των υποδείξεών σας· ο υπολογιστής παίζει πάντα νόμιμες κινήσεις και δεν κλέβει. Εύκολο: οι κατσίκες κοιτούν ένα βήμα μπροστά, έχετε τρεις υποδείξεις· Κανονικό: οι κατσίκες κοιτούν δύο βήματα μπροστά, έχετε δύο υποδείξεις· Δύσκολο: οι κατσίκες ψάχνουν τέσσερα βήματα, έχετε μόνο μία υπόδειξη. Πατώντας υπόδειξη, μια που αναβοσβήνει μπλε κορώνα σημαδεύει την προτεινόμενη αφετηρία της τίγρης, μια πράσινη κορώνα τον προορισμό· αν η κίνηση είναι άλμα-αιχμαλωσία, μια κόκκινη κορώνα σημαδεύει την κατσίκα που θα αιχμαλωτιστεί και από κάτω δίνεται η αιτιολογία, ενώ αφαιρούνται πέντε πόντοι. Όταν τελειώσουν οι υποδείξεις, το κουμπί απενεργοποιείται. Τελική βαθμολογία: νίκη 100, ισοπαλία 40, ήττα 20, μείον 5 ανά υπόδειξη, με ελάχιστο 20. Η επανεκκίνηση ξεκινά νέο παιχνίδι οποτεδήποτε.',
+      'Συμβουλή: η δύναμη των τίγρεων πηγάζει από τα άλματα-αιχμαλωσία, αλλά κάθε φορά τρώνε μόνο μία κατσίκα, γι\' αυτό δημιουργήστε δύο ταυτόχρονες ευκαιρίες άλματος ώστε οι κατσίκες να μην μπορούν να καλύψουν και τις δύο· καταλαμβάνοντας κεντρικά και εσωτερικά διαγώνια κρίσιμα σημεία ακτινοβολείτε προς περισσότερες κατευθύνσεις και αποφεύγετε όσο γίνεται να εγκλωβιστείτε σε γωνία που κλείνει κελί-κελί. Το κλειδί για τις κατσίκες είναι ο αποκλεισμός και όχι η απληστία: όταν τοποθετείτε, προτεραιοποιήστε κρίσιμα γειτονικά σημεία δίπλα στις τίγρεις, ειδικά αποφύγετε να βάζετε κατσίκα σε ευθεία γραμμή άλματος τίγρης· χρησιμοποιήστε γειτονικές κατσίκες για να περιορίζετε βήμα-βήμα τους νόμιμους προορισμούς των τίγρεων, χωρίς να πλησιάζετε τόσο ώστε να χαρίζετε άλμα-αιχμαλωσία. Μετά από κάθε κίνηση μετρήστε πού μπορούν ακόμη να πάνε οι τίγρεις και βρείτε άμυνα που μειώνει τις επιλογές τους χωρίς να αιχμαλωτίζεται αμέσως.'
     ]
   },
 };
