@@ -115,6 +115,20 @@ export default class EntryAbility extends UIAbility {
       if (fsm === '1') { AppStorage.setOrCreate<string>('fontSmoke', '1'); }
     } catch (err) { /* 忽略 */ }
 
+    // ★ RC765：背景切换方式/强制小时（`--ps bgMode time|lang|classic`、`--ps bgTime 0..23`，只用于真机验收；默认无影响）
+    try {
+      const bgmd: string = ((want.parameters ?? {}) as Record<string, Object>)['bgMode'] as string;
+      if (bgmd === 'time' || bgmd === 'lang' || bgmd === 'classic') {
+        AppStorage.setOrCreate<string>('forcedBgMode', bgmd);
+      }
+    } catch (err) { /* 忽略 */ }
+    try {
+      const bgh: string = ((want.parameters ?? {}) as Record<string, Object>)['bgTime'] as string;
+      if (bgh !== undefined && bgh !== null && bgh.length > 0) {
+        AppStorage.setOrCreate<string>('forcedBgHour', bgh);
+      }
+    } catch (err) { /* 忽略 */ }
+
     // ★ RC764：背景图槽位强制（`--ps bgSlot 0..3`，只用于真机截图验收；默认无影响）
     try {
       const bgs: string = ((want.parameters ?? {}) as Record<string, Object>)['bgSlot'] as string;
@@ -393,6 +407,9 @@ export default class EntryAbility extends UIAbility {
       pr.putSync('bgLaunchSeq', seq);
       pr.flush();
       AppStorage.setOrCreate<number>('bgSlotIdx', RotateBg.slotForLaunch(seq));
+      // ★ RC765：背景切换方式（time 本地时段 / lang 语言文化 / classic 经典轮换），缺省 time
+      const bgm: string = pr.getSync('bgMode', '') as string;
+      AppStorage.setOrCreate<string>('bgMode', RotateBg.normalizeMode(bgm));
       hilog.info(DOMAIN, 'testTag', 'bgRotateOn = %{public}s bgSlot = %{public}d seq = %{public}d', br, RotateBg.slotForLaunch(seq), seq);
       UiModeMgr.apply(mode);
       hilog.info(DOMAIN, 'testTag', 'uiMode = %{public}s', mode);

@@ -104,6 +104,17 @@ interface SwitchCfg {
   on: boolean;
   storeKey: string;
 }
+/** ★ RC765：背景图主题选项（本地时段 / 语言文化 / 经典轮换） */
+interface BgModeCfg {
+  id: string;
+  zh: string;
+  en: string;
+}
+const BG_MODES: BgModeCfg[] = [
+  { id: 'time', zh: '本地时段', en: 'Local time' },
+  { id: 'lang', zh: '语言文化', en: 'Language & culture' },
+  { id: 'classic', zh: '经典轮换', en: 'Classic rotation' }
+];
 
 /** 统计格（同上：字面量进，内部算；数字也只在 Builder 内部拼） */
 interface StatCfg {
@@ -233,6 +244,8 @@ export struct SettingsTab {
   @StorageProp('paperMode') private paperMode: string = 'default';
   /** ★ RC764：背景图轮换开关（EntryAbility 首帧前恢复，setPref 写盘） */
   @StorageProp('bgRotateOn') private bgRotateOn: boolean = true;
+  /** ★ RC765：背景切换方式（time 本地时段 / lang 语言文化 / classic 经典轮换；EntryAbility 首帧前恢复） */
+  @StorageProp('bgMode') private bgMode: string = 'time';
   /** ★ RC763：显示大小滑块拖动中的刻度（-1 = 未拖动，取已保存值）；松手才提交 */
   @State private sizeDragIdx: number = -1;
   private sizeRampW: number = 0;
@@ -771,6 +784,7 @@ build() {
           subZh: '每次打开换一张原创水彩背景', subEn: 'A new original watercolor background each launch',
           on: this.bgRotateOn, storeKey: 'bgRotateOn'
         })
+        this.bgModePicker()
         this.periodicWeekPicker()
         this.periodicXpTasks()
         this.diffSelfCheck()
@@ -2073,6 +2087,17 @@ build() {
     ViewTune.setPaper(id);
   }
 
+  /** ★ RC765：背景切换方式 —— 写 AppStorage 即时换图，并落盘到 onemore_progress 的 bgMode */
+  private pickBgMode(id: string): void {
+    Haptics.tap();
+    if (this.bgMode === id) {
+      return;
+    }
+    ViewTune.keepSettingsY = this.scroller.currentOffset().yOffset;
+    AppStorage.setOrCreate<string>('bgMode', id);
+    ProgressStore.saveBgMode(id);
+  }
+
   /**
    * ★ RC763：显示大小 —— 跟随系统复选框（默认勾选）+ 取消后出现「左细右粗」可拖动进度条。
    *   拖动实时预览刻度与行尾百分比，松手应用（UiModeMgr.apply 重算 FontSize 阶梯与 Cell.k）。
@@ -2312,6 +2337,75 @@ build() {
     .backgroundColor(Skin.surfaceBg(this.theme().surface))
     .borderRadius(Radius.md)
     .shadow(Shadow.card)
+  }
+
+  /**
+   * ★ RC765：背景图主题 —— 本地时段（跟随手机时间：清晨/上午/午后/黄昏/夜晚/深夜）/ 语言文化（跟随界面语言）/ 经典轮换。
+   *   三枚胶囊选中即换图并持久化；Flex 换行避免长译文溢出。
+   */
+  @Builder
+  bgModePicker() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.sm }) {
+        Text('🖼️')
+          .accessibilityLevel('no')
+          .fontSize(FontSize.xl)
+          .width(Space.xxl)
+          .textAlign(TextAlign.Center)
+        Column({ space: 2 }) {
+          Text(this.t('背景图主题', 'Background theme'))
+            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
+          Text(this.t('按时段 / 按语言 / 经典轮换', 'By time of day / By language / Classic rotation'))
+            .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+            .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+        .alignItems(HorizontalAlign.Start).layoutWeight(1)
+      }
+      .width('100%')
+      Flex({ wrap: FlexWrap.Wrap }) {
+        ForEach(BG_MODES, (o: BgModeCfg) => {
+          this.bgModeChip(o)
+        }, (o: BgModeCfg) => o.id)
+      }
+      .width('100%')
+    }
+    .alignItems(HorizontalAlign.Start)
+    .width('100%')
+    .padding(Space.md)
+    .margin({ left: Space.lg, right: Space.lg })
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
+    .borderRadius(Radius.md)
+    .shadow(Shadow.card)
+  }
+
+  @Builder
+  bgModeChip(o: BgModeCfg) {
+    Row({ space: 4 }) {
+      Text(this.t(o.zh, o.en))
+        .fontSize(FontSize.xs)
+        .fontWeight(this.bgMode === o.id ? FontWeight.Bold : FontWeight.Normal)
+        .fontColor(this.bgMode === o.id ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+    }
+    .padding({ left: Space.md, right: Space.md, top: Space.xs, bottom: Space.xs })
+    .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(Space.xs), bottom: Space.xs })
+    .backgroundColor(this.bgMode === o.id ? this.accentColor() : Skin.altBg(this.theme().surfaceAlt))
+    .border({ width: 1, color: this.bgMode === o.id ? this.accentColor() : Skin.lineColor(this.theme().line) })
+    .borderRadius(Radius.full)
+    .focusable(Tv.on())
+    .onFocus(() => { this.tvFocus = 'S765-' + o.id; })
+    .onBlur(() => { if (this.tvFocus === 'S765-' + o.id) { this.tvFocus = ''; } })
+    .outline(Tv.focusOutline(this.tvFocus === 'S765-' + o.id, Radius.full))
+    .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => {
+      this.pickBgMode(o.id);
+    }); })
+    .accessibilityGroup(true)
+    .accessibilityText(this.t(o.zh, o.en))
+    .accessibilityLevel('yes')
+    .onClick(() => {
+      this.pickBgMode(o.id);
+    })
   }
 
   /** 当前主题色的名字（'system' 显示"跟随系统"） */

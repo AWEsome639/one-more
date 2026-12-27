@@ -76,4 +76,175 @@ export class RotateBg {
       return true;
     }
   }
+
+  // ───────── RC765：本地时段 + 语言文化背景（奥森 2026-12-28：根据手机时间调整背景图；根据语言不同切换） ─────────
+  /** 背景切换方式：time=本地时段 / lang=语言文化 / classic=经典 4 主题轮换 */
+  static readonly MODES: string[] = ['time', 'lang', 'classic'];
+  static readonly PERIODS: string[] = ['dawn', 'morning', 'afternoon', 'dusk', 'night', 'midnight'];
+  static readonly LANG_KEYS: string[] = ['zh', 'zh_hant', 'en', 'ja', 'ko', 'fr', 'es', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr'];
+
+  static normalizeMode(m: string): string {
+    if (m === 'time' || m === 'lang' || m === 'classic') { return m; }
+    return 'time';
+  }
+
+  /** 本地小时 → 时段：清晨[5,8) 上午[8,11) 午后[11,16) 黄昏[16,19) 夜晚[19,23) 深夜[23,5) */
+  static periodForHour(hour: number): string {
+    let h: number = Math.floor(hour);
+    if (isNaN(h)) { h = new Date().getHours(); }
+    h = ((h % 24) + 24) % 24;
+    if (h >= 5 && h < 8) { return 'dawn'; }
+    if (h >= 8 && h < 11) { return 'morning'; }
+    if (h >= 11 && h < 16) { return 'afternoon'; }
+    if (h >= 16 && h < 19) { return 'dusk'; }
+    if (h >= 19 && h < 23) { return 'night'; }
+    return 'midnight';
+  }
+
+  /** 时段模式：6 时段 × 4 主题变体 × 浅/深 = 48 张（variant 由启动轮换序号归一化到 0..3） */
+  static timeRes(period: string, tone: string, variant: number): Resource {
+    const v: number = RotateBg.normalizeSlot(variant) + 1;
+    const t: string = tone === 'dark' ? 'dark' : 'light';
+    const key: string = period + '_' + t + '_' + v;
+    if (key === 'dawn_light_1') { return $r('app.media.bg_tm_dawn_light_1'); }
+    if (key === 'dawn_light_2') { return $r('app.media.bg_tm_dawn_light_2'); }
+    if (key === 'dawn_light_3') { return $r('app.media.bg_tm_dawn_light_3'); }
+    if (key === 'dawn_light_4') { return $r('app.media.bg_tm_dawn_light_4'); }
+    if (key === 'dawn_dark_1') { return $r('app.media.bg_tm_dawn_dark_1'); }
+    if (key === 'dawn_dark_2') { return $r('app.media.bg_tm_dawn_dark_2'); }
+    if (key === 'dawn_dark_3') { return $r('app.media.bg_tm_dawn_dark_3'); }
+    if (key === 'dawn_dark_4') { return $r('app.media.bg_tm_dawn_dark_4'); }
+    if (key === 'morning_light_1') { return $r('app.media.bg_tm_morning_light_1'); }
+    if (key === 'morning_light_2') { return $r('app.media.bg_tm_morning_light_2'); }
+    if (key === 'morning_light_3') { return $r('app.media.bg_tm_morning_light_3'); }
+    if (key === 'morning_light_4') { return $r('app.media.bg_tm_morning_light_4'); }
+    if (key === 'morning_dark_1') { return $r('app.media.bg_tm_morning_dark_1'); }
+    if (key === 'morning_dark_2') { return $r('app.media.bg_tm_morning_dark_2'); }
+    if (key === 'morning_dark_3') { return $r('app.media.bg_tm_morning_dark_3'); }
+    if (key === 'morning_dark_4') { return $r('app.media.bg_tm_morning_dark_4'); }
+    if (key === 'afternoon_light_1') { return $r('app.media.bg_tm_afternoon_light_1'); }
+    if (key === 'afternoon_light_2') { return $r('app.media.bg_tm_afternoon_light_2'); }
+    if (key === 'afternoon_light_3') { return $r('app.media.bg_tm_afternoon_light_3'); }
+    if (key === 'afternoon_light_4') { return $r('app.media.bg_tm_afternoon_light_4'); }
+    if (key === 'afternoon_dark_1') { return $r('app.media.bg_tm_afternoon_dark_1'); }
+    if (key === 'afternoon_dark_2') { return $r('app.media.bg_tm_afternoon_dark_2'); }
+    if (key === 'afternoon_dark_3') { return $r('app.media.bg_tm_afternoon_dark_3'); }
+    if (key === 'afternoon_dark_4') { return $r('app.media.bg_tm_afternoon_dark_4'); }
+    if (key === 'dusk_light_1') { return $r('app.media.bg_tm_dusk_light_1'); }
+    if (key === 'dusk_light_2') { return $r('app.media.bg_tm_dusk_light_2'); }
+    if (key === 'dusk_light_3') { return $r('app.media.bg_tm_dusk_light_3'); }
+    if (key === 'dusk_light_4') { return $r('app.media.bg_tm_dusk_light_4'); }
+    if (key === 'dusk_dark_1') { return $r('app.media.bg_tm_dusk_dark_1'); }
+    if (key === 'dusk_dark_2') { return $r('app.media.bg_tm_dusk_dark_2'); }
+    if (key === 'dusk_dark_3') { return $r('app.media.bg_tm_dusk_dark_3'); }
+    if (key === 'dusk_dark_4') { return $r('app.media.bg_tm_dusk_dark_4'); }
+    if (key === 'night_light_1') { return $r('app.media.bg_tm_night_light_1'); }
+    if (key === 'night_light_2') { return $r('app.media.bg_tm_night_light_2'); }
+    if (key === 'night_light_3') { return $r('app.media.bg_tm_night_light_3'); }
+    if (key === 'night_light_4') { return $r('app.media.bg_tm_night_light_4'); }
+    if (key === 'night_dark_1') { return $r('app.media.bg_tm_night_dark_1'); }
+    if (key === 'night_dark_2') { return $r('app.media.bg_tm_night_dark_2'); }
+    if (key === 'night_dark_3') { return $r('app.media.bg_tm_night_dark_3'); }
+    if (key === 'night_dark_4') { return $r('app.media.bg_tm_night_dark_4'); }
+    if (key === 'midnight_light_1') { return $r('app.media.bg_tm_midnight_light_1'); }
+    if (key === 'midnight_light_2') { return $r('app.media.bg_tm_midnight_light_2'); }
+    if (key === 'midnight_light_3') { return $r('app.media.bg_tm_midnight_light_3'); }
+    if (key === 'midnight_light_4') { return $r('app.media.bg_tm_midnight_light_4'); }
+    if (key === 'midnight_dark_1') { return $r('app.media.bg_tm_midnight_dark_1'); }
+    if (key === 'midnight_dark_2') { return $r('app.media.bg_tm_midnight_dark_2'); }
+    if (key === 'midnight_dark_3') { return $r('app.media.bg_tm_midnight_dark_3'); }
+    if (key === 'midnight_dark_4') { return $r('app.media.bg_tm_midnight_dark_4'); }
+    return $r('app.media.bg_tm_dawn_light_1');
+  }
+
+  static langKey(code: string): string {
+    if (code === 'zh-Hant' || code === 'zh_hant' || code === 'zh_TW') { return 'zh_hant'; }
+    return code;
+  }
+
+  /** 语言文化模式：32 语 × 浅/深 = 64 张；当前语言缺图时回退英文背景 */
+  static langRes(langCode: string, tone: string): Resource {
+    const k: string = RotateBg.langKey(langCode);
+    if (tone === 'dark') {
+      if (k === 'zh') { return $r('app.media.bg_lang_zh_dark'); }
+      if (k === 'zh_hant') { return $r('app.media.bg_lang_zh_hant_dark'); }
+      if (k === 'en') { return $r('app.media.bg_lang_en_dark'); }
+      if (k === 'ja') { return $r('app.media.bg_lang_ja_dark'); }
+      if (k === 'ko') { return $r('app.media.bg_lang_ko_dark'); }
+      if (k === 'fr') { return $r('app.media.bg_lang_fr_dark'); }
+      if (k === 'es') { return $r('app.media.bg_lang_es_dark'); }
+      if (k === 'de') { return $r('app.media.bg_lang_de_dark'); }
+      if (k === 'pt') { return $r('app.media.bg_lang_pt_dark'); }
+      if (k === 'ru') { return $r('app.media.bg_lang_ru_dark'); }
+      if (k === 'it') { return $r('app.media.bg_lang_it_dark'); }
+      if (k === 'ar') { return $r('app.media.bg_lang_ar_dark'); }
+      if (k === 'tr') { return $r('app.media.bg_lang_tr_dark'); }
+      if (k === 'vi') { return $r('app.media.bg_lang_vi_dark'); }
+      if (k === 'id') { return $r('app.media.bg_lang_id_dark'); }
+      if (k === 'hi') { return $r('app.media.bg_lang_hi_dark'); }
+      if (k === 'nl') { return $r('app.media.bg_lang_nl_dark'); }
+      if (k === 'pl') { return $r('app.media.bg_lang_pl_dark'); }
+      if (k === 'uk') { return $r('app.media.bg_lang_uk_dark'); }
+      if (k === 'sv') { return $r('app.media.bg_lang_sv_dark'); }
+      if (k === 'da') { return $r('app.media.bg_lang_da_dark'); }
+      if (k === 'nb') { return $r('app.media.bg_lang_nb_dark'); }
+      if (k === 'ms') { return $r('app.media.bg_lang_ms_dark'); }
+      if (k === 'el') { return $r('app.media.bg_lang_el_dark'); }
+      if (k === 'fi') { return $r('app.media.bg_lang_fi_dark'); }
+      if (k === 'cs') { return $r('app.media.bg_lang_cs_dark'); }
+      if (k === 'ro') { return $r('app.media.bg_lang_ro_dark'); }
+      if (k === 'fil') { return $r('app.media.bg_lang_fil_dark'); }
+      if (k === 'fa') { return $r('app.media.bg_lang_fa_dark'); }
+      if (k === 'ur') { return $r('app.media.bg_lang_ur_dark'); }
+      if (k === 'he') { return $r('app.media.bg_lang_he_dark'); }
+      if (k === 'mr') { return $r('app.media.bg_lang_mr_dark'); }
+      return $r('app.media.bg_lang_en_dark');
+    }
+    if (k === 'zh') { return $r('app.media.bg_lang_zh_light'); }
+    if (k === 'zh_hant') { return $r('app.media.bg_lang_zh_hant_light'); }
+    if (k === 'en') { return $r('app.media.bg_lang_en_light'); }
+    if (k === 'ja') { return $r('app.media.bg_lang_ja_light'); }
+    if (k === 'ko') { return $r('app.media.bg_lang_ko_light'); }
+    if (k === 'fr') { return $r('app.media.bg_lang_fr_light'); }
+    if (k === 'es') { return $r('app.media.bg_lang_es_light'); }
+    if (k === 'de') { return $r('app.media.bg_lang_de_light'); }
+    if (k === 'pt') { return $r('app.media.bg_lang_pt_light'); }
+    if (k === 'ru') { return $r('app.media.bg_lang_ru_light'); }
+    if (k === 'it') { return $r('app.media.bg_lang_it_light'); }
+    if (k === 'ar') { return $r('app.media.bg_lang_ar_light'); }
+    if (k === 'tr') { return $r('app.media.bg_lang_tr_light'); }
+    if (k === 'vi') { return $r('app.media.bg_lang_vi_light'); }
+    if (k === 'id') { return $r('app.media.bg_lang_id_light'); }
+    if (k === 'hi') { return $r('app.media.bg_lang_hi_light'); }
+    if (k === 'nl') { return $r('app.media.bg_lang_nl_light'); }
+    if (k === 'pl') { return $r('app.media.bg_lang_pl_light'); }
+    if (k === 'uk') { return $r('app.media.bg_lang_uk_light'); }
+    if (k === 'sv') { return $r('app.media.bg_lang_sv_light'); }
+    if (k === 'da') { return $r('app.media.bg_lang_da_light'); }
+    if (k === 'nb') { return $r('app.media.bg_lang_nb_light'); }
+    if (k === 'ms') { return $r('app.media.bg_lang_ms_light'); }
+    if (k === 'el') { return $r('app.media.bg_lang_el_light'); }
+    if (k === 'fi') { return $r('app.media.bg_lang_fi_light'); }
+    if (k === 'cs') { return $r('app.media.bg_lang_cs_light'); }
+    if (k === 'ro') { return $r('app.media.bg_lang_ro_light'); }
+    if (k === 'fil') { return $r('app.media.bg_lang_fil_light'); }
+    if (k === 'fa') { return $r('app.media.bg_lang_fa_light'); }
+    if (k === 'ur') { return $r('app.media.bg_lang_ur_light'); }
+    if (k === 'he') { return $r('app.media.bg_lang_he_light'); }
+    if (k === 'mr') { return $r('app.media.bg_lang_mr_light'); }
+    return $r('app.media.bg_lang_en_light');
+  }
+
+  /** RC765：图层不透明度 —— 阅读模式已由 opacityFor 折减；浅色主题 + 时段模式遇到夜晚/深夜暗画面时再 ×0.42，
+   *  把画面上半部提亮到浅色底（顶栏 One More 墨色与副标题仍清晰可读；夜晚/深夜水彩变成很淡的月夜薄雾）。 */
+  static layerOpacity(dark: boolean, paperMode: string, mode: string, hour: number): number {
+    let op: number = RotateBg.opacityFor(dark, paperMode);
+    if (!dark && mode === 'time') {
+      const period: string = RotateBg.periodForHour(hour);
+      if (period === 'night' || period === 'midnight') {
+        op = op * 0.42;
+      }
+    }
+    return op;
+  }
 }

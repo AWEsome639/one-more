@@ -1689,6 +1689,7 @@ ProgressStore.ready = true;
       let keepColorTemp: string = '';
       let keepPaperMode: string = '';
       let keepBgRotate: string = '';
+      let keepBgMode: string = '';
       try {
         keepLang = (pr.getSync('lang', '') as string) ?? '';
         keepAccent = (pr.getSync('accent', '') as string) ?? '';
@@ -1701,6 +1702,7 @@ ProgressStore.ready = true;
         keepColorTemp = (pr.getSync('colorTemp', '') as string) ?? '';
         keepPaperMode = (pr.getSync('paperMode', '') as string) ?? '';
         keepBgRotate = (pr.getSync('bgRotateOn', '') as string) ?? '';
+        keepBgMode = (pr.getSync('bgMode', '') as string) ?? '';
       } catch (e0) {
       }
       try {
@@ -1718,6 +1720,7 @@ ProgressStore.ready = true;
           if (keepColorTemp.length > 0) { pr.putSync('colorTemp', keepColorTemp); }
           if (keepPaperMode.length > 0) { pr.putSync('paperMode', keepPaperMode); }
           if (keepBgRotate.length > 0) { pr.putSync('bgRotateOn', keepBgRotate); }
+          if (keepBgMode.length > 0) { pr.putSync('bgMode', keepBgMode); }
           pr.flushSync();
         } catch (e1) {
         }
@@ -1862,6 +1865,12 @@ ProgressStore.ready = true;
   /** ★ RC764：背景图轮换开关落盘（'1' 开 / '0' 关；EntryAbility 首帧前读取） */
   static saveBgRotate(v: boolean): void {
     ProgressStore.putString('bgRotateOn', v ? '1' : '0');
+  }
+
+  /** ★ RC765：背景切换方式落盘（'time' 本地时段 / 'lang' 语言文化 / 'classic' 经典轮换；EntryAbility 首帧前读取） */
+  static saveBgMode(v: string): void {
+    const m: string = (v === 'time' || v === 'lang' || v === 'classic') ? v : 'time';
+    ProgressStore.putString('bgMode', m);
   }
 
   /**
