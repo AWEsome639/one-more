@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """字典语种完整性审计（只读，不失败）。
 
-检查 GameI18n.DICT 每个词条包含的语种数（目标 20：zh + 19 译语），
+检查 GameI18n.DICT 每个词条包含的语种数（目标 22：zh + 21 译语），
 输出缺口最大的前 20 条，并给出总词条/达标数。
 """
 import io
@@ -25,14 +25,14 @@ def main() -> int:
         key, body = m.group(1), m.group(2)
         langs = set(re.findall(r'"([a-zA-Z-]+)"\s*:', body))
         rows.append((key, len(langs)))
-    low = sorted([r for r in rows if r[1] < 19], key=lambda x: x[1])
-    print('DICTLANG rows=%d full19=%d below=%d' % (len(rows), len(rows) - len(low), len(low)))
+    low = sorted([r for r in rows if r[1] < 21], key=lambda x: x[1])
+    print('DICTLANG rows=%d full21=%d below=%d' % (len(rows), len(rows) - len(low), len(low)))
     for k, n in low[:20]:
         print('  - %s: %d 语' % (k, n))
     if low:
-        print('DICTLANG FAIL（%d 行不足 19 语）' % len(low))
+        print('DICTLANG FAIL（%d 行不足 21 语）' % len(low))
         return 1
-    print('DICTLANG PASS（全部 %d 行 19 语）' % len(rows))
+    print('DICTLANG PASS（全部 %d 行 21 语）' % len(rows))
     return 0
 
 

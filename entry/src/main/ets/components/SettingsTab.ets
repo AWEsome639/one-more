@@ -186,6 +186,8 @@ export struct SettingsTab {
     if (code === 'pl') { return $r('app.media.fl_pl'); }
     if (code === 'uk') { return $r('app.media.fl_ua'); }
     if (code === 'sv') { return $r('app.media.fl_se'); }
+    if (code === 'da') { return $r('app.media.fl_dk'); }
+    if (code === 'nb') { return $r('app.media.fl_no'); }
     return $r('app.media.fl_gb');
   }
 

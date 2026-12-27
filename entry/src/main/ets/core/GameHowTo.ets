@@ -48,6 +48,8 @@ export interface HowTo {
   pl?: string[];
   uk?: string[];
   sv?: string[];
+  da?: string[];
+  nb?: string[];
 }
 
 /**
@@ -127,6 +129,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på en ädelsten och sedan på en intilliggande — de två byter plats',
       'När du byter bildar 3 eller fler ädelstenar av samma färg en linje och försvinner; varje försvunnen ädelsten ger +10, och ju längre kedja i ett drag, desto högre multiplikator',
       'Nå 600 poäng inom 20 drag (Normal) för att klara nivån'
+    ],
+    da: [
+      'Tryk på en ædelsten, og tryk derefter på en tilstødende – de to bytter plads.',
+      '3 eller flere af samme farve på række forsvinder; hver sten giver +10, og ved kæder mangedobles pointene.',
+      'Nå 600 point inden for 20 træk (Normal) for at klare niveauet.'
+    ],
+    nb: [
+      'Trykk på en edelsten, og trykk deretter på en tilstøtende – de to bytter plass.',
+      '3 eller flere av samme farge på rad forsvinner; hver stein gir +10, og ved kjeder mangedobles poengene.',
+      'Nå 600 poeng innen 20 trekk (Normal) for å klare nivået.'
     ]
   },
   'g2048': {
@@ -202,6 +214,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Svep åt upp, ner, vänster eller höger — alla sifferplattor glider åt det hållet samtidigt',
       'Två plattor med samma tal som krockar slås ihop till en och talet fördubblas',
       'Efter varje giltigt drag dyker en ny 2 eller 4 upp i en slumpmässig tom ruta'
+    ],
+    da: [
+      'Stryg op, ned, til venstre eller til højre – alle brikker glider samme vej på én gang.',
+      'To brikker med samme tal smelter sammen til én, og værdien fordobles.',
+      'Efter hvert gyldige træk dukker et nyt 2 eller 4 op i en tilfældig tom rude.'
+    ],
+    nb: [
+      'Sveip opp, ned, venstre eller høyre – alle brikker glir samme vei samtidig.',
+      'To brikker med samme tall smelter sammen til én, og verdien dobles.',
+      'Etter hvert gyldige trekk dukker et nytt 2 eller 4 opp i en tilfeldig tom rute.'
     ]
   },
   'breakout': {
@@ -276,6 +298,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Håll fingret på skärmen och dra i sidled — paddeln följer fingret',
       'Var på paddeln bollen träffar avgör vilken vinkel den studsar tillbaka i',
       'Rensa alla 40 tegelstenar (5 rader × 8) för att vinna; faller bollen förbi dig förlorar du'
+    ],
+    da: [
+      'Hold fingeren på skærmen og træk sidelæns – paddlen følger fingeren.',
+      'Hvor bolden rammer paddlen, afgør vinklen, den preller tilbage med.',
+      'Fjern alle 40 klodser (5 rækker × 8 kolonner) for at vinde; falder bolden forbi dig, taber du.'
+    ],
+    nb: [
+      'Hold fingeren på skjermen og dra sidelengs – paddelen følger fingeren.',
+      'Hvor ballen treffer paddelen, avgjør vinkelen den spretter tilbake med.',
+      'Fjern alle 40 klosser (5 rader × 8 kolonner) for å vinne; faller ballen forbi deg, taper du.'
     ]
   },
   'bubble_shooter': {
@@ -350,6 +382,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på valfri kolumn i bubbelväggen — bubblan som väntar där nere flyger upp längs den kolumnen',
       'Den stannar precis under den lägsta bubblan där; 3 eller fler angränsande bubblor av samma färg kring landningsstället spricker tillsammans',
       'Varje bubbla ger 10 poäng, plus 50 för en hel grupp; tar skotten slut innan väggen är rensad förlorar du'
+    ],
+    da: [
+      'Tryk på en vilkårlig kolonne i boblevæggen – boblen, der er klar til skud, flyver op ad den kolonne.',
+      'Den stopper lige under den nederste boble der; 3 eller flere sammenhængende bobler i samme farve springer sammen.',
+      'Hver boble giver 10 point, og en sprunget klynge giver ekstra +50; løber du tør for skud, før væggen er ryddet, taber du.'
+    ],
+    nb: [
+      'Trykk på en valgfri kolonne i bobleveggen – boblen som er klar til skudd, flyr oppover den kolonnen.',
+      'Den stopper rett under den nederste boblen der; 3 eller flere sammenhengende bobler i samme farge popper sammen.',
+      'Hver boble gir 10 poeng, og en sprengt klynge gir ekstra +50; går du tom for skudd før veggen er ryddet, taper du.'
     ]
   },
   'compound_connect': {
@@ -424,6 +466,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Börja i övre vänstra hörnet och tryck på grannrutor för att förlänga linjen (du får bara gå upp, ner, vänster eller höger från linjens ände)',
       'För att nå målet måste båda villkoren uppfyllas samtidigt: summan av talen längs vägen = målvärdet, och antalet steg ≤ gränsen',
       'Tryck på sista rutan igen för att ångra ett steg; du får högst 5 misslyckade försök per runda'
+    ],
+    da: [
+      'Start i øverste venstre hjørne og tryk på naboceller for at forlænge linjen (kun op, ned, venstre eller højre fra dens ende).',
+      'For at nå målet skal to betingelser opfyldes på én gang: tallene langs stien summerer til målværdien, og antallet af træk holder sig inden for grænsen.',
+      'Tryk på den sidste celle igen for at fortryde ét træk; du har højst 5 fejlforsøg pr. runde.'
+    ],
+    nb: [
+      'Start i øverste venstre hjørne og trykk på naboceller for å forlenge linjen (bare opp, ned, venstre eller høyre fra enden).',
+      'For å nå målet må to betingelser oppfylles samtidig: tallene langs stien summerer til målverdien, og antall trekk holder seg innenfor grensen.',
+      'Trykk på den siste cellen igjen for å angre ett trekk; du har høyst 5 feilede forsøk per runde.'
     ]
   },
   'connect_four': {
@@ -498,6 +550,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på valfri kolumn så faller din 🔴 ner i den lägsta lediga rutan där',
       'Sedan svarar datorn direkt med en 🟡; ni turas om',
       'Den som först får fyra i rad — vågrätt, lodrätt eller diagonalt — vinner; fylls brädet utan fyra i rad blir det oavgjort och räknas som förlust för dig'
+    ],
+    da: [
+      'Tryk på en vilkårlig kolonne, og din 🔴 falder ned i den laveste ledige plads der.',
+      'Derefter svarer computeren straks med en 🟡; I skiftes til at trække.',
+      'Den, der først får fire på stribe – vandret, lodret eller diagonalt – vinder; er brættet fyldt uden fire på stribe, taber du.'
+    ],
+    nb: [
+      'Trykk på en valgfri kolonne, og 🔴-brikken din faller ned i den laveste ledige plassen der.',
+      'Deretter svarer datamaskinen umiddelbart med en 🟡; dere bytter på å trekke.',
+      'Den som først får fire på rad – vannrett, loddrett eller diagonalt – vinner; er brettet fullt uten fire på rad, taper du.'
     ]
   },
   'continuous_recognition': {
@@ -572,6 +634,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Figurer dyker upp en efter en på skärmen — avgör om du har sett just den här tidigare',
       'Antalet frågor och gränsen för att klara nivån varierar med svårighetsgraden; du klarar den när du når kravet på andel rätt svar',
       '6 felaktiga svar totalt och du förlorar'
+    ],
+    da: [
+      'Figurer dukker op én efter én på skærmen; afgør, om du lige har set netop denne før.',
+      'Antallet af spørgsmål og grænsen for at bestå afhænger af sværhedsgraden; du består ved at nå den krævede træfsikkerhed.',
+      '6 forkerte svar, og du har tabt.'
+    ],
+    nb: [
+      'Figurer dukker opp én etter én på skjermen; avgjør om du nettopp har sett akkurat denne før.',
+      'Antall spørsmål og grensen for å bestå avhenger av vanskelighetsgraden; du består ved å nå den påkrevde treffsikkerheten.',
+      '6 gale svar, og du har tapt.'
     ]
   },
   'doodle_jump': {
@@ -646,6 +718,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Landar du på en plattform studsar du upp automatiskt — det finns ingen hoppknapp',
       'Använd ◀ ▶ på skärmen för att glida vänster och höger och sikta mot nästa plattform',
       'Nå höjden märkt GOAL för att klara nivån; faller du utanför skärmens nederkant är det över'
+    ],
+    da: [
+      'Når du lander på en platform, hopper du automatisk op – der er ingen hopknap.',
+      'Brug ◀ ▶ på skærmen til at glide til venstre og højre og ramme den næste platform.',
+      'Nå højden markeret med GOAL for at klare det; falder du ud under skærmens bund, er det slut.'
+    ],
+    nb: [
+      'Når du lander på en plattform, spretter du automatisk opp – det finnes ingen hoppeknapp.',
+      'Bruk ◀ ▶ på skjermen til å gli mot venstre og høyre og treffe den neste plattformen.',
+      'Nå høyden merket GOAL for å klare det; faller du ut nederst på skjermen, er det over.'
     ]
   },
   'block_escape': {
@@ -720,6 +802,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på en bricka för att välja den och tryck sedan ← ↑ ↓ → för att skjuta den ett steg längs sin egen axel (en bil rör sig bara på längden)',
       'Målet är att få ut 🚗 genom utgången vid högra kanten',
       'Har du gjort för många drag kan du börja om direkt; ”Ge upp” avslutar också rundan'
+    ],
+    da: [
+      'Tryk på en klods for at vælge den, og tryk derefter ← ↑ ↓ → for at skubbe den ét felt langs dens egen akse (en bil kan kun køre på langs).',
+      'Målet er at få 🚗 ud gennem udgangen i højre kant.',
+      'Bruger du for mange træk, kan du bare starte forfra; «giv op» afslutter også runden.'
+    ],
+    nb: [
+      'Trykk på en kloss for å velge den, og trykk deretter ← ↑ ↓ → for å dytte den ett felt langs sin egen akse (en bil kan bare bevege seg på langs).',
+      'Målet er å få 🚗 ut gjennom utgangen i høyre kant.',
+      'Bruker du for mange trekk, kan du bare starte på nytt; «gi opp» avslutter også runden.'
     ]
   },
   'continuous_paired_associate': {
@@ -794,6 +886,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Först visas rundans par (4 på Normal; varje sak till vänster hör ihop med en till höger) — memorera dem och tryck på ”Jag har memorerat” för att börja',
       'Sedan kommer rundans frågor i följd (8 på Normal): du får se posten till vänster och ska välja dess partner bland 4 poster till höger',
       '3 fel under vägens gång betyder att du misslyckas; besvarar du hela rundans frågor (8 på Normal) är nivån klarad'
+    ],
+    da: [
+      'Først ser du rundens par (4 på Normal; hvert element til venstre hører til ét til højre); lær dem udenad, og tryk derefter på «forstået» for at begynde.',
+      'Derefter kommer rundens spørgsmål i træk (8 på Normal): du får vist elementet til venstre og skal vælge partneren blandt 4 elementer til højre.',
+      '3 forkerte svar undervejs, og du fejler; besvar hele runden (8 på Normal) for at bestå.'
+    ],
+    nb: [
+      'Først ser du rundens par (4 på Normal; hvert element til venstre hører til ett til høyre); pugg dem, og trykk deretter på «forstått» for å begynne.',
+      'Deretter kommer rundens spørsmål på rad (8 på Normal): du får vist elementet til venstre og må velge partneren blant 4 elementer til høyre.',
+      '3 gale svar underveis, og du feiler; besvar hele runden (8 på Normal) for å bestå.'
     ]
   },
   'double_trouble': {
@@ -868,6 +970,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två uppgifter samtidigt på skärmen: räkna till vänster, namnge färger till höger',
       'Färguppgiften visar ett ord vars betydelse krockar med färgen (till exempel ”röd” skrivet i grönt) — tryck på bläckets färg, inte på ordet',
       'Båda svaren måste vara rätt för att rundan ska räknas; 3 misstag tar slut på alla liv, och klarar du 8 rundor är nivån avklarad'
+    ],
+    da: [
+      'To opgaver på én gang på samme skærm: regning til venstre, farvenavne til højre.',
+      'Farveopgaven viser et ord, hvis betydning strider mod blækfarven (fx «rød» trykt i grønt) – tryk på blækfarven, ikke på ordet.',
+      'Begge skal være rigtige for at bestå en runde; 3 fejl koster dig alle liv, og overlever du 8 runder, har du klaret det.'
+    ],
+    nb: [
+      'To oppgaver samtidig på én skjerm: regning til venstre, fargenavn til høyre.',
+      'Fargeoppgaven viser et ord der betyr noe annet enn blekkfargen (for eksempel «rød» trykt i grønt) – trykk på blekkfargen, ikke på ordet.',
+      'Begge må være riktige for å bestå en runde; 3 feil koster deg alle livene, og overlever du 8 runder, har du klart det.'
     ]
   },
   'dual_mirror': {
@@ -942,6 +1054,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två ljusbräden på 4×4; ett tryck växlar en ruta på båda brädena, på spegelvända positioner',
       'Trycker du på en ruta (rad, kolumn) på vänstra brädet växlar den rutan och dess spegelruta på högra brädet; samma sak gäller åt andra hållet',
       'Målet är att släcka alla ljus på båda brädena; tar dragen slut innan dess förlorar du'
+    ],
+    da: [
+      'To 4×4 lysplader; ét tryk får en celle til at skifte på begge plader, på spejlvendte positioner.',
+      'Trykker du på en celle på venstre plade, skifter både den celle og spejlruden på højre plade; omvendt gælder det samme for højre plade.',
+      'Målet er at slukke alle lys på begge plader; løber du tør for træk inden da, taber du.'
+    ],
+    nb: [
+      'To 4×4 lysbrett; ett trykk får en rute til å skifte på begge brettene, på speilvendte posisjoner.',
+      'Trykker du på en rute på venstre brett, skifter både den ruten og speilruten på høyre brett; motsatt gjelder det samme for høyre brett.',
+      'Målet er å slukke alle lys på begge brett; går du tom for trekk før det, taper du.'
     ]
   },
   'flappy': {
@@ -1016,6 +1138,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje tryck ger en skjuts uppåt — slutar du trycka faller du',
       'Flyg genom rören; rör du vid ett rör eller marken är rundan över',
       'Ta dig förbi det antal rör som krävs för att klara nivån'
+    ],
+    da: [
+      'Hvert tryk giver et lille skub opad – holder du op med at trykke, falder du.',
+      'Flyv gennem rørene; rører du et rør eller jorden, slutter turen.',
+      'Kom gennem det krævede antal rør for at klare det.'
+    ],
+    nb: [
+      'Hvert trykk gir et lite dytt oppover – slutter du å trykke, faller du.',
+      'Fly gjennom rørene; berører du et rør eller bakken, er turen over.',
+      'Kom deg gjennom det påkrevde antall rør for å klare det.'
     ]
   },
   'freecell': {
@@ -1090,6 +1222,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två färger från A till 8, 16 kort totalt; ”hem”-platserna uppe till höger tar emot dem i ordningen A→8',
       'I en kolumn får ett kort bara ligga på ett kort som är exakt en valör högre (svart och rött växlar naturligt); de 4 fria cellerna rymmer 1 kort var',
       'Får du hem båda färgerna är nivån klarad; går det inte att flytta något mer förlorar du'
+    ],
+    da: [
+      'To kulører, A til 8, i alt 16 kort; «hjem»-felterne øverst til højre samler dem i rækkefølgen A→8.',
+      'I en kolonne må et kort kun ligge på et kort, der er præcis én rang højere (sort og rødt skifter naturligt); de 4 frie felter kan hver rumme 1 kort.',
+      'Få begge kulører helt hjem for at klare det; kan intet længere flyttes, har du tabt.'
+    ],
+    nb: [
+      'To farger, A til 8, 16 kort i alt; «hjem»-feltene øverst til høyre samler dem i rekkefølgen A→8.',
+      'I en kolonne kan et kort bare ligge på et kort som er nøyaktig én rang høyere (svart og rødt veksler naturlig); de 4 frie feltene kan hver holde 1 kort.',
+      'Få begge fargene helt hjem for å klare det; kan ingenting lenger flyttes, har du tapt.'
     ]
   },
   'reflex_tap': {
@@ -1164,6 +1306,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Så fort en prick tänds på skärmen ska du trycka på den direkt',
       'Antalet omgångar beror på svårighetsgraden (6 / 8 / 10) och både din medelreaktion och din snabbaste tid mäts',
       'Klara nivån med en medelreaktion under 550 ms och högst 2 bomtryck'
+    ],
+    da: [
+      'Så snart en prik lyser op på skærmen, skal du trykke på den med det samme.',
+      'Antallet afhænger af sværhedsgraden (6 / 8 / 10), og din gennemsnitlige og hurtigste reaktionstid måles.',
+      'Du klarer det med et gennemsnit under 550 ms og højst 2 fejlskud.'
+    ],
+    nb: [
+      'Så snart en prikk lyser opp på skjermen, må du trykke på den med en gang.',
+      'Antallet avhenger av vanskelighetsgraden (6 / 8 / 10), og gjennomsnittlig og raskeste reaksjonstid måles.',
+      'Du klarer det med et gjennomsnitt under 550 ms og høyst 2 feilskudd.'
     ]
   },
   'choice_reaction_time': {
@@ -1238,6 +1390,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'När ett tal dyker upp ska du direkt avgöra om det är udda eller jämnt och trycka på Udda eller Jämnt',
       'Antalet frågor varierar med svårighetsgraden; din medelreaktion mäts',
       'Klara nivån med en medeltid under 900 ms och högst 1 fel svar'
+    ],
+    da: [
+      'Så snart et tal lyser op, skal du straks afgøre, om det er ulige eller lige, og trykke på «Ulige» eller «Lige».',
+      'Antallet af spørgsmål afhænger af sværhedsgraden; din gennemsnitlige reaktionstid måles.',
+      'Du klarer det med et gennemsnit under 900 ms og højst 1 forkert svar.'
+    ],
+    nb: [
+      'Så snart et tall lyser opp, må du straks avgjøre om det er oddetall eller partall, og trykke på «Oddetall» eller «Partall».',
+      'Antall spørsmål avhenger av vanskelighetsgraden; gjennomsnittlig reaksjonstid måles.',
+      'Du klarer det med et gjennomsnitt under 900 ms og høyst 1 galt svar.'
     ]
   },
   'odd_even_flash': {
@@ -1312,6 +1474,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En siffra blinkar till och försvinner — avgör om den var udda eller jämn',
       'Visningstiden blir kortare och kortare, så längre fram blir det svårare att uppfatta',
       'Normal: 18 frågor totalt — minst 13 rätt krävs för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Et tal blinker på skærmen og forsvinder – afgør, om det var ulige eller lige.',
+      'Blinket bliver kortere og kortere, efterhånden som du kommer frem, så de senere runder er sværere at fange.',
+      'Normal: i alt 18 spørgsmål – få mindst 13 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Et tall blinker på skjermen og forsvinner – avgjør om det var oddetall eller partall.',
+      'Blinket blir kortere og kortere jo lenger du kommer, så senere runder er vanskeligere å få med seg.',
+      'Normal: 18 spørsmål i alt – få minst 13 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'go_no_go': {
@@ -1385,6 +1557,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Lyser det grönt ska du trycka snabbt; lyser det rött ska du hålla igen och inte trycka',
       'Att trycka på rött räknas som falsklarm och drar av poäng',
       'Normal: minst 17 rätt av 20 försök och högst 1 falsklarm för att klara nivån; antalet försök och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Tryk, når lyset er grønt; hold igen og tryk ikke på rødt.',
+      'At trykke på rødt er en falsk alarm og regnes imod dig.',
+      'Normal: bestå med mindst 17 rigtige ud af 20 forsøg og højst 1 falsk alarm; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Trykk når lyset er grønt; hold igjen og trykk ikke på rødt.',
+      'Å trykke på rødt er falsk alarm og regnes imot deg.',
+      'Normal: bestå med minst 17 riktige av 20 forsøk og høyst 1 falsk alarm; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'stop_signal': {
@@ -1458,6 +1640,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'De flesta rundor säger ”kör” — tryck så fort du ser signalen',
       'Då och då tänds en röd stoppsignal; trycker du då räknas det som fel',
       'Antalet rundor och gränsen varierar med svårighetsgraden (8/12/16 rundor, cirka 70 %), och medelreaktionen på ”kör” ska vara under 800 ms för att klara nivån'
+    ],
+    da: [
+      'De fleste runder siger «kør» – tryk så snart du ser det.',
+      'Ind imellem lyser et rødt stop-signal op; trykker du så, er det en fejl.',
+      'Antallet af runder og grænsen for at bestå afhænger af sværhedsgraden (8/12/16 runder, omkring 70 %), og din gennemsnitlige reaktionstid på «kør» skal være under 800 ms.'
+    ],
+    nb: [
+      'De fleste runder sier «kjør» – trykk så snart du ser det.',
+      'Innimellom lyser et rødt stoppsignal opp; trykker du da, er det en feil.',
+      'Antall runder og grensen for å bestå avhenger av vanskelighetsgraden (8/12/16 runder, rundt 70 %), og gjennomsnittlig reaksjonstid på «kjør» må være under 800 ms.'
     ]
   },
   'vigilance_task': {
@@ -1531,6 +1723,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Symboler blinkar förbi en efter en — tryck bara på knappen när du ser ◆',
       'För alla andra symboler måste du hålla igen — trycker du är det ett falsklarm',
       'Klara nivån med tillräckligt många träffar och få falsklarm (antalet stimuli och gränsen varierar med svårighetsgraden)'
+    ],
+    da: [
+      'Symboler blinker frem ét ad gangen; tryk kun på knappen, når du ser ◆.',
+      'Ser du et andet symbol, skal du holde igen – trykker du, er det en falsk alarm.',
+      'Du består med nok træffere og få falske alarmer (antallet af stimuli og grænsen afhænger af sværhedsgraden).'
+    ],
+    nb: [
+      'Symboler blinker frem ett om gangen; trykk bare på knappen når du ser ◆.',
+      'Ser du et annet symbol, må du holde igjen – trykker du, er det falsk alarm.',
+      'Du består med nok treff og få falske alarmer (antall stimuli og grensen avhenger av vanskelighetsgraden).'
     ]
   },
   'stroop_test': {
@@ -1604,6 +1806,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På skärmen visas ett färgord tryckt i en annan färg (till exempel ”röd” i grönt)',
       'Svara med bläckets färg, inte med vad det står',
       'Normal: minst 10 rätt av 12 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'På skærmen står et farveord, men trykt i en anden farve (fx «rød» trykt i grønt).',
+      'Du skal svare med blækfarven, ikke med det, der står.',
+      'Normal: bestå med mindst 10 rigtige ud af 12; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'På skjermen står et fargeord, men trykt i en annen farge (for eksempel «rød» trykt i grønt).',
+      'Du skal svare med blekkfargen, ikke med det som står.',
+      'Normal: bestå med minst 10 riktige av 12; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'reverse_stroop': {
@@ -1677,6 +1889,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Samma slags ord där betydelse och färg inte stämmer, men den här gången tvärtom',
       'Svara med vad ordet säger, inte med bläckets färg',
       'Normal: minst 10 rätt av 12 och en medelreaktion under 1800 ms för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Samme slags ord, hvor betydning og blækfarve ikke passer sammen – men denne gang omvendt.',
+      'Du skal svare med, hvad der står, ikke med blækfarven.',
+      'Normal: bestå med mindst 10 rigtige ud af 12 og et gennemsnit under 1800 ms; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Samme type ord, der betydning og blekkfarge ikke passer sammen – men denne gangen motsatt.',
+      'Du skal svare med det som står, ikke med blekkfargen.',
+      'Normal: bestå med minst 10 riktige av 12 og et gjennomsnitt under 1800 ms; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'stroop_number_size': {
@@ -1750,6 +1972,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En siffra visas, men teckenstorleken är avsiktligt vilseledande (små tal skrivs stora, stora tal små)',
       'Strunt i storleken — bedöm bara värdet: är det större eller mindre än 5?',
       'Normal: minst 10 rätt av 12 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Et tal dukker op, men skriftstørrelsen er bevidst vildledende (små tal i kæmpe skrift, store tal i bitte små).',
+      'Se kun på selve tallet – er det større eller mindre end 5?',
+      'Normal: bestå med mindst 10 rigtige ud af 12; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Et tall dukker opp, men skriftstørrelsen er bevisst misvisende (små tall i kjempe stor skrift, store tall i bittesmå).',
+      'Se bare på selve tallet – er det større eller mindre enn 5?',
+      'Normal: bestå med minst 10 riktige av 12; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'color_word_match_up': {
@@ -1823,6 +2055,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bedömning i Stroop-stil av ordets betydelse mot bläckets färg — de två frågetyperna varvar',
       'Läs noga om frågan gäller ordet eller bläcket och välj sedan',
       'Antalet frågor och gränsen varierar med svårighetsgraden; 6 fel och du misslyckas'
+    ],
+    da: [
+      'Stroop-agtig vurdering af «ordbetydning vs. blækfarve», hvor de to spørgsmålsformer skifter.',
+      'Læs omhyggeligt, om spørgsmålet handler om ordet eller blækfarven, og vælg så.',
+      'Antallet af spørgsmål og grænsen afhænger af sværhedsgraden; 6 fejl, og du fejler.'
+    ],
+    nb: [
+      'Stroop-lignende vurdering av «ordbetydning mot blekkfarge», der de to spørsmålsformene veksler.',
+      'Les nøye om spørsmålet gjelder ordet eller blekkfargen, og velg deretter.',
+      'Antall spørsmål og grensen avhenger av vanskelighetsgraden; 6 feil, og du feiler.'
     ]
   },
   'dynamic_salience': {
@@ -1897,6 +2139,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En ruta bland många på skärmen tänds — tryck på den för att få poäng',
       'När du träffat den flyttar den sig och tänds igen',
       'Klara nivån med tillräckligt många träffar (tidsgränsen och målantalet varierar med svårighetsgraden); felaktiga tryck kostar ingen tid men räknas'
+    ],
+    da: [
+      'Ét felt blandt mange på skærmen lyser op – tryk på det for at få point.',
+      'Når du har ramt det, flytter det til et nyt sted og lyser op igen.',
+      'Du består med nok træffere (tidsgrænsen og målet for antal træffere afhænger af sværhedsgraden); forkerte tryk koster ikke tid, men tælles som fejlskud.'
+    ],
+    nb: [
+      'Én rute blant mange på skjermen lyser opp – trykk på den for å få poeng.',
+      'Når du har truffet den, flytter den til et nytt sted og lyser opp igjen.',
+      'Du består med nok treff (tidsgrensen og målet for antall treff avhenger av vanskelighetsgraden); feiltrykk koster ikke tid, men telles som bom.'
     ]
   },
   'blink_detector': {
@@ -1971,6 +2223,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ögonen på skärmen blinkar snabbt ibland — cirka 0.2 sekunder',
       'Tryck på knappen så fort du ser en blinkning; blinkar det inte ska du låta bli',
       'Klara nivån med minst 6 träffar av 10 blinkningar och högst 3 falsklarm'
+    ],
+    da: [
+      'Øjnene på skærmen blinker ind imellem hurtigt – cirka 0,2 sekunder.',
+      'Tryk straks på knappen, når du fanger et blink; er der intet blink, så lad være.',
+      'Du består med mindst 6 træffere ud af 10 blink og højst 3 falske alarmer.'
+    ],
+    nb: [
+      'Øynene på skjermen blunker innimellom raskt – rundt 0,2 sekunder.',
+      'Trykk straks på knappen når du fanger et blunk; er det ikke noe blunk, la være.',
+      'Du består med minst 6 treff av 10 blunk og høyst 3 falske alarmer.'
     ]
   },
   'focus_tunnel': {
@@ -2045,6 +2307,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På en mörk spelplan på 5×5 är bara rutorna inom radien för den centrala ”tunneln” upplysta, och målet 🎯 finns alltid i ljuset',
       'Varje gång du hittar målet smalnar tunneln av ett varv och störningarna runt omkring blir allt svagare',
       'Hitta 6 mål för att klara nivån; 3 felaktiga tryck och du misslyckas'
+    ],
+    da: [
+      'På et 5×5 mørkt bræt er kun felterne inden for en central «tunnel» tændt, og 🎯 ligger altid inde i lyset.',
+      'Hver gang du finder den, snævres tunnelen ind med én ring, så forstyrrelserne omkring bliver svagere.',
+      'Find 6 mål for at bestå; 3 forkerte tryk, og du fejler.'
+    ],
+    nb: [
+      'På et 5×5 mørkt brett er bare rutene innenfor en sentral «tunnel» tent, og 🎯 ligger alltid inne i lyset.',
+      'Hver gang du finner den, smalner tunnelen inn med én ring, så forstyrrelsene rundt blir svakere.',
+      'Finn 6 mål for å bestå; 3 feiltrykk, og du feiler.'
     ]
   },
   'spatial_conflict': {
@@ -2119,6 +2391,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En pil bråkar med dig på tre sätt samtidigt: vart den pekar, vad etiketten säger och var den sitter (till exempel står det vänster, pekar den höger och ligger upptill)',
       'Följ pilens faktiska riktning och strunta i etiketten',
       'Normal: minst 9 rätt av 12 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Pilens «retning / tekst / placering» modarbejder hinanden (fx skrevet venstre, tegnet mod højre, placeret øverst).',
+      'Følg kun pilens faktiske retning, og ignorér teksten.',
+      'Normal: bestå med mindst 9 rigtige ud af 12; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Pilens «retning / tekst / plassering» motarbeider hverandre (for eksempel skrevet venstre, tegnet mot høyre, plassert øverst).',
+      'Følg bare pilens faktiske retning, og ignorer teksten.',
+      'Normal: bestå med minst 9 riktige av 12; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'typoglycemia_decoder': {
@@ -2193,6 +2475,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje ord behåller första och sista bokstaven medan mitten är blandad (som tihs)',
       'Läs meningen på känn och välj det alternativ som stämmer',
       'Normal: klara nivån med minst 4 rätt av 6 meningar; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Hvert ord beholder kun første og sidste bogstav, mens midten er blandet rundt (som tihs).',
+      'Læs hele sætningen på fornemmelsen, og vælg den rigtige blandt valgmulighederne.',
+      'Normal: læs mindst 4 af 6 sætninger rigtigt for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Hvert ord beholder bare første og siste bokstav, mens midten er blandet (som tihs).',
+      'Les hele setningen på følelsen, og velg den riktige blant alternativene.',
+      'Normal: les minst 4 av 6 setninger riktig for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'homophone_hunt': {
@@ -2267,6 +2559,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får en ljudledtråd (till exempel /aɪ/) och ska av fyra ord välja det som låter likadant',
       'I samma fråga blandas förväxlande ord med liknande stavning men annat uttal in',
       'Få tillräckligt många rätt för att klara nivån (antalet frågor och tidsgränsen varierar med svårighetsgraden); ett felaktigt tryck kostar 2 sekunder'
+    ],
+    da: [
+      'Du får en lydanvisning (fx /aɪ/) og skal blandt fire ord vælge det, der lyder ens.',
+      'Ord med lignende stavemåde, men anden udtale, blandes bevidst ind i samme spørgsmål.',
+      'Få nok rigtige for at bestå (antallet af spørgsmål og tidsgrænsen afhænger af sværhedsgraden); et forkert tryk koster 2 sekunder.'
+    ],
+    nb: [
+      'Du får en lydanvisning (for eksempel /aɪ/) og skal blant fire ord velge det som lyder likt.',
+      'Ord med lignende stavemåte, men annen uttale, blandes bevisst inn i samme spørsmål.',
+      'Få nok riktige for å bestå (antall spørsmål og tidsgrensen avhenger av vanskelighetsgraden); et feiltrykk koster 2 sekunder.'
     ]
   },
   'math_guess': {
@@ -2341,6 +2643,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett hemligt tal ligger mellan 1 och 100 och du har 7 gissningar',
       'Efter varje gissning får du veta om du gissade för högt eller för lågt — smalna av som en binärsökning',
       'Gissa rätt inom 7 försök för att klara nivån; tar försöken slut misslyckas du'
+    ],
+    da: [
+      'Det hemmelige tal ligger mellem 1 og 100, og du har 7 forsøg.',
+      'Efter hvert gæt får du at vide, om det er for højt eller for lavt – indsnævr området som en binær søgning.',
+      'Gæt rigtigt inden for 7 forsøg for at bestå; løber du tør, fejler du.'
+    ],
+    nb: [
+      'Det hemmelige tallet ligger mellom 1 og 100, og du har 7 forsøk.',
+      'Etter hvert gjett får du vite om det er for høyt eller for lavt – snevre inn området som et binærsøk.',
+      'Gjett riktig innen 7 forsøk for å bestå; går du tom, feiler du.'
     ]
   },
   'quick_math': {
@@ -2415,6 +2727,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Snabb huvudräkning mot klockan, en uppgift efter en annan (tidsgränsen varierar med svårighetsgraden)',
       'Rätt svar ger poäng, fel svar kostar tid — ju snabbare du är, desto högre kommer du',
       'Nå 100 poäng för att klara nivån'
+    ],
+    da: [
+      'Hovedregning mod uret, det ene spørgsmål efter det andet (tidsgrænsen afhænger af sværhedsgraden).',
+      'Rigtige svar giver point, forkerte koster tid – jo hurtigere du er, jo højere når du.',
+      'Nå 100 point for at bestå.'
+    ],
+    nb: [
+      'Hoderegning mot klokken, det ene spørsmålet etter det andre (tidsgrensen avhenger av vanskelighetsgraden).',
+      'Riktige svar gir poeng, gale koster tid – jo raskere du er, jo høyere kommer du.',
+      'Nå 100 poeng for å bestå.'
     ]
   },
   'target_number': {
@@ -2489,6 +2811,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får tre tal och ett målvärde, plus 4 uttryck nedanför',
       'Välj det uttryck vars resultat är exakt målvärdet',
       'Normal: minst 5 rätt av 6 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Du får tre tal og en målværdi, og nedenfor står 4 udtryk.',
+      'Vælg det udtryk, hvis resultat er præcis lig med målet.',
+      'Normal: bestå med mindst 5 rigtige ud af 6; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Du får tre tall og en målverdi, og nedenfor står 4 uttrykk.',
+      'Velg det uttrykket hvis resultat er nøyaktig lik målet.',
+      'Normal: bestå med minst 5 riktige av 6; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'missing_operator': {
@@ -2563,6 +2895,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En ekvation saknar ett av + − × ÷ — välj det tecken som gör den sann',
       'Svara mot klockan — ju snabbare du är, desto fler frågor hinner du (tidsgränsen varierar med svårighetsgraden)',
       'Få tillräckligt många rätt för att klara nivån (antalet frågor och tidsgränsen varierar med svårighetsgraden); när tiden är slut misslyckas du'
+    ],
+    da: [
+      'Ligningen mangler et + − × ÷ – vælg det, der får den til at gå op.',
+      'Svar mod uret – jo hurtigere du svarer, jo flere spørgsmål får du (tidsgrænsen afhænger af sværhedsgraden).',
+      'Få nok rigtige for at bestå (antallet af spørgsmål og tidsgrænsen afhænger af sværhedsgraden); når tiden løber ud, fejler du.'
+    ],
+    nb: [
+      'Ligningen mangler en av + − × ÷ – velg den som gjør den riktig.',
+      'Svar mot klokken – jo raskere du svarer, jo flere spørsmål får du (tidsgrensen avhenger av vanskelighetsgraden).',
+      'Få nok riktige for å bestå (antall spørsmål og tidsgrensen avhenger av vanskelighetsgraden); når tiden går ut, feiler du.'
     ]
   },
   'digit_span_reverse': {
@@ -2637,6 +2979,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Siffror blinkar förbi en efter en; tryck sedan tillbaka dem i omvänd ordning (1 2 3 blir 3 2 1)',
       'Antalet rundor varierar med svårighetsgraden (6 på Normal) och varannan runda läggs en siffra till',
       'Normal: minst 5 rätt av rundorna för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Tal blinker frem ét ad gangen; bagefter skal du trykke dem i omvendt rækkefølge (1 2 3 bliver til 3 2 1).',
+      'Antallet af runder afhænger af sværhedsgraden (6 på Normal), og for hver anden runde kommer der ét ciffer mere.',
+      'Normal: få mindst 5 runder rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Tall blinker frem ett om gangen; etterpå skal du trykke dem i motsatt rekkefølge (1 2 3 blir 3 2 1).',
+      'Antall runder avhenger av vanskelighetsgraden (6 på Normal), og for hver andre runde kommer det ett siffer mer.',
+      'Normal: få minst 5 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'probe_digit_span': {
@@ -2711,6 +3063,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Siffror blinkar en i taget; efteråt får du frågan ”Vad var siffran på plats k?”',
       'Skriv in den på tangentbordet — rätt svar lägger till en siffra till',
       'Den högsta sifferlängden varierar med svårighetsgraden (8 på Normal); ett fel svar avslutar rundan'
+    ],
+    da: [
+      'Cifre blinker frem ét ad gangen; når de er væk, bliver du spurgt: «Hvad var det k-te ciffer?»',
+      'Svar på tastaturet på skærmen – et rigtigt svar tilføjer ét ciffer mere.',
+      'Den maksimale længde afhænger af sværhedsgraden (8 på Normal); ét forkert svar undervejs afslutter runden.'
+    ],
+    nb: [
+      'Sifre blinker frem ett om gangen; når de er borte, blir du spurt: «Hva var det k-te sifferet?»',
+      'Svar på tastaturet på skjermen – et riktig svar legger til ett siffer til.',
+      'Maksimal lengde avhenger av vanskelighetsgraden (8 på Normal); ett galt svar underveis, og du feiler.'
     ]
   },
   'shell_game': {
@@ -2785,6 +3147,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Titta först noga efter vilken kopp bollen ligger under',
       'Sedan börjar kopparna blanda sig; när de stannar trycker du där bollen är',
       'Klara nivåns antal rundor i rad (4 / 5 / 7); för varje avklarad nivå läggs 2 blandningar till'
+    ],
+    da: [
+      'Læg først mærke til, hvilken skål bolden ligger under.',
+      'Så blandes skålene; når de stopper, skal du trykke, hvor bolden er.',
+      'Du klarer det ved at ramme rigtigt i dette trins antal runder i træk (4 / 5 / 7), og for hvert niveau kommer der 2 blandinger mere.'
+    ],
+    nb: [
+      'Legg først merke til hvilken skål ballen ligger under.',
+      'Så blandes skålene; når de stopper, skal du trykke hvor ballen er.',
+      'Du klarer det ved å treffe riktig i dette nivåets antall runder på rad (4 / 5 / 7), og for hvert nivå kommer det 2 blandinger mer.'
     ]
   },
   'orbit_tap': {
@@ -2859,6 +3231,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '12 punkter sitter på en ring och målet 🛰️ hoppar till en annan plats var 1.1 sekund',
       'Varje träff ger +1 och bomtryck räknas',
       'Klara nivån med 10 träffar innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); tar tiden slut misslyckas du'
+    ],
+    da: [
+      'På en ringformet bane ligger 12 standpunkter, og målet 🛰️ hopper et nyt sted hen hvert 1,1 sekund.',
+      'En træffer giver +1, og bom tælles.',
+      'Du består ved at ramme 10 gange inden for tiden (tidsgrænsen afhænger af sværhedsgraden); løber tiden ud, fejler du.'
+    ],
+    nb: [
+      'På en ringformet bane ligger 12 standpunkter, og målet 🛰️ hopper til et nytt sted hvert 1,1 sekund.',
+      'Hvert treff gir +1, og bom telles.',
+      'Du består ved å treffe 10 ganger innen tiden (tidsgrensen avhenger av vanskelighetsgraden); går tiden ut, feiler du.'
     ]
   },
   'game24': {
@@ -2933,6 +3315,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får 4 tal — kombinera alla med + − × ÷ och nå exakt 24',
       'Tryck på ett tal, sedan på ett annat och sist på en operator — de två slås samman till ett resultat',
       'Varje pussel är uttömmande verifierat, så en lösning finns alltid'
+    ],
+    da: [
+      'Du får 4 tal ved starten; brug dem alle med + − × ÷ og ram præcis 24.',
+      'Tryk på ét tal, derefter på et andet og til sidst på en regneart – de to tal smelter sammen til ét resultat.',
+      'Hver opgave er gennemprøvet med fuld udtømning, så der findes altid en løsning.'
+    ],
+    nb: [
+      'Du får 4 tall ved starten; bruk dem alle med + − × ÷ og treff nøyaktig 24.',
+      'Trykk på ett tall, deretter på et annet og til slutt på en regneart – de to tallene smelter sammen til ett resultat.',
+      'Hver oppgave er gjennomgått med full uttømming, så det finnes alltid en løsning.'
     ]
   },
   'gomoku': {
@@ -3007,6 +3399,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spelplanen är 11×11 / 15×15 / 20×20 beroende på svårighetsgrad; du spelar svart och börjar — få fem i rad, i valfri riktning',
       'Datorn poängsätter med heuristik: kan den få fem vinner den direkt, och kan du få fem blockerar den dig först',
       'Den som först får fem i rad vinner'
+    ],
+    da: [
+      'Brættet er 11×11 / 15×15 / 20×20 alt efter sværhedsgrad; du spiller sort og starter – få fem på stribe (vandret, lodret eller skråt).',
+      'Computeren bruger heuristisk score: kan den selv få fem, vinder den straks; kan du få fem, blokerer den først.',
+      'Den, der først får fem på stribe, vinder.'
+    ],
+    nb: [
+      'Brettet er 11×11 / 15×15 / 20×20 avhengig av vanskelighetsgrad; du spiller svart og begynner – få fem på rad (vannrett, loddrett eller diagonalt).',
+      'Datamaskinen bruker heuristisk poenggiving: kan den selv få fem, vinner den straks; kan du få fem, blokkerer den først.',
+      'Den som først får fem på rad, vinner.'
     ]
   },
   'hanoi': {
@@ -3081,6 +3483,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flytta en skiva i taget, och en större skiva får aldrig ligga på en mindre',
       'Målet är att flytta alla skivor från vänstra pinnen till den högra',
       'Du klarar nivån när den högra pinnen har alla skivor'
+    ],
+    da: [
+      'Du må kun flytte én skive ad gangen, og en større skive må aldrig ligge oven på en mindre.',
+      'Målet er at flytte alle skiver fra pinden længst til venstre til pinden længst til højre.',
+      'Du klarer det, når pinden til højre rummer alle skiverne.'
+    ],
+    nb: [
+      'Du kan bare flytte én skive om gangen, og en større skive må aldri ligge oppå en mindre.',
+      'Målet er å flytte alle skivene fra pinnen lengst til venstre til pinnen lengst til høyre.',
+      'Du klarer det når pinnen til høyre har alle skivene.'
     ]
   },
   'mahjong_solitaire': {
@@ -3158,6 +3570,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '16 brickor i ett 4×4-rutnät (två färger, värdena 1–4, två av varje); tryck på två likadana brickor för att para ihop dem',
       'De försvinner bara om en väg med högst två svängar förbinder dem och vägen bara går över tomma rutor',
       'Rensa alla brickor för att klara nivån; blir du fast trots flera omladdningar misslyckas du'
+    ],
+    da: [
+      '16 brikker i et 4×4-net (1–4 i to kulører, to af hver); tryk på to ens brikker for at parre dem.',
+      'De forsvinder kun, hvis en vej forbinder dem med højst to sving og kun gennem tomme felter.',
+      'Fjern alle brikker for at bestå; hjælper gentagne omrokeringer ikke, fejler du.'
+    ],
+    nb: [
+      '16 brikker i et 4×4-rutenett (1–4 i 2 farger, 2 av hver); trykk på 2 like brikker for å pare dem.',
+      'De forsvinner bare hvis en vei forbinder dem med høyst to sving og bare gjennom tomme ruter.',
+      'Fjern alle brikkene for å bestå; hjelper gjentatte omstokking ikke, feiler du.'
     ]
   },
   'mancala': {
@@ -3232,6 +3654,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'När det är din tur väljer du en av dina gropar och sår dess stenar en i taget i följande gropar, förbi motståndarens förråd',
       'Landar den sista stenen i ditt eget förråd får du en tur igen',
       'Landar den sista stenen i en tom grop hos dig tar du även stenarna i motståndarens grop mittemot'
+    ],
+    da: [
+      'Når det er din tur, vælger du en af dine huller og sår stenene derfra én for én i de følgende huller (du springer modstanderens skål over).',
+      'Lander den sidste sten i din egen skål, får du en tur mere.',
+      'Lander den i et af dine tomme huller, tager du også stenene i modstanderens hul lige over for.'
+    ],
+    nb: [
+      'Når det er din tur, velger du en av dine groper og sår steinene derfra én for én i de følgende gropene (du hopper over motstanderens skål).',
+      'Lander den siste steinen i din egen skål, får du en tur til.',
+      'Lander den i en av dine tomme groper, tar du også steinene i motstanderens grop rett overfor.'
     ]
   },
   'mastermind': {
@@ -3306,6 +3738,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Antalet positioner varierar med svårighetsgraden (4 på Normal), 6 färger som får upprepas — lägg fram en gissning varje runda',
       'När du lämnat in får du återkoppling: ● rätt färg på rätt plats, ○ rätt färg på fel plats',
       'Gissa rätt inom 10 försök för att klara nivån; tar de 10 försöken slut utan träff misslyckas du'
+    ],
+    da: [
+      'Antallet af pladser afhænger af sværhedsgraden (4 på Normal), der er 6 farver, og farverne må gentages; læg en gættekombination hver runde.',
+      'Når du har afleveret, får du feedback: ● rigtig farve og rigtig plads, ○ rigtig farve men forkert plads.',
+      'Gæt rigtigt inden for 10 forsøg for at bestå; har du brugt alle 10 uden at ramme, fejler du.'
+    ],
+    nb: [
+      'Antall plasser avhenger av vanskelighetsgraden (4 på Normal), det er 6 farger, og fargene kan gjentas; legg frem en gjettekombinasjon hver runde.',
+      'Når du har levert, får du tilbakemelding: ● riktig farge og riktig plass, ○ riktig farge men feil plass.',
+      'Gjett riktig innen 10 forsøk for å bestå; har du brukt alle 10 uten å treffe, feiler du.'
     ]
   },
   'kakuro_mini': {
@@ -3380,6 +3822,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fyll ett 3×3-rutnät med 1–9 — inga upprepningar i någon rad eller kolumn',
       'Varje rad och kolumn måste summera till ledtråden som står bredvid',
       'Alla sex linjer (3 rader och 3 kolumner) måste stämma för att klara nivån; fler än 40 drag och du misslyckas'
+    ],
+    da: [
+      'Udfyld et 3×3-net med 1–9; tallene må ikke gentages i nogen række eller kolonne.',
+      'Summen af tallene i hver række og kolonne skal være lig med det ledetrådsttal, der står ved siden af.',
+      'Opfyld alle seks linjer (3 rækker, 3 kolonner) for at bestå; mere end 40 træk uden løsning, og du fejler.'
+    ],
+    nb: [
+      'Fyll et 3×3-rutenett med 1–9; tallene kan ikke gjentas i noen rad eller kolonne.',
+      'Summen av tallene i hver rad og kolonne må være lik ledetrådtallet som står ved siden av.',
+      'Oppfyll alle seks linjer (3 rader, 3 kolonner) for å bestå; mer enn 40 trekk uten løsning, og du feiler.'
     ]
   },
   'life_game': {
@@ -3454,6 +3906,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje cell tittar på sina 8 grannar: en levande cell med 2–3 levande grannar överlever, en död cell med exakt 3 levande grannar föds',
       'Tryck på rutor när du vill för att ingripa för hand — lägga till eller ta bort en cell',
       'Överlev 60 generationer utan att dö ut för att klara nivån; dör allt misslyckas du'
+    ],
+    da: [
+      'Hver celle ser på sine 8 naboer: en levende celle med 2–3 levende naboer overlever, en død celle med præcis 3 levende naboer fødes.',
+      'Ved at trykke på felter kan du til enhver tid gribe ind i hånden og tilføje eller fjerne en celle.',
+      'Hold ud i 60 generationer uden at uddø for at bestå; dør alt undervejs, fejler du.'
+    ],
+    nb: [
+      'Hver celle ser på sine 8 naboer: en levende celle med 2–3 levende naboer overlever, en død celle med nøyaktig 3 levende naboer blir født.',
+      'Ved å trykke på ruter kan du når som helst gripe inn for hånden og legge til eller fjerne en celle.',
+      'Hold ut i 60 generasjoner uten å dø ut for å bestå; dør alt underveis, feiler du.'
     ]
   },
   'lock_pattern': {
@@ -3528,6 +3990,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nio punkter i ett 3×3-rutnät; spelet blinkar ett mönster och sedan ritar du samma',
       'Följ samma ordning — en fel punkt och rundan är över',
       'Klara 5 rundor i rad, och mönstret växer från 3 punkter ända upp till 7'
+    ],
+    da: [
+      'Ni prikker i et 3×3-net; systemet blinker først et mønster, og derefter skal du tegne det samme.',
+      'Du skal følge samme rækkefølge – én forkert prik afslutter runden.',
+      'Klare 5 runder i træk for at bestå, hvor mønstret vokser fra 3 prikker helt op til 7.'
+    ],
+    nb: [
+      'Ni prikker i et 3×3-rutenett; systemet blinker først et mønster, og deretter skal du tegne det samme.',
+      'Du må følge samme rekkefølge – én feil prikk avslutter runden.',
+      'Klare 5 runder på rad for å bestå, der mønsteret vokser fra 3 prikker helt opp til 7.'
     ]
   },
   'mandelbrot': {
@@ -3602,6 +4074,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje fråga visar en förstorad del av fraktalen; ＋ i mitten markerar punkten i fråga',
       'Avgör om punkten tillhör Mandelbrotmängden (den gör det om iterationen aldrig flyr)',
       'Bedöm efter mönstret vid kanterna — ju närmare gränsen, desto svårare blir det'
+    ],
+    da: [
+      'Hver opgave viser et forstørret udsnit af fraktalen; + midt i billedet markerer det punkt, der skal vurderes.',
+      'Afgør, om punktet hører til Mandelbrot-mængden (det gør det, hvis iterationen aldrig undslipper).',
+      'Døm ud fra mønstret langs kanterne – jo tættere på grænsen, jo sværere.'
+    ],
+    nb: [
+      'Hver oppgave viser et forstørret utsnitt av fraktalen; + midt i bildet markerer punktet som skal vurderes.',
+      'Avgjør om punktet hører til Mandelbrot-mengden (det gjør det hvis iterasjonen aldri unnslipper).',
+      'Døm ut fra mønsteret langs kantene – jo nærmere grensen, jo vanskeligere.'
     ]
   },
   'match3': {
@@ -3676,6 +4158,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på en frukt och sedan på en granne ovanför, nedanför, till vänster eller höger — de två byter plats',
       'By tet räknas bara om det bildas en linje med 3 eller fler av samma färg; annars byts de tillbaka',
       'Rensad frukt faller ner ovanifrån och nya fyller på; ju längre kedja, desto högre poäng'
+    ],
+    da: [
+      'Tryk på en frugt, og tryk derefter på en nabofrugt over, under, til venstre eller til højre – de to bytter plads.',
+      'Bytter virker kun, hvis der bagefter står 3 eller flere af samme farve på række; ellers bytter de tilbage.',
+      'Når frugterne forsvinder, falder nye ned ovenfra, og jo længere kæder, jo højere point.'
+    ],
+    nb: [
+      'Trykk på en frukt, og trykk deretter på en nabofrukt over, under, til venstre eller til høyre – de to bytter plass.',
+      'Byttet virker bare hvis det deretter står 3 eller flere av samme farge på rad; ellers bytter de tilbake.',
+      'Når fruktene forsvinner, faller nye ned ovenfra, og jo lengre kjeder, jo høyere poeng.'
     ]
   },
   'minesweeper': {
@@ -3750,6 +4242,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '10 minor gömmer sig på ett fält på 9×9 — tryck på en ruta för att öppna den',
       'Ditt första tryck är alltid säkert och rensar automatiskt ett öppet område runt omkring',
       'En siffra visar hur många minor som finns bland dess 8 grannar; lista ut var resten ligger'
+    ],
+    da: [
+      '10 miner ligger skjult i et 9×9-felt – tryk på et felt for at åbne det.',
+      'Dit første tryk er altid sikkert og rydder automatisk et åbent område omkring det.',
+      'Et tal viser, hvor mange miner der er blandt de 8 nabofelter; brug det til at udlede, hvor resten ligger.'
+    ],
+    nb: [
+      '10 miner ligger skjult i et 9×9-felt – trykk på en rute for å åpne den.',
+      'Ditt første trykk er alltid trygt og rydder automatisk et åpent område rundt det.',
+      'Et tall viser hvor mange miner som er blant de 8 naborutene; bruk det til å utlede hvor resten ligger.'
     ]
   },
   'peg_solitaire': {
@@ -3824,6 +4326,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på en pjäs för att välja den och sedan på ett tomt hål två steg bort i samma linje',
       'Pjäsen hoppar över pjäsen intill, och pjäsen som hoppades över tas bort',
       'Omgången avslutas när inget hopp återstår; avsluta med exakt 1 pjäs för att klara nivån'
+    ],
+    da: [
+      'Tryk på en brik for at vælge den, og tryk derefter på et tomt hul to felter væk på samme lige linje.',
+      'Brikken hopper over nabobrikken, og den brik, der blev hoppet over, fjernes.',
+      'Spillet gør op, når der ikke er flere hop tilbage; slut med præcis 1 brik for at bestå.'
+    ],
+    nb: [
+      'Trykk på en brikke for å velge den, og trykk deretter på et tomt hull to felt unna på samme rette linje.',
+      'Brikken hopper over nabobrikken, og brikken som ble hoppet over, fjernes.',
+      'Spillet gjør opp når det ikke er flere hopp igjen; avslutt med nøyaktig 1 brikke for å bestå.'
     ]
   },
   'go9': {
@@ -3898,6 +4410,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spela på skärningspunkterna i 9×9 (inte i rutorna); du har svart och börjar, AI har vitt',
       'Friheter är de tomma punkterna intill en sten; en grupp utan friheter fångas',
       'Poängen räknas enligt kinesiska regler — den som håller mest territorium vinner'
+    ],
+    da: [
+      'Spil på 9×9-skæringspunkterne (ikke i felterne); du har sort og starter, AI\'en har hvid.',
+      'Friheder er de tomme punkter ved siden af en sten (op, ned, venstre, højre); en gruppe uden friheder bliver fanget.',
+      'Der tælles efter kinesiske regler – den, der dækker mest område, vinder.'
+    ],
+    nb: [
+      'Spill på 9×9-skjæringspunktene (ikke i rutene); du har svart og begynner, AI-en har hvitt.',
+      'Friheter er de tomme punktene ved siden av en stein (opp, ned, venstre, høyre); en gruppe uten friheter blir fanget.',
+      'Det telles etter kinesiske regler – den som dekker mest område, vinner.'
     ]
   },
   'tetris': {
@@ -3972,6 +4494,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '← → flyttar i sidled, ↻ roterar, ⤓ släpper snabbt; en bit låses när den landar',
       'En helt fylld rad rensas — rensa 10 rader för att klara nivån',
       'Ju högre nivå, desto snabbare faller bitarna; når stapeln toppen misslyckas du'
+    ],
+    da: [
+      '← → flytter sidelæns, ↻ drejer, ⤓ får til at falde hurtigt; en brik låses fast, når den lander.',
+      'En helt fyldt række forsvinder – fjern 10 rækker for at bestå.',
+      'Jo højere niveau, jo hurtigere falder brikkerne; når stakken når toppen, fejler du.'
+    ],
+    nb: [
+      '← → flytter sidelengs, ↻ roterer, ⤓ får til å falle raskt; en brikke låses når den lander.',
+      'En helt fylt rad forsvinner – fjern 10 rader for å bestå.',
+      'Jo høyere nivå, jo raskere faller brikkene; når stabelen når toppen, feiler du.'
     ]
   },
   'snake': {
@@ -4046,6 +4578,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ormen rör sig en ruta var 200 ms — svep på planen eller tryck på en pil för att svänga',
       'Äter den mat blir den en bit längre',
       'Ät det antal matbitar som krävs för att klara nivån; krockar du med väggen eller dig själv är rundan över'
+    ],
+    da: [
+      'Slangen rykker automatisk ét felt hvert 200 ms – stryg på brættet eller tryk på en retningspil for at dreje.',
+      'Spiser den mad, bliver den ét led længere.',
+      'Spis det ønskede antal madstykker for at bestå; rammer du en væg eller bider i dig selv, slutter runden.'
+    ],
+    nb: [
+      'Slangen beveger seg automatisk ett felt hvert 200 ms – sveip på brettet eller trykk på en retningspil for å snu.',
+      'Spiser den mat, blir den ett ledd lenger.',
+      'Spis det målsatte antallet matbiter for å bestå; treffer du en vegg eller biter i deg selv, er runden over.'
     ]
   },
   'pong': {
@@ -4120,6 +4662,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dra upp och ner på planen för att flytta din vänstra paddel',
       'Den högra paddeln styrs av datorn och följer bollen',
       'Nå 5 poäng först för att klara nivån; hinner datorn till 5 först misslyckas du'
+    ],
+    da: [
+      'Træk op og ned på banen med fingeren for at flytte venstre ketcher.',
+      'Den højre ketcher styres af computeren, som følger bolden.',
+      'Du klarer det, hvis du først får 5 point; når computeren først når 5, fejler du.'
+    ],
+    nb: [
+      'Dra opp og ned på banen med fingeren for å flytte venstre racket.',
+      'Det høyre racketet styres av datamaskinen, som følger ballen.',
+      'Du klarer det hvis du først får 5 poeng; når datamaskinen først når 5, feiler du.'
     ]
   },
   'tic_tac_toe': {
@@ -4194,6 +4746,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du har ✕ och börjar, datorn har ○ — tryck på en tom ruta',
       'Datorn svarar med minimax, så den gör aldrig något misstag',
       'Få tre i rad först för att klara nivån; datorns vinst eller oavgjort räknas som att du inte vann rundan'
+    ],
+    da: [
+      'Du spiller ✕ og starter, computeren spiller ○ – tryk på en tom rude.',
+      'Computeren svarer med minimax-algoritmen – den laver aldrig fejl.',
+      'Få tre på stribe først for at bestå; vinder computeren eller bliver det uafgjort, tæller runden ikke som sejr.'
+    ],
+    nb: [
+      'Du spiller ✕ og begynner, datamaskinen spiller ○ – trykk på en tom rute.',
+      'Datamaskinen svarer med minimax-algoritmen – den gjør aldri feil.',
+      'Få tre på rad først for å bestå; vinner datamaskinen eller blir det uavgjort, teller runden ikke som seier.'
     ]
   },
   'slide15': {
@@ -4268,6 +4830,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Brickorna med talen 1–15 sitter i ett 4×4-rutnät med nedre högra hörnet tomt',
       'Tryck på en bricka intill luckan för att skjuta in den i den tomma rutan',
       'Få 1–15 i ordning igen med luckan kvar i hörnet för att klara nivån'
+    ],
+    da: [
+      'Brikkerne 1–15 ligger i et 4×4-net med nederste højre hjørne tomt.',
+      'Tryk på en brik ved siden af hullet for at skubbe den ind i pladsen.',
+      'Få 1–15 på plads i rækkefølge, mens hullet stadig er i hjørnet, for at bestå.'
+    ],
+    nb: [
+      'Brikkene 1–15 ligger i et 4×4-rutenett med nederste høyre hjørne tomt.',
+      'Trykk på en brikke ved siden av hullet for å skyve den inn i plassen.',
+      'Få 1–15 tilbake på plass i rekkefølge, med hullet fortsatt i hjørnet, for å bestå.'
     ]
   },
   'sokoban': {
@@ -4342,6 +4914,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Lådor kan bara skjutas, aldrig dras — gå fram till en låda och ta ett steg mot den för att skjuta den ett steg',
       'Målet är att få alla lådor på de markerade platserna',
       'Får du alla lådor på plats är nivån klar och nästa börjar'
+    ],
+    da: [
+      'Kasser kan kun skubbes, aldrig trækkes – gå hen til en kasse og gå i dens retning for at skubbe den ét felt.',
+      'Målet er at få alle kasser hen på de markerede pladser.',
+      'Får du alle kasser på plads, er niveauet klaret, og du kan gå videre til det næste.'
+    ],
+    nb: [
+      'Kasser kan bare dyttes, aldrig trekkes – gå bort til en kasse og gå i dens retning for å dytte den ett felt.',
+      'Målet er å få alle kassene på de markerte plassene.',
+      'Får du alle kasser på plass, er nivået klart, og du kan gå videre til det neste.'
     ]
   },
   'ludo': {
@@ -4428,6 +5010,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Landar du på en motståndares plan (utom på en säker ruta) skickas den tillbaka till basen',
       'Efter 51 steg går du in i din hemsträcka; det sista steget måste vara exakt',
       'Få hem alla 4 plan för att bli klar — den som blir klar först vinner'
+    ],
+    da: [
+      'Slå 6 for at lette; en 6\'er giver også et ekstra kast.',
+      'Lander du på en modstanders fly (undtagen på et sikkert felt), sender du det tilbage til hangaren.',
+      'Efter 51 felter kommer du ind i din hjemvej, og det sidste skridt skal ramme præcis.',
+      'Få alle 4 fly hjem for at fuldføre løbet; den, der er først færdig, vinder.'
+    ],
+    nb: [
+      'Kast 6 for å lette; en 6-er gir også et ekstra kast.',
+      'Lander du på en motstanders fly (unntatt på et trygt felt), sender du det tilbake til hangaren.',
+      'Etter 51 felter kommer du inn i hjemveien din, og det siste steget må treffe nøyaktig.',
+      'Få alle 4 fly hjem for å fullføre; den som blir først ferdig, vinner.'
     ]
   },
   'xiangqi': {
@@ -4518,6 +5112,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hästen hoppar i L-form, elefanten går två steg diagonalt, kanonen slår över en pjäs; bönder får gå i sidled efter floden',
       'De två generalerna får aldrig stå vända mot varandra på en öppen linje',
       'Du måste svara på schack; schackmatt eller patt innebär förlust'
+    ],
+    da: [
+      'Du spiller rød og starter: tryk på en af dine brikker og derefter på en blå prik.',
+      'Hesten springer (2+1), elefanten to diagonalt, kanonen slår over en mellemliggende brik; bønder må gå sidelæns efter floden.',
+      'De to generaler må aldrig stå over for hinanden i samme åbne linje (flyvende general).',
+      'Står du i skak, skal du svare; skakmat eller en helt blokeret stilling giver tab.'
+    ],
+    nb: [
+      'Du spiller rødt og begynner: trykk på en av brikkene dine og deretter på en blå prikk.',
+      'Hesten springer (2+1), elefanten to diagonalt, kanonen slår over en mellomliggende brikke; bønder kan gå sidelengs etter elven.',
+      'De to generalene må aldri stå overfor hverandre i samme åpne linje (flyvende general).',
+      'Står du i sjakk, må du svare; sjakkmatt eller en helt blokkert stilling gir tap.'
     ]
   },
   'shogi': {
@@ -4603,6 +5209,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bonde, lans, häst, silvergeneral, löpare och torn befordras i de tre sista raderna (automatiskt här)',
       'Fångade pjäser hamnar i din hand och får släppas ner på valfri tom ruta',
       'Släppbegränsningar: inte två bönder på samma linje, ingen bonde eller lans på sista raden, ingen häst på de två sista raderna; du måste svara på schack'
+    ],
+    da: [
+      'Du spiller rød; 9×9-bræt med 20 brikker til hver.',
+      'Bonde, lanse, springer, sølvgeneral, løber og tårn forvandles, når de kommer ind i forvandlingszonen (sker automatisk her).',
+      'Slåede brikker bliver til brikker på hånden, som må sættes ind på et vilkårligt tomt felt.',
+      'Indsættelsesbegrænsninger: ikke to bønder på samme linje, bonde/lanse ikke på yderste række, springer ikke på de sidste to rækker; skak skal besvares.'
+    ],
+    nb: [
+      'Du spiller rødt; 9×9-brett med 20 brikker hver.',
+      'Bonde, lanse, springer, sølvgeneral, løper og tårn forvandles når de kommer inn i forvandlingssonen (skjer automatisk her).',
+      'Slåtte brikker blir til brikker på hånden, som kan settes inn på en hvilken som helst tom rute.',
+      'Innsettingsbegrensninger: ikke to bønder i samme linje, bonde/lanse ikke på ytterste rad, springer ikke på de siste to radene; sjakk må besvares.'
     ]
   },
   'chinese_checkers': {
@@ -4689,6 +5307,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flytta till ett intilliggande tomt hål eller hoppa över en intilliggande pjäs till ett tomt hål bakom',
       'Du får kedjehoppa hur långt du vill och stanna mitt i; pjäserna du hoppat över blir kvar',
       'Den som först får in alla 10 pjäser i den motsatta stjärnspetsen vinner'
+    ],
+    da: [
+      'Du spiller rød; 2/3/4/6 spillere, og AI\'en udfylder de øvrige pladser.',
+      'Flyt til et tilstødende tomt hul, eller hop over en vilkårlig nabobrik ned i det tomme hul bag den.',
+      'Du kan hoppe flere gange i træk og også stoppe undervejs; brikker, du hopper over, tages ikke.',
+      'Den, der først får alle 10 brikker ind i stjernepunktet lige overfor, vinder.'
+    ],
+    nb: [
+      'Du spiller rødt; 2/3/4/6 spillere, og AI-en fyller de øvrige plassene.',
+      'Flytt til et tilstøtende tomt hull, eller hopp over en valgfri nabobrikke ned i det tomme hullet bak den.',
+      'Du kan hoppe flere ganger etter hverandre og også stoppe underveis; brikker du hopper over, tas ikke.',
+      'Den som først får alle 10 brikkene inn i stjernepunktet rett overfor, vinner.'
     ]
   },
   'junqi': {
@@ -4738,6 +5368,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Minor kan inte röra sig och bara ingenjörer kan röja dem; andra pjäser dör om de försöker',
       'Järnvägar låter pjäser glida rakt (ingenjörer får svänga); pjäser i läger är skyddade; fånga fanan för att vinna',
       'Vänd: varje tur vänder du en nedåtvänd pjäs eller flyttar en av dina redan uppvända pjäser ett steg; den vända pjäsen tillhör sin färgs sida; fånga fanan för att vinna'
+    ],
+    da: [
+      'Tre tilstande: Mørkt spil (standard, fjendens brikker er ukendte, og træk/angreb vender dem), Åbent spil (alle brikker vist) og Vendespil (50 brikker blandet med bagsiden opad).',
+      'Højere rang slår lavere; lige rang går til grunde sammen; bomber går til grunde sammen med enhver brik.',
+      'Landminer kan ikke flyttes, og kun ingeniører kan rydde dem; andre brikker går til grunde, hvis de prøver.',
+      'Jernbaner tillader at glide lige ud (ingeniører må dreje); brikker i lejre kan ikke angribes; erobrer du fanen, vinder du.',
+      'Vendespil: Hver tur vender du en skjult brik eller flytter én af dine egne viste brikker ét skridt; den vendte brik tilhører sin farves side, og du vinder ved at erobre fanen.'
+    ],
+    nb: [
+      'Tre moduser: Mørkt spill (standard, fiendens brikker er ukjente, og trekk/angrep snur dem), Åpent spill (alle brikker vist) og Vendespill (50 brikker stokket med baksiden opp).',
+      'Høyere rang slår lavere; lik rang går til grunne sammen; bomber går til grunne sammen med enhver brikke.',
+      'Landminer kan ikke flyttes, og bare ingeniører kan rydde dem; andre brikker går til grunne hvis de prøver.',
+      'Jernbaner tillater glid rett ut (ingeniører kan svinge); brikker i leire kan ikke angripes; erobrer du fanen, vinner du.',
+      'Vendespill: Hver tur snur du en skjult brikke eller flytter én av dine egne viste brikker ett steg; den vendte brikken tilhører sin farges side, og du vinner ved å erobre fanen.'
     ]
   },
   'ultimate_tic_tac_toe': {
@@ -4811,6 +5455,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '9 små bräden bildar ett 3×3-rutnät; rutan du spelar i avgör vilket litet bräde motståndaren måste spela på härnäst',
       'Om den brädan redan är avgjord eller full får motståndaren spela på valfritt öppet bräde',
       'Vinn ett litet bräde med tre i rad; vinn matchen genom att ta tre små bräden i rad'
+    ],
+    da: [
+      '9 små brætter danner et 3×3-net; feltet, du spiller i, bestemmer, hvilket lille bræt modstanderen må spille i næste gang.',
+      'Er det lille bræt allerede afgjort eller fyldt, må modstanderen spille på et vilkårligt åbent bræt.',
+      'Vind et lille bræt ved at få tre på stribe; vind kampen ved at tage tre små brætter på stribe.'
+    ],
+    nb: [
+      '9 små brett former et 3×3-rutenett; ruten du spiller i, bestemmer hvilket lite brett motstanderen må spille i neste gang.',
+      'Er det lille brettet allerede avgjort eller fullt, kan motstanderen spille på et hvilket som helst åpent brett.',
+      'Vinn et lite brett med tre på rad; vinn kampen ved å ta tre små brett på rad.'
     ]
   },
   'dominoes': {
@@ -4853,6 +5507,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En dubbel-sexuppsättning har 28 brickor; varje spelare drar 7 och 14 blir kvar i högen; den varma sidan börjar',
       'En bricka måste matcha en öppen ände och gör då den änden till sin andra halva; kan du inte matcha drar du en bricka, och passar du om du fortfarande inte kan lägga',
       'Den som först blir av med alla brickor vinner; om båda blir blockerade vinner den med färre prickar; vinnaren får motståndarens kvarvarande prickar som poäng'
+    ],
+    da: [
+      'Et dobbelt-seks-sæt har 28 brikker; hver spiller trækker 7, og 14 bliver i bunken; den varme side starter.',
+      'En brik skal matche en åben ende og vender så den ende til sin anden halvdel; kan du ikke matche, trækker du én; kan du stadig ikke, springer du over.',
+      'Den, der først slipper af med sine brikker, vinder; er begge spærret inde, vinder den med færrest øjne; vinderens point = summen af modstanderens resterende øjne.'
+    ],
+    nb: [
+      'Et dobbel-seks-sett har 28 brikker; hver spiller trekker 7, og 14 blir i bunken; den varme siden begynner.',
+      'En brikke må matche en åpen ende og snur da den enden til sin andre halvdel; kan du ikke matche, trekker du én; kan du fortsatt ikke, står du over.',
+      'Den som først blir kvitt brikkene sine, vinner; er begge blokkert, vinner den med færrest øyne; vinnerens poeng = summen av motstanderens gjenværende øyne.'
     ]
   },
   'video_poker': {
@@ -4887,6 +5551,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En blandad kortlek med 52 kort delar ut 5 kort; tryck på kort för att behålla dem, resten byts ut en gång; insatsen är 10 per runda och du börjar med 100 marker',
       'Utbetalning efter slutlig hand: royal flush 250, straight flush 50, fyrtal 25, kåk 9, färg 6, stege 4, triss 3, två par 2, par från knekt och uppåt 1',
       'Par på 10 eller lägre ger inget; vinster betalas tillbaka i motsvarande insatsmultiplicerare; du får ta ut när du vill'
+    ],
+    da: [
+      'Et blandet spil med 52 kort deler 5 ud; tryk på kort for at beholde dem, og resten byttes 1 gang; indsatsen er 10 pr. spil, og du starter med 100 chips.',
+      'Ud fra den endelige hånd: royal flush 250, straight flush 50, fire ens 25, fuldt hus 9, flush 6, straight 4, tre ens 3, to par 2, par af knægte eller højere 1.',
+      'Et par under 10 (knægt) giver intet; gevinster lægges tilbage med indsatsens faktor, og du kan stoppe når som helst.'
+    ],
+    nb: [
+      'En stokket kortstokk med 52 kort deler ut 5; trykk på kort for å beholde dem, og resten byttes 1 gang; innsatsen er 10 per spill, og du starter med 100 sjetonger.',
+      'Etter endelig hånd: royal flush 250, straight flush 50, fire like 25, fullt hus 9, flush 6, straight 4, tre like 3, to par 2, par av knekt eller høyere 1.',
+      'Et par under 10 (knekt) gir ingenting; gevinster legges tilbake med innsatsens faktor, og du kan stoppe når som helst.'
     ]
   },
   'blackjack': {
@@ -4922,6 +5596,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En blandad kortlek med 52 kort; du och given får två kort var, ett av givens kort ligger dolt; insatsen är 10 och du börjar med 100 marker',
       'Du drar kort tills du stannar eller går över 21 (bust förlorar direkt); när du stannar drar given till 17 (mjuk 17 stannar)',
       'Högst summa vinner, lika är push; 21 på två kort (Blackjack) betalar 1.5×; du får lösa in när du vill'
+    ],
+    da: [
+      'Et blandet spil med 52 kort; du og dealeren får to kort hver, og dealeren har ét skjult kort; indsatsen er 10 pr. spil, og du starter med 100 chips.',
+      'Tag kort, indtil du står, eller du går over 21 (bust taber straks); når du står, trækker dealeren til 17 (blød 17 stopper).',
+      'Højere sum vinder, lige sum er uafgjort; to kort på 21 (Blackjack) betaler 1,5×; du kan altid stoppe og gøre op.'
+    ],
+    nb: [
+      'En stokket kortstokk med 52 kort; du og dealerne får to kort hver, og dealerne har ett skjult kort; innsatsen er 10 per spill, og du starter med 100 sjetonger.',
+      'Ta kort til du står, eller du går over 21 (bust taper straks); når du står, trekker dealerne til 17 (myk 17 stopper).',
+      'Høyere sum vinner, lik sum er uavgjort; to kort på 21 (Blackjack) betaler 1,5×; du kan når som helst stoppe og gjøre opp.'
     ]
   },
   'y_game': {
@@ -4969,6 +5653,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En triangulär spelplan med 9 punkter per sida (45 totalt); turas om att placera på tomma punkter',
       'Förena dina stenar till en grupp som samtidigt når vänster, höger och nedre sidan för att vinna',
       'Y har inga teoretiska remier; är brädet fullt utan en grupp som når alla tre sidorna blir det oavgjort'
+    ],
+    da: [
+      'Et trekantet bræt med 9 punkter pr. side (45 i alt); I skiftes til at lægge brikker på tomme punkter.',
+      'Forbind dine brikker til én sammenhængende gruppe, der samtidig rører venstre, højre og nederste side, for at vinde.',
+      'Y har teoretisk set ingen uafgjorte spil; er brættet fyldt uden en gruppe, der rører alle tre sider, dømmes der uafgjort.'
+    ],
+    nb: [
+      'Et trekantet brett med 9 punkter per side (45 i alt); dere bytter på å legge brikker på tomme punkter.',
+      'Forbind brikkene dine til én sammenhengende gruppe som samtidig berører venstre, høyre og nederste side, for å vinne.',
+      'Y har teoretisk sett ingen uavgjorte spill; er brettet fullt uten en gruppe som berører alle tre sider, dømmes det uavgjort.'
     ]
   },
   'alquerque': {
@@ -5011,6 +5705,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En spelplan på 5×5 med 25 punkter, varje punkt länkad till sina åtta grannar (även diagonalt); 10 pjäser per sida',
       'Flytta längs en linje till en intilliggande tom punkt; hoppa över en intilliggande fiende till den tomma punkten bortom för att slå den',
       'Att slå är obligatoriskt; slå eller blockera alla fiendens pjäser för att vinna; 40 drag utan slag blir oavgjort'
+    ],
+    da: [
+      'Et 5×5-bræt med 25 punkter, hvor hvert punkt er forbundet med sine 8 naboer; 10 brikker til hver side.',
+      'Flyt langs linjen til et tilstødende tomt punkt; hop over en tilstødende fjendtlig brik til det tomme punkt bagved for at slå den.',
+      'Du skal slå, når du kan; slå alle modstanderens brikker eller spær dem for at vinde; 40 træk uden slag giver uafgjort.'
+    ],
+    nb: [
+      'Et 5×5-brett med 25 punkter, der hvert punkt er forbundet med sine 8 naboer; 10 brikker per side.',
+      'Flytt langs linjen til et tilstøtende tomt punkt; hopp over en tilstøtende fiendtlig brikke til det tomme punktet bak for å slå den.',
+      'Du må slå når du kan; slå alle motstanderens brikker eller sperr dem inne for å vinne; 40 trekk uten slag gir uavgjort.'
     ]
   },
   'oware': {
@@ -5046,6 +5750,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '2×6 gropar, 4 frön i varje; så moturs med ett frö per grop',
       'Om det sista fröet landar i en fientlig grop som redan har 2 eller 3 frön fångas de; fortsätt fånga bakåt så länge det stämmer',
       'Spelet slutar när en spelare inte kan så; flest fångade frön vinner; ett drag som tar alla motståndarens frön (”grand slam”) är inte tillåtet'
+    ],
+    da: [
+      '2 rækker med 6 huller, 4 frø i hvert; så mod uret med 1 frø i hvert hul.',
+      'Lander det sidste frø i et modstanderhul med præcis 2–3 frø, tages de; fortsæt bagud med at tage, så længe betingelsen holder.',
+      'Spillet slutter, når en spiller ikke har frø at så; flest erobrede frø vinder, og et træk, der ville tage alle modstanderens frø, er ulovligt.'
+    ],
+    nb: [
+      '2 rader med 6 groper, 4 frø i hver; så mot klokken med 1 frø i hver grop.',
+      'Lander det siste frøet i en motstandergrop med nøyaktig 2–3 frø, tas de; fortsett bakover med å ta så lenge betingelsen holder.',
+      'Spillet slutter når en spiller ikke har frø å så; flest erobrede frø vinner, og et trekk som ville ta alle motstanderens frø, er ulovlig.'
     ]
   },
   'santorini': {
@@ -5093,6 +5807,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En spelplan på 5×5; varje sida har 2 byggare som placeras växelvis i starten',
       'Varje tur: flytta en byggare ett steg (åtta riktningar, uppåt högst 1 nivå, aldrig in i en kupol) och bygg sedan en nivå på en intilliggande ruta',
       'Når en byggare nivå 3 vinner du; en spelare utan lagligt drag eller laglig byggnad förlorar'
+    ],
+    da: [
+      'Et 5×5-bræt; hver side har 2 bygmestre, som placeres på skift ved starten.',
+      'Hver tur: flyt 1 bygmester 1 skridt (8 retninger, højst 1 niveau op, aldrig ind i en kuppel), og byg derefter 1 niveau på et tilstødende felt.',
+      'Når en bygmester når niveau 3, vinder du; har du ingen lovlige træk eller byggerier på din tur, taber du.'
+    ],
+    nb: [
+      'Et 5×5-brett; hver side har 2 byggmestre, som plasseres annenhver gang ved starten.',
+      'Hver tur: flytt 1 byggmester 1 steg (8 retninger, høyst 1 nivå opp, aldri inn i en kuppel), og bygg deretter 1 nivå på en tilstøtende rute.',
+      'Når en byggmester når nivå 3, vinner du; har du ingen lovlige trekk eller bygg på din tur, taper du.'
     ]
   },
   'yavalath': {
@@ -5125,6 +5849,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En hexagonformad spelplan (radie 4, 61 rutor); spelarna turas om att placera på tomma rutor',
       'Den som först får 4 i rad (sex riktningar) vinner',
       'Men om ditt drag först bildar 3 i rad (och inte 4) förlorar du direkt — du kan alltså inte bara tänka på attack; är brädet fullt utan 4 i rad blir det oavgjort'
+    ],
+    da: [
+      'Et hexagonalt bræt (radius 4, 61 felter); I skiftes til at lægge en brik på et tomt felt.',
+      'Den, der først får 4 brikker på stribe (i seks retninger), vinder.',
+      'Men hvis dit træk først danner 3 på stribe (og ikke 4), taber du straks – så du kan ikke kun angribe; er brættet fyldt uden 4 på stribe, er det uafgjort.'
+    ],
+    nb: [
+      'Et heksagonalt brett (radius 4, 61 ruter); dere bytter på å legge en brikke på en tom rute.',
+      'Den som først får 4 brikker på rad (i seks retninger), vinner.',
+      'Men hvis trekket ditt først danner 3 på rad (og ikke 4), taper du straks – så du kan ikke bare angripe; er brettet fullt uten 4 på rad, er det uavgjort.'
     ]
   },
   'battleship': {
@@ -5163,6 +5897,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En sjökarta på 10×10; varje sida har 5 fartyg på 5 / 4 / 3 / 3 / 2 rutor, utplacerade vågrätt eller lodrätt utan överlappning',
       'Turas om att skjuta på en ruta; träff på ett fartyg markeras med ett rött kryss, miss med en prick; du skjuter först',
       'Sänk alla fiendens 17 fartygsrutor för att vinna; blir alla dina egna sänkta förlorar du'
+    ],
+    da: [
+      'Et 10×10-søkort; hver side har fem skibe på 5 / 4 / 3 / 3 / 2 felter, placeret vandret eller lodret uden overlap.',
+      'I skiftes til at skyde på ét felt; ramte skibsfelter markeres med et rødt kryds, forbier med en prik; du skyder først.',
+      'Sænk alle modstanderens 17 skibsfelter for at vinde; mister du alle dine egne skibsfelter, taber du.'
+    ],
+    nb: [
+      'Et 10×10-sjøkart; hver side har fem skip på 5 / 4 / 3 / 3 / 2 ruter, plassert vannrett eller loddrett uten overlapp.',
+      'Dere bytter på å skyte på én rute; trufne skip-ruter markeres med et rødt kryss, bom med en prikk; du skyter først.',
+      'Senk alle motstanderens 17 skip-ruter for å vinne; mister du alle dine egne skip-ruter, taper du.'
     ]
   },
   'hex': {
@@ -5197,6 +5941,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En rombformad spelplan på 11×11; den första spelaren med varm färg ska förbinda vänster och höger sida, den andra med kall färg över- och undersidan',
       'Varje tur placerar du en sten på valfri tom ruta; grannar av samma färg i sex riktningar bildar en grupp',
       'Den som först förbinder sina två motstående sidor vinner; den hexagonala topologin utesluter oavgjort'
+    ],
+    da: [
+      'Et rombeformet 11×11-bræt; den varme førstespiller skal forbinde venstre og højre side, den kolde andenspiller top og bund.',
+      'Hver tur lægger du én brik på et vilkårligt tomt felt; brikker af samme farve, der støder op til hinanden i seks retninger, danner en gruppe.',
+      'Den, der først forbinder sine to modsatte sider til ét hele, vinder; hexagon-topologien udelukker uafgjorte spil.'
+    ],
+    nb: [
+      'Et rombeformet 11×11-brett; den varme førstespilleren skal forbinde venstre og høyre side, den kalde andrespiller topp og bunn.',
+      'Hver tur legger du én brikke på en valgfri tom rute; brikker av samme farge som ligger inntil hverandre i seks retninger, danner en gruppe.',
+      'Den som først forbinder sine to motstående sider til ett hele, vinner; den heksagonale topologien utelukker uavgjorte spill.'
     ]
   },
   'nine_holes': {
@@ -5239,6 +5993,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En spelplan på 3×3; varje sida har 3 pjäser och först placeras alla 3 på tomma rutor',
       'Sedan turas ni om att flytta: tryck på din pjäs och sedan på en intilliggande tom ruta (vågrätt eller lodrätt, inte diagonalt)',
       '3 i rad i valfri rad, kolumn eller diagonal vinner; kan ingen flytta och ingen linje finns blir det oavgjort'
+    ],
+    da: [
+      'Et 3×3-bræt; hver side har 3 brikker og placerer først alle tre på tomme felter.',
+      'Derefter flytter I på skift: tryk på din brik og derefter på et tilstødende tomt felt (vandret eller lodret, ikke diagonalt).',
+      'Den, der først får 3 brikker på stribe i en række, kolonne eller diagonal, vinder; kan en spiller ikke flytte og der er ingen stribe, er det uafgjort.'
+    ],
+    nb: [
+      'Et 3×3-brett; hver side har 3 brikker og plasserer først alle tre på tomme ruter.',
+      'Deretter flytter dere på tur: trykk på brikken din og deretter på en tilstøtende tom rute (vannrett eller loddrett, ikke diagonalt).',
+      'Den som først får 3 brikker på rad i en rad, kolonne eller diagonal, vinner; kan en spiller ikke flytte og det ikke finnes noen rad, er det uavgjort.'
     ]
   },
   'order_chaos': {
@@ -5276,6 +6040,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En spelplan på 6×6; båda sidor får varje tur placera antingen X eller O',
       'Ordning vill få fram fem i rad (rad, kolumn eller diagonal, oavsett X eller O); Kaos ska förhindra det',
       'Så snart fem i rad uppstår vinner Ordning direkt; är brädet fullt utan fem i rad vinner Kaos'
+    ],
+    da: [
+      'Et 6×6-bræt; hver tur kan begge sider lægge enten et X eller et O.',
+      'Orden vil have en vilkårlig række af fem (vandret, lodret eller diagonalt, uanset X/O); Kaos vil forhindre det.',
+      'Så snart der er fem på stribe, vinder Orden straks; er brættet fyldt uden fem på stribe, vinder Kaos.'
+    ],
+    nb: [
+      'Et 6×6-brett; hver tur kan begge sider legge enten en X eller en O.',
+      'Orden vil ha en vilkårlig rekke av fem (vannrett, loddrett eller diagonalt, uansett X/O); Kaos vil forhindre det.',
+      'Så snart det er fem på rad, vinner Orden straks; er brettet fullt uten fem på rad, vinner Kaos.'
     ]
   },
   'sim': {
@@ -5318,6 +6092,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 punkter bildar en hexagon, varje par av punkter är förbundna — 15 kanter totalt',
       'Spelarna turas om att färga en ledig kant i sin färg; den som först bildar en triangel i sin egen färg förlorar',
       'När alla 15 kanter är färgade är en enfärgad triangel oundviklig, så varje spel har en vinnare — oavgjort finns inte'
+    ],
+    da: [
+      '6 prikker danner en sekskant; hvert par af prikker er forbundet, i alt 15 kanter.',
+      'Spillerne skiftes til at farve én fri kant med deres egen farve; den, der først danner en trekant i sin egen farve, taber.',
+      'Når alle 15 kanter er farvelagt, er en ensfarvet trekant uundgåelig, så hvert spil har en vinder – ingen uafgjorte.'
+    ],
+    nb: [
+      '6 prikker danner en sekskant; hvert par av prikker er forbundet, 15 kanter i alt.',
+      'Spillerne bytter på å fargelegge én ledig kant med sin egen farge; den som først danner en trekant i sin egen farge, taper.',
+      'Når alle 15 kantene er fargelagt, er en ensfarget trekant uunngåelig, så hvert spill har en vinner – ingen uavgjorte.'
     ]
   },
   'quarto': {
@@ -5362,6 +6146,20 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 pjäser i rad, kolumn eller diagonal som delar någon egenskap (färg, form, höjd eller ihålighet) vinner',
       'Fylls alla 16 rutor utan en linje blir det oavgjort',
       'AI: ger motståndaren pjäsen med minst antal vinstchanser och placerar för att bilda en linje när det går'
+    ],
+    da: [
+      '4×4-bræt, 16 brikker; hver brik kombinerer fire binære egenskaber: lys/mørk, rund/firkantet, lav/høj, fyldt/hul.',
+      'På din tur giver du først en ubrugt brik til modstanderen, som skal lægge den på et tomt felt; derefter vælger modstanderen en brik til dig.',
+      '4 brikker på række, i en kolonne eller diagonal, der deler 1 egenskab (farve, form, højde eller hulhed), giver sejr.',
+      'Er alle 16 felter fyldt uden en stribe, er det uafgjort.',
+      'AI: når den vælger brik, giver den modstanderen den brik med færrest muligheder for at danne en stribe, og når den placerer, leder den først efter et sted, der straks danner en stribe.'
+    ],
+    nb: [
+      '4×4-brett, 16 brikker; hver brikke kombinerer fire binære egenskaper: lys/mørk, rund/firkantet, lav/høy, fylt/hul.',
+      'På din tur gir du først en ubrukt brikke til motstanderen, som må legge den på en tom rute; deretter velger motstanderen en brikke til deg.',
+      '4 brikker på rad, i en kolonne eller diagonal, som deler 1 egenskap (farge, form, høyde eller hulhet), gir seier.',
+      'Er alle 16 rutene fylt uten en rad, er det uavgjort.',
+      'AI: når den velger brikke, gir den motstanderen brikken med færrest muligheter for å danne en rad, og når den plasserer, leter den først etter et sted som straks danner en rad.'
     ]
   },
   'quoridor': {
@@ -5400,6 +6198,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Om motståndaren står intill och rutan bakom är tom får du hoppa; är hoppet blockerat får du gå diagonalt till en ledig ruta bredvid motståndaren',
       'Väggar är 2 rutor långa; de får inte överlappa eller korsa varandra, och ingen spelare får stängas in helt (bådas väg kontrolleras innan väggen läggs)',
       'Den som först når den bortre raden vinner; efter 200 drag utan vinnare blir det oavgjort'
+    ],
+    da: [
+      '9×9-bræt; Rød starter nederst i midten og skal nå den øverste række; Gul det modsatte.',
+      'Hver tur vælger du ét af to: flyt ét felt (op, ned, venstre eller højre) eller læg en mur; begge har 10 mure.',
+      'Står modstanderen ved siden af, og landingsfeltet er tomt, må du hoppe; er hoppet blokeret, må du gå diagonalt hen til et tomt felt ved siden af modstanderen.',
+      'En mur er 2 felter lang; mure må ikke overlappe eller krydse, og du må ikke spærre nogen af spillerne helt inde (begges vej tjekkes, før muren lægges).',
+      'Den, der først når modstanderens baglinje, vinder; 200 træk uden vinder giver uafgjort.'
+    ],
+    nb: [
+      '9×9-brett; Rød starter nederst i midten og skal nå den øverste raden; Gul det motsatte.',
+      'Hver tur velger du ett av to: flytt ett felt (opp, ned, venstre eller høyre) eller legg en mur; begge har 10 murer.',
+      'Står motstanderen ved siden av, og landingsruten er tom, kan du hoppe; er hoppet blokkert, kan du gå diagonalt til en tom rute ved siden av motstanderen.',
+      'En mur er 2 ruter lang; murer kan ikke overlappe eller krysse, og du kan ikke sperre noen av spillerne helt inne (begges vei sjekkes før muren legges).',
+      'Den som først når motstanderens bakerste rad, vinner; 200 trekk uten vinner gir uavgjort.'
     ]
   },
   'dots_boxes': {
@@ -5435,6 +6247,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spelarna turas om att dra ett oanvänt streck; den som fullbordar en rutas 4:e sida får 1 ruta och ett extra drag direkt',
       'Spelet slutar när alla 25 rutor har en ägare; flest rutor vinner (25 är udda, så oavgjort kan inte uppstå)',
       'AI: tar rutor först och undviker annars att bjuda motståndaren på en 3:e sida'
+    ],
+    da: [
+      '6×6 prikker; tegn kanter mellem tilstødende prikker; i alt 60 kanter.',
+      'Spillerne skiftes til at tegne en kant, der ikke er tegnet; fuldfører du et felts 4. kant, får du 1 felt og straks en ny tur.',
+      'Spillet slutter, når alle 25 felter har en ejer; flest felter vinder (25 er ulige, så der bliver ikke uafgjort).',
+      'AI: tager felter først og undgår ellers at give modstanderen en 3. kant.'
+    ],
+    nb: [
+      '6×6 prikker; tegn kanter mellom tilstøtende prikker; 60 kanter i alt.',
+      'Spillerne bytter på å tegne en kant som ikke er tegnet; fullfører du den 4. kanten i en rute, får du 1 rute og straks en tur til.',
+      'Spillet slutter når alle 25 rutene har en eier; flest ruter vinner (25 er oddetall, så det blir ikke uavgjort).',
+      'AI: tar ruter først og unngår ellers å gi motstanderen en 3. kant.'
     ]
   },
   'tripod': {
@@ -5470,6 +6294,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje tur: steg till en intilliggande tom ruta, eller hoppa över en intilliggande fiende till 2:a rutan i samma riktning (måste vara tom)',
       'Den överhoppade fienden tas bort; ett slag ger +1; om offret då var den enda spelaren med högst poäng bland dem som är kvar i spelet ges ytterligare +1 i belöning',
       'Först till 4 poäng vinner; den sista spelaren med pjäser vinner också; efter 72 drag jämförs poäng, sedan antalet pjäser på planen, och är det lika blir det oavgjort'
+    ],
+    da: [
+      'Trekantbræt med 28 felter; tre sider med 3 brikker hver, turene går A→B→C; tilstødende i seks retninger.',
+      'Hver tur: gå ét felt til et tilstødende tomt felt, eller hop over en tilstødende fjende ned på det 2. felt i samme retning (skal være tomt).',
+      'Den overhoppede fjende fjernes; et slag giver +1; hvis den slåede var den eneste nulevende med højeste point, gives yderligere +1 i dusør.',
+      'Først til 4 point vinder; også den sidste med brikker tilbage vinder; efter 72 træk sammenlignes point, derefter brikker på brættet, og er de stadig ens, er det uafgjort.'
+    ],
+    nb: [
+      'Trekantbrett med 28 ruter; tre sider med 3 brikker hver, turene går A→B→C; tilstøtende i seks retninger.',
+      'Hver tur: gå ett felt til en tilstøtende tom rute, eller hopp over en tilstøtende fiende ned på det 2. feltet i samme retning (må være tomt).',
+      'Den overhoppede fienden fjernes; et slag gir +1; hvis den slåtte var den eneste gjenlevende med høyest poeng, gis ytterligere +1 i dusør.',
+      'Først til 4 poeng vinner; også den siste med brikker igjen vinner; etter 72 trekk sammenlignes poeng, deretter brikker på brettet, og er de fortsatt like, er det uavgjort.'
     ]
   },
   'haul': {
@@ -5505,6 +6341,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje tur har du tre val: hoppa (riddaren i L-form till en tom ruta), knuffa (intilliggande låda framåt 1 ruta om rutan bakom är tom) eller dra (riddaren backar 1 ruta och lådan följer med till den gamla rutan)',
       'Lådor får inte lämna planen eller staplas; du får knuffa och dra motståndarens låda; står din egen låda på ditt eget mål efter draget vinner du',
       'Om din låda redan står på ditt mål när din tur börjar (framknuffad av motståndaren) vinner du också; 60 drag var utan vinst, eller två hela rundor utan lagliga drag, ger oavgjort'
+    ],
+    da: [
+      '6×6; hver side har 1 springer, 1 kasse og 1 mål; rød starter.',
+      'Hver tur vælger du ét af tre: hop (springeren hopper i L-form til et tomt felt) / skub (en tilstødende kasse skubbes 1 felt frem, hvis der er frit bagved) / træk (springeren går 1 felt tilbage, og kassen følger med til det gamle felt).',
+      'Kasser kan ikke forlade brættet eller stables; du må skubbe eller trække modstanderens kasse; når trækket er slut, og din egen kasse står på dit mål, vinder du.',
+      'Hvis din kasse allerede står på målet ved turens start (skubbet derop af modstanderen), vinder du også; 60 træk hver uden afgørelse, eller to hele runder i træk uden lovlige handlinger, giver uafgjort.'
+    ],
+    nb: [
+      '6×6; hver side har 1 springer, 1 kasse og 1 mål; rød starter.',
+      'Hver tur velger du ett av tre: hopp (springeren hopper i L-form til en tom rute) / dytt (en tilstøtende kasse dyttes 1 felt frem hvis det er ledig bak) / dra (springeren går 1 felt tilbake, og kassen følger etter til den gamle ruten).',
+      'Kasser kan ikke forlate brettet eller stables; du kan dytte eller dra motstanderens kasse; når trekket er over, og din egen kasse står på ditt mål, vinner du.',
+      'Hvis kassen din allerede står på målet ved turens start (dyttet dit av motstanderen), vinner du også; 60 trekk hver uten avgjørelse, eller to hele runder på rad uten lovlige handlinger, gir uavgjort.'
     ]
   },
   'muster': {
@@ -5535,6 +6383,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'I början av din tur ser du 4 kort på stället: du får bara välja ett kort vars pjäs du har och som har ett lagligt drag, och sedan flytta en pjäs av den typen',
       'Efter draget slängs kortet, raden skjuts åt vänster och ett nytt kort dras; när kortleken är slut blandas de kastade korten tillbaka; att slå kungen vinner direkt',
       'Om inget av de fyra korten kan flyttas: släng det vänstraste, dra ett nytt och lämna över turen; 40 drag utan slag blir oavgjort'
+    ],
+    da: [
+      '5×5, rød forneden og sort foroven; hver side har konge / tårn / springer / bonde (1 af hver); 12 ordrer (3 til hver af de 4 slags brikker).',
+      'I starten af turen ser du 4 kort på holderen: du må kun vælge en ordre, hvor du har den brik og et lovligt træk, og flytte én brik af den type.',
+      'Efter trækket kasseres ordren, holderen rykker mod venstre, og der trækkes ét nyt kort; er trækbunken tom, blandes kasserne og lægges tilbage; slår du kongen, vinder du straks.',
+      'Kan ingen af de fire ordrer flyttes: kassér det venstreste kort, træk et nyt, og skift tur; 40 træk i træk uden slag giver uafgjort.'
+    ],
+    nb: [
+      '5×5, rød nederst og svart øverst; hver side har konge / tårn / springer / bonde (1 av hver); 12 ordrekort (3 av hver av de 4 brikketypene).',
+      'Ved starten av turen ser du 4 kort på holderen: du kan bare velge en ordre der du har den brikken og et lovlig trekk, og flytte én brikke av den typen.',
+      'Etter trekket kastes ordren, holderen skyves mot venstre, og det trekkes ett nytt kort; er trekkbunken tom, stokkes de kasserte kortene tilbake; slår du kongen, vinner du straks.',
+      'Kan ingen av de fire ordrene flyttes: kast det venstreste kortet, trekk et nytt, og bytt tur; 40 trekk på rad uten slag gir uavgjort.'
     ]
   },
   'the_green': {
@@ -5566,6 +6426,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på landningsrutan: välj en av 8 riktningar och färdas exakt lika många rutor som talet du står på; varken vägen eller landningen får gå över sand',
       'Du måste landa exakt på hålet; för varje hål är par = kortaste antalet slag och budgeten par+3',
       'Klara minst 7 av 9 hål för att klara nivån; 100 poäng per hål och +10 för varje oanvänt slag i budgeten'
+    ],
+    da: [
+      '7×7-net med tal fra 1–3; ca. 8 % er sandbunker; tee-stedet S er fast, og hullet H ligger mindst 5 felter fra S.',
+      'Tryk på landingsstedet: vælg en af otte retninger, og flyv præcis det antal felter, der står under dig; både ruten og landingsstedet må være fri for sand.',
+      'Du skal lande præcis på hullet for at være i hul; par for hvert hul = det korteste antal slag, og budgettet er par+3.',
+      'Du består ved at klare mindst 7 af 9 huller; 100 point pr. hul, og +10 for hvert ubrugte slag i budgettet.'
+    ],
+    nb: [
+      '7×7-rutenett med tall fra 1–3; rundt 8 % er sandbunkere; tee-stedet S er fast, og hullet H ligger minst 5 ruter fra S.',
+      'Trykk på landingsstedet: velg én av åtte retninger, og fly nøyaktig antallet av ruter som står under deg; både ruten og landingsstedet må være fritt for sand.',
+      'Du må lande nøyaktig på hullet for å være i hull; par for hvert hull = det korteste antall slag, og budsjettet er par+3.',
+      'Du består ved å klare minst 7 av 9 hull; 100 poeng per hull, og +10 for hvert ubrukte slag i budsjettet.'
     ]
   },
   'curb_kiss': {
@@ -5597,6 +6469,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'I slutet av banan finns flera poängzoner — ju längre fram, desto mer (50/100/200/300)',
       'Ytterkanten av den sista zonen är stupkanten: stannar du bortom den röda linjen får du 0 poäng denna runda; når du inte första zonen får du bara 10 poäng',
       'En omgång består av 5 rundor med sammanlagd poäng; ju närmare den röda linjen, desto mer spänning'
+    ],
+    da: [
+      'Hold fingeren nede for at lade op; når du slipper, glider bilen af sted med sin starthastighed, bremset af friktion, indtil den standser.',
+      'Ved banens ende ligger flere pointzoner; jo længere fremme, jo højere point (50/100/200/300).',
+      'Yderkanten af den sidste zone er skrænten: stopper du ud over den røde linje, giver runden 0 point; før den første zone får du kun 10.',
+      '5 runder pr. spil med samlet pointsum; jo tættere på den røde linje, jo mere spænding.'
+    ],
+    nb: [
+      'Hold fingeren nede for å lade opp; når du slipper, glir bilen av gårde med startfarten, bremset av friksjon til den stopper.',
+      'Ved enden av banen ligger flere poengsoner; jo lenger fremme, jo høyere poeng (50/100/200/300).',
+      'Ytterkanten av den siste sonen er stupet: stopper du utenfor den røde linjen, gir runden 0 poeng; før den første sonen får du bare 10.',
+      '5 runder per spill med samlet poengsum; jo nærmere den røde linjen, jo mer spenning.'
     ]
   },
   'pentago': {
@@ -5628,6 +6512,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får rotera medurs eller moturs; rotationen flyttar båda sidornas kulor',
       'Efter båda stegen kontrolleras fem i rad (rad, kolumn eller diagonal ≥5); bara den som gjort draget kan vinna med sin femma',
       'Om båda har fem efter rotationen vinner den som gjorde draget; fullt bräde utan femma blir oavgjort'
+    ],
+    da: [
+      'Et 6×6-bræt delt i fire 3×3-kvadranter; hver tur placerer du først en kugle og drejer derefter en kvadrant 90° (obligatorisk).',
+      'Du må dreje med eller mod uret; en drejning flytter begge spilleres kugler.',
+      'Når begge trin er udført, tjekkes fem på stribe (vandret, lodret eller diagonalt ≥5); kun den, der flyttede, kan vinde med fem.',
+      'Hvis både den ene og den anden har fem efter drejningen, vinder den, der flyttede; er brættet fyldt uden fem på stribe, er det uafgjort.'
+    ],
+    nb: [
+      'Et 6×6-brett delt i fire 3×3-kvadranter; hver tur plasserer du først en kule og roterer deretter en kvadrant 90° (obligatorisk).',
+      'Du kan rotere med eller mot klokken; en rotasjon flytter begge spilleres kuler.',
+      'Når begge trinnene er utført, sjekkes fem på rad (vannrett, loddrett eller diagonalt ≥5); bare den som flyttet, kan vinne med fem.',
+      'Hvis både den ene og den andre har fem etter rotasjonen, vinner den som flyttet; er brettet fullt uten fem på rad, er det uavgjort.'
     ]
   },
   'banqi': {
@@ -5659,6 +6555,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Första draget vänder en pjäs och avgör färgerna; därefter får du varje tur vända en nedåtvänd pjäs, flytta en ruta eller slå en intilliggande fiende',
       'Rang: general > rådgivare > elefant > stridsvagn > häst > kanon > soldat; soldat kan slå general, general kan inte slå soldat; kanonen hoppar över exakt en pjäs för att slå och kan inte slå intilliggande',
       'Nedåtvända pjäser måste vändas innan de kan slås; slå ut motståndaren till 0 pjäser för att vinna; 60 drag i rad utan slag blir oavgjort'
+    ],
+    da: [
+      'Et 4×8-bræt med alle 32 skakbrikker med bagsiden nedad; 16 røde og 16 sorte.',
+      'Det første træk vender en brik og afgør farverne; derefter kan hver tur vende en skjult brik, gå ét felt eller slå en tilstødende fjende.',
+      'Rang: General > Rådgiver > Elefant > Stridsvogn > Hest > Kanon > Soldat; soldaten kan slå generalen, men generalen kan ikke slå soldaten; kanonen hopper over præcis én brik og slår, og kan ikke slå naboer.',
+      'Skjulte brikker skal vendes, før de kan slås; slå modstanderens brikker ned til 0 for at vinde; 60 træk i træk uden slag giver uafgjort.'
+    ],
+    nb: [
+      'Et 4×8-brett med alle 32 sjakkbrikker med baksiden ned; 16 røde og 16 svarte.',
+      'Det første trekket snur en brikke og avgjør fargene; deretter kan hver tur snu en skjult brikke, gå ett felt eller slå en tilstøtende fiende.',
+      'Rang: General > Rådgiver > Elefant > Stridsvogn > Hest > Kanon > Soldat; soldaten kan slå generalen, men generalen kan ikke slå soldaten; kanonen hopper over nøyaktig én brikke og slår, og kan ikke slå naboer.',
+      'Skjulte brikker må snus før de kan slås; slå motstanderens brikker ned til 0 for å vinne; 60 trekk på rad uten slag gir uavgjort.'
     ]
   },
   'nine_morris': {
@@ -5690,6 +6598,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre i rad (en kvarn) ger direkt rätt att slå 1 fiende; du får bara bryta en kvarn om alla fiendens pjäser står i kvarnar',
       'Med bara 3 pjäser får du flyga till valfri tom punkt, så kallat ”flygande”',
       'Vinn genom att tvinga motståndaren under 3 pjäser eller blockera alla drag; 50 drag i rad utan slag blir oavgjort'
+    ],
+    da: [
+      '24 punkter, 9 brikker til hver; først lægges brikkerne på skift, derefter flyttes de langs tilstødende linjer.',
+      'Tre på stribe (mølle) tager straks 1 af modstanderens brikker; kun hvis alle modstanderens brikker står i møller, må du bryde en mølle.',
+      'Når en spiller kun har 3 brikker tilbage, må den flyve til et vilkårligt tomt punkt – kaldet «flyvende brikker».',
+      'Du vinder ved at reducere modstanderen til under 3 brikker eller blokere alle dens træk; 50 træk i træk uden slag giver uafgjort.'
+    ],
+    nb: [
+      '24 punkter, 9 brikker hver; først legges brikkene annenhver gang, deretter flyttes de langs tilstøtende linjer.',
+      'Tre på rad (mølle) tar straks 1 av motstanderens brikker; bare hvis alle motstanderens brikker står i møller, kan du bryte en mølle.',
+      'Når en spiller bare har 3 brikker igjen, kan den fly til et vilkårlig tomt punkt – kalt «flygende brikker».',
+      'Du vinner ved å redusere motstanderen til under 3 brikker eller blokkere alle trekkene; 50 trekk på rad uten slag gir uavgjort.'
     ]
   },
   'tidal_four': {
@@ -5776,6 +6696,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Släpp: välj en kolumn och pjäsen faller till den lägsta tomma rutan där',
       'Skuffa: förskjut en hel rad ett steg; draget är lagligt bara om rutan vid kanten som skjuts ut är tom; skuffningen utlöser ingen gravitation, så pjäser kan sväva',
       'Efter draget kontrolleras fyra i rad direkt: bara din fyra vinner; skjuter du motståndaren in i en fyra förlorar du; fyra för båda blir oavgjort'
+    ],
+    da: [
+      '7×7-bræt, rød først og gul efter; hver tur lægger du en brik eller skubber en række.',
+      'Læg: vælg en kolonne, og brikken falder ned i den laveste ledige rude i kolonnen.',
+      'Skub: en hel række flyttes ét felt; det er kun lovligt, hvis det felt, der skubbes ud i den ene side, er tomt; et skub udløser ikke tyngdekraft, så brikker kan hænge i luften.',
+      'Efter handlingen tjekkes fire på stribe straks: kun din egen fire giver sejr; skubber du modstanderen til fire, taber du; fire til begge samtidig giver uafgjort.'
+    ],
+    nb: [
+      '7×7-brett, rød først og gul etter; hver tur legger du en brikke eller dytter en rad.',
+      'Legg: velg en kolonne, og brikken faller ned i den laveste ledige ruten i kolonnen.',
+      'Dytt: en hel rad flyttes ett felt; det er bare lovlig hvis ruten som dyttes ut på den ene siden, er tom; et dytt utløser ikke tyngdekraft, så brikker kan henge i luften.',
+      'Etter handlingen sjekkes fire på rad straks: bare din egen fire gir seier; dytter du motstanderen til fire, taper du; fire til begge samtidig gir uavgjort.'
     ]
   },
   'one_line': {
@@ -5862,6 +6794,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Börja från den markerade startpunkten och gå bara längs intilliggande kanter som inte använts',
       'Tryck på noder för att gå framåt; du kan ångra ett steg och en ny uppgift ger en ny graf',
       'Täck alla kanter för att klara nivån; poängen beror på antalet kanter'
+    ],
+    da: [
+      'Brættet er en gittergraf, hvis kanter genereres tilfældigt, så der altid findes en vej, der kan tegnes i ét strøg.',
+      'Start fra det fremhævede startpunkt, og bevæg dig kun langs tilstødende kanter, der ikke er brugt endnu.',
+      'Tryk på knudepunkter for at komme videre; et forkert skridt kan fortrydes, og et nyt spil genererer en ny graf.',
+      'Dæk alle kanter for at bestå; pointene beregnes efter antallet af kanter.'
+    ],
+    nb: [
+      'Brettet er en rutenettgraf der kantene genereres tilfeldig, slik at det alltid finnes en vei som kan tegnes i ett strøk.',
+      'Start fra det uthevede startpunktet, og beveg deg bare langs tilstøtende kanter som ikke er brukt ennå.',
+      'Trykk på knutepunkter for å komme videre; et feil steg kan angres, og et nytt spill genererer en ny graf.',
+      'Dekk alle kanter for å bestå; poengene beregnes etter antallet av kanter.'
     ]
   },
   'one_more_run': {
@@ -5961,6 +6905,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Misslyckas du med en sköld kan du försöka igen, annars slutar rundan; klara 10 stationer för att vinna',
       'Poäng = station + återstående tid; det går snabbare längre fram',
       'Varje runda får en slumpmässig variant: Standard / Storm / Järnman / Överflöd'
+    ],
+    da: [
+      'Én sammenhængende runde: reaktionstargets, hukommelsessekvenser og hovedregning skifter.',
+      'Hvert niveau har en tidsgrænse; klarer du det, vælger du en forstærkning: skjold / lidt langsommere / spring niveau over.',
+      'Fejler du med et skjold, kan du prøve igen; ellers slutter runden; gennemfør 10 niveauer for at bestå.',
+      'Point = niveau + resterende tid; jo længere du kommer, jo hurtigere går det.',
+      'Hver runde får en tilfældig variant: Standard / Storm / Ironman / Overflod.'
+    ],
+    nb: [
+      'Én sammenhengende runde: reaksjonsmål, hukommelsessekvenser og hoderegning veksler.',
+      'Hvert nivå har en tidsgrense; klarer du det, velger du en forsterkning: skjold / litt langsommere / hopp over nivå.',
+      'Feiler du med et skjold, kan du prøve igjen; ellers slutter runden; fullfør 10 nivåer for å bestå.',
+      'Poeng = nivå + gjenstående tid; jo lenger du kommer, jo raskere går det.',
+      'Hver runde får en tilfeldig variant: Standard / Storm / Ironman / Overflod.'
     ]
   },
   'junqi4': {
@@ -6061,6 +7019,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flytta en ruta till en granne eller glid rakt längs järnvägen; ingenjörer får svänga hur som helst genom tomma rutor',
       'Högre grad vinner, lika grader dör båda; bomb dödar båda; minor kan bara ingenjörer röja; att erövra en fana slår ut den sidan',
       'Erövra båda fiendefanorna för att vinna'
+    ],
+    da: [
+      'Fire spillere i to hold: du er rød (forneden), over for dig sidder din makker, og til venstre og højre er fjenderne.',
+      'Hver side har 25 brikker, og fanen står i hovedkvarteret; brikker i lejre kan ikke angribes, og brikker i hovedkvarteret kan ikke flyttes.',
+      'Flyt ét felt til en nabo, eller glid lige ud langs jernbaner; ingeniører må dreje frit om hjørner gennem tomme felter.',
+      'Højere slår lavere, lige rang går til grunde sammen; bomber går til grunde sammen med alt; landminer kan kun ryddes af ingeniører; erobres en fane, er den side ude.',
+      'Erobre begge fjendtlige faner for at vinde.'
+    ],
+    nb: [
+      'Fire spillere i to lag: du er rød (nederst), overfor deg sitter lagkameraten din, og til venstre og høyre er fiendene.',
+      'Hver side har 25 brikker, og fanen står i hovedkvarteret; brikker i leire kan ikke angripes, og brikker i hovedkvarteret kan ikke flyttes.',
+      'Flytt ett felt til en nabo, eller glid rett ut langs jernbaner; ingeniører kan svinge fritt rundt hjørner gjennom tomme ruter.',
+      'Høyere slår lavere, lik rang går til grunne sammen; bomber går til grunne sammen med alt; landminer kan bare ryddes av ingeniører; erobres en fane, er den siden ute.',
+      'Erobre begge fiendtlige faner for å vinne.'
     ]
   },
   'draughts': {
@@ -6147,6 +7119,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bönder går ett steg diagonalt framåt; slag hoppar framåt eller bakåt',
       'Att slå är tvingande, och du måste välja den serie som tar flest pjäser',
       'Bönder blir damer på sista raden; damer går och slår diagonalt hur långt som helst; vinn genom att slå eller blockera alla'
+    ],
+    da: [
+      'Du spiller hvid og starter: tryk på en af dine brikker og derefter på en blå prik.',
+      'Bønder går én gang diagonalt frem; slag kan hoppe frem eller tilbage.',
+      'Du skal slå, når du kan, og du skal vælge den slagsekvens, der tager flest brikker.',
+      'Bønder kroner på sidste række; konger kan flyve langs diagonalerne; du vinder ved at slå alle modstanderens brikker eller spærre dem.'
+    ],
+    nb: [
+      'Du spiller hvitt og begynner: trykk på en av brikkene dine og deretter på en blå prikk.',
+      'Bønder går ett steg diagonalt frem; slag kan hoppe frem eller tilbake.',
+      'Du må slå når du kan, og du må velge den slagsekvensen som tar flest brikker.',
+      'Bønder kroner på siste rad; konger kan fly langs diagonalene; du vinner ved å slå alle motstanderens brikker eller sperre dem.'
     ]
   },
   'three_kingdoms': {
@@ -6193,6 +7177,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Större pjäser slår mindre, lika pjäser utplånar varandra; fanan kan inte röra sig och vilken fientlig pjäs som helst som attackerar fanan erövrar den',
       'Den sista sidan som har kvar sin fana vinner; om alla kvarvarande sidor saknar drag blir det oavgjort',
       'Den sida som inte kan göra något drag hoppar automatiskt över; om alla kvarvarande sidor saknar drag förklaras spelet oavgjort'
+    ],
+    da: [
+      'Tre sider med ni brikker hver skiftes til at flytte ét felt; erobrer man fanen, elimineres en side.',
+      'Større brikker slår mindre, mens lige store brikker udsletter hinanden; fanen kan ikke flyttes, og enhver fjendtlig brik, der angriber den, erobrer den.',
+      'Den sidste side, der har sin fane tilbage, vinder; hvis ingen af de overlevende sider kan flytte, er det remis.',
+      'En side uden lovlige træk springes automatisk over; hvis ingen af de overlevende sider kan flytte, erklæres der remis.'
+    ],
+    nb: [
+      'Tre sider med ni brikker hver bytter på å flytte ett felt; erobrer man fanen, elimineres en side.',
+      'Større brikker slår mindre, mens like brikker utsletter hverandre; fanen kan ikke flyttes, og enhver fiendtlig brikke som angriper den, erobrer den.',
+      'Den siste siden som har fanen sin igjen, vinner; hvis ingen av de overlevende sidene kan flytte, er det uavgjort.',
+      'En side uten lovlige trekk hoppes automatisk over; hvis ingen av de overlevende sidene kan flytte, erklæres det uavgjort.'
     ]
   },
 
@@ -6280,6 +7276,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Större slår mindre, lika stora kan slå varandra; råttan kan slå elefanten men elefanten inte råttan',
       'Bara råttan får gå ner i vattnet; en råtta i vatten kan inte slå pjäser på land',
       'Lejon och tiger får hoppa över floden (blockerat om en råtta står i floden); nå motståndarens lya för att vinna'
+    ],
+    da: [
+      'Du spiller rød og starter: tryk på et af dine dyr og derefter på en blå prik.',
+      'Større slår mindre, lige rang slår hinanden; rotten kan slå elefanten, men elefanten kan ikke slå rotten.',
+      'Kun rotten kan gå i vandet; en rot i vandet kan ikke slå brikker på land.',
+      'Løve og tiger kan springe over floden (kan ikke, hvis der er en rot i floden); når du ind i modstanderens hule, vinder du.'
+    ],
+    nb: [
+      'Du spiller rødt og begynner: trykk på et av dyrene dine og deretter på en blå prikk.',
+      'Større slår mindre, lik rang slår hverandre; rotten kan slå elefanten, men elefanten kan ikke slå rotten.',
+      'Bare rotten kan gå i vannet; en rot i vannet kan ikke slå brikker på land.',
+      'Løve og tiger kan hoppe over elven (kan ikke hvis det er en rot i elven); når du inn i motstanderens hule, vinner du.'
     ]
   },
   'chess': {
@@ -6366,6 +7374,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hästen går i L-form, löparen diagonalt, tornet rakt, drottningen både och, kungen ett steg',
       'Rockad kräver att kungen och tornet inte har flyttats, att rutorna mellan är tomma och att kungen inte passerar någon attackerad ruta',
       'Bönder kan befordras på sista raden; du måste svara på schack — schackmatt ger vinst'
+    ],
+    da: [
+      'Du spiller hvid og starter: tryk på en af dine brikker og derefter på en blå prik.',
+      'Springere hopper i L-form, løbere går diagonalt, tårne lige, dronninger begge dele, og konger går ét felt.',
+      'Rokade: både konge og tårn skal være urørte, felterne imellem tomme, og kongen må ikke passere et felt, der er angrebet.',
+      'Bønder kan forvandle sig på sidste række; står du i skak, skal du svare, og skakmat giver sejr.'
+    ],
+    nb: [
+      'Du spiller hvitt og begynner: trykk på en av brikkene dine og deretter på en blå prikk.',
+      'Springere hopper i L-form, løpere går diagonalt, tårn rett, dronninger begge deler, og konger går ett felt.',
+      'Rokade: både konge og tårn må være urørt, rutene imellom tomme, og kongen må ikke passere en rute som er angrepet.',
+      'Bønder kan forvandles på siste rad; står du i sjakk, må du svare, og sjakkmatt er seier.'
     ]
   },
   'reversi': {
@@ -6440,6 +7460,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du har svart och börjar; ett drag vänder alla vita pjäser som stängs in i en linje mellan dina',
       'Du får bara lägga där du fångar något — saknar du lagliga drag står du över automatiskt',
       'När ingen av sidorna kan flytta (eller brädet är fullt) räknas pjäserna: fler svarta betyder att du klarar nivån'
+    ],
+    da: [
+      'Du spiller sort og starter; efter dit træk vendes alle hvide brikker, der er lukket inde mellem dine brikker på linje, til sorte.',
+      'Du må kun lægge brikker, hvor du kan fange modstanderens brikker – har du ingen lovlige træk, springer du automatisk over.',
+      'Når ingen af siderne kan trække (eller brættet er fyldt), tælles brikkerne; flest sort betyder, at du består.'
+    ],
+    nb: [
+      'Du spiller svart og begynner; etter trekket ditt snus alle hvite brikker som er fanget i en linje mellom dine brikker, til svarte.',
+      'Du kan bare legge brikker der du kan fange motstanderens brikker – har du ingen lovlige trekk, hopper du automatisk over.',
+      'Når ingen av sidene kan trekke (eller brettet er fullt), telles brikkene; flest svart betyr at du består.'
     ]
   },
   'sudoku_hex': {
@@ -6514,6 +7544,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rutnätet är 4×4 / 6×6 / 8×8 beroende på svårighetsgrad; varje rad och kolumn ska innehålla 1–N utan upprepningar',
       'Siffrorna i varje tjockt inramad ruta får inte heller upprepas',
       'Tryck på en tom ruta och sedan på en siffra nedanför för att fylla i, eller ✕ för att sudda; 5 misstag och du misslyckas'
+    ],
+    da: [
+      'Netstørrelsen afhænger af sværhedsgraden: 4×4 / 6×6 / 8×8; hver række og kolonne skal indeholde 1–N uden gentagelser.',
+      'Tallene i hver rude med tykke streger må heller ikke gentages.',
+      'Tryk på en tom rude, og tryk derefter på et tal nedenfor for at udfylde den; tryk på «✕» for at slette; 5 fejl, og du fejler.'
+    ],
+    nb: [
+      'Rutenettet er 4×4 / 6×6 / 8×8 avhengig av vanskelighetsgrad; hver rad og kolonne må inneholde 1–N uten gjentakelser.',
+      'Tallene i hver rute med tykke streker kan heller ikke gjentas.',
+      'Trykk på en tom rute og deretter på et tall nedenfor for å fylle den, eller «✕» for å slette; 5 feil, og du feiler.'
     ]
   },
   'wordle': {
@@ -6588,6 +7628,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gissa ett engelskt ord på 5 bokstäver, med 5 försök totalt',
       'Skriv in det på skärmtangentbordet och tryck på ⏎ för att skicka',
       'Grönt = rätt bokstav på rätt plats, gult = rätt bokstav på fel plats, grått = ordet innehåller inte bokstaven'
+    ],
+    da: [
+      'Gæt et engelsk ord på 5 bogstaver – du har 5 forsøg i alt.',
+      'Skriv det på tastaturet på skærmen, og tryk på ⏎ for at sende.',
+      'Grøn = bogstav og plads er rigtige, gul = bogstavet er rigtigt men på forkert plads, grå = ordet indeholder ikke bogstavet.'
+    ],
+    nb: [
+      'Gjett et engelsk ord på 5 bokstaver – du har 5 forsøk i alt.',
+      'Skriv det på tastaturet på skjermen, og trykk på ⏎ for å sende.',
+      'Grønn = riktig bokstav på riktig plass, gul = riktig bokstav på feil plass, grå = ordet inneholder ikke bokstaven.'
     ]
   },
   'schulte': {
@@ -6662,6 +7712,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Talen 1–25 ligger blandade i ett rutnät; tryck på dem i ordning från 1 till 25',
       'Ett felaktigt tryck blinkar rött och din tid registreras',
       'Tryck på det sista talet för att klara nivån'
+    ],
+    da: [
+      'Tallene 1–25 ligger spredt i et kvadrat; tryk på dem i rækkefølge fra 1 til 25.',
+      'Et forkert tryk blinker rødt, og din tid registreres.',
+      'Tryk på det sidste tal for at bestå.'
+    ],
+    nb: [
+      'Tallene 1–25 ligger spredt i et kvadrat; trykk på dem i rekkefølge fra 1 til 25.',
+      'Et feiltrykk blinker rødt, og tiden din registreres.',
+      'Trykk på det siste tallet for å bestå.'
     ]
   },
   'simon_says': {
@@ -6736,6 +7796,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fyra färgade fält tänds en efter en — tryck tillbaka dem i samma ordning',
       'För varje runda du klarar blir sekvensen ett steg längre',
       'Ett felaktigt tryck avslutar rundan; överlev till runda 12 för att klara nivån'
+    ],
+    da: [
+      'Fire farvefelter lyser op ét ad gangen – tryk dem tilbage i samme rækkefølge.',
+      'Hver runde, du klarer, forlænger sekvensen med ét trin.',
+      'Ét forkert tryk afslutter runden; hold ud til runde 12 for at bestå.'
+    ],
+    nb: [
+      'Fire fargefelt lyser opp ett om gangen – trykk dem tilbake i samme rekkefølge.',
+      'Hver runde du klarer, forlenger sekvensen med ett steg.',
+      'Ett feiltrykk avslutter runden; hold ut til runde 12 for å bestå.'
     ]
   },
   'solitaire': {
@@ -6810,6 +7880,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'De 7 kolumnerna byggs nedåt med växlande färger och fallande valör',
       'I en tom kolumn får bara en K läggas',
       'Få alla 52 kort till grundhögarna för att klara nivån; kan du varken vända eller flytta något misslyckas du'
+    ],
+    da: [
+      'De 7 kolonner bygges nedad med skiftende farver.',
+      'En tom kolonne kan kun modtage en K.',
+      'Få alle 52 kort op i grundbunkerne for at bestå; kan du hverken vende eller flytte, fejler du.'
+    ],
+    nb: [
+      'De 7 kolonnene bygges nedover med vekslende farger.',
+      'En tom kolonne kan bare få en K.',
+      'Få alle 52 kortene opp i grunnbunkene for å bestå; kan du verken snu eller flytte, feiler du.'
     ]
   },
   'memory': {
@@ -6884,6 +7964,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vänd två kort i taget; korten visar emoji',
       'Matchande par ligger kvar uppvända, olika par vänds tillbaka',
       'Para ihop alla kort för att klara nivån'
+    ],
+    da: [
+      'Vend to kort ad gangen; forsiderne viser emoji.',
+      'To ens billeder bliver liggende med forsiden op; forskellige vendes tilbage.',
+      'Par alle kort for at bestå.'
+    ],
+    nb: [
+      'Snu to kort om gangen; forsidene viser emoji.',
+      'To like bilder blir liggende med forsiden opp; ulike snus tilbake.',
+      'Pare alle kortene for å bestå.'
     ]
   },
   'nim': {
@@ -6958,6 +8048,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre högar med 3, 5 och 7 stenar; turas om att ta valfritt antal från valfri hög',
       'Tryck på den k-te stenen = ta k stenar från den högen',
       'Den som tar den sista stenen förlorar — låt AI ta den sista för att klara rundan'
+    ],
+    da: [
+      'Tre bunker med henholdsvis 3, 5 og 7 sten; I skiftes til at fjerne et vilkårligt antal fra én valgfri bunke.',
+      'At trykke på den k-te sten = at fjerne k sten fra den bunke.',
+      'Den, der tager den sidste sten, taber – få AI\'en til at tage den sidste sten for at bestå.'
+    ],
+    nb: [
+      'Tre hauger med henholdsvis 3, 5 og 7 steiner; dere bytter på å fjerne et valgfritt antall fra én valgfri haug.',
+      'Å trykke på den k-te steinen = å fjerne k steiner fra den haugen.',
+      'Den som tar den siste steinen, taper – få AI-en til å ta den siste steinen for å bestå.'
     ]
   },
   'phonetic_guess': {
@@ -7032,6 +8132,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får en fonetisk skrift — välj det matchande ordet av 4',
       'Antalet frågor varierar med svårighetsgraden (8 på Normal)',
       'Klara nivån med minst 6 rätt'
+    ],
+    da: [
+      'Du får en international lydskrift og skal vælge det tilsvarende ord blandt 4.',
+      'Antallet af spørgsmål afhænger af sværhedsgraden (8 på Normal).',
+      'Bestå med mindst 6 rigtige.'
+    ],
+    nb: [
+      'Du får en internasjonal fonetisk skrift og skal velge det tilsvarende ordet blant 4.',
+      'Antall spørsmål avhenger av vanskelighetsgraden (8 på Normal).',
+      'Bestå med minst 6 riktige.'
     ]
   },
   'sieve_visualizer': {
@@ -7106,6 +8216,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se hur Eratosthenes såll plockar fram primtalen',
       'Hitta det minsta omarkerade talet p (det är ett primtal) och stryk dess multiplar med början från p²',
       'Sluta när p² passerar 100; blir sållet klart är nivån klarad och poängen räknas efter antalet hittade primtal'
+    ],
+    da: [
+      'Se, hvordan Eratosthenes\' si finder primtallene.',
+      'Find det mindste tal p, der ikke er streget over (det er et primtal), og stryg derefter dets multipla fra p² og opad ét ad gangen.',
+      'Stop, når p² overstiger 100; når siningen er færdig, har du bestået, og pointene gives efter antallet af fundne primtal.'
+    ],
+    nb: [
+      'Se hvordan Eratosthenes\' sil finner primtallene.',
+      'Finn det minste tallet p som ikke er strøket over (det er et primtall), og stryk deretter multiplene fra p² og oppover ett om gangen.',
+      'Stopp når p² overstiger 100; når silingen er ferdig, har du bestått, og poengene gis etter antallet av funne primtall.'
     ]
   },
   'snake_3d': {
@@ -7180,6 +8300,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En tredimensionell box med 3 lager × 4×4 (48 rutor); rör dig upp, ner, vänster och höger, plus två extra knappar för att gå upp eller ner ett lager',
       'Äter du mat blir ormen längre',
       'Nå 8 segment för att klara nivån; krockar du med väggen eller dig själv misslyckas du'
+    ],
+    da: [
+      'En tredimensionel æske med 3 lag × 4×4 (48 felter); bevæg dig med op/ned/venstre/højre og to ekstra taster til at skifte lag op eller ned.',
+      'Spiser du mad, bliver du længere.',
+      'Nå 8 led for at bestå; rammer du en væg eller dig selv, slutter runden.'
+    ],
+    nb: [
+      'En tredimensjonal boks med 3 lag × 4×4 (48 ruter); beveg deg med opp/ned/venstre/høyre og to ekstra taster for å heve eller senke lag.',
+      'Spiser du mat, blir du lengre.',
+      'Nå 8 ledd for å bestå; treffer du en vegg eller deg selv, er runden over.'
     ]
   },
   'sorting_visualizer': {
@@ -7254,6 +8384,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '12 staplar med slumpmässig höjd — välj en algoritm (bubbelsortering, insättningssortering, urvalssortering eller quicksort)',
       'Spela upp varje jämförelse och varje byte automatiskt eller steg för steg — orange jämförs just nu, grönt är redan sorterat',
       'Helt sorterat ger klarad nivå, och färre jämförelser och byten ger högre poäng'
+    ],
+    da: [
+      '12 søjler i tilfældig højde – vælg en algoritme (boble / indsættelse / udvælgelse / hurtig).',
+      'Afspil hver «sammenligning» og «ombytning» automatisk eller trin for trin – orange sammenlignes, grøn er sorteret.',
+      'At få hele rækken sorteret består; færre sammenligninger og ombytninger giver højere point.'
+    ],
+    nb: [
+      '12 søyler i tilfeldig høyde – velg en algoritme (boble / innsetting / utvalg / hurtig).',
+      'Spill av hver «sammenligning» og «bytting» automatisk eller steg for steg – oransje sammenlignes, grønn er sortert.',
+      'Å få hele raden sortert gir bestått; færre sammenligninger og byttinger gir høyere poeng.'
     ]
   },
   'spider_solitaire': {
@@ -7328,6 +8468,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 kortlekar med spader, A till K, 104 kort utlagda i 10 kolumner',
       'Flytta valfri följd av fallande uppvända kort till ett kort en valör högre; en tom kolumn tar emot vad som helst',
       'En komplett följd K→A samlas in automatiskt — samla det antal följder som krävs för att klara nivån'
+    ],
+    da: [
+      '8 spil spar, A til K, i alt 104 kort lagt ud i 10 kolonner.',
+      'Du kan flytte en hel række af faldende åbne kort hen på et kort, der er én rang højere; en tom kolonne kan modtage et vilkårligt kort.',
+      'En komplet K→A-serie samles automatisk – saml det antal serier, trinnet kræver, for at bestå.'
+    ],
+    nb: [
+      '8 kortstokker spar, A til K, 104 kort lagt ut i 10 kolonner.',
+      'Du kan flytte en hel rekke av synkende åpne kort over på et kort som er én rang høyere; en tom kolonne kan ta imot hva som helst.',
+      'En komplett K→A-serie samles automatisk – samle antallet av serier som nivået krever, for å bestå.'
     ]
   },
   'akari': {
@@ -7402,6 +8552,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En lampa lyser upp sin egen ruta och rakt upp, ner, vänster och höger tills en svart vägg stoppar ljuset',
       'Två lampor får aldrig se varandra — det måste stå en vägg mellan dem',
       'Siffran på en vägg = antalet lampor intill den och måste stämma exakt; alla tomma rutor upplysta och alla siffror uppfyllda ger klarad nivå; 8 regelbrott och du misslyckas'
+    ],
+    da: [
+      'En lampe oplyser sin egen rude og skinner lige op, ned, til venstre og til højre, indtil en sort væg stopper den.',
+      'To lamper må aldrig kunne se hinanden – der skal være en væg imellem.',
+      'Et tal på en væg = antallet af lamper, der rører den, og det skal passe præcis; alle tomme felter skal være oplyst, og alle tal opfyldt for at bestå; 8 regelbrud, og du fejler.'
+    ],
+    nb: [
+      'En lampe lyser opp sin egen rute og skinner rett opp, ned, til venstre og til høyre, til en svart vegg stopper den.',
+      'To lamper må aldri kunne se hverandre – det må være en vegg imellom.',
+      'Et tall på en vegg = antallet av lamper som berører den, og det må stemme nøyaktig; alle tomme ruter må være opplyst, og alle tall oppfylt for å bestå; 8 regelbrudd, og du feiler.'
     ]
   },
   'binary_puzzle': {
@@ -7476,6 +8636,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 6×6-rutnät där varje ruta innehåller 0 eller 1',
       'Varje rad och kolumn måste innehålla exakt 3 av siffran 0 och 3 av siffran 1',
       'Ingen rad eller kolumn får innehålla tre likadana siffror i rad'
+    ],
+    da: [
+      'Et 6×6-bræt, hvor hver rude indeholder 0 eller 1.',
+      'Hver række og hver kolonne skal indeholde præcis 3 0\'er og 3 1\'er.',
+      'Ingen række eller kolonne må indeholde tre ens tal i træk.'
+    ],
+    nb: [
+      'Et 6×6-brett der hver rute inneholder 0 eller 1.',
+      'Hver rad og hver kolonne må inneholde nøyaktig 3 0-er og 3 1-ere.',
+      'Ingen rad eller kolonne kan inneholde tre like tall på rad.'
     ]
   },
   'bridges': {
@@ -7550,6 +8720,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bara två öar i samma rad eller kolumn kan förenas med bro, och ingen annan ö får ligga mellan dem',
       'Mellan ett par öar får det finnas högst 2 broar, och broar får aldrig korsa varandra',
       'Siffran på en ö = antalet broar som når den och måste stämma exakt; uppfyll alla siffror och håll alla öar sammankopplade för att klara nivån'
+    ],
+    da: [
+      'Kun to øer i samme række eller kolonne kan forbindes med en bro, og der må ikke ligge andre øer imellem.',
+      'Der må højst være 2 broer mellem to øer, og broer må ikke krydse hinanden.',
+      'Et tals værdi på en ø = antallet af broer, der når den, og det skal passe præcis; opfyld alle tal, og sørg for at alle øer hænger sammen, for at bestå.'
+    ],
+    nb: [
+      'Bare to øyer i samme rad eller kolonne kan forbindes med en bro, og det må ikke ligge andre øyer imellom.',
+      'Det kan høyst være 2 broer mellom to øyer, og broer kan ikke krysse hverandre.',
+      'Et talls verdi på en øy = antallet av broer som når den, og det må stemme nøyaktig; oppfyll alle tall, og sørg for at alle øyer henger sammen, for å bestå.'
     ]
   },
   'color_flood': {
@@ -7624,6 +8804,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Övre vänstra hörnet är översvämningens start; varje drag väljer du en färg',
       'Allt som är förbundet med området uppe till vänster byter till den färgen',
       'Gör hela planen enfärgad inom dragbegränsningen för att klara nivån; tar dragen slut innan dess misslyckas du'
+    ],
+    da: [
+      'Øverste venstre hjørne er «oversvømmelsens» udgangspunkt; hvert trin vælger du en farve.',
+      'Hele det område, der hænger sammen med øverste venstre hjørne, farves i den farve.',
+      'Ensret hele brættet til én farve inden for trækgrænsen for at bestå; er trækkene brugt op uden ensretning, fejler du.'
+    ],
+    nb: [
+      'Øverste venstre hjørne er «flommens» utgangspunkt; hvert steg velger du en farge.',
+      'Hele området som henger sammen med øverste venstre hjørne, farges i den fargen.',
+      'Gjør hele brettet ensfarget innenfor trekk-grensen for å bestå; er trekkene brukt opp uten at det er ensfarget, feiler du.'
     ]
   },
   'crown': {
@@ -7698,6 +8888,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje rad, varje kolumn och varje färgat område ska innehålla exakt en krona',
       'Inga två kronor får ligga intill varandra — varken vågrätt, lodrätt eller diagonalt',
       'Uppfyll allt för att klara nivån'
+    ],
+    da: [
+      'Hver række, hver kolonne og hvert farvede område skal rumme præcis én krone.',
+      'Ingen to kroner må støde op til hinanden – hverken vandret, lodret eller diagonalt.',
+      'Opfyld alle krav for at bestå.'
+    ],
+    nb: [
+      'Hver rad, hver kolonne og hvert fargede område skal romme nøyaktig én krone.',
+      'Ingen to kroner kan være ved siden av hverandre – verken vannrett, loddrett eller diagonalt.',
+      'Oppfyll alle krav for å bestå.'
     ]
   },
   'dominosa': {
@@ -7772,6 +8972,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på två intilliggande rutor för att para ihop dem till en dominobricka',
       'Varje talkombination (0-0 till 3-3, 10 sorter totalt) får bara användas en gång',
       'Täck hela planen med alla 10 olika paren för att klara nivån; tar dragen slut misslyckas du'
+    ],
+    da: [
+      'Tryk på to tilstødende felter for at parre dem til en domino.',
+      'Hver talkombination (0-0 til 3-3, i alt 10 slags) må kun bruges én gang.',
+      'Dæk hele brættet med alle 10 forskellige dominobrikker for at bestå; løber trækkene tør, fejler du.'
+    ],
+    nb: [
+      'Trykk på to tilstøtende ruter for å pare dem til en domino.',
+      'Hver tallkombinasjon (0-0 til 3-3, 10 slag i alt) kan bare brukes 1 gang.',
+      'Dekk hele brettet med alle 10 forskjellige dominobrikkene for å bestå; går trekkene tom, feiler du.'
     ]
   },
   'futoshiki': {
@@ -7846,6 +9056,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 5×5-rutnät där varje rad och kolumn innehåller 1–5 utan upprepningar',
       'Också olikhetstecknen mellan rutorna måste stämma',
       'Fyll i utan upprepningar och med alla tecken uppfyllda för att klara nivån; tar dragen slut misslyckas du'
+    ],
+    da: [
+      'Et 5×5-net, hvor hver række og kolonne skal indeholde 1–5 uden gentagelser.',
+      'Ulighedstegnene mellem felterne skal også holde.',
+      'Udfyld det uden gentagelser og med alle tegn opfyldt for at bestå; løber trækkene tør, fejler du.'
+    ],
+    nb: [
+      'Et 5×5-rutenett der hver rad og kolonne må inneholde 1–5 uten gjentakelser.',
+      'Ulikhetstegnene mellom rutene må også holde.',
+      'Fyll det ut uten gjentakelser og med alle tegn oppfylt for å bestå; går trekkene tom, feiler du.'
     ]
   },
   'gokigen_naname': {
@@ -7920,6 +9140,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rita en diagonal i varje ruta (╲ eller ╱)',
       'Siffran på varje punkt = antalet diagonaler som möts i den punkten',
       'Diagonalerna får aldrig bilda någon sluten slinga; uppfyll allt för att klara nivån'
+    ],
+    da: [
+      'Tegn én diagonal i hvert felt (╲ eller ╱).',
+      'Tallet på hver prik = antallet af diagonaler, der mødes i det punkt.',
+      'Diagonalerne må ikke danne nogen lukket sløjfe; opfyld alt for at bestå.'
+    ],
+    nb: [
+      'Tegn én diagonal i hver rute (╲ eller ╱).',
+      'Tallet på hver prikk = antallet av diagonaler som møtes i det punktet.',
+      'Diagonalene må ikke danne noen lukket løkke; oppfyll alt for å bestå.'
     ]
   },
   'heyawake': {
@@ -7994,6 +9224,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Färga några rutor svarta så att antalet svarta rutor i varje område motsvarar siffran i hörnet',
       'Svarta rutor får inte vidröra varandra vågrätt eller lodrätt, och alla vita rutor måste hänga samman',
       'En sammanhängande rad av vita rutor i en rad eller kolumn får inte korsa mer än 1 områdesgräns'
+    ],
+    da: [
+      'Sortér nogle felter, så hvert område indeholder præcis det antal sorte felter, der står i hjørnet.',
+      'Sorte felter må ikke støde op til hinanden vandret eller lodret; alle hvide felter skal hænge sammen i ét stykke.',
+      'En sammenhængende række af hvide felter i en række eller kolonne må ikke krydse mere end én områdegrænse.'
+    ],
+    nb: [
+      'Sortér noen ruter slik at hvert område inneholder nøyaktig antallet av sorte ruter som står i hjørnet.',
+      'Sorte ruter kan ikke være ved siden av hverandre vannrett eller loddrett; alle hvite ruter må henge sammen i ett stykke.',
+      'En sammenhengende rekke av hvite ruter i en rad eller kolonne kan ikke krysse mer enn én områdegrense.'
     ]
   },
   'hitori': {
@@ -8068,6 +9308,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Färga rutor svarta så att de ofärgade talen i varje rad och kolumn aldrig upprepas',
       'Svarta rutor får inte vidröra varandra vågrätt eller lodrätt',
       'Alla ofärgade rutor måste hänga samman; uppfyll alla tre villkoren för att klara nivån'
+    ],
+    da: [
+      'Sortér nogle felter, så de tal, der ikke er sorte, ikke gentages i nogen række eller kolonne.',
+      'Sorte felter må ikke støde op til hinanden vandret eller lodret.',
+      'Alle felter, der ikke er sorte, skal hænge sammen i ét stykke; opfyld alle tre for at bestå.'
+    ],
+    nb: [
+      'Sortér noen ruter slik at tallene som ikke er sorte, ikke gjentas i noen rad eller kolonne.',
+      'Sorte ruter kan ikke være ved siden av hverandre vannrett eller loddrett.',
+      'Alle rutene som ikke er sorte, må henge sammen i ett stykke; oppfyll alle tre for å bestå.'
     ]
   },
   'kakurasu_sums': {
@@ -8142,6 +9392,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje ruta får färgas svart eller lämnas vit; rader och kolumner numreras från 1',
       'Siffran till vänster om rad r = summan av kolumnnumren för radens svarta rutor',
       'Siffran ovanför kolumn c = summan av radnumren för kolumnens svarta rutor'
+    ],
+    da: [
+      'Hvert felt kan være sort eller hvidt; rækker og kolonner tælles fra 1.',
+      'Tallet til venstre for række r = summen af kolonnenumrene for den rækkes sorte felter.',
+      'Tallet over kolonne c = summen af rækkenumrene for den kolonnes sorte felter.'
+    ],
+    nb: [
+      'Hver rute kan være sort eller hvit; rader og kolonner telles fra 1.',
+      'Tallet til venstre for rad r = summen av kolonnenumrene for den radens sorte ruter.',
+      'Tallet over kolonne c = summen av radnumrene for den kolonnens sorte ruter.'
     ]
   },
   'kakuro': {
@@ -8216,6 +9476,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett korsordsliknande 4×4-rutnät — fyll de vita rutorna med 1–9, de svarta rutorna innehåller ledtrådarna',
       'Inom varje vågrät eller lodrät följd upprepas inga siffror, och summan ska motsvara ledtråden i början av följden',
       'Alla fyra följder uppfyllda ger klarad nivå; tar dragen slut misslyckas du'
+    ],
+    da: [
+      'Et 4×4 krydsordsagtigt bræt – udfyld de hvide felter med 1–9, mens de sorte felter rummer ledetrådene.',
+      'I hver vandrette eller lodrette serie må tallene ikke gentages, og summen skal være lig med ledetrådsttallet i starten af serien.',
+      'Opfyld alle fire serier for at bestå; løber trækkene tør, fejler du.'
+    ],
+    nb: [
+      'Et 4×4 kryssordlignende brett – fyll de hvite rutene med 1–9, mens de sorte rutene har ledetrådene.',
+      'I hver vannrette eller loddrette serie kan tallene ikke gjentas, og summen må være lik ledetrådtallet i starten av serien.',
+      'Oppfyll alle fire seriene for å bestå; går trekkene tom, feiler du.'
     ]
   },
   'kenken': {
@@ -8290,6 +9560,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 4×4-rutnät där varje rad och kolumn innehåller 1–4 exakt en gång',
       'Varje färgad bur av intilliggande rutor ska nå sitt målvärde med räknesättet som står i dess övre vänstra hörn',
       'En bur med en enda ruta innehåller helt enkelt det talet; uppfyll rader, kolumner och alla burar för att klara nivån'
+    ],
+    da: [
+      'Et 4×4-bræt, hvor hver række og kolonne skal indeholde 1–4 præcis én gang.',
+      'Tallene i hvert farvede «bur» (en gruppe tilstødende felter) skal ved hjælp af regnearten i øverste venstre hjørne give målværdien.',
+      'Et bur med ét felt er blot tallet selv; rækker, kolonner og alle bure skal være gyldige for at bestå.'
+    ],
+    nb: [
+      'Et 4×4-brett der hver rad og kolonne må inneholde 1–4 nøyaktig én gang.',
+      'Tallene i hvert fargede «bur» (en gruppe tilstøtende ruter) må ved hjelp av regnearten i øverste venstre hjørne gi målverdien.',
+      'Et bur med én rute er bare tallet selv; rader, kolonner og alle bur må være gyldige for å bestå.'
     ]
   },
   'klotski': {
@@ -8364,6 +9644,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Den klassiska Klotski-uppställningen: Cao Cao på 2×2 står högst upp i mitten, fyra generaler står upprätt på sidorna, Guan Yu ligger vågrätt i mitten och fyra soldater vaktar nederkanten',
       'Tryck på en bricka för att välja den och tryck sedan på en riktningsknapp för att skjuta den in i den intilliggande tomma rutan, ett steg i taget',
       'Flytta Cao Caos övre vänstra hörn till rutan nederst i mitten för att klara nivån; överskrider du dragbegränsningen misslyckas du'
+    ],
+    da: [
+      'Det klassiske layout «Sværd på tværs, hest klar»: Cao Cao på 2×2 står øverst i midten, fire generaler står oprejst på siderne, Guan Yu ligger vandret i midten, og fire soldater vogter bunden.',
+      'Tryk på en brik for at vælge den, og tryk derefter på en retningstast for at skubbe den ind i det tilstødende tomme felt (ét felt ad gangen).',
+      'Få Cao Caos øverste venstre hjørne ned til det nederste midterste felt for at bestå; overskrider du trækgrænsen, fejler du.'
+    ],
+    nb: [
+      'Det klassiske «Sverd på tvers, hest klar»-oppsettet: Cao Cao på 2×2 står øverst i midten, fire generaler står oppreist på sidene, Guan Yu ligger vannrett i midten, og fire soldater vokter bunnen.',
+      'Trykk på en brikke for å velge den, og trykk deretter på en retningstast for å skyve den inn i den tilstøtende tomme ruten (ett felt om gangen).',
+      'Få Cao Caos øverste venstre hjørne ned til det nederste midterste feltet for å bestå; overskrider du trekk-grensen, feiler du.'
     ]
   },
   'kurodoko': {
@@ -8438,6 +9728,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje ruta får färgas svart eller lämnas vit; en ruta med en siffra är alltid vit',
       'Siffran anger antalet svarta rutor som syns från rutan i de fyra riktningarna, och blicken stannar vid den första svarta rutan',
       'Två svarta rutor får inte ligga intill varandra vågrätt eller lodrätt, och alla vita rutor måste hänga samman'
+    ],
+    da: [
+      'Hvert felt kan være sort eller hvidt; felter med tal er altid hvide.',
+      'Tallet = antallet af sorte felter, der er synlige fra dette felt i alle fire retninger (synslinjen stopper ved det første sorte felt).',
+      'To sorte felter må ikke støde op til hinanden vandret eller lodret, og alle hvide felter skal hænge sammen i ét stykke.'
+    ],
+    nb: [
+      'Hver rute kan være sort eller hvit; ruter med tall er alltid hvite.',
+      'Tallet = antallet av sorte ruter som er synlige fra denne ruten i alle fire retninger (synslinjen stopper ved den første sorte ruten).',
+      'To sorte ruter kan ikke være ved siden av hverandre vannrett eller loddrett, og alle hvite ruter må henge sammen i ett stykke.'
     ]
   },
   'lighthouses': {
@@ -8512,6 +9812,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rev 🪨 och fartyg 🚢 ligger utspridda på havet — placera fyrar 💡 i de tomma vattenrutorna',
       'Varje fartyg måste lysas av minst en fyr (ljuset går rakt i de fyra riktningarna och blockeras av rev)',
       'Inga två fyrar får se varandra; lys upp alla fartyg med fyrar som aldrig ser varandra för att klara nivån'
+    ],
+    da: [
+      'Rev 🪨 og skibe 🚢 ligger spredt i havet – placer fyrtårne 💡 i de tomme vandfelter.',
+      'Hvert skib skal være oplyst af mindst ét fyrtårn (lyset skinner lige ud til alle fire sider og stoppes af rev).',
+      'To fyrtårne må ikke kunne se hinanden; alle skibe oplyst og ingen fyrtårne, der ser hinanden, giver bestået.'
+    ],
+    nb: [
+      'Rev 🪨 og skip 🚢 ligger spredt i havet – plasser fyrtårn 💡 i de tomme vannrutene.',
+      'Hvert skip må være opplyst av minst ett fyrtårn (lyset skinner rett til alle fire sider og stoppes av rev).',
+      'To fyrtårn kan ikke se hverandre; alle skip opplyst og ingen fyrtårn som ser hverandre, gir bestått.'
     ]
   },
   'lights_out': {
@@ -8586,6 +9896,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På en 5×5-tavla växlar ett tryck på en ruta mellan tänt och släckt för rutan själv och dess fyra grannar upptill, nedtill, till vänster och höger',
       'Varje tryck växlar exakt de fem rutorna samtidigt, utan undantag',
       'Släck allt för att klara nivån; tar dragen slut misslyckas du'
+    ],
+    da: [
+      'Et 5×5 lysbræt; et tryk får feltet selv og dets fire naboer op, ned, til venstre og til højre til at skifte mellem «tændt ↔ slukket».',
+      'Hvert tryk vender præcis de fem felter samtidig, uden undtagelser.',
+      'Sluk alt på brættet for at bestå; løber trækkene tør, fejler du.'
+    ],
+    nb: [
+      'Et 5×5 lysbrett; et trykk får ruten selv og de fire naboene opp, ned, til venstre og til høyre til å veksle mellom «på ↔ av».',
+      'Hvert trykk snur nøyaktig de fem rutene samtidig, uten unntak.',
+      'Slå alt av på brettet for å bestå; går trekkene tom, feiler du.'
     ]
   },
   'magnets': {
@@ -8660,6 +9980,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Brädet är uppdelat i 8 grupper av två vågrätt intilliggande rutor — varje grupp är ändarna på en magnet',
       'Varje magnet måste ha en ＋ pol och en － pol; båda ändarna kan aldrig vara lika',
       'Siffrorna i högra kolumnen = antalet ＋ poler i den raden, och siffrorna i nedersta raden = antalet ＋ poler i den kolumnen'
+    ],
+    da: [
+      'Brættet er skåret op i 8 grupper med to vandret tilstødende felter; hver gruppe er de to ender af én magnet.',
+      'Hver magnet skal have én positiv pol + i den ene ende og én negativ pol − i den anden; begge ender kan ikke være ens.',
+      'Tallene i den højreste kolonne = antallet af positive poler i den række, og tallene i den nederste række = antallet af positive poler i den kolonne.'
+    ],
+    nb: [
+      'Brettet er skåret opp i 8 grupper med to vannrett tilstøtende ruter; hver gruppe er de to endene av én magnet.',
+      'Hver magnet må ha én positiv pol + i den ene enden og én negativ pol − i den andre; begge endene kan ikke være like.',
+      'Tallene i den høyreste kolonnen = antallet av positive poler i den raden, og tallene i den nederste raden = antallet av positive poler i den kolonnen.'
     ]
   },
   'masyu': {
@@ -8734,6 +10064,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dra en enda sluten slinga genom alla cirklar — inga korsningar och inga självkorsningar',
       'Vid en ⚫ svart cirkel måste slingan svänga (rutorna före och efter ligger vinkelrätt mot varandra)',
       'Vid en ⚪ vit cirkel måste slingan gå rakt (rutorna före och efter på samma linje); slut slingan med alla cirkelregler uppfyllda för att klara nivån'
+    ],
+    da: [
+      'Træk én lukket sløjfe gennem alle cirkler – uden kryds og uden selvskæring.',
+      'Ved en ⚫ sort cirkel skal sløjfen dreje (de to nabofelter ligger vinkelret på hinanden).',
+      'Ved en ⚪ hvid cirkel skal den gå lige ud (de to nabofelter ligger på samme linje); sløjfen skal være lukket, og alle cirkelregler opfyldt for at bestå.'
+    ],
+    nb: [
+      'Trekk én lukket løkke gjennom alle sirkler – uten kryss og uten selvskjæring.',
+      'Ved en ⚫ svart sirkel må løkken svinge (de to naborutene ligger vinkelrett på hverandre).',
+      'Ved en ⚪ hvit sirkel må den gå rett frem (de to naborutene ligger på samme linje); løkken må være lukket, og alle sirkelregler oppfylt for å bestå.'
     ]
   },
   'math_maze': {
@@ -8808,6 +10148,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ta dig från övre vänstra hörnet till 🏁 nere till höger, bara upp, ner, vänster eller höger, utan att gå tillbaka',
       'Talen i alla rutor du passerar adderas',
       'När du kommer fram måste summan vara exakt lika med måltalet; för högt, slut på drag eller fel summa vid målet räknas som misslyckande'
+    ],
+    da: [
+      'Gå fra øverste venstre hjørne til 🏁 nederste højre hjørne; du må kun gå op, ned, til venstre eller til højre og aldrig tilbage ad samme vej.',
+      'Tallene i alle felter, du går igennem, lægges sammen undervejs.',
+      'Når du når frem, skal din samlede sum være præcis lig med måltallet; at overstige det undervejs, løbe tør for træk eller nå frem med den forkerte sum tæller som fejl.'
+    ],
+    nb: [
+      'Gå fra øverste venstre hjørne til 🏁 nederste høyre hjørne; du kan bare gå opp, ned, til venstre eller til høyre og aldri tilbake samme vei.',
+      'Tallene i alle rutene du går gjennom, legges sammen underveis.',
+      'Når du kommer frem, må den samlede summen være nøyaktig lik måltallet; å overskride det underveis, gå tom for trekk eller komme frem med feil sum teller som feil.'
     ]
   },
   'nurikabe': {
@@ -8882,6 +10232,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje siffra är en ”ö” vars storlek i rutor måste vara exakt lika med siffran',
       'Alla andra rutor färgas svarta, och alla svarta rutor måste bilda en enda sammanhängande vägg',
       'Väggen får aldrig innehålla ett fyllt 2×2-block av svarta rutor; 3 oåterkalleliga misstag och du misslyckas'
+    ],
+    da: [
+      'Hvert tal er en «ø», og øens antal felter skal være præcis lig med tallet.',
+      'Resten af felterne gøres sorte, og alle sorte felter skal danne én sammenhængende mur.',
+      'Muren må ikke indeholde et helt sort 2×2-område; 3 uoprettelige fejlgreb, og du fejler.'
+    ],
+    nb: [
+      'Hvert tall er en «øy», og øyas antall ruter må være nøyaktig lik tallet.',
+      'Resten av rutene gjøres sorte, og alle sorte ruter må danne én sammenhengende mur.',
+      'Muren kan ikke inneholde et helt sort 2×2-område; 3 uopprettelige feilgrep, og du feiler.'
     ]
   },
   'norinori': {
@@ -8956,6 +10316,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje område innehåller exakt 2 svarta rutor',
       'Alla svarta rutor måste paras ihop till dominobrickor — varje par intill varandra vågrätt eller lodrätt',
       '2 svarta rutor i varje en av de 4 regionerna och alla svarta parade ger klarad nivå; 5 otillåtna placeringar och du misslyckas'
+    ],
+    da: [
+      'Hvert område skal indeholde præcis 2 sorte felter.',
+      'Alle sorte felter skal parres to og to til dominoer (hvert par ligger vandret eller lodret ved siden af hinanden).',
+      '2 sorte felter i hvert af de 4 områder, og alle sorte felter parret, giver bestået; 5 ulovlige placeringer, og du fejler.'
+    ],
+    nb: [
+      'Hvert område skal inneholde nøyaktig 2 sorte ruter.',
+      'Alle sorte ruter må pares to og to til dominoer (hvert par ligger vannrett eller loddrett ved siden av hverandre).',
+      '2 sorte ruter i hvert av de 4 områdene, og alle sorte ruter paret, gir bestått; 5 ulovlige plasseringer, og du feiler.'
     ]
   },
   'shikaku': {
@@ -9030,6 +10400,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dela upp hela planen i rektanglar',
       'Varje rektangel måste innehålla exakt en siffra, och antalet rutor i rektangeln ska motsvara siffran',
       'Täck alla 25 rutor med lagliga rektanglar för att klara nivån; 3 otillåtna försök och du misslyckas'
+    ],
+    da: [
+      'Del hele brættet op i rektangler.',
+      'Hvert rektangel skal indeholde præcis ét tal, og rektanglets antal felter skal være lig med tallet.',
+      'Dæk alle 25 felter med lovlige rektangler for at bestå; 3 ulovlige forsøg, og du fejler.'
+    ],
+    nb: [
+      'Del hele brettet opp i rektangler.',
+      'Hvert rektangel må inneholde nøyaktig ett tall, og rektangelets antall ruter må være lik tallet.',
+      'Dekk alle 25 rutene med lovlige rektangler for å bestå; 3 ulovlige forsøk, og du feiler.'
     ]
   },
   'alphabet_sudoku': {
@@ -9104,6 +10484,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 6×6-rutnät med A–F i stället för siffror, och block på 3 rader × 2 kolumner',
       'Tryck på en tom ruta för att välja den och sedan på en bokstav A–F nedanför för att fylla i; ✕ suddar',
       'Fyll alla 36 rutor utan upprepningar i någon rad, kolumn eller ruta för att klara nivån; 5 misstag och du misslyckas'
+    ],
+    da: [
+      'Et 6×6-bræt, hvor A–F bruges i stedet for tal, og 3 rækker × 2 kolonner udgør en boks.',
+      'Tryk på en tom rude, og tryk derefter på et bogstav fra A–F nedenfor for at udfylde den; tryk på «✕» for at slette.',
+      'Udfyld alle 36 felter uden gentagelser i nogen række, kolonne eller boks for at bestå; 5 fejl, og du fejler.'
+    ],
+    nb: [
+      'Et 6×6-brett der A–F brukes i stedet for tall, og 3 rader × 2 kolonner utgjør en boks.',
+      'Trykk på en tom rute og deretter på en bokstav fra A–F nedenfor for å fylle den; trykk på «✕» for å slette.',
+      'Fyll alle 36 rutene uten gjentakelser i noen rad, kolonne eller boks for å bestå; 5 feil, og du feiler.'
     ]
   },
   'bridges_all': {
@@ -9178,6 +10568,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En större spelplan på 7×7 med 11 öar — samma regler som Bridges, bara tätare',
       'Bara öar i samma rad eller kolumn med inget emellan kan förbindas; högst 2 broar mellan ett par, aldrig korsande',
       'Siffran på en ö = antalet broar till den; uppfyll alla siffror och håll alla öar sammankopplade för att klara nivån'
+    ],
+    da: [
+      'Et større 7×7-bræt med 11 øer – samme regler som «Broer», bare tættere.',
+      'Kun øer i samme række eller kolonne uden andre øer imellem kan forbindes; højst 2 broer mellem to øer, og broer må ikke krydse hinanden.',
+      'Et tals værdi på en ø = antallet af broer, der når den; opfyld alle tal, og sørg for at alle øer hænger sammen, for at bestå.'
+    ],
+    nb: [
+      'Et større 7×7-brett med 11 øyer – samme regler som «Broer», bare tettere.',
+      'Bare øyer i samme rad eller kolonne uten andre øyer imellom kan forbindes; høyst 2 broer mellom to øyer, og broer kan ikke krysse hverandre.',
+      'Et talls verdi på en øy = antallet av broer som når den; oppfyll alle tall, og sørg for at alle øyer henger sammen, for å bestå.'
     ]
   },
   'fillomino': {
@@ -9252,6 +10652,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fyll varje tom ruta med ett tal',
       'Ett sammanhängande block av identiska tal måste innehålla exakt så många rutor som talet anger',
       'Till exempel kan talet 4 bara finnas i ett block av 4 sammanhängande rutor'
+    ],
+    da: [
+      'Udfyld alle tomme felter med et tal.',
+      'En sammenhængende blok af ens tal skal indeholde præcis så mange felter, som tallet viser.',
+      'Et 4-tal kan for eksempel kun stå i en blok af 4 sammenhængende felter.'
+    ],
+    nb: [
+      'Fyll alle tomme ruter med et tall.',
+      'En sammenhengende blokk av like tall må inneholde nøyaktig så mange ruter som tallet viser.',
+      'For eksempel kan et 4-tall bare stå i en blokk av 4 sammenhengende ruter.'
     ]
   },
   'hitori_all': {
@@ -9326,6 +10736,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En avancerad version av Hitori på 8×8 med samma regler som 5×5',
       'Efter färgningen måste de kvarvarande talen i varje rad och kolumn vara unika',
       'Svarta rutor får inte ligga intill varandra vågrätt eller lodrätt, och alla vita rutor måste hänga samman'
+    ],
+    da: [
+      'En avanceret 8×8-udgave af Hitori med samme regler som på det mindre 5×5-bræt.',
+      'Efter sortlægningen må de tilbageværende tal i hver række og kolonne ikke gentages.',
+      'Sorte felter må ikke støde op til hinanden vandret eller lodret, og alle hvide felter skal hænge sammen i ét stykke.'
+    ],
+    nb: [
+      'En avansert 8×8-versjon av Hitori med samme regler som på det mindre 5×5-brettet.',
+      'Etter sortleggingen kan de gjenværende tallene i hver rad og kolonne ikke gjentas.',
+      'Sorte ruter kan ikke være ved siden av hverandre vannrett eller loddrett, og alle hvite ruter må henge sammen i ett stykke.'
     ]
   },
   'math_path': {
@@ -9400,6 +10820,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'I ett 4×4-rutnät står antingen tal eller operatorer (＋ － ×)',
       'Börja var som helst och tryck på intilliggande rutor en efter en för att bygga en väg',
       'Vägen måste växla strikt: tal → operator → tal → … → tal'
+    ],
+    da: [
+      'I et 4×4-net står der enten tal eller regnetegn (+, −, ×).',
+      'Start i et vilkårligt felt, og tryk derefter på tilstødende felter én efter én for at bygge en sti.',
+      'Stien skal skifte strengt: tal → regnetegn → tal → … → tal.'
+    ],
+    nb: [
+      'I et 4×4-rutenett står det enten tall eller regnetegn (+, −, ×).',
+      'Start i en valgfri rute, og trykk deretter på tilstøtende ruter én etter én for å bygge en sti.',
+      'Stien må veksle strengt: tall → regnetegn → tall → … → tall.'
     ]
   },
   'nonogram': {
@@ -9474,6 +10904,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 5×5-rutnät med sifferledtrådar längs vänsterkanten och överst',
       'En ledtråd anger längden på sammanhängande ifyllda partier i raden eller kolumnen (till exempel ”2 1” = fyll 2, mellanrum, fyll 1)',
       'Uppfyll alla rad- och kolumnledtrådar så bilden framträder för att klara nivån; 3 felaktiga ifyllningar och du misslyckas'
+    ],
+    da: [
+      'Et 5×5-net med taltips langs toppen og venstre side.',
+      'Et tip angiver længden af sammenhængende udfyldte felter i den linje (fx «2 1» = først 2 felter, så et mellemrum, så 1 felt).',
+      'Opfyld alle række- og kolonnetips, så billedet fremkommer, for at bestå; 3 forkerte udfyldninger, og du fejler.'
+    ],
+    nb: [
+      'Et 5×5-rutenett med talltips langs toppen og venstre side.',
+      'Et tips angir lengden av sammenhengende fylte ruter i den linjen (for eksempel «2 1» = først 2 ruter, så et mellomrom, så 1 rute).',
+      'Oppfyll alle rad- og kolonnetips slik at bildet fremkommer, for å bestå; 3 feil utfyllinger, og du feiler.'
     ]
   },
   'path_finder': {
@@ -9548,6 +10988,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En labyrint på 7×7 — ta dig från övre vänstra hörnet till nedre högra',
       'Tryck på intilliggande rutor för att gå fram steg för steg',
       'Nå målet för att klara nivån; överskrider du dragbegränsningen misslyckas du'
+    ],
+    da: [
+      'En 7×7-labyrint – gå fra øverste venstre hjørne til nederste højre.',
+      'Tryk på tilstødende felter for at flytte dig skridt for skridt.',
+      'Nå målet for at bestå; overskrider du trækgrænsen, fejler du.'
+    ],
+    nb: [
+      'En 7×7-labyrint – gå fra øverste venstre hjørne til nederste høyre.',
+      'Trykk på tilstøtende ruter for å flytte deg steg for steg.',
+      'Nå målet for å bestå; overskrider du trekk-grensen, feiler du.'
     ]
   },
   'path_intersect': {
@@ -9622,6 +11072,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 par av matchande ändpunkter sitter på en spelplan på 5×5',
       'Förbind varje par med en linje',
       'Linjer får aldrig dela ruta (alltså inte korsas) — få alla 4 par ihopkopplade för att klara nivån'
+    ],
+    da: [
+      'På et 5×5-bræt ligger 4 par af ens endepunkter.',
+      'Forbind hvert pars to ender med en linje.',
+      'Linjer må ikke dele felt (de må ikke krydse hinanden); få alle 4 par forbundet for at bestå.'
+    ],
+    nb: [
+      'På et 5×5-brett ligger 4 par av like endepunkter.',
+      'Forbind hvert pars to ender med en linje.',
+      'Linjer kan ikke dele rute (de kan ikke krysse hverandre); få alle 4 parene forbundet for å bestå.'
     ]
   },
   'pipes': {
@@ -9696,6 +11156,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 5×5-rutnät med rör — ett tryck på en ruta roterar den 90°',
       'Målet är att koppla ihop alla anslutningar',
       'Alla öppningar måste mötas parvis utan läckage för att klara nivån; tar dragen slut misslyckas du'
+    ],
+    da: [
+      'Et 5×5-rørnet – tryk på et felt for at dreje det 90°.',
+      'Målet er at få alle samlinger til at passe sammen.',
+      'Alle åbninger skal møde deres partner, og der må ikke lække vand, for at bestå; løber trækkene tør, fejler du.'
+    ],
+    nb: [
+      'Et 5×5-rørnett – trykk på en rute for å rotere den 90°.',
+      'Målet er å få alle koblingene til å passe sammen.',
+      'Alle åpninger må møte partneren sin uten lekkasje for å bestå; går trekkene tom, feiler du.'
     ]
   },
   'skyscrapers': {
@@ -9770,6 +11240,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 4×4-rutnät där varje rad och kolumn innehåller 1–4 utan upprepningar',
       'Siffrorna utanför rutnätet anger hur många hus som syns från det hållet (höga skymmer låga)',
       'En giltig latinsk kvadrat med alla kantledtrådar uppfyllda ger klarad nivå; 5 misstag och du misslyckas'
+    ],
+    da: [
+      'Et 4×4-bræt, hvor hver række og kolonne skal indeholde 1–4 uden gentagelser.',
+      'Tallene uden for brættet angiver, hvor mange bygninger der er synlige fra den retning (høje bygninger skjuler lave).',
+      'Et gyldigt latinsk kvadrat, hvor alle kanttips stemmer, giver bestået; 5 fejlgreb, og du fejler.'
+    ],
+    nb: [
+      'Et 4×4-brett der hver rad og kolonne må inneholde 1–4 uten gjentakelser.',
+      'Tallene utenfor brettet angir hvor mange bygninger som er synlige fra den retningen (høye bygninger skjuler lave).',
+      'Et gyldig latinsk kvadrat der alle kanttips stemmer, gir bestått; 5 feilgrep, og du feiler.'
     ]
   },
   'slide_puzzle': {
@@ -9844,6 +11324,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 3×3 skjutpussel där brickorna 1–8 är blandade och nedre högra hörnet är tomt',
       'Tryck på en bricka intill luckan för att skjuta in den',
       'Få 1–8 i rätt ordning för att klara nivån; tar dragen slut misslyckas du'
+    ],
+    da: [
+      'Et 3×3-skyvespil med brikkerne 1–8 blandet og nederste højre hjørne tomt.',
+      'Tryk på en brik ved siden af hullet for at skubbe den ind.',
+      'Få 1–8 på plads i rækkefølge for at bestå; løber trækkene tør, fejler du.'
+    ],
+    nb: [
+      'Et 3×3-skyvespill med brikkene 1–8 stokket og nederste høyre hjørne tomt.',
+      'Trykk på en brikke ved siden av hullet for å skyve den inn.',
+      'Få 1–8 tilbake på plass i rekkefølge for å bestå; går trekkene tom, feiler du.'
     ]
   },
   'slitherlink': {
@@ -9918,6 +11408,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På en spelplan 5×5 drar du linjer längs rutornas kanter för att bilda en enda sluten slinga',
       'En siffra i en ruta anger hur många av dess fyra sidor som har en linje',
       'Matcha alla ledtrådar och slut en enda slinga för att klara nivån'
+    ],
+    da: [
+      'Tegn langs kanterne af felterne på et 5×5-bræt for at danne én lukket sløjfe.',
+      'Tallet i et felt = antallet af feltets fire kanter, der er tegnet på.',
+      'Alle tips skal stemme, og sløjfen skal være lukket med kun én ring, for at bestå.'
+    ],
+    nb: [
+      'Tegn langs kantene av rutene på et 5×5-brett for å danne én lukket løkke.',
+      'Tallet i en rute = antallet av rutens fire kanter som har en linje.',
+      'Alle tips må stemme, og løkken må være lukket med bare én ring, for å bestå.'
     ]
   },
   'sudoku': {
@@ -9992,6 +11492,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klassiskt sudoku 9×9 — varje rad och kolumn måste innehålla 1–9 exakt en gång',
       'Varje 3×3-block måste också innehålla 1–9 exakt en gång',
       'Fyll brädet utan konflikter i någon rad, kolumn eller ruta för att klara nivån'
+    ],
+    da: [
+      'Klassisk 9×9-sudoku – hver række og kolonne skal indeholde 1–9 præcis én gang.',
+      '3×3 udgør en boks, og hver boks skal også have 1–9 én gang hver.',
+      'Udfyld brættet uden konflikter i nogen række, kolonne eller boks for at bestå.'
+    ],
+    nb: [
+      'Klassisk 9×9-sudoku – hver rad og kolonne må inneholde 1–9 nøyaktig én gang.',
+      '3×3 utgjør en boks, og hver boks skal også ha 1–9 én gang hver.',
+      'Fyll brettet uten konflikter i noen rad, kolonne eller boks for å bestå.'
     ]
   },
   'sum_snake': {
@@ -10066,6 +11576,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En orm utgår från sitt huvud på en 4×4-plan och sträcker sig genom intilliggande rutor',
       'Talen längs vägen summeras allt eftersom ormen växer',
       'Nå målet exakt för att klara nivån; går du över brister det, för alla tal är positiva och du kan bara backa'
+    ],
+    da: [
+      'På et 4×4-bræt ligger en slange, der starter ved hovedet og strækker sig gennem tilstødende felter.',
+      'Tallene langs stien lægges sammen, efterhånden som slangen vokser.',
+      'Ram præcis målet for at bestå; går du over målet, sprænges den (alle tal er positive, og du kan kun gå tilbage).'
+    ],
+    nb: [
+      'På et 4×4-brett ligger en slange som starter ved hodet og strekker seg gjennom tilstøtende ruter.',
+      'Tallene langs stien legges sammen etter hvert som slangen vokser.',
+      'Treff nøyaktig målet for å bestå; går du over målet, sprekker den (alle tall er positive, og du kan bare gå tilbake).'
     ]
   },
   'tangle_fix': {
@@ -10140,6 +11660,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sex noder står i rad med många linjer som korsar varandra mellan dem',
       'Tryck på två noder för att byta plats på dem',
       'Minska antalet korsningar till 0 för att klara nivån; tar dragen slut med korsningar kvar misslyckas du'
+    ],
+    da: [
+      'Seks knudepunkter står på en række med mange linjer, der krydser mellem dem.',
+      'Tryk på to knudepunkter for at bytte deres pladser.',
+      'Bring antallet af krydsninger ned på 0 for at bestå; er der stadig krydsninger, når trækkene er brugt op, fejler du.'
+    ],
+    nb: [
+      'Seks knutepunkter står på en rad med mange linjer som krysser mellom dem.',
+      'Trykk på to knutepunkter for å bytte plassene deres.',
+      'Bring antallet av kryssinger ned på 0 for å bestå; er det fortsatt kryssinger når trekkene er brukt opp, feiler du.'
     ]
   },
   'tapa': {
@@ -10214,6 +11744,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Färga några rutor svarta på en 5×5-plan',
       'Runt varje ledtrådsruta måste de svarta rutorna i dess 8 grannskap bilda partier som motsvarar siffrorna (till exempel ”1 2” = ett parti på 1, mellanrum, sedan ett parti på 2)',
       'Svarta rutor ska hänga samman utan 2×2-block, och ledtrådsrutor förblir vita; när 180-sekundstimern når noll misslyckas du'
+    ],
+    da: [
+      'Sortér nogle felter på et 5×5-bræt.',
+      'I hvert talfelts otte nabofelter skal de sorte felter danne sammenhængende serier svarende til tallene (fx «1 2» = en serie på 1 felt, et mellemrum og derefter en serie på 2 felter).',
+      'Sorte felter skal hænge sammen, der må ikke forekomme en sort 2×2-blok, og talfelterne selv må ikke farves sorte; løber nedtællingen på 180 sekunder ud, fejler du.'
+    ],
+    nb: [
+      'Sortér noen ruter på et 5×5-brett.',
+      'I hver talfeltes åtte naboruter må de sorte rutene danne sammenhengende serier som svarer til tallene (for eksempel «1 2» = en serie på 1 rute, et mellomrom og deretter en serie på 2 ruter).',
+      'Sorte ruter må henge sammen uten en sort 2×2-blokk, og talfeltene selv må ikke farges sorte; går nedtellingen på 180 sekunder ut, feiler du.'
     ]
   },
   'tenner_grid': {
@@ -10288,6 +11828,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rutnätet är 7×7 / 10×10 / 13×13 beroende på svårighetsgrad; varje rad och kolumn ska innehålla 0 till N-1 exakt en gång',
       'Tryck på en ruta och sedan på en siffra för att fylla i; trycker du på samma siffra igen suddas den',
       'Normal: fyll alla rutor på denna plan utan konflikt för att klara nivån; 3 konflikter och du misslyckas (en siffra som ger konflikt fastnar aldrig); antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Brættet er 7×7 / 10×10 / 13×13 alt efter sværhedsgrad; hver række og kolonne skal indeholde 0 til N-1 præcis én gang.',
+      'Tryk på en tom rude, og tryk derefter på et tal på tastaturet for at udfylde den; tryk på samme tal igen for at slette.',
+      'Normal: udfyld alle felter på brættet uden konflikter for at bestå; 3 konflikter, og du fejler (et tal med konflikt lander aldrig); antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Brettet er 7×7 / 10×10 / 13×13 avhengig av vanskelighetsgrad; hver rad og kolonne må inneholde 0 til N-1 nøyaktig én gang.',
+      'Trykk på en tom rute og deretter på et tall på tastaturet for å fylle den; trykk på samme tall igjen for å slette.',
+      'Normal: fyll alle rutene på brettet uten konflikter for å bestå; 3 konflikter, og du feiler (et tall med konflikt lander aldri); antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'tents_and_trees': {
@@ -10362,6 +11912,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På en 6×6-plan behöver varje träd exakt ett tält intill sig',
       'Tält får aldrig vidröra varandra — varken vågrätt, lodrätt eller diagonalt',
       'Siffrorna vid radernas och kolumnernas kant anger antalet tält i den raden eller kolumnen; uppfyll allt för att klara nivån, och 3 otillåtna placeringar ger misslyckande'
+    ],
+    da: [
+      'På et 6×6-bræt skal hvert træ have præcis ét telt ved siden af sig.',
+      'Telte må ikke stå ved siden af hinanden – hverken vandret, lodret eller diagonalt.',
+      'Tallene uden for brættet angiver det samlede antal telte i den række eller kolonne; når alt stemmer, har du bestået, og 3 ulovlige placeringer betyder fejl.'
+    ],
+    nb: [
+      'På et 6×6-brett må hvert tre ha nøyaktig ett telt ved siden av seg.',
+      'Telt kan ikke stå ved siden av hverandre – verken vannrett, loddrett eller diagonalt.',
+      'Tallene utenfor brettet angir samlet antall telt i den raden eller kolonnen; når alt stemmer, har du bestått, og 3 ulovlige plasseringer betyr feil.'
     ]
   },
   'water_sort': {
@@ -10436,6 +11996,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Provrör innehåller lager av färgad vätska',
       'Tryck på ett rör för att välja det och sedan på ett annat för att hälla över det översta lagret — bara till samma färg eller ett tomt rör',
       'Få varje rör till en enda färg för att klara nivån; går inget drag att göra misslyckas du'
+    ],
+    da: [
+      'Farverne ligger lag på lag i reagensglassene.',
+      'Tryk på ét reagensglas for at vælge det, og tryk derefter på et andet for at hælde det øverste lag over (kun til samme farve eller et tomt glas).',
+      'Få hvert reagensglas ned til én enkelt farve for at bestå; kan intet flyttes, fejler du.'
+    ],
+    nb: [
+      'Fargene ligger lag på lag i reagensglassene.',
+      'Trykk på ett reagensglass for å velge det, og trykk deretter på et annet for å helle det øverste laget over (bare til samme farge eller et tomt glass).',
+      'Få hvert reagensglass ned til én enkelt farge for å bestå; kan ingenting flyttes, feiler du.'
     ]
   },
   'yajilin': {
@@ -10510,6 +12080,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på vita rutor för att färga dem svarta',
       'Ledtrådsrutor med pilar kan inte tas bort — varje pil anger hur många svarta rutor som ligger i den riktningen',
       'Lös alla 4 uppgifter som giltiga slingor för att klara nivån'
+    ],
+    da: [
+      'Tryk på hvide felter for at gøre dem sorte.',
+      'Ledetrådsfelter med pile kan ikke fjernes – de fortæller, hvor mange sorte felter der ligger i den retning.',
+      'Løs alle 4 opgaver som gyldige sløjfer for at bestå.'
+    ],
+    nb: [
+      'Trykk på hvite ruter for å gjøre dem sorte.',
+      'Ledetrådsruter med piler kan ikke fjernes – de forteller hvor mange sorte ruter som ligger i den retningen.',
+      'Løs alle 4 oppgavene som gyldige løkker for å bestå.'
     ]
   },
   'algebraic_balance': {
@@ -10584,6 +12164,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En linjär ekvation med en variabel visas i formen a·x + b = c (tecknet kan också vara minus)',
       'Lös ut x och tryck på rätt värde bland 4 kandidater',
       'Normal: 10 frågor totalt — minst 7 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'På skærmen står en lineær ligning med én ubekendt, formet som a·x + b = c (der kan også stå et minustegn).',
+      'Find x og tryk på løsningen blandt 4 kandidatværdier.',
+      'Normal: i alt 10 spørgsmål – få mindst 7 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'På skjermen står en lineær ligning med én ukjent, formet som a·x + b = c (det kan også stå et minustegn).',
+      'Finn x og trykk på løsningen blant 4 kandidatverdier.',
+      'Normal: 10 spørsmål i alt – få minst 7 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'arithmetic_chain': {
@@ -10658,6 +12248,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Börja från ett starttal och tryck på operatorer i följd, högst 4 steg',
       'Varje operator du trycker på omvandlar det aktuella värdet en gång',
       'Normal: landa exakt på målvärdet; klara 4 av 5 etapper för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Start fra et givet tal, og tryk derefter på regnetegn efter hinanden, højst 4 trin.',
+      'Hver gang du trykker på et regnetegn, ændres den aktuelle værdi efter det.',
+      'Normal: få resultatet til at lande præcis på måltallet; klare 4 af 5 niveauer for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Start fra et gitt tall, og trykk deretter på regnetegn etter hverandre, høyst 4 steg.',
+      'Hver gang du trykker på et regnetegn, endres den aktuelle verdien etter det.',
+      'Normal: få resultatet til å lande nøyaktig på måltallet; klar 4 av 5 nivåer for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'balance_scale': {
@@ -10732,6 +12332,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Föremålet som ska vägas ligger på vänstra vågskålen med vikten angiven',
       'Du lastar den högra vågskålen med vikter själv — tryck för att lägga till, tryck igen för att ta tillbaka',
       'Matcha vikten exakt för att klara rundan; klara nivåns antal rundor i rad (4 / 5 / 7) för att klara nivån; överlastar du skålen minsta en gång tippar vågen och du misslyckas direkt'
+    ],
+    da: [
+      'Genstanden, der skal vejes, ligger på venstre skål, og vægten er angivet.',
+      'Vælg selv lodderne til højre skål – tryk én gang for at lægge på, og tryk igen for at tage tilbage.',
+      'Højre skåls lodder skal være præcis lig med genstandens vægt for at bestå; klare trinnets antal runder (4 / 5 / 7 runder) for at bestå; overbelastes højre skål i en enkelt runde, tipper vægten straks, og du fejler på stedet.'
+    ],
+    nb: [
+      'Gjenstanden som skal veies, ligger på venstre skål, og vekten er oppgitt.',
+      'Velg selv loddene til høyre skål – trykk én gang for å legge på, og trykk igjen for å ta tilbake.',
+      'Loddene på høyre skål må være nøyaktig lik gjenstandens vekt for å bestå; klar nivåets antall runder (4 / 5 / 7 runder) for å bestå; overbelastes høyre skål i en enkelt runde, tipper vekten straks, og du feiler på stedet.'
     ]
   },
   'base_conversion_run': {
@@ -10806,6 +12416,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Omvandla mellan decimalt och binärt, oktalt eller hexadecimalt',
       'Välj ett av 4 svar; rätt svar i följd ger mer poäng och fel svar kostar 3 sekunder',
       'Få tillräckligt många rätt för att klara nivån (antalet frågor och tidsgränsen varierar med svårighetsgraden); når tiden noll innan du nått målet misslyckas du'
+    ],
+    da: [
+      'Konvertér frem og tilbage mellem decimal og binær, oktal eller hexadecimal.',
+      'Vælg én af fire svarmuligheder; rigtige svar giver combo-point, forkerte koster 3 sekunder.',
+      'Få nok rigtige for at bestå (antallet af spørgsmål og tidsgrænsen afhænger af sværhedsgraden); løber tiden ud, før målet er nået, fejler du.'
+    ],
+    nb: [
+      'Konverter frem og tilbake mellom desimal og binær, oktal eller heksadesimal.',
+      'Velg ett av fire svar; riktige svar gir kombopoeng, gale koster 3 sekunder.',
+      'Få nok riktige for å bestå (antall spørsmål og tidsgrensen avhenger av vanskelighetsgraden); går tiden ut før målet er nådd, feiler du.'
     ]
   },
   'binary_code': {
@@ -10880,6 +12500,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett måltal visas (decimalt 1–255)',
       'Tänd de 8 bitomkopplarna för att bygga talet — varje omkopplare är en binär siffra',
       'Rätt summa går automatiskt vidare; klara 6 rundor innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ],
+    da: [
+      'Et måltal vises (decimalt 1–255).',
+      'Tænd de 8 bitkontakter for at bygge det – hver kontakt er én binær bit.',
+      'Er det rigtigt, går du automatisk videre til næste niveau; klare 6 niveauer inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden).'
+    ],
+    nb: [
+      'Et måltall vises (desimalt 1–255).',
+      'Tenk de 8 bitbryterne for å bygge det – hver bryter er én binær bit.',
+      'Er det riktig, går du automatisk videre til neste nivå; klar 6 nivåer innen tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
     ]
   },
   'binomial_match': {
@@ -10954,6 +12584,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Givet (a+b)ⁿ finns i vänstra kolumnen 4 utvecklingstermer aᵏb^(n−k) och i högra kolumnen deras 4 koefficienter i blandad ordning',
       'Tryck på en till vänster och en till höger — rätt par låses',
       'Matcha alla 4 par för att klara nivån; 3 misstag och du misslyckas'
+    ],
+    da: [
+      'Givet (a+b)ⁿ: venstre kolonne rummer 4 led aᵏb^(n−k), og højre kolonne rummer de 4 tilhørende koefficienter i tilfældig rækkefølge.',
+      'Tryk på ét til venstre og ét til højre – et rigtigt par låses fast.',
+      'Match alle 4 par for at bestå; 3 fejl, og du fejler.'
+    ],
+    nb: [
+      'Gitt (a+b)ⁿ: venstre kolonne har 4 ledd aᵏb^(n−k), og højre kolonne har de 4 tilhørende koeffisientene i tilfeldig rekkefølge.',
+      'Trykk på ett til venstre og ett til høyre – et riktig par låses fast.',
+      'Match alle 4 parene for å bestå; 3 feil, og du feiler.'
     ]
   },
   'calculation_sprint': {
@@ -11028,6 +12668,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Huvudräkning — plus, minus, gånger och delat — en uppgift efter en annan',
       'Välj ett av 4 svar; rätt svar i följd ger mer poäng och fel svar kostar 3 sekunder',
       'Få 15 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); är du inte klar när tiden tar slut misslyckas du'
+    ],
+    da: [
+      'Hovedregning med plus, minus, gange og dividere – det ene spørgsmål efter det andet.',
+      'Vælg én af fire svarmuligheder; rigtige svar giver combo-point, forkerte koster 3 sekunder.',
+      'Få 15 rigtige inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden); er du ikke i mål, når tiden løber ud, fejler du.'
+    ],
+    nb: [
+      'Hoderegning med pluss, minus, gange og dele – det ene spørsmålet etter det andre.',
+      'Velg ett av fire svar; riktige svar gir kombopoeng, gale koster 3 sekunder.',
+      'Få 15 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden); er du ikke i mål når tiden går ut, feiler du.'
     ]
   },
   'collatz': {
@@ -11102,6 +12752,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Börja från ett slumpmässigt tal och välj rätt nästa term bland 4 kandidater vid varje steg',
       'Regeln är enkel: jämna tal delas med 2, udda tal multipliceras med 3 och ökas med 1',
       'Nå 1 för att klara nivån; 3 misstag och du misslyckas'
+    ],
+    da: [
+      'Start fra et tilfældigt tal, og vælg det rigtige næste led blandt 4 kandidater ved hvert skridt.',
+      'Reglen er enkel: lige tal divideres med 2, ulige tal ganges med 3, og der lægges 1 til.',
+      'Nå 1 for at bestå; 3 fejl, og du fejler.'
+    ],
+    nb: [
+      'Start fra et tilfeldig tall, og velg det riktige neste leddet blant 4 kandidater ved hvert steg.',
+      'Regelen er enkel: partall divideres med 2, oddetall ganges med 3 og 1 legges til.',
+      'Nå 1 for å bestå; 3 feil, og du feiler.'
     ]
   },
   'countdown_math': {
@@ -11176,6 +12836,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på ett tal → en operator → ett annat tal och räkna steg för steg fram till måltalet',
       'Måltalet visas högst upp på skärmen, och mellanresultat sparas för nästa räkneoperation',
       'Lös minst 3 innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ],
+    da: [
+      'Tryk på et tal → tryk på et regnetegn → tryk på et nyt tal, og regn dig trin for trin frem til måltallet.',
+      'Måltallet vises øverst på skærmen; mellemresultater gemmes og bruges i den næste regneoperation.',
+      'Løs mindst 3 opgaver inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden).'
+    ],
+    nb: [
+      'Trykk på et tall → trykk på et regnetegn → trykk på et nytt tall, og regn deg steg for steg frem til måltallet.',
+      'Måltallet vises øverst på skjermen; mellomresultater bevares og brukes i neste regneoperasjon.',
+      'Løs minst 3 oppgaver før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
     ]
   },
   'crypto_arithmetic': {
@@ -11250,6 +12920,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'I en kolumnaddition står varje bokstav för en siffra, och samma bokstav är alltid samma siffra',
       'Tilldela de fem bokstäverna fem olika siffror, och kom ihåg att ett flersiffrigt tal inte kan börja med 0',
       'Normal: lös minst 4 av de 5 uppgifterna för att klara nivån; antalet uppgifter och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'I en lodret sum står hvert bogstav for et ciffer, og samme bogstav er altid samme ciffer.',
+      'Tildel fem bogstaver fem forskellige cifre, og husk at et flercifret tal ikke må begynde med 0.',
+      'Normal: løs mindst 4 af de 5 opgaver for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'I en loddrett sum står hver bokstav for et siffer, og samme bokstav er alltid samme siffer.',
+      'Tildel fem bokstaver fem forskjellige sifre, og husk at et flersifret tall ikke kan begynne med 0.',
+      'Normal: løs minst 4 av de 5 oppgavene for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'digit_swap_eq': {
@@ -11324,6 +13004,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flera ekvationer på skärmen har siffror utbytta mot fel platser',
       'Tryck på två sifferbrickor för att byta plats på dem',
       'Rätta ekvationerna — få minst 5 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ],
+    da: [
+      'På skærmen står flere ligninger med ombyttede cifre, så de er forkerte.',
+      'Tryk på to cifferbrikker for at bytte deres pladser.',
+      'Ret ligningerne – få mindst 5 rigtige inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden).'
+    ],
+    nb: [
+      'På skjermen står flere ligninger med ombyttede sifre, slik at de er gale.',
+      'Trykk på to sifferbrikker for å bytte plassene deres.',
+      'Rett ligningene – få minst 5 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
     ]
   },
   'divisibility_dash': {
@@ -11398,6 +13088,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett tal och en divisor visas tillsammans',
       'Avgör snabbt om det går jämnt upp eller inte',
       'Få minst 12 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ],
+    da: [
+      'Et tal og en divisor vises sammen.',
+      'Afgør hurtigt, om det går op, eller ej.',
+      'Få mindst 12 rigtige inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden).'
+    ],
+    nb: [
+      'Et tall og en divisor vises sammen.',
+      'Avgjør raskt om det går opp, eller ikke.',
+      'Få minst 12 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
     ]
   },
   'exponent_tower': {
@@ -11472,6 +13172,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett potenstorn a^(b^c) visas på skärmen',
       'Räkna ut värdet och välj bland 4 kandidater',
       'Normal: kom ihåg att det staplas uppåt: räkna först ut b^c och upphöj sedan a till det. Minst 6 rätt av 8 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Et potenstårn a^(b^c) vises på skærmen.',
+      'Beregn værdien, og vælg den blandt 4 kandidater.',
+      'Normal: husk at det beregnes oppefra og ned: først b^c, og derefter a opløftet i det. Få mindst 6 af 8 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Et potenstårn a^(b^c) vises på skjermen.',
+      'Regn ut verdien, og velg den blant 4 kandidater.',
+      'Normal: husk at det regnes ovenfra og ned: først b^c, og deretter a opphøyd i det. Få minst 6 av 8 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'factor_finder': {
@@ -11546,6 +13256,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett tal n visas med 12 kandidatrutor nedanför',
       'Tryck på alla faktorer till n; trycker du på en icke-faktor kostar det ett liv',
       'Klara alla 4 nivåer innan dina 3 liv tar slut för att klara nivån'
+    ],
+    da: [
+      'Et tal n vises på skærmen med 12 kandidattal nedenfor.',
+      'Tryk på alle faktorer i n; rammer du et tal, der ikke er en faktor, koster det et liv.',
+      'Klare alle 4 niveauer inden du mister dine 3 liv for at bestå.'
+    ],
+    nb: [
+      'Et tall n vises på skjermen med 12 kandidattall nedenfor.',
+      'Trykk på alle faktorene i n; treffer du et tall som ikke er en faktor, koster det ett liv.',
+      'Klar alle 4 nivåene før du mister de 3 livene dine for å bestå.'
     ]
   },
   'fibonacci_merge': {
@@ -11620,6 +13340,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på två intilliggande rutor',
       'Om summan också är ett fibonaccital slås de ihop till summan och en ny siffra fyller den andra rutan',
       'Kombinera dig fram till 21 för att klara nivån; 3 misstag och du misslyckas'
+    ],
+    da: [
+      'Tryk på to tilstødende felter.',
+      'Hvis summen af de to tal også er et fibonaccital, smelter de sammen til summen, og det andet felt får et nyt tal.',
+      'Få 21 frem ved at smelte sammen for at bestå; 3 fejl, og du fejler.'
+    ],
+    nb: [
+      'Trykk på to tilstøtende ruter.',
+      'Hvis summen av de to tallene også er et fibonaccitall, smelter de sammen til summen, og den andre ruten får et nytt tall.',
+      'Få 21 ved å smelte sammen for å bestå; 3 feil, og du feiler.'
     ]
   },
   'fraction_match': {
@@ -11694,6 +13424,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 kort bildar 4 par — varje par är två likvärdiga bråk, som 1/2 och 2/4',
       'Vänd två kort i taget; ett matchande par låses',
       'Matcha alla 4 par innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); går tiden ut misslyckas du'
+    ],
+    da: [
+      '8 kort danner 4 par – hvert par er 2 brøker med samme værdi (fx 1/2 og 2/4).',
+      'Vend to kort ad gangen; et match låses fast.',
+      'Match alle 4 par inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden); løber tiden ud, fejler du.'
+    ],
+    nb: [
+      '8 kort danner 4 par – hvert par er 2 brøker med samme verdi (for eksempel 1/2 og 2/4).',
+      'Snu to kort om gangen; et match låses fast.',
+      'Match alle 4 parene før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden); går tiden ut, feiler du.'
     ]
   },
   'inequality_dash': {
@@ -11768,6 +13508,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En olikhet ax + c ⋚ k visas',
       'Lös den till ett intervall för x och välj ett av 4 svar',
       'Få 8 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); är du inte klar när tiden tar slut misslyckas du'
+    ],
+    da: [
+      'En ulighed ax + c ⋚ k vises.',
+      'Løs den til et interval for x, og vælg ét af fire svar.',
+      'Få 8 rigtige inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden); er du ikke i mål, når tiden er gået, fejler du.'
+    ],
+    nb: [
+      'En ulikhet ax + c ⋚ k vises.',
+      'Løs den til et område for x, og velg ett av fire svar.',
+      'Få 8 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden); er du ikke i mål når tiden er ute, feiler du.'
     ]
   },
   'magic_squares': {
@@ -11842,6 +13592,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 rutor saknas i en magisk kvadrat på 3×3 — välj tal från brickan och fyll i dem',
       'När den är fylld kontrolleras alla åtta linjer (3 rader + 3 kolumner + 2 diagonaler) — alla summor måste vara lika',
       'Klara 3 nivåer innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); timeout eller 4 misstag innebär misslyckande'
+    ],
+    da: [
+      '4 felter mangler i et 3×3-magisk kvadrat – vælg tal fra bakken for at udfylde dem.',
+      'Når det er fyldt, kontrolleres det, om alle otte linjer (3 rækker + 3 kolonner + 2 diagonaler) har samme sum.',
+      'Klare 3 niveauer inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden); løber tiden ud, eller laver du 4 fejl, fejler du.'
+    ],
+    nb: [
+      '4 ruter mangler i et 3×3-magisk kvadrat – velg tall fra brettet for å fylle dem.',
+      'Når det er fylt, kontrolleres det om alle åtte linjer (3 rader + 3 kolonner + 2 diagonaler) har samme sum.',
+      'Klar 3 nivåer før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden); går tiden ut, eller gjør du 4 feil, feiler du.'
     ]
   },
   'mental_abacus': {
@@ -11916,6 +13676,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En följd av tal adderas och subtraheras i rad, uppradade som kulor på en kulram',
       'Räkna ut slutresultatet av de fem talens plus och minus i huvudet',
       'Välj ett av 4 svar; få 8 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ],
+    da: [
+      'En række tal lægges sammen og trækkes fra i træk (opstillet som perler på en kugleramme).',
+      'Regn det endelige resultat i hovedet for en kæde af fem tal, der lægges sammen og trækkes fra.',
+      'Vælg én af fire svarmuligheder; få 8 rigtige inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden).'
+    ],
+    nb: [
+      'En rekke tall legges sammen og trekkes fra på rad (stilt opp som perler på en kuleramme).',
+      'Regn ut det endelige resultatet i hodet for en kjede av fem tall som legges sammen og trekkes fra.',
+      'Velg ett av fire svar; få 8 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
     ]
   },
   'mental_calendar': {
@@ -11990,6 +13760,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vilket datum som helst mellan 1995 och 2035 visas',
       'Välj vilken av veckans sju dagar det faktiskt var',
       'Få 6 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ],
+    da: [
+      'En dato vises (en vilkårlig dag mellem 1995 og 2035).',
+      'Vælg blandt de syv ugedage, hvilken ugedag det egentlig var.',
+      'Få 6 rigtige inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden).'
+    ],
+    nb: [
+      'En dato vises (en vilkårlig dag mellom 1995 og 2035).',
+      'Velg blant de sju ukedagene hvilken ukedag det egentlig var.',
+      'Få 6 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
     ]
   },
   'modulo_clock': {
@@ -12064,6 +13844,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klockan är N — vad är klockan om M timmar (eller för M timmar sedan)?',
       'Räkna modulo 12 — när klockan passerar 12 slår den runt',
       'Normal: 8 frågor med fyra svarsalternativ var; minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Klokken er N – hvad er klokken om M timer (eller for M timer siden)?',
+      'Regn modulo 12 – går du forbi 12, ruller uret rundt.',
+      'Normal: fire svarmuligheder pr. spørgsmål, i alt 8 spørgsmål; få mindst 6 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Klokken er N – hva er klokken om M timer (eller M timer siden)?',
+      'Regn modulo 12 – passerer du 12, ruller klokken rundt.',
+      'Normal: 8 spørsmål med 4 svar hver; få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'number_bonds': {
@@ -12138,6 +13928,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett måltal ska delas upp i två delar',
       'En del är given — välj den saknade delen bland fyra alternativ',
       'Normal: 10 frågor totalt; minst 8 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Et måltal skal deles i to dele.',
+      'Den ene del er givet – vælg den manglende del blandt fire valgmuligheder.',
+      'Normal: i alt 10 spørgsmål; få mindst 8 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Et måltall skal deles i to deler.',
+      'Den ene delen er gitt – velg den manglende delen blant fire alternativer.',
+      'Normal: 10 spørsmål i alt; få minst 8 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'numerical_estimation': {
@@ -12212,6 +14012,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett uttryck med multiplikation, division eller procent visas',
       'Du behöver inte räkna exakt — välj den närmaste uppskattningen bland fyra alternativ',
       'Antalet frågor beror på svårighetsgraden (6 / 8 / 10) och cirka 70% rätt krävs för att klara nivån'
+    ],
+    da: [
+      'Et regnestykke med gange, dividere eller procent vises.',
+      'Du behøver ikke det præcise resultat – vælg det nærmeste skøn blandt fire valgmuligheder.',
+      'Antallet af spørgsmål afhænger af sværhedsgraden (6 / 8 / 10); omkring 70 % rigtige giver bestået.'
+    ],
+    nb: [
+      'Et regnestykke med gange, dele eller prosent vises.',
+      'Du trenger ikke den nøyaktige verdien – velg det nærmeste anslaget blant fire alternativer.',
+      'Antall spørsmål avhenger av vanskelighetsgraden (6 / 8 / 10); rundt 70 % riktige gir bestått.'
     ]
   },
   'percentage_peak': {
@@ -12286,6 +14096,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Svara på procentfrågor i ett kör innan tiden tar slut — räkna ut en procentandel eller en andel (tidsgränsen varierar med svårighetsgraden)',
       'Fyra svarsalternativ varje gång',
       'Få 12 rätt för att klara nivån; när tiden tar slut innan dess misslyckas du'
+    ],
+    da: [
+      'Besvar procentopgaver i træk inden tiden løber ud: find en procentdel, eller find andelen (tidsgrænsen afhænger af sværhedsgraden).',
+      'Fire svarmuligheder hver gang.',
+      'Få 12 rigtige for at bestå; når tiden løber ud uden at nå målet, fejler du.'
+    ],
+    nb: [
+      'Besvar prosentoppgaver på rad før tiden går ut: finn en prosentdel, eller finn andelen (tidsgrensen avhenger av vanskelighetsgraden).',
+      'Fire svar hver gang.',
+      'Få 12 riktige for å bestå; når tiden går ut uten å nå målet, feiler du.'
     ]
   },
   'algebraic_inequality_solver': {
@@ -12360,6 +14180,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En linjär olikhet med en variabel visas',
       'Räkna ut dess lösningsmängd och peka ut rätt av 4 lösningsmängder',
       'Antalet frågor varierar med svårighetsgraden (10 på Normal); cirka 70% rätt krävs för att klara nivån'
+    ],
+    da: [
+      'På skærmen står en lineær ulighed med én ubekendt.',
+      'Find løsningsmængden, og tryk på den rigtige af 4 løsningsmængder.',
+      'Antallet af spørgsmål afhænger af sværhedsgraden (10 på Normal); omkring 70 % rigtige giver bestået.'
+    ],
+    nb: [
+      'På skjermen står en lineær ulikhet med én ukjent.',
+      'Finn løsningsmengden, og trykk på den riktige av 4 løsningsmengder.',
+      'Antall spørsmål avhenger av vanskelighetsgraden (10 på Normal); rundt 70 % riktige gir bestått.'
     ]
   },
   'base_shift': {
@@ -12434,6 +14264,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'I basen b skiftas ett tal ”k platser åt vänster” — det vill säga k stycken 0 läggs till i slutet',
       'Välj dess decimala värde — att lägga till k stycken 0 motsvarar att multiplicera med b upphöjt till k',
       'Normal: fyra svarsalternativ, 10 frågor; minst 7 rätt för att klara nivån, men 3 fel svar och du misslyckas; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'I base b forskyder man et tal «k pladser til venstre», altså føjer k nuller (0\'er) til i slutningen.',
+      'Vælg dens tilsvarende decimalværdi – at føje k nuller (0\'er) til svarer til at gange med b i den k-te potens.',
+      'Normal: 4 svarmuligheder, 10 spørgsmål; få mindst 7 rigtige for at bestå, men 3 forkerte svar, og du fejler; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'I base b forskyver man et tall «k plasser til venstre», altså legger til k nuller (0-er) på slutten.',
+      'Velg dens tilsvarende desimalverdi – å legge til k nuller (0-er) tilsvarer å gange med b i den k-te potens.',
+      'Normal: 4 svar, 10 spørsmål; få minst 7 riktige for å bestå, men 3 gale svar, og du feiler; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'binary_matrix_rank': {
@@ -12508,6 +14348,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En 4×4-matris med 0/1 visas',
       'Beräkna dess rang modulo 2 (GF(2)) — antalet icke-nollrader efter Gausseliminering',
       'Normal: över GF(2) är eliminering bara bitvis XOR; fyra svarsalternativ, 8 frågor, minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'En 4×4-matrix af 0\'er og 1\'er vises.',
+      'Find dens rang over GF(2) – antallet af ikke-nul rækker efter gauss-elimination.',
+      'Normal: over GF(2) er elimination blot bitvis XOR; fire svarmuligheder, 8 spørgsmål, få mindst 6 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'En 4×4-matrise av 0-er og 1-ere vises.',
+      'Finn rangen dens over GF(2) – antallet av ikke-null rader etter gauss-eliminasjon.',
+      'Normal: over GF(2) er eliminasjon bare bitvis XOR; 4 svar, 8 spørsmål, få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'binary_scale_balance': {
@@ -12582,6 +14432,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Den högra vågskålen har bara en vikt vardera av 1, 2, 4, 8, 16, 32 och 64',
       'Var och en är ”med = 1, utan = 0” — ställ omkopplarna så att summan exakt matchar föremålets vikt',
       'Klara nivåns antal rundor i rad (4 / 6 / 8); överlastar du i minsta runda tippar vågen och du misslyckas direkt'
+    ],
+    da: [
+      'Højre skål har kun ét lod af hver: 1, 2, 4, 8, 16, 32 og 64.',
+      'Hvert lod er «på = 1, af = 0»; sæt kontakterne, så summen passer præcis til genstandens vægt.',
+      'Klare trinnets antal runder i træk (4 / 6 / 8 runder) for at bestå; overbelastes nogen af dem, tipper vægten straks, og du fejler på stedet.'
+    ],
+    nb: [
+      'Høyre skål har bare ett lodd av hver: 1, 2, 4, 8, 16, 32 og 64.',
+      'Hvert lodd er «på = 1, av = 0»; sett bryterne slik at summen passer nøyaktig til gjenstandens vekt.',
+      'Klar nivåets antall runder på rad (4 / 6 / 8 runder) for å bestå; overbelastes noen av dem, tipper vekten straks, og du feiler på stedet.'
     ]
   },
   'common_denominator': {
@@ -12656,6 +14516,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två bråk visas',
       'Välj deras minsta gemensamma nämnare — mgn, som är de två nämnarnas produkt delad med deras största gemensamma delare',
       'Normal: fyra svarsalternativ, och efter valet visas även de omvandlade bråken; minst 6 rätt av 8 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'To brøker vises.',
+      'Vælg deres mindste fælles nævner (mindste fælles multiplum = de to nævnere ganget sammen ÷ største fælles divisor).',
+      'Normal: fire svarmuligheder, og bagefter vises brøkerne med fælles nævner; få mindst 6 af 8 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'To brøker vises.',
+      'Velg deres minste felles nevner (minste felles multiplum = de to nevnerne ganget sammen ÷ største felles divisor).',
+      'Normal: fire svar, og etterpå vises brøkene med felles nevner; få minst 6 av 8 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'fraction_matcher': {
@@ -12730,6 +14600,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett bråk visas',
       'Välj det bråk bland fyra som är likvärdigt med det, till exempel 1/2 och 2/4',
       'Normal: 8 frågor totalt; minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Én brøk vises.',
+      'Vælg den brøk blandt fire, der har samme værdi (fx 1/2 og 2/4).',
+      'Normal: i alt 8 spørgsmål, få mindst 6 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Én brøk vises.',
+      'Velg den brøken blant fire som har samme verdi (for eksempel 1/2 og 2/4).',
+      'Normal: 8 spørsmål i alt; få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'fractional_pizza': {
@@ -12804,6 +14684,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett bråk ges',
       'Tänd lika många pizzabitar som bråket anger och tryck på ”Bekräfta” för att kontrollera',
       'Antalet rundor beror på svårighetsgraden (Lätt 4 / Normal 6 / Svår 8) — nå gränsen 3, 5 eller 7 rätt för att klara nivån'
+    ],
+    da: [
+      'Opgaven viser en brøk.',
+      'Tænd det antal pizzastykker, brøken angiver, og tryk på «Bekræft» for at afgøre.',
+      'Antallet af spørgsmål afhænger af sværhedsgraden (Let 4 / Normal 6 / Svær 8); du består ved at nå grænsen (3 / 5 / 7).'
+    ],
+    nb: [
+      'Oppgaven viser en brøk.',
+      'Tenk like mange pizzabiter som brøken viser, og trykk på «Bekreft» for å sjekke.',
+      'Antall spørsmål avhenger av vanskelighetsgraden (Lett 4 / Normal 6 / Vanskelig 8); du består ved å nå grensen (3 / 5 / 7).'
     ]
   },
   'inequality_balance_ops': {
@@ -12878,6 +14768,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På varje sida av vågen finns ett uttryck',
       'Jämför dem och välj rätt tecken <, = eller >',
       'Normal: 8 frågor totalt; minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'På hver side af vægten står et regnestykke.',
+      'Sammenlign dem, og vælg det rigtige: <, = eller >.',
+      'Normal: i alt 8 spørgsmål, få mindst 6 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'På hver side av vekten står et regnestykke.',
+      'Sammenlign dem, og velg det riktige: <, = eller >.',
+      'Normal: 8 spørsmål i alt; få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'matrix_multiplier': {
@@ -12952,6 +14852,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två 2×2-matriser A och B visas',
       'Hitta en angiven post i produkten C — raden i A och kolumnen i B markeras',
       'Få 8 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); när klockan når noll misslyckas du'
+    ],
+    da: [
+      'To 2×2-matricer A og B vises.',
+      'Find det angivne element i produktet C – den relevante række i A og kolonne i B fremhæves.',
+      'Få 8 rigtige inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden); når tiden er udløbet, fejler du.'
+    ],
+    nb: [
+      'To 2×2-matriser A og B vises.',
+      'Finn det angitte elementet i produktet C – den relevante raden i A og kolonnen i B utheves.',
+      'Få 8 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden); når klokken når null, feiler du.'
     ]
   },
   'matrix_multiplier_match': {
@@ -13030,6 +14940,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '3 ”A × B”-uttryck står till vänster och 3 produktmatriser i blandad ordning nedanför',
       'Tryck på en till vänster och en till höger — rätt par låses',
       'Slutför 3 tavlor med 3 par var innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ],
+    da: [
+      'Til venstre står 3 «A × B»-udtryk, og nedenfor står 3 produktmatricer i tilfældig rækkefølge.',
+      'Tryk på ét til venstre og ét til højre – et rigtigt par låses fast.',
+      'Fuldfør 3 opgavetavler (hver med 3 par) inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden).'
+    ],
+    nb: [
+      'Til venstre står 3 «A × B»-uttrykk, og nedenfor står 3 produktmatriser i tilfeldig rekkefølge.',
+      'Trykk på ett til venstre og ett til høyre – et riktig par låses fast.',
+      'Fullfør 3 oppgavetavler (hver med 3 par) før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
     ]
   },
   'matrix_reasoning': {
@@ -13108,6 +15028,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 3×3 sifferrutnät med en ruta borttagen',
       'I varje rad räknas det tredje talet fram ur de två första med samma regel',
       'Hitta regeln och fyll i den saknade rutan; få 8 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ],
+    da: [
+      'Et 3×3-talnet, hvor én rude mangler.',
+      'Det tredje tal i hver række beregnes ud fra de to første efter samme regel.',
+      'Find reglen, og udfyld den manglende rude; få 8 rigtige inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden).'
+    ],
+    nb: [
+      'Et 3×3-tallrutenett der én rute mangler.',
+      'Det tredje tallet i hver rad regnes ut fra de to første etter samme regel.',
+      'Finn regelen, og fyll den manglende ruten; få 8 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
     ]
   },
   'modular_clock_arithmetic': {
@@ -13186,6 +15116,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En urtavla pekar på en timme',
       'Vrid framåt eller bakåt ett antal timmar och välj var den landar, modulo 12',
       'Få tillräckligt många rätt för att klara nivån (antalet frågor och tidsgränsen varierar med svårighetsgraden); när klockan når noll misslyckas du'
+    ],
+    da: [
+      'En urskive peger på et bestemt klokkeslæt.',
+      'Drej den frem eller tilbage et antal timer, og vælg, hvor den ender (modulo 12).',
+      'Få nok rigtige for at bestå (antallet af spørgsmål og tidsgrænsen afhænger af sværhedsgraden); når tiden er udløbet, fejler du.'
+    ],
+    nb: [
+      'En urskive peker på et bestemt klokkeslett.',
+      'Drei den frem eller tilbake et antall timer, og velg hvor den ender (modulo 12).',
+      'Få nok riktige for å bestå (antall spørsmål og tidsgrensen avhenger av vanskelighetsgraden); når klokken når null, feiler du.'
     ]
   },
   'modulo_path': {
@@ -13260,6 +15200,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En dold väg löper genom ett 5×5-rutnät, och starten är given',
       'Du får bara gå till en vågrät eller lodrät granne vars värde är exakt +1 högre (efter 8 börjar det om på 0)',
       'Gå hela vägen — 6 rutor ger klarad nivå, 3 felaktiga steg och du misslyckas'
+    ],
+    da: [
+      'Skjult i et 5×5-net løber en sti, og dens start er givet.',
+      'Du må kun gå til et felt op, ned, til venstre eller til højre for dig, hvis værdi er præcis +1 (efter 8 kommer 0).',
+      'Gå hele stien – 6 felter giver bestået, 3 forkerte skridt, og du fejler.'
+    ],
+    nb: [
+      'Skjult i et 5×5-rutenett løper en sti, og starten er gitt.',
+      'Du kan bare gå til en rute opp, ned, til venstre eller til høyre for deg hvis verdi er nøyaktig +1 (etter 8 kommer 0).',
+      'Gå hele stien – 6 ruter gir bestått, 3 feil steg, og du feiler.'
     ]
   },
   'number_bonds_all': {
@@ -13334,6 +15284,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Målet är n, och varje tal från 1 till n förekommer två gånger på planen',
       'Tryck på två brickor — om de summerar till n bildar de ett par och båda tas bort',
       'Hitta alla par för att klara nivån; 3 felaktiga tryck och du misslyckas'
+    ],
+    da: [
+      'Måltallet er n, og hvert tal fra 1 til n står to gange på brættet.',
+      'Tryk på to brikker ad gangen – hvis de summerer til n, danner de et par, og begge fjernes.',
+      'Find alle parringerne for at bestå; 3 forkerte tryk, og du fejler.'
+    ],
+    nb: [
+      'Måltallet er n, og hvert tall fra 1 til n står to ganger på brettet.',
+      'Trykk på to brikker om gangen – hvis de summerer til n, danner de et par, og begge fjernes.',
+      'Finn alle parringene for å bestå; 3 feiltrykk, og du feiler.'
     ]
   },
   'pattern_sequence_draw': {
@@ -13408,6 +15368,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 3×3-rutnät numrerat från 1 till 9',
       'Börja på 1 och gå framåt k rutor varje gång (förbi 9 börjar det om på 1) — tryck på rutorna i den ordningen',
       'Tänd alla 9 i ordning för att klara nivån; 3 felaktiga tryck och du misslyckas'
+    ],
+    da: [
+      'Et 3×3-net nummereret fra 1 til 9.',
+      'Start ved 1, og ryk hver gang k felter frem (efter 9 går du til 1); tryk på felterne i den rækkefølge.',
+      'Tænd alle 9 i rækkefølge for at bestå; 3 forkerte tryk, og du fejler.'
+    ],
+    nb: [
+      'Et 3×3-rutenett nummerert fra 1 til 9.',
+      'Start ved 1, og flytt deg hver gang k ruter frem (etter 9 går du til 1); trykk på rutene i den rekkefølgen.',
+      'Tenk alle 9 i rekkefølge for å bestå; 3 feiltrykk, og du feiler.'
     ]
   },
   'percentage_shopping': {
@@ -13482,6 +15452,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En varas ordinarie pris och en rabatt visas',
       'Räkna ut reapriset och välj det bland 4 alternativ',
       'Normal: 6 varor totalt; minst 5 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'På skærmen vises en vares oprindelige pris og en rabat.',
+      'Beregn udsalgsprisen, og vælg den blandt 4 valgmuligheder.',
+      'Normal: i alt 6 varer, få mindst 5 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'På skjermen vises en vares opprinnelige pris og en rabatt.',
+      'Regn ut salgsprisen, og velg den blant 4 alternativer.',
+      'Normal: 6 varer i alt; få minst 5 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'prime_factor_trees': {
@@ -13556,6 +15536,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett sammansatt tal ska brytas ned i primfaktorer',
       'Välj varje gång ett primtal som delar det och fortsätt ända till botten',
       'Normal: dela 4 av de 5 faktorträden rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Et sammensat tal på skærmen skal splittes helt op i primfaktorer.',
+      'Vælg hver gang et primtal, der går op i det, og fortsæt til bunden.',
+      'Normal: split 4 af de 5 faktortræer rigtigt for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Et sammensatt tall på skjermen skal splittes helt opp i primfaktorer.',
+      'Velg hver gang et primtall som går opp i det, og fortsett til bunnen.',
+      'Normal: splitt 4 av de 5 faktortrærne riktig for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'prime_gap_hunt': {
@@ -13630,6 +15620,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hitta skillnaden mellan två intilliggande primtal',
       'Till exempel är 7 och 11 4 isär',
       'Normal: 10 frågor totalt; minst 7 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Find forskellen mellem to naboprimtal.',
+      'For eksempel er der 4 mellem 7 og 11.',
+      'Normal: i alt 10 spørgsmål, få mindst 7 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Finn forskjellen mellom to naboprimtall.',
+      'For eksempel er det 4 mellom 7 og 11.',
+      'Normal: 10 spørsmål i alt; få minst 7 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'prime_hunter': {
@@ -13704,6 +15704,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 5×5 sifferrutnät',
       'Tryck bort alla primtal i det och akta dig för att träffa ett sammansatt tal',
       'Klara 2 rundor för att klara nivån (antalet rundor varierar med svårighetsgraden: 2 / 3 / 4)'
+    ],
+    da: [
+      'Et 5×5-talnet.',
+      'Tryk alle primtal væk i det, og pas på ikke at ramme et sammensat tal.',
+      'Klar 2 runder for at bestå (antallet af runder afhænger af sværhedsgraden: 2 / 3 / 4).'
+    ],
+    nb: [
+      'Et 5×5-tallrutenett.',
+      'Trykk bort alle primtallene i det, og pass på ikke å treffe et sammensatt tall.',
+      'Klar 2 runder for å bestå (antall runder avhenger av vanskelighetsgraden: 2 / 3 / 4).'
     ]
   },
   'pythagorean_triple_builder': {
@@ -13778,6 +15788,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bygg en pytagoreisk trippel — tre sidor som uppfyller a² + b² = c²',
       'Sätt ihop de sidlängder som uppgiften efterfrågar',
       'Antalet rundor beror på svårighetsgraden (Lätt 4 / Normal 6 / Svår 8); nå gränsen 3, 5 eller 7 lösta för att klara nivån'
+    ],
+    da: [
+      'Du skal konstruere en pythagoræisk tripel – tre sider, der opfylder a² + b² = c².',
+      'Sæt de tre sidelængder sammen, som opgaven kræver.',
+      'Runderne afhænger af sværhedsgraden (Let 4 / Normal 6 / Svær 8); du består ved at nå grænsen på 3 / 5 / 7.'
+    ],
+    nb: [
+      'Du skal konstruere en pytagoreisk trippel – tre sider som oppfyller a² + b² = c².',
+      'Sett sammen de tre sidelengdene som oppgaven krever.',
+      'Rundene avhenger av vanskelighetsgraden (Lett 4 / Normal 6 / Vanskelig 8); du består ved å nå grensen på 3 / 5 / 7.'
     ]
   },
   'radical_roots': {
@@ -13852,6 +15872,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Förenkla ett rotuttryck √n till formen a√b',
       'Du måste bryta ut alla kvadratfaktorer ur n',
       'Normal: 8 frågor totalt; minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Forenkl en rod √n til formen a√b.',
+      'Du skal trække alle kvadratfaktorer ud af n.',
+      'Normal: i alt 8 spørgsmål, få mindst 6 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Forenkle en rot √n til formen a√b.',
+      'Du må trekke alle kvadrattallfaktorer ut av n.',
+      'Normal: 8 spørsmål i alt; få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'roman_arithmetic': {
@@ -13926,6 +15956,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett räkneexempel skrivet med romerska siffror',
       'Räkna ut resultatet eller välj rätt svar i romerska siffror',
       'Normal: 8 frågor totalt; minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'På skærmen står et regnestykke skrevet med romertal.',
+      'Beregn resultatet, eller vælg det rigtige romertal som svar.',
+      'Normal: i alt 8 spørgsmål, få mindst 6 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'På skjermen står et regnestykke skrevet med romertall.',
+      'Regn ut resultatet, eller velg det riktige romertallet som svar.',
+      'Normal: 8 spørsmål i alt; få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'sequence_sleuth': {
@@ -14000,6 +16040,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'De fem första termerna i en följd visas',
       'Hitta regeln bakom dem och räkna ut den sjätte',
       'Antalet frågor varierar med svårighetsgraden (8 på Normal); cirka 70% rätt krävs för att klara nivån'
+    ],
+    da: [
+      'De første fem led i en følge er stillet op på række.',
+      'Find reglen bag dem, og udled det sjette led.',
+      'Antallet af spørgsmål afhænger af sværhedsgraden (8 på Normal); omkring 70 % rigtige giver bestået.'
+    ],
+    nb: [
+      'De første fem leddene i en følge er stilt opp på rad.',
+      'Finn regelen bak dem, og utled det sjette leddet.',
+      'Antall spørsmål avhenger av vanskelighetsgraden (8 på Normal); rundt 70 % riktige gir bestått.'
     ]
   },
   'sequence_stack': {
@@ -14074,6 +16124,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En följd visas redan uppstaplad',
       'Välj nästa term bland 4 kandidater (regeln är aritmetisk eller geometrisk)',
       'Stapla alla 8 nivåer för att klara nivån; 3 misstag och du misslyckas'
+    ],
+    da: [
+      'Skærmen viser en følge, der allerede er stablet op.',
+      'Vælg det næste led blandt 4 kandidater (reglen er aritmetisk eller geometrisk).',
+      'Stabl alle 8 niveauer for at bestå; 3 fejl, og du fejler.'
+    ],
+    nb: [
+      'Skjermen viser en følge som allerede er stablet opp.',
+      'Velg det neste leddet blant 4 kandidater (regelen er aritmetisk eller geometrisk).',
+      'Stable alle 8 nivåene for å bestå; 3 feil, og du feiler.'
     ]
   },
   'set_theory_venn': {
@@ -14148,6 +16208,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två mängder A och B ges tillsammans med ett tal',
       'Avgör var det hamnar: bara i A, bara i B, i båda eller i ingendera',
       'Normal: 8 frågor totalt; minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Mængderne A og B og et tal er givet.',
+      'Afgør, hvor tallet hører hjemme: kun i A, kun i B, i begge eller i ingen af dem.',
+      'Normal: i alt 8 spørgsmål, få mindst 6 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Mengdene A og B og et tall er gitt.',
+      'Avgjør hvor tallet hører hjemme: bare i A, bare i B, i begge eller i ingen av dem.',
+      'Normal: 8 spørsmål i alt; få minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'sum_pyramid': {
@@ -14222,6 +16292,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Den nedersta raden med 4 tal är given',
       'Fyll pyramiden uppåt — varje ruta är summan av de två rutorna under den',
       'Fyll alla 6 rutor rätt för att klara nivån; 3 misstag och du misslyckas'
+    ],
+    da: [
+      'Bundrækken med 4 tal er givet.',
+      'Udfyld pyramiden nedefra og op – hvert felt er summen af de to tal lige under det.',
+      'Udfyld alle 6 felter rigtigt for at bestå; 3 fejl, og du fejler.'
+    ],
+    nb: [
+      'Bunnraden med 4 tall er gitt.',
+      'Fyll pyramiden nedenfra og opp – hver rute er summen av de to tallene rett under den.',
+      'Fyll alle 6 rutene riktig for å bestå; 3 feil, og du feiler.'
     ]
   },
   'target_10': {
@@ -14296,6 +16376,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 4×5 sifferrutnät',
       'Tryck på två brickor som tillsammans blir exakt 10 för att rensa dem',
       'Rensa alla innan tiden tar slut för att klara nivån (tidsgränsen varierar med svårighetsgraden); är brickor kvar när tiden tar slut misslyckas du'
+    ],
+    da: [
+      'Et 4×5-net af tal.',
+      'Tryk på to brikker, der summerer til præcis 10, for at fjerne dem.',
+      'Fjern dem alle inden tiden løber ud for at bestå (tidsgrænsen afhænger af sværhedsgraden); er der brikker tilbage, når tiden er gået, fejler du.'
+    ],
+    nb: [
+      'Et 4×5-rutenett av tall.',
+      'Trykk på to brikker som summerer til nøyaktig 10, for å fjerne dem.',
+      'Fjern alle innen tiden går ut for å bestå (tidsgrensen avhenger av vanskelighetsgraden); er det brikker igjen når tiden er ute, feiler du.'
     ]
   },
   'unit_converter_pro': {
@@ -14370,6 +16460,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett värde med en enhet ges',
       'Välj det korrekt omvandlade resultatet bland 4 alternativ',
       'Normal: 10 frågor totalt; minst 8 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'En værdi med en enhed vises.',
+      'Vælg det korrekt omregnede resultat blandt 4 valgmuligheder.',
+      'Normal: i alt 10 spørgsmål, få mindst 8 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'En verdi med en enhet vises.',
+      'Velg det korrekt omregnede resultatet blant 4 alternativer.',
+      'Normal: 10 spørsmål i alt; få minst 8 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'vector_dot_product': {
@@ -14444,6 +16544,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två vektorer ges, antingen i 2D eller 3D',
       'Beräkna deras skalärprodukt',
       'Normal: välj bland 4 alternativ; 8 frågor, minst 6 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'To vektorer er givet (2D eller 3D).',
+      'Beregn deres prikprodukt.',
+      'Normal: vælg blandt 4 valgmuligheder; i alt 8 spørgsmål, få mindst 6 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'To vektorer er gitt (2D eller 3D).',
+      'Regn ut prikkproduktet deres.',
+      'Normal: velg blant 4 alternativer; 8 spørsmål, minst 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'vector_grid_alignment': {
@@ -14518,6 +16628,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En startruta och en målruta är markerade på ett rutnät',
       'Tryck på pilarna och gå lika många steg som vektorn (dx, dy) anger för att föra in punkten i målrutan',
       'Rikta in alla 5 vektorer för att klara nivån; tar stegen slut i en runda innan du är klar misslyckas du'
+    ],
+    da: [
+      'På et gitter er et startpunkt og et målfelt markeret.',
+      'Brug piletasterne til at gå så mange skridt som vektoren (dx, dy), så punktet havner i målfeltet.',
+      'Få alle 5 vektorer justeret for at bestå; løber en runde tør for skridt, før du er i mål, fejler du.'
+    ],
+    nb: [
+      'På et rutenett er et startpunkt og en målrute markert.',
+      'Bruk piltastene til å gå så mange steg som vektoren (dx, dy), slik at punktet havner i målruten.',
+      'Få alle 5 vektorene justert for å bestå; går en runde tom for steg før du er i mål, feiler du.'
     ]
   },
   'vektor_vector': {
@@ -14592,6 +16712,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två vektorer i planet ges',
       'Beräkna a ± b och välj rätt komponenter bland fyra kandidater',
       'Antalet frågor varierar med svårighetsgraden (8 på Normal); få över 600 poäng för att klara nivån'
+    ],
+    da: [
+      'To plane vektorer er givet.',
+      'Beregn a ± b, og vælg de rigtige komponenter blandt fire kandidater.',
+      'Antallet af spørgsmål afhænger af sværhedsgraden (8 på Normal); få over 600 point for at bestå.'
+    ],
+    nb: [
+      'To plane vektorer er gitt.',
+      'Regn ut a ± b, og velg de riktige komponentene blant fire kandidater.',
+      'Antall spørsmål avhenger av vanskelighetsgraden (8 på Normal); få over 600 poeng for å bestå.'
     ]
   },
   'venn_numbers': {
@@ -14666,6 +16796,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två mängder: A innehåller tal som är delbara med 3, B innehåller jämna tal',
       'Tryck in varje tal i den region där det hör hemma',
       'Placera alla 6 rätt med högst 3 misstag för att klara nivån'
+    ],
+    da: [
+      'To mængder: A er de tal, der er delelige med 3, og B er de lige tal.',
+      'Træk hvert tal hen i det område, det hører til.',
+      'Placer alle 6 tal rigtigt med højst 3 fejl for at bestå.'
+    ],
+    nb: [
+      'To mengder: A er tallene som er delelige med 3, og B er partallene.',
+      'Dra hvert tall inn i området det hører til.',
+      'Plasser alle 6 tallene riktig med høyst 3 feil for å bestå.'
     ]
   },
   'associative_pairs': {
@@ -14740,6 +16880,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett ord visas på skärmen',
       'Välj det ord bland fyra som hör ihop med det — en associationskoppling, som penna och papper',
       'Antalet frågor varierar med svårighetsgraden (8 på Normal); få 600 poäng eller mer för att klara nivån'
+    ],
+    da: [
+      'På skærmen vises ét ord.',
+      'Vælg det ord blandt fire, der danner et par med det – en associativ forbindelse, som «pen» og «papir».',
+      'Antallet af spørgsmål afhænger af sværhedsgraden (8 på Normal); få over 600 point for at bestå.'
+    ],
+    nb: [
+      'På skjermen vises ett ord.',
+      'Velg det ordet blant fire som danner et par med det – en assosiativ forbindelse, som «penn» og «papir».',
+      'Antall spørsmål avhenger av vanskelighetsgraden (8 på Normal); få over 600 poeng for å bestå.'
     ]
   },
   'attentional_blink': {
@@ -14814,6 +16964,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En följd av tecken blinkar förbi ett i taget',
       'Exakt ett av dem är en siffra — klura ut vilken',
       'Normal: minst 4 rätt av 5 rundor för att klara nivån, och varje runda går 40 ms snabbare; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'En række tegn glimter forbi ét ad gangen.',
+      'Præcis ét af dem er et ciffer – find ud af, hvilket.',
+      'Normal: få mindst 4 af 5 runder rigtige for at bestå, og for hver runde går intervallet 40 ms hurtigere; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'En rekke tegn glimter forbi ett om gangen.',
+      'Nøyaktig ett av dem er et siffer – finn ut hvilket.',
+      'Normal: få minst 4 av 5 runder riktige for å bestå, og for hver runde blir intervallet 40 ms raskere; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'card_counting_memory': {
@@ -14888,6 +17048,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 kort blinkar förbi snabbt, och ett av dem visas två gånger',
       'Efteråt trycker du på kortet som upprepades',
       'Normal: minst 6 rätt av 8 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      '8 kort glimter hurtigt forbi, og 1 af dem vises 2 gange.',
+      'Når de er væk, trykker du på det kort, der blev gentaget.',
+      'Normal: få mindst 6 af 8 runder rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      '8 kort glimter raskt forbi, og 1 av dem vises 2 ganger.',
+      'Når de er borte, trykker du på kortet som ble gjentatt.',
+      'Normal: få minst 6 av 8 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'change_blindness': {
@@ -14962,6 +17132,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 3×3-rutnät blinkar i 1.3 sekunder så att du kan memorera det',
       'När skärmen vänds och bilden visas igen har en ruta i hemlighet bytts ut',
       'Normal: peka ut vilken ruta som byttes — minst 4 rätt av 6 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Et 3×3-net glimter i 1,3 sekunder, så du kan huske det.',
+      'Efter at billedet vender, kommer det frem igen med én rude lydløst byttet ud.',
+      'Normal: peg på den rude, der blev ændret; få mindst 4 af 6 runder rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Et 3×3-rutenett glimter i 1,3 sekunder så du kan huske det.',
+      'Etter at bildet snus, kommer det tilbake med én rute stille og rolig byttet ut.',
+      'Normal: pek på hvilken rute som ble endret; få minst 4 av 6 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'conjunction_search': {
@@ -15036,6 +17216,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hitta målet i ett fält där både färg och form varierar',
       'Båda egenskaperna måste stämma — att bara titta på en lurar dig',
       'Klara nivåns antal rundor i rad (4 / 6 / 8); 3 felaktiga tryck och du förlorar'
+    ],
+    da: [
+      'Find målet i et felt, hvor både farve og form varierer.',
+      'Både farve og form skal stemme – ser du kun på én af dem, bliver du snydt.',
+      'Klar trinnets antal runder i træk (4 / 6 / 8 runder) for at bestå; 3 forkerte tryk, og du taber.'
+    ],
+    nb: [
+      'Finn målet i et felt der både farge og form varierer.',
+      'Både farge og form må stemme – ser du bare på én av dem, blir du lurt.',
+      'Klar nivåets antall runder på rad (4 / 6 / 8 runder) for å bestå; 3 feiltrykk, og du taper.'
     ]
   },
   'corsi_blocks': {
@@ -15110,6 +17300,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Block tänds en efter en',
       'Tryck tillbaka dem i samma ordning — framlänges, inte baklänges',
       'Repetera en följd på 6 rätt för att klara nivån; tar dina 2 liv slut misslyckas du'
+    ],
+    da: [
+      'Blokkene lyser op ét ad gangen.',
+      'Tryk dem tilbage i samme rækkefølge (forlæns, ikke baglæns).',
+      'Gentag en serie på 6 rigtigt for at bestå; mister du dine 2 liv, fejler du.'
+    ],
+    nb: [
+      'Blokkene lyser opp ett om gangen.',
+      'Trykk dem tilbake i samme rekkefølge (forlengs, ikke baklengs).',
+      'Gjenta en serie på 6 riktig for å bestå; mister du de 2 livene, feiler du.'
     ]
   },
   'counting_span': {
@@ -15184,6 +17384,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Räkna och minns samtidigt: varje kort har ett antal gula prickar — räkna dem först',
       'När alla kort är klara återger du varje antal i ordning',
       'Normal: allt rätt upp till 5 kort ger klarad nivå; tar dina 2 liv slut misslyckas du; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Tæl og husk på én gang: hvert kort har et antal gule prikker – tæl dem først.',
+      'Når alle kort er gennemgået, skal du huske antallet på hvert kort i rækkefølge.',
+      'Normal: alt rigtigt op til 5 kort for at bestå; mister du dine 2 liv, fejler du; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Tell og husk samtidig: hvert kort har et antall gule prikker – tell dem først.',
+      'Når alle kortene er ferdige, må du huske antallet på hvert kort i rekkefølge.',
+      'Normal: alt riktig opptil 5 kort for å bestå; mister du de 2 livene, feiler du; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'd2_attention': {
@@ -15258,6 +17468,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett strykningstest: tryck på alla ”d” som har exakt två små streck bland tecknen på skärmen',
       'Rör inte tecken med fel antal streck eller fel bokstav',
       'Hitta alla 6 mål innan tiden tar slut (tidsgränsen varierar med svårighetsgraden); när tiden tar slut misslyckas du'
+    ],
+    da: [
+      'En annulleringstest: tryk på alle «d»-er med præcis to små streger på en skærm fuld af tegn.',
+      'Bogstaver med det forkerte antal streger eller det forkerte bogstav må ikke trykkes på.',
+      'Find alle 6 mål inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden); når tiden er gået, fejler du.'
+    ],
+    nb: [
+      'En kanselleringstest: trykk på alle «d»-er med nøyaktig to små merker på en skjerm full av tegn.',
+      'Bokstaver med feil antall merker eller feil bokstav må ikke trykkes på.',
+      'Finn alle 6 målene før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden); når tiden er ute, feiler du.'
     ]
   },
   'delayed_match_sample': {
@@ -15332,6 +17552,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Studera en provfigur en kort stund',
       'Efter en kort fördröjning väljer du samma figur bland 4',
       'Normal: minst 6 rätt av 8 för att klara nivån; 3 fel svar och du misslyckas; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Se et stykke tid på en prøvefigur.',
+      'Efter en kort pause skal du pege netop den figur ud blandt 4 figurer.',
+      'Normal: få mindst 6 af 8 rigtige for at bestå; 3 forkerte svar, og du taber; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Se et øyeblikk på en prøvefigur.',
+      'Etter en kort pause skal du peke ut akkurat den figuren blant 4 figurer.',
+      'Normal: få minst 6 av 8 riktige for å bestå; 3 gale svar, og du taper; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'divided_attention': {
@@ -15406,6 +17636,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två teckenflöden ändras samtidigt, till vänster och höger',
       'Tryck på den sida som visar 🎯',
       'Minst 7 träffar och högst 2 falsklarm för att klara nivån (antalet takter varierar med svårighetsgraden)'
+    ],
+    da: [
+      'To strømme af symboler til venstre og højre skifter samtidig.',
+      'På den side, hvor 🎯 dukker op, skal du trykke.',
+      'Du består med mindst 7 træffere og højst 2 falske alarmer (antallet af takter afhænger af sværhedsgraden).'
+    ],
+    nb: [
+      'To strømmer av symboler til venstre og høyre skifter samtidig.',
+      'På den siden hvor 🎯 dukker opp, skal du trykke.',
+      'Du består med minst 7 treff og høyst 2 falske alarmer (antall takter avhenger av vanskelighetsgraden).'
     ]
   },
   'dnms': {
@@ -15480,6 +17720,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memorera en uppsättning provfigurer',
       'Välj sedan bland alternativen den som du inte nyss har sett',
       'Normal: minst 5 rätt av 6 rundor för att klara nivån, med fler provfigurer för varje runda; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Husk først et sæt prøvefigurer.',
+      'Vælg derefter den blandt valgmulighederne, som du ikke lige har set.',
+      'Normal: få mindst 5 af 6 runder rigtige for at bestå, og antallet af prøver vokser for hver runde; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Husk først et sett med prøvefigurer.',
+      'Velg deretter den blant alternativene som du ikke nettopp har sett.',
+      'Normal: få minst 5 av 6 runder riktige for å bestå, og antallet av prøver vokser for hver runde; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'double_n_back': {
@@ -15554,6 +17804,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två kanaler följs samtidigt — en för positioner och en för bokstäver',
       'Var och en måste jämföras med vad den var N steg tidigare',
       'Med N = 2 krävs minst 15 rätt av 20 bedömningar för att klara nivån'
+    ],
+    da: [
+      'To kanaler følges samtidig: én for placeringer og én for bogstaver.',
+      'Hver kanal skal sammenlignes med det, den var N skridt tidligere, for at se, om det er ens.',
+      'Med N = 2 består du, hvis du får mindst 15 af 20 vurderinger rigtige.'
+    ],
+    nb: [
+      'To kanaler følges samtidig: én for posisjoner og én for bokstaver.',
+      'Hver kanal må sammenlignes med det den var N steg tidligere, for å se om det er likt.',
+      'Med N = 2 består du hvis du får minst 15 av 20 vurderinger riktige.'
     ]
   },
   'dual_coding': {
@@ -15628,6 +17888,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ord visas tillsammans med bilder — kom ihåg båda kanalerna samtidigt',
       'Efteråt får du ett ord och ska hitta dess bild',
       '6 frågor totalt; minst 5 rätt för att klara nivån'
+    ],
+    da: [
+      'Ord og billeder vises sammen, og du skal huske begge kanaler.',
+      'Derefter får du et ord og skal finde dets billede.',
+      'I alt 6 spørgsmål; få mindst 5 rigtige for at bestå.'
+    ],
+    nb: [
+      'Ord og bilder vises sammen, og du må huske begge kanalene.',
+      'Deretter får du et ord og skal finne bildet som hører til.',
+      '6 spørsmål i alt; få minst 5 riktige for å bestå.'
     ]
   },
   'dual_task_memory': {
@@ -15702,6 +17972,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memorera 4 siffror först',
       'Sedan avbryts du av huvudräkning — håll kvar de 4 siffrorna medan du räknar',
       'Normal: återge siffrorna till slut; över 3 rundor (12 siffror) krävs minst 9 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Husk først 4 cifre.',
+      'Undervejs brydes der ind med hovedregning, og du skal regne, mens du holder fast i de 4 cifre.',
+      'Normal: husk cifrene til sidst; 3 runder med i alt 12 cifre – få mindst 9 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Husk 4 sifre først.',
+      'Underveis bryter hoderegning inn, og du må regne mens du holder fast på de 4 sifrene.',
+      'Normal: husk sifrene til slutt; 3 runder med til sammen 12 sifre – få minst 9 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'event_timeline_memory': {
@@ -15776,6 +18056,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flera händelser dyker upp i ordning, en efter en',
       'Sedan blandas de och du ska trycka tillbaka dem i ursprunglig ordning',
       'Antalet rundor varierar med svårighetsgraden (3 på Normal); minst 2 rundor rätt krävs — en runda räknas bara om alla 4 händelser kommer i rätt ordning'
+    ],
+    da: [
+      'Flere begivenheder dukker op i rækkefølge, én efter én.',
+      'Derefter blandes de, og du skal trykke dem tilbage i den oprindelige rækkefølge.',
+      'Antallet af runder afhænger af sværhedsgraden (3 på Normal); få mindst 2 runder rigtige – en runde tæller kun, hvis alle 4 begivenheder er i den rigtige rækkefølge.'
+    ],
+    nb: [
+      'Flere hendelser dukker opp i rekkefølge, én etter én.',
+      'Deretter stokkes de, og du må trykke dem tilbake i den opprinnelige rekkefølgen.',
+      'Antall runder avhenger av vanskelighetsgraden (3 på Normal); få minst 2 runder riktige – en runde teller bare hvis alle 4 hendelsene er i riktig rekkefølge.'
     ]
   },
   'face_name_association': {
@@ -15850,6 +18140,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memorera först namnen på 6 ansikten',
       'Sedan visas varje ansikte och du ska para ihop det med rätt namn',
       'Minst 5 rätt av 6 för att klara nivån'
+    ],
+    da: [
+      'Husk først navnene på 6 ansigter.',
+      'Derefter vises ansigterne ét ad gangen, og du skal parre hvert med det rigtige navn.',
+      'Få mindst 5 af 6 rigtige for at bestå.'
+    ],
+    nb: [
+      'Husk først navnene på 6 ansikter.',
+      'Deretter vises ansiktene ett om gangen, og du må pare hvert med det riktige navnet.',
+      'Få minst 5 av 6 riktige for å bestå.'
     ]
   },
   'face_trait_association': {
@@ -15924,6 +18224,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memorera först egenskapen som hör till vart och ett av de 6 ansiktena — till exempel en yrkes- eller hobbyetikett',
       'Titta sedan på ett ansikte och minns vilken egenskap som hör till det',
       'Minst 5 rätt av 6 för att klara nivån'
+    ],
+    da: [
+      'Husk først hvert af 6 ansigters «træk» (fx et job- eller hobby-label).',
+      'Derefter ser du et ansigt og skal huske, hvilket træk der hører til.',
+      'Få mindst 5 af 6 rigtige for at bestå.'
+    ],
+    nb: [
+      'Husk først hvert av 6 ansikters «trekk» (for eksempel en jobb- eller hobbyetikett).',
+      'Deretter ser du et ansikt og må huske hvilket trekk som hører til.',
+      'Få minst 5 av 6 riktige for å bestå.'
     ]
   },
   'feature_matrix_recall': {
@@ -15998,6 +18308,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '3 röda och 3 blå rutor tänds på ett 4×4-rutnät',
       'När de har dolts trycker du bara på den färg du blev tillfrågad om',
       'Alla dina 3 val måste vara rätt för att klara nivån'
+    ],
+    da: [
+      'På et 4×4-net lyser 3 røde og 3 blå felter op.',
+      'Når de er skjult, skal du kun trykke på den farve, du blev bedt om.',
+      'Alle 3 valgte felter skal være rigtige for at bestå.'
+    ],
+    nb: [
+      'På et 4×4-rutenett lyser 3 røde og 3 blå ruter opp.',
+      'Når de er skjult, skal du bare trykke på den fargen du ble bedt om.',
+      'Alle 3 valgte rutene må være riktige for å bestå.'
     ]
   },
   'flanker_test': {
@@ -16072,6 +18392,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En rad pilar visas — bara den i mitten är ditt mål',
       'Pilarna vid sidan kan peka åt samma håll eller åt motsatt håll — strunta i dem',
       'Normal: minst 11 rätt av 12 och en medelreaktion under 900 ms för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'En række pile vises, og kun pilen i midten er målet.',
+      'Pilene på siderne kan pege samme vej eller modsat – dem skal du ignorere.',
+      'Normal: du består med mindst 11 af 12 rigtige og en gennemsnitlig reaktion under 900 ms; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'En rekke piler vises, og bare pilen i midten er målet.',
+      'Pilene på sidene kan peke samme vei eller motsatt – dem skal du ignorere.',
+      'Normal: du består med minst 11 av 12 riktige og en gjennomsnittlig reaksjon under 900 ms; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'frequency_tap': {
@@ -16150,6 +18480,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på skivan i takt med en 100 BPM-takt',
       'Sikta på slaget — systemet registrerar ditt tidsfel vid varje tryck',
       'Normal: minst 16 träffar av 20 slag för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Tryk på skiven i takt med en 100 BPM-rytme.',
+      'Prøv at ramme slaget så præcist som muligt – systemet registrerer din fejl ved hvert tryk.',
+      'Normal: få mindst 16 træffere ud af 20 slag for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Trykk på skiven i takt med en 100 BPM-rytme.',
+      'Prøv å treffe slaget så presist som mulig – systemet registrerer feilen din ved hvert trykk.',
+      'Normal: få minst 16 treff av 20 slag for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'ghost_tap': {
@@ -16224,6 +18564,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett spöke blinkar till någonstans på ett 4×4-rutnät',
       'Tryck på det medan det är kvar — och det går allt snabbare längre fram',
       'Antalet spöken beror på svårighetsgraden (11 / 15 / 20); fånga cirka 80% för att klara nivån'
+    ],
+    da: [
+      'På et 4×4-net glimter et spøgelse kort forbi.',
+      'Tryk på det, mens det stadig er der – jo længere du kommer, jo hurtigere glimter det.',
+      'Antallet af spøgelser afhænger af sværhedsgraden (11 / 15 / 20); fang omkring 80 %, og du består.'
+    ],
+    nb: [
+      'På et 4×4-rutenett glimter et spøkelse kort forbi.',
+      'Trykk på det mens det fortsatt er der – jo lenger du kommer, jo raskere glimter det.',
+      'Antall spøkelser avhenger av vanskelighetsgraden (11 / 15 / 20); fang rundt 80 %, og du består.'
     ]
   },
   'grocery_list': {
@@ -16298,6 +18648,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memorera först en inköpslista',
       'Svara sedan på en fråga i taget: fanns den här saken på listan?',
       'Antalet rundor varierar med svårighetsgraden (3 på Normal); minst 75% rätt för att klara nivån'
+    ],
+    da: [
+      'Husk først en indkøbsliste.',
+      'Derefter svarer du spørgsmål for spørgsmål: stod denne vare på listen?',
+      'Antallet af runder afhænger af sværhedsgraden (3 på Normal); mindst 75 % rigtige giver bestået.'
+    ],
+    nb: [
+      'Husk først en handleliste.',
+      'Deretter svarer du på ett spørsmål om gangen: sto denne varen på listen?',
+      'Antall runder avhenger av vanskelighetsgraden (3 på Normal); minst 75 % riktige gir bestått.'
     ]
   },
   'mandala_recall': {
@@ -16372,6 +18732,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Färgade rutor lyser i 2 sekunder och släcks sedan',
       'Tryck tillbaka alla rutor som var tända, ur minnet',
       'Klara nivåns antal rundor i rad (3 / 4 / 5); ett enda misstag och du förlorar'
+    ],
+    da: [
+      'Farvede felter lyser i 2 sekunder og slukkes derefter.',
+      'Tryk alle de felter, der har været tændt, tilbage efter hukommelsen.',
+      'Klar trinnets antal runder i træk (3 / 4 / 5 runder) for at bestå; én eneste fejl, og du taber.'
+    ],
+    nb: [
+      'Fargede ruter lyser i 2 sekunder og slukkes deretter.',
+      'Trykk alle rutene som har vært tent, tilbake etter hukommelsen.',
+      'Klar nivåets antall runder på rad (3 / 4 / 5 runder) for å bestå; én eneste feil, og du taper.'
     ]
   },
   'memory_matrix': {
@@ -16446,6 +18816,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En grupp rutor blinkar till en gång',
       'Tryck tillbaka alla ur minnet',
       'Klara 5 rundor för att vinna; 3 felaktiga tryck och du misslyckas'
+    ],
+    da: [
+      'Et sæt felter blinker én gang.',
+      'Tryk dem alle tilbage efter hukommelsen.',
+      'Klar 5 runder for at bestå; 3 forkerte tryk, og du fejler.'
+    ],
+    nb: [
+      'Et sett med ruter blinker én gang.',
+      'Trykk dem alle tilbake etter hukommelsen.',
+      'Klar 5 runder for å bestå; 3 feiltrykk, og du feiler.'
     ]
   },
   'multiple_object_tracking': {
@@ -16520,6 +18900,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Några punkter lyser kort — de är målen du ska hålla koll på',
       'När markeringen försvinner rör de sig bland alla andra punkter',
       'Normal: när allt stannar pekar du ut de ursprungliga målen; minst 2 helt rätta rundor av 3 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Nogle prikker lyser kort op – dem skal du holde øje med.',
+      'Når lyset forsvinder, blander de sig med alle de andre prikker og bevæger sig rundt.',
+      'Normal: peg på de oprindelige mål, når alt stopper; få mindst 2 af 3 runder helt rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Noen prikker lyser kort opp – dem skal du holde øye med.',
+      'Når lyset forsvinner, blander de seg med alle de andre prikkene og beveger seg rundt.',
+      'Normal: pek på de opprinnelige målene når alt stopper; få minst 2 av 3 runder helt riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'n_back': {
@@ -16594,6 +18984,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bokstäver visas en i taget',
       'Avgör varje gång om den aktuella bokstaven matchar den som kom 2 steg tidigare',
       'Normal: 12 försök totalt; minst 9 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Bogstaver dukker op ét ad gangen.',
+      'Afgør hver gang, om det aktuelle bogstav er det samme som 2 skridt tidligere.',
+      'Normal: i alt 12 forsøg, få mindst 9 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Bokstaver dukker opp ett om gangen.',
+      'Avgjør hver gang om den aktuelle bokstaven er lik den fra 2 steg tilbake.',
+      'Normal: 12 forsøk i alt; få minst 9 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'narrative_recall': {
@@ -16668,6 +19068,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Läs en mycket kort berättelse',
       'Efter läsningen svara på detaljfrågor ur minnet — 3 frågor per berättelse',
       'Gränsen beror på svårighetsgraden: Lätt 4 / Normal 5 / Svår 6 rätt (6 frågor finns totalt)'
+    ],
+    da: [
+      'Læs en meget kort historie.',
+      'Svar derefter på detaljerede spørgsmål efter hukommelsen (3 pr. historie).',
+      'Sværhedsgraden bestemmer grænsen: Let 4 spørgsmål / Normal 5 / Svær 6 (i alt kan der svares på 6 spørgsmål).'
+    ],
+    nb: [
+      'Les en veldig kort historie.',
+      'Svar deretter på detaljespørsmål etter hukommelsen (3 per historie).',
+      'Vanskelighetsgraden bestemmer grensen: Lett 4 spørsmål / Normal 5 / Vanskelig 6 (til sammen kan det svares på 6 spørsmål).'
     ]
   },
   'negative_space_detection': {
@@ -16742,6 +19152,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skärmen är fylld av färgblock, men luckorna mellan dem bildar en figur',
       'Känn igen vilken figur som uppstår i det negativa rummet',
       'Antalet rundor beror på svårighetsgraden (Lätt 4 / Normal 6 / Svår 8); nå gränsen 3, 5 eller 7 rätt för att klara nivån'
+    ],
+    da: [
+      'Skærmen er fyldt med farveblokke, men mellemrummene danner en figur.',
+      'Genkend, hvilken figur dette «negative rum» danner.',
+      'Antallet af runder afhænger af sværhedsgraden (Let 4 / Normal 6 / Svær 8); du består ved at nå grænsen (3 / 5 / 7).'
+    ],
+    nb: [
+      'Skjermen er fylt med fargeblokker, men mellomrommene danner en figur.',
+      'Gjenkjenn hvilken figur dette «negative rommet» danner.',
+      'Antall runder avhenger av vanskelighetsgraden (Lett 4 / Normal 6 / Vanskelig 8); du består ved å nå grensen (3 / 5 / 7).'
     ]
   },
   'object_displacement': {
@@ -16816,6 +19236,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '5 föremål ligger i 6 rutor',
       'En täckning blinkar till och en av dem smyger sig till en annan ruta',
       'Normal: peka ut vilken som flyttade sig; minst 6 rätt av 8 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      '5 genstande står i 6 felter.',
+      'Et dække glimter forbi, og én af dem smutter over i et andet felt.',
+      'Normal: peg på, hvem der flyttede sig; få mindst 6 af 8 runder rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      '5 gjenstander står i 6 ruter.',
+      'Et dekke glimter forbi, og én av dem sniker seg over i en annen rute.',
+      'Normal: pek på hvem som flyttet seg; få minst 6 av 8 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'object_shuffle': {
@@ -16890,6 +19320,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Titta först efter vilken låda 💎 ligger under',
       'Lådorna börjar byta plats parvis — håll ögonen på var den hamnar',
       'Normal: minst 6 rätt av 8 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Se først, hvilken æske 💎 ligger under.',
+      'Æskerne begynder at bytte plads to og to – hold hele tiden øje med, hvor den ender.',
+      'Normal: gæt rigtigt i mindst 6 af 8 runder for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Se først hvilken boks 💎 ligger under.',
+      'Boksene begynner å bytte plass to og to – hold hele tiden øye med hvor den ender.',
+      'Normal: gjett riktig i minst 6 av 8 runder for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'operation_span': {
@@ -16964,6 +19404,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En grupp små uppgifter visas i ordning — räkna ut var och en',
       'Kom ihåg varje resultat efter hand',
       'När alla är klara återger du resultaten i ursprunglig ordning; ta dig igenom gruppstorlekarna 2 → 3 → 4 för att klara nivån'
+    ],
+    da: [
+      'En række små opgaver vises i rækkefølge – regn hver enkelt ud.',
+      'Hvert resultat, du regner ud, skal du huske.',
+      'Når alle opgaver er slut, skal du huske resultaterne i den oprindelige rækkefølge; klare sætstørrelserne 2 → 3 → 4 giver bestået.'
+    ],
+    nb: [
+      'En rekke små oppgaver vises i rekkefølge – regn ut hver enkelt.',
+      'Hvert resultat du regner ut, må du huske.',
+      'Når alle oppgavene er ferdige, må du huske resultatene i den opprinnelige rekkefølgen; klare settstørrelsene 2 → 3 → 4 gir bestått.'
     ]
   },
   'peripheral_focus': {
@@ -17038,6 +19488,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Håll blicken fäst på ➕ i mitten av skärmen',
       'Identifiera med ögonvrån symbolen som blinkar till vid sidan',
       'Antalet försök varierar med svårighetsgraden (14 på Normal); cirka 70% rätt krävs för att klara nivån'
+    ],
+    da: [
+      'Hold blikket fast på ➕ midt på skærmen, og lad det ikke flytte sig.',
+      'Brug synsranden til at genkende det symbol, der glimter forbi ude i periferien.',
+      'Antallet af forsøg afhænger af sværhedsgraden (14 på Normal); omkring 70 % rigtige giver bestået.'
+    ],
+    nb: [
+      'Hold blikket festet på ➕ midt på skjermen, og ikke la det flytte seg.',
+      'Bruk sidesynet til å gjenkjenne symbolet som glimter forbi ute i periferien.',
+      'Antall forsøk avhenger av vanskelighetsgraden (14 på Normal); rundt 70 % riktige gir bestått.'
     ]
   },
   'posner_spatial_cueing': {
@@ -17112,6 +19572,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fäst blicken på mittpunkten först',
       'Sedan visas en riktningsledtråd och därefter målet',
       'Normal: tryck så snabbt du kan på den sida där målet dök upp; minst 12 rätt av 16 för att klara nivån (snabbare ger högre poäng); antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Fæst blikket på fikseringspunktet i midten.',
+      'Derefter gives et retningsbestemt hint, og så vises målet.',
+      'Normal: tryk så hurtigt du kan på den side, hvor målet vises; få mindst 12 af 16 rigtige for at bestå (jo hurtigere, jo højere point); antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Fest blikket på fikseringspunktet i midten.',
+      'Deretter gis et retningsbestemt hint, og så vises målet.',
+      'Normal: trykk så raskt du kan på den siden hvor målet vises; få minst 12 av 16 riktige for å bestå (raskere gir høyere poeng); antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'reading_span': {
@@ -17186,6 +19656,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Läs en mening i taget och bedöm om den är begriplig',
       'När en grupp är klar ska du återge nyckelordet i varje mening i ordning',
       'Ta dig igenom gruppstorlekarna 2 → 3 → 4 för att klara nivån; en felaktig bedömning eller fel återgivningsordning ger misslyckande'
+    ],
+    da: [
+      'Læs én sætning ad gangen, og afgør for hver, om den giver mening.',
+      'Når et sæt er læst, skal du huske nøgleordet fra hver sætning i rækkefølge.',
+      'Klare sætstørrelserne 2 → 3 → 4 giver bestået; både en forkert vurdering og en forkert rækkefølge i erindringen giver fejl.'
+    ],
+    nb: [
+      'Les én setning om gangen, og avgjør for hver om den gir mening.',
+      'Når et sett er lest, må du huske nøkkelordet fra hver setning i rekkefølge.',
+      'Klare settstørrelsene 2 → 3 → 4 gir bestått; både feil vurdering og feil rekkefølge i gjenkallingen gir feil.'
     ]
   },
   'relational_memory': {
@@ -17260,6 +19740,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memorera först rundans par (6 par på Normal)',
       'Sedan visas ena halvan och du ska ur minnet trycka på den matchande andra halvan',
       'Antalet frågor varierar med svårighetsgraden (6 på Normal); cirka 80% rätt krävs för att klara nivån'
+    ],
+    da: [
+      'Husk først rundens par (6 på Normal).',
+      'Derefter vises den ene halvdel, og du skal efter hukommelsen trykke på den rigtige anden halvdel.',
+      'Antallet af spørgsmål afhænger af sværhedsgraden (6 på Normal); omkring 80 % rigtige giver bestået.'
+    ],
+    nb: [
+      'Husk først rundens par (6 på Normal).',
+      'Deretter vises den ene halvparten, og du må etter hukommelsen trykke på den riktige andre halvparten.',
+      'Antall spørgsmål avhenger av vanskelighetsgraden (6 på Normal); rundt 80 % riktige gir bestått.'
     ]
   },
   'rhythm_master': {
@@ -17334,6 +19824,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Se först 4 demonstrationer av taktslag och lägg märke till intervallet mellan dem',
       'Slå sedan 4 slag själv med samma intervall',
       'Klara nivån om medelfelet i intervallet inte överstiger 150 ms'
+    ],
+    da: [
+      'Se først 4 demonstrationsslag, og læg mærke til intervallet mellem dem.',
+      'Slå derefter selv 4 slag med samme interval.',
+      'Du består, hvis den gennemsnitlige fejl i intervallet ikke overstiger 150 ms.'
+    ],
+    nb: [
+      'Se først 4 demonstrasjonsslag, og legg merke til intervallet mellom dem.',
+      'Slå deretter selv 4 slag med samme intervall.',
+      'Du består hvis den gjennomsnittlige feilen i intervallet ikke overstiger 150 ms.'
     ]
   },
   'attentional_blink_probe': {
@@ -17408,6 +19908,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En följd av tecken blixtrar förbi med en siffra (T1)',
       'Svara på två saker: vilken siffra var det, och blinkade en ✦-prob efter den?',
       'Antalet rundor varierar med svårighetsgraden (4 rundor, 8 poäng på Normal); få cirka 75% av poängen för att klara nivån'
+    ],
+    da: [
+      'En række tegn glimter hurtigt forbi, og ét af dem er et ciffer (T1).',
+      'Du skal svare på to ting: hvad var det for et ciffer, og glimtede der en «probe ✦» efter det?',
+      'Antallet af runder afhænger af sværhedsgraden (4 runder med i alt 8 point på Normal); få omkring 75 % af pointene for at bestå.'
+    ],
+    nb: [
+      'En rekke tegn glimter raskt forbi, og ett av dem er et siffer (T1).',
+      'Du må svare på to ting: hva var det sifferet, og glimtet det en «sonde ✦» etter det?',
+      'Antall runder avhenger av vanskelighetsgraden (4 runder med til sammen 8 poeng på Normal); få rundt 75 % av poengene for å bestå.'
     ]
   },
   'corsi_backward_span': {
@@ -17482,6 +19992,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Block tänds en efter en',
       'Den här gången trycker du tillbaka dem i omvänd ordning — baklänges, inte framlänges',
       'Klara en följd med längden 5 för att vinna; tar dina 2 liv slut misslyckas du'
+    ],
+    da: [
+      'Blokkene lyser op ét ad gangen.',
+      'Denne gang skal du trykke dem tilbage i omvendt rækkefølge (baglæns, ikke forlæns).',
+      'Gentag en serie på 5 rigtigt for at bestå; mister du dine 2 liv, fejler du.'
+    ],
+    nb: [
+      'Blokkene lyser opp ett om gangen.',
+      'Denne gangen må du trykke dem tilbake i motsatt rekkefølge (baklengs, ikke forlengs).',
+      'Gjenta en serie på 5 riktig for å bestå; mister du de 2 livene, feiler du.'
     ]
   },
   'feature_matrix_recall_all': {
@@ -17556,6 +20076,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 rutor tänds på ett 4×4-rutnät',
       'När de har dolts ska du trycka tillbaka ALLA 6',
       'Alla 6 måste vara exakt rätt för att klara nivån'
+    ],
+    da: [
+      'På et 4×4-net lyser 6 felter op.',
+      'Når de er skjult, skal du trykke alle 6 tilbage.',
+      'Alle 6 felter skal være helt rigtige for at bestå.'
+    ],
+    nb: [
+      'På et 4×4-rutenett lyser 6 ruter opp.',
+      'Når de er skjult, må du trykke alle 6 tilbake.',
+      'Alle 6 rutene må være helt riktige for å bestå.'
     ]
   },
   'memory_palace': {
@@ -17630,6 +20160,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '3 föremål placeras i 9 rutor — memorera var de står',
       'När de försvinner minns du var de stod',
       'Antalet rundor varierar med svårighetsgraden (3 rundor, 9 frågor på Normal); cirka 75% rätt krävs för att klara nivån'
+    ],
+    da: [
+      '3 genstande placeres i 9 felter – husk hvor.',
+      'Når de forsvinder, skal du huske deres placeringer.',
+      'Antallet af runder afhænger af sværhedsgraden (3 runder med 9 spørgsmål på Normal); omkring 75 % rigtige giver bestået.'
+    ],
+    nb: [
+      '3 gjenstander plasseres i 9 ruter – husk hvor.',
+      'Når de forsvinner, må du huske posisjonene deres.',
+      'Antall runder avhenger av vanskelighetsgraden (3 runder med 9 spørsmål på Normal); rundt 75 % riktige gir bestått.'
     ]
   },
   'rule_switcher': {
@@ -17704,6 +20244,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Regeln växlar var 3:e fråga — mellan udda eller jämnt och större eller mindre',
       'Kontrollera vilken regel som gäller innan du svarar',
       'Normal: minst 12 rätt av 15 och en medelreaktion under 1600 ms för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Reglen skifter for hvert 3. spørgsmål og veksler mellem «lige/ulige» og «større/mindre».',
+      'Tjek, hvilken regel der gælder lige nu, før du svarer.',
+      'Normal: bestå med mindst 12 af 15 rigtige og en gennemsnitlig reaktion under 1600 ms; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Regelen bytter for hvert 3. spørsmål og veksler mellom «partall/oddetall» og «større/mindre».',
+      'Sjekk hvilken regel som gjelder akkurat nå, før du svarer.',
+      'Normal: bestå med minst 12 av 15 riktige og en gjennomsnittlig reaksjon under 1600 ms; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'running_memory_span': {
@@ -17778,6 +20328,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Siffror blixtrar förbi en efter en och du måste följa dem hela vägen',
       'I slutet trycker du bara tillbaka de sista N av dem, i ordning',
       'Ta dig igenom längderna 3 → 4 → 5 för att klara nivån'
+    ],
+    da: [
+      'Cifre glimter forbi ét efter ét, og du skal følge med hele vejen.',
+      'Til sidst skal du kun trykke de «sidste N» i rækkefølge.',
+      'Klare spændvidderne 3 → 4 → 5 i træk giver bestået.'
+    ],
+    nb: [
+      'Sifre glimter forbi ett etter ett, og du må henge med hele veien.',
+      'Til slutt må du bare trykke de «siste N» i rekkefølge.',
+      'Klare spennene 3 → 4 → 5 på rad gir bestått.'
     ]
   },
   'sdmt': {
@@ -17852,6 +20412,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Överst på skärmen finns en nyckel där varje symbol hör ihop med en siffra',
       'Använd nyckeln för att omvandla symboler till siffror, en efter en',
       'Få 25 rätt innan tiden tar slut (tidsgränsen varierar med svårighetsgraden)'
+    ],
+    da: [
+      'Øverst på skærmen er en nøgle: hvert symbol svarer til et ciffer.',
+      'Brug nøglen til at oversætte symboler til cifre, det ene spørgsmål efter det andet.',
+      'Få 25 rigtige inden tiden løber ud (tidsgrænsen afhænger af sværhedsgraden).'
+    ],
+    nb: [
+      'Øverst på skjermen er en nøkkel: hvert symbol svarer til et siffer.',
+      'Bruk nøkkelen til å oversette symboler til sifre, det ene spørsmålet etter det andre.',
+      'Få 25 riktige før tiden går ut (tidsgrensen avhenger av vanskelighetsgraden).'
     ]
   },
   'sopt': {
@@ -17926,6 +20496,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Siffrorna 1 till 9 är utspridda på 9 rutor',
       'Tryck på dem i ordning från 1 till 9, och varje runda blandas layouten om',
       'Klara nivåns antal rundor (2 / 3 / 4); 3 felaktiga tryck och du misslyckas'
+    ],
+    da: [
+      'Tallene 1 til 9 ligger tilfældigt fordelt på ni felter.',
+      'Tryk på dem i rækkefølge fra 1 til 9; hver runde blandes placeringen på ny.',
+      'Hold ud i trinnets antal runder (2 / 3 / 4 runder) for at bestå; tre forkerte tryk, og du fejler.'
+    ],
+    nb: [
+      'Tallene 1 til 9 ligger tilfeldig fordelt på ni ruter.',
+      'Trykk på dem i rekkefølge fra 1 til 9; hver runde stokkes plasseringen på nytt.',
+      'Hold ut i nivåets antall runder (2 / 3 / 4 runder) for å bestå; tre feiltrykk, og du feiler.'
     ]
   },
   'spatial_cabinet_memory': {
@@ -18000,6 +20580,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flera föremål visas i 6 rutor i 1.5 sekunder',
       'Sedan döljs de och du får frågan vilken ruta ett visst föremål låg i',
       'Minst 5 rätt av 6 rundor för att klara nivån'
+    ],
+    da: [
+      'Flere genstande vises i seks felter i 1,5 sekund.',
+      'Derefter skjules de, og du bliver spurgt: «Hvilket felt var en bestemt genstand i?»',
+      'Få mindst 5 af 6 runder rigtige for at bestå.'
+    ],
+    nb: [
+      'Flere gjenstander vises i seks ruter i 1,5 sekunder.',
+      'Deretter skjules de, og du blir spurt: «Hvilken rute var en bestemt gjenstand i?»',
+      'Få minst 5 av 6 runder riktige for å bestå.'
     ]
   },
   'spotlight_track': {
@@ -18074,6 +20664,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En ljusfläck rör sig över ett 4×5-rutnät',
       'När den stannar trycker du på rutan där den slutade',
       'Antalet rundor varierar med svårighetsgraden (8 på Normal); cirka 70% rätt krävs för att klara nivån, och för varje runda rör den sig mer'
+    ],
+    da: [
+      'En lysplet bevæger sig rundt i et 4×5-net.',
+      'Når den stopper, skal du trykke på det felt, den endte på.',
+      'Antallet af runder afhænger af sværhedsgraden (8 på Normal); omkring 70 % rigtige giver bestået; jo højere runde, jo mere flytter den.'
+    ],
+    nb: [
+      'En lysflek beveger seg rundt i et 4×5-rutenett.',
+      'Når den stopper, skal du trykke på ruten den endte på.',
+      'Antall runder avhenger av vanskelighetsgraden (8 på Normal); rundt 70 % riktige gir bestått; jo høyere runde, jo mer flytter den.'
     ]
   },
   'staircase_memory': {
@@ -18148,6 +20748,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trappstegen tänds ett i taget och bildar en stigande väg (antalet varierar med svårighetsgraden, 3–7)',
       'När de har slocknat trycker du tillbaka stegen i den ordningen',
       'Både antalet rundor och antalet steg ökar med svårighetsgraden — klara allt; ett fel steg och du misslyckas'
+    ],
+    da: [
+      'Trinnene lyser ét ad gangen og tegner en stigende rute (antallet afhænger af sværhedsgraden, 3–7).',
+      'Når de slukkes, skal du trykke på trinnene tilbage i den rækkefølge.',
+      'Både antallet af runder og antallet af trin vokser med sværhedsgraden – klare dem alle; ét forkert trin, og du fejler.'
+    ],
+    nb: [
+      'Trinnene lyser ett om gangen og tegner en stigende rute (antallet avhenger av vanskelighetsgraden, 3–7).',
+      'Når de slukkes, må du trykke på trinnene tilbake i den rekkefølgen.',
+      'Både antallet av runder og antallet av trinn vokser med vanskelighetsgraden – klar dem alle; ett feil trinn, og du feiler.'
     ]
   },
   'subitizing_rush': {
@@ -18222,6 +20832,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En grupp prickar visas i bara 420 ms',
       'För snabbt för att räkna en och en — du måste bara se hur många de är',
       'Normal: minst 8 rätt av 10 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'En klynge prikker vises kun i 420 millisekunder.',
+      'For hurtigt til at tælle dem én for én – du må «se med ét blik», hvor mange der er.',
+      'Normal: få mindst 8 af 10 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'En klynge prikker vises bare i 420 millisekunder.',
+      'For raskt til å telle dem én for én – du må «se med ett blikk» hvor mange det er.',
+      'Normal: få minst 8 av 10 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'switch_task': {
@@ -18296,6 +20916,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Samma tal visas, och ledtråden på skärmen avgör hur du ska svara',
       'Ledtråden växlar fram och tillbaka mellan större eller mindre och udda eller jämnt',
       'Normal: minst 9 rätt av 12 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Det samme tal vises, og instruktionen på skærmen afgør, hvordan du skal svare.',
+      'Instruktionen skifter frem og tilbage mellem «større/mindre» og «lige/ulige».',
+      'Normal: få mindst 9 af 12 runder rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Det samme tallet vises, og instruksen på skjermen avgjør hvordan du skal svare.',
+      'Instruksen veksler frem og tilbake mellom «større/mindre» og «partall/oddetall».',
+      'Normal: få minst 9 av 12 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'symbol_digit_assoc': {
@@ -18370,6 +21000,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Överst på skärmen finns en tabell där varje symbol hör ihop med en siffra',
       'En symbol visas — välj den siffra den motsvarar',
       'Antalet frågor varierar med svårighetsgraden (12 på Normal); cirka 75% rätt krävs för att klara nivån'
+    ],
+    da: [
+      'Øverst på skærmen er en oversigt: hvert symbol svarer til et ciffer.',
+      'Et symbol vises – vælg det ciffer, det svarer til.',
+      'Antallet af spørgsmål afhænger af sværhedsgraden (12 på Normal); omkring 75 % rigtige giver bestået.'
+    ],
+    nb: [
+      'Øverst på skjermen er en oversikt: hvert symbol svarer til et siffer.',
+      'Et symbol vises – velg sifferet det svarer til.',
+      'Antall spørsmål avhenger av vanskelighetsgraden (12 på Normal); rundt 75 % riktige gir bestått.'
     ]
   },
   'symbol_logic': {
@@ -18444,6 +21084,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Algebra där symboler står i stället för tal',
       'Två ledtrådar ges — lista ut vad den första symbolen är värd (addition eller subtraktion)',
       'Antalet frågor och gränsen varierar med svårighetsgraden (cirka 70%) för att klara nivån'
+    ],
+    da: [
+      'Algebraopgaver, hvor symboler står i stedet for tal.',
+      'Ud fra to givne ledetråde skal du finde ud af, hvad det første symbol er (plus- eller minusopgaver).',
+      'Antallet af spørgsmål og grænsen for at bestå afhænger af sværhedsgraden (omkring 70 %).'
+    ],
+    nb: [
+      'Algebraoppgaver der symboler står i stedet for tall.',
+      'Ut fra to gitte ledetråder må du finne ut hva det første symbolet er (pluss- eller minusoppgaver).',
+      'Antall spørsmål og grensen for å bestå avhenger av vanskelighetsgraden (rundt 70 %).'
     ]
   },
   'symbolic_flanker': {
@@ -18518,6 +21168,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En rad pilar visas — bedöm bara riktningen på den i mitten',
       'Pilarna vid sidan är ren distraktion, oavsett vart de pekar',
       'Normal: minst 13 rätt av 16 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'En række pile vises – bedøm kun retningen på pilen i midten.',
+      'Pilene på siderne er ren forstyrrelse, uanset hvilken vej de peger.',
+      'Normal: få mindst 13 af 16 runder rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'En rekke piler vises – bedøm bare retningen på pilen i midten.',
+      'Pilene på sidene er ren forstyrrelse, uansett hvilken vei de peker.',
+      'Normal: få minst 13 av 16 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'task_switching': {
@@ -18592,6 +21252,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En och samma stimulans, och ledtråden får dig att växla mellan att bedöma form och att bedöma färg',
       'Spelet jämför din reaktionstid när regeln upprepas med när den just har växlat',
       'Normal: minst 12 rätt av 16 rundor för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Samme stimulus, og instruktionen får dig til at skifte mellem at bedømme form og at bedømme farve.',
+      'Spillet sammenligner din reaktionstid, når reglen gentages, med når den lige er skiftet.',
+      'Normal: få mindst 12 af 16 runder rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Samme stimulus, og instruksen får deg til å bytte mellom å bedømme form og å bedømme farge.',
+      'Spillet sammenligner reaksjonstiden din når regelen gjentas, med når den nettopp er byttet.',
+      'Normal: få minst 12 av 16 runder riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'trail_making': {
@@ -18666,6 +21336,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på rutorna och växla mellan siffror och bokstäver: 1 → A → 2 → B och så vidare',
       'Fortsätt ända till 13 och L',
       'Koppla ihop alla 25 med högst 4 fel för att klara nivån; 5:e felet avslutar direkt'
+    ],
+    da: [
+      'Tryk på felterne i skiftende rækkefølge mellem tal og bogstaver: 1 → A → 2 → B og så videre.',
+      'Fortsæt hele vejen til 13 og L.',
+      'Forbind alle 25 med højst 4 fejl for at bestå; den 5. fejl afslutter spillet straks.'
+    ],
+    nb: [
+      'Trykk på rutene i vekslende rekkefølge mellom tall og bokstaver: 1 → A → 2 → B og så videre.',
+      'Fortsett hele veien til 13 og L.',
+      'Koble sammen alle 25 med høyst 4 feil for å bestå; den 5. feilen avslutter spillet straks.'
     ]
   },
   'visual_crowding_acuity': {
@@ -18740,6 +21420,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Svara bara på vilken bokstav som står i mitten',
       'Bokstäverna vid sidan tränger sig allt närmare och gör det svårare att läsa',
       'Normal: minst 6 rätt av 8 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Svar kun på, hvilket bogstav der står i midten.',
+      'Forstyrrende bogstaver på siderne kommer tættere og tættere på, og jo tættere de er, jo sværere er det at læse.',
+      'Normal: få mindst 6 af 8 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Svar bare på hvilken bokstav som står i midten.',
+      'Forstyrrende bokstaver på sidene kommer nærmere og nærmere, og jo nærmere de er, jo vanskeligere er det å lese.',
+      'Normal: få minst 6 av 8 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'visual_search': {
@@ -18814,6 +21504,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bland ett helt skärmfullt av störningselement sticker ett ut',
       'Få syn på det och tryck på det',
       'Normal: hitta minst 6 av 8 rundor för att klara nivån; varje runda ger 8 sekunder och ett felaktigt tryck kostar 1.2 sekunder; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Blandt en skærm fuld af forstyrrelser skiller én sig ud.',
+      'Find den med ét blik, og tryk på den.',
+      'Normal: find mindst 6 af 8 runder for at bestå; hver runde giver 8 sekunder, og et forkert tryk koster 1,2; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Blant en skjerm full av forstyrrelser skiller én seg ut.',
+      'Finn den med ett blikk, og trykk på den.',
+      'Normal: finn minst 6 av 8 runder for å bestå; hver runde gir 8 sekunder, og et feiltrykk koster 1,2; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'visual_search_conjunction': {
@@ -18888,6 +21588,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Målet måste matcha både form och färg samtidigt',
       'Varje störningselement matchar bara en av de två, så att titta på bara en egenskap lurar dig',
       'Normal: hitta rätt i minst 5 av 6 rundor för att klara nivån; varje runda ger 9 sekunder och ett felaktigt tryck kostar 1.5 sekunder; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Målet skal stemme på både form og farve.',
+      'Hver forstyrrelse matcher kun én af de to – ser du kun på én ting, vælger du forkert.',
+      'Normal: find rigtigt i mindst 5 af 6 runder for at bestå; hver runde giver 9 sekunder, og et forkert tryk koster 1,5; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Målet må stemme på både form og farge.',
+      'Hver forstyrrelse matcher bare én av de to – ser du bare på én ting, velger du feil.',
+      'Normal: finn riktig i minst 5 av 6 runder for å bestå; hver runde gir 9 sekunder, og et feiltrykk koster 1,5; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'wisconsin_card_sorting': {
@@ -18962,6 +21672,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sortera korten i högar enligt en dold regel',
       'Regeln är en av färg, form eller antal, och de tre referenshögarna visar var sin av dem',
       'Efter 4 rätt i rad ändras regeln i tysthet — du måste följa med'
+    ],
+    da: [
+      'Sortér kortene i bunker efter en skjult regel.',
+      'Reglen er en af tre: farve, form eller antal – og de tre referencebunker viser hver ét af dem.',
+      'Efter 4 rigtige i træk skifter reglen lydløst – du skal følge med.'
+    ],
+    nb: [
+      'Sorter kortene i hauger etter en skjult regel.',
+      'Regelen er en av tre: farge, form eller antall – og de tre referansehaugene viser hver én av dem.',
+      'Etter 4 riktige på rad byttes regelen stille – du må følge med.'
     ]
   },
   'word_pair_associate_memory': {
@@ -19036,6 +21756,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memorera först 6 ordpar',
       'Sedan visas ett ord och du väljer dess partner ur minnet',
       'Normal: minst 5 rätt av 6 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Husk først 6 ordpar.',
+      'Derefter vises et ord, og du skal efter hukommelsen vælge dets partner.',
+      'Normal: få mindst 5 af 6 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Husk først 6 ordpar.',
+      'Deretter vises et ord, og du må etter hukommelsen velge partneren.',
+      'Normal: få minst 5 av 6 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'affix_factory': {
@@ -19110,6 +21840,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En ordstam och en förklaring visas',
       'Sätt rätt affix — prefix eller suffix — på ordstammen för att bilda ordet som matchar betydelsen',
       'Normal: minst 6 rätt av 8 för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Skærmen viser en ordstamme og dens kinesiske betydning.',
+      'Sæt det rigtige affiks (præfiks eller suffiks) på stammen, og dan det ord, der passer til betydningen.',
+      'Normal: få mindst 6 af 8 rigtige for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Skjermen viser en ordstamme og dens kinesiske betydning.',
+      'Sett det riktige affikset (prefiks eller suffiks) på stammen, og dan ordet som passer til betydningen.',
+      'Normal: få minst 6 av 8 riktige for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'anagram_definition': {
@@ -19183,6 +21923,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En definition visas på skärmen',
       'Tryck på bokstäverna i ordning för att stava det matchande ordet',
       'Minst 4 rätt av 6 för att klara nivån; varje fråga har en timer och ett felaktigt tryck kostar 3 sekunder'
+    ],
+    da: [
+      'Skærmen viser en kinesisk betydningsforklaring.',
+      'Tryk på bogstaverne i rækkefølge for at stave det tilsvarende ord.',
+      'Få mindst 4 af 6 rigtige for at bestå; hver opgave har en nedtælling, og et forkert tryk koster 3 sekunder.'
+    ],
+    nb: [
+      'Skjermen viser en kinesisk betydningsforklaring.',
+      'Trykk på bokstavene i rekkefølge for å stave det tilsvarende ordet.',
+      'Få minst 4 av 6 riktige for å bestå; hver oppgave har nedtelling, og et feiltrykk koster 3 sekunder.'
     ]
   },
   'category_fluency': {
@@ -19256,6 +22006,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Lista ord från en given kategori innan tiden tar slut',
       'Skriv in varje ord och tryck enter — dubbletter och ord utanför listan räknas inte',
       'Lista minst 8 giltiga ord över 4 kategorier för att klara nivån'
+    ],
+    da: [
+      'Nævn ord fra en given kategori inden tiden løber ud.',
+      'Skriv hvert ord og tryk på Enter for at sende – gentagelser og ord uden for ordlisten tæller ikke.',
+      'Nævn mindst 8 gyldige ord fordelt på 4 kategorier for at bestå.'
+    ],
+    nb: [
+      'Nevn ord fra en gitt kategori før tiden går ut.',
+      'Skriv hvert ord og trykk på Enter for å sende – gjentakelser og ord utenfor ordlisten teller ikke.',
+      'Nevn minst 8 gyldige ord fordelt på 4 kategorier for å bestå.'
     ]
   },
   'chalk_and_talk': {
@@ -19329,6 +22089,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två uppgifter samtidigt: bedöm varje ords kategori (”prata”) och skriv när markören träffar ✦ (”krita”)',
       'Rätt bedömning +2, fel −2; välplacerad skrivning +1, felplacerad −1',
       'Klara nivån med poäng som når målet för svårighetsgraden (8 / 12 / 16) och minst 3 lyckade skrivningar'
+    ],
+    da: [
+      'Dobbeltopgave: bedøm ordets kategori (sig det) og sæt samtidig kridtet til, når markøren rammer ✦ (skriv det).',
+      'Rigtig vurdering +2, forkert −2; skrevet rigtigt +1, skrevet skævt −1.',
+      'Du består, hvis pointene når denne sværhedsgrads tærskel (8 / 12 / 16), og du har mindst 3 vellykkede skriv.'
+    ],
+    nb: [
+      'Dobbeltopgave: bedøm ordets kategori (si det) og sett samtidig kriten til når markøren treffer ✦ (skriv det).',
+      'Riktig vurdering +2, feil −2; skrevet riktig +1, skrevet skjevt −1.',
+      'Du består hvis poengene når denne vanskelighetsgradens terskel (8 / 12 / 16), og du har minst 3 vellykkede skriv.'
     ]
   },
   'chimp_test': {
@@ -19402,6 +22172,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tal dyker upp utspridda — börja med att trycka på 1',
       'I samma stund du trycker på 1 göms alla tal, men du måste ändå avsluta dem i stigande ordning',
       'Klara nivåns antal rundor (5 / 7 / 9 beroende på svårighetsgrad, med start på 4 tal) för att vinna; ett felaktigt tryck kostar ett liv, och tar liven slut misslyckas du'
+    ],
+    da: [
+      'Tallene dukker op forskellige steder – start med at trykke på 1.',
+      'I det øjeblik du trykker på 1, skjules alle tallene, men du skal stadig trykke dem færdig i stigende rækkefølge.',
+      'Klar trinnets antal runder (5 / 7 / 9 runder, med tal fra 4 og op) for at bestå; et forkert tryk koster et liv, og mister du dem alle, fejler du.'
+    ],
+    nb: [
+      'Tallene dukker opp på forskjellige steder – start med å trykke på 1.',
+      'I det øyeblikket du trykker på 1, skjules alle tallene, men du må fortsatt trykke dem ferdig i stigende rekkefølge.',
+      'Klar nivåets antall runder (5 / 7 / 9 runder, med tall fra 4 og opp) for å bestå; et feiltrykk koster ett liv, og mister du dem alle, feiler du.'
     ]
   },
   'cognate_catch': {
@@ -19475,6 +22255,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett par ord visas',
       'Avgör om de är kognater — nedärvda från samma urgamla rot',
       'Normal: minst 8 rätt av 12 för att klara nivån, och varje svar åtföljs av en kort etymologisk not; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Skærmen viser et par ord.',
+      'Afgør, om de er beslægtede (om de stammer fra samme gamle rod).',
+      'Normal: få mindst 8 af 12 rigtige for at bestå, og hvert svar følges af en kort etymologisk note; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Skjermen viser et par ord.',
+      'Avgjør om de er beslektet (om de stammer fra samme gamle rot).',
+      'Normal: få minst 8 av 12 riktige for å bestå, og hvert svar følges av en kort etymologisk note; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'consonant_reconstruct': {
@@ -19548,6 +22338,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje vokal i ordet har ersatts av ett understreck',
       'Använd konsonantskelettet och ledtråden för att återskapa hela ordet',
       'Återskapa alla 6 ord för att klara nivån; ett fel svar eller hopp över kostar ett liv, och tar liven slut misslyckas du'
+    ],
+    da: [
+      'Alle vokaler i ordet er skiftet ud med en understregning.',
+      'Brug resten af konsonantskelettet plus det kinesiske hint til at genskabe hele ordet.',
+      'Genskab alle 6 ord for at bestå; et forkert svar eller et spring koster et liv, og mister du dem alle, fejler du.'
+    ],
+    nb: [
+      'Alle vokaler i ordet er byttet ut med en understrek.',
+      'Bruk resten av konsonantskjelettet pluss det kinesiske hintet til å gjenoppbygge hele ordet.',
+      'Gjenskap alle 6 ordene for å bestå; et galt svar eller et hopp koster ett liv, og mister du dem alle, feiler du.'
     ]
   },
   'context_clues': {
@@ -19622,6 +22422,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Läs en engelsk exempelmening',
       'Slut dig till vad det obekanta ordet betyder utifrån sammanhanget — fyra alternativ',
       'Normal: minst 8 rätt av 10 för att klara nivån; 3 fel svar och du misslyckas; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Læs en engelsk eksempelsætning.',
+      'Udled betydningen af det ukendte ord ud fra sammenhængen – vælg blandt fire.',
+      'Normal: få mindst 8 af 10 rigtige for at bestå; 3 forkerte svar, og du fejler; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Les en engelsk eksempelsetning.',
+      'Utled betydningen av det ukjente ordet ut fra sammenhengen – velg blant fire.',
+      'Normal: få minst 8 av 10 riktige for å bestå; 3 gale svar, og du feiler; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'conundrum_anagram': {
@@ -19696,6 +22506,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Läs en engelsk gåta och gissa ordet den beskriver',
       'Fastnar du? Visa anagrammet som ledtråd',
       'Normal: lös minst 5 av 6 gåtor för att klara nivån; 3 misstag eller att du upprepade gånger ger upp ger misslyckande; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Læs en engelsk gåde, og gæt det ord, den beskriver.',
+      'Går du i stå, kan du se bogstavernes ombytning (anagram) som hint.',
+      'Normal: løs mindst 5 af 6 gåder for at bestå; 3 fejl eller gentagne opgivelser giver fejl; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Les en engelsk gåte, og gjett ordet den beskriver.',
+      'Står du fast, kan du se bokstavenes omstokking (anagram) som hint.',
+      'Normal: løs minst 5 av 6 gåter for å bestå; 3 feil eller gjentatte oppgivelser gir feil; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'crossword': {
@@ -19770,6 +22590,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett minikorsord på 5×5 — välj ord ur ordbanken efter ledtrådarna',
       'Fyll raderna en i taget',
       'Hemligheten: de första fem orden läses som ord både vågrätt och lodrätt — en ordkvadrat'
+    ],
+    da: [
+      'En 5×5-mini-krydsordopgave – vælg ord fra ordbanken, der passer til ledetrådene.',
+      'Udfyld række for række.',
+      'Hemmeligheden: de første fem ord er ord både vandret og lodret (et ordkvadrat).'
+    ],
+    nb: [
+      'Et 5×5-mini-kryssord – velg ord fra ordbanken som passer til ledetrådene.',
+      'Fyll rad for rad.',
+      'Hemmeligheten: de første fem ordene er ord både vannrett og loddrett (et ordkvadrat).'
     ]
   },
   'cryptogram': {
@@ -19844,6 +22674,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hela texten är Caesar-förskjuten — varje bokstav har flyttats samma antal steg i alfabetet',
       'Använd de klartextmappningar du redan har hittat för att avkoda resten',
       'Normal: lös minst 6 av 8 rundor för att klara nivån; 3 misstag ger misslyckande, och varje avslöjad ”chiffer→klartext”-mappning kostar 30 poäng; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Hele teksten er cæsar-forskudt (hvert bogstav er rykket et antal pladser i alfabetet).',
+      'Brug de klartekst-tilknytninger, der allerede er afsløret, til at genskabe resten af chifferteksten.',
+      'Normal: løs mindst 6 af 8 runder for at bestå; 3 fejl giver fejl, og hver afsløret «chiffer→klartekst»-tilknytning koster 30 point; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Hele teksten er cæsar-forskjøvet (hver bokstav er flyttet noen plasser i alfabetet).',
+      'Bruk klartekst-tilknytningene som allerede er avslørt, til å gjenoppbygge resten av chifferteksten.',
+      'Normal: løs minst 6 av 8 runder for å bestå; 3 feil gir feil, og hver avslørte «chiffer→klartekst»-tilknytning koster 30 poeng; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'definition_dash': {
@@ -19918,6 +22758,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Välj rätt definition mot en klocka på 60 sekunder',
       'Ju snabbare du svarar, desto mer poäng, och nästa fråga kommer direkt',
       'Normal: minst 8 rätt för att klara nivån; 3 misstag eller slut på tid ger misslyckande; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Vælg den rigtige betydning mod uret – hele runden varer 60 sekunder.',
+      'Jo hurtigere du svarer, jo flere point får du, og næste spørgsmål kommer straks.',
+      'Normal: få mindst 8 rigtige for at bestå; 3 fejl eller udløbet tid giver fejl; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'Velg riktig betydning mot klokken – hele runden varer 60 sekunder.',
+      'Jo raskere du svarer, jo mer poeng får du, og neste spørsmål kommer straks.',
+      'Normal: få minst 8 riktige for å bestå; 3 feil eller utløpt tid gir feil; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'etymology_origin': {
@@ -19992,6 +22842,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett engelskt ord visas',
       'Gissa vilket språk det lånades in från',
       'Få minst 8 rätt inom 60 sekunder; ett fel svar kostar 3 sekunder, och 4 fel svar ger misslyckande'
+    ],
+    da: [
+      'Et engelsk ord vises.',
+      'Gæt, hvilket sprog det oprindeligt blev lånt fra.',
+      'Få mindst 8 rigtige inden for 60 sekunder; et forkert svar koster 3 sekunder, og 4 fejl giver tab.'
+    ],
+    nb: [
+      'Et engelsk ord vises.',
+      'Gjett hvilket språk det opprinnelig ble lånt fra.',
+      'Få minst 8 riktige innen 60 sekunder; et galt svar koster 3 sekunder, og 4 feil gir tap.'
     ]
   },
   'etymon_oddball': {
@@ -20066,6 +22926,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fyra ord visas',
       'Välj den udda — det ord vars rot hör till en annan familj',
       'Antalet rundor varierar med svårighetsgraden (8 på Normal); cirka 60% rätt krävs för att klara nivån'
+    ],
+    da: [
+      'Fire ord vises.',
+      'Vælg den, der skiller sig ud – det ord, hvis rod hører til en anden familie.',
+      'Antallet af runder afhænger af sværhedsgraden (8 på Normal); omkring 60 % rigtige giver bestået.'
+    ],
+    nb: [
+      'Fire ord vises.',
+      'Velg den som skiller seg ut – ordet hvis rot hører til en annen familie.',
+      'Antall runder avhenger av vanskelighetsgraden (8 på Normal); rundt 60 % riktige gir bestått.'
     ]
   },
   'find_word': {
@@ -20140,6 +23010,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ord från ordbanken ligger gömda i ett 6×6-bokstavsrutnät',
       'Tryck på bokstäverna i följd för att stava dem',
       'Hitta minst 5 inom 60 sekunder för att klara nivån'
+    ],
+    da: [
+      'Ord fra ordbanken er skjult i et 6×6-bogstavnet.',
+      'Tryk på bogstaverne i rækkefølge for at stave dem.',
+      'Find mindst 5 inden for 60 sekunder for at bestå.'
+    ],
+    nb: [
+      'Ord fra ordbanken er skjult i et 6×6-bokstavrutenett.',
+      'Trykk på bokstavene i rekkefølge for å stave dem.',
+      'Finn minst 5 innen 60 sekunder for å bestå.'
     ]
   },
   'grammar_police': {
@@ -20214,6 +23094,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje mening innehåller ett ord som är felaktigt använt',
       'Peka ut det — eller tryck på ”Inget fel” om meningen faktiskt är korrekt',
       'Minst 5 rätt av 8 för att klara nivån; ett felaktigt tryck kostar 3 sekunder'
+    ],
+    da: [
+      'Hver sætning indeholder ét ord, der er brugt forkert.',
+      'Vælg det – eller tryk på «ingen fejl», hvis sætningen faktisk er korrekt.',
+      'Få mindst 5 af 8 rigtige for at bestå; et forkert tryk koster 3 sekunder.'
+    ],
+    nb: [
+      'Hver setning inneholder ett ord som er brukt feil.',
+      'Velg det – eller trykk på «ingen feil» hvis setningen faktisk er korrekt.',
+      'Få minst 5 av 8 riktige for å bestå; et feiltrykk koster 3 sekunder.'
     ]
   },
   'grammar_sort': {
@@ -20288,6 +23178,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En omgång ord visas',
       'Sortera var och ett i en av fyra hinkar: substantiv, verb, adjektiv eller adverb',
       'Normal: klassificera minst 12 av de 16 rätt för att klara nivån; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'En portion ord vises.',
+      'Sorter dem i de fire kasser «navneord / udsagnsord / tillægsord / biord».',
+      'Normal: klassificér mindst 12 af de 16 ord rigtigt for at bestå; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'En porsjon ord vises.',
+      'Sorter dem i de fire bøttene «substantiv / verb / adjektiv / adverb».',
+      'Normal: klassifiser minst 12 av de 16 ordene riktig for å bestå; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'letter_bridge': {
@@ -20362,6 +23262,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett ord saknar en bokstav',
       'Välj den saknade bokstaven bland fyra kandidater',
       'Minst 5 rätt av 8 för att klara nivån; ett felaktigt tryck kostar 2 sekunder'
+    ],
+    da: [
+      'Et ord mangler ét bogstav.',
+      'Vælg det manglende bogstav blandt fire kandidater.',
+      'Få mindst 5 af 8 rigtige for at bestå; et forkert tryk koster 2 sekunder.'
+    ],
+    nb: [
+      'Et ord mangler én bokstav.',
+      'Velg den manglende bokstaven blant fire kandidater.',
+      'Få minst 5 av 8 riktige for å bestå; et feiltrykk koster 2 sekunder.'
     ]
   },
   'letter_cancellation': {
@@ -20436,6 +23346,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Målbokstäver är utspridda i ett bokstavsrutnät',
       'Stryk dem en efter en; missade bokstäver tömmer din tid och ett felaktigt tryck kostar 3 sekunder direkt',
       'Slutför 3 rutnät för att klara nivån'
+    ],
+    da: [
+      'Mål-bogstaverne ligger spredt i et bogstavnet.',
+      'Streg dem ud ét ad gangen; oversete bogstaver tærer på den resterende tid, og et forkert tryk koster straks 3 sekunder.',
+      'Fuldfør 3 plader for at bestå.'
+    ],
+    nb: [
+      'Mål-bokstavene ligger spredt i et bokstavrutenett.',
+      'Stryk dem ut ett om gangen; oversette bokstaver tærer på gjenstående tid, og et feiltrykk koster straks 3 sekunder.',
+      'Fullfør 3 brett for å bestå.'
     ]
   },
   'letter_frequency_scan': {
@@ -20510,6 +23430,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En följd av bokstäver visas',
       'Räkna hur många gånger en viss bokstav förekommer i den',
       'Minst 5 rätt av 8 för att klara nivån'
+    ],
+    da: [
+      'En række bogstaver vises.',
+      'Tæl, hvor mange gange et bestemt bogstav forekommer i den.',
+      'Få mindst 5 af 8 rigtige for at bestå.'
+    ],
+    nb: [
+      'En rekke bokstaver vises.',
+      'Tell hvor mange ganger en bestemt bokstav forekommer i den.',
+      'Få minst 5 av 8 riktige for å bestå.'
     ]
   },
   'letter_grid_swapper': {
@@ -20584,6 +23514,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 3×3-rutnät innehåller en uppsättning bokstäver',
       'Tryck på två bokstäver för att byta plats på dem',
       'Ordna varje rad till målordet för att klara nivån; tar dragen slut misslyckas du'
+    ],
+    da: [
+      'Et 3×3-net rummer et sæt bogstaver.',
+      'Tryk på to bogstaver for at bytte deres pladser.',
+      'Arrangér hver række til målordet for at bestå; løber trækkene tør, fejler du.'
+    ],
+    nb: [
+      'Et 3×3-rutenett rommer et sett bokstaver.',
+      'Trykk på to bokstaver for å bytte plassene deres.',
+      'Ordne hver rad til målordet for å bestå; går trekkene tom, feiler du.'
     ]
   },
   'missing_vowels': {
@@ -20658,6 +23598,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje vokal i ordet har tagits bort',
       'Sätt tillbaka dem i rätt ordning',
       'Antalet frågor och gränsen varierar med svårighetsgraden (cirka 70%) för att klara nivån'
+    ],
+    da: [
+      'Alle vokaler i ordet er fjernet.',
+      'Sæt dem tilbage i den rigtige rækkefølge.',
+      'Antallet af spørgsmål og grænsen for at bestå afhænger af sværhedsgraden (omkring 70 %).'
+    ],
+    nb: [
+      'Alle vokaler i ordet er fjernet.',
+      'Sett dem tilbake i riktig rekkefølge.',
+      'Antall spørsmål og grensen for å bestå avhenger av vanskelighetsgraden (rundt 70 %).'
     ]
   },
   'one_letter_shift': {
@@ -20732,6 +23682,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två ord skiljer sig åt med en enda bokstav',
       'Tryck inom tidsgränsen på den position som behöver ändras',
       'Minst 5 rätt av 8 för att klara nivån'
+    ],
+    da: [
+      'To ord adskiller sig kun ved ét bogstav.',
+      'Tryk inden for tiden på den plads, der skal ændres.',
+      'Få mindst 5 af 8 rigtige for at bestå.'
+    ],
+    nb: [
+      'To ord skiller seg bare ved én bokstav.',
+      'Trykk innen tiden på posisjonen som må endres.',
+      'Få minst 5 av 8 riktige for å bestå.'
     ]
   },
   'oxymoron_hunt': {
@@ -20806,6 +23766,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fyra uttryck visas',
       'Välj det självmotsägande — som ”öronbedövande tystnad”',
       'Minst 4 rätt av 6 för att klara nivån'
+    ],
+    da: [
+      'Fire vendinger vises.',
+      'Vælg den selvmodsigende – som «øredøvende stilhed».',
+      'Få mindst 4 af 6 rigtige for at bestå.'
+    ],
+    nb: [
+      'Fire vendinger vises.',
+      'Velg den selvmotsigende – som «øredøvende stillhet».',
+      'Få minst 4 av 6 riktige for å bestå.'
     ]
   },
   'palindrome_builder': {
@@ -20880,6 +23850,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En uppsättning bokstäver ges',
       'Ordna dem till en palindrom — ett ord som läses likadant baklänges',
       'Lös minst 4 av 6 för att klara nivån'
+    ],
+    da: [
+      'Et sæt bogstaver er givet.',
+      'Sæt dem sammen til et palindrom (et ord, der læses ens forfra og bagfra).',
+      'Løs mindst 4 af 6 for at bestå.'
+    ],
+    nb: [
+      'Et sett bokstaver er gitt.',
+      'Sett dem sammen til et palindrom (et ord som leses likt forfra og bakfra).',
+      'Løs minst 4 av 6 for å bestå.'
     ]
   },
   'pangram_sprint': {
@@ -20954,6 +23934,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett pangram har fått flera bokstäver borttagna',
       'Välj de saknade från A till Z och sätt tillbaka dem',
       'Minst 4 rätt av 6 för att klara nivån'
+    ],
+    da: [
+      'Et pangram har fået fjernet nogle bogstaver.',
+      'Vælg de manglende fra A til Z, og sæt dem tilbage.',
+      'Få mindst 4 af 6 rigtige for at bestå.'
+    ],
+    nb: [
+      'Et pangram har fått fjernet noen bokstaver.',
+      'Velg de manglende fra A til Z, og sett dem tilbake.',
+      'Få minst 4 av 6 riktige for å bestå.'
     ]
   },
   'portmanteau_split': {
@@ -21028,6 +24018,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett teleskopord visas, till exempel brunch',
       'Välj de två ord som det har slagits samman av',
       'Minst 4 rätt av 6 för att klara nivån'
+    ],
+    da: [
+      'Et sammentrukket ord vises (fx brunch).',
+      'Vælg, hvilke to ord det er lavet af.',
+      'Få mindst 4 af 6 rigtige for at bestå.'
+    ],
+    nb: [
+      'Et sammentrukket ord vises (for eksempel brunch).',
+      'Velg hvilke to ord det er laget av.',
+      'Få minst 4 av 6 riktige for å bestå.'
     ]
   },
   'rhyme_master': {
@@ -21102,6 +24102,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett målord visas',
       'Välj det ord bland fyra som rimmar med det',
       'Antalet frågor varierar med svårighetsgraden (8 på Normal); cirka 75% rätt krävs för att klara nivån'
+    ],
+    da: [
+      'Et målord vises.',
+      'Vælg det ord blandt fire, der rimer på det.',
+      'Antallet af spørgsmål afhænger af sværhedsgraden (8 på Normal); omkring 75 % rigtige giver bestået.'
+    ],
+    nb: [
+      'Et målord vises.',
+      'Velg det ordet blant fire som rimer på det.',
+      'Antall spørsmål avhenger av vanskelighetsgraden (8 på Normal); rundt 75 % riktige gir bestått.'
     ]
   },
   'semantic_association': {
@@ -21176,6 +24186,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett ledord visas',
       'Välj den kandidat som har starkast koppling till det',
       'Antalet frågor beror på svårighetsgraden (7 / 10 / 13); cirka 70% rätt krävs för att klara nivån'
+    ],
+    da: [
+      'Et signalord vises.',
+      'Vælg den kandidat, der er tættest forbundet med det.',
+      'Antallet af spørgsmål afhænger af sværhedsgraden (7 / 10 / 13); omkring 70 % rigtige giver bestået.'
+    ],
+    nb: [
+      'Et signalord vises.',
+      'Velg den kandidaten som er tettest forbundet med det.',
+      'Antall spørsmål avhenger av vanskelighetsgraden (7 / 10 / 13); rundt 70 % riktige gir bestått.'
     ]
   },
   'semantic_distance': {
@@ -21250,6 +24270,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett ankringsord och två kandidater visas',
       'Avgör vilken kandidat som ligger närmast ankringsordet i betydelse',
       'Antalet frågor beror på svårighetsgraden (7 / 10 / 13); cirka 70% rätt krävs för att klara nivån'
+    ],
+    da: [
+      'Et ankerord og to kandidatord vises.',
+      'Afgør, hvilken kandidat der ligger tættest på ankeret i betydning.',
+      'Antallet af spørgsmål afhænger af sværhedsgraden (7 / 10 / 13); omkring 70 % rigtige giver bestået.'
+    ],
+    nb: [
+      'Et ankringsord og to kandidatord vises.',
+      'Avgjør hvilken kandidat som ligger nærmest ankeret i betydning.',
+      'Antall spørsmål avhenger av vanskelighetsgraden (7 / 10 / 13); rundt 70 % riktige gir bestått.'
     ]
   },
   'semantic_link': {
@@ -21324,6 +24354,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En semantisk kedja löper länk för länk',
       'Välj varje gång ordet som kopplar till nästa länk',
       'Slutför hela kedjan med 6 ord för att klara nivån; tar dina liv slut misslyckas du'
+    ],
+    da: [
+      'En semantisk kæde hænger sammen led for led.',
+      'Vælg hver gang det ord, der kan koble til det næste led.',
+      'Få hele kæden på 6 ord koblet sammen for at bestå; løber dine liv ud, fejler du.'
+    ],
+    nb: [
+      'En semantisk kjede henger sammen ledd for ledd.',
+      'Velg hver gang ordet som kan koble til det neste leddet.',
+      'Få hele kjeden på 6 ord koblet sammen for å bestå; går livene dine tom, feiler du.'
     ]
   },
   'sentence_unscramble': {
@@ -21398,6 +24438,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 ord kommer i blandad ordning',
       'Tryck tillbaka dem i rätt meningsordning',
       'Normal: minst 4 rätt av 5 meningar för att klara nivån; 3 misstag och du misslyckas; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      '6 ord kommer i tilfældig rækkefølge.',
+      'Tryk dem tilbage én for én i den rigtige sætningsrækkefølge.',
+      'Normal: få mindst 4 af 5 sætninger rigtige for at bestå; 3 fejl, og du fejler; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      '6 ord kommer i tilfeldig rekkefølge.',
+      'Trykk dem tilbake én for én i riktig setningsrekkefølge.',
+      'Normal: få minst 4 av 5 setninger riktige for å bestå; 3 feil, og du feiler; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'silent_letter_search': {
@@ -21472,6 +24522,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En stum bokstav gömmer sig någonstans i ett bokstavsrutnät',
       'Tryck på den bokstav som inte uttalas',
       'Normal: minst 7 rätt av 10 för att klara nivån; 3 misstag och du misslyckas; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Et stumt bogstav gemmer sig i et bogstavnet.',
+      'Tryk på det bogstav, der ikke udtales.',
+      'Normal: få mindst 7 af 10 rigtige for at bestå; 3 fejl, og du fejler; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'En stum bokstav gjemmer seg i et bokstavrutenett.',
+      'Trykk på bokstaven som ikke uttales.',
+      'Normal: få minst 7 av 10 riktige for å bestå; 3 feil, og du feiler; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'spelling_sprint': {
@@ -21546,6 +24606,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En definition visas',
       'Skriv det matchande engelska ordet inom 60 sekunder',
       'Normal: minst 8 rätt för att klara nivån; timeout eller 3 misstag ger misslyckande; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'En kinesisk betydningsforklaring vises.',
+      'Skriv det tilsvarende engelske ord inden for 60 sekunder.',
+      'Normal: få mindst 8 rigtige for at bestå; udløbet tid eller 3 fejl giver fejl; antallet af spørgsmål og grænsen afhænger af sværhedsgraden.'
+    ],
+    nb: [
+      'En kinesisk betydningsforklaring vises.',
+      'Skriv det tilsvarende engelske ordet innen 60 sekunder.',
+      'Normal: få minst 8 riktige for å bestå; utløpt tid eller 3 feil gir feil; antall spørsmål og grensen avhenger av vanskelighetsgraden.'
     ]
   },
   'spoonerism_solver': {
@@ -21620,6 +24690,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spoonerism: de inledande konsonanterna i två ord byter plats med varandra',
       'Välj det ordpar du får efter bytet',
       'Antalet frågor beror på svårighetsgraden (6 på Normal); ungefär sju av tio rätt räcker för att klara det'
+    ],
+    da: [
+      'Spoonerisme: startkonsonanterne i to ord byttes om',
+      'Vælg det ordpar, du får efter ombytningen',
+      'Antallet af spørgsmål afhænger af sværhedsgraden (6 på Normal); omkring syv ud af ti rigtige er nok til at gennemføre'
+    ],
+    nb: [
+      'Spoonerisme: startkonsonantene i to ord byttes om',
+      'Velg ordparet du får etter ombyttingen',
+      'Antall spørsmål avhenger av vanskelighetsgraden (6 på Normal); rundt sju av ti riktige er nok til å klare det'
     ]
   },
   'story_builder': {
@@ -21694,6 +24774,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flera meningar ur samma historia har blandats ihop',
       'Sätt ihop dem bit för bit i den ordning saker och ting hände, tills hela historien är återställd',
       'Klara spelet genom att bygga ihop 3 historier; 3 felkopplingar och du förlorar'
+    ],
+    da: [
+      'Flere sætninger fra den samme historie kommer i tilfældig rækkefølge',
+      'Sæt dem i den rækkefølge, tingene skete, og byg hele historien igen',
+      'Saml 3 historier for at gennemføre; 3 forkerte forbindelser, og du taber'
+    ],
+    nb: [
+      'Flere setninger fra samme historie kommer i feil rekkefølge',
+      'Sett dem i rekkefølgen tingene skjedde, og bygg hele historien på nytt',
+      'Sett sammen 3 historier for å klare det; 3 feile koblinger, og du taper'
     ]
   },
   'syllable_stack': {
@@ -21768,6 +24858,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En ledtråd på kinesiska och en uppsättning blandade stavelser visas på skärmen',
       'Stapla stavelserna i rätt ordning och bygg ett engelskt ord',
       'Klara det genom att bygga alla 6 ord rätt; 3 felaktiga staplingar och du förlorar'
+    ],
+    da: [
+      'Skærmen viser et kinesisk hint og en bunke blandede stavelser',
+      'Stabl stavelserne i den rigtige rækkefølge, så de danner et engelsk ord',
+      'Byg alle 6 ord rigtigt for at gennemføre; 3 forkerte stabler, og du taber'
+    ],
+    nb: [
+      'Skjermen viser et kinesisk hint og en haug med stokede stavelser',
+      'Stable stavelsene i riktig rekkefølge og stav det engelske ordet',
+      'Bygg alle 6 ordene riktig for å klare det; 3 feile stabler, og du taper'
     ]
   },
   'typing_speed': {
@@ -21842,6 +24942,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En mening visas på skärmen – skriv av den exakt',
       'Systemet mäter din WPM (ord per minut) och träffsäkerhet i realtid',
       'Klara det genom att skriva alla 5 meningar inom 25 sekunder vardera med minst 90 % träffsäkerhet'
+    ],
+    da: [
+      'Der vises en sætning på skærmen — skriv den af',
+      'Systemet registrerer løbende din WPM (ord pr. minut) og præcision',
+      'Skriv alle 5 sætninger på under 25 sekunder hver med en præcision på mindst 90 % for at gennemføre'
+    ],
+    nb: [
+      'En setning vises på skjermen – skriv den av',
+      'Systemet måler fortløpende din WPM (ord per minutt) og treffsikkerhet',
+      'Skriv alle 5 setningene innen 25 sekunder hver med minst 90 % treffsikkerhet for å klare det'
     ]
   },
   'verbal_analogies': {
@@ -21916,6 +25026,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Uppgiften lyder ”A förhåller sig till B som C till ?”',
       'Välj bland fyra alternativ det som fullbordar förhållandet',
       'Minst 6 rätt av 8 krävs för att klara det; 3 felsvar och du förlorar'
+    ],
+    da: [
+      'Opgaven lyder: »A forholder sig til B, som C forholder sig til ?«',
+      'Vælg det af de fire kandidater, der passer på forholdet',
+      'Svar rigtigt på mindst 6 af 8 for at gennemføre; 3 forkerte svar, og du taber'
+    ],
+    nb: [
+      'Oppgaven lyder: «A forholder seg til B, som C forholder seg til ?»',
+      'Velg kandidaten blant de fire som fullfører forholdet',
+      'Få minst 6 av 8 riktige for å klare det; 3 feil svar, og du taper'
     ]
   },
   'vocabulary_builder': {
@@ -21989,6 +25109,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En förklaring på kinesiska och ordklassen anges',
       'Välj rätt avledning av samma rot – du måste skilja på prefix och suffix',
       'Minst 6 rätt av 8 krävs för att klara det; 3 felsvar och du förlorar'
+    ],
+    da: [
+      'Du får en kinesisk forklaring og ordklassen',
+      'Vælg det rigtige afledte ord af samme rod (du skal skelne præfikser og suffikser fra hinanden)',
+      'Svar rigtigt på mindst 6 af 8 for at gennemføre; 3 forkerte svar, og du taber'
+    ],
+    nb: [
+      'Du får en kinesisk forklaring og ordklassen',
+      'Velg riktig avledet ord av samme rot (du må skille prefikser og suffikser)',
+      'Få minst 6 av 8 riktige for å klare det; 3 feil svar, og du taper'
     ]
   },
   'vowel_reconstruct': {
@@ -22062,6 +25192,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Alla vokaler i ordet har förskjutits ett antal steg runt AEIOU',
       'Tryck på en vokal för att vrida tillbaka den steg för steg till rätt plats',
       'Antalet frågor beror på svårighetsgraden (4 lätt / 6 normal / 8 svår); du klarar det när du återställt 3 / 5 / 7 ord'
+    ],
+    da: [
+      'Alle vokaler i ordet er flyttet et fast antal pladser rundt i AEIOU',
+      'Tryk på en vokal, og drej den ét trin tilbage ad gangen',
+      'Antallet af opgaver afhænger af sværhedsgraden (Let 4 / Normal 6 / Svær 8); gendan 3 / 5 / 7 af dem for at gennemføre'
+    ],
+    nb: [
+      'Alle vokaler i ordet er forskjøvet et fast antall plasser rundt i AEIOU',
+      'Trykk på en vokal, og drei den ett hakk tilbake om gangen',
+      'Antall oppgaver følger vanskelighetsgraden (Lett 4 / Normal 6 / Vanskelig 8); gjenopprett 3 / 5 / 7 av dem for å klare det'
     ]
   },
   'word_association_recall': {
@@ -22135,6 +25275,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memorera först 6 par av typen ”ord – associerat ord”',
       'Para sedan ihop varje ord med sitt associerade ord ur minnet',
       'Få minst 4 av 6 rätt ur minnet för att klara det'
+    ],
+    da: [
+      'Husk først 6 par af »ord — associeret ord«',
+      'Par derefter hvert ord med dets associerede ord ud fra hukommelsen',
+      'Husk mindst 4 af 6 rigtigt for at gennemføre'
+    ],
+    nb: [
+      'Husk først 6 par med «ord – assosiert ord»',
+      'Koble deretter hvert ord til sitt assosierte ord etter hukommelsen',
+      'Husk minst 4 av 6 riktige for å klare det'
     ]
   },
   'word_grid_connection': {
@@ -22208,6 +25358,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett antal ord ligger utspridda i ett 4×4-rutnät',
       'Tryck på två ord med liknande betydelse för att koppla ihop dem till ett par',
       'Koppla ihop alla 8 par för att klara det; 5 felkopplingar och du förlorar'
+    ],
+    da: [
+      'I et 4×4-ordgitter ligger der flere ord spredt',
+      'Tryk på to ord med lignende betydning for at forbinde dem til et par',
+      'Forbind alle 8 par for at gennemføre; 5 forkerte forbindelser, og du taber'
+    ],
+    nb: [
+      'I et 4×4-ordrutenett ligger flere ord spredt',
+      'Trykk på to ord med lignende betydning for å koble dem sammen til et par',
+      'Koble alle 8 parene for å klare det; 5 feile koblinger, og du taper'
     ]
   },
   'word_ladder': {
@@ -22282,6 +25442,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ta dig från startordet till målordet',
       'Varje steg får ändra exakt en bokstav, och resultatet måste vara ett riktigt ord i ordlistan',
       'Nå målordet inom dragbegränsningen för att klara det; tar dragen slut innan du är framme förlorar du'
+    ],
+    da: [
+      'Gå fra startordet til målordet',
+      'Hvert trin ændrer præcis ét bogstav, og resultatet skal være et rigtigt ord fra ordbogen',
+      'Nå målordet inden for det maksimale antal træk for at gennemføre; løber du tør for træk, taber du'
+    ],
+    nb: [
+      'Gå fra startordet til målordet',
+      'Hvert steg endrer nøyaktig én bokstav, og resultatet må være et ekte ord i ordboken',
+      'Nå målordet innenfor det maksimale antallet trekk for å klare det; går du tom for trekk, taper du'
     ]
   },
   'word_ladder_step': {
@@ -22356,6 +25526,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje fråga ger fyra kandidatord',
       'Välj det som skiljer sig med bara en bokstav och självt är ett riktigt ord',
       'Antalet frågor beror på svårighetsgraden (10 på Normal); du klarar det så länge du har liv kvar – tar liven slut förlorar du'
+    ],
+    da: [
+      'Hver opgave giver fire kandidatord',
+      'Vælg det, der kun ændrer ét bogstav, og som selv er et rigtigt ord',
+      'Antallet af opgaver afhænger af sværhedsgraden (10 på Normal); du gennemfører, hvis du stadig har liv tilbage; løber du tør for liv, taber du'
+    ],
+    nb: [
+      'Hver oppgave gir fire kandidatord',
+      'Velg det som bare endrer én bokstav, og som selv er et ekte ord',
+      'Antall oppgaver avhenger av vanskelighetsgraden (10 på Normal); du klarer det hvis du ikke mister alle livene; mister du dem, taper du'
     ]
   },
   'word_mastermind': {
@@ -22430,6 +25610,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett ord på 5 bokstäver är dolt och du ska gissa vilket det är',
       'Efter varje gissning får varje ruta återkoppling: rätt plats / bokstaven finns men på fel plats / saknas',
       'Antalet försök beror på svårighetsgraden (7 på Normal); gissa rätt för att klara det, men tar försöken slut förlorar du'
+    ],
+    da: [
+      'Et ord på 5 bogstaver er skjult, og du skal gætte det',
+      'Efter hvert gæt får du feedback pr. felt: rigtigt sted / bogstavet findes, men på forkert sted / ingen af delene',
+      'Antallet af forsøg afhænger af sværhedsgraden (7 på Normal); gætter du rigtigt, gennemfører du; løber forsøgene ud, taber du'
+    ],
+    nb: [
+      'Et ord på 5 bokstaver er skjult, og du må gjette det',
+      'Etter hvert gjet får du tilbakemelding per rute: riktig plass / bokstaven finnes, men på feil plass / verken eller',
+      'Antall forsøk avhenger av vanskelighetsgraden (7 på Normal); gjetter du riktig, klarer du det; går forsøkene tom, taper du'
     ]
   },
   'word_scramble': {
@@ -22504,6 +25694,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bokstäverna är blandade och en förklaring på kinesiska ger ledtråden',
       'Tryck på bokstäverna i rätt ordning och stava ordet',
       'Klara det genom att stava 8 ord rätt inom 150 sekunder; tar tiden slut förlorar du'
+    ],
+    da: [
+      'Bogstaverne er blandet sammen, og en kinesisk forklaring giver et vink',
+      'Tryk bogstaverne tilbage i den rigtige rækkefølge, så de staver ordet',
+      'Stav 8 ord rigtigt inden for 150 sekunder for at gennemføre; overskrides tiden, taber du'
+    ],
+    nb: [
+      'Bokstavene er stokket, og en kinesisk definisjon gir ledetråden',
+      'Trykk bokstavene tilbake i riktig rekkefølge og stav ordet',
+      'Stav 8 ord riktig innen 150 sekunder for å klare det; går tiden ut, taper du'
     ]
   },
   'word_search': {
@@ -22578,6 +25778,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 ord gömmer sig i ett 8×8-bokstavsrutnät',
       'Tryck på första och sista rutan i varje ord för att ringa in det',
       'Hitta alla 4 inom 90 sekunder för att klara det; tar tiden slut förlorar du'
+    ],
+    da: [
+      '4 ord gemmer sig i et 8×8-bogstavgitter',
+      'Tryk på det første og det sidste felt i hvert ord for at indramme det',
+      'Find alle 4 inden for 90 sekunder for at gennemføre; overskrides tiden, taber du'
+    ],
+    nb: [
+      '4 ord gjemmer seg i et 8×8-bokstavrutenett',
+      'Trykk på første og siste rute i hvert ord for å ringe det inn',
+      'Finn alle 4 innen 90 sekunder for å klare det; går tiden ut, taper du'
     ]
   },
   'word_snake_trail': {
@@ -22652,6 +25862,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Styr en liten orm mellan rutorna med piltangenterna',
       'Ät bokstäverna i rätt ordning och stava målordet',
       'Stava 3 ord för att klara det; tar liven slut – fel bokstav, vägg eller din egen svans – förlorar du'
+    ],
+    da: [
+      'Styr en slange gennem gitteret med piletasterne',
+      'Spis bogstaverne i den rigtige rækkefølge for at stave målordet',
+      'Stav 3 ord for at gennemføre; mister du alle liv (forkert bogstav, væg eller din egen hale), taber du'
+    ],
+    nb: [
+      'Styr en slange rundt i rutenettet med piltastene',
+      'Spis bokstavene i riktig rekkefølge og stav målordet',
+      'Stav 3 ord for å klare det; mister du alle livene (feil bokstav, vegg eller din egen hale), taper du'
     ]
   },
   'word_surge': {
@@ -22726,6 +25946,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Svara på engelska ord utifrån förklaringar på kinesiska i 60 sekunder',
       'Ju snabbare svar och desto längre svit, desto högre poäng',
       'Få 12 rätt för att klara det; tar tiden slut förlorar du'
+    ],
+    da: [
+      'I 60 sekunder skal du svare på engelske ord ud fra kinesiske forklaringer',
+      'Jo hurtigere du svarer, og jo længere din serie er, jo højere scorer du',
+      'Svar rigtigt på 12 for at gennemføre; løber tiden ud, taber du'
+    ],
+    nb: [
+      'I 60 sekunder skal du svare på engelske ord ut fra kinesiske definisjoner',
+      'Jo raskere du svarer, og jo lengre rekken din er, jo høyere scorer du',
+      'Få 12 riktige for å klare det; går tiden ut, taper du'
     ]
   },
   'word_wheel': {
@@ -22800,6 +26030,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bygg engelska ord av 6 bokstäver',
       'Varje bokstav får bara användas en gång per runda',
       'Hitta alla 5 ord för att klara det; 3 felaktiga försök och du förlorar'
+    ],
+    da: [
+      'Byg engelske ord ud fra 6 bogstaver',
+      'Hvert bogstav må kun bruges én gang pr. runde',
+      'Find alle 5 ord for at gennemføre; 3 forkerte forsøg, og du taber'
+    ],
+    nb: [
+      'Bygg engelske ord av 6 bokstaver',
+      'Hver bokstav kan bare brukes én gang per runde',
+      'Finn alle 5 ordene for å klare det; 3 feile forsøk, og du taper'
     ]
   },
   'ab_reversal_oddball': {
@@ -22874,6 +26114,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cirklar och romber växlar, men ibland dyker samma symbol upp två gånger i rad – det är en ”vändning”',
       'Tryck på ”Vändning!” så fort du ser en; tryck inte vid vanlig växling (det räknas som falsklarm)',
       'Klara det med minst 4 träffar under 24 bildrutor och högst 2 falsklarm'
+    ],
+    da: [
+      'Circler og romber skifter, og indimellem kommer den samme to gange i træk — det er reverseringen',
+      'Tryk på »Reversering!« i det øjeblik, du ser en; ved normal vekslen skal du ikke trykke (det tæller som falsk alarm)',
+      'Gennemfør med mindst 4 træffere i løbet af 24 billeder og højst 2 falske alarmer'
+    ],
+    nb: [
+      'Sirkler og romber veksler, og av og til kommer den samme to ganger på rad — det er reverseringen',
+      'Trykk på «Reversering!» i det øyeblikket du ser en; ved normal veksling skal du ikke trykke (det teller som falsk alarm)',
+      'Klar det med minst 4 treff i løpet av 24 bilder og høyst 2 falske alarmer'
     ]
   },
   'angle_finder': {
@@ -22948,6 +26198,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En månghörning visas där några av vinklarnas grader är kända',
       'Använd formeln för vinkelsumman (n−2)×180° och dra av de kända vinklarna för att få den sista',
       'Antalet frågor beror på svårighetsgraden (8 på Normal); ungefär tre fjärdedelar rätt räcker för att klara det'
+    ],
+    da: [
+      'Opgaven viser en polygon, hvor flere af vinklerne er kendt',
+      'Brug formlen for vinkelsummen i en polygon (n−2)×180° og træk de kendte vinkler fra for at finde den sidste',
+      'Antallet af opgaver afhænger af sværhedsgraden (8 på Normal); omkring tre fjerdedele rigtige er nok til at gennemføre'
+    ],
+    nb: [
+      'Oppgaven viser en polygon der flere av vinklene er oppgitt',
+      'Bruk formelen for vinkelsummen i en polygon (n−2)×180° og trekk fra de kjente vinklene for å finne den siste',
+      'Antall oppgaver avhenger av vanskelighetsgraden (8 på Normal); rundt tre firedeler riktige er nok til å klare det'
     ]
   },
   'area_perimeter_match': {
@@ -23022,6 +26282,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två rektanglar ritas i skalenlig proportion på skärmen, så du kan bedöma dem med ögat',
       'Uppgiften ber dig slumpmässigt att jämföra antingen arean (längd × bredd) eller omkretsen (2×(längd + bredd))',
       'Minst 7 rätt av 10 krävs för att klara det'
+    ],
+    da: [
+      'Skærmen viser to rektangler tegnet i rigtigt målestoksforhold, så du kan vurdere dem med øjet',
+      'Opgaven spørger tilfældigt, om du skal sammenligne areal (længde × bredde) eller omkreds (2 × (længde + bredde))',
+      'Svar rigtigt på mindst 7 af 10 for at gennemføre'
+    ],
+    nb: [
+      'Skjermen viser to rektangler tegnet i riktig målestokk, så du kan vurdere dem med øyet',
+      'Oppgaven spørger tilfeldig om du skal sammenligne areal (lengde × bredde) eller omkrets (2 × (lengde + bredde))',
+      'Få minst 7 av 10 riktige for å klare det'
     ]
   },
   'block_count_3d': {
@@ -23096,6 +26366,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'På en 3×3-bas står torn av kuber med olika höjd',
       'Räkna ut hur många kuber det finns totalt – summera höjden på varje torn',
       'Antalet frågor beror på svårighetsgraden (8 på Normal); ungefär tre fjärdedelar rätt räcker för att klara det'
+    ],
+    da: [
+      'På en 3×3-bund står tårne af klodser i forskellige højder',
+      'Tæl, hvor mange klodser der er i alt — læg højden af hvert tårn sammen',
+      'Antallet af opgaver afhænger af sværhedsgraden (8 på Normal); omkring tre fjerdedele rigtige er nok til at gennemføre'
+    ],
+    nb: [
+      'På en 3×3-base står tårn av klosser i ulike høyder',
+      'Tell hvor mange klosser det er til sammen — legg sammen høyden på hvert tårn',
+      'Antall oppgaver avhenger av vanskelighetsgraden (8 på Normal); rundt tre firedeler riktige er nok til å klare det'
     ]
   },
   'box_completion': {
@@ -23170,6 +26450,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En del rutor ligger utspridda på brädet, och exakt 12 av dem bildar kanten runt en rektangel',
       'Tänd rutor för att fylla ut rektangelns kant',
       'Klara det genom att tända exakt 12 rutor som alla ligger på samma rektangels kant; går du över 12 rutor förlorar du'
+    ],
+    da: [
+      'På brættet ligger spredte felter, og præcis 12 af dem danner kanten af et rektangel',
+      'Tænd felter for at gøre kanten færdig',
+      'Du gennemfører ved at tænde præcis 12 felter, som alle ligger på kanten af det samme rektangel; tænder du mere end 12, taber du'
+    ],
+    nb: [
+      'På brettet ligger spredte ruter, og nøyaktig 12 av dem danner kanten av et rektangel',
+      'Tenn ruter for å fullføre kanten',
+      'Du klarer det ved å tenne nøyaktig 12 ruter som alle ligger på kanten av samme rektangel; tenner du mer enn 12, taper du'
     ]
   },
   'circuit_connect': {
@@ -23244,6 +26534,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Komponentbrädet är 3×3 / 4×4 / 5×5 beroende på svårighetsgrad; varje tryck vrider komponenten 90° medurs',
       'Strömmen matas in från vänsterkanten på rutan uppe till vänster; målet är att leda den till rutan nere till höger',
       'Du klarar det när strömmen når rutan nere till höger och lämnar den åt höger; tar dragen slut innan kretsen är sluten förlorar du'
+    ],
+    da: [
+      'Komponentbrættet er 3×3 / 4×4 / 5×5 afhængigt af sværhedsgraden — hvert tryk drejer den komponent 90° med uret',
+      'Strømmen kommer ind fra venstre side af feltet øverst til venstre; målet er at føre den til feltet nederst til højre',
+      'Du gennemfører, når strømmen når feltet nederst til højre og forlader det mod højre; løber trækkene ud, før den er forbundet, taber du'
+    ],
+    nb: [
+      'Komponentbrettet er 3×3 / 4×4 / 5×5 avhengig av vanskelighetsgraden — hvert trykk roterer komponenten 90° med klokken',
+      'Strømmen kommer inn fra venstre side av ruten øverst til venstre; målet er å føre den til ruten nederst til høyre',
+      'Du klarer det når strømmen når ruten nederst til høyre og går ut mot høyre; går trekkene tom før den er koblet, taper du'
     ]
   },
   'classic_maze': {
@@ -23318,6 +26618,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En labyrint på 9×9 med endast en väg genom',
       'Svep över skärmen eller använd piltangenterna för att flytta bollen; går du in i en vägg står du kvar',
       'Nå utgången nere till höger för att klara det; överskrider du dragbegränsningen förlorar du'
+    ],
+    da: [
+      'En 9×9-labyrint med kun én eneste vej igennem',
+      'Stryg på skærmen, eller brug piletasterne til at flytte bolden; rammer du en væg, bliver du stående',
+      'Nå udgangen nederst til højre for at gennemføre; overskrider du det maksimale antal træk, taber du'
+    ],
+    nb: [
+      'En 9×9-labyrint med bare én eneste vei gjennom',
+      'Sveip på skjermen eller bruk piltastene til å flytte ballen; treffer du en vegg, blir du stående',
+      'Nå utgangen nederst til høyre for å klare det; overskrider du maksimalt antall trekk, taper du'
     ]
   },
   'color_maze_nav': {
@@ -23392,6 +26702,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett bräde på 6×6 med färgade rutor, och du börjar på en slumpmässig plats',
       'Du får bara gå in på en intilliggande ruta (upp, ner, vänster eller höger) i samma färg som den du står på – och för varje steg blir den nya rutan din färgreferens',
       'Nå målet 🏁 för att klara det; överskrider du dragbegränsningen förlorar du'
+    ],
+    da: [
+      'Et 6×6-bræt med farvede fliser og en tilfældig start',
+      'Du må kun træde ind på en naboflise (op, ned, til venstre eller højre), der har SAMME farve som den, du står på — farvereferencen skifter for hvert skridt til den nye flise',
+      'Træd på målet 🏁 for at gennemføre; overskrider du det maksimale antal træk, taber du'
+    ],
+    nb: [
+      'Et 6×6-brett med fargede fliser og en tilfeldig start',
+      'Du kan bare gå inn på en naboflis (opp, ned, venstre eller høyre) med SAMME farge som den du står på — fargereferansen skifter for hvert steg til flisen du nettopp gikk inn på',
+      'Trå på målet 🏁 for å klare det; overskrider du maksimalt antall trekk, taper du'
     ]
   },
   'compass_maze': {
@@ -23466,6 +26786,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En labyrint på 7×7 som garanterat går att lösa',
       'Längst ner löper ett kompassband med instruktioner: tryck på ”Ta ett steg” för att gå i den riktning som visas, och en vägg kostar dig ändå steget',
       'Med ⇄ vänder du hela instruktionsbandet (för att felsöka, utan att det kostar steg); nå utgången nere till höger för att klara det, men tar stegen slut förlorar du'
+    ],
+    da: [
+      'En 7×7-labyrint, hvor der garanteret er en vej igennem',
+      'Nederst løber et kompasbånd: tryk på »tag et skridt« for at gå i den retning, båndet viser; rammer du en væg, koster det stadig et skridt',
+      'Tryk på ⇄ for at vende hele båndet (til fejlfinding, koster ingen skridt); nå udgangen nederst til højre for at gennemføre — løber skridtene ud, taber du'
+    ],
+    nb: [
+      'En 7×7-labyrint der garantert har en vei gjennom',
+      'Nederst ligger et kompassbånd: trykk på «ta ett steg» for å gå i retningen det viser; treffer du en vegg, koster det likevel ett steg',
+      'Trykk på ⇄ for å snu hele båndet (for feilsøking, koster ingen steg); nå utgangen nederst til høyre for å klare det — går stegene tom, taper du'
     ]
   },
   'cube_net_fold': {
@@ -23540,6 +26870,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En utvikning av en kub där de sex sidorna bildar par',
       'Tryck på en ruta för att växla mellan A / B / C och placera de matchande bokstäverna i rätt rutor',
       'Du klarar en runda när allt är rätt placerat; antalet rundor beror på svårighetsgraden (4 / 6 / 8), och du klarar spelet när du klarat ungefär sju av tio'
+    ],
+    da: [
+      'En terning er foldet ud i planet, og de seks sider er parret to og to',
+      'Tryk på et felt for at skifte mellem A / B / C og placer de matchende bogstaver i de rigtige felter',
+      'Du klarer en runde, når alle placeringer er rigtige; antallet af runder afhænger af sværhedsgraden (4 / 6 / 8), og du gennemfører ved at klare omkring 70 %'
+    ],
+    nb: [
+      'En terning er brettet ut i planet, og de seks sidene er paret to og to',
+      'Trykk på en rute for å veksle mellom A / B / C og plassere de matchende bokstavene i riktige ruter',
+      'Du klarer en runde når alle plasseringer er riktige; antall runder avhenger av vanskelighetsgraden (4 / 6 / 8), og du klarer det ved å klare rundt 70 %'
     ]
   },
   'gear_rotation': {
@@ -23614,6 +26954,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'A är drivhjulet och dess rotationsriktning är given; B är hjulet du ska avgöra',
       'Titta på om A och B är i ”ingrepp” (kugghjulen griper direkt i varandra) eller förbundna med ”rem”',
       'Regeln: ingrepp ger motsatt håll, rem ger samma håll; svara på alla frågor i omgången (8 på Normal) för att klara det, och 3 felsvar innebär förlust'
+    ],
+    da: [
+      'A er drivhjulet, og dens omløbsretning er givet; B er det hjul, du skal bedømme',
+      'Se, om A og B er i direkte indgreb (tandhjulene griber direkte ind i hinanden), eller om de er forbundet med en rem',
+      'Tommelfingerregel: direkte indgreb giver modsat retning, rem giver samme retning; gennemfør alle spørgsmålene i runden (8 på Normal) for at gennemføre — 3 forkerte svar, og du taber'
+    ],
+    nb: [
+      'A er drivhjulet, og rotasjonsretningen er oppgitt; B er hjulet du skal vurdere',
+      'Se om A og B er i direkte inngrep (tannhjulene griper direkte i hverandre), eller om de er forbundet med en rem',
+      'Huskeregel: direkte inngrep gir motsatt retning, rem gir samme retning; klar alle spørsmålene i runden (8 på Normal) for å klare det — 3 feil svar, og du taper'
     ]
   },
   'grid_displacement': {
@@ -23688,6 +27038,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En startruta och en följd av förflyttningar visas (så många steg upp, ner, vänster eller höger)',
       'Räkna igenom instruktionerna i huvudet och kom fram till vilken ruta du till slut hamnar i',
       'Tryck på rutan; antalet frågor beror på svårighetsgraden (6 på Normal), och ungefär sju av tio rätt krävs för att klara det'
+    ],
+    da: [
+      'Skærmen viser et startfelt og en række forskydningsinstruktioner (så og så mange felter op / ned / til venstre / til højre)',
+      'Udfør instruktionerne i hovedet, og find ud af, hvilket felt du ender på',
+      'Tryk på det felt; antallet af opgaver afhænger af sværhedsgraden (6 på Normal), og omkring syv ud af ti rigtige er nok til at gennemføre'
+    ],
+    nb: [
+      'Skjermen viser en startrute og en rekke forskyvningsinstruksjoner (så og så mange ruter opp / ned / venstre / høyre)',
+      'Utfør instruksjonene i hodet og finn ut hvilken rute du ender på',
+      'Trykk på ruten; antall oppgaver avhenger av vanskelighetsgraden (6 på Normal), og rundt sju av ti riktige er nok til å klare det'
     ]
   },
   'hue_sort': {
@@ -23762,6 +27122,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '16 färgrutor ligger blandade i ett rutnät',
       'Tryck på två rutor för att byta plats på dem',
       'Klara det genom att ordna rutorna efter nyans till en strikt stigande regnbåge inom dragbegränsningen (27 lätt / 18 normal / 15 svår)'
+    ],
+    da: [
+      '16 farvefelter ligger blandet i et gitter',
+      'Tryk på to felter for at bytte deres placering',
+      'Sortér felterne efter farvetone til en strengt stigende regnbue inden for det maksimale antal træk for at gennemføre (Let 27 træk / Normal 18 / Svær 15)'
+    ],
+    nb: [
+      '16 fargefliser ligger stokket i et rutenett',
+      'Trykk på to ruter for å bytte plasseringen deres',
+      'Sorter flisene etter fargetone til en strengt stigende regnbue innenfor det maksimale antallet trekk for å klare det (Lett 27 trekk / Normal 18 / Vanskelig 15)'
     ]
   },
   'interlock_puzzle': {
@@ -23836,6 +27206,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flera delar med tappar griper in i varandra och ligger pressade mot varandra',
       'Du får bara dra ut den del som inget annat trycker på',
       'Dra ut alla delar inom dragbudgeten för att klara det (12 lätt / 8 normal / 6 svår)'
+    ],
+    da: [
+      'Flere dele med tappe holder hinanden fast og er presset sammen',
+      'Du må kun trække den del ud, som ingen andre dele presser på',
+      'Træk alle dele ud inden for trækbudgettet for at gennemføre (Let 12 træk / Normal 8 / Svær 6)'
+    ],
+    nb: [
+      'Flere deler med tapper holder hverandre fast og er presset sammen',
+      'Du kan bare trekke ut delen som ingen andre deler presser på',
+      'Trekk alle delene ut innenfor trekkbudsjettet for å klare det (Lett 12 trekk / Normal 8 / Vanskelig 6)'
     ]
   },
   'laser_link': {
@@ -23910,6 +27290,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Speglar och två laserstrålar finns på brädet',
       'Tryck på en spegel för att vrida den och styra varje stråle in i dess mottagare (／ vänder höger → upp, upp → höger; ＼ vänder höger → ner, ner → höger)',
       'Tänd alla mottagare inom 14 drag för att klara det'
+    ],
+    da: [
+      'På brættet står spejle og to laserstråler',
+      'Tryk på et spejl for at dreje det og lede laserstrålen ind i dens egen modtager (/: højre→op, op→højre; \\: højre→ned, ned→højre)',
+      'Tænd alle modtagere inden for 14 træk for at gennemføre'
+    ],
+    nb: [
+      'På brettet står speil og to laserstråler',
+      'Trykk på et speil for å rotere det og lede laserstrålen inn i sin egen mottaker (/: høyre→opp, opp→høyre; \\: høyre→ned, ned→høyre)',
+      'Tenn alle mottakere innen 14 trekk for å klare det'
     ]
   },
   'laser_reflect': {
@@ -23984,6 +27374,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'I den här versionen är ljusbanorna längre och krångligare – sex speglar krävs för att styra två strålar',
       'Tryck på speglarna för att vrida dem och böja in båda laserstrålarna i mottagarna',
       'Tänd alla mottagare inom 18 drag för att klara det'
+    ],
+    da: [
+      'Denne version har længere og mere snoede stråleveje — seks spejle skal lede to stråler',
+      'Tryk på spejlene for at dreje dem og bøje begge laserstråler ind i modtagerne',
+      'Tænd alle modtagere inden for 18 træk for at gennemføre'
+    ],
+    nb: [
+      'Denne versjonen har lengre og mer krokete strålebaner — seks speil skal lede to stråler',
+      'Trykk på speilene for å rotere dem og bøye begge laserstrålene inn i mottakerne',
+      'Tenn alle mottakere innen 18 trekk for å klare det'
     ]
   },
   'mental_mapping': {
@@ -24058,6 +27458,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Först lyser några platser (emoji) upp på ett 3×3-rutnät – memorera var de står, sedan försvinner de',
       'Sedan frågar uppgiften vilken riktning du ska gå från A till B',
       'Tryck på den riktningen ur minnet'
+    ],
+    da: [
+      'Skærmen viser først, hvor nogle steder (emoji) ligger i et 3×3-gitter; husk dem, og de forsvinder',
+      'Derefter spørger opgaven: »Hvilken retning skal du gå for at komme fra A til B?«',
+      'Tryk på den retning ud fra hukommelsen'
+    ],
+    nb: [
+      'Skjermen viser først hvor noen steder (emoji) ligger i et 3×3-rutenett; husk dem, og de forsvinner',
+      'Deretter spør oppgaven: «Hvilken retning må du gå for å komme fra A til B?»',
+      'Trykk på den retningen etter hukommelsen'
     ]
   },
   'mental_rotation': {
@@ -24132,6 +27542,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Till vänster finns en grupp figurer, till höger en annan',
       'Avgör om den högra gruppen är en ”ren rotation” av den vänstra eller har speglats i smyg',
       'Normal: minst 8 rätt av 10 krävs för att klara det; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Til venstre er en figur, til højre en anden figur',
+      'Afgør, om figuren til højre er en »ren rotation« af den til venstre, eller om den er blevet spejlvendt i al hemmelighed',
+      'Normal: svar rigtigt på mindst 8 af 10 for at gennemføre; antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden'
+    ],
+    nb: [
+      'Til venstre er en figur, til høyre en annen figur',
+      'Avgjør om figuren til høyre er en «ren rotasjon» av den til venstre, eller om den i all hemmelighet er blitt speilvendt',
+      'Normal: få minst 8 av 10 riktige for å klare det; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
     ]
   },
   'mirror_image': {
@@ -24206,6 +27626,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En figur till vänster, en figur till höger',
       'Avgör om den högra är en äkta spegelbild av den vänstra, vänd kring axeln',
       'Normal: minst 8 rätt av 10 krävs för att klara det; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'En figur til venstre, en figur til højre',
+      'Afgør, om figuren til højre er et ægte spejlbillede af den til venstre, vendt omkring midteraksen',
+      'Normal: svar rigtigt på mindst 8 af 10 for at gennemføre; antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden'
+    ],
+    nb: [
+      'En figur til venstre, en figur til høyre',
+      'Avgjør om figuren til høyre er et ekte speilbilde av den til venstre, vendt om midtaksen',
+      'Normal: få minst 8 av 10 riktige for å klare det; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
     ]
   },
   'mirror_maze': {
@@ -24280,6 +27710,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skärmen visar en spegelvänd värld – vänster och höger är ombytta',
       'Så att trycka ”vänster” går i själva verket åt höger, och ”höger” åt vänster',
       'Nå 🏁 för att klara det; tar stegen slut förlorar du'
+    ],
+    da: [
+      'Skærmen viser en spejlvendt verden — venstre og højre er byttet om',
+      'Så når du trykker »venstre«, går du i virkeligheden til højre, og »højre« går til venstre',
+      'Nå 🏁 for at gennemføre; løber skridtene ud, taber du'
+    ],
+    nb: [
+      'Skjermen viser en speilvendt verden — venstre og høyre er byttet om',
+      'Så når du trykker «venstre», går du egentlig til høyre, og «høyre» går til venstre',
+      'Nå 🏁 for å klare det; går stegene tom, taper du'
     ]
   },
   'mirror_tracing': {
@@ -24354,6 +27794,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du ritar på en spegel – trycker du till vänster hamnar linjen till höger',
       'Följ målformen bit för bit',
       'Antalet rundor beror på svårighetsgraden (2 / 3 / 4); måla klart allt för att klara det – tar strecken slut förlorar du (du kan ångra dig med ”Radera”)'
+    ],
+    da: [
+      'Du tegner på et spejl — trykker du til venstre, vises stregen til højre',
+      'Tegn rundt langs målformen, lidt ad gangen',
+      'Antallet af baner afhænger af sværhedsgraden (2 / 3 / 4 baner), og du gennemfører ved at tegne dem alle; løber stregene ud, taber du (du kan »viske« til at fortryde)'
+    ],
+    nb: [
+      'Du tegner på et speil — trykker du til venstre, vises streken til høyre',
+      'Tegn deg rundt langs målformen, litt etter litt',
+      'Antall baner avhenger av vanskelighetsgraden (2 / 3 / 4 baner), og du klarer det ved å tegne alle; går strekene tom, taper du (du kan «viske» for å angre)'
     ]
   },
   'navon_hierarchical': {
@@ -24428,6 +27878,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'I en bild är den stora formen en bokstav, medan småformerna som bygger upp den är en annan bokstav',
       'Varje fråga kräver två svar: vilken är den stora bokstaven, och vilken är den lilla?',
       'Av 12 frågor ger en fråga poäng bara om båda svaren är rätt; få 8 rätt för att klara det (tidsgränsen beror på svårighetsgraden)'
+    ],
+    da: [
+      'På ét billede er den store figur ét bogstav, mens de små figurer, den består af, danner et andet bogstav',
+      'Hvert spørgsmål stiller to krav: Hvad er det store bogstav? Hvad er det lille?',
+      'Et spørgsmål giver kun point, hvis begge svar er rigtige; svar rigtigt på mindst 8 af 12 for at gennemføre (tidsgrænsen afhænger af sværhedsgraden)'
+    ],
+    nb: [
+      'I ett bilde er den store figuren én bokstav, mens de små figurene den består av, danner en annen bokstav',
+      'Hvert spørsmål har to deler: Hva er den store bokstaven? Hva er den lille?',
+      'Et spørsmål gir bare poeng hvis begge svarene er riktige; få minst 8 av 12 riktige for å klare det (tidsgrensen avhenger av vanskelighetsgraden)'
     ]
   },
   'odd_one_out': {
@@ -24502,6 +27962,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett rutnät är fullproppat med identiska tecken',
       'Bland dem gömmer sig ett enda tecken som skiljer sig',
       'Normal: tryck på det; minst 8 rätt av 10 krävs för att klara det; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Et gitter er tæt pakket med ens tegn',
+      'Ét »anderledes tegn« har gemt sig imellem dem',
+      'Normal: Tryk på det; svar rigtigt på mindst 8 af 10 for at gennemføre; antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden'
+    ],
+    nb: [
+      'Et rutenett er tettpakket med like tegn',
+      'Ett «annerledes tegn» har gjemt seg blant dem',
+      'Normal: Trykk på det; få minst 8 av 10 riktige for å klare det; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
     ]
   },
   'paper_folding': {
@@ -24576,6 +28046,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Papperet har vikts två gånger, så du ser bara den vänstra övre fjärdedelen',
       'Gör hål i det vikta papperet',
       'När papperet vecklas ut speglas varje hål till fyra – matcha målbilden exakt för att klara det, men tar dragen slut innan dess förlorar du'
+    ],
+    da: [
+      'Papiret er foldet to gange, så du ser kun det øverste venstre kvartal',
+      'Lav huller i det foldede papir',
+      'Når papiret foldes ud, spejles hvert hul til fire huller; du gennemfører, hvis det matcher målfiguren præcis — løber trækkene ud, før det passer, taber du'
+    ],
+    nb: [
+      'Papiret er brettet to ganger, så du ser bare det øverste venstre kvartalet',
+      'Lag huller i det brettede papir',
+      'Når papiret brettes ut, speiles hvert hull til fire huller; du klarer det hvis det matcher målfiguren nøyaktig — går trekkene tom før det passer, taper du'
     ]
   },
   'perspective_taking': {
@@ -24650,6 +28130,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En observatör står i rummet och en pil visar vilket håll observatören tittar åt',
       'Svara utifrån observatörens perspektiv, inte ditt eget',
       'Välj föremålet som finns i observatörens synfält; minst 6 rätt av 8 krävs för att klara det'
+    ],
+    da: [
+      'En observatør står i rummet, og en pil viser, hvilken vej han vender',
+      'Svar ud fra hans synsvinkel, ikke din',
+      'Vælg den genstand, der er i hans synsfelt; svar rigtigt på mindst 6 af 8 for at gennemføre'
+    ],
+    nb: [
+      'En observatør står i rommet, og en pil viser hvilken vei han vender',
+      'Svar ut fra hans synsvinkel, ikke din',
+      'Velg gjenstanden som er i hans synsfelt; få minst 6 av 8 riktige for å klare det'
     ]
   },
   'pixel_mimic': {
@@ -24724,6 +28214,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Till vänster visas en målbild i pixlar',
       'Tryck på rutorna till höger för att återskapa mönstret (ett tryck till suddar)',
       'Matcha alla 64 rutor för att klara det; tar dragen slut innan du är klar förlorar du'
+    ],
+    da: [
+      'Til venstre er et pixelbillede, der er målet',
+      'Tryk på felter til højre for at tegne det samme mønster (tryk igen for at slette)',
+      'Match alle 64 felter for at gennemføre; løber trækkene ud, før du er færdig, taber du'
+    ],
+    nb: [
+      'Til venstre er et pikselbilde som er målet',
+      'Trykk på ruter til høyre for å tegne samme mønster (trykk igjen for å slette)',
+      'Match alle 64 rutene for å klare det; går trekkene tom før du er ferdig, taper du'
     ]
   },
   'polyomino_tiling': {
@@ -24798,6 +28298,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Välj en polyomino och tryck på brädet för att placera den (trycker du på en ruta som redan är täckt lyfter du upp pjäsen)',
       'Grå rutor är väggar och går inte att använda',
       'Täck alla tomma rutor för att klara det; tar dragen slut innan dess förlorar du'
+    ],
+    da: [
+      'Vælg en brik, og tryk på brættet for at placere den (tryk på et felt med en placeret brik for at tage den op igen)',
+      'Grå felter er vægge og kan ikke bruges',
+      'Dæk alle tomme felter for at gennemføre; løber trækkene ud, før du er færdig, taber du'
+    ],
+    nb: [
+      'Velg en brikke, og trykk på brettet for å plassere den (trykk på en rute med en plassert brikke for å ta den opp igjen)',
+      'Grå ruter er vegger og kan ikke brukes',
+      'Dekk alle tomme ruter for å klare det; går trekkene tom før du er ferdig, taper du'
     ]
   },
   'shadow_pivot': {
@@ -24872,6 +28382,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En ursprungsform visas, tillsammans med vinkeln som ljuskällan vridits',
       'Välj den av 4 skuggor som visar exakt den vridningen',
       'Minst 4 rätt av 6 krävs för att klara det'
+    ],
+    da: [
+      'Du får en oprindelig form og den vinkel, lyskilden er drejet',
+      'Vælg blandt 4 skygger den, der viser præcis den drejning',
+      'Svar rigtigt på mindst 4 af 6 for at gennemføre'
+    ],
+    nb: [
+      'Du får en opprinnelig form og vinkelen lyskilden er dreid',
+      'Velg skyggen blant 4 som viser nøyaktig den rotasjonen',
+      'Få minst 4 av 6 riktige for å klare det'
     ]
   },
   'shape_shifter': {
@@ -24946,6 +28466,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 rutfigurer visas i följd',
       'Lista ut förändringsmönstret mellan dem (vrider sig 90° varje steg? flyttas en ruta åt höger? växer med en ruta?)',
       'Välj den 5:e; minst 4 rätt av 6 krävs för att klara det'
+    ],
+    da: [
+      '4 gitterfigurer vises efter hinanden',
+      'Find transformationsreglen mellem dem (drejer hvert trin 90°? flytter én til højre? bliver én længere?)',
+      'Vælg nummer 5; svar rigtigt på mindst 4 af 6 for at gennemføre'
+    ],
+    nb: [
+      '4 rutenettfigurer vises etter hverandre',
+      'Finn transformasjonsregelen mellom dem (roterer hvert steg 90°? forskyves én til høyre? blir én lengre?)',
+      'Velg nummer 5; få minst 4 av 6 riktige for å klare det'
     ]
   },
   'silhouette_match': {
@@ -25020,6 +28550,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Färg och mönster på byggbitarna spelar ingen roll',
       'I skuggan räknas bara konturen – välj den vars form stämmer exakt (en vriden variant gäller inte)',
       'Minst 4 rätt av 6 krävs för att klara det'
+    ],
+    da: [
+      'Farver og mønstre på klodserne tæller ikke',
+      'Silhuetten handler kun om omridset — vælg den med nøjagtig samme form (en drejet udgave tæller ikke)',
+      'Svar rigtigt på mindst 4 af 6 for at gennemføre'
+    ],
+    nb: [
+      'Fargene og mønstrene på klossene teller ikke',
+      'Silhuetten handler bare om omrisset — velg den med nøyaktig samme form (en rotert utgave teller ikke)',
+      'Få minst 4 av 6 riktige for å klare det'
     ]
   },
   'symmetry': {
@@ -25094,6 +28634,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett mönster på 4×4 visas på skärmen',
       'Avgör kring vilken axel mönstret är symmetriskt',
       'Varje fråga har bara ett rätt svar; minst 6 rätt av 8 krävs för att klara det'
+    ],
+    da: [
+      'Et 4×4-mønster vises på skærmen',
+      'Afgør, omkring hvilken akse det er symmetrisk',
+      'Hvert spørgsmål har kun ét rigtigt svar; svar rigtigt på mindst 6 af 8 for at gennemføre'
+    ],
+    nb: [
+      'Et 4×4-mønster vises på skjermen',
+      'Avgjør hvilken akse det er symmetrisk om',
+      'Hvert spørsmål har bare ett riktig svar; få minst 6 av 8 riktige for å klare det'
     ]
   },
   'tangram': {
@@ -25168,6 +28718,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Täck skuggan med 4 bitar så att det passar exakt utan glapp',
       'Tryck på en placerad bit för att ta tillbaka den och lägga om den',
       'Täck hela formen för att klara det; tar dina 12 försök slut innan dess förlorar du'
+    ],
+    da: [
+      'Læg 4 brikker, så de dækker skyggen helt uden mellemrum',
+      'Tryk på en placeret brik for at tage den tilbage og lægge den igen',
+      'Dæk det hele for at gennemføre; løber dine 12 forsøg ud, før det lykkes, taber du'
+    ],
+    nb: [
+      'Legg 4 brikker så de dekker silhuetten helt uten mellomrom',
+      'Trykk på en plassert brikke for å ta den tilbake og plassere den på nytt',
+      'Dekk det helt for å klare det; går dine 12 forsøk tom før det lykkes, taper du'
     ]
   },
   'topology': {
@@ -25242,6 +28802,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bortse från formen och räkna bara ”hålen”',
       'Två figurer med lika många hål är topologiskt ekvivalenta – den ena kan sträckas ut till den andra',
       'Antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio) – så många rätt krävs för att klara det'
+    ],
+    da: [
+      'Ignorér formen, og se kun på »hullerne«',
+      'To figurer med samme antal huller er topologisk ækvivalente (de kan strækkes over i hinanden)',
+      'Antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden; omkring 70 % rigtige er nok til at gennemføre'
+    ],
+    nb: [
+      'Se bort fra formen, og se bare på «hullene»',
+      'To figurer med samme antall huller er topologisk ekvivalente (de kan strekkes over i hverandre)',
+      'Antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden; rundt 70 % riktige er nok til å klare det'
     ]
   },
   'tower_of_hanoi': {
@@ -25316,6 +28886,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flytta hela stapeln med skivor från vänstra pinnen till den högra',
       'En större skiva får aldrig ligga på en mindre, och du flyttar bara en i taget',
       'Slutför flytten för att klara det; räcker inte 40 drag förlorar du'
+    ],
+    da: [
+      'Flyt hele stakken af skiver fra pinden længst til venstre til pinden længst til højre',
+      'En stor skive må aldrig ligge oven på en mindre, og du flytter kun én ad gangen',
+      'Du gennemfører, når stakken er flyttet; er 40 træk ikke nok, taber du'
+    ],
+    nb: [
+      'Flytt hele stabelen av skiver fra pinnen lengst til venstre til pinnen lengst til høyre',
+      'En stor skive kan aldri ligge oppå en mindre, og du flytter bare én om gangen',
+      'Du klarer det når stabelen er flyttet; er 40 trekk ikke nok, taper du'
     ]
   },
   'tower_of_london': {
@@ -25394,6 +28974,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Flytta en boll i taget, och en större boll får aldrig ligga på en mindre',
       'Ordna de tre bollarna så att de matchar målet',
       'Matcha målet för att klara det; går du över minsta antal drag plus 5 förlorar du'
+    ],
+    da: [
+      'Flyt én kugle ad gangen, og en stor kugle må ikke ligge oven på en mindre',
+      'Placer de tre kugler, så de ligner målet',
+      'Du gennemfører, når de står som målet; overskrider du »mindste antal træk + 5«, taber du'
+    ],
+    nb: [
+      'Flytt én kule om gangen, og en stor kule kan ikke ligge oppå en mindre',
+      'Plasser de tre kulene slik at de ser ut som målet',
+      'Du klarer det når de står som målet; overskrider du «minste antall trekk + 5», taper du'
     ]
   },
   'trace_path': {
@@ -25472,6 +29062,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Titta på rutten som tänds en gång, sedan slocknar den',
       'Börja vid 🚩 och följ rutten ruta för ruta; ett feltryck bryter linjen och du får börja om',
       'Följ alla 3 rutter för att klara det; 4 avbrott och du förlorar'
+    ],
+    da: [
+      'Se først på ruten, der lyser op; bagefter slukker den',
+      'Start fra 🚩, og tryk ruten tilbage felt for felt; et forkert tryk bryder linjen, og du starter forfra',
+      'Tegn alle 3 ruter for at gennemføre; 4 brud, og du taber'
+    ],
+    nb: [
+      'Se først på ruten som lyser opp; deretter slukner den',
+      'Start fra 🚩, og trykk ruten tilbake rute for rute; et feil trykk bryter linjen, og du starter på nytt',
+      'Tegn alle 3 rutene for å klare det; 4 brudd, og du taper'
     ]
   },
   'action_sequence_recall': {
@@ -25546,6 +29146,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En robot utför några rörelser i följd på skärmen',
       'Håll koll på ordningen och tryck sedan på samma rörelser i samma ordning',
       'Slutför alla rundor i nivån (4 / 6 / 8 rundor beroende på svårighetsgrad) för att klara det; 3 misstag och du förlorar'
+    ],
+    da: [
+      'En robot udfører flere handlinger efter hinanden på skærmen',
+      'Se rækkefølgen, og tryk derefter de samme handlinger i samme rækkefølge',
+      'Gennemfør antallet af baner i denne sværhedsgrad (4 / 6 / 8 baner) for at gennemføre; 3 fejl, og du taber'
+    ],
+    nb: [
+      'En robot utfører flere handlinger etter hverandre på skjermen',
+      'Se rekkefølgen, og trykk deretter de samme handlingene i samme rekkefølge',
+      'Klar antall baner for denne vanskelighetsgraden (4 / 6 / 8 baner) for å klare det; 3 feil, og du taper'
     ]
   },
   'binary_matrix_rank_all': {
@@ -25620,6 +29230,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En 6×6-matris med 0/1',
       'Tryck på en rad för att välja den och sedan på en annan rad för att XOR:a den senare med den första (rangen ändras inte; tryck på samma två rader igen så återställs allt)',
       'Använd det för att räkna ut matrisens rang modulo 2; minst 4 rätt av 6 krävs för att klara det'
+    ],
+    da: [
+      'En 6×6-matrix af 0 og 1',
+      'Tryk på en række for at vælge den, og tryk derefter på en anden for at XOR\'e den ind i den første (rangen er uændret; gentager du de samme to rækker, gendannes den)',
+      'Brug metoden til at beregne matrixens rang over GF(2); svar rigtigt på mindst 4 af 6 for at gennemføre'
+    ],
+    nb: [
+      'En 6×6-matrise av 0 og 1',
+      'Trykk på en rad for å velge den, og trykk deretter på en annen rad for å XOR-e den inn i den første (rangen er uendret; trykker du de samme to radene igjen, gjenopprettes den)',
+      'Bruk metoden til å beregne matrisens rang over GF(2); få minst 4 av 6 riktige for å klare det'
     ]
   },
   'block_stacking_physics': {
@@ -25694,6 +29314,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre pelare, var och en med egen innerbredd och höjdbegränsning',
       'En kloss får bara plats där dess bredd exakt matchar pelarens innerbredd – inga utskjutande kanter',
       'Placera alla klossar på listan för att klara det; om någon pelare blir överlastad och välter förlorar du'
+    ],
+    da: [
+      'Tre søjler, hver med sin egen indvendige bredde og højdegrænse',
+      'En klods kan kun passe, hvis dens bredde er præcis lig med søjlens indvendige bredde — ingen kanter må hænge ud over',
+      'Placer alle klodserne på listen for at gennemføre; hvis en søjle bliver overfyldt og vælter, taber du'
+    ],
+    nb: [
+      'Tre søyler, hver med sin egen innvendige bredde og høydegrense',
+      'En kloss passer bare hvis bredden er nøyaktig lik søylens innvendige bredde — ingen kanter må henge utover',
+      'Plasser alle klossene på listen for å klare det; hvis en søyle blir overfylt og velter, taper du'
     ]
   },
   'chain_reaction': {
@@ -25768,6 +29398,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje ruta på brädet har en egen kapacitet (lika med antalet grannar)',
       'Ett tryck lägger till en ljuspunkt i rutan; när kapaciteten överskrids ”exploderar” den – rutan töms och var och en av de fyra grannarna får +1, vilket kan kedjereagera',
       'Klara det med ett enda tryck som får varje ruta på hela brädet att explodera; tar dragen slut förlorar du'
+    ],
+    da: [
+      'Hvert felt på brættet har en kapacitet, der svarer til antallet af naboer',
+      'Et tryk tilføjer én lysprik til et felt; når det overstiger kapaciteten, »eksploderer« det — feltet tømmes, og hver af de fire naboer får +1, hvilket kan fortsætte i kæde',
+      'Du gennemfører med ét enkelt tryk, der får hvert felt på hele brættet til at eksplodere; løber trækkene ud, taber du'
+    ],
+    nb: [
+      'Hver rute på brettet har en kapasitet som tilsvarer antallet av naboer',
+      'Et trykk legger til én lysprikk i en rute; når den overstiger kapasiteten, »eksploderer« den — ruten tømmes, og hver av de fire naboene får +1, noe som kan fortsette i kjede',
+      'Du klarer det med ett enkelt trykk som får hver rute på hele brettet til å eksplodere; går trekkene tom, taper du'
     ]
   },
   'color_match': {
@@ -25842,6 +29482,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett färgbräde på 5×5',
       'Om rutan du trycker på gränsar till en granne i samma färg försvinner hela det sammanhängande fältet av den färgen på en gång',
       'Efteråt faller resten ner, tomma kolumner skjuts åt vänster och nya färger fylls på uppifrån; nå målpoängen inom dragbegränsningen för att klara det'
+    ],
+    da: [
+      'Et 5×5-farvebræt',
+      'Hvis det felt, du trykker på, har en nabo i samme farve, forsvinder hele det sammenhængende område i den farve på én gang',
+      'Resten falder sammen, tomme kolonner rykker til venstre, og nye farver falder ned fra toppen; nå målscoren inden for det maksimale antal træk for at gennemføre'
+    ],
+    nb: [
+      'Et 5×5-fargebrett',
+      'Hvis ruten du trykker på, har en nabo i samme farge, forsvinner hele det sammenhengende området i den fargen på én gang',
+      'Resten faller sammen, tomme kolonner forskyves til venstre, og nye farger faller ned fra toppen; nå målpoengsummen innenfor det maksimale antallet trekk for å klare det'
     ]
   },
   'complex_folding_nets': {
@@ -25916,6 +29566,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En pappersremsa viks ihop längs markerade linjer efter varandra (vecket kan sitta i mitten eller vid en fjärdedel)',
       'Varje vikning får papperslagren att ligga dubbelt',
       'Ange hur många lager som ligger på den markerade punkten; antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio)'
+    ],
+    da: [
+      'En papirstrimmel foldes langs markerede linjer én efter én (foldelinjerne kan ligge på midten eller ved en fjerdedel)',
+      'Hver foldning lægger papirlagene oven på hinanden',
+      'Angiv, hvor mange lag der ligger ved det markerede sted; antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden (omkring 70 %)'
+    ],
+    nb: [
+      'En papirstripe brettes langs markerte linjer én etter én (brettelinjene kan ligge på midten eller ved en fjerdel)',
+      'Hver bretting gjør at papirlagene legges oppå hverandre',
+      'Oppgi hvor mange lag som ligger ved det markerte stedet; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden (rundt 70 %)'
     ]
   },
   'counting_sheep': {
@@ -25989,6 +29649,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vargar i fårkläder har gömt sig bland fåren: ett får 🐑 tar 1 ruta och en varg 🐺 tar 2 rutor',
       'Den ena frågetypen är ”antal rutor”: hur många rutor som är upptagna totalt; den andra är ”antal djur”: hur många riktiga får det finns',
       'Normal: minst 7 rätt av 10 krävs för att klara det; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Ulve har forklædt sig som får og er smuttet ind i folden: et får 🐑 fylder 1 felt, en ulv 🐺 fylder 2 felter',
+      'Opgavetype 1 »efter felter«: hvor mange felter er fyldt i alt; opgavetype 2 »efter dyr«: hvor mange rigtige får er der',
+      'Normal: Svar rigtigt på mindst 7 af 10 for at gennemføre; antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden'
+    ],
+    nb: [
+      'Ulver har kledd seg ut som sauer og lurt seg inn i innhegningen: en sau 🐑 tar 1 rute, en ulv 🐺 tar 2 ruter',
+      'Oppgavetype 1 «etter ruter»: hvor mange ruter er opptatt til sammen; oppgavetype 2 «etter dyr»: hvor mange ekte sauer er det',
+      'Normal: Få minst 7 av 10 riktige for å klare det; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
     ]
   },
   'cross_section_slice': {
@@ -26063,6 +29733,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En stapel kuber på 5×5×5 där bara lager h visas som en planritning (svarta rutor innehåller kuber, grå är tomma)',
       'Utifrån planritningen ska du räkna ut hur många kuber som finns i just det lagret',
       'Normal: minst 6 rätt av 8 krävs för att klara det; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'En bunke på 5×5×5 klodser, hvor kun lag h er tegnet set ovenfra (sorte felter har klodser, grå felter er tomme)',
+      'Ud fra denne tegning skal du regne baglæns og finde ud af, hvor mange klodser der er i laget',
+      'Normal: Svar rigtigt på mindst 6 af 8 for at gennemføre; antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden'
+    ],
+    nb: [
+      'En haug på 5×5×5 klosser, hvor bare lag h er tegnet ovenfra (svarte ruter har klosser, grå ruter er tomme)',
+      'Ut fra denne tegningen må du regne baklengs og finne ut hvor mange klosser som er i laget',
+      'Normal: Få minst 6 av 8 riktige for å klare det; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
     ]
   },
   'cryptogram_all': {
@@ -26137,6 +29817,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En chiffertext med Caesarförskjutning – varje bokstav har flyttats k steg',
       'Bara några bokstäver i nyckeln är avslöjade – resten får du räkna baklänges fram från fyra kandidatord',
       'Återställ originalordet; antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio)'
+    ],
+    da: [
+      'En chiffertekst med Caesar-forskydning — hvert bogstav er flyttet k pladser',
+      'Nøglen afslører kun nogle få af bogstaverne; resten må du udlede baglæns fra fire kandidatord',
+      'Find det oprindelige ord; antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden (omkring 70 %)'
+    ],
+    nb: [
+      'En chiffertekst med Caesar-forskyvning — hver bokstav er flyttet k plasser',
+      'Nøkkelen viser bare noen få av bokstavene; resten må du utlede baklengs fra fire kandidatord',
+      'Finn det opprinnelige ordet; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden (rundt 70 %)'
     ]
   },
   'directions_recall': {
@@ -26211,6 +29901,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En följd av pilar blinkar förbi i tur och ordning',
       'Tryck tillbaka dem i ursprunglig ordning ur minnet',
       'Totalt 5 rundor där längden ökar från 3 till 7; ett fel innebär förlust i den rundan och du går automatiskt vidare (uppspelning kostar inga poäng)'
+    ],
+    da: [
+      'En række pile blinker frem efter hinanden',
+      'Tryk dem tilbage i den oprindelige rækkefølge ud fra hukommelsen',
+      '5 baner i alt, hvor længden vokser fra 3 til 7; et forkert tryk får denne bane til at mislykkes, og du går automatisk videre til næste bane (genafspilning koster ingen point)'
+    ],
+    nb: [
+      'En rekke piler blinker frem etter hverandre',
+      'Trykk dem tilbake i opprinnelig rekkefølge etter hukommelsen',
+      '5 baner til sammen, der lengden vokser fra 3 til 7; et feil trykk gjør at denne banen mislykkes, og du går automatisk videre til neste bane (avspilling på nytt koster ingen poeng)'
     ]
   },
   'distractor_matrix': {
@@ -26285,6 +29985,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två sorters symboler blandas i en 4×4-matris',
       'Räkna under tidspress hur många symboler av den efterfrågade sorten det finns',
       'Störningarna blir fler och fler; antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio)'
+    ],
+    da: [
+      'I en 4×4-symbolmatrix er to slags symboler blandet sammen',
+      'Du skal tælle, hvor mange der er af den type, der er målet — inden for tidsgrænsen',
+      'Forstyrrelserne bliver flere og flere; antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden (omkring 70 %)'
+    ],
+    nb: [
+      'I en 4×4-symbolmatrise er to slags symboler blandet sammen',
+      'Du må telle hvor mange det er av den typen som er målet — innenfor tidsgrensen',
+      'Forstyrrelsene blir flere og flere; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden (rundt 70 %)'
     ]
   },
   'einstein_riddle': {
@@ -26359,6 +30069,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre hus i rad och tre slags husdjur – pusslet ger dig ett antal ledtrådar',
       'Tillsammans leder alla ledtrådar fram till exakt en lösning',
       'Tryck på en ruta för att växla husdjur (🐱🐟🐦, inga upprepningar); fyll i alla tre rätt för att klara det'
+    ],
+    da: [
+      'Tre rækkehuse og tre kæledyr, og opgaven giver en række ledetråde',
+      'Alle ledetråde sammen kan kun føre til ét entydigt svar',
+      'Tryk på et felt for at skifte kæledyr (🐱🐟🐦, ingen gentagelser); udfyld alle tre rigtigt for at gennemføre'
+    ],
+    nb: [
+      'Tre rekkehus og tre kjæledyr, og oppgaven gir en rekke ledetråder',
+      'Alle ledetrådene samlet kan bare føre til ett entydig svar',
+      'Trykk på en rute for å veksle kjæledyr (🐱🐟🐦, ingen gjentakelser); fyll alle tre riktig for å klare det'
     ]
   },
   'fact_binder': {
@@ -26433,6 +30153,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Till vänster 5 fakta, till höger 5 svar (redan blandade)',
       'Tryck på ett på varje sida för att para ihop dem; rätt par blir grönt',
       'Para ihop alla 5 par för att klara det; 3 misstag och du förlorar'
+    ],
+    da: [
+      '5 fakta i venstre kolonne og 5 svar i højre (allerede blandet)',
+      'Tryk på ét i hver side for at parre dem; en rigtig parring bliver grøn',
+      'Bind alle 5 par for at gennemføre; 3 fejl, og du taber'
+    ],
+    nb: [
+      '5 fakta i venstre kolonne og 5 svar i høyre (allerede stokket)',
+      'Trykk på én i hver side for å pare dem; en riktig paring blir grønn',
+      'Koble alle 5 parene for å klare det; 3 feil, og du taper'
     ]
   },
   'gear_train_direction': {
@@ -26507,6 +30237,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En kedja av kugghjul som sitter ihop ände mot ände',
       'Titta på varje koppling: ingrepp (motsatt håll) eller rem (samma håll)',
       'Resonera dig fram längs kedjan och avgör åt vilket håll det sista kugghjulet snurrar; svara på alla frågor i omgången (8 på Normal) för att klara det, och 3 felsvar innebär förlust'
+    ],
+    da: [
+      'En række tandhjul, der forbinder ende til ende',
+      'Se, om hver forbindelse er indgreb (modsat retning) eller rem (samme retning)',
+      'Ræsonnér dig frem led for led til det sidste tandhjuls omløbsretning; gennemfør alle spørgsmålene i runden (8 på Normal) for at gennemføre — 3 forkerte svar, og du taber'
+    ],
+    nb: [
+      'En rekke tannhjul som henger sammen ende til ende',
+      'Se om hver kobling er inngrep (motsatt retning) eller rem (samme retning)',
+      'Resonér deg frem ledd for ledd til det siste tannhjulets rotasjonsretning; klar alle spørsmålene i runden (8 på Normal) for å klare det — 3 feil svar, og du taper'
     ]
   },
   'geometric_vision': {
@@ -26581,6 +30321,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två figurer A och B, var och en uppbyggd av några rutor i ett rutnät med 12 rutor',
       'Jämför vilken av dem som täcker flest rutor',
       'Antalet frågor beror på svårighetsgraden (10 på Normal); klara alla för att vinna, och 3 felsvar innebär förlust'
+    ],
+    da: [
+      'To figurer, A og B, som hver er sat sammen af nogle af felterne i et gitter på 12 felter',
+      'Sammenlign, hvilken af dem der dækker flest felter',
+      'Antallet af opgaver afhænger af sværhedsgraden (10 på Normal); klarer du alle, gennemfører du — 3 forkerte svar, og du taber'
+    ],
+    nb: [
+      'To figurer, A og B, som hver er satt sammen av noen av rutene i et rutenett på 12 ruter',
+      'Sammenlign hvilken av dem som dekker flest ruter',
+      'Antall oppgaver avhenger av vanskelighetsgraden (10 på Normal); klarer du alle, klarer du det — 3 feil svar, og du taper'
     ]
   },
   'graph_coordinate_plot': {
@@ -26655,6 +30405,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rutnätet är en duk på 5×5',
       'Tryck på rutorna i den angivna koordinatordningen',
       'När alla 8 punkter tänds i ordning bildar de en romb; markera alla för att klara det, och 3 feltryck innebär förlust'
+    ],
+    da: [
+      'Gitteret er et 5×5-lærred',
+      'Tryk på felterne i den angivne koordinatrækkefølge',
+      'Når alle 8 punkter lyser i rækkefølge, danner de en rombe; sæt alle punkterne, og du gennemfører — 3 forkerte tryk, og du taber'
+    ],
+    nb: [
+      'Rutenettet er et 5×5-lerret',
+      'Trykk på rutene i den oppgitte koordinatrekkefølgen',
+      'Når alle 8 punktene lyser i rekkefølge, danner de en rombe; sett alle punktene, og du klarer det — 3 feil trykk, og du taper'
     ]
   },
   'gravity_sort': {
@@ -26729,6 +30489,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på en kolumn så faller hela kolumnen ihop av tyngdkraften',
       'Rutor i samma färg som hamnar ihop rensas bort',
       'Töm brädet inom 22 drag för att klara det'
+    ],
+    da: [
+      'Tryk på en kolonne, så falder hele kolonnen sammen under tyngdekraften',
+      'Når ens farver lander oven på hinanden, forsvinder de',
+      'Tøm brættet inden for 22 træk for at gennemføre'
+    ],
+    nb: [
+      'Trykk på en kolonne, så faller hele kolonnen sammen under tyngdekraften',
+      'Når like farger lander oppå hverandre, forsvinner de',
+      'Tøm brettet innen 22 trekk for å klare det'
     ]
   },
   'logical_syllogisms': {
@@ -26803,6 +30573,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två premisser och en slutsats ges',
       'Avgör om resonemanget håller – följer slutsatsen verkligen av premisserna?',
       'Antalet frågor beror på svårighetsgraden (6 på Normal); ungefär sju av tio rätt räcker för att klara det'
+    ],
+    da: [
+      'Du får to præmisser og en konklusion',
+      'Afgør, om ræsonnementet holder — følger konklusionen virkelig af præmisserne?',
+      'Antallet af opgaver afhænger af sværhedsgraden (6 på Normal); omkring syv ud af ti rigtige er nok til at gennemføre'
+    ],
+    nb: [
+      'Du får to premisser og en konklusjon',
+      'Avgjør om resonnementet holder — følger konklusjonen virkelig av premissene?',
+      'Antall oppgaver avhenger av vanskelighetsgraden (6 på Normal); rundt sju av ti riktige er nok til å klare det'
     ]
   },
   'maze_nav_3d': {
@@ -26877,6 +30657,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En tredimensionell labyrint på 5×5×3',
       'Använd piltangenterna för att flytta dig i planet och knapparna ↑↓ för att byta våning',
       'Ta dig från start till mål för att klara det; ju färre steg, desto högre poäng'
+    ],
+    da: [
+      'En rumlig labyrint på 5×5×3',
+      'Brug piletasterne til at bevæge dig på det vandrette plan, og ↑↓-knapperne til at skifte lag',
+      'Gå fra start til mål for at gennemføre; jo færre træk, jo højere point'
+    ],
+    nb: [
+      'En tredimensjonal labyrint på 5×5×3',
+      'Bruk piltastene til å bevege deg i planet, og ↑↓-knappene til å bytte lag',
+      'Gå fra start til mål for å klare det; jo færre trekk, jo høyere poeng'
     ]
   },
   'multi_track_counter': {
@@ -26951,6 +30741,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Saker växer hela tiden på tre separata spår',
       'Du hinner inte räkna en och en – du måste hålla koll på alla tre samtidigt och ange summan',
       '3 rundor där tempot ökar med +1 varje gång; klara det med ett fel på högst 2'
+    ],
+    da: [
+      'Ting vokser hele tiden på tre spor',
+      'Du kan ikke tælle dem en for en — du må følge alle tre spor på én gang og angive totalen',
+      '3 runder, og hastigheden stiger med 1 hver runde; en fejl på højst 2 er nok til at gennemføre'
+    ],
+    nb: [
+      'Ting vokser hele tiden på tre spor',
+      'Du kan ikke telle dem én for én — du må følge alle tre sporene samtidig og oppgi totalen',
+      '3 runder, og farten øker med 1 hver runde; en feil på høyst 2 er nok til å klare det'
     ]
   },
   'odd_rotation': {
@@ -27025,6 +30825,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett rutnät fyllt av identiska figurer',
       'Exakt en av dem är vriden 90° medan alla andra står i samma vinkel',
       'Normal: tryck på den vridna figuren; minst 8 rätt av 10 krävs för att klara det; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Et gitter er fyldt med ens figurer',
+      'Kun én af dem er drejet 90°, mens resten står i samme vinkel',
+      'Normal: Tryk på den drejede; svar rigtigt på mindst 8 af 10 for at gennemføre; antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden'
+    ],
+    nb: [
+      'Et rutenett er fylt med like figurer',
+      'Bare én av dem er rotert 90°, mens resten står i samme vinkel',
+      'Normal: Trykk på den roterte; få minst 8 av 10 riktige for å klare det; antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
     ]
   },
   'path_recall': {
@@ -27099,6 +30909,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rutor tänds efter varandra och bildar en väg',
       'Tryck sedan tillbaka vägen i samma ordning',
       'Klara 6 rundor i rad (vägen växer från 3 till 8 rutor) för att vinna; en enda fel ruta och du förlorar'
+    ],
+    da: [
+      'Felterne lyser efter hinanden og danner en sti',
+      'Når du har set det, skal du trykke samme sti frem i samme rækkefølge',
+      'Gennemfør 6 runder i træk (stien vokser fra 3 felter til 8 felter) for at gennemføre; ét forkert felt, og du taber'
+    ],
+    nb: [
+      'Rutene lyser etter hverandre og danner en sti',
+      'Etterpå skal du trykke samme sti tilbake i samme rekkefølge',
+      'Klar 6 runder på rad (stien vokser fra 3 ruter til 8 ruter) for å klare det; én feil rute, og du taper'
     ]
   },
   'perspective_shift_view': {
@@ -27173,6 +30993,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En vy uppifrån och en betraktelseriktning ges',
       'Välj den uppställning du skulle se om du tittade in från den sidan',
       'Antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio) – så många rätt krävs för att klara det'
+    ],
+    da: [
+      'Du får et billede set ovenfra og en betragtningsretning',
+      'Vælg det arrangement, du ville se, hvis du kiggede ind fra den side',
+      'Antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden; omkring 70 % rigtige er nok til at gennemføre'
+    ],
+    nb: [
+      'Du får et bilde ovenfra og en betraktningsretning',
+      'Velg det arrangementet du ville se hvis du så inn fra den siden',
+      'Antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden; rundt 70 % riktige er nok til å klare det'
     ]
   },
   'room_inspector': {
@@ -27247,6 +31077,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Två rum visas på skärmen, ett ovanför det andra',
       'I det nedre rummet skiljer sig 3 saker från det övre',
       'Hitta och tryck på alla 3 för att klara det; 3 feltryck eller överskriden tid (tidsgränsen beror på svårighetsgraden) och du förlorar'
+    ],
+    da: [
+      'Øverst og nederst på skærmen er der hvert sit værelse',
+      'Det nederste værelse har 3 ting, der er anderledes end i det øverste',
+      'Find alle 3 for at gennemføre; 3 forkerte tryk eller overskredet tidsgrænse (som afhænger af sværhedsgraden), og du taber'
+    ],
+    nb: [
+      'Øverst og nederst på skjermen er det hvert sitt rom',
+      'Det nederste rommet har 3 ting som er annerledes enn i det øverste',
+      'Finn alle 3 for å klare det; 3 feil trykk eller overskredet tidsgrense (som avhenger av vanskelighetsgraden), og du taper'
     ]
   },
   'rotating_maze': {
@@ -27321,6 +31161,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En labyrint på 7×7 – men för varje 2 steg roterar hela labyrinten 90° medurs',
       'Så vägen du just memorerat vrider sig bort under fötterna på dig',
       'Nå utgången 🏁 för att klara det; tar stegen slut förlorar du'
+    ],
+    da: [
+      'En 7×7-labyrint, men for hver 2 træk du tager, drejer hele labyrinten 90° med uret',
+      'Så ruten, du lige har memoreret, drejer væk under fødderne på dig',
+      'Nå udgangen 🏁 for at gennemføre; løber trækkene ud, taber du'
+    ],
+    nb: [
+      'En 7×7-labyrint, men for hvert 2. trekk du tar, roterer hele labyrinten 90° med klokken',
+      'Så ruten du nettopp har memorert, svinger bort under føttene på deg',
+      'Nå utgangen 🏁 for å klare det; går trekkene tom, taper du'
     ]
   },
   'silhouette_match_ortho': {
@@ -27395,6 +31245,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre lager av block på 3×3 är staplade på varandra',
       'Vilken silhuett får du när du tittar rakt uppifrån (ortogonal projektion)? En ruta räknas om det finns ett block där på något lager',
       'Antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio) – så många rätt krävs för att klara det'
+    ],
+    da: [
+      'Tre lag af 3×3-klodser er stablet oven på hinanden',
+      'Hvilken silhuet får du, når du ser lige ned ovenfra (vinkelret projektion)? Et felt tæller, blot der er en klods i det i et af lagene',
+      'Antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden; omkring 70 % rigtige er nok til at gennemføre'
+    ],
+    nb: [
+      'Tre lag med 3×3 klosser er stablet oppå hverandre',
+      'Hvilken silhuett får du når du ser rett ned ovenfra (rettvinklet projeksjon)? En rute teller hvis det er en kloss der i noen av lagene',
+      'Antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden; rundt 70 % riktige er nok til å klare det'
     ]
   },
   'simon_command': {
@@ -27469,6 +31329,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Instruktioner visas efter varandra på skärmen',
       'Lyd bara de instruktioner som inleds med ”Simon säger”; saknas frasen måste du trycka på ”Gör ingenting ✋”',
       'Varje uppgift har en tidsgräns på 2.2 sekunder; antalet som krävs för att klara det beror på svårighetsgraden (cirka sju av tio), och 3 misstag innebär förlust'
+    ],
+    da: [
+      'Instruktioner vises efter hinanden på skærmen',
+      'Du må kun gøre det, der begynder med »Simon siger«; står det ikke der, skal du trykke på »ingen handling ✋«',
+      'Hver opgave har en tidsgrænse på 2,2 sekunder; antallet man skal klare, afhænger af sværhedsgraden (omkring 70 %); 3 fejl, og du taber'
+    ],
+    nb: [
+      'Instruksjoner vises etter hverandre på skjermen',
+      'Du skal bare gjøre det som begynner med «Simon sier»; står det ikke der, må du trykke på «ingen handling ✋»',
+      'Hver oppgave har en tidsgrense på 2,2 sekunder; antallet man må klare, avhenger av vanskelighetsgraden (rundt 70 %); 3 feil, og du taper'
     ]
   },
   'simon_sequence': {
@@ -27543,6 +31413,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 numrerade rutor tänds i tur och ordning',
       'Tryck tillbaka dem i den ordning de lystes upp',
       'För varje runda blir sekvensen ett steg längre; nå en längd på 8 för att klara det – ett feltryck och du förlorar'
+    ],
+    da: [
+      '6 talkelter lyser efter hinanden',
+      'Tryk dem tilbage i den rækkefølge, de lyste',
+      'For hver bane, du klarer, bliver sekvensen ét trin længere; en længde på 8 er nok til at gennemføre, og ét forkert tryk får dig til at tabe'
+    ],
+    nb: [
+      '6 tallruter lyser etter hverandre',
+      'Trykk dem tilbake i den rekkefølgen de lyste',
+      'For hver bane du klarer, blir sekvensen én rute lengre; en lengde på 8 er nok til å klare det, og ett feil trykk får deg til å tape'
     ]
   },
   'source_monitoring': {
@@ -27617,6 +31497,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memorera först vem som sagt var och en av 5 meddelanden (8 sekunder på dig)',
       'Sedan visas meddelandena ett i taget och du får frågan vem som sa det',
       'Antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio) – så många rätt krävs för att klara det'
+    ],
+    da: [
+      'Husk først, hvem der sagde hver af de 5 beskeder (tidsgrænse: 8 sekunder)',
+      'Derefter vises beskederne én for én, og du bliver spurgt: »Hvem sagde det?«',
+      'Antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden; omkring 70 % rigtige er nok til at gennemføre'
+    ],
+    nb: [
+      'Husk først hvem som sa hver av de 5 meldingene (tidsgrense: 8 sekunder)',
+      'Deretter vises meldingene én for én, og du blir spurt: «Hvem sa det?»',
+      'Antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden; rundt 70 % riktige er nok til å klare det'
     ]
   },
   'sternberg_task': {
@@ -27691,6 +31581,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Memorera först en uppsättning på 4 frukter',
       'Sedan visas en testfrukt och du avgör om den fanns med i din uppsättning',
       'Normal: minst 7 rätt av 10 krävs för att klara det, och snabbare svar ger högre poäng; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'Husk først et sæt på 4 frugter',
+      'Se derefter en testfrugt og afgør, om den var med i det sæt, du huskede',
+      'Normal: Svar rigtigt på mindst 7 af 10 (jo hurtigere, jo højere point); antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden'
+    ],
+    nb: [
+      'Husk først et sett på 4 frukter',
+      'Se deretter en prøvefrukt og avgjør om den var med i settet du husket',
+      'Normal: Få minst 7 av 10 riktige (jo raskere, jo høyere poeng); antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
     ]
   },
   'symmetry_span': {
@@ -27765,6 +31665,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett mönster som är symmetriskt höger och vänster',
       'Memorera först de 4 tända rutorna och återställ dem sedan ur minnet',
       'Återställ minst 4 av 6 rätt för att klara det'
+    ],
+    da: [
+      'Et venstre-højre-symmetrisk mønster',
+      'Husk først 4 tændte felter, og genskab dem derefter ud fra hukommelsen',
+      'Genskab mindst 4 af 6 rigtigt for at gennemføre'
+    ],
+    nb: [
+      'Et venstre-høyre-symmetrisk mønster',
+      'Husk først 4 tente ruter, og gjenopprett dem deretter etter hukommelsen',
+      'Få minst 4 av 6 riktige for å klare det'
     ]
   },
   'temporal_order': {
@@ -27839,6 +31749,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 händelser visas i fel ordning',
       'Tryck på dem i den följd de inträffade',
       'Antalet frågor och gränsen varierar med svårighetsgraden (cirka sju av tio) – så många rätt krävs för att klara det'
+    ],
+    da: [
+      '4 begivenheder vises i tilfældig rækkefølge',
+      'Tryk på dem i den rækkefølge, de skete',
+      'Antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden; omkring 70 % rigtige er nok til at gennemføre'
+    ],
+    nb: [
+      '4 hendelser vises i feil rekkefølge',
+      'Trykk på dem i rekkefølgen de skjedde',
+      'Antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden; rundt 70 % riktige er nok til å klare det'
     ]
   },
   'temporal_order_judgment': {
@@ -27913,6 +31833,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En figur tänds till vänster och en annan till höger, efter varandra',
       'Avgör vilken av dem som dök upp först',
       'Normal: minst 7 rätt av 10 krävs för att klara det, och snabbare svar ger högre poäng; antalet frågor och gränsen varierar med svårighetsgraden'
+    ],
+    da: [
+      'En figur lyser op til venstre og en anden til højre, efter hinanden',
+      'Afgør, hvilken der kom først',
+      'Normal: Svar rigtigt på mindst 7 af 10 (jo hurtigere, jo højere point); antallet af opgaver og beståelsesgrænsen afhænger af sværhedsgraden'
+    ],
+    nb: [
+      'En figur lyser opp til venstre og en annen til høyre, etter hverandre',
+      'Avgjør hvilken som kom først',
+      'Normal: Få minst 7 av 10 riktige (jo raskere, jo høyere poeng); antall oppgaver og beståelsesgrensen avhenger av vanskelighetsgraden'
     ]
   },
   'triple_sequence': {
@@ -27987,6 +31917,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre rader av ljuspunkter rör sig i var sin fasta takt (period 2 / 3 / 4)',
       'Du ska på en gång gissa nästa position i alla tre raderna',
       'Få minst 11 rätt under 5 takter för att klara det'
+    ],
+    da: [
+      'Tre rækker lysprikker cykler hver med deres egen faste takt (perioder på 2 / 3 / 4)',
+      'Du skal på én gang gætte næste position i alle tre rækker',
+      'I løbet af 5 takter skal du gætte mindst 11 rigtige (af i alt 15) for at gennemføre'
+    ],
+    nb: [
+      'Tre rader med lyspunkter sykler hver med sin egen faste takt (perioder på 2 / 3 / 4)',
+      'Du må på én gang gjette neste posisjon i alle tre rader',
+      'I løpet av 5 takter skal du gjette minst 11 riktige (av i alt 15) for å klare det'
     ]
   },
   'triplets_logic': {
@@ -28061,6 +32001,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tre påståenden om vem som är längre än vem ges',
       'Välj den enda ordningen från längst till kortast som stämmer med alla tre',
       'Antalet frågor beror på svårighetsgraden (6 på Normal); ungefär sju av tio rätt räcker för att klara det'
+    ],
+    da: [
+      'Opgaven giver tre sætninger om, hvem der er højere end hvem',
+      'Vælg den eneste sortering fra højest til lavest, der kan udledes af de tre sætninger',
+      'Antallet af opgaver afhænger af sværhedsgraden (6 på Normal); omkring syv ud af ti rigtige er nok til at gennemføre'
+    ],
+    nb: [
+      'Oppgaven gir tre setninger om hvem som er høyere enn hvem',
+      'Velg den eneste sorteringen fra høyest til lavest som er mulig ut fra de tre setningene',
+      'Antall oppgaver avhenger av vanskelighetsgraden (6 på Normal); rundt sju av ti riktige er nok til å klare det'
     ]
   },
   'visual_search_all': {
@@ -28135,6 +32085,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En hel skärm full av liknande frukter gömmer flera 🍎',
       'Tryck bort varenda 🍎; ett feltryck kostar 2 sekunder',
       'Antalet rundor beror på svårighetsgraden (3 på Normal); för varje runda blir det fler mål och tiden nollställs; hitta alla för att klara det, men tar tiden slut i någon runda förlorar du'
+    ],
+    da: [
+      'En skærm fuld af ens frugter gemmer på flere 🍎',
+      'Tryk på hver eneste 🍎; et forkert tryk koster 2 sekunder',
+      'Antallet af runder afhænger af sværhedsgraden (3 runder på Normal); for hver runde er der flere mål, og tiden nulstilles; find dem alle for at gennemføre — løber tiden ud i en enkelt runde, taber du'
+    ],
+    nb: [
+      'En skjerm full av like frukter gjemmer på flere 🍎',
+      'Trykk på hver eneste 🍎; et feil trykk koster 2 sekunder',
+      'Antall runder avhenger av vanskelighetsgraden (3 runder på Normal); for hver runde er det flere mål, og tiden nullstilles; finn alle for å klare det — går tiden ut i en enkelt runde, taper du'
     ]
   },
   'visual_statistical_learning': {
@@ -28209,6 +32169,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Figurer blixtrar förbi en i taget',
       'Tre av dem dyker alltid upp tillsammans i följd',
       'Efteråt väljer du den trion bland fyra alternativ; få minst 2 av 3 rundor rätt för att klara det'
+    ],
+    da: [
+      'En række figurer blinker forbi én ad gangen',
+      'Tre af dem optræder altid sammen i træk',
+      'Vælg den gruppe blandt fire bagefter; svar rigtigt i mindst 2 af 3 runder for at gennemføre'
+    ],
+    nb: [
+      'En rekke figurer blinker forbi én om gangen',
+      'Tre av dem opptrer alltid sammen på rad',
+      'Velg den gruppen blant fire etterpå; få minst 2 av 3 runder riktig for å klare det'
     ]
   },
   'wireframe_3d_rotation': {
@@ -28283,6 +32253,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En tredimensionell form byggd av 4 block visas',
       'Bara ett av fyra punktmönster är dess ortogonala projektion efter en vridning',
       'Minst 3 rätt av 4 krävs för att klara det'
+    ],
+    da: [
+      'Opgaven viser en rumlig figur bygget af 4 klodser',
+      'Kun ét af fire prikmønstre er figurens ortogonale projektion efter en rotation',
+      'Svar rigtigt på mindst 3 af 4 for at gennemføre'
+    ],
+    nb: [
+      'Oppgaven viser en romlig figur bygget av 4 klosser',
+      'Bare ett av fire prikkmønstre er dens ortogonale projeksjon etter en rotasjon',
+      'Få minst 3 av 4 riktige for å klare det'
     ]
   },
   'checkers': {
@@ -28370,6 +32350,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hoppa över en motståndarpjäs till den tomma rutan bakom den för att slå den; kan du hoppa vidare fortsätter du',
       'Om du kan slå måste du slå; når en pjäs motståndarens sista rad blir den en kung som får gå bakåt också',
       'Du vinner när motståndaren saknar pjäser eller inte har något lagligt drag'
+    ],
+    da: [
+      'Tryk på din brik, og tryk derefter på det fremhævede felt, du kan flytte til — ét skridt diagonalt',
+      'Hop over en modstanderbrik og land på det tomme felt bagved for at slå den; kan du hoppe videre, så bliv ved',
+      'Kan du slå en brik, skal du slå den; når en brik når modstanderens baglinje, bliver den konge og må derefter også gå tilbage',
+      'Du vinder, når modstanderen ikke har flere brikker eller ikke har nogen lovlig bevægelse'
+    ],
+    nb: [
+      'Trykk på brikken din, og trykk deretter på den uthevede ruten du kan flytte til — ett skritt diagonalt',
+      'Hopp over en motstanderbrikke og land på den tomme ruten bak for å slå den; kan du hoppe videre, så fortsett',
+      'Hvis du kan slå en brikke, må du slå den; når en brikke når motstanderens bakerste rad, blir den konge, og kongen kan også gå tilbake',
+      'Du vinner når motstanderen ikke har flere brikker eller ikke har noe lovlig trekk'
     ]
   },
 
@@ -28407,6 +32399,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '24 punkter och 15 pjäser var; vit går mot punkt 0 och svart mot punkt 23',
       'Varje tur slår du två tärningar och går ett steg per tärning; dubbel ger fyra drag; står det 1 motståndarpjäs på rutan skickas den till baren',
       'Alla 15 pjäser måste vara inne i ditt hembräde innan du får ta ut dem; den som först tar ut alla 15 pjäser vinner'
+    ],
+    da: [
+      '24 spidser og 15 brikker til hver side; hvid bevæger sig mod nummer 0, sort mod nummer 23',
+      'Hver tur kaster du to terninger og går ét skridt for hver terning; doubles giver fire skridt; står der 1 fjendtlig brik på landingsfeltet, sendes den tilbage til midten',
+      'Alle 15 brikker skal være inde i dit eget hjemområde, før du må føre dem ud; den første, der har ført alle 15 brikker ud, vinder'
+    ],
+    nb: [
+      '24 spisser og 15 brikker til hver side; hvit spiller mot nummer 0, svart mot nummer 23',
+      'Hver tur kaster du to terninger og går ett steg for hver terning; like tall (dobbel) gir fire steg; står det 1 fiendtlig brikke på landingsfeltet, sendes den tilbake til midten',
+      'Alle 15 brikkene må være inne i ditt eget hjemområde før du kan føre dem ut; den første som har ført alle 15 brikkene ut, vinner'
     ]
   },
 
@@ -28480,6 +32482,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bräde 10×10 med två ”amazoner” per sida; de går som en schackdrottning, hur långt som helst rakt eller diagonalt, men kan inte passera pjäser eller pilar',
       'Varje tur består av två moment: flytta först en amazon till en tom ruta och skjut sedan en pil från den rutan till en annan tom ruta; rutan där pilen landar blockeras permanent',
       'Den spelare som saknar lagligt drag förlorar (några remier finns inte); vit gör första draget'
+    ],
+    da: [
+      '10×10-bræt, hver side har to »amazoner«; de trækker som dronningen i skak, vandret, lodret eller diagonalt i vilkårlig afstand, og kan ikke passere brikker eller pile',
+      'Hver tur har to trin: flyt først én amazone til et tomt felt, og skyd derefter en pil fra landingsfeltet til et tomt felt; feltet, hvor pilen lander, er permanent blokeret',
+      'Den part, der ikke har nogen lovlig bevægelse, taber (der er ingen remiser); hvid har det første træk'
+    ],
+    nb: [
+      '10×10-brett, hver side har to «amasoner»; de beveger seg som dronningen i sjakk, vannrett, loddrett eller diagonalt i vilkårlig avstand, og kan ikke passere brikker eller piler',
+      'Hver tur har to steg: flytt først én amasone til en tom rute, og skyt deretter en pil fra landingsruten til en tom rute; ruten pilen lander på, er permanent blokkert',
+      'Spilleren uten lovlig trekk taper (det finnes ingen remis); hvit er førstespiller'
     ]
   },
   'breakthrough': {
@@ -28552,6 +32564,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bräde 8×8 där varje sida har 16 pjäser som fyller sina två rader; vit står längst ner och svart längst upp',
       'Ett drag är ett steg rakt framåt eller ett steg åt sidan (bara till en tom ruta); står en motståndarpjäs diagonalt framför får du slå den',
       'Så fort en pjäs når motståndarens bakre rad vinner du direkt; du vinner också om du slår alla motståndarens pjäser (inga remier)'
+    ],
+    da: [
+      '8×8-bræt, hver side har 16 brikker, der fylder sine to rækker; hvid står nederst, sort øverst',
+      'Et træk er ét felt lige frem eller ét felt til siden (kun til tomme felter); står der en fjendtlig brik diagonalt foran, kan den slås',
+      'Så snart en af dine brikker når modstanderens bagerste række, vinder du; du vinder også, hvis du slår alle modstanderens brikker (ingen remiser)'
+    ],
+    nb: [
+      '8×8-brett, hver side har 16 brikker som fyller sine to rader; hvit står nederst, svart øverst',
+      'Et trekk er ett felt rett frem eller ett felt til siden (bare til tomme ruter); står det en fiendtlig brikke diagonalt foran, kan den slås',
+      'Så snart en av brikkene dine når motstanderens bakerste rad, vinner du; du vinner også hvis du slår alle motstanderens brikker (ingen remis)'
     ]
   },
   'konane': {
@@ -28624,6 +32646,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett 8×8-bräde fyllt av omväxlande svarta och vita pjäser (32 svarta + 32 vita), där svart börjar; svart tar först bort valfri svart pjäs och sedan tar vit bort en vit pjäs intill den tomma rutan',
       'Därefter turas spelarna om att hoppa: din pjäs hoppar rakt (upp, ner, vänster eller höger) över en intilliggande motståndarpjäs till en tom ruta, och pjäsen som hoppats över tas bort; flera hopp i rad är tillåtna under samma tur',
       'Den spelare som inte har något lagligt hopp förlorar; hittar vit ingen vit pjäs intill en tom ruta vinner svart direkt'
+    ],
+    da: [
+      'Et 8×8-bræt er fyldt med skiftevis sorte og hvide brikker (32 sorte + 32 hvide), og sort starter; sort fjerner først en vilkårlig sort brik, derefter fjerner hvid en hvid brik, der grænser op til det tomme felt',
+      'Derefter hopper man på skift: ens egen brik hopper vandret eller lodret over en tilstødende modstanderbrik og lander på et tomt felt, hvorefter den overhoppede brik fjernes; man må hoppe flere gange i samme tur',
+      'Den part, der ikke har noget hop at gøre, taber; kan hvid ikke finde en hvid brik ved siden af det tomme felt, vinder sort med det samme'
+    ],
+    nb: [
+      'Et 8×8-brett er fylt med vekselvis svarte og hvite brikker (32 svarte + 32 hvite), og svart starter; svart fjerner først en vilkårlig svart brikke, deretter fjerner hvit en hvit brikke ved siden av den tomme ruten',
+      'Deretter hopper spillerne på skift: din egen brikke hopper vannrett eller loddrett over en tilstøtende motstanderbrikke og lander på en tom rute, og brikken som ble hoppet over, fjernes; flere hopp er tillatt i samme tur',
+      'En spiller som ikke har noe lovlig hopp, taper; hvis hvit ikke finner en hvit brikke ved siden av den tomme ruten, vinner svart med en gang'
     ]
   },
   'tafl': {
@@ -28696,6 +32728,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bräde 11×11: kungen står i mitten, försvararens 12 vita pjäser omger kungen och anfallarens 24 svarta pjäser står längs de fyra kanterna',
       'Alla pjäser går som torn (hur många rutor som helst rakt, men utan att hoppa över pjäser); efter ett drag slås en motståndarpjäs om den kläms mellan din pjäs och en annan av dina pjäser eller kanten (kungen slås bara när den är omringad på alla fyra sidor)',
       'Försvararen vinner när kungen nått något av de fyra hörnen; anfallaren vinner genom att slå kungen eller lämna försvararen utan lagliga drag'
+    ],
+    da: [
+      '11×11-bræt: kongen står i midten, forsvarerens 12 hvide brikker omgiver kongen, og angriberens 24 sorte brikker er placeret på de fire kanter',
+      'Alle brikker trækker som tårnet (vilkårligt antal felter vandret eller lodret, men kan ikke springe over brikker); efter et træk, hvis du fanger en fjendtlig brik mellem din brik og en anden af dine brikker eller kanten, bliver den fjendtlige brik slået (kongen er først slået, når den er omringet på alle fire sider)',
+      'Forsvareren vinder ved at føre kongen til et af hjørnerne; angriberen vinder ved at slå kongen eller efterlade forsvareren uden lovlige træk'
+    ],
+    nb: [
+      '11×11-brett: kongen står i midten, forsvarerens 12 hvite brikker omgir kongen, og angriperens 24 svarte brikker står på de fire kantene',
+      'Alle brikker beveger seg som tårnet (vilkårlig antall ruter vannrett eller loddrett, men kan ikke hoppe over brikker); etter et trekk, hvis du fanger en fiendtlig brikke mellom din brikke og en annen av dine brikker eller kanten, blir den fiendtlige brikken slått (kongen er først slått når den er omringet på alle fire sider)',
+      'Forsvareren vinner ved å føre kongen til et av hjørnene; angriperen vinner ved å slå kongen eller etterlate forsvareren uten lovlige trekk'
     ]
   },
   'beat_track': {
@@ -28768,6 +32810,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Fyra spår där noter faller uppifrån i takt; när en not når bedömningslinjen trycker du på knappen för rätt spår',
       'Bedömning: avvikelse ≤30 pixlar är perfekt (+100), ≤60 pixlar är bra (+60); har noten passerat linjen med 60 pixlar utan att du tryckt räknas det som miss och du förlorar 1 liv',
       'Spelet tar slut när 3 liv är förbrukade; klara alla noter för att gå vidare, med bonuspoäng för kvarvarande liv; svårighetsgraden påverkar fallhastighet och noternas täthet'
+    ],
+    da: [
+      'Fire spor, hvor noder falder ned fra oven i takt; når en node når dommerlinjen, skal du trykke på knappen til det tilsvarende spor',
+      'Bedømmelse: afvigelse ≤30 pixels er Perfekt (+100), ≤60 pixels er Godt (+60); passerer den 60 pixels uden at være trykket, tælles den som misset, og du mister 1 liv',
+      'Spillet slutter, når de 3 liv er brugt; klarer du alle noder, gennemfører du og får bonuspoint efter de liv, du har tilbage; sværhedsgraden påvirker faldhastigheden og nodetætheden'
+    ],
+    nb: [
+      'Fire spor, hvor noter faller ned ovenfra i takt; når en note når dommerlinjen, trykker du på knappen til det tilsvarende sporet',
+      'Bedømmelse: avvik ≤30 piksler er Perfekt (+100), ≤60 piksler er Bra (+60); passerer den 60 piksler uten å bli trykket, regnes den som bommet, og du mister 1 liv',
+      'Spillet slutter når de 3 livene er brukt opp; klarer du alle notene, vinner du, og får bonuspoeng etter hvor mange liv du har igjen; vanskelighetsgraden påvirker fallhastigheten og tettheten av noter'
     ]
   },
   'kalah': {
@@ -28840,6 +32892,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Brädet har 14 hålor: dina 6 hålor nederst (din kammare till höger) och motståndarens 6 hålor överst (deras kammare till vänster); varje håla börjar med 4 stenar och du gör första draget',
       'Välj en av dina egna icke-tomma hålor och fördela 1 sten i taget medurs i varje håla (hoppa över motståndarens kammare); landar sista stenen i din egen kammare får du ett nytt drag; landar den i en tom håla hos dig och hålan mittemot inte är tom tar du båda till din kammare',
       'Spelet slutar när en sidas sex hålor är helt tomma, och kvarvarande stenar går till respektive kammare; den med flest stenar i sin kammare vinner (lika många ger oavgjort)'
+    ],
+    da: [
+      'Brættet har 14 felter: dine 6 huller nederst (dit lager i højre ende) og modstanderens 6 huller øverst (hans lager i venstre ende); ved start ligger der 4 sten i hvert hul, og du starter',
+      'Vælg et af dine ikke-tomme huller, og så 1 sten ad gangen med uret ned i hvert hul (spring modstanderens lager over); lander den sidste sten i dit eget lager, får du en tur mere; lander den i et tomt hul af dine egne, og hullet direkte overfor ikke er tomt, tager du begge hulers sten med hjem i dit lager',
+      'Spillet slutter, når alle seks huller på én side er tomme, og de resterende sten går til hver spillers lager; den med flest sten i sit lager vinder (lige mange giver remis)'
+    ],
+    nb: [
+      'Brettet har 14 ruter: dine 6 groper nederst (lageret ditt i høyre ende) og motstanderens 6 groper øverst (hans lager i venstre ende); ved start ligger det 4 steiner i hver grop, og du begynner',
+      'Velg en av dine ikke-tomme groper, og så 1 stein om gangen med klokken ned i hver grop (hopp over motstanderens lager); lander den siste steinen i ditt eget lager, får du en tur til; lander den i en tom grop av dine egne, og gropen rett overfor ikke er tom, tar du steinene fra begge gropene inn i lageret ditt',
+      'Spillet slutter når alle seks gropene på én side er tomme, og de resterende steinene går til hver spillers lager; den med flest steiner i lageret vinner (like mange gir remis)'
     ]
   },
   'abalone': {
@@ -28912,6 +32974,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ett hexagonalt bräde med 61 rutor; du spelar svart (14 pjäser nedtill) och börjar, datorn spelar vitt (14 pjäser upptill)',
       'Varje tur flyttar du 1 av dina pjäser (till någon av 6 angränsande rutor) eller skjuter en rak rad på 2–3 egna pjäser 1 ruta framåt längs linjen; kolliderar du med motståndaren får du bara skjuta om du har fler pjäser (majoritet skjuter minoritet), och om motståndarens sista undanträngda pjäs hamnar utanför brädet tas den bort',
       'Du vinner genom att skjuta ut 6 av motståndarens pjäser från brädet; om båda sidorna gör 80 drag i rad utan att någon pjäs åker ut blir det oavgjort'
+    ],
+    da: [
+      'Sekskantet bræt med 61 felter; du spiller sort (14 brikker nederst) og starter, computeren spiller hvid (14 brikker øverst)',
+      'Hvert træk flytter du enten 1 af dine brikker (til et af de 6 tilstødende felter) eller skubber 2–3 af dine egne brikker, der står på linje i lige række, 1 felt frem langs linjen; støder du på modstanderen, kan du kun skubbe, hvis du har flere brikker end ham (flertal skubber mindretal), og hvis der ikke er plads bag den sidste brik, der skubbes, bliver den skubbet af brættet',
+      'Du vinder ved at skubbe 6 af modstanderens brikker af brættet; hvis der går 80 træk i træk uden at nogen brik skubbes af brættet, er det remis'
+    ],
+    nb: [
+      'Sekskantet brett med 61 ruter; du spiller svart (14 brikker nederst) og begynner, datamaskinen spiller hvit (14 brikker øverst)',
+      'Hver tur flytter du enten 1 av brikkene dine (til en av de 6 tilstøtende rutene) eller skyver 2–3 av dine egne brikker som står på linje, 1 felt frem langs linjen; støter du på motstanderen, kan du bare skyve hvis du har flere brikker enn ham (flertall skyver mindretall), og hvis det ikke er plass bak den siste brikken som skyves, blir den skjøvet av brettet',
+      'Du vinner ved å skyve 6 av motstanderens brikker av brettet; hvis begge parter i 80 trekk på rad ikke skyver noen brikke av brettet, er det remis'
     ]
   },
   'domineering': {
@@ -28984,6 +33056,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bräde 8×8; du spelar vertikala dominobrickor och börjar (varje bricka täcker två rutor ovanför varandra), datorn spelar horisontella (varje bricka täcker två rutor bredvid varandra)',
       'Turvis trycker ni på två rutor för att lägga er dominobricka: först den första rutan, sedan en angränsande andra ruta; upptagna rutor får inte användas och du får inte hoppa över draget',
       'Om du inte har någon vertikal bricka att lägga på din tur förlorar du (inga remier); kan datorn inte lägga någon horisontell bricka vinner du'
+    ],
+    da: [
+      '8×8-bræt; du spiller lodrette dominobrikker og starter (hver brikke dækker to felter over og under hinanden), computeren spiller vandrette brikker (hver dækker to felter ved siden af hinanden)',
+      'På skift trykker du på to felter for at placere din brik: først det første felt, så det tilstødende felt; optagne felter kan ikke bruges, og du må ikke springe over',
+      'Når det er din tur, og du ikke har nogen lodret brik at lægge, taber du (ingen remiser); har computeren ingen vandret brik at lægge, vinder du'
+    ],
+    nb: [
+      '8×8-brett; du spiller vertikale dominobrikker og begynner (hver brikke dekker to ruter over og under hverandre), datamaskinen spiller horisontale brikker (hver dekker to ruter ved siden av hverandre)',
+      'På skift trykker du på to ruter for å plassere brikken din: først den første ruten, deretter den tilstøtende ruten; opptatte ruter kan ikke brukes, og du kan ikke hoppe over',
+      'Når det er din tur og du ikke har noen vertikal brikke å legge, taper du (ingen remis); hvis datamaskinen ikke har noen horisontal brikke å legge, vinner du'
     ]
   },
   'chomp': {
@@ -29056,6 +33138,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'En kvadratisk chokladkaka på 8×8 där biten uppe till vänster är förgiftad; du börjar och ni äter turvis vanliga bitar',
       'Varje gång trycker du på en bit som inte ätits upp: den själv, alla bitar till höger om den i samma rad och alla bitar nedanför den i kolumner som inte ligger längre till vänster äts upp tillsammans (formen som blir kvar ligger alltid an mot övre vänstra hörnet)',
       'Den som äter den förgiftade biten förlorar; när det är din tur och bara den förgiftade biten återstår har du förlorat'
+    ],
+    da: [
+      'En firkantet chokolade på 8×8 felter, hvor feltet øverst til venstre er forgiftet; du starter, og I spiser på skift almindelige felter',
+      'Hver gang trykker du på et felt, der ikke er spist: det selv, alle felter til højre for det i samme række og alle felter neden under det i samme kolonne og i kolonnerne til højre bliver spist sammen (den resterende form hænger altid fast i øverste venstre hjørne)',
+      'Den, der spiser det forgiftede felt, taber; når det er din tur, og der kun er det forgiftede felt tilbage, har du tabt'
+    ],
+    nb: [
+      'En firkantet sjokolade på 8×8 ruter, hvor ruten øverst til venstre er forgiftet; du begynner, og dere spiser vanlige ruter på skift',
+      'Hver gang trykker du på en rute som ikke er spist: den selv, alle ruter til høyre for den i samme rad og alle ruter nedenfor den i samme kolonne og i kolonnene til høyre blir spist sammen (den resterende formen henger alltid fast i øverste venstre hjørne)',
+      'Den som spiser den forgiftede ruten, taper; når det er din tur og bare den forgiftede ruten er igjen, har du tapt'
     ]
   },
   'yahtzee': {
@@ -29128,6 +33220,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du får slå tärningarna högst 3 gånger per tur: först slås 5 tärningar, sedan kan du trycka på tärningar för att ”behålla” dem (de blir lila) och trycka på ”Slå” för att bara slå om de som inte behålls',
       'Efter slagen (eller om du väljer att sluta i förtid) trycker du på en tom ruta i poängkortet: i övre delen ”Ettor–Sexor” skriver du summan av tärningarna med det antalet ögon, och om summan i övre delen är ≥63 får du 35 bonuspoäng',
       'Nedre delen: tre/fyra lika ger summan av alla 5 tärningarna om 3 eller 4 är lika; kåk (3+2) ger 25 poäng; liten stege 30; stor stege 40; yacht (5 lika) 50; chans ger summan av alla 5 tärningarna; en ruta vars villkor inte uppfylls ger 0 poäng; när båda fyllt i sina 13 rutor vinner den med högst totalpoäng'
+    ],
+    da: [
+      'Du må højst kaste terningerne 3 gange pr. tur: først kastes 5 terninger, derefter kan du trykke på terninger for at »beholde« dem (de bliver lilla), og trykke på »kast« for kun at kaste de ikke-beholdte igen',
+      'Efter kastet (eller hvis du vælger at stoppe før tid) trykker du på et tomt felt i poengskemaet: i øverste afsnit »Enere til Seksere« noteres summen af terningerne med det antal øjne; hvis summen i øverste afsnit er ≥63, får du 35 bonuspoint',
+      'Nederste afsnit: Tre/Fire ens giver summen af alle 5, hvis 3 eller 4 er ens; Fuldt hus (3+2) 25; Lille straight 30; Stor straight 40; Yahtzee (5 ens) 50; Chance giver summen af alle 5; felter, hvis betingelse ikke er opfyldt, giver 0 point; når begge har udfyldt 13 felter, vinder den med højeste samlede score'
+    ],
+    nb: [
+      'Du kan kaste terningene høyst 3 ganger per tur: først kastes 5 terninger, deretter kan du trykke på terninger for å »beholde« dem (de blir lilla), og trykke på »kast« for bare å kaste de ikke-beholdte på nytt',
+      'Etter kastet (eller hvis du bestemmer deg for å stoppe tidlig) trykker du på en tom rute i poengskjemaet: i øvre del «Enere til Seksere» noteres summen av terningene med det antallet øyne; hvis summen i øvre del er ≥63, får du 35 bonuspoeng',
+      'Nederste del: Tre like/Fire like gir summen av alle 5 hvis 3 eller 4 er like; Hus (3+2) 25; Liten straight 30; Stor straight 40; Yahtzee (5 like) 50; Sjanse gir summen av alle 5; ruter der ikke oppfyller betingelsen, gir 0 poeng; når begge har fylt ut 13 ruter, vinner den med høyest samlet poengsum'
     ]
   },
   'crazy_eights': {
@@ -29200,6 +33302,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '52 kort, 5 kort var på hand och ett översta kort vänds från högen; på din tur lägger du ett kort i samma färg eller med samma valör som det översta kortet',
       '8 är en joker: den får läggas när som helst och den som lägger den bestämmer vilken färg som ska följa; har du inget spelbart kort trycker du på ”Dra” för att dra 1 kort, och sedan är din tur slut (när högen är tom blandas kastbunken om utom det översta kortet)',
       'Den som först blir av med alla kort på hand vinner (du eller datorn)'
+    ],
+    da: [
+      '52 kort, hver spiller starter med 5, og ét kort vendes som topkort fra bunken; når det er din tur, lægger du et kort i samme farve eller med samme værdi som topkortet',
+      '8 er en joker, som må lægges når som helst, og den, der lægger det, bestemmer farven, der skal følges; har du ikke et kort, du kan lægge, trykker du på »træk« og trækker 1 kort, hvorefter din tur slutter (er bunken tom, blandes kassebunken om undtagen topkortet)',
+      'Den, der først har spillet alle sine kort, vinder (dig eller computeren)'
+    ],
+    nb: [
+      '52 kort, hver spiller starter med 5, og ett kort vendes som toppkort fra stokken; når det er din tur, legger du et kort i samme farge eller med samme verdi som toppkortet',
+      '8 er joker: det kan legges når som helst, og den som legger det, bestemmer fargen som skal følges; har du ikke noe kort du kan legge, trykker du på «trekk» og trekker 1 kort, og deretter er turen din over (er stokken tom, stokkes kastebunken om bortsett fra toppkortet)',
+      'Den første som blir kvitt alle kortene sine, vinner (du eller datamaskinen)'
     ]
   },
   'go_fish': {
@@ -29272,6 +33384,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Av 52 kort får varje spelare 7 på hand och resten bildar dragningshögen; så fort du har 4 kort av samma valör på hand bildar de genast automatiskt en ”bok”',
       'På din tur pekar du på ett kort på hand och frågar motståndaren om den valören finns: har motståndaren den får du alla sådana kort och får fråga igen; saknar motståndaren den drar du 1 kort från högen – matchar det den efterfrågade valören får du fråga igen, annars går turen över till motståndaren',
       'Om det är din tur men du saknar kort på hand drar du först 1 kort; är även högen tom avslutas spelet, och den med flest böcker (fyra kort av samma valör) vinner, medan lika många ger oavgjort'
+    ],
+    da: [
+      '52 kort, hver spiller starter med 7 kort, og resten er trækbunken; har du 4 kort med samme værdi på hånden, danner de straks en bog automatisk',
+      'Når det er din tur, peger du på et kort på hånden og spørger modstanderen, om han har den værdi: har han det, giver han dig alle kort med den værdi, og du må spørge igen; har han ikke, trækker du 1 kort fra bunken — er det den efterspurgte værdi, må du spørge igen, ellers er turen slut',
+      'Når det er en spillers tur, og vedkommende ikke har kort på hånden, trækkes først 1 kort; er bunken også tom, slutter spillet, og den med flest bøger (fire kort med samme værdi) vinder; lige mange giver remis'
+    ],
+    nb: [
+      '52 kort, hver spiller starter med 7 kort, og resten er trekkbunken; har du 4 kort med samme verdi på hånden, danner de straks en bok automatisk',
+      'Når det er din tur, peker du på et kort på hånden og spør motstanderen om han har den verdien: har han det, gir han deg alle kortene med den verdien, og du får spørre igjen; har han ikke, trekker du 1 kort fra bunken – er det den etterspurte verdien, får du spørre igjen, ellers er turen over',
+      'Når det er en spillers tur og spilleren ikke har kort på hånden, trekkes først 1 kort; er bunken også tom, avsluttes spillet, og den med flest bøker (fire kort med samme verdi) vinner; like mange gir remis'
     ]
   },
   'old_maid': {
@@ -29344,6 +33466,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '53 kort (52 vanliga + 1 joker 🃏): spelaren börjar med 27 kort och datorn med 26; efter given slängs alla par med samma valör på hand automatiskt (oavsett färg)',
       'På din tur trycker du på ett av motståndarens kort med baksidan uppåt och drar det: matchar det ett kort på din hand i valör lägger du genast ut paret och drar igen; blir det inget par går turen över till motståndaren',
       'Den som först blir av med alla kort på hand vinner (motståndarens sista kvarvarande kort är jokern, ”sköldpaddan”)'
+    ],
+    da: [
+      '53 kort (52 standardkort + 1 joker 🃏); spilleren starter med 27 kort og computeren med 26; efter uddelingen kastes alle par med samme værdi på hånden automatisk (uanset farve)',
+      'Når det er din tur, trykker du på et af modstanderens kort med bagsiden opad for at trække det: har det samme værdi som et kort på din hånd, kastes parret straks, og du trækker igen; ellers er turen slut',
+      'Den, der først har spillet alle sine kort, vinder (modstanderens sidste tilbageværende kort er jokeren »skildpadden«)'
+    ],
+    nb: [
+      '53 kort (52 standardkort + 1 joker 🃏); spilleren starter med 27 kort og datamaskinen med 26; etter utdelingen kastes alle par med samme verdi på hånden automatisk (uansett farge)',
+      'Når det er din tur, trykker du på et av motstanderens kort med baksiden opp for å trekke det: har det samme verdi som et kort på hånden din, kastes paret straks, og du trekker igjen; ellers er turen over',
+      'Den første som blir kvitt alle kortene sine, vinner (motstanderens siste gjenværende kort er jokeren «skilpadden»)'
     ]
   },
   'farkle': {
@@ -29416,6 +33548,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje tur slår du först 6 tärningar; välj en grupp tärningar som ger poäng: enstaka 1 = 100, enstaka 5 = 50; tre lika 200–600 (tre ettor 300); fyra/fem/sex lika 1000/2000/3000; stege 1–6 i ett slag 1500; tre par 1500',
       'Efter valet kan du ”stanna och räkna in” (pågående turpoäng + det valda läggs till totalen och turen avslutas) eller ”låsa och slå om” (tärningar som inte är låsta slås om; är alla låsta slås alla 6 om); om nästa slag inte ger någon poänggivande kombination spricker du och turpoängen förloras',
       'Den som först når 5000 poäng totalt vinner (avgörs när du stannar och räknar in på din tur)'
+    ],
+    da: [
+      'Hver tur kaster du først 6 terninger; vælg et sæt, der giver point: en enkelt 1=100, en enkelt 5=50; tre ens 200-600 (tre 1\'ere=300); fire/fem/seks ens 1000/2000/3000; en straight 1-6 i ét kast 1500; tre par 1500',
+      'Efter valget kan du »stoppe og notere point« (den aktuelle turs opsparede point + de valgte lægges til totalen, og turen slutter) eller »låse og kaste igen« (ikke-låste terninger kastes igen; er alle låst, kastes alle 6 igen); giver det nye kast ingen pointgivende kombination, er det bust, og turens opsparede point går tabt',
+      'Den, der først får sin samlede score op på 5000 point, vinder (afgjort når du stopper og noterer point i din egen tur)'
+    ],
+    nb: [
+      'Hver tur kaster du først 6 terninger; velg et sett som gir poeng: en enkel 1=100, en enkel 5=50; tre like 200-600 (tre 1-ere=300); fire/fem/seks like 1000/2000/3000; en straight 1-6 i ett kast 1500; tre par 1500',
+      'Etter valget kan du »stoppe og føre poeng« (den aktuelle turens oppsparte poeng + de valgte legges til totalen, og turen slutter) eller »lås og kast igjen« (ikke-låste terninger kastes på nytt; er alle låst, kastes alle 6 på nytt); gir det nye kastet ingen poenggivende kombinasjon, er det bust, og turens oppsparte poeng går tapt',
+      'Den første som får sin samlede poengsum opp til 5000 poeng, vinner (avgjort når du stopper og fører poeng i din egen tur)'
     ]
   },
   'toadfrog': {
@@ -29488,6 +33630,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Start: T…T _ F…F (T = padda, F = groda, med bara en tom ruta i mitten); målet är att byta sidor helt: F…F _ T…T',
       'Tryck på en pjäs: finns bara ett lagligt drag flyttar den automatiskt; finns två trycker du på den markerade tomma rutan. Paddor går bara åt höger, grodor bara åt vänster; du kan glida in i en intilliggande tom ruta eller hoppa över en intilliggande motståndarpjäs till den tomma rutan (du får inte hoppa över samma sort)',
       'Varje nivås optimala antal drag är ”antal par² + 2×antal par”: 2 par = 8 drag, 3 = 15, 4 = 24, 5 = 35. ”Ledtråd” använder BFS för att visa minsta antal återstående drag och markerar nästa drag; ”Ångra” tar tillbaka draget (inte efter att nivån är klar)'
+    ],
+    da: [
+      'Start: T…T _ F…F (T=skrubtudse, F=frø, kun ét tomt felt i midten); målet er at bytte siderne helt om: F…F _ T…T',
+      'Tryk på en brik: er der kun ét lovligt træk, flytter den automatisk; er der to, trykker du derefter på det fremhævede tomme felt. Skrubtudser må kun gå til højre, frøer kun til venstre; de kan glide ind i et tilstødende tomt felt eller hoppe over en tilstødende modstanderbrik og lande på et tomt felt (man må ikke hoppe over samme slags)',
+      'Hvert niveaus optimale antal træk er »par² + 2×par«: 2 par = 8 træk, 3 = 15, 4 = 24, 5 = 35. »Hint« bruger BFS til at vise, hvor mange træk der mindst mangler, og fremhæve næste træk; »Fortryd træk« kan rulle tilbage (ikke efter gennemførelse)'
+    ],
+    nb: [
+      'Start: T…T _ F…F (T=padde, F=frosk, bare én tom rute i midten); målet er å bytte sidene helt: F…F _ T…T',
+      'Trykk på en brikke: er det bare ett lovlig trekk, flytter den automatisk; er det to, trykker du deretter på den uthevede tomme ruten. Padder kan bare gå til høyre, frosker bare til venstre; de kan gli inn i en tilstøtende tom rute eller hoppe over en tilstøtende motstanderbrikke og lande på en tom rute (man kan ikke hoppe over samme type)',
+      'Hvert nivås optimale antall trekk er «par² + 2×par»: 2 par = 8 trekk, 3 = 15, 4 = 24, 5 = 35. «Hint» bruker BFS til å vise hvor mange trekk som minst gjenstår og utheve neste trekk; «Angre trekk» kan rulle tilbake (ikke etter fullføring)'
     ]
   },
   'shutbox': {
@@ -29560,6 +33712,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje sida har nio uppvända kort med siffrorna 1–9. På din tur slår du två tärningar om och om igen: summan är ditt mål, och du använder dina fortfarande uppvända kort på bordet för att matcha den – välj antingen ett kort som motsvarar summan eller flera kort som tillsammans blir summan; tryck på korten för att välja och avmarkera, och när summan av de valda siffrorna exakt stämmer stängs de automatiskt',
       'Om ett slag inte går att bilda med de kort som återstår så ”spricker” du: din tur tar slut och din kvarvarande summa är summan av siffrorna på de kort som inte stängts; sedan tar datorn sin tur (den slår tills den stänger alla eller spricker); den som först stänger alla nio kort vinner genast',
       'Om båda spricker vinner den med lägst kvarvarande summa, och lika summa ger oavgjort. ”Ledtråd” visar med optimalt förväntat värde vilka kort du bör stänga nu; ”Slå” tänds när det är din tur; ”Starta om” börjar om från början'
+    ],
+    da: [
+      'Hver side har ni åbne kort med tallene 1–9. Når det er din tur, kaster du to terninger igen og igen: summen er dit mål, og du skal bruge dine åbne kort til at ramme den — enten ét kort, der er lig med summen, eller flere kort, der sammenlagt giver summen; tryk på kort for at vælge og fravælge, og når summen af de valgte tal præcis passer, lukkes de automatisk',
+      'Hvis et kast ikke kan rammes med de resterende kort, »brister« du: din tur slutter, og din restsum er summen af de kort, der ikke er lukket. Derefter begynder computeren sin tur (den kaster, indtil den har lukket alle eller brister); den, der først har lukket alle ni kort, vinder med det samme',
+      'Hvis begge brister, vinder den med den mindste restsum; lige store restsummer giver uafgjort. »Hint« viser ud fra den bedste forventningsværdi, hvilke kort der bør lukkes nu; »kast« lyser op, når det er din tur; »Start forfra« starter forfra'
+    ],
+    nb: [
+      'Hver side har ni åpne kort med tallene 1–9. Når det er din tur, kaster du to terninger igjen og igjen: summen er målet ditt, og du skal bruke de åpne kortene til å treffe den — enten ett kort som er lik summen, eller flere kort som til sammen gir summen; trykk på kort for å velge og velge bort, og når summen av de valgte tallene stemmer nøyaktig, lukkes de automatisk',
+      'Hvis et kast ikke kan treffes med de gjenværende kortene, »brister« du: turen din slutter, og restsummen din er summen av kortene som ikke er lukket. Deretter begynner datamaskinen sin tur (den kaster til den har lukket alle eller brister); den første som har lukket alle ni kortene, vinner med en gang',
+      'Hvis begge brister, vinner den med minst restsum; like store restsummer gir uavgjort. «Hint» viser ut fra beste forventningsverdi hvilke kort som bør lukkes nå; «kast» lyser opp når det er din tur; «Start på nytt» starter på nytt'
     ]
   },
   'thirty': {
@@ -29632,6 +33794,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Med start från 1 turas ni om att säga tal: på din tur får du säga de kommande 1, 2 eller 3 heltalen i följd (du måste fortsätta efter det förra talet, utan att hoppa över något); den som säger 30 vinner',
       'Det här är ett plockespel där man tar 1–3 saker per tur och den som tar den sista vinner: för att vinna avslutar du varje tur på ett tal som är en multipel av 4 plus 2 – 2, 6, 10, 14, 18, 22, 26, 30; börja med att säga 1 och 2 så har du säkrat den vinnande positionen',
       '”Ledtråd” säger hur många tal du ska säga nu för att ta tillbaka den vinnande positionen (står motståndaren redan där uppmanas du att vänta på ett misstag); ”Starta om” börjar om. Datorn har tre nivåer: Lätt säger 1–3 tal slumpmässigt, Normal försöker säga 3 varje gång, Svår tar alltid den vinnande positionen'
+    ],
+    da: [
+      'Fra 1 tæller I på skift højt: når det er din tur, må du sige de næste 1, 2 eller 3 hele tal i træk (du skal fortsætte efter det sidste tal, uden at springe over); den, der siger 30, vinder',
+      'Dette er spillet, hvor man hver gang tager 1–3 tal, og den, der tager det sidste, vinder: vil du vinde, skal hver af dine ture ende på et tal, der er et multiplum af 4 plus 2 — 2, 6, 10, 14, 18, 22, 26, 30; ved at sige 1 og 2 som de første to tal sikrer du dig udgangspunktet',
+      '»Hint« fortæller, hvor mange tal du skal sige nu for at generobre en vindende position (står modstanderen allerede på den, siger hintet, at du skal vente på en fejl); »Start forfra« starter forfra. Computeren har tre niveauer: Let siger tilfældigt 1–3 tal, Normal prøver at sige 3 hver gang, Svær tager altid den vindende position'
+    ],
+    nb: [
+      'Fra 1 teller dere på skift høyt: når det er din tur, kan du si de neste 1, 2 eller 3 hele tallene i rekkefølge (du må fortsette etter det forrige tallet, uten å hoppe over); den som sier 30, vinner',
+      'Dette er spillet der man hver gang tar 1–3 tall, og den som tar det siste, vinner: vil du vinne, må hver av turene dine ende på et tall som er et multiplum av 4 pluss 2 — 2, 6, 10, 14, 18, 22, 26, 30; ved å si 1 og 2 som de første to tallene sikrer du deg utgangspunktet',
+      '«Hint» forteller hvor mange tall du skal si nå for å gjenerobre en vinnende posisjon (står motstanderen allerede der, sier hintet at du skal vente på en feil); «Start på nytt» starter på nytt. Datamaskinen har tre nivåer: Lett sier tilfeldig 1–3 tall, Normal prøver å si 3 hver gang, Vanskelig tar alltid den vinnende posisjonen'
     ]
   },
   'rps': {
@@ -29704,6 +33876,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje sida visar en gest: ✊ sten, ✌️ sax, ✋ påse. Sten slår sax, sax slår påse, påse slår sten; visar båda samma blir det oavgjort, rundan ger inga poäng och ni börjar genast om',
       'Den som först vinner 3 rundor vinner matchen (högst fem rundor). Tryck på en av de tre stora knapparna nedan för att spela; varje runda visar vad båda visade, vem som vann och en symbol för resultatet (✅ du / ❌ datorn / ➖ oavgjort)',
       'Datorn lär sig dina vanor: på Normal räknar den ut vilken gest du använt oftast och kontrar den; på Svår minns den dessutom vad du oftast spelar efter ditt senaste drag för att förutspå nästa (den använder bara historiken och tjuvkikar inte på den här rundan). För att slå Svår måste du göra dina drag oförutsägbara!'
+    ],
+    da: [
+      'Hver side viser en håndbevægelse: ✊ sten, ✌️ saks, ✋ papir. Sten slår saks, saks slår papir, papir slår sten; viser begge det samme, er det uafgjort, runden giver ingen point, og I starter straks forfra',
+      'Den, der først vinder 3 runder, vinder (højst 5 runder). Tryk på en af de tre store knapper nederst for at spille; hver runde viser, hvad I begge viste, hvem der vandt, og kampens symboler (✅ du vinder / ❌ computeren vinder / ➖ uafgjort)',
+      'Computeren lærer dine vaner: på Normal tæller den, hvilken håndbevægelse du har brugt oftest, og satser på at slå den; på Svær husker den også, hvad du oftest spiller efter dit seneste træk, for at forudsige dit næste (den bruger kun det, der allerede er sket, og kigger ikke i din nuværende runde). Vil du slå Svær, skal dine valg være uden tydeligt mønster!'
+    ],
+    nb: [
+      'Hver side viser en håndbevegelse: ✊ stein, ✌️ saks, ✋ papir. Stein slår saks, saks slår papir, papir slår stein; viser begge det samme, er det uavgjort, runden gir ingen poeng, og dere starter straks på nytt',
+      'Den som først vinner 3 runder, vinner (høyst 5 runder). Trykk på en av de tre store knappene nederst for å spille; hver runde viser hva dere begge viste, hvem som vant, og kampens symboler (✅ du vinner / ❌ datamaskinen vinner / ➖ uavgjort)',
+      'Datamaskinen lærer vanene dine: på Normal teller den hvilken håndbevegelse du har brukt oftest, og satser på å slå den; på Vanskelig husker den også hva du oftest spiller etter ditt siste trekk, for å forutsi ditt neste (den bruker bare det som allerede har skjedd, og kikker ikke i den pågående runden). Vil du slå Vanskelig, må valgene dine være uten tydelig mønster!'
     ]
   },
   'bulls_cows': {
@@ -29776,6 +33958,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Datorn tänker på ett fyrsiffrigt tal utan upprepade siffror (första siffran får vara 0). Varje gång du gissar skriver du in ett fyrsiffrigt tal utan upprepningar och datorn svarar med hur många A och hur många B: A betyder rätt siffra på rätt plats, B betyder rätt siffra men på fel plats',
       'Du vinner när du får 4A0B, och du har högst 8 gissningar på dig. Till exempel: gissningen 1234 ger 1A2B, vilket betyder att en siffra står på rätt plats och en annan finns i svaret men på fel plats. Varje återkoppling hjälper dig att utesluta omöjliga sifferkombinationer',
       '”Ledtråd” räknar först ut alla svar som fortfarande är möjliga (kandidaterna) och rekommenderar sedan det bästa fyrsiffriga talet att gissa, med uppgift om hur många kandidater som återstår även vid sämsta tänkbara svar – ju lägre tal, desto mer information ger gissningen. Lätt nivå rekommenderar en av de återstående kandidaterna; Normal och Svår väljer bättre gissningar bland kandidaterna eller ur en fast startpool utifrån värsta fallet (Svår avgör dessutom lika fall efter hur jämn fördelningen är). Tryck på ”Radera” för att ta bort en siffra och på ”Starta om” för en ny uppgift'
+    ],
+    da: [
+      'Computeren tænker på et 4-cifret tal uden gentagne cifre (første ciffer kan være 0). Hver gang du gætter, indtaster du et 4-cifret tal uden gentagne cifre, og computeren svarer »xA yB«: A betyder rigtigt ciffer og rigtig plads, B betyder rigtigt ciffer, men forkert plads',
+      'Du vinder ved at få 4A0B; du har højst 8 gæt. For eksempel: gætter du på 1234 og får 1A2B, betyder det, at ét ciffer har rigtig plads, og et andet findes i svaret, men på forkert plads. Hver tilbagemelding kan bruges til at udelukke umulige kombinationer',
+      '»Hint« beregner først alle stadig mulige svar (kandidater), anbefaler derefter et 4-cifret tal, der er værd at gætte, og fortæller, hvor mange kandidater der højst er tilbage selv ved det værste svar — jo mindre tal, jo mere information giver gættet. Let anbefaler blot én af de tilbageværende kandidater; Normal og Svær vælger et bedre gæt blandt kandidaterne eller i en fast åbningspulje efter værste tilfælde (Svær afgør uafgjorte tilfælde efter, hvor jævnt fordelingen er). Efter indtastning kan du trykke på »Slet« for at slette et ciffer, og »Start forfra« giver en ny opgave'
+    ],
+    nb: [
+      'Datamaskinen tenker på et 4-sifret tall uten gjentatte sifre (første siffer kan være 0). Hver gang du gjetter, skriver du inn et 4-sifret tall uten gjentatte sifre, og datamaskinen svarer «xA yB»: A betyr riktig siffer og riktig plass, B betyr riktig siffer, men feil plass',
+      'Du vinner ved å få 4A0B; du har høyst 8 gjet. For eksempel: gjetter du på 1234 og får 1A2B, betyr det at ett siffer har riktig plass, og et annet finnes i svaret, men på feil plass. Hver tilbakemelding kan brukes til å utelukke umulige kombinasjoner',
+      '«Hint» beregner først alle fortsatt mulige svar (kandidater), anbefaler deretter et 4-sifret tall som er verdt å gjette, og forteller hvor mange kandidater som høyst gjenstår selv ved det verste svaret – jo mindre tall, jo mer informasjon gir gjetningen. Lett anbefaler bare én av de gjenstående kandidatene; Normal og Vanskelig velger et bedre gjet blant kandidatene eller i en fast åpningspool etter verste tilfelle (Vanskelig avgjør uavgjorte tilfeller etter hvor jevn fordelingen er). Etter innskriving kan du trykke på «Slett» for å slette et siffer, og «Start på nytt» gir en ny oppgave'
     ]
   },
   'lemonade': {
@@ -29848,6 +34040,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Du driver en liten lemonadkiosk i 7 dagar och börjar med 40 mynt. Varje dag tittar du först på dagens väder och temperatur, väljer sedan ”antal portioner i lager” och ”pris per portion” bland förvalen och trycker på ”Öppna butiken” för att göra upp dagens affärer',
       'Varje portion i lager kostar 1 mynt och osålda portioner blir värdelösa samma dag; intäkten per såld portion är ditt pris. Ju varmare och soligare väder, desto fler vill dricka; ju högre pris, desto färre köpare – och den faktiska efterfrågan varierar dessutom ungefär tre tiondelar upp eller ner från det beräknade värdet',
       '”Ledtråd” är din affärsrådgivare: den räknar ut förväntad vinst för alla lager- och priskombinationer du har råd med (genom att medelvärdesbilda efterfrågevariationen från −30% till +30%), rekommenderar den kombination som ger högst förväntad vinst och visar förväntad efterfrågan och förväntad vinst. Har du mindre än 10 mynt kan du inte fylla på lagret och stänger tidigare; efter 7 dagar har du tjänat pengar om kassan är större än startkapitalet på 40 mynt, och ”Starta om” börjar på 7 nya dagar'
+    ],
+    da: [
+      'Du driver en lille lemonadebod i alt 7 dage og starter med 40 guldmønter. Hver dag ser du først dagens vejr og temperatur, derefter vælger du »antal varer« og »pris pr. kop« blandt de faste valg og trykker på »åbn boden« for at afregne dagens resultat',
+      'Det koster 1 guldmønt pr. vare at have den på lager, og usolgte varer bortfalder samme dag; indtægten pr. solgt kop er din pris. Jo varmere og mere solrigt vejret er, jo flere vil drikke; jo højere prisen er, jo færre køber — den faktiske efterspørgsel svinger desuden omkring det forventede med omkring 30 % op og ned',
+      '»Hint« er din forretningsrådgiver: den beregner forventet overskud for alle lager- og priskombinationer, du har råd til (ved at tage gennemsnit over efterspørgslen fra −30 % til +30 % punkt for punkt), anbefaler den med det højeste forventede overskud og viser den forventede efterspørgsel og fortjeneste. Har du under 10 guldmønter, kan du ikke købe nye varer og lukker boden tidligt; efter 7 dage er det en fortjeneste, hvis du har mere end de 40 guldmønter, du startede med, og »Start forfra« begynder 7 nye dage'
+    ],
+    nb: [
+      'Du driver en liten lemonadestand i alt 7 dager og starter med 40 gullmynter. Hver dag ser du først dagens vær og temperatur, deretter velger du »antall varer« og »pris per kopp« blant de faste valgene og trykker på »åpne boden« for å gjøre opp dagens resultat',
+      'Det koster 1 gullmynt per vare å ha den på lager, og usolgte varer utgår samme dag; inntekten per solgte kopp er prisen din. Jo varmere og mer solrikt været er, jo flere vil drikke; jo høyere prisen er, jo færre kjøper — den faktiske etterspørselen svinger dessuten rundt det forventede med rundt 30 % opp og ned',
+      '«Hint» er din forretningsrådgiver: den beregner forventet overskudd for alle lager- og priskombinasjoner du har råd til (ved å ta gjennomsnitt over etterspørselen fra −30 % til +30 % punkt for punkt), anbefaler den med høyest forventet overskudd og viser den forventede etterspørselen og fortjenesten. Har du under 10 gullmynter, kan du ikke kjøpe nye varer og stenger boden tidlig; etter 7 dager er det en fortjeneste hvis du har mer enn de 40 gullmyntene du startet med, og «Start på nytt» begynner 7 nye dager'
     ]
   },
   'whac': {
@@ -29920,6 +34122,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tryck på ”Starta spelet” för att starta en 30-sekunderstimer. I hålen i ett 3×3-rutnät tittar slumpmässigt en mullvad upp (aldrig från samma hål två gånger i rad); trycker du på den medan den syns får du 1 poäng och den gömmer sig genast; att trycka på ett tomt hål kostar inget',
       'Efter 30 sekunder avgörs det om du klarat spelet utifrån målpoängen: Lätt 8 poäng, Normal 12, Svår 16. Ju högre svårighetsgrad, desto kortare tid syns mullvaden (1000 / 850 / 650 ms) och desto kortare blir pausen innan nästa gång (700 / 560 / 420 ms), vilket är anledningen till att målpoängen är högre',
       'Varje mullvad syns i mindre än en sekund från att den tittar upp tills den göms – ser du 🐹 gäller det att trycka direkt! ”Starta om” nollställer poängen och återställer spelet till startläget; i slutet av en runda visas antal träffar och bommar, och dina poäng och erfarenhet för rundan sparas'
+    ],
+    da: [
+      'Tryk på »start spil« for at starte en nedtælling på 30 sekunder. En muldvarp dukker tilfældigt op fra et af hullerne i 3×3 (aldrig samme hul to gange i træk); tryk på den, mens den er fremme, og du får 1 point, hvorefter den straks trækker sig tilbage; at trykke på et tomt hul koster ingen point',
+      'Når de 30 sekunder er slut, afgøres det ud fra målscoren: Let 8 point, Normal 12, Svær 16. Jo højere sværhedsgrad, jo kortere tid bliver muldvarpen fremme (1000 / 850 / 650 millisekunder), og jo kortere bliver pausen til næste gang, den dukker op (700 / 560 / 420 millisekunder), så målscoren er også højere',
+      'Hver muldvarp er kun fremme i under et sekund fra den dukker op, til den forsvinder igen — tryk med det samme, når du ser 🐹! »Start forfra« nulstiller scoren og går tilbage til klar-til-start; når en runde slutter, vises antal træffere og antal tryk på tomme huller, og din score og erfaring for runden gemmes'
+    ],
+    nb: [
+      'Trykk på «start spill» for å starte en nedtelling på 30 sekunder. En muldvarp dukker tilfeldig opp fra et av hullene i 3×3 (aldri samme hull to ganger på rad); trykk på den mens den er fremme, og du får 1 poeng, hvoretter den straks trekker seg tilbake; å trykke på et tomt hull koster ingen poeng',
+      'Når de 30 sekundene er over, avgjøres det ut fra målpoengsummen: Lett 8 poeng, Normal 12, Vanskelig 16. Jo høyere vanskelighetsgrad, jo kortere tid blir muldvarpen fremme (1000 / 850 / 650 millisekunder), og jo kortere blir pausen til neste gang den dukker opp (700 / 560 / 420 millisekunder), så målpoengsummen er også høyere',
+      'Hver muldvarp er bare fremme i under ett sekund fra den dukker opp til den forsvinner igjen — trykk med en gang når du ser 🐹! «Start på nytt» nullstiller poengsummen og går tilbake til klar-til-start; når en runde slutter, vises antall treff og antall trykk på tomme hull, og poengsummen og erfaringen din for runden lagres'
     ]
   },
   'slingshot': {
@@ -29992,6 +34204,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Det här är ett skjutspel byggt på projektilfysik: varje omgång har 5 pilar och varje mål har avståndet d (8–20 meter) och träffpunktens höjd h (meter). Du väljer en vinkel ur (20°, 35°, 45°, 55°, 70°) och en hastighet ur (10, 12, 14, 16, 18) m/s och trycker sedan på ”Skjut”',
       'Tyngdaccelerationen är 10 m/s² och pilens bana är parabeln y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Sätt in x=d så får du pilens höjd y vid målavståndet; det räknas som träff om |y−h| ≤ tolerans. Tolerans och antal träffar som krävs: Lätt 0.5 meter / 2 pilar, Normal 0.3 meter / 3 pilar, Svår 0.18 meter / 4 pilar',
       '”Ledtråd” är en fysikrådgivare: den går igenom alla 25 kombinationer av vinkel × hastighet, väljer först dem som träffar och sedan den med minst fel, och berättar: ”på d meter är pilen cirka y meter hög, målets mitt är h meter och felet är e meter”. För varje pil visas din kombination, den beräknade höjden, felet och om det blev träff; efter 5 pilar görs en avräkning, och ”Starta om” börjar en ny omgång'
+    ],
+    da: [
+      'Dette er et skydespil med projektilfysik: 5 pile pr. runde, og hver pil har en skive i afstand d (8–20 m) og en skivehøjde h (m). Du skal vælge én vinkel blandt (20°, 35°, 45°, 55°, 70°) og én fart blandt (10, 12, 14, 16, 18) m/s og derefter trykke på »skyd«',
+      'Tyngdeaccelerationen er 10 m/s², og pilens bane er parablen y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Indsæt x=d for at få pilens højde y ved skiven; |y−h| ≤ tolerance betyder træffer. Toleranse og antal pile, der skal ramme: Let 0,5 m / 2 pile, Normal 0,3 m / 3, Svær 0,18 m / 4',
+      '»Hint« er din fysikrådgiver: den gennemgår alle 25 vinkel×fart-kombinationer, vælger først dem, der kan ramme, og derefter den med mindst fejl, og fortæller dig »i d meter er pilens højde ca. y meter, skivehøjden h meter, fejl e meter«. Hver pil viser din kombination, den forventede højde, fejlen og om den ramte; efter 5 pile afregnes resultatet; »Start forfra« begynder en ny runde'
+    ],
+    nb: [
+      'Dette er et skytespill med prosjektfysikk: 5 piler per runde, og hver pil har en skive i avstand d (8–20 m) og en skivehøyde h (m). Du skal velge én vinkel blant (20°, 35°, 45°, 55°, 70°) og én fart blant (10, 12, 14, 16, 18) m/s og deretter trykke på «skyt»',
+      'Tyngdeakselerasjonen er 10 m/s², og pilens bane er parabelen y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Sett inn x=d for å få pilens høyde y ved skiven; |y−h| ≤ toleranse betyr treff. Toleranse og antall piler som må treffe: Lett 0,5 m / 2 piler, Normal 0,3 m / 3, Vanskelig 0,18 m / 4',
+      '«Hint» er en fysikkrådgiver: den går gjennom alle 25 vinkel×fart-kombinasjoner, velger først dem som treffer, og deretter den med minst feil, og forteller deg «i d meter er pilhøyden ca. y meter, skivehøyden h meter, feil e meter». Hver pil viser kombinasjonen din, forventet høyde, feil og om den traff; etter 5 piler gjøres opp; «Start på nytt» begynner en ny runde'
     ]
   },
   'knight': {
@@ -30064,6 +34286,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Riddarens rundtur: riddaren går i L-form (2 rutor i sidled och 1 i höjdled, eller 1 i sidled och 2 i höjdled) och får hoppa över andra pjäser; från startrutan A1 måste varje drag landa på en ruta som inte besökts än, och varje ruta ska besökas exakt en gång. Klara det genom att besöka alla rutor',
       'Finns inget lagligt drag innan hela brädet är avklarat förlorar du (du kör fast). Att trycka på en redan besökt ruta eller på ett drag som inte följer riddarens L-form visar bara en varning och kostar inga drag. Lätt: 5×5 med 25 rutor, 5 ledtrådar; Normal: 5×5, 2 ledtrådar; Svår: 6×6 med 36 rutor, 1 ledtråd',
       '”Ledtråd” använder Warnsdorffs idé (gå helst till rutor med minst antal vidare utgångar) tillsammans med backspårning för att hitta en väg som täcker resten av brädet, och berättar sedan från vilken ruta nästa hopp ska gå och hur många rutor som återstår efter det; tryck på den markerade rutan för att gå dit. När ledtrådarna är slut eller ställningen saknar lösning visas ett meddelande; ”Starta om” börjar om från början'
+    ],
+    da: [
+      'Springerens rundrejse: springeren går i L-form (2 vandret og 1 lodret eller 1 vandret og 2 lodret) og kan springe over andre brikker; fra startfeltet A1 skal hvert træk lande på et felt, du ikke har været på endnu, og hvert felt besøges præcis én gang. Du gennemfører, når du har været på alle felter',
+      'Findes der ingen lovlig landingsfelt, mens du endnu ikke har været rundt på hele brættet, taber du (du sidder fast). Trykker du på et felt, du allerede har besøgt, eller som ikke er et springertræk, får du kun en advarsel og mister ingen træk. Let: 5×5, i alt 25 felter, 5 hint; Normal: 5×5, 2 hint; Svær: 6×6, i alt 36 felter, 1 hint',
+      '»Hint« bruger Warnsdorffs idé (gå først til det felt, der har færrest videre udgange) kombineret med backtracking til at finde en rute, der dækker resten af brættet, og fortæller, hvilket felt du skal springe til nu, og hvor mange felter der er tilbage bagefter; tryk på det fremhævede felt for at gå dertil. Når hintene er brugt, eller stillingen ikke kan løses, vises en forklaring; »Start forfra« starter forfra'
+    ],
+    nb: [
+      'Springerens rundtur: springeren går i L-form (2 vannrett og 1 loddrett eller 1 vannrett og 2 loddrett) og kan hoppe over andre brikker; fra startruten A1 må hvert trekk lande på en rute du ikke har vært på ennå, og hver rute besøkes nøyaktig én gang. Du klarer det når du har vært på alle rutene',
+      'Finnes det ingen lovlig landingsrute mens du ennå ikke har vært rundt på hele brettet, taper du (du sitter fast). Trykker du på en rute du allerede har besøkt, eller som ikke er et springertrekk, får du bare en advarsel og mister ingen trekk. Lett: 5×5, i alt 25 ruter, 5 hint; Normal: 5×5, 2 hint; Vanskelig: 6×6, i alt 36 ruter, 1 hint',
+      '«Hint» bruker Warnsdorffs idé (gå først til ruten med færrest videre utganger) kombinert med backtracking for å finne en rute som dekker resten av brettet, og forteller hvilken rute du skal hoppe til nå, og hvor mange ruter som gjenstår etterpå; trykk på den uthevede ruten for å gå dit. Når hintene er brukt opp, eller stillingen ikke kan løses, vises en forklaring; «Start på nytt» starter på nytt'
     ]
   },
   'n_queens': {
@@ -30136,6 +34368,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'N damer: placera N damer på ett N×N-bräde så att ingen delar rad, kolumn eller diagonal (inga två damer får stå i samma rad, kolumn eller på samma diagonal). Tryck på en tom ruta för att placera en dam och på en placerad dam för att ta bort den; klara det genom att placera alla N damer utan att de hotar varandra',
       'Om rutan du trycker på hotas av en redan placerad dam visas vilken dam som krockar, och ingen dam placeras. Svårighetsgrad: Lätt 4×4 (2 lösningar), 5 ledtrådar; Normal 6×6 (4 lösningar), 2 ledtrådar; Svår 8×8 (92 lösningar), 1 ledtråd. Poäng = antalet placerade damer i kvadrat (fullt bräde 16 / 36 / 64)',
       '”Ledtråd” behandlar de placerade damerna som fasta villkor och använder radvis backspårning för att hitta en lösning som fyller alla N rader: den talar om i vilken kolumn du ska placera damen i den minsta tomma raden och markerar rutan (ingen konflikt med placerade damer, och resten går att fylla). Om nuvarande uppställning saknar lösning föreslår den att du tar bort några damer och försöker igen, utan att det kostar ledtrådar; när ledtrådarna är slut meddelas du det. ”Starta om” rensar brädet'
+    ],
+    da: [
+      'N dronninger: Placer N dronninger på et N×N-bræt, så ingen deler række, kolonne eller diagonal (ingen to dronninger må stå i samme række, samme kolonne eller på samme diagonal). Tryk på et tomt felt for at sætte en dronning, og tryk på en placeret dronning for at fjerne den; du gennemfører, når du har placeret N dronninger, der ikke angriber hinanden',
+      'Hvis det felt, du trykker på, bliver angrebet af en allerede placeret dronning, viser spillet, hvilken dronning den er i konflikt med, og sætter ingen brik. Sværhedsgrad: Let 4×4 (2 løsninger), 5 hint; Normal 6×6 (4 løsninger), 2 hint; Svær 8×8 (92 løsninger), 1 hint. Point = antal placerede dronninger i anden potens (fuldt bræt 16 / 36 / 64)',
+      '»Hint« behandler de placerede dronninger som faste og bruger række-for-række-backtracking til at finde en løsning, der kan udfylde alle N rækker: det fortæller, hvilken kolonne dronningen skal stå i på den øverste tomme række, og fremhæver feltet (uden konflikt med placerede dronninger og med mulighed for at udfylde alle rækker bagefter). Hvis den nuværende opstilling ikke kan løses, foreslår det at fjerne nogle stykker og prøve igen, uden at det koster et hint; når hintene er brugt, får du besked. »Start forfra« rydder brættet'
+    ],
+    nb: [
+      'N dronninger: Plasser N dronninger på et N×N-brett slik at ingen deler rad, kolonne eller diagonal (ingen to dronninger kan stå i samme rad, samme kolonne eller på samme diagonal). Trykk på en tom rute for å sette en dronning, og trykk på en plassert dronning for å fjerne den; du klarer det når du har plassert N dronninger som ikke angriper hverandre',
+      'Hvis ruten du trykker på, blir angrepet av en allerede plassert dronning, viser spillet hvilken dronning den er i konflikt med, og plasserer ingen brikke. Vanskelighetsgrad: Lett 4×4 (2 løsninger), 5 hint; Normal 6×6 (4 løsninger), 2 hint; Vanskelig 8×8 (92 løsninger), 1 hint. Poeng = antall plasserte dronninger i andre potens (fullt brett 16 / 36 / 64)',
+      '«Hint» behandler de plasserte dronningene som faste og bruker rad-for-rad-backtracking for å finne en løsning som kan fylle alle N radene: det forteller hvilken kolonne dronningen skal stå i på den øverste tomme raden, og uthever ruten (uten konflikt med plasserte dronninger og med mulighet for å fylle alle rader etterpå). Hvis den nåværende oppstillingen ikke kan løses, foreslår det å fjerne noen brikker og prøve igjen, uten at det koster et hint; når hintene er brukt opp, får du beskjed. «Start på nytt» tømmer brettet'
     ]
   },
   'monty_hall': {
@@ -30208,6 +34450,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Monty Hall-problemet: varje runda har 3 dörrar, bakom vilka 1 bil och 2 getter gömts slumpmässigt. Du väljer först en dörr; programledaren, som vet var bilen är, öppnar alltid en annan dörr med en get bakom (aldrig din dörr eller bildörren). Sedan måste du bestämma dig: behålla din dörr eller byta till den enda andra stängda dörren',
       'Efter avslöjandet registreras rundans resultat (du bestämmer med knappen om du byter eller behåller), och totalt spelas 10 / 12 / 18 rundor (lätt / normal / svår); du klarar det när du vunnit 5 / 8 / 12 rundor. Tryck på ”Nästa runda” för att fortsätta efter varje runda, och efter sista rundans avslöjande räknas allt ihop automatiskt. Poäng = vinster × 10',
       'Varför är det bättre att byta? Sannolikheten att först välja bilen är 1/3 och en get 2/3; om du valde en get kan programledaren bara öppna den andra getdörren, så bakom den återstående dörren finns med säkerhet bilen. Därför vinner du på att byta i 2/3 av fallen, medan du bara vinner i 1/3 om du står kvar. ”Ledtråd” förklarar sannolikheten steg för steg och råder dig att byta; varje svårighetsgrad har 4 / 2 / 1 ledtrådar; ”Starta om” nollställer statistiken och börjar om. Varje runda är slumpmässig och oberoende, så turen kan svänga på kort sikt'
+    ],
+    da: [
+      'Monty Hall-problemet: Hver runde er der 3 døre, og bag dem gemmer der sig tilfældigt 1 bil og 2 geder. Du vælger først en dør; værten, som kender bilens placering, åbner altid en anden dør med en ged bag (han åbner ikke din dør eller bildøren). Derefter skal du beslutte, om du beholder din dør eller skifter til den anden dør, der stadig er lukket',
+      'Efter afsløringen registreres rundens udfald (skift eller behold afgøres med knapperne), og der spilles i alt 10 / 12 / 18 runder (Let / Normal / Svær); vinder du mindst 5 / 8 / 12 runder, gennemfører du; efter hver runde trykker du på »næste runde« for at fortsætte, og efter den sidste rundes afsløring afregnes resultatet automatisk. Point = sejre × 10',
+      'Hvorfor er det bedre at skifte? Sandsynligheden for at ramme bilen første gang er 1/3, og for en ged 2/3; hvis du først valgte en ged, kan værten kun åbne den anden gededør, så den tilbageværende dør må være bilen. Derfor er skiftets vinderchance 2/3, mens det kun giver 1/3 at beholde. »Hint« forklarer denne sandsynlighed trin for trin og anbefaler at skifte; hver sværhedsgrad har 4 / 2 / 1 hint; »Start forfra« rydder statistikken og starter forfra. Hver runde er tilfældig og uafhængig, så heldet kan svinge på kort sigt'
+    ],
+    nb: [
+      'Monty Hall-problemet: Hver runde er det 3 dører, og bak dem gjemmer det seg tilfeldig 1 bil og 2 geiter. Du velger først en dør; programlederen, som vet hvor bilen er, åpner alltid en annen dør med en geit bak (han åpner ikke døren din eller bildøren). Deretter må du bestemme om du beholder døren din eller bytter til den andre døren som fortsatt er lukket',
+      'Etter avsløringen registreres rundens utfall (bytte eller beholde avgjøres med knappene), og det spilles i alt 10 / 12 / 18 runder (Lett / Normal / Vanskelig); vinner du minst 5 / 8 / 12 runder, klarer du det; etter hver runde trykker du på «neste runde» for å fortsette, og etter den siste rundens avsløring gjøres resultatet opp automatisk. Poeng = seire × 10',
+      'Hvorfor er det bedre å bytte? Sannsynligheten for å velge bilen første gang er 1/3, og for en geit 2/3; hvis du først valgte en geit, kan programlederen bare åpne den andre geitedøren, så den gjenværende døren må være bilen. Derfor er byttets vinnersjanse 2/3, mens det bare gir 1/3 å beholde. «Hint» forklarer denne sannsynligheten trinn for trinn og anbefaler å bytte; hver vanskelighetsgrad har 4 / 2 / 1 hint; «Start på nytt» nullstiller statistikken og starter på nytt. Hver runde er tilfeldig og uavhengig, så korttidsflaksen kan variere'
     ]
   },
   'knights_knaves': {
@@ -30280,6 +34532,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Varje öbo är antingen en riddare som alltid talar sanning eller en skurk som alltid ljuger; var och en fäller ett påstående om varandras identitet (till exempel ”B är riddare” eller ”C och jag är inte samma sorts person”). Riddarens ord måste vara sanna och skurkens ord falska – när du läst alla påståenden går allas identitet att fastställa på ett entydigt sätt',
       'När du tilldelat varje invånare ”Riddare” eller ”Skurk” trycker du på ”Skicka”: allt rätt innebär att du klarar det; fel svar kan ändras och skickas in igen utan gräns. Varje felaktig inlämning eller använd ledtråd minskar slutpoängen med 15 (lägst 20 poäng). Svårighetsgraden avgör pusslet: Lätt 3 personer och 3 påståenden, 3 ledtrådar; Normal 4 personer och 4 påståenden, 2 ledtrådar; Svår 5 personer och 6 påståenden, 1 ledtråd – varje pussel garanteras ha en unik lösning',
       '”Ledtråd” pekar ut en person som du ännu inte bedömt rätt och som inte redan avslöjats, och säger rakt ut om personen är riddare eller skurk – varje användning kostar en ledtråd; har du redan alla rätt påminner ledtråden dig om att skicka in. ”Starta om” ger ett nytt slumpmässigt pussel och rensar svaren. Obs: en skurks ord får du inte tro bokstavligt – knepet är att behandla varje persons ”skulle säga” som ett villkor och utesluta motsägelser'
+    ],
+    da: [
+      'Hver indbygger på øen er enten en ridder, der altid taler sandt, eller en skurk, der altid lyver; hver siger én sætning om hinandens identitet (f.eks. »B er ridder« eller »C og jeg er ikke af samme slags«). Ridderens ord skal være sande, skurkens ord falske — når du har læst alle udsagn, kan hver persons identitet fastslås entydigt',
+      'Når du har valgt »ridder« eller »skurk« for hver indbygger, trykker du på »indsend«: er alle rigtige, gennemfører du; forkerte svar kan rettes og indsendes igen, uden grænse for antallet af forsøg. Hver forkert indsendelse eller hvert brugt hint reducerer den endelige score med 15 point (mindst 20 point). Sværhedsgraden bestemmer opgaven: Let 3 personer og 3 sætninger, 3 hint; Normal 4 personer og 4 sætninger, 2 hint; Svær 5 personer og 6 sætninger, 1 hint, og hver opgave har garanteret én entydig løsning',
+      '»Hint« udpeger en person, som du endnu ikke har bedømt rigtigt, og som ikke har været nævnt i et hint, og fortæller dig direkte, om vedkommende er ridder eller skurk — hvert hint bruger ét hint; har du allerede bedømt alle rigtigt, minder hintet dig om at indsende. Tryk på »Start forfra« for at få en ny tilfældig opgave og rydde dine svar. Bemærk: en skurks ord må ikke tages bogstaveligt — nøglen til at løse opgaven er at behandle hver persons »ville sige« som en betingelse og udelukke modsigelser'
+    ],
+    nb: [
+      'Hver innbygger på øya er enten en ridder som alltid snakker sant, eller en skurk som alltid lyver; hver sier én setning om hverandres identitet (for eksempel «B er ridder» eller «C og jeg er ikke av samme slag»). Ridderens ord må være sanne, skurkens ord falske — når du har lest alle utsagnene, kan hver persons identitet fastslås entydig',
+      'Når du har valgt «ridder» eller «skurk» for hver innbygger, trykker du på «send inn»: er alle riktige, klarer du det; feil svar kan endres og sendes inn igjen, uten grense for antall forsøk. Hver feil innsending eller hvert brukt hint reduserer den endelige poengsummen med 15 poeng (minst 20 poeng). Vanskelighetsgraden bestemmer oppgaven: Lett 3 personer og 3 setninger, 3 hint; Normal 4 personer og 4 setninger, 2 hint; Vanskelig 5 personer og 6 setninger, 1 hint, og hver oppgave har garantert én entydig løsning',
+      '«Hint» peker ut en person som du ennå ikke har bedømt riktig, og som ikke har vært nevnt i et hint, og forteller deg direkte om vedkommende er ridder eller skurk — hvert hint bruker ett hint; har du allerede bedømt alle riktig, minner hintet deg på å sende inn. Trykk på «Start på nytt» for å få en ny tilfeldig oppgave og tømme svarene dine. Merk: en skurks ord må ikke tas bokstavelig — nøkkelen til å løse oppgaven er å behandle hver persons «ville si» som en betingelse og utelukke motsigelser'
     ]
   },
   'wythoff': {
@@ -30352,6 +34614,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Wythoffs spel: två högar med stenar som från början har ett visst antal (lätt 5 och 8, normal 9 och 14, svår 13 och 21). Den vars tur det är måste ta valfritt positivt antal stenar från hög A, eller från hög B, eller samma antal från båda högarna samtidigt; den som tar de sista stenarna (eller tömmer båda högarna) vinner',
       'Styrning: tryck först på ”Hög A”, ”Hög B” eller ”Båda högarna”, ställ sedan in antalet med − / ＋ och tryck på ”Ta” för att bekräfta; därefter svarar datorn. När stenarna tar slut görs omedelbar avräkning: tar du de sista → klart (100 poäng); tar datorn de sista → du förlorar partiet och poängen är antalet stenar du tog under partiet. ”Starta om” börjar ett nytt parti',
       'Varför är den svåra datorn så svår att slå? När högarna skiljer sig med d handlar det om ställningen där den mindre är exakt ⌊d×φ⌋ (φ≈1.618), vilket är en förlorande ställning (P-position), till exempel (1,2), (3,5), (8,13), (12,20); från alla andra ställningar kan man alltid nå en P-position i ett drag, medan varje drag från P för tillbaka till en vinnande ställning. Den svåra datorn lämnar alltid tillbaka P-positionen; för att slå den måste du också lämna tillbaka P-positionen varje drag. ”Ledtråd” visar det vinnande draget och förklarar formeln; är läget redan P säger den att inget vinnande drag finns. Antal ledtrådar: lätt 3, normal 2, svår 1.'
+    ],
+    da: [
+      'Wythoffs spil: To bunker sten starter med et vist antal hver (Let 5 og 8, Normal 9 og 14, Svær 13 og 21). Den, hvis tur det er, skal enten tage et vilkårligt positivt antal sten fra bunke A, tage et vilkårligt positivt antal fra bunke B eller tage det samme antal fra begge bunker på én gang; den, der tager den sidste sten (eller tømmer begge bunker), vinder',
+      'Sådan gør du: Tryk først på et af valgene »bunke A«, »bunke B« eller »begge bunker«, indstil derefter antallet med − / +, og bekræft med »tag«; computeren svarer derefter. Når stenene er væk, afregnes der straks: tager du dem alle, gennemfører du (100 point); tager computeren dem alle, taber du denne runde, og din score er det antal sten, du tog i runden. »Start forfra« starter et nyt spil.',
+      'Hvorfor er den svære computer så svær at slå? Når de to bunker har forskellen d, er stillinger, hvor den mindste bunke er præcis ⌊d×φ⌋ (φ≈1,618), taberstillinger (P-positioner), f.eks. (1,2), (3,5), (8,13), (12,20); fra alle andre stillinger kan man altid nå en P-position i ét træk, mens ethvert træk fra en P-position fører tilbage til en stilling, man kan vinde fra. Den svære computer sender hver gang stillingen tilbage til en P-position; vil du slå den, skal du også sende stillingen tilbage til en P-position ved hvert af dine træk. »Hint« giver det vindende træk og forklarer formlen; er stillingen allerede en P-position, forklarer det, at der ikke findes noget vindende træk. Antal hint: Let 3, Normal 2, Svær 1.'
+    ],
+    nb: [
+      'Wythoffs spill: To bunker steiner starter med et visst antall hver (Lett 5 og 8, Normal 9 og 14, Vanskelig 13 og 21). Den hvis tur det er, må enten ta et vilkårlig positivt antall steiner fra bunke A, ta et vilkårlig positivt antall fra bunke B eller ta det samme antallet fra begge bunkene på én gang; den som tar den siste steinen (eller tømmer begge bunker), vinner',
+      'Slik gjør du: Trykk først på et av valgene «bunke A», «bunke B» eller «begge bunker», still deretter inn antallet med − / +, og bekreft med «ta»; datamaskinen svarer etterpå. Når steinene er borte, gjøres det opp straks: tar du dem alle, klarer du det (100 poeng); tar datamaskinen dem alle, taper du denne runden, og poengsummen din er antallet steiner du tok i runden. «Start på nytt» starter et nytt spill.',
+      'Hvorfor er den vanskelige datamaskinen så vanskelig å slå? Når de to bunkene har forskjellen d, er stillinger der den minste bunken er nøyaktig ⌊d×φ⌋ (φ≈1,618), tapsposisjoner (P-posisjoner), for eksempel (1,2), (3,5), (8,13), (12,20); fra alle andre stillinger kan man alltid nå en P-posisjon i ett trekk, mens hvert trekk fra en P-posisjon fører tilbake til en stilling man kan vinne fra. Den vanskelige datamaskinen sender hver gang stillingen tilbake til en P-posisjon; vil du slå den, må du også sende stillingen tilbake til en P-posisjon ved hvert av trekkene dine. «Hint» gir det vinnende trekket og forklarer formelen; er stillingen allerede en P-posisjon, forklarer det at det ikke finnes noe vinnende trekk. Antall hint: Lett 3, Normal 2, Vanskelig 1.'
     ]
   },
   'euclid': {
@@ -30424,6 +34696,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Euklides spel: startparen är (7,2) lätt, (12,5) normal, (18,5) svår. Varje drag får bara subtrahera valfri positiv multipel av det mindre talet från det större (1 gånger, 2 gånger ... så länge resultatet inte blir negativt); när ett av talen blir 0 vinner den som gjorde draget genast',
       'Styrning: gränssnittet listar alla giltiga multipelknappar (till exempel ”−1 gång”, ”−2 gånger”); ett tryck på en knapp utför ett drag, och sedan svarar datorn. När ett tal nått 0 görs avräkning: du når 0 → klart (100 poäng); datorn når 0 → du förlorar partiet och poäng = dina drag i partiet × 10. ”Starta om” börjar ett nytt parti.',
       'Vad har det med gyllene snittet att göra? Om talen är olika och större / mindre < φ (φ≈1.618) är det en förlorande ställning: då kan man bara subtrahera 1 gång, vilket ger motståndaren en vinnande position; så snart större / mindre ≥ φ finns ett drag med en viss multipel som för tillbaka ställningen till en förlorande. Den svåra datorn gör alltid det draget; ”Ledtråd” anger vilken multipel du ska subtrahera och förklarar kvotvillkoret; om det större talet är en exakt multipel av det mindre påminner ledtråden dig om att subtrahera direkt till 0 och vinna. Antal ledtrådar: lätt 3, normal 2, svår 1.'
+    ],
+    da: [
+      'Euklids spil: De to tal er til at begynde med (7,2) på Let, (12,5) på Normal og (18,5) på Svær. Hvert træk må du trække et vilkårligt positivt multiplum af det mindste tal fra det største (du kan trække 1 gang, 2 gange … så længe resultatet ikke er negativt); når det ene tal kommer ned på 0, vinder den, der har taget det træk, med det samme',
+      'Sådan gør du: Skærmen viser alle de aktuelle lovlige multiplumknapper (f.eks. »træk 1 gang fra«, »træk 2 gange fra«); tryk på en knap for at tage ét træk, og computeren svarer derefter. Når et tal er trukket ned til 0, afregnes der: trækker du det til 0, gennemfører du (100 point); trækker computeren det til 0, taber du denne runde, og din score = antal træk, du tog i runden × 10. »Start forfra« starter et nyt spil.',
+      'Hvorfor har det noget med det gyldne snit at gøre? Når de to tal er forskellige og det største divideret med det mindste er < φ (φ≈1,618), er det en taberstilling: her kan man kun trække 1 gang fra, og man giver dermed en vindende stilling til modstanderen; så snart det største divideret med det mindste er ≥ φ, findes der et træk, hvor man trækker et vist multiplum fra og sender stillingen tilbage til en taberstilling. Den svære computer tager dette træk hver gang; »Hint« angiver det multiplum, der skal trækkes fra, og forklarer betingelsen for forholdet; hvis det største tal netop er et helt multiplum af det mindste, minder hintet dig om at trække direkte ned til 0 og vinde. Antal hint: Let 3, Normal 2, Svær 1.'
+    ],
+    nb: [
+      'Euklids spill: De to tallene er til å begynne med (7,2) på Lett, (12,5) på Normal og (18,5) på Vanskelig. Hvert trekk må du trekke et vilkårlig positivt multiplum av det minste tallet fra det største (du kan trekke 1 gang, 2 ganger … så lenge resultatet ikke er negativt); når det ene tallet kommer ned på 0, vinner den som tok det trekket, med en gang',
+      'Slik gjør du: Skjermen viser alle de aktuelle lovlige multiplumsknappene (for eksempel «trekk 1 gang fra», «trekk 2 ganger fra»); trykk på en knapp for å ta ett trekk, og datamaskinen svarer etterpå. Når et tall er trukket ned til 0, gjøres det opp: trekker du det til 0, klarer du det (100 poeng); trekker datamaskinen det til 0, taper du denne runden, og poengsummen din = antall trekk du tok i runden × 10. «Start på nytt» starter et nytt spill.',
+      'Hvorfor har det noe med det gylne snitt å gjøre? Når de to tallene er forskjellige og det største delt på det minste er < φ (φ≈1,618), er det en tapsposisjon: her kan man bare trekke 1 gang fra, og man gir dermed en vinnende stilling til motstanderen; så snart det største delt på det minste er ≥ φ, finnes det et trekk der man trekker et visst multiplum fra og sender stillingen tilbake til en tapsposisjon. Den vanskelige datamaskinen tar dette trekket hver gang; «Hint» oppgir multiplumet som skal trekkes fra, og forklarer betingelsen for forholdet; hvis det største tallet nettopp er et helt multiplum av det minste, minner hintet deg på å trekke rett ned til 0 og vinne. Antall hint: Lett 3, Normal 2, Vanskelig 1.'
     ]
   },
   'goofspiel': {
@@ -30496,6 +34778,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Budgivningskrig (Goofspiel, rent strategiskt kortspel): varje spelare har budkort 1..N, och pris-korten 1..N blandas och vänds upp ett per runda. Varje runda lägger båda sidor i hemlighet ett oanvänt budkort: högsta budet vinner rundans prissumma, vid lika får ingen poäng, och använda kort kastas. Efter N rundor vinner den med högst totalsumma; oavgjort räknas inte som vinst. Svårighetsgrad: Lätt N=5 / 3 ledtrådar / datorn bjuder slumpmässigt; Normal N=7 / 2 ledtrådar / datorn bjuder det kort som ligger närmast rundans prisvärde; Svår N=9 / 1 ledtråd / datorn bjuder det kort som ligger närmast ”rundans pris × summan av egna kvarvarande budkort ÷ summan av kvarvarande priser”',
       'Styrning: på din tur trycker du på en knapp ”Bjud N” för att lägga budet; sedan visas vad du och datorn bjöd i rundan, vem som vann priset och aktuell ställning. Om det inte är sista rundan trycker du på ”Nästa runda” för att vända upp nästa priskort. Prisens ordning och ordningen de vänds upp i är slumpmässiga; använda budkort kastas direkt. Ledtrådsknappen föreslår, utifrån dina återstående kort och summan av återstående priser, det mest värdefulla kortet att bjuda den här rundan (varje användning kostar en ledtråd). ”Starta om” börjar om och blandar om priskorten.',
       'Liten strategi: du måste bjuda högre än datorn för att få priset, och vid lika får ingen poäng. Högt värderade priser är värda höga bud, men stora kort tar slut: om du räknar med att förlora rundan kan du lägga ditt minsta kort för att begränsa förlusten och spara de stora till större priser; omvänt kan du, när du genomskådat datorns mönster, ta priset med det minsta kort som slår datorns bud med ett steg. Datorn bjuder bara utifrån offentlig information (rundans pris, summan av återstående priser och sina egna återstående kort) och ser aldrig ditt val den här rundan; ledtråden ger också bara råd utifrån dina egna återstående kort och avslöjar inte datorns hemliga bud.'
+    ],
+    da: [
+      'Budkrig (Goofspiel, rent strategispil med kort): Hver spiller har budkort 1..N, og præmiekortene 1..N blandes og vendes én pr. runde. Hver runde lægger begge parter hemmeligt ét ubrugt budkort: den højeste bud vinder rundens præmiepoint, uafgjort giver ingen point til nogen, og brugte budkort kasseres. Efter N runder vinder den med flest point; uafgjort tæller ikke som sejr. Sværhedsgrad: Let N=5 / 3 hint / computeren byder tilfældigt; Normal N=7 / 2 hint / computeren byder kortet tættest på rundens præmieværdi; Svær N=9 / 1 hint / computeren byder dét kort, der ligger tættest på »rundens præmie × summen af egne resterende budkort ÷ summen af resterende præmier«.',
+      'Sådan gør du: Når det er din tur, trykker du på en »byd N«-knap for at byde; derefter vises det, hvad du og computeren bød i runden, hvem der vandt præmien, og den aktuelle stilling. Hvis det ikke er sidste runde, trykker du på »næste runde« for at vende det næste præmiekort. Præmiekortenes rækkefølge efter størrelse og rækkefølgen, de vendes i, er tilfældige; brugte budkort kasseres. Hint-knappen foreslår det kort, der er mest værd at byde i denne runde, ud fra dine resterende kort og summen af de resterende præmier (hvert hint bruger ét hint). »Start forfra« starter forfra og blander præmiekortene igen.',
+      'Lille strategi: Du skal byde højere end computeren for at få præmien; uafgjort giver ingen point til nogen. Præmier med høj værdi er værd at byde højt på, men store kort bliver der færre og færre af: hvis du forventer at tabe runden til computeren, kan du med fordel spille dit mindste kort for at begrænse tabet og gemme de store kort til større præmier; omvendt kan du, når du har gennemskuet computerens mønster, snuppe en præmie med det mindste kort, der lige præcis slår dens bud med én. Computeren byder kun ud fra offentlig information (rundens præmie, summen af resterende præmier, egne resterende kort) og kigger ikke på dit valg i denne runde; hintene giver også kun forslag ud fra dine egne resterende kort og afslører ikke, hvad computeren hemmeligt byder.'
+    ],
+    nb: [
+      'Budkrig (Goofspiel, rent strategispill med kort): Hver spiller har budkort 1..N, og premiekortene 1..N stokkes og vendes én per runde. Hver runde legger begge parter hemmelig én ubrukt budkort: høyeste bud vinner rundens premiepoeng, uavgjort gir ingen poeng til noen, og brukte budkort kastes. Etter N runder vinner den med høyest poengsum; uavgjort teller ikke som seier. Vanskelighetsgrad: Lett N=5 / 3 hint / datamaskinen byr tilfeldig; Normal N=7 / 2 hint / datamaskinen byr kortet nærmest rundens premieverdi; Vanskelig N=9 / 1 hint / datamaskinen byr det kortet som ligger nærmest «rundens premie × summen av egne gjenværende budkort ÷ summen av gjenværende premier».',
+      'Slik gjør du: Når det er din tur, trykker du på en «by N»-knapp for å by; deretter vises det hva du og datamaskinen bød i runden, hvem som vant premien, og den aktuelle stillingen. Hvis det ikke er siste runde, trykker du på «neste runde» for å vende det neste premiekortet. Premiekortenes rekkefølge etter størrelse og rekkefølgen de vendes i, er tilfeldig; brukte budkort kastes. Hint-knappen foreslår det kortet som er mest verdt å by i denne runden, ut fra de gjenværende kortene dine og summen av de gjenværende premiene (hvert hint bruker ett hint). «Start på nytt» starter på nytt og stokker premiekortene igjen.',
+      'Liten strategi: Du må by høyere enn datamaskinen for å få premien; uavgjort gir ingen poeng til noen. Premiere med høy verdi er verdt å by høyt på, men store kort blir det færre og færre av: hvis du forventer å tape runden til datamaskinen, kan du med fordel spille det minste kortet ditt for å begrense tapet og spare de store kortene til større premier; omvendt kan du, når du har gjennomskuet mønsteret til datamaskinen, sikre deg en premie med det minste kortet som så vidt slår budet dens med én. Datamaskinen byr bare ut fra offentlig informasjon (rundens premie, summen av gjenværende premier, egne gjenværende kort) og kikker ikke på valget ditt i denne runden; hintene gir også bare forslag ut fra dine egne gjenværende kort og avslører ikke hva datamaskinen hemmelig byr.'
     ]
   },
   'hearts': {
@@ -30568,6 +34860,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hearts (variant utan kortbyte): 4 spelare (du + 3 datorer), 52 kort, 13 var, totalt 13 stick. I varje stick lägger var och en ett kort och måste följa färgen på första kortet; saknar du färgen får du kasta valfritt kort. Varje hjärter kostar 1 straffpoäng och spader dam 13 straffpoäng; lägre straffpoäng är bättre.',
       'Särskilda regler: spelaren som har ♣2 inleder första sticket med ♣2; i första sticket får man inte spela hjärter eller spader dam (utom om bara straffkort återstår på hand). Hjärter får spelas som utspel först efter att de en gång kastats och därmed ”brutits” (har du bara hjärter kvar är det tillåtet). Om samma person samlar ihop alla 13 hjärter och spader dam (ursprungliga 26 poäng) utlöses ”alla tretton”: personen får 0 poäng och övriga tre får 26 poäng var.',
       'Styrning och poäng: högst upp visas aktuellt sticknummer, dina löpande straffpoäng och antalet ledtrådar. Du kan bara trycka på kort på din tur: lila kort är lagliga att spela, grå kort är just nu otillåtna (till exempel för att du måste följa färg). ”Ledtråd” föreslår vilket kort du ska spela den här turen med samma strategi som den svåra datorn och förklarar varför (följa färg, kasta eller spela ut); antal: lätt 3 / normal 2 / svår 1. ”Dela om” delar ut korten på nytt. Efter 13 stick vinner den med lägst straffpoäng, och delad lägsta plats räknas också som klarat; poäng = max(20, 100 − 5 × dina slutliga straffpoäng). Datorn spelar bara utifrån sin egen hand och öppen information och tjuvkikar inte på dina kort.'
+    ],
+    da: [
+      'Hjerter (Hearts, variant uden videregivelse): 4 spillere (dig + 3 computere), 52 kort, 13 kort til hver og i alt 13 stik. I hvert stik lægger hver spiller ét kort, og man skal følge farven, der blev spillet ud; har man ikke den farve, må man kaste et vilkårligt kort. Hver hjerter giver 1 strafpoint, spar dame giver 13; jo færre strafpoint, jo bedre.',
+      'Særlige regler: Den spiller, der har ♣2, spiller ♣2 ud til første stik; i første stik må der ikke spilles hjerter eller spar dame (undtagen når man kun har strafpointkort tilbage). Hjerter må først spilles ud, når de er blevet »brudt« ved at være kastet én gang (hvis du kun har hjerter tilbage, er det tilladt). Hvis samme spiller samler alle 13 hjerter og spar dame (de oprindelige 26 point), udløses »at samle alle tretten«: vedkommende får 0 point, og de tre andre får 26 point hver.',
+      'Styring og point: Øverst vises aktuel stiknummer, dine løbende strafpoint og antal hint. Du kan kun trykke på kort, når det er din tur: lyse lilla kort er lovlige at spille, grå kort kan du ikke spille lige nu (du skal følge den udspillede farve osv.). »Hint« foreslår med samme strategi som den svære computer, hvilket kort du bør spille i denne hånd, og forklarer hvorfor (følge, kaste af eller spille ud); antal: Let 3 / Normal 2 / Svær 1. »Start forfra« giver nye kort. Efter 13 stik vinder den med færrest strafpoint, og delt laveste tæller også som gennemført; score = max(20, 100 − 5 × dine endelige strafpoint). Computeren spiller kun ud fra sin egen hånd og de offentlige kort, den kigger ikke i dine kort.'
+    ],
+    nb: [
+      'Hjerter (Hearts, variant uten overføring): 4 spillere (du + 3 datamaskiner), 52 kort, 13 kort til hver og i alt 13 stikk. I hvert stikk legger hver spiller ett kort, og man må følge fargen som ble spilt ut; har man ikke den fargen, kan man kaste et vilkårlig kort. Hver hjerter gir 1 straffpoeng, spardame gir 13; jo færre straffpoeng, jo bedre.',
+      'Spesielle regler: Spilleren med ♣2 spiller ♣2 ut i første stikk; i første stikk kan man ikke spille hjerter eller spardame (unntatt når man bare har straffpoengkort igjen). Hjerter kan først spilles ut etter at de er blitt »brutt« ved å bli kastet én gang (hvis du bare har hjerter igjen, er det tillatt). Hvis samme spiller samler alle 13 hjerterne og spardame (de opprinnelige 26 poengene), utløses »å samle alle tretten«: vedkommende får 0 poeng, og de tre andre får 26 poeng hver.',
+      'Styring og poeng: Øverst vises aktuelt stikknummer, dine løpende straffpoeng og antall hint. Du kan bare trykke på kort når det er din tur: lyse lilla kort er lovlige å spille, grå kort kan du ikke spille akkurat nå (du må følge den utspilte fargen osv.). «Hint» foreslår med samme strategi som den vanskelige datamaskinen hvilket kort du bør spille i denne hånden, og forklarer hvorfor (følge, kaste eller spille ut); antall: Lett 3 / Normal 2 / Vanskelig 1. «Start på nytt» deler ut nye kort. Etter 13 stikk vinner den med færrest straffpoeng, og delt laveste teller også som klart; poengsum = max(20, 100 − 5 × dine endelige straffpoeng). Datamaskinen spiller bare ut fra sin egen hånd og de offentlige kortene, den kikker ikke i kortene dine.'
     ]
   },
   'kayles': {
@@ -30640,6 +34942,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Regler: en rad med 13 käglor, numrerade 1..13 från vänster till höger. Du och datorn turas om: varje tur får du slå ner 1 kägla som står kvar, eller 2 intilliggande käglor som står kvar (ligger en redan fallen kägla emellan är de inte intilliggande). Den som slår ner den sista käglan vinner – inga remier och inget annat sätt att få poäng.',
       'Styrning och svårighetsgrad: på din tur listas alla lagliga drag nedan: en kägla ”Slå 5” eller ett intilliggande par ”Slå 8+9”, tryck för att utföra. Högst upp visas antal fallna käglor, vems tur det är och antalet ledtrådar; ”Ledtråd” ger det bästa draget enligt den svåra nivåns exakta analys och förklarar det; ”Starta om” börjar om. Lätt dator spelar helt slumpmässigt (3 ledtrådar); Normal dator är girig: finns ett intilliggande par slår den ner det vänstraste paret, annars den vänstraste enskilda käglan (2 ledtrådar); Svår dator och ledtrådar använder Sprague–Grundy-värden (1 ledtråd).',
       'Strategi och poäng: dela upp käglorna som står i sammanhängande segment; för ett segment med längden n finns ett fast SG-värde g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Hela ställningens SG-värde är XOR-summan av segmentens g-värden. XOR 0 är en ”förlorande ställning”: den som står inför 0 förlorar till slut om motståndaren spelar felfritt. Starten med 13 käglor har SG-värdet 1, så förstaspelaren har vinnande drag – att slå ner kägla 3, 5, 7, 9 eller 11 lämnar 0 till motståndaren (den svåra ledtråden väljer den vänstraste, 3). Försök efter varje drag lämna xor 0 till motståndaren; finns inget sådant drag väljer du det som ger motståndaren lägst xor. Vinst ger 100 poäng och förlust 20 poäng.'
+    ],
+    da: [
+      'Reglerne: En række på 13 kegler, nummereret 1..13 fra venstre mod højre. Du og computeren skiftes til at slå: hver gang kan du vælte 1 kegle, der stadig står, eller 2 tilstødende kegler, der stadig står (står der en væltet kegle imellem, er de ikke tilstødende). Den, der vælter den sidste kegle, vinder — der er hverken uafgjort eller andre måder at få point på.',
+      'Styring og sværhedsgrad: Når det er din tur, vises alle lovlige slag nederst: enkeltkegle »vælt 5« eller tilstødende par »vælt 8+9«; tryk én gang for at udføre. Øverst vises antal væltede kegler, aktuel tur og antal hint; »Hint« giver det bedste slag ud fra den svære analyses eksakte beregning og forklarer hvorfor; »Start forfra« starter forfra. På Let spiller computeren helt tilfældigt (3 hint); på Normal er computeren grådig: findes der to tilstødende kegler, vælter den parret længst til venstre, ellers den ene kegle længst til venstre (2 hint); på Svær bruger computeren og hintene Sprague–Grundy-værdier (1 hint).',
+      'Strategi og point: Del de kegler, der stadig står, op i sammenhængende afsnit. For et afsnit med længden n findes en fast SG-værdi g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Hele stillingens SG-værdi er XOR-summen (xor) af afsnittenes g-værdier. XOR-sum 0 er en »taberstilling«: står man over for 0, taber man til sidst, hvis modstanderen ikke laver fejl. Ved start har de 13 kegler SG-værdien 1, så den, der starter, har et vindende træk — at vælte kegle 3, 5, 7, 9 eller 11 efterlader 0 til modstanderen (det svære hint vælger den 3. kegle længst til venstre). Efter hvert træk skal du forsøge at efterlade xor 0 til modstanderen; findes der ikke sådan et træk, vælger du det træk, der giver modstanderen den mindste xor. Sejr giver 100 point, nederlag giver 20 point.'
+    ],
+    nb: [
+      'Reglene: En rad på 13 bowlingkjegler, nummerert 1..13 fra venstre mot høyre. Du og datamaskinen bytter på å kaste: hver gang kan du velte 1 kjegle som fortsatt står, eller 2 tilstøtende kjegler som fortsatt står (står det en felt kjegle mellom, er de ikke tilstøtende). Den som velter den siste kjeglen, vinner — det finnes verken uavgjort eller andre måter å få poeng på.',
+      'Styring og vanskelighetsgrad: Når det er din tur, listes alle lovlige kast nederst: enkeltkjegle «velte 5» eller tilstøtende par «velte 8+9», trykk én gang for å utføre. Øverst vises antall veltede kjegler, aktuell tur og antall hint; «Hint» gir det beste trekket ut fra den vanskelige analysens eksakte beregning og forklarer hvorfor; «Start på nytt» starter på nytt. På Lett spiller datamaskinen helt tilfeldig (3 hint); på Normal er datamaskinen grådig: finnes det to tilstøtende kjegler, velter den paret lengst til venstre, ellers den ene kjeglen lengst til venstre (2 hint); på Vanskelig bruker datamaskinen og hintene Sprague–Grundy-verdier (1 hint).',
+      'Strategi og poeng: Del kjeglene som fortsatt står, opp i sammenhengende segmenter. For et segment med lengden n finnes en fast SG-verdi g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Hele stillingens SG-verdi er XOR-summen (xor) av segmentenes g-verdier. XOR-sum 0 er en «tapsposisjon»: står man overfor 0, taper man til slutt hvis motstanderen ikke gjør feil. Ved start har de 13 kjeglene SG-verdien 1, så den som begynner, har et vinnende trekk — å velte kjegle 3, 5, 7, 9 eller 11 etterlater 0 til motstanderen (det vanskelige hintet velger den 3. kjeglen lengst til venstre). Etter hvert trekk skal du prøve å etterlate xor 0 til motstanderen; finnes det ikke et slikt trekk, velger du trekket som gir motstanderen den minste xoren. Seier gir 100 poeng, tap gir 20 poeng.'
     ]
   },
   'chopsticks': {
@@ -30712,6 +35024,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Regler: båda sidor har två händer, som från början har 1 finger var. Ni turas om: anfall – rör vid en av motståndarens levande händer med en av dina levande händer; din hands fingrar adderas till den träffade handen, och når den 5 eller mer dör den och blir 0; dela – när båda händerna lever får du fördela om det totala antalet fingrar till två händer med minst 1 och högst 4 var (till exempel kan 2+2 delas till 1+3 och 2+3 till 1+4), men ett resultat som är identiskt med nuvarande räknas inte som ett drag. En död hand kan inte anfalla, inte bli träffad och inte återupplivas genom delning. Den som har båda händerna döda förlorar; draget som dödar båda motståndarens händer vinner genast. Om samma ställning (samma sida att spela, alla fyra händer identiska) uppträder en tredje gång blir det oavgjort.',
       'Styrning och svårighetsgrad: på din tur listas alla lagliga drag nedan: A→B betyder att din hand A slår motståndarens hand B, ⇄x+y betyder att dela upp i x och y; tryck på knappen för att utföra. Högst upp visas båda sidornas fingerantal (0 = död hand), vems tur det är och antalet ledtrådar. Lätt dator väljer ett slumpmässigt lagligt drag (3 ledtrådar); Normal dator är girig: kan den döda en av motståndarens händer prioriterar den att döda den mest värdefulla (så att summan av motståndarens kvarvarande händer blir minst), annars följer den en fast ordning (först anfall, sedan dela, lägre värden först; 2 ledtrådar); Svår nivå och ledtrådar använder fullständig exakt baklängesanalys av vinst och förlust (1 ledtråd). ”Ledtråd” förklarar om motståndaren är dödsdömd eller fortfarande kan vinna efter draget; ”Starta om” börjar om.',
       'Strategi och poäng: alla 225 lagliga ställningar (varje spelares två händer sorterade från minsta till största, värden 0–4) delas in i vinnande eller förlorande, och några teoretiska remier finns inte: 160 vinnande och 65 förlorande. Startställningen (1,1) mot (1,1) är förlorande: förstaspelaren har bara draget 1→1, varefter motståndaren har ett vinnande svar – därför vinner den svåra datorn när den börjar; vill du uppleva en vinst kan du välja Normal eller Lätt dator. Huvudidén: försök varje gång lämna en förlorande ställning till motståndaren, och i en förlorande ställning väljer du det mest envisa draget. Vinst ger 100 poäng, förlust eller remi efter trefaldig upprepning ger 20 poäng.'
+    ],
+    da: [
+      'Reglerne: Begge parter har to hænder, og hver hånd starter med 1. I skift: Angreb — berør en af modstanderens levende hænder med en af dine levende hænder; den berørte hånd lægger din hånds antal fingre til, og når den når 5 eller derover, dør den og bliver 0; Split — når begge hænder er levende, kan du omfordele det samlede antal fingre i to hænder, der hver har mindst 1 og højst 4 (f.eks. 2+2 → 1+3, 2+3 → 1+4); et resultat, der er identisk med det nuværende, tæller ikke som et træk. Døde hænder kan hverken angribe, angribes eller genoplives ved at splitte. Den, der har begge hænder døde, taber; det træk, der dræber begge modstanderens hænder, vinder med det samme. Hvis samme stilling (samme part har turen, alle fire hænder identiske) optræder for tredje gang, er det remis.',
+      'Styring og sværhedsgrad: Når det er din tur, vises alle lovlige træk nederst: A→B betyder, at du bruger din A-hånd til at slå modstanderens B-hånd, og ⇄x+y betyder split i x og y; tryk på knappen for at udføre. Øverst vises begge parters fingerantal (0 = død hånd), aktuel tur og antal hint. På Let vælger computeren et tilfældigt lovligt træk (3 hint); på Normal er computeren grådig: kan den slå én af modstanderens hænder ihjel, dræber den først den med højest værdi (så modstanderens resterende sum bliver mindst mulig), ellers følger den en fast rækkefølge (først angreb, så split, mindste værdier først) (2 hint); på Svær og i hintene bruges fuldstændig eksakt tilbageregning af sejr/nederlag (1 hint). »Hint« forklarer, om modstanderen er dømt til at tabe eller stadig kan vinde efter dette træk; »Start forfra« starter forfra.',
+      'Strategi og point: Alle 225 lovlige stillinger (hver spillers to hænder sorteret fra mindst til størst, værdier 0–4) kan inddeles i vinder- eller taberstillinger, og der findes ingen teoretisk remis: 160 vinderstillinger og 65 taberstillinger. Åbningen (1,1) mod (1,1) er en taberstilling: den, der starter, har kun 1→1, hvorefter modstanderen har et vindende svar — så den svære computer vinder, når den starter; vil du opleve en sejr, kan du vælge Normal eller Let computer. Nøgleidéen: forsøg hver gang at efterlade en taberstilling til modstanderen; i taberstillinger vælger du det mest genstridige træk. Sejr giver 100 point; nederlag eller remis efter tredobbelt gentagelse giver 20 point.'
+    ],
+    nb: [
+      'Reglene: Begge parter har to hender, og hver hånd starter med 1. På skift: Angrep — berør en av motstanderens levende hender med en av dine levende hender; den berørte hånden legger til antallet fingre på hånden din, og når den når 5 eller mer, dør den og blir 0; Splitt — når begge hender er levende, kan du omfordele det samlede antallet fingre i to hender som hver har minst 1 og høyst 4 (for eksempel 2+2 → 1+3, 2+3 → 1+4); et resultat som er identisk med det nåværende, teller ikke som et trekk. Døde hender kan verken angripe, angripes eller gjenopplives ved å splitte. Den som har begge hendene døde, taper; trekket som dreper begge motstanderens hender, vinner med en gang. Hvis samme stilling (samme part har turen, alle fire hender identiske) opptrer for tredje gang, er det remis.',
+      'Styring og vanskelighetsgrad: Når det er din tur, listes alle lovlige trekk nederst: A→B betyr at du bruker A-hånden din til å slå motstanderens B-hånd, og ⇄x+y betyr splitt i x og y; trykk på knappen for å utføre. Øverst vises begge parters fingerantall (0 = død hånd), aktuell tur og antall hint. På Lett velger datamaskinen et tilfeldig lovlig trekk (3 hint); på Normal er datamaskinen grådig: hvis den kan slå én av motstanderens hender i hjel, dreper den først den med høyest verdi (slik at motstanderens gjenværende sum blir minst mulig), ellers følger den en fast rekkefølge (først angrep, så splitt, minste verdier først) (2 hint); på Vanskelig og i hintene brukes fullstendig eksakt baklengsberegning av seier/tap (1 hint). «Hint» forklarer om motstanderen er dømt til å tape eller fortsatt kan vinne etter dette trekket; «Start på nytt» starter på nytt.',
+      'Strategi og poeng: Alle 225 lovlige stillinger (hver spillers to hender sortert fra minst til størst, verdier 0–4) kan deles inn i vinner- eller tapsposisjoner, og det finnes ingen teoretisk remis: 160 vinnerposisjoner og 65 tapsposisjoner. Åpningen (1,1) mot (1,1) er en tapsposisjon: den som begynner, har bare 1→1, hvoretter motstanderen har et vinnende svar — så den vanskelige datamaskinen vinner når den begynner; vil du oppleve en seier, kan du velge Normal eller Lett datamaskin. Nøkkelideen: prøv hver gang å etterlate en tapsposisjon til motstanderen; i tapsposisjoner velger du trekket som er mest gjenstridig. Seier gir 100 poeng; tap eller remis etter tredobbelt gjentakelse gir 20 poeng.'
     ]
   },
   'treblecross': {
@@ -30809,6 +35131,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Regler: 12 rutor i rad (numrerade 1–12 från vänster till höger). Två spelare turas om att skriva X i tomma rutor – båda skriver X, och en använd ruta får inte användas igen. Den som efter sitt drag får tre X i rad (XXX) vinner genast. Innan alla 12 rutor fyllts måste en trippel uppstå (den längsta uppställningen utan trippel är 8 X plus 4 tomma rutor), så det finns inga remier i spelet.',
       'Styrning och svårighetsgrad: på din tur trycker du på valfri tom ruta med siffra för att placera X; efter draget visar rutan X. Högst upp visas antal gjorda drag, vems tur det är och antalet ledtrådar; ”Ledtråd” ger det exakta draget enligt den svåra nivåns analys och förklarar varför; ”Starta om” börjar om. Lätt dator placerar X slumpmässigt (3 ledtrådar); Normal dator vinner genast om den kan göra tre i rad, annars väljer den helst den ruta efter vilken motståndaren har minst antal rutor för omedelbar trippel (2 ledtrådar); Svår nivå använder exakt baklängesanalys av W/L/D (vinst/förlust/oavgjort) för alla 4096 tillstånd av de 12 rutorna och vinner snabbast möjligt när den kan vinna, medan den i förlorande läge väljer det drag som drar ut längst (1 ledtråd).',
       'Strategi och poäng: eftersom båda spelarna skriver X i samma rad är det att lämna en ruta där motståndaren kan göra XXX nästa drag detsamma som att skänka bort segern. Det exakta resultatet för en tom rad med 12 rutor är att förstaspelaren förlorar och andraspelaren vinner (med optimalt spel tar partiet 6 drag): vilken ruta förstaspelaren än väljer har andraspelaren ett vinnande svar. Spelar du som förstaspelare på Svår nivå visar ledtråden det mest envisa draget; vill du uppleva den vinnande strategin kan du ta andradraget (eller låta Normal eller Lätt dator börja). Vinst ger 100 poäng, förlust eller remi ger 20 poäng.'
+    ],
+    da: [
+      'Reglerne: 12 felter i en række (nummereret 1–12 fra venstre mod højre). De to spillere skiftes til at skrive X i tomme felter — begge skriver X, og brugte felter kan ikke bruges igen. Den, der efter sit træk får tre felter på stribe i vandret række til at være X (XXX), vinder med det samme. Inden alle 12 felter er fyldt, må der nødvendigvis opstå tre X\'er på stribe (det længste, man kan fylde uden tre på stribe, er 8 X\'er plus 4 tomme felter), så der er ingen remis.',
+      'Styring og sværhedsgrad: Når det er din tur, trykker du på et vilkårligt tomt felt med et tal for at sætte X; efter trækket viser feltet X. Øverst vises antal spillede træk, aktuel tur og antal hint; »Hint« giver et træk ud fra den svære analyses eksakte beregning og forklarer hvorfor; »Start forfra« starter forfra. På Let sætter computeren X tilfældigt (3 hint); på Normal vinder computeren med det samme, hvis den kan lave tre på stribe, ellers vælger den helst det felt, hvor modstanderen efterfølgende har færrest felter, der giver øjeblikkelig tre på stribe (2 hint); på Svær bruges eksakt W/L/D-tilbageregning over alle 4096 tilstande for de 12 felter, og den vinder hurtigst muligt, når den kan vinde, og vælger ellers det træk, der trækker nederlaget længst ud (1 hint).',
+      'Strategi og point: Fordi begge skriver X i samme række, svarer det til at give sejren væk at efterlade modstanderen et tomt felt, hvor vedkommende i næste træk kan lave XXX. Den eksakte analyse af det tomme bræt med 12 felter er, at den, der starter, taber, og den, der spiller som nr. to, vinder (optimalt spil slutter efter 6 træk): uanset hvilket felt den, der starter, vælger, har modstanderen et vindende svar. Spiller du med Svær og har første træk, peger hintet på det mest genstridige træk; vil du opleve den vindende idé, kan du vælge at spille som nr. to (eller lade Normal/Let starte). Sejr giver 100 point, nederlag eller remis giver 20 point.'
+    ],
+    nb: [
+      'Reglene: 12 ruter i en rad (nummerert 1–12 fra venstre mot høyre). De to spillerne bytter på å skrive X i tomme ruter — begge skriver X, og brukte ruter kan ikke brukes igjen. Den som etter trekket sitt får tre ruter på rad i vannrett retning til å være X (XXX), vinner med en gang. Før alle 12 rutene er fylt, må det nødvendigvis oppstå tre X-er på rad (det lengste man kan fylle uten tre på rad, er 8 X-er pluss 4 tomme ruter), så spillet ender ikke uavgjort.',
+      'Styring og vanskelighetsgrad: Når det er din tur, trykker du på en vilkårlig tom rute med et tall for å sette X; etter trekket viser ruten X. Øverst vises antall spilte trekk, aktuell tur og antall hint; «Hint» gir et trekk ut fra den vanskelige analysens eksakte beregning og forklarer hvorfor; «Start på nytt» starter på nytt. På Lett setter datamaskinen X tilfeldig (3 hint); på Normal vinner datamaskinen med en gang hvis den kan lage tre på rad, ellers velger den helst den ruten hvor motstanderen etterpå har færrest ruter som gir øyeblikkelig tre på rad (2 hint); på Vanskelig brukes eksakt W/L/D-baklengsberegning over alle 4096 tilstandene for de 12 rutene, og den vinner raskest mulig når den kan vinne, og velger ellers trekket som drøyer tapet lengst (1 hint).',
+      'Strategi og poeng: Siden begge skriver X i samme rad, er det å gi bort seieren å etterlate motstanderen en tom rute der hen i neste trekk kan lage XXX. Den eksakte analysen av det tomme brettet med 12 ruter er at den som begynner, taper, og den som spiller som nummer to, vinner (optimalt spill avsluttes etter 6 trekk): uansett hvilken rute den som begynner velger, har motstanderen et vinnende svar. Spiller du med Vanskelig og har første trekk, peker hintet på det mest gjenstridige trekket; vil du oppleve den vinnende ideen, kan du velge å spille som nummer to (eller la Normal/Lett begynne). Seier gir 100 poeng, tap eller remis gir 20 poeng.'
     ]
   },
   'grundy': {
@@ -30906,6 +35238,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Regler: från början finns bara en hög med 20 stenar. Två spelare turas om att välja en hög med minst 3 stenar och dela den i två högar med olika positiva heltal stenar (till exempel 3→1+2, 4→1+3 (inte 2+2), 5→1+4 eller 2+3, 20→9+11). Högar med 1 eller 2 stenar kan inte delas vidare; den som inte har någon hög kvar att dela förlorar. Spelet har inga remier och inget annat sätt att få poäng.',
       'Styrning och svårighetsgrad: högst upp visas alla högar som en rad block – siffran på blocket är antalet stenar och ju bredare block, desto större hög; nedanför visas aktuell SG-XOR-summa. På din tur listas alla lagliga delningar (till exempel ”20→9+11”) – tryck för att utföra; ”Ledtråd” ger det bästa draget enligt den svåra nivåns exakta analys och förklarar det; ”Starta om” börjar om. Lätt dator väljer en slumpmässig laglig delning (3 ledtrådar); Normal dator delar alltid den största högen och bryter bara ut 1 (till exempel 20→1+19, 12→1+11), deterministiskt (2 ledtrådar); Svår dator och ledtrådar använder exakta Sprague–Grundy-värden (1 ledtråd).',
       'Strategi och poäng: SG-värdet g(n) för en hög med n stenar är det minsta icke-negativa heltal som inte förekommer bland XOR-värdena av de två olika delar som n delas i: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; hela ställningens SG-värde = XOR av alla g(h). XOR 0 är en förlorande ställning (den som står inför 0 förlorar till slut om motståndaren spelar felfritt). Starten med 20 stenar har XOR 0: förstaspelaren förlorar, andraspelaren vinner, och efter alla 9 möjliga startdelningar är XOR inte 0 (8 ger 3 och 20→2+18 ger 4). Därför kan du på Svår nivå vinna säkert som andraspelare; som förstaspelare visar ledtråden det mest pålitliga envisa motståndet, eller så kan du byta till Normal/Lätt nivå eller låta datorn börja för att uppleva en vinst. Försök efter varje drag lämna XOR 0 till motståndaren; vid lika väljer Svår nivå den mer balanserade delningen. Vinst ger 100 poäng, förlust 20 poäng.'
+    ],
+    da: [
+      'Reglerne: I starten er der kun én bunke med 20 sten. De to spillere skiftes til at vælge en bunke med mindst 3 sten og dele den i to positive heltal, der er forskellige (f.eks. 3→1+2, 4→1+3 (ikke 2+2), 5→1+4 eller 2+3, 20→9+11). Bunker med 1 eller 2 sten kan ikke deles mere; den, der ikke har nogen bunke, der kan deles, taber. Spillet har ingen remis og ingen andre måder at få point på.',
+      'Styring og sværhedsgrad: Øverst viser en række felter alle bunker — tallet på feltet er antallet af sten, og jo bredere feltet er, jo større er bunken; nedenunder vises den aktuelle stillings SG-xor-sum. Når det er din tur, vises alle lovlige delinger nederst (f.eks. »20→9+11«), og du udfører ved at trykke én gang; »Hint« giver det bedste træk ud fra den svære analyses eksakte beregning og forklarer hvorfor; »Start forfra« starter forfra. På Let vælger computeren en tilfældig lovlig deling (3 hint); på Normal deler computeren altid den største bunke og deler kun ud 1 (f.eks. 20→1+19, 12→1+11), deterministisk (2 hint); på Svær bruger computeren og hintene eksakte Sprague–Grundy-værdier (1 hint).',
+      'Strategi og point: SG-værdien g(n) for en bunke med n sten er det mindste ikke-negative heltal, der ikke optræder som XOR-værdi af de to bunker, når n deles i to forskellige positive heltal: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; hele stillingens SG-værdi = XOR-summen af hver bunkes g(h). XOR-sum 0 er en taberstilling (står man over for 0, taber man til sidst, hvis modstanderen ikke laver fejl). Ved start har de 20 sten XOR-summen 0: den, der starter, taber, og den, der spiller som nr. to, vinder, og efter alle 9 mulige åbningsdelinger er XOR-summen ikke 0 (8 giver 3, og 20→2+18 giver 4). Så den svære computer, der spiller som nr. to, vinder sikkert; har den første træk, fortæller hintet dig den mest solide modstand, og du kan også skifte til Normal/Let eller lade computeren starte for at opleve en sejr. Efter hvert træk skal du forsøge at efterlade XOR-sum 0 til modstanderen; står det lige, vælger den svære computer den mest afbalancerede deling. Sejr giver 100 point, nederlag giver 20 point.'
+    ],
+    nb: [
+      'Reglene: I starten er det bare én haug med 20 steiner. De to spillerne bytter på å velge en haug med minst 3 steiner og dele den i to positive heltall som er forskjellige (for eksempel 3→1+2, 4→1+3 (ikke 2+2), 5→1+4 eller 2+3, 20→9+11). Hauger med 1 eller 2 steiner kan ikke deles mer; den som ikke har noen haug som kan deles, taper. Spillet har ingen remis og ingen andre måter å få poeng på.',
+      'Styring og vanskelighetsgrad: Øverst viser en rad ruter alle haugene — tallet på ruten er antallet steiner, og jo bredere ruten er, jo større er haugen; nedenfor vises den aktuelle stillingens SG-xor-sum. Når det er din tur, listes alle lovlige delinger nederst (for eksempel «20→9+11»), og du utfører ved å trykke én gang; «Hint» gir det beste trekket ut fra den vanskelige analysens eksakte beregning og forklarer hvorfor; «Start på nytt» starter på nytt. På Lett velger datamaskinen en tilfeldig lovlig deling (3 hint); på Normal deler datamaskinen alltid den største haugen og deler bare ut 1 (for eksempel 20→1+19, 12→1+11), deterministisk (2 hint); på Vanskelig bruker datamaskinen og hintene eksakte Sprague–Grundy-verdier (1 hint).',
+      'Strategi og poeng: SG-verdien g(n) for en haug med n steiner er det minste ikke-negative heltallet som ikke opptrer som XOR-verdi av de to haugene når n deles i to forskjellige positive heltall: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; hele stillingens SG-verdi = XOR-summen av hver haugs g(h). XOR-sum 0 er en tapsposisjon (står man overfor 0, taper man til slutt hvis motstanderen ikke gjør feil). Ved start har de 20 steinene XOR-sum 0: den som begynner, taper, og den som spiller som nummer to, vinner, og etter alle 9 mulige åpningsdelinger er XOR-summen ikke 0 (8 gir 3, og 20→2+18 gir 4). Så den vanskelige datamaskinen som spiller som nummer to, vinner sikkert; har den første trekk, forteller hintet deg den mest solide motstanden, og du kan også bytte til Normal/Lett eller la datamaskinen begynne for å oppleve en seier. Etter hvert trekk skal du prøve å etterlate XOR-sum 0 til motstanderen; står det likt, velger den vanskelige datamaskinen den mest balanserte delingen. Seier gir 100 poeng, tap gir 20 poeng.'
     ]
   },
   'pig': {
@@ -31003,6 +35345,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Regler: en tärning, målet är 100 poäng, och du och datorn turas om. På din tur väljer du ”Slå tärningen” eller ”Stanna”. Slår du 2–6 adderas värdet till rundans poäng och du får slå igen eller stanna när du vill; slår du 1 förloras hela rundans poäng och turen går över till datorn. Stanna: rundans poäng läggs permanent till din total; den som först når 100 poäng eller mer vinner, och det finns inga oavgjorda. Datorn slår och stannar automatiskt beroende på svårighetsgrad och följer samma regel att 1 nollställer poängen.',
       'Styrning och svårighetsgrad: högst upp visas din och datorns totalpoäng, vems tur det är och återstående ledtrådar; i mitten visar den stora tärningen senaste slaget och nedanför står ”Rundans poäng”. På din tur trycker du på ”Slå tärningen” för att slå en gång eller ”Stanna” för att ta hem poängen (du kan inte stanna vid 0 poäng i rundan); ”Ledtråd” ger råd om att slå eller stanna med en förklaring; ”Starta om” börjar om. Datorns tre nivåer använder sina egna stoppgränser: Lätt stannar vid ≥10 poäng i rundan (3 ledtrådar); Normal vid ≥15 (2 ledtrådar); Svår vid ≥20 (1 ledtråd); räcker rundans poäng för att nå 100 totalt stannar den alltid.',
       'Strategi och poäng: varje slag ger 1 med sannolikheten 1/6 och nollställer då alla poäng som samlats under rundan; den förväntade poängökningen per slag är (2+3+4+5+6)/6 = 3.33 poäng (vid 1 är ökningen 0 för det slaget, utan hänsyn till förlusten av rundans sparade poäng; om 1 inte slås är medelvärdet för de fem sidorna 2–6 villkorat 4 poäng). Ledtråden utgår från stoppgränsen 20 poäng: har du ≥20 poäng i rundan, eller är totalen plus rundans poäng redan ≥100, råder den dig att stanna; annars råder den dig att slå igen och säger hur många poäng du saknar till 20. Lätt nivå stannar tidigt och får poäng långsamt; Svår nivå har en gräns närmare optimum och vinner oftare i längden (kontroll med 400 partier och fast slump: Svår mot Lätt cirka 73.5%, Svår mot Normal 60%, Normal mot Lätt 68.8%). Vinst ger 100 poäng, förlust 20 poäng; varje parti är slumpmässigt och oberoende, och ”Starta om” eller ett nytt parti börjar om från början.'
+    ],
+    da: [
+      'Reglerne: Én terning, målet er 100 point, og du og computeren skiftes til at spille. Når det er din tur, kan du vælge »kast terning« eller »stop og gem«. Kaster du 2–6, lægges øjnene til din turscore, og du kan kaste igen eller stoppe og gemme når som helst; kaster du 1, mister du hele turens score, og det bliver computerens tur. Stop og gem: turens score lægges permanent til din samlede score; den, der først når 100 point eller mere, vinder, og der er ingen remis. Computerens tur kaster/gemmer automatisk efter sværhedsgraden og følger samme regel om, at 1 nulstiller.',
+      'Styring og sværhedsgrad: Øverst vises din og computerens samlede score, hvis tur det er, og de resterende hint; den store terning i midten viser det seneste kast, og nedenunder står »turens score«. Når det er din tur, trykker du på »kast terning« for at kaste én gang og på »stop og gem« for at gemme (du kan ikke gemme ved 0 point i turen); »Hint« giver et råd om at kaste eller gemme med en begrundelse; »Start forfra« starter forfra. De tre computerniveauer beslutter efter deres egen stoppegrænse: Let gemmer ved ≥10 point i turen (3 hint); Normal gemmer ved ≥15 point (2 hint); Svær gemmer ved ≥20 point (1 hint); hvis turens score er nok til at nå 100 i alt, gemmer den altid.',
+      'Strategi og point: Hvert kast har 1/6 sandsynlighed for at give 1, som nulstiller alle point, du har samlet i turen; den forventede gevinst i øjne pr. kast er (2+3+4+5+6)/6 = 3,33 point (ved 1 er gevinsten i det kast 0, og tabet af turens opsparede point er ikke regnet med; hvis man ikke slår 1, er gennemsnittet af de fem sider 2–6 betinget 4 point). Hintet giver råd efter stoppegrænsen på 20 point: ved ≥20 point i turen, eller hvis samlet score plus turens point allerede er ≥100, anbefales det at gemme; ellers anbefales det at kaste igen, og du får at vide, hvor mange point der mangler til 20. Let gemmer tidligt og scorer langsomt; Sværs stoppegrænse ligger tættere på det optimale og vinder oftere i det lange løb (fast tilfældighedstal, 400 spil: Svær mod Let ca. 73,5 %, Svær mod Normal 60 %, Normal mod Let 68,8 %). Sejr giver 100 point, nederlag giver 20 point; hvert spil er tilfældigt og uafhængigt, og start forfra eller spil igen begynder et nyt spil.'
+    ],
+    nb: [
+      'Reglene: Én terning, målet er 100 poeng, og du og datamaskinen bytter på å spille. Når det er din tur, kan du velge «kast terning» eller «stopp og før». Kaster du 2–6, legges øynene til turpoengsummen, og du kan kaste igjen eller stoppe og føre når som helst; kaster du 1, mister du hele turpoengsummen, og det blir datamaskinens tur. Stopp og før: turpoengsummen legges permanent til den samlede poengsummen; den første som når 100 poeng eller mer, vinner, og det finnes ingen uavgjort. Datamaskinens tur kaster/fører automatisk etter vanskelighetsgraden og følger samme regel om at 1 nullstiller.',
+      'Styring og vanskelighetsgrad: Øverst vises din og datamaskinens samlede poengsum, hvem sin tur det er, og de gjenstående hintene; den store terningen i midten viser det siste kastet, og nedenfor står «turpoengsummen». Når det er din tur, trykker du på «kast terning» for å kaste én gang og på «stopp og før» for å føre (du kan ikke føre ved 0 poeng i turen); «Hint» gir et råd om å kaste eller føre med en begrunnelse; «Start på nytt» starter på nytt. De tre datamaskinnivåene bestemmer etter sin egen stoppgrense: Lett fører ved ≥10 poeng i turen (3 hint); Normal fører ved ≥15 poeng (2 hint); Vanskelig fører ved ≥20 poeng (1 hint); hvis turpoengsummen er nok til å nå 100 til sammen, fører den alltid.',
+      'Strategi og poeng: Hvert kast har 1/6 sannsynlighet for å gi 1, som nullstiller alle poengene du har samlet i turen; den forventede gevinsten i øyne per kast er (2+3+4+5+6)/6 = 3,33 poeng (ved 1 er gevinsten i det kastet 0, og tapet av turens oppsparte poeng er ikke regnet med; hvis man ikke slår 1, er gjennomsnittet av de fem sidene 2–6 betinget 4 poeng). Hintet gir råd etter stoppgrensen på 20 poeng: ved ≥20 poeng i turen, eller hvis samlet poengsum pluss turens poeng allerede er ≥100, anbefales det å føre; ellers anbefales det å kaste igjen, og du får vite hvor mange poeng som mangler til 20. Lett fører tidlig og scorer langsomt; Vanskeligs stoppgrense ligger nærmere det optimale og vinner oftere i det lange løp (fast tilfeldighetstall, 400 spill: Vanskelig mot Lett ca. 73,5 %, Vanskelig mot Normal 60 %, Normal mot Lett 68,8 %). Seier gir 100 poeng, tap gir 20 poeng; hvert spill er tilfeldig og uavhengig, og start på nytt eller spill igjen begynner et nytt spill.'
     ]
   },
   'pente': {
@@ -31100,6 +35452,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Regler: ett 9×9-bräde (kolumner A–I från vänster till höger, rader 1–9 uppifrån och ner); du spelar svart och börjar, datorn spelar vitt och gör andra draget. Varje drag placerar du en pjäs på en tom ruta, och efter placeringen flyttas pjäserna inte. Efter draget: om det i horisontell, vertikal eller diagonal riktning finns exakt två intilliggande motståndarpjäser direkt bredvid din nya pjäs, och på andra sidan av dessa två finns en av dina pjäser, så fångas de två och tas bort direkt. Ett drag kan fånga flera par i olika riktningar eller på båda sidor om samma linje (bara par som har direkt samband med den nyplacerade pjäsen räknas, inga kedjereaktioner). Du vinner genom att få fem av dina egna pjäser i rad horisontellt, vertikalt eller diagonalt; att sammanlagt fånga 5 par (10 pjäser) ger också omedelbar vinst. Om alla 81 rutor fylls utan att någon sida får fem i rad och båda har fångat färre än 5 par blir det oavgjort.',
       'Styrning och svårighetsgrad: högst upp visas hur många par du och datorn har fångat, vems tur det är och återstående ledtrådar; på 9×9-brädet i mitten är ● dina svarta pjäser, ○ datorns vita pjäser och · tomma rutor. På din tur trycker du på valfri tom ruta för att placera en pjäs; datorn gör sedan sitt drag automatiskt. ”Ledtråd” ger ett förslag med en förklaring och ”Starta om” börjar om från början. Datorn har tre nivåer: Lätt gör bara en 1-lagers egenvärdering (tittar bara på sina egna linjer och fångstvinster och kan missa försvar); Normal gör en 2-lagers α-β-sökning och blockerar dina omedelbara vinstpunkter; Svår gör en 4-lagers α-β-sökning och utvärderar mönster (öppen fyra, halvöppen fyra, öppen trea, fångstpar med mera), tar initiativet, blockerar hot och letar efter dubbelhot. AI:n läser bara det offentliga brädet och fuskar inte; alla nivåer tar en omedelbar vinst när den finns.',
       'Strategi och poäng: fem i rad är huvudvägen, medan fångster är sättet att bryta motståndarens linjer och bygga en andra väg till seger – att fånga 5 par ger lika omedelbar vinst som fem i rad. Vanliga punkter: ett drag som bildar en öppen fyra (fyra i rad med öppna rutor i båda ändar) går nästan inte att försvara; att skapa ett ”dubbelhot” (där nästa drag har två vinstpunkter samtidigt) slår en motståndare som bara kan blockera en; har motståndaren en fyra måste du först blockera dennes omedelbara vinstpunkt eller lösa upp den genom fångst; fångst fungerar bara mot exakt två intilliggande motståndarpjäser – tre sammanhängande motståndarpjäser kan inte fångas. Ledtråden prioriterar så här: ① drag som vinner genast (fem i rad eller 5 fångade par); ② drag som skapar ett dubbelhot när motståndaren inte har någon omedelbar vinst; ③ drag som blockerar alla motståndarens omedelbara vinstpunkter (annars varnar den för att det är svårt att stoppa); ④ drag som fångar ett par; ⑤ i övriga fall en offensiv punkt enligt 1-lagersvärdering. Poäng: vinst 100 poäng, oavgjort 40 poäng, förlust 20 poäng; starta om eller spela igen börjar från början.'
+    ],
+    da: [
+      'Reglerne: 9×9-bræt (kolonner A–I fra venstre mod højre, rækker 1–9 oppefra og ned); du spiller sort og starter, computeren spiller hvid som nr. to. Hvert træk placerer du én sten på et tomt felt, og efter placeringen kan sten ikke flyttes. Efter placeringen: hvis der i en vandret, lodret eller diagonal linje ligger præcis to tilstødende modstandersten umiddelbart ved din nye sten, og der på den anden side af de to ligger endnu en af dine sten, bliver de to fanget og fjernet med det samme; ét træk kan fange flere par i forskellige retninger eller på begge sider af samme linje (der afregnes kun par, der direkte har med den nye sten at gøre, ingen kædereaktioner). Du vinder ved at få fem af dine egne sten på stribe i vandret, lodret eller diagonal retning, eller ved at fange i alt 5 par (10 sten) med det samme. Hvis alle 81 felter fyldes, uden at nogen af parterne får fem på stribe, og begge har fanget færre end 5 par, er det remis.',
+      'Styring og sværhedsgrad: Øverst vises dit og computerens antal fangede par, aktuel tur og resterende hint; på 9×9-brættet i midten er ● dine sorte sten, ○ computerens hvide sten og · tomme felter. Når det er din tur, trykker du på et vilkårligt tomt felt for at placere en sten; computeren placerer derefter automatisk sin sten. »Hint« giver et forslag med begrundelse, og »Start forfra« starter forfra. Tre computerniveauer: Let laver kun en 1-lags egennyttevurdering (ser kun på egne rækker og fangstgevinster og kan overse forsvar); Normal laver en 2-lags α-β-søgning og blokerer dine øjeblikkelige sejrsfelter; Svær laver en 4-lags α-β-søgning og vurderer mønstre (åben fire, tvungen fire, åben tre, fangede par osv.), tager initiativet, blokerer trusler og leder efter dobbelttrusler. AI\'en læser kun det offentlige bræt og snyder ikke; alle niveauer tager en øjeblikkelig sejr, hvis den findes.',
+      'Strategi og point: Fem på stribe er hovedvejen, og fangster er midlet til at ødelægge modstanderens rækker og opbygge en anden vej til sejr — at fange 5 par vinder lige så øjeblikkeligt som fem på stribe. Almindelige hovedpunkter: at placere en sten, så der opstår en åben fire (fire på stribe med begge ender åbne), er næsten umuligt at forsvare; at skabe en »dobbelt-trussel« (et træk, der samtidig giver to sejrsfelter i næste træk) kan slå en modstander, der kun kan blokere ét sted; har modstanderen fire på stribe, må du først blokere vedkommendes øjeblikkelige sejrsfelt eller neutralisere det med en fangst; fangster virker kun på præcis to tilstødende modstandersten — tre sammenhængende modstandersten kan ikke fanges. Hintet prioriterer således: ① felter, der vinder med det samme (fem på stribe eller 5 fangede par); ② felter, der skaber en dobbelttrussel, når modstanderen ikke har en øjeblikkelig sejr; ③ felter, der blokerer alle modstanderens øjeblikkelige sejrsfelter (ellers advares der om, at det er svært at stoppe); ④ felter, hvor der kan fanges; ⑤ i øvrigt et offensivt hovedpunkt ud fra en 1-lags vurdering. Point: sejr 100 point, remis 40 point, nederlag 20 point; start forfra eller spil igen begynder et nyt spil.'
+    ],
+    nb: [
+      'Reglene: 9×9-brett (kolonner A–I fra venstre mot høyre, rader 1–9 ovenfra og ned); du spiller svart og begynner, datamaskinen spiller hvit som nummer to. Hvert trekk plasserer du én stein på en tom rute, og etter plasseringen kan steiner ikke flyttes. Etter plasseringen: hvis det i en vannrett, loddrett eller diagonal linje ligger nøyaktig to tilstøtende motstandersteiner rett ved den nye steinen din, og det på den andre siden av de to ligger enda en av dine steiner, blir de to fanget og fjernet med en gang; ett trekk kan fange flere par i forskjellige retninger eller på begge sider av samme linje (det gjøres bare opp par som direkte har med den nye steinen å gjøre, ingen kjedereaksjoner). Du vinner ved å få fem av dine egne steiner på rad i vannrett, loddrett eller diagonal retning, eller ved å fange i alt 5 par (10 steiner) med en gang. Hvis alle 81 rutene fylles uten at noen av partene får fem på rad, og begge har fanget færre enn 5 par, er det remis.',
+      'Styring og vanskelighetsgrad: Øverst vises ditt og datamaskinens antall fangede par, aktuell tur og gjenstående hint; på 9×9-brettet i midten er ● dine svarte steiner, ○ datamaskinens hvite steiner og · tomme ruter. Når det er din tur, trykker du på en vilkårlig tom rute for å plassere en stein; datamaskinen plasserer deretter automatisk steinen sin. «Hint» gir et forslag med begrunnelse, og «Start på nytt» starter på nytt. Tre datamaskinnivåer: Lett gjør bare en 1-lags egennyttevurdering (ser bare på egne rader og fangstgevinster og kan overse forsvar); Normal gjør et 2-lags α-β-søk og blokkerer dine øyeblikkelige vinneruter; Vanskelig gjør et 4-lags α-β-søk og vurderer mønstre (åpen fire, tvungen fire, åpen tre, fangede par osv.), tar initiativet, blokkerer trusler og leter etter dobbelttrusler. AI-en leser bare det offentlige brettet og jukser ikke; alle nivåer tar en øyeblikkelig seier hvis den finnes.',
+      'Strategi og poeng: Fem på rad er hovedveien, og fangster er middelet til å ødelegge motstanderens rader og bygge opp en annen vei til seier — å fange 5 par vinner like øyeblikkelig som fem på rad. Vanlige hovedpunkter: å plassere en stein slik at det oppstår en åpen fire (fire på rad med begge ender åpne) er nesten umulig å forsvare; å skape en «dobbelttrussel» (et trekk som samtidig gir to vinneruter i neste trekk) kan slå en motstander som bare kan blokkere ett sted; har motstanderen fire på rad, må du først blokkere vedkommendes øyeblikkelige vinnerute eller nøytralisere den med en fangst; fangster virker bare på nøyaktig to tilstøtende motstandersteiner — tre sammenhengende motstandersteiner kan ikke fanges. Hintet prioriterer slik: ① ruter som vinner med en gang (fem på rad eller 5 fangede par); ② ruter som skaper en dobbelttrussel når motstanderen ikke har en øyeblikkelig seier; ③ ruter som blokkerer alle motstanderens øyeblikkelige vinneruter (ellers advares det om at det er vanskelig å stoppe); ④ ruter hvor det kan fanges; ⑤ ellers et offensivt hovedpunkt ut fra en 1-lags vurdering. Poeng: seier 100 poeng, remis 40 poeng, tap 20 poeng; start på nytt eller spill igjen begynner et nytt spill.'
     ]
   },
   'ataxx': {
@@ -31197,6 +35559,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Regler: Ataxx spelas på ett 7×7-bräde med en pjäs i varje hörn: vit står uppe till vänster (A1) och nere till höger (G7), svart uppe till höger (G1) och nere till vänster (A7). Du spelar svart och börjar, datorn spelar vitt. Varje tur måste du flytta en av dina pjäser och välja ett av två alternativ: ① klona – flytta till en angränsande tom ruta (horisontellt, vertikalt eller diagonalt, Tjebysjovavstånd 1), pjäsen på ursprungsrutan står kvar, vilket ger en pjäs extra; ② hoppa – flytta till en ruta exakt två steg bort (horisontellt, vertikalt, diagonalt eller som en riddare, Tjebysjovavstånd 2), ursprungsrutan töms och antalet pjäser förblir detsamma. Målet måste vara tomt. Efter landningen vänds alla angränsande fiendepjäser inom de 8 rutorna runt målet genast till din färg; bara fiendepjäser intill landningsrutan vänds, och fiendepjäser intill ursprungsrutan påverkas inte.',
       'Styrning och svårighetsgrad: högst upp visas båda sidornas pjäsantal, vems tur det är och återstående ledtrådar; på 7×7-brädet i mitten är ● dina svarta pjäser, ○ datorns vita pjäser och · tomma rutor. På din tur trycker du först på din svarta pjäs för att välja den och sedan på målrutan; du kan också trycka direkt på en tom ruta, och systemet klonar då i första hand med en angränsande svart pjäs och hoppar annars med en svart pjäs två rutor bort. ”Ledtråd” föreslår en ruta med en förklaring och ”Starta om” börjar om. Datorn har tre nivåer: Lätt gör en 1-lagers intuitiv värdering (väger pjässtyrka och vinsten av vändningar och kan bli motspelad); Normal gör en 2-lagers α-β-sökning; Svår gör en 3-lagers α-β-sökning och värderar pjässtyrka, hörn- och kantvärde, rörlighet och risken att bli utsatt. AI:n läser bara det offentliga brädet och fuskar inte.',
       'Strategi och poäng: den med flest pjäser vinner, så varje drag måste räkna ut ”pjässkillnaden” – att vända en fiendepjäs svänger skillnaden med 2, kloning ger en extra pjäs, medan hopp inte ökar antalet och ofta används för att ta viktiga punkter eller vända flera pjäser på en gång. Hörn och kanter är svårare att omringa och fungerar som stabila fästen; står det tätt med fiendepjäser runt landningsrutan kan du vända många på en gång. Men akta dig: om din pjäs hamnar intill en tom ruta där motståndaren kan spela kan nästa drag vända tillbaka en hel grupp – lägg därför inte pjäser på hög nära motståndaren och expandera hellre från säkra håll. Saknas lagliga drag går turen automatiskt vidare; spelet slutar när brädet är fullt eller när båda sidor saknar drag: flest pjäser vinner och lika antal ger oavgjort. Poäng: vinst 100 poäng, oavgjort 40 poäng, förlust 20 poäng; ledtrådarna anger orsaken i ordningen ”slutdrag som genast säkrar segern → landningsruta som vänder flest och mest fördelaktigt → klona för att expandera → hoppa för att ta punkter”.'
+    ],
+    da: [
+      'Reglerne: Ataxx spilles på et 7×7-bræt med én brik i hvert hjørne: hvid har øverste venstre hjørne (A1) og nederste højre hjørne (G7), sort har øverste højre hjørne (G1) og nederste venstre hjørne (A7). Du spiller sort og starter, computeren spiller hvid. Hvert træk skal du flytte én af dine brikker og vælge mellem to muligheder: ① Klon — flyt til et tilstødende tomt felt (vandret, lodret eller diagonalt, Chebyshev-afstand 1); brikken på udgangsfeltet bliver stående, så du reelt får én brik mere; ② Spring — flyt til et felt præcis to felter væk (vandret, lodret, diagonalt eller som en springer, Chebyshev-afstand 2); udgangsfeltet bliver tomt, og antallet af brikker er uændret. Landingsfeltet må ikke allerede have en brik. Efter placeringen bliver alle tilstødende fjendtlige brikker inden for de 8 felter omkring landingsfeltet straks vendt til din farve; kun fjendtlige brikker, der er tilstødende til landingsfeltet, vendes, mens fjendtlige brikker ved siden af udgangsfeltet ikke påvirkes.',
+      'Styring og sværhedsgrad: Øverst vises begge parters antal brikker, aktuel tur og resterende hint; på 7×7-brættet i midten er ● dine sorte brikker, ○ computerens hvide brikker og · tomme felter. Når det er din tur, trykker du først på din egen sorte brik for at vælge den og derefter på det tomme målfelt; du kan også trykke direkte på et tomt felt, og systemet vil foretrække at klone med en tilstødende sort brik og ellers springe med en sort brik to felter væk. »Hint« giver et foreslået træk med begrundelse, og »Start forfra« starter forfra. Tre computerniveauer: Let laver en 1-lags intuitiv vurdering (vægter brikstyrke og vendegevinster og kan blive slået af et modtræk); Normal laver en 2-lags α-β-søgning; Svær laver en 3-lags α-β-søgning og vurderer brikstyrke, hjørneværdi, mobilitet og eksponeringsrisiko. AI\'en læser kun det offentlige bræt og snyder ikke.',
+      'Strategi og point: Den med flest brikker vinder, så hvert træk skal man regne »brikforskellen« klart ud — at vende én fjendtlig brik svarer til at brikforskellen svinger med 2 brikker, et klon giver desuden én brik ekstra, og et spring øger ikke antallet af brikker og bruges ofte til at sikre vigtige punkter eller vende flere brikker på én gang. Hjørner og kanter er sværere at omringe og er faste højborge; er der tæt med fjendtlige brikker omkring landingsfeltet, kan man vende mange på én gang. Men pas på: hvis din brik efter placeringen ligger tæt på et tomt felt, hvor modstanderen kan spille, kan næste træk vende en hel flok tilbage — undgå at stable brikker omkring modstanderen, og udvid hellere fra sikre retninger. Har du ingen lovlig bevægelse, går turen automatisk videre; spillet slutter, når brættet er fyldt, eller når begge parter ikke har nogen brik, de kan flytte: den med flest brikker vinder, og lige mange giver remis. Point: sejr 100 point, remis 40 point, nederlag 20 point; hintet giver begrundelser i rækkefølgen »afsluttende træk, der straks sikrer sejren → det landingsfelt, der vender flest og er mest fordelagtigt → klon for at udvide → spring for at sikre punkter«.'
+    ],
+    nb: [
+      'Reglene: Ataxx spilles på et 7×7-brett med én brikke i hvert hjørne: hvit har øverste venstre hjørne (A1) og nederste høyre hjørne (G7), svart har øverste høyre hjørne (G1) og nederste venstre hjørne (A7). Du spiller svart og begynner, datamaskinen spiller hvit. Hvert trekk skal du flytte én av brikkene dine og velge mellom to muligheter: ① Klon — flytt til en tilstøtende tom rute (vannrett, loddrett eller diagonalt, Chebyshev-avstand 1); brikken på utgangsruten blir stående, så du reelt får én brikke mer; ② Hopp — flytt til en rute nøyaktig to ruter unna (vannrett, loddrett, diagonalt eller som en springer, Chebyshev-avstand 2); utgangsruten blir tom, og antallet brikker er uendret. Landingsruten må ikke allerede ha en brikke. Etter plasseringen blir alle tilstøtende fiendtlige brikker innenfor de 8 rutene rundt landingsruten straks snudd til fargen din; bare fiendtlige brikker som er tilstøtende til landingsruten, snus, mens fiendtlige brikker ved siden av utgangsruten ikke påvirkes.',
+      'Styring og vanskelighetsgrad: Øverst vises begge parters antall brikker, aktuell tur og gjenstående hint; på 7×7-brettet i midten er ● dine svarte brikker, ○ datamaskinens hvite brikker og · tomme ruter. Når det er din tur, trykker du først på din egen svarte brikke for å velge den og deretter på den tomme målruten; du kan også trykke direkte på en tom rute, og systemet vil foretrekke å klone med en tilstøtende svart brikke og ellers hoppe med en svart brikke to ruter unna. «Hint» gir et foreslått trekk med begrunnelse, og «Start på nytt» starter på nytt. Tre datamaskinnivåer: Lett gjør en 1-lags intuitiv vurdering (vekter brikkestyrke og gevinster ved å snu brikker og kan bli motsvart); Normal gjør et 2-lags α-β-søk; Vanskelig gjør et 3-lags α-β-søk og vurderer brikkestyrke, hjørneverdi, mobilitet og eksponeringsrisiko. AI-en leser bare det offentlige brettet og jukser ikke.',
+      'Strategi og poeng: Den med flest brikker vinner, så hvert trekk må man regne «brikkeforskjellen» klart ut — å snu én fiendtlig brikke tilsvarer at brikkeforskjellen svinger med 2 brikker, et klon gir dessuten én brikke ekstra, og et hopp øker ikke antallet brikker og brukes ofte til å sikre viktige punkter eller snu flere brikker på én gang. Hjørner og kanter er vanskeligere å omringe og er faste høyborger; er det tett med fiendtlige brikker rundt landingsruten, kan man snu mange på én gang. Men pass på: hvis brikken din etter plasseringen ligger tett på en tom rute der motstanderen kan spille, kan neste trekk snu en hel flokk tilbake — unngå å stable brikker rundt motstanderen, og utvid heller fra sikre retninger. Har du ingen lovlig bevegelse, går turen automatisk videre; spillet slutter når brettet er fullt eller når begge parter ikke har noen brikke de kan flytte: den med flest brikker vinner, og like mange gir remis. Poeng: seier 100 poeng, remis 40 poeng, tap 20 poeng; hintet gir begrunnelser i rekkefølgen «avsluttende trekk som straks sikrer seieren → landingsruten som snur flest og er mest fordelaktig → klon for å utvide → hopp for å sikre punkter».'
     ]
   },
   'gobblet': {
@@ -31294,6 +35666,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Regler: Gobblet Gobblers spelas på ett 3×3-bräde och båda sidor har 6 pjäser: 2 stora, 2 medelstora och 2 små, alla på hand från början. Du spelar rött och börjar, datorn spelar blått. Varje tur måste du göra exakt en åtgärd, ett av två alternativ: ① ta en av dina pjäser från handen och placera den på valfri tom ruta, eller täck över valfri pjäs som är mindre (motståndarens eller din egen; stor kan täcka medel eller liten, medel kan bara täcka liten, liten kan bara placeras på tom ruta); ② flytta en av dina synliga toppjäser på brädet till en annan tom ruta, eller över en mindre pjäs (även här får du täcka din egen eller motståndarens); om det ligger en pjäs under toppjäsen som flyttas bort blir den underliggande pjäsen genast synlig igen, och en synlig toppjäs tillhör den sida vars färg den visar. Du får inte täcka en pjäs av samma storlek eller större och inte hoppa över motståndarens tur.',
       'Styrning och svårighetsgrad: högst upp visas antalet synliga toppjäser för varje sida och vems tur det är; under rubriken ligger två rader handpjäser (röda för dig, blå för datorn) ordnade från störst till minst, och pjäser som redan använts blir blekare. På din tur: tryck på en pjäs som finns kvar på handen och sedan på målrutan på brädet för att placera den; eller tryck direkt på din egen toppjäs på brädet och sedan på målrutan för att flytta den (trycker du en gång till på den valda pjäsen avbryts valet). ”Ledtråd” markerar den föreslagna start- och målrutan och förklarar orsaken i en mening; ”Starta om” börjar ett nytt parti. Datorn har tre nivåer: Lätt gör bara en 1-lagers intuitiv värdering (kan bli motspelad); Normal gör en 2-lagers α-β-sökning; Svår gör en 3-lagers α-β-sökning. AI:n läser bara det offentliga brädet och båda spelarnas händer, är deterministisk, fuskar inte och ger inte bort pjäser med avsikt.',
       'Strategi och poäng: den som först får 3 av sina synliga toppjäser i rad, kolumn eller diagonal vinner genast; om båda sidor får tre i rad samtidigt efter ett drag vinner enligt den här spelens regler den sida som gjorde draget; om samma ställning (brädets staplar, båda händerna och vems tur det är helt identiska) uppträder en tredje gång blir det oavgjort. Stora pjäser är mäktigast men du har bara 2, så spara dem: de kan både täcka motståndarens viktigaste toppjäs och gömma dina egna små pjäser som reserv. Att flytta en toppjäs kan ändra tillhörigheten för två linjer samtidigt – tar du bort din toppjäs avslöjas pjäsen under, vilket kan visa en egen gömd pjäs som fullbordar en trea, eller visa en motståndarpjäs som hjälper motståndaren att få tre i rad, så titta noga på staplarna innan du flyttar. Placera små pjäser i mitten eller i hörnen som sonderingsdrag för att tvinga motståndaren att använda sina stora pjäser; håll samtidigt koll på motståndarens medelstora och stora pjäser på hand, så att din tvåa inte täcks av en större pjäs. Poäng: vinst 100 poäng, oavgjort 40 poäng, förlust 20 poäng.'
+    ],
+    da: [
+      'Reglerne: Gobblet Gobblers (en slags tre på stribe, hvor brikker kan sluge hinanden) spilles på et 3×3-bræt, og hver part har 6 brikker: 2 store, 2 mellemstore og 2 små, som alle ligger på hånden ved start. Du spiller rød og starter, computeren spiller blå. Hver tur skal du foretage præcis én handling og vælge mellem to muligheder: ① Tag en af dine brikker fra hånden og sæt den på et vilkårligt tomt felt eller oven på en vilkårlig brik, der er mindre end den (det kan være modstanderens eller din egen; en stor kan dække mellemstor eller lille, en mellemstor kan kun dække lille, og en lille kan kun sættes på et tomt felt); ② Flyt en af dine synlige topbrikker på brættet til et andet tomt felt eller oven på en mindre brik (igen kan den dække både din egen og modstanderens). Når en topbrik flyttes væk, kommer en eventuel brik nedenunder straks frem igen, og den synlige topbrik tilhører den spiller, hvis farve den viser. Du kan ikke dække en brik af samme størrelse eller en større, og du kan ikke springe din tur over.',
+      'Styring og sværhedsgrad: Øverst vises begge parters antal synlige topbrikker på brættet og aktuel tur; under titlen står to rækker håndbrikker (rød for dig, blå for computeren) ordnet fra stor til lille, og brugte brikker bliver blege. Når det er din tur: tryk på en brik, der stadig er på hånden, og derefter på målfeltet på brættet for at placere den; eller tryk direkte på din egen topbrik på brættet og derefter på målfeltet for at flytte den (tryk igen på den valgte brik for at annullere). »Hint« fremhæver et foreslået start- og landingsfelt og forklarer hvorfor med én sætning; »Start forfra« starter et nyt spil. Computeren har tre niveauer: Let laver kun en 1-lags intuitiv vurdering (kan blive slået af et modtræk); Normal laver en 2-lags α-β-søgning; Svær laver en 3-lags α-β-søgning. AI\'en læser kun det offentlige bræt og begge parters håndbrikker, er deterministisk, snyder ikke og giver ikke brikker væk med vilje.',
+      'Strategi og point: Den, der først får 3 af sine egne synlige topbrikker på stribe i vandret, lodret eller diagonal retning, vinder med det samme; hvis et træk resulterer i, at begge parter samtidig har tre på stribe, vinder den part, der udførte trækket, efter dette spils regler; hvis samme stilling (bunkerne på brættet, begge parters håndbrikker og hvis tur det er fuldstændig identisk) optræder for tredje gang, er det remis. Store brikker er de stærkeste, men du har kun 2, så brug dem med omhu: de kan dække modstanderens vigtige topbrik og også skjule dine egne små brikker til senere. At flytte en topbrik kan ændre ejerskabet af to linjer på én gang — flytter du din egen topbrik væk, afsløres det nedenunder, hvilket kan blotte din egen skjulte brik, så den fuldender en stribe, eller afsløre en modstanderbrik og hjælpe modstanderen med at danne stribe, så kig grundigt på bunkerne før du placerer. Sæt små brikker i midten eller i hjørnerne som fælder og tving modstanderen til at bruge store brikker; hold samtidig øje med mellem- og store brikker på modstanderens hånd, så din egen toer på stribe ikke bliver dækket af en større brik. Point: sejr 100 point, remis 40 point, nederlag 20 point.'
+    ],
+    nb: [
+      'Reglene: Gobblet Gobblers (en slags tre på rad der brikker kan sluke hverandre) spilles på et 3×3-brett, og hver part har 6 brikker: 2 store, 2 mellomstore og 2 små, som alle ligger på hånden ved start. Du spiller rød og begynner, datamaskinen spiller blå. Hver tur skal du gjøre nøyaktig én handling og velge mellom to muligheter: ① Ta en av brikkene dine fra hånden og sett den på en vilkårlig tom rute eller oppå en vilkårlig brikke som er mindre enn den (det kan være motstanderens eller din egen; en stor kan dekke mellom eller liten, en mellomstor kan bare dekke liten, og en liten kan bare settes på en tom rute); ② Flytt en av de synlige toppbrikkene dine på brettet til en annen tom rute eller oppå en mindre brikke (igjen kan den dekke både din egen og motstanderens). Når en toppbrikke flyttes bort, kommer en eventuell brikke under straks frem igjen, og den synlige toppbrikken tilhører spilleren hvis farge den viser. Du kan ikke dekke en brikke av samme størrelse eller en større, og du kan ikke hoppe over turen din.',
+      'Styring og vanskelighetsgrad: Øverst vises begge parters antall synlige toppbrikker på brettet og aktuell tur; under tittelen står to rader håndbrikker (rød for deg, blå for datamaskinen) ordnet fra stor til liten, og brukte brikker blir bleke. Når det er din tur: trykk på en brikke som fortsatt er på hånden, og deretter på målruten på brettet for å plassere den; eller trykk direkte på din egen toppbrikke på brettet og deretter på målruten for å flytte den (trykk igjen på den valgte brikken for å avbryte). «Hint» uthever et foreslått start- og landingspunkt og forklarer hvorfor med én setning; «Start på nytt» starter et nytt spill. Datamaskinen har tre nivåer: Lett gjør bare en 1-lags intuitiv vurdering (kan bli motsvart); Normal gjør et 2-lags α-β-søk; Vanskelig gjør et 3-lags α-β-søk. AI-en leser bare det offentlige brettet og begge parters håndbrikker, er deterministisk, jukser ikke og gir ikke bort brikker med vilje.',
+      'Strategi og poeng: Den som først får 3 av sine egne synlige toppbrikker på rad i vannrett, loddrett eller diagonal retning, vinner med en gang; hvis et trekk resulterer i at begge parter samtidig har tre på rad, vinner parten som utførte trekket, etter dette spillets regler; hvis samme stilling (haugene på brettet, begge parters håndbrikker og hvem sin tur det er fullstendig identisk) opptrer for tredje gang, er det remis. Store brikker er de sterkeste, men du har bare 2, så bruk dem med omhu: de kan dekke motstanderens viktige toppbrikke og også skjule dine egne små brikker til senere. Å flytte en toppbrikke kan endre eierskapet av to linjer på én gang — flytter du din egen toppbrikke bort, avsløres det under, noe som kan blottlegge din egen skjulte brikke så den fullfører en rad, eller avsløre en motstanderbrikke og hjelpe motstanderen med å danne rad, så sjekk haugene nøye før du plasserer. Sett små brikker i midten eller i hjørnene som feller og tving motstanderen til å bruke store brikker; hold samtidig øye med mellomstore og store brikker på motstanderens hånd, så din egen toer på rad ikke blir dekket av en større brikke. Poeng: seier 100 poeng, remis 40 poeng, tap 20 poeng.'
     ]
   },
   'liars_dice': {
@@ -31391,6 +35773,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Regler: Lögnarnas tärning är ett tvåspelarspel i bluff med tärningar där du och datorn börjar med 5 tärningar var. I början av varje runda slår båda sidorna sina kvarvarande tärningar och gömmer dem, så du ser bara dina egna värden (1 är inte joker utan räknas som vanligt värde). På din tur kan du bjuda eller syna: ett bud är ett påstående att minst q av alla tärningar på bordet visar f (f från 1 till 6); nästa bud måste vara högre än det föregående – antingen större antal, eller samma antal med högre värde. Att syna innebär att ifrågasätta föregående bud: båda sidor visar alla tärningar och räknar det totala antalet av det värdet; når antalet upp till det bjudna antalet står budet kvar och utmanaren förlorar 1 tärning; räcker det inte faller budet och budgivaren förlorar 1 tärning. Den sida som förlorar alla sina tärningar förlorar spelet.',
       'Styrning och svårighetsgrad: högst upp visas hur många tärningar varje sida har kvar, i mitten ser du dina tärningar (datorns tärningar är dolda till synen och visas vid avslöjandet); ”Aktuellt bud” visar det högsta budet hittills. På din tur justerar du kombinationen med ”Antal −/＋” och ”Värde −/＋” och trycker på ”Bjud” för att skicka budet; vill du utmana trycker du på ”Syna”. Efter avslöjandet läser du resultatet och trycker på ”Nästa runda” för att fortsätta; ”Starta om” börjar om. Ledtråden beräknar sannolikheten att budet håller utifrån dina tärningar och föreslår om du ska syna eller höja, med antal begränsat av svårighetsgraden (lätt 3, normal 2, svår 1). Datorns tre nivåer: Lätt synar mer sällan och höjer med slump; Normal uppskattar sannolikheten och synar bara under cirka 38%; Svår synar under cirka 50% och föredrar höjningar med god chans och tillräcklig press. Datorn använder bara sina egna tärningar, båda sidornas antal tärningar och offentliga bud – den tjuvkikar aldrig på dina tärningar.',
       'Strategi och poäng: nyckeln till budgivningen är sannolikhet och psykologi – ju fler av ett visst värde du har på hand, desto säkrare är det att bjuda det; höjer motståndaren plötsligt kraftigt kan det betyda att motståndaren verkligen har många sådana, eller att det är en bluff. Räkna innan du synar: om motståndarens bjudna antal minus dina egna tärningar av det värdet fortfarande överstiger datorns kvarvarande tärningar är det garanterat en lögn – syna direkt; omvänt, om budet kräver att nästan alla motståndarens tärningar visar det värdet är det också värt att syna. Bjud inte alltid det värde du har flest av; byt ibland värde eller höj antalet för att göra det svårare för datorn att läsa din hand; men höjningen får aldrig överstiga det totala antalet tärningar på bordet, och vid samma antal måste du bjuda ett högre värde. Spelets regler: du bjuder först i runda 1, och därefter börjar förloraren av föregående runda; 1 är inte joker; inga oavgjorda. Utfall: vinst 100 poäng, förlust 20 poäng.'
+    ],
+    da: [
+      'Reglerne: Løgnerterning er et bluffspil med terninger for to personer, og du og computeren starter med 5 terninger hver. Ved starten af hver runde kaster begge deres resterende terninger og skjuler dem; du kan kun se dine egne øjne (1 er ikke en joker, men tæller som et almindeligt øje). Når det er din tur, kan du byde eller åbne: et bud påstår, at der blandt alle terninger på bordet er mindst q terninger med øjnene f (f fra 1 til 6); næste bud skal være større end det forrige — enten flere terninger eller samme antal med højere øjne. At åbne er at betvivle det sidste bud: begge viser alle deres terninger frem, og man tæller, hvor mange terninger med det øje der er i alt; når antallet er mindst lige så stort som buddet, står buddet, og den, der betvivler, mister 1 terning; er der færre, holder buddet ikke, og den, der bød, mister 1 terning. Den part, der mister alle sine terninger, taber spillet.',
+      'Styring og sværhedsgrad: Øverst vises begge parters resterende terninger, i midten dine terningøjne (computerens terninger er skjulte indtil en åbning, hvor de vises); »aktuelt bud« viser det hidtil højeste bud. Når det er din tur, justerer du kombinationen med »antal −/+« og »øjne −/+« og trykker på »byd« for at sende det; vil du betvivle, trykker du på »åbn«. Efter åbningen læser du resultatet og trykker på »næste runde« for at fortsætte; »Start forfra« starter forfra. Hintet beregner sandsynligheden for, at buddet holder, ud fra dine terninger og foreslår at åbne eller hæve buddet, med et antal brug, der afhænger af sværhedsgraden (Let 3, Normal 2, Svær 1). Tre computerniveauer: Let betvivler sjældent og hæver med tilfældighed; Normal vurderer sandsynligheden og betvivler først under ca. 38 %; Svær betvivler allerede under ca. 50 % og foretrækker hævninger, der både er sikre og lægger pres nok. Computeren bruger kun sine egne terninger, begge parters antal terninger og de offentlige bud og kigger ikke i dine terninger.',
+      'Strategi og point: Nøglen til budgivningen er sandsynlighed og psykologi — jo flere terninger med et bestemt øje du har på hånden, jo sikrere er det at byde på det; hæver modstanderen pludselig meget, kan det betyde, at vedkommende virkelig har mange af det øje, eller at det er en bluff. Før du åbner, kan du regne efter: hvis modstanderens bud minus dit eget antal af det øje stadig overstiger computerens resterende terninger, må det være et falsk bud, så åbn med det samme; omvendt, hvis det kræver, at næsten alle modstanderens terninger har det øje for at holde, er det også værd at åbne. Byd ikke altid på det øje, du har flest af; skift indimellem øje eller hæv antallet for at gøre det svært for computeren at læse dine skjulte terninger; men buddet må ikke overstige det samlede antal terninger på bordet, og ved samme antal skal man byde et højere øje. Regler i dette spil: I runde 1 byder du først, og derefter starter den, der tabte forrige runde, hver runde; 1 er ikke en joker; der er ingen remis. Sejr: 100 point, nederlag: 20 point.'
+    ],
+    nb: [
+      'Reglene: Løgnerterning er et bløffspill med terninger for to personer, og du og datamaskinen starter med 5 terninger hver. Ved starten av hver runde kaster begge de gjenværende terningene sine og skjuler dem; du kan bare se dine egne øyne (1 er ikke en joker, men teller som et vanlig øye). Når det er din tur, kan du by eller åpne: et bud påstår at det blant alle terningene på bordet er minst q terninger med øynene f (f fra 1 til 6); neste bud må være større enn det forrige — enten flere terninger eller samme antall med høyere øyne. Å åpne er å betvile det siste budet: begge viser alle terningene sine, og man teller hvor mange terninger med det øyet det er i alt; når antallet er minst like stort som budet, står budet, og den som betviler, mister 1 terning; er det færre, holder ikke budet, og den som bød, mister 1 terning. Parten som mister alle terningene sine, taper spillet.',
+      'Styring og vanskelighetsgrad: Øverst vises begge parters gjenværende terninger, i midten dine terningøyne (datamaskinens terninger er skjulte inntil en åpning, hvor de vises); «aktuelt bud» viser det hittil høyeste budet. Når det er din tur, justerer du kombinasjonen med «antall −/+» og «øyne −/+» og trykker på «by» for å sende det; vil du betvile, trykker du på «åpne». Etter åpningen leser du resultatet og trykker på «neste runde» for å fortsette; «Start på nytt» starter på nytt. Hintet beregner sannsynligheten for at budet holder, ut fra terningene dine, og foreslår å åpne eller heve budet, med et antall bruk som avhenger av vanskelighetsgraden (Lett 3, Normal 2, Vanskelig 1). Tre datamaskinnivåer: Lett betviler sjelden og hever med tilfeldighet; Normal vurderer sannsynligheten og betviler først under ca. 38 %; Vanskelig betviler allerede under ca. 50 % og foretrekker hevinger som både er trygge og legger nok press. Datamaskinen bruker bare sine egne terninger, begge parters antall terninger og de offentlige budene, og kikker ikke i terningene dine.',
+      'Strategi og poeng: Nøkkelen til budgivningen er sannsynlighet og psykologi — jo flere terninger med et bestemt øye du har på hånden, jo tryggere er det å by på det; hever motstanderen plutselig mye, kan det bety at vedkommende virkelig har mange av det øyet, eller at det er en bløff. Før du åpner, kan du regne etter: hvis motstanderens bud minus ditt eget antall av det øyet fortsatt overstiger datamaskinens gjenværende terninger, må det være et falskt bud, så åpne med en gang; omvendt, hvis det krever at nesten alle motstanderens terninger har det øyet for å holde, er det også verdt å åpne. By ikke alltid på det øyet du har flest av; bytt innimellom øye eller hev antallet for å gjøre det vanskelig for datamaskinen å lese de skjulte terningene dine; men budet kan ikke overstige det samlede antallet terninger på bordet, og ved samme antall må man by et høyere øye. Regler i dette spillet: I runde 1 byr du først, og deretter begynner den som tapte forrige runde, hver runde; 1 er ikke en joker; det er ingen remis. Seier: 100 poeng, tap: 20 poeng.'
     ]
   },
   'yote': {
@@ -31507,6 +35899,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Styrning och förklaring: genom att trycka på en tom ruta placerar du direkt en pjäs från handen; tryck först på din pjäs på brädet för att välja den och sedan på en angränsande tom ruta för att flytta ett steg, eller på en angränsande motståndarpjäs för att hoppa över den (rutan direkt bakom måste vara tom) och slå den; om ytterligare en pjäs ska tas bort efter hoppet ändras statusen på skärmen till ”Välj pjäs att ta bort”, och då avslutar ett tryck på valfri motståndarpjäs på brädet din tur och turen går över till datorn. ”Ledtråd” markerar med hjälp av sökning den föreslagna startrutan, målrutan och det extra borttagningsmålet och ger en kort förklaring; antalet beror på svårighetsgraden (lätt 3, normal 2, svår 1), och när ledtrådarna är slut ger knappen inga fler förslag. ”Starta om” börjar ett nytt parti. Datorns tre nivåer: Lätt gör bara en 1-lagers girig värdering och spelar ibland slumpmässigt; Normal gör en 2-lagers α-β-sökning; Svår gör en 3-lagers α-β-sökning med fångster sorterade först; alla tre nivåer läser bara det offentliga brädet och antalet pjäser på båda händerna, är lagliga, deterministiska och tjuvkikar inte.',
       'Strategi och poäng: det är den totala pjäsmängden (hand + bräde) som är styrkan – varje hoppfångst tar med sig två av motståndarens pjäser från brädet, så låt inte två pjäser stå på rad och bli en språngbräda för motståndaren, och var extra uppmärksam på tillfällen där motståndaren kan slå två pjäser i ett drag. Placera helst pjäserna nära mitten med tomma rutor mellan dem så att de kan röra sig; handen är reservtrupp, och om brädet är för trångt kan det löna sig att först flytta och justera positionen. När båda sidor har högst tre pjäser kvar slutar partiet omedelbart med oavgjort, så om du leder ska du undvika att båda sidorna tillsammans hamnar på tre eller färre pjäser; om samma ställning (bräde, båda händernas pjäser och vems tur det är helt identiska) uppträder en tredje gång blir det också oavgjort; en sida som saknar lagliga handlingar (tom hand och alla pjäser på brädet blockerade) förlorar. Att slå ut alla motståndarens 12 pjäser (inklusive de som ännu inte placerats från handen) är seger. Poäng: vinst 100 poäng, oavgjort 40 poäng, förlust 20 poäng.',
       'LAN-spel: skapa ett rum i lobbyn eller gå med i ett inom samma Wi-Fi; rumsvärden spelar lila och börjar, den som anslutit spelar bärnsten och gör andra draget; på sin tur placerar, flyttar eller hoppar och slår båda sidorna och väljer sedan den extra pjäsen att ta bort, och varje fullständig åtgärd synkroniseras automatiskt och tillämpas efter kontroll hos motspelaren; det finns stöd för paus/fortsätt, röstning om omstart, emoji-chatt, åskådarläge och delade repriser; ledtrådar fungerar även i LAN (beräknas utifrån din lokala färg), och resultatet räknas från ditt lokala perspektiv.'
+    ],
+    da: [
+      'Reglerne: Yoté er et traditionelt vestsafrikansk to-personers strategispil, der spilles på et bræt med 5 rækker × 6 kolonner. Hver part har 12 brikker, som alle ligger på hånden ved start, og brættet er tomt; du spiller lilla og starter, computeren spiller ravfarvet som nr. to. Hver tur skal du vælge én af tre handlinger: ① Placer — tag en brik fra hånden og sæt den på et vilkårligt tomt felt; ② Flyt — flyt en af dine brikker på brættet op, ned, til venstre eller til højre til et tilstødende tomt felt; ③ Hop og fang — lad en af dine brikker på brættet hoppe over en vandret eller lodret tilstødende modstanderbrik og lande på det tomme felt umiddelbart bagved; modstanderbrikken, der blev hoppet over, fjernes straks, og derefter skal du fjerne endnu en modstanderbrik fra brættet (ikke den, der lige blev fanget); er der ikke flere modstanderbrikker på brættet, springes dette trin over. Fangster er ikke obligatoriske; dette spil bruger enkelt hop (ingen kædehop), og der er ingen ekstra tur efter en fangst.',
+      'Styring og forklaring: Tryk på et tomt felt for at sætte en brik fra hånden; tryk først på din egen brik på brættet for at vælge den, og tryk derefter på et tilstødende tomt felt for at flytte et skridt, eller på en tilstødende modstanderbrik for at hoppe over den (feltet lige bagved skal være tomt) og fuldføre hop og fangst; skal der efter hoppet fjernes endnu en brik, skifter status på skærmen til »vælg brik, der skal fjernes«, og du afslutter turen ved at trykke på en vilkårlig modstanderbrik på brættet, hvorefter det bliver computerens tur. »Hint« bruger søgning til at fremhæve et foreslået startfelt, landingsfelt og ekstra fjernelsesmål og give én sætning som forklaring; antallet afhænger af sværhedsgraden (Let 3, Normal 2, Svær 1), og når de er brugt op, giver hint-knappen ikke flere forslag. »Start forfra« starter et nyt spil. Tre computerniveauer: Let laver kun en 1-lags grådig vurdering og flytter indimellem tilfældigt; Normal laver en 2-lags α-β-søgning; Svær laver en 3-lags α-β-søgning med fangster prioriteret først; alle tre niveauer læser kun det offentlige bræt og begge parters antal håndbrikker, spiller lovligt, deterministisk og kigger ikke i skjulte oplysninger.',
+      'Strategi og point: Det samlede antal brikker (hånd + bræt) er styrken — hvert hop og fangst tager to af modstanderens brikker på brættet med sig, så lad ikke to brikker stå tæt sammen på en lige linje som springbræt for modstanderen, og vær ekstra opmærksom på muligheden for, at modstanderen med ét træk kan fange to brikker. Når du placerer, skal du helst have brikkerne tæt på midten med tomme felter at gå på; hånden er reserven, og er brættet for fuldt, kan du med fordel først flytte lidt rundt på positionerne. Når begge parter har højst 3 brikker tilbage, er spillet straks remis, så når du er foran, skal du undgå, at begge parter falder ned til 3 brikker eller færre; hvis samme stilling (brættet, begge parters håndbrikker og hvem der har turen fuldstændig identisk) optræder for tredje gang, er det også remis; en part, der ikke har nogen lovlig handling (tom hånd og alle brikker på brættet blokeret), taber. Du vinder ved at fange alle modstanderens 12 brikker (inklusive dem, der endnu ikke er sat på brættet). Point: sejr 100 point, remis 40 point, nederlag 20 point.',
+      'LAN-flerspiller: På samme Wi-Fi opretter eller joiner man et rum i lobbyen; værten spiller lilla og starter, den, der joiner, spiller ravfarvet som nr. to; begge parter placerer, flytter eller hopper og fanger i deres egen tur og vælger målet for den ekstra fjernelse; hver komplet handling synkroniseres automatisk og anvendes, efter at modparten har valideret den; der understøttes pause/fortsæt, afstemning om at starte forfra, emoji-udbrud, tilskuertilstand og delte gennemspilninger; hint er også tilgængelige i LAN (beregnet ud fra din lokale farve), og LAN-resultater scores ud fra dit lokale synspunkt.'
+    ],
+    nb: [
+      'Reglene: Yoté er et tradisjonelt vestafrikansk topersoners strategispill som spilles på et brett med 5 rader × 6 kolonner. Hver part har 12 brikker, som alle ligger på hånden ved start, og brettet er tomt; du spiller lilla og begynner, datamaskinen spiller ravfarget som nummer to. Hver tur skal du velge én av tre handlinger: ① Plasser — ta en brikke fra hånden og sett den på en vilkårlig tom rute; ② Flytt — flytt en av brikkene dine på brettet opp, ned, til venstre eller til høyre til en tilstøtende tom rute; ③ Hopp og fang — la en av brikkene dine på brettet hoppe over en vannrett eller loddrett tilstøtende motstanderbrikke og lande på den tomme ruten rett bak; motstanderbrikken som ble hoppet over, fjernes straks, og deretter må du fjerne enda en motstanderbrikke fra brettet (ikke den som nettopp ble fanget); er det ikke flere motstanderbrikker på brettet, hoppes dette steget over. Fangster er ikke obligatoriske; dette spillet bruker enkelt hopp (ingen kjedede hopp), og det er ingen ekstra tur etter en fangst.',
+      'Styring og forklaring: Trykk på en tom rute for å sette en brikke fra hånden; trykk først på din egen brikke på brettet for å velge den, og trykk deretter på en tilstøtende tom rute for å flytte ett steg, eller på en tilstøtende motstanderbrikke for å hoppe over den (ruten rett bak må være tom) og fullføre hopp og fangst; skal det etter hoppet fjernes enda en brikke, skifter statusen på skjermen til «velg brikke som skal fjernes», og du avslutter turen ved å trykke på en vilkårlig motstanderbrikke på brettet, hvoretter det blir datamaskinens tur. «Hint» bruker søk til å utheve et foreslått startpunkt, landingspunkt og ekstra fjernelsesmål og gi én setning som forklaring; antallet avhenger av vanskelighetsgraden (Lett 3, Normal 2, Vanskelig 1), og når de er brukt opp, gir hint-knappen ikke flere forslag. «Start på nytt» starter et nytt spill. Tre datamaskinnivåer: Lett gjør bare en 1-lags grådig vurdering og flytter innimellom tilfeldig; Normal gjør et 2-lags α-β-søk; Vanskelig gjør et 3-lags α-β-søk med fangster prioritert først; alle tre nivåene leser bare det offentlige brettet og begge parters antall håndbrikker, spiller lovlig, deterministisk og kikker ikke i skjulte opplysninger.',
+      'Strategi og poeng: Det samlede antallet brikker (hånd + brett) er styrken — hvert hopp og hver fangst tar to av motstanderens brikker på brettet med seg, så la ikke to brikker stå tett sammen på en rett linje som sprangbrett for motstanderen, og vær ekstra oppmerksom på muligheten for at motstanderen med ett trekk kan fange to brikker. Når du plasserer, bør brikkene helst stå nær midten med tomme ruter å gå på; hånden er reserven, og er brettet for fullt, kan du med fordel først flytte litt rundt på posisjonene. Når begge parter har høyst 3 brikker igjen, er spillet straks remis, så når du leder, må du unngå at begge parter faller ned til 3 brikker eller færre; hvis samme stilling (brettet, begge parters håndbrikker og hvem som har turen, fullstendig identisk) opptrer for tredje gang, er det også remis; en part som ikke har noen lovlig handling (tom hånd og alle brikker på brettet blokkert), taper. Du vinner ved å fange alle motstanderens 12 brikker (inklusive dem som ennå ikke er satt på brettet). Poeng: seier 100 poeng, remis 40 poeng, tap 20 poeng.',
+      'LAN-flerspiller: På samme Wi-Fi oppretter eller blir man med i et rom i lobbyen; verten spiller lilla og begynner, den som blir med, spiller ravfarget som nummer to; begge parter plasserer, flytter eller hopper og fanger i sin egen tur og velger målet for den ekstra fjerningen; hver fullstendige handling synkroniseres automatisk og brukes etter at motparten har validert den; det støttes pause/fortsett, avstemning om å starte på nytt, emoji-utbrudd, tilskuertilstand og delte gjennomspillinger; hint er også tilgjengelige i LAN (beregnet ut fra din lokale farge), og LAN-resultater scores ut fra ditt lokale synspunkt.'
     ]
   },
   'triad': {
@@ -31623,6 +36027,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spel och poäng: i början delas 12 kort ut på bordet och resten bildar en hög. När du väljer 3 kort bedöms de automatiskt: bildar de en triad får du +3 poäng, de 3 korten tas bort från bordet och tomma platser fylls på från högen; är det ingen triad får du −1 poäng (poängen går aldrig under 0), får en miss och valet rensas. Efter varje påfyllning: om bordet saknar triad men det fortfarande finns en triad bland de återstående korten (bordet plus högen), blandas korten automatiskt om och 12 kort med en lösning läggs ut på bordet (eller alla om färre återstår). Om det inte längre finns någon triad alls bland de återstående korten avslutas rundan. Att rensa hela bordet, inklusive det sista kortet, ger ytterligare +10, och att klara hela spelet utan någon miss ger ytterligare +5.',
       'Svårighetsgrad och ledtrådar: Lätt använder totalt 36 kort (12 på bordet + 24 i högen) och ger 3 ledtrådar; Normal använder 54 kort och 2 ledtrådar; Svår använder 81 kort och 1 ledtråd. En ledtråd tas fram av en exakt uppräknande lösare som hittar en riktig triad på det synliga bordet, markerar de tre kandidatkorten med gyllene ramar och drar av en ledtråd; den väljer inte ut korten åt dig och drar inte av poäng. När ledtrådarna är slut blir ledtrådsknappen grå, men bordet har alltid en lösning – lita på din egen blick och fortsätt leta triader. Du kan när som helst starta om för en ny omgång. Ledtrådar och bedömning läser bara det aktuella offentliga bordet, är deterministiska och fuskar aldrig.',
       'Tips: kontrollera attributen ett i taget – sortera först de tre korten efter ett attribut (till exempel färg) och kontrollera sedan att form, antal och storlek också är ”alla lika eller alla olika”; alla fyra måste stämma för att det ska bli en triad. Tänk på att ”alla lika eller alla olika” kan blandas: tre kort kan till exempel ha samma form men olika färg, olika antal och samma storlek. Leta först efter uppenbara kombinationer, men notera att samma kort ofta ingår i flera triader; saknar bordet en triad blandas det automatiskt om, så du behöver inte oroa dig för att fastna. Ofta räcker det att byta ut bara ett kort för att två kort som ”nästan passar” ska bilda en triad: när du ser två kort kan du räkna baklänges fram det enda attributvärde som det tredje kortet behöver.'
+    ],
+    da: [
+      'Reglerne: Triad er et originalt enkeltspiller-logikpuslespil med attributkort. Kortbunken har 81 forskellige kort, og hvert kort består af fire attributter med tre mulige værdier hver — farve (lilla/orange/turkis), form (cirkel/trekant/kvadrat), antal (1 kort/2 kort/3 kort) og størrelse (lille/mellem/stor). Vælg tre vilkårlige kort; hvis alle fire attributter hver for sig opfylder »alle tre ens« eller »alle tre forskellige«, udgør de en triad; de fire attributter bedømmes uafhængigt, og ens/forskellige kan blandes. For eksempel er tre kort, der alle er lilla (farve ens), men har formerne cirkel/trekant/kvadrat én af hver (form alle forskellige), en gyldig triad.',
+      'Spil og point: Ved start uddeles 12 kort til brættet, og resten udgør trækbunken. Når du vælger 3 kort, bedømmes de automatisk: udgør de en triad, får du +3 point, de 3 kort fjernes fra brættet, og der trækkes nye kort fra bunken til de tomme pladser; er det ikke en triad, mister du 1 point (scoren kan højst falde til 0), det tæller som en fejl, og dit valg ryddes. Efter hver genopfyldning: hvis brættet ikke har nogen triad, men der stadig findes en triad blandt de resterende kort (brættet plus bunken), blandes der automatisk om og uddeles 12 kort med en løsning til brættet (eller alle resterende, hvis der er færre); hvis der slet ikke findes nogen triad blandt de resterende kort, slutter runden. At rydde det sidste kort giver +10 ekstra, og at gennemføre uden en eneste fejl giver +5 ekstra.',
+      'Sværhedsgrad og hint: Let bruger i alt 36 kort (12 på brættet + 24 i bunken) og 3 hint; Normal bruger i alt 54 kort og 2 hint; Svær bruger i alt 81 kort og 1 hint. Hintet findes af en præcis udtømmende løser, der finder en triad på det synlige bræt, fremhæver de tre kandidatkort med guldborder og trækker ét hint fra; det vælger ikke for dig og trækker ikke point. Når hintene er brugt op, bliver hint-knappen grå, men brættet har altid en løsning, så du kan fortsætte med at finde triader ved hjælp af din egen observation. Du kan starte et nyt spil når som helst med »Start forfra«. Hint og bedømmelse læser kun det aktuelle offentlige bræt, er deterministiske og snyder ikke.',
+      'Tips: Tjek attributterne én for én — klassificér først de tre kort efter én attribut (f.eks. farve), og tjek derefter, om form, antal og størrelse også hver for sig er »alle ens eller alle forskellige«; alle fire skal bestå, før det er en triad. Bemærk, at »alle ens eller alle forskellige« kan blandes, f.eks. tre kort med form alle ens, farve alle forskellige, antal alle forskellige og størrelse alle ens. Leder du efter oplagte kombinationer, skal du samtidig være opmærksom på, at det samme kort ofte kan indgå i flere triader; når brættet ikke har nogen triad, blandes der automatisk om, så du behøver ikke frygte at gå i stå. Ofte er det nok at ændre ét kort for at gøre et »næsten« par til en triad: når du ser to kort, kan du regne baglæns og finde de entydige attributværdier, det tredje kort skal have.'
+    ],
+    nb: [
+      'Reglene: Triad er et originalt enkeltspiller-logikkpuslespill med attributtkort. Kortstokken har 81 forskjellige kort, og hvert kort består av fire attributter med tre mulige verdier hver — farge (lilla/oransje/turkis), form (sirkel/trekant/kvadrat), antall (1 kort/2 kort/3 kort) og størrelse (liten/middels/stor). Velg tre vilkårlige kort; hvis alle fire attributtene hver for seg oppfyller «alle tre like» eller «alle tre forskjellige», utgjør de en triad; de fire attributtene bedømmes uavhengig, og likt/ulikt kan blandes. For eksempel er tre kort som alle er lilla (farge lik), men har formene sirkel/trekant/kvadrat én av hver (form alle forskjellige), en gyldig triad.',
+      'Spill og poeng: Ved start deles 12 kort ut til brettet, og resten utgjør trekkbunken. Når du velger 3 kort, bedømmes de automatisk: utgjør de en triad, får du +3 poeng, de 3 kortene fjernes fra brettet, og det trekkes nye kort fra bunken til de tomme plassene; er det ikke en triad, mister du 1 poeng (poengsummen kan høyst falle til 0), det teller som en feil, og valget ditt tømmes. Etter hver gjenoppfylling: hvis brettet ikke har noen triad, men det fortsatt finnes en triad blant de gjenværende kortene (brettet pluss bunken), stokkes det automatisk om og deles ut 12 kort med en løsning til brettet (eller alle gjenværende, hvis det er færre); hvis det ikke finnes noen triad i det hele tatt blant de gjenværende kortene, slutter runden. Å tømme det siste kortet gir +10 ekstra, og å fullføre uten en eneste feil gir +5 ekstra.',
+      'Vanskelighetsgrad og hint: Lett bruker i alt 36 kort (12 på brettet + 24 i bunken) og 3 hint; Normal bruker i alt 54 kort og 2 hint; Vanskelig bruker i alt 81 kort og 1 hint. Hintet finnes av en eksakt uttømmende løser som finner en triad på det synlige brettet, uthever de tre kandidatkortene med gullkant og trekker fra ett hint; det velger ikke for deg og trekker ikke poeng. Når hintene er brukt opp, blir hint-knappen grå, men brettet har alltid en løsning, så du kan fortsette å finne triader ved hjelp av din egen observasjon. Du kan starte et nytt spill når som helst med «Start på nytt». Hint og bedømmelse leser bare det aktuelle offentlige brettet, er deterministiske og jukser ikke.',
+      'Tips: Sjekk attributtene én for én — klassifiser først de tre kortene etter én attributt (for eksempel farge), og sjekk deretter om form, antall og størrelse også hver for seg er «alle like eller alle forskjellige»; alle fire må bestå før det er en triad. Merk at «alle like eller alle forskjellige» kan blandes, for eksempel tre kort med form alle like, farge alle forskjellige, antall alle forskjellige og størrelse alle like. Leter du etter opplagte kombinasjoner, må du samtidig være oppmerksom på at det samme kortet ofte kan inngå i flere triader; når brettet ikke har noen triad, stokkes det automatisk om, så du trenger ikke frykte å gå i stå. Ofte er det nok å endre ett kort for å gjøre et «nesten»-par til en triad: når du ser to kort, kan du regne baklengs og finne de entydige attributtverdiene det tredje kortet må ha.'
     ]
   },
   'hidato': {
@@ -31739,6 +36155,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spel och poäng: börja från 1 och fyll i nästa tal i följd: det minsta ofyllda talet på brädet är ”nästa tal”. Tryck på en tom ruta intill det föregående talet; om det är rätt plats för nästa tal fylls det i, medan ett felaktigt tryck inte fyller i något och kostar 2 poäng varje gång (lägst 20 poäng); att trycka på ett tal som redan står i pusslet kostar inget. Fyll alla 25 rutor för att klara det. Slutpoäng = max(20, 100 − 2×antal felval − 5×antal ledtrådar). Med ”Starta om” får du när som helst ett nytt pussel.',
       'Svårighetsgrad och ledtrådar: alla tre nivåer använder 5×5, och skillnaden ligger i antalet förifyllda tal och hur många ledtrådar du får: Lätt ger 18–20 givna tal och 3 ledtrådar; Normal ger 16–17 givna tal och 2 ledtrådar; Svår ger 10–15 givna tal och 1 ledtråd. Ju färre givna tal, desto fler grannrelationer måste du själv räkna ut. Att trycka på ”Ledtråd” markerar rätt ruta för nästa tal och kostar 5 poäng, utan att fylla i något åt dig; när ledtrådarna är slut blir knappen grå. Ledtrådar och kontroller läser bara det aktuella offentliga brädet och pusslets unika lösning, är deterministiska och fuskar inte.',
       'Tips: titta först på kända tal som följer på varandra – om till exempel 9 och 12 är givna måste 10 och 11 ligga på en sammanhängande angränsande väg mellan dem; börja i hörn, vid kanter och vid ändpunkterna 1 och 25, där nästa steg har färre riktningar. Ett tal som bara har en möjlig angränsande ruta kan du fylla i direkt; uteslut sedan tomma rutor där föregående och nästa tal inte skulle kunna ligga intill varandra. När du kör fast kan du använda en ledtråd för att bekräfta nästa ruta och sedan arbeta dig framåt segment för segment längs ”broarna” mellan kända tal.'
+    ],
+    da: [
+      'Reglerne: Hidato (talslange) er et logikpuslespil for én person med fortløbende tal. På et 5×5-bræt skal du udfylde hvert tal fra 1 til 25 præcis én gang; to vilkårlige nabotal (f.eks. 7 og 8) skal støde op til hinanden vandret, lodret eller diagonalt (kongetræk), og hvert felt kan kun indeholde ét tal. Opgaven giver på forhånd nogle tal (altid inklusive 1 og 25), og den fuldstændige udfyldning er entydig.',
+      'Spil og point: Start fra 1 og udfyld det næste tal i rækkefølge: det mindste ikke-udfyldte tal på brættet er »det næste tal«. Tryk på et tomt felt, der støder op til det foregående tal; hvis det netop er det næste tals plads, udfyldes det; trykker du på et forkert tomt felt, udfyldes intet, og du mister 2 point hver gang (mindst 20 point); at trykke på et tal, der allerede er givet i opgaven, koster ingen point. Når alle 25 felter er udfyldt, gennemfører du. Slutscore = max(20, 100 − 2×antal forkerte valg − 5×antal brugte hint). Med »Start forfra« kan du til enhver tid få en ny opgave.',
+      'Sværhedsgrad og hint: Alle tre niveauer bruger 5×5, og forskellen er antallet af givne ledetråde og antallet af hint: Let giver 18–20 ledetråde og 3 hint; Normal 16–17 ledetråde og 2 hint; Svær 10–15 ledetråde og 1 hint. Jo færre ledetråde, jo flere naboforhold skal du selv udlede. Trykker du på hint, fremhæves det korrekte felt til det næste tal, og du mister 5 point; det udfylder ikke tallet for dig; når hintene er brugt op, bliver knappen grå. Hint og bedømmelse læser kun det aktuelle offentlige bræt og opgavens entydige løsning, er deterministiske og snyder ikke.',
+      'Tips: Kig først på fortløbende kendte tal; er f.eks. 9 og 12 givet, skal 10 og 11 ligge på en nabosti, der forbinder dem; start ved hjørner, kanter og endepunkter som 1 og 25, hvor næste skridt har færre mulige retninger. Et tal med kun ét muligt nabofelt kan du udfylde med det samme; tjek derefter, om et tomt felt, hvis det udfyldes, ville gøre det umuligt for tallene før og efter at være naboer, og udeluk det i så fald. Sidder du fast, kan du bruge et hint til at bekræfte det næste felt og derefter arbejde dig frem afsnit for afsnit langs »broerne« mellem kendte tal.'
+    ],
+    nb: [
+      'Reglene: Hidato (tallsnoken) er et logikkpuslespill for én person med fortløpende tall. På et 5×5-brett skal du fylle inn hvert tall fra 1 til 25 nøyaktig én gang; to vilkårlige nabotall (for eksempel 7 og 8) må støte inntil hverandre vannrett, loddrett eller diagonalt (kongetrekk), og hver rute kan bare inneholde ett tall. Oppgaven gir på forhånd noen tall (alltid inklusive 1 og 25), og den fullstendige utfyllingen er entydig.',
+      'Spill og poeng: Start fra 1 og fyll inn det neste tallet i rekkefølge: det minste ikke-utfylte tallet på brettet er «det neste tallet». Trykk på en tom rute som støter inntil det forrige tallet; hvis det nettopp er plassen til det neste tallet, fylles det inn; trykker du på en feil tom rute, fylles ingenting inn, og du mister 2 poeng hver gang (minst 20 poeng); å trykke på et tall som allerede er gitt i oppgaven, koster ingen poeng. Når alle 25 rutene er fylt, klarer du det. Sluttpoengsum = max(20, 100 − 2×antall feilvalg − 5×antall brukte hint). Med «Start på nytt» kan du når som helst få en ny oppgave.',
+      'Vanskelighetsgrad og hint: Alle tre nivåene bruker 5×5, og forskjellen er antallet gitte ledetråder og antallet hint: Lett gir 18–20 ledetråder og 3 hint; Normal 16–17 ledetråder og 2 hint; Vanskelig 10–15 ledetråder og 1 hint. Jo færre ledetråder, jo flere naboforhold må du utlede selv. Trykker du på hint, utheves den riktige ruten til det neste tallet, og du mister 5 poeng; det fyller ikke inn tallet for deg; når hintene er brukt opp, blir knappen grå. Hint og bedømmelse leser bare det aktuelle offentlige brettet og oppgavens entydige løsning, er deterministiske og jukser ikke.',
+      'Tips: Se først på fortløpende kjente tall; er for eksempel 9 og 12 gitt, må 10 og 11 ligge på en nabosti som forbinder dem; start ved hjørner, kanter og endepunkter som 1 og 25, hvor neste skritt har færre mulige retninger. Et tall med bare én mulig naborute kan du fylle inn med en gang; sjekk deretter om en tom rute, hvis den fylles inn, ville gjøre det umulig for tallene før og etter å være naboer, og utelukk den i så fall. Sitter du fast, kan du bruke et hint til å bekrefte den neste ruten og deretter arbeide deg frem segment for segment langs «broene» mellom kjente tall.'
     ]
   },
   'bagh_chal': {
@@ -31855,6 +36283,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tur och drag: getterna börjar. Så länge alla tjugo getter inte placerats på brädet måste getternas sida varje tur sätta en get på valfri tom punkt; när alla tjugo är utplacerade flyttar getternas sida varje tur en get längs en angränsande linje till en angränsande tom punkt. På tigrarnas tur får du flytta en tiger till en angränsande tom punkt, eller hoppa längs en rak linje över en angränsande get till den tomma punkten direkt bakom och slå den geten. Du får slå högst en get per tur, aldrig hoppa över en tiger och aldrig göra kedjehopp. Efter fem slagna getter vinner tigrarna genast; om ingen av de fyra tigrarna har något lagligt drag vinner getterna; om det är getternas tur men de saknar lagligt drag tilldöms tigrarna segern; om samma ställning (inklusive vems tur det är och hur många getter som återstår att placera) uppträder en tredje gång, eller om hundra drag i följd passerar utan att någon slås, blir det oavgjort.',
       'Svårighetsgrad, ledtrådar och poäng: de tre nivåerna påverkar bara datorns getters sökdjup och antalet ledtrådar du får; datorn spelar alltid lagliga drag och fuskar aldrig. Lätt: getterna tittar ett drag framåt och du har 3 ledtrådar; Normal: getterna tittar två drag framåt och du har 2 ledtrådar; Svår: getterna söker fyra drag framåt och du har bara 1 ledtråd. När du trycker på ”Ledtråd” markeras den föreslagna tigern med en blinkande blå ring och målrutan med en grön ring; kan draget slå en get markeras även geten som slås med en röd ring, och orsaken visas nedanför, samtidigt som 5 poäng dras av. När ledtrådarna är slut blir knappen grå. Slutpoäng: vinst 100 poäng, oavgjort 40 poäng, förlust 20 poäng, minus 5 poäng per ledtråd, med ett golv på 20 poäng. Med ”Starta om” får du när som helst en ny omgång.',
       'Tips: tigrarnas styrka ligger i hoppfångster, men de kan bara slå en get per tur, så skapa två samtidiga hoppmöjligheter så att getterna inte hinner försvara båda; genom att ta centrum och viktiga punkter på de inre diagonalerna får tigrarna fler riktningar, och de bör undvika hörn där de kan stängas in ruta för ruta. För getterna är nyckeln att blockera, inte att samla: när du placerar getter ska du först ta viktiga grannpunkter nära tigrarna och särskilt undvika att sätta en get på en rak hopplinje för en tiger; med intilliggande getter trycker du steg för steg ihop tigrarnas lagliga landningsrutor, men gå inte så nära att du bjuder på ett hopp. Räkna efter varje drag vart tigrarna fortfarande kan gå och hitta ett försvar som minskar deras möjligheter utan att genast bli slagen.'
+    ],
+    da: [
+      'Regler og bræt: Bagh-Chal (tiger og ged) er et to-personers strategispil, der har været spillet i Nepal i tusind år. Brættet består af 5×5 = 25 punkter, forbundet af alle vandrette og lodrette linjer, de to store diagonaler og de fire rombekanter gennem de fire sides midtpunkter; brikkerne må kun flyttes langs de tegnede linjer. Den ene part har fire tigre, som ved start står i brættets fire hjørner; den anden part har tyve geder, som alle ligger på hånden ved start. Du styrer tigerne, og computeren styrer flokken af geder. Tigerne skal fange fem geder for at vinde; gederne skal omringe alle fire tigre, så de ikke har nogen lovlig bevægelse tilbage.',
+      'Ture og træk: Gederne starter. Så længe ikke alle tyve geder er sat på brættet, skal gedernes part hver tur sætte én ged på et vilkårligt tomt punkt; når alle tyve er sat, flytter gedernes part hver tur én ged langs en linje til et tilstødende tomt punkt. Når det er tigerne tur, kan du flytte én tiger til et tilstødende tomt punkt eller hoppe langs en lige linje over én tilstødende ged og lande på det tomme punkt umiddelbart bagved og spise den ged. Du kan højst spise én ged pr. tur, kan ikke hoppe over en tiger og kan ikke hoppe flere gange i træk. Fangst af fem geder giver tigerne sejr med det samme; har alle fire tigre ingen lovlig bevægelse, vinder gederne; hvis gederne ikke har nogen lovlig bevægelse, når det er deres tur, vinder tigerne; hvis samme stilling (inklusive hvis tur det er, og antallet af geder, der endnu ikke er sat) optræder for tredje gang, eller der går 100 træk i træk uden en fangst, er det remis.',
+      'Sværhedsgrad, hint og point: De tre sværhedsgrader påvirker kun computerens gederus søgedybde og dit antal hint; computeren spiller altid kun lovlige træk og snyder ikke. Let: gederne ser ét træk frem, og du har tre hint; Normal: gederne ser to lag frem, og du har to hint; Svær: gederne søger fire lag, og du har kun ét hint. Når du trykker på hint, markeres den foreslåede tiger med en blinkende blå ring og landingspunktet med en grøn ring; hvis trækket er et hop og fangst, markeres den ged, der vil blive spist, også med en rød ring, og nedenunder gives en begrundelse, mens der trækkes 5 point fra. Når hintene er brugt op, bliver knappen grå. Endelig score: sejr 100 point, remis 40 point, nederlag 20 point, og hvert hint trækker yderligere 5 point fra, dog mindst 20 point. Med »Start forfra« kan du til enhver tid få en ny runde.',
+      'Tips: Tigernes styrke kommer fra hop og fangst, men de kan kun spise én ged pr. tur, så du skal skabe to hopmuligheder samtidig, så gederne ikke kan passe begge steder. At besætte centrale punkter og vigtige punkter på de indre diagonaler giver flere retninger at true fra, og du skal helst undgå at blive lukket inde i et hjørne, hvor hvert skridt er blokeret. For gederne er nøglen at blokere frem for at fange så meget som muligt: når du placerer, skal du først besætte vigtige nabopunkter omkring tigerne og især undgå at sætte en ged på et punkt, hvor en tiger kan hoppe lige hen over den; brug nabogeder til skridt for skridt at indsnævre tigrenes lovlige landingspunkter, men kom ikke så tæt på, at du forærer et hop og fangst. Hver gang du har flyttet, skal du tælle efter, hvor tigerne stadig kan gå hen, og finde et forsvar, der giver dem færre mulige felter, uden at du selv bliver fanget med det samme.'
+    ],
+    nb: [
+      'Regler og brett: Bagh-Chal (tiger og geit) er et topersoners strategispill som har vært spilt i Nepal i tusen år. Brettet består av 5×5 = 25 punkter, forbundet av alle vannrette og loddrette linjer, de to store diagonalene og de fire rombekantene gjennom de fire sidenes midtpunkter; brikkene kan bare flyttes langs de tegnede linjene. Den ene parten har fire tigre, som ved start står i brettets fire hjørner; den andre parten har tjue geiter, som alle ligger på hånden ved start. Du styrer tigrene, og datamaskinen styrer flokken av geiter. Tigrene må fange fem geiter for å vinne; geitene må omringe alle fire tigrene slik at de ikke har noen lovlig bevegelse igjen.',
+      'Turer og trekk: Geitene begynner. Så lenge ikke alle tjue geitene er satt på brettet, må geitenes part hver tur sette én geit på et vilkårlig tomt punkt; når alle tjue er satt, flytter geitenes part hver tur én geit langs en linje til et tilstøtende tomt punkt. Når det er tigrenes tur, kan du flytte én tiger til et tilstøtende tomt punkt eller hoppe langs en rett linje over én tilstøtende geit og lande på det tomme punktet rett bak og spise den geiten. Du kan høyst spise én geit per tur, kan ikke hoppe over en tiger og kan ikke hoppe flere ganger på rad. Fangst av fem geiter gir tigrene seier med en gang; har alle fire tigrene ingen lovlig bevegelse, vinner geitene; hvis geitene ikke har noen lovlig bevegelse når det er deres tur, vinner tigrene; hvis samme stilling (inklusive hvem sin tur det er, og antallet geiter som ennå ikke er satt) opptrer for tredje gang, eller det går 100 trekk på rad uten en fangst, er det remis.',
+      'Vanskelighetsgrad, hint og poeng: De tre vanskelighetsgradene påvirker bare søkedybden til datamaskinens geiter og antallet hint du har; datamaskinen spiller alltid bare lovlige trekk og jukser ikke. Lett: geitene ser ett trekk frem, og du har tre hint; Normal: geitene ser to lag frem, og du har to hint; Vanskelig: geitene søker fire lag, og du har bare ett hint. Når du trykker på hint, markeres den foreslåtte tigeren med en blinkende blå ring og landingspunktet med en grønn ring; hvis trekket er et hopp og fangst, markeres også geiten som vil bli spist, med en rød ring, og nedenfor gis en begrunnelse, mens det trekkes fra 5 poeng. Når hintene er brukt opp, blir knappen grå. Endelig poengsum: seier 100 poeng, remis 40 poeng, tap 20 poeng, og hvert hint trekker fra ytterligere 5 poeng, likevel minst 20 poeng. Med «Start på nytt» kan du når som helst få en ny runde.',
+      'Tips: Tigrenes styrke kommer fra hopp og fangst, men de kan bare spise én geit per tur, så du må skape to hoppmuligheter samtidig, slik at geitene ikke kan passe på begge steder. Å besette sentrale punkter og viktige punkter på de indre diagonalene gir flere retninger å true fra, og du bør helst unngå å bli lukket inne i et hjørne der hvert skritt er blokkert. For geitene er nøkkelen å blokkere fremfor å fange så mye som mulig: når du plasserer, bør du først besette viktige nabopunkter rundt tigrene og særlig unngå å sette en geit på et punkt der en tiger kan hoppe rett over den; bruk nabogeiter til skritt for skritt å innsnevre tigrenes lovlige landingspunkter, men kom ikke så nær at du forærer et hopp og fangst. Hver gang du har flyttet, må du telle etter hvor tigrene fortsatt kan gå hen, og finne et forsvar som gir dem færre mulige punkter, uten at du selv blir fanget med en gang.'
     ]
   },
 };

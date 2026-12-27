@@ -27,12 +27,12 @@ ETS = os.path.join(ROOT, 'entry/src/main/ets')
 I18N = os.path.join(ETS, 'core/I18n.ets')
 DESIGN = os.path.join(ETS, 'core/Design.ets')
 SETTINGS = os.path.join(ETS, 'components/SettingsTab.ets')
-LANGS = ['ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'zh-Hant', 'uk', 'sv']
+LANGS = ['ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'zh-Hant', 'uk', 'sv', 'da', 'nb']
 # ★ 判据 1741：**zh-Hant 允许缺** —— I18n.ets 的 L() 里明写
 #   `if (cur === Lang.ZHTW) { return Digits(toTrad(zh), cur); // 繁体缺项：转换`，
 #   所以「没写 zh-Hant 列」是设计，不是洞（48 条这样，旧版当缺项 ⇒ 假红）。
 #   缺这 9 种才是真洞。
-LANGS_REQ = ['ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'uk', 'sv']
+LANGS_REQ = ['ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'uk', 'sv', 'da', 'nb']
 # 受本专项管辖（改了要自检）的三个文件
 MANAGED = [I18N, DESIGN, SETTINGS]
 # 2026-10-13 i18n-theme 专项扩围后经手的文件（都做括号配平自检）
@@ -652,7 +652,7 @@ def check_ingame_dict():
         key = _key_text(raw)
         nkeys += 1
         data.setdefault(key, {}).update(row)
-    LANGS10 = ['en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'uk', 'sv']
+    LANGS10 = ['en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'uk', 'sv', 'da', 'nb']
     miss = [k for k, row in data.items() if [l for l in LANGS10 if l not in row]]
     print('  条数            %d 条 × %d 语言' % (nkeys, len(LANGS10)))
     if miss:

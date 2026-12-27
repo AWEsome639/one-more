@@ -56,14 +56,16 @@ const T_TODAY_YET: Record<string, string> = {
   'ja': '今日はまだ', 'ko': '오늘 아직 안 함', 'fr': 'Pas encore joué',
   'de': 'Heute noch nicht', 'es': 'Sin jugar hoy', 'ru': 'Сегодня ещё нет',
   'ar': 'لم تلعب اليوم', 'pt': 'Ainda não jogou', 'it': 'Non ancora giocato',
-  'uk': 'Сьогодні ще не грали', 'sv': 'Inte spelat i dag'
+  'uk': 'Сьогодні ще не грали', 'sv': 'Inte spelat i dag',
+  'da': 'Ikke spillet i dag', 'nb': 'Ikke spilt i dag'
 };
 const T_TODAY_DONE: Record<string, string> = {
   'zh': '今日已打卡', 'zh-Hant': '今日已打卡', 'en': 'Checked in today',
   'ja': '今日クリア', 'ko': '오늘 완료', 'fr': 'Fait aujourd’hui',
   'de': 'Heute erledigt', 'es': 'Hecho hoy', 'ru': 'Сегодня есть',
   'ar': 'أُنجز اليوم', 'pt': 'Feito hoje', 'it': 'Fatto oggi',
-  'uk': 'Сьогодні вже зараховано', 'sv': 'Incheckad i dag'
+  'uk': 'Сьогодні вже зараховано', 'sv': 'Incheckad i dag',
+  'da': 'Tjekket ind i dag', 'nb': 'Sjekket inn i dag'
 };
 
 /** 卡片底部一行：累计 X 局 · 点我开一局 */
@@ -74,7 +76,8 @@ const T_FOOTER: Record<string, string> = {
   'de': '{n} Runden · tippen zum Spielen', 'es': '{n} partidas · toca para jugar',
   'ru': 'Раундов: {n} · нажмите', 'ar': '{n} جولة · اضغط للعب',
   'pt': '{n} rondas · toque para jogar', 'it': '{n} partite · tocca per giocare',
-  'uk': 'Загалом {n} партій · торкніться, щоб почати', 'sv': 'Totalt {n} omgångar · tryck för att spela'
+  'uk': 'Загалом {n} партій · торкніться, щоб почати', 'sv': 'Totalt {n} omgångar · tryck för att spela',
+  'da': 'I alt {n} runder · tryk for at spille', 'nb': 'Totalt {n} runder · trykk for å spille'
 };
 
 /** 称号七档（下标 0 最低） */
@@ -92,7 +95,9 @@ const T_TIERS: Record<string, string[]> = {
   'pt': ['Iniciante', 'Primeiros passos', 'Em forma', 'Bom nível', 'Adepto', 'Especialista', 'Grão-mestre'],
   'it': ['Principiante', 'Primi passi', 'In forma', 'Buon livello', 'Adepto', 'Esperto', 'Gran maestro'],
   'uk': ['Початківець', 'Перші кроки', 'Увійшли в ритм', 'Перші успіхи', 'Майстер головоломок', 'Експерт із загадок', 'Гросмейстер ігор'],
-  'sv': ['Nybörjare', 'Första stegen', 'Hittar formen', 'På god väg', 'Pusselproffs', 'Pusselexpert', 'Stormästare']
+  'sv': ['Nybörjare', 'Första stegen', 'Hittar formen', 'På god väg', 'Pusselproffs', 'Pusselexpert', 'Stormästare'],
+  'da': ['Kom i gang', 'Første skridt', 'Finder formen', 'Begynder at blive god', 'Puslespilproffs', 'Puslespilekspert', 'Stormester'],
+  'nb': ['Kom i gang', 'Første steg', 'Finner formen', 'Begynner å bli god', 'Puslespillproffs', 'Puslespilekspert', 'Stormester']
 };
 
 /** 按语言取字符串：缺项退英文，再缺退中文 */

@@ -67,8 +67,8 @@ for key in ('观战（输房主 IP）', '正在观战连接 {s}…', '已连上�
     if not m:
         fails.append('字典缺「%s」' % key)
     else:
-        have = [lg for lg in ('zh-Hant','en','ja','ko','fr','de','es','ru','ar','pt','it','tr','vi','id','hi','nl','pl','uk','sv') if ('"%s"' % lg) in m.group(1)]
-        check(len(have) >= 14, '「%s」语言数 %d < 14' % (key, len(have)))
+        have = [lg for lg in ('zh-Hant','en','ja','ko','fr','de','es','ru','ar','pt','it','tr','vi','id','hi','nl','pl','uk','sv','da','nb') if ('"%s"' % lg) in m.group(1)]
+        check(len(have) >= 16, '「%s」语言数 %d < 16' % (key, len(have)))
 
 print('LANWATCH ' + ('PASS' if not fails else 'FAIL'))
 for f in fails:

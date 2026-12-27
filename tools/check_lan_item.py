@@ -45,14 +45,14 @@ check('LanMatch.setTurn(' in ttt, 'TTT 用道具后未换手')
 check('private oppColor(' in ttt, 'TTT 缺 oppColor()')
 
 i18n = read('core/GameI18n.ets')
-langs = ['zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv']
+langs = ['zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb']
 for key in ('干扰', '请点击对手的一枚棋子', '已炸掉对方一子，等对手', '对手用干扰炸掉你一子'):
     m = re.search(r'^\s*"%s":\s*\{([^}]*)\}' % re.escape(key), i18n, re.M)
     if not m:
         fails.append('字典缺「%s」' % key)
         continue
     have = [lg for lg in langs if ('"%s"' % lg) in m.group(1)]
-    check(len(have) >= 14, '「%s」语言数 %d < 14' % (key, len(have)))
+    check(len(have) >= 16, '「%s」语言数 %d < 16' % (key, len(have)))
 
 print('LANITEM ' + ('PASS' if not fails else 'FAIL'))
 for f in fails:
