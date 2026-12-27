@@ -194,6 +194,9 @@ export struct SettingsTab {
     if (code === 'cs') { return $r('app.media.fl_cs'); }
     if (code === 'ro') { return $r('app.media.fl_ro'); }
     if (code === 'fil') { return $r('app.media.fl_ph'); }
+    if (code === 'fa') { return $r('app.media.fl_ir'); }
+    if (code === 'ur') { return $r('app.media.fl_pk'); }
+    if (code === 'he') { return $r('app.media.fl_il'); }
     return $r('app.media.fl_gb');
   }
 

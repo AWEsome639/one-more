@@ -1230,6 +1230,16 @@ export struct GameCard {
 
     /** 游戏名：中文语言用中文名，其余一律用国际通用英文名 */
   /** 副标题：中文语言用中文，其余一律用英文 */
+  /**
+   * RC760：阿拉伯字母文字（ar / fa / ur）的字面行高显著大于拉丁字母——卡片高度按 3 行拉丁文字预留，
+   * 3 行阿拉伯字母文字会超出卡片底边被硬裁（真机 fa 首页「جواهرات」卡片第三行只露出上半截）。
+   * ⇒ 这三种语言的长标语只给 2 行 + 省略号（短标语原本也是 2 行），消除半行裁切；其余语言不变。
+   */
+  private arabicScriptTag(): boolean {
+    const c: string = I18n.current();
+    return c === 'ar' || c === 'fa' || c === 'ur';
+  }
+
   private taglineText(): string {
     const observed: string = this.langCode;   // ← 依赖声明，别删
     // ★ 2026-10-13 模拟器抓到：原来繁體直接返回 meta.tagline（简体）
@@ -1531,7 +1541,7 @@ build() {
           //   ⇒ **长 tagline 给 3 行，短的给 2 行**（中文 9 字仍 2 行，竖排不复发）。
           // ★ 2026-11-24：宽屏（≥700vp，横屏手机/平板）中文 tagline 只占一行就能放下，
           //   原来给它 2 行 ⇒ 末尾单字孤行（实测「一板一球，清空全场」第二行只有「场」）。窄屏仍 2 行。
-          .maxLines(this.gameTitle().length > 12 ? 1 : (this.taglineText().length > 24 ? 3 : (((I18n.current() === 'zh' || I18n.current() === 'zh-Hant') && Bp.width >= 700) ? 1 : 2)))
+          .maxLines(this.gameTitle().length > 12 ? 1 : ((this.taglineText().length > 24 && !this.arabicScriptTag()) ? 3 : (((I18n.current() === 'zh' || I18n.current() === 'zh-Hant') && Bp.width >= 700) ? 1 : 2)))
           .textOverflow({ overflow: TextOverflow.Ellipsis })
           .width('100%')
           // ★ 真机实测（2026-10-13 模拟器 1320px）：长副标题（「一板一球，清空全场」）

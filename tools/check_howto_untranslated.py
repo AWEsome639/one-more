@@ -8,7 +8,7 @@ body = t[t.find('export const HOW_TO'):]
 entry_re = re.compile(r"'([A-Za-z0-9_]+)'\s*:\s*\{", re.S)
 str_re = re.compile(r"'((?:[^'\\]|\\.)*)'")
 zh_re = re.compile(r'[\u4e00-\u9fff]')
-langs = ['fr', 'de', 'es', 'it', 'pt', 'ru', 'ja', 'ko', 'ar', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil']
+langs = ['fr', 'de', 'es', 'it', 'pt', 'ru', 'ja', 'ko', 'ar', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he']
 
 starts = [(m.group(1), m.start()) for m in entry_re.finditer(body)]
 stats = {l: {'zh': 0, 'same': 0, 'n': 0} for l in langs}

@@ -60,7 +60,8 @@ const T_TODAY_YET: Record<string, string> = {
   'da': 'Ikke spillet i dag', 'nb': 'Ikke spilt i dag',
   'ms': 'Belum bermain hari ini', 'el': 'Δεν έχετε παίξει σήμερα',
   'fi': 'Tänään ei vielä pelattu', 'cs': 'Dnes ještě nehráno',
-  'ro': 'Încă nu ați jucat astăzi', 'fil': 'Wala pang laro ngayon'
+  'ro': 'Încă nu ați jucat astăzi', 'fil': 'Wala pang laro ngayon',
+  'fa': 'امروز هنوز بازی نکردید', 'ur': 'آج ابھی نہیں کھیلا', 'he': 'עוד לא שיחקתם היום'
 };
 const T_TODAY_DONE: Record<string, string> = {
   'zh': '今日已打卡', 'zh-Hant': '今日已打卡', 'en': 'Checked in today',
@@ -71,7 +72,8 @@ const T_TODAY_DONE: Record<string, string> = {
   'da': 'Tjekket ind i dag', 'nb': 'Sjekket inn i dag',
   'ms': 'Sudah daftar hari ini', 'el': 'Καταχωρήθηκε σήμερα',
   'fi': 'Tänään käyty', 'cs': 'Dnes odškrtnuto',
-  'ro': 'Check-in astăzi', 'fil': 'Naka-check in ngayon'
+  'ro': 'Check-in astăzi', 'fil': 'Naka-check in ngayon',
+  'fa': 'امروز بازی کردید', 'ur': 'آج حاضری مکمل', 'he': 'סימנתם היום'
 };
 
 /** 卡片底部一行：累计 X 局 · 点我开一局 */
@@ -86,7 +88,8 @@ const T_FOOTER: Record<string, string> = {
   'da': 'I alt {n} runder · tryk for at spille', 'nb': 'Totalt {n} runder · trykk for å spille',
   'ms': 'Jumlah {n} pusingan · ketik saya untuk mula satu pusingan', 'el': 'Σύνολο {n} γύροι · πατήστε με για έναν γύρο',
   'fi': 'Yhteensä {n} peliä · napauta ja pelaa', 'cs': 'Celkem {n} her · klepněte a hrajte',
-  'ro': 'Total {n} runde · atingeți pentru a juca', 'fil': 'Kabuuang {n} round · i-tap para maglaro'
+  'ro': 'Total {n} runde · atingeți pentru a juca', 'fil': 'Kabuuang {n} round · i-tap para maglaro',
+  'fa': 'در کل {n} دور · برای شروع بزنید', 'ur': 'کل {n} راؤنڈ · تھپتھپا کر ایک راؤنڈ کھیلیں', 'he': '{n} סיבובים בסך הכול · הקישו כאן למשחק'
 };
 
 /** 称号七档（下标 0 最低） */
@@ -112,7 +115,10 @@ const T_TIERS: Record<string, string[]> = {
   'fi': ['Aloittelija', 'Ensiaskeleet', 'Vauhtiin päässyt', 'Pikkumestari', 'Pulmataituri', 'Pulmaekspertti', 'Pelimestari'],
   'cs': ['Začátečník', 'První krůčky', 'Chytá formu', 'Malý mistr', 'Mistr hlavolamů', 'Expert na hádanky', 'Velmistr her'],
   'ro': ['Începător', 'Primii pași', 'Se încălzește', 'Pe drumul cel bun', 'Minte sclipitoare', 'Expert în puzzle', 'Mare maestru'],
-  'fil': ['Baguhan', 'Unang hakbang', 'Nag-iinit na', 'Umuunlad na', 'Matalinong manlalaro', 'Dalubhasa sa palaisipan', 'Grandmaster']
+  'fil': ['Baguhan', 'Unang hakbang', 'Nag-iinit na', 'Umuunlad na', 'Matalinong manlalaro', 'Dalubhasa sa palaisipan', 'Grandmaster'],
+  'fa': ['تازه‌وارد', 'نخستین گام', 'رو به راه', 'موفقیت کوچک', 'خبره فکری', 'استاد معما', 'استاد بزرگ بازی'],
+  'ur': ['نیا آغاز', 'پہلے قدم', 'بہتری کی راہ', 'چھوٹی کامیابی', 'ذہنی کھیلوں کا ماہر', 'پہیلی کا ماہر', 'کھیل کا استاد'],
+  'he': ['מתחילים', 'צעדים ראשונים', 'נכנסים לקצב', 'כבר מצליחים', 'אלופי החשיבה', 'מומחי הפאזלים', 'גראנדמאסטר']
 };
 
 /** 按语言取字符串：缺项退英文，再缺退中文 */

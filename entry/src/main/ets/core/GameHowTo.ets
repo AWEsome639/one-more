@@ -56,6 +56,9 @@ export interface HowTo {
   cs?: string[];
   ro?: string[];
   fil?: string[];
+  fa?: string[];
+  ur?: string[];
+  he?: string[];
 }
 
 /**
@@ -175,6 +178,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin ang isang hiyas, pagkatapos ang katabi nito — magpapalitan sila ng puwesto.',
       'Pagkatapos ng palitan, 3 o higit pang magkakaparehong kulay na magkakasunod sa isang tuwid na linya ay nawawala; +10 bawat hiyas na nawala, at mas mataas ang multiplier kapag mas maraming sunud-sunod na pagwawala.',
       'Makakuha ng 600 puntos sa loob ng 20 galaw (Normal) para makapasa.'
+    ],
+    fa: [
+      'روی یک جواهر ضربه بزنید، سپس روی جواهر مجاور آن؛ این دو جابه‌جا می‌شوند',
+      'پس از جابه‌جایی، اگر ۳ جواهر یا بیشتر هم‌رنگ در یک خط قرار بگیرند حذف می‌شوند؛ هر جواهر ۱۰+ امتیاز دارد و هرچه حذف زنجیره‌ای طولانی‌تر باشد ضریب امتیاز بیشتر می‌شود',
+      'رسیدن به ۶۰۰ امتیاز در ۲۰ حرکت (سطح متوسط) برای عبور از مرحله کافی است'
+    ],
+    ur: [
+      'ایک جواہر پر ٹیپ کریں، پھر اس کے ساتھ والے جواہر پر — دونوں جگہیں بدل لیں گے',
+      'جگہ بدلنے کے بعد ایک ہی رنگ کے 3 یا زیادہ جواہر سیدھی لائن میں آ کر غائب ہو جاتے ہیں؛ ہر جواہر پر +10، ایک ہی چال میں جتنی زیادہ زنجیر چلے گی گنا اتنا ہی زیادہ ہوگا',
+      '20 حرکتیں (درمیانہ سطح) میں 600 پوائنٹس حاصل کریں تو لیول مکمل'
+    ],
+    he: [
+      'הקישו על אבן חן אחת, ואז על אבן חן סמוכה — שתיהן יחליפו מקומות',
+      'לאחר ההחלפה, שלוש או יותר אבני חן מאותו צבע בשורה ישרה ייעלמו; כל אבן חן שנעלמת שווה +10, וככל שמתבצעות יותר מחיקות רצופות כך המכפיל גבוה יותר',
+      'השיגו 600 נקודות בתוך 20 מהלכים (רמת קושי בינונית) כדי לעבור את השלב'
     ]
   },
   'g2048': {
@@ -290,6 +308,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'I-slide ang buong board sa alinmang apat na direksyon — sabay-sabay na dumudulas ang lahat ng tile na may numero sa direksyong iyon.',
       'Kapag nagbanggaan ang dalawang tile na may parehong numero, nagiging isa sila at dumodoble ang halaga.',
       'Pagkatapos ng bawat valid na galaw, may random na lumilitaw na 2 o 4 sa isang bakanteng kahon.'
+    ],
+    fa: [
+      'تخته را به یکی از چهار جهت بکشید تا همه کاشی‌های عددی با هم به آن سمت بلغزند',
+      'وقتی دو کاشی با عدد یکسان به هم برخورد کنند در هم ادغام می‌شوند و عددشان دو برابر می‌شود',
+      'پس از هر حرکت معتبر، یک کاشی جدید ۲ یا ۴ به‌طور تصادفی در یکی از خانه‌های خالی ظاهر می‌شود'
+    ],
+    ur: [
+      'تختے کو چاروں طرف سلائیڈ کریں — تمام نمبر والی ٹائلیں ایک ساتھ اسی طرف کھسک جاتی ہیں',
+      'ایک ہی نمبر والی دو ٹائلیں ٹکرا کر ایک میں مل جاتی ہیں اور نمبر دگنا ہو جاتا ہے',
+      'ہر درست حرکت کے بعد خالی جگہ میں بے ترتیب طور پر 2 یا 4 کا ایک نیا خانہ بن جاتا ہے'
+    ],
+    he: [
+      'החליקו את הלוח כולו בארבעת הכיוונים — כל אריחי המספרים נדחפים יחד לאותו כיוון',
+      'שני אריחים עם אותו מספר שמתנגשים מתאחדים לאריח אחד, והמספר מוכפל',
+      'אחרי כל מהלך חוקי מופיע 2 או 4 חדש באקראי באחד התאים הריקים'
     ]
   },
   'breakout': {
@@ -404,6 +437,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin nang tuloy at hilahin pahalang — sumusunod ang paddle sa daliri mo.',
       'Ang bahagi ng paddle na tinamaan ng bola ang nagtatakda ng anggulo ng pagbalik nito.',
       'Burahin ang lahat ng 40 brick (5 hilera × 8 kolum) para manalo; kapag nahulog ang bola sa ilalim, talo ka.'
+    ],
+    fa: [
+      'انگشت را روی صفحه نگه دارید و افقی بکشید تا راکت با انگشت شما حرکت کند',
+      'این‌که توپ به کدام نقطه از راکت بخورد، زاویه برگشت آن را تعیین می‌کند',
+      'برای برد باید همه ۴۰ آجر (۵ سطر × ۸ ستون) را پاک کنید؛ اگر توپ به پایین بیفتد می‌بازید'
+    ],
+    ur: [
+      'اسکرین پر انگلی رکھ کر افقی طور پر گھسیٹیں — پیڈل انگلی کے ساتھ چلتا ہے',
+      'گیند پیڈل کے جس حصے سے ٹکراتی ہے، واپسی کا زاویہ اسی سے طے ہوتا ہے',
+      '5 قطاریں × 8 کالم یعنی کل 40 اینٹیں توڑ دیں تو جیت؛ گیند نیچے گر جائے تو ہار'
+    ],
+    he: [
+      'החזיקו את האצבע וגררו הצידה על המסך — המחבט עוקב אחרי האצבע',
+      'המקום שבו הכדור פוגע במחבט קובע את הזווית שבה הוא ניתז בחזרה',
+      'נפצו את כל 40 הלבנים (5 שורות × 8 עמודות) כדי לנצח; אם הכדור נופל למטה, הפסדתם'
     ]
   },
   'bubble_shooter': {
@@ -518,6 +566,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin ang kahit anong kolum ng pader ng bula — ang nakargang bula sa ibaba ay aakyat sa kolum na iyon.',
       'Hihinto ito sa ilalim ng pinakamababang bula doon; kapag may 3 o higit pang magkakadikit na bula ng parehong kulay sa paligid ng bagsakan, sabay-sabay silang sumasabog.',
       '10 puntos ang bawat sabog na bula, at dagdag na +50 kapag isang grupo ang sumabog; kapag naubos ang mga shot bago pa maalis ang lahat, talo ka.'
+    ],
+    fa: [
+      'روی هر ستون از دیوار حباب‌ها ضربه بزنید تا حباب آماده شلیک از پایین در همان ستون به بالا برود',
+      'حباب درست زیر پایین‌ترین حباب آن ستون متوقف می‌شود؛ اگر ۳ حباب یا بیشتر هم‌رنگ در اطراف محل فرود به هم متصل باشند با هم می‌ترکند',
+      'هر حباب ۱۰ امتیاز دارد و ترکاندن یک دسته ۵۰+ امتیاز اضافه می‌دهد؛ اگر پیش از پاک کردن دیوار شلیک‌ها تمام شود می‌بازید'
+    ],
+    ur: [
+      'بلبلوں کی دیوار کے کسی بھی کالم پر ٹیپ کریں — نیچے کھڑا تیار بلبلہ اسی کالم سے اوپر جاتا ہے',
+      'وہ وہاں کے سب سے نچلے بلبلے کے نیچے رک جاتا ہے؛ اگر ٹکراؤ کی جگہ کے گرد ایک ہی رنگ کے 3 یا زیادہ بلبلے جڑے ہوں تو سب پھٹ جاتے ہیں',
+      'ہر بلبلے پر 10 پوائنٹس، اور ایک جھنڈ پھٹنے پر اضافی +50؛ فائر کرنے کی تعداد ختم ہونے سے پہلے دیوار صاف نہ ہو تو ہار'
+    ],
+    he: [
+      'הקישו על כל עמודה בקיר הבועות — הבועה הטעונה בתחתית עולה לאורך אותה עמודה',
+      'היא נעצרת מתחת לבועה הנמוכה ביותר שם; אם שלוש בועות או יותר מאותו צבע נוגעות זו בזו, הן מתפוצצות יחד',
+      'כל בועה שמתפוצצת שווה 10 נקודות, ועוד +50 עבור הקבוצה; אם נגמרו הזריקות לפני שרוקנו את הקיר, הפסדתם'
     ]
   },
   'compound_connect': {
@@ -632,6 +695,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Magsimula sa kaliwang sulok sa itaas at pindutin ang katabing kahon para pahabain ang linya (pataas, pababa, pakaliwa o pakanan lang mula sa kasalukuyang dulo).',
       'Para makarating sa dulo, kailangang matugunan nang sabay ang dalawang kondisyon: ang kabuuan ng mga numero sa landas = target na halaga, at ang bilang ng galaw ≤ limitasyon.',
       'Pindutin muli ang huling kahon para bumalik ng isang hakbang; hanggang 5 beses lang pwedeng mabigo sa isang round.'
+    ],
+    fa: [
+      'از گوشه بالا-چپ شروع کنید و با ضربه زدن روی خانه‌های مجاور خط را ادامه دهید (فقط بالا، پایین، چپ یا راست از انتهای فعلی خط)',
+      'برای رسیدن به مقصد باید هر دو شرط هم‌زمان برقرار باشد: مجموع اعداد مسیر برابر مقدار هدف باشد و تعداد حرکت‌ها از سقف مجاز بیشتر نشود',
+      'با ضربه زدن دوباره روی آخرین خانه یک قدم به عقب برمی‌گردید؛ در هر دور حداکثر ۵ بار می‌توانید شکست بخورید'
+    ],
+    ur: [
+      'اوپر بائیں کونے سے شروع کریں اور لائن بڑھانے کے لیے ملحقہ خانوں پر ٹیپ کریں (صرف موجودہ سرے سے اوپر، نیچے، بائیں یا دائیں)',
+      'اختتام تک پہنچنے کے لیے دونوں شرطیں ایک ساتھ پوری کرنی ہیں: راستے کے اعداد کا مجموعہ = ہدف، اور چالوں کی تعداد ≤ حد',
+      'آخری خانے پر دوبارہ ٹیپ کریں تو ایک قدم پیچھے؛ ایک راؤنڈ میں زیادہ سے زیادہ 5 بار ناکام ہو سکتے ہیں'
+    ],
+    he: [
+      'התחילו בפינה השמאלית העליונה והקישו על תאים סמוכים כדי להאריך את הקו (רק למעלה, למטה, שמאלה או ימינה מקצה הקו)',
+      'כדי להגיע ליעד צריך למלא שני תנאים בו-זמנית: סכום הספרות לאורך המסלול שווה לערך היעד, ומספר הצעדים אינו עולה על המקסימום',
+      'הקשה נוספת על התא האחרון מחזירה צעד אחד אחורה; יש לכם לכל היותר 5 כישלונות בסיבוב'
     ]
   },
   'connect_four': {
@@ -746,6 +824,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin ang kahit anong kolum, at babagsak ang 🔴 mo sa pinakamababang bakanteng puwesto doon.',
       'Pagkatapos, agad na sasagot ang kompyuter ng 🟡; magpapalitan kayo ng turno.',
       'Ang unang makagawa ng apat na magkakasunod (pahalang, patayo o pahilis) ang panalo; kapag napuno ang board na wala pang apat, tabla ito at itinuturing na talo ka.'
+    ],
+    fa: [
+      'روی هر ستون ضربه بزنید تا 🔴 شما به پایین‌ترین خانه خالی آن ستون بیفتد',
+      'سپس رایانه فوراً با یک 🟡 پاسخ می‌دهد؛ دو طرف به نوبت بازی می‌کنند',
+      'هر کس اول چهار مهره را در یک ردیف (افقی، عمودی یا مورب) کنار هم بگذارد برنده است؛ اگر تخته پر شود و کسی چهارتا نکند مساوی است و به حساب باخت شما گذاشته می‌شود'
+    ],
+    ur: [
+      'کسی بھی کالم پر ٹیپ کریں — آپ کا 🔴 اسی کالم کی سب سے نچلی خالی جگہ پر گر جاتا ہے',
+      'پھر کمپیوٹر فوراً 🟡 کے ساتھ جواب دیتا ہے؛ باری باری چلتی ہے',
+      'جو پہلے چار ایک لائن میں جوڑے (افقی، عمودی یا ترچھا) وہ جیت جاتا ہے؛ تختہ بھر جائے اور کوئی چار نہ بنے تو ڈرا یعنی آپ کی ہار'
+    ],
+    he: [
+      'הקישו על כל עמודה, וה־🔴 שלכם ייפול לתא הריק הנמוך ביותר באותה עמודה',
+      'אחר כך המחשב עונה מיד ב־🟡; אתם משחקים בתורות',
+      'מי שמצליח ליצור ראשון ארבעה ברצף (בשורה, בעמודה או באלכסון) מנצח; אם הלוח מתמלא ואין ארבעה, זה תיקו שנחשב להפסד שלכם'
     ]
   },
   'continuous_recognition': {
@@ -860,6 +953,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isa-isa na lumilitaw ang mga hugis sa screen, at kailangan mong husgahan kung nakita mo na ito kanina.',
       'Nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap; makapapasa ka kapag naabot ang tamang porsyento ng sagot.',
       'Kapag umabot sa 6 ang kabuuang maling sagot, talo ka.'
+    ],
+    fa: [
+      'شکل‌ها یکی پس از دیگری روی صفحه ظاهر می‌شوند؛ باید تشخیص دهید این شکل قبلاً ظاهر شده است یا نه',
+      'تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند؛ اگر به درصد پاسخ درست لازم برسید از مرحله عبور می‌کنید',
+      'با ۶ پاسخ اشتباه در مجموع، بازی را می‌بازید'
+    ],
+    ur: [
+      'اسکرین پر ایک کے بعد ایک شکل آتی ہے، آپ کو فیصلہ کرنا ہے کہ «یہ ابھی پہلے آ چکی ہے کیا»',
+      'سوالوں کی تعداد اور پاس ہونے کی حد مشکل کی سطح کے ساتھ بدلتی ہے؛ درست جوابات کی شرح مقرر حد تک پہنچے تو لیول مکمل',
+      'مجموعی طور پر 6 غلط جوابات پر آپ ہار جاتے ہیں'
+    ],
+    he: [
+      'צורות מופיעות על המסך זו אחר זו, ועליכם להחליט אם כבר ראיתם את הצורה הזאת קודם',
+      'מספר השאלות וקו המעבר משתנים לפי רמת הקושי; עוברים אם מגיעים לאחוז הדיוק הנדרש',
+      '6 תשובות שגויות מצטברות — והפסדתם'
     ]
   },
   'doodle_jump': {
@@ -974,6 +1082,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kapag nakatapak ka sa platform, automatic kang tumatalbog pataas — hindi na kailangang pindutin ang pagtalon.',
       'Gamitin ang ◀ ▶ na button sa screen para gumalaw pakaliwa o pakanan at hanapin ang susunod na platform.',
       'Umakyat hanggang sa taas na may markang GOAL para makapasa; kapag nahulog ka sa ilalim ng screen, tapos na.'
+    ],
+    fa: [
+      'وقتی روی سکویی فرود بیایید به‌طور خودکار بالا می‌پرید و نیازی به دکمه پرش نیست',
+      'با ◀ ▶ روی صفحه به چپ و راست حرکت کنید تا به سکوی بعدی برسید',
+      'اگر به ارتفاعی که با GOAL علامت خورده برسید مرحله را رد کرده‌اید؛ اگر از پایین صفحه بیرون بیفتید بازی تمام می‌شود'
+    ],
+    ur: [
+      'پلیٹ فارم پر پاؤں پڑتے ہی آپ خودکار طور پر اوپر اچھل پڑتے ہیں، چھلانگ کا بٹن نہیں ہے',
+      'اگلا پلیٹ فارم پکڑنے کے لیے اسکرین پر ◀ ▶ بٹنوں سے بائیں دائیں حرکت کریں',
+      'GOAL کے نشان والی بلندی تک پہنچیں تو لیول مکمل؛ اسکرین کے نیچے گر جائیں تو کھیل ختم'
+    ],
+    he: [
+      'נחיתה על פלטפורמה מקפיצה אתכם אוטומטית כלפי מעלה — אין כפתור קפיצה',
+      'השתמשו בכפתורי ◀ ▶ שעל המסך כדי לנוע שמאלה וימינה ולכוון אל הפלטפורמה הבאה',
+      'הגיעו לגובה המסומן GOAL כדי לעבור את השלב; אם נפלתם מתחת לתחתית המסך, המשחק נגמר'
     ]
   },
   'block_escape': {
@@ -1088,6 +1211,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin muna ang isang block para piliin ito, pagkatapos gamitin ang ← ↑ ↓ → para itulak ito ng isang kahon sa sariling direksyon (ang kotse ay gumagalaw lamang pahaba).',
       'Ang layunin ay ilabas ang 🚗 sa exit sa pinakakanang bahagi.',
       'Kapag masyadong marami na ang galaw, maaari kang magsimula muli; ang \'Sumuko\' ay nagtatapos din sa round na ito.'
+    ],
+    fa: [
+      'ابتدا روی یک بلوک ضربه بزنید تا انتخاب شود، سپس با ← ↑ ↓ → آن را یک خانه در راستای خودش هل دهید (خودرو فقط در جهت طول خود حرکت می‌کند)',
+      'هدف این است که 🚗 را به خروجی سمت راست صفحه برسانید',
+      'اگر حرکت‌ها خیلی زیاد شد می‌توانید مستقیم از نو شروع کنید؛ گزینه «تسلیم» هم این دور را تمام می‌کند'
+    ],
+    ur: [
+      'پہلے کسی بلاک پر ٹیپ کر کے اسے منتخب کریں، پھر ← ↑ ↓ → سے اسے اس کی اپنی سمت میں ایک خانہ دھکیلیں (گاڑی صرف اپنی لمبائی کی سمت چلتی ہے)',
+      'مقصد یہ ہے کہ 🚗 کو دائیں کنارے کے دروازے سے باہر نکالیں',
+      'حرکتیں بہت زیادہ ہو جائیں تو دوبارہ شروع کر سکتے ہیں، «ہار مانوں» سے بھی یہ راؤنڈ ختم ہو جاتا ہے'
+    ],
+    he: [
+      'הקישו על בלוק כדי לבחור אותו, ואז לחצו על ← ↑ ↓ → כדי לדחוף אותו צעד אחד בכיוון של הבלוק עצמו (מכונית נעה רק לאורך גופה)',
+      'המטרה היא להזיז את 🚗 אל היציאה בקצה הימני',
+      'אם יש יותר מדי מהלכים אפשר להתחיל מחדש; גם «ויתור» מסיים את הסיבוב'
     ]
   },
   'continuous_paired_associate': {
@@ -1202,6 +1340,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tingnan muna ang mga pares sa antas na ito (4 sa Normal; bawat item sa kaliwa ay may katapat sa kanan); kabisaduhin ang mga ito, pagkatapos pindutin ang \'Nakuha ko na\' para magsimula.',
       'Pagkatapos, sunud-sunod na lalabas ang mga tanong sa antas na ito (8 sa Normal): ipapakita ang item sa kaliwa at pipiliin mo ang katapat nito mula sa 4 na item sa kanan.',
       'Kapag umabot sa 3 ang maling sagot sa kalagitnaan, mabibigo ka; kapag natapos ang lahat ng tanong sa antas na ito (8 sa Normal), pasado ka.'
+    ],
+    fa: [
+      'ابتدا جفت‌های این دور را ببینید (در سطح متوسط ۴ جفت؛ هر مورد سمت چپ به یک مورد سمت راست مربوط است)، آن‌ها را به خاطر بسپارید و سپس روی «حفظ کردم» ضربه بزنید تا پاسخ‌دهی شروع شود',
+      'سپس به تعداد سؤال‌های این دور (در سطح متوسط ۸ سؤال) پشت سر هم سؤال می‌آید: مورد سمت چپ نشان داده می‌شود و باید جفت قبلی آن را از میان ۴ مورد سمت راست پیدا کنید',
+      'اگر در میانه راه ۳ پاسخ اشتباه بدهید شکست می‌خورید؛ با پاسخ دادن به همه سؤال‌های این دور (در سطح متوسط ۸ سؤال) مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'پہلے اس درجے کے جوڑے دیکھیں (درمیانہ: 4 جوڑے؛ بائیں اور دائیں آپس میں جڑے ہوئے)، یاد کرنے کے بعد «یاد ہو گیا» پر ٹیپ کر کے جوابات شروع کریں',
+      'پھر اس درجے کے سوالات یکے بعد دیگرے آتے ہیں (درمیانہ: 8 سوالات): بائیں والا آئٹم دکھایا جاتا ہے، 4 دائیں آئٹموں میں سے اس کا جوڑا چنیں',
+      'درمیان میں 3 غلط جوابات پر ناکامی؛ پورے درجے کے سوالات (درمیانہ: 8) حل کر لیں تو لیول مکمل'
+    ],
+    he: [
+      'תחילה צפו בזוגות של הסיבוב (4 זוגות ברמה הבינונית; כל פריט משמאל תואם לפריט מימין), זכרו אותם ולאחר מכן הקישו על «זכרתי» כדי להתחיל',
+      'לאחר מכן מוצגות שאלות הסיבוב ברצף (8 שאלות ברמה הבינונית): מוצג הפריט השמאלי, ועליכם לבחור מבין 4 פריטים מימין את זה שהיה מותאם לו קודם',
+      '3 תשובות שגויות באמצע מסיימות את המשחק בהפסד; אם עניתם על כל שאלות הסיבוב (8 ברמה הבינונית), עברתם'
     ]
   },
   'double_trouble': {
@@ -1316,6 +1469,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sabay na lumilitaw ang dalawang gawain sa isang screen: arithmetic sa kaliwa, pagkilala sa kulay sa kanan.',
       'Sa gawain sa kulay, may salitang ang kahulugan ay hindi tugma sa kulay nito (halimbawa, ang \'pula\' ay nakasulat sa berdeng tinta) — ang kulay ng tinta ang dapat pindutin, hindi ang salita.',
       'Kailangang tama ang dalawa para makapasa sa bawat round; kapag 3 beses kang nagkamali, maubos ang lahat ng buhay mo, at kapag nakalampas ka sa 8 round, pasado ka.'
+    ],
+    fa: [
+      'دو کار هم‌زمان روی یک صفحه: سمت چپ حساب کنید و سمت راست رنگ را تشخیص دهید',
+      'در سؤال رنگ، واژه‌ای نمایش داده می‌شود که معنایش با رنگش نمی‌خواند (مثلاً واژه «قرمز» با جوهر سبز نوشته می‌شود)؛ باید رنگ جوهر را انتخاب کنید، نه خود واژه را',
+      'در هر دور هر دو پاسخ باید درست باشند تا قبول شوید؛ با ۳ اشتباه همه جان‌ها تمام می‌شود و اگر ۸ دور را دوام بیاورید مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ایک اسکرین پر بیک وقت دو کام: بائیں طرف حساب، دائیں طرف رنگ پہچاننا',
+      'رنگ والے سوال میں ایسا لفظ دیا جاتا ہے جس کا مطلب اور رنگ الگ ہوں (مثلاً لفظ «سرخ» سبز روشنائی میں)، آپ نے لفظ نہیں بلکہ روشنائی کا رنگ بتانا ہے',
+      'ہر راؤنڈ میں دونوں درست ہوں تو گزر؛ 3 غلطیوں پر جانیں ختم، 8 راؤنڈ نکال لیں تو لیول مکمل'
+    ],
+    he: [
+      'שתי משימות מופיעות בו-זמנית על מסך אחד: חשבון בצד שמאל וזיהוי צבע בצד ימין',
+      'במשימת הצבע מוצגת מילה שפירושה אינו תואם לצבע הדיו שלה (למשל «אדום» כתוב בדיו ירוק) — יש להקיש על צבע הדיו, לא על המילה',
+      'שתי התשובות צריכות להיות נכונות כדי לעבור סיבוב; 3 טעויות מנצלות את כל החיים, ושרידה של 8 סיבובים היא מעבר השלב'
     ]
   },
   'dual_mirror': {
@@ -1430,6 +1598,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dalawang 4×4 na board ng ilaw; ang isang tap ay nagbabaligtad ng isang cell sa dalawang board nang sabay, sa magka-mirror na posisyon.',
       'Kapag pinindot ang (hilera, kolum) sa kaliwang board, sabay na nagbabaligtad ang cell na iyon at ang mirror nito sa kanang board; ganito rin kapag pinindot ang kanang board.',
       'Ang layunin ay patayin lahat ng ilaw sa dalawang board; kapag naubos ang mga galaw bago ito mangyari, talo ka.'
+    ],
+    fa: [
+      'دو تخته چراغ ۴×۴ دارید؛ هر ضربه یک خانه را در هر دو تخته هم‌زمان برمی‌گرداند و جای دو خانه قرینه هم است (چپ و راست)',
+      'با ضربه روی خانه (سطر، ستون) در تخته چپ، همان خانه در تخته چپ و خانه قرینه‌اش در تخته راست هم‌زمان برمی‌گردند؛ برای تخته راست هم به همین ترتیب است',
+      'هدف خاموش کردن همه چراغ‌های هر دو تخته است؛ اگر حرکت‌هایتان تمام شود و هنوز چراغی روشن باشد می‌بازید'
+    ],
+    ur: [
+      'دو 4×4 لائٹ بورڈ؛ ایک ٹیپ سے دونوں بورڈز پر بیک وقت ٹائل پلٹتی ہے، اور دائیں طرف آئینے والی پوزیشن پر',
+      'بائیں بورڈ کے (قطار، کالم) پر ٹیپ کریں تو بائیں بورڈ کا یہ خانہ اور دائیں بورڈ کا آئینہ خانہ دونوں پلٹ جاتے ہیں؛ دائیں بورڈ پر ٹیپ کا بھی یہی اصول ہے',
+      'مقصد دونوں بورڈز کی تمام لائٹیں بجھانا ہے؛ حرکتیں ختم ہو جائیں اور لائٹیں باقی ہوں تو ہار'
+    ],
+    he: [
+      'שני לוחות אור בגודל 4×4; הקשה אחת מהפכת תא בשני הלוחות גם יחד, במיקומים שהם תמונת ראי זה של זה',
+      'הקשה על תא בלוח השמאלי מהפכת יחד את התא הזה בלוח השמאלי ואת תא הראי שלו בלוח הימני; כך גם בהקשה על הלוח הימני',
+      'המטרה היא לכבות את כל האורות בשני הלוחות; אם נגמרו המהלכים והם עדיין דולקים, הפסדתם'
     ]
   },
   'flappy': {
@@ -1544,6 +1727,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang bawat tap ay nagbibigay ng tulak pataas; kapag hindi pumindot, tuloy-tuloy kang bumabagsak.',
       'Lumipad sa mga tubo; kapag tumama ka sa tubo o sa lupa, tapos na ang laro.',
       'Makalampas sa itinakdang bilang ng mga tubo para makapasa.'
+    ],
+    fa: [
+      'هر ضربه یک نیروی رو به بالا به پرنده می‌دهد؛ اگر ضربه نزنید مدام پایین می‌افتد',
+      'از میان لوله‌ها عبور کنید؛ برخورد با لوله یا زمین بازی را تمام می‌کند',
+      'با عبور از تعداد مشخصی لوله مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ہر ٹیپ پر اوپر کی طرف ایک دھکا ملتا ہے، ٹیپ نہ کریں تو مسلسل نیچے گرتے رہیں گے',
+      'پائپوں کے درمیان سے گزریں؛ کسی پائپ یا زمین سے ٹکراؤ پر کھیل ختم',
+      'مقررہ تعداد میں پائپ پار کر لیں تو لیول مکمل'
+    ],
+    he: [
+      'כל הקשה מעניקה דחיפה כלפי מעלה; בלי הקשות אתם נופלים כל הזמן',
+      'עברו בין הצינורות; פגיעה בצינור או בקרקע מסיימת את המשחק',
+      'עברו את מספר הצינורות הנדרש כדי לעבור את השלב'
     ]
   },
   'freecell': {
@@ -1658,6 +1856,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dalawang suit, A~8 bawat isa, 16 na baraha lahat; kinokolekta ng mga \'home\' slot sa kanang itaas ang mga baraha sa ayos A→8.',
       'Sa isang kolum, maaari lamang ipatong ang baraha sa eksaktong isang ranggo lang na mas mataas (natural na nagpapalitan ang itim at pula); ang 4 na libreng cell ay may tig-isang baraha.',
       'Kapag nakauwi na ang lahat ng baraha ng dalawang suit, pasado ka; kapag wala nang galaw na posible, talo ka.'
+    ],
+    fa: [
+      'دو خال، هر کدام از A تا ۸، در مجموع ۱۶ کارت دارید؛ خانه‌های «خانه» در گوشه بالا-راست کارت‌ها را به ترتیب A→۸ جمع می‌کنند',
+      'در هر ستون فقط می‌توان کارتی را روی کارتی گذاشت که دقیقاً یک درجه بزرگ‌تر باشد (سیاه و قرمز طبیعتاً یکی در میان می‌آیند)؛ هر یک از ۴ خانه آزاد می‌تواند ۱ کارت را موقتاً نگه دارد',
+      'با رساندن همه کارت‌های دو خال به خانه‌هایشان مرحله را رد می‌کنید؛ اگر دیگر هیچ حرکتی ممکن نباشد می‌بازید'
+    ],
+    ur: [
+      'دو رنگوں کے دو سوٹ، ہر ایک میں A~8 یعنی کل 16 پتے؛ اوپر دائیں کونے کے «گھر» A→8 کی ترتیب سے پتے جمع کرتے ہیں',
+      'کالم میں پتہ صرف اُس پتے پر رکھا جا سکتا ہے جو عین ایک نمبر بڑا ہو (کالا اور سرخ خود بخود باری باری آتے ہیں)، 4 فری سیلز میں ہر ایک میں 1 پتہ عارضی رکھا جا سکتا ہے',
+      'دونوں سوٹ کے تمام پتے گھر پہنچ جائیں تو لیول مکمل؛ کوئی چال نہ چلے تو ہار'
+    ],
+    he: [
+      'שתי חליפות, מ־A עד 8, סך הכול 16 קלפים; תאי ה«בית» בפינה הימנית העליונה אוספים אותם לפי הסדר A→8',
+      'בתוך עמודה אפשר להניח קלף רק על קלף שדרגתו גבוהה ממנו בדיוק באחד (שחור ואדום מתחלפים ממילא); 4 התאים החופשיים מחזיקים כל אחד קלף אחד',
+      'החזירו את שתי החליפות כולן לבתיהן כדי לעבור את השלב; אם אין יותר מהלך אפשרי, הפסדתם'
     ]
   },
   'reflex_tap': {
@@ -1772,6 +1985,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kapag may luminang tuldok sa screen, pindutin agad ito.',
       'Depende sa antas ng hirap ang bilang (6 / 8 / 10); kinukuwenta ang average na oras ng reaksyon at ang pinakamabilis.',
       'Pasado ka kapag ang average na reaksyon ay mas mababa sa 550 ms at hindi hihigit sa 2 ang maling pindot.'
+    ],
+    fa: [
+      'به محض این‌که یک نقطه روی صفحه روشن شد، فوراً روی آن ضربه بزنید',
+      'تعداد دفعات به سطح دشواری بستگی دارد (۶ / ۸ / ۱۰ بار) و میانگین زمان واکنش و سریع‌ترین واکنش شما محاسبه می‌شود',
+      'اگر میانگین واکنش کمتر از ۵۵۰ میلی‌ثانیه باشد و حداکثر ۲ بار بیرون از هدف ضربه بزنید، مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر جب کوئی نقطہ روشن ہو تو فوراً اس پر ٹیپ کریں',
+      'تعداد مشکل کی سطح کے مطابق (6 / 8 / 10 بار) ہے؛ آپ کا اوسط ردعمل وقت اور تیز ترین بار شمار ہوتا ہے',
+      'اوسط ردعمل 550 ملی سیکنڈ سے کم ہو اور غلط ٹیپ 2 بار سے زیادہ نہ ہوں تو لیول مکمل'
+    ],
+    he: [
+      'ברגע שנקודה נדלקת על המסך, הקישו עליה מיד',
+      'מספר הניסיונות תלוי ברמת הקושי (6 / 8 / 10), והמשחק מחשב את זמן התגובה הממוצע ואת הזמן המהיר ביותר',
+      'עברו את השלב אם זמן התגובה הממוצע נמוך מ־550 מילישניות ומספר ההחטאות אינו עולה על 2'
     ]
   },
   'choice_reaction_time': {
@@ -1886,6 +2114,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kapag may lumitaw na numero, agad na husgahan kung odd o even ito at pindutin ang \'Odd\' o \'Even\'.',
       'Nagbabago ang bilang ng tanong ayon sa antas ng hirap; kinukuwenta ang iyong average na oras ng reaksyon.',
       'Pasado ka kapag mas mababa sa 900 ms ang average at hindi hihigit sa 1 ang maling sagot.'
+    ],
+    fa: [
+      'به محض روشن شدن عدد، فوراً تشخیص دهید زوج است یا فرد و «فرد» یا «زوج» را فشار دهید',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند؛ میانگین زمان واکنش شما محاسبه می‌شود',
+      'اگر میانگین کمتر از ۹۰۰ میلی‌ثانیه باشد و حداکثر ۱ پاسخ اشتباه بدهید، مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'نمبر نمودار ہوتے ہی فوراً فیصلہ کریں کہ یہ طاق ہے یا جفت، اور «طاق» یا «جفت» دبائیں',
+      'سوالوں کی تعداد مشکل کی سطح کے ساتھ بدلتی ہے؛ آپ کا اوسط ردعمل وقت شمار ہوتا ہے',
+      'اوسط 900 ملی سیکنڈ سے کم ہو اور غلط جواب 1 سے زیادہ نہ ہو تو لیول مکمل'
+    ],
+    he: [
+      'כשמספר מופיע, קבעו מיד אם הוא אי-זוגי או זוגי ולחצו על «אי-זוגי» או «זוגי»',
+      'מספר השאלות משתנה לפי רמת הקושי; זמן התגובה הממוצע שלכם מחושב',
+      'עברו אם הממוצע נמוך מ־900 מילישניות ומספר התשובות השגויות אינו עולה על 1'
     ]
   },
   'odd_even_flash': {
@@ -2000,6 +2243,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May numero na sumisilay at nawawala sa screen; kailangan mong husgahan kung odd o even ito.',
       'Palipas ng palipas ng oras, bumababa ang tagal ng silay, kaya mas mahirap makita ang mga tanong sa huli.',
       'Normal: 18 tanong sa kabuuan, pasado ka kapag 13 o higit pa ang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'عدد برای لحظه‌ای روی صفحه ظاهر و ناپدید می‌شود؛ باید تشخیص دهید که فرد بود یا زوج',
+      'زمان نمایش هر بار کوتاه‌تر می‌شود و هرچه جلوتر بروید دیدن آن سخت‌تر است',
+      'سطح متوسط: در مجموع ۱۸ سؤال؛ با ۱۳ پاسخ درست یا بیشتر مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'نمبر اسکرین پر ایک جھماکے میں آ کر غائب ہو جاتا ہے، آپ نے بتانا ہے کہ یہ طاق تھا یا جفت',
+      'جھماکے کا وقت بتدریج کم ہوتا جاتا ہے، آگے جتنا بڑھیں گے دیکھنا اتنا ہی مشکل ہوگا',
+      'درمیانہ سطح: کل 18 سوال، 13 یا زیادہ درست جوابات پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מספר מובזק על המסך ונעלם, ועליכם לקבוע אם הוא היה אי-זוגי או זוגי',
+      'משך ההבהוב הולך ומתקצר, כך שקרוב לסוף קשה יותר לראות',
+      'ברמה הבינונית: 18 שאלות בסך הכול, ועוברים עם 13 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'go_no_go': {
@@ -2113,6 +2371,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kapag berdeng ilaw ang lumitaw, pindutin agad; kapag pula ang lumitaw, pigilin ang sarili at huwag pindutin.',
       'Ang pagpindot sa pulang ilaw ay isang maling pindot (false alarm) at may bawas sa puntos.',
       'Normal: pasado ka kapag 17 o higit pang tama sa 20 trial at hindi hihigit sa 1 ang false alarm; nagbabago ang bilang ng trial at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'چراغ سبز که ظاهر شد سریع ضربه بزنید؛ چراغ قرمز که آمد باید جلوی خودتان را بگیرید و ضربه نزنید',
+      'ضربه زدن روی چراغ قرمز خطا محسوب می‌شود و امتیاز کم می‌کند',
+      'سطح متوسط: از ۲۰ آزمون با ۱۷ پاسخ درست یا بیشتر و حداکثر ۱ خطای اشتباه مرحله را رد می‌کنید؛ تعداد آزمون‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'سبز بتی نظر آئے تو فوراً ٹیپ کریں، سرخ بتی پر ٹیپ کرنے سے روکے رہیں',
+      'سرخ بتی پر ٹیپ کرنا غلط ٹیپ ہے اور اسکور کم کرتا ہے',
+      'درمیانہ سطح: 20 کوششوں میں 17 یا زیادہ درست اور غلط ٹیپ 1 سے زیادہ نہ ہو تو لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'כשאור ירוק מופיע — הקישו מיד; כשאור אדום מופיע — עצרו ולא הקישו',
+      'הקשה על אור אדום היא הקשה שגויה ומורידה ניקוד',
+      'ברמה הבינונית: עוברים עם 17 תשובות נכונות או יותר מתוך 20 ניסיונות והקשות שגויות לא יותר מ־1; מספר הניסיונות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'stop_signal': {
@@ -2226,6 +2499,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Karamihan ng round ay \'go\' — pindutin agad kapag nakita mo.',
       'Paminsan-minsan ay may pulang stop signal; kapag pumindot ka noon, mali ito.',
       'Nagbabago ang bilang ng round at pass line ayon sa antas ng hirap (8/12/16 round, mga 70%), at kailangang mas mababa sa 800 ms ang average na reaksyon sa \'go\' para makapasa.'
+    ],
+    fa: [
+      'بیشتر دورها «برو» هستند؛ به محض دیدنشان فوراً ضربه بزنید',
+      'گاهی چراغ قرمز روشن می‌شود؛ در آن لحظه اگر ضربه بزنید خطا محسوب می‌شود',
+      'تعداد دورها و حد قبولی با سطح دشواری تغییر می‌کند (۸/۱۲/۱۶ دور، حدود هفتاد درصد) و شرط قبولی این است که میانگین واکنش به «برو» کمتر از ۸۰۰ میلی‌ثانیه باشد'
+    ],
+    ur: [
+      'زیادہ تر راؤنڈ «دوڑو» والے ہوتے ہیں — دیکھتے ہی فوراً ٹیپ کریں',
+      'کبھی کبھار سرخ سٹاپ بتی روشن ہوتی ہے، تب دبانا غلطی شمار ہوگا',
+      'راؤنڈز کی تعداد اور پاس ہونے کی حد مشکل کی سطح کے ساتھ بدلتی ہے (8/12/16 راؤنڈ، تقریباً ستر فیصد)، اور «دوڑو» پر اوسط ردعمل 800 ملی سیکنڈ سے کم ہو تو لیول مکمل'
+    ],
+    he: [
+      'רוב הסיבובים הם «קדימה» — הקישו מיד כשאתם רואים אותם',
+      'מדי פעם נדלק אור אדום לעצירה; הקשה אז נחשבת לטעות',
+      'מספר הסיבובים וקו המעבר משתנים לפי רמת הקושי (8/12/16 סיבובים, כ־70%), וגם זמן התגובה הממוצע ל«קדימה» חייב להיות נמוך מ־800 מילישניות'
     ]
   },
   'vigilance_task': {
@@ -2339,6 +2627,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isa-isa na sumisilay ang mga simbolo; pindutin lang ang button kapag nakita mo ang ◆.',
       'Sa ibang simbolo, kailangang pigilin ang sarili — kapag pumindot ka, false alarm iyon.',
       'Pasado ka kapag sapat ang tama at kakaunti ang false alarm (nagbabago ang bilang ng stimulus at pass line ayon sa antas ng hirap).'
+    ],
+    fa: [
+      'نمادها یکی پس از دیگری ظاهر می‌شوند؛ فقط وقتی ◆ را دیدید دکمه را بزنید',
+      'با دیدن هر نماد دیگری باید خودتان را نگه دارید؛ ضربه زدن یعنی هشدار اشتباه',
+      'با تعداد کافی پاسخ درست و هشدارهای اشتباه کم، مرحله را رد می‌کنید (تعداد محرک‌ها و حد قبولی با سطح دشواری تغییر می‌کند)'
+    ],
+    ur: [
+      'علامتیں ایک کے بعد ایک چمکتی ہیں، صرف ◆ نظر آنے پر بٹن دبائیں',
+      'کوئی اور علامت نظر آئے تو رکے رہیں — دبا دیا تو غلط اطلاع شمار ہوگی',
+      'کافی درست ٹکر اور کم غلط اطلاعات پر لیول مکمل (محرکات کی تعداد اور پاس ہونے کی حد مشکل کی سطح کے ساتھ بدلتی ہے)'
+    ],
+    he: [
+      'סמלים מובהקים זה אחר זה; הקישו על הכפתור רק כשאתם רואים ◆',
+      'כשמופיע סמל אחר חובה להתאפק — הקשה נחשבת להתראת שווא',
+      'עברו אם יש מספיק פגיעות ומעט התראות שווא (מספר הגירויים וקו המעבר משתנים לפי רמת הקושי)'
     ]
   },
   'stroop_test': {
@@ -2452,6 +2755,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May salitang kulay sa screen na nakasulat sa ibang kulay (halimbawa, ang salitang \'pula\' ay nakasulat sa berde).',
       'Ang kulay ng tinta ang sagot, hindi ang nakasulat na salita.',
       'Normal: pasado ka kapag 10 o higit pang tama sa 12 tanong; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'روی صفحه یک واژه رنگ دیده می‌شود که با رنگ دیگری چاپ شده است (مثلاً واژه «قرمز» با جوهر سبز نوشته شده)',
+      'پاسخ باید رنگ جوهر باشد، نه آنچه واژه می‌گوید',
+      'سطح متوسط: از ۱۲ سؤال با ۱۰ پاسخ درست یا بیشتر مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'اسکرین پر ایک رنگ کا لفظ کسی دوسرے رنگ میں چھپا ہوتا ہے (مثلاً لفظ «سرخ» سبز رنگ میں)',
+      'جواب اس کی روشنائی کا رنگ ہے، نہ کہ لفظ کیا لکھا ہے',
+      'درمیانہ سطح: 12 سوالوں میں 10 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'על המסך מופיעה מילה של צבע, אבל היא מודפסת בצבע אחר (למשל המילה «אדום» בדיו ירוק)',
+      'עליכם לענות לפי צבע הדיו, לא לפי מה שכתוב במילה',
+      'ברמה הבינונית: עוברים עם 10 תשובות נכונות או יותר מתוך 12; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'reverse_stroop': {
@@ -2565,6 +2883,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Parehong uri ng salita na hindi tugma ang kahulugan at kulay ng tinta, ngunit baligtad naman ngayon.',
       'Ang nakasulat na salita ang sagot, hindi ang kulay ng tinta.',
       'Normal: pasado ka kapag 10 o higit pang tama sa 12 tanong at mas mababa sa 1800 ms ang average na reaksyon; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'از همان نوع واژه‌هایی که «معنا و رنگ جوهرشان نمی‌خواند»، اما این بار برعکس',
+      'پاسخ باید معنای واژه باشد، نه رنگ جوهر آن',
+      'سطح متوسط: از ۱۲ سؤال با ۱۰ پاسخ درست یا بیشتر و میانگین واکنش کمتر از ۱۸۰۰ میلی‌ثانیه مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'یہ بھی وہی «لفظ کے مطلب اور روشنائی کے رنگ میں تضاد» والا کھیل ہے، مگر اس بار معاملہ الٹا ہے',
+      'جواب بتانا ہے کہ لفظ کیا لکھا ہے، اس کی روشنائی کا رنگ نہیں',
+      'درمیانہ سطح: 12 سوالوں میں 10 یا زیادہ درست اور اوسط ردعمل 1800 ملی سیکنڈ سے کم ہو تو لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'אותן מילים שבהן המשמעות והדיו אינם תואמים, אבל הפעם זה הפוך',
+      'עליכם לענות מה כתוב במילה, לא מה צבע הדיו שלה',
+      'ברמה הבינונית: עוברים עם 10 תשובות נכונות או יותר מתוך 12 וגם זמן תגובה ממוצע נמוך מ־1800 מילישניות; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'stroop_number_size': {
@@ -2678,6 +3011,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na numero, ngunit sadyang nakakalito ang laki ng font nito (maliit ang numero pero malaki ang font, malaki ang numero pero maliit ang font).',
       'Tingnan lang ang numero mismo — mas malaki ba o mas maliit ito kaysa sa 5?',
       'Normal: pasado ka kapag 10 o higit pang tama sa 12 tanong; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'یک عدد ظاهر می‌شود، اما اندازه قلم آن عمداً گیج‌کننده است (عدد کوچک درشت و عدد بزرگ ریز چاپ می‌شود)',
+      'فقط به خود عدد نگاه کنید: از ۵ بزرگ‌تر است یا کوچک‌تر؟',
+      'سطح متوسط: از ۱۲ سؤال با ۱۰ پاسخ درست یا بیشتر مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'ایک ہندسہ آتا ہے مگر اس کا فونٹ سائز جان بوجھ کر گمراہ کن ہوتا ہے (چھوٹی قدر بڑی لکھی، بڑی قدر چھوٹی)',
+      'صرف ہندسے کی قدر دیکھیں — یہ 5 سے بڑا ہے یا چھوٹا؟',
+      'درمیانہ سطح: 12 سوالوں میں 10 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מופיעה ספרה, אבל גודל הגופן שלה מטעה בכוונה (ערך קטן מוצג גדול, וערך גדול מוצג קטן)',
+      'התעלמו מהגודל — רק קבעו אם הספרה גדולה מ־5 או קטנה מ־5',
+      'ברמה הבינונית: עוברים עם 10 תשובות נכונות או יותר מתוך 12; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'color_word_match_up': {
@@ -2791,6 +3139,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Paghuhusga sa istilong Stroop sa pagitan ng kahulugan ng salita at kulay ng tinta; nagpapalitan ang dalawang uri ng tanong.',
       'Tingnang mabuti kung ang tanong ay tungkol sa salita o sa kulay ng tinta, bago piliin ang sagot.',
       'Nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap; kapag umabot sa 6 ang mali, talo ka.'
+    ],
+    fa: [
+      'قضاوت سبک استروپ میان «معنای واژه و رنگ جوهر»؛ دو نوع پرسش یکی در میان می‌آید',
+      'دقت کنید که سؤال از «واژه» می‌پرسد یا از «رنگ جوهر»، بعد گزینه‌ها را ببینید',
+      'تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند؛ با ۶ پاسخ اشتباه بازی را می‌بازید'
+    ],
+    ur: [
+      'سٹروپ طرز کا «لفظ کے مطلب بمقابلہ روشنائی کے رنگ» کا فیصلہ، دونوں طرح کے سوال باری باری آتے ہیں',
+      'غور سے دیکھیں کہ سوال «لفظ» کے بارے میں ہے یا «روشنائی کے رنگ» کے بارے میں، پھر آپشن چنیں',
+      'سوالوں کی تعداد اور پاس ہونے کی حد مشکل کی سطح کے ساتھ بدلتی ہے؛ 6 غلط جوابات پر ناکامی'
+    ],
+    he: [
+      'שיפוט בסגנון סטרופ של משמעות המילה מול צבע הדיו, ושתי צורות השאלה מופיעות לסירוגין',
+      'שימו לב היטב אם השאלה שואלת על המילה או על צבע הדיו, ואז בחרו',
+      'מספר השאלות וקו המעבר משתנים לפי רמת הקושי; 6 תשובות שגויות גוררות הפסד'
     ]
   },
   'dynamic_salience': {
@@ -2905,6 +3268,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa mga kahon sa screen, may isang lumiliwanag — pindutin ito para makapuntos.',
       'Pagkapindot, lilipat ito sa ibang puwesto at muling liliwanag.',
       'Pasado ka kapag sapat na ang tama (nagbabago ang time limit at target na bilang ayon sa antas ng hirap); ang maling pindot ay hindi bawas sa oras, ngunit binibilang.'
+    ],
+    fa: [
+      'در میان مربع‌های روی صفحه یکی روشن می‌شود؛ روی آن ضربه بزنید تا امتیاز بگیرید',
+      'پس از ضربه زدن، خودش جای دیگری می‌رود و دوباره روشن می‌شود',
+      'با تعداد کافی ضربه درست مرحله را رد می‌کنید (مهلت و تعداد هدف با سطح دشواری تغییر می‌کند)؛ ضربه اشتباه از زمان کم نمی‌کند اما به عنوان خطا شمرده می‌شود'
+    ],
+    ur: [
+      'اسکرین پر خانوں میں سے ایک روشن ہوتا ہے، اس پر ٹیپ کریں تو پوائنٹ ملتے ہیں',
+      'ٹیپ کرنے کے بعد وہ خود جگہ بدل کر دوبارہ روشن ہو جاتا ہے',
+      'کافی بار درست ٹیپ پر لیول مکمل (وقت کی حد اور ہدف تعداد مشکل کی سطح کے ساتھ بدلتی ہے)؛ غلط ٹیپ پر وقت نہیں کٹتا مگر غلطیاں شمار ہوتی ہیں'
+    ],
+    he: [
+      'בין ריבועים רבים על המסך אחד מהם נדלק — הקישו עליו כדי לזכות בניקוד',
+      'אחרי שהקלקתם עליו, הוא עובר למקום אחר ונדלק שוב',
+      'עברו את השלב אם צברתם מספיק פגיעות (מגבלת הזמן ויעד הפגיעות משתנים לפי רמת הקושי); הקשות שגויות אינן עולות זמן אבל נספרות'
     ]
   },
   'blink_detector': {
@@ -3019,6 +3397,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Paminsan-minsan ay mabilis na kumukurap ang mga mata sa screen (mga 0.2 segundo).',
       'Kapag nakakita ka ng kurap, pindutin agad ang button; kapag hindi kumukurap, huwag pindutin.',
       'Pasado ka kapag 6 o higit pang tama sa 10 kurap at hindi hihigit sa 3 ang false alarm.'
+    ],
+    fa: [
+      'چشم‌های روی صفحه گاهی خیلی سریع پلک می‌زنند (حدود ۰.۲ ثانیه)',
+      'به محض دیدن پلک، فوراً دکمه را بزنید؛ اگر پلکی نبود ضربه نزنید',
+      'با ۶ ضربه درست یا بیشتر در ۱۰ پلک و حداکثر ۳ هشدار اشتباه مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر آنکھیں کبھی کبھی بہت تیزی سے پلک جھپکتی ہیں (تقریباً 0.2 سیکنڈ)',
+      'پلک دیکھتے ہی فوراً بٹن دبائیں، پلک نہ جھپکے تو نہ دبائیں',
+      '10 پلکوں میں 6 یا زیادہ بار درست ٹیپ اور غلط اطلاعات 3 سے زیادہ نہ ہوں تو لیول مکمل'
+    ],
+    he: [
+      'העיניים שעל המסך ממצמצות מדי פעם במהירות (כ־0.2 שניות)',
+      'ברגע שאתם מבחינים במצמוץ הקישו על הכפתור; אם אין מצמוץ, אל תקישו',
+      'עברו אם פגעתם לפחות 6 פעמים מתוך 10 מצמוצים והתראות השווא לא עולות על 3'
     ]
   },
   'focus_tunnel': {
@@ -3133,6 +3526,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa 5×5 na madilim na board, ang mga cell lang sa loob ng radius ng gitnang \'tunnel\' ang maliwanag, at laging nasa maliwanag na bahagi ang target na 🎯.',
       'Sa bawat paghahanap mo rito, lumiliit ng isang singsing ang tunnel, at lalong dumidilim ang mga distractor sa paligid.',
       'Maghanap ng 6 na target para makapasa; kapag 3 beses kang nagkamali ng pindot, mabibigo ka.'
+    ],
+    fa: [
+      'در صفحه تاریک ۵×۵ فقط خانه‌های داخل شعاع «تونل» مرکزی روشن هستند و هدف 🎯 همیشه درون ناحیه روشن است',
+      'هر بار که هدفی پیدا کنید، تونل یک حلقه باریک‌تر می‌شود و عوامل مزاحم اطراف کمرنگ‌تر می‌شوند',
+      'با پیدا کردن ۶ هدف مرحله را رد می‌کنید؛ با ۳ ضربه اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      '5×5 کے اندھیرے تختے میں صرف مرکزی «سرنگ» کے دائرے کے خانے روشن ہوتے ہیں، اور 🎯 ہمیشہ اسی روشن حصے میں چھپا ہوتا ہے',
+      'ہر بار ملنے پر سرنگ ایک حلقہ تنگ ہو جاتی ہے، ارد گرد کے بھٹکانے والے نشانات مزید مدھم ہو جاتے ہیں',
+      '6 ہدف ڈھونڈ لیں تو لیول مکمل؛ 3 غلط ٹیپ پر ناکامی'
+    ],
+    he: [
+      'בלוח אפל בגודל 5×5 רק התאים שנמצאים ברדיוס של ה«מנהרה» המרכזית מוארים, והמטרה 🎯 נמצאת תמיד בתוך האזור המואר',
+      'בכל פעם שמוצאים מטרה המנהרה מצטמצמת בטבעת אחת, והמסיחים שסביבה נעשים כהים יותר',
+      'מצאו 6 מטרות כדי לעבור את השלב; 3 הקשות שגויות גוררות הפסד'
     ]
   },
   'spatial_conflict': {
@@ -3247,6 +3655,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nakakalito ang palaso sa tatlong paraan nang sabay: ang direksyong tinuturo, ang nakasulat na salita, at ang posisyon nito (halimbawa, nakasulat na kaliwa, ngunit nakaturo sa kanan, at nasa itaas).',
       'Sundin lang ang aktwal na direksyong tinuturo ng palaso, huwag pansinin ang nakasulat.',
       'Normal: pasado ka kapag 9 o higit pang tama sa 12 tanong; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'جهت فلش، نوشته و جایگاه آن سه چیزند که با هم تداخل ایجاد می‌کنند (مثلاً نوشته «چپ»، اما فلش به راست اشاره دارد و در بالا قرار گرفته)',
+      'فقط جهت واقعی فلش را دنبال کنید و به نوشته آن کاری نداشته باشید',
+      'سطح متوسط: از ۱۲ سؤال با ۹ پاسخ درست یا بیشتر مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'تیر کا «رُخ / لفظ / جگہ» تینوں آپس میں الجھاتے ہیں (مثلاً لکھا بائیں، بنا دائیں، رکھا اوپر)',
+      'صرف تیر کی اصل سمت کے مطابق چلیں، اس پر لکھے لفظ کو نظر انداز کریں',
+      'درمیانہ سطح: 12 سوالوں میں 9 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'החץ מבלבל בשלושה דברים בו-זמנית: הכיוון שאליו הוא מצביע, הטקסט שעליו והמיקום שלו (למשל כתוב שמאלה, מצויר ימינה, והוא נמצא למעלה)',
+      'פעלו רק לפי הכיוון האמיתי שאליו מצביע החץ, והתעלמו מהטקסט',
+      'ברמה הבינונית: עוברים עם 9 תשובות נכונות או יותר מתוך 12; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'typoglycemia_decoder': {
@@ -3361,6 +3784,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang bawat salita ay may natitirang unang at huling titik lamang, at magulo ang mga titik sa gitna (tulad ng tihs).',
       'Basahin ang buong pangungusap sa pamamagitan ng pakiramdam sa wika, pagkatapos piliin ang tamang pangungusap mula sa mga opsyon.',
       'Normal: pasado ka kapag 4 o higit pang pangungusap ang nabasa nang tama sa 6; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'از هر واژه فقط حرف اول و آخر می‌ماند و وسط آن کاملاً به هم می‌ریزد (مثل tihs)',
+      'با حس زبان جمله را بخوانید و سپس جمله درست را از میان گزینه‌ها انتخاب کنید',
+      'سطح متوسط: با خواندن درست ۴ جمله از ۶ جمله مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'ہر لفظ کے صرف پہلے اور آخری حرف برقرار رہتے ہیں، درمیان بالکل اُلٹ پلٹ ہوتا ہے (مثلاً tihs جیسا)',
+      'زبان کے اندازے سے پورا جملہ پڑھیں، پھر آپشنوں میں سے درست جملہ چنیں',
+      'درمیانہ سطح: 6 جملوں میں 4 یا زیادہ درست پڑھنے پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מכל מילה נשמרות רק האות הראשונה והאחרונה, והאמצע מעורבב (למשל tihs)',
+      'קראו את המשפט כולו לפי התחושה, ואז בחרו מבין האפשרויות את המשפט הנכון',
+      'ברמה הבינונית: עוברים אם קוראים נכון 4 משפטים או יותר מתוך 6; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'homophone_hunt': {
@@ -3475,6 +3913,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng babala sa bigkas (halimbawa /aɪ/), at pipiliin mo mula sa apat na salita ang may parehong tunog.',
       'May halo sa parehong tanong na mga salitang magkatulad ang baybay ngunit iba ang bigkas.',
       'Pasado ka kapag sapat ang tamang sagot (nagbabago ang bilang ng tanong at time limit ayon sa antas ng hirap); may parusang 2 segundo ang maling pindot.'
+    ],
+    fa: [
+      'راهنمای تلفظ داده می‌شود (مثل /aɪ/)؛ از میان چهار واژه، واژه‌ای را انتخاب کنید که هم‌آوا با آن است',
+      'در یک سؤال، واژه‌هایی با املای مشابه اما تلفظ متفاوت هم قاطی می‌شوند',
+      'با تعداد کافی پاسخ درست مرحله را رد می‌کنید (تعداد سؤال‌ها و مهلت با سطح دشواری تغییر می‌کند)؛ هر ضربه اشتباه ۲ ثانیه جریمه دارد'
+    ],
+    ur: [
+      'تلفظ کا اشارہ دیا جاتا ہے (مثلاً /aɪ/)، چار لفظوں میں سے وہ چنیں جو اسی آواز کا ہو',
+      'ایک ہی سوال میں ملتے جلتے ہجے مگر مختلف تلفظ والے لفظ شامل کر دیے جاتے ہیں',
+      'کافی سوالات درست کرنے پر لیول مکمل (سوالوں کی تعداد اور وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)؛ غلط ٹیپ پر 2 سیکنڈ جرمانہ'
+    ],
+    he: [
+      'מוצג רמז הגייה (למשל /aɪ/), ועליכם לבחור מבין ארבע מילים את זו שנשמעת זהה',
+      'באותה שאלה מוכנסות גם מילים שנכתבות דומה אך נשמעות אחרת',
+      'ענו נכון על מספיק שאלות כדי לעבור (מספר השאלות ומגבלת הזמן משתנים לפי רמת הקושי); הקשה שגויה גוררת עונש של 2 שניות'
     ]
   },
   'math_guess': {
@@ -3589,6 +4042,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lihim na numero sa pagitan ng 1 at 100, at may 7 pagkakataon ka.',
       'Pagkatapos ng bawat hula, sasabihin kung masyadong mataas o masyadong mababa — paliitin ang saklaw gamit ang binary search.',
       'Hulaan ito sa loob ng 7 pagsubok para makapasa; kapag naubos ang pagkakataon, mabibigo ka.'
+    ],
+    fa: [
+      'عددی مخفی بین ۱ تا ۱۰۰ در نظر گرفته شده و ۷ فرصت دارید',
+      'پس از هر حدس به شما می‌گویند بزرگ‌تر است یا کوچک‌تر؛ با روش دو بخشی محدوده را تنگ کنید',
+      'اگر در ۷ فرصت عدد را درست حدس بزنید مرحله را رد می‌کنید؛ اگر فرصت‌ها تمام شود شکست می‌خورید'
+    ],
+    ur: [
+      'خفیہ نمبر 1 سے 100 کے درمیان ہے، آپ کو 7 مواقع ملیں گے',
+      'ہر اندازے کے بعد بتایا جاتا ہے کہ زیادہ بڑا ہے یا چھوٹا، دو حصوں میں بانٹ کر دائرہ تنگ کریں',
+      '7 کوششوں میں نمبر پکڑ لیں تو لیول مکمل؛ مواقع ختم ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'המספר הסודי נמצא בין 1 ל־100, ויש לכם 7 ניסיונות',
+      'אחרי כל ניחוש תקבלו הודעה אם ניחשתם גבוה מדי או נמוך מדי — צמצמו את הטווח בחיפוש בינארי',
+      'נחשו את המספר בתוך 7 ניסיונות כדי לעבור את השלב; אם הניסיונות נגמרים, הפסדתם'
     ]
   },
   'quick_math': {
@@ -3703,6 +4171,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mabilisang mental na aritmetika laban sa orasan, sunud-sunod na tanong (nagbabago ang time limit ayon sa antas ng hirap).',
       'May puntos ang tamang sagot, may bawas sa oras ang mali — mas mabilis ka, mas mataas ang puntos.',
       'Umabot ng 100 puntos para makapasa.'
+    ],
+    fa: [
+      'محاسبه ذهنی سرعتی با زمان محدود، سؤالی پشت سؤال دیگر (مهلت با سطح دشواری تغییر می‌کند)',
+      'پاسخ درست امتیاز می‌آورد و پاسخ اشتباه از زمان کم می‌کند؛ هرچه سریع‌تر باشید امتیاز بیشتری می‌گیرید',
+      'با رسیدن به ۱۰۰ امتیاز از مرحله عبور می‌کنید'
+    ],
+    ur: [
+      'وقت کی حد میں ذہنی حساب کے تیز سوال، ایک کے بعد ایک (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)',
+      'درست جواب پر پوائنٹ بڑھتے ہیں، غلط پر وقت کٹتا ہے؛ رفتار جتنی تیز اسکور اتنا زیادہ',
+      '100 پوائنٹس حاصل کریں تو لیول مکمل'
+    ],
+    he: [
+      'חשבון בעל פה בקצב מהיר נגד השעון, שאלה אחרי שאלה (מגבלת הזמן משתנה לפי רמת הקושי)',
+      'תשובה נכונה מוסיפה ניקוד, תשובה שגויה מורידה זמן; ככל שאתם מהירים יותר כך הניקוד גבוה יותר',
+      'השיגו 100 נקודות כדי לעבור את השלב'
     ]
   },
   'target_number': {
@@ -3817,6 +4300,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng tatlong numero at isang target na halaga, at may 4 na ekspresyon sa ibaba.',
       'Piliin ang ekspresyong ang resulta ay eksaktong katumbas ng target.',
       'Normal: pasado ka kapag 5 o higit pang tama sa 6; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'سه عدد و یک مقدار هدف به شما داده می‌شود و پایین ۴ عبارت قرار دارد',
+      'عبارتی را انتخاب کنید که نتیجه‌اش دقیقاً برابر مقدار هدف است',
+      'سطح متوسط: از ۶ سؤال با ۵ پاسخ درست یا بیشتر مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'آپ کو تین عدد اور ایک ہدف قیمت دی جاتی ہے، نیچے 4 مساواتیں ہوتی ہیں',
+      'وہ مساوات چنیں جس کا نتیجہ بالکل ہدف کے برابر ہو',
+      'درمیانہ سطح: 6 سوالوں میں 5 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מקבלים שלושה מספרים וערך יעד, ומתחתיהם 4 ביטויים',
+      'בחרו את הביטוי שתוצאתו שווה בדיוק לערך היעד',
+      'ברמה הבינונית: עוברים עם 5 תשובות נכונות או יותר מתוך 6; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'missing_operator': {
@@ -3931,6 +4429,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May kulang na isa sa + − × ÷ sa isang equation — piliin ang gagawa nitong tama.',
       'Sumagot laban sa orasan — mas mabilis kang sumagot, mas maraming tanong ang makikita mo (nagbabago ang time limit ayon sa antas ng hirap).',
       'Pasado ka kapag sapat ang tamang sagot (nagbabago ang bilang ng tanong at time limit ayon sa antas ng hirap); kapag umabot sa zero ang oras, mabibigo ka.'
+    ],
+    fa: [
+      'در یک معادله یکی از عملگرهای + − × ÷ جا افتاده است؛ عملگری را انتخاب کنید که معادله را درست می‌کند',
+      'پاسخ‌دهی زمان‌دار است؛ هرچه سریع‌تر جواب دهید سؤال‌های بیشتری خواهید دید (مهلت با سطح دشواری تغییر می‌کند)',
+      'با تعداد کافی پاسخ درست مرحله را رد می‌کنید (تعداد سؤال‌ها و مهلت با سطح دشواری تغییر می‌کند)؛ اگر زمان به صفر برسد شکست می‌خورید'
+    ],
+    ur: [
+      'مساوات میں + − × ÷ میں سے ایک علامت غائب ہے، وہ چنیں جو اسے درست کر دے',
+      'وقت کی حد میں جواب دیں، جتنا تیز جواب اتنا زیادہ سوالات (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)',
+      'کافی سوالات درست کرنے پر لیول مکمل (سوالوں کی تعداد اور وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)؛ وقت صفر ہونے پر ناکامی'
+    ],
+    he: [
+      'במשוואה חסר אחד מהסימנים + − × ÷ — בחרו את הסימן שהופך אותה לנכונה',
+      'ענו נגד השעון — ככל שאתם עונים מהר יותר כך תקבלו יותר שאלות (מגבלת הזמן משתנה לפי רמת הקושי)',
+      'ענו נכון על מספיק שאלות כדי לעבור (מספר השאלות ומגבלת הזמן משתנים לפי רמת הקושי); כשהזמן מגיע לאפס, הפסדתם'
     ]
   },
   'digit_span_reverse': {
@@ -4045,6 +4558,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isa-isang sumisilay ang mga digit, pagkatapos ay pindutin muli ang mga ito nang baliktad mula sa memorya (ang 1 2 3 ay nagiging 3 2 1).',
       'Nagbabago ang bilang ng round ayon sa antas ng hirap (6 sa Normal), at may dagdag na isang digit bawat dalawang round.',
       'Normal: pasado ka kapag 5 o higit pang round ang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'عددها یکی پس از دیگری ظاهر می‌شوند؛ پس از پایان، آن‌ها را از حفظ به ترتیب برعکس ضربه بزنید (۱ ۲ ۳ می‌شود ۳ ۲ ۱)',
+      'تعداد دورها با سطح دشواری تغییر می‌کند (در سطح متوسط ۶ دور)؛ هر دو دور یک رقم به طول اضافه می‌شود',
+      'سطح متوسط: با ۵ دور پاسخ درست یا بیشتر مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'ہندسے ایک کے بعد ایک چمکتے ہیں، چمکنے کے بعد یادداشت سے اُلٹی ترتیب میں ٹیپ کریں (سیدھا 1 2 3، آپ نے 3 2 1 دبانا ہے)',
+      'راؤنڈز کی تعداد مشکل کی سطح کے ساتھ بدلتی ہے (درمیانہ: 6 راؤنڈ)، ہر دو راؤنڈ بعد ایک ہندسہ بڑھ جاتا ہے',
+      'درمیانہ سطح: 5 یا زیادہ راؤنڈ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'ספרות מובהקות זו אחר זו; לאחר שהן נעלמות, הקישו עליהן חזרה בסדר הפוך (1 2 3 יהפוך ל־3 2 1)',
+      'מספר הסיבובים משתנה לפי רמת הקושי (6 סיבובים ברמה הבינונית), ובכל שני סיבובים נוספת ספרה אחת',
+      'ברמה הבינונית: עוברים עם 5 סיבובים נכונים או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'probe_digit_span': {
@@ -4159,6 +4687,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isa-isang sumisilay ang mga digit; pagkatapos mawala, tatanungin ka kung \'ano ang k-th digit?\'',
       'I-type ang sagot gamit ang keypad sa screen — kapag tama, may dagdag na isang digit at magpapatuloy.',
       'Nagbabago ang pinakamataas na bilang ng digit ayon sa antas ng hirap (8 sa Normal); isang maling sagot lang ay tapos na.'
+    ],
+    fa: [
+      'رقم‌ها یکی یکی ظاهر می‌شوند؛ بعد از تمام شدن، از شما می‌پرسد که رقم k-ام چه بوده است',
+      'با صفحه‌کلید روی صفحه پاسخ دهید؛ اگر درست باشد یک رقم اضافه می‌شود و ادامه می‌دهید',
+      'سقف تعداد رقم‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۸ رقم)؛ یک پاسخ اشتباه در میانه راه باعث شکست می‌شود'
+    ],
+    ur: [
+      'ہندسے ایک ایک کر کے چمکتے ہیں، غائب ہونے کے بعد پوچھا جاتا ہے کہ «k-واں ہندسہ کون سا تھا؟»',
+      'اسکرین کیپیڈ سے جواب دیں، درست جواب پر ایک ہندسہ بڑھ کر کھیل جاری رہتا ہے',
+      'ہندسوں کی زیادہ سے زیادہ لمبائی مشکل کی سطح کے ساتھ بدلتی ہے (درمیانہ: 8 ہندسے)؛ درمیان میں غلط جواب پر ناکامی'
+    ],
+    he: [
+      'ספרות מובהקות אחת אחרי השנייה, ואחר כך נשאלים «מה הייתה הספרה במיקום ה-k?»',
+      'הקלידו אותה במקלדת שעל המסך; תשובה נכונה מוסיפה עוד ספרה וממשיכה',
+      'מספר הספרות המרבי משתנה לפי רמת הקושי (8 ספרות ברמה הבינונית); תשובה שגויה אחת מסיימת את הסיבוב בהפסד'
     ]
   },
   'shell_game': {
@@ -4273,6 +4816,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tingnan munang mabuti kung saang tasa nakapuwesto ang bola.',
       'Pagkatapos, magpapalitan ng puwesto ang mga tasa; kapag tumigil na, pindutin kung nasaan ang bola.',
       'Pasado ka kapag sunud-sunod na natumbok ang bilang ng round sa antas na ito (4 / 5 / 7), at may dagdag na 2 shuffle sa bawat round na malalampasan.'
+    ],
+    fa: [
+      'اول خوب ببینید توپ زیر کدام کاسه است',
+      'سپس کاسه‌ها شروع به جابه‌جایی می‌کنند؛ وقتی ایستادند، جای توپ را ضربه بزنید',
+      'با زدن پشت سر هم تعداد مراحل این سختی (۴ / ۵ / ۷ مرحله) مرحله را رد می‌کنید؛ با هر مرحله ۲ جابه‌جایی بیشتر می‌شود'
+    ],
+    ur: [
+      'پہلے غور سے دیکھیں کہ گیند کس پیالے کے نیچے ہے',
+      'پھر پیالے شفل ہونے لگتے ہیں، رکنے پر گیند کی جگہ پر ٹیپ کریں',
+      'اس درجے کے راؤنڈ لگاتار درست کریں (4 / 5 / 7 راؤنڈ) تو لیول مکمل، ہر لیول مکمل کرنے پر شفل 2 بار بڑھ جاتے ہیں'
+    ],
+    he: [
+      'תחילה שימו לב תחת איזו כוס נמצא הכדור',
+      'אחר כך הכוסות מתחילות להתערבב; כשהן נעצרות, הקישו על מקום הכדור',
+      'ענו נכון ברצף על מספר השלבים של הרמה הזאת (4 / 5 / 7 שלבים) כדי לעבור, ובכל שלב מתווספים 2 ערבובים'
     ]
   },
   'orbit_tap': {
@@ -4387,6 +4945,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May 12 na puwesto sa isang pabilog na riles, at bawat 1.1 segundo ay tumatalon ang target na 🛰️ sa ibang puwesto.',
       'Ang bawat tama ay +1, at binibilang ang mga mintis.',
       'Pasado ka kapag nakagawa ng 10 tama bago maubos ang oras (nagbabago ang time limit ayon sa antas ng hirap); kapag naubos ang oras, mabibigo ka.'
+    ],
+    fa: [
+      '۱۲ نقطه روی یک مدار حلقه‌ای چیده شده‌اند و هدف 🛰️ هر ۱.۱ ثانیه به جای دیگری می‌پرد',
+      'هر ضربه درست ۱+ امتیاز دارد و ضربه خالی شمرده می‌شود',
+      'با ۱۰ ضربه درست پیش از پایان زمان مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)؛ اگر زمان تمام شود شکست می‌خورید'
+    ],
+    ur: [
+      'گول مدار پر 12 ٹھکانے لگے ہیں، ہدف 🛰️ ہر 1.1 سیکنڈ بعد کہیں اور کود جاتا ہے',
+      'ایک درست ٹیپ پر +1، خالی جگہ پر ٹیپ بھی شمار ہوتی ہے',
+      'وقت ختم ہونے سے پہلے 10 بار درست ٹیپ پر لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)؛ وقت ختم ہونے پر ناکامی'
+    ],
+    he: [
+      'על מסלול טבעתי מסודרים 12 מקומות עמידה, והמטרה 🛰️ קופצת למקום אחר כל 1.1 שניות',
+      'כל פגיעה מזכה ב־+1, והחטאות נספרות',
+      'הקישו על המטרה 10 פעמים לפני שנגמר הזמן כדי לעבור (מגבלת הזמן משתנה לפי רמת הקושי); כשהזמן נגמר, הפסדתם'
     ]
   },
   'game24': {
@@ -4501,6 +5074,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa simula, bibigyan ka ng 4 na numero — gamitin lahat ang mga ito kasama ang + − × ÷ para makabuo ng eksaktong 24.',
       'Pindutin ang isang numero, pagkatapos ang isa pa, at ang operator — magsasama ang dalawang numero sa isang resulta.',
       'Bawat puzzle ay sinuri gamit ang kumpletong paghahanap, kaya garantisadong may solusyon.'
+    ],
+    fa: [
+      'در شروع ۴ عدد به شما داده می‌شود؛ با + − × ÷ همه آن‌ها را به کار ببرید و به ۲۴ برسید',
+      'یک عدد را ضربه بزنید، سپس عدد دیگر را و در آخر عملگر را؛ دو عدد در یک نتیجه ادغام می‌شوند',
+      'هر معمای این بازی با جست‌وجوی کامل بررسی شده و تضمین شده که همیشه جواب دارد'
+    ],
+    ur: [
+      'شروع میں 4 عدد ملتے ہیں، + − × ÷ استعمال کر کے ان سب کو ملا کر 24 بنائیں',
+      'پہلے ایک عدد پھر دوسرے عدد اور آخر میں علامت پر ٹیپ کریں، دونوں عدد ایک نتیجے میں مل جاتے ہیں',
+      'ہر پہیلی مکمل جانچ سے گزری ہوتی ہے، حل کی ضمانت ہے'
+    ],
+    he: [
+      'בתחילת המשחק מקבלים 4 מספרים — השתמשו בכולם עם + − × ÷ כדי להגיע בדיוק ל־24',
+      'הקישו על מספר אחד, אחר כך על מספר שני, ולבסוף על פעולה — שני המספרים מתמזגים לתוצאה אחת',
+      'כל חידה נבדקת באופן מלא, כך שתמיד קיים פתרון'
     ]
   },
   'gomoku': {
@@ -4615,6 +5203,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang board ay 11×11 / 15×15 / 20×20 depende sa antas ng hirap; ikaw ang itim at mauuna, at ang layunin ay makagawa ng limang magkakasunod (pahalang, patayo o pahilis).',
       'Gumagamit ang kompyuter ng heuristic na pagtingin: agad na mananalo kung makakabuo ito ng lima, at haharangin ka muna kung malapit ka nang makabuo ng lima.',
       'Ang unang makabuo ng limang magkakasunod ang panalo.'
+    ],
+    fa: [
+      'تخته بسته به سطح دشواری ۱۱×۱۱ / ۱۵×۱۵ / ۲۰×۲۰ است؛ شما مهره سیاه دارید و اول بازی می‌کنید؛ هدف این است که پنج مهره را در یک خط (افقی، عمودی یا مورب) کنار هم بگذارید',
+      'رایانه با امتیازدهی اکتشافی بازی می‌کند: اگر بتواند پنج‌تا کند فوراً برنده می‌شود و اگر شما بتوانید پنج‌تا کنید جلوی شما را می‌گیرد',
+      'هر کس اول پنج مهره را کنار هم بگذارد برنده است'
+    ],
+    ur: [
+      'تختہ مشکل کی سطح کے مطابق 11×11 / 15×15 / 20×20 ہوتا ہے، آپ سیاہ مہرے سے پہلے چلتے ہیں، مقصد پانچ مہرے ایک لائن میں جوڑنا (افقی، عمودی، ترچھا سب شمار)',
+      'کمپیوٹر اندازے کے نمبروں سے فیصلہ کرتا ہے: اگر پانچ بن سکتے ہوں تو فوراً جیت لیتا ہے، آپ کے پانچ بننے والے ہوں تو پہلے روک دیتا ہے',
+      'جو پہلے پانچ مہرے جوڑے وہ جیت جاتا ہے'
+    ],
+    he: [
+      'גודל הלוח משתנה לפי רמת הקושי: 11×11 / 15×15 / 20×20; אתם משחקים בשחור ומתחילים, והמטרה היא להעמיד חמישה ברצף (בשורה, בעמודה או באלכסון)',
+      'המחשב משתמש בניקוד היוריסטי: אם הוא יכול להשלים חמישה הוא מנצח מיד, ואם לכם יש אפשרות כזאת הוא חוסם אתכם',
+      'מי שמשלים חמישה ראשון מנצח'
     ]
   },
   'hanoi': {
@@ -4729,6 +5332,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang disc lang ang pwedeng ilipat sa isang pagkakataon, at hindi pwedeng ipatong ang mas malaking disc sa mas maliit.',
       'Ang layunin ay ilipat ang lahat ng disc mula sa pinakakaliwang peg papunta sa pinakakanan.',
       'Pasado ka kapag nasa kanang peg na ang lahat ng disc.'
+    ],
+    fa: [
+      'هر بار فقط می‌توانید یک دیسک را جابه‌جا کنید و دیسک بزرگ‌تر هرگز نباید روی دیسک کوچک‌تر قرار بگیرد',
+      'هدف این است که همه دیسک‌ها را از چپ‌ترین میله به راست‌ترین میله منتقل کنید',
+      'وقتی تعداد دیسک‌های میله راست برابر کل تعداد شود، مرحله را رد کرده‌اید'
+    ],
+    ur: [
+      'ایک وقت میں صرف ایک ڈسک اٹھائی جا سکتی ہے، اور بڑی ڈسک چھوٹی کے اوپر نہیں رکھی جا سکتی',
+      'مقصد تمام ڈسکیں سب سے بائیں ستون سے سب سے دائیں ستون پر منتقل کرنا ہے',
+      'دائیں ستون پر ڈسکوں کی تعداد کل تعداد کے برابر ہو جائے تو لیول مکمل'
+    ],
+    he: [
+      'מותר להזיז דיסקה אחת בכל פעם, ודיסקה גדולה לא יכולה לשבת על דיסקה קטנה ממנה',
+      'המטרה היא להעביר את כל הדיסקות מהיתד השמאלית ביותר ליתד הימנית ביותר',
+      'עוברים את השלב כשעל היתד הימנית מונחות כל הדיסקות'
     ]
   },
   'mahjong_solitaire': {
@@ -4846,6 +5464,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '16 na tile sa 4×4 na grid (1~4 ng dalawang suit, dalawa bawat isa); pindutin ang dalawang magkaparehong tile para ipares.',
       'Nawawala lang ang mga ito kapag may landas sa pagitan nila na may hindi hihigit sa dalawang liko at dumadaan lamang sa mga bakanteng puwesto.',
       'Pasado ka kapag naalis lahat ng tile; kapag pagkatapos ng maraming reshuffle ay wala pa ring solusyon, mabibigo ka.'
+    ],
+    fa: [
+      '۱۶ کارت در یک شبکه ۴×۴ (از دو خال، هر کدام ۱ تا ۴، هر عدد دو کارت)؛ روی دو کارت یکسان ضربه بزنید تا جفت شوند',
+      'دو کارت فقط وقتی حذف می‌شوند که مسیری با حداکثر دو چرخش و تنها از میان خانه‌های خالی آن‌ها را وصل کند',
+      'با حذف همه کارت‌ها مرحله را رد می‌کنید؛ اگر پس از چند بار جابه‌جایی مجدد هم راه‌حلی نباشد شکست می‌خورید'
+    ],
+    ur: [
+      '4×4 میں کل 16 ٹائلیں (دو سوٹ کے 1~4، ہر ایک کی دو دو)؛ دو ملتی ٹائلوں پر ٹیپ کر کے جوڑا بنائیں',
+      'دو ٹائلوں کے درمیان ایسا راستہ ہو جو زیادہ سے زیادہ دو موڑ لے اور صرف خالی خانوں سے گزرے، تب ہی وہ غائب ہوتی ہیں',
+      'سب صاف ہو جائیں تو لیول مکمل؛ کئی بار شفل کے بعد بھی کوئی چال نہ نکلے تو ناکامی'
+    ],
+    he: [
+      '4×4, סך הכול 16 אריחים (שתי חליפות, 1 עד 4, שני אריחים מכל סוג); הקישו על שני אריחים זהים כדי לבנות זוג',
+      'אפשר להסיר שני אריחים רק אם אפשר לחבר ביניהם מסלול עם לא יותר משני מפנים שעובר רק דרך משבצות ריקות',
+      'הסירו את כל האריחים כדי לעבור את השלב; אם אחרי כמה ערבובים עדיין אין פתרון, הפסדתם'
     ]
   },
   'mancala': {
@@ -4960,6 +5593,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa turno mo, pumili ng isa sa sariling hukay at isa-isa mong ilagay ang mga bato sa mga sumusunod na hukay (lalaktawan ang imbakan ng kalaban).',
       'Kapag napunta sa sariling imbakan ang huling bato, may isa ka pang pagkakataon.',
       'Kapag napunta ang huling bato sa sariling bakanteng hukay, makukuha mo rin ang mga bato sa hukay ng kalabang direktang katapat nito.'
+    ],
+    fa: [
+      'وقتی نوبت شماست یکی از چاله‌های خودتان را انتخاب کنید و سنگ‌های داخلش را یکی یکی در چاله‌های بعدی بپاشید (از انبار حریف می‌گذرید)',
+      'اگر آخرین سنگ در انبار خودتان بیفتد، یک نوبت دیگر می‌گیرید',
+      'اگر آخرین سنگ در چاله خالی خودتان بیفتد، سنگ‌های چاله روبه‌روی آن در طرف حریف را هم جمع می‌کنید'
+    ],
+    ur: [
+      'جب آپ کی باری ہو تو اپنے کسی گڑھے کو چنیں اور اس کے پتھر ایک ایک کر کے آگے کے گڑھوں میں ڈالیں (مخالف کے ذخیرے کو چھوڑ کر)',
+      'آخری پتھر اگر اپنے ہی ذخیرے میں پڑے تو آپ کو ایک اور باری ملتی ہے',
+      'آخری پتھر اگر اپنے خالی گڑھے میں پڑے تو سامنے والے مخالف گڑھے کے پتھر بھی ساتھ اٹھا لیں'
+    ],
+    he: [
+      'כשמגיע התור שלכם, בחרו בור משלכם וזרעו את האבנים שבו אחת-אחת לתוך הבורות הבאים (תוך דילוג על המחסן של היריב)',
+      'אם האבן האחרונה נופלת במחסן שלכם, אתם מקבלים תור נוסף',
+      'אם האבן האחרונה נופלת בבור ריק משלכם, אתם גם אוספים את האבנים שבבור היריב שממול לו'
     ]
   },
   'mastermind': {
@@ -5074,6 +5722,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nagbabago ang bilang ng posisyon ayon sa antas ng hirap (4 sa Normal), may 6 na kulay at pwedeng umulit; bawat round ay pipili ka ng kombinasyon.',
       'Pagkatapos i-submit, may feedback: ● tama ang kulay at posisyon, ○ tama ang kulay pero mali ang posisyon.',
       'Hulaan ito sa loob ng 10 pagsubok para makapasa; kapag naubos ang 10 na hindi mo nahulaan, mabibigo ka.'
+    ],
+    fa: [
+      'تعداد جایگاه‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۴ جایگاه)، ۶ رنگ و رنگ‌ها می‌توانند تکرار شوند؛ هر دور یک ترکیب حدس بچینید',
+      'پس از ثبت، بازخورد می‌گیرید: ● هم رنگ و هم جایگاه درست، ○ رنگ درست اما جایگاه نادرست',
+      'اگر در ۱۰ تلاش آن را درست حدس بزنید مرحله را رد می‌کنید؛ اگر ۱۰ تلاش تمام شود و درست حدس نزنید شکست می‌خورید'
+    ],
+    ur: [
+      'خانوں کی تعداد مشکل کی سطح کے ساتھ بدلتی ہے (درمیانہ: 4 خانے)، 6 رنگ، رنگ دہرائے جا سکتے ہیں؛ ہر راؤنڈ ایک اندازہ لگائیں',
+      'جمع کرانے پر رائے ملتی ہے: ● رنگ اور جگہ دونوں درست، ○ رنگ درست مگر جگہ غلط',
+      '10 کوششوں میں اندازہ درست ہو تو لیول مکمل؛ 10 کوششیں ختم اور جواب نہ ملا تو ناکامی'
+    ],
+    he: [
+      'מספר המיקומים משתנה לפי רמת הקושי (4 מיקומים ברמה הבינונית), ויש 6 צבעים שניתן לחזור עליהם; בכל סיבוב הציבו צירוף ניחוש',
+      'לאחר השליחה מתקבל משוב: ● צבע ומיקום נכונים, ○ צבע נכון אך מיקום שגוי',
+      'נחשו נכון בתוך 10 ניסיונות כדי לעבור את השלב; אם נגמרו 10 הניסיונות ולא ניחשתם, הפסדתם'
     ]
   },
   'kakuro_mini': {
@@ -5188,6 +5851,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Punan ang 3×3 na grid ng 1~9, at hindi pwedeng maulit ang numero sa loob ng isang hilera o kolum.',
       'Ang kabuuan ng mga numero sa bawat hilera at kolum ay dapat katumbas ng clue na nakasaad sa tabi.',
       'Pasado ka kapag natugunan ang lahat ng anim na linya (3 hilera at 3 kolum); kapag lumampas ng 40 galaw na hindi pa nasosolusyunan, mabibigo ka.'
+    ],
+    fa: [
+      'در شبکه ۳×۳ هر خانه را با عددی از ۱ تا ۹ پر کنید؛ اعداد هیچ سطر و ستونی نباید تکراری باشند',
+      'مجموع اعداد هر سطر و هر ستون باید برابر عدد راهنمای کنار آن باشد',
+      'با برقرار شدن هر شش خط (۳ سطر و ۳ ستون) مرحله را رد می‌کنید؛ اگر بیش از ۴۰ حرکت شود و حل نشود شکست می‌خورید'
+    ],
+    ur: [
+      '3×3 کے ہر خانے میں 1~9 بھریں، کسی قطار یا کالم میں نمبر دہرایا نہیں جا سکتا',
+      'ہر قطار اور ہر کالم کے نمبروں کا مجموعہ ساتھ دیے گئے اشارے کے نمبر کے برابر ہونا چاہیے',
+      'چھ لائنیں (3 قطاریں، 3 کالم) پوری ہوں تو لیول مکمل؛ 40 حرکتوں سے زیادہ ہو جائیں اور حل نہ نکلے تو ناکامی'
+    ],
+    he: [
+      'מלאו לוח 3×3 בספרות 1 עד 9, בלי לחזור על אותה ספרה באותה שורה או באותה עמודה',
+      'סכום הספרות בכל שורה וכל עמודה חייב להיות שווה למספר הרמז שמוצג לצידה',
+      'עמדו בכל ששת התנאים (3 שורות ו-3 עמודות) כדי לעבור את השלב; אם עברתם 40 מהלכים ולא פתרתם, הפסדתם'
     ]
   },
   'life_game': {
@@ -5302,6 +5980,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Titingnan ng bawat cell ang 8 katabi nito: ang buhay na cell na may 2~3 buhay na kapitbahay ay nabubuhay pa, at ang patay na cell na may eksaktong 3 buhay na kapitbahay ay ipinanganganak.',
       'Pwede kang makialam anumang oras sa pamamagitan ng pagpindot sa mga cell: magdagdag o mag-alis ng isang cell.',
       'Pasado ka kapag nakalampas ng 60 henerasyon nang hindi naubos; kapag namatay lahat sa kalagitnaan, mabibigo ka.'
+    ],
+    fa: [
+      'هر سلول ۸ خانه اطرافش را می‌بیند: سلول زنده با ۲ تا ۳ همسایه زنده زنده می‌ماند و سلول مرده با دقیقاً ۳ همسایه زنده متولد می‌شود',
+      'هر زمان می‌توانید با ضربه زدن روی خانه‌ها دستی دخالت کنید و یک سلول اضافه یا حذف کنید',
+      'اگر ۶۰ نسل را بدون انقراض دوام بیاورید مرحله را رد می‌کنید؛ اگر در میانه راه همه بمیرند شکست می‌خورید'
+    ],
+    ur: [
+      'ہر خلیہ اپنے ارد گرد کے 8 خانوں کو دیکھتا ہے: زندہ خلیہ 2~3 زندہ پڑوسیوں کے ساتھ زندہ رہتا ہے، مردہ خلیہ بالکل 3 زندہ پڑوسیوں کے ساتھ پیدا ہوتا ہے',
+      'خانوں پر ٹیپ کر کے کسی بھی وقت دستی مداخلت کر سکتے ہیں، ایک خلیہ بڑھائیں یا ہٹا دیں',
+      '60 نسلیں بغیر معدوم ہوئے نکال لیں تو لیول مکمل؛ درمیان میں سب مر جائیں تو ناکامی'
+    ],
+    he: [
+      'כל תא בודק את 8 התאים שסביבו: תא חי עם 2 עד 3 שכנים חיים ממשיך לחיות, ותא מת עם בדיוק 3 שכנים חיים נולד',
+      'הקישו על תאים כדי להתערב ידנית בכל רגע — הוסיפו או הסירו תא',
+      'שרדו 60 דורות בלי שהאוכלוסייה תיכחד כדי לעבור את השלב; אם הכול מת בדרך, הפסדתם'
     ]
   },
   'lock_pattern': {
@@ -5416,6 +6109,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Siyam na tuldok sa 3×3 na grid; magpapakita muna ang system ng pattern, pagkatapos ay iguguhit mo ang parehong pattern.',
       'Kailangang sundan ang parehong ayos — isang maling tuldok lang ay tapos na.',
       'Pasado ka kapag 5 round na sunud-sunod ang tama, at ang pattern ay lumalaki mula 3 tuldok hanggang 7 tuldok.'
+    ],
+    fa: [
+      '۹ نقطه در شبکه ۳×۳ دارید؛ بازی اول یک الگو را نشان می‌دهد و بعد باید همان الگو را بکشید',
+      'باید به همان ترتیب وصل کنید؛ یک نقطه اشتباه بازی را تمام می‌کند',
+      'با ۵ مرحله پشت سر هم درست، مرحله را رد می‌کنید؛ الگو از ۳ نقطه تا ۷ نقطه بزرگ‌تر می‌شود'
+    ],
+    ur: [
+      '3×3 میں کل نو نقطے ہیں، سسٹم پہلے ایک نقشہ چمکا کر دکھاتا ہے، پھر آپ نے وہی نقشہ بنانا ہے',
+      'بالکل اسی ترتیب سے جوڑنا ہے، ایک نقطہ غلط ہوا تو کھیل ختم',
+      '5 لیول لگاتار درست کریں تو لیول مکمل، نقشہ 3 نقطوں سے شروع ہو کر 7 نقطوں تک بڑھتا جاتا ہے'
+    ],
+    he: [
+      'בלוח 3×3 יש תשע נקודות; המערכת מהבהבת תחילה תבנית, ואחר כך עליכם לצייר את אותה התבנית',
+      'חובה לחבר לפי אותו סדר; הקשה על נקודה שגויה מסיימת את המשחק',
+      'השלימו 5 שלבים ברצף כדי לעבור, והתבנית גדלה מ־3 נקודות עד 7 נקודות'
     ]
   },
   'mandelbrot': {
@@ -5530,6 +6238,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bawat tanong ay may pinalaking bahagi ng fractal; ang + sa eksaktong gitna ng larawan ang puntong huhusgahan.',
       'Husgahan kung kabilang ang puntong iyon sa Mandelbrot set (kabilang ito kapag hindi tumakas ang iterasyon).',
       'Husgahan ayon sa disenyo sa mga gilid ng larawan — mas malapit sa hangganan, mas mahirap.'
+    ],
+    fa: [
+      'در هر سؤال یک بخش بزرگ‌نمایی‌شده از برخال (فرکتال) نشان داده می‌شود؛ علامت + در مرکز صفحه همان نقطه مورد قضاوت است',
+      'تشخیص دهید که این نقطه به مجموعه مندلبرو تعلق دارد یا نه (اگر تکرار هرگز فرار نکند، تعلق دارد)',
+      'از روی بافت لبه‌های شکل قضاوت کنید؛ هرچه به مرز نزدیک‌تر باشد سخت‌تر است'
+    ],
+    ur: [
+      'ہر سوال میں فریکٹل کا ایک بڑا کیا ہوا حصہ دکھایا جاتا ہے، تصویر کے عین درمیان میں + اسی نقطے کی نشان دہی کرتا ہے جس کا فیصلہ کرنا ہے',
+      'فیصلہ کریں کہ یہ نقطہ مینڈلبروٹ مجموعے کا حصہ ہے یا نہیں (تکرار بھاگ نہ نکلے تو حصہ ہے)',
+      'کناروں کے نقش و نگار سے اندازہ لگائیں — حد کے جتنا قریب، اتنا ہی مشکل'
+    ],
+    he: [
+      'בכל שאלה מוצג קטע מוגדל של הפרקטל, והסימן + שבמרכז התמונה מסמן את הנקודה שיש לבחון',
+      'קבעו אם הנקודה שייכת לקבוצת מנדלברוט (היא שייכת אם האיטרציה אינה נמלטת)',
+      'הסתמכו על הטקסטורה של הקצוות — ככל שמתקרבים לגבול, כך קשה יותר'
     ]
   },
   'match3': {
@@ -5644,6 +6367,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin ang isang prutas, pagkatapos ang katabi nito sa itaas, ibaba, kaliwa o kanan — magpapalitan sila ng puwesto.',
       'Magiging valid lang ang palitan kapag makabubuo ng 3 o higit pang magkakaparehong kulay, at nawawala ang mga ito; kung hindi, babalik sa dati.',
       'Pagkatapos mawala, babagsak ang mga prutas mula sa itaas at may papalit na bago; mas mahaba ang sunud-sunod na pagwawala, mas mataas ang puntos.'
+    ],
+    fa: [
+      'روی یک میوه ضربه بزنید، سپس روی یکی از میوه‌های مجاور بالا، پایین، چپ یا راست؛ این دو جابه‌جا می‌شوند',
+      'جابه‌جایی فقط وقتی اعمال و حذف می‌شود که ۳ میوه یا بیشتر هم‌رنگ در یک ردیف قرار گیرند، وگرنه برمی‌گردند',
+      'پس از حذف، میوه‌ها از بالا می‌افتند و جای خالی را پر می‌کنند؛ هرچه حذف زنجیره‌ای طولانی‌تر باشد امتیاز بیشتر است'
+    ],
+    ur: [
+      'ایک پھل پر ٹیپ کریں، پھر اس کے اوپر نیچے بائیں دائیں والے پڑوسی پر — دونوں جگہیں بدل لیں گے',
+      'جگہ بدلنے کے بعد ایک ہی رنگ کے 3 یا زیادہ جڑے تو تبدیلی لاگو ہو کر وہ غائب ہو جاتے ہیں، ورنہ واپس اپنی جگہ',
+      'غائب ہونے کے بعد اوپر سے پھل گر کر نئے پھل بھر دیتے ہیں، ایک بار میں جتنی لمبی زنجیر اتنا زیادہ اسکور'
+    ],
+    he: [
+      'הקישו על פרי אחד, ואז על פרי סמוך לו למעלה, למטה, לשמאל או לימין — שניהם יחליפו מקומות',
+      'ההחלפה תקפה רק אם נוצרת שורה של 3 פירות או יותר מאותו צבע; אחרת הם חוזרים למקומם',
+      'אחרי ההסרה הפירות שמעל נופלים ומתמלאים בחדשים, וכל שרשרת הסרות ארוכה יותר מעניקה יותר ניקוד'
     ]
   },
   'minesweeper': {
@@ -5758,6 +6496,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May 10 mina na nakabaon sa 9×9 na minahan; pindutin ang isang cell para buksan ito.',
       'Ligtas lagi ang unang pindot at automatic na may binubuksang bakanteng bahagi sa paligid nito.',
       'Ang numero ay nagsasabi kung ilan sa 8 katabing cell ang may mina; gamitin ito para mahulaan kung nasaan ang iba pang mina.'
+    ],
+    fa: [
+      'در میدان مین ۹×۹ ده مین کار گذاشته شده است؛ روی خانه‌ها ضربه بزنید تا باز شوند',
+      'اولین ضربه همیشه امن است و خودکار یک ناحیه خالی اطراف آن باز می‌شود',
+      'عدد نشان می‌دهد در ۸ خانه اطراف آن چند مین است؛ از این روی بقیه مین‌ها را استنتاج کنید'
+    ],
+    ur: [
+      '9×9 کے بارودی میدان میں 10 بارود چھپے ہیں، خانہ کھولنے کے لیے اس پر ٹیپ کریں',
+      'پہلا ٹیپ ہمیشہ محفوظ ہوتا ہے اور اس کے ارد گرد خودبخود خالی جگہ کھل جاتی ہے',
+      'نمبر بتاتا ہے کہ اس کے ارد گرد 8 خانوں میں کتنے بارود ہیں، اسی سے باقی بارود کی جگہ کا اندازہ لگائیں'
+    ],
+    he: [
+      'בשדה מוקשים בגודל 9×9 מוטמנים 10 מוקשים — הקישו על משבצת כדי לחשוף אותה',
+      'ההקשה הראשונה תמיד בטוחה, וגם נפתח אוטומטית אזור ריק סביבה',
+      'מספר מציין כמה מוקשים נמצאים ב־8 המשבצות שסביבו — לפי זה הסיקו היכן נמצאים שאר המוקשים'
     ]
   },
   'peg_solitaire': {
@@ -5872,6 +6625,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin ang isang piraso para piliin ito, pagkatapos pindutin ang bakanteng butas na dalawang hakbang ang layo sa parehong linya.',
       'Tatalon ang piraso sa katabi nito, at aalisin ang pirasong tinalunan.',
       'Magtatapos ang laro kapag wala nang posibleng talon; pasado ka kapag eksaktong 1 piraso na lang ang natira.'
+    ],
+    fa: [
+      'روی یک مهره ضربه بزنید تا انتخاب شود، سپس روی خانه خالی دو قدم دورتر در همان خط ضربه بزنید',
+      'پس از پرش، مهره‌ای که از رویش پریده شد حذف می‌شود',
+      'وقتی هیچ پرشی روی تخته نماند بازی حساب می‌شود؛ اگر فقط ۱ مهره بماند مرحله را رد کرده‌اید'
+    ],
+    ur: [
+      'ایک مہرے پر ٹیپ کر کے اسے منتخب کریں، پھر اسی سیدھی لائن میں ایک خانہ چھوڑ کر خالی جگہ پر ٹیپ کریں',
+      'مہرہ کود کر جاتا ہے اور جس مہرے کے اوپر سے کودا وہ ہٹ جاتا ہے',
+      'جب تختے پر کوئی کودنے والی چال باقی نہ رہے تو حساب ہوتا ہے؛ صرف 1 مہرہ بچے تو لیول مکمل'
+    ],
+    he: [
+      'הקישו על כלי כדי לבחור אותו, ואז על חור ריק במרחק שתי משבצות באותו קו',
+      'הכלי קופץ מעל הכלי הסמוך, והכלי שמעליו דילג הוסר מהלוח',
+      'המשחק מסתיים כשאין יותר מהלך קפיצה; אם נשאר כלי אחד בלבד, עברתם את השלב'
     ]
   },
   'go9': {
@@ -5986,6 +6754,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Maglagay ng bato sa mga intersection ng 9×9 na board (hindi sa loob ng kahon); ikaw ang itim at mauuna, at ang AI ang puti.',
       'Ang mga liberty ay ang mga bakanteng punto sa itaas, ibaba, kaliwa at kanan; kinukuha ang isang grupo kapag wala nang liberty.',
       'Sinusundan ang Chinese rules sa pagpuntos — ang may mas malaking teritoryo ang panalo.'
+    ],
+    fa: [
+      'روی تقاطع‌های ۹×۹ مهره می‌گذارید (نه داخل خانه‌ها)؛ شما سیاه دارید و اول بازی می‌کنید، هوش مصنوعی سفید دارد',
+      '«نَفَس» خانه‌های خالی مجاور بالا، پایین، چپ و راست است؛ گروهی که نفسی نداشته باشد برداشته می‌شود',
+      'امتیازدهی طبق قوانین چینی است؛ طرفی که زمین بیشتری در اختیار دارد برنده می‌شود'
+    ],
+    ur: [
+      '9×9 کے تقاطعوں پر مہرہ رکھیں (خانوں میں نہیں)، آپ سیاہ سے پہلے چلتے ہیں، AI سفید چلاتا ہے',
+      'سانس یعنی اوپر نیچے بائیں دائیں والے خالی نقطے؛ جس گروہ کی سانس ختم ہو جائے وہ اٹھا لیا جاتا ہے',
+      'چینی اصولوں کے مطابق گنتی ہوتی ہے، جس کی زمین زیادہ ہو وہ جیتتا ہے'
+    ],
+    he: [
+      'שחקו על הצטלבויות בלוח 9×9 (לא בתוך המשבצות); אתם משחקים בשחור ומתחילים, והבינה המלאכותית משחקת בלבן',
+      'נשימות הן הנקודות הריקות הסמוכות למעלה, למטה, לשמאל ולימין לאבן; קבוצה שאין לה נשימות נשבית ומוסרת',
+      'הספירה לפי החוקים הסיניים — מי ששולט בשטח גדול יותר מנצח'
     ]
   },
   'tetris': {
@@ -6100,6 +6883,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang ← → ay gumagalaw pakaliwa o pakanan, ang ↻ ay nagpapaikot, ang ⤓ ay mabilis na nagbababa; naka-lock ang piraso pagdating sa ilalim.',
       'Ang buong hilera na puno ay nawawala — magbuwag ng 10 hilera para makapasa.',
       'Mas mataas ang antas, mas mabilis ang pagbagsak; kapag umabot sa itaas ang tambak, mabibigo ka.'
+    ],
+    fa: [
+      '← → حرکت چپ و راست، ↻ چرخش، ⤓ سقوط سریع؛ قطعه وقتی به پایین برسد ثابت می‌شود',
+      'سطر کامل پر شود حذف می‌شود؛ با حذف ۱۰ سطر مرحله را رد می‌کنید',
+      'هرچه سطح بالاتر باشد قطعه‌ها سریع‌تر می‌افتند؛ اگر قطعه‌ها به بالای صفحه برسند شکست می‌خورید'
+    ],
+    ur: [
+      '← → بائیں دائیں حرکت، ↻ گھمانا، ⤓ تیز نیچے؛ بلاک نیچے پہنچ کر جم جاتا ہے',
+      'پوری بھری قطار غائب ہو جاتی ہے، 10 قطاریں صاف کریں تو لیول مکمل',
+      'لیول جتنا اونچا، گرنے کی رفتار اتنی تیز؛ بلاک ڈھیر ہو کر اوپر تک پہنچ جائیں تو ناکامی'
+    ],
+    he: [
+      '← → מזיזים שמאלה וימינה, ↻ מסובב, ⤓ מוריד במהירות; הבלוק נקבע במקומו כשהוא נוחת',
+      'שורה מלאה נעלמת; השלימו 10 שורות כדי לעבור את השלב',
+      'ככל שהרמה גבוהה יותר הבלוקים נופלים מהר יותר; אם הערימה מגיעה לראש, הפסדתם'
     ]
   },
   'snake': {
@@ -6214,6 +7012,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kusang gumagalaw ang ahas ng isang cell bawat 200 ms; i-slide ang board o pindutin ang mga arrow key para magbago ng direksyon.',
       'Kapag nakakain ng pagkain, humahaba ng isang cell ang katawan nito.',
       'Kumain ng target na bilang ng pagkain para makapasa; kapag bumangga sa dingding o nakagat ang sariling katawan, tapos na.'
+    ],
+    fa: [
+      'مار هر ۲۰۰ میلی‌ثانیه یک خانه به‌طور خودکار جلو می‌رود؛ برای تغییر جهت تخته را بکشید یا فلش‌ها را ضربه بزنید',
+      'با خوردن غذا بدن مار یک خانه بلندتر می‌شود',
+      'با خوردن تعداد هدف موردنظر غذا مرحله را رد می‌کنید؛ برخورد با دیوار یا گاز گرفتن خودتان بازی را تمام می‌کند'
+    ],
+    ur: [
+      'سانپ ہر 200 ملی سیکنڈ میں ایک خانہ خود چلتا ہے، تختہ سلائیڈ کریں یا تیر والے بٹن دبا کر رخ بدلیں',
+      'کھانا کھانے پر سانپ کا جسم ایک خانہ بڑھ جاتا ہے',
+      'مقررہ تعداد میں کھانا کھا لیں تو لیول مکمل؛ دیوار سے ٹکرائیں یا خود کو کاٹ لیں تو کھیل ختم'
+    ],
+    he: [
+      'הנחש מתקדם תא אחד כל 200 מילישניות — החליקו על הלוח או הקישו על חץ כדי לפנות',
+      'כשהנחש אוכל אוכל, גופו מתארך בתא אחד',
+      'אכלו את מספר פריטי האוכל הנדרש כדי לעבור את השלב; פגיעה בקיר או בנחש עצמו מסיימת את המשחק'
     ]
   },
   'pong': {
@@ -6328,6 +7141,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ihila pataas at pababa ang daliri sa court para ilipat ang kaliwang paddle.',
       'Ang kanang paddle ay kontrolado ng kompyuter at sinusundan ang bola.',
       'Pasado ka kapag nauna kang nakakuha ng 5 puntos; kapag nauna ang kompyuter sa 5, mabibigo ka.'
+    ],
+    fa: [
+      'انگشت را روی زمین بازی به بالا و پایین بکشید تا راکت سمت چپ را حرکت دهید',
+      'راکت سمت راست توسط رایانه کنترل می‌شود و توپ را دنبال می‌کند',
+      'اگر شما اول به ۵ امتیاز برسید مرحله را رد می‌کنید؛ اگر رایانه اول به ۵ امتیاز برسد شکست می‌خورید'
+    ],
+    ur: [
+      'انگلی سے کورٹ پر اوپر نیچے گھسیٹیں اور بائیں والا ریکیٹ حرکت دیں',
+      'دائیں ریکیٹ کمپیوٹر کے کنٹرول میں ہے، وہ گیند کے پیچھے چلتا ہے',
+      'آپ پہلے 5 پوائنٹس لے لیں تو لیول مکمل؛ کمپیوٹر پہلے 5 تک پہنچ جائے تو ناکامی'
+    ],
+    he: [
+      'גררו למעלה ולמטה על המגרש כדי להזיז את המחבט השמאלי',
+      'המחבט הימני נשלט על ידי המחשב ועוקב אחרי הכדור',
+      'השיגו 5 נקודות ראשונים כדי לעבור את השלב; אם המחשב מגיע ל־5 ראשון, הפסדתם'
     ]
   },
   'tic_tac_toe': {
@@ -6442,6 +7270,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ikaw ang ✕ at mauuna, ang kompyuter ang ○ — pindutin ang bakanteng kahon para maglagay.',
       'Gumagamit ang kompyuter ng minimax algorithm — hindi ito nagkakamali.',
       'Pasado ka kapag nauna kang makabuo ng tatlong magkakasunod; kapag nakabuo ang kompyuter o tabla, hindi mo napanalunan ang round.'
+    ],
+    fa: [
+      'شما ✕ دارید و اول بازی می‌کنید، رایانه ○ دارد؛ روی خانه خالی ضربه بزنید',
+      'رایانه با الگوریتم کمینه-بیشینه (minimax) پاسخ می‌دهد و اشتباه نمی‌کند',
+      'اگر شما اول سه مهره را در یک ردیف بگذارید مرحله را رد می‌کنید؛ اگر رایانه سه‌تا کند یا بازی مساوی شود، این دور را نبرده‌اید'
+    ],
+    ur: [
+      'آپ ✕ سے پہلے چلتے ہیں، کمپیوٹر ○ چلاتا ہے، خالی خانے پر ٹیپ کر کے مہرہ رکھیں',
+      'کمپیوٹر منی میکس (minimax) طریقے سے جواب دیتا ہے — وہ غلطی نہیں کرتا',
+      'آپ پہلے تین ایک لائن میں جوڑیں تو لیول مکمل؛ کمپیوٹر کا جیتنا یا برابر ہونا دونوں اس راؤنڈ کی ناکامی ہیں'
+    ],
+    he: [
+      'אתם משחקים ב־✕ ומתחילים, המחשב משחק ב־○; הקישו על משבצת ריקה כדי להניח סימון',
+      'המחשב עונה בעזרת אלגוריתם מינימקס (minimax) — הוא לא עושה טעויות',
+      'השלימו שלושה ברצף ראשונים כדי לעבור את השלב; ניצחון של המחשב או תיקו נחשבים להפסד בסיבוב'
     ]
   },
   'slide15': {
@@ -6556,6 +7399,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May mga numerong 1~15 sa 4×4 na grid, at bakante ang kanang ibabang sulok.',
       'Pindutin ang tile na katabi ng bakanteng puwesto para i-slide ito sa espasyo.',
       'Pasado ka kapag maayos na ang 1~15 sa pagkakasunod-sunod at bakante pa rin ang kanang ibabang sulok.'
+    ],
+    fa: [
+      'در شبکه ۴×۴ پانزده کاشی عددی از ۱ تا ۱۵ قرار دارد و گوشه پایین-راست خالی است',
+      'روی کاشی کنار خانه خالی ضربه بزنید تا به داخل خانه خالی بلغزد',
+      'اگر ۱ تا ۱۵ را به ترتیب مرتب کنید و گوشه پایین-راست هنوز خالی باشد، مرحله را رد کرده‌اید'
+    ],
+    ur: [
+      '4×4 کے خانوں میں 1~15 رکھے ہیں، نیچے دائیں کونا خالی ہے',
+      'خالی جگہ کے ساتھ والی ٹائل پر ٹیپ کریں تو وہ خالی خانے میں سرک جاتی ہے',
+      '1~15 کو ترتیب سے اپنی جگہ پر بٹھا دیں اور نیچے دائیں کونا خالی رہے تو لیول مکمل'
+    ],
+    he: [
+      'בלוח 4×4 מונחים המספרים 1 עד 15, והפינה הימנית התחתונה ריקה',
+      'הקישו על אריח הסמוך למשבצת הריקה כדי להחליק אותו לתוכה',
+      'החזירו את המספרים 1 עד 15 לסדר שלהם כשהמשבצת הריקה נשארת בפינה, וכך תעברו את השלב'
     ]
   },
   'sokoban': {
@@ -6670,6 +7528,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Itutulak lang ang mga kahon, hindi kaya hilahin — lumapit sa kahon at humakbang patungo rito para maitulak ng isang cell.',
       'Ang layunin ay maitulak ang lahat ng kahon sa mga markadong puwesto.',
       'Tapos na ang isang antas kapag nakapuwesto na ang lahat ng kahon, at maaari nang magpatuloy sa susunod na antas.'
+    ],
+    fa: [
+      'جعبه‌ها را فقط می‌توان هل داد، نه کشید؛ کنار جعبه بروید و در جهت آن قدم بردارید تا یک خانه هلش دهید',
+      'هدف این است که همه جعبه‌ها را روی نقاط علامت‌گذاری‌شده برسانید',
+      'وقتی در یک مرحله همه جعبه‌ها سر جایشان باشند مرحله تمام می‌شود و می‌توانید مرحله بعد را ادامه دهید'
+    ],
+    ur: [
+      'ڈبے صرف دھکیلے جا سکتے ہیں، کھینچے نہیں جا سکتے؛ ڈبے کے پاس جا کر اس کی سمت میں چلیں تو وہ ایک خانہ سرک جاتا ہے',
+      'مقصد تمام ڈبوں کو نشان زدہ جگہوں پر پہنچانا ہے',
+      'کسی لیول میں تمام ڈبے اپنی جگہ پہنچ جائیں تو لیول مکمل، پھر اگلا لیول شروع ہو جاتا ہے'
+    ],
+    he: [
+      'אפשר רק לדחוף קופסאות, לא למשוך — גשו לקופסה וצעדו לעברה כדי לדחוף אותה משבצת אחת',
+      'המטרה היא לדחוף את כל הקופסאות אל הנקודות המסומנות',
+      'כשכל הקופסאות נמצאות במקומן השלב הושלם, ואפשר להמשיך לשלב הבא'
     ]
   },
   'ludo': {
@@ -6804,6 +7677,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kapag napunta ka sa puwesto ng eroplano ng kalaban (maliban sa safe na cell), mapapabalik ito sa base.',
       'Pagkatapos ng 51 hakbang, papasok ka sa home lane; kailangang eksakto ang huling hakbang papunta sa finish.',
       'Kailangang makauwi ang lahat ng 4 na eroplano para matapos; ang maunang matapos ang panalo.'
+    ],
+    fa: [
+      'برای بلند شدن هواپیما باید ۶ بیاورید؛ با آوردن ۶ یک بار دیگر هم تاس می‌ریزید',
+      'اگر روی خانه هواپیمای حریف فرود بیایید (به‌جز خانه‌های امن) او را به فرودگاه برمی‌گردانید',
+      'پس از ۵۱ خانه وارد مسیر خانه می‌شوید و باید با شمارش دقیق تاس به پایان برسید',
+      'وقتی هر ۴ هواپیما به خانه برسند کار تمام است؛ هر کس اول تمام کند برنده است'
+    ],
+    ur: [
+      'جہاز اڑان کے لیے 6 لانا ضروری ہے؛ 6 آنے پر ایک اور بار پھینک سکتے ہیں',
+      'مخالف کے جہاز والے خانے پر اترنے سے (محفوظ خانے کے سوا) مخالف کا جہاز واپس ہوائی اڈے پر چلا جاتا ہے',
+      '51 خانے چل کر گھر کے راستے میں داخل ہوں، آخری منزل پر پہنچنے کے لیے بالکل ٹھیک اتنے ہی نمبر چاہیے ہوں گے',
+      'چاروں جہاز گھر پہنچ جائیں تو مکمل، جو پہلے مکمل کرے وہ جیتا'
+    ],
+    he: [
+      'צריך להטיל 6 כדי להזניק מטוס; הטלת 6 מזכה בהטלה נוספת',
+      'נחיתה על מטוס של יריב (מלבד משבצת בטוחה) מחזירה אותו לנמל הבית',
+      'אחרי 51 צעדים נכנסים למסלול הבית, וצריך להגיע לנקודת הסיום במספר צעדים מדויק',
+      'החזירו את כל 4 המטוסים הביתה כדי לנצח — מי שמשלים ראשון מנצח'
     ]
   },
   'xiangqi': {
@@ -6942,6 +7833,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang kabayo ay lumulundag nang L, ang elepante ay gumagalaw nang dalawang kahon pahilis, ang kanyon ay kumakain sa pamamagitan ng pagtalon sa isang piraso; ang sundalo ay pwedeng gumalaw pahalang pagkatapos tumawid ng ilog.',
       'Hindi pwedeng magharap ang dalawang heneral sa parehong kolum nang walang piraso sa pagitan (flying general).',
       'Kailangang sagutin ang check; ang checkmate o kawalan ng legal na galaw ay pagkatalo.'
+    ],
+    fa: [
+      'شما قرمز دارید و اول حرکت می‌کنید: روی مهره خودتان ضربه بزنید، سپس روی نقطه آبی',
+      'اسب یک‌راست و یک‌کج می‌پرد، فیل دو خانه مورب می‌پرد، توپ با جهش از روی یک مهره می‌زند؛ سرباز پس از گذشتن از رودخانه می‌تواند افقی هم حرکت کند',
+      'شاه و ژنرال دو طرف نباید بدون مهره در یک ستون روبه‌روی هم قرار بگیرند (پرواز ژنرال)',
+      'وقتی کیش می‌شوید باید جواب کیش را بدهید؛ مات شدن یا بی‌حرکت ماندن باخت است'
+    ],
+    ur: [
+      'آپ سرخ سے پہلے چلتے ہیں، اپنے مہرے پر ٹیپ کریں، پھر نیلے نقطے پر ٹیپ کر کے مہرہ رکھیں',
+      'گھوڑا گھوڑے کی چال چلتا ہے، ہاتھی کھیت کی چال، توپ ایک مہرے کے اوپر سے مارتی ہے؛ سپاہی دریا پار کر کے افقی بھی چل سکتا ہے',
+      'جنرل یا سالار دونوں مخالف جنرل کے ساتھ ایک ہی کالم میں بغیر مہرے کے آمنے سامنے نہیں ہو سکتے (اڑتا جنرل)',
+      'شہ دیے جانے پر جواب دینا لازمی ہے؛ شہ مات یا بندھا جانا ہار ہے'
+    ],
+    he: [
+      'אתם משחקים באדום ומתחילים; הקישו על כלי משלכם, ואז על נקודה כחולה כדי להזיז אותו לשם',
+      'הפרש זז בצורת L, הפיל זז שני צעדים באלכסון, התותח אוכל בקפיצה מעל כלי אחד; החייל יכול לנוע הצידה אחרי שחצה את הנהר',
+      'הגנרלים של שני הצדדים לא יכולים לעמוד זה מול זה על אותו טור פתוח (מבט ישיר)',
+      'כשאתם בשח (איום על הגנרל) חובה להגיב; מט או חסימת כל המהלכים פירושם הפסד'
     ]
   },
   'shogi': {
@@ -7075,6 +7984,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang pawn, lance, knight, silver, bishop at rook ay nagpo-promote kapag pumasok sa promotion zone (automatic dito).',
       'Ang mga nakuhang piraso ay napupunta sa kamay at maaaring ilagay sa kahit anong bakanteng kahon.',
       'Mga limitasyon sa paglagay: hindi pwedeng dalawang pawn sa isang file, hindi pwedeng ilagay ang pawn at lance sa huling ranggo, hindi pwedeng ilagay ang knight sa huling dalawang ranggo; kailangang sagutin ang check.'
+    ],
+    fa: [
+      'شما قرمز دارید و اول حرکت می‌کنید؛ تخته ۹×۹ و هر طرف ۲۰ مهره دارد',
+      'پیاده، نیزه، اسب، ژنرال نقره‌ای، فیل و رخ هنگام ورود به ناحیه ارتقا ارتقا می‌یابند (اینجا به‌طور خودکار ارتقا می‌یابند)',
+      'مهره‌هایی که می‌خورید به دست شما می‌آیند و می‌توانید آن‌ها را در هر خانه خالی بچینید',
+      'محدودیت چیدن: دو پیاده در یک ستون ممنوع، پیاده و نیزه را نمی‌توان در آخرین ردیف چید، اسب را نمی‌توان در دو ردیف آخر چید؛ در کیش باید جواب کیش را داد'
+    ],
+    ur: [
+      'آپ سرخ سے پہلے چلتے ہیں؛ 9×9 تختہ، ہر فریق کے پاس 20 مہرے',
+      'پیادہ، نیزہ، گھوڑا، چاندی، فیل اور رتھ ترقی کے علاقے میں داخل ہوتے ہی ترقی پا کر نیا روپ لے لیتے ہیں (یہاں خودبخود ہوتا ہے)',
+      'پکڑے گئے مہرے ہاتھ میں آ جاتے ہیں اور کسی بھی خالی خانے پر رکھے جا سکتے ہیں',
+      'رکھنے کی پابندیاں: ایک کالم میں دو پیادے نہیں، پیادہ اور نیزہ آخری سطر پر نہیں، گھوڑا آخری دو سطروں پر نہیں؛ شہ دیے جانے پر جواب دینا لازمی ہے'
+    ],
+    he: [
+      'אתם משחקים באדום ומתחילים; לוח 9×9, ולכל צד 20 כלים',
+      'חייל, רומח, פרש, גנרל הכסף, הרצין והצריח שהופכים באזור ההכתרה הופכים לכלי מוכתר (כאן ההכתרה אוטומטית)',
+      'כלים שנשבו עוברים לידכם, ואפשר להציב אותם בכל משבצת ריקה',
+      'מגבלות הצבה: אסור שני חיילים באותה עמודה, אסור להציב חייל או רומח בשורה האחרונה, ואסור להציב פרש בשתי השורות האחרונות; כשהמלך שלכם מאוים חובה להגיב'
     ]
   },
   'chinese_checkers': {
@@ -7209,6 +8136,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gumalaw sa katabing bakanteng butas, o tumalon sa ibabaw ng kahit anong katabing piraso papunta sa bakanteng butas sa likod nito.',
       'Pwede kang tumalon nang sunud-sunod hangga\'t gusto at maaari kang huminto sa kalagitnaan; hindi kinukuha ang mga pirasong tinalunan.',
       'Ang unang makapagpasok sa lahat ng 10 piraso sa direktang katapat na star point ang panalo.'
+    ],
+    fa: [
+      'شما قرمز دارید؛ ۲/۳/۴/۶ نفره قابل بازی است و صندلی‌های دیگر را هوش مصنوعی پر می‌کند',
+      'به سوراخ خالی مجاور بروید، یا از روی هر مهره مجاور بپرید و در سوراخ خالی پشت آن فرود بیایید',
+      'می‌توانید پشت سر هم بپرید و در میانه راه هم بایستید؛ مهره‌های پریده‌شده برداشته نمی‌شوند',
+      'هر کس اول هر ۱۰ مهره‌اش را به ستاره روبه‌رو برساند برنده است'
+    ],
+    ur: [
+      'آپ سرخ کھیلتے ہیں؛ 2/3/4/6 کھلاڑی ہو سکتے ہیں، باقی سیٹیں AI بھرتا ہے',
+      'ملحقہ خالی سوراخ پر چلیں، یا ساتھ والے کسی بھی مہرے کے اوپر سے کود کر اس کے پیچھے والے خالی سوراخ پر اتریں',
+      'لگاتار کئی بار کود سکتے ہیں، درمیان میں رک بھی سکتے ہیں؛ جن مہروں کے اوپر سے کودے وہ نہیں ہٹتے',
+      'جو پہلے اپنے 10 مہرے سامنے والے ستارے کے کونے میں پہنچا دے وہ جیتا'
+    ],
+    he: [
+      'אתם משחקים באדום; אפשר לשחק עם 2/3/4/6 שחקנים, והמושבים הנותרים מאוישים על ידי הבינה המלאכותית',
+      'זזים לחור ריק סמוך, או מדלגים מעל כל כלי סמוך אל החור הריק שמאחוריו',
+      'אפשר לדלג ברצף, ואפשר גם לעצור באמצע; הכלי שמעליו דילגתם אינו מוסר',
+      'הראשון שמכניס את כל 10 הכלים אל הפינה המסומנת בכוכב שממולו מנצח'
     ]
   },
   'junqi': {
@@ -7314,6 +8259,27 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hindi gumagalaw ang mga mina at tanging engineer lang ang makakakuha ng mga ito; ang ibang piraso na tumama sa mina ay parehong namamatay.',
       'Sa mga riles, pwedeng dumulas nang tuwid (ang engineer ay pwedeng lumiko); hindi pwedeng atakihin ang mga piraso sa kampo; ang pagkuha sa bandila ay panalo.',
       'Flip chess: sa bawat turno, magbalik ng isang nakabaliktad na piraso, o gumalaw ng isang hakbang gamit ang sariling nabunyag nang piraso; ang nabaliktad na piraso ay nabibilang sa panig ng kulay nito, at ang pagkuha sa bandila ay panalo.'
+    ],
+    fa: [
+      'سه حالت: مهره‌های پنهان (پیش‌فرض، مهره‌های حریف ناشناخته‌اند و با حرکت یا حمله رو می‌شوند)، مهره‌های آشکار (همه مهره‌ها رو هستند)، و مهره‌برگردان (۵۰ مهره پشت به بالا بُر می‌خورند)',
+      'رتبه بالاتر رتبه پایین‌تر را می‌خورد؛ رتبه‌های برابر هر دو از بین می‌روند؛ بمب با هر مهره‌ای هر دو را نابود می‌کند',
+      'مین نمی‌تواند حرکت کند و فقط مهندس می‌تواند آن را خنثی کند؛ هر مهره دیگری که به مین بخورد هر دو از بین می‌روند',
+      'روی ریل راه‌آهن می‌توان در خط مستقیم سُر خورد (مهندس می‌تواند بپیچد)؛ مهره داخل اردوگاه قابل حمله نیست؛ با خوردن پرچم برنده می‌شوید',
+      'مهره‌برگردان: در هر نوبت یک مهره پشت‌رو را برگردانید، یا با یکی از مهره‌های رو شده خودتان یک قدم بروید؛ مهره برگردانده‌شده متعلق به رنگ خودش است؛ برای برد پرچم را بگیرید'
+    ],
+    ur: [
+      'تین طریقے: ڈارک چیس (ڈیفالٹ، مخالف مہرے نامعلوم، چلنے یا حملے پر کھلتے ہیں)، اوپن چیس (سب مہرے کھلے)، فلپ چیس (50 مہرے پشت طرف شفل)',
+      'بڑا چھوٹے کو کھا جاتا ہے، ہم رتبہ دونوں ختم؛ بم کسی بھی مہرے کے ساتھ دونوں کو ختم کر دیتا ہے',
+      'بارودی سرنگ حرکت نہیں کر سکتی، صرف انجینئر اسے ہٹا سکتا ہے؛ دوسرے مہرے اس سے ٹکرا کر ساتھ ختم ہو جاتے ہیں',
+      'ریلوے پر سیدھا سرک سکتے ہیں (انجینئر موڑ بھی لے سکتا ہے)؛ کیمپ کے اندر مہرے پر حملہ نہیں ہو سکتا؛ جھنڈا کھا لیا تو جیت',
+      'فلپ چیس: ہر باری ایک پوشیدہ مہرہ کھولیں، یا اپنے کھلے مہرے سے ایک قدم چلیں؛ کھلا ہوا مہرہ اسی رنگ کے فریق کا ہوتا ہے، جھنڈا چھین کر جیت'
+    ],
+    he: [
+      'שלושה מצבים: כלים סמויים (ברירת המחדל; כלי האויב אינם ידועים ונחשפים כשזזים או תוקפים), כלים גלויים (כל הכלים פתוחים), והפיכת כלים (50 כלים מעורבבים כשהגב שלהם למעלה)',
+      'דרגה גבוהה יותר מנצחת דרגה נמוכה יותר; כלים באותה דרגה מושמדים יחד; פצצה מושמדת יחד עם כל כלי שהיא פוגשת',
+      'מוקש אינו יכול לזוז ורק מהנדס יכול לפרק אותו; כל כלי אחר שפוגע במוקש מושמד יחד איתו',
+      'על המסילות אפשר להחליק בקו ישר (מהנדס יכול גם לפנות); כלי שנמצא במחנה אינו יכול להיות מותקף; מי שאוכל את הדגל מנצח',
+      'הפיכת כלים: בכל תור הופכים כלי אחד הפוך או מזיזים צעד אחד כלי משלכם שכבר נחשף; הכלי שנחשף שייך לצד לפי צבעו, וזכייה בדגל היא ניצחון'
     ]
   },
   'ultimate_tic_tac_toe': {
@@ -7427,6 +8393,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Siyam na maliliit na board na nakaayos sa 3×3; ang posisyong pinaglagyan mo ang nagtatakda kung saang maliit na board dapat maglaro ang kalaban sa susunod.',
       'Kapag may panalo na o puno na ang target na board, maaaring maglaro ang kalaban sa kahit anong bukas na board.',
       'Ang makauna ng tatlong magkakasunod sa isang maliit na board ay nagwawagi nito; ang mananalo sa match ay ang makakuha ng tatlong maliit na board na magkakasunod.'
+    ],
+    fa: [
+      '۹ تخته کوچک در آرایش ۳×۳ قرار دارند؛ خانه‌ای که در آن مهره می‌گذارید تعیین می‌کند حریف در نوبت بعد فقط در کدام تخته کوچک بازی کند',
+      'اگر تخته هدف قبلاً برنده مشخصی داشته یا پر شده باشد، حریف می‌تواند در هر تخته تمام‌نشده دیگری بازی کند',
+      'با سه مهره در یک ردیف یک تخته کوچک را می‌برید؛ هر کس سه تخته کوچک را در یک خط ببرد برنده مسابقه است'
+    ],
+    ur: [
+      '9 چھوٹے تختے 3×3 میں لگے ہیں؛ آپ جس خانے میں مہرہ رکھیں گے، اسی سے طے ہوگا کہ مخالف کو اگلا مہرہ کس چھوٹے تختے میں رکھنا ہے',
+      'اگر ہدف تختے کا نتیجہ طے ہو چکا ہو یا وہ بھر چکا ہو تو مخالف کسی بھی غیر مکمل تختے میں کھیل سکتا ہے',
+      'کسی چھوٹے تختے میں پہلے تین ایک لائن میں جوڑیں تو وہ تختہ جیت لیں؛ بڑے تختے میں تین جیتے ہوئے چھوٹے تختے ایک لائن میں لے آئیں تو میچ جیت'
+    ],
+    he: [
+      'תשעה לוחות קטנים מסודרים בלוח 3×3; המשבצת שבה אתם שמים את הסימון קובעת באיזה לוח קטן היריב חייב לשחק בתור הבא',
+      'אם הלוח הקטן שאליו נשלח היריב כבר הוכרע או מלא, היריב יכול לשחק בכל לוח קטן שעוד לא הסתיים',
+      'מי שמשלים שלושה ברצף בלוח קטן זוכה בו; מי שזוכה בשלושה לוחות קטנים ברצף בקו אחד בלוח הגדול מנצח'
     ]
   },
   'dominoes': {
@@ -7509,6 +8490,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang double-six set ay may 28 tile; bawat manlalaro ay may 7, at 14 ang natitira sa pile; ang warm color ang mauna.',
       'Ang ilalagay na tile ay dapat katugma ng isang dulo sa mesa, at ang dulong iyon ay magiging kalahati ng tile; kapag walang katugma, bumunot ng isa, at kung wala pa rin, pumasa.',
       'Ang maunang maubos ang mga tile sa kamay ang panalo; kapag parehong hindi makakabit, sarado ang laro at ang may mas kaunting pips ang panalo; ang puntos ng panalo = kabuuan ng pips na natira sa kalaban.'
+    ],
+    fa: [
+      'یک دسته دو-شش ۲۸ مهره دارد؛ هر طرف ۷ مهره برمی‌دارد و ۱۴ مهره در انبار می‌ماند؛ طرف گرم اول بازی می‌کند',
+      'مهره‌ای که می‌گذارید باید با یک سر باز روی میز هم‌عدد باشد و پس از اتصال آن سر به نیمه دیگر مهره تبدیل می‌شود؛ اگر مهره‌ای برای اتصال نداشتید اول یکی بردارید و اگر باز هم نتوانستید، یک نوبت را از دست می‌دهید',
+      'هر کس اول مهره‌های دستش را تمام کند برنده است؛ اگر هر دو نتوانند وصل کنند بازی بسته می‌شود و طرفی که خال کمتری دارد برنده است؛ امتیاز برنده برابر مجموع خال‌های مهره‌های باقی‌مانده حریف است'
+    ],
+    ur: [
+      'ڈبل سکس کا ایک سیٹ 28 ٹائلوں کا؛ ہر فریق 7 ٹائلیں اٹھاتا ہے، باقی 14 ڈھیر میں رہتی ہیں؛ گرم رنگ پہلے چلتا ہے',
+      'پھینکی گئی ٹائل میز کے کسی کھلے سرے کے نمبر سے میل کھانی چاہیے، جڑنے پر وہ سرا ٹائل کے دوسرے حصے کا نمبر بن جاتا ہے؛ میل نہ کھائے تو پہلے ایک ٹائل اٹھائیں، پھر بھی نہ بنے تو باری چھوڑ دیں',
+      'جو پہلے ہاتھ خالی کرے وہ جیتا؛ دونوں کے پاس چال نہ بچے تو کھیل بند، جس کے نمبر کم وہ جیتا؛ جیتنے والے کا اسکور = مخالف کے بچے ہوئے ٹائلوں کے نمبروں کا مجموعہ'
+    ],
+    he: [
+      'ערכה כפולה־שישית כוללת 28 אריחים; כל צד שולף 7 אריחים ו־14 נשארים בערימה; הצד החם פותח',
+      'אריח שמוציאים חייב להתאים למספר הנקודות באחד מקצוות השולחן, והקצה הזה הופך לחציו השני של האריח; אם אין אריח מתאים שולפים אחד מהערימה, ואם עדיין אין התאמה מפספסים תור',
+      'מי שנפטר ראשון מכל הקלפים בידו מנצח; אם אף צד לא יכול להמשיך המשחק נחסם והמנצח הוא בעל סך הנקודות הנמוך; הניקוד של המנצח שווה לסכום הנקודות שנותרו ביד המפסיד'
     ]
   },
   'video_poker': {
@@ -7583,6 +8579,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mula sa hinalong 52 na baraha, 5 ang ibibigay; pindutin ang mga barahang itatago, at ang natitira ay papalitan nang isang beses; taya na 10 bawat laro, at nagsisimula sa 100 chips.',
       'Ang bayad ay ayon sa huling kamay: royal flush 250, straight flush 50, four of a kind 25, full house 9, flush 6, straight 4, three of a kind 3, two pair 2, isang pares na J pataas 1.',
       'Walang bayad ang pares na mababa sa 10; idadagdag ang panalo sa chips ayon sa multiplier ng taya, at pwede kang mag-cash out anumang oras.'
+    ],
+    fa: [
+      '۵۲ کارت بُر خورده و ۵ کارت پخش می‌شود؛ با ضربه زدن کارت‌ها را برای نگه داشتن انتخاب کنید و بقیه فقط یک بار عوض می‌شوند؛ شرط هر دور ۱۰ و شروع با ۱۰۰ ژتون',
+      'پرداخت بر اساس دست نهایی: فلاش رویال ۲۵۰، استریت فلاش ۵۰، چهارتا از یک نوع ۲۵، فول هاوس ۹، فلاش ۶، استریت ۴، سه‌تا از یک نوع ۳، دو جفت ۲، یک جفت J یا بالاتر ۱',
+      'جفت ۱۰ یا پایین‌تر پرداختی ندارد؛ برد بر اساس ضریب شرط به ژتون‌ها اضافه می‌شود و هر زمان خواستید می‌توانید بازی را متوقف کنید و ژتون‌ها را بردارید'
+    ],
+    ur: [
+      '52 پتوں کا ڈیک شفل کر کے 5 پتے بانٹے جاتے ہیں؛ پتوں پر ٹیپ کر کے روکنے والے چنیں، باقی صرف ایک بار بدلے جاتے ہیں؛ ہر راؤنڈ داؤ 10، چپس 100 سے شروع',
+      'آخری پتوں کی ترکیب کے مطابق ادائیگی: رائل فلش 250، سٹریٹ فلش 50، فور آف اے کنڈ 25، فل ہاؤس 9، فلش 6، سٹریٹ 4، تھری آف اے کنڈ 3، ٹو پیئر 2، جیک یا اس سے اوپر کا جوڑا 1',
+      'جیک سے نیچے کا جوڑا کچھ نہیں دیتا؛ جیت داؤ کے گنا کے حساب سے چپس میں واپس ملتی ہے، جب چاہیں کھیل روک سکتے ہیں'
+    ],
+    he: [
+      'חבילת 52 קלפים מעורבבת ומחולקים 5 קלפים; הקישו על קלפים כדי להשאיר אותם, והשאר מוחלפים פעם אחת בלבד; בכל סיבוב מהמרים 10, ומתחילים עם 100 ז\'יטונים',
+      'התשלום לפי צירוף הקלפים הסופי: רויאל פלאש 250, סטרייט פלאש 50, רביעייה 25, פול האוס 9, פלאש 6, סטרייט 4, שלישייה 3, שני זוגות 2, זוג של J ומעלה 1',
+      'זוג של 10 או פחות אינו מזכה בתשלום; זכיות מתווספות לז\'יטונים לפי מכפיל ההימור, ואפשר לפרוש ולסיים בכל רגע'
     ]
   },
   'blackjack': {
@@ -7658,6 +8669,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hinalong 52 na baraha; ikaw at ang dealer ay may tig-dalawang baraha, at may isang nakabaliktad ang dealer; taya na 10 bawat laro, at nagsisimula sa 100 chips.',
       'Humingi ng baraha hanggang mag-stand ka o lumampas sa 21 (bust agad kapag lumampas); pagkatapos kang mag-stand, bubunot ang dealer hanggang 17 (tumitigil sa soft 17).',
       'Ang mas mataas na total ang panalo, at tabla kapag pareho; ang 21 mula sa dalawang baraha (Blackjack) ay may bayad na 1.5×; pwede kang mag-cash out anumang oras.'
+    ],
+    fa: [
+      '۵۲ کارت بُر خورده؛ شما و دیلر هر کدام دو کارت می‌گیرید و یک کارت دیلر رو به پایین است؛ شرط هر دور ۱۰ و شروع با ۱۰۰ ژتون',
+      'کارت بگیرید تا بایستید یا از ۲۱ رد شوید (رد شدن یعنی باخت فوری)؛ پس از ایستادن شما، دیلر تا ۱۷ کارت می‌گیرد (با ۱۷ نرم هم می‌ایستد)',
+      'امتیاز بیشتر برنده است و امتیاز برابر مساوی است؛ ۲۱ با دو کارت اول (Blackjack) ۱.۵ برابر پرداخت می‌شود؛ هر زمان خواستید می‌توانید متوقف شوید و حساب کنید'
+    ],
+    ur: [
+      '52 پتوں کا ڈیک شفل؛ آپ اور ڈیلر کو دو دو پتے، ڈیلر کا ایک پتہ چھپا؛ ہر راؤنڈ داؤ 10، چپس 100 سے شروع',
+      'جب تک رکنے کا فیصلہ نہ کریں یا 21 سے زیادہ ہو جائیں پتے مانگتے رہیں (بسٹ یعنی ہار)؛ رکنے کے بعد ڈیلر 17 تک پتے لیتا ہے (سافٹ 17 پر رک جاتا ہے)',
+      'جس کا مجموعہ زیادہ وہ جیتا، برابر ہو تو ڈرا؛ شروع کے دو پتوں پر 21 (بلیک جیک) پر 1.5 گنا ادائیگی؛ جب چاہیں کھیل روک کر حساب کر سکتے ہیں'
+    ],
+    he: [
+      'חבילת 52 קלפים מעורבבת; לכם ולמחלק שני קלפים, ואחד מקלפי המחלק הפוך; בכל סיבוב מהמרים 10, ומתחילים עם 100 ז\'יטונים',
+      'אתם יכולים לבקש עוד קלפים עד שתעצרו או תעברו את 21 (חריגה מעל 21 פירושה הפסד מיידי); אחרי שאתם עוצרים המחלק מושך עד 17 (עוצר גם ב־17 רך)',
+      'מי שיש לו ניקוד גבוה יותר מנצח, ושוויון הוא תיקו; 21 בשני קלפים ראשונים (Blackjack) משלם פי 1.5; אפשר לפרוש ולסיים בכל רגע'
     ]
   },
   'y_game': {
@@ -7745,6 +8771,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tatsulok na board na may 9 na punto sa bawat gilid (45 lahat); magpapalitan ang mga manlalaro sa paglagay ng bato sa mga bakanteng punto.',
       'Mananalo ka kapag pinagdugtong ang mga bato ng parehong kulay sa isang grupo na sabay na humahawak sa kaliwa, kanan at ibabang gilid.',
       'Walang tabla sa Y ayon sa teorya; kapag napuno ang board na walang grupong nakakabit sa tatlong gilid, ituturing na tabla.'
+    ],
+    fa: [
+      'تخته مثلثی با ۹ خانه در هر ضلع (در مجموع ۴۵ نقطه)؛ دو طرف به نوبت روی نقاط خالی مهره می‌گذارند',
+      'مهره‌های هم‌رنگ خود را به یک گروه متصل تبدیل کنید که هم‌زمان با هر سه ضلع چپ، راست و پایین تماس داشته باشد تا برنده شوید',
+      'بازی Y در تئوری مساوی ندارد؛ اگر تخته پر شود و هیچ گروه سه‌ضلعی نباشد، مساوی اعلام می‌شود'
+    ],
+    ur: [
+      'تکونی تختہ، ہر ضلع پر 9 خانے (کل 45 نقطے)؛ دونوں فریق باری باری خالی نقطوں پر مہرہ رکھتے ہیں',
+      'اپنے مہروں کو ایک گروہ میں جوڑیں جو بائیں، دائیں اور نیچے تینوں اضلاع سے بیک وقت لگے تو جیت',
+      'نظریاتی طور پر Y میں ڈرا نہیں ہوتا؛ اگر تختہ بھر جائے اور تینوں اضلاع سے جڑا گروہ نہ بنے تو برابر'
+    ],
+    he: [
+      'לוח משולש שאורך כל צלע בו 9 נקודות (45 נקודות בסך הכול); הצדדים מתחלפים בהנחת אבן על נקודה ריקה',
+      'חברו את כלי אותו הצבע לקבוצה אחת שנוגעת בו-זמנית בשלושת הצדדים — שמאל, ימין ותחתון — וניצחתם',
+      'בתיאוריה אין ב־Y תיקו; אם הלוח מתמלא ואין קבוצה שמחברת את שלושת הצדדים, המשחק נקבע כתיקו'
     ]
   },
   'alquerque': {
@@ -7827,6 +8868,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '5×5 na board na may 25 punto, at ang bawat punto ay konektado sa walong direksyong kapitbahay (kasama ang dayagonal); tig-10 piraso ang bawat panig.',
       'Gumalaw sa linya papunta sa katabing bakanteng punto; tumalon sa ibabaw ng katabing piraso ng kalaban papunta sa bakanteng punto sa likod nito para makuha ito.',
       'Sapilitan ang pagkuha; panalo ka kapag naubos mo ang mga piraso ng kalaban o nablock mo ito; 40 galaw na walang pagkuha ay tabla.'
+    ],
+    fa: [
+      'تخته ۵×۵ با ۲۵ نقطه که هر نقطه به نقاط مجاور در هشت جهت (با مورب) وصل است؛ هر طرف ۱۰ مهره دارد',
+      'مهره را در امتداد خط به نقطه خالی مجاور ببرید؛ با پریدن از روی مهره مجاور حریف و فرود در نقطه خالی پشت آن، آن را می‌خورید',
+      'اگر خوردن ممکن باشد حتماً باید بخورید؛ با خوردن همه مهره‌های حریف یا به دام انداختن آن‌ها برنده می‌شوید؛ ۴۰ حرکت بدون خوردن مساوی است'
+    ],
+    ur: [
+      '5×5 میں کل 25 نقطے، ہر نقطہ ارد گرد کے آٹھوں طرف والے نقطوں سے جڑا ہے (ترچھی لکیروں سمیت)؛ ہر فریق کے پاس 10 مہرے',
+      'مہرہ لکیر کے ساتھ ملحقہ خالی نقطے پر چلتا ہے؛ ساتھ والے دشمن مہرے کے اوپر سے کود کر اس کے پیچھے والے خالی نقطے پر جا کر اسے کھا سکتے ہیں',
+      'جہاں کھانے کی چال ہو وہاں کھانا لازمی ہے؛ مخالف کے سب مہرے کھا لیں یا اسے بند کر دیں تو جیت؛ 40 چالیں بغیر کسی کھانے کے ہوں تو ڈرا'
+    ],
+    he: [
+      'לוח 5×5 עם 25 נקודות, וכל נקודה מחוברת לשכנותיה בשמונה הכיוונים (כולל אלכסונים); לכל צד 10 כלים',
+      'זזים על הקו אל נקודה ריקה סמוכה; אפשר לדלג מעל כלי אויב סמוך אל הנקודה הריקה שמאחוריו כדי לאכול אותו',
+      'כשאפשר לאכול חייבים לאכול; אכלו את כל כלי היריב או חסמו את כל מהלכיו כדי לנצח; 40 צעדים בלי אכילה נחשבים לתיקו'
     ]
   },
   'oware': {
@@ -7902,6 +8958,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '2×6 na hukay, may tig-4 na buto sa bawat isa; maghasik nang kontra-orasan: kunin lahat ng buto sa isang hukay at maglagay ng tig-isa sa bawat susunod na hukay.',
       'Kapag ang huling buto ay napunta sa hukay ng kalaban na may eksaktong 2–3 buto, kukunin ang mga ito; kapag natugunan din ang naunang hukay, magpapatuloy ang pagkuha pabalik.',
       'Matatapos ang laro kapag wala nang buto na maihahasik ang isang manlalaro; ang may pinakamaraming nakuhang buto ang panalo; hindi pinapayagan ang galaw na kukuha sa lahat ng buto ng kalaban (\'grand slam\').'
+    ],
+    fa: [
+      'دو ردیف ۶ چاله‌ای، هر چاله ۴ دانه؛ پاشیدن پادساعت‌گرد: همه دانه‌های یک چاله را بردارید و در هر چاله یکی بگذارید',
+      'اگر آخرین دانه در چاله حریف بیفتد و آن چاله دقیقاً ۲ تا ۳ دانه داشته باشد، برداشته می‌شود؛ اگر چاله قبلی هم همین شرط را داشت، برداشت ادامه می‌یابد',
+      'وقتی یک طرف نتواند بپاشد بازی تمام می‌شود و طرفی که دانه بیشتری جمع کرده برنده است؛ حرکتی که همه دانه‌های حریف را جمع کند مجاز نیست'
+    ],
+    ur: [
+      '2×6 گڑھے، ہر گڑھے میں 4 بیج؛ گھڑی کے الٹ سمت بوتے ہیں: ایک گڑھے کے سب بیج اٹھائیں اور ہر گڑھے میں ایک ایک ڈالیں',
+      'آخری بیج اگر مخالف کے گڑھے میں پڑے جس میں ٹھیک 2–3 بیج ہوں تو وہ اٹھا لیں؛ اس سے پچھلے گڑھے میں بھی شرط پوری ہو تو لگاتار اٹھاتے جائیں',
+      'جب کسی فریق کے پاس بونے کو بیج نہ بچے کھیل ختم، جس نے زیادہ اٹھائے وہ جیتا؛ مخالف کے سارے بیج اٹھا لینے والی «گرینڈ سلیم» چال کی اجازت نہیں'
+    ],
+    he: [
+      'שתי שורות של 6 בורות, ובכל בור 4 זרעים; זורעים נגד כיוון השעון: מרימים את כל הזרעים מבור אחד ושמים זרע בכל בור בדרך',
+      'אם הזרע האחרון נופל בבור של היריב שאותו רגע יש בו 2 עד 3 זרעים, הם נאספים לכם; אם גם הבור הקודם בשורה עומד בתנאי, ממשיכים לאסוף ברצף',
+      'המשחק נגמר כששחקן אחד אין לו זרעים לזרוע, ומי שאסף יותר זרעים מנצח; מהלך «גראנד סלאם» שמוביל לכך שהיריב לא יישאר עם אף זרע אסור'
     ]
   },
   'santorini': {
@@ -7989,6 +9060,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '5×5 na board; may tig-2 builder ang bawat panig, ilalagay nang salitan sa simula.',
       'Bawat turno: gumalaw ng isang hakbang ang isang builder (walong direksyon, hanggang 1 antas pataas, hindi pwedeng pumasok sa dome), pagkatapos ay magtayo ng isang antas sa katabing kahon.',
       'Mananalo ka kapag umabot sa antas 3 ang isang builder; matatalo ka kapag wala kang legal na galaw o pagtatayo sa iyong turno.'
+    ],
+    fa: [
+      'تخته ۵×۵ و هر طرف ۲ کارگر دارد؛ در شروع به نوبت کارگرها را می‌گذارید',
+      'در هر نوبت: یک کارگر را یک قدم ببرید (هشت جهت، حداکثر یک طبقه بالا، ورود به گنبد ممنوع)، سپس در یک خانه مجاور یک طبقه بسازید',
+      'هر کارگری که به طبقه ۳ برسد برنده است؛ اگر در نوبت خود حرکت یا ساخت قانونی نداشته باشید می‌بازید'
+    ],
+    ur: [
+      '5×5 تختہ، ہر فریق کے پاس 2 مزدور؛ شروع میں باری باری مزدور رکھے جاتے ہیں',
+      'ہر باری: ایک مزدور کو ایک قدم چلائیں (آٹھ سمتیں، زیادہ سے زیادہ 1 لیول اوپر، گنبد میں داخل نہیں)، پھر ملحقہ خانے پر ایک پرت بنائیں',
+      'کوئی بھی مزدور تیسری پرت پر پہنچ جائے تو جیت؛ اپنی باری میں کوئی جائز چال یا تعمیر نہ ہو تو ہار'
+    ],
+    he: [
+      'לוח 5×5, ולכל צד 2 בונים; בתחילת המשחק מציבים את הבונים לסירוגין',
+      'בכל תור: בחרו בונה אחד והזיזו אותו צעד אחד (בשמונה כיוונים, עלייה של לכל היותר מפלס אחד, ואסור להיכנס לכיפה), ואז בנו מפלס אחד בתא סמוך',
+      'בונה שמגיע למפלס 3 מנצח; שחקן שאין לו מהלך או בנייה חוקיים בתורו מפסיד'
     ]
   },
   'yavalath': {
@@ -8061,6 +9147,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Heksagonal na board (radius 4, 61 cell); magpapalitan ang mga manlalaro sa paglagay ng bato sa kahit anong bakanteng cell.',
       'Ang maunang makabuo ng 4 na magkakasunod (sa anim na direksyon) ang panalo.',
       'Ngunit kapag ang galaw mo ay nakabuo muna ng 3 magkakasunod (at hindi 4), agad kang matatalo — kaya hindi pwedeng puro atake lang; kapag napuno ang board na walang 4 na magkakasunod, tabla ito.'
+    ],
+    fa: [
+      'تخته شش‌ضلعی (شعاع ۴، در مجموع ۶۱ خانه)؛ دو طرف به نوبت روی خانه خالی مهره می‌گذارند',
+      'هر کس اول ۴ مهره را در یک خط (شش جهت) کنار هم بگذارد برنده است',
+      'اما اگر حرکت شما اول سه مهره در یک خط بسازد (و نه چهارتا)، فوراً می‌بازید؛ پس نباید فقط به فکر حمله باشید؛ اگر تخته پر شود و هیچ ۴ تایی نباشد مساوی است'
+    ],
+    ur: [
+      'چھ کونوں والا تختہ (رداس 4، کل 61 خانے)؛ دونوں فریق باری باری کسی بھی خالی خانے پر مہرہ رکھتے ہیں',
+      'جو پہلے 4 مہرے ایک لائن میں جوڑے (چھ سمتوں میں سے کسی میں) وہ جیتا',
+      'لیکن اگر آپ کی چال پہلے 3 مہرے ایک لائن میں بنا دے (اور 4 نہ ہوں) تو آپ فوراً ہار جاتے ہیں — اس لیے صرف حملہ نہیں کر سکتے؛ تختہ بھر جائے اور 4 کا جوڑ نہ بنے تو برابر'
+    ],
+    he: [
+      'לוח משושה (רדיוס 4, 61 משבצות בסך הכול); הצדדים מתחלפים בהנחת אבן על משבצת ריקה',
+      'מי שמצליח ליצור ראשון ארבע אבנים ברצף בקו (בששת הכיוונים) מנצח',
+      'אבל אם המהלך שלכם יוצר קודם שלוש אבנים ברצף (ולא ארבע), אתם מפסידים מיד — לכן אסור רק לתקוף; אם הלוח מתמלא ואין ארבעה ברצף, זה תיקו'
     ]
   },
   'battleship': {
@@ -8139,6 +9240,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '10×10 na mapa ng dagat; may tig-5 barko ang bawat panig na 5 / 4 / 3 / 3 / 2 cell, inilalagay nang pahalang o patayo at hindi nagpapatong.',
       'Magpapalitan kayo ng putok sa isang cell; ang tama sa barko ay minamarkahan ng pulang X, ang mintis ng tuldok; ang manlalaro ang mauna.',
       'Mananalo ka kapag natamaan lahat ng 17 cell ng barko ng kalaban; kapag natamaan ng kalaban ang lahat ng cell ng iyong mga barko, talo ka.'
+    ],
+    fa: [
+      'نقشه دریایی ۱۰×۱۰؛ هر طرف ۵ کشتی با اندازه‌های ۵ / ۴ / ۳ / ۳ / ۲ خانه دارد که افقی یا عمودی و بدون هم‌پوشانی چیده می‌شوند',
+      'به نوبت به یک خانه شلیک کنید؛ خانه کشتی با ضربدر علامت می‌خورد و خطا با نقطه؛ شروع‌کننده شما هستید',
+      'با از بین بردن همه ۱۷ خانه کشتی‌های حریف برنده می‌شوید؛ اگر حریف همه کشتی‌های شما را از بین ببرد شکست می‌خورید'
+    ],
+    ur: [
+      '10×10 کا سمندری نقشہ؛ ہر فریق کے پاس 5 جنگی جہاز: 5 / 4 / 3 / 3 / 2 خانے، افقی یا عمودی، بغیر اوورلیپ',
+      'باری باری ایک خانے پر فائر کریں؛ جہاز والے خانے پر سرخ کراس، خالی پر نقطہ لگتا ہے؛ پہلے آپ فائر کرتے ہیں',
+      'مخالف کے تمام 17 جہازی خانے تباہ کر دیں تو جیت؛ مخالف آپ کے تمام خانے تباہ کر دے تو ہار'
+    ],
+    he: [
+      'מפת ים בגודל 10×10; לכל צד 5 ספינות באורך 5 / 4 / 3 / 3 / 2 משבצות, והן מונחות בשורה או בעמודה בלי חפיפה',
+      'הצדדים מתחלפים בירייה אל משבצת אחת; פגיעה בספינה מסומנת באיקס אדום והחטאה בנקודה; השחקן יורה ראשון',
+      'פגעו בכל 17 משבצות הספינות של היריב כדי לנצח; אם היריב פוגע בכל משבצות הספינות שלכם, הפסדתם'
     ]
   },
   'hex': {
@@ -8213,6 +9329,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '11×11 na rhombus na board; ang unang manlalaro, ang warm color, ay kailangang ikonekta ang kaliwa at kanan, at ang pangalawa, ang cool color, ang itaas at ibaba.',
       'Bawat turno, maglagay ng isang bato sa kahit anong bakanteng cell; ang magkakaparehong kulay na magkatabi sa anim na direksyon ay bumubuo ng isang grupo.',
       'Ang maunang makapagdugtong ng sariling dalawang magkabilang gilid ang panalo; ginagarantiyahan ng heksagonal na topolohiya na walang tabla.'
+    ],
+    fa: [
+      'تخته لوزی ۱۱×۱۱؛ طرف اول (گرم) باید چپ و راست را وصل کند و طرف دوم (سرد) باید بالا و پایین را وصل کند',
+      'در هر نوبت یک مهره در هر خانه خالی بگذارید؛ مهره‌های هم‌رنگ در شش جهت مجاور یک گروه می‌سازند',
+      'هر کس اول دو ضلع روبه‌روی خود را به هم وصل کند برنده است؛ توپولوژی خانه‌های شش‌ضلعی تضمین می‌کند بازی مساوی ندارد'
+    ],
+    ur: [
+      '11×11 کا ہیرے نما تختہ؛ پہلے چلنے والا گرم رنگ بائیں اور دائیں کناروں کو جوڑے، دوسرا ٹھنڈا رنگ اوپر نیچے کو',
+      'ہر باری کسی بھی خالی خانے پر ایک مہرہ رکھیں؛ ایک ہی رنگ کے چھ سمتوں میں ملحقہ مہرے ایک گروہ بناتے ہیں',
+      'جو پہلے اپنے دونوں مخالف کناروں کو ایک کر دے وہ جیتا؛ چھ کونوں والی ٹوپولوجی ڈرا کو ناممکن بناتی ہے'
+    ],
+    he: [
+      'לוח מעוין בגודל 11×11; השחקן הראשון (הצבע החם) צריך לחבר את הצד השמאלי והימני, והשחקן השני (הצבע הקר) צריך לחבר את הצד העליון והתחתון',
+      'בכל תור מניחים אבן אחת בכל משבצת ריקה; אבנים מאותו צבע שנמצאות בשכנות בששת הכיוונים יוצרות קבוצה אחת',
+      'הראשון שמחבר את שתי הצלעות הנגדיות שלו לגוף אחד מנצח; הטופולוגיה המשושה מבטיחה שאין תיקו'
     ]
   },
   'nine_holes': {
@@ -8295,6 +9426,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '3×3 na board, may tig-3 piraso ang bawat panig; ilalagay muna ang lahat ng 3 piraso sa mga bakanteng kahon.',
       'Pagkatapos ng paglalagay, magpapalitan kayo sa paggalaw: pindutin ang sariling piraso, pagkatapos ang katabing bakanteng kahon (pataas, pababa, pakaliwa, pakanan; walang dayagonal).',
       'Ang maunang makabuo ng 3 magkakasunod sa kahit anong hilera, kolum o dayagonal ang panalo; kapag walang magalaw at walang linya, tabla.'
+    ],
+    fa: [
+      'تخته ۳×۳ و هر طرف ۳ مهره دارد؛ اول هر سه مهره را در خانه‌های خالی می‌چینید',
+      'پس از چیدن، به نوبت حرکت می‌کنید: روی مهره خودتان ضربه بزنید، سپس روی خانه خالی مجاور (بالا، پایین، چپ، راست؛ بدون مورب)',
+      'هر کس اول در هر سطر، ستون یا مورب ۳ مهره را کنار هم بگذارد برنده است؛ اگر مهره‌ای برای حرکت نباشد و خطی هم تشکیل نشده باشد مساوی است'
+    ],
+    ur: [
+      '3×3 تختہ، ہر فریق کے پاس 3 مہرے؛ پہلے خالی خانوں میں تینوں مہرے رکھے جاتے ہیں',
+      'رکھنے کے بعد باری باری چالیں: اپنے مہرے پر ٹیپ کریں، پھر ملحقہ خالی خانے پر (اوپر نیچے بائیں دائیں، ترچھا نہیں)',
+      'جو پہلے کسی قطار، کالم یا ترچھی لائن میں 3 مہرے جوڑے وہ جیتا؛ چال نہ بچے اور لائن بھی نہ بنے تو برابر'
+    ],
+    he: [
+      'לוח 3×3, ולכל צד 3 כלים; תחילה מציבים את שלושת הכלים על משבצות ריקות',
+      'לאחר ההצבה מזיזים כלים בתורות: הקישו על כלי משלכם, ואז על משבצת ריקה סמוכה (למעלה, למטה, שמאלה או ימינה, בלי אלכסונים)',
+      'הראשון שמסדר 3 כלים ברצף בכל שורה, עמודה או אלכסון מנצח; אם לאף צד אין מהלך ואין רצף, זה תיקו'
     ]
   },
   'order_chaos': {
@@ -8372,6 +9518,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '6×6 na board; sa bawat galaw, pwedeng maglagay ang dalawang panig ng X o O, depende sa pipiliin.',
       'Ang Order ay kailangang makagawa ng kahit anong limang magkakasunod sa board (pahalang, patayo o pahilis, X man o O); ang Chaos ay kailangang pigilan ito.',
       'Kapag may lumitaw na limang magkakasunod, agad na nananalo ang Order; kapag napuno ang board na wala pa nito, ang Chaos ang panalo.'
+    ],
+    fa: [
+      'تخته ۶×۶؛ هر دو طرف در هر نوبت می‌توانند X یا O بگذارند و انتخاب نماد آزاد است',
+      'طرف نظم باید کاری کند که روی تخته هر پنج‌تایی در یک ردیف (افقی، عمودی یا مورب، بدون تفکیک X و O) ظاهر شود؛ طرف آشوب باید جلوی آن را بگیرد',
+      'به محض ظاهر شدن پنج‌تایی، نظم فوراً برنده است؛ اگر تخته پر شود و هیچ پنج‌تایی نباشد، آشوب برنده است'
+    ],
+    ur: [
+      '6×6 تختہ؛ دونوں فریق ہر چال میں X یا O رکھ سکتے ہیں، نشان اپنی مرضی سے',
+      'آرڈر (نظم) والا فریق چاہتا ہے کہ تختے پر کہیں بھی پانچ کا سلسلہ بنے (افقی، عمودی یا ترچھا، X ہو یا O فرق نہیں)؛ کیوس (افراتفری) والا فریق اسے روکے',
+      'پانچ کا سلسلہ بنتے ہی آرڈر فوراً جیت جاتا ہے؛ تختہ بھر جائے اور کوئی پانچ نہ بنے تو کیوس جیت جاتا ہے'
+    ],
+    he: [
+      'לוח 6×6; בכל מהלך כל צד רשאי להניח X או O לפי בחירתו',
+      'צד הסדר רוצה שייווצר על הלוח רצף של חמישה (בשורה, בעמודה או באלכסון, בלי הבדל בין X ל־O); צד הכאוס צריך למנוע זאת',
+      'ברגע שנוצר רצף של חמישה צד הסדר מנצח מיד; אם הלוח מתמלא ואין חמישה ברצף, צד הכאוס מנצח'
     ]
   },
   'sim': {
@@ -8454,6 +9615,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 na tuldok na nakaayos sa regular na hexagon, may gilid sa pagitan ng bawat dalawang tuldok, 15 gilid lahat.',
       'Magpapalitan ang dalawang manlalaro sa pagkulay ng isang walang kulay na gilid gamit ang sariling kulay; ang maunang makabuo ng tatsulok sa sariling kulay ang matatalo.',
       'Kapag nakulayan na ang lahat ng 15 gilid, hindi maiiwasang may monochromatic na tatsulok, kaya laging may panalo — walang tabla.'
+    ],
+    fa: [
+      '۶ نقطه یک شش‌ضلعی می‌سازند و بین هر دو نقطه یک یال هست، در مجموع ۱۵ یال',
+      'دو نفر به نوبت یک یال رنگ‌نشده را به رنگ خودشان درمی‌آورند؛ هر کس اول مثلثی به رنگ خودش بسازد می‌بازد',
+      'وقتی هر ۱۵ یال رنگ شوند، وجود مثلث تک‌رنگ اجتناب‌ناپذیر است، پس بازی حتماً برنده دارد و مساوی ندارد'
+    ],
+    ur: [
+      '6 نقطے باقاعدہ مسدس بناتے ہیں، ہر دو نقطوں کے درمیان ایک کنارہ ہے، کل 15 کنارے',
+      'دونوں کھلاڑی باری باری کوئی ایک بے رنگ کنارہ اپنے رنگ سے بھرتے ہیں؛ جو پہلے اپنے رنگ کا تکون بنا لے وہ ہار جاتا ہے',
+      '15 کنارے بھر جانے پر ایک رنگ کا تکون بننا ناگزیر ہے، اس لیے ہر کھیل کا فیصلہ ہوتا ہے، ڈرا نہیں ہوتا'
+    ],
+    he: [
+      'שש נקודות מסודרות במשושה משוכלל, וכל שתי נקודות מחוברות בקצה — 15 קצוות בסך הכול',
+      'השחקנים מתחלפים בצביעת קצה לא צבוע בצבע שלהם; מי שיוצר ראשון משולש בצבע שלו מפסיד',
+      'כשכל 15 הקצוות צבועים בהכרח נוצר משולש בצבע אחד, ולכן תמיד יש מנצח ואין תיקו'
     ]
   },
   'quarto': {
@@ -8554,6 +9730,27 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mananalo ka kapag ang 4 na piraso sa kahit anong hilera, kolum o dayagonal ay may iisang katangian (kulay, hugis, taas, hollow).',
       'Kapag napuno ang lahat ng 16 na kahon na walang linya, tabla ito.',
       'AI: kapag pumipili ng piraso, ibinibigay nito sa kalaban ang pirasong may pinakakaunting pagkakataong makabuo ng linya, at kapag naglalagay, hinahanap muna ang puwestong agad na makakabuo ng linya.'
+    ],
+    fa: [
+      'تخته ۴×۴ و ۱۶ مهره؛ هر مهره از چهار ویژگی دوتایی ساخته شده: روشن/تیره، گرد/مربع، کوتاه/بلند، توپر/توخالی',
+      'در هر نوبت اول یک مهره استفاده‌نشده به حریف می‌دهید و حریف باید آن را در خانه خالی بگذارد؛ بعد حریف مهره‌ای برای شما انتخاب می‌کند',
+      'اگر ۴ مهره در هر سطر، ستون یا مورب هر یک از ویژگی‌ها (رنگ، شکل، ارتفاع، توخالی بودن) را مشترک داشته باشند برنده می‌شوید',
+      'اگر ۱۶ خانه پر شود و هیچ خطی نباشد مساوی است',
+      'هوش مصنوعی: هنگام انتخاب مهره سعی می‌کند مهره‌ای بدهد که حریف کمترین شانس تشکیل خط را داشته باشد و هنگام گذاشتن، اول دنبال جایی می‌گردد که فوراً خط بسازد'
+    ],
+    ur: [
+      '4×4 تختہ، 16 مہرے؛ ہر مہرہ چار دوہری صفتوں سے بنا: ہلکا/گہرا رنگ، گول/مربع، پست/اونچا، ٹھوس/کھوکھلا',
+      'ہر باری پہلے ایک غیر استعمال شدہ مہرہ مخالف کے ہاتھ میں دیں، مخالف اسے خالی خانے پر رکھنے کا پابند ہے؛ پھر مخالف آپ کے لیے مہرہ چنتا ہے',
+      'کسی بھی قطار، کالم یا ترچھی لائن کے 4 مہرے کسی ایک صفت (رنگ، شکل، اونچائی، کھوکھلا پن) میں مشترک ہوں تو جیت',
+      '16 خانے بھر جائیں اور کوئی لائن نہ بنے تو برابر',
+      'AI: مہرہ چنتے وقت وہ مہرہ دینے کی کوشش کرتا ہے جس سے مخالف کے پاس جیتنے کے مواقع سب سے کم ہوں، اور رکھتے وقت پہلے فوری جیتنے والی جگہ ڈھونڈتا ہے'
+    ],
+    he: [
+      'לוח 4×4 ו־16 כלים; כל כלי מורכב מארבע תכונות בינאריות: בהיר/כהה, עגול/מרובע, נמוך/גבוה, מלא/חלול',
+      'בכל תור קודם מוסרים ליריב כלי שלא היה בשימוש, והיריב חייב להניח אותו על משבצת ריקה; אחר כך היריב בוחר כלי עבורכם',
+      'ארבעה כלים בכל שורה, עמודה או אלכסון שחולקים תכונה אחת (צבע, צורה, גובה או חלליות) מזכים בניצחון',
+      'אם כל 16 המשבצות מלאות ואין קו כזה, זה תיקו',
+      'הבינה המלאכותית: כשהיא בוחרת כלי היא משתדלת לתת ליריב כלי עם «הכי מעט הזדמנויות להשלמת קו», וכשהיא מניחה כלי היא מחפשת קודם מקום שמשלים קו מיד'
     ]
   },
   'quoridor': {
@@ -8648,6 +9845,27 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kapag katabi ang kalaban at bakante ang lalagyan, pwedeng tumalon; kapag hindi kayang tumalon, pwedeng gumalaw nang pahilis papunta sa bakanteng kahon sa gilid ng kalaban.',
       'Dalawang cell ang haba ng pader, hindi pwedeng magpatong o magsalubong, at hindi rin pwedeng harangin nang tuluyan ang alinmang panig (may pagsusuri ng landas para sa dalawang panig bago maglagay ng pader).',
       'Ang maunang makarating sa kabilang linya ang panalo; kapag pagkatapos ng 200 galaw ay wala pang panalo, tabla ito.'
+    ],
+    fa: [
+      'تخته ۹×۹؛ طرف قرمز از وسط پایین شروع می‌کند و هدفش رسیدن به بالاترین سطر است؛ طرف زرد برعکس',
+      'در هر نوبت یکی از دو کار: یک خانه بروید (بالا، پایین، چپ، راست) یا یک دیوار بگذارید؛ هر طرف ۱۰ دیوار دارد',
+      'اگر حریف در خانه مجاور باشد و خانه فرود خالی باشد می‌توانید از رویش بپرید؛ اگر پریدن ممکن نباشد می‌توانید مورب به خانه خالی کنار او بروید',
+      'دیوار ۲ خانه طول دارد، نمی‌تواند روی دیگری بیفتد یا قطعش کند و نباید راه هیچ طرفی را کاملاً ببندد (قبل از گذاشتن دیوار، مسیریابی هر دو طرف بررسی می‌شود)',
+      'هر کس اول به خط پایانی حریف برسد برنده است؛ اگر ۲۰۰ حرکت بدون برنده بگذرد مساوی است'
+    ],
+    ur: [
+      '9×9 تختہ؛ سرخ فریق نیچے کے درمیان سے شروع کرتا ہے، مقصد سب سے اوپر والی سطر تک پہنچنا ہے؛ پیلا فریق اس کے برعکس',
+      'ہر باری دو میں سے ایک: ایک خانہ چلیں (اوپر نیچے بائیں دائیں)، یا ایک دیوار لگائیں؛ ہر فریق کے پاس 10 دیواریں',
+      'اگر ساتھ والے خانے میں مخالف ہو اور اگلا خانہ خالی ہو تو اس کے اوپر سے کود سکتے ہیں؛ کود نہ سکیں تو مخالف کے دونوں طرف کے خالی خانوں میں ترچھا جا سکتے ہیں',
+      'دیوار 2 خانوں لمبی ہوتی ہے، نہ اوورلیپ ہو سکتی ہے نہ ایک دوسرے کو کاٹ سکتی ہے، اور کسی فریق کا راستہ مکمل بند نہیں کر سکتی (دیوار رکھنے سے پہلے دونوں فریقوں کے لیے راستے کی جانچ ہوتی ہے)',
+      'جو پہلے مخالف کی آخری سطر پر پہنچے وہ جیتا؛ 200 چالوں تک کوئی فاتح نہ ہو تو برابر'
+    ],
+    he: [
+      'לוח 9×9; האדום מתחיל באמצע השורה התחתונה ומטרתו להגיע לשורה העליונה; הצהוב בכיוון ההפוך',
+      'בכל תור בוחרים באחת משתי אפשרויות: לזוז משבצת אחת (למעלה, למטה, שמאלה או ימינה), או להציב קיר; לכל צד 10 קירות',
+      'אם היריב עומד במשבצת סמוכה והמשבצת שמעברו ריקה, אפשר לדלג מעליו; אם הדילוג חסום, אפשר לנוע באלכסון למשבצת ריקה משני צדדיו',
+      'קיר באורך 2 משבצות; אסור שקירים יחפפו או יצטלבו, ואסור לחסום לחלוטין את הדרך של אף צד (לפני הצבת קיר בודקים מסלול עבור שני הצדדים)',
+      'הראשון שמגיע לשורה הנגדית מנצח; אם אחרי 200 מהלכים עוד אין מנצח, זה תיקו'
     ]
   },
   'dots_boxes': {
@@ -8731,6 +9949,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Magpapalitan ang mga manlalaro sa pagguhit ng isang hindi pa naguguhit na gilid; ang makakumpleto ng ika-4 na gilid ng isang kahon ay makakakuha nito at agad na may isa pang galaw.',
       'Magtatapos ang laro kapag may may-ari na ang lahat ng 25 kahon; ang may mas maraming kahon ang panalo (kakaiba ang 25, kaya walang tabla).',
       'AI: inuuna ang pagkumpleto ng kahon, at pagkatapos ay iniiwasang magbigay sa kalaban ng ika-3 gilid.'
+    ],
+    fa: [
+      '۶×۶ نقطه و بین نقاط مجاور خط کشیده می‌شود؛ در مجموع ۶۰ خط',
+      'دو طرف به نوبت یک خط نکشیده را می‌کشند؛ هر کس ضلع چهارم یک خانه را کامل کند آن خانه را می‌گیرد و فوراً یک نوبت دیگر هم بازی می‌کند',
+      'وقتی هر ۲۵ خانه صاحب‌دار شد بازی تمام می‌شود؛ طرفی که خانه‌های بیشتری دارد برنده است (۲۵ فرد است، پس مساوی نمی‌شود)',
+      'هوش مصنوعی: اول خانه‌ها را کامل می‌کند، بعد از دادن ضلع سوم به حریف پرهیز می‌کند'
+    ],
+    ur: [
+      '6×6 نقطے، ملحقہ نقطوں کے درمیان لکیر کھینچی جاتی ہے؛ کل 60 کنارے',
+      'دونوں فریق باری باری ایک نہ کھینچا گیا کنارہ کھینچتے ہیں؛ کسی خانے کا چوتھا کنارہ پورا کرنے پر 1 خانہ ملتا ہے اور فوراً ایک اور باری ملتی ہے',
+      '25 خانے مکمل ہونے پر کھیل ختم؛ جس کے خانے زیادہ وہ جیتا (25 طاق ہے، اس لیے برابر نہیں ہو سکتا)',
+      'AI: پہلے خانے مکمل کرنے کو ترجیح دیتا ہے، ورنہ مخالف کو تیسرا کنارہ دے دینے سے بچتا ہے'
+    ],
+    he: [
+      '6×6 נקודות, ומושכים קווים בין נקודות סמוכות; 60 קווים בסך הכול',
+      'הצדדים מתחלפים בשרטוט קו שעדיין לא שורטט; מי שמשלים את הקו הרביעי של משבצת זוכה בה ומקבל מיד תור נוסף',
+      'המשחק נגמר כשכל 25 המשבצות נכבשות; מי שכבש יותר משבצות מנצח (25 הוא מספר אי-זוגי, ולכן אין תיקו)',
+      'הבינה המלאכותית: קודם משלימה משבצות, ואם אין אפשרות כזאת נמנעת מלהותיר ליריב קו שלישי במשבצת'
     ]
   },
   'tripod': {
@@ -8814,6 +10050,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bawat turno: gumalaw ng isang cell sa katabing bakanteng kahon, o tumalon sa ibabaw ng katabing piraso ng kalaban papunta sa ika-2 cell sa parehong direksyon (kailangang bakante).',
       'Aalisin ang piraso ng kalabang tinalunan; +1 ang pagkuha; kapag ang nabiktima ay ang tanging may pinakamataas na puntos sa mga natitira pang manlalaro noon, may dagdag na +1 bounty.',
       'Ang maunang makaabot sa 4 na puntos ang panalo; nananalo rin ang huling manlalarong may natitirang piraso; pagkatapos ng 72 galaw, ihahambing ang puntos, pagkatapos ang bilang ng piraso sa board, at kung pareho pa rin, tabla.'
+    ],
+    fa: [
+      'تخته مثلثی با ۲۸ خانه؛ هر یک از سه طرف ۳ مهره دارد و نوبت‌ها A→B→C می‌چرخد؛ مجاورت در شش جهت است',
+      'در هر نوبت: یک خانه به خانه خالی مجاور بروید، یا از روی مهره مجاور حریف بپرید و در خانه دوم در همان جهت فرود بیایید (باید خالی باشد)',
+      'مهره حریف که از رویش پریده شد از بازی خارج می‌شود؛ خوردن ۱+ امتیاز دارد؛ اگر مهره خورده‌شده در آن لحظه تنها بازیکن زنده با بیشترین امتیاز بود، ۱+ امتیاز جایزه هم داده می‌شود',
+      'هر کس اول به ۴ امتیاز برسد برنده است؛ اگر فقط یک طرف مهره داشته باشد هم برنده است؛ پس از ۷۲ حرکت اول امتیاز مقایسه می‌شود، سپس تعداد مهره‌های روی تخته، و اگر باز هم برابر بود مساوی است'
+    ],
+    ur: [
+      'تکونی تختے پر 28 خانے؛ تینوں فریقوں کے پاس 3، 3 مہرے، باری A→B→C گھومتی ہے؛ چھ سمتوں میں ملحقہ پڑوس',
+      'ہر باری: ملحقہ خالی خانے پر ایک قدم، یا ساتھ والے دشمن مہرے کے اوپر سے کود کر اسی سمت کے دوسرے خانے پر (جو خالی ہونا چاہیے)',
+      'جن دشمن مہروں کے اوپر سے کودے وہ تختے سے ہٹ جاتے ہیں؛ کھانے پر +1؛ اگر کھایا جانے والا اس وقت زندہ کھلاڑیوں میں واحد سب سے زیادہ اسکور والا ہو تو +1 انعام',
+      'جو پہلے 4 پوائنٹس حاصل کرے وہ جیتا؛ صرف ایک فریق کے پاس مہرے بچیں تو بھی وہ جیتا؛ 72 چالوں کے بعد اسکور، پھر تختے پر مہروں کی تعداد دیکھی جائے گی، پھر بھی برابر تو ڈرا'
+    ],
+    he: [
+      'לוח משולש עם 28 משבצות; לכל אחד משלושת הצדדים 3 כלים, והתורות מתחלפים A→B→C; שכנות בשישה כיוונים',
+      'בכל תור: צועדים משבצת אחת אל משבצת ריקה סמוכה, או מדלגים מעל כלי אויב סמוך אל המשבצת השנייה באותו כיוון (שחייבת להיות ריקה)',
+      'כלי האויב שמעליו דילגתם מוסר מהלוח; אכילה מזכה ב־+1; אם הכלי שנאכל היה באותו רגע בעל הניקוד הגבוה ביותר ויחיד במינו מבין השחקנים הפעילים, מקבלים עוד +1 כפרס',
+      'הראשון שמגיע ל־4 נקודות מנצח; גם אם נשאר רק צד אחד עם כלים הוא מנצח; אחרי 72 מהלכים משווים ניקוד, ואם צריך גם מספר כלים על הלוח, ואם עדיין שווים — תיקו'
     ]
   },
   'haul': {
@@ -8897,6 +10151,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bawat turno, pumili ng isa sa tatlo: talon (tatalon ang knight nang L papunta sa bakanteng cell) / tulak (itutulak ng 1 cell nang tuwid pabalik ang katabing kahon) / hatak (aabante ng 1 cell pabalik ang knight, at susunod ang kahon sa dating puwesto nito).',
       'Hindi pwedeng lumabas sa board o magpatong ang kahon; pwedeng itulak/hatakin ang kahon ng kalaban; mananalo ka kapag sa dulo ng iyong galaw ay nasa sariling target na ang sariling kahon.',
       'Mananalo ka rin kapag sa simula ng iyong turno ay nasa target na ang sariling kahon (naitulak doon ng kalaban); kapag 60 galaw bawat isa na walang panalo, o dalawang sunud-sunod na round na walang legal na aksyon ang dalawang panig, tabla ito.'
+    ],
+    fa: [
+      'تخته ۶×۶؛ هر طرف ۱ شوالیه، ۱ جعبه و ۱ هدف دارد؛ قرمز اول بازی می‌کند',
+      'در هر نوبت یکی از سه کار: پرش (شوالیه به شکل L به خانه خالی)، هل دادن (جعبه مجاور را یک خانه به جلو، اگر پشتش خالی باشد)، کشیدن (شوالیه یک خانه عقب، جعبه به خانه قبلی‌اش می‌آید)',
+      'جعبه‌ها نمی‌توانند از تخته بیرون بروند یا روی هم قرار بگیرند؛ می‌توانید جعبه حریف را هم هل دهید یا بکشید؛ اگر در پایان حرکتتان جعبه خودتان روی هدف خودتان باشد برنده می‌شوید',
+      'اگر در شروع نوبت جعبه شما از قبل روی هدفتان باشد (که حریف هل‌تان داده) هم برنده می‌شوید؛ ۶۰ حرکت برای هر نفر بدون برنده یا دو دور کامل بدون حرکت قانونی برای هر دو طرف مساوی است'
+    ],
+    ur: [
+      '6×6، ہر فریق کے پاس 1 نائٹ، 1 ڈبہ، 1 ہدف؛ سرخ پہلے',
+      'ہر باری تین میں سے ایک: چھلانگ (نائٹ L کی شکل میں خالی خانے پر)/ دھکا (ساتھ والا ڈبہ سیدھا آگے 1 خانہ، بشرطیکہ آگے کی جگہ خالی ہو)/ کھینچنا (نائٹ 1 خانہ پیچھے، ڈبہ اس کی پرانی جگہ پر سرک آتا ہے)',
+      'ڈبے تختے سے باہر نہیں جا سکتے، نہ ایک دوسرے پر چڑھ سکتے ہیں؛ مخالف کے ڈبے کو بھی دھکیل یا کھینچ سکتے ہیں؛ چال کے اختتام پر اپنا ڈبہ اپنے ہدف پر ہو تو جیت',
+      'باری کے شروع میں اپنا ڈبہ پہلے سے ہدف پر ہو (مخالف نے دھکیل کر رکھا ہو) تو بھی جیت؛ ہر فریق کے 60 ہاتھ تک فیصلہ نہ ہو یا دونوں کے مسلسل دو راؤنڈ میں کوئی جائز چال نہ ہو تو برابر'
+    ],
+    he: [
+      'לוח 6×6; לכל צד אביר אחד, קופסה אחת ומטרה אחת; האדום מתחיל',
+      'בכל תור בוחרים באחת משלוש פעולות: קפיצה (האביר קופץ בצורת L אל משבצת ריקה) / דחיפה (קופסה סמוכה נדחפת צעד אחד קדימה) / משיכה (האביר זז צעד אחד אחורה והקופסה נמשכת למשבצת שהוא עזב)',
+      'הקופסאות לא יכולות לצאת מהלוח או לעלות זו על זו; אפשר לדחוף או למשוך גם את הקופסה של היריב; אם בסוף המהלך הקופסה שלכם נמצאת על המטרה שלכם — ניצחתם',
+      'אם בראשית התור הקופסה שלכם כבר על המטרה שלכם (כי היריב דחף אותה לשם), גם אז ניצחתם; אם עברו 60 מהלכים לכל שחקן בלי הכרעה, או ששני הצדדים לא ביצעו מהלך חוקי במשך שני סיבובים רצופים — תיקו'
     ]
   },
   'muster': {
@@ -8975,6 +10247,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa simula ng turno, tingnan ang 4 na card sa rack: pipiliin lamang ang card kung mayroon kang ganoong piraso at may legal na lalagyan, pagkatapos ay igagalaw ang isang piraso ng uri na iyon.',
       'Pagkatapos ng galaw, itatapon ang card, gagalaw pakaliwa ang rack, at bubunot ng isa; kapag naubos ang pile, ibabalik at ihahalo ang mga tinapong card; ang pagkuha sa hari ay agad na panalo.',
       'Kapag walang pirasong magagalaw para sa lahat ng apat na card: itatapon ang pinakakaliwang card, bubunot ng isa, at lilipat ang turno; 40 sunud-sunod na galaw na walang pagkuha ay tabla.'
+    ],
+    fa: [
+      'تخته ۵×۵، قرمز پایین و سیاه بالا؛ هر طرف یک شاه، رخ، اسب و سرباز دارد؛ ۱۲ کارت فرمان (از هر یک از چهار نوع ۳ کارت)',
+      'در شروع نوبت ۴ کارت روی پایه را ببینید: فقط می‌توانید کارتی را انتخاب کنید که «مهره مربوط به آن را دارید و حرکت قانونی دارد»، سپس یک مهره از آن نوع را حرکت دهید',
+      'پس از حرکت، کارت را دور بریزید، پایه را به چپ ببرید و یک کارت اضافه کنید؛ اگر دسته خالی شد کارت‌های دورریخته را دوباره بُر بزنید؛ خوردن شاه فوراً برنده است',
+      'اگر هیچ‌یک از چهار کارت مهره‌ای برای حرکت نداشت: چپ‌ترین کارت را دور بیندازید، یکی اضافه کنید و نوبت را رد کنید؛ ۴۰ حرکت پشت سر هم بدون خوردن مهره مساوی است'
+    ],
+    ur: [
+      '5×5، سرخ نیچے سیاہ اوپر؛ ہر فریق کے پاس بادشاہ، رتھ، گھوڑا اور سپاہی میں سے ایک ایک؛ 12 حکم نامے (چاروں قسم کے 3، 3)',
+      'باری کے شروع میں کارڈ ریک پر 4 کارڈ دیکھیں: صرف وہی حکم چنیں جس کا مہرہ آپ کے پاس ہو اور اس کی جائز چال موجود ہو، پھر اسی قسم کا ایک مہرہ چلائیں',
+      'چلنے کے بعد حکم ضائع، ریک بائیں کھسکتا ہے، ایک نیا کارڈ بھرا جاتا ہے؛ ڈیک ختم ہو تو ضائع شدہ کارڈ واپس شفل؛ بادشاہ کھا لیا تو فوری جیت',
+      'چاروں حکم بے چال ہوں: سب سے بائیں والا ضائع کریں، نیا کارڈ بھریں، باری بدل دیں؛ مسلسل 40 ہاتھ بغیر کسی کھانے کے ہوں تو برابر'
+    ],
+    he: [
+      'לוח 5×5, האדום למטה והשחור למעלה; לכל צד מלך, צריח, פרש וחייל — אחד מכל סוג; 12 קלפי פקודה (שלושה מכל אחד מארבעת סוגי הכלים)',
+      'בתחילת התור מסתכלים על 4 הקלפים שעל המתלה: אפשר לבחור רק קלף שבו יש לכם כלי מהסוג הזה ויש לו מהלך חוקי, ולהזיז כלי אחד מאותו סוג',
+      'אחרי המהלך משליכים את הקלף, המתלה זז שמאלה ומשלימים קלף אחד; כשהחפיסה מתרוקנת מערבבים מחדש את הקלפים שהושלכו; אכילת המלך מנצחת מיד',
+      'אם אין כלי שאפשר להזיז לאף אחד מארבעת הקלפים: משליכים את הקלף השמאלי ביותר, משלימים קלף אחד ומעבירים את התור; 40 מהלכים רצופים בלי אכילה הם תיקו'
     ]
   },
   'the_green': {
@@ -9054,6 +10344,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin ang pupuntahan: pumili ng isa sa walong direksyon at lumipad nang eksaktong bilang na nakasulat sa kinatatayuan; hindi pwedeng dumaan sa buhangin ang landas o ang bagsakan.',
       'Kailangang eksaktong dumapo sa butas para makapasok; sa bawat butas, par = pinakamaikling bilang ng strike, at ang budget ay par+3.',
       'Pasado ka kapag natapos mo ang hindi bababa sa 7 sa 9 na butas; 100 puntos bawat butas, at +10 sa bawat natitirang strike sa budget.'
+    ],
+    fa: [
+      'شبکه ۷×۷ که هر خانه عددی از ۱ تا ۳ دارد و حدود ۸٪ آن ماسه‌بازی است؛ محل ضربه S ثابت است و سوراخ H حداقل ۵ خانه از S فاصله دارد',
+      'روی مقصد ضربه بزنید: یکی از هشت جهت را انتخاب کنید و باید دقیقاً به اندازه «عدد زیر پای خود» حرکت کنید؛ مسیر و محل فرود نباید از ماسه بگذرد',
+      'برای وارد شدن به سوراخ باید دقیقاً روی آن فرود بیایید؛ par هر سوراخ برابر کمترین تعداد ضربه و بودجه par+۳ است',
+      'از ۹ سوراخ با رد کردن دست‌کم ۷ سوراخ مرحله را رد می‌کنید؛ هر سوراخ ۱۰۰ امتیاز و هر ضربه باقی‌مانده از بودجه ۱۰+ امتیاز دارد'
+    ],
+    ur: [
+      '7×7 کا ہر خانہ 1–3 نمبر رکھتا ہے، تقریباً 8% ریت کے گڑھے ہیں؛ ٹی (S) مقرر ہے، سوراخ (H) S سے کم از کم 5 خانے دور',
+      'منزل پر ٹیپ کریں: آٹھ سمتوں میں سے ایک چنیں، بالکل «پاؤں کے نیچے لکھے نمبر» کے برابر خانے جانا ہے، راستے میں یا منزل پر ریت نہیں آ سکتی',
+      'صرف سوراخ پر ٹھیک اترنے سے ہی گیند سوراخ میں جاتی ہے؛ ہر سوراخ کا par = کم سے کم اسٹروک، بجٹ par+3',
+      '9 سوراخوں میں سے کم از کم 7 مکمل کریں تو لیول مکمل؛ ہر سوراخ 100 پوائنٹس، بچے ہوئے بجٹ کے ہر اسٹروک پر +10'
+    ],
+    he: [
+      'לוח 7×7 שכל משבצת בו נושאת מספר מ־1 עד 3, וכ־8% ממנו הם חולות; נקודת הזינוק S קבועה, והחור H נמצא במרחק של לפחות 5 משבצות מ־S',
+      'הקישו על נקודת הנחיתה: בוחרים אחד משמונה כיוונים, וחייבים לנוע בדיוק מספר המשבצות שכתוב במשבצת שבה אתם עומדים; גם המסלול וגם נקודת הנחיתה חייבים להיות נקיים מחול',
+      'נכנסים לחור רק אם נוחתים בדיוק עליו; ה־par של כל חור הוא מספר החבטות הקצר ביותר, והתקציב הוא par+3',
+      'עברו לפחות 7 חורים מתוך 9 כדי לעבור את השלב; כל חור מזכה ב־100 נקודות, וכל חבטה שנשארה מהתקציב מוסיפה +10'
     ]
   },
   'curb_kiss': {
@@ -9133,6 +10441,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa dulo ng track ay may ilang score band, at mas malayo ay mas mataas ang puntos (50/100/200/300).',
       'Ang panlabas na gilid ng huling band ay ang linya ng bangin: kapag huminto ka sa kabila ng pulang linya, 0 puntos ang round na ito; kapag hindi umabot sa unang band, 10 puntos lang.',
       '5 round bawat laro at pinagsasama-sama ang kabuuang puntos; mas malapit sa pulang linya, mas kabado.'
+    ],
+    fa: [
+      'نگه دارید تا نیرو جمع شود؛ با رها کردن، خودرو با سرعت اولیه سُر می‌خورد و با اصطکاک کم می‌شود تا بایستد',
+      'انتهای مسیر چند نوار امتیازی دارد و هرچه عقب‌تر باشد امتیاز بیشتر است (۵۰/۱۰۰/۲۰۰/۳۰۰)',
+      'لبه بیرونی آخرین نوار خط پرتگاه است: اگر بیرون از خط قرمز بایستید این دور ۰ امتیاز دارد؛ اگر به اولین نوار هم نرسید فقط ۱۰ امتیاز دارید',
+      'هر بازی ۵ دور دارد و امتیازها جمع می‌شوند؛ هرچه به خط قرمز نزدیک‌تر، هیجان‌انگیزتر'
+    ],
+    ur: [
+      'دبا کر طاقت جمع کریں، چھوڑنے پر کار ابتدائی رفتار سے سرکتی ہے اور رگڑ سے آہستہ ہو کر رک جاتی ہے',
+      'ٹریک کے آخر میں کئی اسکور پٹیاں ہیں، جتنا پیچھے اتنا زیادہ اسکور (50/100/200/300)',
+      'آخری پٹی سے آگے کا کنارہ کھائی کی لکیر ہے: سرخ لکیر سے باہر رکنے پر اس راؤنڈ میں 0 پوائنٹس؛ پہلی پٹی تک نہ پہنچیں تو صرف 10',
+      'ایک راؤنڈ میں 5 باریاں، کل اسکور جمع ہوتا ہے؛ سرخ لکیر کے جتنا قریب اتنا زیادہ سنسنی'
+    ],
+    he: [
+      'החזיקו כדי לצבור כוח; כשמשחררים המכונית מחליקה במהירות ההתחלתית ומאטה בגלל החיכוך עד שהיא נעצרת',
+      'בקצה המסלול יש כמה רצועות ניקוד, וככל שהרצועה רחוקה יותר הניקוד גבוה יותר (50/100/200/300)',
+      'הקצה החיצוני של הרצועה האחרונה הוא קו התהום: עצירה מעבר לקו האדום מזכה ב־0 נקודות בסיבוב; מי שלא מגיע לרצועה הראשונה מקבל רק 10 נקודות',
+      'סיבוב שלם כולל 5 הקפות עם ניקוד מצטבר; ככל שמתקרבים יותר לקו האדום כך זה מותח יותר'
     ]
   },
   'pentago': {
@@ -9212,6 +10538,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pwedeng pakanan o pakaliwa ang pag-ikot; sabay na nagbabago ang posisyon ng mga bola ng dalawang panig.',
       'Pagkatapos ng dalawang hakbang, sinusuri ang limang magkakasunod (pahalang, patayo o pahilis ≥5); ang manlalarong gumalaw lang ang panalo kapag may lima ito.',
       'Kapag pagkatapos ng pag-ikot ay may lima ang dalawang panig, ang gumalaw ang panalo; kapag napuno ang board na walang lima ang sinuman, tabla ito.'
+    ],
+    fa: [
+      'تخته ۶×۶ به چهار بخش ۳×۳ تقسیم شده؛ در هر نوبت اول یک مهره می‌گذارید و سپس یک بخش را ۹۰ درجه می‌چرخانید (چرخش اجباری است)',
+      'چرخش چه ساعت‌گرد چه پادساعت‌گرد باشد اشکالی ندارد؛ چرخش جای مهره‌های هر دو طرف را هم‌زمان تغییر می‌دهد',
+      'پس از کامل شدن هر دو مرحله پنج‌تایی بررسی می‌شود (افقی/عمودی/مورب ≥۵)؛ فقط اگر مهره‌های حرکت‌دهنده پنج‌تایی بسازند برنده است',
+      'اگر پس از چرخش هر دو طرف پنج‌تایی بسازند، حرکت‌دهنده برنده است؛ اگر تخته پر شود و هیچ‌کس پنج‌تایی نداشته باشد مساوی است'
+    ],
+    ur: [
+      '6×6 تختہ چار 3×3 حصوں میں بٹا ہے؛ ہر باری پہلے ایک گوٹی رکھیں، پھر کسی ایک حصے کو 90° گھمائیں (گھمانا لازمی ہے)',
+      'گھمانا گھڑی کی سمت یا الٹ، دونوں طرح ہو سکتا ہے؛ گھمانے سے دونوں فریقوں کی گوٹیوں کی جگہ بدلتی ہے',
+      'دونوں قدم پورے ہونے کے بعد پانچ کا سلسلہ دیکھا جاتا ہے (افقی/عمودی/ترچھا ≥5)؛ صرف چلنے والے فریق کے پانچ سے وہ جیتتا ہے',
+      'اگر گھمانے کے بعد دونوں کے پانچ بن جائیں تو چلنے والا فریق جیتا؛ تختہ بھر جائے اور کسی کے پانچ نہ ہوں تو برابر'
+    ],
+    he: [
+      'לוח 6×6 המחולק לארבעה רבעים בגודל 3×3; בכל תור קודם מניחים גולה, ואחר כך מסובבים רובע אחד ב־90° (חובה לסובב)',
+      'אפשר לסובב עם כיוון השעון או נגדו; הסיבוב מזיז בו-זמנית גם את הגולות של שני הצדדים',
+      'אחרי שני שלבי התור בודקים חמישה ברצף (בשורה, בעמודה או באלכסון, 5 ומעלה); רק אם השחקן שביצע את המהלך יוצר חמישה — הוא מנצח',
+      'אם אחרי הסיבוב לשני הצדדים יש חמישה ברצף, השחקן שביצע את המהלך מנצח; אם הלוח מתמלא ואין לאף צד חמישה, זה תיקו'
     ]
   },
   'banqi': {
@@ -9291,6 +10635,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Magbabalik ang unang manlalaro ng isang piraso para itakda ang kulay; pagkatapos, sa bawat turno ay pwedeng magbalik ng isang nakabaliktad na piraso, gumalaw ng isang cell, o kumuha ng katabing piraso ng kalaban.',
       'Ranggo: heneral > advisor > elepante > karo > kabayo > kanyon > sundalo; kayang kunin ng sundalo ang heneral, ngunit hindi kayang kunin ng heneral ang sundalo; ang kanyon ay tumatalon sa eksaktong isang piraso para kumain, at hindi kayang kumain ng katabi.',
       'Kailangang baliktarin muna ang nakabaliktad na piraso bago ito makuha; panalo ka kapag naubos mo ang kalaban hanggang 0 piraso; 60 sunud-sunod na galaw na walang pagkuha ay tabla.'
+    ],
+    fa: [
+      'تخته ۴×۸ و همه ۳۲ مهره شطرنج چینی پشت به پایین؛ ۱۶ مهره قرمز و ۱۶ مهره سیاه',
+      'نفر اول یک مهره را برمی‌گرداند و رنگ‌ها مشخص می‌شود؛ بعد از آن در هر نوبت می‌توانید یک مهره پشت را برگردانید، یک خانه بروید یا مهره مجاور حریف را بخورید',
+      'رتبه: ژنرال > مشاور > فیل > ارابه > اسب > توپ > سرباز؛ سرباز می‌تواند ژنرال را بخورد و ژنرال نمی‌تواند سرباز را بخورد؛ توپ با جهش از روی دقیقاً یک مهره می‌خورد و نمی‌تواند مهره مجاور را بخورد',
+      'مهره پشت باید اول برگردانده شود تا بتوان خوردش؛ با رساندن مهره‌های حریف به ۰ برنده می‌شوید؛ ۶۰ حرکت پشت سر هم بدون خوردن مهره مساوی است'
+    ],
+    ur: [
+      '4×8 تختہ، 32 شطرنجی مہرے سب پشت طرف نیچے؛ سرخ اور سیاہ کے 16، 16 مہرے',
+      'پہلے کھلاڑی ایک مہرہ پلٹ کر رنگ طے کرتا ہے؛ اس کے بعد ہر باری ایک پوشیدہ مہرہ پلٹیں، ایک خانہ چلیں، یا ساتھ والا دشمن مہرہ کھائیں',
+      'درجہ بندی: جنرل > مشیر > ہاتھی > رتھ > گھوڑا > توپ > سپاہی؛ سپاہی جنرل کو کھا سکتا ہے، جنرل سپاہی کو نہیں کھا سکتا؛ توپ بالکل ایک مہرے کے اوپر سے کود کر مارتی ہے، ساتھ والے کو نہیں',
+      'پوشیدہ مہرے کو پہلے پلٹنا ضروری ہے تب ہی کھایا جا سکتا ہے؛ مخالف کے مہرے 0 رہ جائیں تو جیت، مسلسل 60 چالیں بغیر کھانے کے ہوں تو برابر'
+    ],
+    he: [
+      'לוח 4×8 ו־32 כלי שיאנגצ\'י שכולם מונחים הפוכים; 16 כלים אדומים ו־16 שחורים',
+      'המהלך הראשון חושף כלי אחד וקובע את הצבעים; אחר כך בכל תור אפשר לחשוף כלי הפוך, להזיז כלי משבצת אחת, או לאכול כלי אויב סמוך',
+      'סדר הדרגות: גנרל > יועץ > פיל > מרכבה > סוס > תותח > חייל; חייל יכול לאכול גנרל וגנרל אינו יכול לאכול חייל; תותח אוכל בקפיצה מעל כלי אחד בדיוק ואינו יכול לאכול כלי סמוך',
+      'כלי הפוך חייב להיחשף לפני שאפשר לאכול אותו; אכלו את כל כלי היריב כדי לנצח; 60 מהלכים רצופים בלי אכילה הם תיקו'
     ]
   },
   'nine_morris': {
@@ -9370,6 +10732,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang tatlong magkakasunod (tatlong piraso sa isang linya) ay agad na kumukuha ng 1 piraso ng kalaban; pwede mo lang buwagin ang tatlong linya kapag lahat ng piraso ng kalaban ay nasa tatlong linya.',
       'Kapag 3 piraso na lang ang natitira sa isang panig, pwede itong lumipad sa kahit anong bakanteng punto — tinatawag na \'paglipad\'.',
       'Panalo ka kapag nabawasan ang kalaban nang wala pang 3 piraso o nablock ito nang walang galaw; 50 sunud-sunod na galaw na walang pagkuha ay tabla.'
+    ],
+    fa: [
+      '۲۴ نقطه و هر طرف ۹ مهره؛ اول به نوبت مهره می‌چینید، سپس مهره‌ها را در امتداد خطوط مجاور حرکت می‌دهید',
+      'سه‌تایی (سه مهره در یک خط) فوراً ۱ مهره حریف را می‌خورد؛ فقط وقتی همه مهره‌های حریف داخل سه‌تایی‌ها هستند می‌توانید سه‌تایی را بشکنید',
+      'وقتی فقط ۳ مهره برای یک طرف مانده باشد می‌تواند به هر نقطه خالی بپرد که به آن «پرواز» می‌گویند',
+      'با رساندن حریف به کمتر از سه مهره یا بستن همه راه‌های حرکت او برنده می‌شوید؛ ۵۰ حرکت پشت سر هم بدون خوردن مهره مساوی است'
+    ],
+    ur: [
+      '24 نقطے، ہر فریق کے 9 مہرے؛ پہلے باری باری مہرے رکھے جاتے ہیں، پھر ملحقہ لکیروں کے ساتھ چلے جاتے ہیں',
+      'تین کا جوڑ (تین مہرے ایک لائن میں) بنتے ہی مخالف کا 1 مہرہ کھا لیں؛ مخالف کے تمام مہرے تین کے جوڑوں میں ہوں تب ہی کوئی جوڑ توڑا جا سکتا ہے',
+      'جب کسی فریق کے پاس صرف 3 مہرے بچیں تو وہ کسی بھی خالی نقطے پر اڑ سکتا ہے، اسے «پرواز» کہتے ہیں',
+      'مخالف کے مہرے تین سے کم کر دیں یا اس کی ساری چالیں بند کر دیں تو جیت؛ مسلسل 50 چالیں بغیر کھانے کے ہوں تو برابر'
+    ],
+    he: [
+      '24 נקודות ולכל צד 9 כלים; קודם מניחים כלים לסירוגין, ואחר כך מזיזים אותם לאורך הקווים אל נקודות סמוכות',
+      'יצירת «טחנה» (שלושה כלים בקו) מאפשרת מיד לאכול כלי יריב אחד; מותר לפרק טחנה של היריב רק אם כל כליו נמצאים בטחנות',
+      'כשנשארו לשחקן רק 3 כלים הוא יכול לעוף אל כל נקודה ריקה — זה נקרא «מעוף»',
+      'מי שמצליח להוריד את היריב לפחות משלושה כלים או לחסום את כל מהלכיו מנצח; 50 מהלכים רצופים בלי אכילה הם תיקו'
     ]
   },
   'tidal_four': {
@@ -9504,6 +10884,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Paglagay: pumili ng kolum, at babagsak ang piraso sa pinakamababang bakanteng cell nito.',
       'Pagpapadala ng alon: ang buong hilera ay gumagalaw ng isang cell, legal lang kapag bakante ang gilid na tinutulakan; hindi nagdudulot ng gravity ang pagtulak, kaya pwedeng lumutang ang mga piraso.',
       'Pagkatapos ng galaw, agad na sinusuri ang apat na magkakasunod: panalo ka lang kapag ikaw ang nakabuo ng apat; kapag naitulak mo ang kalaban na makabuo ng apat, talo ka; kapag sabay na may apat ang dalawang panig, tabla.'
+    ],
+    fa: [
+      'تخته ۷×۷، اول قرمز و بعد زرد؛ در هر نوبت یک مهره می‌اندازید یا یک سطر را هل می‌دهید',
+      'انداختن: یک ستون انتخاب کنید؛ مهره در پایین‌ترین خانه خالی آن ستون می‌افتد',
+      'هل دادن جزر و مد: یک سطر کامل را یک خانه جابه‌جا کنید؛ فقط وقتی قانونی است که لبه بیرونی خالی باشد؛ هل دادن جاذبه ندارد و مهره‌ها می‌توانند در هوا بمانند',
+      'پس از حرکت فوراً چهارتایی بررسی می‌شود: فقط چهارتایی خودتان شما را برنده می‌کند؛ اگر حریف را به چهارتایی هل دهید می‌بازید؛ چهارتایی هم‌زمان هر دو طرف مساوی است'
+    ],
+    ur: [
+      '7×7 تختہ، سرخ پہلے پیلے بعد میں؛ ہر باری ایک مہرہ گرائیں یا ایک قطار دھکیلیں',
+      'مہرہ گرانا: ایک کالم چنیں، مہرہ اسی کالم کے سب سے نچلے خالی خانے پر گرتا ہے',
+      'جوار دھکیلیں: پوری قطار ایک خانہ سرکائیں، صرف اس صورت جائز جب دھکیلیں جانے والی طرف کا کنارہ خالی ہو؛ دھکیلنے سے کشش ثقل نہیں لگتی، مہرے ہوا میں بھی رہ سکتے ہیں',
+      'چال کے فوراً بعد چار کا جوڑ دیکھا جاتا ہے: صرف آپ کے چار بنیں تو آپ جیتیں؛ مخالف کے چار بن جائیں تو آپ ہاریں؛ دونوں کے بیک وقت چار ہوں تو برابر'
+    ],
+    he: [
+      'לוח 7×7, האדום מתחיל ואחריו הצהוב; בכל תור מפילים כלי או דוחפים שורה',
+      'הפלה: בוחרים עמודה והכלי נופל אל המשבצת הריקה הנמוכה ביותר בה',
+      'דחיפת גאות: מזיזים שורה שלמה משבצת אחת, והמהלך חוקי רק אם המשבצת שממנה נדחף הכלי החוצה ריקה; הדחיפה אינה מפעילה כבידה, ולכן כלים יכולים להישאר תלויים באוויר',
+      'אחרי המהלך בודקים מיד ארבעה ברצף: אם רק אתם יוצרים ארבעה — ניצחתם; אם דחפתם את היריב לארבעה — הפסדתם; אם לשני הצדדים יש ארבעה בו-זמנית — תיקו'
     ]
   },
   'one_line': {
@@ -9638,6 +11036,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Magsimula sa naka-highlight na panimulang node at dumaan lamang sa mga katabing gilid na hindi pa napupuntahan.',
       'Pindutin ang mga node para umusad; pwedeng i-undo ang maling galaw, at may bagong graph kapag nagpalit ng puzzle.',
       'Pasado ka kapag natapos mo ang lahat ng gilid; ang puntos ay kinukuwenta ayon sa bilang ng gilid.'
+    ],
+    fa: [
+      'تخته یک گراف شبکه‌ای است و یال‌ها به‌صورت تصادفی ساخته می‌شوند، با این تضمین که مسیری برای یک‌ضربه‌ای رفتن وجود دارد',
+      'از نقطه شروع روشن شروع کنید و فقط می‌توانید یال‌های مجاور و عبور نکرده را بروید',
+      'برای جلو رفتن روی گره‌ها ضربه بزنید؛ اگر اشتباه رفتید می‌توانید واگرد کنید و با عوض کردن سؤال گراف جدیدی ساخته می‌شود',
+      'با طی کردن همه یال‌ها مرحله را رد می‌کنید؛ امتیاز بر اساس تعداد یال‌ها حساب می‌شود'
+    ],
+    ur: [
+      'تختہ ایک گرڈ گراف ہے، کنارے بے ترتیب بنتے ہیں مگر ایک ہی ضرب میں سب کناروں پر گزرنے والا راستہ ہونا یقینی ہے',
+      'نمایاں کیے گئے نقطہ آغاز سے چلیں، صرف ملحقہ اور نہ چلے گئے کناروں پر',
+      'آگے بڑھنے کے لیے نقطوں پر ٹیپ کریں؛ غلط چلیں تو واپس ہو سکتے ہیں، نیا سوال نئی گراف بنا دیتا ہے',
+      'تمام کناروں پر گزر جائیں تو لیول مکمل، اسکور کناروں کی تعداد کے حساب سے ہوتا ہے'
+    ],
+    he: [
+      'הלוח הוא גרף רשת שקוויו נוצרים באקראי, ומובטח שקיים בו מסלול שמכסה את כל הקווים במעבר אחד',
+      'מתחילים מהנקודה המסומנת, ומותר ללכת רק לאורך קווים סמוכים שעוד לא עברנו בהם',
+      'הקישו על צמתים כדי להתקדם; טעות אפשר לבטל, ובחירת חידה חדשה מייצרת גרף חדש',
+      'עברו בכל הקווים כדי לעבור את השלב; הניקוד מחושב לפי מספר הקווים'
     ]
   },
   'one_more_run': {
@@ -9793,6 +11209,27 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kapag may shield, pwede kang mag-subukang muli pagkatapos mabigo; kung wala, tapos na ang run; tapusin ang 10 antas para makapasa.',
       'Puntos = antas + natitirang oras; habang tumatagal, lalong bumibilis.',
       'Bawat laro ay may random na modifier: Standard / Malakas na Hangin / Ironman / Sagana.'
+    ],
+    fa: [
+      'یک دور کامل: هدف‌های واکنشی، دنباله‌های حافظه و محاسبه سریع به نوبت می‌آیند',
+      'هر مرحله زمان محدود دارد؛ با موفقیت یک ارتقا انتخاب کنید: سپر / کمی کندتر / رد کردن مرحله',
+      'اگر شکست بخورید و سپر داشته باشید یک بار می‌توانید دوباره تلاش کنید، وگرنه دور تمام می‌شود؛ با رسیدن به مرحله ۱۰ مرحله را رد می‌کنید',
+      'امتیاز = پیشرفت مرحله + زمان باقی‌مانده؛ هرچه جلوتر بروید سریع‌تر می‌شود',
+      'هر بازی یک حالت تصادفی دارد: استاندارد / تندباد / مردآهنی / پرگنجینه'
+    ],
+    ur: [
+      'ایک ہی رن: ردعمل ٹارگٹ، یادداشت کے سلسلے اور تیز حساب، تینوں مرحلے باری باری',
+      'ہر مرحلے کا وقت مقرر ہے؛ کامیاب ہونے پر بہتری چنیں: شیلڈ / تھوڑا سست / مرحلہ چھوڑیں',
+      'ناکامی پر شیلڈ ہو تو دوبارہ کوشش، ورنہ رن ختم؛ پورے 10 مرحلے نکال لیں تو لیول مکمل',
+      'اسکور = مرحلے + بچا ہوا وقت، آگے جتنا بڑھیں گے رفتار اتنی تیز',
+      'ہر رن میں بے ترتیب تغیر: اسٹینڈرڈ / تیز ہوا / آئرن مین / فراخی'
+    ],
+    he: [
+      'ריצה אחת עד הסוף: מטרות תגובה, רצפי זיכרון וחשבון מהיר מתחלפים ביניהם',
+      'לכל שלב יש מגבלת זמן; אחרי הצלחה בוחרים שדרוג: מגן / האטה / דילוג על שלב',
+      'אם נכשלתם ויש לכם מגן אפשר לנסות שוב, אחרת הריצה נגמרת; השלימו 10 שלבים כדי לעבור',
+      'הניקוד = התקדמות בשלבים + הזמן שנותר, והקצב נעשה מהיר יותר ככל שמתקדמים',
+      'בכל ריצה נבחר וריאנט אקראי: סטנדרטי / סופה / איש ברזל / שפע'
     ]
   },
   'junqi4': {
@@ -9949,6 +11386,27 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang katabing cell o pagdulas nang tuwid sa mga riles; ang engineer ay pwedeng lumiko saan man sa mga bakanteng cell.',
       'Ang mas mataas na ranggo ay nananalo, parehong namamatay ang magkapantay; parehong namamatay ang bomba at kalaban; engineer lang ang makakakuha ng mina; ang makakuha ng bandila ay nag-aalis sa panig na iyon.',
       'Mananalo ka kapag nakuha mo ang dalawang bandila ng kalaban.'
+    ],
+    fa: [
+      'چهار بازیکن در دو تیم: شما قرمز هستید (پایین)، روبه‌روی شما هم‌تیمی است و چپ و راست دشمن هستند',
+      'هر طرف ۲۵ مهره دارد و پرچم در قرارگاه اصلی است؛ مهره داخل اردوگاه قابل حمله نیست و مهره داخل قرارگاه اصلی نمی‌تواند حرکت کند',
+      'یک خانه مجاور بروید یا در امتداد ریل راه‌آهن در خط مستقیم سُر بخورید؛ مهندس می‌تواند از میان خانه‌های خالی هر طور بپیچد',
+      'رتبه بالاتر رتبه پایین‌تر را می‌خورد و رتبه‌های برابر هر دو از بین می‌روند؛ بمب هر دو را نابود می‌کند؛ مین را فقط مهندس خنثی می‌کند؛ با گرفتن پرچم آن طرف حذف می‌شود',
+      'با گرفتن هر دو پرچم دشمن برنده می‌شوید'
+    ],
+    ur: [
+      'چار کھلاڑی دو ٹیمیں: آپ سرخ (نیچے)، سامنے والا آپ کا ساتھی، بائیں دائیں دشمن',
+      'ہر فریق کے پاس 25 مہرے، فوج کا جھنڈا مرکزی کیمپ میں؛ کیمپ کے اندر مہرے پر حملہ نہیں ہو سکتا، مرکزی کیمپ کا مہرہ حرکت نہیں کر سکتا',
+      'ملحقہ ایک خانہ یا ریلوے کے ساتھ سیدھا سرکنا؛ انجینئر خالی خانوں سے کہیں بھی مڑ سکتا ہے',
+      'بڑا چھوٹے کو کھاتا ہے، ہم رتبہ دونوں ختم؛ بم سے دونوں ختم؛ بارودی سرنگ صرف انجینئر ہٹا سکتا ہے؛ جھنڈا چھین لینے سے وہ فریق باہر',
+      'دونوں دشمنوں کے جھنڈے چھین لیں تو فتح'
+    ],
+    he: [
+      'ארבעה שחקנים בשתי קבוצות: אתם אדומים (למטה), מולכם בן הברית שלכם, ומשמאל ומימין האויבים',
+      'לכל צד 25 כלים, ודגל הצבא נמצא במפקדה הראשית; כלי שיושב במחנה אינו יכול להיות מותקף, וכלי שנמצא במפקדה הראשית אינו יכול לזוז',
+      'זזים משבצת אחת לסמוכה או מחליקים בקו ישר לאורך המסילה; מהנדס יכול לפנות בכל כיוון לאורך משבצות ריקות',
+      'דרגה גבוהה מנצחת דרגה נמוכה, וכלים באותה דרגה מושמדים יחד; פצצה מושמדת יחד עם מה שהיא פוגעת; מוקשים רק מהנדס מפרק; מי שכובש את דגל הצבא מסלק את אותו צד מהמשחק',
+      'כבשו את שני דגלי הצבא של האויבים וניצחתם'
     ]
   },
   'draughts': {
@@ -10083,6 +11541,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang mga pawn ay gumagalaw ng isang cell pahilis pasulong; ang pagkuha ay pwedeng tumalon pasulong o paatras.',
       'Sapilitan ang pagkuha, at kailangang piliin ang galaw na kumukuha ng pinakamaraming piraso.',
       'Nagiging hari ang mga pawn na umabot sa huling hilera, at ang mga hari ay gumagalaw at kumakain sa kahit anong layo pahilis; panalo ka kapag naubos mo ang mga piraso ng kalaban o nablock mo ito.'
+    ],
+    fa: [
+      'شما سفید دارید و اول بازی می‌کنید: روی مهره خودتان ضربه بزنید، سپس روی نقطه آبی',
+      'مهره‌ها یک خانه مورب به جلو می‌روند؛ خوردن می‌تواند با پرش به جلو یا عقب باشد',
+      'اگر خوردن ممکن باشد حتماً باید بخورید و باید حرکتی را انتخاب کنید که بیشترین مهره را می‌خورد',
+      'سرباز در خط آخر به شاه تبدیل می‌شود و شاه می‌تواند در امتداد مورب هر فاصله دلخواه حرکت یا شکار کند؛ با خوردن همه مهره‌های حریف یا بستن کامل راه او برنده می‌شوید'
+    ],
+    ur: [
+      'آپ سفید سے پہلے چلتے ہیں: اپنے مہرے پر ٹیپ کریں، پھر نیلے نقطے پر',
+      'سپاہی ترچھا ایک خانہ آگے چلتا ہے؛ کھاتے وقت آگے یا پیچھے کود سکتا ہے',
+      'جہاں کھانے کی چال ہو وہاں کھانا لازمی ہے، اور سب سے زیادہ مہرے کھانے والی چال چننی ہوگی',
+      'سپاہی آخری سطر پر پہنچ کر بادشاہ بن جاتا ہے، بادشاہ ترچھی لائن پر جتنی دور چاہے چل یا کھا سکتا ہے؛ مخالف کے سارے مہرے کھا لیں یا اسے بند کر دیں تو جیت'
+    ],
+    he: [
+      'אתם משחקים בלבן ומתחילים: הקישו על כלי משלכם, ואז על נקודה כחולה',
+      'חייל זז באלכסון צעד אחד קדימה; אכילה מתבצעת בקפיצה קדימה או אחורה',
+      'כשאפשר לאכול חייבים לאכול, וחובה לבחור ברצף האכילה שאוכל הכי הרבה כלים',
+      'חייל שמגיע לשורה האחרונה מוכתר למלך, ומלך יכול לנוע ולאכול בכל מרחק לאורך אלכסונים; אכלו את כל כלי היריב או חסמו את כולם כדי לנצח'
     ]
   },
   'three_kingdoms': {
@@ -10177,6 +11653,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang mas mataas na ranggo ay nananalo, at parehong namamatay ang magkapantay; hindi gumagalaw ang bandila, at ang kahit anong piraso ng kalaban na umatake sa bandila ay nakukuha ito.',
       'Ang huling panig na may natitirang bandila ang panalo; kapag wala nang magalaw ang lahat ng natitirang panig, tabla ito.',
       'Automatic na lalaktawan ang panig na walang magalaw; kapag wala nang magalaw ang lahat ng natitirang panig, idedeklarang tabla.'
+    ],
+    fa: [
+      'سه طرف هر کدام ۹ مهره دارند و به نوبت یک خانه حرکت می‌کنند؛ با گرفتن پرچم یک طرف حذف می‌شود',
+      'رتبه بزرگ‌تر کوچک‌تر را می‌خورد و رتبه‌های برابر هر دو از بین می‌روند؛ پرچم نمی‌تواند حرکت کند و هر مهره دشمنی که به پرچم حمله کند آن را می‌گیرد',
+      'آخرین طرفی که پرچمش باقی بماند برنده است؛ اگر همه طرف‌های زنده مهره‌ای برای حرکت نداشته باشند بازی مساوی است',
+      'طرفی که حرکت قانونی ندارد خودکار نوبتش رد می‌شود؛ اگر همه طرف‌های زنده حرکتی نداشته باشند بازی مساوی اعلام می‌شود'
+    ],
+    ur: [
+      'تینوں فریقوں کے پاس نو، نو مہرے ہیں، باری باری ایک خانہ چلتے ہیں؛ جھنڈا چھیننے سے ایک فریق باہر ہو جاتا ہے',
+      'بڑا چھوٹے کو کھاتا ہے، ہم رتبہ دونوں ختم؛ جھنڈا حرکت نہیں کر سکتا، کوئی بھی دشمن مہرہ اس پر حملہ کرے تو جھنڈا چھن جاتا ہے',
+      'جو آخر تک اپنا جھنڈا بچا لے وہ جیتا؛ زندہ فریقوں میں کسی کے پاس بھی چال نہ بچے تو کھیل برابر',
+      'جس فریق کے پاس چال نہ ہو وہ خودبخود باری چھوڑ دیتا ہے؛ زندہ فریقوں میں سے کسی کے پاس بھی چال نہ بچے تو برابر کا اعلان'
+    ],
+    he: [
+      'שלושה צדדים, לכל אחד תשעה כלים, והם מתחלפים בהליכה של משבצת אחת; כיבוש הדגל מסלק צד מהמשחק',
+      'כלי גדול אוכל כלי קטן, ושני כלים באותה דרגה מושמדים יחד; הדגל אינו יכול לזוז, וכל כלי אויב שתוקף את הדגל כובש אותו',
+      'הצד האחרון שנשאר עם דגל מנצח; אם לאף אחד מהצדדים ששרדו אין מהלך, המשחק תיקו',
+      'צד שאין לו מהלך מדלג אוטומטית על התור; אם לאף אחד מהצדדים ששרדו אין מהלך, נקבע תיקו'
     ]
   },
 
@@ -10312,6 +11806,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang mas mataas na ranggo ay kumakain sa mas mababa, at kayang kainin ng magkapantay ang isa\'t isa; kayang kainin ng daga ang elepante, ngunit hindi kayang kainin ng elepante ang daga.',
       'Ang daga lang ang pwedeng pumasok sa tubig; hindi kayang kumain ng daga sa tubig ang pirasong nasa lupa.',
       'Pwedeng tumalon ng leon/tigre sa ilog (hindi pwedeng tumalon kapag may daga sa ilog); mananalo ka kapag nakapasok ka sa yungib ng kalaban.'
+    ],
+    fa: [
+      'شما قرمز دارید و اول بازی می‌کنید: روی حیوان خودتان ضربه بزنید، سپس روی نقطه آبی',
+      'رتبه بزرگ‌تر کوچک‌تر را می‌خورد و رتبه‌های برابر همدیگر را؛ موش می‌تواند فیل را بخورد اما فیل نمی‌تواند موش را بخورد',
+      'فقط موش می‌تواند وارد آب شود؛ موش داخل آب نمی‌تواند مهره‌های روی خشکی را بخورد',
+      'شیر و ببر می‌توانند از رودخانه بپرند (اگر موشی در رودخانه باشد نمی‌توانند بپرند)؛ با رسیدن به لانه حریف برنده می‌شوید'
+    ],
+    ur: [
+      'آپ سرخ سے پہلے چلتے ہیں: اپنے جانور پر ٹیپ کریں، پھر نیلے نقطے پر',
+      'بڑا چھوٹے کو کھاتا ہے، ہم رتبہ ایک دوسرے کو کھا جاتے ہیں؛ چوہا ہاتھی کو کھا سکتا ہے، ہاتھی چوہے کو نہیں',
+      'صرف چوہا پانی میں اتر سکتا ہے؛ پانی میں موجود چوہا کنارے والے مہرے کو نہیں کھا سکتا',
+      'شیر اور چیتا دریا کود سکتے ہیں (دریا میں چوہا ہو تو کود نہیں سکتے)؛ مخالف کے ماند میں پہنچ جائیں تو جیت'
+    ],
+    he: [
+      'אתם משחקים באדום ומתחילים: הקישו על חיה משלכם, ואז על נקודה כחולה',
+      'גדול אוכל קטן, וכלים באותה דרגה אוכלים זה את זה; העכברוש אוכל את הפיל, והפיל אינו אוכל את העכברוש',
+      'רק העכברוש יכול להיכנס למים; עכברוש שנמצא במים אינו יכול לאכול כלי שעל היבשה',
+      'האריה והנמר יכולים לקפוץ מעל הנהר (אם יש עכברוש בנהר הם אינם יכולים לקפוץ); כניסה למאורה של היריב מנצחת'
     ]
   },
   'chess': {
@@ -10446,6 +11958,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang kabayo ay lumulundag nang L, ang bishop ay pahilis, ang rook ay tuwid, ang reyna ay pareho, at ang hari ay isang cell.',
       'Castling: hindi pa dapat gumalaw ang hari at rook, walang piraso sa pagitan, at hindi dumadaan ang hari sa inaatakeng kahon.',
       'Pwedeng mag-promote ang pawn sa huling hilera; kailangang sagutin ang check, at ang checkmate ay panalo.'
+    ],
+    fa: [
+      'شما سفید دارید و اول بازی می‌کنید: روی مهره خودتان ضربه بزنید، سپس روی نقطه آبی',
+      'اسب یک‌راست و یک‌کج می‌پرد، فیل مورب می‌رود، رخ مستقیم، ملکه هر دو را می‌تواند و شاه یک خانه می‌رود',
+      'قلعه‌گیری: شاه و رخ هر دو حرکت نکرده باشند، بینشان مهره‌ای نباشد و شاه از خانه تحت حمله نگذرد',
+      'سرباز در خط آخر می‌تواند ارتقا یابد؛ در کیش باید جواب کیش را بدهید و با مات کردن برنده می‌شوید'
+    ],
+    ur: [
+      'آپ سفید سے پہلے چلتے ہیں: اپنے مہرے پر ٹیپ کریں، پھر نیلے نقطے پر',
+      'گھوڑا گھوڑے کی چال، ہاتھی ترچھی لکیر، رتھ سیدھی لکیر، وزیر دونوں طرح، بادشاہ ایک خانہ',
+      'قلعہ بندی: بادشاہ اور رتھ دونوں نہ چلے ہوں، درمیان خالی ہو اور بادشاہ کسی زیرِ حملے خانے سے نہ گزرے',
+      'سپاہی آخری سطر پر پہنچ کر ترقی پا سکتا ہے؛ شہ دیے جانے پر جواب دینا لازمی ہے، شہ مات ہی جیت ہے'
+    ],
+    he: [
+      'אתם משחקים בלבן ומתחילים: הקישו על כלי משלכם, ואז על נקודה כחולה כדי להזיז אותו לשם',
+      'פרש קופץ בצורת L, הרץ נע באלכסון, הצריח בקו ישר, המלכה בשניהם, והמלך צעד אחד',
+      'הצרחה: גם המלך וגם הצריח לא זזו עדיין, אין כלים ביניהם, והמלך אינו עובר דרך משבצת מאוימת',
+      'חייל שמגיע לשורה האחרונה יכול להכתיר; כשהמלך שלכם מאוים חובה להגיב, ומט על היריב הוא ניצחון'
     ]
   },
   'reversi': {
@@ -10560,6 +12090,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ikaw ang itim at mauuna; pagkatapos maglagay, ang lahat ng puting pirasong nakulong sa parehong linya ay nagiging itim.',
       'Pwede ka lang maglagay kung may makukulong kang piraso ng kalaban; kapag wala kang legal na galaw, automatic kang lalaktaw.',
       'Kapag wala nang magalaw ang dalawang panig (o napuno na ang board), bibilangin ang mga piraso; kapag mas marami ang itim, pasado ka.'
+    ],
+    fa: [
+      'شما سیاه دارید و اول بازی می‌کنید؛ پس از گذاشتن مهره، همه مهره‌های سفید محاصره‌شده در همان خط به سیاه تبدیل می‌شوند',
+      'فقط جایی می‌توانید بگذارید که مهره حریف را محاصره کنید؛ اگر جایی برای گذاشتن نداشته باشید خودکار نوبت رد می‌شود',
+      'وقتی هیچ‌کدام جایی برای گذاشتن نداشتند (یا تخته پر شد) مهره‌ها شمرده می‌شوند؛ سیاه بیشتر یعنی مرحله را رد کرده‌اید'
+    ],
+    ur: [
+      'آپ سیاہ سے پہلے چلتے ہیں، مہرہ رکھنے کے بعد اسی لکیر میں گھرے ہوئے تمام سفید مہرے سیاہ میں پلٹ جاتے ہیں',
+      'مہرہ صرف وہاں رکھ سکتے ہیں جہاں مخالف کا مہرہ گھر سکے، کہیں جائز چال نہ ہو تو باری خودبخود چھوٹ جاتی ہے',
+      'دونوں کے پاس کوئی جائز چال نہ بچے (یا تختہ بھر جائے) تو گنتی ہوتی ہے، سیاہ زیادہ ہوں تو لیول مکمل'
+    ],
+    he: [
+      'אתם משחקים בשחור ומתחילים; אחרי הנחת כלי הופכים לשחור את כל הכלים הלבנים שנמצאים בין כליכם לבין כלי שחור אחר באותו קו',
+      'מותר להניח כלי רק במקום שבו אתם לוכדים כלי יריב; אם אין לכם מהלך חוקי, התור עובר אוטומטית',
+      'כשאין מהלך חוקי לאף צד (או שהלוח מלא) סופרים כלים, ואם לשחור יש יותר — עברתם את השלב'
     ]
   },
   'sudoku_hex': {
@@ -10674,6 +12219,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '4×4 / 6×6 / 8×8 ang grid depende sa antas ng hirap; bawat hilera at kolum ay kailangang may 1~N nang walang inuulit.',
       'Hindi rin pwedeng maulit ang mga numero sa loob ng bawat kahong may makapal na linya.',
       'Pindutin ang bakanteng kahon at pagkatapos ang numero sa ibaba para punan ito, o pindutin ang \'✕\' para burahin; kapag umabot sa 5 ang mali, mabibigo ka.'
+    ],
+    fa: [
+      'شبکه بسته به سطح دشواری ۴×۴ / ۶×۶ / ۸×۸ است؛ هر سطر و ستون باید اعداد ۱ تا N را بدون تکرار داشته باشد',
+      'اعداد در هر جعبه خط‌ضخیم هم نباید تکراری باشند',
+      'روی خانه خالی ضربه بزنید تا انتخاب شود، سپس عدد زیر آن را بزنید تا پر شود؛ با «✕» پاک کنید؛ با ۵ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'گرڈ مشکل کی سطح کے مطابق 4×4 / 6×6 / 8×8 ہے؛ ہر قطار اور ہر کالم میں 1~N بغیر دہرائے آنا چاہیے',
+      'موٹی لکیر والے ہر خانے (بلاک) میں بھی نمبر دہرائے نہیں جا سکتے',
+      'خالی خانے پر ٹیپ کر کے منتخب کریں پھر نیچے نمبر پر ٹیپ کر کے بھریں، «✕» پر ٹیپ سے مٹائیں؛ 5 غلطیاں پوری ہوں تو ناکامی'
+    ],
+    he: [
+      'גודל הרשת משתנה לפי רמת הקושי: 4×4 / 6×6 / 8×8; בכל שורה ובכל עמודה חייבים להופיע המספרים 1 עד N בלי חזרות',
+      'גם בתוך כל אזור התחום בקו עבה אסור שספרה תחזור על עצמה',
+      'הקישו על משבצת ריקה ואז על ספרה שמתחתיה כדי למלא, או על «✕» כדי למחוק; 5 טעויות גוררות הפסד'
     ]
   },
   'wordle': {
@@ -10788,6 +12348,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hulaan ang isang 5-letrang salitang Ingles, na may 5 pagsubok sa kabuuan.',
       'I-type gamit ang on-screen keyboard at pindutin ang ⏎ para i-submit.',
       'Berde = tama ang titik at posisyon, dilaw = tama ang titik pero mali ang posisyon, abo = wala ang titik na iyon sa salita.'
+    ],
+    fa: [
+      'یک واژه انگلیسی ۵ حرفی حدس بزنید؛ در مجموع ۵ فرصت دارید',
+      'آن را با صفحه‌کلید روی صفحه تایپ کنید و ⏎ را برای ثبت بزنید',
+      'سبز = هم حرف و هم جایگاه درست، زرد = حرف درست اما جایگاه نادرست، خاکستری = این حرف در واژه نیست'
+    ],
+    ur: [
+      'پانچ حروف کا ایک انگریزی لفظ اندازہ لگائیں، کل 5 مواقع',
+      'اسکرین کیپیڈ سے ٹائپ کر کے ⏎ دبا کر جمع کرائیں',
+      'سبز = حرف اور جگہ دونوں درست، پیلا = حرف درست مگر جگہ غلط، سرمئی = اس لفظ میں یہ حرف نہیں'
+    ],
+    he: [
+      'נחשו מילה באנגלית בת 5 אותיות, ויש לכם 5 ניסיונות בסך הכול',
+      'הקלידו אותה במקלדת שעל המסך והקישו על ⏎ לשליחה',
+      'ירוק = האות והמיקום נכונים, צהוב = האות נכונה אך במקום שגוי, אפור = האות אינה מופיעה במילה'
     ]
   },
   'schulte': {
@@ -10902,6 +12477,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang mga numero 1~25 ay hinalo sa isang grid, at kailangan mong pindutin ang mga ito nang sunud-sunod mula 1 hanggang 25.',
       'Ang maling pindot ay kumukurap na pula, at itatala ang oras.',
       'Pasado ka pagkatapos pindutin ang huling numero.'
+    ],
+    fa: [
+      'در یک شبکه اعداد ۱ تا ۲۵ به‌هم‌ریخته چیده شده‌اند؛ باید به ترتیب از ۱ تا ۲۵ روی آن‌ها ضربه بزنید',
+      'ضربه اشتباه قرمز چشمک می‌زند و زمان شما ثبت می‌شود',
+      'با ضربه زدن روی آخرین عدد مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ایک مربع خانے میں 1~25 بکھرے ہوئے ہیں، آپ نے 1 سے 25 کی ترتیب سے ٹیپ کرنا ہے',
+      'غلط ٹیپ پر سرخ جھمک ملتی ہے، اور لگا وقت محفوظ ہوتا ہے',
+      'آخری عدد پر ٹیپ کرنے کے بعد لیول مکمل'
+    ],
+    he: [
+      'ברשת מרובעת מסודרים באקראי המספרים 1 עד 25, ועליכם להקיש עליהם לפי הסדר מ־1 עד 25',
+      'הקשה שגויה מהבהבת באדום, והזמן שלכם נרשם',
+      'הקישו על המספר האחרון כדי לעבור את השלב'
     ]
   },
   'simon_says': {
@@ -11016,6 +12606,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Apat na kulay na pad ay liliwanag nang sunud-sunod — pindutin muli ang mga ito sa parehong ayos.',
       'Sa bawat round na malalampasan, humahaba ng isang hakbang ang sequence.',
       'Isang maling pindot lang ay tapos na; makalampas hanggang round 12 para makapasa.'
+    ],
+    fa: [
+      'چهار کاشی رنگی یکی پس از دیگری روشن می‌شوند؛ باید به همان ترتیب روی آن‌ها ضربه بزنید',
+      'با هر مرحله‌ای که رد می‌کنید، یک قدم به دنباله اضافه می‌شود',
+      'یک ضربه اشتباه بازی را تمام می‌کند؛ اگر تا مرحله ۱۲ دوام بیاورید مرحله را رد کرده‌اید'
+    ],
+    ur: [
+      'چار رنگین خانے باری باری روشن ہوتے ہیں، آپ نے اسی ترتیب سے واپس ٹیپ کرنا ہے',
+      'ہر لیول پاس کرنے پر سلسلہ ایک قدم بڑھ جاتا ہے',
+      'ایک غلط ٹیپ پر کھیل ختم؛ 12ویں لیول تک پہنچیں تو لیول مکمل'
+    ],
+    he: [
+      'ארבעה ריבועי צבע נדלקים זה אחר זה, ועליכם להקיש עליהם חזרה באותו סדר',
+      'בכל שלב שעוברים, הרצף מתארך בצעד אחד',
+      'הקשה שגויה אחת מסיימת את המשחק; שרדו עד שלב 12 כדי לעבור את השלב'
     ]
   },
   'solitaire': {
@@ -11130,6 +12735,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang 7 kolum ng baraha ay inilalagay nang salit-salit ang kulay at pababang ranggo.',
       'Sa bakanteng kolum, K lang ang pwedeng ilagay.',
       'Pasado ka kapag nasa foundation pile na ang lahat ng 52 baraha; kapag wala nang mababalik o malalagyan, mabibigo ka.'
+    ],
+    fa: [
+      '۷ ستون کارت باید به‌صورت «رنگ متناوب و عدد نزولی» روی هم چیده شوند',
+      'در ستون خالی فقط می‌توان K گذاشت',
+      'با بردن هر ۵۲ کارت به دسته‌های پایه مرحله را رد می‌کنید؛ اگر کارتی برای رو کردن نماند و جایی هم برای گذاشتن نباشد شکست می‌خورید'
+    ],
+    ur: [
+      'سات کالموں کے ڈھیر «مخالف رنگ، گھٹتے نمبر» کے اصول سے چنے جاتے ہیں',
+      'خالی ہو جانے والے کالم میں صرف K رکھا جا سکتا ہے',
+      '52 پتے سب بنیادی ڈھیروں میں پہنچ جائیں تو لیول مکمل؛ پلٹنے کو پتہ نہ بچے اور رکھنے کی جگہ بھی نہ ہو تو ناکامی'
+    ],
+    he: [
+      'שבע עמודות הקלפים צריכות להיבנות לפי «צבעים מתחלפים ודרגה יורדת»',
+      'בעמודה שהתרוקנה אפשר להניח רק קלף K',
+      'כל 52 הקלפים צריכים להגיע לערימות הבסיס כדי לעבור את השלב; אם אין קלף לחשוף ואין לאן להזיז — הפסדתם'
     ]
   },
   'memory': {
@@ -11244,6 +12864,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Magbalik ng dalawang baraha sa isang pagkakataon; emoji ang mga nakaguhit sa mukha ng baraha.',
       'Nananatiling nakabaliktad ang magkaparehong pares, at bumabalik naman ang hindi magkatugma.',
       'Pasado ka kapag napagtugma na ang lahat ng baraha.'
+    ],
+    fa: [
+      'هر بار دو کارت را برگردانید؛ روی کارت‌ها با ایموجی نشان داده شده است',
+      'اگر دو تصویر یکسان بودند رو می‌مانند و اگر متفاوت بودند برمی‌گردند',
+      'با جفت کردن همه کارت‌ها مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ایک بار میں دو پتے پلٹیں، پتوں کے چہرے ایموجی سے بنے ہوتے ہیں',
+      'دو پتوں کا نقشہ ایک جیسا ہو تو کھلے رہتے ہیں، مختلف ہوں تو واپس پلٹ جاتے ہیں',
+      'تمام جوڑے بن جائیں تو لیول مکمل'
+    ],
+    he: [
+      'חושפים שני קלפים בכל פעם, והפנים שלהם מיוצגים באימוג\'י',
+      'אם שני הקלפים זהים הם נשארים גלויים, ואם לא — חוזרים להיות הפוכים',
+      'התאימו את כל הקלפים לזוגות כדי לעבור את השלב'
     ]
   },
   'nim': {
@@ -11358,6 +12993,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tatlong tumpok na may 3, 5 at 7 bato; magpapalitan kayo sa pagkuha ng kahit ilang bato mula sa isang tumpok.',
       'Ang pagpindot sa ika-k na bato = kukuha ng k bato mula sa tumpok na iyon.',
       'Ang kukuha ng huling bato ang matatalo — ipakuha sa AI ang huling bato para makapasa.'
+    ],
+    fa: [
+      'سه توده سنگ با ۳، ۵ و ۷ سنگ؛ به نوبت از هر توده‌ای که بخواهید هر تعداد سنگ بردارید',
+      'ضربه زدن روی سنگ k-ام یعنی برداشتن k سنگ از آن توده',
+      'هر کس آخرین سنگ را بردارد می‌بازد؛ اگر کاری کنید که هوش مصنوعی آخرین سنگ را بردارد، مرحله را رد کرده‌اید'
+    ],
+    ur: [
+      'تین ڈھیر پتھروں کے، 3، 5 اور 7 پتھر؛ باری باری کسی بھی ڈھیر سے جتنے چاہیں پتھر اٹھا لیں',
+      'k-ویں پتھر پر ٹیپ = اس ڈھیر سے k پتھر اٹھا لیے',
+      'جو آخری پتھر اٹھائے وہ ہار جاتا ہے — AI سے آخری پتھر اٹھوانا ہی لیول مکمل کرنا ہے'
+    ],
+    he: [
+      'שלוש ערימות אבנים ובהן 3, 5 ו־7 אבנים; בתורות לוקחים כל מספר אבנים מכל ערימה שרוצים',
+      'הקשה על האבן ה־k = לקיחת k אבנים מהערימה הזאת',
+      'מי שלוקח את האבן האחרונה מפסיד — גרמו למחשב לקחת את האבן האחרונה כדי לעבור את הסיבוב'
     ]
   },
   'phonetic_guess': {
@@ -11472,6 +13122,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng phonetic transcription — piliin ang katumbas na salita mula sa 4.',
       'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (8 sa Normal).',
       'Pasado ka kapag 6 o higit pang sagot ang tama.'
+    ],
+    fa: [
+      'یک آوانویسی بین‌المللی داده می‌شود؛ از میان ۴ واژه، واژه متناظر را انتخاب کنید',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۸ سؤال)',
+      'با ۶ پاسخ درست یا بیشتر مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'بین الاقوامی صوتیاتی علامت دی جاتی ہے، 4 لفظوں میں سے اس سے میل کھاتا لفظ چنیں',
+      'سوالوں کی تعداد مشکل کی سطح کے ساتھ بدلتی ہے (درمیانہ: 8 سوال)',
+      '6 یا زیادہ درست جوابات پر لیول مکمل'
+    ],
+    he: [
+      'מוצג תעתיק פונטי בינלאומי, ועליכם לבחור מבין 4 מילים את המילה המתאימה',
+      'מספר השאלות משתנה לפי רמת הקושי (8 שאלות ברמה הבינונית)',
+      'ענו נכון על 6 שאלות או יותר כדי לעבור את השלב'
     ]
   },
   'sieve_visualizer': {
@@ -11586,6 +13251,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Panoorin kung paano inilalabas ng Sieve of Eratosthenes ang mga prime.',
       'Hanapin ang pinakamaliit na hindi pa natatandaang numero p (ito ang prime), at isa-isang ekisan ang mga multiple nito simula sa p².',
       'Titigil kapag lumampas ang p² sa 100; pagkatapos ng sieve, pasado ka, at ang puntos ay ayon sa bilang ng mga nahanap na prime.'
+    ],
+    fa: [
+      'ببینید غربال اراتوستن چگونه اعداد اول را جدا می‌کند',
+      'کوچک‌ترین عدد خط‌نخورده p را پیدا کنید (که همان عدد اول است) و مضارب آن را از p² به بعد یکی یکی خط بزنید',
+      'وقتی p² از ۱۰۰ بیشتر شد کار تمام است؛ با اتمام غربال مرحله را رد می‌کنید و امتیاز بر اساس تعداد اعداد اول پیدا شده داده می‌شود'
+    ],
+    ur: [
+      'دیکھیں کہ اراٹوستھینیز کی چھلنی کس طرح مفرد اعداد چھانٹتی ہے',
+      'سب سے چھوٹا غیر نشان زدہ عدد p ڈھونڈیں (وہی مفرد ہے)، پھر p² سے شروع ہونے والے اس کے ضربیں ایک ایک کر کے کاٹ دیں',
+      'p² کے 100 سے آگے نکلتے ہی کام ختم؛ چھانٹ مکمل ہونے پر لیول مکمل، اسکور ملنے والے مفرد اعداد کی تعداد کے حساب سے'
+    ],
+    he: [
+      'צפו כיצד הנפה של ארטוסתנס מסננת את המספרים הראשוניים',
+      'מצאו את המספר הלא־מחוק הקטן ביותר p (הוא ראשוני), ומחקו את הכפולות שלו החל מ־p²',
+      'מסיימים כשהערך p² עובר את 100; סיום הנפה מעביר את השלב, והניקוד ניתן לפי מספר הראשוניים שנמצאו'
     ]
   },
   'snake_3d': {
@@ -11700,6 +13380,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 3D na kahon na 3 layer × 4×4, 48 cell lahat; gumagalaw gamit ang pataas/pababa/kaliwa/kanan, at may dalawang karagdagang button na \'umakyat ng layer / bumaba ng layer\'.',
       'Kapag nakakain ng pagkain, humahaba ang katawan.',
       'Pasado ka kapag umabot sa 8 segment; kapag bumangga sa dingding o nakagat ang sariling katawan, mabibigo ka.'
+    ],
+    fa: [
+      'جعبه سه‌بعدی با ۳ لایه × ۴×۴ (در مجموع ۴۸ خانه)؛ با بالا، پایین، چپ و راست حرکت کنید و دو کلید «رفتن به لایه بالاتر / پایین‌تر» هم دارید',
+      'با خوردن غذا بدن مار بلندتر می‌شود',
+      'با رسیدن به ۸ بند مرحله را رد می‌کنید؛ برخورد با دیوار یا گاز گرفتن خودتان باعث شکست می‌شود'
+    ],
+    ur: [
+      '3 تہوں × 4×4 کا کل 48 خانوں والا ٹھوس ڈبہ، اوپر نیچے بائیں دائیں حرکت کے علاوہ «تہہ اوپر / تہہ نیچے» کے دو بٹن',
+      'کھانا کھانے پر جسم بڑھتا ہے',
+      '8 جوڑوں تک لمبا ہو جائے تو لیول مکمل؛ دیوار سے ٹکرائیں یا خود کو کاٹ لیں تو ناکامی'
+    ],
+    he: [
+      'קופסה תלת־ממדית של 3 שכבות × 4×4, 48 משבצות בסך הכול; זזים למעלה, למטה, שמאלה וימינה, ויש שני מקשים נוספים ל«עלייה שכבה / ירידת שכבה»',
+      'אכילת אוכל מאריכה את הגוף',
+      'הגיעו ל־8 מקטעים כדי לעבור את השלב; פגיעה בקיר או בנחש עצמו מסיימת את המשחק'
     ]
   },
   'sorting_visualizer': {
@@ -11814,6 +13509,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '12 bar na random ang taas — pumili ng algorithm (bubble, insertion, selection o quick).',
       'I-play nang automatic o hakbang-hakbang ang bawat \'paghahambing\' at \'pagpapalit\' — ang orange ay kasalukuyang ihinahambing, ang berde ay nakapagsunod na.',
       'Pasado ka kapag maayos na ang buong hanay; mas kaunti ang paghahambing at pagpapalit, mas mataas ang puntos.'
+    ],
+    fa: [
+      '۱۲ ستون با ارتفاع تصادفی؛ یک الگوریتم انتخاب کنید (حبابی / درجی / انتخابی / سریع)',
+      'هر «مقایسه» و «جابه‌جایی» را خودکار یا قدم‌به‌قدم پخش کنید؛ نارنجی در حال مقایسه و سبز مرتب‌شده است',
+      'با مرتب شدن کل ستون‌ها مرحله را رد می‌کنید؛ هرچه تعداد مقایسه‌ها و جابه‌جایی‌ها کمتر باشد امتیاز بیشتر است'
+    ],
+    ur: [
+      '12 ستون بے ترتیب اونچائی کے، ایک الگورتھم چنیں (بلبلہ / داخلی / انتخابی / تیز)',
+      'ہر «موازنہ» اور «تبادلہ» خودکار یا ایک ایک قدم کر کے چلائیں — نارنجی موازنے میں، سبز ترتیب پا چکا',
+      'پوری قطار ترتیب پا لے تو لیول مکمل؛ موازنے اور تبادلے جتنے کم، اسکور اتنا زیادہ'
+    ],
+    he: [
+      '12 עמודות בגבהים אקראיים; בחרו אלגוריתם (בועות / הכנסה / בחירה / מהיר)',
+      'הפעילו אוטומטית או צעד-צעד כל «השוואה» ו«החלפה» — כתום מסמן השוואה מתבצעת וירוק מסמן כבר מסודר',
+      'מיון שלם של כל המערך מעביר את השלב; ככל שמספר ההשוואות וההחלפות קטן יותר, הניקוד גבוה יותר'
     ]
   },
   'spider_solitaire': {
@@ -11928,6 +13638,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 na deck ng spades, A~K, 104 na baraha lahat, na inayos sa 10 kolum.',
       'Pwedeng ilipat ang buong sunud-sunod na nakaharap na baraha pababa sa ranggo papunta sa barahang mas mataas ng isa; sa bakanteng kolum ay pwedeng ilagay ang kahit anong baraha.',
       'Kapag nakumpleto ang isang buong seryeng K→A, automatic itong kinukuha; pasado ka kapag nakumpleto ang itinakdang bilang ng serye sa antas na ito.'
+    ],
+    fa: [
+      '۸ دسته پیک از A تا K، در مجموع ۱۰۴ کارت، در ۱۰ ستون چیده شده‌اند',
+      'می‌توانید دسته‌ای از کارت‌های رو با «عدد نزولی» را یک‌جا جابه‌جا کنید و روی کارتی یکی بزرگ‌تر بگذارید؛ ستون خالی هر کارتی را می‌پذیرد',
+      'وقتی یک دسته کامل K→A جمع شود خودکار برداشته می‌شود؛ با جمع کردن تعداد دسته‌های لازم برای این سطح مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ہکّوں کے آٹھ ڈیک A~K یعنی کل 104 پتے، 10 کالموں میں بچھے ہیں',
+      '«گھٹتے نمبر» والے کھلے پتوں کا پورا سلسلہ اٹھا کر اس سے ایک نمبر بڑے پتے پر رکھا جا سکتا ہے؛ خالی کالم میں کوئی بھی پتہ رکھا جا سکتا ہے',
+      'K→A کا پورا سیٹ مکمل ہوتے ہی خودبخود اٹھا لیا جاتا ہے؛ اس درجے کے مقررہ سیٹ پورے ہوں تو لیول مکمل'
+    ],
+    he: [
+      'שמונה חפיסות של עלים, מ־A עד K, 104 קלפים בסך הכול, פרוסים ב־10 עמודות',
+      'אפשר להעביר רצף שלם של קלפים גלויים בסדר יורד ולהניח אותו על קלף שדרגתו גבוהה באחד; בעמודה ריקה אפשר להניח כל קלף',
+      'רצף שלם מ־K עד A נאסף אוטומטית; אספו את מספר הרצפים הנדרש ברמה הזאת כדי לעבור את השלב'
     ]
   },
   'akari': {
@@ -12042,6 +13767,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang ilaw ay tumatama sa sariling cell at nagliliwanag nang tuwid pataas, pababa, pakaliwa at pakanan, humihinto kapag may itim na pader.',
       'Hindi pwedeng magkita ang dalawang ilaw (kailangang may pader sa pagitan nila).',
       'Ang numero sa pader = bilang ng mga ilaw na katabi nito, at kailangang eksaktong tugma; pasado ka kapag naliwanagan ang lahat ng bakanteng cell at natugunan ang lahat ng numero; kapag umabot sa 8 ang paglabag, mabibigo ka.'
+    ],
+    fa: [
+      'روشنایی چراغ خانه خودش و به‌طور مستقیم بالا، پایین، چپ و راست را تا رسیدن به دیوار سیاه روشن می‌کند',
+      'دو چراغ نباید همدیگر را ببینند (باید دیواری بینشان باشد)',
+      'عدد روی دیوار برابر تعداد چراغ‌های مجاور آن است و باید دقیقاً برابر باشد؛ با روشن شدن همه خانه‌های خالی و برقرار شدن همه اعداد مرحله را رد می‌کنید؛ با ۸ تخلف شکست می‌خورید'
+    ],
+    ur: [
+      'چراغ اپنے خانے کو روشن کرتا ہے اور اوپر نیچے بائیں دائیں سیدھا روشنی پھیلاتا ہے، کالی دیوار آتے ہی رک جاتی ہے',
+      'دو چراغ ایک دوسرے کو روشن نہیں کر سکتے (درمیان میں دیوار ہونی چاہیے)',
+      'دیوار پر لکھا نمبر = اس سے بالکل جڑے چراغوں کی تعداد، بالکل برابر ہونا چاہیے؛ تمام خالی خانے روشن ہوں اور سب نمبر پورے ہوں تو لیول مکمل، 8 بار اصول ٹوٹے تو ناکامی'
+    ],
+    he: [
+      'המנורה מאירה את המשבצת של עצמה ומאירה ישר למעלה, למטה, שמאלה וימינה עד שנתקלת בקיר שחור',
+      'שתי מנורות אינן יכולות להאיר זו את זו (חייב להיות קיר ביניהן)',
+      'המספר שעל הקיר שווה בדיוק למספר המנורות הסמוכות לו; האירו את כל המשבצות הריקות וספקו את כל המספרים כדי לעבור את השלב; 8 הפרות גוררות הפסד'
     ]
   },
   'binary_puzzle': {
@@ -12156,6 +13896,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 6×6 na board, bawat cell ay may 0 o 1.',
       'Bawat hilera at kolum ay kailangang may eksaktong 3 na 0 at 3 na 1.',
       'Walang hilera o kolum na pwedeng may tatlong magkakaparehong digit na magkakasunod.'
+    ],
+    fa: [
+      'تخته ۶×۶ که هر خانه ۰ یا ۱ می‌گیرد',
+      'هر سطر و هر ستون باید دقیقاً ۳ تا ۰ و ۳ تا ۱ داشته باشد',
+      'هیچ سطر یا ستونی نباید سه عدد یکسان پشت سر هم داشته باشد'
+    ],
+    ur: [
+      '6×6 کا تختہ، ہر خانے میں 0 یا 1 بھریں',
+      'ہر قطار اور ہر کالم میں بالکل 3 صفر اور 3 ایک ہونے چاہئیں',
+      'کسی بھی قطار یا کالم میں مسلسل تین ایک جیسے ہندسے نہیں آ سکتے'
+    ],
+    he: [
+      'לוח 6×6 שכל משבצת בו מכילה 0 או 1',
+      'בכל שורה ובכל עמודה חייבים להיות בדיוק 3 אפסים ו־3 אחדים',
+      'באף שורה או עמודה אסור שיופיעו שלוש ספרות זהות ברצף'
     ]
   },
   'bridges': {
@@ -12270,6 +14025,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang dalawang isla lamang sa parehong hilera o kolum ang pwedeng pagkabit ng tulay, at walang ibang isla sa pagitan.',
       'Hanggang 2 tulay lang sa pagitan ng dalawang isla, at hindi pwedeng magsalubong ang mga tulay.',
       'Ang numero sa isla = bilang ng mga tulay na nakakabit dito, at kailangang eksaktong tugma; pasado ka kapag natugunan lahat at nakakabit-kabit ang lahat ng isla sa isang grupo.'
+    ],
+    fa: [
+      'فقط دو جزیره در یک سطر یا یک ستون می‌توانند با پل وصل شوند و نباید جزیره دیگری بینشان باشد',
+      'بین دو جزیره حداکثر ۲ پل می‌تواند باشد و پل‌ها هم نباید یکدیگر را قطع کنند',
+      'عدد روی جزیره برابر تعداد پل‌های متصل به آن است و باید دقیقاً برابر باشد؛ با برقرار شدن همه اعداد و متصل شدن همه جزیره‌ها به یک مجموعه مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'صرف ایک ہی قطار یا ایک ہی کالم کے دو جزیرے پل سے جڑ سکتے ہیں، درمیان میں کوئی اور جزیرہ نہ ہو',
+      'دو جزیروں کے درمیان زیادہ سے زیادہ 2 پل ہو سکتے ہیں، پل ایک دوسرے کو کاٹ بھی نہیں سکتے',
+      'جزیرے پر لکھا نمبر = اس سے جڑنے والے پلوں کی تعداد، بالکل برابر ہونا چاہیے؛ سب شرطیں پوری ہوں اور تمام جزیرے ایک ہی ٹکڑے میں جڑ جائیں تو لیول مکمل'
+    ],
+    he: [
+      'אפשר לחבר בגשר רק שני איים שנמצאים באותה שורה או באותה עמודה, וביניהם אין אי אחר',
+      'בין שני איים יכולים להיות לכל היותר 2 גשרים, וגשרים אינם יכולים להצטלב',
+      'המספר שעל האי שווה בדיוק למספר הגשרים המחוברים אליו; עמדו בכל הדרישות וחברו את כל האיים לרשת אחת כדי לעבור את השלב'
     ]
   },
   'color_flood': {
@@ -12384,6 +14154,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang kaliwang sulok sa itaas ang simula ng \'baha\'; bawat hakbang ay pumili ng isang kulay.',
       'Ang buong bahaging konektado sa kaliwang sulok sa itaas ay kukulayan ng kulay na iyon.',
       'Pasado ka kapag napaisang kulay ang buong board sa loob ng limitasyon ng galaw; kapag naubos ang galaw bago ito magkaisa, mabibigo ka.'
+    ],
+    fa: [
+      'گوشه بالا-چپ نقطه شروع «سیل» است؛ در هر قدم یک رنگ انتخاب کنید',
+      'تمام ناحیه‌ای که به گوشه بالا-چپ متصل است به آن رنگ درمی‌آید',
+      'با هم‌رنگ کردن کل تخته تا قبل از تمام شدن سقف حرکت‌ها مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود و هنوز یک‌دست نشده باشد شکست می‌خورید'
+    ],
+    ur: [
+      'اوپر بائیں کونا «سیلاب» کا نقطہ آغاز ہے، ہر قدم پر ایک رنگ چنیں',
+      'اوپر بائیں کونے سے جڑا ہوا پورا ٹکڑا اسی رنگ میں رنگ جاتا ہے',
+      'حرکتوں کی مقررہ حد میں پورا تختہ ایک ہی رنگ میں رنگ دیں تو لیول مکمل؛ حرکتیں ختم ہو جائیں اور رنگ ایک نہ ہو تو ناکامی'
+    ],
+    he: [
+      'הפינה השמאלית העליונה היא נקודת הפתיחה של ה«מבול»; בכל צעד בוחרים צבע',
+      'כל האזור המחובר לפינה השמאלית העליונה נצבע בצבע שנבחר',
+      'צבעו את כל הלוח בצבע אחד בתוך מגבלת הצעדים כדי לעבור את השלב; אם נגמרו הצעדים והלוח עוד לא אחיד, הפסדתם'
     ]
   },
   'crown': {
@@ -12498,6 +14283,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bawat hilera, bawat kolum at bawat parehong-kulay na rehiyon ay may eksaktong isang korona.',
       'Hindi pwedeng magkatabi ang dalawang korona — kahit pataas, pababa, pakaliwa, pakanan o pahilis.',
       'Pasado ka kapag natugunan lahat ng kahilingan.'
+    ],
+    fa: [
+      'در هر سطر، هر ستون و هر ناحیه هم‌رنگ باید دقیقاً یک تاج گذاشته شود',
+      'هیچ دو تاجی نباید مجاور باشند؛ نه بالا/پایین/چپ/راست و نه مورب',
+      'با برقرار شدن همه شرط‌ها مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ہر قطار، ہر کالم اور ایک ہی رنگ کے ہر حصے میں بالکل ایک تاج رکھیں',
+      'کوئی دو تاج ایک دوسرے کے ساتھ نہیں لگ سکتے — اوپر نیچے بائیں دائیں اور ترچھ خانے بھی شامل نہیں',
+      'تمام شرطیں پوری ہوں تو لیول مکمل'
+    ],
+    he: [
+      'בכל שורה, בכל עמודה ובכל אזור צבעוני מניחים בדיוק כתר אחד',
+      'שני כתרים אינם יכולים להיות סמוכים — לא למעלה/למטה/שמאלה/ימינה וגם לא באלכסון',
+      'מלאו את כל הדרישות כדי לעבור את השלב'
     ]
   },
   'dominosa': {
@@ -12612,6 +14412,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin ang dalawang katabing cell para ipares ang mga ito bilang isang domino.',
       'Ang bawat kombinasyon ng numero (0-0 hanggang 3-3, 10 lahat) ay pwedeng gamitin nang isang beses lamang.',
       'Pasado ka kapag natakpan ang buong board ng 10 magkakaibang uri ng domino; kapag naubos ang galaw, mabibigo ka.'
+    ],
+    fa: [
+      'روی دو خانه مجاور ضربه بزنید تا به یک قطعه دومینو تبدیل شوند',
+      'هر ترکیب عددی (از ۰-۰ تا ۳-۳، در مجموع ۱۰ نوع) فقط یک بار می‌تواند استفاده شود',
+      'با پر کردن تخته به‌طوری‌که هر ۱۰ نوع دومینو متفاوت باشند مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود شکست می‌خورید'
+    ],
+    ur: [
+      'دو ملحقہ خانوں پر ٹیپ کریں اور انہیں ایک ڈومینو جوڑے میں بدل دیں',
+      'ہر نمبری جوڑا (0-0 سے 3-3 تک، کل 10 قسمیں) صرف ایک بار استعمال ہو سکتا ہے',
+      'پورا تختہ بھر جائے اور 10 ڈومینو سب مختلف ہوں تو لیول مکمل؛ حرکتیں ختم ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'הקישו על שתי משבצות סמוכות כדי לבנות מהן דומינו אחד',
+      'כל צירוף נקודות (מ־0-0 עד 3-3, 10 סוגים בסך הכול) ניתן לשימוש פעם אחת בלבד',
+      'כסו את כל הלוח כשכל 10 סוגי הדומינו שונים זה מזה כדי לעבור את השלב; אם נגמרו הצעדים, הפסדתם'
     ]
   },
   'futoshiki': {
@@ -12726,6 +14541,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '5×5 na grid kung saan ang bawat hilera at kolum ay kailangang punan ng 1~5 nang walang inuulit.',
       'Kailangan ding sundin ang mga tandang hindi pantay na nakamarka sa pagitan ng mga cell.',
       'Pasado ka kapag napuno ito nang walang inuulit sa hilera at kolum at natupad ang lahat ng tandang hindi pantay; kapag naubos ang galaw, mabibigo ka.'
+    ],
+    fa: [
+      'شبکه ۵×۵ که هر سطر و ستون باید با ۱ تا ۵ بدون تکرار پر شود',
+      'همچنین باید علامت‌های نامساوی نوشته‌شده بین خانه‌ها برقرار باشند',
+      'با پر شدن کامل، بدون تکرار در سطرها و ستون‌ها و برقراری همه نامساوی‌ها مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود شکست می‌خورید'
+    ],
+    ur: [
+      '5×5 میں ہر قطار اور ہر کالم میں 1~5 بغیر دہرائے بھرنا ہے',
+      'خانوں کے درمیان لکھی عدم مساوات کی علامتیں بھی پوری ہونی چاہئیں',
+      'سب خانے بھر جائیں، قطار اور کالم میں کوئی تکرار نہ ہو اور تمام علامتیں درست ہوں تو لیول مکمل؛ حرکتیں ختم ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'בלוח 5×5 כל שורה וכל עמודה צריכות להכיל את המספרים 1 עד 5 בלי חזרות',
+      'צריך גם למלא את סימני אי־השוויון המסומנים בין המשבצות',
+      'מלאו את הלוח בלי חזרות ובכל סימני אי־השוויון מתקיימים כדי לעבור את השלב; אם נגמרו הצעדים, הפסדתם'
     ]
   },
   'gokigen_naname': {
@@ -12840,6 +14670,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gumuhit ng isang dayagonal sa bawat parisukat (╲ o ╱).',
       'Ang numero sa bawat tuldok = bilang ng mga dayagonal na nagtatagpo sa puntong iyon.',
       'Hindi pwedeng bumuo ng kahit anong saradong loop ang mga dayagonal; pasado ka kapag natugunan lahat.'
+    ],
+    fa: [
+      'در هر مربع یک خط مورب رسم کنید (╲ یا ╱)',
+      'عدد روی هر نقطه برابر تعداد خط‌های موربی است که در آن نقطه به هم می‌رسند',
+      'هیچ موربی نباید حلقه بسته بسازد؛ با برقرار شدن همه شرط‌ها مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ہر مربع خانے میں ایک ترچھی لکیر کھینچیں (╲ یا ╱)',
+      'ہر نقطے پر لکھا نمبر = اسی نقطے پر ملنے والی ترچھی لکیروں کی تعداد',
+      'تمام ترچھی لکیریں کوئی بند چکر نہیں بنا سکتیں؛ سب شرطیں پوری ہوں تو لیول مکمل'
+    ],
+    he: [
+      'ציירו אלכסון אחד בכל משבצת (╲ או ╱)',
+      'המספר שעל כל נקודה שווה למספר האלכסונים הנפגשים באותה נקודה',
+      'האלכסונים אינם רשאים ליצור שום לולאה סגורה; מלאו את כל הדרישות כדי לעבור את השלב'
     ]
   },
   'heyawake': {
@@ -12954,6 +14799,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Itim ang ilang cell: ang bilang ng itim na cell sa bawat rehiyon ay dapat katumbas ng numerong nakasulat sa sulok.',
       'Hindi pwedeng magkatabi ang mga itim na cell sa pataas, pababa, kaliwa o kanan; kailangang magkakabit-kabit ang lahat ng puting cell.',
       'Ang sunud-sunod na puting cell sa isang hilera o kolum ay hindi pwedeng tumawid ng higit sa isang hangganan ng rehiyon.'
+    ],
+    fa: [
+      'بعضی خانه‌ها را سیاه کنید: تعداد خانه‌های سیاه هر ناحیه باید برابر عدد نوشته‌شده در گوشه آن باشد',
+      'خانه‌های سیاه نباید از بالا/پایین/چپ/راست مجاور هم باشند؛ همه خانه‌های سفید باید به هم متصل باشند',
+      'خانه‌های سفید پشت سر هم در یک سطر یا ستون نباید از بیش از یک مرز ناحیه عبور کنند'
+    ],
+    ur: [
+      'کچھ خانے سیاہ کریں: ہر حصے میں سیاہ خانوں کی تعداد کونے پر لکھے نمبر کے برابر ہونی چاہیے',
+      'سیاہ خانے اوپر نیچے بائیں دائیں ایک دوسرے سے نہیں لگ سکتے؛ تمام سفید خانے ایک ہی ٹکڑے میں جڑے ہوں',
+      'کسی قطار یا کالم میں مسلسل سفید خانے دو سے زیادہ حصوں کی سرحدیں پار نہیں کر سکتے'
+    ],
+    he: [
+      'השחירו כמה משבצות: מספר המשבצות השחורות בכל אזור חייב להיות שווה למספר שכתוב בפינתו',
+      'משבצות שחורות אינן יכולות לגעת זו בזו למעלה/למטה/שמאלה/ימינה; כל המשבצות הלבנות חייבות להיות מחוברות לאזור אחד',
+      'רצף משבצות לבנות בשורה או בעמודה אינו יכול לעבור יותר משני גבולות של אזורים'
     ]
   },
   'hitori': {
@@ -13068,6 +14928,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Itim ang ilang cell para ang mga numerong hindi naitim sa bawat hilera at kolum ay hindi maulit.',
       'Hindi pwedeng magkatabi ang mga itim na cell sa pataas, pababa, kaliwa o kanan.',
       'Kailangang magkakabit-kabit ang lahat ng puting cell; pasado ka kapag natugunan ang lahat ng tatlong kondisyon.'
+    ],
+    fa: [
+      'بعضی خانه‌ها را سیاه کنید تا اعداد سیاه‌نشده در هیچ سطر و ستونی تکراری نباشند',
+      'خانه‌های سیاه نباید از بالا/پایین/چپ/راست مجاور هم باشند',
+      'همه خانه‌های سیاه‌نشده باید به هم متصل باشند؛ با برقراری هر سه شرط مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'کچھ خانے سیاہ کریں تاکہ ہر قطار اور کالم میں غیر سیاہ نمبر دہرائے نہ جائیں',
+      'سیاہ خانے اوپر نیچے بائیں دائیں ایک دوسرے سے نہیں لگ سکتے',
+      'تمام غیر سیاہ خانے ایک ہی ٹکڑے میں جڑے ہوں؛ تینوں شرطیں پوری ہوں تو لیول مکمل'
+    ],
+    he: [
+      'השחירו כמה משבצות כך שהמספרים שלא הושחרו בכל שורה ובכל עמודה לא יחזרו על עצמם',
+      'משבצות שחורות אינן יכולות לגעת זו בזו למעלה/למטה/שמאלה/ימינה',
+      'כל המשבצות שלא הושחרו חייבות להיות מחוברות לאזור אחד; מלאו את שלושת התנאים כדי לעבור את השלב'
     ]
   },
   'kakurasu_sums': {
@@ -13182,6 +15057,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bawat cell ay pwedeng itim o iwang puti; ang hilera at kolum ay binibilang mula sa 1.',
       'Ang numero sa kaliwa ng hilera r = kabuuan ng mga numero ng kolum kung saan naroon ang mga itim na cell ng hilerang iyon.',
       'Ang numero sa itaas ng kolum c = kabuuan ng mga numero ng hilera kung saan naroon ang mga itim na cell ng kolum na iyon.'
+    ],
+    fa: [
+      'هر خانه را می‌توان سیاه کرد یا سفید گذاشت؛ شماره سطرها و ستون‌ها از ۱ شروع می‌شود',
+      'عدد سمت چپ سطر r برابر مجموع شماره ستون‌هایی است که خانه سیاه آن سطر در آن‌ها قرار دارد',
+      'عدد بالای ستون c برابر مجموع شماره سطرهایی است که خانه سیاه آن ستون در آن‌ها قرار دارد'
+    ],
+    ur: [
+      'ہر خانہ سیاہ یا سفید رکھا جا سکتا ہے، قطار اور کالم کے نمبر 1 سے شروع ہوتے ہیں',
+      'قطار r کے بائیں لکھا نمبر = اس قطار کے سیاہ خانوں والے کالم نمبروں کا مجموعہ',
+      'کالم c کے اوپر لکھا نمبر = اس کالم کے سیاہ خانوں والے قطار نمبروں کا مجموعہ'
+    ],
+    he: [
+      'כל משבצת אפשר להשחיר או להשאיר לבנה; מספור השורות והעמודות מתחיל מ־1',
+      'המספר משמאל לשורה r = סכום מספרי העמודות שבהן יש משבצות שחורות בשורה הזאת',
+      'המספר שמעל לעמודה c = סכום מספרי השורות שבהן יש משבצות שחורות בעמודה הזאת'
     ]
   },
   'kakuro': {
@@ -13296,6 +15186,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 4×4 na crossword-style na board; ang mga puting cell ay pinupunan ng 1~9, at ang mga itim na cell ay may mga clue.',
       'Sa bawat pahalang o patayong sunud-sunod na hanay, hindi pwedeng maulit ang mga digit at ang kabuuan nila ay dapat katumbas ng clue sa simula ng hanay.',
       'Pasado ka kapag natugunan ang lahat ng apat na hanay; kapag naubos ang galaw, mabibigo ka.'
+    ],
+    fa: [
+      'تخته چهارخانه ۴×۴؛ خانه‌های سفید را با ۱ تا ۹ پر کنید و خانه‌های سیاه جای راهنما هستند',
+      'در هر رشته افقی یا عمودی پشت سر هم، اعداد نباید تکراری باشند و مجموعشان باید برابر عدد راهنمای ابتدای رشته باشد',
+      'با برقرار شدن هر چهار رشته مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود شکست می‌خورید'
+    ],
+    ur: [
+      '4×4 کا کراس ورڈ نما تختہ، سفید خانوں میں 1~9 بھریں، سیاہ خانے اشارے کی جگہ ہیں',
+      'ہر افقی یا عمودی مسلسل سلسلے میں نمبر دہرائے نہیں جا سکتے، اور مجموعہ سلسلے کے شروع میں لکھے اشارے کے نمبر کے برابر ہو',
+      'چاروں سلسلے پورے ہوں تو لیول مکمل؛ حرکتیں ختم ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'לוח צולב בגודל 4×4; המשבצות הלבנות מתמלאות בספרות 1 עד 9, והמשבצות השחורות הן משבצות הרמז',
+      'בכל רצף אופקי או אנכי רצוף אסור שספרה תחזור על עצמה, והסכום חייב להיות שווה למספר הרמז שבראש הרצף',
+      'מלאו את כל ארבעת הרצפים כדי לעבור את השלב; אם נגמרו הצעדים, הפסדתם'
     ]
   },
   'kenken': {
@@ -13410,6 +15315,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 4×4 na board kung saan ang bawat hilera at kolum ay may 1~4 nang isang beses bawat isa.',
       'Ang mga numero sa bawat parehong-kulay na \'cage\' (grupo ng magkatabing cell) ay dapat umabot sa target na halaga gamit ang operasyong nakasaad sa kaliwang sulok sa itaas.',
       'Ang isang-cell na cage ay ang numerong iyon mismo; pasado ka kapag wasto ang mga hilera, kolum at lahat ng cage.'
+    ],
+    fa: [
+      'تخته ۴×۴ که هر سطر و ستون باید ۱ تا ۴ را دقیقاً یک بار داشته باشد',
+      'اعداد هر «قفس» هم‌رنگ (گروهی از خانه‌های مجاور) با عملگر نوشته‌شده در گوشه بالا-چپ آن باید به مقدار هدف برسند',
+      'قفس تک‌خانه‌ای همان عدد خودش است؛ با درست بودن سطرها و ستون‌ها و برقرار شدن همه قفس‌ها مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '4×4 کا تختہ، ہر قطار اور ہر کالم میں 1~4 بالکل ایک بار آنا چاہیے',
+      'ایک ہی رنگ کے ہر «پنجرے» (ملحقہ خانوں کے گروہ) کے نمبروں سے اوپر بائیں کونے پر لکھی کارروائی کے ذریعے ہدف قیمت بننی چاہیے',
+      'ایک خانے والے پنجرے میں وہی نمبر ہوتا ہے؛ قطاریں اور کالم درست ہوں اور تمام پنجرے پورے ہوں تو لیول مکمل'
+    ],
+    he: [
+      'לוח 4×4; בכל שורה ובכל עמודה חייבים להופיע המספרים 1 עד 4 פעם אחת כל אחד',
+      'בכל «כלוב» צבעוני (קבוצת משבצות סמוכות) המספרים צריכים להגיע לערך היעד בעזרת הפעולה הכתובה בפינה השמאלית העליונה',
+      'כלוב של משבצת אחת הוא פשוט המספר עצמו; אם השורות והעמודות תקינות וכל הכלובים מסופקים — עברתם את השלב'
     ]
   },
   'klotski': {
@@ -13524,6 +15444,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang klasikong layout ng Klotski: ang 2×2 na si Cao Cao ay nasa itaas-gitna, apat na heneral ang nakatayo nang patayo sa magkabilang gilid, nakahiga pahalang si Guan Yu sa gitna, at apat na sundalo ang nagbabantay sa ibaba.',
       'Pindutin ang isang block para piliin ito, pagkatapos pindutin ang direction key para maitulak ito sa katabing bakanteng espasyo (isang cell bawat galaw).',
       'Pasado ka kapag umabot ang kaliwang itaas na sulok ni Cao Cao sa gitnang cell sa pinakailalim; kapag lumampas sa limitasyon ng galaw, mabibigo ka.'
+    ],
+    fa: [
+      'چیدمان کلاسیک: سائو سائو ۲×۲ در بالا-وسط، چهار ژنرال عمودی در دو طرف، گوان یو افقی در وسط و چهار سرباز در پایین',
+      'روی یک بلوک ضربه بزنید تا انتخاب شود، سپس با کلید جهت آن را یک‌خانه به خانه خالی مجاور هل دهید (هر بار یک خانه)',
+      'با رسیدن گوشه بالا-چپ سائو سائو به خانه وسط-پایین مرحله را رد می‌کنید؛ اگر حرکت‌ها از سقف بیشتر شود شکست می‌خورید'
+    ],
+    ur: [
+      'کلاسک «ہینگ ڈاؤ لی ما» ترتیب: 2×2 کا کاو کاو اوپر درمیان میں، چار جرنیل دونوں اطراف میں کھڑے، گوان یو درمیان میں لیٹا، چار سپاہی نیچے',
+      'ایک بلاک پر ٹیپ کر کے منتخب کریں، پھر تیر والا بٹن دبا کر اسے ملحقہ خالی خانے میں دھکیلیں (ایک بار میں ایک خانہ)',
+      'کاو کاو کا اوپر بائیں کونا نیچے درمیان والے خانے تک پہنچ جائے تو لیول مکمل؛ حرکتیں حد سے بڑھ جائیں تو ناکامی'
+    ],
+    he: [
+      'הפריסה הקלאסית: קאו קאו בגודל 2×2 במרכז השורה העליונה, ארבעה גנרלים עומדים משני הצדדים, גואן יו שוכב לרוחב באמצע, וארבעה חיילים שומרים בתחתית',
+      'הקישו על בלוק כדי לבחור אותו, ואז הקישו על מקש כיוון כדי לדחוף אותו אל המשבצת הריקה הסמוכה (צעד אחד בכל פעם)',
+      'הגיעו עם הפינה השמאלית העליונה של קאו קאו אל המשבצת במרכז השורה התחתונה כדי לעבור את השלב; אם חרגתם ממגבלת הצעדים, הפסדתם'
     ]
   },
   'kurodoko': {
@@ -13638,6 +15573,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bawat cell ay pwedeng itim o iwang puti; ang mga cell na may numero ay laging puti.',
       'Ang numero = bilang ng mga itim na cell na nakikita mula sa cell na iyon pataas, pababa, pakaliwa at pakanan (humihinto ang tingin sa unang itim na cell).',
       'Hindi pwedeng magkatabi ang dalawang itim na cell sa pataas, pababa, kaliwa o kanan, at kailangang magkakabit-kabit ang lahat ng puting cell.'
+    ],
+    fa: [
+      'هر خانه را می‌توان سیاه کرد یا سفید گذاشت؛ خانه‌های عدددار همیشه سفید هستند',
+      'عدد برابر تعداد خانه‌های سیاهی است که از آن خانه در چهار جهت بالا، پایین، چپ و راست دیده می‌شوند (دید با رسیدن به اولین خانه سیاه متوقف می‌شود)',
+      'دو خانه سیاه نباید از بالا/پایین/چپ/راست مجاور هم باشند و همه خانه‌های سفید باید به هم متصل باشند'
+    ],
+    ur: [
+      'ہر خانہ سیاہ یا سفید رکھا جا سکتا ہے؛ نمبر والا خانہ ہمیشہ سفید ہوتا ہے',
+      'نمبر = اس خانے سے اوپر نیچے بائیں دائیں دیکھنے پر نظر آنے والے سیاہ خانوں کی تعداد (نظر پہلی سیاہ دیوار سے رک جاتی ہے)',
+      'دو سیاہ خانے اوپر نیچے بائیں دائیں نہیں لگ سکتے، اور تمام سفید خانے ایک ہی ٹکڑے میں جڑے ہوں'
+    ],
+    he: [
+      'כל משבצת אפשר להשחיר או להשאיר לבנה; משבצת שיש בה מספר היא תמיד לבנה',
+      'המספר = מספר המשבצות השחורות שנראות מהמשבצת הזאת למעלה, למטה, שמאלה וימינה (המבט נעצר בשחור הראשון שפוגש)',
+      'שתי משבצות שחורות אינן יכולות להיות סמוכות למעלה/למטה/שמאלה/ימינה, וכל המשבצות הלבנות חייבות להיות מחוברות לאזור אחד'
     ]
   },
   'lighthouses': {
@@ -13752,6 +15702,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May mga bahura 🪨 at barko 🚢 na nakakalat sa dagat — maglagay ng mga parola 💡 sa mga bakanteng cell ng tubig.',
       'Bawat barko ay kailangang maliwanagan ng hindi bababa sa isang parola (tuwid ang liwanag pataas, pababa, pakaliwa at pakanan, at nahaharangan ng bahura).',
       'Hindi pwedeng magliwanagan ang dalawang parola; pasado ka kapag naliwanagan ang lahat ng barko at hindi nagkikita ang mga parola.'
+    ],
+    fa: [
+      'صخره‌ها 🪨 و کشتی‌ها 🚢 روی دریا پراکنده‌اند؛ باید در خانه‌های خالی آب فانوس دریایی 💡 بگذارید',
+      'هر کشتی باید دست‌کم با یک فانوس دریایی روشن شود (نور در چهار جهت مستقیم می‌رود و با برخورد به صخره قطع می‌شود)',
+      'دو فانوس دریایی نباید همدیگر را روشن کنند؛ با روشن شدن همه کشتی‌ها و ندیدن فانوس‌ها یکدیگر مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'سمندر میں بکھرے ریف 🪨 اور جہاز 🚢 ہیں، خالی پانی والے خانوں میں لائٹ ہاؤس 💡 لگانے ہیں',
+      'ہر جہاز کو کم از کم ایک لائٹ ہاؤس کی روشنی پہنچنی چاہیے (روشنی اوپر نیچے بائیں دائیں سیدھی جاتی ہے، ریف آ کر روک دیتی ہے)',
+      'دو لائٹ ہاؤس ایک دوسرے پر روشنی نہیں ڈال سکتے؛ تمام جہاز روشن ہوں اور لائٹ ہاؤس ایک دوسرے کو نہ دیکھیں تو لیول مکمل'
+    ],
+    he: [
+      'על פני הים מפוזרים שוניות 🪨 וספינות 🚢; עליכם להציב מגדלורים 💡 במשבצות המים הריקות',
+      'כל ספינה חייבת להיות מוארת על ידי לפחות מגדלור אחד (האור נע ישר למעלה, למטה, שמאלה וימינה ונחסם בשונית)',
+      'שני מגדלורים אינם יכולים להאיר זה את זה; האירו את כל הספינות במגדלורים שאינם מאירים זה את זה כדי לעבור את השלב'
     ]
   },
   'lights_out': {
@@ -13866,6 +15831,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '5×5 na board ng ilaw; ang pagpindot sa isang cell ay nagbabaligtad sa \'bukas ↔ patay\' ng cell na iyon at ng apat na katabi nito (pataas, pababa, pakaliwa, pakanan).',
       'Bawat pindot ay sabay na nagbabaligtad sa eksaktong limang cell na iyon, walang eksepsyon.',
       'Pasado ka kapag nakapatay na ang lahat ng ilaw; kapag naubos ang galaw, mabibigo ka.'
+    ],
+    fa: [
+      'تخته چراغ ۵×۵؛ ضربه زدن روی یک خانه، خودش و چهار خانه بالا، پایین، چپ و راستش را هم‌زمان بین «روشن ↔ خاموش» برمی‌گرداند',
+      'هر ضربه دقیقاً همین پنج خانه را هم‌زمان برمی‌گرداند، بدون استثنا',
+      'با خاموش شدن کل تخته مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود شکست می‌خورید'
+    ],
+    ur: [
+      '5×5 کا چراغوں والا تختہ، ایک خانے پر ٹیپ کرنے سے وہ خود اور اوپر نیچے بائیں دائیں چاروں خانے ایک ساتھ «روشن ↔ بند» پلٹ جاتے ہیں',
+      'ہر ٹیپ پر یہی پانچ خانے بیک وقت پلٹتے ہیں، کوئی استثنا نہیں',
+      'پورا تختہ بجھ جائے تو لیول مکمل؛ حرکتیں ختم ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'לוח אורות בגודל 5×5; הקשה על משבצת מהפכת בין «דולק ↔ כבוי» אותה ואת ארבע המשבצות שמעליה, מתחתיה, משמאלה ומימינה',
+      'כל הקשה מהפכת את חמש המשבצות האלה בו-זמנית, בלי יוצא מן הכלל',
+      'כבו את כל האורות כדי לעבור את השלב; אם נגמרו הצעדים, הפסדתם'
     ]
   },
   'magnets': {
@@ -13980,6 +15960,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang board ay nahahati sa 8 pahalang na pares ng dalawang cell; ang bawat pares ay ang dalawang polo ng isang magnet.',
       'Ang bawat magnet ay kailangang may isang positibong polo + at isang negatibong polo -; hindi pwedeng pareho ang dalawang dulo.',
       'Ang mga numero sa pinakakanang kolum = bilang ng mga positibong polo sa hilerang iyon, at ang mga numero sa pinakamababang hilera = bilang ng mga positibong polo sa kolum na iyon.'
+    ],
+    fa: [
+      'تخته به ۸ جفت خانه افقی مجاور تقسیم شده و هر جفت دو سر یک آهنربا است',
+      'هر آهنربا باید یک سر قطب مثبت + و سر دیگر قطب منفی − داشته باشد؛ دو سر هم‌قطب ممکن نیست',
+      'اعداد ستون آخر برابر تعداد قطب‌های مثبت آن سطر و اعداد سطر آخر برابر تعداد قطب‌های مثبت آن ستون است'
+    ],
+    ur: [
+      'تختہ 8 افقی ملحقہ جوڑوں میں کاٹا گیا ہے، ہر جوڑا ایک مقناطیس کے دو سرے ہیں',
+      'ہر مقناطیس کا ایک سرا مثبت + اور دوسرا منفی − ہونا ضروری ہے، دونوں سرے ایک جیسے نہیں ہو سکتے',
+      'سب سے دائیں کالم کا نمبر = اس قطار میں مثبت سروں کی تعداد، سب سے نیچے والی قطار کا نمبر = اس کالم میں مثبت سروں کی تعداد'
+    ],
+    he: [
+      'הלוח מחולק ל־8 זוגות של משבצות צמודות בשורה, וכל זוג הוא שני הקצוות של מגנט אחד',
+      'בכל מגנט חייב להיות קוטב אחד חיובי + וקוטב אחד שלילי −, ואסור ששני הקצוות יהיו באותו קוטב',
+      'המספר בעמודה הימנית ביותר = מספר הקטבים החיוביים בשורה הזאת, והמספר בשורה התחתונה = מספר הקטבים החיוביים בעמודה הזאת'
     ]
   },
   'masyu': {
@@ -14094,6 +16089,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gumuhit ng isang saradong loop na hindi nagsasalubong at hindi naglalagpasan sa sarili, at dumadaan sa lahat ng bilog.',
       'Sa mga itim na bilog ⚫, kailangang lumiko ang loop (magkaibang direksyon ang dalawang katabing cell nito).',
       'Sa mga puting bilog ⚪, kailangang dumiretso ang loop (parehong linya ang dalawang katabing cell); pasado ka kapag sarado ang loop at natugunan ang lahat ng panuntunan ng bilog.'
+    ],
+    fa: [
+      'با یک حلقه بسته بدون تقاطع و بدون خودبرخورد از همه دایره‌ها عبور کنید',
+      'در دایره سیاه ⚫ مسیر باید بپیچد (دو خانه قبل و بعد در جهت عمود بر هم باشند)',
+      'در دایره سفید ⚪ مسیر باید مستقیم برود (دو خانه قبل و بعد روی یک خط باشند)؛ با بسته شدن حلقه و برقرار شدن قوانین همه دایره‌ها مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ایک ایسا بند چکر بنائیں جو کہیں نہ کٹے، نہ خود کو کاٹے، اور تمام دائروں سے گزرے',
+      '⚫ کالے دائرے پر مڑنا لازمی ہے (آگے پیچھے والے دو خانے اس کے عمودی رخوں میں ہوں)',
+      '⚪ سفید دائرے پر سیدھا چلنا لازمی ہے (آگے پیچھے والے دو خانے ایک ہی سیدھی لائن میں ہوں)؛ چکر بند ہو جائے اور تمام دائروں کے اصول پورے ہوں تو لیول مکمل'
+    ],
+    he: [
+      'העבירו לולאה סגורה אחת דרך כל העיגולים, בלי חציות ובלי הצטלבות עצמית',
+      'בעיגול השחור ⚫ חייבים לפנות (המשבצות שלפניו ואחריו מאונכות זו לזו)',
+      'בעיגול הלבן ⚪ חייבים להמשיך ישר (המשבצות שלפניו ואחריו באותו קו); סגרו את הלולאה כשכל כללי העיגולים מתקיימים כדי לעבור את השלב'
     ]
   },
   'math_maze': {
@@ -14208,6 +16218,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Maglakbay mula sa kaliwang sulok sa itaas hanggang sa kanang ibabang sulok 🏁, pataas, pababa, pakaliwa o pakanan lamang, at hindi na bumabalik sa mga nadaanan.',
       'Pinagsasama-sama ang mga digit ng lahat ng cell na dinadaanan.',
       'Pagdating sa dulo, ang kabuuang suma ng landas ay kailangang eksaktong katumbas ng target na numero; mabibigo ka kapag lumampas sa target sa kalagitnaan, naubos ang galaw, o nakarating sa dulo na mali ang suma.'
+    ],
+    fa: [
+      'از گوشه بالا-چپ به 🏁 گوشه پایین-راست بروید؛ فقط بالا، پایین، چپ و راست و بدون برگشت از مسیر قبلی',
+      'اعداد همه خانه‌هایی که رد می‌کنید با هم جمع می‌شوند',
+      'وقتی به مقصد رسیدید مجموع مسیر باید دقیقاً برابر عدد هدف باشد؛ رد شدن از هدف در میانه راه، تمام شدن حرکت‌ها یا رسیدن به مقصد با مجموع نادرست همه شکست است'
+    ],
+    ur: [
+      'اوپر بائیں کونے سے نیچے دائیں کونے 🏁 تک جائیں، صرف اوپر نیچے بائیں دائیں چل سکتے ہیں، واپس مڑ کر نہیں',
+      'جن خانوں سے گزریں گے ان کے نمبر سب جمع ہوتے جائیں گے',
+      'منزل پر پہنچتے وقت راستے کا کل مجموعہ بالکل ہدف عدد کے برابر ہونا چاہیے؛ درمیان میں حد سے بڑھ جائے، حرکتیں ختم ہو جائیں، یا منزل پر پہنچ کر مجموعہ غلط ہو تو ناکامی'
+    ],
+    he: [
+      'התחילו בפינה השמאלית העליונה והגיעו אל 🏁 בפינה הימנית התחתונה; מותר לנוע רק למעלה, למטה, שמאלה וימינה, ואסור לחזור על אותה משבצת',
+      'המספרים בכל המשבצות שעוברים בהם מחוברים יחד',
+      'בהגעה ליעד הסכום הכולל של המסלול חייב להיות שווה בדיוק למספר היעד; חריגה מעל היעד, ניצול כל הצעדים, או הגעה עם סכום שגוי — כולם הפסד'
     ]
   },
   'nurikabe': {
@@ -14322,6 +16347,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang bawat numero ay isang \'isla\', at ang bilang ng cell ng isla ay kailangang eksaktong katumbas ng numerong iyon.',
       'Ang iba pang cell ay ititim, at ang lahat ng itim na cell ay kailangang bumuo ng isang konektadong pader.',
       'Hindi pwedeng may buong 2×2 na bloke ng itim na cell sa pader; kapag umabot sa 3 ang hindi na mababawing maling galaw, mabibigo ka.'
+    ],
+    fa: [
+      'هر عدد یک «جزیره» است و تعداد خانه‌های جزیره باید دقیقاً برابر آن عدد باشد',
+      'بقیه خانه‌ها سیاه می‌شوند و همه خانه‌های سیاه باید یک دیوار یکپارچه بسازند',
+      'دیوار نباید هیچ بلوک ۲×۲ کاملاً سیاه داشته باشد؛ با ۳ اشتباه برگشت‌ناپذیر شکست می‌خورید'
+    ],
+    ur: [
+      'ہر نمبر ایک «جزیرے» کی بنیاد ہے، جزیرے کے خانوں کی تعداد بالکل اسی نمبر کے برابر ہونی چاہیے',
+      'باقی تمام خانے سیاہ کیے جائیں، تمام سیاہ خانوں کو مل کر ایک ہی دیوار بننی چاہیے',
+      'دیوار میں 2×2 کا پورا سیاہ ٹکڑا نہیں بن سکتا؛ ناقابلِ واپسی غلط چالیں 3 پوری ہوں تو ناکامی'
+    ],
+    he: [
+      'כל מספר הוא «אי», ומספר המשבצות באי חייב להיות שווה בדיוק למספר הזה',
+      'את שאר המשבצות משחירים, וכל המשבצות השחורות חייבות ליצור קיר מחובר אחד',
+      'בתוך הקיר אסור שייווצר ריבוע שחור שלם בגודל 2×2; 3 טעויות בלתי הפיכות גוררות הפסד'
     ]
   },
   'norinori': {
@@ -14436,6 +16476,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bawat rehiyon ay may eksaktong 2 itim na cell.',
       'Ang lahat ng itim na cell ay kailangang magpares-pares bilang domino (bawat pares ay magkatabi nang pahalang o patayo).',
       'Pasado ka kapag may tig-2 itim na cell ang 4 na rehiyon at nakapares lahat; kapag umabot sa 5 ang ilegal na paglalagay, mabibigo ka.'
+    ],
+    fa: [
+      'در هر ناحیه دقیقاً ۲ خانه سیاه گذاشته می‌شود',
+      'همه خانه‌های سیاه باید دوتا-دوتا دومینو بسازند (هر جفت افقی یا عمودی مجاور)',
+      'با ۲ خانه سیاه در هر ۴ ناحیه و جفت شدن همه خانه‌های سیاه مرحله را رد می‌کنید؛ با ۵ گذاشتن غیرقانونی شکست می‌خورید'
+    ],
+    ur: [
+      'ہر حصے میں بالکل 2 سیاہ خانے رکھیں',
+      'تمام سیاہ خانوں کو جوڑوں میں ڈومینو بننا ہے (ہر جوڑا افقی یا عمودی طور پر ملحقہ ہو)',
+      '4 حصوں میں 2، 2 سیاہ خانے ہوں اور تمام سیاہ خانے جوڑے بن جائیں تو لیول مکمل؛ 5 غلط چالیں پوری ہوں تو ناکامی'
+    ],
+    he: [
+      'בכל אזור מניחים בדיוק 2 משבצות שחורות',
+      'כל המשבצות השחורות חייבות להזדווג לדומינו (כל זוג צמוד אופקית או אנכית)',
+      '4 אזורים עם 2 משבצות שחורות בכל אחד, כשכל השחורות מזווגות — עברתם את השלב; 5 הצבות לא חוקיות גוררות הפסד'
     ]
   },
   'shikaku': {
@@ -14550,6 +16605,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hatiin ang buong board sa ilang rektanggulo.',
       'Ang bawat rektanggulo ay kailangang may eksaktong isang numero, at ang bilang ng cell nito ay katumbas ng numerong iyon.',
       'Pasado ka kapag natakpan ng mga legal na rektanggulo ang lahat ng 25 cell; kapag umabot sa 3 ang ilegal na pagtatangka, mabibigo ka.'
+    ],
+    fa: [
+      'کل تخته را به چند مستطیل تقسیم کنید',
+      'هر مستطیل باید دقیقاً یک عدد داشته باشد و تعداد خانه‌های مستطیل برابر آن عدد باشد',
+      'با پوشش کامل هر ۲۵ خانه با مستطیل‌های قانونی مرحله را رد می‌کنید؛ با ۳ تلاش غیرقانونی شکست می‌خورید'
+    ],
+    ur: [
+      'پورے تختے کو کئی مستطیلوں میں کاٹیں',
+      'ہر مستطیل میں بالکل ایک نمبر ہو، اور مستطیل کے خانوں کی تعداد اسی نمبر کے برابر ہو',
+      '25 خانے سب جائز مستطیلوں سے ڈھک جائیں تو لیول مکمل؛ 3 غلط کوششیں پوری ہوں تو ناکامی'
+    ],
+    he: [
+      'חתכו את הלוח כולו למלבנים',
+      'בכל מלבן צריך להיות בדיוק מספר אחד, ומספר המשבצות במלבן חייב להיות שווה למספר הזה',
+      'כסו את כל 25 המשבצות במלבנים חוקיים כדי לעבור את השלב; 3 ניסיונות לא חוקיים גוררים הפסד'
     ]
   },
   'alphabet_sudoku': {
@@ -14664,6 +16734,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 6×6 na board na gumagamit ng A~F kaysa numero, na may kahong 3 hilera × 2 kolum.',
       'Pindutin ang bakanteng kahon, pagkatapos ang titik A~F sa ibaba para punan ito; pindutin ang \'✕\' para burahin.',
       'Pasado ka kapag napuno ang lahat ng 36 na cell nang walang inuulit sa hilera, kolum at kahon; kapag umabot sa 5 ang mali, mabibigo ka.'
+    ],
+    fa: [
+      'تخته ۶×۶ با حروف A تا F به جای اعداد؛ هر جعبه ۳ سطر × ۲ ستون است',
+      'روی خانه خالی ضربه بزنید تا انتخاب شود، سپس حرف زیر آن را از A تا F بزنید؛ با «✕» پاک کنید',
+      'با پر شدن هر ۳۶ خانه بدون تکرار در سطرها، ستون‌ها و جعبه‌ها مرحله را رد می‌کنید؛ با ۵ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      '6×6 کا تختہ، ہندسوں کی جگہ A~F استعمال ہوتے ہیں، 3 قطاریں × 2 کالم کا ایک بلاک ہوتا ہے',
+      'خالی خانے پر ٹیپ کر کے منتخب کریں، پھر نیچے A~F میں سے ٹیپ کر کے بھریں؛ «✕» پر ٹیپ سے مٹائیں',
+      '36 خانے بھر جائیں اور قطار، کالم اور بلاک میں کوئی تکرار نہ ہو تو لیول مکمل؛ 5 غلطیاں پوری ہوں تو ناکامی'
+    ],
+    he: [
+      'לוח 6×6 שמשתמש באותיות A עד F במקום בספרות, כשאיזור הוא 3 שורות × 2 עמודות',
+      'הקישו על משבצת ריקה ואז על אות מתחתיה כדי למלא, או על «✕» כדי למחוק',
+      'מלאו את כל 36 המשבצות בלי חזרה באף שורה, עמודה או איזור כדי לעבור את השלב; 5 טעויות גוררות הפסד'
     ]
   },
   'bridges_all': {
@@ -14778,6 +16863,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mas malaking 7×7 na board na may 11 isla — pareho ang mga panuntunan ng \'Bridges\', mas siksik lang.',
       'Ang mga islang nasa parehong hilera o kolum lamang na walang ibang isla sa pagitan ang pwedeng pagkabit; hanggang 2 tulay sa pagitan ng dalawang isla, at hindi nagsasalubong ang mga tulay.',
       'Ang numero sa isla = bilang ng mga tulay na nakakabit dito; pasado ka kapag natugunan lahat at nakakabit-kabit ang lahat ng isla sa isang grupo.'
+    ],
+    fa: [
+      'تخته بزرگ ۷×۷ و ۱۱ جزیره؛ قوانین مثل «پل‌ها» است، فقط متراکم‌تر',
+      'فقط جزیره‌های هم‌سطر یا هم‌ستون که جزیره‌ای بینشان نیست می‌توانند وصل شوند؛ بین دو جزیره حداکثر ۲ پل و بدون تقاطع',
+      'عدد روی جزیره برابر تعداد پل‌های متصل به آن است؛ با برقرار شدن همه اعداد و متصل شدن همه جزیره‌ها به یک مجموعه مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '7×7 کا بڑا تختہ، 11 جزیرے، اصول «پل» والے ہی ہیں، بس زیادہ گنجان ہیں',
+      'صرف ایک ہی قطار یا کالم کے، جن کے درمیان کوئی اور جزیرہ نہ ہو، جڑ سکتے ہیں؛ دو جزیروں کے درمیان زیادہ سے زیادہ 2 پل، پل کٹتے نہیں',
+      'جزیرے پر لکھا نمبر = اس سے جڑنے والے پلوں کی تعداد؛ سب پورے ہوں اور تمام جزیرے ایک ہی ٹکڑے میں جڑ جائیں تو لیول مکمل'
+    ],
+    he: [
+      'לוח גדול בגודל 7×7 עם 11 איים; הכללים זהים ל«גשרים», רק צפופים יותר',
+      'אפשר לחבר רק איים באותה שורה או עמודה שביניהם אין אי אחר; בין שני איים לכל היותר 2 גשרים, והגשרים אינם מצטלבים',
+      'המספר שעל האי = מספר הגשרים המחוברים אליו; עמדו בכל הדרישות וחברו את כל האיים לרשת אחת כדי לעבור את השלב'
     ]
   },
   'fillomino': {
@@ -14892,6 +16992,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Punan ng numero ang lahat ng bakanteng cell.',
       'Ang konektadong bloke ng magkakaparehong numero ay kailangang may eksaktong bilang ng cell na katumbas ng numerong iyon.',
       'Halimbawa, ang numerong 4 ay maaari lamang lumitaw sa isang blokeng may 4 na konektadong cell.'
+    ],
+    fa: [
+      'همه خانه‌های خالی را با عدد پر کنید',
+      'بلوک متصل از اعداد یکسان باید دقیقاً همان تعداد خانه داشته باشد که عدد نشان می‌دهد',
+      'مثلاً عدد ۴ فقط می‌تواند در بلوکی از ۴ خانه متصل ظاهر شود'
+    ],
+    ur: [
+      'تمام خالی خانوں میں نمبر بھریں',
+      'ایک ہی نمبر کے جڑے ہوئے ٹکڑے کے خانوں کی تعداد بالکل اسی نمبر کے برابر ہونی چاہیے',
+      'مثلاً نمبر 4 صرف 4 جڑے خانوں والے ٹکڑے میں آ سکتا ہے'
+    ],
+    he: [
+      'מלאו את כל המשבצות הריקות במספרים',
+      'בכל אזור מחובר של אותו מספר, מספר המשבצות חייב להיות שווה בדיוק למספר הזה',
+      'למשל, הספרה 4 יכולה להופיע רק באזור של 4 משבצות מחוברות'
     ]
   },
   'hitori_all': {
@@ -15006,6 +17121,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang 8×8 na advanced na bersyon ng Hitori, na may parehong panuntunan ng 5×5.',
       'Pagkatapos itim, ang mga natitirang puting numero sa bawat hilera at kolum ay hindi nag-uulit.',
       'Hindi pwedeng magkatabi ang mga itim na cell sa pataas, pababa, kaliwa o kanan, at kailangang magkakabit-kabit ang lahat ng puting cell.'
+    ],
+    fa: [
+      'نسخه پیشرفته ۸×۸ بازی هیتوری با همان قوانین تخته ۵×۵',
+      'پس از سیاه کردن، اعداد سیاه‌نشده در هر سطر و ستون نباید تکراری باشند',
+      'خانه‌های سیاه نباید از بالا/پایین/چپ/راست مجاور هم باشند و همه خانه‌های سفید باید به هم متصل باشند'
+    ],
+    ur: [
+      '8×8 پر ہیتوری کا ایڈوانس ورژن، اصول 5×5 والے ہی ہیں',
+      'سیاہ کرنے کے بعد ہر قطار اور کالم میں غیر سیاہ نمبر دہرائے نہیں جاتے',
+      'سیاہ خانے اوپر نیچے بائیں دائیں نہیں لگ سکتے، اور تمام سفید خانے ایک ہی ٹکڑے میں جڑے ہوں'
+    ],
+    he: [
+      'גרסה מתקדמת בגודל 8×8 של חידת היטורי, עם אותם כללים כמו בלוח 5×5',
+      'אחרי ההשחרה, המספרים שלא הושחרו בכל שורה ובכל עמודה אינם חוזרים על עצמם',
+      'משבצות שחורות אינן יכולות לגעת זו בזו למעלה/למטה/שמאלה/ימינה, וכל המשבצות הלבנות חייבות להיות מחוברות לאזור אחד'
     ]
   },
   'math_path': {
@@ -15120,6 +17250,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa isang 4×4 na grid ay may mga numero o operator (+ - ×).',
       'Magsimula sa kahit anong cell at pindutin nang sunud-sunod ang mga katabing cell para makabuo ng landas.',
       'Ang landas ay kailangang magpalitan nang mahigpit: numero → operator → numero → … → numero.'
+    ],
+    fa: [
+      'در خانه‌های شبکه ۴×۴ عدد یا عملگر (+ − ×) قرار دارد',
+      'از هر خانه‌ای شروع کنید و با ضربه زدن پشت سر هم روی خانه‌های مجاور یک مسیر بسازید',
+      'مسیر باید به‌صورت «عدد → عملگر → عدد → ... → عدد» یکی در میان باشد'
+    ],
+    ur: [
+      '4×4 کے خانوں میں نمبر یا علامتیں (+ − ×) ہیں',
+      'کسی بھی خانے سے شروع کریں اور ملحقہ خانوں پر باری باری ٹیپ کر کے راستہ بنائیں',
+      'راستہ «نمبر → علامت → نمبر → … → نمبر» کی طرح باری باری ہونا لازمی ہے'
+    ],
+    he: [
+      'בלוח 4×4 יש מספרים או פעולות חשבון (+ − ×)',
+      'התחילו מכל משבצת שהיא והקישו על משבצות סמוכות זו אחר זו כדי לבנות מסלול',
+      'המסלול חייב להיות לפי הסדר המתחלף «מספר → פעולה → מספר → … → מספר»'
     ]
   },
   'nonogram': {
@@ -15234,6 +17379,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '5×5 na grid na may mga numerong clue sa unahan ng mga hilera at kolum.',
       'Ang clue ay nagpapakita ng haba ng sunud-sunod na itim na cell sa hilera o kolum na iyon (halimbawa ang \'2 1\' = 2 cell muna, pagkatapos may pagitan, tapos 1 cell).',
       'Pasado ka kapag natugunan ang lahat ng clue sa hilera at kolum at nabuo ang larawan; kapag umabot sa 3 ang maling pagkukulay, mabibigo ka.'
+    ],
+    fa: [
+      'شبکه ۵×۵ که ابتدای سطرها و ستون‌ها راهنمای عددی داده شده است',
+      'راهنما طول بخش‌های سیاه پشت سر هم در آن سطر/ستون را نشان می‌دهد (مثلاً «۲ ۱» یعنی اول ۲ خانه سیاه، یک فاصله، بعد ۱ خانه)',
+      'با برقرار شدن همه راهنماهای سطر و ستون و شکل گرفتن تصویر مرحله را رد می‌کنید؛ با ۳ پر کردن اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      '5×5 کے خانے، قطار اور کالم کے شروع میں نمبروں کے اشارے دیے ہیں',
+      'اشارہ اس قطار یا کالم میں سیاہ خانوں کے مسلسل ٹکڑوں کی لمبائی بتاتا ہے (مثلاً «2 1» = پہلے 2 خانے سیاہ، پھر وقفہ، پھر 1 خانہ)',
+      'قطار اور کالم کے تمام اشارے پورے ہوں اور تصویر بن جائے تو لیول مکمل؛ 3 غلط خانے بھر دیے تو ناکامی'
+    ],
+    he: [
+      'לוח 5×5 עם רמזים מספריים בראש כל עמודה ובתחילת כל שורה',
+      'הרמז מציין את אורכי הקטעים הרצופים שצריך להשחיר באותה שורה או עמודה (למשל «2 1» = קודם 2 משבצות שחורות, רווח, ואז משבצת אחת)',
+      'ספקו את כל הרמזים של השורות והעמודות וציירו את התמונה כדי לעבור את השלב; 3 השחרות שגויות גוררות הפסד'
     ]
   },
   'path_finder': {
@@ -15348,6 +17508,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '7×7 na maze — maglakbay mula sa kaliwang sulok sa itaas hanggang sa kanang ibabang sulok.',
       'Pindutin ang mga katabing cell para gumalaw nang hakbang-hakbang.',
       'Pasado ka kapag nakarating sa dulo; kapag lumampas sa limitasyon ng galaw, mabibigo ka.'
+    ],
+    fa: [
+      'ماز ۷×۷؛ از گوشه بالا-چپ به گوشه پایین-راست بروید',
+      'با ضربه زدن روی خانه‌های مجاور قدم به قدم حرکت کنید',
+      'با رسیدن به مقصد مرحله را رد می‌کنید؛ اگر حرکت‌ها از سقف بیشتر شود شکست می‌خورید'
+    ],
+    ur: [
+      '7×7 کی بھول بھلیاں، اوپر بائیں کونے سے نیچے دائیں کونے تک جانا ہے',
+      'ملحقہ خانوں پر ٹیپ کر کے ایک ایک قدم آگے بڑھیں',
+      'منزل پر پہنچ جائیں تو لیول مکمل؛ حرکتیں حد سے بڑھ جائیں تو ناکامی'
+    ],
+    he: [
+      'מבוך בגודל 7×7; עברו מהפינה השמאלית העליונה אל הפינה הימנית התחתונה',
+      'הקישו על משבצות סמוכות כדי לנוע צעד אחר צעד',
+      'הגיעו ליעד כדי לעבור את השלב; אם חרגתם ממגבלת הצעדים, הפסדתם'
     ]
   },
   'path_intersect': {
@@ -15462,6 +17637,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May 4 na pares ng magkaparehong kulay na dulong punto sa isang 5×5 na board.',
       'Ikonekta ng linya ang dalawang dulo ng bawat pares.',
       'Hindi pwedeng magbahagi ng cell ang mga linya (hindi pwedeng magsalubong); pasado ka kapag nakakabit lahat ng 4 na pares.'
+    ],
+    fa: [
+      'روی تخته ۵×۵ چهار جفت نقطه هم‌رنگ وجود دارد',
+      'دو سر هر جفت را با یک خط به هم وصل کنید',
+      'خط‌ها نباید خانه مشترک داشته باشند (نباید هم را قطع کنند)؛ با وصل شدن هر ۴ جفت مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '5×5 کے تختے پر ایک ہی رنگ کے 4 جوڑے سرے ہیں',
+      'ہر جوڑے کے دونوں سروں کو لکیر سے جوڑیں',
+      'لکیریں ایک ہی خانہ شیئر نہیں کر سکتیں (ایک دوسرے کو کاٹ نہیں سکتیں)، چاروں جوڑے جڑ جائیں تو لیول مکمل'
+    ],
+    he: [
+      'על לוח 5×5 יש 4 זוגות של נקודות קצה באותו צבע',
+      'חברו כל זוג קצוות בקו',
+      'הקווים אינם רשאים לחלוק משבצת (אסור שיחצו זה את זה); חברו את כל 4 הזוגות כדי לעבור את השלב'
     ]
   },
   'pipes': {
@@ -15576,6 +17766,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mga tubo sa 5×5 na grid — ang pagpindot sa isang cell ay nagpapaikot nito nang 90°.',
       'Ang layunin ay pagdugtungin ang lahat ng koneksyon.',
       'Pasado ka kapag nagkatugma-tugma ang lahat ng bukasan nang walang tumagas na tubig; kapag naubos ang galaw, mabibigo ka.'
+    ],
+    fa: [
+      'شبکه لوله ۵×۵؛ ضربه زدن روی هر خانه آن را ۹۰ درجه می‌چرخاند',
+      'هدف این است که همه اتصال‌ها به هم جفت شوند',
+      'با جفت شدن دوتا-دوتای همه دهانه‌ها بدون نشتی مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود شکست می‌خورید'
+    ],
+    ur: [
+      '5×5 کے پائپ، خانے پر ٹیپ کرنے سے وہ 90° گھوم جاتا ہے',
+      'مقصد تمام جوڑ آپس میں ملا دینا ہے',
+      'تمام کھلے سرے جوڑوں میں بالکل مل جائیں اور پانی نہ لیک ہو تو لیول مکمل؛ حرکتیں ختم ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'רשת צינורות בגודל 5×5; הקשה על משבצת מסובבת אותה ב־90°',
+      'המטרה היא לחבר את כל המחברים',
+      'כל פתח צריך להתחבר לבן זוגו בלי דליפה כדי לעבור את השלב; אם נגמרו הצעדים, הפסדתם'
     ]
   },
   'skyscrapers': {
@@ -15690,6 +17895,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 4×4 na board kung saan ang bawat hilera at kolum ay kailangang punan ng 1~4 nang walang inuulit.',
       'Ang mga numero sa labas ng board ay bilang ng mga gusaling nakikita mula sa direksyong iyon (natatakpan ng matataas ang mabababa).',
       'Pasado ka kapag wasto ang Latin square at tama ang lahat ng clue sa apat na gilid; kapag umabot sa 5 ang mali, mabibigo ka.'
+    ],
+    fa: [
+      'تخته ۴×۴ که هر سطر و ستون باید با ۱ تا ۴ بدون تکرار پر شود',
+      'اعداد بیرون تخته تعداد ساختمان‌هایی است که از آن جهت دیده می‌شوند (ساختمان بلندتر کوتاه‌ترها را می‌پوشاند)',
+      'با معتبر بودن مربع لاتین و درست بودن همه راهنماهای چهار طرف مرحله را رد می‌کنید؛ با ۵ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      '4×4 کا تختہ، ہر قطار اور ہر کالم میں 1~4 بغیر دہرائے بھرنا ہے',
+      'تختے سے باہر لکھے نمبر بتاتے ہیں کہ اس طرف سے دیکھنے پر کتنی عمارتیں نظر آتی ہیں (اونچی چھوٹی کو چھپا دیتی ہے)',
+      'لاطینی مربع درست ہو اور چاروں طرف کے اشارے بالکل درست ہوں تو لیول مکمل؛ 5 غلط چالیں ہوں تو ناکامی'
+    ],
+    he: [
+      'לוח 4×4; בכל שורה ובכל עמודה ממלאים 1 עד 4 בלי חזרות',
+      'המספרים שמחוץ ללוח מציינים כמה בניינים רואים מכיוון זה (בניין גבוה מסתיר נמוך ממנו)',
+      'ריבוע לטיני תקין וכל הרמזים בארבע הצלעות נכונים — עברתם את השלב; 5 טעויות גוררות הפסד'
     ]
   },
   'slide_puzzle': {
@@ -15804,6 +18024,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '3×3 na sliding puzzle: hinalo ang 1~8, at bakante ang kanang ibabang sulok.',
       'Pindutin ang tile na katabi ng bakanteng puwesto para i-slide ito sa espasyo.',
       'Pasado ka kapag maayos na ang 1~8 sa pagkakasunod-sunod; kapag naubos ang galaw, mabibigo ka.'
+    ],
+    fa: [
+      'پازل جابه‌جایی ۳×۳ با کاشی‌های ۱ تا ۸ به‌هم‌ریخته و گوشه پایین-راست خالی',
+      'روی کاشی کنار خانه خالی ضربه بزنید تا به داخل خانه خالی بلغزد',
+      'با مرتب شدن ۱ تا ۸ به ترتیب مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود شکست می‌خورید'
+    ],
+    ur: [
+      '3×3 کا آٹھ عددی کھیل، 1~8 بکھرے ہوئے، نیچے دائیں کونا خالی',
+      'خالی جگہ کے ساتھ والی ٹائل پر ٹیپ کریں تو وہ خالی خانے میں سرک جاتی ہے',
+      '1~8 ترتیب سے اپنی جگہ پہنچ جائیں تو لیول مکمل؛ حرکتیں ختم ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'חידת הזזה בגודל 3×3 עם המספרים 1 עד 8 מעורבבים, והפינה הימנית התחתונה ריקה',
+      'הקישו על אריח הסמוך למשבצת הריקה כדי להחליק אותו לתוכה',
+      'החזירו את המספרים 1 עד 8 לסדר שלהם כדי לעבור את השלב; אם נגמרו הצעדים, הפסדתם'
     ]
   },
   'slitherlink': {
@@ -15918,6 +18153,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gumuhit ng mga linya sa mga gilid ng cell sa 5×5 na board para makabuo ng isang saradong loop.',
       'Ang numero sa loob ng isang cell = ilan sa apat na gilid nito ang may linya.',
       'Pasado ka kapag tama lahat ng clue, sarado ang loop at isa lang ang singsing.'
+    ],
+    fa: [
+      'روی تخته ۵×۵ روی لبه خانه‌ها خط بکشید تا یک حلقه بسته بسازید',
+      'عدد داخل هر خانه برابر تعداد لبه‌هایی از چهار لبه آن خانه است که خط دارند',
+      'با درست بودن همه راهنماها، بسته شدن حلقه و وجود تنها یک حلقه مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '5×5 کے تختے پر خانوں کے کناروں پر لکیریں کھینچ کر ایک بند چکر بنائیں',
+      'ہر خانے میں لکھا نمبر = اس خانے کے چار کناروں میں سے کتنے کناروں پر لکیر ہے',
+      'تمام اشارے درست ہوں، چکر بند ہو اور صرف ایک ہی حلقہ ہو تو لیول مکمل'
+    ],
+    he: [
+      'על לוח 5×5 משרטטים קווים לאורך צלעות המשבצות ויוצרים לולאה סגורה אחת',
+      'המספר בכל משבצת = מספר הצלעות המסומנות מתוך ארבע צלעותיה',
+      'כל הרמזים נכונים והלולאה סגורה ויחידה — עברתם את השלב'
     ]
   },
   'sudoku': {
@@ -16032,6 +18282,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '9×9 na sudoku — bawat hilera at kolum ay kailangang may 1~9 nang walang inuulit.',
       'Ang 3×3 ay isang kahon, at ang bawat kahon ay kailangang may 1~9 nang isang beses bawat isa.',
       'Pasado ka kapag napuno ang board nang walang kontra sa hilera, kolum o kahon.'
+    ],
+    fa: [
+      'سودوکوی کلاسیک ۹×۹؛ هر سطر و ستون باید ۱ تا ۹ را بدون تکرار داشته باشد',
+      'هر ۳×۳ یک جعبه است و هر جعبه هم باید ۱ تا ۹ را یک بار داشته باشد',
+      'با پر شدن کامل و نداشتن تضاد در سطرها، ستون‌ها و جعبه‌ها مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '9×9 کا سوڈوکو، ہر قطار اور ہر کالم میں 1~9 بغیر دہرائے آنا چاہیے',
+      '3×3 کا ایک بلاک ہوتا ہے، ہر بلاک میں بھی 1~9 ایک ایک بار',
+      'تختہ بھر جائے اور قطار، کالم، بلاک کہیں ٹکراؤ نہ ہو تو لیول مکمل'
+    ],
+    he: [
+      'סודוקו קלאסי בגודל 9×9; בכל שורה ובכל עמודה חייבים להופיע המספרים 1 עד 9 בלי חזרות',
+      'כל אזור בגודל 3×3 חייב גם הוא להכיל את 1 עד 9 פעם אחת כל אחד',
+      'מלאו את הלוח בלי התנגשויות באף שורה, עמודה או אזור כדי לעבור את השלב'
     ]
   },
   'sum_snake': {
@@ -16146,6 +18411,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May isang ahas sa 4×4 na board na nagsisimula sa ulo nito at umuusad sa mga katabing cell.',
       'Pinagsasama-sama ang mga numero sa landas.',
       'Pasado ka kapag eksaktong katumbas ng target ang suma; kapag lumampas sa target, sasabog ito at mabibigo ka (positibo lahat ng numero, kaya pwedeng bumalik lang).'
+    ],
+    fa: [
+      'روی تخته ۴×۴ ماری هست که از سر آن شروع می‌شود و در خانه‌های مجاور امتداد می‌یابد',
+      'اعداد مسیر با هم جمع می‌شوند',
+      'اگر مجموع دقیقاً برابر هدف شود مرحله را رد می‌کنید؛ اگر از هدف رد شوید می‌ترکد و شکست می‌خورید (اعداد همه مثبت‌اند و فقط می‌توانید عقب برگردید)'
+    ],
+    ur: [
+      '4×4 کے تختے پر ایک سانپ ہے، سانپ کے سر سے شروع ہو کر ملحقہ خانوں میں پھیلتا ہے',
+      'راستے میں آنے والے نمبر جمع ہوتے جاتے ہیں',
+      'مجموعہ بالکل ہدف کے برابر ہو جائے تو لیول مکمل؛ ہدف سے بڑھ جائے تو پھٹ کر ناکام (نمبر سب مثبت ہیں، صرف پیچھے ہٹ سکتے ہیں)'
+    ],
+    he: [
+      'על לוח 4×4 יש נחש שמתחיל בראשו ומתארך דרך משבצות סמוכות',
+      'המספרים לאורך המסלול מחוברים זה לזה',
+      'הגיעו בדיוק לסכום היעד כדי לעבור את השלב; אם עברתם את היעד הנחש מתפוצץ (כל המספרים חיוביים ואפשר רק לסגת)'
     ]
   },
   'tangle_fix': {
@@ -16260,6 +18540,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Anim na node na nakaayos sa isang hilera, na may maraming linyang nagsasalubong.',
       'Pindutin ang dalawang node para magpalitan sila ng puwesto.',
       'Pasado ka kapag naging 0 ang bilang ng salubong; kapag naubos ang galaw at may salubong pa, mabibigo ka.'
+    ],
+    fa: [
+      'شش گره در یک ردیف قرار دارند و خطوط زیادی بینشان یکدیگر را قطع می‌کنند',
+      'با ضربه زدن روی دو گره جای آن‌ها عوض می‌شود',
+      'با رساندن تعداد تقاطع‌ها به ۰ مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود و هنوز تقاطعی باشد شکست می‌خورید'
+    ],
+    ur: [
+      'چھ نوڈ ایک قطار میں ہیں، درمیان میں بہت سی لکیریں ایک دوسرے کو کاٹتی ہیں',
+      'دو نوڈوں پر ٹیپ کریں تو وہ اپنی جگہیں بدل لیتے ہیں',
+      'تقاطع کی تعداد 0 تک لے آئیں تو لیول مکمل؛ حرکتیں ختم ہو جائیں اور کوئی تقاطع باقی ہو تو ناکامی'
+    ],
+    he: [
+      'שישה צמתים בשורה אחת, וביניהם קווים רבים שמצטלבים',
+      'הקישו על שני צמתים כדי להחליף ביניהם מקומות',
+      'הפחיתו את מספר ההצטלבויות ל־0 כדי לעבור את השלב; אם נגמרו הצעדים ונשארו הצטלבויות, הפסדתם'
     ]
   },
   'tapa': {
@@ -16374,6 +18669,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Itim ang ilang cell sa isang 5×5 na board.',
       'Sa 8 kapitbahay ng bawat cell na may numero, ang mga itim na cell ay kailangang bumuo ng mga segment ayon sa mga digit (halimbawa ang \'1 2\' = isang segment na 1 cell, pagitan, tapos isang segment na 2 cell).',
       'Kailangang konektado ang mga itim na cell, walang 2×2 na itim na bloke, at hindi itim ang mga cell na may numero; kapag umabot sa zero ang 180-segundong timer, mabibigo ka.'
+    ],
+    fa: [
+      'تخته ۵×۵؛ بعضی خانه‌ها را سیاه کنید',
+      'در همسایگی هشت‌تایی هر خانه عدددار، خانه‌های سیاه باید به تعداد ارقام آن عدد رشته‌های پشت سر هم بسازند (مثلاً «۱ ۲» یعنی یک رشته ۱ خانه‌ای، یک فاصله، بعد یک رشته ۲ خانه‌ای)',
+      'خانه‌های سیاه باید یکپارچه باشند، بلوک سیاه ۲×۲ مجاز نیست و خانه‌های عدددار را نمی‌توان سیاه کرد؛ اگر شمارش معکوس ۱۸۰ ثانیه به صفر برسد شکست می‌خورید'
+    ],
+    ur: [
+      '5×5 کا تختہ، کچھ خانے سیاہ کریں',
+      'ہر نمبر والے خانے کے آٹھ پڑوسی خانوں میں سیاہ خانے نمبر کے مطابق مسلسل ٹکڑوں کی تعداد میں ہوں (مثلاً «1 2» = ایک ٹکڑا 1 خانے کا، وقفہ، پھر ایک ٹکڑا 2 خانوں کا)',
+      'سیاہ خانے مل کر ایک ہی ٹکڑا بنائیں، 2×2 کا سیاہ بلاک نہ بنے، نمبر والا خانہ خود سیاہ نہیں ہو سکتا؛ 180 سیکنڈ کا الٹا وقت ختم ہو جائے تو ناکامی'
+    ],
+    he: [
+      'על לוח 5×5 משחירים כמה משבצות',
+      'סביב כל משבצת רמז, המשבצות השחורות צריכות ליצור קטעים רצופים לפי הספרות (למשל «1 2» = קטע של משבצת אחת, רווח, ואז קטע של 2 משבצות)',
+      'המשבצות השחורות חייבות להיות מחוברות לאזור אחד ואסור שייווצר ריבוע שחור 2×2; משבצת הרמז עצמה אינה נצבעת; אם טיימר 180 השניות מגיע לאפס, הפסדתם'
     ]
   },
   'tenner_grid': {
@@ -16488,6 +18798,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang board ay 7×7 / 10×10 / 13×13 depende sa antas ng hirap; bawat hilera at kolum ay kailangang may 0 hanggang N-1 nang isang beses bawat isa.',
       'Pindutin ang bakanteng kahon, pagkatapos ang numero sa keypad para punan ito; ang muling pagpindot sa parehong numero ay nagbubura.',
       'Normal: pasado ka kapag napuno ang lahat ng cell ng board na ito nang walang kontra; kapag umabot sa 3 ang kontra, mabibigo ka (hindi natatanggap ang numerong may kontra); nagbabago ang bilang ng puzzle at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'تخته بسته به سطح دشواری ۷×۷ / ۱۰×۱۰ / ۱۳×۱۳ است؛ هر سطر و ستون باید ۰ تا N-۱ را دقیقاً یک بار داشته باشد',
+      'روی خانه خالی ضربه بزنید تا انتخاب شود، سپس عدد را از صفحه‌کلید عددی بزنید؛ ضربه دوباره روی همان عدد آن را پاک می‌کند',
+      'سطح متوسط: با پر کردن همه خانه‌های این تخته بدون تضاد مرحله را رد می‌کنید؛ با ۳ تضاد شکست می‌خورید (عدد دارای تضاد گذاشته نمی‌شود)؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'تختہ مشکل کی سطح کے مطابق 7×7 / 10×10 / 13×13 ہے؛ ہر قطار اور ہر کالم میں 0 سے N-1 تک ہر عدد ایک بار آنا چاہیے',
+      'خالی خانے پر ٹیپ کر کے منتخب کریں، پھر نمبر پیڈ سے بھریں؛ وہی نمبر دوبارہ ٹیپ کریں تو مٹ جاتا ہے',
+      'درمیانہ سطح: اس تختے کے تمام خانے بغیر کسی ٹکراؤ کے بھر جائیں تو لیول مکمل؛ 3 ٹکراؤ پورے ہوں تو ناکامی (ٹکرانے والا نمبر بیٹھتا ہی نہیں)؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'גודל הלוח משתנה לפי רמת הקושי: 7×7 / 10×10 / 13×13; בכל שורה ובכל עמודה חייבים להופיע המספרים 0 עד N-1 פעם אחת כל אחד',
+      'הקישו על משבצת ריקה ואז על ספרה במקלדת כדי למלא; הקשה נוספת על אותה ספרה מוחקת',
+      'ברמה הבינונית: מלאו את כל המשבצות של הלוח בלי התנגשויות כדי לעבור את השלב; 3 התנגשויות גוררות הפסד (ספרה מתנגשת לא נרשמת בלוח); מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'tents_and_trees': {
@@ -16602,6 +18927,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa isang 6×6 na board, bawat puno ay kailangang may eksaktong isang tent sa tabi.',
       'Hindi pwedeng magkatabi ang mga tent — kahit pataas, pababa, pakaliwa, pakanan o pahilis.',
       'Ang mga numero sa gilid ng hilera at kolum ay ang kabuuang bilang ng tent sa hilerang o kolum na iyon; pasado ka kapag natugunan lahat, at kapag 3 beses na ilegal ang paglalagay, mabibigo ka.'
+    ],
+    fa: [
+      'روی تخته ۶×۶ کنار هر درخت باید دقیقاً یک چادر گذاشته شود',
+      'چادرها نباید مجاور هم باشند؛ نه بالا/پایین/چپ/راست و نه مورب',
+      'اعداد کنار سطرها و ستون‌ها تعداد کل چادرهای آن سطر/ستون است؛ با برقرار شدن همه شرط‌ها مرحله را رد می‌کنید؛ با ۳ گذاشتن غیرقانونی شکست می‌خورید'
+    ],
+    ur: [
+      '6×6 کے تختے پر ہر درخت کے ساتھ بالکل ایک خیمہ رکھنا ہے',
+      'خیمے ایک دوسرے سے نہیں لگ سکتے — اوپر نیچے بائیں دائیں اور ترچھ خانے بھی نہیں',
+      'قطار اور کالم کے کنارے لکھا نمبر اس قطار یا کالم میں خیموں کی کل تعداد ہے؛ سب پورے ہوں تو لیول مکمل، 3 غلط ترتیبیں ہوں تو ناکامی'
+    ],
+    he: [
+      'על לוח 6×6 צריך להציב ליד כל עץ בדיוק אוהל אחד',
+      'אוהלים אינם יכולים להיות סמוכים זה לזה — לא למעלה/למטה/שמאלה/ימינה וגם לא באלכסון',
+      'המספרים בצדי השורות והעמודות הם סך האוהלים באותה שורה או עמודה; מלאו את כל הדרישות כדי לעבור את השלב; 3 הצבות לא חוקיות גוררות הפסד'
     ]
   },
   'water_sort': {
@@ -16716,6 +19056,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang mga kulay sa mga test tube ay nakapatong-patong.',
       'Pindutin ang isang test tube para piliin ito, pagkatapos ang isa pa para ibuhos ang pinakataas na layer (tumatanggap lang kung parehong kulay o bakanteng tube).',
       'Pasado ka kapag isang kulay na lang ang laman ng bawat test tube; kapag wala nang magalaw kahit isang hakbang, mabibigo ka.'
+    ],
+    fa: [
+      'مایع‌های رنگی لایه لایه داخل لوله‌های آزمایش روی هم قرار گرفته‌اند',
+      'روی یک لوله ضربه بزنید تا انتخاب شود، سپس روی لوله دیگر بزنید تا لایه بالایی به آن ریخته شود (فقط روی رنگ یکسان یا لوله خالی پذیرفته می‌شود)',
+      'وقتی هر لوله فقط یک رنگ داشته باشد مرحله را رد می‌کنید؛ اگر هیچ حرکتی ممکن نباشد شکست می‌خورید'
+    ],
+    ur: [
+      'ٹیسٹ ٹیوبوں میں رنگ تہہ در تہہ جمے ہیں',
+      'ایک ٹیوب پر ٹیپ کر کے منتخب کریں، پھر دوسری پر ٹیپ کر کے سب سے اوپر والی تہہ ادھر انڈیل دیں (صرف اسی رنگ یا خالی ٹیوب میں جائے گی)',
+      'ہر ٹیوب میں صرف ایک رنگ بچ جائے تو لیول مکمل؛ کوئی چال نہ چلے تو ناکامی'
+    ],
+    he: [
+      'במבחנות השכבות של צבע מסודרות זו על גבי זו',
+      'הקישו על מבחנה אחת כדי לבחור אותה, ואז על מבחנה אחרת כדי לשפוך את השכבה העליונה אליה (רק על אותו צבע או למבחנה ריקה)',
+      'הגיעו למצב שבו בכל מבחנה נותר צבע אחד בלבד כדי לעבור את השלב; אם אין שום מהלך אפשרי, הפסדתם'
     ]
   },
   'yajilin': {
@@ -16830,6 +19185,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin ang mga puting cell para itim ang mga ito.',
       'Hindi pwedeng kanselahin ang mga clue cell na may palaso; sinasabi ng bawat isa kung ilang itim na cell ang nasa direksyong iyon.',
       'Pasado ka kapag nagawa ang lahat ng 4 na puzzle bilang mga valid na loop.'
+    ],
+    fa: [
+      'روی خانه‌های سفید ضربه بزنید تا سیاه شوند',
+      'خانه‌های راهنمای فلش‌دار قابل لغو نیستند؛ هر فلش می‌گوید در آن جهت چند خانه سیاه وجود دارد',
+      'با حل شدن هر ۴ سؤال به‌صورت حلقه قانونی مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'سفید خانے پر ٹیپ کر کے اسے سیاہ کریں',
+      'تیر والے اشارے خانے کو منسوخ نہیں کیا جا سکتا، وہ بتاتا ہے کہ اس سمت میں کتنے سیاہ خانے ہیں',
+      'چاروں پہیلیاں جائز حلقے کی صورت میں مکمل کریں تو لیول مکمل'
+    ],
+    he: [
+      'הקישו על משבצת לבנה כדי להשחיר אותה',
+      'משבצות הרמז עם החצים אינן ניתנות לביטול; כל אחת אומרת כמה משבצות שחורות יש בכיוון שאליו החץ מצביע',
+      'השלימו את כל 4 החידות כלולאות חוקיות כדי לעבור את השלב'
     ]
   },
   'algebraic_balance': {
@@ -16944,6 +19314,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na one-variable linear equation sa screen, na may anyong a·x + b = c (pwedeng may minus din).',
       'Pindutin ang solusyon ng x mula sa 4 na kandidatong halaga.',
       'Normal: 10 tanong sa kabuuan, pasado ka kapag 7 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'روی صفحه یک معادله درجه اول با یک مجهول به شکل a·x + b = c ظاهر می‌شود (ممکن است علامت منفی هم داشته باشد)',
+      'از میان ۴ مقدار نامزد، جواب x را ضربه بزنید',
+      'سطح متوسط: در مجموع ۱۰ سؤال؛ با ۷ پاسخ درست یا بیشتر مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'اسکرین پر ایک یک متغیر خطی مساوات آتی ہے، شکل a·x + b = c (منفی علامت بھی آ سکتی ہے)',
+      '4 ممکنہ قدروں میں سے x کا حل ٹیپ کریں',
+      'درمیانہ سطح: کل 10 سوال، 7 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'על המסך מופיעה משוואה ליניארית בנעלם אחד, בצורה a·x + b = c (גם סימן מינוס יכול להופיע)',
+      'פתרו את המשוואה ומצאו את x מבין 4 ערכים מוצעים',
+      'ברמה הבינונית: 10 שאלות בסך הכול, ועוברים עם 7 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'arithmetic_chain': {
@@ -17058,6 +19443,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Magsimula sa isang panimulang numero at pindutin ang mga operator nang sunud-sunod, hanggang 4 na hakbang.',
       'Bawat operator na pipindutin ay binabago nang isang beses ang kasalukuyang numero.',
       'Normal: gawing eksaktong target na numero ang resulta; pasado ka kapag natapos ang 4 sa 5 antas; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'از یک عدد شروع کنید و پشت سر هم عملگرها را ضربه بزنید، حداکثر ۴ قدم',
+      'با هر عملگری که ضربه می‌زنید، عدد فعلی یک بار بر اساس آن تغییر می‌کند',
+      'سطح متوسط: کاری کنید نتیجه دقیقاً روی عدد هدف بنشیند؛ با رد کردن ۴ مرحله از ۵ مرحله قبول می‌شوید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'ایک ابتدائی عدد سے شروع کریں اور باری باری علامتیں ٹیپ کریں، زیادہ سے زیادہ 4 قدم',
+      'ہر علامت پر ٹیپ کرتے ہی موجودہ عدد اسی حساب سے بدل جاتا ہے',
+      'درمیانہ سطح: نتیجہ بالکل ہدف عدد پر پہنچائیں؛ 5 میں سے 4 لیول پاس کریں تو لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מתחילים ממספר התחלתי ומקישים על פעולות חשבון זו אחר זו, לכל היותר 4 צעדים',
+      'כל הקשה על פעולה משנה את המספר הנוכחי לפי אותה פעולה',
+      'ברמה הבינונית: הגיעו בדיוק אל מספר היעד; עברו 4 שלבים מתוך 5 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'balance_scale': {
@@ -17172,6 +19572,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nasa kaliwang plato ang bagay na titimbangin, at nakasaad na ang timbang nito.',
       'Ikaw ang pipili ng mga timbang sa kanang plato — pindutin para ilagay, pindutin muli para kunin.',
       'Pasado ang isang round kapag eksaktong katumbas ng timbang ng bagay ang mga timbang sa kanan; pasado ka kapag natapos nang sunud-sunod ang bilang ng round sa antas na ito (4 / 5 / 7); kapag sumobra ang timbang sa kanang plato sa kahit anong round, agad na tumataob ang timbangan at mabibigo ka.'
+    ],
+    fa: [
+      'جسمی که باید وزن شود روی کفه چپ قرار دارد و وزنش نوشته شده است',
+      'کفه راست را خودتان با وزنه‌ها پر کنید؛ یک ضربه وزنه را می‌گذارد و ضربه دوباره آن را برمی‌دارد',
+      'اگر وزنه‌های کفه راست دقیقاً برابر وزن جسم شوند آن مرحله قبول است و با گذراندن تعداد مراحل این سطح (۴ / ۵ / ۷ مرحله) مرحله را رد می‌کنید؛ اگر در هر مرحله کفه راست اضافه‌بار شود، ترازو فوراً برمی‌گردد و مستقیم شکست می‌خورید'
+    ],
+    ur: [
+      'بائیں پلڑے پر تولی جانے والی چیز رکھی ہے، اس کا وزن لکھا ہوا ہے',
+      'دائیں پلڑے کے وزن آپ خود چنیں — ایک بار ٹیپ کریں تو رکھا جائے، دوبارہ ٹیپ کریں تو واپس اٹھا لیں',
+      'دائیں پلڑے کے وزن کا مجموعہ چیز کے وزن کے بالکل برابر ہو تو گزر؛ اس درجے کے راؤنڈ (4 / 5 / 7 راؤنڈ) لگاتار مکمل کریں تو لیول مکمل؛ کسی بھی راؤنڈ میں دایاں پلڑا بھاری ہو جائے تو ترازو فوراً پلٹ کر ناکام'
+    ],
+    he: [
+      'על הכף השמאלית מונח החפץ שצריך לשקול, והמשקל שלו כבר כתוב',
+      'את הכף הימנית ממלאים במשקולות בעצמכם — הקשה אחת מוסיפה משקולת והקשה נוספת מחזירה אותה',
+      'כשמשקולות הכף הימנית שוות בדיוק למשקל החפץ עוברים את השלב, ועוברים את מכסת השלבים של הרמה (4 / 5 / 7 שלבים); אם הכף הימנית עולה על המשקל ולו בפעם אחת, המאזניים מתהפכים והפסדתם מיד'
     ]
   },
   'base_conversion_run': {
@@ -17286,6 +19701,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mag-convert sa pagitan ng decimal at binary, octal o hexadecimal.',
       'Pumili ng sagot sa apat; ang tamang sagot ay may combo at dagdag na puntos, ang mali ay may bawas na 3 segundo.',
       'Pasado ka kapag sapat ang tamang sagot (nagbabago ang bilang ng tanong at time limit ayon sa antas ng hirap); kapag umabot sa zero ang oras na hindi pa naaabot ang target, mabibigo ka.'
+    ],
+    fa: [
+      'تبدیل بین ده‌دهی و دودویی، هشت‌هشتی و شانزده‌شانزدهی',
+      'از چهار گزینه یکی را انتخاب کنید؛ پاسخ درست زنجیره امتیاز می‌سازد و پاسخ اشتباه ۳ ثانیه کم می‌کند',
+      'با تعداد کافی پاسخ درست مرحله را رد می‌کنید (تعداد سؤال‌ها و مهلت با سطح دشواری تغییر می‌کند)؛ اگر زمان به صفر برسد و به حد لازم نرسیده باشید شکست می‌خورید'
+    ],
+    ur: [
+      'اعشاری نظام اور ثنائی، ثمانی، سولہائی نظام کے درمیان باہمی تبدیلی',
+      'چار میں سے ایک جواب چنیں؛ درست جواب پر کمبو بڑھتا ہے، غلط پر 3 سیکنڈ کٹتے ہیں',
+      'کافی سوالات درست کرنے پر لیول مکمل (سوالوں کی تعداد اور وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)؛ وقت صفر اور ہدف پورا نہ ہو تو ناکامی'
+    ],
+    he: [
+      'המרות בין בסיס עשרוני לבסיס בינרי, אוקטלי והקסדצימלי',
+      'ענו באחת מארבע אפשרויות; תשובות נכונות בונות רצף ומעניקות ניקוד, ותשובה שגויה מורידה 3 שניות',
+      'ענו נכון על מספיק שאלות כדי לעבור (מספר השאלות ומגבלת הזמן משתנים לפי רמת הקושי); אם הזמן נגמר ולא הגעתם ליעד, הפסדתם'
     ]
   },
   'binary_code': {
@@ -17400,6 +19830,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng target na numero (decimal 1~255).',
       'I-on ang 8 bit switch para mabuo ito — ang bawat switch ay isang binary digit.',
       'Kapag tama ang nabuo, automatic kang aakyat sa susunod na antas; pasado ka kapag 6 na antas ang natapos nang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
+    ],
+    fa: [
+      'یک عدد هدف داده می‌شود (ده‌دهی از ۱ تا ۲۵۵)',
+      '۸ کلید بیتی را روشن کنید تا آن را بسازید؛ هر کلید یک رقم دودویی است',
+      'با درست ساختن عدد خودکار به مرحله بعد می‌روید؛ اگر تا پایان زمان ۶ مرحله را درست بسازید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)'
+    ],
+    ur: [
+      'ایک ہدف عدد دیا جاتا ہے (اعشاری 1~255)',
+      '8 بٹ سوئچ روشن کر کے وہ عدد بنائیں — ہر سوئچ ایک ثنائی ہندسہ ہے',
+      'درست بنتے ہی خودبخود اگلا لیول؛ وقت کی حد میں 6 لیول درست کریں تو لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)'
+    ],
+    he: [
+      'מוצג מספר יעד (בבסיס עשרוני, בין 1 ל־255)',
+      'הדליקו 8 מתגי סיביות כדי להרכיב אותו — כל מתג הוא סיבית בינרית אחת',
+      'סידור נכון מעביר אוטומטית לשלב הבא; השלימו 6 שלבים בזמן שהוקצב כדי לעבור (מגבלת הזמן משתנה לפי רמת הקושי)'
     ]
   },
   'binomial_match': {
@@ -17514,6 +19959,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ibinigay ang (a+b)ⁿ: ang kaliwang kolum ay may 4 na termino ng pagpapalawak na aᵏb^(n−k), at ang kanang kolum ay may 4 na koepisyenteng hinalo.',
       'Pindutin ang isa sa kaliwa at isa sa kanan — kapag tama ang pares, naka-lock ito.',
       'Pasado ka kapag natugma ang lahat ng 4 na pares; kapag umabot sa 3 ang mali, mabibigo ka.'
+    ],
+    fa: [
+      '(a+b)ⁿ داده شده است؛ ستون چپ ۴ جمله بسط aᵏb^(n−k) و ستون راست ۴ ضریب به‌هم‌ریخته است',
+      'یکی از چپ و یکی از راست را ضربه بزنید؛ اگر جفت درست باشد قفل می‌شود',
+      'با جفت شدن هر ۴ گروه مرحله را رد می‌کنید؛ با ۳ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      '(a+b)ⁿ دیا جاتا ہے، بائیں کالم میں 4 توسیعی اصطلاحات aᵏb^(n−k) ہیں، دائیں کالم میں بکھرے ہوئے 4 عددی سر ہیں',
+      'بائیں طرف ایک پر ٹیپ کریں، دائیں طرف ایک پر — جوڑ درست ہو تو تالا لگ جاتا ہے',
+      'چاروں جوڑے بن جائیں تو لیول مکمل؛ 3 غلطیاں پوری ہوں تو ناکامی'
+    ],
+    he: [
+      'בהינתן (a+b)ⁿ, בעמודה השמאלית 4 איברי פיתוח aᵏb^(n−k) ובעמודה הימנית 4 מקדמים מעורבבים',
+      'הקישו על איבר בצד שמאל ואז על מקדם בצד ימין; זוג נכון ננעל במקומו',
+      'התאימו את כל 4 הזוגות כדי לעבור את השלב; 3 טעויות גוררות הפסד'
     ]
   },
   'calculation_sprint': {
@@ -17628,6 +20088,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mental na aritmetika — pagdagdag, pagbawas, pagpaparami, paghahati — sunud-sunod na tanong.',
       'Pumili ng sagot sa apat; ang tamang sagot ay may combo at dagdag na puntos, ang mali ay may bawas na 3 segundo.',
       'Pasado ka kapag 15 tanong ang natama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap); kapag umabot sa zero ang oras na hindi pa naaabot ang target, mabibigo ka.'
+    ],
+    fa: [
+      'محاسبه ذهنی جمع، تفریق، ضرب و تقسیم، سؤالی پشت سؤال دیگر',
+      'از چهار گزینه یکی را انتخاب کنید؛ پاسخ درست زنجیره امتیاز می‌سازد و پاسخ اشتباه ۳ ثانیه کم می‌کند',
+      'اگر تا پایان زمان ۱۵ سؤال را درست پاسخ دهید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)؛ اگر زمان به صفر برسد و به حد لازم نرسیده باشید شکست می‌خورید'
+    ],
+    ur: [
+      'جمع، تفریق، ضرب، تقسیم کا ذہنی حساب، ایک سوال کے بعد دوسرا',
+      'چار میں سے ایک جواب چنیں؛ درست جواب پر کمبو بڑھتا ہے، غلط پر 3 سیکنڈ کٹتے ہیں',
+      'وقت کی حد میں 15 سوال درست کریں تو لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)؛ وقت ختم اور ہدف پورا نہ ہو تو ناکامی'
+    ],
+    he: [
+      'חשבון בעל פה — חיבור, חיסור, כפל וחילוק, שאלה אחרי שאלה',
+      'ענו באחת מארבע אפשרויות; תשובות נכונות בונות רצף ומעניקות ניקוד, ותשובה שגויה מורידה 3 שניות',
+      'ענו נכון על 15 שאלות בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי); אם הזמן נגמר ולא הגעתם ליעד, הפסדתם'
     ]
   },
   'collatz': {
@@ -17742,6 +20217,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Magsimula sa random na numero at sa bawat hakbang, pumili mula sa 4 na kandidato ng tamang susunod na termino.',
       'Simple ang panuntunan: hatiin sa 2 ang even, i-multiply sa 3 at dagdagan ng 1 ang odd.',
       'Pasado ka kapag nakarating hanggang 1; kapag umabot sa 3 ang mali, mabibigo ka.'
+    ],
+    fa: [
+      'از یک شروع تصادفی، در هر قدم از میان ۴ نامزد عبارت درست بعدی را انتخاب کنید',
+      'قانون ساده است: عدد زوج را بر ۲ تقسیم کنید و عدد فرد را در ۳ ضرب کنید و ۱ اضافه کنید',
+      'با رساندن آن به ۱ مرحله را رد می‌کنید؛ با ۳ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'بے ترتیب نقطہ آغاز سے شروع کریں، ہر قدم 4 ممکنہ جوابات میں سے درست اگلی قدر چنیں',
+      'اصول سادہ ہے: جفت عدد کو 2 سے تقسیم کریں، طاق کو 3 سے ضرب دے کر 1 جمع کریں',
+      '1 تک پہنچ جائیں تو لیول مکمل؛ 3 غلطیاں پوری ہوں تو ناکامی'
+    ],
+    he: [
+      'מתחילים ממספר אקראי, ובכל צעד בוחרים מבין 4 מועמדים את האיבר הבא הנכון',
+      'הכלל פשוט: מספר זוגי מחלקים ב־2, ומספר אי-זוגי מכפילים ב־3 ומוסיפים 1',
+      'הגיעו ל־1 כדי לעבור את השלב; 3 טעויות גוררות הפסד'
     ]
   },
   'countdown_math': {
@@ -17856,6 +20346,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin ang isang numero → isang operator → isa pang numero, at hakbang-hakbang na kunin ang target na numero.',
       'Nasa itaas ng screen ang target na numero; nananatili ang mga intermediate na resulta para sa susunod na operasyon.',
       'Pasado ka kapag nakalutas ng hindi bababa sa 3 na tanong sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
+    ],
+    fa: [
+      'یک عدد را ضربه بزنید ← یک عملگر را ضربه بزنید ← سپس عدد دیگری را؛ قدم‌به‌قدم به عدد هدف برسید',
+      'عدد هدف بالای صفحه نمایش داده می‌شود؛ نتایج میانی نگه داشته می‌شوند تا محاسبه ادامه یابد',
+      'اگر تا پایان زمان بیش از ۳ سؤال را حل کنید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)'
+    ],
+    ur: [
+      'ایک عدد پر ٹیپ کریں → پھر ایک علامت پر → پھر دوسرے عدد پر، قدم بہ قدم ہدف عدد تک پہنچیں',
+      'ہدف عدد اسکرین کے اوپر دکھایا جاتا ہے؛ درمیانی نتائج محفوظ رہتے ہیں اور اسی سے آگے حساب چلتا ہے',
+      'وقت کی حد میں 3 یا زیادہ سوال حل کریں تو لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)'
+    ],
+    he: [
+      'הקישו על מספר, אחר כך על פעולה, ואז על מספר נוסף — וכך התקרבו שלב-שלב אל מספר היעד',
+      'מספר היעד מוצג בראש המסך; תוצאות הביניים נשמרות וממשיכות לפעולה הבאה',
+      'פתרו לפחות 3 שאלות בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי)'
     ]
   },
   'crypto_arithmetic': {
@@ -17970,6 +20475,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa isang column sum, ang bawat titik ay kumakatawan sa isang digit, at ang parehong titik ay laging parehong digit.',
       'Magtalaga ng magkakaibang digit sa limang titik, at hindi pwedeng 0 ang unang digit ng isang numerong may higit sa isang digit.',
       'Normal: pasado ka kapag nakalutas ng hindi bababa sa 4 sa 5 puzzle; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'در یک جمع ستونی چند حرف هر کدام نماینده یک رقم هستند و حرف یکسان همیشه یک رقم است',
+      'به پنج حرف رقم‌های متفاوت بدهید؛ در نظر داشته باشید رقم اول یک عدد چندرقمی نمی‌تواند ۰ باشد',
+      'سطح متوسط: با حل بیش از ۴ سؤال از ۵ سؤال مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'ایک عمودی جمع کے چند حروف ہر ایک ایک ہندسے کی نمائندگی کرتے ہیں، ایک ہی حرف ہمیشہ ایک ہی ہندسہ ہوتا ہے',
+      'پانچ حروف کو مختلف، مختلف ہندسے دیں، اور خیال رہے کہ کثیر ہندسی عدد کا پہلا ہندسہ 0 نہیں ہو سکتا',
+      'درمیانہ سطح: 5 سوالوں میں 4 یا زیادہ حل کریں تو لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'בתרגיל חיבור במאונך כל אות מייצגת ספרה, ואותה אות מייצגת תמיד את אותה ספרה',
+      'הקצו לחמש האותיות ספרות שונות זו מזו, וזכרו שמספר רב־ספרתי אינו יכול להתחיל ב־0',
+      'ברמה הבינונית: פתרו לפחות 4 חידות מתוך 5 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'digit_swap_eq': {
@@ -18084,6 +20604,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May ilang maling equation sa screen kung saan napagpalit ang mga digit.',
       'Pindutin ang dalawang digit tile para magpalitan sila ng puwesto.',
       'Itama ang mga equation — pasado ka kapag 5 o higit pa ang naitama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
+    ],
+    fa: [
+      'روی صفحه چند معادله نادرست است که رقم‌هایشان «جابه‌جا شده‌اند»',
+      'با ضربه زدن روی دو کاشی عددی جای آن‌ها عوض می‌شود',
+      'معادله‌ها را درست کنید؛ اگر تا پایان زمان بیش از ۵ معادله را درست کنید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)'
+    ],
+    ur: [
+      'اسکرین پر کچھ ایسی غلط مساواتیں ہیں جن کے ہندسے آپس میں بدل گئے ہیں',
+      'دو ہندسی ٹائلوں پر ٹیپ کریں تو وہ اپنی جگہیں بدل لیتی ہیں',
+      'مساواتیں درست کریں؛ وقت کی حد میں 5 یا زیادہ درست کریں تو لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)'
+    ],
+    he: [
+      'על המסך מופיעות כמה משוואות שגויות שבהן הוחלפו ספרות',
+      'הקישו על שני אריחי ספרות כדי להחליף ביניהם מקומות',
+      'תקנו את המשוואות; תקנו לפחות 5 בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי)'
     ]
   },
   'divisibility_dash': {
@@ -18198,6 +20733,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na numero at divisor sa screen.',
       'Mabilis na husgahan kung nahahati nang eksakto o hindi.',
       'Pasado ka kapag 12 o higit pang sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
+    ],
+    fa: [
+      'روی صفحه یک عدد و یک مقسوم‌علیه ظاهر می‌شود',
+      'سریع تشخیص دهید «بخش‌پذیر است» یا «بخش‌پذیر نیست»',
+      'اگر تا پایان زمان بیش از ۱۲ سؤال را درست پاسخ دهید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)'
+    ],
+    ur: [
+      'اسکرین پر ایک عدد اور ایک مقسوم علیہ آتا ہے',
+      'فوراً فیصلہ کریں کہ «پورا تقسیم ہوتا ہے» یا «نہیں ہوتا»',
+      'وقت کی حد میں 12 یا زیادہ درست جوابات پر لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)'
+    ],
+    he: [
+      'על המסך מוצגים מספר ומחלק',
+      'קבעו במהירות אם המספר מתחלק במחלק ללא שארית או לא',
+      'ענו נכון על 12 שאלות או יותר בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי)'
     ]
   },
   'exponent_tower': {
@@ -18312,6 +20862,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na power tower na a^(b^c) sa screen.',
       'Kalkulahin ang halaga nito at pumili mula sa 4 na kandidato.',
       'Normal: tandaan na mula sa itaas ang pagkuwenta: kalkulahin muna ang b^c, pagkatapos itaas ang a sa exponent na iyon. Pasado ka kapag 6 o higit pang tama sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'روی صفحه یک برج توان a^(b^c) ظاهر می‌شود',
+      'مقدار آن را حساب کنید و از میان ۴ نامزد یکی را انتخاب کنید',
+      'سطح متوسط: دقت کنید که از بالا به پایین حساب می‌شود: اول b^c را حساب کنید، بعد a را به توان آن برسانید. از ۸ سؤال با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'اسکرین پر طاقتوں کا مینار a^(b^c) آتا ہے',
+      'اس کی قیمت نکالیں اور 4 ممکنہ جوابات میں سے ایک چنیں',
+      'درمیانہ سطح: دھیان رہے کہ اوپر سے نیچے حساب ہوتا ہے: پہلے b^c نکالیں، پھر اسے طاقت بنا کر a اٹھائیں۔ 8 سوالوں میں 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'על המסך מופיע מגדל חזקות a^(b^c)',
+      'חשבו את ערכו ובחרו מבין 4 מועמדים',
+      'ברמה הבינונית: שימו לב שהחישוב מלמעלה למטה — קודם מחשבים b^c, ואז מעלים את a בחזקת התוצאה. ענו נכון על 6 שאלות או יותר מתוך 8 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'factor_finder': {
@@ -18426,6 +20991,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May numerong n sa screen, at sa ibaba ay 12 cell ng kandidatong numero.',
       'Pindutin ang lahat ng factor ng n; ang pagpindot sa hindi factor ay may bawas na isang buhay.',
       'Pasado ka kapag natapos ang lahat ng 4 na antas gamit ang 3 buhay.'
+    ],
+    fa: [
+      'روی صفحه یک عدد n و پایین آن ۱۲ خانه عدد نامزد قرار دارد',
+      'همه مقسوم‌علیه‌های n را ضربه بزنید؛ رسیدن به عددی که مقسوم‌علیه نیست یک جان کم می‌کند',
+      'اگر با ۳ جان هر ۴ مرحله را تمام کنید مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر ایک عدد n اور نیچے 12 ممکنہ اعداد کے خانے ہیں',
+      'n کے تمام عوامل ٹیپ کریں؛ غیر عامل پر ٹیپ کرنے سے ایک جان جاتی ہے',
+      '3 جانوں کے اندر چاروں لیول پار کریں تو لیول مکمل'
+    ],
+    he: [
+      'על המסך מוצג מספר n, ומתחתיו 12 מספרים מועמדים',
+      'הקישו על כל הגורמים של n; הקשה על מספר שאינו גורם עולה לכם בחיים אחד',
+      'עברו את כל 4 השלבים בלי לאבד את 3 החיים כדי לעבור את המשחק'
     ]
   },
   'fibonacci_merge': {
@@ -18540,6 +21120,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin ang dalawang magkatabing cell.',
       'Kapag ang kabuuan ng dalawang numero ay Fibonacci number din, nagsasama sila sa kabuuang iyon, at may bagong numerong pumapalit sa kabilang cell.',
       'Pasado ka kapag nakabuo ng 21; kapag 3 beses kang nagkamali, mabibigo ka.'
+    ],
+    fa: [
+      'روی دو خانه مجاور ضربه بزنید',
+      'اگر مجموع دو عدد هم عددی فیبوناچی باشد، در همان جمع ادغام می‌شوند و خانه دیگر با عددی جدید پر می‌شود',
+      'با ادغام کردن تا رسیدن به ۲۱ مرحله را رد می‌کنید؛ با ۳ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'دو ملحقہ خانوں پر ٹیپ کریں',
+      'اگر دونوں کا مجموعہ بھی فبوناچی عدد ہو تو وہ اسی مجموعے میں مل جاتے ہیں، دوسرے خانے میں نیا عدد بھر جاتا ہے',
+      'ملا کر 21 بنا لیں تو لیول مکمل؛ 3 غلطیاں ہوں تو ناکامی'
+    ],
+    he: [
+      'הקישו על שתי משבצות סמוכות',
+      'אם סכום שני המספרים הוא גם מספר פיבונאצ\'י, הם מתאחדים למספר הזה, ובמשבצת השנייה מופיע מספר חדש',
+      'התמזגו עד 21 כדי לעבור את השלב; 3 טעויות גוררות הפסד'
     ]
   },
   'fraction_match': {
@@ -18654,6 +21249,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 baraha na bumubuo ng 4 na pares — bawat pares ay dalawang fraction na magkatumbas (halimbawa 1/2 at 2/4).',
       'Magbalik ng dalawa sa isang pagkakataon; ang tamang pares ay naka-lock.',
       'Pasado ka kapag natugma ang lahat ng 4 na pares sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap); kapag lumampas sa oras, mabibigo ka.'
+    ],
+    fa: [
+      '۸ کارت چهار جفت می‌سازند؛ هر جفت دو کسر برابر است (مثلاً ۱/۲ و ۲/۴)',
+      'هر بار دو کارت را برگردانید؛ جفت درست قفل می‌شود',
+      'اگر تا پایان زمان هر ۴ جفت را جور کنید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)؛ با تمام شدن زمان شکست می‌خورید'
+    ],
+    ur: [
+      '8 پتے دو دو کے جوڑے بناتے ہیں، ہر جوڑا دو برابر قیمت کے کسروں کا ہے (مثلاً 1/2 اور 2/4)',
+      'ہر بار دو پتے پلٹیں، جوڑا بن جائے تو تالا لگ جاتا ہے',
+      'وقت کی حد میں چاروں جوڑے مکمل کریں تو لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)؛ وقت بڑھ گیا تو ناکامی'
+    ],
+    he: [
+      '8 קלפים בארבעה זוגות — כל זוג הוא שני שברים שווי ערך (למשל 1/2 ו־2/4)',
+      'חושפים שניים בכל פעם, וזוג תואם ננעל במקומו',
+      'התאימו את כל 4 הזוגות בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי); אם הזמן נגמר, הפסדתם'
     ]
   },
   'inequality_dash': {
@@ -18768,6 +21378,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na hindi pantay na ax + c ⋚ k sa screen.',
       'Solusyunan ito bilang saklaw ng x at pumili sa apat na sagot.',
       'Pasado ka kapag 8 sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap); kapag nag-expire ang oras na hindi pa naaabot ang target, mabibigo ka.'
+    ],
+    fa: [
+      'روی صفحه یک نامساوی ax + c ⋚ k ظاهر می‌شود',
+      'آن را به بازه x حل کنید و از میان چهار گزینه یکی را انتخاب کنید',
+      'اگر تا پایان زمان ۸ سؤال را درست پاسخ دهید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)؛ اگر زمان تمام شود و به حد لازم نرسیده باشید شکست می‌خورید'
+    ],
+    ur: [
+      'اسکرین پر ایک عدم مساوات ax + c ⋚ k آتی ہے',
+      'اسے حل کر کے x کا دائرہ نکالیں، چار میں سے ایک جواب چنیں',
+      'وقت کی حد میں 8 درست جوابات پر لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)؛ وقت ختم اور ہدف پورا نہ ہو تو ناکامی'
+    ],
+    he: [
+      'על המסך מופיעה אי־שוויון ax + c ⋚ k',
+      'פתרו אותה לטווח של x ובחרו באחת מארבע אפשרויות',
+      'ענו נכון על 8 שאלות בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי); אם הזמן נגמר ולא הגעתם ליעד, הפסדתם'
     ]
   },
   'magic_squares': {
@@ -18882,6 +21507,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May 4 na cell na tinanggal sa isang 3×3 magic square — pumili ng numero mula sa tray para punan ang mga ito.',
       'Pagkapuno, susuriin kung magkakapantay ang kabuuan ng walong linya (3 hilera + 3 kolum + 2 dayagonal).',
       'Pasado ka kapag natapos ang 3 antas sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap); mabibigo ka kapag nag-expire ang oras o umabot sa 4 ang mali.'
+    ],
+    fa: [
+      '۴ خانه از مربع جادویی ۳×۳ حذف شده است؛ باید اعداد را از سینی انتخاب کنید و جای خالی را پر کنید',
+      'پس از پر کردن، هشت خط بررسی می‌شود (۳ سطر + ۳ ستون + ۲ قطر) که مجموعشان برابر باشد',
+      'اگر تا پایان زمان ۳ مرحله را رد کنید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)؛ تمام شدن زمان یا ۴ اشتباه باعث شکست می‌شود'
+    ],
+    ur: [
+      '3×3 جادوئی مربع کے 4 خانے خالی ہیں، ٹرے میں سے اعداد چن کر بھریں',
+      'بھر جانے کے بعد آٹھ لکیروں (3 قطاریں + 3 کالم + 2 قطرے) کے مجموعوں کی جانچ ہوتی ہے کہ سب برابر ہیں یا نہیں',
+      'وقت کی حد میں 3 لیول مکمل کریں تو لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)؛ وقت بڑھ جائے یا 4 غلطیاں پوری ہوں تو ناکامی'
+    ],
+    he: [
+      'בריבוע קסם בגודל 3×3 חסרות 4 משבצות; בחרו מספרים מהמגש כדי למלא אותן',
+      'אחרי המילוי נבדק אם הסכום בכל שמונה הקווים (3 שורות + 3 עמודות + 2 אלכסונים) שווה',
+      'עברו 3 שלבים בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי); פקיעת הזמן או 4 טעויות גוררות הפסד'
     ]
   },
   'mental_abacus': {
@@ -18996,6 +21636,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa screen ay may sunud-sunod na numero na pinagsasama-sama at binabawas (nakahanay tulad ng mga butil sa abacus).',
       'Kalkulahin sa isip ang huling resulta ng pagdagdag at pagbawas ng limang numero.',
       'Pumili ng sagot sa apat; pasado ka kapag 8 sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
+    ],
+    fa: [
+      'روی صفحه رشته‌ای از اعداد پشت سر هم جمع و تفریق می‌شوند (مثل مهره‌های چرتکه ردیف شده‌اند)',
+      'جمع و تفریق پشت سر هم پنج عدد؛ نتیجه نهایی را ذهنی حساب کنید',
+      'از چهار گزینه یکی را انتخاب کنید؛ اگر تا پایان زمان ۸ سؤال را درست پاسخ دهید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)'
+    ],
+    ur: [
+      'اسکرین پر لگاتار جمع تفریق کے اعداد کی قطار ہے (جیسے اباکس کے موتیوں کی قطار)',
+      'پانچ اعداد کی مسلسل جمع اور تفریق، ذہنی حساب سے آخری نتیجہ نکالیں',
+      'چار میں سے ایک جواب چنیں؛ وقت کی حد میں 8 درست جوابات پر لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)'
+    ],
+    he: [
+      'על המסך שרשרת מספרים בחיבור ובחיסור רצופים (מוצגים כמו חרוזים בחשבונייה)',
+      'חשבו בעל פה את התוצאה הסופית של חיבור וחיסור של חמישה מספרים',
+      'ענו באחת מארבע אפשרויות; ענו נכון על 8 שאלות בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי)'
     ]
   },
   'mental_calendar': {
@@ -19110,6 +21765,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng petsa (kahit anong araw sa pagitan ng 1995 at 2035).',
       'Piliin mula sa pitong araw ng linggo kung anong araw talaga ito.',
       'Pasado ka kapag 6 na sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
+    ],
+    fa: [
+      'یک تاریخ داده می‌شود (هر روزی بین سال‌های ۱۹۹۵ تا ۲۰۳۵)',
+      'از میان هفت روز هفته انتخاب کنید که واقعاً چه روزی بوده است',
+      'اگر تا پایان زمان ۶ سؤال را درست پاسخ دهید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)'
+    ],
+    ur: [
+      'ایک تاریخ دی جاتی ہے (1995 سے 2035 کے درمیان کوئی بھی دن)',
+      'سات دنوں میں سے چنیں کہ وہ واقعی ہفتے کا کون سا دن تھا',
+      'وقت کی حد میں 6 درست جوابات پر لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)'
+    ],
+    he: [
+      'מוצג תאריך (כל יום בין השנים 1995 ל־2035)',
+      'בחרו מבין שבעת ימי השבוע את היום הנכון',
+      'ענו נכון על 6 שאלות בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי)'
     ]
   },
   'modulo_clock': {
@@ -19224,6 +21894,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ngayon ay ika-N ang oras — anong oras ito pagkalipas ng M oras (o M oras ang nakalipas)?',
       'Kalkulahin nang modulo 12 — paglampas ng 12, umiikot muli ang orasan.',
       'Normal: pumili sa apat na sagot, 8 tanong sa kabuuan; pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'الان ساعت N است؛ M ساعت بعد (یا M ساعت قبل) ساعت چند است؟',
+      'به پیمانه ۱۲ حساب کنید؛ از ۱۲ که گذشت به عقب برمی‌گردد',
+      'سطح متوسط: از چهار گزینه یکی را انتخاب کنید، در مجموع ۸ سؤال؛ با ۶ پاسخ درست یا بیشتر مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'ابھی N بجے ہیں، M گھنٹے بعد (یا M گھنٹے پہلے) کیا وقت ہوگا؟',
+      '12 کے ماڈیولس پر حساب کریں — 12 سے آگے گھر کر واپس آ جاتا ہے',
+      'درمیانہ سطح: چار میں سے ایک جواب، کل 8 سوال؛ 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'השעה עכשיו N, איזו שעה תהיה בעוד M שעות (או לפני M שעות)?',
+      'חשבו לפי מודולו 12 — אחרי 12 השעות חוזרות במעגל',
+      'ברמה הבינונית: ענו באחת מארבע אפשרויות, 8 שאלות בסך הכול; ענו נכון על 6 שאלות או יותר כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'number_bonds': {
@@ -19338,6 +22023,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang isang target na numero ay kailangang hatiin sa dalawang bahagi.',
       'Ibinigay na ang isang bahagi — punan ang nawawalang bahagi mula sa apat na opsyon.',
       'Normal: 10 tanong sa kabuuan; pasado ka kapag 8 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'یک عدد هدف باید به دو بخش تقسیم شود',
+      'یکی از بخش‌ها داده شده است؛ بخش دیگر را از میان چهار گزینه کامل کنید',
+      'سطح متوسط: در مجموع ۱۰ سؤال؛ با ۸ پاسخ درست یا بیشتر مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'ایک ہدف عدد کو دو حصوں میں توڑنا ہے',
+      'ایک حصہ پہلے سے دیا ہوتا ہے، چار آپشنوں میں سے دوسرا حصہ پوریں',
+      'درمیانہ سطح: کل 10 سوال، 8 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מספר יעד צריך להתפרק לשני חלקים',
+      'חלק אחד כבר נתון — השלימו את החלק החסר מבין ארבע אפשרויות',
+      'ברמה הבינונית: 10 שאלות בסך הכול, ועוברים עם 8 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'numerical_estimation': {
@@ -19452,6 +22152,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng multiplication, division o porsyentong ekspresyon.',
       'Hindi kailangang eksaktong halaga — piliin mula sa apat na opsyon ang pinakamalapit na tantya.',
       'Depende sa antas ng hirap ang bilang ng tanong (6 / 8 / 10); pasado ka kapag mga 70% ang tama.'
+    ],
+    fa: [
+      'یک عبارت ضرب، تقسیم یا درصد داده می‌شود',
+      'لازم نیست مقدار دقیق را حساب کنید؛ از میان چهار گزینه نزدیک‌ترین تخمین را انتخاب کنید',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (۶ / ۸ / ۱۰ سؤال)؛ با حدود هفتاد درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ضرب، تقسیم یا فیصد کا ایک حساب دیا جاتا ہے',
+      'درست قیمت نکالنے کی ضرورت نہیں — چار آپشنوں میں سے قریب ترین اندازہ چنیں',
+      'سوالوں کی تعداد مشکل کے مطابق (6 / 8 / 10 سوال)، تقریباً ستر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'מוצג תרגיל של כפל, חילוק או אחוזים',
+      'אין צורך לחשב את הערך המדויק — בחרו מבין ארבע אפשרויות את האומדן הקרוב ביותר',
+      'מספר השאלות משתנה לפי רמת הקושי (6 / 8 / 10), ועוברים עם כ־70% תשובות נכונות'
     ]
   },
   'percentage_peak': {
@@ -19566,6 +22281,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sumagot nang tuloy-tuloy sa mga tanong na may porsyento bago maubos ang oras — hanapin ang porsyento, o hanapin ang bahagi (nagbabago ang time limit ayon sa antas ng hirap).',
       'Pumili ng sagot sa apat.',
       'Pasado ka kapag 12 ang tamang sagot; kapag umabot sa zero ang oras na hindi pa naaabot ang target, mabibigo ka.'
+    ],
+    fa: [
+      'پاسخ پشت سر هم به سؤال‌های درصد با زمان محدود: درصدی از یک عدد یا سهم آن را پیدا کنید (مهلت با سطح دشواری تغییر می‌کند)',
+      'هر بار از چهار گزینه یکی را انتخاب کنید',
+      'با ۱۲ پاسخ درست مرحله را رد می‌کنید؛ اگر زمان به صفر برسد و به حد لازم نرسیده باشید شکست می‌خورید'
+    ],
+    ur: [
+      'وقت کی حد میں مسلسل فیصد کے سوالات: کتنے فیصد، یا حصہ کتنا (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)',
+      'چار میں سے ایک جواب چنیں',
+      '12 درست جوابات پر لیول مکمل؛ وقت صفر ہو اور ہدف پورا نہ ہو تو ناکامی'
+    ],
+    he: [
+      'ענו ברצף על שאלות אחוזים בזמן שהוקצב: מצאו כמה אחוזים, או מצאו את החלק היחסי (מגבלת הזמן משתנה לפי רמת הקושי)',
+      'בכל שאלה יש ארבע אפשרויות',
+      'ענו נכון על 12 שאלות כדי לעבור את השלב; אם הזמן נגמר ולא הגעתם ליעד, הפסדתם'
     ]
   },
   'algebraic_inequality_solver': {
@@ -19680,6 +22410,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na one-variable linear inequality sa screen.',
       'Kalkulahin ang solution set nito at piliin ang tama mula sa 4.',
       'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (10 sa Normal); pasado ka kapag mga 70% ang tama.'
+    ],
+    fa: [
+      'روی صفحه یک نامساوی درجه اول با یک مجهول ظاهر می‌شود',
+      'مجموعه جواب آن را حساب کنید و از میان ۴ مجموعه جواب، درست را ضربه بزنید',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۱۰ سؤال)؛ با حدود هفتاد درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر ایک یک متغیر خطی عدم مساوات آتی ہے',
+      'اس کا حلی مجموعہ نکالیں، 4 حلی مجموعوں میں سے درست ایک ٹیپ کریں',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 10 سوال)؛ تقریباً ستر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'על המסך מופיעה אי־שוויון ליניארי בנעלם אחד',
+      'מצאו את קבוצת הפתרונות שלו ובחרו את הנכונה מבין 4 קבוצות',
+      'מספר השאלות משתנה לפי רמת הקושי (10 שאלות ברמה הבינונית); עוברים עם כ־שבע מתוך עשר תשובות נכונות'
     ]
   },
   'base_shift': {
@@ -19794,6 +22539,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa base b, ang isang numero ay \'inilipat pakaliwa nang k na puwesto\' — dinadagdagan ng k na zero sa dulo.',
       'Piliin ang katumbas na decimal na halaga — ang pagdagdag ng k zero ay katumbas ng pagmultiply sa b na itinaas sa k.',
       'Normal: apat na pagpipilian, 10 tanong; pasado ka kapag 7 o higit pang tama, ngunit kapag 3 ang mali ay mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'در مبنای b عددی «k رقم به چپ منتقل می‌شود»، یعنی k تا ۰ به انتهایش اضافه می‌شود',
+      'مقدار ده‌دهی متناظر آن را انتخاب کنید؛ اضافه کردن k تا ۰ یعنی ضرب در b به توان k',
+      'سطح متوسط: چهار گزینه‌ای، از ۱۰ سؤال با بیش از ۷ پاسخ درست مرحله را رد می‌کنید؛ با ۳ پاسخ اشتباه شکست می‌خورید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'b کی بنیاد میں کسی عدد کو «k مقامات بائیں شفٹ» کرنا، یعنی آخر میں k صفر لگانا',
+      'اس کی اعشاری قیمت چنیں — k صفر لگانا b کی k-ویں طاقت سے ضرب دینے کے برابر ہے',
+      'درمیانہ سطح: چار میں سے ایک، 10 سوالوں میں 7 یا زیادہ درست پر لیول مکمل؛ 3 غلط جوابات پر ناکامی؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'בבסיס b מזיזים מספר «שמאלה k מקומות», כלומר מוסיפים k אפסים בסוף',
+      'בחרו את הערך העשרוני המתאים — הוספת k אפסים שקולה להכפלה ב־b בחזקת k',
+      'ברמה הבינונית: ארבע אפשרויות, 10 שאלות, ועוברים עם 7 תשובות נכונות או יותר; 3 תשובות שגויות גוררות הפסד; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'binary_matrix_rank': {
@@ -19908,6 +22668,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng 4×4 na matrix ng 0 at 1.',
       'Hanapin ang rank nito sa GF(2) — ang bilang ng mga non-zero na hilera pagkatapos ng Gaussian elimination.',
       'Normal: sa GF(2), ang pag-alis sa parehong kolum ay bitwise XOR lamang; apat na pagpipilian, 8 tanong, pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'یک ماتریس ۰/۱ به ابعاد ۴×۴ داده می‌شود',
+      'رتبه آن را به پیمانه ۲ (GF(2)) حساب کنید، یعنی تعداد سطرهای ناصفر پس از حذف گاوسی',
+      'سطح متوسط: به پیمانه ۲ «حذف ستونی» همان XOR بیتی است؛ چهار گزینه‌ای، از ۸ سؤال با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'ایک 4×4 کا 0/1 میٹرکس دیا جاتا ہے',
+      'اس کا درجہ موڈ 2 (GF(2)) میں نکالیں، یعنی گاسی اخراج کے بعد غیر صفر قطاروں کی تعداد',
+      'درمیانہ سطح: موڈ 2 میں «ایک ہی کالم کی جمع» بٹ وائز XOR ہے؛ چار میں سے ایک، 8 سوالوں میں 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מוצגת מטריצת 0/1 בגודל 4×4',
+      'חשבו את הדרגה שלה מעל שדה 2 (GF(2)), כלומר את מספר השורות שאינן אפס אחרי אלימינציית גאוס',
+      'ברמה הבינונית: מעל GF(2) «חיסור עמודות» הוא בעצם XOR סיביות; ארבע אפשרויות, 8 שאלות, ועוברים עם 6 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'binary_scale_balance': {
@@ -20022,6 +22797,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang kanang plato ay may tig-isang timbang na 1, 2, 4, 8, 16, 32 at 64.',
       'Ang bawat timbang ay \'nakalagay = 1, wala = 0\'; i-set ang mga switch para ang kabuuan ay eksaktong katumbas ng timbang ng bagay.',
       'Pasado ka kapag natapos nang sunud-sunod ang bilang ng round sa antas na ito (4 / 6 / 8); kapag sumobra ang timbang sa kahit anong round, agad na tumataob ang timbangan at mabibigo ka.'
+    ],
+    fa: [
+      'کفه راست فقط یک وزنه از هر کدام از ۱، ۲، ۴، ۸، ۱۶، ۳۲ و ۶۴ دارد',
+      'هر وزنه «گذاشتن = ۱، نگذاشتن = ۰» است؛ کلیدها را طوری تنظیم کنید که مجموعشان دقیقاً برابر وزن جسم شود',
+      'با گذراندن پشت سر هم تعداد مراحل این سطح (۴ / ۶ / ۸ مرحله) مرحله را رد می‌کنید؛ اگر در هر مرحله اضافه‌بار شود، ترازو فوراً برمی‌گردد و مستقیم شکست می‌خورید'
+    ],
+    ur: [
+      'دائیں پلڑے پر صرف 1، 2، 4، 8، 16، 32، 64 کے ایک ایک وزنی پتھر ہیں',
+      'ہر ایک «رکھا = 1، نہ رکھا = 0»، سوئچ ایسے کریں کہ مجموعہ چیز کے وزن کے بالکل برابر ہو',
+      'اس درجے کے راؤنڈ لگاتار مکمل کریں (4 / 6 / 8 راؤنڈ) تو لیول مکمل؛ کسی بھی راؤنڈ میں وزن زیادہ ہو جائے تو ترازو فوراً پلٹ کر ناکام'
+    ],
+    he: [
+      'על הכף הימנית יש משקולת אחת מכל אחד מהערכים 1, 2, 4, 8, 16, 32, 64',
+      'כל משקולת «בפנים = 1, בחוץ = 0»; כווננו את המתגים כך שהסכום יהיה שווה בדיוק למשקל החפץ',
+      'עברו את מכסת השלבים של הרמה ברצף (4 / 6 / 8 שלבים); אם הכף עולה על המשקל באחד השלבים, המאזניים מתהפכים והפסדתם מיד'
     ]
   },
   'common_denominator': {
@@ -20136,6 +22926,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng dalawang fraction.',
       'Piliin ang least common denominator ng mga ito (ang lcm = produkto ng dalawang denominator ÷ gcd).',
       'Normal: apat na pagpipilian, at pagkatapos pumili ay ipapakita rin ang mga na-convert na fraction; pasado ka kapag 6 o higit pang tama sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'دو کسر داده می‌شود',
+      'کوچک‌ترین مخرج مشترک آن‌ها را انتخاب کنید (ک.م.م = حاصل‌ضرب دو مخرج تقسیم بر بزرگ‌ترین مقسوم‌علیه مشترک)',
+      'سطح متوسط: چهار گزینه‌ای؛ پس از انتخاب، نتیجه هم‌مخرج کردن هم نمایش داده می‌شود؛ از ۸ سؤال با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'دو کسر دیے جاتے ہیں',
+      'ان کا ذو الکسر المشترک اقل (LCM = دونوں مخرجوں کی ضرب ÷ عاد اعظم) چنیں',
+      'درمیانہ سطح: چار میں سے ایک، انتخاب کے بعد مخرج مشترک کرنے کا نتیجہ بھی دکھایا جاتا ہے؛ 8 سوالوں میں 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מוצגים שני שברים',
+      'בחרו את המכנה המשותף הקטן ביותר שלהם (הכפולה המשותפת הקטנה ביותר = מכפלת שני המכנים חלקי המחלק המשותף הגדול ביותר)',
+      'ברמה הבינונית: ארבע אפשרויות, ואחרי הבחירה מוצגת גם התוצאה של המרת השברים למכנה משותף; ענו נכון על 6 שאלות או יותר מתוך 8 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'fraction_matcher': {
@@ -20250,6 +23055,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng isang fraction.',
       'Piliin mula sa apat na fraction ang katumbas nito (halimbawa 1/2 at 2/4).',
       'Normal: 8 tanong sa kabuuan; pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'یک کسر داده می‌شود',
+      'از میان چهار کسر، کسری را انتخاب کنید که با آن برابر است (مثلاً ۱/۲ و ۲/۴)',
+      'سطح متوسط: در مجموع ۸ سؤال؛ با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'ایک کسر دی جاتی ہے',
+      'چار کسروں میں سے اس کے برابر والا چنیں (مثلاً 1/2 اور 2/4)',
+      'درمیانہ سطح: کل 8 سوال، 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מוצג שבר אחד',
+      'בחרו מבין ארבעה שברים את זה ששווה לו (למשל 1/2 ו־2/4)',
+      'ברמה הבינונית: 8 שאלות בסך הכול, ועוברים עם 6 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'fractional_pizza': {
@@ -20364,6 +23184,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May ibinibigay na fraction ang tanong.',
       'I-on ang ganoon karaming slice ng pizza ayon sa fraction, at pindutin ang \'Kumpirmahin\' para suriin.',
       'Depende sa antas ng hirap ang bilang ng round (madali 4 / normal 6 / mahirap 8) — maabot ang pass line na 3 / 5 / 7 para makapasa.'
+    ],
+    fa: [
+      'سؤال یک کسر می‌دهد',
+      'به اندازه آن کسر برش‌های پیتزا را روشن کنید و برای بررسی «تأیید» را بزنید',
+      'تعداد سؤال‌ها بسته به دشواری (آسان ۴ / متوسط ۶ / دشوار ۸) است؛ با رسیدن به حد قبولی (۳ / ۵ / ۷) مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'سوال میں ایک کسر دی جاتی ہے',
+      'اسی کسر کے برابر پیزا کے ٹکڑے روشن کریں، «تصدیق کریں» دبا کر جانچ کرائیں',
+      'سوالات مشکل کے مطابق (آسان 4 / درمیانہ 6 / مشکل 8)، پاس ہونے کی حد (3 / 5 / 7) تک درست پر لیول مکمل'
+    ],
+    he: [
+      'השאלה מציגה שבר',
+      'הדליקו מספר זהה של פרוסות פיצה לפי השבר והקישו על «אישור» לבדיקה',
+      'מספר השאלות לפי רמת הקושי (קל 4 / בינוני 6 / קשה 8), ועוברים כשמגיעים לקו המעבר (3 / 5 / 7)'
     ]
   },
   'inequality_balance_ops': {
@@ -20478,6 +23313,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May isang ekspresyon sa bawat panig ng timbangan.',
       'Ihambing ang mga ito at piliin ang tamang <, = o >.',
       'Normal: 8 tanong sa kabuuan; pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'هر دو کفه ترازو یک عبارت ریاضی دارد',
+      'آن‌ها را مقایسه کنید و علامت درست <، = یا > را انتخاب کنید',
+      'سطح متوسط: در مجموع ۸ سؤال؛ با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'ترازو کے دونوں پلڑوں پر ایک ایک مساوات ہے',
+      'ان کا موازنہ کریں اور درست < ، = یا > چنیں',
+      'درمیانہ سطح: کل 8 سوال، 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'בכל כף של המאזניים יש תרגיל חשבון',
+      'השוו בין הערכים שלהם ובחרו את הסימן הנכון: <, = או >',
+      'ברמה הבינונית: 8 שאלות בסך הכול, ועוברים עם 6 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'matrix_multiplier': {
@@ -20592,6 +23442,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng dalawang 2×2 na matrix na A at B.',
       'Hanapin ang itinakdang elemento ng produktong C — naka-highlight ang hilera ng A at kolum ng B na kailangan.',
       'Pasado ka kapag 8 sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap); kapag umabot sa zero ang oras, mabibigo ka.'
+    ],
+    fa: [
+      'دو ماتریس ۲×۲ به نام‌های A و B داده می‌شود',
+      'عنصر مشخص‌شده از حاصل‌ضرب C را پیدا کنید؛ سطر مربوط از A و ستون مربوط از B برجسته می‌شوند',
+      'اگر تا پایان زمان ۸ سؤال را درست پاسخ دهید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)؛ با صفر شدن زمان شکست می‌خورید'
+    ],
+    ur: [
+      'دو 2×2 میٹرکس A اور B دیے جاتے ہیں',
+      'حاصل ضرب C کا مخصوص عنصر معلوم کریں — A کی وہ قطار اور B کا وہ کالم نمایاں کر دیے جاتے ہیں',
+      'وقت کی حد میں 8 درست جوابات پر لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)؛ وقت صفر ہونے پر ناکامی'
+    ],
+    he: [
+      'מוצגות שתי מטריצות A ו־B בגודל 2×2',
+      'מצאו את האיבר המבוקש במכפלה C — השורה המתאימה ב־A והעמודה המתאימה ב־B יודגשו',
+      'ענו נכון על 8 שאלות בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי); כשהזמן מגיע לאפס, הפסדתם'
     ]
   },
   'matrix_multiplier_match': {
@@ -20710,6 +23575,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May 3 ekspresyong \'A × B\' sa kaliwa, at 3 hinalong product matrix sa ibaba.',
       'Pindutin ang isa sa kaliwa at isa sa kanan — kapag tama ang pares, naka-lock ito.',
       'Pasado ka kapag natapos ang 3 board (tig-3 pares bawat isa) sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
+    ],
+    fa: [
+      'سمت چپ ۳ عبارت «A × B» و پایین ۳ ماتریس حاصل‌ضرب به‌هم‌ریخته قرار دارد',
+      'یکی از چپ و یکی از راست را ضربه بزنید؛ اگر جفت درست باشد قفل می‌شود',
+      'اگر تا پایان زمان ۳ صفحه (هر صفحه ۳ جفت) را کامل کنید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)'
+    ],
+    ur: [
+      'بائیں طرف 3 «A × B» مساواتیں، نیچے 3 بکھرے ہوئے حاصل ضرب میٹرکس',
+      'بائیں طرف ایک پر ٹیپ کریں، دائیں طرف ایک پر — جوڑ درست ہو تو تالا لگ جاتا ہے',
+      'وقت کی حد میں 3 بورڈ (ہر بورڈ میں 3 جوڑے) مکمل کریں تو لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)'
+    ],
+    he: [
+      'משמאל 3 תרגילי «A × B», ומתחת 3 מטריצות מכפלה בסדר מעורבב',
+      'הקישו על תרגיל בצד שמאל ואז על מטריצה בצד ימין; זוג נכון ננעל במקומו',
+      'השלימו 3 לוחות (כל לוח עם 3 זוגות) בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי)'
     ]
   },
   'matrix_reasoning': {
@@ -20828,6 +23708,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 3×3 na grid ng numero na may isang cell na tinanggal.',
       'Ang ikatlong numero sa bawat hilera ay galing sa unang dalawa ayon sa parehong panuntunan.',
       'Hanapin ang panuntunan at punan ang nawawalang cell; pasado ka kapag 8 sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
+    ],
+    fa: [
+      'یک جدول عددی ۳×۳ که یک خانه آن حذف شده است',
+      'عدد سوم هر سطر با همان قاعده از دو عدد اول ساخته می‌شود',
+      'این قاعده را پیدا کنید و خانه خالی را پر کنید؛ اگر تا پایان زمان ۸ سؤال را درست پاسخ دهید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)'
+    ],
+    ur: [
+      '3×3 کا عددی جال، جس میں ایک خانہ غائب ہے',
+      'ہر قطار کا تیسرا عدد پہلے دو عددوں سے ایک ہی اصول کے مطابق نکلتا ہے',
+      'یہ اصول ڈھونڈ کر غائب خانہ بھریں؛ وقت کی حد میں 8 درست جوابات پر لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)'
+    ],
+    he: [
+      'מערך מספרים בגודל 3×3 שאחת ממשבצותיו הוסרה',
+      'בכל שורה, המספר השלישי מחושב מהשניים הראשונים לפי אותו כלל',
+      'מצאו את הכלל והשלימו את המשבצת החסרה; ענו נכון על 8 שאלות בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי)'
     ]
   },
   'modular_clock_arithmetic': {
@@ -20946,6 +23841,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May itinuturo ang mukha ng orasan na isang punto.',
       'Iikot ang orasan paharap o paatras nang ilang oras at piliin kung saang punto ito mapupunta (modulo 12).',
       'Pasado ka kapag sapat ang tamang sagot (nagbabago ang bilang ng tanong at time limit ayon sa antas ng hirap); kapag umabot sa zero ang oras, mabibigo ka.'
+    ],
+    fa: [
+      'عقربه ساعت روی یک نقطه است',
+      'چند ساعت به جلو یا عقب بچرخانید و انتخاب کنید در نهایت روی کدام ساعت می‌ایستد (به پیمانه ۱۲)',
+      'با تعداد کافی پاسخ درست مرحله را رد می‌کنید (تعداد سؤال‌ها و مهلت با سطح دشواری تغییر می‌کند)؛ با صفر شدن زمان شکست می‌خورید'
+    ],
+    ur: [
+      'گھڑی کا رخ کسی ایک گھنٹے پر ہے',
+      'اسے کچھ گھنٹے آگے یا پیچھے گھمائیں، چنیں کہ آخر کس گھنٹے پر آ کر رکے گی (12 کے ماڈیولس پر حساب)',
+      'کافی درست جوابات پر لیول مکمل (سوالوں کی تعداد اور وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)؛ وقت صفر ہونے پر ناکامی'
+    ],
+    he: [
+      'מחוג השעון מצביע על שעה מסוימת',
+      'מזיזים קדימה או אחורה מספר שעות נתון, ובוחרים על איזו שעה הוא נוחת (לפי מודולו 12)',
+      'ענו נכון על מספיק שאלות כדי לעבור את השלב (מספר השאלות ומגבלת הזמן משתנים לפי רמת הקושי); כשהזמן מגיע לאפס, הפסדתם'
     ]
   },
   'modulo_path': {
@@ -21060,6 +23970,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May nakatagong landas sa isang 5×5 na grid, at ibinigay na ang simula nito.',
       'Bawat hakbang, maaari ka lamang lumipat sa katabing cell (pataas, pababa, pakaliwa, pakanan) na ang halaga ay eksaktong +1 (pagkatapos ng 8 ay babalik sa 0).',
       'Lakbayin ang buong landas — pasado ka kapag nakapaglakad ng 6 cell, at kapag 3 beses kang nagkamali ng hakbang, mabibigo ka.'
+    ],
+    fa: [
+      'در خانه‌های ۵×۵ مسیری پنهان است و نقطه شروع داده شده است',
+      'هر بار فقط می‌توانید به خانه مجاور بالا، پایین، چپ یا راست بروید که مقدارش دقیقاً ۱+ باشد (با رسیدن به ۸ به ۰ برمی‌گردد)',
+      'کل مسیر را طی کنید؛ با ۶ خانه مرحله را رد می‌کنید و با ۳ قدم اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      '5×5 کے خانوں میں ایک راستہ چھپا ہے، نقطہ آغاز دے دیا گیا ہے',
+      'ہر قدم صرف اوپر نیچے بائیں دائیں ملحقہ خانے پر جا سکتے ہیں جس کی قدر ٹھیک +1 ہو (8 پر پہنچ کر 0 ہو جاتا ہے)',
+      'پورا راستہ طے کریں؛ 6 خانے مکمل کریں تو لیول مکمل، 3 غلط قدم پر ناکامی'
+    ],
+    he: [
+      'בלוח 5×5 מוסתר מסלול, ונקודת ההתחלה כבר נתונה',
+      'מותר לעבור רק למשבצת סמוכה למעלה, למטה, שמאלה או ימינה שערכה גבוה בדיוק ב־+1 (אחרי 8 חוזרים ל־0)',
+      'עברו את כל המסלול; 6 משבצות מעבירות את השלב, ו־3 צעדים שגויים גוררים הפסד'
     ]
   },
   'number_bonds_all': {
@@ -21174,6 +24099,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang target ay n, at ang bawat numero mula 1 hanggang n ay lumilitaw nang dalawang beses sa board.',
       'Pindutin ang dalawang tile — kapag ang kabuuan nila ay = n, bumubuo sila ng pares at agad na nawawala ang dalawa.',
       'Hanapin ang lahat ng pares para makapasa; kapag 3 beses kang nagkamali ng pindot, mabibigo ka.'
+    ],
+    fa: [
+      'عدد هدف n است و روی تخته هر عدد از ۱ تا n دو بار ظاهر می‌شود',
+      'هر بار دو کاشی را ضربه بزنید؛ اگر مجموعشان برابر n باشد یک جفت ساخته می‌شود و آن دو کاشی حذف می‌شوند',
+      'با پیدا کردن همه جفت‌ها مرحله را رد می‌کنید؛ با ۳ ضربه اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'ہدف عدد n ہے، تختے پر 1 سے n تک ہر عدد دو دو بار آیا ہے',
+      'ہر بار دو خانے ٹیپ کریں، اگر دونوں کا مجموعہ = n ہو تو ایک جوڑا بن کر دونوں ختم ہو جاتے ہیں',
+      'تمام جوڑے ڈھونڈ لیں تو لیول مکمل؛ 3 غلط ٹیپ پر ناکامی'
+    ],
+    he: [
+      'מספר היעד הוא n, ועל הלוח כל מספר מ־1 עד n מופיע פעמיים',
+      'בכל פעם הקישו על שתי משבצות; אם סכומן שווה ל־n הן יוצרות זוג ומסולקות מיד',
+      'מצאו את כל הזוגות האפשריים כדי לעבור את השלב; 3 הקשות שגויות גוררות הפסד'
     ]
   },
   'pattern_sequence_draw': {
@@ -21288,6 +24228,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 3×3 na grid na may numerong 1 hanggang 9.',
       'Magsimula sa 1 at bawat hakbang ay sumulong ng k cell (pagkatapos ng 9 ay babalik sa 1), at pindutin ang mga cell sa ganitong ayos.',
       'Pasado ka kapag nai-on ang lahat ng 9 cell sa tamang ayos; kapag 3 beses kang nagkamali ng pindot, mabibigo ka.'
+    ],
+    fa: [
+      'خانه‌های شبکه ۳×۳ از ۱ تا ۹ شماره‌گذاری شده‌اند',
+      'از ۱ شروع کنید و هر بار k خانه جلو بروید (با عبور از ۹ به ۱ برگردید) و به همین ترتیب خانه‌ها را ضربه بزنید',
+      'با روشن شدن هر ۹ خانه به ترتیب مرحله را رد می‌کنید؛ با ۳ ضربه اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      '3×3 کے خانے 1 سے 9 تک نمبر زدہ ہیں',
+      '1 سے شروع کریں، ہر بار k خانے آگے بڑھیں (9 سے آگے 1 پر واپس)، اسی اصول سے باری باری خانوں پر ٹیپ کریں',
+      '9 خانے سب ترتیب سے روشن ہو جائیں تو لیول مکمل؛ 3 غلط ٹیپ پر ناکامی'
+    ],
+    he: [
+      'משבצות הלוח 3×3 ממוספרות מ־1 עד 9',
+      'מתחילים ב־1 ומתקדמים בכל פעם ב־k משבצות (אחרי 9 חוזרים ל־1); הקישו על המשבצות לפי הסדר הזה',
+      'הדליקו את כל 9 המשבצות לפי הסדר כדי לעבור את השלב; 3 הקשות שגויות גוררות הפסד'
     ]
   },
   'percentage_shopping': {
@@ -21402,6 +24357,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na orihinal na presyo ng isang produkto at diskwento sa screen.',
       'Kalkulahin ang presyong may diskwento at piliin ito mula sa 4 na opsyon.',
       'Normal: 6 na produkto sa kabuuan, pasado ka kapag 5 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'روی صفحه قیمت اصلی و تخفیف یک کالا نمایش داده می‌شود',
+      'قیمت پس از تخفیف را حساب کنید و از میان ۴ گزینه انتخاب کنید',
+      'سطح متوسط: در مجموع ۶ کالا؛ با بیش از ۵ کالای درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'اسکرین پر ایک چیز کی اصل قیمت اور رعایت (ڈسکاؤنٹ) دکھائی جاتی ہے',
+      '4 آپشنوں میں سے رعایت کے بعد کی قیمت نکالیں',
+      'درمیانہ سطح: کل 6 چیزیں، 5 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'על המסך מוצגים המחיר המקורי וההנחה של מוצר',
+      'חשבו את המחיר אחרי ההנחה ובחרו מבין 4 אפשרויות',
+      'ברמה הבינונית: 6 מוצרים בסך הכול, ועוברים עם 5 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'prime_factor_trees': {
@@ -21516,6 +24486,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May composite number sa screen na kailangang hatiin hanggang prime factors.',
       'Bawat pagkakataon, pumili ng prime na naghahati nito at magpatuloy hanggang sa dulo.',
       'Normal: pasado ka kapag 4 sa 5 factor tree ang natapos nang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'روی صفحه یک عدد مرکب است که باید تا آخر به عامل‌های اول تجزیه شود',
+      'هر بار عدد اولی را انتخاب کنید که بر آن بخش‌پذیر است و تا انتها ادامه دهید',
+      'سطح متوسط: از ۵ درخت تجزیه، ۴ درخت را درست تجزیه کنید تا مرحله را رد کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'اسکرین پر ایک مرکب عدد ہے، اسے آخری حد تک مفرد عوامل میں توڑنا ہے',
+      'ہر بار وہ مفرد عدد چنیں جو اسے پورا تقسیم کرے، آخر تک توڑتے جائیں',
+      'درمیانہ سطح: 5 میں سے 4 مفرد عاملی درخت درست توڑیں تو لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'על המסך מוצג מספר פריק שצריך לפרק לגורמים ראשוניים',
+      'בכל שלב בחרו מספר ראשוני שמחלק אותו בלי שארית והמשיכו עד הסוף',
+      'ברמה הבינונית: פרו נכון 4 עצי גורמים מתוך 5 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'prime_gap_hunt': {
@@ -21630,6 +24615,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hanapin ang pagkakaiba ng dalawang magkatabing prime.',
       'Halimbawa, may pagitan na 4 ang 7 at 11.',
       'Normal: 10 tanong sa kabuuan; pasado ka kapag 7 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'اختلاف بین دو عدد اول متوالی را پیدا کنید',
+      'مثلاً بین ۷ و ۱۱ فاصله ۴ است',
+      'سطح متوسط: در مجموع ۱۰ سؤال؛ با بیش از ۷ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'دو ملحقہ مفرد اعداد کے درمیان فرق ڈھونڈیں',
+      'مثلاً 7 اور 11 کے درمیان 4 کا فاصلہ ہے',
+      'درمیانہ سطح: کل 10 سوال، 7 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מצאו את ההפרש בין שני מספרים ראשוניים סמוכים',
+      'למשל, בין 7 ל־11 ההפרש הוא 4',
+      'ברמה הבינונית: 10 שאלות בסך הכול, ועוברים עם 7 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'prime_hunter': {
@@ -21744,6 +24744,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 5×5 na grid ng mga numero.',
       'Pindutin ang lahat ng prime sa loob nito, at mag-ingat na huwag mapindot ang composite.',
       'Pasado ka kapag natapos ang 2 round (nagbabago ang bilang ng round ayon sa antas ng hirap: 2 / 3 / 4).'
+    ],
+    fa: [
+      'یک جدول عددی ۵×۵',
+      'همه اعداد اول داخل آن را ضربه بزنید و دقت کنید اشتباهی روی عدد مرکب نزنید',
+      'با شکار ۲ مرحله قبول می‌شوید (تعداد مراحل با سطح دشواری تغییر می‌کند: ۲ / ۳ / ۴ مرحله)'
+    ],
+    ur: [
+      '5×5 کا عددی جال',
+      'اس میں جتنے بھی مفرد اعداد ہیں سب پر ٹیپ کر کے ختم کریں، خیال رہے مرکب عدد پر غلطی سے ٹیپ نہ ہو',
+      '2 لیول مکمل کریں تو لیول مکمل (لیول مشکل کے مطابق: 2 / 3 / 4)'
+    ],
+    he: [
+      'מערך מספרים בגודל 5×5',
+      'הקישו על כל המספרים הראשוניים שבתוכו, והיזהרו לא להקיש בטעות על מספר פריק',
+      'צדו 2 שלבים כדי לעבור את השלב (מספר השלבים משתנה לפי רמת הקושי: 2 / 3 / 4 שלבים)'
     ]
   },
   'pythagorean_triple_builder': {
@@ -21858,6 +24873,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kailangang bumuo ng Pythagorean triple — tatlong gilid na tumutugon sa a² + b² = c².',
       'Buuin ang mga haba ng tatlong gilid ayon sa hinihingi ng tanong.',
       'Depende sa antas ng hirap ang bilang ng round (madali 4 / normal 6 / mahirap 8) — maabot ang pass line na 3 / 5 / 7 para makapasa.'
+    ],
+    fa: [
+      'باید یک سه‌گانه فیثاغورسی بسازید (سه ضلع که a² + b² = c² باشد)',
+      'طول سه ضلع را طبق خواسته سؤال کنار هم بچینید',
+      'تعداد مراحل بسته به دشواری (آسان ۴ / متوسط ۶ / دشوار ۸) است؛ با حل کردن تا حد قبولی (۳ / ۵ / ۷) مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'فیثاغورثی ثلاثی بنانی ہے (تین اضلاع جو a² + b² = c² پوری کریں)',
+      'سوال کے مطابق تینوں اضلاع کی لمبائیاں جوڑیں',
+      'لیول مشکل کے مطابق (آسان 4 / درمیانہ 6 / مشکل 8)، پاس ہونے کی حد (3 / 5 / 7) تک حل کریں تو لیول مکمل'
+    ],
+    he: [
+      'צריך לבנות שלשה פיתגורית (שלוש צלעות שמקיימות a² + b² = c²)',
+      'הרכיבו את אורכי שלוש הצלעות לפי דרישת השאלה',
+      'מספר השאלות לפי רמת הקושי (קל 4 / בינוני 6 / קשה 8), ועוברים כשמגיעים לקו המעבר (3 / 5 / 7)'
     ]
   },
   'radical_roots': {
@@ -21972,6 +25002,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gawing anyong a√b ang isang radical na √n.',
       'Kailangang ilabas ang lahat ng perfect-square factor mula sa n.',
       'Normal: 8 tanong sa kabuuan; pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'یک رادیکال √n را به شکل a√b ساده کنید',
+      'باید همه عامل‌های مربع کامل را از n بیرون بکشید',
+      'سطح متوسط: در مجموع ۸ سؤال؛ با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'جذر √n کو a√b کی شکل میں بدلیں',
+      'n میں سے تمام مربعی عوامل باہر نکالنے ہیں',
+      'درمیانہ سطح: کل 8 سوال، 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'פשטו שורש √n לצורה a√b',
+      'הוציאו את כל הגורמים הריבועיים מתוך n',
+      'ברמה הבינונית: 8 שאלות בסך הכול, ועוברים עם 6 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'roman_arithmetic': {
@@ -22086,6 +25131,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May operasyong nakasulat sa Roman numerals sa screen.',
       'Kalkulahin ang resulta, o piliin ang tamang sagot na Roman numeral.',
       'Normal: 8 tanong sa kabuuan; pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'روی صفحه یک عبارت ریاضی با اعداد رومی نوشته شده است',
+      'نتیجه را حساب کنید یا جواب درست را به عدد رومی انتخاب کنید',
+      'سطح متوسط: در مجموع ۸ سؤال؛ با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'اسکرین پر رومن ہندسوں میں لکھی ایک مساوات ہے',
+      'نتیجہ نکالیں، یا درست رومن ہندسی جواب چنیں',
+      'درمیانہ سطح: کل 8 سوال، 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'על המסך תרגיל חשבון כתוב בספרות רומיות',
+      'חשבו את התוצאה, או בחרו את התשובה הנכונה בספרות רומיות',
+      'ברמה הבינונית: 8 שאלות בסך הכול, ועוברים עם 6 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'sequence_sleuth': {
@@ -22200,6 +25260,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nakaayos sa screen ang unang limang termino ng isang sequence.',
       'Hanapin ang panuntunang nasa likod nila at tukuyin ang ikaanim na termino.',
       'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (8 sa Normal); pasado ka kapag mga 70% ang tama.'
+    ],
+    fa: [
+      'پنج جمله اول یک دنباله روی صفحه ردیف شده است',
+      'قاعده پشت آن‌ها را پیدا کنید و جمله ششم را به دست آورید',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۸ سؤال)؛ با حدود هفتاد درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر پہلے پانچ ٹرم ایک قطار میں لگے ہیں',
+      'ان کے پیچھے چھپا اصول ڈھونڈیں اور چھٹا ٹرم نکالیں',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 8 سوال)، تقریباً ستر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'על המסך חמשת האיברים הראשונים של סדרה בשורה',
+      'מצאו את הכלל שמסתתר מאחוריהם והסיקו את האיבר השישי',
+      'מספר השאלות משתנה לפי רמת הקושי (8 שאלות ברמה הבינונית); עוברים עם כ־שבע מתוך עשר תשובות נכונות'
     ]
   },
   'sequence_stack': {
@@ -22314,6 +25389,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May nakasaad na sequence na nakatumpok na sa screen.',
       'Piliin ang susunod na termino mula sa 4 na kandidato (arithmetic o geometric progression ang panuntunan).',
       'Pasado ka kapag nakatumpok na ang 8 antas; kapag 3 beses kang nagkamali, mabibigo ka.'
+    ],
+    fa: [
+      'روی صفحه یک دنباله عددی که از قبل روی هم چیده شده نمایش داده می‌شود',
+      'از میان ۴ نامزد، جمله بعدی را انتخاب کنید (قاعده حسابی یا هندسی است)',
+      'با پر کردن ۸ طبقه مرحله را رد می‌کنید؛ با ۳ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'اسکرین پر پہلے سے جمی ہوئی عددی ترتیب دی جاتی ہے',
+      '4 ممکنہ جوابات میں سے اگلا ٹرم چنیں (اصول حسابی یا ہندسی نسبت کا ہے)',
+      '8 تہیں بھر جائیں تو لیول مکمل؛ 3 غلطیاں ہوں تو ناکامی'
+    ],
+    he: [
+      'על המסך מוצגת סדרת מספרים שכבר נערמה',
+      'בחרו מבין 4 מועמדים את האיבר הבא (הכלל הוא סדרה חשבונית או הנדסית)',
+      'ערמו 8 קומות כדי לעבור את השלב; 3 טעויות גוררות הפסד'
     ]
   },
   'set_theory_venn': {
@@ -22428,6 +25518,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng mga set na A at B at isang numero.',
       'Husgahan kung saang rehiyon ito napupunta: sa A lang, sa B lang, sa dalawa, o wala sa dalawa.',
       'Normal: 8 tanong sa kabuuan; pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'دو مجموعه A و B و یک عدد داده می‌شود',
+      'تشخیص دهید این عدد در کدام ناحیه است: فقط در A، فقط در B، در هر دو، یا در هیچ‌کدام',
+      'سطح متوسط: در مجموع ۸ سؤال؛ با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'مجموعے A، B اور ایک عدد دیا جاتا ہے',
+      'فیصلہ کریں کہ یہ عدد کس حصے میں آتا ہے: صرف A میں، صرف B میں، دونوں میں، یا کسی میں بھی نہیں',
+      'درمیانہ سطح: کل 8 سوال، 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'נתונות קבוצות A ו־B ומספר',
+      'קבעו באיזה אזור המספר נמצא: רק ב־A, רק ב־B, בשתיהן, או באף אחת',
+      'ברמה הבינונית: 8 שאלות בסך הכול, ועוברים עם 6 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'sum_pyramid': {
@@ -22542,6 +25647,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ibinigay na ang 4 na numero sa ilalim ng pyramid.',
       'Punan ang pyramid pataas — ang bawat cell ay kabuuan ng dalawang numerong nasa ilalim nito.',
       'Pasado ka kapag tama ang lahat ng 6 na cell; kapag 3 beses kang nagkamali, mabibigo ka.'
+    ],
+    fa: [
+      'ردیف پایین چهار عدد داده شده است',
+      'هرم را از پایین به بالا پر کنید؛ هر خانه برابر مجموع دو خانه مجاور زیر خودش است',
+      'با پر کردن درست هر ۶ خانه مرحله را رد می‌کنید؛ با ۳ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'نیچے والی قطار کے 4 عدد دے دیے گئے ہیں',
+      'نیچے سے اوپر تک اہرام بھریں — ہر خانہ اس کے نیچے والے دو ملحقہ خانوں کا مجموعہ ہے',
+      '6 خانے سب درست بھر جائیں تو لیول مکمل؛ 3 غلطیاں ہوں تو ناکامی'
+    ],
+    he: [
+      'השורה התחתונה, ובה 4 מספרים, כבר נתונה',
+      'מלאו את הפירמידה מלמטה למעלה — כל משבצת היא סכום שני המספרים הסמוכים שמתחתיה',
+      'מלאו נכון את כל 6 המשבצות כדי לעבור את השלב; 3 טעויות גוררות הפסד'
     ]
   },
   'target_10': {
@@ -22656,6 +25776,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 4×5 na grid ng mga numero.',
       'Pindutin ang dalawang tile na ang kabuuan ay eksaktong 10 para maalis ang mga ito.',
       'Pasado ka kapag naalis lahat bago maubos ang oras (nagbabago ang time limit ayon sa antas ng hirap); kapag nag-expire ang oras at may natira pa, mabibigo ka.'
+    ],
+    fa: [
+      'جدول عددی ۴×۵',
+      'دو کاشی را که مجموعشان دقیقاً ۱۰ می‌شود ضربه بزنید تا حذف شوند',
+      'اگر تا پایان زمان همه را حذف کنید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)؛ اگر زمان تمام شود و کاشی‌ای مانده باشد شکست می‌خورید'
+    ],
+    ur: [
+      '4×5 کا عددی خانہ جال',
+      'دو ٹائلوں پر ٹیپ کریں جن کا مجموعہ بالکل 10 ہو، پھر انہیں مٹا دیں',
+      'وقت کی حد میں سب مٹ جائیں تو لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)؛ وقت ختم اور ٹائلیں باقی ہوں تو ناکامی'
+    ],
+    he: [
+      'לוח מספרים בגודל 4×5',
+      'הקישו על שתי משבצות שסכומן בדיוק 10 כדי לסלק אותן',
+      'סלקו את כולן בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי); אם הזמן נגמר ונשארו משבצות, הפסדתם'
     ]
   },
   'unit_converter_pro': {
@@ -22770,6 +25905,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng halagang may yunit.',
       'Piliin mula sa 4 na opsyon ang tamang resulta ng conversion.',
       'Normal: 10 tanong sa kabuuan; pasado ka kapag 8 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'یک مقدار همراه با واحد داده می‌شود',
+      'از میان ۴ گزینه نتیجه درست تبدیل واحد را انتخاب کنید',
+      'سطح متوسط: در مجموع ۱۰ سؤال؛ با ۸ پاسخ درست یا بیشتر مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'اکائی کے ساتھ ایک قیمت دی جاتی ہے',
+      '4 آپشنوں میں سے تبدیلی کے بعد درست نتیجہ چنیں',
+      'درمیانہ سطح: کل 10 سوال، 8 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מוצג ערך עם יחידת מידה',
+      'בחרו מבין 4 אפשרויות את התוצאה הנכונה לאחר ההמרה',
+      'ברמה הבינונית: 10 שאלות בסך הכול, ועוברים עם 8 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'vector_dot_product': {
@@ -22884,6 +26034,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng dalawang vector (2D o 3D).',
       'Kalkulahin ang kanilang dot product.',
       'Normal: pumili mula sa 4 na opsyon; 8 tanong sa kabuuan, pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'دو بردار داده می‌شود (۲بعدی یا ۳بعدی)',
+      'ضرب نقطه‌ای آن‌ها را حساب کنید',
+      'سطح متوسط: از ۴ گزینه انتخاب کنید؛ در مجموع ۸ سؤال و با ۶ پاسخ درست یا بیشتر مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'دو ویکٹر دیے جاتے ہیں (2 جہتی یا 3 جہتی)',
+      'ان کا ڈاٹ پراڈکٹ (نقطہ ضرب) نکالیں',
+      'درمیانہ سطح: 4 آپشنوں میں سے چنیں؛ کل 8 سوال، 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'נתונים שני וקטורים (דו־ממדיים או תלת־ממדיים)',
+      'חשבו את המכפלה הסקלרית שלהם',
+      'ברמה הבינונית: בחרו מבין 4 אפשרויות; 8 שאלות בסך הכול, ועוברים עם 6 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'vector_grid_alignment': {
@@ -22998,6 +26163,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May markadong panimulang cell at target na cell sa isang grid.',
       'Pindutin ang mga direction key para maglakad ng eksaktong \'vector (dx, dy)\', para makapasok ang punto sa target na cell.',
       'Pasado ka kapag nakahanay ang lahat ng 5 vector; kapag naubos ang hakbang sa isang round bago pa makahanay, mabibigo ka.'
+    ],
+    fa: [
+      'روی شبکه نقطه شروع و خانه هدف مشخص شده است',
+      'با کلیدهای جهت به اندازه «بردار (dx, dy)» قدم بروید و نقطه را به خانه هدف برسانید',
+      'با هم‌تراز شدن هر ۵ بردار مرحله را رد می‌کنید؛ اگر در یک دور قدم‌ها تمام شود و هنوز هم‌تراز نشده باشد شکست می‌خورید'
+    ],
+    ur: [
+      'گرڈ پر ایک نقطہ آغاز اور ہدف خانہ دیا جاتا ہے',
+      'تیر والے بٹنوں سے «ویکٹر (dx, dy)» کے برابر قدم چلیں اور نقطے کو ہدف خانے میں پہنچائیں',
+      '5 ویکٹر سب سیدھ میں آ جائیں تو لیول مکمل؛ کسی راؤنڈ میں قدم ختم ہو جائیں اور سیدھ نہ ملے تو ناکامی'
+    ],
+    he: [
+      'על הרשת מסומנים תא התחלה ותא יעד',
+      'צעדו לפי הווקטור (dx, dy) כדי להכניס את הנקודה אל תא היעד',
+      'יישרו את כל 5 הווקטורים כדי לעבור את השלב; אם נגמרו הצעדים בסיבוב לפני שהצלחתם ליישר, הפסדתם'
     ]
   },
   'vektor_vector': {
@@ -23112,6 +26292,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng dalawang plane vector.',
       'Kalkulahin ang a ± b at piliin ang tamang components mula sa apat na kandidato.',
       'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (8 sa Normal); pasado ka kapag lumampas sa 600 puntos.'
+    ],
+    fa: [
+      'دو بردار صفحه‌ای داده می‌شود',
+      'a ± b را حساب کنید و مؤلفه‌های درست را از چهار نامزد انتخاب کنید',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۸ سؤال)؛ با گرفتن بیش از ۶۰۰ امتیاز مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'دو مستوی ویکٹر دیے جاتے ہیں',
+      'a ± b نکالیں، چار ممکنہ جوابات میں سے درست اجزا چنیں',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 8 سوال)، 600 یا زیادہ اسکور پر لیول مکمل'
+    ],
+    he: [
+      'נתונים שני וקטורים במישור',
+      'חשבו את a ± b ובחרו מבין ארבע אפשרויות את הרכיבים הנכונים',
+      'מספר השאלות משתנה לפי רמת הקושי (8 שאלות ברמה הבינונית); השיגו 600 נקודות או יותר כדי לעבור את השלב'
     ]
   },
   'venn_numbers': {
@@ -23226,6 +26421,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dalawang set: ang A ay mga multiple ng 3, ang B ay mga even na numero.',
       'I-tap ang bawat numero papunta sa rehiyong dapat nitong mapuntahan.',
       'Pasado ka kapag nakapuwesto na ang lahat ng 6 na numero at hindi hihigit sa 3 ang mali.'
+    ],
+    fa: [
+      'دو مجموعه: A مضارب ۳ است و B اعداد زوج',
+      'هر عدد را در ناحیه‌ای که باید باشد ضربه بزنید',
+      'با قرار گرفتن درست هر ۶ عدد و حداکثر ۳ پاسخ اشتباه مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'دو مجموعے: A میں 3 کے ضربیں، B میں جفت اعداد',
+      'ہر عدد کو ٹیپ کر کے اس کے صحیح حصے میں پہنچائیں',
+      '6 اعداد سب اپنی جگہ پہنچ جائیں اور غلطیاں 3 سے زیادہ نہ ہوں تو لیول مکمل'
+    ],
+    he: [
+      'שתי קבוצות: A היא המספרים המתחלקים ב־3, ו־B היא המספרים הזוגיים',
+      'הקישו על כל מספר כדי להכניס אותו לאזור שאליו הוא שייך',
+      'הציבו נכון את כל 6 המספרים עם לא יותר מ־3 טעויות כדי לעבור את השלב'
     ]
   },
   'associative_pairs': {
@@ -23340,6 +26550,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na isang salita sa screen.',
       'Piliin mula sa apat na salita ang kapares nito — isang associative na ugnayan, halimbawa ang \'panulat\' at \'papel\'.',
       'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (8 sa Normal); pasado ka kapag lumampas sa 600 puntos.'
+    ],
+    fa: [
+      'روی صفحه یک واژه نمایش داده می‌شود',
+      'از میان چهار واژه، واژه‌ای را انتخاب کنید که با آن جفت می‌شود (رابطه تداعی، مثلاً «قلم» با «کاغذ»)',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۸ سؤال)؛ با گرفتن بیش از ۶۰۰ امتیاز مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر ایک لفظ دیا جاتا ہے',
+      'چار لفظوں میں سے وہ چنیں جو اس کا جوڑا بنے (تعلقِ خیال، مثلاً «قلم» کا «کاغذ»)',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 8 سوال)، 600 یا زیادہ اسکور پر لیول مکمل'
+    ],
+    he: [
+      'על המסך מוצגת מילה',
+      'בחרו מבין ארבע מילים את זו שמתחברת אליה בזוג (קשר אסוציאטיבי, למשל «עט» עם «נייר»)',
+      'מספר השאלות משתנה לפי רמת הקושי (8 שאלות ברמה הבינונית); השיגו 600 נקודות או יותר כדי לעבור את השלב'
     ]
   },
   'attentional_blink': {
@@ -23454,6 +26679,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mabilis na sumisilay ang isang serye ng karakter nang isa-isa.',
       'Isa sa mga ito ay isang digit — alamin kung anong digit ito.',
       'Normal: pasado ka kapag 4 o higit pang round ang tama sa 5, at bawat round ay 40 ms na mas mabilis; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'رشته‌ای از نویسه‌ها یکی پس از دیگری سریع چشمک می‌زنند',
+      'یکی از آن‌ها یک رقم است و باید بفهمید کدام عدد است',
+      'سطح متوسط: از ۵ دور با بیش از ۴ دور درست مرحله را رد می‌کنید؛ فاصله هر دور ۴۰ میلی‌ثانیه سریع‌تر می‌شود؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'حروف کی ایک قطار تیزی سے ایک کے بعد ایک چمکتی ہے',
+      'ان میں ایک ہندسہ ہوتا ہے، آپ نے وہی ڈھونڈنا ہے',
+      'درمیانہ سطح: 5 راؤنڈ میں 4 یا زیادہ درست پر لیول مکمل، ہر راؤنڈ کا وقفہ 40 ملی سیکنڈ مزید تیز ہوتا جاتا ہے؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'רצף תווים מובהק במהירות אחד אחרי השני',
+      'אחד מהם הוא ספרה — עליכם למצוא איזו ספרה היא',
+      'ברמה הבינונית: ענו נכון על 4 סיבובים או יותר מתוך 5 כדי לעבור את השלב, והמרווח בכל סיבוב מתקצר בעוד 40 מילישניות; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'card_counting_memory': {
@@ -23568,6 +26808,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mabilis na sumisilay ang 8 baraha nang isang beses, at may isang barahang lumilitaw nang dalawang beses.',
       'Pagkatapos ng silay, pindutin ang barahang naulit.',
       'Normal: pasado ka kapag 6 o higit pang round ang tama sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      '۸ کارت به‌سرعت یک بار چشمک می‌زنند و یکی از آن‌ها دو بار ظاهر می‌شود',
+      'پس از پایان، کارتی را که تکرار شده بود ضربه بزنید',
+      'سطح متوسط: از ۸ دور با بیش از ۶ دور درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      '8 پتے تیزی سے ایک بار چمک کر گزر جاتے ہیں، ان میں ایک پتہ دو بار آتا ہے',
+      'چمکنے کے بعد وہی دہرایا گیا پتہ ٹیپ کریں',
+      'درمیانہ سطح: 8 راؤنڈ میں 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      '8 קלפים מובהקים במהירות פעם אחת, ואחד מהם מופיע פעמיים',
+      'אחרי ההבהוב הקישו על הקלף שחזר על עצמו',
+      'ברמה הבינונית: ענו נכון על 6 סיבובים או יותר מתוך 8 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'change_blindness': {
@@ -23682,6 +26937,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May 3×3 na grid na sumisilay muna nang 1.3 segundo para kabisaduhin mo.',
       'Pagkatapos bumaligtad ang screen at muling lumitaw, may isang cell na palihim na pinalitan.',
       'Normal: ituro kung aling cell ang pinalitan; pasado ka kapag 4 o higit pang round ang tama sa 6; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'شبکه ۳×۳ اول ۱.۳ ثانیه چشمک می‌زند تا حفظ کنید',
+      'پس از چرخیدن تصویر، بار دوم که نمایش داده می‌شود یکی از خانه‌ها بی‌صدا عوض شده است',
+      'سطح متوسط: مشخص کنید کدام خانه عوض شده؛ از ۶ دور با بیش از ۴ دور درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'نو خانے والا جال پہلے 1.3 سیکنڈ کے لیے چمکتا ہے تاکہ آپ یاد کر لیں',
+      'تصویر پلٹنے کے بعد دوسری بار دکھنے پر ایک خانہ چپکے سے بدل دیا جاتا ہے',
+      'درمیانہ سطح: بتائیں کہ کون سا خانہ بدلا؛ 6 راؤنڈ میں 4 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'לוח 3×3 מובהק 1.3 שניות כדי שתזכרו אותו',
+      'אחרי שהמסך מתהפך ומוצג פעם נוספת, משבצת אחת מוחלפת בשקט',
+      'ברמה הבינונית: ציינו איזו משבצת הוחלפה; ענו נכון על 4 סיבובים או יותר מתוך 6 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'conjunction_search': {
@@ -23796,6 +27066,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kailangang hanapin ang target sa isang field kung saan halo-halo ang kulay at hugis.',
       'Kailangang tumugma ang dalawang katangian — kulay at hugis — hindi pwedeng isa lang ang tingnan.',
       'Pasado ka kapag natapos nang sunud-sunod ang bilang ng round sa antas na ito (4 / 6 / 8); kapag 3 beses kang nagkamali ng pindot, talo ka.'
+    ],
+    fa: [
+      'باید در میدانی که رنگ و شکل در آن قاطی شده هدف را پیدا کنید',
+      'هر دو ویژگی رنگ و شکل باید با هم جور باشند؛ به یکی تنها اکتفا نکنید',
+      'با گذراندن پشت سر هم تعداد مراحل این سطح (۴ / ۶ / ۸ مرحله) مرحله را رد می‌کنید؛ با ۳ ضربه اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'ایسے میدان میں جہاں رنگ اور شکل دونوں ملی جلی ہیں، ہدف ڈھونڈنا ہے',
+      'رنگ اور شکل دونوں خصوصیات میل کھانی چاہئیں، صرف ایک دیکھنا گمراہ کرے گا',
+      'اس درجے کے راؤنڈ لگاتار مکمل کریں (4 / 6 / 8 راؤنڈ) تو لیول مکمل؛ 3 غلط ٹیپ پر ناکامی'
+    ],
+    he: [
+      'צריך למצוא את המטרה בשדה שבו גם הצבע וגם הצורה משתנים',
+      'שני המאפיינים — צבע וצורה — חייבים להתאים, ואסור להסתמך רק על אחד מהם',
+      'עברו את מכסת השלבים של הרמה ברצף (4 / 6 / 8 שלבים) כדי לעבור את השלב; 3 הקשות שגויות גוררות הפסד'
     ]
   },
   'corsi_blocks': {
@@ -23910,6 +27195,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Liliwanag ang mga block nang sunud-sunod.',
       'Pindutin muli ang mga ito sa parehong ayos — pasulong, hindi baliktad.',
       'Pasado ka kapag natama ang isang round na may habang 6; kapag naubos ang 2 buhay, talo ka.'
+    ],
+    fa: [
+      'خانه‌ها یکی پس از دیگری روشن می‌شوند',
+      'به همان ترتیب روی آن‌ها ضربه بزنید (از اول به آخر، نه برعکس)',
+      'با درست پاسخ دادن به یک دور به طول ۶ مرحله را رد می‌کنید؛ با تمام شدن ۲ جان شکست می‌خورید'
+    ],
+    ur: [
+      'خانے باری باری روشن ہوتے ہیں',
+      'اسی ترتیب سے واپس ٹیپ کریں (سیدھی ترتیب میں، الٹی نہیں)',
+      'لمبائی 6 والا راؤنڈ درست کریں تو لیول مکمل؛ 2 جانوں کا استعمال ہو جائے تو ناکامی'
+    ],
+    he: [
+      'המשבצות נדלקות זו אחר זו',
+      'הקישו עליהן חזרה באותו סדר (קדימה, בלי היפוך)',
+      'שחזרו נכון סדרה באורך 6 כדי לעבור את השלב; אם נגמרו 2 החיים, הפסדתם'
     ]
   },
   'counting_span': {
@@ -24024,6 +27324,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Magbilang at magmemorya nang sabay: may ilang dilaw na tuldok ang bawat card — bilangin muna ang mga ito.',
       'Pagkatapos mabilang lahat, alalahanin nang sunud-sunod ang bilang sa bawat card.',
       'Normal: pasado ka kapag perpekto hanggang 5 card; kapag naubos ang 2 buhay, talo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'هم‌زمان بشمارید و به خاطر بسپارید: هر کارت چند نقطه زرد دارد؛ اول بشمارید',
+      'پس از شمردن همه، تعداد هر کارت را به ترتیب به یاد آورید',
+      'سطح متوسط: با درست بودن همه تا ۵ کارت مرحله را رد می‌کنید؛ با تمام شدن ۲ جان شکست می‌خورید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'گنتے جائیں یاد بھی رکھیں: ہر کارڈ پر کچھ پیلے نقطے ہیں، پہلے انہیں گن لیں',
+      'سب گن لینے کے بعد باری باری یاد کریں کہ ہر کارڈ پر کتنے تھے',
+      'درمیانہ سطح: سب درست ہوں اور کارڈز 5 تک پہنچ جائیں تو لیول مکمل؛ 2 جانوں کا استعمال ہو جائے تو ناکامی؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'סופרים וזוכרים בו-זמנית: על כל כרטיס יש כמה נקודות צהובות — קודם ספרו אותן',
+      'אחרי שכל הכרטיסים נגמרו, היזכרו לפי הסדר בכמות שהייתה בכל כרטיס',
+      'ברמה הבינונית: ענו נכון על הכול עד 5 כרטיסים כדי לעבור את השלב; 2 חיים שנגמרים גוררים הפסד; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'd2_attention': {
@@ -24138,6 +27453,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cancellation test: sa isang screen ng mga karakter, pindutin ang lahat ng \'d\' na may eksaktong dalawang maliit na marka.',
       'Huwag pindutin ang mga titik na mali ang bilang ng marka o mali ang titik.',
       'Pasado ka kapag nahanap lahat ng 6 target sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap); kapag nag-expire ang oras, talo ka.'
+    ],
+    fa: [
+      'آزمون خط‌زدن: در یک صفحه نویسه همه «d»هایی را که دقیقاً دو علامت کوچک دارند ضربه بزنید',
+      'اگر تعداد علامت‌ها درست نباشد یا حرف درست نباشد نباید ضربه بزنید',
+      'اگر تا پایان زمان هر ۶ هدف را پیدا کنید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)؛ با تمام شدن زمان شکست می‌خورید'
+    ],
+    ur: [
+      'منسوخی کا امتحان: اسکرین پر حروف میں سے وہ تمام «d» ٹیپ کریں جن پر ٹھیک دو چھوٹے نشان ہوں',
+      'نشانوں کی تعداد غلط ہو یا حرف غلط ہو تو ٹیپ نہیں کرنا',
+      'وقت کی حد میں 6 ہدف ڈھونڈ لیں تو لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)؛ وقت ختم ہونے پر ناکامی'
+    ],
+    he: [
+      'מבחן מחיקת אותיות: הקישו על כל «d» שיש לה בדיוק שני סימונים קטנים',
+      'אסור להקיש על אות עם מספר סימונים שגוי או על אות אחרת',
+      'מצאו את כל 6 המטרות בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי); אם הזמן נגמר, הפסדתם'
     ]
   },
   'delayed_match_sample': {
@@ -24252,6 +27582,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tingnan sandali ang sample na hugis.',
       'Pagkalipas ng maikling sandali, piliin mula sa 4 na hugis ang hugis na nakita kanina.',
       'Normal: pasado ka kapag 6 o higit pang tama sa 8; kapag umabot sa 3 ang maling sagot, talo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'اول یک شکل نمونه را ببینید',
+      'پس از مدت کوتاهی، از میان ۴ شکل همان شکل قبلی را انتخاب کنید',
+      'سطح متوسط: از ۸ سؤال با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ با ۳ پاسخ اشتباه شکست می‌خورید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'پہلے نمونے کی شکل ایک نظر دیکھ لیں',
+      'تھوڑی دیر بعد 4 شکلوں میں سے وہی پہلی شکل چنیں',
+      'درمیانہ سطح: 8 سوالوں میں 6 یا زیادہ درست پر لیول مکمل؛ 3 غلط جوابات پورے ہوں تو ناکامی؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'הביטו לרגע בתבנית לדוגמה',
+      'אחרי השהיה קצרה, בחרו מבין 4 צורות את הצורה שראיתם קודם',
+      'ברמה הבינונית: ענו נכון על 6 שאלות או יותר מתוך 8 כדי לעבור את השלב; 3 תשובות שגויות גוררות הפסד; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'divided_attention': {
@@ -24366,6 +27711,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sabay na nagbabago ang dalawang serye ng simbolo, sa kaliwa at kanan.',
       'Kung saang panig lumitaw ang 🎯, pindutin ang panig na iyon.',
       'Pasado ka kapag 7 o higit pang tama at hindi hihigit sa 2 ang false alarm (nagbabago ang bilang ng beat ayon sa antas ng hirap).'
+    ],
+    fa: [
+      'دو مسیر نماد در چپ و راست هم‌زمان تغییر می‌کنند',
+      'هر طرفی که 🎯 در آن ظاهر شد، همان طرف را ضربه بزنید',
+      'با بیش از ۷ ضربه درست و حداکثر ۲ هشدار اشتباه مرحله را رد می‌کنید (تعداد ضرب با سطح دشواری تغییر می‌کند)'
+    ],
+    ur: [
+      'بائیں اور دائیں دونوں طرف کی علامتیں بیک وقت اچھلتی بدلتی ہیں',
+      'جس طرف 🎯 نظر آئے اسی طرف ٹیپ کریں',
+      '7 یا زیادہ درست ٹکر اور غلط اطلاعات 2 سے زیادہ نہ ہوں تو لیول مکمل (تال کی تعداد مشکل کے ساتھ بدلتی ہے)'
+    ],
+    he: [
+      'שני ערוצי סמלים משמאל ומימין משתנים בו-זמנית',
+      'באיזה צד מופיע 🎯 — הקישו על הצד הזה',
+      'עברו את השלב עם 7 פגיעות או יותר והתראות שווא לא יותר מ־2 (מספר הפעימות משתנה לפי רמת הקושי)'
     ]
   },
   'dnms': {
@@ -24480,6 +27840,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kabisaduhin muna ang isang set ng sample na hugis.',
       'Pagkatapos, piliin mula sa mga opsyon ang \'hindi mo pa nakita\' kanina.',
       'Normal: pasado ka kapag 5 o higit pang round ang tama sa 6; dumarami ang sample sa bawat round; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'اول مجموعه‌ای از شکل‌های نمونه را حفظ کنید',
+      'سپس از میان گزینه‌ها آن شکلی را انتخاب کنید که «همین حالا ندیده‌اید»',
+      'سطح متوسط: از ۶ دور با بیش از ۵ دور درست مرحله را رد می‌کنید؛ تعداد نمونه‌ها دور به دور بیشتر می‌شود؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'پہلے نمونے کی شکلوں کا ایک مجموعہ یاد کریں',
+      'پھر آپشنوں میں سے وہ چنیں جو «ابھی پہلے نہیں دیکھی»',
+      'درمیانہ سطح: 6 راؤنڈ میں 5 یا زیادہ درست پر لیول مکمل؛ نمونوں کی تعداد ہر راؤنڈ میں بڑھتی جاتی ہے؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'תחילה זכרו קבוצה של תבניות לדוגמה',
+      'אחר כך בחרו מבין האפשרויות את זו «שלא ראיתם עכשיו»',
+      'ברמה הבינונית: ענו נכון על 5 סיבובים או יותר מתוך 6 כדי לעבור את השלב; מספר הדוגמאות גדל מסיבוב לסיבוב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'double_n_back': {
@@ -24594,6 +27969,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sabay na sinusubaybayan ang dalawang channel — isa para sa posisyon, isa para sa mga titik.',
       'Ang bawat isa ay kailangang ihambing sa kung ano ito N hakbang ang nakalipas, kung pareho.',
       'Sa N = 2, pasado ka kapag 15 o higit pang tama sa 20 paghuhusga.'
+    ],
+    fa: [
+      'دو کانال موقعیت و حرف هم‌زمان پیش می‌روند',
+      'هر کدام باید با همان چیزی که N قدم قبل بود مقایسه شود و ببینید یکسان است یا نه',
+      'با N = 2، از ۲۰ قضاوت با بیش از ۱۵ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'جگہ اور حرف کی دو نہریں بیک وقت ساتھ ساتھ چلتی ہیں',
+      'ہر ایک کا موازنہ N قدم پہلے والی چیز سے کرنا ہے، کہ یکساں ہے یا نہیں',
+      'N = 2، 20 فیصلوں میں 15 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'שני ערוצים — מיקום ואות — מתקדמים בו-זמנית',
+      'בכל ערוץ צריך להשוות למה שהופיע N צעדים קודם ולבדוק אם הוא זהה',
+      'כש־N = 2, ענו נכון על 15 שיפוטים או יותר מתוך 20 כדי לעבור את השלב'
     ]
   },
   'dual_coding': {
@@ -24708,6 +28098,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sabay na lumilitaw ang mga salita at larawan — kailangang tandaan ang dalawang channel.',
       'Pagkatapos, hanapin ang larawang katumbas ng ibinigay na salita.',
       '6 na tanong sa kabuuan; pasado ka kapag 5 o higit pang tama.'
+    ],
+    fa: [
+      'واژه‌ها همراه با تصویر می‌آیند و باید هر دو کانال را به خاطر بسپارید',
+      'سپس با دیدن واژه باید تصویر مربوط به آن را پیدا کنید',
+      'در مجموع ۶ سؤال؛ با بیش از ۵ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'الفاظ اور تصویریں ایک ساتھ پیش ہوں گی، آپ نے دونوں راستے یاد رکھنے ہیں',
+      'پھر لفظ دے کر اس سے متعلق تصویر ڈھونڈنی ہے',
+      'کل 6 سوال، 5 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'מילים ותמונות מוצגות יחד, ועליכם לזכור את שני הערוצים',
+      'אחר כך, לפי המילה, מצאו את התמונה המתאימה לה',
+      '6 שאלות בסך הכול; ענו נכון על 5 או יותר כדי לעבור את השלב'
     ]
   },
   'dual_task_memory': {
@@ -24822,6 +28227,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kabisaduhin muna ang 4 na digit.',
       'Sa kalagitnaan ay may isisingit na mental na aritmetika — kailangang mapanatili ang 4 na digit habang nagkukuwenta.',
       'Normal: sa huli, alalahanin ang mga digit; 3 round na 12 digit lahat, pasado ka kapag 9 o higit pang digit ang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'اول ۴ رقم را حفظ کنید',
+      'در میانه راه یک بخش محاسبه ذهنی اضافه می‌شود و باید هم‌زمان با محاسبه آن ۴ رقم را نگه دارید',
+      'سطح متوسط: در پایان ارقام را به یاد آورید؛ در ۳ دور مجموعاً ۱۲ رقم، با بیش از ۹ رقم درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'پہلے 4 ہندسے یاد کریں',
+      'درمیان میں ذہنی حساب آ جائے گا، آپ نے حساب کرتے ہوئے وہ 4 ہندسے بھی سنبھالے رکھنے ہیں',
+      'درمیانہ سطح: آخر میں ہندسے یاد کریں؛ 3 راؤنڈ میں کل 12 ہندسے، 9 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'תחילה זכרו 4 ספרות',
+      'במהלך הדרך יופיע קטע חשבון בעל פה — עליכם לחשב ובמקביל לשמור על 4 הספרות',
+      'ברמה הבינונית: בסוף נזכרים בספרות; 3 סיבובים עם 12 ספרות בסך הכול, ועוברים עם 9 ספרות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'event_timeline_memory': {
@@ -24936,6 +28356,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isa-isa na lumilitaw ang ilang event sa ayos.',
       'Pagkatapos, ihahalo ang mga ito at kailangan mong pindutin muli ang mga ito sa orihinal na ayos.',
       'Nagbabago ang bilang ng round ayon sa antas ng hirap (3 sa Normal); pasado ka kapag 2 o higit pang round ang tama — mabibilang lang ang isang round kapag tama ang lahat ng 4 na event sa ayos.'
+    ],
+    fa: [
+      'چند رویداد به ترتیب یکی پس از دیگری ظاهر می‌شوند',
+      'سپس به‌هم‌ریخته می‌شوند و باید آن‌ها را به ترتیب قبلی ضربه بزنید',
+      'تعداد دورها با سطح دشواری تغییر می‌کند (در سطح متوسط ۳ دور)؛ با بیش از ۲ دور درست مرحله را رد می‌کنید؛ یک دور فقط وقتی درست حساب می‌شود که هر ۴ رویداد به ترتیب باشند'
+    ],
+    ur: [
+      'کئی واقعات ایک کے بعد ایک ترتیب سے سامنے آتے ہیں',
+      'پھر انہیں بکھیر دیا جاتا ہے، آپ نے اصل ترتیب سے واپس ٹیپ کرنا ہے',
+      'راؤنڈز کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 3 راؤنڈ)؛ 2 یا زیادہ راؤنڈ درست پر لیول مکمل — کسی راؤنڈ میں چاروں واقعات درست ہوں تب ہی وہ راؤنڈ درست شمار ہوتا ہے'
+    ],
+    he: [
+      'כמה אירועים מופיעים בזה אחר זה לפי הסדר',
+      'אחר כך הם מעורבבים, ועליכם להקיש עליהם חזרה לפי הסדר המקורי',
+      'מספר הסיבובים משתנה לפי רמת הקושי (3 סיבובים ברמה הבינונית); עוברים עם 2 סיבובים נכונים או יותר — סיבוב נחשב נכון רק אם כל 4 האירועים בסדר'
     ]
   },
   'face_name_association': {
@@ -25050,6 +28485,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kabisaduhin muna ang pangalan ng bawat isa sa 6 na mukha.',
       'Pagkatapos, isa-isa nang lumitaw ang mga mukha at kailangang itugma ang mga ito sa tamang pangalan.',
       'Pasado ka kapag 5 o higit pang tama sa 6.'
+    ],
+    fa: [
+      'اول نام ۶ چهره را به خاطر بسپارید',
+      'سپس چهره‌ها یکی یکی نشان داده می‌شوند و باید نام درست را به آن‌ها نسبت دهید',
+      'از ۶ سؤال با بیش از ۵ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'پہلے 6 چہروں کے نام یاد کریں',
+      'پھر ایک ایک چہرہ دیا جائے گا، آپ نے درست نام جوڑنا ہے',
+      '6 سوالوں میں 5 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'תחילה זכרו את השמות של 6 פרצופים',
+      'אחר כך מוצגים הפרצופים אחד אחרי השני, ועליכם להתאים לכל אחד את השם הנכון',
+      'ענו נכון על 5 שאלות או יותר מתוך 6 כדי לעבור את השלב'
     ]
   },
   'face_trait_association': {
@@ -25164,6 +28614,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kabisaduhin muna ang \'katangian\' ng bawat isa sa 6 na mukha (halimbawa label ng trabaho o libangan).',
       'Pagkatapos, sa pagtingin sa mukha, alalahanin kung aling katangian ang katumbas nito.',
       'Pasado ka kapag 5 o higit pang tama sa 6.'
+    ],
+    fa: [
+      'اول «ویژگی» هر یک از ۶ چهره را حفظ کنید (مثلاً برچسب شغل یا سرگرمی)',
+      'سپس با دیدن چهره به یاد آورید که کدام ویژگی متعلق به آن است',
+      'از ۶ سؤال با بیش از ۵ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'پہلے 6 چہروں کی «خصوصیت» یاد کریں (مثلاً پیشے یا شوق کا لیبل)',
+      'پھر چہرہ دیکھ کر یاد کریں کہ اس سے کون سی خصوصیت وابستہ تھی',
+      '6 سوالوں میں 5 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'תחילה זכרו את ה«תכונה» של כל אחד מ־6 הפרצופים (למשל תווית של מקצוע או תחביב)',
+      'אחר כך, לפי הפרצוף, היזכרו איזו תכונה מתאימה לו',
+      'ענו נכון על 5 שאלות או יותר מתוך 6 כדי לעבור את השלב'
     ]
   },
   'feature_matrix_recall': {
@@ -25278,6 +28743,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa isang 4×4 na grid ay may liliwanag na 3 pulang cell at 3 asul na cell.',
       'Pagkatapos matakpan, pindutin lamang ang kulay na hinihingi sa iyo.',
       'Pasado ka kapag tama lahat ng 3 cell na napili.'
+    ],
+    fa: [
+      'در خانه‌های ۴×۴ سه خانه قرمز و سه خانه آبی روشن می‌شوند',
+      'پس از پوشیده شدن، فقط همان رنگی را که خواسته شده ضربه بزنید',
+      'با درست بودن هر ۳ خانه انتخابی مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '4×4 کے خانوں میں 3 سرخ اور 3 نیلے خانے روشن ہوں گے',
+      'چھپ جانے کے بعد صرف وہی رنگ ٹیپ کریں جو آپ سے پوچھا گیا تھا',
+      'چنے ہوئے 3 خانے سب درست ہوں تو لیول مکمل'
+    ],
+    he: [
+      'בלוח 4×4 יידלקו 3 משבצות אדומות ו־3 משבצות כחולות',
+      'אחרי שהן מוסתרות, הקישו רק על הצבע שהתבקשתם',
+      'כל 3 המשבצות שתבחרו צריכות להיות נכונות כדי לעבור את השלב'
     ]
   },
   'flanker_test': {
@@ -25392,6 +28872,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na isang hilera ng mga palaso; ang nasa gitna lamang ang target.',
       'Ang mga palaso sa magkabilang gilid ay pwedeng pareho o kabaligtaran ang direksyon — huwag pansinin ang mga ito.',
       'Normal: pasado ka kapag 11 o higit pang tama sa 12 at mas mababa sa 900 ms ang average na reaksyon; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'ردیفی از فلش‌ها ظاهر می‌شود و فقط فلش وسط هدف است',
+      'فلش‌های دو طرف ممکن است هم‌جهت یا مخالف آن باشند؛ باید نادیده‌شان بگیرید',
+      'سطح متوسط: از ۱۲ سؤال با بیش از ۱۱ پاسخ درست و میانگین واکنش کمتر از ۹۰۰ میلی‌ثانیه مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'تیروں کی ایک قطار آتی ہے، صرف درمیان والا ہدف ہے',
+      'دونوں طرف کے تیر اس کے ہم رخ بھی ہو سکتے ہیں اور الٹ رخ بھی — انہیں نظر انداز کریں',
+      'درمیانہ سطح: 12 سوالوں میں 11 یا زیادہ درست اور اوسط ردعمل 900 ملی سیکنڈ سے کم ہو تو لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מופיעה שורה של חצים, ורק החץ האמצעי הוא המטרה',
+      'החצים שמשני הצדדים יכולים להצביע לאותו כיוון או בכיוון ההפוך — התעלמו מהם',
+      'ברמה הבינונית: עוברים עם 11 תשובות נכונות או יותר מתוך 12 וגם זמן תגובה ממוצע נמוך מ־900 מילישניות; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'frequency_tap': {
@@ -25510,6 +29005,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin ang disc ayon sa beat na 100 BPM.',
       'Subukang tumama sa beat — itinatala ng system ang error mo sa bawat pindot.',
       'Normal: pasado ka kapag 16 o higit pang tama sa 20 beat; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'با ضرب‌آهنگ ۱۰۰ BPM روی دیسک ضربه بزنید',
+      'سعی کنید دقیقاً روی ضرب بنشینید؛ سیستم خطای هر ضربه شما را ثبت می‌کند',
+      'سطح متوسط: از ۲۰ ضرب با بیش از ۱۶ ضرب درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      '100 BPM کی تال پر ڈسک کو ٹیپ کریں',
+      'جتنا ہو سکے تال کی سمت ٹیپ کریں، سسٹم آپ کی ہر بار کی غلطی محفوظ کرتا ہے',
+      'درمیانہ سطح: 20 تالوں میں 16 یا زیادہ درست ٹیپ پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'הקישו על הדיסק לפי פעימה של 100 BPM',
+      'נסו לפגוע בדיוק בפעימה; המערכת רושמת את הסטייה בכל הקשה',
+      'ברמה הבינונית: עוברים עם 16 פגיעות או יותר מתוך 20 פעימות; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'ghost_tap': {
@@ -25624,6 +29134,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May multo na sumisilay nang sandali sa isang 4×4 na grid.',
       'Pindutin ito habang naroon pa — at habang tumatagal, lalong mabilis itong sumisilay.',
       'Depende sa antas ng hirap ang kabuuang bilang ng multo (11 / 15 / 20); pasado ka kapag nahuli mo ang mga 80%.'
+    ],
+    fa: [
+      'در خانه‌های ۴×۴ یک روح برای لحظه‌ای ظاهر می‌شود',
+      'تا وقتی آن‌جاست رویش ضربه بزنید؛ هرچه جلوتر بروید سریع‌تر ظاهر می‌شود',
+      'تعداد کل ارواح با سطح دشواری تغییر می‌کند (۱۱ / ۱۵ / ۲۰ روح)؛ با گرفتن حدود هشتاد درصد مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '4×4 کے خانوں میں ایک بھوت چمک کر غائب ہو جائے گا',
+      'جب تک وہ موجود ہو تب ہی اس پر ٹیپ کریں؛ آگے جتنا بڑھیں گے وہ اتنا تیز چمکے گا',
+      'بھوتوں کی کل تعداد مشکل کے مطابق (11 / 15 / 20)، تقریباً اسی فیصد پکڑ لیں تو لیول مکمل'
+    ],
+    he: [
+      'בלוח 4×4 מופיע רוח רפאים לרגע ונעלם',
+      'הקישו עליו בזמן שהוא עדיין שם; ככל שמתקדמים הוא מופיע ונעלם מהר יותר',
+      'מספר הרוחות משתנה לפי רמת הקושי (11 / 15 / 20), ועוברים עם כ־80% תפיסות'
     ]
   },
   'grocery_list': {
@@ -25738,6 +29263,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kabisaduhin muna ang isang listahan ng pinamili.',
       'Pagkatapos, sagutin isa-isa: kasama ba sa listahan ang bagay na ito?',
       'Nagbabago ang bilang ng round ayon sa antas ng hirap (3 sa Normal); pasado ka kapag hindi bababa sa 75% ang tama.'
+    ],
+    fa: [
+      'اول یک لیست خرید را حفظ کنید',
+      'سپس سؤال به سؤال تشخیص دهید «آیا این کالا در لیست بود؟»',
+      'تعداد دورها با سطح دشواری تغییر می‌کند (در سطح متوسط ۳ دور)؛ با بیش از ۷۵٪ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'پہلے خریداری کی فہرست یاد کریں',
+      'پھر سوال بہ سوال فیصلہ کریں کہ «یہ چیز فہرست میں تھی یا نہیں»',
+      'راؤنڈز کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 3 راؤنڈ)؛ 75% یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'תחילה זכרו רשימת קניות',
+      'אחר כך ענו שאלה אחרי שאלה: האם הפריט הזה היה ברשימה?',
+      'מספר הסיבובים משתנה לפי רמת הקושי (3 סיבובים ברמה הבינונית); עוברים עם 75% תשובות נכונות או יותר'
     ]
   },
   'mandala_recall': {
@@ -25852,6 +29392,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Liliwanag ang mga kulay na cell nang 2 segundo, pagkatapos ay mamamatay.',
       'Mula sa memorya, pindutin muli ang lahat ng cell na naliwanagan.',
       'Pasado ka kapag natapos nang sunud-sunod ang bilang ng round sa antas na ito (3 / 4 / 5); isang pagkakamali lang ay talo ka.'
+    ],
+    fa: [
+      'خانه‌های رنگی ۲ ثانیه روشن می‌شوند و بعد خاموش',
+      'از حفظ، همه خانه‌ای را که روشن شده بودند ضربه بزنید',
+      'با گذراندن پشت سر هم تعداد مراحل این سطح (۳ / ۴ / ۵ مرحله) مرحله را رد می‌کنید؛ با یک اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'رنگین خانے 2 سیکنڈ کے لیے روشن ہو کر بجھ جاتے ہیں',
+      'یادداشت سے وہ تمام خانے واپس ٹیپ کریں جو روشن ہوئے تھے',
+      'اس درجے کے راؤنڈ لگاتار مکمل کریں (3 / 4 / 5 راؤنڈ) تو لیول مکمل؛ ایک غلطی پر ناکامی'
+    ],
+    he: [
+      'משבצות צבע נדלקות למשך 2 שניות ואז כבות',
+      'לפי הזיכרון, הקישו חזרה על כל המשבצות שהיו דולקות',
+      'עברו את מכסת השלבים של הרמה ברצף (3 / 4 / 5 שלבים) כדי לעבור את השלב; טעות אחת גוררת הפסד'
     ]
   },
   'memory_matrix': {
@@ -25966,6 +29521,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May isang set ng cell na sumisilay nang isang beses.',
       'Pindutin muli ang lahat ng mga ito mula sa memorya.',
       'Pasado ka kapag natapos ang 5 round; kapag 3 beses kang nagkamali ng pindot, mabibigo ka.'
+    ],
+    fa: [
+      'مجموعه‌ای از خانه‌ها یک بار چشمک می‌زنند',
+      'از حفظ، همه آن‌ها را ضربه بزنید',
+      'با گذراندن ۵ مرحله مرحله را رد می‌کنید؛ با ۳ ضربه اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'خانوں کا ایک مجموعہ ایک بار چمکتا ہے',
+      'یادداشت سے ان سب کو ٹیپ کر کے دکھائیں',
+      '5 لیول پار کریں تو لیول مکمل؛ 3 غلط ٹیپ پر ناکامی'
+    ],
+    he: [
+      'קבוצת משבצות מובהקת לרגע',
+      'לפי הזיכרון, הקישו על כולן',
+      'עברו 5 שלבים כדי לעבור את השלב; 3 הקשות שגויות גוררות הפסד'
     ]
   },
   'multiple_object_tracking': {
@@ -26080,6 +29650,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May ilang tuldok na magha-highlight muna nang sandali — iyon ang mga target na dapat bantayan.',
       'Pagkatapos mawala ang highlight, hahalo sila sa iba pang tuldok at sabay-sabay na gagalaw.',
       'Normal: kapag tumigil na lahat, ituro ang mga orihinal na target; pasado ka kapag 2 o higit pang round na perpekto sa 3; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'چند نقطه اول برای لحظه‌ای برجسته می‌شوند و همان‌ها هدف‌هایی هستند که باید زیر نظر بگیرید',
+      'پس از محو شدن برجستگی، آن‌ها بین بقیه نقاط قاطی می‌شوند و با هم حرکت می‌کنند',
+      'سطح متوسط: پس از ایستادن، همان هدف‌های قبلی را مشخص کنید؛ از ۳ دور با درست بودن کامل بیش از ۲ دور مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'کچھ نقطے پہلے تھوڑی دیر کے لیے نمایاں ہوں گے، وہی نظر رکھنے والے ہدف ہیں',
+      'نمایاں ہونا ختم ہونے کے بعد وہ دوسرے نقطوں میں گھل مل کر ساتھ ساتھ حرکت کرتے ہیں',
+      'درمیانہ سطح: رکنے کے بعد بتائیں کہ وہی ہدف کون سے تھے؛ 3 راؤنڈ میں 2 یا زیادہ راؤنڈ مکمل درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'כמה נקודות מוארות לרגע — אלו המטרות שצריך לעקוב אחריהן',
+      'אחרי שההארה נעלמת הן מתערבבות עם שאר הנקודות ונעות יחד',
+      'ברמה הבינונית: כשהכול נעצר, ציינו את אותן מטרות; עוברים עם 2 סיבובים נכונים לגמרי או יותר מתוך 3; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'n_back': {
@@ -26194,6 +29779,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isa-isang lumilitaw ang mga titik.',
       'Bawat pagkakataon, husgahan kung ang kasalukuyang titik ay pareho sa titik na 2 hakbang ang nakalipas.',
       'Normal: 12 trial sa kabuuan, pasado ka kapag 9 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'حروف یکی یکی ظاهر می‌شوند',
+      'هر بار تشخیص دهید: حرف فعلی با حرف ۲ قدم قبل یکسان است یا نه',
+      'سطح متوسط: در مجموع ۱۲ آزمون؛ با بیش از ۹ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'حروف ایک ایک کر کے آتے ہیں',
+      'ہر بار فیصلہ کریں: موجودہ حرف 2 قدم پہلے والے حرف کے برابر ہے یا نہیں',
+      'درمیانہ سطح: کل 12 کوششیں، 9 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'אותיות מופיעות אחת אחרי השנייה',
+      'בכל פעם קבעו אם האות הנוכחית זהה לזו שהופיעה 2 צעדים קודם',
+      'ברמה הבינונית: 12 ניסיונות בסך הכול, ועוברים עם 9 תשובות נכונות או יותר; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'narrative_recall': {
@@ -26308,6 +29908,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Magbasa ng isang napakaikling kuwento.',
       'Pagkatapos basahin, sagutin mula sa memorya ang mga tanong sa detalye (3 tanong bawat kuwento).',
       'Ang antas ng hirap ang nagtatakda ng pass line: madali 4 tanong / normal 5 tanong / mahirap 6 tanong (6 tanong ang pwedeng sagutin sa kabuuan).'
+    ],
+    fa: [
+      'یک داستان کوتاه بسیار کوتاه بخوانید',
+      'پس از خواندن، از حفظ به سؤال‌های جزئی پاسخ دهید (برای هر داستان ۳ سؤال)',
+      'دشواری حد قبولی را تعیین می‌کند: آسان ۴ سؤال / متوسط ۵ سؤال / دشوار ۶ سؤال (در کل ۶ سؤال قابل پاسخ است)'
+    ],
+    ur: [
+      'ایک بہت چھوٹی کہانی پڑھیں',
+      'پڑھنے کے بعد یادداشت سے تفصیلی سوالات کے جواب دیں (ہر کہانی پر 3 سوال)',
+      'مشکل کی سطح پاس ہونے کی حد طے کرتی ہے: آسان 4 سوال / درمیانہ 5 سوال / مشکل 6 سوال (کل 6 سوال دستیاب ہیں)'
+    ],
+    he: [
+      'קראו סיפור קצר מאוד',
+      'אחרי הקריאה ענו לפי הזיכרון על שאלות מפורטות (3 שאלות לכל סיפור)',
+      'רמת הקושי קובעת את קו המעבר: קל 4 שאלות / בינוני 5 שאלות / קשה 6 שאלות (בסך הכול אפשר לענות על 6 שאלות)'
     ]
   },
   'negative_space_detection': {
@@ -26422,6 +30037,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Puno ang screen ng mga bloke ng kulay, ngunit ang mga puting puwang ay bumubuo ng isang hugis.',
       'Kailangang kilalanin kung aling hugis ang nabubuo ng \'negative space\'.',
       'Depende sa antas ng hirap ang bilang ng round (madali 4 / normal 6 / mahirap 8) — maabot ang pass line na 3 / 5 / 7 para makapasa.'
+    ],
+    fa: [
+      'تمام صفحه پر از بلوک‌های رنگی است، اما بخش‌های خالی یک شکل می‌سازند',
+      'باید تشخیص دهید این شکل «فضای منفی» کدام است',
+      'تعداد مراحل بسته به دشواری (آسان ۴ / متوسط ۶ / دشوار ۸) است؛ با رسیدن به حد قبولی (۳ / ۵ / ۷) مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'پوری اسکرین رنگین خانوں سے بھری ہے، مگر خالی جگہ مل کر ایک شکل بناتی ہے',
+      'پہچانیں کہ یہ «خالی جگہ» کی شکل کون سی ہے',
+      'لیول مشکل کے مطابق (آسان 4 / درمیانہ 6 / مشکل 8)، پاس ہونے کی حد (3 / 5 / 7) تک درست پر لیول مکمل'
+    ],
+    he: [
+      'כל המסך מלא בריבועי צבע, אבל החלקים הריקים ביניהם יוצרים צורה',
+      'זהו איזו צורה יוצר ה«מרחב השלילי» הזה',
+      'מספר השאלות לפי רמת הקושי (קל 4 / בינוני 6 / קשה 8), ועוברים כשמגיעים לקו המעבר (3 / 5 / 7)'
     ]
   },
   'object_displacement': {
@@ -26536,6 +30166,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May 5 bagay na nakalagay sa 6 na cell.',
       'Pagkatapos sumilay ang pantakip, palihim na lumipat ang isa sa ibang cell.',
       'Normal: ituro kung alin ang gumalaw; pasado ka kapag 6 o higit pang round ang tama sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      '۵ شیء در ۶ خانه چیده شده‌اند',
+      'پس از یک چشمک پوشش، یکی از آن‌ها بی‌صدا به خانه دیگری رفته است',
+      'سطح متوسط: مشخص کنید کدام یکی حرکت کرده؛ از ۸ دور با بیش از ۶ دور درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      '6 خانوں میں 5 چیزیں رکھی ہیں',
+      'پردہ ایک جھماکے میں ہٹتا ہے، ان میں سے ایک چپکے سے دوسرے خانے میں چلی جاتی ہے',
+      'درمیانہ سطح: بتائیں کہ کون سی چیز ہلی؛ 8 راؤنڈ میں 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'ב־6 משבצות מונחים 5 חפצים',
+      'אחרי שהמכסה מובהק לרגע, אחד מהם מתגנב למשבצת אחרת',
+      'ברמה הבינונית: ציינו מי זז; ענו נכון על 6 סיבובים או יותר מתוך 8 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'object_shuffle': {
@@ -26650,6 +30295,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tingnan munang mabuti kung saang kahon nasa ilalim ang 💎.',
       'Magsisimulang magpalitan ng puwesto ang mga kahon nang dalawahan — bantayan mo kung saan ito mapupunta.',
       'Normal: pasado ka kapag 6 o higit pang round ang nahulaan sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'اول خوب ببینید 💎 زیر کدام جعبه است',
+      'جعبه‌ها دوتا-دوتا جای خود را عوض می‌کنند؛ باید مدام مقصد آن را زیر نظر داشته باشید',
+      'سطح متوسط: از ۸ دور با بیش از ۶ دور درست حدس زدن مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'پہلے غور سے دیکھیں کہ 💎 کس ڈبے کے نیچے ہے',
+      'ڈبے دو دو کر کے جگہیں بدلنے لگتے ہیں، آپ نے اس کی آخری جگہ پر نظر رکھنی ہے',
+      'درمیانہ سطح: 8 راؤنڈ میں 6 یا زیادہ درست اندازے پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'תחילה שימו לב תחת איזו קופסה נמצא ה־💎',
+      'הקופסאות מתחילות להחליף מקומות בזוגות — עקבו כל הזמן אחרי המקום שאליו הוא מגיע',
+      'ברמה הבינונית: נחשו נכון 6 סיבובים או יותר מתוך 8 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'operation_span': {
@@ -26764,6 +30424,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May isang set ng maliliit na tanong na lalabas nang sunud-sunod — kailangang kalkulahin ang bawat isa.',
       'Kailangang tandaan ang bawat resulta na nakuha.',
       'Pagkatapos ng lahat ng tanong, alalahanin ang mga resulta sa orihinal na ayos; pasado ka kapag nalampasan ang lahat ng haba ng set na 2 → 3 → 4.'
+    ],
+    fa: [
+      'مجموعه‌ای از سؤال‌های کوچک به ترتیب ظاهر می‌شوند و باید یکی یکی آن‌ها را حساب کنید',
+      'باید هر نتیجه را به خاطر بسپارید',
+      'پس از پایان همه سؤال‌ها، نتایج را به ترتیب قبلی به یاد آورید؛ با گذر از طول‌های ۲ → ۳ → ۴ به‌طور کامل مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'چھوٹے سوالوں کا ایک مجموعہ ترتیب سے آتا ہے، آپ نے ایک ایک کر کے حل کرنا ہے',
+      'ہر حل شدہ نتیجہ یاد رکھنا ہے',
+      'تمام سوال ختم ہونے کے بعد یہ نتائج اصل ترتیب سے یاد کریں؛ مجموعے کا سائز 2 → 3 → 4 سب پار کر لیں تو لیول مکمل'
+    ],
+    he: [
+      'קבוצת תרגילים קטנים מופיעה לפי הסדר, ועליכם לחשב כל אחד מהם',
+      'את כל תוצאה שחישבתם צריך לזכור',
+      'אחרי שכל התרגילים נגמרו, היזכרו בתוצאות לפי הסדר המקורי; עברו את כל הגדלים 2 → 3 → 4 כדי לעבור את השלב'
     ]
   },
   'peripheral_focus': {
@@ -26878,6 +30553,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Itutok ang tingin sa ➕ sa gitna ng screen at huwag ilayo.',
       'Gamitin ang peripheral na paningin para makilala ang simbolong sumisilay sa paligid.',
       'Nagbabago ang bilang ng trial ayon sa antas ng hirap (14 sa Normal); pasado ka kapag mga 70% ang tama.'
+    ],
+    fa: [
+      'چشم را روی ➕ وسط صفحه نگه دارید و آن را برندارید',
+      'با گوشه چشم نمادهایی را که در حاشیه برای لحظه‌ای ظاهر می‌شوند تشخیص دهید',
+      'تعداد دفعات با سطح دشواری تغییر می‌کند (در سطح متوسط ۱۴ بار)؛ با حدود هفتاد درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'آنکھیں اسکرین کے درمیان والے ➕ پر جمائے رکھیں، ہٹائیں نہیں',
+      'کنارے کی نظر سے ارد گرد چمک کر گزرنے والی علامت پہچانیں',
+      'تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 14 بار)؛ تقریباً ستر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'הביטו בעיגול ➕ שבמרכז המסך ואל תסיטו את המבט',
+      'בעזרת הראייה ההיקפית זהו סמלים שמבהקים סביב',
+      'מספר הפעמים משתנה לפי רמת הקושי (14 פעמים ברמה הבינונית); עוברים עם כ־70% תשובות נכונות'
     ]
   },
   'posner_spatial_cueing': {
@@ -26992,6 +30682,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Itutok muna ang tingin sa fixation point sa gitna.',
       'Pagkatapos, may lalabas na babala sa direksyon, at susunod ang target.',
       'Normal: pindutin ang panig kung saan lumitaw ang target nang mabilis hangga\'t kaya; pasado ka kapag 12 o higit pang tama sa 16 (mas mabilis, mas mataas ang puntos); nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'اول به نقطه خیره‌شدن در مرکز خیره شوید',
+      'سپس یک سرنخ جهتی داده می‌شود و بعد هدف ظاهر می‌شود',
+      'سطح متوسط: هرچه سریع‌تر روی طرفی که هدف در آن ظاهر شد ضربه بزنید؛ از ۱۶ بار با بیش از ۱۲ پاسخ درست مرحله را رد می‌کنید (هرچه سریع‌تر امتیاز بیشتر)؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'پہلے مرکزی نقطے پر نظریں جمائیں',
+      'پھر ایک سمت کا اشارہ ملے گا، اس کے بعد ہدف نمودار ہوگا',
+      'درمیانہ سطح: جس طرف ہدف آیا اسی طرف جتنا تیز ہو سکے ٹیپ کریں؛ 16 میں سے 12 یا زیادہ درست پر لیول مکمل (جتنا تیز اسکور اتنا زیادہ)؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'תחילה נעצו את המבט בנקודת המרכז',
+      'אחר כך מופיע רמז כיווני, ואחריו מופיעה המטרה',
+      'ברמה הבינונית: הקישו כמה שיותר מהר על הצד שבו הופיעה המטרה; ענו נכון על 12 מתוך 16 או יותר כדי לעבור את השלב (ככל שמהירים יותר הניקוד גבוה); מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'reading_span': {
@@ -27106,6 +30811,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Magbasa nang isa-isa ang pangungusap at husgahan kung makatuwiran ito.',
       'Pagkatapos ng isang set, alalahanin nang sunud-sunod ang keyword ng bawat pangungusap.',
       'Pasado ka kapag nalampasan ang lahat ng haba ng set na 2 → 3 → 4; ang maling paghuhusga o maling ayos ng pag-alala ay pagkabigo.'
+    ],
+    fa: [
+      'جمله به جمله بخوانید و برای هر جمله تشخیص دهید که روان و معنی‌دار است یا نه',
+      'پس از خواندن یک گروه، واژه کلیدی هر جمله را به ترتیب به یاد آورید',
+      'با گذر کامل از طول‌های ۲ → ۳ → ۴ مرحله را رد می‌کنید؛ اشتباه در تشخیص یا ترتیب یادآوری شکست است'
+    ],
+    ur: [
+      'ایک ایک جملہ پڑھیں اور ہر جملے کا فیصلہ کریں کہ وہ بامعنی ہے یا بے معنی',
+      'ایک مجموعہ پڑھ لینے کے بعد ہر جملے کا کلیدی لفظ ترتیب سے یاد کریں',
+      'مجموعے کا سائز 2 → 3 → 4 سب پار کر لیں تو لیول مکمل؛ فیصلہ غلط ہو یا یاد کرنے کی ترتیب غلط ہو تو دونوں ناکامی ہیں'
+    ],
+    he: [
+      'קראו משפט אחרי משפט, ובכל פעם קבעו אם הוא הגיוני ותקין',
+      'אחרי שקבוצת המשפטים נגמרת, היזכרו לפי הסדר במילת המפתח של כל משפט',
+      'עברו את כל הגדלים 2 → 3 → 4 כדי לעבור את השלב; פסק דין שגוי או סדר זיכרון שגוי נחשבים לכישלון'
     ]
   },
   'relational_memory': {
@@ -27220,6 +30940,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kabisaduhin muna ang mga pares sa antas na ito (6 sa Normal).',
       'Pagkatapos, ibibigay ang isang kalahati at kailangang pindutin mula sa memorya ang tamang kalahati.',
       'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (6 sa Normal); pasado ka kapag mga 80% ang tama.'
+    ],
+    fa: [
+      'اول جفت‌های این دور را به خاطر بسپارید (در سطح متوسط ۶ جفت)',
+      'سپس نصف آن‌ها داده می‌شود و باید با تکیه بر حافظه نصف درست را ضربه بزنید',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۶ سؤال)؛ با حدود هشتاد درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'پہلے اس درجے کے جوڑے یاد کریں (درمیانہ: 6 جوڑے)',
+      'پھر ان میں سے آدھے دیے جائیں گے، یادداشت سے درست آدھا ٹیپ کریں',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 6 سوال)؛ تقریباً اسی فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'תחילה זכרו את הזוגות של הרמה הזאת (6 זוגות ברמה הבינונית)',
+      'אחר כך מוצג חצי מכל זוג, ועליכם להקיש לפי הזיכרון על החצי הנכון',
+      'מספר השאלות משתנה לפי רמת הקושי (6 שאלות ברמה הבינונית); עוברים עם כ־80% תשובות נכונות'
     ]
   },
   'rhythm_master': {
@@ -27334,6 +31069,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Panoorin muna ang 4 na demonstration beat at pagmasdan ang pagitan ng mga ito.',
       'Pagkatapos, mag-tap ka ng sariling 4 na beat sa parehong pagitan.',
       'Pasado ka kapag ang average na error sa pagitan ay hindi hihigit sa 150 ms.'
+    ],
+    fa: [
+      'اول ۴ ضرب نمونه را ببینید و به فاصله بین آن‌ها دقت کنید',
+      'سپس خودتان با همان فاصله ۴ ضرب بزنید',
+      'با خطای میانگین فاصله کمتر از ۱۵۰ میلی‌ثانیه مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'پہلے 4 نموناتی تالیاں دیکھیں، ان کے وقفے پر دھیان دیں',
+      'پھر اسی وقفے سے خود بھی 4 تالیاں بجائیں',
+      'اوسط وقفے کی غلطی 150 ملی سیکنڈ سے زیادہ نہ ہو تو لیول مکمل'
+    ],
+    he: [
+      'תחילה צפו ב־4 פעימות הדגמה ושימו לב למרווח ביניהן',
+      'אחר כך הקישו 4 פעימות בעצמכם באותו מרווח',
+      'עוברים את השלב אם שגיאת המרווח הממוצעת אינה עולה על 150 מילישניות'
     ]
   },
   'attentional_blink_probe': {
@@ -27448,6 +31198,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mabilis na sumisilay ang isang serye ng karakter, at may isang digit (T1) sa mga ito.',
       'Dalawang bagay ang sasagutin: ano ang digit na iyon? At may sumilay bang \'probe ✦\' pagkatapos nito?',
       'Nagbabago ang bilang ng round ayon sa antas ng hirap (4 round, 8 puntos sa Normal); pasado ka kapag nakakuha ng mga 75% ng puntos.'
+    ],
+    fa: [
+      'رشته‌ای از نویسه‌ها سریع چشمک می‌زنند و یک رقم در میان آن‌هاست (T1)',
+      'باید به دو چیز پاسخ دهید: آن رقم چه بود؟ و آیا بعد از آن یک «کاوشگر ✦» ظاهر شد؟',
+      'تعداد دورها با سطح دشواری تغییر می‌کند (در سطح متوسط ۴ دور، مجموعاً ۸ نمره)؛ با گرفتن حدود ۷۵٪ نمره مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'حروف کی ایک قطار تیزی سے چمکتی ہے، اس میں ایک ہندسہ ہوتا ہے (T1)',
+      'دو باتیں بتانی ہیں: وہ ہندسہ کون سا تھا؟ اور اس کے بعد کوئی «پروب ✦» چمکا تھا یا نہیں؟',
+      'راؤنڈز کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 4 راؤنڈ، کل 8 نمبر)؛ تقریباً 75% نمبر حاصل کریں تو لیول مکمل'
+    ],
+    he: [
+      'רצף תווים מובהק במהירות, ואחד מהם הוא ספרה (T1)',
+      'צריך לענות על שני דברים: איזו ספרה היא? והאם אחריה הבהק «גלאי ✦»?',
+      'מספר הסיבובים משתנה לפי רמת הקושי (4 סיבובים, 8 נקודות בסך הכול ברמה הבינונית); השיגו כ־75% מהניקוד כדי לעבור את השלב'
     ]
   },
   'corsi_backward_span': {
@@ -27562,6 +31327,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Liliwanag ang mga block nang sunud-sunod.',
       'Sa pagkakataong ito, pindutin muli ang mga ito nang baliktad — paatras, hindi pasulong.',
       'Pasado ka kapag natama ang isang round na may habang 5; kapag naubos ang 2 buhay, talo ka.'
+    ],
+    fa: [
+      'خانه‌ها یکی پس از دیگری روشن می‌شوند',
+      'این بار باید به ترتیب برعکس روی آن‌ها ضربه بزنید (از آخر به اول، نه از اول به آخر)',
+      'با درست پاسخ دادن به یک دور به طول ۵ مرحله را رد می‌کنید؛ با تمام شدن ۲ جان شکست می‌خورید'
+    ],
+    ur: [
+      'خانے باری باری روشن ہوتے ہیں',
+      'اس بار الٹی ترتیب سے واپس ٹیپ کریں (اُلٹا، سیدھا نہیں)',
+      'لمبائی 5 والا راؤنڈ درست کریں تو لیول مکمل؛ 2 جانوں کا استعمال ہو جائے تو ناکامی'
+    ],
+    he: [
+      'המשבצות נדלקות זו אחר זו',
+      'הפעם עליכם להקיש עליהן חזרה בסדר הפוך (לאחור, לא קדימה)',
+      'שחזרו נכון סדרה באורך 5 כדי לעבור את השלב; אם נגמרו 2 החיים, הפסדתם'
     ]
   },
   'feature_matrix_recall_all': {
@@ -27676,6 +31456,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May 6 na cell na liliwanag sa isang 4×4 na grid.',
       'Pagkatapos matakpan, kailangang pindutin muli ang \'lahat\' ng 6 na cell.',
       'Pasado ka kapag eksaktong tama ang lahat ng 6 na cell.'
+    ],
+    fa: [
+      'در خانه‌های ۴×۴ شش خانه روشن می‌شوند',
+      'پس از پوشیده شدن، باید هر ۶ خانه را «همه» ضربه بزنید',
+      'با درست بودن کامل هر ۶ خانه مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '4×4 کے خانوں میں 6 خانے روشن ہوں گے',
+      'چھپ جانے کے بعد یہ چھ خانے «سب» واپس ٹیپ کرنے ہیں',
+      '6 خانے بالکل درست ہوں تو لیول مکمل'
+    ],
+    he: [
+      'בלוח 4×4 יידלקו 6 משבצות',
+      'אחרי שהן מוסתרות, הקישו חזרה על כל 6 המשבצות',
+      'כל 6 המשבצות צריכות להיות נכונות בדיוק כדי לעבור את השלב'
     ]
   },
   'memory_palace': {
@@ -27790,6 +31585,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ilalagay ang 3 bagay sa 9 na cell — kabisaduhin muna ang mga puwesto.',
       'Pagkatapos mawala, alalahanin ang mga posisyon.',
       'Nagbabago ang bilang ng round ayon sa antas ng hirap (3 round, 9 tanong sa Normal); pasado ka kapag mga 75% ang tama.'
+    ],
+    fa: [
+      '۳ شیء در ۹ خانه چیده می‌شوند؛ اول جای آن‌ها را حفظ کنید',
+      'پس از خاموش شدن، جای آن‌ها را از حافظه به یاد آورید',
+      'تعداد دورها با سطح دشواری تغییر می‌کند (در سطح متوسط ۳ دور، مجموعاً ۹ پرسش)؛ با حدود ۷۵٪ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '3 چیزیں 9 خانوں میں رکھی جائیں گی، پہلے ان کی جگہیں یاد کریں',
+      'وہ بجھ جانے کے بعد جگہوں سے یاد کریں',
+      'راؤنڈز کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 3 راؤنڈ، کل 9 سوال)؛ تقریباً 75% درست پر لیول مکمل'
+    ],
+    he: [
+      '3 חפצים יוצבו ב־9 משבצות — תחילה זכרו את מיקומיהם',
+      'אחרי שהם נעלמים, היזכרו לפי המיקומים',
+      'מספר הסיבובים משתנה לפי רמת הקושי (3 סיבובים, 9 שאלות בסך הכול ברמה הבינונית); עוברים עם כ־75% תשובות נכונות'
     ]
   },
   'rule_switcher': {
@@ -27904,6 +31714,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nagbabago ang panuntunan bawat 3 tanong: nagpapalitan sa pagitan ng \'odd o even\' at \'mas malaki o mas maliit\'.',
       'Tingnang mabuti kung aling panuntunan ang ginagamit bago sumagot.',
       'Normal: pasado ka kapag 12 o higit pang tama sa 15 at mas mababa sa 1600 ms ang average na reaksyon; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'قاعده هر ۳ سؤال یک بار عوض می‌شود: بین «تشخیص زوج یا فرد» و «مقایسه بزرگ و کوچک» جابه‌جا می‌شود',
+      'اول ببینید کدام قاعده فعال است بعد پاسخ دهید',
+      'سطح متوسط: از ۱۵ سؤال با بیش از ۱۲ پاسخ درست و میانگین واکنش کمتر از ۱۶۰۰ میلی‌ثانیه مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'اصول ہر 3 سوال بعد بدل جاتا ہے: «طاق یا جفت» اور «بڑا یا چھوٹا» کے درمیان باری باری',
+      'جواب دینے سے پہلے دیکھیں کہ اس وقت کون سا اصول لاگو ہے',
+      'درمیانہ سطح: 15 سوالوں میں 12 یا زیادہ درست اور اوسط ردعمل 1600 ملی سیکنڈ سے کم ہو تو لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'הכלל מתחלף כל 3 שאלות: הוא עובר הלוך ושוב בין «אי-זוגי או זוגי» ל«גדול או קטן»',
+      'שימו לב היטב באיזה כלל משתמשים עכשיו לפני שאתם עונים',
+      'ברמה הבינונית: עוברים עם 12 תשובות נכונות או יותר מתוך 15 וגם זמן תגובה ממוצע נמוך מ־1600 מילישניות; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'running_memory_span': {
@@ -28018,6 +31843,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isa-isang sumisilay ang mga digit at kailangang sundan ang mga ito sa buong oras.',
       'Sa huli, pindutin lamang ang \'huling N\' digit, nang sunud-sunod.',
       'Pasado ka kapag nalampasan nang sunud-sunod ang haba na 3 → 4 → 5.'
+    ],
+    fa: [
+      'رقم‌ها یکی پس از دیگری چشمک می‌زنند و باید تا آخر همراهشان بمانید',
+      'در پایان فقط باید «N تای آخر» را به ترتیب ضربه بزنید',
+      'با گذراندن سه مرحله با گنجایش ۳ → ۴ → ۵ مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ہندسے ایک کے بعد ایک چمکتے ہیں، پورے وقت ساتھ چلنا ہے',
+      'آخر میں صرف «آخری N ہندسے» ترتیب سے ٹیپ کرنے ہیں',
+      'تسلسل 3 → 4 → 5 کے تینوں لیول پار کریں تو لیول مکمل'
+    ],
+    he: [
+      'ספרות מובהקות זו אחר זו, ועליכם לעקוב אחריהן לכל אורך הדרך',
+      'בסוף צריך להקיש לפי הסדר רק על «N הספרות האחרונות»',
+      'עברו את שלושת השלבים בגדלים 3 → 4 → 5 כדי לעבור את השלב'
     ]
   },
   'sdmt': {
@@ -28132,6 +31972,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May key sa itaas ng screen: bawat simbolo ay may katumbas na digit.',
       'Gamit ang key, palitan ng digit ang mga simbolo, sunud-sunod.',
       'Pasado ka kapag 25 sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
+    ],
+    fa: [
+      'بالای صفحه یک راهنما هست: هر نماد به یک رقم مربوط است',
+      'طبق راهنما نمادها را به رقم تبدیل کنید، سؤالی پشت سؤال دیگر',
+      'اگر تا پایان زمان ۲۵ سؤال را درست پاسخ دهید مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)'
+    ],
+    ur: [
+      'اسکرین کے اوپر ایک رہنما جدول ہے: ہر علامت ایک ہندسے کی نمائندگی کرتی ہے',
+      'جدول کے مطابق علامتوں کو ہندسوں میں بدلیں، ایک سوال کے بعد دوسرا',
+      'وقت کی حد میں 25 درست جوابات پر لیول مکمل (وقت کی حد مشکل کی سطح کے ساتھ بدلتی ہے)'
+    ],
+    he: [
+      'בראש המסך יש מקרא: כל סמל מתאים לספרה',
+      'לפי המקרא המירו סמלים לספרות, שאלה אחרי שאלה',
+      'ענו נכון על 25 שאלות בזמן שהוקצב כדי לעבור את השלב (מגבלת הזמן משתנה לפי רמת הקושי)'
     ]
   },
   'sopt': {
@@ -28246,6 +32101,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Random na nakalagay ang mga digit 1 hanggang 9 sa 9 na parisukat.',
       'Pindutin ang mga ito nang sunud-sunod mula 1 hanggang 9, at bawat round ay hinahalo muli ang mga puwesto.',
       'Pasado ka kapag nalampasan ang bilang ng round sa antas na ito (2 / 3 / 4); kapag 3 beses kang nagkamali ng pindot, mabibigo ka.'
+    ],
+    fa: [
+      'روی ۹ خانه، اعداد ۱ تا ۹ به‌طور تصادفی چیده شده‌اند',
+      'به ترتیب ۱→۹ ضربه بزنید؛ در هر دور چیدمان دوباره به‌هم می‌ریزد',
+      'با دوام آوردن در تعداد دورهای این سطح (۲ / ۳ / ۴ دور) مرحله را رد می‌کنید؛ با ۳ ضربه اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      '9 خانوں پر 1 سے 9 تک کے ہندسے بے ترتیب بکھرے ہیں',
+      '1→9 کی ترتیب سے ٹیپ کریں، ہر راؤنڈ میں ترتیب نئے سرے سے بکھیر دی جاتی ہے',
+      'اس درجے کے راؤنڈ (2 / 3 / 4 راؤنڈ) نکال لیں تو لیول مکمل؛ 3 غلط ٹیپ پر ناکامی'
+    ],
+    he: [
+      'על תשע משבצות מפוזרים באקראי המספרים 1 עד 9',
+      'הקישו עליהם לפי הסדר 1→9, ובכל סיבוב הסדר מעורבב מחדש',
+      'שרדו את מכסת הסיבובים של הרמה (2 / 3 / 4 סיבובים) כדי לעבור את השלב; 3 הקשות שגויות גוררות הפסד'
     ]
   },
   'spatial_cabinet_memory': {
@@ -28360,6 +32230,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May ilang bagay na lilitaw sa anim na cell nang 1.5 segundo.',
       'Pagkatapos ay tatakpan, at tatanungin ka kung \'saang cell naroon ang isang bagay\'.',
       'Pasado ka kapag 5 o higit pang round ang tama sa 6.'
+    ],
+    fa: [
+      'در شش خانه چند شیء برای ۱.۵ ثانیه ظاهر می‌شوند',
+      'سپس جمع می‌شوند و از شما می‌پرسد «فلان شیء در کدام خانه بود»',
+      'از ۶ دور با بیش از ۵ دور درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'چھ خانوں میں کچھ چیزیں 1.5 سیکنڈ کے لیے ظاہر ہوں گی',
+      'پھر وہ چھپ جائیں گی، پھر پوچھا جائے گا کہ «فلاں چیز کس خانے میں تھی»',
+      '6 راؤنڈ میں 5 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'בשש משבצות מוצגים כמה חפצים למשך 1.5 שניות',
+      'אחר כך הם מוסתרים, ונשאלים «באיזו משבצת היה חפץ מסוים»',
+      'ענו נכון על 5 סיבובים או יותר מתוך 6 כדי לעבור את השלב'
     ]
   },
   'spotlight_track': {
@@ -28474,6 +32359,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May maliwanag na tuldok na gumagalaw pabalik-balik sa isang 4×5 na grid.',
       'Kapag tumigil na, pindutin ang cell kung saan ito huling napunta.',
       'Nagbabago ang bilang ng round ayon sa antas ng hirap (8 sa Normal); pasado ka kapag mga 70% ang tama; mas mataas ang round, mas maraming galaw ito.'
+    ],
+    fa: [
+      'یک لکه روشن در شبکه ۴×۵ این طرف و آن طرف حرکت می‌کند',
+      'پس از ایستادن، خانه‌ای را که در آن ماند ضربه بزنید',
+      'تعداد دورها با سطح دشواری تغییر می‌کند (در سطح متوسط ۸ دور)؛ با حدود هفتاد درصد پاسخ درست مرحله را رد می‌کنید؛ هرچه دور بالاتر برود بیشتر جابه‌جا می‌شود'
+    ],
+    ur: [
+      'ایک روشن دھبہ 4×5 کے گرڈ پر ادھر ادھر حرکت کرتا ہے',
+      'رکنے کے بعد وہ جس خانے پر رکا وہ ٹیپ کریں',
+      'راؤنڈز کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 8 راؤنڈ)؛ تقریباً ستر فیصد درست پر لیول مکمل؛ راؤنڈ جتنا بڑھے وہ اتنا زیادہ ہلتا ہے'
+    ],
+    he: [
+      'כתם אור נע הלוך ושוב בתוך רשת בגודל 4×5',
+      'כשהוא נעצר, הקישו על המשבצת שאליה הוא הגיע',
+      'מספר הסיבובים משתנה לפי רמת הקושי (8 סיבובים ברמה הבינונית); עוברים עם כ־70% תשובות נכונות; ככל שהסיבוב גבוה יותר כך הוא זז יותר'
     ]
   },
   'staircase_memory': {
@@ -28588,6 +32488,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isa-isang liliwanag ang mga hagdan, na bumubuo ng pataas na landas (ang bilang ay depende sa antas ng hirap, 3~7).',
       'Pagkatapos mawala ang ilaw, pindutin muli ang mga ito sa parehong ayos.',
       'Tumataas ang mga antas at bilang ng hagdan ayon sa antas ng hirap — pasado ka kapag natapos lahat; isang maling hagdan lang ay pagkabigo.'
+    ],
+    fa: [
+      'پله‌ها یکی یکی روشن می‌شوند و مسیری صعودی می‌سازند (تعداد پله‌ها با سطح دشواری بین ۳ تا ۷ است)',
+      'پس از تاریک شدن، به همان ترتیب روی آن‌ها ضربه بزنید',
+      'هم مراحل و هم تعداد پله‌ها با سطح دشواری بیشتر می‌شوند؛ با گذر از همه مرحله را رد می‌کنید؛ یک پله اشتباه یعنی شکست'
+    ],
+    ur: [
+      'سیڑھیاں ایک ایک کر کے روشن ہوتی ہیں اور بڑھتی ترتیب کا راستہ بناتی ہیں (تعداد مشکل کے مطابق 3~7)',
+      'بجھ جانے کے بعد اسی ترتیب سے واپس ٹیپ کریں',
+      'لیول اور سیڑھیوں کی تعداد دونوں مشکل کے ساتھ بڑھتی ہیں، سب پار کر لیں تو لیول مکمل؛ ایک درجہ غلط ہوا تو ناکامی'
+    ],
+    he: [
+      'המדרגות נדלקות שלב אחר שלב ויוצרות מסלול עולה (מספר המדרגות משתנה לפי רמת הקושי, 3 עד 7)',
+      'אחרי שהן כבות, הקישו עליהן חזרה לפי הסדר',
+      'גם מספר השלבים וגם מספר המדרגות גדלים עם רמת הקושי — עברו את כולם כדי לעבור את השלב; מדרגה שגויה אחת גוררת הפסד'
     ]
   },
   'subitizing_rush': {
@@ -28702,6 +32617,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang kumpol ng tuldok ang liliwanag nang 420 millisecond lamang.',
       'Hindi na kaya ang isa-isang pagbilang — kailangang \'makita agad\' kung ilan.',
       'Normal: pasado ka kapag 8 o higit pang tama sa 10; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'دسته‌ای نقطه فقط ۴۲۰ میلی‌ثانیه نمایش داده می‌شود',
+      'فرصت شمردن تک‌تک نیست؛ فقط باید «یک‌نگاهی» بفهمید چند تا هستند',
+      'سطح متوسط: از ۱۰ سؤال با بیش از ۸ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'نقطوں کا ایک جھرمٹ صرف 420 ملی سیکنڈ کے لیے دکھتا ہے',
+      'ایک ایک گننے کا وقت نہیں، «ایک نظر میں» اندازہ لگانا ہے کہ کتنے ہیں',
+      'درمیانہ سطح: 10 سوالوں میں 8 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'קבוצת נקודות מוארת למשך 420 מילישניות בלבד',
+      'אין זמן לספור אחת-אחת — צריך «לראות במבט אחד» כמה יש',
+      'ברמה הבינונית: ענו נכון על 8 שאלות או יותר מתוך 10 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'switch_task': {
@@ -28816,6 +32746,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Parehong numero ang lumilitaw, at ang prompt sa screen ang nagtatakda kung paano sasagutin.',
       'Nagpapalitan ang prompt sa pagitan ng \'mas malaki o mas maliit\' at \'odd o even\'.',
       'Normal: pasado ka kapag 9 o higit pang round ang tama sa 12; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'همان عدد ظاهر می‌شود و راهنمای روی صفحه تعیین می‌کند چگونه پاسخ دهید',
+      'راهنما بین «مقایسه بزرگ و کوچک» و «تشخیص زوج یا فرد» جابه‌جا می‌شود',
+      'سطح متوسط: از ۱۲ دور با بیش از ۹ دور درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'وہی ایک عدد آتا ہے، اسکرین پر دیے اشارے سے طے ہوتا ہے کہ کیسے جواب دینا ہے',
+      'اشارہ «بڑا یا چھوٹا» اور «طاق یا جفت» کے درمیان بدلتا رہتا ہے',
+      'درمیانہ سطح: 12 راؤنڈ میں 9 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מופיע אותו מספר, וההנחיה שעל המסך קובעת איך לענות',
+      'ההנחיה מתחלפת הלוך ושוב בין «גדול או קטן» ל«אי-זוגי או זוגי»',
+      'ברמה הבינונית: ענו נכון על 9 סיבובים או יותר מתוך 12 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'symbol_digit_assoc': {
@@ -28930,6 +32875,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May talahanayan sa itaas ng screen: bawat simbolo ay may katumbas na digit.',
       'Bibigyan ka ng simbolo — piliin ang digit na katumbas nito.',
       'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (12 sa Normal); pasado ka kapag mga 75% ang tama.'
+    ],
+    fa: [
+      'بالای صفحه یک جدول تطبیق هست: هر نماد به یک رقم مربوط است',
+      'یک نماد داده می‌شود؛ رقم مربوط به آن را انتخاب کنید',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۱۲ سؤال)؛ با حدود هفتاد و پنج درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین کے اوپر موازنے کا جدول ہے: ہر علامت ایک ہندسے سے جڑی ہے',
+      'ایک علامت دی جاتی ہے، اس کا متعلقہ ہندسہ چنیں',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 12 سوال)؛ تقریباً پچھتر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'בראש המסך יש טבלת התאמה: כל סמל מתאים לספרה',
+      'מוצג סמל — בחרו את הספרה שאליה הוא מתאים',
+      'מספר השאלות משתנה לפי רמת הקושי (12 שאלות ברמה הבינונית); עוברים עם כ־75% תשובות נכונות'
     ]
   },
   'symbol_logic': {
@@ -29044,6 +33004,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mga problemang algebra kung saan ang mga simbolo ang pumapalit sa mga numero.',
       'Mula sa dalawang ibinigay na clue, tukuyin kung ano ang halaga ng unang simbolo (pagdagdag o pagbawas).',
       'Nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap (mga 70% para makapasa).'
+    ],
+    fa: [
+      'سؤال جبری که در آن به جای اعداد از نماد استفاده شده است',
+      'از روی دو سرنخ داده‌شده بفهمید نماد اول چه عددی است (نوع جمع یا تفریق)',
+      'تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند (حدود هفتاد درصد) و با رسیدن به آن مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'علامتوں کو ہندسوں کی جگہ استعمال کرنے والے الجبرا کے سوال',
+      'دیے گئے دو اشاروں سے پہلی علامت کی قدر نکالیں (جمع یا تفریق والے سوال)',
+      'سوالوں کی تعداد اور پاس ہونے کی حد مشکل کے ساتھ بدلتی ہے (تقریباً ستر فیصد) — اسی پر لیول مکمل'
+    ],
+    he: [
+      'בעיות אלגברה שבהן סמלים מחליפים מספרים',
+      'מתוך שני הרמזים הנתונים הסיקו מה הערך של הסמל הראשון (בסוג חיבור או חיסור)',
+      'מספר השאלות וקו המעבר משתנים לפי רמת הקושי, ועוברים עם כ־70% תשובות נכונות'
     ]
   },
   'symbolic_flanker': {
@@ -29158,6 +33133,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na hilera ng palaso — tingnan lamang ang direksyon ng nasa gitna.',
       'Ang mga palaso sa gilid ay distraction lamang, kahit saan pa ito nakaturo.',
       'Normal: pasado ka kapag 13 o higit pang round ang tama sa 16; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'ردیفی از فلش‌ها ظاهر می‌شود؛ فقط به جهت فلش وسط نگاه کنید',
+      'فلش‌های دو طرف همه عوامل مزاحم هستند، هر طرف که باشند',
+      'سطح متوسط: از ۱۶ دور با بیش از ۱۳ دور درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'تیروں کی ایک قطار آتی ہے، صرف بالکل درمیان والے کا رخ دیکھیں',
+      'دونوں طرف کے تیر سب خلل ڈالنے والے ہیں، خواہ وہ کسی بھی طرف اشارہ کریں',
+      'درمیانہ سطح: 16 راؤنڈ میں 13 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מופיעה שורה של חצים — הסתכלו רק על הכיוון של החץ האמצעי',
+      'החצים משני הצדדים הם הסחת דעת בלבד, לא משנה לאן הם מצביעים',
+      'ברמה הבינונית: ענו נכון על 13 סיבובים או יותר מתוך 16 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'task_switching': {
@@ -29272,6 +33262,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang stimulus, at ang prompt ay nagpapalit sa iyo sa pagitan ng \'paghuhusga sa hugis\' at \'paghuhusga sa kulay\'.',
       'Inihahambing ng system ang oras ng reaksyon kapag inuulit ang parehong panuntunan at kapag kagagaling lang sa pagpalit.',
       'Normal: pasado ka kapag 12 o higit pang round ang tama sa 16; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'یک محرک واحد، و راهنما باعث می‌شود بین «تشخیص شکل» و «تشخیص رنگ» جابه‌جا شوید',
+      'بازی زمان واکنش شما را در دو حالت «تکرار همان قاعده» و «تازه جابه‌جا شده» مقایسه می‌کند',
+      'سطح متوسط: از ۱۶ دور با بیش از ۱۲ دور درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'وہی ایک محرک، اشارہ آپ کو «شکل پہچانیں» اور «رنگ پہچانیں» کے درمیان بدلتا ہے',
+      'سسٹم «ایک ہی اصول دہرانے» اور «ابھی اصول بدلنے» کی صورتوں میں آپ کے ردعمل وقت کا موازنہ کرتا ہے',
+      'درمیانہ سطح: 16 راؤنڈ میں 12 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'אותו גירוי, וההנחיה גורמת לכם להתחלף בין «שיפוט צורה» ל«שיפוט צבע»',
+      'המשחק משווה את זמן התגובה שלכם כשהכלל חוזר על עצמו לעומת כשהוא זה עתה התחלף',
+      'ברמה הבינונית: ענו נכון על 12 סיבובים או יותר מתוך 16 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'trail_making': {
@@ -29386,6 +33391,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pindutin ang mga cell nang salitan ang digit at titik: 1 → A → 2 → B at iba pa.',
       'Magpatuloy hanggang 13 at L.',
       'Pasado ka kapag nakabit lahat ng 25 na may hindi hihigit sa 4 na error; ang ika-5 na error ay agad na tapos.'
+    ],
+    fa: [
+      'خانه‌ها را به ترتیب یکی در میان عدد و حرف ضربه بزنید: 1 → A → 2 → B و همین‌طور ادامه دهید',
+      'تا رسیدن به 13 و L ادامه دهید',
+      'با اتصال هر ۲۵ مورد و حداکثر ۴ اشتباه مرحله را رد می‌کنید؛ اشتباه پنجم فوراً باعث شکست می‌شود'
+    ],
+    ur: [
+      'خانوں پر «1 → A → 2 → B → …» کی طرح ہندسوں اور حروف کی باری باری ترتیب سے ٹیپ کرنا ہے',
+      'اسی طرح 13 اور L تک جاری رکھیں',
+      '25 خانے سب جوڑ لیں اور غلطیاں 4 سے زیادہ نہ ہوں تو لیول مکمل؛ 5ویں غلطی پر فوراً ناکامی'
+    ],
+    he: [
+      'הקישו על המשבצות לפי סדר מתחלף של מספרים ואותיות: 1 → A → 2 → B וכן הלאה',
+      'המשיכו עד 13 ו־L',
+      'חברו את כל 25 המשבצות עם לא יותר מ־4 טעויות כדי לעבור את השלב; טעות חמישית מסיימת מיד בהפסד'
     ]
   },
   'visual_crowding_acuity': {
@@ -29500,6 +33520,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sagutin lamang kung ano ang titik sa gitna.',
       'Palapit nang palapit ang mga letrang distraction sa magkabilang gilid, at mas magkakadikit, mas mahirap makilala.',
       'Normal: pasado ka kapag 6 o higit pang tama sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'فقط بگویید حرف وسط چیست',
+      'حروف مزاحم دو طرف هرچه نزدیک‌تر می‌شوند تشخیص سخت‌تر می‌شود',
+      'سطح متوسط: از ۸ سؤال با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'صرف یہ بتائیں کہ بالکل درمیان والا حرف کون سا ہے',
+      'دونوں طرف کے خلل ڈالنے والے حروف مزید قریب آتے جاتے ہیں، جتنا قریب اتنا پڑھنا مشکل',
+      'درمیانہ سطح: 8 سوالوں میں 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'ענו רק מהי האות שנמצאת בדיוק במרכז',
+      'אותיות ההסחה משני הצדדים נדחקות יותר ויותר קרוב, וככל שהן צפופות יותר כך קשה יותר לזהות',
+      'ברמה הבינונית: ענו נכון על 6 שאלות או יותר מתוך 8 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'visual_search': {
@@ -29614,6 +33649,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa isang screen na puno ng distraction, may isang naiiba sa lahat.',
       'Hanapin ito agad at pindutin.',
       'Normal: pasado ka kapag nakahanap ng 6 o higit pa sa 8 round; 8 segundo bawat round, at may parusang 1.2 segundo ang maling pindot; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'در میان انبوهی از عوامل مزاحم روی صفحه، یکی با بقیه فرق دارد',
+      'در یک نگاه پیدا کنید و ضربه بزنید',
+      'سطح متوسط: از ۸ دور با پیدا کردن بیش از ۶ مورد مرحله را رد می‌کنید؛ هر دور ۸ ثانیه است و ضربه اشتباه ۱.۲ ثانیه جریمه دارد؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'پوری اسکرین کے خلل ڈالنے والوں میں ایک چیز باقی سب سے مختلف ہے',
+      'ایک نظر میں اسے ڈھونڈ کر ٹیپ کریں',
+      'درمیانہ سطح: 8 راؤنڈ میں 6 یا زیادہ ڈھونڈ لیں تو لیول مکمل؛ ہر راؤنڈ 8 سیکنڈ، غلط ٹیپ پر 1.2 سیکنڈ جرمانہ؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'בין מסך מלא מסיחים, אחד שונה מכולם',
+      'מצאו אותו במבט אחד והקישו עליו',
+      'ברמה הבינונית: מצאו 6 מטרות או יותר מתוך 8 סיבובים כדי לעבור את השלב; לכל סיבוב 8 שניות, והקשה שגויה גוררת קנס של 1.2 שניות; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'visual_search_conjunction': {
@@ -29728,6 +33778,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kailangang tumugma ang target sa dalawang katangian nang sabay: \'hugis + kulay\'.',
       'Ang bawat distraction ay may isa lamang sa dalawa — kaya kung isa lang ang titingnan mo, magkakamali ka.',
       'Normal: pasado ka kapag 5 o higit pang round ang natama sa 6; 9 segundo bawat round, at may parusang 1.5 segundo ang maling pindot; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'هدف باید در هر دو ویژگی «شکل + رنگ» با هم جور باشد',
+      'هر مزاحم فقط یکی از این دو را دارد؛ پس اگر فقط یکی را ببینید اشتباه می‌کنید',
+      'سطح متوسط: از ۶ دور با درست بودن بیش از ۵ دور مرحله را رد می‌کنید؛ هر دور ۹ ثانیه است و ضربه اشتباه ۱.۵ ثانیه جریمه دارد؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'ہدف کی «شکل + رنگ» دونوں خصوصیات بیک وقت میل کھانی چاہئیں',
+      'خلل ڈالنے والوں میں سے ہر ایک صرف ایک خصوصیت رکھتا ہے — اس لیے صرف ایک دیکھنے سے غلطی ہوگی',
+      'درمیانہ سطح: 6 راؤنڈ میں 5 یا زیادہ درست پر لیول مکمل؛ ہر راؤنڈ 9 سیکنڈ، غلط ٹیپ پر 1.5 سیکنڈ جرمانہ؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'המטרה חייבת להתאים בשני המאפיינים גם יחד: צורה + צבע',
+      'כל מסיח מתאים רק לאחד מהשניים — לכן הסתכלות על תכונה אחת בלבד מטעה',
+      'ברמה הבינונית: מצאו נכון 5 סיבובים או יותר מתוך 6 כדי לעבור את השלב; לכל סיבוב 9 שניות, והקשה שגויה גוררת קנס של 1.5 שניות; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'wisconsin_card_sorting': {
@@ -29842,6 +33907,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pagsama-samahin ang mga baraha sa mga tumpok ayon sa nakatagong panuntunan.',
       'Ang panuntunan ay isa sa tatlo — kulay, hugis o bilang — at ang tatlong reference pile ay nagpapakita ng eksaktong tig-isa sa mga katangiang ito.',
       'Pagkatapos ng 4 na sunud-sunod na tamang sagot, palihim na nagbabago ang panuntunan — kailangan mong sumabay.'
+    ],
+    fa: [
+      'کارت‌ها را طبق یک قاعده پنهان دسته‌بندی کنید',
+      'قاعده یکی از سه چیز است: «رنگ / شکل / تعداد»، و سه دسته مرجع هم دقیقاً همین سه ویژگی را نشان می‌دهند',
+      'پس از ۴ پاسخ درست پشت سر هم، قاعده بی‌صدا عوض می‌شود؛ باید همراه آن تغییر دهید'
+    ],
+    ur: [
+      'ایک چھپے اصول کے مطابق کارڈ ڈھیروں میں لگائیں',
+      'اصول «رنگ / شکل / تعداد» میں سے کسی ایک میں چھپا ہے، حوالہ ڈھیروں کے تینوں کارڈ بالکل انہی تین خصوصیات کے مطابق ہیں',
+      'مسلسل 4 بار درست کے بعد اصول چپکے سے بدل جاتا ہے — آپ کو ساتھ بدلنا ہے'
+    ],
+    he: [
+      'מיון קלפים לערימות לפי כלל חבוי',
+      'הכלל הוא אחד משלושת המאפיינים — צבע / צורה / כמות — ושלוש ערימות ההשוואה מציגות כל אחת מאפיין אחד מהם',
+      'אחרי 4 תשובות נכונות ברצף הכלל מתחלף בשקט — עליכם להתאים את עצמכם'
     ]
   },
   'word_pair_associate_memory': {
@@ -29956,6 +34036,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kabisaduhin muna ang 6 na pares ng salita.',
       'Pagkatapos, may ibibigay na salita at pipiliin mo mula sa memorya ang kapares nito.',
       'Normal: pasado ka kapag 5 o higit pang tama sa 6; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'اول ۶ جفت واژه را حفظ کنید',
+      'سپس یک واژه داده می‌شود؛ جفت آن را از حافظه انتخاب کنید',
+      'سطح متوسط: از ۶ سؤال با بیش از ۵ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'پہلے 6 لفظی جوڑے یاد کریں',
+      'پھر ایک لفظ دیا جائے گا، یادداشت سے اس کا ساتھی چنیں',
+      'درمیانہ سطح: 6 سوالوں میں 5 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'תחילה זכרו 6 זוגות מילים',
+      'אחר כך מוצגת מילה אחת, ועליכם לבחור לפי הזיכרון את בת הזוג שלה',
+      'ברמה הבינונית: ענו נכון על 5 שאלות או יותר מתוך 6 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'affix_factory': {
@@ -30070,6 +34165,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na word root sa screen, kasama ang kahulugan nito sa Chinese.',
       'Kabitan ang root ng tamang affix (prefix o suffix) para mabuo ang salitang tumutugma sa kahulugan.',
       'Normal: pasado ka kapag 6 o higit pang tama sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'روی صفحه یک ریشه واژه همراه با معنی آن نمایش داده می‌شود',
+      'پسوند یا پیشوند درست را به ریشه وصل کنید تا واژه‌ای مطابق آن معنی ساخته شود',
+      'سطح متوسط: از ۸ سؤال با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'اسکرین پر ایک جڑ (روٹ) اور اس کا مطلب دیا جاتا ہے',
+      'جڑ پر درست لاحقہ یا سابقہ لگائیں اور وہ لفظ بنائیں جو مطلب سے میل کھائے',
+      'درمیانہ سطح: 8 سوالوں میں 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'על המסך מוצג שורש מילה וגם פירושו',
+      'הוסיפו לשורש את התוספת הנכונה (תחילית או סיומת) כדי ליצור את המילה שתואמת לפירוש',
+      'ברמה הבינונית: ענו נכון על 6 שאלות או יותר מתוך 8 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'anagram_definition': {
@@ -30183,6 +34293,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na kahulugan sa Chinese sa screen.',
       'Pindutin ang mga titik nang sunud-sunod para mabuo ang katumbas na salita.',
       'Pasado ka kapag 4 o higit pang tama sa 6; may timer ang bawat tanong, at may parusang 3 segundo ang maling pindot.'
+    ],
+    fa: [
+      'روی صفحه یک معنی نمایش داده می‌شود',
+      'حروف را به ترتیب ضربه بزنید و واژه مربوط را بسازید',
+      'از ۶ سؤال با بیش از ۴ پاسخ درست مرحله را رد می‌کنید؛ هر سؤال شمارش معکوس دارد و ضربه اشتباه ۳ ثانیه جریمه دارد'
+    ],
+    ur: [
+      'اسکرین پر ایک لفظ کا مطلب دکھایا جاتا ہے',
+      'حروف پر ترتیب سے ٹیپ کر کے متعلقہ لفظ ہجے کریں',
+      '6 سوالوں میں 4 یا زیادہ درست پر لیول مکمل؛ ہر سوال کا وقت مقرر ہے، غلط ٹیپ پر 3 سیکنڈ جرمانہ'
+    ],
+    he: [
+      'על המסך מוצג פירוש של מילה',
+      'הקישו על האותיות לפי הסדר כדי לאיית את המילה המתאימה',
+      'ענו נכון על 4 שאלות או יותר מתוך 6 כדי לעבור את השלב; לכל שאלה יש טיימר, והקשה שגויה גוררת קנס של 3 שניות'
     ]
   },
   'category_fluency': {
@@ -30296,6 +34421,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Maglista ng mga salita mula sa parehong kategorya bago maubos ang oras.',
       'I-type ang salita at pindutin ang Enter para i-submit — hindi binibilang ang mga inuulit at wala sa listahan.',
       'Pasado ka kapag nakalista ng hindi bababa sa 8 valid na salita sa 4 na kategorya.'
+    ],
+    fa: [
+      'با زمان محدود واژه‌های یک دسته را فهرست کنید',
+      'هر واژه را تایپ کنید و Enter بزنید؛ تکراری‌ها و واژه‌های خارج از واژه‌نامه امتیاز ندارند',
+      'با فهرست کردن بیش از ۸ واژه معتبر در ۴ دسته مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'وقت کی حد میں ایک ہی زمرے کے الفاظ گنوائیں',
+      'ٹائپ کر کے انٹر دبا کر جمع کرائیں — دہرائے گئے اور فہرست سے باہر والے الفاظ شمار نہیں ہوتے',
+      '4 زمروں میں کل 8 یا زیادہ درست الفاظ گنوا لیں تو لیول مکمل'
+    ],
+    he: [
+      'רשמו מילים מאותה קטגוריה לפני שנגמר הזמן',
+      'הקלידו כל מילה והקישו Enter לשליחה — מילים חוזרות ומילים מחוץ למילון אינן נחשבות',
+      'רשמו לפחות 8 מילים תקפות ב־4 קטגוריות כדי לעבור את השלב'
     ]
   },
   'chalk_and_talk': {
@@ -30409,6 +34549,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dalawang gawain nang sabay: husgahan ang kategorya ng salita (ang \'pagsasalita\'), at sumulat kapag tumama ang cursor sa ✦ (ang \'chalk\').',
       'Tamang paghuhusga +2, mali −2; tamang pagsulat +1, mintis −1.',
       'Pasado ka kapag naabot ang target na puntos ng antas na ito (8 / 12 / 16) at nakagawa ng hindi bababa sa 3 matagumpay na pagsulat.'
+    ],
+    fa: [
+      'دو کار هم‌زمان: دسته واژه را تشخیص دهید و بگویید، و هم‌زمان وقتی نشانگر روی ✦ قرار گرفت ضربه بزنید و بنویسید',
+      'درست گفتن ۲+، اشتباه گفتن ۲−؛ درست نوشتن ۱+، اشتباه نوشتن ۱−',
+      'با رسیدن امتیاز به آستانه این سطح (بسته به دشواری ۸ / ۱۲ / ۱۶) و بیش از ۳ بار نوشتن موفق مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'دو کام: ایک طرف لفظ کا زمرہ بتائیں (بول کر)، دوسری طرف کرسر ✦ پر پہنچے تو لکھیں (لکھ کر)',
+      'درست فیصلہ +2، غلط −2؛ درست جگہ پر لکھنا +1، غلط وقت پر −1',
+      'اسکور اس درجے کی حد (مشکل کے مطابق 8 / 12 / 16) تک پہنچے اور کم از کم 3 بار کامیاب لکھائی ہو تو لیول مکمل'
+    ],
+    he: [
+      'משימה כפולה: מצד אחד קובעים את הקטגוריה של המילה (אומרים בקול), ומצד שני כותבים כשהסמן חוצה את ה־✦',
+      'תשובה נכונה +2, שגויה −2; כתיבה נכונה +1, כתיבה לא מדויקת −1',
+      'עברו את השלב כשהניקוד מגיע לסף של הרמה הזאת (8 / 12 / 16 לפי רמת הקושי) ובלבד שכתבתם בהצלחה לפחות 3 פעמים'
     ]
   },
   'chimp_test': {
@@ -30522,6 +34677,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Lilitaw ang mga numero sa magkakaibang puwesto — magsimula sa pagpindot sa 1.',
       'Sa sandaling pindutin ang 1, magtatago ang lahat ng numero, ngunit kailangan mo pa ring tapusin ang mga ito nang pataas.',
       'Pasado ka kapag natapos nang sunud-sunod ang bilang ng round sa antas na ito (5 / 7 / 9, simula sa 4 na numero); ang maling pindot ay may bawas na isang buhay, at kapag naubos ito ay mabibigo ka.'
+    ],
+    fa: [
+      'اعداد در جاهای مختلف ظاهر می‌شوند؛ اول ۱ را ضربه بزنید',
+      'به محض ضربه زدن روی ۱ همه اعداد پنهان می‌شوند، اما باید همچنان آن‌ها را به ترتیب صعودی ضربه بزنید',
+      'با گذراندن پشت سر هم تعداد مراحل این سطح (۵ / ۷ / ۹ مرحله، با شروع از ۴ عدد) مرحله را رد می‌کنید؛ ضربه اشتباه یک جان کم می‌کند و با تمام شدن جان‌ها شکست می‌خورید'
+    ],
+    ur: [
+      'ہندسے مختلف جگہوں پر ظاہر ہوں گے، پہلے 1 پر ٹیپ کریں',
+      '1 دباتے ہی تمام ہندسے چھپ جاتے ہیں، پھر بھی آپ نے انہیں بڑھتی ترتیب سے پورا کرنا ہے',
+      'اس درجے کے راؤنڈ لگاتار مکمل کریں (5 / 7 / 9 راؤنڈ، تعداد 4 ہندسوں سے شروع) تو لیول مکمل؛ غلط ٹیپ پر ایک جان جاتی ہے، جانیں ختم ہوں تو ناکامی'
+    ],
+    he: [
+      'מספרים מופיעים במיקומים שונים; תחילה הקישו על 1',
+      'ברגע שהקלקתם על 1 כל המספרים מוסתרים, אבל עליכם להמשיך להקיש עליהם לפי הסדר העולה',
+      'עברו את מכסת השלבים של הרמה (5 / 7 / 9 שלבים, כשמתחילים מ־4 מספרים) כדי לעבור את השלב; הקשה שגויה מורידה חיים, וכשנגמרים החיים הפסדתם'
     ]
   },
   'cognate_catch': {
@@ -30635,6 +34805,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na pares ng salita sa screen.',
       'Husgahan kung cognates ang mga ito — kung galing sila sa parehong lumang ugat.',
       'Normal: pasado ka kapag 8 o higit pang tama sa 12, at pagkatapos ng bawat sagot ay may maikling etymology note; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'روی صفحه یک جفت واژه نمایش داده می‌شود',
+      'تشخیص دهید که هم‌ریشه هستند یا نه (آیا از یک ریشه باستانی واحد آمده‌اند)',
+      'سطح متوسط: از ۱۲ سؤال با بیش از ۸ پاسخ درست مرحله را رد می‌کنید؛ پس از هر پاسخ یک یادداشت کوتاه ریشه‌شناسی داده می‌شود؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'اسکرین پر لفظوں کا ایک جوڑا دیا جاتا ہے',
+      'فیصلہ کریں کہ دونوں ہم اصل ہیں یا نہیں (ایک ہی قدیم جڑ سے نکلے ہیں یا نہیں)',
+      'درمیانہ سطح: 12 سوالوں میں 8 یا زیادہ درست پر لیول مکمل؛ ہر جواب کے بعد لفظ کی اصل کے بارے میں ایک مختصر نوٹ ملتا ہے؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'על המסך מוצג זוג מילים',
+      'קבעו אם הן מאותו שורש (אם הן באות מאותו שורש קדום)',
+      'ברמה הבינונית: ענו נכון על 8 שאלות או יותר מתוך 12 כדי לעבור את השלב, ואחרי כל תשובה מוצגת הערת אטימולוגיה קצרה; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'consonant_reconstruct': {
@@ -30748,6 +34933,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang lahat ng patinig sa salita ay ginawang underscore.',
       'Gamit ang natitirang consonant skeleton at ang Chinese na hint, buuin muli ang buong salita.',
       'Pasado ka kapag naibalik ang lahat ng 6 na salita; ang maling sagot o paglaktaw ay may bawas na isang buhay, at kapag naubos ito ay mabibigo ka.'
+    ],
+    fa: [
+      'همه مصوت‌های واژه با خط زیر (ـ) جایگزین شده‌اند',
+      'با کمک اسکلت صامت‌های باقی‌مانده و راهنمای معنی، کل واژه را بازسازی کنید',
+      'با بازسازی هر ۶ واژه مرحله را رد می‌کنید؛ پاسخ اشتباه یا رد کردن یک جان کم می‌کند و با تمام شدن جان‌ها شکست می‌خورید'
+    ],
+    ur: [
+      'لفظ کے تمام حروفِ علت کو ہٹا کر جگہ خالی لکیر کر دی گئی ہے',
+      'بچے ہوئے حروفِ صحیح کے ڈھانچے اور مطلب کے اشارے سے پورا لفظ بحال کریں',
+      '6 الفاظ سب بحال کر لیں تو لیول مکمل؛ غلط جواب یا چھوڑنے پر ایک جان جاتی ہے، جانیں ختم ہوں تو ناکامی'
+    ],
+    he: [
+      'כל התנועות במילה הוחלפו בקווים תחתונים',
+      'בעזרת שלד העיצורים שנשאר והרמז המילולי, שחזרו את המילה כולה',
+      'שחזרו את כל 6 המילים כדי לעבור את השלב; תשובה שגויה או דילוג עולים בחיים אחד, וכשנגמרים החיים הפסדתם'
     ]
   },
   'context_clues': {
@@ -30862,6 +35062,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Magbasa ng isang halimbawang pangungusap sa Ingles.',
       'Hulaan mula sa konteksto ang kahulugan ng hindi pamilyar na salita — pumili sa apat.',
       'Normal: pasado ka kapag 8 o higit pang tama sa 10; kapag 3 ang mali ay mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'یک جمله نمونه انگلیسی بخوانید',
+      'از بافت جمله معنی واژه ناآشنا را حدس بزنید، چهار گزینه‌ای',
+      'سطح متوسط: از ۱۰ سؤال با بیش از ۸ پاسخ درست مرحله را رد می‌کنید؛ با ۳ پاسخ اشتباه شکست می‌خورید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'انگریزی کا ایک نمونہ جملہ پڑھیں',
+      'سیاق و سباق سے اس میں موجود ناواقف لفظ کا مطلب اندازہ لگائیں، چار میں سے ایک',
+      'درمیانہ سطح: 10 سوالوں میں 8 یا زیادہ درست پر لیول مکمل؛ 3 غلطیاں ہوں تو ناکامی؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'קראו משפט לדוגמה באנגלית',
+      'הסיקו מההקשר את משמעות המילה הלא מוכרת, ובחרו באחת מארבע אפשרויות',
+      'ברמה הבינונית: ענו נכון על 8 שאלות או יותר מתוך 10 כדי לעבור את השלב; 3 טעויות גוררות הפסד; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'conundrum_anagram': {
@@ -30976,6 +35191,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Magbasa ng isang bugtong sa Ingles at hulaan ang isang salita.',
       'Kapag natigil, maaari mong tingnan ang anagram bilang pahiwatig.',
       'Normal: pasado ka kapag 5 o higit pa sa 6 na bugtong ang nahulaan; kapag 3 ang mali o paulit-ulit na sumuko, mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'یک معما به انگلیسی بخوانید و واژه‌ای را که توصیف می‌کند حدس بزنید',
+      'اگر گیر کردید می‌توانید حروف به‌هم‌ریخته (آناگرام) را به عنوان راهنما ببینید',
+      'سطح متوسط: از ۶ معما با بیش از ۵ حدس درست مرحله را رد می‌کنید؛ ۳ اشتباه یا تسلیم شدن‌های پیاپی باعث شکست می‌شود؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'انگریزی کی ایک پہیلی پڑھیں اور اس میں بیان کیا گیا لفظ اندازہ لگائیں',
+      'پھنس جائیں تو حروف کا بکھرا ترتیب (اینگرام) بطور اشارہ دیکھ سکتے ہیں',
+      'درمیانہ سطح: 6 پہیلیوں میں 5 یا زیادہ درست پر لیول مکمل؛ 3 غلطیاں یا بار بار ہار مان لینے پر ناکامی؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'קראו חידת מילים באנגלית ונחשו את המילה שהיא מתארת',
+      'אם נתקעתם אפשר להציץ באנאגרמה (האותיות מעורבבות) כרמז',
+      'ברמה הבינונית: פתרו 5 חידות או יותר מתוך 6 כדי לעבור את השלב; 3 טעויות או ויתור חוזר גוררים הפסד; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'crossword': {
@@ -31090,6 +35320,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '5×5 na mini crossword — pumili ng mga salita mula sa word bank ayon sa mga clue.',
       'Punan ang bawat hilera nang isa-isa.',
       'Ang sikreto: ang unang limang salita ay bumubuo ng salita pareho sa pahalang at patayo (word square).'
+    ],
+    fa: [
+      'جدول کلمات متقاطع کوچک ۵×۵؛ طبق راهنماها از بانک واژه‌ها واژه انتخاب کنید',
+      'هر سطر را یکی یکی پر کنید',
+      'راز این است: پنج واژه اول هم افقی و هم عمودی واژه می‌سازند (مربع واژه‌ای)'
+    ],
+    ur: [
+      '5×5 کا منی کراس ورڈ، اشاروں کے مطابق لفظوں کے ذخیرے سے الفاظ چنیں',
+      'ایک ایک کر کے ہر قطار بھریں',
+      'راز یہ ہے: پہلے پانچ الفاظ افقی اور عمودی دونوں طرح سے بامعنی بنتے ہیں (لفظی مربع)'
+    ],
+    he: [
+      'תשבץ מיני בגודל 5×5 — בחרו מילים ממאגר המילים לפי הרמזים',
+      'מלאו שורה אחר שורה',
+      'הסוד: חמש המילים הראשונות נקראות כמילים גם בשורה וגם בעמודה (ריבוע מילים)'
     ]
   },
   'cryptogram': {
@@ -31204,6 +35449,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang buong teksto ay naka-Caesar shift — bawat titik ay inilipat sa alpabeto nang parehong bilang.',
       'Gamit ang mga plaintext mapping na nabunyag na, i-decode ang natitirang ciphertext.',
       'Normal: pasado ka kapag 6 o higit pa sa 8 round ang nalutas; kapag 3 ang mali, mabibigo ka; ang bawat nabunyag na \'cipher→plain\' na pares ay may bawas na 30 puntos; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'کل متن با جابه‌جایی سزار رمز شده است (هر حرف به اندازه چند خانه در الفبا جابه‌جا شده)',
+      'با کمک تطبیق‌های متن آشکاری که تا حالا کشف شده، بقیه متن رمزی را بازیابی کنید',
+      'سطح متوسط: از ۸ مرحله با حل بیش از ۶ مرحله مرحله را رد می‌کنید؛ با ۳ اشتباه شکست می‌خورید؛ آشکار کردن هر تطبیق «متن رمزی → متن آشکار» ۳۰ امتیاز کم می‌کند؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'پورا متن سیزر شفٹ سے خفیہ کیا گیا ہے (ہر حرف کو کچھ مقامات آگے سرکایا گیا)',
+      'پہلے سے کھلے ہوئے سادہ متن کے نقشے سے باقی خفیہ متن بحال کریں',
+      'درمیانہ سطح: 8 لیول میں 6 یا زیادہ حل کریں تو لیول مکمل؛ 3 غلطیاں ہوں تو ناکامی؛ ہر «خفیہ → سادہ» نقشہ کھولنے پر 30 نمبر کٹتے ہیں؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'הטקסט כולו מוצפן בצופן קיסר (כל אות מוזזת מספר מקומות באלפבית)',
+      'בעזרת המיפויים שכבר נחשפו מהצפן לטקסט המקורי, שחזרו את שאר הטקסט המוצפן',
+      'ברמה הבינונית: פתרו 6 שלבים או יותר מתוך 8 כדי לעבור את השלב; 3 טעויות גוררות הפסד; כל חשיפה של מיפוי «מוצפן→מקור» עולה 30 נקודות; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'definition_dash': {
@@ -31318,6 +35578,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pumili ng tamang kahulugan laban sa 60-segundong orasan.',
       'Mas mabilis kang sumagot, mas mataas ang puntos, at agad na susunod ang susunod na tanong.',
       'Normal: pasado ka kapag 8 o higit pang tamang sagot; kapag 3 ang mali o naubos ang oras, mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'انتخاب معنی با زمان محدود؛ کل بازی ۶۰ ثانیه',
+      'هرچه سریع‌تر پاسخ دهید امتیاز بیشتر است؛ پس از پاسخ فوراً سؤال بعدی می‌آید',
+      'سطح متوسط: با بیش از ۸ پاسخ درست مرحله را رد می‌کنید؛ با ۳ اشتباه یا تمام شدن زمان شکست می‌خورید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'وقت کی حد میں معنی چنیں، پورا کھیل 60 سیکنڈ کا',
+      'جتنا تیز جواب اسکور اتنا زیادہ، جواب دیتے ہی اگلا سوال آ جاتا ہے',
+      'درمیانہ سطح: 8 یا زیادہ درست جوابات پر لیول مکمل؛ 3 غلطیاں یا وقت ختم ہونے پر ناکامی؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'בחרו את הפירוש הנכון נגד השעון — כל הסיבוב אורך 60 שניות',
+      'ככל שעונים מהר יותר הניקוד גבוה יותר, ואחרי כל תשובה מיד מופיעה השאלה הבאה',
+      'ברמה הבינונית: ענו נכון על 8 שאלות או יותר כדי לעבור את השלב; 3 טעויות או פקיעת הזמן גוררות הפסד; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'etymology_origin': {
@@ -31432,6 +35707,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na salitang Ingles sa screen.',
       'Hulaan kung saang wika ito hiniram.',
       'Pasado ka kapag 8 o higit pang tamang sagot sa loob ng 60 segundo; ang maling sagot ay may bawas na 3 segundo, at kapag 4 ang mali ay talo ka.'
+    ],
+    fa: [
+      'روی صفحه یک واژه انگلیسی نمایش داده می‌شود',
+      'حدس بزنید این واژه ابتدا از کدام زبان وام گرفته شده است',
+      'با بیش از ۸ پاسخ درست در ۶۰ ثانیه مرحله را رد می‌کنید؛ پاسخ اشتباه ۳ ثانیه کم می‌کند و ۴ اشتباه باعث شکست می‌شود'
+    ],
+    ur: [
+      'اسکرین پر ایک انگریزی لفظ آتا ہے',
+      'اندازہ لگائیں کہ یہ لفظ اصل میں کس زبان سے مستعار لیا گیا',
+      '60 سیکنڈ میں 8 یا زیادہ درست جوابات پر لیول مکمل؛ غلط جواب پر 3 سیکنڈ کٹتے ہیں، 4 غلطیاں پوری ہوں تو ناکامی'
+    ],
+    he: [
+      'על המסך מוצגת מילה באנגלית',
+      'נחשו מאיזו שפה היא הושאלה במקור',
+      'ענו נכון על 8 שאלות או יותר בתוך 60 שניות כדי לעבור את השלב; תשובה שגויה מורידה 3 שניות, ו־4 טעויות גוררות הפסד'
     ]
   },
   'etymon_oddball': {
@@ -31546,6 +35836,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na apat na salita sa screen.',
       'Piliin ang naiiba — ang salitang ang ugat ay kabilang sa ibang pamilya.',
       'Nagbabago ang bilang ng round ayon sa antas ng hirap (8 sa Normal); pasado ka kapag mga 60% ang tama.'
+    ],
+    fa: [
+      'روی صفحه چهار واژه نمایش داده می‌شود',
+      'واژه‌ای را انتخاب کنید که «ریشه‌اش به خانواده دیگری تعلق دارد» و با بقیه فرق دارد',
+      'تعداد دورها با سطح دشواری تغییر می‌کند (در سطح متوسط ۸ دور)؛ با حدود شصت درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر چار الفاظ دیے جاتے ہیں',
+      'وہ الگ تھلگ لفظ چنیں جس کی جڑ ایک ہی خاندان سے نہیں',
+      'راؤنڈز کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 8 راؤنڈ)؛ تقریباً ساٹھ فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'על המסך מוצגות ארבע מילים',
+      'בחרו את היוצא דופן — זה שהשורש שלו אינו שייך לאותה משפחה',
+      'מספר הסיבובים משתנה לפי רמת הקושי (8 סיבובים ברמה הבינונית); עוברים עם כ־60% תשובות נכונות'
     ]
   },
   'find_word': {
@@ -31660,6 +35965,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May mga nakatagong salita mula sa word bank sa isang 6×6 na grid ng mga titik.',
       'Pindutin ang mga titik nang sunud-sunod para mabuo ang mga ito.',
       'Pasado ka kapag nakahanap ng 5 o higit pa sa loob ng 60 segundo.'
+    ],
+    fa: [
+      'در جدول حروف ۶×۶ واژه‌هایی از واژه‌نامه پنهان شده‌اند',
+      'حروف را به ترتیب پشت سر هم ضربه بزنید و واژه‌ها را بسازید',
+      'اگر در ۶۰ ثانیه بیش از ۵ واژه پیدا کنید مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '6×6 کے حروف کے تختے میں لفظوں کے ذخیرے کے الفاظ چھپے ہیں',
+      'حروف پر ترتیب سے ٹیپ کر کے انہیں ہجے کریں',
+      '60 سیکنڈ میں 5 یا زیادہ ڈھونڈ لیں تو لیول مکمل'
+    ],
+    he: [
+      'בלוח אותיות בגודל 6×6 מוסתרות מילים ממאגר המילים',
+      'הקישו על האותיות לפי הסדר כדי לאיית אותן',
+      'מצאו לפחות 5 מילים בתוך 60 שניות כדי לעבור את השלב'
     ]
   },
   'grammar_police': {
@@ -31774,6 +36094,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bawat pangungusap ay may isang salitang mali ang gamit.',
       'Piliin ito — o kung tama naman talaga ang pangungusap, pindutin ang \'Walang error\'.',
       'Pasado ka kapag 5 o higit pang tama sa 8; ang maling pindot ay may parusang 3 segundo.'
+    ],
+    fa: [
+      'در هر جمله یک واژه اشتباه به کار رفته است',
+      'آن را پیدا کنید؛ اگر خود جمله غلطی ندارد «بدون خطا» را بزنید',
+      'از ۸ سؤال با بیش از ۵ پاسخ درست مرحله را رد می‌کنید؛ ضربه اشتباه ۳ ثانیه جریمه دارد'
+    ],
+    ur: [
+      'ہر جملے میں ایک لفظ غلط استعمال ہوا ہے',
+      'اسے چنیں؛ اگر جملہ واقعی درست ہو تو «کوئی غلطی نہیں» پر ٹیپ کریں',
+      '8 سوالوں میں 5 یا زیادہ درست پر لیول مکمل؛ غلط ٹیپ پر 3 سیکنڈ جرمانہ'
+    ],
+    he: [
+      'בכל משפט יש מילה אחת שמשמשת בצורה שגויה',
+      'אתרו אותה; אם המשפט עצמו תקין, הקישו על «אין שגיאה»',
+      'ענו נכון על 5 שאלות או יותר מתוך 8 כדי לעבור את השלב; הקשה שגויה גוררת קנס של 3 שניות'
     ]
   },
   'grammar_sort': {
@@ -31888,6 +36223,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bibigyan ka ng isang batch ng mga salita.',
       'Pangkatin ang mga ito sa apat na bucket: \'pangngalan / pandiwa / pang-uri / pang-abay\'.',
       'Normal: pasado ka kapag 12 o higit pa sa 16 na salita ang natukoy nang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'دسته‌ای از واژه‌ها داده می‌شود',
+      'آن‌ها را در چهار سبد «اسم / فعل / صفت / قید» دسته‌بندی کنید',
+      'سطح متوسط: از ۱۶ واژه با دسته‌بندی درست بیش از ۱۲ واژه مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'الفاظ کا ایک مجموعہ دیا جاتا ہے',
+      'انہیں چار ڈبوں میں بانٹیں: «اسم / فعل / صفت / متعلق فعل»',
+      'درمیانہ سطح: 16 الفاظ میں 12 یا زیادہ درست تقسیم پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מוצגת קבוצת מילים',
+      'סדרו כל מילה לאחד מארבעת הדליים: שם עצם / פועל / שם תואר / תואר הפועל',
+      'ברמה הבינונית: סווגו נכון 12 מילים או יותר מתוך 16 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'letter_bridge': {
@@ -32002,6 +36352,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May kulang na isang titik sa isang salita.',
       'Punan ang nawawalang titik mula sa apat na kandidato.',
       'Pasado ka kapag 5 o higit pang tama sa 8; ang maling pindot ay may parusang 2 segundo.'
+    ],
+    fa: [
+      'یک حرف از واژه کم است',
+      'حرف جاافتاده را از میان چهار نامزد کامل کنید',
+      'از ۸ سؤال با بیش از ۵ پاسخ درست مرحله را رد می‌کنید؛ ضربه اشتباه ۲ ثانیه جریمه دارد'
+    ],
+    ur: [
+      'لفظ میں ایک حرف غائب ہے',
+      'چار ممکنہ جوابات میں سے غائب حرف پورا کریں',
+      '8 سوالوں میں 5 یا زیادہ درست پر لیول مکمل؛ غلط ٹیپ پر 2 سیکنڈ جرمانہ'
+    ],
+    he: [
+      'במילה חסרה אות אחת',
+      'בחרו מבין ארבעה מועמדים את האות החסרה',
+      'ענו נכון על 5 שאלות או יותר מתוך 8 כדי לעבור את השלב; הקשה שגויה גוררת קנס של 2 שניות'
     ]
   },
   'letter_cancellation': {
@@ -32116,6 +36481,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May mga nakatagong target na titik sa isang grid ng mga titik.',
       'Ekisan ang mga ito nang isa-isa; ang mga nalampasan ay may bawas sa natitirang oras, at ang maling pindot ay may tuwirang parusang 3 segundo.',
       'Pasado ka kapag natapos ang 3 grid.'
+    ],
+    fa: [
+      'در جدول حروف، حروف هدف پراکنده‌اند',
+      'آن‌ها را یکی یکی خط بزنید؛ حرف جامانده از زمان باقی‌مانده کم می‌کند و ضربه اشتباه مستقیم ۳ ثانیه جریمه دارد',
+      'با خط زدن کامل ۳ صفحه مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'حروف کے تختے میں مقررہ ہدف حروف بکھرے ہوئے ہیں',
+      'انہیں ایک ایک کر کے کاٹ دیں؛ چھوٹ جانے پر بچا ہوا وقت کٹتا ہے، غلط ٹیپ پر سیدھا 3 سیکنڈ جرمانہ',
+      '3 تختے مکمل کریں تو لیول مکمل'
+    ],
+    he: [
+      'בלוח האותיות מפוזרות אותיות המטרה שהוגדרו',
+      'מחקו אותן אחת-אחת; אות שלא סומנה מפחיתה מהזמן שנותר, והקשה שגויה גוררת מיד קנס של 3 שניות',
+      'השלימו 3 לוחות כדי לעבור את השלב'
     ]
   },
   'letter_frequency_scan': {
@@ -32230,6 +36610,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na serye ng mga titik sa screen.',
       'Bilangin kung ilang beses lumilitaw ang isang partikular na titik sa loob nito.',
       'Pasado ka kapag 5 o higit pang tama sa 8.'
+    ],
+    fa: [
+      'روی صفحه رشته‌ای از حروف',
+      'بشمارید که یک حرف مشخص چند بار در آن ظاهر شده است',
+      'از ۸ سؤال با بیش از ۵ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر حروف کی ایک قطار',
+      'گنیں کہ کوئی خاص حرف اس میں کتنی بار آیا ہے',
+      '8 سوالوں میں 5 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'על המסך מופיעה שרשרת אותיות',
+      'ספרו כמה פעמים מופיעה בה אות מסוימת',
+      'ענו נכון על 5 שאלות או יותר מתוך 8 כדי לעבור את השלב'
     ]
   },
   'letter_grid_swapper': {
@@ -32344,6 +36739,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May isang set ng titik na nakaayos sa 3×3 na grid.',
       'Pindutin ang dalawang titik para magpalitan sila ng puwesto.',
       'Pasado ka kapag naayos ang bawat hilera sa target na salita; kapag naubos ang galaw, mabibigo ka.'
+    ],
+    fa: [
+      'در خانه‌های ۳×۳ مجموعه‌ای از حروف چیده شده است',
+      'با ضربه زدن روی دو حرف جای آن‌ها عوض می‌شود',
+      'با مرتب کردن هر سطر به صورت واژه هدف مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود شکست می‌خورید'
+    ],
+    ur: [
+      '3×3 کے خانوں میں حروف کا ایک مجموعہ لگا ہے',
+      'دو حروف پر ٹیپ کریں تو وہ اپنی جگہیں بدل لیتے ہیں',
+      'ہر قطار کو ہدف لفظ کی ترتیب میں سجا دیں تو لیول مکمل؛ حرکتیں ختم ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'בלוח 3×3 מסודרת קבוצת אותיות',
+      'הקישו על שתי אותיות כדי להחליף ביניהן מקומות',
+      'סדרו כל שורה למילת המטרה כדי לעבור את השלב; אם נגמרו הצעדים, הפסדתם'
     ]
   },
   'missing_vowels': {
@@ -32458,6 +36868,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tinanggal ang lahat ng patinig sa salita.',
       'Ibalik ang mga ito sa tamang ayos.',
       'Nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap (mga 70% para makapasa).'
+    ],
+    fa: [
+      'همه مصوت‌های واژه حذف شده‌اند',
+      'آن‌ها را به ترتیب سر جایشان برگردانید',
+      'تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند (حدود هفتاد درصد) و با رسیدن به آن مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'لفظ کے تمام حروفِ علت خالی کر دیے گئے ہیں',
+      'ترتیب سے انہیں واپس بھریں',
+      'سوالوں کی تعداد اور پاس ہونے کی حد مشکل کے ساتھ بدلتی ہے (تقریباً ستر فیصد) — اسی پر لیول مکمل'
+    ],
+    he: [
+      'כל התנועות במילה הוסרו',
+      'החזירו אותן לפי הסדר הנכון',
+      'מספר השאלות וקו המעבר משתנים לפי רמת הקושי, ועוברים עם כ־70% תשובות נכונות'
     ]
   },
   'one_letter_shift': {
@@ -32572,6 +36997,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dalawang salita na isang titik lang ang pinagkaiba.',
       'Pindutin sa loob ng oras ang posisyong kailangang palitan.',
       'Pasado ka kapag 5 o higit pang tama sa 8.'
+    ],
+    fa: [
+      'دو واژه فقط در یک حرف فرق دارند',
+      'با زمان محدود جای حرفی را که باید عوض شود ضربه بزنید',
+      'از ۸ سؤال با بیش از ۵ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'دو الفاظ میں صرف ایک حرف کا فرق ہے',
+      'وقت کی حد میں بتائیں کہ کون سی جگہ بدلنی ہے، اس پر ٹیپ کریں',
+      '8 سوالوں میں 5 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'שתי מילים נבדלות באות אחת בלבד',
+      'הקישו בזמן שהוקצב על המיקום שצריך להחליף',
+      'ענו נכון על 5 שאלות או יותר מתוך 8 כדי לעבור את השלב'
     ]
   },
   'oxymoron_hunt': {
@@ -32686,6 +37126,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na apat na parirala sa screen.',
       'Piliin ang kontradiksyon sa sarili — halimbawa ang \'nakabibinging katahimikan\'.',
       'Pasado ka kapag 4 o higit pang tama sa 6.'
+    ],
+    fa: [
+      'روی صفحه چهار ترکیب نمایش داده می‌شود',
+      'ترکیبی را انتخاب کنید که خودش با خودش تناقض دارد (مثلاً «سکوت کرکننده»)',
+      'از ۶ سؤال با بیش از ۴ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر چار تراکیب دی جاتی ہیں',
+      'وہ متضاد ترکیب چنیں جو آپس میں ٹکراتی ہے (مثلاً «بہرہ کر دینے والی خاموشی»)',
+      '6 سوالوں میں 4 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'על המסך מוצגים ארבעה צירופי מילים',
+      'בחרו את זה שמכיל סתירה פנימית (למשל «שקט מחריש אוזניים»)',
+      'ענו נכון על 4 שאלות או יותר מתוך 6 כדי לעבור את השלב'
     ]
   },
   'palindrome_builder': {
@@ -32800,6 +37255,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May ibinibigay na set ng mga titik sa screen.',
       'Ayusin ang mga ito bilang palindrome — pareho ang basahin paharap at paatras.',
       'Pasado ka kapag nakalutas ng hindi bababa sa 4 sa 6.'
+    ],
+    fa: [
+      'روی صفحه مجموعه‌ای از حروف داده می‌شود',
+      'با آن‌ها یک پالیندروم (واژه یا عبارتی که از دو طرف یکسان خوانده می‌شود) بچینید',
+      'از ۶ سؤال با حل بیش از ۴ سؤال مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر حروف کا ایک مجموعہ دیا جاتا ہے',
+      'ان سے ایک پلینڈروم (ایسا لفظ جو سیدھا اور اُلٹا ایک جیسا پڑھا جائے) بنائیں',
+      '6 سوالوں میں 4 یا زیادہ حل پر لیول مکمل'
+    ],
+    he: [
+      'על המסך מוצגת קבוצת אותיות',
+      'סדרו אותן לפלינדרום (מילה שנקראת אותו דבר קדימה ואחורה)',
+      'פתרו 4 שאלות או יותר מתוך 6 כדי לעבור את השלב'
     ]
   },
   'pangram_sprint': {
@@ -32914,6 +37384,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May ilang titik na tinanggal sa isang pangram.',
       'Piliin mula A hanggang Z ang mga kulang at ibalik ang mga ito.',
       'Pasado ka kapag 4 o higit pang tama sa 6.'
+    ],
+    fa: [
+      'چند حرف از یک جمله تمام‌حروف (پانگرام) حذف شده است',
+      'حروف جامانده را از A تا Z انتخاب کنید و برگردانید',
+      'از ۶ سؤال با بیش از ۴ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ایک پینگرام (وہ جملہ جس میں حروفِ تہجی کے تمام حروف آئیں) سے کچھ حروف نکال دیے گئے ہیں',
+      'A سے Z تک میں سے غائب حروف چن کر واپس بھریں',
+      '6 سوالوں میں 4 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'ממשפט פנגרמה הוסרו כמה אותיות',
+      'בחרו את האותיות החסרות מתוך A עד Z והחזירו אותן',
+      'ענו נכון על 4 שאלות או יותר מתוך 6 כדי לעבור את השלב'
     ]
   },
   'portmanteau_split': {
@@ -33028,6 +37513,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na portmanteau na salita, tulad ng brunch.',
       'Piliin ang dalawang salitang pinagsama upang mabuo ito.',
       'Pasado ka kapag 4 o higit pang tama sa 6.'
+    ],
+    fa: [
+      'روی صفحه یک واژه ترکیبی نمایش داده می‌شود (مثلاً brunch)',
+      'انتخاب کنید این واژه از ترکیب کدام دو واژه ساخته شده است',
+      'از ۶ سؤال با بیش از ۴ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر ایک مخلوط لفظ دیا جاتا ہے (مثلاً brunch)',
+      'چنیں کہ یہ کن دو لفظوں سے ملا کر بنا ہے',
+      '6 سوالوں میں 4 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'על המסך מוצגת מילה הלחם (למשל brunch)',
+      'בחרו מאילו שתי מילים היא נוצרה',
+      'ענו נכון על 4 שאלות או יותר מתוך 6 כדי לעבור את השלב'
     ]
   },
   'rhyme_master': {
@@ -33142,6 +37642,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na target na salita sa screen.',
       'Pumili mula sa apat na salita ng tumutugma ang tunog (rhyme) dito.',
       'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (8 sa Normal); pasado ka kapag mga 75% ang tama.'
+    ],
+    fa: [
+      'روی صفحه یک واژه هدف نمایش داده می‌شود',
+      'چهار گزینه‌ای، واژه‌ای را انتخاب کنید که با آن هم‌قافیه است',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۸ سؤال)؛ با حدود هفتاد و پنج درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر ایک ہدف لفظ دیا جاتا ہے',
+      'چار میں سے وہ لفظ چنیں جو اس سے ہم قافیہ ہو',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 8 سوال)؛ تقریباً پچھتر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'על המסך מוצגת מילת מטרה',
+      'בחרו מבין ארבע אפשרויות את המילה שמתחרזת איתה',
+      'מספר השאלות משתנה לפי רמת הקושי (8 שאלות ברמה הבינונית); עוברים עם כ־75% תשובות נכונות'
     ]
   },
   'semantic_association': {
@@ -33256,6 +37771,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na cue word sa screen.',
       'Piliin mula sa mga kandidato ang salitang pinakamalapit na kaugnay nito.',
       'Depende sa antas ng hirap ang bilang ng tanong (7 / 10 / 13); pasado ka kapag mga 70% ang tama.'
+    ],
+    fa: [
+      'روی صفحه یک واژه سرنخ نمایش داده می‌شود',
+      'از میان نامزدها واژه جفتی را انتخاب کنید که بیشترین ارتباط را با آن دارد',
+      'تعداد سؤال‌ها بسته به دشواری (۷ / ۱۰ / ۱۳ سؤال) است؛ با حدود هفتاد درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر اشارہ کن لفظ دیا جاتا ہے',
+      'امیدواروں میں سے وہ ساتھی لفظ چنیں جو اس سے سب سے گہرا تعلق رکھتا ہو',
+      'سوالات مشکل کے مطابق (7 / 10 / 13 سوال)، تقریباً ستر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'על המסך מוצגת מילת רמז',
+      'בחרו מבין המועמדים את המילה הקשורה אליה ביותר',
+      'מספר השאלות לפי רמת הקושי (7 / 10 / 13 שאלות), ועוברים עם כ־70% תשובות נכונות'
     ]
   },
   'semantic_distance': {
@@ -33370,6 +37900,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumilitaw na anchor word at dalawang kandidato sa screen.',
       'Husgahan kung alin sa dalawa ang mas malapit ang kahulugan sa anchor word.',
       'Depende sa antas ng hirap ang bilang ng tanong (7 / 10 / 13); pasado ka kapag mga 70% ang tama.'
+    ],
+    fa: [
+      'روی صفحه یک واژه لنگر و دو واژه نامزد نمایش داده می‌شود',
+      'تشخیص دهید کدام نامزد از نظر معنا به واژه لنگر نزدیک‌تر است',
+      'تعداد سؤال‌ها بسته به دشواری (۷ / ۱۰ / ۱۳ سؤال) است؛ با حدود هفتاد درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر ایک اینکر لفظ اور دو امیدوار الفاظ دیے جاتے ہیں',
+      'فیصلہ کریں کہ کون سا امیدوار اینکر لفظ کے مطلب کے زیادہ قریب ہے',
+      'سوالات مشکل کے مطابق (7 / 10 / 13 سوال)، تقریباً ستر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'על המסך מוצגות מילת עוגן ושתי מילים מועמדות',
+      'קבעו איזו מועמדת קרובה יותר במשמעות למילת העוגן',
+      'מספר השאלות לפי רמת הקושי (7 / 10 / 13 שאלות), ועוברים עם כ־70% תשובות נכונות'
     ]
   },
   'semantic_link': {
@@ -33484,6 +38029,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang semantic chain na magkakabit-kabit ang bawat link.',
       'Bawat pagkakataon, piliin ang salitang kumakabit sa susunod na link.',
       'Pasado ka kapag nakabit ang buong 6-na-salitang chain; kapag naubos ang buhay, mabibigo ka.'
+    ],
+    fa: [
+      'یک زنجیره معنایی حلقه به حلقه پیش می‌رود',
+      'هر بار واژه‌ای را انتخاب کنید که به حلقه بعدی وصل می‌شود',
+      'با کامل کردن کل زنجیره ۶ واژه‌ای مرحله را رد می‌کنید؛ با تمام شدن جان‌ها شکست می‌خورید'
+    ],
+    ur: [
+      'معنوی زنجیر کا ہر حلقہ اگلے سے جڑا ہے',
+      'ہر بار وہ لفظ چنیں جو اگلے حلقے سے جڑ سکے',
+      'پوری 6 لفظی زنجیر مکمل کر لیں تو لیول مکمل؛ جانیں ختم ہوں تو ناکامی'
+    ],
+    he: [
+      'שרשרת סמנטית שבה חוליה מתחברת לחוליה',
+      'בכל פעם בחרו את המילה שמתחברת לחוליה הבאה',
+      'חברו את כל השרשרת בת 6 המילים כדי לעבור את השלב; כשנגמרים החיים, הפסדתם'
     ]
   },
   'sentence_unscramble': {
@@ -33598,6 +38158,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 na salita ang hinalo ang ayos.',
       'Pindutin muli ang mga ito nang isa-isa ayon sa tamang ayos ng pangungusap.',
       'Normal: pasado ka kapag 4 o higit pang pangungusap ang tama sa 5; kapag 3 ang mali ay mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      '۶ واژه به‌هم‌ریخته شده‌اند',
+      'آن‌ها را یکی یکی به ترتیب درست جمله ضربه بزنید',
+      'سطح متوسط: از ۵ جمله با بیش از ۴ جمله درست مرحله را رد می‌کنید؛ با ۳ اشتباه شکست می‌خورید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      '6 الفاظ کی ترتیب بکھیر دی گئی ہے',
+      'درست نحوی ترتیب سے انہیں ایک ایک کر کے واپس ٹیپ کریں',
+      'درمیانہ سطح: 5 جملوں میں 4 یا زیادہ درست پر لیول مکمل؛ 3 غلطیاں ہوں تو ناکامی؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      '6 מילים מוצגות בסדר מעורבב',
+      'הקישו עליהן חזרה אחת-אחת לפי סדר המשפט הנכון',
+      'ברמה הבינונית: ענו נכון על 4 משפטים או יותר מתוך 5 כדי לעבור את השלב; 3 טעויות גוררות הפסד; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'silent_letter_search': {
@@ -33712,6 +38287,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May nakatagong titik na hindi binibigkas sa isang grid ng mga titik.',
       'Pindutin ang titik na hindi binibigkas.',
       'Normal: pasado ka kapag 7 o higit pang tama sa 10; kapag 3 ang mali ay mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'در یک جدول حروف یک حرف بی‌صدا (تلفظ‌نشونده) پنهان است',
+      'آن حرفی را که تلفظ نمی‌شود ضربه بزنید',
+      'سطح متوسط: از ۱۰ سؤال با بیش از ۷ پاسخ درست مرحله را رد می‌کنید؛ با ۳ اشتباه شکست می‌خورید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'حروف کے تختے میں ایک غیر ملفوظ حرف چھپا ہے',
+      'وہ حرف جسے بولا نہیں جاتا، اسے ٹیپ کریں',
+      'درمیانہ سطح: 10 سوالوں میں 7 یا زیادہ درست پر لیول مکمل؛ 3 غلطیاں ہوں تو ناکامی؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'בלוח אותיות מסתתרת אות שאינה נהגית',
+      'הקישו על האות שאינה נהגית',
+      'ברמה הבינונית: ענו נכון על 7 שאלות או יותר מתוך 10 כדי לעבור את השלב; 3 טעויות גוררות הפסד; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'spelling_sprint': {
@@ -33826,6 +38416,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tingnan ang kahulugan sa Chinese.',
       'I-type ang katumbas na salitang Ingles sa loob ng 60 segundo.',
       'Normal: pasado ka kapag 8 o higit pang tamang sagot; kapag nag-expire ang oras o umabot sa 3 ang mali, mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
+    ],
+    fa: [
+      'معنی واژه نمایش داده می‌شود',
+      'در ۶۰ ثانیه واژه انگلیسی متناظر را تایپ کنید',
+      'سطح متوسط: با بیش از ۸ پاسخ درست مرحله را رد می‌کنید؛ تمام شدن زمان یا ۳ اشتباه باعث شکست می‌شود؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'لفظ کا مطلب سامنے دیکھیں',
+      '60 سیکنڈ میں متعلقہ انگریزی لفظ ٹائپ کریں',
+      'درمیانہ سطح: 8 یا زیادہ درست جوابات پر لیول مکمل؛ وقت بڑھ جائے یا 3 غلطیاں ہوں تو ناکامی؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'מוצג פירוש של מילה',
+      'הקלידו את המילה האנגלית המתאימה בתוך 60 שניות',
+      'ברמה הבינונית: ענו נכון על 8 שאלות או יותר כדי לעבור את השלב; פקיעת הזמן או 3 טעויות גוררות הפסד; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'spoonerism_solver': {
@@ -33940,6 +38545,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang spoonerism ay pagpapalit ng mga unang tunog ng dalawang salita',
       'Piliin ang pares ng salitang mabubuo pagkatapos ng pagpapalit',
       'Nagbabago ang bilang ng tanong ayon sa hirap (6 sa Normal); kailangan ng mga pitong tamang sagot sa sampu para makapasa'
+    ],
+    fa: [
+      'جابه‌جایی آوای آغازین (Spoonerism): صامت‌های اول دو واژه با هم عوض می‌شوند',
+      'جفتی از واژه‌ها را که پس از این جابه‌جایی به دست می‌آید انتخاب کنید',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۶ سؤال)؛ با حدود هفتاد درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسپونر ازم: دو لفظوں کے شروع کے حروفِ صحیح آپس میں بدل جاتے ہیں',
+      'بدلنے کے بعد جو لفظوں کا جوڑا بنتا ہے، اسے چنیں',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 6 سوال)؛ تقریباً ستر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'ספונריזם: מחליפים בין הצלילים הפותחים של שתי מילים',
+      'בחרו את זוג המילים שמתקבל אחרי ההחלפה',
+      'מספר השאלות משתנה לפי רמת הקושי (6 שאלות ברמה הבינונית); עוברים עם כ־70% תשובות נכונות'
     ]
   },
   'story_builder': {
@@ -34054,6 +38674,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ilang pangungusap mula sa isang kuwento ang hinalo-halo at iisa ang pinapaksa',
       'Ayusin muli ang mga ito ayon sa pagkakasunod-sunod ng mga pangyayari para mabuo ang buong kuwento',
       'Magbuo ng 3 kuwento para makapasa; tatlong maling pagkakabit at matatalo ka'
+    ],
+    fa: [
+      'چند جمله که درباره یک ماجرا هستند به‌هم‌ریخته‌اند',
+      'آن‌ها را بر اساس «ترتیب وقوع ماجرا» تکه‌تکه به داستان کامل وصل کنید',
+      'با کامل کردن ۳ داستان مرحله را رد می‌کنید؛ با ۳ اتصال اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'کئی جملے بکھرے ہوئے ہیں، سب ایک ہی واقعے کے بارے میں ہیں',
+      '«واقعات کے پیش آنے کی ترتیب» سے انہیں جوڑ کر پوری کہانی مکمل کریں',
+      '3 کہانیاں مکمل کریں تو لیول مکمل؛ 3 غلط جوڑ پر ناکامی'
+    ],
+    he: [
+      'כמה משפטים שמספרים על אותו דבר מוצגים בסדר מבולבל',
+      'חברו אותם מחדש לפי «מה קרה קודם» עד לסיפור שלם',
+      'הרכיבו 3 סיפורים כדי לעבור את השלב; 3 חיבורים שגויים גוררים הפסד'
     ]
   },
   'syllable_stack': {
@@ -34168,6 +38803,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lalabas na pahiwatig sa Tsino at isang set ng pinaghalong pantig',
       'Pagsama-samahin ang mga pantig sa tamang pagkakasunod-sunod para mabuo ang salitang Ingles',
       'Mabuo nang tama ang lahat ng 6 na salita para makapasa; tatlong maling pagsasama at matatalo ka'
+    ],
+    fa: [
+      'روی صفحه یک راهنمای معنی و مجموعه‌ای از هجاهای به‌هم‌ریخته داده می‌شود',
+      'هجاها را به ترتیب درست روی هم بچینید و یک واژه انگلیسی بسازید',
+      'با درست چیدن هر ۶ واژه مرحله را رد می‌کنید؛ با ۳ چیدن اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'اسکرین پر لفظ کا اشارہ اور بکھرے ہوئے ہجا (سلابل) کا ایک مجموعہ دیا جاتا ہے',
+      'ہجا کو درست ترتیب سے جوڑ کر انگریزی لفظ بنا لیں',
+      '6 الفاظ سب درست بنا لیں تو لیول مکمل؛ 3 غلط جوڑ پر ناکامی'
+    ],
+    he: [
+      'על המסך מוצג רמז מילולי וקבוצת הברות מבולבלת',
+      'סדרו את ההברות לפי הסדר הנכון כדי לבנות מילה באנגלית',
+      'בנו נכון את כל 6 המילים כדי לעבור את השלב; 3 ערימות שגויות גוררות הפסד'
     ]
   },
   'typing_speed': {
@@ -34282,6 +38932,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lalabas na pangungusap sa screen; kopyahin ito nang eksakto',
       'Sinusubaybayan ng system ang iyong WPM (salita bawat minuto) at accuracy sa real time',
       'Tapusin ang lahat ng 5 pangungusap sa loob ng 25 segundo bawat isa na may accuracy na 90% o higit pa para makapasa'
+    ],
+    fa: [
+      'یک جمله روی صفحه است؛ آن را عیناً تایپ کنید',
+      'سیستم به‌طور زنده WPM (واژه در دقیقه) و دقت شما را محاسبه می‌کند',
+      'اگر هر ۵ جمله را در ۲۵ ثانیه تایپ کنید و دقت بالای ۹۰٪ باشد مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر ایک جملہ ہے، اسے دیکھ کر ٹائپ کریں',
+      'سسٹم مسلسل آپ کی WPM (فی منٹ الفاظ) اور درستگی شمار کرتا ہے',
+      '5 جملے سب 25 سیکنڈ میں ٹائپ ہو جائیں اور درستگی 90% سے زیادہ ہو تو لیول مکمل'
+    ],
+    he: [
+      'על המסך מופיע משפט — הקלידו אותו בדיוק',
+      'המערכת מחשבת בזמן אמת את ה־WPM שלכם (מילים לדקה) ואת הדיוק',
+      'השלימו את כל 5 המשפטים בתוך 25 שניות כל אחד ובדיוק של 90% או יותר כדי לעבור את השלב'
     ]
   },
   'verbal_analogies': {
@@ -34396,6 +39061,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang tanong ay: A ay para sa B, tulad ng C ay para sa ?',
       'Piliin sa apat na pagpipilian ang tamang nagpapatuloy ng ugnayan',
       'Tama ang hindi bababa sa 6 sa 8 para makapasa; tatlong maling sagot at matatalo ka'
+    ],
+    fa: [
+      'سؤال این شکل است: «A به B، مثل C به ؟»',
+      'از میان چهار نامزد، گزینه‌ای را انتخاب کنید که رابطه را کامل کند',
+      'از ۸ سؤال با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ با ۳ پاسخ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'سوال کی شکل ہے «A کا B سے جو رشتہ، ویسا ہی C کا ? سے»',
+      'چار امیدواروں میں سے وہ چنیں جس سے رشتہ میل کھائے',
+      '8 سوالوں میں 6 یا زیادہ درست پر لیول مکمل؛ 3 غلط جوابات پر ناکامی'
+    ],
+    he: [
+      'השאלה היא «A מתייחס ל־B כמו ש־C מתייחס ל־?»',
+      'בחרו מבין ארבעה מועמדים את זה שמשלים נכון את היחס',
+      'ענו נכון על 6 שאלות או יותר מתוך 8 כדי לעבור את השלב; 3 תשובות שגויות גוררות הפסד'
     ]
   },
   'vocabulary_builder': {
@@ -34509,6 +39189,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lalabas na kahulugan sa Tsino at bahagi ng pananalita',
       'Piliin ang tamang derivative ng parehong salitang-ugat (kailangang makilala ang mga prefix at suffix)',
       'Tama ang hindi bababa sa 6 sa 8 para makapasa; tatlong maling sagot at matatalo ka'
+    ],
+    fa: [
+      'معنی و نوع کلمه (نقش دستوری) داده می‌شود',
+      'از میان واژه‌های مشتق از همان ریشه، واژه درست را انتخاب کنید (باید پیشوند و پسوند را تشخیص دهید)',
+      'از ۸ سؤال با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ با ۳ پاسخ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'لفظ کا مطلب اور اس کی قسم (اسم، فعل وغیرہ) دی جاتی ہے',
+      'اسی جڑ سے بنے الفاظ میں سے درست چنیں (سابقہ اور لاحقہ پہچاننا ہوگا)',
+      '8 سوالوں میں 6 یا زیادہ درست پر لیول مکمل؛ 3 غلط جوابات پر ناکامی'
+    ],
+    he: [
+      'מוצגים פירוש וסוג המילה (חלק הדיבר)',
+      'בחרו מבין המילים הנגזרות מאותו שורש את הנכונה (צריך להבחין בין תחיליות לסיומות)',
+      'ענו נכון על 6 שאלות או יותר מתוך 8 כדי לעבור את השלב; 3 תשובות שגויות גוררות הפסד'
     ]
   },
   'vowel_reconstruct': {
@@ -34622,6 +39317,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang mga patinig sa salita ay inilipat nang ilang puwesto sa buong AEIOU',
       'I-tap ang isang patinig para ibalik ito nang paisa-isa sa tamang puwesto',
       'Ang bilang ng tanong ay ayon sa hirap (4 madali / 6 normal / 8 mahirap); ibalik ang 3 / 5 / 7 para makapasa'
+    ],
+    fa: [
+      'همه مصوت‌های واژه در AEIOU به اندازه چند خانه جابه‌جا شده‌اند',
+      'مصوت‌ها را روشن کنید و آن‌ها را خانه به خانه به جای درستشان برگردانید',
+      'تعداد سؤال‌ها بسته به دشواری (آسان ۴ / متوسط ۶ / دشوار ۸) است؛ با بازسازی به تعداد حد قبولی (۳ / ۵ / ۷) مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'لفظ کے تمام حروفِ علت AEIOU میں کچھ مقامات آگے سرکا دیے گئے ہیں',
+      'حروفِ علت کو روشن کریں اور ایک ایک قدم پیچھے گھما کر درست جگہ پر لائیں',
+      'سوالات مشکل کے مطابق (آسان 4 / درمیانہ 6 / مشکل 8)، پاس ہونے کی حد (3 / 5 / 7) تک بحال کریں تو لیول مکمل'
+    ],
+    he: [
+      'כל התנועות במילה הוזזו יחד מספר מקומות בתוך AEIOU',
+      'הדליקו תנועה וסובבו אותה צעד-צעד חזרה למקום הנכון',
+      'מספר השאלות לפי רמת הקושי (קל 4 / בינוני 6 / קשה 8), ועוברים כשמשחזרים את קו המעבר (3 / 5 / 7)'
     ]
   },
   'word_association_recall': {
@@ -34735,6 +39445,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kabisaduhin muna ang 6 na pares ng “salita — kaugnay na salita”',
       'Pagkatapos, mula sa memorya, itambal muli ang bawat salita sa kaugnay nito',
       'Tama ang pag-alala sa hindi bababa sa 4 sa 6 para makapasa'
+    ],
+    fa: [
+      'اول ۶ جفت «واژه-واژه مرتبط» را حفظ کنید',
+      'سپس از حافظه هر واژه را با واژه مرتبطش دوباره جفت کنید',
+      'از ۶ سؤال با یادآوری درست بیش از ۴ سؤال مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'پہلے 6 «لفظ — متعلقہ لفظ» جوڑے یاد کریں',
+      'پھر یادداشت سے ہر لفظ کو اس کے متعلقہ لفظ سے دوبارہ جوڑیں',
+      '6 سوالوں میں 4 یا زیادہ درست یاد پر لیول مکمل'
+    ],
+    he: [
+      'תחילה זכרו 6 זוגות של «מילה — מילה מקושרת»',
+      'אחר כך, לפי הזיכרון, התאימו כל מילה למילה המקושרת שלה',
+      'החזירו נכון 4 שאלות או יותר מתוך 6 כדי לעבור את השלב'
     ]
   },
   'word_grid_connection': {
@@ -34848,6 +39573,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May mga salitang nakakalat sa 4×4 na grid',
       'I-tap ang dalawang salitang may magkatulad na kahulugan para pagtambalin',
       'Pagtambalin ang lahat ng 8 pares para makapasa; limang maling tambal at matatalo ka'
+    ],
+    fa: [
+      'در جدول واژگان ۴×۴ چند واژه پراکنده شده است',
+      'روی دو واژه با معنی نزدیک ضربه بزنید تا به یک جفت وصل شوند',
+      'با وصل کردن هر ۸ جفت مرحله را رد می‌کنید؛ با ۵ اتصال اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      '4×4 کے لفظی جال میں کئی الفاظ بکھرے ہیں',
+      'ایک جیسے معنی والے دو لفظوں پر ٹیپ کریں اور انہیں جوڑا بنا دیں',
+      '8 جوڑے مکمل کریں تو لیول مکمل؛ 5 غلط جوڑ پر ناکامی'
+    ],
+    he: [
+      'בלוח מילים בגודל 4×4 מפוזרות כמה מילים',
+      'הקישו על שתי מילים בעלות משמעות דומה כדי לחבר אותן לזוג',
+      'חברו את כל 8 הזוגות כדי לעבור את השלב; 5 חיבורים שגויים גוררים הפסד'
     ]
   },
   'word_ladder': {
@@ -34962,6 +39702,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Maglakbay mula sa panimulang salita hanggang sa target na salita',
       'Isang titik lang ang pinapalitan bawat hakbang, at kailangang tunay na salita sa diksyunaryo ang resulta',
       'Maabot ang target sa loob ng limitasyon ng mga galaw para makapasa; kapag naubos ang galaw, matatalo ka'
+    ],
+    fa: [
+      'از واژه شروع به واژه هدف برسید',
+      'هر قدم فقط می‌توانید یک حرف را عوض کنید و نتیجه باید واژه‌ای واقعی از واژه‌نامه باشد',
+      'اگر در سقف حرکت‌ها به واژه هدف برسید مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود و نرسیده باشید شکست می‌خورید'
+    ],
+    ur: [
+      'نقطہ آغاز والے لفظ سے ہدف لفظ تک جائیں',
+      'ہر قدم صرف ایک حرف بدل سکتے ہیں، اور بدلنے کے بعد وہ فہرست کا کوئی حقیقی لفظ ہونا چاہیے',
+      'حرکتوں کی حد کے اندر ہدف لفظ تک پہنچ جائیں تو لیول مکمل؛ حرکتیں ختم اور منزل نہ ملے تو ناکامی'
+    ],
+    he: [
+      'עברו ממילת ההתחלה אל מילת המטרה',
+      'בכל צעד מחליפים אות אחת בלבד, והתוצאה חייבת להיות מילה אמיתית מהמילון',
+      'הגיעו למילת המטרה בתוך מגבלת הצעדים כדי לעבור את השלב; אם נגמרו הצעדים ולא הגעתם, הפסדתם'
     ]
   },
   'word_ladder_step': {
@@ -35076,6 +39831,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Apat na kandidatong salita ang ibinibigay bawat tanong',
       'Piliin ang salitang naiiba sa isang titik lamang at tunay namang salita',
       'Nagbabago ang bilang ng tanong ayon sa hirap (10 sa Normal); makapasa nang hindi naubos ang buhay; kapag naubos ang buhay, matatalo ka'
+    ],
+    fa: [
+      'هر سؤال چهار واژه نامزد می‌دهد',
+      'واژه‌ای را انتخاب کنید که «فقط یک حرفش عوض شده و خودش واژه واقعی است»',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۱۰ سؤال)؛ اگر جان‌هایتان تمام نشود مرحله را رد می‌کنید؛ با تمام شدن جان‌ها شکست می‌خورید'
+    ],
+    ur: [
+      'ہر سوال میں چار ممکنہ الفاظ دیے جاتے ہیں',
+      'وہ چنیں جس میں «صرف ایک حرف بدلا ہو اور وہ خود بھی حقیقی لفظ ہو»',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 10 سوال)، جانیں ختم نہ ہوں تو لیول مکمل؛ جانیں ختم ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'בכל שאלה מוצגות ארבע מילים מועמדות',
+      'בחרו את זו ש«שונה באות אחת בלבד והיא עצמה מילה אמיתית»',
+      'מספר השאלות משתנה לפי רמת הקושי (10 שאלות ברמה הבינונית); עוברים אם לא נגמרים לכם החיים; כשנגמרים החיים, הפסדתם'
     ]
   },
   'word_mastermind': {
@@ -35190,6 +39960,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May nakatagong salitang may 5 titik na kailangan mong hulaan',
       'Pagkatapos ng bawat hula, may feedback sa bawat puwesto: tamang lugar / nasa salita pero mali ang lugar / wala',
       'Nagbabago ang bilang ng pagsubok ayon sa hirap (7 sa Normal); mahulaan ito para makapasa; kapag naubos ang pagsubok at hindi pa nahulaan, matatalo ka'
+    ],
+    fa: [
+      'یک واژه ۵ حرفی پنهان است و باید آن را حدس بزنید',
+      'پس از هر حدس، خانه به خانه بازخورد می‌گیرید: جای درست / حرف هست ولی جای اشتباه / هیچ‌کدام',
+      'تعداد تلاش‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۷ بار)؛ با حدس درست مرحله را رد می‌کنید؛ اگر تلاش‌ها تمام شود و درست حدس نزنید شکست می‌خورید'
+    ],
+    ur: [
+      'ایک 5 حروف کا لفظ چھپا ہے، آپ نے اسے اندازہ لگانا ہے',
+      'ہر اندازے کے بعد خانہ بہ خانہ رائے ملتی ہے: جگہ درست / حرف موجود مگر جگہ غلط / کچھ بھی نہیں',
+      'کوششوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 7 بار)، درست اندازہ لگا لیں تو لیول مکمل؛ کوششیں ختم اور جواب نہ ملے تو ناکامی'
+    ],
+    he: [
+      'מילה בת 5 אותיות מוסתרת, ועליכם לנחש אותה',
+      'אחרי כל ניחוש מוצג משוב לכל משבצת: מיקום נכון / האות קיימת אך במיקום שגוי / לא קיימת',
+      'מספר הניסיונות משתנה לפי רמת הקושי (7 ניסיונות ברמה הבינונית); נחשו נכון כדי לעבור את השלב; אם נגמרו הניסיונות ולא ניחשתם, הפסדתם'
     ]
   },
   'word_scramble': {
@@ -35304,6 +40089,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Naka-scramble ang mga titik at may clue na kahulugan sa Tsino',
       'I-tap muli ang mga titik sa tamang pagkakasunod-sunod para mabuo ang salita',
       'Mabuo nang tama ang 8 salita sa loob ng 150 segundo para makapasa; kapag naubos ang oras, matatalo ka'
+    ],
+    fa: [
+      'حروف به‌هم‌ریخته‌اند و معنی واژه سرنخ می‌دهد',
+      'حروف را به ترتیب درست ضربه بزنید و واژه را بسازید',
+      'اگر در ۱۵۰ ثانیه ۸ واژه را درست بسازید مرحله را رد می‌کنید؛ با تمام شدن زمان شکست می‌خورید'
+    ],
+    ur: [
+      'حروف بکھرے ہوئے ہیں، لفظ کا مطلب اشارہ دیتا ہے',
+      'حروف کو درست ترتیب سے واپس ٹیپ کر کے لفظ ہجے کریں',
+      '150 سیکنڈ میں 8 الفاظ درست ہجے کریں تو لیول مکمل؛ وقت بڑھ جائے تو ناکامی'
+    ],
+    he: [
+      'האותיות עורבבו, והפירוש ניתן כרמז',
+      'הקישו על האותיות חזרה לפי הסדר הנכון כדי לאיית את המילה',
+      'אייתו נכון 8 מילים בתוך 150 שניות כדי לעבור את השלב; אם הזמן נגמר, הפסדתם'
     ]
   },
   'word_search': {
@@ -35418,6 +40218,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May nakatagong 4 na salita sa 8×8 na grid ng mga titik',
       'I-tap ang una at huling kahon ng bawat salita para mabilugan ito',
       'Hanapin ang lahat ng 4 sa loob ng 90 segundo para makapasa; kapag naubos ang oras, matatalo ka'
+    ],
+    fa: [
+      'در جدول حروف ۸×۸ چهار واژه پنهان است',
+      'خانه اول و آخر هر واژه را ضربه بزنید تا دور آن کشیده شود',
+      'اگر در ۹۰ ثانیه هر ۴ واژه را پیدا کنید مرحله را رد می‌کنید؛ با تمام شدن زمان شکست می‌خورید'
+    ],
+    ur: [
+      '8×8 کے حروف کے جال میں 4 الفاظ چھپے ہیں',
+      'ہر لفظ کے پہلے اور آخری خانے پر ٹیپ کر کے اسے گھیر لیں',
+      '90 سیکنڈ میں چاروں ڈھونڈ لیں تو لیول مکمل؛ وقت بڑھ جائے تو ناکامی'
+    ],
+    he: [
+      'בלוח אותיות בגודל 8×8 מוסתרות 4 מילים',
+      'הקישו על המשבצת הראשונה והאחרונה של כל מילה כדי לסמן אותה',
+      'מצאו את כל 4 המילים בתוך 90 שניות כדי לעבור את השלב; אם הזמן נגמר, הפסדתם'
     ]
   },
   'word_snake_trail': {
@@ -35532,6 +40347,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Imapa ang isang ahas sa grid gamit ang mga arrow key',
       'Kainin ang mga titik sa tamang pagkakasunod-sunod para mabuo ang target na salita',
       'Mabuo ang 3 salita para makapasa; kapag naubos ang buhay (maling titik / bumangga sa pader / nakagat ang sariling buntot), matatalo ka'
+    ],
+    fa: [
+      'با کلیدهای جهت مار کوچک را در خانه‌ها حرکت دهید',
+      'حروف را به ترتیب بخورید و واژه هدف را بسازید',
+      'با ساختن ۳ واژه مرحله را رد می‌کنید؛ با تمام شدن جان‌ها (حرف اشتباه، برخورد با دیوار یا گاز گرفتن خود) شکست می‌خورید'
+    ],
+    ur: [
+      'تیر والے بٹنوں سے چھوٹے سانپ کو خانوں میں چلائیں',
+      'ترتیب سے حروف کھا کر ہدف لفظ ہجے کریں',
+      '3 الفاظ مکمل کریں تو لیول مکمل؛ جانیں ختم ہوں (غلط حرف / دیوار / خود کو کاٹنا) تو ناکامی'
+    ],
+    he: [
+      'הפעילו את הנחש בעזרת מקשי הכיוון כדי שינוע בלוח',
+      'אכלו את האותיות לפי הסדר כדי לאיית את מילת המטרה',
+      'אייתו 3 מילים כדי לעבור את השלב; אם נגמרו החיים (אות שגויה / קיר / זנב עצמי), הפסדתם'
     ]
   },
   'word_surge': {
@@ -35646,6 +40476,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa loob ng 60 segundo, sagutin ang salitang Ingles ayon sa kahulugan nito sa Tsino',
       'Mas mabilis ang sagot at mas mahaba ang sunod-sunod na tama, mas mataas ang puntos',
       'Makakuha ng 12 tamang sagot para makapasa; kapag naubos ang oras, matatalo ka'
+    ],
+    fa: [
+      'در ۶۰ ثانیه بر اساس معنی، واژه انگلیسی را سریع پاسخ دهید',
+      'هرچه سریع‌تر پاسخ دهید و زنجیره طولانی‌تری بسازید، امتیاز بیشتر است',
+      'با ۱۲ پاسخ درست مرحله را رد می‌کنید؛ با تمام شدن زمان شکست می‌خورید'
+    ],
+    ur: [
+      '60 سیکنڈ میں لفظ کے مطلب کے مطابق انگریزی لفظ بتائیں',
+      'جتنا تیز جواب اور جتنا لمبا کمبو، اسکور اتنا زیادہ',
+      '12 درست جوابات پر لیول مکمل؛ وقت ختم ہونے پر ناکامی'
+    ],
+    he: [
+      'ענו על מילים באנגלית לפי הפירוש שלהן במשך 60 שניות',
+      'ככל שעונים מהר יותר והרצף ארוך יותר, הניקוד גבוה יותר',
+      'ענו נכון על 12 מילים כדי לעבור את השלב; אם הזמן נגמר, הפסדתם'
     ]
   },
   'word_wheel': {
@@ -35760,6 +40605,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bumuo ng mga salitang Ingles mula sa 6 na titik',
       'Maaaring gamitin ang bawat titik nang isang beses lamang bawat round',
       'Hanapin ang lahat ng 5 salita para makapasa; tatlong maling pagtatangka at matatalo ka'
+    ],
+    fa: [
+      'از ۶ حرف واژه انگلیسی بسازید',
+      'هر حرف در هر دور فقط یک بار می‌تواند استفاده شود',
+      'با پیدا کردن هر ۵ واژه مرحله را رد می‌کنید؛ با ۳ تلاش اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      '6 حروف سے انگریزی الفاظ بنائیں',
+      'ہر حرف ہر راؤنڈ میں صرف ایک بار استعمال ہو سکتا ہے',
+      '5 الفاظ ڈھونڈ لیں تو لیول مکمل؛ 3 غلط کوششوں پر ناکامی'
+    ],
+    he: [
+      'הרכיבו מילים באנגלית מ־6 אותיות',
+      'כל אות ניתנת לשימוש פעם אחת בלבד בכל סיבוב',
+      'מצאו את כל 5 המילים כדי לעבור את השלב; 3 ניסיונות שגויים גוררים הפסד'
     ]
   },
   'ab_reversal_oddball': {
@@ -35874,6 +40734,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nagpapalitan ang bilog at diyamante, at paminsan-minsan may parehong simbol na magkasunod na lumalabas — iyon ang “reversal”',
       'Kapag nakakita ng reversal, pindutin agad ang “Reversal!”; sa normal na pagpapalit ay huwag pindutin (itinuturing na false alarm ang pagpindot)',
       'Makapasa nang may hindi bababa sa 4 na tama sa 24 na frame at hindi hihigit sa 2 false alarm'
+    ],
+    fa: [
+      'دایره و لوزی یکی در میان ظاهر می‌شوند و گاهی دو بار پشت سر هم یکی می‌آید؛ همان «برگشت» است',
+      'به محض دیدن برگشت «برگشت!» را ضربه بزنید؛ در تناوب عادی ضربه نزنید (ضربه زدن خطای هشدار است)',
+      'از ۲۴ فریم با بیش از ۴ ضربه درست و حداکثر ۲ هشدار اشتباه مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'دائرے اور ہیرے باری باری آتے ہیں، کبھی کبھار دو بار مسلسل ایک ہی آ جاتا ہے — یہی «الٹ پھیر» ہے',
+      'الٹ پھیر دیکھتے ہی «الٹ پھیر!» پر ٹیپ کریں؛ عام باری باری پر نہ دبائیں (دبایا تو غلط اطلاع)',
+      '24 فریموں میں 4 یا زیادہ درست ٹکر اور غلط اطلاعات 2 سے زیادہ نہ ہوں تو لیول مکمل'
+    ],
+    he: [
+      'עיגולים ומעוינים מופיעים לסירוגין, ולפעמים אותה צורה מופיעה פעמיים ברצף — זה ה«היפוך»',
+      'ברגע שאתם מזהים היפוך הקישו על «היפוך!»; כשיש החלפה רגילה אל תקישו (הקשה כזאת נחשבת להתראת שווא)',
+      'עברו את השלב עם 4 פגיעות או יותר מתוך 24 פריימים והתראות שווא לא יותר מ־2'
     ]
   },
   'angle_finder': {
@@ -35988,6 +40863,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May ibinibigay na polygon sa tanong na may ilang anggulong alam ang sukat',
       'Gamitin ang formula ng kabuuan ng mga panloob na anggulo (n−2)×180° at ibawas ang mga alam nang anggulo para mahanap ang huling anggulo',
       'Nagbabago ang bilang ng tanong ayon sa hirap (8 sa Normal); kailangan ng mga tatlong-kapat na tamang sagot para makapasa'
+    ],
+    fa: [
+      'سؤال یک چندضلعی می‌دهد که چند زاویه آن معلوم است',
+      'با فرمول مجموع زوایای داخلی (n−2)×180° زاویه‌های معلوم را کم کنید تا آخرین زاویه به دست آید',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۸ سؤال)؛ با حدود هفتاد و پنج درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'سوال میں ایک کثیرالاضلاع دیا جاتا ہے، جس کے کچھ زاویے معلوم ہیں',
+      'داخلی زاویوں کے مجموعے کے کلیے (n−2)×180° سے معلوم زاویے گھٹا کر آخری زاویہ نکالیں',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 8 سوال)؛ تقریباً پچھتر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'השאלה מציגה מצולע שכמה מזוויותיו נתונות',
+      'השתמשו בנוסחת סכום הזוויות הפנימיות (n−2)×180° והחסירו את הזוויות הידועות כדי למצוא את הזווית האחרונה',
+      'מספר השאלות משתנה לפי רמת הקושי (8 שאלות ברמה הבינונית); עוברים עם כ־75% תשובות נכונות'
     ]
   },
   'area_perimeter_match': {
@@ -36102,6 +40992,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May dalawang rektanggulong iginuhit sa totoong sukat sa screen, kaya makikita agad sa mata',
       'Random na hinihingi ng tanong kung ihahambing ang lawak (haba × lapad) o ang perimeter (2×(haba + lapad))',
       'Tama ang hindi bababa sa 7 sa 10 para makapasa'
+    ],
+    fa: [
+      'روی صفحه دو مستطیل هست که طول و عرضشان به نسبت واقعی کشیده شده و می‌توان با چشم مقایسه کرد',
+      'سؤال به‌طور تصادفی می‌خواهد مساحت (طول × عرض) یا محیط (2×(طول+عرض)) را مقایسه کنید',
+      'از ۱۰ سؤال با بیش از ۷ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر دو مستطیل ہیں، ان کی لمبائی چوڑائی اصل تناسب سے بنی ہے، آنکھ سے اندازہ لگا سکتے ہیں',
+      'سوال بے ترتیب پوچھتا ہے کہ رقبہ (لمبائی × چوڑائی) کا موازنہ کرنا ہے یا احاطے (2×(لمبائی+چوڑائی)) کا',
+      '10 سوالوں میں 7 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'על המסך שני מלבנים המשורטים בקנה מידה אמיתי, כך שאפשר להעריך במבט עין',
+      'השאלה שואלת באקראי אם להשוות שטחים (אורך × רוחב) או היקפים (2×(אורך+רוחב))',
+      'ענו נכון על 7 שאלות או יותר מתוך 10 כדי לעבור את השלב'
     ]
   },
   'block_count_3d': {
@@ -36216,6 +41121,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May mga tore ng bloke na iba-iba ang taas sa 3×3 na base',
       'Bilangin kung ilan ang lahat ng bloke — pagsamahin ang taas ng bawat tore',
       'Nagbabago ang bilang ng tanong ayon sa hirap (8 sa Normal); kailangan ng mga tatlong-kapat na tamang sagot para makapasa'
+    ],
+    fa: [
+      'روی پایه ۳×۳ برج‌هایی از بلوک با ارتفاع‌های متفاوت روی هم چیده شده‌اند',
+      'بشمارید در مجموع چند بلوک هست؛ مجموع ارتفاع همه برج‌ها همان تعداد کل است',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۸ سؤال)؛ با حدود هفتاد و پنج درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '3×3 کی بنیاد پر مختلف اونچائیوں کے بلاک کے مینار لگے ہیں',
+      'گنیں کہ کل کتنے بلاک ہیں — ہر مینار کی اونچائی جمع کر دیں تو کل تعداد نکل آئے گی',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 8 سوال)؛ تقریباً پچھتر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'על בסיס בגודל 3×3 מונחים מגדלי בלוקים בגבהים שונים',
+      'ספרו כמה בלוקים יש בסך הכול — סכמו את הגובה של כל מגדל',
+      'מספר השאלות משתנה לפי רמת הקושי (8 שאלות ברמה הבינונית); עוברים עם כ־75% תשובות נכונות'
     ]
   },
   'box_completion': {
@@ -36330,6 +41250,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May mga nakakalat na kahon sa board, at eksaktong 12 sa mga ito ang bumubuo sa balangkas ng isang rektanggulo',
       'Iliwanag ang mga bakanteng kahon para makumpleto ang balangkas',
       'Makapasa sa pamamagitan ng eksaktong 12 kahon na lahat ay nasa balangkas ng isang rektanggulo; kapag lumampas sa 12, matatalo ka'
+    ],
+    fa: [
+      'روی تخته چند خانه پراکنده وجود دارد و دقیقاً ۱۲ خانه می‌توانند محیط یک مستطیل را بسازند',
+      'خانه‌ها را روشن کنید تا محیط کامل شود',
+      'با روشن کردن دقیقاً ۱۲ خانه که همه روی محیط یک مستطیل باشند مرحله را رد می‌کنید؛ اگر از ۱۲ خانه بیشتر شود شکست می‌خورید'
+    ],
+    ur: [
+      'تختے پر کچھ خانے بکھرے ہوئے ہیں، ان میں سے بالکل 12 خانے مل کر ایک مستطیل کا کنارہ بناتے ہیں',
+      'خالی خانے روشن کر کے وہ کنارہ مکمل کریں',
+      'بالکل 12 خانے روشن ہوں اور سب ایک ہی مستطیل کے کنارے پر ہوں تو لیول مکمل؛ 12 سے زیادہ ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'על הלוח מפוזרות כמה משבצות, ובין כולן בדיוק 12 משבצות שמרכיבות מסגרת של מלבן אחד',
+      'הדליקו משבצות ריקות כדי להשלים את המסגרת',
+      'עברו את השלב אם הדלקתם בדיוק 12 משבצות וכולן נמצאות על מסגרת של מלבן אחד; אם עברתם 12 משבצות, הפסדתם'
     ]
   },
   'circuit_connect': {
@@ -36444,6 +41379,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang board ng mga piyesa ay 3×3 / 4×4 / 5×5 ayon sa hirap; isang tap lang ay umiikot na ang piyesang iyon nang 90° pakanan',
       'Pumapasok ang kuryente mula sa kaliwang gilid ng kaliwang itaas na kahon; layunin mong maiparating ito sa kahon sa kanang ibaba',
       'Makapasa kapag umabot ang kuryente sa kanang ibabang kahon at lumabas pa-kanan; kapag naubos ang galaw bago makakonekta, matatalo ka'
+    ],
+    fa: [
+      'تخته قطعات بسته به سطح دشواری ۳×۳ / ۴×۴ / ۵×۵ است؛ هر ضربه قطعه را ۹۰ درجه ساعت‌گرد می‌چرخاند',
+      'برق از لبه چپ خانه بالا-چپ وارد می‌شود؛ هدف این است که جریان به خانه پایین-راست برسد',
+      'وقتی جریان به پایین-راست برسد و از سمت راست خارج شود مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود و اتصال برقرار نشود شکست می‌خورید'
+    ],
+    ur: [
+      'پرزوں کا تختہ مشکل کے مطابق 3×3 / 4×4 / 5×5 ہے، ٹیپ کرنے سے وہ پرزہ گھڑی کی سمت 90° گھوم جاتا ہے',
+      'بجلی اوپر بائیں خانے کی بائیں جانب سے داخل ہوتی ہے، مقصد کرنٹ کو نیچے دائیں خانے تک پہنچانا ہے',
+      'کرنٹ نیچے دائیں کونے تک پہنچ جائے اور دائیں طرف نکلے تو لیول مکمل؛ حرکتیں ختم اور کنکشن نہ بنا تو ناکامی'
+    ],
+    he: [
+      'לוח הרכיבים משתנה לפי רמת הקושי: 3×3 / 4×4 / 5×5; כל הקשה מסובבת את הרכיב ב־90° עם כיוון השעון',
+      'החשמל נכנס מהצלע השמאלית של המשבצת השמאלית העליונה, והמטרה היא להעביר את הזרם אל המשבצת הימנית התחתונה',
+      'עוברים את השלב כשהזרם מגיע למשבצת הימנית התחתונה ויוצא ימינה; אם נגמרו הצעדים והזרם עוד לא מחובר, הפסדתם'
     ]
   },
   'classic_maze': {
@@ -36558,6 +41508,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 9×9 na maze na may iisang daan lamang',
       'I-swipe ang screen o gamitin ang mga arrow key para igalaw ang bola; kapag bumangga sa pader, hindi ito gumagalaw',
       'Maabot ang labasan sa kanang ibaba para makapasa; kapag lumampas sa limitasyon ng galaw, matatalo ka'
+    ],
+    fa: [
+      'ماز ۹×۹ که فقط یک مسیر عبور دارد',
+      'صفحه را بکشید یا از کلیدهای جهت برای حرکت توپ استفاده کنید؛ برخورد با دیوار یعنی بی‌حرکت ماندن',
+      'با رسیدن به خروجی گوشه پایین-راست مرحله را رد می‌کنید؛ اگر حرکت‌ها از سقف بیشتر شود شکست می‌خورید'
+    ],
+    ur: [
+      '9×9 کی بھول بھلیاں، صرف ایک ہی گزرگاہ ہے',
+      'اسکرین سلائیڈ کریں یا تیر والے بٹنوں سے گیند چلائیں، دیوار سے ٹکرانے پر وہ اپنی جگہ رہتی ہے',
+      'نیچے دائیں کونے کے دروازے تک پہنچ جائیں تو لیول مکمل؛ حرکتیں حد سے بڑھ جائیں تو ناکامی'
+    ],
+    he: [
+      'מבוך בגודל 9×9 שיש בו מסלול אחד בלבד',
+      'החליקו על המסך או השתמשו במקשי הכיוון כדי להזיז את הכדור; פגיעה בקיר משאירה אותו במקומו',
+      'הגיעו אל היציאה בפינה הימנית התחתונה כדי לעבור את השלב; אם חרגתם ממגבלת הצעדים, הפסדתם'
     ]
   },
   'color_maze_nav': {
@@ -36672,6 +41637,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 6×6 na board ng mga may kulay na tile, na random ang simula',
       'Maaari ka lang tumapak sa katabing tile (taas, baba, kaliwa, kanan) na kapareho ng kulay ng tinatapakan mo — sa bawat hakbang, ang kulay na batayan ay nagiging kulay ng bagong natapakan',
       'Matapakan ang 🏁 na dulo para makapasa; kapag lumampas sa limitasyon ng galaw, matatalo ka'
+    ],
+    fa: [
+      'تخته کاشی‌های رنگی ۶×۶ با نقطه شروع تصادفی',
+      'فقط می‌توانید به کاشی مجاور بالا، پایین، چپ یا راست بروید که «هم‌رنگ کاشی زیر پای شما» باشد؛ با هر قدم، رنگ مبنا به همان کاشی تازه تغییر می‌کند',
+      'با رسیدن به 🏁 مرحله را رد می‌کنید؛ اگر حرکت‌ها از سقف بیشتر شود شکست می‌خورید'
+    ],
+    ur: [
+      '6×6 رنگین ٹائلوں کا تختہ، نقطہ آغاز بے ترتیب ہوتا ہے',
+      'صرف اُس ملحقہ ٹائل پر جا سکتے ہیں جو «پاؤں کے نیچے والی ٹائل کے ہم رنگ» ہو — ہر قدم پر رنگ کی کسوٹی نئی ٹائل کے مطابق بدل جاتی ہے',
+      'منزل 🏁 پر پہنچ جائیں تو لیول مکمل؛ حرکتیں حد سے بڑھ جائیں تو ناکامی'
+    ],
+    he: [
+      'לוח אריחים צבעוניים בגודל 6×6, עם נקודת התחלה אקראית',
+      'אפשר להיכנס רק לאריח סמוך (למעלה, למטה, שמאלה או ימינה) ש«זהה בצבעו לאריח שאתם עומדים עליו» — בכל צעד צבע הבסיס מתחלף לצבע האריח החדש',
+      'הגיעו אל היעד 🏁 כדי לעבור את השלב; אם חרגתם ממגבלת הצעדים, הפסדתם'
     ]
   },
   'compass_maze': {
@@ -36786,6 +41766,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 7×7 na maze na garantadong may daan',
       'Sa ibaba ay may compass ribbon ng mga utos: pindutin ang “Hakbang” para gumalaw sa direksyong kasalukuyang nakasaad; kahit bumangga sa pader ay bawas pa rin ang isang hakbang',
       'Pindutin ang ⇄ para baligtarin ang buong ribbon ng utos (para maitama; walang bawas na hakbang); maabot ang labasan sa kanang ibaba para makapasa, o kapag naubos ang hakbang ay matatalo ka'
+    ],
+    fa: [
+      'ماز ۷×۷ که تضمین شده راه دارد',
+      'پایین صفحه یک نوار فرمان قطب‌نما هست: روی «یک قدم» ضربه بزنید تا در جهت فعلی نوار حرکت کنید؛ برخورد با دیوار هم یک قدم را هدر می‌دهد',
+      'با ضربه زدن روی ⇄ می‌توانید کل نوار فرمان را برعکس کنید (برای رفع اشتباه، بدون کم کردن قدم)؛ با رسیدن به خروجی پایین-راست مرحله را رد می‌کنید و با تمام شدن قدم‌ها شکست می‌خورید'
+    ],
+    ur: [
+      '7×7 کی بھول بھلیاں، گزرگاہ ہونا یقینی ہے',
+      'نیچے قطب نما کی ہدایت کی پٹی ہے: «ایک قدم چلیں» دبائیں تو موجودہ ہدایت کی سمت چل پڑیں گے، دیوار سے ٹکرانے پر بھی ایک قدم ضائع ہوگا',
+      '⇄ دبا کر پوری ہدایت پٹی اُلٹ سکتے ہیں (غلطی سدھارنے کے لیے، قدم ضائع نہیں ہوتا)؛ نیچے دائیں کونے کے دروازے تک پہنچ جائیں تو لیول مکمل، قدم ختم ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'מבוך בגודל 7×7 שבו מובטח שיש מסלול',
+      'בתחתית יש סרט הוראות של מצפן: הקישו על «צעד» כדי לנוע בכיוון שההוראה הנוכחית מציגה, ופגיעה בקיר עדיין עולה לכם בצעד',
+      'הקשה על ⇄ הופכת את כל סרט ההוראות (כדי לתקן טעויות, בלי לבזבז צעדים); הגיעו אל היציאה בפינה הימנית התחתונה כדי לעבור את השלב, או שאם נגמרו הצעדים, הפסדתם'
     ]
   },
   'cube_net_fold': {
@@ -36900,6 +41895,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang nakabukang cube net, kung saan ang anim na mukha ay pares-pares',
       'I-tap ang kahon para paikot na magpalit ng A / B / C at ilagay ang magkapares na titik sa tamang kahon',
       'Lahat ng paglalagay ay dapat tama para makapasa sa isang round; ang bilang ng round ay ayon sa hirap (4 / 6 / 8), at mga 70% ang kailangang mapasa para manalo'
+    ],
+    fa: [
+      'گسترده یک مکعب که شش وجه آن دوتا-دوتا جفت هستند',
+      'روی خانه ضربه بزنید تا حرف بین A / B / C بچرخد و حروف جفت را در خانه‌های درست بگذارید',
+      'با درست گذاشتن همه مرحله قبول است؛ تعداد مراحل بسته به دشواری (۴ / ۶ / ۸ مرحله) است و با گذراندن حدود هفتاد درصد مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ایک مکعب کا کھلا ہوا جال، چھ چہرے دو دو کے جوڑے میں ہیں',
+      'خانے پر ٹیپ کر کے A / B / C کے درمیان حرف بدلیں، جوڑے والے حروف صحیح خانوں میں رکھیں',
+      'سب صحیح رکھے جائیں تو راؤنڈ مکمل؛ راؤنڈز کی تعداد مشکل کے مطابق (4 / 6 / 8 راؤنڈ)، تقریباً ستر فیصد مکمل کریں تو لیول مکمل'
+    ],
+    he: [
+      'פריסה של קובייה, ששת פניה מסודרים בזוגות',
+      'הקישו על משבצת כדי להחליף את האות שלה במחזור A / B / C, והציבו את האותיות המתאימות במשבצות הנכונות',
+      'הציבו הכול נכון כדי לעבור שלב; מספר השלבים לפי רמת הקושי (4 / 6 / 8 שלבים), ועוברים עם כ־70% הצלחות'
     ]
   },
   'gear_rotation': {
@@ -37014,6 +42024,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang A ay driver gear at ibinigay na ang direksyon nito; ang B ang kailangan mong husgahan',
       'Tingnan kung ang A at B ay “nagkakabit” (direktang nagtutugma ang mga ngipin) o “konektado ng belt”',
       'Panuntunan: kabaligtaran ang ikot kapag nagkakabit, pareho ang ikot kapag may belt; tapusin ang lahat ng tanong sa antas (8 sa Normal) para makapasa, tatlong maling sagot at matatalo ka'
+    ],
+    fa: [
+      'چرخ A چرخ محرک است و جهت چرخش آن داده شده؛ B چرخی است که باید قضاوت کنید',
+      'ببینید بین A و B «درگیری مستقیم» است (دندانه‌ها در هم) یا «با تسمه» وصل شده‌اند',
+      'قاعده: درگیری مستقیم در جهت مخالف و تسمه در همان جهت می‌چرخد؛ با رد کردن تعداد سؤال‌های این سطح (در سطح متوسط ۸ سؤال) مرحله را رد می‌کنید؛ با ۳ پاسخ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'A چلانے والا پہیہ ہے، اس کا رخ دے دیا گیا ہے؛ B وہ پہیہ ہے جس کا آپ نے اندازہ لگانا ہے',
+      'دیکھیں کہ A اور B کے درمیان «جست» (دانتوں والا براہ راست جوڑ) ہے یا «بیلٹ» سے جڑے ہیں',
+      'اصول: جست میں الٹ رخ، بیلٹ میں ہم رخ؛ اس درجے کے تمام سوال (درمیانہ: 8 سوال) مکمل کریں تو لیول مکمل، 3 غلط جوابات پر ناکامی'
+    ],
+    he: [
+      'A הוא הגלגל המניע, וכיוונו כבר נתון; B הוא הגלגל שעליכם לקבוע',
+      'בדקו אם בין A ל־B יש «השתלבות» (גלגלי שיניים שנוגעים ישירות) או «חיבור ברצועה»',
+      'הכלל: בהשתלבות הכיוונים הפוכים, וברצועה הכיוונים זהים; עברו את כל השאלות של הרמה (8 שאלות ברמה הבינונית) כדי לעבור את השלב; 3 תשובות שגויות גוררות הפסד'
     ]
   },
   'grid_displacement': {
@@ -37128,6 +42153,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumalabas na simulaang kahon at serye ng mga utos ng paggalaw (ilang hakbang pataas / pababa / pakaliwa / pakanan)',
       'Isagawa sa isip ang serye ng utos at alamin kung saang kahon mapupunta',
       'I-tap ang kahong iyon; nagbabago ang bilang ng tanong ayon sa hirap (6 sa Normal), kailangan ng mga pitong tamang sagot sa sampu para makapasa'
+    ],
+    fa: [
+      'روی صفحه یک نقطه شروع و رشته‌ای از دستورهای جابه‌جایی داده می‌شود (چند قدم بالا/پایین/چپ/راست)',
+      'این رشته دستورها را در ذهن اجرا کنید و حساب کنید در پایان روی کدام خانه می‌ایستید',
+      'آن خانه را ضربه بزنید؛ تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۶ سؤال)؛ با حدود هفتاد درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر ایک نقطہ آغاز اور حرکتوں کا سلسلہ دیا جاتا ہے (اوپر/نیچے/بائیں/دائیں کتنے کتنے قدم)',
+      'ذہن میں یہ ہدایات چلا کر نکالیں کہ آخر کس خانے پر پہنچیں گے',
+      'وہی خانہ ٹیپ کریں؛ سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 6 سوال)، تقریباً ستر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'על המסך מוצגות נקודת התחלה ושרשרת הוראות תזוזה (כמה צעדים למעלה/למטה/שמאלה/ימינה)',
+      'בצעו את השרשרת בראש וחשבו על איזו משבצת היא נוחתת בסוף',
+      'הקישו על המשבצת הזאת; מספר השאלות משתנה לפי רמת הקושי (6 שאלות ברמה הבינונית), ועוברים עם כ־70% תשובות נכונות'
     ]
   },
   'hue_sort': {
@@ -37242,6 +42282,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '16 na may kulay na tile ang pinaghalo-halo sa isang grid',
       'I-tap ang dalawang kahon para magpalitan sila ng puwesto',
       'Ayusin ang mga tile sa isang rainbow na mahigpit na pataas ayon sa hue sa loob ng limitasyon ng galaw para makapasa (27 madali / 18 normal / 15 mahirap)'
+    ],
+    fa: [
+      '۱۶ بلوک رنگی به‌هم‌ریخته در یک شبکه چیده شده‌اند',
+      'با ضربه زدن روی دو خانه جای محتویاتشان عوض می‌شود',
+      'اگر در سقف حرکت‌ها بلوک‌ها را بر اساس فام و به صورت رنگین‌کمانی با شیب اکیداً صعودی بچینید مرحله را رد می‌کنید (آسان ۲۷ حرکت / متوسط ۱۸ / دشوار ۱۵)'
+    ],
+    ur: [
+      '16 رنگین خانے ایک جال میں بکھرے ہوئے ہیں',
+      'دو خانوں پر ٹیپ کریں تو ان کا مواد آپس میں بدل جاتا ہے',
+      'حرکتوں کی مقررہ حد میں رنگوں کو رنگت (ہیو) کے مطابق سختی سے بڑھتی ہوئی قوس قزح میں سجا دیں تو لیول مکمل (آسان 27 قدم / درمیانہ 18 / مشکل 15)'
+    ],
+    he: [
+      '16 משבצות צבע מעורבבות בלוח',
+      'הקישו על שתי משבצות כדי להחליף ביניהן את התוכן',
+      'סדרו את המשבצות לקשת צבעים בסדר עולה ממש בתוך מגבלת הצעדים כדי לעבור את השלב (קל 27 צעדים / בינוני 18 / קשה 15)'
     ]
   },
   'interlock_puzzle': {
@@ -37356,6 +42411,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May ilang pirasong nakakabit-na-sa-isa na magkakasungkit at nagsisiksikan',
       'Maaari mo lamang bunutin ang pirasong walang ibang nakadidiin',
       'Bunutin ang lahat ng piraso sa loob ng badyet ng galaw para makapasa (12 madali / 8 normal / 6 mahirap)'
+    ],
+    fa: [
+      'چند قطعه درهم‌قفل روی هم چفت شده‌اند',
+      'فقط می‌توانید قطعه‌ای را بیرون بکشید که «زیر فشار قطعه دیگری نباشد»',
+      'اگر در بودجه حرکت‌ها همه را بیرون بکشید مرحله را رد می‌کنید (آسان ۱۲ حرکت / متوسط ۸ / دشوار ۶)'
+    ],
+    ur: [
+      'کئی جڑے ہوئے پرزے ایک دوسرے میں پھنسے ہوئے ہیں',
+      'صرف وہی پرزہ نکال سکتے ہیں «جس پر کوئی اور نہ ٹکا ہو»',
+      'حرکتوں کے بجٹ میں سب پرزے نکال لیں تو لیول مکمل (آسان 12 قدم / درمیانہ 8 / مشکل 6)'
+    ],
+    he: [
+      'כמה חלקים משתלבים תופסים זה את זה וצמודים יחד',
+      'אפשר לשלוף רק חלק «שאף אחד אחר לא לוחץ עליו»',
+      'שלפו את כל החלקים בתוך תקציב הצעדים כדי לעבור את השלב (קל 12 צעדים / בינוני 8 / קשה 6)'
     ]
   },
   'laser_link': {
@@ -37470,6 +42540,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May mga salamin at dalawang sinag ng laser sa board',
       'I-tap ang salamin para paikutin at ihakbang ang bawat sinag papunta sa sariling receiver (／: kanan→taas, taas→kanan; ＼: kanan→baba, baba→kanan)',
       'Iliwanag ang lahat ng receiver sa loob ng 14 na galaw para makapasa'
+    ],
+    fa: [
+      'روی تخته آینه‌ها و دو پرتو لیزر قرار دارند',
+      'روی آینه ضربه بزنید تا بچرخد و لیزر را به گیرنده خودش بتاباند (╱ راست→بالا، بالا→راست؛ ╲ راست→پایین، پایین→راست)',
+      'با روشن کردن همه گیرنده‌ها در ۱۴ حرکت مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'تختے پر آئینے اور دو لیزر شعاعیں لگی ہیں',
+      'آئینے پر ٹیپ کر کے اسے گھمائیں اور شعاع کو اس کے متعلقہ رسیور میں موڑیں (╱ دائیں→اوپر، اوپر→دائیں؛ ╲ دائیں→نیچے، نیچے→دائیں)',
+      '14 قدموں میں تمام رسیور روشن کر لیں تو لیول مکمل'
+    ],
+    he: [
+      'על הלוח מונחים מראות ושתי קרנות לייזר',
+      'הקישו על מראה כדי לסובב אותה ולהוביל כל קרן אל הגלאי שלה (/ ימינה→למעלה, למעלה→ימינה; \\ ימינה→למטה, למטה→ימינה)',
+      'הדליקו את כל הגלאים בתוך 14 צעדים כדי לעבור את השלב'
     ]
   },
   'laser_reflect': {
@@ -37584,6 +42669,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang bersyong ito ay may mas mahaba at mas paligoy-ligoy na landas — anim na salamin ang gumagabay sa dalawang sinag',
       'I-tap ang mga salamin para paikutin at ibaluktot ang dalawang sinag papunta sa mga receiver',
       'Iliwanag ang lahat ng receiver sa loob ng 18 galaw para makapasa'
+    ],
+    fa: [
+      'این نسخه مسیر نور طولانی‌تر و پیچیده‌تر است و شش آینه دو پرتو را هدایت می‌کنند',
+      'آینه‌ها را با ضربه بچرخانید و هر دو پرتو لیزر را به گیرنده‌هایشان بتابانید',
+      'با روشن کردن همه گیرنده‌ها در ۱۸ حرکت مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اس ورژن میں روشنی کا راستہ لمبا اور زیادہ پیچدار ہے، چھ آئینوں سے دو شعاعیں موڑنی ہیں',
+      'آئینوں پر ٹیپ کر کے گھمائیں اور دونوں لیزر شعاعیں رسیور میں موڑیں',
+      '18 قدموں میں تمام رسیور روشن کر لیں تو لیول مکمل'
+    ],
+    he: [
+      'בגרסה הזאת הנתיבים ארוכים ומפותלים יותר; צריך שש מראות כדי להוביל שתי קרנות',
+      'הקישו על המראות כדי לסובבן ולכוון את שתי הקרנות אל הגלאים',
+      'הדליקו את כל הגלאים בתוך 18 צעדים כדי לעבור את השלב'
     ]
   },
   'mental_mapping': {
@@ -37698,6 +42798,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May iilang landmark (emoji) na magliliwanag sa 3×3 na grid — tandaan kung nasaan, pagkatapos ay mawawala',
       'Pagkatapos ay itatanong kung saang direksyon pupunta mula sa A patungong B',
       'I-tap ang direksyong iyon mula sa memorya'
+    ],
+    fa: [
+      'روی صفحه اول جای چند مکان (ایموجی) روی شبکه ۳×۳ روشن می‌شود؛ حفظ کنید، بعد پنهان می‌شوند',
+      'سپس سؤال می‌پرسد «از A به B در کدام جهت باید رفت»',
+      'از حافظه همان جهت را ضربه بزنید'
+    ],
+    ur: [
+      'اسکرین پہلے نو خانوں والے جال پر کچھ مقامات (ایموجی) روشن کر کے دکھاتی ہے، یاد کرنے کے بعد وہ غائب ہو جاتے ہیں',
+      'پھر سوال پوچھا جاتا ہے کہ «A سے B تک جانے کے لیے کس سمت جانا ہے»',
+      'یادداشت سے وہ سمت ٹیپ کریں'
+    ],
+    he: [
+      'על המסך מוצגים לרגע כמה ציוני דרך (אימוג\'י) על לוח 3×3 — זכרו את מקומם והם ייעלמו',
+      'אחר כך השאלה שואלת «מאיזה כיוון הולכים מ־A אל B»',
+      'הקישו לפי הזיכרון על הכיוון הזה'
     ]
   },
   'mental_rotation': {
@@ -37812,6 +42927,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa kaliwa ay isang pangkat ng hugis, sa kanan ay isa pa',
       'Tukuyin kung ang nasa kanan ay “purong rotation” ng nasa kaliwa o palihim na ni-mirror',
       'Normal: tama ang hindi bababa sa 8 sa 10 para makapasa; nagbabago ang bilang ng tanong at pass line ayon sa hirap'
+    ],
+    fa: [
+      'سمت چپ یک شکل و سمت راست شکل دیگری است',
+      'تشخیص دهید شکل راست «فقط چرخش» شکل چپ است یا پنهانی قرینه (آینه‌ای) شده است',
+      'سطح متوسط: از ۱۰ سؤال با بیش از ۸ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'بائیں طرف ایک شکل کا مجموعہ ہے، دائیں طرف دوسرا',
+      'فیصلہ کریں کہ دائیں والا بائیں کا «خالص گردش» ہے یا چپکے سے آئینے میں اُلٹا گیا ہے',
+      'درمیانہ سطح: 10 سوالوں میں 8 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'משמאל קבוצת צורות, ומימין קבוצה נוספת',
+      'קבעו אם הקבוצה הימנית היא «סיבוב טהור» של השמאלית, או שהיא שוקפה בסתר',
+      'ברמה הבינונית: ענו נכון על 8 שאלות או יותר מתוך 10 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'mirror_image': {
@@ -37926,6 +43056,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang hugis sa kaliwa, isang hugis sa kanan',
       'Tukuyin kung ang nasa kanan ay tunay na mirror image ng nasa kaliwa, na binaligtad sa axis',
       'Normal: tama ang hindi bababa sa 8 sa 10 para makapasa; nagbabago ang bilang ng tanong at pass line ayon sa hirap'
+    ],
+    fa: [
+      'سمت چپ یک شکل و سمت راست یک شکل',
+      'تشخیص دهید شکل راست آیا تصویر آینه‌ای واقعی شکل چپ است که حول محور میانی برگشته',
+      'سطح متوسط: از ۱۰ سؤال با بیش از ۸ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'بائیں طرف ایک شکل، دائیں طرف ایک شکل',
+      'فیصلہ کریں کہ دایاں، بائیں کا درمیانی محور پر پلٹا ہوا واقعی آئینہ عکس ہے یا نہیں',
+      'درمیانہ سطح: 10 سوالوں میں 8 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'צורה אחת משמאל וצורה אחת מימין',
+      'קבעו אם הימנית היא בבואה אמיתית של השמאלית, שנוצרה על ידי שיקוף סביב ציר האמצע',
+      'ברמה הבינונית: ענו נכון על 8 שאלות או יותר מתוך 10 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'mirror_maze': {
@@ -38040,6 +43185,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang screen ay nagpapakita ng mundo sa salamin — baligtad ang kaliwa at kanan',
       'Kaya ang pagpindot sa “kaliwa” ay talagang papunta sa kanan, at ang “kanan” ay papunta sa kaliwa',
       'Maabot ang 🏁 para makapasa; kapag naubos ang hakbang, matatalo ka'
+    ],
+    fa: [
+      'صفحه یک دنیای آینه‌ای است؛ چپ و راست برعکس شده‌اند',
+      'پس فشار دادن «چپ» در واقع به راست می‌رود و «راست» به چپ',
+      'با رسیدن به 🏁 مرحله را رد می‌کنید؛ با تمام شدن قدم‌ها شکست می‌خورید'
+    ],
+    ur: [
+      'اسکرین آئینے کی دنیا ہے — دنیا کا بایاں دایاں اُلٹ گیا ہے',
+      'اسی لیے «بائیں» دبانے پر اصل میں دائیں جاتے ہیں، «دائیں» دبانے پر بائیں',
+      '🏁 تک پہنچ جائیں تو لیول مکمل؛ قدم ختم ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'המסך מציג עולם בבואה — העולם הפוך משמאל לימין',
+      'לכן הקשה על «שמאלה» בעצם מזיזה ימינה, ו«ימינה» מזיזה שמאלה',
+      'הגיעו אל 🏁 כדי לעבור את השלב; אם נגמרים הצעדים, הפסדתם'
     ]
   },
   'mirror_tracing': {
@@ -38154,6 +43314,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gumuguhit ka sa isang salamin — pindutin sa kaliwa, pero sa kanan lumalabas ang linya',
       'Sundan nang paunti-unti ang target na hugis',
       'Tapusin ang lahat ng round — ang bilang ay ayon sa hirap (2 / 3 / 4); kapag naubos ang stroke, matatalo ka (maaaring “burahin” para i-undo)'
+    ],
+    fa: [
+      'روی یک آینه خط می‌کشید؛ روی چپ ضربه بزنید ولی خط در راست ظاهر می‌شود',
+      'کم‌کم دور شکل هدف را دنبال کنید',
+      'تعداد مراحل بسته به دشواری (۲ / ۳ / ۴ مرحله) است؛ با کامل کشیدن همه مرحله را رد می‌کنید؛ با تمام شدن تعداد قلم شکست می‌خورید (می‌توانید «پاک کردن» را برای بازگشت بزنید)'
+    ],
+    ur: [
+      'آپ آئینے پر لکیر کھینچ رہے ہیں — بائیں طرف ٹیپ کریں تو لکیر دائیں طرف بنتی ہے',
+      'ہدف شکل کے گرد آہستہ آہستہ لکیر کھینچیں',
+      'لیول مشکل کے مطابق (2 / 3 / 4 لیول)، سب مکمل کریں تو لیول مکمل؛ اسٹروک ختم ہو جائیں تو ناکامی («مٹا دیں» سے واپس ہو سکتے ہیں)'
+    ],
+    he: [
+      'אתם משרטטים קו על מראה — הקשה בצד שמאל מציירת דווקא בצד ימין',
+      'עקבו אחרי הצורה המטרה מעט-מעט',
+      'מספר השלבים לפי רמת הקושי (2 / 3 / 4 שלבים), ועוברים כשמסיימים לצייר את כולם; אם נגמרות התנועות, הפסדתם (אפשר «למחוק» כדי לחזור אחורה)'
     ]
   },
   'navon_hierarchical': {
@@ -38268,6 +43443,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa isang larawan, ang malaking hugis ay isang titik, habang ang maliliit na hugis na bumubuo nito ay ibang titik',
       'Bawat tanong ay may dalawang hinihingi: ano ang malaking titik, at ano ang maliit?',
       'Tanging ang tanong na tama ang dalawang sagot ang may puntos; makapasa nang may 8 sa 12 (ang limitasyon sa oras ay ayon sa hirap)'
+    ],
+    fa: [
+      'در یک تصویر، شکل بزرگ یک حرف است و شکل‌های کوچکی که آن را ساخته‌اند حرف دیگری هستند',
+      'در هر سؤال باید به هر دو پاسخ دهید: شکل بزرگ چیست؟ شکل کوچک چیست؟',
+      'در ۱۲ سؤال، هر سؤال فقط وقتی نمره می‌گیرد که هر دو پاسخ درست باشند؛ با بیش از ۸ سؤال درست مرحله را رد می‌کنید (مهلت با سطح دشواری تغییر می‌کند)'
+    ],
+    ur: [
+      'ایک تصویر میں بڑی شکل ایک حرف ہے، مگر اسے بنانے والی چھوٹی شکلیں ایک دوسرا حرف بناتی ہیں',
+      'ہر سوال میں دونوں باتوں کا جواب دینا ہے: بڑا حرف کیا ہے؟ چھوٹا حرف کیا ہے؟',
+      '12 سوالوں میں ہر سوال کے دونوں جواب درست ہوں تب ہی وہ سوال نمبر پاتا ہے؛ 8 یا زیادہ سوال درست پر لیول مکمل (وقت کی حد مشکل کے مطابق)'
+    ],
+    he: [
+      'בתמונה אחת הצורה הגדולה היא אות אחת, וצורות קטנות שמרכיבות אותה יוצרות אות אחרת',
+      'בכל שאלה צריך לענות על שתי שאלות: מה האות הגדולה? ומה האות הקטנה?',
+      'מתוך 12 שאלות, שאלה מזכה בניקוד רק אם שתי התשובות נכונות; ענו נכון על 8 שאלות או יותר כדי לעבור את השלב (מגבלת הזמן לפי רמת הקושי)'
     ]
   },
   'odd_one_out': {
@@ -38382,6 +43572,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang grid ang siksik sa magkakaparehong karakter',
       'May isang “iba” na karakter na nakahalo sa kanila',
       'Normal: i-tap ito; tama ang hindi bababa sa 8 sa 10 para makapasa; nagbabago ang bilang ng tanong at pass line ayon sa hirap'
+    ],
+    fa: [
+      'در یک شبکه انبوهی از نویسه‌های یکسان چیده شده است',
+      'یک «نویسه متفاوت» میان آن‌ها قاطی شده است',
+      'سطح متوسط: آن را ضربه بزنید؛ از ۱۰ سؤال با بیش از ۸ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'ایک جال میں ایک جیسے حروف گنجان بھرے ہوئے ہیں',
+      'ان میں ایک «مختلف حرف» گھس گیا ہے',
+      'درمیانہ سطح: اسے ٹیپ کر کے نکالیں؛ 10 سوالوں میں 8 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'בלוח דחוסים תווים זהים רבים',
+      'ביניהם מסתתר תו אחד «שונה»',
+      'ברמה הבינונית: אתרו אותו והקישו עליו; ענו נכון על 8 שאלות או יותר מתוך 10 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'paper_folding': {
@@ -38496,6 +43701,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dalawang beses na tinupi ang papel, kaya ang nakikita mo ay ang kaliwang itaas na quarter',
       'Magbutas sa nakatuping papel',
       'Pagkabukas, ang bawat butas ay nagiging apat na mirror — makapasa kapag eksaktong tugma sa target na disenyo; kapag naubos ang galaw bago pa tumugma, matatalo ka'
+    ],
+    fa: [
+      'کاغذ دو بار از وسط تا شده است، پس فقط یک‌چهارم بالا-چپ آن را می‌بینید',
+      'روی کاغذ تاشده سوراخ ایجاد کنید',
+      'پس از باز شدن، هر سوراخ به چهار صورت قرینه می‌شود؛ با مطابقت کامل با الگوی هدف مرحله را رد می‌کنید و اگر حرکت‌ها تمام شود و جور نشده باشد شکست می‌خورید'
+    ],
+    ur: [
+      'کاغذ دو بار تہہ کیا گیا ہے، اس لیے آپ کو اوپر بائیں کا چوتھائی حصہ نظر آتا ہے',
+      'تہہ شدہ کاغذ پر سوراخ کریں',
+      'کھلنے پر ہر سوراخ چار جگہ آئینے کی طرح بن جاتا ہے؛ ہدف نقشے سے بالکل میل کھائے تو لیول مکمل، حرکتیں ختم اور میل نہ کھائے تو ناکامی'
+    ],
+    he: [
+      'הנייר מקופל פעמיים, ולכן אתם רואים רק את הרבע השמאלי העליון',
+      'נקבו חורים בנייר המקופל',
+      'בפתיחה כל חור משתקף לארבעה — התאימו בדיוק לתבנית היעד כדי לעבור את השלב; אם נגמרו הצעדים והתבנית עוד לא תואמת, הפסדתם'
     ]
   },
   'perspective_taking': {
@@ -38610,6 +43830,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May nakatayong tagamasid sa silid, at may arrow na nagpapakita kung saan siya nakaharap',
       'Sumagot ayon sa kanyang nakikitang posisyon, hindi ayon sa iyo',
       'Piliin ang bagay na nasa kanyang tanaw; tama ang hindi bababa sa 6 sa 8 para makapasa'
+    ],
+    fa: [
+      'یک ناظر در اتاق ایستاده و فلش جهت نگاه او را نشان می‌دهد',
+      'باید بر اساس جهتی که او می‌بیند انتخاب کنید، نه جهت خودتان',
+      'شیء متناظر در میدان دید او را انتخاب کنید؛ از ۸ سؤال با بیش از ۶ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'کمرے میں ایک ناظر کھڑا ہے، تیر بتاتا ہے کہ اس کا رخ کس طرف ہے',
+      'آپ نے اس کی نظر کے مطابق جواب چننا ہے، اپنی نظر کے مطابق نہیں',
+      'اس کی نظر میں جو چیز متعلقہ سمت میں ہے وہ چنیں؛ 8 سوالوں میں 6 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'בחדר עומד צופה, והחץ מראה לאיזה כיוון הוא פונה',
+      'צריך לבחור לפי הכיוון שהוא רואה, לא לפי שלכם',
+      'בחרו את החפץ שנמצא בשדה הראייה שלו; ענו נכון על 6 שאלות או יותר מתוך 8 כדי לעבור את השלב'
     ]
   },
   'pixel_mimic': {
@@ -38724,6 +43959,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa kaliwa ay isang target na pixel na larawan',
       'I-tap ang mga kahon sa kanan para iguhit ang parehong disenyo (i-tap muli para burahin)',
       'Tugmain ang lahat ng 64 na kahon para makapasa; kapag naubos ang galaw bago ito maitama, matatalo ka'
+    ],
+    fa: [
+      'سمت چپ یک تصویر پیکسلی هدف قرار دارد',
+      'روی خانه‌های سمت راست ضربه بزنید و همان الگو را بکشید (ضربه دوباره پاکش می‌کند)',
+      'با مطابقت هر ۶۴ خانه مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود و درست نکشیده باشید شکست می‌خورید'
+    ],
+    ur: [
+      'بائیں طرف ایک ہدف پکسل تصویر ہے',
+      'دائیں طرف خانوں پر ٹیپ کر کے وہی نقشہ بنائیں (دوبارہ ٹیپ کرنے سے مٹ جاتا ہے)',
+      '64 خانے سب میل کھا جائیں تو لیول مکمل؛ حرکتیں ختم اور نقشہ پورا نہ ہو تو ناکامی'
+    ],
+    he: [
+      'משמאל תמונת פיקסלים של מטרה',
+      'הקישו על משבצות מימין כדי לצייר את אותה תבנית (הקשה נוספת מוחקת)',
+      'התאימו את כל 64 המשבצות כדי לעבור את השלב; אם נגמרו הצעדים לפני שציירתם נכון, הפסדתם'
     ]
   },
   'polyomino_tiling': {
@@ -38838,6 +44088,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pumili ng polyomino at i-tap ang board para ilagay ito (ang pag-tap sa nailagay na piyesa ay nag-aangat nito)',
       'Ang mga kulay-abong kahon ay pader at hindi magagamit',
       'Takpan ang lahat ng bakanteng kahon para makapasa; kapag naubos ang galaw bago matakpan lahat, matatalo ka'
+    ],
+    fa: [
+      'یک قطعه انتخاب کنید و با ضربه زدن روی تخته آن را بگذارید (ضربه روی خانه پر شده آن را برمی‌دارد)',
+      'خانه‌های خاکستری دیوار هستند و نمی‌توان رویشان گذاشت',
+      'با پر کردن همه خانه‌های خالی مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود و پر نشده باشد شکست می‌خورید'
+    ],
+    ur: [
+      'ایک ٹائل چنیں، پھر تختے پر ٹیپ کر کے اسے رکھیں (رکھی ہوئی ٹائل پر ٹیپ کرنے سے وہ اٹھ جاتی ہے)',
+      'سرمئی خانے دیواریں ہیں، وہاں نہیں رکھ سکتے',
+      'تمام خالی خانے بھر جائیں تو لیول مکمل؛ حرکتیں ختم اور خانے خالی رہ جائیں تو ناکامی'
+    ],
+    he: [
+      'בחרו פוליאומינו והקישו על הלוח כדי להניח אותו (הקשה על חלק שכבר מונח מרימה אותו חזרה)',
+      'המשבצות האפורות הן קירות ואי אפשר להניח עליהן',
+      'כסו את כל המשבצות הריקות כדי לעבור את השלב; אם נגמרו הצעדים לפני שכסיתם הכול, הפסדתם'
     ]
   },
   'shadow_pivot': {
@@ -38952,6 +44217,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May ibinigay na orihinal na hugis at ang anggulong inikutan ng pinagmumulan ng liwanag',
       'Piliin sa 4 na silweta ang eksaktong tumutugma sa pagikot na iyon',
       'Tama ang hindi bababa sa 4 sa 6 para makapasa'
+    ],
+    fa: [
+      'یک شکل اصلی و زاویه‌ای که منبع نور چرخیده داده می‌شود',
+      'از میان ۴ سایه، همان سایه‌ای را انتخاب کنید که «دقیقاً به اندازه این زاویه چرخیده است»',
+      'از ۶ سؤال با بیش از ۴ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ایک اصل شکل دی جاتی ہے، اور روشنی کے منبع کے گھومنے کا زاویہ',
+      '4 سایہ دار شکلوں میں سے وہ چنیں جو «بالکل اسی زاویے سے گھوم کر» بنی ہے',
+      '6 سوالوں میں 4 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'מוצגת צורה מקורית, וגם הזווית שבה סובב מקור האור',
+      'בחרו מבין 4 צלליות את זו שמציגה «בדיוק את הסיבוב הזה»',
+      'ענו נכון על 4 שאלות או יותר מתוך 6 כדי לעבור את השלב'
     ]
   },
   'shape_shifter': {
@@ -39066,6 +44346,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sunod-sunod na ibinibigay ang 4 na pigura sa grid',
       'Hanapin ang tuntunin ng pagbabago sa pagitan ng mga ito (umiikot ng 90° bawat hakbang? lumilipat pakanan ng isang kahon? lumalaki ng isang kahon?)',
       'Piliin ang ika-5; tama ang hindi bababa sa 4 sa 6 para makapasa'
+    ],
+    fa: [
+      'چهار شکل شبکه‌ای پشت سر هم داده می‌شود',
+      'قاعده تبدیل بین آن‌ها را پیدا کنید (هر قدم ۹۰ درجه چرخش؟ یک خانه به راست؟ یک خانه بلندتر؟)',
+      'پنجمی را انتخاب کنید؛ از ۶ سؤال با بیش از ۴ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'یکے بعد دیگرے 4 مربع نقشے دیے جاتے ہیں',
+      'ان کے درمیان تبدیلی کا اصول ڈھونڈیں (ہر قدم 90° گردش؟ ایک خانہ دائیں؟ ایک خانہ لمبا؟)',
+      'پانچواں نقشہ چنیں؛ 6 سوالوں میں 4 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'מוצגות ברצף 4 תמונות משבצות',
+      'מצאו את כלל ההמרה ביניהן (סיבוב של 90° בכל צעד? הזזה ימינה במשבצת? גדילה במשבצת?)',
+      'בחרו את התמונה החמישית; ענו נכון על 4 שאלות או יותר מתוך 6 כדי לעבור את השלב'
     ]
   },
   'silhouette_match': {
@@ -39180,6 +44475,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hindi mahalaga ang kulay at pattern ng mga bloke',
       'Ang silweta ay batay lamang sa balangkas — piliin ang may eksaktong katulad na balangkas (hindi kasama ang nakarotate)',
       'Tama ang hindi bababa sa 4 sa 6 para makapasa'
+    ],
+    fa: [
+      'رنگ و طرح بلوک‌ها اهمیتی ندارد',
+      'در سایه فقط خط دور مهم است؛ سایه‌ای را انتخاب کنید که خط دورش کاملاً یکسان است (چرخیده حساب نیست)',
+      'از ۶ سؤال با بیش از ۴ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'بلاک کا رنگ اور نقش شمار نہیں ہوتے',
+      'سایہ صرف خاکہ دیکھتا ہے — وہ چنیں جس کا خاکہ بالکل ویسا ہی ہو (گھما ہوا نہیں)',
+      '6 سوالوں میں 4 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'הצבע והדוגמה של הקוביות אינם נחשבים',
+      'בצללית חשוב רק קו המתאר — בחרו את הצללית שצורתה זהה לחלוטין (צורה מסובבת אינה נחשבת)',
+      'ענו נכון על 4 שאלות או יותר מתוך 6 כדי לעבור את השלב'
     ]
   },
   'symmetry': {
@@ -39294,6 +44604,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May lumalabas na 4×4 na disenyo sa screen',
       'Tukuyin kung saang axis ito simetriko',
       'Iisa lamang ang tamang sagot sa bawat tanong; tama ang hindi bababa sa 6 sa 8 para makapasa'
+    ],
+    fa: [
+      'روی صفحه یک الگوی ۴×۴ قرار دارد',
+      'تشخیص دهید نسبت به کدام محور تقارن دارد',
+      'در هر سؤال فقط یک جواب درست وجود دارد؛ از ۸ سؤال با بیش از ۶ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اسکرین پر 4×4 کا ایک نقشہ',
+      'فیصلہ کریں کہ یہ کس محور کے بارے میں متناسب ہے',
+      'ہر سوال کا درست جواب صرف ایک ہی محور ہے؛ 8 سوالوں میں 6 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'על המסך תבנית בגודל 4×4',
+      'קבעו לפי איזה ציר היא סימטרית',
+      'בכל שאלה יש תשובה נכונה אחת בלבד; ענו נכון על 6 שאלות או יותר מתוך 8 כדי לעבור את השלב'
     ]
   },
   'tangram': {
@@ -39408,6 +44733,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Gamitin ang 4 na tile para takpan nang eksakto ang anino, walang puwang',
       'I-tap ang nailagay nang tile para makuha muli at mailagay sa iba',
       'Matakpan nang buo para makapasa; kapag naubos ang 12 pagkakataon at hindi pa natatakpan, matatalo ka'
+    ],
+    fa: [
+      'با ۴ قطعه سایه را دقیقاً و بدون فاصله پر کنید',
+      'با ضربه زدن روی قطعه گذاشته‌شده می‌توانید آن را بردارید و دوباره بگذارید',
+      'با پر کردن کامل مرحله را رد می‌کنید؛ اگر ۱۲ فرصت تمام شود و پر نشده باشد شکست می‌خورید'
+    ],
+    ur: [
+      '4 ٹائلوں سے سایے کو بالکل بغیر جھری بھریں',
+      'رکھی ہوئی ٹائل پر ٹیپ کریں تو اسے اٹھا کر دوبارہ رکھ سکتے ہیں',
+      'پورا بھر جائے تو لیول مکمل؛ 12 مواقع ختم اور جگہ خالی رہے تو ناکامی'
+    ],
+    he: [
+      'כסו את הצללית בארבע קוביות בלי להשאיר רווחים',
+      'הקשה על קובייה שכבר הונחה מחזירה אותה כדי להציב אותה מחדש',
+      'כסו אותה כולה כדי לעבור את השלב; אם נגמרו 12 הניסיונות ולא הצלחתם, הפסדתם'
     ]
   },
   'topology': {
@@ -39522,6 +44862,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Huwag tingnan ang hugis, kundi ang “butas” lamang',
       'Ang dalawang pigurang may parehong bilang ng butas ay topolohikal na katumbas (maaaring i-stretch ang isa para maging katulad ng isa)',
       'Nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
+    ],
+    fa: [
+      'به شکل نگاه نکنید؛ فقط «حفره‌ها» را بشمارید',
+      'اگر تعداد حفره‌های دو شکل برابر باشد، توپولوژیک هم‌ارز هستند (می‌توان یکی را با کشیدن به دیگری تبدیل کرد)',
+      'تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند (حدود هفتاد درصد) و با رسیدن به آن مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'شکل نہیں، صرف «سوراخ» دیکھیں',
+      'دو تصویروں میں سوراخوں کی تعداد برابر ہو تو وہ ٹوپولوجی میں ہم ارز ہیں (کھینچ کر ایک دوسرے میں بدل سکتی ہیں)',
+      'سوالوں کی تعداد اور پاس ہونے کی حد مشکل کے ساتھ بدلتی ہے (تقریباً ستر فیصد) — اسی پر لیول مکمل'
+    ],
+    he: [
+      'התעלמו מהצורה והסתכלו רק על «החורים»',
+      'שתי צורות עם אותו מספר חורים הן שקולות טופולוגית (אפשר למתוח אחת לשנייה)',
+      'מספר השאלות וקו המעבר משתנים לפי רמת הקושי, ועוברים עם כ־70% תשובות נכונות'
     ]
   },
   'tower_of_hanoi': {
@@ -39636,6 +44991,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ilipat ang buong salansan ng mga disc mula sa pinakakaliwang peg patungo sa pinakakanan',
       'Hindi puwedeng mapatungan ng malaking disc ang maliit, at isa-isa lamang ang paggalaw',
       'Matapos ang paglilipat para makapasa; kapag hindi sapat ang 40 hakbang, matatalo ka'
+    ],
+    fa: [
+      'کل دسته دیسک‌ها را از چپ‌ترین میله به راست‌ترین میله منتقل کنید',
+      'دیسک بزرگ نباید روی دیسک کوچک قرار بگیرد و هر بار فقط یکی را می‌توان جابه‌جا کرد',
+      'با تمام شدن جابه‌جایی مرحله را رد می‌کنید؛ اگر در ۴۰ حرکت تمام نشود شکست می‌خورید'
+    ],
+    ur: [
+      'پلیٹوں کا پورا ڈھیر سب سے بائیں ستون سے سب سے دائیں ستون پر منتقل کریں',
+      'بڑی پلیٹ چھوٹی کے اوپر نہیں رکھی جا سکتی، ایک وقت میں صرف ایک اٹھائی جا سکتی ہے',
+      'منتقل ہو جائے تو لیول مکمل؛ 40 قدم میں پورا نہ ہو تو ناکامی'
+    ],
+    he: [
+      'העבירו את כל מגדל הדיסקות מהיתד השמאלית ביותר ליתד הימנית ביותר',
+      'דיסקה גדולה לא יכולה לשבת על דיסקה קטנה, ומותר להעביר דיסקה אחת בכל פעם',
+      'השלימו את ההעברה כדי לעבור את השלב; אם 40 צעדים לא מספיקים, הפסדתם'
     ]
   },
   'tower_of_london': {
@@ -39754,6 +45124,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang bola ang igagalaw bawat pagkakataon, at hindi puwedeng mapatungan ng malaking bola ang maliit',
       'Ayusin ang tatlong bola para tumugma sa target',
       'Tumugma para makapasa; kapag lumampas sa “pinakamababang bilang ng galaw + 5”, matatalo ka'
+    ],
+    fa: [
+      'هر بار یک گوی جابه‌جا کنید و گوی بزرگ نباید روی گوی کوچک قرار بگیرد',
+      'سه گوی را به شکل هدف بچینید',
+      'با چیدن مطابق هدف مرحله را رد می‌کنید؛ اگر حرکت‌ها از «کمترین حرکت‌ها + ۵» بیشتر شود شکست می‌خورید'
+    ],
+    ur: [
+      'ایک وقت میں ایک گیند اٹھائیں، اور بڑی گیند چھوٹی کے اوپر نہیں رکھ سکتے',
+      'تینوں گیندوں کو ہدف کے انداز میں لگائیں',
+      'لگ گئیں تو لیول مکمل؛ قدم «کم سے کم قدموں + 5» سے بڑھ جائیں تو ناکامی'
+    ],
+    he: [
+      'מעבירים כדור אחד בכל פעם, וכדור גדול אינו יכול לשבת על כדור קטן',
+      'סדרו את שלושת הכדורים כך שיראו כמו המטרה',
+      'התאימו למטרה כדי לעבור את השלב; אם עברתם את «מספר הצעדים המינימלי + 5», הפסדתם'
     ]
   },
   'trace_path': {
@@ -39872,6 +45257,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Panoorin munang luminaw nang isang beses ang ruta, pagkatapos ay mamatay ito',
       'Mula sa 🚩, i-tap muli ang ruta nang paisa-isang kahon; kapag mali ang tap, mapuputol ang linya at magsisimula ulit',
       'Guhitin ang lahat ng 3 ruta para makapasa; apat na pagkakaputol at matatalo ka'
+    ],
+    fa: [
+      'اول مسیر روشن را یک بار ببینید، بعد خاموش می‌شود',
+      'از 🚩 شروع کنید و مسیر قبلی را خانه به خانه ضربه بزنید؛ ضربه اشتباه خط را قطع می‌کند و از نو شروع می‌شود',
+      'با طی کردن هر ۳ مسیر مرحله را رد می‌کنید؛ با ۴ بار قطع شدن شکست می‌خورید'
+    ],
+    ur: [
+      'پہلے روشن ہوتا ہوا راستہ ایک بار دیکھیں، پھر وہ بجھ جاتا ہے',
+      '🚩 سے شروع کریں اور پرانے راستے کے مطابق خانہ بہ خانہ ٹیپ کرتے جائیں؛ غلط ٹیپ پر لکیر ٹوٹ کر دوبارہ شروع',
+      '3 راستے سب مکمل کریں تو لیول مکمل؛ 4 بار لکیر ٹوٹے تو ناکامی'
+    ],
+    he: [
+      'תחילה התבוננו במסלול שנדלק לרגע ואז כבה',
+      'התחילו מ־🚩 והקישו על המסלול משבצת אחר משבצת; הקשה שגויה שוברת את הקו ומתחילה מחדש',
+      'העבירו את כל 3 המסלולים כדי לעבור את השלב; 4 שבירות גוררות הפסד'
     ]
   },
   'action_sequence_recall': {
@@ -39986,6 +45386,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May gumagawang robot ng ilang aksyon nang sunod-sunod sa screen',
       'Panoorin ang pagkakasunod-sunod, pagkatapos ay i-tap muli ang mga aksyong iyon sa parehong ayos',
       'Tapusin ang bilang ng round sa antas (4 / 6 / 8 na round ayon sa hirap); tatlong mali at matatalo ka'
+    ],
+    fa: [
+      'روی صفحه یک ربات چند حرکت را به ترتیب انجام می‌دهد',
+      'ترتیب را خوب ببینید و بعد همان حرکت‌ها را به همان ترتیب ضربه بزنید',
+      'با گذراندن تعداد مراحل این سطح (۴ / ۶ / ۸ مرحله) مرحله را رد می‌کنید؛ با ۳ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'اسکرین پر ایک روبوٹ باری باری کئی حرکتیں کرتا ہے',
+      'ترتیب غور سے دیکھیں، پھر انہی حرکتوں کو اسی ترتیب سے ٹیپ کریں',
+      'اس درجے کے راؤنڈ مکمل کریں (4 / 6 / 8 راؤنڈ) تو لیول مکمل؛ 3 غلطیاں ہوں تو ناکامی'
+    ],
+    he: [
+      'על המסך רובוט מבצע כמה פעולות ברצף',
+      'שימו לב לסדר, ואז הקישו על אותן פעולות חזרה באותו סדר',
+      'עברו את מכסת השלבים של הרמה (4 / 6 / 8 שלבים) כדי לעבור את השלב; 3 טעויות גוררות הפסד'
     ]
   },
   'binary_matrix_rank_all': {
@@ -40100,6 +45515,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 6×6 na matrix ng 0 at 1',
       'I-tap ang isang row para piliin, tapos ang isa pang row para i-XOR ito sa nauna (hindi nagbabago ang rank; i-tap muli ang parehong dalawang row para maibalik)',
       'Gamitin ito para makuha ang rank ng matrix sa mod 2; tama ang hindi bababa sa 4 sa 6 para makapasa'
+    ],
+    fa: [
+      'یک ماتریس ۰/۱ به ابعاد ۶×۶',
+      'روی یک سطر ضربه بزنید تا انتخاب شود، سپس روی سطر دیگر تا دومی با اولی XOR شود (رتبه تغییر نمی‌کند؛ با ضربه دوباره روی همان دو سطر به حالت اول برمی‌گردد)',
+      'با این روش رتبه ماتریس را به پیمانه ۲ حساب کنید؛ از ۶ سؤال با بیش از ۴ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'ایک 6×6 کا 0/1 میٹرکس',
+      'ایک قطار پر ٹیپ کر کے منتخب کریں، پھر دوسری قطار پر ٹیپ کریں تو دوسری پر پہلی کا XOR ہو جاتا ہے (درجہ بدلتا نہیں؛ وہی دو قطاریں دوبارہ ٹیپ کریں تو واپس بحال)',
+      'اسی طریقے سے میٹرکس کا موڈ 2 میں درجہ معلوم کریں؛ 6 سوالوں میں 4 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'מטריצת 0/1 בגודל 6×6',
+      'הקישו על שורה אחת כדי לבחור אותה, ואז על שורה נוספת כדי לבצע XOR של השנייה בראשונה (הדרגה אינה משתנה; הקשה נוספת על אותן שתי שורות משחזרת את המצב)',
+      'בעזרת השיטה הזאת חשבו את דרגת המטריצה מעל שדה 2; ענו נכון על 4 שאלות או יותר מתוך 6 כדי לעבור את השלב'
     ]
   },
   'block_stacking_physics': {
@@ -40214,6 +45644,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tatlong kolumna, bawat isa ay may sariling panloob na lapad at limitasyon sa taas',
       'Maaari lamang pumasok ang bloke kapag eksaktong kapareho ang lapad nito sa panloob na lapad ng kolumna — bawal ang nakausli sa gilid',
       'Ilagay ang lahat ng bloke sa listahan para makapasa; kapag na-sobrahan ang isang kolumna at gumuho, matatalo ka'
+    ],
+    fa: [
+      'سه ستون که هر کدام عرض داخلی و سقف ارتفاع خودشان را دارند',
+      'عرض بلوک باید دقیقاً با عرض داخلی ستون برابر باشد تا جا شود؛ لبه بیرون‌زده و معلق مجاز نیست',
+      'با گذاشتن همه بلوک‌های فهرست مرحله را رد می‌کنید؛ اگر ستونی بیش از حد پر و بی‌ثبات شود شکست می‌خورید'
+    ],
+    ur: [
+      'تین ستون، ہر ایک کی اپنی اندرونی چوڑائی اور اونچائی کی حد ہے',
+      'بلاک کی چوڑائی ستون کی اندرونی چوڑائی کے بالکل برابر ہو تب ہی اندر بیٹھتا ہے — کنارے سے باہر لٹک نہیں سکتا',
+      'فہرست کے تمام بلاک رکھ لیں تو لیول مکمل؛ کوئی ستون اونچائی سے بڑھ کر لڑھک جائے تو ناکامی'
+    ],
+    he: [
+      'שלושה עמודים, שלכל אחד רוחב פנימי וגובה מרבי משלו',
+      'רוחב הבלוק חייב להיות שווה בדיוק לרוחב הפנימי של העמוד כדי להיכנס — אסור שמקצה הבלוק יבלוט באוויר',
+      'הניחו את כל הבלוקים שמופיעים ברשימה כדי לעבור את השלב; אם עמוד אחד עולה על הגובה ומאבד שיווי משקל, הפסדתם'
     ]
   },
   'chain_reaction': {
@@ -40328,6 +45773,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang bawat kahon sa board ay may sariling kapasidad (katumbas ng bilang ng kanilang kapitbahay)',
       'May idadagdag na isang liwanag na tuldok sa kahon sa bawat tap; kapag lumampas sa kapasidad ay “sumasabog” ito — mabubura ang kahon at +1 sa apat na kapitbahay, at maaaring magsunod-sunod',
       'Makapasa sa isang tap na nagpapasabog sa lahat ng kahon ng board; kapag naubos ang galaw, matatalo ka'
+    ],
+    fa: [
+      'هر خانه تخته ظرفیت خودش را دارد (برابر تعداد همسایه‌هایش)',
+      'با هر ضربه یک نور به خانه اضافه می‌شود؛ به محض عبور از ظرفیت «منفجر» می‌شود؛ آن خانه خالی می‌شود و چهار همسایه هر کدام ۱+ می‌گیرند و می‌تواند زنجیره‌ای ادامه یابد',
+      'اگر با یک ضربه هر خانه تخته منفجر شود مرحله را رد می‌کنید؛ اگر حرکت‌ها تمام شود شکست می‌خورید'
+    ],
+    ur: [
+      'تختے کے ہر خانے کی اپنی گنجائش ہے (اس کے پڑوسیوں کی تعداد کے برابر)',
+      'ٹیپ کرنے سے خانے میں ایک روشنی بڑھتی ہے؛ گنجائش سے بڑھتے ہی وہ «پھٹ» جاتا ہے — خانہ خالی اور چاروں پڑوسیوں میں +1، یہ سلسلہ چلتا رہتا ہے',
+      'ایک ٹیپ سے پورے تختے کا ہر خانہ پھٹ جائے تو لیول مکمل؛ حرکتیں ختم ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'לכל משבצת בלוח יש קיבולת משלה (שווה למספר השכנים שלה)',
+      'הקשה מוסיפה נקודת אור למשבצת; ברגע שהיא עוברת את הקיבולת היא «מתפוצצת» — המשבצת מתרוקנת, וכל ארבעת השכנים מקבלים +1, וזה יכול להמשיך בשרשרת',
+      'עברו את השלב בהקשה אחת שמפוצצת את כל משבצות הלוח; אם נגמרו הצעדים, הפסדתם'
     ]
   },
   'color_match': {
@@ -40442,6 +45902,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 5×5 na board ng mga kulay',
       'Kapag ang tinap na kahon ay may katabing kaparehong kulay, buong magkakadugtong na pangkat na iyon ang sabay na mawawala',
       'Pagkatapos, babagsak ang natira, lilipat pakaliwa ang mga bakanteng kolumna at may bagong kulay sa itaas; maabot ang target na puntos sa loob ng limitasyon ng galaw para makapasa'
+    ],
+    fa: [
+      'تخته رنگی ۵×۵',
+      'اگر خانه ضربه‌خورده با یکی از چهار همسایه هم‌رنگ باشد، همراه با کل آن ناحیه هم‌رنگ حذف می‌شود',
+      'پس از حذف، خانه‌ها می‌ریزند، ستون‌های خالی به چپ می‌آیند و از بالا رنگ جدید اضافه می‌شود؛ با رسیدن به امتیاز هدف در تعداد حرکت مجاز مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '5×5 کا رنگین تختہ',
+      'جس خانے پر ٹیپ کریں اگر اس کے چاروں پڑوسیوں میں سے کوئی ہم رنگ ہو تو پورا جڑا ہوا ہم رنگ ٹکڑا ساتھ مٹ جاتا ہے',
+      'مٹنے کے بعد باقی گر جاتا ہے، خالی کالم بائیں کھسک جاتے ہیں، اوپر سے نیا رنگ بھر جاتا ہے؛ حرکتیں باقی ہوں اور ہدف اسکور مل جائے تو لیول مکمل'
+    ],
+    he: [
+      'לוח צבעים בגודל 5×5',
+      'אם למשבצת שהקלקתם יש שכן מאותו צבע, כל האזור המחובר של אותו צבע מתסלק יחד',
+      'אחרי הסילוק הכול קורס, עמודות ריקות זזות שמאלה, ומלמעלה נופלים צבעים חדשים; הגיעו לניקוד היעד בתוך מגבלת הצעדים כדי לעבור את השלב'
     ]
   },
   'complex_folding_nets': {
@@ -40556,6 +46031,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang piraso ng papel ang tinutupi nang sunod-sunod sa mga markadong linya (ang tupi ay maaaring sa gitna o sa quarter)',
       'Bawat tupi ay nagpapatong-patong sa mga layer ng papel',
       'Itatanong kung ilang layer ang nakapatong sa markadong punto; nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
+    ],
+    fa: [
+      'یک نوار کاغذ یکی پس از دیگری روی خط‌های علامت‌گذاری تا می‌شود (خط تا ممکن است در وسط یا یک‌چهارم باشد)',
+      'هر بار تا شدن، لایه‌های کاغذ روی هم چند برابر می‌شوند',
+      'بگویید در محل علامت در مجموع چند لایه روی هم قرار گرفته؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند (حدود هفتاد درصد)'
+    ],
+    ur: [
+      'کاغذ کی ایک پٹی نشان زدہ لکیروں سے یکے بعد دیگرے تہہ کی جاتی ہے (تہہ درمیان یا چوتھائی حصے پر ہو سکتی ہے)',
+      'ہر تہہ کرنے سے کاغذ کی تہیں دوگنی ہو جاتی ہیں',
+      'پوچھا جاتا ہے کہ نشان زدہ جگہ پر کل کتنی تہیں چڑھی ہیں؛ سوالوں کی تعداد اور پاس ہونے کی حد مشکل کے ساتھ بدلتی ہے (تقریباً ستر فیصد)'
+    ],
+    he: [
+      'רצועת נייר מקופלת לאורך סימונים זה אחר זה (קפל יכול להיות באמצע או ברבע)',
+      'כל קיפול מכפיל את שכבות הנייר',
+      'שאלו כמה שכבות יש בנקודה המסומנת; מספר השאלות וקו המעבר משתנים לפי רמת הקושי (כ־70%)'
     ]
   },
   'counting_sheep': {
@@ -40669,6 +46159,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May mga lobong nagtatago sa mga tupa: ang bawat tupa 🐑 ay kumukuha ng 1 kahon, ang bawat lobo 🐺 ay 2 kahon',
       'Uri 1 “ayon sa kahon”: ilan ang lahat ng kahon na nasakop; Uri 2 “ayon sa bilang”: ilan ang tunay na tupa',
       'Normal: tama ang hindi bababa sa 7 sa 10 para makapasa; nagbabago ang bilang ng tanong at pass line ayon sa hirap'
+    ],
+    fa: [
+      'گرگ‌ها با پوست گوسفند در گله قاطی شده‌اند: هر گوسفند 🐑 یک خانه و هر گرگ 🐺 دو خانه می‌گیرد',
+      'نوع اول سؤال «بر اساس خانه‌ها»: در مجموع چند خانه اشغال شده؛ نوع دوم «بر اساس تعداد»: چند گوسفند واقعی وجود دارد',
+      'سطح متوسط: از ۱۰ سؤال با بیش از ۷ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'بھیڑ کی کھال میں بھیڑیے بھیڑ کے ریوڑ میں گھس گئے ہیں: ایک بھیڑ 🐑 1 خانہ لیتی ہے، ایک بھیڑیا 🐺 2 خانے',
+      'سوال کی ایک قسم «خانوں کے حساب سے»: کل کتنے خانے گھیرے گئے ہیں؛ دوسری قسم «تعداد کے حساب سے»: اصل میں کتنی بھیڑیں ہیں',
+      'درمیانہ سطح: 10 سوالوں میں 7 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'זאבים מתחפשים לכבשים ומתערבים בעדר: כל כבשה 🐑 תופסת משבצת אחת, וכל זאב 🐺 תופס 2 משבצות',
+      'סוג שאלה אחד «לפי משבצות»: כמה משבצות תפוסות בסך הכול; סוג שני «לפי ראשים»: כמה כבשים אמיתיות יש',
+      'ברמה הבינונית: ענו נכון על 7 שאלות או יותר מתוך 10 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'cross_section_slice': {
@@ -40783,6 +46288,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 5×5×5 na salansan ng bloke, kung saan ang layer h lamang ang nakaguhit na plan view (may bloke ang itim na kahon, walang laman ang abo)',
       'Mula sa planong ito, tukuyin kung ilan ang bloke sa layer na ito',
       'Normal: tama ang hindi bababa sa 6 sa 8 para makapasa; nagbabago ang bilang ng tanong at pass line ayon sa hirap'
+    ],
+    fa: [
+      'یک پشته مکعبی ۵×۵×۵ که فقط نقشه افقی لایه h آن رسم شده (خانه سیاه مکعب دارد و خانه خاکستری خالی است)',
+      'باید از روی همین نقشه پس‌رفت کنید و بفهمید این لایه در مجموع چند مکعب دارد',
+      'سطح متوسط: از ۸ سؤال با بیش از ۶ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      '5×5×5 کا بلاک ڈھیر، صرف تہہ h کا نقشہ دکھایا گیا ہے (کالے خانے میں بلاک ہے، سرمئی خالی)',
+      'اسی نقشے سے الٹا حساب لگا کر نکالیں کہ اس تہہ میں کل کتنے بلاک ہیں',
+      'درمیانہ سطح: 8 سوالوں میں 6 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'ערימת בלוקים בגודל 5×5×5, ורק השכבה ה־h משורטטת בתוכנית (משבצות שחורות מכילות בלוקים, אפורות ריקות)',
+      'מתוך התוכנית הזאת הסיקו כמה בלוקים יש בשכבה הזאת בסך הכול',
+      'ברמה הבינונית: ענו נכון על 6 שאלות או יותר מתוך 8 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'cryptogram_all': {
@@ -40897,6 +46417,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang ciphertext na Caesar-shifted kung saan ang bawat titik ay inilipat ng k na puwesto',
       'Ilang titik lamang ng key ang ibinubunyag, ang iba ay mahuhulaan mula sa apat na kandidatong salita',
       'Tukuyin ang orihinal na salita; nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
+    ],
+    fa: [
+      'یک متن رمزی با جابه‌جایی سزار؛ هر حرف به اندازه k خانه جابه‌جا شده است',
+      'از کلید فقط چند حرف رو شده و بقیه را باید از روی چهار واژه نامزد استنتاج کنید',
+      'واژه اصلی را استنتاج کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند (حدود هفتاد درصد) و با رسیدن به آن مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'سیزر شفٹ سے خفیہ کیا گیا ایک متن — ہر حرف کو کل k مقامات سرکایا گیا ہے',
+      'چابی کے صرف چند حروف کھلے ہیں، باقی چار ممکنہ الفاظ سے الٹا اندازہ لگانے ہیں',
+      'اصل لفظ نکالیں؛ سوالوں کی تعداد اور پاس ہونے کی حد مشکل کے ساتھ بدلتی ہے (تقریباً ستر فیصد) — اسی پر لیول مکمل'
+    ],
+    he: [
+      'טקסט מוצפן בצופן קיסר — כל אות הוזזה יחד ב־k מקומות',
+      'רק כמה אותיות מהמפתח נחשפות, ואת השאר משחזרים בעזרת ארבע מילים מועמדות',
+      'שחזרו את המילה המקורית; מספר השאלות וקו המעבר משתנים לפי רמת הקושי, ועוברים עם כ־70% תשובות נכונות'
     ]
   },
   'directions_recall': {
@@ -41011,6 +46546,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang serye ng mga arrow ang sumisilay nang sunod-sunod',
       'Mula sa memorya, i-tap muli ang mga ito sa orihinal na pagkakasunod-sunod',
       '5 round sa kabuuan, lumalaki mula 3 hanggang 7; ang maling tap ay nabigo sa round na iyon at awtomatikong umuusad sa susunod (walang bawas sa replay)'
+    ],
+    fa: [
+      'رشته‌ای از فلش‌ها به ترتیب چشمک می‌زنند',
+      'از حافظه آن‌ها را به همان ترتیب اولیه ضربه بزنید',
+      'در مجموع ۵ مرحله که طول از ۳ به ۷ می‌رسد؛ ضربه اشتباه آن مرحله را شکست می‌دهد و خودکار به مرحله بعد می‌رود (پخش دوباره امتیاز کم نمی‌کند)'
+    ],
+    ur: [
+      'تیروں کی ایک قطار ترتیب سے چمکتی ہے',
+      'یادداشت سے انہیں پرانی ترتیب سے واپس ٹیپ کریں',
+      'کل 5 راؤنڈ، لمبائی 3 سے بڑھ کر 7 تک؛ غلط ٹیپ پر وہ راؤنڈ ناکام اور خودبخود اگلا شروع (دوبارہ دکھانے پر نمبر نہیں کٹتے)'
+    ],
+    he: [
+      'שרשרת חצים מובהקת לפי הסדר',
+      'לפי הזיכרון, הקישו עליהם חזרה לפי הסדר המקורי',
+      '5 שלבים, והאורך גדל מ־3 חצים ל־7; הקשה שגויה מכשילה את השלב ועוברת אוטומטית לשלב הבא (הצפייה החוזרת אינה מורידה ניקוד)'
     ]
   },
   'distractor_matrix': {
@@ -41125,6 +46675,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May dalawang uri ng simbolo na pinaghalo sa 4×4 na matrix',
       'Bilangin kung ilan ang target na uri sa loob ng takdang oras',
       'Dumarami ang mga distractor; nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
+    ],
+    fa: [
+      'در ماتریس ۴×۴ نمادها دو نوع نماد قاطی شده است',
+      'باید با زمان محدود تعداد نمادهای نوع هدف را بشمارید',
+      'عوامل مزاحم بیشتر و بیشتر می‌شوند؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند (حدود هفتاد درصد)'
+    ],
+    ur: [
+      '4×4 کے علامتوں کے میٹرکس میں دو قسم کی علامتیں ملی ہوئی ہیں',
+      'وقت کی حد میں گنیں کہ ہدف والی قسم کی کتنی ہیں',
+      'خلل ڈالنے والے بڑھتے جاتے ہیں؛ سوالوں کی تعداد اور پاس ہونے کی حد مشکل کے ساتھ بدلتی ہے (تقریباً ستر فیصد)'
+    ],
+    he: [
+      'במטריצת סמלים בגודל 4×4 מעורבבים שני סוגי סמלים',
+      'צריך לספור בזמן שהוקצב כמה סמלים מסוג המטרה יש',
+      'המסיחים הולכים ומתרבים; מספר השאלות וקו המעבר משתנים לפי רמת הקושי (כ־70%)'
     ]
   },
   'einstein_riddle': {
@@ -41239,6 +46804,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tatlong bahay na magkakasunod, tatlong alagang hayop, at may ilang clue',
       'Kapag pinagsama ang lahat ng clue, iisa lamang ang posibleng sagot',
       'I-tap ang kahon para paikot na magpalit ng alaga (🐱🐟🐦, bawal magulit); punan nang tama ang lahat ng tatlo para makapasa'
+    ],
+    fa: [
+      'سه خانه ردیفی و سه حیوان خانگی، و معما چند سرنخ می‌دهد',
+      'همه سرنخ‌ها با هم فقط یک جواب یکتا می‌دهند',
+      'روی خانه ضربه بزنید تا حیوان عوض شود (🐱🐟🐦، بدون تکرار)؛ با درست پر کردن هر سه مورد مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'قطار میں تین گھر، تین پالتو جانور، اور کچھ اشارے دیے گئے ہیں',
+      'تمام اشارے مل کر صرف ایک ہی حل نکالتے ہیں',
+      'خانے پر ٹیپ کر کے پالتو جانور بدلیں (🐱🐟🐦، دہرایا نہیں جا سکتا)؛ تینوں درست بھر جائیں تو لیول مکمل'
+    ],
+    he: [
+      'שלושה בתים צמודים ושלושה חיות מחמד, והחידה מספקת כמה רמזים',
+      'כל הרמזים יחד מובילים לפתרון יחיד',
+      'הקישו על משבצת כדי להחליף במחזור את החיה (🐱🐟🐦, בלי חזרות); מלאו נכון את כל השלושה כדי לעבור את השלב'
     ]
   },
   'fact_binder': {
@@ -41353,6 +46933,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Limang fact sa kaliwang kolumna, limang sagot sa kanan (hinalo-halo)',
       'I-tap ang isa sa bawat panig para magtambal; ang tamang tambal ay nagiging berde',
       'Itambal ang lahat ng 5 pares para makapasa; tatlong mali at matatalo ka'
+    ],
+    fa: [
+      'ستون چپ ۵ حقیقت و ستون راست ۵ جواب (به‌هم‌ریخته)',
+      'یکی از چپ و یکی از راست را ضربه بزنید تا یک جفت ساخته شود؛ جفت درست سبز می‌شود',
+      'با جفت کردن هر ۵ گروه مرحله را رد می‌کنید؛ با ۳ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'بائیں کالم میں 5 حقائق، دائیں کالم میں 5 جواب (بکھرے ہوئے)',
+      'دونوں طرف ایک ایک پر ٹیپ کریں تو جوڑا بن جاتا ہے، درست جوڑ سبز ہو جاتا ہے',
+      '5 جوڑے سب جڑ جائیں تو لیول مکمل؛ 3 غلطیاں پوری ہوں تو ناکامی'
+    ],
+    he: [
+      'בעמודה השמאלית 5 עובדות, ובעמודה הימנית 5 תשובות (בסדר מעורבב)',
+      'הקישו על פריט אחד מכל צד כדי לבצע התאמה; התאמה נכונה הופכת לירוקה',
+      'התאימו את כל 5 הזוגות כדי לעבור את השלב; 3 טעויות גוררות הפסד'
     ]
   },
   'gear_train_direction': {
@@ -41467,6 +47062,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang serye ng mga gear na magkakadugtong ang dulo',
       'Tingnan ang bawat koneksyon kung nagkakabit (kabaligtaran) o may belt (pareho)',
       'Mag-isip nang paunti-unti hanggang sa huling gear para matukoy ang ikot nito; tapusin ang lahat ng tanong sa antas (8 sa Normal) para makapasa, tatlong maling sagot at matatalo ka'
+    ],
+    fa: [
+      'زنجیره‌ای از چرخ‌دنده‌ها سر به سر وصل شده‌اند',
+      'ببینید هر اتصال «درگیری مستقیم» است (برعکس) یا «تسمه» (هم‌جهت)',
+      'تکه‌تکه استدلال کنید و جهت چرخ‌دنده انتهایی را تشخیص دهید؛ با رد کردن تعداد سؤال‌های این سطح (در سطح متوسط ۸ سؤال) مرحله را رد می‌کنید؛ با ۳ پاسخ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'پہیوں کی ایک قطار سرے سے سرے تک جڑی ہے',
+      'دیکھیں کہ ہر جوڑ «جست» (الٹ رخ) ہے یا «بیلٹ» (ہم رخ)',
+      'ایک ایک کر کے استدلال کرتے جائیں اور آخری پہیے کا رخ بتائیں؛ اس درجے کے تمام سوال (درمیانہ: 8 سوال) مکمل کریں تو لیول مکمل، 3 غلط جوابات پر ناکامی'
+    ],
+    he: [
+      'שרשרת גלגלי שיניים מחוברים זה לזה',
+      'בדקו בכל חיבור אם הוא השתלבות (כיוון הפוך) או רצועה (אותו כיוון)',
+      'הסיקו שלב אחר שלב את כיוון הסיבוב של הגלגל שבקצה; עברו את כל השאלות של הרמה (8 שאלות ברמה הבינונית) כדי לעבור את השלב; 3 תשובות שגויות גוררות הפסד'
     ]
   },
   'geometric_vision': {
@@ -41581,6 +47191,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dalawang hugis A at B, bawat isa ay binubuo ng ilan sa 12 maliliit na kahon',
       'Ihambing kung alin ang sumasakop ng mas maraming kahon',
       'Nagbabago ang bilang ng tanong ayon sa hirap (10 sa Normal); tapusin lahat para manalo, tatlong maling sagot at matatalo ka'
+    ],
+    fa: [
+      'دو شکل A و B که هر کدام از چند خانه از یک شبکه ۱۲ خانه‌ای ساخته شده‌اند',
+      'مقایسه کنید کدام یک خانه‌های بیشتری را اشغال کرده است',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۱۰ سؤال)؛ با گذر از همه مرحله را رد می‌کنید و با ۳ پاسخ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'A اور B دو شکلیں، ہر ایک 12 چھوٹے خانوں میں سے کچھ خانوں سے بنی ہے',
+      'موازنہ کریں کہ کون سی شکل زیادہ خانے گھیرے ہوئے ہے',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 10 سوال)؛ سب درست پر لیول مکمل، 3 غلط جوابات پر ناکامی'
+    ],
+    he: [
+      'שתי צורות A ו־B, כל אחת מורכבת מכמה משבצות מתוך 12 משבצות',
+      'השוו ביניהן איזו צורה תופסת יותר משבצות',
+      'מספר השאלות משתנה לפי רמת הקושי (10 שאלות ברמה הבינונית); עברו את כולן כדי לעבור את השלב; 3 תשובות שגויות גוררות הפסד'
     ]
   },
   'graph_coordinate_plot': {
@@ -41695,6 +47320,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang grid ay isang 5×5 na canvas',
       'I-tap ang mga kahon ayon sa ibinigay na pagkakasunod-sunod ng coordinate',
       'Kapag lahat ng 8 ay niliwanag nang sunod-sunod, mabubuo ang isang diyamante; i-plot lahat para makapasa, tatlong maling tap at matatalo ka'
+    ],
+    fa: [
+      'شبکه یک بوم ۵×۵ است',
+      'خانه‌ها را به ترتیب مختصات داده‌شده ضربه بزنید',
+      'با روشن شدن هر ۸ نقطه به ترتیب، یک لوزی شکل می‌گیرد؛ با زدن همه نقاط مرحله را رد می‌کنید و با ۳ ضربه اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'گرڈ ایک 5×5 کا کینوس ہے',
+      'دیے گئے نقاط (کوآرڈینیٹس) کی ترتیب سے خانوں پر ٹیپ کریں',
+      '8 نقطے سب ترتیب سے روشن ہوں تو ایک ہیرا بنتا ہے؛ سب لگ جائیں تو لیول مکمل، 3 غلط ٹیپ پر ناکامی'
+    ],
+    he: [
+      'הרשת היא קנבס בגודל 5×5',
+      'הקישו על המשבצות לפי סדר הקואורדינטות הנתון',
+      'כשכל 8 הנקודות נדלקות לפי הסדר נוצר מעוין; סמנו את כולן כדי לעבור את השלב; 3 הקשות שגויות גוררות הפסד'
     ]
   },
   'gravity_sort': {
@@ -41809,6 +47449,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'I-tap ang isang kolumna at babagsak ito nang buo dahil sa gravity',
       'Ang magkaparehong kulay na magkakatabi ay nabubura',
       'Linisan ang board sa loob ng 22 galaw para makapasa'
+    ],
+    fa: [
+      'روی یک ستون ضربه بزنید تا کل ستون زیر اثر جاذبه بریزد',
+      'رنگ‌های یکسان که روی هم بیفتند حذف می‌شوند',
+      'با خالی کردن تخته در ۲۲ حرکت مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'کسی کالم پر ٹیپ کریں تو پورا کالم کشش ثقل سے نیچے ڈھیر ہو جاتا ہے',
+      'ایک ہی رنگ کے خانے اکٹھے ہو جائیں تو مٹ جاتے ہیں',
+      '22 قدموں میں تختہ خالی کر دیں تو لیول مکمل'
+    ],
+    he: [
+      'הקישו על עמודה, והעמודה כולה קורסת לפי הכבידה',
+      'משבצות מאותו צבע שמצטרפות יחד מתסלקות',
+      'רוקנו את הלוח בתוך 22 צעדים כדי לעבור את השלב'
     ]
   },
   'logical_syllogisms': {
@@ -41923,6 +47578,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May ibinibigay na dalawang premisa at isang konklusyon',
       'Tukuyin kung matibay ang pangangatwiran (kung tunay na sumusunod ang konklusyon sa mga premisa)',
       'Nagbabago ang bilang ng tanong ayon sa hirap (6 sa Normal); kailangan ng mga pitong tamang sagot sa sampu para makapasa'
+    ],
+    fa: [
+      'دو مقدمه و یک نتیجه داده می‌شود',
+      'تشخیص دهید این استدلال درست است یا نه (آیا نتیجه واقعاً از مقدمه‌ها به دست می‌آید)',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۶ سؤال)؛ با حدود هفتاد درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'دو مقدمے اور ایک نتیجہ دیا جاتا ہے',
+      'فیصلہ کریں کہ یہ استدلال درست ہے یا نہیں (نتیجہ واقعی مقدمات سے نکلتا ہے یا نہیں)',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 6 سوال)؛ تقریباً ستر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'נתונות שתי הנחות ומסקנה',
+      'קבעו אם ההיסק תקף (האם המסקנה אכן נובעת מההנחות?)',
+      'מספר השאלות משתנה לפי רמת הקושי (6 שאלות ברמה הבינונית); עוברים עם כ־70% תשובות נכונות'
     ]
   },
   'maze_nav_3d': {
@@ -42037,6 +47707,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 5×5×3 na tatlong-dimensyonal na maze',
       'Gamitin ang mga arrow key para gumalaw sa isang antas at ang ↑↓ na button para lumipat ng palapag',
       'Mula sa simula hanggang sa dulo para makapasa; mas kaunti ang hakbang, mas mataas ang puntos'
+    ],
+    fa: [
+      'یک ماز سه‌بعدی ۵×۵×۳',
+      'با کلیدهای جهت در صفحه افقی حرکت کنید و با دکمه‌های ↑↓ لایه را عوض کنید',
+      'با رسیدن از شروع به پایان مرحله را رد می‌کنید؛ هرچه حرکت‌ها کمتر باشد امتیاز بیشتر است'
+    ],
+    ur: [
+      '5×5×3 کی ٹھوس بھول بھلیاں',
+      'تیر والے بٹنوں سے افقی سطح پر چلیں، ↑↓ بٹنوں سے تہہ بدلیں',
+      'نقطہ آغاز سے منزل تک پہنچ جائیں تو لیول مکمل؛ قدم جتنے کم اسکور اتنا زیادہ'
+    ],
+    he: [
+      'מבוך תלת־ממדי בגודל 5×5×3',
+      'השתמשו במקשי הכיוון כדי לנוע במישור, ובכפתורי ↑↓ כדי להחליף קומה',
+      'עברו מנקודת ההתחלה אל היעד כדי לעבור את השלב; ככל שמספר הצעדים קטן יותר, הניקוד גבוה יותר'
     ]
   },
   'multi_track_counter': {
@@ -42151,6 +47836,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May patuloy na dumaraming bagay sa tatlong track',
       'Hindi mo sila mabibilang nang isa-isa — kailangang sabay na subaybayan ang tatlong linya at sabihin ang kabuuan',
       '3 round, at +1 ang bilis bawat round; makapasa kapag hindi lalampas sa 2 ang error'
+    ],
+    fa: [
+      'روی سه مسیر، چیزهایی مدام زیاد می‌شوند',
+      'نمی‌توانید یکی یکی بشمارید؛ باید با چشم هم‌زمان هر سه مسیر را دنبال کنید و مجموع را بگویید',
+      '۳ دور، و در هر دور سرعت ۱+ می‌شود؛ اگر خطا از ۲ بیشتر نشود مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'تین پٹریوں پر چیزیں مسلسل بڑھ رہی ہیں',
+      'ایک ایک کر کے گننا ممکن نہیں — آنکھ سے تینوں کو بیک وقت ٹریک کر کے کل تعداد بتائیں',
+      '3 راؤنڈ، ہر راؤنڈ میں رفتار +1؛ غلطی 2 سے زیادہ نہ ہو تو لیول مکمل'
+    ],
+    he: [
+      'על שלוש מסילות משהו גדל כל הזמן',
+      'אי אפשר לספור אחת-אחת — צריך במבט אחד לעקוב אחרי שלושת המסלולים יחד ולדווח את הסכום הכולל',
+      '3 סיבובים, ובכל סיבוב המהירות עולה ב־1; עוברים את השלב עם טעות של לא יותר מ־2'
     ]
   },
   'odd_rotation': {
@@ -42265,6 +47965,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang grid ang punung-puno ng magkakaparehong hugis',
       'Iisa lamang sa mga ito ang naiikot ng 90°, habang ang iba ay nasa parehong anggulo',
       'Normal: i-tap ang naiikot; tama ang hindi bababa sa 8 sa 10 para makapasa; nagbabago ang bilang ng tanong at pass line ayon sa hirap'
+    ],
+    fa: [
+      'در یک شبکه انبوهی از شکل‌های یکسان چیده شده است',
+      'فقط یکی از آن‌ها ۹۰ درجه چرخیده و بقیه در همان زاویه مانده‌اند',
+      'سطح متوسط: آن یکی را که چرخیده ضربه بزنید؛ از ۱۰ سؤال با بیش از ۸ پاسخ درست مرحله را رد می‌کنید؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'ایک جال میں ایک جیسی شکلیں بھری ہوئی ہیں',
+      'ان میں صرف ایک 90° گھوم گئی ہے، باقی سب ایک ہی زاویے پر رکے ہوئے ہیں',
+      'درمیانہ سطح: گھومے ہوئے والے پر ٹیپ کریں؛ 10 سوالوں میں 8 یا زیادہ درست پر لیول مکمل؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'בלוח מסודרים תווים זהים רבים',
+      'רק אחד מהם מסובב ב־90°, והשאר עומדים באותה זווית',
+      'ברמה הבינונית: הקישו על זה שמסובב; ענו נכון על 8 שאלות או יותר מתוך 10 כדי לעבור את השלב; מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'path_recall': {
@@ -42379,6 +48094,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nag-iilaw ang mga kahon nang sunod-sunod, na bumubuo ng isang landas',
       'Pagkatapos mong makita, i-tap muli ang landas na iyon sa parehong pagkakasunod-sunod',
       'Makapasa sa 6 na magkakasunod na round (lumalaki ang landas mula 3 kahon hanggang 8) para manalo; isang maling kahon at matatalo ka'
+    ],
+    fa: [
+      'خانه‌ها یکی پس از دیگری روشن می‌شوند و یک مسیر می‌سازند',
+      'پس از دیدن، همان مسیر را به همان ترتیب ضربه بزنید',
+      'با گذراندن پشت سر هم ۶ دور (مسیر از ۳ خانه به ۸ خانه می‌رسد) مرحله را رد می‌کنید؛ یک خانه اشتباه یعنی شکست'
+    ],
+    ur: [
+      'خانے باری باری روشن ہو کر ایک راستہ بناتے ہیں',
+      'دیکھ لینے کے بعد اسی ترتیب سے یہ راستہ واپس ٹیپ کریں',
+      '6 راؤنڈ لگاتار مکمل کریں (راستہ 3 خانوں سے بڑھ کر 8 خانوں تک) تو لیول مکمل؛ ایک خانہ غلط ہوا تو ناکامی'
+    ],
+    he: [
+      'המשבצות נדלקות זו אחר זו ויוצרות מסלול',
+      'אחרי ההתבוננות, הקישו על המסלול חזרה באותו סדר',
+      'עברו 6 סיבובים (המסלול גדל מ־3 משבצות ל־8) כדי לעבור את השלב; משבצת שגויה אחת גוררת הפסד'
     ]
   },
   'perspective_shift_view': {
@@ -42493,6 +48223,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May ibinibigay na top-down view at isang direksyon ng pagtingin',
       'Piliin ang kaayusan na makikita mo “mula sa panig na iyon”',
       'Nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
+    ],
+    fa: [
+      'یک نمای از بالا و یک جهت مشاهده داده می‌شود',
+      'آرایشی را انتخاب کنید که «از آن طرف نگاه کنید» دیده می‌شود',
+      'تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند (حدود هفتاد درصد) و با رسیدن به آن مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'اوپر سے دیکھا ہوا نقشہ اور ایک سمتِ نظر دی جاتی ہے',
+      '«اس طرف سے دیکھنے پر» جو ترتیب نظر آئے گی وہ چنیں',
+      'سوالوں کی تعداد اور پاس ہونے کی حد مشکل کے ساتھ بدلتی ہے (تقریباً ستر فیصد) — اسی پر لیول مکمل'
+    ],
+    he: [
+      'מוצג מבט מלמעלה, וגם כיוון צפייה',
+      'בחרו את הסידור שרואים «מהצד הזה»',
+      'מספר השאלות וקו המעבר משתנים לפי רמת הקושי, ועוברים עם כ־70% תשובות נכונות'
     ]
   },
   'room_inspector': {
@@ -42607,6 +48352,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May dalawang silid sa screen, isa sa itaas at isa sa ibaba',
       'May 3 bagay na naiiba ang ayos sa ibabang silid kumpara sa itaas',
       'Hanapin ang lahat ng 3 para makapasa; tatlong maling tap o lumampas sa limitasyon ng oras (na ayon sa hirap) at matatalo ka'
+    ],
+    fa: [
+      'بالا و پایین صفحه هر کدام یک اتاق قرار دارد',
+      'اتاق پایین ۳ مورد چیدمانش با اتاق بالا فرق دارد',
+      'با مشخص کردن هر ۳ مورد مرحله را رد می‌کنید؛ ۳ ضربه اشتباه یا عبور از مهلت (که با سطح دشواری تغییر می‌کند) باعث شکست می‌شود'
+    ],
+    ur: [
+      'اسکرین پر اوپر نیچے ایک ایک کمرہ ہے',
+      'نیچے والے کمرے میں 3 جگہوں کا سامان اوپر والے سے مختلف ہے',
+      '3 جگہیں ڈھونڈ کر ٹیپ کریں تو لیول مکمل؛ 3 غلط ٹیپ یا وقت کی حد سے تجاوز پر ناکامی (وقت کی حد مشکل کے ساتھ بدلتی ہے)'
+    ],
+    he: [
+      'על המסך מוצגים שני חדרים, אחד למעלה ואחד למטה',
+      'בחדר התחתון יש 3 פריטים מסודרים אחרת מהחדר העליון',
+      'אתרו את כל 3 המקומות כדי לעבור את השלב; 3 הקשות שגויות או חריגה ממגבלת הזמן (שמשתנה לפי רמת הקושי) גוררות הפסד'
     ]
   },
   'rotating_maze': {
@@ -42721,6 +48481,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 7×7 na maze, pero bawat 2 hakbang ay umiikot ang buong maze ng 90° pakanan',
       'Kaya ang rutang kabibisado mo lang ay umiikot papalayo sa ilalim mo',
       'Maabot ang 🏁 na labasan para makapasa; kapag naubos ang hakbang, matatalo ka'
+    ],
+    fa: [
+      'ماز ۷×۷، اما هر ۲ قدم که بروید کل ماز ۹۰ درجه ساعت‌گرد می‌چرخد',
+      'پس مسیری که همین حالا حفظ کرده‌اید زیر پایتان می‌چرخد و جابه‌جا می‌شود',
+      'با رسیدن به خروجی 🏁 مرحله را رد می‌کنید؛ با تمام شدن قدم‌ها شکست می‌خورید'
+    ],
+    ur: [
+      '7×7 کی بھول بھلیاں، مگر آپ ہر 2 قدم چلتے ہی پوری بھول بھلیاں گھڑی کی سمت 90° گھوم جاتی ہے',
+      'اسی لیے ابھی یاد کیا ہوا راستہ پاؤں کے نیچے گھوم کر دور ہو جاتا ہے',
+      'دروازے 🏁 تک پہنچ جائیں تو لیول مکمل؛ قدم ختم ہو جائیں تو ناکامی'
+    ],
+    he: [
+      'מבוך בגודל 7×7, אבל אחרי כל 2 צעדים כל המבוך מסתובב ב־90° עם כיוון השעון',
+      'לכן המסלול שרק זכרתם מסתובב מתחת לרגליכם',
+      'הגיעו אל היציאה 🏁 כדי לעבור את השלב; אם נגמרים הצעדים, הפסדתם'
     ]
   },
   'silhouette_match_ortho': {
@@ -42835,6 +48610,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tatlong 3×3 na layer ng bloke ang nakapatong',
       'Anong silweta ang makukuha kapag tumingin nang diretso mula sa itaas (orthographic projection)? Itinuturing na may bloke ang kahon kapag may laman ito sa kahit anong layer',
       'Nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
+    ],
+    fa: [
+      'سه لایه ۳×۳ بلوک روی هم چیده شده‌اند',
+      'از دقیقاً بالا (تصویر عمودی) کدام سایه به دست می‌آید؟ فقط اگر در آن خانه در هر لایه‌ای بلوکی باشد حساب می‌شود',
+      'تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند (حدود هفتاد درصد) و با رسیدن به آن مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '3×3 کے بلاکوں کی تین تہیں ایک دوسرے پر جمی ہیں',
+      'بالکل اوپر سے (عمودی پروجیکشن میں) دیکھنے پر کون سا سایہ بنے گا؟ جس خانے میں کسی بھی تہہ میں بلاک ہو وہ شمار ہوگا',
+      'سوالوں کی تعداد اور پاس ہونے کی حد مشکل کے ساتھ بدلتی ہے (تقریباً ستر فیصد) — اسی پر لیول مکمل'
+    ],
+    he: [
+      'שלוש שכבות של בלוקים בגודל 3×3 מונחות זו על גבי זו',
+      'איזו צללית מתקבלת במבט מלמעלה (היטל אורתוגרפי)? משבצת נחשבת אם יש בה בלוק באחת השכבות',
+      'מספר השאלות וקו המעבר משתנים לפי רמת הקושי, ועוברים עם כ־70% תשובות נכונות'
     ]
   },
   'simon_command': {
@@ -42949,6 +48739,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May mga utos na lumalabas nang sunod-sunod sa screen',
       'Sundin lamang ang mga nagsisimula sa “Sabi ni Simon”; kapag wala ito, kailangang pindutin ang “Huwag gumawa ✋”',
       'May 2.2 segundong limitasyon ang bawat tanong; ang bilang na dapat mapasa ay ayon sa hirap (mga 70%), tatlong mali at matatalo ka'
+    ],
+    fa: [
+      'روی صفحه پشت سر هم دستور داده می‌شود',
+      'فقط دستورهایی را اجرا کنید که با «سیمون می‌گوید» شروع می‌شوند؛ اگر این عبارت نبود باید «کاری نکن ✋» را بزنید',
+      'هر سؤال مهلت ۲.۲ ثانیه دارد؛ تعداد قبولی با سطح دشواری تغییر می‌کند (حدود هفتاد درصد)؛ با ۳ اشتباه شکست می‌خورید'
+    ],
+    ur: [
+      'اسکرین پر یکے بعد دیگرے ہدایات آتی ہیں',
+      'صرف وہی مانیں جو «سائمن کہتا ہے» سے شروع ہوں؛ یہ جملہ نہ ہو تو «کچھ نہ کریں ✋» پر ٹیپ کرنا ہے',
+      'ہر سوال کی حد 2.2 سیکنڈ؛ پاس ہونے والے سوالات مشکل کے مطابق (تقریباً ستر فیصد)، 3 غلطیاں ہوں تو ناکامی'
+    ],
+    he: [
+      'המסך מציג הוראות זו אחר זו',
+      'יש לבצע רק הוראה שפותחת ב«שמעון אומר»; אם זה לא מופיע, חובה להקיש על «לא לעשות כלום ✋»',
+      'לכל שאלה יש מגבלת זמן של 2.2 שניות; מספר השאלות הנדרש למעבר משתנה לפי רמת הקושי (כ־70%), ו־3 טעויות גוררות הפסד'
     ]
   },
   'simon_sequence': {
@@ -43063,6 +48868,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Anim na may numerong kahon ang nagsisilay nang sunod-sunod',
       'I-tap muli ang mga ito ayon sa pagkakasunod-sunod ng pag-ilaw',
       'Bawat round ay dumadagdag ng isang hakbang sa sequence; umabot sa haba na 8 para makapasa, isang maling tap at matatalo ka'
+    ],
+    fa: [
+      '۶ خانه عددی به ترتیب روشن می‌شوند',
+      'به همان ترتیب روشن شدن روی آن‌ها ضربه بزنید',
+      'با هر مرحله یک قدم به دنباله اضافه می‌شود؛ با رسیدن طول به ۸ مرحله را رد می‌کنید؛ یک ضربه اشتباه یعنی شکست'
+    ],
+    ur: [
+      '6 عددی خانے ترتیب سے روشن ہوتے ہیں',
+      'روشن ہونے کی ترتیب سے واپس ٹیپ کریں',
+      'ہر لیول پر سلسلہ ایک قدم بڑھ جاتا ہے؛ لمبائی 8 تک پہنچیں تو لیول مکمل، غلط ٹیپ پر ناکامی'
+    ],
+    he: [
+      '6 משבצות ממוספרות נדלקות לפי הסדר',
+      'הקישו עליהן חזרה לפי סדר ההדלקה',
+      'בכל שלב שעוברים הרצף מתארך בצעד אחד; הגיעו לאורך 8 כדי לעבור את השלב; הקשה שגויה גוררת הפסד'
     ]
   },
   'source_monitoring': {
@@ -43177,6 +48997,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kabisaduhin muna kung sino ang nagsabi sa bawat isa sa 5 mensahe (8 segundong limitasyon)',
       'Pagkatapos, lalabas ang mga mensahe nang isa-isa at itatanong kung sino ang nagsabi nito',
       'Nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
+    ],
+    fa: [
+      'اول حفظ کنید هر یک از ۵ پیام را چه کسی گفته است (مهلت ۸ ثانیه)',
+      'سپس پیام‌ها یکی یکی داده می‌شوند و می‌پرسد «این حرف را چه کسی زد»',
+      'تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند (حدود هفتاد درصد) و با رسیدن به آن مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'پہلے یاد کریں کہ 5 پیغامات میں سے ہر ایک کس نے کہا (حد 8 سیکنڈ)',
+      'پھر ایک ایک پیغام آئے گا اور پوچھا جائے گا کہ «یہ بات کس نے کہی»',
+      'سوالوں کی تعداد اور پاس ہونے کی حد مشکل کے ساتھ بدلتی ہے (تقریباً ستر فیصد) — اسی پر لیول مکمل'
+    ],
+    he: [
+      'תחילה זכרו מי אמר כל אחת מ־5 הודעות (בזמן מוגבל של 8 שניות)',
+      'אחר כך מוצגות ההודעות אחת-אחת, ונשאלים «מי אמר את המשפט הזה»',
+      'מספר השאלות וקו המעבר משתנים לפי רמת הקושי, ועוברים עם כ־70% תשובות נכונות'
     ]
   },
   'sternberg_task': {
@@ -43291,6 +49126,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kabisaduhin muna ang isang set ng 4 na prutas',
       'Pagkatapos ay may lalabas na probe na prutas — tukuyin kung kabilang ito sa set na kabisado mo',
       'Normal: tama ang hindi bababa sa 7 sa 10 para makapasa (mas mabilis, mas mataas ang puntos); nagbabago ang bilang ng tanong at pass line ayon sa hirap'
+    ],
+    fa: [
+      'اول مجموعه‌ای از ۴ میوه را حفظ کنید',
+      'سپس یک میوه کاوشگر را ببینید و تشخیص دهید در مجموعه حفظ‌شده شما بود یا نه',
+      'سطح متوسط: از ۱۰ بار با بیش از ۷ پاسخ درست مرحله را رد می‌کنید (هرچه سریع‌تر امتیاز بیشتر)؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'پہلے 4 پھلوں کا ایک مجموعہ یاد کریں',
+      'پھر ایک جانچ پھل دیکھیں اور فیصلہ کریں کہ یہ آپ کے یاد کردہ مجموعے میں تھا یا نہیں',
+      'درمیانہ سطح: 10 میں سے 7 یا زیادہ درست پر لیول مکمل (جتنا تیز اسکور اتنا زیادہ)؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'תחילה זכרו קבוצה של 4 פירות',
+      'אחר כך מוצג פרי לבדיקה, וקבעו אם הוא היה בקבוצה שזכרתם',
+      'ברמה הבינונית: ענו נכון על 7 ניסיונות או יותר מתוך 10 כדי לעבור את השלב (ככל שמהירים יותר הניקוד גבוה); מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'symmetry_span': {
@@ -43405,6 +49255,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang disenyong simetriko sa kaliwa at kanan',
       'Tandaan muna ang 4 na niliwanag na kahon, pagkatapos ay ibalik ang mga ito mula sa memorya',
       'Tama ang pagbalik sa hindi bababa sa 4 sa 6 para makapasa'
+    ],
+    fa: [
+      'یک الگوی متقارن چپ-راست',
+      'اول ۴ خانه روشن آن را حفظ کنید، سپس از حافظه بازسازی‌شان کنید',
+      'از ۶ سؤال با بازسازی درست بیش از ۴ سؤال مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'بائیں دائیں متناسب ایک نقشہ',
+      'پہلے اس میں روشن 4 خانوں کو یاد کریں، پھر یادداشت سے انہیں بحال کریں',
+      '6 سوالوں میں 4 یا زیادہ درست بحالی پر لیول مکمل'
+    ],
+    he: [
+      'תבנית סימטרית משמאל לימין',
+      'תחילה זכרו 4 משבצות דולקות מתוכה, ואחר כך שחזרו אותן לפי הזיכרון',
+      'שחזרו נכון 4 שאלות או יותר מתוך 6 כדי לעבור את השלב'
     ]
   },
   'temporal_order': {
@@ -43519,6 +49384,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 na pangyayari ang hinalo-halo',
       'I-tap ang mga ito nang sunod-sunod ayon sa pagkakasunod-sunod ng pagaganap',
       'Nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
+    ],
+    fa: [
+      '۴ رویداد به‌هم‌ریخته شده‌اند',
+      'آن‌ها را به ترتیب «وقوع» یکی پس از دیگری ضربه بزنید',
+      'تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند (حدود هفتاد درصد) و با رسیدن به آن مرحله را رد می‌کنید'
+    ],
+    ur: [
+      '4 واقعات کی ترتیب بکھیر دی گئی ہے',
+      'انہیں «پیش آنے کی ترتیب» سے ٹیپ کریں',
+      'سوالوں کی تعداد اور پاس ہونے کی حد مشکل کے ساتھ بدلتی ہے (تقریباً ستر فیصد) — اسی پر لیول مکمل'
+    ],
+    he: [
+      '4 אירועים מוצגים בסדר מעורבב',
+      'הקישו עליהם לפי סדר «מה קרה קודם»',
+      'מספר השאלות וקו המעבר משתנים לפי רמת הקושי, ועוברים עם כ־70% תשובות נכונות'
     ]
   },
   'temporal_order_judgment': {
@@ -43633,6 +49513,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May nagsisilay na hugis sa kaliwa at isa pa sa kanan, isa-isa',
       'Tukuyin kung alin ang unang lumabas',
       'Normal: tama ang hindi bababa sa 7 sa 10 para makapasa (mas mabilis, mas mataas ang puntos); nagbabago ang bilang ng tanong at pass line ayon sa hirap'
+    ],
+    fa: [
+      'سمت چپ و راست هر کدام یکی پس از دیگری شکلی را روشن می‌کنند',
+      'تشخیص دهید کدام یک اول ظاهر شد',
+      'سطح متوسط: از ۱۰ بار با بیش از ۷ پاسخ درست مرحله را رد می‌کنید (هرچه سریع‌تر امتیاز بیشتر)؛ تعداد سؤال‌ها و حد قبولی با سطح دشواری تغییر می‌کند'
+    ],
+    ur: [
+      'بائیں اور دائیں طرف یکے بعد دیگرے ایک ایک شکل روشن ہوتی ہے',
+      'فیصلہ کریں کہ کون سی پہلے نمودار ہوئی',
+      'درمیانہ سطح: 10 میں سے 7 یا زیادہ درست پر لیول مکمل (جتنا تیز اسکور اتنا زیادہ)؛ سوالوں کی تعداد اور حد مشکل کی سطح کے ساتھ بدلتی ہے'
+    ],
+    he: [
+      'משמאל ומימין נדלקות צורות זו אחר זו',
+      'קבעו איזו מהן הופיעה קודם',
+      'ברמה הבינונית: ענו נכון על 7 ניסיונות או יותר מתוך 10 כדי לעבור את השלב (ככל שמהירים יותר הניקוד גבוה); מספר השאלות וקו המעבר משתנים לפי רמת הקושי'
     ]
   },
   'triple_sequence': {
@@ -43747,6 +49642,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tatlong hanay ng ilaw ang paikot na umiikot sa sarili nilang takdang beat (panahong 2 / 3 / 4)',
       'Kailangang hulaan nang sabay ang susunod na puwesto sa tatlong hanay',
       'Makakuha ng hindi bababa sa 11 sa loob ng 5 beat para makapasa'
+    ],
+    fa: [
+      'سه ردیف نقطه نورانی هر کدام با ضرب‌آهنگ ثابت خودشان تکرار می‌شوند (دوره‌های ۲ / ۳ / ۴ متفاوت)',
+      'باید یک‌جا جایگاه ضرب بعدی هر سه ردیف را حدس بزنید',
+      'از ۵ ضرب با بیش از ۱۱ حدس درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'روشنی کے نقطوں کی تین قطاریں، ہر ایک اپنی مقررہ تال پر گھومتی ہے (دورانیہ 2 / 3 / 4 مختلف)',
+      'ایک ہی بار میں تینوں قطاروں کی اگلی تال کی جگہ اندازہ لگانی ہے',
+      '5 تالوں میں 11 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'שלוש שורות של נקודות אור חוזרות כל אחת בקצב הקבוע שלה (מחזור של 2 / 3 / 4)',
+      'צריך לנחש בבת אחת את המיקום הבא בכל שלוש השורות',
+      'נחשו נכון 11 מתוך 15 (5 פעימות בכל שלוש השורות) כדי לעבור את השלב'
     ]
   },
   'triplets_logic': {
@@ -43861,6 +49771,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May ibinibigay na tatlong pahayag tungkol sa kung sino ang mas mataas kaysa kanino',
       'Piliin sa tatlo ang tanging makatuwirang pagkakasunod-sunod “mula pinakamataas hanggang pinakamababa”',
       'Nagbabago ang bilang ng tanong ayon sa hirap (6 sa Normal); kailangan ng mga pitong tamang sagot sa sampu para makapasa'
+    ],
+    fa: [
+      'سؤال سه جمله «چه کسی از چه کسی بلندتر است» می‌دهد',
+      'از میان سه جمله، تنها ترتیب «از بلندترین به کوتاه‌ترین» را که با همه می‌خواند انتخاب کنید',
+      'تعداد سؤال‌ها با سطح دشواری تغییر می‌کند (در سطح متوسط ۶ سؤال)؛ با حدود هفتاد درصد پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'سوال میں تین جملے دیے جاتے ہیں کہ «کون کس سے لمبا ہے»',
+      'تینوں جملوں سے میل کھاتی واحد «لمبے سے چھوٹے» ترتیب چنیں',
+      'سوالوں کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 6 سوال)؛ تقریباً ستر فیصد درست پر لیول مکمل'
+    ],
+    he: [
+      'השאלה מציגה שלוש טענות מסוג «מי גבוה ממי»',
+      'מתוך שלוש הטענות בחרו את הסדר היחיד מ«הגבוה לנמוך» שמסתדר איתן',
+      'מספר השאלות משתנה לפי רמת הקושי (6 שאלות ברמה הבינונית); עוברים עם כ־70% תשובות נכונות'
     ]
   },
   'visual_search_all': {
@@ -43975,6 +49900,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa buong screen na puno ng magkakatulad na prutas, may ilang nakatagong 🍎',
       'I-tap ang bawat 🍎; ang maling tap ay may bawas na 2 segundo',
       'Nagbabago ang bilang ng round ayon sa hirap (3 round sa Normal); bawat round ay mas maraming target at nire-reset ang oras; hanapin lahat para makapasa, ngunit kapag naubos ang oras sa alinmang bahagi, matatalo ka'
+    ],
+    fa: [
+      'در میان میوه‌های مشابه روی صفحه چند 🍎 قاطی شده است',
+      'هر 🍎 را ضربه بزنید؛ ضربه اشتباه ۲ ثانیه کم می‌کند',
+      'تعداد دورها با سطح دشواری تغییر می‌کند (در سطح متوسط ۳ دور)؛ هر دور هدف‌های بیشتر و زمان از نو دارد؛ با پیدا کردن همه مرحله را رد می‌کنید و تمام شدن زمان در هر حلقه یعنی شکست'
+    ],
+    ur: [
+      'پوری اسکرین پر ملتے جلتے پھلوں میں کچھ 🍎 گھسے ہوئے ہیں',
+      'ہر 🍎 پر ٹیپ کر کے ختم کریں، غلط ٹیپ پر 2 سیکنڈ کٹتے ہیں',
+      'راؤنڈز کی تعداد مشکل کے ساتھ بدلتی ہے (درمیانہ: 3 راؤنڈ)؛ ہر راؤنڈ میں ہدف زیادہ اور وقت نئے سرے سے؛ سب ڈھونڈ لیں تو لیول مکمل، کسی بھی راؤنڈ میں وقت بڑھ جائے تو ناکامی'
+    ],
+    he: [
+      'על מסך מלא פירות דומים מתערבבים כמה 🍎',
+      'הקישו על כל 🍎; הקשה שגויה מורידה 2 שניות',
+      'מספר הסיבובים משתנה לפי רמת הקושי (3 סיבובים ברמה הבינונית); בכל סיבוב יש יותר מטרות והזמן מתאפס; מצאו את כולן כדי לעבור את השלב, וחריגת זמן בכל שלב גוררת הפסד'
     ]
   },
   'visual_statistical_learning': {
@@ -44089,6 +50029,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May nagsisilay na mga hugis nang isa-isa',
       'May tatlo sa kanila na laging magkakasunod na lumalabas',
       'Pagkatapos, piliin ang pangkat na iyon sa apat na pagpipilian; tama ang hindi bababa sa 2 sa 3 round para makapasa'
+    ],
+    fa: [
+      'رشته‌ای از شکل‌ها یکی یکی چشمک می‌زنند',
+      'سه شکل از آن‌ها همیشه پشت سر هم با هم ظاهر می‌شوند',
+      'پس از دیدن، آن گروه را از میان چهار ترکیب انتخاب کنید؛ از ۳ دور با بیش از ۲ دور درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'شکلوں کی ایک قطار ایک کے بعد ایک چمکتی ہے',
+      'ان میں کچھ تین شکلیں ہمیشہ ایک ساتھ مسلسل آتی ہیں',
+      'دیکھ لینے کے بعد چار مجموعوں میں سے وہی تینوں چنیں؛ 3 راؤنڈ میں 2 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'שרשרת צורות מובהקת זו אחר זו',
+      'שלוש צורות מסוימות תמיד מופיעות יחד ברצף',
+      'אחרי הצפייה בחרו מבין ארבע אפשרויות את השלשה הזאת; ענו נכון על 2 סיבובים או יותר מתוך 3 כדי לעבור את השלב'
     ]
   },
   'wireframe_3d_rotation': {
@@ -44203,6 +50158,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May ipinapakitang solidong hugis na binubuo ng 4 na bloke',
       'Sa apat na dot pattern, iisa lamang ang orthographic projection nito pagkatapos “paikutin sa ibang direksyon”',
       'Tama ang hindi bababa sa 3 sa 4 para makapasa'
+    ],
+    fa: [
+      'صورت سؤال یک شکل سه‌بعدی ساخته‌شده از ۴ مکعب است',
+      'از میان چهار الگوی نقطه‌ای، فقط یکی تصویر عمودی آن پس از «چرخیدن در یک جهت» است',
+      'از ۴ سؤال با بیش از ۳ پاسخ درست مرحله را رد می‌کنید'
+    ],
+    ur: [
+      'سوال میں 4 بلاکوں سے بنی ایک ٹھوس شکل ہے',
+      'چار نقطہ جالوں میں سے صرف ایک اس شکل کا «رخ بدلنے» کے بعد کا عمودی پروجیکشن ہے',
+      '4 سوالوں میں 3 یا زیادہ درست پر لیول مکمل'
+    ],
+    he: [
+      'השאלה מציגה צורה תלת־ממדית הבנויה מ־4 קוביות',
+      'מבין ארבע תבניות נקודות, רק אחת היא ההיטל האורתוגרפי שלה אחרי «סיבוב לכיוון אחר»',
+      'ענו נכון על 3 שאלות או יותר מתוך 4 כדי לעבור את השלב'
     ]
   },
   'checkers': {
@@ -44338,6 +50308,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Lumukso sa piyesa ng kalaban papunta sa bakanteng kahon sa likod nito para makuha ito; kung makakalundag pa, magpatuloy',
       'Kapag may pagkakataong kumain, kailangang kunin ito; pag-abot sa dulo ng kalaban ay nagiging hari ang piyesa, at maaari nang gumalaw pabalik ang hari',
       'Panalo ka kapag wala nang piyesa ang kalaban o wala nang legal na galaw'
+    ],
+    fa: [
+      'روی مهره خودتان ضربه بزنید، سپس روی خانه برجسته مجاز؛ یک خانه مورب حرکت می‌کنید',
+      'با پریدن از روی مهره حریف و فرود در خانه خالی پشت آن آن را می‌خورید؛ اگر بتوانید پشت سر هم بپرید ادامه دهید',
+      'اگر خوردن ممکن باشد حتماً باید بخورید؛ با رسیدن به خط آخر حریف به شاه ارتقا می‌یابد و شاه می‌تواند به عقب برگردد',
+      'اگر حریف مهره‌ای نداشته باشد یا مهره‌ای برای حرکت نداشته باشد، شما برنده هستید'
+    ],
+    ur: [
+      'اپنے مہرے پر ٹیپ کریں، پھر نمایاں کیے گئے جائز خانے پر — ترچھا ایک قدم چلیں',
+      'مخالف مہرے کے اوپر سے کود کر اس کے پیچھے والے خالی خانے پر جا کر اسے کھا لیں؛ لگاتار کود سکتے ہیں تو کودتے جائیں',
+      'جہاں کھانے کا موقع ہو وہاں کھانا لازمی ہے؛ مخالف کی آخری سطر پر پہنچ کر بادشاہ بن جاتے ہیں، بادشاہ پیچھے بھی چل سکتا ہے',
+      'مخالف کے پاس مہرے نہ بچیں یا کوئی چال نہ بچے تو آپ جیت گئے'
+    ],
+    he: [
+      'הקישו על כלי משלכם, ואז על משבצת מסומנת שאפשר לנוע אליה — תנועה באלכסון משבצת אחת',
+      'דלגו מעל כלי יריב אל המשבצת הריקה שמאחוריו כדי לאכול אותו; אם אפשר להמשיך לדלג — המשיכו',
+      'כשאפשר לאכול חייבים לאכול; הגיעו לשורה האחרונה של היריב כדי להפוך למלך, ומלך יכול לנוע גם אחורה',
+      'כשלמתחרה אין כלים או אין לו מהלך חוקי — ניצחתם'
     ]
   },
 
@@ -44415,6 +50403,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '24 na punto, tig-15 piraso ang bawat panig; lumalakad ang puti patungong punto 0, ang itim patungong 23',
       'Bawat turno ay naghahagis ng dalawang dice at gagalaw ng isang hakbang bawat dice; ang doubles ay nagbibigay ng apat na galaw; kapag may isang piraso ng kalaban sa pupuntahan, ipinapadala ito sa bar',
       'Kailangang makapasok sa sariling home board ang lahat ng 15 piraso bago makalabas; ang unang makapaglabas ng lahat ng 15 piraso ay panalo'
+    ],
+    fa: [
+      '۲۴ نقطه و هر طرف ۱۵ مهره؛ سفید به سمت نقطه ۰ می‌رود و سیاه به سمت نقطه ۲۳',
+      'در هر نوبت دو تاس ریخته می‌شود و به اندازه هر تاس یک قدم می‌روید؛ با تاس‌های جفت چهار قدم می‌زنید؛ اگر در مقصد ۱ مهره حریف باشد به میانه تخته برگردانده می‌شود',
+      'هر ۱۵ مهره باید اول وارد خانه داخلی خودتان شوند تا بتوانید خارجشان کنید؛ هر کس اول همه ۱۵ مهره را خارج کند برنده است'
+    ],
+    ur: [
+      '24 نقطے، ہر فریق کے 15 مہرے؛ سفید 0 نمبر کی طرف چلتا ہے، سیاہ 23 نمبر کی طرف',
+      'ہر باری دو پانسے پھینکیں، ہر پانسے کے نمبر کے مطابق ایک قدم چلیں؛ دونوں برابر ہوں تو چار قدم؛ منزل پر ایک ہی مخالف مہرہ ہو تو وہ درمیان (بار) میں واپس',
+      'تمام 15 مہرے اپنے اندرونی حصے میں پہنچنے کے بعد ہی باہر نکالے جا سکتے ہیں؛ جو پہلے اپنے تمام 15 مہرے باہر نکال دے وہ جیتا'
+    ],
+    he: [
+      '24 נקודות, ולכל צד 15 כלים; הלבנים נעות לכיוון נקודה 0 והשחורים לכיוון נקודה 23',
+      'בכל תור מטילים שתי קוביות ומזיזים צעד אחד לפי כל קובייה; דאבל מאפשר ארבעה צעדים; אם בנקודת היעד יש כלי אויב בודד, הוא נשלח אל האמצע',
+      'רק אחרי שכל 15 הכלים נכנסים ללוח הבית שלהם אפשר להוציא אותם מהלוח; מי שמוציא ראשון את כל 15 הכלים מנצח'
     ]
   },
 
@@ -44528,6 +50531,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '10×10 na board, bawat panig ay may dalawang “Amazon”; gumagalaw tulad ng reyna sa chess, pahalang, patayo, o pahilis sa kahit anong distansya, hindi makakadaan sa mga piyesa o arrow',
       'Dalawang hakbang ang bawat turno: ilipat muna ang isang Amazon sa bakanteng kahon, pagkatapos ay magpana ng arrow mula sa pinaglapagan nito papunta sa bakanteng kahon; permanenteng nahaharangan ang kahong tinamaan ng arrow',
       'Natatalo ang panig na walang legal na galaw (walang draw); ang puti ang unang gagalaw'
+    ],
+    fa: [
+      'تخته ۱۰×۱۰؛ هر طرف دو «آمازون» دارد؛ حرکت مثل ملکه شطرنج، هر فاصله در راستای افقی، عمودی یا مورب، بدون عبور از مهره یا تیر',
+      'هر نوبت دو مرحله دارد: اول یک آمازون را به خانه خالی ببرید، سپس از همان خانه تیری به یک خانه خالی بیندازید؛ خانه فرود تیر برای همیشه مسدود می‌شود',
+      'طرفی که حرکت قانونی ندارد می‌بازد (مساوی وجود ندارد)؛ شروع‌کننده سفید است'
+    ],
+    ur: [
+      '10×10 تختہ، ہر فریق کے پاس دو «ایمازن»؛ چال شطرنج کی وزیر جیسی، افقی عمودی ترچھی جتنی دور چاہے، مگر مہروں یا تیروں کے آر پار نہیں',
+      'ہر باری دو قدم: پہلے ایک ایمازن کو خالی خانے پر چلائیں، پھر اسی منزل سے ایک تیر خالی خانے پر چلائیں؛ تیر جس خانے پر گرے وہ ہمیشہ کے لیے بند',
+      'جس فریق کے پاس کوئی جائز چال نہ بچے وہ ہارتا ہے (ڈرا نہیں ہوتا)؛ پہلے چلنے والا سفید ہے'
+    ],
+    he: [
+      'לוח 10×10, ולכל צד שתי «אמזונות»; מהלך שלהן כמו מלכה בשחמט — בכל מרחק בשורה, בעמודה או באלכסון, ואסור לעבור דרך כלים או חצים',
+      'בכל תור שני שלבים: קודם מזיזים אמזונה אחת אל משבצת ריקה, ואז יורים חץ ממשבצת הנחיתה אל משבצת ריקה; המשבצת שבה נוחת החץ נחסמת לצמיתות',
+      'לצד שאין לו מהלך חוקי — הפסד (אין תיקו); הלבן מתחיל'
     ]
   },
   'breakthrough': {
@@ -44640,6 +50658,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '8×8 na board, bawat panig ay may 16 na piyesang pumupuno sa kanilang dalawang row; ang puti ay nasa ibaba, ang itim sa itaas',
       'Ang isang galaw ay isang hakbang na diretso sa harap o isang hakbang sa gilid (sa bakanteng kahon lamang); kapag may piyesa ng kalaban sa pahilis na harap, maaari itong kainin',
       'Ang sinumang piyesang makatuntong sa dulong row ng kalaban ay agad na panalo; panalo rin kapag naubos ang lahat ng piyesa ng kalaban (walang draw)'
+    ],
+    fa: [
+      'تخته ۸×۸؛ هر طرف ۱۶ مهره دارد که دو ردیف خودش را پر کرده‌اند؛ سفید پایین و سیاه بالا',
+      'یک حرکت می‌تواند یک خانه مستقیم به جلو یا یک خانه به چپ و راست باشد (فقط به خانه خالی)؛ اگر مورب جلو مهره حریف باشد می‌توانید آن را بخورید',
+      'هر مهره‌ای که به خط آخر حریف برسد فوراً برنده می‌شود؛ با خوردن همه مهره‌های حریف هم برنده می‌شوید (مساوی ندارد)'
+    ],
+    ur: [
+      '8×8 تختہ، ہر فریق کے 16 مہرے اس کی دو قطاریں بھرے ہوئے؛ سفید نیچے، سیاہ اوپر',
+      'ایک قدم سیدھا آگے یا بائیں دائیں ایک خانہ (صرف خالی خانے پر)؛ ترچھے آگے مخالف مہرہ ہو تو اسے کھا سکتے ہیں',
+      'کوئی بھی مہرہ مخالف کی آخری سطر پر پہنچ جائے تو فوراً جیت؛ مخالف کے تمام مہرے کھا لینے سے بھی جیت (ڈرا نہیں ہوتا)'
+    ],
+    he: [
+      'לוח 8×8, ולכל צד 16 כלים שממלאים את שתי השורות שלו; הלבן למטה והשחור למעלה',
+      'בצעד אחד אפשר להתקדם ישר משבצת אחת או לנוע הצידה משבצת אחת (רק אל משבצת ריקה); אם באלכסון מלפנים יש כלי אויב, אפשר לאכול אותו',
+      'כלי שמגיע לשורה האחרונה של היריב מנצח מיד; אכילת כל כלי היריב גם היא ניצחון (אין תיקו)'
     ]
   },
   'konane': {
@@ -44752,6 +50785,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 8×8 na board na punô ng salit-salit na itim at puting piyesa (32 itim + 32 puti), ang itim ang maunang gagalaw; una munang aalisin ng itim ang kahit anong itim na piyesa, tapos aalisin ng puti ang isang puting piyesang katabi ng bakanteng puwesto',
       'Pagkatapos ay salit-salit na lulukso: lulukso ang sariling piyesa nang tuwid (pataas, pababa, pakaliwa, pakanan) sa katabing piyesa ng kalaban papunta sa bakanteng kahon, at aalisin ang nalukhang piyesa; maaaring magsunod-sunod na lundag sa isang turno',
       'Natatalo ang panig na walang legal na lundag; kapag wala mang puting piyesang katabi ng bakanteng puwesto ang puti, direktang panalo ang itim'
+    ],
+    fa: [
+      'تخته ۸×۸ با مهره‌های سیاه و سفید یکی در میان پر شده (۳۲ سیاه + ۳۲ سفید)؛ سیاه اول است؛ سیاه اول هر یک مهره سیاه را برمی‌دارد و بعد سفید مهره‌ای سفید مجاور خانه خالی را برمی‌دارد',
+      'سپس به نوبت با پرش می‌خورند: مهره خود را در راستای بالا/پایین/چپ/راست از روی مهره مجاور حریف به خانه خالی ببرید و مهره پریده‌شده برداشته می‌شود؛ در یک نوبت می‌توانید پشت سر هم بپرید',
+      'هر طرفی که پرشی نداشته باشد می‌بازد؛ اگر سفید مهره سفید مجاور خانه خالی پیدا نکند، سیاه مستقیماً برنده است'
+    ],
+    ur: [
+      '8×8 تختہ سیاہ و سفید مہروں سے باری باری بھرا ہے (32 سیاہ + 32 سفید)، سیاہ پہلے؛ سیاہ پہلے کوئی بھی ایک سیاہ مہرہ اٹھا لیتا ہے، پھر سفید خالی جگہ کے ساتھ والا ایک سفید مہرہ اٹھاتا ہے',
+      'اس کے بعد باری باری کود کر کھاتے ہیں: اپنا مہرہ اوپر نیچے بائیں دائیں ساتھ والے مخالف مہرے کے اوپر سے کود کر خالی خانے پر لگائیں، جن مہروں کے اوپر سے کودے وہ اٹھ جاتے ہیں؛ ایک ہی باری میں لگاتار کئی بار کود سکتے ہیں',
+      'جس فریق کے پاس کوئی کودنے والی چال نہ بچے وہ ہارتا ہے؛ سفید کو خالی جگہ کے ساتھ والا سفید مہرہ نہ ملے تو سیاہ سیدھا جیت جاتا ہے'
+    ],
+    he: [
+      'לוח 8×8 מלא בכלים בשחור־לבן לסירוגין (32 שחורים + 32 לבנים), והשחור מתחיל; השחור מסיר כל כלי שחור אחד, ואחר כך הלבן מסיר כלי לבן אחד הסמוך למשבצת הריקה',
+      'אחר כך מדלגים ואוכלים בתורות: כלי שלכם מדלג מעל כלי יריב צמוד (למעלה, למטה, שמאלה או ימינה) אל משבצת ריקה, והכלי שמעליו דילגתם מוסר; באותו תור מותר לבצע כמה דילוגים ברצף',
+      'צד שאין לו דילוג חוקי מפסיד; אם הלבן אינו מוצא כלי לבן הסמוך למשבצת ריקה, השחור מנצח מיד'
     ]
   },
   'tafl': {
@@ -44864,6 +50912,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '11×11 na board: ang hari ay nasa gitna, pinalilibutan ng 12 puting piyesa ng tagapagtanggol ang hari, at ang 24 na itim na piyesa ng umaatake ay nakalagay sa apat na gilid',
       'Gumagalaw ang lahat ng piyesa tulad ng rook (pahalang o patayo sa kahit anong bilang ng kahon, hindi makakalundag sa ibang piyesa); pagkatapos gumalaw, kapag may piyesa ng kalabang naipit sa “aking piyesa + aking piyesa / gilid”, kinukuha ang piyesang iyon (kinukuha lamang ang hari kapag napalilibutan sa lahat ng apat na panig)',
       'Panalo ang tagapagtanggol kapag naipatong ang hari sa alinmang sulok; panalo ang umaatake kapag nakuha ang hari o wala nang legal na galaw ang tagapagtanggol'
+    ],
+    fa: [
+      'تخته ۱۱×۱۱: شاه در مرکز است، ۱۲ مهره سفید مدافع دور شاه را گرفته‌اند و ۲۴ مهره سیاه مهاجم روی چهار ضلع چیده شده‌اند',
+      'همه مهره‌ها مثل رخ حرکت می‌کنند (هر تعداد خانه افقی یا عمودی، بدون عبور از مهره دیگر)؛ پس از حرکت، اگر مهره حریف را بین «مهره خودتان + مهره خودتان یا لبه» بگیرید، آن مهره خورده می‌شود (شاه فقط وقتی از چهار طرف محاصره شود خورده می‌شود)',
+      'مدافع با رساندن شاه به هر یک از چهار گوشه برنده می‌شود؛ مهاجم با خوردن شاه یا بی‌حرکت کردن مدافع برنده می‌شود'
+    ],
+    ur: [
+      '11×11 تختہ: بادشاہ عین درمیان میں، مدافع کے 12 سفید مہرے بادشاہ کو گھیرے ہوئے، حملہ آور کے 24 سیاہ مہرے چاروں کناروں پر',
+      'تمام مہرے رتھ کی طرح چلتے ہیں (افقی یا عمودی جتنے چاہیں خانے، مہروں کے آر پار نہیں)؛ چال کے بعد اگر کسی مخالف مہرے کو «میرا مہرہ + میرا مہرہ/کنارہ» کے درمیان گھیر لیا جائے تو وہ مخالف مہرہ کھا لیا جاتا ہے (بادشاہ چاروں طرف سے گھر جانے پر ہی کھایا جاتا ہے)',
+      'مدافع بادشاہ کو چاروں کونوں میں سے کسی ایک کونے تک پہنچا دے تو جیت؛ حملہ آور بادشاہ کو کھا لے یا مدافع کی ساری چالیں بند کر دے تو جیت'
+    ],
+    he: [
+      'לוח 11×11: המלך במרכז, 12 הכלים הלבנים של המגן מקיפים את המלך, ו־24 הכלים השחורים של התוקף מסודרים על ארבע הצלעות',
+      'כל הכלים נעים כמו צריח (כל מספר משבצות בשורה או בעמודה, בלי לדלג מעל כלים); אחרי מהלך, אם אתם לוכדים כלי אויב בין הכלי שלכם לבין כלי אחר משלכם או לקצה הלוח, הכלי הזה נאכל (את המלך אוכלים רק כשהוא מוקף מכל ארבעת הצדדים)',
+      'המגן מנצח אם מזיז את המלך אל אחת מארבע הפינות; התוקף מנצח אם אוכל את המלך או מותיר למגן בלי מהלך חוקי'
     ]
   },
   'beat_track': {
@@ -44976,6 +51039,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Apat na track, ang mga nota ay nahuhulog mula sa itaas ayon sa beat; kapag umabot ang nota sa judgment line, i-tap ang button ng katumbas na track',
       'Paghusga: ang lihis na ≤30 pixel ay Perpekto (+100), ≤60 pixel ay Maganda (+60); kapag lumampas ng 60 pixel na hindi natap, itinuturing na mintis at bawas 1 buhay',
       'Nagtatapos ang laro kapag naubos ang 3 buhay; makapasa kapag nasalo ang lahat ng nota, na may bonus na puntos ayon sa natirang buhay; ang hirap ay nakakaapekto sa bilis ng paghulog at dami ng nota'
+    ],
+    fa: [
+      'چهار مسیر؛ نت‌ها با ضرب‌آهنگ از بالا می‌افتند؛ وقتی نت به خط تشخیص رسید دکمه مسیر مربوط را بزنید',
+      'تشخیص: خطای ۳۰ پیکسل یا کمتر «عالی» (۱۰۰+)، ۶۰ پیکسل یا کمتر «خوب» (۶۰+)؛ اگر ۶۰ پیکسل از خط گذشت و ضربه نزدید «از دست رفته» حساب می‌شود و ۱ جان کم می‌کند',
+      'با تمام شدن ۳ جان بازی تمام می‌شود؛ با گرفتن همه نت‌ها مرحله را رد می‌کنید و بر اساس جان‌های باقی‌مانده امتیاز اضافه می‌گیرید؛ دشواری روی سرعت سقوط و تراکم نت‌ها اثر دارد'
+    ],
+    ur: [
+      'چار پٹریاں، نوٹ تال کے ساتھ اوپر سے نیچے گرتے ہیں؛ نوٹ فیصلہ لکیر پر پہنچے تو متعلقہ پٹری کا بٹن دبائیں',
+      'فیصلہ: فرق ≤30 پکسل ہو تو پرفیکٹ (+100)، ≤60 پکسل ہو تو گڈ (+60)؛ 60 پکسل آگے نکل جائے اور ٹیپ نہ ہو تو چھوٹا شمار ہو کر 1 جان جاتی ہے',
+      '3 جانیں ختم ہونے پر کھیل ختم؛ تمام نوٹ پکڑ لیں تو لیول مکمل، اور بچی ہوئی جانوں کے حساب سے اضافی نمبر؛ مشکل گرنے کی رفتار اور نوٹوں کی گنجانیت پر اثر ڈالتی ہے'
+    ],
+    he: [
+      'ארבע מסילות, ותווים נופלים מלמעלה לפי הקצב; כשהתו מגיע לקו השיפוט הקישו על כפתור המסילה המתאימה',
+      'שיפוט: סטייה של ≤30 פיקסלים נחשבת מושלם (+100), סטייה של ≤60 פיקסלים נחשבת טוב (+60); אם התו עובר 60 פיקסלים בלי הקשה, זו החמצה שמורידה חיים אחד',
+      'המשחק נגמר כשנגמרים 3 החיים; אם תפסתם את כל התווים — עברתם את השלב, והניקוד מוגדל לפי החיים שנותרו; רמת הקושי משפיעה על מהירות הנפילה ועל צפיפות התווים'
     ]
   },
   'kalah': {
@@ -45088,6 +51166,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang board ay may 14 na hukay: ang iyong 6 na hukay sa ibaba (nasa kanang dulo ang iyong imbakan), ang 6 na hukay ng kalaban sa itaas (nasa kaliwang dulo ang kanilang imbakan); 4 na bato bawat hukay sa simula, at ikaw ang maunang gagalaw',
       'Pumili ng isa sa iyong walang-lamang hukay at ipamahagi ang mga bato nang isa-isa paikot sa bawat hukay (lalaktawan ang imbakan ng kalaban); kapag napunta sa iyong imbakan ang huling bato, muli kang gagalaw; kapag napunta ito sa bakanteng hukay mo at may laman ang katapat na hukay, kunin ang pareho papunta sa iyong imbakan',
       'Nagtatapos ang laro kapag walang laman ang anim na hukay ng isang panig; ang natirang bato ay mapupunta sa imbakan ng bawat isa; panalo ang may mas maraming bato sa imbakan (tabla kapag pantay)'
+    ],
+    fa: [
+      'تخته ۱۴ چاله دارد: پایین ۶ چاله شما (انبارتان در انتهای راست) و بالا ۶ چاله حریف (انبار حریف در انتهای چپ)؛ شروع با ۴ سنگ در هر چاله و شما اول بازی می‌کنید',
+      'یکی از چاله‌های غیرخالی خودتان را انتخاب کنید و سنگ‌ها را ساعت‌گرد چاله به چاله بپاشید (یک سنگ در هر چاله، از انبار حریف می‌گذرید)؛ اگر آخرین سنگ در انبار خودتان بیفتد یک نوبت دیگر می‌گیرید؛ اگر در چاله خالی خودتان بیفتد و چاله روبه‌رو خالی نباشد، هر دو را در انبار خودتان جمع می‌کنید',
+      'وقتی هر شش چاله یک طرف خالی شد بازی تمام می‌شود و سنگ‌های باقی‌مانده به انبار هر کس می‌رسد؛ طرفی که در انبارش سنگ بیشتری دارد برنده است (برابر یعنی مساوی)'
+    ],
+    ur: [
+      'تختے کے 14 خانے: نیچے آپ کے 6 گڑھے (دائیں سرے پر آپ کا ذخیرہ)، اوپر مخالف کے 6 گڑھے (بائیں سرے پر مخالف کا ذخیرہ)؛ شروع میں ہر گڑھے میں 4 پتھر، پہلے آپ چلتے ہیں',
+      'اپنا کوئی غیر خالی گڑھا چنیں اور پتھر گھڑی کی سمت ایک ایک کر کے ہر گڑھے میں ڈالیں (مخالف کے ذخیرے کو چھوڑ کر)؛ آخری پتھر اپنے ذخیرے میں پڑے تو ایک اور باری؛ اپنے خالی گڑھے میں پڑے اور بالکل سامنے والا گڑھا غیر خالی ہو تو دونوں کے پتھر اپنے ذخیرے میں ڈال لیں',
+      'کسی ایک فریق کے چھ گڑھے خالی ہو جائیں تو کھیل ختم، باقی پتھر اپنے اپنے ذخیرے میں؛ جس کے ذخیرے میں پتھر زیادہ وہ جیتا (برابر ہوں تو ڈرا)'
+    ],
+    he: [
+      'לוח עם 14 בורות: למטה 6 הבורות שלכם (ובקצה הימני המחסן שלכם), למעלה 6 הבורות של היריב (ובקצה השמאלי המחסן שלו); בתחילת המשחק יש 4 אבנים בכל בור, ואתם מתחילים',
+      'בחרו בור לא ריק משלכם וזרעו אבן אחת בכל בור לפי כיוון השעון (תוך דילוג על המחסן של היריב); אם האבן האחרונה נופלת במחסן שלכם — מקבלים תור נוסף; אם היא נופלת בבור ריק משלכם והבור שממול אינו ריק, אספו את שתי קבוצות האבנים אל המחסן שלכם',
+      'המשחק נגמר כשכל ששת הבורות של צד אחד מתרוקנים; האבנים שנותרו עוברות למחסנים של בעליהן; מי שיש לו יותר אבנים במחסן מנצח (שוויון — תיקו)'
     ]
   },
   'abalone': {
@@ -45200,6 +51293,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hexagonal na board na may 61 na kahon; ikaw ang itim (14 na piyesa sa ibaba) at maunang gagalaw, ang kompyuter ang puti (14 na piyesa sa itaas)',
       'Bawat galaw, ilipat ang isa sa iyong piyesa (sa alinman sa 6 na katabing kahon), o itulak pasulong nang 1 kahon ang 2–3 sariling piyesang nakahanay sa isang tuwid na linya; kapag bumangga sa kalaban, matutulak lamang kapag mas marami ang iyo (mas marami ang nakakatulak sa mas kaunti), at kapag ang huling natulak na piyesa ng kalaban ay lumampas sa gilid ng board, tinatanggal ito',
       'Panalo ka kapag naitulak mo ang 6 na piyesa ng kalaban palabas ng board; kapag may 80 magkakasunod na galaw ng dalawang panig na walang natanggal, tabla'
+    ],
+    fa: [
+      'تخته شش‌ضلعی با ۶۱ خانه؛ شما سیاه دارید (۱۴ مهره در پایین) و اول حرکت می‌کنید، رایانه سفید دارد (۱۴ مهره در بالا)',
+      'در هر نوبت یکی از مهره‌های خود را یک خانه حرکت دهید (به یکی از ۶ خانه مجاور)، یا ۲ تا ۳ مهره خود را که در یک خط راست ایستاده‌اند یک خانه در امتداد همان خط هل دهید؛ در برخورد با حریف فقط وقتی می‌توانید هل دهید که تعداد مهره‌های شما بیشتر باشد (اکثریت اقلیت را هل می‌دهد) و اگر آخرین مهره هل‌شده حریف پشت لبه تخته باشد از تخته بیرون انداخته می‌شود',
+      'با بیرون انداختن ۶ مهره حریف از تخته برنده می‌شوید؛ اگر ۸۰ حرکت متوالی از هر دو طرف بدون بیرون انداختن بگذرد مساوی است'
+    ],
+    ur: [
+      'چھ کونوں والا تختہ 61 خانوں کا؛ آپ سیاہ (نیچے 14 مہرے) سے پہلے چلتے ہیں، کمپیوٹر سفید (اوپر 14 مہرے) چلاتا ہے',
+      'ہر باری اپنا 1 مہرہ چلائیں (6 ملحقہ خانوں میں سے کسی پر)، یا سیدھی لائن میں لگے اپنے 2–3 مہروں کو اسی لائن میں ایک خانہ آگے دھکیلیں؛ مخالف سے ٹکراؤ پر جب آپ کی تعداد زیادہ ہو تب ہی دھکیل سکتے ہیں (زیادہ کم کو دھکیلتا ہے)، مخالف کا آخری دھکیلا گیا مہرہ اگر تختے سے باہر نکل جائے تو تختے سے ہٹ جاتا ہے',
+      'پہلے مخالف کے 6 مہرے تختے سے باہر نکال دیں تو جیت؛ دونوں کے مسلسل 80 ہاتھ میں کوئی مہرہ باہر نہ نکلے تو برابر'
+    ],
+    he: [
+      'לוח משושה עם 61 משבצות; אתם משחקים בשחור (14 כלים בתחתית) ומתחילים, והמחשב משחק בלבן (14 כלים למעלה)',
+      'בכל תור מזיזים כלי אחד משלכם (אל כל אחת מ־6 המשבצות הסמוכות), או דוחפים שורה ישרה של 2 עד 3 כלים משלכם צעד אחד קדימה לאורך השורה; כשפוגשים יריב אפשר לדחוף רק אם יש לכם יותר כלים ממנו (רוב דוחף מיעוט), ואם הכלי האחרון של היריב שנדחף נמצא מחוץ לגבול הלוח — הוא מועף מהלוח',
+      'מנצחים כשמדיחים מהלוח 6 כלים של היריב; אם עוברים 80 תורים רצופים של שני הצדדים בלי שום הדחה — תיקו'
     ]
   },
   'domineering': {
@@ -45312,6 +51420,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '8×8 na board; ikaw ang may patayong domino at maunang gagalaw (bawat isa ay sumasakop sa dalawang magkatabing kahon nang patayo), ang kompyuter ang may pahalang na domino (sumasakop sa dalawang magkatabing kahon nang pahalang)',
       'Salit-salit na i-tap ang dalawang kahon para ilagay ang sariling domino: i-tap muna ang unang kahon, tapos ang katabing ikalawang kahon; hindi na magagamit ang occupied na kahon, at hindi maaaring laktawan ang turno',
       'Kapag dumating ang turno mo at wala nang mapapatong na patayong domino, matatalo ka (walang tabla); kapag wala nang mapapatong na pahalang na domino ang kompyuter, panalo ka'
+    ],
+    fa: [
+      'تخته ۸×۸؛ شما دومینوهای عمودی را اول می‌گذارید (هر قطعه دو خانه عمودی مجاور را می‌گیرد) و رایانه دومینوهای افقی را (هر قطعه دو خانه افقی مجاور)',
+      'به نوبت با ضربه زدن روی دو خانه دومینوی خود را بگذارید: اول خانه اول، سپس خانه مجاور دوم؛ خانه‌های اشغال‌شده قابل استفاده نیستند و نمی‌توانید نوبت را رد کنید',
+      'اگر در نوبت شما هیچ دومینوی عمودی برای گذاشتن نباشد می‌بازید (مساوی ندارد)؛ اگر رایانه دومینوی افقی برای گذاشتن نداشته باشد شما برنده هستید'
+    ],
+    ur: [
+      '8×8 تختہ؛ آپ عمودی ڈومینو سے پہلے چلتے ہیں (ہر ڈومینو اوپر نیچے کے دو ملحقہ خانے گھیرتا ہے)، کمپیوٹر افقی ڈومینو چلاتا ہے (ہر ڈومینو بائیں دائیں کے دو ملحقہ خانے)',
+      'باری باری دو خانوں پر ٹیپ کر کے اپنا ڈومینو رکھیں: پہلے پہلے خانے پر، پھر ملحقہ دوسرے خانے پر؛ بھرے ہوئے خانوں میں نہیں رکھ سکتے، باری چھوڑ نہیں سکتے',
+      'جب آپ کی باری آئے اور کوئی عمودی ڈومینو نہ رکھ سکیں تو آپ ہار جاتے ہیں (ڈرا نہیں)؛ کمپیوٹر کے پاس کوئی افقی ڈومینو نہ بچے تو آپ جیت گئے'
+    ],
+    he: [
+      'לוח 8×8; אתם משחקים בדומינו אנכי ומתחילים (כל אריח תופס שתי משבצות צמודות למעלה־למטה), והמחשב משחק בדומינו אופקי (כל אריח תופס שתי משבצות צמודות משמאל־לימין)',
+      'בתורות מניחים את הדומינו על ידי הקשה על שתי משבצות: קודם הקישו על המשבצת הראשונה, ואחר כך על משבצת סמוכה שנייה; משבצות תפוסות אינן זמינות, ואין לדלג על תור',
+      'אם בתורכם אין שום דומינו אנכי שאפשר להניח — הפסדתם (אין תיקו); אם למחשב אין דומינו אופקי שאפשר להניח — ניצחתם'
     ]
   },
   'chomp': {
@@ -45424,6 +51547,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Isang 8×8 na parisukat na tsokolate, at ang piraso sa kaliwang itaas ay lason; ikaw ang maunang gagalaw at salit-salit na kakain ng mga normal na piraso',
       'Bawat galaw, i-tap ang isang hindi pa nakakaing piraso: ito, ang lahat ng piraso sa kanan nito sa parehong row, at ang lahat ng piraso sa ilalim nito sa mga kolumnang hindi mas naiwan kaysa rito ay sabay na kinakain (ang natitirang hugis ay laging nakadikit sa kaliwang itaas na sulok)',
       'Ang makakain ng lasong piraso ay matatalo; kapag dumating ang turno mo at lasong piraso na lamang ang natitira, matatalo ka'
+    ],
+    fa: [
+      'شکلات مربعی ۸×۸ که قطعه بالا-چپ آن سمی است؛ شما اول شروع می‌کنید و به نوبت قطعه‌های معمولی را می‌خورید',
+      'هر بار روی یک قطعه نخورده ضربه بزنید: خودش، همه قطعه‌های سمت راست آن در همان سطر و همه قطعه‌های زیر آن در ستون‌های مساوی یا راست‌تر با هم خورده می‌شوند (شکل باقی‌مانده همیشه به گوشه بالا-چپ چسبیده می‌ماند)',
+      'هر کس قطعه سمی را بخورد می‌بازد؛ وقتی نوبت کسی فقط قطعه سمی مانده باشد، او باخته است'
+    ],
+    ur: [
+      '8×8 مربع چاکلیٹ، اوپر بائیں کونا زہریلا ٹکڑا ہے؛ آپ پہلے چلتے ہیں، باری باری عام ٹکڑے کھاتے ہیں',
+      'ہر بار کسی نہ کھائے گئے ٹکڑے پر ٹیپ کریں: وہ خود، اسی قطار میں اس کے دائیں طرف کے تمام ٹکڑے، اور اس کے نیچے ان کالموں کے تمام ٹکڑے جو اس سے پہلے نہیں ہیں، سب ساتھ کھا لیے جاتے ہیں (بچی ہوئی شکل ہمیشہ اوپر بائیں کونے سے چپکی رہتی ہے)',
+      'جو زہریلا ٹکڑا کھا لے وہ ہار جاتا ہے؛ جب کسی کی باری آئے اور صرف زہریلا ٹکڑا ہی بچا ہو تو وہ ہار جاتا ہے'
+    ],
+    he: [
+      'שוקולד מרובע בגודל 8×8, והמשבצת השמאלית העליונה היא המשבצת המורעלת; אתם מתחילים ואוכלים משבצות רגילות בתורות',
+      'בכל פעם הקישו על משבצת שלא נאכלה: היא עצמה, כל המשבצות מימינה באותה שורה, וכל המשבצות שמתחתיה בעמודות שלא קודמות לה — כולן נאכלות יחד (הצורה שנשארת תמיד צמודה לפינה השמאלית העליונה)',
+      'מי שאוכל את המשבצת המורעלת מפסיד; כשמגיע התור שלכם ורק המשבצת המורעלת נשארת — הפסדתם'
     ]
   },
   'yahtzee': {
@@ -45536,6 +51674,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bawat turno ay hanggang 3 beses na paghagis ng dice: unang hagis ng 5 dice, pagkatapos ay maaaring i-tap ang dice para “itago” (nagiging lila), at i-tap ang “Ihagis” para ihagis muli ang hindi naitago',
       'Pagkatapos ng paghagis (o kapag maagang nagpasya na tumigil), punan ang isang bakanteng kahon sa scorecard: ang itaas na seksyon na “Isa–Anim” ay nagtatala ng kabuuan ng dice na may ganoong numero; kapag ang kabuuan ng itaas na seksyon ay ≥63, may karagdagang 35 puntos',
       'Sa ibabang seksyon: tatlo/apat na magkakapareho ay may kabuuan ng 5 dice kapag 3 o 4 ang magkakapareho; full house (3+2) 25; maliit na straight 30; malaking straight 40; yahtzee (5 magkakapareho) 50; chance = kabuuan ng 5 dice; walang puntos (0) ang hindi natupad na kahon; kapag napunan na ng dalawang panig ang 13 kahon, panalo ang may mas mataas na kabuuan'
+    ],
+    fa: [
+      'هر دور حداکثر ۳ بار تاس: بار اول ۵ تاس بریزید؛ بعد با ضربه زدن روی تاس‌ها آن‌ها را «نگه دارید» (بنفش می‌شوند) و با «تاس بریز» فقط تاس‌های نگه‌نداشته دوباره ریخته می‌شوند',
+      'پس از ریختن (یا اگر زودتر تصمیم گرفتید نریزید) یکی از خانه‌های خالی برگه امتیاز را بزنید: بخش بالا «یک تا شش» مجموع تاس‌های همان عدد را ثبت می‌کند؛ اگر جمع بخش بالا ≥۶۳ باشد ۳۵ امتیاز جایزه اضافه می‌گیرید',
+      'بخش پایین: سه‌تایی/چهارتایی اگر ۳ یا ۴ تاس یکسان باشد مجموع ۵ تاس را ثبت می‌کند؛ فول هاوس (۳+۲) ۲۵؛ استریت کوچک ۳۰؛ استریت بزرگ ۴۰؛ یاتزی (۵ تاس یکسان) ۵۰؛ شانس مجموع ۵ تاس را ثبت می‌کند؛ خانه‌هایی که شرطشان برقرار نیست ۰ امتیاز؛ پس از پر شدن هر ۱۳ خانه هر دو طرف، طرف با مجموع بیشتر برنده است'
+    ],
+    ur: [
+      'ہر راؤنڈ میں زیادہ سے زیادہ 3 بار پانسے: پہلی بار 5 پانسے، پھر پانسوں پر ٹیپ کر کے «رکھیں» (جامنی ہو جاتے ہیں)، پھر «پانسہ پھینکیں» دبا کر صرف نہ رکھے ہوئے دوبارہ پھینکیں',
+      'پھینکنے کے بعد (یا پہلے ہی رک جانے کا فیصلہ کر لیں) اسکور کارڈ کا کوئی خالی خانہ بھریں: اوپر والے حصے میں «ایک سے چھ» میں اس نمبر والے پانسوں کا مجموعہ لکھیں، اوپر والے حصے کا کل ≥63 ہو تو اضافی 35 نمبر',
+      'نیچے والا حصہ: تھری یا فور آف اے کنڈ میں 3 یا 4 ایک جیسے ہوں تو پانچوں کا مجموعہ؛ فل ہاؤس (3+2) 25 نمبر؛ سمال سٹریٹ 30؛ لارج سٹریٹ 40؛ یاٹزی (پانچوں ایک جیسے) 50؛ چانس میں پانچوں کا مجموعہ؛ شرط پوری نہ ہو تو 0 نمبر؛ دونوں کے 13 خانے بھر جائیں تو کل اسکور زیادہ والا جیتا'
+    ],
+    he: [
+      'בכל תור אפשר להטיל קוביות עד 3 פעמים: בהטלה הראשונה מטילים 5 קוביות, אחר כך אפשר להקיש על קוביות כדי «לשמור» אותן (הן נצבעות סגול), ואז להקיש על «הטל» כדי להטיל מחדש רק את אלה שלא נשמרו',
+      'אחרי ההטלה (או אם החלטתם להפסיק מוקדם) הקישו על משבצת ריקה בטבלת הניקוד: בחלק העליון «אחד עד שש» רושמים את סכום הקוביות שמראות את אותו מספר; אם סכום החלק העליון ≥63 מקבלים בונוס של 35 נקודות',
+      'החלק התחתון: שלישייה/רביעייה — אם 3 או 4 קוביות זהות, רושמים את סכום כל 5 הקוביות; בית מלא (3+2) 25 נקודות; רצף קטן 30; רצף גדול 40; יאצי (5 זהות) 50; מזל — סכום כל 5 הקוביות; משבצת שלא מתקיימת בה התנאי מקבלת 0; אחרי ששני הצדדים ממלאים 13 משבצות, מי שהניקוד הכולל שלו גבוה יותר מנצח'
     ]
   },
   'crazy_eights': {
@@ -45648,6 +51801,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '52 na baraha, tig-5 ang simula ng bawat isa, at may ibinukang isang top card mula sa deck; sa turno mo, maglabas ng barahang kapareho ng suit o rank ng top card',
       'Ang 8 ay wild: maaaring ilabas anumang oras, at ang naglabas nito ay pipili ng susunod na suit na dapat sundan; kapag wala kang mailalabas, i-tap ang “Bumunot” para bumunot ng 1 baraha, at pagkatapos ay matatapos ang turno mo (kapag naubos ang deck, haluin muli ang discard pile maliban sa top card)',
       'Ang unang makaubos ng baraha sa kamay ang panalo (ikaw o ang kompyuter)'
+    ],
+    fa: [
+      '۵۲ کارت؛ هر کس ۵ کارت برمی‌دارد و یک کارت از دسته رو می‌شود؛ در نوبت شما کارتی هم‌خال یا هم‌عدد با کارت رو بازی کنید',
+      '۸ کارت ژوکر است: هر زمان می‌توانید بازی کنید و بازیکن خال بعدی را تعیین می‌کند؛ اگر کارت قابل بازی نداشتید «برداشت» را بزنید تا ۱ کارت بردارید و نوبتتان تمام می‌شود (اگر دسته خالی شد، کارت‌های دورریخته به‌جز کارت رو دوباره بُر می‌خورند)',
+      'هر کس اول کارت‌های دستش را تمام کند برنده است (شما یا رایانه)'
+    ],
+    ur: [
+      '52 پتوں کا ڈیک، ہر ایک کے ہاتھ میں 5 پتے، ڈھیر سے ایک پتہ کھلا رکھا جاتا ہے؛ آپ کی باری میں اوپر والے پتے کے ہم رنگ یا ہم نمبر کا پتہ چلائیں',
+      '8 وائلڈ کارڈ ہے: کسی بھی وقت چل سکتے ہیں، چلنے والا اگلا رنگ مقرر کرتا ہے؛ کوئی پتہ نہ چلے تو «پتہ اٹھائیں» پر ٹیپ کر کے 1 پتہ لیں، پتے کے بعد یہ باری ختم (ڈھیر خالی ہو تو اوپر والے پتے کے سوا پھینکے ہوئے پتے واپس شفل)',
+      'جو پہلے ہاتھ خالی کرے وہ جیتا (آپ یا کمپیوٹر)'
+    ],
+    he: [
+      '52 קלפים, לכל שחקן 5 קלפים בהתחלה, וקלף אחד מהחפיסה נחשף כקלף העליון; בתורכם הניחו קלף מאותה חליפה או מאותה דרגה כמו הקלף העליון',
+      '8 הוא קלף פרא: אפשר להניח אותו בכל רגע, ומי שמניח אותו קובע את החליפה שחייבים להתאים אליה בתור הבא; אם אין לכם קלף מתאים הקישו על «משוך» ומשכו קלף אחד, ואז התור שלכם נגמר (אם החפיסה מתרוקנת, מערבבים מחדש את ערימת ההשלכות מלבד הקלף העליון)',
+      'מי שמסיים ראשון את כל הקלפים בידו מנצח (אתם או המחשב)'
     ]
   },
   'go_fish': {
@@ -45760,6 +51928,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '52 na baraha, tig-7 ang simula ng bawat isa, at ang natitira ang draw pile; kapag may 4 na baraha kang magkakapareho ng rank sa kamay, agad na nabubuo ang isang “aklat”',
       'Sa turno mo, pumili ng isang baraha sa kamay mo at itanong sa kalaban kung mayroon silang ganoong rank: kapag mayroon, ibibigay nila lahat sa iyo at magtatanong ka pa ulit; kapag wala, bumunot ng 1 baraha sa pile, at kung kapareho ito ng itinanong na rank ay maaari kang magtanong pa ulit, kung hindi ay turno na ng kalaban',
       'Kapag turno na ng isang panig ngunit wala silang baraha sa kamay, bumunot muna ng 1; kapag pati ang draw pile ay wala nang laman, matatapos ang laro; panalo ang may mas maraming aklat (apat na magkakaparehong rank), at tabla kapag pantay'
+    ],
+    fa: [
+      '۵۲ کارت؛ هر کس ۷ کارت برمی‌دارد و بقیه دسته برداشت است؛ اگر ۴ کارت هم‌عدد در دست داشته باشید فوراً خودکار یک «کتاب» می‌سازند',
+      'در نوبت شما روی یک کارت دستتان ضربه بزنید و از حریف بپرسید آیا آن عدد را دارد: اگر داشت همه را به شما می‌دهد و ادامه می‌دهید؛ اگر نداشت ۱ کارت از دسته بردارید، اگر همان عدد پرسیده‌شده بود ادامه دهید وگرنه نوبت به حریف می‌رسد',
+      'اگر نوبت کسی باشد و دستش خالی باشد اول ۱ کارت برمی‌دارد؛ اگر دسته هم خالی باشد بازی تمام می‌شود؛ هر کس کتاب‌های بیشتری (چهار کارت هم‌عدد) داشته باشد برنده است و برابر یعنی مساوی'
+    ],
+    ur: [
+      '52 پتوں کے ڈیک سے ہر ایک کو 7 پتے، باقی ڈھیر؛ ہاتھ میں ایک ہی نمبر کے 4 پتے مکمل ہوتے ہی خودبخود ایک «کتاب» بن جاتی ہے',
+      'آپ کی باری میں ہاتھ کے ایک پتے پر ٹیپ کریں اور مخالف سے پوچھیں کہ اس نمبر کا پتہ ہے کیا: ہو تو وہ سب آپ کو دے دے گا اور آپ پھر پوچھ سکتے ہیں؛ نہ ہو تو ڈھیر سے 1 پتہ لیں، اگر وہی نمبر نکلے تو پھر پوچھ سکتے ہیں، ورنہ باری مخالف کی',
+      'جس کی باری آئے اور ہاتھ خالی ہو وہ پہلے 1 پتہ اٹھائے؛ ڈھیر بھی خالی ہو تو کھیل ختم، جس کی «کتابیں» (ایک نمبر کے چار پتے) زیادہ وہ جیتا، برابر ہوں تو ڈرا'
+    ],
+    he: [
+      'מחלקים 7 קלפים מחפיסת 52 לכל שחקן, והשאר מהווים חפיסת משיכה; ברגע שיש בידכם 4 קלפים מאותה דרגה, הם מיד יוצרים «ספר»',
+      'בתורכם הקישו על קלף בידכם ושאלו את היריב אם יש לו את הדרגה הזאת: אם יש, הוא מוסר לכם את כולם ואתם ממשיכים לשאול; אם אין, אתם מושכים קלף אחד מהחפיסה, ואם הוא מהדרגה ששאלתם אפשר להמשיך לשאול, אחרת התור עובר ליריב',
+      'אם מגיע תורכם ואין לכם קלפים ביד, משכו קלף אחד קודם; אם גם חפיסת המשיכה ריקה, המשחק נגמר; מי שיש לו יותר «ספרים» (רביעיות של אותה דרגה) מנצח, ושוויון הוא תיקו'
     ]
   },
   'old_maid': {
@@ -45872,6 +52055,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '53 na baraha (52 standard + 1 joker 🃏), 27 ang simula ng manlalaro at 26 ang sa kompyuter; pagkatapos ng pamimigay, awtomatikong itinatapon ang lahat ng pares na magkakapareho ng rank sa kamay (kahit anong suit)',
       'Sa turno mo, i-tap ang isang nakabaliktad na baraha ng kalaban para bunutin: kapag kapareho ng rank ng isang baraha sa kamay mo, agad na itatapon ang pares at bubunot ka ulit; kapag hindi, turno na ng kalaban',
       'Ang unang makaubos ng baraha sa kamay ang panalo (ang huling natitirang baraha ng kalaban ay ang joker na “pagong”)'
+    ],
+    fa: [
+      '۵۳ کارت (۵۲ کارت استاندارد + ۱ ژوکر 🃏)؛ بازیکن ۲۷ کارت و رایانه ۲۶ کارت می‌گیرد؛ پس از پخش، همه جفت‌های هم‌عدد دست (بدون توجه به خال) خودکار دور ریخته می‌شوند',
+      'در نوبت شما روی یک کارت پشت حریف ضربه بزنید و آن را بردارید: اگر کارت برداشته‌شده با یکی از کارت‌های دستتان هم‌عدد بود، فوراً جفت را کنار بگذارید و ادامه دهید؛ اگر جفت نشد نوبت به حریف می‌رسد',
+      'هر کس اول کارت‌های دستش را تمام کند برنده است (آخرین کارتی که برای حریف می‌ماند همان ژوکر «لاک‌پشت» است)'
+    ],
+    ur: [
+      '53 پتے (52 معیاری پتے + 1 جوکر 🃏)، کھلاڑی کے پاس 27، کمپیوٹر کے پاس 26؛ بانٹنے کے بعد ہاتھ میں موجود ہم نمبر کے تمام جوڑے خودبخود پھینک دیے جاتے ہیں (رنگ سے قطع نظر)',
+      'آپ کی باری میں مخالف کے کسی پوشیدہ پتے پر ٹیپ کر کے کھینچیں: کھینچا پتہ اگر ہاتھ کے کسی پتے کے ہم نمبر ہو تو فوراً جوڑا بنا کر پھینک دیں اور پھر کھینچیں؛ جوڑا نہ بنے تو باری مخالف کی',
+      'جو پہلے ہاتھ خالی کرے وہ جیتا (مخالف کا آخری بچا ہوا پتہ ہی جوکر «کچھوا» ہوتا ہے)'
+    ],
+    he: [
+      '53 קלפים (52 קלפים רגילים + ג\'וקר 🃏 אחד); לשחקן 27 קלפים ולמחשב 26; אחרי החלוקה מוציאים אוטומטית את כל הזוגות של אותה דרגה ביד (בלי קשר לחליפה)',
+      'בתורכם הקישו על קלף הפוך אחד של היריב כדי למשוך אותו: אם הקלף שהומשך זהה בדרגה לאחד הקלפים בידכם, מיד מזווגים ומניחים את הזוג וממשיכים למשוך; אם לא — התור עובר ליריב',
+      'מי שמסיים ראשון את כל הקלפים בידו מנצח (הקלף האחרון שנשאר ליריב הוא הג\'וקר, «הצב»)'
     ]
   },
   'farkle': {
@@ -45984,6 +52182,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bawat turno ay maghagis muna ng 6 na dice; pumili ng set na may puntos: isang 1=100, isang 5=50; tatlong magkakapareho 200-600 (tatlong 1 = 300); apat/lima/anim na magkakapareho 1000/2000/3000; straight 1-6 sa isang hagis 1500; tatlong pares 1500',
       'Pagkatapos pumili, maaari kang “tumigil at magtala” (kabuuan ng naipon sa turno + napili ang idadagdag sa puntos, tapos ang turno) o “i-lock at ihagis muli” (ihahagis muli ang hindi naka-lock na dice; kapag lahat ay naka-lock, ihahagis muli ang lahat ng 6); kapag walang puntos na kombinasyon ang bagong hagis, “sumabog” ka at mawawala ang naipon sa turno',
       'Panalo ang unang makakaabot sa 5000 puntos (tinitingnan kapag tumigil at nagtala sa sariling turno)'
+    ],
+    fa: [
+      'هر دور اول ۶ تاس ریخته می‌شود؛ یک گروه امتیازآور انتخاب کنید: تک ۱ برابر ۱۰۰، تک ۵ برابر ۵۰؛ سه تاس یکسان ۲۰۰ تا ۶۰۰ (سه ۱ برابر ۳۰۰)؛ چهار/پنج/شش تاس یکسان ۱۰۰۰/۲۰۰۰/۳۰۰۰؛ استریت ۱ تا ۶ در یک ریخت ۱۵۰۰؛ سه جفت ۱۵۰۰',
+      'پس از انتخاب می‌توانید «نگه دار و ثبت کن» (مجموع انباشته این دور + انتخاب فعلی به امتیاز اضافه می‌شود و دور تمام است) یا «قفل کن و دوباره بریز» (تاس‌های قفل‌نشده دوباره ریخته می‌شوند؛ اگر همه قفل شده باشند هر ۶ تاس دوباره ریخته می‌شوند)؛ اگر ریختن جدید هیچ ترکیب امتیازآوری نداشته باشد «سوخته» و مجموع این دور از بین می‌رود',
+      'هر کس اول مجموع امتیازش به ۵۰۰۰ برسد برنده است (هنگام ثبت در نوبت خودش بررسی می‌شود)'
+    ],
+    ur: [
+      'ہر راؤنڈ میں پہلے 6 پانسے: نمبر دینے والا مجموعہ چنیں: اکیلا 1 = 100، اکیلا 5 = 50؛ ایک ہی نمبر کے تین 200-600 (تین ایک = 300)؛ چار/پانچ/چھ ایک جیسے 1000/2000/3000؛ ایک ہی پھینک میں 1-6 سٹریٹ 1500؛ تین جوڑے 1500',
+      'چنے ہوئے مجموعے پر «رک کر اسکور لکھیں» (اس راؤنڈ کا جمع + موجودہ انتخاب کل اسکور میں، راؤنڈ ختم) یا «لاک کر کے دوبارہ پھینکیں» (نہ لاک ہوئے پانسے دوبارہ؛ سب لاک ہوں تو 6 پانسے دوبارہ)؛ نئی پھینک میں کوئی اسکور والا مجموعہ نہ نکلے تو «پھٹ» گئے، اس راؤنڈ کا جمع ضائع',
+      'جو پہلے کل اسکور 5000 تک پہنچا دے وہ جیتا (اپنی باری میں رک کر اسکور لکھتے وقت فیصلہ ہوتا ہے)'
+    ],
+    he: [
+      'בכל תור מטילים תחילה 6 קוביות; בוחרים קבוצת קוביות שמזכה בניקוד: 1 בודד = 100, 5 בודד = 50; שלוש קוביות זהות = 200 עד 600 (שלושה 1 = 300); ארבע/חמש/שש קוביות זהות = 1000/2000/3000; רצף 1 עד 6 בהטלה אחת = 1500; שלושה זוגות = 1500',
+      'אחרי הבחירה אפשר «לשמור ולסכם» (סכום התור המצטבר + הנבחרים נוסף לניקוד הכולל, התור נגמר) או «לנעול ולהטיל שוב» (הקוביות שלא נעולות מוטלות מחדש; אם הכול נעול, מטילים מחדש את כל 6); אם בהטלה החדשה אין שום צירוף שמזכה בניקוד — «התפוצצתם» וסכום התור המצטבר מתבטל',
+      'מי שמגיע ראשון לסך כולל של 5000 נקודות מנצח (הבדיקה נעשית כששומרים ומסכמים בתור שלכם)'
     ]
   },
   'toadfrog': {
@@ -46096,6 +52309,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sa simula: T…T _ F…F (T=toad, F=frog, isang bakanteng puwesto sa gitna); layunin na magpalitan nang buo ang dalawang panig: F…F _ T…T',
       'I-tap ang isang piyesa: kapag iisa lamang ang legal na galaw, kusang gagalaw ito; kapag dalawa, i-tap ang niliwanag na bakanteng puwesto. Ang toad ay pakanan lamang, ang frog ay pakaliwa lamang; maaari silang dumulas sa katabing bakanteng puwesto o lumukso sa isang katabing piyesa ng kalaban papunta sa bakanteng puwesto (bawal lumukso sa kaparehong uri)',
       'Ang pinakamainam na bilang ng galaw sa bawat antas ay “(mga pares)² + 2×(mga pares)”: 2 pares = 8, 3 = 15, 4 = 24, 5 = 35. Ang “Pahiwatig” ay gumagamit ng BFS para sabihin ang pinakamababang galaw na natitira at i-highlight ang susunod; maaaring magbalik ang “I-undo” (hindi na ito maaari pagkatapos matapos)'
+    ],
+    fa: [
+      'شروع: T...T _ F...F (T = وزغ، F = قورباغه، فقط یک خانه خالی در وسط)؛ هدف کاملاً عوض کردن دو طرف است: F...F _ T...T',
+      'روی یک مهره ضربه بزنید: اگر فقط یک حرکت ممکن باشد خودکار می‌رود؛ اگر دو حرکت باشد روی خانه خالی برجسته ضربه بزنید. وزغ‌ها فقط به راست و قورباغه‌ها فقط به چپ می‌روند؛ می‌توانند به خانه خالی مجاور بلغزند یا از روی یک مهره حریف مجاور به خانه خالی بپرند (از روی هم‌جنس نمی‌توانند بپرند)',
+      'حرکت‌های بهینه هر مرحله برابر n² + 2n است که n تعداد جفت‌هاست: ۲ جفت ۸ حرکت، ۳ جفت ۱۵ حرکت، ۴ جفت ۲۴ حرکت و ۵ جفت ۳۵ حرکت. «راهنما» با BFS می‌گوید حداقل چند حرکت مانده و حرکت بعدی را برجسته می‌کند؛ با «واگرد» می‌توانید برگردید (پس از اتمام قابل واگرد نیست)'
+    ],
+    ur: [
+      'آغاز: T…T _ F…F (T = ٹوڈ، F = مینڈک، درمیان میں صرف ایک خالی جگہ)؛ مقصد دونوں اطراف کو مکمل بدل دینا: F…F _ T…T',
+      'کسی مہرے پر ٹیپ کریں: اگر صرف ایک جائز چال ہو تو وہ خود چل پڑتا ہے؛ دو چالیں ہوں تو نمایاں خالی جگہ پر ٹیپ کریں۔ ٹوڈ صرف دائیں، مینڈک صرف بائیں؛ ملحقہ خالی جگہ میں سرک سکتے ہیں، یا ساتھ والے ایک مخالف مہرے کے اوپر سے کود کر خالی جگہ پر (ہم جنس کے اوپر سے نہیں)',
+      'ہر لیول کے بہترین قدم «جوڑوں کی تعداد² + 2×جوڑوں کی تعداد» ہیں: 2 جوڑے 8 قدم، 3 جوڑے 15، 4 جوڑے 24، 5 جوڑے 35۔ «اشارہ» BFS سے بتاتا ہے کہ کم از کم کتنے قدم باقی ہیں اور اگلا قدم نمایاں کرتا ہے؛ «واپس» سے پیچھے ہٹ سکتے ہیں (مکمل ہونے کے بعد نہیں)'
+    ],
+    he: [
+      'בתחילת המשחק: T…T _ F…F (T = קרפד, F = צפרדע, ורק משבצת ריקה אחת באמצע); המטרה היא להחליף לגמרי בין הצדדים: F…F _ T…T',
+      'הקישו על כלי: אם יש לו מהלך חוקי אחד בלבד הוא יזוז אוטומטית; אם יש שני מהלכים הקישו על המשבצת הריקה המסומנת. קרפדים זזים רק ימינה וצפרדעים רק שמאלה; אפשר להחליק אל המשבצת הריקה הסמוכה, או לדלג מעל כלי יריב צמוד אחד אל המשבצת הריקה (אסור לדלג מעל כלי מאותו סוג)',
+      'מספר הצעדים האופטימלי בכל שלב הוא «מספר הזוגות² + 2×מספר הזוגות»: 2 זוגות = 8 צעדים, 3 = 15, 4 = 24, 5 = 35. «רמז» משתמש ב־BFS ומראה כמה צעדים מינימליים נותרו ומסמן את הצעד הבא; «ביטול מהלך» מחזיר אחורה (אחרי סיום אי אפשר לבטל)'
     ]
   },
   'shutbox': {
@@ -46208,6 +52436,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bawat panig ay may 9 na nakabukas na baraha, 1–9. Sa iyong turno, paulit-ulit na maghagis ng dalawang dice: ang kabuuan ang target, at gagamitin ang mga nakabukas pang baraha sa mesa para takpan ito — maaaring pumili ng isang barahang katumbas ng kabuuan, o ilang barahang pagpinagsama ay katumbas nito; i-tap ang mga baraha para piliin, at kapag eksaktong katumbas na ng kabuuan ang napili, kusang magsasara ang mga ito',
       'Kapag may hagis na hindi mabubuo ang kabuuan mula sa natitirang baraha, “sumabog” ka: matatapos ang turno mo, at ang natitirang kabuuan = kabuuan ng mga numerong hindi pa nakasara; pagkatapos ay magsisimula ang sariling turno ng kompyuter (hahagis din hanggang matapos lahat o sumabog); ang unang makapagsara ng lahat ng siyam na baraha ay agad na panalo',
       'Kapag parehong sumabog ang dalawang panig, panalo ang may mas maliit na natitirang kabuuan, at tabla kapag pantay. Ang “Pahiwatig” ay gumagamit ng pinakamainam na inaasahang halaga para ipakita kung aling mga baraha ang dapat isara sa hakbang na ito; ang “Ihagis” ay umiilaw kapag turno mo na; ang “Simulan muli” ay nagsisimulang muli'
+    ],
+    fa: [
+      'هر طرف ۹ کارت رو از ۱ تا ۹ دارد. در نوبت شما مکرراً دو تاس می‌ریزید: مجموع تاس‌ها هدف است و با کارت‌های هنوز باز روی میز آن را می‌بندید؛ می‌توانید یک کارت برابر مجموع یا چند کارت که جمعشان برابر مجموع است انتخاب کنید؛ با ضربه زدن روی کارت انتخاب می‌شود و وقتی جمع کارت‌های انتخابی دقیقاً برابر مجموع تاس‌ها شد خودکار بسته می‌شوند',
+      'اگر در یکی از پرتاب‌ها با کارت‌های باقی‌مانده نتوان مجموع را ساخت «سوخته‌اید»: نوبتتان تمام می‌شود و مجموع باقی‌مانده شما برابر جمع اعداد کارت‌های بسته‌نشده است؛ سپس رایانه نوبت خودش را شروع می‌کند (او هم مدام می‌ریزد تا همه را ببندد یا بسوزد)؛ هر کس اول هر ۹ کارت را ببندد فوراً برنده است',
+      'اگر هر دو بسوزند، طرفی که مجموع باقی‌مانده‌اش کمتر است برنده می‌شود و برابر یعنی مساوی. «راهنما» با بهترین مقدار مورد انتظار می‌گوید این قدم کدام کارت‌ها را ببندید؛ «تاس بریز» در نوبت شما روشن می‌شود؛ «شروع مجدد» بازی را از نو شروع می‌کند'
+    ],
+    ur: [
+      'دونوں کے پاس 1–9 تک نو کھلے پتے۔ آپ کی باری میں بار بار دو پانسے پھینکیں: دونوں کا مجموعہ ہدف ہے، اپنے میز کے کھلے پتوں سے اسے بند کریں — مجموعے کے برابر ایک پتہ چنیں، یا کئی پتے جن کا مجموعہ برابر ہو؛ پتہ چنتے وقت ٹیپ کر کے انتخاب بدلیں، چنے ہوئے نمبروں کا مجموعہ ٹھیک برابر ہوتے ہی وہ خود بند ہو جاتے ہیں',
+      'اگر کسی پھینک کا مجموعہ بچے ہوئے پتوں سے کسی طرح بھی نہ بنے تو «پھٹ» گئے: آپ کی باری ختم، باقی نمبروں کا مجموعہ = نہ بند ہوئے پتوں کے نمبروں کا مجموعہ؛ پھر کمپیوٹر اپنی باری شروع کرتا ہے (وہ بھی بند ہونے یا پھٹنے تک پھینکتا رہتا ہے)؛ جو پہلے نووں پتے بند کر لے وہ فوراً جیت جاتا ہے',
+      'اگر دونوں پھٹ جائیں تو جس کا باقی مجموعہ کم ہو وہ جیتا، برابر ہوں تو ڈرا۔ «اشارہ» بہترین متوقع قدر کے مطابق بتاتا ہے کہ اس قدم کون سے پتے بند کرنے ہیں؛ «پانسہ» آپ کی باری میں روشن ہوتا ہے؛ «دوبارہ شروع» نئے سرے سے شروع کرتا ہے'
+    ],
+    he: [
+      'לכל צד 9 קלפים פתוחים, 1 עד 9. בתורכם מטילים שוב ושוב שתי קוביות: סכום הנקודות הוא היעד, ועליכם לסגור אותו בעזרת הקלפים שעוד פתוחים על השולחן — אפשר לבחור קלף אחד ששווה לסכום, או כמה קלפים שסכומם שווה לסכום; בבחירת קלפים הקישו עליהם כדי לבחור או לבטל בחירה, וכשסכום המספרים הנבחרים שווה בדיוק לנקודות הם נסגרים אוטומטית',
+      'אם סכום הטלה מסוים אינו ניתן להרכבה מהקלפים שנותרו, «התפוצצתם»: התור שלכם נגמר, וסכום הנקודות שנותרו שווה לסכום המספרים של הקלפים שלא נסגרו; אחר כך המחשב מתחיל את תורו (גם הוא מטיל עד שהוא סוגר הכול או מתפוצץ); מי שסוגר ראשון את כל תשעת הקלפים מנצח מיד',
+      'אם שני הצדדים מתפוצצים, מי שסכום הנקודות שנותרו אצלו קטן יותר מנצח, ושוויון הוא תיקו. «רמז» מציג לפי תוחלת אופטימלית אילו קלפים כדאי לסגור בצעד הזה; «הטל» נדלק בתורכם; «התחילו מחדש» מתחיל משחק חדש'
     ]
   },
   'thirty': {
@@ -46320,6 +52563,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mula sa 1, salit-salit na magsabi ng numero: sa turno mo, maaari kang magsabi ng susunod na 1, 2, o 3 magkakasunod na integer (kailangang kasunod ng huling numero, bawal laktawan); ang makasabi ng 30 ay panalo',
       'Ito ang larong pag-alis ng 1–3 bagay kung saan ang nakakuha ng huli ay panalo: para manalo, gawing ang bawat turno mo ay magtapos sa multiple ng 4 dagdag 2 — 2, 6, 10, 14, 18, 22, 26, 30; sa simula, sabihin ang 1 at 2 para makuha ang panalong posisyon',
       'Ang “Pahiwatig” ay nagsasabi kung ilang numero ang sasabihin ngayon para mabawi ang panalong posisyon (kapag nasa panalong posisyon na ang kalaban, ipinapayo nitong hintayin ang pagkakamali niya); ang “Simulan muli” ay nagsisimulang muli. Tatlong antas ang kompyuter: Madali — random na 1–3 numero, Normal — sinusubukang laging 3 ang sabihin, Mahirap — laging kinukuha ang panalong posisyon'
+    ],
+    fa: [
+      'از ۱ شروع می‌شود و به نوبت عدد می‌گویید: در نوبت شما می‌توانید ۱، ۲ یا ۳ عدد صحیح پشت سر هم بعدی را بگویید (باید به عدد قبلی وصل باشد و نمی‌توانید بپرید)؛ هر کس ۳۰ را بگوید برنده است',
+      'این بازی همان بازی «هر بار ۱ تا ۳ بردار، آخری را برده‌ای» است: برای برد کاری کنید هر دوره روی مضرب ۴ به علاوه ۲ تمام شود: ۲، ۶، ۱۰، ۱۴، ۱۸، ۲۲، ۲۶، ۳۰؛ در شروع با گفتن ۱ و ۲ جایگاه برد را می‌گیرید',
+      '«راهنما» می‌گوید الان چند عدد بگویید تا جایگاه برد را پس بگیرید (اگر حریف روی جایگاه برد است، به شما می‌گوید منتظر اشتباه او باشید)؛ «شروع مجدد» بازی را از نو شروع می‌کند. سه سطح رایانه: آسان تصادفی ۱ تا ۳ عدد، متوسط هر بار سعی می‌کند ۳ عدد بگوید، دشوار همیشه جایگاه برد را می‌گیرد'
+    ],
+    ur: [
+      '1 سے شروع کر کے باری باری نمبر پکارے جاتے ہیں: آپ کی باری میں اگلے 1، 2 یا 3 مسلسل صحیح اعداد پکار سکتے ہیں (پچھلے نمبر سے جڑا ہونا ضروری، چھلانگ نہیں)؛ جو 30 پکارے وہ جیتا',
+      'یہ «ہر بار 1–3 چنیں، آخری چیز لینے والا جیتے» والا کھیل ہے: جیتنے کے لیے ہر باری 4 کے ضرب جمع 2 پر ختم کریں — 2، 6، 10، 14، 18، 22، 26، 30؛ شروع میں 1، 2 دو نمبر پکار کر ہی جیت کی جگہ لے لیں',
+      '«اشارہ» بتاتا ہے کہ اب کتنے نمبر پکارنے سے جیت کی جگہ واپس ملے گی (مخالف پہلے سے جیت کی جگہ پر ہو تو آپ کو اس کی غلطی کا انتظار کرنے کا کہتا ہے)؛ «دوبارہ شروع» نئے سرے سے شروع؛ کمپیوٹر کے تین درجے: آسان بے ترتیب 1–3، درمیانہ ہر بار زیادہ سے زیادہ 3، مشکل ہمیشہ جیت کی جگہ لیتا ہے'
+    ],
+    he: [
+      'מתחילים מ־1 ומקריאים מספרים בתורות: בתורכם אפשר להקריא את 1, 2 או 3 המספרים השלמים הבאים ברצף (חייבים להמשיך מהמספר האחרון, בלי לדלג); מי שמקריא 30 מנצח',
+      'זהו משחק לקיחה שבו לוקחים 1 עד 3 פריטים בכל פעם, והלוקח את האחרון מנצח: כדי לנצח סיימו כל תור שלכם על מספר שהוא כפולה של 4 ועוד 2 — 2, 6, 10, 14, 18, 22, 26, 30; פתחו בהקראת 1 ו־2 והשגתם את עמדת הניצחון',
+      '«רמז» יגיד לכם כמה מספרים להקריא עכשיו כדי להחזיר לעצמכם את עמדת הניצחון (אם היריב כבר נמצא בעמדת ניצחון, הוא יגיד לכם לחכות לטעות שלו); «התחילו מחדש» מתחיל מחדש. שלוש רמות למחשב: קל — מקריא 1 עד 3 באקראי, בינוני — משתדל להקריא 3 בכל פעם, קשה — תמיד תופס את עמדת הניצחון'
     ]
   },
   'rps': {
@@ -46432,6 +52690,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bawat panig ay maglalabas ng isang senyas: ✊ bato, ✌️ gunting, ✋ papel. Nanalo ang bato sa gunting, gunting sa papel, papel sa bato; kapag pareho, tabla, walang puntos ang round at agad na uulitin',
       'Ang unang makapanalo ng 3 round ang panalo (hanggang limang round). I-tap ang isa sa tatlong malalaking button para maglaro; ipinapakita ng bawat round ang senyas ng dalawa, kung sino ang nanalo, at ang simbolo ng resulta (✅ ikaw / ❌ kompyuter / ➖ tabla)',
       'Naaaral ng kompyuter ang ugali mo: sa Normal, binibilang nito kung aling senyas ang pinakamadalas mong gamitin at iyon ang kontrahin nito; sa Mahirap, naaalala rin nito kung ano ang pinakamadalas mong sunod na ilabas pagkatapos ng huling galaw mo para hulaan ang susunod (gumagamit lamang ng mga naunang rekord, hindi sumisilip sa kasalukuyang round). Para talunin ang Mahirap, gawing hindi mahuhulaan ang mga galaw mo!'
+    ],
+    fa: [
+      'هر طرف یک حرکت نشان می‌دهد: ✊ سنگ، ✌️ قیچی، ✋ کاغذ. سنگ قیچی را می‌برد، قیچی کاغذ را و کاغذ سنگ را؛ اگر هر دو یکی باشند مساوی است و این دور امتیاز ندارد و فوراً تکرار می‌شود',
+      'هر کس اول ۳ دور را ببرد برنده است (حداکثر پنج دور). یکی از سه دکمه بزرگ پایین را برای حرکت ضربه بزنید؛ هر دور نشان می‌دهد هر طرف چه زده، چه کسی برد و نماد نتیجه است (✅ شما بردید / ❌ رایانه برد / ➖ مساوی)',
+      'رایانه عادت‌های شما را یاد می‌گیرد: سطح متوسط بیشترین حرکتی که تا حالا زده‌اید را می‌شمارد و مخصوصاً همان را خنثی می‌کند؛ سطح دشوار همچنین یاد می‌گیرد «بعد از حرکت قبلی شما بیشتر چه بازی می‌کنید» تا حرکت بعدی را پیش‌بینی کند (فقط از سوابق گذشته استفاده می‌کند و این دور را نمی‌بیند). برای برد در سطح دشوار باید حرکت‌هایتان بی‌منطق و غیرقابل پیش‌بینی باشد!'
+    ],
+    ur: [
+      'دونوں میں سے ہر ایک ایک اشارہ کرتا ہے: ✊ پتھر، ✌️ قینچی، ✋ کاغذ۔ پتھر قینچی کو ہراتا ہے، قینچی کاغذ کو، کاغذ پتھر کو؛ دونوں ایک جیسا ہوں تو برابر، اس راؤنڈ کا اسکور نہیں، فوراً دوبارہ',
+      'جو پہلے 3 راؤنڈ جیتے وہ فاتح (زیادہ سے زیادہ پانچ راؤنڈ)۔ نیچے تین بڑے بٹنوں میں سے ایک پر ٹیپ کر کے چالیں؛ ہر راؤنڈ میں دکھایا جاتا ہے کہ دونوں نے کیا کیا، کون جیتا، اور اس میچ کا نشان (✅ آپ / ❌ کمپیوٹر / ➖ برابر)',
+      'کمپیوٹر آپ کی عادت سیکھتا ہے: درمیانہ سطح آپ کی تاریخ میں سب سے زیادہ استعمال ہونے والا اشارہ شمار کر کے اسی کے خلاف چلتا ہے؛ مشکل سطح یہ بھی یاد رکھتی ہے کہ «آپ نے پچھلی بار کیا کھیلا، اس کے بعد سب سے زیادہ کیا کھیلتے ہیں» اور اسی سے اگلا قدم اندازہ لگاتی ہے (صرف ہو چکے ریکارڈ سے، موجودہ راؤنڈ جھانک کر نہیں)۔ مشکل کو ہرانے کے لیے اپنی چالوں میں واضح نمونہ نہ رکھیں!'
+    ],
+    he: [
+      'כל צד מציג מחווה: ✊ אבן, ✌️ מספריים, ✋ נייר. אבן מנצחת מספריים, מספריים מנצחות נייר, ונייר מנצח אבן; אם שניכם זהים — תיקו, הסיבוב לא מזכה בנקודה ומתחילים מיד מחדש',
+      'הראשון שמנצח 3 סיבובים מנצח (עד 5 סיבובים). הקישו על אחד משלושת הכפתורים הגדולים בתחתית כדי לשחק; בכל סיבוב מוצגות שתי המחוות, מי ניצח, וסמל התוצאה (✅ אתם ניצחתם / ❌ המחשב ניצח / ➖ תיקו)',
+      'המחשב לומד את ההרגלים שלכם: ברמה הבינונית הוא סופר איזו מחווה היא הנפוצה ביותר בתולדותיכם ומנצח אותה במיוחד; ברמה הקשה הוא גם זוכר «מה אתם הכי נוטים לשחק אחרי המהלך האחרון שלכם» כדי לחזות את הצעד הבא (הוא משתמש רק ברשומות שכבר קרו, בלי להציץ בסיבוב הנוכחי). כדי לנצח את הרמה הקשה, עשו שהמהלכים שלכם יהיו חסרי דפוס ברור!'
     ]
   },
   'bulls_cows': {
@@ -46544,6 +52817,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May iniisip na apat na digit na numero ang kompyuter na walang inuulit na digit (puwedeng 0 ang unang digit). Bawat hula mo ay maglalagay ka ng apat na digit na walang inuulit, at sasagot ang kompyuter ng “xA yB”: ang A ay tamang digit at puwesto, ang B ay tamang digit pero mali ang puwesto',
       'Panalo kapag nakuha ang 4A0B; hanggang 8 na hula lamang. Halimbawa, kapag humula ng 1234 at nakuha ang 1A2B: may isang digit na tamang puwesto, at may isa pang digit na nasa sagot pero mali ang puwesto. Maaaring gamitin ang bawat feedback para alisin ang mga imposibleng kombinasyon',
       'Ang “Pahiwatig” ay una munang kinukwenta ang lahat ng posibleng sagot (mga kandidato), tapos nagrerekomenda ng pinakamainam na apat na digit na hula, at sinasabi kung “ilang kandidato na lamang ang matitira kahit sa pinakamalubhang feedback” — mas maliit ang numero, mas malaki ang impormasyong hatid ng hula. Sa Madali, isang natitirang kandidato lamang ang irerekomenda; sa Normal at Mahirap, pipili ng mas mahusay na hula mula sa mga kandidato o sa fixed na opening pool (sa Mahirap, ang pagkakapantay ay binibiyak ayon sa pagkakapantay-pantay ng distribusyon). Pagkatapos maglagay, i-tap ang “Burahin” para mag-backspace, at ang “Simulan muli” ay bagong tanong'
+    ],
+    fa: [
+      'رایانه یک عدد چهاررقمی بدون تکرار در نظر می‌گیرد (رقم اول می‌تواند ۰ باشد). هر بار یک عدد چهاررقمی بدون تکرار به عنوان حدس وارد می‌کنید و رایانه «چند A چند B» جواب می‌دهد: A یعنی هم رقم و هم جایگاه درست است، B یعنی رقم درست است اما جایگاه نادرست',
+      'با گرفتن 4A0B برنده می‌شوید؛ حداکثر ۸ بار می‌توانید حدس بزنید. مثلاً حدس 1234 و گرفتن 1A2B یعنی یک رقم در جای درست و یک رقم در جواب هست ولی جای اشتباه. هر بازخورد برای حذف ترکیب‌های ناممکن استفاده می‌شود',
+      '«راهنما» اول همه جواب‌های ممکن باقی‌مانده (نامزدها) را حساب می‌کند، سپس یک عدد چهاررقمی که ارزش حدس زدن دارد پیشنهاد می‌دهد و می‌گوید «در بدترین بازخورد هم فقط چند نامزد می‌ماند»؛ هرچه این عدد کمتر باشد اطلاعات این حدس بیشتر است. سطح آسان فقط یک نامزد باقی‌مانده پیشنهاد می‌دهد؛ متوسط و دشوار از میان نامزدها یا استخر شروع ثابت، حدس بهتری را بر اساس بدترین حالت انتخاب می‌کنند (دشوار تساوی را بر اساس یکنواختی توزیع می‌شکند). پس از وارد کردن، «حذف» برای پاک کردن رقم آخر است و «شروع مجدد» سؤال جدید می‌سازد'
+    ],
+    ur: [
+      'کمپیوٹر چار ہندسوں کا ایسا عدد سوچتا ہے جس میں کوئی ہندسہ دہرایا نہ ہو (پہلا ہندسہ 0 بھی ہو سکتا ہے)۔ آپ ہر بار چار مختلف ہندسوں کا اندازہ داخل کریں، کمپیوٹر «کتنے A کتنے B» بتاتا ہے: A یعنی ہندسہ اور جگہ دونوں درست، B یعنی ہندسہ درست مگر جگہ غلط',
+      '4A0B ملتے ہی جیت؛ زیادہ سے زیادہ 8 اندازے لگا سکتے ہیں۔ مثلاً 1234 کا اندازہ 1A2B دے: یعنی ایک ہندسہ صحیح جگہ پر ہے، اور ایک اور ہندسہ جواب میں ہے مگر غلط جگہ پر۔ ہر رائے سے ناممکن ترتیبیں خارج کرتے جائیں',
+      '«اشارہ» پہلے تمام ممکنہ جوابات (امیدوار) نکالتا ہے، پھر ایک بہترین چار ہندسی اندازہ تجویز کرتا ہے اور بتاتا ہے کہ «بدترین رائے پر بھی کتنے امیدوار رہ جائیں گے» — تعداد جتنی کم، اس اندازے کی معلومات اتنی زیادہ۔ آسان سطح صرف ایک باقی امیدوار تجویز کرتی ہے؛ درمیانہ اور مشکل امیدواروں یا مقررہ ابتدائی ذخیرے میں سے بدترین صورت کے مطابق بہتر اندازہ چنتے ہیں (مشکل تقسیم کی ہمواری سے برابر کا فیصلہ کرتی ہے)۔ داخل کرنے کے بعد «حذف کریں» سے ایک ہندسہ مٹائیں، «دوبارہ شروع» نیا سوال دیتا ہے'
+    ],
+    he: [
+      'המחשב חושב על מספר בן 4 ספרות בלי ספרות חוזרות (הספרה הראשונה יכולה להיות 0). בכל פעם אתם מזינים ניחוש של 4 ספרות בלי חזרות, והמחשב עונה «כמה A וכמה B»: A פירושו ספרה ומיקום נכונים, B פירושו הספרה נכונה אך המיקום שגוי',
+      'ניצחתם אם קיבלתם 4A0B; יש לכם עד 8 ניחושים. למשל, ניחוש 1234 שנותן 1A2B אומר שספרה אחת נכונה במקומה, וספרה נוספת נמצאת בתשובה אך במיקום שגוי. כל משוב עוזר לפסול צירופי ספרות בלתי אפשריים',
+      '«רמז» מחשב תחילה את כל התשובות האפשריות שנותרו (המועמדות), ואז ממליץ על מספר בן 4 ספרות שכדאי לנחש, ואומר לכם «כמה מועמדות יישארו במקרה הגרוע ביותר» — מספר קטן יותר אומר שהניחוש נושא יותר מידע. ברמה הקלה הוא ממליץ על מועמדת אחת שנותרה; ברמה הבינונית והקשה הוא בוחר ניחוש טוב יותר מבין המועמדות או ממאגר פתיחות קבוע לפי המקרה הגרוע (ברמה הקשה הוא שובר שוויון גם לפי אחידות ההתפלגות). אחרי ההזנה הקישו על «מחק» כדי למחוק תו, ו«התחילו מחדש» מייצר חידה חדשה'
     ]
   },
   'lemonade': {
@@ -46656,6 +52944,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'May maliit kang tindahan ng lemonada, bukas nang 7 araw sa kabuuan, na may 40 na ginto sa simula. Bawat araw, tingnan muna ang panahon at temperatura, pagkatapos ay pumili mula sa mga preset ng “bilang ng stock” at “presyo bawat baso”, at i-tap ang “Buksan” para i-settle ang araw',
       'Ang bawat stock na baso ay may halagang 1 ginto, at ang hindi nabentang stock ay nawawala sa araw na iyon; ang kita sa bawat nabentang baso ay ang presyo mo. Mas mainit at mas maaraw ang panahon, mas maraming gustong bumili; mas mataas ang presyo, mas kaunti ang bumibili — ang aktwal na demand ay nagbabago-bago nang mga tatlumpung porsyento pataas o pababa mula sa inaasahang halaga',
       'Ang “Pahiwatig” ay tagapayo sa negosyo: kinukwenta nito ang inaasahang kita ng lahat ng kayang bilhin na kombinasyon ng stock at presyo (averaging ang demand mula −30% hanggang +30%), irerekomenda ang may pinakamataas na inaasahang kita, at ipapakita ang inaasahang demand at kita. Kapag wala nang 10 ginto, hindi ka na makakabili ng stock at maagang magsasara; pagkatapos ng 7 araw, kung higit sa 40 ginto ang pera, kumita ka, at ang “Simulan muli” ay magsisimula ng bagong 7 araw'
+    ],
+    fa: [
+      'شما یک غرفه لیموناد دارید و در مجموع ۷ روز کار می‌کنید و با ۴۰ سکه شروع می‌کنید. هر روز اول هوا و دما را ببینید، سپس از پیش‌تنظیم‌ها «تعداد لیوان» و «قیمت هر لیوان» را انتخاب کنید و «باز کردن غرفه» را بزنید تا آن روز حساب شود',
+      'هر لیوان ۱ سکه هزینه دارد و لیوان‌های فروش نرفته همان روز از بین می‌روند؛ درآمد هر لیوان برابر قیمت شماست. هرچه هوا گرم‌تر و آفتابی‌تر باشد مشتری بیشتری می‌خواهد؛ هرچه قیمت بالاتر باشد خریدار کمتر می‌شود؛ تقاضای واقعی حدود سی درصد بالا و پایین پیش‌بینی نوسان دارد',
+      '«راهنما» مشاور کسب‌وکار شماست: سود مورد انتظار همه ترکیب‌های قابل پرداخت لیوان و قیمت را حساب می‌کند (نوسان تقاضا از −۳۰٪ تا +۳۰٪ را نقطه به نقطه میانگین می‌گیرد)، بهترین ترکیب را پیشنهاد می‌دهد و تقاضای پیش‌بینی‌شده و سود مورد انتظار را می‌گوید. اگر پولتان کمتر از ۱۰ سکه شود نمی‌توانید خرید کنید و زودتر غرفه را می‌بندید؛ پس از ۷ روز اگر پول نقد بیشتر از ۴۰ سکه اولیه باشد سود کرده‌اید؛ «شروع مجدد» ۷ روز جدید را آغاز می‌کند'
+    ],
+    ur: [
+      'آپ نے لیموں پانی کی چھوٹی دکان کھولی ہے، کل 7 دن کاروبار، شروع میں 40 سکے۔ ہر دن پہلے آج کا موسم اور درجہ حرارت دیکھیں، پھر تیار فہرست سے «کتنے گلاس اسٹاک» اور «فی گلاس قیمت» چنیں، پھر «دکان کھولیں» دبا کر دن کا حساب کریں',
+      'ہر گلاس اسٹاک کی لاگت 1 سکہ، نہ بکا اسٹاک اسی دن ضائع؛ ایک گلاس کی آمدنی آپ کی قیمت ہے۔ موسم جتنا گرم اور دھوپ والا، پینے والے اتنے زیادہ؛ قیمت جتنی زیادہ، خریدار اتنے کم — اصل طلب متوقع قیمت کے ارد گرد تقریباً تیس فیصد اوپر نیچے ہوتی ہے',
+      '«اشارہ» کاروباری مشیر ہے: یہ ہر سہولت بخش اسٹاک اور قیمت کے جوڑے کا متوقع منافع نکالتا ہے (طلب کے اتار چڑھاؤ −30% سے +30% تک ہر نقطے کا اوسط لے کر)، سب سے زیادہ متوقع منافع والا جوڑا تجویز کرتا ہے، اور متوقع طلب و منافع بتاتا ہے۔ 10 سکوں سے کم سرمایہ ہو تو مال نہیں منگا سکتے اور دکان پہلے بند ہو جائے گی؛ 7 دن بعد نقدی آغاز کے 40 سکوں سے زیادہ ہو تو منافع ہوا، «دوبارہ شروع» سے نیا 7 دن'
+    ],
+    he: [
+      'פתחתם דוכן לימונדה ל־7 ימי עסקים, עם 40 מטבעות זהב בהתחלה. בכל יום קודם רואים את מזג האוויר והטמפרטורה של היום, אחר כך בוחרים מהאפשרויות הקבועות «כמה מנות להכין» ו«מחיר למנה», ואז מקישים על «פתחו את העסק» כדי לסכם את היום',
+      'עלות ההכנה היא מטבע זהב אחד לכל מנה, ומנות שלא נמכרו מתבטלות באותו יום; ההכנסה ממנה שנמכרת היא המחיר שקבעתם. ככל שמחמם ושמשי יותר, כך יש יותר אנשים שרוצים לשתות; ככל שהמחיר גבוה יותר, כך קונים פחות — והביקוש בפועל נע סביב התחזית בסטייה של כ־30% למעלה או למטה',
+      '«רמז» הוא יועץ עסקי: הוא מחשב את הרווח הצפוי של כל צירופי ההכנה והמחיר שאתם יכולים להרשות לעצמכם (מממצע את תנודות הביקוש מ־30%− עד 30%+ נקודה אחר נקודה), ממליץ על הצירוף עם הרווח הצפוי הגבוה ביותר, ומראה לכם את הביקוש הצפוי ואת הרווח הצפוי. אם נשארו לכם פחות מ־10 מטבעות זהב, אי אפשר להזמין סחורה נוספת והעסק נסגר מוקדם; אחרי 7 ימים, אם יש לכם יותר מ־40 מטבעות הזהב שהיו בהתחלה — הרווחתם; «התחילו מחדש» פותח 7 ימים חדשים'
     ]
   },
   'whac': {
@@ -46768,6 +53071,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'I-tap ang “Simulan ang laro” para simulan ang 30 segundong timer. May random na lalabas na isang daga mula sa isa sa 3×3 na butas (hinding-hindi magkakasunod sa parehong butas); kapag sumilip ito, i-tap para makakuha ng 1 puntos at agad itong babalik sa butas; walang bawas sa puntos kung mapindot ang walang lamang butas',
       'Pagkatapos ng 30 segundo, pagbabatayan ang target na puntos: Madali 8, Normal 12, Mahirap 16. Mas mataas ang hirap, mas maikli ang paghintay ng daga (1000 / 850 / 650 millisecond) at mas maikli ang pagitan ng susunod na pagsilip (700 / 560 / 420 millisecond), kaya mas mataas din ang target',
       'Wala pang isang segundo ang bawat daga sa labas — kapag nakita ang 🐹, i-tap agad! Ang “Simulan muli” ay binubura ang puntos at bumabalik sa paunang estado; ipinapakita sa pagtatapos ng round ang mga tama at mintis, kasama ang puntos at karanasang nakuha'
+    ],
+    fa: [
+      '«شروع بازی» را بزنید تا شمارش معکوس ۳۰ ثانیه شروع شود. از یکی از سوراخ‌های ۳×۳ به‌طور تصادفی یک موش بیرون می‌آید (هرگز دو بار پشت سر هم از یک سوراخ نیست)؛ وقتی سرش بیرون است ضربه بزنید تا ۱ امتیاز بگیرید و فوراً عقب می‌رود؛ ضربه به سوراخ خالی امتیاز کم نمی‌کند',
+      'پس از ۳۰ ثانیه بر اساس امتیاز هدف قبولی مشخص می‌شود: آسان ۸ امتیاز، متوسط ۱۲، دشوار ۱۶. هرچه دشواری بالاتر باشد، زمان ماندن موش کوتاه‌تر است (۱۰۰۰ / ۸۵۰ / ۶۵۰ میلی‌ثانیه) و فاصله بین ظاهر شدن‌ها هم کوتاه‌تر (۷۰۰ / ۵۶۰ / ۴۲۰ میلی‌ثانیه)، پس هدف امتیازی هم بالاتر می‌رود',
+      'هر موش از بیرون آمدن تا عقب رفتن کمتر از یک ثانیه می‌ماند؛ به محض دیدن 🐹 فوراً ضربه بزنید! «شروع مجدد» امتیاز را پاک می‌کند و به حالت آماده بازمی‌گردد؛ پایان هر دور تعداد ضربه‌های درست و خالی و امتیاز و تجربه این بازی نمایش داده و ثبت می‌شود'
+    ],
+    ur: [
+      '«کھیل شروع کریں» دبائیں تو 30 سیکنڈ کا وقت شروع۔ 3×3 سوراخوں میں بے ترتیب ایک تل نکلتا ہے (ایک ہی سوراخ سے مسلسل دوبارہ نہیں)، نکلتے ہی اس پر ٹیپ کریں تو 1 نمبر ملتا ہے اور وہ فوراً واپس چلا جاتا ہے؛ خالی سوراخ پر ٹیپ کا کوئی نقصان نہیں',
+      '30 سیکنڈ بعد ہدف اسکور کے مطابق فیصلہ: آسان 8 نمبر، درمیانہ 12، مشکل 16۔ مشکل جتنی زیادہ، تل کا رکنے کا وقت اتنا کم (1000 / 850 / 650 ملی سیکنڈ) اور اگلی بار نکلنے کا وقفہ بھی اتنا کم (700 / 560 / 420 ملی سیکنڈ)، اسی لیے ہدف بھی زیادہ',
+      'ہر تل نکلنے سے واپس جانے تک ایک سیکنڈ سے کم رہتا ہے — 🐹 دیکھتے ہی فوراً ٹیپ کریں! «دوبارہ شروع» اسکور صفر کر کے دوبارہ تیار حالت میں لے آتا ہے؛ راؤنڈ کے اختتام پر کامیاب اور خالی ٹیپ کی تعداد دکھائی جاتی ہے، اور اس کھیل کا اسکور و تجربہ محفوظ ہوتا ہے'
+    ],
+    he: [
+      'הקישו על «התחילו לשחק» כדי להתחיל ספירה לאחור של 30 שניות. מתוך 3×3 פתחים יוצא באקראי חפרפרת אחד (אף פעם לא מאותו פתח פעמיים ברצף); הקישו עליו כשהוא מציץ כדי לזכות בנקודה אחת והוא מיד חוזר פנימה; הקשה על פתח ריק אינה מורידה ניקוד',
+      'אחרי 30 שניות בודקים לפי ניקוד היעד אם עברתם את השלב: קל 8 נקודות, בינוני 12, קשה 16. ככל שרמת הקושי גבוהה יותר, זמן השהייה של החפרפרת קצר יותר (1000 / 850 / 650 מילישניות), וגם המרווח עד ההופעה הבאה קצר יותר (700 / 560 / 420 מילישניות), ולכן ניקוד היעד גבוה יותר',
+      'כל חפרפרת נשארת פחות משנייה אחת מההופעה ועד החזרה — ברגע שאתם רואים 🐹 הקישו מיד! «התחילו מחדש» מאפס את הניקוד וחוזר למצב המתנה; בסוף סיבוב מוצגים מספר הפגיעות ומספר ההחטאות, והניקוד והניסיון של הסיבוב נרשמים'
     ]
   },
   'slingshot': {
@@ -46880,6 +53198,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ito ay larong projectile physics sa target: 5 palaso bawat round, ang bawat target ay may distansyang d (8–20 metro) at taas ng sentro h (metro). Pumili ng isang anggulo mula sa (20°, 35°, 45°, 55°, 70°) at isang bilis mula sa (10, 12, 14, 16, 18) m/s, tapos i-tap ang “Pumana”',
       'Ang gravity ay 10 m/s², at ang landas ng palaso ay parabola na y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Ipalit ang x=d para makuha ang taas y ng palaso sa distansya ng target; tama ang tama kapag |y−h| ≤ tolerance. Tolerance at kailangang tama: Madali 0.5 m / 2 palaso, Normal 0.3 m / 3, Mahirap 0.18 m / 4',
       'Ang “Pahiwatig” ay tagapayo sa physics: inililista nito ang lahat ng 25 kombinasyon ng anggulo×bilis, inuuna ang makakatama, tapos pipiliin ang pinakamaliit ang error, at sasabihin na “sa d metro, taas ng palaso mga y metro, taas ng sentro h metro, error e metro”. Ipinapakita ng bawat palaso ang napiling kombinasyon, inaasahang taas, error, at kung tumama; pagkatapos ng 5 palaso ay may buod; ang “Simulan muli” ay magsisimula ng bagong round'
+    ],
+    fa: [
+      'این یک بازی هدف‌زنی با فیزیک پرتابه است: هر دور ۵ تیر، و هر تیر هدفی با فاصله d (۸ تا ۲۰ متر) و ارتفاع مرکز هدف h (متر) دارد. باید از میان زاویه‌های (۲۰°، ۳۵°، ۴۵°، ۵۵°، ۷۰°) و سرعت‌های (۱۰، ۱۲، ۱۴، ۱۶، ۱۸) متر بر ثانیه هر کدام یکی انتخاب کنید و «شلیک» را بزنید',
+      'شتاب گرانش ۱۰ متر بر مجذور ثانیه است و مسیر تیر سهمی y(x)=x·tanθ − 10·x²/(2·v²·cos²θ) است. با گذاشتن x=d ارتفاع y در فاصله هدف به دست می‌آید؛ اگر |y−h| ≤ تلورانس باشد اصابت حساب می‌شود. تلورانس و تعداد تیر لازم: آسان ۰.۵ متر / ۲ تیر، متوسط ۰.۳ متر / ۳ تیر، دشوار ۰.۱۸ متر / ۴ تیر',
+      '«راهنما» مشاور فیزیک است: همه ۲۵ ترکیب زاویه×سرعت را بررسی می‌کند، اول آن‌هایی را که اصابت می‌کنند برمی‌گزیند و بعد کمترین خطا را انتخاب می‌کند و می‌گوید «در فاصله d متر ارتفاع تیر حدوداً y متر، مرکز هدف h متر، خطا e متر». برای هر تیر ترکیب انتخابی، ارتفاع پیش‌بینی‌شده، خطا و اصابت یا عدم اصابت نمایش داده می‌شود و پس از ۵ تیر نتیجه حساب می‌شود؛ «شروع مجدد» دور جدید را شروع می‌کند'
+    ],
+    ur: [
+      'یہ ایک پرکشیپی طبیعیات کا نشانہ بازی کھیل ہے: ہر راؤنڈ میں 5 تیر، ہر تیر کے نشان کا فاصلہ d (8–20 میٹر) اور نشانے کی اونچائی h (میٹر)۔ آپ نے زاویوں (20°,35°,45°,55°,70°) اور رفتار (10,12,14,16,18) m/s میں سے ایک ایک چننا ہے، پھر «چلائیں» دبائیں',
+      'کشش ثقل 10 m/s² ہے، تیر کا راستہ سهمی ہے y(x)=x·tanθ − 10·x²/(2·v²·cos²θ)۔ x=d رکھ کر نشان کے فاصلے پر تیر کی اونچائی y نکلیں؛ |y−h| ≤ گنجائش ہو تو نشانہ لگا۔ گنجائش اور مقررہ نشانے: آسان 0.5 میٹر / 2 تیر، درمیانہ 0.3 میٹر / 3 تیر، مشکل 0.18 میٹر / 4 تیر',
+      '«اشارہ» طبیعیات کا مشیر ہے: یہ زاویے × رفتار کے 25 جوڑے گنتا ہے، پہلے نشانہ لگانے والے جوڑے ترجیح دیتا ہے، پھر سب سے کم غلطی والا چنتا ہے، اور بتاتا ہے کہ «d میٹر پر تیر کی اونچائی تقریباً y میٹر، نشانہ h میٹر، غلطی e میٹر»۔ ہر تیر پر آپ کا چنا ہوا جوڑا، متوقع اونچائی، غلطی اور نشانہ لگا یا نہیں دکھایا جاتا ہے، 5 تیر کے بعد حساب؛ «دوبارہ شروع» نیا راؤنڈ'
+    ],
+    he: [
+      'זהו משחק פיזיקה של קליעים למטרות: בכל סיבוב 5 חצים, ולכל מטרה יש מרחק d (8 עד 20 מטר) וגובה מרכז המטרה h (במטרים). עליכם לבחור זווית אחת מתוך (20°,35°,45°,55°,70°) ומהירות אחת מתוך (10,12,14,16,18) מטר לשנייה, ואז להקיש על «שגרו»',
+      'הכבידה היא 10 מטר לשנייה בריבוע, ומסלול החץ הוא פרבולה y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). הציבו x=d וקבלו את גובה החץ במרחק המטרה y; אם |y−h| ≤ מרווח הסבילות — פגיעה. מרווח הסבילות ומספר הפגיעות הנדרש: קל 0.5 מטר / 2 חצים, בינוני 0.3 מטר / 3 חצים, קשה 0.18 מטר / 4 חצים',
+      '«רמז» הוא יועץ פיזיקלי: הוא עובר על כל 25 הצירופים של זווית×מהירות, מעדיף קודם את אלה שפוגעים, ואז בוחר את השגיאה הקטנה ביותר, ואומר לכם «במרחק d מטר גובה החץ כ־y מטר, מרכז המטרה h מטר, שגיאה e מטר». לכל חץ מוצגים הצירוף שבחרתם, הגובה החזוי, השגיאה והאם היתה פגיעה; אחרי 5 חצים מתקבל סיכום; «התחילו מחדש» מתחיל סיבוב חדש'
     ]
   },
   'knight': {
@@ -46992,6 +53325,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Knight\'s tour: gumagalaw ang kabayo nang hugis-L (2 pahalang at 1 patayo o 1 pahalang at 2 patayo), at maaaring lumundag sa ibang piyesa; magsisimula sa A1, at ang bawat galaw ay kailangang lumapag sa hindi pa nabisitang kahon, isang beses lamang bawat kahon. Kapag nabisita lahat ng kahon, panalo ka',
       'Kapag wala nang legal na malalapagan bago pa mabuo ang buong board, matatalo ka (wala nang daan). Ang pag-tap sa nabisita nang kahon o sa hindi L-shaped na galaw ay may babala lamang, walang bawas. Madali: 5×5, 25 kahon, 5 pahiwatig; Normal: 5×5, 2 pahiwatig; Mahirap: 6×6, 36 kahon, 1 pahiwatig',
       'Ang “Pahiwatig” ay gumagamit ng ideya ng Warnsdorff (unahin ang kahong may pinakakaunting labasan) at backtracking para makahanap ng rutang sasaklaw sa natitirang board, at sasabihin kung saang kahon lulukso susunod at ilan pang kahon ang natitira; i-tap ang niliwanag na kahon para gumalaw. Kapag naubos ang pahiwatig o wala nang solusyon ang posisyon, may paliwanag na lalabas; ang “Simulan muli” ay magsisimulang muli'
+    ],
+    fa: [
+      'گشت اسب: اسب به شکل L حرکت می‌کند (۲ افقی و ۱ عمودی یا ۱ افقی و ۲ عمودی) و می‌تواند از روی مهره‌ها بپرد؛ از خانه شروع A1 آغاز کنید؛ هر قدم باید به خانه‌ای نرفته بپردید و هر خانه دقیقاً یک بار پیموده شود. با پیمودن همه خانه‌ها مرحله را رد می‌کنید',
+      'اگر حرکت قانونی نمانده باشد و هنوز همه تخته پیموده نشده باشد شکست می‌خورید (راه به بن‌بست می‌رسد). ضربه روی خانه پیموده‌شده یا خانه‌ای که حرکت L نیست فقط هشدار می‌دهد و حرکت را کم نمی‌کند. آسان: ۵×۵ با ۲۵ خانه، ۵ راهنما؛ متوسط: ۵×۵، ۲ راهنما؛ دشوار: ۶×۶ با ۳۶ خانه، ۱ راهنما',
+      '«راهنما» با ایده Warnsdorff (اولویت خانه‌هایی که خروجی‌های بعدی کمتری دارند) به همراه بازگشت عقب، مسیری برای پیمودن بقیه تخته پیدا می‌کند و می‌گوید قدم بعدی از کدام خانه به کدام خانه است و چند خانه باقی مانده؛ روی خانه برجسته ضربه بزنید تا برود. وقتی راهنماها تمام شود یا وضعیت جواب نداشته باشد توضیح داده می‌شود؛ «شروع مجدد» از نو آغاز می‌کند'
+    ],
+    ur: [
+      'نائٹ کا دورہ: گھوڑا L کی چال چلتا ہے (افقی 2 عمودی 1 یا افقی 1 عمودی 2)، دوسرے مہروں کے اوپر سے کود سکتا ہے؛ نقطہ آغاز A1 سے ہر قدم ایسے خانے پر جہاں ابھی گئے نہیں، ہر خانے پر عین ایک بار۔ تمام خانے طے کر لیں تو لیول مکمل',
+      'اگر کوئی جائز منزل نہ بچے اور تختہ پورا نہ ہوا ہو تو ناکامی (راستہ بند)۔ پہلے گزرے ہوئے خانے یا غیر L چال والے خانے پر ٹیپ کرنے سے صرف تنبیہ ملتی ہے، قدم ضائع نہیں ہوتا۔ آسان: 5×5 کل 25 خانے، 5 اشارے؛ درمیانہ: 5×5، 2 اشارے؛ مشکل: 6×6 کل 36 خانے، 1 اشارہ',
+      '«اشارہ» ورنزدورف کے اصول (پہلے وہ خانہ جہاں آگے نکلنے کے راستے سب سے کم ہوں) اور بیک ٹریکنگ سے باقی پورا تختہ طے کرنے والا راستہ ڈھونڈتا ہے، اور بتاتا ہے کہ اگلا قدم کس خانے سے کس خانے تک ہے اور بعد میں کتنے خانے باقی رہیں گے؛ نمایاں خانے پر ٹیپ کر کے چلیں۔ اشارے ختم ہو جائیں یا صورت حل ناقابل ہو تو وضاحت ملتی ہے؛ «دوبارہ شروع» نئے سرے سے شروع'
+    ],
+    he: [
+      'סיור האביר: הפרש זז בצורת L (2+1 או 1+2) ויכול לדלג מעל כלים אחרים; מתחילים במשבצת A1, וכל צעד חייב לנחות על משבצת שעוד לא ביקרתם בה, כשכל משבצת מבוקרת בדיוק פעם אחת. אם ביקרתם בכל המשבצות — עברתם את השלב',
+      'אם אין שום נחיתה חוקית ועוד לא סיימתם את כל הלוח — הפסדתם (אין לאן ללכת). הקשה על משבצת שכבר ביקרתם בה או על משבצת שאינה מהלך L רק מציגה אזהרה ואינה מורידה צעדים. קל: 5×5, 25 משבצות, 5 רמזים; בינוני: 5×5, 2 רמזים; קשה: 6×6, 36 משבצות, רמז אחד',
+      '«רמז» משתמש ברעיון של וורנסדורף (מעדיף משבצות עם הכי מעט המשכים) יחד עם נסיגה לאחור כדי למצוא מסלול שמכסה את כל הלוח שנותר, ואומר לכם מאיזו משבצת לקפוץ לאיזו בשלב הבא וכמה משבצות עוד נשארו; הקישו על המשבצת המסומנת כדי ללכת. כשהרמזים נגמרים או שאין פתרון מוצג הסבר; «התחילו מחדש» מתחיל מההתחלה'
     ]
   },
   'n_queens': {
@@ -47104,6 +53452,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'N-Queens: maglagay ng N na reyna sa N×N na board para walang magkaparehong row, kolumna, o dayagonal (hindi puwedeng magkasama sa isang row, isang kolumna, o isang dayagonal ang dalawang reyna). I-tap ang bakanteng kahon para maglagay ng reyna, i-tap ang nailagay na reyna para alisin ito; maglagay ng N na reynang hindi nag-aatake sa isa\'t isa para makapasa',
       'Kapag ang tinap na puwesto ay inaatake ng nailagay nang reyna, ipapakita kung aling reyna ang kaaway nito at hindi ito ilalagay. Antas: Madali 4×4 (2 solusyon), 5 pahiwatig; Normal 6×6 (4 solusyon), 2 pahiwatig; Mahirap 8×8 (92 solusyon), 1 pahiwatig. Puntos = kwadrado ng bilang ng nailagay na reyna (puno ang board: 16 / 36 / 64)',
       'Itinuturing ng “Pahiwatig” na fixed ang mga nailagay nang reyna at gumagamit ng row-by-row backtracking para makahanap ng solusyong makakapuno sa lahat ng N row: sasabihin nito kung saang kolumna ilalagay ang reyna sa pinakamaliit na bakanteng row at i-highlight ang kahon (walang conflict sa mga nailagay na reyna at makukumpleto pa ang lahat). Kapag wala nang solusyon ang kasalukuyang ayos, magmumungkahi itong mag-alis ng ilan at subukan muli, nang hindi bawas sa pahiwatig; kapag naubos ang pahiwatig, sasabihin nito. Binubura ng “Simulan muli” ang board'
+    ],
+    fa: [
+      'ملکه‌های N: روی تخته N×N باید N ملکه گذاشته شود که نه در یک سطر، نه در یک ستون و نه در یک مورب مشترک باشند (هیچ دو ملکه‌ای نباید در یک سطر، ستون یا مورب باشند). روی خانه خالی ضربه بزنید تا ملکه بگذارید و روی ملکه گذاشته‌شده ضربه بزنید تا بردارید؛ با گذاشتن N ملکه بدون حمله به هم مرحله را رد می‌کنید',
+      'اگر خانه انتخاب‌شده تحت حمله ملکه‌های گذاشته‌شده باشد، اعلام می‌شود با کدام ملکه تضاد دارد و گذاشته نمی‌شود. دشواری: آسان ۴×۴ (۲ جواب)، ۵ راهنما؛ متوسط ۶×۶ (۴ جواب)، ۲ راهنما؛ دشوار ۸×۸ (۹۲ جواب)، ۱ راهنما. امتیاز = مربع تعداد ملکه‌های گذاشته‌شده (تخته کامل ۱۶ / ۳۶ / ۶۴)',
+      '«راهنما» ملکه‌های گذاشته‌شده را ثابت در نظر می‌گیرد و با بازگشت سطر به سطر جوابی برای پر کردن همه N سطر پیدا می‌کند: می‌گوید در کوچک‌ترین سطر خالی ملکه را در کدام ستون بگذارید و همان خانه را برجسته می‌کند (بدون تضاد و قابل تکمیل). اگر چیدمان فعلی جواب نداشته باشد پیشنهاد می‌دهد چند ملکه را بردارید و دوباره امتحان کنید، بدون کم کردن تعداد راهنما؛ وقتی راهنماها تمام شوند اطلاع می‌دهد. «شروع مجدد» تخته را پاک می‌کند'
+    ],
+    ur: [
+      'N ملکہ: N×N تختے پر N ملکائیں رکھیں کہ کوئی دو ایک قطار، ایک کالم یا ایک ترچھی لائن میں نہ ہوں۔ خالی خانے پر ٹیپ کر کے ملکہ رکھیں، رکھی ہوئی ملکہ پر ٹیپ کر کے ہٹا سکتے ہیں؛ N بے ضرر ملکائیں رکھ جائیں تو لیول مکمل',
+      'اگر ٹیپ کردہ جگہ پر پہلے سے رکھی ملکہ حملہ کرتی ہو تو بتایا جاتا ہے کہ کس ملکہ سے ٹکراؤ ہے اور ملکہ نہیں رکھی جاتی۔ مشکل: آسان 4×4 (2 حل)، 5 اشارے؛ درمیانہ 6×6 (4 حل)، 2 اشارے؛ مشکل 8×8 (92 حل)، 1 اشارہ۔ اسکور = رکھی گئی ملکاؤں کی تعداد کا مربع (پورا تختہ 16 / 36 / 64)',
+      '«اشارہ» رکھی ہوئی ملکاؤں کو مستقل شرط مان کر قطار بقطار بیک ٹریکنگ سے ایسا حل ڈھونڈتا ہے جو تمام N قطاریں پوری کرے: بتاتا ہے کہ سب سے چھوٹی خالی قطار میں ملکہ کس کالم میں رکھیں، اور وہ خانہ نمایاں کرتا ہے (رکھی ملکاؤں سے ٹکراؤ نہیں اور آگے پوری ہو سکتی ہے)۔ موجودہ ترتیب حل ناقابل ہو تو چند ملکائیں ہٹانے کا مشورہ دیتا ہے اور اشارے شمار نہیں ہوتے؛ اشارے ختم ہوں تو بتا دیتا ہے۔ «دوبارہ شروع» تختہ خالی کر دیتا ہے'
+    ],
+    he: [
+      'N מלכות: על לוח N×N מציבים N מלכות כך שאף שתיים אינן חולקות שורה, עמודה או אלכסון (אף זוג מלכות אינו באותה שורה, אותה עמודה או אותו אלכסון). הקישו על משבצת ריקה כדי להציב מלכה, ועל מלכה שכבר הוצבה כדי להסיר אותה; הציבו N מלכות שאינן תוקפות זו את זו כדי לעבור את השלב',
+      'אם המשבצת שהקלקתם נמצאת תחת איום של מלכה שכבר הוצבה, מוצג עם איזו מלכה יש התנגשות והמלכה אינה מוצבת. רמות: קל 4×4 (2 פתרונות), 5 רמזים; בינוני 6×6 (4 פתרונות), 2 רמזים; קשה 8×8 (92 פתרונות), רמז אחד. הניקוד = מספר המלכות שהוצבו בריבוע (לוח מלא 16 / 36 / 64)',
+      '«רמז» מתייחס למלכות שכבר הוצבו כאל תנאים קבועים, ומשתמש בנסיגה לאחור שורה אחרי שורה כדי למצוא פתרון שמשלים את כל N השורות: הוא אומר לכם באיזו עמודה להציב מלכה בשורה הריקה הקטנה ביותר, ומסמן את המשבצת (בלי התנגשות ועם אפשרות להשלים את כל השורות). אם הסידור הנוכחי כבר חסר פתרון, הוא יציע להסיר כמה מלכות ולנסות שוב, בלי לנכות מהרמזים; כשהרמזים נגמרים הוא מודיע על כך. «התחילו מחדש» מנקה את הלוח'
     ]
   },
   'monty_hall': {
@@ -47216,6 +53579,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Monty Hall problem: bawat round ay may 3 pinto, at may random na nakatagong 1 kotse at 2 kambing sa likod. Pumili ka muna ng isang pinto; ang host na nakakaalam kung nasaan ang kotse ay laging magbubukas ng ibang pintong may kambing (hindi bubuksan ang pinto mo o ang pintong may kotse). Pagkatapos, magpasya ka: itago ang napiling pinto o lumipat sa natitirang hindi nakabukas na pinto',
       'Pagkatapos ng pagsisiwalat, itatala ang panalo o pagkatalo ng round (ikaw ang pipili ng button para lumipat o manatili), sa kabuuang 10 / 12 / 18 round (Madali / Normal / Mahirap), at makapasa kapag nakapanalo ng 5 / 8 / 12 round. I-tap ang “Susunod na round” para magpatuloy; pagkatapos ng huling round ay awtomatikong magbubuod. Puntos = panalo × 10',
       'Bakit mas mabuti ang lumipat? Ang tsansang mapili ang kotse sa unang pili ay 1/3, at kambing ay 2/3; kapag kambing ang napili mo, ang host ay maaari lamang magbukas ng iba pang pintong may kambing, kaya ang natitirang pinto ay tiyak na kotse. Kaya ang paglipat ay may 2/3 na tsansa, ang pananatili ay 1/3 lamang. Ipapaliwanag ng “Pahiwatig” ang probabilidad na ito ayon sa yugto at irerekomenda ang paglipat, na may 4 / 2 / 1 pahiwatig bawat antas; binubura ng “Simulan muli” ang tala at nagsisimulang muli. Independent at random ang bawat round, kaya maaaring magbago-bago ang suwerte sa maikling panahon'
+    ],
+    fa: [
+      'مسئله سه در: هر دور ۳ در دارد که پشت آن‌ها به‌طور تصادفی ۱ خودرو و ۲ بز پنهان است. اول یک در انتخاب می‌کنید؛ مجری که جای خودرو را می‌داند حتماً در دیگری را که پشتش بز است باز می‌کند (در شما یا در خودرو را باز نمی‌کند). سپس باید تصمیم بگیرید: روی در خودتان بمانید یا به تنها در بازنشده دیگر سوییچ کنید',
+      'پس از رو شدن، برد یا باخت این دور ثبت می‌شود (سوییچ یا ماندن را با دکمه انتخاب می‌کنید)؛ در مجموع ۱۰ / ۱۲ / ۱۸ دور (آسان / متوسط / دشوار) انجام می‌شود و با ۵ / ۸ / ۱۲ برد قبول می‌شوید؛ پس از هر دور «دور بعد» را بزنید و پس از رو شدن دور آخر خودکار حساب می‌شود. امتیاز = تعداد برد × ۱۰',
+      'چرا سوییچ بهتر است؟ احتمال انتخاب خودرو در بار اول ۱/۳ و بز ۲/۳ است؛ اگر اول بز را انتخاب کرده باشید، مجری چاره‌ای جز باز کردن در بز دیگر ندارد و در باقی‌مانده حتماً خودرو است. پس احتمال برد با سوییچ ۲/۳ و با ماندن فقط ۱/۳ است. «راهنما» این احتمال را مرحله به مرحله توضیح می‌دهد و سوییچ را پیشنهاد می‌کند؛ هر دشواری ۴ / ۲ / ۱ راهنما دارد؛ «شروع مجدد» آمار را پاک و از نو شروع می‌کند. هر دور مستقل و تصادفی است و شانس کوتاه‌مدت ممکن است بالا و پایین شود'
+    ],
+    ur: [
+      'تین دروازوں کا مسئلہ: ہر راؤنڈ میں 3 دروازے ہوتے ہیں، دروازوں کے پیچھے بے ترتیب 1 گاڑی اور 2 بکریاں چھپی ہیں۔ آپ پہلے ایک دروازہ چنیں؛ گاڑی کی جگہ جاننے والا میزبان ہمیشہ کوئی دوسرا دروازہ کھولتا ہے جس کے پیچھے بکری ہو (نہ آپ کا دروازہ، نہ گاڑی والا)۔ پھر آپ نے فیصلہ کرنا ہے: اپنا دروازہ رکھیں یا بچے ہوئے بند دروازے پر جائیں',
+      'انکشاف کے بعد اس راؤنڈ کی جیت ہار درج ہوتی ہے (بدلنا یا رکنا آپ کے بٹن سے طے ہوتا ہے)، کل 10 / 12 / 18 راؤنڈ (آسان / درمیانہ / مشکل)، 5 / 8 / 12 راؤنڈ جیت لیں تو لیول مکمل؛ ہر راؤنڈ کے بعد «اگلا راؤنڈ» دبا کر آگے بڑھیں، آخری راؤنڈ کے انکشاف پر خودبخود حساب ہوتا ہے۔ اسکور = جیتے راؤنڈ × 10',
+      'دروازہ بدلنا کیوں بہتر ہے؟ پہلی بار گاڑی چننے کا امکان 1/3 ہے، بکری کا 2/3؛ اگر آپ نے بکری چنی تو میزبان کے پاس دوسرا بکری والا دروازہ کھولنے کے سوا کوئی چارہ نہیں، بچا ہوا دروازہ لازماً گاڑی والا ہوگا۔ اس لیے بدلنے سے جیت 2/3، ٹکے رہنے سے صرف 1/3۔ «اشارہ» مرحلہ بہ مرحلہ یہی احتمال سمجھا کر بدلنے کا مشورہ دیتا ہے، ہر مشکل میں 4 / 2 / 1 اشارے؛ «دوبارہ شروع» ریکارڈ صاف کر کے نیا آغاز کرتا ہے۔ ہر راؤنڈ آزاد اور بے ترتیب ہے، مختصر عرصے میں قسمت اوپر نیچے ہو سکتی ہے'
+    ],
+    he: [
+      'בעיית מונטי הול: בכל סיבוב 3 דלתות, ומאחוריהן מוסתרים באקראי מכונית אחת ושתי עיזים. קודם אתם בוחרים דלת; המנחה שיודע איפה המכונית תמיד פותח דלת אחרת שמאחוריה עז (הוא לא פותח את הדלת שבחרתם ולא את דלת המכונית). אחר כך עליכם להחליט: להישאר עם הדלת שבחרתם או לעבור לדלת האחרת שעוד סגורה',
+      'אחרי החשיפה נרשם ניצחון או הפסד בסיבוב (מעבר או הישארות נקבעים על ידי הכפתור שאתם לוחצים), ובסך הכול 10 / 12 / 18 סיבובים (קל / בינוני / קשה); עוברים אם ניצחתם 5 / 8 / 12 סיבובים; בסוף כל סיבוב הקישו על «הסיבוב הבא» כדי להמשיך, ואחרי החשיפה של הסיבוב האחרון הסיכום אוטומטי. הניקוד = ניצחונות × 10',
+      'למה כדאי להחליף דלת? בהתחלה ההסתברות לבחור במכונית היא 1/3, ובעז היא 2/3; אם בחרתם עז, המנחה יכול לפתוח רק את דלת העז האחרת, והדלת שנשארת היא בהכרח המכונית. לכן הסיכוי לנצח במעבר הוא 2/3, ובהישארות רק 1/3. «רמז» מסביר את ההסתברות הזאת לפי השלב וממליץ לעבור דלת, ובכל רמת קושי יש 4 / 2 / 1 רמזים; «התחילו מחדש» מנקה את התוצאות ומתחיל מחדש. כל סיבוב אקראי ובלתי תלוי, ובטווח הקצר המזל יכול להשתנות'
     ]
   },
   'knights_knaves': {
@@ -47328,6 +53706,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ang bawat naninirahan sa isla ay maaaring kabalyero na laging nagsasabi ng totoo o mandarambong na laging nagsisinungaling; bawat isa ay may isang pahayag tungkol sa pagkakakilanlan ng iba (halimbawa “Kabalyero si B” o “Hindi kami pareho ng uri ni C”). Dapat totoo ang pahayag ng kabalyero at mali ang sa mandarambong — sa pagbabasa ng lahat ng pahayag, tiyak at iisa ang pagkakakilanlan ng bawat isa',
       'Pagkatapos piliin ang “kabalyero” o “mandarambong” para sa bawat naninirahan, i-tap ang “Isumite”: kapag lahat ay tama, panalo ka; maaaring baguhin at isumite muli ang maling sagot, walang limitasyon. Bawat maling pagsumite o bawat pahiwatig na ginamit ay may bawas na 15 puntos sa huling puntos (pinakamababa 20 puntos). Ang hirap ang nagtatakda ng problema: Madali 3 tao, 3 pahayag, 3 pahiwatig; Normal 4 tao, 4 pahayag, 2 pahiwatig; Mahirap 5 tao, 6 pahayag, 1 pahiwatig, lahat ay garantadong may iisang solusyon',
       'Ang “Pahiwatig” ay magtuturo ng isang taong hindi mo pa nahuhusgahan nang tama at hindi pa napahiwatigan, at direktang sasabihin kung kabalyero o mandarambong siya — bawat paggamit ay kumakain ng isang pahiwatig; kapag tama na ang lahat, ipapaalala ng pahiwatig na isumite na. Ang “Simulan muli” ay magdadala ng bagong random na problema at magbubura ng mga sagot. Tandaan: hindi dapat kunin nang literal ang sinasabi ng mandarambong — ang susi sa paglutas ay ituring na kondisyon ang “sasabihin niya ito” ng bawat isa at alisin ang mga kontradiksyon'
+    ],
+    fa: [
+      'هر ساکن جزیره یا شوالیه‌ای است که همیشه راست می‌گوید یا رذلی که همیشه دروغ می‌گوید؛ هر کس یک جمله درباره هویت دیگری می‌گوید (مثلاً «B شوالیه است» یا «من و C از یک دسته نیستیم»). حرف شوالیه باید راست و حرف رذل باید دروغ باشد؛ با خواندن همه جملات می‌توان هویت هر کس را به‌طور یکتا تعیین کرد',
+      'برای هر ساکن «شوالیه» یا «رذل» را انتخاب کنید و «ثبت» را بزنید: اگر همه درست باشند مرحله را رد می‌کنید؛ اگر غلط باشد می‌توانید اصلاح و دوباره ثبت کنید، بدون محدودیت تعداد. هر ثبت غلط یا هر بار استفاده از راهنما ۱۵ امتیاز از امتیاز نهایی کم می‌کند (حداقل ۲۰ امتیاز). دشواری سؤال‌ها را تعیین می‌کند: آسان ۳ نفر ۳ جمله، ۳ راهنما؛ متوسط ۴ نفر ۴ جمله، ۲ راهنما؛ دشوار ۵ نفر ۶ جمله، ۱ راهنما، و هر سؤال جواب یکتا دارد',
+      '«راهنما» یکی از کسانی را که هنوز درست قضاوت نکرده‌اید و درباره‌اش راهنما نگرفته‌اید نام می‌برد و مستقیم می‌گوید شوالیه است یا رذل؛ هر بار یک راهنما مصرف می‌شود؛ اگر همه را درست قضاوت کرده باشید، راهنما یادآوری می‌کند که مستقیم ثبت کنید. با زدن «شروع مجدد» یک سؤال تصادفی جدید می‌آید و پاسخ‌ها پاک می‌شوند. توجه: حرف رذل را نباید تحت‌اللفظی باور کرد؛ کلید حل این است که «هر کس چنین می‌گوید» را به عنوان شرط در نظر بگیرید و تناقض‌ها را حذف کنید'
+    ],
+    ur: [
+      'جزیرے کا ہر باشندہ یا ہمیشہ سچ بولنے والا نائٹ ہے یا ہمیشہ جھوٹ بولنے والا کنیو؛ ہر ایک دوسروں کی پہچان کے بارے میں ایک جملہ کہتا ہے (مثلاً «B نائٹ ہے»، «میں اور C ایک ہی قسم کے نہیں»)۔ نائٹ کا جملہ سچ اور کنیو کا جھوٹا ہونا ضروری ہے — تمام بیانات پڑھ کر ہر ایک کی پہچان منفرد طور پر طے ہو جاتی ہے',
+      'ہر باشندے کے لیے «نائٹ» یا «کنیو» چن کر «جمع کرائیں» دبائیں: سب درست ہوں تو لیول مکمل؛ غلط ہو تو بدل کر دوبارہ جمع کر سکتے ہیں، کوئی حد نہیں۔ ہر غلط جمع کرانے یا ہر اشارے کے استعمال پر آخری اسکور 15 نمبر کم ہوتا ہے (کم از کم 20 نمبر)۔ مشکل سوال کا تعین کرتی ہے: آسان 3 افراد 3 جملے، 3 اشارے؛ درمیانہ 4 افراد 4 جملے، 2 اشارے؛ مشکل 5 افراد 6 جملے، 1 اشارہ، ہر سوال کا حل منفرد ہونا یقینی',
+      '«اشارہ» ایسے شخص کا نام لیتا ہے جسے آپ نے نہ درست پہچانا ہو نہ اس کے بارے میں اشارہ لیا ہو، اور سیدھا بتا دیتا ہے کہ وہ نائٹ ہے یا کنیو — ہر بار ایک اشارہ خرچ ہوتا ہے؛ اگر سب کو درست پہچان چکے ہوں تو اشارہ یاد دلاتا ہے کہ سیدھا جمع کرائیں۔ «دوبارہ شروع» نیا بے ترتیب سوال لاتا ہے اور جوابات صاف کر دیتا ہے۔ دھیان رہے: کنیو کی بات لفظی طور پر نہ مانیں — ہر شخص کے «ایسا کہے گا» کو شرط مان کر تضادات خارج کرنا ہی حل کا راز ہے'
+    ],
+    he: [
+      'כל תושב באי הוא או אביר שתמיד אומר אמת או נבל שתמיד משקר; כל אחד אומר משפט אחד על הזהות של אחרים (למשל «B הוא אביר» או «אני ו־C איננו מאותו סוג»). דברי האביר חייבים להיות אמת ודברי הנבל חייבים להיות שקר — אחרי שקוראים את כל ההצהרות אפשר לקבוע באופן יחיד את הזהות של כל אחד',
+      'אחרי שקבעתם לכל תושב «אביר» או «נבל» הקישו על «שלחו»: אם הכול נכון — עברתם את השלב; תשובה שגויה אפשר לתקן ולשלוח שוב, בלי הגבלת מספר פעמים. כל שליחה שגויה וכל שימוש ברמז מפחיתים 15 נקודות מהניקוד הסופי (מינימום 20 נקודות). רמת הקושי קובעת את החידה: קל 3 אנשים ו־3 משפטים, 3 רמזים; בינוני 4 אנשים ו־4 משפטים, 2 רמזים; קשה 5 אנשים ו־6 משפטים, רמז אחד, וכל חידה מובטחת עם פתרון יחיד',
+      '«רמז» יצביע על תושב שעוד לא קבעתם נכון ושעוד לא קיבלתם עליו רמז, ויגיד לכם ישירות אם הוא אביר או נבל — כל שימוש מנצל רמז אחד; אם כבר קבעתם את כולם נכון, הרמז יזכיר לכם לשלוח את התשובה. הקשה על «התחילו מחדש» תחליף לחידה אקראית חדשה ותנקה את התשובות. שימו לב: אסור להאמין לדברי הנבל כפשוטם — הסוד לפתרון הוא להתייחס ל«מה שכל אחד היה אומר» כאל תנאי ולפסול סתירות'
     ]
   },
   'wythoff': {
@@ -47440,6 +53833,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Wythoff\'s game: may dalawang bunton ng bato na may ilang piraso sa simula (Madali 5 at 8, Normal 9 at 14, Mahirap 13 at 21). Ang tao sa turno ay kailangang kumuha ng kahit anong positibong bilang mula sa bunton A, o sa bunton B, o parehong bilang mula sa dalawang bunton; ang makakuha ng huling bato (o makapag-alis ng laman ng dalawang bunton) ay panalo',
       'Paano: i-tap muna ang “Bunton A”, “Bunton B”, o “Dalawang bunton”, pagkatapos ay i-adjust gamit ang − / ＋ ang bilang na kukunin, at pindutin ang “Kunin” para kumpirmahin; saka sasagot ang kompyuter. Kapag naubos ang bato, agad na magbubuod: kapag ikaw ang nag-alis ng lahat → panalo (100 puntos); kapag kompyuter ang nag-alis → talo ka sa round na ito, at ang puntos mo ay ang bilang ng batong nakuha mo sa round. Ang “Simulan muli” ay bagong laro',
       'Bakit mahirap talunin ang kompyuter sa Mahirap? Kapag ang pagkakaiba ng dalawang bunton ay d, ang posisyong ang mas maliit ay eksaktong ⌊d×φ⌋ (φ≈1.618) ay natalong posisyon (P-position), gaya ng (1,2), (3,5), (8,13), (12,20); mula sa ibang posisyon ay laging may isang hakbang patungo sa P, ngunit mula sa P ang anumang galaw ay bumabalik sa panalong posisyon. Laging ibinabalik ng Mahirap na kompyuter ang posisyon sa P; para talunin ito, kailangang ibalik mo rin sa P ang posisyon sa bawat galaw. Ang “Pahiwatig” ay nagbibigay ng panalong galaw at nagpapaliwanag ng formula; kapag P na ang posisyon, sasabihin nito na walang panalong galaw. Bilang ng pahiwatig: Madali 3, Normal 2, Mahirap 1'
+    ],
+    fa: [
+      'بازی ویثوف: دو توده سنگ که در شروع هر کدام تعدادی دارند (آسان ۵ و ۸، متوسط ۹ و ۱۴، دشوار ۱۳ و ۲۱). نفری که نوبتش است باید از توده A هر تعداد مثبت، یا از توده B هر تعداد مثبت، یا از هر دو توده به تعداد مساوی بردارد؛ کسی که آخرین سنگ را بردارد (یا هر دو توده را خالی کند) برنده است',
+      'کنترل: اول یکی از «توده A»، «توده B» یا «هر دو» را انتخاب کنید، سپس با − / + تعداد را تنظیم کنید و «بردار» را برای تأیید بزنید؛ بعد رایانه پاسخ می‌دهد. با تمام شدن سنگ‌ها فوراً حساب می‌شود: اگر شما همه را برداشتید مرحله را رد می‌کنید (۱۰۰ امتیاز)؛ اگر رایانه همه را برداشت این دور را می‌بازید و امتیاز شما برابر تعداد سنگ‌هایی است که در این دور برداشته‌اید. «شروع مجدد» بازی را از نو آغاز می‌کند',
+      'چرا شکست دادن رایانه دشوار سخت است؟ وقتی اختلاف دو توده d است، وضعیتی که توده کوچک‌تر دقیقاً ⌊d×φ⌋ باشد (φ≈1.618) وضعیت باخت (P) است، مثل (1,2)، (3,5)، (8,13)، (12,20)؛ از هر وضعیت دیگر همیشه می‌توان در یک حرکت به P رسید و از P هر حرکتی به وضعیت برد برمی‌گردد. رایانه دشوار در هر حرکت وضعیت را به P برمی‌گرداند؛ برای بردنش شما هم باید در هر حرکت وضعیت را به P برگردانید. «راهنما» حرکت برنده را نشان می‌دهد و این فرمول را توضیح می‌دهد؛ اگر وضعیت فعلی P باشد می‌گوید حرکت برنده‌ای وجود ندارد. تعداد راهنماها: آسان ۳، متوسط ۲، دشوار ۱'
+    ],
+    ur: [
+      'ویٹہوف کا کھیل: پتھروں کے دو ڈھیر شروع میں کتنے ہی ہوں (آسان 5 اور 8، درمیانہ 9 اور 14، مشکل 13 اور 21)۔ جس کی باری ہو اسے A ڈھیر سے کوئی بھی مثبت تعداد، یا B ڈھیر سے کوئی بھی مثبت تعداد، یا دونوں ڈھیروں سے برابر تعداد اٹھانی ہوتی ہے؛ ایک ہی بار آخری پتھر (یا دونوں ڈھیر) اٹھا لینے والا جیتتا ہے',
+      'عمل: پہلے «A ڈھیر»، «B ڈھیر» یا «دونوں ڈھیر» میں سے ایک چنیں، پھر − / + سے اٹھانے کی تعداد مقرر کریں، «اٹھا لیں» دبا کر تصدیق کریں؛ پھر کمپیوٹر جواب دیتا ہے۔ پتھر ختم ہوتے ہی حساب: آپ نے ختم کیا → لیول مکمل (100 نمبر)؛ کمپیوٹر نے ختم کیا → یہ راؤنڈ آپ ہارے، اسکور آپ کے اس راؤنڈ میں اٹھائے پتھروں کی تعداد ہے۔ «دوبارہ شروع» نیا راؤنڈ',
+      'مشکل کمپیوٹر کو ہرانا کیوں دشوار ہے؟ جب دو ڈھیروں کا فرق d ہو، تو جس صورت میں چھوٹا ڈھیر ٹھیک ⌊d×φ⌋ ہو (φ≈1.618) وہ ہار کی حالت (P پوزیشن) ہے، مثلاً (1,2)، (3,5)، (8,13)، (12,20)؛ کسی بھی اور حالت سے ایک قدم میں P پر پہنچا جا سکتا ہے، مگر P سے ہر قدم واپس جیت کی حالت میں لے جاتا ہے۔ مشکل کمپیوٹر ہر قدم حالت کو P پر لوٹا دیتا ہے؛ اسے ہرانے کے لیے آپ کو بھی ہر قدم P پر لوٹانا ہوگا۔ «اشارہ» جیت کا قدم بتاتا ہے اور یہ فارمولا سمجھاتا ہے؛ اگر حالت پہلے سے P ہو تو بتاتا ہے کہ کوئی جیت کا قدم نہیں۔ اشارے: آسان 3، درمیانہ 2، مشکل 1'
+    ],
+    he: [
+      'משחק וית\'וף: שתי ערימות אבנים שבהתחלה יש בהן מספר נתון של אבנים (קל 5 ו־8, בינוני 9 ו־14, קשה 13 ו־21). בתור שלכם חייבים לקחת מספר חיובי כלשהו מערימה A, או מספר חיובי כלשהו מערימה B, או אותה כמות משתי הערימות יחד; מי שלוקח את האבן האחרונה (או מרוקן את שתי הערימות) מנצח',
+      'פעולה: קודם בוחרים בין «ערימה A», «ערימה B» או «שתי הערימות», ואז מכווננים בעזרת − / + את הכמות הרצויה ולוחצים על «קחו» לאישור; המחשב עונה אחר כך. כשהאבנים נגמרות מסתכם מיד: אתם ריקנתם → עברתם את השלב (100 נקודות); המחשב ריקן → הפסדתם את הסיבוב, והניקוד שלכם הוא מספר האבנים שלקחתם בסיבוב הזה. «התחילו מחדש» פותח משחק חדש',
+      'למה קשה לנצח את המחשב ברמה הקשה? כשההפרש בין הערימות הוא d, המצב שבו הקטנה שווה בדיוק ל־⌊d×φ⌋ (φ≈1.618) הוא מצב מפסיד (P), למשל (1,2), (3,5), (8,13), (12,20); מכל מצב אחר תמיד אפשר להגיע בצעד אחד למצב P, ומכל צעד מתוך P חוזרים למצב מנצח. המחשב ברמה הקשה מחזיר בכל צעד את המצב ל־P; כדי לנצח אותו, גם אתם צריכים להחזיר את המצב ל־P בכל צעד. «רמז» מציג את המהלך המנצח ומסביר את הנוסחה; אם אתם כבר במצב P, הוא מסביר שאין מהלך מנצח. מספר הרמזים: קל 3, בינוני 2, קשה 1'
     ]
   },
   'euclid': {
@@ -47552,6 +53960,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Euclid\'s game: ang paunang dalawang numero ay (7,2) sa Madali, (12,5) sa Normal, (18,5) sa Mahirap. Bawat hakbang, maaari lamang bawasan ang mas malaking numero ng kahit anong positibong multiple ng mas maliit (maaaring 1×, 2×… hanggang hindi maging negatibo ang resulta); kapag umabot sa 0 ang isa sa mga numero, agad na panalo ang gumawa ng hakbang na iyon',
       'Paano: ililista ng interface ang lahat ng legal na button ng multiple (halimbawa “Bawas 1×”, “Bawas 2×”); i-tap ang isang button para makagawa ng galaw, saka sasagot ang kompyuter. Kapag umabot sa 0: ikaw ang nagpababa sa 0 → panalo (100 puntos); kompyuter ang nagpababa → talo ka sa round, at ang puntos = bilang ng galaw mo sa round × 10. Ang “Simulan muli” ay bagong laro',
       'Bakit may kaugnayan sa golden ratio? Kapag hindi pantay ang dalawang numero at ang malaki/maliit < φ (≈1.618), natalong posisyon ito: 1× lamang ang maaaring ibawas, na nagbibigay sa kalaban ng panalong posisyon; kapag malaki/maliit ≥ φ, may isang galaw na may bestimmong multiple na nagbabalik sa natalong posisyon. Laging ginagawa ito ng Mahirap na kompyuter; ang “Pahiwatig” ay nagbibigay ng multiple na ibawas at nagpapaliwanag ng kondisyon ng ratio; kapag ang malaki ay eksaktong multiple ng maliit, ipapaalala ng pahiwatig na ibawas diretso sa 0 para manalo. Bilang ng pahiwatig: Madali 3, Normal 2, Mahirap 1'
+    ],
+    fa: [
+      'بازی اقلیدس: دو عدد در شروع (7,2) برای آسان، (12,5) برای متوسط و (18,5) برای دشوار هستند. در هر قدم فقط می‌توانید عدد بزرگ‌تر را به اندازه هر مضرب مثبت عدد کوچک‌تر کم کنید (می‌توانید ۱ برابر، ۲ برابر و غیره کم کنید تا نتیجه منفی نشود)؛ وقتی یکی از اعداد به ۰ برسد، کسی که این حرکت را انجام داده فوراً برنده است',
+      'کنترل: رابط همه دکمه‌های مضرب قانونی فعلی را نشان می‌دهد (مثلاً «کم کردن ۱ برابر»، «کم کردن ۲ برابر»)؛ با ضربه روی یک دکمه یک حرکت انجام می‌شود و رایانه پاسخ می‌دهد. با رسیدن عدد به ۰ حساب می‌شود: اگر شما به ۰ برسانید مرحله را رد می‌کنید (۱۰۰ امتیاز)؛ اگر رایانه به ۰ برساند این دور را می‌بازید و امتیاز = تعداد حرکت‌های شما در این دور × ۱۰. «شروع مجدد» بازی را از نو آغاز می‌کند',
+      'چرا به نسبت طلایی مربوط است؟ وقتی دو عدد برابر نیستند و عدد بزرگ / عدد کوچک < φ (با φ≈1.618) باشد وضعیت باخت است: در این حالت فقط می‌توانید ۱ برابر کم کنید و جایگاه برد را به حریف می‌دهید؛ تا وقتی بزرگ / کوچک ≥ φ باشد، حرکتی برای کم کردن مضربی وجود دارد که وضعیت را به باخت برگرداند. رایانه دشوار در هر حرکت همین کار را می‌کند؛ «راهنما» مضرب لازم و شرط نسبت را توضیح می‌دهد؛ اگر عدد بزرگ دقیقاً مضرب صحیح عدد کوچک باشد، راهنما یادآوری می‌کند مستقیم تا ۰ کم کنید و ببرید. تعداد راهنماها: آسان ۳، متوسط ۲، دشوار ۱'
+    ],
+    ur: [
+      'اقلیدس کا کھیل: دو اعداد شروع میں (7,2) آسان، (12,5) درمیانہ، (18,5) مشکل۔ ہر قدم صرف بڑے عدد میں سے چھوٹے عدد کا کوئی بھی مثبت ضرب (1 گنا، 2 گنا… جب تک نتیجہ منفی نہ ہو) گھٹایا جا سکتا ہے؛ جب کوئی عدد 0 ہو جائے تو یہ قدم چلنے والا فوراً جیت جاتا ہے',
+      'عمل: انٹرفیس موجود تمام جائز ضربی بٹن دکھاتا ہے (مثلاً «1 گنا گھٹائیں»، «2 گنا گھٹائیں»)؛ ایک بٹن دبائیں تو ایک قدم مکمل، پھر کمپیوٹر جواب دیتا ہے۔ عدد 0 ہوتے ہی حساب: آپ نے 0 کیا → لیول مکمل (100 نمبر)؛ کمپیوٹر نے 0 کیا → یہ راؤنڈ آپ ہارے، اسکور = اس راؤنڈ میں آپ کے چلے قدموں × 10۔ «دوبارہ شروع» نیا راؤنڈ',
+      'یہ سنہری نسبت سے کیوں جڑا ہے؟ جب اعداد برابر نہ ہوں اور بڑا/چھوٹا < φ (φ≈1.618) ہو تو یہ ہار کی حالت ہے: تب صرف 1 گنا گھٹایا جا سکتا ہے، اور یہ جیت کی حالت مخالف کے حوالے کر دیتا ہے؛ جب بھی بڑا/چھوٹا ≥ φ ہو، کوئی نہ کوئی ضرب گھٹا کر حالت واپس ہار کی حالت پر دی جا سکتی ہے۔ مشکل کمپیوٹر ہر قدم یہی کرتا ہے؛ «اشارہ» گھٹانے والی ضرب بتاتا ہے اور نسبت کی شرط سمجھاتا ہے؛ اگر بڑا عدد چھوٹے کا عین ضرب ہو تو اشارہ یاد دلاتا ہے کہ سیدھا 0 کر کے جیت جائیں۔ اشارے: آسان 3، درمیانہ 2، مشکل 1'
+    ],
+    he: [
+      'משחק אוקלידס: שני המספרים בהתחלה הם (7,2) בקל, (12,5) בבינוני ו־(18,5) בקשה. בכל צעד אפשר להחסיר מהמספר הגדול כל כפולה שלמה חיובית של הקטן (אפשר 1, 2 וכן הלאה עד שהתוצאה אינה שלילית); כשאחד המספרים מגיע ל־0, השחקן שעשה את הצעד מנצח מיד',
+      'פעולה: הממשק מציג את כל כפתורי הכפולות החוקיים (למשל «החסר 1», «החסר 2»); הקשה על כפתור מבצעת צעד, והמחשב עונה אחר כך. כשמספר מגיע ל־0 מסתכם: אתם הגעתם ל־0 → עברתם את השלב (100 נקודות); המחשב הגיע ל־0 → הפסדתם את הסיבוב, והניקוד = מספר הצעדים שעשיתם בסיבוב × 10. «התחילו מחדש» פותח משחק חדש',
+      'למה זה קשור ליחס הזהב? כשהמספרים אינם שווים והיחס בין הגדול לקטן קטן מ־φ (φ≈1.618), זהו מצב מפסיד: אז אפשר להחסיר רק כפולה של 1, וזה מעביר את עמדת הניצחון ליריב; בכל מקרה שהיחס גדול או שווה ל־φ, יש צעד שמחסיר כפולה מתאימה ומחזיר את המצב למצב מפסיד. המחשב ברמה הקשה עושה את הצעד הזה בכל פעם; «רמז» מציג את הכפולה שכדאי להחסיר ומסביר את תנאי היחס; אם הגדול הוא כפולה מדויקת של הקטן, הרמז מזכיר לכם להחסיר עד 0 ולנצח. מספר הרמזים: קל 3, בינוני 2, קשה 1'
     ]
   },
   'goofspiel': {
@@ -47664,6 +54087,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bidding war (Goofspiel, purong diskarteng laro ng baraha): bawat manlalaro ay may mga bidding card na 1..N, at ang mga prize card na 1..N ay hinalo-halo at ibinubukas isa-isa bawat round. Bawat round, palihim na naglalabas ang dalawang panig ng isang hindi pa nagagamit na bidding card: ang mas mataas ang bid ay nanalo ng puntos ng prize sa round, walang puntos ang tabla, at itinatapon ang nagamit na bid card. Pagkatapos ng N round, panalo ang may mas mataas na kabuuan; hindi panalo ang tabla. Antas: Madali N=5 / 3 pahiwatig / random na nagbi-bid ang kompyuter; Normal N=7 / 2 pahiwatig / ang kompyuter ay naglalabas ng pinakamalapit sa halaga ng prize ng round; Mahirap N=9 / 1 pahiwatig / ang kompyuter ay naglalabas ng pinakamalapit sa “prize ng round × kabuuan ng sariling natitirang bid card ÷ kabuuan ng natitirang prize”',
       'Paano: sa turno mo, i-tap ang button na “Mag-bid ng N” para mag-bid; pagkatapos ay ipapakita ang naging bid ng dalawa, kung sino ang nanalo ng prize, at ang kasalukuyang iskor. Kung hindi pa huling round, i-tap ang “Susunod na round” para buksan ang susunod na prize card. Random ang pagkakasunod-sunod at pagbubukas ng mga prize card; itinatapon ang nagamit na bid card. Ang button ng pahiwatig ay magmumungkahi ng pinakamagandang bid card sa round ayon sa natitirang baraha mo at kabuuan ng natitirang prize (bawat paggamit ay kumakain ng isang pahiwatig). Ang “Simulan muli” ay nagsisimulang muli at muling hinahalo ang mga prize card',
       'Maliit na estratehiya: kailangang mas mataas ang bid mo kaysa sa kompyuter para makuha ang prize, at walang puntos ang tabla. Ang mahahalagang prize ay dapat bidan ng mataas, ngunit ang malalaking card ay nauubos: kapag inaasahan mong matatalo sa round na ito, ilabas ang pinakamaliit na card para mabawasan ang lugi at itago ang malalaking card para sa mas malalaking prize; sa kabilang dako, kapag naintindihan mo na ang pattern ng kompyuter, maaari mong makuha ang prize gamit ang pinakamaliit na card na isang antas lang ang taas sa kanya. Gumagamit lamang ang kompyuter ng pampublikong impormasyon (prize ng round, kabuuan ng natitirang prize, sariling natitirang card) at hindi sumisilip sa napili mo sa round; ang pahiwatig ay nagbibigay din ng payo ayon lamang sa sarili mong natitirang card at hindi ibinubunyag ang lihim na bid ng kompyuter'
+    ],
+    fa: [
+      'جنگ پیشنهاد قیمت (Goofspiel، بازی کارتی با استراتژی محض): هر بازیکن کارت‌های پیشنهاد 1..N دارد و کارت‌های جایزه 1..N پس از بُر خوردن یکی یکی در هر دور رو می‌شوند. در هر دور هر دو طرف مخفیانه یک کارت پیشنهاد استفاده‌نشده بازی می‌کنند: پیشنهاد بالاتر امتیاز جایزه این دور را می‌برد، مساوی امتیازی ندارد و کارت‌های استفاده‌شده دور انداخته می‌شوند. پس از N دور طرف با امتیاز بیشتر برنده است؛ مساوی برد حساب نمی‌شود. دشواری: آسان N=5 / ۳ راهنما / رایانه تصادفی پیشنهاد می‌دهد؛ متوسط N=7 / ۲ راهنما / رایانه نزدیک‌ترین کارت به ارزش جایزه این دور را بازی می‌کند؛ دشوار N=9 / ۱ راهنما / رایانه نزدیک‌ترین کارت به «جایزه این دور × مجموع کارت‌های پیشنهاد باقی‌مانده خودش ÷ مجموع جوایز باقی‌مانده» را بازی می‌کند',
+      'کنترل: در نوبت شما یکی از دکمه‌های «پیشنهاد N» را برای دادن پیشنهاد ضربه بزنید؛ سپس نمایش داده می‌شود شما و رایانه در این دور چه دادید، چه کسی جایزه را برد و امتیاز فعلی چیست. اگر دور آخر نباشد، «دور بعد» را بزنید تا کارت جایزه بعدی رو شود. ترتیب بزرگی کارت‌های جایزه و ترتیب رو شدن تصادفی است؛ کارت‌های پیشنهاد استفاده‌شده دور انداخته می‌شوند. دکمه راهنما بر اساس کارت‌های باقی‌مانده شما و مجموع جوایز باقی‌مانده، بهترین کارت این دور را پیشنهاد می‌دهد (هر بار یک راهنما مصرف می‌شود). «شروع مجدد» از نو شروع می‌کند و کارت‌های جایزه را دوباره بُر می‌زند',
+      'استراتژی کوچک: برای بردن جایزه باید پیشنهادتان از رایانه بالاتر باشد؛ مساوی امتیازی ندارد. جایزه‌های باارزش مستحق پیشنهاد بالا هستند، اما کارت‌های بزرگ یکی یکی تمام می‌شوند: اگر پیش‌بینی می‌کنید این دور را به رایانه می‌بازید، بهتر است کوچک‌ترین کارتتان را برای کاهش ضرر بازی کنید و کارت‌های بزرگ را برای جایزه‌های بزرگ‌تر نگه دارید؛ برعکس، پس از شناختن الگوی رایانه می‌توانید با کوچک‌ترین کارتی که یک پله از آن بالاتر است جایزه را بربایید. رایانه فقط بر اساس اطلاعات عمومی (جایزه فعلی، مجموع جوایز باقی‌مانده، کارت‌های باقی‌مانده خودش) پیشنهاد می‌دهد و انتخاب این دور شما را نمی‌بیند؛ راهنما هم فقط بر اساس کارت‌های باقی‌مانده خود شما پیشنهاد می‌دهد و پیشنهاد مخفی رایانه را لو نمی‌دهد'
+    ],
+    ur: [
+      'بولی کی جنگ (گوف اسپیل، خالص حکمت عملی کا تاش کا کھیل): ہر کھلاڑی کے پاس بولی کے پتے 1..N ہیں، انعامی پتے 1..N شفل کر کے ایک ایک راؤنڈ میں کھلے ہوتے ہیں۔ ہر راؤنڈ میں دونوں خفیہ طور پر ایک نہ استعمال شدہ بولی کا پتہ چلاتے ہیں: اونچی بولی والا اس راؤنڈ کے انعامی نمبر جیتتا ہے، برابر ہوں تو دونوں کو کچھ نہیں، بولی کا پتہ استعمال کے بعد ضائع۔ N راؤنڈ کے بعد کل اسکور زیادہ والا جیتتا ہے؛ برابر جیت نہیں۔ مشکل: آسان N=5 / 3 اشارے / کمپیوٹر بے ترتیب بولی؛ درمیانہ N=7 / 2 اشارے / کمپیوٹر اس راؤنڈ کے انعامی نمبر کے قریب ترین پتہ؛ مشکل N=9 / 1 اشارہ / کمپیوٹر «اس راؤنڈ کا انعام × اپنے باقی بولی پتوں کا مجموعہ ÷ باقی انعامات کا مجموعہ» کے قریب ترین پتہ چلاتا ہے',
+      'عمل: آپ کی باری میں «N بولیں» والا کوئی بٹن دبا کر بولی مکمل کریں؛ پھر دکھایا جاتا ہے کہ آپ اور کمپیوٹر نے اس راؤنڈ کیا بولی لگائی، انعام کس نے جیتا، اور موجودہ اسکور۔ اگر آخری راؤنڈ نہ ہو تو «اگلا راؤنڈ» دبا کر اگلا انعامی پتہ کھولیں۔ انعامی پتوں کی ترتیب اور کھلنے کا سلسلہ بے ترتیب ہے؛ استعمال شدہ بولی پتے ضائع۔ اشارہ بٹن آپ کے باقی پتوں اور باقی انعامات کے مجموعے کے مطابق اس راؤنڈ کا سب سے قیمتی بولی پتہ تجویز کرتا ہے (ہر بار ایک اشارہ خرچ)۔ «دوبارہ شروع» ازسرِ نو شروع کر کے انعامی پتے دوبارہ شفل کرتا ہے',
+      'چھوٹی حکمت عملی: انعام پانے کے لیے کمپیوٹر سے اونچی بولی لگانی ہوگی، برابر ہوں تو کسی کو کچھ نہیں۔ زیادہ قیمتی انعام کے لیے اونچی بولی دینی چاہیے، مگر بڑے پتے محدود ہیں: اگر اس راؤنڈ میں ہار متوقع ہو تو نقصان روکنے کے لیے سب سے چھوٹا پتہ چلائیں اور بڑے پتے بڑے انعام کے لیے بچائیں؛ دوسری طرف کمپیوٹر کا طریقہ سمجھ لینے کے بعد اس سے صرف ایک درجہ بڑا سب سے چھوٹا پتہ چلا کر انعام چھینا جا سکتا ہے۔ کمپیوٹر صرف عوامی معلومات (اس راؤنڈ کا انعام، باقی انعامات کا مجموعہ، اپنے باقی پتے) سے بولی لگاتا ہے، آپ کا موجودہ انتخاب نہیں دیکھتا؛ اشارہ بھی صرف آپ کے اپنے باقی پتوں کی بنیاد پر مشورہ دیتا ہے، کمپیوٹر کی خفیہ بولی ظاہر نہیں کرتا'
+    ],
+    he: [
+      'מלחמת הצעות (Goofspiel, משחק קלפים אסטרטגי טהור): לכל שחקן קלפי הצעה 1..N, וקלפי הפרס 1..N מעורבבים ונחשפים אחד בכל סיבוב. בכל סיבוב שני הצדדים מגלים בחשאי קלף הצעה שעוד לא נוצל: ההצעה הגבוהה יותר זוכה בנקודות הפרס של הסיבוב, תיקו אינו מזכה אף צד, והקלפים שהוצגו מוסרים. אחרי N סיבובים מי שסך הנקודות שלו גבוה יותר מנצח; תיקו אינו נחשב לניצחון. רמות: קל N=5 / 3 רמזים / המחשב מציע באקראי; בינוני N=7 / 2 רמזים / המחשב מציע את הקלף הקרוב ביותר לערך הפרס של הסיבוב; קשה N=9 / רמז אחד / המחשב מציע את הקלף הקרוב ביותר ל«פרס הסיבוב × סכום קלפי ההצעה שנותרו לו ÷ סכום הפרסים שנותרו»',
+      'פעולה: בתורכם הקישו על כפתור «הצע N» כדי לבצע הצעה; אחר כך מוצגים מה כל אחד מכם הציע בסיבוב, מי זכה בפרס והניקוד הנוכחי. אם זה לא הסיבוב האחרון, הקישו על «הסיבוב הבא» כדי לחשוף את קלף הפרס הבא. סדר קלפי הפרס וסדר החשיפה אקראיים; קלף הצעה שהוצג מוסר. כפתור הרמז מציע את הקלף הכי משתלם לסיבוב לפי הקלפים שנותרו לכם ולפי סך הפרסים שנותרו (כל רמז מנצל שימוש אחד). «התחילו מחדש» מתחיל מחדש ומערבב את קלפי הפרס',
+      'אסטרטגיה קטנה: צריך להציע יותר מהמחשב כדי לזכות בפרס, ותיקו אינו מזכה אף צד. פרסים בעלי ערך גבוה שווים הצעות גבוהות, אבל קלפים גדולים יש במספר מוגבל: אם צפוי שאתם מפסידים בסיבוב הזה, אפשר להציע את הקלף הקטן ביותר כדי לעצור את ההפסד ולשמור קלפים גדולים לפרסים גדולים יותר; לעומת זאת, אחרי שלמדתם את דפוס המחשב, אפשר לזכות בפרס עם הקלף הקטן ביותר שמנצח אותו בהפרש של דרגה אחת. המחשב מסתמך רק על מידע גלוי (הפרס הנוכחי, סך הפרסים שנותרו והקלפים שנותרו לו), אינו מציץ בבחירה שלכם בסיבוב, וגם הרמז מסתמך רק על הקלפים שנותרו לכם ואינו חושף מה המחשב מציע בחשאי'
     ]
   },
   'hearts': {
@@ -47776,6 +54214,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hearts (variant na walang pasahan): 4 na manlalaro (ikaw + 3 kompyuter), 52 baraha, tig-13 bawat isa, 13 trick. Bawat trick, isang baraha ang ilalabas ng bawat isa, at kailangang sundan ang suit ng unang baraha; kapag wala nito, maaaring magtapon ng kahit ano. Ang bawat puso ay 1 puntos, ang reyna ng spade ay 13 puntos; mas mababa ang parusa, mas mabuti',
       'Espesyal na panuntunan: ang may hawak ng ♣2 ang maglalabas ng ♣2 sa unang trick; bawal ang puso o reyna ng spade sa unang trick (maliban kung mga penalty card na lamang ang nasa kamay). Kapag naipatapon na ang isang puso, “nabasag” na ito at maaari nang manguna sa puso (kung puso na lamang ang natitira sa iyo, pinapayagan). Kapag nakolekta ng isang tao ang lahat ng 13 puso at ang reyna ng spade (ang orihinal na 26 puntos), magaganap ang “kolektang labintatlo”: siya ay makakakuha ng 0 puntos, at ang iba pang tatlo ay makakakuha ng 26 puntos bawat isa',
       'Paano at pagpupuntos: ipinapakita sa itaas ang kasalukuyang trick, ang live na parusa mo, at bilang ng pahiwatig. Maaari ka lamang mag-tap ng baraha kapag turno mo na: ang lila ay legal, ang abo ay hindi maaaring ilabas sa ngayon (kailangang sundan ang suit at iba pa). Ang “Pahiwatig” ay magmumungkahi, gamit ang parehong estratehiya ng Mahirap na kompyuter, kung anong baraha ang ilalabas mo at magpapaliwanag ng dahilan (pagsunod, pagtapon, o pamumuno), na may bilang na Madali 3 / Normal 2 / Mahirap 1; ang “Simulan muli” ay muling namimigay. Pagkatapos ng 13 trick, panalo ang may pinakamababang parusa, at ang tabla sa pinakamababa ay pasado rin; puntos = max(20, 100 − 5 × huling parusa mo). Naglalaro ang kompyuter ayon lamang sa sariling kamay at pampublikong kalagayan ng laro, hindi sumisilip sa baraha mo'
+    ],
+    fa: [
+      'جنگ دل‌ها (Hearts، نسخه بدون پاس دادن): ۴ بازیکن (شما + ۳ رایانه)، ۵۲ کارت ۱۳ کارت برای هر کس، در مجموع ۱۳ دست. در هر دست هر کس یک کارت بازی می‌کند و باید خال کارت اول را بازی کند؛ اگر آن خال را نداشت می‌تواند هر کارتی بیندازد. هر دل ۱ امتیاز جریمه و بی‌بی پیک ۱۳ امتیاز جریمه دارد؛ امتیاز جریمه کمتر بهتر است',
+      'قوانین ویژه: دارنده ♣2 در دست اول ♣2 را شروع می‌کند؛ در دست اول نمی‌توان دل یا بی‌بی پیک بازی کرد (مگر وقتی فقط کارت جریمه در دست باشد). بعد از اینکه یک بار دل انداخته شد، دل «شکسته» می‌شود و از آن به بعد می‌توان دل را شروع کرد (اگر فقط دل داشته باشید مجاز است). اگر یک نفر همه ۱۳ دل و بی‌بی پیک را جمع کند (۲۶ امتیاز اولیه)، «جمع کردن هر سیزده تا» فعال می‌شود: او ۰ امتیاز می‌گیرد و سه نفر دیگر هر کدام ۲۶ امتیاز',
+      'کنترل و امتیاز: بالای صفحه شماره دست فعلی، جریمه زنده شما و تعداد راهنماها نمایش داده می‌شود. فقط در نوبت شما می‌توانید کارت بزنید: کارت‌های بنفش روشن قانونی‌اند و کارت‌های خاکستری فعلاً قابل بازی نیستند (مثل الزام به دنبال کردن خال اول). «راهنما» با همان استراتژی رایانه دشوار پیشنهاد می‌دهد این دست کدام کارت را بازی کنید و دلیلش را می‌گوید (دنبال کردن، انداختن یا شروع کردن)؛ تعداد: آسان ۳ / متوسط ۲ / دشوار ۱؛ «شروع مجدد» کارت‌ها را دوباره پخش می‌کند. پس از ۱۳ دست، کمترین جریمه برنده است و تساوی در کمترین هم قبولی است؛ امتیاز = max(20, 100 − 5 × جریمه نهایی شما). رایانه فقط بر اساس دست خودش و وضعیت عمومی بازی می‌کند و کارت‌های شما را نمی‌بیند'
+    ],
+    ur: [
+      'ہارٹس (بغیر پاس والا ورژن): 4 کھلاڑی (آپ + 3 کمپیوٹر)، 52 پتے ہر ایک کے پاس 13، کل 13 ٹریکس۔ ہر ٹریک میں ہر ایک ایک پتہ چلاتا ہے، پہلے چلے گئے رنگ کا پتہ چلانا لازمی؛ وہ رنگ نہ ہو تو کوئی بھی پتہ پھینک سکتے ہیں۔ ہر ہارٹ پر 1 سزا نمبر، ہکّے کی ملکہ (Q) پر 13 سزا نمبر؛ سزا نمبر جتنا کم اتنا بہتر',
+      'خاص اصول: ♣2 رکھنے والا کھلاڑی پہلے ٹریک میں ♣2 چلاتا ہے؛ پہلے ٹریک میں ہارٹ یا ہکّے کی ملکہ نہیں چل سکتی (سوائے اس کے کہ ہاتھ میں صرف سزا والے پتے ہوں)۔ ہارٹ ایک بار پھینکے جانے پر «ٹوٹ» جاتے ہیں، تب ہی ہارٹ سے ٹریک شروع کیا جا سکتا ہے (اگر آپ کے پاس صرف ہارٹ ہوں تو اجازت ہے)۔ اگر کوئی ایک ہی کھلاڑی تمام 13 ہارٹ اور ہکّے کی ملکہ (اصل 26 سزا نمبر) جمع کر لے تو «تیرہ جمع» ہوتا ہے: اسے 0 نمبر، باقی تینوں کو 26، 26 نمبر',
+      'عمل اور اسکور: اوپر موجودہ ٹریک نمبر، آپ کے فوری سزا نمبر اور اشاروں کی تعداد دکھائی جاتی ہے۔ پتہ صرف آپ کی باری میں دبایا جا سکتا ہے: ہلکے جامنی جائز پتے ہیں، سرمئی اس وقت ممنوع (پہلے رنگ کا پتہ چلانا لازمی وغیرہ)۔ «اشارہ» مشکل کمپیوٹر والی حکمت عملی سے بتاتا ہے کہ اس بار کون سا پتہ چلائیں اور کیوں (ساتھ چلنا، پھینکنا یا ٹریک شروع کرنا)، تعداد آسان 3 / درمیانہ 2 / مشکل 1؛ «دوبارہ بانٹیں» پتے نیا شفل کرتا ہے۔ 13 ٹریک کے بعد سب سے کم سزا نمبر والا جیتتا ہے، برابر کم ہوں تو بھی لیول مکمل؛ اسکور = max(20, 100 − 5 × آپ کا حتمی سزا نمبر)۔ کمپیوٹر صرف اپنے ہاتھ اور عوامی کھیل کی بنیاد پر چلتا ہے، آپ کے پتے نہیں دیکھتا'
+    ],
+    he: [
+      'לב שבור (Hearts, גרסה בלי העברת קלפים): 4 שחקנים (אתם + 3 מחשבים), 52 קלפים, 13 לכל שחקן, 13 לקיחות. בכל לקיחה כל אחד מניח קלף אחד וחייב לעקוב אחרי החליפה המובילה; אם אין לו את החליפה מותר להשליך כל קלף. כל לב שווה עונש של נקודה אחת, ומלכת העלים (Q♠) שווה 13 נקודות עונש; ככל שהניקוד נמוך יותר כך טוב יותר',
+      'חוקים מיוחדים: מי שמחזיק ב־♣2 מוביל איתו בלקיחה הראשונה; בלקיחה הראשונה אסור להניח לב או מלכת עלים (אלא אם נשארו ביד רק קלפי עונש). רק אחרי שלב הושלך פעם אחת וה«נשבר», מותר להוביל בלב (אם נשארו לכם רק לבבות, זה מותר). אם אותו שחקן אוסף את כל 13 הלבבות וגם את מלכת העלים (26 נקודות במקור), מופעל «איסוף שלוש עשרה הלבבות»: הוא מקבל 0 נקודות, ושלושת האחרים מקבלים 26 כל אחד',
+      'פעולה וניקוד: בראש המסך מוצגים מספר הלקיחה הנוכחית, ניקוד העונש שלכם בזמן אמת ומספר הרמזים. רק בתורכם אפשר להקיש על קלף: קלפים סגולים בהירים הם חוקיים, ואפורים אינם ניתנים להנחה כרגע (חובה לעקוב אחרי החליפה המובילה וכן הלאה). «רמז» משתמש באסטרטגיה של המחשב ברמה הקשה ומציע איזה קלף להניח ולמה (מעקב, השלכה או הובלה); מספר הרמזים: קל 3 / בינוני 2 / קשה 1; «התחילו מחדש» מחלק מחדש. אחרי 13 לקיחות מי שעונשו הנמוך ביותר מנצח, וגם תיקו במקום הנמוך נחשב למעבר; הניקוד = max(20, 100 − 5 × ניקוד העונש הסופי שלכם). המחשב משחק רק לפי היד שלו והמידע הגלוי על הלוח, ואינו מציץ בקלפים שלכם'
     ]
   },
   'kayles': {
@@ -47888,6 +54341,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Panuntunan: 13 bowlings pin sa isang hilera, may numerong 1..13 mula kaliwa pakanan. Salit-salit na gagalaw ka at ang kompyuter: bawat galaw ay maaaring patumbahin ang 1 pin na nakatayo pa, o 2 magkatabing pin na nakatayo pa (kapag may tumbang pin sa pagitan, hindi na sila magkatabi). Ang makapatumba ng huling pin ay panalo — walang tabla, at walang ibang paraan ng pagpupuntos.',
       'Paano at antas: sa turno mo, nakalista sa ibaba ang lahat ng legal na galaw: isang pin na “Patumbahin ang 5” o magkatabing pares na “Patumbahin ang 8+9”; i-tap para isagawa. Ipinapakita sa itaas ang bilang ng tumbang pin, kasalukuyang turno, at bilang ng pahiwatig; ang “Pahiwatig” ay nagbibigay ng pinakamagandang galaw ayon sa eksaktong pagsusuri ng Mahirap at nagpapaliwanag; ang “Simulan muli” ay nagsisimulang muli. Sa Madali, random na naglalaro ang kompyuter (3 pahiwatig); sa Normal, sakim ang kompyuter: kapag may magkatabing dalawang pin, ipapatumba ang pares na pinakasolok, kung wala ay ang isang pin na pinakasolok (2 pahiwatig); sa Mahirap, gumagamit ang kompyuter at mga pahiwatig ng Sprague–Grundy values (1 pahiwatig).',
       'Estratehiya at puntos: hatiin ang mga nakatayong pin sa magkakasunod na segment; ang segment na may habang n ay may takdang SG value g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Ang SG value ng buong posisyon ay ang XOR ng mga g value ng bawat segment. Ang XOR 0 ay “natalong posisyon”: ang makatatanggap ng 0 ay matatalo sa bandang huli kapag hindi nagkamali ang kalaban. Sa simula, ang 13 pin ay may SG 1, kaya ang unang manlalaro ay may panalong galaw — ang pagpapatumba sa pin 3, 5, 7, 9, o 11 ay nag-iiwan ng 0 sa kalaban (pinipili ng pahiwatig sa Mahirap ang pin 3, pinakasolok). Pagkatapos ng bawat galaw, sikaping mag-iwan ng XOR 0 sa kalaban; kapag walang ganitong galaw, piliin ang nag-iiwan ng pinakamaliit na XOR sa kalaban. Panalo = 100 puntos, pagkatalo = 20 puntos.'
+    ],
+    fa: [
+      'قاعده: یک ردیف ۱۳ مانع بولینگ با شماره ۱ تا ۱۳ از چپ به راست. شما و رایانه به نوبت حرکت می‌کنید: هر بار می‌توانید ۱ مانع ایستاده را بیندازید یا ۲ مانع مجاور ایستاده را (اگر بینشان مانعی افتاده باشد مجاور حساب نمی‌شوند). هر کس آخرین مانع را بیندازد برنده است؛ مساوی و شکل امتیازدهی دیگری وجود ندارد',
+      'کنترل و دشواری: در نوبت شما پایین صفحه همه حرکت‌های قانونی فعلی فهرست می‌شود: تک‌مانع «انداختن 5» یا دوتای مجاور «انداختن 9+8»؛ با یک ضربه اجرا می‌شود. بالای صفحه تعداد افتاده‌ها، نوبت فعلی و تعداد راهنماها نمایش داده می‌شود؛ «راهنما» طبق تحلیل دقیق سطح دشوار بهترین حرکت را با توضیح می‌دهد؛ «شروع مجدد» از نو آغاز می‌کند. رایانه آسان کاملاً تصادفی (۳ راهنما)؛ رایانه متوسط حریص: اگر دو تای مجاور باشد چپ‌ترین جفت وگرنه چپ‌ترین تک را می‌اندازد (۲ راهنما)؛ رایانه دشوار و راهنما از مقدارهای Sprague-Grundy استفاده می‌کنند (۱ راهنما)',
+      'استراتژی و امتیاز: موانع ایستاده را به بخش‌های پیوسته تقسیم کنید؛ برای هر بخش به طول n مقدار ثابت SG یعنی g(n) داریم: g(1)=1، g(2)=2، g(3)=3، g(4)=1، g(5)=4 و به همین ترتیب تا g(13)=1. مقدار SG کل وضعیت برابر XOR مقدارهای g بخش‌هاست. XOR برابر ۰ «وضعیت باخت» است: هر کس با ۰ روبه‌رو شود، اگر حریف اشتباه نکند در نهایت می‌بازد. SG شروع با ۱۳ مانع برابر ۱ است، پس نفر اول حرکت برد دارد - انداختن مانع ۳، ۵، ۷، ۹ یا ۱۱ می‌تواند ۰ را برای حریف بگذارد (راهنمای دشوار چپ‌ترین یعنی ۳ را انتخاب می‌کند). بعد از هر حرکت سعی کنید XOR صفر را برای حریف بگذارید؛ اگر چنین حرکتی نبود حرکتی را انتخاب کنید که XOR حریف را کوچک‌ترین کند. برد ۱۰۰ امتیاز و باخت ۲۰ امتیاز دارد'
+    ],
+    ur: [
+      'اصول: قطار میں 13 باؤلنگ پنیں، بائیں سے دائیں 1..13 نمبر۔ آپ اور کمپیوٹر باری باری چلتے ہیں: ہر بار 1 کھڑی پن گرائیں، یا ساتھ کھڑی 2 پنیں گرائیں (جن کے درمیان کوئی گری ہوئی پن ہو وہ ساتھ نہیں کہلاتیں)۔ جو آخری پن گرائے وہ جیتتا ہے — نہ ڈرا نہ کوئی اور اسکور',
+      'عمل اور مشکل: آپ کی باری میں نیچے موجود تمام جائز چالیں دی جاتی ہیں: اکیلی پن «5 گرا دیں» یا ساتھ والی جوڑی «8+9 گرا دیں»، ٹیپ کرتے ہی عمل میں آ جاتی ہے۔ اوپر گرے ہوئے پنوں کی تعداد، موجودہ باری اور اشاروں کی تعداد دکھائی جاتی ہے؛ «اشارہ» مشکل درجے کے درست تجزیے سے بہترین چال بتاتا اور سمجھاتا ہے؛ «دوبارہ شروع» نئے سرے سے شروع کرتا ہے۔ آسان درجہ: کمپیوٹر مکمل بے ترتیب (3 اشارے)؛ درمیانہ درجہ: کمپیوٹر لالچی — ساتھ والی دو پنیں ہوں تو سب سے بائیں جوڑی گرائے، ورنہ سب سے بائیں اکیلی پن (2 اشارے)؛ مشکل درجہ: کمپیوٹر اور اشارے اسپراگ گرونڈی اقدار استعمال کرتے ہیں (1 اشارہ)',
+      'حکمت عملی اور اسکور: کھڑی پنوں کو مسلسل ٹکڑوں میں بانٹیں، لمبائی n والے ہر ٹکڑے کی مقررہ SG قدر g(n) ہے: g(1)=1، g(2)=2، g(3)=3، g(4)=1، g(5)=4، …، g(13)=1۔ پوری حالت کی SG قدر تمام ٹکڑوں کی g اقدار کا XOR مجموعہ ہے۔ XOR 0 «ہار کی جگہ» ہے: جس کے سامنے 0 ہو، مخالف بغیر غلطی کے کھیلے تو وہ آخر میں ہارے گا۔ آغاز میں 13 پنوں کی SG قدر 1 ہے، اس لیے پہلے کھلاڑی کے پاس جیت کی چالیں ہیں — تیسری، پانچویں، ساتویں، نویں یا گیارہویں پن کو گرانا مخالف کے لیے 0 چھوڑ دیتا ہے (مشکل اشارہ سب سے بائیں یعنی تیسری پن چنتا ہے)۔ ہر چال کے بعد کوشش کریں کہ XOR 0 مخالف کے حوالے ہو؛ ایسی چال نہ ہو تو وہ چال چنیں جس سے مخالف کا XOR سب سے کم ہو۔ جیت پر 100 نمبر، ہار پر 20 نمبر'
+    ],
+    he: [
+      'חוקים: שורה של 13 בקבוקי באולינג, ממוספרים 1..13 משמאל לימין. אתם והמחשב מתחלפים בתורות: בכל פעם אפשר להפיל בקבוק אחד שעוד עומד, או שני בקבוקים עומדים וסמוכים (אם יש ביניהם בקבוק שכבר נפל, הם אינם נחשבים סמוכים). מי שמפיל את הבקבוק האחרון מנצח — אין תיקו ואין דרך אחרת לצבור ניקוד',
+      'פעולה ורמת קושי: בתורכם מוצגות למטה כל הפעולות החוקיות: בקבוק בודד «הפילו 5» או זוג סמוך «הפילו 8+9»; הקשה אחת מבצעת. בראש המסך מוצגים מספר הבקבוקים שנפלו, התור הנוכחי ומספר הרמזים; «רמז» מציג את המהלך הטוב ביותר לפי הניתוח המדויק של הרמה הקשה ומסביר אותו; «התחילו מחדש» מתחיל מחדש. ברמה הקלה המחשב אקראי לגמרי (3 רמזים); ברמה הבינונית המחשב חמדן: אם יש שני בקבוקים סמוכים הוא מפיל את הזוג השמאלי ביותר, אחרת מפיל את הבודד השמאלי ביותר (2 רמזים); ברמה הקשה המחשב והרמזים משתמשים בערכי Sprague–Grundy (רמז אחד)',
+      'אסטרטגיה וניקוד: חלקו את הבקבוקים שעוד עומדים לקטעים רצופים; לכל קטע באורך n יש ערך SG קבוע g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. ערך ה־SG של המצב כולו הוא XOR של ערכי g של כל הקטעים. XOR שווה 0 הוא «מצב מפסיד»: מי שמתחיל בתורו במצב 0 יופסד בסופו של דבר, כל עוד היריב אינו טועה. במצב הפתיחה של 13 בקבוקים ערך ה־SG הוא 1, ולכן לשחקן הראשון יש מהלך מנצח — הפלת הבקבוקים 3, 5, 7, 9 או 11 משאירה 0 ליריב (הרמז ברמה הקשה בוחר את ה־3 השמאלי ביותר). אחרי כל מהלך השתדלו להשאיר ליריב XOR 0; אם אין מהלך כזה, בחרו את המהלך שנותן ליריב את ה־XOR הקטן ביותר. ניצחון מזכה ב־100 נקודות, והפסד ב־20'
     ]
   },
   'chopsticks': {
@@ -48000,6 +54468,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Panuntunan: bawat manlalaro ay may dalawang kamay, bawat isa ay 1 sa simula. Salit-salit: pag-atake — idampi ang isa sa iyong buhay na kamay sa isa sa buhay na kamay ng kalaban; ang tinamaan na kamay ay madadagdagan ng bilang ng daliri ng kamay mo, at kapag umabot sa 5 o higit pa ay namamatay ito at nagiging 0; paghahati — kapag buhay ang dalawang kamay, maaaring hatiin muli ang kabuuang bilang ng daliri sa dalawang kamay na tig-kahit 1 at hindi hihigit sa 4 (halimbawa ang 2+2 ay maaaring maging 1+3, ang 2+3 ay maaaring maging 1+4), at ang resultang katulad ng kasalukuyan ay hindi itinuturing na galaw. Ang patay na kamay ay hindi makakaatake, hindi maaaring atakihin, at hindi mabubuhay sa paghahati. Ang matitirang may dalawang patay na kamay ay matatalo; ang galaw na nag-iiwan sa kalaban ng dalawang patay na kamay ay agad na panalo. Kapag ang parehong posisyon (parehong panig na gagalaw, pareho ang apat na kamay) ay lumabas sa ikatlong beses, tabla.',
       'Paano at antas: sa turno mo, nakalista sa ibaba ang lahat ng legal na galaw: ang A→B ay nangangahulugang gagamitin mo ang kamay A para atakihin ang kamay B ng kalaban, ang ⇄x+y ay paghahati sa x at y; i-tap ang button para isagawa. Ipinapakita sa itaas ang daliri ng dalawang panig (0 = patay na kamay), kasalukuyang turno, at bilang ng pahiwatig. Sa Madali, random na pumipili ng legal na galaw ang kompyuter (3 pahiwatig); sa Normal, sakim ang kompyuter: kapag kaya nitong patayin ang isang kamay ng kalaban, inuuna nitong patayin ang may pinakamataas na halaga (para pinakamaliit ang matitirang kabuuan ng kalaban), kung hindi ay sumusunod sa takdang ayos (atake muna, tapos hati, mas maliit na halaga muna) (2 pahiwatig); sa Mahirap, gumagamit ang kompyuter at pahiwatig ng eksaktong win/loss retrograde analysis (1 pahiwatig). Ipinapaliwanag ng “Pahiwatig” kung matatalo na ba ang kalaban o makakapanalo pa pagkatapos ng galaw na ito; ang “Simulan muli” ay nagsisimulang muli.',
       'Estratehiya at puntos: lahat ng 225 legal na posisyon (ang dalawang kamay ng bawat isa, nakaayos pataas, halaga 0–4) ay mahahati sa panalo o natatalo, walang teoretikal na tabla: 160 panalo, 65 natatalo. Ang simula (1,1) laban sa (1,1) ay natalo: iisa lamang ang galaw ng unang manlalaro na 1→1, at pagkatapos ay may panalong sagot ang kalaban — kaya panalo ang Mahirap na kompyuter kapag siya ang mauna; para maranasan ang panalo, piliin ang Normal o Madaling kompyuter. Pangunahing ideya: laging sikaping mag-iwan ng natalong posisyon sa kalaban; sa mga natalong posisyon, piliin ang pinakamatigas na galaw. Panalo 100 puntos, pagkatalo o tabla dahil sa tatlong pag-ulit 20 puntos.'
+    ],
+    fa: [
+      'قاعده: هر طرف دو دست دارد و در شروع هر دست ۱ است. به نوبت حرکت می‌کنید: حمله - با یک دست زنده خود یکی از دست‌های زنده حریف را لمس کنید و انگشتان دست شما به دست او اضافه می‌شود؛ اگر به ۵ یا بیشتر برسد آن دست می‌میرد و ۰ می‌شود؛ تقسیم - وقتی هر دو دست زنده‌اند می‌توانید مجموع انگشتان را دوباره به دو دست با حداقل ۱ و حداکثر ۴ تقسیم کنید (مثلاً ۲+۲ به ۱+۳ و ۲+۳ به ۱+۴) و نتیجه برابر با وضعیت فعلی حرکت حساب نمی‌شود. دست مرده نمی‌تواند حمله کند، مورد حمله قرار بگیرد یا با تقسیم زنده شود. کسی که هر دو دستش مرده باشد می‌بازد؛ حرکتی که هر دو دست حریف را بکشد فوراً برنده است. اگر یک وضعیت (همان طرف برای حرکت، هر چهار دست یکسان) بار سوم ظاهر شود مساوی است',
+      'کنترل و دشواری: در نوبت شما پایین صفحه همه حرکت‌های قانونی فهرست می‌شود: A→B یعنی با دست A خود به دست B حریف بزنید و ⇄x+y یعنی تقسیم به x و y؛ با ضربه روی دکمه اجرا می‌شود. بالای صفحه تعداد انگشتان هر دو طرف (۰ = دست مرده)، نوبت فعلی و تعداد راهنماها نمایش داده می‌شود. رایانه آسان یک حرکت قانونی تصادفی انتخاب می‌کند (۳ راهنما)؛ رایانه متوسط حریص است: اگر بتواند یک دست حریف را بکشد، اول دستی با بیشترین ارزش (کمترین مجموع دست‌های باقی‌مانده حریف) را می‌کشد، وگرنه به ترتیب ثابت (اول حمله، بعد تقسیم، اولویت اعداد کوچک‌تر) حرکت می‌کند (۲ راهنما)؛ دشوار و راهنما از استدلال پیش‌روی کامل برد/باخت استفاده می‌کنند (۱ راهنما). «راهنما» توضیح می‌دهد بعد از این حرکت حریف محکوم به باخت است یا هنوز می‌تواند ببرد؛ «شروع مجدد» از نو آغاز می‌کند',
+      'استراتژی و امتیاز: همه ۲۲۵ وضعیت قانونی (دو دست هر بازیکن به ترتیب صعودی با مقدارهای ۰ تا ۴) به برد یا باخت تقسیم می‌شوند و مساوی نظری وجود ندارد: ۱۶۰ وضعیت برد و ۶۵ وضعیت باخت. شروع (1,1) در برابر (1,1) وضعیت باخت است: نفر اول فقط حرکت 1→1 را دارد و بعد حریف پاسخ برنده دارد - پس رایانه دشوار به عنوان نفر اول همیشه می‌برد؛ برای تجربه برد می‌توانید رایانه متوسط یا آسان را انتخاب کنید. ایده کلیدی: هر بار سعی کنید وضعیت باخت را برای حریف بگذارید؛ در وضعیت‌های باخت سرسختانه‌ترین حرکت را انتخاب کنید. برد ۱۰۰ امتیاز و باخت یا مساوی با سه بار تکرار ۲۰ امتیاز دارد'
+    ],
+    ur: [
+      'اصول: دونوں کے دو دو ہاتھ، شروع میں ہر ہاتھ 1۔ باری باری چالیں: حملہ — اپنے ایک زندہ ہاتھ سے مخالف کے ایک زندہ ہاتھ کو چھوئیں، چھوا ہوا ہاتھ آپ کے ہاتھ کی انگلیاں جمع کر لیتا ہے، 5 یا زیادہ ہوتے ہی وہ مر کر 0 ہو جاتا ہے؛ تقسیم — جب دونوں ہاتھ زندہ ہوں تو انگلیوں کا کل مجموعہ دو ہاتھوں میں اس طرح بانٹیں کہ ہر ایک کم از کم 1 اور زیادہ سے زیادہ 4 ہو (مثلاً 2+2 کو 1+3، 2+3 کو 1+4)، موجودہ حالت جیسی تقسیم چال نہیں شمار ہوتی۔ مردہ ہاتھ نہ حملہ کر سکتا ہے، نہ اس پر حملہ ہو سکتا ہے، نہ تقسیم سے زندہ ہو سکتا ہے۔ جس کے دونوں ہاتھ مر جائیں وہ ہارتا ہے؛ جس چال سے مخالف کے دونوں ہاتھ مر جائیں وہ فوراً جیت جاتی ہے۔ ایک ہی حالت (وہی فریق کی باری، چاروں ہاتھ یکساں) تیسری بار آنے پر ڈرا',
+      'عمل اور مشکل: آپ کی باری میں نیچے تمام جائز چالیں دی جاتی ہیں: A→B یعنی اپنے A ہاتھ سے مخالف کا B ہاتھ مارو، ⇄x+y یعنی تقسیم کر کے x اور y کر دو؛ بٹن دباتے ہی عمل ہو جاتا ہے۔ اوپر دونوں کے ہاتھوں کی انگلیاں (0 = مردہ ہاتھ)، موجودہ باری اور اشاروں کی تعداد دکھائی جاتی ہے۔ آسان درجہ: کمپیوٹر بے ترتیب جائز چال چنتا ہے (3 اشارے)؛ درمیانہ درجہ: کمپیوٹر لالچی — مخالف کا ایک ہاتھ مار سکتا ہو تو سب سے زیادہ قیمتی ہاتھ پہلے مارتا ہے (مخالف کے باقی ہاتھوں کا مجموعہ کم سے کم ہو)، ورنہ مقررہ ترتیب (پہلے حملہ، پھر تقسیم، چھوٹی اقدار پہلے) (2 اشارے)؛ مشکل درجہ اور اشارے مکمل درست جیت ہار کے الٹ حساب (ریٹروگریڈ) سے (1 اشارہ)۔ «اشارہ» بتاتا ہے کہ اس چال کے بعد مخالف ناکامی کے حوالے ہے یا اب بھی جیت سکتا ہے؛ «دوبارہ شروع» نیا آغاز کرتا ہے',
+      'حکمت عملی اور اسکور: تمام 225 جائز حالتیں (ہر کھلاڑی کے دو ہاتھ چھوٹے سے بڑے ترتیب میں، قدر 0–4) جیت یا ہار کی حالتوں میں تقسیم ہیں، نظریاتی ڈرا نہیں: 160 جیت کی، 65 ہار کی۔ آغاز (1,1) بمقابلہ (1,1) ہار کی حالت ہے: پہلے کھلاڑی کے پاس صرف 1→1 ہے، اس کے بعد مخالف کے پاس جیت کا جواب ہے — اسی لیے مشکل کمپیوٹر پہلے کھلاڑی ہو تو ہمیشہ جیتتا ہے؛ جیت کا مزہ لینے کے لیے درمیانہ یا آسان کمپیوٹر چنیں۔ بنیادی خیال: ہر بار کوشش کریں کہ ہار کی حالت مخالف کے حوالے کریں؛ ہار کی حالت میں سب سے ضدی چال چنیں۔ جیت پر 100 نمبر، ہار یا تین بار دہرائی پر ڈرا پر 20 نمبر'
+    ],
+    he: [
+      'חוקים: לכל צד שתי ידיים, ובהתחלה כל יד שווה 1. בתורות: התקפה — נוגעים ביד חיה אחת משלכם ביד חיה אחת של היריב; היד שנגעה מקבלת את סכום האצבעות שלכם, ואם מגיעה ל־5 או יותר היא מתה ונהפכת ל־0; פיצול — כששתי הידיים חיות, אפשר לחלק מחדש את סך האצבעות לשתי ידיים שכל אחת מהן לפחות 1 ועד 4 (למשל 2+2 אפשר לפצל ל־1+3, ו־2+3 ל־1+4), ותוצאה שזהה למצב הנוכחי אינה נחשבת מהלך. יד מתה אינה יכולה לתקוף, לא ניתן לתקוף אותה, והיא אינה חוזרת לחיים באמצעות פיצול. מי ששתי ידיו מתות מפסיד; מהלך שהורג את שתי ידיו של היריב מנצח מיד. אם אותו מצב (אותו צד בתור, וארבע הידיים זהות) מופיע בפעם השלישית — תיקו',
+      'פעולה ורמת קושי: בתורכם מוצגות למטה כל הפעולות החוקיות: A→B פירושו להשתמש ביד A שלכם כדי להכות ביד B של היריב, ו־⇄x+y פירושו לפצל ל־x ול־y; הקשה על הכפתור מבצעת. בראש המסך מוצגים ערכי הידיים של שני הצדדים (0 = יד מתה), התור הנוכחי ומספר הרמזים. ברמה הקלה המחשב בוחר מהלך חוקי באקראי (3 רמזים); ברמה הבינונית המחשב חמדן: אם הוא יכול להרוג יד של היריב הוא מעדיף להרוג את היד בעלת הערך הגבוה ביותר (כך שסכום הידיים שנותרו ליריב קטן ביותר), אחרת הוא פועל לפי סדר קבוע (קודם התקפה, אחר כך פיצול, וערכים קטנים קודמים) (2 רמזים); ברמה הקשה והרמזים משתמשים בניתוח נסיגה מדויק של ניצחון/הפסד (רמז אחד). «רמז» מסביר אם אחרי המהלך הזה היריב אבוד או שעדיין יכול לנצח; «התחילו מחדש» מתחיל מחדש',
+      'אסטרטגיה וניקוד: כל 225 המצבים החוקיים (שתי הידיים של כל שחקן ממוינות מהקטן לגדול, ערכים 0–4) מתחלקים למצבי ניצחון ומצבי הפסד, ואין תיקו תיאורטי: 160 מצבי ניצחון ו־65 מצבי הפסד. מצב הפתיחה (1,1) מול (1,1) הוא מצב מפסיד: לשחקן הראשון יש רק מהלך 1→1, ואחריו ליריב יש תגובה מנצחת — לכן המחשב ברמה הקשה מנצח כשהוא ראשון; כדי לחוות ניצחון אפשר לבחור במחשב ברמה בינונית או קלה. הרעיון המרכזי: בכל פעם השתדלו להשאיר ליריב מצב מפסיד; בתוך מצב מפסיד בחרו את המהלך העקשני ביותר. ניצחון 100 נקודות, הפסד או תיקו מחזרה משולשת 20 נקודות'
     ]
   },
   'treblecross': {
@@ -48137,6 +54620,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Panuntunan: 12 kahon sa isang hilera (may numerong 1–12 mula kaliwa pakanan). Salit-salit na magsusulat ng X ang dalawang manlalaro sa bakanteng kahon — parehong X ang sinusulat, at hindi na magagamit muli ang nasulatan. Ang makagawa ng tatlong magkakasunod na X (XXX) nang pahalang pagkatapos maglagay ay agad na panalo. Bago mapuno ang 12 kahon ay tiyak na may lalabas na triple (ang pinakamahabang ayos na walang triple ay 8 X at 4 na bakanteng kahon), kaya walang tabla ang larong ito.',
       'Paano at antas: sa turno mo, i-tap ang kahit anong may numerong bakanteng kahon para maglagay ng X; pagkatapos ay X ang makikita sa kahon. Ipinapakita sa itaas ang bilang ng nagawang galaw, kasalukuyang turno, at bilang ng pahiwatig; ang “Pahiwatig” ay nagbibigay ng puwesto ayon sa eksaktong pagsusuri ng Mahirap at nagpapaliwanag ng dahilan; ang “Simulan muli” ay nagsisimulang muli. Sa Madali, random na naglalagay ang kompyuter (3 pahiwatig); sa Normal, agad na mananalo ang kompyuter kapag kaya nitong magtatlong magkakasunod, kung hindi ay pipiliin ang puwestong may pinakakaunting kahon kung saan agad makagagawa ng tatlo ang kalaban (2 pahiwatig); sa Mahirap, gumagamit ng eksaktong W/L/D retrograde sa lahat ng 4096 na estado ng 12 kahon, pinakamabilis na panalo kapag panalo ang posisyon at pinakamatagal na paglaban kapag natalo (1 pahiwatig).',
       'Estratehiya at puntos: dahil parehong X ang sinusulat sa iisang hilera, ang pag-iiwan sa kalaban ng bakanteng kahon na makakagawa ng XXX sa susunod na galaw ay pagbibigay ng panalo. Ang eksaktong resulta ng walang laman na 12 kahon ay natatalo ang nauna, nananalo ang nahuli (6 na galaw sa pinakamainam na laro): saan man maglagay ang nauna, may panalong sagot ang nahuli. Kapag Mahirap ang kalaban at ikaw ang nauna, ipinapakita ng pahiwatig ang pinakamatigas na galaw; para makita ang panalong ideya, piliin ang pagiging nahuli (o hayaang ang Madali/Normal ang mauna). Panalo 100 puntos, pagkatalo o tabla 20 puntos.'
+    ],
+    fa: [
+      'قاعده: ۱۲ خانه در یک ردیف (شماره ۱ تا ۱۲ از چپ به راست). هر دو نفر به نوبت در خانه‌های خالی X می‌نویسند؛ هر دو X می‌نویسند و خانه استفاده‌شده دوباره استفاده نمی‌شود. هر کس با گذاشتن مهره‌اش سه خانه پشت سر هم افقی را X کند (XXX) فوراً برنده است. پیش از پر شدن ۱۲ خانه حتماً سه‌تایی پیش می‌آید (طولانی‌ترین چیدمان بدون سه‌تایی ۸ تا X و ۴ خانه خالی است)، پس این بازی مساوی ندارد',
+      'کنترل و دشواری: در نوبت شما روی هر خانه خالی شماره‌دار ضربه بزنید؛ پس از آن خانه X نشان می‌دهد. بالای صفحه تعداد حرکت‌های انجام‌شده، نوبت فعلی و تعداد راهنماها نمایش داده می‌شود؛ «راهنما» طبق تحلیل دقیق سطح دشوار خانه و دلیل را می‌گوید؛ «شروع مجدد» از نو آغاز می‌کند. رایانه آسان تصادفی می‌گذارد (۳ راهنما)؛ رایانه متوسط اگر بتواند فوراً سه‌تایی کند برنده می‌شود، وگرنه جایی را انتخاب می‌کند که «بعد از حرکت، خانه‌هایی که حریف با آن‌ها فوراً سه‌تایی می‌کند کمترین باشد» (۲ راهنما)؛ دشوار با استدلال دقیق برد/باخت/مساوی روی همه ۴۰۹۶ حالت ۱۲ خانه کار می‌کند و در برد سریع‌ترین برد و در باخت طولانی‌ترین مقاومت را انتخاب می‌کند (۱ راهنما)',
+      'استراتژی و امتیاز: چون هر دو در یک ردیف X می‌نویسند، گذاشتن خانه‌ای که «قدم بعد حریف می‌تواند XXX بسازد» یعنی هدیه دادن برد. نتیجه دقیق تخته خالی ۱۲ خانه‌ای این است که نفر اول می‌بازد و نفر دوم می‌برد (با بازی بهینه در ۶ حرکت تمام می‌شود): هر خانه‌ای که نفر اول بگذارد، نفر دوم پاسخ برنده دارد. اگر با سطح دشوار نفر اول باشید، راهنما سرسختانه‌ترین حرکت را نشان می‌دهد؛ برای تجربه استراتژی برد می‌توانید نفر دوم باشید (یا اجازه دهید متوسط یا آسان اول بازی کند). برد ۱۰۰ امتیاز و باخت یا مساوی ۲۰ امتیاز دارد'
+    ],
+    ur: [
+      'اصول: قطار میں 12 خانے (بائیں سے دائیں 1–12 نمبر)۔ دونوں باری باری خالی خانوں میں X لکھتے ہیں — دونوں X ہی لکھتے ہیں، لکھے ہوئے خانے میں دوبارہ نہیں لکھ سکتے۔ جو اس طرح X لگائے کہ افقی طور پر مسلسل تین خانے X بن جائیں (XXX) وہ فوراً جیت جاتا ہے۔ 12 خانے بھرنے سے پہلے تین کا سلسلہ بننا ناگزیر ہے (بغیر تین کے زیادہ سے زیادہ 8 X اور 4 خالی خانے بن سکتے ہیں)، اس لیے اس کھیل میں ڈرا نہیں ہوتا',
+      'عمل اور مشکل: آپ کی باری میں کوئی بھی نمبر والا خالی خانہ دبا کر X لگائیں؛ لگتے ہی خانے پر X نظر آتا ہے۔ اوپر چلی گئی چالوں کی تعداد، موجودہ باری اور اشاروں کی تعداد دکھائی جاتی ہے؛ «اشارہ» مشکل درجے کے درست تجزیے سے جگہ بتاتا اور وجہ سمجھاتا ہے؛ «دوبارہ شروع» نیا آغاز کرتا ہے۔ آسان درجہ: کمپیوٹر بے ترتیب X لگاتا ہے (3 اشارے)؛ درمیانہ درجہ: کمپیوٹر فوراً تین جوڑ سکتا ہو تو فوراً جیتتا ہے، ورنہ ایسی جگہ چنتا ہے جہاں «چلنے کے بعد مخالف فوراً تین جوڑ سکنے والے خانوں کی تعداد سب سے کم» ہو (2 اشارے)؛ مشکل درجہ 12 خانوں کی تمام 4096 حالتوں کے درست W/L/D الٹ حساب سے کھیلتا ہے، جیت میں تیز ترین جیت اور ہار میں سب سے زیادہ طول دینے والی چال چنتا ہے (1 اشارہ)',
+      'حکمت عملی اور اسکور: چونکہ دونوں ایک ہی قطار پر X لکھتے ہیں، مخالف کو «اگلے قدم XXX بنانے والا خالی خانہ» دینا گویا جیت ہدیہ کر دینا ہے۔ آغاز میں 12 خالی خانوں کا درست نتیجہ یہ ہے کہ پہلا کھلاڑی ہارتا ہے، دوسرا جیتتا ہے (بہترین کھیل 6 قدموں میں ختم): پہلا کھلاڑی جو بھی خانہ چنے، دوسرے کے پاس جیت کا جواب ہے۔ مشکل درجے کے ساتھ پہلے کھلاڑی ہوں تو اشارہ سب سے ضدی چال بتاتا ہے؛ جیت کا طریقہ دیکھنے کے لیے دوسرا کھلاڑی بنیں (یا آسان یا درمیانہ کمپیوٹر کو پہلے چلنے دیں)۔ جیت پر 100 نمبر، ہار یا ڈرا پر 20 نمبر'
+    ],
+    he: [
+      'חוקים: 12 משבצות בשורה (ממוספרות 1–12 משמאל לימין). שני השחקנים מתחלפים בכתיבת X במשבצת ריקה — שניהם כותבים X, ואסור להשתמש שוב במשבצת שכבר נכתבה. מי שאחרי המהלך שלו נוצרים שלושה X רצופים בשורה (XXX) מנצח מיד. לפני שכל 12 המשבצות מתמלאות בהכרח ייווצר רצף של שלושה (הרצף הארוך ביותר בלי שלושה הוא 8 X ו־4 משבצות ריקות), ולכן אין תיקו במשחק הזה',
+      'פעולה ורמת קושי: בתורכם הקישו על כל משבצת ריקה שמסומנת במספר כדי להניח X; אחרי המהלך המשבצת מציגה X. בראש המסך מוצגים מספר המהלכים, התור הנוכחי ומספר הרמזים; «רמז» נותן את הנקודה לפי הניתוח המדויק של הרמה הקשה ומסביר את הסיבה; «התחילו מחדש» מתחיל מחדש. ברמה הקלה המחשב מניח X באקראי (3 רמזים); ברמה הבינונית המחשב מנצח מיד אם אפשר להשלים שלושה, אחרת משתדל לבחור את המשבצת ש«אחרי המהלך שלה יש ליריב הכי מעט משבצות שמאפשרות ניצחון מיידי» (2 רמזים); ברמה הקשה משתמשים בניתוח נסיגה מדויק של W/L/D על כל 4096 המצבים של 12 המשבצות, ומנצחים מהר ככל האפשר כשאפשר לנצח, ובוחרים את המהלך שמאריך את ההפסד ביותר כשמדובר בהפסד (רמז אחד)',
+      'אסטרטגיה וניקוד: מכיוון ששני הצדדים כותבים X באותה שורה, השארת ליריב «משבצת ריקה שבצעד הבא תשלים XXX» היא כמעט מסירת הניצחון. בלוח הפתיחה הריק של 12 משבצות התוצאה המדויקת היא שהשחקן הראשון מפסיד והשני מנצח (משחק אופטימלי נגמר ב־6 מהלכים): לכל מהלך של השחקן הראשון יש תגובה מנצחת לשני. כשאתם ברמה הקשה והראשון, הרמז יצביע על המהלך העקשני ביותר; כדי לחוות את דרך הניצחון אפשר לבחור להיות שני (או לתת למחשב ברמה הקלה/בינונית לפתוח). ניצחון 100 נקודות, הפסד או תיקו 20'
     ]
   },
   'grundy': {
@@ -48274,6 +54772,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Panuntunan: sa simula ay may isang bunton lamang ng 20 bato. Salit-salit na pipili ang dalawang manlalaro ng buntong may hindi bababa sa 3 bato at hahatiin ito sa dalawang hindi pantay na positibong integer (halimbawa 3→1+2, 4→1+3 (hindi 2+2), 5→1+4 o 2+3, 20→9+11). Ang buntong may 1 o 2 bato ay hindi na mahahati; ang walang mahahating bunton sa turno niya ay matatalo. Walang tabla at walang ibang paraan ng pagpupuntos ang larong ito.',
       'Paano at antas: ipinapakita sa itaas ang lahat ng bunton bilang serye ng bloke — ang numero sa bloke ay bilang ng bato, at mas malapad ang bloke ay mas malaki ang bunton; sa ibaba ay ipinapakita ang SG XOR ng kasalukuyang posisyon. Sa turno mo, nakalista sa ibaba ang lahat ng legal na paghahati (halimbawa “20→9+11”); i-tap para isagawa; ang “Pahiwatig” ay nagbibigay ng pinakamagandang galaw ayon sa eksaktong pagsusuri ng Mahirap at nagpapaliwanag; ang “Simulan muli” ay nagsisimulang muli. Sa Madali, random na pumipili ng legal na hati ang kompyuter (3 pahiwatig); sa Normal, laging hinahati ng kompyuter ang pinakamalaking bunton at 1 lamang ang inilalabas (halimbawa 20→1+19, 12→1+11), deterministic (2 pahiwatig); sa Mahirap, gumagamit ang kompyuter at pahiwatig ng eksaktong Sprague–Grundy values (1 pahiwatig).',
       'Estratehiya at puntos: ang SG value g(n) ng buntong may n bato ay ang pinakamaliit na hindi negatibong integer na hindi lumalabas sa mga XOR ng dalawang hindi pantay na bahagi ng n: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; ang SG value ng buong posisyon = XOR ng lahat ng g(h). Ang XOR 0 ay natalong posisyon (ang makatanggap ng 0 ay matatalo sa bandang huli kapag hindi nagkamali ang kalaban). Sa simula, ang 20 bato ay may XOR 0: natatalo ang nauna, nananalo ang nahuli, at sa 9 na paunang hati, 8 ang nag-iiwan ng XOR 3, at ang 20→2+18 ay nag-iiwan ng XOR 4 (walang nag-iiwan ng 0). Kaya sa Mahirap, kapag nahuli ang kompyuter ay tiyak ang panalo nito; kapag nauna ka, ipinapakita ng pahiwatig ang pinakamatatag na paglaban, at maaari ka ring pumili ng Normal/Madali o hayaang ang kompyuter ang mauna para maranasan ang panalo. Pagkatapos ng bawat galaw, sikaping mag-iwan ng XOR 0 sa kalaban; kapag pantay-pantay, pinipili ng Mahirap ang mas balanseng hati. Panalo 100 puntos, pagkatalo 20 puntos.'
+    ],
+    fa: [
+      'قاعده: در شروع فقط یک توده ۲۰ سنگی وجود دارد. دو نفر به نوبت یک توده با حداقل ۳ سنگ انتخاب می‌کنند و آن را به دو عدد صحیح مثبت نامساوی تقسیم می‌کنند (مثلاً 3→1+2، 4→1+3 (نه 2+2)، 5→1+4 یا 2+3، 20→9+11). توده ۱ یا ۲ سنگی دیگر تقسیم نمی‌شود؛ هر کس هیچ توده قابل تقسیمی نداشته باشد می‌بازد. این بازی مساوی و شکل امتیازدهی دیگری ندارد',
+      'کنترل و دشواری: بالای صفحه همه توده‌ها را با یک ردیف مکعب نشان می‌دهد؛ عدد روی مکعب تعداد سنگ است و مکعب پهن‌تر توده بزرگ‌تر را نشان می‌دهد؛ پایین صفحه XOR مقدارهای SG وضعیت فعلی نمایش داده می‌شود. در نوبت شما همه تقسیم‌های قانونی فهرست می‌شود (مثلاً «20→9+11») و با یک ضربه اجرا می‌شود؛ «راهنما» طبق تحلیل دقیق سطح دشوار بهترین حرکت را با توضیح می‌دهد؛ «شروع مجدد» از نو آغاز می‌کند. رایانه آسان از میان تقسیم‌های قانونی تصادفی انتخاب می‌کند (۳ راهنما)؛ رایانه متوسط همیشه بزرگ‌ترین توده را با جدا کردن ۱ تقسیم می‌کند (مثل 20→1+19 و 12→1+11) و قطعی است (۲ راهنما)؛ رایانه دشوار و راهنما از مقدارهای دقیق Sprague-Grundy استفاده می‌کنند (۱ راهنما)',
+      'استراتژی و امتیاز: مقدار SG هر توده n سنگی یعنی g(n) کوچک‌ترین عدد صحیح نامنفی است که در میان XOR مقدارهای SG دو بخش نامساوی تقسیم n دیده نمی‌شود: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0؛ مقدار SG کل وضعیت برابر XOR مقدارهای g هر توده است. XOR برابر ۰ وضعیت باخت است (هر کس با ۰ روبه‌رو شود و حریف اشتباه نکند در نهایت می‌بازد). XOR شروع ۲۰ سنگ برابر ۰ است: نفر اول می‌بازد و نفر دوم می‌برد، و از ۹ تقسیم اولیه، ۸ تقسیم XOR را ۳ می‌گذارند و فقط 20→2+18 آن را ۴ می‌کند (هیچ‌کدام ۰ نمی‌گذارند). پس رایانه دشوار به عنوان نفر دوم مطمئناً می‌برد؛ اگر نفر اول باشید راهنما سرسختانه‌ترین مقاومت را می‌گوید، یا می‌توانید سطح متوسط یا آسان را انتخاب کنید یا اجازه دهید رایانه اول بازی کند تا برد را تجربه کنید. بعد از هر حرکت سعی کنید XOR صفر را برای حریف بگذارید؛ در تساوی رایانه دشوار تقسیم متعادل‌تر را انتخاب می‌کند. برد ۱۰۰ امتیاز و باخت ۲۰ امتیاز دارد'
+    ],
+    ur: [
+      'اصول: آغاز میں صرف 20 پتھروں کا ایک ڈھیر۔ دونوں باری باری کم از کم 3 پتھروں کا کوئی ڈھیر چنتے ہیں اور اسے دو «غیر برابر» مثبت صحیح اعداد میں توڑتے ہیں (مثلاً 3→1+2، 4→1+3 (2+2 نہیں)، 5→1+4 یا 2+3، 20→9+11)۔ 1 یا 2 پتھروں کے ڈھیر نہیں توڑے جا سکتے؛ جس کی باری میں کوئی ٹوٹنے والا ڈھیر نہ بچے وہ ہارتا ہے۔ اس کھیل میں ڈرا نہیں اور نہ کوئی اور اسکور',
+      'عمل اور مشکل: اوپر ڈھیروں کی قطار خانوں کی صورت میں دکھائی جاتی ہے — خانے پر نمبر پتھروں کی تعداد، خانہ جتنا چوڑا ڈھیر اتنا بڑا؛ نیچے موجودہ حالت کا SG XOR مجموعہ دکھایا جاتا ہے۔ آپ کی باری میں نیچے تمام جائز تقسیمیں دی جاتی ہیں (مثلاً «20→9+11»)، ٹیپ کرتے ہی عمل ہو جاتی ہے؛ «اشارہ» مشکل درجے کے درست تجزیے سے بہترین چال بتاتا اور سمجھاتا ہے؛ «دوبارہ شروع» نیا آغاز کرتا ہے۔ آسان درجہ: کمپیوٹر جائز تقسیموں میں بے ترتیب چنتا ہے (3 اشارے)؛ درمیانہ درجہ: کمپیوٹر ہمیشہ سب سے بڑا ڈھیر توڑتا ہے اور اسے 1 اور باقی میں توڑتا ہے (مثلاً 20→1+19، 12→1+11)، طے شدہ (2 اشارے)؛ مشکل درجہ: کمپیوٹر اور اشارے درست اسپراگ گرونڈی اقدار استعمال کرتے ہیں (1 اشارہ)',
+      'حکمت عملی اور اسکور: n پتھروں والے ہر ڈھیر کی SG قدر g(n) وہ سب سے چھوٹا غیر منفی صحیح عدد ہے جو n کو دو غیر برابر مثبت حصوں میں توڑ کر دونوں حصوں کی SG اقدار کے XOR میں نہ آئے: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0؛ پوری حالت کی SG قدر = تمام ڈھیروں کی g(h) اقدار کا XOR مجموعہ۔ XOR 0 ہار کی جگہ ہے (جس کے سامنے 0 ہو، مخالف بغیر غلطی کے کھیلے تو وہ آخر میں ہارے گا)۔ آغاز میں 20 پتھروں کا XOR 0 ہے: پہلا کھلاڑی ہارتا ہے، دوسرا جیتتا ہے، اور آغاز کی 9 تقسیموں میں سے کسی کے بعد بھی XOR 0 نہیں رہتا (8 میں 3 ہوتا ہے، 20→2+18 میں 4)۔ اس لیے مشکل درجے میں دوسرے کھلاڑی کے طور پر یقینی جیت ہے؛ پہلے کھلاڑی ہوں تو اشارہ سب سے مضبوط مزاحمت بتاتا ہے، اور درمیانہ یا آسان درجہ چن کر یا کمپیوٹر کو پہلے چلا کر جیت کا تجربہ کیا جا سکتا ہے۔ ہر چال کے بعد کوشش کریں کہ XOR 0 مخالف کے حوالے ہو؛ برابر ہوں تو مشکل درجہ زیادہ متوازن تقسیم چنتا ہے۔ جیت پر 100 نمبر، ہار پر 20 نمبر'
+    ],
+    he: [
+      'חוקים: בתחילת המשחק יש ערימה אחת של 20 אבנים. שני השחקנים מתחלפים בבחירת ערימה שיש בה לפחות 3 אבנים ופיצולה לשתי ערימות של מספרים שלמים חיוביים «שונים זה מזה» (למשל 3→1+2, 4→1+3 (אסור 2+2), 5→1+4 או 2+3, 20→9+11). ערימה של 1 או 2 אבנים אינה ניתנת לפיצול; מי שאין לו שום ערימה שאפשר לפצל בתורו מפסיד. אין תיקו ואין דרך אחרת לצבור ניקוד',
+      'פעולה ורמת קושי: בראש המסך מוצגות כל הערימות כריבועים — המספר על הריבוע הוא מספר האבנים, וריבוע רחב יותר מסמן ערימה גדולה יותר; מתחת מוצג ה־XOR של ערכי ה־SG במצב הנוכחי. בתורכם מוצגים למטה כל הפיצולים החוקיים (למשל «20→9+11»); הקשה אחת מבצעת; «רמז» נותן את המהלך הטוב ביותר לפי הניתוח המדויק של הרמה הקשה ומסביר; «התחילו מחדש» מתחיל מחדש. ברמה הקלה המחשב בוחר פיצול חוקי באקראי (3 רמזים); ברמה הבינונית המחשב תמיד מפצל את הערימה הגדולה ביותר ויוציא ממנה רק 1 (למשל 20→1+19, 12→1+11), באופן דטרמיניסטי (2 רמזים); ברמה הקשה המחשב והרמזים משתמשים בערכי Sprague–Grundy מדויקים (רמז אחד)',
+      'אסטרטגיה וניקוד: ערך ה־SG של ערימה בת n אבנים, g(n), הוא המספר השלם האי-שלילי הקטן ביותר שלא מופיע בין ערכי ה־XOR של שני חלקי הפיצול השונים זה מזה: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; ערך ה־SG של המצב כולו = XOR של g(h) לכל הערימות. XOR שווה 0 הוא מצב מפסיד (מי שמגיע אליו בתורו יפסיד אם היריב אינו טועה). במצב הפתיחה של 20 אבנים ה־XOR הוא 0: השחקן הראשון מפסיד והשני מנצח, ולאחר כל 9 הפיצולים האפשריים בפתיחה ה־XOR אינו 0 (ב־8 מהם הוא 3, וב־20→2+18 הוא 4). לכן המחשב ברמה הקשה מנצח בביטחון כשהוא השני; כשהוא ראשון, הרמז אומר לכם את ההתנגדות העקשנית ביותר, ואפשר גם לעבור לרמה בינונית/קלה או לתת למחשב לפתוח כדי לחוות ניצחון. אחרי כל מהלך השתדלו להשאיר ליריב XOR 0; בתיקו בבחירה, הרמה הקשה בוחרת פיצול מאוזן יותר. ניצחון 100 נקודות, הפסד 20'
     ]
   },
   'pig': {
@@ -48411,6 +54924,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Panuntunan: isang dice, target na 100 puntos, salit-salit kayo ng kompyuter. Sa turno mo, pumili ng “Ihagis ang dice” o “Tumigil”. Kapag 2–6 ang lumabas: idadagdag ang puntos sa iskor ng turno at maaari kang maghagis muli o tumigil anumang oras; kapag 1 ang lumabas: mawawala ang lahat ng iskor ng turno at turno na ng kompyuter. Pagtigil: permanenteng idadagdag sa kabuuan mo ang iskor ng turno; ang unang makakaabot sa 100 puntos o higit pa ay panalo, walang tabla. Awtomatikong naghahagis/tumitigil ang kompyuter ayon sa antas, sa ilalim ng parehong panuntunang nagbubura ang 1.',
       'Paano at antas: ipinapakita sa itaas ang kabuuan mo, kabuuan ng kompyuter, turno, at natitirang pahiwatig; ang malaking dice sa gitna ay nagpapakita ng huling hagis, at sa ibaba ang “iskor ng turno”. Sa turno mo, i-tap ang “Ihagis ang dice” para sa isang hagis at ang “Tumigil” para itago (hindi maaaring tumigil kapag 0 puntos ang turno); ang “Pahiwatig” ay nagbibigay ng payo kung maghahagis o titigil, kasama ang dahilan; ang “Simulan muli” ay nagsisimulang muli. Ang tatlong antas ng kompyuter ay may sariling linya ng pagtigil: Madali ay tumitigil sa ≥10 puntos sa turno (3 pahiwatig); Normal sa ≥15 puntos (2 pahiwatig); Mahirap sa ≥20 puntos (1 pahiwatig); kapag sapat na ang iskor ng turno para umabot sa 100 ang kabuuan, tiyak na titigil ito.',
       'Estratehiya at puntos: bawat hagis ay may 1/6 na tsansang lumabas ang 1 at mabura ang lahat ng naipon sa turno; ang inaasahang dagdag na puntos bawat hagis ay (2+3+4+5+6)/6 = 3.33 puntos (0 kapag 1; hindi binabawas ang pagkawala ng naipon sa turno; kapag hindi 1 ang lumabas, ang kondisyonal na average ng limang mukha 2–6 ay 4 puntos). Ang pahiwatig ay sumusunod sa 20-puntos na linya ng pagtigil: kapag ≥20 puntos ang turno, o ≥100 na ang kabuuan dagdag ang turno, ipinapayo ang pagtigil; kung hindi ay ipinapayo ang paghagis muli at sinasabi kung ilang puntos pa ang kulang para umabot sa 20. Maagang tumitigil ang Madali at mabagal ang puntos; mas malapit sa optimal ang linya ng Mahirap at mas mataas ang tsansang manalo sa katagalan (fixed random seed na 400 laro: Mahirap laban sa Madali ≈73.5%, Mahirap laban sa Normal 60%, Normal laban sa Madali 68.8%). Panalo 100 puntos, pagkatalo 20 puntos; independyente at random ang bawat laro, at ang simulan muli o maglaro muli ay nagsisimula sa zero.'
+    ],
+    fa: [
+      'قاعده: یک تاس، هدف ۱۰۰ امتیاز، شما و رایانه به نوبت بازی می‌کنید. در نوبت شما می‌توانید «تاس بریز» یا «نگه دار» را انتخاب کنید. اگر ۲ تا ۶ بیاید، امتیازش به امتیاز این دور اضافه می‌شود و می‌توانید دوباره بریزید یا هر زمان دست نگه دارید؛ اگر ۱ بیاید، همه امتیاز این دور از بین می‌رود و نوبت به رایانه می‌رسد. نگه داشتن: امتیاز این دور را برای همیشه به مجموع شما اضافه می‌کند؛ هر کس اول به ۱۰۰ یا بیشتر برسد برنده است و مساوی ندارد. نوبت رایانه هم بر اساس دشواری خودکار می‌ریزد یا نگه می‌دارد و همان قاعده صفر شدن با ۱ را دارد',
+      'کنترل و دشواری: بالای صفحه مجموع امتیاز شما و رایانه، نوبت و راهنماهای باقی‌مانده نمایش داده می‌شود؛ تاس بزرگ وسط آخرین عدد ریخته‌شده و پایین آن «امتیاز این دور» را نشان می‌دهد. در نوبت شما «تاس بریز» یک بار می‌ریزد و «نگه دار» امتیاز را ثبت می‌کند (وقتی امتیاز این دور ۰ است نمی‌توانید نگه دارید)؛ «راهنما» پیشنهاد ریختن یا نگه داشتن را با دلیل می‌دهد؛ «شروع مجدد» از نو آغاز می‌کند. سه سطح رایانه بر اساس خط نگه داشتن خودشان تصمیم می‌گیرند: آسان با امتیاز این دور ≥۱۰ نگه می‌دارد (۳ راهنما)؛ متوسط با ≥۱۵ نگه می‌دارد (۲ راهنما)؛ دشوار با ≥۲۰ نگه می‌دارد (۱ راهنما)؛ اگر امتیاز این دور برای رسیدن مجموع به ۱۰۰ کافی باشد حتماً نگه می‌دارد',
+      'استراتژی و امتیاز: هر پرتاب ۱/۶ احتمال دارد ۱ بیاید و همه امتیاز ذخیره‌شده این دور را صفر کند؛ افزایش مورد انتظارعدد هر پرتاب برابر (2+3+4+5+6)/6 = 3.33 امتیاز است (وقتی ۱ بیاید این افزایش ۰ است و ضرر امتیاز ذخیره‌شده این دور در آن حساب نشده؛ اگر ۱ نیاید، میانگین شرطی پنج وجه ۲ تا ۶ برابر ۴ است). راهنما طبق خط نگه داشتن ۲۰ امتیازی پیشنهاد می‌دهد: اگر امتیاز این دور ≥۲۰ باشد یا مجموع + امتیاز این دور ≥۱۰۰، نگه داشتن را پیشنهاد می‌دهد؛ وگرنه ریختن دوباره را پیشنهاد می‌دهد و می‌گوید چند امتیاز تا ۲۰ مانده. آسان زود نگه می‌دارد و کند امتیاز می‌گیرد؛ خط دشوار به بهینه نزدیک‌تر است و در بلندمدت برد بیشتری دارد (با اعداد تصادفی ثابت در ۴۰۰ بازی: دشوار در برابر آسان حدود ۷۳.۵٪، دشوار در برابر متوسط ۶۰٪، متوسط در برابر آسان ۶۸.۸٪). برد ۱۰۰ امتیاز و باخت ۲۰ امتیاز دارد؛ هر بازی تصادفی و مستقل است و با شروع مجدد یا بازی دوباره از نو آغاز می‌شود'
+    ],
+    ur: [
+      'اصول: ایک پانسہ، ہدف 100 نمبر، آپ اور کمپیوٹر باری باری۔ آپ کی باری میں «پانسہ پھینکیں» یا «ہاتھ روک لیں» چن سکتے ہیں۔ 2–6 آنے پر نمبر اس راؤنڈ کے اسکور میں جمع ہوتے ہیں، چاہیں تو پھر پھینکیں یا کبھی بھی رک جائیں؛ 1 آنے پر اس راؤنڈ کا سارا اسکور ضائع اور باری کمپیوٹر کی۔ ہاتھ روکنا: اس راؤنڈ کا اسکور ہمیشہ کے لیے آپ کے کل اسکور میں شامل؛ جو پہلے 100 یا زیادہ نمبر جمع کرے وہ جیتتا ہے، ڈرا نہیں۔ کمپیوٹر کی باری مشکل کے مطابق خودبخود پھینکتی یا رکتی ہے، اسی «1 پر صفر» اصول کے تابع',
+      'عمل اور مشکل: اوپر آپ اور کمپیوٹر کے کل اسکور، باری اور باقی اشارے دکھائے جاتے ہیں؛ درمیان کا بڑا پانسہ ابھی آنے والا نمبر دکھاتا ہے، نیچے «اس راؤنڈ کا اسکور» ہے۔ آپ کی باری میں «پانسہ پھینکیں» دبا کر ایک بار پھینکیں، «ہاتھ روک لیں» دبا کر اسکور بنک کریں (اس راؤنڈ کا اسکور 0 ہو تو نہیں رک سکتے)؛ «اشارہ» پھینکنے یا رکنے کا مشورہ اور وجہ دیتا ہے؛ «دوبارہ شروع» نیا آغاز کرتا ہے۔ تینوں کمپیوٹر درجے اپنی رکنے کی لکیر سے فیصلہ کرتے ہیں: آسان درجہ اس راؤنڈ 10 یا زیادہ پر رک جاتا ہے (3 اشارے)؛ درمیانہ 15 یا زیادہ پر (2 اشارے)؛ مشکل 20 یا زیادہ پر (1 اشارہ)؛ اگر اس راؤنڈ کا اسکور کل اسکور کو 100 تک پہنچانے کے لیے کافی ہو تو لازماً رک جاتا ہے',
+      'حکمت عملی اور اسکور: ہر پھینک میں 1/6 امکان ہے کہ 1 آئے اور اس راؤنڈ کا جمع شدہ اسکور صفر ہو جائے؛ ہر پھینک کا متوقع نمبر اضافہ (2+3+4+5+6)/6 = 3.33 نمبر ہے (1 آنے پر اس بار کا اضافہ 0، اس میں اس راؤنڈ کے جمع شدہ اسکور کا ضیاع شمار نہیں؛ اگر 1 نہ آئے تو پانچ اقدار 2–6 کی مشروط اوسط 4 نمبر ہے)۔ اشارہ 20 نمبر کی رکنے کی لکیر کے مطابق مشورہ دیتا ہے: اس راؤنڈ 20 یا زیادہ اسکور ہو، یا کل اسکور جمع اس راؤنڈ کا اسکور ≥100 ہو تو رکنے کا مشورہ؛ ورنہ دوبارہ پھینکنے کا مشورہ اور بتاتا ہے کہ 20 تک کتنے نمبر باقی ہیں۔ آسان درجہ جلدی رک جاتا ہے اور آہستہ اسکور کرتا ہے؛ مشکل درجے کی رکنے کی لکیر بہترین کے زیادہ قریب ہے اور طویل مدت میں جیت کی شرح زیادہ (مقررہ بے ترتیب نمبروں کے 400 راؤنڈ کے موازنے میں: مشکل بمقابلہ آسان تقریباً 73.5%، مشکل بمقابلہ درمیانہ 60%، درمیانہ بمقابلہ آسان 68.8%)۔ جیت پر 100 نمبر، ہار پر 20 نمبر؛ ہر راؤنڈ آزاد اور بے ترتیب ہے، دوبارہ شروع یا پھر سے کھیلیں تو نیا آغاز'
+    ],
+    he: [
+      'חוקים: קובייה אחת, מטרה 100 נקודות, ואתם והמחשב מתחלפים בתורות. בתורכם אפשר לבחור «הטילו קובייה» או «עצרו». אם יצא 2–6: הנקודות מתווספות לניקוד התור, ואפשר להטיל שוב או לעצור בכל רגע; אם יצא 1: כל ניקוד התור מתבטל והתור עובר למחשב. עצירה: ניקוד התור מתווסף לצמיתות לסך הנקודות שלכם; מי שמגיע ראשון ל־100 נקודות או יותר מנצח, ואין תיקו. התור של המחשב מטיל או עוצר אוטומטית לפי רמת הקושי, וחלים עליו אותם כללים של איפוס ב־1',
+      'פעולה ורמת קושי: בראש המסך מוצגים סך הנקודות שלכם ושל המחשב, התור ומספר הרמזים שנותרו; הקובייה הגדולה באמצע מציגה את התוצאה האחרונה, ומתחתיה «ניקוד התור». בתורכם הקישו על «הטילו קובייה» כדי להטיל פעם אחת, ועל «עצרו» כדי לשמור (כשניקוד התור 0 אי אפשר לעצור); «רמז» נותן המלצה אם להטיל או לעצור, עם הסבר; «התחילו מחדש» מתחיל מחדש. שלוש רמות המחשב מחליטות לפי סף העצירה שלהן: קל עוצר כשניקוד התור ≥10 (3 רמזים); בינוני עוצר ב־≥15 (2 רמזים); קשה עוצר ב־≥20 (רמז אחד); אם ניקוד התור מספיק כדי להגיע ל־100, הוא תמיד עוצר',
+      'אסטרטגיה וניקוד: בכל הטלה יש סיכוי 1/6 שיצא 1 שיאפס את ניקוד התור; התוחלת של תוספת הנקודות להטלה היא (2+3+4+5+6)/6 = 3.33 נקודות (כשיוצא 1 התוספת היא 0, בלי לחשב את הפסד ניקוד התור; אם לא מתפוצצים, הממוצע המותנה של חמש הפאות 2–6 הוא 4 נקודות). הרמז פועל לפי קו עצירה של 20 נקודות: אם ניקוד התור ≥20, או שסך הנקודות + ניקוד התור ≥100, ההמלצה היא לעצור; אחרת ההמלצה היא להטיל שוב, ומוסבר לכם כמה עוד חסר עד 20. הרמה הקלה עוצרת מוקדם וצוברת לאט; קו העצירה של הרמה הקשה קרוב יותר לאופטימלי, ולכן אחוז הניצחונות שלה גבוה יותר בטווח הארוך (בדגימה של 400 משחקים עם זרעים קבועים: קשה מול קל כ־73.5%, קשה מול בינוני 60%, בינוני מול קל 68.8%). ניצחון 100 נקודות, הפסד 20; כל משחק אקראי ובלתי תלוי, ו«התחילו מחדש» או «עוד סיבוב» מתחילים אותו מחדש'
     ]
   },
   'pente': {
@@ -48548,6 +55076,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Panuntunan: 9×9 na board (mga kolumnang A–I mula kaliwa pakanan, mga row na 1–9 mula itaas pababa); ikaw ang itim at maunang gagalaw, ang kompyuter ang puti at pangalawa. Bawat turno, maglalagay ng isang bato sa bakanteng interseksyon; kapag nailagay na, hindi na gumagalaw ang mga bato. Pagkatapos maglagay, kapag sa pahalang, patayo, o dayagonal na linya ay may eksaktong dalawang magkatabing bato ng kalaban na katabi mismo ng bagong bato mo, at sa kabilang panig ng dalawang iyon ay may bato mo, ang dalawang iyon ay makukulong, makukuha, at agad na aalisin. Ang isang galaw ay maaaring makakuha ng maraming pares sa iba\'t ibang direksyon o sa magkabilang panig ng parehong linya (ang mga pares lamang na direktang kaugnay ng bagong nailagay na bato ang sinasabi; walang chain reaction). Panalo ka kapag nakagawa ng limang sariling bato na magkakasunod pahalang, patayo, o dayagonal, o nakakuha ng kabuuang 5 pares (10 bato). Kapag napuno ang lahat ng 81 interseksyon nang walang nakagawa ng limang magkakasunod at parehong wala pang 5 pares na nakuha ang dalawang panig, tabla.',
       'Paano at antas: ipinapakita sa itaas ang bilang ng pares na nakuha mo at ng kompyuter, kasalukuyang turno, at natitirang pahiwatig; sa 9×9 na board sa gitna, ang ● ay ang itim mong bato, ang ○ ay ang puting bato ng kompyuter, at ang · ay bakanteng interseksyon. Sa turno mo, i-tap ang kahit anong bakanteng interseksyon para maglagay ng bato; pagkatapos ay awtomatikong gagalaw ang kompyuter. Ang “Pahiwatig” ay nagbibigay ng mungkahi na may dahilan, at ang “Simulan muli” ay nagsisimulang muli. Tatlong antas ang kompyuter: sa Madali, 1-ply na makasariling pagsusuri lamang (tinitingnan lamang ang sariling linya at kita sa pagkuha, maaaring makaligtaan ang depensa); sa Normal, 2-ply na α-β search at haharangin ang mga agad na panalong galaw mo; sa Mahirap, 4-ply na α-β search at sinusuri ang mga pattern (buhay na apat, sapilitang apat, buhay na tatlo, pares na makukuha, at iba pa), nangunguna, humaharang sa banta, at naghahanap ng dobleng banta. Pampublikong board lamang ang binabasa ng AI at hindi nandaraya; lahat ng antas ay direktang mananalo kapag may agad na panalo.',
       'Estratehiya at puntos: ang limang magkakasunod ang pangunahing layunin, at ang pagkuha ay paraan para sirain ang linya ng kalaban at bumuo ng pangalawang paraan ng panalo — ang pagkuha ng 5 pares ay kasing-agad ng limang magkakasunod. Karaniwang mahahalagang punto: ang paglagay ng batong bumubuo ng buhay na apat (apat na magkakasunod na bukas ang dalawang dulo) ay halos hindi maipagtatanggol; ang paggawa ng “dobleng banta” (isang galaw na naghahanda ng dalawang panalong punto sa susunod na turno) ay makakatalo sa kalabang makakaharang lamang ng isa; kapag may apat na magkakasunod ang kalaban, kailangan mo munang harangin ang agad nitong panalong punto o lutasin ito sa pagkuha; gumagana lamang ang pagkuha sa eksaktong dalawang magkatabing bato ng kalaban — tatlong magkakadugtong na bato ay hindi makukuha. Ganito ang prayoridad ng pahiwatig: ① mga galaw na agad na panalo (limang magkakasunod o pagkuha ng 5 pares); ② mga galaw na gumagawa ng dobleng banta kapag walang agad na panalo ang kalaban; ③ mga galaw na humaharang sa lahat ng agad na panalong punto ng kalaban (kung hindi ay nagbabala na mahirap itong pigilan); ④ mga galaw na nakakakuha; ⑤ kung hindi, nagbibigay ng opensibong punto batay sa 1-ply na pagsusuri. Puntos: panalo 100 puntos, tabla 40 puntos, pagkatalo 20 puntos; ang simulan muli o maglaro muli ay nagsisimula muli.'
+    ],
+    fa: [
+      'قاعده: تخته ۹×۹ (ستون‌ها A-I از چپ به راست و سطرها ۱-۹ از بالا به پایین)؛ شما سیاه و اول بازی می‌کنید و رایانه سفید و دوم. هر قدم روی یک تقاطع خالی مهره می‌گذارید و پس از گذاشتن، مهره‌ها حرکت نمی‌کنند. پس از گذاشتن، اگر در راستای افقی، عمودی یا مورب، دقیقاً دو مهره مجاور حریف کنار مهره جدید شما باشند و آن‌طرف آن دو هم مهره شما باشد، آن دو گرفته و فوراً برداشته می‌شوند؛ یک حرکت می‌تواند در چند جهت یا در دو طرف یک خط چند جفت را هم‌زمان بگیرد (فقط جفت‌های مرتبط مستقیم با مهره تازه حساب می‌شوند و زنجیره‌ای نیست). پنج مهره خود در راستای افقی، عمودی یا مورب برنده است؛ با گرفتن مجموعاً ۵ جفت (۱۰ مهره) هم فوراً برنده می‌شوید. اگر هر ۸۱ خانه پر شود و هیچ‌کس پنج‌تایی نسازد و هر دو کمتر از ۵ جفت گرفته باشند، مساوی است',
+      'کنترل و دشواری: بالای صفحه تعداد جفت‌های گرفته‌شده شما و رایانه، نوبت فعلی و راهنماهای باقی‌مانده نمایش داده می‌شود؛ روی تخته ۹×۹ وسط، ● مهره سیاه شما، ○ مهره سفید رایانه و · خانه خالی است. در نوبت شما روی هر خانه خالی ضربه بزنید؛ رایانه سپس خودکار بازی می‌کند. «راهنما» پیشنهاد را با دلیل می‌دهد و «شروع مجدد» از نو آغاز می‌کند. سه سطح رایانه: آسان فقط ارزیابی یک‌لایه‌ای خودخواهانه دارد (فقط خط‌ها و سود گرفتن خودش را می‌بیند و ممکن است دفاع را از دست بدهد)؛ متوسط جست‌وجوی α-β دو لایه‌ای دارد و حرکت برد فوری شما را می‌بندد؛ دشوار جست‌وجوی α-β چهارلایه‌ای دارد و الگوها را ارزیابی می‌کند (چهار زنده، چهار فوری، سه زنده، جفت‌های گرفتن و غیره) و پیش‌دستی می‌کند، بردها را می‌بندد و دنبال تهدیدهای دوگانه می‌گردد. هوش مصنوعی فقط تخته عمومی را می‌خواند و تقلب نمی‌کند؛ همه سطح‌ها اگر برد فوری داشته باشند مستقیم می‌برند',
+      'استراتژی و امتیاز: پنج‌تایی مسیر اصلی است و گرفتن راهی برای خراب کردن خط حریف و ساختن مسیر دوم برد است؛ گرفتن ۵ جفت هم مثل پنج‌تایی فوراً برنده است. نکات رایج: گذاشتن مهره‌ای که «چهار زنده» می‌سازد (چهارتایی که هر دو سرش خالی است) تقریباً غیرقابل دفاع است؛ ساختن «تهدید دوگانه» (حرکتی که در قدم بعد دو نقطه برد هم‌زمان دارد) حریفی را که فقط می‌تواند یک جا را ببندد شکست می‌دهد؛ اگر حریف چهارتایی دارد باید اول نقطه برد فوری او را ببندید یا با گرفتن آن را خنثی کنید؛ گرفتن فقط روی «دقیقاً دو مهره مجاور» حریف اثر دارد و سه مهره متصل حریف گرفته نمی‌شوند. راهنما به این ترتیب پیشنهاد می‌دهد: ① خانه‌های برد فوری (پنج‌تایی یا گرفتن ۵ جفت)؛ ② حرکت‌هایی که تهدید دوگانه می‌سازند در حالی که حریف برد فوری ندارد؛ ③ حرکت‌هایی که همه نقاط برد فوری حریف را خنثی می‌کنند (وگرنه هشدار می‌دهد جلوگیری سخت است)؛ ④ حرکت‌های گرفتن؛ ⑤ در بقیه موارد بر اساس ارزیابی یک‌لایه‌ای نکته تهاجمی را می‌گوید. امتیاز: برد ۱۰۰ امتیاز، مساوی ۴۰ امتیاز و باخت ۲۰ امتیاز؛ با شروع مجدد یا بازی دوباره از نو آغاز می‌شود'
+    ],
+    ur: [
+      'اصول: 9×9 تختہ (کالم A–I بائیں سے دائیں، قطاریں 1–9 اوپر سے نیچے)، آپ سیاہ سے پہلے، کمپیوٹر سفید سے بعد میں۔ ہر قدم خالی خانے پر ایک مہرہ، لگنے کے بعد ہلتا نہیں۔ مہرہ لگانے کے بعد اگر افقی، عمودی یا ترچھی کسی لکیر میں نئے مہرے کے ٹھیک ساتھ مخالف کے بالکل دو ملحقہ مہرے ہوں اور ان کے دوسری طرف آپ کا مہرہ لگا ہو تو وہ دونوں گھر کر فوراً اٹھا لیے جاتے ہیں؛ ایک قدم میں کئی سمتوں میں یا ایک ہی لکیر کے دونوں طرف بیک وقت کئی جوڑے گھر سکتے ہیں (صرف نئے لگے مہرے سے براہ راست جڑے جوڑے شمار ہوتے ہیں، سلسلہ نہیں چلتا)۔ افقی، عمودی یا ترچھی مسلسل پانچ اپنے مہرے جیت ہیں؛ کل 5 جوڑے (10 مہرے) گھیر لینا بھی فوری جیت ہے۔ 81 خانے بھر جائیں، کسی کے پانچ نہ بنیں اور دونوں کے گھیرے جوڑے 5 سے کم ہوں تو ڈرا',
+      'عمل اور مشکل: اوپر آپ اور کمپیوٹر کے گھیرے جوڑوں کی تعداد، موجودہ باری اور باقی اشارے دکھائے جاتے ہیں؛ درمیان کے 9×9 تختے پر ● آپ کا سیاہ مہرہ، ○ کمپیوٹر کا سفید مہرہ، · خالی جگہ۔ آپ کی باری میں کوئی بھی خالی خانہ دبا کر مہرہ لگائیں؛ پھر کمپیوٹر خودبخود چلتا ہے۔ «اشارہ» وجہ کے ساتھ مشورہ دیتا ہے، «دوبارہ شروع» نیا کھیل۔ تین کمپیوٹر درجے: آسان درجہ صرف 1 پرت کا خود غرضانہ جائزہ (صرف اپنی لکیریں اور گھیرنے کا فائدہ دیکھتا ہے، دفاع چھوٹ سکتا ہے)؛ درمیانہ درجہ 2 پرت کی α-β تلاش، آپ کے فوری جیت والے خانے روکے گا؛ مشکل درجہ 4 پرت کی α-β تلاش اور شکلیں پرکھتا ہے (کھلا چار، دوڑتا چار، کھلا تین، گھیرے جوڑے وغیرہ)، پہل کرے گا، حملے روکے گا اور دوہرے خطرے ڈھونڈے گا۔ AI صرف عوامی تختہ پڑھتا ہے، دھوکہ نہیں کرتا؛ سب درجے فوری جیت ہو تو سیدھا جیت لیتے ہیں',
+      'حکمت عملی اور اسکور: پانچ کا سلسلہ اصل راستہ ہے، گھیرنا مخالف کی لکیر توڑنے اور دوسرا جیت کا راستہ بنانے کا ذریعہ ہے — 5 جوڑے گھیرنا پانچ کے سلسلے کی طرح ہی فوری جیت ہے۔ عام نکات: ایسا مہرہ لگانا جس سے کھلا چار (دونوں سرے کھلے چار) بنے، اس کا دفاع تقریباً ناممکن ہے؛ «دوہرا وار» (ایسی چال جس سے اگلے قدم دو جیت کے خانے بنیں) صرف ایک جگہ روک سکنے والے مخالف کو ہرا سکتی ہے؛ مخالف کے چار ہوں تو پہلے اس کا فوری جیت والا خانہ روکیں یا گھیر کر توڑیں؛ گھیرنا صرف «عین دو ملحقہ» مخالف مہروں پر لاگو ہوتا ہے، تین جڑے مخالف مہرے گھر نہیں سکتے۔ اشارہ اس ترتیب سے مشورہ دیتا ہے: ① فوری جیت والا خانہ (پانچ کا سلسلہ یا 5 جوڑے گھیرنا)؛ ② دوہرا خطرہ بنانے والا خانہ جب مخالف کے پاس فوری جیت نہ ہو؛ ③ مخالف کے تمام فوری جیت والے خانے روکنے والا خانہ (ورنہ خبردار کرتا ہے کہ روکنا مشکل ہے)؛ ④ گھیرنے والا خانہ؛ ⑤ ورنہ 1 پرت کے جائزے سے حملے کا نکتہ۔ اسکور: جیت 100 نمبر، ڈرا 40 نمبر، ہار 20 نمبر؛ دوبارہ شروع یا پھر سے کھیلنے پر نیا آغاز'
+    ],
+    he: [
+      'חוקים: לוח 9×9 (עמודות A–I משמאל לימין, שורות 1–9 מלמעלה למטה); אתם משחקים בשחור ומתחילים, והמחשב משחק בלבן. בכל צעד מניחים אבן על צומת ריקה, ואחרי ההנחה האבן אינה זזה. אחרי ההנחה, אם בקו אופקי, אנכי או אלכסוני כלשהו יש בדיוק שתי אבני יריב צמודות לאבן החדשה, ומצדן השני של אותן שתיים יש אבן משלכם צמודה — שתי האבנים נתפסות ומוסרות מיד; צעד אחד יכול לתפוס כמה זוגות בכמה כיוונים, או בשני צדי אותו קו (רק זוגות שקשורים ישירות לאבן החדשה נבדקים, בלי תגובת שרשרת). חמישה כלים רצופים שלכם בשורה, בעמודה או באלכסון הם ניצחון; גם צבירה של 5 זוגות שנתפסו (10 כלים) היא ניצחון מיידי. אם כל 81 הצמתים מתמלאים ואיש לא השיג חמישה ברצף ושני הצדדים תפסו פחות מ־5 זוגות — תיקו',
+      'פעולה ורמת קושי: בראש המסך מוצגים מספר הזוגות שכל צד תפס, התור הנוכחי והרמזים שנותרו; על לוח 9×9 באמצע, ● הוא הכלי השחור שלכם, ○ הוא הכלי הלבן של המחשב, ו־· הוא צומת ריקה. בתורכם הקישו על כל צומת ריקה כדי להניח אבן; המחשב מניח אבן אוטומטית אחר כך. «רמז» מציג הצעה עם נימוק, ו«התחילו מחדש» מתחיל מחדש. שלוש רמות למחשב: קלה עושה הערכה תועלתנית בעומק 1 (מסתכלת רק על הקווים והתפיסות של עצמה, ועלולה לפספס הגנה); בינונית עושה חיפוש α-β בעומק 2 וחוסמת את נקודות הניצחון המיידיות שלכם; קשה עושה חיפוש α-β בעומק 4 ומעריכה תבניות (ארבע פתוח, ארבע מאיים, שלוש פתוח, זוגות לתפיסה וכן הלאה), מנסה ליזום, לחסום איומים ולמצוא איומים כפולים. הבינה המלאכותית קוראת רק את הלוח הגלוי ואינה מרמה; כל הרמות ינצחו מיד אם יש ניצחון זמין',
+      'אסטרטגיה וניקוד: חמישה ברצף הם המסלול העיקרי, והתפיסות הן דרך לשבור את הקווים של היריב ולבנות מסלול ניצחון שני — תפיסת 5 זוגות מנצחת מיד בדיוק כמו חמישה ברצף. נקודות מפתח נפוצות: הנחת אבן שיוצרת ארבע פתוח (ארבעה עם שני קצוות פתוחים) כמעט בלתי ניתנת להגנה; יצירת «איום כפול» (מהלך שמכין שתי נקודות ניצחון לצעד הבא) יכולה לנצח יריב שיכול לחסום רק מקום אחד; כשליריב יש ארבעה, צריך קודם לחסום את נקודת הניצחון המיידית שלו או לפרק אותה בתפיסה; תפיסה עובדת רק על בדיוק שתי אבני יריב צמודות — שלוש אבנים צמודות של היריב אינן ניתנות לתפיסה. הרמז ניתן לפי הסדר הבא: ① נקודות ניצחון מיידי (חמישה ברצף או תפיסת 5 זוגות); ② נקודה שיוצרת איום כפול כשליריב אין ניצחון מיידי; ③ נקודה שמפרקת את כל נקודות הניצחון המיידיות של היריב (אחרת מוצגת אזהרה שקשה לעצור); ④ נקודות לתפיסה; ⑤ בשאר המקרים ניתנת נקודת התקפה לפי הערכה בעומק 1. ניקוד: ניצחון 100 נקודות, תיקו 40, הפסד 20; «התחילו מחדש» או «עוד סיבוב» פותחים משחק חדש'
     ]
   },
   'ataxx': {
@@ -48685,6 +55228,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Panuntunan: ang Ataxx ay nilalaro sa 7×7 na board, may isang piraso sa bawat sulok: ang puti ay nasa kaliwang itaas (A1) at kanang ibaba (G7), ang itim ay nasa kanang itaas (G1) at kaliwang ibaba (A7). Ikaw ang itim at maunang gagalaw, ang kompyuter ang puti. Bawat turno ay kailangang gumalaw ng isang sariling piraso, pumili sa dalawa: ① clone — lumipat sa katabing bakanteng kahon (pahalang, patayo, o pahilis, Chebyshev distance 1), nananatili ang piraso sa dating puwesto, kaya may dagdag na isa; ② jump — lumipat sa bakanteng kahon na eksaktong dalawang kahon ang layo (pahalang, patayo, pahilis, o hugis-kabayo, Chebyshev distance 2), mababakante ang dating puwesto, at hindi nagbabago ang bilang ng piraso. Hindi puwedeng may laman ang pupuntahan. Pagkalapag, ang lahat ng katabing piraso ng kalaban sa 8 kahon sa paligid ng pupuntahan ay agad na magiging kulay mo; ang mga piraso ng kalabang katabi lamang ng pupuntahan ang nababaligtad, at hindi apektado ang malapit sa dating puwesto.',
       'Paano at antas: ipinapakita sa itaas ang bilang ng piraso ng dalawang panig, kasalukuyang turno, at natitirang pahiwatig; sa 7×7 na board sa gitna, ang ● ay ang itim mong piraso, ang ○ ay ang puting piraso ng kompyuter, at ang · ay bakanteng kahon. Sa turno mo, i-tap muna ang itim mong piraso para piliin, tapos i-tap ang target na bakanteng kahon; maaari ka ring mag-tap diretso sa bakanteng kahon, at uunahin ng system ang pag-clone gamit ang katabing itim na piraso, kung wala ay ang pag-jump gamit ang itim na pirasong dalawang kahon ang layo. Ang “Pahiwatig” ay nagbibigay ng mungkahing pupuntahan na may dahilan, at ang “Simulan muli” ay nagsisimulang muli. Tatlong antas ang kompyuter: sa Madali, 1-ply na intuitive na pagsusuri (tinatimbang ang lakas ng piraso at kita sa pagbaligtad, maaaring masagot ng kontra); sa Normal, 2-ply na alpha-beta search; sa Mahirap, 3-ply na alpha-beta search at sinusuri ang lakas ng piraso, halaga ng sulok, mobility, at panganib ng pagkakalantad. Pampublikong board lamang ang binabasa ng AI at hindi nandaraya.',
       'Estratehiya at puntos: panalo ang may mas maraming piraso, kaya sa bawat galaw ay kailangang kalkulahin ang “pagkakaiba ng piraso” — ang pagbaligtad ng isang piraso ng kalaban ay nagbabago ng pagkakaiba ng 2 piraso, ang pag-clone ay may dagdag na isang piraso, at ang pag-jump ay hindi nagdaragdag ng bilang at kadalasang ginagamit para makuha ang mahahalagang punto o makabaligtad ng marami nang sabay. Mas mahirap palibutan ang mga sulok at gilid at nagsisilbing matibay na kuta; kapag siksik ang mga piraso ng kalaban sa paligid ng pupuntahan, marami ang mababaligtad nang sabay. Ngunit mag-ingat: kapag pagkalapag mo ay katabi ng bakanteng kahon na malalaroan ng kalaban ang iyong piraso, sa susunod na galaw ay maaaring mabaligtad nang maramihan pabalik — iwasang magpatong ng piraso malapit sa kalaban at magpalawak mula sa ligtas na direksyon. Kapag walang legal na galaw, awtomatikong lumilipas ang turno; nagtatapos ang laro kapag punô na ang board o wala nang galaw ang dalawang panig: panalo ang may mas maraming piraso, at tabla kapag pantay. Puntos: panalo 100 puntos, tabla 40 puntos, pagkatalo 20 puntos; ang mga pahiwatig ay ibinibigay sa ayos na: “panghuling galaw na agad na nagsisiguro ng panalo → pupuntahang nagbabaligtad ng pinakamarami at pinakapaborable → clone para lumawak → jump para makuha ang mahahalagang punto”.'
+    ],
+    fa: [
+      'قاعده: آتاکس (Ataxx) روی تخته ۷×۷ انجام می‌شود و در هر چهار گوشه یک مهره هست: سفید در بالا-چپ (A1) و پایین-راست (G7) و سیاه در بالا-راست (G1) و پایین-چپ (A7). شما سیاه و اول حرکت می‌کنید و رایانه سفید است. هر حرکت باید یکی از مهره‌های خودتان را جابه‌جا کند، با یکی از دو انتخاب: ① کلون - به یک خانه خالی مجاور (افقی، عمودی یا مورب، فاصله چبیشف ۱) بروید؛ مهره اصلی سر جایش می‌ماند و عملاً یک مهره اضافه می‌شود؛ ② پرش - به خانه خالی دقیقاً دو خانه دورتر (افقی، عمودی، مورب یا حرکت اسب، فاصله چبیشف ۲) بروید؛ خانه اصلی خالی می‌شود و تعداد مهره‌ها تغییر نمی‌کند. مقصد نباید مهره داشته باشد. پس از فرود، همه مهره‌های دشمن در ۸ خانه اطراف مقصد فوراً به رنگ شما برمی‌گردند؛ فقط مهره‌های دشمن مجاور مقصد برمی‌گردند و مهره‌های دشمن کنار خانه اصلی تأثیر نمی‌گیرند',
+      'کنترل و دشواری: بالای صفحه تعداد مهره‌های دو طرف، نوبت فعلی و راهنماهای باقی‌مانده نمایش داده می‌شود؛ روی تخته ۷×۷ وسط، ● مهره سیاه شما، ○ مهره سفید رایانه و · خانه خالی است. در نوبت شما اول مهره سیاه خود را انتخاب کنید و سپس خانه خالی مقصد را ضربه بزنید؛ می‌توانید مستقیم هم روی خانه خالی ضربه بزنید و سیستم اول با مهره سیاه مجاور کلون می‌کند، وگرنه با مهره سیاه دو خانه دورتر می‌پرد. «راهنما» خانه پیشنهادی را با دلیل می‌گوید و «شروع مجدد» از نو آغاز می‌کند. سه سطح رایانه: آسان ارزیابی شهودی یک‌لایه‌ای دارد (به قدرت مهره‌ها و سود برگرداندن وزن می‌دهد و ممکن است ضربه متقابل بخورد)؛ متوسط جست‌وجوی α-β دو لایه‌ای دارد؛ دشوار جست‌وجوی α-β سه لایه‌ای دارد و قدرت مهره، ارزش گوشه، تحرک و ریسک در معرض قرار گرفتن را ارزیابی می‌کند. هوش مصنوعی فقط تخته عمومی را می‌خواند و تقلب نمی‌کند',
+      'استراتژی و امتیاز: طرفی که مهره بیشتری دارد برنده است، پس هر حرکت باید «اختلاف مهره» را دقیق حساب کند - برگرداندن یک مهره دشمن اختلاف را ۲ واحد جابه‌جا می‌کند، کلون یک مهره اضافه می‌کند و پرش تعداد را زیاد نمی‌کند و بیشتر برای گرفتن نقاط کلیدی یا برگرداندن چند مهره با هم است. گوشه‌ها و لبه‌ها سخت‌تر محاصره می‌شوند و پایگاه‌های محکمی هستند؛ اگر اطراف محل فرود مهره‌های دشمن متراکم باشد یک بار می‌توان خیلی‌ها را برگرداند. اما مراقب باشید: اگر پس از گذاشتن مهره‌تان کنار خانه خالی باشد که حریف می‌تواند در آن بازی کند، حرکت بعد ممکن است دسته‌ای را برگرداند - مهره‌ها را دور حریف انبار نکنید و از جهت‌های امن گسترش دهید. وقتی حرکت قانونی نباشد نوبت خودکار رد می‌شود؛ بازی با پر شدن تخته یا نداشتن حرکت هر دو طرف تمام می‌شود: طرف با مهره بیشتر برنده است و برابر یعنی مساوی. امتیاز: برد ۱۰۰ امتیاز، مساوی ۴۰ امتیاز و باخت ۲۰ امتیاز؛ راهنما به این ترتیب دلیل را می‌دهد: «حرکت پایانی که برد را فوراً قطعی می‌کند ← مکانی که بیشترین و سودمندترین برگرداندن را دارد ← کلون برای گسترش ← پرش برای گرفتن نقطه»'
+    ],
+    ur: [
+      'اصول: اٹیکس (چوسنے والا کھیل) 7×7 تختے پر کھیلا جاتا ہے، چاروں کونوں میں ایک ایک مہرہ: سفید اوپر بائیں (A1) اور نیچے دائیں (G7)، سیاہ اوپر دائیں (G1) اور نیچے بائیں (A7)۔ آپ سیاہ سے پہلے، کمپیوٹر سفید۔ ہر قدم اپنا ایک مہرہ ہلانا لازم، دو میں سے ایک: ① کلون — ملحقہ خالی خانے پر (افقی، عمودی یا ترچھا، چیبیشیف فاصلہ 1) جائیں، اصل مہرہ اپنی جگہ رہتا ہے، یعنی ایک مہرہ بڑھ گیا؛ ② چھلانگ — ٹھیک دو خانے دور خالی خانے پر (افقی، عمودی، ترچھا یا گھوڑے کی چال، چیبیشیف فاصلہ 2) جائیں، اصل خانہ خالی ہو جاتا ہے، مہروں کی تعداد ویسی ہی رہتی ہے۔ منزل پہلے سے خالی ہونی چاہیے۔ مہرہ لگنے کے بعد منزل کے گرد 8 خانوں میں تمام ملحقہ مخالف مہرے فوراً آپ کے رنگ کے ہو جاتے ہیں؛ صرف منزل سے ملحق مخالف مہرے پلٹتے ہیں، اصل خانے کے پاس والوں پر اثر نہیں',
+      'عمل اور مشکل: اوپر دونوں کے مہروں کی تعداد، موجودہ باری اور باقی اشارے دکھائے جاتے ہیں؛ درمیان کے 7×7 تختے پر ● آپ کا سیاہ مہرہ، ○ کمپیوٹر کا سفید، · خالی جگہ۔ آپ کی باری میں پہلے اپنا سیاہ مہرہ دبا کر منتخب کریں، پھر ہدف خالی خانہ دبائیں؛ خالی خانے کو سیدھا بھی دبا سکتے ہیں، سسٹم پہلے ملحقہ سیاہ مہرے سے کلون کرنے کو ترجیح دے گا، ورنہ دو خانے دور والے سیاہ مہرے سے چھلانگ لگائے گا۔ «اشارہ» وجہ کے ساتھ تجویز کردہ منزل دیتا ہے، «دوبارہ شروع» نیا کھیل۔ تین کمپیوٹر درجے: آسان درجہ 1 پرت کا سیدھا جائزہ (مہرہ طاقت اور پلٹنے کا فائدہ دیکھتا ہے، جوابی وار ہو سکتا ہے)؛ درمیانہ درجہ 2 پرت کی α-β تلاش؛ مشکل درجہ 3 پرت کی α-β تلاش اور مہرہ طاقت، کونوں کی قیمت، چلنے کی آزادی اور بے نقاب ہونے کا خطرہ پرکھتا ہے۔ AI صرف عوامی تختہ پڑھتا ہے، دھوکہ نہیں کرتا',
+      'حکمت عملی اور اسکور: مہرے زیادہ والا جیتتا ہے، اس لیے ہر قدم «مہرہ فرق» کا حساب لازمی — ایک مخالف مہرہ پلٹنے سے فرق 2 مہروں کا جھول کھاتا ہے، کلون ایک اضافی مہرہ دیتا ہے، چھلانگ تعداد نہیں بڑھاتی اور اہم جگہیں چھیننے یا ایک ساتھ کئی مہرے پلٹنے کے لیے ہوتی ہے۔ کونے اور کنارے گھیرنا مشکل ہوتے ہیں، مضبوط ٹھکانے ہیں؛ منزل کے گرد مخالف مہرے گنجان ہوں تو ایک بار میں بہت سے پلٹ سکتے ہیں۔ مگر خبردار: مہرہ رکھنے کے بعد اگر آپ کا مہرہ مخالف کے کھیل سکنے والے خالی خانے کے ساتھ لگا ہو تو اگلے قدم بڑا حصہ واپس پلٹ سکتا ہے — مخالف کے گرد مہرے ڈھیر کرنے سے بچیں اور محفوظ سمتوں سے پھیلیں۔ کوئی جائز چال نہ ہو تو باری خودبخود چھوٹ جاتی ہے؛ تختہ بھر جائے یا دونوں کے پاس چال نہ بچے تو کھیل ختم: مہرے زیادہ والا جیتا، برابر ہوں تو ڈرا۔ اسکور: جیت 100 نمبر، ڈرا 40 نمبر، ہار 20 نمبر؛ اشارہ «فوری جیت یقینی بنانے والی آخری چال → سب سے زیادہ اور سب سے فائدہ مند پلٹنے والی منزل → کلون سے پھیلاؤ → چھلانگ سے اہم جگہ چھیننا» کی ترتیب سے وجہ دیتا ہے'
+    ],
+    he: [
+      'חוקים: Ataxx (משחק השתלטות על משבצות) משוחק על לוח 7×7, ובכל פינה אבן אחת: הלבן בפינה השמאלית העליונה (A1) ובפינה הימנית התחתונה (G7), והשחור בפינה הימנית העליונה (G1) ובפינה השמאלית התחתונה (A7). אתם משחקים בשחור ומתחילים, והמחשב בלבן. בכל צעד חייבים להזיז אבן משלכם, בשתי אפשרויות: ① שכפול — הזזה למשבצת ריקה סמוכה (אופקית, אנכית או אלכסונית, מרחק צ\'בישב 1), האבן במקומה נשארת, כלומר נוצרת אבן נוספת; ② קפיצה — הזזה למשבצת ריקה במרחק של בדיוק שתי משבצות (אופקית, אנכית, אלכסונית או בצורת פרש, מרחק צ\'בישב 2), המקום המקורי מתרוקן ומספר האבנים אינו משתנה. משבצת היעד חייבת להיות ריקה. אחרי הנחיתה, כל אבני האויב הסמוכות בתוך 8 המשבצות סביב משבצת הנחיתה נהפכות מיד לצבע שלכם; רק אבנים סמוכות למשבצת הנחיתה נהפכות, ואבנים שליד המקום המקורי אינן מושפעות',
+      'פעולה ורמת קושי: בראש המסך מוצגים מספר האבנים של שני הצדדים, התור הנוכחי והרמזים שנותרו; על לוח 7×7 באמצע, ● הוא האבן השחורה שלכם, ○ היא האבן הלבנה של המחשב, ו־· היא משבצת ריקה. בתורכם קודם הקישו על אבן שחורה משלכם כדי לבחור אותה, ואז על משבצת היעד הריקה; אפשר גם להקיש ישירות על משבצת ריקה, והמערכת תעדיף שכפול מאבן שחורה סמוכה, ואם אין — קפיצה מאבן שחורה במרחק שתי משבצות. «רמז» מציג הצעת מהלך עם נימוק, ו«התחילו מחדש» מתחיל מחדש. שלוש רמות למחשב: קלה עושה הערכה אינטואיטיבית בעומק 1 (שוקלת כוח אבנים ותועלת היפוך, ועלולה להיענות נגדית); בינונית עושה חיפוש α-β בעומק 2; קשה עושה חיפוש α-β בעומק 3 ומעריכה כוח אבנים, ערך פינות, ניידות וסיכון חשיפה. הבינה המלאכותית קוראת רק את הלוח הגלוי ואינה מרמה',
+      'אסטרטגיה וניקוד: מי שיש לו יותר אבנים מנצח, ולכן בכל צעד צריך לחשב את «הפרש האבנים» — היפוך אבן אויב אחת מזיז את ההפרש ב־2, שכפול מוסיף אבן נוספת, וקפיצה אינה מוסיפה אבנים ומשמשת בעיקר לתפיסת נקודות מפתח או להיפוך כמה אבנים בבת אחת. פינות וקצוות קשים יותר לכיתור והם מעוזים יציבים; אם סביב משבצת הנחיתה יש הרבה אבני אויב, אפשר להפוך הרבה בבת אחת. אבל צריך להיזהר: אם אחרי הנחת האבן היא צמודה למשבצת ריקה שהיריב יכול לשחק בה, הצעד הבא עלול להפוך קבוצה גדולה בחזרה — כדאי פחות לערום אבנים סביב היריב ולהתפשט מכיוונים בטוחים. כשאין מהלך חוקי התור עובר אוטומטית; המשחק נגמר כשהלוח מלא או כשלשני הצדדים אין מהלכים: מי שיש לו יותר אבנים מנצח, ושוויון הוא תיקו. ניקוד: ניצחון 100 נקודות, תיקו 40, הפסד 20; הרמז ניתן לפי הסדר: «מהלך סיום שקובע ניצחון מיידי → משבצת נחיתה שהופכת הכי הרבה אבנים ובעלת התועלת הרבה ביותר → שכפול להרחבה → קפיצה לתפיסת נקודות מפתח»'
     ]
   },
   'gobblet': {
@@ -48822,6 +55380,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Panuntunan: ang Gobblet Gobblers (tic-tac-toe na may paglulon) ay nilalaro sa 3×3 na board, bawat panig ay may 6 na piraso: malaki, katamtaman, at maliit, tig-2 bawat isa, lahat ay hawak sa kamay sa simula. Ikaw ang pula at maunang gagalaw, ang kompyuter ang asul. Bawat turno ay kailangang gumawa ng isang aksyon lamang, pumili sa dalawa: ① kumuha ng sariling piraso mula sa kamay at ilagay sa kahit anong bakanteng kahon, o patungan ang kahit anong mas maliit na piraso (ng kalaban man o sa iyo; ang malaki ay maaaring magpatong sa katamtaman o maliit, ang katamtaman ay sa maliit lamang, ang maliit ay sa bakanteng kahon lamang); ② ilipat ang isa sa iyong nakikitang piraso sa itaas sa board papunta sa ibang bakanteng kahon, o patungan ang mas maliit na piraso (pwede rin sa sarili o sa kalaban); kapag inalis ang piraso sa itaas, ang pirasong nasa ilalim, kung mayroon, ay agad na muling lumalabas, at ang nakikitang piraso sa itaas ay pag-aari ng kulay na nakikita. Hindi mo mapapatungan ang pirasong kapareho o mas malaki ang sukat, at hindi mo maaaring laktawan ang turno.',
       'Paano at antas: ipinapakita sa itaas ang bilang ng nakikitang piraso sa itaas ng dalawang panig at ang kasalukuyang turno; sa ilalim ng pamagat, dalawang hanay ng piraso sa kamay (pula para sa iyo, asul para sa kompyuter) ang nakaayos mula malaki hanggang maliit, at ang mga nagamit na piraso ay kulang-kulang ang kulay. Sa turno mo: i-tap ang pirasong available pa sa kamay, tapos i-tap ang target na kahon sa board para ilagay ito; o i-tap diretso ang iyong piraso sa itaas sa board, tapos i-tap ang target na kahon para ilipat ito (ang pag-tap muli sa napiling piraso ay nagkakansela ng seleksyon). Ang “Pahiwatig” ay nagha-highlight ng mungkahing simula at pupuntahan, at nagpapaliwanag ng dahilan sa isang pangungusap; ang “Simulan muli” ay nagsisimulang muli ang laro. Tatlong antas ang kompyuter: sa Madali, 1-ply na intuitive na pagsusuri lamang (maaaring masagot ng kontra); sa Normal, 2-ply na alpha-beta search; sa Mahirap, 3-ply na alpha-beta search. Pampublikong board at mga kamay ng dalawang panig lamang ang binabasa ng AI; deterministic ito, hindi nandaraya, at hindi sinasadyang nagbibigay ng piraso.',
       'Estratehiya at puntos: ang unang makakagawa ng 3 sariling nakikitang piraso sa itaas na magkakasunod sa row, kolumna, o dayagonal ay agad na panalo; kapag pagkatapos ng isang galaw ay may tatlong magkakasunod ang dalawang panig nang sabay, ayon sa panuntunan ng larong ito ay panalo ang panig na gumalaw; kapag ang parehong posisyon (magkapareho ang mga stack sa board, mga kamay ng dalawang panig, at ang panig na gagalaw) ay lumabas sa ikatlong beses, tabla. Ang malalaking piraso ang pinakamalakas ngunit dalawa lamang, kaya gamitin nang matipid: kaya nilang patungan ang mahalagang piraso sa itaas ng kalaban, at kaya rin nilang itago ang sariling maliliit na piraso para sa susunod. Ang paglipat ng piraso sa itaas ay maaaring magbago ng pag-aari ng dalawang linya nang sabay — ang pag-alis ng sariling piraso sa itaas ay naglalantad ng nasa ilalim, maaaring mailabas ang sariling nakatagong piraso para makabuo ng tatlong magkakasunod, o mailabas ang piraso ng kalaban at makatulong sa kanya, kaya tingnang mabuti ang mga stack bago gumalaw. Maglagay ng maliliit na piraso sa gitna o sulok bilang pagsisiyasat, para mapilitan ang kalaban na gamitin ang malalaki niyang piraso; sa parehong oras, abangan ang katamtaman at malalaking piraso sa kamay ng kalaban, at huwag hayaang matakpan ng mas malaking piraso ang dalawang magkasunod mong piraso. Puntos: panalo 100 puntos, tabla 40 puntos, pagkatalo 20 puntos.'
+    ],
+    fa: [
+      'قاعده: گابلت گابلرز (دوز سه‌تایی بلعنده) روی تخته ۳×۳ انجام می‌شود و هر طرف ۶ مهره دارد: ۲ بزرگ، ۲ متوسط و ۲ کوچک که در شروع همه در دست هستند. شما مهره قرمز و اول بازی می‌کنید و رایانه آبی است. هر نوبت باید یک حرکت انجام دهید، با یکی از دو انتخاب: ① یک مهره خود از دست را در هر خانه خالی بگذارید یا روی هر مهره کوچک‌تر از آن را بپوشانید (می‌تواند مال حریف یا خودتان باشد؛ بزرگ می‌تواند متوسط یا کوچک را بپوشاند، متوسط فقط کوچک را و کوچک فقط در خانه خالی گذاشته می‌شود)؛ ② مهره نمایان خود روی تخته را به خانه خالی دیگری ببرید یا روی مهره کوچک‌تری بگذارید (باز هم روی مهره خود یا حریف)؛ اگر زیر مهره برداشته‌شده مهره‌ای باشد، آن مهره فوراً دوباره نمایان می‌شود و مهره نمایان هر رنگ که باشد مال همان طرف حساب می‌شود. نمی‌توانید مهره هم‌اندازه یا بزرگ‌تر را بپوشانید و نمی‌توانید نوبت دیگری را رد کنید',
+      'کنترل و دشواری: بالای صفحه تعداد مهره‌های نمایان هر دو طرف روی تخته و نوبت فعلی نمایش داده می‌شود؛ زیر عنوان دو ردیف مهره دست (قرمز برای شما، آبی برای رایانه) از بزرگ به کوچک چیده شده و مهره‌های استفاده‌شده کم‌رنگ می‌شوند. در نوبت شما: یک مهره موجود در دست را انتخاب کنید و سپس خانه هدف روی تخته را ضربه بزنید تا گذاشته شود؛ یا مستقیم روی مهره نمایان خودتان روی تخته ضربه بزنید و سپس خانه هدف را بزنید تا جابه‌جا شود (ضربه دوباره روی مهره انتخاب‌شده انتخاب را لغو می‌کند). «راهنما» شروع و مقصد پیشنهادی را برجسته می‌کند و با یک جمله دلیل را می‌گوید؛ «شروع مجدد» بازی را از نو آغاز می‌کند. سه سطح رایانه: آسان فقط ارزیابی شهودی یک‌لایه‌ای دارد (ممکن است ضربه متقابل بخورد)؛ متوسط جست‌وجوی α-β دو لایه‌ای دارد؛ دشوار جست‌وجوی α-β سه لایه‌ای دارد. هوش مصنوعی فقط تخته عمومی و دست هر دو طرف را می‌خواند، قطعی است، تقلب نمی‌کند و عمداً مهره هدیه نمی‌دهد',
+      'استراتژی و امتیاز: هر کس اول سه مهره نمایان خود را در یک سطر، ستون یا مورب ردیف کند فوراً برنده است؛ اگر پس از یک حرکت هر دو طرف هم‌زمان سه‌تایی داشته باشند طبق قاعده این بازی حرکت‌کننده برنده است؛ اگر یک وضعیت (چیدمان روی هم، دست هر دو طرف و نوبت حرکت کاملاً یکسان) بار سوم ظاهر شود مساوی است. مهره بزرگ قوی‌ترین است اما فقط ۲ تا دارید، پس کم مصرفش کنید: هم می‌تواند مهره کلیدی حریف را بپوشاند و هم مهره کوچک خودتان را برای بعد پنهان کند. جابه‌جایی مهره نمایان می‌تواند مالکیت دو خط را عوض کند - برداشتن مهره نمایان خودتان مهره زیر را رو می‌کند که ممکن است مهره پنهان خودتان باشد و سه‌تایی را کامل کند، یا مهره حریف باشد و به او کمک کند، پس قبل از حرکت روی چیدمان دقت کنید. مهره کوچک را در مرکز یا گوشه بگذارید تا آزمایش کنید و حریف را مجبور به مصرف مهره بزرگ کنید؛ هم‌زمان مهره‌های متوسط و بزرگ دست حریف را زیر نظر داشته باشید تا دوتایی خود را با مهره بزرگ‌تر از دست ندهید. امتیاز: برد ۱۰۰، مساوی ۴۰، باخت ۲۰'
+    ],
+    ur: [
+      'اصول: گوبلٹ گوبلرز (نگلنے والی ٹک ٹیک ٹو) 3×3 تختے پر کھیلی جاتی ہے، دونوں کے پاس 6 مہرے: بڑے، درمیانے، چھوٹے دو دو، شروع میں سب ہاتھ میں۔ آپ سرخ سے پہلے، کمپیوٹر نیلے سے۔ ہر باری ایک عمل لازمی، دو میں سے ایک: ① ہاتھ سے اپنا کوئی مہرہ کسی بھی خالی خانے پر رکھیں، یا اپنے سے چھوٹے کسی بھی مہرے کے اوپر ڈھانپیں (مخالف کا ہو یا اپنا؛ بڑا درمیانے یا چھوٹے کو ڈھانپ سکتا ہے، درمیانہ صرف چھوٹے کو، چھوٹا صرف خالی خانے پر)؛ ② تختے پر اپنے کسی نظر آنے والے اوپری مہرے کو دوسرے خالی خانے پر ہلائیں، یا اپنے سے چھوٹے مہرے کے اوپر ڈھانپیں (اپنا ہو یا مخالف کا)؛ ہٹائے گئے اوپری مہرے کے نیچے اگر کوئی مہرہ دبا ہو تو نیچے والا فوراً دوبارہ کھل جاتا ہے، جو مہرہ اوپر نظر آئے وہ اسی رنگ کا شمار ہوتا ہے۔ ہم حجم یا بڑے مہرے کو ڈھانپنا منع ہے، کسی کی باری چھوڑنا منع ہے',
+      'عمل اور مشکل: اوپر تختے پر نظر آنے والے اوپری مہروں کی تعداد اور موجودہ باری دکھائی جاتی ہے؛ عنوان کے نیچے دو قطاریں ہاتھ کے مہروں کی (سرخ آپ کا، نیلا کمپیوٹر کا) بڑے سے چھوٹے ترتیب سے، استعمال شدہ مہرے مدھم ہو جاتے ہیں۔ آپ کی باری میں: ہاتھ سے موجود مہرہ دبا کر منتخب کریں، پھر تختے کا ہدف خانہ دبائیں؛ یا سیدھا تختے پر اپنا اوپری مہرہ دبائیں، پھر ہدف خانہ دبائیں (منتخب مہرے پر دوبارہ ٹیپ منسوخ کر دیتا ہے)۔ «اشارہ» تجویز کردہ نقطہ آغاز اور منزل نمایاں کرتا ہے اور ایک جملے میں وجہ بتاتا ہے؛ «دوبارہ شروع» نیا کھیل۔ کمپیوٹر کے تین درجے: آسان صرف 1 پرت کا فطری جائزہ (جوابی وار ہو سکتا ہے)؛ درمیانہ 2 پرت کی α-β تلاش؛ مشکل 3 پرت کی α-β تلاش۔ AI صرف عوامی تختہ اور دونوں کے ہاتھ پڑھتا ہے، طے شدہ، دھوکہ نہیں، جان بوجھ کر مہرہ نہیں ہارتا',
+      'حکمت عملی اور اسکور: جو پہلے اپنے 3 اوپری مہرے افقی، عمودی یا ترچھی ایک لائن میں جوڑ لے وہ فوراً جیت جاتا ہے؛ اگر کسی چال کے بعد دونوں کے تین تین ایک ساتھ ہوں تو اس کھیل کے اصول سے چلنے والا فریق جیتا ہے؛ ایک ہی حالت (تختے کا ڈھیر، دونوں کے ہاتھ اور باری والا فریق بالکل ویسے) تیسری بار آنے پر ڈرا۔ بڑے مہرے سب سے طاقتور مگر صرف 2 ہیں، انہیں بچا کر استعمال کریں: وہ مخالف کا اہم اوپری مہرہ ڈھانپ بھی سکتے ہیں اور اپنے چھوٹے مہرے چھپا کر بعد کے لیے رکھ بھی سکتے ہیں۔ اوپری مہرہ ہلانے سے دو لکیروں کی ملکیت بدل سکتی ہے — اپنا اوپری مہرہ ہٹانے سے نیچے والا کھلتا ہے، جو اپنا چھپا مہرہ کھل کر تین پورا کر سکتا ہے یا مخالف کا مہرہ کھل کر اسے جوڑنے میں مدد دے سکتا ہے، چلنے سے پہلے ڈھیر غور سے دیکھیں۔ چھوٹے مہرے درمیان یا کونوں میں رکھ کر آزمائیں اور مخالف کو بڑے مہرے خرچ کرنے پر مجبور کریں؛ ساتھ ہی مخالف کے ہاتھ کے درمیانے اور بڑے مہرے یاد رکھیں، اپنی دو کی لائن کو بڑے مہرے سے ڈھانپنے نہ دیں۔ اسکور: جیت 100 نمبر، ڈرا 40 نمبر، ہار 20 نمبر'
+    ],
+    he: [
+      'חוקים: Gobblet Gobblers (איקס עיגול עם בליעה) משוחק על לוח 3×3, ולכל צד 6 כלים: 2 גדולים, 2 בינוניים ו־2 קטנים, וכולם בהתחלה ביד. אתם משחקים באדום ומתחילים, והמחשב בכחול. בכל תור חייבים לבצע פעולה אחת משתיים: ① לקחת כלי מהיד שלכם ולהניח אותו על משבצת ריקה כלשהי, או לכסות כלי קטן ממנו שנמצא על הלוח (של היריב או שלכם; גדול יכול לכסות בינוני או קטן, בינוני יכול לכסות רק קטן, וקטן אפשר להניח רק על משבצת ריקה); ② להזיז כלי עליון גלוי משלכם על הלוח אל משבצת ריקה אחרת, או לכסות כלי קטן יותר (שוב, של עצמכם או של היריב); כשמזיזים כלי עליון, כלי שמתחתיו נחשף מיד שוב, והכלי העליון הגלוי שייך למי שצבעו מופיע. אסור לכסות כלי באותו גודל או גדול יותר, ואסור לדלג על תור של היריב',
+      'פעולה ורמת קושי: בראש המסך מוצגים מספר הכלים העליונים הגלויים של כל צד והתור הנוכחי; מתחת לכותרת שתי שורות של כלים ביד (אדום שלכם, כחול של המחשב) מסודרות מגדול לקטן, וכלים שכבר נוצלו נראים דהויים. בתורכם: הקישו על כלי מהיד שעוד זמין, ואז על משבצת היעד בלוח כדי להניח אותו; או הקישו ישירות על הכלי העליון שלכם בלוח, ואז על משבצת היעד כדי להזיז אותו (הקשה נוספת על הכלי הנבחר מבטלת את הבחירה). «רמז» מסמן את נקודת ההתחלה והיעד המוצעים ומסביר במשפט אחד את הסיבה; «התחילו מחדש» פותח משחק חדש. שלוש רמות למחשב: קלה עושה הערכה אינטואיטיבית בעומק 1 (ועלולה להיענות נגדית); בינונית עושה חיפוש α-β בעומק 2; קשה עושה חיפוש α-β בעומק 3. הבינה המלאכותית קוראת רק את הלוח הגלוי ואת הידיים של שני הצדדים; היא דטרמיניסטית, אינה מרמה ואינה מוסרת כלים בכוונה',
+      'אסטרטגיה וניקוד: מי שמשיג ראשון שלושה כלים עליונים משלו ברצף בשורה, בעמודה או באלכסון מנצח מיד; אם אחרי מהלך לשני הצדדים יש שלושה ברצף בו-זמנית, לפי חוקי המשחק הזה השחקן שביצע את המהלך מנצח; אם אותו מצב (סידור הערימות בלוח, שתי הידיים והצד שבתור זהים לגמרי) מופיע בפעם השלישית — תיקו. הכלים הגדולים הם החזקים ביותר אבל יש רק 2 מהם, אז כדאי לחסוך בהם: הם יכולים לכסות כלי מפתח עליון של היריב, וגם להסתיר את הכלים הקטנים שלכם לעתיד. הזזת כלי עליון יכולה לשנות את השייכות של שני קווים בבת אחת — הסרת הכלי העליון שלכם חושפת את מה שמתחתיו, ויכולה לחשוף כלי חבוי שלכם שמשלים רצף, או לחשוף כלי של היריב ולעזור לו להתחבר, ולכן כדאי לבדוק את הערימות היטב לפני המהלך. הציבו כלים קטנים במרכז או בפינות כדי לבדוק את היריב ולאלץ אותו לנצל כלים גדולים; במקביל שימו לב לכלים הבינוניים והגדולים ביד של היריב, ואל תיתנו לרצף של שניים שלכם להיות מכוסה על ידי כלי גדול יותר. ניקוד: ניצחון 100 נקודות, תיקו 40, הפסד 20'
     ]
   },
   'liars_dice': {
@@ -48959,6 +55532,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'Panuntunan: ang Liar\'s Dice ay larong panghuhula sa dice para sa dalawang manlalaro; ikaw at ang kompyuter ay may tig-5 dice sa simula. Sa simula ng bawat round, inihahagis ng dalawang panig ang natitirang dice at itinatago, at ang nakikita lamang ay ang sariling halaga (hindi wild ang 1, itinuturing na ordinaryong mukha). Sa turno mo, maaari kang mag-bid o maghamon: ang pag-bid ay nagsasabing sa lahat ng dice sa mesa ay may hindi bababa sa q dice na may mukhang f (f mula 1 hanggang 6); ang susunod na bid ay kailangang mas mataas nang mahigpit — mas maraming bilang, o parehong bilang na mas mataas ang mukha. Ang paghamon ay nagtatanong sa huling bid: ilalabas ng dalawang panig ang lahat ng dice at bibilangin kung ilan ang may ganoong mukha; kapag naabot ang bilang na binid, tanggap ang bid at ang humamon ay nawalan ng 1 dice; kapag kulang, bumagsak ang bid at ang nag-bid ay nawalan ng 1 dice. Ang maubusan ng dice ay matatalo sa laro.',
       'Paano at antas: ipinapakita sa itaas ang natitirang dice ng dalawang panig, at sa gitna ang iyong mga dice (nakatago ang dice ng kompyuter hanggang sa paghamon, kung kailan ilalabas); ipinapakita ng “Kasalukuyang bid” ang pinakamataas na bid sa ngayon. Sa turno mo, i-adjust ang kombinasyon gamit ang “Bilang −/＋” at “Mukha −/＋” at i-tap ang “Mag-bid” para ipasa; kung gusto mong humamon, i-tap ang “Humamon”. Pagkatapos ng paglalantad, basahin ang resulta at i-tap ang “Susunod na round” para magpatuloy; ang “Simulan muli” ay nagsisimulang muli. Kinukwenta ng pahiwatig ang tsansang totoo ang bid batay sa iyong dice, nagmumungkahi kung hahamon o magtataas ng bid, at limitado ayon sa antas (Madali 3, Normal 2, Mahirap 1). Tatlong antas ang kompyuter: ang Madali ay bihirang humamon at may randomness sa pagtaas; ang Normal ay tinatantya ang tsansa at humahamon lamang kapag mas mababa sa mga 38%; ang Mahirap ay humahamon kapag mas mababa sa mga 50% at mas gusto ang pagtaas na parehong ligtas at may sapat na pressure. Gumagamit lamang ang kompyuter ng sariling dice, bilang ng dice ng dalawa, at pampublikong bid, at hindi sumisilip sa iyong dice.',
       'Estratehiya at puntos: ang pag-bid ay tungkol sa tsansa at sikolohiya — mas maraming dice ka ng isang mukha, mas ligtas na mag-bid ka nito; ang biglaang malaking pagtaas ng kalaban ay maaaring may marami nga siyang ganoong dice o maaaring pananakot lamang. Bago humamon, kalkulahin: kapag ang bilang na binid ng kalaban ay binawasan ng bilang ng ganoong mukha sa iyong dice ay lumalampas pa sa natitirang dice ng kompyuter, tiyak na kasinungalingan ito — humamon agad; sa kabilang dako, kapag kailangang halos lahat ng dice ng kalaban ay ganoon ang mukha para tumama, sulit ding humamon. Huwag laging mag-bid ng pinakamadalas mong mukha; paminsan-minsan ay magpalit ng mukha o magtaas ng bilang para mahirapan ang kompyuter na basahin ang iyong dice; ngunit hindi maaaring lumampas ang bid sa kabuuang bilang ng dice sa mesa, at sa parehong bilang ay kailangang mas mataas na mukha ang i-bid. Mga panuntunan ng larong ito: sa unang round ay ikaw ang maunang mag-bid, at sa bawat sumunod na round ang natalo sa naunang round ang mauna; hindi wild ang 1; walang tabla. Puntos: panalo 100 puntos, pagkatalo 20 puntos.'
+    ],
+    fa: [
+      'قاعده: تاس دروغگو یک بازی بلوف تاس دونفره است و شما و رایانه هر کدام با ۵ تاس شروع می‌کنید. در شروع هر دور هر دو طرف تاس‌های باقی‌مانده خود را می‌ریزند و پنهان می‌کنند و فقطعدد خود را می‌بینید (۱ ژوکر نیست و مثل عدد معمولی حساب می‌شود). در نوبت شما می‌توانید اعلام کنید یا باز کنید: اعلام یعنی ادعا کنید از همه تاس‌های روی میز دست‌کم q تاس f است (f از ۱ تا ۶)؛ اعلام بعدی باید از قبلی بزرگ‌تر باشد - تعداد بیشتر، یا تعداد مساوی باعدد بزرگ‌تر. باز کردن یعنی اعلام قبلی را به چالش بکشید: هر دو همه تاس‌ها را رو می‌کنند و تعداد کل آنعدد شمرده می‌شود؛ اگر به تعداد اعلام‌شده برسد اعلام درست است و چالشگر ۱ تاس می‌بازد؛ اگر کمتر باشد اعلام باطل است و اعلام‌کننده ۱ تاس می‌بازد. هر کس همه تاس‌هایش را ببازد بازی را باخته است',
+      'کنترل و دشواری: بالا تعداد تاس‌های باقی‌مانده دو طرف و وسطعدد تاس‌های شما نمایش داده می‌شود (تاس‌های رایانه تا باز کردن پشت است و هنگام باز کردن رو می‌شود)؛ «اعلام فعلی» بیشترین اعلام تا حالا را نشان می‌دهد. در نوبت شما با «تعداد −/+» و «عدد −/+» ترکیب را تنظیم کنید و «اعلام» را بزنید؛ برای به چالش کشیدن «باز کردن» را بزنید. پس از باز کردن نتیجه را بخوانید و «دور بعد» را بزنید؛ «شروع مجدد» از نو آغاز می‌کند. راهنما بر اساس تاس‌های دست شما احتمال درست بودن اعلام را حساب می‌کند و باز کردن یا بالا بردن را پیشنهاد می‌دهد و تعدادش محدود به دشواری است (آسان ۳، متوسط ۲، دشوار ۱). سه سطح رایانه: آسان کم به چالش می‌کشد و بالا بردنش تصادفی است؛ متوسط احتمال را تخمین می‌زند و فقط زیر حدود ۳۸٪ به چالش می‌کشد؛ دشوار زیر حدود ۵۰٪ به چالش می‌کشد و بالا بردن‌های مطمئن و فشارآور را ترجیح می‌دهد. رایانه فقط از تاس‌های خودش، تعداد تاس‌های دو طرف و اعلام‌های عمومی تصمیم می‌گیرد و تاس‌های شما را نمی‌بیند',
+      'استراتژی و امتیاز: کلید اعلام احتمال و جنگ روانی است - هرچهعدد خاص در دست شما بیشتر باشد اعلام آن امن‌تر است؛ اگر حریف ناگهان خیلی بالا ببرد ممکن است واقعاً تعداد زیادی از آنعدد داشته باشد یا فقط دارد شما را می‌ترساند. قبل از باز کردن حساب کنید: اگر تعداد اعلام‌شده حریف منهای تعداد آنعدد در دست شما، از تعداد تاس‌های باقی‌مانده رایانه بیشتر باشد حتماً دروغ است و قاطعانه باز کنید؛ برعکس، اگر برای درست بودنش باید تقریباً همه تاس‌های حریف آنعدد باشند هم ارزش باز کردن دارد. همیشه بیشترینعدد خود را اعلام نکنید؛ گاهیعدد را عوض کنید یا تعداد را بالا ببرید تا قضاوت رایانه سخت شود؛ اما اعلام از مجموع تاس‌های روی میز بیشتر نشود و با تعداد مساوی بایدعدد بزرگ‌تر اعلام شود. قاعده این بازی: دور اول شما اعلام می‌کنید و بعد از آن هر دور بازنده دور قبل اول اعلام می‌کند؛ ۱ ژوکر نیست؛ مساوی ندارد. برد ۱۰۰ امتیاز و باخت ۲۰ امتیاز دارد'
+    ],
+    ur: [
+      'اصول: جھوٹے پانسوں کا کھیل دو کھلاڑیوں کا بھڑکانے والا (بلفنگ) پانسہ کھیل ہے، آپ اور کمپیوٹر دونوں 5 پانسوں سے شروع کرتے ہیں۔ ہر راؤنڈ کے شروع میں دونوں اپنے باقی پانسے پھینک کر چھپا لیتے ہیں، آپ کو صرف اپنے نمبر نظر آتے ہیں (1 وائلڈ نہیں، عام نمبر شمار ہوتا ہے)۔ آپ کی باری میں بولی لگا سکتے ہیں یا چیلنج کر سکتے ہیں: بولی کا مطلب ہے کہ میز کے تمام پانسوں میں کم از کم q پانسے f نمبر کے ہیں (f، 1 سے 6)؛ اگلی بولی پچھلی سے بڑی ہونی چاہیے — تعداد زیادہ، یا تعداد ویسی ہی اور نمبر بڑا۔ چیلنج پچھلی بولی پر اعتراض ہے: دونوں تمام پانسے کھولتے ہیں، میز پر اس نمبر کے کل پانسے گنے جاتے ہیں؛ بولی کی تعداد پوری ہو تو بولی درست اور چیلنج کرنے والا 1 پانسہ ہارتا ہے؛ کم ہو تو بولی غلط اور بولی لگانے والا 1 پانسہ ہارتا ہے۔ جس کے تمام پانسے ختم ہو جائیں وہ ہارتا ہے',
+      'عمل اور مشکل: اوپر دونوں کے باقی پانسوں کی تعداد، درمیان میں آپ کے پانسوں کے نمبر (کمپیوٹر کے پانسے چیلنج سے پہلے پوشیدہ، چیلنج پر کھلتے ہیں)؛ «موجودہ بولی» اب تک کی سب سے بڑی بولی دکھاتی ہے۔ آپ کی باری میں «تعداد −/+» اور «نمبر −/+» سے جوڑا بنائیں، «بولی لگائیں» دبا کر بھیجیں؛ اعتراض کرنا ہو تو «چیلنج» دبائیں۔ چیلنج کے بعد نتیجہ پڑھیں، «اگلا راؤنڈ» دبا کر آگے بڑھیں؛ «دوبارہ شروع» نیا آغاز۔ اشارہ آپ کے پانسوں سے بولی درست ہونے کا امکان نکال کر چیلنج یا بولی بڑھانے کا مشورہ دیتا ہے، اور مشکل کے مطابق تعداد محدود (آسان 3، درمیانہ 2، مشکل 1)۔ کمپیوٹر کے تین درجے: آسان کم چیلنج کرتا ہے اور بولی میں بے ترتیبی؛ درمیانہ امکان کا اندازہ لگا کر تقریباً 38% سے کم پر ہی چیلنج؛ مشکل تقریباً 50% سے کم پر چیلنج کرتا ہے اور زیادہ اعتماد اور دباؤ والی بولی بڑھانے کو ترجیح دیتا ہے۔ کمپیوٹر صرف اپنے پانسے، دونوں کی تعداد اور عوامی بولیوں سے فیصلہ کرتا ہے، آپ کے پانسے نہیں دیکھتا',
+      'حکمت عملی اور اسکور: بولی کا دارومدار احتمال اور نفسیاتی جنگ پر ہے — آپ کے پاس کوئی نمبر جتنا زیادہ، اس کی بولی اتنی محفوظ؛ مخالف اچانک بڑی بولی لگائے تو ہو سکتا ہے اس کے پاس واقعی بہت ہوں یا ڈرا رہا ہو۔ چیلنج سے پہلے حساب کریں: اگر مخالف کی بولی کی تعداد میں سے آپ کے پاس اس نمبر کے پانسے گھٹا کر بھی کمپیوٹر کے باقی پانسوں سے زیادہ رہے تو وہ ضرور جھوٹی بولی ہے، فوراً چیلنج کریں؛ اس کے برعکس اگر بولی درست ہونے کے لیے مخالف کے تقریباً تمام پانسے اسی نمبر کے ہونے ضروری ہوں تو بھی چیلنج کرنا قابلِ غور ہے۔ ہمیشہ اپنا سب سے زیادہ نمبر نہ بولیں، کبھی نمبر بدلیں یا تعداد بڑھائیں تاکہ کمپیوٹر آپ کے پتے نہ پڑھ سکے؛ مگر بولی میز کے کل پانسوں سے زیادہ نہ ہو، اور تعداد ویسی ہو تو نمبر بڑا ہونا ضروری ہے۔ اس کھیل کے اصول: پہلے راؤنڈ میں آپ پہلے بولتے ہیں، بعد کے ہر راؤنڈ میں پچھلے راؤنڈ کا ہارنے والا پہلے بولتا ہے؛ 1 وائلڈ نہیں؛ ڈرا نہیں۔ نتیجہ: جیت 100 نمبر، ہار 20 نمبر'
+    ],
+    he: [
+      'חוקים: שקרני הקוביות הוא משחק בלוף לשני שחקנים, ואתם והמחשב מתחילים כל אחד עם 5 קוביות. בתחילת כל סיבוב שני הצדדים מטילים את הקוביות שנותרו להם ומסתירים אותן; כל אחד רואה רק את הערכים שלו (1 אינו ג\'וקר ונחשב פנים רגיל). בתורכם אפשר להציע הצעה או לפקפק: הצעה מצהירה שמתוך כל הקוביות על השולחן יש לפחות q קוביות שמראות את הפנים f (f בין 1 ל־6); ההצעה הבאה חייבת להיות גדולה יותר — מספר גבוה יותר, או אותו מספר עם פנים גבוהים יותר. פקפוק הוא ערעור על ההצעה האחרונה: שני הצדדים חושפים את כל הקוביות וסופרים כמה פעמים מופיע אותו פנים בסך הכול; אם מנין הקוביות מגיע להצעה, ההצעה עומדת והמפקפק מפסיד קובייה אחת; אם לא, ההצעה נכשלת והמציע מפסיד קובייה אחת. מי שמאבד את כל הקוביות מפסיד',
+      'פעולה ורמת קושי: למעלה מוצג מספר הקוביות שנותרו לכל צד, באמצע הקוביות שלכם (הקוביות של המחשב הפוכות עד לפקפוק, ואז נחשפות); «ההצעה הנוכחית» מציגה את ההצעה הגדולה ביותר עד כה. בתורכם כווננו את הצירוף בעזרת «כמות −/+» ו«פנים −/+» והקישו על «הצע» כדי לשלוח; כדי לפקפק הקישו על «פקפק». אחרי החשיפה קראו את התוצאה והקישו על «הסיבוב הבא» כדי להמשיך; «התחילו מחדש» מתחיל מחדש. הרמז מחשב לפי הקוביות שבידכם את ההסתברות שההצעה תעמוד, וממליץ אם לפקפק או להעלות הצעה, עם הגבלת מספר השימושים לפי רמת הקושי (קל 3, בינוני 2, קשה 1). שלוש רמות למחשב: קלה פחות מפקפקת ומעלה הצעות עם אקראיות; בינונית מעריכה הסתברות ומפקפקת רק כשהיא נמוכה מכ־38%; קשה מפקפקת כשההסתברות נמוכה מכ־50% ומעדיפה העלאות בטוחות יותר שלוחצות מספיק. המחשב מסתמך רק על הקוביות שלו, על מספר הקוביות של שני הצדדים ועל ההצעות הגלויות, ואינו מציץ בקוביות שלכם',
+      'אסטרטגיה וניקוד: המפתח בהצעה הוא הסתברות ופסיכולוגיה — ככל שיש בידכם יותר קוביות של פנים מסוים, כך בטוח יותר להציע אותו; העלאה פתאומית וגדולה מצד היריב יכולה להיות כי באמת יש לו הרבה כאלה, או שזה בלוף. לפני פיקפוק חשבו: אם כמות ההצעה של היריב פחות מספר הקוביות שיש לכם מהפנים האלה עדיין גדולה ממספר הקוביות שנותרו למחשב, אז ההצעה בוודאי שקרית ולכן כדאי לפקפק מיד; לעומת זאת, אם ההצעה דורשת שכמעט כל הקוביות של היריב יהיו מהפנים האלה, גם אז כדאי לפקפק. אל תציעו תמיד את הפנים הנפוצים ביותר שלכם; לפעמים החלפת פנים או העלאת הכמות תטעה את המחשב — אבל אי אפשר להציע יותר מכלל הקוביות על השולחן, וכשאותו מספר, חייבים להציע פנים גבוהים יותר. לפי חוקי המשחק: בסיבוב הראשון אתם מציעים ראשונים, ואחר כך בכל סיבוב המציע הראשון הוא מי שהפסיד בסיבוב הקודם; 1 אינו ג\'וקר; אין תיקו. ניצחון 100 נקודות, הפסד 20'
     ]
   },
   'yote': {
@@ -49123,6 +55711,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Paano at paliwanag: i-tap ang bakanteng kahon para maglagay diretso ng piraso mula sa kamay; i-tap muna ang sariling piraso sa board para piliin, tapos i-tap ang katabing bakanteng kahon para gumalaw ng isang hakbang, o i-tap ang katabing piraso ng kalaban para lumukso sa ibabaw nito (kailangang bakante ang kahon sa likod nito); kapag pagkatapos ng lukso ay kailangan pang mag-alis ng piraso, magiging “Pumili ng pirasong aalisin” ang estado sa screen, at ang pag-tap sa kahit anong piraso ng kalaban sa board ay magtatapos sa turno at magbibigay ng galaw sa kompyuter. Ang “Pahiwatig” ay nagha-highlight, gamit ang search, ng mungkahing simula, pupuntahan, at dagdag na target, at nagbibigay ng paliwanag sa isang pangungusap; ang bilang ng paggamit ay ayon sa antas (Madali 3, Normal 2, Mahirap 1), at kapag naubos ay hindi na nagbibigay ng mungkahi ang button. Ang “Simulan muli” ay nagsisimulang muli. Tatlong antas ang kompyuter: sa Madali, 1-ply na sakim na pagsusuri lamang at paminsan-minsang random na galaw; sa Normal, 2-ply na alpha-beta search; sa Mahirap, 3-ply na alpha-beta search na may pag-order na inuuna ang pagkuha; lahat ng antas ay pampublikong board at bilang ng piraso sa kamay lamang ang binabasa, legal, deterministic, at hindi nandaraya.',
       'Estratehiya at puntos: ang kabuuang bilang ng piraso (kamay + board) ang tunay na lakas — bawat lukso ay may dalang dalawang piraso ng kalaban palabas ng board, kaya huwag hayaang magkadikit ang dalawang piraso sa isang tuwid na linya na magiging tulay ng kalaban, at abangan ang pagkakataong makakain ng dalawa sa isang galaw ang kalaban. Sa paglagay, panatilihing malapit sa gitna ang mga piraso at may bakanteng kahon para makagalaw; ang kamay ay reserba, at kapag masikip na ang board, mas mabuting gumalaw muna para maayos ang posisyon. Kapag ang dalawang panig ay may tatlo o mas kaunti nang piraso, agad na tabla ang laro, kaya kapag nangunguna ka ay iwasang bumaba ang dalawang panig sa tatlo o mas kaunti; ang parehong posisyon (board, mga kamay, at panig na gagalaw na magkapareho) na lumabas sa ikatlong beses ay tabla rin; ang panig na walang legal na aksyon (walang laman ang kamay at naharangan ang lahat ng piraso sa board) ay matatalo. Ang pagkuha sa lahat ng 12 piraso ng kalaban (kasama ang nasa kamay) ay panalo. Puntos: panalo 100 puntos, tabla 40 puntos, pagkatalo 20 puntos.',
       'Lokal na network: sa parehong Wi-Fi, maaaring magtayo ng lobby room o sumali; ang host ay lila at maunang gagalaw, ang sumali ay amber at pangalawa; sa sariling turno, ang bawat panig ay naglalagay, gumagalaw, o lumulukso at pumipili ng dagdag na pirasong aalisin, at awtomatikong nagsi-sync ang bawat kumpletong aksyon at binabalida at inilalapat ito ng kabilang panig; sinusuportahan ang pause/continue, botohang restart, emote chat, panonood, at pagbabahagi ng replay; gumagana rin ang pahiwatig sa network (kinukwenta ayon sa lokal na kulay), at ang resulta sa network ay may puntos mula sa lokal na pananaw.'
+    ],
+    fa: [
+      'قاعده: یوته (Yoté) یک بازی استراتژی دونفره سنتی غرب آفریقاست که روی تخته ۵ سطر × ۶ ستون انجام می‌شود. هر طرف ۱۲ مهره دارد که در شروع همه در دست‌اند و تخته خالی است؛ شما بنفش و اول بازی می‌کنید و رایانه کهربایی و دوم. هر نوبت باید یکی از سه کار را بکنید: ① گذاشتن - یک مهره از دست در هر خانه خالی بگذارید؛ ② حرکت - یک مهره خود روی تخته را بالا، پایین، چپ یا راست به خانه خالی مجاور ببرید؛ ③ پرش و خوردن - یک مهره خود روی تخته از روی یک مهره مجاور حریف در بالا/پایین/چپ/راست بپرد و در خانه خالی دقیقاً پشت آن فرود بیاید؛ مهره پریده‌شده فوراً خورده می‌شود و سپس باید یک مهره دیگر حریف روی تخته (به‌جز مهره تازه‌خورده) را حذف کنید (اگر مهره دیگری از حریف روی تخته نمانده این قدم را رد کنید). خوردن اجباری نیست؛ این بازی پرش تکی دارد (پشت سر هم نمی‌شود) و پس از خوردن نوبت اضافه ندارد',
+      'کنترل و راهنما: با ضربه روی خانه خالی مستقیم از دست مهره می‌گذارید؛ اول مهره خود روی تخته را انتخاب کنید و سپس روی خانه خالی مجاور ضربه بزنید تا یک قدم برود، یا روی مهره مجاور حریف ضربه بزنید تا از رویش بپرد (خانه دقیقاً پشت آن باید خالی باشد)؛ اگر پس از پرش حذف اضافه لازم باشد، وضعیت صفحه «انتخاب هدف حذف» می‌شود و با ضربه روی هر مهره حریف نوبت شما تمام و نوبت رایانه می‌شود. «راهنما» با جست‌وجو شروع، مقصد و هدف حذف اضافه را برجسته می‌کند و یک جمله توضیح می‌دهد؛ تعداد طبق دشواری (آسان ۳، متوسط ۲، دشوار ۱) است و پس از تمام شدن دکمه راهنما پیشنهادی نمی‌دهد. «شروع مجدد» بازی را از نو آغاز می‌کند. سه سطح رایانه: آسان فقط ارزیابی حریصانه یک‌لایه‌ای دارد و گاهی تصادفی حرکت می‌کند؛ متوسط جست‌وجوی α-β دو لایه‌ای دارد؛ دشوار جست‌وجوی α-β سه لایه‌ای با اولویت‌بندی خوردن دارد؛ هر سه سطح فقط تخته عمومی و تعداد مهره‌های دست دو طرف را می‌خوانند، قانونی و قطعی‌اند و تقلب نمی‌کنند',
+      'استراتژی و امتیاز: قدرت واقعی تعداد کل مهره‌ها (دست + روی تخته) است - هر پرش دو مهره از تخته حریف را می‌برد، پس نگذارید دو مهره در یک خط بچسبند و برای حریف سکوی پرش بسازند، و مراقب موقعیتی باشید که حریف با یک حرکت دو مهره را می‌خورد. هنگام گذاشتن مهره سعی کنید نزدیک مرکز و با خانه‌های خالی برای حرکت باشند؛ دست نیروی ذخیره است و اگر تخته شلوغ شد می‌توانید اول با حرکت مهره‌ها موقعیت را مرتب کنید. وقتی هر دو طرف سه مهره یا کمتر داشته باشند بازی فوراً مساوی می‌شود، پس اگر جلو هستید نگذارید هر دو به زیر سه مهره برسید؛ اگر یک وضعیت (تخته، دست دو طرف و نوبت بازیکن کاملاً یکسان) بار سوم ظاهر شود هم مساوی است؛ اگر طرفی حرکت قانونی نداشته باشد (دست خالی و همه مهره‌های روی تخته بسته) می‌بازد. با خوردن همه ۱۲ مهره حریف (از جمله مهره‌هایی که هنوز گذاشته نشده‌اند) برنده می‌شوید. امتیاز: برد ۱۰۰، مساوی ۴۰، باخت ۲۰',
+      'شبکه محلی: زیر همان وای‌فای از لابی اتاق بسازید یا وارد شوید؛ صاحب اتاق بنفش و اول بازی می‌کند و عضو شده کهربایی و دوم. هر طرف در نوبت خود مهره می‌گذارد، حرکت می‌کند یا می‌پرد و هدف حذف جایزه را انتخاب می‌کند؛ هر حرکت کامل خودکار همگام می‌شود و طرف مقابل پس از بررسی اعمال می‌کند؛ پشتیبانی از توقف/ادامه، رأی‌گیری برای شروع مجدد، پیام‌های تصویری، تماشا و اشتراک بازپخش؛ در حالت شبکه هم راهنما در دسترس است (بر اساس رنگ محلی شما حساب می‌شود) و نتیجه شبکه از دید محلی امتیازدهی می‌شود'
+    ],
+    ur: [
+      'اصول: یوٹے (Yoté) مغربی افریقہ کا روایتی دو کھلاڑیوں والا حکمت عملی کھیل ہے، 5 قطاروں × 6 کالموں کے تختے پر کھیلا جاتا ہے۔ دونوں کے پاس 12، 12 مہرے، شروع میں سب ہاتھ میں، تختہ خالی؛ آپ جامنی سے پہلے، کمپیوٹر عنبری سے بعد میں۔ ہر باری تین میں سے ایک لازمی: ① مہرہ رکھنا — ہاتھ سے ایک مہرہ کسی بھی خالی خانے پر؛ ② قدم — تختے کا اپنا ایک مہرہ اوپر، نیچے، بائیں یا دائیں ملحقہ خالی خانے پر؛ ③ کود کر کھانا — تختے کا اپنا ایک مہرہ اوپر نیچے بائیں دائیں ملحقہ مخالف مہرے کے اوپر سے کود کر عین پیچھے والے ملحقہ خالی خانے پر؛ جن مخالف مہروں کے اوپر سے کودے وہ فوراً کھا لیے جاتے ہیں، پھر آپ کو مخالف کے تختے (ابھی کھائے گئے کے سوا) سے ایک اور مہرہ ہٹانا لازمی ہے (اگر مخالف کا کوئی اور مہرہ تختے پر نہ بچے تو یہ قدم چھوڑ دیں)۔ کھانا لازمی نہیں؛ اس کھیل میں ایک ہی چھلانگ (لگاتار نہیں) اور کھانے کے بعد اضافی باری نہیں',
+      'عمل اور ہدایات: خالی خانے پر ٹیپ کرنے سے سیدھا ہاتھ سے مہرہ رکھا جاتا ہے؛ پہلے اپنے تختے کا مہرہ دبا کر منتخب کریں، پھر ملحقہ خالی خانے پر ٹیپ کر کے ایک قدم چلیں، یا ملحقہ مخالف مہرے پر ٹیپ کر کے اس کے اوپر سے کود کر (عین پیچھے خالی ہونا ضروری) کھا لیں؛ اگر کھانے کے بعد اضافی مہرہ ہٹانا ہو تو حالت «ہٹانے کا ہدف چنیں» ہو جاتی ہے، تب مخالف کے تختے کا کوئی بھی مہرہ دبا کر باری مکمل کریں اور باری کمپیوٹر کی ہو جائے گی۔ «اشارہ» تلاش سے تجویز کردہ نقطہ آغاز، منزل اور اضافی ہٹانے کا ہدف نمایاں کرتا ہے اور ایک جملے کی وضاحت دیتا ہے، تعداد مشکل کے مطابق (آسان 3، درمیانہ 2، مشکل 1)، اشارے ختم ہو جائیں تو بٹن مزید مشورہ نہیں دیتا۔ «دوبارہ شروع» نیا کھیل۔ کمپیوٹر کے تین درجے: آسان صرف 1 پرت کا لالچی جائزہ، کبھی بے ترتیب چال؛ درمیانہ 2 پرت کی α-β تلاش؛ مشکل 3 پرت کی α-β تلاش، کھانے کو ترجیحی ترتیب میں۔ تینوں صرف عوامی تختہ اور دونوں کے ہاتھ کی تعداد پڑھتے ہیں، جائز، طے شدہ، دھوکہ نہیں',
+      'حکمت عملی اور اسکور: مہروں کی کل تعداد (ہاتھ + تختہ) ہی اصل طاقت ہے — ہر چھلانگ مخالف کے دو تختے والے مہرے لے جاتی ہے، اس لیے دو مہرے سیدھی لائن میں نہ لگنے دیں کہ مخالف کے لیے چھلانگ کا تختہ بن جائیں، بلکہ اس موقع سے بھی بچیں کہ مخالف ایک قدم میں دو مہرے کھا جائے۔ مہرہ رکھتے وقت اسے مرکز کے قریب رکھیں اور آپس میں خالی خانے چھوڑیں؛ ہاتھ ذخیرہ فوج ہے، تختہ زیادہ گھنا ہو تو پہلے قدم سے جگہ درست کریں۔ جب دونوں کے پاس تین یا کم مہرے بچ جائیں تو کھیل فوراً ڈرا ہو جاتا ہے، اس لیے آگے ہوتے ہوئے دونوں کو مل کر تین یا کم تک پہنچنے سے بچائیں؛ ایک ہی حالت (تختہ، دونوں کے ہاتھ اور چلنے والا فریق بالکل ویسے) تیسری بار آنے پر بھی ڈرا؛ جس فریق کی باری آئے اور کوئی جائز عمل نہ ہو (ہاتھ خالی اور تختے کے مہرے سب بند) وہ ہارتا ہے۔ مخالف کے تمام 12 مہرے (بشمول وہ جو ابھی ہاتھ میں ہیں) کھا لینے پر جیت۔ اسکور: جیت 100 نمبر، ڈرا 40 نمبر، ہار 20 نمبر',
+      'مقامی نیٹ ورک پر آن لائن: اسی وائی فائی پر لابی میں کمرہ بنائیں یا شامل ہوں، کمرے کا مالک جامنی سے پہلے اور شامل ہونے والا عنبری سے بعد میں؛ دونوں اپنی باری میں مہرہ رکھتے، چلتے یا کود کر کھاتے ہیں اور اضافی ہٹانے کا ہدف چنتے ہیں، ہر مکمل عمل خودبخود ہم آہنگ ہوتا ہے، دوسرا سرا جانچ کر لاگو کرتا ہے؛ وقفہ اور جاری رکھیں، ووٹ سے دوبارہ شروع، ایموجی سے بات، تماشائی اور مشترکہ جائزہ دستیاب؛ آن لائن بھی اشارہ دستیاب ہے (مقامی رنگ کے مطابق حساب)، آن لائن نتیجے کا اسکور مقامی نظر سے'
+    ],
+    he: [
+      'חוקים: יוטה (Yoté) הוא משחק אסטרטגיה מסורתי לשני שחקנים ממערב אפריקה, המשוחק על לוח 5 שורות × 6 עמודות. לכל צד 12 כלים, וכולם בתחילת המשחק ביד והלוח ריק; אתם משחקים בסגול ומתחילים, והמחשב בענבר. בכל תור חייבים לבחור אחת משלוש פעולות: ① הנחה — לקחת כלי מהיד ולהניח על כל משבצת ריקה; ② תנועה — להזיז כלי על הלוח שלכם צעד אחד למעלה, למטה, שמאלה או ימינה אל משבצת ריקה סמוכה; ③ דילוג ואכילה — כלי שלכם מדלג מעל כלי יריב צמוד (באחד מארבעת הכיוונים) אל המשבצת הריקה שמאחוריו; כלי היריב שמעליו דילגתם נאכל מיד, ואחר כך חייבים להסיר כלי יריב נוסף אחד מהלוח (מלבד זה שנאכל עכשיו); אם לא נותרו כלי יריב אחרים על הלוח, מדלגים על השלב הזה. אכילה אינה חובה; בגרסה הזאת מותר דילוג בודד (בלי דילוגים רצופים), ואחרי אכילה אין תור נוסף',
+      'פעולה והסבר: הקשה על משבצת ריקה מניחה כלי מהיד; קודם הקישו על כלי שלכם בלוח כדי לבחור אותו, ואז על משבצת ריקה סמוכה כדי לנוע, או על כלי יריב סמוך כדי לדלג מעליו (המשבצת שמאחוריו חייבת להיות ריקה) ולהשלים אכילה; אם אחרי הדילוג נדרשת הסרה נוספת, סטטוס המשחק משתנה ל«בחרו כלי להסרה», ואז הקשה על כל כלי יריב על הלוח מסיימת את התור ומעבירה אותו למחשב. «רמז» מסמן באמצעות חיפוש את נקודת ההתחלה, היעד וכלי ההסרה הנוספים המוצעים, ונותן משפט הסבר; מספר השימושים לפי רמת הקושי (קל 3, בינוני 2, קשה 1), ואחרי שהם נגמרים הכפתור אינו נותן עוד הצעות. «התחילו מחדש» פותח משחק חדש. שלוש רמות למחשב: קלה עושה הערכה חמדנית בעומק 1 ומדי פעם מזיזה באקראי; בינונית עושה חיפוש α-β בעומק 2; קשה עושה חיפוש α-β בעומק 3 עם מיון שמעדיף אכילות; כל הרמות קוראות רק את הלוח הגלוי ואת מספר הכלים ביד של שני הצדדים, פועלות באופן חוקי ודטרמיניסטי ואינן מציצות',
+      'אסטרטגיה וניקוד: סך הכלים (ביד + על הלוח) הוא הכוח האמיתי — כל דילוג ואכילה מסיר שני כלים של היריב מהלוח, ולכן אל תיתנו לשני כלים להסתדר בקו ישר ולהפוך לקרש קפיצה ליריב, ושימו לב במיוחד להזדמנויות שבהן היריב יכול לאכול שני כלים במהלך אחד. בהנחה השתדלו להציב כלים קרוב למרכז, עם משבצות ריקות זמינות לתנועה; היד היא כוח עתודה, ואם הלוח צפוף מדי אפשר קודם להזיז כלי כדי לשפר עמדות. כששני הצדדים נותרים עם שלושה כלים או פחות המשחק מסתיים מיד בתיקו, ולכן כשאתם ביתרון הימנעו ממצב שבו שני הצדדים יורדים יחד לשלושה כלים או פחות; אם אותו מצב (הלוח, שתי הידיים והצד שבתור זהים לגמרי) מופיע בפעם השלישית — גם תיקו. צד שאין לו פעולה חוקית (היד ריקה וכל הכלים על הלוח חסומים) מפסיד. אכילת כל 12 הכלים של היריב (כולל אלה שעוד לא הונחו ביד) היא ניצחון. ניקוד: ניצחון 100, תיקו 40, הפסד 20',
+      'משחק ברשת מקומית: באותה רשת Wi-Fi פותחים חדר או מצטרפים אליו; מארח החדר משחק בסגול ומתחיל, והמצטרף משחק בענבר. בתורכם מניחים, מזיזים או מדלגים ואוכלים ובוחרים את כלי ההסרה הנוסף; כל פעולה שלמה מסונכרנת אוטומטית, והצד השני מאמת ומחיל אותה. יש תמיכה בהשהה/המשך, בהצבעה על התחלה מחדש, בשליחת אימוג\'ים, בצפייה במשחק ובשיתוף חזרות; גם ברשת המקומית הרמז זמין (מחושב לפי הצבע המקומי שלכם), והתוצאה נרשמת לפי נקודת המבט המקומית'
     ]
   },
   'triad': {
@@ -49287,6 +55893,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Paglalaro at puntos: sa simula ay 12 baraha ang ibinabahagi sa board, at ang natitira ang deck. Kapag pumili ng 3 baraha, awtomatikong huhusgahan: kapag bumubuo ng triad, +3 puntos, aalisin ang 3 baraha sa board at pupunan ang mga bakanteng puwesto mula sa deck; kapag hindi triad, −1 puntos (hindi bababa sa 0 ang iskor), itatala bilang isang pagkakamali, at mabubura ang napili. Pagkatapos ng bawat pagpuno, kapag walang triad sa board ngunit may triad pa rin sa mga natitirang baraha (board plus deck), awtomatikong mag-aayos muli ang laro at magbabahagi ng 12 barahang may solusyon (o lahat ng natitira kung mas kaunti); kapag wala nang triad sa mga natitirang baraha, magtatapos ang round. Ang paglinis sa huling baraha ay may dagdag na +10, at ang pagtatapos nang walang pagkakamali ay may dagdag na +5.',
       'Antas at pahiwatig: ang Madali ay may 36 na baraha sa kabuuan (12 sa board + 24 sa deck) at 3 pahiwatig; ang Normal ay 54 na baraha at 2 pahiwatig; ang Mahirap ay 81 na baraha at 1 pahiwatig. Ang pahiwatig ay mula sa solver na may eksaktong enumerasyon na nakakahanap ng totoong triad sa nakikitang board, nagha-highlight sa tatlong kandidatong baraha ng ginintuang border, at may bawas na isang paggamit; hindi ito pumipili para sa iyo at walang bawas sa puntos. Kapag naubos ang pahiwatig, nagiging abo ang button, ngunit laging may solusyon ang board, kaya magpatuloy sa paghahanap ng triad gamit ang sariling observasyon. Ang “Simulan muli” ay maaaring magsimula ng bagong laro anumang oras. Ang pahiwatig at paghusga ay nakababasa lamang ng kasalukuyang pampublikong board, deterministic, at hindi nandaraya.',
       'Mga tip: suriin ang mga katangian nang isa-isa — una, pag-uri-uriin ang tatlong baraha ayon sa isang katangian (halimbawa kulay), tapos tingnan kung ang hugis, bilang, at sukat ay “lahat magkapareho o lahat magkakaiba”; kailangang pumasa ang lahat ng apat para maging triad. Tandaan na ang “lahat magkapareho o lahat magkakaiba” ay maaaring magkahalo: halimbawa tatlong barahang magkapareho ang hugis, magkakaiba ang kulay, magkakaiba ang bilang, at magkapareho ang sukat. Unahin ang mga halatang kombinasyon, ngunit tandaan na ang isang baraha ay madalas na kasali sa maraming triad; kapag walang triad sa board, awtomatiko itong mag-aayos muli, kaya huwag mag-alala na matigil. Kadalasan, sa pagbabago ng isang baraha lamang ay maaaring maging triad ang dalawang barahang “malapit na”: kapag may dalawang baraha ka, mahuhulaan mo ang tanging halaga ng katangiang kailangan para sa ikatlo.'
+    ],
+    fa: [
+      'قاعده: تریاد (Triad) یک معمای کارتی تک‌نفره با ویژگی‌های بدیع است. دسته در مجموع ۸۱ کارت متفاوت دارد و هر کارت از چهار ویژگی سه‌گزینه‌ای ساخته شده: رنگ (بنفش/نارنجی/فیروزه‌ای)، شکل (دایره/مثلث/مربع)، تعداد (۱/۲/۳) و اندازه (کوچک/متوسط/بزرگ). هر سه کارت را انتخاب کنید؛ اگر هر چهار ویژگی به‌طور جداگانه «هر سه یکسان» یا «هر سه متفاوت» باشند یک تریاد است؛ چهار ویژگی مستقل بررسی می‌شوند و ترکیب یکسان و متفاوت مجاز است. مثلاً سه کارت همه بنفش (رنگ یکسان) ولی شکل‌های دایره/مثلث/مربع یکی یکی (شکل متفاوت) قبول است',
+      'روش بازی و امتیاز: در شروع ۱۲ کارت روی تخته پخش می‌شود و بقیه دسته است. با انتخاب ۳ کارت خودکار قضاوت می‌شود: اگر تریاد باشند ۳+ امتیاز می‌گیرید، آن ۳ کارت از تخته برداشته می‌شوند و از دسته به جای خالی‌ها کارت اضافه می‌شود؛ اگر تریاد نباشند ۱− امتیاز (کف امتیاز ۰)، یک خطا ثبت و انتخاب پاک می‌شود. پس از هر پر کردن، اگر روی تخته تریادی نباشد ولی در کارت‌های باقی‌مانده (تخته + دسته) تریاد وجود داشته باشد، خودکار دوباره چیده می‌شود و ۱۲ کارت دارای جواب (یا همه اگر کمتر بود) روی تخته پخش می‌شود؛ اگر در کارت‌های باقی‌مانده هیچ تریادی نباشد دور تمام می‌شود. با پاک کردن آخرین کارت ۱۰+ امتیاز جایزه و با صفر خطا در تمام مسیر ۵+ امتیاز جایزه اضافه می‌گیرید',
+      'دشواری و راهنما: سطح آسان در مجموع ۳۶ کارت (۱۲ روی تخته + ۲۴ در دسته) و ۳ راهنما؛ متوسط ۵۴ کارت و ۲ راهنما؛ دشوار ۸۱ کارت و ۱ راهنما. راهنما با حل‌کننده شمارش دقیق یک تریاد روی تخته پیدا می‌کند، سه کارت نامزد را با کادر طلایی برجسته می‌کند و یک راهنما کم می‌کند؛ خودش انتخاب نمی‌کند و امتیاز کم نمی‌کند. پس از تمام شدن راهنماها دکمه راهنما خاکستری می‌شود، اما تخته همیشه جواب دارد و با دقت خودتان تریادها را پیدا کنید. با شروع مجدد هر زمان می‌توانید دور جدیدی باز کنید. راهنما و قضاوت فقط تخته عمومی فعلی را می‌خوانند، قطعی‌اند و تقلب نمی‌کنند',
+      'نکته‌ها: ویژگی‌ها را یکی یکی بررسی کنید - اول سه کارت را بر اساس یک ویژگی (مثلاً رنگ) دسته‌بندی کنید، سپس بررسی کنید شکل، تعداد و اندازه هم «یکسان یا متفاوت» باشند؛ فقط با قبول شدن هر چهار ویژگی تریاد است. دقت کنید «یکسان یا متفاوت» می‌تواند ترکیب شود، مثلاً سه کارت با شکل یکسان، رنگ متفاوت، تعداد متفاوت و اندازه یکسان. اول ترکیب‌های واضح را پیدا کنید و توجه داشته باشید یک کارت می‌تواند در چند تریاد شرکت کند؛ اگر تخته تریاد نداشته باشد خودکار دوباره چیده می‌شود پس نگران گیر کردن نباشید. اغلب تغییر یک کارت دو کارت «نزدیک» را به تریاد تبدیل می‌کند: وقتی دو کارت را می‌بینید می‌توانید مقدارهای یکتای لازم برای کارت سوم را استنتاج کنید'
+    ],
+    ur: [
+      'اصول: ٹرائیڈ (Triad) ایک اصلی کھلاڑی (سنگل پلیئر) صفات والی تاش کی پہیلی ہے۔ ڈیک میں کل 81 مختلف پتے، ہر پتہ چار صفات سے بنا جن میں ہر ایک کے تین اختیارات ہیں — رنگ (جامنی/عنبری/نیلگوں)، شکل (دائرہ/تکون/مربع)، تعداد (1 پتہ/2 پتے/3 پتے)، سائز (چھوٹا/درمیانہ/بڑا)۔ کوئی بھی تین پتے چنیں، اگر چاروں صفات میں الگ الگ «تینوں یکساں» یا «تینوں مختلف» ہوں تو وہ ایک ٹرائیڈ ہے؛ چاروں صفات آزادانہ پرکھی جاتی ہیں، یکساں اور مختلف کا ملاپ ہو سکتا ہے۔ مثلاً تینوں پتے جامنی (رنگ یکساں) مگر شکل دائرہ/تکون/مربع ایک ایک (شکل مختلف) ہو تو ٹرائیڈ درست ہے',
+      'کھیل اور اسکور: آغاز میں تختے پر 12 پتے بانٹے جاتے ہیں، باقی ڈیک۔ 3 پتے چنتے ہی خودبخود فیصلہ ہوتا ہے: ٹرائیڈ بنا تو +3 نمبر، یہ 3 پتے تختے سے ہٹ کر ڈیک سے خالی جگہوں پر بھر دیے جاتے ہیں؛ ٹرائیڈ نہ بنا تو −1 نمبر (اسکور کم از کم 0)، ایک غلطی درج اور انتخاب صاف۔ ہر بھرائی کے بعد اگر تختے پر کوئی ٹرائیڈ نہ ہو مگر تختے اور ڈیک کے باقی پتوں میں اب بھی ٹرائیڈ موجود ہو تو خودبخود نیا بچھاؤ ہوتا ہے اور قابلِ حل 12 پتے (کم ہوں تو سب) تختے پر آ جاتے ہیں؛ اگر باقی پتوں میں کوئی ٹرائیڈ نہ بچے تو راؤنڈ ختم۔ آخری پتہ صاف کرنے پر اضافی +10، پورے کھیل میں صفر غلطیوں پر اضافی +5',
+      'مشکل اور اشارہ: آسان درجے میں کل 36 پتے (12 تختے پر + 24 ڈیک میں)، 3 اشارے؛ درمیانے میں کل 54 پتے، 2 اشارے؛ مشکل میں کل 81 پتے، 1 اشارہ۔ اشارہ درست گنتی سے حل کرنے والا (سولور) تختے پر ٹرائیڈ ڈھونڈتا ہے، تینوں امیدوار پتوں کو سنہری کنارے سے نمایاں کرتا ہے اور ایک اشارہ گھٹاتا ہے؛ خود سے انتخاب نہیں کرتا نہ نمبر کاٹتا ہے۔ اشارے ختم ہو جائیں تو بٹن سرمئی، مگر تختہ ہمیشہ قابلِ حل رہتا ہے، اپنی نظر سے ٹرائیڈ ڈھونڈتے رہیں۔ «دوبارہ شروع» سے کبھی بھی نیا راؤنڈ۔ اشارہ اور فیصلہ صرف موجودہ عوامی تختہ پڑھتے ہیں، طے شدہ، دھوکہ نہیں',
+      'تراکیب: ایک ایک صفت جانچیں — پہلے تینوں پتوں کو کسی ایک صفت (مثلاً رنگ) کے مطابق تقسیم کریں، پھر دیکھیں کہ شکل، تعداد اور سائز بھی «یکساں یا مختلف» ہیں؛ چاروں پورے ہوں تب ہی ٹرائیڈ۔ دھیان رہے «یکساں یا مختلف» کا ملاپ ہو سکتا ہے، مثلاً تینوں پتے شکل میں یکساں، رنگ میں مختلف، تعداد میں مختلف اور سائز میں یکساں۔ واضح جوڑے پہلے ڈھونڈیں، ساتھ ہی دھیان رکھیں کہ ایک ہی پتہ اکثر کئی ٹرائیڈز کا حصہ ہو سکتا ہے؛ تختے پر ٹرائیڈ نہ ہو تو خودبخود نیا بچھاؤ ہو جاتا ہے، پھنسنے کی فکر نہیں۔ اکثر صرف ایک پتہ بدلنے سے «قریب» والے دو پتے ٹرائیڈ بن جاتے ہیں: دو پتے دیکھ کر تیسرے پتے کی واحد مطلوبہ صفات الٹا نکالی جا سکتی ہیں'
+    ],
+    he: [
+      'חוקים: טריאד (Triad) הוא חידת קלפים מקורית לשחקן יחיד המבוססת על תכונות. בחפיסה 81 קלפים שונים זה מזה, וכל קלף מורכב מארבע תכונות שכל אחת מהן נבחרת משלוש אפשרויות — צבע (סגול/ענבר/טורקיז), צורה (עיגול/משולש/ריבוע), כמות (קלף 1/2/3) וגודל (קטן/בינוני/גדול). בוחרים שלושה קלפים כלשהם; אם בכל אחת מארבע התכונות שלושת הקלפים «זהים כולם» או «שונים כולם», זהו טריאד; כל תכונה נבדקת בנפרד, ואפשר לשלב זהות ושוני. למשל, שלושה קלפים שכולם סגולים (צבע זהה) אבל צורותיהם עיגול/משולש/ריבוע אחת מכל סוג (צורות שונות) — זה טריאד תקף',
+      'מהלך וניקוד: בתחילת המשחק מחלקים 12 קלפים על הלוח, והשאר מהווים חפיסה. בחירת 3 קלפים בודקת אוטומטית: אם הם יוצרים טריאד מקבלים +3 נקודות, שלושת הקלפים מוסרים מהלוח והמקומות הריקים מתמלאים מהחפיסה; אם זה אינו טריאד מפסידים נקודה אחת (הניקוד לא יורד מתחת ל־0), נרשמת טעות והבחירה מתנקה. אחרי כל מילוי, אם אין טריאד על הלוח אבל עדיין קיים טריאד בין שאר הקלפים (בלוח ובחפיסה), המשחק מערבב אוטומטית מחדש ומחלק ללוח 12 קלפים שיש בהם פתרון (או את כל הנותרים אם יש פחות); אם בין הקלפים שנותרו כבר אין שום טריאד, הסיבוב נגמר. ניקוי הלוח כולו מעניק בונוס של +10, וסיום בלי טעויות מעניק +5 נוספות',
+      'רמת קושי ורמזים: הרמה הקלה כוללת 36 קלפים בסך הכול (12 בלוח + 24 בחפיסה) ו־3 רמזים; הבינונית 54 קלפים ו־2 רמזים; הקשה 81 קלפים ורמז אחד. הרמז נוצר על ידי פותר שממנה במדויק קבוצת טריאד על הלוח, מסמן את שלושת הקלפים המועמדים במסגרת זהב, ומנכה שימוש רמז אחד; הוא אינו בוחר בשבילכם ואינו מוריד ניקוד. אחרי שהרמזים נגמרים הכפתור מאפיר, אבל הלוח תמיד נשאר פתיר — המשיכו למצוא טריאדים בכוחות עצמכם. «התחילו מחדש» פותח משחק חדש בכל רגע. הרמז והבדיקה קוראים רק את הלוח הגלוי הנוכחי, פועלים באופן דטרמיניסטי ואינם מרמים',
+      'טיפים: בדקו תכונה אחר תכונה — קודם סווגו את שלושת הקלפים לפי תכונה אחת (למשל צבע), ואז בדקו שגם הצורה, הכמות והגודל מקיימים «זהים כולם או שונים כולם»; רק אם כל הארבע עוברות זה טריאד. שימו לב ש«זהים כולם או שונים כולם» יכול להתערבב: למשל שלושה קלפים עם צורה זהה, צבעים שונים, כמויות שונות וגודל זהה. חפשו קודם צירופים ברורים, אבל זכרו שאותו קלף יכול להשתתף בכמה טריאדים. כשעל הלוח אין טריאד הוא מעורבב אוטומטית, כך שאין מה לדאוג להיתקע. לפעמים מספיק להחליף קלף אחד כדי להפוך זוג «כמעט מתאים» לטריאד: כשרואים שני קלפים אפשר להסיק את הערכים היחידים הנדרשים לתכונות של הקלף השלישי'
     ]
   },
   'hidato': {
@@ -49451,6 +56075,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Paglalaro at puntos: magsimula sa 1 at punan ang susunod na numero nang sunod-sunod: ang pinakamaliit na hindi pa napupunan na numero sa board ang “susunod na numero”. I-tap ang bakanteng kahong katabi ng naunang numero; kapag ito ang tamang puwesto ng susunod na numero, mapupunan ito; ang maling tap ay walang mailalagay at may bawas na 2 puntos bawat pagkakataon (pinakamababa 20 puntos); walang bawas kapag ang tinap ay numerong ibinigay na ng problema. Punan ang lahat ng 25 kahon para makapasa. Huling puntos = max(20, 100 − 2×mga maling tap − 5×mga pahiwatig na ginamit). Ang “Simulan muli” ay nagbibigay ng bagong problema anumang oras.',
       'Antas at pahiwatig: lahat ng tatlong antas ay 5×5, at nagkakaiba lamang sa dami ng ibinigay na clue at pahiwatig: ang Madali ay may 18–20 clue at 3 pahiwatig; ang Normal ay 16–17 clue at 2 pahiwatig; ang Mahirap ay 10–15 clue at 1 pahiwatig. Mas kaunti ang clue, mas maraming ugnayang magkatabi ang kailangang hulaan. Kapag pinindot ang pahiwatig, magha-highlight ito ng tamang kahon para sa susunod na numero at may bawas na 5 puntos, nang hindi nito pinupunan para sa iyo; kapag naubos ang pahiwatig, nagiging abo ang button. Ang pahiwatig at paghusga ay nakababasa lamang ng kasalukuyang pampublikong board at ng tanging solusyon ng problema, deterministic, at hindi nandaraya.',
       'Mga tip: tingnan muna ang magkakasunod na alam nang numero — halimbawa, kapag ibinigay ang 9 at 12, kailangang nasa isang magkatabing landas na nag-uugnay sa kanila ang 10 at 11; magsimula sa mga sulok, gilid, at sa mga dulo tulad ng 1 at 25, kung saan mas kaunti ang posibleng direksyon ng susunod na hakbang. Ang numerong may iisa lamang posibleng katabing kahon ay maaaring piliting punan agad; pagkatapos, alisin ang anumang bakanteng kahon na kapag pinunan ay gagawing hindi na magkatabi ang magkasunod na numero. Kapag natigil, gumamit ng pahiwatig para kumpirmahin ang susunod na kahon, tapos umusad nang segment-segment sa mga “tulay” sa pagitan ng mga alam nang numero.'
+    ],
+    fa: [
+      'قاعده: هیداتو (Hidato) یک معمای منطقی عددی زنجیره‌ای تک‌نفره است. روی تخته ۵×۵ هر عدد ۱ تا ۲۵ را دقیقاً یک بار پر کنید؛ هر دو عدد مجاور (مثل ۷ و ۸) باید افقی، عمودی یا مورب کنار هم باشند (یک قدم شاه) و هر خانه فقط یک عدد می‌گیرد. سؤال چند عدد را از قبل داده است (همیشه شامل ۱ و ۲۵) و چیدمان کامل جواب یکتا دارد',
+      'روش بازی و امتیاز: از ۱ شروع کنید و عدد بعد را به ترتیب بگذارید: کوچک‌ترین عدد پرنشده روی تخته همان «عدد بعدی» است. خانه خالی مجاور عدد قبلی را ضربه بزنید؛ اگر جای درست عدد بعدی باشد گذاشته می‌شود؛ ضربه اشتباه چیزی نمی‌گذارد و هر بار ۲ امتیاز کم می‌کند (حداقل ۲۰ امتیاز)؛ ضربه روی عدد از قبل داده‌شده امتیاز کم نمی‌کند. با پر شدن ۲۵ خانه مرحله را رد می‌کنید. امتیاز نهایی = max(20, 100 − 2×تعداد اشتباه − 5×تعداد راهنما). با شروع مجدد هر زمان می‌توانید سؤال را عوض کنید',
+      'دشواری و راهنما: هر سه سطح ۵×۵ هستند و تفاوت در تعداد سرنخ‌های داده‌شده و تعداد راهنماهاست: آسان ۱۸ تا ۲۰ سرنخ و ۳ راهنما؛ متوسط ۱۶ تا ۱۷ سرنخ و ۲ راهنما؛ دشوار ۱۰ تا ۱۵ سرنخ و ۱ راهنما. هرچه سرنخ کمتر باشد باید روابط مجاورت بیشتری را خودتان استنتاج کنید. ضربه روی راهنما خانه درست عدد بعدی را برجسته می‌کند و ۵ امتیاز کم می‌کند و خودش پر نمی‌کند؛ پس از تمام شدن راهنماها دکمه خاکستری می‌شود. راهنما و قضاوت فقط تخته عمومی فعلی و جواب یکتای سؤال را می‌خوانند، قطعی‌اند و تقلب نمی‌کنند',
+      'نکته‌ها: اول عددهای داده‌شده پشت سر هم را ببینید، مثلاً اگر ۹ و ۱۲ داده شده باشد، ۱۰ و ۱۱ باید روی مسیر مجاور متصل‌کننده آن‌ها باشند؛ از گوشه‌ها، لبه‌ها و نقطه‌های انتهایی مثل ۱ و ۲۵ شروع کنید که قدم بعدی جهت‌های کمتری دارد. عددی که فقط یک خانه مجاور ممکن دارد را می‌توانید اجباری پر کنید؛ سپس هر خانه خالی را که پر کردنش باعث می‌شود عددهای قبل و بعد نتوانند مجاور باشند حذف کنید. اگر گیر کردید با راهنما خانه بعد را تأیید کنید و بعد بخش به بخش در «پل‌های» بین عددهای داده‌شده پیش بروید'
+    ],
+    ur: [
+      'اصول: ہیڈاٹو (Hidato) ایک کھلاڑی والی مسلسل اعداد کی منطقی پہیلی ہے۔ 5×5 تختے پر 1 سے 25 تک ہر عدد عین ایک بار بھریں؛ کوئی بھی دو مسلسل اعداد (مثلاً 7 اور 8) افقی، عمودی یا ترچھے طور پر بالکل ساتھ لگے ہوں (بادشاہ کا ایک قدم)، ہر خانے میں صرف ایک عدد۔ سوال میں کچھ اعداد پہلے سے دیے ہوتے ہیں (جن میں 1 اور 25 ہمیشہ شامل)، مکمل بھرائی صرف ایک ہی ہے',
+      'کھیل اور اسکور: 1 سے شروع کر کے اگلا عدد باری باری بھریں: تختے پر سب سے چھوٹا غیر بھرا عدد ہی «اگلا عدد» ہے۔ پچھلے عدد کے ملحقہ خالی خانے پر ٹیپ کریں، اگر یہی اگلے عدد کی جگہ ہو تو بھر جاتا ہے؛ غلط خانے پر ٹیپ سے کچھ نہیں بھرتا اور ہر بار 2 نمبر کٹتے ہیں (کم از کم 20 نمبر)؛ سوال میں دیے گئے عدد پر ٹیپ سے کچھ نہیں کٹتا۔ 25 خانے بھر جائیں تو لیول مکمل۔ مکمل ہونے پر اسکور = max(20, 100 − 2×غلط ٹیپ − 5×اشاروں کی تعداد)۔ «دوبارہ شروع» سے کبھی بھی نیا سوال',
+      'مشکل اور اشارہ: تینوں درجے 5×5 ہیں، فرق دیے گئے اشاروں کی تعداد اور اشاروں کے مواقع میں ہے: آسان میں 18–20 اشارے، 3 مواقع؛ درمیانہ 16–17 اشارے، 2 مواقع؛ مشکل 10–15 اشارے، 1 موقع۔ اشارے جتنے کم، اتنے زیادہ ملحقہ تعلقات خود نکالنے ہوں گے۔ اشارہ دبانے سے اگلے عدد کا درست خانہ نمایاں ہوتا ہے اور 5 نمبر کٹتے ہیں، خود سے نہیں بھرتا؛ اشارے ختم ہو جائیں تو بٹن سرمئی۔ اشارہ اور فیصلہ صرف موجودہ عوامی تختہ اور سوال کے واحد حل کو پڑھتے ہیں، طے شدہ، دھوکہ نہیں',
+      'تراکیب: پہلے مسلسل دیے گئے اعداد دیکھیں، مثلاً اگر 9 اور 12 دیے ہوں تو 10، 11 کو انہیں ملانے والے ملحقہ راستے پر ہونا چاہیے؛ کونوں، کناروں اور 1، 25 جیسے سروں سے شروع کریں، سروں کے اگلے قدم کے رخ کم ہوتے ہیں۔ جس عدد کا صرف ایک ممکنہ ملحقہ خانہ ہو اسے پہلے زبردستی بھریں؛ پھر دیکھیں کہ کون سا خالی خانہ بھرنے سے پہلے یا بعد والے عدد ملحق نہیں رہ سکیں گے، اسے خارج کریں۔ پھنس جائیں تو اشارے سے اگلا خانہ تصدیق کریں، پھر معلوم اعداد کے درمیان «پلوں» پر ٹکڑا ٹکڑا آگے بڑھیں'
+    ],
+    he: [
+      'חוקים: הידאטו (Hidato) הוא חידת היגיון לשחקן יחיד של מספרים רצופים. על לוח 5×5 ממלאים כל מספר מ־1 עד 25 בדיוק פעם אחת; כל שני מספרים עוקבים (למשל 7 ו־8) חייבים להיות צמודים אופקית, אנכית או באלכסון (מהלך מלך), וכל משבצת מכילה מספר אחד בלבד. החידה מציגה מראש כמה מספרים (תמיד כולל 1 ו־25), ולפתרון המלא יש פתרון יחיד.',
+      'מהלך וניקוד: מתחילים מ־1 וממלאים את המספר הבא לפי הסדר: המספר הקטן ביותר שעוד לא מולא על הלוח הוא «המספר הבא». הקישו על משבצת ריקה הסמוכה למספר הקודם; אם זה בדיוק המקום של המספר הבא הוא ימולא; הקשה על משבצת שגויה אינה ממלאת דבר ומורידה 2 נקודות (מינימום 20); הקשה על מספר שכבר ניתן בחידה אינה מורידה נקודות. מלאו את כל 25 המשבצות כדי לעבור את השלב. ניקוד הסיום = max(20, 100 − 2×מספר הבחירות השגויות − 5×מספר הרמזים). «התחילו מחדש» מאפשר להחליף חידה בכל רגע.',
+      'רמת קושי ורמזים: כל שלוש הרמות משתמשות בלוח 5×5, וההבדל הוא במספר הרמזים הנתונים ובמספר הרמזים הזמינים: קל נותן 18–20 רמזים ו־3 רמזים; בינוני 16–17 רמזים ו־2 רמזים; קשה 10–15 רמזים ורמז אחד. ככל שיש פחות רמזים, כך צריך להסיק בעצמכם יותר יחסי שכנות. הקשה על רמז תאיר את המשבצת הנכונה של המספר הבא ותוריד 5 נקודות, בלי למלא במקומכם; אחרי שהרמזים נגמרים הכפתור מאפיר. הרמז והבדיקה קוראים רק את הלוח הגלוי הנוכחי ואת הפתרון היחיד של החידה — דטרמיניסטי והוגן.',
+      'טיפים: קודם הביטו במספרים ידועים רצופים — למשל אם נתונים 9 ו־12, אז 10 ו־11 חייבים לשבת על מסלול שכנות שמחבר ביניהם; התחילו מפינות, מקצוות ומנקודות הקצה 1 ו־25, שבהן כיוון הצעד הבא מוגבל יותר. מספר שיש לו רק משבצת שכנה אפשרית אחת אפשר למלא בכפייה; אחר כך פסלו כל משבצת ריקה שמילויה ימנע מהמספרים לפניו ואחריו להיות צמודים. כשנתקעים השתמשו ברמז כדי לאשר את המשבצת הבאה, ואז התקדמו קטע-קטע לאורך ה«גשרים» שבין המספרים הידועים.'
     ]
   },
   'bagh_chal': {
@@ -49615,6 +56257,24 @@ export const HOW_TO: Record<string, HowTo> = {
       'Turno at galaw: ang mga kambing ang mauna. Habang hindi pa nailalagay lahat ang dalawampung kambing, kailangang maglagay ng mga kambing ng isang kambing sa kahit anong bakanteng punto bawat turno; kapag nailagay na lahat ang dalawampu, ang mga kambing ay gagalaw ng isang kambing sa katabing linya papunta sa katabing bakanteng punto bawat turno. Sa turno ng mga tigre, maaaring ilipat ang isang tigre sa katabing bakanteng punto, o lumukso sa isang tuwid na linya sa ibabaw ng isang katabing kambing papunta sa bakanteng puntong katabi nito sa likod at kainin ang kambing. Hindi hihigit sa isang kambing ang makakain bawat turno, hindi maaaring lumukso sa ibabaw ng tigre, at walang sunod-sunod na lukso. Kapag nakakain na ng limang kambing, agad na panalo ang mga tigre; kapag wala nang legal na galaw ang apat na tigre, panalo ang mga kambing; kapag turno na ng mga kambing ngunit wala silang legal na galaw, panalo ang mga tigre; ang parehong posisyon (kasama ang turno at bilang ng kambing na ilalagay pa) na lumabas sa ikatlong beses, o 100 magkakasunod na galaw na walang nakain, ay tabla.',
       'Antas, pahiwatig, at puntos: ang tatlong antas ay nakakaapekto lamang sa lalim ng paghahanap ng kompyuter na kambing at sa bilang ng iyong pahiwatig; laging legal na galaw lamang ang ginagawa ng kompyuter at hindi ito nandaraya. Madali: isang hakbang lamang ang tinitingnan ng mga kambing, may tatlong pahiwatig ka; Normal: dalawang ply ang hinahanap ng mga kambing, may dalawang pahiwatig ka; Mahirap: apat na ply ang hinahanap ng mga kambing, isa lamang ang pahiwatig mo. Kapag pinindot ang pahiwatig, minamarkahan ng kumikislap na asul na bilog ang mungkahing tigre, ng berdeng bilog ang pupuntahan; kapag kayang kumain ng galaw, may pulang bilog ang kambing na kakainin at may dahilan sa ibaba, at may bawas na limang puntos. Kapag naubos ang pahiwatig, nagiging abo ang button. Huling puntos: panalo isandaan, tabla apatnapu, pagkatalo dalawampu, bawas lima bawat pahiwatig, pinakamababa dalawampu. Ang “Simulan muli” ay maaaring magsimula ng bagong laro anumang oras.',
       'Mga tip: ang lakas ng tigre ay nagmumula sa paglukso at pagkain, ngunit isa lamang ang makakain bawat turno, kaya gumawa ng dalawang pagkakataong lumukso nang sabay para hindi mapagbigyan ng mga kambing ang dalawa; sakupin ang gitna at ang mahahalagang punto sa mga panloob na dayagonal para mas maraming direksyon ang maabot, at iwasang mapasok sa mga sulok na isa-isang nasasara. Para sa mga kambing, ang susi ay pagharang, hindi kasakiman: sa paglagay, unahin ang mga mahahalagang katabing punto malapit sa mga tigre, lalo na ang pag-iwas na ilagay ang kambing sa linyang tuwid na luluksuan ng tigre; gamitin ang magkakatabing kambing para paunti-unting paikliin ang mga legal na malalapagan ng mga tigre, ngunit huwag masyadong lumapit para makapagbigay ng lukso. Sa bawat galaw, bilangin kung saan pa makakapunta ang mga tigre at maghanap ng depensang nagpapaliit sa kanilang mga mapupuntahan nang hindi agad nakakain.'
+    ],
+    fa: [
+      'قاعده و تخته: باغچال (Bagh-Chal) یک بازی استراتژی دونفره با هزار سال قدمت از نپال است. تخته ۵×۵ با ۲۵ نقطه است که با همه خطوط افقی و عمودی، دو قطر بزرگ و چهار ضلع لوزی که از وسط چهار ضلع می‌گذرد وصل شده‌اند؛ مهره‌ها فقط روی خطوط کشیده‌شده حرکت می‌کنند. یک طرف چهار ببر دارد که در شروع چهار گوشه تخته را گرفته‌اند و طرف دیگر بیست بز که در شروع همه در دست هستند. شما ببرها را کنترل می‌کنید و رایانه گله بزها را. ببرها باید پنج بز را بخورند تا برنده شوند؛ گله باید هر چهار ببر را محاصره کند تا هیچ حرکت قانونی نداشته باشند',
+      'نوبت و حرکت: گله اول بازی می‌کند. تا وقتی هر بیست بز روی تخته گذاشته نشده‌اند، طرف بز در هر نوبت باید یک بز در هر نقطه خالی بگذارد؛ پس از گذاشتن هر بیست بز، طرف بز در هر نوبت یک بز را در امتداد خط به نقطه خالی مجاور می‌برد. در نوبت ببر می‌توانید یک ببر را به نقطه خالی مجاور ببرید، یا در یک خط راست از روی یک بز مجاور بپرید و در نقطه خالی دقیقاً پشت آن فرود بیایید و آن بز را بخورید. در هر نوبت حداکثر یک بز خورده می‌شود، نمی‌توانید از روی ببر بپرید و نمی‌توانید پشت سر هم بپرید. با خوردن پنج بز ببر فوراً برنده است؛ اگر هیچ‌یک از چهار ببر حرکت قانونی نداشته باشند گله برنده است؛ اگر نوبت گله باشد و حرکتی نداشته باشد ببر برنده است؛ اگر یک وضعیت (با نوبت و تعداد بزهای باقی‌مانده برای گذاشتن) بار سوم ظاهر شود یا ۱۰۰ حرکت متوالی بدون خوردن بگذرد، مساوی است',
+      'دشواری، راهنما و امتیاز: سه سطح دشواری فقط روی عمق جست‌وجوی گله رایانه و تعداد راهنماهای شما اثر دارد؛ رایانه همیشه فقط حرکت قانونی انجام می‌دهد و تقلب نمی‌کند. آسان: گله فقط یک قدم را می‌بیند و شما سه راهنما دارید؛ متوسط: گله دو لایه جلوتر را می‌بیند و شما دو راهنما دارید؛ دشوار: گله چهار لایه جست‌وجو می‌کند و شما فقط یک راهنما دارید. با ضربه روی راهنما، ببر پیشنهادی با حلقه آبی چشمک‌زن، مقصد با حلقه سبز و اگر حرکت پرش خوردن باشد، بز خورده‌شدنی با حلقه قرمز نشان داده می‌شود و پایین دلیل نوشته می‌شود و هم‌زمان ۵ امتیاز کم می‌شود. پس از تمام شدن راهنماها دکمه خاکستری می‌شود. امتیاز نهایی: برد ۱۰۰، مساوی ۴۰، باخت ۲۰، و هر راهنما ۵ امتیاز کم می‌کند، حداقل ۲۰. با شروع مجدد هر زمان می‌توانید دور جدید شروع کنید',
+      'نکته‌ها: قدرت ببر از پرش و خوردن است، اما هر بار فقط یک بز می‌تواند بخورد، پس دو موقعیت پرش هم‌زمان بسازید تا گله از پس هر دو برنیاید؛ گرفتن مرکز و نقاط کلیدی مورب داخلی به شما جهت‌های بیشتری می‌دهد و سعی کنید در گوشه‌ای که خانه به خانه بسته می‌شود گیر نکنید. کلید گله محاصره است نه جمع کردن: هنگام گذاشتن اولویت را به نقاط حیاتی مجاور ببرها بدهید و مخصوصاً بز را روی خط پرش مستقیم ببر نگذارید؛ با بزهای مجاور کم کم خانه‌های قانونی ببرها را تنگ کنید اما آن‌قدر نزدیک نشوید که پرش و خوردن هدیه دهید. بعد از هر حرکت بشمارید ببرها باز هم کجا می‌توانند بروند و دفاعی پیدا کنید که گزینه‌هایشان را کم کند و در عین حال فوراً خورده نشود'
+    ],
+    ur: [
+      'اصول اور تختہ: باگھ چال (Bagh-Chal) نیپال کا ہزار سالہ قدیم دو کھلاڑیوں والا حکمت عملی کھیل ہے۔ تختہ 5×5 یعنی 25 نقطوں کا ہے، جو تمام افقی اور عمودی لکیروں، دو بڑے قطروں اور چاروں اضلاع کے وسط سے گزرنے والے چار ہیرے نما کناروں سے جڑا ہے؛ مہرے صرف کھنچی ہوئی لکیروں کے ساتھ چل سکتے ہیں۔ ایک طرف چار شیر (باگھ) ہیں جو شروع میں تختے کے چار کونوں پر قابض ہیں؛ دوسری طرف بیس بکریاں ہیں جو شروع میں سب ہاتھ میں ہیں۔ آپ شیر چلاتے ہیں، کمپیوٹر بکریوں کا ریوڑ۔ شیروں کو پانچ بکریاں کود کر کھانی ہوں گی تب وہ جیتتے ہیں؛ بکریوں کو چاروں شیر ایسے گھیرنے ہوں کہ کسی کے پاس کوئی جائز قدم نہ بچے',
+      'باریاں اور چالیں: بکریاں پہلے چلتی ہیں۔ جب تک بیسوں بکریاں تختے پر نہ لگ جائیں، بکریوں کی باری میں ہر بار کسی بھی خالی نقطے پر ایک بکری رکھنی ہے؛ بیسوں لگ جانے کے بعد بکریوں کی باری میں ایک بکری کو ملحقہ لکیر کے ساتھ ملحقہ خالی نقطے پر چلانا ہے۔ شیر کی باری میں ایک شیر کو ملحقہ خالی نقطے پر چلایا جا سکتا ہے، یا سیدھی لکیر کے ساتھ ساتھ والی ایک بکری کے اوپر سے کود کر عین پیچھے والے ملحقہ خالی نقطے پر جا کر وہ بکری کھا لی جا سکتی ہے۔ ایک باری میں زیادہ سے زیادہ ایک بکری کھائی جا سکتی ہے، شیر کے اوپر سے کودنا اور لگاتار کودنا منع ہے۔ پانچ بکریاں کھاتے ہی شیر فوراً جیت جاتے ہیں؛ چاروں شیروں کے پاس کوئی جائز قدم نہ بچے تو بکریاں جیتیں؛ اگر بکریوں کی باری آئے اور کوئی قدم نہ ہو تو شیروں کی جیت؛ ایک ہی حالت (باری اور لگنے والی بکریوں کی تعداد سمیت) تیسری بار آنے پر، یا مسلسل سو قدم بغیر کسی کھانے کے ہوں تو ڈرا',
+      'مشکل، اشارہ اور اسکور: تینوں درجوں کا فرق صرف کمپیوٹر بکریوں کی تلاش کی گہرائی اور آپ کے اشاروں کی تعداد پر ہے، کمپیوٹر ہمیشہ صرف جائز قدم چلتا ہے، دھوکہ نہیں کرتا۔ آسان: بکریاں صرف ایک قدم دیکھتی ہیں، آپ کے تین اشارے؛ درمیانہ: بکریاں دو پرتیں آگے دیکھتی ہیں، دو اشارے؛ مشکل: بکریاں چار پرتیں تلاش کرتی ہیں، آپ کا صرف ایک اشارہ۔ اشارہ دبانے سے تجویز کردہ شیر پر ٹمٹماتا نیلا حلقہ، منزل پر سبز حلقہ؛ اگر یہ قدم کھانے والا ہو تو کھائی جانے والی بکری پر سرخ حلقہ لگتا ہے اور نیچے وجہ لکھی جاتی ہے، ساتھ پانچ نمبر کٹتے ہیں۔ اشارے ختم ہو جائیں تو بٹن سرمئی۔ حتمی اسکور: جیت پر سو نمبر، ڈرا پر چالیس نمبر، ہار پر بیس نمبر، ہر اشارے پر مزید پانچ نمبر کم، کم از کم بیس نمبر۔ «دوبارہ شروع» سے کبھی بھی نیا راؤنڈ',
+      'تراکیب: شیر کی طاقت چھلانگ میں ہے، مگر ایک بار میں صرف ایک بکری کھائی جا سکتی ہے، اس لیے ایک ساتھ دو جگہوں پر چھلانگ کے مواقع بنا کر بکریوں کو ادھر ادھر دیکھنے پر مجبور کریں؛ مرکز اور اندرونی قطروں کے اہم نقطوں پر قابض ہو کر زیادہ سمتوں تک پہنچیں، اور ایسے کونوں میں جانے سے بچیں جہاں قدم بہ قدم بند ہو جائیں۔ بکریوں کا اصل ہنر گھیراؤ ہے، لالچ نہیں: مہرہ رکھتے وقت شیروں کے پاس والے اہم ملحقہ نقطے پہلے گھیریں، خاص طور پر بکری کو شیر کی سیدھی چھلانگ والی جگہ پر نہ رکھیں؛ ملحقہ بکریوں سے شیروں کے جائز ٹھکانے قدم بہ قدم تنگ کریں، مگر زیادہ قریب جا کر کھانے کا موقع نہ دیں۔ ہر قدم کے بعد گنیں کہ شیر اب کہاں جا سکتے ہیں، اور ایسا دفاع ڈھونڈیں جس سے ان کے جائز ٹھکانے کم ہوں اور فوراً کھانے کا موقع بھی نہ ملے'
+    ],
+    he: [
+      'חוקים ולוח: בג\'-צ\'אל (Bagh-Chal) הוא משחק אסטרטגיה נפאלי לשני שחקנים בן אלף שנים ויותר. הלוח הוא 5×5, 25 נקודות, המחוברות בכל הקווים האופקיים והאנכיים, בשני האלכסונים הגדולים ובארבע צלעות המעוין העוברות דרך אמצעי הצלעות; כלים נעים רק לאורך הקווים המצוירים. צד אחד מפעיל ארבעה נמרים, והם מתחילים בארבע פינות הלוח; הצד השני מפעיל עשרים עיזים, וכולן בהתחלה ביד. אתם שולטים בנמרים, והמחשב בעדר העיזים. הנמרים צריכים לאכול חמש עיזים כדי לנצח; העיזים צריכות לכתר את כל ארבעת הנמרים כך שלא תהיה להם שום תנועה חוקית',
+      'תורות ומהלכים: העיזים מתחילות. כל עוד עשרים העיזים אינן מונחות כולן על הלוח, צד העיזים חייב בכל תור להניח עיזה אחת על נקודה ריקה כלשהי; אחרי שכל עשרים הונחו, צד העיזים מזיז בכל תור עיזה אחת לאורך קו אל נקודה ריקה סמוכה. בתור הנמרים אפשר להזיז נמר אחד אל נקודה ריקה סמוכה, או לדלג לאורך קו ישר מעל עיזה אחת סמוכה אל הנקודה הריקה שמאחוריה ממש, ולאכול את העיזה. בכל תור אוכלים לכל היותר עיזה אחת, אסור לדלג מעל נמר ואסור לבצע דילוגים רצופים. אכילת חמש עיזים מנצחת מיד את הנמרים; אם לאף אחד מארבעת הנמרים אין מהלך חוקי — העיזים מנצחות; אם מגיע תור העיזים ואין להן מהלך — הנמרים מנצחים; אם אותו מצב (כולל התור ומספר העיזים שעוד נותר להניח) מופיע בפעם השלישית, או עוברים 100 מהלכים רצופים בלי אכילה — תיקו',
+      'רמת קושי, רמזים וניקוד: שלוש רמות הקושי משפיעות רק על עומק החיפוש של מחשב העיזים ועל מספר הרמזים שלכם; המחשב תמיד מבצע רק מהלכים חוקיים ואינו מרמה. קל: העיזים מסתכלות צעד אחד קדימה, ויש לכם 3 רמזים; בינוני: העיזים מסתכלות שתי שכבות קדימה, ויש לכם 2 רמזים; קשה: העיזים מחפשות 4 שכבות, ויש לכם רמז אחד. הקשה על רמז מסמנת בעיגול כחול מהבהב את הנמר המוצע כנקודת התחלה, בעיגול ירוק את היעד, ואם המהלך הוא דילוג ואכילה — גם בעיגול אדום את העיזה שתיאכל, ומציגה נימוק למטה; כל רמז מוריד 5 נקודות. אחרי שהרמזים נגמרים הכפתור מאפיר. ניקוד סופי: ניצחון 100, תיקו 40, הפסד 20, פחות 5 נקודות לכל רמז, עם רצפה של 20. «התחילו מחדש» פותח משחק חדש בכל רגע',
+      'טיפים: כוחו של הנמר בדילוג ואכילה, אבל אפשר לאכול רק עיזה אחת בכל תור, ולכן צרו שני איומי דילוג בו-זמנית כדי שהעיזים לא יוכלו להגן על שניהם; תפסו נקודות מפתח במרכז ובאלכסונים הפנימיים כדי לשלוט בכיוונים רבים, והימנעו מלהיכנס לפינה שנחסמת משבצת-משבצת. המפתח של העיזים הוא חסימה ולא חמדנות: בהנחה העדיפו לתפוס נקודות שכנות חשובות סביב הנמרים, ובמיוחד הימנעו מהצבת עיזה על קו דילוג ישר של נמר; השתמשו בעיזים סמוכות כדי לצמצם בהדרגה את נקודות הנחיתה החוקיות של הנמרים, אבל אל תתקרבו עד כדי כך שתציעו דילוג ואכילה. אחרי כל צעד ספרו לאן הנמרים עוד יכולים ללכת, ומצאו הגנה שמפחיתה את נקודות התנועה שלהם ובו-זמנית אינה מאפשרת אכילה מיידית'
     ]
   },
 };
