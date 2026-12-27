@@ -224,7 +224,7 @@ def main():
     random_key = '简单档随机选的，不一定最好'
     random_rows = [line for line in dict_text.splitlines() if ('"' + random_key + '":') in line]
     random_row = random_rows[0] if len(random_rows) == 1 else ''
-    random_locales = ['en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'zh-Hant', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he']
+    random_locales = ['en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'zh-Hant', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr']
     checks.append(('RC634 GAmazons Easy random disclosure / all18 template contract', all((
         "if (diff === 0) { return TG('" + random_key + "'); }" in reason_fn,
         'return this.whyText(code);' in reason_fn,
@@ -633,7 +633,7 @@ def main():
     ttt_why = ttt.split('private whyTicTacToe(code: number): string {', 1)[-1].split('private runWhyTest', 1)[0]
     ttt_turn = ttt.split('private aiTurn(): void {', 1)[-1].split('private checkEnd', 1)[0]
     ttt_re = __import__('re')
-    ttt_locales = ['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he']
+    ttt_locales = ['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr']
     ttt_normal_msg = '电脑会贪心，但也会看漏，试试能不能赢'
     ttt_easy_msg = '电脑这一档多为随机落子，但仍会抓成三、堵你的三'
     def ttt_complete(msg):
@@ -724,7 +724,7 @@ def main():
                 parsed = json.loads('{' + row.strip().rstrip(',') + '}')
                 return parsed[key]
         return {}
-    p686_locales = ['zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he']
+    p686_locales = ['zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr']
     p686_title = p686_row('每周第一天')
     p686_note = p686_row('更改从后续周周期生效，当前周期不会提前重置')
     checks.append(('RC686 player-facing week-start picker: two new keys full18 nonempty JSON-safe / seven existing weekday keys reused / settings calls ledger pending API and renders state, no duplicate config or early reset contract', all((
@@ -744,7 +744,7 @@ def main():
     ))))
 
     p687_keys = ['周期任务', '今天玩一局', '今天通关一局', '本周体验4款游戏', '本月通关20局', '领取', '已领取']
-    p687_required = ['zh', 'zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he']
+    p687_required = ['zh', 'zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr']
     checks.append(('RC687 player-facing XP task cards: seven new strings full18 nonempty JSON-safe / only xp reward tasks listed / live ledger progress and @StorageProp xp total / button calls real idempotent claim only when claimable / three statuses contract', all((
         all(isinstance(p686_row(k).get(l), str) and len(p686_row(k).get(l).strip()) >= 1 for k in p687_keys for l in p687_required),
         "import { PeriodicTasks, PeriodicTaskStatus, PeriodicRewardArt, PERIODIC_COLLECTIBLES } from '../core/PeriodicTasks';" in settings_src,
@@ -895,7 +895,7 @@ def main():
             return json.loads(row_line[len(token):].rstrip().rstrip(','))
         except Exception:
             return None
-    loc18 = {'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'zh-Hant', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he'}
+    loc18 = {'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'zh-Hant', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr'}
     forbidden_age_words = [
         '成年', '成人', '大人', '성인', 'adult', 'grown', 'adulte', 'adulti', 'adulto', 'adulta',
         'erwachsen', 'взросл', 'بالغ', 'بالغة', 'yetişkin', 'người lớn', 'trưởng thành', 'dewasa',
@@ -1080,7 +1080,7 @@ def main():
             hidden_reason_ok = False
             continue
         hv = json.loads(hm.group(1))
-        if sorted(hv.keys()) != sorted(['zh', 'zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he']):
+        if sorted(hv.keys()) != sorted(['zh', 'zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr']):
             hidden_reason_ok = False
         if any(not isinstance(v, str) or len(v.strip()) < 8 or '{0}' not in v or '{1}' not in v for v in hv.values()):
             hidden_reason_ok = False
@@ -1117,7 +1117,7 @@ def main():
     cabinet_cm = re.search(r'"收藏柜": (\{[^\n]+\}),', i18n_src)
     cabinet_i18n = json.loads(cabinet_cm.group(1)) if cabinet_cm is not None else {}
     checks.append(('RC706/RC711 periodic collection cabinet: full18-language Collection heading; PeriodicTasks.ownedCollectibles read-only catalog-order dedupe from permanent receipts, XP/unknown excluded, selftest expanded to9 with an in-memory multi-receipt ordering/dedupe/noise/immutability fixture; settings observes collectiblesRev, shows cabinet only when owned>0, Unicode LRI/PDI count stays n/N in RTL (caught live 7/1 in RC705), uses audited original reward art and existing reward names, title caption distinguishes equipped vs claimed; horizontal read-only shelf has no claim/equip/persist writes', all((
-        sorted(cabinet_i18n.keys()) == sorted(['zh', 'zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he']) and all(isinstance(v, str) and len(v.strip()) >= 2 for v in cabinet_i18n.values()),
+        sorted(cabinet_i18n.keys()) == sorted(['zh', 'zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr']) and all(isinstance(v, str) and len(v.strip()) >= 2 for v in cabinet_i18n.values()),
         'static ownedCollectibles(): string[] {' in periodic_src and 'const keys: string[] = Object.keys(PeriodicTasks.state.claims);' in owned_body and 'for (let i = 0; i < PERIODIC_COLLECTIBLES.length; i++)' in owned_body and '.reward === reward' in owned_body and '.push(reward)' in owned_body and '.persist(' not in owned_body and '.claim(' not in owned_body and 'equipTitle' not in owned_body,
         'const total: number = 9;' in periodic_src and 'const owned: string[] = PeriodicTasks.ownedCollectibles();' in periodic_src and "owned.length === 1 && owned[0] === 'title:curious'" in periodic_src,
         "const expectedOwned: string[] = ['badge:year_star', 'decor:sprout_pot', 'title:curious'];" in periodic_src and "s.claims['fixture:title-repeat'] =" in periodic_src and "reward: 'title:curious'" in periodic_src and "s.claims['fixture:xp-noise'] =" in periodic_src and "reward: 'xp:999'" in periodic_src and "s.claims['fixture:unknown-noise'] =" in periodic_src and "reward: 'title:not_in_catalog'" in periodic_src and 'if (claimsBeforeFixtures !== claimsSeeded && orderOk' in periodic_src and 'PeriodicTasks.serialize() === claimsSeeded' in periodic_src and "PeriodicTasks.equippedTitleReward() === 'title:curious'" in periodic_src,
@@ -1170,7 +1170,7 @@ def main():
         '.face' not in memory_why and '.cards' not in memory_why and 'this.aiKnown' not in memory_why and "TG('先翻一张还没见过的牌，记住它的位置')" in memory_why and 'const face: string = known[a];' in memory_why and 'known[first] === face' in memory_why,
         'const closed: boolean[] = this.cards.map((c: Card) => !c.matched && !c.open);' in memory_compute and 'memoryHintPlan(closed, this.aiKnown, this.picked)' in memory_compute and 'this.whyMemory(plan, this.picked, this.aiKnown, t0)' in memory_compute and '.face' not in memory_compute,
         'MEMORYWHYTEST self=' in memory_src and 't1=true t2=true t3=true t4=true t5=true t6=true t7=true' not in memory_src and 'const t7: boolean = pLocked.length === 0;' in memory_src and 'this.runWhyTest();' in memory_src[memory_src.index('aboutToAppear(): void {'):memory_src.index('aboutToAppear(): void {') + 650],
-        sorted(memory_i18n.keys()) == sorted(['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he']) and len(set(memory_i18n.values())) == 30 and all(isinstance(v, str) and len(v.strip()) >= 12 for v in memory_i18n.values()),
+        sorted(memory_i18n.keys()) == sorted(['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr']) and len(set(memory_i18n.values())) == 31 and all(isinstance(v, str) and len(v.strip()) >= 12 for v in memory_i18n.values()),
         "('GMemory.ets', 'whyMemory', 'MEMORYWHYTEST')" in ai_explain_src,
     ))))
 
@@ -1197,7 +1197,7 @@ def main():
         "Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center, alignItems: ItemAlign.Center })" in memory_styled and '.margin({ left: 3, right: 3, top: 2, bottom: 2 })' in memory_styled and "layoutWeight(1)\n                .backgroundColor(this.skPanel())" not in memory_styled,
         'if (this.showMemoryStatus()) {' in memory_styled and 'Text(this.msgText()).fontSize(this.msgSize())' in memory_styled and memory_styled.index('Text(this.titleText())') > memory_styled.index('if (this.showHelp) {') and memory_styled.index('Text(this.tagText())') > memory_styled.index('if (this.showHelp) {') and memory_styled.index("MemoryStyle.line(this.pack(), 'pill_try', this.tries)") > memory_styled.index('if (this.showHelp) {'),
         memory_styled.count('if (this.showHelp) {') == 2 and "Text(this.ruleText()).fontSize(FontSize.xs)" in memory_styled and memory_styled.rfind('if (this.showHelp) {', 0, memory_styled.index('Text(this.ruleText()).fontSize(FontSize.xs)')) > memory_styled.index('Button(this.restartText())'),
-        all(sorted(mem_i18n[k].keys()) == sorted(['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he']) and all(isinstance(v, str) and len(v.strip()) > 0 for v in mem_i18n[k].values()) for k in ('怎么玩', '翻牌次数', '已配对')),
+        all(sorted(mem_i18n[k].keys()) == sorted(['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr']) and all(isinstance(v, str) and len(v.strip()) > 0 for v in mem_i18n[k].values()) for k in ('怎么玩', '翻牌次数', '已配对')),
         '.align(Alignment.Top)' in memory_styled and memory_styled.index('.scrollBar(BarState.Off).edgeEffect(EdgeEffect.Spring)') < memory_styled.index('.align(Alignment.Top)'),
         'if (this.isStd()) {' in memory_src and 'this.styView()' in memory_src and memory_src.count('private hintVoice(') == 1 and memory_src.count('function memoryHintPlan(') == 1 and 'this.showHelp' not in memory_plan and 'this.showHelp' not in memory_compute,
     ))))
@@ -1211,7 +1211,7 @@ def main():
         chop_build.count("Button(TG('怎么玩') + (this.showHelp ? ' ▴' : ' ▾'))") == 1 and '.onClick(() => { Haptics.tick(); this.showHelp = !this.showHelp; })' in chop_build and "Text('💡 ' + TG2('提示 {0} / {1}', this.hintsLeft, this.hintsMax))" not in chop_build,
         "Button(TG('提示') + ' (' + String(this.hintsLeft) + ')')" in chop_build and "Text(this.over ? TG('本局结束') : (this.turn === 0 ? TG('你的回合') : TG('电脑回合')))" in chop_build and "Button(this.moveLabel(m))" in chop_build,
         "if (this.showHelp) {\n        Text(TG('规则：双方各有两只手" in chop_build and "Text(TG('规则：双方各有两只手" in chop_build and chop_build.count("TG('规则：双方各有两只手") == 1 and '共 225' not in chop_build,
-        sorted(mem_i18n['怎么玩'].keys()) == sorted(['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he']) and len(mem_i18n['怎么玩']) == 30,
+        sorted(mem_i18n['怎么玩'].keys()) == sorted(['zh-Hant', 'en', 'ja', 'ko', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr']) and len(mem_i18n['怎么玩']) == 31,
     ))))
 
     # RC716 first-run rule display: first entry auto-expands then immediately persists introSeen; later entries auto-collapse even without finishing a game; legacy completed players count as seen; manual toggle still works.
@@ -1980,7 +1980,7 @@ def main():
     rc760_ok = all((
         "  FA = 'fa',\n  UR = 'ur',\n  HE = 'he'," in rc760_i18n and "{ code: Lang.FA, native: 'فارسی', zh: '波斯语', flag: '🇮🇷' }," in rc760_i18n and "{ code: Lang.UR, native: 'اردو', zh: '乌尔都语', flag: '🇵🇰' }," in rc760_i18n and "{ code: Lang.HE, native: 'עברית', zh: '希伯来语', flag: '🇮🇱' }," in rc760_i18n,
         "c === Lang.AR || c === Lang.FA || c === Lang.UR || c === Lang.HE" in rc760_i18n,
-        "'ro', 'fil', 'fa', 'ur', 'he']" in rc760_hyg and "'he': re.compile(r'[\\u0590-\\u05ff]')," in rc760_hyg and "'fa': re.compile(r'[\\u0600-\\u06ff]')," in rc760_hyg and "'ur': re.compile(r'[\\u0600-\\u06ff]')," in rc760_hyg,
+        "'ro', 'fil', 'fa', 'ur', 'he'" in rc760_hyg and "'he': re.compile(r'[\\u0590-\\u05ff]')," in rc760_hyg and "'fa': re.compile(r'[\\u0600-\\u06ff]')," in rc760_hyg and "'ur': re.compile(r'[\\u0600-\\u06ff]')," in rc760_hyg,
         "'he': re.compile(r'[\\u0590-\\u05ff]')," in rc760_tit,
         "private arabicScriptTag(): boolean" in rc760_common and "c === 'ar' || c === 'fa' || c === 'ur'" in rc760_common,
         rc760_i18n.count('"fa": "') >= 1449 and rc760_i18n.count('"ur": "') >= 1449 and rc760_i18n.count('"he": "') >= 1449,
@@ -2010,10 +2010,37 @@ def main():
     ))
     checks.append(('RC761 C-batch font-first smoke slice: debug-only pages/FontSmoke registered (main_pages) and reachable only via --ps fontSmoke 1 (EntryAbility + Index hook); renders 7 upcoming scripts (mr/th/bn/ta/te/gu/pa) in ArkUI Text/button/ellipsis styles + Canvas 17px & bold 20px sans-serif strips; normal launch unaffected', rc761_ok))
 
+    # RC762: C-batch part 1 — Marathi (mr, Devanagari) added: 32 languages registered; DICT 7180 rows gain mr column (31 stored locales); I18n tables/HowTo/card/flags wired.
+    rc762_i18n = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
+    rc762_gi = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
+    rc762_how = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameHowTo.ets'), encoding='utf-8').read()
+    rc762_guide = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'GuidePage.ets'), encoding='utf-8').read()
+    rc762_settings = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components', 'SettingsTab.ets'), encoding='utf-8').read()
+    rc762_card = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'formwidget', 'StatsCardAbility.ets'), encoding='utf-8').read()
+    rc762_hyg = io.open(os.path.join(ROOT, 'tools', 'check_i18n_language_hygiene.py'), encoding='utf-8').read()
+    rc762_tit = io.open(os.path.join(ROOT, 'tools', 'check_i18n_titles_hygiene.py'), encoding='utf-8').read()
+    rc762_dict_rows = [ln for ln in rc762_gi.splitlines() if ln.startswith('  "')]
+    rc762_how_blocks = rc762_how.split("\n  '")[1:]
+    rc762_ok = all((
+        "  MR = 'mr'," in rc762_i18n and "{ code: Lang.MR, native: 'मराठी', zh: '马拉地语', flag: '🇮🇳' }," in rc762_i18n,
+        "'fa', 'ur', 'he', 'mr']" in rc762_hyg and "'mr': re.compile(r'[\\u0900-\\u097f]')," in rc762_hyg and "'mr': re.compile(r'[\\u0900-\\u097f]')," in rc762_tit,
+        rc762_i18n.count('"mr": "') >= 1449,
+        len(rc762_dict_rows) == 7180 and all('"mr": ' in ln for ln in rc762_dict_rows),
+        sum(1 for b in rc762_how_blocks if '\n    mr: [' in b) == 437 and '  mr?: string[];' in rc762_how,
+        "    } else if (lang === 'mr') {\n      arr = h.mr;\n    }" in rc762_guide,
+        "if (code === 'mr') { return $r('app.media.fl_in'); }" in rc762_settings,
+        "'mr':" in rc762_card,
+    ))
+    for rc762_fn, rc762_bytes, rc762_sha in [('fl_in.png', 3293, 'ed0aa3d24ac15463247f3b48c227d04a623258af004ce49b7765d48b07498d40')]:
+        rc762_p = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', rc762_fn)
+        rc762_b = io.open(rc762_p, 'rb').read() if os.path.exists(rc762_p) else b''
+        rc762_ok = rc762_ok and len(rc762_b) == rc762_bytes and hashlib.sha256(rc762_b).hexdigest() == rc762_sha and rc762_b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(rc762_b[16:20], 'big') == 96 and int.from_bytes(rc762_b[20:24], 'big') == 64
+    checks.append(('RC762 C-batch part1 Marathi (mr, Devanagari): 32 languages in Lang/LANGS; hygiene/titles SCRIPT_LANGS mr Devanagari; DICT 7180 rows full 31 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(437 games) + GuidePage tips + StatsCard 4 tables + fl_in flag wired', rc762_ok))
+
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC761_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC762_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

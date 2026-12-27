@@ -43,6 +43,7 @@ SCRIPT_LANGS = {
     'ur': re.compile(r'[\u0600-\u06ff]'),
     'he': re.compile(r'[\u0590-\u05ff]'),
     'hi': re.compile(r'[\u0900-\u097f]'),
+    'mr': re.compile(r'[\u0900-\u097f]'),
     'ko': re.compile(r'[\uac00-\ud7af]'),
     'ja': re.compile(r'[\u3040-\u30ff\u3400-\u9fff]'),
 }

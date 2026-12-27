@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT">
 </p>
 
-> **版本状态**：**v2.0.1 已发布**（355 款游戏 / 12 语言 / 420 个 `.ets`） · **v2.1.0 开发中**（437 款游戏 / 31 语言 / 508 个 `.ets`，每日推进）。下文数字描述的是开发中的 v2.1.0。
+> **版本状态**：**v2.0.1 已发布**（355 款游戏 / 12 语言 / 420 个 `.ets`） · **v2.1.0 开发中**（437 款游戏 / 32 语言 / 518 个 `.ets`，每日推进）。下文数字描述的是开发中的 v2.1.0。
 
 
 
@@ -48,7 +48,7 @@
 | 🎮 **437 款游戏** | 数字 / 逻辑 / 文字 / 记忆 / 反应 / 棋类 / 卡牌 / 街机 / 策略 / 经营 / 空间 / 聚会，一局一个 |
 | 📴 **完全离线** | 437 款游戏都不用联网也能玩。网络权限只用于两件事：同一 Wi-Fi 下的局域网对战，与华为游戏服务的账号校验 |
 | 🛰️ **局域网对战** | 同一 Wi-Fi 直接建房/加入，无服务器、不上传数据；已接入 **55 款**（棋类/牌类/骰子/竞速；完整名单见 `LanLobby.LAN_GAMES` 白名单；2026-12-19 新增 #435 约特棋，房主执紫先手/加入方执琥珀后手，协议 `m<kind>,<from>,<to>,<bonus>`，含暂停/投票重开/快捷喊话/观战/复盘） |
-| 🌍 **31 种语言** | 简繁中文、英、日、韩、法、德、俄、西、葡、意、阿拉伯、土耳其、越南、印尼、印地、荷兰、波兰、乌克兰、瑞典、丹麦、挪威、马来、希腊、芬兰、捷克、罗马尼亚、菲律宾、波斯、乌尔都、希伯来 |
+| 🌍 **32 种语言** | 简繁中文、英、日、韩、法、德、俄、西、葡、意、阿拉伯、土耳其、越南、印尼、印地、荷兰、波兰、乌克兰、瑞典、丹麦、挪威、马来、希腊、芬兰、捷克、罗马尼亚、菲律宾、波斯、乌尔都、希伯来、马拉地 |
 | 🎨 **皮肤系统** | 经典 / 木质 / 纸张 / 霓虹 / 像素 / 护眼，全局与小游戏棋盘一起换，持久化 |
 | 🤖 **AI 与提示** | 棋类分级 AI、提示与「为什么这一步」、找游戏对话（端侧规则优先，云端为可选增强） |
 | 🔒 **零采集** | 不收集、不上传任何信息；游戏记录只存在你自己的手机上 |
@@ -72,7 +72,7 @@ entry/src/main/ets/
 ├── core/              核心层
 │   ├── GameRegistry   437 款游戏的元数据注册表
 │   ├── ProgressStore  进度/统计/73 个成就
-│   ├── I18n           31 语言字典 + 系统语言检测
+│   ├── I18n           32 语言字典 + 系统语言检测
 │   ├── Skin           皮肤系统
 │   ├── LanMatch       局域网对局协议
 │   ├── AppClock       全局前台时钟（切后台暂停计时）
@@ -109,11 +109,11 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 |---|---|
 | 游戏款数 | **437** |
 | 成就 | **100** |
-| 支持语言 | **31** |
+| 支持语言 | **32** |
 | 界面文案语种 | **5324 条全 ≥16 语** |
-| 规则页语种 | **每款 ≥25 语**（437/437） |
+| 规则页语种 | **每款 ≥26 语**（437/437） |
 | 局域网棋类 | **55** 款 |
-| 文本门禁 | **49/49**（`tools/check_all.py`；含第 44 道「游戏查重」`check_game_dupes.py`、第 45 道「占位符一致」`check_i18n_placeholders.py`（占位符集 + 每键 ≥30 语）、第 46 道「多语言覆盖」`check_i18n_coverage.py`（HowTo 规定 25 语每语 ≥3 段非空 + GAME_NAME/GAME_TAGLINE extra15 全齐非空 + enName/enTagline 非空；`--selftest` 13 例）、第 47 道「多语言表归属」`check_i18n_orphans.py`（GAME_NAME/GAME_TAGLINE 反向检查：不得有未豁免孤立行、每款须有行；历史豁免 life/sieve；`--selftest` 8 例）、第 48 道「译文语种卫生」`check_i18n_language_hygiene.py`（非 ja/zh 列禁汉字/假名；ru/ar/hi/ko/ja 值中凡含拉丁字母须有本土文字（v2 任意长度，短词也查；12 项合理缩写入 `LATIN_ALLOW`）；历史豁免已于 RC495–RC499 清零；过期豁免检测保留；`--selftest` 22 例）、第 49 道「名称标语语种」`check_i18n_titles_hygiene.py`（GAME_NAME/GAME_TAGLINE 逐行 JSON：非 ja/zh 禁汉字/假名；ru/ar/hi/ko/ja 禁纯拉丁（任意长度）；9 个专名白名单（Y / Go-No-Go / N-back）；过期豁免与空行检测；`--selftest` 20 例）；§1062/§1068/§1069/§1082/§1083/§1089/§1091/§1097） |
+| 文本门禁 | **49/49**（`tools/check_all.py`；含第 44 道「游戏查重」`check_game_dupes.py`、第 45 道「占位符一致」`check_i18n_placeholders.py`（占位符集 + 每键 ≥31 语）、第 46 道「多语言覆盖」`check_i18n_coverage.py`（HowTo 规定 26 语每语 ≥3 段非空 + GAME_NAME/GAME_TAGLINE extra15 全齐非空 + enName/enTagline 非空；`--selftest` 13 例）、第 47 道「多语言表归属」`check_i18n_orphans.py`（GAME_NAME/GAME_TAGLINE 反向检查：不得有未豁免孤立行、每款须有行；历史豁免 life/sieve；`--selftest` 8 例）、第 48 道「译文语种卫生」`check_i18n_language_hygiene.py`（非 ja/zh 列禁汉字/假名；ru/ar/hi/ko/ja 值中凡含拉丁字母须有本土文字（v2 任意长度，短词也查；12 项合理缩写入 `LATIN_ALLOW`）；历史豁免已于 RC495–RC499 清零；过期豁免检测保留；`--selftest` 22 例）、第 49 道「名称标语语种」`check_i18n_titles_hygiene.py`（GAME_NAME/GAME_TAGLINE 逐行 JSON：非 ja/zh 禁汉字/假名；ru/ar/hi/ko/ja 禁纯拉丁（任意长度）；9 个专名白名单（Y / Go-No-Go / N-back）；过期豁免与空行检测；`--selftest` 20 例）；§1062/§1068/§1069/§1082/§1083/§1089/§1091/§1097） |
 | ArkTS 源码 | **514 个 `.ets` 文件** |
 | 源码体积 | ≈ 20.0 MiB |
 | 调试安装包 | ≈ 120.199 MiB（RC693：126,037,277 B）|
@@ -2497,6 +2497,7 @@ EN最终初始205,603B/选中203,386B沿用RC639 E073终证：`Hint／Undo／2 p
 
 **三、最终包与边界**：最终[RC692 HAP](<D:/work/one-more/release/onemore-2.1.0-rc692-debug-signed.hap>) **126,037,109B／≈120.198MiB／mtime17:44:52／SHA-256 `736b53887d3c28232ff05ded5a73f020c05124d8c139b14bc2dca75fae19d05a`**。**展示范围**：称号身份带目前只在设置「周期任务」卡顶部和统计页身份区出现；未接入首页头卡、个人资料独立页、分享卡或游戏内名片。RC690权益规则/夹具归属不变：只有已有owned title可佩戴，自然真实进度未取得title，EN/DE佩戴与本次Stats跨页均基于明确受控夹具非真实玩家成就；装饰/徽章仍无应用、无收藏馆/历史/提醒。其它目标语未逐语截图，继续由全18语字典门禁覆盖。
 
+> **RC762（2026-12-27 下午，最新可安装包）：全球语言扩容 C 批第一语 —— 新增 mr 马拉地语（मराठी，天城文），随包 31→32 语**：按 C 批顺序在 RC761 字体冒烟通关后接入第一款 C 批语言 **mr 马拉地语（天城文；与既有 hi 同文字但语言独立，禁止照抄 hi）**，补齐 **9,984 格**（DICT 7,180 + GAME_TAGLINE 437 + GAME_NAME 439 + EXTRA 573 + HowTo 1,345 + 桌面卡片 10）；5 路翻译子智能体（DICT 三分片 2,394/2,394/2,392 + 小表 + HowTo 437）并行产出、`check_out.cjs` 单语校验 `ALL_OK`（修正 1 处纯拉丁 `N-back`→`एन-बॅक`）；代码接线 `Lang.MR` / `LANGS`（32 项，复用印度旗 `fl_in.png`）/ `DICT` 7,180 行 × 31 存储列 / 三表各 +mr / `GameHowTo` `mr?: string[]` 437 款 / `GuidePage.tipsForLang` / `SettingsTab.flagArt` / `StatsCardAbility` 四表；15 个门禁工具同步 31→32 语（hygiene/titles 新增 mr 天城文 U+0900–097F 规则、DICT `full31`、HowTo ≥26 语），自检新增 RC762 护栏 104→105；**mr 真机实测**：猜球 32 语矩阵 **34/34**（浅 zh/mr 2 组 + 深全 32；34 图 SHA 互异；亮度浅 224.8–244.7 / 深 6.1–32.9）、mr 首页/规则页 2 组（浅/深）与设置页滚动 2/2（32 芯片末行 `मराठी` 高亮选中）；GATES 51/51、SELFCHECK 105/105、AICHECK 57/57；HAP **330,947,434 B ≈ 315.62 MiB** SHA-256 `27a8f2bbaf0cb647c12408ddde5a1217f1ba92b6df2def1fc9418a40bdf87d41`（较 RC761 +1,533,864 B）。详见 `docs/RC762-全球语言扩容C批第一语-mr马拉地语接入-32语随包-天城文真机实测.md`。
 > **RC761（2026-12-27 下午，最新可安装包）：C 批「字体先行」—— 字体冒烟切片**：为 C 批 7 个拟新增文字（mr 天城文 / th 泰文 / bn 孟加拉文 / ta 泰米尔文 / te 泰卢固文 / gu 古吉拉特文 / pa 古木基文）新增 **debug-only 字体冒烟页 `pages/FontSmoke.ets`**（仅 `--ps fontSmoke 1` 可达，不在用户导航；EntryAbility 参数 + Index 跳转钩子 + `main_pages.json` 注册 + 自检 RC761 护栏 103→104）；页内用真实 UI 样式（20 粗体标题 / 12 单行省略 / 38vp 固定高单行按钮 / 两行段落）+ 两条 Canvas 带（`17px sans-serif` 与 `bold 20px sans-serif`）渲染 7 种文字样张；**onemore7 浅/深实拍结论：7/7 文字在 ArkUI Text 与 Canvas `sans-serif` 均正确渲染（连字/元音/上下标/声调完整，无豆腐块、无裁切）→ 本机系统字体够用，无需为通过本机验收打包 Noto 子集**（单一 ROM 边界：零售机上线前复跑，缺字再按计划 §4.3 打包 Noto 子集 + registerFont + 字体链）；正常启动回归不受影响（40 条文本、无 FONT SMOKE）；本轮不改任何语言/DICT/用户界面（仍 31 语）；GATES 51/51、SELFCHECK 104/104、AICHECK 57/57；HAP **329,413,570 B** SHA `995ab60757957b20f7779015b9a195da25c2b9a426cf8de123e8979e38eaaabc`。** 详见 `docs/RC761-C批字体先行-字体冒烟切片-七种印度洋文字系统字体与Canvas回退真机核验.md`。
 
 > **RC760（2026-12-27 下午，最新可安装包）：全球语言扩容 B 批（RTL）—— 随包语言 28→31：新增 **波斯语（fa）**、**乌尔都语（ur）**、**希伯来语（he）** 三种从右到左语言（`I18n.isRTL()` 由仅 ar 扩为 ar/fa/ur/he 四语；hygiene/titles 新增 fa/ur 阿拉伯字母与 he 希伯来字母规则；fa/ur 禁阿拉伯式 ي ك ة），三语补齐 **29,952 格**（DICT 7,180×3 + GAME_TAGLINE 437×3 + GAME_NAME 439×3 + EXTRA 573×3 + HowTo 1,345×3 + 桌面卡片 10×3）；`Lang`/`LANGS` 31 语、`fl_ir.png`（214B）/`fl_pk.png`（286B）/`fl_il.png`（354B）旗帜、`GuidePage`/`HowTo`/`StatsCard` 接线；16 个门禁/自检工具同步 31 语并新增 RC760 护栏（自检 102→103）；**修复首页卡片阿拉伯字母标语被底边硬裁**（`Common.ets` GameCard `arabicScriptTag()`：ar/fa/ur 长标语 3 行→2 行+省略号，fa/ur 及既有 ar 同病同修，he 3 行不变）；真机 35/35（猜球浅 zh/fa/ur/he + 深全 31 语）+ 首页/设置/规则页 fa/ur/he 6 组 RTL 实测（RTL 镜像正确、无豆腐块）+ 设置页滚动 6/6 检出 فارسی/اردو/עברית 新芯片 + 卡片修复前后目视对照；GATES 51/51、SELFCHECK 103/103、AICHECK 57/57；HAP **329,386,431 B** SHA `0100b77db206ae60e88fcc352522e5e2c30a993df262d310a3372200fd9ec9b6`。** 详见 `docs/RC760-全球语言扩容B批RTL-fa波斯语-ur乌尔都语-he希伯来语接入-31语随包-首页卡片裁切修复与RTL实测.md`。

@@ -8,7 +8,7 @@ body = t[t.find('export const HOW_TO'):]
 entry_re = re.compile(r"'([A-Za-z0-9_]+)'\s*:\s*\{", re.S)
 str_re = re.compile(r"'((?:[^'\\]|\\.)*)'")
 lat = re.compile(r'[A-Za-z]{4,}')
-langs = ['ru', 'ar', 'ja', 'ko', 'uk', 'el', 'fa', 'ur', 'he']
+langs = ['ru', 'ar', 'ja', 'ko', 'uk', 'el', 'fa', 'ur', 'he', 'mr']
 res = {l: [] for l in langs}
 count = 0
 for m in entry_re.finditer(body):

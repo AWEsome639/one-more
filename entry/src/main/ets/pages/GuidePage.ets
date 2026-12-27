@@ -457,6 +457,8 @@ struct GuidePage {
       arr = h.ur;
     } else if (lang === 'he') {
       arr = h.he;
+    } else if (lang === 'mr') {
+      arr = h.mr;
     }
     if (arr === undefined || arr.length !== h.zh.length) {
       return null;
