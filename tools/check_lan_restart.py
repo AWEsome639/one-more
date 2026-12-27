@@ -48,14 +48,14 @@ check("TG('对手请求重开这一局，同意吗？')" in host, 'GameHost 缺�
 check("TG('对方拒绝了重开')" in host, 'GameHost 缺拒绝提示文案')
 
 i18n = read('core/GameI18n.ets')
-langs = ['zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs']
+langs = ['zh-Hant', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil']
 for key in ('对手请求重开这一局，同意吗？', '对方拒绝了重开'):
     m = re.search(r'^\s*"%s":\s*\{([^}]*)\}' % re.escape(key), i18n, re.M)
     if not m:
         fails.append('字典缺「%s」' % key)
         continue
     have = [lg for lg in langs if ('"%s"' % lg) in m.group(1)]
-    check(len(have) >= 20, '「%s」语言数 %d < 20' % (key, len(have)))
+    check(len(have) >= 22, '「%s」语言数 %d < 22' % (key, len(have)))
 
 print('LANRESTART ' + ('PASS' if not fails else 'FAIL'))
 for f in fails:

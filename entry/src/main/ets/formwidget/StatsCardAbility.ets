@@ -59,7 +59,8 @@ const T_TODAY_YET: Record<string, string> = {
   'uk': 'Сьогодні ще не грали', 'sv': 'Inte spelat i dag',
   'da': 'Ikke spillet i dag', 'nb': 'Ikke spilt i dag',
   'ms': 'Belum bermain hari ini', 'el': 'Δεν έχετε παίξει σήμερα',
-  'fi': 'Tänään ei vielä pelattu', 'cs': 'Dnes ještě nehráno'
+  'fi': 'Tänään ei vielä pelattu', 'cs': 'Dnes ještě nehráno',
+  'ro': 'Încă nu ați jucat astăzi', 'fil': 'Wala pang laro ngayon'
 };
 const T_TODAY_DONE: Record<string, string> = {
   'zh': '今日已打卡', 'zh-Hant': '今日已打卡', 'en': 'Checked in today',
@@ -69,7 +70,8 @@ const T_TODAY_DONE: Record<string, string> = {
   'uk': 'Сьогодні вже зараховано', 'sv': 'Incheckad i dag',
   'da': 'Tjekket ind i dag', 'nb': 'Sjekket inn i dag',
   'ms': 'Sudah daftar hari ini', 'el': 'Καταχωρήθηκε σήμερα',
-  'fi': 'Tänään käyty', 'cs': 'Dnes odškrtnuto'
+  'fi': 'Tänään käyty', 'cs': 'Dnes odškrtnuto',
+  'ro': 'Check-in astăzi', 'fil': 'Naka-check in ngayon'
 };
 
 /** 卡片底部一行：累计 X 局 · 点我开一局 */
@@ -83,7 +85,8 @@ const T_FOOTER: Record<string, string> = {
   'uk': 'Загалом {n} партій · торкніться, щоб почати', 'sv': 'Totalt {n} omgångar · tryck för att spela',
   'da': 'I alt {n} runder · tryk for at spille', 'nb': 'Totalt {n} runder · trykk for å spille',
   'ms': 'Jumlah {n} pusingan · ketik saya untuk mula satu pusingan', 'el': 'Σύνολο {n} γύροι · πατήστε με για έναν γύρο',
-  'fi': 'Yhteensä {n} peliä · napauta ja pelaa', 'cs': 'Celkem {n} her · klepněte a hrajte'
+  'fi': 'Yhteensä {n} peliä · napauta ja pelaa', 'cs': 'Celkem {n} her · klepněte a hrajte',
+  'ro': 'Total {n} runde · atingeți pentru a juca', 'fil': 'Kabuuang {n} round · i-tap para maglaro'
 };
 
 /** 称号七档（下标 0 最低） */
@@ -107,7 +110,9 @@ const T_TIERS: Record<string, string[]> = {
   'ms': ['Pemula', 'Mula mengenal', 'Semakin baik', 'Sedikit kejayaan', 'Cekap teka-teki', 'Pakar teka-teki', 'Guru permainan'],
   'el': ['Αρχάριος', 'Πρώτη γνωριμία', 'Σε καλή πορεία', 'Μικρή επιτυχία', 'Μάστορας παζλ', 'Εξπέρ γρίφων', 'Μέγας δάσκαλος παιχνιδιών'],
   'fi': ['Aloittelija', 'Ensiaskeleet', 'Vauhtiin päässyt', 'Pikkumestari', 'Pulmataituri', 'Pulmaekspertti', 'Pelimestari'],
-  'cs': ['Začátečník', 'První krůčky', 'Chytá formu', 'Malý mistr', 'Mistr hlavolamů', 'Expert na hádanky', 'Velmistr her']
+  'cs': ['Začátečník', 'První krůčky', 'Chytá formu', 'Malý mistr', 'Mistr hlavolamů', 'Expert na hádanky', 'Velmistr her'],
+  'ro': ['Începător', 'Primii pași', 'Se încălzește', 'Pe drumul cel bun', 'Minte sclipitoare', 'Expert în puzzle', 'Mare maestru'],
+  'fil': ['Baguhan', 'Unang hakbang', 'Nag-iinit na', 'Umuunlad na', 'Matalinong manlalaro', 'Dalubhasa sa palaisipan', 'Grandmaster']
 };
 
 /** 按语言取字符串：缺项退英文，再缺退中文 */

@@ -54,6 +54,8 @@ export interface HowTo {
   el?: string[];
   fi?: string[];
   cs?: string[];
+  ro?: string[];
+  fil?: string[];
 }
 
 /**
@@ -163,6 +165,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepněte na drahokam a potom na sousední – oba drahokamy si vymění místo.',
       'Po výměně zmizí tři nebo více drahokamů stejné barvy v řadě; každý odstraněný drahokam je +10 a čím delší řetěz, tím vyšší násobitel.',
       'Úroveň splníte, když získáte 600 bodů do 20 tahů (Střední).'
+    ],
+    ro: [
+      'Atingeți o bijuterie, apoi una vecină cu ea — cele două își schimbă locul.',
+      'După schimb, 3 sau mai multe de aceeași culoare aliniate în linie dreaptă dispar; fiecare bijuterie eliminată dă +10, iar cu cât sunt mai multe eliminări în lanț, cu atât multiplicatorul e mai mare.',
+      'Obțineți 600 de puncte în 20 de mutări (dificultate Normal) ca să treceți nivelul.'
+    ],
+    fil: [
+      'Pindutin ang isang hiyas, pagkatapos ang katabi nito — magpapalitan sila ng puwesto.',
+      'Pagkatapos ng palitan, 3 o higit pang magkakaparehong kulay na magkakasunod sa isang tuwid na linya ay nawawala; +10 bawat hiyas na nawala, at mas mataas ang multiplier kapag mas maraming sunud-sunod na pagwawala.',
+      'Makakuha ng 600 puntos sa loob ng 20 galaw (Normal) para makapasa.'
     ]
   },
   'g2048': {
@@ -268,6 +280,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Přejeďte prstem po desce ve čtyřech směrech – všechny číselné dlaždice se posunou najednou.',
       'Dvě dlaždice se stejným číslem se při srážce spojí do jedné a číslo se zdvojnásobí.',
       'Po každém platném tahu se do prázdného pole objeví náhodně 2 nebo 4.'
+    ],
+    ro: [
+      'Glisați în oricare din cele patru direcții pe tot tabelul — toate piesele numerotate se împing simultan în direcția respectivă.',
+      'Două piese cu același număr care se ciocnesc fuzionează într-una singură, iar numărul se dublează.',
+      'După fiecare mutare validă, într-o căsuță goală apare la întâmplare un 2 sau un 4.'
+    ],
+    fil: [
+      'I-slide ang buong board sa alinmang apat na direksyon — sabay-sabay na dumudulas ang lahat ng tile na may numero sa direksyong iyon.',
+      'Kapag nagbanggaan ang dalawang tile na may parehong numero, nagiging isa sila at dumodoble ang halaga.',
+      'Pagkatapos ng bawat valid na galaw, may random na lumilitaw na 2 o 4 sa isang bakanteng kahon.'
     ]
   },
   'breakout': {
@@ -372,6 +394,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Podržte prst na obrazovce a táhněte do stran – pálka následuje váš prst.',
       'Místo, kam míček na pálce dopadne, určuje úhel jeho odrazu.',
       'Vyhrajete, když odstraníte všech 40 cihel (5 řad × 8 sloupců); pokud míček spadne ke dnu, prohráváte.'
+    ],
+    ro: [
+      'Țineți degetul pe ecran și trageți lateral — paleta urmează degetul.',
+      'Locul în care bila lovește paleta decide unghiul în care revine.',
+      'Dărâmați toate cele 40 de cărămizi (5 rânduri × 8 coloane) ca să câștigați; dacă bila cade jos, pierdeți.'
+    ],
+    fil: [
+      'Pindutin nang tuloy at hilahin pahalang — sumusunod ang paddle sa daliri mo.',
+      'Ang bahagi ng paddle na tinamaan ng bola ang nagtatakda ng anggulo ng pagbalik nito.',
+      'Burahin ang lahat ng 40 brick (5 hilera × 8 kolum) para manalo; kapag nahulog ang bola sa ilalim, talo ka.'
     ]
   },
   'bubble_shooter': {
@@ -476,6 +508,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepněte na libovolný sloupec stěny bublin – bublina čekající dole vystoupí nahoru tímto sloupcem.',
       'Zastaví se pod nejspodnější bublinou v daném sloupci; pokud kolem místa dopadu sousedí alespoň 3 bubliny stejné barvy, všechny společně prasknou.',
       'Každá bublina je 10 bodů, navíc +50 za prasklou skupinu; pokud se vám vyčerpají výstřely, než stěnu vyčistíte, prohráváte.'
+    ],
+    ro: [
+      'Atingeți orice coloană a peretelui de bule — bula încărcată de jos urcă pe acea coloană.',
+      'Se oprește imediat sub cea mai de jos bulă; dacă în jurul locului de aterizare sunt 3 sau mai multe bule de aceeași culoare legate între ele, explodează împreună.',
+      'Fiecare bulă spartă valorează 10 puncte, iar un grup spart în plus +50; dacă se termină loviturile înainte de a goli peretele, pierdeți.'
+    ],
+    fil: [
+      'Pindutin ang kahit anong kolum ng pader ng bula — ang nakargang bula sa ibaba ay aakyat sa kolum na iyon.',
+      'Hihinto ito sa ilalim ng pinakamababang bula doon; kapag may 3 o higit pang magkakadikit na bula ng parehong kulay sa paligid ng bagsakan, sabay-sabay silang sumasabog.',
+      '10 puntos ang bawat sabog na bula, at dagdag na +50 kapag isang grupo ang sumabog; kapag naubos ang mga shot bago pa maalis ang lahat, talo ka.'
     ]
   },
   'compound_connect': {
@@ -580,6 +622,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Začněte v levém horním rohu a klepáním na sousední políčka prodlužujte čáru (jen nahoru, dolů, doleva nebo doprava z aktuálního konce).',
       'Pro dosažení cíle musí současně platit obě podmínky: součet čísel na cestě = cílové číslo a počet kroků ≤ limit.',
       'Klepnutím na koncové políčko se vrátíte o jeden krok zpět; v jednom kole můžete neuspět nejvýše 5krát.'
+    ],
+    ro: [
+      'Porniți din colțul din stânga sus și atingeți căsuțe vecine pentru a prelungi linia (doar sus, jos, stânga sau dreapta de la capătul actual).',
+      'Ca să ajungeți la final trebuie îndeplinite ambele condiții simultan: suma cifrelor de pe traseu = valoarea țintă, iar numărul de pași ≤ limita.',
+      'Atingeți din nou căsuța de la capăt pentru a da înapoi un pas; într-o rundă aveți cel mult 5 încercări eșuate.'
+    ],
+    fil: [
+      'Magsimula sa kaliwang sulok sa itaas at pindutin ang katabing kahon para pahabain ang linya (pataas, pababa, pakaliwa o pakanan lang mula sa kasalukuyang dulo).',
+      'Para makarating sa dulo, kailangang matugunan nang sabay ang dalawang kondisyon: ang kabuuan ng mga numero sa landas = target na halaga, at ang bilang ng galaw ≤ limitasyon.',
+      'Pindutin muli ang huling kahon para bumalik ng isang hakbang; hanggang 5 beses lang pwedeng mabigo sa isang round.'
     ]
   },
   'connect_four': {
@@ -684,6 +736,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepněte na libovolný sloupec – vaše 🔴 spadne na nejnižší volné místo v tomto sloupci.',
       'Poté počítač okamžitě odpoví 🟡; hrajete střídavě.',
       'Vyhrává ten, kdo první vytvoří čtyři v řadě (vodorovně, svisle i šikmo); pokud se deska zaplní bez čtyř v řadě, je to remíza, která se počítá jako vaše prohra.'
+    ],
+    ro: [
+      'Atingeți orice coloană, iar 🔴 al vostru cade în cel mai de jos loc liber de pe coloana respectivă.',
+      'Apoi calculatorul răspunde imediat cu un 🟡; jucați pe rând.',
+      'Câștigă cine aliniază primul patru piese (orizontal, vertical sau diagonal); dacă tabla se umple fără patru în linie, remiza contează ca înfrângere pentru voi.'
+    ],
+    fil: [
+      'Pindutin ang kahit anong kolum, at babagsak ang 🔴 mo sa pinakamababang bakanteng puwesto doon.',
+      'Pagkatapos, agad na sasagot ang kompyuter ng 🟡; magpapalitan kayo ng turno.',
+      'Ang unang makagawa ng apat na magkakasunod (pahalang, patayo o pahilis) ang panalo; kapag napuno ang board na wala pang apat, tabla ito at itinuturing na talo ka.'
     ]
   },
   'continuous_recognition': {
@@ -788,6 +850,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce se jeden po druhém objevují tvary; rozhodujete, zda se právě tento tvar už předtím objevil.',
       'Počet otázek a hranice pro úspěch se mění podle obtížnosti; úroveň splníte, když dosáhnete požadované úspěšnosti.',
       'Po šesti chybných odpovědích celkem prohráváte.'
+    ],
+    ro: [
+      'Pe ecran apar forme una după alta și trebuie să judecați dacă forma tocmai a apărut deja înainte.',
+      'Numărul de întrebări și pragul de trecere variază cu dificultatea; treceți nivelul dacă rata răspunsurilor corecte atinge pragul.',
+      'Dacă greșiți în total 6 întrebări, pierdeți.'
+    ],
+    fil: [
+      'Isa-isa na lumilitaw ang mga hugis sa screen, at kailangan mong husgahan kung nakita mo na ito kanina.',
+      'Nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap; makapapasa ka kapag naabot ang tamang porsyento ng sagot.',
+      'Kapag umabot sa 6 ang kabuuang maling sagot, talo ka.'
     ]
   },
   'doodle_jump': {
@@ -892,6 +964,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Když dopadnete na plošinu, automaticky se odrazíte nahoru – žádné tlačítko skoku není.',
       'Pomocí tlačítek ◀ ▶ na obrazovce se posouvejte do stran a hledejte další plošinu.',
       'Úroveň splníte, když vystoupáte do výšky označené GOAL; pokud vypadnete ze spodní části obrazovky, hra končí.'
+    ],
+    ro: [
+      'Când aterizați pe o platformă, săriți automat în sus — nu trebuie să apăsați pentru săritură.',
+      'Folosiți butoanele ◀ ▶ de pe ecran pentru a vă deplasa stânga-dreapta și a ajunge la următoarea platformă.',
+      'Ajungeți la înălțimea marcată GOAL ca să treceți nivelul; dacă cădeți în afara ecranului, jocul se termină.'
+    ],
+    fil: [
+      'Kapag nakatapak ka sa platform, automatic kang tumatalbog pataas — hindi na kailangang pindutin ang pagtalon.',
+      'Gamitin ang ◀ ▶ na button sa screen para gumalaw pakaliwa o pakanan at hanapin ang susunod na platform.',
+      'Umakyat hanggang sa taas na may markang GOAL para makapasa; kapag nahulog ka sa ilalim ng screen, tapos na.'
     ]
   },
   'block_escape': {
@@ -996,6 +1078,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve klepnutím vyberte blok a poté ho posuňte o jedno pole jeho vlastním směrem pomocí ← ↑ ↓ → (auto se pohybuje pouze podélně).',
       'Cílem je přesunout 🚗 k východu na pravém okraji.',
       'Pokud je tahů příliš mnoho, můžete začít znovu; kolo ukončí i vzdání se.'
+    ],
+    ro: [
+      'Atingeți mai întâi un bloc pentru a-l selecta, apoi folosiți ← ↑ ↓ → pentru a-l împinge cu o căsuță pe direcția lui (mașina se mișcă doar pe lungimea ei).',
+      'Scopul este să scoateți 🚗 prin ieșirea din partea dreaptă.',
+      'Dacă ați făcut prea multe mutări, puteți reîncepe direct; și „Renunț” încheie runda.'
+    ],
+    fil: [
+      'Pindutin muna ang isang block para piliin ito, pagkatapos gamitin ang ← ↑ ↓ → para itulak ito ng isang kahon sa sariling direksyon (ang kotse ay gumagalaw lamang pahaba).',
+      'Ang layunin ay ilabas ang 🚗 sa exit sa pinakakanang bahagi.',
+      'Kapag masyadong marami na ang galaw, maaari kang magsimula muli; ang \'Sumuko\' ay nagtatapos din sa round na ito.'
     ]
   },
   'continuous_paired_associate': {
@@ -1100,6 +1192,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve si prohlédněte dvojice této úrovně (Střední: 4 dvojice; levá a pravá strana k sobě patří), zapamatujte si je a klepnutím na tlačítko Zapamatováno začněte odpovídat.',
       'Poté přijde počet otázek podle úrovně (Střední: 8): zobrazí se vám levá položka a ze 4 pravých možností vyberete tu, která k ní byla přiřazená.',
       'Při třech chybných odpovědích během hry selžete; když zodpovíte všechny otázky úrovně (Střední: 8), úroveň splníte.'
+    ],
+    ro: [
+      'Mai întâi vedeți perechile acestei etape (4 pe Normal; fiecare element din stânga corespunde unuia din dreapta); memorați-le, apoi atingeți „Am reținut” pentru a începe.',
+      'Apoi urmează întrebările etapei (8 pe Normal): vi se arată elementul din stânga și trebuie să alegeți perechea lui dintre cele 4 elemente din dreapta.',
+      'Dacă greșiți 3 întrebări pe parcurs, eșuați; dacă răspundeți la toate întrebările etapei (8 pe Normal), treceți nivelul.'
+    ],
+    fil: [
+      'Tingnan muna ang mga pares sa antas na ito (4 sa Normal; bawat item sa kaliwa ay may katapat sa kanan); kabisaduhin ang mga ito, pagkatapos pindutin ang \'Nakuha ko na\' para magsimula.',
+      'Pagkatapos, sunud-sunod na lalabas ang mga tanong sa antas na ito (8 sa Normal): ipapakita ang item sa kaliwa at pipiliin mo ang katapat nito mula sa 4 na item sa kanan.',
+      'Kapag umabot sa 3 ang maling sagot sa kalagitnaan, mabibigo ka; kapag natapos ang lahat ng tanong sa antas na ito (8 sa Normal), pasado ka.'
     ]
   },
   'double_trouble': {
@@ -1204,6 +1306,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na jedné obrazovce jsou současně dva úkoly: vlevo se počítá a vpravo se poznávají barvy.',
       'V barevném úkolu se zobrazí slovo, jehož význam neodpovídá barvě (např. červená napsaná zeleným inkoustem) – klepněte na barvu inkoustu, ne na slovo.',
       'Kolo se počítá jen při obou správných odpovědích; 3 chyby vás připraví o všechny životy a přežití 8 kol úroveň splní.'
+    ],
+    ro: [
+      'Pe un ecran apar simultan două sarcini: în stânga aritmetică, în dreapta recunoașterea culorilor.',
+      'La sarcina de culoare primiți un cuvânt a cărui semnificație nu se potrivește cu culoarea (de exemplu „roșu” scris cu cerneală verde); trebuie să atingeți culoarea cernelii, nu cuvântul.',
+      'O rundă se consideră trecută doar dacă ambele răspunsuri sunt corecte; 3 greșeli vă consumă toate viețile, iar dacă rezistați 8 runde treceți nivelul.'
+    ],
+    fil: [
+      'Sabay na lumilitaw ang dalawang gawain sa isang screen: arithmetic sa kaliwa, pagkilala sa kulay sa kanan.',
+      'Sa gawain sa kulay, may salitang ang kahulugan ay hindi tugma sa kulay nito (halimbawa, ang \'pula\' ay nakasulat sa berdeng tinta) — ang kulay ng tinta ang dapat pindutin, hindi ang salita.',
+      'Kailangang tama ang dalawa para makapasa sa bawat round; kapag 3 beses kang nagkamali, maubos ang lahat ng buhay mo, at kapag nakalampas ka sa 8 round, pasado ka.'
     ]
   },
   'dual_mirror': {
@@ -1308,6 +1420,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dvě světelné desky 4×4; jedno klepnutí překlopí políčko na obou deskách, a to na zrcadlově odpovídajících pozicích.',
       'Klepnutím na políčko (řádek, sloupec) na levé desce překlopíte toto políčko na levé desce i jeho zrcadlový protějšek na pravé desce; u pravé desky to platí stejně.',
       'Cílem je zhasnout všechna světla na obou deskách; pokud se vám to nepodaří před vyčerpáním tahů, prohráváte.'
+    ],
+    ro: [
+      'Două panouri de lumini 4×4; o atingere inversează simultan câte o celulă de pe ambele panouri, în poziții oglindite stânga-dreapta.',
+      'Dacă atingeți (rând, coloană) pe panoul din stânga, se inversează simultan acea celulă și celula oglindită din panoul din dreapta; la fel și pentru panoul din dreapta.',
+      'Scopul este să stingeți toate luminile de pe ambele panouri; dacă se termină mutările înainte de asta, pierdeți.'
+    ],
+    fil: [
+      'Dalawang 4×4 na board ng ilaw; ang isang tap ay nagbabaligtad ng isang cell sa dalawang board nang sabay, sa magka-mirror na posisyon.',
+      'Kapag pinindot ang (hilera, kolum) sa kaliwang board, sabay na nagbabaligtad ang cell na iyon at ang mirror nito sa kanang board; ganito rin kapag pinindot ang kanang board.',
+      'Ang layunin ay patayin lahat ng ilaw sa dalawang board; kapag naubos ang mga galaw bago ito mangyari, talo ka.'
     ]
   },
   'flappy': {
@@ -1412,6 +1534,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Každé klepnutí dodá impuls nahoru; když neklepete, neustále padáte dolů.',
       'Prolétávejte trubkami; dotyk trubky nebo země hru ukončí.',
       'Úroveň splníte, když proletíte požadovaný počet trubek.'
+    ],
+    ro: [
+      'Fiecare atingere dă un impuls în sus; dacă nu atingeți, cădeți continuu.',
+      'Treceți prin țevi una câte una; dacă atingeți o țeavă sau pământul, jocul se termină.',
+      'Treceți prin numărul necesar de țevi pentru a încheia nivelul.'
+    ],
+    fil: [
+      'Ang bawat tap ay nagbibigay ng tulak pataas; kapag hindi pumindot, tuloy-tuloy kang bumabagsak.',
+      'Lumipad sa mga tubo; kapag tumama ka sa tubo o sa lupa, tapos na ang laro.',
+      'Makalampas sa itinakdang bilang ng mga tubo para makapasa.'
     ]
   },
   'freecell': {
@@ -1516,6 +1648,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dvě barvy, v každé A až 8, celkem 16 karet; domovská místa v pravém horním rohu přijímají karty v pořadí A→8.',
       'Ve sloupci lze na kartu položit jen kartu přesně o jednu hodnotu nižší (černá a červená se přirozeně střídají); 4 volná pole pojmou vždy 1 kartu.',
       'Úroveň splníte, když všechny karty obou barev dojdou domů; pokud už není možné táhnout, prohráváte.'
+    ],
+    ro: [
+      'Două semințe, fiecare cu A~8, în total 16 cărți; spațiile „casă” din dreapta sus strâng cărțile în ordinea A→8.',
+      'Într-o coloană se poate pune doar o carte peste una cu exact un rang mai mare (negru și roșu alternează natural); cele 4 celule libere pot păstra câte o carte fiecare.',
+      'Treceți nivelul când ambele semințe sunt complet la casă; dacă nu mai există nicio mutare, pierdeți.'
+    ],
+    fil: [
+      'Dalawang suit, A~8 bawat isa, 16 na baraha lahat; kinokolekta ng mga \'home\' slot sa kanang itaas ang mga baraha sa ayos A→8.',
+      'Sa isang kolum, maaari lamang ipatong ang baraha sa eksaktong isang ranggo lang na mas mataas (natural na nagpapalitan ang itim at pula); ang 4 na libreng cell ay may tig-isang baraha.',
+      'Kapag nakauwi na ang lahat ng baraha ng dalawang suit, pasado ka; kapag wala nang galaw na posible, talo ka.'
     ]
   },
   'reflex_tap': {
@@ -1620,6 +1762,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Jakmile se na obrazovce rozsvítí tečka, okamžitě na ni klepněte.',
       'Počet opakování závisí na obtížnosti (6 / 8 / 10); měří se vaše průměrná reakční doba a nejrychlejší pokus.',
       'Úroveň splníte s průměrnou reakcí pod 550 ms a nejvýše 2 kliknutími mimo cíl.'
+    ],
+    ro: [
+      'De îndată ce se aprinde un punct pe ecran, atingeți-l imediat.',
+      'Numărul de încercări depinde de dificultate (6 / 8 / 10); se calculează timpul mediu de reacție și cel mai rapid.',
+      'Treceți nivelul cu o reacție medie sub 550 ms și cel mult 2 ratări.'
+    ],
+    fil: [
+      'Kapag may luminang tuldok sa screen, pindutin agad ito.',
+      'Depende sa antas ng hirap ang bilang (6 / 8 / 10); kinukuwenta ang average na oras ng reaksyon at ang pinakamabilis.',
+      'Pasado ka kapag ang average na reaksyon ay mas mababa sa 550 ms at hindi hihigit sa 2 ang maling pindot.'
     ]
   },
   'choice_reaction_time': {
@@ -1724,6 +1876,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Jakmile se objeví číslo, ihned rozhodněte, zda je liché, nebo sudé, a stiskněte Liché nebo Sudé.',
       'Počet otázek se mění podle obtížnosti; měří se vaše průměrná reakční doba.',
       'Úroveň splníte s průměrem pod 900 ms a nejvýše 1 chybnou odpovědí.'
+    ],
+    ro: [
+      'De îndată ce apare un număr, stabiliți imediat dacă este par sau impar și apăsați „Impar” sau „Par”.',
+      'Numărul de întrebări variază cu dificultatea; se calculează timpul mediu de reacție.',
+      'Treceți nivelul cu o medie sub 900 ms și cel mult un răspuns greșit.'
+    ],
+    fil: [
+      'Kapag may lumitaw na numero, agad na husgahan kung odd o even ito at pindutin ang \'Odd\' o \'Even\'.',
+      'Nagbabago ang bilang ng tanong ayon sa antas ng hirap; kinukuwenta ang iyong average na oras ng reaksyon.',
+      'Pasado ka kapag mas mababa sa 900 ms ang average at hindi hihigit sa 1 ang maling sagot.'
     ]
   },
   'odd_even_flash': {
@@ -1828,6 +1990,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Číslo na obrazovce blikne a zmizí; rozhodujete, zda bylo liché, nebo sudé.',
       'Doba bliknutí se stále zkracuje, takže pozdější kola jsou hůře vidět.',
       'Střední: celkem 18 otázek, alespoň 13 správných odpovědí úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Un număr apare pentru o clipă pe ecran și dispare; trebuie să stabiliți dacă era par sau impar.',
+      'Timpul de afișare devine tot mai scurt, așa că rundele de la final sunt tot mai greu de prins.',
+      'Normal: în total 18 întrebări, treceți nivelul cu cel puțin 13 răspunsuri corecte; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May numero na sumisilay at nawawala sa screen; kailangan mong husgahan kung odd o even ito.',
+      'Palipas ng palipas ng oras, bumababa ang tagal ng silay, kaya mas mahirap makita ang mga tanong sa huli.',
+      'Normal: 18 tanong sa kabuuan, pasado ka kapag 13 o higit pa ang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'go_no_go': {
@@ -1931,6 +2103,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Když se objeví zelené světlo, hned klepněte; když se objeví červené, zdržte se a neklepejte.',
       'Klepnutí na červenou je falešný poplach a odečítá body.',
       'Střední: úroveň splníte s alespoň 17 správnými z 20 pokusů a nejvýše 1 falešným poplachem; počet pokusů a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Când apare lumina verde, atingeți repede; când apare cea roșie, opriți-vă și nu atingeți.',
+      'Atingerea pe roșu este o alarmă falsă și vă scade punctajul.',
+      'Normal: treceți nivelul cu cel puțin 17 răspunsuri corecte din 20 de probe și cel mult o alarmă falsă; numărul de probe și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Kapag berdeng ilaw ang lumitaw, pindutin agad; kapag pula ang lumitaw, pigilin ang sarili at huwag pindutin.',
+      'Ang pagpindot sa pulang ilaw ay isang maling pindot (false alarm) at may bawas sa puntos.',
+      'Normal: pasado ka kapag 17 o higit pang tama sa 20 trial at hindi hihigit sa 1 ang false alarm; nagbabago ang bilang ng trial at pass line ayon sa antas ng hirap.'
     ]
   },
   'stop_signal': {
@@ -2034,6 +2216,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Většina kol znamená jeď – jakmile to uvidíte, hned klepněte.',
       'Občas se rozsvítí červený signál; stisknutí v tu chvíli je chyba.',
       'Počet kol a hranice pro úspěch se mění podle obtížnosti (8/12/16 kol, zhruba 70 %) a úroveň splníte s průměrnou reakcí na jeď pod 800 ms.'
+    ],
+    ro: [
+      'Majoritatea rundelor sunt „du-te” — atingeți imediat ce vedeți semnalul.',
+      'Din când în când apare un semnal roșu de oprire; dacă apăsați atunci, este o greșeală.',
+      'Numărul de runde și pragul variază cu dificultatea (8/12/16 runde, aproximativ 70%), și trebuie o reacție medie la semnalul „du-te” sub 800 ms pentru a trece nivelul.'
+    ],
+    fil: [
+      'Karamihan ng round ay \'go\' — pindutin agad kapag nakita mo.',
+      'Paminsan-minsan ay may pulang stop signal; kapag pumindot ka noon, mali ito.',
+      'Nagbabago ang bilang ng round at pass line ayon sa antas ng hirap (8/12/16 round, mga 70%), at kailangang mas mababa sa 800 ms ang average na reaksyon sa \'go\' para makapasa.'
     ]
   },
   'vigilance_task': {
@@ -2137,6 +2329,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Symboly se objevují jeden po druhém; stiskněte tlačítko jen tehdy, když uvidíte ◆.',
       'U jiných symbolů se musíte zdržet – klepnutí je falešný poplach.',
       'Úroveň splníte s dostatkem zásahů a málo falešnými poplachy (počet podnětů a hranice pro úspěch se mění podle obtížnosti).'
+    ],
+    ro: [
+      'Simbolurile apar unul după altul; apăsați butonul doar când vedeți ◆.',
+      'La orice alt simbol trebuie să vă abțineți — dacă apăsați, este o alarmă falsă.',
+      'Treceți nivelul cu suficiente loviri și puține alarme false (numărul de stimuli și pragul variază cu dificultatea).'
+    ],
+    fil: [
+      'Isa-isa na sumisilay ang mga simbolo; pindutin lang ang button kapag nakita mo ang ◆.',
+      'Sa ibang simbolo, kailangang pigilin ang sarili — kapag pumindot ka, false alarm iyon.',
+      'Pasado ka kapag sapat ang tama at kakaunti ang false alarm (nagbabago ang bilang ng stimulus at pass line ayon sa antas ng hirap).'
     ]
   },
   'stroop_test': {
@@ -2240,6 +2442,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je slovo označující barvu, ale vytištěné jinou barvou (například slovo červená zeleně).',
       'Odpovíte barvou inkoustu, ne tím, co je napsáno.',
       'Střední: z 12 otázek alespoň 10 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Pe ecran apare un cuvânt de culoare, dar tipărit în altă culoare (de exemplu cuvântul „roșu” tipărit în verde).',
+      'Răspunsul este culoarea cernelii, nu ce scrie cuvântul.',
+      'Normal: treceți nivelul cu cel puțin 10 răspunsuri corecte din 12 întrebări; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May salitang kulay sa screen na nakasulat sa ibang kulay (halimbawa, ang salitang \'pula\' ay nakasulat sa berde).',
+      'Ang kulay ng tinta ang sagot, hindi ang nakasulat na salita.',
+      'Normal: pasado ka kapag 10 o higit pang tama sa 12 tanong; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'reverse_stroop': {
@@ -2343,6 +2555,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Stejný typ slov, kde význam a barva inkoustu nesouhlasí, ale tentokrát obráceně.',
       'Odpovíte tím, co slovo říká, ne barvou inkoustu.',
       'Střední: úroveň splníte s alespoň 10 správnými z 12 otázek a průměrnou reakční dobou pod 1800 ms; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Tot un cuvânt cu semnificația și culoarea cernelii nepotrivite, dar de data aceasta invers.',
+      'Răspunsul este ce scrie cuvântul, nu culoarea cernelii.',
+      'Normal: treceți nivelul cu cel puțin 10 răspunsuri corecte din 12 întrebări și o reacție medie sub 1800 ms; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Parehong uri ng salita na hindi tugma ang kahulugan at kulay ng tinta, ngunit baligtad naman ngayon.',
+      'Ang nakasulat na salita ang sagot, hindi ang kulay ng tinta.',
+      'Normal: pasado ka kapag 10 o higit pang tama sa 12 tanong at mas mababa sa 1800 ms ang average na reaksyon; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'stroop_number_size': {
@@ -2446,6 +2668,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Objeví se číslo, ale jeho velikost písma je záměrně zavádějící (malé hodnoty velké, velké hodnoty malé).',
       'Dívejte se jen na samotné číslo – je větší, nebo menší než 5?',
       'Střední: z 12 otázek alespoň 10 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Apare o cifră, dar mărimea ei de font vă induce în eroare intenționat (cifrele mici sunt scrise mare, cele mari sunt scrise mic).',
+      'Uitați-vă doar la cifră — este mai mare sau mai mică decât 5?',
+      'Normal: treceți nivelul cu cel puțin 10 răspunsuri corecte din 12 întrebări; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May lumilitaw na numero, ngunit sadyang nakakalito ang laki ng font nito (maliit ang numero pero malaki ang font, malaki ang numero pero maliit ang font).',
+      'Tingnan lang ang numero mismo — mas malaki ba o mas maliit ito kaysa sa 5?',
+      'Normal: pasado ka kapag 10 o higit pang tama sa 12 tanong; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'color_word_match_up': {
@@ -2549,6 +2781,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Stroopovské posuzování významu slova proti barvě inkoustu; otázka se střídavě ptá na obojí.',
       'Pozorně si přečtěte, zda se ptá na slovo, nebo na barvu inkoustu, a teprve potom vybírejte.',
       'Počet otázek a hranice pro úspěch se mění podle obtížnosti; po 6 chybách prohráváte.'
+    ],
+    ro: [
+      'Judecată în stil Stroop între semnificația cuvântului și culoarea cernelii; cele două tipuri de întrebări alternează.',
+      'Citiți cu atenție dacă întrebarea se referă la cuvânt sau la culoarea cernelii, apoi alegeți.',
+      'Numărul de întrebări și pragul variază cu dificultatea; dacă greșiți 6 întrebări, pierdeți.'
+    ],
+    fil: [
+      'Paghuhusga sa istilong Stroop sa pagitan ng kahulugan ng salita at kulay ng tinta; nagpapalitan ang dalawang uri ng tanong.',
+      'Tingnang mabuti kung ang tanong ay tungkol sa salita o sa kulay ng tinta, bago piliin ang sagot.',
+      'Nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap; kapag umabot sa 6 ang mali, talo ka.'
     ]
   },
   'dynamic_salience': {
@@ -2653,6 +2895,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Jeden ze čtverců na obrazovce se rozsvítí – klepněte na něj a získáte body.',
       'Poté, co na něj kliknete, přesune se na jiné místo a znovu se rozsvítí.',
       'Úroveň splníte s dostatkem zásahů (časový limit a cílový počet se mění podle obtížnosti); chybná kliknutí neubírají čas, ale počítají se.'
+    ],
+    ro: [
+      'Dintre pătratele de pe ecran, unul se aprinde; atingeți-l ca să punctați.',
+      'După ce îl atingeți, se mută singur în alt loc și se aprinde din nou.',
+      'Treceți nivelul cu suficiente loviri (limita de timp și numărul țintă variază cu dificultatea); atingerile greșite nu scad timpul, dar sunt numărate.'
+    ],
+    fil: [
+      'Sa mga kahon sa screen, may isang lumiliwanag — pindutin ito para makapuntos.',
+      'Pagkapindot, lilipat ito sa ibang puwesto at muling liliwanag.',
+      'Pasado ka kapag sapat na ang tama (nagbabago ang time limit at target na bilang ayon sa antas ng hirap); ang maling pindot ay hindi bawas sa oras, ngunit binibilang.'
     ]
   },
   'blink_detector': {
@@ -2757,6 +3009,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Oči na obrazovce občas rychle mrknou (asi 0,2 sekundy).',
       'Jakmile uvidíte mrknutí, hned stiskněte tlačítko; když mrknutí není, neklepejte.',
       'Úroveň splníte s alespoň 6 zásahy z 10 mrknutí a nejvýše 3 falešnými poplachy.'
+    ],
+    ro: [
+      'Ochii de pe ecran clipesc uneori foarte repede (aproximativ 0,2 secunde).',
+      'Când vedeți o clipire, apăsați imediat butonul; dacă nu clipește, nu apăsați.',
+      'Treceți nivelul cu cel puțin 6 loviri din 10 clipiri și cel mult 3 alarme false.'
+    ],
+    fil: [
+      'Paminsan-minsan ay mabilis na kumukurap ang mga mata sa screen (mga 0.2 segundo).',
+      'Kapag nakakita ka ng kurap, pindutin agad ang button; kapag hindi kumukurap, huwag pindutin.',
+      'Pasado ka kapag 6 o higit pang tama sa 10 kurap at hindi hihigit sa 3 ang false alarm.'
     ]
   },
   'focus_tunnel': {
@@ -2861,6 +3123,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na tmavé desce 5×5 svítí jen políčka v okruhu centrálního tunelu a cíl 🎯 je vždy uvnitř osvětlené oblasti.',
       'Pokaždé, když cíl najdete, tunel se zúží o jeden kruh a okolní rušivé prvky jsou stále tmavší.',
       'Najděte 6 cílů a úroveň splníte; 3 chybná kliknutí znamenají neúspěch.'
+    ],
+    ro: [
+      'Pe un teren întunecat de 5×5, doar celulele din raza „tunelului” central sunt luminate, iar ținta 🎯 se ascunde mereu în zona luminată.',
+      'De fiecare dată când găsiți ținta, tunelul se îngustează cu un inel, iar elementele care distrag atenția din jur devin tot mai stinse.',
+      'Găsiți 6 ținte ca să treceți nivelul; la 3 atingeri greșite eșuați.'
+    ],
+    fil: [
+      'Sa 5×5 na madilim na board, ang mga cell lang sa loob ng radius ng gitnang \'tunnel\' ang maliwanag, at laging nasa maliwanag na bahagi ang target na 🎯.',
+      'Sa bawat paghahanap mo rito, lumiliit ng isang singsing ang tunnel, at lalong dumidilim ang mga distractor sa paligid.',
+      'Maghanap ng 6 na target para makapasa; kapag 3 beses kang nagkamali ng pindot, mabibigo ka.'
     ]
   },
   'spatial_conflict': {
@@ -2965,6 +3237,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Směr, text a poloha šipky si navzájem odporují (například text říká vlevo, šipka ukazuje doprava a je nahoře).',
       'Řiďte se jen skutečným směrem šipky a nehleďte na její text.',
       'Střední: z 12 otázek alespoň 9 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Săgeata vă încurcă în trei feluri simultan: direcția spre care arată, textul ei și poziția ei (de exemplu scrie stânga, arată spre dreapta și stă sus).',
+      'Urmați doar direcția reală în care arată săgeata, ignorați textul scris pe ea.',
+      'Normal: treceți nivelul cu cel puțin 9 răspunsuri corecte din 12 întrebări; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Nakakalito ang palaso sa tatlong paraan nang sabay: ang direksyong tinuturo, ang nakasulat na salita, at ang posisyon nito (halimbawa, nakasulat na kaliwa, ngunit nakaturo sa kanan, at nasa itaas).',
+      'Sundin lang ang aktwal na direksyong tinuturo ng palaso, huwag pansinin ang nakasulat.',
+      'Normal: pasado ka kapag 9 o higit pang tama sa 12 tanong; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'typoglycemia_decoder': {
@@ -3069,6 +3351,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Z každého slova zůstane první a poslední písmeno, prostředek je zamíchaný (např. tihs).',
       'Podle jazykového citu přečtěte celou větu a poté z možností vyberte tu správnou.',
       'Střední: ze 6 vět alespoň 4 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Fiecare cuvânt păstrează doar prima și ultima literă, iar literele din mijloc sunt amestecate (de exemplu tihs).',
+      'Citiți propoziția după cum sună, apoi alegeți varianta corectă dintre opțiuni.',
+      'Normal: treceți nivelul dacă citiți corect cel puțin 4 propoziții din 6; numărul de propoziții și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Ang bawat salita ay may natitirang unang at huling titik lamang, at magulo ang mga titik sa gitna (tulad ng tihs).',
+      'Basahin ang buong pangungusap sa pamamagitan ng pakiramdam sa wika, pagkatapos piliin ang tamang pangungusap mula sa mga opsyon.',
+      'Normal: pasado ka kapag 4 o higit pang pangungusap ang nabasa nang tama sa 6; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'homophone_hunt': {
@@ -3173,6 +3465,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete zvukovou nápovědu (např. /aɪ/) a ze čtyř slov vyberete to, které zní stejně.',
       'Ve stejné otázce jsou přimíchaná slova s podobným pravopisem, ale jinou výslovností.',
       'Úroveň splníte s dostatkem správných odpovědí (počet otázek a časový limit se mění podle obtížnosti); chybné kliknutí stojí 2 sekundy.'
+    ],
+    ro: [
+      'Vi se dă un indiciu de pronunție (de exemplu /aɪ/) și trebuie să alegeți din patru cuvinte pe cel care sună la fel.',
+      'În aceeași întrebare sunt amestecate cuvinte cu scriere asemănătoare, dar cu pronunție diferită.',
+      'Treceți nivelul cu suficiente răspunsuri corecte (numărul de întrebări și limita de timp variază cu dificultatea); o atingere greșită vă costă 2 secunde.'
+    ],
+    fil: [
+      'Bibigyan ka ng babala sa bigkas (halimbawa /aɪ/), at pipiliin mo mula sa apat na salita ang may parehong tunog.',
+      'May halo sa parehong tanong na mga salitang magkatulad ang baybay ngunit iba ang bigkas.',
+      'Pasado ka kapag sapat ang tamang sagot (nagbabago ang bilang ng tanong at time limit ayon sa antas ng hirap); may parusang 2 segundo ang maling pindot.'
     ]
   },
   'math_guess': {
@@ -3277,6 +3579,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tajné číslo je mezi 1 a 100 a máte 7 pokusů.',
       'Po každém tipu se dozvíte, zda je číslo větší, nebo menší – zužujte rozsah jako při binárním hledání.',
       'Uhodněte číslo do 7 pokusů a úroveň splníte; po vyčerpání pokusů selžete.'
+    ],
+    ro: [
+      'Numărul secret este între 1 și 100 și aveți 7 încercări.',
+      'După fiecare încercare vi se spune dacă ați nimerit prea mare sau prea mic — îngustați intervalul ca la căutarea binară.',
+      'Găsiți numărul în 7 încercări ca să treceți nivelul; dacă se termină încercările, eșuați.'
+    ],
+    fil: [
+      'May lihim na numero sa pagitan ng 1 at 100, at may 7 pagkakataon ka.',
+      'Pagkatapos ng bawat hula, sasabihin kung masyadong mataas o masyadong mababa — paliitin ang saklaw gamit ang binary search.',
+      'Hulaan ito sa loob ng 7 pagsubok para makapasa; kapag naubos ang pagkakataon, mabibigo ka.'
     ]
   },
   'quick_math': {
@@ -3381,6 +3693,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Časově limitované rychlé počítání z hlavy, otázka za otázkou (časový limit se mění podle obtížnosti).',
       'Správná odpověď přidává body, chybná ubírá čas – čím rychleji jedete, tím výše stoupáte.',
       'Získejte 100 bodů a úroveň splníte.'
+    ],
+    ro: [
+      'Calcul mintal rapid contra cronometru, o întrebare după alta (limita de timp variază cu dificultatea).',
+      'Răspunsurile corecte aduc puncte, cele greșite scad din timp; cu cât mergeți mai repede, cu atât urcați mai sus.',
+      'Ajungeți la 100 de puncte ca să treceți nivelul.'
+    ],
+    fil: [
+      'Mabilisang mental na aritmetika laban sa orasan, sunud-sunod na tanong (nagbabago ang time limit ayon sa antas ng hirap).',
+      'May puntos ang tamang sagot, may bawas sa oras ang mali — mas mabilis ka, mas mataas ang puntos.',
+      'Umabot ng 100 puntos para makapasa.'
     ]
   },
   'target_number': {
@@ -3485,6 +3807,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete tři čísla a cílovou hodnotu a dole 4 výrazy.',
       'Vyberte výraz, jehož výsledek je přesně cílové číslo.',
       'Střední: ze 6 otázek alespoň 5 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Primiți trei numere și o valoare țintă, iar dedesubt sunt 4 expresii.',
+      'Alegeți expresia al cărei rezultat este exact valoarea țintă.',
+      'Normal: treceți nivelul cu cel puțin 5 răspunsuri corecte din 6; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Bibigyan ka ng tatlong numero at isang target na halaga, at may 4 na ekspresyon sa ibaba.',
+      'Piliin ang ekspresyong ang resulta ay eksaktong katumbas ng target.',
+      'Normal: pasado ka kapag 5 o higit pang tama sa 6; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'missing_operator': {
@@ -3589,6 +3921,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V rovnici chybí jeden z operatorů + − × ÷ – vyberte ten, díky kterému bude rovnice platit.',
       'Odpovídejte v časovém limitu – čím rychleji, tím více otázek stihnete (časový limit se mění podle obtížnosti).',
       'Úroveň splníte s dostatkem správných odpovědí (počet otázek a časový limit se mění podle obtížnosti); když čas dojde na nulu, selžete.'
+    ],
+    ro: [
+      'Dintr-o egalitate lipsește unul dintre + − × ÷; alegeți-l pe cel care o face adevărată.',
+      'Răspundeți contra cronometru — cu cât răspundeți mai repede, cu atât vedeți mai multe întrebări (limita de timp variază cu dificultatea).',
+      'Treceți nivelul cu suficiente răspunsuri corecte (numărul de întrebări și limita de timp variază cu dificultatea); când timpul ajunge la zero, eșuați.'
+    ],
+    fil: [
+      'May kulang na isa sa + − × ÷ sa isang equation — piliin ang gagawa nitong tama.',
+      'Sumagot laban sa orasan — mas mabilis kang sumagot, mas maraming tanong ang makikita mo (nagbabago ang time limit ayon sa antas ng hirap).',
+      'Pasado ka kapag sapat ang tamang sagot (nagbabago ang bilang ng tanong at time limit ayon sa antas ng hirap); kapag umabot sa zero ang oras, mabibigo ka.'
     ]
   },
   'digit_span_reverse': {
@@ -3693,6 +4035,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Číslice blikají jedna po druhé; poté je z paměti naklepejte v opačném pořadí (1 2 3 znamená 3 2 1).',
       'Počet kol se mění podle obtížnosti (Střední: 6 kol); každá dvě kola přibude jedna číslice.',
       'Střední: alespoň 5 správných kol úroveň splní; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Cifrele apar una câte una, apoi trebuie să le atingeți din memorie în ordine inversă (1 2 3 devine 3 2 1).',
+      'Numărul de runde variază cu dificultatea (6 pe Normal), iar la fiecare două runde se adaugă o cifră.',
+      'Normal: treceți nivelul cu cel puțin 5 runde corecte; numărul de runde și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Isa-isang sumisilay ang mga digit, pagkatapos ay pindutin muli ang mga ito nang baliktad mula sa memorya (ang 1 2 3 ay nagiging 3 2 1).',
+      'Nagbabago ang bilang ng round ayon sa antas ng hirap (6 sa Normal), at may dagdag na isang digit bawat dalawang round.',
+      'Normal: pasado ka kapag 5 o higit pang round ang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'probe_digit_span': {
@@ -3797,6 +4149,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Číslice blikají jedna po druhé a poté se zeptá, která číslice byla na k-tém místě.',
       'Odpovězte na klávesnici na obrazovce; správná odpověď přidá další číslici a pokračuje se.',
       'Maximální počet číslic se mění podle obtížnosti (Střední: 8 číslic); jedna chybná odpověď během hry ukončí pokus.'
+    ],
+    ro: [
+      'Cifrele apar pe rând; după ce dispar, sunteți întrebat „care a fost a k-a cifră?”',
+      'Tastați răspunsul pe tastatura de pe ecran; un răspuns corect adaugă încă o cifră și jocul continuă.',
+      'Limita de cifre variază cu dificultatea (8 pe Normal); un singur răspuns greșit încheie runda.'
+    ],
+    fil: [
+      'Isa-isang sumisilay ang mga digit; pagkatapos mawala, tatanungin ka kung \'ano ang k-th digit?\'',
+      'I-type ang sagot gamit ang keypad sa screen — kapag tama, may dagdag na isang digit at magpapatuloy.',
+      'Nagbabago ang pinakamataas na bilang ng digit ayon sa antas ng hirap (8 sa Normal); isang maling sagot lang ay tapos na.'
     ]
   },
   'shell_game': {
@@ -3901,6 +4263,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve se dobře podívejte, pod kterou miskou je míček.',
       'Poté se misky začnou míchat; až se zastaví, klepněte na místo, kde je míček.',
       'Úroveň splníte, když uhodnete správně všechna kola dané obtížnosti v řadě (4 / 5 / 7); každé splněné kolo přidá 2 další míchání.'
+    ],
+    ro: [
+      'Urmăriți cu atenție sub care pahar este mingea.',
+      'Apoi paharele se amestecă; când se opresc, atingeți locul unde este mingea.',
+      'Treceți nivelul dacă nimeriți consecutiv numărul de runde al dificultății (4 / 5 / 7), iar la fiecare rundă trecută se adaugă 2 amestecări.'
+    ],
+    fil: [
+      'Tingnan munang mabuti kung saang tasa nakapuwesto ang bola.',
+      'Pagkatapos, magpapalitan ng puwesto ang mga tasa; kapag tumigil na, pindutin kung nasaan ang bola.',
+      'Pasado ka kapag sunud-sunod na natumbok ang bilang ng round sa antas na ito (4 / 5 / 7), at may dagdag na 2 shuffle sa bawat round na malalampasan.'
     ]
   },
   'orbit_tap': {
@@ -4005,6 +4377,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na kruhové dráze je 12 bodů a cíl 🛰️ každých 1,1 sekundy přeskočí jinam.',
       'Každý zásah je +1 a minutí se počítají.',
       'Úroveň splníte s 10 zásahy před vypršením času (časový limit se mění podle obtížnosti); když čas dojde, selžete.'
+    ],
+    ro: [
+      'Pe o pistă circulară sunt 12 puncte de aterizare, iar ținta 🛰️ sare în alt loc la fiecare 1,1 secunde.',
+      'Fiecare lovitură dă +1, iar ratările sunt numărate.',
+      'Treceți nivelul cu 10 loviri înainte de expirarea timpului (limita de timp variază cu dificultatea); când timpul se termină, eșuați.'
+    ],
+    fil: [
+      'May 12 na puwesto sa isang pabilog na riles, at bawat 1.1 segundo ay tumatalon ang target na 🛰️ sa ibang puwesto.',
+      'Ang bawat tama ay +1, at binibilang ang mga mintis.',
+      'Pasado ka kapag nakagawa ng 10 tama bago maubos ang oras (nagbabago ang time limit ayon sa antas ng hirap); kapag naubos ang oras, mabibigo ka.'
     ]
   },
   'game24': {
@@ -4109,6 +4491,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na začátku dostanete 4 čísla – použijte je všechna s operátory + − × ÷ a dostanete 24.',
       'Klepněte na jedno číslo, potom na druhé a nakonec na operátor – dvě čísla se spojí do jednoho výsledku.',
       'Každá hra je důkladně ověřená, takže řešení vždy existuje.'
+    ],
+    ro: [
+      'La început primiți 4 numere; folosiți-le pe toate cu + − × ÷ ca să obțineți exact 24.',
+      'Atingeți un număr, apoi alt număr, apoi operatorul, iar cele două numere fuzionează într-un singur rezultat.',
+      'Fiecare joc este verificat prin enumerare exhaustivă, deci are sigur o soluție.'
+    ],
+    fil: [
+      'Sa simula, bibigyan ka ng 4 na numero — gamitin lahat ang mga ito kasama ang + − × ÷ para makabuo ng eksaktong 24.',
+      'Pindutin ang isang numero, pagkatapos ang isa pa, at ang operator — magsasama ang dalawang numero sa isang resulta.',
+      'Bawat puzzle ay sinuri gamit ang kumpletong paghahanap, kaya garantisadong may solusyon.'
     ]
   },
   'gomoku': {
@@ -4213,6 +4605,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska má podle obtížnosti 11×11 / 15×15 / 20×20; hrajete černými a začínáte, cílem je spojit pět kamenů v řadu (vodorovně, svisle i šikmo).',
       'Počítač používá heuristické hodnocení: když může vytvořit pětku, hned vyhraje, a když byste pětku tvořili vy, nejdřív vás zablokuje.',
       'Vyhrává ten, kdo první spojí pět kamenů v řadu.'
+    ],
+    ro: [
+      'Tabla are 11×11 / 15×15 / 20×20 în funcție de dificultate; jucați cu negru și mutați primul, iar scopul este să aliniați cinci piese (orizontal, vertical sau diagonal).',
+      'Calculatorul folosește o evaluare euristică: câștigă direct dacă poate face cinci, iar dacă voi puteți face cinci, vă blochează mai întâi.',
+      'Cine aliniază primul cinci piese câștigă.'
+    ],
+    fil: [
+      'Ang board ay 11×11 / 15×15 / 20×20 depende sa antas ng hirap; ikaw ang itim at mauuna, at ang layunin ay makagawa ng limang magkakasunod (pahalang, patayo o pahilis).',
+      'Gumagamit ang kompyuter ng heuristic na pagtingin: agad na mananalo kung makakabuo ito ng lima, at haharangin ka muna kung malapit ka nang makabuo ng lima.',
+      'Ang unang makabuo ng limang magkakasunod ang panalo.'
     ]
   },
   'hanoi': {
@@ -4317,6 +4719,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Přesouvat lze jen jeden kotouč najednou a větší kotouč nikdy nesmí ležet na menším.',
       'Cílem je přesunout všechny kotouče z levé tyčky na pravou.',
       'Úroveň splníte, když je na pravé tyčce všech kotoučů stejně jako celkem.'
+    ],
+    ro: [
+      'Se mută câte un singur disc o dată, iar un disc mai mare nu poate fi pus niciodată peste unul mai mic.',
+      'Scopul este să mutați toate discurile de pe tija din stânga pe cea din dreapta.',
+      'Treceți nivelul când tija din dreapta are toate discurile.'
+    ],
+    fil: [
+      'Isang disc lang ang pwedeng ilipat sa isang pagkakataon, at hindi pwedeng ipatong ang mas malaking disc sa mas maliit.',
+      'Ang layunin ay ilipat ang lahat ng disc mula sa pinakakaliwang peg papunta sa pinakakanan.',
+      'Pasado ka kapag nasa kanang peg na ang lahat ng disc.'
     ]
   },
   'mahjong_solitaire': {
@@ -4424,6 +4836,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ve čtverci 4×4 je celkem 16 karet (dvě barvy, v každé 1–4, od každé dvě); klepněte na dvě stejné karty, aby vytvořily pár.',
       'Obě karty zmizí jen tehdy, když je spojí cesta s nejvýše dvěma ohyby, která vede pouze přes prázdná políčka.',
       'Úroveň splníte, když odstraníte všechny karty; pokud ani po opakovaném zamíchání nemáte tah, selžete.'
+    ],
+    ro: [
+      '16 piese într-o grilă 4×4 (1~4 din două semințe, câte două din fiecare); atingeți două piese identice pentru a le împerechea.',
+      'Se elimină doar dacă între ele există un traseu cu cel mult două cotituri care trece doar prin spații goale.',
+      'Treceți nivelul când eliminați toate piesele; dacă după mai multe rearanjări tot nu mai există soluție, eșuați.'
+    ],
+    fil: [
+      '16 na tile sa 4×4 na grid (1~4 ng dalawang suit, dalawa bawat isa); pindutin ang dalawang magkaparehong tile para ipares.',
+      'Nawawala lang ang mga ito kapag may landas sa pagitan nila na may hindi hihigit sa dalawang liko at dumadaan lamang sa mga bakanteng puwesto.',
+      'Pasado ka kapag naalis lahat ng tile; kapag pagkatapos ng maraming reshuffle ay wala pa ring solusyon, mabibigo ka.'
     ]
   },
   'mancala': {
@@ -4528,6 +4950,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Při svém tahu vyberte jednu ze svých jamek a její kameny rozsévejte jeden po druhém do následujících jamek (přes protihráčovu banku se přeskakuje).',
       'Pokud poslední kámen skončí ve vaší bance, získáte další tah.',
       'Pokud poslední kámen skončí ve vaší prázdné jamce, získáte i kameny z protihráčovy jamky přímo naproti.'
+    ],
+    ro: [
+      'La rândul vostru alegeți una dintre gropile voastre și semănați pietrele una câte una în gropile următoare (sărind peste depozitul adversarului).',
+      'Dacă ultima piatră ajunge în depozitul vostru, mai jucați o dată.',
+      'Dacă ultima piatră ajunge într-o groapă goală de-a voastră, luați și pietrele din groapa adversarului direct opusă.'
+    ],
+    fil: [
+      'Sa turno mo, pumili ng isa sa sariling hukay at isa-isa mong ilagay ang mga bato sa mga sumusunod na hukay (lalaktawan ang imbakan ng kalaban).',
+      'Kapag napunta sa sariling imbakan ang huling bato, may isa ka pang pagkakataon.',
+      'Kapag napunta ang huling bato sa sariling bakanteng hukay, makukuha mo rin ang mga bato sa hukay ng kalabang direktang katapat nito.'
     ]
   },
   'mastermind': {
@@ -4632,6 +5064,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Počet pozic se mění podle obtížnosti (Střední: 4 pozice), barev je 6 a mohou se opakovat; v každém kole vyskládejte jeden tip.',
       'Po odeslání dostanete zpětnou vazbu: ● správná barva i pozice, ○ správná barva, ale špatná pozice.',
       'Uhodněte do 10 pokusů a úroveň splníte; pokud 10 pokusů vyčerpáte bez úspěchu, selžete.'
+    ],
+    ro: [
+      'Numărul de poziții variază cu dificultatea (4 pe Normal), sunt 6 culori care pot fi repetate; în fiecare rundă alegeți o combinație.',
+      'După trimitere primiți feedback: ● culoarea și poziția sunt corecte, ○ culoarea e corectă, dar poziția nu.',
+      'Ghiciți în cel mult 10 încercări ca să treceți nivelul; dacă cele 10 încercări se termină fără să nimeriți, eșuați.'
+    ],
+    fil: [
+      'Nagbabago ang bilang ng posisyon ayon sa antas ng hirap (4 sa Normal), may 6 na kulay at pwedeng umulit; bawat round ay pipili ka ng kombinasyon.',
+      'Pagkatapos i-submit, may feedback: ● tama ang kulay at posisyon, ○ tama ang kulay pero mali ang posisyon.',
+      'Hulaan ito sa loob ng 10 pagsubok para makapasa; kapag naubos ang 10 na hindi mo nahulaan, mabibigo ka.'
     ]
   },
   'kakuro_mini': {
@@ -4736,6 +5178,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Do každého pole mřížky 3×3 doplňte číslo 1–9; čísla v žádném řádku ani sloupci se nesmí opakovat.',
       'Součet čísel v každém řádku a sloupci musí být roven nápovědnému číslu uvedenému vedle.',
       'Úroveň splníte, když splníte všech šest linií (3 řádky a 3 sloupce); pokud řešení nenajdete do 40 tahů, selžete.'
+    ],
+    ro: [
+      'Completați o grilă 3×3 cu cifre de la 1 la 9, fără repetări pe niciun rând sau pe nicio coloană.',
+      'Suma cifrelor de pe fiecare rând și fiecare coloană trebuie să fie egală cu indiciul afișat alături.',
+      'Treceți nivelul când toate cele șase linii (3 rânduri și 3 coloane) sunt satisfăcute; dacă depășiți 40 de mutări fără să rezolvați, eșuați.'
+    ],
+    fil: [
+      'Punan ang 3×3 na grid ng 1~9, at hindi pwedeng maulit ang numero sa loob ng isang hilera o kolum.',
+      'Ang kabuuan ng mga numero sa bawat hilera at kolum ay dapat katumbas ng clue na nakasaad sa tabi.',
+      'Pasado ka kapag natugunan ang lahat ng anim na linya (3 hilera at 3 kolum); kapag lumampas ng 40 galaw na hindi pa nasosolusyunan, mabibigo ka.'
     ]
   },
   'life_game': {
@@ -4840,6 +5292,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Každá buňka sleduje 8 sousedních polí: živá buňka s 2–3 živými sousedy přežije, mrtvá buňka se narodí, když má přesně 3 živé sousedy.',
       'Klepnutím na políčko můžete kdykoli zasáhnout a přidat nebo odebrat jednu buňku.',
       'Úroveň splníte, když přežijete 60 generací bez vyhynutí; pokud všechno během cesty vymře, selžete.'
+    ],
+    ro: [
+      'Fiecare celulă se uită la cele 8 celule vecine: una vie cu 2~3 vecini vii supraviețuiește, iar una moartă cu exact 3 vecini vii se naște.',
+      'Puteți interveni oricând manual atingând celulele: adăugați sau eliminați o celulă.',
+      'Treceți nivelul dacă rezistați 60 de generații fără să se stingă; dacă totul moare pe parcurs, eșuați.'
+    ],
+    fil: [
+      'Titingnan ng bawat cell ang 8 katabi nito: ang buhay na cell na may 2~3 buhay na kapitbahay ay nabubuhay pa, at ang patay na cell na may eksaktong 3 buhay na kapitbahay ay ipinanganganak.',
+      'Pwede kang makialam anumang oras sa pamamagitan ng pagpindot sa mga cell: magdagdag o mag-alis ng isang cell.',
+      'Pasado ka kapag nakalampas ng 60 henerasyon nang hindi naubos; kapag namatay lahat sa kalagitnaan, mabibigo ka.'
     ]
   },
   'lock_pattern': {
@@ -4944,6 +5406,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce 3×3 je celkem devět bodů; systém nejprve blikne vzorem a poté stejný vzor nakreslíte vy.',
       'Spojte body ve stejném pořadí; jeden špatný bod pokus ukončí.',
       'Úroveň splníte, když správně zvládnete 5 kol v řadě; vzor roste od 3 bodů až po 7 bodů.'
+    ],
+    ro: [
+      'Nouă puncte într-o grilă 3×3; sistemul afișează mai întâi un model, apoi trebuie să desenați același model.',
+      'Trebuie să le uniți în aceeași ordine — un singur punct greșit încheie runda.',
+      'Treceți nivelul dacă rezolvați corect 5 runde, iar modelul crește de la 3 puncte până la 7.'
+    ],
+    fil: [
+      'Siyam na tuldok sa 3×3 na grid; magpapakita muna ang system ng pattern, pagkatapos ay iguguhit mo ang parehong pattern.',
+      'Kailangang sundan ang parehong ayos — isang maling tuldok lang ay tapos na.',
+      'Pasado ka kapag 5 round na sunud-sunod ang tama, at ang pattern ay lumalaki mula 3 tuldok hanggang 7 tuldok.'
     ]
   },
   'mandelbrot': {
@@ -5048,6 +5520,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V každé úloze se zobrazí zvětšený výřez fraktálu; ＋ přesně uprostřed označuje posuzovaný bod.',
       'Rozhodněte, zda bod patří do Mandelbrotovy množiny (patří, pokud iterace neuteče).',
       'Poznejte to podle textury na okrajích obrazce – čím blíž k hranici, tím těžší to je.'
+    ],
+    ro: [
+      'Fiecare întrebare arată o porțiune mărită a fractalului; semnul + din centrul imaginii este punctul de evaluat.',
+      'Stabiliți dacă punctul aparține mulțimii Mandelbrot (aparține dacă iterația nu scapă).',
+      'Judecați după modelul de la marginile imaginii — cu cât mai aproape de graniță, cu atât e mai greu.'
+    ],
+    fil: [
+      'Bawat tanong ay may pinalaking bahagi ng fractal; ang + sa eksaktong gitna ng larawan ang puntong huhusgahan.',
+      'Husgahan kung kabilang ang puntong iyon sa Mandelbrot set (kabilang ito kapag hindi tumakas ang iterasyon).',
+      'Husgahan ayon sa disenyo sa mga gilid ng larawan — mas malapit sa hangganan, mas mahirap.'
     ]
   },
   'match3': {
@@ -5152,6 +5634,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepněte na jedno ovoce a potom na sousední nahoře, dole, vlevo nebo vpravo – obě si vymění místo.',
       'Výměna platí a ovoce zmizí, jen když se vytvoří alespoň 3 stejné barvy v řadě; jinak se vrátí zpět.',
       'Po odstranění ovoce shora dopadne nové a čím delší řetěz, tím vyšší skóre.'
+    ],
+    ro: [
+      'Atingeți un fruct, apoi unul vecin cu el (sus, jos, stânga sau dreapta) — cele două își schimbă locul.',
+      'Schimbul are efect doar dacă se formează o linie de 3 sau mai multe fructe de aceeași culoare, care apoi dispar; altfel, se revine la loc.',
+      'După eliminare, fructele de deasupra cad și apar altele noi; cu cât lanțul de eliminări e mai lung, cu atât punctajul e mai mare.'
+    ],
+    fil: [
+      'Pindutin ang isang prutas, pagkatapos ang katabi nito sa itaas, ibaba, kaliwa o kanan — magpapalitan sila ng puwesto.',
+      'Magiging valid lang ang palitan kapag makabubuo ng 3 o higit pang magkakaparehong kulay, at nawawala ang mga ito; kung hindi, babalik sa dati.',
+      'Pagkatapos mawala, babagsak ang mga prutas mula sa itaas at may papalit na bago; mas mahaba ang sunud-sunod na pagwawala, mas mataas ang puntos.'
     ]
   },
   'minesweeper': {
@@ -5256,6 +5748,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na minovém poli 9×9 je ukryto 10 min – klepnutím políčko odkryjete.',
       'První kliknutí je vždy bezpečné a automaticky se kolem něj odkryje prázdná oblast.',
       'Číslo udává, kolik min je v jeho 8 sousedních polích; podle toho odvoďte, kde jsou zbývající miny.'
+    ],
+    ro: [
+      'În câmpul minat de 9×9 sunt îngropate 10 mine; atingeți o căsuță pentru a o descoperi.',
+      'Prima atingere este mereu sigură și deschide automat o zonă goală în jurul ei.',
+      'Numărul arată câte mine se află în cele 8 celule vecine; pe baza lui deduceți unde sunt restul minelor.'
+    ],
+    fil: [
+      'May 10 mina na nakabaon sa 9×9 na minahan; pindutin ang isang cell para buksan ito.',
+      'Ligtas lagi ang unang pindot at automatic na may binubuksang bakanteng bahagi sa paligid nito.',
+      'Ang numero ay nagsasabi kung ilan sa 8 katabing cell ang may mina; gamitin ito para mahulaan kung nasaan ang iba pang mina.'
     ]
   },
   'peg_solitaire': {
@@ -5360,6 +5862,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepněte na kámen, čímž ho vyberete, a potom na prázdnou dírku o dvě pole dál ve stejné přímce.',
       'Kámen přeskočí sousední kámen a přeskočený kámen se odstraní.',
       'Hra skončí, když už není možné žádný skok; úroveň splníte, když zůstane přesně 1 kámen.'
+    ],
+    ro: [
+      'Atingeți o piesă pentru a o selecta, apoi atingeți un loc gol aflat la două poziții distanță pe aceeași linie.',
+      'Piesa sare peste cea vecină, iar piesa sărită este scoasă de pe tablă.',
+      'Jocul se încheie când nu mai există nicio săritură posibilă; treceți nivelul dacă rămâne exact 1 piesă.'
+    ],
+    fil: [
+      'Pindutin ang isang piraso para piliin ito, pagkatapos pindutin ang bakanteng butas na dalawang hakbang ang layo sa parehong linya.',
+      'Tatalon ang piraso sa katabi nito, at aalisin ang pirasong tinalunan.',
+      'Magtatapos ang laro kapag wala nang posibleng talon; pasado ka kapag eksaktong 1 piraso na lang ang natira.'
     ]
   },
   'go9': {
@@ -5464,6 +5976,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hrajte na průsečících desky 9×9 (ne do čtverců); hrajete černými a začínáte, AI hraje bílými.',
       'Svobody jsou prázdné body sousedící s kamenem nahoře, dole, vlevo a vpravo; skupina bez svobod se zajme.',
       'Skórování se řídí čínskými pravidly – vyhrává ten, kdo ovládá více území.'
+    ],
+    ro: [
+      'Plasați pietrele pe intersecțiile tablei 9×9 (nu în pătrate); jucați cu negru și mutați primul, iar AI-ul joacă cu alb.',
+      'Libertățile sunt punctele goale vecine (sus, jos, stânga, dreapta); un grup fără libertăți este capturat.',
+      'Punctajul se face după regulile chinezești — câștigă cine controlează mai mult teritoriu.'
+    ],
+    fil: [
+      'Maglagay ng bato sa mga intersection ng 9×9 na board (hindi sa loob ng kahon); ikaw ang itim at mauuna, at ang AI ang puti.',
+      'Ang mga liberty ay ang mga bakanteng punto sa itaas, ibaba, kaliwa at kanan; kinukuha ang isang grupo kapag wala nang liberty.',
+      'Sinusundan ang Chinese rules sa pagpuntos — ang may mas malaking teritoryo ang panalo.'
     ]
   },
   'tetris': {
@@ -5568,6 +6090,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '← → pohyb do stran, ↻ otáčení, ⤓ rychlé spuštění; kostka se po dopadu na dno zafixuje.',
       'Zcela zaplněná řada zmizí – úroveň splníte, když odstraníte 10 řad.',
       'Čím vyšší úroveň, tím rychleji kostky padají; pokud hromada dosáhne vrcholu, selžete.'
+    ],
+    ro: [
+      '← → mută stânga-dreapta, ↻ rotește, ⤓ coboară rapid; piesa se fixează când atinge fundul.',
+      'Un rând complet se elimină; eliminați 10 rânduri ca să treceți nivelul.',
+      'Cu cât nivelul e mai mare, cu atât piesele cad mai repede; dacă grămada ajunge sus, eșuați.'
+    ],
+    fil: [
+      'Ang ← → ay gumagalaw pakaliwa o pakanan, ang ↻ ay nagpapaikot, ang ⤓ ay mabilis na nagbababa; naka-lock ang piraso pagdating sa ilalim.',
+      'Ang buong hilera na puno ay nawawala — magbuwag ng 10 hilera para makapasa.',
+      'Mas mataas ang antas, mas mabilis ang pagbagsak; kapag umabot sa itaas ang tambak, mabibigo ka.'
     ]
   },
   'snake': {
@@ -5672,6 +6204,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Had se automaticky posune o jedno pole každých 200 ms – otáčejte ho přejetím po desce nebo klepnutím na šipku.',
       'Snědením potravy se tělo prodlouží o jedno pole.',
       'Úroveň splníte, když sníte cílový počet potravin; náraz do zdi nebo kousnutí do sebe hru ukončí.'
+    ],
+    ro: [
+      'Șarpele înaintează automat câte o căsuță la fiecare 200 ms; glisați pe tablă sau atingeți săgețile pentru a schimba direcția.',
+      'Când mănâncă mâncarea, corpul i se lungește cu o căsuță.',
+      'Mâncați numărul țintă de alimente ca să treceți nivelul; dacă loviți peretele sau vă mușcați propriul corp, jocul se termină.'
+    ],
+    fil: [
+      'Kusang gumagalaw ang ahas ng isang cell bawat 200 ms; i-slide ang board o pindutin ang mga arrow key para magbago ng direksyon.',
+      'Kapag nakakain ng pagkain, humahaba ng isang cell ang katawan nito.',
+      'Kumain ng target na bilang ng pagkain para makapasa; kapag bumangga sa dingding o nakagat ang sariling katawan, tapos na.'
     ]
   },
   'pong': {
@@ -5776,6 +6318,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Táhejte prstem po hřišti nahoru a dolů a pohybujte levou pálkou.',
       'Pravou pálku ovládá počítač a sleduje míček.',
       'Úroveň splníte, když první získáte 5 bodů; pokud počítač dosáhne 5 bodů první, selžete.'
+    ],
+    ro: [
+      'Trageți cu degetul în sus și în jos pe teren pentru a mișca paleta din stânga.',
+      'Paleta din dreapta este controlată de calculator și urmărește mingea.',
+      'Treceți nivelul dacă ajungeți primul la 5 puncte; dacă calculatorul ajunge primul la 5, eșuați.'
+    ],
+    fil: [
+      'Ihila pataas at pababa ang daliri sa court para ilipat ang kaliwang paddle.',
+      'Ang kanang paddle ay kontrolado ng kompyuter at sinusundan ang bola.',
+      'Pasado ka kapag nauna kang nakakuha ng 5 puntos; kapag nauna ang kompyuter sa 5, mabibigo ka.'
     ]
   },
   'tic_tac_toe': {
@@ -5880,6 +6432,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hrajete ✕ a začínáte, počítač hraje ○ – klepněte na prázdné pole.',
       'Počítač odpovídá algoritmem minimax – neudělá chybu.',
       'Úroveň splníte, když první spojíte tři v řadu; výhra počítače i remíza se počítají jako nevyhrané kolo.'
+    ],
+    ro: [
+      'Jucați cu ✕ și mutați primul, calculatorul joacă cu ○; atingeți o căsuță goală pentru a plasa.',
+      'Calculatorul răspunde cu algoritmul minimax — nu greșește niciodată.',
+      'Treceți nivelul dacă aliniați primul trei piese; dacă calculatorul face trei sau se termină remiză, runda nu este câștigată.'
+    ],
+    fil: [
+      'Ikaw ang ✕ at mauuna, ang kompyuter ang ○ — pindutin ang bakanteng kahon para maglagay.',
+      'Gumagamit ang kompyuter ng minimax algorithm — hindi ito nagkakamali.',
+      'Pasado ka kapag nauna kang makabuo ng tatlong magkakasunod; kapag nakabuo ang kompyuter o tabla, hindi mo napanalunan ang round.'
     ]
   },
   'slide15': {
@@ -5984,6 +6546,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce 4×4 jsou čísla 1–15 a pravý dolní roh je prázdný.',
       'Klepněte na dlaždici vedle mezery a posunete ji do prázdného místa.',
       'Úroveň splníte, když čísla 1–15 vrátíte do pořadí a pravý dolní roh zůstane prázdný.'
+    ],
+    ro: [
+      'Într-o grilă 4×4 sunt așezate numerele 1~15, cu colțul din dreapta jos gol.',
+      'Atingeți o piesă vecină cu spațiul gol pentru a o glisa în locul liber.',
+      'Treceți nivelul când 1~15 sunt din nou în ordine, iar colțul din dreapta jos rămâne gol.'
+    ],
+    fil: [
+      'May mga numerong 1~15 sa 4×4 na grid, at bakante ang kanang ibabang sulok.',
+      'Pindutin ang tile na katabi ng bakanteng puwesto para i-slide ito sa espasyo.',
+      'Pasado ka kapag maayos na ang 1~15 sa pagkakasunod-sunod at bakante pa rin ang kanang ibabang sulok.'
     ]
   },
   'sokoban': {
@@ -6088,6 +6660,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bedny lze jen tlačit, ne táhnout – dojděte vedle bedny a stupte směrem k ní, čímž ji posunete o jedno pole.',
       'Cílem je dostat všechny bedny na označená místa.',
       'Když jsou všechny bedny na svých místech, úroveň je splněná a můžete pokračovat další.'
+    ],
+    ro: [
+      'Cutile pot fi doar împinse, niciodată trase — mergeți lângă o cutie și pășiți spre ea pentru a o împinge cu o căsuță.',
+      'Scopul este să împingeți toate cutiile pe punctele marcate.',
+      'Treceți nivelul când toate cutiile sunt la locul lor, apoi puteți continua cu nivelul următor.'
+    ],
+    fil: [
+      'Itutulak lang ang mga kahon, hindi kaya hilahin — lumapit sa kahon at humakbang patungo rito para maitulak ng isang cell.',
+      'Ang layunin ay maitulak ang lahat ng kahon sa mga markadong puwesto.',
+      'Tapos na ang isang antas kapag nakapuwesto na ang lahat ng kahon, at maaari nang magpatuloy sa susunod na antas.'
     ]
   },
   'ludo': {
@@ -6210,6 +6792,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Přistání na políčku soupeřova letadla (kromě bezpečných políček) pošle soupeře zpět do hangáru.',
       'Po 51 krocích vstoupíte do domácí dráhy; do cíle musíte vstoupit přesně přesným počtem bodů.',
       'Až všechny 4 letadla doletí domů, máte hotovo; kdo skončí první, vyhrává.'
+    ],
+    ro: [
+      'Dați 6 ca să decolați; cu un 6 mai aruncați o dată.',
+      'Dacă aterizați pe căsuța unui avion advers (în afară de căsuțele sigure), îl trimiteți înapoi la hangar.',
+      'După 51 de pași intrați pe culoarul de întoarcere; ultimul pas trebuie să fie exact.',
+      'Toate cele 4 avioane trebuie să ajungă acasă pentru a termina; câștigă cine termină primul.'
+    ],
+    fil: [
+      'Kailangang makakuha ng 6 para makalipad; kapag 6 ang nakuha, may isa ka pang paghagis.',
+      'Kapag napunta ka sa puwesto ng eroplano ng kalaban (maliban sa safe na cell), mapapabalik ito sa base.',
+      'Pagkatapos ng 51 hakbang, papasok ka sa home lane; kailangang eksakto ang huling hakbang papunta sa finish.',
+      'Kailangang makauwi ang lahat ng 4 na eroplano para matapos; ang maunang matapos ang panalo.'
     ]
   },
   'xiangqi': {
@@ -6336,6 +6930,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kůň se pohybuje tahem 2×1 (jako v šachu), slon o dvě pole diagonálně, dělo zajímá přes jednu figurku jako přes zástěnu; pěšec po přechodu řeky může i do strany.',
       'Generálové nesmí stát proti sobě ve stejném sloupci bez figurky mezi nimi (létající generál).',
       'Na šach se musí odpovědět; mat nebo pat znamená prohru.'
+    ],
+    ro: [
+      'Jucați cu roșu și mutați primul: atingeți o piesă proprie, apoi un punct albastru pentru a vă muta.',
+      'Calul se mișcă în L, elefantul în diagonală de două căsuțe, tunul capturează sărind peste o piesă; soldatul poate merge lateral după ce trece râul.',
+      'Generalii nu pot sta niciodată față în față pe aceeași coloană fără nicio piesă între ei (generalul zburător).',
+      'Când sunteți în șah trebuie să răspundeți; șah-mat sau lipsa oricărei mutări legale înseamnă înfrângere.'
+    ],
+    fil: [
+      'Ikaw ang pula at mauuna: pindutin ang sariling piraso, pagkatapos ang asul na tuldok para ilipat ito.',
+      'Ang kabayo ay lumulundag nang L, ang elepante ay gumagalaw nang dalawang kahon pahilis, ang kanyon ay kumakain sa pamamagitan ng pagtalon sa isang piraso; ang sundalo ay pwedeng gumalaw pahalang pagkatapos tumawid ng ilog.',
+      'Hindi pwedeng magharap ang dalawang heneral sa parehong kolum nang walang piraso sa pagitan (flying general).',
+      'Kailangang sagutin ang check; ang checkmate o kawalan ng legal na galaw ay pagkatalo.'
     ]
   },
   'shogi': {
@@ -6457,6 +7063,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pěšec, kopí, jezdec, stříbro, střelec a věž se v oblasti proměny promění (zde automaticky).',
       'Zajaté figurky jdou do ruky a můžete je položit na libovolné prázdné pole.',
       'Omezení pokládání: žádní dva pěšci ve sloupci, pěšec ani kopí na poslední řadu, jezdec na dvě poslední řady; na šach se musí odpovědět.'
+    ],
+    ro: [
+      'Jucați cu roșu și mutați primul; tablă 9×9, câte 20 de piese de fiecare parte.',
+      'Pionul, lancea, calul, argintul, episcopul și tura se transformă când intră în zona de promovare (aici se face automat).',
+      'Piesele capturate ajung în mână și pot fi plasate pe orice căsuță goală.',
+      'Restricții la plasare: nu doi pioni pe aceeași coloană, pionul și lancea nu pot fi puse pe ultimul rând, calul nu poate fi pus pe ultimele două rânduri; în șah trebuie să răspundeți.'
+    ],
+    fil: [
+      'Ikaw ang pula at mauuna; 9×9 na board, may tig-20 piraso ang bawat panig.',
+      'Ang pawn, lance, knight, silver, bishop at rook ay nagpo-promote kapag pumasok sa promotion zone (automatic dito).',
+      'Ang mga nakuhang piraso ay napupunta sa kamay at maaaring ilagay sa kahit anong bakanteng kahon.',
+      'Mga limitasyon sa paglagay: hindi pwedeng dalawang pawn sa isang file, hindi pwedeng ilagay ang pawn at lance sa huling ranggo, hindi pwedeng ilagay ang knight sa huling dalawang ranggo; kailangang sagutin ang check.'
     ]
   },
   'chinese_checkers': {
@@ -6579,6 +7197,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Přesuňte se do sousední prázdné dírky nebo přeskočte sousední kámen na prázdnou dírku za ním.',
       'Můžete řetězit skoky, jak chcete, i se zastavit uprostřed; přeskočené kameny se neodstraňují.',
       'Vyhrává ten, kdo první dostane všech 10 kamenů do protějšího hvězdicového cípu.'
+    ],
+    ro: [
+      'Jucați cu roșu; se poate juca în 2/3/4/6 jucători, iar celelalte locuri sunt completate de AI.',
+      'Mutați-vă într-o gaură goală vecină sau săriți peste orice piesă vecină și aterizați în gaura goală de dincolo.',
+      'Puteți sări în lanț cât de mult doriți și vă puteți opri și la jumătate; piesele sărite nu se iau.',
+      'Câștigă cine își duce primele toate cele 10 piese în triunghiul-stea direct opus.'
+    ],
+    fil: [
+      'Ikaw ang pula; pwedeng 2/3/4/6 na manlalaro, at ang AI ang pumupuno sa ibang puwesto.',
+      'Gumalaw sa katabing bakanteng butas, o tumalon sa ibabaw ng kahit anong katabing piraso papunta sa bakanteng butas sa likod nito.',
+      'Pwede kang tumalon nang sunud-sunod hangga\'t gusto at maaari kang huminto sa kalagitnaan; hindi kinukuha ang mga pirasong tinalunan.',
+      'Ang unang makapagpasok sa lahat ng 10 piraso sa direktang katapat na star point ang panalo.'
     ]
   },
   'junqi': {
@@ -6670,6 +7300,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Miny se nemohou pohybovat a jen ženista je dokáže zneškodnit; ostatní figurky na mině zaniknou.',
       'Po železnici lze klouzat rovně (ženista může zatočit); na figurky v táboře nelze útočit; zajetím vlajky vyhráváte.',
       'Otáčecí hra: každý tah otočte jednu skrytou figurku nebo pohněte jednou svou odkrytou figurkou; otočená figurka patří straně své barvy a zmocněním se vlajky vyhrajete.'
+    ],
+    ro: [
+      'Trei moduri: șah întunecat (implicit, piesele inamice sunt ascunse și se dezvăluie la mutare/atac), șah deschis (toate piesele vizibile) și șah întors (50 de piese amestecate cu fața în jos).',
+      'Rangul mai mare învinge; rangurile egale pier amândouă; bomba distruge ambele piese indiferent de rang.',
+      'Minele nu se mișcă și doar geniștii le pot demina; orice altă piesă care lovește o mină piere împreună cu ea.',
+      'Pe căile ferate se poate aluneca în linie dreaptă (geniștii pot face cotituri); piesele din tabere nu pot fi atacate; capturarea steagului aduce victoria.',
+      'Șah întors: în fiecare tură întoarceți o piesă ascunsă sau mutați cu un pas una dintre piesele voastre deja dezvăluite; piesa întoarsă aparține părții de culoarea ei, iar capturarea steagului aduce victoria.'
+    ],
+    fil: [
+      'Tatlong mode: Dark chess (default, hindi kilala ang mga piraso ng kalaban, nabubunyag kapag gumalaw o umatake), Open chess (lahat ng piraso nakikita), Flip chess (50 pirasong hinalo nang nakabaliktad).',
+      'Ang mas mataas na ranggo ang nananalo; kapag pareho ang ranggo, parehong namamatay; ang bomba ay pumapatay sa dalawang piraso.',
+      'Hindi gumagalaw ang mga mina at tanging engineer lang ang makakakuha ng mga ito; ang ibang piraso na tumama sa mina ay parehong namamatay.',
+      'Sa mga riles, pwedeng dumulas nang tuwid (ang engineer ay pwedeng lumiko); hindi pwedeng atakihin ang mga piraso sa kampo; ang pagkuha sa bandila ay panalo.',
+      'Flip chess: sa bawat turno, magbalik ng isang nakabaliktad na piraso, o gumalaw ng isang hakbang gamit ang sariling nabunyag nang piraso; ang nabaliktad na piraso ay nabibilang sa panig ng kulay nito, at ang pagkuha sa bandila ay panalo.'
     ]
   },
   'ultimate_tic_tac_toe': {
@@ -6773,6 +7417,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Devět malých desek tvoří mřížku 3×3; políčko, kam zahrajete, určuje, na kterou malou desku musí soupeř zahrát příště.',
       'Je-li cílová deska již rozhodnutá nebo plná, soupeř může hrát na libovolnou nedohranou malou desku.',
       'Tři v řadě na malé desce ji vyhrají; kdo vyhraje tři malé desky v řadě na velké desce, vyhrává zápas.'
+    ],
+    ro: [
+      'Nouă tablouri mici așezate într-o grilă 3×3; poziția în care jucați decide în care tablou mic trebuie să joace adversarul la mutarea următoare.',
+      'Dacă tabloul țintă are deja câștigător sau este plin, adversarul poate juca în orice tablou neterminat.',
+      'Cine face primul trei în linie într-un tablou mic câștigă acel tablou; câștigă meciul cine câștigă trei tablouri mici aliniate.'
+    ],
+    fil: [
+      'Siyam na maliliit na board na nakaayos sa 3×3; ang posisyong pinaglagyan mo ang nagtatakda kung saang maliit na board dapat maglaro ang kalaban sa susunod.',
+      'Kapag may panalo na o puno na ang target na board, maaaring maglaro ang kalaban sa kahit anong bukas na board.',
+      'Ang makauna ng tatlong magkakasunod sa isang maliit na board ay nagwawagi nito; ang mananalo sa match ay ang makakuha ng tatlong maliit na board na magkakasunod.'
     ]
   },
   'dominoes': {
@@ -6845,6 +7499,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dvojitá šestka má 28 kostek; každý si vezme 7 a 14 zůstane v balíčku; teplá barva začíná.',
       'Kostka musí odpovídat jednomu z otevřených konců na stole a po přiložení se tento konec změní na druhou polovinu kostky; když nemáte čím přiložit, vezměte si jednu kostku, a pokud stále nemůžete, tah vynecháte.',
       'Vyhrává ten, kdo se první zbaví karet; pokud nemůže pokračovat ani jeden, hra se uzavře a vyhrává ten s menším počtem bodů; skóre vítěze = součet bodů zbývajících kostek soupeře.'
+    ],
+    ro: [
+      'Un set dublu-șase are 28 de piese; fiecare jucător trage 7, iar 14 rămân în teanc; cei cu culoarea caldă încep.',
+      'Piesa jucată trebuie să aibă același număr de puncte cu unul dintre capetele de pe masă, iar acel capăt devine cealaltă jumătate a piesei; dacă nu puteți potrivi, trageți o piesă, iar dacă tot nu puteți, pasați.',
+      'Câștigă cine scapă primul de toate piesele; dacă ambii rămân blocați, jocul se închide și câștigă cel cu mai puține puncte; câștigătorul primește ca punctaj suma punctelor rămase la adversar.'
+    ],
+    fil: [
+      'Ang double-six set ay may 28 tile; bawat manlalaro ay may 7, at 14 ang natitira sa pile; ang warm color ang mauna.',
+      'Ang ilalagay na tile ay dapat katugma ng isang dulo sa mesa, at ang dulong iyon ay magiging kalahati ng tile; kapag walang katugma, bumunot ng isa, at kung wala pa rin, pumasa.',
+      'Ang maunang maubos ang mga tile sa kamay ang panalo; kapag parehong hindi makakabit, sarado ang laro at ang may mas kaunting pips ang panalo; ang puntos ng panalo = kabuuan ng pips na natira sa kalaban.'
     ]
   },
   'video_poker': {
@@ -6909,6 +7573,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Zamíchaný balíček 52 karet rozdá 5 karet; klepnutím karty označíte k těm, které si necháte, ostatní se vymění jen jednou; sázka je 10 na hru a na začátku máte 100 žetonů.',
       'Výplaty podle finální kombinace: královská postupka 250, postupka v barvě 50, čtyřka 25, full house 9, barva 6, postupka 4, trojice 3, dva páry 2, pár J a výše 1.',
       'Pár desítek či nižších karet nic nevyplácí; výhry se přičtou k žetonům v násobku sázky a kdykoli můžete skončit.'
+    ],
+    ro: [
+      'Un pachet de 52 de cărți amestecat împarte 5 cărți; atingeți cărțile pe care le păstrați, iar restul se schimbă o singură dată; miza este 10 pe joc, iar jetoanele pornesc de la 100.',
+      'Plata se face după mâna finală: chintă regală 250, chintă de culoare 50, careu 25, full house 9, culoare 6, chintă 4, trei la fel 3, două perechi 2, o pereche de J sau mai mare 1.',
+      'O pereche sub 10 nu plătește nimic; câștigurile se adaugă la jetoane cu multiplicatorul mizei, iar puteți încasa oricând.'
+    ],
+    fil: [
+      'Mula sa hinalong 52 na baraha, 5 ang ibibigay; pindutin ang mga barahang itatago, at ang natitira ay papalitan nang isang beses; taya na 10 bawat laro, at nagsisimula sa 100 chips.',
+      'Ang bayad ay ayon sa huling kamay: royal flush 250, straight flush 50, four of a kind 25, full house 9, flush 6, straight 4, three of a kind 3, two pair 2, isang pares na J pataas 1.',
+      'Walang bayad ang pares na mababa sa 10; idadagdag ang panalo sa chips ayon sa multiplier ng taya, at pwede kang mag-cash out anumang oras.'
     ]
   },
   'blackjack': {
@@ -6974,6 +7648,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Zamíchaný balíček 52 karet; vy i krupiér dostanete po dvou kartách, jedna krupiérova je lícem dolů; sázka je 10 na hru a na začátku máte 100 žetonů.',
       'Berete karty, dokud nepřestanete nebo nepřekročíte 21 bodů (překročení okamžitě prohrává); po vašem zastavení krupiér dobírá do 17 bodů (měkká 17 stačí).',
       'Vyhrává vyšší součet, stejný je remíza; dvě karty dávající 21 bodů (Blackjack) se vyplácejí 1,5násobkem; kdykoli můžete skončit a nechat si vyplatit.'
+    ],
+    ro: [
+      'Un pachet de 52 de cărți amestecat; voi și dealerul primiți câte două cărți, iar dealerul are una cu fața în jos; miza este 10 pe joc, iar jetoanele pornesc de la 100.',
+      'Cereți cărți până când vă opriți sau depășiți 21 (dacă săriți de 21 pierdeți imediat); după ce vă opriți, dealerul trage până la 17 (se oprește la 17 moale).',
+      'Câștigă cel cu totalul mai mare, iar la egalitate este remiză; 21 din două cărți (Blackjack) plătește de 1,5 ori; puteți încasa oricând.'
+    ],
+    fil: [
+      'Hinalong 52 na baraha; ikaw at ang dealer ay may tig-dalawang baraha, at may isang nakabaliktad ang dealer; taya na 10 bawat laro, at nagsisimula sa 100 chips.',
+      'Humingi ng baraha hanggang mag-stand ka o lumampas sa 21 (bust agad kapag lumampas); pagkatapos kang mag-stand, bubunot ang dealer hanggang 17 (tumitigil sa soft 17).',
+      'Ang mas mataas na total ang panalo, at tabla kapag pareho; ang 21 mula sa dalawang baraha (Blackjack) ay may bayad na 1.5×; pwede kang mag-cash out anumang oras.'
     ]
   },
   'y_game': {
@@ -7051,6 +7735,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trojúhelníková deska s 9 body na každé straně (celkem 45 bodů); hráči střídavě pokládají kámen na prázdný bod.',
       'Spojte své kameny stejné barvy v jeden celek, který se současně dotýká levé, pravé i spodní strany – pak vyhráváte.',
       'Y teoreticky nemá remízy; pokud se deska zaplní a žádné spojení tří stran nevznikne, je to remíza.'
+    ],
+    ro: [
+      'Tablă triunghiulară cu 9 puncte pe fiecare latură (45 în total); jucătorii plasează pe rând pietre pe punctele goale.',
+      'Câștigați dacă uniți pietrele de aceeași culoare într-un singur grup care atinge simultan laturile stângă, dreaptă și de jos.',
+      'Teoretic, în Y nu există remize; dacă tabla se umple fără un grup legat de trei laturi, se declară remiză.'
+    ],
+    fil: [
+      'Tatsulok na board na may 9 na punto sa bawat gilid (45 lahat); magpapalitan ang mga manlalaro sa paglagay ng bato sa mga bakanteng punto.',
+      'Mananalo ka kapag pinagdugtong ang mga bato ng parehong kulay sa isang grupo na sabay na humahawak sa kaliwa, kanan at ibabang gilid.',
+      'Walang tabla sa Y ayon sa teorya; kapag napuno ang board na walang grupong nakakabit sa tatlong gilid, ituturing na tabla.'
     ]
   },
   'alquerque': {
@@ -7123,6 +7817,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska 5×5 má 25 bodů a každý bod je propojen se sousedy v osmi směrech (i diagonálně); každá strana má 10 kamenů.',
       'Pohybujte kamenem po spojnici na sousední prázdný bod; přeskočte sousední soupeřův kámen na prázdný bod za ním a zajmete ho.',
       'Zajímání je povinné; vyhrajete, když soupeři vezmete nebo zablokujete všechny kameny; 40 tahů bez zajetí je remíza.'
+    ],
+    ro: [
+      'Tablă 5×5 cu 25 de puncte, fiecare legat de vecinii săi pe opt direcții (inclusiv diagonale); câte 10 piese de fiecare parte.',
+      'Mutați pe o linie către un punct gol vecin; săriți peste o piesă inamică vecină și aterizați pe punctul gol de dincolo pentru a o captura.',
+      'Capturile sunt obligatorii; câștigați dacă luați toate piesele adversarului sau îl blocați complet; 40 de mutări fără captură înseamnă remiză.'
+    ],
+    fil: [
+      '5×5 na board na may 25 punto, at ang bawat punto ay konektado sa walong direksyong kapitbahay (kasama ang dayagonal); tig-10 piraso ang bawat panig.',
+      'Gumalaw sa linya papunta sa katabing bakanteng punto; tumalon sa ibabaw ng katabing piraso ng kalaban papunta sa bakanteng punto sa likod nito para makuha ito.',
+      'Sapilitan ang pagkuha; panalo ka kapag naubos mo ang mga piraso ng kalaban o nablock mo ito; 40 galaw na walang pagkuha ay tabla.'
     ]
   },
   'oware': {
@@ -7188,6 +7892,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '2×6 jamek, v každé 4 semena; setí proti směru hodinových ručiček: vezměte všechna semena z jedné jamky a do každé další jamky položte jedno.',
       'Pokud poslední semeno dopadne do soupeřovy jamky, která má právě 2–3 semena, vezmete je; pokud i předchozí jamka splňuje podmínku, zajímáte dál.',
       'Hra končí, když jeden z hráčů nemá co zasít; vyhrává ten, kdo sebral více semen; tah, který by soupeři vzal všechna semena, není povolen.'
+    ],
+    ro: [
+      '2×6 gropi, câte 4 semințe în fiecare; se semănă în sens invers acelor de ceasornic: luați toate semințele dintr-o groapă și puneți câte una în fiecare groapă următoare.',
+      'Dacă ultima sămânță ajunge într-o groapă a adversarului care are exact 2–3 semințe, acestea se iau; dacă și groapa anterioară îndeplinește condiția, capturați în continuare.',
+      'Jocul se termină când un jucător nu mai are semințe de semănat; câștigă cine a strâns mai multe; mutarea care ar lua toate semințele adversarului („mare șlem”) nu este permisă.'
+    ],
+    fil: [
+      '2×6 na hukay, may tig-4 na buto sa bawat isa; maghasik nang kontra-orasan: kunin lahat ng buto sa isang hukay at maglagay ng tig-isa sa bawat susunod na hukay.',
+      'Kapag ang huling buto ay napunta sa hukay ng kalaban na may eksaktong 2–3 buto, kukunin ang mga ito; kapag natugunan din ang naunang hukay, magpapatuloy ang pagkuha pabalik.',
+      'Matatapos ang laro kapag wala nang buto na maihahasik ang isang manlalaro; ang may pinakamaraming nakuhang buto ang panalo; hindi pinapayagan ang galaw na kukuha sa lahat ng buto ng kalaban (\'grand slam\').'
     ]
   },
   'santorini': {
@@ -7265,6 +7979,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska 5×5; každá strana má 2 stavebníky, kteří se na začátku střídavě rozmístí.',
       'Každý tah: posuňte jednoho stavebníka o jeden krok (osm směrů, nejvýše o 1 úroveň nahoru, nikdy do kupole) a poté postavte jednu úroveň na sousední políčko.',
       'Vyhrajete, když některý stavebník dosáhne 3. úrovně; kdo ve svém tahu nemá platný pohyb ani stavbu, prohrává.'
+    ],
+    ro: [
+      'Tablă 5×5; fiecare parte are 2 constructori, plasați pe rând la început.',
+      'În fiecare tură: mutați un constructor cu un pas (opt direcții, urcare de cel mult 1 nivel, nu intră în dom), apoi construiți un nivel pe o căsuță vecină.',
+      'Câștigați dacă un constructor ajunge la nivelul 3; pierdeți dacă în tura voastră nu aveți nicio mutare sau construcție legală.'
+    ],
+    fil: [
+      '5×5 na board; may tig-2 builder ang bawat panig, ilalagay nang salitan sa simula.',
+      'Bawat turno: gumalaw ng isang hakbang ang isang builder (walong direksyon, hanggang 1 antas pataas, hindi pwedeng pumasok sa dome), pagkatapos ay magtayo ng isang antas sa katabing kahon.',
+      'Mananalo ka kapag umabot sa antas 3 ang isang builder; matatalo ka kapag wala kang legal na galaw o pagtatayo sa iyong turno.'
     ]
   },
   'yavalath': {
@@ -7327,6 +8051,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Šestihranná deska (poloměr 4, celkem 61 polí); hráči střídavě pokládají kámen na prázdné pole.',
       'Vyhrává ten, kdo první spojí 4 kameny v řadu (v šesti směrech).',
       'Pokud ale váš tah nejdřív vytvoří 3 v řadě (a ne 4), okamžitě prohráváte – proto nestačí jen útočit; když se deska zaplní bez čtyř v řadě, je to remíza.'
+    ],
+    ro: [
+      'Tablă hexagonală (rază 4, 61 de căsuțe); jucătorii plasează pe rând câte o piatră pe orice căsuță goală.',
+      'Câștigă cine aliniază primul 4 pietre (pe oricare din cele șase direcții).',
+      'Dar dacă mutarea voastră formează mai întâi 3 în linie (și nu 4), pierdeți imediat — deci nu vă puteți concentra doar pe atac; dacă tabla se umple fără 4 în linie, este remiză.'
+    ],
+    fil: [
+      'Heksagonal na board (radius 4, 61 cell); magpapalitan ang mga manlalaro sa paglagay ng bato sa kahit anong bakanteng cell.',
+      'Ang maunang makabuo ng 4 na magkakasunod (sa anim na direksyon) ang panalo.',
+      'Ngunit kapag ang galaw mo ay nakabuo muna ng 3 magkakasunod (at hindi 4), agad kang matatalo — kaya hindi pwedeng puro atake lang; kapag napuno ang board na walang 4 na magkakasunod, tabla ito.'
     ]
   },
   'battleship': {
@@ -7395,6 +8129,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Námořní mapa 10×10; každá strana má 5 lodí o velikosti 5 / 4 / 3 / 3 / 2 polí, umístěných vodorovně nebo svisle a nepřekrývajících se.',
       'Střídavě se střílí na jedno pole; zásah do lodního pole se označí červeným křížkem, minutí tečkou; hráč střílí první.',
       'Vyhrajete, když zasáhnete všech 17 soupeřových lodních polí; pokud soupeř zasáhne všechna vaše lodní pole, prohráváte.'
+    ],
+    ro: [
+      'Hartă marină 10×10; fiecare parte are 5 nave de 5 / 4 / 3 / 3 / 2 căsuțe, așezate orizontal sau vertical, fără să se suprapună.',
+      'Trageți pe rând într-o căsuță; o lovitură pe o navă se marchează cu un X roșu, o ratare cu un punct; jucătorul trage primul.',
+      'Câștigați dacă nimeriți toate cele 17 căsuțe de navă ale adversarului; dacă adversarul vă nimerește toate căsuțele de navă, pierdeți.'
+    ],
+    fil: [
+      '10×10 na mapa ng dagat; may tig-5 barko ang bawat panig na 5 / 4 / 3 / 3 / 2 cell, inilalagay nang pahalang o patayo at hindi nagpapatong.',
+      'Magpapalitan kayo ng putok sa isang cell; ang tama sa barko ay minamarkahan ng pulang X, ang mintis ng tuldok; ang manlalaro ang mauna.',
+      'Mananalo ka kapag natamaan lahat ng 17 cell ng barko ng kalaban; kapag natamaan ng kalaban ang lahat ng cell ng iyong mga barko, talo ka.'
     ]
   },
   'hex': {
@@ -7459,6 +8203,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kosočtverečná deska 11×11; teplá barva hrající první spojuje levou a pravou stranu, chladná barva hrající druhá spojuje horní a spodní stranu.',
       'Každý tah položíte jeden kámen na libovolné prázdné pole; stejná barva sousedící v šesti směrech tvoří jeden celek.',
       'Vyhrává ten, kdo první spojí své dvě protilehlé strany; topologie šestiúhelníků zaručuje, že remíza nenastane.'
+    ],
+    ro: [
+      'Tablă rombică 11×11; primul jucător, culoarea caldă, trebuie să conecteze laturile stângă și dreaptă, iar al doilea, culoarea rece, laturile de sus și de jos.',
+      'În fiecare tură plasați o piatră pe orice căsuță goală; pietrele de aceeași culoare vecine pe cele șase direcții formează un grup.',
+      'Câștigă cine își unește primele cele două laturi opuse; topologia hexagonală garantează că nu există remize.'
+    ],
+    fil: [
+      '11×11 na rhombus na board; ang unang manlalaro, ang warm color, ay kailangang ikonekta ang kaliwa at kanan, at ang pangalawa, ang cool color, ang itaas at ibaba.',
+      'Bawat turno, maglagay ng isang bato sa kahit anong bakanteng cell; ang magkakaparehong kulay na magkatabi sa anim na direksyon ay bumubuo ng isang grupo.',
+      'Ang maunang makapagdugtong ng sariling dalawang magkabilang gilid ang panalo; ginagarantiyahan ng heksagonal na topolohiya na walang tabla.'
     ]
   },
   'nine_holes': {
@@ -7531,6 +8285,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska 3×3; každá strana má 3 kameny; nejprve všech 3 umístí na prázdná pole.',
       'Po rozmístění se střídavě tahá: klepněte na svůj kámen a potom na sousední prázdné pole (nahoru, dolů, doleva nebo doprava, ne diagonálně).',
       'Vyhrává ten, kdo první spojí 3 kameny v libovolné řadě, sloupci nebo diagonále; pokud není možné táhnout a žádná řada nevznikne, je to remíza.'
+    ],
+    ro: [
+      'Tablă 3×3, câte 3 piese de fiecare parte; mai întâi fiecare își plasează toate cele 3 piese pe căsuțe goale.',
+      'După plasare, mutați pe rând: atingeți propria piesă, apoi o căsuță goală vecină (sus, jos, stânga, dreapta, fără diagonale).',
+      'Câștigă cine aliniază primul 3 piese pe orice rând, coloană sau diagonală; dacă un jucător nu poate muta și nu există linie, este remiză.'
+    ],
+    fil: [
+      '3×3 na board, may tig-3 piraso ang bawat panig; ilalagay muna ang lahat ng 3 piraso sa mga bakanteng kahon.',
+      'Pagkatapos ng paglalagay, magpapalitan kayo sa paggalaw: pindutin ang sariling piraso, pagkatapos ang katabing bakanteng kahon (pataas, pababa, pakaliwa, pakanan; walang dayagonal).',
+      'Ang maunang makabuo ng 3 magkakasunod sa kahit anong hilera, kolum o dayagonal ang panalo; kapag walang magalaw at walang linya, tabla.'
     ]
   },
   'order_chaos': {
@@ -7598,6 +8362,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska 6×6; obě strany mohou každým tahem položit X nebo O, symbol si volí samy.',
       'Řád chce, aby na desce vznikla libovolná pětka v řadě (vodorovně, svisle nebo šikmo, bez rozdílu X/O); Chaos se tomu snaží zabránit.',
       'Jakmile pětka v řadě vznikne, Řád okamžitě vyhrává; pokud se deska zaplní bez pětky, vyhrává Chaos.'
+    ],
+    ro: [
+      'Tablă 6×6; la fiecare mutare, ambele părți pot plasa fie X, fie O, la alegere.',
+      'Ordinul trebuie să facă să apară pe tablă orice linie de cinci (orizontal, vertical sau diagonal, fără să conteze dacă e X sau O); Haosul trebuie să-l împiedice.',
+      'De îndată ce apare o linie de cinci, Ordinul câștigă imediat; dacă tabla se umple fără nicio linie de cinci, câștigă Haosul.'
+    ],
+    fil: [
+      '6×6 na board; sa bawat galaw, pwedeng maglagay ang dalawang panig ng X o O, depende sa pipiliin.',
+      'Ang Order ay kailangang makagawa ng kahit anong limang magkakasunod sa board (pahalang, patayo o pahilis, X man o O); ang Chaos ay kailangang pigilan ito.',
+      'Kapag may lumitaw na limang magkakasunod, agad na nananalo ang Order; kapag napuno ang board na wala pa nito, ang Chaos ang panalo.'
     ]
   },
   'sim': {
@@ -7670,6 +8444,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 bodů tvoří pravidelný šestiúhelník a mezi každými dvěma body vede hrana – celkem 15 hran.',
       'Hráči střídavě barví jednu neobarvenou hranu svou barvou; kdo první dokončí trojúhelník ve své barvě, prohrává.',
       'Když je obarveno všech 15 hran, jednobarevnému trojúhelníku se nelze vyhnout, takže hra vždy skončí vítězně a remíza není možná.'
+    ],
+    ro: [
+      '6 puncte așezate în hexagon regulat, cu o muchie între oricare două puncte, în total 15 muchii.',
+      'Cei doi jucători colorează pe rând câte o muchie necolorată cu propria culoare; cine formează primul un triunghi în culoarea sa pierde.',
+      'Când toate cele 15 muchii sunt colorate, nu se poate să nu existe un triunghi monocrom, deci jocul are mereu un câștigător și nu există remiză.'
+    ],
+    fil: [
+      '6 na tuldok na nakaayos sa regular na hexagon, may gilid sa pagitan ng bawat dalawang tuldok, 15 gilid lahat.',
+      'Magpapalitan ang dalawang manlalaro sa pagkulay ng isang walang kulay na gilid gamit ang sariling kulay; ang maunang makabuo ng tatsulok sa sariling kulay ang matatalo.',
+      'Kapag nakulayan na ang lahat ng 15 gilid, hindi maiiwasang may monochromatic na tatsulok, kaya laging may panalo — walang tabla.'
     ]
   },
   'quarto': {
@@ -7756,6 +8540,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vyhrajete, když 4 figurky v libovolné řadě, sloupci nebo diagonále sdílejí některou vlastnost (barvu, tvar, výšku či dutost).',
       'Pokud se všech 16 polí zaplní bez řady, je to remíza.',
       'AI: při výběru figurky dává soupeři tu s nejmenší šancí na dokončení řady a při pokládání nejprve hledá místo, kde řadu dokončí hned.'
+    ],
+    ro: [
+      'Tablă 4×4, 16 piese; fiecare piesă are patru atribute binare: deschis/închis la culoare, rotund/pătrat, scund/înalt, plin/gol.',
+      'În fiecare tură dați mai întâi adversarului o piesă nefolosită, iar el trebuie să o pună pe o căsuță goală; apoi el alege o piesă pentru voi.',
+      'Câștigați dacă 4 piese de pe orice rând, coloană sau diagonală împărtășesc oricare dintre atribute (culoare, formă, înălțime, gol).',
+      'Dacă toate cele 16 căsuțe se umplu fără nicio linie, este remiză.',
+      'AI: la alegerea piesei, dă adversarului piesa cu cele mai puține șanse de a completa o linie, iar la plasare caută mai întâi o poziție care completează imediat o linie.'
+    ],
+    fil: [
+      '4×4 na board, 16 na piraso; bawat piraso ay may apat na binary na katangian: maliwanag/madilim, bilog/hugis-kahon, mababa/mataas, solid/hollow.',
+      'Bawat turno, magbibigay ka muna sa kalaban ng isang hindi pa nagagamit na piraso, at kailangan niya itong ilagay sa bakanteng kahon; pagkatapos ay siya naman ang pipili ng piraso para sa iyo.',
+      'Mananalo ka kapag ang 4 na piraso sa kahit anong hilera, kolum o dayagonal ay may iisang katangian (kulay, hugis, taas, hollow).',
+      'Kapag napuno ang lahat ng 16 na kahon na walang linya, tabla ito.',
+      'AI: kapag pumipili ng piraso, ibinibigay nito sa kalaban ang pirasong may pinakakaunting pagkakataong makabuo ng linya, at kapag naglalagay, hinahanap muna ang puwestong agad na makakabuo ng linya.'
     ]
   },
   'quoridor': {
@@ -7836,6 +8634,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Je-li soupeř na sousedním poli a cílové pole je prázdné, můžete ho přeskočit; když je skok blokovaný, můžete uhnout diagonálně na prázdné pole po jeho boku.',
       'Zeď je dlouhá 2 pole, nesmí se překrývat ani křížit a nesmí nikoho zcela uzavřít (před položením zdi se oběma stranám ověří průchodnost).',
       'Vyhrává ten, kdo první dojde na soupeřovu základní řadu; pokud po 200 tazích není vítěze, je to remíza.'
+    ],
+    ro: [
+      'Tablă 9×9; Roșul pornește din mijlocul rândului de jos și trebuie să ajungă pe rândul de sus; Galbenul are scopul invers.',
+      'În fiecare tură alegeți una din două: mutați o căsuță (sus, jos, stânga sau dreapta) sau plasați un zid; fiecare parte are 10 ziduri.',
+      'Dacă adversarul este adiacent și căsuța de dincolo e goală, puteți sări peste el; dacă săritura e blocată, puteți merge în diagonală în căsuțele goale din lateralul lui.',
+      'Un zid are lungimea de 2 căsuțe, nu poate fi suprapus sau încrucișat și nu are voie să închidă complet pe niciuna dintre părți (înainte de plasare se verifică drumul pentru ambele părți).',
+      'Câștigă cine ajunge primul pe linia opusă; dacă după 200 de mutări nu există câștigător, este remiză.'
+    ],
+    fil: [
+      '9×9 na board; ang Pula ay nagsisimula sa gitna ng ibabang bahagi at kailangang makarating sa pinakataas na hilera; ang Dilaw ay kabaligtaran.',
+      'Bawat turno, pumili ng isa sa dalawa: gumalaw ng isang kahon (pataas, pababa, pakaliwa o pakanan), o maglagay ng pader; may tig-10 pader ang bawat panig.',
+      'Kapag katabi ang kalaban at bakante ang lalagyan, pwedeng tumalon; kapag hindi kayang tumalon, pwedeng gumalaw nang pahilis papunta sa bakanteng kahon sa gilid ng kalaban.',
+      'Dalawang cell ang haba ng pader, hindi pwedeng magpatong o magsalubong, at hindi rin pwedeng harangin nang tuluyan ang alinmang panig (may pagsusuri ng landas para sa dalawang panig bago maglagay ng pader).',
+      'Ang maunang makarating sa kabilang linya ang panalo; kapag pagkatapos ng 200 galaw ay wala pang panalo, tabla ito.'
     ]
   },
   'dots_boxes': {
@@ -7907,6 +8719,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hráči střídavě kreslí jednu nenakreslenou hranu; doplněním 4. strany políčka získáte jedno políčko a ihned hrajete znovu.',
       'Hra skončí, když všech 25 políček najde svého majitele; vyhrává ten s více políčky (25 je liché, takže remíza nenastane).',
       'AI: nejprve doplní políčka, potom se vyhýbá tomu, aby soupeři darovala třetí stranu.'
+    ],
+    ro: [
+      '6×6 puncte; se trasează muchii între punctele vecine; în total 60 de muchii.',
+      'Jucătorii trasează pe rând câte o muchie netrasată; cine completează a 4-a latură a unei căsuțe câștigă acea căsuță și mai mută imediat o dată.',
+      'Jocul se termină după ce toate cele 25 de căsuțe au stăpân; câștigă cine are mai multe căsuțe (25 este impar, deci nu se poate remiză).',
+      'AI: completează mai întâi căsuțele și, în al doilea rând, evită să-i ofere adversarului a 3-a latură.'
+    ],
+    fil: [
+      '6×6 na tuldok; gumuhit ng gilid sa pagitan ng magkatabing tuldok; 60 gilid lahat.',
+      'Magpapalitan ang mga manlalaro sa pagguhit ng isang hindi pa naguguhit na gilid; ang makakumpleto ng ika-4 na gilid ng isang kahon ay makakakuha nito at agad na may isa pang galaw.',
+      'Magtatapos ang laro kapag may may-ari na ang lahat ng 25 kahon; ang may mas maraming kahon ang panalo (kakaiba ang 25, kaya walang tabla).',
+      'AI: inuuna ang pagkumpleto ng kahon, at pagkatapos ay iniiwasang magbigay sa kalaban ng ika-3 gilid.'
     ]
   },
   'tripod': {
@@ -7978,6 +8802,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Každý tah: popojděte o jedno pole na sousední prázdné pole nebo přeskočte sousedního nepřítele na 2. pole ve stejném směru (musí být prázdné).',
       'Přeskočený nepřítel se odstraní; zajetí +1; pokud oběť byla v tu chvíli jediným hráčem ve hře s nejvyšším skóre, další +1 bonus.',
       'Vyhrává ten, kdo první dosáhne 4 bodů; vyhrává i poslední hráč s kameny; po 72 tazích se porovná skóre, potom počet kamenů na desce, a pokud je stále stejný, je remíza.'
+    ],
+    ro: [
+      'Tablă triunghiulară cu 28 de căsuțe; trei părți cu câte 3 piese, turele merg A→B→C; vecinătate pe șase direcții.',
+      'În fiecare tură: mergeți o căsuță într-un spațiu gol vecin sau săriți peste o piesă inamică vecină și aterizați în a 2-a căsuță de pe aceeași direcție (trebuie să fie goală).',
+      'Piesa inamică sărită este scoasă; captura dă +1; dacă victima era în acel moment singura cu cel mai mare punctaj dintre cei rămași în joc, se mai adaugă +1 recompensă.',
+      'Câștigă cine ajunge primul la 4 puncte; câștigă și ultimul jucător rămas cu piese; după 72 de mutări se compară punctele, apoi numărul de piese de pe tablă, iar dacă tot sunt egale, este remiză.'
+    ],
+    fil: [
+      'Tatsulok na board na may 28 cell; tatlong panig na may tig-3 piraso, salitan ang A→B→C; anim na direksyon ang kapitbahayan.',
+      'Bawat turno: gumalaw ng isang cell sa katabing bakanteng kahon, o tumalon sa ibabaw ng katabing piraso ng kalaban papunta sa ika-2 cell sa parehong direksyon (kailangang bakante).',
+      'Aalisin ang piraso ng kalabang tinalunan; +1 ang pagkuha; kapag ang nabiktima ay ang tanging may pinakamataas na puntos sa mga natitira pang manlalaro noon, may dagdag na +1 bounty.',
+      'Ang maunang makaabot sa 4 na puntos ang panalo; nananalo rin ang huling manlalarong may natitirang piraso; pagkatapos ng 72 galaw, ihahambing ang puntos, pagkatapos ang bilang ng piraso sa board, at kung pareho pa rin, tabla.'
     ]
   },
   'haul': {
@@ -8049,6 +8885,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Každý tah vyberte jedno ze tří: skok (rytíř skočí ve tvaru L na prázdné pole) / tlak (sousední bedna se posune přímo vzad o 1 pole) / tah (rytíř ustoupí o 1 pole a bedna ho následuje na jeho původní pole).',
       'Bedny nesmí opustit desku ani se překrývat; můžete tlačit či táhnout soupeřovu bednu; vyhrajete, když vaše bedna po vašem tahu stojí na vašem cíli.',
       'Vyhrajete také, když vaše bedna stojí na cíli již na začátku tahu (poté, co ji tam soupeř dotlačil); 60 tahů každého bez vítěze nebo dvě po sobě jdoucí kola bez platné akce na obou stranách znamenají remízu.'
+    ],
+    ro: [
+      'Tablă 6×6; fiecare parte are 1 cavaler, 1 cutie și 1 țintă; roșul începe.',
+      'În fiecare tură alegeți una din trei: săritură (cavalerul sare în L într-o căsuță goală) / împingere (o cutie vecină este împinsă cu 1 căsuță drept în spate) / tragere (cavalerul dă înapoi 1 căsuță, iar cutia îl urmează pe căsuța lui anterioară).',
+      'Cutia nu poate ieși de pe tablă și nu se poate suprapune; puteți împinge/trage și cutia adversarului; câștigați dacă la sfârșitul acțiunii voastre cutia voastră este pe ținta voastră.',
+      'Câștigați și dacă la începutul turei voastre cutia voastră este deja pe țintă (împinsă acolo de adversar); dacă fiecare jucător face 60 de mutări fără câștigător sau ambele părți au două ture consecutive fără nicio acțiune legală, este remiză.'
+    ],
+    fil: [
+      '6×6; bawat panig ay may 1 knight, 1 kahon at 1 target; ang pula ang mauna.',
+      'Bawat turno, pumili ng isa sa tatlo: talon (tatalon ang knight nang L papunta sa bakanteng cell) / tulak (itutulak ng 1 cell nang tuwid pabalik ang katabing kahon) / hatak (aabante ng 1 cell pabalik ang knight, at susunod ang kahon sa dating puwesto nito).',
+      'Hindi pwedeng lumabas sa board o magpatong ang kahon; pwedeng itulak/hatakin ang kahon ng kalaban; mananalo ka kapag sa dulo ng iyong galaw ay nasa sariling target na ang sariling kahon.',
+      'Mananalo ka rin kapag sa simula ng iyong turno ay nasa target na ang sariling kahon (naitulak doon ng kalaban); kapag 60 galaw bawat isa na walang panalo, o dalawang sunud-sunod na round na walang legal na aksyon ang dalawang panig, tabla ito.'
     ]
   },
   'muster': {
@@ -8115,6 +8963,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na začátku tahu se podívejte na 4 karty v držáku: můžete vybrat jen kartu, jejíž figurku máte a která má platný tah, a pohnout jednou figurkou tohoto druhu.',
       'Po tahu se karta odhodí, držák se posune doleva a doplní se jedna karta; když je balíček prázdný, odhozené karty se zamíchají zpět; zajetí krále okamžitě vyhrává.',
       'Pokud žádná ze čtyř karet nemůže táhnout: odhoďte nejlevější, doplňte jednu a předejte tah; 40 tahů v řadě bez zajetí je remíza.'
+    ],
+    ro: [
+      'Tablă 5×5, roșul jos și negrul sus; fiecare parte are câte o piesă din fiecare: rege / turn / cal / pion; 12 cărți de ordin (câte 3 pentru fiecare dintre cele patru tipuri).',
+      'La începutul turei priviți cele 4 cărți de pe suport: puteți alege doar o carte pentru care aveți piesa respectivă și o mutare legală, apoi mutați o piesă de acel tip.',
+      'După mutare, aruncați cartea, suportul se deplasează la stânga și trageți o carte nouă; când teancul de cărți se golește, amestecați cărțile aruncate înapoi; capturarea regelui aduce victoria imediat.',
+      'Dacă nicio piesă nu poate fi mutată pentru cele patru cărți: aruncați cartea cea mai din stânga, trageți una nouă și treceți rândul; 40 de mutări consecutive fără captură înseamnă remiză.'
+    ],
+    fil: [
+      '5×5, pula sa ibaba at itim sa itaas; bawat panig ay may tig-isa ng hari / rook / knight / pawn; 12 order card (tig-3 sa bawat isa sa apat na uri).',
+      'Sa simula ng turno, tingnan ang 4 na card sa rack: pipiliin lamang ang card kung mayroon kang ganoong piraso at may legal na lalagyan, pagkatapos ay igagalaw ang isang piraso ng uri na iyon.',
+      'Pagkatapos ng galaw, itatapon ang card, gagalaw pakaliwa ang rack, at bubunot ng isa; kapag naubos ang pile, ibabalik at ihahalo ang mga tinapong card; ang pagkuha sa hari ay agad na panalo.',
+      'Kapag walang pirasong magagalaw para sa lahat ng apat na card: itatapon ang pinakakaliwang card, bubunot ng isa, at lilipat ang turno; 40 sunud-sunod na galaw na walang pagkuha ay tabla.'
     ]
   },
   'the_green': {
@@ -8182,6 +9042,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepněte na cílové místo: vyberte jeden z osmi směrů a ujděte přesně tolik polí, kolik je číslo pod vámi; cesta ani místo dopadu nesmí projít pískem.',
       'Do jamky se počítá jen přesné přistání na ní; par každé jamky = nejkratší počet ran a rozpočet je par+3.',
       'Úroveň splníte, když z 9 jamek zvládnete alespoň 7; každá jamka je 100 bodů a každá nevyužitá rána z rozpočtu +10.'
+    ],
+    ro: [
+      'Grilă 7×7 cu numere de la 1 la 3 pe fiecare căsuță, aproximativ 8% sunt buncăre de nisip; tee-ul S este fix, iar gaura H este la cel puțin 5 căsuțe de S.',
+      'Atingeți destinația: alegeți una din opt direcții și zburați exact numărul de căsuțe scris sub picioare; nici traseul, nici locul de aterizare nu pot trece prin nisip.',
+      'Trebuie să aterizați exact pe gaură ca să intrați; la fiecare gaură par = numărul minim de lovituri, iar bugetul este par+3.',
+      'Treceți nivelul dacă terminați cel puțin 7 din 9 găuri; fiecare gaură valorează 100 de puncte, iar fiecare lovitură rămasă din buget dă +10.'
+    ],
+    fil: [
+      '7×7 na grid na may numero 1–3 sa bawat cell, mga 8% ay sand trap; nakapirmi ang tee na S, at ang butas na H ay may hindi bababa sa 5 cell ang layo mula sa S.',
+      'Pindutin ang pupuntahan: pumili ng isa sa walong direksyon at lumipad nang eksaktong bilang na nakasulat sa kinatatayuan; hindi pwedeng dumaan sa buhangin ang landas o ang bagsakan.',
+      'Kailangang eksaktong dumapo sa butas para makapasok; sa bawat butas, par = pinakamaikling bilang ng strike, at ang budget ay par+3.',
+      'Pasado ka kapag natapos mo ang hindi bababa sa 7 sa 9 na butas; 100 puntos bawat butas, at +10 sa bawat natitirang strike sa budget.'
     ]
   },
   'curb_kiss': {
@@ -8249,6 +9121,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na konci dráhy je několik bodových pásem; čím dále, tím více bodů (50/100/200/300).',
       'Vnější okraj posledního pásma je hrana propasti: zastavení za červenou čarou znamená v tomto kole 0 bodů; před prvním pásmem je jen 10 bodů.',
       'Jedna hra má 5 kol a celkové skóre se sčítá; čím blíž k červené čáře, tím napínavější to je.'
+    ],
+    ro: [
+      'Țineți apăsat pentru a încărca, iar la eliberare mașina alunecă cu viteza inițială și frânează prin frecare până se oprește.',
+      'La capătul pistei sunt mai multe benzi de punctaj, cu cât mai în spate, cu atât mai valoroase (50/100/200/300).',
+      'Marginea exterioară a ultimei benzi este linia prăpastiei: dacă vă opriți dincolo de linia roșie, runda valorează 0 puncte; dacă nu ajungeți la prima bandă, primiți doar 10 puncte.',
+      'O partidă are 5 runde și totalul se adună; cu cât vă opriți mai aproape de linia roșie, cu atât e mai palpitant.'
+    ],
+    fil: [
+      'Pindutin nang tuloy para mag-charge; pagbita, dadausdos ang kotse ayon sa inisyal na bilis at babagal dahil sa friction hanggang huminto.',
+      'Sa dulo ng track ay may ilang score band, at mas malayo ay mas mataas ang puntos (50/100/200/300).',
+      'Ang panlabas na gilid ng huling band ay ang linya ng bangin: kapag huminto ka sa kabila ng pulang linya, 0 puntos ang round na ito; kapag hindi umabot sa unang band, 10 puntos lang.',
+      '5 round bawat laro at pinagsasama-sama ang kabuuang puntos; mas malapit sa pulang linya, mas kabado.'
     ]
   },
   'pentago': {
@@ -8316,6 +9200,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Otáčet lze po i proti směru hodinových ručiček; otočení současně změní pozice kamenů obou stran.',
       'Po dokončení obou kroků se kontroluje pětka v řadě (vodorovně, svisle nebo šikmo ≥5); vyhrává jen pětka hráče na tahu.',
       'Pokud mají po otočení pětku obě strany, vyhrává hráč na tahu; pokud se deska zaplní a nikdo nemá pětku, je to remíza.'
+    ],
+    ro: [
+      'Tablă 6×6 împărțită în patru cadrane 3×3; în fiecare tură plasați mai întâi o bilă, apoi rotiți un cadran cu 90° (obligatoriu).',
+      'Rotiția poate fi în sensul acelor de ceasornic sau invers; rotirea mută simultan bilele ambelor părți.',
+      'După ambele etape se verifică cinci în linie (orizontal, vertical sau diagonal ≥5); câștigă doar dacă jucătorul care a mutat are cinci.',
+      'Dacă după rotire ambele părți au cinci, câștigă cel care a mutat; dacă tabla se umple fără cinci pentru nimeni, este remiză.'
+    ],
+    fil: [
+      '6×6 na board na nahahati sa apat na 3×3 na quadrant; bawat turno, maglagay muna ng isang bola, pagkatapos ay paikutin ang isang quadrant nang 90° (sapilitan).',
+      'Pwedeng pakanan o pakaliwa ang pag-ikot; sabay na nagbabago ang posisyon ng mga bola ng dalawang panig.',
+      'Pagkatapos ng dalawang hakbang, sinusuri ang limang magkakasunod (pahalang, patayo o pahilis ≥5); ang manlalarong gumalaw lang ang panalo kapag may lima ito.',
+      'Kapag pagkatapos ng pag-ikot ay may lima ang dalawang panig, ang gumalaw ang panalo; kapag napuno ang board na walang lima ang sinuman, tabla ito.'
     ]
   },
   'banqi': {
@@ -8383,6 +9279,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'První hráč otočí jednu figurku a tím určí svou barvu; poté může každý tah otočit jednu skrytou figurku, pohnout se o jedno pole nebo zajmout sousedního nepřítele.',
       'Hodnosti: generál > rádce > slon > vůz > kůň > dělo > pěšec; pěšec může zajmout generála, generál nemůže zajmout pěšce; dělo zajímá skokem přes přesně jednu figurku a nemůže brát sousední.',
       'Skrytou figurku je nutné nejprve otočit, než ji lze zajmout; vyhrajete, když soupeři nezůstane žádná figurka; 60 tahů v řadě bez zajetí je remíza.'
+    ],
+    ro: [
+      'Tablă 4×8, toate cele 32 de piese de șah sunt cu fața în jos; câte 16 roșii și negre.',
+      'Primul jucător întoarce o piesă și își stabilește culoarea; apoi, în fiecare tură, se poate întoarce o piesă ascunsă, muta o căsuță sau captura o piesă inamică adiacentă.',
+      'Ierarhia: general > consilier > elefant > car > cal > tun > soldat; soldatul poate lua generalul, dar generalul nu poate lua soldatul; tunul sare peste exact o piesă pentru a captura și nu poate lua piesele adiacente.',
+      'Piesele ascunse trebuie mai întâi întoarse pentru a putea fi capturate; câștigați dacă reduceți adversarul la 0 piese; 60 de mutări consecutive fără captură înseamnă remiză.'
+    ],
+    fil: [
+      '4×8 na board, lahat ng 32 piraso ng chess ay nakabaliktad; tig-16 pula at itim.',
+      'Magbabalik ang unang manlalaro ng isang piraso para itakda ang kulay; pagkatapos, sa bawat turno ay pwedeng magbalik ng isang nakabaliktad na piraso, gumalaw ng isang cell, o kumuha ng katabing piraso ng kalaban.',
+      'Ranggo: heneral > advisor > elepante > karo > kabayo > kanyon > sundalo; kayang kunin ng sundalo ang heneral, ngunit hindi kayang kunin ng heneral ang sundalo; ang kanyon ay tumatalon sa eksaktong isang piraso para kumain, at hindi kayang kumain ng katabi.',
+      'Kailangang baliktarin muna ang nakabaliktad na piraso bago ito makuha; panalo ka kapag naubos mo ang kalaban hanggang 0 piraso; 60 sunud-sunod na galaw na walang pagkuha ay tabla.'
     ]
   },
   'nine_morris': {
@@ -8450,6 +9358,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tři v řadě (mlýn) okamžitě zajmou jednu soupeřovu figurku; soupeřův mlýn smíte rozbít jen tehdy, když jsou všechny jeho figurky v mlýnech.',
       'Když hráči zbývají jen 3 figurky, může přeletět na libovolný prázdný bod – tomu se říká létání.',
       'Vyhrajete, když soupeři zbývají méně než tři figurky nebo nemá žádný tah; 50 tahů v řadě bez zajetí je remíza.'
+    ],
+    ro: [
+      '24 de puncte, câte 9 piese de fiecare parte; mai întâi se plasează pe rând, apoi se mută pe liniile vecine.',
+      'Trei în linie (trei piese aliniate) vă lasă să eliminați imediat o piesă a adversarului; puteți desface o linie de trei doar dacă toate piesele adversarului sunt în formații de trei.',
+      'Când o parte mai are doar 3 piese, poate zbura în orice punct gol — se numește „zbor”.',
+      'Câștigați dacă reduceți adversarul la mai puțin de 3 piese sau îl blocați fără nicio mutare; 50 de mutări consecutive fără captură înseamnă remiză.'
+    ],
+    fil: [
+      '24 na punto, tig-9 na piraso ang bawat panig; maglagay muna nang salitan, pagkatapos ay gumalaw sa magkatabing linya.',
+      'Ang tatlong magkakasunod (tatlong piraso sa isang linya) ay agad na kumukuha ng 1 piraso ng kalaban; pwede mo lang buwagin ang tatlong linya kapag lahat ng piraso ng kalaban ay nasa tatlong linya.',
+      'Kapag 3 piraso na lang ang natitira sa isang panig, pwede itong lumipad sa kahit anong bakanteng punto — tinatawag na \'paglipad\'.',
+      'Panalo ka kapag nabawasan ang kalaban nang wala pang 3 piraso o nablock ito nang walang galaw; 50 sunud-sunod na galaw na walang pagkuha ay tabla.'
     ]
   },
   'tidal_four': {
@@ -8572,6 +9492,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Položení: vyberte sloupec a kámen spadne do nejnižšího prázdného pole tohoto sloupce.',
       'Posun přílivu: celá řada se posune o jedno pole a platí jen tehdy, když je krajní pole na vytlačované straně prázdné; posun nespustí gravitaci, takže kameny mohou zůstat ve vzduchu.',
       'Po tahu se ihned kontroluje čtyřka v řadě: vyhrává jen vaše čtyřka; když soupeře posunete do čtyřky, počítá se to jako vaše prohra; čtyřka na obou stranách současně znamená remízu.'
+    ],
+    ro: [
+      'Tablă 7×7, roșul începe, galbenul urmează; în fiecare tură se plasează o piesă sau se împinge un rând.',
+      'Plasare: alegeți o coloană, iar piesa cade în cea mai de jos căsuță goală de pe coloană.',
+      'Împingerea valului: întregul rând se deplasează cu o căsuță, legal doar dacă partea dinspre care se împinge este goală; împingerea nu declanșează gravitația, piesele pot rămâne suspendate.',
+      'După acțiune se verifică imediat patru în linie: doar dacă voi faceți patru câștigați; dacă îl împingeți pe adversar să facă patru, pierdeți; dacă ambele părți au patru simultan, este remiză.'
+    ],
+    fil: [
+      '7×7 na board, pula ang mauna at dilaw ang susunod; bawat turno ay maglalagay ng piraso o magtutulak ng isang hilera.',
+      'Paglagay: pumili ng kolum, at babagsak ang piraso sa pinakamababang bakanteng cell nito.',
+      'Pagpapadala ng alon: ang buong hilera ay gumagalaw ng isang cell, legal lang kapag bakante ang gilid na tinutulakan; hindi nagdudulot ng gravity ang pagtulak, kaya pwedeng lumutang ang mga piraso.',
+      'Pagkatapos ng galaw, agad na sinusuri ang apat na magkakasunod: panalo ka lang kapag ikaw ang nakabuo ng apat; kapag naitulak mo ang kalaban na makabuo ng apat, talo ka; kapag sabay na may apat ang dalawang panig, tabla.'
     ]
   },
   'one_line': {
@@ -8694,6 +9626,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Začněte ve zvýrazněném výchozím bodě a jděte jen po sousedních dosud nepoužitých hranách.',
       'Klepnutím na uzel postoupíte; chybný krok lze vrátit zpět a nová úloha vygeneruje nový graf.',
       'Úroveň splníte, když projdete všechny hrany; skóre se počítá podle počtu hran.'
+    ],
+    ro: [
+      'Tabla este un graf de tip grilă, cu muchii generate aleatoriu, care garantează existența unui traseu ce parcurge totul dintr-o singură trecere.',
+      'Porniți din nodul de start evidențiat și mergeți doar pe muchiile adiacente pe care nu ați mai trecut.',
+      'Atingeți nodurile pentru a înainta; o mutare greșită poate fi anulată, iar o problemă nouă generează un graf nou.',
+      'Treceți nivelul când parcurgeți toate muchiile; punctajul se calculează după numărul de muchii.'
+    ],
+    fil: [
+      'Ang board ay isang grid graph na random na nabubuo ang mga gilid, at ginagarantiyang may landas na kayang tapusin sa isang tuloy-tuloy na paglalakbay.',
+      'Magsimula sa naka-highlight na panimulang node at dumaan lamang sa mga katabing gilid na hindi pa napupuntahan.',
+      'Pindutin ang mga node para umusad; pwedeng i-undo ang maling galaw, at may bagong graph kapag nagpalit ng puzzle.',
+      'Pasado ka kapag natapos mo ang lahat ng gilid; ang puntos ay kinukuwenta ayon sa bilang ng gilid.'
     ]
   },
   'one_more_run': {
@@ -8835,6 +9779,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Při neúspěchu vám štít umožní další pokus, jinak běh končí; po zdolání 10 úrovní úroveň splníte.',
       'Skóre = úroveň + zbývající čas; čím dál jdete, tím rychleji to běží.',
       'Každá hra má náhodnou variantu: standardní / vichr / železný muž / hojnost.'
+    ],
+    ro: [
+      'O singură rundă lungă: ținte de reacție, secvențe de memorie și calcul rapid se rotesc.',
+      'Fiecare nivel are timp limită; la reușită alegeți o îmbunătățire: scut / mai încet / sari peste nivel.',
+      'Dacă aveți scut, puteți reîncerca după o greșeală; altfel cursa se termină; parcurgeți 10 niveluri ca să treceți.',
+      'Scor = nivelul atins + timpul rămas; pe măsură ce înaintați, ritmul devine mai rapid.',
+      'Fiecare partidă primește un modificator aleatoriu: Standard / Vânt puternic / Om de fier / Belșug.'
+    ],
+    fil: [
+      'Isang tuloy-tuloy na laro: nagpapalitan ang mga target sa reaksyon, sequence sa memorya at mabilisang kalkulasyon.',
+      'May time limit ang bawat antas; kapag nagtagumpay, pumili ng upgrade: shield / pabagalin / laktawan ang antas.',
+      'Kapag may shield, pwede kang mag-subukang muli pagkatapos mabigo; kung wala, tapos na ang run; tapusin ang 10 antas para makapasa.',
+      'Puntos = antas + natitirang oras; habang tumatagal, lalong bumibilis.',
+      'Bawat laro ay may random na modifier: Standard / Malakas na Hangin / Ironman / Sagana.'
     ]
   },
   'junqi4': {
@@ -8977,6 +9935,20 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pohyb na sousední pole nebo klouzání rovně po železnici; ženista může libovolně zatáčet přes prázdná pole.',
       'Vyšší hodnost poráží nižší, stejné zaniknou obě; bomba zničí obě; minu může zneškodnit jen ženista; zmocnění se vlajky vyřadí danou stranu ze hry.',
       'Vyhrajete, když se zmocníte vlajek obou nepřátelských stran.'
+    ],
+    ro: [
+      'Patru jucători, două echipe: voi sunteți roșu (jos), în față este coechipierul, iar stânga și dreapta sunt inamicii.',
+      'Fiecare parte are 25 de piese, steagul este în cartierul general; piesele din tabere nu pot fi atacate, iar cele din cartierul general nu se pot mișca.',
+      'O căsuță adiacentă sau alunecare în linie dreaptă pe căile ferate; geniștii pot face orice cotitură prin căsuțele goale.',
+      'Rangul mai mare învinge, rangurile egale pier amândouă; bomba distruge ambele piese; minele pot fi deminate doar de geniști; cine cucerește steagul elimină acea parte.',
+      'Câștigați dacă cuceriți ambele steaguri inamice.'
+    ],
+    fil: [
+      'Apat na manlalaro, dalawang koponan: ikaw ang pula (sa ibaba), ang nasa tapat ay kakampi, at ang kaliwa at kanan ay kalaban.',
+      'Tig-25 piraso ang bawat panig, nasa punong-himpilan ang bandila; hindi pwedeng atakihin ang mga piraso sa kampo, at hindi gumagalaw ang mga piraso sa punong-himpilan.',
+      'Isang katabing cell o pagdulas nang tuwid sa mga riles; ang engineer ay pwedeng lumiko saan man sa mga bakanteng cell.',
+      'Ang mas mataas na ranggo ay nananalo, parehong namamatay ang magkapantay; parehong namamatay ang bomba at kalaban; engineer lang ang makakakuha ng mina; ang makakuha ng bandila ay nag-aalis sa panig na iyon.',
+      'Mananalo ka kapag nakuha mo ang dalawang bandila ng kalaban.'
     ]
   },
   'draughts': {
@@ -9099,6 +10071,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pěšec se pohybuje o jedno pole diagonálně vpřed; při zajímání může skočit vpřed i vzad.',
       'Zajímání je povinné a musíte zvolit tah, který zajme nejvíce figurek.',
       'Pěšec se na poslední řadě promění v krále a král může po diagonálách táhnout i brát na libovolnou vzdálenost; vyhrajete, když soupeři vezmete nebo zablokujete všechny figurky.'
+    ],
+    ro: [
+      'Jucați cu alb și mutați primul: atingeți o piesă proprie, apoi un punct albastru.',
+      'Pionii merg o căsuță în diagonală înainte; capturile pot sări înainte sau înapoi.',
+      'Capturile sunt obligatorii și trebuie aleasă secvența care ia cele mai multe piese.',
+      'Pionii ajunși pe ultimul rând se încoronează regi, iar regii se mișcă și capturează pe orice distanță în diagonală; câștigați dacă luați toate piesele adversarului sau îl blocați complet.'
+    ],
+    fil: [
+      'Ikaw ang puti at mauuna: pindutin ang sariling piraso, pagkatapos ang asul na tuldok.',
+      'Ang mga pawn ay gumagalaw ng isang cell pahilis pasulong; ang pagkuha ay pwedeng tumalon pasulong o paatras.',
+      'Sapilitan ang pagkuha, at kailangang piliin ang galaw na kumukuha ng pinakamaraming piraso.',
+      'Nagiging hari ang mga pawn na umabot sa huling hilera, at ang mga hari ay gumagalaw at kumakain sa kahit anong layo pahilis; panalo ka kapag naubos mo ang mga piraso ng kalaban o nablock mo ito.'
     ]
   },
   'three_kingdoms': {
@@ -9181,6 +10165,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vyšší poráží nižší, stejné zaniknou obě; vlajka se nemůže pohybovat a kterákoli nepřátelská figurka ji může útokem získat.',
       'Vyhrává ten, komu zůstane vlajka jako poslednímu; pokud žádná z přeživších stran nemá tah, je to remíza.',
       'Strana, která nemá tah, se automaticky přeskočí; pokud nemá tah žádná z přeživších stran, je vyhlášena remíza.'
+    ],
+    ro: [
+      'Trei părți cu câte nouă piese, care mută pe rând câte o căsuță; cucerirea steagului elimină o parte.',
+      'Rangul mai mare învinge, iar rangurile egale pier amândouă; steagul nu se mișcă, iar orice piesă inamică ce atacă steagul îl cucerește.',
+      'Câștigă ultima parte care mai are steagul; dacă toate părțile rămase nu au nicio mutare, este remiză.',
+      'Partea fără nicio mutare sare automat; dacă toate părțile rămase nu au nicio mutare, se declară remiză.'
+    ],
+    fil: [
+      'Tatlong panig na may tig-siyam na piraso, salitan na gumagalaw ng isang cell; ang pagkuha ng bandila ay nag-aalis sa isang panig.',
+      'Ang mas mataas na ranggo ay nananalo, at parehong namamatay ang magkapantay; hindi gumagalaw ang bandila, at ang kahit anong piraso ng kalaban na umatake sa bandila ay nakukuha ito.',
+      'Ang huling panig na may natitirang bandila ang panalo; kapag wala nang magalaw ang lahat ng natitirang panig, tabla ito.',
+      'Automatic na lalaktawan ang panig na walang magalaw; kapag wala nang magalaw ang lahat ng natitirang panig, idedeklarang tabla.'
     ]
   },
 
@@ -9304,6 +10300,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vyšší poráží nižší a stejné se navzájem zajímají; krysa může zajmout slona, ale slon krysu ne.',
       'Do vody může jen krysa; krysa ve vodě nemůže zajmout figurku na břehu.',
       'Lev a tygr mohou přeskočit řeku (když je v řece krysa, skočit nelze); vyhrajete, když dojdete do soupeřova doupěte.'
+    ],
+    ro: [
+      'Jucați cu roșu și mutați primul: atingeți un animal propriu, apoi un punct albastru.',
+      'Rangul mai mare capturează rangul mai mic, iar rangurile egale se pot mânca reciproc; șobolanul poate mânca elefantul, dar elefantul nu poate mânca șobolanul.',
+      'Doar șobolanul poate intra în apă; șobolanul din apă nu poate captura piese de pe uscat.',
+      'Leul/tigrul pot sări peste râu (dacă în râu este un șobolan, nu pot sări); câștigați dacă intrați în bârlogul adversarului.'
+    ],
+    fil: [
+      'Ikaw ang pula at mauuna: pindutin ang sariling hayop, pagkatapos ang asul na tuldok.',
+      'Ang mas mataas na ranggo ay kumakain sa mas mababa, at kayang kainin ng magkapantay ang isa\'t isa; kayang kainin ng daga ang elepante, ngunit hindi kayang kainin ng elepante ang daga.',
+      'Ang daga lang ang pwedeng pumasok sa tubig; hindi kayang kumain ng daga sa tubig ang pirasong nasa lupa.',
+      'Pwedeng tumalon ng leon/tigre sa ilog (hindi pwedeng tumalon kapag may daga sa ilog); mananalo ka kapag nakapasok ka sa yungib ng kalaban.'
     ]
   },
   'chess': {
@@ -9426,6 +10434,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Jezdec skáče, střelec chodí diagonálně, věž rovně, dáma obojím způsobem a král o jedno pole.',
       'Rošáda: král ani věž se ještě nepohnuli, mezi nimi nestojí figurka a král neprochází polem, na které útočí soupeř.',
       'Pěšec se na poslední řadě může proměnit; na šach je třeba odpovědět a mat znamená výhru.'
+    ],
+    ro: [
+      'Jucați cu alb și mutați primul: atingeți o piesă proprie, apoi un punct albastru pentru a vă muta.',
+      'Calul se mișcă în L, nebunul în diagonală, tura în linie dreaptă, dama în ambele feluri, iar regele câte o căsuță.',
+      'Rocada: regele și tura nu trebuie să fi mutat, între ele să nu fie piese, iar regele să nu treacă prin căsuțe atacate.',
+      'Pionii pot fi promovați pe ultimul rând; când sunteți în șah trebuie să răspundeți, iar șah-matul aduce victoria.'
+    ],
+    fil: [
+      'Ikaw ang puti at mauuna: pindutin ang sariling piraso, pagkatapos ang asul na tuldok para ilipat ito.',
+      'Ang kabayo ay lumulundag nang L, ang bishop ay pahilis, ang rook ay tuwid, ang reyna ay pareho, at ang hari ay isang cell.',
+      'Castling: hindi pa dapat gumalaw ang hari at rook, walang piraso sa pagitan, at hindi dumadaan ang hari sa inaatakeng kahon.',
+      'Pwedeng mag-promote ang pawn sa huling hilera; kailangang sagutin ang check, at ang checkmate ay panalo.'
     ]
   },
   'reversi': {
@@ -9530,6 +10550,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hrajete černými a začínáte; po tahu se všechny bílé figurky sevřené na stejné linii otočí na černé.',
       'Kámen smíte položit jen tam, kde sevřete soupeřovy figurky; když nemáte platný tah, tah se automaticky přeskočí.',
       'Když ani jedna strana nemůže hrát (nebo se deska zaplní), spočítají se kameny; více černých znamená splněnou úroveň.'
+    ],
+    ro: [
+      'Jucați cu negru și mutați primul; după plasare, toate piesele albe prinse pe aceeași linie se întorc în negre.',
+      'Puteți plasa doar acolo unde puteți prinde piese inamice; dacă nu aveți nicio mutare, săriți automat.',
+      'Când niciuna dintre părți nu mai are mutări (sau tabla se umple), se numără piesele; dacă negrul are mai multe, treceți nivelul.'
+    ],
+    fil: [
+      'Ikaw ang itim at mauuna; pagkatapos maglagay, ang lahat ng puting pirasong nakulong sa parehong linya ay nagiging itim.',
+      'Pwede ka lang maglagay kung may makukulong kang piraso ng kalaban; kapag wala kang legal na galaw, automatic kang lalaktaw.',
+      'Kapag wala nang magalaw ang dalawang panig (o napuno na ang board), bibilangin ang mga piraso; kapag mas marami ang itim, pasado ka.'
     ]
   },
   'sudoku_hex': {
@@ -9634,6 +10664,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mřížka má podle obtížnosti 4×4 / 6×6 / 8×8; každý řádek a sloupec musí obsahovat čísla 1–N bez opakování.',
       'Ani čísla v jednotlivých silně orámovaných oddílech se nesmí opakovat.',
       'Klepnutím vyberte prázdné pole a vyplňte ho klepnutím na číslici dole, ✕ jím vymažete; po 5 chybách selžete.'
+    ],
+    ro: [
+      'Grilă 4×4 / 6×6 / 8×8 în funcție de dificultate; fiecare rând și fiecare coloană trebuie să conțină 1~N fără repetări.',
+      'Nici cifrele din fiecare regiune delimitată cu linii groase nu pot fi repetate.',
+      'Atingeți o căsuță goală, apoi o cifră de dedesubt pentru a o completa; atingeți «✕» pentru a șterge; la 5 greșeli eșuați.'
+    ],
+    fil: [
+      '4×4 / 6×6 / 8×8 ang grid depende sa antas ng hirap; bawat hilera at kolum ay kailangang may 1~N nang walang inuulit.',
+      'Hindi rin pwedeng maulit ang mga numero sa loob ng bawat kahong may makapal na linya.',
+      'Pindutin ang bakanteng kahon at pagkatapos ang numero sa ibaba para punan ito, o pindutin ang \'✕\' para burahin; kapag umabot sa 5 ang mali, mabibigo ka.'
     ]
   },
   'wordle': {
@@ -9738,6 +10778,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Uhodněte pětipísmenné anglické slovo; máte celkem 5 pokusů.',
       'Napište slovo na klávesnici na obrazovce a odešlete klepnutím na ⏎.',
       'Zelená = správné písmeno i pozice, žlutá = správné písmeno na špatné pozici, šedá = slovo toto písmeno neobsahuje.'
+    ],
+    ro: [
+      'Ghiciți un cuvânt englezesc de 5 litere, cu 5 încercări în total.',
+      'Tastați cu tastatura de pe ecran, apoi apăsați ⏎ pentru a trimite.',
+      'Verde = litera și poziția sunt corecte, galben = litera e corectă, dar poziția e greșită, gri = litera nu există în cuvânt.'
+    ],
+    fil: [
+      'Hulaan ang isang 5-letrang salitang Ingles, na may 5 pagsubok sa kabuuan.',
+      'I-type gamit ang on-screen keyboard at pindutin ang ⏎ para i-submit.',
+      'Berde = tama ang titik at posisyon, dilaw = tama ang titik pero mali ang posisyon, abo = wala ang titik na iyon sa salita.'
     ]
   },
   'schulte': {
@@ -9842,6 +10892,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce jsou zamíchaná čísla 1–25 a vy je musíte postupně klepat v pořadí od 1 do 25.',
       'Chybné kliknutí blikne červeně a čas se zaznamená.',
       'Po naklepání posledního čísla je úroveň splněná.'
+    ],
+    ro: [
+      'Numerele 1~25 sunt amestecate într-o grilă și trebuie să le atingeți în ordine, de la 1 la 25.',
+      'O atingere greșită clipește roșu, iar timpul este înregistrat.',
+      'Treceți nivelul după ce atingeți ultimul număr.'
+    ],
+    fil: [
+      'Ang mga numero 1~25 ay hinalo sa isang grid, at kailangan mong pindutin ang mga ito nang sunud-sunod mula 1 hanggang 25.',
+      'Ang maling pindot ay kumukurap na pula, at itatala ang oras.',
+      'Pasado ka pagkatapos pindutin ang huling numero.'
     ]
   },
   'simon_says': {
@@ -9946,6 +11006,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Čtyři barevná pole se postupně rozsvítí a vy je musíte naklepat zpět ve stejném pořadí.',
       'Každé splněné kolo prodlouží sekvenci o jeden krok.',
       'Jedno chybné kliknutí ukončí pokus; když vydržíte do 12. kola, úroveň splníte.'
+    ],
+    ro: [
+      'Patru zone colorate se aprind pe rând; trebuie să le atingeți înapoi în aceeași ordine.',
+      'La fiecare rundă trecută, secvența se lungește cu un pas.',
+      'O singură atingere greșită încheie runda; rezistați până la runda 12 ca să treceți nivelul.'
+    ],
+    fil: [
+      'Apat na kulay na pad ay liliwanag nang sunud-sunod — pindutin muli ang mga ito sa parehong ayos.',
+      'Sa bawat round na malalampasan, humahaba ng isang hakbang ang sequence.',
+      'Isang maling pindot lang ay tapos na; makalampas hanggang round 12 para makapasa.'
     ]
   },
   'solitaire': {
@@ -10050,6 +11120,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sedm sloupců se skládá tak, aby se barvy střídaly a hodnoty klesaly.',
       'Do prázdného sloupce lze položit jen K.',
       'Úroveň splníte, když všech 52 karet skončí v základních balíčcích; když nemůžete otočit ani nikam položit kartu, selžete.'
+    ],
+    ro: [
+      'Cele 7 coloane de cărți se construiesc cu culori alternate și ranguri descrescătoare.',
+      'Într-o coloană goală se poate pune doar un K.',
+      'Treceți nivelul când toate cele 52 de cărți ajung în teancurile de bază; dacă nu mai puteți întoarce nicio carte și nici nu mai există mutări, eșuați.'
+    ],
+    fil: [
+      'Ang 7 kolum ng baraha ay inilalagay nang salit-salit ang kulay at pababang ranggo.',
+      'Sa bakanteng kolum, K lang ang pwedeng ilagay.',
+      'Pasado ka kapag nasa foundation pile na ang lahat ng 52 baraha; kapag wala nang mababalik o malalagyan, mabibigo ka.'
     ]
   },
   'memory': {
@@ -10154,6 +11234,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Otáčejte dvě karty najednou; líce karet jsou emoji.',
       'Když jsou obrázky stejné, karty zůstanou lícem nahoru; když různé, otočí se zpět.',
       'Když jsou všechny karty spárované, úroveň splníte.'
+    ],
+    ro: [
+      'Întoarceți câte două cărți o dată; fețele cărților sunt emoji.',
+      'Perechile identice rămân întoarse, iar cele diferite se întorc la loc.',
+      'Treceți nivelul când toate cărțile sunt împerecheate.'
+    ],
+    fil: [
+      'Magbalik ng dalawang baraha sa isang pagkakataon; emoji ang mga nakaguhit sa mukha ng baraha.',
+      'Nananatiling nakabaliktad ang magkaparehong pares, at bumabalik naman ang hindi magkatugma.',
+      'Pasado ka kapag napagtugma na ang lahat ng baraha.'
     ]
   },
   'nim': {
@@ -10258,6 +11348,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tři hromádky s 3, 5 a 7 kameny; střídavě se odebírá libovolné množství kamenů z jedné hromádky.',
       'Klepnutím na k-tý kámen odeberete z této hromádky k kamenů.',
       'Kdo vezme poslední kámen, prohrává – úroveň splníte, když poslední kámen vezme AI.'
+    ],
+    ro: [
+      'Trei grămezi cu 3, 5 și 7 pietre; jucați pe rând și luați oricâte pietre dintr-o singură grămadă.',
+      'Atingerea pietrei a k-a = luați k pietre din grămada respectivă.',
+      'Cine ia ultima piatră pierde — faceți ca AI-ul să ia ultima piatră pentru a trece nivelul.'
+    ],
+    fil: [
+      'Tatlong tumpok na may 3, 5 at 7 bato; magpapalitan kayo sa pagkuha ng kahit ilang bato mula sa isang tumpok.',
+      'Ang pagpindot sa ika-k na bato = kukuha ng k bato mula sa tumpok na iyon.',
+      'Ang kukuha ng huling bato ang matatalo — ipakuha sa AI ang huling bato para makapasa.'
     ]
   },
   'phonetic_guess': {
@@ -10362,6 +11462,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete mezinárodní fonetický přepis a ze 4 slov vyberete to, které mu odpovídá.',
       'Počet otázek se mění podle obtížnosti (Střední: 8 otázek).',
       'Úroveň splníte s alespoň 6 správnými odpověďmi.'
+    ],
+    ro: [
+      'Vi se dă o transcriere fonetică internațională; alegeți cuvântul corespunzător dintre 4.',
+      'Numărul de întrebări variază cu dificultatea (8 pe Normal).',
+      'Treceți nivelul cu cel puțin 6 răspunsuri corecte.'
+    ],
+    fil: [
+      'Bibigyan ka ng phonetic transcription — piliin ang katumbas na salita mula sa 4.',
+      'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (8 sa Normal).',
+      'Pasado ka kapag 6 o higit pang sagot ang tama.'
     ]
   },
   'sieve_visualizer': {
@@ -10466,6 +11576,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Podívejte se, jak Eratosthenovo síto odhaluje prvočísla.',
       'Najděte nejmenší neškrtnuté číslo p (to je prvočíslo) a od p² výše postupně škrtněte jeho násobky.',
       'Skončete, jakmile p² překročí 100; po dokončení síta je úroveň splněná a skóre se počítá podle počtu nalezených prvočísel.'
+    ],
+    ro: [
+      'Urmăriți cum Ciurul lui Eratostene scoate la iveală numerele prime.',
+      'Găsiți cel mai mic număr nemarcat p (acesta este prim) și tăiați-i multiplii unul câte unul, începând de la p².',
+      'Ne oprim când p² depășește 100; terminarea cernutului încheie nivelul, iar punctajul se acordă după numărul de prime găsite.'
+    ],
+    fil: [
+      'Panoorin kung paano inilalabas ng Sieve of Eratosthenes ang mga prime.',
+      'Hanapin ang pinakamaliit na hindi pa natatandaang numero p (ito ang prime), at isa-isang ekisan ang mga multiple nito simula sa p².',
+      'Titigil kapag lumampas ang p² sa 100; pagkatapos ng sieve, pasado ka, at ang puntos ay ayon sa bilang ng mga nahanap na prime.'
     ]
   },
   'snake_3d': {
@@ -10570,6 +11690,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Prostorová krabice o 3 vrstvách × 4×4, celkem 48 polí; pohybujte se nahoru, dolů, doleva a doprava a použijte dva další klávesy pro vzestup a sestup o vrstvu.',
       'Snědením potravy se tělo prodlouží.',
       'Úroveň splníte, když dosáhnete 8 dílků; náraz do zdi nebo kousnutí do sebe znamená neúspěch.'
+    ],
+    ro: [
+      'O cutie 3D cu 3 straturi × 4×4, în total 48 de celule; vă mișcați cu sus/jos/stânga/dreapta, plus două butoane pentru „urcă un strat / coboară un strat”.',
+      'Când mănâncă mâncarea, corpul i se lungește.',
+      'Treceți nivelul când ajungeți la 8 segmente; dacă loviți peretele sau vă mușcați propriul corp, eșuați.'
+    ],
+    fil: [
+      'Isang 3D na kahon na 3 layer × 4×4, 48 cell lahat; gumagalaw gamit ang pataas/pababa/kaliwa/kanan, at may dalawang karagdagang button na \'umakyat ng layer / bumaba ng layer\'.',
+      'Kapag nakakain ng pagkain, humahaba ang katawan.',
+      'Pasado ka kapag umabot sa 8 segment; kapag bumangga sa dingding o nakagat ang sariling katawan, mabibigo ka.'
     ]
   },
   'sorting_visualizer': {
@@ -10674,6 +11804,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '12 sloupců náhodné výšky; vyberte algoritmus (bublinkové / vkládací / výběrové / rychlé řazení).',
       'Přehrávejte každé porovnání a výměnu automaticky nebo krok za krokem – oranžová znamená porovnávání, zelená už je seřazená.',
       'Když je celá řada seřazená, úroveň splníte; čím méně porovnání a výměn, tím vyšší skóre.'
+    ],
+    ro: [
+      '12 bare cu înălțimi aleatoare; alegeți un algoritm (bule / inserție / selecție / rapid).',
+      'Redați automat sau pas cu pas fiecare „comparație” și „schimb” — portocaliul este elementul comparat acum, verdele este deja sortat.',
+      'Treceți nivelul când întreaga coloană este sortată; cu cât comparațiile și schimburile sunt mai puține, cu atât punctajul e mai mare.'
+    ],
+    fil: [
+      '12 bar na random ang taas — pumili ng algorithm (bubble, insertion, selection o quick).',
+      'I-play nang automatic o hakbang-hakbang ang bawat \'paghahambing\' at \'pagpapalit\' — ang orange ay kasalukuyang ihinahambing, ang berde ay nakapagsunod na.',
+      'Pasado ka kapag maayos na ang buong hanay; mas kaunti ang paghahambing at pagpapalit, mas mataas ang puntos.'
     ]
   },
   'spider_solitaire': {
@@ -10778,6 +11918,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 balíčků pikí, A až K, celkem 104 karet rozložených do 10 sloupců.',
       'Můžete přesunout celou sestupnou řadu karet lícem nahoru na kartu o jednu hodnotu vyšší; na prázdný sloupec lze položit jakoukoli kartu.',
       'Jakmile je kompletní sestava K→A hotová, automaticky se odebere; když nasbíráte požadovaný počet sestav, úroveň splníte.'
+    ],
+    ro: [
+      '8 pachete de pică, de la A la K, în total 104 cărți, așezate în 10 coloane.',
+      'Puteți muta un grup întreg de cărți descoperite în ordine descrescătoare peste o carte cu un rang imediat mai mare; într-o coloană goală se poate pune orice carte.',
+      'O serie completă K→A se strânge automat; treceți nivelul când strângeți numărul de serii cerut de dificultate.'
+    ],
+    fil: [
+      '8 na deck ng spades, A~K, 104 na baraha lahat, na inayos sa 10 kolum.',
+      'Pwedeng ilipat ang buong sunud-sunod na nakaharap na baraha pababa sa ranggo papunta sa barahang mas mataas ng isa; sa bakanteng kolum ay pwedeng ilagay ang kahit anong baraha.',
+      'Kapag nakumpleto ang isang buong seryeng K→A, automatic itong kinukuha; pasado ka kapag nakumpleto ang itinakdang bilang ng serye sa antas na ito.'
     ]
   },
   'akari': {
@@ -10882,6 +12032,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Lampu osvětluje své pole a svítí přímo nahoru, dolů, doleva a doprava, dokud nenarazí na černou stěnu.',
       'Dvě lampy na sebe nesmí vidět (mezi nimi musí být zeď).',
       'Číslo na stěně = počet lamp, které se jí přímo dotýkají, a musí být přesně stejný; úroveň splníte, když jsou všechna prázdná pole osvětlená a všechna čísla splněná; po 8 porušeních selžete.'
+    ],
+    ro: [
+      'O lampă luminează propria căsuță și razele drepte sus, jos, stânga și dreapta, oprindu-se la un zid negru.',
+      'Două lămpi nu se pot vedea între ele (între ele trebuie să fie un zid).',
+      'Numărul de pe un zid = numărul de lămpi direct alăturate lui, care trebuie să fie exact egal; treceți nivelul când toate căsuțele goale sunt luminate și toate numerele sunt respectate; la 8 încălcări eșuați.'
+    ],
+    fil: [
+      'Ang ilaw ay tumatama sa sariling cell at nagliliwanag nang tuwid pataas, pababa, pakaliwa at pakanan, humihinto kapag may itim na pader.',
+      'Hindi pwedeng magkita ang dalawang ilaw (kailangang may pader sa pagitan nila).',
+      'Ang numero sa pader = bilang ng mga ilaw na katabi nito, at kailangang eksaktong tugma; pasado ka kapag naliwanagan ang lahat ng bakanteng cell at natugunan ang lahat ng numero; kapag umabot sa 8 ang paglabag, mabibigo ka.'
     ]
   },
   'binary_puzzle': {
@@ -10986,6 +12146,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mřížka 6×6, do každého pole se doplní 0 nebo 1.',
       'Každý řádek a sloupec musí obsahovat přesně 3 nuly a 3 jedničky.',
       'V žádném řádku ani sloupci nesmí být tři stejné číslice v řadě.'
+    ],
+    ro: [
+      'O tablă 6×6, fiecare căsuță se completează cu 0 sau 1.',
+      'Fiecare rând și fiecare coloană trebuie să aibă exact 3 de 0 și 3 de 1.',
+      'Niciun rând și nicio coloană nu poate conține trei cifre identice una după alta.'
+    ],
+    fil: [
+      'Isang 6×6 na board, bawat cell ay may 0 o 1.',
+      'Bawat hilera at kolum ay kailangang may eksaktong 3 na 0 at 3 na 1.',
+      'Walang hilera o kolum na pwedeng may tatlong magkakaparehong digit na magkakasunod.'
     ]
   },
   'bridges': {
@@ -11090,6 +12260,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mostem lze spojit jen dva ostrovy ve stejném řádku nebo sloupci, mezi nimiž nestojí jiný ostrov.',
       'Mezi dvěma ostrovy mohou být nejvýše 2 mosty a mosty se nesmí křížit.',
       'Číslo na ostrově = počet mostů k němu připojených a musí přesně odpovídat; úroveň splníte, když jsou všechna čísla splněná a všechny ostrovy tvoří jeden celek.'
+    ],
+    ro: [
+      'Doar două insule de pe același rând sau aceeași coloană pot fi legate prin pod, fără nicio altă insulă între ele.',
+      'Între două insule pot fi cel mult 2 poduri, iar podurile nu se pot încrucișa.',
+      'Numărul de pe o insulă = numărul de poduri legate de ea, care trebuie să fie exact egal; treceți nivelul când toate cerințele sunt respectate și toate insulele formează o singură rețea conectată.'
+    ],
+    fil: [
+      'Ang dalawang isla lamang sa parehong hilera o kolum ang pwedeng pagkabit ng tulay, at walang ibang isla sa pagitan.',
+      'Hanggang 2 tulay lang sa pagitan ng dalawang isla, at hindi pwedeng magsalubong ang mga tulay.',
+      'Ang numero sa isla = bilang ng mga tulay na nakakabit dito, at kailangang eksaktong tugma; pasado ka kapag natugunan lahat at nakakabit-kabit ang lahat ng isla sa isang grupo.'
     ]
   },
   'color_flood': {
@@ -11194,6 +12374,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Levý horní roh je výchozím bodem povodně a každý krok zvolíte jednu barvu.',
       'Celá oblast spojená s levým horním rohem se obarví touto barvou.',
       'Úroveň splníte, když celou desku sjednotíte na jednu barvu v rámci limitu tahů; pokud tahy dojdou před sjednocením, selžete.'
+    ],
+    ro: [
+      'Colțul din stânga sus este punctul de pornire al „inundației”; la fiecare pas alegeți o culoare.',
+      'Toată regiunea conectată la colțul din stânga sus este vopsită în culoarea respectivă.',
+      'Treceți nivelul dacă uniformizați toată tabla într-o singură culoare în limita de mutări; dacă mutările se termină înainte de unificare, eșuați.'
+    ],
+    fil: [
+      'Ang kaliwang sulok sa itaas ang simula ng \'baha\'; bawat hakbang ay pumili ng isang kulay.',
+      'Ang buong bahaging konektado sa kaliwang sulok sa itaas ay kukulayan ng kulay na iyon.',
+      'Pasado ka kapag napaisang kulay ang buong board sa loob ng limitasyon ng galaw; kapag naubos ang galaw bago ito magkaisa, mabibigo ka.'
     ]
   },
   'crown': {
@@ -11298,6 +12488,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Do každého řádku, sloupce i barevné oblasti se umístí právě jedna koruna.',
       'Žádné dvě koruny nesmí sousedit – ani vodorovně, svisle, ani diagonálně.',
       'Když jsou splněny všechny podmínky, úroveň splníte.'
+    ],
+    ro: [
+      'Fiecare rând, fiecare coloană și fiecare regiune de aceeași culoare conține exact o coroană.',
+      'Două coroane nu pot fi adiacente — nici pe verticală, nici pe orizontală, nici pe diagonală.',
+      'Treceți nivelul când toate cerințele sunt îndeplinite.'
+    ],
+    fil: [
+      'Bawat hilera, bawat kolum at bawat parehong-kulay na rehiyon ay may eksaktong isang korona.',
+      'Hindi pwedeng magkatabi ang dalawang korona — kahit pataas, pababa, pakaliwa, pakanan o pahilis.',
+      'Pasado ka kapag natugunan lahat ng kahilingan.'
     ]
   },
   'dominosa': {
@@ -11402,6 +12602,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepněte na dvě sousední pole a spojte je v domino.',
       'Každou kombinaci teček (0-0 až 3-3, celkem 10 druhů) lze použít jen jednou.',
       'Úroveň splníte, když je deska pokrytá a všech 10 domina je různých; když tahy dojdou, selžete.'
+    ],
+    ro: [
+      'Atingeți două căsuțe vecine pentru a le împerechea într-un domino.',
+      'Fiecare combinație de puncte (de la 0-0 la 3-3, în total 10) poate fi folosită o singură dată.',
+      'Treceți nivelul dacă acoperiți toată tabla cu cele 10 tipuri diferite de domino; dacă se termină mutările, eșuați.'
+    ],
+    fil: [
+      'Pindutin ang dalawang katabing cell para ipares ang mga ito bilang isang domino.',
+      'Ang bawat kombinasyon ng numero (0-0 hanggang 3-3, 10 lahat) ay pwedeng gamitin nang isang beses lamang.',
+      'Pasado ka kapag natakpan ang buong board ng 10 magkakaibang uri ng domino; kapag naubos ang galaw, mabibigo ka.'
     ]
   },
   'futoshiki': {
@@ -11506,6 +12716,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Do každého řádku a sloupce mřížky 5×5 doplňte čísla 1–5 bez opakování.',
       'Navíc musí platit znaménka nerovnosti vyznačená mezi políčky.',
       'Úroveň splníte, když je vyplněno bez opakování v řádcích a sloupcích a všechny nerovnosti platí; když tahy dojdou, selžete.'
+    ],
+    ro: [
+      'Grilă 5×5 în care fiecare rând și fiecare coloană trebuie completate cu 1~5 fără repetări.',
+      'Trebuie respectate și semnele de inegalitate marcate între căsuțe.',
+      'Treceți nivelul când grila e completă, fără repetări pe rânduri și coloane și cu toate inegalitățile respectate; dacă se termină mutările, eșuați.'
+    ],
+    fil: [
+      '5×5 na grid kung saan ang bawat hilera at kolum ay kailangang punan ng 1~5 nang walang inuulit.',
+      'Kailangan ding sundin ang mga tandang hindi pantay na nakamarka sa pagitan ng mga cell.',
+      'Pasado ka kapag napuno ito nang walang inuulit sa hilera at kolum at natupad ang lahat ng tandang hindi pantay; kapag naubos ang galaw, mabibigo ka.'
     ]
   },
   'gokigen_naname': {
@@ -11610,6 +12830,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Do každého čtverce nakreslete jednu diagonálu (╲ nebo ╱).',
       'Číslo na každém bodě = počet diagonál, které se v tomto bodě stýkají.',
       'Diagonály nesmí vytvořit žádnou uzavřenou smyčku; když je vše splněno, úroveň splníte.'
+    ],
+    ro: [
+      'În fiecare pătrat se desenează o diagonală (╲ sau ╱).',
+      'Numărul de pe fiecare punct = numărul de diagonale care se întâlnesc în acel punct.',
+      'Toate diagonalele nu pot forma niciun circuit închis; treceți nivelul când toate condițiile sunt respectate.'
+    ],
+    fil: [
+      'Gumuhit ng isang dayagonal sa bawat parisukat (╲ o ╱).',
+      'Ang numero sa bawat tuldok = bilang ng mga dayagonal na nagtatagpo sa puntong iyon.',
+      'Hindi pwedeng bumuo ng kahit anong saradong loop ang mga dayagonal; pasado ka kapag natugunan lahat.'
     ]
   },
   'heyawake': {
@@ -11714,6 +12944,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vybarvěte některá pole černě: v každé oblasti musí být přesně tolik černých polí, kolik je uvedeno v jejím rohu.',
       'Černá pole se nesmí dotýkat stranou a všechna bílá pole musí tvořit jeden celek.',
       'Souvislá řada bílých polí v řádku nebo sloupci nesmí překročit více než jednu hranici oblasti.'
+    ],
+    ro: [
+      'Colorați negru unele căsuțe: numărul de căsuțe negre din fiecare regiune trebuie să fie egal cu numărul scris în colț.',
+      'Căsuțele negre nu pot fi adiacente pe verticală sau orizontală; toate căsuțele albe trebuie să formeze o singură regiune conectată.',
+      'Un șir continuu de căsuțe albe de pe un rând sau o coloană nu poate traversa mai mult de o graniță de regiune.'
+    ],
+    fil: [
+      'Itim ang ilang cell: ang bilang ng itim na cell sa bawat rehiyon ay dapat katumbas ng numerong nakasulat sa sulok.',
+      'Hindi pwedeng magkatabi ang mga itim na cell sa pataas, pababa, kaliwa o kanan; kailangang magkakabit-kabit ang lahat ng puting cell.',
+      'Ang sunud-sunod na puting cell sa isang hilera o kolum ay hindi pwedeng tumawid ng higit sa isang hangganan ng rehiyon.'
     ]
   },
   'hitori': {
@@ -11818,6 +13058,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vybarvěte některá pole černě tak, aby se nevybarvená čísla v žádném řádku ani sloupci neopakovala.',
       'Černá pole se nesmí dotýkat stranou.',
       'Všechna nevybarvená pole musí tvořit jeden celek; když jsou splněny všechny tři podmínky, úroveň splníte.'
+    ],
+    ro: [
+      'Colorați negru unele căsuțe, astfel încât numerele rămase albe să nu se repete pe niciun rând și pe nicio coloană.',
+      'Căsuțele negre nu pot fi adiacente pe verticală sau orizontală.',
+      'Toate căsuțele albe trebuie să formeze o singură regiune conectată; treceți nivelul când toate cele trei condiții sunt îndeplinite.'
+    ],
+    fil: [
+      'Itim ang ilang cell para ang mga numerong hindi naitim sa bawat hilera at kolum ay hindi maulit.',
+      'Hindi pwedeng magkatabi ang mga itim na cell sa pataas, pababa, kaliwa o kanan.',
+      'Kailangang magkakabit-kabit ang lahat ng puting cell; pasado ka kapag natugunan ang lahat ng tatlong kondisyon.'
     ]
   },
   'kakurasu_sums': {
@@ -11922,6 +13172,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Každé pole lze vybarvit černě nebo nechat bílé; čísla řádků a sloupců se počítají od 1.',
       'Číslo vlevo od řádku r = součet čísel sloupců, ve kterých jsou černá pole tohoto řádku.',
       'Číslo nad sloupcem c = součet čísel řádků, ve kterých jsou černá pole tohoto sloupce.'
+    ],
+    ro: [
+      'Fiecare căsuță poate fi colorată negru sau lăsată albă; rândurile și coloanele sunt numerotate de la 1.',
+      'Numărul din stânga rândului r = suma numerelor coloanelor în care se află căsuțele negre ale acelui rând.',
+      'Numărul de deasupra coloanei c = suma numerelor rândurilor în care se află căsuțele negre ale acelei coloane.'
+    ],
+    fil: [
+      'Bawat cell ay pwedeng itim o iwang puti; ang hilera at kolum ay binibilang mula sa 1.',
+      'Ang numero sa kaliwa ng hilera r = kabuuan ng mga numero ng kolum kung saan naroon ang mga itim na cell ng hilerang iyon.',
+      'Ang numero sa itaas ng kolum c = kabuuan ng mga numero ng hilera kung saan naroon ang mga itim na cell ng kolum na iyon.'
     ]
   },
   'kakuro': {
@@ -12026,6 +13286,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Křížovková deska 4×4, do bílých polí se doplňují čísla 1–9, černá pole jsou místy nápovědy.',
       'V každé vodorovné nebo svislé souvislé řadě se čísla nesmí opakovat a jejich součet musí být roven nápovědnému číslu na jejím začátku.',
       'Úroveň splníte, když vyhovíte všem čtyřem řadám; když tahy dojdou, selžete.'
+    ],
+    ro: [
+      'O tablă încrucișată 4×4; căsuțele albe se completează cu 1~9, iar cele negre conțin indiciile.',
+      'În fiecare șir continuu orizontal sau vertical cifrele nu se repetă și suma lor trebuie să fie egală cu indiciul de la începutul șirului.',
+      'Treceți nivelul când toate cele patru șiruri sunt satisfăcute; dacă se termină mutările, eșuați.'
+    ],
+    fil: [
+      'Isang 4×4 na crossword-style na board; ang mga puting cell ay pinupunan ng 1~9, at ang mga itim na cell ay may mga clue.',
+      'Sa bawat pahalang o patayong sunud-sunod na hanay, hindi pwedeng maulit ang mga digit at ang kabuuan nila ay dapat katumbas ng clue sa simula ng hanay.',
+      'Pasado ka kapag natugunan ang lahat ng apat na hanay; kapag naubos ang galaw, mabibigo ka.'
     ]
   },
   'kenken': {
@@ -12130,6 +13400,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce 4×4 musí být v každém řádku a sloupci každé z čísel 1–4 právě jednou.',
       'Čísla v každé barevné kleci (skupině sousedních polí) musí pomocí operace uvedené vlevo nahoře dát cílovou hodnotu.',
       'Klec z jednoho pole obsahuje přímo toto číslo; úroveň splníte, když jsou řádky a sloupce v pořádku a všechny klece splněné.'
+    ],
+    ro: [
+      'O tablă 4×4 în care fiecare rând și fiecare coloană conține 1~4 câte o dată.',
+      'Numerele din fiecare „cușcă” de aceeași culoare (un grup de căsuțe vecine) trebuie să atingă valoarea țintă folosind operația indicată în colțul din stânga sus.',
+      'O cușcă cu o singură căsuță este chiar acel număr; treceți nivelul când rândurile, coloanele și toate cuștile sunt valide.'
+    ],
+    fil: [
+      'Isang 4×4 na board kung saan ang bawat hilera at kolum ay may 1~4 nang isang beses bawat isa.',
+      'Ang mga numero sa bawat parehong-kulay na \'cage\' (grupo ng magkatabing cell) ay dapat umabot sa target na halaga gamit ang operasyong nakasaad sa kaliwang sulok sa itaas.',
+      'Ang isang-cell na cage ay ang numerong iyon mismo; pasado ka kapag wasto ang mga hilera, kolum at lahat ng cage.'
     ]
   },
   'klotski': {
@@ -12234,6 +13514,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klasické rozestavení: 2×2 Cao Cao stojí nahoře uprostřed, čtyři generálové stojí svisle po stranách, Guan Yu leží vodorovně uprostřed a čtyři vojáci hlídají spodní řadu.',
       'Klepnutím vyberte blok a poté ho směrovým tlačítkem posuňte do sousedního prázdného pole (vždy o jedno pole).',
       'Úroveň splníte, když levý horní roh Cao Caa sjede na nejspodnější řadu doprostřed; když překročíte limit tahů, selžete.'
+    ],
+    ro: [
+      'Aspectul clasic Klotski: Cao Cao de 2×2 stă sus la mijloc, patru generali stau vertical pe laturi, Guan Yu este culcat orizontal la mijloc, iar patru soldați păzesc partea de jos.',
+      'Atingeți un bloc pentru a-l selecta, apoi apăsați o săgeată pentru a-l împinge în spațiul gol vecin (câte o căsuță o dată).',
+      'Treceți nivelul când colțul din stânga sus al lui Cao Cao ajunge în căsuța din centrul părții de jos; dacă depășiți limita de mutări, eșuați.'
+    ],
+    fil: [
+      'Ang klasikong layout ng Klotski: ang 2×2 na si Cao Cao ay nasa itaas-gitna, apat na heneral ang nakatayo nang patayo sa magkabilang gilid, nakahiga pahalang si Guan Yu sa gitna, at apat na sundalo ang nagbabantay sa ibaba.',
+      'Pindutin ang isang block para piliin ito, pagkatapos pindutin ang direction key para maitulak ito sa katabing bakanteng espasyo (isang cell bawat galaw).',
+      'Pasado ka kapag umabot ang kaliwang itaas na sulok ni Cao Cao sa gitnang cell sa pinakailalim; kapag lumampas sa limitasyon ng galaw, mabibigo ka.'
     ]
   },
   'kurodoko': {
@@ -12338,6 +13628,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Každé pole lze vybarvit černě nebo nechat bílé; pole s číslem je vždy bílé.',
       'Číslo = počet černých polí viditelných z tohoto pole nahoru, dolů, doleva a doprava (pohled se zastaví na prvním černém poli).',
       'Dvě černá pole nesmí sousedit stranou a všechna bílá pole musí tvořit jeden celek.'
+    ],
+    ro: [
+      'Fiecare căsuță poate fi colorată negru sau lăsată albă; căsuțele cu numere sunt întotdeauna albe.',
+      'Numărul = câte căsuțe negre se văd din acea căsuță în sus, jos, stânga și dreapta (privirea se oprește la primul pătrat negru).',
+      'Două căsuțe negre nu pot fi adiacente pe verticală sau orizontală, iar toate căsuțele albe trebuie să formeze o singură regiune conectată.'
+    ],
+    fil: [
+      'Bawat cell ay pwedeng itim o iwang puti; ang mga cell na may numero ay laging puti.',
+      'Ang numero = bilang ng mga itim na cell na nakikita mula sa cell na iyon pataas, pababa, pakaliwa at pakanan (humihinto ang tingin sa unang itim na cell).',
+      'Hindi pwedeng magkatabi ang dalawang itim na cell sa pataas, pababa, kaliwa o kanan, at kailangang magkakabit-kabit ang lahat ng puting cell.'
     ]
   },
   'lighthouses': {
@@ -12442,6 +13742,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Po moři jsou rozesety útesy 🪨 a lodě 🚢; do prázdných vodních polí je třeba umístit majáky 💡.',
       'Každá loď musí být osvětlena alespoň jedním majákem (světlo jde přímo nahoru, dolů, doleva a doprava a zastaví ho útes).',
       'Dva majáky na sebe nesmí svítit; úroveň splníte, když jsou všechny lodě osvětlené a majáky se navzájem nevidí.'
+    ],
+    ro: [
+      'Pe mare sunt împrăștiate recife 🪨 și corăbii 🚢; trebuie să plasați faruri 💡 în căsuțele de apă goale.',
+      'Fiecare corabie trebuie luminată de cel puțin un far (lumina merge drept sus, jos, stânga și dreapta și este blocată de recife).',
+      'Două faruri nu se pot lumina reciproc; treceți nivelul când toate corăbiile sunt luminate și farurile nu se văd între ele.'
+    ],
+    fil: [
+      'May mga bahura 🪨 at barko 🚢 na nakakalat sa dagat — maglagay ng mga parola 💡 sa mga bakanteng cell ng tubig.',
+      'Bawat barko ay kailangang maliwanagan ng hindi bababa sa isang parola (tuwid ang liwanag pataas, pababa, pakaliwa at pakanan, at nahaharangan ng bahura).',
+      'Hindi pwedeng magliwanagan ang dalawang parola; pasado ka kapag naliwanagan ang lahat ng barko at hindi nagkikita ang mga parola.'
     ]
   },
   'lights_out': {
@@ -12546,6 +13856,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Světelná deska 5×5; klepnutí na pole přepne jeho i čtyři sousední pole nahoru, dolů, doleva a doprava mezi stavem svítí ↔ nesvítí.',
       'Každé kliknutí překlopí přesně těchto pět polí najednou, bez výjimky.',
       'Úroveň splníte, když celá deska zhasne; když tahy dojdou, selžete.'
+    ],
+    ro: [
+      'Panou de lumini 5×5; o atingere inversează între „aprins ↔ stins” căsuța atinsă și cele patru vecine ale ei (sus, jos, stânga, dreapta).',
+      'Fiecare atingere inversează exact aceste cinci căsuțe simultan, fără excepție.',
+      'Treceți nivelul când toate luminile sunt stinse; dacă se termină mutările, eșuați.'
+    ],
+    fil: [
+      '5×5 na board ng ilaw; ang pagpindot sa isang cell ay nagbabaligtad sa \'bukas ↔ patay\' ng cell na iyon at ng apat na katabi nito (pataas, pababa, pakaliwa, pakanan).',
+      'Bawat pindot ay sabay na nagbabaligtad sa eksaktong limang cell na iyon, walang eksepsyon.',
+      'Pasado ka kapag nakapatay na ang lahat ng ilaw; kapag naubos ang galaw, mabibigo ka.'
     ]
   },
   'magnets': {
@@ -12650,6 +13970,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska je rozdělena na 8 dvojic vodorovně sousedících polí a každá dvojice tvoří dva konce jednoho magnetu.',
       'Každý magnet musí mít na jednom konci kladný pól ＋ a na druhém záporný pól －; oba konce nesmí být stejné.',
       'Čísla v nejpravějším sloupci = počet kladných pólů v daném řádku a čísla ve spodní řadě = počet kladných pólů v daném sloupci.'
+    ],
+    ro: [
+      'Tabla este împărțită în 8 perechi orizontale de câte două căsuțe; fiecare pereche reprezintă cei doi poli ai unui magnet.',
+      'Fiecare magnet trebuie să aibă un capăt pozitiv + și unul negativ -; cele două capete nu pot fi niciodată la fel.',
+      'Numerele din coloana din dreapta = numărul de poli pozitivi de pe rândul respectiv, iar numerele din rândul de jos = numărul de poli pozitivi de pe coloana respectivă.'
+    ],
+    fil: [
+      'Ang board ay nahahati sa 8 pahalang na pares ng dalawang cell; ang bawat pares ay ang dalawang polo ng isang magnet.',
+      'Ang bawat magnet ay kailangang may isang positibong polo + at isang negatibong polo -; hindi pwedeng pareho ang dalawang dulo.',
+      'Ang mga numero sa pinakakanang kolum = bilang ng mga positibong polo sa hilerang iyon, at ang mga numero sa pinakamababang hilera = bilang ng mga positibong polo sa kolum na iyon.'
     ]
   },
   'masyu': {
@@ -12754,6 +14084,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Projděte jedním uzavřeným okruhem všechny kruhy – nesmí se křížit ani sám sebe protínat.',
       'U ⚫ černého kruhu se musí zatočit (předchozí a následující pole jsou vůči němu kolmá).',
       'U ⚪ bílého kruhu se musí jít rovně (předchozí a následující pole leží na jedné přímce); úroveň splníte, když se okruh uzavře a všechna pravidla kruhů platí.'
+    ],
+    ro: [
+      'Trasați o buclă închisă care nu se intersectează și nu se autointersectează și care trece prin toate cercurile.',
+      'La cercurile ⚫ negre bucla trebuie să se întoarcă la 90° (cele două căsuțe vecine sunt în direcții perpendiculare).',
+      'La cercurile ⚪ albe bucla trebuie să meargă drept (cele două căsuțe vecine sunt pe aceeași linie); treceți nivelul când bucla se închide și toate regulile cercurilor sunt respectate.'
+    ],
+    fil: [
+      'Gumuhit ng isang saradong loop na hindi nagsasalubong at hindi naglalagpasan sa sarili, at dumadaan sa lahat ng bilog.',
+      'Sa mga itim na bilog ⚫, kailangang lumiko ang loop (magkaibang direksyon ang dalawang katabing cell nito).',
+      'Sa mga puting bilog ⚪, kailangang dumiretso ang loop (parehong linya ang dalawang katabing cell); pasado ka kapag sarado ang loop at natugunan ang lahat ng panuntunan ng bilog.'
     ]
   },
   'math_maze': {
@@ -12858,6 +14198,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Jděte z levého horního rohu do pravého dolního 🏁 jen nahoru, dolů, doleva nebo doprava a nevracejte se zpět.',
       'Všechna čísla polí, kterými projdete, se sečtou.',
       'Při dosažení cíle musí být celkový součet cesty přesně cílové číslo; překročení během cesty, vyčerpání tahů nebo doraz do cíle se špatným součtem znamenají neúspěch.'
+    ],
+    ro: [
+      'Mergeți din colțul din stânga sus până în cel din dreapta jos 🏁, doar sus, jos, stânga sau dreapta, fără să vă întoarceți pe drum.',
+      'Cifrele din toate căsuțele parcurse se adună.',
+      'Când ajungeți la final, suma totală a traseului trebuie să fie exact numărul țintă; dacă depășiți ținta pe parcurs, dacă se termină mutările sau dacă ajungeți la final cu o sumă greșită, eșuați.'
+    ],
+    fil: [
+      'Maglakbay mula sa kaliwang sulok sa itaas hanggang sa kanang ibabang sulok 🏁, pataas, pababa, pakaliwa o pakanan lamang, at hindi na bumabalik sa mga nadaanan.',
+      'Pinagsasama-sama ang mga digit ng lahat ng cell na dinadaanan.',
+      'Pagdating sa dulo, ang kabuuang suma ng landas ay kailangang eksaktong katumbas ng target na numero; mabibigo ka kapag lumampas sa target sa kalagitnaan, naubos ang galaw, o nakarating sa dulo na mali ang suma.'
     ]
   },
   'nurikabe': {
@@ -12962,6 +14312,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Každé číslo je ostrov a počet polí ostrova musí být přesně roven tomuto číslu.',
       'Ostatní pole se vybarví černě a všechna černá pole musí tvořit jednu souvislou zeď.',
       'Ve zdi nesmí být žádný plný černý blok 2×2; po 3 nevratných chybných tazích selžete.'
+    ],
+    ro: [
+      'Fiecare număr este o „insulă”, iar numărul de căsuțe al insulei trebuie să fie exact egal cu acel număr.',
+      'Restul căsuțelor se colorează negru, iar toate căsuțele negre trebuie să formeze un singur zid conectat.',
+      'În zid nu poate apărea un bloc complet de 2×2 căsuțe negre; la 3 mutări greșite ireversibile eșuați.'
+    ],
+    fil: [
+      'Ang bawat numero ay isang \'isla\', at ang bilang ng cell ng isla ay kailangang eksaktong katumbas ng numerong iyon.',
+      'Ang iba pang cell ay ititim, at ang lahat ng itim na cell ay kailangang bumuo ng isang konektadong pader.',
+      'Hindi pwedeng may buong 2×2 na bloke ng itim na cell sa pader; kapag umabot sa 3 ang hindi na mababawing maling galaw, mabibigo ka.'
     ]
   },
   'norinori': {
@@ -13066,6 +14426,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Do každé oblasti se umístí přesně 2 černá pole.',
       'Všechna černá pole musí vytvořit dvojice domina (každá dvojice sousedí vodorovně nebo svisle).',
       'Úroveň splníte, když každá ze 4 oblastí má 2 černá pole a všechna černá pole tvoří dvojice; po 5 neplatných umístěních selžete.'
+    ],
+    ro: [
+      'În fiecare regiune se plasează exact 2 căsuțe negre.',
+      'Toate căsuțele negre trebuie să formeze perechi de domino (fiecare pereche adiacentă orizontal sau vertical).',
+      'Treceți nivelul când cele 4 regiuni au câte 2 căsuțe negre și toate sunt împerecheate; la 5 plasări ilegale eșuați.'
+    ],
+    fil: [
+      'Bawat rehiyon ay may eksaktong 2 itim na cell.',
+      'Ang lahat ng itim na cell ay kailangang magpares-pares bilang domino (bawat pares ay magkatabi nang pahalang o patayo).',
+      'Pasado ka kapag may tig-2 itim na cell ang 4 na rehiyon at nakapares lahat; kapag umabot sa 5 ang ilegal na paglalagay, mabibigo ka.'
     ]
   },
   'shikaku': {
@@ -13170,6 +14540,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rozdělte celou desku na několik obdélníků.',
       'Každý obdélník musí obsahovat právě jedno číslo a počet jeho polí musí být roven tomuto číslu.',
       'Úroveň splníte, když je všech 25 polí pokryto platnými obdélníky; po 3 neplatných pokusech selžete.'
+    ],
+    ro: [
+      'Împărțiți toată tabla în mai multe dreptunghiuri.',
+      'Fiecare dreptunghi trebuie să conțină exact un număr, iar numărul de căsuțe al dreptunghiului să fie egal cu acel număr.',
+      'Treceți nivelul când toate cele 25 de căsuțe sunt acoperite de dreptunghiuri legale; la 3 încercări ilegale eșuați.'
+    ],
+    fil: [
+      'Hatiin ang buong board sa ilang rektanggulo.',
+      'Ang bawat rektanggulo ay kailangang may eksaktong isang numero, at ang bilang ng cell nito ay katumbas ng numerong iyon.',
+      'Pasado ka kapag natakpan ng mga legal na rektanggulo ang lahat ng 25 cell; kapag umabot sa 3 ang ilegal na pagtatangka, mabibigo ka.'
     ]
   },
   'alphabet_sudoku': {
@@ -13274,6 +14654,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mřížka 6×6, kde se místo číslic používají písmena A–F a jeden oddíl má 3 řádky × 2 sloupce.',
       'Klepnutím vyberte prázdné pole a vyplňte ho klepnutím na písmeno A–F dole; ✕ jím vymažete.',
       'Úroveň splníte, když je všech 36 polí vyplněno bez opakování v řádcích, sloupcích ani oddílech; po 5 chybách selžete.'
+    ],
+    ro: [
+      'O tablă 6×6 care folosește A~F în loc de cifre, cu regiuni de 3 rânduri × 2 coloane.',
+      'Atingeți o căsuță goală, apoi o literă A~F de dedesubt pentru a o completa; atingeți «✕» pentru a șterge.',
+      'Treceți nivelul când toate cele 36 de căsuțe sunt completate fără repetări pe rânduri, coloane și regiuni; la 5 greșeli eșuați.'
+    ],
+    fil: [
+      'Isang 6×6 na board na gumagamit ng A~F kaysa numero, na may kahong 3 hilera × 2 kolum.',
+      'Pindutin ang bakanteng kahon, pagkatapos ang titik A~F sa ibaba para punan ito; pindutin ang \'✕\' para burahin.',
+      'Pasado ka kapag napuno ang lahat ng 36 na cell nang walang inuulit sa hilera, kolum at kahon; kapag umabot sa 5 ang mali, mabibigo ka.'
     ]
   },
   'bridges_all': {
@@ -13378,6 +14768,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Větší deska 7×7 a 11 ostrovů – stejná pravidla jako u mostů, jen hustěji.',
       'Spojit lze jen ostrovy ve stejném řádku nebo sloupci, mezi nimiž není jiný ostrov; mezi dvěma ostrovy mohou být nejvýše 2 mosty a mosty se nesmí křížit.',
       'Číslo na ostrově = počet mostů, které k němu vedou; úroveň splníte, když jsou všechna čísla splněná a všechny ostrovy tvoří jeden celek.'
+    ],
+    ro: [
+      'Tablă mare 7×7 cu 11 insule — aceleași reguli ca la „Poduri”, doar mai densă.',
+      'Se pot conecta doar insulele de pe același rând sau aceeași coloană, fără altă insulă între ele; între două insule pot fi cel mult 2 poduri, iar podurile nu se încrucișează.',
+      'Numărul de pe o insulă = numărul de poduri legate de ea; treceți nivelul când toate sunt respectate și toate insulele formează o singură rețea conectată.'
+    ],
+    fil: [
+      'Mas malaking 7×7 na board na may 11 isla — pareho ang mga panuntunan ng \'Bridges\', mas siksik lang.',
+      'Ang mga islang nasa parehong hilera o kolum lamang na walang ibang isla sa pagitan ang pwedeng pagkabit; hanggang 2 tulay sa pagitan ng dalawang isla, at hindi nagsasalubong ang mga tulay.',
+      'Ang numero sa isla = bilang ng mga tulay na nakakabit dito; pasado ka kapag natugunan lahat at nakakabit-kabit ang lahat ng isla sa isang grupo.'
     ]
   },
   'fillomino': {
@@ -13482,6 +14882,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Doplňte do všech prázdných polí čísla.',
       'Souvislý blok stejných čísel musí mít přesně tolik polí, kolik je dané číslo.',
       'Například číslo 4 se může vyskytovat jen v bloku ze 4 spojených polí.'
+    ],
+    ro: [
+      'Completați toate căsuțele goale cu numere.',
+      'Un bloc conectat de numere identice trebuie să aibă exact atâtea căsuțe cât numărul respectiv.',
+      'De exemplu, numărul 4 poate apărea doar într-un bloc de 4 căsuțe conectate.'
+    ],
+    fil: [
+      'Punan ng numero ang lahat ng bakanteng cell.',
+      'Ang konektadong bloke ng magkakaparehong numero ay kailangang may eksaktong bilang ng cell na katumbas ng numerong iyon.',
+      'Halimbawa, ang numerong 4 ay maaari lamang lumitaw sa isang blokeng may 4 na konektadong cell.'
     ]
   },
   'hitori_all': {
@@ -13586,6 +14996,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pokročilejší verze Hitori 8×8 se stejnými pravidly jako u menší desky 5×5.',
       'Po vybarvení se zbývající čísla v každém řádku a sloupci nesmí opakovat.',
       'Černá pole nesmí sousedit stranou a všechna bílá pole musí tvořit jeden celek.'
+    ],
+    ro: [
+      'Versiunea avansată 8×8 a jocului Hitori, cu aceleași reguli ca tabla 5×5.',
+      'După înnegrire, numerele rămase albe nu se repetă pe niciun rând și pe nicio coloană.',
+      'Căsuțele negre nu pot fi adiacente pe verticală sau orizontală, iar toate căsuțele albe trebuie să formeze o singură regiune conectată.'
+    ],
+    fil: [
+      'Ang 8×8 na advanced na bersyon ng Hitori, na may parehong panuntunan ng 5×5.',
+      'Pagkatapos itim, ang mga natitirang puting numero sa bawat hilera at kolum ay hindi nag-uulit.',
+      'Hindi pwedeng magkatabi ang mga itim na cell sa pataas, pababa, kaliwa o kanan, at kailangang magkakabit-kabit ang lahat ng puting cell.'
     ]
   },
   'math_path': {
@@ -13690,6 +15110,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V polích mřížky 4×4 jsou čísla nebo operátory (＋ － ×).',
       'Začněte v libovolném poli a postupným klepáním na sousední pole sestavte cestu.',
       'Cesta se musí přesně střídat: číslo → operátor → číslo → … → číslo.'
+    ],
+    ro: [
+      'Într-o grilă 4×4 sunt numere sau operatori (+ - ×).',
+      'Porniți din orice căsuță și atingeți pe rând căsuțe vecine pentru a forma un traseu.',
+      'Traseul trebuie să alterneze strict: număr → operator → număr → … → număr.'
+    ],
+    fil: [
+      'Sa isang 4×4 na grid ay may mga numero o operator (+ - ×).',
+      'Magsimula sa kahit anong cell at pindutin nang sunud-sunod ang mga katabing cell para makabuo ng landas.',
+      'Ang landas ay kailangang magpalitan nang mahigpit: numero → operator → numero → … → numero.'
     ]
   },
   'nonogram': {
@@ -13794,6 +15224,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mřížka 5×5 s číselnými nápovědami na začátku řádků a nad sloupci.',
       'Nápověda udává délky souvislých vybarvených úseků v daném řádku nebo sloupci (např. 2 1 = nejprve 2 pole, mezera, potom 1 pole).',
       'Úroveň splníte, když jsou splněny všechny nápovědy řádků a sloupců a obrazec se vykreslí; po 3 chybných vybarveních selžete.'
+    ],
+    ro: [
+      'Grilă 5×5, cu indicii numerice în capul rândurilor și al coloanelor.',
+      'Indiciile arată lungimile segmentelor consecutive de căsuțe negre de pe rândul sau coloana respectivă (de exemplu „2 1” = mai întâi 2 căsuțe negre, un spațiu, apoi 1 căsuță neagră).',
+      'Treceți nivelul când toate indiciile rândurilor și coloanelor sunt respectate și imaginea este dezvăluită; la 3 colorări greșite eșuați.'
+    ],
+    fil: [
+      '5×5 na grid na may mga numerong clue sa unahan ng mga hilera at kolum.',
+      'Ang clue ay nagpapakita ng haba ng sunud-sunod na itim na cell sa hilera o kolum na iyon (halimbawa ang \'2 1\' = 2 cell muna, pagkatapos may pagitan, tapos 1 cell).',
+      'Pasado ka kapag natugunan ang lahat ng clue sa hilera at kolum at nabuo ang larawan; kapag umabot sa 3 ang maling pagkukulay, mabibigo ka.'
     ]
   },
   'path_finder': {
@@ -13898,6 +15338,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bludiště 7×7 – jděte z levého horního rohu do pravého dolního.',
       'Pohybujte se krok za krokem klepáním na sousední pole.',
       'Úroveň splníte, když dojdete do cíle; když překročíte limit tahů, selžete.'
+    ],
+    ro: [
+      'Labirint 7×7: mergeți din colțul din stânga sus până în cel din dreapta jos.',
+      'Atingeți căsuțele vecine pentru a vă deplasa pas cu pas.',
+      'Treceți nivelul când ajungeți la final; dacă depășiți limita de mutări, eșuați.'
+    ],
+    fil: [
+      '7×7 na maze — maglakbay mula sa kaliwang sulok sa itaas hanggang sa kanang ibabang sulok.',
+      'Pindutin ang mga katabing cell para gumalaw nang hakbang-hakbang.',
+      'Pasado ka kapag nakarating sa dulo; kapag lumampas sa limitasyon ng galaw, mabibigo ka.'
     ]
   },
   'path_intersect': {
@@ -14002,6 +15452,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na desce 5×5 jsou 4 dvojice stejně barevných koncových bodů.',
       'Spojte oba konce každé dvojice čárou.',
       'Čáry nesmí sdílet pole (nesmí se křížit); úroveň splníte, když jsou všechny 4 dvojice propojené.'
+    ],
+    ro: [
+      'Pe o tablă 5×5 sunt 4 perechi de capete de aceeași culoare.',
+      'Uniți cele două capete ale fiecărei perechi printr-o linie.',
+      'Liniile nu au voie să împartă nicio căsuță (nu se pot încrucișa); treceți nivelul când toate cele 4 perechi sunt conectate.'
+    ],
+    fil: [
+      'May 4 na pares ng magkaparehong kulay na dulong punto sa isang 5×5 na board.',
+      'Ikonekta ng linya ang dalawang dulo ng bawat pares.',
+      'Hindi pwedeng magbahagi ng cell ang mga linya (hindi pwedeng magsalubong); pasado ka kapag nakakabit lahat ng 4 na pares.'
     ]
   },
   'pipes': {
@@ -14106,6 +15566,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Potrubí 5×5; klepnutím na pole ho otočíte o 90°.',
       'Cílem je propojit všechna ústí.',
       'Úroveň splníte, když všechna ústí do sebe zapadnou a nikde neteče; když tahy dojdou, selžete.'
+    ],
+    ro: [
+      'Conducte pe o grilă 5×5; atingerea unei căsuțe o rotește cu 90°.',
+      'Scopul este să îmbinați toate racordurile.',
+      'Treceți nivelul când toate deschiderile se îmbină două câte două și nu curge apă; dacă se termină mutările, eșuați.'
+    ],
+    fil: [
+      'Mga tubo sa 5×5 na grid — ang pagpindot sa isang cell ay nagpapaikot nito nang 90°.',
+      'Ang layunin ay pagdugtungin ang lahat ng koneksyon.',
+      'Pasado ka kapag nagkatugma-tugma ang lahat ng bukasan nang walang tumagas na tubig; kapag naubos ang galaw, mabibigo ka.'
     ]
   },
   'skyscrapers': {
@@ -14210,6 +15680,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Do každého řádku a sloupce mřížky 4×4 doplňte čísla 1–4 bez opakování.',
       'Čísla mimo desku říkají, kolik budov je vidět z daného směru (vyšší zakrývají nižší).',
       'Úroveň splníte, když platí latinský čtverec a všechny okrajové nápovědy sedí; po 5 chybných tazích selžete.'
+    ],
+    ro: [
+      'O tablă 4×4 în care fiecare rând și fiecare coloană trebuie completate cu 1~4 fără repetări.',
+      'Numerele din afara tablei arată câte clădiri se văd din direcția respectivă (cele înalte le ascund pe cele scunde).',
+      'Treceți nivelul când pătratul latin este valid și toate indiciile de pe cele patru laturi sunt corecte; la 5 greșeli eșuați.'
+    ],
+    fil: [
+      'Isang 4×4 na board kung saan ang bawat hilera at kolum ay kailangang punan ng 1~4 nang walang inuulit.',
+      'Ang mga numero sa labas ng board ay bilang ng mga gusaling nakikita mula sa direksyong iyon (natatakpan ng matataas ang mabababa).',
+      'Pasado ka kapag wasto ang Latin square at tama ang lahat ng clue sa apat na gilid; kapag umabot sa 5 ang mali, mabibigo ka.'
     ]
   },
   'slide_puzzle': {
@@ -14314,6 +15794,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klouzavá hra 3×3 s čísly 1–8 zamíchanými a prázdným pravým dolním rohem.',
       'Klepněte na dlaždici vedle mezery a posunete ji do prázdného místa.',
       'Úroveň splníte, když čísla 1–8 vrátíte do pořadí; když tahy dojdou, selžete.'
+    ],
+    ro: [
+      'Puzzle cu cifre 3×3: 1~8 amestecate, cu colțul din dreapta jos gol.',
+      'Atingeți o piesă vecină cu spațiul gol pentru a o glisa în locul liber.',
+      'Treceți nivelul când 1~8 sunt din nou în ordine; dacă se termină mutările, eșuați.'
+    ],
+    fil: [
+      '3×3 na sliding puzzle: hinalo ang 1~8, at bakante ang kanang ibabang sulok.',
+      'Pindutin ang tile na katabi ng bakanteng puwesto para i-slide ito sa espasyo.',
+      'Pasado ka kapag maayos na ang 1~8 sa pagkakasunod-sunod; kapag naubos ang galaw, mabibigo ka.'
     ]
   },
   'slitherlink': {
@@ -14418,6 +15908,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska 5×5, na hrany polí se kreslí čáry, které vytvoří jednu uzavřenou smyčku.',
       'Číslo v každém poli = počet jeho čtyř hran, na kterých je nakreslená čára.',
       'Úroveň splníte, když všechny nápovědy sedí, smyčka je uzavřená a existuje jen jeden okruh.'
+    ],
+    ro: [
+      'Pe o tablă 5×5 trasați linii de-a lungul muchiilor căsuțelor pentru a forma o buclă închisă.',
+      'Numărul dintr-o căsuță = câte dintre cele patru laturi ale ei au linie.',
+      'Treceți nivelul când toate indiciile sunt corecte, bucla este închisă și există un singur inel.'
+    ],
+    fil: [
+      'Gumuhit ng mga linya sa mga gilid ng cell sa 5×5 na board para makabuo ng isang saradong loop.',
+      'Ang numero sa loob ng isang cell = ilan sa apat na gilid nito ang may linya.',
+      'Pasado ka kapag tama lahat ng clue, sarado ang loop at isa lang ang singsing.'
     ]
   },
   'sudoku': {
@@ -14522,6 +16022,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sudoku 9×9, každý řádek a sloupec musí obsahovat čísla 1–9 bez opakování.',
       'Jeden oddíl má 3×3 pole a v každém oddílu musí být také čísla 1–9 každé jednou.',
       'Úroveň splníte, když je vyplněno a v řádcích, sloupcích ani oddílech nejsou konflikty.'
+    ],
+    ro: [
+      'Sudoku 9×9: fiecare rând și fiecare coloană trebuie să conțină 1~9 fără repetări.',
+      'Câte 3×3 formează o regiune, iar fiecare regiune trebuie să aibă 1~9 câte o dată.',
+      'Treceți nivelul când tabla este completă și nu există conflicte pe rânduri, coloane sau regiuni.'
+    ],
+    fil: [
+      '9×9 na sudoku — bawat hilera at kolum ay kailangang may 1~9 nang walang inuulit.',
+      'Ang 3×3 ay isang kahon, at ang bawat kahon ay kailangang may 1~9 nang isang beses bawat isa.',
+      'Pasado ka kapag napuno ang board nang walang kontra sa hilera, kolum o kahon.'
     ]
   },
   'sum_snake': {
@@ -14626,6 +16136,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na desce 4×4 je had, který začíná u hlavy a prodlužuje se přes sousední pole.',
       'Čísla na cestě se sčítají.',
       'Úroveň splníte, když součet přesně odpovídá cíli; pokud cíl překročíte, had praskne a selžete (všechna čísla jsou kladná, takže můžete jen couvat).'
+    ],
+    ro: [
+      'Pe o tablă 4×4 este un șarpe care pornește de la cap și se întinde prin căsuțe vecine.',
+      'Numerele de pe traseu se adună.',
+      'Treceți nivelul când suma este exact ținta; dacă depășiți ținta, șarpele plesnește și eșuați (numerele sunt toate pozitive, deci puteți doar să dați înapoi).'
+    ],
+    fil: [
+      'May isang ahas sa 4×4 na board na nagsisimula sa ulo nito at umuusad sa mga katabing cell.',
+      'Pinagsasama-sama ang mga numero sa landas.',
+      'Pasado ka kapag eksaktong katumbas ng target ang suma; kapag lumampas sa target, sasabog ito at mabibigo ka (positibo lahat ng numero, kaya pwedeng bumalik lang).'
     ]
   },
   'tangle_fix': {
@@ -14730,6 +16250,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Šest uzlů stojí v řadě a mezi nimi je mnoho vzájemně se křížících čar.',
       'Klepnutím na dva uzly vyměníte jejich pozice.',
       'Úroveň splníte, když počet křížení klesne na 0; pokud tahy dojdou a nějaké křížení zůstane, selžete.'
+    ],
+    ro: [
+      'Șase noduri așezate pe un rând, cu multe linii care se încrucișează între ele.',
+      'Atingeți două noduri pentru a le schimba locul.',
+      'Treceți nivelul când numărul de intersecții ajunge la 0; dacă se termină mutările și mai există intersecții, eșuați.'
+    ],
+    fil: [
+      'Anim na node na nakaayos sa isang hilera, na may maraming linyang nagsasalubong.',
+      'Pindutin ang dalawang node para magpalitan sila ng puwesto.',
+      'Pasado ka kapag naging 0 ang bilang ng salubong; kapag naubos ang galaw at may salubong pa, mabibigo ka.'
     ]
   },
   'tapa': {
@@ -14834,6 +16364,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska 5×5, na které se některá pole vybarví černě.',
       'V osmi sousedech každého pole s číslem musí černá pole tvořit úseky odpovídající číslicím (např. 1 2 = úsek 1 pole, mezera a potom úsek 2 pole).',
       'Černá pole musí tvořit jeden celek, nesmí vzniknout blok 2×2 a pole s číslem nelze vybarvit černě; když 180sekundový odpočet dojde k nule, selžete.'
+    ],
+    ro: [
+      'Pe o tablă 5×5, colorați negru unele căsuțe.',
+      'În vecinătatea de 8 căsuțe a fiecărei căsuțe cu număr, căsuțele negre trebuie să formeze segmente corespunzătoare cifrelor (de exemplu „1 2” = un segment de 1, un spațiu, apoi un segment de 2).',
+      'Căsuțele negre trebuie să fie conectate, fără bloc de 2×2 negru, iar căsuțele cu numere rămân albe; dacă cronometrul de 180 de secunde ajunge la zero, eșuați.'
+    ],
+    fil: [
+      'Itim ang ilang cell sa isang 5×5 na board.',
+      'Sa 8 kapitbahay ng bawat cell na may numero, ang mga itim na cell ay kailangang bumuo ng mga segment ayon sa mga digit (halimbawa ang \'1 2\' = isang segment na 1 cell, pagitan, tapos isang segment na 2 cell).',
+      'Kailangang konektado ang mga itim na cell, walang 2×2 na itim na bloke, at hindi itim ang mga cell na may numero; kapag umabot sa zero ang 180-segundong timer, mabibigo ka.'
     ]
   },
   'tenner_grid': {
@@ -14938,6 +16478,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska má podle obtížnosti 7×7 / 10×10 / 13×13; každý řádek a sloupec musí obsahovat čísla 0 až N-1 každé jednou.',
       'Klepnutím vyberte prázdné pole a vyplňte ho klepnutím na číslo na klávesnici; opětovným klepnutím na stejné číslo ho vymažete.',
       'Střední: úroveň splníte, když vyplníte všechna pole této desky bez konfliktů; po 3 konfliktech selžete (konfliktní číslice se na desku neuloží); počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Tabla este 7×7 / 10×10 / 13×13 în funcție de dificultate; fiecare rând și fiecare coloană trebuie să conțină 0 până la N-1 câte o dată.',
+      'Atingeți o căsuță goală, apoi o cifră de pe tastatură pentru a o completa; atingerea aceleiași cifre din nou o șterge.',
+      'Normal: treceți nivelul când completați toate căsuțele tablei fără conflicte; la 3 conflicte eșuați (cifra în conflict nu se salvează); numărul de puzzle-uri și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Ang board ay 7×7 / 10×10 / 13×13 depende sa antas ng hirap; bawat hilera at kolum ay kailangang may 0 hanggang N-1 nang isang beses bawat isa.',
+      'Pindutin ang bakanteng kahon, pagkatapos ang numero sa keypad para punan ito; ang muling pagpindot sa parehong numero ay nagbubura.',
+      'Normal: pasado ka kapag napuno ang lahat ng cell ng board na ito nang walang kontra; kapag umabot sa 3 ang kontra, mabibigo ka (hindi natatanggap ang numerong may kontra); nagbabago ang bilang ng puzzle at pass line ayon sa antas ng hirap.'
     ]
   },
   'tents_and_trees': {
@@ -15042,6 +16592,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na desce 6×6 musí u každého stromu stát právě jeden stan.',
       'Stany nesmí sousedit – ani vodorovně, svisle, ani diagonálně.',
       'Čísla na okrajích řádků a sloupců udávají celkový počet stanů v daném řádku nebo sloupci; úroveň splníte, když vše sedí, a 3 neplatná umístění znamenají neúspěch.'
+    ],
+    ro: [
+      'Pe o tablă 6×6, lângă fiecare copac trebuie plasat exact un cort.',
+      'Corturile nu pot fi adiacente — nici pe verticală, nici pe orizontală, nici pe diagonală.',
+      'Numerele de pe marginea rândurilor și coloanelor arată numărul total de corturi de pe rândul sau coloana respectivă; treceți nivelul când toate sunt respectate, iar la 3 plasări ilegale eșuați.'
+    ],
+    fil: [
+      'Sa isang 6×6 na board, bawat puno ay kailangang may eksaktong isang tent sa tabi.',
+      'Hindi pwedeng magkatabi ang mga tent — kahit pataas, pababa, pakaliwa, pakanan o pahilis.',
+      'Ang mga numero sa gilid ng hilera at kolum ay ang kabuuang bilang ng tent sa hilerang o kolum na iyon; pasado ka kapag natugunan lahat, at kapag 3 beses na ilegal ang paglalagay, mabibigo ka.'
     ]
   },
   'water_sort': {
@@ -15146,6 +16706,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ve zkumavkách jsou barvy naskládané ve vrstvách.',
       'Klepnutím vyberte zkumavku a poté klepněte na jinou, kam přelijete vrchní vrstvu (přijme jen stejnou barvu nebo prázdná zkumavka).',
       'Úroveň splníte, když v každé zkumavce zbude jen jedna barva; když není možné udělat žádný tah, selžete.'
+    ],
+    ro: [
+      'În tuburile de sticlă, culorile sunt suprapuse în straturi.',
+      'Atingeți un tub pentru a-l selecta, apoi altul pentru a turna stratul de deasupra (se acceptă doar peste aceeași culoare sau într-un tub gol).',
+      'Treceți nivelul când fiecare tub are un singur fel de culoare; dacă nu mai puteți face nicio mutare, eșuați.'
+    ],
+    fil: [
+      'Ang mga kulay sa mga test tube ay nakapatong-patong.',
+      'Pindutin ang isang test tube para piliin ito, pagkatapos ang isa pa para ibuhos ang pinakataas na layer (tumatanggap lang kung parehong kulay o bakanteng tube).',
+      'Pasado ka kapag isang kulay na lang ang laman ng bawat test tube; kapag wala nang magalaw kahit isang hakbang, mabibigo ka.'
     ]
   },
   'yajilin': {
@@ -15250,6 +16820,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepnutím na bílé pole ho vybarvíte černě.',
       'Nápovědná pole se šipkou nelze zrušit; říkají, kolik černých polí leží v daném směru.',
       'Úroveň splníte, když ze všech 4 úloh vytvoříte platné okruhy.'
+    ],
+    ro: [
+      'Atingeți căsuțele albe pentru a le colora negru.',
+      'Căsuțele-indiciu cu săgeată nu pot fi anulate; fiecare arată câte căsuțe negre se află în direcția indicată.',
+      'Treceți nivelul dacă rezolvați toate cele 4 puzzle-uri ca bucle valide.'
+    ],
+    fil: [
+      'Pindutin ang mga puting cell para itim ang mga ito.',
+      'Hindi pwedeng kanselahin ang mga clue cell na may palaso; sinasabi ng bawat isa kung ilang itim na cell ang nasa direksyong iyon.',
+      'Pasado ka kapag nagawa ang lahat ng 4 na puzzle bilang mga valid na loop.'
     ]
   },
   'algebraic_balance': {
@@ -15354,6 +16934,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je lineární rovnice o jedné neznámé ve tvaru a·x + b = c (může se objevit i minus).',
       'Z 4 kandidátních hodnot klepnutím vyberte řešení pro x.',
       'Střední: celkem 10 otázek, alespoň 7 správných odpovědí úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Pe ecran apare o ecuație liniară cu o necunoscută, de forma a·x + b = c (poate apărea și semnul minus).',
+      'Atingeți soluția lui x dintre cele 4 valori candidate.',
+      'Normal: în total 10 întrebări, treceți nivelul cu cel puțin 7 răspunsuri corecte; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May lumilitaw na one-variable linear equation sa screen, na may anyong a·x + b = c (pwedeng may minus din).',
+      'Pindutin ang solusyon ng x mula sa 4 na kandidatong halaga.',
+      'Normal: 10 tanong sa kabuuan, pasado ka kapag 7 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'arithmetic_chain': {
@@ -15458,6 +17048,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Začněte z výchozího čísla a postupně klepejte na operátory, nejvýše 4 kroky.',
       'Každý klepnutý operátor jednou změní aktuální číslo podle sebe.',
       'Střední: přiveďte výsledek přesně na cílové číslo; úroveň splníte, když zvládnete 4 z 5 kol; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Porniți de la un număr inițial și atingeți pe rând operatori, în cel mult 4 pași.',
+      'Fiecare operator atins transformă o dată valoarea curentă.',
+      'Normal: faceți ca rezultatul să ajungă exact pe numărul țintă; treceți nivelul dacă rezolvați 4 din 5 etape; numărul de etape și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Magsimula sa isang panimulang numero at pindutin ang mga operator nang sunud-sunod, hanggang 4 na hakbang.',
+      'Bawat operator na pipindutin ay binabago nang isang beses ang kasalukuyang numero.',
+      'Normal: gawing eksaktong target na numero ang resulta; pasado ka kapag natapos ang 4 sa 5 antas; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'balance_scale': {
@@ -15562,6 +17162,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na levé misce je předmět k vážení a jeho hmotnost je již uvedena.',
       'Pravou misku naplňte závažími sami – klepnutím přidáte, dalším klepnutím odeberete.',
       'Kolo projde, když závaží na pravé misce přesně odpovídají hmotnosti předmětu; úroveň splníte, když zvládnete požadovaný počet kol (4 / 5 / 7); pokud pravá miska byť v jednom kole převáží, váha se okamžitě převrhne a přímo selžete.'
+    ],
+    ro: [
+      'Pe talerul din stânga este obiectul de cântărit, cu greutatea deja indicată.',
+      'Pe talerul din dreapta puneți singuri greutățile — o atingere le adaugă, încă o atingere le ia înapoi.',
+      'Treceți o rundă dacă greutățile din dreapta sunt exact egale cu greutatea obiectului; treceți nivelul dacă rezolvați consecutiv numărul de runde al dificultății (4 / 5 / 7); dacă talerul din dreapta e prea greu la orice rundă, balanța se răstoarnă imediat și eșuați pe loc.'
+    ],
+    fil: [
+      'Nasa kaliwang plato ang bagay na titimbangin, at nakasaad na ang timbang nito.',
+      'Ikaw ang pipili ng mga timbang sa kanang plato — pindutin para ilagay, pindutin muli para kunin.',
+      'Pasado ang isang round kapag eksaktong katumbas ng timbang ng bagay ang mga timbang sa kanan; pasado ka kapag natapos nang sunud-sunod ang bilang ng round sa antas na ito (4 / 5 / 7); kapag sumobra ang timbang sa kanang plato sa kahit anong round, agad na tumataob ang timbangan at mabibigo ka.'
     ]
   },
   'base_conversion_run': {
@@ -15666,6 +17276,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Převádějte mezi desítkovou a binární, osmičkovou nebo šestnáctkovou soustavou.',
       'Vyberte jednu ze čtyř odpovědí; správné odpovědi budují kombo a přidávají body, chybná odečte 3 sekundy.',
       'Úroveň splníte s dostatkem správných odpovědí (počet otázek a časový limit se mění podle obtížnosti); když čas dojde dřív než cíl, selžete.'
+    ],
+    ro: [
+      'Conversii între zecimal și binar, octal sau hexazecimal.',
+      'Alegeți un răspuns din patru; răspunsurile corecte dau combo și puncte, cele greșite scad 3 secunde.',
+      'Treceți nivelul cu suficiente răspunsuri corecte (numărul de întrebări și limita de timp variază cu dificultatea); dacă timpul ajunge la zero înainte de a atinge pragul, eșuați.'
+    ],
+    fil: [
+      'Mag-convert sa pagitan ng decimal at binary, octal o hexadecimal.',
+      'Pumili ng sagot sa apat; ang tamang sagot ay may combo at dagdag na puntos, ang mali ay may bawas na 3 segundo.',
+      'Pasado ka kapag sapat ang tamang sagot (nagbabago ang bilang ng tanong at time limit ayon sa antas ng hirap); kapag umabot sa zero ang oras na hindi pa naaabot ang target, mabibigo ka.'
     ]
   },
   'binary_code': {
@@ -15770,6 +17390,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete cílové číslo (desítkově 1–255).',
       'Rozsviťte 8 bitových přepínačů, abyste ho složili – každý přepínač je jeden binární bit.',
       'Správné složení automaticky postoupí na další úroveň; úroveň splníte, když v časovém limitu složíte správně 6 úrovní (časový limit se mění podle obtížnosti).'
+    ],
+    ro: [
+      'Vi se dă un număr țintă (zecimal 1~255).',
+      'Aprindeți cele 8 comutatoare de biți pentru a-l compune — fiecare comutator este un bit binar.',
+      'Dacă ați compus corect, treceți automat la nivelul următor; treceți 6 niveluri corect în timpul limită (limita variază cu dificultatea).'
+    ],
+    fil: [
+      'Bibigyan ka ng target na numero (decimal 1~255).',
+      'I-on ang 8 bit switch para mabuo ito — ang bawat switch ay isang binary digit.',
+      'Kapag tama ang nabuo, automatic kang aakyat sa susunod na antas; pasado ka kapag 6 na antas ang natapos nang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
     ]
   },
   'binomial_match': {
@@ -15874,6 +17504,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Je dáno (a+b)ⁿ, v levém sloupci jsou 4 členy rozvoje aᵏb^(n−k) a v pravém sloupci 4 zamíchané koeficienty.',
       'Klepněte na jeden vlevo a jeden vpravo – správná dvojice se uzamkne.',
       'Úroveň splníte, když jsou všechny 4 dvojice spárované; po 3 chybách selžete.'
+    ],
+    ro: [
+      'Se dă (a+b)ⁿ: coloana din stânga are 4 termeni ai dezvoltării aᵏb^(n−k), iar coloana din dreapta are cei 4 coeficienți amestecați.',
+      'Atingeți unul în stânga și unul în dreapta; dacă perechea e corectă, se blochează.',
+      'Treceți nivelul când toate cele 4 perechi sunt potrivite; la 3 greșeli eșuați.'
+    ],
+    fil: [
+      'Ibinigay ang (a+b)ⁿ: ang kaliwang kolum ay may 4 na termino ng pagpapalawak na aᵏb^(n−k), at ang kanang kolum ay may 4 na koepisyenteng hinalo.',
+      'Pindutin ang isa sa kaliwa at isa sa kanan — kapag tama ang pares, naka-lock ito.',
+      'Pasado ka kapag natugma ang lahat ng 4 na pares; kapag umabot sa 3 ang mali, mabibigo ka.'
     ]
   },
   'calculation_sprint': {
@@ -15978,6 +17618,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Počítání z hlavy – sčítání, odčítání, násobení a dělení – otázka za otázkou.',
       'Vyberte jednu ze čtyř odpovědí; správné odpovědi budují kombo a přidávají body, chybná odečte 3 sekundy.',
       'Úroveň splníte s 15 správnými odpověďmi před vypršením času (časový limit se mění podle obtížnosti); když čas dojde dřív než cíl, selžete.'
+    ],
+    ro: [
+      'Calcul mintal cu adunări, scăderi, înmulțiri și împărțiri, o întrebare după alta.',
+      'Alegeți un răspuns din patru; răspunsurile corecte dau combo și puncte, cele greșite scad 3 secunde.',
+      'Treceți nivelul dacă răspundeți corect la 15 întrebări în timpul limită (limita variază cu dificultatea); dacă timpul ajunge la zero înainte de prag, eșuați.'
+    ],
+    fil: [
+      'Mental na aritmetika — pagdagdag, pagbawas, pagpaparami, paghahati — sunud-sunod na tanong.',
+      'Pumili ng sagot sa apat; ang tamang sagot ay may combo at dagdag na puntos, ang mali ay may bawas na 3 segundo.',
+      'Pasado ka kapag 15 tanong ang natama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap); kapag umabot sa zero ang oras na hindi pa naaabot ang target, mabibigo ka.'
     ]
   },
   'collatz': {
@@ -16082,6 +17732,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Začněte z náhodného čísla a v každém kroku vyberte správný další člen ze 4 kandidátů.',
       'Pravidlo je jednoduché: sudé číslo vydělte 2, liché vynásobte 3 a přičtěte 1.',
       'Úroveň splníte, když dojdete až k 1; po 3 chybách selžete.'
+    ],
+    ro: [
+      'Porniți de la un număr aleatoriu și, la fiecare pas, alegeți din 4 variante termenul următor corect.',
+      'Regula este simplă: un număr par se împarte la 2, unul impar se înmulțește cu 3 și se adaugă 1.',
+      'Treceți nivelul dacă ajungeți până la 1; la 3 greșeli eșuați.'
+    ],
+    fil: [
+      'Magsimula sa random na numero at sa bawat hakbang, pumili mula sa 4 na kandidato ng tamang susunod na termino.',
+      'Simple ang panuntunan: hatiin sa 2 ang even, i-multiply sa 3 at dagdagan ng 1 ang odd.',
+      'Pasado ka kapag nakarating hanggang 1; kapag umabot sa 3 ang mali, mabibigo ka.'
     ]
   },
   'countdown_math': {
@@ -16186,6 +17846,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepněte na číslo → klepněte na operátor → klepněte na další číslo a krok za krokem dojděte k cílovému číslu.',
       'Cílové číslo je nahoře na obrazovce; mezivýsledky zůstávají a pokračuje se s nimi v počítání.',
       'Úroveň splníte, když v časovém limitu vyřešíte alespoň 3 úlohy (časový limit se mění podle obtížnosti).'
+    ],
+    ro: [
+      'Atingeți un număr → un operator → încă un număr, și calculați pas cu pas numărul țintă.',
+      'Numărul țintă este afișat sus pe ecran; rezultatele intermediare se păstrează pentru calculele următoare.',
+      'Treceți nivelul dacă rezolvați cel puțin 3 probleme în timpul limită (limita variază cu dificultatea).'
+    ],
+    fil: [
+      'Pindutin ang isang numero → isang operator → isa pang numero, at hakbang-hakbang na kunin ang target na numero.',
+      'Nasa itaas ng screen ang target na numero; nananatili ang mga intermediate na resulta para sa susunod na operasyon.',
+      'Pasado ka kapag nakalutas ng hindi bababa sa 3 na tanong sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
     ]
   },
   'crypto_arithmetic': {
@@ -16290,6 +17960,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V písemném součtu několik písmen zastupuje vždy jedno číslo a stejné písmeno znamená stále stejné číslo.',
       'Přiřaďte pěti písmenům navzájem různá čísla a víceciferné číslo nesmí začínat nulou.',
       'Střední: úroveň splníte, když z 5 úloh vyřešíte alespoň 4; počet úloh a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Într-o adunare în coloană, fiecare literă reprezintă o cifră, iar aceeași literă reprezintă mereu aceeași cifră.',
+      'Atribuiți celor cinci litere cifre diferite, iar prima cifră a unui număr cu mai multe cifre nu poate fi 0.',
+      'Normal: treceți nivelul dacă rezolvați cel puțin 4 din 5 puzzle-uri; numărul de puzzle-uri și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Sa isang column sum, ang bawat titik ay kumakatawan sa isang digit, at ang parehong titik ay laging parehong digit.',
+      'Magtalaga ng magkakaibang digit sa limang titik, at hindi pwedeng 0 ang unang digit ng isang numerong may higit sa isang digit.',
+      'Normal: pasado ka kapag nakalutas ng hindi bababa sa 4 sa 5 puzzle; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'digit_swap_eq': {
@@ -16394,6 +18074,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je několik chybných rovnic, ve kterých jsou číslice prohozené.',
       'Klepnutím na dvě číselné dlaždice vyměníte jejich pozice.',
       'Opravte rovnice – úroveň splníte, když jich v časovém limitu opravíte alespoň 5 (časový limit se mění podle obtížnosti).'
+    ],
+    ro: [
+      'Pe ecran sunt câteva egalități greșite, în care cifrele au fost schimbate între ele.',
+      'Atingeți două blocuri de cifre pentru a le schimba locul.',
+      'Corectați egalitățile; treceți nivelul dacă reparați cel puțin 5 în timpul limită (limita variază cu dificultatea).'
+    ],
+    fil: [
+      'May ilang maling equation sa screen kung saan napagpalit ang mga digit.',
+      'Pindutin ang dalawang digit tile para magpalitan sila ng puwesto.',
+      'Itama ang mga equation — pasado ka kapag 5 o higit pa ang naitama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
     ]
   },
   'divisibility_dash': {
@@ -16498,6 +18188,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je číslo a dělitel.',
       'Rychle rozhodněte, zda se dělí beze zbytku, nebo ne.',
       'Úroveň splníte, když v časovém limitu odpovíte správně alespoň na 12 otázek (časový limit se mění podle obtížnosti).'
+    ],
+    ro: [
+      'Pe ecran apar un număr și un divizor.',
+      'Stabiliți rapid dacă se împarte exact sau nu.',
+      'Treceți nivelul dacă răspundeți corect la cel puțin 12 întrebări în timpul limită (limita variază cu dificultatea).'
+    ],
+    fil: [
+      'May lumilitaw na numero at divisor sa screen.',
+      'Mabilis na husgahan kung nahahati nang eksakto o hindi.',
+      'Pasado ka kapag 12 o higit pang sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
     ]
   },
   'exponent_tower': {
@@ -16602,6 +18302,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je věž mocnin a^(b^c).',
       'Vypočítejte její hodnotu a vyberte jednu ze 4 možností.',
       'Střední: pozor, počítá se shora dolů – nejprve spočítejte b^c a potom ho použijte jako exponent. Z 8 otázek alespoň 6 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Pe ecran apare un turn de puteri a^(b^c).',
+      'Calculați-i valoarea și alegeți una din cele 4 variante.',
+      'Normal: atenție, se calculează de sus în jos: mai întâi b^c, apoi a se ridică la acel exponent. Treceți nivelul cu cel puțin 6 răspunsuri corecte din 8; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May lumilitaw na power tower na a^(b^c) sa screen.',
+      'Kalkulahin ang halaga nito at pumili mula sa 4 na kandidato.',
+      'Normal: tandaan na mula sa itaas ang pagkuwenta: kalkulahin muna ang b^c, pagkatapos itaas ang a sa exponent na iyon. Pasado ka kapag 6 o higit pang tama sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'factor_finder': {
@@ -16706,6 +18416,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je číslo n a pod ním 12 kandidátních čísel.',
       'Klepněte na všechny dělitele čísla n; kliknutí na číslo, které dělitelem není, vás stojí jeden život.',
       'Úroveň splníte, když zvládnete všechny 4 úrovně bez ztráty všech 3 životů.'
+    ],
+    ro: [
+      'Pe ecran este un număr n, iar dedesubt 12 căsuțe cu numere candidate.',
+      'Atingeți toți divizorii lui n; o atingere pe un număr care nu este divizor vă costă o viață.',
+      'Treceți nivelul dacă terminați toate cele 4 niveluri cu cele 3 vieți.'
+    ],
+    fil: [
+      'May numerong n sa screen, at sa ibaba ay 12 cell ng kandidatong numero.',
+      'Pindutin ang lahat ng factor ng n; ang pagpindot sa hindi factor ay may bawas na isang buhay.',
+      'Pasado ka kapag natapos ang lahat ng 4 na antas gamit ang 3 buhay.'
     ]
   },
   'fibonacci_merge': {
@@ -16810,6 +18530,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepněte na dvě sousední pole.',
       'Pokud je součet obou čísel také Fibonacciho číslo, spojí se do tohoto součtu a do druhého pole přijde nové číslo.',
       'Úroveň splníte, když složíte 21; po 3 chybách selžete.'
+    ],
+    ro: [
+      'Atingeți două căsuțe vecine.',
+      'Dacă suma celor două numere este tot un număr Fibonacci, ele fuzionează în acea sumă, iar în cealaltă căsuță apare un număr nou.',
+      'Treceți nivelul dacă reușiți să formați 21; la 3 greșeli eșuați.'
+    ],
+    fil: [
+      'Pindutin ang dalawang magkatabing cell.',
+      'Kapag ang kabuuan ng dalawang numero ay Fibonacci number din, nagsasama sila sa kabuuang iyon, at may bagong numerong pumapalit sa kabilang cell.',
+      'Pasado ka kapag nakabuo ng 21; kapag 3 beses kang nagkamali, mabibigo ka.'
     ]
   },
   'fraction_match': {
@@ -16914,6 +18644,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 karet tvoří čtyři dvojice a každá dvojice jsou dva rovnocenné zlomky (např. 1/2 a 2/4).',
       'Otáčejte dvě karty najednou; správná dvojice se uzamkne.',
       'Úroveň splníte, když v časovém limitu spárujete všechny 4 dvojice (časový limit se mění podle obtížnosti); při překročení času selžete.'
+    ],
+    ro: [
+      '8 cărți formează 4 perechi — fiecare pereche sunt două fracții egale (de exemplu 1/2 și 2/4).',
+      'Întoarceți câte două o dată; o pereche potrivită se blochează.',
+      'Treceți nivelul dacă potriviți toate cele 4 perechi în timpul limită (limita variază cu dificultatea); dacă timpul expiră, eșuați.'
+    ],
+    fil: [
+      '8 baraha na bumubuo ng 4 na pares — bawat pares ay dalawang fraction na magkatumbas (halimbawa 1/2 at 2/4).',
+      'Magbalik ng dalawa sa isang pagkakataon; ang tamang pares ay naka-lock.',
+      'Pasado ka kapag natugma ang lahat ng 4 na pares sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap); kapag lumampas sa oras, mabibigo ka.'
     ]
   },
   'inequality_dash': {
@@ -17018,6 +18758,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je nerovnice ax + c ⋚ k.',
       'Vyřešte ji na rozsah pro x a vyberte jednu ze čtyř odpovědí.',
       'Úroveň splníte s 8 správnými odpověďmi v časovém limitu (časový limit se mění podle obtížnosti); když čas vyprší před dosažením cíle, selžete.'
+    ],
+    ro: [
+      'Pe ecran apare o inegalitate ax + c ⋚ k.',
+      'Rezolvați-o ca interval pentru x și alegeți una din patru variante.',
+      'Treceți nivelul dacă răspundeți corect la 8 întrebări în timpul limită (limita variază cu dificultatea); dacă timpul expiră înainte de prag, eșuați.'
+    ],
+    fil: [
+      'May lumilitaw na hindi pantay na ax + c ⋚ k sa screen.',
+      'Solusyunan ito bilang saklaw ng x at pumili sa apat na sagot.',
+      'Pasado ka kapag 8 sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap); kapag nag-expire ang oras na hindi pa naaabot ang target, mabibigo ka.'
     ]
   },
   'magic_squares': {
@@ -17122,6 +18872,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Z magického čtverce 3×3 chybí 4 pole – vyberte čísla z tácu a doplňte je zpět.',
       'Po vyplnění se ověří, zda všech osm linií (3 řádky + 3 sloupce + 2 diagonály) má stejný součet.',
       'Úroveň splníte, když v časovém limitu zvládnete 3 úrovně (časový limit se mění podle obtížnosti); překročení času nebo 4 chyby znamenají neúspěch.'
+    ],
+    ro: [
+      'Dintr-un pătrat magic 3×3 lipsesc 4 căsuțe; alegeți numerele din tavă pentru a le completa.',
+      'După completare se verifică dacă sumele celor opt linii (3 rânduri + 3 coloane + 2 diagonale) sunt toate egale.',
+      'Treceți nivelul dacă terminați 3 niveluri în timpul limită (limita variază cu dificultatea); dacă timpul expiră sau greșiți de 4 ori, eșuați.'
+    ],
+    fil: [
+      'May 4 na cell na tinanggal sa isang 3×3 magic square — pumili ng numero mula sa tray para punan ang mga ito.',
+      'Pagkapuno, susuriin kung magkakapantay ang kabuuan ng walong linya (3 hilera + 3 kolum + 2 dayagonal).',
+      'Pasado ka kapag natapos ang 3 antas sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap); mabibigo ka kapag nag-expire ang oras o umabot sa 4 ang mali.'
     ]
   },
   'mental_abacus': {
@@ -17226,6 +18986,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je řada sčítání a odčítání (rozložená jako korálky na počítadle).',
       'Vypočítejte z hlavy konečný výsledek řetězce pěti čísel.',
       'Vyberte jednu ze čtyř odpovědí; úroveň splníte s 8 správnými odpověďmi v časovém limitu (časový limit se mění podle obtížnosti).'
+    ],
+    ro: [
+      'Pe ecran este un șir de numere adunate și scăzute în lanț (așezate ca bilele de pe abac).',
+      'Calculați mintal rezultatul final al adunării și scăderii celor cinci numere.',
+      'Alegeți un răspuns din patru; treceți nivelul dacă răspundeți corect la 8 întrebări în timpul limită (limita variază cu dificultatea).'
+    ],
+    fil: [
+      'Sa screen ay may sunud-sunod na numero na pinagsasama-sama at binabawas (nakahanay tulad ng mga butil sa abacus).',
+      'Kalkulahin sa isip ang huling resulta ng pagdagdag at pagbawas ng limang numero.',
+      'Pumili ng sagot sa apat; pasado ka kapag 8 sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
     ]
   },
   'mental_calendar': {
@@ -17330,6 +19100,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete datum (libovolný den mezi lety 1995 a 2035).',
       'Ze sedmi dnů v týdnu vyberte ten, který danému datu skutečně odpovídá.',
       'Úroveň splníte s 6 správnými odpověďmi v časovém limitu (časový limit se mění podle obtížnosti).'
+    ],
+    ro: [
+      'Vi se dă o dată (orice zi între anii 1995 și 2035).',
+      'Alegeți dintre cele șapte zile ale săptămânii pe care cade în realitate.',
+      'Treceți nivelul dacă răspundeți corect la 6 întrebări în timpul limită (limita variază cu dificultatea).'
+    ],
+    fil: [
+      'Bibigyan ka ng petsa (kahit anong araw sa pagitan ng 1995 at 2035).',
+      'Piliin mula sa pitong araw ng linggo kung anong araw talaga ito.',
+      'Pasado ka kapag 6 na sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
     ]
   },
   'modulo_clock': {
@@ -17434,6 +19214,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Teď je N hodin – kolik bude hodin za M hodin (nebo před M hodinami)?',
       'Počítejte modulo 12 – po 12. hodině se ciferník vrátí na začátek.',
       'Střední: výběr jedné ze čtyř odpovědí, celkem 8 otázek; alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Este ora N; cât va fi ora peste M ore (sau cu M ore în urmă)?',
+      'Se calculează modulo 12 — după 12 ora se învârte din nou.',
+      'Normal: răspundeți la una din patru variante, în total 8 întrebări; treceți nivelul cu cel puțin 6 răspunsuri corecte; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Ngayon ay ika-N ang oras — anong oras ito pagkalipas ng M oras (o M oras ang nakalipas)?',
+      'Kalkulahin nang modulo 12 — paglampas ng 12, umiikot muli ang orasan.',
+      'Normal: pumili sa apat na sagot, 8 tanong sa kabuuan; pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'number_bonds': {
@@ -17538,6 +19328,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cílové číslo se musí rozdělit na dvě části.',
       'Jedna část je již dána – doplňte druhou ze čtyř možností.',
       'Střední: celkem 10 otázek, alespoň 8 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Un număr țintă trebuie descompus în două părți.',
+      'Una dintre părți este deja dată; completați-o pe cealaltă dintre cele patru variante.',
+      'Normal: în total 10 întrebări, treceți nivelul cu cel puțin 8 răspunsuri corecte; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Ang isang target na numero ay kailangang hatiin sa dalawang bahagi.',
+      'Ibinigay na ang isang bahagi — punan ang nawawalang bahagi mula sa apat na opsyon.',
+      'Normal: 10 tanong sa kabuuan; pasado ka kapag 8 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'numerical_estimation': {
@@ -17642,6 +19442,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete výraz s násobením, dělením nebo procenty.',
       'Přesnou hodnotu počítat nemusíte – ze čtyř možností vyberte nejbližší odhad.',
       'Počet otázek závisí na obtížnosti (6 / 8 / 10 otázek) a k úspěchu stačí zhruba 70 % správných odpovědí.'
+    ],
+    ro: [
+      'Vi se dă o expresie de înmulțire, împărțire sau procent.',
+      'Nu trebuie să calculați valoarea exactă — alegeți dintre cele patru variante estimarea cea mai apropiată.',
+      'Numărul de întrebări depinde de dificultate (6 / 8 / 10); treceți nivelul cu aproximativ 70% răspunsuri corecte.'
+    ],
+    fil: [
+      'Bibigyan ka ng multiplication, division o porsyentong ekspresyon.',
+      'Hindi kailangang eksaktong halaga — piliin mula sa apat na opsyon ang pinakamalapit na tantya.',
+      'Depende sa antas ng hirap ang bilang ng tanong (6 / 8 / 10); pasado ka kapag mga 70% ang tama.'
     ]
   },
   'percentage_peak': {
@@ -17746,6 +19556,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Odpovídejte v časovém limitu nonstop na procentové otázky: zjistěte, kolik procent to je, nebo určete podíl (časový limit se mění podle obtížnosti).',
       'Vyberte jednu ze čtyř odpovědí.',
       'Úroveň splníte s 12 správnými odpověďmi; když čas dojde na nulu před dosažením cíle, selžete.'
+    ],
+    ro: [
+      'Răspundeți continuu la întrebări cu procente în timpul limită: aflați cât la sută sau aflați ponderea (limita de timp variază cu dificultatea).',
+      'Alegeți un răspuns din patru.',
+      'Treceți nivelul cu 12 răspunsuri corecte; dacă timpul ajunge la zero înainte de prag, eșuați.'
+    ],
+    fil: [
+      'Sumagot nang tuloy-tuloy sa mga tanong na may porsyento bago maubos ang oras — hanapin ang porsyento, o hanapin ang bahagi (nagbabago ang time limit ayon sa antas ng hirap).',
+      'Pumili ng sagot sa apat.',
+      'Pasado ka kapag 12 ang tamang sagot; kapag umabot sa zero ang oras na hindi pa naaabot ang target, mabibigo ka.'
     ]
   },
   'algebraic_inequality_solver': {
@@ -17850,6 +19670,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je lineární nerovnice o jedné neznámé.',
       'Vypočítejte její množinu řešení a klepnutím vyberte správnou ze 4 možností.',
       'Počet otázek se mění podle obtížnosti (Střední: 10 otázek); k úspěchu stačí zhruba 70 % správných odpovědí.'
+    ],
+    ro: [
+      'Pe ecran apare o inegalitate liniară cu o necunoscută.',
+      'Calculați-i mulțimea soluțiilor și alegeți-o pe cea corectă dintre cele 4.',
+      'Numărul de întrebări variază cu dificultatea (10 pe Normal); treceți nivelul cu aproximativ 70% răspunsuri corecte.'
+    ],
+    fil: [
+      'May lumilitaw na one-variable linear inequality sa screen.',
+      'Kalkulahin ang solution set nito at piliin ang tama mula sa 4.',
+      'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (10 sa Normal); pasado ka kapag mga 70% ang tama.'
     ]
   },
   'base_shift': {
@@ -17954,6 +19784,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Číslo v soustavě o základu b se posune doleva o k míst – na konec se přidá k nul.',
       'Vyberte jeho desítkovou hodnotu – přidání k nul znamená vynásobení b na k-tou.',
       'Střední: čtyři možnosti, z 10 otázek alespoň 7 správně úroveň splní; po 3 chybných odpovědích však selžete; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'În baza b, un număr este „deplasat la stânga cu k poziții”, adică i se adaugă k zerouri la final.',
+      'Alegeți valoarea lui zecimală — adăugarea a k zerouri echivalează cu înmulțirea cu b la puterea k.',
+      'Normal: patru variante, 10 întrebări; treceți nivelul cu cel puțin 7 răspunsuri corecte, dar la 3 răspunsuri greșite eșuați; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Sa base b, ang isang numero ay \'inilipat pakaliwa nang k na puwesto\' — dinadagdagan ng k na zero sa dulo.',
+      'Piliin ang katumbas na decimal na halaga — ang pagdagdag ng k zero ay katumbas ng pagmultiply sa b na itinaas sa k.',
+      'Normal: apat na pagpipilian, 10 tanong; pasado ka kapag 7 o higit pang tama, ngunit kapag 3 ang mali ay mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'binary_matrix_rank': {
@@ -18058,6 +19898,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete matici 4×4 složenou z 0 a 1.',
       'Vypočítejte její hodnost nad modulo 2 (GF(2)), tedy počet nenulových řádků po Gaussově eliminaci.',
       'Střední: v modulo 2 je rušení stejného sloupce bitový XOR; čtyři možnosti, z 8 otázek alespoň 6 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Vi se dă o matrice 4×4 cu 0 și 1.',
+      'Calculați-i rangul modulo 2 (GF(2)), adică numărul de rânduri nenule după eliminarea gaussiană.',
+      'Normal: modulo 2, „anularea pe coloană” este pur și simplu XOR pe biți; patru variante, 8 întrebări, treceți nivelul cu cel puțin 6 răspunsuri corecte; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Bibigyan ka ng 4×4 na matrix ng 0 at 1.',
+      'Hanapin ang rank nito sa GF(2) — ang bilang ng mga non-zero na hilera pagkatapos ng Gaussian elimination.',
+      'Normal: sa GF(2), ang pag-alis sa parehong kolum ay bitwise XOR lamang; apat na pagpipilian, 8 tanong, pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'binary_scale_balance': {
@@ -18162,6 +20012,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pravá miska má pouze po jednom závaží 1, 2, 4, 8, 16, 32 a 64.',
       'Každé závaží je vloženo = 1, vyjmuto = 0; přepněte spínače tak, aby součet přesně odpovídal hmotnosti předmětu.',
       'Úroveň splníte, když v řadě zvládnete požadovaný počet kol (4 / 6 / 8); pokud kterékoli kolo převáží, váha se okamžitě převrhne a přímo selžete.'
+    ],
+    ro: [
+      'Talerul din dreapta are doar câte o greutate de 1, 2, 4, 8, 16, 32 și 64.',
+      'Fiecare greutate este „pusă = 1, nepusă = 0”; setați comutatoarele astfel încât suma să fie exact greutatea obiectului.',
+      'Treceți nivelul dacă rezolvați consecutiv numărul de runde al dificultății (4 / 6 / 8); dacă la orice rundă talerul e prea greu, balanța se răstoarnă imediat și eșuați pe loc.'
+    ],
+    fil: [
+      'Ang kanang plato ay may tig-isang timbang na 1, 2, 4, 8, 16, 32 at 64.',
+      'Ang bawat timbang ay \'nakalagay = 1, wala = 0\'; i-set ang mga switch para ang kabuuan ay eksaktong katumbas ng timbang ng bagay.',
+      'Pasado ka kapag natapos nang sunud-sunod ang bilang ng round sa antas na ito (4 / 6 / 8); kapag sumobra ang timbang sa kahit anong round, agad na tumataob ang timbangan at mabibigo ka.'
     ]
   },
   'common_denominator': {
@@ -18266,6 +20126,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete dva zlomky.',
       'Vyberte jejich nejmenší společný jmenovatel (nejmenší společný násobek = součin obou jmenovatelů ÷ největší společný dělitel).',
       'Střední: čtyři možnosti a po výběru se zobrazí i převedené zlomky; z 8 otázek alespoň 6 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Vi se dau două fracții.',
+      'Alegeți cel mai mic numitor comun al lor (cel mai mic multiplu comun = produsul celor doi numitori ÷ cel mai mare divizor comun).',
+      'Normal: patru variante, iar după alegere se afișează și fracțiile aduse la același numitor; treceți nivelul cu cel puțin 6 răspunsuri corecte din 8; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Bibigyan ka ng dalawang fraction.',
+      'Piliin ang least common denominator ng mga ito (ang lcm = produkto ng dalawang denominator ÷ gcd).',
+      'Normal: apat na pagpipilian, at pagkatapos pumili ay ipapakita rin ang mga na-convert na fraction; pasado ka kapag 6 o higit pang tama sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'fraction_matcher': {
@@ -18370,6 +20240,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Je zadaný jeden zlomek.',
       'Ze čtyř zlomků vyberte ten, který je rovnocenný (např. 1/2 a 2/4).',
       'Střední: celkem 8 otázek, alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Vi se dă o fracție.',
+      'Alegeți dintre patru fracții pe cea egală cu ea (de exemplu 1/2 și 2/4).',
+      'Normal: în total 8 întrebări, treceți nivelul cu cel puțin 6 răspunsuri corecte; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Bibigyan ka ng isang fraction.',
+      'Piliin mula sa apat na fraction ang katumbas nito (halimbawa 1/2 at 2/4).',
+      'Normal: 8 tanong sa kabuuan; pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'fractional_pizza': {
@@ -18474,6 +20354,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Úloha zadá zlomek.',
       'Rozsviťte odpovídající počet kousků pizzy podle daného zlomku a potvrďte klepnutím na Potvrdit.',
       'Počet otázek závisí na obtížnosti (Lehká 4 / Střední 6 / Těžká 8); úroveň splníte, když správnými odpověďmi dosáhnete hranice (3 / 5 / 7).'
+    ],
+    ro: [
+      'Problema dă o fracție.',
+      'Aprindeți tot atâtea felii de pizza câte arată fracția, apoi apăsați «Confirmă» pentru verificare.',
+      'Numărul de runde depinde de dificultate (ușor 4 / normal 6 / greu 8), iar treceți nivelul când atingeți pragul de 3 / 5 / 7 răspunsuri corecte.'
+    ],
+    fil: [
+      'May ibinibigay na fraction ang tanong.',
+      'I-on ang ganoon karaming slice ng pizza ayon sa fraction, at pindutin ang \'Kumpirmahin\' para suriin.',
+      'Depende sa antas ng hirap ang bilang ng round (madali 4 / normal 6 / mahirap 8) — maabot ang pass line na 3 / 5 / 7 para makapasa.'
     ]
   },
   'inequality_balance_ops': {
@@ -18578,6 +20468,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na každé misce váhy je jeden výraz.',
       'Porovnejte je a vyberte správné <, = nebo >.',
       'Střední: celkem 8 otázek, alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Pe cele două talere ale balanței este câte o expresie.',
+      'Comparați-le valorile și alegeți corect dintre <, = sau >.',
+      'Normal: în total 8 întrebări, treceți nivelul cu cel puțin 6 răspunsuri corecte; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May isang ekspresyon sa bawat panig ng timbangan.',
+      'Ihambing ang mga ito at piliin ang tamang <, = o >.',
+      'Normal: 8 tanong sa kabuuan; pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'matrix_multiplier': {
@@ -18682,6 +20582,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete dvě matice 2×2, A a B.',
       'Vypočítejte určený prvek součinu C – odpovídající řádek matice A a sloupec matice B se zvýrazní.',
       'Úroveň splníte s 8 správnými odpověďmi v časovém limitu (časový limit se mění podle obtížnosti); když čas dojde na nulu, selžete.'
+    ],
+    ro: [
+      'Vi se dau două matrice 2×2, A și B.',
+      'Aflați elementul cerut al produsului C — rândul din A și coloana din B implicate sunt evidențiate.',
+      'Treceți nivelul dacă răspundeți corect la 8 întrebări în timpul limită (limita variază cu dificultatea); când timpul ajunge la zero, eșuați.'
+    ],
+    fil: [
+      'Bibigyan ka ng dalawang 2×2 na matrix na A at B.',
+      'Hanapin ang itinakdang elemento ng produktong C — naka-highlight ang hilera ng A at kolum ng B na kailangan.',
+      'Pasado ka kapag 8 sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap); kapag umabot sa zero ang oras, mabibigo ka.'
     ]
   },
   'matrix_multiplier_match': {
@@ -18790,6 +20700,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vlevo jsou 3 výrazy A × B a dole 3 zamíchané matice součinu.',
       'Klepněte na jeden vlevo a jeden vpravo – správná dvojice se uzamkne.',
       'Úroveň splníte, když v časovém limitu dokončíte 3 tabule (na každé 3 dvojice) (časový limit se mění podle obtížnosti).'
+    ],
+    ro: [
+      'În stânga sunt 3 expresii „A × B”, iar jos 3 matrice-produs amestecate.',
+      'Atingeți unul în stânga și unul în dreapta; dacă perechea e corectă, se blochează.',
+      'Treceți nivelul dacă terminați 3 panouri (câte 3 perechi fiecare) în timpul limită (limita variază cu dificultatea).'
+    ],
+    fil: [
+      'May 3 ekspresyong \'A × B\' sa kaliwa, at 3 hinalong product matrix sa ibaba.',
+      'Pindutin ang isa sa kaliwa at isa sa kanan — kapag tama ang pares, naka-lock ito.',
+      'Pasado ka kapag natapos ang 3 board (tig-3 pares bawat isa) sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
     ]
   },
   'matrix_reasoning': {
@@ -18898,6 +20818,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Číselná mřížka 3×3, ve které jedno pole chybí.',
       'Třetí číslo v každém řádku vzniká z prvních dvou podle stejného pravidla.',
       'Najděte toto pravidlo a doplňte chybějící pole; úroveň splníte s 8 správnými odpověďmi v časovém limitu (časový limit se mění podle obtížnosti).'
+    ],
+    ro: [
+      'O grilă de numere 3×3, cu o căsuță lipsă.',
+      'Al treilea număr din fiecare rând este obținut din primele două după aceeași regulă.',
+      'Găsiți regula și completați căsuța lipsă; treceți nivelul dacă răspundeți corect la 8 întrebări în timpul limită (limita variază cu dificultatea).'
+    ],
+    fil: [
+      'Isang 3×3 na grid ng numero na may isang cell na tinanggal.',
+      'Ang ikatlong numero sa bawat hilera ay galing sa unang dalawa ayon sa parehong panuntunan.',
+      'Hanapin ang panuntunan at punan ang nawawalang cell; pasado ka kapag 8 sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
     ]
   },
   'modular_clock_arithmetic': {
@@ -19006,6 +20936,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ciferník ukazuje určitou hodinu.',
       'Posuňte ručičky dopředu nebo dozadu o daný počet hodin a vyberte, na kterou hodinu nakonec ukáží (modulo 12).',
       'Úroveň splníte s dostatkem správných odpovědí (počet otázek a časový limit se mění podle obtížnosti); když čas dojde na nulu, selžete.'
+    ],
+    ro: [
+      'Cadranul ceasului arată o anumită oră.',
+      'Dați ceasul înainte sau înapoi cu un anumit număr de ore și alegeți pe ce oră ajunge (modulo 12).',
+      'Treceți nivelul cu suficiente răspunsuri corecte (numărul de întrebări și limita de timp variază cu dificultatea); când timpul ajunge la zero, eșuați.'
+    ],
+    fil: [
+      'May itinuturo ang mukha ng orasan na isang punto.',
+      'Iikot ang orasan paharap o paatras nang ilang oras at piliin kung saang punto ito mapupunta (modulo 12).',
+      'Pasado ka kapag sapat ang tamang sagot (nagbabago ang bilang ng tanong at time limit ayon sa antas ng hirap); kapag umabot sa zero ang oras, mabibigo ka.'
     ]
   },
   'modulo_path': {
@@ -19110,6 +21050,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce 5×5 se skrývá cesta a její start je zadán.',
       'Smíte jít jen na sousední pole nahoru, dolů, doleva nebo doprava, jehož hodnota je přesně +1 (po 8 se pokračuje od 0).',
       'Projděte celou cestu – 6 polí znamená splnění a 3 chybné kroky neúspěch.'
+    ],
+    ro: [
+      'Într-o grilă 5×5 se ascunde un traseu, iar punctul de plecare este deja indicat.',
+      'La fiecare pas puteți merge doar într-o căsuță vecină (sus, jos, stânga, dreapta) cu valoarea exact +1 (după 8 se revine la 0).',
+      'Parcurgeți tot traseul; treceți nivelul după 6 căsuțe parcurse, iar la 3 pași greșiți eșuați.'
+    ],
+    fil: [
+      'May nakatagong landas sa isang 5×5 na grid, at ibinigay na ang simula nito.',
+      'Bawat hakbang, maaari ka lamang lumipat sa katabing cell (pataas, pababa, pakaliwa, pakanan) na ang halaga ay eksaktong +1 (pagkatapos ng 8 ay babalik sa 0).',
+      'Lakbayin ang buong landas — pasado ka kapag nakapaglakad ng 6 cell, at kapag 3 beses kang nagkamali ng hakbang, mabibigo ka.'
     ]
   },
   'number_bonds_all': {
@@ -19214,6 +21164,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cílové číslo je n a na desce se každé číslo od 1 do n objeví dvakrát.',
       'Klepněte na dvě dlaždice – pokud je jejich součet = n, vytvoří dvojici a obě okamžitě zmizí.',
       'Úroveň splníte, když najdete všechna spárování; po 3 chybných kliknutích selžete.'
+    ],
+    ro: [
+      'Numărul țintă este n, iar pe tablă fiecare număr de la 1 la n apare de două ori.',
+      'Atingeți câte două plăci; dacă suma lor = n, formează o pereche și ambele dispar imediat.',
+      'Treceți nivelul când găsiți toate perechile; la 3 atingeri greșite eșuați.'
+    ],
+    fil: [
+      'Ang target ay n, at ang bawat numero mula 1 hanggang n ay lumilitaw nang dalawang beses sa board.',
+      'Pindutin ang dalawang tile — kapag ang kabuuan nila ay = n, bumubuo sila ng pares at agad na nawawala ang dalawa.',
+      'Hanapin ang lahat ng pares para makapasa; kapag 3 beses kang nagkamali ng pindot, mabibigo ka.'
     ]
   },
   'pattern_sequence_draw': {
@@ -19318,6 +21278,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mřížka 3×3 je očíslována od 1 do 9.',
       'Začněte od 1 a pokaždé postupte o k polí (po 9 se vrací 1) – klepejte na pole v tomto pořadí.',
       'Úroveň splníte, když všech 9 polí rozsvítíte ve správném pořadí; po 3 chybných kliknutích selžete.'
+    ],
+    ro: [
+      'O grilă 3×3 cu căsuțele numerotate de la 1 la 9.',
+      'Porniți de la 1 și avansați de fiecare dată câte k căsuțe (după 9 se revine la 1), atingând căsuțele în această ordine.',
+      'Treceți nivelul când toate cele 9 căsuțe sunt aprinse în ordine; la 3 atingeri greșite eșuați.'
+    ],
+    fil: [
+      'Isang 3×3 na grid na may numerong 1 hanggang 9.',
+      'Magsimula sa 1 at bawat hakbang ay sumulong ng k cell (pagkatapos ng 9 ay babalik sa 1), at pindutin ang mga cell sa ganitong ayos.',
+      'Pasado ka kapag nai-on ang lahat ng 9 cell sa tamang ayos; kapag 3 beses kang nagkamali ng pindot, mabibigo ka.'
     ]
   },
   'percentage_shopping': {
@@ -19422,6 +21392,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je původní cena výrobku a sleva.',
       'Vypočítejte cenu po slevě a vyberte ji ze 4 možností.',
       'Střední: celkem 6 výrobků, alespoň 5 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Pe ecran apar prețul inițial al unui produs și reducerea.',
+      'Calculați prețul redus și alegeți-l dintre cele 4 variante.',
+      'Normal: în total 6 produse, treceți nivelul cu cel puțin 5 răspunsuri corecte; numărul de produse și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May lumilitaw na orihinal na presyo ng isang produkto at diskwento sa screen.',
+      'Kalkulahin ang presyong may diskwento at piliin ito mula sa 4 na opsyon.',
+      'Normal: 6 na produkto sa kabuuan, pasado ka kapag 5 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'prime_factor_trees': {
@@ -19526,6 +21506,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je složené číslo, které je třeba rozložit na prvočinitele.',
       'Pokaždé vyberte prvočíslo, které ho dělí, a pokračujte až do konce.',
       'Střední: úroveň splníte, když správně rozložíte 4 z 5 stromů prvočinitelů; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Pe ecran este un număr compus, care trebuie descompus până la factori primi.',
+      'De fiecare dată alegeți un număr prim care îl divide și continuați până la capăt.',
+      'Normal: treceți nivelul dacă descompuneți corect 4 din cele 5 arbori de factori primi; numărul de arbori și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May composite number sa screen na kailangang hatiin hanggang prime factors.',
+      'Bawat pagkakataon, pumili ng prime na naghahati nito at magpatuloy hanggang sa dulo.',
+      'Normal: pasado ka kapag 4 sa 5 factor tree ang natapos nang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'prime_gap_hunt': {
@@ -19630,6 +21620,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Najděte rozdíl mezi dvěma sousedními prvočísly.',
       'Například mezi 7 a 11 je rozdíl 4.',
       'Střední: celkem 10 otázek, alespoň 7 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Găsiți diferența dintre două numere prime vecine.',
+      'De exemplu, între 7 și 11 este o distanță de 4.',
+      'Normal: în total 10 întrebări, treceți nivelul cu cel puțin 7 răspunsuri corecte; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Hanapin ang pagkakaiba ng dalawang magkatabing prime.',
+      'Halimbawa, may pagitan na 4 ang 7 at 11.',
+      'Normal: 10 tanong sa kabuuan; pasado ka kapag 7 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'prime_hunter': {
@@ -19734,6 +21734,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Číselná mřížka 5×5.',
       'Naklepejte všechna prvočísla v ní a dávejte pozor, ať neklepnete na číslo složené.',
       'Úroveň splníte, když ulovíte 2 kola (počet kol se mění podle obtížnosti: 2 / 3 / 4).'
+    ],
+    ro: [
+      'O grilă de numere 5×5.',
+      'Atingeți toate numerele prime din ea, având grijă să nu atingeți un număr compus.',
+      'Treceți nivelul după ce terminați 2 runde (numărul de runde variază cu dificultatea: 2 / 3 / 4).'
+    ],
+    fil: [
+      'Isang 5×5 na grid ng mga numero.',
+      'Pindutin ang lahat ng prime sa loob nito, at mag-ingat na huwag mapindot ang composite.',
+      'Pasado ka kapag natapos ang 2 round (nagbabago ang bilang ng round ayon sa antas ng hirap: 2 / 3 / 4).'
     ]
   },
   'pythagorean_triple_builder': {
@@ -19838,6 +21848,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sestavte Pythagorejskou trojici (tři strany splňující a² + b² = c²).',
       'Sestavte délky tří stran podle zadání úlohy.',
       'Počet kol závisí na obtížnosti (Lehká 4 / Střední 6 / Těžká 8); úroveň splníte, když vyřešíte hranici (3 / 5 / 7).'
+    ],
+    ro: [
+      'Trebuie să construiți un triplet pitagoreic (trei laturi care satisfac a² + b² = c²).',
+      'Compuneți lungimile celor trei laturi conform cerinței.',
+      'Numărul de runde depinde de dificultate (ușor 4 / normal 6 / greu 8), iar treceți nivelul când rezolvați până la pragul de 3 / 5 / 7.'
+    ],
+    fil: [
+      'Kailangang bumuo ng Pythagorean triple — tatlong gilid na tumutugon sa a² + b² = c².',
+      'Buuin ang mga haba ng tatlong gilid ayon sa hinihingi ng tanong.',
+      'Depende sa antas ng hirap ang bilang ng round (madali 4 / normal 6 / mahirap 8) — maabot ang pass line na 3 / 5 / 7 para makapasa.'
     ]
   },
   'radical_roots': {
@@ -19942,6 +21962,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Upravte odmocninu √n do tvaru a√b.',
       'Vytkněte z n před odmocninu všechny čtvercové faktory.',
       'Střední: celkem 8 otázek, alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Transformați un radical √n în forma a√b.',
+      'Trebuie scoși toți factorii pătrați din n.',
+      'Normal: în total 8 întrebări, treceți nivelul cu cel puțin 6 răspunsuri corecte; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Gawing anyong a√b ang isang radical na √n.',
+      'Kailangang ilabas ang lahat ng perfect-square factor mula sa n.',
+      'Normal: 8 tanong sa kabuuan; pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'roman_arithmetic': {
@@ -20046,6 +22076,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je početní příklad zapsaný římskými číslicemi.',
       'Vypočítejte výsledek nebo vyberte správnou odpověď v římských číslicích.',
       'Střední: celkem 8 otázek, alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Pe ecran este un calcul scris cu cifre romane.',
+      'Calculați rezultatul sau alegeți răspunsul corect scris cu cifre romane.',
+      'Normal: în total 8 întrebări, treceți nivelul cu cel puțin 6 răspunsuri corecte; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May operasyong nakasulat sa Roman numerals sa screen.',
+      'Kalkulahin ang resulta, o piliin ang tamang sagot na Roman numeral.',
+      'Normal: 8 tanong sa kabuuan; pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'sequence_sleuth': {
@@ -20150,6 +22190,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je v řadě prvních pět členů posloupnosti.',
       'Najděte pravidlo, které za nimi stojí, a odvoďte šestý člen.',
       'Počet otázek se mění podle obtížnosti (Střední: 8 otázek); k úspěchu stačí zhruba 70 % správných odpovědí.'
+    ],
+    ro: [
+      'Pe ecran sunt așezați în șir primii cinci termeni.',
+      'Descoperiți regula din spatele lor și deduceți al șaselea termen.',
+      'Numărul de întrebări variază cu dificultatea (8 pe Normal); treceți nivelul cu aproximativ 70% răspunsuri corecte.'
+    ],
+    fil: [
+      'Nakaayos sa screen ang unang limang termino ng isang sequence.',
+      'Hanapin ang panuntunang nasa likod nila at tukuyin ang ikaanim na termino.',
+      'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (8 sa Normal); pasado ka kapag mga 70% ang tama.'
     ]
   },
   'sequence_stack': {
@@ -20254,6 +22304,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je již naskládaná číselná řada.',
       'Ze 4 kandidátů vyberte další člen (pravidlo je aritmetické nebo geometrické).',
       'Úroveň splníte, když naskládáte všech 8 úrovní; po 3 chybách selžete.'
+    ],
+    ro: [
+      'Pe ecran este afișat un șir de numere deja stivuit.',
+      'Alegeți termenul următor dintre 4 variante (regula este progresie aritmetică sau geometrică).',
+      'Treceți nivelul când stiva are 8 niveluri; la 3 greșeli eșuați.'
+    ],
+    fil: [
+      'May nakasaad na sequence na nakatumpok na sa screen.',
+      'Piliin ang susunod na termino mula sa 4 na kandidato (arithmetic o geometric progression ang panuntunan).',
+      'Pasado ka kapag nakatumpok na ang 8 antas; kapag 3 beses kang nagkamali, mabibigo ka.'
     ]
   },
   'set_theory_venn': {
@@ -20358,6 +22418,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete množiny A a B a jedno číslo.',
       'Rozhodněte, kam číslo patří: jen do A, jen do B, do obou, nebo ani do jednoho.',
       'Střední: celkem 8 otázek, alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Vi se dau mulțimile A, B și un număr.',
+      'Stabiliți în ce regiune cade numărul: doar în A, doar în B, în ambele sau în niciuna.',
+      'Normal: în total 8 întrebări, treceți nivelul cu cel puțin 6 răspunsuri corecte; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Bibigyan ka ng mga set na A at B at isang numero.',
+      'Husgahan kung saang rehiyon ito napupunta: sa A lang, sa B lang, sa dalawa, o wala sa dalawa.',
+      'Normal: 8 tanong sa kabuuan; pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'sum_pyramid': {
@@ -20462,6 +22532,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spodní řada 4 čísel je již zadaná.',
       'Vyplňte pyramidu zdola nahoru – každé pole je součtem dvou sousedních čísel pod ním.',
       'Úroveň splníte, když správně vyplníte všech 6 polí; po 3 chybách selžete.'
+    ],
+    ro: [
+      'Cele 4 numere de la baza piramidei sunt deja date.',
+      'Completați piramida de jos în sus — fiecare căsuță este suma celor două numere de sub ea.',
+      'Treceți nivelul când toate cele 6 căsuțe sunt completate corect; la 3 greșeli eșuați.'
+    ],
+    fil: [
+      'Ibinigay na ang 4 na numero sa ilalim ng pyramid.',
+      'Punan ang pyramid pataas — ang bawat cell ay kabuuan ng dalawang numerong nasa ilalim nito.',
+      'Pasado ka kapag tama ang lahat ng 6 na cell; kapag 3 beses kang nagkamali, mabibigo ka.'
     ]
   },
   'target_10': {
@@ -20566,6 +22646,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Číselná mřížka 4×5.',
       'Klepněte na dvě dlaždice, jejichž součet je přesně 10, a odstraňte je.',
       'Úroveň splníte, když všechno odstraníte v časovém limitu (časový limit se mění podle obtížnosti); když čas vyprší a nějaké dlaždice zbývají, selžete.'
+    ],
+    ro: [
+      'O grilă de numere 4×5.',
+      'Atingeți două plăci a căror sumă este exact 10 pentru a le elimina.',
+      'Treceți nivelul dacă eliminați toate plăcile în timpul limită (limita variază cu dificultatea); dacă timpul expiră și mai rămân plăci, eșuați.'
+    ],
+    fil: [
+      'Isang 4×5 na grid ng mga numero.',
+      'Pindutin ang dalawang tile na ang kabuuan ay eksaktong 10 para maalis ang mga ito.',
+      'Pasado ka kapag naalis lahat bago maubos ang oras (nagbabago ang time limit ayon sa antas ng hirap); kapag nag-expire ang oras at may natira pa, mabibigo ka.'
     ]
   },
   'unit_converter_pro': {
@@ -20670,6 +22760,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete hodnotu s jednotkou.',
       'Ze 4 možností vyberte správně převedený výsledek.',
       'Střední: celkem 10 otázek, alespoň 8 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Vi se dă o valoare cu unitatea ei.',
+      'Alegeți dintre cele 4 variante rezultatul corect al conversiei.',
+      'Normal: în total 10 întrebări, treceți nivelul cu cel puțin 8 răspunsuri corecte; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Bibigyan ka ng halagang may yunit.',
+      'Piliin mula sa 4 na opsyon ang tamang resulta ng conversion.',
+      'Normal: 10 tanong sa kabuuan; pasado ka kapag 8 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'vector_dot_product': {
@@ -20774,6 +22874,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete dva vektory (2D nebo 3D).',
       'Vypočítejte jejich skalární součin.',
       'Střední: vyberte ze 4 možností; celkem 8 otázek, alespoň 6 správných úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Vi se dau doi vectori (2D sau 3D).',
+      'Calculați produsul lor scalar.',
+      'Normal: alegeți din 4 variante; în total 8 întrebări, treceți nivelul cu cel puțin 6 răspunsuri corecte; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Bibigyan ka ng dalawang vector (2D o 3D).',
+      'Kalkulahin ang kanilang dot product.',
+      'Normal: pumili mula sa 4 na opsyon; 8 tanong sa kabuuan, pasado ka kapag 6 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'vector_grid_alignment': {
@@ -20878,6 +22988,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na mřížce je vyznačen start a cílové pole.',
       'Pomocí směrových tlačítek ujděte vektor (dx, dy) a dostanete bod do cílového pole.',
       'Úroveň splníte, když seřadíte všech 5 vektorů; pokud v některém kole dojdou kroky před srovnáním, selžete.'
+    ],
+    ro: [
+      'Pe o grilă sunt marcate o căsuță de start și una țintă.',
+      'Apăsați săgețile pentru a merge exact „vectorul (dx, dy)”, astfel încât punctul să ajungă în căsuța țintă.',
+      'Treceți nivelul când toate cele 5 vectori sunt aliniați; dacă într-o rundă se termină pașii înainte de aliniere, eșuați.'
+    ],
+    fil: [
+      'May markadong panimulang cell at target na cell sa isang grid.',
+      'Pindutin ang mga direction key para maglakad ng eksaktong \'vector (dx, dy)\', para makapasok ang punto sa target na cell.',
+      'Pasado ka kapag nakahanay ang lahat ng 5 vector; kapag naubos ang hakbang sa isang round bago pa makahanay, mabibigo ka.'
     ]
   },
   'vektor_vector': {
@@ -20982,6 +23102,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete dva rovinné vektory.',
       'Vypočítejte a ± b a ze čtyř kandidátů vyberte správné složky.',
       'Počet otázek se mění podle obtížnosti (Střední: 8 otázek); úroveň splníte se skóre 600 bodů a více.'
+    ],
+    ro: [
+      'Vi se dau doi vectori în plan.',
+      'Calculați a ± b și alegeți componentele corecte dintre cele patru variante.',
+      'Numărul de întrebări variază cu dificultatea (8 pe Normal); treceți nivelul cu peste 600 de puncte.'
+    ],
+    fil: [
+      'Bibigyan ka ng dalawang plane vector.',
+      'Kalkulahin ang a ± b at piliin ang tamang components mula sa apat na kandidato.',
+      'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (8 sa Normal); pasado ka kapag lumampas sa 600 puntos.'
     ]
   },
   'venn_numbers': {
@@ -21086,6 +23216,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dvě množiny: A jsou násobky 3 a B sudá čísla.',
       'Každé číslo klepnutím vložte do oblasti, kam patří.',
       'Úroveň splníte, když všech 6 čísel skončí správně a chyb nebude více než 3.'
+    ],
+    ro: [
+      'Două mulțimi: A sunt multiplii de 3, B sunt numerele pare.',
+      'Atingeți fiecare număr pentru a-l plasa în regiunea potrivită.',
+      'Treceți nivelul când toate cele 6 numere sunt la locul lor și ați greșit de cel mult 3 ori.'
+    ],
+    fil: [
+      'Dalawang set: ang A ay mga multiple ng 3, ang B ay mga even na numero.',
+      'I-tap ang bawat numero papunta sa rehiyong dapat nitong mapuntahan.',
+      'Pasado ka kapag nakapuwesto na ang lahat ng 6 na numero at hindi hihigit sa 3 ang mali.'
     ]
   },
   'associative_pairs': {
@@ -21190,6 +23330,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce se objeví jedno slovo.',
       'Ze čtyř slov vyberte to, které se k němu hodí (asociace, např. pero a papír).',
       'Počet otázek se mění podle obtížnosti (Střední: 8 otázek); úroveň splníte se skóre 600 bodů a více.'
+    ],
+    ro: [
+      'Pe ecran apare un cuvânt.',
+      'Alegeți dintre patru cuvinte pe cel care formează o pereche cu el (o legătură asociativă, de exemplu „pix” cu „hârtie”).',
+      'Numărul de întrebări variază cu dificultatea (8 pe Normal); treceți nivelul cu peste 600 de puncte.'
+    ],
+    fil: [
+      'May lumilitaw na isang salita sa screen.',
+      'Piliin mula sa apat na salita ang kapares nito — isang associative na ugnayan, halimbawa ang \'panulat\' at \'papel\'.',
+      'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (8 sa Normal); pasado ka kapag lumampas sa 600 puntos.'
     ]
   },
   'attentional_blink': {
@@ -21294,6 +23444,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Řetězec znaků rychle problikává jeden po druhém.',
       'Jeden z nich je číslice – zjistěte, která.',
       'Střední: úroveň splníte, když správně odpovíte alespoň ve 4 z 5 kol a každé kolo přijde o 40 ms rychleji; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Un șir de caractere defilează rapid unul câte unul.',
+      'Unul dintre ele este o cifră; trebuie să aflați care este.',
+      'Normal: treceți nivelul cu cel puțin 4 runde corecte din 5, iar intervalul fiecărei runde devine cu 40 ms mai rapid; numărul de runde și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Mabilis na sumisilay ang isang serye ng karakter nang isa-isa.',
+      'Isa sa mga ito ay isang digit — alamin kung anong digit ito.',
+      'Normal: pasado ka kapag 4 o higit pang round ang tama sa 5, at bawat round ay 40 ms na mas mabilis; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'card_counting_memory': {
@@ -21398,6 +23558,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '8 karet rychle proběhne a jedna z nich se objeví dvakrát.',
       'Po proběhnutí klepněte na kartu, která se opakovala.',
       'Střední: úroveň splníte, když správně odpovíte alespoň v 6 z 8 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      '8 cărți defilează rapid o dată, iar una dintre ele apare de două ori.',
+      'După ce trec, atingeți cartea care s-a repetat.',
+      'Normal: treceți nivelul cu cel puțin 6 runde corecte din 8; numărul de runde și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Mabilis na sumisilay ang 8 baraha nang isang beses, at may isang barahang lumilitaw nang dalawang beses.',
+      'Pagkatapos ng silay, pindutin ang barahang naulit.',
+      'Normal: pasado ka kapag 6 o higit pang round ang tama sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'change_blindness': {
@@ -21502,6 +23672,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mřížka 3×3 nejprve blikne na 1,3 sekundy k zapamatování.',
       'Když se obraz po přetočení ukáže podruhé, jedno pole je potichu vyměněné.',
       'Střední: určete, které pole se změnilo; úroveň splníte, když správně odpovíte alespoň ve 4 z 6 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'O grilă de nouă căsuțe apare mai întâi timp de 1,3 secunde ca să o memorați.',
+      'După ce ecranul se întoarce și apare a doua oară, una dintre căsuțe este schimbată pe ascuns.',
+      'Normal: indicați care căsuță a fost schimbată; treceți nivelul cu cel puțin 4 runde corecte din 6; numărul de runde și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May 3×3 na grid na sumisilay muna nang 1.3 segundo para kabisaduhin mo.',
+      'Pagkatapos bumaligtad ang screen at muling lumitaw, may isang cell na palihim na pinalitan.',
+      'Normal: ituro kung aling cell ang pinalitan; pasado ka kapag 4 o higit pang round ang tama sa 6; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'conjunction_search': {
@@ -21606,6 +23786,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Najděte cíl v poli, kde jsou promíchané jak barvy, tak tvary.',
       'Musí sedět oba znaky – barva i tvar – nestačí sledovat jen jeden.',
       'Úroveň splníte, když v řadě zvládnete požadovaný počet kol (4 / 6 / 8); po 3 chybných kliknutích prohráváte.'
+    ],
+    ro: [
+      'Trebuie să găsiți ținta într-un câmp în care se amestecă atât culorile, cât și formele.',
+      'Ambele caracteristici, culoarea și forma, trebuie să corespundă; nu vă uitați doar la una dintre ele.',
+      'Treceți nivelul dacă rezolvați consecutiv numărul de runde al dificultății (4 / 6 / 8); la 3 atingeri greșite pierdeți.'
+    ],
+    fil: [
+      'Kailangang hanapin ang target sa isang field kung saan halo-halo ang kulay at hugis.',
+      'Kailangang tumugma ang dalawang katangian — kulay at hugis — hindi pwedeng isa lang ang tingnan.',
+      'Pasado ka kapag natapos nang sunud-sunod ang bilang ng round sa antas na ito (4 / 6 / 8); kapag 3 beses kang nagkamali ng pindot, talo ka.'
     ]
   },
   'corsi_blocks': {
@@ -21710,6 +23900,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bloky se rozsvěcují jeden po druhém.',
       'Naklepejte je zpět ve stejném pořadí (dopředu, ne pozpátku).',
       'Úroveň splníte, když správně zopakujete kolo o délce 6; když vyčerpáte 2 životy, prohráváte.'
+    ],
+    ro: [
+      'Blocurile se aprind pe rând.',
+      'Atingeți-le înapoi în aceeași ordine (în ordine directă, nu invers).',
+      'Treceți nivelul dacă reproduceți corect o secvență de lungime 6; dacă pierdeți ambele vieți, pierdeți.'
+    ],
+    fil: [
+      'Liliwanag ang mga block nang sunud-sunod.',
+      'Pindutin muli ang mga ito sa parehong ayos — pasulong, hindi baliktad.',
+      'Pasado ka kapag natama ang isang round na may habang 6; kapag naubos ang 2 buhay, talo ka.'
     ]
   },
   'counting_span': {
@@ -21814,6 +24014,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Počítejte a pamatujte současně: každá karta má několik žlutých teček – nejprve je spočítejte.',
       'Až dokončíte všechny karty, vybavte si jejich počty v pořadí.',
       'Střední: úroveň splníte, když vše odpovídá a počet karet dosáhne 5; když vyčerpáte 2 životy, prohráváte; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Numărați și memorați în același timp: fiecare carte are câteva puncte galbene — numărați-le mai întâi.',
+      'După ce ați terminat de numărat, amintiți-vă în ordine câte puncte avea fiecare carte.',
+      'Normal: treceți nivelul dacă răspundeți perfect până la 5 cărți; dacă pierdeți ambele vieți, pierdeți; numărul de cărți și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Magbilang at magmemorya nang sabay: may ilang dilaw na tuldok ang bawat card — bilangin muna ang mga ito.',
+      'Pagkatapos mabilang lahat, alalahanin nang sunud-sunod ang bilang sa bawat card.',
+      'Normal: pasado ka kapag perpekto hanggang 5 card; kapag naubos ang 2 buhay, talo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'd2_attention': {
@@ -21918,6 +24128,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Test škrtání: na obrazovce znaků naklepejte všechna písmena d s přesně dvěma malými značkami.',
       'Písmeno se špatným počtem značek nebo špatné písmeno neklepejte.',
       'Úroveň splníte, když v časovém limitu najdete všech 6 cílů (časový limit se mění podle obtížnosti); když čas vyprší, prohráváte.'
+    ],
+    ro: [
+      'Test de anulare: dintr-un ecran de caractere, atingeți toate literele „d” care au exact două semne mici.',
+      'Nu atingeți literele cu alt număr de semne sau care nu sunt litera potrivită.',
+      'Treceți nivelul dacă găsiți toate cele 6 ținte în timpul limită (limita variază cu dificultatea); când timpul expiră, pierdeți.'
+    ],
+    fil: [
+      'Cancellation test: sa isang screen ng mga karakter, pindutin ang lahat ng \'d\' na may eksaktong dalawang maliit na marka.',
+      'Huwag pindutin ang mga titik na mali ang bilang ng marka o mali ang titik.',
+      'Pasado ka kapag nahanap lahat ng 6 target sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap); kapag nag-expire ang oras, talo ka.'
     ]
   },
   'delayed_match_sample': {
@@ -22022,6 +24242,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve se na chvíli podívejte na ukázkový tvar.',
       'Po krátké chvilce ze 4 tvarů vyberte ten, který jste právě viděli.',
       'Střední: z 8 otázek alespoň 6 správně úroveň splní; po 3 chybných odpovědích prohráváte; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Priviți o clipă forma-exemplu.',
+      'După o scurtă pauză, alegeți dintre cele 4 forme exact forma de mai devreme.',
+      'Normal: treceți nivelul cu cel puțin 6 răspunsuri corecte din 8; la 3 răspunsuri greșite pierdeți; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Tingnan sandali ang sample na hugis.',
+      'Pagkalipas ng maikling sandali, piliin mula sa 4 na hugis ang hugis na nakita kanina.',
+      'Normal: pasado ka kapag 6 o higit pang tama sa 8; kapag umabot sa 3 ang maling sagot, talo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'divided_attention': {
@@ -22126,6 +24356,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Symboly na levé i pravé straně se mění současně.',
       'Klepněte na tu stranu, kde se objeví 🎯.',
       'Úroveň splníte s alespoň 7 zásahy a nejvýše 2 falešnými poplachy (počet dob se mění podle obtížnosti).'
+    ],
+    ro: [
+      'Două fluxuri de simboluri, pe stânga și pe dreapta, se schimbă simultan.',
+      'Atingeți partea pe care apare 🎯.',
+      'Treceți nivelul cu cel puțin 7 loviri și cel mult 2 alarme false (numărul de bătăi variază cu dificultatea).'
+    ],
+    fil: [
+      'Sabay na nagbabago ang dalawang serye ng simbolo, sa kaliwa at kanan.',
+      'Kung saang panig lumitaw ang 🎯, pindutin ang panig na iyon.',
+      'Pasado ka kapag 7 o higit pang tama at hindi hihigit sa 2 ang false alarm (nagbabago ang bilang ng beat ayon sa antas ng hirap).'
     ]
   },
   'dnms': {
@@ -22230,6 +24470,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve si zapamatujte sadu ukázkových tvarů.',
       'Poté z možností vyberte ten, který jste právě neviděli.',
       'Střední: úroveň splníte, když správně odpovíte alespoň v 5 z 6 kol; počet ukázek roste každé kolo; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Memorați mai întâi un set de forme-exemplu.',
+      'Apoi alegeți dintre variante forma pe care „nu ați mai văzut-o”.',
+      'Normal: treceți nivelul cu cel puțin 5 runde corecte din 6; numărul de exemple crește cu fiecare rundă; numărul de runde și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Kabisaduhin muna ang isang set ng sample na hugis.',
+      'Pagkatapos, piliin mula sa mga opsyon ang \'hindi mo pa nakita\' kanina.',
+      'Normal: pasado ka kapag 5 o higit pang round ang tama sa 6; dumarami ang sample sa bawat round; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'double_n_back': {
@@ -22334,6 +24584,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dva kanály – pozice a písmeno – běží současně.',
       'V každém kanálu se porovnává s tím, co bylo před N kroky, zda je to stejné.',
       'N = 2; úroveň splníte, když správně odpovíte alespoň na 15 z 20 posouzení.'
+    ],
+    ro: [
+      'Două canale sunt urmărite simultan: unul pentru poziții și unul pentru litere.',
+      'Fiecare trebuie comparat cu ce era cu N pași în urmă, pentru a vedea dacă este la fel.',
+      'Cu N = 2, treceți nivelul dacă răspundeți corect la cel puțin 15 din 20 de judecăți.'
+    ],
+    fil: [
+      'Sabay na sinusubaybayan ang dalawang channel — isa para sa posisyon, isa para sa mga titik.',
+      'Ang bawat isa ay kailangang ihambing sa kung ano ito N hakbang ang nakalipas, kung pareho.',
+      'Sa N = 2, pasado ka kapag 15 o higit pang tama sa 20 paghuhusga.'
     ]
   },
   'dual_coding': {
@@ -22438,6 +24698,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Slova se zobrazují společně s obrázky a vy si musíte zapamatovat oba kanály.',
       'Poté dostanete slovo a musíte k němu najít odpovídající obrázek.',
       'Celkem 6 otázek; alespoň 5 správných úroveň splní.'
+    ],
+    ro: [
+      'Cuvintele apar împreună cu imagini; trebuie să memorați ambele canale.',
+      'Apoi, după cuvânt, găsiți imaginea care îi corespunde.',
+      'În total 6 întrebări; treceți nivelul cu cel puțin 5 răspunsuri corecte.'
+    ],
+    fil: [
+      'Sabay na lumilitaw ang mga salita at larawan — kailangang tandaan ang dalawang channel.',
+      'Pagkatapos, hanapin ang larawang katumbas ng ibinigay na salita.',
+      '6 na tanong sa kabuuan; pasado ka kapag 5 o higit pang tama.'
     ]
   },
   'dual_task_memory': {
@@ -22542,6 +24812,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve si zapamatujte 4 číslice.',
       'Uprostřed přijde počítání z hlavy – musíte počítat a přitom udržet ty 4 číslice.',
       'Střední: na konci si číslice vybavte; 3 kola mají celkem 12 číslic a alespoň 9 správně úroveň splní; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Memorați mai întâi 4 cifre.',
+      'La mijloc intervine un calcul mintal; trebuie să păstrați cele 4 cifre în timp ce calculați.',
+      'Normal: la final amintiți-vă cifrele; 3 runde cu 12 cifre în total, treceți nivelul cu cel puțin 9 cifre corecte; numărul de runde și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Kabisaduhin muna ang 4 na digit.',
+      'Sa kalagitnaan ay may isisingit na mental na aritmetika — kailangang mapanatili ang 4 na digit habang nagkukuwenta.',
+      'Normal: sa huli, alalahanin ang mga digit; 3 round na 12 digit lahat, pasado ka kapag 9 o higit pang digit ang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'event_timeline_memory': {
@@ -22646,6 +24926,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Několik událostí se objeví postupně jedna po druhé.',
       'Poté se zamíchají a vy je musíte naklepat zpět v původním pořadí.',
       'Počet kol se mění podle obtížnosti (Střední: 3 kola); úroveň splníte, když správně zvládnete alespoň 2 kola – kolo se počítá jen tehdy, když jsou všechny 4 události ve správném pořadí.'
+    ],
+    ro: [
+      'Mai multe evenimente apar pe rând, în ordine.',
+      'Apoi sunt amestecate și trebuie să le atingeți înapoi în ordinea inițială.',
+      'Numărul de runde variază cu dificultatea (3 pe Normal); treceți nivelul cu cel puțin 2 runde corecte — o rundă contează doar dacă toate cele 4 evenimente sunt în ordinea corectă.'
+    ],
+    fil: [
+      'Isa-isa na lumilitaw ang ilang event sa ayos.',
+      'Pagkatapos, ihahalo ang mga ito at kailangan mong pindutin muli ang mga ito sa orihinal na ayos.',
+      'Nagbabago ang bilang ng round ayon sa antas ng hirap (3 sa Normal); pasado ka kapag 2 o higit pang round ang tama — mabibilang lang ang isang round kapag tama ang lahat ng 4 na event sa ayos.'
     ]
   },
   'face_name_association': {
@@ -22750,6 +25040,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve si zapamatujte jména šesti tváří.',
       'Poté se tváře ukazují jedna po druhé a vy k nim musíte přiřadit správné jméno.',
       'Z 6 otázek alespoň 5 správně úroveň splní.'
+    ],
+    ro: [
+      'Memorați mai întâi numele fiecăreia dintre cele 6 fețe.',
+      'Apoi fiecare față apare pe rând și trebuie să o potriviți cu numele corect.',
+      'Treceți nivelul cu cel puțin 5 răspunsuri corecte din 6.'
+    ],
+    fil: [
+      'Kabisaduhin muna ang pangalan ng bawat isa sa 6 na mukha.',
+      'Pagkatapos, isa-isa nang lumitaw ang mga mukha at kailangang itugma ang mga ito sa tamang pangalan.',
+      'Pasado ka kapag 5 o higit pang tama sa 6.'
     ]
   },
   'face_trait_association': {
@@ -22854,6 +25154,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve si zapamatujte vlastnost každé ze šesti tváří (například štítek povolání nebo koníčku).',
       'Poté se podle tváře rozpomeňte, která vlastnost k ní patří.',
       'Z 6 otázek alespoň 5 správně úroveň splní.'
+    ],
+    ro: [
+      'Memorați mai întâi „trăsătura” fiecăreia dintre cele 6 fețe (de exemplu o etichetă de profesie sau de hobby).',
+      'Apoi, după față, amintiți-vă care trăsătură îi corespunde.',
+      'Treceți nivelul cu cel puțin 5 răspunsuri corecte din 6.'
+    ],
+    fil: [
+      'Kabisaduhin muna ang \'katangian\' ng bawat isa sa 6 na mukha (halimbawa label ng trabaho o libangan).',
+      'Pagkatapos, sa pagtingin sa mukha, alalahanin kung aling katangian ang katumbas nito.',
+      'Pasado ka kapag 5 o higit pang tama sa 6.'
     ]
   },
   'feature_matrix_recall': {
@@ -22958,6 +25268,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce 4×4 se rozsvítí 3 červená a 3 modrá pole.',
       'Po zakrytí klepejte jen na tu barvu, která byla určena.',
       'Úroveň splníte, když jsou všechna 3 vybraná pole správně.'
+    ],
+    ro: [
+      'Pe o grilă 4×4 se aprind 3 căsuțe roșii și 3 albastre.',
+      'După ce sunt acoperite, atingeți doar culoarea care v-a fost cerută.',
+      'Treceți nivelul dacă toate cele 3 căsuțe alese sunt corecte.'
+    ],
+    fil: [
+      'Sa isang 4×4 na grid ay may liliwanag na 3 pulang cell at 3 asul na cell.',
+      'Pagkatapos matakpan, pindutin lamang ang kulay na hinihingi sa iyo.',
+      'Pasado ka kapag tama lahat ng 3 cell na napili.'
     ]
   },
   'flanker_test': {
@@ -23062,6 +25382,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Objeví se řada šipek a cílem je jen ta prostřední.',
       'Šipky po stranách mohou ukazovat stejně nebo opačně – ignorujte je.',
       'Střední: úroveň splníte s alespoň 11 správnými z 12 otázek a průměrnou reakční dobou pod 900 ms; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Apare un rând de săgeți; doar cea din mijloc este ținta.',
+      'Săgețile din părțile laterale pot arăta în aceeași direcție sau în direcție opusă — ignorați-le.',
+      'Normal: treceți nivelul cu cel puțin 11 răspunsuri corecte din 12 și o reacție medie sub 900 ms; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May lumilitaw na isang hilera ng mga palaso; ang nasa gitna lamang ang target.',
+      'Ang mga palaso sa magkabilang gilid ay pwedeng pareho o kabaligtaran ang direksyon — huwag pansinin ang mga ito.',
+      'Normal: pasado ka kapag 11 o higit pang tama sa 12 at mas mababa sa 900 ms ang average na reaksyon; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'frequency_tap': {
@@ -23170,6 +25500,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepejte na kotouč v rytmu 100 BPM.',
       'Snažte se trefit přesně dobu; systém zaznamenává každou vaši časovou odchylku.',
       'Střední: úroveň splníte, když správně trefíte alespoň 16 z 20 dob; počet dob a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Atingeți discul în ritmul unui tempo de 100 BPM.',
+      'Încercați să nimeriți exact bătaia; sistemul înregistrează eroarea de fiecare dată.',
+      'Normal: treceți nivelul cu cel puțin 16 loviri din 20 de bătăi; numărul de bătăi și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Pindutin ang disc ayon sa beat na 100 BPM.',
+      'Subukang tumama sa beat — itinatala ng system ang error mo sa bawat pindot.',
+      'Normal: pasado ka kapag 16 o higit pang tama sa 20 beat; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'ghost_tap': {
@@ -23274,6 +25614,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce 4×4 na okamžik blikne duch.',
       'Klepněte na něj, dokud je ještě vidět – čím dál jdete, tím rychleji bliká.',
       'Celkový počet duchů závisí na obtížnosti (11 / 15 / 20) a k úspěchu stačí chytit zhruba 80 %.'
+    ],
+    ro: [
+      'Pe o grilă 4×4 apare o fantomă care dispare într-o clipă.',
+      'Atingeți-o cât încă mai este acolo; pe măsură ce înaintați, dispare tot mai repede.',
+      'Numărul total de fantome depinde de dificultate (11 / 15 / 20), iar treceți nivelul dacă prindeți aproximativ 80%.'
+    ],
+    fil: [
+      'May multo na sumisilay nang sandali sa isang 4×4 na grid.',
+      'Pindutin ito habang naroon pa — at habang tumatagal, lalong mabilis itong sumisilay.',
+      'Depende sa antas ng hirap ang kabuuang bilang ng multo (11 / 15 / 20); pasado ka kapag nahuli mo ang mga 80%.'
     ]
   },
   'grocery_list': {
@@ -23378,6 +25728,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve si zapamatujte nákupní seznam.',
       'Poté odpovídejte otázku po otázce: byla tato věc na seznamu?',
       'Počet kol se mění podle obtížnosti (Střední: 3 kola); k úspěchu stačí alespoň 75 % správných odpovědí.'
+    ],
+    ro: [
+      'Memorați mai întâi o listă de cumpărături.',
+      'Apoi, întrebare cu întrebare, stabiliți dacă produsul respectiv era pe listă.',
+      'Numărul de runde variază cu dificultatea (3 pe Normal); treceți nivelul cu cel puțin 75% răspunsuri corecte.'
+    ],
+    fil: [
+      'Kabisaduhin muna ang isang listahan ng pinamili.',
+      'Pagkatapos, sagutin isa-isa: kasama ba sa listahan ang bagay na ito?',
+      'Nagbabago ang bilang ng round ayon sa antas ng hirap (3 sa Normal); pasado ka kapag hindi bababa sa 75% ang tama.'
     ]
   },
   'mandala_recall': {
@@ -23482,6 +25842,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Barevná pole se rozsvítí na 2 sekundy a potom zhasnou.',
       'Z paměti naklepejte zpět všechna pole, která svítila.',
       'Úroveň splníte, když v řadě zvládnete požadovaný počet kol (3 / 4 / 5); jedna chyba znamená prohru.'
+    ],
+    ro: [
+      'Căsuțele colorate se aprind timp de 2 secunde, apoi se sting.',
+      'Din memorie, atingeți toate căsuțele care au fost aprinse.',
+      'Treceți nivelul dacă rezolvați consecutiv numărul de runde al dificultății (3 / 4 / 5); o singură greșeală înseamnă înfrângere.'
+    ],
+    fil: [
+      'Liliwanag ang mga kulay na cell nang 2 segundo, pagkatapos ay mamamatay.',
+      'Mula sa memorya, pindutin muli ang lahat ng cell na naliwanagan.',
+      'Pasado ka kapag natapos nang sunud-sunod ang bilang ng round sa antas na ito (3 / 4 / 5); isang pagkakamali lang ay talo ka.'
     ]
   },
   'memory_matrix': {
@@ -23586,6 +25956,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skupina polí jednou blikne.',
       'Naklepejte je všechny z paměti.',
       'Úroveň splníte, když zvládnete 5 kol; po 3 chybných kliknutích selžete.'
+    ],
+    ro: [
+      'Un set de căsuțe clipește o dată.',
+      'Atingeți-le pe toate din memorie.',
+      'Treceți nivelul dacă terminați 5 runde; la 3 atingeri greșite eșuați.'
+    ],
+    fil: [
+      'May isang set ng cell na sumisilay nang isang beses.',
+      'Pindutin muli ang lahat ng mga ito mula sa memorya.',
+      'Pasado ka kapag natapos ang 5 round; kapag 3 beses kang nagkamali ng pindot, mabibigo ka.'
     ]
   },
   'multiple_object_tracking': {
@@ -23690,6 +26070,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Několik teček se nejprve na chvíli zvýrazní – to jsou cíle, které musíte sledovat.',
       'Po zmizení zvýraznění se smíchají s ostatními tečkami a pohybují se společně s nimi.',
       'Střední: až se vše zastaví, označte původní cíle; úroveň splníte, když alespoň 2 ze 3 kol dopadnou celá správně; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Câteva puncte se evidențiază mai întâi o clipă — acelea sunt țintele pe care trebuie să le urmăriți.',
+      'După ce evidențierea dispare, ele se amestecă printre celelalte puncte și se mișcă împreună.',
+      'Normal: când totul se oprește, indicați care erau țintele de la început; treceți nivelul cu cel puțin 2 runde perfecte din 3; numărul de runde și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May ilang tuldok na magha-highlight muna nang sandali — iyon ang mga target na dapat bantayan.',
+      'Pagkatapos mawala ang highlight, hahalo sila sa iba pang tuldok at sabay-sabay na gagalaw.',
+      'Normal: kapag tumigil na lahat, ituro ang mga orihinal na target; pasado ka kapag 2 o higit pang round na perpekto sa 3; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'n_back': {
@@ -23794,6 +26184,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Písmena se objevují jedno po druhém.',
       'Pokaždé rozhodněte, zda je aktuální písmeno stejné jako to před 2 kroky.',
       'Střední: celkem 12 pokusů, alespoň 9 správně úroveň splní; počet pokusů a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Literele apar una câte una.',
+      'De fiecare dată stabiliți dacă litera curentă este la fel cu cea de acum 2 pași.',
+      'Normal: în total 12 probe, treceți nivelul cu cel puțin 9 răspunsuri corecte; numărul de probe și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Isa-isang lumilitaw ang mga titik.',
+      'Bawat pagkakataon, husgahan kung ang kasalukuyang titik ay pareho sa titik na 2 hakbang ang nakalipas.',
+      'Normal: 12 trial sa kabuuan, pasado ka kapag 9 o higit pang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'narrative_recall': {
@@ -23898,6 +26298,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Přečtěte si velmi krátký příběh.',
       'Po přečtení odpovězte z paměti na otázky na detaily (3 otázky na příběh).',
       'Obtížnost určuje hranici pro úspěch: Lehká 4 / Střední 5 / Těžká 6 otázek (v celé hře je k dispozici 6 otázek).'
+    ],
+    ro: [
+      'Citiți o povestire foarte scurtă.',
+      'După ce ați citit-o, răspundeți din memorie la întrebări de detaliu (3 întrebări pe povestire).',
+      'Dificultatea stabilește pragul: ușor 4 întrebări / normal 5 întrebări / greu 6 întrebări (în total se pot răspunde la 6 întrebări).'
+    ],
+    fil: [
+      'Magbasa ng isang napakaikling kuwento.',
+      'Pagkatapos basahin, sagutin mula sa memorya ang mga tanong sa detalye (3 tanong bawat kuwento).',
+      'Ang antas ng hirap ang nagtatakda ng pass line: madali 4 tanong / normal 5 tanong / mahirap 6 tanong (6 tanong ang pwedeng sagutin sa kabuuan).'
     ]
   },
   'negative_space_detection': {
@@ -24002,6 +26412,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Celá obrazovka je plná barevných bloků, ale prázdné místo mezi nimi tvoří tvar.',
       'Rozpoznejte, který tvar tento negativní prostor vytváří.',
       'Počet kol závisí na obtížnosti (Lehká 4 / Střední 6 / Těžká 8); úroveň splníte, když správnými odpověďmi dosáhnete hranice (3 / 5 / 7).'
+    ],
+    ro: [
+      'Tot ecranul este plin de blocuri colorate, dar spațiile albe formează o figură.',
+      'Trebuie să recunoașteți care este forma din „spațiul negativ”.',
+      'Numărul de runde depinde de dificultate (ușor 4 / normal 6 / greu 8), iar treceți nivelul când atingeți pragul de 3 / 5 / 7 răspunsuri corecte.'
+    ],
+    fil: [
+      'Puno ang screen ng mga bloke ng kulay, ngunit ang mga puting puwang ay bumubuo ng isang hugis.',
+      'Kailangang kilalanin kung aling hugis ang nabubuo ng \'negative space\'.',
+      'Depende sa antas ng hirap ang bilang ng round (madali 4 / normal 6 / mahirap 8) — maabot ang pass line na 3 / 5 / 7 para makapasa.'
     ]
   },
   'object_displacement': {
@@ -24106,6 +26526,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V šesti polích je rozmístěno 5 předmětů.',
       'Po bliknutí krytu se jeden z nich potichu přesune na jiné pole.',
       'Střední: určete, který se pohnul; úroveň splníte, když správně odpovíte alespoň v 6 z 8 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      '5 obiecte sunt așezate în 6 căsuțe.',
+      'După o clipire a ecranului de acoperire, unul dintre ele se strecoară în altă căsuță.',
+      'Normal: indicați care obiect s-a mișcat; treceți nivelul cu cel puțin 6 runde corecte din 8; numărul de runde și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May 5 bagay na nakalagay sa 6 na cell.',
+      'Pagkatapos sumilay ang pantakip, palihim na lumipat ang isa sa ibang cell.',
+      'Normal: ituro kung alin ang gumalaw; pasado ka kapag 6 o higit pang round ang tama sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'object_shuffle': {
@@ -24210,6 +26640,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve se dobře podívejte, pod kterou krabicí je 💎.',
       'Krabice si začnou ve dvojicích vyměňovat místa – neustále sledujte, kam dopadne.',
       'Střední: úroveň splníte, když správně uhodnete alespoň v 6 z 8 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Urmăriți mai întâi sub care cutie este 💎.',
+      'Cutii încep să schimbe locul câte două; urmăriți tot timpul unde ajunge.',
+      'Normal: treceți nivelul cu cel puțin 6 runde ghicite corect din 8; numărul de runde și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Tingnan munang mabuti kung saang kahon nasa ilalim ang 💎.',
+      'Magsisimulang magpalitan ng puwesto ang mga kahon nang dalawahan — bantayan mo kung saan ito mapupunta.',
+      'Normal: pasado ka kapag 6 o higit pang round ang nahulaan sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'operation_span': {
@@ -24314,6 +26754,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skupina malých příkladů se objeví v pořadí a vy je musíte jeden po druhém vypočítat.',
       'Každý vypočtený výsledek si musíte zapamatovat.',
       'Až jsou všechny příklady hotové, vybavte výsledky v původním pořadí; úroveň splníte, když zvládnete délky skupin 2 → 3 → 4.'
+    ],
+    ro: [
+      'Un set de probleme mici apar în ordine și trebuie să le rezolvați pe fiecare.',
+      'Trebuie să memorați fiecare rezultat obținut.',
+      'După ce toate problemele se termină, amintiți-vă rezultatele în ordinea inițială; treceți nivelul dacă parcurgeți toate lungimile de set 2 → 3 → 4.'
+    ],
+    fil: [
+      'May isang set ng maliliit na tanong na lalabas nang sunud-sunod — kailangang kalkulahin ang bawat isa.',
+      'Kailangang tandaan ang bawat resulta na nakuha.',
+      'Pagkatapos ng lahat ng tanong, alalahanin ang mga resulta sa orihinal na ayos; pasado ka kapag nalampasan ang lahat ng haba ng set na 2 → 3 → 4.'
     ]
   },
   'peripheral_focus': {
@@ -24418,6 +26868,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Držte oči pevně na ➕ uprostřed obrazovky a neodvracejte je.',
       'Periferním viděním rozpoznejte symbol, který blikne po stranách.',
       'Počet opakování se mění podle obtížnosti (Střední: 14krát); k úspěchu stačí zhruba 70 % správných odpovědí.'
+    ],
+    ro: [
+      'Țineți privirea fixă pe ➕ din centrul ecranului, fără să o mutați.',
+      'Cu vederea periferică, recunoașteți simbolul care clipește în jur.',
+      'Numărul de probe variază cu dificultatea (14 pe Normal); treceți nivelul cu aproximativ 70% răspunsuri corecte.'
+    ],
+    fil: [
+      'Itutok ang tingin sa ➕ sa gitna ng screen at huwag ilayo.',
+      'Gamitin ang peripheral na paningin para makilala ang simbolong sumisilay sa paligid.',
+      'Nagbabago ang bilang ng trial ayon sa antas ng hirap (14 sa Normal); pasado ka kapag mga 70% ang tama.'
     ]
   },
   'posner_spatial_cueing': {
@@ -24522,6 +26982,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve upřete zrak na středový bod.',
       'Poté se objeví směrová nápověda a následně cíl.',
       'Střední: co nejrychleji klepněte na stranu, kde se cíl objevil; úroveň splníte s alespoň 12 správnými z 16 pokusů (rychlejší = vyšší skóre); počet pokusů a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Fixați-vă privirea pe punctul de fixare din centru.',
+      'Apoi apare un indiciu de direcție, urmat de țintă.',
+      'Normal: atingeți cât mai repede partea pe care apare ținta; treceți nivelul cu cel puțin 12 răspunsuri corecte din 16 (cu cât mai rapid, cu atât punctajul e mai mare); numărul de probe și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Itutok muna ang tingin sa fixation point sa gitna.',
+      'Pagkatapos, may lalabas na babala sa direksyon, at susunod ang target.',
+      'Normal: pindutin ang panig kung saan lumitaw ang target nang mabilis hangga\'t kaya; pasado ka kapag 12 o higit pang tama sa 16 (mas mabilis, mas mataas ang puntos); nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'reading_span': {
@@ -24626,6 +27096,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Čtěte větu po větě a u každé posuďte, zda dává smysl.',
       'Po přečtení jedné skupiny si v pořadí vybavte klíčové slovo každé věty.',
       'Úroveň splníte, když zvládnete délky skupin 2 → 3 → 4; chybné posouzení nebo špatné pořadí při vybavování znamená neúspěch.'
+    ],
+    ro: [
+      'Citiți propoziție cu propoziție și stabiliți dacă fiecare are sens.',
+      'După ce ați citit un set, amintiți-vă în ordine cuvântul-cheie al fiecărei propoziții.',
+      'Treceți nivelul dacă parcurgeți toate lungimile de set 2 → 3 → 4; o judecată greșită sau o ordine greșită la amintire înseamnă eșec.'
+    ],
+    fil: [
+      'Magbasa nang isa-isa ang pangungusap at husgahan kung makatuwiran ito.',
+      'Pagkatapos ng isang set, alalahanin nang sunud-sunod ang keyword ng bawat pangungusap.',
+      'Pasado ka kapag nalampasan ang lahat ng haba ng set na 2 → 3 → 4; ang maling paghuhusga o maling ayos ng pag-alala ay pagkabigo.'
     ]
   },
   'relational_memory': {
@@ -24730,6 +27210,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve si zapamatujte dvojice této úrovně (Střední: 6 dvojic).',
       'Poté se ukáže jedna polovina a vy musíte z paměti naklepat tu správnou druhou.',
       'Počet otázek se mění podle obtížnosti (Střední: 6 otázek); k úspěchu stačí zhruba 80 % správných odpovědí.'
+    ],
+    ro: [
+      'Memorați mai întâi perechile acestei etape (6 pe Normal).',
+      'Apoi vi se dă una dintre cele două jumătăți și trebuie să atingeți din memorie jumătatea corectă.',
+      'Numărul de întrebări variază cu dificultatea (6 pe Normal); treceți nivelul cu aproximativ 80% răspunsuri corecte.'
+    ],
+    fil: [
+      'Kabisaduhin muna ang mga pares sa antas na ito (6 sa Normal).',
+      'Pagkatapos, ibibigay ang isang kalahati at kailangang pindutin mula sa memorya ang tamang kalahati.',
+      'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (6 sa Normal); pasado ka kapag mga 80% ang tama.'
     ]
   },
   'rhythm_master': {
@@ -24834,6 +27324,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve sledujte 4 ukázkové doby a všimněte si jejich rozestupu.',
       'Poté stejným rozestupem klepněte 4 doby sami.',
       'Úroveň splníte, pokud průměrná odchylka rozestupu není větší než 150 ms.'
+    ],
+    ro: [
+      'Urmăriți mai întâi 4 bătăi demonstrative și observați intervalul dintre ele.',
+      'Apoi bateți singuri 4 bătăi la același interval.',
+      'Treceți nivelul dacă eroarea medie a intervalului nu depășește 150 ms.'
+    ],
+    fil: [
+      'Panoorin muna ang 4 na demonstration beat at pagmasdan ang pagitan ng mga ito.',
+      'Pagkatapos, mag-tap ka ng sariling 4 na beat sa parehong pagitan.',
+      'Pasado ka kapag ang average na error sa pagitan ay hindi hihigit sa 150 ms.'
     ]
   },
   'attentional_blink_probe': {
@@ -24938,6 +27438,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Řetězec znaků rychle proběhne a je v něm jedna číslice (T1).',
       'Musíte odpovědět na dvě věci: která číslice to byla? A blikl po ní sondovací znak ✦?',
       'Počet kol se mění podle obtížnosti (Střední: 4 kola, celkem 8 bodů); úroveň splníte, když získáte zhruba 75 % bodů.'
+    ],
+    ro: [
+      'Un șir de caractere defilează rapid, iar printre ele este o cifră (T1).',
+      'Trebuie să răspundeți la două lucruri: care era cifra? Și a mai apărut după ea o „sondă ✦”?',
+      'Numărul de runde variază cu dificultatea (4 runde cu 8 puncte în total pe Normal); treceți nivelul dacă obțineți aproximativ 75% din punctaj.'
+    ],
+    fil: [
+      'Mabilis na sumisilay ang isang serye ng karakter, at may isang digit (T1) sa mga ito.',
+      'Dalawang bagay ang sasagutin: ano ang digit na iyon? At may sumilay bang \'probe ✦\' pagkatapos nito?',
+      'Nagbabago ang bilang ng round ayon sa antas ng hirap (4 round, 8 puntos sa Normal); pasado ka kapag nakakuha ng mga 75% ng puntos.'
     ]
   },
   'corsi_backward_span': {
@@ -25042,6 +27552,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bloky se rozsvěcují jeden po druhém.',
       'Tentokrát je musíte naklepat zpět v opačném pořadí (pozpátku, ne dopředu).',
       'Úroveň splníte, když správně zopakujete kolo o délce 5; když vyčerpáte 2 životy, prohráváte.'
+    ],
+    ro: [
+      'Blocurile se aprind pe rând.',
+      'De data aceasta atingeți-le în ordine inversă (pe dos, nu în ordine directă).',
+      'Treceți nivelul dacă reproduceți corect o secvență de lungime 5; dacă pierdeți ambele vieți, pierdeți.'
+    ],
+    fil: [
+      'Liliwanag ang mga block nang sunud-sunod.',
+      'Sa pagkakataong ito, pindutin muli ang mga ito nang baliktad — paatras, hindi pasulong.',
+      'Pasado ka kapag natama ang isang round na may habang 5; kapag naubos ang 2 buhay, talo ka.'
     ]
   },
   'feature_matrix_recall_all': {
@@ -25146,6 +27666,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce 4×4 se rozsvítí 6 polí.',
       'Po zakrytí musíte naklepat zpět všechna tato 6 pole.',
       'Úroveň splníte, když je všech 6 polí zcela správně.'
+    ],
+    ro: [
+      'Pe o grilă 4×4 se aprind 6 căsuțe.',
+      'După ce sunt acoperite, trebuie să atingeți „toate” cele 6 căsuțe.',
+      'Treceți nivelul dacă toate cele 6 căsuțe sunt exact corecte.'
+    ],
+    fil: [
+      'May 6 na cell na liliwanag sa isang 4×4 na grid.',
+      'Pagkatapos matakpan, kailangang pindutin muli ang \'lahat\' ng 6 na cell.',
+      'Pasado ka kapag eksaktong tama ang lahat ng 6 na cell.'
     ]
   },
   'memory_palace': {
@@ -25250,6 +27780,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '3 předměty se umístí do 9 polí – nejprve si zapamatujte jejich pozice.',
       'Poté, co zhasnou, si je vybavte podle pozic.',
       'Počet kol se mění podle obtížnosti (Střední: 3 kola, celkem 9 otázek); k úspěchu stačí zhruba 75 % správných odpovědí.'
+    ],
+    ro: [
+      '3 obiecte sunt așezate în 9 căsuțe; memorați-le mai întâi pozițiile.',
+      'După ce dispar, amintiți-vă pozițiile lor.',
+      'Numărul de runde variază cu dificultatea (3 runde cu 9 întrebări în total pe Normal); treceți nivelul cu aproximativ 75% răspunsuri corecte.'
+    ],
+    fil: [
+      'Ilalagay ang 3 bagay sa 9 na cell — kabisaduhin muna ang mga puwesto.',
+      'Pagkatapos mawala, alalahanin ang mga posisyon.',
+      'Nagbabago ang bilang ng round ayon sa antas ng hirap (3 round, 9 tanong sa Normal); pasado ka kapag mga 75% ang tama.'
     ]
   },
   'rule_switcher': {
@@ -25354,6 +27894,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pravidlo se mění každé 3 otázky: střídavě se rozhoduje mezi sudostí/lichostí a porovnáním velikosti.',
       'Před odpovědí se podívejte, které pravidlo právě platí.',
       'Střední: úroveň splníte s alespoň 12 správnými z 15 otázek a průměrnou reakční dobou pod 1600 ms; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Regula se schimbă la fiecare 3 întrebări: alternează între „par sau impar” și „mai mare sau mai mic”.',
+      'Uitați-vă bine ce regulă este în vigoare înainte de a răspunde.',
+      'Normal: treceți nivelul cu cel puțin 12 răspunsuri corecte din 15 și o reacție medie sub 1600 ms; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Nagbabago ang panuntunan bawat 3 tanong: nagpapalitan sa pagitan ng \'odd o even\' at \'mas malaki o mas maliit\'.',
+      'Tingnang mabuti kung aling panuntunan ang ginagamit bago sumagot.',
+      'Normal: pasado ka kapag 12 o higit pang tama sa 15 at mas mababa sa 1600 ms ang average na reaksyon; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'running_memory_span': {
@@ -25458,6 +28008,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Číslice blikají jedna po druhé a vy je musíte sledovat celou dobu.',
       'Na konci stačí naklepat v pořadí jen posledních N.',
       'Úroveň splníte, když zvládnete tři úrovně s rozsahem 3 → 4 → 5.'
+    ],
+    ro: [
+      'Cifrele defilează una după alta și trebuie să le urmăriți tot timpul.',
+      'La final trebuie să atingeți doar „ultimele N” cifre, în ordine.',
+      'Treceți nivelul dacă parcurgeți consecutiv lungimile 3 → 4 → 5.'
+    ],
+    fil: [
+      'Isa-isang sumisilay ang mga digit at kailangang sundan ang mga ito sa buong oras.',
+      'Sa huli, pindutin lamang ang \'huling N\' digit, nang sunud-sunod.',
+      'Pasado ka kapag nalampasan nang sunud-sunod ang haba na 3 → 4 → 5.'
     ]
   },
   'sdmt': {
@@ -25562,6 +28122,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nahoře na obrazovce je legenda: každému symbolu odpovídá jedno číslo.',
       'Podle legendy převádějte symboly na čísla, otázku po otázce.',
       'Úroveň splníte, když v časovém limitu odpovíte správně na 25 otázek (časový limit se mění podle obtížnosti).'
+    ],
+    ro: [
+      'În partea de sus a ecranului este o legendă: fiecare simbol corespunde unei cifre.',
+      'Folosind legenda, transformați simbolurile în cifre, una după alta.',
+      'Treceți nivelul dacă răspundeți corect la 25 de întrebări în timpul limită (limita variază cu dificultatea).'
+    ],
+    fil: [
+      'May key sa itaas ng screen: bawat simbolo ay may katumbas na digit.',
+      'Gamit ang key, palitan ng digit ang mga simbolo, sunud-sunod.',
+      'Pasado ka kapag 25 sagot ang tama sa loob ng oras (nagbabago ang time limit ayon sa antas ng hirap).'
     ]
   },
   'sopt': {
@@ -25666,6 +28236,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V devíti polích jsou náhodně rozmístěna čísla 1 až 9.',
       'Klepejte je v pořadí 1→9; v každém kole se rozmístění znovu zamíchá.',
       'Úroveň splníte, když vydržíte požadovaný počet kol (2 / 3 / 4); po 3 chybných kliknutích selžete.'
+    ],
+    ro: [
+      'Pe 9 pătrățele sunt așezate aleatoriu cifrele de la 1 la 9.',
+      'Atingeți-le în ordine de la 1 la 9, iar la fiecare rundă pozițiile sunt amestecate din nou.',
+      'Treceți nivelul dacă rezistați numărul de runde al dificultății (2 / 3 / 4); la 3 atingeri greșite eșuați.'
+    ],
+    fil: [
+      'Random na nakalagay ang mga digit 1 hanggang 9 sa 9 na parisukat.',
+      'Pindutin ang mga ito nang sunud-sunod mula 1 hanggang 9, at bawat round ay hinahalo muli ang mga puwesto.',
+      'Pasado ka kapag nalampasan ang bilang ng round sa antas na ito (2 / 3 / 4); kapag 3 beses kang nagkamali ng pindot, mabibigo ka.'
     ]
   },
   'spatial_cabinet_memory': {
@@ -25770,6 +28350,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V šesti polích se na 1,5 sekundy ukáže několik předmětů.',
       'Poté se ukryjí a zeptá se, ve kterém poli byl určitý předmět.',
       'Úroveň splníte, když správně odpovíte alespoň v 5 z 6 kol.'
+    ],
+    ro: [
+      'În șase căsuțe apar câteva obiecte, care rămân vizibile 1,5 secunde.',
+      'Apoi sunt ascunse și sunteți întrebat „în care căsuță era un anumit obiect”.',
+      'Treceți nivelul cu cel puțin 5 runde corecte din 6.'
+    ],
+    fil: [
+      'May ilang bagay na lilitaw sa anim na cell nang 1.5 segundo.',
+      'Pagkatapos ay tatakpan, at tatanungin ka kung \'saang cell naroon ang isang bagay\'.',
+      'Pasado ka kapag 5 o higit pang round ang tama sa 6.'
     ]
   },
   'spotlight_track': {
@@ -25874,6 +28464,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Světelná skvrna se pohybuje sem a tam v mřížce 4×5.',
       'Až se zastaví, klepněte na pole, na kterém skončila.',
       'Počet kol se mění podle obtížnosti (Střední: 8 kol); k úspěchu stačí zhruba 70 % správných odpovědí; čím vyšší kolo, tím více se pohybuje.'
+    ],
+    ro: [
+      'O pată luminoasă se mișcă înainte și înapoi pe o grilă 4×5.',
+      'Când se oprește, atingeți căsuța pe care a ajuns la final.',
+      'Numărul de runde variază cu dificultatea (8 pe Normal); treceți nivelul cu aproximativ 70% răspunsuri corecte; cu cât runda e mai mare, cu atât se mișcă mai mult.'
+    ],
+    fil: [
+      'May maliwanag na tuldok na gumagalaw pabalik-balik sa isang 4×5 na grid.',
+      'Kapag tumigil na, pindutin ang cell kung saan ito huling napunta.',
+      'Nagbabago ang bilang ng round ayon sa antas ng hirap (8 sa Normal); pasado ka kapag mga 70% ang tama; mas mataas ang round, mas maraming galaw ito.'
     ]
   },
   'staircase_memory': {
@@ -25978,6 +28578,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Schody se rozsvěcují jeden po druhém a tvoří vzestupnou trasu (počet úrovní se mění podle obtížnosti 3–7).',
       'Poté, co zhasnou, naklepejte schody zpět v tomto pořadí.',
       'Počet úrovní i počet schodů roste s obtížností – úroveň splníte, když zvládnete vše; jeden chybný stupeň znamená neúspěch.'
+    ],
+    ro: [
+      'Treptele se aprind una câte una, formând un traseu crescător (numărul de trepte variază cu dificultatea, 3~7).',
+      'După ce se sting, atingeți-le înapoi în aceeași ordine.',
+      'Atât nivelurile, cât și numărul de trepte cresc cu dificultatea; treceți nivelul dacă le terminați pe toate; o singură treaptă greșită înseamnă eșec.'
+    ],
+    fil: [
+      'Isa-isang liliwanag ang mga hagdan, na bumubuo ng pataas na landas (ang bilang ay depende sa antas ng hirap, 3~7).',
+      'Pagkatapos mawala ang ilaw, pindutin muli ang mga ito sa parehong ayos.',
+      'Tumataas ang mga antas at bilang ng hagdan ayon sa antas ng hirap — pasado ka kapag natapos lahat; isang maling hagdan lang ay pagkabigo.'
     ]
   },
   'subitizing_rush': {
@@ -26082,6 +28692,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Skupina teček se ukáže jen na 420 milisekund.',
       'Není čas počítat je po jednom – musíte na první pohled poznat, kolik jich je.',
       'Střední: z 10 otázek alespoň 8 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Un grup de puncte apare doar 420 de milisecunde.',
+      'Nu e timp să numărați unul câte unul — trebuie să „vedeți dintr-o privire” câte sunt.',
+      'Normal: treceți nivelul cu cel puțin 8 răspunsuri corecte din 10; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Isang kumpol ng tuldok ang liliwanag nang 420 millisecond lamang.',
+      'Hindi na kaya ang isa-isang pagbilang — kailangang \'makita agad\' kung ilan.',
+      'Normal: pasado ka kapag 8 o higit pang tama sa 10; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'switch_task': {
@@ -26186,6 +28806,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Objeví se stejné číslo a o způsobu odpovědi rozhoduje pokyn na obrazovce.',
       'Pokyn se střídavě přepíná mezi porovnáním velikosti a sudostí/lichostí.',
       'Střední: úroveň splníte, když správně odpovíte alespoň v 9 z 12 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Același număr apare, iar indiciul de pe ecran decide cum trebuie să răspundeți.',
+      'Indiciul alternează între „mai mare sau mai mic” și „par sau impar”.',
+      'Normal: treceți nivelul cu cel puțin 9 runde corecte din 12; numărul de runde și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Parehong numero ang lumilitaw, at ang prompt sa screen ang nagtatakda kung paano sasagutin.',
+      'Nagpapalitan ang prompt sa pagitan ng \'mas malaki o mas maliit\' at \'odd o even\'.',
+      'Normal: pasado ka kapag 9 o higit pang round ang tama sa 12; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'symbol_digit_assoc': {
@@ -26290,6 +28920,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nahoře na obrazovce je převodní tabulka: každému symbolu odpovídá jedno číslo.',
       'Dostanete symbol – vyberte číslo, které mu odpovídá.',
       'Počet otázek se mění podle obtížnosti (Střední: 12 otázek); k úspěchu stačí zhruba 75 % správných odpovědí.'
+    ],
+    ro: [
+      'În partea de sus a ecranului este un tabel de corespondență: fiecare simbol corespunde unei cifre.',
+      'Vi se dă un simbol; alegeți cifra care îi corespunde.',
+      'Numărul de întrebări variază cu dificultatea (12 pe Normal); treceți nivelul cu aproximativ 75% răspunsuri corecte.'
+    ],
+    fil: [
+      'May talahanayan sa itaas ng screen: bawat simbolo ay may katumbas na digit.',
+      'Bibigyan ka ng simbolo — piliin ang digit na katumbas nito.',
+      'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (12 sa Normal); pasado ka kapag mga 75% ang tama.'
     ]
   },
   'symbol_logic': {
@@ -26394,6 +29034,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Algebraická úloha, ve které symboly zastupují čísla.',
       'Ze dvou zadaných vodítek odvoďte, jaké číslo je první symbol (typ sčítání nebo odčítání).',
       'Počet otázek a hranice pro úspěch se mění podle obtížnosti (zhruba 70 % správných odpovědí úroveň splní).'
+    ],
+    ro: [
+      'Probleme de algebră în care simbolurile țin locul numerelor.',
+      'Din cele două indicii date, deduceți cât este primul simbol (tip adunare sau scădere).',
+      'Numărul de întrebări și pragul variază cu dificultatea (aproximativ 70% pentru a trece).'
+    ],
+    fil: [
+      'Mga problemang algebra kung saan ang mga simbolo ang pumapalit sa mga numero.',
+      'Mula sa dalawang ibinigay na clue, tukuyin kung ano ang halaga ng unang simbolo (pagdagdag o pagbawas).',
+      'Nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap (mga 70% para makapasa).'
     ]
   },
   'symbolic_flanker': {
@@ -26498,6 +29148,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Objeví se řada šipek – dívejte se jen na směr prostřední.',
       'Šipky po stranách jsou vždy jen rušivé, ať ukazují kterýmkoli směrem.',
       'Střední: úroveň splníte, když správně odpovíte alespoň ve 13 z 16 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Apare un rând de săgeți; uitați-vă doar la direcția celei din mijloc.',
+      'Săgețile din laterale sunt doar elemente care distrag atenția, oriunde ar arăta.',
+      'Normal: treceți nivelul cu cel puțin 13 runde corecte din 16; numărul de runde și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May lumilitaw na hilera ng palaso — tingnan lamang ang direksyon ng nasa gitna.',
+      'Ang mga palaso sa gilid ay distraction lamang, kahit saan pa ito nakaturo.',
+      'Normal: pasado ka kapag 13 o higit pang round ang tama sa 16; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'task_switching': {
@@ -26602,6 +29262,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Stejný podnět a pokyn vás nutí přepínat mezi posuzováním tvaru a posuzováním barvy.',
       'Systém porovnává vaši reakční dobu, když se pravidlo opakuje, a když se právě přepnulo.',
       'Střední: úroveň splníte, když správně odpovíte alespoň ve 12 z 16 kol; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Același stimul, iar indiciul vă face să alternați între „judecarea formei” și „judecarea culorii”.',
+      'Sistemul compară timpul de reacție când regula se repetă cu cel când regula tocmai s-a schimbat.',
+      'Normal: treceți nivelul cu cel puțin 12 runde corecte din 16; numărul de runde și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Isang stimulus, at ang prompt ay nagpapalit sa iyo sa pagitan ng \'paghuhusga sa hugis\' at \'paghuhusga sa kulay\'.',
+      'Inihahambing ng system ang oras ng reaksyon kapag inuulit ang parehong panuntunan at kapag kagagaling lang sa pagpalit.',
+      'Normal: pasado ka kapag 12 o higit pang round ang tama sa 16; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'trail_making': {
@@ -26706,6 +29376,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepejte na pole střídavě v pořadí číslic a písmen: 1 → A → 2 → B → …',
       'Pokračujte až k 13 a L.',
       'Úroveň splníte, když spojíte všech 25 a chyb nebude více než 4; pátá chyba hru okamžitě ukončí.'
+    ],
+    ro: [
+      'Atingeți căsuțele alternând cifre și litere: 1 → A → 2 → B și tot așa.',
+      'Continuați până la 13 și L.',
+      'Treceți nivelul dacă uniți toate cele 25 cu cel mult 4 greșeli; a 5-a greșeală încheie imediat jocul.'
+    ],
+    fil: [
+      'Pindutin ang mga cell nang salitan ang digit at titik: 1 → A → 2 → B at iba pa.',
+      'Magpatuloy hanggang 13 at L.',
+      'Pasado ka kapag nakabit lahat ng 25 na may hindi hihigit sa 4 na error; ang ika-5 na error ay agad na tapos.'
     ]
   },
   'visual_crowding_acuity': {
@@ -26810,6 +29490,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Odpovězte jen, jaké písmeno je přesně uprostřed.',
       'Rušivá písmena po stranách se tlačí stále blíž a čím těsněji jsou, tím hůř se čtou.',
       'Střední: z 8 otázek alespoň 6 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Răspundeți doar la întrebarea care este litera din mijloc.',
+      'Literele laterale care distrag atenția se apropie tot mai mult, iar cu cât se înghesuie mai tare, cu atât e mai greu de citit.',
+      'Normal: treceți nivelul cu cel puțin 6 răspunsuri corecte din 8; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Sagutin lamang kung ano ang titik sa gitna.',
+      'Palapit nang palapit ang mga letrang distraction sa magkabilang gilid, at mas magkakadikit, mas mahirap makilala.',
+      'Normal: pasado ka kapag 6 o higit pang tama sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'visual_search': {
@@ -26914,6 +29604,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mezi celou obrazovkou rušivých prvků je jeden jiný než ostatní.',
       'Najděte ho na první pohled a klepněte na něj.',
       'Střední: úroveň splníte, když najdete alespoň 6 z 8 kol; každé kolo má 8 sekund, chybné kliknutí stojí 1,2 sekundy; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Printre elementele care distrag atenția de pe tot ecranul, unul este diferit de toate celelalte.',
+      'Găsiți-l dintr-o privire și atingeți-l.',
+      'Normal: treceți nivelul dacă găsiți cel puțin 6 din 8 jocuri; fiecare joc are 8 secunde, iar o atingere greșită costă 1,2 secunde; numărul de jocuri și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Sa isang screen na puno ng distraction, may isang naiiba sa lahat.',
+      'Hanapin ito agad at pindutin.',
+      'Normal: pasado ka kapag nakahanap ng 6 o higit pa sa 8 round; 8 segundo bawat round, at may parusang 1.2 segundo ang maling pindot; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'visual_search_conjunction': {
@@ -27018,6 +29718,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Cíl musí současně odpovídat oběma znakům – tvarem i barvou.',
       'Každý rušivý prvek má jen jeden z nich – kdo sleduje jen jeden znak, splete se.',
       'Střední: úroveň splníte, když správně vyřešíte alespoň 5 z 6 kol; každé kolo má 9 sekund, chybné kliknutí stojí 1,5 sekundy; počet kol a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Ținta trebuie să corespundă simultan la ambele caracteristici: „formă + culoare”.',
+      'Fiecare element care distrage atenția are doar una dintre ele — deci dacă vă uitați doar la una, greșiți.',
+      'Normal: treceți nivelul dacă găsiți corect cel puțin 5 din 6 jocuri; fiecare joc are 9 secunde, iar o atingere greșită costă 1,5 secunde; numărul de jocuri și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Kailangang tumugma ang target sa dalawang katangian nang sabay: \'hugis + kulay\'.',
+      'Ang bawat distraction ay may isa lamang sa dalawa — kaya kung isa lang ang titingnan mo, magkakamali ka.',
+      'Normal: pasado ka kapag 5 o higit pang round ang natama sa 6; 9 segundo bawat round, at may parusang 1.5 segundo ang maling pindot; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'wisconsin_card_sorting': {
@@ -27122,6 +29832,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Třiďte karty do hromádek podle skrytého pravidla.',
       'Pravidlo je jedno ze tří – barva, tvar nebo počet – a tři vlastnosti referenčních hromádek odpovídají třem kartám.',
       'Po čtyřech správných odpovědích v řadě se pravidlo potichu změní – musíte se přizpůsobit.'
+    ],
+    ro: [
+      'Sortați cărțile în grămezi după o regulă ascunsă.',
+      'Regula este una dintre cele trei — culoare, formă sau număr — iar cele trei grămezi de referință arată exact câte una dintre aceste caracteristici.',
+      'După 4 răspunsuri corecte consecutive, regula se schimbă pe ascuns — trebuie să vă adaptați.'
+    ],
+    fil: [
+      'Pagsama-samahin ang mga baraha sa mga tumpok ayon sa nakatagong panuntunan.',
+      'Ang panuntunan ay isa sa tatlo — kulay, hugis o bilang — at ang tatlong reference pile ay nagpapakita ng eksaktong tig-isa sa mga katangiang ito.',
+      'Pagkatapos ng 4 na sunud-sunod na tamang sagot, palihim na nagbabago ang panuntunan — kailangan mong sumabay.'
     ]
   },
   'word_pair_associate_memory': {
@@ -27226,6 +29946,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve si zapamatujte 6 dvojic slov.',
       'Poté se objeví jedno slovo a vy z paměti vyberete jeho partnera.',
       'Střední: z 6 otázek alespoň 5 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Memorați mai întâi 6 perechi de cuvinte.',
+      'Apoi apare un cuvânt și trebuie să-i alegeți din memorie perechea.',
+      'Normal: treceți nivelul cu cel puțin 5 răspunsuri corecte din 6; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Kabisaduhin muna ang 6 na pares ng salita.',
+      'Pagkatapos, may ibibigay na salita at pipiliin mo mula sa memorya ang kapares nito.',
+      'Normal: pasado ka kapag 5 o higit pang tama sa 6; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'affix_factory': {
@@ -27330,6 +30060,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je kořen slova a jeho čínský význam.',
       'Připojte ke kořenu správný afix (předponu nebo příponu) a vytvořte slovo odpovídající významu.',
       'Střední: z 8 otázek alespoň 6 správně úroveň splní; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Pe ecran apar o rădăcină de cuvânt și explicația ei în limba chineză.',
+      'Adăugați rădăcinii afixul corect (prefix sau sufix) pentru a forma cuvântul care corespunde definiției.',
+      'Normal: treceți nivelul cu cel puțin 6 răspunsuri corecte din 8; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May lumilitaw na word root sa screen, kasama ang kahulugan nito sa Chinese.',
+      'Kabitan ang root ng tamang affix (prefix o suffix) para mabuo ang salitang tumutugma sa kahulugan.',
+      'Normal: pasado ka kapag 6 o higit pang tama sa 8; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'anagram_definition': {
@@ -27433,6 +30173,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je čínská definice.',
       'Klepněte na písmena v pořadí a složte odpovídající slovo.',
       'Z 6 otázek alespoň 4 správně úroveň splní; každá má časovač a chybné kliknutí stojí 3 sekundy.'
+    ],
+    ro: [
+      'Pe ecran apare o definiție în limba chineză.',
+      'Atingeți literele în ordine pentru a forma cuvântul corespunzător.',
+      'Treceți nivelul cu cel puțin 4 răspunsuri corecte din 6; fiecare întrebare are cronometru, iar o atingere greșită costă 3 secunde.'
+    ],
+    fil: [
+      'May lumilitaw na kahulugan sa Chinese sa screen.',
+      'Pindutin ang mga titik nang sunud-sunod para mabuo ang katumbas na salita.',
+      'Pasado ka kapag 4 o higit pang tama sa 6; may timer ang bawat tanong, at may parusang 3 segundo ang maling pindot.'
     ]
   },
   'category_fluency': {
@@ -27536,6 +30286,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vypište slova z dané kategorie před vypršením času.',
       'Napište slovo a odešlete Enterem – opakování a slova mimo slovník se nepočítají.',
       'Úroveň splníte, když napříč 4 kategoriemi vypíšete alespoň 8 platných slov.'
+    ],
+    ro: [
+      'Enumerați cuvinte din aceeași categorie în timpul limită.',
+      'Tastați cuvântul și apăsați Enter pentru a-l trimite — duplicatele și cuvintele din afara listei nu contează.',
+      'Treceți nivelul dacă listați în total cel puțin 8 cuvinte valide din cele 4 categorii.'
+    ],
+    fil: [
+      'Maglista ng mga salita mula sa parehong kategorya bago maubos ang oras.',
+      'I-type ang salita at pindutin ang Enter para i-submit — hindi binibilang ang mga inuulit at wala sa listahan.',
+      'Pasado ka kapag nakalista ng hindi bababa sa 8 valid na salita sa 4 na kategorya.'
     ]
   },
   'chalk_and_talk': {
@@ -27639,6 +30399,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dvojúkol: na jedné straně posuzujete kategorii slova (vyslovíte ji) a na druhé píšete, když kurzor trefí ✦.',
       'Správné posouzení +2, chybné −2; správně načasované napsání +1, špatně načasované −1.',
       'Úroveň splníte, když skóre dosáhne prahu dané obtížnosti (8 / 12 / 16) a úspěšně napíšete alespoň 3krát.'
+    ],
+    ro: [
+      'Sarcină dublă: pe de o parte judecați categoria cuvântului (partea de „vorbire”), pe de altă parte scrieți când cursorul nimerește ✦ (partea de „cretă”).',
+      'Judecată corectă +2, greșită −2; scriere corectă +1, ratată −1.',
+      'Treceți nivelul dacă scorul atinge pragul dificultății (8 / 12 / 16) și reușiți cel puțin 3 scrieri.'
+    ],
+    fil: [
+      'Dalawang gawain nang sabay: husgahan ang kategorya ng salita (ang \'pagsasalita\'), at sumulat kapag tumama ang cursor sa ✦ (ang \'chalk\').',
+      'Tamang paghuhusga +2, mali −2; tamang pagsulat +1, mintis −1.',
+      'Pasado ka kapag naabot ang target na puntos ng antas na ito (8 / 12 / 16) at nakagawa ng hindi bababa sa 3 matagumpay na pagsulat.'
     ]
   },
   'chimp_test': {
@@ -27742,6 +30512,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Čísla se objeví na různých místech – nejprve klepněte na 1.',
       'Jakmile klepnete na 1, všechna čísla se skryjí, ale vy je přesto musíte doklepat ve vzestupném pořadí.',
       'Úroveň splníte, když v řadě zvládnete požadovaný počet kol (5 / 7 / 9, čísla začínají na 4); chybné kliknutí stojí jeden život a po vyčerpání životů selžete.'
+    ],
+    ro: [
+      'Cifrele apar în poziții diferite; începeți prin a atinge 1.',
+      'După ce atingeți 1, toate cifrele se ascund, dar tot trebuie să le atingeți pe toate în ordine crescătoare.',
+      'Treceți nivelul dacă rezolvați consecutiv numărul de runde al dificultății (5 / 7 / 9, începând cu 4 cifre); o atingere greșită vă ia o viață, iar când viețile se termină eșuați.'
+    ],
+    fil: [
+      'Lilitaw ang mga numero sa magkakaibang puwesto — magsimula sa pagpindot sa 1.',
+      'Sa sandaling pindutin ang 1, magtatago ang lahat ng numero, ngunit kailangan mo pa ring tapusin ang mga ito nang pataas.',
+      'Pasado ka kapag natapos nang sunud-sunod ang bilang ng round sa antas na ito (5 / 7 / 9, simula sa 4 na numero); ang maling pindot ay may bawas na isang buhay, at kapag naubos ito ay mabibigo ka.'
     ]
   },
   'cognate_catch': {
@@ -27845,6 +30625,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce se objeví dvojice slov.',
       'Rozhodněte, zda jsou příbuzná (zda pocházejí ze stejného starobylého kořene).',
       'Střední: z 12 otázek alespoň 8 správně úroveň splní; po každé odpovědi se zobrazí krátká etymologická poznámka; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Pe ecran apare o pereche de cuvinte.',
+      'Stabiliți dacă sunt cognate (dacă provin din aceeași rădăcină veche).',
+      'Normal: treceți nivelul cu cel puțin 8 răspunsuri corecte din 12; după fiecare răspuns primiți o scurtă notă etimologică; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May lumilitaw na pares ng salita sa screen.',
+      'Husgahan kung cognates ang mga ito — kung galing sila sa parehong lumang ugat.',
+      'Normal: pasado ka kapag 8 o higit pang tama sa 12, at pagkatapos ng bawat sagot ay may maikling etymology note; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'consonant_reconstruct': {
@@ -27948,6 +30738,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Všechny samohlásky ve slově jsou nahrazeny podtržítkem.',
       'Podle zbylé kostry souhlásek a čínské nápovědy složte celé slovo zpět.',
       'Úroveň splníte, když obnovíte všech 6 slov; chybná odpověď nebo přeskočení stojí jeden život a po vyčerpání životů selžete.'
+    ],
+    ro: [
+      'Toate vocalele din cuvânt sunt înlocuite cu linii de subliniere.',
+      'Folosind scheletul de consoane rămas și indiciul în limba chineză, reconstituiți cuvântul întreg.',
+      'Treceți nivelul dacă reconstituiți toate cele 6 cuvinte; un răspuns greșit sau o sărire vă costă o viață, iar când viețile se termină eșuați.'
+    ],
+    fil: [
+      'Ang lahat ng patinig sa salita ay ginawang underscore.',
+      'Gamit ang natitirang consonant skeleton at ang Chinese na hint, buuin muli ang buong salita.',
+      'Pasado ka kapag naibalik ang lahat ng 6 na salita; ang maling sagot o paglaktaw ay may bawas na isang buhay, at kapag naubos ito ay mabibigo ka.'
     ]
   },
   'context_clues': {
@@ -28052,6 +30852,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Přečtěte si anglickou ukázkovou větu.',
       'Z kontextu odvoďte význam neznámého slova a vyberte jednu ze čtyř možností.',
       'Střední: z 10 otázek alespoň 8 správně úroveň splní; po 3 chybách selžete; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Citiți o propoziție-exemplu în engleză.',
+      'Deduceți din context sensul cuvântului necunoscut, alegând una din patru variante.',
+      'Normal: treceți nivelul cu cel puțin 8 răspunsuri corecte din 10; la 3 greșeli eșuați; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Magbasa ng isang halimbawang pangungusap sa Ingles.',
+      'Hulaan mula sa konteksto ang kahulugan ng hindi pamilyar na salita — pumili sa apat.',
+      'Normal: pasado ka kapag 8 o higit pang tama sa 10; kapag 3 ang mali ay mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'conundrum_anagram': {
@@ -28156,6 +30966,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Přečtěte si anglickou hádanku a uhodněte slovo, které popisuje.',
       'Když se zaseknete, můžete si jako nápovědu zobrazit přesmyčku (anagram).',
       'Střední: úroveň splníte, když vyřešíte alespoň 5 z 6 hádanek; 3 chyby nebo neustálé vzdávání znamenají neúspěch; počet hádanek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Citiți o ghicitoare în engleză și ghiciți un cuvânt.',
+      'Dacă vă blocați, puteți vedea anagrama ca indiciu.',
+      'Normal: treceți nivelul dacă ghiciți cel puțin 5 din 6 ghicitori; la 3 greșeli sau dacă renunțați mereu, eșuați; numărul de ghicitori și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Magbasa ng isang bugtong sa Ingles at hulaan ang isang salita.',
+      'Kapag natigil, maaari mong tingnan ang anagram bilang pahiwatig.',
+      'Normal: pasado ka kapag 5 o higit pa sa 6 na bugtong ang nahulaan; kapag 3 ang mali o paulit-ulit na sumuko, mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'crossword': {
@@ -28260,6 +31080,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mini křížovka 5×5 – podle nápověd vybírejte slova ze zásoby.',
       'Vyplňte řádky jeden po druhém.',
       'Tajemství: prvních pět slov tvoří slova vodorovně i svisle (slovní čtverec).'
+    ],
+    ro: [
+      'Mini cuvinte încrucișate 5×5: alegeți cuvintele din listă după indicii.',
+      'Completați fiecare rând, unul câte unul.',
+      'Secretul: primele cinci cuvinte formează cuvinte atât pe orizontală, cât și pe verticală (pătrat de cuvinte).'
+    ],
+    fil: [
+      '5×5 na mini crossword — pumili ng mga salita mula sa word bank ayon sa mga clue.',
+      'Punan ang bawat hilera nang isa-isa.',
+      'Ang sikreto: ang unang limang salita ay bumubuo ng salita pareho sa pahalang at patayo (word square).'
     ]
   },
   'cryptogram': {
@@ -28364,6 +31194,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Celý text je zašifrován Caesarovou posunutou šifrou (každé písmeno je posunuto v abecedě o stejný počet míst).',
       'Podle již odhalených mapování šifra–plaintext dešifrujte zbytek.',
       'Střední: úroveň splníte, když vyřešíte alespoň 6 z 8 úrovní; po 3 chybách selžete; každé odhalené mapování šifra→plaintext stojí 30 bodů; počet úrovní a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Tot textul este criptat printr-o deplasare Caesar (fiecare literă este mutată cu un număr de poziții).',
+      'Folosiți corespondențele cu text clar deja dezvăluite pentru a decoda restul textului cifrat.',
+      'Normal: treceți nivelul dacă rezolvați cel puțin 6 din 8 runde; la 3 greșeli eșuați; fiecare dezvăluire a unei corespondențe „cifrat→clar” costă 30 de puncte; numărul de runde și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Ang buong teksto ay naka-Caesar shift — bawat titik ay inilipat sa alpabeto nang parehong bilang.',
+      'Gamit ang mga plaintext mapping na nabunyag na, i-decode ang natitirang ciphertext.',
+      'Normal: pasado ka kapag 6 o higit pa sa 8 round ang nalutas; kapag 3 ang mali, mabibigo ka; ang bawat nabunyag na \'cipher→plain\' na pares ay may bawas na 30 puntos; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'definition_dash': {
@@ -28468,6 +31308,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vybírejte správnou definici v časovém limitu – celá hra trvá 60 sekund.',
       'Čím rychleji odpovíte, tím vyšší skóre získáte, a další otázka přijde hned.',
       'Střední: alespoň 8 správných odpovědí úroveň splní; 3 chyby nebo vypršení času znamenají neúspěch; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Alegeți definiția corectă contra cronometru, cu 60 de secunde pentru tot jocul.',
+      'Cu cât răspundeți mai repede, cu atât punctajul e mai mare, iar după răspuns urmează imediat întrebarea următoare.',
+      'Normal: treceți nivelul cu cel puțin 8 răspunsuri corecte; la 3 greșeli sau dacă timpul se termină, eșuați; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Pumili ng tamang kahulugan laban sa 60-segundong orasan.',
+      'Mas mabilis kang sumagot, mas mataas ang puntos, at agad na susunod ang susunod na tanong.',
+      'Normal: pasado ka kapag 8 o higit pang tamang sagot; kapag 3 ang mali o naubos ang oras, mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'etymology_origin': {
@@ -28572,6 +31422,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce se objeví anglické slovo.',
       'Uhodněte, z kterého jazyka bylo převzato.',
       'Úroveň splníte s alespoň 8 správnými odpověďmi do 60 sekund; chybná odpověď odečte 3 sekundy a 4 chyby znamenají prohru.'
+    ],
+    ro: [
+      'Pe ecran apare un cuvânt englezesc.',
+      'Ghiciți din ce limbă a fost împrumutat.',
+      'Treceți nivelul dacă răspundeți corect la cel puțin 8 întrebări în 60 de secunde; un răspuns greșit scade 3 secunde, iar la 4 greșeli pierdeți.'
+    ],
+    fil: [
+      'May lumilitaw na salitang Ingles sa screen.',
+      'Hulaan kung saang wika ito hiniram.',
+      'Pasado ka kapag 8 o higit pang tamang sagot sa loob ng 60 segundo; ang maling sagot ay may bawas na 3 segundo, at kapag 4 ang mali ay talo ka.'
     ]
   },
   'etymon_oddball': {
@@ -28676,6 +31536,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce jsou čtyři slova.',
       'Vyberte to, které mezi ostatní nepatří – jeho kořen nepatří do stejné čeledi.',
       'Počet kol se mění podle obtížnosti (Střední: 8 kol); k úspěchu stačí zhruba 60 % správných odpovědí.'
+    ],
+    ro: [
+      'Pe ecran apar patru cuvinte.',
+      'Alegeți-l pe cel care nu se potrivește — cel a cărui rădăcină aparține altei familii.',
+      'Numărul de runde variază cu dificultatea (8 pe Normal); treceți nivelul cu aproximativ 60% răspunsuri corecte.'
+    ],
+    fil: [
+      'May lumilitaw na apat na salita sa screen.',
+      'Piliin ang naiiba — ang salitang ang ugat ay kabilang sa ibang pamilya.',
+      'Nagbabago ang bilang ng round ayon sa antas ng hirap (8 sa Normal); pasado ka kapag mga 60% ang tama.'
     ]
   },
   'find_word': {
@@ -28780,6 +31650,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce písmen 6×6 jsou ukrytá slova ze slovníku.',
       'Klepejte na písmena v pořadí a složte je.',
       'Najděte alespoň 5 slov do 60 sekund a úroveň splníte.'
+    ],
+    ro: [
+      'Într-o grilă de litere 6×6 sunt ascunse cuvinte din listă.',
+      'Atingeți literele în ordine pentru a le forma.',
+      'Treceți nivelul dacă găsiți cel puțin 5 în 60 de secunde.'
+    ],
+    fil: [
+      'May mga nakatagong salita mula sa word bank sa isang 6×6 na grid ng mga titik.',
+      'Pindutin ang mga titik nang sunud-sunod para mabuo ang mga ito.',
+      'Pasado ka kapag nakahanap ng 5 o higit pa sa loob ng 60 segundo.'
     ]
   },
   'grammar_police': {
@@ -28884,6 +31764,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V každé větě je jedno slovo použité chybně.',
       'Vyberte ho; pokud je věta sama o sobě správně, klepněte na žádná chyba.',
       'Z 8 otázek alespoň 5 správně úroveň splní; chybné kliknutí stojí 3 sekundy.'
+    ],
+    ro: [
+      'În fiecare propoziție există un cuvânt folosit greșit.',
+      'Alegeți-l; dacă propoziția este de fapt corectă, apăsați „Fără erori”.',
+      'Treceți nivelul cu cel puțin 5 răspunsuri corecte din 8; o atingere greșită costă 3 secunde.'
+    ],
+    fil: [
+      'Bawat pangungusap ay may isang salitang mali ang gamit.',
+      'Piliin ito — o kung tama naman talaga ang pangungusap, pindutin ang \'Walang error\'.',
+      'Pasado ka kapag 5 o higit pang tama sa 8; ang maling pindot ay may parusang 3 segundo.'
     ]
   },
   'grammar_sort': {
@@ -28988,6 +31878,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete sadu slov.',
       'Roztřiďte je do čtyř košů: podstatné jméno / sloveso / přídavné jméno / příslovce.',
       'Střední: úroveň splníte, když ze 16 slov správně zařadíte alespoň 12; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Vi se dă un set de cuvinte.',
+      'Împărțiți-le în patru categorii: „substantiv / verb / adjectiv / adverb”.',
+      'Normal: treceți nivelul dacă clasificați corect cel puțin 12 din 16 cuvinte; numărul de cuvinte și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Bibigyan ka ng isang batch ng mga salita.',
+      'Pangkatin ang mga ito sa apat na bucket: \'pangngalan / pandiwa / pang-uri / pang-abay\'.',
+      'Normal: pasado ka kapag 12 o higit pa sa 16 na salita ang natukoy nang tama; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'letter_bridge': {
@@ -29092,6 +31992,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ve slově chybí jedno písmeno.',
       'Doplňte chybějící písmeno ze čtyř kandidátů.',
       'Z 8 otázek alespoň 5 správně úroveň splní; chybné kliknutí stojí 2 sekundy.'
+    ],
+    ro: [
+      'Unui cuvânt îi lipsește o literă.',
+      'Completați litera lipsă dintre cele patru variante.',
+      'Treceți nivelul cu cel puțin 5 răspunsuri corecte din 8; o atingere greșită costă 2 secunde.'
+    ],
+    fil: [
+      'May kulang na isang titik sa isang salita.',
+      'Punan ang nawawalang titik mula sa apat na kandidato.',
+      'Pasado ka kapag 5 o higit pang tama sa 8; ang maling pindot ay may parusang 2 segundo.'
     ]
   },
   'letter_cancellation': {
@@ -29196,6 +32106,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce písmen jsou rozesetá zadaná cílová písmena.',
       'Škrtněte je jeden po druhém; vynechaná ubírají zbývající čas a chybné kliknutí rovnou stojí 3 sekundy.',
       'Úroveň splníte, když dokončíte 3 desky.'
+    ],
+    ro: [
+      'Într-o grilă de litere sunt împrăștiate litere-țintă specificate.',
+      'Tăiați-le unul câte unul; cele ratate vă scad din timpul rămas, iar o atingere greșită costă direct 3 secunde.',
+      'Treceți nivelul după ce terminați 3 grile.'
+    ],
+    fil: [
+      'May mga nakatagong target na titik sa isang grid ng mga titik.',
+      'Ekisan ang mga ito nang isa-isa; ang mga nalampasan ay may bawas sa natitirang oras, at ang maling pindot ay may tuwirang parusang 3 segundo.',
+      'Pasado ka kapag natapos ang 3 grid.'
     ]
   },
   'letter_frequency_scan': {
@@ -29300,6 +32220,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je řetězec písmen.',
       'Spočítejte, kolikrát se v něm určité písmeno vyskytuje.',
       'Z 8 otázek alespoň 5 správně úroveň splní.'
+    ],
+    ro: [
+      'Pe ecran apare un șir de litere.',
+      'Numărați de câte ori apare o anumită literă în șir.',
+      'Treceți nivelul cu cel puțin 5 răspunsuri corecte din 8.'
+    ],
+    fil: [
+      'May lumilitaw na serye ng mga titik sa screen.',
+      'Bilangin kung ilang beses lumilitaw ang isang partikular na titik sa loob nito.',
+      'Pasado ka kapag 5 o higit pang tama sa 8.'
     ]
   },
   'letter_grid_swapper': {
@@ -29404,6 +32334,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce 3×3 je sada písmen.',
       'Klepnutím na dvě písmena vyměníte jejich pozice.',
       'Úroveň splníte, když každý řádek uspořádáte do cílového slova; když tahy dojdou, selžete.'
+    ],
+    ro: [
+      'Într-o grilă 3×3 este așezat un set de litere.',
+      'Atingeți două litere pentru a le schimba locul.',
+      'Treceți nivelul dacă aranjați fiecare rând în cuvântul țintă; dacă se termină mutările, eșuați.'
+    ],
+    fil: [
+      'May isang set ng titik na nakaayos sa 3×3 na grid.',
+      'Pindutin ang dalawang titik para magpalitan sila ng puwesto.',
+      'Pasado ka kapag naayos ang bawat hilera sa target na salita; kapag naubos ang galaw, mabibigo ka.'
     ]
   },
   'missing_vowels': {
@@ -29508,6 +32448,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Všechny samohlásky ve slově byly odstraněny.',
       'Doplňte je zpět ve správném pořadí.',
       'Počet otázek a hranice pro úspěch se mění podle obtížnosti (zhruba 70 % správných odpovědí úroveň splní).'
+    ],
+    ro: [
+      'Toate vocalele din cuvânt au fost scoase.',
+      'Puneți-le înapoi în ordine.',
+      'Numărul de întrebări și pragul variază cu dificultatea (aproximativ 70% pentru a trece).'
+    ],
+    fil: [
+      'Tinanggal ang lahat ng patinig sa salita.',
+      'Ibalik ang mga ito sa tamang ayos.',
+      'Nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap (mga 70% para makapasa).'
     ]
   },
   'one_letter_shift': {
@@ -29612,6 +32562,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dvě slova se liší jen jedním písmenem.',
       'V časovém limitu klepněte na pozici, kterou je třeba vyměnit.',
       'Z 8 otázek alespoň 5 správně úroveň splní.'
+    ],
+    ro: [
+      'Două cuvinte diferă printr-o singură literă.',
+      'Atingeți în timpul limită poziția care trebuie schimbată.',
+      'Treceți nivelul cu cel puțin 5 răspunsuri corecte din 8.'
+    ],
+    fil: [
+      'Dalawang salita na isang titik lang ang pinagkaiba.',
+      'Pindutin sa loob ng oras ang posisyong kailangang palitan.',
+      'Pasado ka kapag 5 o higit pang tama sa 8.'
     ]
   },
   'oxymoron_hunt': {
@@ -29716,6 +32676,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce jsou čtyři spojení.',
       'Vyberte to, které si samo sobě odporuje (např. ohlušující ticho).',
       'Z 6 otázek alespoň 4 správně úroveň splní.'
+    ],
+    ro: [
+      'Pe ecran apar patru îmbinări de cuvinte.',
+      'Alegeți-o pe cea care se contrazice singură (de exemplu „liniște asurzitoare”).',
+      'Treceți nivelul cu cel puțin 4 răspunsuri corecte din 6.'
+    ],
+    fil: [
+      'May lumilitaw na apat na parirala sa screen.',
+      'Piliin ang kontradiksyon sa sarili — halimbawa ang \'nakabibinging katahimikan\'.',
+      'Pasado ka kapag 4 o higit pang tama sa 6.'
     ]
   },
   'palindrome_builder': {
@@ -29820,6 +32790,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostanete sadu písmen.',
       'Sestavte z nich palindrom (čte se stejně dopředu i pozpátku).',
       'Z 6 úloh alespoň 4 vyřešené úroveň splní.'
+    ],
+    ro: [
+      'Pe ecran apare un set de litere.',
+      'Aranjați-le într-un palindrom (se citește la fel și de la stânga la dreapta, și invers).',
+      'Treceți nivelul dacă rezolvați cel puțin 4 din 6.'
+    ],
+    fil: [
+      'May ibinibigay na set ng mga titik sa screen.',
+      'Ayusin ang mga ito bilang palindrome — pareho ang basahin paharap at paatras.',
+      'Pasado ka kapag nakalutas ng hindi bababa sa 4 sa 6.'
     ]
   },
   'pangram_sprint': {
@@ -29924,6 +32904,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Z pangramu (věty obsahující všechna písmena abecedy) bylo odstraněno několik písmen.',
       'Vyberte chybějící písmena od A do Z a doplňte je zpět.',
       'Z 6 otázek alespoň 4 správně úroveň splní.'
+    ],
+    ro: [
+      'Dintr-un pangram (propoziție care conține toate literele alfabetului) au fost scoase câteva litere.',
+      'Alegeți literele lipsă din A până la Z și puneți-le la loc.',
+      'Treceți nivelul cu cel puțin 4 răspunsuri corecte din 6.'
+    ],
+    fil: [
+      'May ilang titik na tinanggal sa isang pangram.',
+      'Piliin mula A hanggang Z ang mga kulang at ibalik ang mga ito.',
+      'Pasado ka kapag 4 o higit pang tama sa 6.'
     ]
   },
   'portmanteau_split': {
@@ -30028,6 +33018,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je složené slovo (např. brunch).',
       'Vyberte, ze kterých dvou slov je složeno.',
       'Z 6 otázek alespoň 4 správně úroveň splní.'
+    ],
+    ro: [
+      'Pe ecran apare un cuvânt telescopat (de exemplu brunch).',
+      'Alegeți din care două cuvinte a fost format.',
+      'Treceți nivelul cu cel puțin 4 răspunsuri corecte din 6.'
+    ],
+    fil: [
+      'May lumilitaw na portmanteau na salita, tulad ng brunch.',
+      'Piliin ang dalawang salitang pinagsama upang mabuo ito.',
+      'Pasado ka kapag 4 o higit pang tama sa 6.'
     ]
   },
   'rhyme_master': {
@@ -30132,6 +33132,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je cílové slovo.',
       'Ze čtyř vyberte to slovo, které se s ním rýmuje.',
       'Počet otázek se mění podle obtížnosti (Střední: 8 otázek); k úspěchu stačí zhruba 75 % správných odpovědí.'
+    ],
+    ro: [
+      'Pe ecran apare un cuvânt țintă.',
+      'Alegeți dintr-o listă de patru cuvinte pe cel care rimează cu el.',
+      'Numărul de întrebări variază cu dificultatea (8 pe Normal); treceți nivelul cu aproximativ 75% răspunsuri corecte.'
+    ],
+    fil: [
+      'May lumilitaw na target na salita sa screen.',
+      'Pumili mula sa apat na salita ng tumutugma ang tunog (rhyme) dito.',
+      'Nagbabago ang bilang ng tanong ayon sa antas ng hirap (8 sa Normal); pasado ka kapag mga 75% ang tama.'
     ]
   },
   'semantic_association': {
@@ -30236,6 +33246,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je návodné slovo.',
       'Z kandidátů vyberte slovo, které se k němu váže nejtěsněji.',
       'Počet otázek závisí na obtížnosti (7 / 10 / 13 otázek) a k úspěchu stačí zhruba 70 % správných odpovědí.'
+    ],
+    ro: [
+      'Pe ecran apare un cuvânt-indiciu.',
+      'Alegeți dintre variante cuvântul-pereche cel mai strâns legat de el.',
+      'Numărul de întrebări depinde de dificultate (7 / 10 / 13); treceți nivelul cu aproximativ 70% răspunsuri corecte.'
+    ],
+    fil: [
+      'May lumilitaw na cue word sa screen.',
+      'Piliin mula sa mga kandidato ang salitang pinakamalapit na kaugnay nito.',
+      'Depende sa antas ng hirap ang bilang ng tanong (7 / 10 / 13); pasado ka kapag mga 70% ang tama.'
     ]
   },
   'semantic_distance': {
@@ -30340,6 +33360,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je kotevní slovo a dva kandidáti.',
       'Rozhodněte, který kandidát má významově blíž ke kotevnímu slovu.',
       'Počet otázek závisí na obtížnosti (7 / 10 / 13 otázek) a k úspěchu stačí zhruba 70 % správných odpovědí.'
+    ],
+    ro: [
+      'Pe ecran apar un cuvânt-ancoră și doi candidați.',
+      'Stabiliți care dintre candidați este mai apropiat ca sens de cuvântul-ancoră.',
+      'Numărul de întrebări depinde de dificultate (7 / 10 / 13); treceți nivelul cu aproximativ 70% răspunsuri corecte.'
+    ],
+    fil: [
+      'May lumilitaw na anchor word at dalawang kandidato sa screen.',
+      'Husgahan kung alin sa dalawa ang mas malapit ang kahulugan sa anchor word.',
+      'Depende sa antas ng hirap ang bilang ng tanong (7 / 10 / 13); pasado ka kapag mga 70% ang tama.'
     ]
   },
   'semantic_link': {
@@ -30444,6 +33474,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sémantický řetěz je poskládaný článek za článkem.',
       'Pokaždé vyberte slovo, které naváže na další článek.',
       'Úroveň splníte, když propojíte celý řetěz 6 slov; po vyčerpání životů selžete.'
+    ],
+    ro: [
+      'Un lanț semantic se construiește verigă cu verigă.',
+      'De fiecare dată alegeți cuvântul care se leagă de veriga următoare.',
+      'Treceți nivelul dacă legați întregul lanț de 6 cuvinte; dacă viețile se termină, eșuați.'
+    ],
+    fil: [
+      'Isang semantic chain na magkakabit-kabit ang bawat link.',
+      'Bawat pagkakataon, piliin ang salitang kumakabit sa susunod na link.',
+      'Pasado ka kapag nakabit ang buong 6-na-salitang chain; kapag naubos ang buhay, mabibigo ka.'
     ]
   },
   'sentence_unscramble': {
@@ -30548,6 +33588,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 slov je pomíchaných.',
       'Naklepejte je zpět do správného pořadí věty jeden po druhém.',
       'Střední: úroveň splníte, když správně sestavíte alespoň 4 z 5 vět; po 3 chybách selžete; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      '6 cuvinte sunt amestecate între ele.',
+      'Atingeți-le unul câte unul în ordinea corectă a propoziției.',
+      'Normal: treceți nivelul cu cel puțin 4 propoziții corecte din 5; la 3 greșeli eșuați; numărul de propoziții și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      '6 na salita ang hinalo ang ayos.',
+      'Pindutin muli ang mga ito nang isa-isa ayon sa tamang ayos ng pangungusap.',
+      'Normal: pasado ka kapag 4 o higit pang pangungusap ang tama sa 5; kapag 3 ang mali ay mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'silent_letter_search': {
@@ -30652,6 +33702,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce písmen se skrývá jedno nevyslovované písmeno.',
       'Klepněte na to nevyslovované písmeno.',
       'Střední: z 10 otázek alespoň 7 správně úroveň splní; po 3 chybách selžete; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Într-o grilă de litere se ascunde o literă care nu se pronunță.',
+      'Atingeți litera care nu se pronunță.',
+      'Normal: treceți nivelul cu cel puțin 7 răspunsuri corecte din 10; la 3 greșeli eșuați; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'May nakatagong titik na hindi binibigkas sa isang grid ng mga titik.',
+      'Pindutin ang titik na hindi binibigkas.',
+      'Normal: pasado ka kapag 7 o higit pang tama sa 10; kapag 3 ang mali ay mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'spelling_sprint': {
@@ -30756,6 +33816,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce je čínská definice.',
       'Do 60 sekund napište odpovídající anglické slovo.',
       'Střední: alespoň 8 správných odpovědí úroveň splní; překročení času nebo 3 chyby znamenají neúspěch; počet otázek a hranice pro úspěch se mění podle obtížnosti.'
+    ],
+    ro: [
+      'Priviți definiția în limba chineză.',
+      'Tastați cuvântul englezesc corespunzător în 60 de secunde.',
+      'Normal: treceți nivelul cu cel puțin 8 răspunsuri corecte; dacă timpul expiră sau greșiți de 3 ori, eșuați; numărul de întrebări și pragul variază cu dificultatea.'
+    ],
+    fil: [
+      'Tingnan ang kahulugan sa Chinese.',
+      'I-type ang katumbas na salitang Ingles sa loob ng 60 segundo.',
+      'Normal: pasado ka kapag 8 o higit pang tamang sagot; kapag nag-expire ang oras o umabot sa 3 ang mali, mabibigo ka; nagbabago ang bilang ng tanong at pass line ayon sa antas ng hirap.'
     ]
   },
   'spoonerism_solver': {
@@ -30860,6 +33930,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Spoonerismus: vyměňte počáteční souhlásky dvou slov',
       'Vyberte dvojici slov, která vznikne po výměně',
       'Počet otázek závisí na obtížnosti (Střední: 6); pro úspěch potřebujete zhruba sedm z deseti správných odpovědí'
+    ],
+    ro: [
+      'Spoonerism: schimbați între ele consoanele de la începutul a două cuvinte',
+      'Alegeți perechea de cuvinte care rezultă în urma schimbului',
+      'Numărul de întrebări variază după dificultate (6 la Normal); vă trebuie aproximativ șapte răspunsuri corecte din zece pentru a trece'
+    ],
+    fil: [
+      'Ang spoonerism ay pagpapalit ng mga unang tunog ng dalawang salita',
+      'Piliin ang pares ng salitang mabubuo pagkatapos ng pagpapalit',
+      'Nagbabago ang bilang ng tanong ayon sa hirap (6 sa Normal); kailangan ng mga pitong tamang sagot sa sampu para makapasa'
     ]
   },
   'story_builder': {
@@ -30964,6 +34044,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Několik vět vyprávějících o téže události je pomícháno',
       'Seřaďte je podle toho, co se stalo dřív, a složte postupně celý příběh',
       'Sestavte 3 příběhy a projdete; tři chybná spojení a prohráváte'
+    ],
+    ro: [
+      'Câteva propoziții dintr-o poveste sunt amestecate; toate relatează aceeași întâmplare',
+      'Reordonați-le după ordinea în care s-au petrecut lucrurile, pentru a reface povestea completă',
+      'Refaceți 3 povești pentru a trece; trei potriviri greșite și pierdeți'
+    ],
+    fil: [
+      'Ilang pangungusap mula sa isang kuwento ang hinalo-halo at iisa ang pinapaksa',
+      'Ayusin muli ang mga ito ayon sa pagkakasunod-sunod ng mga pangyayari para mabuo ang buong kuwento',
+      'Magbuo ng 3 kuwento para makapasa; tatlong maling pagkakabit at matatalo ka'
     ]
   },
   'syllable_stack': {
@@ -31068,6 +34158,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce se objeví čínská nápověda a sada promíchaných slabik',
       'Skládejte slabiky ve správném pořadí a sestavte anglické slovo',
       'Sestavte správně všech 6 slov a projdete; tři chybná složení a prohráváte'
+    ],
+    ro: [
+      'Pe ecran apar un indiciu în chineză și un set de silabe amestecate',
+      'Stivuiți silabele în ordinea corectă pentru a forma cuvântul în engleză',
+      'Stivuiți corect toate cele 6 cuvinte pentru a trece; trei stivuiri greșite și pierdeți'
+    ],
+    fil: [
+      'May lalabas na pahiwatig sa Tsino at isang set ng pinaghalong pantig',
+      'Pagsama-samahin ang mga pantig sa tamang pagkakasunod-sunod para mabuo ang salitang Ingles',
+      'Mabuo nang tama ang lahat ng 6 na salita para makapasa; tatlong maling pagsasama at matatalo ka'
     ]
   },
   'typing_speed': {
@@ -31172,6 +34272,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce se objeví věta, napište ji přesně',
       'Systém v reálném čase sleduje vaše WPM (slova za minutu) a přesnost',
       'Napište všech 5 vět do 25 sekund a s přesností alespoň 90 %, pak projdete'
+    ],
+    ro: [
+      'Pe ecran apare o propoziție; tastați-o întocmai',
+      'Sistemul vă calculează în timp real WPM (cuvinte pe minut) și acuratețea',
+      'Tastați toate cele 5 propoziții în maximum 25 de secunde fiecare, cu o acuratețe de peste 90%, pentru a trece'
+    ],
+    fil: [
+      'May lalabas na pangungusap sa screen; kopyahin ito nang eksakto',
+      'Sinusubaybayan ng system ang iyong WPM (salita bawat minuto) at accuracy sa real time',
+      'Tapusin ang lahat ng 5 pangungusap sa loob ng 25 segundo bawat isa na may accuracy na 90% o higit pa para makapasa'
     ]
   },
   'verbal_analogies': {
@@ -31276,6 +34386,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Zadání zní: A je k B jako C k ?',
       'Ze čtyř možností vyberte tu, která vztah správně doplňuje',
       'Získejte alespoň 6 správných z 8 a projdete; tři chybné odpovědi a prohráváte'
+    ],
+    ro: [
+      'Întrebarea are forma „A este pentru B, precum C este pentru ?”',
+      'Alegeți dintre cele patru variante pe cea care completează corect relația',
+      'Răspundeți corect la cel puțin 6 din 8 întrebări pentru a trece; trei răspunsuri greșite și pierdeți'
+    ],
+    fil: [
+      'Ang tanong ay: A ay para sa B, tulad ng C ay para sa ?',
+      'Piliin sa apat na pagpipilian ang tamang nagpapatuloy ng ugnayan',
+      'Tama ang hindi bababa sa 6 sa 8 para makapasa; tatlong maling sagot at matatalo ka'
     ]
   },
   'vocabulary_builder': {
@@ -31379,6 +34499,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Zobrazí se čínský význam a slovní druh',
       'Vyberte správný odvozený výraz od stejného kořene (musíte rozlišit předpony a přípony)',
       'Získejte alespoň 6 správných z 8 a projdete; tři chybné odpovědi a prohráváte'
+    ],
+    ro: [
+      'Apare definiția în chineză și partea de vorbire',
+      'Alegeți dintre derivatele aceleiași rădăcini varianta corectă (trebuie să distingeți prefixele și sufixele)',
+      'Răspundeți corect la cel puțin 6 din 8 întrebări pentru a trece; trei răspunsuri greșite și pierdeți'
+    ],
+    fil: [
+      'May lalabas na kahulugan sa Tsino at bahagi ng pananalita',
+      'Piliin ang tamang derivative ng parehong salitang-ugat (kailangang makilala ang mga prefix at suffix)',
+      'Tama ang hindi bababa sa 6 sa 8 para makapasa; tatlong maling sagot at matatalo ka'
     ]
   },
   'vowel_reconstruct': {
@@ -31482,6 +34612,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Všechny samohlásky slova byly posunuty o pevný počet míst v pořadí AEIOU',
       'Klikněte na samohlásku a otáčejte ji krok za krokem zpět na správné místo',
       'Počet úloh závisí na obtížnosti (Lehká 4 / Střední 6 / Těžká 8); projdete, když obnovíte 3 / 5 / 7 slov'
+    ],
+    ro: [
+      'Toate vocalele din cuvânt au fost deplasate cu un număr de poziții în șirul AEIOU',
+      'Atingeți o vocală pentru a o întoarce pas cu pas la poziția corectă',
+      'Numărul de întrebări depinde de dificultate (4 ușor / 6 normal / 8 greu); restituiți 3 / 5 / 7 vocale pentru a trece'
+    ],
+    fil: [
+      'Ang mga patinig sa salita ay inilipat nang ilang puwesto sa buong AEIOU',
+      'I-tap ang isang patinig para ibalik ito nang paisa-isa sa tamang puwesto',
+      'Ang bilang ng tanong ay ayon sa hirap (4 madali / 6 normal / 8 mahirap); ibalik ang 3 / 5 / 7 para makapasa'
     ]
   },
   'word_association_recall': {
@@ -31585,6 +34725,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve si zapamatujte 6 dvojic slovo a přidružené slovo',
       'Poté z paměti přiřaďte každé slovo zpět k jeho přidruženému slovu',
       'Vzpomeňte si správně alespoň na 4 z 6 a projdete'
+    ],
+    ro: [
+      'Mai întâi memorați 6 perechi „cuvânt — cuvânt asociat”',
+      'Apoi, din memorie, potriviți fiecare cuvânt cu asociatul său',
+      'Amintiți-vă corect cel puțin 4 din 6 perechi pentru a trece'
+    ],
+    fil: [
+      'Kabisaduhin muna ang 6 na pares ng “salita — kaugnay na salita”',
+      'Pagkatapos, mula sa memorya, itambal muli ang bawat salita sa kaugnay nito',
+      'Tama ang pag-alala sa hindi bababa sa 4 sa 6 para makapasa'
     ]
   },
   'word_grid_connection': {
@@ -31688,6 +34838,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce 4×4 je rozeseto několik slov',
       'Klepněte na dvě slova s podobným významem a spojte je do dvojice',
       'Spojte všech 8 dvojic a projdete; pět chybných spojení a prohráváte'
+    ],
+    ro: [
+      'Într-o grilă de 4×4 sunt împrăștiate mai multe cuvinte',
+      'Atingeți două cuvinte cu sens asemănător pentru a le uni într-o pereche',
+      'Uniți toate cele 8 perechi pentru a trece; cinci uniri greșite și pierdeți'
+    ],
+    fil: [
+      'May mga salitang nakakalat sa 4×4 na grid',
+      'I-tap ang dalawang salitang may magkatulad na kahulugan para pagtambalin',
+      'Pagtambalin ang lahat ng 8 pares para makapasa; limang maling tambal at matatalo ka'
     ]
   },
   'word_ladder': {
@@ -31792,6 +34952,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dostaňte se z počátečního slova k cílovému slovu',
       'Každý krok změní právě jedno písmeno a výsledek musí být skutečné slovo ve slovníku',
       'Dostaňte se k cílovému slovu v rámci maximálního počtu tahů, pak projdete; když tahy dojdou, prohráváte'
+    ],
+    ro: [
+      'Porniți de la cuvântul de start și ajungeți la cuvântul țintă',
+      'La fiecare pas se schimbă doar o singură literă, iar rezultatul trebuie să fie un cuvânt real din dicționar',
+      'Ajungeți la cuvântul țintă în limita de mutări pentru a trece; dacă epuizați mutările, pierdeți'
+    ],
+    fil: [
+      'Maglakbay mula sa panimulang salita hanggang sa target na salita',
+      'Isang titik lang ang pinapalitan bawat hakbang, at kailangang tunay na salita sa diksyunaryo ang resulta',
+      'Maabot ang target sa loob ng limitasyon ng mga galaw para makapasa; kapag naubos ang galaw, matatalo ka'
     ]
   },
   'word_ladder_step': {
@@ -31896,6 +35066,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V každé úloze se nabízejí čtyři kandidátní slova',
       'Vyberte to, které se liší jediným písmenem a samo je skutečným slovem',
       'Počet otázek závisí na obtížnosti (Střední: 10); projdete, pokud nepřijdete o všechny životy, a prohráváte, když životy dojdou'
+    ],
+    ro: [
+      'La fiecare întrebare apar patru cuvinte candidate',
+      'Alegeți cuvântul care diferă printr-o singură literă și este el însuși un cuvânt real',
+      'Numărul de întrebări variază după dificultate (10 la Normal); treceți fără să vă epuizați viețile; dacă viețile se termină, pierdeți'
+    ],
+    fil: [
+      'Apat na kandidatong salita ang ibinibigay bawat tanong',
+      'Piliin ang salitang naiiba sa isang titik lamang at tunay namang salita',
+      'Nagbabago ang bilang ng tanong ayon sa hirap (10 sa Normal); makapasa nang hindi naubos ang buhay; kapag naubos ang buhay, matatalo ka'
     ]
   },
   'word_mastermind': {
@@ -32000,6 +35180,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Je ukryto pětipísmenné slovo a vy ho musíte uhodnout',
       'Po každém tipu každé políčko hlásí: správné písmeno na správném místě / písmeno tam je, ale na špatném místě / písmeno chybí',
       'Počet pokusů závisí na obtížnosti (Střední: 7); projdete, když slovo uhodnete, a prohráváte, když pokusy dojdou'
+    ],
+    ro: [
+      'Un cuvânt de 5 litere este ascuns și trebuie să-l ghicești',
+      'După fiecare încercare primești feedback pe fiecare poziție: litera e la locul ei / litera există, dar e în alt loc / nu există',
+      'Numărul de încercări variază după dificultate (7 la Normal); ghicește cuvântul pentru a trece; dacă încercările se termină fără să-l nimerești, pierzi'
+    ],
+    fil: [
+      'May nakatagong salitang may 5 titik na kailangan mong hulaan',
+      'Pagkatapos ng bawat hula, may feedback sa bawat puwesto: tamang lugar / nasa salita pero mali ang lugar / wala',
+      'Nagbabago ang bilang ng pagsubok ayon sa hirap (7 sa Normal); mahulaan ito para makapasa; kapag naubos ang pagsubok at hindi pa nahulaan, matatalo ka'
     ]
   },
   'word_scramble': {
@@ -32104,6 +35294,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Písmena jsou promíchána a čínský význam dává nápovědu',
       'Klepněte na písmena ve správném pořadí a sestavte slovo',
       'Sestavte správně 8 slov během 150 sekund a projdete; vypršení času znamená prohru'
+    ],
+    ro: [
+      'Literele sunt amestecate, iar definiția în chineză dă indiciul',
+      'Atingeți literele în ordinea corectă pentru a forma cuvântul',
+      'Formați corect 8 cuvinte în 150 de secunde pentru a trece; dacă timpul expiră, pierdeți'
+    ],
+    fil: [
+      'Naka-scramble ang mga titik at may clue na kahulugan sa Tsino',
+      'I-tap muli ang mga titik sa tamang pagkakasunod-sunod para mabuo ang salita',
+      'Mabuo nang tama ang 8 salita sa loob ng 150 segundo para makapasa; kapag naubos ang oras, matatalo ka'
     ]
   },
   'word_search': {
@@ -32208,6 +35408,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce písmen 8×8 jsou ukryta 4 slova',
       'Klepněte na první a poslední políčko každého slova, čímž ho zakroužkujete',
       'Najděte všech 4 slova do 90 sekund a projdete; vypršení času znamená prohru'
+    ],
+    ro: [
+      'Într-o grilă de litere de 8×8 sunt ascunse 4 cuvinte',
+      'Atingeți prima și ultima casetă a fiecărui cuvânt pentru a-l încercui',
+      'Găsiți toate cele 4 cuvinte în 90 de secunde pentru a trece; dacă timpul expiră, pierdeți'
+    ],
+    fil: [
+      'May nakatagong 4 na salita sa 8×8 na grid ng mga titik',
+      'I-tap ang una at huling kahon ng bawat salita para mabilugan ito',
+      'Hanapin ang lahat ng 4 sa loob ng 90 segundo para makapasa; kapag naubos ang oras, matatalo ka'
     ]
   },
   'word_snake_trail': {
@@ -32312,6 +35522,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ovládejte hada v mřížce šipkovými klávesami',
       'Snězte písmena ve správném pořadí a sestavte cílové slovo',
       'Sestavte 3 slova a projdete; když ztratíte všechny životy (špatné písmeno, zeď nebo vlastní ocas), prohráváte'
+    ],
+    ro: [
+      'Conduceți un șarpe prin grilă cu ajutorul tastelor de direcție',
+      'Mâncați literele în ordine pentru a forma cuvântul țintă',
+      'Formați 3 cuvinte pentru a trece; dacă rămâneți fără vieți (literă greșită / loviți peretele / vă mușcați propria coadă), pierdeți'
+    ],
+    fil: [
+      'Imapa ang isang ahas sa grid gamit ang mga arrow key',
+      'Kainin ang mga titik sa tamang pagkakasunod-sunod para mabuo ang target na salita',
+      'Mabuo ang 3 salita para makapasa; kapag naubos ang buhay (maling titik / bumangga sa pader / nakagat ang sariling buntot), matatalo ka'
     ]
   },
   'word_surge': {
@@ -32416,6 +35636,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Po dobu 60 sekund odpovídejte anglická slova podle jejich čínských významů',
       'Čím rychleji odpovídáte a čím delší máte sérii, tím vyšší skóre získáte',
       'Získejte 12 správných odpovědí a projdete; vypršení času znamená prohru'
+    ],
+    ro: [
+      'Timp de 60 de secunde, răspundeți cu cuvântul în engleză potrivit definiției în chineză',
+      'Cu cât răspundeți mai repede și seria de răspunsuri corecte e mai lungă, cu atât scorul e mai mare',
+      'Dați 12 răspunsuri corecte pentru a trece; dacă timpul se epuizează, pierdeți'
+    ],
+    fil: [
+      'Sa loob ng 60 segundo, sagutin ang salitang Ingles ayon sa kahulugan nito sa Tsino',
+      'Mas mabilis ang sagot at mas mahaba ang sunod-sunod na tama, mas mataas ang puntos',
+      'Makakuha ng 12 tamang sagot para makapasa; kapag naubos ang oras, matatalo ka'
     ]
   },
   'word_wheel': {
@@ -32520,6 +35750,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Sestavujte anglická slova ze šesti písmen',
       'Každé písmeno lze v jednom kole použít jen jednou',
       'Najděte všech 5 slov a projdete; tři chybné pokusy a prohráváte'
+    ],
+    ro: [
+      'Formați cuvinte în engleză din 6 litere',
+      'Fiecare literă poate fi folosită o singură dată pe rundă',
+      'Găsiți toate cele 5 cuvinte pentru a trece; trei încercări greșite și pierdeți'
+    ],
+    fil: [
+      'Bumuo ng mga salitang Ingles mula sa 6 na titik',
+      'Maaaring gamitin ang bawat titik nang isang beses lamang bawat round',
+      'Hanapin ang lahat ng 5 salita para makapasa; tatlong maling pagtatangka at matatalo ka'
     ]
   },
   'ab_reversal_oddball': {
@@ -32624,6 +35864,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kruhy a kosočtverce se střídají a občas se stejný tvar objeví dvakrát za sebou – to je obrat',
       'Klepněte na tlačítko Obrat!, jakmile nějaký spatříte; při běžném střídání neklepejte – klepnutí se počítá jako planý poplach',
       'Projdete, když během 24 snímků zasáhnete alespoň 4krát a neuděláte více než 2 plané poplachy'
+    ],
+    ro: [
+      'Cercurile și romburile alternează, iar din când în când același simbol apare de două ori la rând — aceasta este „inversarea”',
+      'Când vedeți o inversare, atingeți imediat „Inversare!”; la alternarea normală nu atingeți (atingerea contează drept alarmă falsă)',
+      'Treceți cu cel puțin 4 potriviri din 24 de cadre și cu maximum 2 alarme false'
+    ],
+    fil: [
+      'Nagpapalitan ang bilog at diyamante, at paminsan-minsan may parehong simbol na magkasunod na lumalabas — iyon ang “reversal”',
+      'Kapag nakakita ng reversal, pindutin agad ang “Reversal!”; sa normal na pagpapalit ay huwag pindutin (itinuturing na false alarm ang pagpindot)',
+      'Makapasa nang may hindi bababa sa 4 na tama sa 24 na frame at hindi hihigit sa 2 false alarm'
     ]
   },
   'angle_finder': {
@@ -32728,6 +35978,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V úloze se zobrazí mnohoúhelník, u něhož jsou známy velikosti několika úhlů',
       'Použijte vzorec pro součet vnitřních úhlů (n−2)×180°, odečtěte známé úhly a najděte poslední úhel',
       'Počet otázek závisí na obtížnosti (Střední: 8); projdete, když zhruba tři čtvrtiny odpovědí jsou správné'
+    ],
+    ro: [
+      'Problema dă un poligon cu câteva unghiuri cunoscute',
+      'Folosiți formula sumei unghiurilor interioare (n−2)×180° și scădeți unghiurile cunoscute pentru a afla ultimul unghi',
+      'Numărul de întrebări variază după dificultate (8 la Normal); vă trebuie aproximativ trei sferturi din răspunsuri corecte pentru a trece'
+    ],
+    fil: [
+      'May ibinibigay na polygon sa tanong na may ilang anggulong alam ang sukat',
+      'Gamitin ang formula ng kabuuan ng mga panloob na anggulo (n−2)×180° at ibawas ang mga alam nang anggulo para mahanap ang huling anggulo',
+      'Nagbabago ang bilang ng tanong ayon sa hirap (8 sa Normal); kailangan ng mga tatlong-kapat na tamang sagot para makapasa'
     ]
   },
   'area_perimeter_match': {
@@ -32832,6 +36092,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce jsou dva obdélníky nakreslené v pravém měřítku, takže je můžete odhadnout okem',
       'Úloha se náhodně ptá na porovnání obsahu (délka × šířka) nebo obvodu (2 × (délka + šířka))',
       'Zodpovězte správně alespoň 7 z 10 a projdete'
+    ],
+    ro: [
+      'Pe ecran sunt două dreptunghiuri desenate la scară reală, pe care le puteți judeca din ochi',
+      'Problema cere aleatoriu fie compararea ariilor (lungime × lățime), fie a perimetrelor (2×(lungime + lățime))',
+      'Răspundeți corect la cel puțin 7 din 10 întrebări pentru a trece'
+    ],
+    fil: [
+      'May dalawang rektanggulong iginuhit sa totoong sukat sa screen, kaya makikita agad sa mata',
+      'Random na hinihingi ng tanong kung ihahambing ang lawak (haba × lapad) o ang perimeter (2×(haba + lapad))',
+      'Tama ang hindi bababa sa 7 sa 10 para makapasa'
     ]
   },
   'block_count_3d': {
@@ -32936,6 +36206,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na základně 3×3 stojí věže z kostek různých výšek',
       'Spočítejte, kolik kostek je celkem – sečtěte výšku každé věže',
       'Počet otázek závisí na obtížnosti (Střední: 8); projdete, když zhruba tři čtvrtiny odpovědí jsou správné'
+    ],
+    ro: [
+      'Pe o bază de 3×3 sunt stivuite turnuri de cuburi cu înălțimi diferite',
+      'Numărați câte cuburi sunt în total — adunați înălțimea fiecărui turn',
+      'Numărul de întrebări variază după dificultate (8 la Normal); vă trebuie aproximativ trei sferturi din răspunsuri corecte pentru a trece'
+    ],
+    fil: [
+      'May mga tore ng bloke na iba-iba ang taas sa 3×3 na base',
+      'Bilangin kung ilan ang lahat ng bloke — pagsamahin ang taas ng bawat tore',
+      'Nagbabago ang bilang ng tanong ayon sa hirap (8 sa Normal); kailangan ng mga tatlong-kapat na tamang sagot para makapasa'
     ]
   },
   'box_completion': {
@@ -33040,6 +36320,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na desce je rozeseto několik políček, z nichž přesně 12 tvoří obvod jednoho obdélníku',
       'Rozsviťte políčka a doplňte obvod',
       'Projdete, když rozsvítíte přesně 12 políček a všechna leží na obvodu téhož obdélníku; více než 12 políček znamená prohru'
+    ],
+    ro: [
+      'Pe tablă sunt împrăștiate câteva celule, dintre care exact 12 formează conturul unui dreptunghi',
+      'Aprindeți celulele goale pentru a completa conturul',
+      'Treceți dacă aprindeți exact 12 celule, toate pe conturul aceluiași dreptunghi; dacă depășiți 12 celule, pierdeți'
+    ],
+    fil: [
+      'May mga nakakalat na kahon sa board, at eksaktong 12 sa mga ito ang bumubuo sa balangkas ng isang rektanggulo',
+      'Iliwanag ang mga bakanteng kahon para makumpleto ang balangkas',
+      'Makapasa sa pamamagitan ng eksaktong 12 kahon na lahat ay nasa balangkas ng isang rektanggulo; kapag lumampas sa 12, matatalo ka'
     ]
   },
   'circuit_connect': {
@@ -33144,6 +36434,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska součástek má podle obtížnosti rozměry 3×3 / 4×4 / 5×5 a jedním klepnutím se daná součástka otočí o 90° po směru hodinových ručiček',
       'Proud vstupuje z levé strany levého horního políčka a cílem je přivést ho do pravého dolního políčka',
       'Projdete, když proud dorazí do pravého dolního políčka a vystoupí doprava; když tahy dojdou před spojením, prohráváte'
+    ],
+    ro: [
+      'Placa de componente este 3×3 / 4×4 / 5×5 în funcție de dificultate; o atingere rotește componenta respectivă cu 90° în sensul acelor de ceasornic',
+      'Curentul intră din stânga celulei din stânga sus, iar scopul este să ajungă în celula din dreapta jos',
+      'Treceți când curentul ajunge în celula din dreapta jos și iese spre dreapta; dacă mutările se termină înainte de a conecta, pierdeți'
+    ],
+    fil: [
+      'Ang board ng mga piyesa ay 3×3 / 4×4 / 5×5 ayon sa hirap; isang tap lang ay umiikot na ang piyesang iyon nang 90° pakanan',
+      'Pumapasok ang kuryente mula sa kaliwang gilid ng kaliwang itaas na kahon; layunin mong maiparating ito sa kahon sa kanang ibaba',
+      'Makapasa kapag umabot ang kuryente sa kanang ibabang kahon at lumabas pa-kanan; kapag naubos ang galaw bago makakonekta, matatalo ka'
     ]
   },
   'classic_maze': {
@@ -33248,6 +36548,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bludiště 9×9 s jedinou cestou',
       'Přejeďte prstem po obrazovce nebo pohybujte koulí šipkovými klávesami; při nárazu do zdi zůstanete na místě',
       'Projdete, když dojdete k východu v pravém dolním rohu; překročení maximálního počtu tahů znamená prohru'
+    ],
+    ro: [
+      'Un labirint de 9×9 cu o singură cale posibilă',
+      'Glisați pe ecran sau folosiți tastele de direcție pentru a mișca mingea; dacă loviți un perete, rămâneți pe loc',
+      'Ajungeți la ieșirea din dreapta jos pentru a trece; dacă depășiți limita de mutări, pierdeți'
+    ],
+    fil: [
+      'Isang 9×9 na maze na may iisang daan lamang',
+      'I-swipe ang screen o gamitin ang mga arrow key para igalaw ang bola; kapag bumangga sa pader, hindi ito gumagalaw',
+      'Maabot ang labasan sa kanang ibaba para makapasa; kapag lumampas sa limitasyon ng galaw, matatalo ka'
     ]
   },
   'color_maze_nav': {
@@ -33352,6 +36662,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska 6×6 z barevných dlaždic s náhodným startem',
       'Můžete vstoupit jen na sousední políčko (nahoru, dolů, vlevo, vpravo) stejné barvy, jako je to, na kterém stojíte – s každým krokem se referenční barva mění na nové políčko',
       'Dojděte na cíl 🏁 a projdete; překročení maximálního počtu tahů znamená prohru'
+    ],
+    ro: [
+      'Un tabel de 6×6 cu plăci colorate, cu punct de start aleatoriu',
+      'Puteți păși doar pe o placă vecină (sus, jos, stânga, dreapta) de aceeași culoare cu cea pe care stați — la fiecare pas, culoarea de referință devine cea a plăcii pe care ați pășit',
+      'Ajungeți la sosirea 🏁 pentru a trece; dacă depășiți limita de mutări, pierdeți'
+    ],
+    fil: [
+      'Isang 6×6 na board ng mga may kulay na tile, na random ang simula',
+      'Maaari ka lang tumapak sa katabing tile (taas, baba, kaliwa, kanan) na kapareho ng kulay ng tinatapakan mo — sa bawat hakbang, ang kulay na batayan ay nagiging kulay ng bagong natapakan',
+      'Matapakan ang 🏁 na dulo para makapasa; kapag lumampas sa limitasyon ng galaw, matatalo ka'
     ]
   },
   'compass_maze': {
@@ -33456,6 +36776,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bludiště 7×7, u kterého je zaručeno, že má řešení',
       'Dole je stuha kompasu: klepnutím na tlačítko kroku se pohnete směrem, který kompas právě ukazuje; i náraz do zdi vás stojí krok',
       'Klepnutím na ⇄ otočíte celou stuhu kompasu (pro rozmotání chyb, nestojí to žádné kroky); projdete, když dojdete k východu vpravo dole, a prohráváte, když vám dojdou kroky'
+    ],
+    ro: [
+      'Un labirint de 7×7, cu garanția că există o cale',
+      'În partea de jos se află o bandă de instrucțiuni-compas: atingeți „Pas” pentru a merge în direcția indicată acum; chiar și lovirea unui perete consumă un pas',
+      'Atingeți ⇄ pentru a inversa întreaga bandă de instrucțiuni (pentru a vă corecta; nu consumă pași); ajungeți la ieșirea din dreapta jos pentru a trece, iar dacă pașii se termină, pierdeți'
+    ],
+    fil: [
+      'Isang 7×7 na maze na garantadong may daan',
+      'Sa ibaba ay may compass ribbon ng mga utos: pindutin ang “Hakbang” para gumalaw sa direksyong kasalukuyang nakasaad; kahit bumangga sa pader ay bawas pa rin ang isang hakbang',
+      'Pindutin ang ⇄ para baligtarin ang buong ribbon ng utos (para maitama; walang bawas na hakbang); maabot ang labasan sa kanang ibaba para makapasa, o kapag naubos ang hakbang ay matatalo ka'
     ]
   },
   'cube_net_fold': {
@@ -33560,6 +36890,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Síť krychle rozložená do roviny, jejích šest stěn tvoří tři dvojice',
       'Klepnutím na políčko přepínáte písmeno cyklicky mezi A, B a C a umístěte odpovídající písmena do správných políček',
       'Správné umístění všech políček znamená absolvování kola; počet kol závisí na obtížnosti (4 / 6 / 8), k celkovému vítězství stačí zhruba 70 %'
+    ],
+    ro: [
+      'O rețea desfășurată de cub, cu cele șase fețe grupate în perechi',
+      'Atingeți o celulă pentru a comuta ciclic litera A / B / C și plasați literele pereche în celulele corecte',
+      'Toate plasările trebuie să fie corecte pentru a trece o rundă; numărul de runde depinde de dificultate (4 / 6 / 8), iar pentru a câștiga trebuie să treceți aproximativ 70%'
+    ],
+    fil: [
+      'Isang nakabukang cube net, kung saan ang anim na mukha ay pares-pares',
+      'I-tap ang kahon para paikot na magpalit ng A / B / C at ilagay ang magkapares na titik sa tamang kahon',
+      'Lahat ng paglalagay ay dapat tama para makapasa sa isang round; ang bilang ng round ay ayon sa hirap (4 / 6 / 8), at mga 70% ang kailangang mapasa para manalo'
     ]
   },
   'gear_rotation': {
@@ -33664,6 +37004,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ozubené kolo A je hnací a jeho směr je zadán; B je to, u kterého musíte určit směr',
       'Zjistěte, zda jsou A a B v přímém záběru (ozubená kola se dotýkají) nebo spojené řemenem',
       'Pravidlo: přímý záběr otáčí opačně, řemen stejným směrem; projdete, když zvládnete všechny otázky této úrovně (Střední: 8), a prohráváte po třech chybných odpovědích'
+    ],
+    ro: [
+      'A este roata motoare, iar direcția ei este dată; B este roata pe care trebuie să o judeci',
+      'Uitați-vă dacă A și B sunt „în angrenaj” (dinții se ating direct) sau „legate prin curea”',
+      'Regula: în angrenaj se învârt în direcții opuse, cu curea în același sens; treceți toate întrebările din nivel (8 la Normal) pentru a câștiga, iar la 3 răspunsuri greșite pierdeți'
+    ],
+    fil: [
+      'Ang A ay driver gear at ibinigay na ang direksyon nito; ang B ang kailangan mong husgahan',
+      'Tingnan kung ang A at B ay “nagkakabit” (direktang nagtutugma ang mga ngipin) o “konektado ng belt”',
+      'Panuntunan: kabaligtaran ang ikot kapag nagkakabit, pareho ang ikot kapag may belt; tapusin ang lahat ng tanong sa antas (8 sa Normal) para makapasa, tatlong maling sagot at matatalo ka'
     ]
   },
   'grid_displacement': {
@@ -33768,6 +37118,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce se objeví výchozí políčko a řada pokynů k posunu (nahoru / dolů / vlevo / vpravo, vždy o daný počet kroků)',
       'Proveďte tuto sérii pokynů v hlavě a spočítejte, na které políčko nakonec dopadnete',
       'Klepněte na toto políčko; počet otázek závisí na obtížnosti (Střední: 6), projdete, když zhruba sedm z deseti odpovědí je správných'
+    ],
+    ro: [
+      'Pe ecran apar un punct de start și o serie de instrucțiuni de deplasare (câte pași în sus / jos / stânga / dreapta)',
+      'Executați mental această serie de instrucțiuni și calculați în ce celulă ajungeți',
+      'Atingeți celula respectivă; numărul de întrebări variază după dificultate (6 la Normal), vă trebuie aproximativ șapte răspunsuri corecte din zece pentru a trece'
+    ],
+    fil: [
+      'May lumalabas na simulaang kahon at serye ng mga utos ng paggalaw (ilang hakbang pataas / pababa / pakaliwa / pakanan)',
+      'Isagawa sa isip ang serye ng utos at alamin kung saang kahon mapupunta',
+      'I-tap ang kahong iyon; nagbabago ang bilang ng tanong ayon sa hirap (6 sa Normal), kailangan ng mga pitong tamang sagot sa sampu para makapasa'
     ]
   },
   'hue_sort': {
@@ -33872,6 +37232,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '16 barevných dlaždic je v mřížce promícháno',
       'Klepnutím na dvě políčka vyměníte jejich obsah',
       'Srovnejte dlaždice do přísně vzestupné duhy v rámci maximálního počtu tahů a projdete (Lehká 27 tahů / Střední 18 / Těžká 15)'
+    ],
+    ro: [
+      '16 plăci colorate sunt amestecate într-o grilă',
+      'Atingeți două celule pentru a le schimba între ele',
+      'Aranjați plăcile într-un curcubeu strict crescător după nuanță, în limita de mutări, pentru a trece (27 ușor / 18 normal / 15 greu)'
+    ],
+    fil: [
+      '16 na may kulay na tile ang pinaghalo-halo sa isang grid',
+      'I-tap ang dalawang kahon para magpalitan sila ng puwesto',
+      'Ayusin ang mga tile sa isang rainbow na mahigpit na pataas ayon sa hue sa loob ng limitasyon ng galaw para makapasa (27 madali / 18 normal / 15 mahirap)'
     ]
   },
   'interlock_puzzle': {
@@ -33976,6 +37346,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Několik do sebe zapadajících dílů je zaklíněno přes sebe',
       'Vytáhnout můžete jen díl, na kterém nic jiného netlačí',
       'Projdete, když vytáhnete všechny díly v rámci rozpočtu tahů (Lehká 12 tahů / Střední 8 / Těžká 6)'
+    ],
+    ro: [
+      'Mai multe piese care se îmbină sunt blocate între ele, presate laolaltă',
+      'Puteți scoate doar piesa pe care nu o apasă nicio alta',
+      'Scoateți toate piesele în bugetul de mutări pentru a trece (12 ușor / 8 normal / 6 greu)'
+    ],
+    fil: [
+      'May ilang pirasong nakakabit-na-sa-isa na magkakasungkit at nagsisiksikan',
+      'Maaari mo lamang bunutin ang pirasong walang ibang nakadidiin',
+      'Bunutin ang lahat ng piraso sa loob ng badyet ng galaw para makapasa (12 madali / 8 normal / 6 mahirap)'
     ]
   },
   'laser_link': {
@@ -34080,6 +37460,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na desce jsou zrcadla a dva laserové paprsky',
       'Klepnutím na zrcadlo ho otočíte a navedete laser do jeho přijímače (／: vpravo→nahoru, nahoru→vpravo; ＼: vpravo→dolů, dolů→vpravo)',
       'Rozsviťte všechny přijímače do 14 tahů a projdete'
+    ],
+    ro: [
+      'Pe tablă sunt dispuse oglinzi și două raze laser',
+      'Atingeți o oglindă pentru a o roti și a dirija razele în receptorul fiecăreia (／ duce dreapta→sus, sus→dreapta; ＼ duce dreapta→jos, jos→dreapta)',
+      'Aprindeți toți receptorii în 14 mutări pentru a trece'
+    ],
+    fil: [
+      'May mga salamin at dalawang sinag ng laser sa board',
+      'I-tap ang salamin para paikutin at ihakbang ang bawat sinag papunta sa sariling receiver (／: kanan→taas, taas→kanan; ＼: kanan→baba, baba→kanan)',
+      'Iliwanag ang lahat ng receiver sa loob ng 14 na galaw para makapasa'
     ]
   },
   'laser_reflect': {
@@ -34184,6 +37574,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V této verzi jsou světelné dráhy delší a klikatější – šest zrcadel vede dva paprsky',
       'Klepnutím na zrcadla je otáčíte a navedete oba paprsky do jejich přijímačů',
       'Rozsviťte všechny přijímače do 18 tahů a projdete'
+    ],
+    ro: [
+      'Această versiune are trasee mai lungi și mai întortocheate — șase oglinzi dirijează două raze',
+      'Atingeți oglinzile pentru a le roti și a îndoi ambele raze în receptori',
+      'Aprindeți toți receptorii în 18 mutări pentru a trece'
+    ],
+    fil: [
+      'Ang bersyong ito ay may mas mahaba at mas paligoy-ligoy na landas — anim na salamin ang gumagabay sa dalawang sinag',
+      'I-tap ang mga salamin para paikutin at ibaluktot ang dalawang sinag papunta sa mga receiver',
+      'Iliwanag ang lahat ng receiver sa loob ng 18 galaw para makapasa'
     ]
   },
   'mental_mapping': {
@@ -34288,6 +37688,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce se nejprve rozsvítí několik míst (emoji) v mřížce 3×3 – zapamatujte si je, poté zmizí',
       'Poté se otázka zeptá, kterým směrem se jde z A do B',
       'Klepněte na tento směr podle paměti'
+    ],
+    ro: [
+      'Mai întâi, pe ecran se aprind câteva locuri (emoji) pe o grilă de 3×3; memorați-le, apoi acestea dispar',
+      'Apoi întrebarea cere „din A spre B, în ce direcție mergeți?”',
+      'Atingeți direcția respectivă din memorie'
+    ],
+    fil: [
+      'May iilang landmark (emoji) na magliliwanag sa 3×3 na grid — tandaan kung nasaan, pagkatapos ay mawawala',
+      'Pagkatapos ay itatanong kung saang direksyon pupunta mula sa A patungong B',
+      'I-tap ang direksyong iyon mula sa memorya'
     ]
   },
   'mental_rotation': {
@@ -34392,6 +37802,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vlevo je skupina obrazců, vpravo jiná',
       'Určete, zda je pravý obrazec čistou rotací levého, nebo byl potají zrcadlově převrácen',
       'Střední: zodpovězte správně alespoň 8 z 10 a projdete; počet otázek a hranice pro úspěch závisí na obtížnosti'
+    ],
+    ro: [
+      'În stânga este un grup de figuri, în dreapta altul',
+      'Stabiliți dacă cel din dreapta este o „rotație pură” a celui din stânga sau a fost între timp oglindit pe ascuns',
+      'Nivel Normal: răspundeți corect la cel puțin 8 din 10 întrebări pentru a trece; numărul de întrebări și pragul de trecere variază după dificultate'
+    ],
+    fil: [
+      'Sa kaliwa ay isang pangkat ng hugis, sa kanan ay isa pa',
+      'Tukuyin kung ang nasa kanan ay “purong rotation” ng nasa kaliwa o palihim na ni-mirror',
+      'Normal: tama ang hindi bababa sa 8 sa 10 para makapasa; nagbabago ang bilang ng tanong at pass line ayon sa hirap'
     ]
   },
   'mirror_image': {
@@ -34496,6 +37916,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vlevo jeden obrazec, vpravo jeden obrazec',
       'Určete, zda je pravý skutečným zrcadlovým obrazem levého, převráceným přes osu',
       'Střední: zodpovězte správně alespoň 8 z 10 a projdete; počet otázek a hranice pro úspěch závisí na obtížnosti'
+    ],
+    ro: [
+      'O figură în stânga, o figură în dreapta',
+      'Stabiliți dacă cea din dreapta este o imagine în oglindă autentică a celei din stânga, întoarsă față de axa centrală',
+      'Nivel Normal: răspundeți corect la cel puțin 8 din 10 întrebări pentru a trece; numărul de întrebări și pragul de trecere variază după dificultate'
+    ],
+    fil: [
+      'Isang hugis sa kaliwa, isang hugis sa kanan',
+      'Tukuyin kung ang nasa kanan ay tunay na mirror image ng nasa kaliwa, na binaligtad sa axis',
+      'Normal: tama ang hindi bababa sa 8 sa 10 para makapasa; nagbabago ang bilang ng tanong at pass line ayon sa hirap'
     ]
   },
   'mirror_maze': {
@@ -34600,6 +38030,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Obrazovka ukazuje zrcadlový svět – vlevo a vpravo je prohozeno',
       'Stisknutím vlevo tedy ve skutečnosti jdete vpravo a stisknutím vpravo vlevo',
       'Dojděte k 🏁 a projdete; když vám dojdou kroky, prohráváte'
+    ],
+    ro: [
+      'Ecranul arată o lume în oglindă — stânga și dreapta sunt inversate',
+      'Așa că apăsând „stânga” veți merge de fapt la dreapta, iar „dreapta” vă duce la stânga',
+      'Ajungeți la 🏁 pentru a trece; dacă pașii se termină, pierdeți'
+    ],
+    fil: [
+      'Ang screen ay nagpapakita ng mundo sa salamin — baligtad ang kaliwa at kanan',
+      'Kaya ang pagpindot sa “kaliwa” ay talagang papunta sa kanan, at ang “kanan” ay papunta sa kaliwa',
+      'Maabot ang 🏁 para makapasa; kapag naubos ang hakbang, matatalo ka'
     ]
   },
   'mirror_tracing': {
@@ -34704,6 +38144,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Kreslíte čáru na zrcadle – klepnete vlevo a čára se objeví vpravo',
       'Obkreslujte cílový tvar kousek po kousku',
       'Počet kol závisí na obtížnosti (2 / 3 / 4); projdete, když všechna dokreslíte, a prohráváte, když vám dojdou tahy (můžete mazat a vrátit zpět)'
+    ],
+    ro: [
+      'Desenați o linie pe o oglindă — atingeți în stânga, iar linia apare în dreapta',
+      'Trasați puțin câte puțin conturul formei țintă',
+      'Parcurgeți toate rundele — numărul depinde de dificultate (2 / 3 / 4); dacă nu mai aveți linii, pierdeți (puteți „șterge” pentru a da înapoi)'
+    ],
+    fil: [
+      'Gumuguhit ka sa isang salamin — pindutin sa kaliwa, pero sa kanan lumalabas ang linya',
+      'Sundan nang paunti-unti ang target na hugis',
+      'Tapusin ang lahat ng round — ang bilang ay ayon sa hirap (2 / 3 / 4); kapag naubos ang stroke, matatalo ka (maaaring “burahin” para i-undo)'
     ]
   },
   'navon_hierarchical': {
@@ -34808,6 +38258,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na jednom obrázku je velký tvar jedním písmenem a malé tvary, z nichž se skládá, dalším písmenem',
       'Každá otázka má dvě části: jaké je velké písmeno a jaké je malé?',
       'Otázka se započítá jen tehdy, když jsou obě odpovědi správné; projdete, když správně zodpovíte alespoň 8 z 12 (časový limit závisí na obtížnosti)'
+    ],
+    ro: [
+      'Într-o imagine, forma mare este o literă, iar formele mici din care este compusă sunt o altă literă',
+      'Fiecare întrebare are două părți la care trebuie să răspundeți: care e litera mare? care e cea mică?',
+      'La fiecare dintre cele 12 întrebări, ambele răspunsuri trebuie să fie corecte pentru a primi punctul; treceți cu cel puțin 8 răspunsuri corecte (limita de timp variază după dificultate)'
+    ],
+    fil: [
+      'Sa isang larawan, ang malaking hugis ay isang titik, habang ang maliliit na hugis na bumubuo nito ay ibang titik',
+      'Bawat tanong ay may dalawang hinihingi: ano ang malaking titik, at ano ang maliit?',
+      'Tanging ang tanong na tama ang dalawang sagot ang may puntos; makapasa nang may 8 sa 12 (ang limitasyon sa oras ay ayon sa hirap)'
     ]
   },
   'odd_one_out': {
@@ -34912,6 +38372,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V mřížce je hustě naskládána řada stejných znaků',
       'Mezi nimi je ukryt jeden odlišný znak',
       'Střední: klepněte na něj; zodpovězte správně alespoň 8 z 10 a projdete; počet otázek a hranice pro úspěch závisí na obtížnosti'
+    ],
+    ro: [
+      'O grilă este plină ochi cu caractere identice',
+      'Printre ele s-a strecurat un singur caracter „diferit”',
+      'Nivel Normal: atingeți-l; răspundeți corect la cel puțin 8 din 10 întrebări pentru a trece; numărul de întrebări și pragul de trecere variază după dificultate'
+    ],
+    fil: [
+      'Isang grid ang siksik sa magkakaparehong karakter',
+      'May isang “iba” na karakter na nakahalo sa kanila',
+      'Normal: i-tap ito; tama ang hindi bababa sa 8 sa 10 para makapasa; nagbabago ang bilang ng tanong at pass line ayon sa hirap'
     ]
   },
   'paper_folding': {
@@ -35016,6 +38486,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Papír je dvakrát přeložený, takže vidíte jen levou horní čtvrtinu',
       'Vytvořte do přeloženého papíru dírky',
       'Po rozložení se každá dírka zrcadlí na čtyři – projdete, když přesně odpovídá cílovému vzoru, a prohráváte, když vám dojdou tahy a stále nesedí'
+    ],
+    ro: [
+      'Hârtia a fost îndoită de două ori, așa că vedeți doar sfertul din stânga sus',
+      'Faceți găuri în hârtia îndoită',
+      'La desfacere, fiecare gaură se oglindește în patru — treceți dacă se potrivește exact cu modelul țintă; dacă mutările se termină înainte de a se potrivi, pierdeți'
+    ],
+    fil: [
+      'Dalawang beses na tinupi ang papel, kaya ang nakikita mo ay ang kaliwang itaas na quarter',
+      'Magbutas sa nakatuping papel',
+      'Pagkabukas, ang bawat butas ay nagiging apat na mirror — makapasa kapag eksaktong tugma sa target na disenyo; kapag naubos ang galaw bago pa tumugma, matatalo ka'
     ]
   },
   'perspective_taking': {
@@ -35120,6 +38600,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V místnosti stojí pozorovatel a šipka ukazuje, kterým směrem se dívá',
       'Odpovídejte z JEHO pohledu, ne ze svého',
       'Vyberte předmět v jeho zorném poli; zodpovězte správně alespoň 6 z 8 a projdete'
+    ],
+    ro: [
+      'În cameră stă un observator, iar săgeata arată direcția în care privește',
+      'Trebuie să alegeți după poziția pe care o vede el, nu după a dumneavoastră',
+      'Alegeți obiectul corespunzător din câmpul lui vizual; răspundeți corect la cel puțin 6 din 8 pentru a trece'
+    ],
+    fil: [
+      'May nakatayong tagamasid sa silid, at may arrow na nagpapakita kung saan siya nakaharap',
+      'Sumagot ayon sa kanyang nakikitang posisyon, hindi ayon sa iyo',
+      'Piliin ang bagay na nasa kanyang tanaw; tama ang hindi bababa sa 6 sa 8 para makapasa'
     ]
   },
   'pixel_mimic': {
@@ -35224,6 +38714,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vlevo je cílová pixelová předloha',
       'Klepáním na políčka vpravo nakreslete stejný obrazec (dalším klepnutím ho smažete)',
       'Projdete, když všech 64 políček odpovídá předloze; prohráváte, když vám dojdou tahy dřív, než obrazec dokončíte'
+    ],
+    ro: [
+      'În stânga este o imagine țintă din pixeli',
+      'Atingeți celulele din dreapta pentru a desena același model (o a doua atingere șterge)',
+      'Potriviți toate cele 64 de celule pentru a trece; dacă mutările se termină înainte de a desena corect, pierdeți'
+    ],
+    fil: [
+      'Sa kaliwa ay isang target na pixel na larawan',
+      'I-tap ang mga kahon sa kanan para iguhit ang parehong disenyo (i-tap muli para burahin)',
+      'Tugmain ang lahat ng 64 na kahon para makapasa; kapag naubos ang galaw bago ito maitama, matatalo ka'
     ]
   },
   'polyomino_tiling': {
@@ -35328,6 +38828,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vyberte polyomino a klepnutím na desku ho položte (klepnutím na již položený díl ho znovu zvednete)',
       'Šedá políčka jsou zdi a nelze na ně pokládat',
       'Projdete, když zakryjete všechna prázdná políčka; prohráváte, když vám dojdou tahy dřív, než je vyplníte'
+    ],
+    ro: [
+      'Alegeți o piesă (polyomino), apoi atingeți tabla pentru a o plasa (atingeți o piesă deja așezată pentru a o ridica)',
+      'Celulele gri sunt pereți și nu pot fi folosite',
+      'Acoperiți toate celulele goale pentru a trece; dacă mutările se termină înainte de a le acoperi, pierdeți'
+    ],
+    fil: [
+      'Pumili ng polyomino at i-tap ang board para ilagay ito (ang pag-tap sa nailagay na piyesa ay nag-aangat nito)',
+      'Ang mga kulay-abong kahon ay pader at hindi magagamit',
+      'Takpan ang lahat ng bakanteng kahon para makapasa; kapag naubos ang galaw bago matakpan lahat, matatalo ka'
     ]
   },
   'shadow_pivot': {
@@ -35432,6 +38942,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Je zadán původní tvar a úhel, o který se otočil zdroj světla',
       'Ze čtyř siluet vyberte tu, která ukazuje přesně toto otočení',
       'Zodpovězte správně alespoň 4 z 6 a projdete'
+    ],
+    ro: [
+      'Se dă o formă originală și unghiul cu care s-a rotit sursa de lumină',
+      'Alegeți dintre cele 4 siluete pe cea care corespunde „exact acestei rotații”',
+      'Răspundeți corect la cel puțin 4 din 6 întrebări pentru a trece'
+    ],
+    fil: [
+      'May ibinigay na orihinal na hugis at ang anggulong inikutan ng pinagmumulan ng liwanag',
+      'Piliin sa 4 na silweta ang eksaktong tumutugma sa pagikot na iyon',
+      'Tama ang hindi bababa sa 4 sa 6 para makapasa'
     ]
   },
   'shape_shifter': {
@@ -35536,6 +39056,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Postupně se zobrazí 4 obrazce v mřížce',
       'Najděte pravidlo přeměny mezi nimi (každý krok otočí o 90°? posune doprava o jedno? zvětší o jedno?)',
       'Vyberte pátý; zodpovězte správně alespoň 4 z 6 a projdete'
+    ],
+    ro: [
+      'Se dau pe rând 4 figuri pe grilă',
+      'Găsiți regula de transformare dintre ele (la fiecare pas se rotește cu 90°? se deplasează la dreapta cu o celulă? crește cu o celulă?)',
+      'Alegeți a 5-a figură; răspundeți corect la cel puțin 4 din 6 întrebări pentru a trece'
+    ],
+    fil: [
+      'Sunod-sunod na ibinibigay ang 4 na pigura sa grid',
+      'Hanapin ang tuntunin ng pagbabago sa pagitan ng mga ito (umiikot ng 90° bawat hakbang? lumilipat pakanan ng isang kahon? lumalaki ng isang kahon?)',
+      'Piliin ang ika-5; tama ang hindi bababa sa 4 sa 6 para makapasa'
     ]
   },
   'silhouette_match': {
@@ -35640,6 +39170,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Barvy ani vzory kostek se nepočítají',
       'U siluety rozhoduje jen obrys – vyberte tu, jejíž tvar je přesně stejný (otočená neplatí)',
       'Zodpovězte správně alespoň 4 z 6 a projdete'
+    ],
+    ro: [
+      'Culoarea și modelul blocurilor nu contează',
+      'Silueta ține doar de contur — alegeți-o pe cea cu conturul identic (una rotită nu se pune)',
+      'Răspundeți corect la cel puțin 4 din 6 întrebări pentru a trece'
+    ],
+    fil: [
+      'Hindi mahalaga ang kulay at pattern ng mga bloke',
+      'Ang silweta ay batay lamang sa balangkas — piliin ang may eksaktong katulad na balangkas (hindi kasama ang nakarotate)',
+      'Tama ang hindi bababa sa 4 sa 6 para makapasa'
     ]
   },
   'symmetry': {
@@ -35744,6 +39284,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce se objeví vzor 4×4',
       'Určete, podle které osy je souměrný',
       'Každá otázka má jen jednu správnou odpověď; zodpovězte správně alespoň 6 z 8 a projdete'
+    ],
+    ro: [
+      'Pe ecran apare un model de 4×4',
+      'Stabiliți față de ce axă este simetric',
+      'Fiecare întrebare are un singur răspuns corect; răspundeți corect la cel puțin 6 din 8 pentru a trece'
+    ],
+    fil: [
+      'May lumalabas na 4×4 na disenyo sa screen',
+      'Tukuyin kung saang axis ito simetriko',
+      'Iisa lamang ang tamang sagot sa bawat tanong; tama ang hindi bababa sa 6 sa 8 para makapasa'
     ]
   },
   'tangram': {
@@ -35848,6 +39398,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vložte 4 dílky do siluety tak, aby nikde nezbyla mezera',
       'Klepnutím na položený dílek ho vezmete zpět a můžete ho umístit jinam',
       'Projdete, když siluetu zcela vyplníte; prohráváte, když vám dojde 12 pokusů a stále není vyplněná'
+    ],
+    ro: [
+      'Acoperiți silueta cu 4 piese, fără niciun spațiu gol',
+      'Atingeți o piesă deja așezată pentru a o lua înapoi și a o replasa',
+      'Acoperiți-o complet pentru a trece; dacă epuizați cele 12 încercări fără să o acoperiți, pierdeți'
+    ],
+    fil: [
+      'Gamitin ang 4 na tile para takpan nang eksakto ang anino, walang puwang',
+      'I-tap ang nailagay nang tile para makuha muli at mailagay sa iba',
+      'Matakpan nang buo para makapasa; kapag naubos ang 12 pagkakataon at hindi pa natatakpan, matatalo ka'
     ]
   },
   'topology': {
@@ -35952,6 +39512,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nedívejte se na tvar, počítejte jen díry',
       'Dva obrazce se stejným počtem děr jsou topologicky ekvivalentní (lze je na sebe natáhnout)',
       'Počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
+    ],
+    ro: [
+      'Nu vă uitați la formă, ci doar la „găuri”',
+      'Două figuri cu același număr de găuri sunt echivalente topologic (pot fi transformate una în alta prin întindere)',
+      'Numărul de întrebări și pragul de trecere variază după dificultate (aproximativ 70% răspunsuri corecte pentru a trece)'
+    ],
+    fil: [
+      'Huwag tingnan ang hugis, kundi ang “butas” lamang',
+      'Ang dalawang pigurang may parehong bilang ng butas ay topolohikal na katumbas (maaaring i-stretch ang isa para maging katulad ng isa)',
+      'Nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
     ]
   },
   'tower_of_hanoi': {
@@ -36056,6 +39626,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Přesuňte celou hromadu disků z levé tyčky na pravou',
       'Větší disk nesmí nikdy ležet na menším a přesouvá se vždy jen jeden',
       'Projdete, když přesun dokončíte; pokud 40 kroků nestačí, prohráváte'
+    ],
+    ro: [
+      'Mutați tot teancul de discuri de pe cuiul din stânga pe cel din dreapta',
+      'Un disc mare nu poate sta niciodată peste unul mic și se mută doar câte un disc o dată',
+      'Finalizați mutarea pentru a trece; dacă 40 de mutări nu sunt de ajuns, pierdeți'
+    ],
+    fil: [
+      'Ilipat ang buong salansan ng mga disc mula sa pinakakaliwang peg patungo sa pinakakanan',
+      'Hindi puwedeng mapatungan ng malaking disc ang maliit, at isa-isa lamang ang paggalaw',
+      'Matapos ang paglilipat para makapasa; kapag hindi sapat ang 40 hakbang, matatalo ka'
     ]
   },
   'tower_of_london': {
@@ -36164,6 +39744,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Přesouvejte vždy jednu kouli a větší koule nesmí ležet na menší',
       'Uspořádejte tři koule tak, aby odpovídaly cíli',
       'Projdete, když uspořádání odpovídá cíli; prohráváte, pokud překročíte minimální počet tahů + 5'
+    ],
+    ro: [
+      'Se mută câte o bilă o dată, iar o bilă mare nu are voie să stea peste una mică',
+      'Aranjați cele trei bile astfel încât să arate ca ținta',
+      'Potriviți aranjamentul pentru a trece; dacă depășiți „numărul minim de mutări + 5”, pierdeți'
+    ],
+    fil: [
+      'Isang bola ang igagalaw bawat pagkakataon, at hindi puwedeng mapatungan ng malaking bola ang maliit',
+      'Ayusin ang tatlong bola para tumugma sa target',
+      'Tumugma para makapasa; kapag lumampas sa “pinakamababang bilang ng galaw + 5”, matatalo ka'
     ]
   },
   'trace_path': {
@@ -36272,6 +39862,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve se rozsvítí trasa, poté zhasne',
       'Začněte od 🚩 a klepejte trasu políčko po políčku podle původní cesty; chybné klepnutí přeruší čáru a začínáte znovu',
       'Obkreslete všechny 3 trasy a projdete; čtyři přerušení a prohráváte'
+    ],
+    ro: [
+      'Mai întâi priviți o dată traseul care se aprinde, apoi acesta se stinge',
+      'Pornind de la 🚩, atingeți traseul celulă cu celulă în ordinea inițială; o atingere greșită rupe linia și o ia de la capăt',
+      'Trasați toate cele 3 trasee pentru a trece; patru rupturi și pierdeți'
+    ],
+    fil: [
+      'Panoorin munang luminaw nang isang beses ang ruta, pagkatapos ay mamatay ito',
+      'Mula sa 🚩, i-tap muli ang ruta nang paisa-isang kahon; kapag mali ang tap, mapuputol ang linya at magsisimula ulit',
+      'Guhitin ang lahat ng 3 ruta para makapasa; apat na pagkakaputol at matatalo ka'
     ]
   },
   'action_sequence_recall': {
@@ -36376,6 +39976,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce robot postupně provede několik pohybů',
       'Sledujte pořadí a poté klepejte stejné pohyby ve stejném pořadí',
       'Projdete, když zvládnete stanovený počet kol této úrovně (4 / 6 / 8 kol); tři chyby a prohráváte'
+    ],
+    ro: [
+      'Pe ecran, un robot face pe rând câteva acțiuni',
+      'Urmăriți ordinea, apoi atingeți aceleași acțiuni în aceeași ordine',
+      'Treceți toate rundele din nivel (4 / 6 / 8 runde, în funcție de dificultate); trei greșeli și pierdeți'
+    ],
+    fil: [
+      'May gumagawang robot ng ilang aksyon nang sunod-sunod sa screen',
+      'Panoorin ang pagkakasunod-sunod, pagkatapos ay i-tap muli ang mga aksyong iyon sa parehong ayos',
+      'Tapusin ang bilang ng round sa antas (4 / 6 / 8 na round ayon sa hirap); tatlong mali at matatalo ka'
     ]
   },
   'binary_matrix_rank_all': {
@@ -36480,6 +40090,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Matice 6×6 složená z nul a jedniček',
       'Klepnutím na řádek ho označíte, klepnutím na druhý řádek do něj pomocí XOR přičtete první (hodnost se nezmění; opětovným klepnutím na tytéž dva řádky se stav obnoví)',
       'Tímto způsobem spočítejte hodnost matice nad GF(2); zodpovězte správně alespoň 4 z 6 a projdete'
+    ],
+    ro: [
+      'O matrice 6×6 de 0 și 1',
+      'Atingeți un rând pentru a-l selecta, apoi alt rând pentru a face XOR al acestuia cu primul (rangul rămâne neschimbat; aceleași două rânduri atinse din nou revin la starea inițială)',
+      'Folosiți metoda pentru a calcula rangul matricei modulo 2; răspundeți corect la cel puțin 4 din 6 pentru a trece'
+    ],
+    fil: [
+      'Isang 6×6 na matrix ng 0 at 1',
+      'I-tap ang isang row para piliin, tapos ang isa pang row para i-XOR ito sa nauna (hindi nagbabago ang rank; i-tap muli ang parehong dalawang row para maibalik)',
+      'Gamitin ito para makuha ang rank ng matrix sa mod 2; tama ang hindi bababa sa 4 sa 6 para makapasa'
     ]
   },
   'block_stacking_physics': {
@@ -36584,6 +40204,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tři sloupce, každý s vlastní vnitřní šířkou a výškovým limitem',
       'Kvádr se vejde jen tam, kde jeho šířka přesně odpovídá vnitřní šířce sloupce – žádné přečnívající okraje',
       'Projdete, když umístíte všechny kvádry ze seznamu; pokud se některý sloupec přeplní a převrhne, prohráváte'
+    ],
+    ro: [
+      'Trei coloane, fiecare cu lățimea interioară și înălțimea maximă proprii',
+      'Un bloc poate intra doar dacă lățimea lui este exact egală cu lățimea interioară a coloanei — nu are voie să stea în afară, pe margine',
+      'Așezați toate blocurile de pe listă pentru a trece; dacă o coloană se supraîncarcă și se prăbușește, pierdeți'
+    ],
+    fil: [
+      'Tatlong kolumna, bawat isa ay may sariling panloob na lapad at limitasyon sa taas',
+      'Maaari lamang pumasok ang bloke kapag eksaktong kapareho ang lapad nito sa panloob na lapad ng kolumna — bawal ang nakausli sa gilid',
+      'Ilagay ang lahat ng bloke sa listahan para makapasa; kapag na-sobrahan ang isang kolumna at gumuho, matatalo ka'
     ]
   },
   'chain_reaction': {
@@ -36688,6 +40318,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Každé políčko má svou kapacitu (rovnou počtu jeho sousedů)',
       'Klepnutí přidá do políčka jeden světelný bod; jakmile překročí kapacitu, vybouchne – políčko se vyprázdní a každý ze čtyř sousedů získá +1, což se může řetězově šířit',
       'Projdete, když jediné klepnutí způsobí výbuch všech políček na desce; když vám dojdou tahy, prohráváte'
+    ],
+    ro: [
+      'Fiecare celulă de pe tablă are propria capacitate (egală cu numărul ei de vecini)',
+      'O atingere adaugă un punct de lumină în celulă; când depășește capacitatea, „explodează” — celula se golește, cei patru vecini primesc câte +1, iar reacția poate continua în lanț',
+      'Treceți dacă dintr-o singură atingere faceți să explodeze toate celulele tablei; dacă mutările se termină, pierdeți'
+    ],
+    fil: [
+      'Ang bawat kahon sa board ay may sariling kapasidad (katumbas ng bilang ng kanilang kapitbahay)',
+      'May idadagdag na isang liwanag na tuldok sa kahon sa bawat tap; kapag lumampas sa kapasidad ay “sumasabog” ito — mabubura ang kahon at +1 sa apat na kapitbahay, at maaaring magsunod-sunod',
+      'Makapasa sa isang tap na nagpapasabog sa lahat ng kahon ng board; kapag naubos ang galaw, matatalo ka'
     ]
   },
   'color_match': {
@@ -36792,6 +40432,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Barevná deska 5×5',
       'Pokud má klepnuté políčko souseda stejné barvy, celá souvislá plocha této barvy zmizí',
       'Po vymazání se zbytek sesune dolů, prázdné sloupce se posunou doleva a shora přibudou nové barvy; projdete, když v rámci počtu tahů dosáhnete cílového skóre'
+    ],
+    ro: [
+      'O tablă colorată de 5×5',
+      'Dacă celula atinsă are un vecin de aceeași culoare, toată zona conectată de aceeași culoare se elimină împreună',
+      'După eliminare, piesele cad, coloanele goale se deplasează la stânga și sus apar culori noi; atingeți scorul țintă în limita mutărilor pentru a trece'
+    ],
+    fil: [
+      'Isang 5×5 na board ng mga kulay',
+      'Kapag ang tinap na kahon ay may katabing kaparehong kulay, buong magkakadugtong na pangkat na iyon ang sabay na mawawala',
+      'Pagkatapos, babagsak ang natira, lilipat pakaliwa ang mga bakanteng kolumna at may bagong kulay sa itaas; maabot ang target na puntos sa loob ng limitasyon ng galaw para makapasa'
     ]
   },
   'complex_folding_nets': {
@@ -36896,6 +40546,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Proužek papíru se postupně překládá podle vyznačených čar (přeložení může být uprostřed nebo ve čtvrtině)',
       'Každé přeložení zdvojnásobí počet vrstev papíru',
       'Určete, kolik vrstev je v označeném místě; počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
+    ],
+    ro: [
+      'O fâșie de hârtie este îndoită succesiv de-a lungul liniilor marcate (pliurile pot fi la mijloc sau la un sfert)',
+      'Fiecare îndoitură suprapune straturile de hârtie',
+      'Se întreabă câte straturi sunt suprapuse în punctul marcat; numărul de întrebări și pragul de trecere variază după dificultate (aproximativ 70%)'
+    ],
+    fil: [
+      'Isang piraso ng papel ang tinutupi nang sunod-sunod sa mga markadong linya (ang tupi ay maaaring sa gitna o sa quarter)',
+      'Bawat tupi ay nagpapatong-patong sa mga layer ng papel',
+      'Itatanong kung ilang layer ang nakapatong sa markadong punto; nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
     ]
   },
   'counting_sheep': {
@@ -36999,6 +40659,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vlci v ovčí kůži se vetřeli mezi ovce: jedna ovce 🐑 zabírá 1 políčko, jeden vlk 🐺 zabírá 2 políčka',
       'Typ otázky 1 podle políček: kolik políček je celkem obsazeno; typ otázky 2 podle jedinců: kolik je skutečných ovcí',
       'Střední: zodpovězte správně alespoň 7 z 10 a projdete; počet otázek a hranice pro úspěch závisí na obtížnosti'
+    ],
+    ro: [
+      'Lupii s-au strecurat printre oi îmbrăcați în piele de oaie: o oaie 🐑 ocupă 1 celulă, un lup 🐺 ocupă 2 celule',
+      'Tipul 1 de întrebare „după celule”: câte celule sunt ocupate în total; tipul 2 „după număr”: câte oi adevărate sunt',
+      'Nivel Normal: răspundeți corect la cel puțin 7 din 10 întrebări pentru a trece; numărul de întrebări și pragul de trecere variază după dificultate'
+    ],
+    fil: [
+      'May mga lobong nagtatago sa mga tupa: ang bawat tupa 🐑 ay kumukuha ng 1 kahon, ang bawat lobo 🐺 ay 2 kahon',
+      'Uri 1 “ayon sa kahon”: ilan ang lahat ng kahon na nasakop; Uri 2 “ayon sa bilang”: ilan ang tunay na tupa',
+      'Normal: tama ang hindi bababa sa 7 sa 10 para makapasa; nagbabago ang bilang ng tanong at pass line ayon sa hirap'
     ]
   },
   'cross_section_slice': {
@@ -37103,6 +40773,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hromada kostek 5×5×5, z níž je nakreslen jen půdorys vrstvy h (černá políčka obsahují kostky, šedá jsou prázdná)',
       'Z tohoto půdorysu odvoďte, kolik kostek je v této vrstvě celkem',
       'Střední: zodpovězte správně alespoň 6 z 8 a projdete; počet otázek a hranice pro úspěch závisí na obtížnosti'
+    ],
+    ro: [
+      'Un morman de cuburi de 5×5×5, cu doar stratul h desenat ca plan (celulele negre au cuburi, cele gri sunt goale)',
+      'Folosind acest plan, deduceți câte cuburi sunt în total pe acest strat',
+      'Nivel Normal: răspundeți corect la cel puțin 6 din 8 întrebări pentru a trece; numărul de întrebări și pragul de trecere variază după dificultate'
+    ],
+    fil: [
+      'Isang 5×5×5 na salansan ng bloke, kung saan ang layer h lamang ang nakaguhit na plan view (may bloke ang itim na kahon, walang laman ang abo)',
+      'Mula sa planong ito, tukuyin kung ilan ang bloke sa layer na ito',
+      'Normal: tama ang hindi bababa sa 6 sa 8 para makapasa; nagbabago ang bilang ng tanong at pass line ayon sa hirap'
     ]
   },
   'cryptogram_all': {
@@ -37207,6 +40887,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Text zašifrovaný Caesarovou šifrou – každé písmeno je posunuto o k míst',
       'Z klíče je odhaleno jen několik písmen, zbytek musíte odvodit ze čtyř kandidátních slov',
       'Odvoďte původní slovo; počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
+    ],
+    ro: [
+      'Un text cifrat cu cifrul Caesar — fiecare literă a fost deplasată cu k poziții',
+      'Din cheie se arată doar câteva litere, restul se deduce din patru cuvinte candidate',
+      'Deduceți cuvântul original; numărul de întrebări și pragul de trecere variază după dificultate (aproximativ 70% răspunsuri corecte pentru a trece)'
+    ],
+    fil: [
+      'Isang ciphertext na Caesar-shifted kung saan ang bawat titik ay inilipat ng k na puwesto',
+      'Ilang titik lamang ng key ang ibinubunyag, ang iba ay mahuhulaan mula sa apat na kandidatong salita',
+      'Tukuyin ang orihinal na salita; nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
     ]
   },
   'directions_recall': {
@@ -37311,6 +41001,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Řada šipek se postupně objeví na obrazovce',
       'Klepejte je zpět v původním pořadí podle paměti',
       'Celkem 5 kol, délka roste ze 3 na 7; chybné klepnutí zkazí dané kolo a automaticky postoupíte dál (přehrání nic nestojí)'
+    ],
+    ro: [
+      'Un șir de săgeți se aprind pe rând',
+      'Din memorie, atingeți-le înapoi în ordinea inițială',
+      '5 runde în total, lungimea crește de la 3 la 7; o atingere greșită pierde runda și trece automat la următoarea (reluările nu costă puncte)'
+    ],
+    fil: [
+      'Isang serye ng mga arrow ang sumisilay nang sunod-sunod',
+      'Mula sa memorya, i-tap muli ang mga ito sa orihinal na pagkakasunod-sunod',
+      '5 round sa kabuuan, lumalaki mula 3 hanggang 7; ang maling tap ay nabigo sa round na iyon at awtomatikong umuusad sa susunod (walang bawas sa replay)'
     ]
   },
   'distractor_matrix': {
@@ -37415,6 +41115,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V matici symbolů 4×4 jsou promíchány dva druhy symbolů',
       'V časovém limitu spočítejte, kolik je symbolů cílového druhu',
       'Rušivých prvků postupně přibývá; počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
+    ],
+    ro: [
+      'Într-o matrice de simboluri de 4×4 sunt amestecate două feluri de simboluri',
+      'Numărați câte simboluri de tipul țintă sunt, în timpul limită',
+      'Distractorii devin tot mai mulți; numărul de întrebări și pragul de trecere variază după dificultate (aproximativ 70%)'
+    ],
+    fil: [
+      'May dalawang uri ng simbolo na pinaghalo sa 4×4 na matrix',
+      'Bilangin kung ilan ang target na uri sa loob ng takdang oras',
+      'Dumarami ang mga distractor; nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
     ]
   },
   'einstein_riddle': {
@@ -37519,6 +41229,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tři domy v řadě a tři mazlíčci, hádanka dává několik vodítek',
       'Všechna vodítka dohromady vedou k jedinému možnému řešení',
       'Klepnutím na políčko přepínáte mazlíčka cyklicky (🐱🐟🐦, bez opakování); projdete, když všechna tři vyplníte správně'
+    ],
+    ro: [
+      'Trei case înșiruite, trei tipuri de animale de companie, iar enunțul dă câteva indicii',
+      'Toate indiciile la un loc permit o singură soluție',
+      'Atingeți o celulă pentru a comuta ciclic animalul (🐱🐟🐦, fără repetări); completați corect toate cele trei pentru a trece'
+    ],
+    fil: [
+      'Tatlong bahay na magkakasunod, tatlong alagang hayop, at may ilang clue',
+      'Kapag pinagsama ang lahat ng clue, iisa lamang ang posibleng sagot',
+      'I-tap ang kahon para paikot na magpalit ng alaga (🐱🐟🐦, bawal magulit); punan nang tama ang lahat ng tatlo para makapasa'
     ]
   },
   'fact_binder': {
@@ -37623,6 +41343,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V levém sloupci je 5 faktů, v pravém 5 odpovědí (promíchaných)',
       'Klepněte na jedno z každé strany a vytvoříte dvojici; správná dvojice zezelená',
       'Projdete, když spojíte všech 5 dvojic; tři chyby a prohráváte'
+    ],
+    ro: [
+      'Cinci fapte în coloana stângă, cinci răspunsuri în dreapta (amestecate)',
+      'Atingeți câte unul în stânga și în dreapta pentru a face o potrivire; potrivirea corectă devine verde',
+      'Potriviți toate cele 5 perechi pentru a trece; la 3 greșeli pierdeți'
+    ],
+    fil: [
+      'Limang fact sa kaliwang kolumna, limang sagot sa kanan (hinalo-halo)',
+      'I-tap ang isa sa bawat panig para magtambal; ang tamang tambal ay nagiging berde',
+      'Itambal ang lahat ng 5 pares para makapasa; tatlong mali at matatalo ka'
     ]
   },
   'gear_train_direction': {
@@ -37727,6 +41457,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Řada ozubených kol spojených za sebou',
       'U každého spojení zkontrolujte, zda jde o přímý záběr (opačný směr) nebo řemen (stejný směr)',
       'Postupně po řetězu odvoďte směr otáčení posledního kola; projdete, když zvládnete všechny otázky této úrovně (Střední: 8), a prohráváte po třech chybných odpovědích'
+    ],
+    ro: [
+      'Un șir de roți dințate legate cap la cap',
+      'Uitați-vă la fiecare legătură dacă este angrenaj (sens invers) sau curea (același sens)',
+      'Raționați pas cu pas pentru a stabili sensul ultimei roți; treceți toate întrebările din nivel (8 la Normal) pentru a câștiga, iar la 3 răspunsuri greșite pierdeți'
+    ],
+    fil: [
+      'Isang serye ng mga gear na magkakadugtong ang dulo',
+      'Tingnan ang bawat koneksyon kung nagkakabit (kabaligtaran) o may belt (pareho)',
+      'Mag-isip nang paunti-unti hanggang sa huling gear para matukoy ang ikot nito; tapusin ang lahat ng tanong sa antas (8 sa Normal) para makapasa, tatlong maling sagot at matatalo ka'
     ]
   },
   'geometric_vision': {
@@ -37831,6 +41571,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dva obrazce A a B, každý složený z některých políček mřížky z 12 políček',
       'Porovnejte, který z nich zabírá více políček',
       'Počet otázek závisí na obtížnosti (Střední: 10); projdete, když zvládnete všechny, a prohráváte po třech chybných odpovědích'
+    ],
+    ro: [
+      'Două figuri A și B, fiecare formată din câteva dintre cele 12 celule mici',
+      'Comparați care dintre ele ocupă mai multe celule',
+      'Numărul de întrebări variază după dificultate (10 la Normal); treceți toate întrebările pentru a câștiga, iar la 3 răspunsuri greșite pierdeți'
+    ],
+    fil: [
+      'Dalawang hugis A at B, bawat isa ay binubuo ng ilan sa 12 maliliit na kahon',
+      'Ihambing kung alin ang sumasakop ng mas maraming kahon',
+      'Nagbabago ang bilang ng tanong ayon sa hirap (10 sa Normal); tapusin lahat para manalo, tatlong maling sagot at matatalo ka'
     ]
   },
   'graph_coordinate_plot': {
@@ -37935,6 +41685,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mřížka je plátno 5×5',
       'Klepejte na políčka v zadaném pořadí souřadnic',
       'Když všech 8 bodů postupně rozsvítíte, vznikne kosočtverec; projdete, když je všechny zakreslíte, a prohráváte po třech chybných klepnutích'
+    ],
+    ro: [
+      'Grila este o pânză de 5×5',
+      'Atingeți celulele în ordinea coordonatelor date',
+      'Toate cele 8 puncte aprinse în ordine formează un romb; punctați-le pe toate pentru a trece, iar la 3 atingeri greșite pierdeți'
+    ],
+    fil: [
+      'Ang grid ay isang 5×5 na canvas',
+      'I-tap ang mga kahon ayon sa ibinigay na pagkakasunod-sunod ng coordinate',
+      'Kapag lahat ng 8 ay niliwanag nang sunod-sunod, mabubuo ang isang diyamante; i-plot lahat para makapasa, tatlong maling tap at matatalo ka'
     ]
   },
   'gravity_sort': {
@@ -38039,6 +41799,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepněte na sloupec a celý sloupec se působením gravitace sesune',
       'Dlaždice stejné barvy, které se setkají, zmizí',
       'Projdete, když vyčistíte desku do 22 tahů'
+    ],
+    ro: [
+      'Atingeți o coloană și toată coloana se prăbușește sub gravitație',
+      'Culorile identice care ajung alăturate se elimină',
+      'Goliți tabla în 22 de mutări pentru a trece'
+    ],
+    fil: [
+      'I-tap ang isang kolumna at babagsak ito nang buo dahil sa gravity',
+      'Ang magkaparehong kulay na magkakatabi ay nabubura',
+      'Linisan ang board sa loob ng 22 galaw para makapasa'
     ]
   },
   'logical_syllogisms': {
@@ -38143,6 +41913,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Jsou zadány dva předpoklady a závěr',
       'Rozhodněte, zda úvaha obstojí – zda závěr skutečně vyplývá z předpokladů',
       'Počet otázek závisí na obtížnosti (Střední: 6); projdete, když zhruba sedm z deseti odpovědí je správných'
+    ],
+    ro: [
+      'Se dau două premise și o concluzie',
+      'Stabiliți dacă raționamentul este valid (dacă concluzia chiar decurge din premise)',
+      'Numărul de întrebări variază după dificultate (6 la Normal); vă trebuie aproximativ șapte răspunsuri corecte din zece pentru a trece'
+    ],
+    fil: [
+      'May ibinibigay na dalawang premisa at isang konklusyon',
+      'Tukuyin kung matibay ang pangangatwiran (kung tunay na sumusunod ang konklusyon sa mga premisa)',
+      'Nagbabago ang bilang ng tanong ayon sa hirap (6 sa Normal); kailangan ng mga pitong tamang sagot sa sampu para makapasa'
     ]
   },
   'maze_nav_3d': {
@@ -38247,6 +42027,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Trojrozměrné bludiště 5×5×3',
       'Pohybujte se ve vodorovné rovině šipkovými klávesami a přepínejte patra tlačítky ↑↓',
       'Projdete, když dojdete ze startu do cíle; čím méně kroků, tím vyšší skóre'
+    ],
+    ro: [
+      'Un labirint tridimensional de 5×5×3',
+      'Folosiți tastele de direcție pentru a vă mișca pe plan orizontal și butoanele ↑↓ pentru a schimba etajul',
+      'Mergeți de la start la sosire pentru a trece; cu cât sunt mai puțini pași, cu atât scorul e mai mare'
+    ],
+    fil: [
+      'Isang 5×5×3 na tatlong-dimensyonal na maze',
+      'Gamitin ang mga arrow key para gumalaw sa isang antas at ang ↑↓ na button para lumipat ng palapag',
+      'Mula sa simula hanggang sa dulo para makapasa; mas kaunti ang hakbang, mas mataas ang puntos'
     ]
   },
   'multi_track_counter': {
@@ -38351,6 +42141,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Po třech oddělených drahách neustále přibývají věci',
       'Nemůžete je počítat po jednom – sledujte všechny tři najednou a nahlaste celkový počet',
       '3 kola, v každém kole rychlost +1; projdete, když je chyba nejvýše 2'
+    ],
+    ro: [
+      'Pe trei piste, lucrurile se înmulțesc continuu',
+      'Nu le puteți număra una câte una — trebuie să urmăriți simultan toate cele trei piste și să spuneți totalul',
+      '3 runde, iar viteza crește cu +1 la fiecare rundă; treceți dacă eroarea nu depășește 2'
+    ],
+    fil: [
+      'May patuloy na dumaraming bagay sa tatlong track',
+      'Hindi mo sila mabibilang nang isa-isa — kailangang sabay na subaybayan ang tatlong linya at sabihin ang kabuuan',
+      '3 round, at +1 ang bilis bawat round; makapasa kapag hindi lalampas sa 2 ang error'
     ]
   },
   'odd_rotation': {
@@ -38455,6 +42255,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mřížka je vyplněna stejnými obrazci',
       'Právě jeden z nich je otočen o 90°, ostatní zůstávají ve stejném úhlu',
       'Střední: klepněte na otočený obrazec; zodpovězte správně alespoň 8 z 10 a projdete; počet otázek a hranice pro úspěch závisí na obtížnosti'
+    ],
+    ro: [
+      'O grilă este plină cu figuri identice',
+      'Doar una dintre ele este rotită cu 90°, restul stau la același unghi',
+      'Nivel Normal: atingeți figura rotită; răspundeți corect la cel puțin 8 din 10 întrebări pentru a trece; numărul de întrebări și pragul de trecere variază după dificultate'
+    ],
+    fil: [
+      'Isang grid ang punung-puno ng magkakaparehong hugis',
+      'Iisa lamang sa mga ito ang naiikot ng 90°, habang ang iba ay nasa parehong anggulo',
+      'Normal: i-tap ang naiikot; tama ang hindi bababa sa 8 sa 10 para makapasa; nagbabago ang bilang ng tanong at pass line ayon sa hirap'
     ]
   },
   'path_recall': {
@@ -38559,6 +42369,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Políčka se postupně rozsvěcují a tvoří cestu',
       'Poté, co se podíváte, klepejte tuto cestu zpět ve stejném pořadí',
       'Projdete, když zvládnete 6 kol v řadě (cesta roste ze 3 políček na 8); jedno chybné políčko a prohráváte'
+    ],
+    ro: [
+      'Celulele se aprind pe rând, formând o potecă',
+      'După ce ați văzut-o, atingeți poteca în aceeași ordine',
+      'Treceți 6 runde consecutive (poteca crește de la 3 celule la 8) pentru a câștiga; o singură celulă greșită și pierdeți'
+    ],
+    fil: [
+      'Nag-iilaw ang mga kahon nang sunod-sunod, na bumubuo ng isang landas',
+      'Pagkatapos mong makita, i-tap muli ang landas na iyon sa parehong pagkakasunod-sunod',
+      'Makapasa sa 6 na magkakasunod na round (lumalaki ang landas mula 3 kahon hanggang 8) para manalo; isang maling kahon at matatalo ka'
     ]
   },
   'perspective_shift_view': {
@@ -38663,6 +42483,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Je zadán pohled shora a směr pozorování',
       'Vyberte uspořádání, které byste viděli při pohledu z této strany',
       'Počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
+    ],
+    ro: [
+      'Se dă o vedere de sus și o direcție de observare',
+      'Alegeți aranjamentul pe care l-ați vedea „privind din acea parte”',
+      'Numărul de întrebări și pragul de trecere variază după dificultate (aproximativ 70% răspunsuri corecte pentru a trece)'
+    ],
+    fil: [
+      'May ibinibigay na top-down view at isang direksyon ng pagtingin',
+      'Piliin ang kaayusan na makikita mo “mula sa panig na iyon”',
+      'Nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
     ]
   },
   'room_inspector': {
@@ -38767,6 +42597,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce jsou dva pokoje, jeden nahoře a jeden dole',
       'Spodní pokoj má 3 předměty uspořádané jinak než horní',
       'Projdete, když najdete všechny 3; tři chybná klepnutí nebo překročení časového limitu (který závisí na obtížnosti) znamená prohru'
+    ],
+    ro: [
+      'Pe ecran sunt două camere, una sus și una jos',
+      'Camera de jos are 3 obiecte așezate diferit față de cea de sus',
+      'Găsiți toate cele 3 pentru a trece; 3 atingeri greșite sau depășirea timpului limită (care variază după dificultate) și pierdeți'
+    ],
+    fil: [
+      'May dalawang silid sa screen, isa sa itaas at isa sa ibaba',
+      'May 3 bagay na naiiba ang ayos sa ibabang silid kumpara sa itaas',
+      'Hanapin ang lahat ng 3 para makapasa; tatlong maling tap o lumampas sa limitasyon ng oras (na ayon sa hirap) at matatalo ka'
     ]
   },
   'rotating_maze': {
@@ -38871,6 +42711,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Bludiště 7×7 – ale každé 2 kroky se celé bludiště otočí o 90° po směru hodinových ručiček',
       'Cesta, kterou jste si právě zapamatovali, se vám tedy pod nohama otočí jinam',
       'Dojděte k východu 🏁 a projdete; když vám dojdou kroky, prohráváte'
+    ],
+    ro: [
+      'Un labirint de 7×7, dar la fiecare 2 pași întregul labirint se rotește cu 90° în sensul acelor de ceasornic',
+      'Așa că traseul pe care tocmai l-ați memorat se învârte sub picioare',
+      'Ajungeți la ieșirea 🏁 pentru a trece; dacă pașii se termină, pierdeți'
+    ],
+    fil: [
+      'Isang 7×7 na maze, pero bawat 2 hakbang ay umiikot ang buong maze ng 90° pakanan',
+      'Kaya ang rutang kabibisado mo lang ay umiikot papalayo sa ilalim mo',
+      'Maabot ang 🏁 na labasan para makapasa; kapag naubos ang hakbang, matatalo ka'
     ]
   },
   'silhouette_match_ortho': {
@@ -38975,6 +42825,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tři vrstvy 3×3 políček jsou naskládány na sebe',
       'Jakou siluetu dostanete při pohledu přímo shora (ortogonální průmět)? Políčko se počítá, pokud v něm v některé vrstvě je kostka',
       'Počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
+    ],
+    ro: [
+      'Trei straturi de 3×3 cuburi sunt suprapuse',
+      'Ce siluetă obțineți privind drept de sus (proiecție ortogonală)? O celulă contează dacă are cub în oricare strat',
+      'Numărul de întrebări și pragul de trecere variază după dificultate (aproximativ 70% răspunsuri corecte pentru a trece)'
+    ],
+    fil: [
+      'Tatlong 3×3 na layer ng bloke ang nakapatong',
+      'Anong silweta ang makukuha kapag tumingin nang diretso mula sa itaas (orthographic projection)? Itinuturing na may bloke ang kahon kapag may laman ito sa kahit anong layer',
+      'Nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
     ]
   },
   'simon_command': {
@@ -39079,6 +42939,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Na obrazovce se postupně objevují pokyny',
       'Poslechněte jen ty, které začínají slovy Simon říká; pokud tato věta chybí, musíte klepnout na Nedělám nic ✋',
       'Každá úloha má limit 2,2 sekundy; počet potřebný k úspěchu závisí na obtížnosti (zhruba 70 %) a tři chyby znamenají prohru'
+    ],
+    ro: [
+      'Pe ecran apar instrucțiuni una după alta',
+      'Executați doar cele care încep cu „Simon spune”; dacă fraza lipsește, trebuie să atingeți „Nu face nimic ✋”',
+      'Fiecare întrebare are un timp limită de 2,2 secunde; numărul de întrebări de trecut variază după dificultate (aproximativ 70%), iar la 3 greșeli pierdeți'
+    ],
+    fil: [
+      'May mga utos na lumalabas nang sunod-sunod sa screen',
+      'Sundin lamang ang mga nagsisimula sa “Sabi ni Simon”; kapag wala ito, kailangang pindutin ang “Huwag gumawa ✋”',
+      'May 2.2 segundong limitasyon ang bawat tanong; ang bilang na dapat mapasa ay ayon sa hirap (mga 70%), tatlong mali at matatalo ka'
     ]
   },
   'simon_sequence': {
@@ -39183,6 +43053,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Šest očíslovaných políček se postupně rozsvítí',
       'Klepejte je zpět v pořadí, v jakém se rozsvítila',
       'Každé kolo prodlouží sekvenci o jeden krok; projdete, když délka dosáhne 8, a prohráváte po jediném chybném klepnutí'
+    ],
+    ro: [
+      '6 celule numerotate se aprind pe rând',
+      'Atingeți-le înapoi în ordinea în care s-au aprins',
+      'La fiecare rundă seria crește cu o poziție; ajungeți la lungimea 8 pentru a trece, iar o atingere greșită vă face să pierdeți'
+    ],
+    fil: [
+      'Anim na may numerong kahon ang nagsisilay nang sunod-sunod',
+      'I-tap muli ang mga ito ayon sa pagkakasunod-sunod ng pag-ilaw',
+      'Bawat round ay dumadagdag ng isang hakbang sa sequence; umabot sa haba na 8 para makapasa, isang maling tap at matatalo ka'
     ]
   },
   'source_monitoring': {
@@ -39287,6 +43167,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve si zapamatujte, kdo řekl kterou z 5 zpráv (limit 8 sekund)',
       'Poté se zprávy zobrazují jednu po druhé a ptá se, kdo ji řekl',
       'Počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
+    ],
+    ro: [
+      'Mai întâi memorați cine a spus fiecare dintre cele 5 mesaje (timp limită 8 secunde)',
+      'Apoi apar mesajele pe rând și vi se cere „cine a spus asta?”',
+      'Numărul de întrebări și pragul de trecere variază după dificultate (aproximativ 70% răspunsuri corecte pentru a trece)'
+    ],
+    fil: [
+      'Kabisaduhin muna kung sino ang nagsabi sa bawat isa sa 5 mensahe (8 segundong limitasyon)',
+      'Pagkatapos, lalabas ang mga mensahe nang isa-isa at itatanong kung sino ang nagsabi nito',
+      'Nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
     ]
   },
   'sternberg_task': {
@@ -39391,6 +43281,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Nejprve si zapamatujte sadu 4 ovoce',
       'Poté se objeví zkušební ovoce – rozhodněte, zda bylo v sadě, kterou jste si zapamatovali',
       'Střední: zodpovězte správně alespoň 7 z 10 (rychlejší odpověď dává vyšší skóre); počet otázek a hranice pro úspěch závisí na obtížnosti'
+    ],
+    ro: [
+      'Mai întâi memorați un set de 4 fructe',
+      'Apoi vedeți un fruct-sondă și decideți dacă face parte din setul memorat',
+      'Nivel Normal: răspundeți corect la cel puțin 7 din 10 încercări pentru a trece (mai rapid = punctaj mai mare); numărul de întrebări și pragul de trecere variază după dificultate'
+    ],
+    fil: [
+      'Kabisaduhin muna ang isang set ng 4 na prutas',
+      'Pagkatapos ay may lalabas na probe na prutas — tukuyin kung kabilang ito sa set na kabisado mo',
+      'Normal: tama ang hindi bababa sa 7 sa 10 para makapasa (mas mabilis, mas mataas ang puntos); nagbabago ang bilang ng tanong at pass line ayon sa hirap'
     ]
   },
   'symmetry_span': {
@@ -39495,6 +43395,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vzor souměrný zleva doprava',
       'Nejprve si zapamatujte 4 rozsvícená políčka a poté je podle paměti obnovte',
       'Projdete, když správně obnovíte alespoň 4 z 6'
+    ],
+    ro: [
+      'Un model simetric stânga-dreapta',
+      'Memorați mai întâi cele 4 celule aprinse, apoi refaceți-le din memorie',
+      'Refaceți corect cel puțin 4 din 6 pentru a trece'
+    ],
+    fil: [
+      'Isang disenyong simetriko sa kaliwa at kanan',
+      'Tandaan muna ang 4 na niliwanag na kahon, pagkatapos ay ibalik ang mga ito mula sa memorya',
+      'Tama ang pagbalik sa hindi bababa sa 4 sa 6 para makapasa'
     ]
   },
   'temporal_order': {
@@ -39599,6 +43509,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '4 události se zobrazí v nesprávném pořadí',
       'Klepejte na ně v pořadí, v jakém se staly',
       'Počet otázek a hranice pro úspěch závisí na obtížnosti (zhruba 70 %)'
+    ],
+    ro: [
+      '4 evenimente sunt amestecate',
+      'Atingeți-le pe rând, în ordinea în care s-au întâmplat',
+      'Numărul de întrebări și pragul de trecere variază după dificultate (aproximativ 70% răspunsuri corecte pentru a trece)'
+    ],
+    fil: [
+      '4 na pangyayari ang hinalo-halo',
+      'I-tap ang mga ito nang sunod-sunod ayon sa pagkakasunod-sunod ng pagaganap',
+      'Nagbabago ang bilang ng tanong at pass line ayon sa hirap (mga 70%)'
     ]
   },
   'temporal_order_judgment': {
@@ -39703,6 +43623,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Vlevo a vpravo se postupně rozsvítí vždy jeden obrazec',
       'Určete, který se objevil dřív',
       'Střední: zodpovězte správně alespoň 7 z 10 (rychlejší odpověď dává vyšší skóre); počet otázek a hranice pro úspěch závisí na obtížnosti'
+    ],
+    ro: [
+      'Pe rând, se aprinde câte o figură în stânga și în dreapta',
+      'Stabiliți care a apărut prima',
+      'Nivel Normal: răspundeți corect la cel puțin 7 din 10 încercări pentru a trece (mai rapid = punctaj mai mare); numărul de întrebări și pragul de trecere variază după dificultate'
+    ],
+    fil: [
+      'May nagsisilay na hugis sa kaliwa at isa pa sa kanan, isa-isa',
+      'Tukuyin kung alin ang unang lumabas',
+      'Normal: tama ang hindi bababa sa 7 sa 10 para makapasa (mas mabilis, mas mataas ang puntos); nagbabago ang bilang ng tanong at pass line ayon sa hirap'
     ]
   },
   'triple_sequence': {
@@ -39807,6 +43737,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tři řady světelných bodů se každá opakují ve vlastním pevném rytmu (perioda 2 / 3 / 4)',
       'Najednou musíte uhodnout polohu dalšího taktu ve všech třech řadách',
       'Z 5 taktů uhádněte alespoň 11 správně a projdete'
+    ],
+    ro: [
+      'Trei rânduri de puncte luminoase se repetă fiecare după propriul ritm fix (perioade de 2 / 3 / 4)',
+      'Trebuie să ghiciți deodată poziția următoarei bătăi pe toate cele trei rânduri',
+      'Nimeriți cel puțin 11 poziții în cele 5 bătăi pentru a trece'
+    ],
+    fil: [
+      'Tatlong hanay ng ilaw ang paikot na umiikot sa sarili nilang takdang beat (panahong 2 / 3 / 4)',
+      'Kailangang hulaan nang sabay ang susunod na puwesto sa tatlong hanay',
+      'Makakuha ng hindi bababa sa 11 sa loob ng 5 beat para makapasa'
     ]
   },
   'triplets_logic': {
@@ -39911,6 +43851,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Úloha uvádí tři tvrzení o tom, kdo je vyšší než kdo',
       'Z těchto tří vyberte jediné smysluplné pořadí od nejvyššího po nejnižší',
       'Počet otázek závisí na obtížnosti (Střední: 6); projdete, když zhruba sedm z deseti odpovědí je správných'
+    ],
+    ro: [
+      'Problema dă trei afirmații de tipul „cine este mai înalt decât cine”',
+      'Alegeți dintre cele trei singura ordonare „de la cel mai înalt la cel mai scund” care are sens',
+      'Numărul de întrebări variază după dificultate (6 la Normal); vă trebuie aproximativ șapte răspunsuri corecte din zece pentru a trece'
+    ],
+    fil: [
+      'May ibinibigay na tatlong pahayag tungkol sa kung sino ang mas mataas kaysa kanino',
+      'Piliin sa tatlo ang tanging makatuwirang pagkakasunod-sunod “mula pinakamataas hanggang pinakamababa”',
+      'Nagbabago ang bilang ng tanong ayon sa hirap (6 sa Normal); kailangan ng mga pitong tamang sagot sa sampu para makapasa'
     ]
   },
   'visual_search_all': {
@@ -40015,6 +43965,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Mezi podobnými plody, které zaplňují celou obrazovku, je ukryto několik 🍎',
       'Klepněte na každé 🍎 a odstraňte ho; chybné klepnutí ubere 2 sekundy',
       'Počet kol závisí na obtížnosti (Střední: 3 kola); v každém kole je více cílů a čas se resetuje; projdete, když najdete všechny, ale pokud čas vyprší v kterékoli fázi, prohráváte'
+    ],
+    ro: [
+      'Printre fructele asemănătoare care umplu ecranul sunt ascunse câteva 🍎',
+      'Atingeți fiecare 🍎; o atingere greșită costă 2 secunde',
+      'Numărul de runde variază după dificultate (3 runde la Normal); la fiecare rundă țintele sunt mai multe și timpul se resetează; găsiți-le pe toate pentru a trece, iar dacă timpul expiră la oricare etapă, pierdeți'
+    ],
+    fil: [
+      'Sa buong screen na puno ng magkakatulad na prutas, may ilang nakatagong 🍎',
+      'I-tap ang bawat 🍎; ang maling tap ay may bawas na 2 segundo',
+      'Nagbabago ang bilang ng round ayon sa hirap (3 round sa Normal); bawat round ay mas maraming target at nire-reset ang oras; hanapin lahat para makapasa, ngunit kapag naubos ang oras sa alinmang bahagi, matatalo ka'
     ]
   },
   'visual_statistical_learning': {
@@ -40119,6 +44079,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Řada obrazců se objevuje jeden po druhém',
       'Určité tři z nich se vždy objevují společně za sebou',
       'Po zhlédnutí vyberte tuto trojici ze čtyř možností; projdete, když správně určíte alespoň 2 ze 3 kol'
+    ],
+    ro: [
+      'O serie de figuri se aprind una câte una',
+      'Trei dintre ele apar mereu împreună, una după alta',
+      'După ce le-ați văzut, alegeți acel grup dintre patru variante; răspundeți corect la cel puțin 2 din 3 runde pentru a trece'
+    ],
+    fil: [
+      'May nagsisilay na mga hugis nang isa-isa',
+      'May tatlo sa kanila na laging magkakasunod na lumalabas',
+      'Pagkatapos, piliin ang pangkat na iyon sa apat na pagpipilian; tama ang hindi bababa sa 2 sa 3 round para makapasa'
     ]
   },
   'wireframe_3d_rotation': {
@@ -40223,6 +44193,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V úloze je prostorový útvar složený ze 4 kostek',
       'Ze čtyř tečkovaných vzorů je pouze jeden jeho ortogonálním průmětem po otočení jiným směrem',
       'Zodpovězte správně alespoň 3 ze 4 a projdete'
+    ],
+    ro: [
+      'Problema arată o formă solidă construită din 4 cuburi',
+      'Dintre cele patru modele de puncte, doar unul este proiecția ortogonală a formei „întoarse într-o altă direcție”',
+      'Răspundeți corect la cel puțin 3 din 4 întrebări pentru a trece'
+    ],
+    fil: [
+      'May ipinapakitang solidong hugis na binubuo ng 4 na bloke',
+      'Sa apat na dot pattern, iisa lamang ang orthographic projection nito pagkatapos “paikutin sa ibang direksyon”',
+      'Tama ang hindi bababa sa 3 sa 4 para makapasa'
     ]
   },
   'checkers': {
@@ -40346,6 +44326,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Přeskočte soupeřovu figurku na prázdné políčko za ní a zajměte ji; pokud můžete skákat dál, pokračujte',
       'Když je k dispozici braní, musíte ho provést; figurka, která dojde na poslední řadu soupeře, se stane králem a může se pohybovat i vzad',
       'Vyhrajete, když soupeř nemá žádné figurky nebo žádný povolený tah'
+    ],
+    ro: [
+      'Atingeți propria piesă, apoi căsuța evidențiată — o mișcare diagonală de un pas',
+      'Săriți peste piesa adversarului și aterizați în căsuța goală din spatele ei pentru a o captura; dacă puteți sări din nou, continuați',
+      'Dacă există o captură, sunteți obligat să o faceți; ajuns la ultimul rând al adversarului, piesa devine rege, iar regele poate merge și înapoi',
+      'Câștigați când adversarul rămâne fără piese sau fără nicio mutare legală'
+    ],
+    fil: [
+      'I-tap ang sariling piyesa, tapos ang niliwanag na kahon — isang hakbang na pahilis',
+      'Lumukso sa piyesa ng kalaban papunta sa bakanteng kahon sa likod nito para makuha ito; kung makakalundag pa, magpatuloy',
+      'Kapag may pagkakataong kumain, kailangang kunin ito; pag-abot sa dulo ng kalaban ay nagiging hari ang piyesa, at maaari nang gumalaw pabalik ang hari',
+      'Panalo ka kapag wala nang piyesa ang kalaban o wala nang legal na galaw'
     ]
   },
 
@@ -40413,6 +44405,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '24 bodů, každý hráč má 15 kamenů; bílý postupuje směrem k bodu 0, černý k bodu 23',
       'V každém tahu se hází dvěma kostkami a podle každé hodnoty se udělá jeden krok; dublety dávají čtyři tahy; pokud je v cíli jediný soupeřův kámen, pošle se do středu (bar)',
       'Všech 15 kamenů musí být nejprve ve vaší domácí části, teprve potom je lze sundat z desky; kdo první sundá všech 15 kamenů, vyhrává'
+    ],
+    ro: [
+      '24 de puncte, câte 15 piese de fiecare parte; albul merge spre punctul 0, negrul spre 23',
+      'La fiecare tură se aruncă două zaruri și se mișcă câte un pas pentru fiecare zar; dubla permite patru mutări; dacă pe destinație e o singură piesă inamică, aceasta este trimisă la bara centrală',
+      'Toate cele 15 piese trebuie să intre în tabla proprie (casă) înainte de a putea ieși; cine scoate primul toate cele 15 piese câștigă'
+    ],
+    fil: [
+      '24 na punto, tig-15 piraso ang bawat panig; lumalakad ang puti patungong punto 0, ang itim patungong 23',
+      'Bawat turno ay naghahagis ng dalawang dice at gagalaw ng isang hakbang bawat dice; ang doubles ay nagbibigay ng apat na galaw; kapag may isang piraso ng kalaban sa pupuntahan, ipinapadala ito sa bar',
+      'Kailangang makapasok sa sariling home board ang lahat ng 15 piraso bago makalabas; ang unang makapaglabas ng lahat ng 15 piraso ay panalo'
     ]
   },
 
@@ -40516,6 +44518,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska 10×10, každá strana má dvě amazonky; pohybují se jako šachová dáma, vodorovně, svisle nebo šikmo na libovolnou vzdálenost, nesmí projít přes kameny ani šípy',
       'Každý tah má dva kroky: nejprve přesuňte jednu amazonku na prázdné políčko, poté z tohoto políčka vystřelte šíp na prázdné políčko; políčko, kam šíp dopadne, je trvale zablokované',
       'Hráč, který nemá žádný povolený tah, prohrává (remízy neexistují); první hraje bílý'
+    ],
+    ro: [
+      'Tablă de 10×10, fiecare parte are două „amazoane”; se mișcă precum dama la șah, pe orizontală, verticală sau diagonală orice distanță, fără a trece prin piese sau săgeți',
+      'Fiecare tură are doi pași: mai întâi mutați un amazoan pe o căsuță goală, apoi trageți o săgeată din căsuța de sosire într-o căsuță goală; căsuța în care aterizează săgeata devine blocată definitiv',
+      'Partea care nu mai are nicio mutare legală pierde (nu există egalitate); prima mutare este a albului'
+    ],
+    fil: [
+      '10×10 na board, bawat panig ay may dalawang “Amazon”; gumagalaw tulad ng reyna sa chess, pahalang, patayo, o pahilis sa kahit anong distansya, hindi makakadaan sa mga piyesa o arrow',
+      'Dalawang hakbang ang bawat turno: ilipat muna ang isang Amazon sa bakanteng kahon, pagkatapos ay magpana ng arrow mula sa pinaglapagan nito papunta sa bakanteng kahon; permanenteng nahaharangan ang kahong tinamaan ng arrow',
+      'Natatalo ang panig na walang legal na galaw (walang draw); ang puti ang unang gagalaw'
     ]
   },
   'breakthrough': {
@@ -40618,6 +44630,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska 8×8, každá strana má 16 kamenů vyplňujících její dvě řady; bílý dole, černý nahoře',
       'Krok lze udělat přímo vpřed nebo stranou (jen na prázdné políčko); pokud je šikmo vpředu soupeřův kámen, lze ho zajmout',
       'Jakmile jakýkoli kámen dosáhne poslední řady soupeře, okamžitě vyhráváte; vyhráváte i když zajmete všechny soupeřovy kameny (remízy neexistují)'
+    ],
+    ro: [
+      'Tablă de 8×8, fiecare parte are 16 piese care umplu cele două rânduri proprii; albul e jos, negrul sus',
+      'O mutare este un pas drept înainte sau un pas lateral (doar pe căsuță goală); dacă în față pe diagonală se află o piesă inamică, aceasta poate fi capturată',
+      'Orice piesă care ajunge pe ultimul rând al adversarului câștigă imediat; capturarea tuturor pieselor inamice aduce de asemenea victoria (fără egalitate)'
+    ],
+    fil: [
+      '8×8 na board, bawat panig ay may 16 na piyesang pumupuno sa kanilang dalawang row; ang puti ay nasa ibaba, ang itim sa itaas',
+      'Ang isang galaw ay isang hakbang na diretso sa harap o isang hakbang sa gilid (sa bakanteng kahon lamang); kapag may piyesa ng kalaban sa pahilis na harap, maaari itong kainin',
+      'Ang sinumang piyesang makatuntong sa dulong row ng kalaban ay agad na panalo; panalo rin kapag naubos ang lahat ng piyesa ng kalaban (walang draw)'
     ]
   },
   'konane': {
@@ -40720,6 +44742,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska 8×8 je plná střídavě černých a bílých kamenů (32 černých + 32 bílých), černý začíná; černý nejprve odebere libovolný černý kámen, poté bílý odebere bílý kámen sousedící s prázdným políčkem',
       'Poté se střídavě skáče: vlastní kámen přeskočí vodorovně nebo svisle přes sousední soupeřův kámen na prázdné políčko a přeskakovaný kámen se odebere; v jednom tahu lze skákat vícekrát za sebou',
       'Hráč, který nemá povolený skok, prohrává; pokud bílý nenajde bílý kámen sousedící s prázdným políčkem, černý okamžitě vyhrává'
+    ],
+    ro: [
+      'Tablă de 8×8 plină cu piese alternate alb-negru (32 negre + 32 albe), negrul mută primul; negrul scoate mai întâi orice piesă neagră, apoi albul scoate o piesă albă vecină cu locul gol',
+      'Apoi se sare pe rând: piesa proprie sare ortogonal peste piesa adiacentă a adversarului și aterizează pe un loc gol, iar piesa sărită este scoasă; în același tur se pot face mai multe sărituri la rând',
+      'Partea care nu mai are nicio săritură legală pierde; dacă albul nu găsește o piesă albă vecină cu un loc gol, negrul câștigă direct'
+    ],
+    fil: [
+      'Isang 8×8 na board na punô ng salit-salit na itim at puting piyesa (32 itim + 32 puti), ang itim ang maunang gagalaw; una munang aalisin ng itim ang kahit anong itim na piyesa, tapos aalisin ng puti ang isang puting piyesang katabi ng bakanteng puwesto',
+      'Pagkatapos ay salit-salit na lulukso: lulukso ang sariling piyesa nang tuwid (pataas, pababa, pakaliwa, pakanan) sa katabing piyesa ng kalaban papunta sa bakanteng kahon, at aalisin ang nalukhang piyesa; maaaring magsunod-sunod na lundag sa isang turno',
+      'Natatalo ang panig na walang legal na lundag; kapag wala mang puting piyesang katabi ng bakanteng puwesto ang puti, direktang panalo ang itim'
     ]
   },
   'tafl': {
@@ -40822,6 +44854,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska 11×11: král stojí uprostřed, 12 bílých kamenů obránce ho obklopuje a 24 černých kamenů útočníka je rozmístěno na čtyřech okrajích',
       'Všechny kameny se pohybují jako věže (vodorovně nebo svisle libovolný počet políček, nesmí skákat přes kameny); po tahu, pokud uvězníte soupeřův kámen mezi svůj kámen a další svůj kámen nebo okraj desky, je zajat (král je zajat jen tehdy, když je obklíčen ze všech čtyř stran)',
       'Obránce vyhrává, když král dojde do kteréhokoli ze čtyř rohů; útočník vyhrává, když krále zajme nebo obránci nezůstane žádný povolený tah'
+    ],
+    ro: [
+      'Tablă de 11×11: regele e în centru, apărătorii au 12 piese albe care înconjoară regele, iar atacatorii au 24 de piese negre așezate pe cele patru laturi',
+      'Toate piesele se mișcă precum turnul (orizontal sau vertical oricâte căsuțe, fără a sări peste piese); după mutare, dacă o piesă inamică este prinsă între „piesa mea + piesa mea / marginea tablei”, ea este capturată (regele este capturat doar când e înconjurat din toate patru părțile)',
+      'Apărătorul câștigă ducând regele în oricare colț; atacatorul câștigă capturând regele sau lăsând apărătorul fără nicio mutare legală'
+    ],
+    fil: [
+      '11×11 na board: ang hari ay nasa gitna, pinalilibutan ng 12 puting piyesa ng tagapagtanggol ang hari, at ang 24 na itim na piyesa ng umaatake ay nakalagay sa apat na gilid',
+      'Gumagalaw ang lahat ng piyesa tulad ng rook (pahalang o patayo sa kahit anong bilang ng kahon, hindi makakalundag sa ibang piyesa); pagkatapos gumalaw, kapag may piyesa ng kalabang naipit sa “aking piyesa + aking piyesa / gilid”, kinukuha ang piyesang iyon (kinukuha lamang ang hari kapag napalilibutan sa lahat ng apat na panig)',
+      'Panalo ang tagapagtanggol kapag naipatong ang hari sa alinmang sulok; panalo ang umaatake kapag nakuha ang hari o wala nang legal na galaw ang tagapagtanggol'
     ]
   },
   'beat_track': {
@@ -40924,6 +44966,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Čtyři dráhy, noty padají shora do rytmu; když nota dorazí k hodnoticí linii, klepněte na tlačítko příslušné dráhy',
       'Hodnocení: odchylka ≤30 pixelů je perfektní (+100), ≤60 pixelů je dobré (+60); pokud nota překročí 60 pixelů bez klepnutí, počítá se jako minutí a ztratíte 1 život',
       'Hra končí, když se spotřebují 3 životy; projdete, když chytíte všechny noty, a získáte bonusové body podle zbývajících životů; obtížnost ovlivňuje rychlost pádu a hustotu not'
+    ],
+    ro: [
+      'Patru piste, notele cad de sus în ritm; când o notă ajunge la linia de judecată, atingeți butonul pistei corespunzătoare',
+      'Judecata: abaterea ≤30 de pixeli = Perfect (+100), ≤60 de pixeli = Bun (+60); dacă trece de 60 de pixeli fără atingere, e ratată și pierdeți 1 viață',
+      'Jocul se termină când se consumă cele 3 vieți; dacă prindeți toate notele, treceți, cu puncte bonus după viețile rămase; dificultatea influențează viteza de cădere și densitatea notelor'
+    ],
+    fil: [
+      'Apat na track, ang mga nota ay nahuhulog mula sa itaas ayon sa beat; kapag umabot ang nota sa judgment line, i-tap ang button ng katumbas na track',
+      'Paghusga: ang lihis na ≤30 pixel ay Perpekto (+100), ≤60 pixel ay Maganda (+60); kapag lumampas ng 60 pixel na hindi natap, itinuturing na mintis at bawas 1 buhay',
+      'Nagtatapos ang laro kapag naubos ang 3 buhay; makapasa kapag nasalo ang lahat ng nota, na may bonus na puntos ayon sa natirang buhay; ang hirap ay nakakaapekto sa bilis ng paghulog at dami ng nota'
     ]
   },
   'kalah': {
@@ -41026,6 +45078,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska má 14 důlků: dole vašich 6 důlků (váš sklad je na pravém konci), nahoře soupeřových 6 důlků (jeho sklad je na levém konci); na začátku je v každém důlku 4 kameny a začínáte vy',
       'Vyberte jeden ze svých neprázdných důlků a rozsévejte kameny po jednom ve směru hodinových ručiček do každého důlku (přeskočte soupeřův sklad); pokud poslední kámen spadne do vašeho skladu, hrajete znovu; pokud spadne do vašeho prázdného důlku a protější důlek není prázdný, seberte oba do svého skladu',
       'Hra končí, když je všech šest důlků jedné strany prázdných; zbývající kameny jdou do příslušných skladů; vyhrává hráč s více kameny ve svém skladu (rovnost je remíza)'
+    ],
+    ro: [
+      'Tabla are 14 gropi: cele 6 gropi ale tale în partea de jos (magazia ta la capătul din dreapta), cele 6 ale adversarului în partea de sus (magazia lui la capătul din stânga); la început fiecare groapă are 4 pietre, iar tu muți primul',
+      'Alegeți una dintre gropile voastre negoale și semănați pietrele câte una, în sensul acelor de ceasornic, în fiecare groapă (sărind peste magazia adversarului); dacă ultima piatră cade în magazia voastră, mai mutați o dată; dacă cade într-o groapă goală de-a voastră și groapa opusă nu e goală, luați ambele seturi în magazia voastră',
+      'Jocul se termină când toate cele șase gropi ale unei părți sunt goale; pietrele rămase merg în magaziile fiecăruia; câștigă cel cu mai multe pietre în magazie (la egalitate, remiză)'
+    ],
+    fil: [
+      'Ang board ay may 14 na hukay: ang iyong 6 na hukay sa ibaba (nasa kanang dulo ang iyong imbakan), ang 6 na hukay ng kalaban sa itaas (nasa kaliwang dulo ang kanilang imbakan); 4 na bato bawat hukay sa simula, at ikaw ang maunang gagalaw',
+      'Pumili ng isa sa iyong walang-lamang hukay at ipamahagi ang mga bato nang isa-isa paikot sa bawat hukay (lalaktawan ang imbakan ng kalaban); kapag napunta sa iyong imbakan ang huling bato, muli kang gagalaw; kapag napunta ito sa bakanteng hukay mo at may laman ang katapat na hukay, kunin ang pareho papunta sa iyong imbakan',
+      'Nagtatapos ang laro kapag walang laman ang anim na hukay ng isang panig; ang natirang bato ay mapupunta sa imbakan ng bawat isa; panalo ang may mas maraming bato sa imbakan (tabla kapag pantay)'
     ]
   },
   'abalone': {
@@ -41128,6 +45190,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Šestiboká deska s 61 políčky; hrajete černými (dole 14 kamenů) a začínáte, počítač hraje bílými (nahoře 14 kamenů)',
       'Každý tah pohnete jednou svou figurkou (na kterékoli ze 6 sousedních políček) nebo posunete přímou řadu 2–3 svých figurek o 1 políčko vpřed po této linii; při střetu se soupeřem můžete tlačit jen tehdy, když je vašich figurek více (většina tlačí menšinu), a pokud poslední vytlačená soupeřova figurka skončí za okrajem desky, je z desky odstraněna',
       'Vyhrajete, když jako první vytlačíte 6 soupeřových figurek z desky; pokud obě strany odehrají 80 po sobě jdoucích tahů bez odstranění, hra je remíza'
+    ],
+    ro: [
+      'Tablă hexagonală cu 61 de celule; tu joci cu negru (14 piese în partea de jos) și muți primul, calculatorul joacă cu alb (14 piese în partea de sus)',
+      'La fiecare mutare mișcați una dintre piesele voastre (spre oricare dintre cele 6 celule adiacente) sau împingeți înainte cu 1 celulă, pe direcția liniei, 2–3 piese proprii aliniate; la coliziune cu adversarul, împingeți doar dacă aveți mai multe piese (majoritatea împinge minoritatea), iar dacă ultima piesă împinsă a adversarului iese de pe tablă, este scoasă',
+      'Câștigați dacă împingeți 6 piese ale adversarului în afara tablei; dacă ambele părți fac 80 de mutări consecutive fără nicio scoatere, este remiză'
+    ],
+    fil: [
+      'Hexagonal na board na may 61 na kahon; ikaw ang itim (14 na piyesa sa ibaba) at maunang gagalaw, ang kompyuter ang puti (14 na piyesa sa itaas)',
+      'Bawat galaw, ilipat ang isa sa iyong piyesa (sa alinman sa 6 na katabing kahon), o itulak pasulong nang 1 kahon ang 2–3 sariling piyesang nakahanay sa isang tuwid na linya; kapag bumangga sa kalaban, matutulak lamang kapag mas marami ang iyo (mas marami ang nakakatulak sa mas kaunti), at kapag ang huling natulak na piyesa ng kalaban ay lumampas sa gilid ng board, tinatanggal ito',
+      'Panalo ka kapag naitulak mo ang 6 na piyesa ng kalaban palabas ng board; kapag may 80 magkakasunod na galaw ng dalawang panig na walang natanggal, tabla'
     ]
   },
   'domineering': {
@@ -41230,6 +45302,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Deska 8×8; hrajete svislými dominovými kameny a začínáte (každý kryje dvě svisle sousedící políčka), počítač hraje vodorovnými kameny (každý kryje dvě vodorovně sousedící políčka)',
       'Střídavě pokládejte svůj kámen klepnutím na dvě políčka: nejprve klepněte na první políčko, poté na sousední druhé; obsazená políčka nelze použít a tah nelze přeskočit',
       'Pokud na svém tahu nemáte kam umístit žádný svislý kámen, prohráváte (remízy neexistují); pokud počítač nemá kam umístit vodorovný kámen, vyhráváte'
+    ],
+    ro: [
+      'Tablă de 8×8; tu joci cu domino verticale și muți primul (fiecare acoperă două celule alăturate vertical), calculatorul joacă cu domino orizontale (fiecare acoperă două celule alăturate orizontal)',
+      'Pe rând, atingeți două celule pentru a plasa domino-ul propriu: atingeți mai întâi prima celulă, apoi a doua celulă adiacentă; celulele deja ocupate nu mai pot fi folosite și nu se poate sări rândul',
+      'Dacă la rândul vostru nu mai aveți niciun domino vertical de plasat, pierdeți (fără egalitate); dacă nici calculatorul nu mai are domino orizontal de plasat, câștigați'
+    ],
+    fil: [
+      '8×8 na board; ikaw ang may patayong domino at maunang gagalaw (bawat isa ay sumasakop sa dalawang magkatabing kahon nang patayo), ang kompyuter ang may pahalang na domino (sumasakop sa dalawang magkatabing kahon nang pahalang)',
+      'Salit-salit na i-tap ang dalawang kahon para ilagay ang sariling domino: i-tap muna ang unang kahon, tapos ang katabing ikalawang kahon; hindi na magagamit ang occupied na kahon, at hindi maaaring laktawan ang turno',
+      'Kapag dumating ang turno mo at wala nang mapapatong na patayong domino, matatalo ka (walang tabla); kapag wala nang mapapatong na pahalang na domino ang kompyuter, panalo ka'
     ]
   },
   'chomp': {
@@ -41332,6 +45414,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Čokoláda 8×8, levý horní kousek je otrávený; začínáte vy a střídavě jíte běžné kousky',
       'Každý tah klepněte na jeden nesnězený kousek: on sám, všechny kousky napravo od něj ve stejné řadě a všechny kousky pod ním ve sloupcích od tohoto sloupce vpravo se snědí společně (zbývající tvar vždy zůstává u levého horního rohu)',
       'Kdo sní otrávený kousek, prohrává; když jste na tahu a zbývá jen otrávený kousek, prohráváte'
+    ],
+    ro: [
+      'Ciocolată pătrată de 8×8, cu bucata din stânga sus otrăvită; tu muți primul și se mănâncă pe rând bucăți normale',
+      'De fiecare dată atingeți o bucată nemâncată: ea, toate bucățile din dreapta ei de pe același rând și toate bucățile de sub ea din coloanele care nu sunt mai la stânga decât ea sunt mâncate împreună (forma rămasă rămâne mereu lipită de colțul din stânga sus)',
+      'Cine mănâncă bucata otrăvită pierde; când la rândul cuiva a rămas doar bucata otrăvită, acela pierde'
+    ],
+    fil: [
+      'Isang 8×8 na parisukat na tsokolate, at ang piraso sa kaliwang itaas ay lason; ikaw ang maunang gagalaw at salit-salit na kakain ng mga normal na piraso',
+      'Bawat galaw, i-tap ang isang hindi pa nakakaing piraso: ito, ang lahat ng piraso sa kanan nito sa parehong row, at ang lahat ng piraso sa ilalim nito sa mga kolumnang hindi mas naiwan kaysa rito ay sabay na kinakain (ang natitirang hugis ay laging nakadikit sa kaliwang itaas na sulok)',
+      'Ang makakain ng lasong piraso ay matatalo; kapag dumating ang turno mo at lasong piraso na lamang ang natitira, matatalo ka'
     ]
   },
   'yahtzee': {
@@ -41434,6 +45526,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V tahu lze házet kostkami nejvýše 3krát: nejprve se hází 5 kostkami, poté můžete kostky klepnutím ponechat (zbarví se fialově) a klepnout na Hoď znovu, čímž se přehazují jen neponechané kostky',
       'Po hodech (nebo když se rozhodnete skončit dříve) klepněte na dosud nevyplněný řádek bodovací tabulky: v horní části Jedničky–Šestky zaznamená součet kostek ukazujících dané číslo; pokud je součet horní části ≥63, získáte bonus 35 bodů',
       'Dolní část: Tři/Čtyři stejné započítají součet všech 5 kostek, pokud 3 nebo 4 kostky ukazují stejné číslo; Full House (3+2) 25; Malá postupka 30; Velká postupka 40; Yahtzee (5 stejných) 50; Náhoda započítá součet všech 5 kostek; nesplněné podmínky započítají 0 bodů; poté, co oba vyplní 13 políček, vyhrává vyšší celkový součet'
+    ],
+    ro: [
+      'La fiecare tură aruncați zarurile de maximum 3 ori: prima dată 5 zaruri, apoi puteți atinge zarurile de „păstrat” (devin mov), iar apoi atingeți „Aruncă” pentru a rearunca doar zarurile nepăstrate',
+      'După aruncări (sau dacă decideți mai devreme să vă opriți), completați o căsuță necompletată din foaia de punctaj: secțiunea de sus „Unu–Șase” înregistrează suma zarurilor cu acel număr; dacă totalul secțiunii de sus este ≥63, primiți un bonus de 35 de puncte',
+      'Secțiunea de jos: trei/patru de un fel punctează suma celor 5 zaruri dacă 3 sau 4 sunt identice; full house (3+2) 25; chintă mică 30; chintă mare 40; yahtzee (5 identice) 50; șansă = suma celor 5 zaruri; căsuțele neîndeplinite primesc 0; după ce ambele părți completează cele 13 căsuțe, câștigă cel cu totalul mai mare'
+    ],
+    fil: [
+      'Bawat turno ay hanggang 3 beses na paghagis ng dice: unang hagis ng 5 dice, pagkatapos ay maaaring i-tap ang dice para “itago” (nagiging lila), at i-tap ang “Ihagis” para ihagis muli ang hindi naitago',
+      'Pagkatapos ng paghagis (o kapag maagang nagpasya na tumigil), punan ang isang bakanteng kahon sa scorecard: ang itaas na seksyon na “Isa–Anim” ay nagtatala ng kabuuan ng dice na may ganoong numero; kapag ang kabuuan ng itaas na seksyon ay ≥63, may karagdagang 35 puntos',
+      'Sa ibabang seksyon: tatlo/apat na magkakapareho ay may kabuuan ng 5 dice kapag 3 o 4 ang magkakapareho; full house (3+2) 25; maliit na straight 30; malaking straight 40; yahtzee (5 magkakapareho) 50; chance = kabuuan ng 5 dice; walang puntos (0) ang hindi natupad na kahon; kapag napunan na ng dalawang panig ang 13 kahon, panalo ang may mas mataas na kabuuan'
     ]
   },
   'crazy_eights': {
@@ -41536,6 +45638,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '52 karet, každý hráč začíná s 5 kartami, z balíčku se otočí jedna vrchní karta; ve svém tahu vyložíte kartu stejné barvy nebo stejné hodnoty jako vrchní karta',
       'Osmička je divoká karta: lze ji zahrát kdykoli a hráč určí následující barvu; pokud nemáte čím přiložit, klepněte na Líznout a lízněte 1 kartu, poté váš tah končí (pokud je balíček prázdný, zamíchejte odhazovací hromádku kromě vrchní karty zpět)',
       'Kdo se jako první zbaví všech karet z ruky, vyhrává (vy nebo počítač)'
+    ],
+    ro: [
+      '52 de cărți, fiecare primește 5 la început, iar din pachet se întoarce o carte de sus; la rândul vostru jucați o carte de același semn sau aceeași valoare cu cartea de sus',
+      '8 este joker: poate fi jucat oricând, iar cel care îl joacă alege semnul care trebuie urmat; dacă nu aveți ce juca, atingeți „Trage” pentru a lua 1 carte, iar după ce ați tras, tura se încheie (când pachetul se golește, cărțile aruncate, în afară de cea de sus, se amestecă înapoi)',
+      'Câștigă primul care își termină cărțile din mână (voi sau calculatorul)'
+    ],
+    fil: [
+      '52 na baraha, tig-5 ang simula ng bawat isa, at may ibinukang isang top card mula sa deck; sa turno mo, maglabas ng barahang kapareho ng suit o rank ng top card',
+      'Ang 8 ay wild: maaaring ilabas anumang oras, at ang naglabas nito ay pipili ng susunod na suit na dapat sundan; kapag wala kang mailalabas, i-tap ang “Bumunot” para bumunot ng 1 baraha, at pagkatapos ay matatapos ang turno mo (kapag naubos ang deck, haluin muli ang discard pile maliban sa top card)',
+      'Ang unang makaubos ng baraha sa kamay ang panalo (ikaw o ang kompyuter)'
     ]
   },
   'go_fish': {
@@ -41638,6 +45750,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '52 karet, každý hráč začíná se 7 kartami, zbytek tvoří balíček; když máte v ruce 4 karty stejné hodnoty, okamžitě z nich automaticky vznikne kniha (book)',
       'Ve svém tahu ukažte kartu v ruce a zeptejte se soupeře, zda má stejnou hodnotu: pokud ano, dá vám všechny takové karty a můžete se ptát dál; pokud ne, lízněte 1 kartu z balíčku – pokud odpovídá tázané hodnotě, můžete se ptát dál, jinak je na tahu soupeř',
       'Pokud jste na tahu a nemáte žádné karty, nejprve lízněte 1; pokud je prázdný i balíček, hra končí; vyhrává hráč s více knihami (čtveřicemi stejné hodnoty), při rovnosti je remíza'
+    ],
+    ro: [
+      '52 de cărți, fiecare primește 7 la început, restul formează pachetul; când aveți în mână 4 cărți de aceeași valoare, ele formează automat o „carte” (set)',
+      'La rândul vostru atingeți o carte din mână și întrebați adversarul dacă are acea valoare: dacă o are, vi le dă pe toate și continuați să întrebați; dacă nu, trageți 1 carte din pachet, iar dacă ați tras valoarea cerută puteți continua să întrebați, altfel trece rândul la adversar',
+      'Dacă e rândul cuiva care nu are cărți în mână, trage mai întâi 1 carte; dacă și pachetul e gol, jocul se încheie; câștigă cel cu mai multe seturi (patru cărți de aceeași valoare), iar la egalitate e remiză'
+    ],
+    fil: [
+      '52 na baraha, tig-7 ang simula ng bawat isa, at ang natitira ang draw pile; kapag may 4 na baraha kang magkakapareho ng rank sa kamay, agad na nabubuo ang isang “aklat”',
+      'Sa turno mo, pumili ng isang baraha sa kamay mo at itanong sa kalaban kung mayroon silang ganoong rank: kapag mayroon, ibibigay nila lahat sa iyo at magtatanong ka pa ulit; kapag wala, bumunot ng 1 baraha sa pile, at kung kapareho ito ng itinanong na rank ay maaari kang magtanong pa ulit, kung hindi ay turno na ng kalaban',
+      'Kapag turno na ng isang panig ngunit wala silang baraha sa kamay, bumunot muna ng 1; kapag pati ang draw pile ay wala nang laman, matatapos ang laro; panalo ang may mas maraming aklat (apat na magkakaparehong rank), at tabla kapag pantay'
     ]
   },
   'old_maid': {
@@ -41740,6 +45862,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '53 karet (52 standardních + 1 žolík 🃏), hráč začíná s 27 a počítač s 26 kartami; po rozdání se automaticky vyloží všechny dvojice stejné hodnoty v ruce (bez ohledu na barvu)',
       'Ve svém tahu klepněte na jednu soupeřovu kartu otočenou lícem dolů a vezměte si ji: pokud se hodnotou shoduje s některou kartou ve vaší ruce, dvojice se okamžitě odloží a můžete líznout znovu; pokud ne, váš tah končí',
       'Kdo se jako první zbaví všech karet z ruky, vyhrává (poslední zbývající karta soupeře je žolík, tedy želva)'
+    ],
+    ro: [
+      '53 de cărți (52 standard + 1 joker 🃏), jucătorul începe cu 27, calculatorul cu 26; după împărțire, toate perechile de aceeași valoare din mână se aruncă automat (indiferent de semn)',
+      'La rândul vostru atingeți o carte cu fața în jos a adversarului pentru a o trage: dacă are aceeași valoare cu o carte din mâna voastră, aruncați imediat perechea și trageți din nou; dacă nu, trece rândul la adversar',
+      'Câștigă primul care își golește mâna (ultima carte rămasă la adversar este jokerul „broasca țestoasă”)'
+    ],
+    fil: [
+      '53 na baraha (52 standard + 1 joker 🃏), 27 ang simula ng manlalaro at 26 ang sa kompyuter; pagkatapos ng pamimigay, awtomatikong itinatapon ang lahat ng pares na magkakapareho ng rank sa kamay (kahit anong suit)',
+      'Sa turno mo, i-tap ang isang nakabaliktad na baraha ng kalaban para bunutin: kapag kapareho ng rank ng isang baraha sa kamay mo, agad na itatapon ang pares at bubunot ka ulit; kapag hindi, turno na ng kalaban',
+      'Ang unang makaubos ng baraha sa kamay ang panalo (ang huling natitirang baraha ng kalaban ay ang joker na “pagong”)'
     ]
   },
   'farkle': {
@@ -41842,6 +45974,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'V každém tahu se nejprve hází 6 kostkami; vyberte skupinu bodujících kostek: samotná 1=100, samotná 5=50; tři stejné 200–600 (tři jedničky 300); čtyři/pět/šest stejných 1000/2000/3000; postupka 1–6 na jeden hod 1500; tři páry 1500',
       'Po výběru můžete buď ukončit a zapsat body (součet dosažený v tomto kole + vybrané kostky se připočtou k celkovému skóre a tah skončí), nebo zamknout a házet znovu (přehazují se nezamknuté kostky; pokud jsou zamknuté všechny, hází se všemi 6); pokud nový hod neobsahuje žádnou bodující kombinaci, ztrácíte vše, co jste v tomto tahu nasbírali',
       'Vyhrává ten, kdo první dosáhne celkových 5000 bodů (kontroluje se při ukončení a zapsání bodů ve vašem tahu)'
+    ],
+    ro: [
+      'La fiecare tură se aruncă mai întâi 6 zaruri; alegeți un set care aduce puncte: un singur 1=100, un singur 5=50; trei identice 200-600 (trei de 1 = 300); patru/cinci/șase identice 1000/2000/3000; chintă 1-6 dintr-o aruncare 1500; trei perechi 1500',
+      'După ce alegeți, puteți „opri și puncta” (totalul acumulat în tură + selecția intră în scor și tura se încheie) sau „blocați și aruncați din nou” (zarurile neblocate se rearuncă; dacă toate sunt blocate, se rearuncă toate 6); dacă noua aruncare nu are nicio combinație care aduce puncte, ați „explodat” și totalul turei se pierde',
+      'Câștigă primul care ajunge la 5000 de puncte (verificat când se oprește și punctează în tura proprie)'
+    ],
+    fil: [
+      'Bawat turno ay maghagis muna ng 6 na dice; pumili ng set na may puntos: isang 1=100, isang 5=50; tatlong magkakapareho 200-600 (tatlong 1 = 300); apat/lima/anim na magkakapareho 1000/2000/3000; straight 1-6 sa isang hagis 1500; tatlong pares 1500',
+      'Pagkatapos pumili, maaari kang “tumigil at magtala” (kabuuan ng naipon sa turno + napili ang idadagdag sa puntos, tapos ang turno) o “i-lock at ihagis muli” (ihahagis muli ang hindi naka-lock na dice; kapag lahat ay naka-lock, ihahagis muli ang lahat ng 6); kapag walang puntos na kombinasyon ang bagong hagis, “sumabog” ka at mawawala ang naipon sa turno',
+      'Panalo ang unang makakaabot sa 5000 puntos (tinitingnan kapag tumigil at nagtala sa sariling turno)'
     ]
   },
   'toadfrog': {
@@ -41944,6 +46086,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Výchozí postavení: T…T _ F…F (T = ropucha, F = žába, uprostřed jen jedno prázdné místo); cílem je zcela vyměnit strany: F…F _ T…T',
       'Klepněte na figurku: pokud existuje jen jeden povolený tah, pohne se automaticky; pokud jsou dva, klepněte na zvýrazněné prázdné políčko. Ropuchy se pohybují jen doprava, žáby jen doleva; můžete sklouznout na sousední prázdné políčko nebo přeskočit jednu sousední soupeřovu figurku na prázdné políčko (přes stejný druh skákat nelze)',
       'Optimální počet tahů každé úrovně je počet dvojic na druhou + 2 × počet dvojic: 2 dvojice = 8 tahů, 3 = 15, 4 = 24, 5 = 35. Nápověda pomocí BFS ukáže minimální zbývající počet tahů a zvýrazní další tah; Zpět může vrátit krok (po dokončení už ne)'
+    ],
+    ro: [
+      'La început T…T _ F…F (T=broască râioasă, F=broască, un singur loc gol la mijloc); scopul este să schimbați complet cele două părți: F…F _ T…T',
+      'Atingeți o piesă: dacă are o singură mutare, se mișcă automat; dacă are două, atingeți locul gol evidențiat. Broaștele râioase merg doar la dreapta, broaștele doar la stânga; pot aluneca într-un loc gol alăturat sau sări peste exact o piesă adversă vecină și ateriza pe un loc gol (nu pot sări peste cele de același fel)',
+      'Numărul optim de mutări pentru fiecare nivel este „numărul de perechi² + 2×numărul de perechi”: 2 perechi = 8 mutări, 3 = 15, 4 = 24, 5 = 35. „Indiciu” folosește BFS și vă spune câte mutări mai sunt minim și evidențiază mutarea următoare; „Anulați” poate da înapoi (după finalizare nu se mai poate anula)'
+    ],
+    fil: [
+      'Sa simula: T…T _ F…F (T=toad, F=frog, isang bakanteng puwesto sa gitna); layunin na magpalitan nang buo ang dalawang panig: F…F _ T…T',
+      'I-tap ang isang piyesa: kapag iisa lamang ang legal na galaw, kusang gagalaw ito; kapag dalawa, i-tap ang niliwanag na bakanteng puwesto. Ang toad ay pakanan lamang, ang frog ay pakaliwa lamang; maaari silang dumulas sa katabing bakanteng puwesto o lumukso sa isang katabing piyesa ng kalaban papunta sa bakanteng puwesto (bawal lumukso sa kaparehong uri)',
+      'Ang pinakamainam na bilang ng galaw sa bawat antas ay “(mga pares)² + 2×(mga pares)”: 2 pares = 8, 3 = 15, 4 = 24, 5 = 35. Ang “Pahiwatig” ay gumagamit ng BFS para sabihin ang pinakamababang galaw na natitira at i-highlight ang susunod; maaaring magbalik ang “I-undo” (hindi na ito maaari pagkatapos matapos)'
     ]
   },
   'shutbox': {
@@ -42046,6 +46198,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Každý má devět odkrytých karet 1–9. Ve svém tahu opakovaně házejte dvěma kostkami: součet je cíl, který zavřete svými odkrytými kartami – můžete vybrat jednu kartu rovnou součtu nebo několik karet, jejichž součet odpovídá; klepáním na karty je vybíráte, a když vybraný součet přesně odpovídá hodu, karty se automaticky zavřou',
       'Pokud součet některého hodu nelze ze zbývajících karet nijak složit, praskáte (bust): váš tah skončí a váš zbývající součet je součtem čísel neuzavřených karet; poté počítač začne svůj tah (stejně hází, dokud všechny nezavře nebo nepraskne); kdo jako první zavře všech devět karet, okamžitě vyhrává',
       'Pokud oba prasknou, vyhrává ten s menším zbývajícím součtem, při rovnosti je remíza. Nápověda podle nejlepší očekávané hodnoty ukáže, které karty teď zavřít; Hodit se rozsvítí během vašeho tahu; Restart začne znovu'
+    ],
+    ro: [
+      'Fiecare parte are câte 9 cărți descoperite, de la 1 la 9. Când vă vine rândul, aruncați de mai multe ori cu două zaruri: suma este ținta, iar cărțile voastre rămase cu fața în sus de pe masă trebuie să o acopere — puteți alege o singură carte egală cu suma sau mai multe care adună suma; la selectare atingeți cărțile pentru a le comuta, iar când suma numerelor selectate este exact cât zarurile, ele se închid automat',
+      'Dacă la o aruncare suma nu se poate obține din cărțile rămase, ați „explodat”: tura voastră se încheie, iar suma rămasă = suma numerelor cărților neînchise; apoi calculatorul începe propria tură (la fel, aruncă până închide tot sau explodează); cine închide primul toate cele nouă cărți câștigă imediat',
+      'Dacă ambele părți explodează, câștigă partea cu suma rămasă mai mică, iar la egalitate e remiză. „Indiciu” indică, folosind valoarea așteptată optimă, ce cărți să închideți la acest pas; „Aruncă” se aprinde când vă este rândul; „Reîncepeți” pornește din nou'
+    ],
+    fil: [
+      'Bawat panig ay may 9 na nakabukas na baraha, 1–9. Sa iyong turno, paulit-ulit na maghagis ng dalawang dice: ang kabuuan ang target, at gagamitin ang mga nakabukas pang baraha sa mesa para takpan ito — maaaring pumili ng isang barahang katumbas ng kabuuan, o ilang barahang pagpinagsama ay katumbas nito; i-tap ang mga baraha para piliin, at kapag eksaktong katumbas na ng kabuuan ang napili, kusang magsasara ang mga ito',
+      'Kapag may hagis na hindi mabubuo ang kabuuan mula sa natitirang baraha, “sumabog” ka: matatapos ang turno mo, at ang natitirang kabuuan = kabuuan ng mga numerong hindi pa nakasara; pagkatapos ay magsisimula ang sariling turno ng kompyuter (hahagis din hanggang matapos lahat o sumabog); ang unang makapagsara ng lahat ng siyam na baraha ay agad na panalo',
+      'Kapag parehong sumabog ang dalawang panig, panalo ang may mas maliit na natitirang kabuuan, at tabla kapag pantay. Ang “Pahiwatig” ay gumagamit ng pinakamainam na inaasahang halaga para ipakita kung aling mga baraha ang dapat isara sa hakbang na ito; ang “Ihagis” ay umiilaw kapag turno mo na; ang “Simulan muli” ay nagsisimulang muli'
     ]
   },
   'thirty': {
@@ -42148,6 +46310,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Začíná se od 1 a čísla se vyvolávají střídavě: ve svém tahu můžete vyvolat další 1, 2 nebo 3 po sobě jdoucí celá čísla (musí navazovat na předchozí číslo, nelze přeskakovat); kdo vyvolá 30, vyhrává',
       'Jde o hru, kde se odebírá 1–3 předmětů a kdo vezme poslední, vyhrává: chcete-li vyhrát, ukončete každý svůj tah na násobku 4 plus 2 – 2, 6, 10, 14, 18, 22, 26, 30; začněte vyvoláním 1 a 2 a získáte vítěznou pozici',
       'Nápověda řekne, kolik čísel teď vyvolat pro získání vítězné pozice (pokud soupeř už na vítězné pozici stojí, poradí počkat na jeho chybu); Restart začne znovu. Úrovně počítače: Lehká náhodně vyvolá 1–3 čísla, Střední se pokusí vyvolat 3 čísla pokaždé, Těžká vždy zaujme vítěznou pozici'
+    ],
+    ro: [
+      'Pornind de la 1, se spun numere pe rând: când vă vine rândul, puteți spune următoarele 1, 2 sau 3 numere întregi consecutive (trebuie să continuați de la ultimul număr, fără să săriți); cine spune 30 câștigă',
+      'Acesta este jocul de scoatere în care iei 1–3 obiecte și cine ia ultimul câștigă: pentru a câștiga, faceți ca fiecare tură a voastră să se termine pe un multiplu de 4 plus 2 — 2, 6, 10, 14, 18, 22, 26, 30; la început, spuneți 1 și 2 pentru a prinde poziția câștigătoare',
+      '„Indiciu” vă spune câte numere să spuneți acum pentru a recâștiga poziția câștigătoare (dacă adversarul e deja pe poziția câștigătoare, vă sugerează să așteptați greșeala lui); „Reîncepeți” pornește din nou. Calculatorul are trei trepte: Ușor — spune la întâmplare 1–3 numere, Normal — încearcă să spună câte 3 de fiecare dată, Greu — prinde mereu poziția câștigătoare'
+    ],
+    fil: [
+      'Mula sa 1, salit-salit na magsabi ng numero: sa turno mo, maaari kang magsabi ng susunod na 1, 2, o 3 magkakasunod na integer (kailangang kasunod ng huling numero, bawal laktawan); ang makasabi ng 30 ay panalo',
+      'Ito ang larong pag-alis ng 1–3 bagay kung saan ang nakakuha ng huli ay panalo: para manalo, gawing ang bawat turno mo ay magtapos sa multiple ng 4 dagdag 2 — 2, 6, 10, 14, 18, 22, 26, 30; sa simula, sabihin ang 1 at 2 para makuha ang panalong posisyon',
+      'Ang “Pahiwatig” ay nagsasabi kung ilang numero ang sasabihin ngayon para mabawi ang panalong posisyon (kapag nasa panalong posisyon na ang kalaban, ipinapayo nitong hintayin ang pagkakamali niya); ang “Simulan muli” ay nagsisimulang muli. Tatlong antas ang kompyuter: Madali — random na 1–3 numero, Normal — sinusubukang laging 3 ang sabihin, Mahirap — laging kinukuha ang panalong posisyon'
     ]
   },
   'rps': {
@@ -42250,6 +46422,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Každá strana ukáže jedno gesto: ✊ kámen, ✌️ nůžky, ✋ papír. Kámen poráží nůžky, nůžky porážejí papír, papír poráží kámen; pokud oba ukážou totéž, je to remíza, bod se nepřizná a hned se hraje znovu',
       'Kdo první vyhraje 3 kola, vyhrává (nejvýše pět kol). Klepněte na jedno ze tří velkých tlačítek; každé kolo ukáže obě gesta, kdo vyhrál, a symbol stavu zápasu (✅ vyhráváte / ❌ vyhrává počítač / ➖ remíza)',
       'Počítač se učí vaše návyky: Střední spočítá vaše nejčastější gesto a cíleně ho přebije; Těžká si navíc pamatuje, co nejčastěji hrajete po svém posledním tahu, a podle toho předpovídá další krok (používá jen dosavadní záznamy, nenahlíží do této hry). Chcete-li porazit Těžkou, hrajte nepředvídatelně!'
+    ],
+    ro: [
+      'Fiecare parte arată un gest: ✊ piatră, ✌️ foarfecă, ✋ hârtie. Piatra învinge foarfeca, foarfeca învinge hârtia, hârtia învinge piatra; dacă amândoi arată la fel, e remiză, runda nu contează și se reia imediat',
+      'Cine câștigă primele 3 runde câștigă (maximum cinci runde). Atingeți unul dintre cele trei butoane mari pentru a juca; fiecare rundă arată ce au jucat ambele părți, cine a câștigat și simbolul rezultatului (✅ tu câștigi / ❌ calculatorul câștigă / ➖ remiză)',
+      'Calculatorul vă învață obiceiurile: la Normal numără care gest apare cel mai des la voi și îl contracarează; la Greu reține și ce gest jucați cel mai des după ultima voastră mutare, pentru a vă prezice următoarea (folosește doar istoricul existent, fără să vă vadă mutarea curentă). Ca să învingeți la Greu, faceți-vă mutările imprevizibile!'
+    ],
+    fil: [
+      'Bawat panig ay maglalabas ng isang senyas: ✊ bato, ✌️ gunting, ✋ papel. Nanalo ang bato sa gunting, gunting sa papel, papel sa bato; kapag pareho, tabla, walang puntos ang round at agad na uulitin',
+      'Ang unang makapanalo ng 3 round ang panalo (hanggang limang round). I-tap ang isa sa tatlong malalaking button para maglaro; ipinapakita ng bawat round ang senyas ng dalawa, kung sino ang nanalo, at ang simbolo ng resulta (✅ ikaw / ❌ kompyuter / ➖ tabla)',
+      'Naaaral ng kompyuter ang ugali mo: sa Normal, binibilang nito kung aling senyas ang pinakamadalas mong gamitin at iyon ang kontrahin nito; sa Mahirap, naaalala rin nito kung ano ang pinakamadalas mong sunod na ilabas pagkatapos ng huling galaw mo para hulaan ang susunod (gumagamit lamang ng mga naunang rekord, hindi sumisilip sa kasalukuyang round). Para talunin ang Mahirap, gawing hindi mahuhulaan ang mga galaw mo!'
     ]
   },
   'bulls_cows': {
@@ -42352,6 +46534,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Počítač si vymyslí čtyřciferné číslo bez opakujících se číslic (první číslice může být 0). Při každém tipu zadáte čtyřciferné číslo bez opakování a počítač odpoví ve tvaru xA yB: A znamená správnou číslici i pozici, B znamená správnou číslici na špatné pozici',
       'Vyhrajete, když získáte 4A0B; máte nejvýše 8 tipů. Například tip 1234 dá 1A2B: jedna číslice je správně na svém místě a další číslice je v odpovědi, ale na špatném místě. Každá zpětná vazba pomáhá vyloučit nemožné kombinace',
       'Nápověda nejprve spočítá všechny stále možné odpovědi (kandidáty), poté doporučí nejvýhodnější čtyřciferný tip a řekne, kolik kandidátů zůstane v nejhorším případě – čím menší číslo, tím více informací tip přináší. Lehká doporučí jen jednoho zbývajícího kandidáta; Střední a Těžká vyberou lepší tip z kandidátů nebo z pevného počátečního fondu podle nejhoršího případu (Těžká řeší shody rovnoměrností rozdělení). Po zadání můžete klepnout na Smazat pro smazání poslední číslice a Restart pro novou úlohu'
+    ],
+    ro: [
+      'Calculatorul se gândește la un număr de patru cifre fără cifre repetate (prima cifră poate fi 0). De fiecare dată introduceți un număr de patru cifre fără repetări ca presupunere, iar calculatorul răspunde „xA yB”: A înseamnă cifră și poziție corecte, B înseamnă cifră corectă, dar poziție greșită',
+      'Câștigați cu 4A0B; aveți la dispoziție maximum 8 încercări. De exemplu, dacă ghiciți 1234 și primiți 1A2B: o cifră este la locul corect, iar alta există în răspuns, dar e pe alt loc. Fiecare feedback poate fi folosit pentru a elimina combinațiile imposibile',
+      '„Indiciu” calculează mai întâi toate răspunsurile încă posibile (candidații), apoi recomandă cel mai valoros număr de patru cifre de ghicit și vă spune „câți candidați rămân cel mult în cel mai rău caz” — cu cât numărul e mai mic, cu atât presupunerea oferă mai multă informație. La Ușor se recomandă un singur candidat rămas; la Normal și Greu se aleg presupuneri mai bune dintre candidați sau dintr-o rezervă fixă de deschidere (la Greu se departajează după uniformitatea distribuției). După ce introduceți, atingeți „Șterge” pentru a șterge ultima cifră, iar „Reîncepeți” generează o nouă problemă'
+    ],
+    fil: [
+      'May iniisip na apat na digit na numero ang kompyuter na walang inuulit na digit (puwedeng 0 ang unang digit). Bawat hula mo ay maglalagay ka ng apat na digit na walang inuulit, at sasagot ang kompyuter ng “xA yB”: ang A ay tamang digit at puwesto, ang B ay tamang digit pero mali ang puwesto',
+      'Panalo kapag nakuha ang 4A0B; hanggang 8 na hula lamang. Halimbawa, kapag humula ng 1234 at nakuha ang 1A2B: may isang digit na tamang puwesto, at may isa pang digit na nasa sagot pero mali ang puwesto. Maaaring gamitin ang bawat feedback para alisin ang mga imposibleng kombinasyon',
+      'Ang “Pahiwatig” ay una munang kinukwenta ang lahat ng posibleng sagot (mga kandidato), tapos nagrerekomenda ng pinakamainam na apat na digit na hula, at sinasabi kung “ilang kandidato na lamang ang matitira kahit sa pinakamalubhang feedback” — mas maliit ang numero, mas malaki ang impormasyong hatid ng hula. Sa Madali, isang natitirang kandidato lamang ang irerekomenda; sa Normal at Mahirap, pipili ng mas mahusay na hula mula sa mga kandidato o sa fixed na opening pool (sa Mahirap, ang pagkakapantay ay binibiyak ayon sa pagkakapantay-pantay ng distribusyon). Pagkatapos maglagay, i-tap ang “Burahin” para mag-backspace, at ang “Simulan muli” ay bagong tanong'
     ]
   },
   'lemonade': {
@@ -42454,6 +46646,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Máte malý stánek s limonádou, celkem 7 dní otevřeno, a začínáte se 40 zlaťáky. Každý den nejprve zkontrolujte počasí a teplotu, poté z předvoleb vyberte počet porcí na sklad a cenu za porci a klepnutím na Otevřít obchod uzavřete daný den',
       'Každá porce na sklad stojí 1 zlaťák a neprodané porce ten den propadají; výnos z jedné prodané porce je vaše cena. Čím tepleji a slunečněji, tím více lidí chce pít; čím vyšší cena, tím méně kupujících – skutečná poptávka kolísá kolem odhadu zhruba o 30 %',
       'Nápověda je váš poradce: spočítá očekávaný zisk pro všechny dostupné kombinace skladu a ceny (zprůměrováním poptávky od −30 % do +30 %), doporučí kombinaci s nejvyšším očekávaným ziskem a ukáže očekávanou poptávku a zisk. S méně než 10 zlaťáky už nelze nakoupit a zavřete dříve; po 7 dnech je hotovost nad 40 zlaťáků ziskem a Restart začne nových 7 dní'
+    ],
+    ro: [
+      'Ai un mic stand de limonadă, deschis 7 zile în total, cu 40 de monede la început. În fiecare zi vezi mai întâi vremea și temperatura, apoi alegi din variantele prestabilite „numărul de porții de stoc” și „prețul pe porție”, și apeși „Deschide” pentru a deconta ziua',
+      'Fiecare porție de stoc costă 1 monedă, iar stocul nevândut se pierde în acea zi; venitul pe o porție vândută este prețul tău. Cu cât vremea e mai caldă și mai senină, cu atât sunt mai mulți doritori; cu cât prețul e mai mare, cu atât cumpără mai puțini — cererea reală variază în jurul valorii estimate cu aproximativ treizeci la sută',
+      '„Indiciu” este consultantul de afaceri: calculează profitul așteptat pentru toate combinațiile accesibile de stoc și preț (mediind cererea punct cu punct de la −30% la +30%), recomandă combinația cu cel mai mare profit așteptat și îți arată cererea estimată și profitul așteptat. Cu mai puțin de 10 monede nu mai poți aproviziona și închizi mai devreme; după 7 zile, dacă numerarul depășește cele 40 de monede de la început, ai ieșit pe profit, iar „Reîncepeți” începe alte 7 zile'
+    ],
+    fil: [
+      'May maliit kang tindahan ng lemonada, bukas nang 7 araw sa kabuuan, na may 40 na ginto sa simula. Bawat araw, tingnan muna ang panahon at temperatura, pagkatapos ay pumili mula sa mga preset ng “bilang ng stock” at “presyo bawat baso”, at i-tap ang “Buksan” para i-settle ang araw',
+      'Ang bawat stock na baso ay may halagang 1 ginto, at ang hindi nabentang stock ay nawawala sa araw na iyon; ang kita sa bawat nabentang baso ay ang presyo mo. Mas mainit at mas maaraw ang panahon, mas maraming gustong bumili; mas mataas ang presyo, mas kaunti ang bumibili — ang aktwal na demand ay nagbabago-bago nang mga tatlumpung porsyento pataas o pababa mula sa inaasahang halaga',
+      'Ang “Pahiwatig” ay tagapayo sa negosyo: kinukwenta nito ang inaasahang kita ng lahat ng kayang bilhin na kombinasyon ng stock at presyo (averaging ang demand mula −30% hanggang +30%), irerekomenda ang may pinakamataas na inaasahang kita, at ipapakita ang inaasahang demand at kita. Kapag wala nang 10 ginto, hindi ka na makakabili ng stock at maagang magsasara; pagkatapos ng 7 araw, kung higit sa 40 ginto ang pera, kumita ka, at ang “Simulan muli” ay magsisimula ng bagong 7 araw'
     ]
   },
   'whac': {
@@ -42556,6 +46758,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Klepnutím na Začít hru spustíte 30sekundový časomírač. V mřížce 3×3 děr se náhodně objeví jeden krtek (nikdy ne ze stejné díry dvakrát po sobě); když vystrčí hlavu, klepnutím na něj získáte 1 bod a hned se schová; klepnutí na prázdnou díru nic nestojí',
       'Po 30 sekundách se úspěch posuzuje podle cílového skóre: Lehká 8 bodů, Střední 12, Těžká 16. Čím vyšší obtížnost, tím kratší doba viditelnosti krtka (1000 / 850 / 650 ms) a kratší interval do dalšího objevení (700 / 560 / 420 ms), proto jsou i cílové body vyšší',
       'Každý krtek zůstává vidět necelou sekundu – jakmile uvidíte 🐹, hned klepněte! Restart vynuluje skóre a vrátí do stavu před spuštěním; po skončení kola se zobrazí zásahy a minutí a zaznamená se skóre a zkušenosti z této hry'
+    ],
+    ro: [
+      'Apăsați „Începe jocul” pentru a porni cronometrul de 30 de secunde. Din găurile unei grile de 3×3 iese la întâmplare câte un cârtiță (niciodată aceeași gaură de două ori la rând); când își scoate capul, atingeți-l pentru 1 punct și el se retrage imediat; atingerea unei găuri goale nu scade puncte',
+      'După cele 30 de secunde, trecerea se judecă după punctajul țintă: Ușor 8 puncte, Normal 12 puncte, Greu 16 puncte. Cu cât dificultatea e mai mare, cu atât cârtița rămâne mai puțin timp (1000 / 850 / 650 de milisecunde) și intervalul până la următoarea apariție e mai scurt (700 / 560 / 420 de milisecunde), deci și ținta e mai mare',
+      'Fiecare cârtiță rămâne vizibilă mai puțin de o secundă — când vedeți 🐹, atingeți imediat! „Reîncepeți” golește scorul și revine la starea de așteptare; la sfârșitul unei runde se afișează loviturile și ratările, împreună cu punctajul și experiența câștigate'
+    ],
+    fil: [
+      'I-tap ang “Simulan ang laro” para simulan ang 30 segundong timer. May random na lalabas na isang daga mula sa isa sa 3×3 na butas (hinding-hindi magkakasunod sa parehong butas); kapag sumilip ito, i-tap para makakuha ng 1 puntos at agad itong babalik sa butas; walang bawas sa puntos kung mapindot ang walang lamang butas',
+      'Pagkatapos ng 30 segundo, pagbabatayan ang target na puntos: Madali 8, Normal 12, Mahirap 16. Mas mataas ang hirap, mas maikli ang paghintay ng daga (1000 / 850 / 650 millisecond) at mas maikli ang pagitan ng susunod na pagsilip (700 / 560 / 420 millisecond), kaya mas mataas din ang target',
+      'Wala pang isang segundo ang bawat daga sa labas — kapag nakita ang 🐹, i-tap agad! Ang “Simulan muli” ay binubura ang puntos at bumabalik sa paunang estado; ipinapakita sa pagtatapos ng round ang mga tama at mintis, kasama ang puntos at karanasang nakuha'
     ]
   },
   'slingshot': {
@@ -42658,6 +46870,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Toto je fyzikální střelecká hra s projektilem: v každé hře je 5 šípů a každý cíl má vzdálenost d (8–20 m) a výšku středu h (m). Vyberte si úhel (20°, 35°, 45°, 55°, 70°) a rychlost (10, 12, 14, 16, 18) m/s, poté klepněte na Vystřelit',
       'Gravitace je 10 m/s² a dráha šípu je parabola y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Dosazením x=d získáte výšku šípu y ve vzdálenosti cíle; |y−h| ≤ tolerance znamená zásah. Tolerance a požadované zásahy: Lehká 0,5 m / 2 šípy, Střední 0,3 m / 3, Těžká 0,18 m / 4',
       'Nápověda je fyzikální poradce: projde všech 25 kombinací úhel×rychlost, přednostně vybere ty, které zasáhnou, pak nejmenší chybu, a řekne, že v d metrech je výška šípu přibližně y metrů, cíl h metrů a chyba e metrů. Každý šíp ukáže vaši kombinaci, předpokládanou výšku, chybu a zásah; po 5 šípech se spočítá výsledek; Restart začne novou hru'
+    ],
+    ro: [
+      'Acesta este un joc de tras la țintă cu fizică de proiectil: 5 săgeți pe rundă, fiecare țintă are distanța d (8–20 de metri) și înălțimea centrului h (metri). Trebuie să alegeți câte un unghi din (20°, 35°, 45°, 55°, 70°) și o viteză din (10, 12, 14, 16, 18) m/s, apoi apăsați „Lansează”',
+      'Gravitația este 10 m/s², iar traiectoria săgeții este parabola y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Înlocuiți x=d pentru a obține înălțimea y a săgeții la distanța țintei; dacă |y−h| ≤ toleranța, e lovită. Toleranța și numărul de lovituri necesare: Ușor 0,5 m / 2 săgeți, Normal 0,3 m / 3, Greu 0,18 m / 4',
+      '„Indiciu” este consultantul de fizică: enumeră toate cele 25 de combinații unghi×viteză, alege mai întâi cele care pot lovi, apoi pe cea cu eroarea cea mai mică, și vă spune „la d metri săgeata are înălțimea de aproximativ y metri, centrul țintei h metri, eroarea e metri”. Fiecare săgeată arată combinația aleasă, înălțimea prevăzută, eroarea și dacă a lovit; după 5 săgeți se face bilanțul; „Reîncepeți” începe o rundă nouă'
+    ],
+    fil: [
+      'Ito ay larong projectile physics sa target: 5 palaso bawat round, ang bawat target ay may distansyang d (8–20 metro) at taas ng sentro h (metro). Pumili ng isang anggulo mula sa (20°, 35°, 45°, 55°, 70°) at isang bilis mula sa (10, 12, 14, 16, 18) m/s, tapos i-tap ang “Pumana”',
+      'Ang gravity ay 10 m/s², at ang landas ng palaso ay parabola na y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Ipalit ang x=d para makuha ang taas y ng palaso sa distansya ng target; tama ang tama kapag |y−h| ≤ tolerance. Tolerance at kailangang tama: Madali 0.5 m / 2 palaso, Normal 0.3 m / 3, Mahirap 0.18 m / 4',
+      'Ang “Pahiwatig” ay tagapayo sa physics: inililista nito ang lahat ng 25 kombinasyon ng anggulo×bilis, inuuna ang makakatama, tapos pipiliin ang pinakamaliit ang error, at sasabihin na “sa d metro, taas ng palaso mga y metro, taas ng sentro h metro, error e metro”. Ipinapakita ng bawat palaso ang napiling kombinasyon, inaasahang taas, error, at kung tumama; pagkatapos ng 5 palaso ay may buod; ang “Simulan muli” ay magsisimula ng bagong round'
     ]
   },
   'knight': {
@@ -42760,6 +46982,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Rytířská prohlídka: kůň se pohybuje ve tvaru L (2+1 nebo 1+2) a může skákat přes ostatní kameny; začněte na A1, každý tah musí přistát na dosud nenavštíveném políčku a každé políčko se navštíví přesně jednou. Když projdete všechna políčka, vyhrajete',
       'Pokud před projitím celé desky neexistuje žádný povolený tah, prohráváte (uvízli jste). Klepnutí na již navštívené políčko nebo na políčko mimo tah L jen varuje a nestojí krok. Lehká: 5×5, celkem 25 políček, 5 nápověd; Střední: 5×5, 2 nápovědy; Těžká: 6×6, celkem 36 políček, 1 nápověda',
       'Nápověda pomocí Warnsdorffova pravidla (upřednostňuje políčka s nejmenším počtem dalších tahů) a backtrackingu najde cestu pokrývající všechna zbývající políčka a řekne další skok a počet zbývajících políček; klepnutím na zvýrazněné políčko se pohnete. Když nápovědy dojdou nebo situace nemá řešení, zobrazí se zpráva; Restart začne znovu'
+    ],
+    ro: [
+      'Turul calului: calul se mișcă în L (2 pe orizontală și 1 pe verticală sau 1 pe orizontală și 2 pe verticală) și poate sări peste alte piese; pornește din A1, iar fiecare pas trebuie să ajungă pe o celulă nevizitată, fiecare celulă exact o dată. Dacă parcurgeți toate celulele, treceți',
+      'Dacă nu mai există nicio destinație legală înainte de a parcurge toată tabla, pierdeți (nu mai aveți unde merge). Atingerea unei celule deja vizitate sau a uneia care nu e la mutare de cal dă doar un avertisment, fără penalizare. Ușor: 5×5, 25 de celule, 5 indicii; Normal: 5×5, 2 indicii; Greu: 6×6, 36 de celule, 1 indiciu',
+      '„Indiciu” folosește ideea Warnsdorff (prioritate celulei cu cele mai puține ieșiri ulterioare) plus backtracking pentru a găsi un traseu care parcurge tot restul tablei și vă spune din ce celulă în ce celulă se face următoarea săritură și câte celule mai rămân; atingeți celula evidențiată pentru a muta. Când indiciile se termină sau poziția nu mai are soluție, apare o explicație; „Reîncepeți” pornește din nou'
+    ],
+    fil: [
+      'Knight\'s tour: gumagalaw ang kabayo nang hugis-L (2 pahalang at 1 patayo o 1 pahalang at 2 patayo), at maaaring lumundag sa ibang piyesa; magsisimula sa A1, at ang bawat galaw ay kailangang lumapag sa hindi pa nabisitang kahon, isang beses lamang bawat kahon. Kapag nabisita lahat ng kahon, panalo ka',
+      'Kapag wala nang legal na malalapagan bago pa mabuo ang buong board, matatalo ka (wala nang daan). Ang pag-tap sa nabisita nang kahon o sa hindi L-shaped na galaw ay may babala lamang, walang bawas. Madali: 5×5, 25 kahon, 5 pahiwatig; Normal: 5×5, 2 pahiwatig; Mahirap: 6×6, 36 kahon, 1 pahiwatig',
+      'Ang “Pahiwatig” ay gumagamit ng ideya ng Warnsdorff (unahin ang kahong may pinakakaunting labasan) at backtracking para makahanap ng rutang sasaklaw sa natitirang board, at sasabihin kung saang kahon lulukso susunod at ilan pang kahon ang natitira; i-tap ang niliwanag na kahon para gumalaw. Kapag naubos ang pahiwatig o wala nang solusyon ang posisyon, may paliwanag na lalabas; ang “Simulan muli” ay magsisimulang muli'
     ]
   },
   'n_queens': {
@@ -42862,6 +47094,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'N dam: Umístěte N dam na desku N×N tak, aby žádné nesdílely řadu, sloupec ani diagonálu (žádné dvě dámy nesmí být ve stejné řadě, sloupci ani diagonále). Klepnutím na prázdné políčko umístíte dámu, klepnutím na umístěnou dámu ji odeberete; vyhrajete, když je umístěno N dam, které se navzájem neohrožují',
       'Pokud klepnuté místo napadá již umístěná dáma, zobrazí se, se kterou dámou je konflikt, a dáma se neumístí. Obtížnosti: Lehká 4×4 (2 řešení), 5 nápověd; Střední 6×6 (4 řešení), 2 nápovědy; Těžká 8×8 (92 řešení), 1 nápověda. Skóre = počet umístěných dam na druhou (plná deska 16 / 36 / 64)',
       'Nápověda bere umístěné dámy jako pevné podmínky a pomocí řádkového backtrackingu najde řešení, které doplní všech N řad: řekne, do kterého sloupce umístit dámu v nejmenším prázdném řádku, a políčko zvýrazní (bez konfliktu s umístěnými a lze dokončit). Pokud je aktuální rozestavení už neřešitelné, navrhne některé dámy odebrat a zkusit znovu, aniž by se odečetla nápověda; když nápovědy dojdou, dá vědět. Restart vyčistí desku'
+    ],
+    ro: [
+      'N regine: așezați N regine pe o tablă N×N astfel încât să nu fie pe același rând, aceeași coloană sau aceeași diagonală (două regine nu pot fi pe același rând, aceeași coloană sau aceeași diagonală). Atingeți o celulă goală pentru a pune o regină, atingeți o regină pusă pentru a o lua; puneți N regine care nu se atacă și treceți',
+      'Dacă celula atinsă este atacată de o regină deja pusă, se arată cu care regină se ciocnește și nu se plasează nimic. Dificultăți: Ușor 4×4 (2 soluții), 5 indicii; Normal 6×6 (4 soluții), 2 indicii; Greu 8×8 (92 de soluții), 1 indiciu. Scor = numărul de regine puse la pătrat (tabla plină 16 / 36 / 64)',
+      '„Indiciu” tratează reginele deja puse ca fixe și, cu backtracking rând cu rând, găsește o soluție care completează toate cele N rânduri: vă spune în ce coloană trebuie pusă regina pe cel mai mic rând gol și evidențiază celula (fără conflict cu reginele puse și din care se poate completa tot). Dacă așezarea actuală nu mai are soluție, vă sugerează să luați câteva regine și să încercați din nou, fără să consumați indicii; când indiciile se termină, vă anunță. „Reîncepeți” golește tabla'
+    ],
+    fil: [
+      'N-Queens: maglagay ng N na reyna sa N×N na board para walang magkaparehong row, kolumna, o dayagonal (hindi puwedeng magkasama sa isang row, isang kolumna, o isang dayagonal ang dalawang reyna). I-tap ang bakanteng kahon para maglagay ng reyna, i-tap ang nailagay na reyna para alisin ito; maglagay ng N na reynang hindi nag-aatake sa isa\'t isa para makapasa',
+      'Kapag ang tinap na puwesto ay inaatake ng nailagay nang reyna, ipapakita kung aling reyna ang kaaway nito at hindi ito ilalagay. Antas: Madali 4×4 (2 solusyon), 5 pahiwatig; Normal 6×6 (4 solusyon), 2 pahiwatig; Mahirap 8×8 (92 solusyon), 1 pahiwatig. Puntos = kwadrado ng bilang ng nailagay na reyna (puno ang board: 16 / 36 / 64)',
+      'Itinuturing ng “Pahiwatig” na fixed ang mga nailagay nang reyna at gumagamit ng row-by-row backtracking para makahanap ng solusyong makakapuno sa lahat ng N row: sasabihin nito kung saang kolumna ilalagay ang reyna sa pinakamaliit na bakanteng row at i-highlight ang kahon (walang conflict sa mga nailagay na reyna at makukumpleto pa ang lahat). Kapag wala nang solusyon ang kasalukuyang ayos, magmumungkahi itong mag-alis ng ilan at subukan muli, nang hindi bawas sa pahiwatig; kapag naubos ang pahiwatig, sasabihin nito. Binubura ng “Simulan muli” ang board'
     ]
   },
   'monty_hall': {
@@ -42964,6 +47206,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Monty Hallův problém: v každém kole jsou 3 dveře, za nimiž se náhodně skrývá 1 auto a 2 kozy. Nejprve vyberete jedny dveře; moderátor, který zná polohu auta, vždy otevře jiné dveře, za nimiž je koza (ne vaše dveře ani dveře s autem). Poté se rozhodnete: ponecháte si své dveře, nebo přejdete na zbývající neotevřené dveře',
       'Po odhalení se zaznamená výhra či prohra v daném kole (výměnu nebo ponechání zvolíte tlačítkem); hraje se celkem 10 / 12 / 18 kol (Lehká / Střední / Těžká) a projdete, když vyhrajete 5 / 8 / 12 kol; po každém kole klepněte na Další kolo pro pokračování a po odhalení posledního kola se výsledek spočítá automaticky. Skóre = výhry × 10',
       'Proč je výměna lepší? Při prvním výběru je pravděpodobnost auta 1/3 a kozy 2/3; pokud jste vybrali kozu, moderátor může otevřít jen druhé dveře s kozou, takže zbývající dveře jsou jistě auto. Výměnou tedy vyhrajete s pravděpodobností 2/3, setrváním jen 1/3. Nápověda tuto pravděpodobnost vysvětlí po fázích a doporučí výměnu; každá obtížnost má 4 / 2 / 1 nápověd; Restart vynuluje statistiky. Každé kolo je nezávislé, krátkodobě může štěstí kolísat'
+    ],
+    ro: [
+      'Problema celor trei uși: în fiecare rundă sunt 3 uși, iar în spatele lor se ascund la întâmplare 1 mașină și 2 capre. Alegeți mai întâi o ușă; gazda, care știe unde e mașina, deschide mereu o altă ușă cu o capră (nu deschide ușa voastră și nici cea cu mașina). Apoi decideți: păstrați ușa inițială sau treceți la singura ușă rămasă nedeschisă',
+      'După dezvăluire se consemnează câștigul sau pierderea rundei (schimbarea sau păstrarea se decide cu butonul), în total 10 / 12 / 18 runde (Ușor / Normal / Greu); treceți dacă câștigați 5 / 8 / 12 runde. La sfârșitul fiecărei runde atingeți „Runda următoare” pentru a continua; după dezvăluirea ultimei runde se face bilanțul automat. Scor = victorii × 10',
+      'De ce e mai bine să schimbi ușa? Probabilitatea ca prima alegere să fie mașina este 1/3, iar cea de capră 2/3; dacă ai ales o capră, gazda poate deschide doar cealaltă ușă cu capră, așa că ușa rămasă este obligatoriu mașina. Prin urmare, schimbarea câștigă cu probabilitate 2/3, iar păstrarea doar cu 1/3. „Indiciu” explică această probabilitate pe etape și vă sugerează să schimbați, cu 4 / 2 / 1 indicii pe dificultate; „Reîncepeți” golește bilanțul și pornește din nou. Fiecare rundă este independentă și aleatoare, așa că pe termen scurt norocul poate varia'
+    ],
+    fil: [
+      'Monty Hall problem: bawat round ay may 3 pinto, at may random na nakatagong 1 kotse at 2 kambing sa likod. Pumili ka muna ng isang pinto; ang host na nakakaalam kung nasaan ang kotse ay laging magbubukas ng ibang pintong may kambing (hindi bubuksan ang pinto mo o ang pintong may kotse). Pagkatapos, magpasya ka: itago ang napiling pinto o lumipat sa natitirang hindi nakabukas na pinto',
+      'Pagkatapos ng pagsisiwalat, itatala ang panalo o pagkatalo ng round (ikaw ang pipili ng button para lumipat o manatili), sa kabuuang 10 / 12 / 18 round (Madali / Normal / Mahirap), at makapasa kapag nakapanalo ng 5 / 8 / 12 round. I-tap ang “Susunod na round” para magpatuloy; pagkatapos ng huling round ay awtomatikong magbubuod. Puntos = panalo × 10',
+      'Bakit mas mabuti ang lumipat? Ang tsansang mapili ang kotse sa unang pili ay 1/3, at kambing ay 2/3; kapag kambing ang napili mo, ang host ay maaari lamang magbukas ng iba pang pintong may kambing, kaya ang natitirang pinto ay tiyak na kotse. Kaya ang paglipat ay may 2/3 na tsansa, ang pananatili ay 1/3 lamang. Ipapaliwanag ng “Pahiwatig” ang probabilidad na ito ayon sa yugto at irerekomenda ang paglipat, na may 4 / 2 / 1 pahiwatig bawat antas; binubura ng “Simulan muli” ang tala at nagsisimulang muli. Independent at random ang bawat round, kaya maaaring magbago-bago ang suwerte sa maikling panahon'
     ]
   },
   'knights_knaves': {
@@ -43066,6 +47318,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Každý obyvatel ostrova je buď rytíř, který vždy mluví pravdu, nebo padouch, který vždy lže; každý pronese jeden výrok o identitě ostatních (např. B je rytíř nebo já a C nejsme stejného typu). Výroky rytířů musí být pravdivé a padouchů nepravdivé – po přečtení všech výroků lze identitu každého jednoznačně určit',
       'Když každému obyvateli přiřadíte rytíře nebo padoucha, klepněte na Odeslat: pokud je vše správně, vyhrajete; chybnou odpověď lze upravit a odeslat znovu bez omezení. Každé chybné odeslání nebo použitá nápověda sníží konečné skóre o 15 bodů (nejméně 20 bodů). Obtížnost určuje úlohu: Lehká 3 lidé, 3 výroky, 3 nápovědy; Střední 4 lidé, 4 výroky, 2 nápovědy; Těžká 5 lidí, 6 výroků, 1 nápověda, každá má zaručeno jediné řešení',
       'Nápověda jmenuje jednoho člověka, kterého jste ještě neposoudili správně a na kterého jste ještě nedostali nápovědu, a přímo řekne, zda je rytíř, nebo padouch – každé použití spotřebuje jednu nápovědu; pokud už jsou všichni správně, nápověda připomene odeslání. Klepnutím na Restart získáte novou náhodnou úlohu a vymažou se odpovědi. Poznámka: slova padouchů nelze brát doslova – klíčem je brát to, co by každý řekl, jako podmínku a vylučovat rozpory'
+    ],
+    ro: [
+      'Fiecare locuitor al insulei este fie cavaler, care spune mereu adevărul, fie șarlatan, care minte mereu; fiecare rostește o propoziție despre identitatea celorlalți (de exemplu „B este cavaler” sau „Eu și C nu suntem de același fel”). Propozițiile cavalerilor trebuie să fie adevărate, iar ale șarlatanilor false — citind toate afirmațiile, identitatea fiecăruia se determină în mod unic',
+      'După ce alegeți „cavaler” sau „șarlatan” pentru fiecare locuitor, apăsați „Trimite”: dacă toate sunt corecte, treceți; răspunsurile greșite pot fi modificate și retrimise, fără limită de încercări. Fiecare trimitere greșită sau fiecare indiciu folosit scade scorul final cu 15 puncte (minimum 20 de puncte). Dificultatea stabilește problema: Ușor 3 persoane, 3 propoziții, 3 indicii; Normal 4 persoane, 4 propoziții, 2 indicii; Greu 5 persoane, 6 propoziții, 1 indiciu, fiecare cu soluție unică garantată',
+      '„Indiciu” numește o persoană pe care nu ai judecat-o corect și despre care nu ai primit încă indiciu și îți spune direct dacă e cavaler sau șarlatan — fiecare folosire consumă un indiciu; dacă toți sunt judecați corect, indiciul te anunță să trimiți direct. „Reîncepeți” aduce o problemă aleatoare nouă și golește răspunsurile. Atenție: cuvintele șarlatanilor nu se iau literal — cheia rezolvării este să tratezi „ar spune asta” al fiecăruia ca o condiție și să elimini contradicțiile'
+    ],
+    fil: [
+      'Ang bawat naninirahan sa isla ay maaaring kabalyero na laging nagsasabi ng totoo o mandarambong na laging nagsisinungaling; bawat isa ay may isang pahayag tungkol sa pagkakakilanlan ng iba (halimbawa “Kabalyero si B” o “Hindi kami pareho ng uri ni C”). Dapat totoo ang pahayag ng kabalyero at mali ang sa mandarambong — sa pagbabasa ng lahat ng pahayag, tiyak at iisa ang pagkakakilanlan ng bawat isa',
+      'Pagkatapos piliin ang “kabalyero” o “mandarambong” para sa bawat naninirahan, i-tap ang “Isumite”: kapag lahat ay tama, panalo ka; maaaring baguhin at isumite muli ang maling sagot, walang limitasyon. Bawat maling pagsumite o bawat pahiwatig na ginamit ay may bawas na 15 puntos sa huling puntos (pinakamababa 20 puntos). Ang hirap ang nagtatakda ng problema: Madali 3 tao, 3 pahayag, 3 pahiwatig; Normal 4 tao, 4 pahayag, 2 pahiwatig; Mahirap 5 tao, 6 pahayag, 1 pahiwatig, lahat ay garantadong may iisang solusyon',
+      'Ang “Pahiwatig” ay magtuturo ng isang taong hindi mo pa nahuhusgahan nang tama at hindi pa napahiwatigan, at direktang sasabihin kung kabalyero o mandarambong siya — bawat paggamit ay kumakain ng isang pahiwatig; kapag tama na ang lahat, ipapaalala ng pahiwatig na isumite na. Ang “Simulan muli” ay magdadala ng bagong random na problema at magbubura ng mga sagot. Tandaan: hindi dapat kunin nang literal ang sinasabi ng mandarambong — ang susi sa paglutas ay ituring na kondisyon ang “sasabihin niya ito” ng bawat isa at alisin ang mga kontradiksyon'
     ]
   },
   'wythoff': {
@@ -43168,6 +47430,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Wythoffova hra: dvě hromádky na začátku obsahují určitý počet kamenů (Lehká 5 a 8, Střední 9 a 14, Těžká 13 a 21). Hráč na tahu musí odebrat libovolný kladný počet z hromádky A, nebo z hromádky B, nebo stejný počet z obou hromádek; kdo vezme poslední kámen (nebo vyprázdní obě hromádky), vyhrává',
       'Ovládání: nejprve klepněte na A-hromádka, B-hromádka nebo Obě hromádky, poté tlačítky − / + nastavte odebírané množství a potvrďte klepnutím na Odebrat; počítač poté odpoví. Když kameny dojdou, výsledek se spočítá okamžitě: pokud jste je vyprázdnili vy, vyhráváte (100 bodů); pokud je vyprázdnil počítač, tuto hru prohráváte a vaše skóre je počet kamenů, které jste v této hře odebrali. Restart začne novou hru',
       'Proč je těžký počítač těžké porazit? Když se hromádky liší o d, pozice, kde menší hodnota je přesně ⌊d×φ⌋ (φ≈1,618), je prohrávající pozicí (P-pozice), např. (1,2), (3,5), (8,13), (12,20); z každé jiné pozice lze jedním tahem dojít do P-pozice, zatímco z P-pozice jakýkoli tah vrátí hru do vyhrávající pozice. Těžký počítač vždy vrací pozici do P; abyste ho porazili, musíte každým tahem také vracet pozici do P. Nápověda ukáže vítězný tah a vysvětlí vzorec; pokud už jde o P-pozici, sdělí, že vítězný tah neexistuje. Počet nápověd: Lehká 3, Střední 2, Těžká 1'
+    ],
+    ro: [
+      'Jocul Wythoff: două grămezi de pietre au la început câte ceva pietre (Ușor 5 și 8, Normal 9 și 14, Greu 13 și 21). Cel aflat la rând trebuie să ia oricâte pietre dintr-o grămadă A, sau din grămada B, sau același număr din ambele grămezi; cine ia ultima piatră (sau golește ambele grămezi) câștigă',
+      'Operare: atingeți mai întâi „Grămada A”, „Grămada B” sau „Ambele grămezi”, apoi reglați cu − / ＋ cantitatea de luat și apăsați „Ia” pentru confirmare; calculatorul răspunde apoi. Când pietrele se termină, se face bilanțul imediat: dacă tu golești → treci (100 de puncte); dacă calculatorul golește → pierzi runda, iar scorul este numărul de pietre pe care le-ai luat în rundă. „Reîncepeți” începe o rundă nouă',
+      'De ce e greu calculatorul la Greu? Când grămezile diferă cu d, poziția în care cea mai mică este exact ⌊d×φ⌋ (φ≈1,618) este o poziție pierzătoare (poziție P), de exemplu (1,2), (3,5), (8,13), (12,20); din orice altă poziție se poate ajunge într-un pas în P, iar din P orice mutare readuce o poziție câștigătoare. Calculatorul la Greu readuce mereu poziția în P; ca să-l învingi, și tu trebuie să readuci poziția în P la fiecare mutare. „Indiciu” dă mutarea câștigătoare și explică formula; dacă poziția este deja P, explică că nu există mutare câștigătoare. Număr de indicii: Ușor 3, Normal 2, Greu 1'
+    ],
+    fil: [
+      'Wythoff\'s game: may dalawang bunton ng bato na may ilang piraso sa simula (Madali 5 at 8, Normal 9 at 14, Mahirap 13 at 21). Ang tao sa turno ay kailangang kumuha ng kahit anong positibong bilang mula sa bunton A, o sa bunton B, o parehong bilang mula sa dalawang bunton; ang makakuha ng huling bato (o makapag-alis ng laman ng dalawang bunton) ay panalo',
+      'Paano: i-tap muna ang “Bunton A”, “Bunton B”, o “Dalawang bunton”, pagkatapos ay i-adjust gamit ang − / ＋ ang bilang na kukunin, at pindutin ang “Kunin” para kumpirmahin; saka sasagot ang kompyuter. Kapag naubos ang bato, agad na magbubuod: kapag ikaw ang nag-alis ng lahat → panalo (100 puntos); kapag kompyuter ang nag-alis → talo ka sa round na ito, at ang puntos mo ay ang bilang ng batong nakuha mo sa round. Ang “Simulan muli” ay bagong laro',
+      'Bakit mahirap talunin ang kompyuter sa Mahirap? Kapag ang pagkakaiba ng dalawang bunton ay d, ang posisyong ang mas maliit ay eksaktong ⌊d×φ⌋ (φ≈1.618) ay natalong posisyon (P-position), gaya ng (1,2), (3,5), (8,13), (12,20); mula sa ibang posisyon ay laging may isang hakbang patungo sa P, ngunit mula sa P ang anumang galaw ay bumabalik sa panalong posisyon. Laging ibinabalik ng Mahirap na kompyuter ang posisyon sa P; para talunin ito, kailangang ibalik mo rin sa P ang posisyon sa bawat galaw. Ang “Pahiwatig” ay nagbibigay ng panalong galaw at nagpapaliwanag ng formula; kapag P na ang posisyon, sasabihin nito na walang panalong galaw. Bilang ng pahiwatig: Madali 3, Normal 2, Mahirap 1'
     ]
   },
   'euclid': {
@@ -43270,6 +47542,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Euklidova hra: počáteční dvojice jsou (7,2) lehká, (12,5) střední, (18,5) těžká. V každém tahu lze od většího čísla odečíst libovolný kladný násobek menšího (1×, 2×… dokud výsledek není záporný); když jedno číslo klesne na 0, hráč, který tah provedl, okamžitě vyhrává',
       'Ovládání: rozhraní vypíše všechny aktuálně povolené násobkové tlačítka (např. Odečíst 1×, Odečíst 2×); klepnutím na tlačítko provedete tah a počítač poté odpoví. Když číslo klesne na 0, výsledek se spočítá: pokud jste na 0 dostali vy, vyhráváte (100 bodů); pokud na 0 dostal počítač, tuto hru prohráváte a vaše skóre = počet tahů, které jste v této hře udělali × 10. Restart začne novou hru',
       'Proč to souvisí se zlatým řezem? Když jsou čísla různá a větší / menší < φ (φ≈1,618), jde o prohrávající pozici: lze odečíst jen 1×, což soupeři předá vyhrávající pozici; kdykoli je větší / menší ≥ φ, existuje tah, kterým lze odečíst vhodný násobek a vrátit pozici do prohrávající. Těžký počítač tento tah dělá vždy; Nápověda ukáže násobek a vysvětlí podmínku poměru; pokud je větší přesným celočíselným násobkem menšího, nápověda připomene odečíst rovnou na 0 a vyhrát. Počet nápověd: Lehká 3, Střední 2, Těžká 1'
+    ],
+    ro: [
+      'Jocul lui Euclid: cele două numere sunt la început (7,2) la Ușor, (12,5) la Normal, (18,5) la Greu. La fiecare pas se poate doar scădea din numărul mai mare un multiplu pozitiv oarecare al numărului mai mic (se poate scădea 1×, 2×… până când rezultatul nu e negativ); când unul dintre numere ajunge la 0, cel care a făcut mutarea câștigă imediat',
+      'Operare: interfața afișează toate butoanele de multipli legali (de exemplu „Scade 1×”, „Scade 2×”); atingeți un buton pentru a face o mutare, iar calculatorul răspunde apoi. Când un număr ajunge la 0 se face bilanțul: dacă tu duci la 0 → treci (100 de puncte); dacă calculatorul duce la 0 → pierzi runda, iar scorul = numărul de mutări făcute de tine în rundă × 10. „Reîncepeți” începe o rundă nouă',
+      'De ce are legătură cu proporția de aur? Când numerele sunt diferite și mare/mic < φ (φ≈1,618), este o poziție pierzătoare: atunci se poate scădea doar 1×, ceea ce predă adversarului poziția câștigătoare; cât timp mare/mic ≥ φ, există o mutare cu un anumit multiplu care readuce poziția în cea pierzătoare. Calculatorul la Greu face mereu această mutare; „Indiciu” dă multiplul de scăzut și explică condiția raportului; dacă numărul mare este exact multiplu al celui mic, indiciul te anunță să scazi direct la 0 și să câștigi. Număr de indicii: Ușor 3, Normal 2, Greu 1'
+    ],
+    fil: [
+      'Euclid\'s game: ang paunang dalawang numero ay (7,2) sa Madali, (12,5) sa Normal, (18,5) sa Mahirap. Bawat hakbang, maaari lamang bawasan ang mas malaking numero ng kahit anong positibong multiple ng mas maliit (maaaring 1×, 2×… hanggang hindi maging negatibo ang resulta); kapag umabot sa 0 ang isa sa mga numero, agad na panalo ang gumawa ng hakbang na iyon',
+      'Paano: ililista ng interface ang lahat ng legal na button ng multiple (halimbawa “Bawas 1×”, “Bawas 2×”); i-tap ang isang button para makagawa ng galaw, saka sasagot ang kompyuter. Kapag umabot sa 0: ikaw ang nagpababa sa 0 → panalo (100 puntos); kompyuter ang nagpababa → talo ka sa round, at ang puntos = bilang ng galaw mo sa round × 10. Ang “Simulan muli” ay bagong laro',
+      'Bakit may kaugnayan sa golden ratio? Kapag hindi pantay ang dalawang numero at ang malaki/maliit < φ (≈1.618), natalong posisyon ito: 1× lamang ang maaaring ibawas, na nagbibigay sa kalaban ng panalong posisyon; kapag malaki/maliit ≥ φ, may isang galaw na may bestimmong multiple na nagbabalik sa natalong posisyon. Laging ginagawa ito ng Mahirap na kompyuter; ang “Pahiwatig” ay nagbibigay ng multiple na ibawas at nagpapaliwanag ng kondisyon ng ratio; kapag ang malaki ay eksaktong multiple ng maliit, ipapaalala ng pahiwatig na ibawas diretso sa 0 para manalo. Bilang ng pahiwatig: Madali 3, Normal 2, Mahirap 1'
     ]
   },
   'goofspiel': {
@@ -43372,6 +47654,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Dražební válka (Goofspiel, čistě strategická karetní hra): každý hráč má nabídkové karty 1..N a cenové karty 1..N se zamíchají a odhalují jedna za kolo. V každém kole oba tajně vyloží jednu nepoužitou nabídkovou kartu: vyšší nabídka získá body ceny kola, remíza nedá nikomu nic a použité karty se odkládají. Po N kolech vyhrává vyšší celkový součet; remíza není výhra. Obtížnost: Lehká N=5 / 3 nápovědy / počítač nabízí náhodně; Střední N=7 / 2 nápovědy / počítač nabídne kartu nejbližší hodnotě ceny kola; Těžká N=9 / 1 nápověda / počítač nabídne kartu nejbližší hodnotě (cena kola × součet vlastních zbývajících nabídkových karet ÷ součet zbývajících cen)',
       'Ovládání: když jste na tahu, klepněte na jedno tlačítko Nabídnout N a proveďte nabídku; poté se ukáže, co jste vy a počítač v tomto kole nabídli, kdo získal cenu, a aktuální skóre. Pokud nejde o poslední kolo, klepněte na Další kolo a odhalte další cenovou kartu. Pořadí cenových karet a pořadí odhalování jsou náhodné; použité nabídky se odkládají. Tlačítko nápovědy navrhne nejlepší nabídku pro toto kolo podle vašich zbývajících karet a zbývajícího součtu cen (každé použití spotřebuje jednu nápovědu). Restart začne znovu a znovu zamíchá cenové karty',
       'Malá strategie: abyste získali cenu, musíte nabídnout více než počítač; remíza nedá nikomu nic. Vysoká cena stojí za vysokou nabídku, ale velkých karet je omezeně: pokud v tomto kole očekáváte prohru s počítačem, můžete zahrát nejmenší kartu a omezit ztrátu, abyste velké karty ušetřili na větší ceny; naopak, když pochopíte pravidlo počítače, můžete cenu sebrat nejmenší kartou, která ho porazí o jeden stupeň. Počítač používá jen veřejné informace (cena tohoto kola, součet zbývajících cen, vlastní zbývající karty) a nikdy nevidí vaši aktuální volbu; ani nápověda nepoužívá nic jiného než vaše vlastní zbývající karty a neprozradí počítačovu tajnou nabídku'
+    ],
+    ro: [
+      'Licitație-război (Goofspiel, joc de cărți cu strategie pură): fiecare jucător are cărți de licitație 1..N, iar cărțile-premiu 1..N se amestecă și se întorc pe rând. În fiecare rundă ambele părți joacă în secret câte o carte de licitație nefolosită: cel cu licitația mai mare câștigă punctele premiului rundei, la egalitate nimeni nu primește puncte, iar cărțile folosite se aruncă. După N runde câștigă cel cu totalul mai mare; egalitatea nu e victorie. Dificultăți: Ușor N=5 / 3 indicii / calculatorul licitează aleator; Normal N=7 / 2 indicii / calculatorul joacă cea mai apropiată carte de valoarea premiului rundei; Greu N=9 / 1 indiciu / calculatorul joacă cea mai apropiată carte de „premiul rundei × suma cărților proprii rămase ÷ suma premiilor rămase”',
+      'Operare: când vă vine rândul, atingeți un buton „Licitează N” pentru a face oferta; apoi se arată cât a licitat fiecare, cine a câștigat premiul și scorul curent. Dacă nu e ultima rundă, atingeți „Runda următoare” pentru a întoarce următoarea carte-premiu. Ordinea cărților-premiu și ordinea de întoarcere sunt aleatoare; cărțile de licitație folosite se aruncă. Butonul de indiciu sugerează, pe baza cărților voastre rămase și a sumei premiilor rămase, cea mai bună carte de jucat în rundă (fiecare folosire consumă un indiciu). „Reîncepeți” reîncepe și reamestecă premiile',
+      'Mică strategie: ca să luați premiul trebuie să licitați mai mult decât calculatorul, iar la egalitate nimeni nu primește puncte. Premiile de valoare mare merită oferte mari, dar cărțile mari se termină: dacă prevedeți că veți pierde runda, jucați cea mai mică carte ca să limitați pierderea și păstrați cărțile mari pentru premii mai mari; invers, după ce înțelegeți tiparul calculatorului, puteți lua premiul cu cea mai mică carte cu un nivel peste a lui. Calculatorul se bazează doar pe informații publice (premiul rundei, suma premiilor rămase, propriile cărți rămase) și nu vă vede alegerea din rundă; nici indiciul nu vă dezvăluie ce joacă în secret calculatorul, ci doar vă sfătuiește după cărțile voastre rămase'
+    ],
+    fil: [
+      'Bidding war (Goofspiel, purong diskarteng laro ng baraha): bawat manlalaro ay may mga bidding card na 1..N, at ang mga prize card na 1..N ay hinalo-halo at ibinubukas isa-isa bawat round. Bawat round, palihim na naglalabas ang dalawang panig ng isang hindi pa nagagamit na bidding card: ang mas mataas ang bid ay nanalo ng puntos ng prize sa round, walang puntos ang tabla, at itinatapon ang nagamit na bid card. Pagkatapos ng N round, panalo ang may mas mataas na kabuuan; hindi panalo ang tabla. Antas: Madali N=5 / 3 pahiwatig / random na nagbi-bid ang kompyuter; Normal N=7 / 2 pahiwatig / ang kompyuter ay naglalabas ng pinakamalapit sa halaga ng prize ng round; Mahirap N=9 / 1 pahiwatig / ang kompyuter ay naglalabas ng pinakamalapit sa “prize ng round × kabuuan ng sariling natitirang bid card ÷ kabuuan ng natitirang prize”',
+      'Paano: sa turno mo, i-tap ang button na “Mag-bid ng N” para mag-bid; pagkatapos ay ipapakita ang naging bid ng dalawa, kung sino ang nanalo ng prize, at ang kasalukuyang iskor. Kung hindi pa huling round, i-tap ang “Susunod na round” para buksan ang susunod na prize card. Random ang pagkakasunod-sunod at pagbubukas ng mga prize card; itinatapon ang nagamit na bid card. Ang button ng pahiwatig ay magmumungkahi ng pinakamagandang bid card sa round ayon sa natitirang baraha mo at kabuuan ng natitirang prize (bawat paggamit ay kumakain ng isang pahiwatig). Ang “Simulan muli” ay nagsisimulang muli at muling hinahalo ang mga prize card',
+      'Maliit na estratehiya: kailangang mas mataas ang bid mo kaysa sa kompyuter para makuha ang prize, at walang puntos ang tabla. Ang mahahalagang prize ay dapat bidan ng mataas, ngunit ang malalaking card ay nauubos: kapag inaasahan mong matatalo sa round na ito, ilabas ang pinakamaliit na card para mabawasan ang lugi at itago ang malalaking card para sa mas malalaking prize; sa kabilang dako, kapag naintindihan mo na ang pattern ng kompyuter, maaari mong makuha ang prize gamit ang pinakamaliit na card na isang antas lang ang taas sa kanya. Gumagamit lamang ang kompyuter ng pampublikong impormasyon (prize ng round, kabuuan ng natitirang prize, sariling natitirang card) at hindi sumisilip sa napili mo sa round; ang pahiwatig ay nagbibigay din ng payo ayon lamang sa sarili mong natitirang card at hindi ibinubunyag ang lihim na bid ng kompyuter'
     ]
   },
   'hearts': {
@@ -43474,6 +47766,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hearts (varianta bez předávání karet): 4 hráči (vy + 3 počítače), 52 karet, 13 každému, celkem 13 zdvihů. V každém zdvihu každý zahraje jednu kartu a musí se držet barvy první karty; pokud danou barvu nemá, může odhodit libovolnou kartu. Každé srdce je 1 trestný bod, pikovou dámu 13 bodů; čím nižší součet trestných bodů, tím lépe',
       'Zvláštní pravidla: držitel ♣2 zahajuje první zdvih vyložením ♣2; v prvním zdvihu nelze hrát srdce ani pikovou dámu (ledaže v ruce zbývají jen trestné karty). Srdce jsou zlomená poté, co byla jednou odhozena, a pak lze srdcem zahajovat (pokud vám zbývají jen srdce, je to dovoleno). Pokud jeden hráč posbírá všech 13 srdcí a pikovou dámu (původních 26 bodů), nastane situace, kdy získá 0 bodů a ostatní tři dostanou po 26 bodech',
       'Ovládání a bodování: nahoře se zobrazuje číslo aktuálního zdvihu, váš průběžný trestný součet a počet nápověd. Karty můžete klepat jen ve svém tahu: světle fialové jsou povolené karty, šedé jsou karty, které teď nelze zahrát (např. kvůli povinnosti držet barvu). Nápověda navrhne kartu pro tento tah se stejnou strategií jako těžký počítač a vysvětlí důvod (následovat, odhodit nebo zahájit); nápovědy: Lehká 3 / Střední 2 / Těžká 1; Restart znovu rozdá. Po 13 zdvizích vyhrává nejnižší trestný součet, shoda na nejnižším také prochází; skóre = max(20, 100 − 5 × váš konečný trestný součet). Počítač hraje jen ze své ruky a veřejného stavu hry, nenahlíží vám do karet'
+    ],
+    ro: [
+      'Hearts (varianta fără schimb de cărți): 4 jucători (tu + 3 calculatoare), 52 de cărți, câte 13 fiecăruia, 13 levate. La fiecare levată fiecare joacă o carte și trebuie să urmeze culoarea cărții de deschidere; dacă nu are culoarea, poate arunca orice carte. Fiecare inimă costă 1 punct, dama de pică costă 13 puncte; penalizarea mai mică este mai bună',
+      'Reguli speciale: jucătorul care are ♣2 deschide prima levată cu ♣2; la prima levată nu se pot juca inimi sau dama de pică (în afară de cazul când în mână au rămas doar cărți de penalizare). După ce o inimă a fost aruncată o dată, inimile sunt „sparte” și pot fi conduse; (dacă ți-au rămas doar inimi, este permis). Dacă același jucător adună toate cele 13 inimi și dama de pică (cele 26 de puncte inițiale), se declanșează „adunatul tuturor celor treisprezece”: el primește 0 puncte, iar ceilalți trei primesc câte 26 de puncte',
+      'Operare și punctaj: sus se afișează numărul levatei curente, penalizarea ta în timp real și numărul de indicii. Poți atinge cărțile doar când este rândul tău: cele evidențiate cu mov sunt legale, cele gri nu pot fi jucate acum (trebuie urmată culoarea de deschidere etc.). „Indiciu” sugerează, cu aceeași strategie ca a calculatorului la Greu, ce carte să joci la mâna aceasta și explică motivul (urmare, aruncare sau deschidere), cu numărul de indicii Ușor 3 / Normal 2 / Greu 1; „Reîncepeți” împarte din nou. După 13 levate câștigă cel cu penalizarea cea mai mică, iar și egalitatea la vârf înseamnă trecere; scor = max(20, 100 − 5 × penalizarea ta finală). Calculatorul joacă doar după propria mână și după cărțile publice de pe masă, fără să vă vadă cărțile'
+    ],
+    fil: [
+      'Hearts (variant na walang pasahan): 4 na manlalaro (ikaw + 3 kompyuter), 52 baraha, tig-13 bawat isa, 13 trick. Bawat trick, isang baraha ang ilalabas ng bawat isa, at kailangang sundan ang suit ng unang baraha; kapag wala nito, maaaring magtapon ng kahit ano. Ang bawat puso ay 1 puntos, ang reyna ng spade ay 13 puntos; mas mababa ang parusa, mas mabuti',
+      'Espesyal na panuntunan: ang may hawak ng ♣2 ang maglalabas ng ♣2 sa unang trick; bawal ang puso o reyna ng spade sa unang trick (maliban kung mga penalty card na lamang ang nasa kamay). Kapag naipatapon na ang isang puso, “nabasag” na ito at maaari nang manguna sa puso (kung puso na lamang ang natitira sa iyo, pinapayagan). Kapag nakolekta ng isang tao ang lahat ng 13 puso at ang reyna ng spade (ang orihinal na 26 puntos), magaganap ang “kolektang labintatlo”: siya ay makakakuha ng 0 puntos, at ang iba pang tatlo ay makakakuha ng 26 puntos bawat isa',
+      'Paano at pagpupuntos: ipinapakita sa itaas ang kasalukuyang trick, ang live na parusa mo, at bilang ng pahiwatig. Maaari ka lamang mag-tap ng baraha kapag turno mo na: ang lila ay legal, ang abo ay hindi maaaring ilabas sa ngayon (kailangang sundan ang suit at iba pa). Ang “Pahiwatig” ay magmumungkahi, gamit ang parehong estratehiya ng Mahirap na kompyuter, kung anong baraha ang ilalabas mo at magpapaliwanag ng dahilan (pagsunod, pagtapon, o pamumuno), na may bilang na Madali 3 / Normal 2 / Mahirap 1; ang “Simulan muli” ay muling namimigay. Pagkatapos ng 13 trick, panalo ang may pinakamababang parusa, at ang tabla sa pinakamababa ay pasado rin; puntos = max(20, 100 − 5 × huling parusa mo). Naglalaro ang kompyuter ayon lamang sa sariling kamay at pampublikong kalagayan ng laro, hindi sumisilip sa baraha mo'
     ]
   },
   'kayles': {
@@ -43576,6 +47878,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pravidla: v řadě je 13 kuželek, očíslovaných 1..13 zleva doprava. Vy a počítač se střídáte: v každém tahu můžete srazit 1 stojící kuželku nebo 2 sousední stojící kuželky (mezi nimiž je sražená kuželka, už nejsou sousední). Kdo srazí poslední kuželku, vyhrává – remízy neexistují a jiné bodování není',
       'Ovládání a obtížnost: ve svém tahu se dole vypíšou všechny povolené tahy: jednotlivá kuželka Srazit 5 nebo sousední dvojice Srazit 8+9; klepnutím se tah provede. Nahoře se zobrazuje počet sražených, aktuální kolo a počet nápověd; Nápověda dá nejlepší tah podle přesné analýzy těžké úrovně a vysvětlí ho; Restart začne znovu. Lehká: počítač je zcela náhodný (3 nápovědy); Střední: chamtivý – pokud existuje sousední dvojice, srazí nejlevější pár, jinak nejlevější jednotlivou kuželku (2 nápovědy); Těžká: počítač a nápovědy používají Spragueovy–Grundyho hodnoty (1 nápověda)',
       'Strategie a bodování: rozdělte stojící kuželky na souvislé úseky. Pro úsek délky n platí pevná SG hodnota g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. SG celé pozice je XOR součet g hodnot úseků. XOR 0 je prohrávající pozice: kdo čelí 0, nakonec prohraje, pokud soupeř nechybuje. Na začátku má 13 kuželek SG=1, takže první hráč má vítězné tahy – sražení kuželky 3, 5, 7, 9 nebo 11 nechá soupeři 0 (těžká nápověda vybere nejlevější, tedy 3). Po každém tahu se snažte nechat soupeři XOR 0; pokud to nejde, vyberte tah, který soupeři dá nejmenší XOR. Výhra 100 bodů, prohra 20 bodů'
+    ],
+    ro: [
+      'Regulă: 13 popice de bowling pe un rând, numerotate 1..13 de la stânga la dreapta. Tu și calculatorul jucați pe rând: la fiecare mutare poți doborî 1 popic încă în picioare sau 2 popice alăturate încă în picioare (dacă între ele e un popic căzut, nu mai sunt alăturate). Cine doboară ultimul popic câștigă — nu există egalitate și nici alt mod de a puncta.',
+      'Operare și dificultate: când îți vine rândul, dedesubt sunt listate toate mutările legale: un singur popic „Doboară 5” sau o pereche alăturată „Doboară 8+9”; atingeți pentru a executa. Sus se afișează numărul de popice căzute, tura curentă și numărul de indicii; „Indiciu” dă cea mai bună mutare conform analizei exacte de la Greu și o explică; „Reîncepeți” pornește din nou. La Ușor calculatorul joacă complet aleator (3 indicii); la Normal calculatorul e lacom: dacă există două popice alăturate, doboară perechea cea mai din stânga, altfel popicul cel mai din stânga (2 indicii); la Greu calculatorul și indiciile folosesc valorile Sprague–Grundy (1 indiciu).',
+      'Strategie și punctaj: împărțiți popicele rămase în picioare în segmente consecutive; un segment de lungime n are o valoare SG fixă g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Valoarea SG a întregii poziții este XOR-ul (suma fără carry) al valorilor g ale segmentelor. XOR 0 este o „poziție pierzătoare”: cine primește 0 pierde în final dacă adversarul nu greșește. La început, cele 13 popice au SG 1, deci primul jucător are mutări câștigătoare — doborârea popicului 3, 5, 7, 9 sau 11 lasă 0 adversarului (indiciul de la Greu alege popicul 3, cel mai din stânga). După fiecare mutare, încercați să lăsați adversarului XOR 0; dacă nu există o astfel de mutare, alegeți-o pe cea care îi lasă adversarului cel mai mic XOR. Victorie = 100 de puncte, înfrângere = 20 de puncte.'
+    ],
+    fil: [
+      'Panuntunan: 13 bowlings pin sa isang hilera, may numerong 1..13 mula kaliwa pakanan. Salit-salit na gagalaw ka at ang kompyuter: bawat galaw ay maaaring patumbahin ang 1 pin na nakatayo pa, o 2 magkatabing pin na nakatayo pa (kapag may tumbang pin sa pagitan, hindi na sila magkatabi). Ang makapatumba ng huling pin ay panalo — walang tabla, at walang ibang paraan ng pagpupuntos.',
+      'Paano at antas: sa turno mo, nakalista sa ibaba ang lahat ng legal na galaw: isang pin na “Patumbahin ang 5” o magkatabing pares na “Patumbahin ang 8+9”; i-tap para isagawa. Ipinapakita sa itaas ang bilang ng tumbang pin, kasalukuyang turno, at bilang ng pahiwatig; ang “Pahiwatig” ay nagbibigay ng pinakamagandang galaw ayon sa eksaktong pagsusuri ng Mahirap at nagpapaliwanag; ang “Simulan muli” ay nagsisimulang muli. Sa Madali, random na naglalaro ang kompyuter (3 pahiwatig); sa Normal, sakim ang kompyuter: kapag may magkatabing dalawang pin, ipapatumba ang pares na pinakasolok, kung wala ay ang isang pin na pinakasolok (2 pahiwatig); sa Mahirap, gumagamit ang kompyuter at mga pahiwatig ng Sprague–Grundy values (1 pahiwatig).',
+      'Estratehiya at puntos: hatiin ang mga nakatayong pin sa magkakasunod na segment; ang segment na may habang n ay may takdang SG value g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Ang SG value ng buong posisyon ay ang XOR ng mga g value ng bawat segment. Ang XOR 0 ay “natalong posisyon”: ang makatatanggap ng 0 ay matatalo sa bandang huli kapag hindi nagkamali ang kalaban. Sa simula, ang 13 pin ay may SG 1, kaya ang unang manlalaro ay may panalong galaw — ang pagpapatumba sa pin 3, 5, 7, 9, o 11 ay nag-iiwan ng 0 sa kalaban (pinipili ng pahiwatig sa Mahirap ang pin 3, pinakasolok). Pagkatapos ng bawat galaw, sikaping mag-iwan ng XOR 0 sa kalaban; kapag walang ganitong galaw, piliin ang nag-iiwan ng pinakamaliit na XOR sa kalaban. Panalo = 100 puntos, pagkatalo = 20 puntos.'
     ]
   },
   'chopsticks': {
@@ -43678,6 +47990,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pravidla: každý hráč má dvě ruce, na začátku každou za 1. Střídavě: útok – dotkněte se jednou svou živou rukou jedné živé ruky soupeře; dotčená ruka přičte hodnotu vaší ruky, a pokud dosáhne 5 nebo více, zemře a změní se na 0. Rozdělení – když jsou obě ruce živé, můžete celkový počet prstů přerozdělit na dvě ruce, každou nejméně 1 a nejvýše 4 (např. 2+2 → 1+3, 2+3 → 1+4); výsledek stejný jako současný se nepočítá jako tah. Mrtvá ruka nemůže útočit, nelze ji napadnout ani oživit rozdělením. Hráč, kterému obě ruce zemřely, prohrává; tah, který zabije obě soupeřovy ruce, okamžitě vyhrává. Pokud se stejná pozice (stejný hráč na tahu, všechny čtyři ruce shodné) objeví potřetí, je to remíza',
       'Ovládání a obtížnost: ve svém tahu se dole vypíšou všechny povolené tahy: A→B znamená, že svou rukou A udeříte soupeřovu ruku B, a ⇄x+y znamená rozdělení na x a y; klepnutím na tlačítko tah provedete. Nahoře se zobrazují hodnoty rukou obou hráčů (0 = mrtvá ruka), aktuální kolo a počet nápověd. Lehká: počítač vybere náhodný povolený tah (3 nápovědy); Střední: počítač je chamtivý – pokud může zabít jednu soupeřovu ruku, přednostně zabije tu s nejvyšší hodnotou (čímž minimalizuje součet zbývajících soupeřových rukou), jinak dodržuje pevné pořadí (nejprve útok, pak rozdělení, menší hodnoty první) (2 nápovědy); Těžká a nápovědy používají naprosto přesnou zpětnou analýzu výhry/prohry (1 nápověda). Nápověda vysvětlí, zda je soupeř po tomto tahu odsouzen k prohře, nebo ještě může vyhrát; Restart začne znovu',
       'Strategie a bodování: všech 225 povolených pozic (dvě ruce každého hráče seřazené vzestupně, hodnoty 0–4) lze rozdělit na vyhrávající a prohrávající, teoretické remízy neexistují: 160 vyhrávajících, 65 prohrávajících. Výchozí (1,1) proti (1,1) je prohrávající: první hráč má jen tah 1→1, načež má soupeř vítěznou odpověď – proto těžký počítač jako první vyhrává; chcete-li zažít vítězství, vyberte střední nebo lehký počítač. Klíčová myšlenka: vždy se snažte nechat soupeři prohrávající pozici; v prohrávajících pozicích zvolte nejtvrdší tah. Výhra 100 bodů, prohra nebo remíza po třetím zopakování 20 bodů'
+    ],
+    ro: [
+      'Regulă: fiecare parte are două mâini, la început fiecare cu 1. Se joacă pe rând: atac — atingeți una dintre mâinile voastre vii de una dintre mâinile vii ale adversarului; mâna atinsă adună numărul degetelor tale, iar dacă ajunge la 5 sau mai mult moare și devine 0; împărțire — când ambele mâini sunt vii, puteți redistribui totalul degetelor în două mâini cu cel puțin 1 și cel mult 4 (de exemplu 2+2 poate deveni 1+3, 2+3 poate deveni 1+4), iar un rezultat identic cu cel actual nu contează ca mutare. Mâinile moarte nu pot ataca, nu pot fi atacate și nu pot fi înviate prin împărțire. Cine rămâne cu ambele mâini moarte pierde; mutarea care lasă adversarul cu ambele mâini moarte câștigă imediat. Dacă aceeași poziție (aceeași parte la rând, toate cele patru mâini identice) apare a treia oară, e remiză.',
+      'Operare și dificultate: când îți vine rândul, dedesubt sunt listate toate mutările legale: A→B înseamnă că folosești mâna ta A pentru a lovi mâna B a adversarului, ⇄x+y înseamnă împărțire în x și y; atingeți butonul pentru a executa. Sus se afișează degetele ambelor părți (0 = mână moartă), tura curentă și numărul de indicii. La Ușor calculatorul alege o mutare legală la întâmplare (3 indicii); la Normal calculatorul e lacom: dacă poate elimina o mână a adversarului, prioritizează eliminarea celei cu valoarea cea mai mare (care lasă suma mâinilor rămase a adversarului cea mai mică), altfel respectă o ordine fixă (mai întâi atac, apoi împărțire, valorile mici primele) (2 indicii); la Greu, calculatorul și indiciile folosesc analiza retroactivă exactă câștig/pierdere (1 indiciu). „Indiciu” explică dacă după această mutare adversarul e condamnat sau mai poate câștiga; „Reîncepeți” pornește din nou.',
+      'Strategie și punctaj: toate cele 225 de poziții legale (cele două mâini ale fiecăruia, sortate crescător, valori 0–4) se împart în poziții câștigătoare sau pierzătoare, fără remiză teoretică: 160 câștigătoare, 65 pierzătoare. Deschiderea (1,1) contra (1,1) este pierzătoare: primul jucător are doar 1→1, după care adversarul are un răspuns câștigător — deci calculatorul la Greu câștigă când mută primul; pentru a gusta victoria, alegeți calculatorul Normal sau Ușor. Ideea cheie: de fiecare dată încercați să lăsați adversarului o poziție pierzătoare; dintre pozițiile pierzătoare, alegeți mutarea cea mai încăpățânată. Victorie 100 de puncte, înfrângere sau remiză prin triplă repetare 20 de puncte.'
+    ],
+    fil: [
+      'Panuntunan: bawat manlalaro ay may dalawang kamay, bawat isa ay 1 sa simula. Salit-salit: pag-atake — idampi ang isa sa iyong buhay na kamay sa isa sa buhay na kamay ng kalaban; ang tinamaan na kamay ay madadagdagan ng bilang ng daliri ng kamay mo, at kapag umabot sa 5 o higit pa ay namamatay ito at nagiging 0; paghahati — kapag buhay ang dalawang kamay, maaaring hatiin muli ang kabuuang bilang ng daliri sa dalawang kamay na tig-kahit 1 at hindi hihigit sa 4 (halimbawa ang 2+2 ay maaaring maging 1+3, ang 2+3 ay maaaring maging 1+4), at ang resultang katulad ng kasalukuyan ay hindi itinuturing na galaw. Ang patay na kamay ay hindi makakaatake, hindi maaaring atakihin, at hindi mabubuhay sa paghahati. Ang matitirang may dalawang patay na kamay ay matatalo; ang galaw na nag-iiwan sa kalaban ng dalawang patay na kamay ay agad na panalo. Kapag ang parehong posisyon (parehong panig na gagalaw, pareho ang apat na kamay) ay lumabas sa ikatlong beses, tabla.',
+      'Paano at antas: sa turno mo, nakalista sa ibaba ang lahat ng legal na galaw: ang A→B ay nangangahulugang gagamitin mo ang kamay A para atakihin ang kamay B ng kalaban, ang ⇄x+y ay paghahati sa x at y; i-tap ang button para isagawa. Ipinapakita sa itaas ang daliri ng dalawang panig (0 = patay na kamay), kasalukuyang turno, at bilang ng pahiwatig. Sa Madali, random na pumipili ng legal na galaw ang kompyuter (3 pahiwatig); sa Normal, sakim ang kompyuter: kapag kaya nitong patayin ang isang kamay ng kalaban, inuuna nitong patayin ang may pinakamataas na halaga (para pinakamaliit ang matitirang kabuuan ng kalaban), kung hindi ay sumusunod sa takdang ayos (atake muna, tapos hati, mas maliit na halaga muna) (2 pahiwatig); sa Mahirap, gumagamit ang kompyuter at pahiwatig ng eksaktong win/loss retrograde analysis (1 pahiwatig). Ipinapaliwanag ng “Pahiwatig” kung matatalo na ba ang kalaban o makakapanalo pa pagkatapos ng galaw na ito; ang “Simulan muli” ay nagsisimulang muli.',
+      'Estratehiya at puntos: lahat ng 225 legal na posisyon (ang dalawang kamay ng bawat isa, nakaayos pataas, halaga 0–4) ay mahahati sa panalo o natatalo, walang teoretikal na tabla: 160 panalo, 65 natatalo. Ang simula (1,1) laban sa (1,1) ay natalo: iisa lamang ang galaw ng unang manlalaro na 1→1, at pagkatapos ay may panalong sagot ang kalaban — kaya panalo ang Mahirap na kompyuter kapag siya ang mauna; para maranasan ang panalo, piliin ang Normal o Madaling kompyuter. Pangunahing ideya: laging sikaping mag-iwan ng natalong posisyon sa kalaban; sa mga natalong posisyon, piliin ang pinakamatigas na galaw. Panalo 100 puntos, pagkatalo o tabla dahil sa tatlong pag-ulit 20 puntos.'
     ]
   },
   'treblecross': {
@@ -43805,6 +48127,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pravidla: 12 políček v řadě (očíslovaných 1–12 zleva doprava). Dva hráči střídavě píšou X do prázdného políčka – oba píšou X a použité políčko nelze použít znovu. Kdo svým tahem vytvoří tři po sobě jdoucí X (XXX) v řadě, okamžitě vyhrává. Než se všech 12 políček zaplní, trojice se nutně objeví (nejdéle lze umístit 8 X a 4 prázdná políčka bez trojice), takže remíza neexistuje',
       'Ovládání a obtížnost: ve svém tahu klepněte na libovolné prázdné políčko s číslem a vložte X; po tahu se v políčku zobrazí X. Nahoře se zobrazují počet tahů, aktuální kolo a počet nápověd; Nápověda dá tah podle přesné analýzy těžké úrovně a vysvětlí důvod; Restart začne znovu. Lehká: počítač hraje náhodně (3 nápovědy); Střední: počítač okamžitě vyhraje, může-li vytvořit trojici, jinak vybere místo, po kterém má soupeř nejméně políček k okamžitému vytvoření trojice (2 nápovědy); Těžká používá přesnou W/L/D zpětnou analýzu všech 4096 stavů 12 políček a při výhře vyhrává nejrychleji, při prohře volí nejvíce zdržující tah (1 nápověda)',
       'Strategie a bodování: protože oba píšou X do stejné řady, ponechat soupeři políčko, ze kterého příštím tahem udělá XXX, znamená darovat mu výhru. Přesný výsledek prázdné desky 12 políček je prohra prvního a výhra druhého hráče (optimální hra končí po 6 tazích): ať první hráč položí X kamkoli, druhý má vítěznou odpověď. Když hrajete těžký počítač jako první, nápověda ukáže nejtvrdší tah; chcete-li zažít vítěznou strategii, zvolte druhý tah (nebo nechte lehký/střední počítač začít). Výhra 100 bodů, prohra nebo remíza 20 bodů'
+    ],
+    ro: [
+      'Regulă: 12 căsuțe pe un rând (numerotate 1–12 de la stânga la dreapta). Cei doi jucători scriu pe rând X în căsuțe goale — amândoi scriu X, iar căsuțele marcate nu mai pot fi folosite. Cine, după ce pune X, face ca trei căsuțe consecutive pe orizontală să fie toate X (XXX) câștigă imediat. Înainte de a se umple toate cele 12 căsuțe apare obligatoriu un triplu (cel mai lung șir fără triplu are 8 X plus 4 căsuțe goale), deci jocul nu are remiză.',
+      'Operare și dificultate: când îți vine rândul, atingeți orice căsuță goală numerotată pentru a pune X; după mutare căsuța arată X. Sus se afișează numărul de mutări făcute, tura curentă și numărul de indicii; „Indiciu” dă punctul de plasare conform analizei exacte de la Greu și explică motivul; „Reîncepeți” pornește din nou. La Ușor calculatorul joacă aleator (3 indicii); la Normal calculatorul câștigă imediat dacă poate face trei la rând, altfel alege poziția cu cele mai puține căsuțe în care adversarul ar putea face imediat trei (2 indicii); la Greu folosește analiza retroactivă exactă W/L/D pentru toate cele 4096 de stări ale celor 12 căsuțe, câștigând cât mai repede când e în poziție câștigătoare și alegând mutarea care amână cel mai mult când e în poziție pierzătoare (1 indiciu).',
+      'Strategie și punctaj: deoarece amândoi scriu X pe același rând, să lași adversarului o căsuță goală care i-ar permite să facă XXX la mutarea următoare înseamnă să-i dai victoria. Rezultatul exact al tablei goale cu 12 căsuțe este primul jucător pierde, al doilea câștigă (joc optim în 6 mutări): oriunde ar pune primul jucător, al doilea are un răspuns câștigător. Când joci cu Greu și ești primul, indiciul arată mutarea cea mai încăpățânată; pentru a vedea ideea câștigătoare, alege să fii al doilea (sau lasă Normal/Ușor să mute primul). Victorie 100 de puncte, înfrângere sau remiză 20 de puncte.'
+    ],
+    fil: [
+      'Panuntunan: 12 kahon sa isang hilera (may numerong 1–12 mula kaliwa pakanan). Salit-salit na magsusulat ng X ang dalawang manlalaro sa bakanteng kahon — parehong X ang sinusulat, at hindi na magagamit muli ang nasulatan. Ang makagawa ng tatlong magkakasunod na X (XXX) nang pahalang pagkatapos maglagay ay agad na panalo. Bago mapuno ang 12 kahon ay tiyak na may lalabas na triple (ang pinakamahabang ayos na walang triple ay 8 X at 4 na bakanteng kahon), kaya walang tabla ang larong ito.',
+      'Paano at antas: sa turno mo, i-tap ang kahit anong may numerong bakanteng kahon para maglagay ng X; pagkatapos ay X ang makikita sa kahon. Ipinapakita sa itaas ang bilang ng nagawang galaw, kasalukuyang turno, at bilang ng pahiwatig; ang “Pahiwatig” ay nagbibigay ng puwesto ayon sa eksaktong pagsusuri ng Mahirap at nagpapaliwanag ng dahilan; ang “Simulan muli” ay nagsisimulang muli. Sa Madali, random na naglalagay ang kompyuter (3 pahiwatig); sa Normal, agad na mananalo ang kompyuter kapag kaya nitong magtatlong magkakasunod, kung hindi ay pipiliin ang puwestong may pinakakaunting kahon kung saan agad makagagawa ng tatlo ang kalaban (2 pahiwatig); sa Mahirap, gumagamit ng eksaktong W/L/D retrograde sa lahat ng 4096 na estado ng 12 kahon, pinakamabilis na panalo kapag panalo ang posisyon at pinakamatagal na paglaban kapag natalo (1 pahiwatig).',
+      'Estratehiya at puntos: dahil parehong X ang sinusulat sa iisang hilera, ang pag-iiwan sa kalaban ng bakanteng kahon na makakagawa ng XXX sa susunod na galaw ay pagbibigay ng panalo. Ang eksaktong resulta ng walang laman na 12 kahon ay natatalo ang nauna, nananalo ang nahuli (6 na galaw sa pinakamainam na laro): saan man maglagay ang nauna, may panalong sagot ang nahuli. Kapag Mahirap ang kalaban at ikaw ang nauna, ipinapakita ng pahiwatig ang pinakamatigas na galaw; para makita ang panalong ideya, piliin ang pagiging nahuli (o hayaang ang Madali/Normal ang mauna). Panalo 100 puntos, pagkatalo o tabla 20 puntos.'
     ]
   },
   'grundy': {
@@ -43932,6 +48264,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pravidla: na začátku je jen jedna hromádka s 20 kameny. Dva hráči střídavě vyberou hromádku s alespoň 3 kameny a rozdělí ji na dvě nestejná kladná celá čísla (např. 3→1+2, 4→1+3 (ne 2+2), 5→1+4 nebo 2+3, 20→9+11). Hromádky s 1 nebo 2 kameny už nelze dělit; hráč, který nemá co rozdělit, prohrává. Remízy neexistují a jiné bodování není',
       'Ovládání a obtížnost: nahoře se zobrazují všechny hromádky jako řada bloků – číslo na bloku je počet kamenů a širší blok znamená větší hromádku; dole je aktuální SG XOR součet. Ve svém tahu se dole vypíšou všechna povolená rozdělení (např. 20→9+11), klepnutím se provedou; Nápověda dá nejlepší tah podle přesné analýzy těžké úrovně a vysvětlí ho; Restart začne znovu. Lehká: počítač vybere náhodné povolené rozdělení (3 nápovědy); Střední: počítač vždy rozdělí největší hromádku a oddělí jen 1 (např. 20→1+19, 12→1+11), deterministicky (2 nápovědy); Těžká: počítač a nápovědy používají přesné Spragueovy–Grundyho hodnoty (1 nápověda)',
       'Strategie a bodování: pro hromádku n kamenů je SG hodnota g(n) nejmenší nezáporné celé číslo, které se nevyskytuje mezi XOR součty SG hodnot dvou nestejných částí po rozdělení n: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; SG celé pozice = XOR součet g(h) všech hromádek. XOR 0 je prohrávající pozice (kdo čelí 0, nakonec prohraje, pokud soupeř nechybuje). Výchozích 20 má XOR 0: první hráč prohrává a druhý vyhrává, a ze všech 9 počátečních rozdělení má po každém XOR jiný než 0 (v 8 případech 3 a 20→2+18 dává 4). Proto těžký počítač jako druhý vyhrává jistě; jako první vám nápověda ukáže nejtvrdší odpor a můžete přepnout na střední/lehký nebo nechat počítač začít a zažít výhru. Po každém tahu se snažte nechat soupeři XOR 0; při shodě těžká úroveň vybere vyváženější rozdělení. Výhra 100 bodů, prohra 20 bodů'
+    ],
+    ro: [
+      'Regulă: la început este o singură grămadă de 20 de pietre. Cei doi jucători aleg pe rând o grămadă cu cel puțin 3 pietre și o împart în două numere întregi pozitive inegale (de exemplu 3→1+2, 4→1+3 (nu 2+2), 5→1+4 sau 2+3, 20→9+11). Grămezile de 1 sau 2 pietre nu mai pot fi împărțite; cine nu mai are nicio grămadă de împărțit pierde. Jocul nu are remiză și nici alt mod de a puncta.',
+      'Operare și dificultate: sus, toate grămezile sunt afișate ca o serie de blocuri — numărul de pe bloc este numărul de pietre, iar cu cât blocul e mai lat, cu atât grămada e mai mare; jos se afișează XOR-ul SG al poziției curente. Când îți vine rândul, dedesubt sunt listate toate împărțirile legale (de exemplu „20→9+11”); atingeți pentru a executa; „Indiciu” dă cea mai bună mutare conform analizei exacte de la Greu și o explică; „Reîncepeți” pornește din nou. La Ușor calculatorul alege aleator dintre împărțirile legale (3 indicii); la Normal calculatorul desparte mereu cea mai mare grămadă și scoate doar 1 (de exemplu 20→1+19, 12→1+11), în mod determinist (2 indicii); la Greu calculatorul și indiciile folosesc valorile exacte Sprague–Grundy (1 indiciu).',
+      'Strategie și punctaj: valoarea SG g(n) a unei grămezi de n pietre este cel mai mic număr întreg nenegativ care nu apare printre XOR-urile părților inegale în care se poate împărți n: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; valoarea SG a întregii poziții = XOR-ul tuturor g(h). XOR 0 este poziție pierzătoare (cine primește 0 pierde în final dacă adversarul nu greșește). La început, cele 20 de pietre au XOR 0: primul jucător pierde, al doilea câștigă, iar dintre cele 9 împărțiri inițiale, 8 lasă XOR 3, iar 20→2+18 lasă XOR 4 (niciuna nu lasă 0). Deci la Greu, jucând al doilea, calculatorul câștigă sigur; dacă ești primul, indiciul îți arată cea mai stabilă rezistență; poți alege și Normal/Ușor sau lăsa calculatorul să mute primul pentru a gusta victoria. După fiecare mutare, încercați să lăsați adversarului XOR 0; la egalitate, la Greu se alege împărțirea mai echilibrată. Victorie 100 de puncte, înfrângere 20 de puncte.'
+    ],
+    fil: [
+      'Panuntunan: sa simula ay may isang bunton lamang ng 20 bato. Salit-salit na pipili ang dalawang manlalaro ng buntong may hindi bababa sa 3 bato at hahatiin ito sa dalawang hindi pantay na positibong integer (halimbawa 3→1+2, 4→1+3 (hindi 2+2), 5→1+4 o 2+3, 20→9+11). Ang buntong may 1 o 2 bato ay hindi na mahahati; ang walang mahahating bunton sa turno niya ay matatalo. Walang tabla at walang ibang paraan ng pagpupuntos ang larong ito.',
+      'Paano at antas: ipinapakita sa itaas ang lahat ng bunton bilang serye ng bloke — ang numero sa bloke ay bilang ng bato, at mas malapad ang bloke ay mas malaki ang bunton; sa ibaba ay ipinapakita ang SG XOR ng kasalukuyang posisyon. Sa turno mo, nakalista sa ibaba ang lahat ng legal na paghahati (halimbawa “20→9+11”); i-tap para isagawa; ang “Pahiwatig” ay nagbibigay ng pinakamagandang galaw ayon sa eksaktong pagsusuri ng Mahirap at nagpapaliwanag; ang “Simulan muli” ay nagsisimulang muli. Sa Madali, random na pumipili ng legal na hati ang kompyuter (3 pahiwatig); sa Normal, laging hinahati ng kompyuter ang pinakamalaking bunton at 1 lamang ang inilalabas (halimbawa 20→1+19, 12→1+11), deterministic (2 pahiwatig); sa Mahirap, gumagamit ang kompyuter at pahiwatig ng eksaktong Sprague–Grundy values (1 pahiwatig).',
+      'Estratehiya at puntos: ang SG value g(n) ng buntong may n bato ay ang pinakamaliit na hindi negatibong integer na hindi lumalabas sa mga XOR ng dalawang hindi pantay na bahagi ng n: g(1..20)=0,0,1,0,2,1,0,2,1,0,2,1,3,2,1,3,2,4,3,0; ang SG value ng buong posisyon = XOR ng lahat ng g(h). Ang XOR 0 ay natalong posisyon (ang makatanggap ng 0 ay matatalo sa bandang huli kapag hindi nagkamali ang kalaban). Sa simula, ang 20 bato ay may XOR 0: natatalo ang nauna, nananalo ang nahuli, at sa 9 na paunang hati, 8 ang nag-iiwan ng XOR 3, at ang 20→2+18 ay nag-iiwan ng XOR 4 (walang nag-iiwan ng 0). Kaya sa Mahirap, kapag nahuli ang kompyuter ay tiyak ang panalo nito; kapag nauna ka, ipinapakita ng pahiwatig ang pinakamatatag na paglaban, at maaari ka ring pumili ng Normal/Madali o hayaang ang kompyuter ang mauna para maranasan ang panalo. Pagkatapos ng bawat galaw, sikaping mag-iwan ng XOR 0 sa kalaban; kapag pantay-pantay, pinipili ng Mahirap ang mas balanseng hati. Panalo 100 puntos, pagkatalo 20 puntos.'
     ]
   },
   'pig': {
@@ -44059,6 +48401,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pravidla: jedna kostka, cíl 100 bodů, vy a počítač se střídáte. Ve svém tahu můžete zvolit Hodit kostkou nebo Ukončit. Hod 2–6: hodnota se přičte k bodům tohoto kola a můžete házet dál nebo kdykoli ukončit; hod 1: body tohoto kola se celé zruší a na řadu jde počítač. Ukončit: body tohoto kola se trvale přičtou k vašemu celkovému skóre; kdo první dosáhne 100 nebo více bodů, vyhrává, remízy neexistují. Počítač hází a ukončuje automaticky podle obtížnosti a dodržuje stejné pravidlo nulování při jedničce',
       'Ovládání a obtížnost: nahoře se zobrazují vaše celkové skóre, celkové skóre počítače, kdo je na tahu a zbývající nápovědy; uprostřed velká kostka ukazuje poslední hod a pod ní jsou body tohoto kola. Ve svém tahu klepněte na Hodit kostkou pro jeden hod nebo na Ukončit pro uložení bodů (není dostupné při 0 bodech kola); Nápověda dá radu hodit nebo ukončit i s odůvodněním; Restart začne znovu. Tři úrovně počítače se rozhodují podle vlastní hranice ukončení: Lehká ukončí při ≥10 bodech kola (3 nápovědy); Střední při ≥15 (2 nápovědy); Těžká při ≥20 (1 nápověda); pokud body kola stačí k dosažení 100 celkových bodů, vždy ukončí',
       'Strategie a bodování: každý hod má pravděpodobnost 1/6, že padne 1, což vynuluje všechny dosud nasbírané body tohoto kola; očekávaný přírůstek bodů na hod je (2+3+4+5+6)/6 = 3,33 bodu (při hodu 1 je přírůstek 0 a nepočítá se do něj ztráta uložených bodů kola; podmíněně na to, že nepadne 1, je průměr pěti stran 2–6 roven 4 bodům). Nápověda se řídí hranicí ukončení 20 bodů: pokud jsou body tohoto kola ≥20 nebo jsou celkové body plus body kola ≥100, doporučí ukončit; jinak doporučí házet dál a řekne, kolik bodů do 20 ještě chybí. Lehká ukončuje brzy a skóruje pomalu; hranice Těžké je blíže optimu a má vyšší dlouhodobou úspěšnost (pevná náhodná sekvence, 400 her: Těžká vs Lehká asi 73,5 %, Těžká vs Střední 60 %, Střední vs Lehká 68,8 %). Výhra 100 bodů, prohra 20 bodů; každá hra je nezávislá a náhodná, Restart nebo Hrát znovu začne znovu'
+    ],
+    ro: [
+      'Regulă: un zar, ținta 100 de puncte, tu și calculatorul jucați pe rând. Când îți vine rândul poți alege „Aruncă zarul” sau „Oprește”. Dacă iese 2–6: punctele se adaugă la scorul turei și poți arunca din nou sau te poți opri oricând; dacă iese 1: tot scorul turei se pierde și vine rândul calculatorului. Oprire: scorul turei se adaugă definitiv la totalul tău; cine adună primul 100 de puncte sau mai mult câștigă, fără remiză. Tura calculatorului aruncă/oprește automat după dificultate, respectând aceeași regulă a lui 1 care șterge tot.',
+      'Operare și dificultate: sus se afișează totalul tău, totalul calculatorului, tura și indiciile rămase; zarul mare din mijloc arată ultima aruncare, iar dedesubt este „scorul turei”. Când îți vine rândul, atinge „Aruncă zarul” pentru o aruncare și „Oprește” pentru a încasa (nu poți opri când tura are 0 puncte); „Indiciu” dă recomandarea de a arunca sau de a opri, cu motivul; „Reîncepeți” pornește din nou. Cele trei trepte de calculator decid după propriile praguri de oprire: Ușor se oprește la ≥10 puncte în tură (3 indicii); Normal la ≥15 puncte (2 indicii); Greu la ≥20 de puncte (1 indiciu); dacă scorul turei e deja suficient ca totalul să ajungă la 100, se oprește obligatoriu.',
+      'Strategie și punctaj: fiecare aruncare are probabilitatea 1/6 să dea 1 și să anuleze tot ce s-a strâns în tură; câștigul așteptat de puncte pe aruncare este (2+3+4+5+6)/6 = 3,33 puncte (la 1 câștigul e 0; nu se scade pierderea scorului acumulat al turei; dacă nu iese 1, media condiționată a celor cinci fețe 2–6 este 4 puncte). Indiciul urmează pragul de oprire de 20 de puncte: dacă tura are ≥20 de puncte sau totalul plus tura este deja ≥100, recomandă oprirea; altfel recomandă să arunci din nou și îți spune câte puncte mai lipsesc până la 20. Ușor se oprește devreme și punctează lent; Greu are pragul mai aproape de optim și câștigă mai des pe termen lung (eșantion cu numere aleatoare fixe, 400 de jocuri: Greu contra Ușor ≈73,5%, Greu contra Normal 60%, Normal contra Ușor 68,8%). Victorie 100 de puncte, înfrângere 20 de puncte; fiecare joc e aleator și independent, reînceperea sau „încă un joc” pornește de la zero.'
+    ],
+    fil: [
+      'Panuntunan: isang dice, target na 100 puntos, salit-salit kayo ng kompyuter. Sa turno mo, pumili ng “Ihagis ang dice” o “Tumigil”. Kapag 2–6 ang lumabas: idadagdag ang puntos sa iskor ng turno at maaari kang maghagis muli o tumigil anumang oras; kapag 1 ang lumabas: mawawala ang lahat ng iskor ng turno at turno na ng kompyuter. Pagtigil: permanenteng idadagdag sa kabuuan mo ang iskor ng turno; ang unang makakaabot sa 100 puntos o higit pa ay panalo, walang tabla. Awtomatikong naghahagis/tumitigil ang kompyuter ayon sa antas, sa ilalim ng parehong panuntunang nagbubura ang 1.',
+      'Paano at antas: ipinapakita sa itaas ang kabuuan mo, kabuuan ng kompyuter, turno, at natitirang pahiwatig; ang malaking dice sa gitna ay nagpapakita ng huling hagis, at sa ibaba ang “iskor ng turno”. Sa turno mo, i-tap ang “Ihagis ang dice” para sa isang hagis at ang “Tumigil” para itago (hindi maaaring tumigil kapag 0 puntos ang turno); ang “Pahiwatig” ay nagbibigay ng payo kung maghahagis o titigil, kasama ang dahilan; ang “Simulan muli” ay nagsisimulang muli. Ang tatlong antas ng kompyuter ay may sariling linya ng pagtigil: Madali ay tumitigil sa ≥10 puntos sa turno (3 pahiwatig); Normal sa ≥15 puntos (2 pahiwatig); Mahirap sa ≥20 puntos (1 pahiwatig); kapag sapat na ang iskor ng turno para umabot sa 100 ang kabuuan, tiyak na titigil ito.',
+      'Estratehiya at puntos: bawat hagis ay may 1/6 na tsansang lumabas ang 1 at mabura ang lahat ng naipon sa turno; ang inaasahang dagdag na puntos bawat hagis ay (2+3+4+5+6)/6 = 3.33 puntos (0 kapag 1; hindi binabawas ang pagkawala ng naipon sa turno; kapag hindi 1 ang lumabas, ang kondisyonal na average ng limang mukha 2–6 ay 4 puntos). Ang pahiwatig ay sumusunod sa 20-puntos na linya ng pagtigil: kapag ≥20 puntos ang turno, o ≥100 na ang kabuuan dagdag ang turno, ipinapayo ang pagtigil; kung hindi ay ipinapayo ang paghagis muli at sinasabi kung ilang puntos pa ang kulang para umabot sa 20. Maagang tumitigil ang Madali at mabagal ang puntos; mas malapit sa optimal ang linya ng Mahirap at mas mataas ang tsansang manalo sa katagalan (fixed random seed na 400 laro: Mahirap laban sa Madali ≈73.5%, Mahirap laban sa Normal 60%, Normal laban sa Madali 68.8%). Panalo 100 puntos, pagkatalo 20 puntos; independyente at random ang bawat laro, at ang simulan muli o maglaro muli ay nagsisimula sa zero.'
     ]
   },
   'pente': {
@@ -44186,6 +48538,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pravidla: deska 9×9 (sloupce A–I zleva doprava, řady 1–9 shora dolů), hrajete černými a začínáte, počítač hraje bílými jako druhý. V každém tahu položte jeden kámen na prázdný průsečík; položené kameny se už nepohybují. Po položení, pokud ve vodorovné, svislé nebo šikmé linii leží přímo vedle nového kamene právě dva sousední soupeřovy kameny a na jejich druhé straně je přímo váš kámen, ty dva se sevřou a okamžitě odstraní. Jeden tah může sevřít více dvojic v různých směrech nebo na obou stranách téže linie (řeší se jen dvojice přímo související s nově položeným kamenem, žádné řetězové reakce). Vyhrajete, když vytvoříte pět svých kamenů v řadě vodorovně, svisle nebo šikmo; také okamžitě vyhrává nasbírání celkem 5 sevřených dvojic (10 kamenů). Pokud se všech 81 průsečíků zaplní, aniž by někdo dosáhl pěti v řadě a oba mají méně než 5 sevřených dvojic, hra je remíza',
       'Ovládání a obtížnost: nahoře se zobrazují počty sevřených dvojic vás a počítače, aktuální kolo a zbývající nápovědy. Na desce 9×9 uprostřed je ● váš černý kámen, ○ bílý kámen počítače a · prázdný průsečík. Ve svém tahu klepněte na libovolný prázdný průsečík a položte kámen; počítač pak táhne automaticky. Nápověda dá návrh s odůvodněním a Restart začne novou hru. Tři úrovně počítače: Lehká dělá jen jednostupňové hodnocení vlastního prospěchu (sleduje jen své linie a zisky z braní a může opomenout obranu); Střední dělá dvouúrovňové hledání α-β a zablokuje vaše okamžité vítězné tahy; Těžká dělá čtyřúrovňové hledání α-β a hodnotí vzorce (volná čtyřka, nucená čtyřka, volná trojka, dvojice k sevření atd.), chopí se iniciativy, blokuje hrozby a hledá dvojité hrozby. AI čte jen veřejnou desku a nepodvádí; všechny úrovně okamžitě vyhrají, pokud je vítězný tah k dispozici',
       'Strategie a bodování: pět v řadě je hlavní cesta a sevření je způsob, jak narušit soupeřovy linie a budovat druhou cestu k výhře – sevření 5 dvojic vyhrává stejně okamžitě jako pět v řadě. Časté body: položení kamene do volné čtyřky (čtyři v řadě s oběma konci volnými) je téměř nemožné ubránit; vytvoření dvojité hrozby (tah, který připraví dva vítězné body na příští tah) porazí soupeře, který dokáže zablokovat jen jeden; když má soupeř čtyřku, musíte zablokovat jeho okamžitý vítězný bod nebo ji zrušit sevřením; sevření funguje jen na právě dva sousední soupeřovy kameny – tři spojené soupeřovy kameny sevřít nelze. Nápověda navrhuje v tomto pořadí: ① tahy, které okamžitě vyhrají (pět v řadě nebo 5 sevřených dvojic); ② tahy, které vytvoří dvojitou hrozbu, když soupeř nemá okamžitou výhru; ③ tahy, které zablokují všechny soupeřovy okamžité vítězné body (jinak varuje, že je těžké je zastavit); ④ tahy se sevřením; ⑤ jinak útočný bod podle jednostupňového hodnocení. Bodování: výhra 100 bodů, remíza 40 bodů, prohra 20 bodů; Restart nebo Hrát znovu začne znovu'
+    ],
+    ro: [
+      'Regulă: tablă de 9×9 (coloanele A–I de la stânga la dreapta, rândurile 1–9 de sus în jos); tu joci cu negru și muți primul, calculatorul joacă cu alb și mută al doilea. La fiecare pas se pune o piatră pe o intersecție goală, iar după plasare pietrele nu se mai mișcă. După plasare, dacă pe orizontală, verticală sau diagonală, imediat lângă piatra nouă se află exact două pietre adiacente ale adversarului, iar dincolo de ele se află o piatră de-a ta, cele două sunt prinse, capturate și imediat scoase. O mutare poate captura mai multe perechi în mai multe direcții sau pe ambele părți ale aceleiași linii (se rezolvă doar perechile direct legate de piatra nou plasată, fără reacții în lanț). Câștigi cu cinci pietre proprii consecutive pe orizontală, verticală sau diagonală sau capturând în total 5 perechi (10 pietre). Dacă toate cele 81 de intersecții se umplu fără ca nimeni să facă cinci în linie și ambele părți au mai puțin de 5 perechi capturate, este remiză.',
+      'Operare și dificultate: sus se afișează numărul de perechi capturate de tine și de calculator, tura curentă și indiciile rămase; pe tabla de 9×9 din mijloc, ● este piatra ta neagră, ○ este piatra albă a calculatorului, iar · este locul gol. Când îți vine rândul, atinge orice loc gol pentru a pune o piatră; calculatorul mută apoi automat. „Indiciu” dă o sugestie cu motiv, iar „Reîncepeți” pornește din nou. Calculatorul are trei trepte: Ușor face doar o evaluare egoistă pe 1 nivel (se uită doar la liniile și câștigurile proprii de capturare, poate rata apărări); Normal face o căutare α-β pe 2 niveluri și îți blochează mutările câștigătoare imediate; Greu face o căutare α-β pe 4 niveluri și evaluează tiparele (patru liber, patru forțat, trei liber, perechi de capturat etc.), ia inițiativa, blochează amenințările și caută amenințări duble. AI-ul citește doar tabla publică și nu trișează; toate treptele câștigă direct când au o victorie imediată.',
+      'Strategie și punctaj: cinci în linie este calea principală, iar capturarea este mijlocul de a strica liniile adversarului și de a construi o a doua cale spre victorie — capturarea a 5 perechi câștigă la fel de imediat ca cinci în linie. Puncte frecvente: plasarea unei pietre care formează patru liber (patru în linie cu ambele capete goale) este aproape imposibil de apărat; crearea unei „amenințări duble” (o mutare care pregătește două puncte câștigătoare pentru tura următoare) poate învinge un adversar care poate bloca doar unul; dacă adversarul are patru în linie, trebuie mai întâi să blochezi punctul său câștigător imediat sau să-l rezolvi prin capturare; capturarea funcționează doar asupra exact două pietre adiacente ale adversarului — trei pietre conectate nu pot fi capturate. Indiciul prioritizează astfel: ① mutările care câștigă imediat (cinci în linie sau capturarea a 5 perechi); ② mutările care creează o amenințare dublă când adversarul nu are victorie imediată; ③ mutările care blochează toate punctele câștigătoare imediate ale adversarului (altfel avertizează că e greu de oprit); ④ mutările care capturează; ⑤ în rest, oferă un punct ofensiv pe baza evaluării pe 1 nivel. Punctaj: victorie 100 de puncte, remiză 40 de puncte, înfrângere 20 de puncte; reînceperea sau „încă un joc” pornește din nou.'
+    ],
+    fil: [
+      'Panuntunan: 9×9 na board (mga kolumnang A–I mula kaliwa pakanan, mga row na 1–9 mula itaas pababa); ikaw ang itim at maunang gagalaw, ang kompyuter ang puti at pangalawa. Bawat turno, maglalagay ng isang bato sa bakanteng interseksyon; kapag nailagay na, hindi na gumagalaw ang mga bato. Pagkatapos maglagay, kapag sa pahalang, patayo, o dayagonal na linya ay may eksaktong dalawang magkatabing bato ng kalaban na katabi mismo ng bagong bato mo, at sa kabilang panig ng dalawang iyon ay may bato mo, ang dalawang iyon ay makukulong, makukuha, at agad na aalisin. Ang isang galaw ay maaaring makakuha ng maraming pares sa iba\'t ibang direksyon o sa magkabilang panig ng parehong linya (ang mga pares lamang na direktang kaugnay ng bagong nailagay na bato ang sinasabi; walang chain reaction). Panalo ka kapag nakagawa ng limang sariling bato na magkakasunod pahalang, patayo, o dayagonal, o nakakuha ng kabuuang 5 pares (10 bato). Kapag napuno ang lahat ng 81 interseksyon nang walang nakagawa ng limang magkakasunod at parehong wala pang 5 pares na nakuha ang dalawang panig, tabla.',
+      'Paano at antas: ipinapakita sa itaas ang bilang ng pares na nakuha mo at ng kompyuter, kasalukuyang turno, at natitirang pahiwatig; sa 9×9 na board sa gitna, ang ● ay ang itim mong bato, ang ○ ay ang puting bato ng kompyuter, at ang · ay bakanteng interseksyon. Sa turno mo, i-tap ang kahit anong bakanteng interseksyon para maglagay ng bato; pagkatapos ay awtomatikong gagalaw ang kompyuter. Ang “Pahiwatig” ay nagbibigay ng mungkahi na may dahilan, at ang “Simulan muli” ay nagsisimulang muli. Tatlong antas ang kompyuter: sa Madali, 1-ply na makasariling pagsusuri lamang (tinitingnan lamang ang sariling linya at kita sa pagkuha, maaaring makaligtaan ang depensa); sa Normal, 2-ply na α-β search at haharangin ang mga agad na panalong galaw mo; sa Mahirap, 4-ply na α-β search at sinusuri ang mga pattern (buhay na apat, sapilitang apat, buhay na tatlo, pares na makukuha, at iba pa), nangunguna, humaharang sa banta, at naghahanap ng dobleng banta. Pampublikong board lamang ang binabasa ng AI at hindi nandaraya; lahat ng antas ay direktang mananalo kapag may agad na panalo.',
+      'Estratehiya at puntos: ang limang magkakasunod ang pangunahing layunin, at ang pagkuha ay paraan para sirain ang linya ng kalaban at bumuo ng pangalawang paraan ng panalo — ang pagkuha ng 5 pares ay kasing-agad ng limang magkakasunod. Karaniwang mahahalagang punto: ang paglagay ng batong bumubuo ng buhay na apat (apat na magkakasunod na bukas ang dalawang dulo) ay halos hindi maipagtatanggol; ang paggawa ng “dobleng banta” (isang galaw na naghahanda ng dalawang panalong punto sa susunod na turno) ay makakatalo sa kalabang makakaharang lamang ng isa; kapag may apat na magkakasunod ang kalaban, kailangan mo munang harangin ang agad nitong panalong punto o lutasin ito sa pagkuha; gumagana lamang ang pagkuha sa eksaktong dalawang magkatabing bato ng kalaban — tatlong magkakadugtong na bato ay hindi makukuha. Ganito ang prayoridad ng pahiwatig: ① mga galaw na agad na panalo (limang magkakasunod o pagkuha ng 5 pares); ② mga galaw na gumagawa ng dobleng banta kapag walang agad na panalo ang kalaban; ③ mga galaw na humaharang sa lahat ng agad na panalong punto ng kalaban (kung hindi ay nagbabala na mahirap itong pigilan); ④ mga galaw na nakakakuha; ⑤ kung hindi, nagbibigay ng opensibong punto batay sa 1-ply na pagsusuri. Puntos: panalo 100 puntos, tabla 40 puntos, pagkatalo 20 puntos; ang simulan muli o maglaro muli ay nagsisimula muli.'
     ]
   },
   'ataxx': {
@@ -44313,6 +48675,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pravidla: Ataxx se hraje na desce 7×7 a v každém ze čtyř rohů je jeden kámen: bílý obsadil levý horní roh (A1) a pravý dolní roh (G7), černý pravý horní roh (G1) a levý dolní roh (A7). Hrajete černými a začínáte, počítač hraje bílými. Každý tah musíte pohnout jedním svým kamenem a vybrat jednu ze dvou možností: ① klonování – přesuňte kámen na sousední prázdné pole (vodorovně, svisle nebo šikmo, Chebyshevova vzdálenost 1), původní kámen zůstane stát, takže fakticky přibude jeden kámen; ② skok – přesuňte kámen na pole přesně dvě pole daleko (vodorovně, svisle, šikmo nebo jako kůň, Chebyshevova vzdálenost 2), původní pole se uvolní a počet kamenů zůstane stejný. Cílové pole musí být prázdné. Po přistání se všechny sousední nepřátelské kameny v okolí 8 polí kolem cílového pole okamžitě obrátí na vaši barvu; obrátí se jen nepřátelské kameny sousedící s cílovým polem, kameny sousedící s původním polem zůstanou nedotčené',
       'Ovládání a obtížnost: nahoře se zobrazují počty kamenů obou stran, aktuální kolo a zbývající nápovědy; na prostřední desce 7×7 je ● váš černý kámen, ○ bílý kámen počítače a · prázdné pole. Ve svém tahu nejprve klepněte na svůj černý kámen, čímž ho vyberete, a poté na cílové prázdné pole; můžete také klepnout přímo na prázdné pole a systém přednostně zklonuje sousedním černým kamenem, jinak skočí černým kamenem vzdáleným dvě pole. Nápověda dá navrhované pole s odůvodněním a Restart začne znovu. Tři úrovně počítače: Lehká dělá jednostupňové intuitivní hodnocení (sleduje sílu kamenů a zisky z otáčení a může být přelstěna); Střední dělá dvouúrovňové hledání α-β; Těžká dělá tříúrovňové hledání α-β a hodnotí sílu kamenů, hodnotu rohů, pohyblivost a riziko vystavení. AI čte jen veřejnou desku a nepodvádí',
       'Strategie a bodování: vyhrává hráč s více kameny, proto je třeba u každého tahu spočítat rozdíl sil – otočení jednoho nepřátelského kamene pohne rozdílem o 2 kameny, klonování přidá jeden kámen navíc a skok počet kamenů nezvyšuje, často slouží k obsazení klíčových bodů nebo otočení více kamenů najednou. Rohy a okraje se obtížněji obklopují a jsou pevnými opěrnými body; pokud je kolem cílového pole hustě nepřátelských kamenů, můžete jich otočit mnoho najednou. Ale pozor: pokud váš kámen po položení sousedí s prázdným polem, kam může soupeř zahrát, další tah může velkou skupinu otočit zpět – nehromadte kameny kolem soupeře a šiřte se z bezpečných směrů. Když není povolený tah, kolo automaticky přejde; hra končí, když se deska zaplní nebo obě strany nemají tah: vyhrává hráč s více kameny a při rovnosti je remíza. Bodování: výhra 100 bodů, remíza 40 bodů, prohra 20 bodů; nápověda uvádí důvody v pořadí: okamžitě rozhodující koncový tah → cílové pole, které otočí nejvíce a nejvýhodněji → klonování k rozšíření → skok k obsazení klíčových bodů'
+    ],
+    ro: [
+      'Regulă: Ataxx se joacă pe o tablă de 7×7, cu câte o piesă în fiecare colț: albul ocupă colțul din stânga sus (A1) și pe cel din dreapta jos (G7), negrul ocupă colțul din dreapta sus (G1) și pe cel din stânga jos (A7). Tu joci cu negru și muți primul, calculatorul joacă cu alb. La fiecare pas trebuie să muți o piesă proprie, alegând una din două: ① clonare — mutați pe o celulă goală alăturată (orizontal, vertical sau diagonal, distanța Chebyshev 1), piesa de la locul inițial rămâne, deci apare una în plus; ② salt — mutați pe o celulă goală exact la două căsuțe distanță (orizontal, vertical, diagonal sau în L de cal, distanța Chebyshev 2), locul inițial se golește, iar numărul de piese rămâne același. Destinația nu poate fi ocupată. După plasare, toate piesele inamice adiacente din cele 8 celule din jurul destinației se întorc imediat în culoarea ta; doar piesele inamice adiacente destinației se întorc, cele de lângă locul inițial nu sunt afectate.',
+      'Operare și dificultate: sus se afișează numărul de piese al ambelor părți, tura curentă și indiciile rămase; pe tabla de 7×7 din mijloc, ● este piesa ta neagră, ○ este piesa albă a calculatorului, iar · este locul gol. Când îți vine rândul, atinge mai întâi piesa ta neagră pentru a o selecta, apoi atinge locul gol țintă; poți atinge direct și un loc gol, iar sistemul va prefera clonarea cu o piesă neagră alăturată, altfel saltul cu o piesă neagră de la două căsuțe distanță. „Indiciu” dă o destinație sugerată cu motiv, iar „Reîncepeți” pornește din nou. Calculatorul are trei trepte: Ușor face o evaluare intuitivă pe 1 nivel (cântărește forța pieselor și câștigul din întoarcere, poate fi contracarat); Normal face o căutare α-β pe 2 niveluri; Greu face o căutare α-β pe 3 niveluri și evaluează forța pieselor, valoarea colțurilor, mobilitatea și riscul de expunere. AI-ul citește doar tabla publică și nu trișează.',
+      'Strategie și punctaj: câștigă cel cu mai multe piese, așa că la fiecare pas trebuie calculată „diferența de piese” — întoarcerea unei piese inamice modifică diferența cu 2 piese, clonarea adaugă în plus o piesă, iar saltul nu mărește numărul de piese și e folosit adesea pentru a ocupa puncte-cheie sau a întoarce mai multe piese deodată. Colțurile și marginile sunt mai greu de încercuit și sunt puncte de sprijin sigure; dacă în jurul destinației sunt multe piese inamice, poți întoarce multe deodată. Dar atenție: dacă după plasare piesele tale sunt lipite de un loc gol în care adversarul poate juca, la mutarea următoare pot fi întoarse în masă — evita să aduni piesele lângă adversar și extinde-te din direcții sigure. Când nu există mutări legale, tura trece automat; jocul se termină când tabla e plină sau când niciuna dintre părți nu mai are mutări: câștigă cel cu mai multe piese, iar la număr egal e remiză. Punctaj: victorie 100 de puncte, remiză 40 de puncte, înfrângere 20 de puncte; indiciile se dau în ordinea: „mutarea finală care sigilează imediat victoria → destinația care întoarce cele mai multe piese și e cea mai favorabilă → clonare pentru expansiune → salt pentru puncte-cheie”.'
+    ],
+    fil: [
+      'Panuntunan: ang Ataxx ay nilalaro sa 7×7 na board, may isang piraso sa bawat sulok: ang puti ay nasa kaliwang itaas (A1) at kanang ibaba (G7), ang itim ay nasa kanang itaas (G1) at kaliwang ibaba (A7). Ikaw ang itim at maunang gagalaw, ang kompyuter ang puti. Bawat turno ay kailangang gumalaw ng isang sariling piraso, pumili sa dalawa: ① clone — lumipat sa katabing bakanteng kahon (pahalang, patayo, o pahilis, Chebyshev distance 1), nananatili ang piraso sa dating puwesto, kaya may dagdag na isa; ② jump — lumipat sa bakanteng kahon na eksaktong dalawang kahon ang layo (pahalang, patayo, pahilis, o hugis-kabayo, Chebyshev distance 2), mababakante ang dating puwesto, at hindi nagbabago ang bilang ng piraso. Hindi puwedeng may laman ang pupuntahan. Pagkalapag, ang lahat ng katabing piraso ng kalaban sa 8 kahon sa paligid ng pupuntahan ay agad na magiging kulay mo; ang mga piraso ng kalabang katabi lamang ng pupuntahan ang nababaligtad, at hindi apektado ang malapit sa dating puwesto.',
+      'Paano at antas: ipinapakita sa itaas ang bilang ng piraso ng dalawang panig, kasalukuyang turno, at natitirang pahiwatig; sa 7×7 na board sa gitna, ang ● ay ang itim mong piraso, ang ○ ay ang puting piraso ng kompyuter, at ang · ay bakanteng kahon. Sa turno mo, i-tap muna ang itim mong piraso para piliin, tapos i-tap ang target na bakanteng kahon; maaari ka ring mag-tap diretso sa bakanteng kahon, at uunahin ng system ang pag-clone gamit ang katabing itim na piraso, kung wala ay ang pag-jump gamit ang itim na pirasong dalawang kahon ang layo. Ang “Pahiwatig” ay nagbibigay ng mungkahing pupuntahan na may dahilan, at ang “Simulan muli” ay nagsisimulang muli. Tatlong antas ang kompyuter: sa Madali, 1-ply na intuitive na pagsusuri (tinatimbang ang lakas ng piraso at kita sa pagbaligtad, maaaring masagot ng kontra); sa Normal, 2-ply na alpha-beta search; sa Mahirap, 3-ply na alpha-beta search at sinusuri ang lakas ng piraso, halaga ng sulok, mobility, at panganib ng pagkakalantad. Pampublikong board lamang ang binabasa ng AI at hindi nandaraya.',
+      'Estratehiya at puntos: panalo ang may mas maraming piraso, kaya sa bawat galaw ay kailangang kalkulahin ang “pagkakaiba ng piraso” — ang pagbaligtad ng isang piraso ng kalaban ay nagbabago ng pagkakaiba ng 2 piraso, ang pag-clone ay may dagdag na isang piraso, at ang pag-jump ay hindi nagdaragdag ng bilang at kadalasang ginagamit para makuha ang mahahalagang punto o makabaligtad ng marami nang sabay. Mas mahirap palibutan ang mga sulok at gilid at nagsisilbing matibay na kuta; kapag siksik ang mga piraso ng kalaban sa paligid ng pupuntahan, marami ang mababaligtad nang sabay. Ngunit mag-ingat: kapag pagkalapag mo ay katabi ng bakanteng kahon na malalaroan ng kalaban ang iyong piraso, sa susunod na galaw ay maaaring mabaligtad nang maramihan pabalik — iwasang magpatong ng piraso malapit sa kalaban at magpalawak mula sa ligtas na direksyon. Kapag walang legal na galaw, awtomatikong lumilipas ang turno; nagtatapos ang laro kapag punô na ang board o wala nang galaw ang dalawang panig: panalo ang may mas maraming piraso, at tabla kapag pantay. Puntos: panalo 100 puntos, tabla 40 puntos, pagkatalo 20 puntos; ang mga pahiwatig ay ibinibigay sa ayos na: “panghuling galaw na agad na nagsisiguro ng panalo → pupuntahang nagbabaligtad ng pinakamarami at pinakapaborable → clone para lumawak → jump para makuha ang mahahalagang punto”.'
     ]
   },
   'gobblet': {
@@ -44440,6 +48812,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pravidla: Gobblet Gobblers se hraje na desce 3×3 a každý hráč má 6 kamenů: 2 velké, 2 střední a 2 malé, na začátku všechny v ruce. Hrajete červenými a začínáte, počítač hraje modrými. V každém tahu musíte provést právě jednu akci ze dvou možností: ① vezměte kámen z ruky a položte ho na libovolné prázdné pole nebo na jakýkoli menší kámen (může být soupeřův i váš; velký překryje střední nebo malý, střední jen malý a malý lze položit jen na prázdné pole); ② přesuňte svůj viditelný vrchní kámen na desce na jiné prázdné pole nebo na menší kámen (opět může překrýt svůj i soupeřův); když se vrchní kámen přesune, kámen pod ním se okamžitě znovu odhalí a viditelný vrchní kámen se počítá podle barvy, kterou ukazuje. Stejně velký nebo větší kámen překrýt nelze a soupeřův tah nelze přeskočit',
       'Ovládání a obtížnost: nahoře se zobrazují počty viditelných vrchních kamenů obou stran a aktuální kolo; pod nadpisem jsou dvě řady karet v ruce (červené pro vás, modré pro počítač) seřazené od velkých po malé a použité kameny jsou ztlumené. Ve svém tahu: klepněte na kámen, který ještě máte v ruce, a poté na cílové pole desky; nebo klepněte přímo na svůj vrchní kámen na desce a poté na cílové pole; opětovným klepnutím na vybraný kámen výběr zrušíte. Nápověda zvýrazní navrhovaný výchozí bod a cíl a jednou větou vysvětlí důvod; Restart začne novou hru. Tři úrovně počítače: Lehká dělá jen jednostupňové intuitivní hodnocení (a může být přelstěna); Střední dělá dvouúrovňové hledání α-β; Těžká dělá tříúrovňové hledání α-β. AI čte jen veřejnou desku a karty obou hráčů v ruce, je deterministická, nepodvádí a nikdy záměrně nedaruje kameny',
       'Strategie a bodování: kdo jako první dostane 3 své viditelné vrchní kameny do řady, sloupce nebo diagonály, okamžitě vyhrává; pokud po nějakém tahu mají oba hráči současně tři v řadě, podle pravidel této hry vyhrává hráč, který tah provedl; pokud se stejná pozice (uspořádání stohů na desce, karty v rukou obou hráčů a hráč na tahu jsou zcela shodné) objeví potřetí, hra je remíza. Velké kameny jsou nejmocnější, ale máte jen dva, proto s nimi šetřete: mohou překrýt soupeřův klíčový vrchní kámen a také ukrýt vaše malé kameny na později. Přesunutí vrchního kamene může změnit vlastnictví dvou linií najednou – odebrání vlastního vrchního kamene odkryje kámen pod ním, což může odhalit váš skrytý kámen a dokončit trojici, nebo odhalit soupeřův kámen a pomoci jemu spojit řadu, proto před tahem stohy pečlivě zkontrolujte. Umisťujte malé kameny doprostřed nebo do rohů na průzkum a donuťte soupeře utratit velké kameny; zároveň sledujte střední a velké kameny v soupeřově ruce a nenechte svou dvojici v řadě překrýt větším kamenem. Bodování: výhra 100 bodů, remíza 40 bodů, prohra 20 bodů'
+    ],
+    ro: [
+      'Regulă: Gobblet Gobblers (tic-tac-toe cu înghițire) se joacă pe o tablă de 3×3, fiecare parte are câte 6 piese: mari, mijlocii și mici, câte 2 din fiecare, toate în mână la început. Tu joci cu roșu și muți primul, calculatorul joacă cu albastru. La fiecare tură trebuie să faci o singură acțiune, alegând una din două: ① iei o piesă proprie din mână și o pui pe orice căsuță goală sau peste orice piesă mai mică (a adversarului sau a ta; cea mare poate acoperi mijlocie sau mică, cea mijlocie doar mică, cea mică doar pe căsuță goală); ② muți o piesă de sus vizibilă de pe tablă pe altă căsuță goală sau peste o piesă mai mică (tot a ta sau a adversarului); când piesa de sus este mutată, piesa de dedesubt, dacă există, reapare imediat, iar piesa de sus vizibilă aparține cui îi arată culoarea. Nu poți acoperi o piesă de aceeași mărime sau mai mare și nu poți sări tura.',
+      'Operare și dificultate: sus se afișează numărul de piese de sus vizibile ale ambelor părți și tura curentă; sub titlu, două rânduri de piese din mână (roșu pentru tine, albastru pentru calculator) sunt aranjate de la mare la mic, iar piesele folosite apar estompate. Când îți vine rândul: atinge o piesă încă disponibilă din mână, apoi atinge căsuța țintă de pe tablă pentru a o pune; sau atinge direct piesa ta de sus de pe tablă, apoi atinge căsuța țintă pentru a o muta (atingerea din nou a piesei selectate anulează selecția). „Indiciu” evidențiază punctul de plecare și destinația sugerate și explică într-o propoziție motivul; „Reîncepeți” reîncepe jocul. Calculatorul are trei trepte: Ușor face doar o evaluare intuitivă pe 1 nivel (poate fi contracarat); Normal face o căutare α-β pe 2 niveluri; Greu face o căutare α-β pe 3 niveluri. AI-ul citește doar tabla publică și mâinile ambelor părți; este determinist, nu trișează și nu dă intenționat piese.',
+      'Strategie și punctaj: cine face primul ca 3 piese proprii de sus vizibile să fie în linie pe orizontală, verticală sau diagonală câștigă imediat; dacă după o mutare ambele părți au simultan trei în linie, conform regulii jocului câștigă partea care a mutat; dacă aceeași poziție (stivele de pe tablă, mâinile ambelor părți și partea la rând identice) apare a treia oară, e remiză. Piesele mari sunt cele mai puternice, dar ai doar 2, așa că folosește-le cu grijă: pot acoperi piesa-cheie de sus a adversarului și pot ascunde propriile piese mici pentru mai târziu. Mutarea unei piese de sus poate schimba proprietatea a două linii deodată — mutarea propriei piese de sus dezvăluie ce e dedesubt, putând scoate la iveală propria piesă ascunsă care completează o linie sau piesa adversarului care îl ajută să se alinieze, așa că privește cu atenție stivele înainte de a muta. Pune piesele mici în centru sau în colțuri ca test, forțând adversarul să-și folosească piesele mari; în același timp, fii atent la piesele mijlocii și mari din mâna adversarului și nu lăsa ca cele două piese ale tale în linie să fie acoperite de o piesă mai mare. Punctaj: victorie 100 de puncte, remiză 40 de puncte, înfrângere 20 de puncte.'
+    ],
+    fil: [
+      'Panuntunan: ang Gobblet Gobblers (tic-tac-toe na may paglulon) ay nilalaro sa 3×3 na board, bawat panig ay may 6 na piraso: malaki, katamtaman, at maliit, tig-2 bawat isa, lahat ay hawak sa kamay sa simula. Ikaw ang pula at maunang gagalaw, ang kompyuter ang asul. Bawat turno ay kailangang gumawa ng isang aksyon lamang, pumili sa dalawa: ① kumuha ng sariling piraso mula sa kamay at ilagay sa kahit anong bakanteng kahon, o patungan ang kahit anong mas maliit na piraso (ng kalaban man o sa iyo; ang malaki ay maaaring magpatong sa katamtaman o maliit, ang katamtaman ay sa maliit lamang, ang maliit ay sa bakanteng kahon lamang); ② ilipat ang isa sa iyong nakikitang piraso sa itaas sa board papunta sa ibang bakanteng kahon, o patungan ang mas maliit na piraso (pwede rin sa sarili o sa kalaban); kapag inalis ang piraso sa itaas, ang pirasong nasa ilalim, kung mayroon, ay agad na muling lumalabas, at ang nakikitang piraso sa itaas ay pag-aari ng kulay na nakikita. Hindi mo mapapatungan ang pirasong kapareho o mas malaki ang sukat, at hindi mo maaaring laktawan ang turno.',
+      'Paano at antas: ipinapakita sa itaas ang bilang ng nakikitang piraso sa itaas ng dalawang panig at ang kasalukuyang turno; sa ilalim ng pamagat, dalawang hanay ng piraso sa kamay (pula para sa iyo, asul para sa kompyuter) ang nakaayos mula malaki hanggang maliit, at ang mga nagamit na piraso ay kulang-kulang ang kulay. Sa turno mo: i-tap ang pirasong available pa sa kamay, tapos i-tap ang target na kahon sa board para ilagay ito; o i-tap diretso ang iyong piraso sa itaas sa board, tapos i-tap ang target na kahon para ilipat ito (ang pag-tap muli sa napiling piraso ay nagkakansela ng seleksyon). Ang “Pahiwatig” ay nagha-highlight ng mungkahing simula at pupuntahan, at nagpapaliwanag ng dahilan sa isang pangungusap; ang “Simulan muli” ay nagsisimulang muli ang laro. Tatlong antas ang kompyuter: sa Madali, 1-ply na intuitive na pagsusuri lamang (maaaring masagot ng kontra); sa Normal, 2-ply na alpha-beta search; sa Mahirap, 3-ply na alpha-beta search. Pampublikong board at mga kamay ng dalawang panig lamang ang binabasa ng AI; deterministic ito, hindi nandaraya, at hindi sinasadyang nagbibigay ng piraso.',
+      'Estratehiya at puntos: ang unang makakagawa ng 3 sariling nakikitang piraso sa itaas na magkakasunod sa row, kolumna, o dayagonal ay agad na panalo; kapag pagkatapos ng isang galaw ay may tatlong magkakasunod ang dalawang panig nang sabay, ayon sa panuntunan ng larong ito ay panalo ang panig na gumalaw; kapag ang parehong posisyon (magkapareho ang mga stack sa board, mga kamay ng dalawang panig, at ang panig na gagalaw) ay lumabas sa ikatlong beses, tabla. Ang malalaking piraso ang pinakamalakas ngunit dalawa lamang, kaya gamitin nang matipid: kaya nilang patungan ang mahalagang piraso sa itaas ng kalaban, at kaya rin nilang itago ang sariling maliliit na piraso para sa susunod. Ang paglipat ng piraso sa itaas ay maaaring magbago ng pag-aari ng dalawang linya nang sabay — ang pag-alis ng sariling piraso sa itaas ay naglalantad ng nasa ilalim, maaaring mailabas ang sariling nakatagong piraso para makabuo ng tatlong magkakasunod, o mailabas ang piraso ng kalaban at makatulong sa kanya, kaya tingnang mabuti ang mga stack bago gumalaw. Maglagay ng maliliit na piraso sa gitna o sulok bilang pagsisiyasat, para mapilitan ang kalaban na gamitin ang malalaki niyang piraso; sa parehong oras, abangan ang katamtaman at malalaking piraso sa kamay ng kalaban, at huwag hayaang matakpan ng mas malaking piraso ang dalawang magkasunod mong piraso. Puntos: panalo 100 puntos, tabla 40 puntos, pagkatalo 20 puntos.'
     ]
   },
   'liars_dice': {
@@ -44567,6 +48949,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'Pravidla: Liar\'s Dice je dvouhráčská bluffovací kostková hra, ve které vy a počítač začínáte každý s 5 kostkami. Na začátku každého kola oba hodíte zbývajícími kostkami a skryjete je, vidíte jen své vlastní hodnoty (1 není divoká, počítá se jako běžná hodnota). Ve svém tahu můžete buď zvýšit nabídku, nebo ji zpochybnit: nabídka tvrdí, že mezi všemi kostkami na stole je alespoň q kostek s hodnotou f (f od 1 do 6); další nabídka musí být vyšší – buď větší počet, nebo stejný počet s vyšší hodnotou. Zpochybnění napadne poslední nabídku: oba odhalí všechny kostky a spočítá se celkový počet dané hodnoty; pokud počet dosáhne nabídky, nabídka platí a zpochybňující hráč ztrácí 1 kostku; pokud ne, nabídka neplatí a hráč, který ji učinil, ztrácí 1 kostku. Kdo ztratí všechny kostky, prohrává',
       'Ovládání a obtížnost: nahoře se zobrazují počty zbývajících kostek obou stran, uprostřed vaše kostky (kostky počítače jsou skryté až do zpochybnění); Aktuální nabídka ukazuje zatím nejvyšší nabídku. Ve svém tahu upravte kombinaci tlačítky Počet −/＋ a Hodnota −/＋ a klepnutím na Nabídnout ji odešlete; chcete-li zpochybnit, klepněte na Zpochybnit. Po odhalení si přečtěte výsledek a klepněte na Další kolo pro pokračování; Restart začne znovu. Nápověda spočítá pravděpodobnost, že nabídka platí, podle kostek ve vaší ruce, a doporučí zpochybnit nebo zvýšit, s počtem použití podle obtížnosti (Lehká 3, Střední 2, Těžká 1). Tři úrovně počítače: Lehká zpochybňuje zřídka a zvyšuje s náhodou; Střední odhaduje pravděpodobnost a zpochybní jen pod asi 38 %; Těžká zpochybní už pod asi 50 % a preferuje zvýšení, která jsou jistá i dostatečně tlaková. Počítač se rozhoduje jen podle svých kostek, počtů kostek obou stran a veřejných nabídek – nikdy nenahlíží na vaše kostky',
       'Strategie a bodování: jádrem nabídek je pravděpodobnost a psychologie – čím více kostek určité hodnoty držíte, tím bezpečnější je na ni nabídnout; náhlé velké zvýšení soupeře může znamenat, že jich skutečně má hodně, nebo to může být bluff. Před zpochybněním spočítejte: pokud soupeřem nabídnutý počet mínus počet vašich kostek dané hodnoty stále převyšuje počet zbývajících kostek počítače, musí to být lež – okamžitě zpochybněte; naopak, pokud by splnění nabídky vyžadovalo, aby téměř všechny soupeřovy kostky měly danou hodnotu, také se vyplatí zpochybnit. Nenabízejte vždy svou nejčastější hodnotu; občasné střídání hodnot nebo zvyšování počtu ztíží počítači odhad vašich karet, ale nabídka nesmí překročit celkový počet kostek na stole a při stejném počtu musíte nabídnout vyšší hodnotu. Pravidla této hry: v prvním kole nabízíte první vy a v dalších kolech začíná vždy poražený z předchozího kola; 1 není divoká; remízy neexistují. Bodování: výhra 100 bodů, prohra 20 bodů'
+    ],
+    ro: [
+      'Regulă: Liar\'s Dice este un joc de bluff cu zaruri pentru doi jucători; tu și calculatorul începeți fiecare cu 5 zaruri. La începutul fiecărei runde ambele părți aruncă zarurile rămase și le ascund, văzând doar propriile valori (1 nu este joker, se socotește ca orice altă față). Când îți vine rândul poți licita sau contesta: licitarea declară că dintre toate zarurile de pe masă cel puțin q zaruri arată fața f (f de la 1 la 6); licitarea următoare trebuie să fie strict mai mare — fie cantitate mai mare, fie aceeași cantitate cu față mai mare. Contestarea pune sub semnul întrebării ultima licitare: ambele părți dezvăluie toate zarurile și se numără câte zaruri de fața respectivă sunt în total; dacă se atinge cantitatea licitată, licitarea se confirmă și contestatorul pierde 1 zar; dacă nu, licitarea cade și cel care a licitat pierde 1 zar. Cine rămâne fără zaruri pierde jocul.',
+      'Operare și dificultate: sus se afișează numărul de zaruri rămase al ambelor părți, iar în mijloc sunt zarurile tale (zarurile calculatorului sunt ascunse până la contestare, când se dezvăluie); „Licitarea curentă” arată cea mai mare licitare de până acum. Când îți vine rândul, ajustează combinația cu „Cantitate −/＋” și „Față −/＋” și atinge „Licitează” pentru a trimite; dacă vrei să contești, atinge „Contestă”. După dezvăluire citește rezultatul și atinge „Runda următoare” pentru a continua; „Reîncepeți” pornește din nou. Indiciul calculează probabilitatea ca licitarea să fie adevărată pe baza zarurilor tale, sugerează contestarea sau ridicarea licitării și este limitat după dificultate (Ușor 3, Normal 2, Greu 1). Calculatorul are trei trepte: Ușor contestă rar și ridică cu aleatorism; Normal estimează probabilitatea și contestă doar sub aproximativ 38%; Greu contestă sub aproximativ 50% și preferă ridicări sigure și suficient de presante. Calculatorul folosește doar propriile zaruri, numărul de zaruri al ambelor părți și licitările publice, fără să se uite la zarurile tale.',
+      'Strategie și punctaj: licitarea ține de probabilitate și psihologie — cu cât ai mai multe zaruri de o anumită față, cu atât e mai sigur să licitezi pe ea; o ridicare bruscă mare a adversarului poate însemna că are într-adevăr multe astfel de zaruri sau poate fi o bluffare. Înainte de a contesta, calculează: dacă din cantitatea licitată de adversar scazi câte zaruri de fața respectivă ai tu și rezultatul depășește încă numărul de zaruri rămase ale calculatorului, licitarea e sigur falsă — contestă fără ezitare; invers, dacă ar fi nevoie ca aproape toate zarurile adversarului să aibă acea față, merită și atunci să contești. Nu licita mereu pe fața care apare cel mai des la tine; schimbă ocazional fața sau ridică cantitatea ca să îngreunezi citirea zarurilor tale de către calculator; dar ridicarea nu poate depăși numărul total de zaruri de pe masă, iar la aceeași cantitate trebuie să licitezi o față mai mare. Regulile acestui joc: în runda 1 licitezi primul, apoi fiecare rundă începe cu cel care a pierdut runda precedentă; 1 nu e joker; fără remiză. Punctaj: victorie 100 de puncte, înfrângere 20 de puncte.'
+    ],
+    fil: [
+      'Panuntunan: ang Liar\'s Dice ay larong panghuhula sa dice para sa dalawang manlalaro; ikaw at ang kompyuter ay may tig-5 dice sa simula. Sa simula ng bawat round, inihahagis ng dalawang panig ang natitirang dice at itinatago, at ang nakikita lamang ay ang sariling halaga (hindi wild ang 1, itinuturing na ordinaryong mukha). Sa turno mo, maaari kang mag-bid o maghamon: ang pag-bid ay nagsasabing sa lahat ng dice sa mesa ay may hindi bababa sa q dice na may mukhang f (f mula 1 hanggang 6); ang susunod na bid ay kailangang mas mataas nang mahigpit — mas maraming bilang, o parehong bilang na mas mataas ang mukha. Ang paghamon ay nagtatanong sa huling bid: ilalabas ng dalawang panig ang lahat ng dice at bibilangin kung ilan ang may ganoong mukha; kapag naabot ang bilang na binid, tanggap ang bid at ang humamon ay nawalan ng 1 dice; kapag kulang, bumagsak ang bid at ang nag-bid ay nawalan ng 1 dice. Ang maubusan ng dice ay matatalo sa laro.',
+      'Paano at antas: ipinapakita sa itaas ang natitirang dice ng dalawang panig, at sa gitna ang iyong mga dice (nakatago ang dice ng kompyuter hanggang sa paghamon, kung kailan ilalabas); ipinapakita ng “Kasalukuyang bid” ang pinakamataas na bid sa ngayon. Sa turno mo, i-adjust ang kombinasyon gamit ang “Bilang −/＋” at “Mukha −/＋” at i-tap ang “Mag-bid” para ipasa; kung gusto mong humamon, i-tap ang “Humamon”. Pagkatapos ng paglalantad, basahin ang resulta at i-tap ang “Susunod na round” para magpatuloy; ang “Simulan muli” ay nagsisimulang muli. Kinukwenta ng pahiwatig ang tsansang totoo ang bid batay sa iyong dice, nagmumungkahi kung hahamon o magtataas ng bid, at limitado ayon sa antas (Madali 3, Normal 2, Mahirap 1). Tatlong antas ang kompyuter: ang Madali ay bihirang humamon at may randomness sa pagtaas; ang Normal ay tinatantya ang tsansa at humahamon lamang kapag mas mababa sa mga 38%; ang Mahirap ay humahamon kapag mas mababa sa mga 50% at mas gusto ang pagtaas na parehong ligtas at may sapat na pressure. Gumagamit lamang ang kompyuter ng sariling dice, bilang ng dice ng dalawa, at pampublikong bid, at hindi sumisilip sa iyong dice.',
+      'Estratehiya at puntos: ang pag-bid ay tungkol sa tsansa at sikolohiya — mas maraming dice ka ng isang mukha, mas ligtas na mag-bid ka nito; ang biglaang malaking pagtaas ng kalaban ay maaaring may marami nga siyang ganoong dice o maaaring pananakot lamang. Bago humamon, kalkulahin: kapag ang bilang na binid ng kalaban ay binawasan ng bilang ng ganoong mukha sa iyong dice ay lumalampas pa sa natitirang dice ng kompyuter, tiyak na kasinungalingan ito — humamon agad; sa kabilang dako, kapag kailangang halos lahat ng dice ng kalaban ay ganoon ang mukha para tumama, sulit ding humamon. Huwag laging mag-bid ng pinakamadalas mong mukha; paminsan-minsan ay magpalit ng mukha o magtaas ng bilang para mahirapan ang kompyuter na basahin ang iyong dice; ngunit hindi maaaring lumampas ang bid sa kabuuang bilang ng dice sa mesa, at sa parehong bilang ay kailangang mas mataas na mukha ang i-bid. Mga panuntunan ng larong ito: sa unang round ay ikaw ang maunang mag-bid, at sa bawat sumunod na round ang natalo sa naunang round ang mauna; hindi wild ang 1; walang tabla. Puntos: panalo 100 puntos, pagkatalo 20 puntos.'
     ]
   },
   'yote': {
@@ -44719,6 +49111,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Ovládání a nápověda: klepnutím na prázdné pole můžete položit kámen přímo z ruky; nejprve klepněte na svůj kámen na desce, čímž ho vyberete, a poté na sousední prázdné pole pro pohyb nebo na sousední soupeřův kámen pro přeskočení (pole přímo za ním musí být prázdné). Pokud je po skoku potřeba ještě jedno odebrání, stav se změní na Vyberte cíl k odebrání; klepnutím na libovolný soupeřův kámen na desce dokončíte tah a na řadu přijde počítač. Nápověda pomocí prohledávání zvýrazní navrhovaný výchozí bod, cíl a dodatečný cíl odebrání a přidá jedno větné vysvětlení; počet použití závisí na obtížnosti (Lehká 3, Střední 2, Těžká 1) a po vyčerpání už tlačítko nenabízí návrhy. Restart začne novou hru. Tři úrovně počítače: Lehká dělá jednostupňové chamtivé hodnocení a občas hraje náhodně; Střední dělá dvouúrovňové hledání α-β; Těžká dělá tříúrovňové hledání α-β s prioritním řazením braní; všechny tři čtou jen veřejnou desku a počty karet v rukou, hrají legálně, deterministicky a nepodvádějí',
       'Strategie a bodování: celkový počet kamenů (v ruce + na desce) je skutečná síla – každý skok odebere soupeři dva kameny z desky, proto nenechte dva kameny seřadit v řadě jako odrazový můstek pro skok a sledujte zejména situace, kdy soupeř může jedním tahem sebrat dva. Při pokládání se snažte mít kameny blízko středu a mezi nimi prázdná pole pro pohyb; karty v ruce jsou záloha, a když je deska příliš přeplněná, raději nejprve tahem upravte postavení. Když obě strany mají tři nebo méně kamenů, hra okamžitě končí remízou, proto se ve vedení vyhýbejte tomu, aby obě strany klesly na tuto hranici. Remízou končí i stejná pozice (deska, ruce obou hráčů a hráč na tahu zcela shodné) potřetí; hráč, který na svém tahu nemá žádný povolený tah (prázdná ruka a všechny kameny na desce zablokované), prohrává. Vyhrajete, když seberete všech 12 soupeřových kamenů (včetně těch ještě v ruce). Bodování: výhra 100 bodů, remíza 40 bodů, prohra 20 bodů',
       'Hra v místní síti: ve stejné Wi-Fi síti můžete vytvořit lobby nebo se připojit; hostitel hraje purpurovými a začíná, připojující hráč hraje jantarovými jako druhý. Každý na svém tahu položí kámen, pohne se nebo skočí a vybere cíl dodatečného odebrání; každá celá akce se automaticky synchronizuje a protistrana ji ověří a použije. Podporuje pauzu/pokračování, hlasování o restartu, emoji výkřiky, sledování a sdílené záznamy; nápověda funguje i v místní síti (počítá se podle místní barvy) a výsledek se boduje z místního pohledu'
+    ],
+    ro: [
+      'Regulă: Yoté este un joc tradițional de strategie din Africa de Vest pentru doi jucători, pe o tablă de 5 rânduri × 6 coloane. Fiecare parte are 12 piese, toate în mână la început, iar tabla este goală; tu joci cu violet și muți primul, calculatorul joacă cu chihlimbar și mută al doilea. La fiecare tură trebuie să alegi una din trei acțiuni: ① plasare — iei o piesă din mâna proprie și o pui pe orice căsuță goală; ② mișcare — muți o piesă proprie de pe tablă în sus, jos, stânga sau dreapta pe o căsuță goală alăturată; ③ săritură-capturare — o piesă proprie de pe tablă sare peste o piesă a adversarului alăturată pe verticală sau orizontală și aterizează pe căsuța goală imediat din spatele ei; piesa sărită a adversarului este mâncată imediat, iar apoi trebuie să mai elimini o piesă a adversarului de pe tablă (fără cea tocmai mâncată), dacă pe tablă mai există alta (dacă nu, sari peste acest pas). Capturarea nu este obligatorie; acest joc folosește o singură săritură (fără sărituri în lanț) și nu oferă tură suplimentară după capturare.',
+      'Operare și explicații: atingeți o căsuță goală pentru a plasa direct o piesă din mână; atingeți mai întâi piesa proprie de pe tablă pentru a o selecta, apoi atingeți o căsuță goală alăturată pentru a muta un pas sau atingeți o piesă adiacentă a adversarului pentru a sări peste ea (imediat în spatele ei trebuie să fie gol); dacă după săritură mai trebuie eliminată o piesă, starea ecranului devine „Alegeți piesa de eliminat”, iar atingerea oricărei piese a adversarului de pe tablă încheie tura și dă rândul calculatorului. „Indiciu” evidențiază cu ajutorul căutării punctul de plecare, destinația și ținta suplimentară sugerate și dă o explicație într-o propoziție; numărul de folosiri depinde de dificultate (Ușor 3, Normal 2, Greu 1), iar după epuizare butonul nu mai dă sugestii. „Reîncepeți” pornește din nou. Calculatorul are trei trepte: Ușor face doar o evaluare lacomă pe 1 nivel și mută ocazional aleator; Normal face o căutare α-β pe 2 niveluri; Greu face o căutare α-β pe 3 niveluri, cu ordonare care favorizează capturile; toate treptele citesc doar tabla publică și numărul de piese din mâini, joacă legal, determinist și nu trișează.',
+      'Strategie și punctaj: numărul total de piese (mână + tablă) este adevărata forță — fiecare săritură ia două piese de pe tabla adversarului, așa că nu lăsa două piese aliniate care să-i servească drept trambulină și fii atent la ocaziile în care adversarul poate mânca două dintr-o singură mutare. La plasare, ține piesele cât mai aproape de centru și cu căsuțe goale pentru mișcare; mâna este rezerva, iar când tabla e prea aglomerată, mai bine mută întâi pentru a-ți ajusta poziția. Când ambele părți au rămas cu cel mult trei piese, jocul devine imediat remiză, așa că atunci când ești în avantaj evită situația în care ambele părți coboară sub trei piese; aceeași poziție (tablă, mâini și partea la rând identice) apărută a treia oară este de asemenea remiză; partea fără nicio acțiune legală (mână goală și toate piesele de pe tablă blocate) pierde. Mâncarea tuturor celor 12 piese ale adversarului (inclusiv cele din mână) aduce victoria. Punctaj: victorie 100 de puncte, remiză 40 de puncte, înfrângere 20 de puncte.',
+      'Rețea locală: în același Wi-Fi, se creează o cameră în lobby sau se intră într-una; gazda joacă violet și mută primul, cel care se alătură joacă chihlimbar și mută al doilea; fiecare parte plasează, mută sau sare și alege piesa suplimentară de eliminat în tura proprie, fiecare acțiune completă se sincronizează automat, iar cealaltă parte o validează și o aplică; se acceptă pauză/continuare, reluare prin vot, mesaje cu emoji, spectatori și partajarea reluărilor; indiciile funcționează și în rețea (se calculează după culoarea locală), iar rezultatul în rețea se punctează din perspectiva locală.'
+    ],
+    fil: [
+      'Panuntunan: ang Yoté ay tradisyonal na larong estratehiya ng dalawang manlalaro mula Kanlurang Aprika, na nilalaro sa 5 row × 6 na kolumnang board. Bawat panig ay may 12 piraso, lahat ay hawak sa kamay sa simula, at walang laman ang board; ikaw ang lila at maunang gagalaw, ang kompyuter ang amber at pangalawa. Bawat turno ay kailangang pumili sa tatlong aksyon: ① paglagay — kumuha ng piraso mula sa sariling kamay at ilagay sa kahit anong bakanteng kahon; ② paggalaw — ilipat ang sariling piraso sa board pataas, pababa, pakaliwa, o pakanan sa katabing bakanteng kahon; ③ paglukso-pagkuha — lulukso ang sariling piraso sa board sa katabing piraso ng kalaban (pataas, pababa, pakaliwa, o pakanan) papunta sa bakanteng kahon sa likod nito; agad na kakainin ang nalukhang piraso ng kalaban, at pagkatapos ay kailangan pang mag-alis ng isa pang piraso ng kalaban mula sa board (hindi kasama ang kakainin pa lamang), kung may iba pa sa board (kung wala, laktawan ang hakbang na ito). Hindi sapilitan ang pagkuha; isang lukso lamang ang ginagamit sa larong ito (walang sunod-sunod na lukso) at walang dagdag na turno pagkatapos kumuha.',
+      'Paano at paliwanag: i-tap ang bakanteng kahon para maglagay diretso ng piraso mula sa kamay; i-tap muna ang sariling piraso sa board para piliin, tapos i-tap ang katabing bakanteng kahon para gumalaw ng isang hakbang, o i-tap ang katabing piraso ng kalaban para lumukso sa ibabaw nito (kailangang bakante ang kahon sa likod nito); kapag pagkatapos ng lukso ay kailangan pang mag-alis ng piraso, magiging “Pumili ng pirasong aalisin” ang estado sa screen, at ang pag-tap sa kahit anong piraso ng kalaban sa board ay magtatapos sa turno at magbibigay ng galaw sa kompyuter. Ang “Pahiwatig” ay nagha-highlight, gamit ang search, ng mungkahing simula, pupuntahan, at dagdag na target, at nagbibigay ng paliwanag sa isang pangungusap; ang bilang ng paggamit ay ayon sa antas (Madali 3, Normal 2, Mahirap 1), at kapag naubos ay hindi na nagbibigay ng mungkahi ang button. Ang “Simulan muli” ay nagsisimulang muli. Tatlong antas ang kompyuter: sa Madali, 1-ply na sakim na pagsusuri lamang at paminsan-minsang random na galaw; sa Normal, 2-ply na alpha-beta search; sa Mahirap, 3-ply na alpha-beta search na may pag-order na inuuna ang pagkuha; lahat ng antas ay pampublikong board at bilang ng piraso sa kamay lamang ang binabasa, legal, deterministic, at hindi nandaraya.',
+      'Estratehiya at puntos: ang kabuuang bilang ng piraso (kamay + board) ang tunay na lakas — bawat lukso ay may dalang dalawang piraso ng kalaban palabas ng board, kaya huwag hayaang magkadikit ang dalawang piraso sa isang tuwid na linya na magiging tulay ng kalaban, at abangan ang pagkakataong makakain ng dalawa sa isang galaw ang kalaban. Sa paglagay, panatilihing malapit sa gitna ang mga piraso at may bakanteng kahon para makagalaw; ang kamay ay reserba, at kapag masikip na ang board, mas mabuting gumalaw muna para maayos ang posisyon. Kapag ang dalawang panig ay may tatlo o mas kaunti nang piraso, agad na tabla ang laro, kaya kapag nangunguna ka ay iwasang bumaba ang dalawang panig sa tatlo o mas kaunti; ang parehong posisyon (board, mga kamay, at panig na gagalaw na magkapareho) na lumabas sa ikatlong beses ay tabla rin; ang panig na walang legal na aksyon (walang laman ang kamay at naharangan ang lahat ng piraso sa board) ay matatalo. Ang pagkuha sa lahat ng 12 piraso ng kalaban (kasama ang nasa kamay) ay panalo. Puntos: panalo 100 puntos, tabla 40 puntos, pagkatalo 20 puntos.',
+      'Lokal na network: sa parehong Wi-Fi, maaaring magtayo ng lobby room o sumali; ang host ay lila at maunang gagalaw, ang sumali ay amber at pangalawa; sa sariling turno, ang bawat panig ay naglalagay, gumagalaw, o lumulukso at pumipili ng dagdag na pirasong aalisin, at awtomatikong nagsi-sync ang bawat kumpletong aksyon at binabalida at inilalapat ito ng kabilang panig; sinusuportahan ang pause/continue, botohang restart, emote chat, panonood, at pagbabahagi ng replay; gumagana rin ang pahiwatig sa network (kinukwenta ayon sa lokal na kulay), at ang resulta sa network ay may puntos mula sa lokal na pananaw.'
     ]
   },
   'triad': {
@@ -44871,6 +49275,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hratelnost a bodování: na začátku se na desku rozdá 12 karet a zbytek tvoří balíček. Výběr 3 karet se vyhodnotí automaticky: pokud tvoří trojici, získáte +3 body, tyto 3 karty se z desky odstraní a prázdná místa se doplní z balíčku; pokud trojici netvoří, ztratíte 1 bod (skóre nikdy neklesne pod 0), započítá se chyba a výběr se vymaže. Po každém doplnění, pokud deska neobsahuje trojici, ale mezi zbývajícími kartami (deska + balíček) nějaká trojice stále existuje, hra automaticky znovu zamíchá a rozdá na desku 12 řešitelných karet (nebo všechny zbývající, je-li jich méně). Pokud mezi zbývajícími kartami už žádná trojice neexistuje, kolo končí. Vyčištění celé desky přináší bonus +10 a dokončení bez jediné chyby dalších +5',
       'Obtížnost a nápověda: Lehká má celkem 36 karet (12 na desce + 24 v balíčku) a 3 nápovědy; Střední 54 karet a 2 nápovědy; Těžká 81 karet a 1 nápovědu. Nápověda pomocí přesného výčtového řešitele najde na viditelné desce skutečnou trojici, zvýrazní tři kandidátní karty zlatým rámečkem a odečte jedno použití nápovědy. Nevybírá za vás ani nestrhává body. Po vyčerpání nápověd tlačítko zešedne, ale deska zůstává vždy řešitelná – pokračujte ve hledání trojic vlastním pozorováním. Novou hru můžete kdykoli restartovat. Nápověda a vyhodnocení čtou jen aktuální veřejnou desku, jsou deterministické a nepodvádějí',
       'Tipy: Kontrolujte atributy jeden po druhém – nejprve roztřiďte tři karty podle jednoho atributu (např. barvy) a poté ověřte, zda i tvar, počet a velikost splňují vše stejné nebo vše různé; všechny čtyři musí projít, aby vznikla trojice. Pamatujte, že vzory stejné nebo různé se mohou míchat: například tři karty se stejným tvarem, různými barvami, různými počty a stejnou velikostí. Upřednostňujte zřejmé kombinace a všimněte si, že stejná karta často patří do více trojic; pokud deska trojici nemá, automaticky se zamíchá, takže se nemusíte bát zaseknutí. Často stačí změnit jedinou kartu a dvě téměř vhodné karty vytvoří trojici: když vidíte dvě karty, můžete odvodit jediné potřebné hodnoty atributů třetí karty'
+    ],
+    ro: [
+      'Regulă: Triad este un puzzle original de cărți cu atribute, pentru un singur jucător. Pachetul are 81 de cărți diferite între ele, fiecare definită prin patru atribute cu câte trei variante — culoare (violet/portocaliu/turcoaz), formă (cerc/triunghi/pătrat), număr (1/2/3) și mărime (mic/mijlociu/mare). Alegeți oricare trei cărți; dacă pentru fiecare dintre cele patru atribute cele trei cărți sunt fie toate la fel, fie toate diferite, ele formează un triad; atributele se judecă independent, iar tiparele „toate la fel” și „toate diferite” se pot amesteca. De exemplu, trei cărți toate violet (culoare la fel), dar cu formele cerc/triunghi/pătrat câte una (formă toate diferite) formează un triad valid.',
+      'Joc și punctaj: la început pe tablă se împart 12 cărți, restul formează pachetul. Selectarea a 3 cărți declanșează verificarea automată: dacă formează un triad, primiți +3 puncte, cele 3 cărți sunt scoase de pe tablă și se completează locurile goale din pachet; dacă nu e triad, pierdeți 1 punct (scorul nu coboară sub 0), se înregistrează o greșeală și selecția se golește. După fiecare completare, dacă pe tablă nu există triad, dar printre cărțile rămase (tablă plus pachet) mai există un triad, jocul reașază automat și împarte 12 cărți cu soluție (sau toate câte rămân, dacă sunt mai puține); dacă printre cărțile rămase nu mai există niciun triad, runda se încheie. Curățarea ultimei cărți de pe tablă dă în plus +10, iar terminarea fără nicio greșeală dă în plus +5.',
+      'Dificultate și indicii: Ușor folosește 36 de cărți în total (12 pe tablă + 24 în pachet) și 3 indicii; Normal 54 de cărți și 2 indicii; Greu 81 de cărți și 1 indiciu. Indiciul este generat de un solver cu enumerare exactă care găsește un triad real pe tabla vizibilă, evidențiază cele trei cărți candidate cu chenar auriu și consumă o folosire; nu alege în locul tău și nu scade puncte. După ce indiciile se termină, butonul devine gri, dar tabla rămâne mereu cu soluție, așa că continueți să căutați triade cu propria observație. „Reîncepeți” poate începe oricând o rundă nouă. Indiciile și verificările citesc doar tabla publică curentă, sunt deterministe și nu trișează.',
+      'Trucuri: verificați atributele unul câte unul — mai întâi clasificați cele trei cărți după un atribut (de exemplu culoarea), apoi verificați dacă și forma, numărul și mărimea sunt „toate la fel sau toate diferite”; toate patru trebuie să treacă pentru a fi triad. Rețineți că „toate la fel sau toate diferite” se poate combina: de exemplu trei cărți cu forma toate la fel, culori toate diferite, numere toate diferite și mărime toate la fel. Căutați mai întâi combinațiile evidente, dar observați că aceeași carte participă adesea la mai multe triade; când tabla nu are triad, se reașază automat, deci nu vă faceți griji că rămâneți blocat. Schimbând adesea doar o singură carte, două cărți „aproape” se pot potrivi într-un triad: când vedeți două cărți, puteți deduce singurele valori de atribut necesare pentru a treia.'
+    ],
+    fil: [
+      'Panuntunan: ang Triad ay orihinal na puzzle ng baraha na may katangian, para sa isang manlalaro lamang. Ang deck ay may 81 na natatanging baraha, bawat isa ay binubuo ng apat na katangiang may tig-tatlong pagpipilian — kulay (lila/amber/teal), hugis (bilog/tatsulok/parisukat), bilang (1/2/3), at sukat (maliit/katamtaman/malaki). Pumili ng kahit anong tatlong baraha; kapag para sa bawat isa sa apat na katangian, ang tatlong baraha ay maaaring lahat magkapareho o lahat magkakaiba, bumubuo ito ng triad; independiyenteng hinuhusgahan ang mga katangian, at maaaring paghalo-haluin ang “lahat magkapareho” at “lahat magkakaiba”. Halimbawa, tatlong barahang lila lahat (kulay magkapareho), ngunit ang hugis ay bilog/tatsulok/parisukat, tig-isa (hugis magkakaiba), ay isang validong triad.',
+      'Paglalaro at puntos: sa simula ay 12 baraha ang ibinabahagi sa board, at ang natitira ang deck. Kapag pumili ng 3 baraha, awtomatikong huhusgahan: kapag bumubuo ng triad, +3 puntos, aalisin ang 3 baraha sa board at pupunan ang mga bakanteng puwesto mula sa deck; kapag hindi triad, −1 puntos (hindi bababa sa 0 ang iskor), itatala bilang isang pagkakamali, at mabubura ang napili. Pagkatapos ng bawat pagpuno, kapag walang triad sa board ngunit may triad pa rin sa mga natitirang baraha (board plus deck), awtomatikong mag-aayos muli ang laro at magbabahagi ng 12 barahang may solusyon (o lahat ng natitira kung mas kaunti); kapag wala nang triad sa mga natitirang baraha, magtatapos ang round. Ang paglinis sa huling baraha ay may dagdag na +10, at ang pagtatapos nang walang pagkakamali ay may dagdag na +5.',
+      'Antas at pahiwatig: ang Madali ay may 36 na baraha sa kabuuan (12 sa board + 24 sa deck) at 3 pahiwatig; ang Normal ay 54 na baraha at 2 pahiwatig; ang Mahirap ay 81 na baraha at 1 pahiwatig. Ang pahiwatig ay mula sa solver na may eksaktong enumerasyon na nakakahanap ng totoong triad sa nakikitang board, nagha-highlight sa tatlong kandidatong baraha ng ginintuang border, at may bawas na isang paggamit; hindi ito pumipili para sa iyo at walang bawas sa puntos. Kapag naubos ang pahiwatig, nagiging abo ang button, ngunit laging may solusyon ang board, kaya magpatuloy sa paghahanap ng triad gamit ang sariling observasyon. Ang “Simulan muli” ay maaaring magsimula ng bagong laro anumang oras. Ang pahiwatig at paghusga ay nakababasa lamang ng kasalukuyang pampublikong board, deterministic, at hindi nandaraya.',
+      'Mga tip: suriin ang mga katangian nang isa-isa — una, pag-uri-uriin ang tatlong baraha ayon sa isang katangian (halimbawa kulay), tapos tingnan kung ang hugis, bilang, at sukat ay “lahat magkapareho o lahat magkakaiba”; kailangang pumasa ang lahat ng apat para maging triad. Tandaan na ang “lahat magkapareho o lahat magkakaiba” ay maaaring magkahalo: halimbawa tatlong barahang magkapareho ang hugis, magkakaiba ang kulay, magkakaiba ang bilang, at magkapareho ang sukat. Unahin ang mga halatang kombinasyon, ngunit tandaan na ang isang baraha ay madalas na kasali sa maraming triad; kapag walang triad sa board, awtomatiko itong mag-aayos muli, kaya huwag mag-alala na matigil. Kadalasan, sa pagbabago ng isang baraha lamang ay maaaring maging triad ang dalawang barahang “malapit na”: kapag may dalawang baraha ka, mahuhulaan mo ang tanging halaga ng katangiang kailangan para sa ikatlo.'
     ]
   },
   'hidato': {
@@ -45023,6 +49439,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Hratelnost a bodování: začněte od 1 a vyplňujte další číslo postupně: nejmenší nevyplněné číslo na desce je další číslo. Klepněte na prázdné políčko sousedící s předchozím číslem; pokud je to správné místo pro další číslo, číslo se tam vloží; chybné klepnutí nic nevloží a odečte 2 body (nejméně 20 bodů); klepnutí na již zadané číslo nic nestojí. Vyplňte všech 25 políček a vyhrajete. Konečné skóre = max(20, 100 − 2×chybná klepnutí − 5×použité nápovědy). Restart kdykoli změní hádanku',
       'Obtížnost a nápověda: všechny tři úrovně používají desku 5×5 a liší se počtem zadaných vodítek a dostupností nápověd: Lehká dává 18–20 vodítek a 3 nápovědy; Střední 16–17 vodítek a 2 nápovědy; Těžká 10–15 vodítek a 1 nápovědu. Méně vodítek znamená více sousedních vztahů, které musíte odvodit sami. Klepnutím na Nápověda se zvýrazní správné políčko pro další číslo a odečte se 5 bodů, ale číslo se nedoplní; po vyčerpání nápověd tlačítko zešedne. Nápověda a kontroly čtou jen aktuální veřejnou desku a jedinečné řešení hádanky – jsou deterministické a férové',
       'Tipy: Nejprve se podívejte na po sobě jdoucí známá čísla – například pokud jsou zadány 9 a 12, pak 10 a 11 musí ležet na sousední cestě, která je spojuje; začněte od rohů, okrajů a krajních bodů jako 1 a 25, kde má další krok méně směrů. Pokud má číslo jen jedno možné sousední políčko, vynuťte jeho vyplnění; poté vylučte prázdné políčko, jehož vyplnění by znemožnilo spojení po sobě jdoucích čísel. Když se zaseknete, použijte nápovědu k potvrzení dalšího políčka a poté postupujte úsek po úseku po mostech mezi známými čísly'
+    ],
+    ro: [
+      'Regulă: Hidato este un puzzle logic de numere consecutive pentru un singur jucător. Pe o tablă de 5×5 se completează fiecare număr de la 1 la 25 exact o dată; oricare două numere consecutive (de exemplu 7 și 8) trebuie să fie lipite pe orizontală, verticală sau diagonală (o mutare de rege), iar fiecare căsuță ține un singur număr. Problema dă din start câteva numere (întotdeauna inclusiv 1 și 25), iar completarea este unică.',
+      'Joc și punctaj: pornind de la 1, completați pe rând numărul următor: cel mai mic număr necompletat de pe tablă este „numărul următor”. Atingeți o căsuță goală alăturată numărului precedent; dacă acolo este locul corect pentru numărul următor, acesta se completează; o căsuță greșită nu primește nimic și costă 2 puncte de fiecare dată (minimum 20 de puncte); atingerea unui număr deja dat de problemă nu costă nimic. Completați toate cele 25 de căsuțe pentru a trece. Scor final = max(20, 100 − 2×atingeri greșite − 5×indicii folosite). „Reîncepeți” vă dă oricând o problemă nouă.',
+      'Dificultate și indicii: toate cele trei trepte sunt 5×5 și diferă prin numărul de indicii-date și de indicii: Ușor dă 18–20 de numere-date și 3 indicii; Normal 16–17 numere-date și 2 indicii; Greu 10–15 numere-date și 1 indiciu. Cu cât sunt mai puține numere-date, cu atât trebuie deduse mai multe relații de vecinătate. Atingerea indiciului evidențiază căsuța corectă pentru numărul următor și scade 5 puncte, fără să completeze în locul tău; după ce indiciile se termină, butonul devine gri. Indiciile și verificările citesc doar tabla publică curentă și unica soluție a problemei, sunt deterministe și nu trișează.',
+      'Trucuri: uitați-vă mai întâi la numerele cunoscute consecutive — de exemplu, dacă sunt date 9 și 12, atunci 10 și 11 trebuie să stea pe o cale alăturată care le unește; începeți din colțuri, de pe margini și de la capetele 1 și 25, unde direcția următorului pas are mai puține opțiuni. Un număr care are o singură căsuță alăturată posibilă poate fi completat forțat mai întâi; apoi eliminați orice căsuță goală care, dacă ar fi completată, ar face ca numerele consecutive să nu mai poată fi alăturate. Când rămâneți blocat, folosiți un indiciu pentru a confirma căsuța următoare, apoi avansați segment cu segment de-a lungul „punctelor” dintre numerele cunoscute.'
+    ],
+    fil: [
+      'Panuntunan: ang Hidato ay puzzle ng lohika ng magkakasunod na numero para sa isang manlalaro lamang. Sa 5×5 na board, punan ang bawat numero mula 1 hanggang 25 nang eksaktong isang beses; ang alinmang dalawang magkasunod na numero (halimbawa 7 at 8) ay kailangang magkatabi pahalang, patayo, o pahilis (isang galaw ng hari), at isang numero lamang ang laman ng bawat kahon. May mga paunang ibinibigay na numero ang problema (laging kasama ang 1 at 25), at iisa lamang ang kumpletong solusyon.',
+      'Paglalaro at puntos: magsimula sa 1 at punan ang susunod na numero nang sunod-sunod: ang pinakamaliit na hindi pa napupunan na numero sa board ang “susunod na numero”. I-tap ang bakanteng kahong katabi ng naunang numero; kapag ito ang tamang puwesto ng susunod na numero, mapupunan ito; ang maling tap ay walang mailalagay at may bawas na 2 puntos bawat pagkakataon (pinakamababa 20 puntos); walang bawas kapag ang tinap ay numerong ibinigay na ng problema. Punan ang lahat ng 25 kahon para makapasa. Huling puntos = max(20, 100 − 2×mga maling tap − 5×mga pahiwatig na ginamit). Ang “Simulan muli” ay nagbibigay ng bagong problema anumang oras.',
+      'Antas at pahiwatig: lahat ng tatlong antas ay 5×5, at nagkakaiba lamang sa dami ng ibinigay na clue at pahiwatig: ang Madali ay may 18–20 clue at 3 pahiwatig; ang Normal ay 16–17 clue at 2 pahiwatig; ang Mahirap ay 10–15 clue at 1 pahiwatig. Mas kaunti ang clue, mas maraming ugnayang magkatabi ang kailangang hulaan. Kapag pinindot ang pahiwatig, magha-highlight ito ng tamang kahon para sa susunod na numero at may bawas na 5 puntos, nang hindi nito pinupunan para sa iyo; kapag naubos ang pahiwatig, nagiging abo ang button. Ang pahiwatig at paghusga ay nakababasa lamang ng kasalukuyang pampublikong board at ng tanging solusyon ng problema, deterministic, at hindi nandaraya.',
+      'Mga tip: tingnan muna ang magkakasunod na alam nang numero — halimbawa, kapag ibinigay ang 9 at 12, kailangang nasa isang magkatabing landas na nag-uugnay sa kanila ang 10 at 11; magsimula sa mga sulok, gilid, at sa mga dulo tulad ng 1 at 25, kung saan mas kaunti ang posibleng direksyon ng susunod na hakbang. Ang numerong may iisa lamang posibleng katabing kahon ay maaaring piliting punan agad; pagkatapos, alisin ang anumang bakanteng kahon na kapag pinunan ay gagawing hindi na magkatabi ang magkasunod na numero. Kapag natigil, gumamit ng pahiwatig para kumpirmahin ang susunod na kahon, tapos umusad nang segment-segment sa mga “tulay” sa pagitan ng mga alam nang numero.'
     ]
   },
   'bagh_chal': {
@@ -45175,6 +49603,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'Tahy a pohyby: kozy začínají. Dokud není všech dvacet koz na desce, musí strana koz každý tah položit jednu kozu na libovolný prázdný bod; po položení všech dvaceti koza každý tah přesune jednu kozu po linii na sousední prázdný bod. Ve svém tahu tygra můžete přesunout jednoho tygra na sousední prázdný bod nebo skočit po přímé linii přes jednu sousední kozu na prázdný bod přímo za ní a tuto kozu sebrat. V jednom tahu lze sebrat nejvýše jednu kozu, přes tygra se skákat nesmí a řetězové skoky nejsou povoleny. Sebrání pěti koz okamžitě vyhrává tygrům; pokud žádný ze čtyř tygrů nemá povolený tah, vyhrávají kozy; pokud kozy na svém tahu nemají povolený tah, vyhrávají tygři; pokud se stejná pozice (včetně strany na tahu a počtu koz zbývajících k položení) objeví potřetí nebo po sto po sobě jdoucích půltazech nedojde k žádnému braní, hra je remíza',
       'Obtížnost, nápověda a bodování: tři úrovně obtížnosti ovlivňují jen hloubku hledání AI koz a počet vašich nápověd; počítač vždy hraje povolené tahy a nepodvádí. Lehká: kozy hledí jeden půltah dopředu, máte tři nápovědy; Střední: kozy hledí dva půltahy dopředu, máte dvě nápovědy; Těžká: kozy hledají čtyři půltahy, máte jen jednu nápovědu. Klepnutím na Nápověda se navržený tygr označí blikajícím modrým kroužkem, cíl zeleným kroužkem a pokud je tah skokovým braním, koza k sebrání červeným kroužkem, dole se zobrazí odůvodnění a odečte se pět bodů. Po vyčerpání nápověd se tlačítko ztlumí. Konečné skóre: výhra sto bodů, remíza čtyřicet bodů, prohra dvacet bodů, za každou nápovědu mínus pět bodů, nejméně dvacet bodů. Restart kdykoli začne novou hru',
       'Tipy: Síla tygrů spočívá ve skokovém braní, ale v jednom tahu lze sebrat jen jednu koza, proto vytvářejte dvě současné skokové hrozby, aby kozy nemohly ubránit obě. Obsazujte klíčové body středu a vnitřních diagonál, abyste působili více směry, a vyhýbejte se rohům, kde vás lze krok za krokem uzavřít. Pro kozy je klíčové blokovat, ne hrabat: umisťujte kozy přednostně na důležité sousední body tygrů a hlavně se vyhýbejte položení kozy na přímou skokovou linii tygra; sousedními kozami postupně zmenšujte legální cíle tygrů, ale nepřibližujte se natolik, abyste nabídli skokové braní. Po každém tahu spočítejte, kam tygři ještě mohou jít, a najděte obranu, která omezí jejich možnosti, aniž by okamžitě vedla k sežrání'
+    ],
+    ro: [
+      'Regulă și tablă: Bagh-Chal (jocul tigrilor și caprelor) este un joc de strategie pentru doi jucători transmis de o mie de ani în Nepal. Tabla are 5×5, adică 25 de puncte, unite prin toate liniile orizontale și verticale, cele două diagonale mari și cele patru laturi ale rombului care trec prin mijloacele celor patru laturi; piesele se pot mișca doar de-a lungul liniilor trasate. O parte are patru tigri, care ocupă la început cele patru colțuri ale tablei; cealaltă are douăzeci de capre, toate în mână la început. Tu controlezi tigrii, calculatorul controlează turma de capre. Tigrii trebuie să mănânce cinci capre pentru a câștiga; caprele trebuie să încercuiască toți cei patru tigri astfel încât să nu mai aibă nicio mutare legală.',
+      'Ture și mutări: caprele mută primele. Cât timp cele douăzeci de capre nu sunt toate pe tablă, partea caprelor trebuie să pună pe rând câte o capră pe orice punct gol; după ce toate cele douăzeci sunt puse, partea caprelor mută pe rând câte o capră de-a lungul unei linii alăturate pe un punct gol vecin. Când le vine rândul tigrilor, se poate muta un tigru pe un punct gol alăturat sau se poate sări pe o linie dreaptă peste o capră alăturată, aterizând pe punctul gol imediat din spatele ei și mâncând-o. Se poate mânca cel mult o capră pe tură, nu se poate sări peste un tigru și nu se pot face sărituri în lanț. După ce mănâncă cinci capre, tigrii câștigă imediat; dacă niciunul dintre cei patru tigri nu are mutări legale, câștigă caprele; dacă le vine rândul caprelor și nu au nicio mutare, se declară victoria tigrilor; aceeași poziție (inclusiv tura și numărul de capre rămase de plasat) apărută a treia oară sau o sută de mutări consecutive fără capturare înseamnă remiză.',
+      'Dificultate, indicii și punctaj: cele trei trepte de dificultate afectează doar adâncimea de căutare a caprelor-calculator și numărul indiciilor tale; calculatorul joacă mereu doar mutări legale și nu trișează. Ușor: caprele se uită doar un pas înainte, ai trei indicii; Normal: caprele caută cu două niveluri înainte, ai două indicii; Greu: caprele caută patru niveluri, ai doar un indiciu. Atingerea indiciului marchează cu un cerc albastru intermitent tigrul sugerat ca punct de plecare și cu un cerc verde destinația; dacă mutarea poate mânca, marchează cu un cerc roșu și capra care va fi mâncată și arată motivul dedesubt, scăzând totodată cinci puncte. După ce indiciile se termină, butonul devine gri. Punctaj final: victorie o sută de puncte, remiză patruzeci de puncte, înfrângere douăzeci de puncte, minus cinci puncte pentru fiecare indiciu, minimum douăzeci de puncte. „Reîncepeți” poate începe oricând o rundă nouă.',
+      'Trucuri: puterea tigrilor vine din sărituri, dar fiecare poate mânca doar o capră o dată, așa că creați două ocazii de săritură simultane, ca caprele să nu poată acoperi amândouă; ocupați centrul și punctele-cheie de pe diagonalele interioare pentru a radia în mai multe direcții și evitați să intrați în colțuri unde puteți fi închis pas cu pas. Pentru capre, cheia este blocarea, nu lăcomia: la plasare, ocupați mai întâi punctele vecine importante de lângă tigri și mai ales evitați să puneți o capră pe linia unei sărituri drepte a tigrului; folosiți caprele alăturate pentru a reduce pas cu pas punctele legale ale tigrilor, dar fără să vă apropiați atât de mult încât să oferiți o săritură. După fiecare mutare, numărați unde mai pot merge tigrii și găsiți o apărare care le reduce punctele de mișcare fără să fie imediat mâncați.'
+    ],
+    fil: [
+      'Panuntunan at board: ang Bagh-Chal (larong tigre at kambing) ay larong estratehiya ng dalawang manlalaro na ipinasa-sanlibong taon sa Nepal. Ang board ay 5×5, 25 punto, pinagdugtong ng lahat ng pahalang at patayong linya, ng dalawang malaking dayagonal, at ng apat na gilid ng diyamanteng dumadaan sa gitna ng apat na gilid; gumagalaw lamang ang piraso sa mga linyang nakaguhit. Isang panig ang may apat na tigre, na nakaupo sa apat na sulok ng board sa simula; ang isa ay may dalawampung kambing, lahat ay hawak sa kamay sa simula. Ikaw ang may kontrol sa mga tigre, ang kompyuter ang may kontrol sa kawan ng kambing. Kailangang makakain ng lima ang mga tigre para manalo; kailangang mapalibutan ng mga kambing ang lahat ng apat na tigre para wala nang legal na galaw.',
+      'Turno at galaw: ang mga kambing ang mauna. Habang hindi pa nailalagay lahat ang dalawampung kambing, kailangang maglagay ng mga kambing ng isang kambing sa kahit anong bakanteng punto bawat turno; kapag nailagay na lahat ang dalawampu, ang mga kambing ay gagalaw ng isang kambing sa katabing linya papunta sa katabing bakanteng punto bawat turno. Sa turno ng mga tigre, maaaring ilipat ang isang tigre sa katabing bakanteng punto, o lumukso sa isang tuwid na linya sa ibabaw ng isang katabing kambing papunta sa bakanteng puntong katabi nito sa likod at kainin ang kambing. Hindi hihigit sa isang kambing ang makakain bawat turno, hindi maaaring lumukso sa ibabaw ng tigre, at walang sunod-sunod na lukso. Kapag nakakain na ng limang kambing, agad na panalo ang mga tigre; kapag wala nang legal na galaw ang apat na tigre, panalo ang mga kambing; kapag turno na ng mga kambing ngunit wala silang legal na galaw, panalo ang mga tigre; ang parehong posisyon (kasama ang turno at bilang ng kambing na ilalagay pa) na lumabas sa ikatlong beses, o 100 magkakasunod na galaw na walang nakain, ay tabla.',
+      'Antas, pahiwatig, at puntos: ang tatlong antas ay nakakaapekto lamang sa lalim ng paghahanap ng kompyuter na kambing at sa bilang ng iyong pahiwatig; laging legal na galaw lamang ang ginagawa ng kompyuter at hindi ito nandaraya. Madali: isang hakbang lamang ang tinitingnan ng mga kambing, may tatlong pahiwatig ka; Normal: dalawang ply ang hinahanap ng mga kambing, may dalawang pahiwatig ka; Mahirap: apat na ply ang hinahanap ng mga kambing, isa lamang ang pahiwatig mo. Kapag pinindot ang pahiwatig, minamarkahan ng kumikislap na asul na bilog ang mungkahing tigre, ng berdeng bilog ang pupuntahan; kapag kayang kumain ng galaw, may pulang bilog ang kambing na kakainin at may dahilan sa ibaba, at may bawas na limang puntos. Kapag naubos ang pahiwatig, nagiging abo ang button. Huling puntos: panalo isandaan, tabla apatnapu, pagkatalo dalawampu, bawas lima bawat pahiwatig, pinakamababa dalawampu. Ang “Simulan muli” ay maaaring magsimula ng bagong laro anumang oras.',
+      'Mga tip: ang lakas ng tigre ay nagmumula sa paglukso at pagkain, ngunit isa lamang ang makakain bawat turno, kaya gumawa ng dalawang pagkakataong lumukso nang sabay para hindi mapagbigyan ng mga kambing ang dalawa; sakupin ang gitna at ang mahahalagang punto sa mga panloob na dayagonal para mas maraming direksyon ang maabot, at iwasang mapasok sa mga sulok na isa-isang nasasara. Para sa mga kambing, ang susi ay pagharang, hindi kasakiman: sa paglagay, unahin ang mga mahahalagang katabing punto malapit sa mga tigre, lalo na ang pag-iwas na ilagay ang kambing sa linyang tuwid na luluksuan ng tigre; gamitin ang magkakatabing kambing para paunti-unting paikliin ang mga legal na malalapagan ng mga tigre, ngunit huwag masyadong lumapit para makapagbigay ng lukso. Sa bawat galaw, bilangin kung saan pa makakapunta ang mga tigre at maghanap ng depensang nagpapaliit sa kanilang mga mapupuntahan nang hindi agad nakakain.'
     ]
   },
 };
