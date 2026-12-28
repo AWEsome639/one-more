@@ -33,6 +33,8 @@
  */
 
 import { ShapeStyle } from '../core/ShapeStyle';
+import { HomeLayout } from '../core/HomeLayout';
+import { IconForm } from '../core/IconForm';
 import { RotateBgLayer } from './RotateBgLayer';
 import { LengthMetrics } from '@kit.ArkUI';
 import { TG } from '../core/GameI18n';
@@ -128,6 +130,29 @@ const SHAPE_MODE_OPTS: ShapeCfg[] = [
   { id: 'sharp', zh: '硬朗直角', en: 'Sharp square' },
   { id: 'pill', zh: '胶囊圆润', en: 'Pill & round' },
   { id: 'seal', zh: '方印雅致', en: 'Seal square' }
+];
+
+/** ★ RC770：首页布局选项（竖列 / 横列 / 蜂窝 / 陀螺仪；设置页带 22vp 排布示意预览） */
+interface LayoutCfg {
+  id: string;
+  zh: string;
+  en: string;
+}
+const LAYOUT_OPTS: LayoutCfg[] = [
+  { id: 'list', zh: '竖列', en: 'Vertical' },
+  { id: 'lanes', zh: '横列', en: 'Horizontal' },
+  { id: 'honeycomb', zh: '蜂窝', en: 'Honeycomb' },
+  { id: 'gravity', zh: '陀螺仪', en: 'Gyroscope' }
+];
+
+/** ★ RC770：图标形态选项（跟随界面形状 + 四档轮廓 + 果冻 Q 弹；在全部首页布局下生效） */
+const ICON_FORM_OPTS: ShapeCfg[] = [
+  { id: 'follow', zh: '跟随界面形状', en: 'Follow interface' },
+  { id: 'classic', zh: '经典圆角', en: 'Classic rounded' },
+  { id: 'sharp', zh: '硬朗直角', en: 'Sharp square' },
+  { id: 'pill', zh: '胶囊圆润', en: 'Pill & round' },
+  { id: 'seal', zh: '方印雅致', en: 'Seal square' },
+  { id: 'jelly', zh: '果冻 Q 弹', en: 'Jelly bounce' }
 ];
 
 /** 统计格（同上：字面量进，内部算；数字也只在 Builder 内部拼） */
@@ -262,6 +287,9 @@ export struct SettingsTab {
   @StorageProp('bgMode') private bgMode: string = 'time';
   /** ★ RC766：界面形状（EntryAbility 首帧前恢复；pickShape 落盘并递增 shapeRev 触发重绘） */
   @StorageProp('shapeStyle') private shapeStyle: string = 'classic';
+  /** ★ RC770：首页布局 / 图标形态（pick* 落盘并递增 layoutRev / iconRev 触发首页重绘） */
+  @StorageProp('homeLayout') private homeLayout: string = 'list';
+  @StorageProp('iconForm') private iconForm: string = 'follow';
   @StorageProp('shapeRev') private shapeRev: number = 0;
   /** ★ RC763：显示大小滑块拖动中的刻度（-1 = 未拖动，取已保存值）；松手才提交 */
   @State private sizeDragIdx: number = -1;
@@ -805,6 +833,8 @@ build() {
         })
         this.bgModePicker()
         this.shapePicker()
+        this.homeLayoutPicker()
+        this.iconFormPicker()
         this.periodicWeekPicker()
         this.periodicXpTasks()
         this.diffSelfCheck()
@@ -2129,6 +2159,28 @@ build() {
     ProgressStore.saveShape(id);
   }
 
+  /** ★ RC770：首页布局 —— HomeLayout.set 写 AppStorage + 递增 layoutRev；并落盘 homeLayout */
+  private pickLayout(id: string): void {
+    Haptics.tap();
+    if (this.homeLayout === id) {
+      return;
+    }
+    ViewTune.keepSettingsY = this.scroller.currentOffset().yOffset;
+    HomeLayout.set(id);
+    ProgressStore.saveHomeLayout(id);
+  }
+
+  /** ★ RC770：图标形态 —— IconForm.set 写 AppStorage + 递增 iconRev；并落盘 iconForm */
+  private pickIconForm(id: string): void {
+    Haptics.tap();
+    if (this.iconForm === id) {
+      return;
+    }
+    ViewTune.keepSettingsY = this.scroller.currentOffset().yOffset;
+    IconForm.set(id);
+    ProgressStore.saveIconForm(id);
+  }
+
   /**
    * ★ RC763：显示大小 —— 跟随系统复选框（默认勾选）+ 取消后出现「左细右粗」可拖动进度条。
    *   拖动实时预览刻度与行尾百分比，松手应用（UiModeMgr.apply 重算 FontSize 阶梯与 Cell.k）。
@@ -2513,6 +2565,212 @@ build() {
     .accessibilityLevel('yes')
     .onClick(() => {
       this.pickShape(o.id);
+    })
+  }
+
+  /**
+   * ★ RC770：首页布局 —— 竖列（现状）/ 横列 / 蜂窝 / 陀螺仪（重力堆叠）。
+   *   每枚选项带 22vp 小预览（用当前强调色画出该布局的排布示意）。
+   */
+  @Builder
+  homeLayoutPicker() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.sm }) {
+        Text('🧩')
+          .accessibilityLevel('no')
+          .fontSize(FontSize.xl)
+          .width(Space.xxl)
+          .textAlign(TextAlign.Center)
+        Column({ space: 2 }) {
+          Text(this.t('首页布局', 'Home layout'))
+            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
+          Text(this.t('游戏怎么排，你说了算', 'Arrange the games your way'))
+            .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+            .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+        .alignItems(HorizontalAlign.Start).layoutWeight(1)
+      }
+      .width('100%')
+      Flex({ wrap: FlexWrap.Wrap }) {
+        ForEach(LAYOUT_OPTS, (o: LayoutCfg) => {
+          this.layoutChip(o)
+        }, (o: LayoutCfg) => o.id)
+      }
+      .width('100%')
+    }
+    .alignItems(HorizontalAlign.Start)
+    .width('100%')
+    .padding(Space.md)
+    .margin({ left: Space.lg, right: Space.lg })
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
+    .borderRadius(Radius.md)
+    .shadow(Shadow.card)
+  }
+
+  private layoutInk(id: string): string {
+    return this.homeLayout === id ? Accent.inkOn(this.accentColor()) : this.accentColor();
+  }
+
+  @Builder
+  layoutChip(o: LayoutCfg) {
+    Column({ space: 4 }) {
+      Stack() {
+        if (o.id === 'list') {
+          Column({ space: 2 }) {
+            Row({ space: 2 }) {
+              Column().width(7).height(7).borderRadius(2).backgroundColor(this.layoutInk(o.id))
+              Column().width(7).height(7).borderRadius(2).backgroundColor(this.layoutInk(o.id))
+            }
+            Row({ space: 2 }) {
+              Column().width(7).height(7).borderRadius(2).backgroundColor(this.layoutInk(o.id))
+              Column().width(7).height(7).borderRadius(2).backgroundColor(this.layoutInk(o.id))
+            }
+          }
+        } else if (o.id === 'lanes') {
+          Column({ space: 3 }) {
+            Column().width(18).height(4).borderRadius(2).backgroundColor(this.layoutInk(o.id))
+            Column().width(18).height(4).borderRadius(2).backgroundColor(this.layoutInk(o.id))
+            Column().width(11).height(4).borderRadius(2).backgroundColor(this.layoutInk(o.id)).alignSelf(ItemAlign.Start)
+          }
+        } else if (o.id === 'honeycomb') {
+          Column({ space: 1 }) {
+            Row() {
+              Column().width(6).height(6).borderRadius(3).backgroundColor(this.layoutInk(o.id))
+            }
+            Row({ space: 2 }) {
+              Column().width(6).height(6).borderRadius(3).backgroundColor(this.layoutInk(o.id))
+              Column().width(6).height(6).borderRadius(3).backgroundColor(this.layoutInk(o.id))
+            }
+          }
+        } else {
+          Column({ space: 1 }) {
+            Text('↓').fontSize(9).fontWeight(FontWeight.Bold).fontColor(this.layoutInk(o.id)).height(10).lineHeight(10)
+            Row({ space: 2 }) {
+              Column().width(6).height(6).borderRadius(3).backgroundColor(this.layoutInk(o.id))
+              Column().width(6).height(6).borderRadius(3).backgroundColor(this.layoutInk(o.id))
+            }
+          }
+        }
+      }
+      .width(22)
+      .height(22)
+      .accessibilityLevel('no')
+      Text(this.t(o.zh, o.en))
+        .fontSize(FontSize.xxs)
+        .fontWeight(this.homeLayout === o.id ? FontWeight.Bold : FontWeight.Normal)
+        .fontColor(this.homeLayout === o.id ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+    }
+    .alignItems(HorizontalAlign.Center)
+    .padding({ left: Space.sm, right: Space.sm, top: Space.xs, bottom: Space.xs })
+    .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(Space.xs), bottom: Space.xs })
+    .backgroundColor(this.homeLayout === o.id ? this.accentColor() : Skin.altBg(this.theme().surfaceAlt))
+    .border({ width: 1, color: this.homeLayout === o.id ? this.accentColor() : Skin.lineColor(this.theme().line) })
+    .borderRadius(Radius.full)
+    .focusable(Tv.on())
+    .onFocus(() => { this.tvFocus = 'SW770L-' + o.id; })
+    .onBlur(() => { if (this.tvFocus === 'SW770L-' + o.id) { this.tvFocus = ''; } })
+    .outline(Tv.focusOutline(this.tvFocus === 'SW770L-' + o.id, Radius.full))
+    .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => {
+      this.pickLayout(o.id);
+    }); })
+    .accessibilityGroup(true)
+    .accessibilityText(this.t(o.zh, o.en))
+    .accessibilityLevel('yes')
+    .onClick(() => {
+      this.pickLayout(o.id);
+    })
+  }
+
+  /**
+   * ★ RC770：图标形态 —— 跟随界面形状 / 经典圆角 / 硬朗直角 / 胶囊圆润 / 方印雅致 / 果冻 Q 弹。
+   *   与「界面形状」同属形状语言，但作用于每个游戏图标；在竖列 / 横列 / 蜂窝 / 陀螺仪全部布局生效。
+   */
+  @Builder
+  iconFormPicker() {
+    Column({ space: Space.sm }) {
+      Row({ space: Space.sm }) {
+        Text('🍮')
+          .accessibilityLevel('no')
+          .fontSize(FontSize.xl)
+          .width(Space.xxl)
+          .textAlign(TextAlign.Center)
+        Column({ space: 2 }) {
+          Text(this.t('图标形态', 'Icon form'))
+            .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
+          Text(this.t('图标也能果冻 Q 弹、贴合在一起', 'Even icons can go jelly — bouncy and stuck together'))
+            .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
+            .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+        .alignItems(HorizontalAlign.Start).layoutWeight(1)
+      }
+      .width('100%')
+      Flex({ wrap: FlexWrap.Wrap }) {
+        ForEach(ICON_FORM_OPTS, (o: ShapeCfg) => {
+          this.iconFormChip(o)
+        }, (o: ShapeCfg) => o.id)
+      }
+      .width('100%')
+    }
+    .alignItems(HorizontalAlign.Start)
+    .width('100%')
+    .padding(Space.md)
+    .margin({ left: Space.lg, right: Space.lg })
+    .backgroundColor(Skin.surfaceBg(this.theme().surface))
+    .borderRadius(Radius.md)
+    .shadow(Shadow.card)
+  }
+
+  @Builder
+  iconFormChip(o: ShapeCfg) {
+    Column({ space: 4 }) {
+      Stack({ alignContent: Alignment.TopStart }) {
+        if (o.id === 'jelly') {
+          Column()
+            .width(22).height(22)
+            .backgroundColor(this.iconForm === o.id ? Accent.inkOn(this.accentColor()) : this.accentColor())
+            .borderRadius({ topLeft: 10, topRight: 12, bottomRight: 11, bottomLeft: 12 })
+          Column()
+            .width(7).height(3).borderRadius(2)
+            .backgroundColor('#88FFFFFF')
+            .position({ x: 4, y: 3 })
+            .rotate({ angle: -18 })
+        } else {
+          Column()
+            .width(22).height(22)
+            .backgroundColor(this.iconForm === o.id ? Accent.inkOn(this.accentColor()) : Skin.altBg(this.theme().surfaceAlt))
+            .border({ width: 1.5, color: this.iconForm === o.id ? Accent.inkOn(this.accentColor()) : Skin.lineColor(this.theme().line) })
+            .borderRadius(IconForm.radiusForSize(22, IconForm.resolveOf(o.id)))
+        }
+      }
+      .width(22).height(22)
+      .accessibilityLevel('no')
+      Text(this.t(o.zh, o.en))
+        .fontSize(FontSize.xxs)
+        .fontWeight(this.iconForm === o.id ? FontWeight.Bold : FontWeight.Normal)
+        .fontColor(this.iconForm === o.id ? Accent.inkOn(this.accentColor()) : Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkSoft)))
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
+    }
+    .alignItems(HorizontalAlign.Center)
+    .padding({ left: Space.sm, right: Space.sm, top: Space.xs, bottom: Space.xs })
+    .margin({ start: LengthMetrics.vp(0), end: LengthMetrics.vp(Space.xs), bottom: Space.xs })
+    .backgroundColor(this.iconForm === o.id ? this.accentColor() : Skin.altBg(this.theme().surfaceAlt))
+    .border({ width: 1, color: this.iconForm === o.id ? this.accentColor() : Skin.lineColor(this.theme().line) })
+    .borderRadius(Radius.full)
+    .focusable(Tv.on())
+    .onFocus(() => { this.tvFocus = 'SW770I-' + o.id; })
+    .onBlur(() => { if (this.tvFocus === 'SW770I-' + o.id) { this.tvFocus = ''; } })
+    .outline(Tv.focusOutline(this.tvFocus === 'SW770I-' + o.id, Radius.full))
+    .onKeyEvent((e: KeyEvent) => { Tv.handleKey(e, () => {
+      this.pickIconForm(o.id);
+    }); })
+    .accessibilityGroup(true)
+    .accessibilityText(this.t(o.zh, o.en))
+    .accessibilityLevel('yes')
+    .onClick(() => {
+      this.pickIconForm(o.id);
     })
   }
 

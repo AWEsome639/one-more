@@ -1691,6 +1691,8 @@ ProgressStore.ready = true;
       let keepBgRotate: string = '';
       let keepBgMode: string = '';
       let keepShapeStyle: string = '';
+      let keepHomeLayout: string = '';
+      let keepIconForm: string = '';
       try {
         keepLang = (pr.getSync('lang', '') as string) ?? '';
         keepAccent = (pr.getSync('accent', '') as string) ?? '';
@@ -1705,6 +1707,8 @@ ProgressStore.ready = true;
         keepBgRotate = (pr.getSync('bgRotateOn', '') as string) ?? '';
         keepBgMode = (pr.getSync('bgMode', '') as string) ?? '';
         keepShapeStyle = (pr.getSync('shapeStyle', '') as string) ?? '';
+        keepHomeLayout = (pr.getSync('homeLayout', '') as string) ?? '';
+        keepIconForm = (pr.getSync('iconForm', '') as string) ?? '';
       } catch (e0) {
       }
       try {
@@ -1724,6 +1728,8 @@ ProgressStore.ready = true;
           if (keepBgRotate.length > 0) { pr.putSync('bgRotateOn', keepBgRotate); }
           if (keepBgMode.length > 0) { pr.putSync('bgMode', keepBgMode); }
           if (keepShapeStyle.length > 0) { pr.putSync('shapeStyle', keepShapeStyle); }
+          if (keepHomeLayout.length > 0) { pr.putSync('homeLayout', keepHomeLayout); }
+          if (keepIconForm.length > 0) { pr.putSync('iconForm', keepIconForm); }
           pr.flushSync();
         } catch (e1) {
         }
@@ -1880,6 +1886,18 @@ ProgressStore.ready = true;
   static saveShape(v: string): void {
     const m: string = (v === 'classic' || v === 'sharp' || v === 'pill' || v === 'seal') ? v : 'classic';
     ProgressStore.putString('shapeStyle', m);
+  }
+
+  /** ★ RC770：首页布局落盘（'list' 竖列 / 'lanes' 横列 / 'honeycomb' 蜂窝 / 'gravity' 陀螺仪；EntryAbility 首帧前读取） */
+  static saveHomeLayout(v: string): void {
+    const m: string = (v === 'lanes' || v === 'honeycomb' || v === 'gravity') ? v : 'list';
+    ProgressStore.putString('homeLayout', m);
+  }
+
+  /** ★ RC770：图标形态落盘（'follow' 跟随界面形状 / 'classic' / 'sharp' / 'pill' / 'seal' / 'jelly' 果冻 Q 弹） */
+  static saveIconForm(v: string): void {
+    const m: string = (v === 'classic' || v === 'sharp' || v === 'pill' || v === 'seal' || v === 'jelly') ? v : 'follow';
+    ProgressStore.putString('iconForm', m);
   }
 
   /**

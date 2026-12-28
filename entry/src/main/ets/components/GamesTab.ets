@@ -34,6 +34,9 @@ import { firstLetterOf, LETTERS } from '../core/GamePinyin';
 // ★ 2026-10-13「动画拉满」item ④：图标按下弹一下（统一倍率，别每处各写一个）
 import { IconPress } from '../core/MotionKit';
 import { GameSource } from '../core/GameSource';
+import { HomeLayout } from '../core/HomeLayout';
+import { HoneycombField, GravityField } from './HomeFields';
+import { LaneSource, LaneGroup } from '../core/LaneSource';
 
 /** 顶部分段 */
 enum Seg {
@@ -74,6 +77,10 @@ export struct GamesTab {
   @StorageProp('skin') private skinRev: string = 'classic';
   /** ★ RC766：界面形状观察源（Radius.* 由 ShapeStyle 改写，须重绘） */
   @StorageProp('shapeRev') private shapeRev: number = 0;
+  /** ★ RC770：首页布局（list 竖列 / lanes 横列 / honeycomb 蜂窝 / gravity 陀螺仪）观察源 */
+  @StorageProp('homeLayout') private homeLayoutId: string = 'list';
+  @StorageProp('layoutRev') private layoutRev: number = 0;
+  @StorageProp('forcedHomeLayout') private forcedHomeLayout: string = '';
   @StorageProp('themeDark') dark: boolean = false;
   @StorageProp('totalSolved') totalSolved: number = 0;
   @StorageProp('superStreak') streak: number = 0;
@@ -517,6 +524,9 @@ export struct GamesTab {
    *   `list()` 缓存未命中时 `reset()` 一次；`reset()` 内部先比 id，内容没变不通知。
    */
   private source: GameSource = new GameSource();
+  /** ★ RC770：横列（lanes）分组数据源 & 滚动控制器 */
+  private laneSource: LaneSource = new LaneSource();
+  private lanesScroller: Scroller = new Scroller();
   private listCache: GameMeta[] = [];
   private listCacheKey: string = '\u0000';
 
@@ -545,6 +555,7 @@ export struct GamesTab {
     //        若同时出现 `resetGridScroll` ⇒ 是 `scrollEdge(Edge.Top)` 被调用（程序或误触）。
     hilog.info(0x0001, 'perf', 'list miss key=%{public}s len=%{public}d', key, this.listCache.length);
     this.source.reset(this.listCache);
+    this.syncLanes();
     return this.listCache;
   }
 
@@ -1000,6 +1011,176 @@ export struct GamesTab {
     return TN(zh, en, n, f1, f2, f5);   // ★ 复数透传（不传则退回旧行为）
   }
 
+// ═══════════════════ RC770：首页布局（竖列 / 横列 / 蜂窝 / 陀螺仪）═══════════════════
+  /** 当前生效布局：读 @StorageProp 建立依赖 → HomeLayout.current()（forcedHomeLayout 优先，其次持久化） */
+  private effLayout(): string {
+    const dep: number = this.homeLayoutId.length + this.layoutRev + this.forcedHomeLayout.length;
+    if (dep < 0) { return 'list'; }
+    if (Bp.isWatch() || Bp.tinyScreen()) { return 'list'; }
+    return HomeLayout.current();
+  }
+
+  /** 当前列表的 id 序列（蜂窝 / 陀螺仪场用） */
+  private listIds(): string[] {
+    const arr: GameMeta[] = this.list();
+    const out: string[] = [];
+    for (let i = 0; i < arr.length; i++) { out.push(arr[i].id); }
+    return out;
+  }
+
+  /** 横列：同屏可见列数（同时决定卡片宽） */
+  private laneVisible(): number {
+    if (Bp.isTv() || Bp.isDesktop() || Bp.isLg()) { return 4; }
+    if (Bp.isMd()) { return 3; }
+    return 2;
+  }
+
+  private laneW(): number {
+    const vis: number = this.laneVisible();
+    const gap: number = Space.md;
+    const avail: number = Math.min(Bp.width > 0 ? Bp.width : 360, 1200) - 32;
+    let w: number = Math.floor((avail - gap * (vis - 1)) / vis);
+    if (w < 120) { w = 120; }
+    return w;
+  }
+
+  /** 横列：行数（按卡高与可用场高估算；普通手机 3 行、大字模式 2 行） */
+  private laneRows(): number {
+    if (Bp.isWatch() || Bp.tinyScreen()) { return 1; }
+    const ch: number = this.cardH();
+    const guess: number = Math.min(560, Math.max(250, (Bp.height > 0 ? Bp.height : 744) * 0.40));
+    let rows: number = Math.floor((guess + Space.md) / (ch + Space.md));
+    if (rows < 1) { rows = 1; }
+    if (rows > 4) { rows = 4; }
+    return rows;
+  }
+
+  private syncLanes(): void {
+    this.laneSource.reset(this.listCache, this.laneRows());
+  }
+
+  private onCardLongPress(id: string): void {
+    ProgressStore.toggleFavorite(id);
+    this.toast = ProgressStore.isFavorite(id)
+      ? this.t('⭐ 已收藏', '⭐ Saved') : this.t('已取消收藏', 'Removed');
+    this.tick = this.tick + 1;
+    setTimeout(() => {
+      this.toast = '';
+    }, 1400);
+  }
+
+  @Builder
+  fieldHint(text: string) {
+    Text(text)
+      .fontSize(FontSize.xxs)
+      .fontColor(Skin.inkSoftColor(this.theme().inkSoft))
+      .maxLines(1)
+      .textOverflow({ overflow: TextOverflow.Ellipsis })
+      .textAlign(TextAlign.Center)
+      .width('100%')
+      .padding({ top: 2, bottom: 2 })
+  }
+
+  /** RC770 横列：同样的彩色卡片排成横向滑动的多行（每列 = 一组 GameCard，LazyForEach 只建视口附近的列） */
+  @Builder
+  lanesField() {
+    Column({ space: 2 }) {
+      this.fieldHint(this.t('左右滑动，点卡片开局', 'Swipe sideways — tap a card to play'))
+      List({ space: Space.md, scroller: this.lanesScroller }) {
+        LazyForEach(this.laneSource, (grp: LaneGroup, gi: number) => {
+          ListItem() {
+            Column({ space: Space.md }) {
+              ForEach(grp.items, (g: GameMeta, k: number) => {
+                Column() {
+                  GameCard({
+                    meta: g,
+                    first: gi === 0 && k === 0,
+                    sharedId: this.flyingId === ('card-' + g.id) ? this.flyingId : '',
+                    index: -1,
+                    theme: this.theme(),
+                    onOpen: (id: string) => {
+                      this.openGame(id);
+                    },
+                    allowMenu: Tv.on() || Diag.forceMenu,
+                    onMenu: (id: string, x: number, y: number) => {
+                      this.menuId = id;
+                      this.menuX = x;
+                      this.menuY = y;
+                    },
+                    gridCols: 1,
+                    onArrow: (id: string, delta: number) => {
+                      this.moveFocus(id, delta);
+                    },
+                    onLongPress: (id: string) => {
+                      this.onCardLongPress(id);
+                    }
+                  })
+                }
+                .width(this.laneW())
+                .height(this.cardH())
+              }, (g: GameMeta) => g.id)
+            }
+            .width(this.laneW())
+          }
+          .width(this.laneW())
+        }, (grp: LaneGroup) => grp.key)
+      }
+      .listDirection(Axis.Horizontal)
+      .width('100%')
+      .layoutWeight(1)
+      .scrollBar(BarState.Off)
+      .edgeEffect(EdgeEffect.Spring)
+      .onAppear(() => {
+        setTimeout(() => {
+          this.syncLanes();
+          this.laneSource.reload();
+        }, 0);
+      })
+    }
+    .width('100%')
+    .layoutWeight(1)
+  }
+
+  /** RC770 蜂窝：Apple Watch 式六角错位图标集群（2D 拖动，点图标开局） */
+  @Builder
+  honeycombField() {
+    Column({ space: 2 }) {
+      this.fieldHint(this.t('拖动找游戏，点图标开局', 'Drag to explore — tap an icon to play'))
+      Column() {
+        HoneycombField({
+          ids: this.listIds(),
+          onOpen: (id: string) => {
+            this.openGame(id);
+          }
+        })
+      }
+      .width('100%')
+      .layoutWeight(1)
+    }
+    .width('100%')
+    .layoutWeight(1)
+  }
+
+  /** RC770 陀螺仪：所有图标按设备重力方向滚落 / 推叠到「底部」，可不停倾斜玩 */
+  @Builder
+  gravityField() {
+    Column({ space: 2 }) {
+      this.fieldHint(this.t('倾斜手机，图标滚向低处', 'Tilt your phone — icons roll downhill'))
+      Column() {
+        GravityField({
+          ids: this.listIds(),
+          onOpen: (id: string) => {
+            this.openGame(id);
+          }
+        })
+      }
+      .width('100%')
+      .layoutWeight(1)
+    }
+    .width('100%')
+    .layoutWeight(1)
+  }
+
 build() {
     // ★★★ 2026-11-03（第 925 轮）**真 bug：360vp 宽的手机上，首页顶栏整块被裁掉**
     //   现象：`dump` 里完全没有「One More」标题、副标题、LV 卡、「按喜好挑游戏」——
@@ -1215,6 +1396,12 @@ build() {
         this.emptyState()
       } else if (this.viewMode === ViewMode.AZ) {
         this.azList()
+      } else if (this.effLayout() === 'lanes') {
+        this.lanesField()
+      } else if (this.effLayout() === 'honeycomb') {
+        this.honeycombField()
+      } else if (this.effLayout() === 'gravity') {
+        this.gravityField()
       } else {
         Grid(this.gridScroller) {
           // ⚠️ 2026-11-08 perf-hunter：**这里试过 `LazyForEach`，已回滚**（真机首帧会空白：

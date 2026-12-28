@@ -15,6 +15,8 @@
 
 import { RotateBg } from '../core/RotateBg';
 import { ShapeStyle } from '../core/ShapeStyle';
+import { HomeLayout } from '../core/HomeLayout';
+import { IconForm } from '../core/IconForm';
 import { Diag } from '../core/Diag';
 import { Sound } from '../core/Sound';
 import { Bp, BpDev } from '../core/Bp';
@@ -121,6 +123,30 @@ export default class EntryAbility extends UIAbility {
       const shs: string = ((want.parameters ?? {}) as Record<string, Object>)['shape'] as string;
       if (shs === 'classic' || shs === 'sharp' || shs === 'pill' || shs === 'seal') {
         AppStorage.setOrCreate<string>('forcedShapeStyle', shs);
+      }
+    } catch (err) { /* 忽略 */ }
+
+    // ★ RC770：首页布局强制（`--ps layout list|lanes|honeycomb|gravity`，只用于真机验收；默认无影响）
+    try {
+      const hly: string = ((want.parameters ?? {}) as Record<string, Object>)['layout'] as string;
+      if (hly === 'list' || hly === 'lanes' || hly === 'honeycomb' || hly === 'gravity') {
+        AppStorage.setOrCreate<string>('forcedHomeLayout', hly);
+      }
+    } catch (err) { /* 忽略 */ }
+
+    // ★ RC770：图标形态强制（`--ps iconForm follow|classic|sharp|pill|seal|jelly`，只用于真机验收；默认无影响）
+    try {
+      const ifm: string = ((want.parameters ?? {}) as Record<string, Object>)['iconForm'] as string;
+      if (ifm === 'follow' || ifm === 'classic' || ifm === 'sharp' || ifm === 'pill' || ifm === 'seal' || ifm === 'jelly') {
+        AppStorage.setOrCreate<string>('forcedIconForm', ifm);
+      }
+    } catch (err) { /* 忽略 */ }
+
+    // ★ RC770：陀螺仪重力方向注入（`--ps tilt "x,y"` 或 `auto`，只用于真机验收；默认无影响）
+    try {
+      const tlt: string = ((want.parameters ?? {}) as Record<string, Object>)['tilt'] as string;
+      if (tlt !== undefined && tlt.length > 0) {
+        AppStorage.setOrCreate<string>('forcedTilt', tlt);
       }
     } catch (err) { /* 忽略 */ }
 
@@ -436,6 +462,11 @@ export default class EntryAbility extends UIAbility {
       // ★ RC766：界面形状（classic/sharp/pill/seal）—— 必须在 UiModeMgr.apply 之前写入：apply 时即按形状改写 Radius.*
       const shp: string = pr.getSync('shapeStyle', '') as string;
       AppStorage.setOrCreate<string>('shapeStyle', ShapeStyle.normalize(shp));
+      // ★ RC770：首页布局 / 图标形态（首帧前恢复；缺省 list 竖列 / follow 跟随界面形状）
+      const hly: string = pr.getSync('homeLayout', '') as string;
+      AppStorage.setOrCreate<string>('homeLayout', HomeLayout.normalize(hly));
+      const ifm: string = pr.getSync('iconForm', '') as string;
+      AppStorage.setOrCreate<string>('iconForm', IconForm.normalize(ifm));
       hilog.info(DOMAIN, 'testTag', 'bgRotateOn = %{public}s bgSlot = %{public}d seq = %{public}d', br, RotateBg.slotForLaunch(seq), seq);
       UiModeMgr.apply(mode);
       hilog.info(DOMAIN, 'testTag', 'uiMode = %{public}s', mode);
