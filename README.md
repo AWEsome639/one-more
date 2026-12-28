@@ -29,6 +29,10 @@
   点开就玩。
 </p>
 
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/MavLqkuol7" width="100%" alt="两块相对的玻璃面板，中间连着弧形光波">
+</p>
+
 ---
 
 ## 这是什么
@@ -141,7 +145,7 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 
 **Andrew Oscar（王子乐）** — 南方科技大学 2026 级
 
-- 这个项目：从 0 到一个能装进手机的正式签名包，一个人 + 一个 AI 搭档（拾海）
+- 这个项目：从 0 到一个能装进手机正式签名包，一个人 + 一个 AI 搭档（拾海）
 - 其他：Kaggle / 数据竞赛 / 鸿蒙应用开发
 
 ---
