@@ -6,7 +6,9 @@
  *   · classic：RC764 的 4 主题（冷启动序号 + 6h 时段）轮换。
  * RC767 · season（四季风物）：本地月份 → 春 3–5 / 夏 6–8 / 秋 9–11 / 冬 12–2，同季 4 场景按启动轮换序号（slotIdx / bgSlot）切换；
  *   `--ps bgMonth 1..12` 可强制月份验收（forcedBgMonth）。
- * 观察 bgRotateOn / bgMode / lang / themeDark / paperMode / bgSlotIdx / forcedBgSlot / forcedBgMode / forcedBgHour / forcedBgMonth，任一变化即时切换或隐藏。
+ * RC768 · 节令彩蛋：四季风物档在节庆/节气当日（2024–2040 日期表，除夕/春节/元宵/立春/清明/端午/七夕/中秋/重阳/腊八/冬至）优先展示对应豆包节庆图，平日回退当季四季图；
+ *   `--ps bgDate YYYY-MM-DD` 可强制日期验收（forcedBgDate）。
+ * 观察 bgRotateOn / bgMode / lang / themeDark / paperMode / bgSlotIdx / forcedBgSlot / forcedBgMode / forcedBgHour / forcedBgMonth / forcedBgDate，任一变化即时切换或隐藏。
  * HitTestMode.None 不拦截任何触摸；accessibilityLevel('no') 不进读屏。
  */
 import { RotateBg } from '../core/RotateBg';
@@ -22,6 +24,7 @@ export struct RotateBgLayer {
   @StorageProp('forcedBgMode') forcedMode: string = '';
   @StorageProp('forcedBgHour') forcedHour: string = '';
   @StorageProp('forcedBgMonth') forcedMonth: string = '';
+  @StorageProp('forcedBgDate') forcedDate: string = '';
   @StorageProp('lang') langCode: string = 'zh';
 
   private curSlot(): number {
@@ -51,15 +54,39 @@ export struct RotateBgLayer {
     return new Date().getHours();
   }
 
-  /** RC767：生效月份（1..12）—— forcedBgMonth 仅验收用；否则取手机本地当前月份 */
-  private effMonth(): number {
+  /** RC767/RC768：生效年月日 [year, month(1..12), day] —— forcedBgDate（--ps bgDate YYYY-MM-DD）优先；
+   *  否则取本地日期（forcedBgMonth 仅验收用：只改月份并把日视为 1） */
+  private effYmd(): number[] {
+    if (this.forcedDate.length > 0) {
+      const parts: string[] = this.forcedDate.split('-');
+      if (parts.length === 3) {
+        const y: number = Number(parts[0]);
+        const mo: number = Number(parts[1]);
+        const d: number = Number(parts[2]);
+        if (!isNaN(y) && !isNaN(mo) && !isNaN(d) && mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+          return [y, mo, d];
+        }
+      }
+    }
+    const now: Date = new Date();
     if (this.forcedMonth.length > 0) {
       const n: number = Number(this.forcedMonth);
       if (!isNaN(n) && n >= 1 && n <= 12) {
-        return Math.floor(n);
+        return [now.getFullYear(), Math.floor(n), 1];
       }
     }
-    return new Date().getMonth() + 1;
+    return [now.getFullYear(), now.getMonth() + 1, now.getDate()];
+  }
+
+  /** RC767：生效月份（1..12） */
+  private effMonth(): number {
+    return this.effYmd()[1];
+  }
+
+  /** RC768：生效日期对应的节令 gid（非节令日 / 超出 2024–2040 为空串） */
+  private effFestival(): string {
+    const ymd: number[] = this.effYmd();
+    return RotateBg.festivalFor(ymd[0], ymd[1], ymd[2]);
   }
 
   private curRes(): Resource {
@@ -72,7 +99,8 @@ export struct RotateBgLayer {
       return RotateBg.timeRes(RotateBg.periodForHour(this.effHour()), tone, this.curSlot());
     }
     if (m === 'season') {
-      return RotateBg.seasonRes(RotateBg.seasonForMonth(this.effMonth()), tone, this.curSlot());
+      const ymd: number[] = this.effYmd();
+      return RotateBg.seasonModeRes(RotateBg.seasonForMonth(ymd[1]), tone, this.curSlot(), ymd[0], ymd[1], ymd[2]);
     }
     return tone === 'dark' ? RotateBg.darkRes(this.curSlot()) : RotateBg.lightRes(this.curSlot());
   }
@@ -84,7 +112,7 @@ export struct RotateBgLayer {
           .width('100%')
           .height('100%')
           .objectFit(ImageFit.Cover)
-          .opacity(RotateBg.layerOpacity(this.dark, this.paperMode, this.effMode(), this.effHour(), RotateBg.seasonForMonth(this.effMonth()), this.curSlot()))
+          .opacity(RotateBg.layerOpacity(this.dark, this.paperMode, this.effMode(), this.effHour(), RotateBg.seasonForMonth(this.effMonth()), this.curSlot(), this.effFestival()))
           .accessibilityLevel('no')
       }
     }

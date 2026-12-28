@@ -144,6 +144,13 @@ export default class EntryAbility extends UIAbility {
         AppStorage.setOrCreate<string>('forcedBgMonth', bgmo);
       }
     } catch (err) { /* 忽略 */ }
+    // ★ RC768：节令日期强制（`--ps bgDate YYYY-MM-DD`，只用于真机验收：验证节庆/节气日→节庆图映射；默认无影响）
+    try {
+      const bgdt: string = ((want.parameters ?? {}) as Record<string, Object>)['bgDate'] as string;
+      if (bgdt !== undefined && bgdt !== null && bgdt.length > 0) {
+        AppStorage.setOrCreate<string>('forcedBgDate', bgdt);
+      }
+    } catch (err) { /* 忽略 */ }
 
     // ★ RC764：背景图槽位强制（`--ps bgSlot 0..3`，只用于真机截图验收；默认无影响）
     try {

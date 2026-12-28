@@ -237,8 +237,9 @@ export class RotateBg {
 
   /** RC765：图层不透明度 —— 阅读模式已由 opacityFor 折减；浅色主题 + 时段模式遇到夜晚/深夜暗画面时再 ×0.42，
    *  把画面上半部提亮到浅色底（顶栏 One More 墨色与副标题仍清晰可读；夜晚/深夜水彩变成很淡的月夜薄雾）。
-   *  RC767：浅色主题 + 季节模式遇到暮色/夜色场景（summer 第 3 景、winter 第 4 景）再 ×0.55，其余浅彩场景不折减。 */
-  static layerOpacity(dark: boolean, paperMode: string, mode: string, hour: number, season: string = '', variant: number = 0): number {
+   *  RC767：浅色主题 + 季节模式遇到暮色/夜色场景（summer 第 3 景、winter 第 4 景）再 ×0.55，其余浅彩场景不折减。
+   *  RC768：节令日（festival 非空）展示的是节令原图（均为明亮浅彩/墨韵），不再套用四季暮色折减。 */
+  static layerOpacity(dark: boolean, paperMode: string, mode: string, hour: number, season: string = '', variant: number = 0, festival: string = ''): number {
     let op: number = RotateBg.opacityFor(dark, paperMode);
     if (!dark && mode === 'time') {
       const period: string = RotateBg.periodForHour(hour);
@@ -246,7 +247,7 @@ export class RotateBg {
         op = op * 0.42;
       }
     }
-    if (!dark && mode === 'season') {
+    if (!dark && mode === 'season' && festival.length === 0) {
       op = op * RotateBg.seasonLightDim(season, variant);
     }
     return op;
@@ -318,4 +319,89 @@ export class RotateBg {
     if (key === 'winter_dark_4') { return $r('app.media.bg_season_winter_dark_4'); }
     return $r('app.media.bg_season_spring_light_1');
   }
+
+  // ───────── RC768：节令彩蛋 —— 四季风物档在节庆/节气当日优先展示对应的豆包原创节庆图（2024–2040 日期表；平日仍回退当季四季图） ─────────
+  static readonly FEST_START: number = 2024;
+  static readonly FEST_YEARS: number = 17;
+  static readonly FEST_SLOTS: number = 11;
+  /** 11 个节令槽位（按年顺序）：除夕、春节、元宵、立春、清明、端午、七夕、中秋、重阳、腊八、冬至 → 素材池 gid（除夕与春节共用 spring_festival 素材） */
+  static readonly FEST_GIDS: string[] = ['spring_festival', 'spring_festival', 'lantern_festival', 'li_chun', 'qingming', 'dragon_boat', 'qixi', 'mid_autumn', 'double_ninth', 'laba', 'winter_solstice'];
+  static readonly FEST_NAMES: string[] = ['除夕', '春节', '元宵', '立春', '清明', '端午', '七夕', '中秋', '重阳', '腊八', '冬至'];
+  /** 2024–2040 节令公历日期表（month*100+day），按年×11 槽位展平共 187 项；由 lunardate（农历）+ cnlunar（节气：立春/清明/冬至）生成并与已知历法核对；腊八按所在公历年归属 */
+  static readonly FEST_MMDD: number[] = [
+    209, 210, 224, 204, 404, 610, 810, 917, 1011, 118, 1221, // 2024
+    128, 129, 212, 203, 404, 531, 829, 1006, 1029, 107, 1221, // 2025
+    216, 217, 303, 204, 405, 619, 819, 925, 1018, 126, 1222, // 2026
+    205, 206, 220, 204, 405, 609, 808, 915, 1008, 115, 1222, // 2027
+    125, 126, 209, 204, 404, 528, 826, 1003, 1026, 104, 1221, // 2028
+    212, 213, 227, 203, 404, 616, 816, 922, 1016, 122, 1221, // 2029
+    202, 203, 217, 204, 405, 605, 805, 912, 1005, 111, 1222, // 2030
+    122, 123, 206, 204, 405, 624, 824, 1001, 1024, 101, 1222, // 2031
+    210, 211, 225, 204, 404, 612, 812, 919, 1012, 120, 1221, // 2032
+    130, 131, 214, 203, 404, 601, 801, 908, 1001, 108, 1221, // 2033
+    218, 219, 305, 204, 405, 620, 820, 927, 1020, 127, 1222, // 2034
+    207, 208, 222, 204, 405, 610, 810, 916, 1009, 116, 1222, // 2035
+    127, 128, 211, 204, 404, 530, 828, 1004, 1027, 105, 1221, // 2036
+    214, 215, 301, 203, 404, 618, 817, 924, 1017, 123, 1221, // 2037
+    203, 204, 218, 204, 405, 607, 807, 913, 1007, 112, 1222, // 2038
+    123, 124, 207, 204, 405, 527, 826, 1002, 1026, 102, 1222, // 2039
+    211, 212, 226, 204, 404, 614, 814, 920, 1014, 121, 1221 // 2040
+  ];
+
+  /** RC768：给定本地公历年月日返回当日节令素材 gid；非节令日或超出 2024–2040 返回 '' */
+  static festivalFor(year: number, month: number, day: number): string {
+    const yi: number = Math.floor(year) - RotateBg.FEST_START;
+    if (yi < 0 || yi >= RotateBg.FEST_YEARS) { return ''; }
+    const md: number = Math.floor(month) * 100 + Math.floor(day);
+    const base: number = yi * RotateBg.FEST_SLOTS;
+    for (let i: number = 0; i < RotateBg.FEST_SLOTS; i++) {
+      if (RotateBg.FEST_MMDD[base + i] === md) {
+        return RotateBg.FEST_GIDS[i];
+      }
+    }
+    return '';
+  }
+
+  /** RC768：节令图 —— 9 个节令素材浅彩/墨韵成对（18 张）；立春仅浅彩（墨韵缺图时回退春季墨韵四季图） */
+  static festivalRes(gid: string, tone: string): Resource {
+    const t: string = tone === 'dark' ? 'dark' : 'light';
+    if (gid === 'li_chun') {
+      if (t === 'dark') { return RotateBg.seasonRes('spring', 'dark', 0); }
+      return $r('app.media.bg_fest_li_chun_light');
+    }
+    const key: string = gid + '_' + t;
+    if (key === 'spring_festival_light') { return $r('app.media.bg_fest_spring_festival_light'); }
+    if (key === 'spring_festival_dark') { return $r('app.media.bg_fest_spring_festival_dark'); }
+    if (key === 'lantern_festival_light') { return $r('app.media.bg_fest_lantern_festival_light'); }
+    if (key === 'lantern_festival_dark') { return $r('app.media.bg_fest_lantern_festival_dark'); }
+    if (key === 'qingming_light') { return $r('app.media.bg_fest_qingming_light'); }
+    if (key === 'qingming_dark') { return $r('app.media.bg_fest_qingming_dark'); }
+    if (key === 'dragon_boat_light') { return $r('app.media.bg_fest_dragon_boat_light'); }
+    if (key === 'dragon_boat_dark') { return $r('app.media.bg_fest_dragon_boat_dark'); }
+    if (key === 'qixi_light') { return $r('app.media.bg_fest_qixi_light'); }
+    if (key === 'qixi_dark') { return $r('app.media.bg_fest_qixi_dark'); }
+    if (key === 'mid_autumn_light') { return $r('app.media.bg_fest_mid_autumn_light'); }
+    if (key === 'mid_autumn_dark') { return $r('app.media.bg_fest_mid_autumn_dark'); }
+    if (key === 'double_ninth_light') { return $r('app.media.bg_fest_double_ninth_light'); }
+    if (key === 'double_ninth_dark') { return $r('app.media.bg_fest_double_ninth_dark'); }
+    if (key === 'laba_light') { return $r('app.media.bg_fest_laba_light'); }
+    if (key === 'laba_dark') { return $r('app.media.bg_fest_laba_dark'); }
+    if (key === 'winter_solstice_light') { return $r('app.media.bg_fest_winter_solstice_light'); }
+    if (key === 'winter_solstice_dark') { return $r('app.media.bg_fest_winter_solstice_dark'); }
+    return $r('app.media.bg_fest_spring_festival_light');
+  }
+
+  /** RC768：四季风物档统一入口 —— 节令当日优先节令图（立春墨韵缺图回退春季墨韵四季图），平日回退当季四季图 */
+  static seasonModeRes(season: string, tone: string, variant: number, year: number, month: number, day: number): Resource {
+    const gid: string = RotateBg.festivalFor(year, month, day);
+    if (gid === 'li_chun') {
+      if (tone === 'dark') { return RotateBg.seasonRes('spring', 'dark', variant); }
+      return $r('app.media.bg_fest_li_chun_light');
+    }
+    if (gid.length > 0) {
+      return RotateBg.festivalRes(gid, tone);
+    }
+    return RotateBg.seasonRes(season, tone, variant);
+  }
+
 }
