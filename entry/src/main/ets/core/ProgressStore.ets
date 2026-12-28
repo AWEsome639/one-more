@@ -1870,9 +1870,9 @@ ProgressStore.ready = true;
     ProgressStore.putString('bgRotateOn', v ? '1' : '0');
   }
 
-  /** ★ RC765：背景切换方式落盘（'time' 本地时段 / 'lang' 语言文化 / 'classic' 经典轮换；EntryAbility 首帧前读取） */
+  /** ★ RC765/RC767：背景切换方式落盘（'time' 本地时段 / 'lang' 语言文化 / 'season' 四季风物 / 'classic' 经典轮换；EntryAbility 首帧前读取） */
   static saveBgMode(v: string): void {
-    const m: string = (v === 'time' || v === 'lang' || v === 'classic') ? v : 'time';
+    const m: string = (v === 'time' || v === 'lang' || v === 'season' || v === 'classic') ? v : 'time';
     ProgressStore.putString('bgMode', m);
   }
 

@@ -105,7 +105,7 @@ interface SwitchCfg {
   on: boolean;
   storeKey: string;
 }
-/** ★ RC765：背景图主题选项（本地时段 / 语言文化 / 经典轮换） */
+/** ★ RC765/RC767：背景图主题选项（本地时段 / 四季风物 / 语言文化 / 经典轮换） */
 interface BgModeCfg {
   id: string;
   zh: string;
@@ -113,6 +113,7 @@ interface BgModeCfg {
 }
 const BG_MODES: BgModeCfg[] = [
   { id: 'time', zh: '本地时段', en: 'Local time' },
+  { id: 'season', zh: '四季风物', en: 'Four seasons' },
   { id: 'lang', zh: '语言文化', en: 'Language & culture' },
   { id: 'classic', zh: '经典轮换', en: 'Classic rotation' }
 ];
@@ -257,7 +258,7 @@ export struct SettingsTab {
   @StorageProp('paperMode') private paperMode: string = 'default';
   /** ★ RC764：背景图轮换开关（EntryAbility 首帧前恢复，setPref 写盘） */
   @StorageProp('bgRotateOn') private bgRotateOn: boolean = true;
-  /** ★ RC765：背景切换方式（time 本地时段 / lang 语言文化 / classic 经典轮换；EntryAbility 首帧前恢复） */
+  /** ★ RC765/RC767：背景切换方式（time 本地时段 / season 四季风物 / lang 语言文化 / classic 经典轮换；EntryAbility 首帧前恢复） */
   @StorageProp('bgMode') private bgMode: string = 'time';
   /** ★ RC766：界面形状（EntryAbility 首帧前恢复；pickShape 落盘并递增 shapeRev 触发重绘） */
   @StorageProp('shapeStyle') private shapeStyle: string = 'classic';
@@ -2370,8 +2371,8 @@ build() {
   }
 
   /**
-   * ★ RC765：背景图主题 —— 本地时段（跟随手机时间：清晨/上午/午后/黄昏/夜晚/深夜）/ 语言文化（跟随界面语言）/ 经典轮换。
-   *   三枚胶囊选中即换图并持久化；Flex 换行避免长译文溢出。
+   * ★ RC765/RC767：背景图主题 —— 本地时段（跟随手机时间：清晨/上午/午后/黄昏/夜晚/深夜）/ 四季风物（跟随本地月份：春 3–5 / 夏 6–8 / 秋 9–11 / 冬 12–2，同季 4 场景轮换）/ 语言文化（跟随界面语言）/ 经典轮换。
+   *   四枚胶囊选中即换图并持久化；Flex 换行避免长译文溢出。
    */
   @Builder
   bgModePicker() {
@@ -2385,7 +2386,7 @@ build() {
         Column({ space: 2 }) {
           Text(this.t('背景图主题', 'Background theme'))
             .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
-          Text(this.t('按时段 / 按语言 / 经典轮换', 'By time of day / By language / Classic rotation'))
+          Text(this.t('按时段 / 按四季 / 按语言 / 经典轮换', 'By time of day / By season / By language / Classic rotation'))
             .fontSize(FontSize.xs).fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
             .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
         }

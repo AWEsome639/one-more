@@ -2111,7 +2111,7 @@ def main():
         all(("$r('app.media.bg_rot_" + x + "')") in rc764_rb for x in ('dawn_light', 'tide_light', 'garden_light', 'aurora_light', 'dawn_dark', 'tide_dark', 'garden_dark', 'aurora_dark')),
         "static opacityFor(dark: boolean, paperMode: string): number {" in rc764_rb and "op = op * RotateBg.OPACITY_PAPER_FACTOR;" in rc764_rb and "static enabled(): boolean {" in rc764_rb,
         "import { RotateBg } from '../core/RotateBg';" in rc764_layer and "@StorageProp('bgRotateOn') bgOn: boolean = true;" in rc764_layer and "@StorageProp('bgSlotIdx') slotIdx: number = 0;" in rc764_layer and "@StorageProp('forcedBgSlot') forcedSlot: string = '';" in rc764_layer and "@StorageProp('paperMode') paperMode: string = 'default';" in rc764_layer,
-        "Image(this.curRes())" in rc764_layer and ".objectFit(ImageFit.Cover)" in rc764_layer and "opacity(RotateBg.layerOpacity(this.dark, this.paperMode, this.effMode(), this.effHour()))" in rc764_layer and ".hitTestBehavior(HitTestMode.None)" in rc764_layer,
+        "Image(this.curRes())" in rc764_layer and ".objectFit(ImageFit.Cover)" in rc764_layer and "opacity(RotateBg.layerOpacity(this.dark, this.paperMode, this.effMode(), this.effHour(), RotateBg.seasonForMonth(this.effMonth()), this.curSlot()))" in rc764_layer and ".hitTestBehavior(HitTestMode.None)" in rc764_layer,
         "import { RotateBgLayer } from './RotateBgLayer';" in rc764_gt and "RotateBgLayer()" in rc764_gt and ".backgroundColor(Skin.pageBg(this.theme().bg))" in rc764_gt,
         "import { RotateBgLayer } from './RotateBgLayer';" in rc764_stt and "RotateBgLayer()" in rc764_stt and "Stack({ alignContent: Alignment.Top }) {" in rc764_stt and "build() {\n    Stack({ alignContent: Alignment.Top }) {\n    Column()" in rc764_stt,
         "import { RotateBgLayer } from './RotateBgLayer';" in rc764_st and "RotateBgLayer()" in rc764_st and "build() {\n    Stack({ alignContent: Alignment.Top }) {\n    Column()" in rc764_st and ".scrollBar(BarState.Off)\n    .edgeEffect(EdgeEffect.Spring)\n    }\n    .width('100%')\n    .height('100%')" in rc764_st,
@@ -2130,7 +2130,7 @@ def main():
     rc765_ea = rc764_ea
     rc765_ps = rc764_ps
     rc765_i18n_lines = rc764_i18n_lines
-    rc765_keys = ['背景图主题', '按时段 / 按语言 / 经典轮换', '本地时段', '语言文化', '经典轮换']
+    rc765_keys = ['背景图主题', '按时段 / 按四季 / 按语言 / 经典轮换', '本地时段', '语言文化', '经典轮换']
     rc765_langs = rc764_langs
     rc765_extra_ok = True
     for rc765_k in rc765_keys:
@@ -2144,16 +2144,16 @@ def main():
     rc765_time_keys = [p + '_' + t + '_' + str(k) for p in ('dawn', 'morning', 'afternoon', 'dusk', 'night', 'midnight') for t in ('light', 'dark') for k in (1, 2, 3, 4)]
     rc765_lang_keys = [l + '_' + t for l in ('zh', 'zh_hant', 'en', 'ja', 'ko', 'fr', 'es', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr') for t in ('light', 'dark')]
     rc765_ok = all((
-        "static readonly MODES: string[] = ['time', 'lang', 'classic'];" in rc765_rb and 'static normalizeMode(m: string): string {' in rc765_rb and 'static periodForHour(hour: number): string {' in rc765_rb and 'static timeRes(period: string, tone: string, variant: number): Resource {' in rc765_rb and 'static langRes(langCode: string, tone: string): Resource {' in rc765_rb,
+        "static readonly MODES: string[] = ['time', 'lang', 'season', 'classic'];" in rc765_rb and 'static normalizeMode(m: string): string {' in rc765_rb and 'static periodForHour(hour: number): string {' in rc765_rb and 'static timeRes(period: string, tone: string, variant: number): Resource {' in rc765_rb and 'static langRes(langCode: string, tone: string): Resource {' in rc765_rb,
         "if (h >= 5 && h < 8) { return 'dawn'; }" in rc765_rb and "if (h >= 8 && h < 11) { return 'morning'; }" in rc765_rb and "if (h >= 11 && h < 16) { return 'afternoon'; }" in rc765_rb and "if (h >= 16 && h < 19) { return 'dusk'; }" in rc765_rb and "if (h >= 19 && h < 23) { return 'night'; }" in rc765_rb and "return 'midnight';" in rc765_rb,
         all(("$r('app.media.bg_tm_" + x + "')") in rc765_rb for x in rc765_time_keys),
         all(("$r('app.media.bg_lang_" + x + "')") in rc765_rb for x in rc765_lang_keys),
         "@StorageProp('bgMode') bgMode: string = 'time';" in rc765_layer and "@StorageProp('forcedBgMode') forcedMode: string = '';" in rc765_layer and "@StorageProp('forcedBgHour') forcedHour: string = '';" in rc765_layer and "@StorageProp('lang') langCode: string = 'zh';" in rc765_layer,
         'return RotateBg.langRes(this.langCode, tone);' in rc765_layer and 'return RotateBg.timeRes(RotateBg.periodForHour(this.effHour()), tone, this.curSlot());' in rc765_layer and "return tone === 'dark' ? RotateBg.darkRes(this.curSlot()) : RotateBg.lightRes(this.curSlot());" in rc765_layer and 'Image(this.curRes())' in rc765_layer,
         "@StorageProp('bgMode') private bgMode: string = 'time';" in rc765_st and 'interface BgModeCfg {' in rc765_st and 'const BG_MODES: BgModeCfg[] = [' in rc765_st and "zh: '本地时段', en: 'Local time'" in rc765_st and "zh: '语言文化', en: 'Language & culture'" in rc765_st and "zh: '经典轮换', en: 'Classic rotation'" in rc765_st,
-        'bgModePicker() {' in rc765_st and 'bgModeChip(o: BgModeCfg) {' in rc765_st and 'private pickBgMode(id: string): void {' in rc765_st and "AppStorage.setOrCreate<string>('bgMode', id);" in rc765_st and 'ProgressStore.saveBgMode(id);' in rc765_st and 'this.bgModePicker()' in rc765_st and "this.t('背景图主题', 'Background theme')" in rc765_st and "this.t('按时段 / 按语言 / 经典轮换', 'By time of day / By language / Classic rotation')" in rc765_st,
+        'bgModePicker() {' in rc765_st and 'bgModeChip(o: BgModeCfg) {' in rc765_st and 'private pickBgMode(id: string): void {' in rc765_st and "AppStorage.setOrCreate<string>('bgMode', id);" in rc765_st and 'ProgressStore.saveBgMode(id);' in rc765_st and 'this.bgModePicker()' in rc765_st and "this.t('背景图主题', 'Background theme')" in rc765_st and "this.t('按时段 / 按四季 / 按语言 / 经典轮换', 'By time of day / By season / By language / Classic rotation')" in rc765_st,
         "const bgm: string = pr.getSync('bgMode', '') as string;" in rc765_ea and "AppStorage.setOrCreate<string>('bgMode', RotateBg.normalizeMode(bgm));" in rc765_ea and "AppStorage.setOrCreate<string>('forcedBgMode', bgmd);" in rc765_ea and "AppStorage.setOrCreate<string>('forcedBgHour', bgh);" in rc765_ea,
-        'static layerOpacity(dark: boolean, paperMode: string, mode: string, hour: number): number {' in rc765_rb and 'op = op * 0.42;' in rc765_rb and "if (!dark && mode === 'time') {" in rc765_rb,
+        "static layerOpacity(dark: boolean, paperMode: string, mode: string, hour: number, season: string = '', variant: number = 0): number {" in rc765_rb and 'op = op * 0.42;' in rc765_rb and "if (!dark && mode === 'time') {" in rc765_rb,
         'static saveBgMode(v: string): void {' in rc765_ps and "keepBgMode = (pr.getSync('bgMode', '') as string) ?? '';" in rc765_ps and "if (keepBgMode.length > 0) { pr.putSync('bgMode', keepBgMode); }" in rc765_ps,
         rc765_extra_ok and rc765_assets_ok,
     ))
@@ -2189,10 +2189,45 @@ def main():
         rc766_extra_ok,
     ))
     checks.append(('RC766 interface shape styles (classic/sharp/pill/seal): ShapeStyle Radius token rewrite via UiMode.apply + set/rev; shapeRev observers on Index/GamesTab/StatsTab/SettingsTab; SettingsTab shapePicker preview chips + pickShape + saveShape; EntryAbility preload + --ps shape debug; ProgressStore keepShapeStyle; 6 EXTRA keys x 30 locales', rc766_ok))
+    # RC767: season backgrounds (4 seasons x 4 scenes x light/dark = 32 PNGs) + persisted bgMode 'season' (fourth chip in 背景图主题) + --ps bgMode season / --ps bgMonth debug
+    # + updated subtitle EXTRA key with 四季 + 30 locales. RC765 assertions above were adjusted to the 4-mode MODES literal and the updated subtitle (not weakened).
+    rc767_rb = rc764_rb
+    rc767_layer = rc764_layer
+    rc767_st = rc764_st
+    rc767_ea = rc764_ea
+    rc767_ps = rc764_ps
+    rc767_i18n_lines = rc764_i18n_lines
+    rc767_keys = ['四季风物', '按时段 / 按四季 / 按语言 / 经典轮换']
+    rc767_langs = rc764_langs
+    rc767_extra_ok = True
+    for rc767_k in rc767_keys:
+        rc767_line = next((ln for ln in rc767_i18n_lines if ln.startswith('  "' + rc767_k + '": {')), '')
+        rc767_extra_ok = rc767_extra_ok and bool(rc767_line) and all(('"' + rc767_l + '":') in rc767_line for rc767_l in rc767_langs)
+    rc767_assets_ok = True
+    for rc767_fn, rc767_bytes, rc767_sha in [('bg_season_autumn_dark_1.png', 2583341, '36e37589e3199bde718598d0b06c80d4030874ea38c99d60338a5de4a459f239'), ('bg_season_autumn_dark_2.png', 3443884, '7024c69fd472370e9db35039b88d93754e6d6e89b66e24614558fece2effb741'), ('bg_season_autumn_dark_3.png', 4102962, '3fa21d3c825bcfca4adcbf08b2c65d6ee3585c654026a7695c26d19430809d84'), ('bg_season_autumn_dark_4.png', 3353095, 'cc1ad7eeda7480e7bd8384c795de3139f62067204d82ee8acc310646753b10d9'), ('bg_season_autumn_light_1.png', 2528743, 'e4f18190e472c4840df656226f40a06d08a2c4b43706ce7ff62ba862d2a8f4ba'), ('bg_season_autumn_light_2.png', 3640406, 'b6cd770e6ab847d6e460ed3b0e17cd5d4868d20711a6375f19e4543537fd6ba5'), ('bg_season_autumn_light_3.png', 4354809, '20954a9cbe4976dd53cdeef7d439142bc8c5d5f668294a09212ebb01c1a555cd'), ('bg_season_autumn_light_4.png', 3454822, 'a98e3b884994cc43f265cfd54a446d93110a29317ee0ec79f7ba294a6ab5c11a'), ('bg_season_spring_dark_1.png', 4077883, '67f9c46f21634e926684431e1ba3880e63fd2aff014a0d9cb9d742ee92c231ca'), ('bg_season_spring_dark_2.png', 2293364, '4a2d1d019efe21e9c4a14c86f431dff837d1352179ab4ccf57600451a025c2f2'), ('bg_season_spring_dark_3.png', 2548979, '902fd0e07553dfcb1fc775237127c567e99c481481d6f5a115553d935397d65f'), ('bg_season_spring_dark_4.png', 3329470, '14d5c30d714c14d67e2af4ebefff61faf509b979ef390dcbdb7de35d590e9af9'), ('bg_season_spring_light_1.png', 3650166, 'dacaebea654b92c5920d80993074b7fd1b81b3986e554dc0629fa0b03ae49f89'), ('bg_season_spring_light_2.png', 3639780, 'cd60431eedb147ea6f3c73b2782458c88c373449fde9159d283225be92ef38e4'), ('bg_season_spring_light_3.png', 2529087, 'f07a30594eaf1106764577053d7313a5e61c5449ffba2805d118128087afd13a'), ('bg_season_spring_light_4.png', 3415606, 'f8c3bb14027c793b5cb885668aef4a9757e461b8e9357481a633f6a17a26405d'), ('bg_season_summer_dark_1.png', 3275230, '13cab563693c1834a08223af0b124a96cd036e4f757d2295ab262fd126f19251'), ('bg_season_summer_dark_2.png', 3920637, '5e11743a6f320ae303cf2cf4f1eb3a47d431ef9e5f1fad0f1f97faac1efff7b1'), ('bg_season_summer_dark_3.png', 2306980, '83a8961c28d8906595880a95fdaf40244a987fe1ed0b98f22b51a499745c1f94'), ('bg_season_summer_dark_4.png', 2580405, 'e2aecca66f7cb64e1c403316fe7b46d1da5b9ed310ce68688065d6abc994cb6a'), ('bg_season_summer_light_1.png', 3773458, 'f35b23fe87af3460c65721435bbf99b98c661f9491e2602b456fd44f16685764'), ('bg_season_summer_light_2.png', 3387228, '86b3b9ee9398162693f386ae957c7ed3279a77f6ab8420366ff9ae6da0c15887'), ('bg_season_summer_light_3.png', 3999957, 'bb19e787754c7b141aee6e7f2f9bf936dd7977a8bb53bc1692ef027fb5762aca'), ('bg_season_summer_light_4.png', 3948791, 'abfde9b4b0e5f5f2493d36faa9d7f7f13ca50651ee145d74e542300f073328a0'), ('bg_season_winter_dark_1.png', 3416738, '8544ed56b7bc30ff4995d7e02d44b41baf4592a86592586e71875c46fdd77350'), ('bg_season_winter_dark_2.png', 3583367, '82d831b02123b4b120bf7748459bb65cf31c14d83c3b219469cdbb04690307cc'), ('bg_season_winter_dark_3.png', 3333422, 'e043db958ed457edaf256490dddf290e0fcb309a007ba4c11154cd8a2c2121b9'), ('bg_season_winter_dark_4.png', 2484771, '5048a644634d23108415535956e58b7405598c2bdb4877036aed1c0dbcce47fb'), ('bg_season_winter_light_1.png', 3190631, 'ec4a365b99624de344a01884e110c823942ed9d9ef653e3c5ab3ee9869963e3a'), ('bg_season_winter_light_2.png', 3496273, 'ffd1eb063d4691931b8de12fe1e54230dcdfc8870408bb9ce0a24ee4fa8282c7'), ('bg_season_winter_light_3.png', 3443663, '76094e9e4f043d55da900c449cb7c2ccf92f36ac87a91ead8652c187e44068b8'), ('bg_season_winter_light_4.png', 3522884, '609f28498088a842e4c6ecf76aea60cabc41d3ff0fdc40989ac4d8122638657d')]:
+        rc767_p = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', rc767_fn)
+        rc767_b = io.open(rc767_p, 'rb').read() if os.path.exists(rc767_p) else b''
+        rc767_assets_ok = rc767_assets_ok and len(rc767_b) == rc767_bytes and hashlib.sha256(rc767_b).hexdigest() == rc767_sha and rc767_b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(rc767_b[16:20], 'big') == 1024 and int.from_bytes(rc767_b[20:24], 'big') == 1536
+    rc767_season_keys = [s + '_' + t + '_' + str(k) for s in ('spring', 'summer', 'autumn', 'winter') for t in ('light', 'dark') for k in (1, 2, 3, 4)]
+    rc767_ok = all((
+        "static readonly MODES: string[] = ['time', 'lang', 'season', 'classic'];" in rc767_rb and "if (m === 'time' || m === 'lang' || m === 'season' || m === 'classic') { return m; }" in rc767_rb,
+        "static readonly SEASONS: string[] = ['spring', 'summer', 'autumn', 'winter'];" in rc767_rb and 'static seasonForMonth(month: number): string {' in rc767_rb and 'static seasonRes(season: string, tone: string, variant: number): Resource {' in rc767_rb,
+        "if (m >= 3 && m <= 5) { return 'spring'; }" in rc767_rb and "if (m >= 6 && m <= 8) { return 'summer'; }" in rc767_rb and "if (m >= 9 && m <= 11) { return 'autumn'; }" in rc767_rb and "return 'winter';" in rc767_rb,
+        "m = ((m - 1) % 12 + 12) % 12 + 1;" in rc767_rb and "const key: string = sea + '_' + t + '_' + v;" in rc767_rb and "const sea: string = (season === 'spring' || season === 'summer' || season === 'autumn' || season === 'winter') ? season : 'spring';" in rc767_rb and "const v: number = RotateBg.normalizeSlot(variant) + 1;" in rc767_rb,
+        all(("$r('app.media.bg_season_" + x + "')") in rc767_rb for x in rc767_season_keys),
+        "@StorageProp('forcedBgMonth') forcedMonth: string = '';" in rc767_layer and 'private effMonth(): number {' in rc767_layer and "if (this.forcedMode === 'time' || this.forcedMode === 'lang' || this.forcedMode === 'season' || this.forcedMode === 'classic') {" in rc767_layer and 'return RotateBg.seasonRes(RotateBg.seasonForMonth(this.effMonth()), tone, this.curSlot());' in rc767_layer and 'return new Date().getMonth() + 1;' in rc767_layer and 'if (!isNaN(n) && n >= 1 && n <= 12) {' in rc767_layer,
+        "{ id: 'season', zh: '四季风物', en: 'Four seasons' }" in rc767_st and "this.t('按时段 / 按四季 / 按语言 / 经典轮换', 'By time of day / By season / By language / Classic rotation')" in rc767_st and 'const BG_MODES: BgModeCfg[] = [' in rc767_st,
+        "if (bgmd === 'time' || bgmd === 'lang' || bgmd === 'season' || bgmd === 'classic') {" in rc767_ea and "const bgmo: string = ((want.parameters ?? {}) as Record<string, Object>)['bgMonth'] as string;" in rc767_ea and "AppStorage.setOrCreate<string>('forcedBgMonth', bgmo);" in rc767_ea and "AppStorage.setOrCreate<string>('bgMode', RotateBg.normalizeMode(bgm));" in rc767_ea,
+        "const m: string = (v === 'time' || v === 'lang' || v === 'season' || v === 'classic') ? v : 'time';" in rc767_ps,
+        "static readonly SEASON_DIM_FACTOR: number = 0.55;" in rc767_rb and 'static seasonLightDim(season: string, variant: number): number {' in rc767_rb and "if (key === 'summer_light_3' || key === 'winter_light_4') {" in rc767_rb and 'return RotateBg.SEASON_DIM_FACTOR;' in rc767_rb and 'return 1;' in rc767_rb and 'if (!dark && mode === \'season\') {' in rc767_rb and 'op = op * RotateBg.seasonLightDim(season, variant);' in rc767_rb and "season: string = '', variant: number = 0): number {" in rc767_rb,
+        'RotateBg.layerOpacity(this.dark, this.paperMode, this.effMode(), this.effHour(), RotateBg.seasonForMonth(this.effMonth()), this.curSlot())' in rc767_layer,
+        rc767_extra_ok and rc767_assets_ok,
+    ))
+    checks.append(('RC767 season backgrounds (4 seasons x 4 scenes x light/dark = 32 PNGs; spring 3-5 / summer 6-8 / autumn 9-11 / winter 12-2): RotateBg seasonForMonth/seasonRes; RotateBgLayer season dispatch + forcedBgMonth; SettingsTab 4th chip 四季风物 + updated subtitle; EntryAbility preload + --ps bgMode season/bgMonth; ProgressStore keepBgMode(season); 32 PNGs 1024x1536 SHA-locked; 2 EXTRA keys x 30 locales', rc767_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC766_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC767_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

@@ -124,10 +124,10 @@ export default class EntryAbility extends UIAbility {
       }
     } catch (err) { /* 忽略 */ }
 
-    // ★ RC765：背景切换方式/强制小时（`--ps bgMode time|lang|classic`、`--ps bgTime 0..23`，只用于真机验收；默认无影响）
+    // ★ RC765：背景切换方式/强制小时（`--ps bgMode time|lang|season|classic`、`--ps bgTime 0..23`，只用于真机验收；默认无影响）
     try {
       const bgmd: string = ((want.parameters ?? {}) as Record<string, Object>)['bgMode'] as string;
-      if (bgmd === 'time' || bgmd === 'lang' || bgmd === 'classic') {
+      if (bgmd === 'time' || bgmd === 'lang' || bgmd === 'season' || bgmd === 'classic') {
         AppStorage.setOrCreate<string>('forcedBgMode', bgmd);
       }
     } catch (err) { /* 忽略 */ }
@@ -135,6 +135,13 @@ export default class EntryAbility extends UIAbility {
       const bgh: string = ((want.parameters ?? {}) as Record<string, Object>)['bgTime'] as string;
       if (bgh !== undefined && bgh !== null && bgh.length > 0) {
         AppStorage.setOrCreate<string>('forcedBgHour', bgh);
+      }
+    } catch (err) { /* 忽略 */ }
+    // ★ RC767：季节模式强制月份（`--ps bgMonth 1..12`，只用于真机验收：验证四季映射；默认无影响）
+    try {
+      const bgmo: string = ((want.parameters ?? {}) as Record<string, Object>)['bgMonth'] as string;
+      if (bgmo !== undefined && bgmo !== null && bgmo.length > 0) {
+        AppStorage.setOrCreate<string>('forcedBgMonth', bgmo);
       }
     } catch (err) { /* 忽略 */ }
 

@@ -78,13 +78,13 @@ export class RotateBg {
   }
 
   // ───────── RC765：本地时段 + 语言文化背景（奥森 2026-12-28：根据手机时间调整背景图；根据语言不同切换） ─────────
-  /** 背景切换方式：time=本地时段 / lang=语言文化 / classic=经典 4 主题轮换 */
-  static readonly MODES: string[] = ['time', 'lang', 'classic'];
+  /** 背景切换方式：time=本地时段 / lang=语言文化 / season=四季风物（RC767） / classic=经典 4 主题轮换 */
+  static readonly MODES: string[] = ['time', 'lang', 'season', 'classic'];
   static readonly PERIODS: string[] = ['dawn', 'morning', 'afternoon', 'dusk', 'night', 'midnight'];
   static readonly LANG_KEYS: string[] = ['zh', 'zh_hant', 'en', 'ja', 'ko', 'fr', 'es', 'de', 'pt', 'ru', 'it', 'ar', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr'];
 
   static normalizeMode(m: string): string {
-    if (m === 'time' || m === 'lang' || m === 'classic') { return m; }
+    if (m === 'time' || m === 'lang' || m === 'season' || m === 'classic') { return m; }
     return 'time';
   }
 
@@ -236,8 +236,9 @@ export class RotateBg {
   }
 
   /** RC765：图层不透明度 —— 阅读模式已由 opacityFor 折减；浅色主题 + 时段模式遇到夜晚/深夜暗画面时再 ×0.42，
-   *  把画面上半部提亮到浅色底（顶栏 One More 墨色与副标题仍清晰可读；夜晚/深夜水彩变成很淡的月夜薄雾）。 */
-  static layerOpacity(dark: boolean, paperMode: string, mode: string, hour: number): number {
+   *  把画面上半部提亮到浅色底（顶栏 One More 墨色与副标题仍清晰可读；夜晚/深夜水彩变成很淡的月夜薄雾）。
+   *  RC767：浅色主题 + 季节模式遇到暮色/夜色场景（summer 第 3 景、winter 第 4 景）再 ×0.55，其余浅彩场景不折减。 */
+  static layerOpacity(dark: boolean, paperMode: string, mode: string, hour: number, season: string = '', variant: number = 0): number {
     let op: number = RotateBg.opacityFor(dark, paperMode);
     if (!dark && mode === 'time') {
       const period: string = RotateBg.periodForHour(hour);
@@ -245,6 +246,76 @@ export class RotateBg {
         op = op * 0.42;
       }
     }
+    if (!dark && mode === 'season') {
+      op = op * RotateBg.seasonLightDim(season, variant);
+    }
     return op;
+  }
+
+  // ───────── RC767：四季风物 —— 按本地月份自动换季（春 3–5 / 夏 6–8 / 秋 9–11 / 冬 12–2），同季 4 场景按冷启动序号轮换 ─────────
+  static readonly SEASONS: string[] = ['spring', 'summer', 'autumn', 'winter'];
+
+  /** RC767：浅色主题下两张暮色/夜色季节场景（夏季第 3 景「夏夜庭院」、冬季第 4 景「冬夜雪乡」）再乘此系数，
+   *  把背景压淡以保顶栏标题与灰色副标题可读；其余浅彩场景系数为 1（不折减）。墨韵（深色）图不受影响。 */
+  static readonly SEASON_DIM_FACTOR: number = 0.55;
+
+  static seasonLightDim(season: string, variant: number): number {
+    const key: string = season + '_light_' + (RotateBg.normalizeSlot(variant) + 1);
+    if (key === 'summer_light_3' || key === 'winter_light_4') {
+      return RotateBg.SEASON_DIM_FACTOR;
+    }
+    return 1;
+  }
+
+  /** 本地公历月份（1..12）→ 季节：春 3–5 / 夏 6–8 / 秋 9–11 / 冬 12,1,2；NaN 时取当前本地月份 */
+  static seasonForMonth(month: number): string {
+    let m: number = Math.floor(month);
+    if (isNaN(m)) { m = new Date().getMonth() + 1; }
+    m = ((m - 1) % 12 + 12) % 12 + 1;
+    if (m >= 3 && m <= 5) { return 'spring'; }
+    if (m >= 6 && m <= 8) { return 'summer'; }
+    if (m >= 9 && m <= 11) { return 'autumn'; }
+    return 'winter';
+  }
+
+  /** 季节模式：4 季 × 4 场景 × 浅彩/墨韵 = 32 张（variant 由启动轮换序号归一化到 0..3 → 场景 1..4） */
+  static seasonRes(season: string, tone: string, variant: number): Resource {
+    const v: number = RotateBg.normalizeSlot(variant) + 1;
+    const t: string = tone === 'dark' ? 'dark' : 'light';
+    const sea: string = (season === 'spring' || season === 'summer' || season === 'autumn' || season === 'winter') ? season : 'spring';
+    const key: string = sea + '_' + t + '_' + v;
+    if (key === 'spring_light_1') { return $r('app.media.bg_season_spring_light_1'); }
+    if (key === 'spring_light_2') { return $r('app.media.bg_season_spring_light_2'); }
+    if (key === 'spring_light_3') { return $r('app.media.bg_season_spring_light_3'); }
+    if (key === 'spring_light_4') { return $r('app.media.bg_season_spring_light_4'); }
+    if (key === 'spring_dark_1') { return $r('app.media.bg_season_spring_dark_1'); }
+    if (key === 'spring_dark_2') { return $r('app.media.bg_season_spring_dark_2'); }
+    if (key === 'spring_dark_3') { return $r('app.media.bg_season_spring_dark_3'); }
+    if (key === 'spring_dark_4') { return $r('app.media.bg_season_spring_dark_4'); }
+    if (key === 'summer_light_1') { return $r('app.media.bg_season_summer_light_1'); }
+    if (key === 'summer_light_2') { return $r('app.media.bg_season_summer_light_2'); }
+    if (key === 'summer_light_3') { return $r('app.media.bg_season_summer_light_3'); }
+    if (key === 'summer_light_4') { return $r('app.media.bg_season_summer_light_4'); }
+    if (key === 'summer_dark_1') { return $r('app.media.bg_season_summer_dark_1'); }
+    if (key === 'summer_dark_2') { return $r('app.media.bg_season_summer_dark_2'); }
+    if (key === 'summer_dark_3') { return $r('app.media.bg_season_summer_dark_3'); }
+    if (key === 'summer_dark_4') { return $r('app.media.bg_season_summer_dark_4'); }
+    if (key === 'autumn_light_1') { return $r('app.media.bg_season_autumn_light_1'); }
+    if (key === 'autumn_light_2') { return $r('app.media.bg_season_autumn_light_2'); }
+    if (key === 'autumn_light_3') { return $r('app.media.bg_season_autumn_light_3'); }
+    if (key === 'autumn_light_4') { return $r('app.media.bg_season_autumn_light_4'); }
+    if (key === 'autumn_dark_1') { return $r('app.media.bg_season_autumn_dark_1'); }
+    if (key === 'autumn_dark_2') { return $r('app.media.bg_season_autumn_dark_2'); }
+    if (key === 'autumn_dark_3') { return $r('app.media.bg_season_autumn_dark_3'); }
+    if (key === 'autumn_dark_4') { return $r('app.media.bg_season_autumn_dark_4'); }
+    if (key === 'winter_light_1') { return $r('app.media.bg_season_winter_light_1'); }
+    if (key === 'winter_light_2') { return $r('app.media.bg_season_winter_light_2'); }
+    if (key === 'winter_light_3') { return $r('app.media.bg_season_winter_light_3'); }
+    if (key === 'winter_light_4') { return $r('app.media.bg_season_winter_light_4'); }
+    if (key === 'winter_dark_1') { return $r('app.media.bg_season_winter_dark_1'); }
+    if (key === 'winter_dark_2') { return $r('app.media.bg_season_winter_dark_2'); }
+    if (key === 'winter_dark_3') { return $r('app.media.bg_season_winter_dark_3'); }
+    if (key === 'winter_dark_4') { return $r('app.media.bg_season_winter_dark_4'); }
+    return $r('app.media.bg_season_spring_light_1');
   }
 }
