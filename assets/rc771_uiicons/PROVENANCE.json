@@ -1,0 +1,85 @@
+{
+  "round": "RC771（第 39 轮）",
+  "title": "设置页卡片标题行原创图标 6 枚（显示大小 / 屏幕色温 / 阅读模式 / 背景图主题 / 首页布局 / 图标形态）",
+  "requirement": "奥森 2026-12-28：「只要可能放图片的地方，都要放噢~」",
+  "generator": "Doubao CLI 2.40.2 (image generation)",
+  "style": "极简扁平 UI 线性图标：纯白圆头粗线，纯色深蓝灰底 #2E3548，1024×1024 源图 → Lanczos 缩到 384×384 PNG（RGB），与既有 ui_* 图标一致",
+  "reviewedByLead": "已逐张目视复核（ui_jelly 比较 3 个候选后选 B 版）：无文字/水印/第三方 IP，主题可辨，风格统一；同时替换设置页既有 emoji 标题行的 🎨→ui_palette、🤖→ui_robot（复用既有资源）",
+  "count": 6,
+  "totalBytes": 90565,
+  "sourceArchive": "assets/rc771_uiicons/*_1024.png",
+  "files": [
+    {
+      "name": "ui_display",
+      "use": "显示大小 Display size：大小两个字母 A + 滑杆",
+      "source1024": "ui_display_1024.png",
+      "sourceBytes": 8661,
+      "sourceSha256": "a915ed18f5607b370cfdd1177608160ffd954a505548b181498cdfb3e11d23c4",
+      "file": "ui_display.png",
+      "bytes": 14778,
+      "sha256": "4eaeb51697625e987ded57bec4c92d7ef54d8c2fa3b9612d3ded1fd0b94b1943",
+      "dims": "384x384",
+      "sessionId": "38462417122385154"
+    },
+    {
+      "name": "ui_thermo",
+      "use": "屏幕色温 Screen color temperature：温度计 + 小太阳",
+      "source1024": "ui_thermo_1024.png",
+      "sourceBytes": 33869,
+      "sourceSha256": "2f44fd0922a1c27c73b662c14a008ec7affdb71cacc0de7e88ea2ad7e8ec30e3",
+      "file": "ui_thermo.png",
+      "bytes": 12409,
+      "sha256": "43dbf54954c3ffbf0a4951953efb9247b8fe19261f29487ff05ed51119d83652",
+      "dims": "384x384",
+      "sessionId": "38462573196303618"
+    },
+    {
+      "name": "ui_book",
+      "use": "阅读模式 Reading mode：摊开的书",
+      "source1024": "ui_book_1024.png",
+      "sourceBytes": 91283,
+      "sourceSha256": "ea833103b14b4fd6151d4ddfcc9ba541ef4203b98652613f7d6949f1d7500a68",
+      "file": "ui_book.png",
+      "bytes": 21495,
+      "sha256": "c79f651cfc93b16df944538126acede80f884a3ec898903e4274a033ad917372",
+      "dims": "384x384",
+      "sessionId": "38462417330272258"
+    },
+    {
+      "name": "ui_picture",
+      "use": "背景图主题 Background theme：圆角相框 + 双峰 + 圆日",
+      "source1024": "ui_picture_1024.png",
+      "sourceBytes": 9999,
+      "sourceSha256": "b8d7a746bae1fe40071e678f8607409513fbef9139a789ef4bfc2c3fc077173c",
+      "file": "ui_picture.png",
+      "bytes": 15679,
+      "sha256": "368fe3aa9df0f3b92ca93e3534d7228c7c95e6cad49d0ae8d8b2d4dd08141262",
+      "dims": "384x384",
+      "sessionId": "38462521504694274"
+    },
+    {
+      "name": "ui_layout",
+      "use": "首页布局 Home layout：2×2 圆角方块，右上旋转 45° 成菱形",
+      "source1024": "ui_layout_1024.png",
+      "sourceBytes": 16122,
+      "sourceSha256": "97b4ca961b6ddcce0708872ff7d63cad42ad3be47c38214bebfbd9bd079116ad",
+      "file": "ui_layout.png",
+      "bytes": 7238,
+      "sha256": "f19ec7349af192c106df926f1b618fd291a941d3d8e807022c83e4d8733bc0a2",
+      "dims": "384x384",
+      "sessionId": "38462520943684098"
+    },
+    {
+      "name": "ui_jelly",
+      "use": "图标形态 Icon form：Q 弹果冻（圆角软垫形 + 弧形高光 + 两侧晃动弧线 + 底部阴影短线）",
+      "source1024": "ui_jelly_1024.png",
+      "sourceBytes": 23585,
+      "sourceSha256": "13650a5c6475762e3384d0c96e4cb1fceed1741148f7741ac8a00d6d6a8f7734",
+      "file": "ui_jelly.png",
+      "bytes": 18966,
+      "sha256": "9a17fbd16e475688ba0dd12255532fc8354a97939e3fd3678f421c651711f780",
+      "dims": "384x384",
+      "sessionId": "38462504367049218"
+    }
+  ]
+}

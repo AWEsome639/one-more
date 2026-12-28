@@ -53,6 +53,33 @@ for glyph in ("? a[1] : '🔒'", "Text(TG('🏅 成就'))"):
     if glyph in stats:
         fails.append('成就墙又用回了字形：%s' % glyph)
 
+# ★ RC771（奥森「只要可能放图片的地方，都要放噢~」）：设置页卡片标题行全部位图化，不得回退 emoji 字形
+settings = io.open(os.path.join(ETS, 'components', 'SettingsTab.ets'), encoding='utf-8').read()
+for res, label in (('ui_palette', '主题色'), ('ui_robot', 'AI 诊断'), ('ui_display', '显示大小'),
+                   ('ui_thermo', '屏幕色温'), ('ui_book', '阅读模式'), ('ui_picture', '背景图主题'),
+                   ('ui_layout', '首页布局'), ('ui_jelly', '图标形态')):
+    if ('app.media.%s' % res) not in settings:
+        fails.append('SettingsTab 未引用 %s（%s 图标）' % (res, label))
+    if not os.path.exists(os.path.join(MEDIA, res + '.png')):
+        fails.append('缺资源 %s.png' % res)
+for glyph in ("Text('🎨')", "Text('🤖')", "Text('🔠')", "Text('🌡')", "Text('📖')", "Text('🖼️')", "Text('🧩')", "Text('🍮')"):
+    if glyph in settings:
+        fails.append('SettingsTab 卡片标题行又用回了字形：%s' % glyph)
+# ★ RC771：首页 / 游戏卡片的 🔥🎲🎛️🔍🏆 换成既有 ui_* 位图，不得回退
+for res, label in (('ui_flame', '连胜火焰'), ('ui_dice', '随机来一局'), ('ui_trophy', '通关奖杯')):
+    if ('app.media.%s' % res) not in games and res != 'ui_trophy':
+        fails.append('GamesTab 未引用 %s（%s 图标）' % (res, label))
+    if res == 'ui_trophy' and ('app.media.%s' % res) not in io.open(os.path.join(ETS, 'components', 'Common.ets'), encoding='utf-8').read():
+        fails.append('Common 未引用 %s（%s 图标）' % (res, label))
+    if res == 'ui_flame' and ('app.media.%s' % res) not in io.open(os.path.join(ETS, 'components', 'Common.ets'), encoding='utf-8').read():
+        fails.append('Common 未引用 %s（%s 图标）' % (res, label))
+for glyph in ("Text('🔥')", "Text('🎲')", "Text('🎛️')", "Text('🔍')"):
+    if glyph in games:
+        fails.append('GamesTab 又用回了字形：%s' % glyph)
+common_src = io.open(os.path.join(ETS, 'components', 'Common.ets'), encoding='utf-8').read()
+for glyph in ("Text('🔥')", "Text('🏆')"):
+    if glyph in common_src:
+        fails.append('Common 又用回了字形：%s' % glyph)
 banned = ["Text(this.fav ? '⭐' : '☆')", "Text('?')", "Text('↻')"]
 for b in banned:
     if b in host:

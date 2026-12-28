@@ -2293,10 +2293,39 @@ def main():
     ))
     checks.append(('RC770 home layout modes x icon forms: HomeLayout IDS list/lanes/honeycomb/gravity + forcedHomeLayout + layoutRev; IconForm IDS follow/classic/sharp/pill/seal/jelly + follow->ShapeStyle + jellyRadii; IconTint 437 cases; TiltPhysics soft-disc step (push/jt/imp) + LaneSource IDataSource; IconFace gid/side (not id/size) + breathe timer gate + jelly branches + springMotion; Common GameCard->IconFace(gid,side); HomeFields HoneycombField/GravityField/TiltBody @Track id + builtKey (no key prop) + GRAVITY on/off + PanGesture + lightweight jelly token; GamesTab effLayout + 3 fields; SettingsTab homeLayoutPicker/iconFormPicker + pickLayout/pickIconForm + saveHomeLayout/saveIconForm; ProgressStore savers + reset keeps; EntryAbility --ps layout/iconForm/tilt + restore; module.json5 still exactly 3 permissions, none ACCELEROMETER/GYROSCOPE (GRAVITY permission-free); 13 new I18n keys x 30 langs', rc770_ok))
 
+    # RC771: 奥森「只要可能放图片的地方，都要放噢~」——设置页卡片标题行 8 处 emoji → 豆包原创位图（6 新 + 2 复用）；首页/游戏卡片 🔥🎲🎛️🔍🏆 → 既有 ui_* 位图
+    rc771_comp = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components')
+    rc771_st = io.open(os.path.join(rc771_comp, 'SettingsTab.ets'), encoding='utf-8').read()
+    rc771_gt = io.open(os.path.join(rc771_comp, 'GamesTab.ets'), encoding='utf-8').read()
+    rc771_cm = io.open(os.path.join(rc771_comp, 'Common.ets'), encoding='utf-8').read()
+    rc771_media = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media')
+    rc771_prov_path = os.path.join(ROOT, 'assets', 'rc771_uiicons', 'PROVENANCE.json')
+    rc771_prov = json.load(io.open(rc771_prov_path, encoding='utf-8')) if os.path.exists(rc771_prov_path) else {}
+    rc771_expected = [
+        ('ui_display.png', 14778, '4eaeb51697625e987ded57bec4c92d7ef54d8c2fa3b9612d3ded1fd0b94b1943'),
+        ('ui_thermo.png', 12409, '43dbf54954c3ffbf0a4951953efb9247b8fe19261f29487ff05ed51119d83652'),
+        ('ui_book.png', 21495, 'c79f651cfc93b16df944538126acede80f884a3ec898903e4274a033ad917372'),
+        ('ui_picture.png', 15679, '368fe3aa9df0f3b92ca93e3534d7228c7c95e6cad49d0ae8d8b2d4dd08141262'),
+        ('ui_layout.png', 7238, 'f19ec7349af192c106df926f1b618fd291a941d3d8e807022c83e4d8733bc0a2'),
+        ('ui_jelly.png', 18966, '9a17fbd16e475688ba0dd12255532fc8354a97939e3fd3678f421c651711f780'),
+    ]
+    rc771_assets_ok = rc771_prov.get('count') == 6 and len(rc771_prov.get('files', [])) == 6
+    for rc771_fn, rc771_bytes, rc771_sha in rc771_expected:
+        rc771_p = os.path.join(rc771_media, rc771_fn)
+        rc771_b = io.open(rc771_p, 'rb').read() if os.path.exists(rc771_p) else b''
+        rc771_assets_ok = rc771_assets_ok and len(rc771_b) == rc771_bytes and hashlib.sha256(rc771_b).hexdigest() == rc771_sha and rc771_b[:8].hex() == '89504e470d0a1a0a' and rc771_b[16:24] == b'\x00\x00\x01\x80\x00\x00\x01\x80'
+        rc771_assets_ok = rc771_assets_ok and any(f.get('file') == rc771_fn and f.get('sha256') == rc771_sha for f in rc771_prov.get('files', []))
+    rc771_st_ok = all((
+        "Image(this.setArt('" + rc771_k + "'))" in rc771_st for rc771_k in ['🎨', '🔠', '🌡', '📖', '🖼️', '🧩', '🍮']
+    )) and "Image($r('app.media.ui_robot'))" in rc771_st and all(("Text('" + rc771_e + "')") not in rc771_st for rc771_e in ['🎨', '🤖', '🔠', '🌡', '📖', '🖼️', '🧩', '🍮'])
+    rc771_st_ok = rc771_st_ok and all(("if (icon.indexOf('" + rc771_k + "') >= 0) { return $r('app.media." + rc771_res + "'); }") in rc771_st for rc771_k, rc771_res in [('🔠', 'ui_display'), ('🌡', 'ui_thermo'), ('📖', 'ui_book'), ('🖼', 'ui_picture'), ('🧩', 'ui_layout'), ('🍮', 'ui_jelly')])
+    rc771_gt_ok = all(("app.media." + rc771_r) in rc771_gt for rc771_r in ['ui_flame', 'ui_dice', 'ui_gamepad', 'ui_search']) and all(("Text('" + rc771_e + "')") not in rc771_gt for rc771_e in ['🔥', '🎲', '🎛️', '🔍'])
+    rc771_cm_ok = all(("app.media." + rc771_r) in rc771_cm for rc771_r in ['ui_trophy', 'ui_flame']) and all(("Text('" + rc771_e + "')") not in rc771_cm for rc771_e in ['🔥', '🏆'])
+    checks.append(('RC771 images everywhere possible: 6 Doubao-original settings card icons (ui_display/ui_thermo/ui_book/ui_picture/ui_layout/ui_jelly, 384x384 PNG with exact sha256 + provenance) + reuse ui_palette/ui_robot for accent/AI cards; SettingsTab 7 setArt Image headers + AiDiagCard ui_robot (no header emoji glyphs); GamesTab flame/dice/gamepad/search -> ui_* Image; Common trophy/flame -> ui_* Image', all((rc771_assets_ok, rc771_st_ok, rc771_gt_ok, rc771_cm_ok))))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC770_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC771_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

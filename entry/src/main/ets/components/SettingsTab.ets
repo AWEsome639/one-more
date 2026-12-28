@@ -213,6 +213,12 @@ export struct SettingsTab {
     if (icon.indexOf('🌙') >= 0) { return $r('app.media.ui_moon'); }
     if (icon.indexOf('☀') >= 0) { return $r('app.media.ui_sun'); }
     if (icon.indexOf('🔄') >= 0) { return $r('app.media.ui_restart'); }
+    if (icon.indexOf('🔠') >= 0) { return $r('app.media.ui_display'); }
+    if (icon.indexOf('🌡') >= 0) { return $r('app.media.ui_thermo'); }
+    if (icon.indexOf('📖') >= 0) { return $r('app.media.ui_book'); }
+    if (icon.indexOf('🖼') >= 0) { return $r('app.media.ui_picture'); }
+    if (icon.indexOf('🧩') >= 0) { return $r('app.media.ui_layout'); }
+    if (icon.indexOf('🍮') >= 0) { return $r('app.media.ui_jelly'); }
     return $r('app.media.ui_medal');
   }
 
@@ -1595,11 +1601,11 @@ build() {
   accentPicker() {
     Column({ space: Space.sm }) {
       Row({ space: Space.md }) {
-        Text('🎨')
+        Image(this.setArt('🎨'))
           .accessibilityLevel('no')
-          .fontSize(FontSize.xl)
           .width(Space.xxl)
-          .textAlign(TextAlign.Center)
+          .height(Space.xxl)
+          .objectFit(ImageFit.Contain)
         // ★★★ 2026-11-08（主题色色板修复）**根因找到了**：
         //   2026-11-07 那次（verifier-dev S-01「这一卡只剩一枚 🎨」）只补回了**标题块**，
         //   没动**根因** —— 「界面模式」整块当时是**嵌在 `accentPicker()` 里面的**，
@@ -2189,11 +2195,11 @@ build() {
   displaySizePicker() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
-        Text('🔠')
+        Image(this.setArt('🔠'))
           .accessibilityLevel('no')
-          .fontSize(FontSize.xl)
           .width(Space.xxl)
-          .textAlign(TextAlign.Center)
+          .height(Space.xxl)
+          .objectFit(ImageFit.Contain)
         Column({ space: 2 }) {
           Text(this.t('显示大小', 'Display size'))
             .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
@@ -2300,11 +2306,11 @@ build() {
   colorTempPicker() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
-        Text('🌡')
+        Image(this.setArt('🌡'))
           .accessibilityLevel('no')
-          .fontSize(FontSize.xl)
           .width(Space.xxl)
-          .textAlign(TextAlign.Center)
+          .height(Space.xxl)
+          .objectFit(ImageFit.Contain)
         Column({ space: 2 }) {
           Text(this.t('屏幕色温', 'Screen color temperature'))
             .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
@@ -2385,11 +2391,11 @@ build() {
   paperPicker() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
-        Text('📖')
+        Image(this.setArt('📖'))
           .accessibilityLevel('no')
-          .fontSize(FontSize.xl)
           .width(Space.xxl)
-          .textAlign(TextAlign.Center)
+          .height(Space.xxl)
+          .objectFit(ImageFit.Contain)
         Column({ space: 2 }) {
           Text(this.t('阅读模式', 'Reading mode'))
             .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
@@ -2430,11 +2436,11 @@ build() {
   bgModePicker() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
-        Text('🖼️')
+        Image(this.setArt('🖼️'))
           .accessibilityLevel('no')
-          .fontSize(FontSize.xl)
           .width(Space.xxl)
-          .textAlign(TextAlign.Center)
+          .height(Space.xxl)
+          .objectFit(ImageFit.Contain)
         Column({ space: 2 }) {
           Text(this.t('背景图主题', 'Background theme'))
             .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
@@ -2576,11 +2582,11 @@ build() {
   homeLayoutPicker() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
-        Text('🧩')
+        Image(this.setArt('🧩'))
           .accessibilityLevel('no')
-          .fontSize(FontSize.xl)
           .width(Space.xxl)
-          .textAlign(TextAlign.Center)
+          .height(Space.xxl)
+          .objectFit(ImageFit.Contain)
         Column({ space: 2 }) {
           Text(this.t('首页布局', 'Home layout'))
             .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
@@ -2691,11 +2697,11 @@ build() {
   iconFormPicker() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
-        Text('🍮')
+        Image(this.setArt('🍮'))
           .accessibilityLevel('no')
-          .fontSize(FontSize.xl)
           .width(Space.xxl)
-          .textAlign(TextAlign.Center)
+          .height(Space.xxl)
+          .objectFit(ImageFit.Contain)
         Column({ space: 2 }) {
           Text(this.t('图标形态', 'Icon form'))
             .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
@@ -3248,13 +3254,13 @@ export struct AiDiagCard {
 
   build() {
     Column({ space: Space.xs }) {
-      // 标题行：emoji + 标题 + 「点一下刷新」
+      // 标题行：图标 + 标题 + 「点一下刷新」
       Row({ space: Space.md }) {
-        Text('🤖')
+        Image($r('app.media.ui_robot'))
           .accessibilityLevel('no')
-          .fontSize(FontSize.xl)
           .width(Space.xxl)
-          .textAlign(TextAlign.Center)
+          .height(Space.xxl)
+          .objectFit(ImageFit.Contain)
           .flexShrink(0)
         Column({ space: 2 }) {
           Text(this.t('AI 诊断', 'AI diagnostics'))

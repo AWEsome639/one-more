@@ -1604,8 +1604,8 @@ build() {
               // ★ 极小屏（195vp / 58vp 卡高）：**保持 🏆**，不画点。
               //   理由：4 点占 16.5vp，而那个尺寸下胶囊还要塞 🔥 + 天数，会把标题挤没
               //   （见 `badgePadRight()` 里 2026-11-07 的真机实测）。
-              Text('🏆').fontSize(FontSize.micro)
-                .width(12).height(14).textAlign(TextAlign.Center)
+              Image($r('app.media.ui_trophy'))
+                .width(14).height(14).objectFit(ImageFit.Contain)
                 .accessibilityLevel('no')
             } else {
               // ★★★ 2026-11-08（成就 P2 · **方案 A：4 个档位点替换 🏆**）
@@ -1639,8 +1639,8 @@ build() {
               .accessibilityLevel('no')
           }
           if (this.streakNow() > 0) {
-            Text('🔥').fontSize(FontSize.micro)
-              .width(12).height(14).textAlign(TextAlign.Center)
+            Image($r('app.media.ui_flame'))
+              .width(14).height(14).objectFit(ImageFit.Contain)
               .accessibilityLevel('no')
             Text(this.tn('{n} 天', '{n} d', this.streakNow(), '{n} день', '{n} дня', '{n} дней'))
               .fontSize(FontSize.micro).fontColor(Accent.inkOn(this.cardColor())).fontWeight(FontWeight.Bold)
