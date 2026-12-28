@@ -2111,7 +2111,7 @@ def main():
         all(("$r('app.media.bg_rot_" + x + "')") in rc764_rb for x in ('dawn_light', 'tide_light', 'garden_light', 'aurora_light', 'dawn_dark', 'tide_dark', 'garden_dark', 'aurora_dark')),
         "static opacityFor(dark: boolean, paperMode: string): number {" in rc764_rb and "op = op * RotateBg.OPACITY_PAPER_FACTOR;" in rc764_rb and "static enabled(): boolean {" in rc764_rb,
         "import { RotateBg } from '../core/RotateBg';" in rc764_layer and "@StorageProp('bgRotateOn') bgOn: boolean = true;" in rc764_layer and "@StorageProp('bgSlotIdx') slotIdx: number = 0;" in rc764_layer and "@StorageProp('forcedBgSlot') forcedSlot: string = '';" in rc764_layer and "@StorageProp('paperMode') paperMode: string = 'default';" in rc764_layer,
-        "Image(this.curRes())" in rc764_layer and ".objectFit(ImageFit.Cover)" in rc764_layer and "opacity(RotateBg.layerOpacity(this.dark, this.paperMode, this.effMode(), this.effHour(), RotateBg.seasonForMonth(this.effMonth()), this.curSlot(), this.effFestival()))" in rc764_layer and ".hitTestBehavior(HitTestMode.None)" in rc764_layer,
+        "Image(this.curRes())" in rc764_layer and ".objectFit(ImageFit.Cover)" in rc764_layer and "opacity(RotateBg.layerOpacity(this.dark, this.paperMode, this.effMode(), this.effHour(), RotateBg.seasonForMonth(this.effMonth()), this.curSlot(), this.effFestival(), this.effTermArt()))" in rc764_layer and ".hitTestBehavior(HitTestMode.None)" in rc764_layer,
         "import { RotateBgLayer } from './RotateBgLayer';" in rc764_gt and "RotateBgLayer()" in rc764_gt and ".backgroundColor(Skin.pageBg(this.theme().bg))" in rc764_gt,
         "import { RotateBgLayer } from './RotateBgLayer';" in rc764_stt and "RotateBgLayer()" in rc764_stt and "Stack({ alignContent: Alignment.Top }) {" in rc764_stt and "build() {\n    Stack({ alignContent: Alignment.Top }) {\n    Column()" in rc764_stt,
         "import { RotateBgLayer } from './RotateBgLayer';" in rc764_st and "RotateBgLayer()" in rc764_st and "build() {\n    Stack({ alignContent: Alignment.Top }) {\n    Column()" in rc764_st and ".scrollBar(BarState.Off)\n    .edgeEffect(EdgeEffect.Spring)\n    }\n    .width('100%')\n    .height('100%')" in rc764_st,
@@ -2153,7 +2153,7 @@ def main():
         "@StorageProp('bgMode') private bgMode: string = 'time';" in rc765_st and 'interface BgModeCfg {' in rc765_st and 'const BG_MODES: BgModeCfg[] = [' in rc765_st and "zh: '本地时段', en: 'Local time'" in rc765_st and "zh: '语言文化', en: 'Language & culture'" in rc765_st and "zh: '经典轮换', en: 'Classic rotation'" in rc765_st,
         'bgModePicker() {' in rc765_st and 'bgModeChip(o: BgModeCfg) {' in rc765_st and 'private pickBgMode(id: string): void {' in rc765_st and "AppStorage.setOrCreate<string>('bgMode', id);" in rc765_st and 'ProgressStore.saveBgMode(id);' in rc765_st and 'this.bgModePicker()' in rc765_st and "this.t('背景图主题', 'Background theme')" in rc765_st and "this.t('按时段 / 按四季 / 按语言 / 经典轮换', 'By time of day / By season / By language / Classic rotation')" in rc765_st,
         "const bgm: string = pr.getSync('bgMode', '') as string;" in rc765_ea and "AppStorage.setOrCreate<string>('bgMode', RotateBg.normalizeMode(bgm));" in rc765_ea and "AppStorage.setOrCreate<string>('forcedBgMode', bgmd);" in rc765_ea and "AppStorage.setOrCreate<string>('forcedBgHour', bgh);" in rc765_ea,
-        "static layerOpacity(dark: boolean, paperMode: string, mode: string, hour: number, season: string = '', variant: number = 0, festival: string = ''): number {" in rc765_rb and 'op = op * 0.42;' in rc765_rb and "if (!dark && mode === 'time') {" in rc765_rb,
+        "static layerOpacity(dark: boolean, paperMode: string, mode: string, hour: number, season: string = '', variant: number = 0, festival: string = '', term: string = ''): number {" in rc765_rb and 'op = op * 0.42;' in rc765_rb and "if (!dark && mode === 'time') {" in rc765_rb,
         'static saveBgMode(v: string): void {' in rc765_ps and "keepBgMode = (pr.getSync('bgMode', '') as string) ?? '';" in rc765_ps and "if (keepBgMode.length > 0) { pr.putSync('bgMode', keepBgMode); }" in rc765_ps,
         rc765_extra_ok and rc765_assets_ok,
     ))
@@ -2219,8 +2219,8 @@ def main():
         "{ id: 'season', zh: '四季风物', en: 'Four seasons' }" in rc767_st and "this.t('按时段 / 按四季 / 按语言 / 经典轮换', 'By time of day / By season / By language / Classic rotation')" in rc767_st and 'const BG_MODES: BgModeCfg[] = [' in rc767_st,
         "if (bgmd === 'time' || bgmd === 'lang' || bgmd === 'season' || bgmd === 'classic') {" in rc767_ea and "const bgmo: string = ((want.parameters ?? {}) as Record<string, Object>)['bgMonth'] as string;" in rc767_ea and "AppStorage.setOrCreate<string>('forcedBgMonth', bgmo);" in rc767_ea and "AppStorage.setOrCreate<string>('bgMode', RotateBg.normalizeMode(bgm));" in rc767_ea,
         "const m: string = (v === 'time' || v === 'lang' || v === 'season' || v === 'classic') ? v : 'time';" in rc767_ps,
-        "static readonly SEASON_DIM_FACTOR: number = 0.55;" in rc767_rb and 'static seasonLightDim(season: string, variant: number): number {' in rc767_rb and "if (key === 'summer_light_3' || key === 'winter_light_4') {" in rc767_rb and 'return RotateBg.SEASON_DIM_FACTOR;' in rc767_rb and 'return 1;' in rc767_rb and 'if (!dark && mode === \'season\' && festival.length === 0) {' in rc767_rb and 'op = op * RotateBg.seasonLightDim(season, variant);' in rc767_rb and "season: string = '', variant: number = 0, festival: string = ''): number {" in rc767_rb,
-        'RotateBg.layerOpacity(this.dark, this.paperMode, this.effMode(), this.effHour(), RotateBg.seasonForMonth(this.effMonth()), this.curSlot(), this.effFestival())' in rc767_layer,
+        "static readonly SEASON_DIM_FACTOR: number = 0.55;" in rc767_rb and 'static seasonLightDim(season: string, variant: number): number {' in rc767_rb and "if (key === 'summer_light_3' || key === 'winter_light_4') {" in rc767_rb and 'return RotateBg.SEASON_DIM_FACTOR;' in rc767_rb and 'return 1;' in rc767_rb and 'if (!dark && mode === \'season\' && festival.length === 0 && term.length === 0) {' in rc767_rb and 'op = op * RotateBg.seasonLightDim(season, variant);' in rc767_rb and "season: string = '', variant: number = 0, festival: string = '', term: string = ''): number {" in rc767_rb,
+        'RotateBg.layerOpacity(this.dark, this.paperMode, this.effMode(), this.effHour(), RotateBg.seasonForMonth(this.effMonth()), this.curSlot(), this.effFestival(), this.effTermArt())' in rc767_layer,
         rc767_extra_ok and rc767_assets_ok,
     ))
     checks.append(('RC767 season backgrounds (4 seasons x 4 scenes x light/dark = 32 PNGs; spring 3-5 / summer 6-8 / autumn 9-11 / winter 12-2): RotateBg seasonForMonth/seasonRes; RotateBgLayer season dispatch + forcedBgMonth; SettingsTab 4th chip 四季风物 + updated subtitle; EntryAbility preload + --ps bgMode season/bgMonth; ProgressStore keepBgMode(season); 32 PNGs 1024x1536 SHA-locked; 2 EXTRA keys x 30 locales', rc767_ok))
@@ -2248,11 +2248,11 @@ def main():
         "static readonly FEST_GIDS: string[] = ['spring_festival', 'spring_festival', 'lantern_festival', 'li_chun', 'qingming', 'dragon_boat', 'qixi', 'mid_autumn', 'double_ninth', 'winter_solstice'];" in rc768_rb and "static readonly FEST_NAMES: string[] = ['除夕', '春节', '元宵', '立春', '清明', '端午', '七夕', '中秋', '重阳', '冬至'];" in rc768_rb and 'static readonly FEST_LABA: number[] = [' in rc768_rb,
         len(rc768_expected) == 760 and rc768_table == rc768_expected and len(rc768_expected_laba) == 76 and rc768_laba == rc768_expected_laba,
         'static festivalFor(year: number, month: number, day: number): string {' in rc768_rb and "if (yi < 0 || yi >= RotateBg.FEST_YEARS) { return ''; }" in rc768_rb and 'if (RotateBg.FEST_MMDD[base + i] === md) {' in rc768_rb and 'static festivalRes(gid: string, tone: string): Resource {' in rc768_rb and 'static seasonModeRes(season: string, tone: string, variant: number, year: number, month: number, day: number): Resource {' in rc768_rb,
-        "if (gid === 'li_chun') {" in rc768_rb and "if (tone === 'dark') { return RotateBg.seasonRes('spring', 'dark', variant); }" in rc768_rb and 'return RotateBg.festivalRes(gid, tone);' in rc768_rb and 'return RotateBg.seasonRes(season, tone, variant);' in rc768_rb,
+        "if (gid === 'li_chun') {" in rc768_rb and "if (tone === 'dark') { return $r('app.media.bg_term_li_chun_dark'); }" in rc768_rb and 'return RotateBg.festivalRes(gid, tone);' in rc768_rb and 'return RotateBg.seasonRes(season, tone, variant);' in rc768_rb,
         "const key: number = yy * 10000 + md;" in rc768_rb and "if (RotateBg.FEST_LABA[j] === key) {" in rc768_rb and "return 'laba';" in rc768_rb and 'const yy: number = Math.floor(year);' in rc768_rb,
         all(("$r('app.media.bg_fest_" + x + "')") in rc768_rb for x in rc768_fest_keys),
-        "if (!dark && mode === 'season' && festival.length === 0) {" in rc768_rb and "season: string = '', variant: number = 0, festival: string = ''): number {" in rc768_rb,
-        "@StorageProp('forcedBgDate') forcedDate: string = '';" in rc768_layer and 'private effYmd(): number[] {' in rc768_layer and 'private effFestival(): string {' in rc768_layer and 'this.forcedDate.length > 0' in rc768_layer and 'return RotateBg.seasonModeRes(RotateBg.seasonForMonth(ymd[1]), tone, this.curSlot(), ymd[0], ymd[1], ymd[2]);' in rc768_layer and 'RotateBg.layerOpacity(this.dark, this.paperMode, this.effMode(), this.effHour(), RotateBg.seasonForMonth(this.effMonth()), this.curSlot(), this.effFestival())' in rc768_layer,
+        "if (!dark && mode === 'season' && festival.length === 0 && term.length === 0) {" in rc768_rb and "season: string = '', variant: number = 0, festival: string = '', term: string = ''): number {" in rc768_rb,
+        "@StorageProp('forcedBgDate') forcedDate: string = '';" in rc768_layer and 'private effYmd(): number[] {' in rc768_layer and 'private effFestival(): string {' in rc768_layer and 'this.forcedDate.length > 0' in rc768_layer and 'return RotateBg.seasonModeRes(RotateBg.seasonForMonth(ymd[1]), tone, this.curSlot(), ymd[0], ymd[1], ymd[2]);' in rc768_layer and 'RotateBg.layerOpacity(this.dark, this.paperMode, this.effMode(), this.effHour(), RotateBg.seasonForMonth(this.effMonth()), this.curSlot(), this.effFestival(), this.effTermArt())' in rc768_layer and 'private effTermArt(): string {' in rc768_layer,
         "const bgdt: string = ((want.parameters ?? {}) as Record<string, Object>)['bgDate'] as string;" in rc768_ea and "AppStorage.setOrCreate<string>('forcedBgDate', bgdt);" in rc768_ea,
         rc768_assets_ok,
     ))
@@ -2360,10 +2360,48 @@ def main():
         "Text(icon + ' ' + this.t(titleZh, titleEn))" not in rc772_stats,
     ))
     checks.append(('RC772 pictograph sweep on main surfaces: ui_shape + ui_sprout Doubao originals (exact bytes/sha256/384 header/provenance); SettingsTab shape header -> Image(this.setArt(⬜)) + starCard -> ui_star; StatsTab empty state -> ui_sprout; LanLobby room -> ui_globe; StatsCard widget -> ui_flame; StatsTab dynamic icon args (⏱→ui_clock, 🧩/🎮→ui_gamepad, 📈→ui_trophy, 🎲→ui_dice) + recent/rank/badges g.icon → gico Image; all banned glyphs absent', all((rc772_assets_ok, rc772_wire_ok, rc772_stats_dyn_ok))))
+    # RC773: 24 solar-term easter eggs inside season mode — TERM_MMDD 2024-2099 (76y x 24 slots = 1824), 17 art gids (15 solar-term pairs + li_chun/ qingming/ winter_solstice reusing festival art), 29 new bg_term_* PNGs from RC770-prep top-up; 7 terms without art fallback to seasonal photo
+    rc773_rb = rc764_rb
+    rc773_layer = rc764_layer
+    rc773_parts = rc773_rb.split('static readonly TERM_MMDD: number[] = [')
+    rc773_body = rc773_parts[1].split('];')[0] if len(rc773_parts) == 2 else ''
+    rc773_clean = '\n'.join(ln.split('//')[0] for ln in rc773_body.split('\n'))
+    rc773_table = [int(x) for x in rc773_clean.replace(',', ' ').split()]
+    rc773_rows = [rc773_table[i*24:(i+1)*24] for i in range(76)] if len(rc773_table) == 1824 else []
+    rc773_fest = rc768_table
+    rc773_xcheck = len(rc773_rows) == 76 and all(rc773_rows[yi][2] == rc773_fest[yi*10+3] and rc773_rows[yi][6] == rc773_fest[yi*10+4] and rc773_rows[yi][23] == rc773_fest[yi*10+9] for yi in range(76))
+    rc773_expected_2024 = [106,120,204,219,305,320,404,419,505,520,605,621,706,722,807,822,907,922,1008,1023,1107,1122,1206,1221]
+    rc773_expected_2026 = [105,120,204,218,305,320,405,420,505,521,605,621,707,723,807,823,907,923,1008,1023,1107,1122,1207,1222]
+    rc773_expected_2099 = [105,120,203,218,305,320,404,420,505,521,605,621,707,722,807,823,907,923,1008,1023,1107,1122,1207,1221]
+    rc773_assets_ok = True; rc773_seen = 0
+    rc773_prov = json.load(io.open(os.path.join(ROOT, 'assets', 'rc767_festival', 'PROVENANCE.json'), encoding='utf-8'))
+    for f in rc773_prov.get('files', []):
+        rc773_media = None
+        if f.get('group') == 'term': rc773_media = 'bg_term_' + f['gid'] + '_' + f['tone'] + '.png'
+        elif f.get('id') == 'f_li_chun_dark': rc773_media = 'bg_term_li_chun_dark.png'
+        if rc773_media:
+            rc773_seen += 1; pth = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', rc773_media); bb = io.open(pth, 'rb').read() if os.path.exists(pth) else b''
+            rc773_assets_ok = rc773_assets_ok and len(bb) == f['bytes'] and hashlib.sha256(bb).hexdigest() == f['sha256'] and bb[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(bb[16:20], 'big') == 1024 and int.from_bytes(bb[20:24], 'big') == 1536
+    rc773_ok = all((
+        'static readonly TERM_START: number = 2024;' in rc773_rb and 'static readonly TERM_YEARS: number = 76;' in rc773_rb and 'static readonly TERM_SLOTS: number = 24;' in rc773_rb,
+        "static readonly TERM_GIDS: string[] = ['xiao_han', 'da_han', 'li_chun', 'yu_shui', 'jing_zhe', 'chun_fen', 'qingming', 'gu_yu', 'li_xia', 'xiao_man', 'mang_zhong', 'xia_zhi', 'xiao_shu', 'da_shu', 'li_qiu', 'chu_shu', 'bai_lu', 'qiu_fen', 'han_lu', 'shuang_jiang', 'li_dong', 'xiao_xue', 'da_xue', 'winter_solstice'];" in rc773_rb,
+        "static readonly TERM_NAMES: string[] = ['小寒', '大寒', '立春', '雨水', '惊蛰', '春分', '清明', '谷雨', '立夏', '小满', '芒种', '夏至', '小暑', '大暑', '立秋', '处暑', '白露', '秋分', '寒露', '霜降', '立冬', '小雪', '大雪', '冬至'];" in rc773_rb,
+        "static readonly TERM_ART_GIDS: string[] = ['li_chun', 'yu_shui', 'jing_zhe', 'chun_fen', 'qingming', 'gu_yu', 'li_xia', 'xiao_man', 'mang_zhong', 'xia_zhi', 'xiao_shu', 'li_qiu', 'chu_shu', 'bai_lu', 'han_lu', 'shuang_jiang', 'winter_solstice'];" in rc773_rb,
+        len(rc773_table) == 1824 and rc773_xcheck and rc773_rows[0] == rc773_expected_2024 and rc773_rows[2] == rc773_expected_2026 and rc773_rows[75] == rc773_expected_2099,
+        'static termFor(year: number, month: number, day: number): string {' in rc773_rb and 'static termArtFor(year: number, month: number, day: number): string {' in rc773_rb and 'static termRes(gid: string, tone: string): Resource {' in rc773_rb,
+        'if (RotateBg.TERM_MMDD[base + i] === md) { return RotateBg.TERM_GIDS[i]; }' in rc773_rb and 'if (gid.length > 0 && RotateBg.TERM_ART_GIDS.indexOf(gid) >= 0) { return gid; }' in rc773_rb,
+        'const tgid: string = RotateBg.termArtFor(year, month, day);' in rc773_rb and 'return RotateBg.termRes(tgid, tone);' in rc773_rb,
+        "if (gid === 'li_chun') {" in rc773_rb and "if (t === 'dark') { return $r('app.media.bg_term_li_chun_dark'); }" in rc773_rb and "return $r('app.media.bg_fest_li_chun_light');" in rc773_rb,
+        all(("$r('app.media.bg_term_" + x + "')") in rc773_rb for x in [g + '_' + t for g in ('yu_shui','jing_zhe','chun_fen','gu_yu','li_xia','xiao_man','mang_zhong','xia_zhi','xiao_shu','li_qiu','chu_shu','bai_lu','han_lu','shuang_jiang') for t in ('light','dark')]),
+        all(("$r('app.media.bg_fest_" + x + "')") in rc773_rb for x in ['qingming_light','qingming_dark','winter_solstice_light','winter_solstice_dark','li_chun_light']),
+        'if (!dark && mode === \'season\' && festival.length === 0 && term.length === 0) {' in rc773_rb and 'private effTermArt(): string {' in rc773_layer and 'RotateBg.termArtFor(ymd[0], ymd[1], ymd[2])' in rc773_layer and 'this.effFestival(), this.effTermArt())' in rc773_layer,
+        rc773_seen == 29 and rc773_assets_ok,
+    ))
+    checks.append(('RC773 24 solar-term easter eggs in season mode: TERM_MMDD 2024-2099 76y x 24 = 1824 entries generated with cnlunar and cross-checked against FEST_MMDD for li_chun/qingming/winter_solstice (76y, 0 mismatch); TERM_GIDS/NAMES/ART_GIDS (17 art gids); termFor/termArtFor/termRes; 29 top-up bg_term_* PNGs SHA-locked to PROVENANCE (1024x1536); seasonModeRes priority festival > term art > season; layerOpacity term skips dusk-dim; RotateBgLayer effTermArt; 7 terms without art fall back to seasonal photo', rc773_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC772_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC773_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

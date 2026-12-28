@@ -89,6 +89,12 @@ export struct RotateBgLayer {
     return RotateBg.festivalFor(ymd[0], ymd[1], ymd[2]);
   }
 
+  /** RC773：生效日期对应的有原画节气 gid（无图节气/非节气日为空串；用于 layerOpacity 跳过四季暮色折减） */
+  private effTermArt(): string {
+    const ymd: number[] = this.effYmd();
+    return RotateBg.termArtFor(ymd[0], ymd[1], ymd[2]);
+  }
+
   private curRes(): Resource {
     const tone: string = this.dark ? 'dark' : 'light';
     const m: string = this.effMode();
@@ -112,7 +118,7 @@ export struct RotateBgLayer {
           .width('100%')
           .height('100%')
           .objectFit(ImageFit.Cover)
-          .opacity(RotateBg.layerOpacity(this.dark, this.paperMode, this.effMode(), this.effHour(), RotateBg.seasonForMonth(this.effMonth()), this.curSlot(), this.effFestival()))
+          .opacity(RotateBg.layerOpacity(this.dark, this.paperMode, this.effMode(), this.effHour(), RotateBg.seasonForMonth(this.effMonth()), this.curSlot(), this.effFestival(), this.effTermArt()))
           .accessibilityLevel('no')
       }
     }
