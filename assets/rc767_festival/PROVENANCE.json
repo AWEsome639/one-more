@@ -1,0 +1,567 @@
+{
+  "round": "RC767-festival-prep",
+  "title": "节庆与节气原创背景素材（10 节庆/节令 + 14 节气 × 浅彩/墨韵；第二波 48 条提示词成功 19 张）",
+  "generator": "Doubao CLI 2.40.2 (image generation)",
+  "prompts": 48,
+  "count": 19,
+  "totalBytes": 63612045,
+  "minBytes": 2160978,
+  "maxBytes": 3961608,
+  "dimensions": "1024x1536 PNG",
+  "reviewedByLead": "Two contact sheets viewed (sheet_fest_0.png = 8 complete themes light+dark, sheet_fest_tail.png = winter_solstice light/dark + li_chun light): original watercolor / ink-wash festival scenes, all-ages; no text/letters/numbers/seal/signature/watermark, no people, no third-party IP or brand elements. Notes: lantern faces plain/abstract pattern without characters; winter-solstice window paper-cut is geometric; dragon-boat scenes are subtle (distant boat silhouette + zongzi leaves, no detailed dragon head/drummer); double_ninth dark is dusk-toned slightly brighter than other ink-wash images.",
+  "status": "partial: 19/48 generated; stopped by Doubao account total_quota_limit (2026-12-28 local early morning); ready-to-wire (not yet in any HAP/build)",
+  "quota": {
+    "reason": "total_quota_limit",
+    "requested": 48,
+    "generated": 19,
+    "failedQuota": 29,
+    "poolLogQuotaErrorLines": 22,
+    "note": "pool manually stopped after quota exhaustion; state.json records done=19, failed_quota=29; today's successful Doubao images across RC765 (112) + RC767 seasonal (32) + this batch (19) = 163",
+    "stateFile": "out/art_rc767b/state.json",
+    "poolLog": "out/art_rc767b/pool.log"
+  },
+  "themes": [
+    {
+      "gid": "spring_festival",
+      "zh": "春节·除夕",
+      "group": "festival",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [
+        "light",
+        "dark"
+      ],
+      "status": "complete"
+    },
+    {
+      "gid": "lantern_festival",
+      "zh": "元宵·花灯",
+      "group": "festival",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [
+        "light",
+        "dark"
+      ],
+      "status": "complete"
+    },
+    {
+      "gid": "qingming",
+      "zh": "清明·烟雨",
+      "group": "festival",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [
+        "light",
+        "dark"
+      ],
+      "status": "complete"
+    },
+    {
+      "gid": "dragon_boat",
+      "zh": "端午·龙舟",
+      "group": "festival",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [
+        "light",
+        "dark"
+      ],
+      "status": "complete"
+    },
+    {
+      "gid": "qixi",
+      "zh": "七夕·星河",
+      "group": "festival",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [
+        "light",
+        "dark"
+      ],
+      "status": "complete"
+    },
+    {
+      "gid": "mid_autumn",
+      "zh": "中秋·桂月",
+      "group": "festival",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [
+        "light",
+        "dark"
+      ],
+      "status": "complete"
+    },
+    {
+      "gid": "double_ninth",
+      "zh": "重阳·菊海",
+      "group": "festival",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [
+        "light",
+        "dark"
+      ],
+      "status": "complete"
+    },
+    {
+      "gid": "laba",
+      "zh": "腊八·雪院",
+      "group": "festival",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [
+        "light",
+        "dark"
+      ],
+      "status": "complete"
+    },
+    {
+      "gid": "winter_solstice",
+      "zh": "冬至·暖锅",
+      "group": "festival",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [
+        "light",
+        "dark"
+      ],
+      "status": "complete"
+    },
+    {
+      "gid": "li_chun",
+      "zh": "立春·春盘",
+      "group": "festival",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [
+        "light"
+      ],
+      "status": "partial"
+    },
+    {
+      "gid": "yu_shui",
+      "zh": "雨水·新柳",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    },
+    {
+      "gid": "jing_zhe",
+      "zh": "惊蛰·破土",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    },
+    {
+      "gid": "chun_fen",
+      "zh": "春分·纸鸢",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    },
+    {
+      "gid": "gu_yu",
+      "zh": "谷雨·牡丹",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    },
+    {
+      "gid": "li_xia",
+      "zh": "立夏·新荷",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    },
+    {
+      "gid": "xiao_man",
+      "zh": "小满·麦穗",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    },
+    {
+      "gid": "mang_zhong",
+      "zh": "芒种·水田",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    },
+    {
+      "gid": "xia_zhi",
+      "zh": "夏至·浓荫",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    },
+    {
+      "gid": "xiao_shu",
+      "zh": "小暑·荷风",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    },
+    {
+      "gid": "li_qiu",
+      "zh": "立秋·梧桐",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    },
+    {
+      "gid": "chu_shu",
+      "zh": "处暑·稻浪",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    },
+    {
+      "gid": "bai_lu",
+      "zh": "白露·蒹葭",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    },
+    {
+      "gid": "han_lu",
+      "zh": "寒露·残荷",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    },
+    {
+      "gid": "shuang_jiang",
+      "zh": "霜降·柿红",
+      "group": "term",
+      "requested": [
+        "light",
+        "dark"
+      ],
+      "generated": [],
+      "status": "quota-failed"
+    }
+  ],
+  "files": [
+    {
+      "id": "f_spring_festival_light",
+      "gid": "spring_festival",
+      "zh": "春节·除夕",
+      "group": "festival",
+      "tone": "light",
+      "src": "spring_festival_chuxi_bg.png",
+      "bytes": 3952622,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "77799964461ae1d6eaaf34cad57367e55b633e8df9c8028672c34c7ac5402697",
+      "session": "38462234559137538"
+    },
+    {
+      "id": "f_spring_festival_dark",
+      "gid": "spring_festival",
+      "zh": "春节·除夕",
+      "group": "festival",
+      "tone": "dark",
+      "src": "spring_festival_dark_bg.png",
+      "bytes": 3448973,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "40354ae27dcb0c5ef07c7d96c2ebc343cc6b3af90688ecc0053697a204e39fda",
+      "session": "38462405133738242"
+    },
+    {
+      "id": "f_lantern_festival_light",
+      "gid": "lantern_festival",
+      "zh": "元宵·花灯",
+      "group": "festival",
+      "tone": "light",
+      "src": "lantern_festival_bg_1024x1536.png",
+      "bytes": 3663141,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "d32983b1c90a59f2cf778801a58a5b07f21189425092aebb04baae2d15fd1d48",
+      "session": "38462267002014978"
+    },
+    {
+      "id": "f_lantern_festival_dark",
+      "gid": "lantern_festival",
+      "zh": "元宵·花灯",
+      "group": "festival",
+      "tone": "dark",
+      "src": "lantern_festival_dark_bg.png",
+      "bytes": 3480814,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "070446734012761bd346672eb9534e4586fddc3975f170eae152ab1024acf49c",
+      "session": "38462250578148354"
+    },
+    {
+      "id": "f_qingming_light",
+      "gid": "qingming",
+      "zh": "清明·烟雨",
+      "group": "festival",
+      "tone": "light",
+      "src": "qingming_misty_rain_1024x1536.png",
+      "bytes": 3490665,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "9485031f4928a1db388e1b9ce71eecd15ba63956b5f2346485d361e4bceb2f75",
+      "session": "38462266836936194"
+    },
+    {
+      "id": "f_qingming_dark",
+      "gid": "qingming",
+      "zh": "清明·烟雨",
+      "group": "festival",
+      "tone": "dark",
+      "src": "f_qingming_dark.png",
+      "bytes": 3127411,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "49356eacc4eaa68e116955e24f23d67ff02013d64e924a2357a88140e8bc2ea9",
+      "session": "38462218266393346"
+    },
+    {
+      "id": "f_dragon_boat_light",
+      "gid": "dragon_boat",
+      "zh": "端午·龙舟",
+      "group": "festival",
+      "tone": "light",
+      "src": "dragon_boat_light_bg.png",
+      "bytes": 3302395,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "f1ec830427d01d9f36797ac5cfff862258bcbff9525a31f9535e873c336fab46",
+      "session": "38462404857067778"
+    },
+    {
+      "id": "f_dragon_boat_dark",
+      "gid": "dragon_boat",
+      "zh": "端午·龙舟",
+      "group": "festival",
+      "tone": "dark",
+      "src": "dragon_boat_dark_bg.png",
+      "bytes": 3175046,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "295d93b491a94c4b4ea28fa7f5aa91cfa88811700d9f5877a6eb6283d9140e3c",
+      "session": "38462218305420802"
+    },
+    {
+      "id": "f_qixi_light",
+      "gid": "qixi",
+      "zh": "七夕·星河",
+      "group": "festival",
+      "tone": "light",
+      "src": "qixi_light_bg_1024x1536.png",
+      "bytes": 2392225,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "fc9f6e4a74f9f0f566a7f52863ab94fa4de7d870f04ebe319d39d9bb5d269547",
+      "session": "38462218704369154"
+    },
+    {
+      "id": "f_qixi_dark",
+      "gid": "qixi",
+      "zh": "七夕·星河",
+      "group": "festival",
+      "tone": "dark",
+      "src": "qixi_dark_bg.png",
+      "bytes": 2300537,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "15631b8871e9a488cbe7f3b3d5d8b01862b9bb85e98d61bebf545007f6fecab0",
+      "session": "38462250706596098"
+    },
+    {
+      "id": "f_mid_autumn_light",
+      "gid": "mid_autumn",
+      "zh": "中秋·桂月",
+      "group": "festival",
+      "tone": "light",
+      "src": "mid_autumn_light_bg.png",
+      "bytes": 3961608,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "52dafc2c83afcf05e26cff594041e0b5a8bb21bdd04b98925b4605b8971b3f75",
+      "session": "38462218319111426"
+    },
+    {
+      "id": "f_mid_autumn_dark",
+      "gid": "mid_autumn",
+      "zh": "中秋·桂月",
+      "group": "festival",
+      "tone": "dark",
+      "src": "mid_autumn_dark_bg.png",
+      "bytes": 3589508,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "53c3de7a373da18ecf14483ee9d2f131c02a9c995f94fcabc224795d9dfeb9ee",
+      "session": "38462267099872258"
+    },
+    {
+      "id": "f_double_ninth_light",
+      "gid": "double_ninth",
+      "zh": "重阳·菊海",
+      "group": "festival",
+      "tone": "light",
+      "src": "double_ninth_chrysanthemum_sea.png",
+      "bytes": 3830740,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "c636e522868cdf26a57de84cb60ac06570ff7b0497db62cd388ea4df025c4a14",
+      "session": "38462404903093506"
+    },
+    {
+      "id": "f_double_ninth_dark",
+      "gid": "double_ninth",
+      "zh": "重阳·菊海",
+      "group": "festival",
+      "tone": "dark",
+      "src": "f_double_ninth_dark_bg.png",
+      "bytes": 3795550,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "6f6f3aafe7e9079f259ef88fde72ef78e0de05bd8c29cff9e995437f492e9e0b",
+      "session": "38462218581612290"
+    },
+    {
+      "id": "f_laba_light",
+      "gid": "laba",
+      "zh": "腊八·雪院",
+      "group": "festival",
+      "tone": "light",
+      "src": "f_laba_light_bg.png",
+      "bytes": 2160978,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "c873e17e7da6e4acd2fe68d5934156451fac6f6c1a4d23550b5533d2c33bf56e",
+      "session": "38462266641427714"
+    },
+    {
+      "id": "f_laba_dark",
+      "gid": "laba",
+      "zh": "腊八·雪院",
+      "group": "festival",
+      "tone": "dark",
+      "src": "laba_dark_bg.png",
+      "bytes": 2779735,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "e99d4248fe80da1d5c3deb0e0723b3c15605c87140dfaf7230ab93e29edcb190",
+      "session": "38462266914306306"
+    },
+    {
+      "id": "f_winter_solstice_light",
+      "gid": "winter_solstice",
+      "zh": "冬至·暖锅",
+      "group": "festival",
+      "tone": "light",
+      "src": "bg_winter_solstice_hotpot.png",
+      "bytes": 3851934,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "132b459b0fad69d2cb8955cb6618d14d8f1d60f654973bcac8c7e45866a10d1d",
+      "session": "38462267084752642"
+    },
+    {
+      "id": "f_winter_solstice_dark",
+      "gid": "winter_solstice",
+      "zh": "冬至·暖锅",
+      "group": "festival",
+      "tone": "dark",
+      "src": "winter_solstice_warm_pot_dark_bg.png",
+      "bytes": 3886807,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "baf51412087b89cc42c8108edf1ed489f1599221dbb2e34cc31c39411267b812",
+      "session": "38462234220025090"
+    },
+    {
+      "id": "f_li_chun_light",
+      "gid": "li_chun",
+      "zh": "立春·春盘",
+      "group": "festival",
+      "tone": "light",
+      "src": "li_chun_chunpan_bg.png",
+      "bytes": 3421356,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "2d0f05af0521be4467685e9415252d6dd80d3be40ff7c70548c03ff9943e8e41",
+      "session": "38462234247329026"
+    }
+  ]
+}
