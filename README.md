@@ -1,6 +1,10 @@
 # One More · 一局
 
 <p align="center">
+  <img src="https://aka.doubaocdn.com/s/wTuX2XeD63" width="340" alt="悬浮的网格棋盘，一枚棋子泛薄荷绿光">
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Platform-HarmonyOS%20Next-0A59F7?style=for-the-badge&logo=harmonyos&logoColor=white" alt="HarmonyOS">
   <img src="https://img.shields.io/badge/Language-ArkTS-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="ArkTS">
   <img src="https://img.shields.io/badge/Games-394-FF6B6B?style=for-the-badge" alt="394 games">
