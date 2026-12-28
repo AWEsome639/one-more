@@ -1838,7 +1838,7 @@ def main():
         lc754_ok = lc754_ok and len(b754b) == b754 and hashlib.sha256(b754b).hexdigest() == sha754 and b754b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(b754b[16:20], 'big') == 1080 and int.from_bytes(b754b[20:24], 'big') == 1920 and b754b[24] == 8 and b754b[25] == 2
     checks.append(('RC754 dark-theme language-culture backgrounds: 18 dark-specific culture arts (culture_bg_<key>_dark.png, 1080x1920 RGB PNG, bytes + sha256 each) selected by AppStorage themeDark inside LangCultureBg.art(); 18 dark branches + 18 light branches + 2 fallbacks verified; all 26 wired games auto-switch in dark theme without call-site changes; light theme untouched', lc754_ok))
 
-    # RC755: global language expansion slice — Ukrainian (uk) + Swedish (sv): 20 languages registered; DICT 7180 rows gain both columns; I18n tables/HowTo/card/flags wired.
+    # RC755: global language expansion slice — Ukrainian (uk) + Swedish (sv): 20 languages registered; DICT 7206 rows gain both columns; I18n tables/HowTo/card/flags wired.
     rc755_i18n = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
     rc755_gi = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
     rc755_how = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameHowTo.ets'), encoding='utf-8').read()
@@ -1850,8 +1850,8 @@ def main():
     rc755_ok = all((
         "  UK = 'uk',\n  SV = 'sv'," in rc755_i18n and "{ code: Lang.UK, native: 'Українська', zh: '乌克兰语', flag: '🇺🇦' }," in rc755_i18n and "{ code: Lang.SV, native: 'Svenska', zh: '瑞典语', flag: '🇸🇪' }," in rc755_i18n,
         rc755_i18n.count('"uk": "') >= 1449 and rc755_i18n.count('"sv": "') >= 1449,
-        len(rc755_dict_rows) == 7180 and all(('"uk": ' in ln and '"sv": ' in ln) for ln in rc755_dict_rows),
-        sum(1 for b in rc755_how_blocks if '\n    uk: [' in b and '\n    sv: [' in b) == 437 and '  uk?: string[];' in rc755_how and '  sv?: string[];' in rc755_how,
+        len(rc755_dict_rows) == 7206 and all(('"uk": ' in ln and '"sv": ' in ln) for ln in rc755_dict_rows),
+        sum(1 for b in rc755_how_blocks if '\n    uk: [' in b and '\n    sv: [' in b) == 438 and '  uk?: string[];' in rc755_how and '  sv?: string[];' in rc755_how,
         "    } else if (lang === 'uk') {\n      arr = h.uk;\n    } else if (lang === 'sv') {\n      arr = h.sv;\n    }" in rc755_guide,
         "if (code === 'uk') { return $r('app.media.fl_ua'); }" in rc755_settings and "if (code === 'sv') { return $r('app.media.fl_se'); }" in rc755_settings,
         "'uk': 'Сьогодні ще не грали', 'sv': 'Inte spelat i dag'" in rc755_card and "'uk': ['Початківець'" in rc755_card,
@@ -1860,9 +1860,9 @@ def main():
         rc755_p = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', rc755_fn)
         rc755_b = io.open(rc755_p, 'rb').read() if os.path.exists(rc755_p) else b''
         rc755_ok = rc755_ok and len(rc755_b) == rc755_bytes and hashlib.sha256(rc755_b).hexdigest() == rc755_sha and rc755_b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(rc755_b[16:20], 'big') == 96 and int.from_bytes(rc755_b[20:24], 'big') == 64
-    checks.append(('RC755 global language expansion slice (uk Ukrainian + Swedish): 20 languages in Lang/LANGS; DICT 7180 rows full 19 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(437 games) + GuidePage tips + StatsCard 4 tables + fl_ua/fl_se flags wired', rc755_ok))
+    checks.append(('RC755 global language expansion slice (uk Ukrainian + Swedish): 20 languages in Lang/LANGS; DICT 7206 rows full 19 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(438 games) + GuidePage tips + StatsCard 4 tables + fl_ua/fl_se flags wired', rc755_ok))
 
-    # RC756: global language expansion A-batch part 2 — Danish (da) + Norwegian Bokmål (nb): 22 languages registered; DICT 7180 rows gain both columns; I18n tables/HowTo/card/flags wired.
+    # RC756: global language expansion A-batch part 2 — Danish (da) + Norwegian Bokmål (nb): 22 languages registered; DICT 7206 rows gain both columns; I18n tables/HowTo/card/flags wired.
     rc756_i18n = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
     rc756_gi = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
     rc756_how = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameHowTo.ets'), encoding='utf-8').read()
@@ -1875,8 +1875,8 @@ def main():
         "  DA = 'da',\n  NB = 'nb'," in rc756_i18n and "{ code: Lang.DA, native: 'Dansk', zh: '丹麦语', flag: '🇩🇰' }," in rc756_i18n and "{ code: Lang.NB, native: 'Norsk bokmål', zh: '挪威语', flag: '🇳🇴' }," in rc756_i18n,
         "if (base === 'no') {\n        return Lang.NB;" in rc756_i18n,
         rc756_i18n.count('"da": "') >= 1449 and rc756_i18n.count('"nb": "') >= 1449,
-        len(rc756_dict_rows) == 7180 and all(('"da": ' in ln and '"nb": ' in ln) for ln in rc756_dict_rows),
-        sum(1 for b in rc756_how_blocks if '\n    da: [' in b and '\n    nb: [' in b) == 437 and '  da?: string[];' in rc756_how and '  nb?: string[];' in rc756_how,
+        len(rc756_dict_rows) == 7206 and all(('"da": ' in ln and '"nb": ' in ln) for ln in rc756_dict_rows),
+        sum(1 for b in rc756_how_blocks if '\n    da: [' in b and '\n    nb: [' in b) == 438 and '  da?: string[];' in rc756_how and '  nb?: string[];' in rc756_how,
         "    } else if (lang === 'da') {\n      arr = h.da;\n    } else if (lang === 'nb') {\n      arr = h.nb;\n    }" in rc756_guide,
         "if (code === 'da') { return $r('app.media.fl_dk'); }" in rc756_settings and "if (code === 'nb') { return $r('app.media.fl_no'); }" in rc756_settings,
         "'da':" in rc756_card and "'nb':" in rc756_card,
@@ -1885,9 +1885,9 @@ def main():
         rc756_p = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', rc756_fn)
         rc756_b = io.open(rc756_p, 'rb').read() if os.path.exists(rc756_p) else b''
         rc756_ok = rc756_ok and len(rc756_b) == rc756_bytes and hashlib.sha256(rc756_b).hexdigest() == rc756_sha and rc756_b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(rc756_b[16:20], 'big') == 96 and int.from_bytes(rc756_b[20:24], 'big') == 64
-    checks.append(('RC756 global language expansion A-batch part2 (da Danish + nb Norwegian Bokmål): 22 languages in Lang/LANGS (+no->nb alias); DICT 7180 rows full 21 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(437 games) + GuidePage tips + StatsCard 4 tables + fl_dk/fl_no flags wired', rc756_ok))
+    checks.append(('RC756 global language expansion A-batch part2 (da Danish + nb Norwegian Bokmål): 22 languages in Lang/LANGS (+no->nb alias); DICT 7206 rows full 21 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(438 games) + GuidePage tips + StatsCard 4 tables + fl_dk/fl_no flags wired', rc756_ok))
 
-    # RC757: global language expansion A-batch part 3 — Malay (ms) + Greek (el): 24 languages registered; DICT 7180 rows gain both columns; first Greek-script language (hygiene/titles SCRIPT_LANGS el U+0370-03FF); I18n tables/HowTo/card/flags wired.
+    # RC757: global language expansion A-batch part 3 — Malay (ms) + Greek (el): 24 languages registered; DICT 7206 rows gain both columns; first Greek-script language (hygiene/titles SCRIPT_LANGS el U+0370-03FF); I18n tables/HowTo/card/flags wired.
     rc757_i18n = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
     rc757_gi = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
     rc757_how = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameHowTo.ets'), encoding='utf-8').read()
@@ -1901,8 +1901,8 @@ def main():
         "  MS = 'ms',\n  EL = 'el'," in rc757_i18n and "{ code: Lang.MS, native: 'Bahasa Melayu', zh: '马来语', flag: '🇲🇾' }," in rc757_i18n and "{ code: Lang.EL, native: 'Ελληνικά', zh: '希腊语', flag: '🇬🇷' }," in rc757_i18n,
         "'el': re.compile(r'[\\u0370-\\u03ff]')," in rc757_hyg,
         rc757_i18n.count('"ms": "') >= 1449 and rc757_i18n.count('"el": "') >= 1449,
-        len(rc757_dict_rows) == 7180 and all(('"ms": ' in ln and '"el": ' in ln) for ln in rc757_dict_rows),
-        sum(1 for b in rc757_how_blocks if '\n    ms: [' in b and '\n    el: [' in b) == 437 and '  ms?: string[];' in rc757_how and '  el?: string[];' in rc757_how,
+        len(rc757_dict_rows) == 7206 and all(('"ms": ' in ln and '"el": ' in ln) for ln in rc757_dict_rows),
+        sum(1 for b in rc757_how_blocks if '\n    ms: [' in b and '\n    el: [' in b) == 438 and '  ms?: string[];' in rc757_how and '  el?: string[];' in rc757_how,
         "    } else if (lang === 'ms') {\n      arr = h.ms;\n    } else if (lang === 'el') {\n      arr = h.el;\n    }" in rc757_guide,
         "if (code === 'ms') { return $r('app.media.fl_my'); }" in rc757_settings and "if (code === 'el') { return $r('app.media.fl_gr'); }" in rc757_settings,
         "'ms':" in rc757_card and "'el':" in rc757_card,
@@ -1911,9 +1911,9 @@ def main():
         rc757_p = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', rc757_fn)
         rc757_b = io.open(rc757_p, 'rb').read() if os.path.exists(rc757_p) else b''
         rc757_ok = rc757_ok and len(rc757_b) == rc757_bytes and hashlib.sha256(rc757_b).hexdigest() == rc757_sha and rc757_b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(rc757_b[16:20], 'big') == 96 and int.from_bytes(rc757_b[20:24], 'big') == 64
-    checks.append(('RC757 global language expansion A-batch part3 (ms Malay + el Greek): 24 languages in Lang/LANGS; first Greek-script language with SCRIPT_LANGS el Greek rule; DICT 7180 rows full 23 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(437 games) + GuidePage tips + StatsCard 4 tables + fl_my/fl_gr flags wired', rc757_ok))
+    checks.append(('RC757 global language expansion A-batch part3 (ms Malay + el Greek): 24 languages in Lang/LANGS; first Greek-script language with SCRIPT_LANGS el Greek rule; DICT 7206 rows full 23 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(438 games) + GuidePage tips + StatsCard 4 tables + fl_my/fl_gr flags wired', rc757_ok))
 
-    # RC758: global language expansion A-batch part 4 — Finnish (fi) + Czech (cs): 26 languages registered; DICT 7180 rows gain both columns; I18n tables/HowTo/card/flags wired.
+    # RC758: global language expansion A-batch part 4 — Finnish (fi) + Czech (cs): 26 languages registered; DICT 7206 rows gain both columns; I18n tables/HowTo/card/flags wired.
     rc758_i18n = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
     rc758_gi = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
     rc758_how = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameHowTo.ets'), encoding='utf-8').read()
@@ -1927,8 +1927,8 @@ def main():
         "  FI = 'fi',\n  CS = 'cs'," in rc758_i18n and "{ code: Lang.FI, native: 'Suomi', zh: '芬兰语', flag: '🇫🇮' }," in rc758_i18n and "{ code: Lang.CS, native: 'Čeština', zh: '捷克语', flag: '🇨🇿' }," in rc758_i18n,
         "'ms', 'el', 'fi', 'cs'" in rc758_hyg,
         rc758_i18n.count('"fi": "') >= 1449 and rc758_i18n.count('"cs": "') >= 1449,
-        len(rc758_dict_rows) == 7180 and all(('"fi": ' in ln and '"cs": ' in ln) for ln in rc758_dict_rows),
-        sum(1 for b in rc758_how_blocks if '\n    fi: [' in b and '\n    cs: [' in b) == 437 and '  fi?: string[];' in rc758_how and '  cs?: string[];' in rc758_how,
+        len(rc758_dict_rows) == 7206 and all(('"fi": ' in ln and '"cs": ' in ln) for ln in rc758_dict_rows),
+        sum(1 for b in rc758_how_blocks if '\n    fi: [' in b and '\n    cs: [' in b) == 438 and '  fi?: string[];' in rc758_how and '  cs?: string[];' in rc758_how,
         "    } else if (lang === 'fi') {\n      arr = h.fi;\n    } else if (lang === 'cs') {\n      arr = h.cs;\n    }" in rc758_guide,
         "if (code === 'fi') { return $r('app.media.fl_fi'); }" in rc758_settings and "if (code === 'cs') { return $r('app.media.fl_cs'); }" in rc758_settings,
         "'fi':" in rc758_card and "'cs':" in rc758_card,
@@ -1937,9 +1937,9 @@ def main():
         rc758_p = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', rc758_fn)
         rc758_b = io.open(rc758_p, 'rb').read() if os.path.exists(rc758_p) else b''
         rc758_ok = rc758_ok and len(rc758_b) == rc758_bytes and hashlib.sha256(rc758_b).hexdigest() == rc758_sha and rc758_b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(rc758_b[16:20], 'big') == 96 and int.from_bytes(rc758_b[20:24], 'big') == 64
-    checks.append(('RC758 global language expansion A-batch part4 (fi Finnish + cs Czech): 26 languages in Lang/LANGS; DICT 7180 rows full 25 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(437 games) + GuidePage tips + StatsCard 4 tables + fl_fi/fl_cs flags wired', rc758_ok))
+    checks.append(('RC758 global language expansion A-batch part4 (fi Finnish + cs Czech): 26 languages in Lang/LANGS; DICT 7206 rows full 25 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(438 games) + GuidePage tips + StatsCard 4 tables + fl_fi/fl_cs flags wired', rc758_ok))
 
-    # RC759: global language expansion A-batch part 5 — Romanian (ro) + Filipino (fil): 28 languages registered; DICT 7180 rows gain both columns; I18n tables/HowTo/card/flags wired.
+    # RC759: global language expansion A-batch part 5 — Romanian (ro) + Filipino (fil): 28 languages registered; DICT 7206 rows gain both columns; I18n tables/HowTo/card/flags wired.
     rc759_i18n = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
     rc759_gi = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
     rc759_how = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameHowTo.ets'), encoding='utf-8').read()
@@ -1953,8 +1953,8 @@ def main():
         "  RO = 'ro',\n  FIL = 'fil'," in rc759_i18n and "{ code: Lang.RO, native: 'Română', zh: '罗马尼亚语', flag: '🇷🇴' }," in rc759_i18n and "{ code: Lang.FIL, native: 'Filipino', zh: '菲律宾语', flag: '🇵🇭' }," in rc759_i18n,
         "'fi', 'cs', 'ro', 'fil'" in rc759_hyg,
         rc759_i18n.count('"ro": "') >= 1449 and rc759_i18n.count('"fil": "') >= 1449,
-        len(rc759_dict_rows) == 7180 and all(('"ro": ' in ln and '"fil": ' in ln) for ln in rc759_dict_rows),
-        sum(1 for b in rc759_how_blocks if '\n    ro: [' in b and '\n    fil: [' in b) == 437 and '  ro?: string[];' in rc759_how and '  fil?: string[];' in rc759_how,
+        len(rc759_dict_rows) == 7206 and all(('"ro": ' in ln and '"fil": ' in ln) for ln in rc759_dict_rows),
+        sum(1 for b in rc759_how_blocks if '\n    ro: [' in b and '\n    fil: [' in b) == 438 and '  ro?: string[];' in rc759_how and '  fil?: string[];' in rc759_how,
         "    } else if (lang === 'ro') {\n      arr = h.ro;\n    } else if (lang === 'fil') {\n      arr = h.fil;\n    }" in rc759_guide,
         "if (code === 'ro') { return $r('app.media.fl_ro'); }" in rc759_settings and "if (code === 'fil') { return $r('app.media.fl_ph'); }" in rc759_settings,
         "'ro':" in rc759_card and "'fil':" in rc759_card,
@@ -1963,9 +1963,9 @@ def main():
         rc759_p = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', rc759_fn)
         rc759_b = io.open(rc759_p, 'rb').read() if os.path.exists(rc759_p) else b''
         rc759_ok = rc759_ok and len(rc759_b) == rc759_bytes and hashlib.sha256(rc759_b).hexdigest() == rc759_sha and rc759_b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(rc759_b[16:20], 'big') == 96 and int.from_bytes(rc759_b[20:24], 'big') == 64
-    checks.append(('RC759 global language expansion A-batch part5 (ro Romanian + fil Filipino): 28 languages in Lang/LANGS; DICT 7180 rows full 27 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(437 games) + GuidePage tips + StatsCard 4 tables + fl_ro/fl_ph flags wired', rc759_ok))
+    checks.append(('RC759 global language expansion A-batch part5 (ro Romanian + fil Filipino): 28 languages in Lang/LANGS; DICT 7206 rows full 27 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(438 games) + GuidePage tips + StatsCard 4 tables + fl_ro/fl_ph flags wired', rc759_ok))
 
-    # RC760: global language expansion B-batch (RTL) — Persian (fa) + Urdu (ur) + Hebrew (he): 31 languages registered; I18n.isRTL now covers ar/fa/ur/he; DICT 7180 rows gain three columns; I18n tables/HowTo/card/flags wired.
+    # RC760: global language expansion B-batch (RTL) — Persian (fa) + Urdu (ur) + Hebrew (he): 31 languages registered; I18n.isRTL now covers ar/fa/ur/he; DICT 7206 rows gain three columns; I18n tables/HowTo/card/flags wired.
     rc760_i18n = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
     rc760_gi = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
     rc760_how = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameHowTo.ets'), encoding='utf-8').read()
@@ -1984,8 +1984,8 @@ def main():
         "'he': re.compile(r'[\\u0590-\\u05ff]')," in rc760_tit,
         "private arabicScriptTag(): boolean" in rc760_common and "c === 'ar' || c === 'fa' || c === 'ur'" in rc760_common,
         rc760_i18n.count('"fa": "') >= 1449 and rc760_i18n.count('"ur": "') >= 1449 and rc760_i18n.count('"he": "') >= 1449,
-        len(rc760_dict_rows) == 7180 and all(('"fa": ' in ln and '"ur": ' in ln and '"he": ' in ln) for ln in rc760_dict_rows),
-        sum(1 for b in rc760_how_blocks if '\n    fa: [' in b and '\n    ur: [' in b and '\n    he: [' in b) == 437 and '  fa?: string[];' in rc760_how and '  ur?: string[];' in rc760_how and '  he?: string[];' in rc760_how,
+        len(rc760_dict_rows) == 7206 and all(('"fa": ' in ln and '"ur": ' in ln and '"he": ' in ln) for ln in rc760_dict_rows),
+        sum(1 for b in rc760_how_blocks if '\n    fa: [' in b and '\n    ur: [' in b and '\n    he: [' in b) == 438 and '  fa?: string[];' in rc760_how and '  ur?: string[];' in rc760_how and '  he?: string[];' in rc760_how,
         "    } else if (lang === 'fa') {\n      arr = h.fa;\n    } else if (lang === 'ur') {\n      arr = h.ur;\n    } else if (lang === 'he') {\n      arr = h.he;\n    }" in rc760_guide,
         "if (code === 'fa') { return $r('app.media.fl_ir'); }" in rc760_settings and "if (code === 'ur') { return $r('app.media.fl_pk'); }" in rc760_settings and "if (code === 'he') { return $r('app.media.fl_il'); }" in rc760_settings,
         "'fa':" in rc760_card and "'ur':" in rc760_card and "'he':" in rc760_card,
@@ -1994,7 +1994,7 @@ def main():
         rc760_p = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', rc760_fn)
         rc760_b = io.open(rc760_p, 'rb').read() if os.path.exists(rc760_p) else b''
         rc760_ok = rc760_ok and len(rc760_b) == rc760_bytes and hashlib.sha256(rc760_b).hexdigest() == rc760_sha and rc760_b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(rc760_b[16:20], 'big') == 96 and int.from_bytes(rc760_b[20:24], 'big') == 64
-    checks.append(('RC760 global language expansion B-batch RTL (fa Persian + ur Urdu + he Hebrew): 31 languages in Lang/LANGS; isRTL covers ar/fa/ur/he; hygiene/titles SCRIPT_LANGS fa/ur Arabic + he Hebrew; DICT 7180 rows full 30 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(437 games) + GuidePage tips + StatsCard 4 tables + fl_ir/fl_pk/fl_il flags wired', rc760_ok))
+    checks.append(('RC760 global language expansion B-batch RTL (fa Persian + ur Urdu + he Hebrew): 31 languages in Lang/LANGS; isRTL covers ar/fa/ur/he; hygiene/titles SCRIPT_LANGS fa/ur Arabic + he Hebrew; DICT 7206 rows full 30 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(438 games) + GuidePage tips + StatsCard 4 tables + fl_ir/fl_pk/fl_il flags wired', rc760_ok))
 
     # RC761: C-batch font-first smoke slice — debug-only FontSmoke page (--ps fontSmoke 1) renders 7 upcoming scripts in ArkUI Text styles + Canvas sans-serif strips; registered in main_pages; normal launch unaffected.
     rc761_fs = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'FontSmoke.ets'), encoding='utf-8').read()
@@ -2010,7 +2010,7 @@ def main():
     ))
     checks.append(('RC761 C-batch font-first smoke slice: debug-only pages/FontSmoke registered (main_pages) and reachable only via --ps fontSmoke 1 (EntryAbility + Index hook); renders 7 upcoming scripts (mr/th/bn/ta/te/gu/pa) in ArkUI Text/button/ellipsis styles + Canvas 17px & bold 20px sans-serif strips; normal launch unaffected', rc761_ok))
 
-    # RC762: C-batch part 1 — Marathi (mr, Devanagari) added: 32 languages registered; DICT 7180 rows gain mr column (31 stored locales); I18n tables/HowTo/card/flags wired.
+    # RC762: C-batch part 1 — Marathi (mr, Devanagari) added: 32 languages registered; DICT 7206 rows gain mr column (31 stored locales); I18n tables/HowTo/card/flags wired.
     rc762_i18n = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
     rc762_gi = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameI18n.ets'), encoding='utf-8').read()
     rc762_how = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameHowTo.ets'), encoding='utf-8').read()
@@ -2025,8 +2025,8 @@ def main():
         "  MR = 'mr'," in rc762_i18n and "{ code: Lang.MR, native: 'मराठी', zh: '马拉地语', flag: '🇮🇳' }," in rc762_i18n,
         "'fa', 'ur', 'he', 'mr']" in rc762_hyg and "'mr': re.compile(r'[\\u0900-\\u097f]')," in rc762_hyg and "'mr': re.compile(r'[\\u0900-\\u097f]')," in rc762_tit,
         rc762_i18n.count('"mr": "') >= 1449,
-        len(rc762_dict_rows) == 7180 and all('"mr": ' in ln for ln in rc762_dict_rows),
-        sum(1 for b in rc762_how_blocks if '\n    mr: [' in b) == 437 and '  mr?: string[];' in rc762_how,
+        len(rc762_dict_rows) == 7206 and all('"mr": ' in ln for ln in rc762_dict_rows),
+        sum(1 for b in rc762_how_blocks if '\n    mr: [' in b) == 438 and '  mr?: string[];' in rc762_how,
         "    } else if (lang === 'mr') {\n      arr = h.mr;\n    }" in rc762_guide,
         "if (code === 'mr') { return $r('app.media.fl_in'); }" in rc762_settings,
         "'mr':" in rc762_card,
@@ -2035,7 +2035,7 @@ def main():
         rc762_p = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', rc762_fn)
         rc762_b = io.open(rc762_p, 'rb').read() if os.path.exists(rc762_p) else b''
         rc762_ok = rc762_ok and len(rc762_b) == rc762_bytes and hashlib.sha256(rc762_b).hexdigest() == rc762_sha and rc762_b[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(rc762_b[16:20], 'big') == 96 and int.from_bytes(rc762_b[20:24], 'big') == 64
-    checks.append(('RC762 C-batch part1 Marathi (mr, Devanagari): 32 languages in Lang/LANGS; hygiene/titles SCRIPT_LANGS mr Devanagari; DICT 7180 rows full 31 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(437 games) + GuidePage tips + StatsCard 4 tables + fl_in flag wired', rc762_ok))
+    checks.append(('RC762 C-batch part1 Marathi (mr, Devanagari): 32 languages in Lang/LANGS; hygiene/titles SCRIPT_LANGS mr Devanagari; DICT 7206 rows full 31 stored locales; EXTRA/GAME_NAME/GAME_TAGLINE/HowTo(438 games) + GuidePage tips + StatsCard 4 tables + fl_in flag wired', rc762_ok))
 
     # RC763: display size slider (follow-system checkbox + thin-to-thick drag ramp), screen colour temperature presets,
     # reading modes (eye / green / parchment paper palettes via Skin helpers), 19 EXTRA UI keys x 30 locales.
@@ -2278,7 +2278,7 @@ def main():
     rc770_ok = all((
         "static readonly IDS: string[] = ['list', 'lanes', 'honeycomb', 'gravity'];" in rc770_hl and "AppStorage.get<string>('forcedHomeLayout')" in rc770_hl and "AppStorage.setOrCreate<number>('layoutRev', HomeLayout.rev() + 1);" in rc770_hl and 'static isField(id: string): boolean {' in rc770_hl,
         "static readonly IDS: string[] = ['follow', 'classic', 'sharp', 'pill', 'seal', 'jelly'];" in rc770_if and "if (c === 'follow') {" in rc770_if and "if (s === 'sharp' || s === 'pill' || s === 'seal') {" in rc770_if and 'static jellyRadii(size: number): number[] {' in rc770_if,
-        rc770_it.count("case '") == 437 and "static readonly FALLBACK: string = '#6466F1';" in rc770_it,
+        rc770_it.count("case '") == 438 and "static readonly FALLBACK: string = '#6466F1';" in rc770_it,
         'setup(count: number, trayW: number, trayH: number, tokenSize: number, jelly: boolean): void {' in rc770_tp and 'step(dtIn: number, gx: number, gy: number): void {' in rc770_tp and 'const push: number = ov * soft * 0.5;' in rc770_tp and 'const jt: number = -vt * stick * 0.5;' in rc770_tp and 'if (av > this.imp[i]) { this.imp[i] = av; }' in rc770_tp and 'export class LaneSource implements IDataSource {' in rc770_ls and 'onDataReloaded();' in rc770_ls,
         'export struct IconFace {' in rc770_face and "@Prop gid: string = '';" in rc770_face and '@Prop side: number = 56;' in rc770_face and 'if (!this.breathe) {' in rc770_face and 'if (this.isJelly()) {' in rc770_face and '.animation({ duration: 360, curve: curves.springMotion(0.26, 0.58) })' in rc770_face,
         "import { IconFace } from './IconFace';" in rc770_cm and 'IconFace({ gid: this.meta.id, side: 56 })' in rc770_cm,
@@ -2291,7 +2291,7 @@ def main():
         rc770_mod.count('"name": "ohos.permission.') == 3 and 'ohos.permission.ACCELEROMETER' not in rc770_mod and 'ohos.permission.GYROSCOPE' not in rc770_mod,
         rc770_extra_ok,
     ))
-    checks.append(('RC770 home layout modes x icon forms: HomeLayout IDS list/lanes/honeycomb/gravity + forcedHomeLayout + layoutRev; IconForm IDS follow/classic/sharp/pill/seal/jelly + follow->ShapeStyle + jellyRadii; IconTint 437 cases; TiltPhysics soft-disc step (push/jt/imp) + LaneSource IDataSource; IconFace gid/side (not id/size) + breathe timer gate + jelly branches + springMotion; Common GameCard->IconFace(gid,side); HomeFields HoneycombField/GravityField/TiltBody @Track id + builtKey (no key prop) + GRAVITY on/off + PanGesture + lightweight jelly token; GamesTab effLayout + 3 fields; SettingsTab homeLayoutPicker/iconFormPicker + pickLayout/pickIconForm + saveHomeLayout/saveIconForm; ProgressStore savers + reset keeps; EntryAbility --ps layout/iconForm/tilt + restore; module.json5 still exactly 3 permissions, none ACCELEROMETER/GYROSCOPE (GRAVITY permission-free); 13 new I18n keys x 30 langs', rc770_ok))
+    checks.append(('RC770 home layout modes x icon forms: HomeLayout IDS list/lanes/honeycomb/gravity + forcedHomeLayout + layoutRev; IconForm IDS follow/classic/sharp/pill/seal/jelly + follow->ShapeStyle + jellyRadii; IconTint 438 cases; TiltPhysics soft-disc step (push/jt/imp) + LaneSource IDataSource; IconFace gid/side (not id/size) + breathe timer gate + jelly branches + springMotion; Common GameCard->IconFace(gid,side); HomeFields HoneycombField/GravityField/TiltBody @Track id + builtKey (no key prop) + GRAVITY on/off + PanGesture + lightweight jelly token; GamesTab effLayout + 3 fields; SettingsTab homeLayoutPicker/iconFormPicker + pickLayout/pickIconForm + saveHomeLayout/saveIconForm; ProgressStore savers + reset keeps; EntryAbility --ps layout/iconForm/tilt + restore; module.json5 still exactly 3 permissions, none ACCELEROMETER/GYROSCOPE (GRAVITY permission-free); 13 new I18n keys x 30 langs', rc770_ok))
 
     # RC771: 奥森「只要可能放图片的地方，都要放噢~」——设置页卡片标题行 8 处 emoji → 豆包原创位图（6 新 + 2 复用）；首页/游戏卡片 🔥🎲🎛️🔍🏆 → 既有 ui_* 位图
     rc771_comp = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components')
@@ -2404,10 +2404,38 @@ def main():
         rc773_seen == 29 and rc773_assets_ok, rc774_seen == 14 and rc774_assets_ok and rc774_prov.get('count') == 14,
     ))
     checks.append(('RC773/RC774 24 solar-term easter eggs in season mode: TERM_MMDD 2024-2099 76y x 24 = 1824 entries generated with cnlunar and cross-checked against FEST_MMDD for li_chun/qingming/winter_solstice (76y, 0 mismatch); TERM_GIDS/NAMES/ART_GIDS (24 art gids); termFor/termArtFor/termRes; 43 bg_term_* PNGs SHA-locked to PROVENANCE (29 via rc767_festival + 14 via rc774_terms; 1024x1536); seasonModeRes priority festival > term art > season; layerOpacity term skips dusk-dim; RotateBgLayer effTermArt; all 24 terms now have art (RC774 adds 7 terms x light/dark = 14 bg_term PNGs)', rc773_ok))
+    # RC775: 新游戏 #439 苏拉卡尔塔棋 Surakarta（BOARD 45→46；438 款 / 32 语）— 原创规则引擎/三档 AI/提示与理由/自测 + 豆包原创图标 + 32 语名称·标语·HowTo·界面
+    rc775_ets = os.path.join(ROOT, 'entry', 'src', 'main', 'ets')
+    rc775_game = io.open(os.path.join(rc775_ets, 'games', 'GSurakarta.ets'), encoding='utf-8').read()
+    rc775_reg = io.open(os.path.join(rc775_ets, 'core', 'GameRegistry.ets'), encoding='utf-8').read()
+    rc775_icons = io.open(os.path.join(rc775_ets, 'core', 'GameIcons.ets'), encoding='utf-8').read()
+    rc775_tint = io.open(os.path.join(rc775_ets, 'core', 'IconTint.ets'), encoding='utf-8').read()
+    rc775_host = io.open(os.path.join(rc775_ets, 'pages', 'GameHost.ets'), encoding='utf-8').read()
+    rc775_i18n = io.open(os.path.join(rc775_ets, 'core', 'I18n.ets'), encoding='utf-8').read()
+    rc775_gi = io.open(os.path.join(rc775_ets, 'core', 'GameI18n.ets'), encoding='utf-8').read()
+    rc775_how = io.open(os.path.join(rc775_ets, 'core', 'GameHowTo.ets'), encoding='utf-8').read()
+    rc775_media = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media')
+    rc775_b = io.open(os.path.join(rc775_media, 'gico_surakarta.png'), 'rb').read() if os.path.exists(os.path.join(rc775_media, 'gico_surakarta.png')) else b''
+    rc775_prov_path = os.path.join(ROOT, 'assets', 'rc775_surakarta', 'PROVENANCE.json')
+    rc775_prov = json.load(io.open(rc775_prov_path, encoding='utf-8')) if os.path.exists(rc775_prov_path) else {}
+    rc775_icon_ok = len(rc775_b) == 164551 and hashlib.sha256(rc775_b).hexdigest() == '06b3e84e8a80c530777aec6c0aa67a77166700d5556b6cd9629ca81d17ca0bfe' and rc775_b[:8].hex() == '89504e470d0a1a0a' and rc775_b[16:24] == b'\x00\x00\x01\x00\x00\x00\x01\x00' and rc775_prov.get('count') == 2 and any(f.get('file') == 'gico_surakarta.png' and f.get('sha256') == '06b3e84e8a80c530777aec6c0aa67a77166700d5556b6cd9629ca81d17ca0bfe' and f.get('bytes') == 164551 for f in rc775_prov.get('files', []))
+    rc775_reg_ok = len(re.findall(r"id: '([a-z0-9_]+)'", rc775_reg)) == 438 and len(re.findall(r'category: GameCategory\.BOARD', rc775_reg)) == 46 and "id: 'surakarta', name: '苏拉卡尔塔棋', tagline: '绕角环滑行，吃光对手十二子！', category: GameCategory.BOARD" in rc775_reg and "enName: 'Surakarta', enTagline: 'Slide around the corner loops and capture all twelve!'" in rc775_reg
+    rc775_wire_ok = ("case 'surakarta': return $r('app.media.gico_surakarta');" in rc775_icons and "case 'surakarta': return '#34414C';" in rc775_tint and rc775_tint.count("case '") == 438 and "this.gameId === 'surakarta'" in rc775_host and "GSurakarta({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })" in rc775_host)
+    rc775_engine_ok = all(x in rc775_game for x in ['const SK_MAXPLY: number = 80;', 'const SK_S: number = 34;', 'function skLoopArrive(', 'function skLine(', 'function skCapturesFrom(', 'function skAllMoves(', 'function skChooseAi(', 'function skHint(', 'function skNoCapOutcome(', 'SURAKARTATEST ', 'LanRace.noteStart()', 'LanRace.noteDone()', 'skLoopArrive(ctx, li, 1 - side, 1);', 'skLoopArrive(ctx, li, 1 - side, -1);', 'return skIterDeep(board, who, 4, 1500);', 'return skIterDeep(board, who, 2, 800);'])
+    def rc775_row_langs(text, key):
+        m = re.search(r'^  "' + re.escape(key) + r'": \{(.*)\},?\s*$', text, re.M)
+        return len(re.findall(r'"[a-zA-Z-]+": ', m.group(1))) if m else -1
+    rc775_i18n_ok = rc775_row_langs(rc775_i18n, 'surakarta') == 31 and '蘇拉卡爾塔棋' in rc775_i18n
+    rc775_dkeys = ['你的回合', '对局结束', '你 {0} 子', '电脑 {0} 子', '提示 {0}/{1}', '点自己的棋子，再点高亮处。', '已选中，点高亮位置走一步或吃子。', '先点自己的棋子。', '这一步不能走。', '走了一步。', '绕环滑行，吃掉 1 子！', '电脑走了一步。', '电脑绕环吃掉了你的 1 子。', '提示：把这颗棋子走到绿圈处。', '提示：绕环滑行，吃掉红圈里的敌子！', '你吃光了电脑的棋子，获胜！', '无吃子终局：你的子更多，获胜！', '电脑吃光了你的棋子，你输了。', '无吃子终局：电脑的子更多，你输了。', '你无子可动，输了。', '电脑无子可动，你赢了！', '三次重复局面：和棋。', '无吃子终局，双方子数相同：和棋。', '为什么：这一手用角环滑行吃子，把双方子数变成 你 {0} 比 电脑 {1}；吃光对方就获胜。', '为什么：往后看 {0} 层，这步胜势最稳；走完你还剩 {1} 子、电脑还剩 {2} 子。', '苏拉卡尔塔棋', '绕角环滑行，吃光对手十二子！']
+    rc775_gi_ok = rc775_gi.count('  "苏拉卡尔塔棋": {') == 1 and all(rc775_row_langs(rc775_gi, k) == 31 for k in rc775_dkeys)
+    rc775_hb = rc775_how[rc775_how.find("\n  'surakarta': {"):] if "\n  'surakarta': {" in rc775_how else ''
+    rc775_hb = rc775_hb[:rc775_hb.find('\n  },') + 5] if '\n  },' in rc775_hb else ''
+    rc775_how_ok = len(re.findall(r"\n  '([a-z0-9_]+)': \{", rc775_how)) == 438 and len(re.findall(r'^    [a-z-]+: \[', rc775_hb, re.M)) == 31 and len(re.findall(r"^      '", rc775_hb, re.M)) == 124 and all(('\n    ' + x + ': [') in rc775_hb for x in ['zh', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr'])
+    checks.append(('RC775 new game #439 Surakarta 苏拉卡尔塔棋 (BOARD 45->46; 438 games / 32 languages): original ArkTS engine (8 corner loops = 4 corners x k1/k2, 16 tangent ports, skCapturesFrom tangent-entry loop-arc search with used-loop guard & start-dot-as-empty, king-step moves), 3 AI levels (easy 1-ply among top-3, normal depth 2, hard iterative deepening to depth 4 time-limited 1500ms), hint depth 2/3 with why reasons, scores 100/40/20 -5/hint floor 20, 3-fold + 80-ply no-capture rules, SURAKARTATEST 10 checks; gico_surakarta.png 256x256 RGBA 164,551 B sha256 06b3e84e... (Doubao 1024 source 2,065,987 B d8cefc87..., visual review OK; assets/rc775_surakarta/PROVENANCE.json); GAME_NAME/GAME_TAGLINE surakarta 31 langs; 27 new DICT rows x 31 langs (all 31 language columns present); HowTo 31 languages x 4 paragraphs; IconTint 438 cases; registry 438 / BOARD 46; GameHost wired; selfcheck counts 437->438', rc775_icon_ok and rc775_reg_ok and rc775_wire_ok and rc775_engine_ok and rc775_i18n_ok and rc775_gi_ok and rc775_how_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC774_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC775_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

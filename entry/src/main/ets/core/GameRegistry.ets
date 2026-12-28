@@ -496,6 +496,7 @@ export const GAMES: GameMeta[] = [
   { id: 'triad', name: '三合牌', tagline: '三张牌、四项属性：每项全同或全异！', category: GameCategory.LOGIC, icon: '🔺', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 10, tags: ['triad', 'cards', 'logic', 'pattern', 'set', 'puzzle', 'ai', 'hint', 'tap', 'solo', 'original'], enName: 'Triad', enTagline: 'Three cards, four traits — all same or all different in every one!' },
   { id: 'hidato', name: '连数蛇', tagline: '从 1 连到 25，每一步都相邻！', category: GameCategory.LOGIC, icon: '🐍', color: Palette.violet, difficulty: Difficulty.NORMAL, baseXp: 10, tags: ['hidato', 'logic', 'numbers', 'path', 'king', 'puzzle', 'solo', 'original', 'tap'], enName: 'Hidato', enTagline: 'Connect 1 to 25, every step adjacent!' },
   { id: 'bagh_chal', name: '虎羊棋', tagline: '四虎跳吃五羊，群羊围困猛虎！', category: GameCategory.BOARD, icon: '🐅', color: Palette.amber, difficulty: Difficulty.NORMAL, baseXp: 20, tags: ['baghchal', 'board', 'strategy', 'tigers', 'goats', 'asymmetry', 'ai', 'classic', '2p', 'tap'], enName: 'Bagh-Chal', enTagline: 'Four tigers jump to eat five goats; the herd surrounds the fierce tigers!' },
+  { id: 'surakarta', name: '苏拉卡尔塔棋', tagline: '绕角环滑行，吃光对手十二子！', category: GameCategory.BOARD, icon: '🌀', color: Palette.teal, difficulty: Difficulty.NORMAL, baseXp: 20, tags: ['surakarta', 'board', 'strategy', 'loops', 'capture', 'indonesia', 'abstract', 'ai', 'hint', 'tap', '2p'], enName: 'Surakarta', enTagline: 'Slide around the corner loops and capture all twelve!' },
 ];
 
 /** 难度系数 —— 影响一局获得的经验值 */

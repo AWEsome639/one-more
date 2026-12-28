@@ -1,0 +1,34 @@
+{
+ "round": 49,
+ "rc": "RC775",
+ "game": "#439 苏拉卡尔塔棋 Surakarta",
+ "icon": {
+  "file": "gico_surakarta.png",
+  "bytes": 164551,
+  "sha256": "06b3e84e8a80c530777aec6c0aa67a77166700d5556b6cd9629ca81d17ca0bfe",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#34414C",
+  "source": "icon_src_1024.png",
+  "sourceBytes": 2065987,
+  "sourceSha256": "d8cefc87c08146754f52fd606aea07e7bf7e28e18aeebf2fbea969b37ceb0d29",
+  "generator": "doubao-cli 2.40.2 (image generation), 1024x1024 source, rounded-corner mask r=224/1024, LANCZOS resize to 256",
+  "reviewed": "visual review OK: amber & indigo pieces on 6x6 board with two concentric corner loops, glowing arc capture trail, no text/letters/numbers/watermark/logo/third-party IP"
+ },
+ "files": [
+  {
+   "file": "gico_surakarta.png",
+   "bytes": 164551,
+   "sha256": "06b3e84e8a80c530777aec6c0aa67a77166700d5556b6cd9629ca81d17ca0bfe"
+  },
+  {
+   "file": "icon_src_1024.png",
+   "bytes": 2065987,
+   "sha256": "d8cefc87c08146754f52fd606aea07e7bf7e28e18aeebf2fbea969b37ceb0d29"
+  }
+ ],
+ "count": 2
+}

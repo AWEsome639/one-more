@@ -443,6 +443,7 @@ export class GameIcons {
       case 'triad': return $r('app.media.gico_triad');
       case 'hidato': return $r('app.media.gico_hidato');
       case 'bagh_chal': return $r('app.media.gico_bagh_chal');
+      case 'surakarta': return $r('app.media.gico_surakarta');
       default: return undefined;
     }
   }

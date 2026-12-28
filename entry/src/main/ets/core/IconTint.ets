@@ -2,7 +2,7 @@
  * RC770 · 图标形态 —— 每个游戏图标的底色表（图标形态底板 / 果冻本体用色）
  *
  * 来源：out/icon_tint_gen.py 从 resources/base/media/gico_<id>.png 环形采样（半径 0.40/0.44/0.47 × 72 方向，
- * 取 alpha>180 像素平均）得到，437 款全部有值；用途：非 classic 图标形态时在 PNG 之下铺一块「同色底板」，
+ * 取 alpha>180 像素平均）得到，438 款全部有值；用途：非 classic 图标形态时在 PNG 之下铺一块「同色底板」，
  * 让直角 / 胶囊 / 方印 / 果冻轮廓有底色承接（PNG 自身圆角透明处露出的是同色，不会出接缝或白边）。
  * 自动生成，勿手改。
  */
@@ -447,6 +447,7 @@ export class IconTint {
     case 'triad': return '#225483';
     case 'hidato': return '#364D72';
     case 'bagh_chal': return '#2F583A';
+    case 'surakarta': return '#34414C';
       default: return IconTint.FALLBACK;
     }
   }
