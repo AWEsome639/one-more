@@ -391,7 +391,7 @@ struct LanLobby {
       Text(this.status).fontSize(FontSize.xs).fontColor(this.theme().inkFaint)
       ForEach(this.rooms, (r: LanRoom) => {
         Row({ space: Space.md }) {
-          Text('📶').fontSize(FontSize.lg)
+          Image($r('app.media.ui_globe')).width(26).height(26).objectFit(ImageFit.Contain)
             .accessibilityLevel('no')
           Column({ space: 2 }) {
             Text(TG('{s} 的房间').replace('{s}', r.host)).fontSize(FontSize.sm)

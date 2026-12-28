@@ -118,7 +118,7 @@ struct StatsCard {
         Blank()
         if (Number(this.streak) > 0) {
           Row({ space: 2 }) {
-            Text('🔥').accessibilityLevel('no').fontSize(11)
+            Image($r('app.media.ui_flame')).width(12).height(12).objectFit(ImageFit.Contain).accessibilityLevel('no')
             Text(this.streak).fontSize(11).fontColor(Palette.warning).fontWeight(FontWeight.Bold)
           }
           }

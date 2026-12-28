@@ -85,6 +85,38 @@ for b in banned:
     if b in host:
         fails.append('顶栏又用回了字形：%s' % b)
 
+# ★ RC772：主界面残留 pictograph 清理（界面形状 ⬜ / GitHub 星标 ⭐ / 统计空态 🌱 / 联机房间行 📶 / 桌件 🔥）
+for res, label in (('ui_shape', '界面形状'), ('ui_star', 'GitHub 星标')):
+    if ('app.media.%s' % res) not in settings:
+        fails.append('SettingsTab 未引用 %s（%s 图标）' % (res, label))
+    if not os.path.exists(os.path.join(MEDIA, res + '.png')):
+        fails.append('缺资源 %s.png' % res)
+for glyph in ("Text('⬜')", "Text('⭐')"):
+    if glyph in settings:
+        fails.append('SettingsTab 又用回了字形：%s' % glyph)
+if 'app.media.ui_sprout' not in stats or not os.path.exists(os.path.join(MEDIA, 'ui_sprout.png')):
+    fails.append('StatsTab 空态未用 ui_sprout 位图或缺资源')
+if "Text('🌱')" in stats:
+    fails.append('StatsTab 空态又用回了字形：Text(🌱)')
+lanlobby = io.open(os.path.join(ETS, 'pages', 'LanLobby.ets'), encoding='utf-8').read()
+if 'app.media.ui_globe' not in lanlobby or os.path.exists(os.path.join(MEDIA, 'ui_globe.png')) is False:
+    fails.append('LanLobby 房间行未用 ui_globe 位图')
+if "Text('📶')" in lanlobby:
+    fails.append('LanLobby 又用回了字形：Text(📶)')
+stats_card = io.open(os.path.join(ETS, 'formwidget', 'pages', 'StatsCard.ets'), encoding='utf-8').read()
+if 'app.media.ui_flame' not in stats_card:
+    fails.append('StatsCard 桌件未用 ui_flame 位图')
+if "Text('🔥')" in stats_card:
+    fails.append('StatsCard 桌件又用回了字形：Text(🔥)')
+# ★ RC772b：StatsTab 动态图标参数（statCell/recentRow/sectionHeader/chip）与 g.icon 游戏图标全部走位图
+for needle, label in (("icon.indexOf('⏱') >= 0", '⏱→ui_clock'), ("icon === '🧩'", '🧩→ui_gamepad'), ("icon === '📈'", '📈→ui_trophy'), ("icon === '🎲'", '🎲→ui_dice'), ("icon === '🎮'", '🎮→ui_gamepad')):
+    if needle not in stats:
+        fails.append('StatsTab hasArt/chipArt 缺动态图标映射：%s' % label)
+for needle, label in (("return $r('app.media.ui_clock')", 'ui_clock'), ("return $r('app.media.ui_dice')", 'ui_dice'), ("Image(iconOf(it.meta.id))", 'rankRow 游戏图标'), ("Image(iconOf(g.id))", 'recentCard/litBadges 游戏图标')):
+    if needle not in stats:
+        fails.append('StatsTab 缺位图渲染：%s' % label)
+if "Text(icon + ' ' + this.t(titleZh, titleEn))" in stats:
+    fails.append('StatsTab sectionHeader 又用回了字形前缀')
 print('ICONIMG ' + ('PASS' if not fails else 'FAIL'))
 for f in fails:
     print('  ✗ ' + f)

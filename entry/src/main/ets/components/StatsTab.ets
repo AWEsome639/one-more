@@ -643,7 +643,8 @@ build() {
    */
     /** 统计页图标（豆包生图）：已知 emoji 一律换位图 */
   private hasArt(icon: string): boolean {
-    return icon === '🔥' || icon === '📅' || icon === '⭐' || icon === '🏆' || icon === '🎯' || icon === '🏅';
+    return icon === '🔥' || icon === '📅' || icon === '⭐' || icon === '🏆' || icon === '🎯' || icon === '🏅'
+      || icon.indexOf('⏱') >= 0 || icon === '🕐' || icon === '🧩' || icon === '📈' || icon === '🎲' || icon === '🎮';
   }
 
   private chipArt(icon: string): Resource {
@@ -653,6 +654,10 @@ build() {
     if (icon === '⭐') { return $r('app.media.ui_star'); }
     if (icon === '🎯') { return $r('app.media.ui_target'); }
     if (icon === '🏅') { return $r('app.media.ui_medal'); }
+    if (icon.indexOf('⏱') >= 0 || icon === '🕐') { return $r('app.media.ui_clock'); }
+    if (icon === '🧩' || icon === '🎮') { return $r('app.media.ui_gamepad'); }
+    if (icon === '📈') { return $r('app.media.ui_trophy'); }
+    if (icon === '🎲') { return $r('app.media.ui_dice'); }
     return $r('app.media.ui_medal');
 
   }
@@ -841,8 +846,13 @@ build() {
   recentRow(icon: string, labelZh: string, labelEn: string, value: string, accent: string) {
     Row({ space: Space.sm }) {
       Stack() {
-        Text(icon)
-          .fontSize(FontSize.sm)
+        if (this.hasArt(icon)) {
+          Image(this.chipArt(icon))
+            .width('100%').height('100%').objectFit(ImageFit.Cover).borderRadius(Radius.xs)
+        } else {
+          Text(icon)
+            .fontSize(FontSize.sm)
+        }
       }
       .width(ICON_SM)
       .height(ICON_SM)
@@ -897,8 +907,15 @@ build() {
   recentCard(g: GameMeta) {
     Column({ space: Space.xs }) {
       Stack() {
-        Text(g.icon)
-          .fontSize(FontSize.xxl)
+        if (iconOf(g.id) !== undefined) {
+          Image(iconOf(g.id))
+            .width(RECENT_BOX - 10).height(RECENT_BOX - 10)
+            .objectFit(ImageFit.Contain)
+            .draggable(false)
+        } else {
+          Text(g.icon)
+            .fontSize(FontSize.xxl)
+        }
       }
       .width(RECENT_BOX)
       .height(RECENT_BOX)
@@ -966,8 +983,15 @@ build() {
         .textAlign(TextAlign.Center)
 
       Stack() {
-        Text(it.meta.icon)
-          .fontSize(FontSize.xl)
+        if (iconOf(it.meta.id) !== undefined) {
+          Image(iconOf(it.meta.id))
+            .width(ICON_BOX - 4).height(ICON_BOX - 4)
+            .objectFit(ImageFit.Contain)
+            .draggable(false)
+        } else {
+          Text(it.meta.icon)
+            .fontSize(FontSize.xl)
+        }
       }
       .width(ICON_BOX)
       .height(ICON_BOX)
@@ -1027,8 +1051,12 @@ build() {
 
   @Builder
   sectionHeader(icon: string, titleZh: string, titleEn: string, rightZh: string, rightEn: string) {
-    Row() {
-      Text(icon + ' ' + this.t(titleZh, titleEn))
+    Row({ space: Space.xs }) {
+      if (this.hasArt(icon)) {
+        Image(this.chipArt(icon))
+          .width(20).height(20).objectFit(ImageFit.Contain).accessibilityLevel('no')
+      }
+      Text(this.t(titleZh, titleEn))
         .fontSize(FontSize.md)
         .fontWeight(FontWeight.Bold)
         .fontColor(Skin.inkColor(this.theme().ink))
@@ -1038,6 +1066,7 @@ build() {
         .fontColor(Skin.inkSoftColor(Skin.inkSoftColor(this.theme().inkFaint)))
     }
     .width('100%')
+    .alignItems(VerticalAlign.Center)
   }
 
   /** ── ⑤ 空状态：一局都没玩过 ── */
@@ -1279,7 +1308,11 @@ build() {
         Flex({ wrap: FlexWrap.Wrap }) {
           ForEach(this.litBadges(), (g: GameMeta) => {
             Row({ space: 4 }) {
-              Text(g.icon).fontSize(FontSize.sm)
+              if (iconOf(g.id) !== undefined) {
+                Image(iconOf(g.id)).width(16).height(16).objectFit(ImageFit.Contain).draggable(false)
+              } else {
+                Text(g.icon).fontSize(FontSize.sm)
+              }
               Text(displayName(g)).fontSize(FontSize.xxs).fontColor(Skin.inkColor(this.theme().ink))
             }
             .padding({ left: Space.tiny, right: Space.tiny, top: 4, bottom: 4 })
@@ -1459,9 +1492,9 @@ build() {
   @Builder
   emptyState() {
     Column({ space: Space.md }) {
-      Text('🌱')
+      Image($r('app.media.ui_sprout'))
         .accessibilityLevel('no')
-        .fontSize(FontSize.hero)
+        .width(56).height(56).objectFit(ImageFit.Contain)
       Text(TG('这里还空着'))
         .fontSize(FontSize.md)
         .fontWeight(FontWeight.Bold)

@@ -1,0 +1,35 @@
+{
+  "round": "RC772（第 40 轮）",
+  "title": "主界面残留 emoji 清理：2 枚豆包原创图标（界面形状 ui_shape / 空态小芽 ui_sprout）",
+  "requirement": "奥森 2026-12-28：「只要可能放图片的地方，都要放噢~」",
+  "generator": "Doubao CLI 2.40.2 (image generation)",
+  "style": "极简扁平 UI 线性图标：纯白圆头粗线，纯色深蓝灰底 #2E3548（ui_sprout 背景已归一为平色），1024×1024 源图 → Lanczos 缩到 384×384 PNG（RGB）",
+  "reviewedByLead": "逐张目视通过：ui_shape 圆角方+圆重叠、线条均匀；ui_sprout 两叶+茎+土丘，已把背景统一成 #2E3548（去掉生成图内部浅色方块）",
+  "count": 2,
+  "totalBytes": 37830,
+  "sourceArchive": "assets/rc772_uiicons/*_1024.png",
+  "files": [
+    {
+      "name": "ui_shape",
+      "use": "界面形状 Interface shape：圆角正方形轮廓 + 右下重叠圆形轮廓",
+      "source1024": "ui_shape_1024.png",
+      "sourceSha256": "13f02af3a751e2e09b5785a4e44857371412ddb6479fee83ae9ee9948c688dee",
+      "file": "ui_shape.png",
+      "bytes": 15125,
+      "sha256": "2358025d997441b97935a057397e7ae40e6ec3cc81ed7bda97c8bd4d2f9d2d98",
+      "dims": "384x384",
+      "sessionId": "38462504452891394"
+    },
+    {
+      "name": "ui_sprout",
+      "use": "统计空态「这里还空着」：一株小嫩芽（两片叶 + 短茎 + 小土丘）",
+      "source1024": "ui_sprout_1024.png",
+      "sourceSha256": "48215d06a8f937437a1e2eb4e880c72b6629624d670072fd9ce98d49860002ff",
+      "file": "ui_sprout.png",
+      "bytes": 22705,
+      "sha256": "1197497a7f5919747b5fe187f3d9f1a680e277dd3322b52d116672d3652137a6",
+      "dims": "384x384",
+      "sessionId": "38462572975662338"
+    }
+  ]
+}

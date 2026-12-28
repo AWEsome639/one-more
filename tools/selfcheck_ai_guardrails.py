@@ -2322,10 +2322,48 @@ def main():
     rc771_gt_ok = all(("app.media." + rc771_r) in rc771_gt for rc771_r in ['ui_flame', 'ui_dice', 'ui_gamepad', 'ui_search']) and all(("Text('" + rc771_e + "')") not in rc771_gt for rc771_e in ['🔥', '🎲', '🎛️', '🔍'])
     rc771_cm_ok = all(("app.media." + rc771_r) in rc771_cm for rc771_r in ['ui_trophy', 'ui_flame']) and all(("Text('" + rc771_e + "')") not in rc771_cm for rc771_e in ['🔥', '🏆'])
     checks.append(('RC771 images everywhere possible: 6 Doubao-original settings card icons (ui_display/ui_thermo/ui_book/ui_picture/ui_layout/ui_jelly, 384x384 PNG with exact sha256 + provenance) + reuse ui_palette/ui_robot for accent/AI cards; SettingsTab 7 setArt Image headers + AiDiagCard ui_robot (no header emoji glyphs); GamesTab flame/dice/gamepad/search -> ui_* Image; Common trophy/flame -> ui_* Image', all((rc771_assets_ok, rc771_st_ok, rc771_gt_ok, rc771_cm_ok))))
+    # RC772: 主界面残留 pictograph 清理——界面形状 ⬜→ui_shape（新）、GitHub 星标 ⭐→ui_star、统计空态 🌱→ui_sprout（新）、LanLobby 📶→ui_globe、桌件 StatsCard 🔥→ui_flame
+    rc772_media = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media')
+    rc772_prov_path = os.path.join(ROOT, 'assets', 'rc772_uiicons', 'PROVENANCE.json')
+    rc772_prov = json.load(io.open(rc772_prov_path, encoding='utf-8')) if os.path.exists(rc772_prov_path) else {}
+    rc772_expected = [
+        ('ui_shape.png', 15125, '2358025d997441b97935a057397e7ae40e6ec3cc81ed7bda97c8bd4d2f9d2d98'),
+        ('ui_sprout.png', 22705, '1197497a7f5919747b5fe187f3d9f1a680e277dd3322b52d116672d3652137a6'),
+    ]
+    rc772_assets_ok = rc772_prov.get('count') == 2 and len(rc772_prov.get('files', [])) == 2
+    for rc772_fn, rc772_bytes, rc772_sha in rc772_expected:
+        rc772_b = io.open(os.path.join(rc772_media, rc772_fn), 'rb').read() if os.path.exists(os.path.join(rc772_media, rc772_fn)) else b''
+        rc772_assets_ok = rc772_assets_ok and len(rc772_b) == rc772_bytes and hashlib.sha256(rc772_b).hexdigest() == rc772_sha and rc772_b[:8].hex() == '89504e470d0a1a0a' and rc772_b[16:24] == b'\x00\x00\x01\x80\x00\x00\x01\x80'
+        rc772_assets_ok = rc772_assets_ok and any(f.get('file') == rc772_fn and f.get('sha256') == rc772_sha for f in rc772_prov.get('files', []))
+    rc772_comp = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components')
+    rc772_st = io.open(os.path.join(rc772_comp, 'SettingsTab.ets'), encoding='utf-8').read()
+    rc772_stats = io.open(os.path.join(rc772_comp, 'StatsTab.ets'), encoding='utf-8').read()
+    rc772_lan = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'pages', 'LanLobby.ets'), encoding='utf-8').read()
+    rc772_card = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'formwidget', 'pages', 'StatsCard.ets'), encoding='utf-8').read()
+    rc772_wire_ok = all((
+        "Image(this.setArt('⬜'))" in rc772_st,
+        "if (icon.indexOf('⬜') >= 0) { return $r('app.media.ui_shape'); }" in rc772_st,
+        "Text('⬜')" not in rc772_st,
+        "Text('⭐')" not in rc772_st,
+        "Image($r('app.media.ui_star')).width(IconSize.of(FontSize.lg))" in rc772_st,
+        "Image($r('app.media.ui_sprout'))" in rc772_stats and "Text('🌱')" not in rc772_stats,
+        "Image($r('app.media.ui_globe'))" in rc772_lan and "Text('📶')" not in rc772_lan,
+        "Image($r('app.media.ui_flame'))" in rc772_card and "Text('🔥')" not in rc772_card,
+    ))
+    rc772_stats_dyn_ok = all((
+        "icon.indexOf('⏱') >= 0 || icon === '🕐' || icon === '🧩' || icon === '📈' || icon === '🎲' || icon === '🎮'" in rc772_stats,
+        "return $r('app.media.ui_clock')" in rc772_stats,
+        "if (icon === '🧩' || icon === '🎮') { return $r('app.media.ui_gamepad'); }" in rc772_stats,
+        "if (icon === '📈') { return $r('app.media.ui_trophy'); }" in rc772_stats,
+        "if (icon === '🎲') { return $r('app.media.ui_dice'); }" in rc772_stats,
+        "Image(iconOf(it.meta.id))" in rc772_stats and "Image(iconOf(g.id))" in rc772_stats,
+        "Text(icon + ' ' + this.t(titleZh, titleEn))" not in rc772_stats,
+    ))
+    checks.append(('RC772 pictograph sweep on main surfaces: ui_shape + ui_sprout Doubao originals (exact bytes/sha256/384 header/provenance); SettingsTab shape header -> Image(this.setArt(⬜)) + starCard -> ui_star; StatsTab empty state -> ui_sprout; LanLobby room -> ui_globe; StatsCard widget -> ui_flame; StatsTab dynamic icon args (⏱→ui_clock, 🧩/🎮→ui_gamepad, 📈→ui_trophy, 🎲→ui_dice) + recent/rank/badges g.icon → gico Image; all banned glyphs absent', all((rc772_assets_ok, rc772_wire_ok, rc772_stats_dyn_ok))))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC771_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC772_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

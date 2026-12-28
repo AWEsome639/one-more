@@ -219,6 +219,7 @@ export struct SettingsTab {
     if (icon.indexOf('🖼') >= 0) { return $r('app.media.ui_picture'); }
     if (icon.indexOf('🧩') >= 0) { return $r('app.media.ui_layout'); }
     if (icon.indexOf('🍮') >= 0) { return $r('app.media.ui_jelly'); }
+    if (icon.indexOf('⬜') >= 0) { return $r('app.media.ui_shape'); }
     return $r('app.media.ui_medal');
   }
 
@@ -675,7 +676,7 @@ export struct SettingsTab {
   starCard() {
     Column({ space: Space.xs }) {
       Row({ space: Space.sm }) {
-        Text('⭐').fontSize(FontSize.lg).width(IconSize.of(FontSize.lg)).height(IconSize.of(FontSize.lg)).textAlign(TextAlign.Center)
+        Image($r('app.media.ui_star')).width(IconSize.of(FontSize.lg)).height(IconSize.of(FontSize.lg)).objectFit(ImageFit.Contain)
           .accessibilityLevel('no')
         Column({ space: 2 }) {
           Text(this.t('在 GitHub 上标星', 'Star it on GitHub'))
@@ -2505,11 +2506,11 @@ build() {
   shapePicker() {
     Column({ space: Space.sm }) {
       Row({ space: Space.sm }) {
-        Text('⬜')
+        Image(this.setArt('⬜'))
           .accessibilityLevel('no')
-          .fontSize(FontSize.xl)
           .width(Space.xxl)
-          .textAlign(TextAlign.Center)
+          .height(Space.xxl)
+          .objectFit(ImageFit.Contain)
         Column({ space: 2 }) {
           Text(this.t('界面形状', 'Interface shape'))
             .fontSize(FontSize.md).fontWeight(FontWeight.Medium).fontColor(Skin.inkColor(this.theme().ink))
