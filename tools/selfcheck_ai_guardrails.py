@@ -2257,10 +2257,46 @@ def main():
         rc768_assets_ok,
     ))
     checks.append(('RC768/RC769 festival/solar-term artwork inside season mode: 2024-2099 table (76y x 10 slots = 760 mmdd + separate FEST_LABA 76 keys because laba occurs twice or zero times in some solar years; exact list locks; same-day priority 除夕/春节 before 立春); RotateBg festivalFor/festivalRes/seasonModeRes; li_chun dark falls back to spring dark seasonal; layerOpacity festival param disables dusk-dim on festival art; RotateBgLayer forcedBgDate/effYmd/effFestival; EntryAbility --ps bgDate; 19 PNGs 1024x1536 SHA-locked bg_fest_* (li_chun light only)', rc768_ok))
+    # RC770: home layout modes (list/lanes/honeycomb/gravity) x icon forms (follow/classic/sharp/pill/seal/jelly) + Settings cards + --ps layout/iconForm/tilt
+    rc770_core = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core')
+    rc770_comp = os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'components')
+    rc770_hl = io.open(os.path.join(rc770_core, 'HomeLayout.ets'), encoding='utf-8').read()
+    rc770_if = io.open(os.path.join(rc770_core, 'IconForm.ets'), encoding='utf-8').read()
+    rc770_it = io.open(os.path.join(rc770_core, 'IconTint.ets'), encoding='utf-8').read()
+    rc770_tp = io.open(os.path.join(rc770_core, 'TiltPhysics.ets'), encoding='utf-8').read()
+    rc770_ls = io.open(os.path.join(rc770_core, 'LaneSource.ets'), encoding='utf-8').read()
+    rc770_face = io.open(os.path.join(rc770_comp, 'IconFace.ets'), encoding='utf-8').read()
+    rc770_hf = io.open(os.path.join(rc770_comp, 'HomeFields.ets'), encoding='utf-8').read()
+    rc770_cm = io.open(os.path.join(rc770_comp, 'Common.ets'), encoding='utf-8').read()
+    rc770_mod = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'module.json5'), encoding='utf-8').read()
+    rc770_keys = ['首页布局', '游戏怎么排，你说了算', '竖列', '横列', '蜂窝', '陀螺仪', '图标形态', '图标也能果冻 Q 弹、贴合在一起', '跟随界面形状', '果冻 Q 弹', '倾斜手机，图标滚向低处', '拖动找游戏，点图标开局', '左右滑动，点卡片开局']
+    rc770_langs = rc764_langs
+    rc770_extra_ok = True
+    for rc770_k in rc770_keys:
+        rc770_line = next((ln for ln in rc764_i18n_lines if ln.startswith('  "' + rc770_k + '": {')), '')
+        rc770_extra_ok = rc770_extra_ok and bool(rc770_line) and all(('"' + rc770_l + '":') in rc770_line for rc770_l in rc770_langs)
+    rc770_ok = all((
+        "static readonly IDS: string[] = ['list', 'lanes', 'honeycomb', 'gravity'];" in rc770_hl and "AppStorage.get<string>('forcedHomeLayout')" in rc770_hl and "AppStorage.setOrCreate<number>('layoutRev', HomeLayout.rev() + 1);" in rc770_hl and 'static isField(id: string): boolean {' in rc770_hl,
+        "static readonly IDS: string[] = ['follow', 'classic', 'sharp', 'pill', 'seal', 'jelly'];" in rc770_if and "if (c === 'follow') {" in rc770_if and "if (s === 'sharp' || s === 'pill' || s === 'seal') {" in rc770_if and 'static jellyRadii(size: number): number[] {' in rc770_if,
+        rc770_it.count("case '") == 437 and "static readonly FALLBACK: string = '#6466F1';" in rc770_it,
+        'setup(count: number, trayW: number, trayH: number, tokenSize: number, jelly: boolean): void {' in rc770_tp and 'step(dtIn: number, gx: number, gy: number): void {' in rc770_tp and 'const push: number = ov * soft * 0.5;' in rc770_tp and 'const jt: number = -vt * stick * 0.5;' in rc770_tp and 'if (av > this.imp[i]) { this.imp[i] = av; }' in rc770_tp and 'export class LaneSource implements IDataSource {' in rc770_ls and 'onDataReloaded();' in rc770_ls,
+        'export struct IconFace {' in rc770_face and "@Prop gid: string = '';" in rc770_face and '@Prop side: number = 56;' in rc770_face and 'if (!this.breathe) {' in rc770_face and 'if (this.isJelly()) {' in rc770_face and '.animation({ duration: 360, curve: curves.springMotion(0.26, 0.58) })' in rc770_face,
+        "import { IconFace } from './IconFace';" in rc770_cm and 'IconFace({ gid: this.meta.id, side: 56 })' in rc770_cm,
+        'export struct HoneycombField' in rc770_hf and 'export struct GravityField' in rc770_hf and '@Observed\nexport class TiltBody {' in rc770_hf and "@Track id: string = '';" in rc770_hf and "private builtKey: string = '';" in rc770_hf and 'private key: string' not in rc770_hf.split('export struct GravityField')[1],
+        'sensor.on(sensor.SensorId.GRAVITY,' in rc770_hf and 'sensor.off(sensor.SensorId.GRAVITY);' in rc770_hf and 'PanGesture({ fingers: 1, direction: PanDirection.All, distance: 4 })' in rc770_hf and 'IconFace({ gid: this.body.id, side: this.side, breathe: false })' in rc770_hf and 'TiltToken({ body: b, side: this.tokenSize, jelly: this.jellyOn, onOpen: this.onOpen })' in rc770_hf and 'if (this.jelly) {' in rc770_hf,
+        'lanesField() {' in rc764_gt and 'honeycombField() {' in rc764_gt and 'gravityField() {' in rc764_gt and 'private effLayout(): string {' in rc764_gt and "else if (this.effLayout() === 'gravity') {" in rc764_gt,
+        'homeLayoutPicker() {' in rc764_st and 'iconFormPicker() {' in rc764_st and 'private pickLayout(id: string): void {' in rc764_st and 'private pickIconForm(id: string): void {' in rc764_st and 'HomeLayout.set(id);' in rc764_st and 'IconForm.set(id);' in rc764_st and 'ProgressStore.saveHomeLayout(id);' in rc764_st and 'ProgressStore.saveIconForm(id);' in rc764_st and 'const LAYOUT_OPTS: LayoutCfg[] = [' in rc764_st and 'const ICON_FORM_OPTS: ShapeCfg[] = [' in rc764_st,
+        'static saveHomeLayout(v: string): void {' in rc764_ps and 'static saveIconForm(v: string): void {' in rc764_ps and "keepHomeLayout = (pr.getSync('homeLayout', '') as string) ?? '';" in rc764_ps and "if (keepIconForm.length > 0) { pr.putSync('iconForm', keepIconForm); }" in rc764_ps,
+        "const hly: string = ((want.parameters ?? {}) as Record<string, Object>)['layout'] as string;" in rc764_ea and "AppStorage.setOrCreate<string>('forcedHomeLayout', hly);" in rc764_ea and "AppStorage.setOrCreate<string>('forcedIconForm', ifm);" in rc764_ea and "AppStorage.setOrCreate<string>('forcedTilt', tlt);" in rc764_ea and "AppStorage.setOrCreate<string>('homeLayout', HomeLayout.normalize(hly));" in rc764_ea and "AppStorage.setOrCreate<string>('iconForm', IconForm.normalize(ifm));" in rc764_ea,
+        rc770_mod.count('"name": "ohos.permission.') == 3 and 'ohos.permission.ACCELEROMETER' not in rc770_mod and 'ohos.permission.GYROSCOPE' not in rc770_mod,
+        rc770_extra_ok,
+    ))
+    checks.append(('RC770 home layout modes x icon forms: HomeLayout IDS list/lanes/honeycomb/gravity + forcedHomeLayout + layoutRev; IconForm IDS follow/classic/sharp/pill/seal/jelly + follow->ShapeStyle + jellyRadii; IconTint 437 cases; TiltPhysics soft-disc step (push/jt/imp) + LaneSource IDataSource; IconFace gid/side (not id/size) + breathe timer gate + jelly branches + springMotion; Common GameCard->IconFace(gid,side); HomeFields HoneycombField/GravityField/TiltBody @Track id + builtKey (no key prop) + GRAVITY on/off + PanGesture + lightweight jelly token; GamesTab effLayout + 3 fields; SettingsTab homeLayoutPicker/iconFormPicker + pickLayout/pickIconForm + saveHomeLayout/saveIconForm; ProgressStore savers + reset keeps; EntryAbility --ps layout/iconForm/tilt + restore; module.json5 still exactly 3 permissions, none ACCELEROMETER/GYROSCOPE (GRAVITY permission-free); 13 new I18n keys x 30 langs', rc770_ok))
+
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC769_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC770_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
