@@ -2382,26 +2382,32 @@ def main():
         if rc773_media:
             rc773_seen += 1; pth = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', rc773_media); bb = io.open(pth, 'rb').read() if os.path.exists(pth) else b''
             rc773_assets_ok = rc773_assets_ok and len(bb) == f['bytes'] and hashlib.sha256(bb).hexdigest() == f['sha256'] and bb[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(bb[16:20], 'big') == 1024 and int.from_bytes(bb[20:24], 'big') == 1536
+    rc774_assets_ok = True; rc774_seen = 0
+    rc774_prov_path = os.path.join(ROOT, 'assets', 'rc774_terms', 'PROVENANCE.json')
+    rc774_prov = json.load(io.open(rc774_prov_path, encoding='utf-8')) if os.path.exists(rc774_prov_path) else {}
+    for f in rc774_prov.get('files', []):
+        rc774_seen += 1; pth = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media', f['file']); bb = io.open(pth, 'rb').read() if os.path.exists(pth) else b''
+        rc774_assets_ok = rc774_assets_ok and len(bb) == f['bytes'] and hashlib.sha256(bb).hexdigest() == f['sha256'] and bb[:8].hex() == '89504e470d0a1a0a' and int.from_bytes(bb[16:20], 'big') == 1024 and int.from_bytes(bb[20:24], 'big') == 1536
     rc773_ok = all((
         'static readonly TERM_START: number = 2024;' in rc773_rb and 'static readonly TERM_YEARS: number = 76;' in rc773_rb and 'static readonly TERM_SLOTS: number = 24;' in rc773_rb,
         "static readonly TERM_GIDS: string[] = ['xiao_han', 'da_han', 'li_chun', 'yu_shui', 'jing_zhe', 'chun_fen', 'qingming', 'gu_yu', 'li_xia', 'xiao_man', 'mang_zhong', 'xia_zhi', 'xiao_shu', 'da_shu', 'li_qiu', 'chu_shu', 'bai_lu', 'qiu_fen', 'han_lu', 'shuang_jiang', 'li_dong', 'xiao_xue', 'da_xue', 'winter_solstice'];" in rc773_rb,
         "static readonly TERM_NAMES: string[] = ['小寒', '大寒', '立春', '雨水', '惊蛰', '春分', '清明', '谷雨', '立夏', '小满', '芒种', '夏至', '小暑', '大暑', '立秋', '处暑', '白露', '秋分', '寒露', '霜降', '立冬', '小雪', '大雪', '冬至'];" in rc773_rb,
-        "static readonly TERM_ART_GIDS: string[] = ['li_chun', 'yu_shui', 'jing_zhe', 'chun_fen', 'qingming', 'gu_yu', 'li_xia', 'xiao_man', 'mang_zhong', 'xia_zhi', 'xiao_shu', 'li_qiu', 'chu_shu', 'bai_lu', 'han_lu', 'shuang_jiang', 'winter_solstice'];" in rc773_rb,
+        "static readonly TERM_ART_GIDS: string[] = ['xiao_han', 'da_han', 'li_chun', 'yu_shui', 'jing_zhe', 'chun_fen', 'qingming', 'gu_yu', 'li_xia', 'xiao_man', 'mang_zhong', 'xia_zhi', 'xiao_shu', 'da_shu', 'li_qiu', 'chu_shu', 'bai_lu', 'qiu_fen', 'han_lu', 'shuang_jiang', 'li_dong', 'xiao_xue', 'da_xue', 'winter_solstice'];" in rc773_rb,
         len(rc773_table) == 1824 and rc773_xcheck and rc773_rows[0] == rc773_expected_2024 and rc773_rows[2] == rc773_expected_2026 and rc773_rows[75] == rc773_expected_2099,
         'static termFor(year: number, month: number, day: number): string {' in rc773_rb and 'static termArtFor(year: number, month: number, day: number): string {' in rc773_rb and 'static termRes(gid: string, tone: string): Resource {' in rc773_rb,
         'if (RotateBg.TERM_MMDD[base + i] === md) { return RotateBg.TERM_GIDS[i]; }' in rc773_rb and 'if (gid.length > 0 && RotateBg.TERM_ART_GIDS.indexOf(gid) >= 0) { return gid; }' in rc773_rb,
         'const tgid: string = RotateBg.termArtFor(year, month, day);' in rc773_rb and 'return RotateBg.termRes(tgid, tone);' in rc773_rb,
         "if (gid === 'li_chun') {" in rc773_rb and "if (t === 'dark') { return $r('app.media.bg_term_li_chun_dark'); }" in rc773_rb and "return $r('app.media.bg_fest_li_chun_light');" in rc773_rb,
-        all(("$r('app.media.bg_term_" + x + "')") in rc773_rb for x in [g + '_' + t for g in ('yu_shui','jing_zhe','chun_fen','gu_yu','li_xia','xiao_man','mang_zhong','xia_zhi','xiao_shu','li_qiu','chu_shu','bai_lu','han_lu','shuang_jiang') for t in ('light','dark')]),
+        all(("$r('app.media.bg_term_" + x + "')") in rc773_rb for x in [g + '_' + t for g in ('yu_shui','jing_zhe','chun_fen','gu_yu','li_xia','xiao_man','mang_zhong','xia_zhi','xiao_shu','da_shu','li_qiu','chu_shu','bai_lu','qiu_fen','han_lu','shuang_jiang','li_dong','xiao_xue','da_xue','xiao_han','da_han') for t in ('light','dark')]),
         all(("$r('app.media.bg_fest_" + x + "')") in rc773_rb for x in ['qingming_light','qingming_dark','winter_solstice_light','winter_solstice_dark','li_chun_light']),
         'if (!dark && mode === \'season\' && festival.length === 0 && term.length === 0) {' in rc773_rb and 'private effTermArt(): string {' in rc773_layer and 'RotateBg.termArtFor(ymd[0], ymd[1], ymd[2])' in rc773_layer and 'this.effFestival(), this.effTermArt())' in rc773_layer,
-        rc773_seen == 29 and rc773_assets_ok,
+        rc773_seen == 29 and rc773_assets_ok, rc774_seen == 14 and rc774_assets_ok and rc774_prov.get('count') == 14,
     ))
-    checks.append(('RC773 24 solar-term easter eggs in season mode: TERM_MMDD 2024-2099 76y x 24 = 1824 entries generated with cnlunar and cross-checked against FEST_MMDD for li_chun/qingming/winter_solstice (76y, 0 mismatch); TERM_GIDS/NAMES/ART_GIDS (17 art gids); termFor/termArtFor/termRes; 29 top-up bg_term_* PNGs SHA-locked to PROVENANCE (1024x1536); seasonModeRes priority festival > term art > season; layerOpacity term skips dusk-dim; RotateBgLayer effTermArt; 7 terms without art fall back to seasonal photo', rc773_ok))
+    checks.append(('RC773/RC774 24 solar-term easter eggs in season mode: TERM_MMDD 2024-2099 76y x 24 = 1824 entries generated with cnlunar and cross-checked against FEST_MMDD for li_chun/qingming/winter_solstice (76y, 0 mismatch); TERM_GIDS/NAMES/ART_GIDS (24 art gids); termFor/termArtFor/termRes; 43 bg_term_* PNGs SHA-locked to PROVENANCE (29 via rc767_festival + 14 via rc774_terms; 1024x1536); seasonModeRes priority festival > term art > season; layerOpacity term skips dusk-dim; RotateBgLayer effTermArt; all 24 terms now have art (RC774 adds 7 terms x light/dark = 14 bg_term PNGs)', rc773_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC773_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC774_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 

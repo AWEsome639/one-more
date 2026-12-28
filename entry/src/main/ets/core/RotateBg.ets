@@ -474,15 +474,15 @@ export class RotateBg {
   // ───────── RC773：24 节气彩蛋 —— 四季风物档在节气当日展示原创节气图（2024–2099 日期表：24 槽×76 年） ─────────
   // 节气原画池：RC768 的 19 张节令图 + RC770 预备补跑的 29 张（立春墨韵 + 14 节气×浅彩/墨韵）= 现有 17 个节气有图：
   // 立春/清明/冬至（节庆表优先，图沿用 bg_fest_*）+ 雨水/惊蛰/春分/谷雨/立夏/小满/芒种/夏至/小暑/立秋/处暑/白露/寒露/霜降；
-  // 其余 7 个节气（大暑/秋分/立冬/小雪/大雪/小寒/大寒）暂无原画 → 当日回退当季四季图（待补图后加入 TERM_ART_GIDS 与 termRes 即可）。
+  // RC774：补跑的大暑/秋分/立冬/小雪/大雪/小寒/大寒 × 浅彩/墨韵 14 张入库后，24 个节气全部有原画（TERM_ART_GIDS 24 项）。
   static readonly TERM_START: number = 2024;
   static readonly TERM_YEARS: number = 76;
   static readonly TERM_SLOTS: number = 24;
   /** 24 节气（按年顺序，从小寒起）→ 素材池 gid / 中文名 */
   static readonly TERM_GIDS: string[] = ['xiao_han', 'da_han', 'li_chun', 'yu_shui', 'jing_zhe', 'chun_fen', 'qingming', 'gu_yu', 'li_xia', 'xiao_man', 'mang_zhong', 'xia_zhi', 'xiao_shu', 'da_shu', 'li_qiu', 'chu_shu', 'bai_lu', 'qiu_fen', 'han_lu', 'shuang_jiang', 'li_dong', 'xiao_xue', 'da_xue', 'winter_solstice'];
   static readonly TERM_NAMES: string[] = ['小寒', '大寒', '立春', '雨水', '惊蛰', '春分', '清明', '谷雨', '立夏', '小满', '芒种', '夏至', '小暑', '大暑', '立秋', '处暑', '白露', '秋分', '寒露', '霜降', '立冬', '小雪', '大雪', '冬至'];
-  /** 有原画的 17 个节气 gid（含复用节庆图的立春/清明/冬至；立春浅彩复用 bg_fest_li_chun_light，墨韵为补跑的 bg_term_li_chun_dark） */
-  static readonly TERM_ART_GIDS: string[] = ['li_chun', 'yu_shui', 'jing_zhe', 'chun_fen', 'qingming', 'gu_yu', 'li_xia', 'xiao_man', 'mang_zhong', 'xia_zhi', 'xiao_shu', 'li_qiu', 'chu_shu', 'bai_lu', 'han_lu', 'shuang_jiang', 'winter_solstice'];
+  /** RC774：24 个节气全部有原画（含复用节庆图的立春/清明/冬至；立春浅彩复用 bg_fest_li_chun_light，墨韵 bg_term_li_chun_dark；大暑/秋分/立冬/小雪/大雪/小寒/大寒为 RC774 补跑 14 张 bg_term_*） */
+  static readonly TERM_ART_GIDS: string[] = ['xiao_han', 'da_han', 'li_chun', 'yu_shui', 'jing_zhe', 'chun_fen', 'qingming', 'gu_yu', 'li_xia', 'xiao_man', 'mang_zhong', 'xia_zhi', 'xiao_shu', 'da_shu', 'li_qiu', 'chu_shu', 'bai_lu', 'qiu_fen', 'han_lu', 'shuang_jiang', 'li_dong', 'xiao_xue', 'da_xue', 'winter_solstice'];
   /** 2024–2099 全部 24 节气公历日期表（month*100+day），按年×24 槽位展平共 1824 项；由 cnlunar（todaySolarTerms 逐日扫描）生成，
    *  并与 RC769 FEST_MMDD 的立春(槽3)/清明(槽4)/冬至(槽9) 76 年逐项核对 0 不一致；2026 核对：立春204 雨水218 惊蛰305 春分320 清明405 谷雨420 立夏505 小满521 芒种605 夏至621 小暑707 大暑723 立秋807 处暑823 白露907 秋分923 寒露1008 霜降1023 立冬1107 小雪1122 大雪1207 冬至1222 */
   static readonly TERM_MMDD: number[] = [
@@ -583,7 +583,7 @@ export class RotateBg {
     return '';
   }
 
-  /** RC773：节气原画资源 —— 15 个节气 × 浅彩/墨韵；立春浅彩沿用 bg_fest_li_chun_light、墨韵 bg_term_li_chun_dark；清明/冬至沿用 bg_fest_*；其余 14 个节气用 RC770 预备补跑的 bg_term_<gid>_<tone>（共 29 张） */
+  /** RC773/RC774：节气原画资源 —— 24 个节气全部有原画；立春浅彩沿用 bg_fest_li_chun_light、墨韵 bg_term_li_chun_dark；清明/冬至沿用 bg_fest_*；其余 21 个节气用 bg_term_<gid>_<tone>（RC773：14 节气 28 张 + RC774：7 节气 14 张 + 立春墨韵 1 张 = 43 张 bg_term_*） */
   static termRes(gid: string, tone: string): Resource {
     const t: string = tone === 'dark' ? 'dark' : 'light';
     if (gid === 'li_chun') {
@@ -619,6 +619,20 @@ export class RotateBg {
     if (key === 'han_lu_dark') { return $r('app.media.bg_term_han_lu_dark'); }
     if (key === 'shuang_jiang_light') { return $r('app.media.bg_term_shuang_jiang_light'); }
     if (key === 'shuang_jiang_dark') { return $r('app.media.bg_term_shuang_jiang_dark'); }
+    if (key === 'da_shu_light') { return $r('app.media.bg_term_da_shu_light'); }
+    if (key === 'da_shu_dark') { return $r('app.media.bg_term_da_shu_dark'); }
+    if (key === 'qiu_fen_light') { return $r('app.media.bg_term_qiu_fen_light'); }
+    if (key === 'qiu_fen_dark') { return $r('app.media.bg_term_qiu_fen_dark'); }
+    if (key === 'li_dong_light') { return $r('app.media.bg_term_li_dong_light'); }
+    if (key === 'li_dong_dark') { return $r('app.media.bg_term_li_dong_dark'); }
+    if (key === 'xiao_xue_light') { return $r('app.media.bg_term_xiao_xue_light'); }
+    if (key === 'xiao_xue_dark') { return $r('app.media.bg_term_xiao_xue_dark'); }
+    if (key === 'da_xue_light') { return $r('app.media.bg_term_da_xue_light'); }
+    if (key === 'da_xue_dark') { return $r('app.media.bg_term_da_xue_dark'); }
+    if (key === 'xiao_han_light') { return $r('app.media.bg_term_xiao_han_light'); }
+    if (key === 'xiao_han_dark') { return $r('app.media.bg_term_xiao_han_dark'); }
+    if (key === 'da_han_light') { return $r('app.media.bg_term_da_han_light'); }
+    if (key === 'da_han_dark') { return $r('app.media.bg_term_da_han_dark'); }
     if (key === 'qingming_light') { return $r('app.media.bg_fest_qingming_light'); }
     if (key === 'qingming_dark') { return $r('app.media.bg_fest_qingming_dark'); }
     if (key === 'winter_solstice_light') { return $r('app.media.bg_fest_winter_solstice_light'); }

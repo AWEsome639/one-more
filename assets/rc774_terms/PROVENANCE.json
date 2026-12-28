@@ -1,0 +1,169 @@
+{
+  "round": "RC774（第 45 轮）",
+  "title": "24 节气补全：7 个缺失节气 × 浅彩/墨韵原创背景 14 张（大暑/秋分/立冬/小雪/大雪/小寒/大寒）",
+  "generator": "Doubao CLI 2.40.2 (image generation, 3 concurrent via out/art_rc774_terms/pool.cjs)",
+  "style": "浅彩：水彩/水粉通透留白；墨韵：水墨深蓝暗调；全部 1024×1536 PNG，直接入 media（不缩放）",
+  "reviewedByLead": "两张并排拼图（review_light.png / review_dark.png，各 7 张）目视通过：主题切合、无文字/字母/水印/第三方 IP/人物",
+  "count": 14,
+  "totalBytes": 47485383,
+  "reviewSheets": [
+    "out/art_rc774_terms/review_light.png",
+    "out/art_rc774_terms/review_dark.png"
+  ],
+  "files": [
+    {
+      "id": "f_da_han_dark",
+      "gid": "da_han",
+      "zh": "大寒",
+      "tone": "dark",
+      "file": "bg_term_da_han_dark.png",
+      "bytes": 3500113,
+      "sha256": "d0fe093c54e91a5be890f691323d6d78ecd01c9a6482e53b82d1184bcd8f7b9c",
+      "dims": "1024x1536",
+      "sessionId": "38462573577153282"
+    },
+    {
+      "id": "f_da_han_light",
+      "gid": "da_han",
+      "zh": "大寒",
+      "tone": "light",
+      "file": "bg_term_da_han_light.png",
+      "bytes": 3098684,
+      "sha256": "d9bc1e399373784109a66ec9a5c8025ffeeade2296cf98588c3fe14de8c4758b",
+      "dims": "1024x1536",
+      "sessionId": "38462505037700098"
+    },
+    {
+      "id": "f_da_shu_dark",
+      "gid": "da_shu",
+      "zh": "大暑",
+      "tone": "dark",
+      "file": "bg_term_da_shu_dark.png",
+      "bytes": 3775308,
+      "sha256": "a2ba64f9b56ddf35e2fef9c561b2d1301f4a81c76cffbd1a14d3d1bdda197efb",
+      "dims": "1024x1536",
+      "sessionId": "38462417344951042"
+    },
+    {
+      "id": "f_da_shu_light",
+      "gid": "da_shu",
+      "zh": "大暑",
+      "tone": "light",
+      "file": "bg_term_da_shu_light.png",
+      "bytes": 3752306,
+      "sha256": "0e7a683392f195548f27ba287c00a994555d78c99f4e4dc8a67e3cc8f83458d5",
+      "dims": "1024x1536",
+      "sessionId": "38462573555557634"
+    },
+    {
+      "id": "f_da_xue_dark",
+      "gid": "da_xue",
+      "zh": "大雪",
+      "tone": "dark",
+      "file": "bg_term_da_xue_dark.png",
+      "bytes": 3297487,
+      "sha256": "8ab61e5b65c8c6218fc53a0214189808f379eb34c8fa752d569e34b5482de997",
+      "dims": "1024x1536",
+      "sessionId": "38462574205915650"
+    },
+    {
+      "id": "f_da_xue_light",
+      "gid": "da_xue",
+      "zh": "大雪",
+      "tone": "light",
+      "file": "bg_term_da_xue_light.png",
+      "bytes": 2902555,
+      "sha256": "fb6f9bfc34ed95873fc1124e1edd04216c13bd9d51c32ab9c1364b5d86f54d29",
+      "dims": "1024x1536",
+      "sessionId": "38462418003062018"
+    },
+    {
+      "id": "f_li_dong_dark",
+      "gid": "li_dong",
+      "zh": "立冬",
+      "tone": "dark",
+      "file": "bg_term_li_dong_dark.png",
+      "bytes": 3554846,
+      "sha256": "975e6e949485c91784902d43ce315be85d8712eb566513b5b594eb47503f368f",
+      "dims": "1024x1536",
+      "sessionId": "38462521368442114"
+    },
+    {
+      "id": "f_li_dong_light",
+      "gid": "li_dong",
+      "zh": "立冬",
+      "tone": "light",
+      "file": "bg_term_li_dong_light.png",
+      "bytes": 3343713,
+      "sha256": "fded1d2c85aa9e591e25c1c12931d8a86e616d6fe2e44db6348d7ad2214737d9",
+      "dims": "1024x1536",
+      "sessionId": "38462574225022978"
+    },
+    {
+      "id": "f_qiu_fen_dark",
+      "gid": "qiu_fen",
+      "zh": "秋分",
+      "tone": "dark",
+      "file": "bg_term_qiu_fen_dark.png",
+      "bytes": 3904546,
+      "sha256": "5f6478fc016c891ccded76223039eca5c80f9b43b9fb567c962550720d984d2c",
+      "dims": "1024x1536",
+      "sessionId": "38462521439074818"
+    },
+    {
+      "id": "f_qiu_fen_light",
+      "gid": "qiu_fen",
+      "zh": "秋分",
+      "tone": "light",
+      "file": "bg_term_qiu_fen_light.png",
+      "bytes": 3837211,
+      "sha256": "1205979c1fecb7013bb45345ac4d7c02722caf57621431cf1019908e9164a3f3",
+      "dims": "1024x1536",
+      "sessionId": "38462452943544834"
+    },
+    {
+      "id": "f_xiao_han_dark",
+      "gid": "xiao_han",
+      "zh": "小寒",
+      "tone": "dark",
+      "file": "bg_term_xiao_han_dark.png",
+      "bytes": 2290607,
+      "sha256": "96425f9e4518866c920d4bdf4525dad7a3e20a2bb84e4afe89e5951f3435ed45",
+      "dims": "1024x1536",
+      "sessionId": "38462452688359938"
+    },
+    {
+      "id": "f_xiao_han_light",
+      "gid": "xiao_han",
+      "zh": "小寒",
+      "tone": "light",
+      "file": "bg_term_xiao_han_light.png",
+      "bytes": 3748824,
+      "sha256": "edfa926f3976d9963e26cf0436ff9984a60b31587da65d1848d8197a84f2a095",
+      "dims": "1024x1536",
+      "sessionId": "38462417690437378"
+    },
+    {
+      "id": "f_xiao_xue_dark",
+      "gid": "xiao_xue",
+      "zh": "小雪",
+      "tone": "dark",
+      "file": "bg_term_xiao_xue_dark.png",
+      "bytes": 3233885,
+      "sha256": "a2abcd9d53ce55e8a02eef0cf418cf945f790f6c985602c69708df5d06588fd3",
+      "dims": "1024x1536",
+      "sessionId": "38462452659948290"
+    },
+    {
+      "id": "f_xiao_xue_light",
+      "gid": "xiao_xue",
+      "zh": "小雪",
+      "tone": "light",
+      "file": "bg_term_xiao_xue_light.png",
+      "bytes": 3245298,
+      "sha256": "6887a3aeddfbe26facbe8d66e99a08d7617d975bf0e2bca038626559edcb3282",
+      "dims": "1024x1536",
+      "sessionId": "38462417344968194"
+    }
+  ]
+}
