@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT">
 </p>
 
-> **版本状态**：**v2.0.1 已发布**（355 款游戏 / 12 语言 / 420 个 `.ets`） · **v2.1.0 开发中**（438 款游戏 / 32 语言 / 530 个 `.ets`，每日推进）。下文数字描述的是开发中的 v2.1.0。
+> **版本状态**：**v2.0.1 已发布**（355 款游戏 / 12 语言 / 420 个 `.ets`） · **v2.1.0 开发中**（439 款游戏 / 32 语言 / 531 个 `.ets`，每日推进）。下文数字描述的是开发中的 v2.1.0。
 
 
 
@@ -21,13 +21,13 @@
 </p>
 
 <p align="center">
-  <b>438 款小游戏，不用联网也能玩。</b><br>
+  <b>439 款小游戏，不用联网也能玩。</b><br>
   点开就玩。
 </p>
 
 ---
 
-> 局域网联机 **55 款**（`LanLobby.LAN_GAMES` 白名单；2026-12-19 新增 #435 约特棋）；游戏总数 438 款。
+> 局域网联机 **55 款**（`LanLobby.LAN_GAMES` 白名单；2026-12-19 新增 #435 约特棋）；游戏总数 439 款。
 
 
 > AI 难度三档可量化：困难档两层搜索（亚马逊 762 候选/≈736ms）对简单档抽样（147 候选/≈85ms）。
@@ -35,7 +35,7 @@
 ## 这是什么
 
 **One More** 是一套为 HarmonyOS（鸿蒙）原生开发的**单机小游戏合集** ——
-438 款游戏，覆盖数字、逻辑、文字、记忆、反应、棋类、卡牌、街机、节奏、策略、经营、空间、聚会等类型，
+439 款游戏，覆盖数字、逻辑、文字、记忆、反应、棋类、卡牌、街机、节奏、策略、经营、空间、聚会等类型，
 全部**离线运行**，**不采集任何个人信息**，**没有广告、没有内购**。
 
 一款用 ArkTS / ArkUI 从零写出的应用。第一次把「想法 → 代码 → 装进自己手机」这条路完整走完
@@ -45,15 +45,15 @@
 
 | | |
 |---|---|
-| 🎮 **438 款游戏** | 数字 / 逻辑 / 文字 / 记忆 / 反应 / 棋类 / 卡牌 / 街机 / 策略 / 经营 / 空间 / 聚会，一局一个 |
-| 📴 **完全离线** | 438 款游戏都不用联网也能玩。网络权限只用于两件事：同一 Wi-Fi 下的局域网对战，与华为游戏服务的账号校验 |
+| 🎮 **439 款游戏** | 数字 / 逻辑 / 文字 / 记忆 / 反应 / 棋类 / 卡牌 / 街机 / 策略 / 经营 / 空间 / 聚会，一局一个 |
+| 📴 **完全离线** | 439 款游戏都不用联网也能玩。网络权限只用于两件事：同一 Wi-Fi 下的局域网对战，与华为游戏服务的账号校验 |
 | 🛰️ **局域网对战** | 同一 Wi-Fi 直接建房/加入，无服务器、不上传数据；已接入 **55 款**（棋类/牌类/骰子/竞速；完整名单见 `LanLobby.LAN_GAMES` 白名单；2026-12-19 新增 #435 约特棋，房主执紫先手/加入方执琥珀后手，协议 `m<kind>,<from>,<to>,<bonus>`，含暂停/投票重开/快捷喊话/观战/复盘） |
 | 🌍 **32 种语言** | 简繁中文、英、日、韩、法、德、俄、西、葡、意、阿拉伯、土耳其、越南、印尼、印地、荷兰、波兰、乌克兰、瑞典、丹麦、挪威、马来、希腊、芬兰、捷克、罗马尼亚、菲律宾、波斯、乌尔都、希伯来、马拉地 |
 | 🎨 **皮肤系统** | 经典 / 木质 / 纸张 / 霓虹 / 像素 / 护眼，全局与小游戏棋盘一起换，持久化 |
 | 🤖 **AI 与提示** | 棋类分级 AI、提示与「为什么这一步」、找游戏对话（端侧规则优先，云端为可选增强） |
 | 🔒 **零采集** | 不收集、不上传任何信息；游戏记录只存在你自己的手机上 |
 | 🌗 **深色模式** | 跟随系统 / 手动切换，运行时切换不重启 |
-| 🏆 **成长系统** | 经验值、等级、连续天数、**100** 个成就徽章、438 款通关进度 |
+| 🏆 **成长系统** | 经验值、等级、连续天数、**100** 个成就徽章、439 款通关进度 |
 | 🧠 **AI 会解释** | 象棋/中象/将棋/军棋每步给出「为什么」（吃子、将军、升变、同归等），可复算 |
 | 📊 **统计** | 每款游戏的游玩次数、最佳成绩、完成度 |
 
@@ -70,7 +70,7 @@
 entry/src/main/ets/
 ├── entryability/      应用入口（含游戏服务初始化）
 ├── core/              核心层
-│   ├── GameRegistry   438 款游戏的元数据注册表
+│   ├── GameRegistry   439 款游戏的元数据注册表
 │   ├── ProgressStore  进度/统计/73 个成就
 │   ├── I18n           32 语言字典 + 系统语言检测
 │   ├── Skin           皮肤系统
@@ -107,11 +107,11 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 
 | | |
 |---|---|
-| 游戏款数 | **438** |
+| 游戏款数 | **439** |
 | 成就 | **100** |
 | 支持语言 | **32** |
 | 界面文案语种 | **5324 条全 ≥16 语** |
-| 规则页语种 | **每款 ≥26 语**（438/438） |
+| 规则页语种 | **每款 ≥26 语**（439/439） |
 | 局域网棋类 | **55** 款 |
 | 文本门禁 | **49/49**（`tools/check_all.py`；含第 44 道「游戏查重」`check_game_dupes.py`、第 45 道「占位符一致」`check_i18n_placeholders.py`（占位符集 + 每键 ≥31 语）、第 46 道「多语言覆盖」`check_i18n_coverage.py`（HowTo 规定 26 语每语 ≥3 段非空 + GAME_NAME/GAME_TAGLINE extra15 全齐非空 + enName/enTagline 非空；`--selftest` 13 例）、第 47 道「多语言表归属」`check_i18n_orphans.py`（GAME_NAME/GAME_TAGLINE 反向检查：不得有未豁免孤立行、每款须有行；历史豁免 life/sieve；`--selftest` 8 例）、第 48 道「译文语种卫生」`check_i18n_language_hygiene.py`（非 ja/zh 列禁汉字/假名；ru/ar/hi/ko/ja 值中凡含拉丁字母须有本土文字（v2 任意长度，短词也查；12 项合理缩写入 `LATIN_ALLOW`）；历史豁免已于 RC495–RC499 清零；过期豁免检测保留；`--selftest` 22 例）、第 49 道「名称标语语种」`check_i18n_titles_hygiene.py`（GAME_NAME/GAME_TAGLINE 逐行 JSON：非 ja/zh 禁汉字/假名；ru/ar/hi/ko/ja 禁纯拉丁（任意长度）；9 个专名白名单（Y / Go-No-Go / N-back）；过期豁免与空行检测；`--selftest` 20 例）；§1062/§1068/§1069/§1082/§1083/§1089/§1091/§1097） |
 | ArkTS 源码 | **514 个 `.ets` 文件** |
@@ -2497,7 +2497,9 @@ EN最终初始205,603B/选中203,386B沿用RC639 E073终证：`Hint／Undo／2 p
 
 **三、最终包与边界**：最终[RC692 HAP](<D:/work/one-more/release/onemore-2.1.0-rc692-debug-signed.hap>) **126,037,109B／≈120.198MiB／mtime17:44:52／SHA-256 `736b53887d3c28232ff05ded5a73f020c05124d8c139b14bc2dca75fae19d05a`**。**展示范围**：称号身份带目前只在设置「周期任务」卡顶部和统计页身份区出现；未接入首页头卡、个人资料独立页、分享卡或游戏内名片。RC690权益规则/夹具归属不变：只有已有owned title可佩戴，自然真实进度未取得title，EN/DE佩戴与本次Stats跨页均基于明确受控夹具非真实玩家成就；装饰/徽章仍无应用、无收藏馆/历史/提醒。其它目标语未逐语截图，继续由全18语字典门禁覆盖。
 
-> **RC775（2026-12-29，最新可安装包）：新游戏 #439 苏拉卡尔塔棋 Surakarta —— 绕角环滑行吃子（BOARD 45→46，438 款，32 语）**：印尼爪哇传统双人抽象棋。6×6 共 36 点；四角内、外两条同心环道（全盘 8 条），每条环道与一条内列、一条内行相切于切点（共 16 个切点）；双方各 12 子，电脑占上方两行、你占下方两行并先手。普通走法 = 横/竖/斜 8 邻域走一格（不能吃子）；吃子 = 沿直线与环道滑行且全程至少经过一条环道：切向入环、圆弧绕行、另一切向切出接回直线，可连过多条环道、同一空点可多次经过，途中只能越过空点，落点敌子被吃（每次只吃 1 子，非强制）。吃光对方 12 子胜；无合法走法判负；同一局面（含行棋方）第三次重现判和；连续 40 轮（双方各 40 步 = 80 半回合）无吃子时子多者胜、相同判和。新文件 `entry/src/main/ets/games/GSurakarta.ets`：原创 ArkTS 引擎（`SK_LOOPS[8]` 几何、`skCapturesFrom/skLine/skLoopArrive` 切向入环搜索、`skAllMoves`、`skStepsFrom`）；三档 AI（简单 = 1 层静态评估前三随机；普通 = αβ 2 层限时 800ms；困难 = 迭代加深至 4 层限时 1500ms）；提示 depth 2/3 与可复算「为什么」（吃子报双方子数、走步报搜索深度与剩余子数），计分 100/40/20、每提示 −5、下限 20；`SURAKARTATEST` 10 项自测；Canvas 312×312 棋盘（圆角底板、外环蓝/内环粉、琥珀金 vs 靛蓝环碟棋子、选中/可走/可吃/提示圈），六套皮肤 + 深/浅色整页接入 `GameHost.skinPageOn()`。图标：豆包 CLI 原创 1024×1024（2,065,987 B，目视通过：四角双层环道棋盘、琥珀金与靛蓝紫棋子、弧形吃子光轨、无文字水印/logo/IP）→ `gico_surakarta.png` 256×256 RGBA 164,551 B（`assets/rc775_surakarta/PROVENANCE.json`，`IconTint` #34414C）。32 语：`I18n.ets` 名称/标语各 31 语、`GameI18n.ets` +26 行新 DICT（各 31 语，另 1 键「你的回合」沿用既有行）、`GameHowTo.ets` 四段规则 ×31 语（107,030 字符，6 路并行子代理翻译 + 机器校验）；`selfcheck_ai_guardrails.py` 游戏数 437→438、DICT 行数口径 7180→7206 并新增 RC775 护栏 → **`RC775_GUARDRAIL_SELFCHECK PASS 116/116`**；**`GATES PASS 51/51`**。最终包 `release/onemore-2.1.0-rc775-debug-signed.hap` **1,041,224,246 B（992.99 MiB）**，SHA-256 `8a5c8cc1822c444f331878a9b6d4597bbf1cef6f9af5ee64bac7bf2bbfe56d98`；`BUILD SUCCESSFUL in 22 min 5 s 657 ms`（首次尝试因 DICT 重名「你的回合」失败，已删除重复行沿用既有行）。真机：onemore_fold 实测（验证瘦身副本 884,388,548 B = 最终包去 sourceMaps / 3 个可选环境音 / 29 张非 zh·en 深色语言文化背景；完整 1.04GB 包未设备安装）：`SURAKARTATEST PASS t1..t10`（595ms、6166 节点、hardDepth=3）；zh 浅色实拍 初始 / 选中 / 落子+AI / 提示（青圈起点·绿圈落点·完整「为什么」理由）/ 绕环吃子（你 32→14 吃 1 子、电脑 2→14 立即吃回、双方 11 子）/ ar RTL 初始+提示 / zh 深色 共 9 张；三档难度真机日志 简单 depth=1 nodes=16 ms=11 / 普通 depth=2 nodes=148 ms=8 / 困难 depth=4 nodes=4505 ms=313；32 语真机矩阵 **32/32 语言 allOk、288/288 串命中**（浅色，含 RTL ar/fa/ur/he）；证据在 out/verify/rc775/ 详见 docs/RC775-新游戏439-苏拉卡尔塔棋Surakarta-绕角环滑行吃子-32语.md。
+> **RC776（2026-12-29，最新可安装包）：新游戏 #440 达拉棋 Dara —— 西非传统对齐棋（BOARD 46→47，439 款，32 语）**：尼日利亚 / 尼日尔等地传统双人棋（dili / doki / derrah；Wikipedia + Behind the Glass 存档页双源核规）。5 行 × 6 列 = 30 个方格，开局全空；双方各 12 子，你先手。**阶段 1 落子**：轮流放子到任意空格，共 24 手（落子阶段成三不吃子）；**阶段 2 走子**：每回合把己子向上/下/左/右移到相邻空格（不可斜走/越子）。**四连禁令**（两阶段）：任何时候己方不得在同行/同列出现 4 连及以上，造成 4+ 连的落子或走子非法。**成三吃子**（仅阶段 2）：走子后「刚落到的那格」所在最大连续己子段恰为 3 → 必须吃掉对方 1 子；可吃目标 = 不处于对方三连中的敌子；一步双三也只吃 1 子；对方全部子都在三连中则本回合不吃子；界面以玫红圈标出可吃目标点选。**胜负**：一方不足 3 子立即判负；轮到某方无任何合法落子/走子判负。**和棋**（应用约定）：同一局面（含阶段与行棋方）第三次出现；或阶段 2 连续 40 轮（80 半回合）无吃子。新文件 `entry/src/main/ets/games/GDara.ets`：原创 ArkTS 引擎（`drRunLen/drRunsH/drRunsV`、`drInThree`、`drEligible`、`drAddSlide`、`drMoves`、`drApply`、`drNextPhase`；`drEvalLeaf` 子力×100 + 对子×2；`drNegamax` 负极大值 αβ；`drIterDeep` 迭代加深）；三档 AI（简单 = 1 层静态评估前三随机 60/25/15、提示 3 次；普通 = 2 层限时 800ms、提示 2 次；困难 = 迭代加深至 4 层限时 1500ms、提示 1 次）；提示 depth 2/3 与可复算「为什么」（吃子报双方子数；其余报搜索层数与双方子数），计分 100/40/20、每提示 −5、下限 20；`DARATEST` 11 项断言；Canvas 312×268 圆角方格棋盘（选中绿圈 / 可走天蓝圈 / 成三落点与可吃敌子玫红圈 / 提示青绿红圈；琥珀金 vs 靛蓝环碟），六套皮肤 + 深/浅色整页接入 `GameHost.skinPageOn()`；日志 `DARA_START/MOVE/AI/HINT/END`。图标：豆包 CLI 原创 1024×1024（1,794,518 B，目视通过：水彩方格棋盘、三枚琥珀金棋子横向连成发光三连、金环标出的靛蓝目标子与金色弧线星芒、无文字水印/logo/IP）→ `gico_dara.png` 256×256 RGBA 145,738 B（`assets/rc776_dara/PROVENANCE.json`，`IconTint` #9D7759）。32 语：`I18n.ets` 名称/标语 `dara` 各 31 语（zh-Hant 名「達拉棋」）、`GameI18n.ets` +23 行新 DICT（各 31 语；另 13 键沿用既有行）、`GameHowTo.ets` 四段规则 ×31 语（108,213 字符，6 路并行子代理翻译 + 机器校验）；`selfcheck_ai_guardrails.py` 游戏数 438→439、DICT 行数口径 7206→7229、RC775 护栏全局计数同步并新增 RC776 护栏 → **`RC776_GUARDRAIL_SELFCHECK PASS 117/117`**；**`GATES PASS 51/51`**。最终包 `release/onemore-2.1.0-rc776-debug-signed.hap` **1,041,765,562 B（993.51 MiB）**，SHA-256 `dd6cce24f52bd0e9fc6cc1a36cfc0a83f543fd12c385525d98716039d0a9f802`；`BUILD SUCCESSFUL in 25 min 39 s 732 ms`（CompileArkTS 24 min 46 s、0 错误）。真机：onemore_fold 实测（验证瘦身副本 884,838,269 B = 最终包去 sourceMaps / 3 个可选环境音 / 29 张非 zh·en 深色语言文化背景；完整 1.04GB 包未设备安装）：`DARATEST PASS` 11/11 断言（657ms、3648 节点、hardDepth=3）；zh 浅色实拍 初始（你 0 子/电脑 0 子）/首手落子+AI/提示/成三待吃子玫红圈/双方各吃 1 子（你 11 子 电脑 11 子）/三次重复和棋结束 共 6 张；ar RTL 初始+提示；zh 深色 共 9 张；三档难度真机日志 简单 depth=1 nodes=29 ms=13 / 普通 depth=2 nodes=335 ms=41 / 困难 depth=4 nodes=12256 ms=917；32 语真机矩阵 **32/32 语言 allOk、288/288 串命中**（浅色，含 RTL ar/fa/ur/he）；证据在 out/verify/rc776/。详见 docs/RC776-新游戏440-达拉棋Dara-落子走子成三吃子-32语.md。
+>
+> **RC775（2026-12-29）：新游戏 #439 苏拉卡尔塔棋 Surakarta —— 绕角环滑行吃子（BOARD 45→46，438 款，32 语）**：印尼爪哇传统双人抽象棋。6×6 共 36 点；四角内、外两条同心环道（全盘 8 条），每条环道与一条内列、一条内行相切于切点（共 16 个切点）；双方各 12 子，电脑占上方两行、你占下方两行并先手。普通走法 = 横/竖/斜 8 邻域走一格（不能吃子）；吃子 = 沿直线与环道滑行且全程至少经过一条环道：切向入环、圆弧绕行、另一切向切出接回直线，可连过多条环道、同一空点可多次经过，途中只能越过空点，落点敌子被吃（每次只吃 1 子，非强制）。吃光对方 12 子胜；无合法走法判负；同一局面（含行棋方）第三次重现判和；连续 40 轮（双方各 40 步 = 80 半回合）无吃子时子多者胜、相同判和。新文件 `entry/src/main/ets/games/GSurakarta.ets`：原创 ArkTS 引擎（`SK_LOOPS[8]` 几何、`skCapturesFrom/skLine/skLoopArrive` 切向入环搜索、`skAllMoves`、`skStepsFrom`）；三档 AI（简单 = 1 层静态评估前三随机；普通 = αβ 2 层限时 800ms；困难 = 迭代加深至 4 层限时 1500ms）；提示 depth 2/3 与可复算「为什么」（吃子报双方子数、走步报搜索深度与剩余子数），计分 100/40/20、每提示 −5、下限 20；`SURAKARTATEST` 10 项自测；Canvas 312×312 棋盘（圆角底板、外环蓝/内环粉、琥珀金 vs 靛蓝环碟棋子、选中/可走/可吃/提示圈），六套皮肤 + 深/浅色整页接入 `GameHost.skinPageOn()`。图标：豆包 CLI 原创 1024×1024（2,065,987 B，目视通过：四角双层环道棋盘、琥珀金与靛蓝紫棋子、弧形吃子光轨、无文字水印/logo/IP）→ `gico_surakarta.png` 256×256 RGBA 164,551 B（`assets/rc775_surakarta/PROVENANCE.json`，`IconTint` #34414C）。32 语：`I18n.ets` 名称/标语各 31 语、`GameI18n.ets` +26 行新 DICT（各 31 语，另 1 键「你的回合」沿用既有行）、`GameHowTo.ets` 四段规则 ×31 语（107,030 字符，6 路并行子代理翻译 + 机器校验）；`selfcheck_ai_guardrails.py` 游戏数 437→438、DICT 行数口径 7180→7206 并新增 RC775 护栏 → **`RC775_GUARDRAIL_SELFCHECK PASS 116/116`**；**`GATES PASS 51/51`**。最终包 `release/onemore-2.1.0-rc775-debug-signed.hap` **1,041,224,246 B（992.99 MiB）**，SHA-256 `8a5c8cc1822c444f331878a9b6d4597bbf1cef6f9af5ee64bac7bf2bbfe56d98`；`BUILD SUCCESSFUL in 22 min 5 s 657 ms`（首次尝试因 DICT 重名「你的回合」失败，已删除重复行沿用既有行）。真机：onemore_fold 实测（验证瘦身副本 884,388,548 B = 最终包去 sourceMaps / 3 个可选环境音 / 29 张非 zh·en 深色语言文化背景；完整 1.04GB 包未设备安装）：`SURAKARTATEST PASS t1..t10`（595ms、6166 节点、hardDepth=3）；zh 浅色实拍 初始 / 选中 / 落子+AI / 提示（青圈起点·绿圈落点·完整「为什么」理由）/ 绕环吃子（你 32→14 吃 1 子、电脑 2→14 立即吃回、双方 11 子）/ ar RTL 初始+提示 / zh 深色 共 9 张；三档难度真机日志 简单 depth=1 nodes=16 ms=11 / 普通 depth=2 nodes=148 ms=8 / 困难 depth=4 nodes=4505 ms=313；32 语真机矩阵 **32/32 语言 allOk、288/288 串命中**（浅色，含 RTL ar/fa/ur/he）；证据在 out/verify/rc775/ 详见 docs/RC775-新游戏439-苏拉卡尔塔棋Surakarta-绕角环滑行吃子-32语.md。
 >
 > **RC774（2026-12-28）：24 节气全齐——补跑大暑/秋分/立冬/小雪/大雪/小寒/大寒 × 浅彩/墨韵 14 张原创图并接线**：豆包 CLI 3 并发 14 张 1024×1536 PNG（47,485,383 B，两张 7 联拼图目视通过；`assets/rc774_terms/PROVENANCE.json` + 源图）入 `media/bg_term_<gid>_<tone>.png`；`RotateBg.TERM_ART_GIDS` 扩为全部 **24 节气**、`termRes` 增 14 条 → 至此 `bg_term_*` 43 张 + `bg_fest_*` 19 张=62 张节气/节庆原画全入包，24 节气均有原画（节庆>节气原画>当季四季图）；`selfcheck_ai_guardrails.py` RC773/774 检查更新（24 gids、43 bg_term SHA 锁、`assets/rc774_terms/PROVENANCE.json` 14 条）→ **`RC774_GUARDRAIL_SELFCHECK PASS 115/115`**、**`GATES PASS 51/51`**；最终包 **1,040,672,314 B**（992.46 MiB，较 RC773 +47,488,347 B）/ SHA-256 `ff7ebea9c134ebf9edd95d91febe26fb4c89c75ae56a535d658e8b9648bfa06e`；构建 `BUILD SUCCESSFUL in 1 min 21 s`。真机：onemore_fold 用验证瘦身副本（978,728,967 B；去 sourceMaps.map + 3 个可选环境音 wav；完整 1.04GB 包仍受 5.7GB /data 安装器 5× 门槛限制未装）实拍 7 个新节气（大暑/秋分/立冬/小雪/大雪/小寒/大寒，21,403,540 B，`out/verify/rc774/`），大暑不再回退、显示新荷塘原画。第 46 轮补验：RC770 三条首页布局提示（倾斜手机/拖动找游戏/左右滑动）× 32 语真机矩阵 **32/32 语言、96/96 格**（gravity/honeycomb/lanes 各 32，含 ar/fa/ur/he RTL），见 docs/RC770-补记-三条首页布局提示文案32语种真机核验完成-96格全命中.md。第 47 轮补验：真机玩一局「石头剪刀布」（1:3，解锁「初次开局/早起鸟」）后实拍统计页——`玩了多久`=ui_clock、`玩过几款`=ui_gamepad（原 ⏱️/🧩 emoji 消失）、近 7 天三行与分区标题（ui_clock/ui_trophy）、最近玩过/最常玩榜游戏图标=gico 原画全部生效（out/verify/rc772_stats/，2 张共 5,418,330 B），见 docs/RC772-补记-真机实拍有数据后的统计页动态图标区-ui_clock位图与gico原画验证.md第 48 轮补验：再战「石头剪刀布」以 **3 : 2 首次通关**（解锁「首次通关/完美主义」，本局 120 新纪录）后实拍统计页「🎖️ 游戏徽章 **1 / 1748**」墙——唯一已通关游戏的徽章 chip「石头剪刀布」左侧为 **gico_rps 原画 16vp 小图**（不再是 emoji 文字，`litBadges` 的 `Image(iconOf(g.id))` 生效；out/verify/rc772_stats/rc772_stats_badge_chip.png 1,272,605 B），见 docs/RC772-补记二-真机实拍统计页游戏徽章墙-litBadges-gico原画16vp生效.md。。详见 docs/RC774-24节气全齐-补跑大暑秋分立冬小雪大雪小寒大寒14张原创图并接线.md。\n>\n> **RC773（2026-12-28）：24 节气彩蛋——四季风物档节气日期表（2024–2099，24 槽×76 年 = 1824 项）+ 29 张原创节气图接线**：`RotateBg.ets` 新增 `TERM_START/YEARS/SLOTS`、`TERM_GIDS/NAMES/ART_GIDS`、`TERM_MMDD`（由 cnlunar 逐日扫描生成；与 RC769 FEST_MMDD 的立春/清明/冬至 76 年交叉核对 0 不一致）、`termFor/termArtFor/termRes`、`seasonModeRes` 优先级 节庆 > 节气原画 > 当季四季图、`layerOpacity` 新增 term 参数使节气原画不套四季暮色折减；`RotateBgLayer` 新增 `effTermArt()` 并传入 opacity；29 张 `bg_term_*`（立春墨韵 + 14 节气×浅彩/墨韵 = 93,136,851 B，逐张 SHA 对照 `assets/rc767_festival/PROVENANCE.json`）入 `media`；至此节令/节气 48 张素材全部进包；7 个无图节气（大暑/秋分/立冬/小雪/大雪/小寒/大寒）回退当季图；`selfcheck_ai_guardrails.py` 新增 RC773 检查 → **`RC773_GUARDRAIL_SELFCHECK PASS 115/115`**、**`GATES PASS 51/51`**；最终包 **993,183,967 B**（947.17 MiB，较 RC772 +93,189,946 B）/ SHA-256 `ef09ca4a4f0e38143df3c5b3befaead7ebeae968a9d745643112761bcd1b3489`；构建 `BUILD SUCCESSFUL in 1 min 29 s`。真机：onemore_fold 用运行时等价的去 sourceMaps 瘦身副本（971,461,490 B；完整包受 5.7GB /data 安装器 4× 空间门槛限制未装上）实拍 雨水/惊蛰/霜降/立春/大暑回退 5 张背景（out/verify/rc773/）。详见 docs/RC773-24节气彩蛋-四季风物档节气日期表与29张原创节气图接线.md。\n>\n> **RC772（2026-12-28）：主界面残留图形 emoji 清零——界面形状 / GitHub 星标 / 统计空态 / 联机房间行 / 桌件 全部位图化**：豆包 CLI 再产 2 枚原创线性图标（1024→384 PNG，纯白圆头粗线 + #2E3548 底：`ui_shape` 圆角方+圆重叠 15,125 B、`ui_sprout` 小嫩芽 22,705 B（背景归一平色），PROVENANCE `assets/rc772_uiicons/`）；`SettingsTab` `shapePicker` 标题行 ⬜→`Image(this.setArt('⬜'))`（setArt 新增 ⬜→ui_shape）、`starCard` ⭐→`ui_star`；`StatsTab` 空态 🌱→`ui_sprout`(56vp)；`LanLobby` 房间行 📶→`ui_globe`(26vp)；桌件 `StatsCard` 🔥→`ui_flame`(12vp)；`tools/check_icon_images.py` 扩 RC772 防回退、`selfcheck_ai_guardrails.py` 新增 RC772 检查 → **`RC772_GUARDRAIL_SELFCHECK PASS 114/114`**、**`GATES PASS 51/51`**；最终包 **899,994,021 B**（858.30 MiB，较 RC771 +53,332 B）/ SHA-256 `1cd78fb7ba3746debbcf77e3c0202e2df01219a5f748a7f187c82d04f82cca6f`；构建 `BUILD SUCCESSFUL in 1 min 55 s`。真机：最终包真机 onemore8 实拍统计空态 ui_sprout、界面形状 ui_shape、GitHub 星标 ui_star（out/verify/rc772/）。 第 41 轮补验：RC766 形状卡多语 32/32 全部通过（nb/sv/es/fr/ja/ko/de 重跑 6/6，见 docs/RC766-补记二-界面形状卡片32语种真机核验完成-重跑7语全部6of6.md）；RC770/771 新卡片 14 条本地化文案 × 32 语真机矩阵 **32/32 全部通过（448/448 文案格、32 张实拍）**，含 ar/fa/ur/he RTL，见 docs/RC771-补记-新卡片13键32语种真机核验完成-32语448文案格全命中.md。详见 docs/RC772-主界面残留图形emoji清零-界面形状星标统计空态联机房间桌件全部位图化.md。\n>\n> **RC771（2026-12-28）：只要可能放图片的地方都放图——设置页卡片标题行全位图化 + 首页/卡片图标去 emoji**：奥森「只要可能放图片的地方，都要放噢~」；豆包 CLI 再产 6 枚原创线性图标（1024→384px PNG，纯白圆头粗线 + 深蓝灰底 #2E3548：`ui_display` 显示大小 / `ui_thermo` 屏幕色温 / `ui_book` 阅读模式 / `ui_picture` 背景图主题 / `ui_layout` 首页布局 / `ui_jelly` 图标形态，合计 90,565 B，逐张目视复核，PROVENANCE `assets/rc771_uiicons/PROVENANCE.json` + 1024 源图归档）；`SettingsTab` 的 `setArt` 映射新增 6 条、7 处卡片标题行 `Text(emoji)`→`Image(this.setArt(...))`（🎨→ui_palette、🔠/🌡/📖/🖼️/🧩/🍮→新图），`AiDiagCard` 🤖→ui_robot；`GamesTab` 连胜🔥→ui_flame(19vp)、随机来一局🎲→ui_dice(22)、按喜好挑游戏🎛️→ui_gamepad(22)、卡片连胜🔥→ui_flame(14)、搜索🔍→ui_search(19)；`Common` 卡片徽章🏆→ui_trophy(14)、连胜🔥→ui_flame(14)；`tools/check_icon_images.py` 扩展 SettingsTab/GamesTab/Common 防回退判据、`tools/selfcheck_ai_guardrails.py` 新增 RC771 检查（6 图精确字节/SHA/384 头/PROVENANCE + 接线断言）→ **`RC771_GUARDRAIL_SELFCHECK PASS 113/113`**、**GATES PASS 51/51**；最终包 **899,940,689 B**（858.25 MiB，较 RC770 +89,657 B）/ SHA-256 `99dc31021665452ffccb9c57d874e20ffdcdf844f3f0bcc533f464970c1e41e4`；构建 `BUILD SUCCESSFUL in 2 min 23 s`。真机 onemore8（guest RAM 2048→3072 后安装成功，解决此前 3 次安装期 FreezeCrash）：`out/verify/rc771_layouts/` 16 场景首页截图（含 grav_jelly 轻量果冻、grav_leftup、深色×3）+ settings_cards + 14 张设置页滚动截图（6 新图标 + ui_palette/ui_robot 全部实拍）；详见 docs/RC771-能放图的地方都放图-设置页卡片标题行位图化与首页图标去emoji.md。\n>\n> **RC770（2026-12-28）：首页布局模式（竖列 / 横列 / 蜂窝 / 陀螺仪重力堆叠）+ 图标形态（跟随界面形状 / 经典圆角 / 硬朗直角 / 胶囊圆润 / 方印雅致 / 果冻 Q 弹）**：`core/HomeLayout.ets`、`core/IconForm.ets`、`core/IconTint.ets`（437 款图标底色）、`core/TiltPhysics.ets`（软体圆粒物理，GRAVITY 传感器免权限）、`core/LaneSource.ets`、`components/IconFace.ets`、`components/HomeFields.ets`（HoneycombField 六角错位+2D 拖动、GravityField 重力堆叠）；`GamesTab` 新增 lanes/honeycomb/gravity 分支（竖列零回归），`SettingsTab` 新增「首页布局」「图标形态」两张卡片，`ProgressStore`/`EntryAbility` 持久化与 `--ps layout/iconForm/tilt` 调试，`I18n.ets` 新增 13 键 × 30 语；GATES 51/51、RC770_GUARDRAIL_SELFCHECK 112/112；真机 11 张截图（out/verify/rc770_layouts/）覆盖竖列 × 五形态、横列 × 二、蜂窝 × 二、陀螺仪 classic + 向右倾；最终包 **899,851,032 B**（858.16 MiB）/ SHA-256 `8c48a3f81efcf880128f9fb8f867f3aaa758242ed37390cb324a379075779165`。遗留：最终包未完成真机复验（grav_jelly 轻量果冻修复后、深色、设置页卡片、左侧 tilt 未拍；模拟器 guest 反复 hang/FreezeCrash）；未加 RC770 自检护栏；详见 docs/RC770-首页布局模式-竖列横列蜂窝陀螺仪-图标形态含果冻Q弹.md。
 >

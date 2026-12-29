@@ -1,0 +1,34 @@
+{
+ "round": 50,
+ "rc": "RC776",
+ "game": "#440 达拉棋 Dara",
+ "icon": {
+  "file": "gico_dara.png",
+  "bytes": 145738,
+  "sha256": "e085e9ec24ab1ef8bc45996d3889aaa074a53c1f5cd992abb4f3277629028483",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#9D7759",
+  "source": "icon_src_1024.png",
+  "sourceBytes": 1794518,
+  "sourceSha256": "ca44288d141fc9b0ab5437170dac1a2b1cff3b3bce9ffd941df41c0251f1c91e",
+  "generator": "doubao-cli 2.40.2 (image generation), 1024x1024 source, rounded-corner mask r=224/1024, LANCZOS resize to 256",
+  "reviewed": "visual review OK: amber & indigo stones on a 5x6 grid board, three amber stones in a row with gold glow, highlighted target indigo stone, no text/letters/numbers/watermark/logo/third-party IP"
+ },
+ "files": [
+  {
+   "file": "gico_dara.png",
+   "bytes": 145738,
+   "sha256": "e085e9ec24ab1ef8bc45996d3889aaa074a53c1f5cd992abb4f3277629028483"
+  },
+  {
+   "file": "icon_src_1024.png",
+   "bytes": 1794518,
+   "sha256": "ca44288d141fc9b0ab5437170dac1a2b1cff3b3bce9ffd941df41c0251f1c91e"
+  }
+ ],
+ "count": 2
+}
