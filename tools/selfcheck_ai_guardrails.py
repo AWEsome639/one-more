@@ -2579,10 +2579,20 @@ def main():
     rc785_cats_ok = all(('"' + l + '":') in rc785_row(k) for k in ['全部', '经典', '棋类', '逻辑', '数字', '记忆', '文字', '空间'] for l in rc785_langs)
     rc785_ok = rc785_cats_ok and '"hi": "बोर्ड"' in rc785_row('棋类') and '"hi": "बोर्ड और कार्ड"' in rc785_row('棋牌') and '"hi": "ऑनलाइन"' in rc785_row('联机') and '"hi": "वापस"' in rc785_row('返回') and '"pl": "Wróć"' in rc785_row('返回') and rc785_row('棋类').count('"hi":') == 1
     checks.append(('RC785 i18n gap fix: all 8 category labels cover 30 stored languages (zh-Hant via toTrad fallback) in I18n EXTRA; 棋类/棋牌/联机 gained hi translations and 返回 gained hi+pl so the hi rules-page category chip no longer falls back to English Board (EXTRA broader backlog 168 rows / hi95 ja55 vi36 nl21 pl21 id12 tr9 ru9 fr4 tracked as follow-up)', rc785_ok))
+    # RC786: EXTRA 界面字典全量补齐（RC785 审计出 168 行 / 257 格缺译：hi91 ja55 vi36 nl21 pl20 id12 tr9 ru9 fr4）→ 584 行全部 30 语列齐全（zh-Hant 仍走 toTrad 回退）
+    rc786_i = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
+    rc786_s = rc786_i.find('const EXTRA')
+    rc786_e = rc786_i.find('\n};', rc786_s) if rc786_s >= 0 else -1
+    rc786_body = rc786_i[rc786_s:rc786_e] if rc786_e > rc786_s else ''
+    rc786_rows = re.findall(r'^  "(?:[^"\\]|\\.)*": \{([^\n]*)\},?\s*$', rc786_body, re.M)
+    rc786_langs = ['ja', 'ko', 'fr', 'de', 'es', 'pt', 'it', 'nl', 'ru', 'uk', 'el', 'pl', 'cs', 'ar', 'fa', 'ur', 'he', 'hi', 'mr', 'tr', 'id', 'ms', 'fil', 'vi', 'sv', 'da', 'nb', 'fi', 'ro']
+    rc786_gaps = sum(1 for r in rc786_rows for l in rc786_langs if ('"' + l + '":') not in r)
+    rc786_ok = len(rc786_rows) >= 584 and rc786_gaps == 0 and '"hi": "स्किन"' in rc786_i and '"hi": "बन रहा है…"' in rc786_i and '"ru": "Генерация…"' in rc786_i and '"hi": "बोर्ड और कार्ड"' in rc786_i
+    checks.append(('RC786 EXTRA dictionary complete: all ' + str(len(rc786_rows)) + ' rows carry all 30 stored language columns (gap cells = ' + str(rc786_gaps) + '; zh-Hant uses toTrad fallback); fills the 257 missing cells audited in RC785 (hi 91, ja 55, vi 36, nl 21, pl 20, id 12, tr 9, ru 9, fr 4) with emoji/placeholder-preserving translations', rc786_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC785_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC786_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
