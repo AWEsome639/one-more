@@ -14,6 +14,12 @@
 
 > **版本状态**：**v2.0.1 已发布**（355 款游戏 / 12 语言 / 420 个 `.ets`） · **v2.1.0 开发中**（394 款游戏 / 18 语言 / 448 个 `.ets`，每日推进）。下文数字描述的是开发中的 v2.1.0。
 
+<p align="center">
+  <a href="https://awesome639.github.io/repos.html"><img src="https://img.shields.io/badge/Repo%20map-13%20public-3D6BFF?style=flat-square" alt="Repo map"></a>
+  <a href="https://awesome639.github.io/"><img src="https://img.shields.io/badge/Site-awesome639.github.io-12D6C4?style=flat-square" alt="Site"></a>
+  <a href="https://github.com/AWEsome639"><img src="https://img.shields.io/badge/Profile-AWEsome639-2C5BFF?style=flat-square" alt="Profile"></a>
+</p>
+
 
 
 <p align="center">
@@ -41,7 +47,7 @@
 394 款游戏，覆盖数字、逻辑、文字、记忆、反应、棋类、卡牌、街机、节奏、策略、经营、空间、聚会等类型，
 全部**离线运行**，**不采集任何个人信息**，**没有广告、没有内购**。
 
-一款用 ArkTS / ArkUI 从零写出的应用。第一次把「想法 → 代码 → 装进自己手机」这条路完整走完
+一款用 ArkTS / ArkUI 从零写出的应用。第一次将「想法 → 代码 → 装进自己手机」这条路完整走完
 （上架应用市场卡在版号——个人开发者拿不到游戏版号，所以这个项目目前只走邀请测试和指定设备安装）。
 
 ## 特性
