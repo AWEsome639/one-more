@@ -2589,10 +2589,23 @@ def main():
     rc786_gaps = sum(1 for r in rc786_rows for l in rc786_langs if ('"' + l + '":') not in r)
     rc786_ok = len(rc786_rows) >= 584 and rc786_gaps == 0 and '"hi": "स्किन"' in rc786_i and '"hi": "बन रहा है…"' in rc786_i and '"ru": "Генерация…"' in rc786_i and '"hi": "बोर्ड और कार्ड"' in rc786_i
     checks.append(('RC786 EXTRA dictionary complete: all ' + str(len(rc786_rows)) + ' rows carry all 30 stored language columns (gap cells = ' + str(rc786_gaps) + '; zh-Hant uses toTrad fallback); fills the 257 missing cells audited in RC785 (hi 91, ja 55, vi 36, nl 21, pl 20, id 12, tr 9, ru 9, fr 4) with emoji/placeholder-preserving translations', rc786_ok))
+    # RC787: GAME_NAME / GAME_TAGLINE 全行全语覆盖（RC74 轮审计：life/sieve 两行 GAME_NAME 缺 nl/pl/hi/tr/id/vi 共 12 格，缺列时 gameName() 回退英文）
+    rc787_i = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
+    rc787_langs = ['ja', 'ko', 'fr', 'de', 'es', 'pt', 'it', 'nl', 'ru', 'uk', 'el', 'pl', 'cs', 'ar', 'fa', 'ur', 'he', 'hi', 'mr', 'tr', 'id', 'ms', 'fil', 'vi', 'sv', 'da', 'nb', 'fi', 'ro']
+    rc787_rows = 0
+    rc787_gaps = 0
+    for _blk in ('GAME_NAME', 'GAME_TAGLINE'):
+        _s = rc787_i.find('const ' + _blk + ': Record<string, Record<string, string>> = {')
+        _e = rc787_i.find('\n};', _s) if _s >= 0 else -1
+        _rows = re.findall(r'^  "[a-z0-9_]+": \{([^\n]*)\},?\s*$', rc787_i[_s:_e], re.M) if _e > _s else []
+        rc787_rows += len(_rows)
+        rc787_gaps += sum(1 for _r in _rows for _l in rc787_langs if ('"' + _l + '":') not in _r)
+    rc787_ok = rc787_rows >= 880 and rc787_gaps == 0 and '"hi": "जीवन का खेल"' in rc787_i and '"vi": "Trò chơi sự sống"' in rc787_i and '"tr": "Eratosthenes Kalburu"' in rc787_i and '"pl": "Sito Eratostenesa"' in rc787_i and '"nl": "Zeef van Eratosthenes"' in rc787_i and '"id": "Saringan Eratosthenes"' in rc787_i and '"hi": "इरेटोस्थनीज़ की छलनी"' in rc787_i
+    checks.append(('RC787 GAME_NAME/GAME_TAGLINE full coverage: all ' + str(rc787_rows) + ' rows across both tables carry all 30 stored languages (gaps ' + str(rc787_gaps) + '; zh-Hant via toTrad fallback); fills the 12 missing GAME_NAME cells for life (Spel van het leven / Gra w życie / जीवन का खेल / Yaşam Oyunu / Permainan Kehidupan / Trò chơi sự sống) and sieve (Zeef van Eratosthenes / Sito Eratostenesa / इरेटोस्थनीज़ की छलनी / Eratosthenes Kalburu / Saringan Eratosthenes / Sàng Eratosthenes) so gameName() no longer falls back to English in those languages', rc787_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC786_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC787_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
