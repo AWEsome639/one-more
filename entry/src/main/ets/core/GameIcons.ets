@@ -445,6 +445,7 @@ export class GameIcons {
       case 'bagh_chal': return $r('app.media.gico_bagh_chal');
       case 'surakarta': return $r('app.media.gico_surakarta');
       case 'dara': return $r('app.media.gico_dara');
+      case 'dobutsu_shogi': return $r('app.media.gico_dobutsu_shogi');
       default: return undefined;
     }
   }

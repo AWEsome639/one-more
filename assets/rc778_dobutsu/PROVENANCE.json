@@ -1,0 +1,34 @@
+{
+ "round": 53,
+ "rc": "RC778",
+ "game": "#441 动物将棋 Dobutsu Shogi",
+ "icon": {
+  "file": "gico_dobutsu_shogi.png",
+  "bytes": 137500,
+  "sha256": "edb6d5760d155e6b812de6976935d1620a8706043915e94fba6b5041520f9889",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#E3E1C9",
+  "source": "icon_src_1024.png",
+  "sourceBytes": 2582462,
+  "sourceSha256": "549a83fe69953432b4b4662b2e70bcf3e2e3e8161f2c31df8b02734ef58c1a18",
+  "generator": "doubao-cli 2.40.2 (image generation), 1024x1024 source, rounded-corner mask r=224/1024, LANCZOS resize to 256",
+  "reviewed": "visual review OK: watercolor wooden grid board with four original animal shogi pieces (lion, giraffe, elephant, chick) and a leaping golden lion with golden arc and sparkles; no text/letters/numbers/watermark/logo/third-party IP"
+ },
+ "files": [
+  {
+   "file": "gico_dobutsu_shogi.png",
+   "bytes": 137500,
+   "sha256": "edb6d5760d155e6b812de6976935d1620a8706043915e94fba6b5041520f9889"
+  },
+  {
+   "file": "icon_src_1024.png",
+   "bytes": 2582462,
+   "sha256": "549a83fe69953432b4b4662b2e70bcf3e2e3e8161f2c31df8b02734ef58c1a18"
+  }
+ ],
+ "count": 2
+}

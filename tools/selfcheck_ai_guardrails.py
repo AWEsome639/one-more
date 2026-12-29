@@ -1850,8 +1850,8 @@ def main():
     rc755_ok = all((
         "  UK = 'uk',\n  SV = 'sv'," in rc755_i18n and "{ code: Lang.UK, native: 'Українська', zh: '乌克兰语', flag: '🇺🇦' }," in rc755_i18n and "{ code: Lang.SV, native: 'Svenska', zh: '瑞典语', flag: '🇸🇪' }," in rc755_i18n,
         rc755_i18n.count('"uk": "') >= 1449 and rc755_i18n.count('"sv": "') >= 1449,
-        len(rc755_dict_rows) == 7229 and all(('"uk": ' in ln and '"sv": ' in ln) for ln in rc755_dict_rows),
-        sum(1 for b in rc755_how_blocks if '\n    uk: [' in b and '\n    sv: [' in b) == 439 and '  uk?: string[];' in rc755_how and '  sv?: string[];' in rc755_how,
+        len(rc755_dict_rows) == 7250 and all(('"uk": ' in ln and '"sv": ' in ln) for ln in rc755_dict_rows),
+        sum(1 for b in rc755_how_blocks if '\n    uk: [' in b and '\n    sv: [' in b) == 440 and '  uk?: string[];' in rc755_how and '  sv?: string[];' in rc755_how,
         "    } else if (lang === 'uk') {\n      arr = h.uk;\n    } else if (lang === 'sv') {\n      arr = h.sv;\n    }" in rc755_guide,
         "if (code === 'uk') { return $r('app.media.fl_ua'); }" in rc755_settings and "if (code === 'sv') { return $r('app.media.fl_se'); }" in rc755_settings,
         "'uk': 'Сьогодні ще не грали', 'sv': 'Inte spelat i dag'" in rc755_card and "'uk': ['Початківець'" in rc755_card,
@@ -1875,8 +1875,8 @@ def main():
         "  DA = 'da',\n  NB = 'nb'," in rc756_i18n and "{ code: Lang.DA, native: 'Dansk', zh: '丹麦语', flag: '🇩🇰' }," in rc756_i18n and "{ code: Lang.NB, native: 'Norsk bokmål', zh: '挪威语', flag: '🇳🇴' }," in rc756_i18n,
         "if (base === 'no') {\n        return Lang.NB;" in rc756_i18n,
         rc756_i18n.count('"da": "') >= 1449 and rc756_i18n.count('"nb": "') >= 1449,
-        len(rc756_dict_rows) == 7229 and all(('"da": ' in ln and '"nb": ' in ln) for ln in rc756_dict_rows),
-        sum(1 for b in rc756_how_blocks if '\n    da: [' in b and '\n    nb: [' in b) == 439 and '  da?: string[];' in rc756_how and '  nb?: string[];' in rc756_how,
+        len(rc756_dict_rows) == 7250 and all(('"da": ' in ln and '"nb": ' in ln) for ln in rc756_dict_rows),
+        sum(1 for b in rc756_how_blocks if '\n    da: [' in b and '\n    nb: [' in b) == 440 and '  da?: string[];' in rc756_how and '  nb?: string[];' in rc756_how,
         "    } else if (lang === 'da') {\n      arr = h.da;\n    } else if (lang === 'nb') {\n      arr = h.nb;\n    }" in rc756_guide,
         "if (code === 'da') { return $r('app.media.fl_dk'); }" in rc756_settings and "if (code === 'nb') { return $r('app.media.fl_no'); }" in rc756_settings,
         "'da':" in rc756_card and "'nb':" in rc756_card,
@@ -1901,8 +1901,8 @@ def main():
         "  MS = 'ms',\n  EL = 'el'," in rc757_i18n and "{ code: Lang.MS, native: 'Bahasa Melayu', zh: '马来语', flag: '🇲🇾' }," in rc757_i18n and "{ code: Lang.EL, native: 'Ελληνικά', zh: '希腊语', flag: '🇬🇷' }," in rc757_i18n,
         "'el': re.compile(r'[\\u0370-\\u03ff]')," in rc757_hyg,
         rc757_i18n.count('"ms": "') >= 1449 and rc757_i18n.count('"el": "') >= 1449,
-        len(rc757_dict_rows) == 7229 and all(('"ms": ' in ln and '"el": ' in ln) for ln in rc757_dict_rows),
-        sum(1 for b in rc757_how_blocks if '\n    ms: [' in b and '\n    el: [' in b) == 439 and '  ms?: string[];' in rc757_how and '  el?: string[];' in rc757_how,
+        len(rc757_dict_rows) == 7250 and all(('"ms": ' in ln and '"el": ' in ln) for ln in rc757_dict_rows),
+        sum(1 for b in rc757_how_blocks if '\n    ms: [' in b and '\n    el: [' in b) == 440 and '  ms?: string[];' in rc757_how and '  el?: string[];' in rc757_how,
         "    } else if (lang === 'ms') {\n      arr = h.ms;\n    } else if (lang === 'el') {\n      arr = h.el;\n    }" in rc757_guide,
         "if (code === 'ms') { return $r('app.media.fl_my'); }" in rc757_settings and "if (code === 'el') { return $r('app.media.fl_gr'); }" in rc757_settings,
         "'ms':" in rc757_card and "'el':" in rc757_card,
@@ -1927,8 +1927,8 @@ def main():
         "  FI = 'fi',\n  CS = 'cs'," in rc758_i18n and "{ code: Lang.FI, native: 'Suomi', zh: '芬兰语', flag: '🇫🇮' }," in rc758_i18n and "{ code: Lang.CS, native: 'Čeština', zh: '捷克语', flag: '🇨🇿' }," in rc758_i18n,
         "'ms', 'el', 'fi', 'cs'" in rc758_hyg,
         rc758_i18n.count('"fi": "') >= 1449 and rc758_i18n.count('"cs": "') >= 1449,
-        len(rc758_dict_rows) == 7229 and all(('"fi": ' in ln and '"cs": ' in ln) for ln in rc758_dict_rows),
-        sum(1 for b in rc758_how_blocks if '\n    fi: [' in b and '\n    cs: [' in b) == 439 and '  fi?: string[];' in rc758_how and '  cs?: string[];' in rc758_how,
+        len(rc758_dict_rows) == 7250 and all(('"fi": ' in ln and '"cs": ' in ln) for ln in rc758_dict_rows),
+        sum(1 for b in rc758_how_blocks if '\n    fi: [' in b and '\n    cs: [' in b) == 440 and '  fi?: string[];' in rc758_how and '  cs?: string[];' in rc758_how,
         "    } else if (lang === 'fi') {\n      arr = h.fi;\n    } else if (lang === 'cs') {\n      arr = h.cs;\n    }" in rc758_guide,
         "if (code === 'fi') { return $r('app.media.fl_fi'); }" in rc758_settings and "if (code === 'cs') { return $r('app.media.fl_cs'); }" in rc758_settings,
         "'fi':" in rc758_card and "'cs':" in rc758_card,
@@ -1953,8 +1953,8 @@ def main():
         "  RO = 'ro',\n  FIL = 'fil'," in rc759_i18n and "{ code: Lang.RO, native: 'Română', zh: '罗马尼亚语', flag: '🇷🇴' }," in rc759_i18n and "{ code: Lang.FIL, native: 'Filipino', zh: '菲律宾语', flag: '🇵🇭' }," in rc759_i18n,
         "'fi', 'cs', 'ro', 'fil'" in rc759_hyg,
         rc759_i18n.count('"ro": "') >= 1449 and rc759_i18n.count('"fil": "') >= 1449,
-        len(rc759_dict_rows) == 7229 and all(('"ro": ' in ln and '"fil": ' in ln) for ln in rc759_dict_rows),
-        sum(1 for b in rc759_how_blocks if '\n    ro: [' in b and '\n    fil: [' in b) == 439 and '  ro?: string[];' in rc759_how and '  fil?: string[];' in rc759_how,
+        len(rc759_dict_rows) == 7250 and all(('"ro": ' in ln and '"fil": ' in ln) for ln in rc759_dict_rows),
+        sum(1 for b in rc759_how_blocks if '\n    ro: [' in b and '\n    fil: [' in b) == 440 and '  ro?: string[];' in rc759_how and '  fil?: string[];' in rc759_how,
         "    } else if (lang === 'ro') {\n      arr = h.ro;\n    } else if (lang === 'fil') {\n      arr = h.fil;\n    }" in rc759_guide,
         "if (code === 'ro') { return $r('app.media.fl_ro'); }" in rc759_settings and "if (code === 'fil') { return $r('app.media.fl_ph'); }" in rc759_settings,
         "'ro':" in rc759_card and "'fil':" in rc759_card,
@@ -1984,8 +1984,8 @@ def main():
         "'he': re.compile(r'[\\u0590-\\u05ff]')," in rc760_tit,
         "private arabicScriptTag(): boolean" in rc760_common and "c === 'ar' || c === 'fa' || c === 'ur'" in rc760_common,
         rc760_i18n.count('"fa": "') >= 1449 and rc760_i18n.count('"ur": "') >= 1449 and rc760_i18n.count('"he": "') >= 1449,
-        len(rc760_dict_rows) == 7229 and all(('"fa": ' in ln and '"ur": ' in ln and '"he": ' in ln) for ln in rc760_dict_rows),
-        sum(1 for b in rc760_how_blocks if '\n    fa: [' in b and '\n    ur: [' in b and '\n    he: [' in b) == 439 and '  fa?: string[];' in rc760_how and '  ur?: string[];' in rc760_how and '  he?: string[];' in rc760_how,
+        len(rc760_dict_rows) == 7250 and all(('"fa": ' in ln and '"ur": ' in ln and '"he": ' in ln) for ln in rc760_dict_rows),
+        sum(1 for b in rc760_how_blocks if '\n    fa: [' in b and '\n    ur: [' in b and '\n    he: [' in b) == 440 and '  fa?: string[];' in rc760_how and '  ur?: string[];' in rc760_how and '  he?: string[];' in rc760_how,
         "    } else if (lang === 'fa') {\n      arr = h.fa;\n    } else if (lang === 'ur') {\n      arr = h.ur;\n    } else if (lang === 'he') {\n      arr = h.he;\n    }" in rc760_guide,
         "if (code === 'fa') { return $r('app.media.fl_ir'); }" in rc760_settings and "if (code === 'ur') { return $r('app.media.fl_pk'); }" in rc760_settings and "if (code === 'he') { return $r('app.media.fl_il'); }" in rc760_settings,
         "'fa':" in rc760_card and "'ur':" in rc760_card and "'he':" in rc760_card,
@@ -2025,8 +2025,8 @@ def main():
         "  MR = 'mr'," in rc762_i18n and "{ code: Lang.MR, native: 'मराठी', zh: '马拉地语', flag: '🇮🇳' }," in rc762_i18n,
         "'fa', 'ur', 'he', 'mr']" in rc762_hyg and "'mr': re.compile(r'[\\u0900-\\u097f]')," in rc762_hyg and "'mr': re.compile(r'[\\u0900-\\u097f]')," in rc762_tit,
         rc762_i18n.count('"mr": "') >= 1449,
-        len(rc762_dict_rows) == 7229 and all('"mr": ' in ln for ln in rc762_dict_rows),
-        sum(1 for b in rc762_how_blocks if '\n    mr: [' in b) == 439 and '  mr?: string[];' in rc762_how,
+        len(rc762_dict_rows) == 7250 and all('"mr": ' in ln for ln in rc762_dict_rows),
+        sum(1 for b in rc762_how_blocks if '\n    mr: [' in b) == 440 and '  mr?: string[];' in rc762_how,
         "    } else if (lang === 'mr') {\n      arr = h.mr;\n    }" in rc762_guide,
         "if (code === 'mr') { return $r('app.media.fl_in'); }" in rc762_settings,
         "'mr':" in rc762_card,
@@ -2278,7 +2278,7 @@ def main():
     rc770_ok = all((
         "static readonly IDS: string[] = ['list', 'lanes', 'honeycomb', 'gravity'];" in rc770_hl and "AppStorage.get<string>('forcedHomeLayout')" in rc770_hl and "AppStorage.setOrCreate<number>('layoutRev', HomeLayout.rev() + 1);" in rc770_hl and 'static isField(id: string): boolean {' in rc770_hl,
         "static readonly IDS: string[] = ['follow', 'classic', 'sharp', 'pill', 'seal', 'jelly'];" in rc770_if and "if (c === 'follow') {" in rc770_if and "if (s === 'sharp' || s === 'pill' || s === 'seal') {" in rc770_if and 'static jellyRadii(size: number): number[] {' in rc770_if,
-        rc770_it.count("case '") == 439 and "static readonly FALLBACK: string = '#6466F1';" in rc770_it,
+        rc770_it.count("case '") == 440 and "static readonly FALLBACK: string = '#6466F1';" in rc770_it,
         'setup(count: number, trayW: number, trayH: number, tokenSize: number, jelly: boolean): void {' in rc770_tp and 'step(dtIn: number, gx: number, gy: number): void {' in rc770_tp and 'const push: number = ov * soft * 0.5;' in rc770_tp and 'const jt: number = -vt * stick * 0.5;' in rc770_tp and 'if (av > this.imp[i]) { this.imp[i] = av; }' in rc770_tp and 'export class LaneSource implements IDataSource {' in rc770_ls and 'onDataReloaded();' in rc770_ls,
         'export struct IconFace {' in rc770_face and "@Prop gid: string = '';" in rc770_face and '@Prop side: number = 56;' in rc770_face and 'if (!this.breathe) {' in rc770_face and 'if (this.isJelly()) {' in rc770_face and '.animation({ duration: 360, curve: curves.springMotion(0.26, 0.58) })' in rc770_face,
         "import { IconFace } from './IconFace';" in rc770_cm and 'IconFace({ gid: this.meta.id, side: 56 })' in rc770_cm,
@@ -2419,8 +2419,8 @@ def main():
     rc775_prov_path = os.path.join(ROOT, 'assets', 'rc775_surakarta', 'PROVENANCE.json')
     rc775_prov = json.load(io.open(rc775_prov_path, encoding='utf-8')) if os.path.exists(rc775_prov_path) else {}
     rc775_icon_ok = len(rc775_b) == 164551 and hashlib.sha256(rc775_b).hexdigest() == '06b3e84e8a80c530777aec6c0aa67a77166700d5556b6cd9629ca81d17ca0bfe' and rc775_b[:8].hex() == '89504e470d0a1a0a' and rc775_b[16:24] == b'\x00\x00\x01\x00\x00\x00\x01\x00' and rc775_prov.get('count') == 2 and any(f.get('file') == 'gico_surakarta.png' and f.get('sha256') == '06b3e84e8a80c530777aec6c0aa67a77166700d5556b6cd9629ca81d17ca0bfe' and f.get('bytes') == 164551 for f in rc775_prov.get('files', []))
-    rc775_reg_ok = len(re.findall(r"id: '([a-z0-9_]+)'", rc775_reg)) == 439 and len(re.findall(r'category: GameCategory\.BOARD', rc775_reg)) == 47 and "id: 'surakarta', name: '苏拉卡尔塔棋', tagline: '绕角环滑行，吃光对手十二子！', category: GameCategory.BOARD" in rc775_reg and "enName: 'Surakarta', enTagline: 'Slide around the corner loops and capture all twelve!'" in rc775_reg
-    rc775_wire_ok = ("case 'surakarta': return $r('app.media.gico_surakarta');" in rc775_icons and "case 'surakarta': return '#34414C';" in rc775_tint and rc775_tint.count("case '") == 439 and "this.gameId === 'surakarta'" in rc775_host and "GSurakarta({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })" in rc775_host)
+    rc775_reg_ok = len(re.findall(r"id: '([a-z0-9_]+)'", rc775_reg)) == 440 and len(re.findall(r'category: GameCategory\.BOARD', rc775_reg)) == 48 and "id: 'surakarta', name: '苏拉卡尔塔棋', tagline: '绕角环滑行，吃光对手十二子！', category: GameCategory.BOARD" in rc775_reg and "enName: 'Surakarta', enTagline: 'Slide around the corner loops and capture all twelve!'" in rc775_reg
+    rc775_wire_ok = ("case 'surakarta': return $r('app.media.gico_surakarta');" in rc775_icons and "case 'surakarta': return '#34414C';" in rc775_tint and rc775_tint.count("case '") == 440 and "this.gameId === 'surakarta'" in rc775_host and "GSurakarta({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })" in rc775_host)
     rc775_engine_ok = all(x in rc775_game for x in ['const SK_MAXPLY: number = 80;', 'const SK_S: number = 34;', 'function skLoopArrive(', 'function skLine(', 'function skCapturesFrom(', 'function skAllMoves(', 'function skChooseAi(', 'function skHint(', 'function skNoCapOutcome(', 'SURAKARTATEST ', 'LanRace.noteStart()', 'LanRace.noteDone()', 'skLoopArrive(ctx, li, 1 - side, 1);', 'skLoopArrive(ctx, li, 1 - side, -1);', 'return skIterDeep(board, who, 4, 1500);', 'return skIterDeep(board, who, 2, 800);'])
     def rc775_row_langs(text, key):
         m = re.search(r'^  "' + re.escape(key) + r'": \{(.*)\},?\s*$', text, re.M)
@@ -2430,7 +2430,7 @@ def main():
     rc775_gi_ok = rc775_gi.count('  "苏拉卡尔塔棋": {') == 1 and all(rc775_row_langs(rc775_gi, k) == 31 for k in rc775_dkeys)
     rc775_hb = rc775_how[rc775_how.find("\n  'surakarta': {"):] if "\n  'surakarta': {" in rc775_how else ''
     rc775_hb = rc775_hb[:rc775_hb.find('\n  },') + 5] if '\n  },' in rc775_hb else ''
-    rc775_how_ok = len(re.findall(r"\n  '([a-z0-9_]+)': \{", rc775_how)) == 439 and len(re.findall(r'^    [a-z-]+: \[', rc775_hb, re.M)) == 31 and len(re.findall(r"^      '", rc775_hb, re.M)) == 124 and all(('\n    ' + x + ': [') in rc775_hb for x in ['zh', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr'])
+    rc775_how_ok = len(re.findall(r"\n  '([a-z0-9_]+)': \{", rc775_how)) == 440 and len(re.findall(r'^    [a-z-]+: \[', rc775_hb, re.M)) == 31 and len(re.findall(r"^      '", rc775_hb, re.M)) == 124 and all(('\n    ' + x + ': [') in rc775_hb for x in ['zh', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr'])
     checks.append(('RC775 new game #439 Surakarta 苏拉卡尔塔棋 (BOARD 45->46; 438 games / 32 languages): original ArkTS engine (8 corner loops = 4 corners x k1/k2, 16 tangent ports, skCapturesFrom tangent-entry loop-arc search with used-loop guard & start-dot-as-empty, king-step moves), 3 AI levels (easy 1-ply among top-3, normal depth 2, hard iterative deepening to depth 4 time-limited 1500ms), hint depth 2/3 with why reasons, scores 100/40/20 -5/hint floor 20, 3-fold + 80-ply no-capture rules, SURAKARTATEST 10 checks; gico_surakarta.png 256x256 RGBA 164,551 B sha256 06b3e84e... (Doubao 1024 source 2,065,987 B d8cefc87..., visual review OK; assets/rc775_surakarta/PROVENANCE.json); GAME_NAME/GAME_TAGLINE surakarta 31 langs; 27 new DICT rows x 31 langs (all 31 language columns present); HowTo 31 languages x 4 paragraphs; IconTint 438 cases; registry 438 / BOARD 46; GameHost wired; selfcheck counts 437->438', rc775_icon_ok and rc775_reg_ok and rc775_wire_ok and rc775_engine_ok and rc775_i18n_ok and rc775_gi_ok and rc775_how_ok))
     # RC776: 新游戏 #440 达拉棋 Dara（BOARD 46→47；439 款 / 32 语）— 原创规则引擎/三档 AI/提示与理由/自测 + 豆包原创图标 + 32 语名称·标语·HowTo·界面
     rc776_ets = os.path.join(ROOT, 'entry', 'src', 'main', 'ets')
@@ -2447,25 +2447,56 @@ def main():
     rc776_prov_path = os.path.join(ROOT, 'assets', 'rc776_dara', 'PROVENANCE.json')
     rc776_prov = json.load(io.open(rc776_prov_path, encoding='utf-8')) if os.path.exists(rc776_prov_path) else {}
     rc776_icon_ok = len(rc776_b) == 145738 and hashlib.sha256(rc776_b).hexdigest() == 'e085e9ec24ab1ef8bc45996d3889aaa074a53c1f5cd992abb4f3277629028483' and rc776_b[:8].hex() == '89504e470d0a1a0a' and rc776_b[16:24] == b'\x00\x00\x01\x00\x00\x00\x01\x00' and rc776_prov.get('count') == 2 and any(f.get('file') == 'gico_dara.png' and f.get('sha256') == 'e085e9ec24ab1ef8bc45996d3889aaa074a53c1f5cd992abb4f3277629028483' and f.get('bytes') == 145738 for f in rc776_prov.get('files', [])) and rc776_prov.get('icon', {}).get('sourceBytes') == 1794518 and rc776_prov.get('icon', {}).get('sourceSha256') == 'ca44288d141fc9b0ab5437170dac1a2b1cff3b3bce9ffd941df41c0251f1c91e'
-    rc776_reg_ok = len(re.findall(r"id: '([a-z0-9_]+)'", rc776_reg)) == 439 and len(re.findall(r'category: GameCategory\.BOARD', rc776_reg)) == 47 and "id: 'dara', name: '达拉棋', tagline: '成三吃子，把对手吃到只剩两子！', category: GameCategory.BOARD" in rc776_reg and "enName: 'Dara', enTagline: 'Line up three to capture — cut your rival down to two!'" in rc776_reg
-    rc776_wire_ok = ("case 'dara': return $r('app.media.gico_dara');" in rc776_icons and "case 'dara': return '#9D7759';" in rc776_tint and rc776_tint.count("case '") == 439 and "this.gameId === 'dara'" in rc776_host and "GDara({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })" in rc776_host)
+    rc776_reg_ok = len(re.findall(r"id: '([a-z0-9_]+)'", rc776_reg)) == 440 and len(re.findall(r'category: GameCategory\.BOARD', rc776_reg)) == 48 and "id: 'dara', name: '达拉棋', tagline: '成三吃子，把对手吃到只剩两子！', category: GameCategory.BOARD" in rc776_reg and "enName: 'Dara', enTagline: 'Line up three to capture — cut your rival down to two!'" in rc776_reg
+    rc776_wire_ok = ("case 'dara': return $r('app.media.gico_dara');" in rc776_icons and "case 'dara': return '#9D7759';" in rc776_tint and rc776_tint.count("case '") == 440 and "this.gameId === 'dara'" in rc776_host and "GDara({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })" in rc776_host)
     rc776_engine_ok = all(x in rc776_game for x in ['const DR_MAXPLY: number = 80;', 'const DR_CELL: number = 44;', 'interface DrMove', 'function drMoves(', 'function drInThree(', 'function drEligible(', 'function drAddSlide(', 'function drNegamax(', 'function drIterDeep(', 'function drEasyPick(', 'function drChooseAi(', 'function drHint(', 'DARATEST ', 'LanRace.noteStart()', 'LanRace.noteDone()', 'return drIterDeep(b, who, phase, 4, 1500);', 'return drIterDeep(b, who, phase, 2, 800);', 'if (h >= 4 || v >= 4) { return; }', 'DARA_MOVE who=me kind='])
     rc776_dkeys = ['达拉棋', '成三吃子，把对手吃到只剩两子！', '落子阶段', '走子阶段', '点空格落子。', '点自己的棋子，再点高亮空格。', '已选中，点天蓝圈走一步。', '这里不能走。', '落下一子。', '成三！点红圈里的敌子吃掉。', '吃掉 1 子！', '电脑落下一子。', '电脑成三，吃掉了你的 1 子。', '对手只剩 2 子，你赢了！', '电脑无子可走，你赢了！', '你只剩 2 子，输了。', '你无子可走，输了。', '连续 40 轮无吃子：和棋。', '提示：把棋子放到绿圈。', '提示：按青圈与绿圈行动。', '提示：这步能成三吃子，红圈是要吃的敌子。', '为什么：往后看 {0} 层，这步最稳；走完你 {1} 子、电脑 {2} 子。', '为什么：这步成三吃掉对方 1 子，吃后你 {0} 子、电脑 {1} 子。']
     rc776_i18n_ok = rc775_row_langs(rc776_i18n, 'dara') == 31 and '達拉棋' in rc776_i18n
     rc776_gi_ok = rc776_gi.count('  "达拉棋": {') == 1 and all(rc775_row_langs(rc776_gi, k) == 31 for k in rc776_dkeys)
     rc776_hb = rc776_how[rc776_how.find("\n  'dara': {"):] if "\n  'dara': {" in rc776_how else ''
     rc776_hb = rc776_hb[:rc776_hb.find('\n  },') + 5] if '\n  },' in rc776_hb else ''
-    rc776_how_ok = len(re.findall(r"\n  '([a-z0-9_]+)': \{", rc776_how)) == 439 and len(re.findall(r'^    [a-z-]+: \[', rc776_hb, re.M)) == 31 and len(re.findall(r"^      '", rc776_hb, re.M)) == 124 and all(('\n    ' + x + ': [') in rc776_hb for x in ['zh', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr'])
+    rc776_how_ok = len(re.findall(r"\n  '([a-z0-9_]+)': \{", rc776_how)) == 440 and len(re.findall(r'^    [a-z-]+: \[', rc776_hb, re.M)) == 31 and len(re.findall(r"^      '", rc776_hb, re.M)) == 124 and all(('\n    ' + x + ': [') in rc776_hb for x in ['zh', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr'])
     checks.append(('RC776 new game #440 Dara 达拉棋 (BOARD 46->47; 439 games / 32 languages): original ArkTS engine for West African alignment game (5x6=30 cells; drop phase 24 placements with no captures; move phase orthogonal slides; own 4+-in-a-row ILLEGAL in both phases; a move creating a maximal own run of EXACTLY 3 at the destination must capture one enemy stone not in an enemy 3-run, one capture even for double three, none if all enemies are in threes; lose if <3 stones or no legal move; 3-fold + 80-ply no-capture draw); drMoves/drAddSlide/drInThree/drEligible/drNegamax/drIterDeep/drChooseAi/drHint; AI tiers easy 1-ply top-3 random / normal depth 2 800ms / hard iterative up to depth 4 1500ms; hints 2/3; DARATEST 11 assertions; Canvas 312x268 cells; gico_dara.png 256x256 RGBA 145,738 B sha256 e085e9ec... (Doubao 1024 source 1,794,518 B ca44288d..., watercolor grid with glowing amber three-in-a-row + ringed indigo target, visual review OK; assets/rc776_dara/PROVENANCE.json, IconTint #9D7759); GAME_NAME/GAME_TAGLINE dara 31 langs; 23 new DICT rows x 31 langs; HowTo 31 languages x 4 paragraphs (108,213 chars); registry 439 / BOARD 47; selfcheck counts 438->439 / 7206->7229', rc776_icon_ok and rc776_reg_ok and rc776_wire_ok and rc776_engine_ok and rc776_i18n_ok and rc776_gi_ok and rc776_how_ok))
     # RC777: AI 同分最优步随机化（苏拉卡尔塔棋 + 达拉棋 普通/困难档；提示保持确定性）
     rc777_sk = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games', 'GSurakarta.ets'), encoding='utf-8').read()
     rc777_dr = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'games', 'GDara.ets'), encoding='utf-8').read()
     rc777_ok = all((('const jitterTie: boolean = limitMs > 700;' in t) and ('if (jitterTie) {' in t) and ('v === localV' in t) and ('Math.random() < 0.5' in t)) for t in (rc777_sk, rc777_dr)) and 'return skIterDeep(board, who, 4, 1500);' in rc777_sk and 'return skIterDeep(board, who, 2, 800);' in rc777_sk and 'return skIterDeep(board, who, depth, 700);' in rc777_sk and 'return drIterDeep(b, who, phase, 4, 1500);' in rc777_dr and 'return drIterDeep(b, who, phase, 2, 800);' in rc777_dr and 'return drIterDeep(b, who, phase, depth, 700);' in rc777_dr and rc777_sk.count('jitterTie') >= 3 and rc777_dr.count('jitterTie') >= 3
     checks.append(('RC777 AI tie-break: GSurakarta.skIterDeep & GDara.drIterDeep root-level equal-value tie randomization + tail shuffle for AI tiers only (limitMs > 700 => normal 800ms / hard 1500ms), hints (skHint/drHint 700ms) remain deterministic, depthMax/limits unchanged (4/1500, 2/800, 3/2/700); zero i18n/HUD/registry change', rc777_ok))
+    # RC778: 新游戏 #441 动物将棋 Dobutsu Shogi（BOARD 47→48；440 款 / 32 语）— 原创 3×4 将棋规则引擎/三档 AI/提示与理由/自测 + 豆包原创图标 + 32 语名称·标语·HowTo·界面
+    rc778_ets = os.path.join(ROOT, 'entry', 'src', 'main', 'ets')
+    rc778_game = io.open(os.path.join(rc778_ets, 'games', 'GDobutsu.ets'), encoding='utf-8').read()
+    rc778_reg = io.open(os.path.join(rc778_ets, 'core', 'GameRegistry.ets'), encoding='utf-8').read()
+    rc778_icons = io.open(os.path.join(rc778_ets, 'core', 'GameIcons.ets'), encoding='utf-8').read()
+    rc778_tint = io.open(os.path.join(rc778_ets, 'core', 'IconTint.ets'), encoding='utf-8').read()
+    rc778_host = io.open(os.path.join(rc778_ets, 'pages', 'GameHost.ets'), encoding='utf-8').read()
+    rc778_i18n = io.open(os.path.join(rc778_ets, 'core', 'I18n.ets'), encoding='utf-8').read()
+    rc778_gi = io.open(os.path.join(rc778_ets, 'core', 'GameI18n.ets'), encoding='utf-8').read()
+    rc778_how = io.open(os.path.join(rc778_ets, 'core', 'GameHowTo.ets'), encoding='utf-8').read()
+    rc778_media = os.path.join(ROOT, 'entry', 'src', 'main', 'resources', 'base', 'media')
+    rc778_b = io.open(os.path.join(rc778_media, 'gico_dobutsu_shogi.png'), 'rb').read() if os.path.exists(os.path.join(rc778_media, 'gico_dobutsu_shogi.png')) else b''
+    rc778_prov_path = os.path.join(ROOT, 'assets', 'rc778_dobutsu', 'PROVENANCE.json')
+    rc778_prov = json.load(io.open(rc778_prov_path, encoding='utf-8')) if os.path.exists(rc778_prov_path) else {}
+    rc778_icon_ok = len(rc778_b) == 137500 and hashlib.sha256(rc778_b).hexdigest() == 'edb6d5760d155e6b812de6976935d1620a8706043915e94fba6b5041520f9889' and rc778_b[:8].hex() == '89504e470d0a1a0a' and rc778_b[16:24] == b'\x00\x00\x01\x00\x00\x00\x01\x00' and rc778_prov.get('icon', {}).get('sha256') == 'edb6d5760d155e6b812de6976935d1620a8706043915e94fba6b5041520f9889' and rc778_prov.get('icon', {}).get('tint') == '#E3E1C9' and rc778_prov.get('count') == 2
+    rc778_reg_ok = len(re.findall(r"id: '([a-z0-9_]+)'", rc778_reg)) == 440 and len(re.findall(r'category: GameCategory\.BOARD', rc778_reg)) == 48 and "id: 'dobutsu_shogi', name: '动物将棋', tagline: '3×4 迷你将棋：吃子入持驹，抓住对手的狮子！', category: GameCategory.BOARD, icon: '🦁', color: Palette.emerald," in rc778_reg and "enName: 'Dobutsu Shogi', enTagline:" in rc778_reg and "catch your rival's lion!" in rc778_reg
+    rc778_wire_ok = ("case 'dobutsu_shogi': return $r('app.media.gico_dobutsu_shogi');" in rc778_icons and "case 'dobutsu_shogi': return '#E3E1C9';" in rc778_tint and rc778_tint.count("case '") == 440 and "this.gameId === 'dobutsu_shogi'" in rc778_host and "GDobutsu({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })" in rc778_host and rc778_host.count('dobutsu_shogi') >= 2)
+    rc778_engine_ok = all(x in rc778_game for x in ['const DB_ROWS: number = 4;', 'const DB_COLS: number = 3;', 'function dbDirs(k: number, who: number): number[][] {', 'function dbInCheck(b: number[], who: number): boolean {', 'function dbWinMove(st: DbState, who: number, m: DbMove): boolean {', 'function dbLegal(st: DbState, who: number): DbMove[] {', 'function dbApply(st: DbState, who: number, m: DbMove): DbState {', 'function dbNegamax(st: DbState, who: number, depth: number, alphaIn: number, betaIn: number, sc: DbSearchCtx): number {', 'if (dbWinMove(st, who, ms0[i])) { return DB_MATE + depth; }', 'if (ck === DB_HEN) { ck = DB_CHICK; }', 'if (k === DB_CHICK && dbRow(m.to) === dbLastRow(who)) { nk = DB_HEN; }', 'if (dbKind(b[m.from]) === DB_LION && dbRow(m.to) === dbLastRow(who)) { return true; }', 'if (b[m.to] !== 0 && dbKind(b[m.to]) === DB_LION) { return true; }', 'const jitterTie: boolean = limitMs > 700;', 'jitterTie ? DB_INF : -alpha', 'v === localV', 'Math.random() < 0.5', 'if (level === 1) { return dbIterDeep(st, who, 6, 800); }', 'return dbIterDeep(st, who, 10, 1500);', 'return dbIterDeep(st, who, depth, 700);', "'DOBUTSUTEST '", 'const DB_W: number = 270;', 'const DB_H: number = 348;']) and rc778_game.count('jitterTie') >= 3
+    def rc778_row_langs(text, key):
+        m = re.search(r'^  "' + re.escape(key) + r'": \{(.*)\},?\s*$', text, re.M)
+        return len(re.findall(r'"[a-zA-Z-]+": ', m.group(1))) if m else -1
+    rc778_i18n_rows = re.findall(r'^  "dobutsu_shogi": \{(.*)\},?\s*$', rc778_i18n, re.M)
+    rc778_i18n_ok = len(rc778_i18n_rows) == 2 and all(len(re.findall(r'"[a-zA-Z-]+": ', r)) == 31 for r in rc778_i18n_rows) and 'Dobutsu Shogi' in rc778_i18n
+    rc778_dkeys = ['动物将棋', '3×4 迷你将棋：吃子入持驹，抓住对手的狮子！', '狮子', '长颈鹿', '大象', '小鸡', '母鸡', '你的持驹：', '电脑的持驹：{0}', '点你的棋子，或点持驹打入。', '已选中，点高亮空格打入。', '打入了{0}。', '电脑打入了{0}。', '吃掉了对方的{0}！', '电脑吃掉了你的{0}。', '小鸡升变为母鸡！', '电脑的小鸡升变为母鸡！', '将军！', '你被将军了！', '你抓住了对手的狮子，赢了！', '你的狮子冲到对方底线，赢了！', '你的狮子被抓住了，输了。', '电脑的狮子冲到你的底线，你输了。', '提示：移动青圈的棋子到绿圈。', '提示：从持驹把{0}打入绿圈。']
+    rc778_gi_ok = rc778_gi.count('  "动物将棋": {') == 1 and all(rc778_row_langs(rc778_gi, k) == 31 for k in rc778_dkeys)
+    rc778_hb = rc778_how[rc778_how.find("\n  'dobutsu_shogi': {"):] if "\n  'dobutsu_shogi': {" in rc778_how else ''
+    rc778_hb = rc778_hb[:rc778_hb.find('\n  },') + 5] if '\n  },' in rc778_hb else ''
+    rc778_hlangs = ['zh', 'en', 'ja', 'ko', 'fr', 'de', 'es', 'ru', 'ar', 'pt', 'it', 'tr', 'vi', 'id', 'hi', 'nl', 'pl', 'uk', 'sv', 'da', 'nb', 'ms', 'el', 'fi', 'cs', 'ro', 'fil', 'fa', 'ur', 'he', 'mr']
+    rc778_how_ok = len(re.findall(r"\n  '([a-z0-9_]+)': \{", rc778_how)) == 440 and len(re.findall(r'^    [a-z-]+: \[', rc778_hb, re.M)) == 31 and len(re.findall(r"^      '", rc778_hb, re.M)) == 124 and all(('\n    ' + x + ': [') in rc778_hb for x in rc778_hlangs) and '3×4' in rc778_hb
+    rc778_ok = rc778_icon_ok and rc778_reg_ok and rc778_wire_ok and rc778_engine_ok and rc778_i18n_ok and rc778_gi_ok and rc778_how_ok
+    checks.append(('RC778 new game #441 Dobutsu Shogi 动物将棋 (BOARD 47->48; 440 games / 32 languages): original ArkTS engine for 3x4 animal shogi (Lion 8-dir, Giraffe orthogonal 1, Elephant diagonal 1, Chick forward 1, Hen 6-dir; capture to hand, mandatory promotion, hen demotes in hand, hand drops on any empty square, chick dropped on last rank stays chick and cannot move; win by capturing the Lion or moving own Lion safely onto the far rank (try); no legal move loses; threefold repetition (board + both hands + side to move) draws); 3-tier AI (easy 1-ply top-3 random 60/25/15 + takes immediate wins; normal iterative deepening up to 6 plies 800ms; hard up to 10 plies 1500ms; hints 2/3 plies 700ms deterministic; leaf depth<=0 checks terminal win / no legal move before static eval; AI tiers use exact full-window root values + 50% equal-best tie randomization + tail shuffle, which fixes the RC777 bound-equals-tie risk); DOBUTSUTEST 11 assertions (t1 setup 4+4 moves, t2 promotion both sides, t3 chick drop on last rank, t4 capture to hand + hen demotion, t5 lion capture wins, t6 safe try wins / guarded try illegal / AI try, t7 check evasion only captures, t8 checkmate, t9 stalemate, t10 AI tiers + hint + mate found, t11 scoring); Canvas 306x392 original animal glyphs on 64x70 tiles, hand chips; logs DOBUTSU_START/MOVE/AI/HINT/END + DOBUTSUTEST; Doubao icon gico_dobutsu.png 137500 B sha256 edb6d576... tint #E3E1C9; 25 new DICT rows x 31 + GAME_NAME/GAME_TAGLINE 31 + HowTo 4x31; zero change to existing games', rc778_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC777_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC778_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
