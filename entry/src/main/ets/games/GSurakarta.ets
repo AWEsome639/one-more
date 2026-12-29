@@ -354,6 +354,14 @@ function skOrderFirst(moves: SkMove[], orderFirst: SkMove): SkMove[] {
 }
 
 /** 迭代加深 αβ 选步：depthMax 层，limitMs 毫秒；超时丢弃未完成的一层，返回上一层最优合法步 */
+// RC781：AI 档的重复局面规避（与 RC780 动物将棋同一机制）。aiTurn 选步前把已出现过的局面键（posSeen）暂存到模块级表；
+// 根节点对「走完后局面将第 2 次 / 第 3 次重现」的着法施加和棋惩罚（第 3 次即判和 → 重罚；第 2 次 → 轻罚），让 AI 档优先求变。提示档与简单档不读该表。
+let skRepKeys: string[] = [];
+
+function skPosKey(b: number[], turn: number): string {
+  return b.join('') + '|' + String(turn);
+}
+
 function skIterDeep(board: number[], who: number, depthMax: number, limitMs: number): SkPick {
   const moves: SkMove[] = skAllMoves(board, who);
   if (moves.length === 0) { return skPick(skNone(), -SK_MATE, 0, 0); }
@@ -379,8 +387,15 @@ function skIterDeep(board: number[], who: number, depthMax: number, limitMs: num
     let complete: boolean = true;
     for (let i = 0; i < ordered.length; i++) {
       const nb: number[] = skApplyMove(board, ordered[i]);
-      const v: number = -skNegamax(nb, 3 - who, d - 1, -SK_INF, jitterTie ? SK_INF : -alpha, sc);
+      let v: number = -skNegamax(nb, 3 - who, d - 1, -SK_INF, jitterTie ? SK_INF : -alpha, sc);
       if (sc.aborted) { complete = false; break; }
+      // RC781：AI 档重复局面规避（只罚非胜分着法；提示 700ms 的 jitterTie=false 路径不进入）。
+      if (jitterTie && skRepKeys.length > 0 && v < SK_MATE - 1000) {
+        const childKey: string = skPosKey(nb, 3 - who);
+        let seen: number = 0;
+        for (let q = 0; q < skRepKeys.length; q++) { if (skRepKeys[q] === childKey) { seen += 1; } }
+        if (seen >= 2) { v = -250; } else if (seen === 1) { v = v - 50; }
+      }
       if (v > localV || (jitterTie && v === localV && v > -SK_INF && Math.random() < 0.5)) { localV = v; localBest = ordered[i]; }
       if (v > alpha) { alpha = v; }
     }
@@ -562,7 +577,9 @@ export struct GSurakarta {
   private aiTurn(s: number): void {
     if (s !== this.seq || this.testing || this.over || this.turn !== SK_AI) { return; }
     const t0: number = Date.now();
+    skRepKeys = this.posSeen.slice();
     const p: SkPick = skChooseAi(this.board, SK_AI, this.diff);
+    skRepKeys = [];
     if (p.move.kind < 0) { this.finish(1, 'stuck_ai'); return; }
     const nb: number[] = skApplyMove(this.board, p.move);
     this.board = nb;
@@ -584,7 +601,7 @@ export struct GSurakarta {
 
   /** 记录当前局面（含行棋方）：三次重现判和；连续 80 半回合（40 轮）无吃子 → 子多者胜 / 相同判和 */
   private recordDraw(): boolean {
-    const key: string = this.board.join('') + '|' + String(this.turn);
+    const key: string = skPosKey(this.board, this.turn);
     let c: number = 1;
     for (let i = 0; i < this.posSeen.length; i++) { if (this.posSeen[i] === key) { c += 1; } }
     this.posSeen.push(key);

@@ -219,6 +219,14 @@ function drOrderFirst(moves: DrMove[], orderFirst: DrMove): DrMove[] {
 }
 
 /** 迭代加深 αβ：depthMax 层、limitMs 限时；超时丢弃未完成层并取上一层最优合法步 */
+// RC781：AI 档的重复局面规避（与 RC780 动物将棋同一机制）。aiTurn 选步前把已出现过的局面键（posSeen）暂存到模块级表；
+// 根节点对「走完后局面将第 2 次 / 第 3 次重现」的着法施加和棋惩罚（第 3 次即判和 → 重罚；第 2 次 → 轻罚），让 AI 档优先求变。提示档与简单档不读该表。
+let drRepKeys: string[] = [];
+
+function drPosKey(b: number[], phase: number, turn: number): string {
+  return b.join('') + '|' + String(phase) + '|' + String(turn);
+}
+
 function drIterDeep(b: number[], who: number, phase: number, depthMax: number, limitMs: number): DrPick {
   const moves: DrMove[] = drMoves(b, who, phase);
   if (moves.length === 0) { return drPick(drNone(), -DR_MATE, 0, 0); }
@@ -245,8 +253,15 @@ function drIterDeep(b: number[], who: number, phase: number, depthMax: number, l
     for (let i = 0; i < ordered.length; i++) {
       const nb: number[] = drApply(b, who, ordered[i]);
       const np: number = drNextPhase(nb, phase);
-      const v: number = -drNegamax(nb, 3 - who, np, d - 1, -DR_INF, jitterTie ? DR_INF : -alpha, sc);
+      let v: number = -drNegamax(nb, 3 - who, np, d - 1, -DR_INF, jitterTie ? DR_INF : -alpha, sc);
       if (sc.aborted) { complete = false; break; }
+      // RC781：AI 档重复局面规避（只罚非胜分着法；提示 700ms 的 jitterTie=false 路径不进入）。
+      if (jitterTie && drRepKeys.length > 0 && v < DR_MATE - 1000) {
+        const childKey: string = drPosKey(nb, np, 3 - who);
+        let seen: number = 0;
+        for (let q = 0; q < drRepKeys.length; q++) { if (drRepKeys[q] === childKey) { seen += 1; } }
+        if (seen >= 2) { v = -250; } else if (seen === 1) { v = v - 50; }
+      }
       if (v > localV || (jitterTie && v === localV && v > -DR_INF && Math.random() < 0.5)) { localV = v; localBest = ordered[i]; }
       if (v > alpha) { alpha = v; }
     }
@@ -442,7 +457,9 @@ export struct GDara {
   private aiTurn(s: number): void {
     if (s !== this.seq || this.testing || this.over || this.turn !== DR_AI || this.pendingCap) { return; }
     const t0: number = Date.now();
+    drRepKeys = this.posSeen.slice();
     const p: DrPick = drChooseAi(this.board, DR_AI, this.phase, this.diff);
+    drRepKeys = [];
     if (p.move.from === -2) { this.finish(1, 'stuck_ai'); return; }
     const wasPhase: number = this.phase;
     this.board = drApply(this.board, DR_AI, p.move);
@@ -472,7 +489,7 @@ export struct GDara {
 
   /** 记录当前局面（棋盘 + 阶段 + 行棋方）：三次重现判和；阶段 2 连续 80 半回合无吃子判和 */
   private recordDraw(): boolean {
-    const key: string = this.board.join('') + '|' + String(this.phase) + '|' + String(this.turn);
+    const key: string = drPosKey(this.board, this.phase, this.turn);
     let c: number = 1;
     for (let i = 0; i < this.posSeen.length; i++) { if (this.posSeen[i] === key) { c += 1; } }
     this.posSeen.push(key);
