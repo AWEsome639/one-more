@@ -57,14 +57,45 @@ interface FnCont { dir: number; to: number; app: number[]; wdr: number[]; }
 
 function fnRow(idx: number): number { return Math.floor(idx / FN_COLS); }
 function fnCol(idx: number): number { return idx % FN_COLS; }
-function fnStrong(idx: number): boolean { return (fnRow(idx) + fnCol(idx)) % 2 === 0; }
-
-function fnStep(idx: number, k: number): number {
-  const r: number = fnRow(idx) + FN_DR[k];
-  const c: number = fnCol(idx) + FN_DC[k];
-  if (r < 0 || r >= FN_ROWS || c < 0 || c >= FN_COLS) { return -1; }
-  return r * FN_COLS + c;
+/** RC783：预计算表（强点布尔 / 45×8 步进表 / 位置分表），用查表替换热路径里的除法取模，语义与原函数完全一致 */
+function fnBuildStrong(): boolean[] {
+  const t: boolean[] = [];
+  for (let i = 0; i < FN_N; i++) { t.push((fnRow(i) + fnCol(i)) % 2 === 0); }
+  return t;
 }
+
+function fnBuildStepTbl(): number[] {
+  const t: number[] = [];
+  for (let i = 0; i < FN_N; i++) {
+    const strong: boolean = (fnRow(i) + fnCol(i)) % 2 === 0;
+    for (let k = 0; k < 8; k++) {
+      if (k >= 4 && !strong) { t.push(-2); continue; }
+      const r: number = fnRow(i) + FN_DR[k];
+      const c: number = fnCol(i) + FN_DC[k];
+      t.push((r < 0 || r >= FN_ROWS || c < 0 || c >= FN_COLS) ? -1 : r * FN_COLS + c);
+    }
+  }
+  return t;
+}
+
+function fnBuildBonus(): number[] {
+  const t: number[] = [];
+  for (let i = 0; i < FN_N; i++) {
+    let bonus: number = 0;
+    if ((fnRow(i) + fnCol(i)) % 2 === 0) { bonus += 2; }
+    if (i === 22) { bonus += 4; }
+    t.push(bonus);
+  }
+  return t;
+}
+
+const FN_STRONG: boolean[] = fnBuildStrong();
+const FN_STEP_TBL: number[] = fnBuildStepTbl();
+const FN_BONUS: number[] = fnBuildBonus();
+
+function fnStrong(idx: number): boolean { return FN_STRONG[idx]; }
+
+function fnStep(idx: number, k: number): number { return FN_STEP_TBL[idx * 8 + k]; }
 
 function fnEmpty(): number[] {
   const b: number[] = [];
@@ -241,7 +272,7 @@ function fnPosKey(b: number[], turn: number): string {
   return b.join('') + '|' + String(turn);
 }
 
-/** 叶子静态评估（行棋方视角）：子力差 ×100 + 强点占位差 ×2 + 中心占位差 ×4 */
+/** 叶子静态评估（行棋方视角）：子力差 ×100 + 强点占位差 ×2 + 中心占位差 ×4（表驱动，语义同原实现） */
 function fnEval(b: number[], who: number): number {
   const opp: number = 3 - who;
   let mat: number = 0;
@@ -249,13 +280,22 @@ function fnEval(b: number[], who: number): number {
   for (let i = 0; i < FN_N; i++) {
     const v: number = b[i];
     if (v === 0) { continue; }
-    let bonus: number = 0;
-    if (fnStrong(i)) { bonus += 2; }
-    if (i === 22) { bonus += 4; }
+    const bonus: number = FN_BONUS[i];
     if (v === who) { mat += 1; pos += bonus; }
     else if (v === opp) { mat -= 1; pos -= bonus; }
   }
   return mat * 100 + pos;
+}
+
+/** RC783：已知双方子数时的等价评估（搜索叶层用，省掉逐节点子数扫描） */
+function fnEvalCnt(b: number[], who: number, myCnt: number, oppCnt: number): number {
+  let pos: number = 0;
+  for (let i = 0; i < FN_N; i++) {
+    const v: number = b[i];
+    if (v === 0) { continue; }
+    if (v === who) { pos += FN_BONUS[i]; } else { pos -= FN_BONUS[i]; }
+  }
+  return (myCnt - oppCnt) * 100 + pos;
 }
 
 /** 吃子多的着法排前（简单插入排序，供 αβ 内部排序） */
@@ -269,23 +309,35 @@ function fnSortByCaps(ms: FnMove[]): void {
   }
 }
 
-function fnNegamax(b: number[], who: number, depth: number, alphaIn: number, betaIn: number, sc: FnSearchCtx): number {
+/** RC783：负极大 αβ（子数沿树传递；depth==1 内联叶评估；限时每 16 节点检查一次；语义与原实现一致） */
+function fnNegamax(b: number[], who: number, depth: number, alphaIn: number, betaIn: number, sc: FnSearchCtx, myCnt: number, oppCnt: number): number {
   sc.nodes += 1;
-  if ((sc.nodes & 63) === 0 && Date.now() - sc.t0 > sc.limit) { sc.aborted = true; }
+  if ((sc.nodes & 15) === 0 && Date.now() - sc.t0 > sc.limit) { sc.aborted = true; }
   if (sc.aborted) { return alphaIn; }
+  if (oppCnt === 0) { return FN_MATE + depth; }
+  if (myCnt === 0) { return -(FN_MATE + depth); }
   const opp: number = 3 - who;
-  if (fnCount(b, opp) === 0) { return FN_MATE + depth; }
-  if (fnCount(b, who) === 0) { return -(FN_MATE + depth); }
-  if (depth <= 0) { return fnEval(b, who); }
+  if (depth <= 0) { return fnEvalCnt(b, who, myCnt, oppCnt); }
   const ms: FnMove[] = fnGenMoves(b, who);
   if (ms.length === 0) { return -(FN_MATE + depth); }
   fnSortByCaps(ms);
   let alpha: number = alphaIn;
   let beta: number = betaIn;
   let best: number = -FN_INF;
+  if (depth === 1) {
+    for (let i = 0; i < ms.length; i++) {
+      const nb: number[] = fnApply(b, who, ms[i]);
+      const leftOpp: number = oppCnt - ms[i].caps.length;
+      const v: number = leftOpp <= 0 ? FN_MATE : -fnEvalCnt(nb, opp, leftOpp, myCnt);
+      if (v > best) { best = v; }
+      if (best > alpha) { alpha = best; }
+      if (alpha >= beta) { break; }
+    }
+    return best;
+  }
   for (let i = 0; i < ms.length; i++) {
     const nb: number[] = fnApply(b, who, ms[i]);
-    const v: number = -fnNegamax(nb, opp, depth - 1, -beta, -alpha, sc);
+    const v: number = -fnNegamax(nb, opp, depth - 1, -beta, -alpha, sc, oppCnt - ms[i].caps.length, myCnt);
     if (sc.aborted) { return alpha; }
     if (v > best) { best = v; }
     if (best > alpha) { alpha = best; }
@@ -319,6 +371,8 @@ function fnIterDeep(b: number[], who: number, depthMax: number, limitMs: number)
   const moves: FnMove[] = fnGenMoves(b, who);
   if (moves.length === 0) { return fnPick(fnNone(), -FN_MATE, 0, 0); }
   const sc: FnSearchCtx = { nodes: 0, t0: Date.now(), limit: limitMs, aborted: false };
+  const cntWho: number = fnCount(b, who);
+  const cntOpp: number = fnCount(b, 3 - who);
   let best: FnMove = moves[0];
   let bestV: number = 0;
   let reached: number = 0;
@@ -341,7 +395,7 @@ function fnIterDeep(b: number[], who: number, depthMax: number, limitMs: number)
     let complete: boolean = true;
     for (let i = 0; i < ordered.length; i++) {
       const nb: number[] = fnApply(b, who, ordered[i]);
-      let v: number = -fnNegamax(nb, 3 - who, d - 1, -FN_INF, jitterTie ? FN_INF : -alpha, sc);
+      let v: number = -fnNegamax(nb, 3 - who, d - 1, -FN_INF, jitterTie ? FN_INF : -alpha, sc, cntOpp - ordered[i].caps.length, cntWho);
       if (sc.aborted) { complete = false; break; }
       // RC782：AI 档重复局面规避（只罚非胜分着法；提示 700ms 的 jitterTie=false 路径不进入）。
       if (jitterTie && fnRepKeys.length > 0 && v < FN_MATE - 1000) {
