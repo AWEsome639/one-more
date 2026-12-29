@@ -271,6 +271,15 @@ function dbNegamax(st: DbState, who: number, depth: number, alphaIn: number, bet
   return best;
 }
 
+// RC780：AI 档的重复局面规避。aiTurn 选步前把当前对局已出现过的局面键（posSeen）暂存到模块级表；
+// 根节点对「走完后局面将第 2 次 / 第 3 次重现」的着法施加和棋惩罚（第 3 次即判和 → 重罚；第 2 次 → 轻罚），
+// 让 AI 档优先求变、不轻易把对局拖进三次重复和棋。提示档（jitterTie=false）与简单档不读该表。
+let dbRepKeys: string[] = [];
+
+function dbPosKey(st: DbState, turn: number): string {
+  return st.b.join(',') + '|' + st.hm.join('') + '|' + st.ha.join('') + '|' + String(turn);
+}
+
 function dbNone(): DbMove { return { from: -2, to: -2, drop: -2 }; }
 function dbSame(a: DbMove, b: DbMove): boolean { return a.from === b.from && a.to === b.to && a.drop === b.drop; }
 function dbPick(move: DbMove, value: number, nodes: number, depth: number): DbPick { return { move: move, value: value, nodes: nodes, depth: depth }; }
@@ -314,8 +323,16 @@ function dbIterDeep(st: DbState, who: number, depthMax: number, limitMs: number)
       if (dbWinMove(st, who, ordered[i])) {
         v = DB_MATE + d;
       } else {
-        v = -dbNegamax(dbApply(st, who, ordered[i]), 3 - who, d - 1, -DB_INF, jitterTie ? DB_INF : -alpha, sc);
+        const child: DbState = dbApply(st, who, ordered[i]);
+        v = -dbNegamax(child, 3 - who, d - 1, -DB_INF, jitterTie ? DB_INF : -alpha, sc);
         if (sc.aborted) { complete = false; break; }
+        // RC780：AI 档重复局面规避（只罚非胜分着法；提示 700ms 的 jitterTie=false 路径不进入）。
+        if (jitterTie && dbRepKeys.length > 0 && v < DB_MATE - 1000) {
+          const childKey: string = dbPosKey(child, 3 - who);
+          let seen: number = 0;
+          for (let q = 0; q < dbRepKeys.length; q++) { if (dbRepKeys[q] === childKey) { seen += 1; } }
+          if (seen >= 2) { v = -250; } else if (seen === 1) { v = v - 50; }
+        }
       }
       if (v > localV || (jitterTie && v === localV && v > -DB_INF && Math.random() < 0.5)) { localV = v; localBest = ordered[i]; }
       if (v > alpha) { alpha = v; }
@@ -554,7 +571,7 @@ export struct GDobutsu {
   }
 
   private posKey(): string {
-    return this.board.join(',') + '|' + this.handMe.join('') + '|' + this.handAi.join('') + '|' + String(this.turn);
+    return dbPosKey(this.st(), this.turn);
   }
 
   /** 记录当前局面（棋盘 + 双方持驹 + 行棋方）：第三次出现判和 */
@@ -583,7 +600,9 @@ export struct GDobutsu {
     if (s !== this.seq || this.testing || this.over || this.turn !== DB_AI) { return; }
     const t0: number = Date.now();
     const st: DbState = this.st();
+    dbRepKeys = this.posSeen.slice();
     const p: DbPick = dbChooseAi(st, DB_AI, this.diff);
+    dbRepKeys = [];
     if (p.move.from === -2) { this.finish(1, 'stuck_ai'); return; }
     const m: DbMove = p.move;
     const win: boolean = dbWinMove(st, DB_AI, m);
