@@ -227,7 +227,17 @@ function drIterDeep(b: number[], who: number, phase: number, depthMax: number, l
   let bestV: number = 0;
   let reached: number = 0;
   for (let d = 1; d <= depthMax; d++) {
+    // RC777：AI 档（普通 800ms / 困难 1500ms）根节点对同分最优步随机选取并打乱非首选顺序；提示（700ms）保持确定性。
+    const jitterTie: boolean = limitMs > 700;
     const ordered: DrMove[] = drOrderFirst(moves, reached > 0 ? best : drNone());
+    if (jitterTie) {
+      for (let k = ordered.length - 1; k > 1; k--) {
+        const j: number = 1 + Math.floor(Math.random() * k);
+        const tmp: DrMove = ordered[k];
+        ordered[k] = ordered[j];
+        ordered[j] = tmp;
+      }
+    }
     let alpha: number = -DR_INF;
     let localBest: DrMove = ordered[0];
     let localV: number = -DR_INF;
@@ -237,7 +247,7 @@ function drIterDeep(b: number[], who: number, phase: number, depthMax: number, l
       const np: number = drNextPhase(nb, phase);
       const v: number = -drNegamax(nb, 3 - who, np, d - 1, -DR_INF, -alpha, sc);
       if (sc.aborted) { complete = false; break; }
-      if (v > localV) { localV = v; localBest = ordered[i]; }
+      if (v > localV || (jitterTie && v === localV && v > -DR_INF && Math.random() < 0.5)) { localV = v; localBest = ordered[i]; }
       if (v > alpha) { alpha = v; }
     }
     if (complete) { best = localBest; bestV = localV; reached = d; }
