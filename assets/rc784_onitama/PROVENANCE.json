@@ -1,0 +1,28 @@
+{
+ "round": 69,
+ "rc": "RC784",
+ "game": "#443 鬼手棋 Onitama",
+ "icon": {
+  "file": "gico_onitama.png",
+  "bytes": 143304,
+  "sha256": "9c31f6b9924299f3ffbf3a7a81b4fbcf170e3e4928cde7087a69a382cd6ade8c",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#D5C1AA"
+ },
+ "source": {
+  "raw": "out/art_rc784_icon/jobs/onitama_icon/_raw.png",
+  "raw_bytes": 3814464,
+  "raw_sha256": "1cb185526a092b9ac164b8647f2ab014b374b253c75ead018ba8aaa01d2677f2",
+  "src_1024": "assets/rc784_onitama/icon_src_1024.png",
+  "src_bytes": 1873946,
+  "src_sha256": "d5291fb378c7a9833158b2e8a11fcab0eddcff8505ae71d5e7340e756876e87b",
+  "mask": "rounded_rectangle radius 224 on 1024 then LANCZOS to 256"
+ },
+ "generator": "Doubao CLI image generation (doubao-cli run.cjs -p <prompt> --permission-mode always_allow --output-format text), 1536x1536 PNG; prompt in out/art_rc784_icon/jobs.json",
+ "review": "visual review by Lead 2026-12-30: 5x5 wooden board with 5 red stones (1 large master centre + 4 students) on the far rank and 5 indigo stones (1 large master centre + 4 students) on the near rank; scroll card with 5x5 grid and gold move dots/lines; watercolour + pale ink clouds + gold specks; no text, no watermark, no third-party IP",
+ "note": "icon generated for RC784; original watercolour style consistent with One More collection"
+}
