@@ -362,7 +362,7 @@ function skIterDeep(board: number[], who: number, depthMax: number, limitMs: num
   let bestV: number = 0;
   let reached: number = 0;
   for (let d = 1; d <= depthMax; d++) {
-    // RC777：AI 档（普通 800ms / 困难 1500ms）根节点对同分最优步随机选取并打乱非首选顺序；提示（700ms）保持确定性。
+    // RC777/RC779：AI 档（普通 800ms / 困难 1500ms）根节点对同分最优步随机选取并打乱非首选顺序；RC779 起该档根节点用全窗口求精确值（只有真同分才随机，避免收窄窗口上界被误当同分）；提示（700ms）保持确定性窄窗。
     const jitterTie: boolean = limitMs > 700;
     const ordered: SkMove[] = skOrderFirst(moves, reached > 0 ? best : skNone());
     if (jitterTie) {
@@ -379,7 +379,7 @@ function skIterDeep(board: number[], who: number, depthMax: number, limitMs: num
     let complete: boolean = true;
     for (let i = 0; i < ordered.length; i++) {
       const nb: number[] = skApplyMove(board, ordered[i]);
-      const v: number = -skNegamax(nb, 3 - who, d - 1, -SK_INF, -alpha, sc);
+      const v: number = -skNegamax(nb, 3 - who, d - 1, -SK_INF, jitterTie ? SK_INF : -alpha, sc);
       if (sc.aborted) { complete = false; break; }
       if (v > localV || (jitterTie && v === localV && v > -SK_INF && Math.random() < 0.5)) { localV = v; localBest = ordered[i]; }
       if (v > alpha) { alpha = v; }
