@@ -1821,7 +1821,11 @@ export const HOW_TO: Record<string, HowTo> = {
     nl: ['Twee kleuren met elk A tot 8, in totaal 16 kaarten; het \\\'huis\\\' rechtsboven verzamelt kaarten in volgorde A→8', 'In een kolom mag je alleen een kaart plaatsen die \\\'precies één lager\\\' is (zwart en rood wisselen natuurlijk af); de 4 vrije vakken kunnen elk 1 kaart tijdelijk opslaan', 'Als beide kleuren volledig op hun plek zijn, ben je geslaagd; als er geen zet meer mogelijk is, verlies je'],
     hi: ['दो रंगों के पत्ते, हर रंग में A से 8 तक, कुल 16 पत्ते; ऊपर दाईं ओर का \'घर\' A से 8 के क्रम में पत्ते जमा करता है', 'कॉलम में केवल \'ठीक एक कम\' वाला पत्ता रख सकते हैं (काले-लाल का क्रम स्वाभाविक रूप से बदलता है), 4 खाली जगहों में हर एक में 1 पत्ता रख सकते हैं', 'दोनों रंगों के सारे पत्ते अपनी जगह पहुँच जाएँ तो पास; और कुछ न चले तो हार'],
     id: ['Dua jenis kartu masing-masing A~8 total 16 kartu, "rumah" di pojok kanan atas mengumpulkan kartu sesuai urutan A→8', 'Di dalam kolom hanya bisa menumpuk kartu yang "lebih kecil satu angka" (hitam-merah bergantian alami), 4 kotak bebas masing-masing bisa menyimpan 1 kartu sementara', 'Semua kartu dari dua jenis kembali ke rumah dihitung lolos; jika tidak bisa bergerak lagi, kalah'],
-    tr: ['İki renkten her biri A~8 olmak üzere toplam 16 kart var', 'Sağ üstteki "ev" kartları A→8 sırasıyla toplar', 'Sütunda sadece "tam bir küçük" kart üstüne konabilir (siyah-kırmızı doğal dönüşümlü), 4 boş hücre her biri 1 kart saklayabilir', 'İki rengin tamamı yerine dizilirse oyun kazanılır; daha fazla hamle yapılamazsa kaybedilir'],
+    tr: [
+      'İki renkten A~8 arası toplam 16 kart bulunur; sağ üstteki «ev» yuvaları kartları A→8 sırasıyla toplar',
+      'Bir sütunda kart ancak tam bir basamak küçük olan kartın üstüne konabilir (siyah ve kırmızı doğal olarak dönüşümlüdür); 4 serbest hücrenin her biri 1 kart tutar',
+      'İki rengin tamamı eve dönünce bölüm geçilir; artık hiçbir hamle kalmazsa kaybedersin'
+    ],
     en: [
       'Two suits, A to 8, 16 cards in all; the “home” slots at the top right collect them in A→8 order',
       'Within a column a card may only sit on one exactly one rank higher (black and red alternate naturally); the 4 free cells each hold one card',
@@ -2356,7 +2360,11 @@ export const HOW_TO: Record<string, HowTo> = {
     pl: ['Gdy pojawi się zielone światło, kliknij szybko; gdy pojawi się czerwone, powstrzymaj się od klikania', 'Kliknięcie przy czerwonym to błąd i odejmuje punkty', 'Poziom zwykły: w 20 próbach zaliczenie przy co najmniej 17 poprawnych reakcjach i nie więcej niż 1 błędzie; liczba prób i próg zaliczenia zmieniają się wraz z poziomem trudności'],
     id: ['Saat lampu hijau muncul, segera tekan; saat lampu merah muncul, tahan diri untuk tidak menekan', 'Menekan saat lampu merah adalah kesalahan, akan mengurangi skor', 'Level normal: dari 20 percobaan, menjawab benar 17 kali atau lebih, dan kesalahan tekan tidak lebih dari 1 kali dianggap lulus; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan'],
     nl: ['Bij groen licht snel drukken, bij rood licht niet drukken', 'Op rood drukken is een fout en kost punten', 'Normaal niveau: 20 pogingen, 17 of meer goed en maximaal 1 fout is slagen; aantal pogingen en slagingsgrens variëren per moeilijkheidsgraad'],
-    tr: ['Yeşil ışık çıkınca hızlıca bas', 'Kırmızı ışık çıkınca basmamaya dayan', 'Kırmızıya basmak hatalı sayılır, puan düşer', 'Normal seviye: 20 denemede 17+ doğru, hata ≤1 ise geçer; soru sayısı ve geçme sınırı zorluğa göre değişir'],
+    tr: [
+      'Yeşil ışık yanınca hemen dokun; kırmızı ışık yanınca dokunmadan bekle',
+      'Kırmızıya dokunmak yanlış alarmdır, puan kaybettirir',
+      'Normal: 20 denemede en az 17 doğru ve en fazla 1 yanlış alarmla geçilir; soru sayısı ve geçme sınırı zorluğa göre değişir'
+    ],
     en: [
       'Tap when the light is green; hold back and do not tap on red',
       'Tapping on red is a false alarm and counts against you',
@@ -2477,6 +2485,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'हिरवा दिवा दिसला की लगेच टॅप करा, लाल दिवा दिसला तर टॅप करणे थांबवा',
       'लाल दिव्यावर टॅप करणे म्हणजे चूक; त्याचे गुण कापले जातात',
       'मध्यम: 20 प्रयत्नांमध्ये 17 किंवा अधिक बरोबर आणि चुकीचे टॅप 1 पेक्षा जास्त नाहीत तर स्तर पूर्ण; प्रश्नसंख्या व उत्तीर्णतेची रेषा काठिण्यानुसार बदलते'
+    ],
+    hi: [
+      'हरी बत्ती दिखते ही तुरंत टैप करें; लाल बत्ती दिखे तो ख़ुद को रोकें, टैप न करें',
+      'लाल बत्ती पर टैप करना गलत टैप है, इससे अंक कटते हैं',
+      'सामान्य स्तर: 20 प्रयासों में से 17 या अधिक सही और गलत टैप 1 से अधिक नहीं — तभी क्लियर माना जाएगा; प्रश्नों की संख्या और पास होने की सीमा कठिनाई के अनुसार बदलती है'
     ]
   },
   'stop_signal': {
@@ -2610,6 +2623,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'बहुतेक फेऱ्या "धाव" या सूचनेच्या असतात — दिसताच लगेच टॅप करा',
       'कधीतरी लाल थांबण्याचा दिवा उजळतो; तेव्हा दाबले तर ते चूक समजले जाते',
       'फेऱ्यांची संख्या आणि उत्तीर्णतेची रेषा काठिण्यानुसार बदलते (8/12/16 फेऱ्या, सुमारे 70%), आणि "धाव" सूचनांची सरासरी प्रतिक्रिया 800ms पेक्षा कमी असली तर स्तर पूर्ण'
+    ],
+    hi: [
+      'ज़्यादातर राउंड में \'गो\' होता है — दिखते ही तुरंत टैप करें',
+      'कभी-कभी लाल स्टॉप बत्ती जलती है; उस समय टैप करना गलती मानी जाएगी',
+      'राउंड की संख्या और पास होने की सीमा कठिनाई के अनुसार बदलती है (8/12/16 राउंड, लगभग सत्तर प्रतिशत), और \'गो\' पर औसत प्रतिक्रिया 800ms से कम होने पर क्लियर माना जाएगा'
     ]
   },
   'vigilance_task': {
@@ -2743,6 +2761,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'चिन्हे एकामागोमाग चमकतात; फक्त ◆ दिसले तरच बटण दाबा',
       'इतर चिन्हे दिसली तर थांबलेच पाहिजे — दाबले तर ती चुकीची नोंद होते',
       'पुरेशी अचूक नोंदी आणि कमी चुका असल्या की स्तर पूर्ण (उत्तेजनांची संख्या व उत्तीर्णतेची रेषा काठिण्यानुसार बदलते)'
+    ],
+    hi: [
+      'प्रतीक एक के बाद एक चमकते हैं; सिर्फ़ ◆ दिखने पर ही बटन दबाएँ',
+      'कोई और प्रतीक दिखे तो रुकना ही होगा — दबाने पर वह झूठी चेतावनी (फ़ॉल्स अलार्म) मानी जाएगी',
+      'पर्याप्त सही दबाव और कम झूठी चेतावनियों पर क्लियर होगा (उद्दीपन की संख्या और पास होने की सीमा कठिनाई के अनुसार बदलती है)'
     ]
   },
   'stroop_test': {
@@ -2876,6 +2899,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'स्क्रीनवर एक रंगाचा शब्द असतो, पण तो वेगळ्या रंगात छापलेला असतो (उदा. "लाल" हा शब्द हिरव्या रंगात)',
       'उत्तर शाईच्या रंगाचे द्यायचे आहे, शब्दात काय लिहिले आहे त्याचे नाही',
       'मध्यम: 12 प्रश्नांमध्ये 10 किंवा त्याहून अधिक बरोबर उत्तरे दिली की स्तर पूर्ण; प्रश्नसंख्या व उत्तीर्णतेची रेषा काठिण्यानुसार बदलते'
+    ],
+    hi: [
+      'स्क्रीन पर एक रंग का शब्द होता है, पर वह दूसरे रंग में छपा होता है (जैसे “लाल” शब्द हरे रंग में छपा हो)',
+      'उत्तर उसके स्याही के रंग के अनुसार देना है, न कि शब्द में क्या लिखा है उसके अनुसार',
+      'सामान्य स्तर: 12 प्रश्नों में से 10 या अधिक सही होने पर क्लियर; प्रश्नों की संख्या और पास होने की सीमा कठिनाई के अनुसार बदलती है'
     ]
   },
   'reverse_stroop': {
@@ -3009,6 +3037,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'हा देखील "शब्दाचा अर्थ व शाईचा रंग न जुळणारा" शब्द, पण यावेळी उलट्या क्रमाने',
       'उत्तर शब्दात काय लिहिले आहे त्याचे द्यायचे आहे, शाईच्या रंगाचे नाही',
       'मध्यम: 12 प्रश्नांमध्ये 10 किंवा त्याहून अधिक बरोबर आणि सरासरी प्रतिक्रिया 1800ms पेक्षा कमी असली तर स्तर पूर्ण; प्रश्नसंख्या व उत्तीर्णतेची रेषा काठिण्यानुसार बदलते'
+    ],
+    hi: [
+      'यह भी वैसे ही शब्द हैं जिनका अर्थ और स्याही का रंग मेल नहीं खाता, पर इस बार खेल उल्टा है',
+      'उत्तर शब्द में जो लिखा है उसके अनुसार देना है, न कि उसके स्याही के रंग के अनुसार',
+      'सामान्य स्तर: 12 प्रश्नों में से 10 या अधिक सही और औसत प्रतिक्रिया 1800ms से कम होने पर क्लियर; प्रश्नों की संख्या और पास होने की सीमा कठिनाई के अनुसार बदलती है'
     ]
   },
   'stroop_number_size': {
@@ -3142,6 +3175,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'एक अंक दिसतो, पण त्याचा अक्षर आकार जाणूनबुजून गोंधळवतो (लहान अंक मोठ्या आकारात, मोठे अंक लहान आकारात)',
       'फक्त अंकाकडेच पहा — तो 5 पेक्षा मोठा आहे की लहान?',
       'मध्यम: 12 प्रश्नांमध्ये 10 किंवा त्याहून अधिक बरोबर उत्तरे दिली की स्तर पूर्ण; प्रश्नसंख्या व उत्तीर्णतेची रेषा काठिण्यानुसार बदलते'
+    ],
+    hi: [
+      'एक अंक दिखता है, पर उसका फ़ॉन्ट आकार जानबूझकर भ्रम पैदा करता है (छोटी संख्या बड़ी छपी होती है, बड़ी संख्या छोटी)',
+      'सिर्फ़ संख्या पर ध्यान दें — वह 5 से बड़ी है या छोटी',
+      'सामान्य स्तर: 12 प्रश्नों में से 10 या अधिक सही होने पर क्लियर; प्रश्नों की संख्या और पास होने की सीमा कठिनाई के अनुसार बदलती है'
     ]
   },
   'color_word_match_up': {
@@ -3275,6 +3313,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'स्ट्रूप पद्धतीचा "शब्दाचा अर्थ vs शाईचा रंग" निर्णय; दोन प्रकारचे प्रश्न पाळीपाळीने येतात',
       'प्रश्नात "शब्द" विचारला आहे की "शाईचा रंग" हे नीट पाहा, मग पर्याय निवडा',
       'फेऱ्यांची संख्या व उत्तीर्णतेची रेषा काठिण्यानुसार बदलते; 6 प्रश्न चुकले की तुम्ही हरलात'
+    ],
+    hi: [
+      'स्ट्रूप शैली की \'शब्द का अर्थ बनाम स्याही का रंग\' पहचान, जिसमें दोनों तरह के प्रश्न बारी-बारी आते हैं',
+      'ध्यान से देखें कि प्रश्न \'शब्द\' के बारे में है या \'स्याही के रंग\' के बारे में, फिर विकल्प चुनें',
+      'प्रश्नों की संख्या और पास होने की सीमा कठिनाई के अनुसार बदलती है; 6 उत्तर गलत होते ही हार मानी जाएगी'
     ]
   },
   'dynamic_salience': {
@@ -4360,7 +4403,11 @@ export const HOW_TO: Record<string, HowTo> = {
     nl: ['Je krijgt drie getallen en een doelwaarde, met daaronder 4 uitdrukkingen', 'Kies de uitdrukking waarvan het resultaat precies gelijk is aan de doelwaarde', 'Normaal niveau: sla 5 van de 6 vragen goed om te slagen; aantal vragen en slagingsgrens variëren per moeilijkheidsgraad'],
     hi: ['आपको तीन संख्याएँ और एक लक्ष्य मान दिया जाता है, नीचे 4 समीकरण हैं', 'वह समीकरण चुनें जिसका परिणाम बिल्कुल लक्ष्य मान के बराबर हो', 'सामान्य स्तर: 6 प्रश्नों में से 5 से अधिक सही करने पर पास; प्रश्नों की संख्या और पास रेखा कठिनाई के अनुसार बदलती है'],
     vi: ['Cho ba số và một giá trị mục tiêu, bên dưới có 4 biểu thức', 'Chọn biểu thức có kết quả đúng bằng giá trị mục tiêu', 'Cấp thường: 6 câu trả lời đúng từ 5 câu trở lên là qua; số câu và mức qua thay đổi theo độ khó'],
-    tr: ['Sana üç sayı ve bir hedef değer verilir', 'Aşağıda 4 işlem vardır', 'Sonucu hedef değere tam eşit olan işlemi seç', 'Normal zorluk: 6 sorudan 5\\\'ini doğru yaparsan geçersin; soru sayısı ve geçme sınırı zorluğa göre değişir'],
+    tr: [
+      'Sana üç sayı ve bir hedef değer verilir; aşağıda 4 ifade bulunur',
+      'Sonucu hedefe tam olarak eşit olan ifadeyi seç',
+      'Normal: 6 soruda en az 5 doğruyla geçilir; soru sayısı ve geçme sınırı zorluğa göre değişir'
+    ],
     en: [
       'You get three numbers and a target value, plus four expressions below',
       'Pick the expression whose result is exactly the target',
@@ -5690,6 +5737,11 @@ export const HOW_TO: Record<string, HowTo> = {
       '4×4 जाळीत एकूण 16 फरशा (दोन रंगांच्या 1~4, प्रत्येकी दोन), दोन सारख्या फरशांवर टॅप करून जोडी करा',
       'दोन फरशांमध्ये जास्तीत जास्त दोन वळणांचा आणि फक्त रिकाम्या जागांमधून जाणारा मार्ग जोडला गेला तरच त्या गायब होतात',
       'सर्व फरशा गायब झाल्या की स्तर पूर्ण; अनेक वेळा पुनर्रचना करूनही उत्तर न निघाल्यास अपयश'
+    ],
+    id: [
+      'Papan 4×4 berisi 16 kartu (suit Karakter dan Lingkaran, masing-masing angka 1–4 dua kartu); ketuk dua kartu yang sama untuk memasangkannya',
+      'Dua kartu hanya bisa dihilangkan jika ada jalur yang menghubungkannya dengan paling banyak dua belokan dan hanya melewati petak kosong',
+      'Habiskan semua kartu untuk menang; jika beberapa kali pengacakan tetap tidak menghasilkan solusi, kamu kalah'
     ]
   },
   'mancala': {
@@ -8154,6 +8206,12 @@ export const HOW_TO: Record<string, HowTo> = {
       'घोडा L आकारात (दोन पावले सरळ आणि एक पावला आडवे) चालतो, हत्ती तिरक्या दिशेने दोन पावले चालतो, तोफ एका अडथळ्यावरून उडी मारून मारते; सैनिक नदी ओलांडल्यावर आडवेही चालू शकतो',
       'सेनापती/राजा प्रतिस्पर्ध्याच्या सेनापतीसमोर एकाच स्तंभात मधे दगड नसताना येऊ शकत नाहीत (उडत्या सेनापतीचा नियम)',
       'शह दिल्यावर शहाला उत्तर द्यावेच लागते; शहमात किंवा गतिरोध झाल्यास पराभव'
+    ],
+    hi: [
+      'आप लाल मोहरों से पहले चलते हैं: अपना मोहरा टैप करें, फिर नीले बिंदु पर टैप करके उसे वहाँ चलाएँ',
+      'घोड़ा \'L\' के आकार में यानी एक सीधा और एक तिरछा खाना चलता है, हाथी तिरछे दो खाने चलता है, और तोप बीच के एक मोहरे के ऊपर से कूदकर मारती है; सैनिक नदी पार करने के बाद बग़ल में भी चल सकता है',
+      'दोनों सेनापति एक ही स्तंभ में बिना किसी मोहरे के आमने-सामने नहीं रह सकते (फ़्लाइंग जनरल)',
+      'शह देने पर जवाब देना ज़रूरी है; चेकमेट या कोई चाल न बचने पर हार'
     ]
   },
   'shogi': {
@@ -8311,6 +8369,12 @@ export const HOW_TO: Record<string, HowTo> = {
       'प्यादे/भाला/घोडा/रौप्य/कर/रथ शेवटच्या तीन रांगांत पोहोचल्यावर बढती मिळवतात (इथे आपोआप बढती होते)',
       'पकडलेल्या सोंगट्या हातात येतात, आणि कोणत्याही रिकाम्या जागी टाकता येतात',
       'टाकण्याचे निर्बंध: एका स्तंभात दोन प्यादे नाहीत, प्यादे व भाला शेवटच्या रांगेत नाहीत, घोडा शेवटच्या दोन रांगांत नाही; शहाला उत्तर द्यावेच लागते'
+    ],
+    id: [
+      'Kamu memainkan merah dan jalan lebih dulu; papan 9×9, masing-masing pihak punya 20 bidak',
+      'Pion, tombak, kuda, perak, uskup, dan benteng dipromosikan saat masuk ke zona promosi (di sini otomatis)',
+      'Bidak yang ditangkap menjadi bidak tangan dan dapat dijatuhkan ke petak kosong mana pun',
+      'Batasan menjatuhkan: dua pion di satu kolom dilarang; pion dan tombak tidak boleh dijatuhkan di baris terakhir; kuda tidak boleh dijatuhkan di dua baris terakhir; saat terkena skak, kamu wajib mengatasinya'
     ]
   },
   'chinese_checkers': {
@@ -8479,11 +8543,35 @@ export const HOW_TO: Record<string, HowTo> = {
       '铁路可直线滑行（工兵能拐弯）；行营内的子不能被攻击；吃掉军旗即胜',
       '翻棋：每回合翻一张暗牌，或用自己已翻开的子走一步；翻出的子归其颜色方，夺旗获胜'
     ],
-    pl: ['Wersja jawna: pionki obu stron są odkryte, grasz czerwonymi i zaczynasz', 'Większy bije mniejszego, równe niszczą się nawzajem; bomba niszczy każdego przeciwnika', 'Miny nie mogą się ruszać, tylko saper może je rozbroić; inne pionki giną razem z miną', 'Na torach można jechać prosto (saper może skręcać); pionki w obozie są bezpieczne; zdobycie flagi oznacza wygraną'],
-    nl: ['Open variant: beide partijen liggen open, jij speelt rood en begint', 'Groter slaat kleiner, gelijk gaat gelijk op; bom gaat met elk stuk gelijk op', 'Mijnen kunnen niet bewegen, alleen genie kan ze opruimen; andere stukken gaan met een mijn gelijk op', 'Op rails kun je recht doorrijden (genie mag afslaan); stukken in het kamp kunnen niet worden aangevallen; wie de vlag pakt, wint'],
+    pl: [
+      'Trzy tryby: ciemny (domyślny — pionki przeciwnika nieznane, ruch lub atak odkrywa pionek), jasny (wszystkie pionki odkryte) i odwracany (50 pionków potasowanych tyłem do góry)',
+      'Większy stopień bije mniejszy, równe stopnie giną razem; bomba ginie razem z dowolnym pionkiem',
+      'Miny nie mogą się poruszać i tylko saperzy mogą je usunąć; inne pionki, które wejdą na minę, giną razem z nią',
+      'Po liniach kolejowych można ślizgać się w linii prostej (saperzy mogą skręcać); pionków w obozach nie można atakować; zdobycie flagi daje zwycięstwo',
+      'Tryb odwracany: w każdej turze odwróć jeden zakryty pionek albo przesuń o jedno pole swój już odkryty pionek; odwrócony pionek należy do strony swojego koloru, zdobycie flagi wygrywa'
+    ],
+    nl: [
+      'Drie modi: donker schaak (standaard, vijandelijke stukken onbekend, zetten of aanvallen onthult ze), open schaak (alle stukken open en zichtbaar), flipschaak (50 stukken geschud, met de achterkant naar boven)',
+      'Hogere rang wint van lagere, gelijke rangen gaan beide ten onder; een bom vernietigt elk stuk',
+      'Mijnen kunnen niet bewegen en alleen genisten kunnen ze ruimen; andere stukken gaan ten onder als ze een mijn raken',
+      'Op spoorlijnen kun je in een rechte lijn schuiven (genisten mogen afslaan); stukken in een kamp kunnen niet worden aangevallen; wie de vlag verovert, wint',
+      'Flipschaak: draai elke beurt één bedekt stuk om, of zet een van je eigen omgedraaide stukken één stap; het omgedraaide stuk behoort toe aan de partij van zijn kleur; wie de vlag verovert, wint'
+    ],
     tr: ['Üç mod: Karanlık satranç (varsayılan, düşman taşları bilinmez, hamle/saldırı ile açılır), Açık satranç (tüm taşlar görünür), Çevirme satrancı (50 taş arka yüzü karıştırılır)', 'Büyük küçüğü yer, aynı seviye ikisi de yok olur; bomba herhangi bir taşla birlikte yok olur', 'Mayın hareket edemez, sadece istihkamcı kazabilir; diğer taşlar mayına değerse ikisi de yok olur', 'Demiryolunda düz çizgide kayabilirsin (istihkamcı dönebilir); karargahtaki taşlar saldırılamaz; sancağı alan kazanır', 'Çevirme satrancı: Her turda bir kapalı taş çevrilir veya kendi açtığın bir taşla bir hamle yapılır; çevrilen taş rengine ait tarafa geçer, bayrağı ele geçiren kazanır'],
-    hi: ['खुले मोहरे वाला संस्करण: दोनों ओर के मोहरे ऊपर की ओर, आप लाल से खेलते हैं', 'बड़ा छोटे को खाता है, समान स्तर वाले दोनों नष्ट; बम किसी भी मोहरे के साथ नष्ट', 'खदान हिल नहीं सकती, केवल इंजीनियर खोद सकता है; बाकी मोहरे खदान से टकराकर नष्ट', 'रेल पर सीधी स्लाइड (इंजीनियर मुड़ सकता है); शिविर के अंदर के मोहरे पर हमला नहीं हो सकता; झंडा खाओ तो जीत'],
-    id: ['Versi terbuka: bidak kedua belah pihak menghadap ke atas, kamu main merah duluan', 'Besar memakan kecil, yang sama besar saling hancur; bom hancur bersama bidak mana pun', 'Ranjau tidak bisa digerakkan, hanya tentara yang bisa menggali; bidak lain yang menyentuh ranjau hancur bersama', 'Rel kereta bisa meluncur lurus (tentara bisa belok); bidak di kamp tidak bisa diserang; memakan bendera langsung menang'],
+    hi: [
+      'तीन मोड: डार्क चेस (डिफ़ॉल्ट, दुश्मन के मोहरे अज्ञात, चलने या हमले पर खुलते हैं), ओपन चेस (सभी मोहरे खुले), फ़्लिप चेस (50 मोहरे उल्टे करके मिलाए जाते हैं)',
+      'बड़ा रैंक छोटे को मारता है, बराबर रैंक वाले दोनों ख़त्म; बम किसी भी मोहरे के साथ दोनों को ख़त्म कर देता है',
+      'सुरंग (माइन) हिल नहीं सकती, उसे सिर्फ़ इंजीनियर ही हटा सकता है; दूसरा कोई मोहरा उससे टकराए तो दोनों ख़त्म',
+      'रेलवे पर सीधी लाइन में फिसलकर चल सकते हैं (इंजीनियर मुड़ भी सकता है); कैंप में बैठे मोहरे पर हमला नहीं हो सकता; सेना का झंडा हथिया लेने पर जीत',
+      'फ़्लिप चेस: हर बारी में एक बंद मोहरा पलटें, या अपने खुले मोहरों में से किसी को एक कदम चलाएँ; पलटा हुआ मोहरा उसके रंग वाले पक्ष का होता है; झंडा हथियाने पर जीत'
+    ],
+    id: [
+      'Tiga mode: Catur gelap (bawaan, bidak musuh tidak diketahui, bergerak/menyerang untuk membukanya), Catur terbuka (semua bidak terbuka), Catur balik (50 bidak diacak dalam keadaan tertutup)',
+      'Bidak berpangkat lebih tinggi menang; pangkat sama saling menghancurkan; bom saling menghancurkan dengan bidak apa pun',
+      'Ranjau tidak bisa bergerak dan hanya bisa disingkirkan oleh insinyur; bidak lain yang mengenainya hancur bersama ranjau',
+      'Di rel, bidak bisa meluncur lurus (insinyur boleh berbelok); bidak di dalam kamp tidak bisa diserang; merebut bendera berarti menang',
+      'Catur balik: tiap giliran, balik satu bidak tertutup atau gerakkan satu langkah bidakmu yang sudah terbuka; bidak yang dibalik menjadi milik pihak sesuai warnanya; rebut bendera untuk menang'
+    ],
     vi: ['Ba chế độ: Cờ úp (mặc định, quân địch không biết, đi/tấn công phải lật), Cờ mở (tất cả lật bài), Cờ lật (50 quân úp trộn đều)', 'Quân lớn ăn quân nhỏ, cùng cấp thì cùng chết; Bom và bất kỳ quân nào cũng cùng chết', 'Mìn không di chuyển được, chỉ có Công Binh mới gỡ được; quân khác chạm Mìn thì cùng chết', 'Trên đường ray có thể trượt thẳng (Công Binh có thể rẽ); quân trong Hành Doanh không bị tấn công; ăn được Quân Kỳ là thắng', 'Cờ lật: Mỗi lượt lật một quân úp, hoặc dùng quân đã lật của mình đi một bước; quân lật ra thuộc về phe màu của nó, cướp cờ để chiến thắng'],
     en: ['Three modes: Dark chess (default, enemy pieces unknown, move/attack to reveal), Open chess (all pieces revealed), Flip chess (50 pieces shuffled face-down)', 'Higher rank wins; equal ranks both die; bombs kill both', 'Mines cannot move and only engineers clear them; others die trying', 'Railways allow sliding (engineers may turn); camps are safe; capture the flag to win', 'Flip chess: Each turn, flip one face-down piece, or move one of your own revealed pieces one step; the flipped piece belongs to its color side, capture the flag to win'],
     fr: ['Trois modes : jeu caché (par défaut, pièces ennemies inconnues, déplacement/attaque révèle), jeu ouvert (toutes les pièces visibles), jeu retourné (50 pièces mélangées face cachée).', 'Le plus gradé gagne ; égalité = les deux meurent ; bombe = les deux', 'Les mines ne bougent pas, seul le génie les enlève', 'Les voies ferrées permettent de glisser (le génie tourne) ; les camps protègent ; prenez le drapeau', 'Jeu retourné : à chaque tour, retourner une pièce cachée, ou déplacer d\'un pas une pièce déjà révélée de son camp ; la pièce retournée appartient à la couleur correspondante, capturer le drapeau pour gagner.'],
@@ -8493,17 +8581,19 @@ export const HOW_TO: Record<string, HowTo> = {
     pt: ['Três modos: xadrez oculto (padrão, peças inimigas desconhecidas, mover/atacar revela), xadrez aberto (todas as peças visíveis), xadrez virado (50 peças embaralhadas com o verso para cima)', 'Vence o de maior posto; iguais morrem ambos; bomba mata os dois', 'Minas não se movem, só engenheiros as removem', 'Ferrovias permitem deslizar (engenheiros viram); acampamentos protegem; capture a bandeira', 'Xadrez virado: a cada turno, vire uma peça oculta ou mova uma peça sua já revelada; a peça virada pertence à cor correspondente, capture a bandeira para vencer'],
     ru: ['Три режима: тёмные шахматы (по умолчанию, вражеские фигуры неизвестны, ход/атака открывает их), открытые шахматы (все фигуры видны), перевёрнутые шахматы (50 фигур перемешаны рубашкой вверх).', 'Старший по званию побеждает; равные погибают оба; бомба убивает обоих', 'Мины не двигаются, обезвредить может только сапёр', 'По железной дороге можно скользить (сапёр поворачивает); лагеря защищают; захватите флаг', 'Перевёрнутые шахматы: каждый ход переворачиваете одну тёмную фигуру или делаете ход своей уже открытой фигурой; перевёрнутая фигура принадлежит своему цвету, захват флага приносит победу.'],
     ja: [
-      'オープン版：駒はすべて表向き、あなたは赤番',
-      '階級が上なら勝ち、同階級は相打ち、爆弾は相打ち',
-      '地雷は動けず、工兵だけが処理できる',
-      '鉄道は直線移動（工兵は曲がれる）、行営は安全、軍旗を取れば勝ち'
+      '三つのモードがあります：暗棋（初期設定。敵の駒は不明で、移動・攻撃すると正体が判明）、明棋（すべての駒を表向き）、翻棋（50枚の駒を裏向きにしてシャッフル）',
+      '大きい駒が小さい駒に勝ち、同じ階級なら相打ちになります。爆弾はどの駒とも相打ちです',
+      '地雷は動かせず、掘れるのは工兵だけです。ほかの駒が地雷に触れると相打ちになります',
+      '鉄道の上では直線方向に滑るように何マスでも進めます（工兵は曲がれます）。行営（陣地）の中にいる駒は攻撃されません。軍旗を取れば勝利です',
+      '翻棋：毎ターン、裏向きの駒を一枚めくるか、すでに表向きになっている自分の駒を一歩動かします。めくられた駒はその色の陣営のものになり、軍旗を奪えば勝利です'
     ],
     ko: ['세 가지 모드: 암기(기본, 적의 패는 알 수 없음, 이동/공격 시 공개), 명기(모든 패 공개), 번기(50개의 패를 뒷면으로 섞음)', '계급이 높으면 승리, 같은 계급은 동반 사망, 폭탄은 동반 사망', '지뢰는 움직이지 못하고 공병만 제거 가능', '철도는 직선 이동(공병은 회전 가능), 행영은 안전, 군기를 잡으면 승리', '번기: 매 턴마다 뒷면 패 한 장을 뒤집거나, 자신이 이미 공개한 패로 한 걸음 이동한다; 뒤집힌 패는 그 색상의 진영에 속하며, 깃발을 빼앗으면 승리한다'],
     ar: [
-      'نسخة مفتوحة: كل القطع مكشوفة، تلعب بالأحمر',
-      'الأعلى رتبة يفوز؛ المتساويان يموتان؛ القنبلة تقتل الاثنين',
-      'الألغام لا تتحرك، والمهندس فقط يزيلها',
-      'السكك تسمح بالانزلاق (المهندس يستدير)؛ المعسكرات آمنة؛ خذ العلم لتفوز'
+      'ثلاثة أنماط: النمط الخفي (الافتراضي، قطع الخصم مجهولة، والتحريك/الهجوم يكشف القطعة)، والنمط المكشوف (جميع القطع مكشوفة)، ونمط القلب (50 قطعة تُخلط مقلوبةً على ظهرها)',
+      'القطعة الأعلى رتبةً تأسر الأدنى، والمتساويتان في الرتبة تهلكان معًا؛ والقنبلة تهلك مع أي قطعة',
+      'الألغام الأرضية لا تتحرك، ولا يفكّها إلا المهندسون؛ وأي قطعة أخرى تلمس لغمًا تهلك معه',
+      'تسمح السكك الحديدية بالانزلاق في خط مستقيم (ويستطيع المهندسون الانعطاف)؛ والقطع الموجودة داخل المعسكرات لا يمكن مهاجمتها؛ وأسر العلم العسكري يحقق الفوز',
+      'نمط القلب: في كل دور اقلب قطعة واحدة مقلوبة الوجه، أو حرّك خطوة واحدة إحدى قطعك المكشوفة؛ والقطعة المقلوبة تنتمي إلى الطرف صاحب لونها، ومن يقتنص العلم يفوز'
     ],
     uk: [
       'Три режими: «Темні шахи» (за замовчуванням: ворожі фігури невідомі, хід або атака відкриває їх), «Відкриті шахи» (усі фігури відкриті), «Перегортання» (50 фігур перемішано долілиць)',
@@ -8837,6 +8927,21 @@ export const HOW_TO: Record<string, HowTo> = {
       'डबल-सिक्सच्या संचात 28 फरशा; दोन्ही बाजूंकडे प्रत्येकी 7 फरशा, उरलेल्या 14 फरशा रास्त्यात; उबदार रंगाची बाजू आधी चालते',
       'टाकलेल्या फरशीचे दान टेबलच्या एका टोकाच्या दानाशी जुळले पाहिजे, जोडल्यावर ते टोक फरशीच्या दुसऱ्या अर्ध्याकडे बदलते; जुळणारी फरशी नसेल तर आधी एक फरशा उचला, तरीही न जुळल्यास एक पाळी वगळा',
       'आपल्या हातातील फरशा आधी संपवणारा जिंकतो; दोघांचीही चाल बंद पडली तर कमी दानांचा जिंकतो; विजयाचे गुण = प्रतिस्पर्ध्याकडे उरलेल्या फरशांच्या दानांची बेरीज'
+    ],
+    id: [
+      'Satu set dobel-enam berisi 28 kartu; masing-masing pemain mengambil 7 kartu, sisanya 14 kartu menjadi tumpukan; Hangat jalan lebih dulu',
+      'Kartu yang dimainkan harus cocok dengan salah satu ujung di meja, lalu ujung itu berubah menjadi separuh lain dari kartu tersebut; jika tidak ada kartu yang cocok, ambil satu kartu dulu, dan jika masih tidak bisa, lewati giliran',
+      'Pemain yang lebih dulu menghabiskan kartu di tangannya menang; jika kedua pihak tidak bisa menyambung, permainan ditutup dan pihak dengan titik lebih sedikit menang; skor pemenang = jumlah titik kartu lawan yang tersisa'
+    ],
+    vi: [
+      'Bộ double-six 28 quân; mỗi bên rút 7 quân, còn lại 14 quân làm chồng quân; bên màu ấm đi trước',
+      'Quân đánh ra phải trùng số điểm với một đầu trên bàn, nối vào xong đầu đó đổi thành nửa còn lại của quân; nếu không có quân nối được thì rút một quân, vẫn không nối được thì bỏ lượt',
+      'Ai đánh hết quân trên tay trước thì thắng; nếu cả hai đều không nối được thì ván khép lại, bên ít điểm hơn thắng; điểm của người thắng = tổng số điểm các quân còn lại của đối thủ'
+    ],
+    hi: [
+      'डबल-सिक्स सेट में 28 टाइलें; हर खिलाड़ी 7 टाइलें लेता है, बची 14 टाइलें बोनयार्ड (ढेर) में रहती हैं; वार्म रंग पहले खेलता है',
+      'खेली जाने वाली टाइल का एक सिरा मेज़ के किसी खुले सिरे से मेल खाना चाहिए; जुड़ने पर वह सिरा टाइल के दूसरे आधे का हो जाता है; मेल खाने वाली टाइल न हो तो पहले एक टाइल खींचें, फिर भी न बने तो बारी छोड़ दें',
+      'पहले अपनी सारी टाइलें खत्म करने वाला जीतता है; दोनों के पास चलने योग्य टाइल न बचे तो खेल बंद, कम पिप्स वाला जीतता है; विजेता का स्कोर = हारने वाले के बचे टाइलों के पिप्स का योग'
     ]
   },
   'video_poker': {
@@ -8931,6 +9036,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '52 पत्त्यांची गट्टी मिसळून 5 पत्ते वाटले जातात; ठेवायच्या पत्त्यांवर टॅप करा, बाकीचे फक्त एकदाच बदलले जातात; प्रत्येक फेरीत 10 चा पण, 100 चिप्सपासून सुरुवात',
       'अंतिम पत्त्यांच्या संयोगानुसार पैसे मिळतात: रॉयल फ्लश 250, स्ट्रेट फ्लश 50, फोर ऑफ अ काइंड 25, फुल हाउस 9, फ्लश 6, स्ट्रेट 4, थ्री ऑफ अ काइंड 3, टू पेअर 2, जॅक्स किंवा त्याहून मोठी जोडी 1',
       'जॅकपेक्षा लहान (म्हणजे 10 किंवा त्याखालील) जोडीला काहीच मिळत नाही; जिंकलेली रक्कम पणाच्या पटीत चिप्समध्ये परत मिळते, कधीही खेळ थांबवून हिशोब करता येतो'
+    ],
+    id: [
+      'Kocok 52 kartu lalu bagikan 5 kartu; ketuk kartu untuk ditahan, sisanya ditukar hanya sekali; taruhan tiap ronde 10, modal awal 100 chip',
+      'Dibayar berdasarkan kombinasi akhir: Royal Flush 250, Straight Flush 50, empat sejenis 25, full house 9, flush 6, straight 4, tiga sejenis 3, dua pasang 2, satu pasang Jack ke atas 1',
+      'Sepasang kartu di bawah 10 tidak membayar; kemenangan ditambahkan kembali ke chip sesuai kelipatan taruhan; kamu bisa berhenti kapan saja'
+    ],
+    vi: [
+      'Xáo đều 52 lá, chia 5 lá; chạm lá muốn giữ, các lá còn lại chỉ đổi một lần; mỗi ván đặt cược 10, bắt đầu với 100 chip',
+      'Trả thưởng theo tay bài cuối cùng: Thùng phá sảnh hoàng gia 250, Thùng phá sảnh 50, Tứ quý 25, Cù lũ 9, Thùng 6, Sảnh 4, Sám cô 3, Hai đôi 2, Đôi J trở lên 1',
+      'Đôi 10 trở xuống không được trả thưởng; khi thắng được cộng lại chip theo bội số của tiền cược, có thể dừng bất cứ lúc nào'
+    ],
+    ja: [
+      '52枚のカードをシャッフルして5枚配ります。残したいカードをタップして保留し、それ以外は一度だけ交換できます。毎局の賭け金は10、チップは100から始まります',
+      '最終的な役に応じて配当が決まります：ロイヤルフラッシュ250、ストレートフラッシュ50、フォーカード25、フルハウス9、フラッシュ6、ストレート4、スリーカード3、ツーペア2、J以上のワンペア1',
+      '10以下のワンペアは配当なしです。当たりは賭け金の倍率に応じてチップに加算され、いつでも降りて精算できます'
     ]
   },
   'blackjack': {
@@ -9026,6 +9146,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '52 पत्त्यांची गट्टी मिसळून; तुम्हाला आणि डीलरला प्रत्येकी दोन पत्ते, डीलरचा एक पत्ता उलटा; प्रत्येक फेरीत 10 चा पण, 100 चिप्सपासून सुरुवात',
       'तुम्ही थांबेपर्यंत किंवा 21 पेक्षा जास्त होईपर्यंत पत्ते घ्या (बस्ट झाल्यास लगेच पराभव); थांबल्यावर डीलर 17 पर्यंत पत्ते घेतो (सॉफ्ट 17 वर थांबतो)',
       'जास्त गुणांचा जिंकतो, समान गुण बरोबरी; सुरुवातीच्या दोन पत्त्यांत 21 (ब्लॅकजॅक) असल्यास 1.5 पट पैसे मिळतात; कधीही खेळ थांबवून हिशोब करता येतो'
+    ],
+    id: [
+      'Kocok 52 kartu; kamu dan bandar masing-masing mendapat dua kartu, satu kartu bandar tertutup; taruhan tiap ronde 10, modal awal 100 chip',
+      'Minta kartu sampai kamu berhenti atau melewati 21 poin (bust langsung kalah); setelah kamu berhenti, bandar menambah kartu sampai 17 poin (berhenti di soft 17)',
+      'Nilai lebih tinggi menang, nilai sama berarti seri; dua kartu awal bernilai 21 (Blackjack) dibayar 1.5 kali; kamu bisa berhenti dan mencairkan chip kapan saja'
+    ],
+    ja: [
+      '52枚のカードをシャッフルします。あなたとディーラーは二枚ずつ配られ、ディーラーの片方は裏向きです。毎局の賭け金は10、チップは100から始まります',
+      'あなたはステイするか21を超えるまでカードを引きます（バーストは即負け）。ステイした後、ディーラーは17になるまでカードを引き、ソフト17で止まります',
+      '点数の大きい方の勝ちで、同じなら引き分けです。最初の二枚で21になった場合（ブラックジャック）は1.5倍の配当。いつでも降りて精算できます'
     ]
   },
   'y_game': {
@@ -9133,6 +9263,16 @@ export const HOW_TO: Record<string, HowTo> = {
       'त्रिकोणी बोर्ड, प्रत्येक बाजूस 9 जागा (एकूण 45 बिंदू); दोघे पाळीपाळीने रिकाम्या बिंदूवर सोंगटी ठेवतात',
       'एकाच रंगाच्या सोंगट्या एकसंध गट करून डावी, उजवी आणि खालची अशा तिन्ही बाजूंना एकाच वेळी स्पर्श केला की विजय',
       'Y मध्ये सैद्धांतिकदृष्ट्या बरोबरी नसते; बोर्ड भरल्यावरही तीन बाजूंचा संपर्क न झाल्यास बरोबरी जाहीर होते'
+    ],
+    id: [
+      'Papan segitiga, masing-masing sisi 9 titik (total 45 titik); kedua pemain bergiliran menaruh bidak di titik kosong',
+      'Satukan bidak sewarna menjadi satu kelompok yang menyentuh sisi kiri, kanan, dan bawah sekaligus untuk menang',
+      'Secara teori Y tidak mengenal seri; jika papan penuh dan tetap tidak ada kelompok yang menghubungkan ketiga sisi, dinyatakan seri'
+    ],
+    vi: [
+      'Bàn chơi hình tam giác, mỗi cạnh 9 điểm (tổng cộng 45 điểm); hai bên lần lượt đặt quân vào điểm trống',
+      'Nối các quân cùng màu thành một khối liền nhau và chạm đồng thời cả ba cạnh trái, phải, dưới là thắng',
+      'Về lý thuyết, Y không có hòa; nếu bàn đã kín mà vẫn không có khối nối liền ba cạnh thì xử hòa'
     ]
   },
   'alquerque': {
@@ -9235,6 +9375,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '5×5 म्हणजे एकूण 25 बिंदू, प्रत्येक बिंदू सभोवतालच्या आठ दिशांतील बिंदूंशी (तिरक्या रेषांसह) जोडलेला; दोन्ही बाजूंकडे प्रत्येकी 10 सोंगट्या',
       'रेषेवरून लगतच्या रिकाम्या बिंदूवर चाला; लगतच्या शत्रू सोंगटीवरून उडी मारून तिच्या पुढच्या रिकाम्या बिंदूवर उतरल्यास ती पकडली जाते',
       'पकडण्याची संधी असेल तर पकडावेच लागते; प्रतिस्पर्ध्याच्या सर्व सोंगट्या पकडल्यास किंवा त्याला गतिरोधात अडकवल्यास विजय; 40 पकड न होणाऱ्या चालींनंतर बरोबरी'
+    ],
+    id: [
+      'Papan 5×5 dengan 25 titik, setiap titik terhubung ke titik di delapan arah sekitarnya (termasuk diagonal); masing-masing pihak punya 10 bidak',
+      'Gerakkan bidak sepanjang garis ke titik kosong bersebelahan; lompati bidak musuh yang bersebelahan dan mendarat di titik kosong di baliknya untuk menangkapnya',
+      'Wajib menangkap jika ada kesempatan; habiskan atau kunci semua bidak lawan untuk menang; 40 langkah tanpa tangkapan berarti seri'
+    ],
+    vi: [
+      'Bàn 5×5 có 25 điểm, mỗi điểm nối với các điểm theo tám hướng xung quanh (kể cả đường chéo); mỗi bên 10 quân',
+      'Di chuyển quân theo đường nối đến điểm trống kề bên; nhảy qua quân địch kề bên rơi xuống điểm trống ngay sau nó để ăn quân đó',
+      'Có thể ăn thì bắt buộc phải ăn; ăn hết quân đối phương hoặc chặn hết nước đi của họ là thắng; 40 nước liền không có lần ăn nào thì xử hòa'
+    ],
+    hi: [
+      '5×5 का बोर्ड, कुल 25 बिंदु; हर बिंदु आसपास के आठों दिशाओं के बिंदुओं से जुड़ा है (तिरछी रेखाएँ भी); हर पक्ष के पास 10 मोहरे',
+      'मोहरा रेखा के साथ खिसककर पास के खाली बिंदु पर जाता है; पास के दुश्मन मोहरे के ऊपर से कूदकर उसके पीछे के खाली बिंदु पर उतरने से वह मारा जाता है',
+      'मारने का मौक़ा हो तो मारना ज़रूरी है; सामने वाले के सारे मोहरे मार देना या उसे घेरकर चलने न दे देना जीत है; 40 चालों तक कोई मोहरा न मरे तो ड्रॉ'
     ]
   },
   'oware': {
@@ -9330,6 +9485,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '2×6 खड्डे, प्रत्येक खड्ड्यात 4 बिया; घड्याळाच्या उलट दिशेने पेरणी: एका खड्ड्यातील सर्व उचला आणि प्रत्येक खड्ड्यात एक एक करून टाका',
       'शेवटची बी प्रतिस्पर्ध्याच्या खड्ड्यात पडली आणि त्या खड्ड्यात बरोबर 2–3 बिया असतील ⇒ त्या घ्याव्या; त्याच्या आधीच्या खड्ड्यातही तसेच असेल तर सलग घ्या',
       'एका बाजूकडे पेरण्यासाठी बिया नसल्यास खेळ संपतो, जास्त बिया गोळा करणारा जिंकतो; प्रतिस्पर्ध्याच्या सर्व बिया घेऊन टाकणारी "ग्रँड स्लॅम" चाल नियमानुसार अवैध'
+    ],
+    ja: [
+      '2×6の穴に、それぞれ4個ずつ種を置きます。反時計回りに播きます：一つの穴からすべてを取り出し、穴ごとに一つずつ置いていきます',
+      '最後の一粒が相手の穴に落ち、その穴がちょうど2–3粒なら⇒そのまま収穫できます。さらに一つ手前の穴も条件を満たしていれば、続けて収穫します',
+      '片方が播く種がなくなった時点で終了し、収穫した種が多い方の勝ちです。相手の種をすべて取り尽くす「大満貫」の手は禁止されています'
+    ],
+    ru: [
+      '2×6 лунок, по 4 семени в каждой; сейте против часовой стрелки: возьмите все семена из одной лунки и положите по одному в каждую следующую лунку',
+      'Если последнее семя попадает в лунку соперника и в ней оказывается ровно 2–3 семени ⇒ заберите их; если предыдущая лунка тоже подходит, забирайте подряд',
+      'Игра заканчивается, когда одному из игроков нечего сеять; побеждает собравший больше семян; ход, который забирает у соперника все семена («большой шлем»), запрещён'
     ]
   },
   'santorini': {
@@ -9437,6 +9602,16 @@ export const HOW_TO: Record<string, HowTo> = {
       '5×5 बोर्ड, दोन्ही बाजूंकडे प्रत्येकी 2 कारागीर; सुरुवातीच्या फेऱ्यांत पाळीपाळीने कारागीर ठेवले जातात',
       'प्रत्येक फेरीत: एक कारागीर एक पाऊल चालवा (आठ दिशा, जास्तीत जास्त 1 स्तर वर, घुमटात जाता येत नाही), मग लगतच्या खोलीवर एक स्तर बांधा',
       'कोणताही कारागीर 3ऱ्या स्तरावर पोहोचला की विजय; आपल्या फेरीत वैध चाल किंवा बांधकाम नसेल तर पराभव'
+    ],
+    id: [
+      'Papan 5×5, masing-masing pihak punya 2 pekerja; di awal permainan, pekerja ditempatkan bergiliran',
+      'Tiap giliran: pilih satu pekerja, gerakkan satu langkah (delapan arah, naik maksimal 1 tingkat, tidak boleh masuk kubah), lalu bangun satu tingkat di petak yang bersebelahan',
+      'Pekerja mana pun yang mencapai tingkat 3 langsung menang; jika pada giliranmu tidak ada langkah atau pembangunan yang sah, kamu kalah'
+    ],
+    vi: [
+      'Bàn 5×5, mỗi bên có 2 công nhân; khi mở đầu, hai bên lần lượt đặt công nhân',
+      'Mỗi lượt: chọn một công nhân đi một bước (tám hướng, lên cao tối đa 1 tầng, không được vào mái vòm), rồi xây thêm một tầng ở ô kề bên',
+      'Công nhân nào lên đến tầng 3 là thắng ngay; đến lượt mình mà không có nước đi hay xây hợp lệ thì thua'
     ]
   },
   'yavalath': {
@@ -9529,6 +9704,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'षटकोनी बोर्ड (त्रिज्या 4, एकूण 61 खोल्या); दोघे पाळीपाळीने रिकाम्या खोलीत सोंगटी ठेवतात',
       'आधी सलग 4 सोंगट्या एका रेषेत (सहा दिशा) जोडणारा जिंकतो',
       'पण तुमच्या चालीने आधी सलग 3 सोंगट्या (आणि 4 नाही) तयार झाल्या तर तुम्ही लगेच हरता — त्यामुळे फक्त हल्ल्याचा विचार करून चालत नाही; बोर्ड भरल्यावरही 4 ची रांग नसेल तर बरोबरी'
+    ],
+    id: [
+      'Papan heksagonal (radius 4, total 61 petak); kedua pemain bergiliran menaruh bidak di petak kosong',
+      'Pemain pertama yang menyusun 4 bidak dalam satu garis (enam arah) menang',
+      'Namun jika langkahmu lebih dulu membentuk 3 bidak segaris (dan bukan 4 sejajar), kamu langsung kalah — jadi jangan hanya menyerang; papan penuh tanpa 4 sejajar berarti seri'
+    ],
+    vi: [
+      'Bàn lục giác (bán kính 4, tổng cộng 61 ô); hai bên lần lượt đặt quân vào ô trống',
+      'Ai nối được 4 quân thành một hàng trước (theo sáu hướng) thì thắng',
+      'Nhưng nếu nước đi của bạn tạo thành 3 quân một hàng trước (mà không phải 4 quân liền), bạn thua ngay — nên không thể chỉ lo tấn công; bàn kín mà vẫn không có 4 quân liền thì xử hòa'
+    ],
+    hi: [
+      'षट्कोणीय बोर्ड (त्रिज्या 4, कुल 61 खाने); दोनों खिलाड़ी बारी-बारी किसी भी खाली खाने में गोटी रखते हैं',
+      'जो पहले छह दिशाओं में से किसी भी दिशा में 4 गोटियाँ एक सीध में लगाता है, वह जीतता है',
+      'लेकिन अगर आपकी चाल से पहले 3 गोटियाँ सीध में बन जाएँ (और 4 की लाइन न बने), तो आप तुरंत हार जाते हैं — इसलिए सिर्फ़ हमले पर ध्यान न दें; बोर्ड भर जाने पर भी 4 की लाइन न बने तो ड्रॉ'
+    ],
+    ja: [
+      '六角形の盤（半径4、全61マス）を使い、双方が交互に空きマスへ石を置きます',
+      '先に4つの石を一列（六方向のいずれか）に並べた方の勝ちです',
+      'ただし、自分の着手で先に3つ並んでしまった場合（4つ並びでないとき）は即座に負け——攻めるだけではいけません。盤が埋まっても4つ並ばなければ引き分けです'
+    ],
+    ru: [
+      'Шестиугольная доска (радиус 4, всего 61 клетка); игроки по очереди ставят фишку на пустую клетку',
+      'Побеждает тот, кто первым выстроит 4 фишки в ряд (по шести направлениям)',
+      'Но если ваш ход первым образует 3 фишки в ряд (и это не 4 в ряд), вы сразу проигрываете — поэтому нельзя думать только об атаке; если доска заполнена, а 4 в ряд нет, объявляется ничья'
     ]
   },
   'battleship': {
@@ -9627,6 +9827,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '10×10 समुद्र नकाशा; दोन्ही बाजूंकडे प्रत्येकी 5 जहाजे: 5 / 4 / 3 / 3 / 2 खोल्या, आडवी किंवा उभी, एकमेकांवर न चढता ठेवलेली',
       'पाळीपाळीने एका खोलीवर गोळीबार; जहाजाच्या खोलीवर लागले तर लाल क्रॉस, चुकले तर ठिपका; पहिली चाल खेळाडूची',
       'प्रतिस्पर्ध्याच्या सर्व 17 जहाज-खोल्या बुडवल्या की विजय; प्रतिस्पर्ध्याने तुमच्या सर्व जहाज-खोल्या बुडवल्या तर पराभव'
+    ],
+    id: [
+      'Peta laut 10×10; masing-masing pihak punya 5 kapal: 5 / 4 / 3 / 3 / 2 petak, dipasang mendatar atau tegak dan tidak saling bertumpuk',
+      'Bergiliran menembak satu petak; petak kapal yang kena ditandai silang merah, tembakan meleset ditandai titik; pemain menembak lebih dulu',
+      'Hancurkan semua 17 petak kapal lawan untuk menang; jika lawan menghancurkan semua petak kapalmu, kamu kalah'
+    ],
+    vi: [
+      'Hải đồ 10×10; mỗi bên có 5 tàu: kích thước 5 / 4 / 3 / 3 / 2 ô, đặt ngang hoặc dọc, không chồng lên nhau',
+      'Hai bên lần lượt bắn vào một ô; trúng ô tàu đánh dấu X đỏ, trượt đánh dấu chấm tròn; người chơi đi trước',
+      'Bắn trúng hết 17 ô tàu của đối phương là thắng; nếu đối phương bắn trúng hết ô tàu của bạn thì thua'
+    ],
+    ja: [
+      '10×10の海図を使います。双方それぞれ5隻の艦を持ち、長さは5 / 4 / 3 / 3 / 2マスです。縦か横に向けて置き、互いに重なってはいけません',
+      '交互に一マスずつ砲撃します。艦のマスに当たれば赤いバツ印、外れれば点を付けます。先手はあなたです',
+      '相手の艦のマス17個すべてを撃ち抜けば勝利、自分の艦のマスをすべて撃ち抜かれると敗北です'
     ]
   },
   'hex': {
@@ -9721,6 +9936,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '11×11 समभुज चौकोन बोर्ड; आधी चालणाऱ्या उबदार रंगाला डावी-उजवी बाजू जोडायची, नंतरच्या थंड रंगाला वरची-खालची बाजू जोडायची',
       'प्रत्येक फेरीत कोणत्याही रिकाम्या खोलीत एक सोंगटी ठेवा; एकाच रंगाच्या सोंगट्या सहा दिशांना लगत असतील तर त्या एक गट बनतात',
       'आधी आपल्या दोन विरुद्ध बाजू एकसंध जोडणारा जिंकतो; षटकोनी रचनेमुळे बरोबरी अशक्य होते'
+    ],
+    id: [
+      'Papan belah ketupat 11×11; pemain pertama (Hangat) harus menghubungkan sisi kiri dan kanan, pemain kedua (Dingin) harus menghubungkan sisi atas dan bawah',
+      'Tiap giliran, taruh satu bidak di petak kosong mana pun; bidak sewarna yang bersebelahan dalam enam arah membentuk satu kelompok',
+      'Pemain yang lebih dulu menyatukan kedua sisi yang berhadapan menang; topologi petak heksagonal menjamin tidak ada seri'
+    ],
+    hi: [
+      '11×11 समचतुर्भुज (रोम्बस) बोर्ड; पहले खेलने वाला वार्म रंग बाएँ-दाएँ किनारों को जोड़ता है, दूसरा कूल रंग ऊपर-नीचे के किनारों को',
+      'हर बारी में किसी भी खाली खाने में एक गोटी रखें; एक ही रंग की गोटियाँ छह दिशाओं में पड़ोसी हों तो एक समूह बनती हैं',
+      'जो पहले अपने दोनों विपरीत किनारों को एक साथ जोड़ देता है वह जीतता है; षट्कोणीय ढाँचे के कारण ड्रॉ नहीं होता'
+    ],
+    ja: [
+      '11×11のひし形の盤を使います。先手の暖色は左右の辺を、後手の冷色は上下の辺をつなぐことを目指します',
+      '毎ターン、好きな空きマスに石を一つ置きます。同じ色の石が六方向で隣り合っていれば、一つのつながりとみなされます',
+      '先に自分の向かい合う二辺を一つにつなげた方の勝ちです。六角形のマスの構造上、引き分けは起こりません'
     ]
   },
   'nine_holes': {
@@ -9823,6 +10053,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '3×3 बोर्ड, दोन्ही बाजूंकडे प्रत्येकी 3 सोंगट्या; आधी रिकाम्या खोल्यांत 3 सोंगट्या ठेवल्या जातात',
       'ठेवल्यानंतर पाळीपाळीने चाल: आपल्या सोंगटीवर टॅप करा, मग लगतच्या रिकाम्या खोलीवर (वर-खाली-डावी-उजवी, तिरके नाही)',
       'आधी कोणत्याही ओळीत/स्तंभात/तिरक्या रेषेत 3 सोंगट्या जोडणारा जिंकतो; चाल नसताना आणि रांगही नसेल तर बरोबरी'
+    ],
+    id: [
+      'Papan 3×3, masing-masing pihak punya 3 bidak; pertama-tama, tempatkan semua 3 bidak di petak kosong',
+      'Setelah semua bidak ditempatkan, bergiliran menggerakkan bidak: ketuk bidakmu, lalu ketuk petak kosong bersebelahan (atas, bawah, kiri, kanan; tidak diagonal)',
+      'Pemain yang lebih dulu menyusun 3 bidak dalam satu baris, kolom, atau diagonal menang; jika tidak ada bidak yang bisa digerakkan dan belum ada tiga sejajar, permainan seri'
+    ],
+    vi: [
+      'Bàn 3×3, mỗi bên có 3 quân; trước tiên lần lượt đặt hết 3 quân vào ô trống',
+      'Đặt xong thì lần lượt di chuyển quân: chạm quân của mình, rồi chạm ô trống kề bên (trên, dưới, trái, phải, không đi chéo)',
+      'Ai nối được 3 quân trên bất kỳ hàng, cột hay đường chéo nào trước thì thắng; nếu không còn quân nào đi được mà chưa thành hàng thì xử hòa'
+    ],
+    hi: [
+      '3×3 का बोर्ड, दोनों पक्षों के पास 3 मोहरे; पहले खाली खानों में अपने 3 मोहरे रखें',
+      'रखने के बाद बारी-बारी चलें: अपना मोहरा टैप करें, फिर पड़ोस का खाली खाना (ऊपर-नीचे-बाएँ-दाएँ, तिरछा नहीं)',
+      'जो पहले किसी भी पंक्ति/स्तंभ/तिरछी लाइन में 3 मोहरे लगाता है वह जीतता है; चलने योग्य चाल न बचे और कोई लाइन न बनी हो तो ड्रॉ'
     ]
   },
   'order_chaos': {
@@ -9920,6 +10165,26 @@ export const HOW_TO: Record<string, HowTo> = {
       '6×6 बोर्ड; दोघेही प्रत्येक चालीत X किंवा O ठेवू शकतात, चिन्ह स्वतः निवडायचे',
       'व्यवस्था पक्षाला बोर्डावर कोणतीही एक पाचची रांग (आडवी/उभी/तिरकी, X/O मध्ये भेद नाही) तयार करायची आहे; अव्यवस्था पक्षाला ती रोखायची आहे',
       'पाचची रांग तयार झाली की व्यवस्थेचा लगेच विजय; बोर्ड भरल्यावरही पाचची रांग नसेल तर अव्यवस्थेचा विजय'
+    ],
+    id: [
+      'Papan 6×6; setiap giliran, kedua pihak bebas menaruh X atau O',
+      'Pihak Tatanan berusaha memunculkan lima simbol berurutan di papan (mendatar, tegak, atau diagonal, tanpa membedakan X/O); pihak Kekacauan berusaha mencegahnya',
+      'Begitu lima simbol berurutan muncul, Tatanan langsung menang; jika papan penuh dan tetap tidak ada lima berurutan, Kekacauan menang'
+    ],
+    vi: [
+      'Bàn 6×6; ở mỗi nước, cả hai bên đều có thể đặt X hoặc O, tự chọn ký hiệu',
+      'Phe Trật tự muốn trên bàn xuất hiện một hàng năm quân bất kỳ (ngang/dọc/chéo, không phân biệt X hay O); phe Hỗn loạn phải ngăn điều đó',
+      'Hễ xuất hiện hàng năm quân, phe Trật tự thắng ngay; nếu bàn đã kín mà vẫn không có hàng năm quân, phe Hỗn loạn thắng'
+    ],
+    hi: [
+      '6×6 का बोर्ड; दोनों पक्ष हर चाल में X या O रख सकते हैं, प्रतीक अपनी पसंद से',
+      'व्यवस्था पक्ष को बोर्ड पर कहीं भी पाँच की कतार बनवानी है (क्षैतिज/ऊर्ध्वाधर/तिरछी, X या O कोई भी हो); अराजकता पक्ष को उसे रोकना है',
+      'पाँच की कतार बनते ही व्यवस्था तुरंत जीत जाती है; बोर्ड भर जाने पर भी पाँच की कतार न बने तो अराजकता जीतती है'
+    ],
+    ru: [
+      'Доска 6×6; на каждом ходу обе стороны могут ставить X или O — символ выбирается свободно',
+      'Порядок хочет, чтобы на доске появились любые пять в ряд (по горизонтали, вертикали или диагонали, независимо от X/O); Хаос должен этому помешать',
+      'Как только появились пять в ряд, Порядок сразу побеждает; если доска заполнена, а пяти в ряд нет, побеждает Хаос'
     ]
   },
   'sim': {
@@ -10022,6 +10287,21 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 ठिपके नियमित षटकोनात, प्रत्येक दोन ठिपक्यांमध्ये एक कड, एकूण 15 कडा',
       'दोघे पाळीपाळीने एक न रंगलेली कड आपल्या रंगात रंगवतात; आपल्या रंगाचा त्रिकोण आधी पूर्ण करणारा हरतो',
       '15 कडा सर्व रंगल्यावर एकरंगी त्रिकोण नसणे अशक्य असते, त्यामुळे विजय-पराजय नक्कीच ठरतो, बरोबरी नसते'
+    ],
+    id: [
+      '6 titik membentuk segi enam beraturan, setiap pasang titik dihubungkan satu garis, total 15 garis',
+      'Kedua pemain bergiliran mewarnai satu garis yang belum diwarnai dengan warnanya sendiri; siapa pun yang lebih dulu membentuk segitiga dengan warnanya sendiri kalah',
+      'Saat semua 15 garis selesai diwarnai, mustahil tidak ada segitiga sewarna, jadi selalu ada pemenang dan tidak ada seri'
+    ],
+    vi: [
+      '6 điểm xếp thành lục giác đều, giữa hai điểm bất kỳ đều có một cạnh, tổng cộng 15 cạnh',
+      'Hai người lần lượt tô một cạnh chưa tô bằng màu của mình; ai tô ra được tam giác cùng màu của mình trước thì thua',
+      'Khi tô hết cả 15 cạnh thì không thể không có tam giác đơn sắc, nên chắc chắn phân định được thắng thua, không có hòa'
+    ],
+    hi: [
+      '6 बिंदु एक समषट्भुज में लगे हैं, हर दो बिंदुओं के बीच एक किनारा है, कुल 15 किनारे',
+      'दोनों खिलाड़ी बारी-बारी एक बिना रंगा किनारा अपने रंग में रंगते हैं; जो पहले अपने रंग का त्रिकोण बना लेता है, वह हार जाता है',
+      '15 किनारे पूरे रंग जाने पर एक रंग का त्रिकोण होना अनिवार्य है, इसलिए हमेशा कोई न कोई जीतता है, ड्रॉ नहीं होता'
     ]
   },
   'quarto': {
@@ -10150,6 +10430,13 @@ export const HOW_TO: Record<string, HowTo> = {
       'कोणत्याही ओळीत, स्तंभात किंवा तिरक्या रेषेत 4 सोंगट्या कोणताही एक गुणधर्म (रंग, आकार, उंची, पोकळपणा) वाटून घेत असतील तर विजय',
       '16 चौकोन भरले तरी रांग नसेल तर बरोबरी',
       'AI: सोंगटी निवडताना प्रतिस्पर्ध्याला "सर्वात कमी जिंकण्याच्या संधी" देणारी सोंगटी देण्याचा प्रयत्न करतो, आणि सोंगटी ठेवताना आधी लगेच रांग पूर्ण होणारी जागा शोधतो'
+    ],
+    id: [
+      'Papan 4×4 dengan 16 bidak; tiap bidak memiliki empat sifat biner: terang/gelap, bulat/kotak, pendek/tinggi, padat/berlubang',
+      'Tiap giliran, serahkan satu bidak yang belum dipakai kepada lawan, dan lawan wajib meletakkannya di petak kosong; kemudian lawan memilihkan bidak untukmu',
+      'Kamu menang jika 4 bidak dalam satu baris, kolom, atau diagonal memiliki satu sifat yang sama (warna, bentuk, tinggi-rendah, atau berlubang)',
+      'Jika semua 16 petak penuh dan tetap tidak ada garis yang terbentuk, permainan seri',
+      'AI: saat memilih bidak, sebisa mungkin berikan lawan bidak dengan peluang paling kecil untuk membentuk garis; saat meletakkan bidak, cari dulu posisi yang bisa langsung membentuk garis'
     ]
   },
   'quoridor': {
@@ -10272,6 +10559,13 @@ export const HOW_TO: Record<string, HowTo> = {
       'लगतच प्रतिस्पर्धी असेल आणि उतरण्याची जागा रिकामी असेल तर त्यावरून उडी मारता येते; उडी अडवली गेली तर प्रतिस्पर्ध्याच्या दोन्ही बाजूंच्या रिकाम्या जागेत तिरके जाता येते',
       'भिंत 2 खोल्या लांब असते, एकमेकांवर चढू किंवा छेदू शकत नाही, आणि कोणत्याही बाजूचा संपूर्ण रस्ता अडवता येत नाही (भिंत ठेवण्यापूर्वी दोन्ही बाजूंची मार्ग तपासणी होते)',
       'आधी प्रतिस्पर्ध्याच्या तळाशी असलेल्या ओळीवर पोहोचणारा जिंकतो; 200 चालींनंतरही विजेता नसेल तर बरोबरी'
+    ],
+    id: [
+      'Papan 9×9; Merah mulai dari tengah sisi bawah dan harus mencapai baris paling atas; Kuning sebaliknya',
+      'Tiap giliran pilih satu dari dua: bergerak satu petak (atas, bawah, kiri, kanan) atau memasang satu dinding; masing-masing pihak punya 10 dinding',
+      'Jika ada lawan di petak bersebelahan dan petak tujuannya kosong, kamu boleh melompatinya; jika tidak bisa melompat, kamu boleh bergerak diagonal ke petak kosong di sisi lawan',
+      'Dinding panjangnya 2 petak, tidak boleh bertumpuk atau bersilangan, dan tidak boleh menutup total jalan salah satu pihak (sebelum dinding dipasang, kedua pihak diperiksa jalurnya)',
+      'Pemain yang lebih dulu mencapai baris dasar lawan menang; jika 200 langkah berlalu tanpa pemenang, permainan seri'
     ]
   },
   'dots_boxes': {
@@ -10379,6 +10673,12 @@ export const HOW_TO: Record<string, HowTo> = {
       'दोघे पाळीपाळीने एक न रेखाटलेली कड रेखाटतात; एखाद्या चौकोनाची 4थी कड पूर्ण केली तर तो 1 चौकोन मिळतो आणि लगेच आणखी एक पाळी मिळते',
       '25 चौकोनांचे मालक ठरल्यावर खेळ संपतो; जास्त चौकोन ज्याच्याकडे तो जिंकतो (25 विषम असल्याने बरोबरी होत नाही)',
       'AI: आधी चौकोन पूर्ण करण्याला प्राधान्य देतो, त्यानंतर प्रतिस्पर्ध्याला 3री कड देणे टाळतो'
+    ],
+    id: [
+      '6×6 titik, tarik garis di antara titik-titik yang bersebelahan; total 60 garis',
+      'Kedua pemain bergiliran menarik satu garis yang belum digambar; melengkapi garis ke-4 sebuah kotak memberimu 1 kotak dan langsung satu giliran tambahan',
+      'Permainan berakhir setelah semua 25 kotak dimiliki; pihak dengan kotak lebih banyak menang (25 ganjil, jadi tidak ada seri)',
+      'AI: utamakan melengkapi kotak; jika tidak, hindari memberi lawan garis ke-3'
     ]
   },
   'tripod': {
@@ -10486,6 +10786,12 @@ export const HOW_TO: Record<string, HowTo> = {
       'प्रत्येक फेरीत: लगतच्या रिकाम्या खोलीत एक पाऊल, किंवा लगतच्या शत्रू सोंगटीवरून उडी मारून त्याच दिशेने 2ऱ्या खोलीत (रिकामी असावी) उतरणे',
       'वरून उडी मारलेली शत्रू सोंगटी बाहेर काढली जाते; पकड = +1 गुण; जर पकडलेली सोंगटी त्यावेळी मैदानातील एकमेव सर्वाधिक गुणांची असेल तर आणखी +1 बक्षीस',
       'आधी 4 गुण गाठणारा जिंकतो; फक्त एकाच बाजूकडे सोंगट्या शिल्लक राहिल्या तरी विजय; 72 चालींनंतर गुणांची तुलना → मैदानातील सोंगट्यांची तुलना → तरीही समान असल्यास बरोबरी'
+    ],
+    id: [
+      'Papan segitiga 28 petak; tiga pihak masing-masing 3 bidak, giliran berputar A→B→C; bersebelahan dalam enam arah',
+      'Tiap giliran: melangkah satu petak ke petak kosong bersebelahan, atau melompati bidak musuh yang bersebelahan dan mendarat di petak ke-2 searah (harus kosong)',
+      'Bidak musuh yang dilompati disingkirkan; menangkap +1; jika bidak yang ditangkap saat itu adalah satu-satunya pemimpin skor tertinggi yang masih di papan, ditambah +1 hadiah',
+      'Pertama mencapai 4 poin menang; pihak terakhir yang masih punya bidak juga menang; setelah 72 langkah, bandingkan skor→jumlah bidak di papan→jika masih sama, seri'
     ]
   },
   'haul': {
@@ -10593,6 +10899,12 @@ export const HOW_TO: Record<string, HowTo> = {
       'प्रत्येक फेरीत तीनपैकी एक: उडी (घोडा L आकारात रिकाम्या खोलीत उडी मारतो) / ढकल (लगतची पेटी अगदी मागच्या दिशेने 1 खोली ढकला) / ओढ (घोडा 1 खोली मागे, पेटी त्याच्या मागे जुन्या खोलीत येते)',
       'पेटी मैदानाबाहेर जाऊ शकत नाही, एकमेकांवर चढू शकत नाही; प्रतिस्पर्ध्याची पेटी ढकलता/ओढता येते; चाल संपल्यावर आपली पेटी आपल्या लक्ष्यावर असेल तर विजय',
       'फेरीच्या सुरुवातीला आपली पेटी आधीच लक्ष्यावर (प्रतिस्पर्ध्याने ढकलून) असेल तरी विजय; प्रत्येकी 60 चालींनंतरही निकाल नसेल किंवा दोघांची सलग दोन फेऱ्या वैध चाल नसेल तर बरोबरी'
+    ],
+    id: [
+      'Papan 6×6; masing-masing pihak punya 1 ksatria, 1 kotak, dan 1 target; Merah jalan lebih dulu',
+      'Tiap giliran pilih satu dari tiga: Lompat (ksatria melompat bentuk L ke petak kosong) / Dorong (kotak bersebelahan didorong 1 petak lurus ke belakang) / Tarik (ksatria mundur 1 petak, kotak menyusul ke petak semula ksatria)',
+      'Kotak tidak boleh keluar papan atau bertumpuk; kamu boleh mendorong/menarik kotak lawan; jika di akhir gerakanmu kotakmu berada di targetmu sendiri, kamu menang',
+      'Jika di awal giliranmu kotakmu sudah berada di target (didorong ke sana oleh lawan), kamu juga menang; jika masing-masing pemain melewati 60 langkah tanpa pemenang, atau kedua pihak tidak punya gerakan sah selama dua putaran berturut-turut, permainan seri'
     ]
   },
   'muster': {
@@ -10695,6 +11007,12 @@ export const HOW_TO: Record<string, HowTo> = {
       'फेरीच्या सुरुवातीला पत्ता-फलकावरील 4 पत्ते पहा: "आपली ती सोंगटी आहे आणि तिच्यासाठी वैध जागा आहे" अशा एका आदेशाचीच निवड करा आणि त्या प्रकारची एक सोंगटी चालवा',
       'चाल झाल्यावर आदेश टाकून द्या, फलक डावीकडे सरकवा, एक पत्ता भरा; पत्त्यांची गट्टी संपली तर टाकलेले पत्ते पुन्हा मिसळा; राजा पकडल्यास लगेच विजय',
       'चारही आदेशांसाठी चालवण्याजोगी सोंगटी नसेल: सर्वात डावीकडील पत्ता टाकून द्या, नवीन पत्ता भरा आणि पाळी द्या; सलग 40 चालींत पकड न झाल्यास बरोबरी'
+    ],
+    id: [
+      'Papan 5×5, Merah di bawah dan Hitam di atas; tiap pihak punya satu Raja, Benteng, Kuda, dan Pion; 12 kartu perintah (empat jenis bidak masing-masing 3 kartu)',
+      'Di awal giliran, lihat 4 kartu di rak: kamu hanya boleh memilih satu kartu perintah yang bidaknya kamu miliki dan memiliki petak tujuan sah, lalu gerakkan satu bidak jenis tersebut',
+      'Setelah bergerak, buang kartu itu, geser rak ke kiri, dan ambil satu kartu pengganti; jika tumpukan undian habis, kocok kembali kartu buangan; memakan Raja langsung menang',
+      'Jika keempat kartu perintah tidak ada yang bisa menggerakkan bidak: buang kartu paling kiri, ambil satu kartu pengganti, lalu ganti giliran; 40 langkah berturut-turut tanpa tangkapan berarti seri'
     ]
   },
   'the_green': {
@@ -12169,6 +12487,18 @@ export const HOW_TO: Record<string, HowTo> = {
       'मोठे लहानाला पकडते, समान श्रेणीची दोन्ही नष्ट; ध्वज हलू शकत नाही, कोणतीही शत्रू सोंगटी ध्वजावर हल्ला केल्यास तो पकडला जातो',
       'शेवटपर्यंत ध्वज टिकवणारा जिंकतो; जिवंत बाजूंना चालवण्याजोगी सोंगटी नसेल तर बरोबरी',
       'चाल नसलेली बाजू आपोआप पाळी वगळते; जिवंत बाजूंना चाल नसेल तर बरोबरी जाहीर होते'
+    ],
+    id: [
+      'Tiga pihak masing-masing memegang sembilan bidak dan bergiliran bergerak satu petak; merebut bendera mengeliminasi satu pihak',
+      'Bidak besar memakan bidak kecil, bidak setingkat saling menghancurkan; bendera tidak bisa bergerak, dan bidak musuh mana pun yang menyerang bendera akan merebutnya',
+      'Pihak terakhir yang masih memiliki bendera menang; jika semua pihak yang bertahan tidak punya bidak yang bisa digerakkan, permainan seri',
+      'Pihak yang tidak punya langkah otomatis dilewati; jika semua pihak yang bertahan tidak punya langkah, permainan dinyatakan seri'
+    ],
+    hi: [
+      'तीनों पक्षों के पास नौ-नौ मोहरे हैं, बारी-बारी एक खाना चलें; झंडा छीनने पर वह पक्ष बाहर हो जाता है',
+      'बड़ा मोहरा छोटे को मारता है, बराबर रैंक वाले दोनों ख़त्म; झंडा हिल नहीं सकता, कोई भी दुश्मन मोहरा उस पर हमला करते ही उसे छीन लेता है',
+      'अंत में जिसका झंडा बचा रहे वह जीतता है; बचे हुए सभी पक्षों के पास चलने योग्य मोहरा न हो तो ड्रॉ',
+      'जिस पक्ष के पास चलने योग्य चाल न हो वह अपने-आप बारी छोड़ देता है; बचे हुए सभी पक्षों के पास चाल न बचे तो ड्रॉ घोषित किया जाता है'
     ]
   },
 
@@ -16648,7 +16978,11 @@ export const HOW_TO: Record<string, HowTo> = {
       '⚫ 黑圈处必须拐弯（前后两格在它的垂直方向上）',
       '⚪ 白圈处必须直行（前后两格在同一直线上）；回路闭合且所有圆圈规则都满足算通关'
     ],
-    pl: ['Narysuj jedną zamkniętą pętlę, która nie przecina się i nie dotyka siebie, przechodząc przez wszystkie kółka.', '⚫ Przy czarnym kółku pętla musi skręcić (poprzednie i następne pole są prostopadłe do niego).', '⚪ Przy białym kółku pętla musi iść prosto (poprzednie i następne pole leżą na tej samej linii).', 'Pętla jest zamknięta i wszystkie zasady dotyczące kółek są spełnione – to zaliczenie poziomu.'],
+    pl: [
+      'Przeprowadź jedną zamkniętą pętlę przez wszystkie kółka — bez skrzyżowań i samoprzecięć',
+      '⚫ Przy czarnym kółku pętla musi skręcić (dwa sąsiednie pola są względem siebie prostopadłe)',
+      '⚪ Przy białym kółku pętla musi iść prosto (dwa sąsiednie pola leżą na jednej linii); zamknięta pętla ze spełnionymi zasadami wszystkich kółek oznacza przejście'
+    ],
     hi: ['एक बिना क्रॉस और बिना आत्म-प्रतिच्छेद वाला बंद रास्ता सभी वृत्तों से होकर गुजरना चाहिए', '⚫ काले वृत्त पर मुड़ना ज़रूरी है (आगे-पीछे के सेल उसके लंबवत दिशा में हों)', '⚪ सफेद वृत्त पर सीधा जाना ज़रूरी है (आगे-पीछे के सेल एक ही रेखा में हों); रास्ता बंद हो और सभी वृत्तों के नियम पूरे हों तो जीत'],
     nl: ['Trek met één niet-kruisende, niet-zelfsnijdende gesloten lus door alle cirkels', 'Bij ⚫ zwarte cirkels moet je afslaan (de twee aangrenzende cellen liggen loodrecht)', 'Bij ⚪ witte cirkels moet je rechtdoor (de twee aangrenzende cellen liggen op één lijn); de lus is gesloten en alle cirkelregels zijn voldaan is de overwinning'],
     tr: ['Kesişmeyen ve kendini kesmeyen kapalı bir döngü tüm dairelerin içinden geçmelidir', '⚫ Siyah dairede dönüş yapılmalıdır (önceki ve sonraki hücreler dikey yönde olmalıdır)', '⚪ Beyaz dairede düz gidilmelidir (önceki ve sonraki hücreler aynı doğrultuda olmalıdır); döngü kapalıysa ve tüm daire kuralları sağlanırsa geçersin'],
@@ -20941,7 +21275,11 @@ export const HOW_TO: Record<string, HowTo> = {
     nl: ['Start vanaf een willekeurig startpunt en kies bij elke stap de juiste volgende optie uit 4 kandidaten', 'De regel is simpel: even getallen deel je door 2, oneven getallen vermenigvuldig je met 3 en tel je 1 op', 'Ga zo door tot je bij 1 bent om te winnen; 3 fouten en je verliest'],
     hi: ['यादृच्छिक शुरुआती बिंदु से चलें, हर कदम पर 4 विकल्पों में से सही अगला पद चुनें', 'नियम सरल है: सम संख्या को 2 से भाग दें, विषम संख्या को 3 से गुणा करके 1 जोड़ें', 'इसी तरह 1 तक पहुँचने पर पास; 3 गलतियाँ होने पर हार'],
     vi: ['Bắt đầu từ một điểm ngẫu nhiên, mỗi bước chọn đáp án đúng tiếp theo từ 4 lựa chọn', 'Quy tắc đơn giản: số chẵn chia cho 2, số lẻ nhân 3 cộng 1', 'Cứ thế đưa về 1 là qua màn; sai 3 lần là thất bại'],
-    tr: ['Rastgele bir başlangıç noktasından yola çık, her adımda 4 adaydan doğru olan bir sonraki terimi seç', 'Kural basit: çift sayıyı 2’ye böl, tek sayıyı 3 ile çarpıp 1 ekle', '1’e ulaşana kadar devam et; bu seviyeyi geçmek demektir', '3 kez yanlış yaparsan oyun biter'],
+    tr: [
+      'Rastgele bir başlangıç sayısından yola çık; her adımda 4 aday arasından doğru sonraki terimi seç',
+      'Kural basit: çift sayıyı 2\'ye böl, tek sayıyı 3 ile çarpıp 1 ekle',
+      '1\'e ulaşınca bölüm geçilir; 3 hata yaparsan kaybedersin'
+    ],
     en: [
       'Start from a random number and pick the correct next term from four candidates each step',
       'The rule is simple: halve an even number, or triple an odd one and add 1',
@@ -26179,7 +26517,11 @@ export const HOW_TO: Record<string, HowTo> = {
     hi: ['स्क्रीन पर पहले पाँच पद एक पंक्ति में हैं', 'उनके पीछे का नियम खोजें और छठा पद निकालें', 'प्रश्न संख्या कठिनाई के अनुसार बदलती है (सामान्य 8 प्रश्न), लगभग 70% सही होने पर पास'],
     id: ['Lima suku pertama di layar tersusun dalam satu baris', 'Temukan pola di baliknya, lalu tentukan suku keenam', 'Jumlah soal berubah sesuai tingkat kesulitan (normal 8 soal), menjawab benar sekitar tujuh puluh persen dianggap lulus'],
     vi: ['Trên màn hình hiển thị năm số hạng đầu tiên thành một dãy', 'Tìm ra quy luật đằng sau chúng, suy ra số hạng thứ sáu', 'Số câu thay đổi theo độ khó (thường 8 câu), trả lời đúng khoảng bảy phần mười là vượt ải'],
-    tr: ['Ekrandaki ilk beş terim bir sıra hâlinde dizilidir', 'Arkalarındaki kuralı bulup altıncı terimi çıkarın', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', 'Yaklaşık %70 doğru cevap verirseniz bölümü geçersiniz'],
+    tr: [
+      'Ekranda ilk beş terim bir sıra halinde dizilir',
+      'Arkalarındaki kuralı bulup altıncı terimi hesapla',
+      'Soru sayısı zorluğa göre değişir (Normal\'de 8 soru); yaklaşık yüzde yetmişini doğru yanıtlarsan geçilir'
+    ],
     en: [
       'The first five terms of a sequence are laid out',
       'Spot the rule behind them and work out the sixth',
@@ -26981,7 +27323,11 @@ export const HOW_TO: Record<string, HowTo> = {
     pl: ['Podane są dwa wektory (2D lub 3D).', 'Oblicz ich iloczyn skalarny.', 'Tryb normalny: wybór z 4 opcji; 8 pytań, zaliczenie przy co najmniej 6 poprawnych; liczba pytań i próg zaliczenia zmieniają się wraz z trudnością.'],
     nl: ['Geef twee vectoren (2-dimensionaal of 3-dimensionaal)', 'Bereken hun puntproduct', 'Normale modus: kies uit 4 opties; in totaal 8 vragen, slaag als je er 6 of meer goed hebt; het aantal vragen en de slaagdrempel variëren met de moeilijkheidsgraad'],
     hi: ['दो वेक्टर दिए गए हैं (2-आयामी या 3-आयामी)', 'उनका डॉट प्रोडक्ट निकालें', 'सामान्य स्तर: 4 विकल्पों में से चुनें; कुल 8 प्रश्न, 6 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास लाइन कठिनाई के अनुसार बदलती है'],
-    id: ['Berikan dua vektor (2 dimensi atau 3 dimensi)', 'Hitung perkalian titiknya', 'Level normal: pilih dari 4 opsi; total 8 soal, menjawab benar 6 soal atau lebih dianggap lulus; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan', 'Level normal: pilih dari 4 opsi; total 8 soal, menjawab benar 6 soal atau lebih dianggap lulus; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan'],
+    id: [
+      'Diberikan dua vektor (2 dimensi atau 3 dimensi)',
+      'Hitung hasil kali titik (dot product) keduanya',
+      'Tingkat Normal: pilih dari 4 pilihan; total 8 soal, jawab benar minimal 6 soal untuk lulus; jumlah soal dan batas lulus menyesuaikan tingkat kesulitan'
+    ],
     vi: ['Cho hai vectơ (2 chiều hoặc 3 chiều)', 'Tính tích vô hướng của chúng', 'Mức thường: chọn từ 4 lựa chọn; tổng cộng 8 câu, trả lời đúng từ 6 câu trở lên là vượt ải; số câu và mức vượt ải thay đổi theo độ khó'],
     tr: ['İki vektör verilir (2 veya 3 boyutlu)', 'Nokta çarpımlarını hesapla', 'Normal seviye: 4 seçenekten seç; toplam 8 soru, 6 veya daha fazla doğru yaparsan geçersin; soru sayısı ve geçme çizgisi zorluğa göre değişir'],
     en: [
@@ -27251,7 +27597,11 @@ export const HOW_TO: Record<string, HowTo> = {
     hi: ['दो समतल वेक्टर दिए गए हैं', 'a ± b निकालें, चार विकल्पों में से सही घटक चुनें', 'प्रश्नों की संख्या कठिनाई के अनुसार बदलती है (सामान्य 8 प्रश्न), 600 से अधिक अंक पाने पर पास'],
     id: ['Berikan dua vektor bidang', 'Hitung a ± b, pilih komponen yang benar dari empat kandidat', 'Jumlah soal berubah sesuai tingkat kesulitan (normal 8 soal), mendapat skor di atas 600 dianggap lulus'],
     vi: ['Cho hai vectơ trong mặt phẳng', 'Tính a ± b, chọn thành phần đúng từ bốn lựa chọn', 'Số câu thay đổi theo độ khó (thường 8 câu), đạt trên 600 điểm là vượt ải'],
-    tr: ['İki düzlem vektörü verilir', 'a ± b\\\'yi hesapla, dört seçenekten doğru bileşenleri seç', 'soru sayısı zorluğa göre değişir (normal 8 soru)', '600 puan üzeri alırsan turu geçersin'],
+    tr: [
+      'İki düzlem vektörü verilir',
+      'a ± b\'yi hesapla ve doğru bileşenleri dört aday arasından seç',
+      'Soru sayısı zorluğa göre değişir (Normal\'de 8 soru); 600 puan ve üzeri alırsan geçilir'
+    ],
     en: [
       'Two plane vectors are given',
       'Compute a ± b and pick the correct components from four candidates',
@@ -27385,7 +27735,11 @@ export const HOW_TO: Record<string, HowTo> = {
     hi: ['दो सेट: A 3 के गुणक हैं, B सम संख्याएँ हैं', 'हर संख्या को उसके सही क्षेत्र में रखें', '6 संख्याएँ सही जगह पर और 3 से अधिक गलत न होने पर पास'],
     id: ['Dua himpunan: A adalah kelipatan 3, B adalah bilangan genap', 'Klik setiap angka ke area yang seharusnya', '6 angka semuanya ditempatkan dengan benar, dan salah menjawab tidak lebih dari 3 kali dianggap lulus'],
     vi: ['Hai tập hợp: A là bội số của 3, B là số chẵn', 'Chấm từng số vào đúng vùng của nó', 'Hoàn thành khi cả 6 số được đặt đúng chỗ và trả lời sai không quá 3 lần'],
-    tr: ['A kümesi: 3’ün katları, B kümesi: çift sayılar', 'Her sayıyı ait olduğu bölgeye tıkla', '6 sayının tamamı doğru yerleşmeli ve en fazla 3 yanlış hakkın var', 'Başarıyla tamamlamak için bu koşulları sağla'],
+    tr: [
+      'İki küme: A, 3\'ün katları; B, çift sayılar',
+      'Her sayıya dokunup ait olduğu bölgeye yerleştir',
+      '6 sayının tümünü doğru yerleştirip en fazla 3 yanlış yaparsan geçilir'
+    ],
     en: [
       'Two sets: A holds multiples of 3, B holds even numbers',
       'Drag each number into the region it belongs to',
@@ -27519,7 +27873,11 @@ export const HOW_TO: Record<string, HowTo> = {
     hi: ['स्क्रीन पर एक शब्द दिखता है', 'चार शब्दों में से उसका जोड़ा चुनें (संबंध, जैसे \'कलम\' का \'कागज\')', 'प्रश्नों की संख्या कठिनाई के अनुसार बदलती है (सामान्य 8 प्रश्न), 600 से अधिक अंक पाने पर पास'],
     id: ['Layar menampilkan sebuah kata', 'Pilih dari empat kata yang berpasangan dengannya (hubungan asosiasi, misalnya \'pena\' dengan \'kertas\')', 'Jumlah soal berubah sesuai tingkat kesulitan (normal 8 soal), mendapat skor di atas 600 dianggap lulus'],
     vi: ['Màn hình hiện ra một từ', 'Chọn từ đi cùng cặp với nó trong bốn từ (quan hệ liên tưởng, ví dụ \'bút\' với \'giấy\')', 'Số câu thay đổi theo độ khó (thường là 8 câu), đạt trên 600 điểm là qua màn'],
-    tr: ['Ekranda bir kelime görünür', 'Dört kelime arasından onunla eşleşeni seç (çağrışım ilişkisi, örn. «kalem» → «kâğıt»)', 'Soru sayısı zorluğa göre değişir (normal 8 soru)', '600 puan üzeri alırsan turu geçersin'],
+    tr: [
+      'Ekranda bir kelime belirir',
+      'Dört kelime arasından onunla eşleşen çifti seç (çağrışım ilişkisi; örneğin «kalem» ile «kâğıt»)',
+      'Soru sayısı zorluğa göre değişir (Normal\'de 8 soru); 600 puan ve üzeri alırsan geçilir'
+    ],
     en: [
       'One word appears on screen',
       'Pick the word among four that pairs with it — an associative link, like pen with paper',
@@ -27648,12 +28006,24 @@ export const HOW_TO: Record<string, HowTo> = {
       '其中有一个是数字，你要找出它是几',
       '普通档：5 轮里答对 4 轮以上算通关，每一轮间隔会再快 40ms；题数与通关线随难度变化'
     ],
-    pl: ['Ciąg znaków szybko miga jeden po drugim', 'Jeden z nich to cyfra – znajdź, która to', 'Poziom normalny: zaliczenie przy 4+ poprawnych odpowiedziach na 5 rund, każda runda przyspiesza o 40 ms; liczba pytań i próg zaliczenia zmieniają się z trudnością\', \'Ciąg znaków szybko miga jeden po drugim', 'Jeden z nich to cyfra – znajdź, która to', 'Poziom normalny: zaliczenie przy 4+ poprawnych odpowiedziach na 5 rund, każda runda przyspiesza o 40 ms; liczba pytań i próg zaliczenia zmieniają się z trudnością'],
-    nl: ['Een reeks tekens flitst snel achter elkaar voorbij', 'Eén daarvan is een cijfer, zoek uit welk', 'Normaal niveau: 4 van de 5 rondes goed is slagen, elke ronde wordt 40 ms sneller; aantal vragen en slagingsgrens variëren met moeilijkheidsgraad\', \'Een reeks tekens flitst snel achter elkaar voorbij', 'Eén daarvan is een cijfer, zoek uit welk', 'Normaal niveau: 4 van de 5 rondes goed is slagen, elke ronde wordt 40 ms sneller; aantal vragen en slagingsgrens variëren met moeilijkheidsgraad'],
+    pl: [
+      'Strumień znaków przemyka szybko, jeden po drugim',
+      'Dokładnie jeden z nich jest cyfrą — musisz odgadnąć, jaką',
+      'Poziom normalny: co najmniej 4 poprawne rundy z 5, aby zaliczyć; każda kolejna runda nadchodzi o 40 ms szybciej; liczba pytań i próg zaliczenia zmieniają się z poziomem trudności'
+    ],
+    nl: [
+      'Een reeks tekens flitst één voor één voorbij',
+      'Precies één ervan is een cijfer; je moet raden welk cijfer het is',
+      'Normaal: minstens 4 van de 5 ronden goed is voldoende om te winnen; elke ronde komt 40 ms sneller; het aantal vragen en de winstgrens schalen mee met de moeilijkheidsgraad'
+    ],
     hi: ['एक के बाद एक अक्षर तेज़ी से दिखते हैं', 'उनमें से एक संख्या है, उसे पहचानें', 'सामान्य स्तर: 5 राउंड में 4 से अधिक सही होने पर पास, हर राउंड का अंतराल 40ms और तेज़; प्रश्नों की संख्या और पास लाइन कठिनाई के अनुसार बदलती है'],
     id: ['Serangkaian karakter lewat cepat satu per satu', 'Salah satunya adalah angka, Anda harus menemukan angka tersebut', 'Level normal: dalam 5 ronde menjawab benar 4 ronde atau lebih dianggap lulus, setiap ronde intervalnya lebih cepat 40ms; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan'],
     vi: ['Một chuỗi ký tự lướt qua nhanh từng cái một', 'Trong đó có một chữ số, bạn phải tìm ra nó là số mấy', 'Mức thường: trả lời đúng 4/5 lượt trở lên là qua, mỗi lượt khoảng cách nhanh hơn 40ms; số câu và ngưỡng qua thay đổi theo độ khó'],
-    tr: ['Bir karakter dizisi hızlıca art arda geçer', 'içlerinden biri sayıdır, hangisi olduğunu bulman gerekir', 'normal seviye: 5 turda 4 veya daha fazla doğru cevap = geçme, her tur arası 40ms daha hızlı olur', 'soru sayısı ve geçme çizgisi zorluğa göre değişir'],
+    tr: [
+      'Bir dizi karakter peş peşe hızla ekranda akıp gider',
+      'İçlerinden biri bir rakamdır; hangisi olduğunu bulman gerekir',
+      'Normal: 5 turun en az 4\'ünde doğru yanıtlarsan geçilir; her turda aralık 40ms daha kısalır; soru sayısı ve geçme sınırı zorluğa göre değişir'
+    ],
     en: [
       'A stream of characters flashes past one at a time',
       'Exactly one of them is a digit — work out which',
@@ -27916,7 +28286,11 @@ export const HOW_TO: Record<string, HowTo> = {
       '画面翻动后第二次呈现时，会悄悄换掉其中一格',
       '普通档：指出是哪一格被换了；6 轮答对 4 轮以上算通关；题数与通关线随难度变化'
     ],
-    pl: ['Siatka 3x3 miga przez 1,3 sekundy, abyś ją zapamiętał', 'Po odwróceniu, przy drugim pokazaniu jedna komórka zostaje podmieniona', 'Poziom normalny: wskaż, która komórka została zmieniona; zaliczenie przy 4+ poprawnych odpowiedziach na 6 rund; liczba pytań i próg zaliczenia zmieniają się z trudnością\', \'Siatka 3x3 miga przez 1,3 sekundy, abyś ją zapamiętał', 'Po odwróceniu, przy drugim pokazaniu jedna komórka zostaje podmieniona', 'Poziom normalny: wskaż, która komórka została zmieniona; zaliczenie przy 4+ poprawnych odpowiedziach na 6 rund; liczba pytań i próg zaliczenia zmieniają się z trudnością'],
+    pl: [
+      'Siatka dziewięciu pól najpierw błyska przez 1.3 sekundy, żebyś ją zapamiętał',
+      'Gdy ekran się przekręca i obraz wraca po raz drugi, jedno z pól zostaje po cichu podmienione',
+      'Poziom normalny: wskaż, które pole zostało podmienione; co najmniej 4 poprawne rundy z 6, aby zaliczyć; liczba pytań i próg zaliczenia zmieniają się z poziomem trudności'
+    ],
     nl: ['Het 3x3-rooster licht eerst 1,3 seconden op zodat je het kunt onthouden', 'Nadat het beeld is omgedraaid en voor de tweede keer wordt getoond, is er stiekem één vakje vervangen', 'Normale modus: wijs aan welk vakje is vervangen; bij 6 rondes moet je er 4 of meer goed hebben om te slagen; het aantal vragen en de slagingsgrens variëren per moeilijkheidsgraad'],
     tr: ['Dokuz kare önce 1.3 saniye yanıp söner, ezberlemeniz için', 'Ekran çevrildikten sonra ikinci kez gösterildiğinde, karelerden biri sessizce değiştirilir', 'Normal seviye: hangi karenin değiştirildiğini belirtin; 6 turda 4 veya daha fazlasını doğru yaparsanız geçersiniz; soru sayısı ve geçme sınırı zorluğa göre değişir'],
     hi: ['नौ ग्रिड पहले 1.3 सेकंड के लिए दिखता है, याद रखें', 'पलटने के बाद दूसरी बार दिखने पर एक कोशिका बदल जाती है', 'सामान्य स्तर: बताएं कौन सी कोशिका बदली गई; 6 राउंड में 4 से अधिक सही होने पर पास; प्रश्नों की संख्या और पास लाइन कठिनाई के अनुसार बदलती है'],
@@ -33553,7 +33927,11 @@ export const HOW_TO: Record<string, HowTo> = {
     hi: ['एक चमकता धब्बा 4×5 ग्रिड में आगे-पीछे घूमता है', 'रुकने पर उस आखिरी खाने पर क्लिक करें', 'राउंड कठिनाई के अनुसार बदलते हैं (सामान्य 8 राउंड); लगभग सत्तर प्रतिशत सही होने पर पास; जितने अधिक राउंड, उतनी अधिक हलचल'],
     id: ['Sebuah titik terang bergerak bolak-balik di dalam kotak 4×5', 'Setelah berhenti, klik kotak tempat terakhirnya berhenti', 'Jumlah ronde berubah sesuai tingkat kesulitan (normal 8 ronde); menjawab benar sekitar tujuh puluh persen dianggap lulus; semakin tinggi ronde, semakin banyak pergerakannya'],
     vi: ['Một đốm sáng di chuyển qua lại trong lưới 4×5', 'Sau khi dừng lại, nhấn vào ô cuối cùng nó đáp xuống', 'Số vòng thay đổi theo độ khó (thường 8 vòng); trả lời đúng khoảng bảy phần là qua ải; vòng càng cao thì nó di chuyển càng nhiều'],
-    tr: ['Parlak bir leke 4×5’lik bir ızgarada ileri geri hareket eder', 'Durduğunda son indiği hücreyi işaretle', 'Tur sayısı zorluğa göre değişir (normal 8 tur); yaklaşık %70 doğru cevap geçmek için yeterlidir', 'Tur arttıkça leke daha fazla hareket eder'],
+    tr: [
+      'Bir ışık lekesi 4×5\'lik bir ızgarada ileri geri hareket eder',
+      'Durduğunda son olarak konduğu hücreye dokun',
+      'Tur sayısı zorluğa göre değişir (Normal\'de 8 tur); yaklaşık yüzde yetmişini doğru yanıtlarsan geçilir; turlar ilerledikçe daha çok yer değiştirir'
+    ],
     en: [
       'A bright spot moves around a 4×5 grid',
       'When it stops, tap the cell it ended on',
@@ -34625,7 +35003,11 @@ export const HOW_TO: Record<string, HowTo> = {
     nl: ['Tik de vakjes aan in afwisselende volgorde: 1 → A → 2 → B → …', 'Ga zo door tot 13 en L', 'Alle 25 verbinden met maximaal 4 fouten is geslaagd; de 5e fout betekent direct falen'],
     id: ['Klik kotak secara bergantian antara angka dan huruf, seperti «1 → A → 2 → B → …»', 'Lanjutkan terus hingga 13 dan L', '25 kotak semuanya terhubung dan kesalahan tidak lebih dari 4 kali dianggap lulus; kesalahan ke-5 langsung gagal'],
     vi: ['Phải nhấn vào các ô theo thứ tự xen kẽ số và chữ cái như \'1 → A → 2 → B → …\'', 'Nối liên tục cho đến 13 và L', 'Nối đủ cả 25 ô, sai không quá 4 lần tính là vượt ải; sai lần thứ 5 là thất bại ngay lập tức'],
-    tr: ['1 → A → 2 → B → … şeklinde sayı ve harf sırayla değişerek kutulara tıklanmalı', '13 ve L\'ye kadar kesintisiz bağlanmalı', '25\'in tamamı bağlanıp, hata 4\'ü geçmezse tur geçilir', '5. hata anında başarısız olunur'],
+    tr: [
+      'Sayı ve harf dönüşümlü olacak şekilde «1 → A → 2 → B → …» sırasıyla hücrelere dokun',
+      '13 ve L\'ye kadar devam et',
+      '25 hücrenin tümünü en fazla 4 hatayla birleştirirsen geçilir; 5. hatada hemen kaybedersin'
+    ],
     en: [
       'Tap the cells alternating between numbers and letters: 1 → A → 2 → B and so on',
       'Keep going all the way to 13 and L',
@@ -35683,6 +36065,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'स्क्रीनवर एक चिनी अर्थ दिलेला असतो',
       'अक्षरांवर क्रमाने टॅप करून त्याशी जुळणारा शब्द बनवा',
       '6 प्रश्नांमध्ये 4 किंवा अधिक बरोबर उत्तरे दिली की स्तर पूर्ण; प्रत्येक प्रश्नाला उलटी मोजणी असते, चुकीच्या टॅपला 3 सेकंदांचा दंड'
+    ],
+    vi: [
+      'Màn hình hiển thị một nghĩa tiếng Trung',
+      'Chạm các chữ cái theo đúng thứ tự để ghép thành từ tương ứng',
+      'Trả lời đúng từ 4 câu trở lên trong 6 câu là vượt ải; mỗi câu có đồng hồ đếm ngược, chạm sai bị phạt 3 giây'
     ]
   },
   'category_fluency': {
@@ -35816,6 +36203,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'वेळेत एकाच वर्गातील शब्दांची यादी करा',
       'टाइप करून एंटर दाबून सादर करा — पुनरावृत्ती झालेले आणि शब्दकोशाबाहेरील शब्द गणले जात नाहीत',
       '4 वर्गांमध्ये एकूण 8 किंवा अधिक वैध शब्द सांगितले की स्तर पूर्ण'
+    ],
+    vi: [
+      'Kể tên các từ thuộc cùng một nhóm trong thời gian giới hạn',
+      'Gõ từ rồi nhấn Enter để gửi — từ trùng lặp và từ nằm ngoài danh sách từ vựng không được tính điểm',
+      'Liệt kê được từ 8 từ hợp lệ trở lên trong tổng số 4 nhóm là vượt ải'
     ]
   },
   'chalk_and_talk': {
@@ -35949,6 +36341,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'दुहेरी कार्य: एकीकडे शब्दाचा वर्ग ठरवा (बोला), आणि दुसरीकडे कर्सर ✦ वर आल्यावर लिहा',
       'बरोबर सांगितले +2, चुकीचे −2; बरोबर जागी लिहिले +1, चुकीच्या वेळी −1',
       'या स्तराचा उंबरठा (काठिण्यानुसार 8 / 12 / 16) गाठला आणि किमान 3 वेळा यशस्वी लिखाण झाले तर स्तर पूर्ण'
+    ],
+    vi: [
+      'Nhiệm vụ kép: vừa phán đoán nhóm của từ (nói ra), vừa chờ con trỏ chạm vào ✦ thì đặt bút (viết xuống)',
+      'Nói đúng +2, nói sai −2; viết trúng +1, viết trượt −1',
+      'Đạt điểm chạm ngưỡng của mức hiện tại (theo độ khó: 8 / 12 / 16) và đặt bút thành công từ 3 lần trở lên là vượt ải'
     ]
   },
   'chimp_test': {
@@ -36082,6 +36479,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'अंक वेगवेगळ्या जागांवर दिसतात, तुम्ही आधी 1 वर टॅप करा',
       '1 वर टॅप केल्याक्षणी सर्व अंक लपतात, तरीही तुम्हाला चढत्या क्रमाने ते संपवावे लागतात',
       'या स्तराच्या फेऱ्या (5 / 7 / 9 फेऱ्या, अंक 4 पासून वाढतात) पार केल्या की स्तर पूर्ण; चुकीच्या टॅपला एक जीव कमी होतो, जीव संपले की अपयश'
+    ],
+    vi: [
+      'Các con số xuất hiện ở những vị trí khác nhau, trước tiên bạn chạm vào số 1',
+      'Sau khi chạm số 1, mọi con số đều bị ẩn đi, nhưng bạn vẫn phải chạm hết chúng theo thứ tự tăng dần',
+      'Vượt qua đủ số vòng của mức này (5 / 7 / 9 vòng, khởi đầu với 4 con số) là vượt ải; chạm sai bị trừ một mạng, hết mạng là thua'
     ]
   },
   'cognate_catch': {
@@ -36094,7 +36496,11 @@ export const HOW_TO: Record<string, HowTo> = {
     nl: ['Het scherm toont een paar woorden', 'Bepaal of ze dezelfde oorsprong hebben (van dezelfde oude woordstam)', 'Normaal niveau: slaag als je 8 van de 12 vragen goed hebt; na elke vraag krijg je een korte etymologische toelichting; aantal vragen en slaagdrempel variëren met moeilijkheid'],
     hi: ['स्क्रीन पर एक जोड़ी शब्द दिखाई देती है', 'निर्धारित करें कि वे एक ही मूल के हैं या नहीं (क्या वे एक ही प्राचीन शब्द मूल से आए हैं)', 'सामान्य स्तर: 12 प्रश्नों में से 8 से अधिक सही होने पर पास; हर प्रश्न के बाद एक छोटी व्युत्पत्ति टिप्पणी दी जाती है; प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Layar menampilkan sepasang kata', 'Tentukan apakah keduanya serumpun (berasal dari akar kata kuno yang sama)', 'Level biasa: 12 soal, menjawab benar 8 atau lebih dianggap lulus; setiap soal selesai dijawab diberi catatan kecil etimologi; jumlah soal dan garis lulus berubah sesuai kesulitan'],
-    tr: ['Ekranda bir çift kelime gösterilir', 'Aynı kökten gelip gelmediklerini (aynı eski kök kelimeden türeyip türemediklerini) belirleyin', 'Normal seviye: 12 sorudan 8 veya daha fazlasını doğru bilirseniz geçersiniz; her sorudan sonra kısa bir etimoloji notu verilir', 'Soru sayısı ve geçme barajı zorluk seviyesine göre değişir'],
+    tr: [
+      'Ekranda bir kelime çifti belirir',
+      'Bu iki kelimenin soydaş olup olmadığına karar ver (aynı eski kökten gelip gelmediklerine)',
+      'Normal: 12 soruda en az 8 doğruyla geçilir; her cevabın ardından kısa bir köken notu verilir; soru sayısı ve geçme sınırı zorluğa göre değişir'
+    ],
     en: [
       'A pair of words appears',
       'Decide whether they are cognates — descended from the same ancient root',
@@ -36215,6 +36621,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'स्क्रीनवर शब्दांची एक जोडी दिली जाते',
       'ते एकाच प्राचीन मूळ शब्दापासून आले आहेत का (सहोदर शब्द / कॉग्नेट) ते ठरवा',
       'मध्यम: 12 प्रश्नांमध्ये 8 किंवा अधिक बरोबर उत्तरे दिली की स्तर पूर्ण; प्रत्येक उत्तरानंतर शब्दोत्पत्तीविषयी एक छोटी टीप दिली जाते; प्रश्नसंख्या व उत्तीर्णतेची रेषा काठिण्यानुसार बदलते'
+    ],
+    vi: [
+      'Màn hình hiển thị một cặp từ',
+      'Phán đoán xem chúng có cùng nguồn gốc hay không (có xuất phát từ cùng một từ căn cổ hay không)',
+      'Mức thường: trả lời đúng từ 8 câu trở lên trong 12 câu là vượt ải; sau mỗi câu trả lời sẽ có một chú thích ngắn về từ nguyên; số câu và mức đạt yêu cầu thay đổi theo độ khó'
     ]
   },
   'consonant_reconstruct': {
@@ -36348,6 +36759,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'शब्दातील सर्व स्वर खाली रेषेने (अंडरस्कोअरने) झाकलेले असतात',
       'उरलेल्या व्यंजनांचा सांगाडा आणि चिनी इशारा यांच्या मदतीने संपूर्ण शब्द पुन्हा तयार करा',
       '6 शब्द सर्व पुन्हा तयार केले की स्तर पूर्ण; चुकीचे उत्तर किंवा वगळल्यास एक जीव कमी होतो, जीव संपले की अपयश'
+    ],
+    vi: [
+      'Toàn bộ nguyên âm trong từ bị khoét thành dấu gạch dưới',
+      'Dựa vào khung phụ âm còn lại cùng gợi ý tiếng Trung để khôi phục lại cả từ',
+      'Khôi phục đúng cả 6 từ là vượt ải; trả lời sai hoặc bỏ qua bị trừ một mạng, hết mạng là thua'
     ]
   },
   'context_clues': {
@@ -36361,7 +36777,11 @@ export const HOW_TO: Record<string, HowTo> = {
     nl: ['Lees een Engelse voorbeeldzin', 'Leid de betekenis van het onbekende woord af uit de context, kies uit vier opties', 'Normaal niveau: slaag als je 8 van de 10 vragen goed hebt; 3 fouten = verlies; aantal vragen en slaagdrempel variëren met moeilijkheid'],
     hi: ['एक अंग्रेजी उदाहरण वाक्य पढ़ें', 'संदर्भ से उसमें अज्ञात शब्द का अर्थ अनुमान लगाएं, चार विकल्पों में से एक चुनें', 'सामान्य स्तर: 10 प्रश्नों में से 8 से अधिक सही होने पर पास; 3 बार गलत होने पर असफल; प्रश्नों की संख्या और पास की सीमा कठिनाई के अनुसार बदलती है'],
     id: ['Baca satu kalimat contoh bahasa Inggris', 'Simpulkan arti kata asing dari konteks, pilih satu dari empat opsi', 'Level biasa: 10 soal, menjawab benar 8 atau lebih dianggap lulus; salah 3 kali langsung gagal; jumlah soal dan garis lulus berubah sesuai kesulitan'],
-    tr: ['Bir İngilizce örnek cümle oku', 'Bağlamdan bilinmeyen kelimenin anlamını çıkar, dört şıktan birini seç', 'Normal seviye: 10 sorudan 8 veya daha fazlasını doğru yaparsan geçersin; 3 yanlışta başarısız olursun', 'Soru sayısı ve geçme sınırı zorluk seviyesine göre değişir'],
+    tr: [
+      'Bir İngilizce örnek cümle oku',
+      'İçindeki yabancı kelimenin anlamını bağlamdan çıkar, dört seçenekten birini seç',
+      'Normal: 10 soruda en az 8 doğruyla geçilir; 3 yanlışta kaybedersin; soru sayısı ve geçme sınırı zorluğa göre değişir'
+    ],
     en: [
       'Read an English example sentence',
       'Infer the meaning of the unfamiliar word from context — four choices',
@@ -39841,7 +40261,11 @@ export const HOW_TO: Record<string, HowTo> = {
       '普通档：答对 8 题以上算通关；超时或错满 3 次就失败；题数与通关线随难度变化'
     ],
     tr: ['Çince anlamına bakın', '60 saniye içinde karşılık gelen İngilizce kelimeyi yazın', 'Normal zorluk: 8 veya daha fazla soruyu doğru bilirseniz bölümü geçersiniz; süre dolarsa veya 3 yanlış yaparsanız başarısız olursunuz; soru sayısı ve geçme eşiği zorluğa göre değişir'],
-    pl: ['Patrz na chińskie znaczenie', 'Wpisz odpowiadające angielskie słowo w ciągu 60 sekund', 'Poziom normalny: zaliczenie przy 8+ poprawnych odpowiedziach; porażka po przekroczeniu czasu lub 3 błędach; liczba pytań i próg zaliczenia zmieniają się wraz z poziomem trudności\', \'Patrz na chińskie znaczenie', 'Wpisz odpowiadające angielskie słowo w ciągu 60 sekund', 'Poziom normalny: zaliczenie przy 8+ poprawnych odpowiedziach; porażka po przekroczeniu czasu lub 3 błędach; liczba pytań i próg zaliczenia zmieniają się wraz z poziomem trudności'],
+    pl: [
+      'Widzisz chińską definicję',
+      'W ciągu 60 sekund wpisz pasujące angielskie słowo',
+      'Poziom normalny: co najmniej 8 poprawnych odpowiedzi, aby zaliczyć; przekroczenie czasu lub 3 pomyłki oznaczają porażkę; liczba pytań i próg zaliczenia zmieniają się z poziomem trudności'
+    ],
     nl: ['Bekijk de Chinese betekenis', 'Typ het bijbehorende Engelse woord binnen 60 seconden', 'Normaal niveau: 8 of meer goed is geslaagd; bij tijdoverschrijding of 3 fouten faal je; aantal vragen en slaagdrempel variëren per moeilijkheidsgraad'],
     hi: ['चीनी अर्थ देखें', '60 सेकंड के भीतर संबंधित अंग्रेज़ी शब्द टाइप करें', 'सामान्य स्तर: 8 से अधिक सही उत्तर देने पर पास; समय समाप्त या 3 गलतियाँ होने पर असफल; प्रश्नों की संख्या और पास लाइन कठिनाई के अनुसार बदलती है'],
     id: ['Lihat arti bahasa Mandarin', 'Ketik kata bahasa Inggris yang sesuai dalam 60 detik', 'Level normal: menjawab benar 8 soal atau lebih dianggap lulus; kehabisan waktu atau salah 3 kali dianggap gagal; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan\', \'Level normal: menjawab benar 8 soal atau lebih dianggap lulus; kehabisan waktu atau salah 3 kali dianggap gagal; jumlah soal dan garis kelulusan berubah sesuai tingkat kesulitan'],
@@ -39975,7 +40399,11 @@ export const HOW_TO: Record<string, HowTo> = {
       '题数随难度变化（普通 6 题）；答对约七成算通关'
     ],
     tr: ['İlk ses takası (Spoonerism): iki kelimenin başlangıç ünsüzlerini yer değiştirin', 'Takas sonrasında elde edilen kelime çiftini seçin', 'Soru sayısı zorluğa göre değişir (normal 6 soru); yaklaşık %70\\\'ini doğru bilirseniz bölümü geçersiniz'],
-    pl: ['Spoonerism: zamień początkowe spółgłoski dwóch słów', 'Wybierz parę słów powstałą po zamianie', 'Liczba pytań zależy od poziomu trudności (normalny: 6); zaliczenie przy około 70% poprawnych odpowiedzi\', \'Spoonerism: zamień początkowe spółgłoski dwóch słów', 'Wybierz parę słów powstałą po zamianie', 'Liczba pytań zależy od poziomu trudności (normalny: 6); zaliczenie przy około 70% poprawnych odpowiedzi'],
+    pl: [
+      'Spoonerism (zamiana początkowych dźwięków): zamień początkowe spółgłoski dwóch słów',
+      'Wybierz parę słów, która powstaje po tej zamianie',
+      'Liczba pytań zależy od poziomu trudności (6 na poziomie normalnym); aby zaliczyć, trzeba trafić około siedmiu na dziesięć'
+    ],
     nl: ['Spoonerisme: verwissel de beginmedeklinkers van twee woorden', 'Kies het woordpaar dat na de verwisseling ontstaat', 'Aantal vragen varieert per moeilijkheidsgraad (normaal 6); ongeveer 70% goed is geslaagd'],
     hi: ['प्रारंभिक ध्वनि अदला-बदली (स्पूनरिज़्म): दो शब्दों के शुरुआती व्यंजन बदलें', 'अदला-बदली के बाद मिलने वाले शब्दों की जोड़ी चुनें', 'प्रश्नों की संख्या कठिनाई के अनुसार बदलती है (सामान्य 6 प्रश्न); लगभग 70% सही उत्तर देने पर पास'],
     id: ['Pertukaran bunyi awal (Spoonerism): tukar konsonan awal dari dua kata', 'Pilih pasangan kata yang dihasilkan setelah pertukaran', 'Jumlah soal berubah sesuai tingkat kesulitan (normal 6 soal); menjawab benar sekitar 70% dianggap lulus'],
@@ -40109,7 +40537,11 @@ export const HOW_TO: Record<string, HowTo> = {
       '接完 3 段故事算通关；错接 3 次就失败'
     ],
     tr: ['Birkaç cümle karıştırılmış ve aynı olayı anlatıyor', 'Olayların oluş sırasına göre bölümleri birleştirerek hikayeyi tamamlayın', '3 hikayeyi tamamlarsanız bölümü geçersiniz; 3 yanlış birleştirmede başarısız olursunuz'],
-    pl: ['Kilka zdań jest pomieszanych, ale opowiadają tę samą historię', 'Ułóż je z powrotem w pełną historię zgodnie z kolejnością wydarzeń', 'Zaliczenie po ułożeniu 3 historii; porażka po 3 błędnych połączeniach\', \'Kilka zdań jest pomieszanych, ale opowiadają tę samą historię', 'Ułóż je z powrotem w pełną historię zgodnie z kolejnością wydarzeń', 'Zaliczenie po ułożeniu 3 historii; porażka po 3 błędnych połączeniach'],
+    pl: [
+      'Kilka pomieszanych zdań dotyczy tego samego zdarzenia',
+      'Łącz je odcinek po odcinku według kolejności zdarzeń, aż powstanie pełna historia',
+      'Złóż 3 historie, aby zaliczyć; 3 błędne połączenia oznaczają porażkę'
+    ],
     nl: ['Meerdere zinnen zijn door elkaar gehaald, maar gaan over hetzelfde verhaal', 'Zet de zinnen in de juiste volgorde van gebeurtenissen om het volledige verhaal te herstellen', '3 verhalen compleet is geslaagd; 3 keer fout verbinden is gefaald'],
     hi: ['कई वाक्य बिखरे हुए हैं, सब एक ही घटना के बारे में हैं', 'घटना के क्रम के अनुसार एक-एक करके पूरी कहानी जोड़ें', '3 कहानियाँ पूरी करने पर पास; 3 बार गलत जोड़ने पर असफल'],
     id: ['Beberapa kalimat diacak, menceritakan hal yang sama', 'Susun kembali cerita lengkap bagian demi bagian sesuai urutan kejadian', 'Menyelesaikan 3 bagian cerita dianggap lulus; salah menyusun 3 kali dianggap gagal'],
@@ -40243,7 +40675,11 @@ export const HOW_TO: Record<string, HowTo> = {
       '6 个词全部叠对算通关；错叠 3 次就失败'
     ],
     tr: ['Ekranda Çince ipucu ve karışık heceler gösterilir', 'Heceleri doğru sırayla üst üste koyarak bir İngilizce kelime oluşturun', '6 kelimenin tamamını doğru kurarsanız bölümü geçersiniz; 3 yanlış dizmede başarısız olursunuz'],
-    pl: ['Ekran pokazuje chińską podpowiedź i zestaw pomieszanych sylab', 'Ułóż sylaby w poprawnej kolejności, aby utworzyć angielskie słowo', 'Zaliczenie po poprawnym ułożeniu wszystkich 6 słów; porażka po 3 błędach\', \'Ekran pokazuje chińską podpowiedź i zestaw pomieszanych sylab', 'Ułóż sylaby w poprawnej kolejności, aby utworzyć angielskie słowo', 'Zaliczenie po poprawnym ułożeniu wszystkich 6 słów; porażka po 3 błędach'],
+    pl: [
+      'Na ekranie pojawia się chińska podpowiedź i zestaw pomieszanych sylab',
+      'Ułóż sylaby w prawidłowej kolejności, tworząc angielskie słowo',
+      'Ułóż poprawnie wszystkie 6 słów, aby zaliczyć; 3 błędne ułożenia oznaczają porażkę'
+    ],
     nl: ['Het scherm toont een Chinese aanwijzing en een set door elkaar gegooide lettergrepen', 'Stapel de lettergrepen in de juiste volgorde om een Engels woord te vormen', 'Alle 6 woorden goed gestapeld is geslaagd; 3 keer fout stapelen is gefaald'],
     hi: ['स्क्रीन पर चीनी संकेत और अव्यवस्थित शब्दांश दिखते हैं', 'शब्दांशों को सही क्रम में जोड़कर एक अंग्रेज़ी शब्द बनाएं', 'सभी 6 शब्द सही जोड़ने पर पास; 3 बार गलत जोड़ने पर असफल'],
     id: ['Layar menampilkan petunjuk bahasa Mandarin dan sekelompok suku kata yang diacak', 'Susun suku kata dalam urutan yang benar untuk membentuk kata bahasa Inggris', 'Semua 6 kata tersusun benar dianggap lulus; salah menyusun 3 kali dianggap gagal'],
@@ -40377,7 +40813,11 @@ export const HOW_TO: Record<string, HowTo> = {
       '5 句都在 25 秒内打完、且正确率 90% 以上算通关'
     ],
     tr: ['Ekranda bir cümle görünür, onu aynen yaz', 'Sistem WPM (dakikadaki kelime sayısı) ve doğruluk oranını anlık hesaplar', '5 cümleyi 25 saniye içinde yazıp doğruluk oranı %90\\\'ın üzerindeyse geçilir'],
-    pl: ['Na ekranie pojawia się zdanie, przepisz je', 'System na bieżąco oblicza Twoje WPM (słowa na minutę) i poprawność', 'Zaliczenie po przepisaniu 5 zdań w ciągu 25 sekund każde, z poprawnością co najmniej 90%\', \'Na ekranie pojawia się zdanie, przepisz je', 'System na bieżąco oblicza Twoje WPM (słowa na minutę) i poprawność', 'Zaliczenie po przepisaniu 5 zdań w ciągu 25 sekund każde, z poprawnością co najmniej 90%'],
+    pl: [
+      'Na ekranie pojawia się zdanie — przepisz je dokładnie',
+      'System na bieżąco śledzi twoje WPM (słowa na minutę) i dokładność',
+      'Aby zaliczyć, wpisz wszystkie 5 zdań w ciągu 25 sekund każde, z dokładnością co najmniej 90%'
+    ],
     nl: ['Een zin verschijnt op het scherm, typ hem over', 'Het systeem berekent live je WPM (woorden per minuut) en nauwkeurigheid', '5 zinnen binnen 25 seconden en met 90% of meer nauwkeurigheid is geslaagd'],
     hi: ['स्क्रीन पर एक वाक्य है, उसे वैसे ही टाइप करें', 'सिस्टम आपकी WPM (शब्द प्रति मिनट) और सटीकता की गणना करेगा', '5 वाक्य 25 सेकंड में पूरे करें और सटीकता 90% से अधिक होने पर पास'],
     id: ['Satu kalimat di layar, ketik ulang sesuai kalimat itu', 'Sistem menghitung WPM (kata per menit) dan akurasi secara real-time', '5 kalimat selesai dalam 25 detik dan akurasi di atas 90% dianggap lulus'],
@@ -40769,6 +41209,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'चिनी अर्थ आणि शब्दप्रकार दिलेला असतो',
       'त्याच मूळ शब्दाच्या व्युत्पन्न शब्दांमधून बरोबर तो निवडा (उपसर्ग/प्रत्यय वेगळे ओळखावे लागतात)',
       '8 पैकी 6 किंवा अधिक प्रश्न बरोबर केले की स्तर पूर्ण; 3 चुकीची उत्तरे दिली की अपयश'
+    ],
+    vi: [
+      'Đưa ra nghĩa tiếng Trung và từ loại',
+      'Chọn từ phái sinh đúng trong số các từ cùng một gốc (phải phân biệt tiền tố/hậu tố)',
+      'Trả lời đúng từ 6 câu trở lên trong 8 câu là vượt ải; trả lời sai 3 lần là thua'
     ]
   },
   'vowel_reconstruct': {
@@ -40902,6 +41347,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'शब्दातील स्वर AEIOU मध्ये काही स्थानांनी सरकवलेले असतात',
       'स्वरावर टॅप करून तो एक एक पायरी मागे योग्य जागी फिरवा',
       'प्रश्नांची संख्या काठिण्यानुसार (सोपे 4 / मध्यम 6 / अवघड 8), आणि उत्तीर्णतेच्या रेषेपर्यंत (3 / 5 / 7) स्वर योग्य जागी आणले की स्तर पूर्ण'
+    ],
+    vi: [
+      'Các nguyên âm trong từ đã bị dịch đi một số vị trí trong dãy AEIOU',
+      'Chạm vào nguyên âm để xoay nó từng bước một trở về đúng vị trí',
+      'Số câu tùy theo độ khó (dễ 4 / thường 6 / khó 8), khôi phục đủ số lượng theo mức yêu cầu (3 / 5 / 7) là vượt ải'
     ]
   },
   'word_association_recall': {
@@ -41035,6 +41485,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'आधी 6 "शब्द — संबंधित शब्द" जोड्या लक्षात ठेवा',
       'मग लक्षात ठेवून प्रत्येक शब्दाला त्याचा संबंधित शब्द जुळवून आणा',
       '6 प्रश्नांमध्ये 4 किंवा अधिक बरोबर आठवले की स्तर पूर्ण'
+    ],
+    vi: [
+      'Trước tiên ghi nhớ 6 cặp “từ — từ liên tưởng”',
+      'Sau đó dựa vào trí nhớ ghép lại mỗi từ với từ liên tưởng của nó',
+      'Nhớ đúng từ 4 câu trở lên trong 6 câu là vượt ải'
     ]
   },
   'word_grid_connection': {
@@ -41168,6 +41623,11 @@ export const HOW_TO: Record<string, HowTo> = {
       '4×4 च्या शब्द-जाळीत काही शब्द विखुरलेले असतात',
       'अर्थाने जवळचे दोन शब्द टॅप करून त्यांची जोडी करा',
       '8 जोड्या जोडल्या की स्तर पूर्ण; 5 चुकीच्या जोडण्या झाल्या की अपयश'
+    ],
+    vi: [
+      'Trong lưới từ 4×4 có rải rác nhiều từ',
+      'Chạm hai từ có nghĩa gần nhau để nối chúng thành một cặp',
+      'Nối hết 8 cặp là vượt ải; nối sai 5 lần là thua'
     ]
   },
   'word_ladder': {
@@ -48009,6 +48469,11 @@ export const HOW_TO: Record<string, HowTo> = {
       'लांडगे मेंढ्यांच्या कातडीत मेंढवाड्यात मिसळले आहेत: एक मेंढी 🐑 1 खोली घेते, एक लांडगा 🐺 2 खोल्या घेतो',
       'प्रश्नप्रकार एक "खोल्यांनुसार": एकूण किती खोल्या व्यापल्या; प्रश्नप्रकार दोन "संख्येनुसार": खऱ्या मेंढ्या किती',
       'मध्यम: 10 पैकी 7 किंवा अधिक प्रश्न बरोबर केले की स्तर पूर्ण; प्रश्नसंख्या व उत्तीर्णतेची रेषा काठिण्यानुसार बदलते'
+    ],
+    vi: [
+      'Sói khoác lông cừu trà trộn vào đàn cừu: mỗi con cừu 🐑 chiếm 1 ô, mỗi con sói 🐺 chiếm 2 ô',
+      'Kiểu một “theo số ô”: tổng cộng chiếm bao nhiêu ô; kiểu hai “theo số con”: thật sự có bao nhiêu con cừu',
+      'Mức thường: trả lời đúng từ 7 câu trở lên trong 10 câu là vượt ải; số câu và mức đạt yêu cầu thay đổi theo độ khó'
     ]
   },
   'cross_section_slice': {
@@ -52419,6 +52884,11 @@ export const HOW_TO: Record<string, HowTo> = {
       '24 बिंदू, दोन्ही बाजूंकडे प्रत्येकी 15 सोंगट्या; पांढरे 0 क्रमांकाच्या दिशेने, काळे 23 क्रमांकाच्या दिशेने सरकतात',
       'प्रत्येक फेरीत दोन फासे टाका, प्रत्येक फाशाच्या दानाइतके एक पाऊल चला; दोन्ही फासे समान आले तर चार पावले चालता येतात; उतरण्याच्या जागी 1 शत्रू सोंगटी असेल तर ती मधल्या मैदानात परत पाठवली जाते',
       '15 सोंगट्या सर्व आपल्या आतील फलकात आल्यावरच बाहेर काढता येतात; सर्व 15 सोंगट्या आधी बाहेर काढणारा जिंकतो'
+    ],
+    hi: [
+      '24 पॉइंट, हर पक्ष के पास 15 मोहरे; सफ़ेद पॉइंट 0 की ओर चलता है, काला पॉइंट 23 की ओर',
+      'हर बारी में दो पासे फेंके जाते हैं और हर पासे के अंक के अनुसार एक-एक कदम चलें; दोनों पासे समान हों तो चार चालें मिलती हैं; जिस पॉइंट पर सिर्फ़ 1 दुश्मन मोहरा हो उसे बीच (बार) में भेज दिया जाता है',
+      'सभी 15 मोहरे अपने होम बोर्ड में आने के बाद ही बाहर निकाले जा सकते हैं; पहले अपने सारे 15 मोहरे बाहर निकालने वाला जीतता है'
     ]
   },
 
@@ -52552,6 +53022,31 @@ export const HOW_TO: Record<string, HowTo> = {
       '10×10 बोर्ड, प्रत्येक बाजूकडे दोन "अॅमेझॉन"; चाल बुद्धिबळाच्या राणीसारखी — आडवे, उभे, तिरके कितीही अंतर, पण सोंगटी किंवा बाण ओलांडता येत नाहीत',
       'प्रत्येक फेरीत दोन टप्पे: आधी एक अॅमेझॉन रिकाम्या चौकोनात हलवा, मग त्या उतरलेल्या जागेवरून एक बाण रिकाम्या चौकोनात मारा; बाण पडलेली खोली कायमची अडवली जाते',
       'वैध चाल नसलेली बाजू हरते (बरोबरी नसते); पहिली चाल पांढऱ्या बाजूची'
+    ],
+    id: [
+      'Papan 10×10, masing-masing pihak punya dua Amazon; gerakannya seperti ratu catur, horizontal/vertikal/diagonal sejauh apa pun, tidak bisa melewati bidak atau panah',
+      'Tiap giliran ada dua langkah: gerakkan satu Amazon ke petak kosong, lalu tembakkan panah dari petak pendaratannya ke petak kosong; petak tempat panah mendarat terhalang permanen',
+      'Pihak yang tidak punya langkah sah dinyatakan kalah (tidak ada seri); pemain pertama adalah Putih'
+    ],
+    vi: [
+      'Bàn 10×10, mỗi bên có hai quân “Amazon”; cách đi giống quân hậu trong cờ vua, ngang dọc chéo với khoảng cách tùy ý, không được đi xuyên qua quân hay mũi tên',
+      'Mỗi lượt gồm hai bước: trước hết đi một quân Amazon đến ô trống, rồi từ ô vừa dừng bắn một mũi tên đến ô trống; ô mũi tên rơi xuống bị chặn vĩnh viễn',
+      'Bên không có nước đi hợp lệ bị xử thua (không tồn tại hòa); bên đi trước là Trắng'
+    ],
+    hi: [
+      '10×10 का बोर्ड, हर पक्ष के पास दो \'अमेज़न\'; चाल शतरंज की रानी जैसी — क्षैतिज, ऊर्ध्वाधर या तिरछी कितनी भी दूर, पर मोहरों या तीरों के आर-पार नहीं',
+      'हर बारी में दो कदम: पहले एक अमेज़न को खाली खाने में चलाएँ, फिर उसी खाने से एक खाली खाने में तीर चलाएँ; तीर जिस खाने में लगे वह हमेशा के लिए बंद हो जाता है',
+      'जिसके पास कोई वैध चाल न बचे वह हारता है (ड्रॉ नहीं होता); पहले खेलने वाला सफ़ेद है'
+    ],
+    ja: [
+      '10×10の盤で、各陣営が二枚の「アマゾン」を使って戦います。動きはチェスのクイーンと同じで、縦・横・斜めに何マスでも進めますが、駒や矢の上を飛び越えることはできません',
+      '一手は二段階です：まずアマゾンを一枚、空きマスへ動かし、次にその着地地点から空きマスへ矢を一本射ちます。矢が落ちたマスは永久に塞がれます',
+      '合法な手がない方は負けです（引き分けはありません）。先手は白です'
+    ],
+    ru: [
+      'Доска 10×10, у каждой стороны две «амазонки»; ходят как ферзь в шахматах — по горизонтали, вертикали и диагонали на любое расстояние, но не могут перепрыгивать через фишки и стрелы',
+      'Каждый ход состоит из двух шагов: сначала передвиньте одну амазонку на пустую клетку, затем из точки приземления пустите стрелу на пустую клетку; клетка, куда упала стрела, блокируется навсегда',
+      'Игрок, у которого нет легального хода, проигрывает (ничьих не бывает); первыми ходят белые'
     ]
   },
   'breakthrough': {
@@ -52684,6 +53179,31 @@ export const HOW_TO: Record<string, HowTo> = {
       '8×8 बोर्ड, प्रत्येक बाजूकडे 16 सोंगट्या आपल्या दोन ओळी भरून; पांढरे खाली, काळे वर',
       'एक चाल म्हणजे सरळ पुढे एक खोली किंवा डावी-उजवीकडे एक खोली (फक्त रिकाम्या खोलीत); तिरक्या पुढच्या दिशेने शत्रू सोंगटी असेल तर ती पकडता येते',
       'कोणतीही सोंगटी प्रतिस्पर्ध्याच्या शेवटच्या ओळीपर्यंत पोहोचली की लगेच विजय; प्रतिस्पर्ध्याच्या सर्व सोंगट्या पकडल्यासही विजय (बरोबरी नसते)'
+    ],
+    id: [
+      'Papan 8×8, masing-masing pihak punya 16 bidak yang memenuhi dua barisnya sendiri; Putih di bawah, Hitam di atas',
+      'Satu langkah bisa maju lurus satu petak atau bergeser ke kiri/kanan satu petak (hanya ke petak kosong); jika ada bidak musuh di depan diagonal, kamu bisa memakannya',
+      'Bidak mana pun yang mencapai baris dasar lawan langsung menang; memakan habis semua bidak lawan juga menang (tidak ada seri)'
+    ],
+    vi: [
+      'Bàn 8×8, mỗi bên có 16 quân chiếm kín hai hàng của mình; Trắng ở phía dưới, Đen ở phía trên',
+      'Một nước có thể tiến thẳng một ô hoặc dịch trái/phải một ô (chỉ đi vào ô trống); nếu chéo phía trước có quân địch thì có thể ăn quân đó',
+      'Bất kỳ quân nào đi đến hàng cuối của đối phương là thắng ngay; ăn hết quân đối phương cũng thắng (không có hòa)'
+    ],
+    hi: [
+      '8×8 का बोर्ड, हर पक्ष के 16 मोहरे उसकी अपनी दो पंक्तियों में भरे रहते हैं; सफ़ेद नीचे, काला ऊपर',
+      'एक चाल में सीधे एक खाना आगे या बाएँ-दाएँ एक खाना (सिर्फ़ खाली खाने में); तिरछे आगे दुश्मन मोहरा हो तो उसे खा सकते हैं',
+      'कोई भी एक मोहरा दुश्मन की आख़िरी पंक्ति तक पहुँचते ही तुरंत जीत; दुश्मन के सारे मोहरे खा लेने पर भी जीत (ड्रॉ नहीं)'
+    ],
+    ja: [
+      '8×8の盤で、各陣営16枚の駒が自分の二列を埋めた状態から始まります。白が下側、黒が上側です',
+      '一手では、まっすぐ前へ一マス進むか、左右へ一マス動けます（動けるのは空きマスのみ）。斜め前に敵の駒があれば、それを取ることができます',
+      'どれか一つの駒が相手の一番奥の列まで進めば即座に勝利です。相手の駒をすべて取り切っても勝利します（引き分けはありません）'
+    ],
+    ru: [
+      'Доска 8×8, у каждой стороны по 16 фишек, занимающих два своих ряда; белые внизу, чёрные вверху',
+      'За ход можно пройти одну клетку вперёд или одну клетку влево либо вправо (только на пустую клетку); если по диагонали впереди стоит вражеская фишка, её можно съесть',
+      'Любая фишка, дошедшая до последней линии соперника, сразу приносит победу; побеждает и тот, кто съест все фишки противника (ничьих нет)'
     ]
   },
   'konane': {
@@ -52816,6 +53336,31 @@ export const HOW_TO: Record<string, HowTo> = {
       '8×8 बोर्ड काळ्या-पांढऱ्या आलटून पालट सोंगट्यांनी भरलेला (32 काळ्या + 32 पांढऱ्या), काळे आधी; काळे आधी कोणतीही एक काळी सोंगटी काढून टाकतात, मग पांढरे रिकाम्या जागेला लगतची एक पांढरी सोंगटी काढतात',
       'त्यानंतर पाळीपाळीने उडी मारून पकड: आपली सोंगटी वर-खाली-डावी-उजवीकडे लगतच्या प्रतिस्पर्धी सोंगटीवरून उडी मारून रिकाम्या जागेत उतरते, वरून उडी मारलेली सोंगटी काढली जाते; एकाच फेरीत सलग उड्या मारता येतात',
       'कोणत्याही बाजूकडे उडी शक्य नसेल तर ती हरते; पांढऱ्यांना रिकाम्या जागेला लगतची पांढरी सोंगटी न सापडल्यास काळे थेट जिंकतात'
+    ],
+    id: [
+      'Papan 8×8 penuh dengan bidak hitam-putih berselang-seling (32 hitam + 32 putih), Hitam jalan lebih dulu; Hitam mengambil satu bidak hitam mana pun, lalu Putih mengambil satu bidak putih yang bersebelahan dengan petak kosong itu',
+      'Setelah itu, bergiliran melompat untuk menangkap: bidakmu melompat sepanjang arah atas, bawah, kiri, atau kanan melewati bidak lawan yang berdekatan dan mendarat di petak kosong, lalu bidak yang dilompati disingkirkan; dalam satu giliran boleh melompat berkali-kali',
+      'Pihak yang tidak punya lompatan sah dinyatakan kalah; jika Putih tidak menemukan bidak putih yang bersebelahan dengan petak kosong, Hitam langsung menang'
+    ],
+    vi: [
+      'Bàn 8×8 xếp kín quân đen trắng xen kẽ (32 đen + 32 trắng), Đen đi trước; trước tiên Đen lấy đi một quân đen bất kỳ, tiếp đó Trắng lấy đi một quân trắng nằm cạnh ô trống',
+      'Sau đó hai bên lần lượt nhảy ăn: quân của mình nhảy theo hàng ngang hoặc hàng dọc qua quân đối phương liền kề để hạ xuống ô trống, quân bị nhảy qua bị lấy đi; trong cùng một lượt có thể nhảy liên tiếp',
+      'Bên nào không còn nước nhảy thì bị xử thua; nếu Trắng không tìm được quân trắng nào kề bên ô trống, Đen thắng ngay'
+    ],
+    hi: [
+      '8×8 बोर्ड पर काली-सफ़ेद बारी-बारी भरी गोटियाँ (32 काली + 32 सफ़ेद), काला पहले; काला पहले कोई भी एक काली गोटी हटाता है, फिर सफ़ेद खाली जगह से सटी एक सफ़ेद गोटी हटाता है',
+      'इसके बाद बारी-बारी कूदकर मारना: अपनी गोटी को ऊपर-नीचे-बाएँ-दाएँ में सटे दुश्मन गोटी के ऊपर से कूदाकर खाली खाने में उतारें, जिसके ऊपर से कूदे वह गोटी हट जाती है; एक ही बारी में लगातार कई छलाँगें लग सकती हैं',
+      'जिस किसी पक्ष के पास कोई छलाँग न बचे वह हार जाता है; अगर सफ़ेद को खाली जगह से सटी कोई सफ़ेद गोटी न मिले तो काला सीधे जीत जाता है'
+    ],
+    ja: [
+      '8×8の盤に黒と白を交互に並べて埋めます（黒32枚＋白32枚）。黒が先手で、まず黒が好きな黒の駒を一枚取り除き、続いて白が空きマスに隣り合う白の駒を一枚取り除きます',
+      'その後は交互に飛び越し取りを行います。自分の駒を上下左右のいずれかへ、隣り合う相手の駒を飛び越えて空きマスへ動かし、飛び越えた駒を取り除きます。同じターン内に続けて飛び越すこともできます',
+      '飛び越せる手がなくなった方は負けです。白が空きマスに隣り合う白の駒を持たない場合は、黒の即座の勝利です'
+    ],
+    ru: [
+      'Доска 8×8 заполнена чередующимися чёрными и белыми фишками (32 чёрных + 32 белых), первыми ходят чёрные; чёрные сначала убирают любую свою фишку, затем белые убирают белую фишку, соседнюю с пустой клеткой',
+      'Затем игроки по очереди прыгают с взятием: своя фишка прыгает по горизонтали или вертикали через соседнюю фишку соперника на пустую клетку, а перепрыгнутая фишка снимается; за один ход можно сделать несколько прыжков подряд',
+      'Если игроку некуда прыгать, он проигрывает; если белые не могут найти белую фишку рядом с пустой клеткой, чёрные сразу побеждают'
     ]
   },
   'tafl': {
@@ -52948,6 +53493,31 @@ export const HOW_TO: Record<string, HowTo> = {
       '11×11 बोर्ड: राजा अगदी मध्यभागी, संरक्षकाच्या 12 पांढऱ्या सोंगट्या राजाला वेढून, आणि आक्रमकाच्या 24 काळ्या सोंगट्या चारही कडांनी मांडलेल्या',
       'सर्व सोंगट्या रथासारख्या चालतात (आडवे किंवा उभे कितीही खोल्या, सोंगटी ओलांडता येत नाहीत); चाल केल्यावर शत्रू सोंगटी "माझी सोंगटी + माझी सोंगटी/किनारा" अशी अडकली तर ती पकडली जाते (राजा चारही बाजूंनी वेढला गेल्यावरच पकडला जातो)',
       'संरक्षक राजाला चारहीपैकी कोणत्याही कोपऱ्यात नेल्यास जिंकतो; आक्रमक राजाला पकडल्यास किंवा संरक्षकाला चाल न देण्यास सक्षम झाल्यास जिंकतो'
+    ],
+    id: [
+      'Papan 11×11: raja berada di tengah, 12 bidak putih penjaga mengelilingi raja, dan 24 bidak hitam penyerang ditempatkan di keempat sisi papan',
+      'Semua bidak bergerak seperti benteng (horizontal atau vertikal sejauh apa pun, tidak bisa melewati bidak); setelah melangkah, jika kamu menjepit bidak musuh di antara bidakmu dan bidakmu/tepi papan, bidak musuh itu dimakan (raja baru dianggap tertangkap jika terkepung dari empat sisi)',
+      'Penjaga menang jika berhasil memindahkan raja ke salah satu dari empat sudut; penyerang menang jika menangkap raja atau membuat penjaga tidak punya langkah sah'
+    ],
+    vi: [
+      'Bàn 11×11: Vua ở chính giữa, 12 quân trắng của phe thủ vây quanh Vua, 24 quân đen của phe công xếp trên bốn cạnh',
+      'Mọi quân đều đi như quân xe (ngang dọc tùy ý số ô, không được nhảy qua quân); sau khi đi, nếu kẹp được quân địch giữa “quân ta + quân ta / mép bàn”, quân địch đó bị ăn (Vua phải bị vây kín cả bốn mặt mới bị ăn)',
+      'Phe thủ đưa Vua đến bất kỳ góc nào trong bốn góc là thắng; phe công ăn được Vua hoặc khiến phe thủ hết nước đi là thắng'
+    ],
+    hi: [
+      '11×11 का बोर्ड: राजा बीच में, रक्षक के 12 सफ़ेद मोहरे राजा को घेरे हुए, और हमलावर के 24 काले मोहरे चारों किनारों पर',
+      'सभी मोहरे रूक की तरह चलते हैं (क्षैतिज या ऊर्ध्वाधर कितने भी खाने, पर किसी मोहरे के ऊपर से नहीं); चलने के बाद दुश्मन मोहरा आपके मोहरे और आपके दूसरे मोहरे या किनारे के बीच फँस जाए तो वह मारा जाता है (राजा तभी मारा जाता है जब चारों तरफ़ से घिर जाए)',
+      'रक्षक राजा को चारों में से किसी भी कोने तक पहुँचा दे तो जीत जाता है; हमलावर राजा को मार दे या रक्षक के पास कोई चाल न बचे तो हमलावर जीतता है'
+    ],
+    ja: [
+      '11×11の盤を使います。王は中央に置かれ、守備側の白い駒12枚が王を囲み、攻撃側の黒い駒24枚が四辺に並びます',
+      'すべての駒はルークのように動きます（縦横に何マスでも移動できますが、駒を飛び越えることはできません）。駒を動かした後、敵の駒を「自分の駒＋自分の駒／盤の端」で挟むと、その敵の駒を取れます（王は四面を囲まれて初めて取られます）',
+      '守備側は王を四隅のいずれかへ動かせば勝利、攻撃側は王を取るか、守備側を動けなくすれば勝利です'
+    ],
+    ru: [
+      'Доска 11×11: король в центре, 12 белых фишек защитников окружают короля, 24 чёрных фишки нападающих расположены по четырём краям',
+      'Все фишки ходят как ладья (по горизонтали и вертикали на любое число клеток, не перепрыгивая через фишки); если после хода вражеская фишка оказывается зажата между вашими фишками или вашей фишкой и краем, она съедается (короля нужно окружить со всех четырёх сторон)',
+      'Защитники побеждают, доведя короля до любого из четырёх углов; нападающие побеждают, съев короля или лишив защитников ходов'
     ]
   },
   'beat_track': {
@@ -53080,6 +53650,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'चार रुळे, स्वर तालावर वरून खाली येतात; स्वर निर्णय-रेषेवर आला की त्या रुळाचे बटण दाबा',
       'निर्णय: फरक ≤30 पिक्सेल = परफेक्ट (+100), ≤60 पिक्सेल = गुड (+60); 60 पिक्सेल ओलांडूनही टॅप न केल्यास तो चुकला असे मानले जाते आणि 1 जीव कमी होतो',
       '3 जीव संपले की खेळ संपतो; सर्व स्वर पकडले की स्तर पूर्ण, आणि उरलेल्या जीवांनुसार अतिरिक्त गुण; काठिण्य पातळी पडण्याचा वेग आणि स्वरांची घनता बदलते'
+    ],
+    id: [
+      'Empat jalur, not jatuh dari atas mengikuti ketukan; saat not mencapai garis penilaian, ketuk tombol jalur yang sesuai',
+      'Penilaian: selisih ≤30 piksel dianggap Sempurna (+100), ≤60 piksel dianggap Bagus (+60); jika melewati garis 60 piksel tanpa diketuk, dihitung terlewat dan nyawa berkurang 1',
+      'Permainan berakhir saat 3 nyawa habis; jika semua not berhasil ditangkap, kamu lulus dan mendapat poin tambahan sesuai sisa nyawa; tingkat kesulitan memengaruhi kecepatan jatuh dan kepadatan not'
+    ],
+    vi: [
+      'Bốn làn, các nốt nhạc rơi từ trên xuống theo nhịp; khi nốt chạm vạch phán định, chạm nút của làn tương ứng',
+      'Phán định: lệch ≤30 pixel là Hoàn hảo (+100), ≤60 pixel là Tốt (+60); quá vạch 60 pixel mà chưa chạm thì tính là bỏ lỡ, trừ 1 mạng',
+      'Kết thúc khi dùng hết 3 mạng; đỡ hết toàn bộ nốt thì vượt ải và được cộng điểm theo số mạng còn lại; độ khó ảnh hưởng đến tốc độ rơi và mật độ nốt'
+    ],
+    hi: [
+      'चार ट्रैक, नोट ताल पर ऊपर से नीचे गिरते हैं; नोट जब जजमेंट लाइन पर पहुँचे तो उसी ट्रैक का बटन दबाएँ',
+      'जजमेंट: ≤30 पिक्सेल का अंतर परफ़ेक्ट (+100), ≤60 पिक्सेल गुड (+60); लाइन से 60 पिक्सेल आगे निकल जाने पर भी टैप न हुआ तो मिस माना जाएगा और 1 जान कटेगी',
+      '3 जान खत्म होते ही खेल समाप्त; सभी नोट पकड़ लिए तो क्लियर, और बची जानों के अनुसार अतिरिक्त अंक मिलते हैं; कठिनाई से गिरने की गति और नोटों का घनत्व प्रभावित होता है'
+    ],
+    ja: [
+      '四本のトラックを音符が拍に合わせて上から落ちてきます。音符が判定ラインに届いたら、対応するトラックのボタンをタップします',
+      '判定：ずれが≤30ピクセルならパーフェクト（+100）、≤60ピクセルならグッド（+60）。ラインを60ピクセル過ぎても押さなかった場合はミスとなり、ライフを1つ失います',
+      'ライフが3つなくなると終了します。すべての音符を受け止めればクリアとなり、残ったライフに応じてボーナス点が加算されます。難易度は落下速度と音符の密度に影響します'
+    ],
+    ru: [
+      'Четыре дорожки, ноты падают сверху в такт музыке; когда нота доходит до линии оценки, нажмите кнопку соответствующей дорожки',
+      'Оценка: отклонение ≤30 пикселей — «Идеально» (+100), ≤60 пикселей — «Хорошо» (+60); если нота прошла 60 пикселей, а вы не нажали, это промах, и вы теряете 1 жизнь',
+      'Игра заканчивается, когда закончились 3 жизни; если вы поймали все ноты, уровень пройден, а оставшиеся жизни приносят бонусные очки; сложность влияет на скорость падения и плотность нот'
     ]
   },
   'kalah': {
@@ -53212,6 +53807,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'बोर्डावर 14 खड्डे: खाली तुमचे 6 खड्डे (उजव्या टोकाला तुमचा साठा), वर प्रतिस्पर्ध्याचे 6 खड्डे (डाव्या टोकाला त्याचा साठा); सुरुवातीला प्रत्येक खड्ड्यात 4 दगड, पहिली चाल तुमची',
       'आपला एक भरलेला खड्डा निवडा, दगड घड्याळाच्या दिशेने प्रत्येक खड्ड्यात 1 करून पेरा (प्रतिस्पर्ध्याचा साठा वगळून); शेवटचा दगड आपल्या साठ्यात पडला तर आणखी एक चाल मिळते; आपल्या रिकाम्या खड्ड्यात पडला आणि समोरचा खड्डा भरलेला असेल तर दोन्ही बाजूंचे दगड आपल्या साठ्यात घ्या',
       'एका बाजूचे सहा खड्डे रिकामे झाले की खेळ संपतो, उरलेले दगड आपापल्या साठ्यात जातात; साठ्यात जास्त दगड असणारा जिंकतो (समान असल्यास बरोबरी)'
+    ],
+    id: [
+      'Papan terdiri dari 14 lubang: 6 lubangmu di baris bawah (lumbungmu di ujung kanan) dan 6 lubang lawan di baris atas (lumbung lawan di ujung kiri); setiap lubang berisi 4 biji di awal, dan kamu melangkah lebih dulu',
+      'Pilih satu lubangmu yang tidak kosong, lalu taburkan 1 biji ke setiap lubang searah jarum jam (lewati lumbung lawan); jika biji terakhir jatuh ke lumbungmu, kamu boleh melangkah lagi; jika biji terakhir jatuh ke lubangmu yang kosong dan lubang tepat di seberangnya tidak kosong, ambil biji dari kedua lubang itu ke lumbungmu',
+      'Permainan berakhir begitu keenam lubang salah satu pihak kosong semua; biji yang tersisa masuk ke lumbung masing-masing; pihak yang lumbungnya berisi lebih banyak biji menang (jika sama, seri)'
+    ],
+    vi: [
+      'Bàn 14 ô: phía dưới là 6 hố của bạn (đầu bên phải là kho của bạn), phía trên là 6 hố của đối thủ (đầu bên trái là kho của đối thủ); lúc đầu mỗi hố 4 viên, bạn đi trước',
+      'Chọn một hố không rỗng của mình, rải sỏi theo chiều kim đồng hồ mỗi hố 1 viên (bỏ qua kho đối thủ); nếu viên cuối rơi vào kho của mình thì được đi thêm một lượt; nếu rơi vào hố trống của mình mà hố chính đối diện không rỗng thì thu cả hai vào kho của mình',
+      'Kết thúc khi sáu hố của một bên đều rỗng, sỏi còn lại thuộc về kho của mỗi bên; bên nào có nhiều sỏi trong kho hơn thì thắng (bằng nhau thì hòa)'
+    ],
+    hi: [
+      'बोर्ड में 14 गड्ढे: नीचे आपके 6 गड्ढे (दाएँ सिरे पर आपका स्टोर), ऊपर दुश्मन के 6 गड्ढे (बाएँ सिरे पर उसका स्टोर); शुरू में हर गड्ढे में 4 पत्थर, आप पहले चलेंगे',
+      'अपना कोई एक भरा गड्ढा चुनें और उसके पत्थर घड़ी की दिशा में आगे के गड्ढों में इस तरह बाँटें कि हर गड्ढे में 1 पत्थर पड़े (सामने वाले का स्टोर छोड़कर); आख़िरी पत्थर अगर आपके स्टोर में गिरे तो आपको एक और बारी मिलेगी; अगर वह आपके खाली गड्ढे में गिरे और ठीक सामने वाला गड्ढा भरा हो, तो दोनों के पत्थर आपके स्टोर में आ जाते हैं',
+      'जैसे ही किसी एक पक्ष के छहों गड्ढे खाली हो जाएँ खेल खत्म, बचे पत्थर अपने-अपने स्टोर में चले जाते हैं; जिसके स्टोर में ज़्यादा पत्थर हों वह जीतता है (बराबर होने पर ड्रॉ)'
+    ],
+    ja: [
+      '盤は14の穴で構成されます。下側にあなたの穴が6つ（右端はあなたの倉）、上側に相手の穴が6つ（左端は相手の倉）があります。開始時は各穴に4個ずつ石が入っており、あなたが先手です',
+      '自分の空でない穴を一つ選び、石を時計回りに一穴ずつ1個配っていきます（相手の倉は飛ばします）。最後の石が自分の倉に入れば、もう一度手番が回ってきます。自分の空の穴に落ち、向かい合う穴が空でなければ、両方の石をまとめて自分の倉に収穫します',
+      '片方の六つの穴がすべて空になった時点で終了し、残った石はそれぞれの倉に収まります。倉の石が多い方の勝ちです（同数なら引き分け）'
+    ],
+    ru: [
+      'На доске 14 лунок: внизу ваши 6 лунок (справа ваш амбар), вверху 6 лунок соперника (слева его амбар); в начале в каждой лунке по 4 камня, вы ходите первым',
+      'Выберите свою непустую лунку и сейте по 1 камню в каждую лунку по часовой стрелке (пропуская амбар соперника); если последний камень попал в ваш амбар, вы ходите ещё раз; если он упал в вашу пустую лунку, а напротив неё есть камни, заберите камни из обеих лунок в свой амбар',
+      'Игра заканчивается, когда все шесть лунок одной из сторон пусты; оставшиеся камни переходят в амбары своих владельцев; побеждает тот, у кого в амбаре больше камней (при равенстве — ничья)'
     ]
   },
   'abalone': {
@@ -53344,6 +53964,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'षटकोनी बोर्ड 61 खोल्या; तुम्ही काळे (खाली 14 सोंगट्या) घेऊन आधी चालता, संगणक पांढरे (वर 14 सोंगट्या) खेळतो',
       'प्रत्येक चालीत आपली 1 सोंगटी हलवा (6 लगतच्या खोल्यांपैकी कोणत्याही खोलीत), किंवा सरळ रेषेत असलेल्या आपल्या 2–3 सोंगट्या त्या रेषेने एकूण 1 खोली पुढे ढकला; प्रतिस्पर्ध्याला धडकल्यावर तुमची संख्या त्याच्यापेक्षा जास्त असेल तरच ढकलता येते (जास्तीने कमीला ढकलणे), आणि शेवटी ढकललेल्या प्रतिस्पर्ध्याच्या सोंगटीच्या मागे बोर्डाची सीमा संपली तर ती सोंगटी बोर्डाबाहेर फेकली जाते',
       'आधी प्रतिस्पर्ध्याच्या 6 सोंगट्या बोर्डाबाहेर काढणारा जिंकतो; दोन्ही बाजूंच्या सलग 80 चालींत एकही सोंगटी बाहेर न गेल्यास बरोबरी'
+    ],
+    id: [
+      'Papan heksagonal 61 sel; kamu memegang keping hitam (14 keping di bawah) dan melangkah lebih dulu, sedangkan komputer memegang keping putih (14 keping di atas)',
+      'Setiap giliran, gerakkan 1 kepingmu (bisa ke salah satu dari 6 sel bersebelahan), atau dorong 2–3 kepingmu yang tersusun lurus ke depan sejauh 1 sel; saat berbenturan dengan lawan, kamu hanya bisa mendorong jika jumlah kepingmu lebih banyak daripada lawan (yang banyak mendorong yang sedikit), dan jika keping lawan terakhir yang terdorong sudah berada di tepi papan, keping itu terlempar keluar papan',
+      'Kamu menang jika berhasil mendorong 6 keping lawan keluar papan; jika kedua pihak bermain 80 langkah berturut-turut tanpa ada keping yang terlempar, pertandingan berakhir seri'
+    ],
+    vi: [
+      'Bàn lục giác 61 ô; bạn cầm quân Đen (14 quân ở phía dưới) đi trước, máy cầm quân Trắng (14 quân ở phía trên)',
+      'Mỗi nước đi 1 quân của mình (có thể đi đến 6 ô kề bên), hoặc đẩy cả một hàng 2–3 quân của mình xếp thẳng hàng tiến lên 1 ô theo đường thẳng đó; khi chạm quân đối phương, chỉ đẩy được khi quân mình nhiều hơn quân đối phương (lấy nhiều đẩy ít), nếu quân đối phương bị đẩy cuối cùng nằm ngoài mép bàn thì bị đẩy văng ra khỏi bàn',
+      'Đẩy được 6 quân của đối phương ra khỏi bàn trước là thắng; nếu cả hai bên liên tiếp 80 nước không đẩy được quân nào ra khỏi bàn thì xử hòa'
+    ],
+    hi: [
+      'षट्कोणीय बोर्ड में 61 खाने; आप काली गोटियों (नीचे 14 गोटियाँ) से पहले चलते हैं, कंप्यूटर सफ़ेद (ऊपर 14 गोटियाँ) से',
+      'हर चाल में अपनी 1 गोटी को 6 पड़ोसी खानों में से किसी में चलाएँ, या सीधी कतार में लगी अपनी 2–3 गोटियों को उसी रेखा में 1 खाना पूरा धकेलें; दुश्मन से टकराने पर तभी धकेल पाएँगे जब आपकी गोटियों की संख्या उससे ज़्यादा हो (ज़्यादा कम को धकेलती हैं); अगर धकेली गई आख़िरी दुश्मन गोटी के पीछे बोर्ड के बाहर की जगह हो तो वह बोर्ड से बाहर निकल जाती है',
+      'पहले दुश्मन की 6 गोटियाँ बाहर धकेलने वाला जीतता है; दोनों पक्षों की लगातार 80 चालों तक कोई गोटी बाहर न निकले तो ड्रॉ'
+    ],
+    ja: [
+      '六角形の盤は61マス。あなたは黒（下側に14個）で先手、コンピューターは白（上側に14個）です',
+      '一手では、自分の駒1個を隣接する6マスのいずれかへ動かすか、直線上に並んだ自分の駒2～3個をその直線方向へまとめて1マス押し出せます。相手とぶつかる場合は、自分の駒数が相手より多いときだけ押せます（多数が少数を押す）。押された相手側の最後の駒の後ろが盤の外なら、その駒は盤上から弾き出されます',
+      '先に相手の駒を6個盤外へ弾き出せば勝利です。双方が続けて80手、弾き出しが起きなければ引き分けです'
+    ],
+    ru: [
+      'Шестиугольная доска из 61 клетки; вы играете чёрными (14 фишек внизу) и ходите первым, компьютер играет белыми (14 фишек вверху)',
+      'За ход можно передвинуть 1 свою фишку (на любую из 6 соседних клеток) или продвинуть стоящие в ряд 2–3 свои фишки на 1 клетку вдоль этой линии; при столкновении с соперником сдвиг удаётся, только если ваших фишек больше (большинство выталкивает меньшинство), а если за последней выталкиваемой фишкой соперника нет клетки, она вылетает с доски',
+      'Выигрывает тот, кто первым вытолкнет с доски 6 фишек соперника; если обе стороны сделали 80 ходов подряд без единого выталкивания, объявляется ничья'
     ]
   },
   'domineering': {
@@ -53476,6 +54121,31 @@ export const HOW_TO: Record<string, HowTo> = {
       '8×8 बोर्ड; तुम्ही उभ्या डोमिनोने (प्रत्येकी वर-खाली लगतच्या दोन खोल्या) आधी चालता, संगणक आडव्या डोमिनोने (प्रत्येकी डावी-उजवी लगतच्या दोन खोल्या) खेळतो',
       'पाळीपाळीने दोन खोल्यांवर टॅप करून आपले डोमिनो ठेवा: आधी पहिल्या खोलीवर, मग लगतच्या दुसऱ्या खोलीवर टॅप करा; आधीच व्यापलेल्या खोलीत ठेवता येत नाही, पाळी वगळता येत नाही',
       'तुमच्या पाळीत एकही उभे डोमिनो ठेवता येत नसेल तर तुम्ही हरता (बरोबरी नसते); संगणकाला आडवे डोमिनो ठेवता येत नसेल तर तुम्ही जिंकता'
+    ],
+    id: [
+      'Papan 8×8; kamu memegang domino vertikal dan melangkah lebih dulu (setiap domino menutupi dua sel bertumpuk atas-bawah), sedangkan komputer memegang domino horizontal (setiap domino menutupi dua sel berdampingan kiri-kanan)',
+      'Bergantian, ketuk dua sel untuk meletakkan dominomu: ketuk dulu sel pertama, lalu ketuk sel kedua yang bersebelahan; sel yang sudah terisi tidak bisa dipakai lagi, dan giliran tidak boleh dilewati',
+      'Jika tiba giliranmu dan tidak ada lagi domino vertikal yang bisa dipasang, kamu kalah (tidak ada seri); jika komputer tidak bisa memasang domino horizontal, kamu menang'
+    ],
+    vi: [
+      'Bàn cờ 8×8; bạn cầm domino dọc và đi trước (mỗi quân chiếm hai ô liền nhau theo chiều dọc), máy cầm domino ngang (mỗi quân chiếm hai ô liền nhau theo chiều ngang)',
+      'Hai bên thay phiên nhau chạm hai ô để đặt quân domino của mình: chạm ô thứ nhất trước, rồi chạm ô thứ hai liền kề; ô đã bị chiếm không được đặt nữa, không được bỏ lượt',
+      'Đến lượt bạn mà không còn chỗ đặt quân dọc nào thì bạn thua (không có hòa); nếu máy không còn chỗ đặt quân ngang thì bạn thắng'
+    ],
+    hi: [
+      '8×8 का बोर्ड; आप खड़ी डोमिनो से पहले चलते हैं (हर टुकड़ा ऊपर-नीचे के दो सटे खाने घेरता है), कंप्यूटर आड़ी डोमिनो से (हर टुकड़ा बाएँ-दाएँ के दो सटे खाने घेरता है)',
+      'बारी-बारी दो खाने टैप करके अपनी डोमिनो रखें: पहले पहला खाना टैप करें, फिर उससे सटा दूसरा खाना; भरे हुए खाने में नहीं रख सकते, और बारी नहीं छोड़ सकते',
+      'जब आपकी बारी आए और खड़ी डोमिनो रखने की कोई जगह न हो तो आप हारते हैं (ड्रॉ नहीं); कंप्यूटर के पास आड़ी डोमिनो रखने की जगह न हो तो आप जीतते हैं'
+    ],
+    ja: [
+      '8×8の盤を使います。あなたは縦向きのドミノ（上下に隣り合う二マスを占める）で先手、コンピューターは横向きのドミノ（左右に隣り合う二マスを占める）です',
+      '交互に二マスをタップして自分のドミノを置きます。まず一マス目をタップし、次に隣り合う二マス目をタップします。すでに埋まっているマスには置けず、パスもできません',
+      '自分の手番で置ける縦のドミノが一つもなければ負けです（引き分けなし）。コンピューターが横のドミノを置けなければあなたの勝ちです'
+    ],
+    ru: [
+      'Доска 8×8; вы играете вертикальными домино и ходите первым (каждое занимает две соседние клетки по вертикали), компьютер играет горизонтальными домино (каждое занимает две соседние клетки по горизонтали)',
+      'Игроки по очереди ставят своё домино, нажимая две клетки: сначала первую, затем соседнюю вторую; занятые клетки использовать нельзя, пропускать ход нельзя',
+      'Если в ваш ход поставить вертикальное домино некуда, вы проигрываете (ничьих нет); если компьютер не может поставить горизонтальное домино, побеждаете вы'
     ]
   },
   'chomp': {
@@ -53608,6 +54278,31 @@ export const HOW_TO: Record<string, HowTo> = {
       '8×8 चा चौकोनाकृती चॉकलेटचा तुकडा, डाव्या वरच्या कोपऱ्यातील तुकडा विषारी आहे; तुम्ही आधी चालता, पाळीपाळीने साधे तुकडे खाता',
       'प्रत्येक वेळी न खाल्लेल्या एका तुकड्यावर टॅप करा: तो स्वतः, त्याच्या उजवीकडील त्याच ओळीतील सर्व तुकडे, आणि त्याच्या खाली त्याच्या स्तंभापासून उजवीकडील सर्व स्तंभांतील तुकडे एकत्र खाल्ले जातात (उरलेला आकार नेहमी डाव्या वरच्या कोपऱ्याला चिकटलेला राहतो)',
       'विषारी तुकडा खाणारा हरतो; एखाद्याच्या पाळीत फक्त विषारी तुकडाच शिल्लक असेल तर तो हरतो'
+    ],
+    id: [
+      'Cokelat batangan bujur sangkar 8×8, potongan di sudut kiri atas adalah potongan beracun; kamu melangkah lebih dulu, lalu bergantian memakan potongan biasa',
+      'Setiap giliran, ketuk satu potongan yang belum dimakan: potongan itu sendiri, semua potongan di sebelah kanannya pada baris yang sama, dan semua potongan di bawahnya pada kolom yang sama atau di sebelah kanannya akan ikut dimakan (bentuk yang tersisa selalu menempel di sudut kiri atas)',
+      'Siapa pun yang memakan potongan beracun kalah; ketika giliran seseorang tiba dan hanya tersisa potongan beracun, orang itu kalah'
+    ],
+    vi: [
+      'Thanh sô cô la vuông 8×8, ô ở góc trên bên trái là viên độc; bạn đi trước, hai bên thay phiên ăn các ô thường',
+      'Mỗi lần chạm một ô chưa bị ăn: chính ô đó, tất cả ô bên phải nó trong cùng hàng, và tất cả ô ở phía dưới nó thuộc các cột không đứng trước cột của nó sẽ bị ăn cùng lúc (hình còn lại luôn dính sát góc trên bên trái)',
+      'Ai ăn phải viên độc thì người đó thua; khi đến lượt ai mà chỉ còn viên độc để ăn thì người đó thua'
+    ],
+    hi: [
+      '8×8 वर्गों वाली चॉकलेट, जिसका ऊपर बायाँ कोने वाला टुकड़ा ज़हरीला है; पहली चाल आपकी होती है और दोनों बारी-बारी से सामान्य टुकड़े खाते हैं।',
+      'हर बार एक बचे हुए वर्ग पर टैप करें: वह स्वयं, उसी पंक्ति में उसके दाएँ के सभी वर्ग, और उसके नीचे उसी तथा उसके दाएँ के स्तंभों में मौजूद सभी वर्ग एक साथ खा लिए जाते हैं (बची हुई आकृति हमेशा ऊपर बाएँ कोने से सटी रहती है)।',
+      'जो ज़हरीला वर्ग खाता है वह हार जाता है; जब किसी की बारी में केवल ज़हरीला वर्ग ही बचा हो, तो वह हार जाता है।'
+    ],
+    ja: [
+      '8×8の板チョコで、左上の一切れが毒入りです。あなたが先手となり、交互に普通の欠片を食べていきます',
+      '一回の手番で、まだ食べられていない欠片を一つタップします。その欠片自体、同じ行でその右側にあるすべての欠片、そしてその列かそれより右の列でその欠片より下にあるすべての欠片が、まとめて食べられます（残った形は常に左上隅に沿っています）',
+      '毒入りの欠片を食べた人の負けです。自分の手番で毒入りの欠片しか残っていない場合も、その時点で負けとなります'
+    ],
+    ru: [
+      'Квадратная шоколадка 8×8, клетка в левом верхнем углу — ядовитая; вы ходите первым и по очереди едите обычные кусочки',
+      'Каждый ход нажмите на одну несъеденную клетку: она сама, все клетки справа от неё в той же строке и все клетки под ней в столбцах не левее неё съедаются вместе (оставшаяся форма всегда примыкает к левому верхнему углу)',
+      'Кто съест ядовитую клетку, тот проигрывает; если в чей-то ход осталась только ядовитая клетка, этот игрок проиграл'
     ]
   },
   'yahtzee': {
@@ -53740,6 +54435,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'प्रत्येक फेरीत जास्तीत जास्त 3 वेळा फासे टाकता येतात: पहिल्यांदा 5 फासे टाका, मग फासांवर टॅप करून "ठेवा" (जांभळे होतात), आणि "फासे टाका" वर टॅप केल्यास न ठेवलेले फासेच पुन्हा टाकले जातात',
       'फासे टाकून झाल्यावर (किंवा लवकर थांबायचे ठरवल्यास) गुणतक्त्यातील रिकाम्या खोलीवर टॅप करा: वरच्या भागातील "एक ते सहा" मध्ये त्या दानाच्या फासांची बेरीज नोंदवा, वरच्या भागाची एकूण बेरीज ≥63 असल्यास अतिरिक्त 35 गुण बोनस',
       'खालचा भाग: थ्री/फोर ऑफ अ काइंडमध्ये 3 किंवा 4 फासे सारखे असल्यास 5 फासांची बेरीज गणली जाते; फुल हाउस (3+2) 25 गुण; स्मॉल स्ट्रेट 30; लार्ज स्ट्रेट 40; याह्त्झी (5 सारखे) 50; चान्समध्ये 5 फासांची बेरीज; अट पूर्ण न झालेल्या खोलीत 0 गुण; दोघांच्या 13 खोल्या भरल्यावर एकूण गुण जास्त असणारा जिंकतो'
+    ],
+    id: [
+      'Setiap giliran kamu boleh melempar dadu paling banyak 3 kali: lemparan pertama memakai 5 dadu, setelah itu kamu bisa mengetuk dadu untuk “menahan” (dadunya berubah ungu), lalu ketuk “Lempar” untuk melempar ulang hanya dadu yang tidak ditahan',
+      'Setelah selesai melempar (atau memutuskan berhenti lebih awal), ketuk satu kotak yang masih kosong di lembar skor: bagian atas “As–Enam” mencatat jumlah mata dadu yang menunjukkan angka tersebut; jika total bagian atas ≥63, kamu mendapat bonus 35 poin',
+      'Bagian bawah: Tiga/Empat Sejenis mendapat jumlah 5 dadu jika ada 3 atau 4 dadu bermata sama; Full House (3+2) 25 poin; Straight Kecil 30; Straight Besar 40; Yahtzee (5 dadu sama) 50; Kesempatan mencatat jumlah 5 dadu; kotak yang syaratnya tidak terpenuhi mendapat 0 poin; setelah kedua pihak mengisi 13 kotak, total poin tertinggi yang menang'
+    ],
+    vi: [
+      'Mỗi lượt được gieo xí ngầu tối đa 3 lần: lần đầu gieo 5 viên, sau đó có thể chạm vào viên xí ngầu để “giữ” (viên đó chuyển tím), rồi chạm “Gieo” để chỉ gieo lại những viên không giữ',
+      'Gieo xong (hoặc quyết định dừng sớm) thì chạm vào một ô còn trống trên bảng điểm: mục trên cùng “Một–Sáu” ghi tổng các viên xí ngầu mang số tương ứng; nếu tổng mục trên ≥63 thì được thưởng thêm 35 điểm',
+      'Hạng dưới: Ba viên/Bốn viên – nếu có 3 hoặc 4 viên cùng số thì ghi tổng 5 viên; Cù lũ (3+2) 25 điểm; Sảnh nhỏ 30; Sảnh lớn 40; Yahtzee (5 viên cùng số) 50; Cơ hội ghi tổng 5 viên; ô không đủ điều kiện được 0 điểm; khi cả hai điền xong 13 ô, bên nào tổng điểm cao hơn thì thắng'
+    ],
+    hi: [
+      'हर बारी में अधिकतम 3 बार पासे फेंके जा सकते हैं: पहली बार 5 पासे फेंके जाते हैं; इसके बाद आप पासों पर टैप करके उन्हें “रखें” चुन सकते हैं (वे बैंगनी हो जाएँगे), फिर “पासा फेंकें” पर टैप करके केवल बिना रखे पासे दोबारा फेंक सकते हैं।',
+      'पासे फेंकने के बाद (या जल्दी रुकने का फ़ैसला करने पर) स्कोरकार्ड का कोई एक खाली खाना भरें: ऊपरी भाग में “एक–छह” वाले खानों में उसी संख्या वाले पासों का योग दर्ज होता है; ऊपरी भाग का कुल योग ≥63 होने पर 35 अतिरिक्त अंक मिलते हैं।',
+      'निचला भाग: “तीन समान/चार समान” में 3 या 4 पासे एक जैसे हों तो 5 पासों का योग दर्ज होता है; फ़ुल हाउस (3+2) 25 अंक; स्मॉल स्ट्रेट 30 अंक; लार्ज स्ट्रेट 40 अंक; याट्ज़ी (5 पासे समान) 50 अंक; चांस में 5 पासों का योग; जिन खानों की शर्तें पूरी नहीं होतीं उनमें 0 अंक; दोनों के 13 खाने भरने के बाद अधिक कुल अंक वाला जीतता है।'
+    ],
+    ja: [
+      '一ターンに最大3回までサイコロを振れます。最初に5個振り、次に残したいサイコロをタップして「キープ」（紫色に変わります）し、「ロール」を押すとキープしなかったサイコロだけを振り直します',
+      '振り終えたら（または途中で振らないと決めたら）、スコア表のまだ埋まっていない枠をタップします。上段の「エース～シックス」はその出目のサイコロの合計を記録し、上段の合計が≥63なら35点のボーナスがもらえます',
+      '下段：スリーカード／フォーカードは同じ出目が3個か4個あれば5個の合計を記録。フルハウス（3+2）は25点、スモールストレートは30点、ラージストレートは40点、ヤッツィー（5個同じ）は50点、チャンスは5個の合計を記録します。条件を満たさない枠は0点です。双方が13枠を埋めたら、合計点の高い方の勝ちです'
+    ],
+    ru: [
+      'За ход можно бросить кубики не более 3 раз: в первый раз бросаются 5 кубиков, затем можно нажимать на кубики, чтобы «оставить» их (они станут фиолетовыми), а нажатие «Бросок» перебрасывает только кубики, которые не оставили',
+      'После бросков (или если решили больше не бросать) нажмите на ещё не заполненную клетку таблицы очков: в верхней секции «Единицы–Шестёрки» записывается сумма кубиков с этим числом; если сумма верхней секции ≥63, дополнительно начисляется 35 очков',
+      'Нижняя секция: «Три/четыре одинаковых» — при 3 или 4 совпадающих кубиках записывается сумма всех 5 кубиков; «Фулл-хаус» (3+2) — 25 очков; «Малый стрит» — 30; «Большой стрит» — 40; «Ятзи» (5 одинаковых) — 50; «Шанс» — сумма всех 5 кубиков; клетка с невыполненным условием приносит 0 очков; когда обе стороны заполнят все 13 клеток, побеждает набравший больше очков'
     ]
   },
   'crazy_eights': {
@@ -53872,6 +54592,31 @@ export const HOW_TO: Record<string, HowTo> = {
       '52 पत्त्यांची गट्टी, दोघांकडे सुरुवातीला प्रत्येकी 5 पत्ते, गट्टीतून एक पत्ता उलटून वरचा (टॉप) पत्ता ठेवला जातो; तुमच्या पाळीत वरच्या पत्त्याशी सूट किंवा रँक जुळणारा पत्ता खेळा',
       '8 हा वन्य (वाइल्ड) पत्ता आहे: कधीही खेळता येतो, खेळणारा पुढे कोणती सूट पाळायची ते ठरवतो; खेळण्याजोगा पत्ता नसेल तर "पत्ता घ्या" वर टॅप करून 1 पत्ता घ्या, पत्ता घेतल्यावर ही फेरी संपते (गट्टी संपली तर वरचा पत्ता वगळून टाकलेल्या पत्त्यांची गट्टी पुन्हा मिसळा)',
       'आपले हातातील पत्ते आधी संपवणारा जिंकतो (तुम्ही किंवा संगणक)'
+    ],
+    id: [
+      '52 kartu, masing-masing pemain mulai dengan 5 kartu, dan satu kartu dari tumpukan dibuka sebagai kartu teratas; saat giliranmu, mainkan satu kartu yang jenisnya atau angkanya sama dengan kartu teratas',
+      'Kartu 8 adalah kartu bebas: bisa dimainkan kapan saja, dan yang memainkannya menentukan jenis kartu yang harus diikuti berikutnya; jika tidak punya kartu yang bisa dimainkan, ketuk “Ambil” untuk mengambil 1 kartu, lalu giliranmu berakhir (jika tumpukan habis, kocok ulang tumpukan buangan kecuali kartu teratas)',
+      'Pemain yang lebih dulu menghabiskan semua kartu di tangannya menang (kamu atau komputer)'
+    ],
+    vi: [
+      'Bộ 52 lá, mỗi bên khởi đầu với 5 lá, lật một lá từ bộ bài làm lá trên cùng; đến lượt bạn, hãy đánh ra một lá cùng chất hoặc cùng số với lá trên cùng',
+      'Lá 8 là bài hoang dã: lúc nào cũng có thể đánh ra, người đánh lá này được chỉ định chất mà lượt sau phải theo; nếu không có lá nào đánh tiếp được thì chạm “Rút bài” để rút 1 lá, sau khi rút thì kết thúc lượt (nếu bộ bài hết, xáo lại chồng bài bỏ trừ lá trên cùng)',
+      'Người nào hết bài trên tay trước sẽ thắng (bạn hoặc máy)'
+    ],
+    hi: [
+      '52 पत्तों की गड्डी से दोनों खिलाड़ियों को 5 पत्ते मिलते हैं और गड्डी का एक पत्ता पलटकर ऊपर रखा जाता है; आपकी बारी में ऐसा पत्ता चलें जो ऊपरी पत्ते के रंग या अंक से मेल खाता हो।',
+      '8 एक वाइल्ड कार्ड है: इसे कभी भी चला जा सकता है और इसे चलने वाला खिलाड़ी अगला रंग तय करता है; अगर आपके पास चलने लायक कोई पत्ता न हो, तो “पत्ता उठाएँ” पर टैप करके 1 पत्ता उठाएँ; इसके बाद आपकी बारी समाप्त हो जाती है (गड्डी खाली होने पर फेंके गए ढेर के ऊपरी पत्ते को छोड़कर बाकी पत्ते फेंटकर नई गड्डी बना दी जाती है)।',
+      'जिसके हाथ के सारे पत्ते पहले खत्म हो जाएँ, वही जीतता है (आप हों या कंप्यूटर)।'
+    ],
+    ja: [
+      '52枚のカードを配り、それぞれ手札は5枚。山札から一枚めくって場の札にします。自分の番には、場の札と同じスートか同じ数字の札を一枚出します',
+      '8は万能札で、いつでも出せます。出した人は次に続けるスートを指定します。出せる札がなければ「ドロー」をタップして1枚引き、引いたらそのターンは終了です（山札が空になったら、場の札を除く捨て札をシャッフルして山札に戻します）',
+      '先に手札をすべて出し切った方の勝ちです（あなたかコンピューター）'
+    ],
+    ru: [
+      '52 карты, у каждого на руке по 5 карт, из колоды открывают верхнюю карту; в свой ход сбросьте карту той же масти или того же достоинства, что и верхняя',
+      '8 — дикая карта: её можно сыграть в любой момент, и сыгравший назначает масть, которой нужно следовать; если подходящей карты нет, нажмите «Взять» и возьмите 1 карту — после этого ход заканчивается (если колода пуста, сброс, кроме верхней карты, тасуют обратно в колоду)',
+      'Побеждает тот, кто первым сбросит все карты с руки (вы или компьютер)'
     ]
   },
   'go_fish': {
@@ -54004,6 +54749,31 @@ export const HOW_TO: Record<string, HowTo> = {
       '52 पत्त्यांच्या गट्टीतून दोघांकडे सुरुवातीला प्रत्येकी 7 पत्ते, उरलेली गट्टी; हातात एकाच रँकचे 4 पत्ते जमले की लगेच आपोआप "पुस्तक" तयार होते',
       'तुमच्या पाळीत हातातील एका पत्त्यावर टॅप करून प्रतिस्पर्ध्याला त्या रँकचा पत्ता आहे का विचारा: असेल तर ते सर्व तुम्हाला देतात आणि तुम्ही पुन्हा विचारू शकता; नसेल तर गट्टीतून 1 पत्ता घ्या, विचारलेल्या रँकचा पत्ता मिळाला तर पुन्हा विचारू शकता, नाहीतर पाळी प्रतिस्पर्ध्याची',
       'ज्याची पाळी असेल आणि ज्याच्या हातात पत्ते नसतील त्याने आधी 1 पत्ता घ्यावा; गट्टीही संपली तर खेळ संपतो, जास्त पुस्तके (एकाच रँकचे चार पत्ते) असणारा जिंकतो, समान असल्यास बरोबरी'
+    ],
+    id: [
+      'Dari 52 kartu, masing-masing pemain mulai dengan 7 kartu dan sisanya menjadi tumpukan; begitu ada 4 kartu berangka sama di tanganmu, keempatnya langsung otomatis menjadi satu buku',
+      'Saat giliranmu, ketuk satu kartu di tanganmu dan tanyakan apakah lawan punya angka itu: jika punya, semua kartu itu diberikan kepadamu dan kamu boleh bertanya lagi; jika tidak, ambil 1 kartu dari tumpukan — kalau kartu yang didapat berangka sama dengan yang ditanyakan, kamu boleh bertanya lagi, jika tidak giliran berpindah ke lawan',
+      'Jika giliran seseorang tiba tetapi ia tidak punya kartu, ia mengambil 1 kartu dulu; jika tumpukan juga habis, permainan berakhir, dan pemain dengan buku (empat kartu berangka sama) terbanyak yang menang; jika sama, seri'
+    ],
+    vi: [
+      'Bộ 52 lá, mỗi bên khởi đầu 7 lá, số còn lại là bộ bài rút; hễ trên tay đủ 4 lá cùng số thì lập tức tự động thành một bộ',
+      'Đến lượt bạn, chạm vào một lá trên tay để hỏi đối thủ có lá cùng số đó không: nếu có thì họ đưa hết cho bạn và bạn được hỏi tiếp; nếu không thì rút 1 lá từ bộ bài, rút được đúng số vừa hỏi thì được hỏi tiếp, nếu không thì đến lượt đối thủ',
+      'Đến lượt ai mà người đó không còn lá nào trên tay thì rút 1 lá trước; nếu bộ bài rút cũng hết thì ván chơi kết thúc, bên nào có nhiều bộ (bốn lá cùng số) hơn thì thắng, bằng nhau là hòa'
+    ],
+    hi: [
+      '52 पत्तों की गड्डी से दोनों खिलाड़ियों को 7 पत्ते मिलते हैं; बाकी पत्ते गड्डी में रहते हैं। हाथ में एक ही अंक के 4 पत्ते जुटते ही वे अपने-आप एक “बुक” बन जाते हैं।',
+      'आपकी बारी में हाथ का एक पत्ता चुनें और प्रतिद्वंद्वी से पूछें कि उसके पास इस अंक के पत्ते हैं या नहीं: अगर हैं, तो वह उस अंक के अपने सारे पत्ते आपको देगा और आप फिर से पूछ सकते हैं; अगर नहीं, तो गड्डी से 1 पत्ता उठाएँ—वही अंक मिलने पर आप फिर पूछ सकते हैं, वरना बारी प्रतिद्वंद्वी की हो जाती है।',
+      'जिसकी बारी आए और जिसके हाथ में कोई पत्ता न बचा हो, वह पहले 1 पत्ता उठाता है; गड्डी भी खाली हो तो खेल समाप्त हो जाता है। जिसकी बुकें (एक ही अंक के चार पत्ते) ज़्यादा हों वह जीतता है; बराबर होने पर खेल ड्रॉ रहता है।'
+    ],
+    ja: [
+      '52枚のカードを配り、それぞれ手札は7枚、残りが山札です。手札に同じ数字の札が4枚そろうと、自動的にすぐ一組の「ブック」になります',
+      '自分の番には手札から一枚タップし、その数字を相手が持っているか尋ねます。あればその札をすべて受け取り、続けて尋ねられます。なければ山札から1枚引き、引いた札が尋ねた数字なら続けて尋ねられ、そうでなければ相手の番になります',
+      '手番が回ってきたときに手札がなければ、まず1枚引きます。山札も空ならゲーム終了です。ブック（同じ数字四枚の組）の多い方の勝ちで、同数なら引き分けです'
+    ],
+    ru: [
+      'Из колоды в 52 карты каждый получает по 7 карт, остальные остаются в колоде для добора; как только на руке собираются 4 карты одного достоинства, они сразу автоматически становятся «книгой»',
+      'В свой ход нажмите на карту в руке и спросите соперника, есть ли у него такое достоинство: если есть, он отдаёт все такие карты, и вы спрашиваете снова; если нет, возьмите 1 карту из колоды — если она нужного достоинства, можно спросить ещё раз, иначе ход переходит к сопернику',
+      'Если в чей-то ход у него на руке нет карт, он сначала берёт 1 карту; если и колода пуста, игра заканчивается; побеждает тот, у кого больше «книг» (четырёх карт одного достоинства), при равенстве — ничья'
     ]
   },
   'old_maid': {
@@ -54136,6 +54906,31 @@ export const HOW_TO: Record<string, HowTo> = {
       '53 पत्ते (52 मानक पत्ते + 1 जोकर 🃏), खेळाडूकडे सुरुवातीला 27 पत्ते आणि संगणकाकडे 26 पत्ते; पत्ते वाटल्यावर हातातील एकाच रँकच्या सर्व जोड्या (सूट कोणतीही असो) आधी आपोआप टाकल्या जातात',
       'तुमच्या पाळीत प्रतिस्पर्ध्याच्या पाठमोऱ्या (उलट्या) पत्त्यांपैकी एका पत्त्यावर टॅप करून तो ओढा: ओढलेला पत्ता हातातील एखाद्या पत्त्याशी रँकने जुळला तर लगेच जोडी टाकून पुढे ओढत राहा; न जुळल्यास पाळी प्रतिस्पर्ध्याची',
       'आपले हातातील पत्ते आधी संपवणारा जिंकतो (प्रतिस्पर्ध्याकडे शेवटी उरलेला पत्ता म्हणजे जोकर "कासव")'
+    ],
+    id: [
+      '53 kartu (52 kartu standar + 1 joker 🃏); pemain mulai dengan 27 kartu dan komputer 26 kartu; setelah kartu dibagikan, semua pasangan berangka sama di tangan otomatis dibuang lebih dulu (tanpa memandang jenis)',
+      'Saat giliranmu, ketuk satu kartu tertutup milik lawan untuk mengambilnya: jika kartu yang diambil berangka sama dengan salah satu kartumu, segera buang pasangan itu dan lanjut mengambil lagi; jika tidak cocok, giliran berpindah ke lawan',
+      'Yang lebih dulu menghabiskan kartu di tangannya menang (kartu terakhir yang tersisa di tangan lawan adalah joker “kura-kura”)'
+    ],
+    vi: [
+      'Bộ 53 lá (52 lá tiêu chuẩn + 1 lá Joker 🃏), người chơi khởi đầu với 27 lá, máy 26 lá; sau khi chia bài, tất cả các đôi cùng số trên tay (không kể chất) tự động được đánh ra trước',
+      'Đến lượt bạn, chạm vào một lá úp của đối thủ để rút: nếu lá rút được cùng số với một lá trên tay bạn thì lập tức đánh ra thành đôi và được rút tiếp; nếu không thành đôi thì đến lượt đối thủ',
+      'Người nào hết bài trên tay trước sẽ thắng (lá cuối cùng còn lại của đối phương chính là quân Joker “con rùa”)'
+    ],
+    hi: [
+      'कुल 53 पत्ते होते हैं (52 मानक पत्ते + 1 जोकर 🃏); खिलाड़ी को 27 और कंप्यूटर को 26 पत्ते मिलते हैं। बाँटने के बाद हाथ में मौजूद एक ही अंक के सभी जोड़े अपने-आप चले जाते हैं (रंग कोई भी हो)।',
+      'आपकी बारी में प्रतिद्वंद्वी के पीठ की ओर वाले पत्तों में से एक पर टैप करके उसे खींचें: अगर वह पत्ता आपके हाथ के किसी पत्ते के अंक से मेल खाता है, तो तुरंत जोड़ा बनाकर चला दें और दोबारा खींचें; मेल न खाए तो बारी प्रतिद्वंद्वी की हो जाती है।',
+      'जिसके हाथ के सारे पत्ते पहले खत्म हो जाएँ वही जीतता है (प्रतिद्वंद्वी के पास अंत में बचा पत्ता ही जोकर “कछुआ” होता है)।'
+    ],
+    ja: [
+      '53枚のカード（標準52枚＋ジョーカー1枚🃏）を使います。あなたの手札は27枚、コンピューターは26枚から始まります。配り終えたら、まず手札にある同じ数字のペアをスートに関係なくすべて自動的に捨てます',
+      '自分の番には、相手の裏向きの札を一枚タップして引きます。引いた札が手札のどれかと同じ数字なら、すぐにペアにして捨て、続けてもう一枚引けます。ペアにならなければ相手の番です',
+      '先に手札を出し切った方の勝ちです（相手の最後に残った札がジョーカーの「カメ」です）'
+    ],
+    ru: [
+      '53 карты (52 стандартные + 1 джокер 🃏): у игрока на руке 27 карт, у компьютера 26; после раздачи все пары карт одного достоинства на руке автоматически сбрасываются (независимо от масти)',
+      'В свой ход нажмите на одну закрытую карту соперника и вытяните её: если её достоинство совпадает с какой-либо картой на руке, сразу сбросьте пару и тяните снова; если пары нет, ход переходит к сопернику',
+      'Побеждает тот, кто первым сбросит все карты с руки (последняя оставшаяся карта соперника — джокер «черепаха»)'
     ]
   },
   'farkle': {
@@ -54268,6 +55063,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'प्रत्येक फेरीत आधी 6 फासे टाका; गुण मिळवून देणारा फासांचा गट निवडा: एक 1 = 100, एक 5 = 50; एकाच दानाचे तीन फासे 200-600 (1 चे तीन = 300); चार/पाच/सहा सारखे फासे 1000/2000/3000; एकाच फेकीत 1-6 स्ट्रेट 1500; तीन जोड्या 1500',
       'निवडलेला संयोग "थांबा आणि गुण नोंदवा" (या फेरीतील जमा बेरीज + सध्याची निवड एकूण गुणांत मिळवून फेरी संपवा) किंवा "लॉक करा आणि पुन्हा टाका" (लॉक न केलेले फासे पुन्हा टाका; सर्व लॉक असतील तर 6 फासे पुन्हा टाका) यापैकी एक करता येते; नवीन फेकीत गुण देणारा कोणताही संयोग नसेल तर फुटले (बस्ट) आणि या फेरीतील जमा बेरीज वाया जाते',
       'आधी एकूण 5000 गुण गाठणारा जिंकतो (आपल्या फेरीत थांबून गुण नोंदवताना ठरवले जाते)'
+    ],
+    id: [
+      'Setiap giliran, lempar 6 dadu lebih dulu; pilih satu kelompok dadu yang bisa menghasilkan poin: satu dadu 1 = 100, satu dadu 5 = 50; tiga dadu bermata sama 200–600 (tiga dadu 1 = 300); empat/lima/enam dadu bermata sama 1000/2000/3000; straight 1–6 dalam sekali lemparan 1500; tiga pasang 1500',
+      'Setelah memilih, kamu bisa “Berhenti dan Catat Skor” (total yang sudah terkumpul di giliran ini + pilihan saat ini masuk ke skor total, lalu giliran berakhir) atau “Kunci dan Lempar Lagi” (dadu yang belum dikunci dilempar ulang; jika semua terkunci, lempar ulang 6 dadu); jika lemparan baru tidak menghasilkan kombinasi berpoin sama sekali, kamu bust dan akumulasi giliran ini hangus',
+      'Pemain pertama yang total skornya mencapai 5000 poin menang (dinilai saat ia berhenti dan mencatat skor di gilirannya)'
+    ],
+    vi: [
+      'Mỗi lượt gieo 6 viên xí ngầu trước; chọn ra một nhóm xí ngầu được tính điểm: một viên 1=100, một viên 5=50; ba viên cùng số 200-600 (ba viên 1 được 300); bốn/năm/sáu viên cùng số 1000/2000/3000; một lần gieo ra dãy 1-6 liên tiếp 1500; ba cặp 1500',
+      'Sau khi chọn, bạn có thể “dừng và ghi điểm” (cộng điểm đã tích lũy trong lượt + nhóm vừa chọn vào tổng điểm, kết thúc lượt) hoặc “khóa lại và gieo tiếp” (gieo lại những viên chưa khóa; nếu đã khóa hết thì gieo lại cả 6 viên); nếu lần gieo mới không có nhóm nào tính điểm thì bạn bị “cháy”, toàn bộ điểm tích lũy trong lượt bị hủy',
+      'Ai đưa tổng điểm lên tới 5000 điểm trước sẽ thắng (được xét khi dừng và ghi điểm trong lượt của mình)'
+    ],
+    hi: [
+      'हर बारी में पहले 6 पासे फेंकें और स्कोर करने वाला एक सेट चुनें: एक अकेला 1 = 100, एक अकेला 5 = 50; एक ही संख्या के तीन पासे 200-600 (तीन 1 = 300); एक ही संख्या के चार/पाँच/छह पासे 1000/2000/3000; एक ही बार में 1-6 का स्ट्रेट 1500; तीन जोड़े 1500।',
+      'चुने हुए संयोजन के बाद आप “रुककर स्कोर करें” (इस बारी का अब तक जमा योग और अभी चुने पासे कुल स्कोर में जोड़कर बारी खत्म करें) या “लॉक करके दोबारा फेंकें” (बिना लॉक वाले पासे दोबारा फेंकें; सभी लॉक हों तो 6 पासे दोबारा फेंकें) चुन सकते हैं; नए फेंक में कोई भी स्कोरिंग संयोजन न बने तो आप बस्ट हो जाते हैं और इस बारी का जमा हुआ योग रद्द हो जाता है।',
+      'जिसका कुल स्कोर पहले 5000 अंक तक पहुँच जाए वही जीतता है (यह अपनी बारी में रुककर अंक लिखते समय तय होता है)।'
+    ],
+    ja: [
+      '毎ターン、まず 6 個のサイコロを振ります。得点になる組み合わせを選びましょう。1 が一粒で 100 点、5 が一粒で 50 点、同じ目が三つで 200〜600 点（1 が三つなら 300 点）、同じ目が四つ・五つ・六つで 1000・2000・3000 点、一度に 1〜6 のストレートが出たら 1500 点、三ペアで 1500 点です。',
+      '選んだ組み合わせは「ストップして記録」（このターンの累計と選択分を合計点に加えてターン終了）か「ロックして再ロール」（ロックしていないサイコロを振り直し、全部ロックしていれば 6 個すべてを振り直す）を選べます。新しい出目に得点になる組み合わせが一つもなければバストとなり、このターンの累計は無効になります。',
+      '先に合計 5000 点に到達した人の勝ちです（自分のターンで記録したときに判定します）。'
+    ],
+    ru: [
+      'В начале каждого хода бросьте 6 кубиков; выберите набор, приносящий очки: один кубик с 1 = 100, один кубик с 5 = 50; три одинаковых — 200–600 (три 1 — 300); четыре/пять/шесть одинаковых — 1000/2000/3000; стрит 1–6 за один бросок — 1500; три пары — 1500',
+      'Выбранный набор можно «записать в счёт» (накопленное за ход + выбранное добавляется к общему счёту, ход заканчивается) или «зафиксировать и перебросить» (перебрасываются незафиксированные кубики; если зафиксированы все, перебрасываются 6 кубиков); если новый бросок не даёт ни одной комбинации с очками, вы «взрываетесь», и накопленное за этот ход сгорает',
+      'Побеждает тот, кто первым доведёт общий счёт до 5000 очков (проверка происходит при записи очков в свой ход)'
     ]
   },
   'toadfrog': {
@@ -54400,6 +55220,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'सुरुवात T…T _ F…F (T = टोड, F = बेडूक, मधे फक्त एक रिकामी जागा); ध्येय आहे दोन्ही बाजूंची पूर्ण अदलाबदल: F…F _ T…T',
       'एका सोंगटीवर टॅप करा: एकच वैध चाल असेल तर ती आपोआप होते; दोन चाली असतील तर ठळक केलेल्या रिकाम्या जागेवर टॅप करा. टोड फक्त उजवीकडे, बेडूक फक्त डावीकडे; लगतच्या रिकाम्या जागेत सरकवता येते, किंवा लगतच्या एका प्रतिस्पर्धी सोंगटीवरून उडी मारून रिकाम्या जागेत उतरता येते (एकाच प्रकारावरून उडी मारता येत नाही)',
       'प्रत्येक स्तराच्या इष्टतम चाली = "जोड्यांचा वर्ग + 2×जोड्या": 2 जोड्या 8 चाली, 3 जोड्या 15, 4 जोड्या 24, 5 जोड्या 35. "संकेत" BFS वापरून कमीत कमी किती चाली शिल्लक आहेत ते सांगतो आणि पुढची चाल ठळक करतो; "अनडू" ने मागे फिरता येते (पूर्ण झाल्यावर अनडू करता येत नाही)'
+    ],
+    id: [
+      'Posisi awal T…T _ F…F (T = kodok, F = katak, hanya ada satu ruang kosong di tengah); tujuannya menukar kedua sisi sepenuhnya: F…F _ T…T',
+      'Ketuk satu keping: jika hanya ada satu langkah yang mungkin, keping itu bergerak otomatis; jika ada dua, ketuk ruang kosong yang disorot untuk mendarat. Kodok hanya bisa bergerak ke kanan dan katak hanya ke kiri; keping bisa meluncur ke ruang kosong bersebelahan, atau melompati satu keping lawan yang berdekatan lalu mendarat di ruang kosong (tidak bisa melompati keping sejenis)',
+      'Langkah optimal di setiap level adalah “jumlah pasangan² + 2×jumlah pasangan”: 2 pasang = 8 langkah, 3 pasang = 15 langkah, 4 pasang = 24 langkah, 5 pasang = 35 langkah. “Petunjuk” memakai BFS untuk menunjukkan sisa langkah minimum dan menyorot langkah berikutnya; “Urungkan” bisa membatalkan langkah (tidak bisa setelah selesai)'
+    ],
+    vi: [
+      'Khai cuộc T…T _ F…F (T=cóc, F=ếch, ở giữa chỉ có một ô trống); mục tiêu là đổi chỗ hoàn toàn hai bên: F…F _ T…T',
+      'Chạm vào một quân: nếu chỉ có một nước đi thì quân tự đi; nếu có hai nước đi thì chạm tiếp vào ô trống được tô sáng để đặt quân. Cóc chỉ đi sang phải, ếch chỉ đi sang trái; có thể trượt vào ô trống liền kề, hoặc nhảy qua một quân đối phương liền kề để hạ xuống ô trống (không được nhảy qua quân cùng loại)',
+      'Số nước đi tối ưu của mỗi màn là “số cặp² + 2×số cặp”: 2 cặp 8 nước, 3 cặp 15 nước, 4 cặp 24 nước, 5 cặp 35 nước. “Gợi ý” dùng BFS cho bạn biết còn ít nhất bao nhiêu nước và tô sáng nước đi kế tiếp; “Hoàn tác” có thể lùi lại (không hoàn tác được sau khi hoàn thành)'
+    ],
+    hi: [
+      'शुरुआती स्थिति T…T _ F…F है (T=टोड, F=मेंढक, बीच में केवल एक खाली जगह); लक्ष्य है दोनों पक्षों को पूरी तरह बदल देना: F…F _ T…T।',
+      'किसी मोहरे पर टैप करें: यदि उसकी केवल एक चाल है तो वह अपने-आप चल जाएगा; दो चालें हों तो हाइलाइट की गई खाली जगह पर टैप करके उसे रखें। टोड केवल दाएँ और मेंढक केवल बाएँ चल सकते हैं; वे पास की खाली जगह में फिसल सकते हैं या सामने सटे एक प्रतिद्वंद्वी मोहरे के ऊपर से कूदकर खाली जगह पर उतर सकते हैं (अपने जैसे मोहरे के ऊपर से नहीं कूद सकते)।',
+      'हर स्तर की आदर्श चालों की संख्या “जोड़ों की संख्या² + 2×जोड़ों की संख्या” होती है: 2 जोड़े = 8 चालें, 3 जोड़े = 15 चालें, 4 जोड़े = 24 चालें, 5 जोड़े = 35 चालें। “संकेत” BFS का उपयोग करके बताता है कि कम से कम कितनी चालें बाकी हैं और अगली चाल हाइलाइट करता है; “पूर्ववत करें” से पीछे लौटा जा सकता है (पूरा होने के बाद पूर्ववत नहीं कर सकते)।'
+    ],
+    ja: [
+      '開始時の配置は T…T _ F…F（T=ヒキガエル、F=カエル、中央の空きマスは一つだけ）。目標は左右をそっくり入れ替えて F…F _ T…T にすることです。',
+      '駒をタップします。進める手が一つしかなければ自動で動き、二つあるときはハイライトされた空きマスをもう一度タップして移動します。ヒキガエルは右へ、カエルは左へしか進めません。隣の空きマスへ滑り込むか、すぐ隣にいる相手の駒一つを飛び越えて空きマスに着地できます（同じ種類の駒は飛び越えられません）。',
+      '各ステージの最適手数は「ペア数の² + 2×ペア数」です。2 ペアなら 8 手、3 ペアなら 15 手、4 ペアなら 24 手、5 ペアなら 35 手になります。「ヒント」は幅優先探索で残りの最小手数を教え、次の一手をハイライトします。「元に戻す」で一手戻せます（クリア後は戻せません）。'
+    ],
+    ru: [
+      'Старт: T…T _ F…F (T — жаба, F — лягушка, посередине только одно пустое место); цель — полностью поменять стороны местами: F…F _ T…T',
+      'Нажмите на фишку: если есть только один ход, она сходит сама; если ходов два, нажмите на подсвеченное пустое поле. Жабы ходят только вправо, лягушки — только влево; можно сдвинуться на соседнее пустое поле или перепрыгнуть через соседнюю чужую фишку на пустое поле (через свою прыгать нельзя)',
+      'Оптимальное число ходов на каждом уровне — «пары² + 2×пары»: 2 пары — 8 ходов, 3 — 15, 4 — 24, 5 — 35. «Подсказка» с помощью BFS сообщает, сколько ходов осталось минимум, и подсвечивает следующий ход; «Отмена» возвращает назад (после победы отмена недоступна)'
     ]
   },
   'shutbox': {
@@ -54532,6 +55377,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'दोन्ही बाजूंकडे 1–9 अशा नऊ उघड्या पत्त्या असतात. तुमच्या पाळीत दोन फासे वारंवार टाका: दोन्हींची बेरीज हे लक्ष्य, आणि तुमच्या टेबलावरील अजून उघड्या पत्त्यांनी ती बेरीज भरून त्या पत्त्या बंद करा — बेरजेइतकी एकच पत्ती निवडा, किंवा बेरजेइतक्या बेरजेच्या कितीही पत्त्या निवडा; पत्ती निवडताना त्या-त्या पत्तीवर टॅप करून निवड बदला, निवडलेल्या अंकांची बेरीज बरोबर बेरीजेइतकी झाली की त्या आपोआप बंद होतात',
       'एखाद्या फेकीतील बेरीज उरलेल्या पत्त्यांनी कितीही जमवून करता आली नाही तर "फुटले" (बस्ट): तुमची पाळी संपते, आणि तुमची उरलेली बेरीज = अजून न बंद केलेल्या पत्त्यांच्या अंकांची बेरीज; मग संगणक आपली पाळी सुरू करतो (सर्व बंद होईपर्यंत किंवा फुटेपर्यंत सतत फासे टाकतो); आधी सर्व नऊ पत्त्या बंद करणारा लगेच जिंकतो',
       'दोघेही फुटले तर उरलेली बेरीज कमी असणारा जिंकतो, समान असल्यास बरोबरी. "संकेत" इष्टतम अपेक्षित मूल्यानुसार या पावलात कोणत्या पत्त्या बंद कराव्यात सांगतो; "फासे टाका" तुमच्या पाळीत उजळते; "पुन्हा सुरू करा" नव्याने सुरू करते'
+    ],
+    id: [
+      'Masing-masing pihak punya sembilan kartu terbuka bernomor 1–9. Saat giliranmu, lempar dua dadu berulang kali: jumlah mata dadu menjadi target, lalu tutuplah kartu-kartu yang masih terbuka di mejamu agar pas dengan jumlah itu — kamu boleh memilih satu kartu yang nilainya sama dengan jumlah, atau beberapa kartu yang totalnya sama dengan jumlah; ketuk kartu untuk memilih atau membatalkan pilihan, dan begitu total angka yang dipilih tepat sama dengan jumlah mata dadu, kartu-kartu itu otomatis ditutup',
+      'Jika hasil suatu lemparan tidak bisa dicapai dengan kartu yang tersisa, kamu “bust”: giliranmu berakhir, dan skor sisamu = jumlah angka kartu yang belum ditutup; lalu komputer memulai gilirannya sendiri (sama-sama melempar terus sampai semua tertutup atau bust); siapa pun yang lebih dulu menutup kesembilan kartu langsung menang',
+      'Jika kedua pihak bust, pihak dengan skor sisa lebih kecil yang menang, dan jika sama hasilnya seri. “Petunjuk” memakai nilai harapan optimal untuk menunjukkan kartu mana yang sebaiknya ditutup pada langkah ini; “Lempar Dadu” menyala saat giliranmu; “Ulangi” memulai permainan dari awal'
+    ],
+    vi: [
+      'Mỗi bên có chín lá đang ngửa, đánh số từ 1–9. Đến lượt bạn, gieo hai viên xí ngầu liên tục: tổng số chấm là mục tiêu, dùng những lá còn ngửa trên bàn của bạn để lật úp — có thể chọn một lá bằng tổng, hoặc vài lá cộng lại bằng tổng; khi chọn, chạm vào lá để bật/tắt trạng thái chọn, nếu tổng các số được chọn vừa đúng bằng số chấm thì chúng tự động lật úp',
+      'Nếu có lần gieo mà dùng các lá còn lại kiểu gì cũng không cộng ra được số chấm đó thì bạn “cháy”: lượt bạn kết thúc, điểm số còn lại = tổng các số trên những lá chưa lật úp; sau đó máy bắt đầu lượt của nó (cũng gieo liên tục đến khi lật hết hoặc cháy); ai lật hết cả chín lá trước sẽ thắng ngay lập tức',
+      'Nếu cả hai bên đều cháy, bên có tổng điểm số còn lại nhỏ hơn sẽ thắng, bằng nhau là hòa. “Gợi ý” dùng giá trị kỳ vọng tối ưu để chỉ ra nên lật úp những lá nào ở bước này; “Gieo xí ngầu” sáng lên khi đến lượt bạn; “Chơi lại” bắt đầu lại từ đầu'
+    ],
+    hi: [
+      'दोनों के पास 1–9 तक की नौ खुली पट्टिकाएँ होती हैं। आपकी बारी में आप बार-बार दो पासे फेंकते हैं: दोनों का योग आपका लक्ष्य होता है, जिसे अपनी मेज़ पर अभी खुली पट्टिकाओं से पूरा करके उन्हें बंद करना है—आप योग के बराबर की एक पट्टिका चुन सकते हैं, या ऐसी कई पट्टिकाएँ जिनका जोड़ योग के बराबर हो; पट्टिका पर टैप करके उसका चयन बदलें, और चुनी हुई संख्याओं का योग ठीक पासों के योग के बराबर होते ही वे अपने-आप बंद हो जाती हैं।',
+      'अगर किसी फेंक का योग बची हुई पट्टिकाओं से किसी भी तरह नहीं बन पाए, तो आप “बस्ट” हो जाते हैं: आपकी बारी खत्म हो जाती है और आपका शेष योग उन्हीं पट्टिकाओं की संख्याओं का जोड़ होता है जो अभी बंद नहीं हुई हैं; फिर कंप्यूटर अपनी बारी खेलता है (वह भी तब तक पासे फेंकता रहता है जब तक सभी पट्टिकाएँ बंद न हो जाएँ या वह बस्ट न हो जाए); जो सभी नौ पट्टिकाएँ पहले बंद कर देता है, वह तुरंत जीत जाता है।',
+      'अगर दोनों बस्ट हो जाएँ, तो जिसका शेष योग कम हो वह जीतता है; बराबर होने पर खेल ड्रॉ रहता है। “संकेत” सबसे अच्छे अपेक्षित मान के आधार पर बताता है कि इस चाल में कौन-सी पट्टिकाएँ बंद करनी चाहिए; आपकी बारी आने पर “पासे फेंकें” सक्रिय हो जाता है; “पुनः आरंभ” से खेल नए सिरे से शुरू होता है।'
+    ],
+    ja: [
+      '両者とも 1〜9 の九枚のカードが表向きに並んでいます。自分の番では二つのサイコロを繰り返し振ります。出目の合計が目標なので、自分の机にまだ表向きで残っているカードを使ってその合計を作りましょう。合計と同じ数のカード一枚でも、足して合計になる複数枚でもかまいません。カードをタップすると選択が切り替わり、選んだ数字の合計が出目とちょうど一致すると自動で閉じられます。',
+      'ある回の出目が残りのカードではどう組み合わせても作れない場合、「バスト」になります。自分のターンは終了し、残り点数の合計はまだ閉じていないカードの数字の合計となります。その後コンピューターのターンに移り、コンピューターも全部閉じるかバストするまで振り続けます。九枚すべてを先に閉じた人が即座に勝利です。',
+      '両者ともバストした場合は、残り点数の合計が少ない方の勝ちで、同じなら引き分けです。「ヒント」は期待値が最適になるカードの組み合わせを教えてくれます。「サイコロを振る」は自分の番になると光ります。「やり直す」で最初からやり直せます。'
+    ],
+    ru: [
+      'У каждой стороны по девять открытых карт с числами от 1 до 9. В свой ход вы раз за разом бросаете два кубика: сумма очков — это цель, и её нужно закрыть оставшимися открытыми картами на столе — можно выбрать одну карту, равную сумме, или несколько, дающих её в сумме; нажимайте на карты, чтобы отметить их, а когда сумма отмеченных совпадёт с выпавшей, они закроются автоматически',
+      'Если выпавшую сумму никак нельзя составить из оставшихся карт, вы «сгораете»: ваш ход заканчивается, а остаток очков равен сумме чисел на ещё не закрытых картах; затем компьютер начинает свой ход (он тоже бросает кубики, пока не закроет все карты или не сгорит); тот, кто первым закроет все девять карт, сразу побеждает',
+      'Если сгорели обе стороны, побеждает тот, у кого остаток очков меньше; при равенстве — ничья. «Подсказка» по оптимальному математическому ожиданию подскажет, какие карты закрыть сейчас; «Бросок» загорается, когда ваш ход; «Заново» начинает игру сначала'
     ]
   },
   'thirty': {
@@ -54664,6 +55534,31 @@ export const HOW_TO: Record<string, HowTo> = {
       '1 पासून सुरुवात करून पाळीपाळीने संख्या म्हणा (आरडाओरडा करून सांगा): तुमच्या पाळीत पुढच्या 1, 2 किंवा 3 सलग पूर्णांक संख्या म्हणता येतात (आधीच्या संख्येपासून पुढेच, उडी मारता येत नाही); 30 म्हणणारा जिंकतो',
       'हे "प्रत्येक वेळी 1–3 वस्तू घ्या, शेवटची घेणारा जिंकतो" या घेराघेरीच्या खेळासारखे आहे: जिंकायचे असेल तर प्रत्येक फेरी 4 च्या पटीत 2 ने जास्त असलेल्या संख्येवर थांबवा — 2, 6, 10, 14, 18, 22, 26, 30; सुरुवातीला 1, 2 या दोन संख्या म्हटल्या की जिंकण्याचे स्थान पटकावले जाते',
       '"संकेत" सांगतो की आत्ता किती संख्या म्हटल्यास जिंकण्याचे स्थान परत मिळेल (प्रतिस्पर्धी आधीच जिंकण्याच्या स्थानावर असेल तर त्याच्या चुकीची वाट पहा असे सांगतो); "पुन्हा सुरू करा" नव्याने सुरू करते. संगणकाचे तीन स्तर: सोपे — यादृच्छिकपणे 1–3 संख्या, मध्यम — प्रत्येक वेळी जास्तीत जास्त 3 संख्या म्हणण्याचा प्रयत्न, अवघड — नेहमी जिंकण्याचे स्थान पटकावतो'
+    ],
+    id: [
+      'Mulai dari 1, kedua pemain bergantian menyebut angka: saat giliranmu, kamu boleh menyebut 1, 2, atau 3 bilangan bulat berurutan berikutnya (harus melanjutkan angka sebelumnya, tidak boleh melompat); siapa yang menyebut 30 lebih dulu dialah yang menang',
+      'Ini adalah permainan mengambil benda “setiap kali ambil 1–3, yang mengambil terakhir menang”: agar menang, buat setiap giliranmu berhenti di angka kelipatan 4 ditambah 2 — 2, 6, 10, 14, 18, 22, 26, 30; dengan menyebut 1 dan 2 lebih dulu di awal, kamu sudah merebut posisi pasti menang',
+      '“Petunjuk” memberi tahu berapa angka yang perlu kamu sebut sekarang untuk merebut kembali posisi pasti menang (jika lawan sudah berada di posisi itu, ia menyarankanmu menunggu lawan melakukan kesalahan); “Ulangi” memulai dari awal. Komputer punya tiga tingkat: Mudah menyebut 1–3 angka secara acak, Normal berusaha menyebut 3 angka setiap kali, Sulit selalu merebut posisi pasti menang'
+    ],
+    vi: [
+      'Bắt đầu từ 1, hai bên thay phiên hô số: đến lượt bạn, bạn có thể hô tiếp 1, 2 hoặc 3 số nguyên liên tiếp (phải nối tiếp số trước đó, không được nhảy cóc); ai hô ra 30 thì thắng',
+      'Đây là trò chơi lấy đồ vật kiểu “mỗi lần lấy 1–3 món, ai lấy món cuối cùng thì thắng”: muốn thắng, hãy để mỗi lượt hô của bạn dừng ở bội số của 4 cộng 2 — 2, 6, 10, 14, 18, 22, 26, 30; mở màn hô hai số 1, 2 là bạn đã giành được vị trí bất bại',
+      '“Gợi ý” sẽ cho bạn biết bây giờ nên hô mấy số để giành lại vị trí bất bại (nếu đối thủ đang đứng ở vị trí bất bại thì gợi ý sẽ nhắc bạn chờ đối phương mắc lỗi); “Chơi lại” bắt đầu lại. Máy có ba mức: Dễ hô ngẫu nhiên 1–3 số, Thường mỗi lần cố hô tối đa 3 số, Khó luôn giành vị trí bất bại'
+    ],
+    hi: [
+      '1 से शुरू करके बारी-बारी से संख्याएँ बोलें: आपकी बारी में आप अगली 1, 2 या 3 लगातार संख्याएँ बोल सकते हैं (पिछली संख्या के ठीक बाद से शुरू करें, कोई संख्या छोड़ें नहीं); जो 30 बोलता है वही जीतता है।',
+      'यह “हर बार 1–3 वस्तुएँ लें, अंतिम वस्तु लेने वाला जीते” वाला खेल है: जीतने के लिए अपनी हर बारी 4 के गुणज में 2 जोड़ने पर बनी संख्या पर समाप्त करें—2, 6, 10, 14, 18, 22, 26, 30; शुरुआत में 1, 2 बोलकर आप जीत वाली स्थिति हासिल कर लेते हैं।',
+      '“संकेत” बताता है कि अब कितनी संख्याएँ बोलने से आप जीत वाली स्थिति फिर से पा सकते हैं (अगर प्रतिद्वंद्वी पहले से जीत वाली स्थिति में है, तो संकेत आपको उसकी गलती का इंतज़ार करने को कहेगा); “पुनः आरंभ” से नया खेल शुरू होता है। कंप्यूटर के तीन स्तर हैं: आसान बेतरतीब ढंग से 1–3 संख्याएँ बोलता है, सामान्य हर बार 3 संख्याएँ बोलने की कोशिश करता है, और कठिन हमेशा जीत वाली स्थिति हासिल कर लेता है।'
+    ],
+    ja: [
+      '1 から始めて順番に数字を読み上げます。自分の番には、直前の数から続く 1、2、3 個の連続した整数を読み上げられます（必ず前の数に続けなければならず、飛ばすことはできません）。30 を読み上げた人の勝ちです。',
+      'これは「毎回 1〜3 個取って最後の一つを取った方が勝ち」という取り合いゲームです。勝つには、自分の番が終わるたびに 4 の倍数に 2 を足した数——2、6、10、14、18、22、26、30——で止まるようにしましょう。最初に 1、2 と二つ読み上げれば、必勝ポジションを取れます。',
+      '「ヒント」は、いま何個読み上げれば必勝ポジションを取り戻せるかを教えてくれます（相手がすでに必勝ポジションにいる場合は、相手のミスを待つように伝えます）。「やり直す」で最初からやり直せます。コンピューターは三つのレベルがあります。かんたんは 1〜3 個をランダムに、ふつうは毎回なるべく 3 個を、むずかしいは必ず必勝ポジションを取ってきます。'
+    ],
+    ru: [
+      'Начиная с 1, по очереди называйте числа: в свой ход можно назвать следующие 1, 2 или 3 последовательных целых числа (обязательно продолжая после предыдущего, без пропусков); кто назовёт 30, тот побеждает',
+      'Это игра-вычитание «бери по 1–3 и забери последнее»: чтобы победить, завершайте каждый свой ход на числе, равном кратному 4 плюс 2 — 2, 6, 10, 14, 18, 22, 26, 30; в начале назовите 1 и 2 — и вы уже на выигрышной позиции',
+      '«Подсказка» скажет, сколько чисел назвать сейчас, чтобы вернуть выигрышную позицию (если соперник уже на ней, она посоветует ждать его ошибки); «Заново» начинает игру сначала. Три уровня компьютера: лёгкий называет 1–3 числа случайно, обычный старается каждый раз называть 3 числа, сложный всегда занимает выигрышную позицию'
     ]
   },
   'rps': {
@@ -54796,6 +55691,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'दोघेही एक हात दाखवतात: ✊ दगड, ✌️ कात्री, ✋ कागद. दगड कात्रीला हरवतो, कात्री कागदाला, कागद दगडाला; दोघांचे सारखेच झाले तर बरोबरी, या फेरीला गुण नाही, लगेच पुन्हा खेळले जाते',
       'आधी 3 फेऱ्या जिंकणारा विजयी (जास्तीत जास्त पाच फेऱ्या). चाल करण्यासाठी खालील तीन मोठ्या बटणांपैकी एकावर टॅप करा; प्रत्येक फेरीत दोघांनी काय दाखवले, कोण जिंकले, आणि या सामन्यातील निकालाचे चिन्ह (✅ तुम्ही जिंकलात / ❌ संगणक जिंकला / ➖ बरोबरी) दाखवले जाते',
       'संगणक तुमच्या सवयी शिकतो: मध्यम स्तरावर तुमच्या इतिहासातील सर्वाधिक वापरलेला हात मोजतो आणि त्याला प्रतिकार करणारा हात खेळतो; अवघड स्तरावर "तुम्ही गेल्या वेळी काय खेळल्यानंतर सर्वाधिक कोणता हात खेळता" हेही लक्षात ठेवून तुमच्या पुढच्या चालीचा अंदाज लावतो (फक्त आधीच्या नोंदींचा वापर, या फेरीत डोकावत नाही). अवघड स्तर जिंकायचे असेल तर तुमच्या चालींत स्पष्ट नियम नसावा!'
+    ],
+    id: [
+      'Kedua pihak masing-masing mengeluarkan satu gestur: ✊ batu, ✌️ gunting, ✋ kertas. Batu mengalahkan gunting, gunting mengalahkan kertas, kertas mengalahkan batu; jika keduanya sama, itu seri, ronde ini tidak dihitung dan langsung diulang',
+      'Yang lebih dulu memenangkan 3 ronde menang (maksimal lima ronde). Ketuk salah satu dari tiga tombol besar di bawah untuk mengeluarkan gestur; setiap ronde menampilkan gestur kedua pihak, siapa yang menang, serta simbol hasil pertandingan (✅ kamu menang / ❌ komputer menang / ➖ seri)',
+      'Komputer mempelajari kebiasaanmu: tingkat Normal menghitung gestur mana yang paling sering kamu pakai sepanjang riwayat dan khusus mengalahkannya; tingkat Sulit juga mengingat “apa yang paling sering kamu keluarkan setelah gestur terakhirmu” untuk memprediksi langkahmu berikutnya (hanya memakai catatan yang sudah terjadi, tanpa mengintip ronde ini). Untuk mengalahkan tingkat Sulit, buatlah gerakanmu tanpa pola yang jelas!'
+    ],
+    vi: [
+      'Mỗi bên ra một cử chỉ: ✊ búa, ✌️ kéo, ✋ bao. Búa thắng kéo, kéo thắng bao, bao thắng búa; nếu hai bên ra giống nhau thì hòa, ván này không tính điểm và chơi lại ngay',
+      'Ai thắng 3 ván trước sẽ thắng (tối đa năm ván). Chạm vào một trong ba nút lớn bên dưới để ra chiêu; mỗi ván sẽ hiển thị hai bên ra gì, ai thắng, cùng ký hiệu thành tích của ván (✅ bạn thắng / ❌ máy thắng / ➖ hòa)',
+      'Máy sẽ học thói quen của bạn: mức Thường thống kê xem trong lịch sử bạn ra cử chỉ nào nhiều nhất để khắc chế riêng cử chỉ đó; mức Khó còn ghi nhớ “sau khi bạn ra gì thì lần sau bạn hay ra gì nhất” để đoán nước tiếp theo của bạn (chỉ dùng dữ liệu đã xảy ra, không nhìn trộm ván hiện tại). Muốn thắng mức Khó, hãy để cách ra chiêu của bạn không có quy luật rõ ràng!'
+    ],
+    hi: [
+      'दोनों खिलाड़ी एक-एक इशारा दिखाते हैं: ✊ पत्थर, ✌️ कैंची, ✋ कागज़। पत्थर कैंची को हराता है, कैंची कागज़ को और कागज़ पत्थर को; दोनों एक ही इशारा दिखाएँ तो मुकाबला बराबर है, इस दौर में कोई अंक नहीं मिलता और तुरंत नया दौर शुरू हो जाता है।',
+      'पहले 3 दौर जीतने वाला ही विजेता होता है (अधिकतम पाँच दौर)। चाल चलने के लिए नीचे दिए तीन बड़े बटनों में से एक पर टैप करें; हर दौर में दिखाया जाता है कि दोनों ने क्या दिखाया, कौन जीता, और इस मैच का परिणाम-चिह्न (✅ आप जीते / ❌ कंप्यूटर जीता / ➖ बराबर)।',
+      'कंप्यूटर आपकी आदतें सीखता है: सामान्य स्तर यह गिनता है कि अब तक आपने कौन-सा इशारा सबसे ज़्यादा बार दिखाया है और उसी को हराने वाला इशारा चुनता है; कठिन स्तर यह भी याद रखता है कि “आपने पिछली बार जो दिखाया, उसके बाद आप आमतौर पर क्या दिखाते हैं” और इसी से आपकी अगली चाल का अनुमान लगाता है (वह केवल पिछले रिकॉर्ड का उपयोग करता है, चालू दौर में झाँकता नहीं)। कठिन स्तर को हराने के लिए अपनी चालों में कोई साफ़ पैटर्न मत बनने दें!'
+    ],
+    ja: [
+      'お互いに手を一つ出します。✊ がグー、✌️ がチョキ、✋ がパーです。グーはチョキに、チョキはパーに、パーはグーに勝ちます。両者が同じ手なら引き分けで、この勝負は点にならず、すぐにやり直しになります。',
+      '先に 3 勝した人の勝ちです（最大五番勝負）。下の三つの大きなボタンのどれかをタップして手を出します。各勝負では、双方が出した手、どちらが勝ったか、そしてこの試合の勝敗記号（✅ あなたの勝ち / ❌ コンピューターの勝ち / ➖ 引き分け）が表示されます。',
+      'コンピューターはあなたの癖を学習します。ふつうレベルでは、これまでの履歴であなたがどの手を一番多く出したかを集計し、それを打ち破る手を出してきます。むずかしいレベルではさらに、「前回何を出した後に何を出すことが多いか」まで覚えて、あなたの次の手を予測します（すでに起きた記録だけを使い、この勝負の手は覗き見しません）。むずかしいレベルに勝ちたければ、自分の手に明らかな法則を作らないことです！'
+    ],
+    ru: [
+      'Каждый показывает один жест: ✊ камень, ✌️ ножницы, ✋ бумага. Камень бьёт ножницы, ножницы бьют бумагу, бумага бьёт камень; если жесты совпали — ничья, раунд не приносит очков, и всё сразу переигрывается',
+      'Побеждает тот, кто первым выиграет 3 раунда (максимум пять). Нажмите одну из трёх больших кнопок внизу, чтобы сделать ход; в каждом раунде показывается, что показали стороны, кто выиграл, и значок счёта матча (✅ вы выиграли / ❌ компьютер выиграл / ➖ ничья)',
+      'Компьютер изучает ваши привычки: на обычном уровне он подсчитывает, какой жест у вас встречается чаще всего, и специально бьёт его; на сложном он ещё и запоминает, что вы чаще всего показываете после своего прошлого хода, чтобы предсказать следующий (используются только уже сыгранные записи, без подглядывания в текущий раунд). Чтобы победить сложный уровень, ваши ходы не должны иметь явной закономерности!'
     ]
   },
   'bulls_cows': {
@@ -54928,6 +55848,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'संगणक चार अंकी, पुनरावृत्ती नसलेली संख्या ठरवतो (पहिला अंक 0 असू शकतो). तुम्ही प्रत्येक वेळी चार अंकी, पुनरावृत्ती नसलेली संख्या अंदाज म्हणून टाकता, आणि संगणक "किती A किती B" सांगतो: A म्हणजे अंक आणि स्थान दोन्ही बरोबर, B म्हणजे अंक बरोबर पण स्थान चुकीचे',
       '4A0B आले की तुम्ही जिंकता; जास्तीत जास्त 8 वेळा अंदाज लावता येतो. उदा. 1234 हा अंदाज 1A2B दिला: म्हणजे एक अंक योग्य स्थानावर आहे, आणि दुसरा अंक उत्तरात आहे पण चुकीच्या स्थानावर. प्रत्येक अभिप्रायाचा वापर अशक्य संयोग वगळण्यासाठी करता येतो',
       '"संकेत" आधी अजून शक्य असलेली सर्व उत्तरे (उमेदवार) काढतो, मग सर्वात फायदेशीर चार अंकी अंदाज सुचवतो, आणि "सर्वात वाईट अभिप्रायातही किती उमेदवार शिल्लक राहतील" ते सांगतो — ही संख्या जितकी लहान तितकी त्या अंदाजातील माहिती जास्त. सोपा स्तर फक्त एक शिल्लक उमेदवार सुचवतो; मध्यम व अवघड स्तर उमेदवारांमधून किंवा ठरलेल्या सुरुवातीच्या संचातून सर्वात वाईट स्थितीच्या आधारे अधिक चांगला अंदाज निवडतात (अवघड स्तर वितरणाच्या समानतेने बरोबरी सोडवतो). टाइप केल्यावर "डिलीट" दाबून मागे जाता येते, "पुन्हा सुरू करा" नवीन प्रश्न देते'
+    ],
+    id: [
+      'Komputer memikirkan sebuah angka empat digit tanpa angka berulang (digit pertama boleh 0). Setiap kali kamu memasukkan angka empat digit tanpa angka berulang sebagai tebakan, komputer menjawab “beberapa A beberapa B”: A berarti angkanya dan posisinya benar, B berarti angkanya benar tetapi posisinya salah',
+      'Kamu menang jika mendapatkan 4A0B; kesempatan menebak maksimal 8 kali. Contoh: menebak 1234 dan mendapat 1A2B berarti ada satu digit yang benar posisinya, dan satu digit lain ada dalam jawaban tetapi salah posisi. Setiap umpan balik bisa dipakai untuk menyingkirkan kombinasi angka yang mustahil',
+      '“Petunjuk” terlebih dahulu menghitung semua jawaban yang masih mungkin (kandidat), lalu merekomendasikan satu angka empat digit yang paling layak ditebak, dan memberi tahu “berapa kandidat yang tersisa bahkan pada umpan balik terburuk” — makin kecil angkanya, makin besar informasi yang diberikan tebakan itu. Tingkat Mudah hanya merekomendasikan satu kandidat yang tersisa; tingkat Normal dan Sulit memilih tebakan yang lebih baik dari kandidat atau kumpulan pembuka tetap berdasarkan kasus terburuk (tingkat Sulit memecah seri berdasarkan keseimbangan distribusi). Setelah memasukkan angka, ketuk “Hapus” untuk menghapus satu digit, dan “Ulangi” untuk membuat soal baru'
+    ],
+    vi: [
+      'Máy nghĩ ra một số có bốn chữ số không trùng nhau (chữ số đầu tiên có thể là 0). Mỗi lần bạn nhập một số bốn chữ số không trùng nhau để đoán, máy trả lời “xA yB”: A nghĩa là đoán đúng cả chữ số lẫn vị trí, B nghĩa là đúng chữ số nhưng sai vị trí',
+      'Đoán trúng 4A0B là thắng; tối đa được đoán 8 lần. Ví dụ đoán 1234 nhận được 1A2B: nghĩa là có một chữ số đúng vị trí, một chữ số khác có trong đáp án nhưng sai vị trí. Mỗi phản hồi đều có thể dùng để loại bỏ những tổ hợp số không thể xảy ra',
+      '“Gợi ý” sẽ tính ra tất cả đáp án còn có thể (các ứng viên), rồi đề xuất một số bốn chữ số đáng đoán nhất, đồng thời cho bạn biết “phản hồi xấu nhất cũng chỉ để lại bao nhiêu ứng viên” — con số càng nhỏ thì nước đoán này càng nhiều thông tin. Mức Dễ chỉ đề xuất một ứng viên còn lại; mức Thường và Khó sẽ chọn cách đoán tốt hơn từ các ứng viên hoặc từ bộ khai cuộc cố định theo trường hợp xấu nhất (mức Khó phân định hòa theo độ đồng đều phân phối). Sau khi nhập, chạm “Xóa” để xóa lùi, “Chơi lại” để ra đề mới'
+    ],
+    hi: [
+      'कंप्यूटर बिना किसी अंक को दोहराए चार अंकों वाली एक संख्या सोचता है (पहला अंक 0 भी हो सकता है)। हर बार आप बिना दोहराव वाली चार अंकों की संख्या इनपुट करके अंदाज़ा लगाते हैं, और कंप्यूटर “कितने A, कितने B” बताता है: A का अर्थ है अंक और उसका स्थान दोनों सही हैं, जबकि B का अर्थ है अंक सही है पर स्थान गलत।',
+      '4A0B पाने पर आप जीत जाते हैं; आप अधिकतम 8 बार अंदाज़ा लगा सकते हैं। उदाहरण के लिए, 1234 का अंदाज़ा लगाने पर 1A2B मिले: इसका मतलब है कि एक अंक सही स्थान पर है और एक अन्य अंक जवाब में तो है पर गलत स्थान पर। हर फ़ीडबैक से आप असंभव संख्या-संयोजनों को हटा सकते हैं।',
+      '“संकेत” पहले सभी संभावित जवाबों (उम्मीदवारों) की गणना करता है, फिर अनुमान लगाने लायक सबसे अच्छी चार अंकों वाली संख्या सुझाता है और बताता है कि “सबसे खराब फ़ीडबैक पर भी कितने उम्मीदवार बचेंगे”—यह संख्या जितनी छोटी होगी, इस अनुमान से उतनी ही अधिक जानकारी मिलेगी। आसान स्तर केवल बचे हुए उम्मीदवारों में से एक सुझाता है; सामान्य और कठिन स्तर उम्मीदवारों या निश्चित शुरुआती समूह में से सबसे खराब स्थिति के आधार पर बेहतर अनुमान चुनते हैं (कठिन स्तर बराबरी को वितरण की समानता के आधार पर तोड़ता है)। इनपुट के बाद “हटाएँ” पर टैप करके पिछला अंक मिटाएँ, और “पुनः आरंभ” से नई पहेली शुरू करें।'
+    ],
+    ja: [
+      'コンピューターが、同じ数字を使わない四桁の数を一つ考えます（先頭の桁は 0 でもかまいません）。あなたは毎回、数字の重複がない四桁の数を入力して予想します。コンピューターは「A いくつ、B いくつ」の形で答えます。A は数字も位置も当たっていること、B は数字は当たっているけれど位置が違うことを表します。',
+      '4A0B を当てれば勝ちです。予想は最大 8 回までできます。たとえば 1234 と予想して 1A2B と返ってきたら、一つの数字が位置まで正しく、もう一つの数字は答えに含まれているけれど位置が違うという意味です。フィードバックのたびに、あり得ない数字の組み合わせを絞り込んでいけます。',
+      '「ヒント」はまず、まだ答えとしてあり得る候補をすべて洗い出し、その中から最も有力な四桁の数を一つおすすめします。そして「最悪のフィードバックでも候補がいくつ残るか」を教えてくれます。この数が小さいほど、その予想が持つ情報量が多いということです。かんたんレベルでは残っている候補を一つだけおすすめします。ふつうレベルとむずかしいレベルでは、候補または固定の初手候補群から、最悪の場合を考えてより良い予想を選びます（むずかしいレベルではさらに分布の均一さで同点を解消します）。入力した後は「削除」で一文字消せます。「やり直す」で新しい問題が出ます。'
+    ],
+    ru: [
+      'Компьютер загадывает четырёхзначное число без повторяющихся цифр (первая цифра может быть 0). Вы каждый раз вводите четырёхзначное число без повторов как догадку, а компьютер отвечает «столько-то A, столько-то B»: A — цифра и позиция угаданы, B — цифра угадана, но стоит не на своём месте',
+      'Угадаете 4A0B — победа; всего можно сделать до 8 попыток. Например, на догадку 1234 вы получаете 1A2B: одна цифра стоит на верном месте, а ещё одна есть в ответе, но не на своём месте. Каждая подсказка помогает исключить невозможные комбинации цифр',
+      '«Подсказка» сначала вычисляет все ещё возможные ответы (кандидатов), затем рекомендует наиболее стоящую четырёхзначную догадку и сообщает, «сколько кандидатов останется даже при худшем ответе» — чем меньше это число, тем больше информации в догадке. Лёгкий уровень рекомендует одного из оставшихся кандидатов; обычный и сложный выбирают более удачную догадку из кандидатов или фиксированного стартового набора по худшему случаю (на сложном ничьи разрешаются по равномерности распределения). После ввода нажмите «Удалить», чтобы стереть цифру, «Заново» загадывает новое число'
     ]
   },
   'lemonade': {
@@ -55060,6 +56005,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'तुम्ही लिंबू सरबताचे छोटे दुकान चालवता, एकूण 7 दिवस व्यवसाय, सुरुवातीला 40 सोन्याची नाणी. दररोज आधी आजचे हवामान आणि तापमान पहा, मग पूर्वनिर्धारित पर्यायांतून "साठवणुकीचे कप" आणि "प्रति कप किंमत" निवडा, आणि "दुकान उघडा" वर टॅप करून त्या दिवसाचा हिशोब करा',
       'प्रत्येक कप साठवण्यासाठी 1 सोन्याचे नाणे खर्च, न विकलेले कप त्या दिवशीच निरर्थक होतात; एका कपाची विक्री किंमत म्हणजे तुमची ठरवलेली किंमत. हवामान जितके गरम आणि निरभ्र तितके पिणारे जास्त; किंमत जितकी जास्त तितके खरेदीदार कमी — प्रत्यक्ष मागणी अपेक्षित मूल्याच्या आसपास सुमारे तीस टक्के वर-खाली झुलते',
       '"संकेत" हा तुमचा व्यवसाय सल्लागार: तो परवडणाऱ्या सर्व साठा-किंमत संयोगांचा अपेक्षित नफा काढतो (मागणीतील −30% ते +30% पर्यंतची झुल अंतराने सरासरी करून), सर्वाधिक अपेक्षित नफा असलेला संयोग सुचवतो, आणि अपेक्षित मागणी व अपेक्षित नफा सांगतो. निधी 10 सोन्याच्या नाण्यांपेक्षा कमी झाला तर नवीन माल आणता येत नाही आणि दुकान लवकर बंद होते; 7 दिवसांनंतर हातातील रोख सुरुवातीच्या 40 नाण्यांपेक्षा जास्त असेल तर नफा झाला, "पुन्हा सुरू करा" नवीन 7 दिवस सुरू करते'
+    ],
+    id: [
+      'Kamu membuka kedai limun kecil yang berjualan selama 7 hari, dengan modal awal 40 koin. Setiap hari, lihat dulu cuaca dan suhu hari itu, lalu pilih “jumlah stok” dan “harga per gelas” dari pilihan yang tersedia, kemudian ketuk “Buka Kedai” untuk menghitung hasil hari itu',
+      'Setiap gelas stok berbiaya 1 koin, dan stok yang tidak terjual hangus pada hari itu; pendapatan dari satu gelas yang terjual adalah harga yang kamu pasang. Makin panas dan cerah cuacanya, makin banyak orang yang ingin minum; makin tinggi harganya, makin sedikit yang membeli — permintaan aktual juga berfluktuasi sekitar tiga puluh persen di atas dan di bawah perkiraan',
+      '“Petunjuk” adalah penasihat bisnismu: ia menghitung laba harapan untuk semua kombinasi stok dan harga yang mampu kamu beli (merata-ratakan fluktuasi permintaan dari −30% hingga +30% titik demi titik), merekomendasikan kombinasi dengan laba harapan tertinggi, dan memberi tahu perkiraan permintaan serta laba harapan. Jika modalmu kurang dari 10 koin, kamu tidak bisa menambah stok dan harus tutup lebih awal; setelah 7 hari, uang kas yang lebih banyak daripada modal awal 40 koin berarti kamu untung, dan “Ulangi” memulai 7 hari yang baru'
+    ],
+    vi: [
+      'Bạn mở một quán nước chanh nhỏ, kinh doanh tổng cộng 7 ngày, khởi đầu với 40 đồng vàng. Mỗi ngày, trước tiên xem thời tiết và nhiệt độ hôm nay, sau đó chọn “số phần nhập hàng” và “giá mỗi phần” từ các mức đặt sẵn, rồi chạm “Mở cửa bán hàng” để quyết toán ngày hôm đó',
+      'Mỗi phần nhập hàng tốn 1 đồng vàng, phần không bán được sẽ bỏ đi trong ngày; doanh thu mỗi phần bán ra chính là giá bạn đặt. Thời tiết càng nóng càng nắng thì càng nhiều người muốn uống; giá càng cao thì càng ít người mua — nhu cầu thực tế còn dao động khoảng ba mươi phần trăm quanh mức dự kiến',
+      '“Gợi ý” là cố vấn kinh doanh: nó tính lợi nhuận kỳ vọng của mọi tổ hợp số phần nhập hàng và giá bán mà bạn đủ tiền (lấy trung bình từng điểm khi nhu cầu dao động từ −30% đến +30%), đề xuất tổ hợp có lợi nhuận kỳ vọng cao nhất, đồng thời cho bạn biết nhu cầu dự kiến và lợi nhuận kỳ vọng. Vốn dưới 10 đồng vàng thì không thể nhập thêm hàng và phải đóng quán sớm; sau 7 ngày, nếu tiền mặt nhiều hơn 40 đồng vàng ban đầu thì coi như có lãi, “Chơi lại” bắt đầu 7 ngày mới'
+    ],
+    hi: [
+      'आप एक नींबू पानी की छोटी दुकान चलाते हैं, जो कुल 7 दिन खुली रहती है और शुरुआत में आपके पास 40 सोने के सिक्के होते हैं। हर दिन पहले उस दिन का मौसम और तापमान देखें, फिर तय विकल्पों में से “स्टॉक की मात्रा” और “हर गिलास की कीमत” चुनें, और उस दिन का हिसाब करने के लिए “दुकान खोलें” पर टैप करें।',
+      'हर हिस्सा तैयार करने की लागत 1 सोने का सिक्का है, और बिना बिका हुआ स्टॉक उसी दिन व्यर्थ हो जाता है; हर बिके हिस्से से मिलने वाली रकम आपकी तय कीमत ही होती है। मौसम जितना गर्म और धूप वाला होगा, पीने के इच्छुक लोग उतने ही ज़्यादा होंगे; कीमत जितनी ऊँची होगी, खरीदार उतने ही कम होंगे—वास्तविक माँग अनुमानित माँग के आसपास लगभग तीस प्रतिशत ऊपर-नीचे रहती है।',
+      '“संकेत” आपका कारोबारी सलाहकार है: यह हर उस कीमत और स्टॉक-मात्रा के संयोजन का अपेक्षित मुनाफ़ा निकालता है जिसे आप खरीद सकते हैं (माँग के उतार-चढ़ाव को −30% से +30% तक हर बिंदु पर औसत करके), सबसे ज़्यादा अपेक्षित मुनाफ़े वाला संयोजन सुझाता है, और आपको अनुमानित माँग तथा अपेक्षित मुनाफ़ा बताता है। 10 सोने के सिक्कों से कम बचे होने पर आप नया स्टॉक नहीं खरीद सकते और दुकान जल्दी बंद करनी पड़ेगी; 7 दिन बाद शुरुआती 40 सोने के सिक्कों से अधिक नकदी बची हो तो मुनाफ़ा हुआ माना जाएगा, और “पुनः आरंभ” से नए 7 दिन शुरू होते हैं।'
+    ],
+    ja: [
+      'あなたはレモネードの小さなお店を開きました。営業は全 7 日間、最初の持ち金は 40 ゴールドです。毎日、まずその日の天気と気温を確認し、それからあらかじめ用意された選択肢から「仕入れ数」と「一杯あたりの価格」を選び、「開店する」を押してその日を精算します。',
+      '仕入れは一杯につき 1 ゴールドで、売れ残った分はその日のうちに無駄になります。一杯売れたときの収入はあなたがつけた価格です。天気が暑く晴れているほど飲みたくなる人が増え、価格が高いほど買う人は減ります。実際の需要はさらに、予想値の前後およそ三割の幅で変動します。',
+      '「ヒント」は経営アドバイザーです。仕入れられる仕入れ数と価格の組み合わせすべてについて期待利益を計算し（需要の変動を −30% から +30% まで一点ずつ平均します）、期待利益が最も高い組み合わせをおすすめするとともに、予想需要と期待利益を教えてくれます。資金が 10 ゴールドを下回るともう仕入れができなくなり、前倒しで店じまいになります。7 日後に現金が最初の 40 ゴールドより多ければ儲かったことになります。「やり直す」で新たな 7 日間が始まります。'
+    ],
+    ru: [
+      'Вы открыли ларёк лимонада и работаете 7 дней, на старте у вас 40 монет. Каждый день сначала смотрите погоду и температуру, затем выбираете из готовых вариантов «число порций в запас» и «цену за порцию», после чего нажимаете «Открыть ларёк», чтобы подвести итог дня',
+      'Каждая порция заготовки стоит 1 монету, а непроданные порции в тот же день пропадают; доход с проданной порции равен вашей цене. Чем жарче и солнечнее погода, тем больше желающих; чем выше цена, тем меньше покупателей — а фактический спрос ещё колеблется примерно на треть вокруг прогноза',
+      '«Подсказка» — это бизнес-консультант: она вычисляет ожидаемую прибыль для всех доступных сочетаний заготовки и цены (усредняя колебания спроса от −30% до +30% по точкам), рекомендует самое выгодное сочетание и сообщает ожидаемый спрос и ожидаемую прибыль. Если у вас меньше 10 монет, закупиться уже не получится, и ларёк закроется досрочно; если через 7 дней наличных больше стартовых 40 монет, вы в прибыли; «Заново» начинает новые 7 дней'
     ]
   },
   'whac': {
@@ -55192,6 +56162,31 @@ export const HOW_TO: Record<string, HowTo> = {
       '"खेळ सुरू करा" वर टॅप करून 30 सेकंदांची मोजणी सुरू करा. 3×3 च्या भोकांतून यादृच्छिकपणे एक उंदीर (मोल) बाहेर येतो (सलग त्याच भोकातून येत नाही), तो बाहेर असताना त्यावर टॅप केले की 1 गुण मिळतो आणि तो लगेच आत जातो; रिकाम्या भोकावर टॅप केल्यास गुण कापले जात नाहीत',
       '30 सेकंदांनंतर लक्ष्य गुणांनुसार स्तर पूर्ण ठरतो: सोपे 8 गुण, मध्यम 12 गुण, अवघड 16 गुण. काठिण्य जितकी जास्त तितका उंदीर भोकाबाहेर कमी वेळ थांबतो (1000 / 850 / 650 मिलिसेकंद), आणि पुढच्या वेळी बाहेर येण्यापर्यंतचे अंतरही कमी होते (700 / 560 / 420 मिलिसेकंद), त्यामुळे लक्ष्य गुणही जास्त असतात',
       'प्रत्येक उंदीर बाहेर आल्यापासून आत जाण्यापर्यंत एक सेकंदापेक्षा कमी वेळ थांबतो — 🐹 दिसताच लगेच टॅप करा! "पुन्हा सुरू करा" गुण शून्य करून पुन्हा सुरुवातीच्या स्थितीत आणते; फेरी संपल्यावर अचूक टॅप व चुकीचे टॅप यांची संख्या, तसेच या खेळातील गुण व अनुभव दाखवले जातात'
+    ],
+    id: [
+      'Ketuk “Mulai Permainan” untuk memulai hitung mundur 30 detik. Seekor tikus mondok akan muncul secara acak dari salah satu lubang di petak 3×3 (tidak akan muncul berturut-turut dari lubang yang sama); ketuk ia saat muncul untuk mendapat 1 poin dan ia langsung masuk kembali; mengetuk lubang kosong tidak mengurangi poin',
+      'Setelah 30 detik berakhir, kelulusan ditentukan oleh skor target: Mudah 8 poin, Normal 12 poin, Sulit 16 poin. Makin tinggi tingkat kesulitannya, makin singkat tikus mondok bertahan (1000 / 850 / 650 milidetik) dan makin singkat jeda sebelum muncul lagi (700 / 560 / 420 milidetik), sehingga skor targetnya juga lebih tinggi',
+      'Setiap tikus mondok hanya bertahan kurang dari satu detik dari muncul sampai masuk kembali — begitu melihat 🐹, langsung ketuk! “Ulangi” mengosongkan skor dan mengembalikan ke keadaan siap mulai; saat satu ronde berakhir, akan ditampilkan jumlah pukulan kena dan meleset, serta skor dan pengalaman yang tercatat untuk permainan ini'
+    ],
+    vi: [
+      'Chạm “Bắt đầu trò chơi” để bắt đầu tính giờ 30 giây. Trong các lỗ hình 3×3 sẽ ngẫu nhiên nhô lên một con chuột chũi (không nhô lên liên tiếp từ cùng một lỗ), khi nó thò đầu lên mà bạn chạm trúng thì được 1 điểm và nó lập tức thụt xuống; chạm vào lỗ trống không bị trừ điểm',
+      'Sau khi hết 30 giây, căn cứ vào điểm mục tiêu để xác định có qua màn hay không: Dễ 8 điểm, Thường 12 điểm, Khó 16 điểm. Độ khó càng cao, thời gian chuột chũi lưu lại càng ngắn (1000 / 850 / 650 mili giây), khoảng cách đến lần nhô lên kế tiếp cũng càng ngắn (700 / 560 / 420 mili giây), nên điểm mục tiêu cũng cao hơn',
+      'Mỗi con chuột chũi từ lúc thò đầu đến khi thụt xuống chỉ lưu lại chưa đầy một giây — thấy 🐹 là chạm ngay! “Chơi lại” sẽ xóa điểm và quay về trạng thái chờ bắt đầu; khi một ván kết thúc sẽ hiển thị số lần trúng và số lần chạm hụt, đồng thời ghi lại điểm số và kinh nghiệm của ván này'
+    ],
+    hi: [
+      '“खेल शुरू करें” पर टैप करने से 30 सेकंड की टाइमर शुरू होती है। 3×3 के छेदों में किसी एक में बेतरतीब ढंग से एक मोल निकलता है (वह लगातार एक ही छेद से नहीं निकलेगा); जब वह बाहर दिखे, तब उस पर टैप करें—आपको 1 अंक मिलेगा और वह तुरंत अंदर चला जाएगा। खाली छेद पर टैप करने से कोई अंक नहीं कटता।',
+      '30 सेकंड के बाद आपका स्तर पूरा हुआ या नहीं, यह लक्ष्य अंक तय करते हैं: आसान 8 अंक, सामान्य 12 अंक, कठिन 16 अंक। कठिनाई जितनी अधिक होती है, मोल छेद से बाहर उतनी ही कम देर दिखता है (1000 / 850 / 650 मिलीसेकंड) और अगली बार निकलने का अंतराल भी उतना ही कम होता है (700 / 560 / 420 मिलीसेकंड), इसलिए लक्ष्य अंक भी बढ़ जाते हैं।',
+      'हर मोल बाहर आने से अंदर जाने तक एक सेकंड से भी कम समय दिखता है—जैसे ही 🐹 दिखे, तुरंत टैप करें! “पुनः आरंभ” से अंक मिट जाते हैं और खेल शुरू होने से पहले की स्थिति में लौट आता है; एक दौर खत्म होने पर कितनी बार मोल पर सही टैप हुआ और कितनी बार खाली छेद पर टैप हुआ—यह दिखाया जाता है, और इस खेल के अंक तथा अनुभव दर्ज किए जाते हैं।'
+    ],
+    ja: [
+      '「ゲーム開始」を押すと 30 秒のカウントダウンが始まります。3×3 の穴のどこかからモグラが一匹ランダムに顔を出します（同じ穴から続けて出ることはありません）。顔を出している間にタップすれば 1 点もらえて、モグラはすぐに引っ込みます。空の穴をタップしても減点はありません。',
+      '30 秒が終わると、目標スコアに達したかどうかでクリアを判定します。かんたんは 8 点、ふつうは 12 点、むずかしいは 16 点です。難易度が高いほどモグラが顔を出している時間は短くなり（1000 / 850 / 650 ミリ秒）、次に顔を出すまでの間隔も短くなります（700 / 560 / 420 ミリ秒）。そのため目標スコアも高くなっています。',
+      'モグラは顔を出してから引っ込むまで一秒もありません。🐹 が見えたらすぐにタップしましょう！「やり直す」を押すとスコアは消去され、開始前の状態に戻ります。一回が終わると、命中した回数と空振りした回数が表示され、このラウンドのスコアと経験値が記録されます。'
+    ],
+    ru: [
+      'Нажмите «Начать игру», чтобы запустить 30-секундный таймер. В лунках 3×3 случайно появляется крот (не из одной и той же лунки подряд); пока он высунулся, нажмите на него, чтобы получить 1 очко, и он сразу спрячется; нажатие на пустую лунку не отнимает очки',
+      'После окончания 30 секунд проход определяется по целевому счёту: лёгкий — 8 очков, обычный — 12, сложный — 16. Чем выше сложность, тем короче время, которое крот остаётся наверху (1000 / 850 / 650 мс), и интервал до его следующего появления (700 / 560 / 420 мс), поэтому и цель выше',
+      'Каждый крот остаётся наверху меньше секунды — увидели 🐹, сразу нажимайте! «Заново» сбрасывает счёт и возвращает в состояние ожидания старта; после раунда показываются число попаданий и промахов, а также результат и опыт за этот забег'
     ]
   },
   'slingshot': {
@@ -55324,6 +56319,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'हे प्रक्षेपीय (प्रोजेक्टाइल) भौतिकशास्त्राचे लक्ष्यभेदन खेळ आहे: प्रत्येक खेळात 5 बाण, प्रत्येक बाणाच्या लक्ष्याचे अंतर d (8–20 मीटर) आणि लक्ष्यकेंद्राची उंची h (मीटर) असते. तुम्हाला कोन (20°,35°,45°,55°,70°) आणि वेग (10,12,14,16,18) m/s यांतून प्रत्येकी एक निवडावा लागतो, मग "प्रक्षेपण करा" वर टॅप करा',
       'गुरुत्व 10 m/s², बाणाचा मार्ग हा परवलय y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). x=d ठेवून लक्ष्याच्या अंतरावर बाणाची उंची y मिळते; |y−h| ≤ सहनशीलता असल्यास लक्ष्यभेद झाला. सहनशीलता व आवश्यक लक्ष्यभेद: सोपे 0.5 मीटर / 2 बाण, मध्यम 0.3 मीटर / 3 बाण, अवघड 0.18 मीटर / 4 बाण',
       '"संकेत" हा भौतिकशास्त्र सल्लागार: तो कोन×वेगाच्या 25 संयोगांची यादी करतो, आधी लक्ष्यभेद करणारे निवडतो, मग सर्वात कमी त्रुटीचा, आणि सांगतो "d मीटरवर बाणाची उंची सुमारे y मीटर, लक्ष्यकेंद्र h मीटर, त्रुटी e मीटर". प्रत्येक बाणात तुमचा निवडलेला संयोग, अंदाजित उंची, त्रुटी व लक्ष्यभेद झाला का ते दाखवले जाते, 5 बाणांनंतर हिशोब होतो; "पुन्हा सुरू करा" नवीन खेळ सुरू करते'
+    ],
+    id: [
+      'Ini adalah permainan menembak sasaran berbasis fisika gerak parabola: setiap ronde ada 5 anak panah, dan setiap anak panah punya sasaran dengan jarak d (8–20 meter) serta tinggi pusat sasaran h (meter). Kamu harus memilih satu sudut dari (20°,35°,45°,55°,70°) dan satu kecepatan dari (10,12,14,16,18) m/s, lalu ketuk “Tembak”',
+      'Gravitasi diambil 10 m/s², dan lintasan anak panah adalah parabola y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Substitusikan x=d untuk mendapatkan tinggi anak panah y pada jarak sasaran; |y−h| ≤ toleransi berarti kena. Toleransi dan jumlah anak panah yang harus kena: Mudah 0.5 meter / 2 panah, Normal 0.3 meter / 3 panah, Sulit 0.18 meter / 4 panah',
+      '“Petunjuk” adalah penasihat fisika: ia mencacah semua 25 kombinasi sudut×kecepatan, mengutamakan yang bisa mengenai sasaran, lalu memilih yang errornya paling kecil, dan memberi tahu “pada jarak d meter tinggi anak panah sekitar y meter, pusat sasaran h meter, error e meter”. Setiap anak panah menampilkan kombinasi pilihanmu, tinggi prediksi, error, dan apakah kena atau tidak; hasil dihitung setelah 5 anak panah; “Ulangi” memulai ronde baru'
+    ],
+    vi: [
+      'Đây là trò chơi bắn bia theo vật lý chuyển động ném: mỗi ván 5 mũi tên, mỗi mũi có bia với khoảng cách d (8–20 mét) và độ cao tâm bia h (mét). Bạn chọn một góc trong (20°,35°,45°,55°,70°) và một tốc độ trong (10,12,14,16,18) m/s, rồi chạm “Bắn”',
+      'Gia tốc trọng trường lấy 10 m/s², quỹ đạo của mũi tên là parabol y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Thay x=d để được độ cao y của mũi tên tại khoảng cách bia; nếu |y−h| ≤ sai số cho phép thì tính là trúng. Sai số cho phép và số mũi tên cần đạt: Dễ 0.5 mét / 2 mũi tên, Thường 0.3 mét / 3 mũi tên, Khó 0.18 mét / 4 mũi tên',
+      '“Gợi ý” là cố vấn vật lý: nó sẽ liệt kê đủ 25 tổ hợp góc×tốc độ, ưu tiên chọn tổ hợp có thể trúng, rồi chọn tổ hợp có sai số nhỏ nhất, và cho bạn biết “ở khoảng cách d mét, mũi tên cao khoảng y mét, tâm bia h mét, sai số e mét”. Mỗi mũi tên sẽ hiển thị tổ hợp bạn chọn, độ cao dự đoán, sai số và có trúng hay không, sau 5 mũi tên sẽ tổng kết; “Chơi lại” bắt đầu ván mới'
+    ],
+    hi: [
+      'यह प्रक्षेप्य भौतिकी पर आधारित निशाना लगाने वाला खेल है: हर दौर में 5 तीर मिलते हैं; हर तीर के लक्ष्य की दूरी d (8–20 मीटर) और लक्ष्य केंद्र की ऊँचाई h (मीटर) होती है। आपको कोण (20°,35°,45°,55°,70°) और गति (10,12,14,16,18) m/s में से एक-एक विकल्प चुनना है, फिर “फेंकें” पर टैप करें।',
+      'गुरुत्व 10 m/s² लिया जाता है और तीर का पथ परवलय y(x)=x·tanθ − 10·x²/(2·v²·cos²θ) होता है। x=d रखने पर लक्ष्य की दूरी पर तीर की ऊँचाई y मिलती है; यदि |y−h| ≤ सहनशीलता हो, तो निशाना सही माना जाता है। सहनशीलता और पास होने के लिए ज़रूरी तीर: आसान 0.5 मीटर / 2 तीर, सामान्य 0.3 मीटर / 3 तीर, कठिन 0.18 मीटर / 4 तीर।',
+      '“संकेत” भौतिकी सलाहकार है: यह कोण×गति के सभी 25 संयोजन जाँचता है, पहले उनमें से निशाना लगाने वालों को चुनता है, फिर सबसे कम त्रुटि वाला चुनता है, और आपको बताता है कि “d मीटर दूरी पर तीर की ऊँचाई लगभग y मीटर, लक्ष्य केंद्र h मीटर, त्रुटि e मीटर है”। हर तीर के लिए आपका चुना संयोजन, अनुमानित ऊँचाई, त्रुटि और निशाना लगा या नहीं—ये सब दिखाए जाते हैं; 5 तीरों के बाद हिसाब होता है; “पुनः आरंभ” से नया दौर शुरू होता है।'
+    ],
+    ja: [
+      'これは放物運動の物理を使った的当てゲームです。一局につき矢は 5 本で、矢ごとに的までの距離 d（8〜20 メートル）と的の中心の高さ h（メートル）が決まっています。角度（20°、35°、45°、55°、70°）と速さ（10、12、14、16、18）m/s からそれぞれ一つずつ選び、「発射」を押します。',
+      '重力は 10 m/s² とし、矢の軌道は放物線 y(x)=x·tanθ − 10·x²/(2·v²·cos²θ) で表されます。x=d を代入すると、的までの距離における矢の高さ y が求まります。|y−h| ≤ 許容誤差 なら命中です。許容誤差とクリアに必要な本数は、かんたんが 0.5 メートル / 2 本、ふつうが 0.3 メートル / 3 本、むずかしいが 0.18 メートル / 4 本です。',
+      '「ヒント」は物理アドバイザーです。25 通りの角度×速度の組み合わせをすべて調べ、まず命中するものを優先し、その中から誤差が最も小さいものを選びます。そして「距離 d メートルでの矢の高さは約 y メートル、的の中心は h メートル、誤差は e メートル」と教えてくれます。矢一本ごとに、選んだ組み合わせ、予測される高さ、誤差、命中したかどうかが表示され、5 本撃ち終わると結果が集計されます。「やり直す」で新しい一局が始まります。'
+    ],
+    ru: [
+      'Это игра в стрельбу по мишеням на физике полёта тел: 5 стрел за раунд, у каждой мишени своя дальность d (8–20 м) и высота центра h (м). Вам нужно выбрать по одному значению из углов (20°,35°,45°,55°,70°) и скоростей (10,12,14,16,18) м/с, а затем нажать «Выстрел»',
+      'Гравитация принята равной 10 м/с², траектория стрелы — парабола y(x)=x·tanθ − 10·x²/(2·v²·cos²θ). Подставьте x=d и получите высоту стрелы на расстоянии мишени y; попадание засчитывается при |y−h| ≤ допуск. Допуск и нужное число попаданий: лёгкий — 0.5 м / 2 стрелы, обычный — 0.3 м / 3, сложный — 0.18 м / 4',
+      '«Подсказка» — это физик-консультант: она перебирает все 25 сочетаний угла и скорости, сначала выбирает те, что попадают в цель, а среди них — с наименьшей ошибкой, и сообщает: «на расстоянии d м высота стрелы около y м, центр мишени h м, ошибка e м». Для каждой стрелы показываются выбранное сочетание, прогнозируемая высота, ошибка и попадание; после 5 стрел подводятся итоги; «Заново» начинает новый раунд'
     ]
   },
   'knight': {
@@ -55456,6 +56476,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'नाईटची मोहीम (नाइट्स टूर): घोडा "L" आकारात चालतो (आडवे 2 उभे 1 किंवा आडवे 1 उभे 2), इतर सोंगट्यांवरून उडी मारता येते; A1 सुरुवातीच्या जागेपासून, प्रत्येक पावलात आधी न गेलेल्या खोलीतच उडी मारावी लागते, प्रत्येक खोलीत बरोबर एकदाच जावे. सर्व खोल्यांपर्यंत पोहोचले की स्तर पूर्ण',
       'संपूर्ण फलक पूर्ण होण्याआधीच एकही वैध उतरण्याची जागा नसेल तर अपयश (मार्ग बंद). आधी गेलेल्या खोलीवर किंवा L आकारात नसलेल्या खोलीवर टॅप केल्यास फक्त इशारा दिला जातो, पाऊल वाया जात नाही. सोपे: 5×5 एकूण 25 खोल्या, 5 संकेत; मध्यम: 5×5, 2 संकेत; अवघड: 6×6 एकूण 36 खोल्या, 1 संकेत',
       '"संकेत" वर्न्सडॉर्फच्या कल्पनेने (पुढे जाण्याच्या सर्वात कमी पर्याय असलेल्या खोलीला प्राधान्य) आणि बॅकट्रॅकिंगने उरलेला संपूर्ण फलक पूर्ण करणारा मार्ग शोधतो, आणि पुढची उडी कोणत्या खोलीतून कोणत्या खोलीत मारायची व नंतर किती खोल्या शिल्लक आहेत ते सांगतो; ठळक केलेल्या खोलीवर टॅप करून चाला. संकेत संपले किंवा स्थितीला उकल नसेल तर स्पष्टीकरण दिले जाते; "पुन्हा सुरू करा" नव्याने सुरू करते'
+    ],
+    id: [
+      'Tur Ksatria: kuda bergerak membentuk huruf L (2 petak mendatar lalu 1 petak tegak, atau 1 petak mendatar lalu 2 petak tegak) dan boleh melompati bidak lain; mulai dari petak A1, setiap langkah harus mendarat di petak yang belum dikunjungi, dan setiap petak dikunjungi tepat satu kali. Kunjungi semua petak untuk menang.',
+      'Jika tidak ada lagi langkah sah padahal papan belum habis dilalui, kamu kalah (jalan buntu). Mengetuk petak yang sudah dikunjungi atau petak yang bukan langkah huruf L hanya memunculkan peringatan tanpa mengurangi jatah langkah. Mudah: 5×5 (25 petak), jatah «Saran» 5 kali; Normal: 5×5, jatah «Saran» 2 kali; Sulit: 6×6 (36 petak), jatah «Saran» 1 kali.',
+      '«Saran» memakai gagasan Warnsdorff (mengutamakan petak yang paling sedikit kemungkinan lanjutannya) ditambah backtracking untuk menemukan rute yang bisa menuntaskan sisa papan, lalu memberi tahu dari petak mana ke petak mana lompatan berikutnya dan berapa petak yang masih tersisa; ketuk petak yang disorot untuk melangkah. Jika jatah «Saran» habis atau posisi sudah tidak bersolusi, akan muncul penjelasan; «Mulai ulang» memulai ulang permainan.'
+    ],
+    vi: [
+      'Hành trình của quân mã: mã đi theo hình chữ L (ngang 2 dọc 1 hoặc ngang 1 dọc 2), có thể nhảy qua các quân khác; xuất phát từ ô A1, mỗi bước phải nhảy tới một ô chưa đi qua, mỗi ô đi qua đúng một lần. Đi hết tất cả các ô là qua màn',
+      'Nếu không còn điểm đáp hợp lệ nào mà vẫn chưa đi hết bàn cờ thì thua (bế tắc). Chạm vào ô đã đi qua hoặc ô không theo nước mã chỉ hiện nhắc nhở chứ không trừ bước. Dễ: 5×5 gồm 25 ô, 5 lần gợi ý; Thường: 5×5, 2 lần gợi ý; Khó: 6×6 gồm 36 ô, 1 lần gợi ý',
+      '“Gợi ý” dùng ý tưởng Warnsdorff (ưu tiên đi tới ô có ít lối thoát tiếp theo nhất) kết hợp quay lui để tìm ra một lộ trình đi hết phần bàn cờ còn lại, cho bạn biết bước tiếp theo nhảy từ ô nào sang ô nào và sau đó còn bao nhiêu ô; chạm vào ô được tô sáng để đi. Khi hết lượt gợi ý hoặc thế cờ đã vô nghiệm sẽ có lời giải thích; “Chơi lại” bắt đầu lại'
+    ],
+    hi: [
+      'नाइट्स टूर: घोड़ा अंग्रेज़ी के L के आकार में चलता है (क्षैतिज 2 और ऊर्ध्वाधर 1, या क्षैतिज 1 और ऊर्ध्वाधर 2) और दूसरे मोहरों के ऊपर से कूद सकता है; शुरुआत A1 से होती है, हर कदम ऐसे खाने पर पड़ना चाहिए जिस पर पहले नहीं जा चुके हैं, और हर खाने पर ठीक एक बार जाना है। सभी खानों पर पहुँचने पर स्तर पूरा होता है।',
+      'सारे खाने तय करने से पहले ही कोई वैध चाल न बचे तो आप हार जाते हैं (फँस गए)। पहले से तय खाने पर या घोड़े की चाल से मेल न खाने वाले खाने पर टैप करने से केवल चेतावनी मिलती है, कोई चाल नहीं कटती। आसान: 5×5 का बोर्ड, कुल 25 खाने, 5 बार संकेत; सामान्य: 5×5, 2 बार संकेत; कठिन: 6×6 का बोर्ड, कुल 36 खाने, 1 बार संकेत।',
+      '“संकेत” Warnsdorff के तरीके (ऐसे खाने को प्राथमिकता जिससे आगे निकलने के विकल्प सबसे कम हैं) और बैकट्रैकिंग की मदद से बाकी पूरा बोर्ड तय करने वाला रास्ता ढूँढता है, और बताता है कि अगली बार किस खाने से किस खाने पर कूदना है तथा उसके बाद कितने खाने बाकी रहेंगे; हाइलाइट किए गए खाने पर टैप करके चलें। संकेत खत्म होने पर या स्थिति का कोई हल न होने पर स्पष्ट संदेश दिखाया जाता है; “पुनः आरंभ” से खेल दोबारा शुरू होता है।'
+    ],
+    ja: [
+      'ナイトツアー：ナイトは横 2 マス・縦 1 マス、または横 1 マス・縦 2 マスの動きができ、ほかの駒を飛び越えられます。スタート地点 A1 から出発し、一手ごとにまだ通っていないマスへ跳ぶ必要があります。それぞれのマスはちょうど一度だけ通ります。すべてのマスを通ればクリアです。',
+      'まだ盤面を踏破していないのに合法な移動先がなくなると失敗です（行き詰まり）。すでに通ったマスや、ナイトの動きにならないマスをタップしても、注意が表示されるだけで歩数は減りません。かんたん：5×5 の全 25 マス、ヒント 5 回。ふつう：5×5、ヒント 2 回。むずかしい：6×6 の全 36 マス、ヒント 1 回。',
+      '「ヒント」は、次に進めるマスが最も少ないマスを優先するというヴァルンスドルフの考え方にバックトラックを組み合わせ、残りすべてのマスを踏破できるルートを見つけます。そして次の一手がどのマスからどのマスへのジャンプか、その後に残るマスがいくつかを教えてくれます。ハイライトされたマスをタップすれば移動できます。ヒントの回数を使い切ったときや、局面がすでに解けないときは説明が表示されます。「やり直す」で最初からやり直せます。'
+    ],
+    ru: [
+      'Тур коня: конь ходит буквой Г (2 по горизонтали и 1 по вертикали или 1 по горизонтали и 2 по вертикали) и может перепрыгивать другие фигуры; старт — с поля A1, каждый ход должен вести на ещё не посещённую клетку, и каждая клетка проходится ровно один раз. Пройдите все клетки — уровень пройден',
+      'Если легальных ходов нет, а доска ещё не пройдена — поражение (тупик). Нажатие на уже посещённую клетку или на клетку не буквой Г только покажет подсказку и не отнимет ход. Лёгкий: 5×5, всего 25 клеток, 5 подсказок; обычный: 5×5, 2 подсказки; сложный: 6×6, всего 36 клеток, 1 подсказка',
+      '«Подсказка» использует правило Варнсдорфа (сначала идти на клетку с наименьшим числом дальнейших выходов) вместе с возвратом назад, находит маршрут, проходящий всю оставшуюся доску, и сообщает, с какой клетки на какую прыгнуть дальше и сколько клеток после этого останется; нажмите на подсвеченную клетку, чтобы сделать ход. Когда подсказки закончились или позиция не имеет решения, появится пояснение; «Заново» начинает заново'
     ]
   },
   'n_queens': {
@@ -55588,6 +56633,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'N राण्या: N×N बोर्डावर N राण्या अशा ठेवा की एकही एकाच ओळीत, स्तंभात किंवा तिरक्या रेषेत नसेल (कोणत्याही दोन राण्या एकाच ओळीत, स्तंभात किंवा तिरक्या रेषेत नसाव्यात). रिकाम्या खोलीवर टॅप करून राणी ठेवा, ठेवलेल्या राणीवर टॅप करून काढा; N परस्पर-हल्ला न करणाऱ्या राण्या ठेवल्या की स्तर पूर्ण',
       'टॅप केलेल्या जागेवर आधी ठेवलेल्या एखाद्या राणीचा हल्ला होत असेल तर कोणत्या राणीशी संघर्ष आहे ते दाखवले जाते आणि राणी ठेवली जात नाही. काठिण्य: सोपे 4×4 (2 उकली), 5 संकेत; मध्यम 6×6 (4 उकली), 2 संकेत; अवघड 8×8 (92 उकली), 1 संकेत. गुण = ठेवलेल्या राण्यांच्या संख्येचा वर्ग (पूर्ण फलक 16 / 36 / 64)',
       '"संकेत" आधी ठेवलेल्या राण्या स्थिर मानून, ओळीओळीने बॅकट्रॅकिंग करून सर्व N ओळी भरणारी उकल शोधतो: सर्वात लहान रिकाम्या ओळीत राणी कोणत्या स्तंभात ठेवायची ते सांगतो व ती खोली ठळक करतो (ठेवलेल्या राण्यांशी संघर्ष नाही आणि पुढे सर्व ओळी भरता येतात). सध्याची मांडणी उकल नसलेली असेल तर काही राण्या काढून पुन्हा प्रयत्न करण्याचा सल्ला देतो, आणि संकेत संपत नाही; संकेत संपले की सांगितले जाते. "पुन्हा सुरू करा" फलक रिकामा करते'
+    ],
+    id: [
+      'N-Ratu: tempatkan N ratu di papan N×N sehingga tidak ada yang sebaris, sekolom, atau searah diagonal (dua ratu mana pun tidak boleh berada di baris, kolom, atau garis diagonal yang sama). Ketuk petak kosong untuk menaruh ratu, dan ketuk ratu yang sudah terpasang untuk mengangkatnya; penuhi N ratu yang saling tidak menyerang untuk menang.',
+      'Jika petak yang diketuk akan diserang ratu yang sudah terpasang, akan muncul pemberitahuan ratu mana yang berselisih dengannya dan ratu tidak diletakkan. Tingkat kesulitan: Mudah 4×4 (2 solusi), jatah «Saran» 5 kali; Normal 6×6 (4 solusi), jatah «Saran» 2 kali; Sulit 8×8 (92 solusi), jatah «Saran» 1 kali. Skor = kuadrat jumlah ratu yang terpasang (papan penuh 16 / 36 / 64).',
+      '«Saran» memperlakukan ratu yang sudah terpasang sebagai syarat tetap, lalu memakai backtracking baris demi baris untuk mencari solusi yang bisa melengkapi seluruh N baris: ia memberi tahu di kolom mana ratu harus diletakkan pada baris kosong paling atas, dan menyorot petak itu (tidak berselisih dengan ratu yang sudah terpasang dan sisa barisnya masih bisa dilengkapi semua). Jika susunan saat ini sudah tidak bersolusi, ia menyarankan mengangkat beberapa ratu lalu mencoba lagi, tanpa mengurangi jatah «Saran»; jika «Saran» habis, akan ada pemberitahuan. «Mulai ulang» mengosongkan papan.'
+    ],
+    vi: [
+      'N-Hậu: Đặt N quân hậu trên bàn cờ N×N sao cho chúng không cùng hàng, không cùng cột và không cùng đường chéo (không có hai quân hậu nào nằm cùng hàng, cùng cột hoặc cùng đường chéo). Chạm ô trống để đặt hậu, chạm quân hậu đã đặt để lấy lại; đặt đủ N quân hậu không tấn công nhau là qua ải.',
+      'Nếu vị trí được chạm bị quân hậu đã đặt tấn công, trò chơi sẽ báo xung đột với quân hậu nào và không đặt quân. Độ khó: Dễ 4×4 (2 lời giải), 5 gợi ý; Thường 6×6 (4 lời giải), 2 gợi ý; Khó 8×8 (92 lời giải), 1 gợi ý. Điểm = bình phương số quân hậu đã đặt (kín bàn 16 / 36 / 64).',
+      '“Gợi ý” sẽ coi các quân hậu đã đặt là điều kiện cố định, dùng phương pháp quay lui theo từng hàng để tìm lời giải lấp đầy cả N hàng: cho biết nên đặt quân hậu vào cột nào của hàng trống nhỏ nhất và làm nổi bật ô đó (không xung đột với quân đã đặt và sau đó có thể lấp đầy mọi hàng). Nếu cách sắp xếp hiện tại đã vô nghiệm, trò chơi sẽ gợi ý lấy bớt vài quân rồi thử lại mà không trừ lượt gợi ý; khi hết lượt gợi ý sẽ có thông báo. “Chơi lại” xóa sạch bàn cờ.'
+    ],
+    hi: [
+      'N-रानियाँ: N×N बोर्ड पर N रानियाँ ऐसे रखें कि कोई भी दो एक ही पंक्ति, स्तंभ या तिरछी रेखा में न हों (किन्हीं भी दो रानियों को एक ही पंक्ति, एक ही स्तंभ या एक ही तिरछी रेखा में नहीं होना चाहिए)। खाली खाने पर टैप करके रानी रखें और रखी हुई रानी पर टैप करके उसे हटाएँ; N परस्पर हमला न करने वाली रानियाँ रखते ही स्तर पूरा हो जाता है।',
+      'अगर टैप किया गया स्थान पहले से रखी किसी रानी के हमले में आता है, तो बताया जाएगा कि किस रानी से टकराव है और वहाँ रानी नहीं रखी जाएगी। कठिनाई: आसान 4×4 (2 समाधान), 5 संकेत; सामान्य 6×6 (4 समाधान), 2 संकेत; कठिन 8×8 (92 समाधान), 1 संकेत। स्कोर = रखी गई रानियों की संख्या का वर्ग (पूरा बोर्ड 16 / 36 / 64)।',
+      '“संकेत” पहले से रखी रानियों को स्थिर मानकर पंक्ति-दर-पंक्ति बैकट्रैकिंग से ऐसा समाधान ढूँढ़ता है जो सभी N पंक्तियों को पूरा कर सके: यह बताता है कि सबसे पहली खाली पंक्ति में किस स्तंभ में रानी रखनी चाहिए और उस खाने को हाइलाइट करता है (जो पहले से रखी रानियों से नहीं टकराता और जिसके बाद सभी पंक्तियाँ पूरी हो सकती हैं)। अगर मौजूदा बैठक का कोई हल नहीं है, तो कुछ रानियाँ हटाकर फिर कोशिश करने की सलाह देगा और संकेत की संख्या नहीं घटाएगा; संकेत खत्म होने पर सूचित कर देगा। “पुनः आरंभ” बोर्ड खाली कर देता है।'
+    ],
+    ja: [
+      'N クイーン：N×N の盤面に N 個のクイーンを置き、どのクイーンも同じ行・同じ列・同じ斜め線上に来ないようにします（どの二つも同じ行、同じ列、同じ斜め線にあってはいけません）。空のマスをタップするとクイーンを置け、置いたクイーンをタップすると取り除けます。N 個のクイーンを互いに攻撃し合わないように置き切ればクリアです。',
+      'タップした位置がすでに置いたクイーンに攻撃される場合は、どのクイーンと衝突するかが表示され、駒は置かれません。難易度：かんたんは 4×4（解は 2 通り）でヒント 5 回、ふつうは 6×6（解は 4 通り）でヒント 2 回、むずかしいは 8×8（解は 92 通り）でヒント 1 回です。得点は置いたクイーンの数の二乗です（満盤で 16 / 36 / 64）。',
+      '「ヒント」はすでに置かれたクイーンを固定した条件として扱い、行ごとのバックトラックで N 行すべてを埋められる解を探します。そして、いちばん上の空いている行のどの列にクイーンを置けばよいかを教え、そのマスをハイライトします（すでに置かれたクイーンと衝突せず、その後に全行を埋められます）。現在の配置ですでに解がない場合は、いくつか取り除いてから試すように勧め、ヒント回数は消費しません。ヒントを使い切ったときはその旨が伝えられます。「やり直す」で盤面を空にします。'
+    ],
+    ru: [
+      'N ферзей: расставьте N ферзей на доске N×N так, чтобы они не делили строку, столбец или диагональ (никакие два ферзя не стоят в одной строке, одном столбце или на одной диагонали). Нажмите на пустую клетку, чтобы поставить ферзя, а на уже стоящего — чтобы убрать; расставьте N не бьющих друг друга ферзей — уровень пройден',
+      'Если выбранная клетка находится под боем уже стоящего ферзя, появится подсказка, с каким ферзём конфликт, и ферзь не встанет. Сложность: лёгкий — 4×4 (2 решения), 5 подсказок; обычный — 6×6 (4 решения), 2 подсказки; сложный — 8×8 (92 решения), 1 подсказка. Очки = квадрат числа поставленных ферзей (полная доска 16 / 36 / 64)',
+      '«Подсказка» считает уже поставленных ферзей фиксированными и построчным перебором с возвратом ищет решение, заполняющее все N строк: она говорит, в какой столбец поставить ферзя в пустой строке с наименьшим номером, и подсвечивает эту клетку (она не конфликтует с уже стоящими ферзями, и после неё можно заполнить все строки). Если текущая расстановка уже не имеет решения, подсказка предложит убрать нескольких ферзей и попробовать снова, причём не спишет попытку; когда подсказки закончатся, об этом сообщат. «Заново» очищает доску'
     ]
   },
   'monty_hall': {
@@ -55720,6 +56790,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'तीन दारांचा प्रश्न: प्रत्येक फेरीत 3 दारे असतात, त्यामागे यादृच्छिकपणे 1 मोटार आणि 2 शेळ्या लपलेल्या असतात. तुम्ही आधी एक दार निवडता; मोटार कुठे आहे हे माहीत असलेला सूत्रधार नेहमी दुसरे, शेळी असलेले दार उघडतो (तुमचे निवडलेले दार किंवा मोटारीचे दार उघडत नाही). त्यानंतर तुम्हाला ठरवायचे आहे: मूळ दार ठेवायचे की उरलेल्या उघड न झालेल्या दारावर जायचे',
       'उलगडल्यावर या फेरीतील जिंकले-हरले नोंदवले जाते (दार बदलायचे की ठेवायचे हे तुमच्या बटणावर ठरते), एकूण 10 / 12 / 18 फेऱ्या (सोपे / मध्यम / अवघड), 5 / 8 / 12 फेऱ्या जिंकल्या की स्तर पूर्ण; प्रत्येक फेरीनंतर "पुढची फेरी" वर टॅप करून पुढे जा, शेवटच्या फेरीच्या उलगड्यानंतर आपोआप हिशोब होतो. गुण = जिंकलेल्या फेऱ्या × 10',
       'दार बदलणे अधिक फायद्याचे का? पहिल्यांदा मोटार निवडण्याची संभाव्यता 1/3, शेळी 2/3; जर आधी शेळी निवडली, तर सूत्रधाराला दुसरे शेळीचे दारच उघडावे लागते, आणि उरलेल्या दारामागे मोटार नक्कीच असते. त्यामुळे दार बदलल्यास जिंकण्याची संभाव्यता 2/3, मूळ दार ठेवल्यास फक्त 1/3. "संकेत" टप्प्याटप्प्याने ही संभाव्यता समजावून सांगतो व दार बदलण्याचा सल्ला देतो, प्रत्येक काठिण्य पातळीवर 4 / 2 / 1 संकेत; "पुन्हा सुरू करा" निकाल पुसून पुन्हा सुरू करते. प्रत्येक फेरी स्वतंत्र व यादृच्छिक, अल्पकाळात नशीब चढ-उतार होऊ शकते'
+    ],
+    id: [
+      'Masalah Monty Hall: setiap ronde ada 3 pintu, dan di belakangnya secara acak tersembunyi 1 mobil serta 2 kambing. Kamu memilih satu pintu lebih dulu; host yang tahu letak mobil pasti membuka pintu lain yang di belakangnya ada kambing (ia tidak akan membuka pintumu atau pintu mobil). Setelah itu kamu harus memutuskan: tetap di pintumu, atau pindah ke pintu lain yang masih tertutup.',
+      'Setelah pintu dibuka, hasil menang-kalah ronde itu dicatat (pindah atau tetap ditentukan oleh tombol yang kamu ketuk). Permainan berlangsung 10 / 12 / 18 ronde (Mudah / Normal / Sulit), dan kamu menang jika berhasil memenangkan 5 / 8 / 12 ronde; setiap ronde selesai, ketuk «Ronde berikutnya» untuk lanjut, dan setelah ronde terakhir dibuka skor dihitung otomatis. Skor = jumlah kemenangan × 10.',
+      'Mengapa pindah pintu lebih baik? Peluang memilih mobil pada pilihan pertama adalah 1/3, sedangkan kambing 2/3; jika pilihan awalmu kambing, host hanya bisa membuka pintu kambing yang lain, sehingga pintu yang tersisa pasti berisi mobil. Jadi peluang menang dengan pindah 2/3, sedangkan bertahan hanya 1/3. «Saran» menjelaskan peluang ini tahap demi tahap dan menyarankan untuk pindah; setiap tingkat kesulitan menyediakan jatah «Saran» 4 / 2 / 1 kali; «Mulai ulang» mengosongkan rekor dan memulai dari awal. Setiap ronde acak dan independen, sehingga keberuntungan jangka pendek bisa naik-turun.'
+    ],
+    vi: [
+      'Bài toán Monty Hall: Mỗi vòng có 3 cánh cửa, phía sau ngẫu nhiên giấu 1 chiếc ô tô và 2 con dê. Bạn chọn một cánh cửa trước; người dẫn chương trình biết vị trí ô tô chắc chắn sẽ mở một cánh cửa khác phía sau là dê (không mở cửa bạn chọn hoặc cửa có ô tô). Sau đó bạn phải quyết định: giữ nguyên cửa ban đầu, hay đổi sang cánh cửa còn lại chưa mở.',
+      'Sau khi lật mở sẽ ghi nhận thắng thua của vòng này (đổi cửa hay giữ nguyên do bạn bấm nút quyết định), tổng cộng 10 / 12 / 18 vòng (Dễ / Thường / Khó), thắng đủ 5 / 8 / 12 vòng là qua ải; kết thúc mỗi vòng bấm “Vòng tiếp theo” để tiếp tục, vòng cuối lật mở xong sẽ tự động tính kết quả. Điểm = số trận thắng × 10.',
+      'Vì sao đổi cửa lại tốt hơn? Xác suất chọn trúng ô tô ở lần đầu là 1/3, chọn trúng dê là 2/3; nếu ban đầu chọn dê, người dẫn chương trình chỉ có thể mở cánh cửa dê còn lại, nên cửa còn lại chắc chắn là ô tô. Do đó tỉ lệ thắng khi đổi cửa là 2/3, còn kiên trì giữ cửa chỉ có 1/3. “Gợi ý” sẽ giảng giải xác suất này theo từng giai đoạn và khuyên bạn đổi cửa, mỗi độ khó có 4 / 2 / 1 lượt gợi ý; “Chơi lại” xóa sạch thành tích để bắt đầu lại. Mỗi vòng ngẫu nhiên độc lập, may mắn ngắn hạn có thể lên xuống thất thường.'
+    ],
+    hi: [
+      'मॉन्टी हॉल समस्या: हर दौर में 3 दरवाज़े होते हैं, जिनके पीछे बेतरतीब ढंग से 1 कार और 2 बकरियाँ छिपी होती हैं। पहले आप एक दरवाज़ा चुनते हैं; कार की जगह जानने वाला मेज़बान हमेशा कोई दूसरा ऐसा दरवाज़ा खोलता है जिसके पीछे बकरी हो (वह न आपका चुना हुआ दरवाज़ा खोलता है, न कार वाला)। इसके बाद आपको तय करना है: अपना दरवाज़ा बनाए रखें, या बचे हुए बंद दरवाज़े पर स्विच करें।',
+      'दरवाज़ा खुलने पर इस दौर की जीत या हार दर्ज होती है (स्विच करना या बने रहना आपके बटन दबाने से तय होता है)। कुल 10 / 12 / 18 दौर खेलने होते हैं (आसान / सामान्य / कठिन), और 5 / 8 / 12 दौर जीतने पर स्तर पूरा होता है। हर दौर के बाद “अगला दौर” दबाकर आगे बढ़ें; आखिरी दौर खुलने के बाद स्कोर अपने-आप जुड़ जाता है। स्कोर = जीत × 10।',
+      'स्विच करना बेहतर क्यों है? पहली बार में कार चुनने की प्रायिकता 1/3 और बकरी चुनने की 2/3 होती है; अगर आपने पहले बकरी चुनी, तो मेज़बान के पास दूसरी बकरी वाला दरवाज़ा खोलने के अलावा कोई विकल्प नहीं होता, इसलिए बचा हुआ दरवाज़ा ज़रूर कार वाला होता है। इस तरह स्विच करने पर जीत की संभावना 2/3 और टिके रहने पर सिर्फ़ 1/3 रहती है। “संकेत” चरण-दर-चरण यही प्रायिकता समझाता है और स्विच करने की सलाह देता है; हर कठिनाई में क्रमशः 4 / 2 / 1 संकेत हैं। “पुनः आरंभ” आँकड़े मिटाकर खेल फिर से शुरू करता है। हर दौर अलग और स्वतंत्र होता है, इसलिए कम समय में भाग्य घटता-बढ़ता रह सकता है।'
+    ],
+    ja: [
+      'モンティ・ホール問題：各ラウンドには 3 つのドアがあり、その向こうに 1 台の車と 2 匹のヤギがランダムに隠されています。あなたはまずドアを一つ選びます。車の位置を知っている司会者は必ず、ヤギがいる別のドアを開けます（あなたが選んだドアや車のドアは開けません）。その後、最初のドアのままにするか、残った開いていないドアに乗り換えるかを決めます。',
+      '答え合わせの後、そのラウンドの勝ち負けが記録されます（乗り換えるか維持するかはボタンを押して決めます）。全部で 10 / 12 / 18 ラウンド（かんたん / ふつう / むずかしい）行い、5 / 8 / 12 勝すればクリアです。各ラウンドの終わりに「次のラウンド」を押して進み、最終ラウンドの答え合わせの後に自動で精算されます。得点は勝った回数 × 10 です。',
+      'なぜ乗り換えた方が得なのでしょうか。最初の選択で車を当てる確率は 1/3、ヤギは 2/3 です。もし最初にヤギを選んでいれば、司会者はもう一方のヤギのドアしか開けられないので、残ったドアは必ず車になります。したがって乗り換えた場合の勝率は 2/3、そのままにした場合は 1/3 にすぎません。「ヒント」は段階に応じてこの確率を説明し、乗り換えを勧めます。ヒント回数は難易度ごとに 4 / 2 / 1 回です。「やり直す」で成績を消して最初からやり直せます。各ラウンドは独立したランダムなので、短期的には運の波があります。'
+    ],
+    ru: [
+      'Задача с тремя дверями: в каждом раунде есть 3 двери, за которыми случайно спрятаны 1 автомобиль и 2 козы. Вы сначала выбираете дверь; ведущий, знающий, где автомобиль, обязательно открывает другую дверь, за которой коза (он не открывает ни вашу дверь, ни дверь с автомобилем). Затем вам нужно решить: оставить свою дверь или перейти к оставшейся закрытой двери',
+      'После открытия фиксируется победа или поражение в раунде (менять дверь или оставить свою — решаете вы нажатием кнопки), всего проводится 10 / 12 / 18 раундов (лёгкий / обычный / сложный), для прохождения нужно выиграть 5 / 8 / 12 раундов; после каждого раунда нажимайте «Следующий раунд», чтобы продолжить, а после открытия последнего раунда итог подводится автоматически. Очки = число побед × 10',
+      'Почему лучше сменить дверь? При первом выборе вероятность выбрать автомобиль — 1/3, козу — 2/3; если вы выбрали козу, ведущий вынужден открыть другую дверь с козой, и за оставшейся дверью обязательно автомобиль. Поэтому при смене двери выигрыш — 2/3, а при упорстве на своей — только 1/3. «Подсказка» поэтапно объясняет эту вероятность и советует сменить дверь; на каждой сложности есть 4 / 2 / 1 подсказка; «Заново» сбрасывает статистику и начинает сначала. Каждый раунд случаен и независим, так что на короткой дистанции удача может колебаться'
     ]
   },
   'knights_knaves': {
@@ -55852,6 +56947,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'बेटावरील प्रत्येक रहिवासी एकतर नेहमी सत्य बोलणारा सरदार (नाइट) आहे किंवा नेहमी खोटे बोलणारा धूर्त (नॅव्ह). प्रत्येकजण एकमेकांच्या ओळखीबद्दल एक वाक्य बोलतो (उदा. "B सरदार आहे", "मी आणि C एकाच प्रकारचे नाही"). सरदाराचे वाक्य खरे, धूर्ताचे वाक्य खोटे असलेच पाहिजे — सर्व विधाने वाचून प्रत्येकाची ओळख एकमेवाद्वितीयपणे ठरवता येते',
       'प्रत्येक रहिवाशाला "सरदार" किंवा "धूर्त" निवडून "सादर करा" वर टॅप करा: सर्व बरोबर असल्यास स्तर पूर्ण; चुकीचे उत्तर दुरुस्त करून पुन्हा सादर करता येते, कितीही वेळा. प्रत्येक चुकीच्या सादरीकरणामागे किंवा प्रत्येक संकेत वापरामागे अंतिम गुणातून 15 गुण कमी होतात (किमान 20 गुण). काठिण्य पातळी प्रश्न ठरवते: सोपे 3 व्यक्ती 3 वाक्ये, 3 संकेत; मध्यम 4 व्यक्ती 4 वाक्ये, 2 संकेत; अवघड 5 व्यक्ती 6 वाक्ये, 1 संकेत, प्रत्येक प्रश्नाला एकच उकल असल्याची हमी',
       '"संकेत" तुम्ही अजून बरोबर ठरवले नाहीत आणि आधी संकेत न दिलेल्या एखाद्या व्यक्तीचे नाव घेतो, आणि तो सरदार आहे की धूर्त हे थेट सांगतो — प्रत्येक वापरात एक संकेत खर्च होतो; सर्वांना बरोबर ठरवले असेल तर संकेत थेट सादर करण्याची आठवण करून देतो. "पुन्हा सुरू करा" वर टॅप केल्यास नवीन यादृच्छिक प्रश्न येतो व उत्तरे पुसली जातात. लक्षात ठेवा: धूर्ताच्या वाक्यावर शब्दशः विश्वास ठेवू नका — प्रत्येकाचे "हे असे बोलेल" हे अट मानून विरोधाभास वगळणे हेच उकलण्याचे कौशल्य'
+    ],
+    id: [
+      'Setiap penduduk di pulau itu entah ksatria yang selalu berkata jujur atau penjahat yang selalu berdusta; masing-masing mengucapkan satu kalimat tentang identitas orang lain (misalnya «B adalah ksatria» atau «Aku dan C bukan orang yang sejenis»). Ucapan ksatria harus benar dan ucapan penjahat harus salah—setelah membaca semua pernyataan, identitas setiap orang bisa ditentukan secara unik.',
+      'Setelah memilih «Ksatria» atau «Penjahat» untuk setiap penduduk, ketuk «Kirim»: jika semua benar, kamu menang; jawaban yang salah boleh diperbaiki lalu dikirim ulang tanpa batas. Setiap pengiriman yang salah atau setiap pemakaian «Saran» mengurangi skor akhir 15 poin (minimal 20 poin). Tingkat kesulitan menentukan soal: Mudah 3 orang 3 pernyataan, jatah «Saran» 3 kali; Normal 4 orang 4 pernyataan, jatah «Saran» 2 kali; Sulit 5 orang 6 pernyataan, jatah «Saran» 1 kali, dan setiap soal dijamin punya solusi tunggal.',
+      '«Saran» akan menunjuk satu orang yang belum kamu nilai dengan benar dan belum pernah diberi «Saran», lalu langsung memberi tahu apakah ia ksatria atau penjahat—setiap pemakaian menghabiskan satu jatah «Saran»; jika semua orang sudah dinilai benar, «Saran» akan mengingatkanmu untuk langsung mengirim. Mengetuk «Mulai ulang» akan menggantinya dengan soal acak yang baru dan mengosongkan jawaban. Perhatikan: ucapan penjahat tidak boleh dipercaya secara harfiah—menganggap «orang ini akan berkata begitu» sebagai syarat untuk menyingkirkan pertentangan adalah kunci pemecahannya.'
+    ],
+    vi: [
+      'Mỗi cư dân trên đảo hoặc là hiệp sĩ luôn nói thật, hoặc là kẻ nói dối luôn nói dối; mỗi người nói một câu về thân phận của nhau (chẳng hạn “B là hiệp sĩ”, “tôi và C không cùng một loại người”). Lời của hiệp sĩ bắt buộc phải đúng, lời của kẻ nói dối bắt buộc phải sai — đọc hết toàn bộ lời khai là có thể xác định duy nhất thân phận của từng người.',
+      'Chọn “Hiệp sĩ” hoặc “Kẻ nói dối” cho từng cư dân rồi bấm “Nộp”: phán đúng tất cả là qua ải; trả lời sai có thể sửa rồi nộp lại, không giới hạn số lần. Mỗi lần nộp sai hoặc mỗi lần dùng gợi ý, điểm cuối cùng đều giảm 15 điểm (thấp nhất 20 điểm). Độ khó quyết định đề bài: Dễ 3 người 3 câu, 3 gợi ý; Thường 4 người 4 câu, 2 gợi ý; Khó 5 người 6 câu, 1 gợi ý, mỗi đề đều đảm bảo lời giải duy nhất.',
+      '“Gợi ý” sẽ chỉ đích danh một người bạn chưa phán đúng và cũng chưa từng được gợi ý, nói thẳng cho bạn biết người đó là hiệp sĩ hay kẻ nói dối — mỗi lần dùng tiêu tốn một lượt gợi ý; nếu đã phán đúng tất cả mọi người, gợi ý sẽ nhắc bạn nộp ngay. Bấm “Chơi lại” sẽ đổi sang một đề ngẫu nhiên mới và xóa sạch câu trả lời. Lưu ý: lời của kẻ nói dối không thể tin theo mặt chữ — coi “mỗi người sẽ nói như vậy” là điều kiện để loại trừ mâu thuẫn chính là bí quyết giải đố.'
+    ],
+    hi: [
+      'द्वीप का हर निवासी या तो सदा सच बोलने वाला शूरवीर है, या सदा झूठ बोलने वाला धूर्त; हर कोई एक-दूसरे की पहचान के बारे में एक वाक्य कहता है (जैसे “B शूरवीर है”, “मैं और C एक ही तरह के नहीं हैं”)। शूरवीर का कथन सच होना चाहिए और धूर्त का झूठ — सारे कथन पढ़कर आप हर व्यक्ति की पहचान अद्वितीय रूप से तय कर सकते हैं।',
+      'हर निवासी के लिए “शूरवीर” या “धूर्त” चुनकर “जमा करें” दबाएँ: सभी सही हुए तो स्तर पूरा; गलत जवाब बदलकर दोबारा जमा कर सकते हैं, कोई सीमा नहीं। हर गलत जमा या हर संकेत के इस्तेमाल पर अंतिम स्कोर 15 अंक घट जाता है (न्यूनतम 20 अंक)। कठिनाई पहेली तय करती है: आसान में 3 लोग, 3 कथन, 3 संकेत; सामान्य में 4 लोग, 4 कथन, 2 संकेत; कठिन में 5 लोग, 6 कथन, 1 संकेत — हर पहेली का हल अद्वितीय होता है।',
+      '“संकेत” ऐसे व्यक्ति का नाम बताता है जिसे आपने अभी तक सही नहीं पहचाना और जिसके बारे में पहले संकेत नहीं मिला, और सीधे बता देता है कि वह शूरवीर है या धूर्त — हर बार एक संकेत खर्च होता है; अगर सभी को सही पहचान लिया है, तो संकेत आपको सीधे जमा करने की याद दिलाएगा। “पुनः आरंभ” दबाने पर एक नई यादृच्छिक पहेली आती है और जवाब मिट जाते हैं। ध्यान दें: धूर्त की बातों को शब्दशः न मानें — हर व्यक्ति के “ऐसा कहेगा” को शर्त मानकर विरोधाभास हटाना ही हल का तरीका है।'
+    ],
+    ja: [
+      '島の住民は一人残らず、いつも真実を言う騎士か、いつも嘘をつく無頼のどちらかです。それぞれが互いの身分について一言ずつ述べます（例：「B は騎士」「私と C は同じ種類ではない」）。騎士の発言は必ず真、無頼の発言は必ず偽——すべての発言を読み終えれば、全員の身分がただ一通りに決まります。',
+      '住民ごとに「騎士」か「無頼」を選んで「提出」を押します。全員正解ならクリア。間違えても直して再提出でき、回数に上限はありません。誤答を提出するたび、またはヒントを一つ使うたびに、最終得点が 15 点減ります（最低 20 点）。難易度で出題が決まります：簡単は 3 人 3 発言・ヒント 3 回、普通は 4 人 4 発言・ヒント 2 回、難しいは 5 人 6 発言・ヒント 1 回で、どの問題も解がただ一つに定まることが保証されています。',
+      '「ヒント」は、まだ正しく判定できておらず、まだヒントで指名されていない人を一人選び、その人が騎士か無頼かを直接教えてくれます——使うたびにヒントを一つ消費します。全員を正しく判定し終えていれば、ヒントはそのまま提出するよう教えてくれます。「リスタート」を押すと新しいランダムな問題に替わり、回答は消去されます。注意：無頼の発言は文字どおりには信じられません。一人ひとりの「こう言うはず」を条件にして矛盾を消していくのが、解くコツです。'
+    ],
+    ru: [
+      'Каждый житель острова — либо рыцарь, который всегда говорит правду, либо лжец, который всегда лжёт; каждый произносит одну фразу о том, кто есть кто (например, «B — рыцарь», «Мы с C — не одного типа»). Слова рыцарей должны быть истинными, слова лжецов — ложными: прочитав все высказывания, можно однозначно определить, кто есть кто.',
+      'Назначьте каждому жителю «рыцаря» или «лжеца» и нажмите «Отправить»: если все угаданы верно, уровень пройден; ошибочный ответ можно исправить и отправить снова — число попыток не ограничено. За каждую неверную отправку или использование подсказки итоговый счёт уменьшается на 15 баллов (минимум 20 баллов). Сложность определяет задачу: лёгкая — 3 человека и 3 высказывания, 3 подсказки; обычная — 4 человека и 4 высказывания, 2 подсказки; сложная — 5 человек и 6 высказываний, 1 подсказка. В каждой задаче гарантировано единственное решение.',
+      '«Подсказка» назовёт одного человека, которого вы ещё не определили верно и о котором ещё не было подсказок, и прямо скажет, рыцарь он или лжец, — каждое использование расходует одну подсказку; если все определены верно, подсказка напомнит, что можно сразу отправить ответ. Нажатие «Заново» даёт новую случайную задачу и очищает ответы. Обратите внимание: словам лжеца нельзя верить буквально — секрет решения в том, чтобы воспринимать слова каждого как условие «он мог бы сказать такое» и отсекать противоречия.'
     ]
   },
   'wythoff': {
@@ -55984,6 +57104,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'विथॉफचा खेळ: दोन रासांत सुरुवातीला काही दगड (सोपे 5 व 8, मध्यम 9 व 14, अवघड 13 व 21). पाळी असलेल्याला A रासेतून कितीही धन दगड, किंवा B रासेतून कितीही धन दगड, किंवा दोन्ही रासांतून समान दगड घ्यावे लागतात; एका चालीत शेवटचा दगड (किंवा दोन्ही रासा) संपवणारा जिंकतो',
       'नियंत्रणे: आधी "A रास", "B रास", "दोन्ही रास" यापैकी एक निवडा, मग − / + ने घ्यायची संख्या ठरवा, आणि "घ्या" दाबून पुष्टी करा; त्यानंतर संगणक प्रत्युत्तर देतो. दगड संपले की लगेच हिशोब: तुम्ही संपवले → स्तर पूर्ण (100 गुण); संगणकाने संपवले → तुम्ही ही फेरी हरलात, गुण = या फेरीत तुम्ही घेतलेल्या दगडांची संख्या. "पुन्हा सुरू करा" नव्याने सुरू करते',
       'अवघड संगणक जिंकणे कठीण का? दोन रासांतील फरक d असताना, लहान रास बरोबर ⌊d×φ⌋ (φ≈1.618) इतकी असलेली स्थिती हार निश्चित असलेली (P-स्थिती) असते, उदा. (1,2), (3,5), (8,13), (12,20); इतर कोणत्याही स्थितीतून एका पावलात P-स्थितीत जाता येते, आणि P-स्थितीतून केलेल्या कोणत्याही चालीने पुन्हा जिंकण्याजोग्या स्थितीत परत येते. अवघड संगणक प्रत्येक पावलात स्थिती P-स्थितीत परत आणतो; त्याला जिंकायचे असेल तर तुम्हीही प्रत्येक पावलात स्थिती P-स्थितीत परत आणली पाहिजे. "संकेत" जिंकण्याची चाल देऊन हे सूत्र समजावून सांगतो; सध्याची स्थिती आधीच P-स्थिती असेल तर जिंकण्याची चाल नाही असे सांगतो. संकेत संख्या: सोपे 3, मध्यम 2, अवघड 1.'
+    ],
+    id: [
+      'Permainan Wythoff: dua tumpukan batu masing-masing awalnya berisi sejumlah batu (Mudah 5 dan 8, Normal 9 dan 14, Sulit 13 dan 21). Pemain yang mendapat giliran harus mengambil sejumlah batu positif berapa pun dari tumpukan A, atau dari tumpukan B, atau mengambil jumlah yang sama dari kedua tumpukan sekaligus; siapa yang dalam satu langkah mengambil batu terakhir (atau menghabiskan kedua tumpukan) dialah pemenangnya.',
+      'Kontrol: pertama ketuk salah satu dari «Tumpukan A», «Tumpukan B», atau «Keduanya», lalu atur jumlah yang akan diambil dengan − / +, dan tekan «Ambil» untuk konfirmasi; komputer kemudian membalas. Begitu batu habis, skor langsung dihitung: jika kamu yang menghabiskannya → kamu menang (100 poin); jika komputer yang menghabiskannya → kamu kalah di babak ini, dan skormu adalah jumlah batu yang kamu ambil di babak ini. «Mulai ulang» memulai permainan baru.',
+      'Mengapa komputer tingkat Sulit sangat sukar dikalahkan? Ketika kedua tumpukan berselisih d, posisi dengan tumpukan yang lebih kecil tepat ⌊d×φ⌋ (φ≈1.618) adalah posisi kalah (posisi-P), misalnya (1,2), (3,5), (8,13), (12,20); dari posisi lain selalu ada satu langkah untuk mencapai posisi-P, sedangkan dari posisi-P langkah apa pun akan kembali ke posisi yang bisa dimenangkan. Komputer Sulit selalu mengembalikan posisi ke P di setiap langkah; untuk mengalahkannya, setiap langkahmu juga harus mengembalikan posisi ke P. «Saran» akan memberikan langkah kemenangan dan menjelaskan rumus ini; jika posisi saat ini sudah P, ia menjelaskan bahwa tidak ada langkah yang pasti menang. Jumlah «Saran»: Mudah 3, Normal 2, Sulit 1.'
+    ],
+    vi: [
+      'Trò chơi Wythoff: Hai đống sỏi ban đầu lần lượt có một số viên (Dễ 5 và 8, Thường 9 và 14, Khó 13 và 21). Người đến lượt bắt buộc phải lấy một số dương bất kỳ viên từ đống A, hoặc lấy một số dương bất kỳ viên từ đống B, hoặc lấy cùng số viên từ cả hai đống; người lấy đi viên cuối cùng (hoặc lấy sạch cả hai đống) trong một nước sẽ giành chiến thắng.',
+      'Thao tác: Trước tiên chạm chọn một trong “Đống A”, “Đống B”, “Cả hai đống”, rồi dùng − / + chỉnh số lượng muốn lấy, bấm “Lấy đi” để xác nhận; sau đó máy tính sẽ đi nước đáp trả. Lấy sạch sỏi là tính kết quả ngay: bạn lấy sạch → qua ải (100 điểm); máy tính lấy sạch → bạn thua ván này, điểm số là số viên sỏi bạn đã lấy trong ván này. “Chơi lại” bắt đầu ván mới.',
+      'Vì sao máy tính ở mức Khó lại khó thắng đến vậy? Khi hai đống chênh nhau d, thế cờ mà đống nhỏ hơn đúng bằng ⌊d×φ⌋ (φ≈1.618) là thế thua (vị trí P), ví dụ (1,2), (3,5), (8,13), (12,20); từ thế cờ khác luôn có thể đi một bước tới vị trí P, còn từ vị trí P đi bất kỳ nước nào cũng quay lại thế có thể thắng. Máy tính mức Khó mỗi nước đều trả thế cờ về vị trí P; muốn thắng nó, mỗi nước đi của bạn cũng phải trả thế cờ về vị trí P. “Gợi ý” sẽ đưa ra nước đi quyết thắng và giải thích công thức này; nếu hiện tại đã là vị trí P thì sẽ nói rõ là không có nước đi quyết thắng. Số lượt gợi ý: Dễ 3, Thường 2, Khó 1.'
+    ],
+    hi: [
+      'विथॉफ का खेल: दो ढेरों में शुरू में कुछ पत्थर होते हैं (आसान 5 और 8, सामान्य 9 और 14, कठिन 13 और 21)। जिसकी बारी है उसे या तो ढेर A से कोई भी धनात्मक संख्या में पत्थर लेने हैं, या ढेर B से, या दोनों ढेरों से बराबर संख्या में एक साथ लेने हैं; आखिरी पत्थर उठाने वाला (या दोनों ढेर खाली करने वाला) जीतता है।',
+      'नियंत्रण: पहले “ढेर A”, “ढेर B” या “दोनों ढेर” में से एक चुनें, फिर − / + से लेने की संख्या तय करें और “लें” दबाकर पुष्टि करें; इसके बाद कंप्यूटर अपनी चाल चलता है। पत्थर खत्म होते ही हिसाब लग जाता है: आपने खत्म किया → स्तर पूरा (100 अंक); कंप्यूटर ने खत्म किया → आप यह दौर हार गए, और स्कोर उतना ही जितने पत्थर आपने इस दौर में लिए। “पुनः आरंभ” खेल फिर से शुरू करता है।',
+      'कठिन कंप्यूटर को हराना इतना मुश्किल क्यों है? जब दोनों ढेरों का अंतर d हो और छोटा ढेर ठीक ⌊d×φ⌋ (φ≈1.618) हो, तो वह स्थिति हार की स्थिति (P-स्थिति) होती है, जैसे (1,2), (3,5), (8,13), (12,20); किसी भी अन्य स्थिति से एक ही चाल में P-स्थिति पर पहुँचा जा सकता है, जबकि P-स्थिति से कोई भी चाल खेलने पर स्थिति फिर से जीतने योग्य हो जाती है। कठिन कंप्यूटर हर चाल में स्थिति को P-स्थिति पर लौटा देता है; उसे हराने के लिए आपको भी हर चाल में स्थिति P-स्थिति पर लौटानी होगी। “संकेत” जीतने वाली चाल बताता है और यह सूत्र समझाता है; अगर स्थिति पहले से P-स्थिति है, तो बताता है कि कोई जीतने वाली चाल नहीं है। संकेतों की संख्या: आसान 3, सामान्य 2, कठिन 1।'
+    ],
+    ja: [
+      'ウィソフのゲーム：二つの山の石は最初それぞれ何個かあり（簡単は 5 と 8、普通は 9 と 14、難しいは 13 と 21）、手番の人は A の山から好きな正の個数だけ取るか、B の山から好きな正の個数だけ取るか、両方の山から同じ個数ずつ取らなければなりません。最後の一個を取った（または両方の山を空にした）人の勝ちです。',
+      '操作：まず「山 A」「山 B」「両方」のどれかを選び、次に − / ＋ で取る数を調整して「取る」で確定します。その後、コンピュータが応手します。石がなくなった時点で即精算：あなたが空にした → クリア（100 点）、コンピュータが空にした → あなたのこの局は負けで、得点はこの局であなたが取った石の数です。「リスタート」で新しい局を始めます。',
+      '難しいコンピュータにはなぜ勝ちにくいのでしょう？二つの山の差が d のとき、小さいほうがちょうど ⌊d×φ⌋（φ≈1.618）になる局面は必敗の形（P 位置）です。例：(1,2)、(3,5)、(8,13)、(12,20)。それ以外の局面からは必ず一手で P 位置へ行けますが、P 位置からはどんな手を指しても勝てる局面に戻ってしまいます。難しいコンピュータは毎手、局面を P 位置に戻してきます。勝つには、あなたも毎手、局面を P 位置に戻す必要があります。「ヒント」は勝つための一手を示し、この公式を説明します。すでに P 位置のときは、必勝手がないことを伝えます。ヒント回数：簡単 3、普通 2、難しい 1。'
+    ],
+    ru: [
+      'Игра Уитофа: в начале в двух кучах лежит некоторое число камней (лёгкая — 5 и 8, обычная — 9 и 14, сложная — 13 и 21). В свой ход игрок должен взять любое положительное число камней из кучи A, или любое положительное число из кучи B, или одинаковое число камней из обеих куч; победитель тот, кто заберёт последний камень (или опустошит обе кучи).',
+      'Управление: сначала выберите «Куча A», «Куча B» или «Обе кучи», затем кнопками − / + задайте количество и нажмите «Взять» для подтверждения; после этого ходит компьютер. Как только камни заканчиваются, сразу подводится итог: вы опустошили кучи → уровень пройден (100 баллов); компьютер опустошил → вы проигрываете эту партию, а счёт равен числу камней, взятых вами за партию. «Заново» начинает игру сначала.',
+      'Почему со сложным компьютером так трудно выиграть? Когда кучи различаются на d, позиция, где меньшая куча в точности равна ⌊d×φ⌋ (φ≈1.618), является проигрышной (P-позицией), например (1,2), (3,5), (8,13), (12,20); из любой другой позиции всегда можно одним ходом перейти в P-позицию, а из P-позиции любой ход возвращает в выигрышную. Сложный компьютер каждым ходом возвращает позицию в P; чтобы обыграть его, вы тоже должны каждым ходом возвращать её в P. «Подсказка» покажет выигрышный ход и объяснит эту формулу; если позиция уже P, она сообщит, что выигрышного хода нет. Подсказки: лёгкая — 3, обычная — 2, сложная — 1.'
     ]
   },
   'euclid': {
@@ -56116,6 +57261,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'युक्लिडचा खेळ: सुरुवातीच्या दोन संख्या (7,2) सोपे, (12,5) मध्यम, (18,5) अवघड. प्रत्येक पावलात फक्त मोठ्या संख्येतून लहान संख्येच्या कितीही धन पटी वजा करता येतात (1 पट, 2 पट…… जोपर्यंत निकाल ऋण येत नाही); त्यातील एक संख्या 0 झाली की ते पाऊल चालणारा लगेच जिंकतो',
       'नियंत्रणे: स्क्रीनवर सध्याच्या सर्व वैध पटींची बटणे दिसतात (उदा. "1 पट वजा करा", "2 पट वजा करा"); एका बटणावर टॅप केले की एक पाऊल पूर्ण, त्यानंतर संगणक प्रत्युत्तर देतो. संख्या 0 झाली की हिशोब: तुम्ही 0 केले → स्तर पूर्ण (100 गुण); संगणकाने 0 केले → तुम्ही ही फेरी हरलात, गुण = या फेरीत तुम्ही चाललेली पावले × 10. "पुन्हा सुरू करा" नव्याने सुरू करते',
       'सुवर्ण गुणोत्तराशी याचा संबंध का? दोन संख्या समान नसताना आणि मोठी / लहान < φ (φ≈1.618) असताना ती हार निश्चित असलेली स्थिती असते: तेव्हा फक्त 1 पटच वजा करता येते, आणि त्याने जिंकण्याचे स्थान प्रतिस्पर्ध्याकडे जाते; मोठी / लहान ≥ φ असेल तर एखादी पट वजा करून स्थिती पुन्हा हार निश्चित असलेल्या स्थितीत आणता येते. अवघड संगणक प्रत्येक पावलात हेच करतो; "संकेत" वजा करायची पट सांगतो व गुणोत्तराची अट समजावून सांगतो; मोठी संख्या लहान संख्येची नेमकी पटी असेल तर संकेत थेट 0 पर्यंत वजा करून जिंकण्याची आठवण करून देतो. संकेत संख्या: सोपे 3, मध्यम 2, अवघड 1.'
+    ],
+    id: [
+      'Permainan Euclid: dua bilangan awalnya (7,2) untuk Mudah, (12,5) untuk Normal, (18,5) untuk Sulit. Setiap langkah hanya boleh mengurangkan bilangan yang lebih besar dengan kelipatan positif berapa pun dari bilangan yang lebih kecil (boleh mengurangi 1 kali, 2 kali, dan seterusnya sampai hasilnya tidak negatif); ketika salah satu bilangan dikurangi hingga menjadi 0, pemain yang menjalankan langkah itu langsung menang.',
+      'Kontrol: antarmuka menampilkan semua tombol kelipatan yang sah saat ini (misalnya «Kurangi 1 kali», «Kurangi 2 kali»); ketuk satu tombol untuk menyelesaikan satu langkah, lalu komputer membalas. Begitu sebuah bilangan dikurangi sampai 0, skor langsung dihitung: jika kamu yang lebih dulu mencapainya 0 → kamu menang (100 poin); jika komputer yang mencapainya 0 → kamu kalah di babak ini, dan skormu = jumlah langkah yang kamu jalankan di babak ini × 10. «Mulai ulang» memulai permainan baru.',
+      'Mengapa berkaitan dengan rasio emas? Ketika kedua bilangan tidak sama dan bilangan besar / kecil < φ (φ≈1.618), posisinya adalah posisi kalah: saat itu hanya bisa mengurangi 1 kali, dan itu pun akan menyerahkan posisi menang kepada lawan; asalkan bilangan besar / kecil ≥ φ, selalu ada satu langkah yang mengurangi kelipatan tertentu untuk mengembalikan posisi ke posisi kalah. Komputer Sulit selalu menjalankan langkah ini; «Saran» akan memberikan kelipatan yang harus dikurangkan dan menjelaskan syarat perbandingannya; jika bilangan besar tepat merupakan kelipatan bulat dari bilangan kecil, «Saran» akan mengingatkanmu untuk langsung menguranginya hingga 0 dan menang. Jumlah «Saran»: Mudah 3, Normal 2, Sulit 1.'
+    ],
+    vi: [
+      'Trò chơi Euclid: Hai số ban đầu lần lượt là (7,2) mức Dễ, (12,5) mức Thường, (18,5) mức Khó. Mỗi nước chỉ được lấy số lớn trừ đi một bội số dương bất kỳ của số nhỏ (có thể trừ 1 lần, 2 lần… cho đến khi kết quả không âm); khi một trong hai số bị trừ về 0, người thực hiện nước đó thắng ngay lập tức.',
+      'Thao tác: Giao diện sẽ liệt kê tất cả nút bội số hợp lệ hiện có (như “Trừ 1 lần”, “Trừ 2 lần”); bấm một nút là hoàn thành một nước, sau đó máy tính đi nước đáp trả. Đưa số về 0 là tính kết quả: bạn trừ về 0 → qua ải (100 điểm); máy tính trừ về 0 → bạn thua ván này, điểm = số nước bạn đã đi trong ván × 10. “Chơi lại” bắt đầu ván mới.',
+      'Vì sao lại liên quan tới tỉ lệ vàng? Khi hai số không bằng nhau và số lớn / số nhỏ < φ (φ≈1.618) thì là thế thua: khi đó chỉ có thể trừ 1 lần, và sẽ trao thế thắng cho đối thủ; chỉ cần số lớn / số nhỏ ≥ φ, luôn có một nước trừ một bội số nào đó để đưa thế cờ về lại thế thua. Máy tính mức Khó mỗi nước đều đi nước này; “Gợi ý” sẽ đưa ra bội số cần trừ và giải thích điều kiện tỉ số; nếu số lớn đúng là bội số nguyên của số nhỏ, gợi ý sẽ nhắc bạn trừ thẳng về 0 để thắng. Số lượt gợi ý: Dễ 3, Thường 2, Khó 1.'
+    ],
+    hi: [
+      'यूक्लिड का खेल: दो संख्याएँ शुरू में (7,2) आसान, (12,5) सामान्य, (18,5) कठिन होती हैं। हर चाल में सिर्फ़ बड़ी संख्या में से छोटी संख्या का कोई भी धनात्मक गुणज घटाया जा सकता है (1 गुना, 2 गुना… जितना घटाने पर नतीजा ऋणात्मक न हो); जब कोई एक संख्या घटकर 0 हो जाए, तो यह चाल चलने वाला तुरंत जीत जाता है।',
+      'नियंत्रण: स्क्रीन पर मौजूद सभी वैध गुणज बटन दिखाई देते हैं (जैसे “1 गुना घटाएँ”, “2 गुना घटाएँ”); किसी बटन पर टैप करते ही चाल पूरी होती है, फिर कंप्यूटर अपनी चाल चलता है। संख्या घटकर 0 होते ही हिसाब लग जाता है: आपने 0 किया → स्तर पूरा (100 अंक); कंप्यूटर ने 0 किया → आप यह दौर हार गए, स्कोर = इस दौर में आपकी चली गई चालों की संख्या × 10। “पुनः आरंभ” खेल फिर से शुरू करता है।',
+      'इसका स्वर्ण अनुपात से क्या संबंध है? जब दोनों संख्याएँ बराबर न हों और बड़ी / छोटी < φ (φ≈1.618) हो, तो वह स्थिति हार की होती है: तब सिर्फ़ 1 गुना घटाया जा सकता है, और उससे जीतने वाली स्थिति प्रतिद्वंद्वी के हाथ चली जाती है; जैसे ही बड़ी / छोटी ≥ φ हो, कोई ऐसा गुणज होता है जिसे घटाकर स्थिति फिर हार की स्थिति में लौटाई जा सकती है। कठिन कंप्यूटर हर चाल यही करता है; “संकेत” घटाने वाला गुणज बताता है और अनुपात की शर्त समझाता है; अगर बड़ी संख्या छोटी की ठीक गुणज हो, तो संकेत याद दिलाता है कि सीधे 0 करके जीतें। संकेतों की संख्या: आसान 3, सामान्य 2, कठिन 1।'
+    ],
+    ja: [
+      'ユークリッドのゲーム：二つの数は最初それぞれ (7,2) が簡単、(12,5) が普通、(18,5) が難しいです。各手では、大きいほうの数から小さいほうの数の任意の正の倍数を引くことだけができます（1 倍、2 倍……と、結果が負にならない範囲で引けます）。どちらかの数が 0 になったとき、その手を指した人が即座に勝ちます。',
+      '操作：画面に現在の合法な倍数ボタンがすべて並びます（例：「1倍引く」「2倍引く」）。ボタンを押すと一手が完了し、その後コンピュータが応手します。数を 0 にすると精算：あなたが 0 にした → クリア（100 点）、コンピュータが 0 にした → あなたのこの局は負けで、得点 = この局であなたが指した手数 × 10。「リスタート」で新しい局を始めます。',
+      'なぜ黄金比が関係するのでしょう？二つの数が等しくなく、大きいほう / 小さいほう < φ（φ≈1.618）のときは必敗の形です。このときは 1 倍引くしかなく、しかも必勝の局面を相手に渡してしまいます。大きいほう / 小さいほう ≥ φ であれば、ある倍数を引いて局面を必敗の形に戻せる一手が必ずあります。難しいコンピュータは毎手この手を指します。「ヒント」は引くべき倍数を示し、比の条件を説明します。大きいほうがちょうど小さいほうの整数倍のときは、そのまま 0 まで引いて勝てると教えてくれます。ヒント回数：簡単 3、普通 2、難しい 1。'
+    ],
+    ru: [
+      'Игра Евклида: в начале даны пары чисел (7,2) — лёгкая, (12,5) — обычная, (18,5) — сложная. Каждым ходом можно вычесть из большего числа любой положительный кратный меньшего (можно вычесть 1 раз, 2 раза… лишь бы результат оставался неотрицательным); когда одно из чисел становится равно 0, сделавший этот ход сразу побеждает.',
+      'Управление: на экране перечислены все кнопки допустимых кратных (например, «Вычесть 1 раз» и «Вычесть 2 раза»); нажмите кнопку, чтобы сделать ход, после чего отвечает компьютер. Когда число становится равно 0, партия завершается: вы дошли до 0 → уровень пройден (100 баллов); компьютер дошёл до 0 → вы проигрываете эту партию, а счёт = число ваших ходов в партии × 10. «Заново» начинает игру сначала.',
+      'Почему это связано с золотым сечением? Когда числа не равны и большее / меньшее < φ (φ≈1.618), позиция проигрышная: тогда можно вычесть только 1 раз, и это передаст выигрышную позицию сопернику; как только большее / меньшее ≥ φ, существует ход с некоторым кратным, возвращающий позицию в проигрышную. Сложный компьютер каждым ходом делает именно такой ход; «Подсказка» укажет нужное кратное и объяснит условие на отношение; если большее число нацело делится на меньшее, подсказка напомнит, что можно сразу вычесть до 0 и победить. Подсказки: лёгкая — 3, обычная — 2, сложная — 1.'
     ]
   },
   'goofspiel': {
@@ -56248,6 +57418,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'बोली-युद्ध (गुफस्पील, शुद्ध रणनीतीचा पत्त्यांचा खेळ): प्रत्येक खेळाडूकडे 1..N बोली-पत्ते असतात, आणि 1..N बक्षीस-पत्ते मिसळून एक एक करून फेरीनुसार उलटले जातात. प्रत्येक फेरीत दोघेही गुप्तपणे एक न वापरलेले बोली-पत्ता खेळतात: जास्त बोली लावणारा त्या फेरीचे बक्षीस-गुण जिंकतो, बरोबरी झाल्यास दोघांनाही गुण नाही, वापरलेला बोली-पत्ता टाकून दिला जातो. N फेऱ्यांनंतर एकूण गुण जास्त असणारा जिंकतो; बरोबरी जिंकणे गणले जात नाही. काठिण्य: सोपे N=5 / 3 संकेत / संगणक यादृच्छिक बोली लावतो; मध्यम N=7 / 2 संकेत / संगणक त्या फेरीच्या बक्षीस मूल्याच्या सर्वात जवळचा पत्ता खेळतो; अवघड N=9 / 1 संकेत / संगणक "या फेरीचे बक्षीस × स्वतःच्या उरलेल्या बोली-पत्त्यांची बेरीज ÷ उरलेल्या बक्षिसांची बेरीज" या मूल्याच्या सर्वात जवळचा पत्ता निवडतो',
       'नियंत्रणे: तुमची पाळी आली की "N बोली लावा" अशा एखाद्या बटणावर टॅप करून बोली पूर्ण करा; त्यानंतर तुम्ही व संगणक या फेरीत किती बोली लावल्या, कोणी बक्षीस जिंकले, आणि सध्याचा गुणभेद दाखवला जातो. शेवटची फेरी नसेल तर "पुढची फेरी" वर टॅप करून पुढचे बक्षीस-पत्ते उलटले जाते. बक्षीस-पत्त्यांचा आकार-क्रम व उलटण्याचा क्रम यादृच्छिक असतो; वापरलेले बोली-पत्ते टाकून दिले जातात. संकेत बटण तुमचे उरलेले पत्ते व उरलेल्या बक्षिसांची बेरीज यावरून या फेरीतील सर्वात फायद्याचा पत्ता सुचवते (प्रत्येक संकेत एकदा वापरता येतो). "पुन्हा सुरू करा" नव्याने सुरू करून बक्षीस-पत्ते पुन्हा मिसळते',
       'छोटी रणनीती: बक्षीस मिळवायचे असेल तर संगणकापेक्षा जास्त बोली लावावी लागते, बरोबरीत दोघांनाही गुण नाही. मोठ्या मूल्याच्या बक्षिसासाठी मोठी बोली योग्य, पण मोठे पत्ते एक एक करून संपतात: ही फेरी संगणकाकडे हारायची असेल तर नुकसान कमी करण्यासाठी सर्वात लहान पत्ता खेळा आणि मोठे पत्ते मोठ्या बक्षिसांसाठी वाचवा; उलटपक्षी, संगणकाचा नियम ओळखल्यावर त्याच्यापेक्षा एक पायरी मोठा, शक्य तितका लहान पत्ता खेळून बक्षीस पटकावता येते. संगणक फक्त सार्वजनिक माहितीचा (या फेरीचे बक्षीस, उरलेल्या बक्षिसांची बेरीज, स्वतःचे उरलेले पत्ते) आधार घेतो, तुमची या फेरीची निवड पाहत नाही; संकेतही फक्त तुमच्या स्वतःच्या उरलेल्या पत्त्यांवरून सल्ला देतो, संगणकाची गुप्त बोली उघड करत नाही'
+    ],
+    id: [
+      'Perang tawar-menawar (Goofspiel, permainan kartu strategi murni): setiap pemain memiliki kartu tawaran 1..N, dan kartu hadiah 1..N dikocok lalu dibuka satu per ronde. Di setiap ronde kedua pihak diam-diam memainkan satu kartu tawaran yang belum dipakai: penawar lebih tinggi memenangkan hadiah ronde itu, seri berarti kedua pihak tidak mendapat poin, dan kartu tawaran yang sudah dipakai langsung dibuang. Setelah N ronde, pemain dengan total skor lebih tinggi menang; seri tidak dihitung menang. Tingkat kesulitan: Mudah N=5 / jatah «Petunjuk» 3 / komputer menawar acak; Normal N=7 / jatah «Petunjuk» 2 / komputer mengeluarkan kartu yang paling dekat dengan nilai hadiah ronde ini; Sulit N=9 / jatah «Petunjuk» 1 / komputer mengambil kartu yang paling dekat dengan «hadiah ronde ini × jumlah kartu tawarannya yang tersisa ÷ jumlah hadiah yang tersisa».',
+      'Kontrol: saat giliranmu, ketuk tombol «Tawar N» untuk melakukan tawaran; setelah itu ditampilkan kartu yang kamu dan komputer keluarkan di ronde ini, siapa yang memenangkan hadiah, serta skor saat ini. Jika bukan ronde terakhir, ketuk «Ronde berikutnya» untuk membuka kartu hadiah berikutnya. Urutan nilai kartu hadiah dan urutan pembukaannya acak; kartu tawaran yang sudah dipakai langsung dibuang. Tombol «Petunjuk» menyarankan kartu yang paling layak dimainkan di ronde ini berdasarkan kartu tersisamu dan total hadiah yang tersisa (setiap pemakaian menghabiskan satu jatah «Petunjuk»). «Mulai ulang» memulai dari awal dan mengocok ulang kartu hadiah.',
+      'Strategi singkat: kamu harus menawar lebih tinggi daripada komputer untuk mendapatkan hadiah, dan seri tidak memberi poin kepada siapa pun. Hadiah bernilai tinggi layak ditebus dengan tawaran tinggi, tetapi kartu besar juga terbatas: jika ronde ini diperkirakan akan kalah dari komputer, tidak ada salahnya mengeluarkan kartu terkecil untuk membatasi kerugian dan menyimpan kartu besar untuk hadiah yang lebih besar; sebaliknya, setelah memahami pola komputer, kamu bisa merebut hadiah dengan kartu terkecil yang lebih tinggi satu tingkat darinya. Komputer hanya menawar berdasarkan informasi terbuka (hadiah ronde ini, total hadiah yang tersisa, kartu tersisanya sendiri) dan tidak mengintip pilihanmu di ronde ini; «Petunjuk» pun hanya memberi saran berdasarkan kartu tersisamu sendiri dan tidak membocorkan tawaran rahasia komputer.'
+    ],
+    vi: [
+      'Chiến tranh đấu giá (Goofspiel, game bài thuần chiến thuật): Mỗi người chơi có thẻ ra giá 1..N, thẻ phần thưởng 1..N được xáo trộn rồi lần lượt lật ra theo từng vòng. Mỗi vòng hai bên bí mật ra một thẻ ra giá chưa dùng: bên ra giá cao hơn thắng số điểm thưởng của vòng này, hòa thì cả hai đều không có điểm, thẻ ra giá đã dùng thì bỏ đi. Sau N vòng, bên có tổng điểm cao hơn sẽ thắng; hòa không tính là thắng. Độ khó: Dễ N=5 / 3 gợi ý / máy tính ra giá ngẫu nhiên; Thường N=7 / 2 gợi ý / máy tính ra lá gần nhất với giá trị phần thưởng vòng này; Khó N=9 / 1 gợi ý / máy tính lấy lá gần nhất với “phần thưởng vòng này × tổng các thẻ ra giá còn lại của mình ÷ tổng phần thưởng còn lại”.',
+      'Thao tác: Khi đến lượt bạn, bấm một nút “Ra N” để hoàn tất việc ra giá; sau đó sẽ hiển thị mỗi bên đã ra gì trong vòng này, ai thắng phần thưởng, cùng tỉ số hiện tại. Nếu không phải vòng cuối, bấm “Vòng tiếp theo” để lật thẻ phần thưởng kế tiếp. Thứ tự lớn nhỏ và thứ tự lật của thẻ phần thưởng là ngẫu nhiên; thẻ ra giá đã dùng thì bỏ đi. Nút gợi ý sẽ căn cứ vào các thẻ còn lại của bạn và tổng phần thưởng còn lại để đề xuất lá đáng ra nhất trong vòng này (mỗi lần tiêu tốn một lượt gợi ý). “Chơi lại” bắt đầu lại từ đầu và xáo lại thẻ phần thưởng.',
+      'Mẹo nhỏ: Phải ra giá cao hơn máy tính mới giành được phần thưởng, hòa thì cả hai bên đều không có điểm. Phần thưởng giá trị cao đáng để ra giá cao, nhưng thẻ lớn dùng một lá là mất một lá: nếu dự đoán vòng này sẽ thua máy tính, đừng ngại ra lá nhỏ nhất để cắt lỗ, dành thẻ lớn cho phần thưởng lớn hơn; ngược lại, sau khi đọc được quy luật của máy tính, bạn có thể dùng lá nhỏ nhất lớn hơn nó một bậc để đoạt lấy phần thưởng. Máy tính chỉ ra giá dựa trên thông tin công khai (phần thưởng vòng này, tổng phần thưởng còn lại, các lá còn lại của chính nó), không hề nhìn trộm lựa chọn vòng này của bạn; gợi ý cũng chỉ dựa trên các lá còn lại của bạn để đưa ra đề xuất, không tiết lộ máy tính bí mật ra lá gì.'
+    ],
+    hi: [
+      'बोली युद्ध (गूफ़श्पील, शुद्ध रणनीति वाला ताश का खेल): हर खिलाड़ी के पास बोली कार्ड 1..N और पुरस्कार कार्ड 1..N होते हैं, जिन्हें फेंटकर हर दौर में एक-एक करके खोला जाता है। हर दौर में दोनों खिलाड़ी गुप्त रूप से अपना एक ऐसा बोली कार्ड चुनते हैं जो अभी तक इस्तेमाल नहीं हुआ है: ऊँची बोली वाला उस दौर का पुरस्कार अंक जीतता है, बराबरी पर दोनों को कोई अंक नहीं मिलता, और इस्तेमाल किया कार्ड फेंक दिया जाता है। N दौर के बाद कुल अंक में आगे वाला जीतता है; बराबरी जीत नहीं मानी जाती। कठिनाई: आसान N=5 / 3 संकेत / कंप्यूटर बेतरतीब बोली लगाता है; सामान्य N=7 / 2 संकेत / कंप्यूटर उस कार्ड से बोली लगाता है जो इस दौर के पुरस्कार मूल्य के सबसे करीब हो; कठिन N=9 / 1 संकेत / कंप्यूटर “इस दौर का पुरस्कार × अपने बचे बोली कार्डों का योग ÷ बचे पुरस्कारों का योग” के सबसे करीब वाला कार्ड चुनता है।',
+      'नियंत्रण: आपकी बारी आने पर “N चलें” वाला बटन दबाकर बोली लगाएँ; इसके बाद दिखेगा कि आपने और कंप्यूटर ने इस दौर में क्या चला, पुरस्कार किसने जीता और मौजूदा स्कोर क्या है। अगर यह आखिरी दौर नहीं है, तो “अगला दौर” दबाकर अगला पुरस्कार कार्ड खोलें। पुरस्कार कार्डों का क्रम और उनके खुलने का क्रम बेतरतीब होता है; इस्तेमाल किया बोली कार्ड फेंक दिया जाता है। संकेत बटन आपके बचे कार्डों और बचे पुरस्कारों के कुल योग के आधार पर इस दौर की सबसे फ़ायदेमंद बोली सुझाता है (हर संकेत एक बार खर्च होता है)। “पुनः आरंभ” खेल फिर से शुरू करता है और पुरस्कार कार्ड दोबारा फेंटता है।',
+      'छोटी रणनीति: पुरस्कार जीतने के लिए कंप्यूटर से ऊँची बोली लगानी होगी; बराबरी पर किसी को अंक नहीं मिलता। ऊँचे मूल्य के पुरस्कार के लिए ऊँची बोली लगाना बनता है, पर बड़े कार्ड सीमित हैं: अगर इस दौर में कंप्यूटर से हारने का अनुमान हो, तो नुकसान रोकने के लिए सबसे छोटा कार्ड चलें और बड़े कार्ड बड़े पुरस्कारों के लिए बचाकर रखें; दूसरी ओर, कंप्यूटर का तरीका समझ लेने के बाद आप उससे ठीक एक स्तर ऊपर वाला सबसे छोटा कार्ड चलाकर पुरस्कार छीन सकते हैं। कंप्यूटर सिर्फ़ सार्वजनिक जानकारी (इस दौर का पुरस्कार, बचे पुरस्कारों का कुल योग, अपने बचे कार्ड) के आधार पर बोली लगाता है और आपकी इस दौर की पसंद नहीं देखता; संकेत भी सिर्फ़ आपके अपने बचे कार्डों के आधार पर सलाह देता है और कंप्यूटर की गुप्त बोली नहीं बताता।'
+    ],
+    ja: [
+      'グーフシュピール（競り合いの純粋戦略カードゲーム）：各プレイヤーは出札カード 1..N を持ち、賞品カード 1..N はシャッフルされて一巡ごとに一枚ずつめくられます。各巡、双方が未使用の出札カードを一枚ずつ秘密裏に出します。入札が高いほうがその巡の賞品点を得て、同点なら双方とも得点なし、使った出札カードは破棄します。N 巡の合計点が高いほうの勝ちで、同点は勝ちではありません。難易度：簡単 N=5 / ヒント 3 / コンピュータはランダムに入札、普通 N=7 / ヒント 2 / コンピュータはその巡の賞品値に最も近いカードを入札、難しい N=9 / ヒント 1 / コンピュータは「その巡の賞品 × 自分の残りの出札カードの合計 ÷ 残りの賞品の合計」に最も近いカードを入札します。',
+      '操作：自分の番になったら「N を出す」ボタンを押して入札します。その後、自分とコンピュータがこの巡に何を出したか、どちらが賞品を取ったか、現在のスコアが表示されます。最終巡でなければ「次のラウンド」を押して次の賞品カードをめくります。賞品カードの値の並びとめくられる順番はランダムで、使った出札カードはそのまま破棄されます。ヒントボタンは、自分の残りのカードと残りの賞品の合計から、この巡に最も出す価値のあるカードを提案します（使うたびにヒントを一つ消費）。「リスタート」で最初からやり直し、賞品カードもシャッフルし直します。',
+      'ちょっとしたコツ：コンピュータより高い入札をして初めて賞品を取れます。同点なら双方とも得点なしです。価値の高い賞品には高い入札をする価値がありますが、大きなカードは使うほど残りが少なくなります。この巡はコンピュータに負けそうなら、最小のカードを出して損を抑え、大きなカードはもっと価値の高い賞品のために残しておきましょう。逆に、コンピュータの傾向が読めたら、それより一段だけ大きい最小のカードで賞品を奪えます。コンピュータは公開情報（その巡の賞品、残りの賞品の合計、自分の残りのカード）だけを基に入札し、あなたのその巡の選択をのぞき見することはありません。ヒントも自分の残りのカードだけを基に助言し、コンピュータが秘密裏に何を出すかは明かしません。'
+    ],
+    ru: [
+      'Аукционная война («Гуфшпиль», карточная игра чистой стратегии): у каждого игрока есть карты ставок 1..N, а карты призов 1..N тасуются и открываются по одной в каждом раунде. В каждом раунде оба тайно выкладывают по одной неиспользованной карте ставки: чья ставка выше, тот получает призовые очки раунда; при равенстве никто не получает очков, а использованная карта ставки сбрасывается. После N раундов побеждает набравший больше очков; ничья не считается победой. Сложность: лёгкая — N=5 / 3 подсказки / компьютер ставит случайно; обычная — N=7 / 2 подсказки / компьютер ставит карту, ближайшую к номиналу приза этого раунда; сложная — N=9 / 1 подсказка / компьютер берёт ближайшую карту к значению «приз раунда × сумма своих оставшихся ставок ÷ сумма оставшихся призов».',
+      'Управление: в свой ход нажмите кнопку «Ставка N», чтобы сделать ставку; затем отобразится, что вы и компьютер выложили в этом раунде, кто получил приз, и текущий счёт. Если раунд не последний, нажмите «Следующий раунд», чтобы открыть следующую карту приза. Порядок номиналов призовых карт и порядок их открытия случайны; использованные карты ставок сбрасываются. Кнопка подсказки подскажет самую выгодную ставку в этом раунде по вашим оставшимся картам и общей сумме оставшихся призов (каждое использование расходует одну подсказку). «Заново» начинает игру заново и заново тасует призовые карты.',
+      'Небольшая стратегия: чтобы получить приз, нужно поставить выше компьютера, а при равенстве никто не получает очков. За ценный приз стоит давать высокую ставку, но больших карт становится всё меньше: если в этом раунде вы ожидаете проигрыша компьютеру, можно выложить самую маленькую карту, чтобы сократить потери, и сберечь большие для более крупных призов; с другой стороны, поняв закономерность компьютера, можно отнять приз минимальной картой, которая всего на ступень выше его ставки. Компьютер ставит только по открытой информации (приз раунда, сумма оставшихся призов, собственные оставшиеся карты) и не подглядывает за вашим выбором в этом раунде; подсказка тоже опирается только на ваши оставшиеся карты и не раскрывает, что тайно поставит компьютер.'
     ]
   },
   'hearts': {
@@ -56380,6 +57575,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'हार्ट्स (हृदये, पत्ते न देण्याचा प्रकार): 4 खेळाडू (तुम्ही + 3 संगणक), 52 पत्ते प्रत्येकाकडे 13, एकूण 13 युक्त्या (ट्रिक). प्रत्येक युक्तीत प्रत्येकजण एक पत्ता खेळतो, पहिल्या पत्त्याची सूट पाळावीच लागते; ती सूट नसेल तर कोणताही पत्ता टाकता येतो. प्रत्येक हृदय-पत्त्याला 1 दंड-गुण, काळ्या पानाच्या (स्पेड) राणीला 13 दंड-गुण; दंड-गुण जितके कमी तितके चांगले',
       'विशेष नियम: ♣2 असलेला खेळाडू पहिल्या युक्तीत आधी ♣2 खेळतो; पहिल्या युक्तीत हृदये किंवा काळ्या पानाची राणी खेळता येत नाही (हातात फक्त दंड-गुणांची पत्ती असल्याशिवाय). एखाद्याने हृदये टाकून एकदा "फोडल्यावर" हृदये आघाडीने खेळता येतात (तुमच्याकडे फक्त हृदये असल्यास मात्र परवानगी). जर एकाच व्यक्तीने सर्व 13 हृदये आणि काळ्या पानाची राणी (मूळ 26 गुण) गोळा केली तर "सर्व तेरा गोळा" सक्रिय होतो: त्याला 0 गुण, बाकी तिघांना प्रत्येकी 26 गुण',
       'नियंत्रणे व गुण: वरच्या भागात सध्याची युक्ती क्रमांक, तुमचे प्रत्यक्ष दंड-गुण व उरलेले संकेत दिसतात. फक्त तुमच्या पाळीतच पत्त्यांवर टॅप करता येते: उजळ जांभळे पत्ते वैध व खेळण्याजोगे, राखाडी पत्ते सध्या खेळता येत नाहीत (पहिल्या पत्त्याची सूट पाळणे इत्यादी निर्बंध). "संकेत" अवघड संगणकाच्याच रणनीतीने या हातात कोणता पत्ता खेळावा व त्याचे कारण (सूट पाळणे, पत्ता टाकणे किंवा आघाडीने खेळणे) सुचवते, संकेत संख्या सोपे 3 / मध्यम 2 / अवघड 1; "पुन्हा वाटा" नव्याने पत्ते वाटते. 13 युक्त्यांनंतर सर्वात कमी दंड-गुण असणारा जिंकतो, समान कमी असल्यासही स्तर पूर्ण; गुण = max(20, 100 − 5 × तुमचे अंतिम दंड-गुण). संगणक फक्त स्वतःचे पत्ते व सार्वजनिक खेळावरून चालतो, तुमचे पत्ते पाहत नाही'
+    ],
+    id: [
+      'Jantung (Hearts, varian tanpa tukar): 4 pemain (kamu + 3 komputer), 52 kartu dengan 13 kartu untuk setiap pemain, total 13 trik. Di setiap trik setiap pemain mengeluarkan satu kartu dan wajib mengikuti warna kartu pertama yang dimainkan; jika tidak memiliki warna itu, boleh membuang kartu apa saja. Setiap kartu hati bernilai penalti 1 poin, dan ratu sekop bernilai penalti 13 poin; semakin rendah penaltimu semakin baik.',
+      'Aturan khusus: pemain yang memegang ♣2 membuka trik pertama dengan ♣2; pada trik pertama tidak boleh mengeluarkan hati atau ratu sekop (kecuali jika di tangan hanya tersisa kartu penalti). Hati baru boleh dilancarkan secara aktif setelah pernah dibuang sekali sehingga «terbuka» (jika kamu hanya punya hati, itu diizinkan). Jika satu orang yang sama mengumpulkan seluruh 13 kartu hati dan ratu sekop (total asli 26 poin), terjadilah «Mengumpulkan Ketiga Belas Kartu»: ia mendapat 0 poin, sedangkan tiga pemain lainnya masing-masing mendapat 26 poin.',
+      'Kontrol dan penilaian: bagian atas menampilkan nomor trik saat ini, penalti real-timu, dan sisa «Petunjuk». Kamu hanya bisa mengetuk kartu saat giliranmu: kartu berwarna ungu terang adalah kartu sah yang boleh dimainkan, sedangkan kartu abu-abu adalah kartu yang tidak boleh dimainkan saat itu (karena kewajiban mengikuti warna kartu pertama dan batasan lainnya). «Petunjuk» memakai strategi yang sama dengan komputer Sulit untuk menyarankan kartu mana yang sebaiknya kamu keluarkan kali ini beserta alasannya (mengikuti, membuang, atau melancarkan), dengan jatah Mudah 3 / Normal 2 / Sulit 1; «Mulai ulang» membagikan kartu baru. Setelah 13 trik, pemain dengan penalti terendah menang, dan jika penalti terendahnya sama tetap dianggap lulus; skor = max(20, 100 − 5 × penalti akhirmu). Komputer hanya memainkan kartu berdasarkan kartunya sendiri dan kartu yang sudah terbuka di meja, tanpa mengintip kartumu.'
+    ],
+    vi: [
+      'Trái Tim (Hearts, biến thể không chuyền bài): 4 người (bạn + 3 máy tính), 52 lá bài mỗi người 13 lá, tổng cộng 13 vòng. Mỗi vòng mỗi người đánh một lá, bắt buộc phải theo chất của lá đầu tiên; nếu không có chất đó thì được phép bỏ bất kỳ lá nào. Mỗi lá cơ phạt 1 điểm, Q bích phạt 13 điểm; điểm phạt càng thấp càng tốt.',
+      'Luật đặc biệt: Người giữ ♣2 sẽ ra ♣2 trước ở vòng đầu; vòng đầu không được ra cơ hoặc Q bích (trừ khi trong tay chỉ còn toàn lá phạt). Sau khi có một lá cơ được bỏ ra làm “vỡ” cơ, mới được chủ động dẫn ra lá cơ (nếu bạn chỉ còn toàn cơ thì vẫn được phép). Nếu cùng một người thu gom đủ toàn bộ 13 lá cơ và Q bích (26 điểm gốc), sẽ kích hoạt “thu trọn mười ba lá”: người đó được 0 điểm, ba nhà còn lại mỗi người nhận 26 điểm.',
+      'Thao tác và tính điểm: Phía trên hiển thị số vòng hiện tại, điểm phạt trực tiếp của bạn và số lượt gợi ý. Đến lượt bạn mới có thể bấm bài: lá màu tím sáng là hợp lệ có thể đánh, lá màu xám là hiện không thể đánh (do quy định bắt buộc theo chất lá đầu tiên và các giới hạn khác). “Gợi ý” sẽ dùng chiến thuật giống máy tính mức Khó để đề xuất lá nên đánh lần này kèm lý do (theo bài, bỏ bài hay dẫn bài), số lượt: Dễ 3 / Thường 2 / Khó 1; “Chia lại bài” chia bài mới. Sau 13 vòng, ai có điểm phạt thấp nhất sẽ thắng, đồng hạng thấp nhất cũng tính là qua ải; điểm = max(20, 100 − 5 × tổng điểm phạt cuối cùng của bạn). Máy tính chỉ đánh theo bài trên tay mình và cục diện công khai, không nhìn trộm bài của bạn.'
+    ],
+    hi: [
+      'हार्ट्स (Hearts, बिना पासिंग वाला रूप): 4 खिलाड़ी (आप + 3 कंप्यूटर), 52 पत्ते, हर खिलाड़ी के पास 13 पत्ते और कुल 13 चालें। हर चाल में हर खिलाड़ी एक पत्ता चलता है और पहले पत्ते ही रंग (सूट) का पत्ता चलना ज़रूरी है; वह रंग न होने पर कोई भी पत्ता फेंक सकते हैं। हर हार्ट (पान) पर 1 दंड अंक है और स्पेड्स की बेगम (काले रंग की Q) पर 13 दंड अंक; दंड अंक जितने कम हों उतना बेहतर।',
+      'विशेष नियम: जिस खिलाड़ी के पास ♣2 हो, वह पहली चाल में ♣2 ही चलाएगा; पहली चाल में हार्ट या स्पेड्स की बेगम नहीं चल सकते (हाथ में सिर्फ़ दंड वाले पत्ते बचे हों तो छूट है)। जब कोई हार्ट एक बार फेंका जाकर “टूट” जाए, तभी आप सक्रिय रूप से हार्ट लीड कर सकते हैं (हाथ में सिर्फ़ हार्ट बचे हों तो अनुमति है)। अगर कोई एक ही खिलाड़ी सभी 13 हार्ट और स्पेड्स की बेगम इकट्ठे कर ले (मूल 26 दंड अंक), तो “तेरहों इकट्ठे” सक्रिय होता है: उसे 0 अंक मिलते हैं और बाकी तीनों खिलाड़ियों को 26 अंक मिलते हैं।',
+      'नियंत्रण और स्कोर: ऊपर मौजूदा चाल नंबर, आपका ताज़ा दंड अंक और बचे संकेत दिखते हैं। पत्ता सिर्फ़ आपकी बारी आने पर ही चुन सकते हैं: चमकीले बैंगनी रंग के पत्ते वैध हैं, धूसर पत्ते अभी नहीं चल सकते (पहले पत्ते का रंग मिलाना आदि नियमों के कारण)। “संकेत” कठिन कंप्यूटर जैसी ही रणनीति से सुझाव देता है कि इस बार कौन-सा पत्ता चलें और क्यों (रंग मिलाना, पत्ता फेंकना या नई चाल लीड करना); संकेत: आसान 3 / सामान्य 2 / कठिन 1। “पुनः आरंभ” में पत्ते दोबारा बाँटे जाते हैं। 13 चालों के बाद सबसे कम दंड अंक वाला जीतता है और संयुक्त रूप से सबसे कम अंक पर भी स्तर पार हो जाता है; स्कोर = max(20, 100 − 5 × आपके अंतिम दंड अंक)। कंप्यूटर सिर्फ़ अपने पत्तों और सार्वजनिक खेल के आधार पर चलता है, आपके पत्ते नहीं देखता।'
+    ],
+    ja: [
+      'ハーツ（パスなしの変則ルール）：4 人（あなた + コンピュータ 3 人）で、52 枚のカードを一人 13 枚ずつ配り、全 13 トリックを行います。各トリックでは一人一枚ずつ出し、最初に出されたスートと同じスートを出さなければなりません。そのスートを持っていないときは、どのカードを捨ててもかまいません。ハートは一枚につき 1 点、スペードの Q は 13 点の失点で、失点は少ないほど良いです。',
+      '特殊ルール：♣2 を持つプレイヤーが最初のトリックで ♣2 を先出しします。最初のトリックではハートとスペードの Q を出せません（手札が罰札だけのときを除く）。ハートは一度捨てられて「破れ」てからでないと、自分から先出しできません（ハートしか残っていない場合は出せます）。同じ人が 13 枚のハートとスペードの Q をすべて集めると（本来 26 点）、「十三枚取り」が成立します。その人は 0 点、残りの三人はそれぞれ 26 点を得ます。',
+      '操作と得点：画面上部に現在のトリック数、あなたの現在の失点、ヒントの残り回数が表示されます。カードを押せるのは自分の番のときだけです。明るい紫のカードが合法で出せるカード、灰色のカードが今は出せないカードです（最初のスートに合わせるなどの制限があります）。「ヒント」は、難しいコンピュータと同じ戦略で、この手にどのカードを出すべきかを理由つきで提案します（フォロー、捨て札、先出しのいずれか）。回数は簡単 3 / 普通 2 / 難しい 1。「リスタート」で配り直しです。13 トリック後、失点が最も少ない人の勝ちで、同率最低でもクリアです。得点 = max(20, 100 − 5 × あなたの最終失点)。コンピュータは自分の手札と公開されている場の情報だけを見てカードを出し、あなたのカードをのぞき見することはありません。'
+    ],
+    ru: [
+      '«Хартс» (вариант без передачи карт): 4 игрока (вы + 3 компьютера), 52 карты по 13 каждому, всего 13 взяток. В каждой взятке каждый кладёт одну карту и обязан ходить в масть первой карты; если нужной масти нет, можно сбросить любую карту. Каждая черва даёт 1 штрафное очко, пиковая дама (Q) — 13; чем меньше штрафных очков, тем лучше.',
+      'Особые правила: игрок с ♣2 первым ходом первой взятки ходит с ♣2; в первой взятке нельзя ходить с червей или дамы пик (Q), кроме случая, когда в руке остались только штрафные карты. Начать ход с червей можно только после того, как черви хотя бы раз сбросили и они «прорваны» (если у вас остались только черви, это разрешено). Если один игрок собрал все 13 червей и даму пик (Q) (в сумме 26 очков), срабатывает «сбор тринадцати»: он получает 0 очков, а остальные трое — по 26 очков.',
+      'Управление и подсчёт очков: вверху показаны номер текущей взятки, ваши текущие штрафные очки и число подсказок. Кликать по картам можно только в свой ход: ярко-фиолетовые — допустимые карты, серые — недоступные сейчас (нужно ходить в масть первой карты и т. п.). «Подсказка» предложит, какой картой ходить, по той же стратегии, что и сложный компьютер, и объяснит причину (ходить в масть, сбросить или начать ход), число подсказок: лёгкая — 3 / обычная — 2 / сложная — 1; «Заново» пересдаёт карты. После 13 взяток побеждает набравший меньше всех штрафных очков; равный минимум тоже засчитывается как прохождение; счёт = max(20, 100 − 5 × ваши итоговые штрафные очки). Компьютер ходит только по своей руке и открытой информации партии и не подглядывает в ваши карты.'
     ]
   },
   'kayles': {
@@ -56512,6 +57732,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'नियम: एका ओळीत 13 बॉलिंगच्या बाटल्या, डावीकडून उजवीकडे 1..13 क्रमांकित. तुम्ही व संगणक पाळीपाळीने खेळता: प्रत्येक वेळी उभी असलेली 1 बाटली पाडता येते, किंवा उभ्या असलेल्या 2 लगतच्या बाटल्या पाडता येतात (मधे पडलेली बाटली असेल तर त्या लगतच्या मानल्या जात नाहीत). शेवटची बाटली पाडणारा जिंकतो — बरोबरी नाही, आणि गुण मिळवण्याचा दुसरा कोणताही मार्ग नाही',
       'नियंत्रणे व काठिण्य: तुमच्या पाळीत खाली सध्याच्या सर्व वैध चाली दिसतात: एकटी बाटली "5 पाडा" किंवा लगतच्या दोन बाटल्या "8+9 पाडा", टॅप केल्यास लागू होते. वरच्या भागात पडलेल्या बाटल्यांची संख्या, सध्याची पाळी व संकेत संख्या दिसते; "संकेत" अवघड स्तराच्या अचूक विश्लेषणाने सर्वोत्तम चाल देते व समजावते; "पुन्हा सुरू करा" नव्याने सुरू करते. सोपा स्तर: संगणक पूर्णपणे यादृच्छिक (3 संकेत); मध्यम स्तर: संगणक लोभी — लगतच्या दोन बाटल्या असतील तर सर्वात डावीकडील जोडी, नाहीतर सर्वात डावीकडील एकटी बाटली पाडतो (2 संकेत); अवघड स्तर: संगणक व संकेत Sprague–Grundy मूल्ये वापरतात (1 संकेत)',
       'रणनीती व गुण: उभ्या असलेल्या बाटल्यांचे सलग भाग करा, प्रत्येक भागाची लांबी n असताना तिचे ठरलेले SG मूल्य g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. संपूर्ण स्थितीचे SG मूल्य म्हणजे सर्व भागांच्या g मूल्यांचा XOR (बिटवाइज एक्सॉर). XOR 0 म्हणजे "हार निश्चित स्थिती": 0 समोर आलेल्या खेळाडूकडे प्रतिस्पर्धी चूक न केल्यास तो शेवटी हरतो. सुरुवातीच्या 13 बाटल्यांचे SG मूल्य 1 आहे, त्यामुळे पहिल्या खेळाडूकडे जिंकण्याची चाल आहे — 3, 5, 7, 9 किंवा 11 वी बाटली पाडल्यास प्रतिस्पर्ध्यासाठी 0 शिल्लक राहते (अवघड संकेत सर्वात डावीकडील 3री निवडतो). प्रत्येक चालीनंतर शक्य असल्यास प्रतिस्पर्ध्यासाठी XOR 0 ठेवण्याचा प्रयत्न करा; अशी चाल नसेल तर प्रतिस्पर्ध्याला सर्वात कमी XOR देणारी चाल निवडा. जिंकल्यास 100 गुण, हरल्यास 20 गुण'
+    ],
+    id: [
+      'Aturan: sebaris 13 pin bowling, bernomor 1..13 dari kiri ke kanan. Kamu dan komputer bergiliran menjatuhkan pin: setiap giliran kamu boleh menjatuhkan 1 pin yang masih berdiri, atau 2 pin yang masih berdiri dan bersebelahan (jika di antaranya ada pin yang sudah jatuh, keduanya tidak dianggap bersebelahan). Siapa yang menjatuhkan pin terakhir, dialah pemenangnya—tidak ada seri dan tidak ada cara lain untuk mendapatkan skor.',
+      'Kontrol dan tingkat kesulitan: saat giliranmu, bagian bawah menampilkan semua langkah sah yang tersedia saat ini: pin tunggal «Jatuhkan 5» atau dua pin bersebelahan «Jatuhkan 8+9»; ketuk sekali untuk menjalankannya. Bagian atas menampilkan jumlah pin yang sudah jatuh, giliran saat ini, dan sisa «Petunjuk»; «Petunjuk» memberikan langkah terbaik menurut analisis tepat tingkat Sulit beserta penjelasannya; «Mulai ulang» memulai dari awal. Komputer tingkat Mudah sepenuhnya acak (jatah «Petunjuk» 3 kali); komputer tingkat Normal bersifat greedy: jika ada dua pin bersebelahan ia menjatuhkan pasangan paling kiri, jika tidak ia menjatuhkan satu pin paling kiri (jatah «Petunjuk» 2 kali); komputer dan tombol «Petunjuk» tingkat Sulit memakai nilai Sprague–Grundy (jatah «Petunjuk» 1 kali).',
+      'Strategi dan penilaian: pecah pin yang masih berdiri menjadi segmen-segmen bersambung. Untuk segmen dengan panjang n ada nilai SG tetap g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Nilai SG seluruh posisi adalah jumlah xor dari nilai g tiap segmen. Jumlah xor 0 adalah «posisi kalah»: siapa pun yang mendapat giliran menghadapi 0, selama lawan tidak melakukan kesalahan, akhirnya akan kalah. Posisi awal 13 pin memiliki nilai SG 1, sehingga pemain pertama punya langkah pasti menang—menjatuhkan pin ke-3, ke-5, ke-7, ke-9, atau ke-11 sama-sama meninggalkan 0 untuk lawan (petunjuk tingkat Sulit memilih pin ke-3 yang paling kiri). Setiap selesai melangkah, usahakan meninggalkan xor 0 untuk lawan; jika tidak ada langkah seperti itu, pilih langkah yang membuat xor lawan paling kecil. Menang mendapat 100 poin, kalah mendapat 20 poin.'
+    ],
+    vi: [
+      'Luật chơi: Một hàng 13 cái chai bowling, đánh số 1..13 từ trái sang phải. Bạn và máy tính thay phiên ra tay: mỗi lần có thể làm đổ 1 cái chai còn đứng, hoặc làm đổ 2 cái chai còn đứng nằm cạnh nhau (nếu ở giữa có cái chai đã đổ thì không tính là cạnh nhau). Ai làm đổ cái chai cuối cùng thì thắng — không có hòa, cũng không có cách tính điểm nào khác.',
+      'Thao tác và độ khó: Khi đến lượt bạn, phía dưới sẽ liệt kê mọi nước đi hợp lệ hiện có: chai đơn “Đổ 5” hoặc hai chai cạnh nhau “Đổ 8+9”, bấm một cái là thực hiện. Phía trên hiển thị số chai đã đổ, lượt hiện tại và số lượt gợi ý; “Gợi ý” phân tích chính xác theo mức Khó để đưa ra nước đi tốt nhất kèm giải thích; “Chơi lại” bắt đầu lại. Mức Dễ máy tính hoàn toàn ngẫu nhiên (3 gợi ý); mức Thường máy tính tham lam: có hai chai cạnh nhau thì đổ cặp ngoài cùng bên trái, nếu không thì đổ chai ngoài cùng bên trái (2 gợi ý); mức Khó máy tính và gợi ý dùng giá trị Sprague–Grundy (1 gợi ý).',
+      'Chiến thuật và tính điểm: Tách những chai còn đứng thành các đoạn liên tiếp, mỗi đoạn có độ dài n sẽ có một giá trị SG cố định g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Giá trị SG của toàn bộ thế cờ là tổng xor của giá trị g từng đoạn. Tổng xor bằng 0 là “thế thua”: ai đến lượt mà đối mặt với 0, chỉ cần đối thủ không sai lầm thì cuối cùng người đó sẽ thua. Lúc mở màn 13 chai có giá trị SG là 1, nên người đi trước có nước đi quyết thắng — đổ cái chai thứ 3, 5, 7, 9 hoặc 11 đều có thể để lại 0 cho đối thủ (gợi ý mức Khó sẽ chọn cái thứ 3 ngoài cùng bên trái). Mỗi nước đi xong hãy cố gắng để lại xor 0 cho đối thủ; nếu không có nước đi như vậy, hãy chọn nước khiến đối thủ có xor nhỏ nhất. Thắng được 100 điểm, thua được 20 điểm.'
+    ],
+    hi: [
+      'नियम: एक कतार में 13 बॉलिंग पिन हैं, जो बाएँ से दाएँ 1..13 तक क्रमांकित हैं। आप और कंप्यूटर बारी-बारी चलते हैं: हर बार 1 खड़ी पिन गिरा सकते हैं, या आस-पास खड़ी 2 पिनें गिरा सकते हैं (बीच में गिरी हुई पिन हो तो वे आस-पास नहीं मानी जातीं)। जो आखिरी पिन गिराता है वही जीतता है — कोई बराबरी नहीं और जीतने का दूसरा तरीका भी नहीं।',
+      'नियंत्रण और कठिनाई: आपकी बारी आने पर नीचे इस समय की सभी वैध चालें दिखती हैं: अकेली पिन के लिए “5 गिराएँ” या आस-पास की दो पिनों के लिए “8+9 गिराएँ”, टैप करते ही चाल चल जाती है। ऊपर गिरी हुई पिनों की संख्या, मौजूदा बारी और बचे संकेत दिखते हैं; “संकेत” कठिन स्तर के सटीक विश्लेषण से सबसे अच्छी चाल बताता है और उसकी व्याख्या भी करता है; “पुनः आरंभ” खेल फिर से शुरू करता है। आसान स्तर पर कंप्यूटर पूरी तरह बेतरतीब चलता है (3 संकेत); सामान्य स्तर पर कंप्यूटर लालची है: आस-पास की दो पिनें हों तो सबसे बाईं जोड़ी गिराता है, वरना सबसे बाईं अकेली पिन (2 संकेत); कठिन स्तर पर कंप्यूटर और संकेत Sprague–Grundy मानों का उपयोग करते हैं (1 संकेत)।',
+      'रणनीति और स्कोर: खड़ी पिनों को लगातार हिस्सों में बाँटें; n लंबे हिस्से का एक निश्चित SG मान g(n) होता है: g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1। पूरी स्थिति का SG मान सभी हिस्सों के g मानों का XOR योग (xor) होता है। xor योग 0 “हार की स्थिति” है: जिसकी बारी 0 पर आए, वह प्रतिद्वंद्वी के सही खेलने पर आखिर में हार जाता है। शुरुआत में 13 पिनों का SG मान 1 होता है, इसलिए पहले खिलाड़ी के पास जीतने वाली चालें हैं — क्रमांक 3, 5, 7, 9 या 11 वाली पिन गिराने पर प्रतिद्वंद्वी के लिए 0 बचता है (कठिन संकेत सबसे बाईं यानी क्रमांक 3 वाली पिन चुनता है)। हर चाल के बाद कोशिश करें कि प्रतिद्वंद्वी के लिए xor 0 छूटे; अगर ऐसी चाल न हो, तो वह चाल चुनें जिससे प्रतिद्वंद्वी का xor सबसे कम रहे। जीतने पर 100 अंक, हारने पर 20 अंक मिलते हैं।'
+    ],
+    ja: [
+      'ルール：ボウリングのピンが 13 本、左から右へ 1..13 の番号で一列に並んでいます。あなたとコンピュータが交互に手を指します。一手で、まだ立っているピンを 1 本倒すか、隣り合った立っているピンを 2 本倒すことができます（間に倒れたピンが挟まっていれば隣り合っているとはみなしません）。最後の一本を倒した人の勝ちで、引き分けはなく、ほかの得点方法もありません。',
+      '操作と難易度：自分の番になると、現在の合法な手が下にすべて並びます。単独のピンなら「5 を倒す」、隣り合う二本なら「8+9 を倒す」のように表示され、押すとすぐに実行されます。画面上部には倒したピンの数、現在の手番、ヒントの残り回数が表示されます。「ヒント」は難しい難易度の正確な分析に基づいて最善の一手を示し、解説します。「リスタート」で最初からやり直しです。簡単な設定ではコンピュータが完全にランダムに動きます（ヒント 3 回）。普通の設定ではコンピュータが貪欲に動きます：隣り合う二本があれば最も左の一対を倒し、なければ最も左の一本を倒します（ヒント 2 回）。難しい設定ではコンピュータとヒントがスプラグ・グランディ値を使います（ヒント 1 回）。',
+      '戦略と得点：まだ立っているピンを連続した区間に分けます。区間の長さが n のとき、決まった SG 値 g(n) があります：g(1)=1、g(2)=2、g(3)=3、g(4)=1、g(5)=4、…、g(13)=1。局面全体の SG 値は、各区間の g 値の排他的論理和（xor）です。xor が 0 の局面は「必敗位」で、0 を前にした側は、相手がミスしない限り最終的に負けます。開始時の 13 本の SG 値は 1 なので、先手には必勝の手があります——第 3、5、7、9、11 本のどれかを倒せば 0 を相手に残せます（難しいヒントは最も左の第 3 本を選びます）。一手ごとに、できるだけ xor 0 を相手に残すようにします。そういう手がなければ、相手の xor が最も小さくなる手を選びます。勝てば 100 点、負ければ 20 点です。'
+    ],
+    ru: [
+      'Правила: в ряд стоят 13 кеглей, пронумерованных от 1 до 13 слева направо. Вы и компьютер ходите по очереди: за ход можно сбить 1 ещё стоящую кеглю или 2 соседние стоящие кегли (если между ними уже упавшая кегля, они не считаются соседними). Кто собьёт последнюю кеглю, тот побеждает — ничьих и других способов набрать очки нет.',
+      'Управление и сложность: в ваш ход внизу перечислены все допустимые ходы: одиночная кегля «сбить 5» или соседняя пара «сбить 8+9»; нажмите, чтобы выполнить ход. Вверху показаны число сбитых кеглей, текущий ход и число подсказок; «Подсказка» по точному анализу сложного уровня выдаёт лучший ход и объясняет его; «Заново» начинает игру сначала. На лёгком уровне компьютер полностью случаен (3 подсказки); на обычном компьютер жаден: если есть соседняя пара, сбивает самую левую пару, иначе — самую левую одиночную кеглю (2 подсказки); на сложном компьютер и подсказки используют значения Шпрага–Гранди (1 подсказка).',
+      'Стратегия и подсчёт очков: разделите стоящие кегли на непрерывные отрезки; для отрезка длины n есть фиксированное значение SG g(n): g(1)=1, g(2)=2, g(3)=3, g(4)=1, g(5)=4, …, g(13)=1. Значение SG всей позиции — это побитовое исключающее ИЛИ (xor) значений g всех отрезков. Итоговый xor, равный 0, — это «проигрышная позиция»: кому выпадает 0, тот в итоге проиграет, если соперник не ошибётся. В начале с 13 кеглями значение SG равно 1, поэтому у первого игрока есть выигрышный ход — сбить 3, 5, 7, 9 или 11-ю кеглю, оставив сопернику 0 (сложная подсказка выберет самую левую — 3-ю). После каждого хода старайтесь оставлять сопернику xor 0; если такого хода нет, выбирайте тот, что даёт сопернику минимальный xor. Победа даёт 100 баллов, поражение — 20 баллов.'
     ]
   },
   'chopsticks': {
@@ -56644,6 +57889,31 @@ export const HOW_TO: Record<string, HowTo> = {
       'नियम: दोन्ही बाजूंकडे दोन हात, सुरुवातीला प्रत्येकी 1. पाळीपाळीने चाल: हल्ला — आपला एक जिवंत हात प्रतिस्पर्ध्याच्या एका जिवंत हाताला लावा, लागलेल्या हातात तुमच्या हाताचे अंक मिळतात, तो 5 किंवा अधिक झाला की तो मरतो आणि 0 होतो; विभागणी — दोन्ही हात जिवंत असतील तर दोन्ही हातांच्या बोटांची एकूण संख्या पुन्हा दोन हातांत अशा प्रकारे वाटा की प्रत्येकी किमान 1 आणि जास्तीत जास्त 4 (उदा. 2+2 चे 1+3, 2+3 चे 1+4), सध्याच्याच बरोबर असलेला निकाल चाल मानला जात नाही. मृत हात हल्ला करू शकत नाही, त्यावर हल्ला होऊ शकत नाही, आणि विभागणीने तो पुन्हा जिवंत होऊ शकत नाही. दोन्ही हात मेलेल्या खेळाडूचा पराभव; प्रतिस्पर्ध्याचे दोन्ही हात मारणारी चाल लगेच विजयी. तीच स्थिती (तीच बाजू चालणार, चारही हात सारखे) तिसऱ्यांदा आली तर बरोबरी',
       'नियंत्रणे व काठिण्य: तुमची पाळी आली की खाली सर्व वैध चाली दिसतात: A→B म्हणजे तुमच्या A हाताने प्रतिस्पर्ध्याच्या B हातावर प्रहार; ⇄x+y म्हणजे x आणि y मध्ये विभागणी; बटणावर टॅप केल्यास लागू होते. वरच्या भागात दोघांचे हातांचे अंक (0 = मृत हात), सध्याची पाळी व संकेत संख्या दिसते. सोपा स्तर: संगणक यादृच्छिक वैध चाल निवडतो (3 संकेत); मध्यम स्तर: संगणक लोभी — प्रतिस्पर्ध्याचा एक हात मारता आला तर सर्वाधिक मूल्याचा हात (प्रतिस्पर्ध्याच्या उरलेल्या हातांची बेरीज कमीत कमी होईल असा) आधी मारतो, नाहीतर ठरलेल्या क्रमाने (आधी हल्ला, मग विभागणी, लहान मूल्ये आधी) चालतो (2 संकेत); अवघड स्तर व संकेत पूर्णपणे अचूक विजय-पराजय उलट-विश्लेषण (रिट्रोग्रेड) वापरतात (1 संकेत). "संकेत" या चालीनंतर प्रतिस्पर्धी हार निश्चित आहे की अजून जिंकू शकतो हे स्पष्ट करतो; "पुन्हा सुरू करा" नव्याने सुरू करते.',
       'रणनीती व गुण: सर्व 225 वैध स्थिती (प्रत्येकाचे दोन हात चढत्या क्रमाने, मूल्ये 0–4) विजय-स्थिती किंवा पराजय-स्थिती अशा दोन भागांत विभागल्या जातात, सैद्धांतिक बरोबरी नाही: 160 विजय-स्थिती, 65 पराजय-स्थिती. सुरुवातीची (1,1) विरुद्ध (1,1) ही पराजय-स्थिती आहे: पहिल्या खेळाडूकडे फक्त 1→1 हीच चाल आहे, त्यानंतर प्रतिस्पर्ध्याकडे जिंकण्याचे उत्तर असते — त्यामुळे अवघड संगणक पहिला खेळताना नक्की जिंकतो; विजयाचा अनुभव घ्यायचा असेल तर मध्यम किंवा सोपा संगणक निवडा. मुख्य कल्पना: प्रत्येक वेळी शक्य असल्यास पराजय-स्थिती प्रतिस्पर्ध्यासाठी सोडा; पराजय-स्थितीत सर्वात चिकाटीची चाल निवडा. जिंकल्यास 100 गुण, हरल्यास किंवा तीन वेळा पुनरावृत्तीने बरोबरी झाल्यास 20 गुण.'
+    ],
+    id: [
+      'Aturan: masing-masing pihak punya dua tangan, dan awalnya masing-masing bernilai 1. Bergiliran: serang—sentuhkan satu tanganmu yang masih hidup ke satu tangan lawan yang masih hidup; tangan yang disentuh ditambah nilai tanganmu, dan jika mencapai 5 atau lebih ia mati menjadi 0; bagi—jika kedua tangan masih hidup, total jari kedua tangan boleh dibagi ulang menjadi dua tangan yang masing-masing minimal 1 dan maksimal 4 (misalnya 2+2 dapat dibagi menjadi 1+3, dan 2+3 dapat dibagi menjadi 1+4), tetapi hasil yang sama dengan saat ini tidak dihitung sebagai satu langkah. Tangan mati tidak bisa menyerang, tidak bisa diserang, dan tidak bisa hidup kembali lewat pembagian. Pemain yang kedua tangannya mati kalah; langkah yang membuat kedua tangan lawan mati langsung menang. Jika posisi yang sama (pihak yang sama mendapat giliran, keempat tangan sama) muncul untuk ketiga kalinya, dinyatakan seri.',
+      'Kontrol dan tingkat kesulitan: saat giliranmu, bagian bawah menampilkan semua langkah sah: A→B berarti memakai tangan A milikmu untuk memukul tangan B milik lawan, ⇄x+y berarti membagi menjadi x dan y; ketuk tombolnya untuk menjalankan. Bagian atas menampilkan nilai tangan kedua pihak (0 berarti tangan mati), giliran saat ini, dan sisa «Petunjuk». Komputer tingkat Mudah memilih langkah sah secara acak (petunjuk 3 kali); komputer tingkat Normal bersifat greedy: jika bisa mematikan satu tangan lawan, ia mengutamakan mematikan tangan bernilai tertinggi (agar total nilai tangan lawan yang tersisa paling kecil), jika tidak ia melangkah menurut urutan tetap (serang dulu, baru bagi; nilai kecil diutamakan) (petunjuk 2 kali); komputer tingkat Sulit dan tombol «Petunjuk» memakai analisis maju-mundur menang-kalah yang sepenuhnya tepat (petunjuk 1 kali). «Petunjuk» akan menjelaskan apakah setelah langkah ini lawan berada di posisi kalah atau masih bisa menang; «Mulai ulang» memulai dari awal.',
+      'Strategi dan penilaian: seluruh 225 posisi sah (dua tangan tiap pemain diurutkan dari kecil ke besar, bernilai 0–4) dapat digolongkan menjadi posisi menang atau posisi kalah, tanpa seri teoretis: 160 posisi menang dan 65 posisi kalah. Posisi awal (1,1) melawan (1,1) adalah posisi kalah: pemain pertama hanya punya satu langkah 1→1, setelah itu lawan punya balasan yang pasti menang—karena itu komputer Sulit pasti menang bila bergerak lebih dulu; untuk merasakan kemenangan, pilihlah komputer Normal atau Mudah. Gagasan kuncinya: setiap kali usahakan meninggalkan posisi kalah untuk lawan; di dalam posisi kalah, pilih langkah yang paling ulet. Menang 100 poin, kalah atau seri karena pengulangan tiga kali 20 poin.'
+    ],
+    vi: [
+      'Luật chơi: Mỗi bên có hai bàn tay, ban đầu mỗi tay là 1. Thay phiên ra tay: Tấn công — dùng một bàn tay còn sống của mình chạm vào một bàn tay còn sống của đối thủ, bàn tay bị chạm cộng thêm số ngón tay của bạn, đạt tới 5 hoặc hơn thì chết và trở thành 0; Chia tay — khi cả hai tay đều còn sống, có thể chia lại tổng số ngón của hai tay thành hai tay mỗi tay ít nhất 1, nhiều nhất 4 (như 2+2 có thể chia thành 1+3, 2+3 có thể chia thành 1+4), kết quả giống như hiện tại không tính là một nước. Tay chết không thể tấn công, không thể bị đánh, cũng không thể hồi sinh nhờ chia tay. Người có cả hai tay đều chết sẽ thua; nước đi khiến cả hai tay đối thủ đều chết sẽ thắng ngay lập tức. Cùng một thế cờ (cùng bên đi, bốn tay giống hệt nhau) xuất hiện lần thứ ba thì tính là hòa.',
+      'Thao tác và độ khó: Khi đến lượt bạn, phía dưới liệt kê toàn bộ nước đi hợp lệ: A→B nghĩa là dùng tay A của bạn đánh vào tay B của đối thủ, ⇄x+y nghĩa là chia tay thành x và y; bấm nút là thực hiện. Phía trên hiển thị số ngón tay của hai bên (0 là tay chết), lượt hiện tại và số lượt gợi ý. Mức Dễ máy tính chọn ngẫu nhiên nước hợp lệ (3 gợi ý); mức Thường máy tính tham lam: nếu có thể đánh chết một tay của đối thủ thì ưu tiên hạ tay có giá trị cao nhất (khiến tổng giá trị các tay còn lại của đối thủ nhỏ nhất), nếu không thì đi theo thứ tự cố định (tấn công trước, rồi chia tay, giá trị nhỏ ưu tiên trước) (2 gợi ý); mức Khó và gợi ý dùng suy luận ngược thắng thua hoàn toàn chính xác (1 gợi ý). “Gợi ý” sẽ cho biết sau nước này đối thủ là thế thua hay vẫn có thể thắng; “Chơi lại” bắt đầu lại.',
+      'Chiến thuật và tính điểm: Toàn bộ 225 thế cờ hợp lệ (hai tay mỗi người xếp từ nhỏ đến lớn, giá trị 0–4) đều có thể phân thành thế thắng hoặc thế thua, không có hòa theo lý thuyết: 160 thế thắng, 65 thế thua. Thế mở màn (1,1) đấu với (1,1) là thế thua: người đi trước chỉ có một nước 1→1, sau đó đối thủ có nước đáp trả quyết thắng — nên máy tính mức Khó đi trước là thắng; muốn trải nghiệm chiến thắng có thể chọn máy tính mức Thường hoặc Dễ. Tư tưởng then chốt: mỗi lần cố gắng để lại thế thua cho đối thủ; trong thế thua hãy chọn nước ngoan cường nhất. Thắng được 100 điểm, thua hoặc ba lần lặp lại tính hòa được 20 điểm.'
+    ],
+    hi: [
+      'नियम: दोनों खिलाड़ियों के पास दो-दो हाथ हैं, शुरू में हर हाथ 1 पर है। बारी-बारी चलें: हमला — अपने एक जीवित हाथ से प्रतिद्वंद्वी के एक जीवित हाथ को छुएँ, छुए गए हाथ में आपके हाथ की संख्या जुड़ जाती है, और वह 5 या उससे अधिक हो जाए तो वह मरकर 0 हो जाता है; बाँटना — जब दोनों हाथ जीवित हों, तो दोनों हाथों की कुल उँगलियों को फिर से ऐसे दो हिस्सों में बाँट सकते हैं जिनमें हर एक कम-से-कम 1 और ज़्यादा-से-ज़्यादा 4 हो (जैसे 2+2 को 1+3 में, 2+3 को 1+4 में बाँट सकते हैं); मौजूदा स्थिति जैसा ही नतीजा कोई चाल नहीं मानी जाती। मरा हुआ हाथ न हमला कर सकता है, न उस पर हमला हो सकता है, और न बाँटकर उसे ज़िंदा किया जा सकता है। जिसके दोनों हाथ मर जाएँ वह हारता है; जिस चाल से प्रतिद्वंद्वी के दोनों हाथ मर जाएँ, वह चाल तुरंत जीत दिला देती है। अगर एक ही स्थिति (एक ही पक्ष की बारी, चारों हाथ समान) तीसरी बार आए, तो मुकाबला बराबरी पर माना जाता है।',
+      'नियंत्रण और कठिनाई: आपकी बारी आने पर नीचे सभी वैध चालें दिखती हैं: A→B का मतलब है अपने A हाथ से प्रतिद्वंद्वी के B हाथ पर प्रहार करना, और ⇄x+y का मतलब है x और y में बाँटना; बटन दबाते ही चाल चल जाती है। ऊपर दोनों के हाथों की संख्याएँ (0 यानी मरा हाथ), मौजूदा बारी और बचे संकेत दिखते हैं। आसान स्तर पर कंप्यूटर कोई भी वैध चाल बेतरतीब चुनता है (3 संकेत); सामान्य स्तर पर कंप्यूटर लालची है: अगर प्रतिद्वंद्वी का एक हाथ मार सकता है तो सबसे ज़्यादा मूल्य वाले हाथ को पहले मारता है (ताकि प्रतिद्वंद्वी के बचे हाथों का योग सबसे कम हो), वरना एक तय क्रम से चलता है (पहले हमला, फिर बाँटना, छोटी संख्या पहले) (2 संकेत); कठिन स्तर पर कंप्यूटर और संकेत पूरी तरह सटीक जीत-हार की पश्चगामी गणना (retrograde) का उपयोग करते हैं (1 संकेत)। “संकेत” बताता है कि इस चाल के बाद प्रतिद्वंद्वी हार की स्थिति में है या फिर भी जीत सकता है; “पुनः आरंभ” खेल फिर से शुरू करता है।',
+      'रणनीति और स्कोर: सभी 225 वैध स्थितियाँ (हर खिलाड़ी के दोनों हाथ छोटे से बड़े क्रम में, मान 0–4) या तो जीत की स्थिति हैं या हार की, कोई सैद्धांतिक बराबरी नहीं: 160 जीत की स्थितियाँ और 65 हार की स्थितियाँ। शुरुआती स्थिति (1,1) बनाम (1,1) हार की स्थिति है: पहले खिलाड़ी के पास सिर्फ़ 1→1 चाल है, जिसके बाद प्रतिद्वंद्वी के पास जीतने वाला जवाब होता है — इसलिए कठिन कंप्यूटर पहले खेलते हुए भी जीतता है; जीत का स्वाद लेना हो तो सामान्य या आसान कंप्यूटर चुनें। मुख्य विचार: हर बार कोशिश करें कि प्रतिद्वंद्वी को हार की स्थिति मिले; हार की स्थिति में सबसे ज़िद्दी चाल चुनें। जीतने पर 100 अंक, हारने पर या तीन बार दोहराव से बराबरी होने पर 20 अंक मिलते हैं।'
+    ],
+    ja: [
+      'ルール：双方ともに手が二本ずつあり、最初はそれぞれ 1 です。交互に手を指します。攻撃——自分の生きている手の一本で相手の生きている手の一本に触れ、触れられた手に自分の手の値を加えます。5 以上になればその手は死んで 0 になります。分割——両方の手が生きているとき、二本の手の値の合計を、どちらも 1 以上 4 以下の二つの値に振り分け直せます（例：2+2 は 1+3 に、2+3 は 1+4 に分割可）。現在と同じ結果になる分割は一手と数えません。死んだ手は攻撃も被攻撃もできず、分割で復活することもできません。両手とも死んだ人の負けで、相手の両手を死なせた一手で即座に勝ちです。同じ局面（同じ側の手番で、四本の手の値がすべて同じ）が三度目に現れると引き分けです。',
+      '操作と難易度：自分の番になると、合法な手が下にすべて並びます。A→B は自分の A の手で相手の B の手を攻撃することを、⇄x+y は x と y に分けることを表し、ボタンを押すとすぐに実行されます。画面上部には双方の手の値（0 は死んだ手）、現在の手番、ヒントの残り回数が表示されます。簡単な設定ではコンピュータが合法な手をランダムに選びます（ヒント 3 回）。普通の設定ではコンピュータが貪欲に動きます：相手の手を一本倒せるなら、価値が最も高い手（相手の残りの手の値の合計が最も小さくなる手）を優先して倒し、そうでなければ決まった順序（攻撃が先、次に分割、値の小さいもの優先）で指します（ヒント 2 回）。難しい設定ではコンピュータとヒントが完全に正確な勝敗の逆算を使います（ヒント 1 回）。「ヒント」は、この一手のあと相手が必敗なのか、まだ勝てるのかを説明します。「リスタート」で最初からやり直しです。',
+      '戦略と得点：合法な局面は全部で 225 あり（各自の二本の手を小さい順に並べ、値は 0–4）、すべてが必勝位か必敗位に分けられ、理論上の引き分けはありません：必勝位が 160、必敗位が 65 です。開始時の (1,1) 対 (1,1) は必敗位で、先手の手は 1→1 の一手だけ、その後は相手に必勝の応手があります——つまり難しいコンピュータは先手必勝です。勝ちを味わいたいなら、普通か簡単のコンピュータを選びましょう。肝心な考え方：毎回できるだけ必敗位を相手に残すこと、必敗位の中では最も粘れる一手を選ぶことです。勝てば 100 点、負けた場合や三度の繰り返しによる引き分けは 20 点です。'
+    ],
+    ru: [
+      'Правила: у каждого по две руки, изначально на каждой по 1. Ходы по очереди: атака — коснитесь своей живой рукой живой руки соперника; к руке, которую коснулись, прибавляется число пальцев вашей руки, и если сумма достигает 5 или больше, она умирает и становится 0; разделение — когда обе руки живы, можно перераспределить общее число пальцев на две руки, в каждой от 1 до 4 (например, 2+2 можно разделить на 1+3, а 2+3 — на 1+4); результат, совпадающий с текущим, ходом не считается. Мёртвая рука не может атаковать, её нельзя атаковать, и её нельзя оживить разделением. Игрок, у которого обе руки мертвы, проигрывает; ход, убивающий обе руки соперника, сразу приносит победу. Если одна и та же позиция (ход того же игрока, все четыре руки одинаковы) возникает в третий раз, объявляется ничья.',
+      'Управление и сложность: в ваш ход внизу перечислены все допустимые ходы: A→B означает ударить вашей рукой A по руке B соперника, ⇄x+y — разделить руки на x и y; нажмите кнопку, чтобы выполнить ход. Вверху показаны числа пальцев на руках обеих сторон (0 — мёртвая рука), текущий ход и число подсказок. На лёгком уровне компьютер случайно выбирает допустимый ход (3 подсказки); на обычном компьютер жаден: если может убить одну руку соперника, сначала убивает самую ценную (чтобы сумма оставшихся рук соперника была минимальной), иначе действует в фиксированном порядке (сначала атака, затем разделение, меньшие значения раньше) (2 подсказки); на сложном уровне и в подсказках используется полностью точный обратный перебор побед и поражений (1 подсказка). «Подсказка» объяснит, проигрывает ли соперник после этого хода или ещё может победить; «Заново» начинает игру сначала.',
+      'Стратегия и подсчёт очков: все 225 допустимых позиций (у каждого две руки, упорядоченные по возрастанию, значения 0–4) делятся на выигрышные и проигрышные, теоретических ничьих нет: 160 выигрышных и 65 проигрышных. Начальная позиция (1,1) против (1,1) — проигрышная: у первого игрока есть только ход 1→1, после которого у соперника есть выигрышный ответ — поэтому сложный компьютер, играя первым, побеждает; чтобы испытать победу, выберите обычный или лёгкий уровень. Ключевая идея: старайтесь каждый раз оставлять сопернику проигрышную позицию; из проигрышных позиций выбирайте самый упорный ход. Победа — 100 баллов, поражение или ничья из-за трёхкратного повторения — 20 баллов.'
     ]
   },
   'treblecross': {

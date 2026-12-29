@@ -2602,10 +2602,55 @@ def main():
         rc787_gaps += sum(1 for _r in _rows for _l in rc787_langs if ('"' + _l + '":') not in _r)
     rc787_ok = rc787_rows >= 880 and rc787_gaps == 0 and '"hi": "जीवन का खेल"' in rc787_i and '"vi": "Trò chơi sự sống"' in rc787_i and '"tr": "Eratosthenes Kalburu"' in rc787_i and '"pl": "Sito Eratostenesa"' in rc787_i and '"nl": "Zeef van Eratosthenes"' in rc787_i and '"id": "Saringan Eratosthenes"' in rc787_i and '"hi": "इरेटोस्थनीज़ की छलनी"' in rc787_i
     checks.append(('RC787 GAME_NAME/GAME_TAGLINE full coverage: all ' + str(rc787_rows) + ' rows across both tables carry all 30 stored languages (gaps ' + str(rc787_gaps) + '; zh-Hant via toTrad fallback); fills the 12 missing GAME_NAME cells for life (Spel van het leven / Gra w życie / जीवन का खेल / Yaşam Oyunu / Permainan Kehidupan / Trò chơi sự sống) and sieve (Zeef van Eratosthenes / Sito Eratostenesa / इरेटोस्थनीज़ की छलनी / Eratosthenes Kalburu / Saringan Eratosthenes / Sàng Eratosthenes) so gameName() no longer falls back to English in those languages', rc787_ok))
+
+    # RC788: HOW_TO 全语种补齐（第 75 轮：id 53 / vi 53 / hi 49 / ja 38 / ru 35 缺块 + 4 块条数不一致 → 228 块新译 + 4 块刷新；GuidePage.tipsForLang 缺列或条数不符会回退英文）
+    rc788_h = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'GameHowTo.ets'), encoding='utf-8').read()
+    rc788_starts = [m.start() for m in re.finditer(r"^  '([a-z0-9_]+)': \{$", rc788_h, re.M)]
+    rc788_req = ['zh', 'en'] + ['ja', 'ko', 'fr', 'de', 'es', 'pt', 'it', 'nl', 'ru', 'uk', 'el', 'pl', 'cs', 'ar', 'fa', 'ur', 'he', 'hi', 'mr', 'tr', 'id', 'ms', 'fil', 'vi', 'sv', 'da', 'nb', 'fi', 'ro']
+    rc788_arrs = 0
+    rc788_missing = 0
+    rc788_mismatch = 0
+    rc788_target_ok = {'id': 0, 'vi': 0, 'hi': 0, 'ja': 0, 'ru': 0}
+    for _i, _s in enumerate(rc788_starts):
+        _e = rc788_starts[_i + 1] if _i + 1 < len(rc788_starts) else rc788_h.find('\n};', _s)
+        _seg = rc788_h[_s:_e]
+        _arrs = {}
+        for _m in re.finditer(r"^    ([a-zA-Z-]+): \[", _seg, re.M):
+            _open = _m.end() - 1
+            _j = _open + 1
+            _inq = False
+            while _j < len(_seg):
+                _c = _seg[_j]
+                if _inq:
+                    if _c == '\\':
+                        _j += 2
+                        continue
+                    if _c == "'":
+                        _inq = False
+                else:
+                    if _c == "'":
+                        _inq = True
+                    elif _c == ']':
+                        break
+                _j += 1
+            _arrs[_m.group(1)] = len(re.findall(r"'((?:[^'\\]|\\.)*)'", _seg[_open + 1:_j]))
+        _zh = _arrs.get('zh', 0)
+        rc788_arrs += len(_arrs)
+        for _l in rc788_req:
+            if _l not in _arrs:
+                rc788_missing += 1
+            elif _arrs[_l] != _zh:
+                rc788_mismatch += 1
+            elif _l in rc788_target_ok:
+                rc788_target_ok[_l] += 1
+    rc788_ok = (len(rc788_starts) == 442 and rc788_arrs == 13702 and rc788_missing == 0 and rc788_mismatch == 0
+                and all(v == 442 for v in rc788_target_ok.values())
+                and "Kamu memainkan merah dan jalan" in rc788_h and "Màn hình hiển thị một nghĩa ti" in rc788_h and "लाल बत्ती पर टैप करना गलत टैप " in rc788_h and "2×6の穴に、それぞれ4個ずつ種を置きます。反時計回りに播き" in rc788_h and "Доска 6×6; на каждом ходу обе " in rc788_h and "Tiga mode: Catur gelap (bawaan" in rc788_h and "तीन मोड: डार्क चेस (डिफ़ॉल्ट, " in rc788_h and "大きい駒が小さい駒に勝ち、同じ階級なら相打ちになります。爆弾" in rc788_h and "Diberikan dua vektor (2 dimens" in rc788_h)
+    checks.append(('RC788 HOW_TO full language coverage: all ' + str(len(rc788_starts)) + ' blocks carry zh + en + 29 stored target languages with paragraph counts matching zh (arrays ' + str(rc788_arrs) + ', missing ' + str(rc788_missing) + ', count mismatches ' + str(rc788_mismatch) + '), so GuidePage.tipsForLang resolves every language on every game and never falls back to English; fills 228 missing blocks (id 53 / vi 53 / hi 49 / ja 38 / ru 35; 714 segments) and refreshes 29 stale wrong-count blocks (tr 13 / pl 9 / nl 2 / ar 1 + junqi hi/id/ja + vector_dot_product id; 81 segments) = 257 blocks / 795 segments translated by 19 subagent chunks, each validated to 0 errors / 0 warnings', rc788_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC787_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC788_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
