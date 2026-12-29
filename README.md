@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT">
 </p>
 
-> **版本状态**：**v2.0.1 已发布**（355 款游戏 / 12 语言 / 420 个 `.ets`） · **v2.1.0 开发中**（440 款游戏 / 32 语言 / 532 个 `.ets`，每日推进）。下文数字描述的是开发中的 v2.1.0。
+> **版本状态**：**v2.0.1 已发布**（355 款游戏 / 12 语言 / 420 个 `.ets`） · **v2.1.0 开发中**（441 款游戏 / 32 语言 / 533 个 `.ets`，每日推进）。下文数字描述的是开发中的 v2.1.0。
 
 
 
@@ -21,13 +21,13 @@
 </p>
 
 <p align="center">
-  <b>440 款小游戏，不用联网也能玩。</b><br>
+  <b>441 款小游戏，不用联网也能玩。</b><br>
   点开就玩。
 </p>
 
 ---
 
-> 局域网联机 **55 款**（`LanLobby.LAN_GAMES` 白名单；2026-12-19 新增 #435 约特棋）；游戏总数 440 款。
+> 局域网联机 **55 款**（`LanLobby.LAN_GAMES` 白名单；2026-12-19 新增 #435 约特棋）；游戏总数 441 款。
 
 
 > AI 难度三档可量化：困难档两层搜索（亚马逊 762 候选/≈736ms）对简单档抽样（147 候选/≈85ms）。
@@ -35,7 +35,7 @@
 ## 这是什么
 
 **One More** 是一套为 HarmonyOS（鸿蒙）原生开发的**单机小游戏合集** ——
-440 款游戏，覆盖数字、逻辑、文字、记忆、反应、棋类、卡牌、街机、节奏、策略、经营、空间、聚会等类型，
+441 款游戏，覆盖数字、逻辑、文字、记忆、反应、棋类、卡牌、街机、节奏、策略、经营、空间、聚会等类型，
 全部**离线运行**，**不采集任何个人信息**，**没有广告、没有内购**。
 
 一款用 ArkTS / ArkUI 从零写出的应用。第一次把「想法 → 代码 → 装进自己手机」这条路完整走完
@@ -45,15 +45,15 @@
 
 | | |
 |---|---|
-| 🎮 **440 款游戏** | 数字 / 逻辑 / 文字 / 记忆 / 反应 / 棋类 / 卡牌 / 街机 / 策略 / 经营 / 空间 / 聚会，一局一个 |
-| 📴 **完全离线** | 440 款游戏都不用联网也能玩。网络权限只用于两件事：同一 Wi-Fi 下的局域网对战，与华为游戏服务的账号校验 |
+| 🎮 **441 款游戏** | 数字 / 逻辑 / 文字 / 记忆 / 反应 / 棋类 / 卡牌 / 街机 / 策略 / 经营 / 空间 / 聚会，一局一个 |
+| 📴 **完全离线** | 441 款游戏都不用联网也能玩。网络权限只用于两件事：同一 Wi-Fi 下的局域网对战，与华为游戏服务的账号校验 |
 | 🛰️ **局域网对战** | 同一 Wi-Fi 直接建房/加入，无服务器、不上传数据；已接入 **55 款**（棋类/牌类/骰子/竞速；完整名单见 `LanLobby.LAN_GAMES` 白名单；2026-12-19 新增 #435 约特棋，房主执紫先手/加入方执琥珀后手，协议 `m<kind>,<from>,<to>,<bonus>`，含暂停/投票重开/快捷喊话/观战/复盘） |
 | 🌍 **32 种语言** | 简繁中文、英、日、韩、法、德、俄、西、葡、意、阿拉伯、土耳其、越南、印尼、印地、荷兰、波兰、乌克兰、瑞典、丹麦、挪威、马来、希腊、芬兰、捷克、罗马尼亚、菲律宾、波斯、乌尔都、希伯来、马拉地 |
 | 🎨 **皮肤系统** | 经典 / 木质 / 纸张 / 霓虹 / 像素 / 护眼，全局与小游戏棋盘一起换，持久化 |
 | 🤖 **AI 与提示** | 棋类分级 AI、提示与「为什么这一步」、找游戏对话（端侧规则优先，云端为可选增强） |
 | 🔒 **零采集** | 不收集、不上传任何信息；游戏记录只存在你自己的手机上 |
 | 🌗 **深色模式** | 跟随系统 / 手动切换，运行时切换不重启 |
-| 🏆 **成长系统** | 经验值、等级、连续天数、**100** 个成就徽章、440 款通关进度 |
+| 🏆 **成长系统** | 经验值、等级、连续天数、**100** 个成就徽章、441 款通关进度 |
 | 🧠 **AI 会解释** | 象棋/中象/将棋/军棋每步给出「为什么」（吃子、将军、升变、同归等），可复算 |
 | 📊 **统计** | 每款游戏的游玩次数、最佳成绩、完成度 |
 
@@ -70,7 +70,7 @@
 entry/src/main/ets/
 ├── entryability/      应用入口（含游戏服务初始化）
 ├── core/              核心层
-│   ├── GameRegistry   440 款游戏的元数据注册表
+│   ├── GameRegistry   441 款游戏的元数据注册表
 │   ├── ProgressStore  进度/统计/73 个成就
 │   ├── I18n           32 语言字典 + 系统语言检测
 │   ├── Skin           皮肤系统
@@ -107,11 +107,11 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 
 | | |
 |---|---|
-| 游戏款数 | **440** |
+| 游戏款数 | **441** |
 | 成就 | **100** |
 | 支持语言 | **32** |
 | 界面文案语种 | **5324 条全 ≥16 语** |
-| 规则页语种 | **每款 ≥26 语**（440/440） |
+| 规则页语种 | **每款 ≥26 语**（441/441） |
 | 局域网棋类 | **55** 款 |
 | 文本门禁 | **49/49**（`tools/check_all.py`；含第 44 道「游戏查重」`check_game_dupes.py`、第 45 道「占位符一致」`check_i18n_placeholders.py`（占位符集 + 每键 ≥31 语）、第 46 道「多语言覆盖」`check_i18n_coverage.py`（HowTo 规定 26 语每语 ≥3 段非空 + GAME_NAME/GAME_TAGLINE extra15 全齐非空 + enName/enTagline 非空；`--selftest` 13 例）、第 47 道「多语言表归属」`check_i18n_orphans.py`（GAME_NAME/GAME_TAGLINE 反向检查：不得有未豁免孤立行、每款须有行；历史豁免 life/sieve；`--selftest` 8 例）、第 48 道「译文语种卫生」`check_i18n_language_hygiene.py`（非 ja/zh 列禁汉字/假名；ru/ar/hi/ko/ja 值中凡含拉丁字母须有本土文字（v2 任意长度，短词也查；12 项合理缩写入 `LATIN_ALLOW`）；历史豁免已于 RC495–RC499 清零；过期豁免检测保留；`--selftest` 22 例）、第 49 道「名称标语语种」`check_i18n_titles_hygiene.py`（GAME_NAME/GAME_TAGLINE 逐行 JSON：非 ja/zh 禁汉字/假名；ru/ar/hi/ko/ja 禁纯拉丁（任意长度）；9 个专名白名单（Y / Go-No-Go / N-back）；过期豁免与空行检测；`--selftest` 20 例）；§1062/§1068/§1069/§1082/§1083/§1089/§1091/§1097） |
 | ArkTS 源码 | **514 个 `.ets` 文件** |
@@ -2499,7 +2499,9 @@ EN最终初始205,603B/选中203,386B沿用RC639 E073终证：`Hint／Undo／2 p
 
 > **RC778（2026-12-29）：新游戏 #441 动物将棋 Dobutsu Shogi —— 3×4 迷你动物将棋（BOARD 47→48，440 款，32 语）**：日本流传的 3 列 × 4 行 12 格迷你将棋（Moddable Rules「Dobutsu Shogi」+ Vancouver Shogi Club「Animal Shogi」双源核规）。每方 4 子：狮子（王，8 方向 1 格）、长颈鹿（正交 1 格）、大象（斜 4 方向 1 格）、小鸡（向前 1 格，到对方底线必须升变为母鸡；母鸡走除斜后方外 6 方向）；吃子入持驹（母鸡被吃降回小鸡），可花一手打入任意空格；小鸡直接打在底线不升变且不能再动；任何走法不得让己方狮子被吃；吃对方狮子胜；己方狮子安全走到对方底线立即胜（入阵胜）；无合法着法（将死 / 困毙）判负；同一局面（棋盘 + 双方持驹 + 行棋方）第三次出现判和。新增 `entry/src/main/ets/games/GDobutsu.ets`（原创引擎 `dbPseudo / dbApply / dbWinMove / dbLegal / dbNegamax / dbIterDeep / dbEasyPick / dbChooseAi / dbHint`；简单 = 1 层前三随机 60/25/15 + 立即获胜步必走、普通 = 迭代加深 6 层 800ms、困难 = 10 层 1500ms、提示 2/3 层 700ms 确定性；AI 档根节点**全窗口求精确值 + 同分随机 / 尾部洗牌**，顺带消除 RC777 收窄窗口上界被误当同分的风险；叶子末端检查修复地平线漏杀；`DOBUTSUTEST` 11 项断言；Canvas **270×348** 原创动物图形棋子 + 持驹筹码打入交互 + 深 / 浅色自动配色；日志 `DOBUTSU_*`）→ 注册表 **440 款 / BOARD 48**；豆包原创图标 `gico_dobutsu_shogi.png`（137,500 B，tint `#E3E1C9`）；**32 语**名称 / 标语 / 四段 HowTo / 界面（新增 21 行 DICT × 31 译语，复用 22 个既有 31 语键）。最终包 `release/onemore-2.1.0-rc778-debug-signed.hap` **1,042,342,195 B（994.05 MiB，较 RC777 +569,559 B）** / SHA-256 `9404b5c0817b164be4be41a27d6185b834665766dab339e579b9f976d2048f64`；两次构建：首次冷编译 46m30s、布局压缩重编 37m32s。真机（onemore_fold，瘦身验证副本 885,306,898 B）：`DOBUTSUTEST PASS` 11/11；zh 浅色首屏 9/9、ar RTL 9/9、zh 深色 9/9；人类吃子 / 打入（小鸡、大象）、电脑吃子 / 打入与三次重复和棋 `DOBUTSU_END outcome=draw reason=repeat score=35 my=3 ai=3 hintsUsed=1 moves=26` 全程日志逐手校验；**32 语浅色矩阵 32/32 allOk、288/288 串**（首建实测非中文两行标语 / 消息把按钮挤出首屏 → 压缩布局重编后全过）；`GATES PASS 51/51`、`RC778_GUARDRAIL_SELFCHECK PASS 119/119`；详见 [RC778 文档](docs/RC778-新游戏441-动物将棋DobutsuShogi-3x4迷你将棋-吃子入持驹-32语.md)。
 >
-> **RC781（2026-12-29，最新可安装包）：苏拉卡尔塔棋 + 达拉棋 AI 重复局面规避 —— 把 RC780 动物将棋验证过的同一机制推广到另外两款新游戏（零 i18n / 界面 / 注册表改动）**：`GSurakarta.ets` 新增 `let skRepKeys` + `skPosKey(b, turn)`、`GDara.ets` 新增 `let drRepKeys` + `drPosKey(b, phase, turn)`（键格式与各自 `recordDraw` 逐字一致，`recordDraw` 改用共享键函数）；`aiTurn` 选步前 `…RepKeys = this.posSeen.slice()`、选完清空；`skIterDeep` / `drIterDeep` 根循环对 AI 档（`jitterTie = limitMs > 700` → 普通 800ms / 困难 1500ms）的非胜分着法（`v < SK_MATE/DR_MATE − 1000`）统计走后局面键出现次数 `seen`：`seen >= 2`（走完即第 3 次重现 → 立即和棋）→ `v = -250`；`seen === 1`（第 2 次重现）→ `v = v - 50`；胜分不罚；**提示档（700ms，`jitterTie=false`）与简单档不读重复表**；RC779 全窗口精确值 / RC777 同分随机 / 评估 / 计分 / 日志 / 界面 / i18n 全未改。最终包 `release/onemore-2.1.0-rc781-debug-signed.hap` **1,042,347,632 B（994.06 MiB，较 RC780 −1,757 B）** / SHA-256 `5d5e1adc09a309c3437b55a013656d0094e9bb9de444703d057471d0d29b3752`；`BUILD SUCCESSFUL in 10 min 32 s 701 ms`。真机（onemore_fold，瘦身副本 885,312,328 B）：苏拉卡尔塔棋人 26→20 ×3 → `10→15 / 7→14 / 7→14`（2 个真同分，`depth=2 nodes=375 value=-2 ms=31–44`）、`SURAKARTATEST PASS` 10/10 ×3；达拉棋人中心 14 落子 ×3 → 电脑首应 `drop to=9 / 17 / 28`（3 个不同真同分落点，`depth=2 nodes=870 value=-102 ms=93–191`）、`DARATEST PASS` 11/11 ×3；`GATES PASS 51/51`、`RC781_GUARDRAIL_SELFCHECK PASS 122/122`（RC779 旧护栏 `jitterTie` 计数改 ≥5）；详见 [RC781 文档](docs/RC781-苏拉卡尔塔棋与达拉棋AI重复局面规避-同一机制推广.md)。
+> **RC782（2026-12-29，最新可安装包）：新游戏 #442 法诺罗纳 Fanorona —— 5×9 马达加斯加传统棋（撞吃 / 退吃 / 强制吃子 / 连吃），**441 款 / BOARD 49 / 32 语**（DICT 7250→7268 行、HowTo +1 块 31 语块 × 4 段）**：新增 `GFanorona.ets`（1,114 行）：强点 `r+c` 偶 8 向、弱点 4 向；除中心外 44 点摆满、双方各 22 子；**有吃子必须吃**；撞吃（落点延长线连续敌子）/ 退吃（身后连续敌子）同一步可二选一时弹「撞吃 / 退吃」按钮；连吃可选停止（「停手」），禁回访已到点、禁连续同方向，允许落回早先被吃空的点；吃光对方或对方无合法着法胜，三次重复 / 80 半回合无吃子和；三档 AI（简单 1 层前三随机 / 普通 2 层 800ms / 困难 4 层 1500ms）+ 提示与「为什么」+ AI 档重复局面惩罚（−250/−50，同 RC780/781 机制）+ 全窗口真同分随机；`FANORONATEST` 12 项；图标 `gico_fanorona.png`（256×256 RGBA 167,919 B / `4c5b69e6…`，豆包 1536 水彩原图 → 1024 源图 2,207,652 B，目视复核通过，tint `#977A5B`）。最终包 `release/onemore-2.1.0-rc782-debug-signed.hap` **1,042,912,329 B（994.60 MiB，较 RC781 +564,697 B）** / SHA-256 `fb88cca5fb04b82af9bd2bc7da12817634ecf13f82dd92d71c7d0f0c70d262d7`；`BUILD SUCCESSFUL in 38 min 14 s 547 ms`。真机（onemore_fold，瘦身副本 885,774,854 B）：`FANORONATEST PASS`（ms=352/606）、中文浅色提示 12→22 caps=2 / 人 21→22 撞吃 4 子 / AI 5 步连吃 8 子（32→23→24→14→22→21，Python 原型逐字复核）/ 再提示 13→22 caps=7 steps=4；**浅色 32/32 allOk 288/288 + 深色 32/32 allOk 288/288**；`zh_dark.png`、`zh_guide.png`、`ar_guide.png`（RTL）实拍；`GATES PASS 51/51`、`RC782_GUARDRAIL_SELFCHECK PASS 123/123`。详见 [RC782 文档](docs/RC782-新游戏442-法诺罗纳Fanorona-5x9撞吃退吃连吃-32语.md)。
+>
+> **RC781（2026-12-29）：苏拉卡尔塔棋 + 达拉棋 AI 重复局面规避 —— 把 RC780 动物将棋验证过的同一机制推广到另外两款新游戏（零 i18n / 界面 / 注册表改动）**：`GSurakarta.ets` 新增 `let skRepKeys` + `skPosKey(b, turn)`、`GDara.ets` 新增 `let drRepKeys` + `drPosKey(b, phase, turn)`（键格式与各自 `recordDraw` 逐字一致，`recordDraw` 改用共享键函数）；`aiTurn` 选步前 `…RepKeys = this.posSeen.slice()`、选完清空；`skIterDeep` / `drIterDeep` 根循环对 AI 档（`jitterTie = limitMs > 700` → 普通 800ms / 困难 1500ms）的非胜分着法（`v < SK_MATE/DR_MATE − 1000`）统计走后局面键出现次数 `seen`：`seen >= 2`（走完即第 3 次重现 → 立即和棋）→ `v = -250`；`seen === 1`（第 2 次重现）→ `v = v - 50`；胜分不罚；**提示档（700ms，`jitterTie=false`）与简单档不读重复表**；RC779 全窗口精确值 / RC777 同分随机 / 评估 / 计分 / 日志 / 界面 / i18n 全未改。最终包 `release/onemore-2.1.0-rc781-debug-signed.hap` **1,042,347,632 B（994.06 MiB，较 RC780 −1,757 B）** / SHA-256 `5d5e1adc09a309c3437b55a013656d0094e9bb9de444703d057471d0d29b3752`；`BUILD SUCCESSFUL in 10 min 32 s 701 ms`。真机（onemore_fold，瘦身副本 885,312,328 B）：苏拉卡尔塔棋人 26→20 ×3 → `10→15 / 7→14 / 7→14`（2 个真同分，`depth=2 nodes=375 value=-2 ms=31–44`）、`SURAKARTATEST PASS` 10/10 ×3；达拉棋人中心 14 落子 ×3 → 电脑首应 `drop to=9 / 17 / 28`（3 个不同真同分落点，`depth=2 nodes=870 value=-102 ms=93–191`）、`DARATEST PASS` 11/11 ×3；`GATES PASS 51/51`、`RC781_GUARDRAIL_SELFCHECK PASS 122/122`（RC779 旧护栏 `jitterTie` 计数改 ≥5）；详见 [RC781 文档](docs/RC781-苏拉卡尔塔棋与达拉棋AI重复局面规避-同一机制推广.md)。
 >
 > **RC780 补记（第 58 轮，纯文档，HAP 不变 RC780）**：补齐动物将棋困难档与提示档真机抽样（onemore_fold，瘦身副本 885,314,088 B）：**困难档**（`--ps diff hard` → `diff=2 hints=1`，1500ms 全窗口 + RC780 重复惩罚路径）人 7→4 局面 5 次均 `capture 1→4 depth=5 nodes=6400–6912 ms=1506–1517 value=16`；人 10→8 局面 4 次均 `move 0→3 depth=6 nodes=6528–9984 ms=1508–1535 value=-16` —— 两局面困难档最优步唯一故未触发同分随机（符合「只对真同分随机」），困难档实测达 5–6 层、6400–9984 节点；**提示档**（700ms 窄窗）3 次逐字一致 `move 7→4 depth=2 nodes=20 value=-8 hintsLeft=1 my=4 ai=3 score=95`（ms 14/30/31）与同一提示/「为什么」文案，节点数与 RC778 相同（未受全窗口 / 重复惩罚影响）；每次有效启动 `DOBUTSUTEST PASS` 11/11；`GATES PASS 51/51`、`RC780_GUARDRAIL_SELFCHECK PASS 121/121`；详见 [RC780 补记](docs/RC780-补记-动物将棋困难档全窗口与提示确定性真机抽样.md)。
 >

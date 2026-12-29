@@ -1,0 +1,35 @@
+{
+ "round": 62,
+ "rc": "RC782",
+ "game": "#442 法诺罗纳 Fanorona",
+ "icon": {
+  "file": "gico_fanorona.png",
+  "bytes": 167919,
+  "sha256": "4c5b69e6865477870405dfdfe6a4c7d0344dc79954036d5dbd849548cae83b8b",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#977A5B",
+  "source": "icon_src_1024.png",
+  "sourceBytes": 2207652,
+  "sourceSha256": "82c9c22be3b8b5f73040138716a610c153bf49bd95da3a37c4903490ffe5c666",
+  "sourceRaw": "doubao-cli 1536x1536 RGB output, resized to 1024 and rounded-corner masked (radius 224)",
+  "generator": "Doubao CLI image generation (prompt in out/art_rc782_icon/jobs.json)",
+  "visualReview": "OK: original watercolor board with black and ivory stones, flying captured stones with gold arc, lemur tail, palm leaves; no text, no watermark, no third-party IP; terracotta/teal/cream palette"
+ },
+ "files": [
+  {
+   "file": "gico_fanorona.png",
+   "bytes": 167919,
+   "sha256": "4c5b69e6865477870405dfdfe6a4c7d0344dc79954036d5dbd849548cae83b8b"
+  },
+  {
+   "file": "icon_src_1024.png",
+   "bytes": 2207652,
+   "sha256": "82c9c22be3b8b5f73040138716a610c153bf49bd95da3a37c4903490ffe5c666"
+  }
+ ],
+ "count": 2
+}
