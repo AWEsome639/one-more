@@ -2570,10 +2570,19 @@ def main():
     rc784_how_ok = len(re.findall(r"\n  '([a-z0-9_]+)': \{", rc784_how)) >= 442 and len(re.findall(r'^    [a-z-]+: \[', rc784_hb, re.M)) == 31 and len(re.findall(r"^      '", rc784_hb, re.M)) == 124 and all(('\n    ' + x + ': [') in rc784_hb for x in rc784_hlangs) and '5×5' in rc784_hb
     rc784_ok = rc784_icon_ok and rc784_reg_ok and rc784_wire_ok and rc784_engine_ok and rc784_i18n_ok and rc784_gi_ok and rc784_how_ok
     checks.append(('RC784 new game #443 Onitama 鬼手棋 (BOARD 49->50; 442 games / 32 languages): original ArkTS engine for the 5x5 card-driven abstract game (5 pieces per side: Master centre of home row on the Temple square + 4 Students; 16 move cards Tiger/Dragon/Frog/Rabbit/Crab/Elephant/Goose/Rooster/Monkey/Mantis/Horse/Ox/Crane/Boar/Eel/Cobra with 2-4 relative (forward, side) jumps; each game deals 5 cards at random (2+2 hands + 1 open Exchange card whose stamp colour decides the starter: 8 red / 8 blue); on a turn play one card, jump any own piece per its pattern (leaping allowed, no landing on own piece, capture by landing), used card becomes the new Exchange card and the old one joins the hand (5-card rotation); if neither card moves anything the side must still exchange one card and pass; win by the Way of the Stone (capture enemy Master) or Way of the Stream (own Master onto the enemy Temple); threefold full-state repetition or 80 plies without a capture = draw; easy 1-ply top-3 weighted random / normal iterative depth 3 800ms / hard iterative depth 5 1500ms; hints 2/3 ply deterministic 700ms; root exact windows + equal-best randomization + repetition penalty (-250/-50) same mechanism as RC780/RC782; ONITAMATEST 12 assertions t1..t12; icon gico_onitama.png 143304 B sha256 9c31f6b9... (Doubao watercolour, 442nd tint #D5C1AA); I18n GAME_NAME/GAME_TAGLINE rows (31 langs each), GameI18n 39 new DICT rows (31 langs each; 3 keys prefixed 走法卡· to avoid collisions with existing 换牌/电脑手牌/你的手牌), GameHowTo onitama block (31 languages x 4 paragraphs, 96557 chars), GameRegistry row (BOARD, Palette.violet), GameIcons/IconTint/GameHost wiring; Python reference out/verify/rc784/onitama_ref.py', rc784_ok))
+    # RC785: i18n 缺口修复（RC784 规则页实拍发现 hi 分类胶囊退英文 Board）— EXTRA 8 个分类标签除 zh-Hant 走 toTrad 回退外 30 语全覆盖；棋类/棋牌/联机 补 hi；返回 补 hi/pl
+    rc785_i = io.open(os.path.join(ROOT, 'entry', 'src', 'main', 'ets', 'core', 'I18n.ets'), encoding='utf-8').read()
+    def rc785_row(k):
+        m = re.search(r'^  "' + re.escape(k) + r'": \{([^\n]*)\},?\s*$', rc785_i, re.M)
+        return m.group(1) if m else ''
+    rc785_langs = ['ja', 'ko', 'fr', 'de', 'es', 'pt', 'it', 'nl', 'ru', 'uk', 'el', 'pl', 'cs', 'ar', 'fa', 'ur', 'he', 'hi', 'mr', 'tr', 'id', 'ms', 'fil', 'vi', 'sv', 'da', 'nb', 'fi', 'ro']
+    rc785_cats_ok = all(('"' + l + '":') in rc785_row(k) for k in ['全部', '经典', '棋类', '逻辑', '数字', '记忆', '文字', '空间'] for l in rc785_langs)
+    rc785_ok = rc785_cats_ok and '"hi": "बोर्ड"' in rc785_row('棋类') and '"hi": "बोर्ड और कार्ड"' in rc785_row('棋牌') and '"hi": "ऑनलाइन"' in rc785_row('联机') and '"hi": "वापस"' in rc785_row('返回') and '"pl": "Wróć"' in rc785_row('返回') and rc785_row('棋类').count('"hi":') == 1
+    checks.append(('RC785 i18n gap fix: all 8 category labels cover 30 stored languages (zh-Hant via toTrad fallback) in I18n EXTRA; 棋类/棋牌/联机 gained hi translations and 返回 gained hi+pl so the hi rules-page category chip no longer falls back to English Board (EXTRA broader backlog 168 rows / hi95 ja55 vi36 nl21 pl21 id12 tr9 ru9 fr4 tracked as follow-up)', rc785_ok))
     ok = all(v for _, v in checks)
     for label, passed in checks:
         print(('PASS ' if passed else 'FAIL ') + label)
-    print('RC784_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
+    print('RC785_GUARDRAIL_SELFCHECK ' + ('PASS' if ok else 'FAIL') + ' %d/%d; fixtures temporary only; no repo game/DICT/HAP writes' % (sum(1 for _, v in checks if v), len(checks)))
     return 0 if ok else 1
 
 
