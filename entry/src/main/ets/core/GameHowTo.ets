@@ -60707,6 +60707,163 @@ export const HOW_TO: Record<string, HowTo> = {
       'कठीणता, इशारे आणि गुण: कठीणता केवळ संगणकाची ताकद आणि इशाऱ्यांची संख्या बदलते — संगणक नेहमी कायदेशीर चाली खेळतो, कधीही फसवणूक करत नाही किंवा सोंगटे भेट देत नाही. सोपे: फक्त एक चाल पुढे पाहतो आणि सर्वोत्तम तीन चालींमधून यादृच्छिकपणे निवडतो (वजने 60/25/15), 3 इशारे; साधारण: 800 मिलिसेकंदांत जास्तीत जास्त 3 स्तरांपर्यंत टप्प्याटप्प्याने खोल जातो, 2 इशारे; कठीण: 1500 मिलिसेकंदांत जास्तीत जास्त 5 स्तरांपर्यंत शोधतो, 1 इशारा. सूचना पाहण्यासाठी «इशारा» वर टॅप करा: खेळायच्या कार्डाभोवती आकाशी रेषा, सुरुवातीच्या घराभोवती आकाशी वर्तुळ आणि गंतव्यस्थानाभोवती हिरवे वर्तुळ दिसते, तसेच किती स्तर पाहिले गेले आणि प्रत्येक बाजूकडे किती सोंगटे शिल्लक राहतील हेही सांगितले जाते; इशारा कधीही तुमच्याजागी चालत नाही. विजय 100 गुण, बरोबरी 40, पराजय 20; प्रत्येक इशाऱ्याची किंमत 5 गुण आणि किमान 20 गुण. टीप: तुम्ही आता खेळत असलेले कार्डच प्रतिस्पर्धी दोन फेऱ्यांनंतर वापरू शकतो — चालण्यापूर्वी दोन्ही हात मोजा.',
     ],
   },
+  'cribbage': {
+    zh: [
+      '52 张牌，各发 6 张；各弃 2 张进庄家的 crib，翻 1 张起始牌（是 J 则庄家得 2 分）；首手电脑坐庄，之后每手轮换',
+      '出牌凑点：轮流打牌让累计不超过 31；凑 15 得 2 分、正好 31 得 2 分、对子 2/6/12 分、顺子按张数；都没牌可出时最后出牌者得 1 分',
+      '出完后依次计分：非庄家手牌 → 庄家手牌 → 庄家 crib；凑 15 每组 2 分、对子 2 分、顺子按长度×重数、同花 4 或 5 分、手牌 J 与起始牌同花 +1；先到 121 分者胜',
+    ],
+    en: [
+      '52-card deck; each side gets 6 cards and discards 2 into the dealer\'s crib, then 1 starter is turned (a Jack gives the dealer 2 points); the computer deals first, then the deal alternates each hand',
+      'Pegging: players alternate cards to keep the running count at 31 or less; 15 scores 2, exactly 31 scores 2, pairs score 2/6/12, and runs score their length; when neither can play, the last player to play scores 1',
+      'Then score in order: non-dealer\'s hand → dealer\'s hand → dealer\'s crib; fifteens 2 each, pairs 2, runs length × multiplicity, flush 4 or 5, and a Jack matching the starter\'s suit in hand scores 1; first to 121 points wins',
+    ],
+    ja: [
+      '52 枚のカードを 6 枚ずつ配り、それぞれ 2 枚をディーラーのクリブに捨ててから、スターターを 1 枚めくります（J ならディーラーに 2 点）。最初の手はコンピューターがディーラーで、その後は手ごとに交代します',
+      'ペギング：交互にカードを出して累計が 31 を超えないようにします。15 で 2 点、ちょうど 31 で 2 点、ペアは 2/6/12 点、シークエンスは枚数分の得点。どちらも出せなくなったら、最後に出した側に 1 点が入ります',
+      '出し終えたら順に得点計算：ディーラー以外の手札 → ディーラーの手札 → ディーラーのクリブ。15 ごとに 2 点、ペアは 2 点、シークエンスは長さ×重複数、フラッシュは 4 か 5 点、手札の J がスターターと同スートなら +1。先に 121 点に達したほうが勝ちです',
+    ],
+    ko: [
+      '52장의 카드로 각자 6장씩 받고, 각자 2장을 딜러의 크립에 버린 뒤 스타터 1장을 공개합니다(J가 나오면 딜러가 2점). 첫 핸드는 컴퓨터가 딜러를 맡고, 이후에는 핸드마다 번갈아 맡습니다',
+      '페깅: 번갈아 카드를 내며 누적 점수가 31을 넘지 않게 합니다. 15가 되면 2점, 정확히 31이 되면 2점, 페어는 2/6/12점, 런은 장수만큼 점수를 얻습니다. 양쪽 모두 낼 카드가 없으면 마지막으로 낸 쪽이 1점을 얻습니다',
+      '카드를 다 낸 뒤에는 순서대로 점수를 계산합니다: 비딜러 핸드 → 딜러 핸드 → 딜러의 크립. 15마다 2점, 페어 2점, 런은 길이×중복 수, 플러시는 4점 또는 5점, 핸드의 J가 스타터와 같은 무늬면 +1점. 먼저 121점에 도달한 쪽이 승리합니다',
+    ],
+    es: [
+      'Baraja de 52 cartas, 6 para cada lado; cada uno descarta 2 cartas en la cuna del repartidor y se revela 1 carta de vuelta (si es una J, el repartidor suma 2 puntos); la computadora reparte primero y después el reparto se alterna en cada mano',
+      'Fase de juego: se juegan cartas por turnos sin que la cuenta pase de 31; 15 suma 2 puntos, exactamente 31 suma 2 puntos, los pares 2/6/12 puntos y las escaleras su longitud; cuando nadie puede jugar, el último que jugó suma 1 punto',
+      'Al terminar se cuenta por orden: mano del no repartidor → mano del repartidor → cuna del repartidor; cada 15 suma 2 puntos, los pares 2 puntos, las escaleras valen su longitud × multiplicidad, el color 4 o 5 puntos y una J en la mano del palo de la vuelta +1; gana el primero en llegar a 121 puntos',
+    ],
+    fr: [
+      '52 cartes, 6 cartes chacun ; chacun défausse 2 cartes dans le crib du donneur, puis 1 carte retourne est révélée (un J rapporte 2 points au donneur) ; l\'ordinateur donne la première main, puis le donneur alterne à chaque main',
+      'Pose de cartes : à tour de rôle, posez une carte sans dépasser un total de 31 ; 15 rapporte 2 points, exactement 31 en rapporte 2, les paires 2/6/12 points, les séquences leur nombre de cartes ; quand plus personne ne peut poser, le dernier à avoir posé marque 1 point',
+      'Décompte dans l\'ordre : main du non-donneur → main du donneur → crib du donneur ; chaque 15 rapporte 2 points, chaque paire 2 points, les séquences valent leur longueur × multiplicité, la couleur 4 ou 5 points, un valet de la main à la couleur de la retourne +1 ; le premier à 121 points gagne',
+    ],
+    de: [
+      '52 Karten, jede Seite erhält 6 Karten und legt 2 in die Krippe des Gebers; dann wird 1 Startkarte aufgedeckt (ein J bringt dem Geber 2 Punkte); zuerst gibt der Computer, danach wechselt der Geber mit jeder Hand',
+      'Ausspielrunde: Abwechselnd Karten spielen, sodass der Zählstand höchstens 31 erreicht; 15 ergibt 2 Punkte, genau 31 ergibt 2 Punkte, Paare 2/6/12 Punkte, Folgen zählen in ihrer Länge; kann niemand mehr spielen, erhält der zuletzt Spielende 1 Punkt',
+      'Danach wird der Reihe nach abgerechnet: Hand des Nichtgebers → Hand des Gebers → Krippe des Gebers; jede 15 gibt 2 Punkte, Paare 2 Punkte, Folgen zählen Länge × Häufigkeit, Flush 4 oder 5 Punkte, ein Bube auf der Hand in der Farbe der Startkarte +1; wer zuerst 121 Punkte erreicht, gewinnt',
+    ],
+    pt: [
+      'Baralho de 52 cartas, 6 para cada lado; cada um descarta 2 cartas no crib do distribuidor e vira-se 1 carta (se for um J, o distribuidor ganha 2 pontos); o computador distribui primeiro e depois a distribuição alterna a cada mão',
+      'Fase de jogo: jogam-se cartas alternadamente para a contagem não passar de 31; 15 vale 2 pontos, exatamente 31 vale 2 pontos, pares valem 2/6/12 pontos e sequências valem o número de cartas; quando ninguém pode jogar, quem jogou por último ganha 1 ponto',
+      'Depois conta-se por ordem: mão de quem não distribuiu → mão do distribuidor → crib do distribuidor; cada 15 vale 2 pontos, pares 2 pontos, sequências valem comprimento × multiplicidade, flush 4 ou 5 pontos e um valete na mão do naipe da vira +1; vence quem chegar primeiro a 121 pontos',
+    ],
+    ru: [
+      '52 карты, каждому раздают по 6; каждый сбрасывает 2 в криб сдающего, затем открывается 1 стартовая карта (если это J, сдающий получает 2 очка); в первой раздаче сдаёт компьютер, затем сдающие меняются',
+      'Розыгрыш: игроки по очереди кладут карты, чтобы сумма не превышала 31; 15 даёт 2 очка, ровно 31 — 2 очка, пары — 2/6/12 очков, стриты — по числу карт; когда никто не может сходить, последний сыгравший получает 1 очко',
+      'После розыгрыша считают по порядку: карты второго игрока → карты сдающего → криб сдающего; каждые 15 — 2 очка, пара — 2 очка, стриты — длина × число повторов, флеш — 4 или 5 очков, J в руке в масть стартовой карты — +1; побеждает тот, кто первым наберёт 121 очко',
+    ],
+    it: [
+      '52 carte, 6 a testa; ognuno scarta 2 carte nel crib del mazziere, poi si scopre 1 carta girata (se è un J, il mazziere segna 2 punti); all\'inizio è mazziere il computer, poi il ruolo si alterna a ogni mano',
+      'Gioco delle carte: si alternano carte tenendo il conteggio entro 31; 15 vale 2 punti, 31 esatto 2 punti, le coppie 2/6/12 punti, le scale quanto la loro lunghezza; se nessuno può giocare, l\'ultimo che ha giocato segna 1 punto',
+      'Poi si conta in ordine: mano del non mazziere → mano del mazziere → crib del mazziere; i 15 valgono 2 punti ciascuno, le coppie 2 punti, le scale valgono lunghezza × molteplicità, il colore 4 o 5 punti, e un J in mano dello stesso seme della carta girata vale +1; vince chi arriva prima a 121 punti',
+    ],
+    ar: [
+      'مجموعة من 52 بطاقة؛ يحصل كل طرف على 6 بطاقات ويرمي 2 في مهد الموزّع، ثم تُقلب 1 بطاقة بداية (إذا كانت J يحصل الموزّع على 2)؛ الكمبيوتر هو الموزّع في اليد الأولى، ثم يتبادل اللاعبان الدور في كل يد',
+      'مرحلة اللعب: يتناوب اللاعبان لعب البطاقات بحيث لا يتجاوز المجموع التراكمي 31؛ المجموع 15 يمنح 2، و31 بالضبط يمنح 2، والزوج يمنح 2/6/12، والتسلسل يمنح بطول التسلسل؛ وعندما لا يستطيع أي طرف اللعب يحصل آخر من لعب على 1.',
+      'بعد ذلك يتم الاحتساب بالترتيب: يد غير الموزّع → يد الموزّع → مهد الموزّع؛ المجموع 15 يمنح 2 لكل مجموعة، والزوج 2، والتسلسل بطوله × عدد تكراره، والفلاش 4 أو 5، وبطاقة J في اليد المطابقة للون بطاقة البداية تمنح 1 نقطة إضافية؛ أول من يصل إلى 121 نقطة يفوز.',
+    ],
+    tr: [
+      '52 kartlık deste; her tarafa 6 kart dağıtılır ve herkes 2 kartını dağıtanın crib\'ine atar, ardından 1 başlangıç kartı açılır (J gelirse dağıtan 2 puan kazanır); ilk eli bilgisayar dağıtır, sonraki ellerde dağıtan sırayla değişir.',
+      'Kart oynayarak puan toplama: oyuncular sırayla kart oynar ve toplam 31\'i aşmaz; 15\'e ulaşmak 2 puan, tam 31\'e ulaşmak 2 puan, çiftler 2/6/12 puan, seriler uzunlukları kadar puan kazandırır; iki taraf da oynayamadığında son oynayan 1 puan alır.',
+      'Ardından sırayla puanlama yapılır: dağıtmayanın eli → dağıtanın eli → dağıtanın crib\'i; 15 yapan her grup 2 puan, çiftler 2 puan, seriler uzunluk × tekrar sayısı kadar puan, flöş 4 veya 5 puan, eldeki J başlangıç kartıyla aynı türdense +1 puan; 121 puana ilk ulaşan kazanır.',
+    ],
+    vi: [
+      'Bộ bài 52 lá, mỗi bên được chia 6 lá; mỗi bên bỏ 2 lá vào crib của nhà cái, sau đó lật 1 lá mở (nếu là J, nhà cái được 2 điểm); ván đầu máy tính làm nhà cái, các ván sau luân phiên',
+      'Đánh bài tích lũy: hai bên thay phiên đánh bài sao cho tổng cộng không vượt quá 31; đủ 15 được 2 điểm, đúng 31 được 2 điểm, đôi được 2/6/12 điểm, sảnh tính theo số lá; khi cả hai không còn lá nào đánh được, người đánh lá cuối cùng được 1 điểm',
+      'Sau khi đánh hết bài, tính điểm lần lượt: bài của bên không làm cái → bài của nhà cái → crib của nhà cái; mỗi nhóm 15 được 2 điểm, đôi 2 điểm, sảnh tính theo độ dài × số lần lặp, đồng chất 4 hoặc 5 điểm, quân J trên tay cùng chất với lá mở được +1; ai đạt 121 điểm trước sẽ thắng',
+    ],
+    id: [
+      'Dek 52 kartu; masing-masing pihak mendapat 6 kartu dan membuang 2 kartu ke crib pembagi, lalu 1 kartu awal dibuka (jika J, pembagi mendapat 2 poin); komputer menjadi pembagi pada tangan pertama, lalu pembagi bergantian setiap tangan.',
+      'Bermain kartu untuk mengumpulkan poin: pemain bergiliran memainkan kartu agar jumlahnya tidak melebihi 31; 15 bernilai 2 poin, tepat 31 bernilai 2 poin, pasangan bernilai 2/6/12 poin, deretan bernilai sesuai jumlah kartunya; jika kedua pemain tidak bisa bermain, pemain terakhir yang bermain mendapat 1 poin.',
+      'Setelah semua kartu dimainkan, hitung berurutan: tangan bukan pembagi → tangan pembagi → crib pembagi; setiap 15 bernilai 2 poin, pasangan 2 poin, deretan dihitung panjang × kemunculannya, flush 4 atau 5 poin, J di tangan yang sewarna dengan kartu awal +1 poin; pertama mencapai 121 poin menang.',
+    ],
+    hi: [
+      '52 पत्तों की गड्डी; दोनों तरफ 6 पत्ते बाँटे जाते हैं और हर तरफ 2 पत्ते डीलर के क्रिब में त्यागे जाते हैं, फिर 1 स्टार्टर कार्ड पलटा जाता है (वह J हो तो डीलर को 2 अंक); पहला हाथ कंप्यूटर डील करता है, उसके बाद हर हाथ में डीलर बदलता रहता है।',
+      'पत्ते खेलकर अंक बनाएं: खिलाड़ी बारी-बारी पत्ते खेलते हैं और कुल जोड़ 31 से ज़्यादा नहीं होता; 15 पर 2 अंक, ठीक 31 पर 2 अंक, जोड़े पर 2/6/12 अंक, क्रम उसके पत्तों की संख्या के अनुसार अंक देते हैं; दोनों के पास खेलने को पत्ता न हो तो आखिरी पत्ता खेलने वाले को 1 अंक मिलता है।',
+      'इसके बाद बारी-बारी स्कोर गिनें: गैर-डीलर के पत्ते → डीलर के पत्ते → डीलर का क्रिब; 15 बनाने पर हर सेट के 2 अंक, जोड़े के 2 अंक, क्रम: लंबाई × कितनी बार, फ्लश 4 या 5 अंक, हाथ में स्टार्टर के रंग वाला J +1 अंक; सबसे पहले 121 अंक पाने वाला जीतता है।',
+    ],
+    nl: [
+      '52 kaarten, ieder 6; elk legt 2 kaarten in de crib van de deler, dan wordt 1 startkaart gedraaid (is het een J, dan scoort de deler 2 punten); de computer deelt eerst, daarna wisselt het delen elke hand',
+      'Uitspelen: spelers leggen om de beurt kaarten neer zodat de telling hoogstens 31 blijft; 15 geeft 2 punten, precies 31 geeft 2 punten, paren geven 2/6/12 punten en reeksen tellen hun lengte; kan niemand meer spelen, dan scoort de laatste speler 1 punt',
+      'Daarna wordt in volgorde geteld: hand van de niet-deler → hand van de deler → crib van de deler; elke 15 geeft 2 punten, paren 2, reeksen tellen lengte × aantal, flush 4 of 5 punten, en een J in de hand in de kleur van de startkaart geeft +1; wie het eerst 121 punten haalt, wint',
+    ],
+    pl: [
+      'Talia 52 kart, po 6 dla każdego; każdy odkłada 2 karty do criba rozdającego, po czym odkrywa się 1 kartę startową (jeśli to J, rozdający zdobywa 2 punkty); w pierwszym rozdaniu rozdającym jest komputer, potem zmienia się to co rozdanie',
+      'Wykładanie: gracze na przemian kładą karty tak, by suma nie przekraczała 31; 15 daje 2 punkty, dokładnie 31 daje 2 punkty, pary 2/6/12 punktów, a sekwensy tyle punktów, ile mają kart; gdy nikt nie może już zagrać, ostatni grający zdobywa 1 punkt',
+      'Potem liczy się po kolei: karty nierozdającego → karty rozdającego → crib rozdającego; 15 daje 2 punkty za każdą kombinację, pary 2 punkty, sekwensy: długość × liczba powtórzeń, kolor 4 lub 5 punktów, a J w ręce w kolorze startowej karty daje +1; wygrywa ten, kto pierwszy zdobędzie 121 punktów',
+    ],
+    uk: [
+      '52 карти, кожному роздають по 6; кожен скидає 2 в криб дилера, відкривають 1 стартову карту (якщо це J, дилер отримує 2 очки); першу роздачу здає комп\'ютер, далі дилери чергуються',
+      'Розіграш: гравці по черзі кладуть карти, щоб сума не перевищувала 31; 15 дає 2 очки, рівно 31 — 2 очки, пари — 2/6/12 очок, стріти — за кількістю карт; коли ніхто не може зробити хід, останній, хто зіграв, отримує 1 очко',
+      'Після розіграшу рахують по порядку: карти іншого гравця → карти дилера → криб дилера; кожні 15 — 2 очки, пара — 2 очки, стріти — довжина × кількість повторів, флеш — 4 або 5 очок, J у руці в масть стартової карти — +1; перемагає той, хто першим набере 121 очко',
+    ],
+    sv: [
+      '52 kort, 6 kort till varje sida; varje sida lägger 2 kort i dealerns crib och sedan vänds 1 startkort (är det en J får dealern 2 poäng); datorn är dealer första given, sedan växlar dealern varje giv',
+      'Peggning: spelarna turas om att lägga kort så att den löpande summan inte överstiger 31; 15 ger 2 poäng, exakt 31 ger 2 poäng, par ger 2/6/12 poäng och stegar ger poäng efter sin längd; när ingen kan lägga fler kort får den som lade det sista kortet 1 poäng',
+      'Därefter räknas poängen i ordning: handen hos den som inte är dealer → dealerns hand → dealerns crib; varje 15 ger 2 poäng, par ger 2 poäng, stegar ger poäng efter längd × antal, färg ger 4 eller 5 poäng, och en J i handen i samma färg som startkortet ger +1; först till 121 poäng vinner',
+    ],
+    da: [
+      '52 kort; hver side får 6 kort og lægger 2 kort i giverens krybbe, hvorefter 1 startkort vendes (er det en J, får giveren 2 point); computeren er giver i første hånd, og herefter skiftes giveren hver hånd',
+      'Udspil: spillerne skiftes til at lægge kort, mens summen højst må nå 31; 15 giver 2 point, præcis 31 giver 2 point, par giver 2/6/12 point, og sekvenser giver deres længde; når ingen kan lægge, får den, der lagde det sidste kort, 1 point',
+      'Derefter tælles der i rækkefølge: ikke-giverens hånd → giverens hånd → giverens krybbe; 15 giver 2 point pr. stk., par 2 point, sekvenser efter længde gange antal, farve 4 eller 5 point, og en J på hånden i samme kulør som startkortet giver +1 point; den, der først når 121 point, vinder',
+    ],
+    nb: [
+      '52 kort; hver side får 6 kort og legger 2 kort i giverens krybbe, deretter snus 1 startkort (er det en J, får giveren 2 poeng); datamaskinen gir første hånd, og deretter byttes giverrollen for hver hånd',
+      'Utspill: spillerne legger kort på tur mens summen aldri overstiger 31; 15 gir 2 poeng, nøyaktig 31 gir 2 poeng, par gir 2/6/12 poeng, og sekvenser gir sin lengde; når ingen kan legge, får den som la det siste kortet, 1 poeng',
+      'Deretter telles poeng i rekkefølge: ikke-giverens hånd → giverens hånd → giverens krybbe; 15 gir 2 poeng per kombinasjon, par 2 poeng, sekvenser etter lengde ganger antall, flusj 4 eller 5 poeng, og en J på hånden i samme farge som startkortet gir +1 poeng; den som først når 121 poeng, vinner',
+    ],
+    ms: [
+      '52 kad, setiap pihak dapat 6 kad; masing-masing buang 2 kad ke dalam crib pengedar, kemudian dedahkan 1 kad permulaan (jika J, pengedar dapat 2 mata); komputer menjadi pengedar pada tangan pertama, kemudian pengedar bertukar setiap tangan',
+      'Main kad untuk kumpul mata: pemain bergilir meletakkan kad supaya jumlah terkumpul tidak melebihi 31; cukup 15 dapat 2 mata, tepat 31 dapat 2 mata, pasangan 2/6/12 mata, urutan ikut bilangan kad; jika tiada kad boleh dimainkan, pemain yang meletakkan kad terakhir dapat 1 mata',
+      'Selepas semua kad dimainkan, kira mata mengikut urutan: tangan bukan pengedar → tangan pengedar → crib pengedar; setiap 15 dapat 2 mata, pasangan 2 mata, urutan ikut panjang × gandaan, flush 4 atau 5 mata, dan Jack di tangan yang sepadan bunga dengan kad permulaan +1; siapa capai 121 mata dahulu menang',
+    ],
+    el: [
+      '52 χαρτιά, ο καθένας παίρνει 6· ο καθένας πετάει 2 στο κριμπ του μοιραστή και ανοίγει 1 αρχική κάρτα (αν είναι J, ο μοιραστής παίρνει 2 πόντους)· στο πρώτο χέρι μοιράζει ο υπολογιστής και μετά ο μοιραστής αλλάζει κάθε χέρι',
+      'Κατά το παίξιμο: οι παίκτες ρίχνουν εναλλάξ χαρτιά κρατώντας το άθροισμα έως 31· το 15 δίνει 2 πόντους, το 31 ακριβώς δίνει 2 πόντους, τα ζεύγη δίνουν 2/6/12 πόντους, οι σειρές όσα χαρτιά έχουν· όταν δεν μπορεί να παίξει κανείς, ο τελευταίος που έπαιξε παίρνει 1 πόντο',
+      'Μετά το παίξιμο μετράμε με τη σειρά: χέρι του αντιπάλου → χέρι του μοιραστή → κριμπ του μοιραστή· κάθε 15 δίνει 2 πόντους, το ζεύγος δίνει 2 πόντους, οι σειρές δίνουν μήκος × πλήθος πόντους, το φλος δίνει 4 ή 5 πόντους, J στο χέρι στο χρώμα της αρχικής δίνει +1· νικάει όποιος φτάσει πρώτος στους 121 πόντους',
+    ],
+    fi: [
+      '52 korttia; kumpikin osapuoli saa 6 korttia ja hylkää 2 niistä jakajan kryppiin, minkä jälkeen 1 aloituskortti käännetään (jos se on J, jakaja saa 2 pistettä); tietokone jakaa ensimmäisenä, sen jälkeen jakaja vaihtuu joka jaolla',
+      'Pelivaihe: pelaajat lyövät kortteja vuorotellen niin, että summa on enintään 31; 15 antaa 2 pistettä, tasan 31 antaa 2 pistettä, parit antavat 2/6/12 pistettä ja suorat pituutensa mukaan; kun kumpikaan ei voi pelata, viimeksi kortin lyönyt saa 1 pisteen',
+      'Sen jälkeen pisteytetään järjestyksessä: ei-jakajan käsi → jakajan käsi → jakajan kryppi; 15 antaa 2 pistettä kutakin yhdistelmää kohti, pari 2 pistettä, suorat pituutensa ja lukumääränsä mukaan, väri 4 tai 5 pistettä, ja kädessä oleva J samaa maata kuin aloituskortti antaa +1 pisteen; se, joka pääsee ensimmäisenä 121 pisteeseen, voittaa',
+    ],
+    cs: [
+      'Balíček 52 karet, každý dostane 6; každý odloží 2 karty do kolébky rozdávajícího a otočí se 1 startovní karta (je-li to J, rozdávající získá 2 body); první rozdání rozdává počítač, pak se rozdávající střídá',
+      'Vynášení: hráči střídavě hrají karty tak, aby součet nepřesáhl 31; 15 dává 2 body, přesně 31 dává 2 body, páry 2/6/12 bodů a posloupnosti tolik bodů, kolik mají karet; když už nikdo nemůže hrát, poslední hráč získá 1 bod',
+      'Pak se počítá v pořadí: ruka nerozdávajícího → ruka rozdávajícího → kolébka rozdávajícího; 15 dává 2 body za každou kombinaci, páry 2 body, posloupnosti: délka × počet výskytů, barva 4 nebo 5 bodů a J v ruce v barvě startovní karty +1; vyhrává ten, kdo jako první získá 121 bodů',
+    ],
+    ro: [
+      '52 de cărți, fiecare primește 6; fiecare aruncă 2 în cribul dealerului, apoi se întoarce 1 carte de start (dacă este J, dealerul primește 2 puncte); la prima mână distribuie calculatorul, apoi rolul de dealer alternează la fiecare mână',
+      'Jocul cărților: jucătorii joacă pe rând câte o carte, ținând suma la cel mult 31; 15 aduce 2 puncte, exact 31 aduce 2 puncte, perechile aduc 2/6/12 puncte, seriile după numărul de cărți; când nimeni nu mai are ce juca, ultimul care a jucat primește 1 punct',
+      'După joc se punctează în ordine: mâna celuilalt jucător → mâna dealerului → cribul dealerului; fiecare 15 aduce 2 puncte, perechea aduce 2 puncte, seriile se punctează lungime × multiplicitate, flushul aduce 4 sau 5 puncte, J în mână în culoarea cărții de start aduce +1; câștigă cel care ajunge primul la 121 de puncte',
+    ],
+    fil: [
+      '52 card ang deck, tig-6 card ang bawat panig; nagtatapon ang bawat isa ng 2 card sa crib ng dealer, pagkatapos ay ibubukas ang 1 starter card (kapag Jack, may 2 puntos ang dealer); ang computer ang unang dealer, at nagpapalit-palit ang dealer sa bawat kamay',
+      'Pegging: magpalitan ng card ang mga manlalaro para manatiling hindi lalampas sa 31 ang kabuuang bilang; ang 15 ay 2 puntos, ang eksaktong 31 ay 2 puntos, ang pares ay 2/6/12 puntos, at ang run ay may puntos ayon sa haba nito; kapag walang makapaglaro ng card, may 1 puntos ang huling naglagay ng card',
+      'Pagkatapos maubos ang mga card, magbilang ng puntos sa ganitong ayos: kamay ng hindi dealer → kamay ng dealer → crib ng dealer; 2 puntos sa bawat 15, 2 puntos sa pares, run ayon sa haba × dami, 4 o 5 puntos sa flush, at +1 kapag may Jack sa kamay na kapareho ng suit ng starter; unang makarating sa 121 puntos, panalo',
+    ],
+    fa: [
+      'دسته‌ای از 52 کارت؛ هر طرف 6 کارت می‌گیرد و 2 کارت در کریب پخش‌کننده می‌اندازد، سپس 1 کارت شروع رو می‌شود (اگر J باشد، پخش‌کننده 2 امتیاز می‌گیرد)؛ در دست اول کامپیوتر پخش‌کننده است و پس از آن در هر دست جابه‌جا می‌شود',
+      'امتیازگیری با بازی کارت: بازیکنان به‌نوبت کارت بازی می‌کنند تا جمع جاری از 31 بیشتر نشود؛ مجموع 15 امتیاز 2، دقیقاً 31 امتیاز 2، جفت‌ها 2/6/12، و ردیف‌ها به اندازه طولشان امتیاز دارند؛ وقتی هیچ‌کس نمی‌تواند بازی کند، آخرین بازیکن 1 امتیاز می‌گیرد',
+      'پس از پایان بازی، امتیازها به‌ترتیب شمرده می‌شوند: دست غیرپخش‌کننده → دست پخش‌کننده → کریب پخش‌کننده؛ هر گروه 15 امتیاز 2، جفت 2، ردیف به اندازه طول × تعداد تکرار، فلاش 4 یا 5، و J هم‌خال با کارت شروع در دست 1 امتیاز اضافه دارد؛ اولین نفری که به 121 امتیاز برسد برنده است',
+    ],
+    ur: [
+      '52 پتوں کی گڈی؛ ہر طرف کو 6 پتے ملتے ہیں اور 2 پتے ڈیلر کے کریب میں پھینکے جاتے ہیں، پھر 1 شروع کارڈ پلٹا جاتا ہے (اگر J ہو تو ڈیلر کو 2 پوائنٹس ملتے ہیں)؛ پہلے ہاتھ میں کمپیوٹر ڈیلر ہوتا ہے، پھر ہر ہاتھ میں باری بدلتی ہے',
+      'پتے کھیل کر جمع بنائیں: کھلاڑی باری باری پتے کھیلتے ہیں تاکہ جمع 31 سے زیادہ نہ ہو؛ 15 پر 2 پوائنٹس، ٹھیک 31 پر 2 پوائنٹس، جوڑوں پر 2/6/12 پوائنٹس، اور ترتیب اپنی لمبائی کے برابر؛ جب کسی کے پاس کھیلنے کو پتا نہ ہو تو آخری پتا کھیلنے والے کو 1 پوائنٹ ملتا ہے',
+      'پھر ترتیب سے شماری ہوتی ہے: غیر ڈیلر کا ہاتھ → ڈیلر کا ہاتھ → ڈیلر کا کریب؛ ہر 15 کے مجموعے پر 2 پوائنٹس، جوڑے پر 2، ترتیب لمبائی × تعداد کے برابر، فلاش 4 یا 5، اور ہاتھ میں شروع کارڈ کے رنگ والا J 1 اضافی پوائنٹ دیتا ہے؛ جو پہلے 121 پوائنٹس تک پہنچے وہ جیتتا ہے',
+    ],
+    he: [
+      'חפיסה של 52 קלפים; כל צד מקבל 6 קלפים וזורק 2 לקריב של הדילר, ואז נחשף 1 קלף פתיחה (אם הוא J, הדילר מקבל 2 נקודות); המחשב הוא הדילר ביד הראשונה, ואחר כך התפקיד מתחלף בכל יד',
+      'משחק הקלפים: השחקנים מניחים קלפים לסירוגין כך שהסכום המצטבר לא יעלה על 31; 15 מזכה ב-2 נקודות, בדיוק 31 מזכה ב-2, זוגות מזכים ב-2/6/12 ורצפים לפי אורכם; כשאף אחד לא יכול לשחק, מי שהניח את הקלף האחרון מקבל 1 נקודה',
+      'לאחר מכן מחשבים ניקוד לפי הסדר: היד של מי שאינו דילר → היד של הדילר → הקריב של הדילר; 15 מזכה ב-2 לכל צירוף, זוג ב-2, רצף לפי אורך × מספר המופעים, פלאש 4 או 5, ו-J ביד שתואם את צבע קלף הפתיחה מזכה ב-1 נקודה נוספת; הראשון שמגיע ל-121 נקודות מנצח',
+    ],
+    mr: [
+      '52 पत्त्यांची डेक; प्रत्येकाला 6 पत्ते वाटले जातात आणि प्रत्येकजण 2 पत्ते डीलरच्या क्रिबमध्ये टाकतो, मग 1 स्टार्टर कार्ड उलटले जाते (ते J असेल तर डीलरला 2 गुण); पहिल्या हातात कंप्यूटर डीलर असते, त्यानंतर प्रत्येक हातात डीलर बदलतो.',
+      'पत्ते खेळून गुण जमवा: खेळाडू पाळीने पत्ते खेळतात आणि बेरीज 31 पेक्षा जास्त होत नाही; 15 वर 2 गुण, नेमके 31 वर 2 गुण, जोडीला 2/6/12 गुण, क्रम त्याच्या पत्त्यांच्या संख्येनुसार गुण देतो; दोघांकडेही खेळायला पत्ते नसल्यास शेवटी पत्ता खेळणाऱ्याला 1 गुण मिळतो.',
+      'झाल्यावर पाळीने स्कोअर मोजा: डीलर नसलेल्या खेळाडूचे पत्ते → डीलरचे पत्ते → डीलरचा क्रिब; 15 बनवणाऱ्या प्रत्येक जोडीला 2 गुण, जोडीला 2 गुण, क्रमाची लांबी × किती वेळा, फ्लश 4 किंवा 5 गुण, हातात स्टार्टरच्या रंगाचा J असेल तर +1 गुण; सर्वात आधी 121 गुण मिळवणारा जिंकतो.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

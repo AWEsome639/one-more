@@ -254,6 +254,7 @@ import { GDara } from '../games/GDara';
 import { GDobutsu } from '../games/GDobutsu';
 import { GFanorona } from '../games/GFanorona';
 import { GOnitama } from '../games/GOnitama';
+import { GCribbage } from '../games/GCribbage';
 import { GLockPattern } from '../games/GLockPattern';
 import { GLogicalSyllogisms } from '../games/GLogicalSyllogisms';
 import { GMagicSquares } from '../games/GMagicSquares';
@@ -1289,7 +1290,7 @@ struct GameHost {
       || this.gameId === 'tidal_four' || this.gameId === 'nine_morris' || this.gameId === 'banqi'
       || this.gameId === 'pentago' || this.gameId === 'haul' || this.gameId === 'muster'
       || this.gameId === 'tripod' || this.gameId === 'the_green' || this.gameId === 'curb_kiss' || this.gameId === 'quoridor' || this.gameId === 'quarto'
-      || this.gameId === 'triad' || this.gameId === 'hidato' || this.gameId === 'yote' || this.gameId === 'bagh_chal' || this.gameId === 'surakarta' || this.gameId === 'dara' || this.gameId === 'dobutsu_shogi' || this.gameId === 'fanorona' || this.gameId === 'onitama';
+      || this.gameId === 'triad' || this.gameId === 'hidato' || this.gameId === 'yote' || this.gameId === 'bagh_chal' || this.gameId === 'surakarta' || this.gameId === 'dara' || this.gameId === 'dobutsu_shogi' || this.gameId === 'fanorona' || this.gameId === 'onitama' || this.gameId === 'cribbage';
   }
 
   /** 内容容易超过可用高的游戏：保持顶部对齐，避免居中后上下被切 */
@@ -3145,6 +3146,8 @@ struct GameHost {
             GFanorona({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'onitama') {
             GOnitama({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+          } else if (this.gameId === 'cribbage') {
+            GCribbage({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'grundy') {
             GGrundy({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'treblecross') {

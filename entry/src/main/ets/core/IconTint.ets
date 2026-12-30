@@ -452,6 +452,7 @@ export class IconTint {
     case 'dobutsu_shogi': return '#E3E1C9';
     case 'fanorona': return '#977A5B';
     case 'onitama': return '#D5C1AA';
+    case 'cribbage': return '#CDAA7F';
       default: return IconTint.FALLBACK;
     }
   }

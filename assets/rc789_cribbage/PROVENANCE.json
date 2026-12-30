@@ -1,0 +1,28 @@
+{
+ "round": 76,
+ "rc": "RC789",
+ "game": "#444 克里比奇 Cribbage",
+ "icon": {
+  "file": "gico_cribbage.png",
+  "bytes": 172852,
+  "sha256": "3011457d719c4f7a39dc789c2fb02e4fd3c7a4e7c06562300b3abf8dd558842b",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#CDAA7F"
+ },
+ "source": {
+  "raw": "out/art_rc789_icon/jobs/cribbage_icon/cribbage_icon.png",
+  "raw_bytes": 3123832,
+  "raw_sha256": "3706c6bc3c1522fd2e159e3891809cbbae817371a56382cc77a90370ddb51ba0",
+  "src_1024": "assets/rc789_cribbage/icon_src_1024.png",
+  "src_bytes": 2250557,
+  "src_sha256": "b694e15fe900bddd84ad1cdf71ee0390cc64a38e1ff9f1275406e91717b4802c",
+  "mask": "rounded_rectangle radius 224 on 1024 then LANCZOS to 256"
+ },
+ "generator": "Doubao CLI image generation, 1024x1024 PNG; prompt in out/art_rc789_icon/jobs.json",
+ "review": "visual review by Lead 2026-12-30: wooden cribbage board with pegs and peg holes, ornate playing cards fanned showing heart/spade/club/diamond suits, small deck of cards, botanical flowers/leaves, gold speckles, watercolor on warm cream paper; no text, no watermark, no third-party IP",
+ "note": "icon generated for RC789; original watercolour style consistent with One More collection"
+}

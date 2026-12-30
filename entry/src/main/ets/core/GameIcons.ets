@@ -446,7 +446,7 @@ export class GameIcons {
       case 'surakarta': return $r('app.media.gico_surakarta');
       case 'dara': return $r('app.media.gico_dara');
       case 'dobutsu_shogi': return $r('app.media.gico_dobutsu_shogi');
-      case 'fanorona': return $r('app.media.gico_fanorona'); case 'onitama': return $r('app.media.gico_onitama');
+      case 'fanorona': return $r('app.media.gico_fanorona'); case 'onitama': return $r('app.media.gico_onitama'); case 'cribbage': return $r('app.media.gico_cribbage');
       default: return undefined;
     }
   }
