@@ -156,8 +156,8 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 |---|---|
 | [onemore.html](https://awesome639.github.io/onemore.html) | 数字怎么算的（355 款 / 420 个 `.ets` / 12 语言 / v2.0.1），又为什么开到了 394 款、18 语言、143 成就 |
 | [Gallery](https://awesome639.github.io/gallery.html) | 一屏一屏的配图墙，一百多张 |
-| [Repos](https://awesome639.github.io/repos.html) | 十三个公开仓的索引与分类，以及与它们相邻的 `onemore-privacy` |
-| [issues](https://github.com/AWEsome639/one-more/issues) | #3 写结构， #4 写隐私 |
+| [Repos](https://awesome639.github.io/repos.html) | 十三个公开仓的索引与分类，旁边就是 `onemore-privacy` |
+| [issues](https://github.com/AWEsome639/one-more/issues) | `#3` 写结构，`#4` 写隐私 |
 
 想先看一屏图，去 Gallery；想核数字口径，去专页；想找别的仓，去 Repos。
 
