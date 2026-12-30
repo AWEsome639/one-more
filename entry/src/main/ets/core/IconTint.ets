@@ -453,6 +453,7 @@ export class IconTint {
     case 'fanorona': return '#977A5B';
     case 'onitama': return '#D5C1AA';
     case 'cribbage': return '#CDAA7F';
+    case 'lines_of_action': return '#AE9B7C';
       default: return IconTint.FALLBACK;
     }
   }

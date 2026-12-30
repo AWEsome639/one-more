@@ -60864,6 +60864,163 @@ export const HOW_TO: Record<string, HowTo> = {
       'झाल्यावर पाळीने स्कोअर मोजा: डीलर नसलेल्या खेळाडूचे पत्ते → डीलरचे पत्ते → डीलरचा क्रिब; 15 बनवणाऱ्या प्रत्येक जोडीला 2 गुण, जोडीला 2 गुण, क्रमाची लांबी × किती वेळा, फ्लश 4 किंवा 5 गुण, हातात स्टार्टरच्या रंगाचा J असेल तर +1 गुण; सर्वात आधी 121 गुण मिळवणारा जिंकतो.',
     ],
   },
+  'lines_of_action': {
+    zh: [
+      '8×8 棋盘：你执黑子占上、下两行（各 6 枚，四角为空），电脑执白子占左、右两列（各 6 枚），黑先手。',
+      '每步沿横、竖或斜线移动一子：步数 = 该整条线上的棋子总数（敌我皆计，含自身），必须走满；可以越过己子，不能越过敌子；落在空格或吃掉落点上的敌子。',
+      '谁的棋子先全部 8 邻接连成一片谁胜（只剩 1 子也算连通）；一步使双方同时连通判和；无合法着法判负，三次重复或连续 50 回合无吃子判和。',
+    ],
+    en: [
+      '8×8 board: you play Black on the top and bottom rows (6 pieces each, corners empty); the computer plays White on the left and right columns (6 pieces each). Black moves first.',
+      'On each move, slide one piece along a row, column or diagonal: the number of squares moved equals the total number of pieces on that whole line (both colours, including the mover), and the full distance must be moved. You may jump your own pieces but not the opponent\'s; land on an empty square, or capture an enemy piece by landing on it.',
+      'The first player whose pieces are all connected (8-direction adjacency) wins — a single remaining piece also counts as connected. If one move connects both sides at once, it is a draw; no legal move loses; threefold repetition or 50 full moves without a capture is a draw.',
+    ],
+    ja: [
+      '8×8 の盤：あなたは黒石で上と下の行（各 6 個、四隅は空き）を、コンピューターは白石で左と右の列（各 6 個）を受け持ち、黒が先手。',
+      '一手ごとに、横・縦・斜めのいずれかの直線に沿って駒をひとつ動かします。動かすマス数は、その直線全体にある駒の総数（敵味方とも、動かす駒自身も含む）と同じで、その距離を最後まで動かす必要があります。自分の駒は飛び越せますが、相手の駒は飛び越せません。空きマスに止まるか、相手の駒のいるマスに止まって取ります。',
+      '先に自分の駒すべてが8方向に隣接してひとつにつながった方が勝ちです（残りが1駒だけでも連結とみなします）。一手で双方が同時につながった場合は引き分け。合法な手がない場合は負け、同一局面の三回繰り返し、または連続50手の間、駒を取らない場合は引き分けです。',
+    ],
+    ko: [
+      '8×8 판: 당신은 검은 말로 위와 아래 두 줄(각 6개, 네 모서리는 비어 있음)을, 컴퓨터는 흰 말로 왼쪽과 오른쪽 두 열(각 6개)을 맡으며, 검은 말이 먼저 둡니다.',
+      '매번 가로, 세로 또는 대각선을 따라 말 하나를 움직입니다. 움직이는 칸 수는 그 줄 전체에 있는 말의 총수(적과 아군 모두, 움직이는 말 자신 포함)와 같아야 하며, 그 거리를 끝까지 움직여야 합니다. 아군 말은 뛰어넘을 수 있지만 적 말은 뛰어넘을 수 없습니다. 빈칸에 멈추거나, 적 말이 있는 칸에 멈추면 그 말을 잡습니다.',
+      '자신의 말이 모두 8방향으로 인접해 하나로 이어지면 승리합니다(말이 1개만 남아도 연결로 인정). 한 수로 양쪽이 동시에 연결되면 무승부입니다. 합법적인 수가 없으면 패배하며, 같은 국면이 세 번 반복되거나 연속 50수 동안 말을 잡지 못하면 무승부입니다.',
+    ],
+    es: [
+      'Tablero de 8×8: juegas con las negras en las filas superior e inferior (6 fichas en cada una, esquinas vacías); la computadora juega con las blancas en las columnas izquierda y derecha (6 fichas en cada una). Empiezan las negras.',
+      'En cada jugada desliza una ficha en línea recta (horizontal, vertical o diagonal): avanzas tantas casillas como fichas haya en toda esa línea (de ambos colores, incluida la que mueves), y debes recorrer esa distancia completa. Puedes saltar sobre tus fichas, pero no sobre las del rival; puedes caer en una casilla vacía o capturar una ficha enemiga al caer sobre ella.',
+      'Gana quien conecte todas sus fichas primero (adyacencia en las 8 direcciones; también cuenta como conectada si solo queda 1 ficha). Si una jugada conecta a ambos bandos a la vez, la partida es empate; sin jugadas legales pierdes; tres repeticiones o 50 jugadas completas seguidas sin capturas terminan en empate.',
+    ],
+    fr: [
+      'Plateau 8×8 : vous jouez les Noirs sur les lignes du haut et du bas (6 pièces chacune, coins vides) ; l\'ordinateur joue les Blancs sur les colonnes de gauche et de droite (6 pièces chacune). Les Noirs commencent.',
+      'À chaque tour, déplacez une pièce le long d\'une ligne, d\'une colonne ou d\'une diagonale : le nombre de cases parcourues est égal au nombre total de pièces sur toute cette ligne (les deux couleurs, en comptant la pièce déplacée), et la distance complète doit être parcourue. Vous pouvez sauter vos propres pièces, mais pas celles de l\'adversaire ; atterrissez sur une case vide ou capturez une pièce ennemie en atterrissant dessus.',
+      'Le premier joueur dont toutes les pièces sont connectées (adjacence dans les 8 directions) gagne — 1 seule pièce restante compte aussi comme connectée. Si un coup connecte les deux camps à la fois, c\'est match nul ; l\'absence de coup légal fait perdre ; la triple répétition ou 50 coups complets sans capture donne un match nul.',
+    ],
+    de: [
+      '8×8-Spielfeld: Du spielst Schwarz auf der oberen und unteren Reihe (je 6 Steine, Ecken leer), der Computer spielt Weiß auf der linken und rechten Spalte (je 6 Steine). Schwarz beginnt.',
+      'Ziehe pro Zug eine Figur entlang einer Reihe, Spalte oder Diagonale: Die Anzahl der gezogenen Felder entspricht der Gesamtzahl der Figuren auf dieser ganzen Linie (beide Farben, die ziehende Figur eingeschlossen), und die volle Distanz muss gezogen werden. Eigene Figuren darfst du überspringen, gegnerische nicht; lande auf einem leeren Feld oder schlage eine gegnerische Figur, indem du auf ihr landest.',
+      'Wer zuerst alle seine Figuren verbunden hat (Nachbarschaft in den 8 Richtungen), gewinnt – auch 1 verbliebene Figur gilt als verbunden. Verbindet ein Zug beide Seiten gleichzeitig, ist es unentschieden; wer keinen gültigen Zug hat, verliert; dreimalige Wiederholung oder 50 Züge ohne Schlag führen zum Unentschieden.',
+    ],
+    pt: [
+      'Tabuleiro de 8×8: você joga com as pretas nas linhas de cima e de baixo (6 peças em cada, cantos vazios); o computador joga com as brancas nas colunas da esquerda e da direita (6 peças em cada). As pretas começam.',
+      'A cada jogada, deslize uma peça em linha reta (horizontal, vertical ou diagonal): o número de casas é igual ao total de peças nessa linha inteira (de ambas as cores, incluindo a própria peça), e você deve percorrer a distância completa. Pode saltar sobre suas peças, mas não sobre as do adversário; pode cair numa casa vazia ou capturar uma peça inimiga ao pousar sobre ela.',
+      'Vence quem conectar todas as suas peças primeiro (adjacência nas 8 direções; se restar só 1 peça, ela também conta como conectada). Se uma jogada conectar os dois lados ao mesmo tempo, é empate; sem jogadas legais você perde; três repetições ou 50 lances completos seguidos sem captura resultam em empate.',
+    ],
+    ru: [
+      'Доска 8×8: вы играете чёрными — они занимают верхний и нижний ряды (по 6 фигур, углы пустые), компьютер играет белыми — они занимают левый и правый столбцы (по 6 фигур). Чёрные ходят первыми.',
+      'Каждым ходом передвигайте одну фигуру по горизонтали, вертикали или диагонали: число клеток равно общему числу фигур на всей этой линии (считая обе стороны, включая саму фигуру), и пройти нужно всю дистанцию. Через свои фигуры перепрыгивать можно, через чужие нельзя; приземлитесь на пустую клетку или встаньте на вражескую фигуру, чтобы её побить.',
+      'Побеждает тот, чьи фигуры первыми все окажутся соединены (соседство по 8 направлениям) — даже 1 оставшаяся фигура считается соединённой; если один ход соединяет обе стороны одновременно, объявляется ничья. При отсутствии допустимого хода — поражение; троекратное повторение позиции или 50 полных ходов без взятия — ничья.',
+    ],
+    it: [
+      'Scacchiera 8×8: tu giochi con il Nero nelle righe in alto e in basso (6 pezzi ciascuna, angoli vuoti); il computer gioca con il Bianco nelle colonne di sinistra e di destra (6 pezzi ciascuna). Il Nero muove per primo.',
+      'A ogni mossa fai scorrere un pezzo lungo una riga, una colonna o una diagonale: il numero di caselle è pari al numero totale di pezzi su tutta quella linea (di entrambi i colori, compreso il pezzo mosso) e devi percorrerle tutte. Puoi saltare i tuoi pezzi ma non quelli dell\'avversario; puoi fermarti su una casella vuota o catturare un pezzo nemico atterrandoci sopra.',
+      'Vince chi connette per primo tutti i propri pezzi (adiacenza nelle 8 direzioni; anche 1 solo pezzo rimasto conta come connesso). Se una mossa connette entrambi i giocatori insieme, è patta; senza mosse legali perdi; tre ripetizioni o 50 mosse complete consecutive senza catture danno patta.',
+    ],
+    ar: [
+      'لوحة 8×8: تلعب أنت بالقطع السوداء في الصفين العلوي والسفلي (6 قطع في كل صف، والزوايا فارغة)، ويلعب الكمبيوتر بالقطع البيضاء في العمودين الأيسر والأيمن (6 قطع في كل عمود)، والسود يبدأون أولًا.',
+      'في كل نقلة حرّك قطعة واحدة على صف أو عمود أو قطر: عدد المربعات التي تتحركها يساوي مجموع عدد القطع الموجودة على ذلك الخط بأكمله (من الجانبين، بما فيها القطعة المتحركة)، ويجب أن تقطع المسافة كاملة. يمكنك القفز فوق قطعك لكن ليس فوق قطع الخصم؛ هبط على مربع فارغ أو التقط قطعة الخصم بالهبوط عليها.',
+      'أول لاعب تصبح كل قطعه متصلة ببعضها (تجاور في 8 اتجاهات) يفوز — حتى لو بقيت قطعة 1 فقط فتُحتسب متصلة. إذا ربطت نقلة واحدة الجانبين معًا فالتعادل؛ من لا يملك نقلة قانونية يخسر؛ تكرار الوضع ثلاث مرات أو مرور 50 نقلة كاملة دون التقاط قطعة يعني التعادل.',
+    ],
+    tr: [
+      '8×8 tahta: sen siyah taşlarla üst ve alt sıraları (her biri 6 taş, köşeler boş), bilgisayar beyaz taşlarla sol ve sağ sütunları (her biri 6 taş) tutar. İlk hamleyi siyah yapar.',
+      'Her hamlede bir taşı satır, sütun veya çapraz boyunca kaydır: gidilen kare sayısı o tüm hattaki taşların toplamına eşittir (kendi taşın dahil, iki renk de sayılır) ve tam mesafe gidilmelidir; kendi taşlarının üzerinden atlayabilirsin, rakibinkilerin üzerinden atlayamazsın; boş bir kareye in ya da bir düşman taşının üzerine inerek onu ye.',
+      'Taşları ilk önce 8 yönden komşulukla tek parça hâlinde birleşen oyuncu kazanır (tek kalan 1 taş da bağlı sayılır); tek hamlede iki taraf birden bağlanırsa berabere; geçerli hamle yoksa kaybedilir, üç kez tekrar veya yakalama olmadan üst üste 50 tam hamle berabere biter.',
+    ],
+    vi: [
+      'Bàn cờ 8×8: bạn cầm quân đen ở hàng trên và hàng dưới (mỗi hàng 6 quân, bốn góc để trống), máy cầm quân trắng ở cột trái và cột phải (mỗi cột 6 quân), bên đen đi trước.',
+      'Mỗi nước, di chuyển một quân theo hàng ngang, hàng dọc hoặc đường chéo: số ô đi bằng tổng số quân trên toàn bộ đường thẳng đó (cả hai bên, kể cả quân đang đi) và phải đi đủ; được nhảy qua quân mình nhưng không được nhảy qua quân địch; hạ xuống ô trống hoặc ăn quân địch nếu hạ xuống ô có quân địch.',
+      'Ai đưa toàn bộ quân của mình liền nhau thành một khối trước (liền kề theo 8 hướng) thì thắng (chỉ còn 1 quân cũng tính là liên thông); nếu một nước khiến cả hai bên cùng liên thông thì hòa; không có nước hợp lệ thì thua, lặp lại thế cờ ba lần hoặc 50 nước liên tiếp không ăn quân thì hòa.',
+    ],
+    id: [
+      'Papan 8×8: kamu memegang bidak hitam di baris atas dan bawah (masing-masing 6 bidak, sudut kosong); komputer memegang bidak putih di kolom kiri dan kanan (masing-masing 6 bidak). Hitam melangkah lebih dulu.',
+      'Setiap langkah, geser satu bidak sepanjang baris, kolom, atau diagonal: jumlah petak yang ditempuh sama dengan jumlah total bidak di seluruh garis itu (kedua warna, termasuk bidak yang bergerak), dan jaraknya harus ditempuh penuh; kamu boleh melompati bidak sendiri tetapi tidak bidak lawan; mendaratlah di petak kosong atau tangkap bidak musuh dengan mendarat di atasnya.',
+      'Pemain pertama yang semua bidaknya tersambung dalam 8 arah bersebelahan menang (1 bidak tersisa pun dihitung tersambung); jika satu langkah menyambungkan kedua pihak sekaligus, hasilnya seri; tidak ada langkah sah berarti kalah, dan pengulangan tiga kali atau 50 langkah penuh berturut-turut tanpa tangkapan berarti seri.',
+    ],
+    hi: [
+      '8×8 बोर्ड: आप ऊपर और नीचे की पंक्तियों में काले मोहरों से खेलते हैं (हर पंक्ति में 6 मोहरे, कोने खाली), कंप्यूटर बाएँ और दाएँ स्तंभों में सफ़ेद मोहरों से (हर स्तंभ में 6 मोहरे); काला पहले चलता है।',
+      'हर चाल में एक मोहरे को पंक्ति, स्तंभ या विकर्ण के साथ खिसकाएँ: चलने वाले खानों की संख्या उस पूरी रेखा पर मौजूद सभी मोहरों की कुल संख्या के बराबर होती है (दोनों रंग, स्वयं चलने वाला मोहरा भी शामिल), और पूरी दूरी तय करनी होती है। आप अपने मोहरों के ऊपर से कूद सकते हैं, पर विरोधी के ऊपर से नहीं; खाली खाने पर उतरें या दुश्मन के मोहरे पर उतरकर उसे मारें।',
+      'जिस खिलाड़ी के सभी मोहरे पहले जुड़ जाएँ (8 दिशाओं में सटे हुए) वह जीतता है — केवल 1 मोहरा बचने पर भी वह जुड़ा माना जाता है। अगर एक चाल दोनों पक्षों को एक साथ जोड़ दे तो बराबरी; वैध चाल न होना हार है; तीन बार दोहराव या लगातार 50 पूरी चालों तक बिना मार के बराबरी।',
+    ],
+    nl: [
+      'Bord van 8×8: jij speelt Zwart op de bovenste en onderste rij (elk 6 stukken, hoeken leeg); de computer speelt Wit in de linker- en rechterkolom (elk 6 stukken). Zwart begint.',
+      'Verplaats bij elke zet één stuk over een rij, kolom of diagonaal: het aantal vakjes is gelijk aan het totale aantal stukken op die hele lijn (beide kleuren, inclusief het stuk zelf), en je moet die afstand in zijn geheel afleggen. Je mag over eigen stukken springen, maar niet over vijandelijke; je landt op een leeg vakje of slaat een vijandelijk stuk door erop te landen.',
+      'Wie al zijn stukken het eerst verbindt, wint (aanliggend in 8 richtingen; ook 1 overgebleven stuk telt als verbonden). Verbindt één zet beide partijen tegelijk, dan is het remise; zonder geldige zet verlies je; drievoudige herhaling of 50 volledige zetten op rij zonder slag geven remise.',
+    ],
+    pl: [
+      'Plansza 8×8: grasz czarnymi na górnym i dolnym rzędzie (po 6 pionków, narożniki puste); komputer gra białymi w lewej i prawej kolumnie (po 6 pionków). Czarne zaczynają.',
+      'W każdym ruchu przesuń jeden pionek wzdłuż rzędu, kolumny lub przekątnej: liczba pól równa jest liczbie wszystkich pionków na całej tej linii (obu kolorów, wliczając przesuwany) i musisz przejść całą tę odległość. Możesz przeskakiwać własne pionki, ale nie wrogie; lądujesz na pustym polu albo bijesz wrogi pionek, lądując na nim.',
+      'Wygrywa ten, kto pierwszy połączy wszystkie swoje pionki (przyleganie w 8 kierunkach; także 1 pozostały pionek liczy się jako połączony). Jeśli jeden ruch połączy obie strony naraz, jest remis; brak legalnego ruchu oznacza przegraną; trzykrotne powtórzenie lub 50 pełnych ruchów z rzędu bez bicia dają remis.',
+    ],
+    uk: [
+      'Дошка 8×8: ви граєте чорними — верхній і нижній ряди (по 6 фігур, кути порожні), комп’ютер грає білими — лівий і правий стовпці (по 6 фігур). Першими ходять чорні.',
+      'Кожним ходом пересувайте одну фігуру по горизонталі, вертикалі або діагоналі: кількість клітинок дорівнює загальній кількості фігур на всій цій лінії (обох сторін, включно з самою фігурою), і пройти треба всю відстань. Через свої фігури можна перестрибувати, через ворожі — ні; приземліться на порожню клітинку або на ворожу фігуру, щоб її побити.',
+      'Перемагає той, чиї фігури першими всі з’єднаються (сусідство за 8 напрямками) — 1 фігура, що залишилася, теж вважається з’єднаною; якщо один хід з’єднує обидві сторони одночасно, оголошується нічия. За відсутності допустимого ходу — поразка; триразове повторення або 50 повних ходів без узяття — нічия.',
+    ],
+    sv: [
+      'Spelplan 8×8: du spelar svart och står på översta och nedersta raden (6 pjäser per rad, hörnen tomma); datorn spelar vitt och står i vänstra och högra kolumnen (6 pjäser per kolumn). Svart börjar.',
+      'Varje drag flyttar du en pjäs längs en rad, kolumn eller diagonal: antalet rutor är lika många som det totala antalet pjäser på hela den linjen (båda färgerna, inklusive pjäsen som flyttas), och hela sträckan måste flyttas. Du får hoppa över egna pjäser men inte motståndarens; landa på en tom ruta eller slå ut en motståndarpjäs genom att landa på den.',
+      'Den spelare som först har alla sina pjäser sammanhängande (grannskap i 8 riktningar) vinner (även 1 kvarvarande pjäs räknas som sammanhängande). Om ett drag gör att båda sidor blir sammanhängande samtidigt blir det oavgjort. Den som saknar lagligt drag förlorar; tre gånger samma ställning eller 50 hela drag i rad utan slag blir oavgjort.',
+    ],
+    da: [
+      'Spillebræt 8×8: Du spiller sort og står på øverste og nederste række (6 brikker på hver, hjørnerne tomme); computeren spiller hvid og står i venstre og højre kolonne (6 brikker i hver). Sort starter.',
+      'For hvert træk flytter du én brik langs en række, kolonne eller diagonal: antallet af felter, du flytter, er lig med det samlede antal brikker på hele linjen (begge farver, inklusive brikken selv), og hele afstanden skal flyttes. Du må hoppe over dine egne brikker, men ikke modstanderens; land på et tomt felt, eller slå en fjendtlig brik ved at lande på den.',
+      'Den første spiller, hvis brikker alle er forbundet med hinanden (naboskab i 8 retninger), vinder – selv 1 tilbageværende brik tæller også som forbundet. Hvis ét træk forbinder begge sider på én gang, er det remis; ingen lovlige træk giver tab; tre gange gentagelse eller 50 hele træk i træk uden slag giver remis.',
+    ],
+    nb: [
+      'Spillebrett 8×8: Du spiller svart og står på øverste og nederste rad (6 brikker på hver, hjørnene tomme); datamaskinen spiller hvit og står i venstre og høyre kolonne (6 brikker i hver). Svart begynner.',
+      'For hvert trekk flytter du én brikke langs en rad, kolonne eller diagonal: antall ruter tilsvarer det totale antallet brikker på hele linjen (begge farger, inkludert brikken som flyttes), og hele avstanden må flyttes. Du kan hoppe over egne brikker, men ikke motstanderens; land på en tom rute, eller slå en fiendtlig brikke ved å lande på den.',
+      'Den første spilleren som har alle brikkene sine sammenhengende (naboskap i 8 retninger) vinner – selv 1 gjenstående brikke regnes også som sammenhengende. Hvis ett trekk kobler begge sider sammen samtidig, blir det uavgjort; ingen lovlige trekk gir tap; tre ganger repetisjon eller 50 hele trekk på rad uten slag gir uavgjort.',
+    ],
+    ms: [
+      'Papan 8×8: anda memegang buah hitam di baris atas dan bawah (masing-masing 6 buah, sudut kosong); komputer memegang buah putih di lajur kiri dan kanan (masing-masing 6 buah). Hitam mula dahulu.',
+      'Setiap langkah, luncurkan satu buah sepanjang baris, lajur atau pepenjuru: bilangan petak yang dilangkah sama dengan jumlah keseluruhan buah pada keseluruhan garisan itu (kedua-dua warna, termasuk buah yang bergerak), dan jarak penuh mesti dilalui; anda boleh melompati buah sendiri tetapi tidak buah lawan; mendaratlah di petak kosong atau tangkap buah musuh dengan mendarat di atasnya.',
+      'Pemain pertama yang semua buahnya bersambung dalam 8 arah bersebelahan menang (1 buah yang tinggal pun dikira bersambung); jika satu langkah menyambungkan kedua-dua pihak serentak, ia seri; tiada langkah sah bermakna kalah, dan pengulangan tiga kali atau 50 langkah penuh berturut-turut tanpa tangkapan bermakna seri.',
+    ],
+    el: [
+      'Σκακιέρα 8×8: εσείς παίζετε με τα μαύρα στην επάνω και κάτω γραμμή (από 6 πιόνια, οι γωνίες κενές) και ο υπολογιστής παίζει με τα λευκά στην αριστερή και δεξιά στήλη (από 6 πιόνια). Τα μαύρα παίζουν πρώτα.',
+      'Σε κάθε κίνηση μετακινείτε ένα πιόνι οριζόντια, κάθετα ή διαγώνια: ο αριθμός των τετραγώνων ισούται με το συνολικό αριθμό πιονιών σε ολόκληρη αυτή τη γραμμή (και των δύο χρωμάτων, μαζί με το κινούμενο πιόνι), και πρέπει να διανυθεί ολόκληρη η απόσταση. Μπορείτε να πηδάτε πάνω από δικά σας πιόνια, όχι όμως από αντίπαλα· προσγειωθείτε σε κενό τετράγωνο ή πατήστε πάνω σε αντίπαλο πιόνι για να το φάτε.',
+      'Κερδίζει όποιος καταφέρει πρώτος να ενώσει όλα του τα πιόνια (γειτονιά σε 8 κατευθύνσεις) — ακόμη και 1 πιόνι που απομένει μετράει ως ενωμένο· αν μία κίνηση ενώσει ταυτόχρονα και τις δύο πλευρές, είναι ισοπαλία. Χωρίς νόμιμη κίνηση χάνει· τριπλή επανάληψη ή 50 πλήρεις κινήσεις χωρίς φαγητό είναι ισοπαλία.',
+    ],
+    fi: [
+      '8×8-pelilauta: Sinä pelaat mustilla ja asetut ylimmälle ja alimmalle riville (6 nappulaa kummallakin, kulmat tyhjinä); tietokone pelaa valkeilla ja asettuu vasempaan ja oikeaan sarakkeeseen (6 nappulaa kummassakin). Musta aloittaa.',
+      'Siirrä joka vuorolla yhtä nappulaa pitkin riviä, saraketta tai diagonaalia: siirrettävien ruutujen määrä on sama kuin koko suoralla olevien nappuloiden kokonaismäärä (molemmat värit, myös siirrettävä nappula itse), ja koko matka on siirrettävä. Saat hypätä omiesi yli, mutta et vastustajan; laskeudu tyhjälle ruudulle tai lyö vastustajan nappula laskeutumalla sen päälle.',
+      'Sen voittaa, joka ensimmäisenä saa kaikki nappulansa muodostamaan yhden yhtenäisen ryhmän (vierekkäisyys 8 suunnassa) – myös vain 1 jäljellä oleva nappula lasketaan yhtenäiseksi; jos yksi siirto yhdistää molemmat puolet samalla kertaa, tulee tasapeli; ilman laillista siirtoa häviää; kolminkertainen toisto tai 50 täyttä siirtoa peräkkäin ilman lyöntiä on tasapeli.',
+    ],
+    cs: [
+      'Hrací plocha 8×8: hrajete černými, které stojí v horní a dolní řadě (po 6 kamenech, rohy prázdné), počítač hraje bílými v levém a pravém sloupci (po 6 kamenech). Černý táhne první.',
+      'V každém tahu posuňte jeden kámen vodorovně, svisle nebo šikmo: počet polí odpovídá celkovému počtu kamenů na dané přímce (obou barev včetně posouvaného kamene) a celou vzdálenost musíte ujít. Přes vlastní kameny můžete skákat, přes soupeřovy ne; skončete na volném poli, nebo na soupeřově kameni, který tím seberete.',
+      'Vyhrává hráč, jehož kameny jsou všechny propojené (sousednost v 8 směrech) — i 1 zbývající kámen platí jako propojený. Pokud jeden tah propojí obě strany najednou, je to remíza; bez platného tahu hráč prohrává; trojí opakování pozice nebo 50 tahů bez braní znamená remízu.',
+    ],
+    ro: [
+      'Tabla 8×8: tu joci cu negru pe rândurile de sus și de jos (câte 6 piese, colțurile goale), iar calculatorul joacă cu alb pe coloanele din stânga și din dreapta (câte 6 piese). Negru mută primul.',
+      'La fiecare mutare deplasezi o piesă pe orizontală, verticală sau diagonală: numărul de căsuțe este egal cu numărul total de piese de pe toată linia respectivă (ambele culori, inclusiv piesa care se mișcă) și trebuie parcursă toată distanța. Poți sări peste piesele tale, dar nu peste cele ale adversarului; aterizezi pe o căsuță goală sau capturezi o piesă inamică aterizând pe ea.',
+      'Câștigă cel ale cărui piese sunt toate conectate (adiacență în 8 direcții) — și 1 piesă rămasă singură contează ca fiind conectată; dacă o mutare conectează simultan ambele părți, este remiză. Fără mutări legale se pierde; repetarea de trei ori sau 50 de mutări complete fără captură este remiză.',
+    ],
+    fil: [
+      '8×8 na board: ikaw ang may hawak ng itim na piyesa sa itaas at ibabang hanay (6 na piyesa bawat isa, walang laman ang mga sulok); ang computer ang may puting piyesa sa kaliwa at kanang hanay (6 na piyesa bawat isa). Unang gagalaw ang itim.',
+      'Sa bawat galaw, igalaw ang isang piyesa sa hanay, kolum, o dayagonal: ang bilang ng mga parisukat na lalakbayin ay katumbas ng kabuuang bilang ng piyesa sa buong linyang iyon (dalawang kulay, kasama ang gagalaw), at kailangang tahakin ang buong distansya; maaari mong laktawan ang sariling piyesa ngunit hindi ang sa kalaban; lumapag sa walang laman na parisukat, o dakpin ang piyesa ng kalaban sa paglapag dito.',
+      'Ang unang manlalarong lahat ng piyesa ay konektado sa 8 direksyong magkatabi ay panalo (ang natitirang 1 piyesa ay itinuturing pa ring konektado); kung ang isang galaw ay magkokonekta sa dalawang panig nang sabay, pareho ito; walang legal na galaw ay pagkatalo, at tatlong ulit o 50 magkasunod na buong galaw na walang pagbihag ay pareho.',
+    ],
+    fa: [
+      'تختهٔ 8×8: تو با مهره‌های سیاه در ردیف‌های بالا و پایین بازی می‌کنی (هر کدام 6 مهره، گوشه‌ها خالی)، رایانه با مهره‌های سفید در ستون‌های چپ و راست (هر کدام 6 مهره)؛ سیاه اول بازی می‌کند.',
+      'در هر نوبت یک مهره را در راستای ردیف، ستون یا قطر بلغزان: تعداد خانه‌های حرکت برابر تعداد کل مهره‌های روی آن خط است (هر دو رنگ، با احتساب خود مهرهٔ متحرک) و باید تمام این مسافت را طی کنی. می‌توانی از روی مهره‌های خودت بپری، اما نه از روی مهره‌های حریف؛ روی خانهٔ خالی فرود بیا یا با فرود روی مهرهٔ حریف آن را بزن.',
+      'اولین بازیکنی که همهٔ مهره‌هایش (با مجاورت در 8 جهت) متصل شوند برنده است — حتی با 1 مهرهٔ باقی‌مانده هم متصل محسوب می‌شود. اگر یک حرکت هر دو طرف را هم‌زمان متصل کند، مساوی است؛ نداشتن حرکت قانونی باخت است؛ تکرار سه‌باره یا 50 حرکت کامل بدون گرفتن مهره مساوی است.',
+    ],
+    ur: [
+      '8×8 بورڈ: آپ کالے مہروں سے اوپر اور نیچے والی قطاروں میں کھیلتے ہیں (ہر ایک میں 6 مہرے، کونے خالی)، کمپیوٹر سفید مہروں سے بائیں اور دائیں ستونوں میں (ہر ایک میں 6 مہرے)؛ کالے کی پہلی چال۔',
+      'ہر چال میں ایک مہرے کو قطار، ستون یا قطر کے ساتھ سرکائیں: چلنے والے خانے کی تعداد اُس پوری لائن پر موجود تمام مہروں کی تعداد کے برابر ہوتی ہے (دونوں رنگ، خود چلنے والا مہرہ بھی شامل)، اور پوری دوری طے کرنا لازم ہے۔ آپ اپنے مہروں کے اوپر سے گزر سکتے ہیں مگر حریف کے مہروں کے اوپر سے نہیں؛ خالی خانے پر اتریں یا حریف کے مہرے پر اتر کر اسے پکڑیں۔',
+      'جو کھلاڑی پہلے اپنے تمام مہروں کو جوڑ دے (8 سمتوں میں ملحقہ) وہ جیت جاتا ہے — صرف 1 مہرہ بچنے پر بھی اسے جڑا ہوا مانا جاتا ہے۔ اگر ایک چال دونوں فریقوں کو بیک وقت جوڑ دے تو برابر ہے؛ جائز چال نہ ہو تو ہار؛ تین بار دہراؤ یا لگاتار 50 پوری چالیں بغیر پکڑ کے برابر ہیں۔',
+    ],
+    he: [
+      'לוח 8×8: אתם משחקים בשחור בשורות העליונה והתחתונה (6 כלים בכל שורה, הפינות ריקות); המחשב משחק בלבן בעמודות השמאלית והימנית (6 כלים בכל עמודה). השחור מתחיל.',
+      'בכל תור החליקו כלי אחד לאורך שורה, עמודה או אלכסון: מספר המשבצות שכלי עובר שווה למספר הכלים הכולל על אותו קו שלם (שני הצבעים, כולל הכלי עצמו), וחובה לעבור את המרחק כולו. מותר לדלג מעל הכלים שלכם אך לא מעל כלי היריב; נחתו על משבצת ריקה או אכלו כלי יריב על ידי נחיתה עליו.',
+      'השחקן הראשון שכל כליו מחוברים (סמיכות ב-8 כיוונים) מנצח — גם כלי 1 שנותר נחשב מחובר. אם מהלך אחד מחבר את שני הצדדים בבת אחת, התוצאה תיקו; מי שאין לו מהלך חוקי מפסיד; חזרה משולשת או 50 מהלכים מלאים ללא אכילה הם תיקו.',
+    ],
+    mr: [
+      '8×8 पट: तुम्ही काळ्या सोंगट्या घेऊन वरच्या व खालच्या दोन रांगा (प्रत्येकी 6, चार कोपरे रिकामे) व्यापता; संगणक पांढऱ्या सोंगट्यांसह डाव्या व उजव्या दोन स्तंभांवर (प्रत्येकी 6) खेळतो. काळ्याची पहिली चाल.',
+      'प्रत्येक चालीत एक सोंगटी रांगेत, स्तंभात किंवा कर्णावर सरकवा: चालण्याच्या घरांची संख्या त्या पूर्ण ओळीवरील एकूण सोंगट्यांइतकी असते (स्वतःसह दोन्ही बाजूंच्या), आणि पूर्ण अंतर चालावे लागते; स्वतःच्या सोंगट्या ओलांडता येतात, पण प्रतिस्पर्ध्याच्या नाही; रिकाम्या घरावर उतरा किंवा शत्रूच्या सोंगटीवर उतरून ती मारा.',
+      'ज्याच्या सर्व सोंगट्या आधी 8 दिशांनी शेजारी जोडून एकसंध होतात तो जिंकतो (फक्त 1 सोंगटी शिल्लक असली तरी ती जोडलेली मानली जाते); एका चालीने दोन्ही बाजू एकाच वेळी जोडल्या गेल्या तर बरोबरी; वैध चाल नसेल तर हार, आणि तीन वेळा पुनरावृत्ती किंवा सलग 50 पूर्ण फेऱ्या माराशिवाय गेल्या तर बरोबरी.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

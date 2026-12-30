@@ -1,0 +1,28 @@
+{
+ "round": 77,
+ "rc": "RC790",
+ "game": "#445 行动线 Lines of Action",
+ "icon": {
+  "file": "gico_lines_of_action.png",
+  "bytes": 151512,
+  "sha256": "79713041c1798ce4c51b0eefd3d214074f0e6778eb9b5552d255a81b54ef8c36",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#AE9B7C"
+ },
+ "source": {
+  "raw": "out/art_rc790_icon/jobs/loa_icon/loa_icon.png",
+  "raw_bytes": 1752765,
+  "raw_sha256": "33396c0b39d2821d775ad74df6de144a1c7f0e1bf561a4eddbb6674fc309151f",
+  "src_1024": "assets/rc790_lines_of_action/icon_src_1024.png",
+  "src_bytes": 1932109,
+  "src_sha256": "a79bc8f01accd4e2a4171f46c09ddcda62214be415370f3fbfbb9953c3ce8fb2",
+  "mask": "rounded_rectangle radius 224 on 1024 then LANCZOS to 256"
+ },
+ "generator": "Doubao CLI image generation, 1024x1024 PNG; prompt in out/art_rc790_icon/jobs.json",
+ "review": "visual review by Lead 2026-12-30: pale 8x8 board with 6 black stones on top and bottom rows, 6 white stones on left and right columns, golden watercolour threads linking same-colour stones, botanical leaves and red flowers plus gold speckles on warm cream paper; no text, no watermark, no third-party IP",
+ "note": "icon generated for RC790; original watercolour style consistent with One More collection"
+}
