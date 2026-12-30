@@ -61021,6 +61021,163 @@ export const HOW_TO: Record<string, HowTo> = {
       'ज्याच्या सर्व सोंगट्या आधी 8 दिशांनी शेजारी जोडून एकसंध होतात तो जिंकतो (फक्त 1 सोंगटी शिल्लक असली तरी ती जोडलेली मानली जाते); एका चालीने दोन्ही बाजू एकाच वेळी जोडल्या गेल्या तर बरोबरी; वैध चाल नसेल तर हार, आणि तीन वेळा पुनरावृत्ती किंवा सलग 50 पूर्ण फेऱ्या माराशिवाय गेल्या तर बरोबरी.',
     ],
   },
+  'light_trails': {
+    zh: [
+      '21×21 的霓虹场地。你（青色光点）与 1–3 台电脑（品红、琥珀、翠绿）各占一个起点；可选 2–4 人，空位由电脑自动补齐。',
+      '每个节拍所有光点同时前进一格，走过的地方留下永久光墙；点屏幕上的方向键转向（上/下/左/右），不能掉头。撞到边界、任何光墙（包括自己的）或与别的光点落在同一格都会出局，光墙留在原地。',
+      '最后活着的玩家赢下本局得 1 分；同一节拍全部相撞则本局重赛。先赢 3 局者获胜。节拍会随回合越来越快，三档难度只影响电脑的走位判断，电脑不作弊。',
+    ],
+    en: [
+      'A 21×21 neon arena. You (cyan dot) and 1–3 computers (magenta, amber, lime) each start from a different spot; choose 2–4 players and the computer fills every empty seat.',
+      'On each beat every dot advances one cell at the same time and leaves a permanent wall of light behind. Tap the on-screen direction buttons (up/down/left/right) to turn — no U-turns. Hitting the border, any light wall (including your own), or landing on the same cell as another dot puts you out; walls stay on the field.',
+      'The last player alive wins the round and scores 1 point; if everyone crashes on the same beat, the round is replayed. First to win 3 rounds wins the match. The beat gets faster as the round goes on; the three difficulty levels only change how well the computers steer — they never cheat.',
+    ],
+    ja: [
+      '21×21 のネオンのフィールド。あなた（シアンの光点）と 1–3 台のコンピューター（マゼンタ、アンバー、ライムグリーン）がそれぞれのスタート地点から出発します。2–4 人でプレイでき、空き枠はコンピューターが自動で埋めます。',
+      'ビートごとにすべての光点が同時に一マス前進し、通った場所には永久に残る光の壁ができます。画面の方向ボタン（上／下／左／右）をタップして曲がりますが、その場で逆を向くことはできません。境界線や、あらゆる光の壁（自分の壁も含む）にぶつかる、あるいはほかの光点と同じマスに重なるとアウトになります。光の壁はその場に残ります。',
+      '最後まで生き残ったプレイヤーがそのラウンドを制して 1 点を獲得。同じビートで全員が衝突した場合はラウンドをやり直します。先に 3 ラウンドを取ったプレイヤーの勝ちです。ビートはラウンドが進むほど速くなり、三段階の難易度はコンピューターの進路判断にだけ影響します。コンピューターはイカサマをしません。',
+    ],
+    ko: [
+      '21×21 네온 경기장입니다. 플레이어(청록색 빛 점)와 1–3대의 컴퓨터(자홍색, 호박색, 연두색)가 각자의 시작 지점에서 출발합니다. 2–4인을 선택할 수 있으며, 빈자리는 컴퓨터가 자동으로 채웁니다.',
+      '매 박자마다 모든 빛 점이 동시에 한 칸씩 전진하며, 지나간 자리에는 영구히 남는 빛의 벽이 생깁니다. 화면의 방향 버튼(위/아래/왼쪽/오른쪽)을 눌러 방향을 바꾸지만, 뒤돌아설 수는 없습니다. 경계선이나 어떤 빛의 벽(자신의 벽 포함)에 부딪히거나 다른 빛 점과 같은 칸에 겹치면 탈락하며, 빛의 벽은 그 자리에 남습니다.',
+      '마지막까지 살아남은 플레이어가 이번 판에서 1점을 얻습니다. 같은 박자에 모두 충돌하면 이번 판은 다시 시작합니다. 먼저 3판을 이기면 승리합니다. 박자는 판이 거듭될수록 빨라지며, 세 가지 난이도는 컴퓨터의 이동 판단에만 영향을 줍니다. 컴퓨터는 반칙하지 않습니다.',
+    ],
+    es: [
+      'Una arena de neón de 21×21. Tú (punto cian) y 1–3 ordenadores (magenta, ámbar, lima) empezáis cada uno en un punto de partida; elige de 2 a 4 jugadores y el ordenador ocupa los asientos vacíos.',
+      'En cada pulso, todos los puntos avanzan una casilla a la vez y dejan tras de sí un muro de luz permanente; toca las flechas de dirección en pantalla (arriba/abajo/izquierda/derecha) para girar, sin media vuelta. Chocar contra el borde, contra cualquier muro de luz (incluido el tuyo) o caer en la misma casilla que otro punto te elimina; los muros se quedan donde están.',
+      'El último jugador en pie gana la ronda y suma 1 punto; si todos chocan en el mismo pulso, la ronda se repite. El primero en ganar 3 rondas gana la partida. El ritmo se acelera conforme avanza la ronda; los tres niveles de dificultad solo cambian lo bien que se dirigen los ordenadores, que nunca hacen trampas.',
+    ],
+    fr: [
+      'Une arène néon de 21×21. Vous (point cyan) et 1–3 ordinateurs (magenta, ambre, vert citron) partez chacun d\'un point de départ différent ; choisissez 2–4 joueurs, les places libres étant remplies par l\'ordinateur.',
+      'À chaque battement, tous les points avancent d\'une case en même temps et laissent derrière eux un mur de lumière permanent ; touchez les flèches à l\'écran (haut/bas/gauche/droite) pour tourner, sans demi-tour. Percuter le bord, un mur de lumière (y compris le vôtre) ou atterrir sur la même case qu\'un autre point vous élimine ; les murs restent en place.',
+      'Le dernier joueur en vie gagne la manche et marque 1 point ; si tout le monde s\'écrase sur le même battement, la manche est rejouée. Le premier à remporter 3 manches gagne le match. Le rythme s\'accélère au fil de la manche ; les trois niveaux de difficulté ne changent que la façon dont les ordinateurs se déplacent — ils ne trichent jamais.',
+    ],
+    de: [
+      'Eine neonhelle Arena mit 21×21 Feldern. Du (cyanfarbener Punkt) und 1–3 Computer (Magenta, Bernstein, Limette) starten jeweils auf einem eigenen Feld; wähle 2–4 Spieler, freie Plätze füllen die Computer automatisch auf.',
+      'Bei jedem Takt rücken alle Punkte gleichzeitig um ein Feld vor und hinterlassen eine dauerhafte Lichtmauer; tippe auf die Richtungspfeile am Bildschirm (oben/unten/links/rechts), um abzubiegen – eine Kehrtwende ist nicht erlaubt. Wer die Begrenzung, eine Lichtmauer (auch die eigene) trifft oder auf demselben Feld wie ein anderer Punkt landet, scheidet aus; die Mauern bleiben auf dem Spielfeld.',
+      'Wer als Letzter übrig bleibt, gewinnt die Runde und bekommt 1 Punkt; kollidieren alle im selben Takt, wird die Runde wiederholt. Wer zuerst 3 Runden gewinnt, gewinnt das Match. Der Takt wird im Lauf der Runde immer schneller; die drei Schwierigkeitsstufen ändern nur, wie gut die Computer lenken – sie schummeln nie.',
+    ],
+    pt: [
+      'Uma arena neon de 21×21. Você (ponto ciano) e 1–3 computadores (magenta, âmbar, verde-limão) começam cada um de um ponto de partida; escolha de 2 a 4 jogadores e o computador preenche as vagas vazias.',
+      'A cada batida, todos os pontos avançam uma casa ao mesmo tempo e deixam para trás uma parede de luz permanente; toque nas setas direcionais na tela (cima/baixo/esquerda/direita) para virar, sem meia-volta. Bater na borda, em qualquer parede de luz (inclusive na sua) ou cair na mesma casa que outro ponto elimina você; as paredes permanecem no campo.',
+      'O último jogador vivo vence a rodada e ganha 1 ponto; se todos colidirem na mesma batida, a rodada é repetida. Quem vencer 3 rodadas primeiro ganha a partida. O ritmo fica cada vez mais rápido conforme a rodada avança; os três níveis de dificuldade só mudam o quanto os computadores sabem desviar — eles nunca trapaceiam.',
+    ],
+    ru: [
+      'Неоновая арена 21×21. Ты (бирюзовая точка) и 1–3 компьютера (пурпурный, янтарный, салатовый) стартуете с разных мест; выбери 2–4 игроков — пустые места автоматически займут компьютеры.',
+      'На каждом такте все точки одновременно продвигаются на одну клетку и оставляют за собой постоянную световую стену. Нажимай экранные стрелки (вверх/вниз/влево/вправо), чтобы повернуть, — разворот запрещён. Врезался в границу, в любую световую стену (включая свою) или оказался в одной клетке с другой точкой — выбываешь; стены остаются на поле.',
+      'Последний выживший игрок выигрывает раунд и получает 1 очко; если все столкнулись на одном такте, раунд переигрывается. Побеждает тот, кто первым выиграет 3 раунда. Темп растёт по ходу раунда, а три уровня сложности меняют только то, как компьютеры выбирают манёвр, — они никогда не жульничают.',
+    ],
+    it: [
+      'Un\'arena al neon di 21×21. Tu (punto ciano) e 1–3 computer (magenta, ambra, lime) partite ciascuno da un punto diverso; scegli da 2 a 4 giocatori e il computer riempie i posti vuoti.',
+      'A ogni battito tutti i punti avanzano di una casella nello stesso momento e lasciano dietro di sé un muro di luce permanente; tocca le frecce direzionali sullo schermo (su/giù/sinistra/destra) per girare, senza inversioni a U. Chi sbatte contro il bordo, contro un muro di luce (compreso il proprio) o finisce sulla stessa casella di un altro punto viene eliminato; i muri restano sul campo.',
+      'L\'ultimo giocatore rimasto in vita vince la manche e segna 1 punto; se tutti si scontrano nello stesso battito, la manche viene rigiocata. Chi vince per primo 3 manche vince la partita. Il ritmo accelera con il passare della manche; i tre livelli di difficoltà cambiano solo quanto bene guidano i computer, che non barano mai.',
+    ],
+    ar: [
+      'ساحة نيون بحجم 21×21. أنت (نقطة الضوء السماوية) و1–3 من لاعبي الكمبيوتر (الأرجواني والكهرماني والليموني) تبدأون من نقاط انطلاق مختلفة؛ اختر 2–4 لاعبين، والكمبيوتر يملأ كل مقعد فارغ تلقائيًا.',
+      'في كل نبضة تتقدّم جميع النقاط خلية واحدة في الوقت نفسه، وتترك خلفها جدار ضوء دائمًا؛ انقر على أزرار الاتجاه على الشاشة (أعلى/أسفل/يسار/يمين) للاستدارة، ولا يمكنك الالتفاف للخلف. الاصطدام بالحدود أو بأي جدار ضوء (حتى جدارك) أو الهبوط في الخلية نفسها مع نقطة أخرى يُخرجك من الجولة، وتبقى الجدران في مكانها.',
+      'آخر لاعب يبقى حيًّا يفوز بالجولة ويحصل على 1 نقطة؛ وإذا اصطدم الجميع في النبضة نفسها تُعاد الجولة. أول من يفوز بـ 3 جولات يفوز بالمباراة. يتسارع الإيقاع مع تقدّم الجولة، ومستويات الصعوبة الثلاثة تغيّر فقط طريقة توجيه الكمبيوتر، والكمبيوتر لا يغشّ أبدًا.',
+    ],
+    tr: [
+      '21×21 neon arenası. Sen (camgöbeği nokta) ve 1–3 bilgisayar (macenta, kehribar, lime yeşili) farklı birer başlangıç noktasından başlar; 2–4 oyuncu seç, boş koltukları bilgisayar otomatik doldurur.',
+      'Her vuruşta tüm noktalar aynı anda bir kare ilerler ve geçtikleri yerde kalıcı bir ışık duvarı bırakır. Yön değiştirmek için ekrandaki yön düğmelerine (yukarı/aşağı/sol/sağ) dokun; geri dönüş yok. Sınıra, herhangi bir ışık duvarına (seninkine bile) çarparsan ya da başka bir noktayla aynı kareye düşersen oyundan çıkarsın; ışık duvarları yerinde kalır.',
+      'Hayatta kalan son oyuncu turu kazanır ve 1 puan alır; aynı vuruşta herkes çarpışırsa tur yeniden oynanır. Önce 3 turu kazanan maçı kazanır. Vuruş tur ilerledikçe hızlanır; üç zorluk seviyesi yalnızca bilgisayarın yön seçimini etkiler, bilgisayarlar asla hile yapmaz.',
+    ],
+    vi: [
+      'Đấu trường neon 21×21. Bạn (chấm sáng xanh lam) và 1–3 máy tính (hồng cánh sen, hổ phách, xanh chanh) mỗi bên bắt đầu từ một điểm xuất phát riêng; chọn 2–4 người chơi, chỗ trống do máy tính tự động lấp đầy.',
+      'Mỗi nhịp, tất cả các chấm sáng cùng tiến một ô và để lại phía sau một bức tường ánh sáng vĩnh viễn. Chạm các nút hướng trên màn hình (lên/xuống/trái/phải) để rẽ, không được quay đầu. Đâm vào biên, bất kỳ bức tường ánh sáng nào (kể cả của bạn) hoặc rơi vào cùng ô với chấm sáng khác đều bị loại; tường ánh sáng vẫn ở lại trên sân.',
+      'Người chơi cuối cùng còn sống thắng ván và được 1 điểm; nếu tất cả đâm nhau trong cùng một nhịp thì ván được đấu lại. Ai thắng 3 ván trước sẽ thắng trận. Nhịp độ sẽ nhanh dần theo ván; ba mức độ khó chỉ ảnh hưởng đến cách máy tính xử lý hướng đi, máy tính không bao giờ gian lận.',
+    ],
+    id: [
+      'Arena neon 21×21. Kamu (titik sian) dan 1–3 komputer (magenta, amber, hijau limau) masing-masing mulai dari titik berbeda; pilih 2–4 pemain dan komputer otomatis mengisi semua tempat kosong.',
+      'Pada setiap ketukan, semua titik maju satu sel bersamaan dan meninggalkan dinding cahaya permanen di belakangnya. Ketuk tombol arah di layar (atas/bawah/kiri/kanan) untuk berbelok — tidak boleh putar balik. Menabrak batas, dinding cahaya apa pun (termasuk milikmu sendiri), atau mendarat di sel yang sama dengan titik lain membuatmu tersingkir; dinding cahaya tetap di tempatnya.',
+      'Pemain terakhir yang bertahan memenangkan babak ini dan mendapat 1 poin; jika semua bertabrakan pada ketukan yang sama, babak diulang. Yang pertama menang 3 babak memenangkan pertandingan. Ketukan makin cepat seiring babak; tiga tingkat kesulitan hanya mengubah cara komputer berbelok — komputer tidak pernah curang.',
+    ],
+    hi: [
+      '21×21 का नियॉन अखाड़ा। आप (हल्के नीले-हरे रंग का प्रकाश बिंदु) और 1–3 कंप्यूटर (मैजेंटा, एम्बर, लाइम) हर एक अलग शुरुआती जगह से शुरू करते हैं; आप 2–4 खिलाड़ी चुन सकते हैं, और खाली सीटें कंप्यूटर अपने आप भर देता है।',
+      'हर बीट पर सभी प्रकाश बिंदु एक साथ एक खाना आगे बढ़ते हैं और अपने पीछे स्थायी प्रकाश दीवार छोड़ते जाते हैं; मुड़ने के लिए स्क्रीन पर दिए गए दिशा बटन (ऊपर/नीचे/बाएँ/दाएँ) दबाएँ — यू-टर्न मना है। सीमा से टकराना, किसी भी प्रकाश दीवार (अपनी भी) से टकराना या किसी दूसरे बिंदु के साथ एक ही खाने में आ जाना आपको बाहर कर देता है; दीवारें अपनी जगह पर रहती हैं।',
+      'आख़िरी ज़िंदा खिलाड़ी यह राउंड जीतकर 1 अंक पाता है; अगर एक ही बीट पर सब टकरा जाएँ तो राउंड दोबारा खेला जाता है। पहले 3 राउंड जीतने वाला मैच जीतता है। राउंड आगे बढ़ने के साथ बीट तेज़ होती जाती है; कठिनाई के तीन स्तर सिर्फ़ कंप्यूटर के मुड़ने का तरीक़ा बदलते हैं — कंप्यूटर कभी धोखा नहीं करता।',
+    ],
+    nl: [
+      'Een neonarena van 21×21. Jij (het cyaan lichtpunt) en 1–3 computers (magenta, amber, limoengroen) starten elk op een eigen plek; kies 2–4 spelers en de computer vult elke lege plek op.',
+      'Bij elke tik gaan alle lichtpunten tegelijk één vakje vooruit en laten ze een permanente lichtmuur achter. Tik op de richtingknoppen op het scherm (omhoog/omlaag/links/rechts) om te draaien — omkeren mag niet. Wie de rand raakt, tegen een lichtmuur botst (ook je eigen) of op hetzelfde vakje als een ander lichtpunt belandt, ligt eruit; de muren blijven staan.',
+      'De laatst overgebleven speler wint de ronde en scoort 1 punt; botsen alle spelers op hetzelfde moment, dan wordt de ronde opnieuw gespeeld. Wie het eerst 3 rondes wint, wint de wedstrijd. Het tempo loopt op; de drie moeilijkheidsgraden beïnvloeden alleen hoe goed de computers sturen — ze spelen nooit vals.',
+    ],
+    pl: [
+      'Neonowa arena 21×21. Ty (turkusowy punkt) i 1–3 komputery (purpurowy, bursztynowy, limonkowy) startujecie z różnych miejsc; wybierz 2–4 graczy, a wolne miejsca automatycznie zajmą komputery.',
+      'W każdym takcie wszystkie punkty jednocześnie przesuwają się o jedno pole i zostawiają za sobą trwałą świetlną ścianę. Stukaj w ekranowe strzałki (góra/dół/lewo/prawo), aby skręcić — zawracać nie wolno. Uderzenie w granicę, w dowolną świetlną ścianę (także własną) lub znalezienie się na tym samym polu co inny punkt kończy się eliminacją; ściany zostają na polu.',
+      'Ostatni ocalały gracz wygrywa rundę i zdobywa 1 punkt; jeśli wszyscy zderzą się w tym samym takcie, runda jest powtarzana. Wygrywa ten, kto pierwszy wygra 3 rundy. Tempo rośnie z upływem rundy, a trzy poziomy trudności zmieniają tylko sposób, w jaki komputery wybierają drogę — nie oszukują.',
+    ],
+    uk: [
+      'Неонова арена 21×21. Ти (бірюзова крапка) та 1–3 комп’ютери (пурпуровий, бурштиновий, салатовий) починаєте кожен зі свого місця; обери 2–4 гравців — порожні місця автоматично займуть комп’ютери.',
+      'На кожному такті всі крапки одночасно просуваються на одну клітинку й залишають за собою постійну світлову стіну. Натискай екранні стрілки (вгору/вниз/вліво/вправо), щоб повернути, — розворот заборонено. Зіткнення з межею, будь-якою світловою стіною (навіть своєю) або прихід на клітинку з іншою крапкою — і ти вибуваєш; стіни залишаються на полі.',
+      'Останній гравець, що вижив, виграє раунд і отримує 1 очко; якщо всі зіткнулися на одному такті, раунд переграється. Перемагає той, хто першим виграє 3 раунди. Темп зростає з кожним раундом, а три рівні складності впливають лише на те, як комп’ютери обирають маневр, — вони не шахраюють.',
+    ],
+    sv: [
+      'En neonarena på 21×21. Du (en cyan ljuspunkt) och 1–3 datorer (magenta, bärnsten, limegrön) startar på var sin plats; välj 2–4 spelare så fyller datorn varje tom plats.',
+      'Vid varje takt flyttar alla ljuspunkter ett steg framåt samtidigt och lämnar en permanent ljusvägg efter sig. Tryck på riktknapparna på skärmen (upp/ned/vänster/höger) för att svänga — att vända om är inte tillåtet. Den som träffar kanten, krockar med en ljusvägg (även sin egen) eller hamnar på samma ruta som en annan ljuspunkt är ute; väggarna blir kvar.',
+      'Den spelare som står kvar sist vinner runden och får 1 poäng; krockar alla samtidigt spelas runden om. Den som först vinner 3 rundor vinner matchen. Takten blir snabbare hela tiden; de tre svårighetsnivåerna påverkar bara hur bra datorerna styr — de fuskar aldrig.',
+    ],
+    da: [
+      'En neonarena på 21×21. Du (en cyan lysprik) og 1–3 computere (magenta, rav, limegrøn) starter hver på sit sted; vælg 2–4 spillere, og computeren fylder hver tomme plads.',
+      'Ved hvert takt rykker alle lysprikker ét felt frem på samme tid og efterlader en permanent lysvæg. Tryk på retningsknapperne på skærmen (op/ned/venstre/højre) for at dreje — at vende om er ikke tilladt. Rammer du kanten, en lysvæg (også din egen) eller lander på samme felt som en anden lysprik, er du ude; væggene bliver stående.',
+      'Den sidste spiller, der er tilbage, vinder runden og får 1 point; kolliderer alle på samme takt, spilles runden igen. Den første, der vinder 3 runder, vinder kampen. Tempoet bliver højere og højere; de tre sværhedsgrader påvirker kun, hvor godt computerne styrer — de snyder aldrig.',
+    ],
+    nb: [
+      'En neonarena på 21×21. Du (en cyan lysprikk) og 1–3 datamaskiner (magenta, rav, limegrønn) starter på hver sin plass; velg 2–4 spillere, og datamaskinen fyller hver ledige plass.',
+      'Ved hvert takt flytter alle lysprikker seg ett felt frem samtidig og legger igjen en permanent lysvegg. Trykk på retningsknappene på skjermen (opp/ned/venstre/høyre) for å svinge — å snu er ikke lov. Treffer du kanten, en lysvegg (også din egen) eller lander på samme rute som en annen lysprikk, er du ute; veggene blir stående.',
+      'Den siste spilleren som er igjen, vinner runden og får 1 poeng; krasjer alle på samme takt, spilles runden på nytt. Den første som vinner 3 runder, vinner kampen. Tempoet øker hele tiden; de tre vanskelighetsgradene påvirker bare hvor godt datamaskinene styrer — de jukser aldri.',
+    ],
+    ms: [
+      'Arena neon 21×21. Anda (titik cyan) dan 1–3 komputer (magenta, amber, hijau limau) masing-masing bermula dari titik berbeza; pilih 2–4 pemain dan komputer akan mengisi semua tempat kosong.',
+      'Pada setiap rentak, semua titik cahaya bergerak satu petak serentak dan meninggalkan dinding cahaya kekal di belakang. Ketik butang arah di skrin (atas/bawah/kiri/kanan) untuk membelok — tiada pusingan U. Melanggar sempadan, mana-mana dinding cahaya (termasuk milik anda sendiri), atau mendarat di petak yang sama dengan titik lain akan menyingkirkan anda; dinding cahaya kekal di padang.',
+      'Pemain terakhir yang terselamat memenangi pusingan ini dan mendapat 1 mata; jika semua berlanggar pada rentak yang sama, pusingan diulang. Yang pertama menang 3 pusingan memenangi perlawanan. Rentak semakin cepat; tiga tahap kesukaran hanya mengubah cara komputer membelok — komputer tidak pernah menipu.',
+    ],
+    el: [
+      'Αρένα νέον 21×21. Εσύ (κουκκίδα κυανή) και 1–3 υπολογιστές (ματζέντα, κεχριμπαρί, λαχανί) ξεκινάτε ο καθένας από διαφορετικό σημείο· διάλεξε 2–4 παίκτες και ο υπολογιστής γεμίζει κάθε κενή θέση.',
+      'Σε κάθε χτύπο όλες οι κουκκίδες προχωρούν ένα κελί ταυτόχρονα και αφήνουν πίσω τους ένα μόνιμο τείχος φωτός· πάτα τα κουμπιά κατεύθυνσης στην οθόνη (πάνω/κάτω/αριστερά/δεξιά) για να στρίψεις — όχι αναστροφή. Αν χτυπήσεις το σύνορο, οποιοδήποτε τείχος φωτός (ακόμη και το δικό σου) ή προσγειωθείς στο ίδιο κελί με άλλη κουκκίδα, βγαίνεις έξω· τα τείχη μένουν στη θέση τους.',
+      'Ο τελευταίος παίκτης που μένει ζωντανός κερδίζει τον γύρο και παίρνει 1 πόντο· αν όλοι συγκρουστούν στον ίδιο χτύπο, ο γύρος επαναλαμβάνεται. Νικάει όποιος φτάσει πρώτος τις 3 νίκες. Ο χτύπος γίνεται όλο και πιο γρήγορος· τα τρία επίπεδα δυσκολίας αλλάζουν μόνο το πόσο καλά στρίβουν οι υπολογιστές — δεν κλέβουν ποτέ.',
+    ],
+    fi: [
+      'Neonareena on 21×21. Sinä (syaani valopiste) ja 1–3 tietokonetta (magenta, meripihka, limenvihreä) aloitatte kukin omasta ruudustanne; valitse 2–4 pelaajaa, niin tietokone täyttää vapaat paikat.',
+      'Jokaisella tahdilla kaikki valopisteet liikkuvat yhden ruudun eteenpäin samaan aikaan ja jättävät taakseen pysyvän valomuurin. Käännä napauttamalla ruudun suuntanappeja (ylös/alas/vasen/oikea) — takaisinpäin ei saa kääntyä. Jos osut reunaan, valomuuriin (myös omaasi) tai samaan ruutuun toisen valopisteen kanssa, putoat pelistä; muurit jäävät paikoilleen.',
+      'Viimeisenä elossa oleva pelaaja voittaa kierroksen ja saa 1 pisteen; jos kaikki törmäävät samalla tahdilla, kierros pelataan uudelleen. Ensimmäisenä 3 kierrosta voittanut voittaa ottelun. Tahti kiihtyy koko ajan; kolme vaikeustasoa vaikuttavat vain siihen, miten hyvin tietokoneet ohjaavat — ne eivät huijaa koskaan.',
+    ],
+    cs: [
+      'Neonová aréna 21×21. Ty (tyrkysová tečka) a 1–3 počítače (purpurový, jantarový, limetkový) startujete každý z jiného místa; vyber 2–4 hráče a volná místa automaticky zaplní počítače.',
+      'V každém taktu se všechny tečky současně posunou o jedno pole a nechají za sebou trvalou světelnou stěnu. Mačkej šipky na obrazovce (nahoru/dolů/doleva/doprava), abys zatočil — otočit se nedá. Náraz do hranice, do jakékoli světelné stěny (i vlastní) nebo přistání na stejném poli jako jiná tečka znamená vyřazení; stěny zůstávají na hřišti.',
+      'Poslední přeživší hráč vyhraje kolo a získá 1 bod; pokud se všichni srazí ve stejném taktu, kolo se opakuje. Vyhrává ten, kdo první vyhraje 3 kola. Tempo se během kola zrychluje a tři úrovně obtížnosti mění jen to, jak počítače řídí svou tečku — nepodvádějí.',
+    ],
+    ro: [
+      'O arenă neon de 21×21. Tu (punctul turcoaz) și 1–3 computere (magenta, chihlimbar, verde lime) porniți fiecare din alt loc; alege 2–4 jucători, iar locurile goale sunt ocupate automat de computer.',
+      'La fiecare tact toate punctele înaintează simultan câte o căsuță și lasă în urmă un zid de lumină permanent. Apasă săgețile de pe ecran (sus/jos/stânga/dreapta) pentru a vira — întoarcerea este interzisă. Dacă lovești marginea, orice zid de lumină (inclusiv al tău) sau aterizezi pe aceeași căsuță cu alt punct, ești eliminat; zidurile rămân pe teren.',
+      'Ultimul jucător rămas în viață câștigă runda și primește 1 punct; dacă toți se ciocnesc în același tact, runda se reia. Câștigă meciul primul care adună 3 runde câștigate. Ritmul devine tot mai rapid pe parcursul rundei, iar cele trei niveluri de dificultate schimbă doar cum virează computerele — ele nu trișează.',
+    ],
+    fil: [
+      'Neon arena na 21×21. Ikaw (cyan na tuldok) at 1–3 computer (magenta, amber, lime) ay may kanya-kanyang simulan; pumili ng 2–4 manlalaro at awtomatikong pupunan ng computer ang bawat bakanteng puwesto.',
+      'Sa bawat beat, sabay na umuusad ng isang cell ang lahat ng tuldok at nag-iiwan ng permanenteng pader ng liwanag. I-tap ang mga button ng direksyon sa screen (pataas/pababa/kaliwa/kanan) para lumiko — bawal ang U-turn. Kapag bumangga ka sa hangganan, sa kahit anong pader ng liwanag (kasama ang sarili mo), o napunta sa parehong cell ng ibang tuldok, out ka na; nananatili sa field ang mga pader.',
+      'Ang huling manlalarong natitira ay panalo sa round at makakakuha ng 1 puntos; kung sabay-sabay bumangga ang lahat sa parehong beat, uulitin ang round. Ang unang makakuha ng 3 panalo ang siyang champion. Bumibilis nang bumibilis ang beat; ang tatlong antas ng hirap ay nakakaapekto lang sa pagliko ng computer — hindi ito nagloloko kailanman.',
+    ],
+    fa: [
+      'میدان نئونی 21×21. شما (نقطهٔ نور فیروزهای) و 1–3 کامپیوتر (سرخابی، کهربایی، لیمویی) هر کدام از یک جایگاه جداگانه شروع میکنید؛ میتوانید 2–4 بازیکن انتخاب کنید و کامپیوتر همهٔ صندلیهای خالی را خودکار پر میکند.',
+      'در هر ضرب، همهٔ نقاط همزمان یک خانه جلو میروند و پشت سر خود دیوار نور همیشگی به جا میگذارند؛ برای چرخش، دکمههای جهت روی صفحه (بالا/پایین/چپ/راست) را بزنید؛ دور برگردان ممنوع است. برخورد با مرز، هر دیوار نور (حتی دیوار خودتان) یا رسیدن به همان خانه با نقطهٔ دیگر شما را حذف میکند و دیوارها سر جایشان میمانند.',
+      'آخرین بازیکن زندهای که بماند این دور را میبرد و 1 امتیاز میگیرد؛ اگر همه در یک ضرب با هم برخورد کنند، دور دوباره برگزار میشود. اولین کسی که 3 دور را ببرد، برندهٔ مسابقه است. ضرب با گذشت دور تندتر میشود و سه سطح دشواری فقط روی نحوهٔ هدایت کامپیوتر اثر دارد؛ کامپیوتر هرگز تقلب نمیکند.',
+    ],
+    ur: [
+      '21×21 کا نیون میدان۔ آپ (فیروزی رنگ کا نورانی نقطہ) اور 1–3 کمپیوٹر (سرخابی، عنبری، لیموں) ہر ایک الگ نقطۂ آغاز سے شروع کرتے ہیں؛ آپ 2–4 کھلاڑی چن سکتے ہیں اور خالی سیٹیں کمپیوٹر خود بخود بھر دیتا ہے۔',
+      'ہر ٹک پر تمام نقطے بیک وقت ایک خانہ آگے بڑھتے ہیں اور اپنے پیچھے روشنی کی مستقل دیوار چھوڑ جاتے ہیں؛ مڑنے کے لیے اسکرین پر دیے گئے سمت کے بٹن (اوپر/نیچے/بائیں/دائیں) دبائیں، واپس مڑنا منع ہے۔ حد سے ٹکرانا، کسی بھی روشنی کی دیوار (اپنی بھی) سے ٹکرانا یا کسی دوسرے نقطے کے ساتھ ایک ہی خانے میں آ جانا آپ کو کھیل سے باہر کر دیتا ہے، اور دیواریں اپنی جگہ پر رہتی ہیں۔',
+      'آخری زندہ کھلاڑی یہ راؤنڈ جیت کر 1 پوائنٹ حاصل کرتا ہے؛ اگر ایک ہی ٹک پر سب ٹکرا جائیں تو راؤنڈ دوبارہ کھیلا جاتا ہے۔ پہلے 3 راؤنڈ جیتنے والا میچ جیتتا ہے۔ راؤنڈ آگے بڑھنے کے ساتھ ٹک تیز ہوتا جاتا ہے؛ مشکل کی تین سطحیں صرف کمپیوٹر کی چال بدلتی ہیں، کمپیوٹر کبھی دھوکہ نہیں کرتا۔',
+    ],
+    he: [
+      'זירה ניאון בגודל 21×21. אתה (נקודת אור בצבע ציאן) ו-1–3 מחשבים (מג\'נטה, ענבר, ליים) מתחילים כל אחד מנקודת פתיחה אחרת; אפשר לבחור 2–4 שחקנים, והמחשב ממלא אוטומטית כל מושב פנוי.',
+      'בכל פעימה כל הנקודות מתקדמות משבצת אחת בבת אחת ומשאירות מאחוריהן קיר אור קבוע; הקש על כפתורי הכיוון שעל המסך (למעלה/למטה/שמאלה/ימינה) כדי לפנות — אסור לעשות פניית פרסה. התנגשות בגבול, בכל קיר אור (גם שלך) או נחיתה באותה משבצת עם נקודה אחרת מוציאה אותך מהמשחק, והקירות נשארים במקומם.',
+      'השחקן האחרון שנשאר בחיים מנצח בסיבוב ומקבל 1 נקודה; אם כולם מתנגשים באותה פעימה, הסיבוב משוחק מחדש. הראשון שמנצח 3 סיבובים זוכה במשחק. הפעימה נעשית מהירה יותר ככל שהסיבוב מתקדם; שלוש רמות הקושי משנות רק את ההיגוי של המחשב — המחשב אף פעם לא מרמה.',
+    ],
+    mr: [
+      '21×21 निऑन मैदान. तुम्ही (सायन बिंदू) आणि 1–3 संगणक (मॅजेंटा, अॅम्बर, लाइम) प्रत्येकी एका वेगळ्या ठिकाणाहून सुरुवात करतात; 2–4 खेळाडू निवडा, रिक्त जागा संगणक स्वतः भरतो.',
+      'प्रत्येक ठोक्यावर सर्व प्रकाशबिंदू एकाच वेळी एक घर पुढे जातात आणि मागे कायमची प्रकाशाची भिंत सोडतात; वळण्यासाठी स्क्रीनवरील दिशा बटणे दाबा (वर/खाली/डावे/उजवे) — उलट वळण नाही. सीमेवर आदळले, कोणत्याही प्रकाशभिंतीवर (स्वतःच्याही) आदळले किंवा दुसऱ्या बिंदूसोबत एकाच घरात उतरले तर तुम्ही बाद; भिंती जागेवरच राहतात.',
+      'शेवटी जिवंत राहिलेला खेळाडू हा फेरी जिंकतो आणि 1 गुण मिळवतो; एकाच ठोक्यावर सर्व आदळले तर फेरी पुन्हा खेळली जाते. आधी 3 फेऱ्या जिंकणारा विजेता ठरतो. ठोका हळूहळू वेगवान होतो; तीन अवघड पातळ्या फक्त संगणकाची वळण्याची हुशारी बदलतात — संगणक कधीही फसवत नाही.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

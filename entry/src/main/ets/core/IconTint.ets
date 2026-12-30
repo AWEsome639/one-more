@@ -454,6 +454,7 @@ export class IconTint {
     case 'onitama': return '#D5C1AA';
     case 'cribbage': return '#CDAA7F';
     case 'lines_of_action': return '#AE9B7C';
+    case 'light_trails': return '#424C68';
       default: return IconTint.FALLBACK;
     }
   }

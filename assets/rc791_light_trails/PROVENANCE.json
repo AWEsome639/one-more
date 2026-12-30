@@ -1,0 +1,37 @@
+{
+ "round": 78,
+ "rc": "RC791",
+ "game": "#446 光墙竞速 Light Trails",
+ "icon": {
+  "file": "gico_light_trails.png",
+  "bytes": 157387,
+  "sha256": "f2d89a7ab4e8135f8ee09725f9f6984e323b3916bf0d4e8247c0d70deed76fa5",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#424C68"
+ },
+ "source": {
+  "raw": "out/art_rc791_icon/jobs/lt_icon/lt_icon.png",
+  "raw_bytes": 3036764,
+  "raw_sha256": "c717246fe365e0c03506cdfa0082e1c02e1eb0aae0a0981d3957ed8a71b87193",
+  "src_1024": "assets/rc791_light_trails/icon_src_1024.png",
+  "src_bytes": 2053911,
+  "src_sha256": "4e8e43859caaaa4a2ca555758f3b2ed8f9ae915032f032a87678dc609e4b82ca",
+  "mask": "rounded_rectangle radius 224 on 1024 then LANCZOS to 256"
+ },
+ "generator": "Doubao CLI image generation (doubao-cli run.cjs, --permission-mode always_allow), 1024x1024 PNG; 3 candidates via out/art_rc791_icon/pool.cjs + jobs.json (lt_icon, lt_icon_b, lt_icon_c); selected lt_icon after visual review; prompt in out/art_rc791_icon/jobs.json",
+ "prompt": "生成一张原创手机 App 游戏图标（1024×1024 正方形 PNG，满幅无边框），用于小游戏合集 One More 的新游戏「光墙竞速 Light Trails」——霓虹网格上的实时光墙对战：每个光点身后拖出一条永久光带，撞墙或相撞即出局。画面：精致的手绘水彩质感结合霓虹微光发光效果；深靛蓝夜色底上铺着一层淡淡的 21×21 方格场地（细线网格，像手绘水彩勾线，正俯视略带一点透视）；画面中央偏一侧有一个明亮锐利的青色发光光点（像水彩晕染出的光球，核心近白、外圈亮青，带柔和荧光晕），它身后拖出一条流畅的青色发光光带（水彩笔触 + 霓虹灯管光晕），在网格上拐出优雅的弯；旁边有品红色与琥珀色的光带回旋盘绕（水彩与霓虹混合的笔触，带光晕和飞溅的小光点），在画面中围出一片有纵深的空间；网格交叉点上有细小的光点闪烁；整体有层次、有速度感与紧张感。主色：深靛蓝底 + 亮青 + 品红 + 琥珀金。所有重要元素集中在画面中央约 80% 的安全区域内，四角只留深色背景（成品会切圆角，四角不能放主体）。严禁出现任何文字、字母、数字、Logo、水印、UI 界面、按钮或任何现成游戏/角色的 IP 形象。风格：精致的手绘水彩插画质感（可见水彩纸纹、颜料晕染、湿画法渐变与飞溅颗粒）叠加霓虹微光发光效果，与 One More 合集中的水彩图标风格统一；构图居中饱满、层次丰富、色彩鲜明，小尺寸下也易识别。请把成品保存到当前工作目录，文件名固定为 lt_icon.png。",
+ "review": "visual review by icon-lt 2026-12-30: deep indigo watercolour night with hand-drawn grid and glowing intersections; bright cyan orb (near-white core) upper-right of centre trailing a cyan neon watercolour ribbon that loops around the field; magenta ribbon sweeping down the upper-left; amber ribbon curving at the lower-right; splatter sparks; no text, no letters, no watermark, no third-party IP; corners are dark background and safe for the rounded mask",
+ "recipe": [
+  "1. Write out/art_rc791_icon/pool.cjs (same harness as rc790: Doubao CLI run.cjs, env USERPROFILE/HOME/APPDATA/LOCALAPPDATA=/Users/Administrator, node.exe) and out/art_rc791_icon/jobs.json with 3 candidate jobs (lt_icon, lt_icon_b, lt_icon_c).",
+  "2. Run node pool.cjs 3 -> each job writes jobs/<id>/<id>.png (1024x1024 RGBA PNG); all 3 candidates done (lt_icon.png, lt_icon_b.png, lt_icon_c.png).",
+  "3. read_image inspect every candidate; picked jobs/lt_icon/lt_icon.png (cleanest: single bright cyan light point trailing a ribbon, magenta + amber ribbons coiling around, no text/watermark/extra objects).",
+  "4. python out/art_rc791_icon/make_icon.py: open raw RGBA, rounded_rectangle mask radius 224 on 1024 (corners transparent), save assets/rc791_light_trails/icon_src_1024.png (PNG optimize=True), copy raw to assets/rc791_light_trails/icon_raw_1024.png, LANCZOS resize to 256 RGBA save entry/src/main/resources/base/media/gico_light_trails.png (PNG optimize=True).",
+  "5. Sample tint: 72 angles x radii 0.40/0.44/0.47 on the 256 icon (alpha>180) -> #424C68 (n=216); write out/art_rc791_icon/tint.txt.",
+  "6. Record bytes/sha256 in assets/rc791_light_trails/PROVENANCE.json."
+ ],
+ "note": "icon generated for RC791; watercolour + neon glow style consistent with One More collection"
+}
