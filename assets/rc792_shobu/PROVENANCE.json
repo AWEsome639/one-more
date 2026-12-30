@@ -1,0 +1,37 @@
+{
+ "round": 79,
+ "rc": "RC792",
+ "game": "#447 尚布 SHŌBU",
+ "icon": {
+  "file": "gico_shobu.png",
+  "bytes": 145771,
+  "sha256": "4ea0eb47ea9fb0f6f2c9598fdd0c4774faf4e4b80f6087ea4070768fdcb84963",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#CDAD8C"
+ },
+ "source": {
+  "raw": "out/art_rc792_icon/jobs/sb_icon/sb_icon.png",
+  "raw_bytes": 2783908,
+  "raw_sha256": "5ecdccde785b6fbf996637726dc1935c1da57ceaff7af1a0e1a5dd66e0523bee",
+  "src_1024": "assets/rc792_shobu/icon_src_1024.png",
+  "src_bytes": 1911954,
+  "src_sha256": "ed48a99b49fab977e5610bfdee39fee13a5e31f01d5514c92b2b1277950337aa",
+  "mask": "rounded_rectangle radius 224 on 1024 then LANCZOS to 256"
+ },
+ "generator": "Doubao CLI image generation (doubao-cli run.cjs, --permission-mode always_allow), 1024x1024 RGBA PNG; 3 candidates via out/art_rc792_icon/pool.cjs + jobs.json (sb_icon, sb_icon_b, sb_icon_c); sb_icon_b hit one transient host_unavailable and was auto-retried by the pool (attempt 2 succeeded); selected sb_icon after visual review; prompt in out/art_rc792_icon/jobs.json",
+ "prompt": "生成一张原创手机 App 游戏图标（1024×1024 正方形 PNG，满幅无边框），用于小游戏合集 One More 的新游戏「尚布 SHŌBU」——在 4 块 4×4 棋盘上进行的双人抽象棋：先把己方本阵的一枚棋子沿直线挪一格，再在对方同方向的棋盘上走同样方向和距离，把挡路的敌子推一格、推出去就吃掉。画面：精致的手绘水彩质感；温暖的浅羊皮纸色底（带淡淡的水彩纸纹和暖赭色晕染），正俯视视角；画面正中央整齐摆放着 4 块一模一样的小棋盘，排成 2 行 2 列的方阵（左上、右上、左下、右下各一块，恰好四块，不多不少）；每块棋盘都是 4 行 × 4 列、共 16 个小方格的正方形棋盘，用深棕色的手绘墨线勾出格线，棋盘面是温润的浅木色/米色水彩；每块棋盘上各有一排 4 颗乌黑发亮的扁圆黑石（水彩点染，带柔和高光）排在棋盘靠上的一条边上，另有一排 4 颗乳白色的扁圆白石（带淡淡的暖色阴影）排在棋盘靠下的一条边上；在右下这块棋盘上，有一颗乳白色圆石正被轻轻推出棋盘下边缘之外一点（悬在棋盘边外、离边缘只差半格，带一小段浅金色的弧形动势线、柔和的暖金色辉光和两三点细小的水彩飞溅星点，表现「同向一步、把敌子推出盘外吃掉」的瞬间），其余棋子都安安静静停在格内；棋盘之间留有均匀的暖色间隙，整体像一幅雅致的桌上棋局水彩小画。主色：暖羊皮纸米色、浅木棕、墨黑、乳白，点缀少量暖金色辉光。所有重要元素集中在画面中央约 80% 的圆角安全区域内，四角只留温暖的羊皮纸底色（成品会切圆角，四角不能放棋盘或棋子）。严禁出现任何文字、字母、汉字、数字、坐标标记、Logo、水印、签名、印章、UI 界面、按钮或任何现成游戏/角色的 IP 形象。风格：精致的手绘水彩插画（可见水彩纸纹、颜料晕染、湿画法渐变与自然颗粒），与 One More 合集中的水彩图标风格统一；构图居中、层次丰富、色彩雅致，小尺寸下也易识别。请把成品保存到当前工作目录，文件名固定为 sb_icon.png。",
+ "review": "visual review by icon-shobu 2026-12-30: warm parchment watercolour with soft ochre washes and splatter; four 4x4 wooden boards arranged 2x2 (top-left, top-right, bottom-left, bottom-right), each with a hand-inked 4x4 grid (16 cells: 4 columns x 4 rows); each board has one row of 4 glossy black stones along its top row and one row of 4 creamy white stones along its bottom row. Bottom-right board: 3 white stones remain in the bottom row and the 4th white stone is nudged just past the bottom edge of the board with a soft warm-gold glow, a small golden arc and a few sparkles (same-direction one-step push-off). Top-left, top-right and bottom-left boards each have exactly 4 black + 4 white stones; 16 black + 16 white in total. No text, no letters, no numbers, no watermark, no signature, no third-party IP; corners are clean parchment and safe for the rounded mask (radius 224).",
+ "recipe": [
+  "1. Write out/art_rc792_icon/pool.cjs (same harness as rc791: Doubao CLI run.cjs, env USERPROFILE/HOME/APPDATA/LOCALAPPDATA=C:\\Users\\Administrator, node.exe) and out/art_rc792_icon/jobs.json with 3 candidate jobs (sb_icon, sb_icon_b, sb_icon_c).",
+  "2. Run node pool.cjs 3 -> each job writes jobs/<id>/<id>.png (1024x1024 RGBA PNG). sb_icon_b returned a transient host_unavailable on attempt 1 and the pool auto-retried; all 3 candidates done (sb_icon.png 2783908 B, sb_icon_b.png 1878912 B, sb_icon_c.png 2859011 B).",
+  "3. read_image inspect every candidate, plus 2x zoom crops of each board: sb_icon has four clean 4x4 boards, exactly 4 black + 4 white stones per board (bottom-right board shows 3 white in row + 1 pushed off the bottom edge with gold glow), corners clean; sb_icon_b has 4 white stones in the row plus a 5th flying white stone leaving from the right edge; sb_icon_c likewise keeps 4 white stones in the row plus a 5th pushed-out glowing stone on a tilted wooden tray. Picked jobs/sb_icon/sb_icon.png (cleanest, exact stone counts, clearest push-off).",
+  "4. python out/art_rc792_icon/make_icon.py: open raw RGBA (1024x1024), rounded_rectangle mask radius 224 on 1024 (corners transparent), save assets/rc792_shobu/icon_src_1024.png (PNG optimize=True), copy raw to assets/rc792_shobu/icon_raw_1024.png, LANCZOS resize to 256 RGBA save entry/src/main/resources/base/media/gico_shobu.png (PNG optimize=True).",
+  "5. Sample tint: 72 angles x radii 0.40/0.44/0.47 on the 256 icon (alpha>180) -> #CDAD8C (n=216); write out/art_rc792_icon/tint.txt.",
+  "6. Record bytes/sha256 in assets/rc792_shobu/PROVENANCE.json."
+ ],
+ "note": "icon generated for RC792; hand-drawn watercolour style on warm parchment, consistent with One More collection"
+}

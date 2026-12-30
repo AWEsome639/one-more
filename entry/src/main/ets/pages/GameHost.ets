@@ -257,6 +257,7 @@ import { GOnitama } from '../games/GOnitama';
 import { GCribbage } from '../games/GCribbage';
 import { GLinesOfAction } from '../games/GLinesOfAction';
 import { GLightTrails } from '../games/GLightTrails';
+import { GShobu } from '../games/GShobu';
 import { GLockPattern } from '../games/GLockPattern';
 import { GLogicalSyllogisms } from '../games/GLogicalSyllogisms';
 import { GMagicSquares } from '../games/GMagicSquares';
@@ -1292,7 +1293,7 @@ struct GameHost {
       || this.gameId === 'tidal_four' || this.gameId === 'nine_morris' || this.gameId === 'banqi'
       || this.gameId === 'pentago' || this.gameId === 'haul' || this.gameId === 'muster'
       || this.gameId === 'tripod' || this.gameId === 'the_green' || this.gameId === 'curb_kiss' || this.gameId === 'quoridor' || this.gameId === 'quarto'
-      || this.gameId === 'triad' || this.gameId === 'hidato' || this.gameId === 'yote' || this.gameId === 'bagh_chal' || this.gameId === 'surakarta' || this.gameId === 'dara' || this.gameId === 'dobutsu_shogi' || this.gameId === 'fanorona' || this.gameId === 'onitama' || this.gameId === 'cribbage' || this.gameId === 'lines_of_action' || this.gameId === 'light_trails';
+      || this.gameId === 'triad' || this.gameId === 'hidato' || this.gameId === 'yote' || this.gameId === 'bagh_chal' || this.gameId === 'surakarta' || this.gameId === 'dara' || this.gameId === 'dobutsu_shogi' || this.gameId === 'fanorona' || this.gameId === 'onitama' || this.gameId === 'cribbage' || this.gameId === 'lines_of_action' || this.gameId === 'light_trails' || this.gameId === 'shobu';
   }
 
   /** 内容容易超过可用高的游戏：保持顶部对齐，避免居中后上下被切 */
@@ -3154,6 +3155,8 @@ struct GameHost {
             GLinesOfAction({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'light_trails') {
             GLightTrails({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+          } else if (this.gameId === 'shobu') {
+            GShobu({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'grundy') {
             GGrundy({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'treblecross') {

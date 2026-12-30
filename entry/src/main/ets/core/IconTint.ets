@@ -455,6 +455,7 @@ export class IconTint {
     case 'cribbage': return '#CDAA7F';
     case 'lines_of_action': return '#AE9B7C';
     case 'light_trails': return '#424C68';
+    case 'shobu': return '#CDAD8C';
       default: return IconTint.FALLBACK;
     }
   }
