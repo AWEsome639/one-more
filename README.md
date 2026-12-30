@@ -142,6 +142,25 @@ powershell -ExecutionPolicy Bypass -File build-win.ps1   # Windows 构建（本�
 
 **每款游戏都写了独立的规则、生成器、校验逻辑和本地化。**
 
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/hNBIqyv242" width="100%" alt="一面玻璃方片排成的网格墙，右下一格被抽出斜搁在墙前，那一格内壁透薄荷绿光">
+</p>
+
+<p align="center">
+  <i>一局一格。抽出来的那一格，就是你现在点开的这一款。外链为 30 天签票，到期需替换。</i>
+</p>
+
+## 这一页之外
+
+| 去哪 | 看什么 |
+|---|---|
+| [onemore.html](https://awesome639.github.io/onemore.html) | 数字怎么算的（355 款 / 420 个 `.ets` / 12 语言 / v2.0.1），又为什么开到了 394 款、18 语言、143 成就 |
+| [Gallery](https://awesome639.github.io/gallery.html) | 一屏一屏的配图墙，一百多张 |
+| [Repos](https://awesome639.github.io/repos.html) | 十三个公开仓的索引与分类，以及与它们相邻的 `onemore-privacy` |
+| [issues](https://github.com/AWEsome639/one-more/issues) | #3 写结构， #4 写隐私 |
+
+想先看一屏图，去 Gallery；想核数字口径，去专页；想找别的仓，去 Repos。
+
 ## 许可
 
 代码以 **MIT License** 开源（见 [LICENSE](LICENSE)）。
