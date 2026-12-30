@@ -61335,6 +61335,163 @@ export const HOW_TO: Record<string, HowTo> = {
       'आक्रमक चाल गोटीवरून उडी मारू शकत नाही; पुढील घरात प्रतिस्पर्ध्याची गोटी असल्यास ती त्याच दिशेने एक घर पुढे ढकला (ते घर रिकामे किंवा पटाबाहेर असेल तरच चाल वैध; पटाबाहेर म्हणजे ती गोटी मारली जाते). एखाद्या निष्क्रिय चालीशी जुळणारी वैध आक्रमक चाल नसेल, तर ती निष्क्रिय चाल अवैध असते व दुसरी निवडावी लागते. प्रतिस्पर्ध्याच्या कोणत्याही एका पटावरील सर्व 4 गोट्या त्या पटावरून काढून टाकल्यास विजय; वैध पूर्ण चाल नसलेल्या खेळाडूचा पराभव; सलग 40 पूर्ण फेऱ्यांत एकही गोटी मारली न गेल्यास किंवा तीच स्थिती तिसऱ्यांदा आल्यास बरोबरी.',
     ],
   },
+  'tchoukaillon': {
+    zh: [
+      '一排坑从左侧的仓向外依次编号 1、2、3……；开局时种子按唯一可解的布局摆在坑里，仓里还没有种子。',
+      '只有种子数正好等于自己编号的坑才能收。点它，拿起其中全部种子，朝仓的方向逐坑各播 1 颗，最后一颗落入仓里。',
+      '把全部种子收进仓里就获胜；若没有可收的坑而还有种子在外，就撤销一步或重开（撤销不限次数）。提示会指出离仓最近的可收坑，用它总能通关；每用一次提示 −5 分，每撤销一步 −10 分，最低 20 分。',
+    ],
+    en: [
+      'A row of pits is numbered 1, 2, 3... outwards from the store on the left; at the start the seeds sit in the unique solvable layout, none in the store yet.',
+      'Only a pit whose seed count equals its own number can be harvested. Tap it: take all its seeds and sow 1 seed into every pit toward the store, with the last seed falling into the store.',
+      'Get every seed into the store to win; if no pit is harvestable while seeds remain outside, undo a move or restart (undo is unlimited). The hint points to the harvestable pit nearest the store and always leads to a win; each hint costs 5 points and each undo costs 10 points, with a minimum score of 20.',
+    ],
+    ja: [
+      '穴が一列に並び、左側の倉から外へ向かって 1、2、3……と番号が付いています。開始時、タネは解がひとつに定まる配置で穴に置かれ、倉はまだ空です。',
+      '収穫できるのは、タネの数が自分の番号とちょうど同じ穴だけです。その穴をタップすると、中のタネをすべて取り、倉へ向かって穴ごとに 1 粒ずつ順に蒔き、最後の一粒は倉に落ちます。',
+      'タネをすべて倉に収めれば勝利です。収穫できる穴がないのに外にタネが残っている場合は、一手戻すかやり直しましょう（一手戻す操作は何度でも使えます）。ヒントは倉に最も近い収穫できる穴を教えてくれ、使えば必ずクリアできます。ヒントを使うたびに −5 点、一手戻すごとに −10 点、最低点は 20 点です。',
+    ],
+    ko: [
+      '한 줄로 놓인 구멍에는 왼쪽 창고에서 바깥쪽으로 1, 2, 3... 순서로 번호가 붙어 있습니다. 시작할 때 씨앗은 유일하게 풀 수 있는 배치로 구멍에 놓여 있고, 창고에는 아직 씨앗이 없습니다.',
+      '씨앗 수가 자기 번호와 정확히 같은 구멍만 수확할 수 있습니다. 그 구멍을 누르면 안에 있는 씨앗을 모두 집어, 창고 쪽으로 구멍마다 1개씩 차례로 뿌리고, 마지막 씨앗은 창고에 들어갑니다.',
+      '씨앗을 모두 창고에 넣으면 승리입니다. 수확할 수 있는 구멍이 없는데 바깥에 씨앗이 남아 있다면 한 수를 되돌리거나 다시 시작하세요(되돌리기는 횟수 제한이 없습니다). 힌트는 창고에 가장 가까운 수확 가능한 구멍을 알려 주며, 힌트를 쓰면 항상 클리어할 수 있습니다. 힌트를 쓸 때마다 -5점, 한 수를 되돌릴 때마다 -10점, 최저 점수는 20점입니다.',
+    ],
+    es: [
+      'Una fila de hoyos se numera 1, 2, 3... hacia fuera desde el granero, a la izquierda; al empezar, las semillas ocupan la única disposición resoluble y el granero aún está vacío.',
+      'Solo se puede cosechar un hoyo cuyo número de semillas sea exactamente igual a su número. Tócalo: toma todas sus semillas y siembra 1 semilla en cada hoyo en dirección al granero; la última cae en el granero.',
+      'Mete todas las semillas en el granero para ganar; si no queda ningún hoyo cosechable y aún hay semillas fuera, deshaz un movimiento o reinicia (puedes deshacer sin límite). La pista señala el hoyo cosechable más cercano al granero y siempre lleva a la victoria; cada pista resta 5 puntos y cada movimiento deshecho resta 10, con un mínimo de 20 puntos.',
+    ],
+    fr: [
+      'Une rangée de cases est numérotée 1, 2, 3... en s\'éloignant du grenier, à gauche ; au départ, les graines occupent l\'unique disposition résoluble et le grenier est encore vide.',
+      'Seule une case dont le nombre de graines est exactement égal à son numéro peut être récoltée. Touchez-la : prenez toutes ses graines et semez 1 graine dans chaque case en direction du grenier ; la dernière tombe dans le grenier.',
+      'Réunissez toutes les graines dans le grenier pour gagner ; s\'il ne reste aucune case récoltable alors que des graines sont encore dehors, annulez un coup ou recommencez (les annulations sont illimitées). L\'indice désigne la case récoltable la plus proche du grenier et permet toujours de gagner ; chaque indice coûte −5 points et chaque annulation −10 points, le score minimal étant de 20 points.',
+    ],
+    de: [
+      'Die Felder sind vom Speicher links nach außen mit 1, 2, 3... nummeriert; zu Beginn liegen die Samen in der einzigen lösbaren Anordnung, und der Speicher ist noch leer.',
+      'Nur ein Feld, dessen Samenzahl genau seiner Nummer entspricht, lässt sich ernten. Tippe darauf: Nimm alle seine Samen und säe 1 Samen in jedes Feld in Richtung Speicher; der letzte fällt in den Speicher.',
+      'Bring alle Samen in den Speicher, um zu gewinnen; gibt es kein erntbares Feld mehr, obwohl noch Samen draußen sind, mach einen Zug rückgängig oder starte neu (Züge zurücknehmen ist unbegrenzt). Der Hinweis zeigt auf das erntbare Feld, das dem Speicher am nächsten liegt, und führt immer zum Sieg; jeder Hinweis kostet −5 Punkte, jeder rückgängig gemachte Zug −10 Punkte; die Mindestpunktzahl beträgt 20.',
+    ],
+    pt: [
+      'Uma fileira de covas é numerada 1, 2, 3... para fora a partir do celeiro, à esquerda; no início, as sementes ficam na única disposição solucionável e o celeiro ainda está vazio.',
+      'Só é possível colher uma cova cujo número de sementes seja exatamente igual ao seu número. Toque nela: pegue todas as suas sementes e semeie 1 semente em cada cova em direção ao celeiro; a última cai no celeiro.',
+      'Coloque todas as sementes no celeiro para vencer; se não houver mais covas colhíveis e ainda restarem sementes fora, desfaça um movimento ou reinicie (desfazer é ilimitado). A dica aponta a cova colhível mais próxima do celeiro e sempre leva à vitória; cada dica custa −5 pontos e cada movimento desfeito custa −10 pontos, com mínimo de 20 pontos.',
+    ],
+    ru: [
+      'Ряд лунок нумеруется 1, 2, 3… от амбара слева по направлению наружу; в начале семена разложены по лункам в единственной разрешимой расстановке, а амбар пока пуст.',
+      'Собирать можно только лунку, в которой число семян точно равно её номеру. Нажмите на неё, возьмите все её семена и разложите по 1 семечку в каждую лунку по направлению к амбару — последнее семя упадёт в амбар.',
+      'Соберите все семена в амбар — и победа; если готовых к сбору лунок нет, а семена ещё остались снаружи, отмените ход или начните заново (отменять ходы можно без ограничений). Подсказка укажет ближайшую к амбару лунку, готовую к сбору, и с ней победа гарантирована; каждое использование подсказки — минус 5 очков, каждый отменённый ход — минус 10 очков, минимальный счёт — 20 очков.',
+    ],
+    it: [
+      'Una fila di buche è numerata 1, 2, 3... allontanandosi dal granaio, a sinistra; all\'inizio i semi occupano l\'unica disposizione risolvibile e il granaio è ancora vuoto.',
+      'Si può raccogliere solo una buca il cui numero di semi è esattamente uguale al suo numero. Toccala: prendi tutti i suoi semi e semina 1 seme in ogni buca verso il granaio; l\'ultimo cade nel granaio.',
+      'Porta tutti i semi nel granaio per vincere; se non ci sono più buche raccoglibili ma restano semi fuori, annulla una mossa o ricomincia (gli annullamenti sono illimitati). Il suggerimento indica la buca raccoglibile più vicina al granaio e porta sempre alla vittoria; ogni suggerimento costa −5 punti e ogni mossa annullata −10 punti, con un minimo di 20 punti.',
+    ],
+    ar: [
+      'الحفرات مصطفة في صف وتُرقَّم 1، 2، 3... مبتعدةً عن المخزن على اليسار؛ في البداية توضع البذور في التوزيع الوحيد القابل للحل، ولا يوجد في المخزن أي بذرة بعد.',
+      'لا يمكن حصاد إلا الحفرة التي يساوي عدد بذورها رقمها. اضغط عليها: خذ كل بذورها وابذر 1 بذرة في كل حفرة باتجاه المخزن، لتسقط آخر بذرة في المخزن.',
+      'تفوز عندما تدخل كل البذور إلى المخزن؛ وإذا لم تبقَ حفرة قابلة للحصاد وبقيت بذور في الخارج، فتراجع عن خطوة أو أعد البدء (التراجع بلا حدود). يشير التلميح إلى أقرب حفرة قابلة للحصاد إلى المخزن، واستخدامه يقودك دائمًا إلى الفوز؛ كل تلميح يخصم 5 نقاط وكل تراجع عن خطوة يخصم 10 نقاط، والحد الأدنى للنقاط 20.',
+    ],
+    tr: [
+      'Bir dizi çukur, soldaki ambardan dışa doğru 1, 2, 3... şeklinde numaralanır; başlangıçta tohumlar tek çözümlü dizilimle çukurlara yerleştirilmiştir, ambarda henüz tohum yoktur.',
+      'Yalnızca tohum sayısı kendi numarasına tam olarak eşit olan çukur hasat edilebilir. O çukura dokun: içindeki tüm tohumları al, ambara doğru her çukura 1 tohum ek ve son tohum ambara düşsün.',
+      'Tüm tohumları ambara koyunca kazanırsın; hasat edilebilir çukur kalmadıysa ve dışarıda hâlâ tohum varsa bir hamleyi geri al ya da yeniden başla (geri alma sınırsızdır). İpucu, ambara en yakın hasat edilebilir çukuru gösterir ve her zaman kazandırır; her ipucu -5 puan, her geri alma -10 puan, en düşük puan 20\'dir.',
+    ],
+    vi: [
+      'Một hàng hố được đánh số 1, 2, 3... từ kho ở bên trái hướng ra ngoài; khi bắt đầu, hạt được xếp vào các hố theo cách bố trí duy nhất có lời giải, còn kho thì chưa có hạt nào.',
+      'Chỉ những hố có số hạt đúng bằng số thứ tự của mình mới có thể thu hoạch. Nhấn vào hố đó: lấy toàn bộ hạt trong hố, gieo lần lượt 1 hạt vào từng hố theo hướng về kho, hạt cuối cùng rơi vào kho.',
+      'Thu toàn bộ hạt vào kho để chiến thắng; nếu không còn hố nào có thể thu hoạch mà vẫn còn hạt ở ngoài, hãy hoàn tác một nước hoặc chơi lại (hoàn tác không giới hạn số lần). Gợi ý sẽ chỉ ra hố có thể thu hoạch gần kho nhất và luôn giúp bạn thắng; mỗi lần dùng gợi ý trừ 5 điểm, mỗi lần hoàn tác trừ 10 điểm, điểm tối thiểu là 20.',
+    ],
+    id: [
+      'Sederet lubang bernomor 1, 2, 3... menjauh dari gudang di sebelah kiri; saat mulai, biji-biji tersusun dalam susunan unik yang bisa diselesaikan, dan gudang masih kosong.',
+      'Hanya lubang yang jumlah bijinya sama dengan nomornya yang bisa dipanen. Ketuk lubang itu: ambil semua bijinya dan taburkan 1 biji ke setiap lubang menuju gudang, lalu biji terakhir masuk ke gudang.',
+      'Masukkan semua biji ke gudang untuk menang; jika tidak ada lubang yang bisa dipanen sementara masih ada biji di luar, urungkan satu langkah atau mulai ulang (urungkan tanpa batas). Petunjuk akan menunjuk lubang yang bisa dipanen dan paling dekat dengan gudang, dan dengan itu kamu selalu bisa menang; setiap petunjuk mengurangi 5 poin dan setiap langkah yang diurungkan mengurangi 10 poin, dengan skor minimum 20.',
+    ],
+    hi: [
+      'गड्ढों की एक कतार बाईं ओर के भंडार से बाहर की ओर क्रम से 1, 2, 3... नंबरित होती है; शुरुआत में बीज ऐसी बिसावट में रखे होते हैं जिसका हल इकलौता है, और भंडार में अभी कोई बीज नहीं होता।',
+      'सिर्फ़ वही गड्ढा कटाई योग्य होता है जिसमें बीजों की संख्या ठीक उसके नंबर के बराबर हो। उस पर टैप करें: उसके सारे बीज उठाएँ और भंडार की ओर हर गड्ढे में 1 बीज बोएँ, आख़िरी बीज भंडार में गिरता है।',
+      'सारे बीज भंडार में पहुँच जाएँ तो आप जीत जाते हैं; अगर कोई गड्ढा कटाई योग्य न बचे और अभी भी बीज बाहर हों, तो एक चाल पूर्ववत करें या फिर से शुरू करें (पूर्ववत करने की कोई सीमा नहीं)। संकेत भंडार के सबसे नज़दीक वाले कटाई योग्य गड्ढे की ओर इशारा करता है, और उससे हमेशा जीत मिल सकती है; हर संकेत पर 5 अंक कटते हैं और हर चाल पूर्ववत करने पर 10 अंक कटते हैं, कम से कम स्कोर 20 है।',
+    ],
+    nl: [
+      'Een rij putten wordt vanaf de schuur links genummerd: 1, 2, 3... naar buiten toe; bij de start liggen de zaden in de enige oplosbare opstelling, en in de schuur ligt er nog geen zaad.',
+      'Alleen een put waarvan het aantal zaden precies gelijk is aan zijn eigen nummer, kun je oogsten. Tik erop: pak alle zaden eruit en zaai 1 zaadje in elke put richting de schuur; het laatste zaadje valt in de schuur.',
+      'Breng alle zaden in de schuur om te winnen; als er geen oogstbare put is terwijl er nog zaden buiten liggen, maak dan een zet ongedaan of begin opnieuw (ongedaan maken is onbeperkt). De tip wijst de oogstbare put aan die het dichtst bij de schuur ligt en leidt altijd naar de winst; elke tip kost 5 punten en elke ongedane zet kost 10 punten, met een minimumscore van 20 punten.',
+    ],
+    pl: [
+      'Rząd dołków jest numerowany 1, 2, 3… od spichlerza po lewej stronie na zewnątrz; na starcie ziarna leżą w dołkach w jedynym rozwiązywalnym układzie, a spichlerz jest jeszcze pusty.',
+      'Zebrać można tylko dołek, w którym liczba ziaren jest dokładnie równa jego numerowi. Dotknij go, weź wszystkie jego ziarna i rozsiej po 1 ziarnie do każdego dołka w stronę spichlerza — ostatnie ziarno wpadnie do spichlerza.',
+      'Zbierz wszystkie ziarna do spichlerza, aby wygrać; jeśli nie ma dołka gotowego do zbioru, a ziarna wciąż są na zewnątrz, cofnij ruch lub zacznij od nowa (cofanie jest nielimitowane). Podpowiedź wskaże dołek gotowy do zbioru najbliższy spichlerzowi i z nią zawsze wygrasz; każde użycie podpowiedzi to −5 punktów, każde cofnięcie ruchu to −10 punktów, a minimalny wynik to 20 punktów.',
+    ],
+    uk: [
+      'Ряд лунок нумерується 1, 2, 3… від комори ліворуч у напрямку назовні; на старті насіння розкладене по лунках у єдиному розв\'язному розташуванні, а комора ще порожня.',
+      'Збирати можна лише лунку, у якій кількість насінин точно дорівнює її номеру. Натисніть на неї, візьміть усе її насіння й розкладіть по 1 насінині в кожну лунку в бік комори — остання насінина впаде в комору.',
+      'Зберіть усе насіння в комору — і перемога; якщо готових до збору лунок немає, а насіння ще залишилося зовні, скасуйте хід або почніть заново (скасовувати ходи можна без обмежень). Підказка вкаже найближчу до комори лунку, готову до збору, і з нею ви завжди переможете; кожне використання підказки — мінус 5 очок, кожен скасований хід — мінус 10 очок, мінімальний рахунок — 20 очок.',
+    ],
+    sv: [
+      'En rad gropar numreras 1, 2, 3... utåt från förrådet till vänster; i starten ligger fröna i den enda lösbara uppställningen, och inget är ännu i förrådet.',
+      'Bara en grop där antalet frön är exakt lika med dess eget nummer kan skördas. Tryck på den: ta alla frön och så 1 frö i varje grop mot förrådet, och det sista fröet landar i förrådet.',
+      'Få in alla frön i förrådet för att vinna; om ingen grop är skördbar medan frön finns kvar utanför kan du ångra ett drag eller börja om (ångra är obegränsat). Tipset pekar på den skördbara gropen närmast förrådet och leder alltid till vinst; varje tips kostar 5 poäng och varje ångrat drag kostar 10 poäng, med minst 20 poäng.',
+    ],
+    da: [
+      'En række gruber nummereres 1, 2, 3... udad fra forrådet til venstre; i starten ligger frøene i den eneste løsbare opstilling, og der er endnu ingen frø i forrådet.',
+      'Kun en grube, hvis antal frø er præcis lig med dens eget nummer, kan høstes. Tryk på den: tag alle frøene og så 1 frø i hver grube mod forrådet, og det sidste frø lander i forrådet.',
+      'Få alle frøene i forrådet for at vinde; hvis ingen grube er høstbar, mens der stadig er frø udenfor, så fortryd et træk eller start forfra (fortryd er ubegrænset). Tipset peger på den høstbare grube tættest på forrådet og fører altid til sejr; hvert tip koster 5 point, og hvert fortrydte træk koster 10 point, med en minimumsscore på 20 point.',
+    ],
+    nb: [
+      'En rad med groper nummereres 1, 2, 3... utover fra lageret til venstre; ved start ligger frøene i den eneste løsbare oppstillingen, og lageret er ennå tomt.',
+      'Bare en grop der antallet frø er nøyaktig likt gropens eget nummer, kan høstes. Trykk på den: ta alle frøene og så 1 frø i hver grop mot lageret, og det siste frøet lander i lageret.',
+      'Få alle frøene inn i lageret for å vinne; hvis ingen grop er høstbar mens det fortsatt er frø utenfor, kan du angre et trekk eller starte på nytt (angre er ubegrenset). Tips peker på den høstbare gropen nærmest lageret og leder alltid til seier; hvert tips koster 5 poeng og hvert angrede trekk koster 10 poeng, med minimum 20 poeng.',
+    ],
+    ms: [
+      'Sebaris lubang bernombor 1, 2, 3... ke luar dari gedung di sebelah kiri; pada permulaan, biji disusun dalam susun atur unik yang boleh diselesaikan dan gedung masih kosong.',
+      'Hanya lubang yang bilangan bijinya sama dengan nombornya boleh dituai. Ketik lubang itu: ambil semua bijinya dan taburkan 1 biji ke setiap lubang menuju gedung, dan biji terakhir masuk ke dalam gedung.',
+      'Masukkan semua biji ke dalam gedung untuk menang; jika tiada lubang yang boleh dituai tetapi masih ada biji di luar, buat asal satu langkah atau mula semula (buat asal tanpa had). Petunjuk akan menunjukkan lubang yang boleh dituai dan paling dekat dengan gedung, dan dengannya anda sentiasa boleh menang; setiap petunjuk menolak 5 mata dan setiap buat asal menolak 10 mata, dengan skor minimum 20.',
+    ],
+    el: [
+      'Μια σειρά από λάκκους αριθμημένους 1, 2, 3... προς τα έξω από την αποθήκη στα αριστερά· στην αρχή οι σπόροι βρίσκονται στη μοναδική διάταξη που έχει λύση, και η αποθήκη είναι ακόμη άδεια.',
+      'Μόνο ένας λάκκος με τόσους σπόρους όσος είναι ο αριθμός του μπορεί να μαζευτεί. Πάτησέ τον: πάρε όλους τους σπόρους του και σπείρε 1 σπόρο σε κάθε λάκκο προς την αποθήκη, με τον τελευταίο σπόρο να πέφτει μέσα στην αποθήκη.',
+      'Βάλε όλους τους σπόρους στην αποθήκη για να κερδίσεις· αν δεν υπάρχει λάκκος έτοιμος για μάζεμα ενώ έχουν μείνει σπόροι έξω, αναίρεσε μια κίνηση ή ξεκίνα από την αρχή (η αναίρεση δεν έχει όριο). Η υπόδειξη δείχνει τον λάκκο έτοιμο για μάζεμα που είναι πιο κοντά στην αποθήκη και μ\' αυτήν πάντα μπορείς να κερδίσεις· κάθε υπόδειξη αφαιρεί 5 πόντους και κάθε αναίρεση αφαιρεί 10 πόντους, με ελάχιστο σκορ 20.',
+    ],
+    fi: [
+      'Rivi kuoppia numeroidaan 1, 2, 3... vasemmalla olevasta varastosta ulospäin; alussa siemenet ovat ainoassa ratkaistavissa olevassa asetelmassa, eikä varastossa ole vielä yhtään siementä.',
+      'Vain kuopan, jonka siementen määrä on täsmälleen sama kuin sen oma numero, voi korjata. Napauta sitä: ota kaikki sen siemenet ja kylvä 1 siemen jokaiseen kuoppaan kohti varastoa, ja viimeinen siemen putoaa varastoon.',
+      'Voita, kun kaikki siemenet ovat varastossa; jos yhtään kuoppaa ei voi korjata ja siemeniä on vielä jäljellä, peru siirto tai aloita alusta (peruminen on rajatonta). Vihje osoittaa varastoa lähinnä olevan korjattavan kuopan, ja sen avulla pääsee aina voittoon; jokainen vihje maksaa 5 pistettä ja jokainen peruttu siirto 10 pistettä, ja vähimmäispistemäärä on 20 pistettä.',
+    ],
+    cs: [
+      'Řada důlků se čísluje 1, 2, 3… od sýpky vlevo směrem ven; na začátku jsou semínka v důlcích v jediném řešitelném uspořádání a sýpka je ještě prázdná.',
+      'Sklidit lze jen důlek, ve kterém je počet semínek přesně roven jeho číslu. Klepni na něj, vezmi všechna jeho semínka a rozsej po 1 semínku do každého důlku směrem k sýpce — poslední semínko spadne do sýpky.',
+      'Dostaň všechna semínka do sýpky a vyhraješ; když není co sklidit a semínka ještě zůstávají venku, vezmi tah zpět nebo začni znovu (vracení tahů není omezené). Nápověda ukáže důlek ke sklizni nejblíž sýpce a s ní se vždy dostaneš k výhře; každé použití nápovědy je −5 bodů, každé vzetí tahu zpět je −10 bodů, minimální skóre je 20 bodů.',
+    ],
+    ro: [
+      'Un șir de gropi este numerotat 1, 2, 3… dinspre hambarul din stânga spre exterior; la început semințele sunt așezate în gropi în singura configurație rezolvabilă, iar hambarul este încă gol.',
+      'Poți recolta doar o groapă în care numărul de semințe este exact egal cu numărul ei. Atinge-o, ia toate semințele din ea și seamănă câte 1 sămânță în fiecare groapă spre hambar — ultima sămânță cade în hambar.',
+      'Adună toate semințele în hambar ca să câștigi; dacă nu mai ai ce recolta și încă au rămas semințe afară, anulează o mutare sau începe din nou (anulările sunt nelimitate). Indiciul arată groapa gata de recoltat cea mai apropiată de hambar și cu el ajungi mereu la victorie; fiecare indiciu folosit costă 5 puncte, fiecare mutare anulată costă 10 puncte, iar scorul minim este 20 de puncte.',
+    ],
+    fil: [
+      'Isang hanay ng mga hukay ang may numerong 1, 2, 3... papalayo mula sa imbakan sa kaliwa; sa simula, nakalagay ang mga binhi sa tanging pagkakaayos na may solusyon, at wala pang laman ang imbakan.',
+      'Ang hukay lang na may bilang ng binhi na katumbas ng sarili nitong numero ang maaani. I-tap ito: kunin ang lahat ng binhi nito at maghasik ng 1 binhi sa bawat hukay patungo sa imbakan, at ang huling binhi ay babagsak sa imbakan.',
+      'Manalo kapag naipasok na ang lahat ng binhi sa imbakan; kung wala nang hukay na maaani pero may natitira pang binhi sa labas, bawiin ang isang galaw o magsimulang muli (walang limitasyon ang pagbawi). Ituturo ng pahiwatig ang hukay na maaani na pinakamalapit sa imbakan, at lagi kang mananalo kapag ginamit ito; bawat pahiwatig ay may bawas na 5 puntos at bawat pagbawi ng isang galaw ay may bawas na 10 puntos, na may pinakamababang iskor na 20.',
+    ],
+    fa: [
+      'ردیفی از چالهها از سمت انبار در سمت چپ به بیرون شمارهگذاری میشود: 1، 2، 3…؛ در شروع بازی دانهها در چیدمان یکتای قابلحل در چالهها قرار میگیرند و هنوز دانهای در انبار نیست.',
+      'فقط چالهای قابل برداشت است که تعداد دانههایش دقیقاً با شمارهاش برابر باشد. روی آن بزن تا همه دانههایش را برداری و در مسیر انبار 1 دانه در هر چاله بپاشی، طوری که آخرین دانه در انبار بیفتد.',
+      'وقتی همه دانهها در انبار جمع شدند برنده میشوی؛ اگر هیچ چاله قابل برداشتی نبود و هنوز دانهای بیرون مانده بود، یک قدم به عقب برگرد یا بازی را از نو شروع کن (بازگشت نامحدود است). راهنما نزدیکترین چاله قابل برداشت به انبار را نشان میدهد و با آن همیشه میتوانی برنده شوی؛ هر بار استفاده از راهنما 5 امتیاز و هر بازگشت یک قدم 10 امتیاز کم میکند و حداقل امتیاز 20 است.',
+    ],
+    ur: [
+      'گڑھوں کی ایک قطار بائیں طرف کے ذخیرے سے باہر کی طرف 1، 2، 3… نمبروں سے شمار ہوتی ہے؛ کھیل کے آغاز میں بیج ایک ایسی ترتیب میں رکھے جاتے ہیں جس کا حل منفرد ہوتا ہے، اور ذخیرہ ابھی خالی ہوتا ہے۔',
+      'صرف وہی گڑھا قابلِ برداشت ہوتا ہے جس میں بیجوں کی تعداد اس کے نمبر کے برابر ہو۔ اس پر ٹیپ کریں: اس کے سارے بیج اٹھائیں اور ذخیرے کی طرف ہر گڑھے میں 1 بیج بوئیں، آخری بیج ذخیرے میں گرے گا۔',
+      'سارے بیج ذخیرے میں جمع ہو جائیں تو آپ جیت جاتے ہیں؛ اگر کوئی گڑھا قابلِ برداشت نہ رہے اور بیج اب بھی باہر ہوں تو ایک چال واپس کریں یا کھیل دوبارہ شروع کریں (واپس کرنے کی کوئی حد نہیں)۔ اشارہ ذخیرے کے سب سے قریبی قابلِ برداشت گڑھے کی نشاندہی کرتا ہے اور اس سے ہمیشہ جیت ہو سکتی ہے؛ ہر اشارے پر 5 پوائنٹ کم ہوتے ہیں اور ہر چال واپس کرنے پر 10 پوائنٹ کم ہوتے ہیں، کم از کم سکور 20 ہے۔',
+    ],
+    he: [
+      'שורת בורות ממוספרת 1, 2, 3... מהמחסן שבצד שמאל כלפי חוץ; בתחילת המשחק הזרעים מונחים בפריסה היחידה שיש לה פתרון, והמחסן עוד ריק.',
+      'רק בור שמספר הזרעים בו שווה למספר שלו ניתן לקציר. הקש עליו: קח את כל זרעיו וזרע 1 זרע בכל בור לכיוון המחסן, כך שהזרע האחרון נופל לתוך המחסן.',
+      'כשכל הזרעים נכנסו למחסן ניצחת; אם אין בור שניתן לקציר ועוד נותרו זרעים בחוץ, בטל מהלך אחד או התחל מחדש (הביטול ללא הגבלה). הרמז מצביע על הבור שניתן לקציר הקרוב ביותר למחסן, ואיתו תמיד אפשר לנצח; כל רמז מוריד 5 נקודות וכל ביטול מהלך מוריד 10 נקודות, והציון המינימלי הוא 20.',
+    ],
+    mr: [
+      'डावीकडील कोठारापासून बाहेरच्या दिशेने खड्ड्यांची रांग 1, 2, 3... असा क्रमांकाने आहे; सुरुवातीला बिया एकमेव सोडवता येण्याजोग्या मांडणीत खड्ड्यांमध्ये ठेवलेल्या असतात आणि कोठारात अजून एकही बी नसते.',
+      'ज्या खड्ड्यातील बियांची संख्या त्याच्या क्रमांकाइतकी असेल, तोच खड्डा उचलता येतो. त्यावर टॅप करा: त्यातील सर्व बिया घ्या आणि कोठाराच्या दिशेने प्रत्येक खड्ड्यात 1 बी पेरा; शेवटचा बी कोठारात पडतो.',
+      'सर्व बिया कोठारात गोळा झाल्यावर तुम्ही जिंकता; उचलण्यायोग्य खड्डा नसेल पण बाहेर बिया शिल्लक असतील, तर एक चाल पूर्ववत करा किंवा पुन्हा सुरू करा (पूर्ववत करण्याला मर्यादा नाही). इशारा कोठाराच्या सर्वात जवळचा उचलण्यायोग्य खड्डा दाखवतो आणि त्याच्या मदतीने तुम्ही नेहमी जिंकू शकता; प्रत्येक इशाऱ्यासाठी 5 गुण वजा होतात आणि प्रत्येक चाल पूर्ववत केल्यास 10 गुण वजा होतात, किमान गुण 20 असतात.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

@@ -456,6 +456,7 @@ export class IconTint {
     case 'lines_of_action': return '#AE9B7C';
     case 'light_trails': return '#424C68';
     case 'shobu': return '#CDAD8C';
+    case 'tchoukaillon': return '#E6CCAC';
       default: return IconTint.FALLBACK;
     }
   }

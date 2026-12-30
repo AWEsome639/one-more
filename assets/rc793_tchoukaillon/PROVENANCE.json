@@ -1,0 +1,37 @@
+{
+ "round": 80,
+ "rc": "RC793",
+ "game": "#448 播种归仓 Tchoukaillon",
+ "icon": {
+  "file": "gico_tchoukaillon.png",
+  "bytes": 112791,
+  "sha256": "8befd0729f248a8afcfddeb82478ba77c20032c1035885c8f717d4fb2bca1f42",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#E6CCAC"
+ },
+ "source": {
+  "raw": "out/art_rc793_icon/jobs/tk_icon/tk_icon.png",
+  "raw_bytes": 2288249,
+  "raw_sha256": "9cda2bc6db4290b60ab96ff5a631891bacfac88a6350cb4e09c569f9655b26dd",
+  "src_1024": "assets/rc793_tchoukaillon/icon_src_1024.png",
+  "src_bytes": 1542918,
+  "src_sha256": "4f1f048578f43b047c1f0ee4aa0fe9a1ee41d1cc56ee4e1be55e015fbded35a3",
+  "mask": "rounded_rectangle radius 224 on 1024 then LANCZOS to 256"
+ },
+ "generator": "Doubao CLI image generation (doubao-cli run.cjs, --permission-mode always_allow), 1024x1024 RGBA PNG; 3 candidates via out/art_rc793_icon/pool.cjs + jobs.json (tk_icon, tk_icon_b, tk_icon_c), all 3 finished on attempt 1; selected tk_icon after visual review; prompt in out/art_rc793_icon/jobs.json",
+ "prompt": "生成一张原创手机 App 游戏图标（1024×1024 正方形 PNG，满幅无边框），用于小游戏合集 One More 的新游戏「播种归仓 Tchoukaillon」——单人播棋益智：一排小坑从左侧的仓向外依次编号 1、2、3…，坑里放着金色谷粒种子，只有种子数恰好等于该坑编号的坑才能收：把这一坑的种子全部拿起来，朝左侧的仓逐坑各播一颗，最后一颗正好落进仓里。画面：精致的手绘水彩质感；温暖的浅羊皮纸色底（带淡淡的水彩纸纹与暖赭色晕染），略带一点俯视的平视视角；画面中部横向整齐排列着一排共 5 个圆圆的小浅坑/小木碗（不多不少正好五个，间距均匀），像在浅木色托盘上挖出的小圆窝，碗沿为温润的浅木棕色，碗内是暖褐色的阴影；每个小坑里都盛着金光闪闪的谷粒/种子（饱满的金黄色小颗粒，像金色小米粒与小麦粒，带柔和高光与暖金色辉光），从左到右坑里的种子颗数依次是 1 颗、2 颗、3 颗、4 颗、5 颗（左边最少、右边最多，一眼能数清，但画面里不能出现任何数字）；最左侧（第 1 个小坑的左边）放着一个编织的小仓/小柳条篮，仓口敞开、里面已积着几粒金色种子，正等着接住最后一粒；有一道优雅的暖金色弧线从最右边那个装 5 颗种子的小坑出发，越过中间的小坑，划向右边的仓，弧线末端是一粒发光的金色种子正要落进左侧的编织小仓里，弧线上点缀着几粒细小的金色水彩星点；其余四个小坑安静地待在原处。整体像一幅雅致的桌上播棋水彩小画，主色：暖羊皮纸米色、浅木棕、金黄、暖赭，点缀少量暖金色辉光。所有重要元素集中在画面中央约 80% 的圆角安全区域内，四角只留温暖的底色（成品会切圆角，四角不能放小坑、篮子或种子）。严禁出现任何文字、字母、汉字、数字、编号、刻度、Logo、水印、签名、印章、UI 界面、按钮或任何现成游戏/角色的 IP 形象。风格：精致的手绘水彩插画（可见水彩纸纹、颜料晕染、湿画法渐变与自然颗粒，暖金色种子带柔和光泽与细碎高光），与 One More 合集中的水彩图标风格统一；构图居中、层次丰富、色彩温暖雅致，小尺寸下也易识别。请把成品保存到当前工作目录，文件名固定为 tk_icon.png。",
+ "review": "visual review by icon-tk 2026-12-31: hand-painted watercolour on warm parchment paper (soft ochre washes, watercolour grain, clean corners); a wavy round-ended light-wood tray lies across the middle carrying exactly 5 round pits/bowls; each pit holds glossy golden grain seeds, strictly increasing left to right: pit 1 = 1 seed, pit 2 = 2 seeds, pit 3 = 4 seeds, pit 4 = 6 seeds, pit 5 = 9 seeds (verified on 3x/4x zoom crops). Far left sits a small woven wicker basket/granary on the tray holding a few golden seeds; an elegant golden arc rises from the rightmost (9-seed) pit, sweeps over the middle pits and ends at a single glowing golden seed just above the basket rim, with fine golden watercolour sparkles along the arc (last seed landing in the store). In total 4 other pits + basket stay quiet; no text, no letters, no numbers, no logo, no watermark, no signature, no third-party IP; corners are clean parchment and safe for the rounded mask (radius 224).",
+ "recipe": [
+  "1. Write out/art_rc793_icon/pool.cjs (same harness as rc792: Doubao CLI run.cjs, env USERPROFILE/HOME/APPDATA/LOCALAPPDATA=C:\\Users\\Administrator, node.exe) and out/art_rc793_icon/jobs.json with 3 candidate jobs (tk_icon, tk_icon_b, tk_icon_c).",
+  "2. Run node pool.cjs 3 -> each job writes jobs/<id>/<id>.png (1024x1024 RGBA PNG). All 3 candidates done on attempt 1 (tk_icon.png 2288249 B, tk_icon_b.png 2780006 B, tk_icon_c.png 2546545 B).",
+  "3. read_image inspect every candidate plus 2x/3x/4x zoom crops: tk_icon has a single clean wavy wooden tray with 5 pits (seeds 1/2/4/6/9 left to right, strictly increasing), a woven basket on the left and one glowing seed riding a golden arc into the basket, corners clean; tk_icon_b is a 3/4 view wooden table with a large basket heaped with seeds at upper-left and 5 bowls (1/2/3/4 seeds then a rightmost bowl heaped with ~15 seeds, counts less legible); tk_icon_c has a rectangular wooden board with 5 pits (1/2/4/5/6) and a basket at lower-left but two glowing seeds in flight along the arc and a crack line on the board. Picked jobs/tk_icon/tk_icon.png (cleanest, clearest theme, single arc seed landing in the basket).",
+  "4. python out/art_rc793_icon/make_icon.py: open raw RGBA (1024x1024), rounded_rectangle mask radius 224 on 1024 (corners transparent), save assets/rc793_tchoukaillon/icon_src_1024.png (PNG optimize=True), copy raw to assets/rc793_tchoukaillon/icon_raw_1024.png, LANCZOS resize to 256 RGBA save entry/src/main/resources/base/media/gico_tchoukaillon.png (PNG optimize=True).",
+  "5. Sample tint: 72 angles x radii 0.40/0.44/0.47 on the 256 icon (alpha>180) -> #E6CCAC (n=216); write out/art_rc793_icon/tint.txt.",
+  "6. Record bytes/sha256 in assets/rc793_tchoukaillon/PROVENANCE.json."
+ ],
+ "note": "icon generated for RC793; hand-drawn watercolour style on warm parchment, consistent with One More collection"
+}
