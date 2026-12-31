@@ -1,0 +1,79 @@
+{
+ "round": 85,
+ "rc": "RC800",
+ "game": "#453 层叠棋 Pylos",
+ "icon": {
+  "file": "gico_pylos.png",
+  "bytes": 129740,
+  "sha256": "f9bece1a60ff456fb3319592a1d9b577b1ce77e1cf5ad5c364c7841c0ce6e9ff",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#E0D2BB",
+  "tint_method": "72 angles x radii 0.40/0.44/0.47 on the 256 RGBA icon (alpha>180), n=216"
+ },
+ "source": {
+  "raw": "out/art_rc800_icon/jobs/pylos_icon_b/pylos_icon_b.png",
+  "raw_bytes": 2526926,
+  "raw_sha256": "2f193a536d2cc14467072d71282a3d813580c64c6adc84e2907949198e7e120e",
+  "src_1024": "assets/rc800_pylos/icon_src_1024.png",
+  "src_bytes": 1709408,
+  "src_sha256": "de8dc03fc293b4bc3708ab53bf98f06ba5d1bd0db440b73292175c4a8866db23",
+  "mask": "alpha normalised to opaque (raw had a 1px semi-transparent outer frame, alpha 168-217 on top/left/bottom edges, 2047 px; straight-alpha RGB kept), then 4x-supersampled anti-aliased rounded_rectangle radius 224 on 1024 (corners transparent), then LANCZOS to 256"
+ },
+ "candidates": [
+  {
+   "id": "pylos_icon_a",
+   "file": "out/art_rc800_icon/jobs/pylos_icon_a/pylos_icon_a.png",
+   "bytes": 2558798,
+   "sha256": "15f0d9cf6f33b695ca0c097340e515396a7690c6ba99cf783bf6425d7365a44c",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": false,
+   "verdict": "not selected (runner-up): elevated three-quarter view of a full four-tier sphere stack on warm parchment: 4x4 base of sixteen spheres with ivory-cream and deep teal-ink alternating around the visible rim, a 3x3 ivory-cream tier above, a 2x2 deep teal-ink tier (three teal spheres visible around the gold) and one luminous golden-amber sphere on top; golden sunburst glow behind, granulated watercolor washes, soft cast shadows, no text/letters/digits/watermark/signature. Faithful to the 30-ball 4x4/3x3/2x2/1 stack and richest in depth; 0 strong-content px in the radius-224 cut zone, but 65 strong px within 4px of the left/right canvas edge (faint golden wash touching the border) and its denser, less geometric silhouette reads slightly muddier at 48px than B."
+  },
+  {
+   "id": "pylos_icon_b",
+   "file": "out/art_rc800_icon/jobs/pylos_icon_b/pylos_icon_b.png",
+   "bytes": 2526926,
+   "sha256": "2f193a536d2cc14467072d71282a3d813580c64c6adc84e2907949198e7e120e",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": true,
+   "verdict": "selected: straight-on symmetrical front view of a four-tier pyramid in a clean 4-3-2-1 triangular silhouette: bottom row four large spheres alternating ivory-cream and deep teal-ink (ivory, deep teal-ink, ivory, deep teal-ink), second row three spheres (deep teal-ink, ivory-cream, deep teal-ink), third row two spheres (ivory-cream left, deep teal-ink right), apex one single luminous golden-amber sphere; ten visible spheres representing the 4x4 / 3x3 / 2x2 / 1 square layers in front view. Warm parchment background with a soft golden sunburst halo behind the apex, fine radiating golden rays, tiny four-point golden sparkles and dots; glossy hand-painted watercolor spheres with granulated teal/ivory washes, gold flecks, soft inked contours and watery shadows beneath the base. 0 strong-content px in the radius-224 cut zone and 0 strong px within 4px of the canvas border. Raw carried generator-baked white rounded corners (white RGB ~253-255 outside corner arcs of approx radius 100 px) which the radius-224 mask removes completely (0 pure-white opaque px in the 224px corner boxes of the final src). Cleanest, most legible and punchiest of the three at 256/128/48px. No text, letters, digits, watermark, logo, signature or third-party IP. Prompt-vs-output delta: the front view shows ten visible spheres in 4-3-2-1 rows rather than 30 individually visible spheres."
+  },
+  {
+   "id": "pylos_icon_c",
+   "file": "out/art_rc800_icon/jobs/pylos_icon_c/pylos_icon_c.png",
+   "bytes": 2951558,
+   "sha256": "c418046eb7a2a027a50f76f687b0aea603b180cc5c399800c67a2f1fa62936dd",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": false,
+   "verdict": "not selected: elevated three-quarter view on a warm honey-oak wood-grain tabletop painted in golden-brown watercolor washes; bottom 4x4 tier split two-tone (left two columns ivory-cream, right two columns deep teal-ink), 3x3 ivory-cream tier, 2x2 deep teal-ink tier and one golden-amber apex sphere; golden glow behind, soft cast shadows, rich carved wood-grain rings. No text/letters/digits/watermark/signature. Not selected because the saturated wood-grain background fills the radius-224 cut zone with 23926 strong-content px (tl 6753 / tr 6697 / bl 6710 / br 3766) and the raw has generator-baked white rounded corners; the busy wood grain reduces contrast and legibility at 48px."
+  }
+ ],
+ "generator": "Doubao CLI image generation (doubao-cli 2.40.2, scripts/run.cjs -C <jobdir> -p <prompt> --permission-mode always_allow --output-format json, default model Auto), 1024x1024 RGBA PNG; 3 English-prompt candidates via out/art_rc800_icon/pool.py + out/art_rc800_icon/jobs.json (pylos_icon_a, pylos_icon_b, pylos_icon_c), all 3 finished on attempt 1 in 110 s (run in parallel; logs: out/art_rc800_icon/jobs/<id>/doubao_attempt1.log); selected pylos_icon_b after visual review of all 3 full frames plus 1:1 detail crops and masked 256/128/48 previews (out/art_rc800_icon/inspect/) and cut-zone/edge analysis (out/art_rc800_icon/inspect_candidates.py -> inspect/cand_summary.json); final previews via out/art_rc800_icon/make_previews.py; prompts for all three jobs in out/art_rc800_icon/jobs.json",
+ "prompt": "Subject: a straight-on symmetrical front view of a four-tier pyramid of round hand-painted spheres stacked like a jewel tower, forming one clean bold triangular silhouette. Bottom row: four large spheres side by side (the visible front of a 4x4 base layer), colors strictly alternating left to right: ivory-cream, deep teal-ink, ivory-cream, deep teal-ink. Second row: three spheres nestled into the gaps between the four below, colors strictly alternating: deep teal-ink, ivory-cream, deep teal-ink. Third row: two spheres side by side, ivory-cream on the left and deep teal-ink on the right. Apex: one single luminous golden-amber sphere with a bright warm highlight resting at the top (a 4-3-2-1 silhouette of ten visible spheres; each tier is a square layer of 4x4, 3x3, 2x2 and 1 sphere). A large soft golden sunburst halo with gentle radiating golden rays and a few tiny painted golden sparkles blooms behind the pyramid apex; warm light from upper left catches the upper-left of every sphere; soft watercolor shadow beneath the base. Original mobile app game icon for a tabletop abstract strategy stacking board game. Square full-bleed hand-painted watercolor picture-book illustration on warm parchment cream paper background (about #EAD8BC) with soft golden light, gentle pigment blooms and visible watercolor paper grain. Delicate hand-inked linework with translucent watercolor washes, cozy and premium storybook feel. Centered composition with generous clean margins: keep the entire sphere pyramid, its glow and all decoration inside the central area, at least 110 px away from the canvas corners; the corners and outer border are plain warm background only, so the artwork survives a rounded-corner app icon crop. Bold, iconic, crisp silhouette that stays readable even at 48px. Plump glossy round hand-painted spheres with subtle color variation, soft hand-inked contours, translucent watercolor shading, small warm specular highlights and soft cast shadows between tiers. Absolutely no text, no letters, no words, no numbers, no digits, no labels, no watermark, no logo, no signature, no UI, no human hands or faces, no third-party characters, no existing commercial board game product or brand. Do not draw any board tray, grid lines, cards, dice or extra objects. No text, letters, words, numbers, digits, labels, watermark, logo, signature or third-party IP anywhere. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename pylos_icon_b.png. Work autonomously without asking questions. Save the final image file as D:/work/out/art_rc800_icon/jobs/pylos_icon_b/pylos_icon_b.png .",
+ "review": "selected pylos_icon_b after viewing all three full 1024 frames plus 1:1 detail crops (A top_center/center/bottom; B top_center/center/bottom) and masked 256 previews on gray/light/dark plus 128/48px legibility sheets for all three. B chosen over A because its straight-on 4-3-2-1 triangular silhouette is the cleanest and most readable at 48px, has the strongest ivory/deep-teal checkerboard contrast, 0 strong-content px in the radius-224 cut zone and 0 strong px within 4px of the border (A has 65 faint golden wash px touching the left/right edge; C has 23926 strong wood-grain px in the cut zone). Final deliverables re-inspected after processing: icon_src_1024.png full on gray, four corners on gray + magenta, four edge mid-strips, gico_pylos.png 256 on gray/light/dark and native 256/128/48 row + 2x nearest (out/art_rc800_icon/inspect/final_*). Selected B: straight-on 4-3-2-1 pyramid of ten visible spheres (bottom 4 alternating ivory/teal, row 3 alternating teal/ivory/teal, row 2 ivory/teal, apex golden sphere), soft golden sunburst halo with fine rays and tiny four-point golden sparkles, warm parchment watercolor with visible paper grain and soft watery shadows; corners plain parchment wash; no text, letters, digits, watermark, logo, signature or third-party IP. White baked corners of the raw are fully removed: 0 pure-white opaque px in the 224px corner boxes of final src (38 pure-white opaque px remain in total, all interior highlight speckles within bbox 233,290-732,740); corners viewed on gray and magenta are clean smooth anti-aliased arcs. gico_pylos.png: 256x256 8-bit RGBA PNG (IHDR colour type 6, bit depth 8), only IHDR/IDAT/IEND chunks (no tEXt/iTXt/zTXt), four corners alpha=0 (10x10 corner boxes max alpha 0), centre alpha=255, PNG bytes 129740 (~126.7 KiB), tint #E0D2BB (n=216). Raw candidates: A 2558798 B, B 2526926 B, C 2951558 B; all 1024x1024 RGBA PNG.",
+ "recipe": [
+  "1. Wrote out/art_rc800_icon/jobs.json (3 English-prompt variants A/B/C) and out/art_rc800_icon/pool.py; ran python pool.py -> each job writes jobs/<id>/<id>.png (1024x1024 RGBA PNG, stdout log doubao_attempt1.log). All 3 candidates finished on attempt 1 in 110 s: pylos_icon_a.png 2558798 B, pylos_icon_b.png 2526926 B, pylos_icon_c.png 2951558 B.",
+  "2. read_image inspected all 3 full frames plus 1:1 detail crops (top_center, center, bottom, quadrants) and masked 256 previews on gray/light/dark plus 128/48px legibility sheets; measured radius-224 cut-zone content (A 0 strong px + 65 strong px within 4px border, B 0 + 0, C 23926 + 8943); picked jobs/pylos_icon_b/pylos_icon_b.png (straight-on 4-3-2-1 pyramid, alternating ivory/deep-teal spheres, golden apex, sunburst halo, clean rounded corners and best 48px readability).",
+  "3. python out/art_rc800_icon/make_icon.py pylos_icon_b: raw candidate copied byte-for-byte to assets/rc800_pylos/icon_raw_1024.png; alpha normalised to opaque (straight RGB kept, 1px semi-transparent frame dropped), 4x-supersampled anti-aliased rounded_rectangle radius 224 mask applied on 1024, saved as assets/rc800_pylos/icon_src_1024.png (PNG optimize=True); LANCZOS resize to 256 RGBA saved as entry/src/main/resources/base/media/gico_pylos.png (PNG optimize=True, 129740 B).",
+  "4. Sampled tint: 72 angles x radii 0.40/0.44/0.47 on the 256 icon (alpha>180) -> #E0D2BB (n=216); wrote out/art_rc800_icon/tint.txt.",
+  "5. read_image re-inspected final icon_src_1024.png (full on gray, four corners on gray+magenta, four edge mid-strips) and final gico at 256 on gray/light/dark plus 128/48 legibility sheet and 2x nearest (out/art_rc800_icon/inspect/final_*); make_previews.py confirmed IHDR 256x256 8-bit colour type 6, chunks only IHDR/IDAT/IEND, corners alpha 0, centre alpha 255, 0 pure-white opaque px in corner boxes of final src.",
+  "6. Recorded bytes/sha256/dims/mode/tint/candidates/prompt/review in assets/rc800_pylos/PROVENANCE.json and verified gico/src/raw + candidates with out/art_rc800_icon/verify.py (all PASS)."
+ ],
+ "note": "icon generated for RC800 (#453 层叠棋 Pylos); hand-painted watercolor picture-book style on warm parchment, consistent with the One More collection. Known prompt-vs-output deltas (selected pylos_icon_b): (1) prompt described four square tiers of 4x4 (checkerboard ivory/deep teal), 3x3 (ivory), 2x2 (deep teal) and 1 golden apex (thirty spheres total) and asked for a straight-on front view; the output shows the front view as a 4-3-2-1 triangular silhouette of ten visible spheres (bottom row ivory/teal/ivory/teal, second row teal/ivory/teal, third row ivory/teal, apex golden) - the 4x4/3x3/2x2 square layers are collapsed into their visible front rows; (2) prompt asked for soft painterly watercolor; output spheres are glossy watercolor with fine gold flecks and a crisp sunburst halo with small four-point golden sparkles, all decorative, no text/letters/digits/symbols; (3) the raw doubao image carried generator-baked white rounded corners (white RGB ~253-255 outside corner arcs of approx radius 100 px) plus a 1px semi-transparent outer frame (alpha 168-217 on top/left/bottom edges, 2047 px); icon_raw_1024.png preserves the raw byte-for-byte, while icon_src_1024.png drops the outer-frame alpha (straight RGB kept, opaque) and applies the standard radius-224 rounded mask, which removes all baked white corners (verified: 0 pure-white opaque px within the 224px corner boxes of the final src; corners viewed on gray and magenta are clean, smooth anti-aliased arc); (4) the radius-224 cut zone trims only plain parchment watercolor wash (43928 px, 0 strong-content px) - no spheres, rays or sparkles are cut; (5) gico_pylos.png is 129740 bytes (~126.7 KiB, inside the 100-160 KB target), with 2280 alpha=0 px, 62324 alpha=255 px and 932 anti-aliased edge px; tint #E0D2BB (n=216)."
+}

@@ -62120,6 +62120,163 @@ export const HOW_TO: Record<string, HowTo> = {
       'जिन: उर्वरित 0 (सर्व पत्त्या समूहात) असताना नॉक करा — संगणक पत्त्या जोडू शकत नाही आणि तुम्हाला संगणकाचे उर्वरित गुण + 25 मिळतात.',
     ],
   },
+  'pylos': {
+    zh: [
+      '金字塔有 4 层、30 个位置；双方各 15 颗球。',
+      '每回合放一颗球到空位，或把己方 2×2 方块中的一颗球抬到正上方空位（可连抬）；上层位置必须有正下方 2×2 四颗球支撑。',
+      '把球放上或抬上塔顶立即获胜；轮到一方无球可放又无可抬升时，该方判负。',
+    ],
+    en: [
+      'The pyramid has 4 levels and 30 spots; each player has 15 balls.',
+      'Each turn, place a ball on an empty spot, or lift a ball from your own 2×2 square to the empty spot directly above (chain lifts allowed); an upper spot needs all four balls of its 2×2 support.',
+      'Be first to place or lift a ball onto the summit to win; a player with no ball to place and no legal lift loses.',
+    ],
+    ja: [
+      'ピラミッドは 4 段で、置ける場所は 30 か所、双方 15 球ずつ持ちます。',
+      '毎ターン、空き場所にボールをひとつ置くか、自分の 2×2 の四角形からボールをひとつ選んで真上の空き場所へ持ち上げます（続けて持ち上げも可）。上段の場所は、真下にある 2×2 の四つのボールすべてに支えられていなければなりません。',
+      'ボールを頂上に置くか持ち上げれば即座に勝利。自分の番に置くボールもなく、持ち上げられるボールもない場合は負けです。',
+    ],
+    ko: [
+      '피라미드는 4층이고 자리는 30곳이며, 양쪽 모두 15개의 공을 가집니다.',
+      '매 턴 빈 자리에 공을 하나 놓거나, 자신의 2×2 사각형에 있는 공 하나를 바로 위의 빈 자리로 들어 올립니다(연속으로 들어 올리기 가능). 위층 자리는 바로 아래에 있는 2×2 네 개의 공이 모두 받쳐 주어야 합니다.',
+      '공을 꼭대기에 놓거나 들어 올리면 즉시 승리합니다. 자기 차례에 놓을 공도 없고 들어 올릴 공도 없으면 그쪽이 패배합니다.',
+    ],
+    es: [
+      'La pirámide tiene 4 niveles y 30 casillas; cada jugador dispone de 15 bolas.',
+      'En cada turno, coloca una bola en una casilla vacía o levanta una bola de tu propio cuadrado 2×2 a la casilla vacía justo encima (se permiten levantamientos en cadena); una casilla superior necesita las cuatro bolas de su apoyo 2×2.',
+      'Gana quien coloque o levante una bola hasta la cima primero; pierde el jugador que no tenga bola que colocar ni levantamiento legal.',
+    ],
+    fr: [
+      'La pyramide compte 4 niveaux et 30 emplacements ; chaque joueur dispose de 15 billes.',
+      'À chaque tour, placez une bille sur un emplacement vide, ou soulevez une bille de votre propre carré 2×2 vers l\'emplacement vide juste au-dessus (les levées en chaîne sont autorisées) ; un emplacement supérieur exige les quatre billes de son support 2×2.',
+      'Le premier à placer ou soulever une bille sur le sommet gagne immédiatement ; un joueur qui n\'a plus de bille à placer et aucune levée possible perd.',
+    ],
+    de: [
+      'Die Pyramide hat 4 Ebenen und 30 Felder; jeder Spieler hat 15 Kugeln.',
+      'In jedem Zug legst du eine Kugel auf ein freies Feld oder hebst eine Kugel aus deinem eigenen 2×2-Quadrat auf das freie Feld direkt darüber (Kettenzüge sind erlaubt); ein Feld in einer höheren Ebene braucht alle vier Kugeln seiner 2×2-Auflage.',
+      'Wer als Erster eine Kugel auf die Spitze legt oder hebt, gewinnt sofort; wer weder eine Kugel legen noch eine anheben kann, verliert.',
+    ],
+    pt: [
+      'A pirâmide tem 4 níveis e 30 casas; cada jogador tem 15 bolas.',
+      'Em cada turno, coloque uma bola em uma casa vazia ou levante uma bola do seu próprio quadrado 2×2 para a casa vazia diretamente acima (são permitidos levantamentos em cadeia); uma casa superior precisa das quatro bolas do seu apoio 2×2.',
+      'Seja o primeiro a colocar ou levantar uma bola até o topo para vencer; um jogador que não tenha bola para colocar nem levantamento legal perde.',
+    ],
+    ru: [
+      'В пирамиде 4 яруса и 30 мест; у каждого игрока по 15 шаров.',
+      'В свой ход поставьте шар на пустое место или поднимите шар из своего квадрата 2×2 на пустое место прямо над ним (можно поднимать подряд); верхнее место должно опираться на четыре шара прямо под ним (2×2).',
+      'Поставьте или поднимите шар на вершину — и сразу побеждаете; игрок, которому нечего поставить и нечего поднять, проигрывает.',
+    ],
+    it: [
+      'La piramide ha 4 livelli e 30 caselle; ogni giocatore ha 15 biglie.',
+      'A ogni turno posa una biglia su una casella vuota, oppure solleva una biglia dal tuo quadrato 2×2 alla casella vuota direttamente sopra (sono consentiti sollevamenti a catena); una casella superiore richiede tutte e quattro le biglie del suo supporto 2×2.',
+      'Vince subito chi posa o solleva una biglia fino alla cima; perde chi, al proprio turno, non ha biglie da posare né sollevamenti legali.',
+    ],
+    ar: [
+      'الهرم يتكون من 4 طبقات و30 موضعاً؛ لكل لاعب 15 كرة.',
+      'في كل دور ضع كرة على موضع فارغ، أو ارفع كرة من مربع 2×2 خاص بك إلى الموضع الفارغ فوقها مباشرة (يمكن الرفع المتسلسل)؛ لا يمكن شغل موضع في طبقة أعلى إلا بدعم الكرات الأربع (2×2) التي تحته مباشرة.',
+      'من يضع كرة على القمة أو يرفع كرة إليها يفوز فوراً؛ ومن يأتي دوره بلا كرة يضعها ولا كرة يستطيع رفعها يخسر.',
+    ],
+    tr: [
+      'Piramidin 4 katmanı ve 30 yeri vardır; her iki tarafın 15 topu olur.',
+      'Her turda boş bir yere bir top koyun ya da kendi 2×2 karenizdeki bir topu tam üstündeki boş yere kaldırın (art arda kaldırma serbesttir); üst katmandaki bir yer için hemen altındaki 2×2 dört topun tamamı gereklidir.',
+      'Topu zirveye koyan ya da kaldıran hemen kazanır; sırası gelen tarafın koyacak topu da kaldırabilecek topu da yoksa o taraf kaybeder.',
+    ],
+    vi: [
+      'Kim tự tháp có 4 tầng, 30 vị trí; mỗi bên có 15 quả bóng.',
+      'Mỗi lượt, đặt một quả bóng vào ô trống, hoặc nâng một quả bóng trong hình vuông 2×2 của mình lên ô trống ngay phía trên (có thể nâng liên tiếp); ô ở tầng trên phải được bốn quả bóng ngay bên dưới (2×2) đỡ.',
+      'Đặt hoặc nâng bóng lên đỉnh tháp thì thắng ngay; đến lượt mà một bên không còn bóng để đặt và cũng không nâng được quả nào thì bên đó thua.',
+    ],
+    id: [
+      'Piramida ini punya 4 lapis dan 30 petak; masing-masing pihak punya 15 bola.',
+      'Setiap giliran, letakkan satu bola di petak kosong, atau angkat satu bola dari kotak 2×2 milikmu ke petak kosong tepat di atasnya (boleh angkat beruntun); petak lapis atas membutuhkan keempat bola (2×2) tepat di bawahnya sebagai penopang.',
+      'Meletakkan atau mengangkat bola ke puncak langsung menang; pemain yang tidak punya bola untuk diletakkan dan tidak ada angkatan sah saat gilirannya kalah.',
+    ],
+    hi: [
+      'पिरामिड में 4 स्तर और 30 स्थान हैं; हर खिलाड़ी के पास 15 गेंदें हैं।',
+      'हर बारी में एक गेंद किसी खाली स्थान पर रखिए, या अपने 2×2 वर्ग की एक गेंद को ठीक ऊपर के खाली स्थान पर उठाइए (लगातार उठाना जायज़ है); ऊपर के स्तर के स्थान को ठीक नीचे की चारों गेंदों (2×2) का सहारा चाहिए।',
+      'जो गेंद शिखर पर रखे या उठाकर वहाँ पहुँचा दे, वह तुरंत जीत जाता है; जिस खिलाड़ी की बारी आने पर न रखने को गेंद बची हो न उठाने की कोई चाल, वह हार जाता है।',
+    ],
+    nl: [
+      'De piramide heeft 4 lagen en 30 plekken; elke speler heeft 15 ballen.',
+      'Zet per beurt een bal op een leeg vak, of til een bal uit je eigen 2×2-vierkant naar het lege vak er direct boven (meerdere keren tillen mag); een vak op een hogere laag heeft de vier ballen van zijn 2×2-steun er direct onder nodig.',
+      'Zet of til je een bal op de top, dan win je direct; is een speler aan de beurt die geen bal kan plaatsen en ook geen bal kan tillen, dan verliest die speler.',
+    ],
+    pl: [
+      'Piramida ma 4 warstwy i 30 miejsc; każdy gracz ma po 15 kul.',
+      'W swoim ruchu postaw kulę na pustym miejscu lub podnieś kulę ze swojego kwadratu 2×2 na puste miejsce bezpośrednio nad nim (można podnosić wielokrotnie); górne miejsce musi opierać się na czterech kulach bezpośrednio pod nim (2×2).',
+      'Postaw lub podnieś kulę na szczyt, aby natychmiast wygrać; gracz, który nie ma kuli do postawienia ani żadnego ruchu podnoszenia, przegrywa.',
+    ],
+    uk: [
+      'У піраміді 4 яруси й 30 місць; у кожного гравця по 15 куль.',
+      'У свій хід поставте кулю на порожнє місце або підніміть кулю зі свого квадрата 2×2 на порожнє місце прямо над ним (можна піднімати підряд); верхнє місце має спиратися на чотири кулі прямо під ним (2×2).',
+      'Поставте або підніміть кулю на вершину — і одразу перемагаєте; гравець, якому нічого поставити й нічого підняти, програє.',
+    ],
+    sv: [
+      'Pyramiden har 4 nivåer och 30 platser; varje spelare har 15 bollar.',
+      'Varje tur placerar du en boll på en tom plats, eller lyfter en boll från din egen 2×2-ruta till den tomma platsen rakt ovanför (flera lyft i rad är tillåtna); en plats på en högre nivå kräver att alla fyra bollarna i dess 2×2-stöd direkt under finns på plats.',
+      'Placerar eller lyfter du en boll till toppen vinner du direkt; när en spelare har turen och varken kan placera en boll eller lyfta en boll förlorar den spelaren.',
+    ],
+    da: [
+      'Pyramiden har 4 lag og 30 pladser; hver spiller har 15 kugler.',
+      'På hver tur anbringer du en kugle på en tom plads, eller løfter en kugle fra dit eget 2×2-kvadrat til den tomme plads lige ovenover (flere løft i træk er tilladt); en plads på et øvre lag kræver, at alle fire kugler i dens 2×2-støtte lige under er til stede.',
+      'Sætter eller løfter du en kugle op på toppen, vinder du straks; når en spiller har turen og hverken kan anbringe en kugle eller løfte en kugle, taber den spiller.',
+    ],
+    nb: [
+      'Pyramiden har 4 nivåer og 30 plasser; hver spiller har 15 kuler.',
+      'På hver tur plasserer du en kule på en tom plass, eller løfter en kule fra din egen 2×2-rute til den tomme plassen rett over (flere løft på rad er tillatt); en plass på et øvre nivå krever at alle fire kulene i 2×2-støtten rett under er på plass.',
+      'Setter eller løfter du en kule opp på toppen, vinner du umiddelbart; når en spiller har turen og verken kan plassere en kule eller løfte en kule, taper den spilleren.',
+    ],
+    ms: [
+      'Piramid ini ada 4 lapis dan 30 petak; setiap pihak ada 15 bola.',
+      'Setiap giliran, letakkan satu bola di petak kosong, atau angkat satu bola daripada segi empat sama 2×2 milik anda ke petak kosong tepat di atasnya (boleh angkat berturut-turut); petak lapisan atas memerlukan keempat-empat bola (2×2) betul-betul di bawahnya sebagai sokongan.',
+      'Meletakkan atau mengangkat bola ke puncak terus menang; pemain yang tiada bola untuk diletakkan dan tiada angkatan sah pada gilirannya kalah.',
+    ],
+    el: [
+      'Η πυραμίδα έχει 4 επίπεδα και 30 θέσεις· κάθε παίκτης έχει 15 μπάλες.',
+      'Σε κάθε γύρο τοποθέτησε μια μπάλα σε κενή θέση ή σήκωσε μια μπάλα από δικό σου τετράγωνο 2×2 στη θέση που είναι ακριβώς από πάνω (επιτρέπονται συνεχόμενα σηκώματα)· μια θέση σε ανώτερο επίπεδο απαιτεί και τις τέσσερις μπάλες του 2×2 στηρίγματός της.',
+      'Όποιος τοποθετήσει ή σηκώσει μπάλα στην κορυφή κερδίζει αμέσως· παίκτης που δεν έχει μπάλα να τοποθετήσει ούτε νόμιμο σήκωμα χάνει.',
+    ],
+    fi: [
+      'Pyramidissa on 4 kerrosta ja 30 paikkaa; kummallakin pelaajalla on 15 palloa.',
+      'Jokaisella vuorolla asetat pallon tyhjälle paikalle tai nostat pallon omasta 2×2-neliöstäsi suoraan yläpuolella olevaan tyhjään paikkaan (peräkkäiset nostot ovat sallittuja); ylemmän kerroksen paikka vaatii, että kaikki sen 2×2-tuen neljä palloa ovat suoraan alla.',
+      'Kun asetat tai nostat pallon huipulle, voitat heti; kun pelaajan vuorolla ei ole palloa asetettavaksi eikä nostettavaksi, hän häviää.',
+    ],
+    cs: [
+      'Pyramida má 4 patra a 30 míst; každý hráč má 15 koulí.',
+      'Ve svém tahu polož kouli na prázdné místo, nebo zvedni kouli ze svého čtverce 2×2 na prázdné místo přímo nad ním (lze zvedat opakovaně); horní místo musí být podepřeno všemi čtyřmi koulemi přímo pod ním (2×2).',
+      'Položením nebo zvednutím koule na vrchol okamžitě vyhráváš; hráč, který nemá kouli k položení ani žádné možné zvednutí, prohrává.',
+    ],
+    ro: [
+      'Piramida are 4 niveluri și 30 de locuri; fiecare jucător are 15 bile.',
+      'La rândul tău plasează o bilă pe un loc gol sau ridică o bilă din pătratul tău 2×2 pe locul gol direct de deasupra (poți ridica în lanț); un loc superior trebuie să fie susținut de toate cele patru bile direct sub el (2×2).',
+      'Plasarea sau ridicarea unei bile pe vârf înseamnă victorie imediată; jucătorul care nu are ce bilă să plaseze și nicio ridicare legală pierde.',
+    ],
+    fil: [
+      'May 4 na antas at 30 puwesto ang piramide; may 15 bola ang bawat panig.',
+      'Sa bawat pagliko, maglagay ng isang bola sa bakanteng puwesto, o iangat ang isang bola mula sa sarili mong parisukat na 2×2 papunta sa bakanteng puwesto na tuwid na nasa itaas nito (puwedeng sunod-sunod na pag-angat); kailangan ng puwesto sa itaas na antas ang apat na bola ng 2×2 na suporta nito.',
+      'Ang paglagay o pag-angat ng bola sa tuktok ay agad na panalo; ang manlalarong walang bolang malalagay at walang legal na maiangat ay natatalo.',
+    ],
+    fa: [
+      'هرم 4 طبقه و 30 جایگاه دارد؛ هر بازیکن 15 توپ دارد.',
+      'در هر نوبت یک توپ روی جای خالی بگذار، یا یکی از توپ های مربع 2×2 خودت را به جای خالی درست بالای آن بلند کن (بلند کردن پشت سر هم مجاز است)؛ جایگاه در طبقه بالاتر فقط وقتی قابل استفاده است که هر چهار توپ مربع 2×2 درست زیرش موجود باشند.',
+      'هر کس توپی را روی قله بگذارد یا به آنجا بلند کند فوراً برنده می شود؛ اگر نوبت کسی برسد و نه توپی برای گذاشتن داشته باشد و نه توپی برای بلند کردن، بازنده است.',
+    ],
+    ur: [
+      'اہرام میں 4 طبقے اور 30 جگہیں ہیں؛ ہر کھلاڑی کے پاس 15 گیندیں ہیں۔',
+      'ہر باری کسی خالی جگہ پر ایک گیند رکھیں، یا اپنے 2×2 مربع میں سے کوئی گیند اس کے ٹھیک اوپر والی خالی جگہ پر اٹھائیں (مسلسل اٹھانا جائز ہے)؛ اوپر والے طبقے کی جگہ کے لیے ٹھیک نیچے کی چاروں گیندوں (2×2) کا سہارا ضروری ہے۔',
+      'جو گیند چوٹی پر رکھے یا وہاں تک اٹھا لے وہ فوراً جیت جاتا ہے؛ جس کھلاڑی کی باری آئے اور نہ رکھنے کے لیے کوئی گیند ہو نہ اٹھانے کے لیے کوئی، وہ ہار جاتا ہے۔',
+    ],
+    he: [
+      'בפירמידה 4 שכבות ו-30 משבצות; לכל שחקן 15 כדורים.',
+      'בכל תור הניחו כדור על משבצת פנויה, או הרימו כדור מריבוע 2×2 שלכם אל המשבצת הפנויה שממש מעליו (מותר להרים ברצף); משבצת בקומה גבוהה דורשת את ארבעת הכדורים של הריבוע 2×2 שמתחתיה.',
+      'מי שמניח או מרים כדור אל הפסגה מנצח מיד; שחקן שבתורו אין לו כדור להניח ואין לו שום הרמה חוקית מפסיד.',
+    ],
+    mr: [
+      'पिरॅमिडला 4 थर आणि 30 जागा असतात; दोन्ही बाजूंकडे प्रत्येकी 15 चेंडू असतात.',
+      'प्रत्येक पाळीत एक चेंडू रिकाम्या जागेवर ठेवा, किंवा तुमच्या 2×2 चौरसातील एक चेंडू त्याच्या बरोबर वरच्या रिकाम्या जागेवर उचला (सलग उचल करता येते); वरच्या थराच्या जागेला तिच्या बरोबर खालचे चारही चेंडू (2×2) आधार म्हणून लागतात.',
+      'चेंडू शिखरावर ठेवला किंवा उचलला की लगेच जिंकले; ज्याच्या पाळीत ठेवायला चेंडू नाही आणि उचलायलाही वैध चेंडू नाही, तो हरतो.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */
