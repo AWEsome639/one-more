@@ -61492,6 +61492,163 @@ export const HOW_TO: Record<string, HowTo> = {
       'सर्व बिया कोठारात गोळा झाल्यावर तुम्ही जिंकता; उचलण्यायोग्य खड्डा नसेल पण बाहेर बिया शिल्लक असतील, तर एक चाल पूर्ववत करा किंवा पुन्हा सुरू करा (पूर्ववत करण्याला मर्यादा नाही). इशारा कोठाराच्या सर्वात जवळचा उचलण्यायोग्य खड्डा दाखवतो आणि त्याच्या मदतीने तुम्ही नेहमी जिंकू शकता; प्रत्येक इशाऱ्यासाठी 5 गुण वजा होतात आणि प्रत्येक चाल पूर्ववत केल्यास 10 गुण वजा होतात, किमान गुण 20 असतात.',
     ],
   },
+  'cantstop': {
+    zh: [
+      '每回合掷 4 颗骰子：分成两对求和，两对的和就是这一步能爬的两条列。可以连续掷，随时收手把进度落袋；若掷出后哪一对都用不上，就爆牌、本轮进度清零。',
+      '先占 3 列者胜。同列已有你的标记时，新跑者从标记上一格接着爬；两对和相同，该列跑者一次爬 2 格；收手时跑者到列顶，就占下该列。',
+      '列越短越容易占：2 和 12 只有 3 格，7 最长 13 格。提示会推荐配对，并算出再掷一次的爆牌概率；拿不准就收手。',
+    ],
+    en: [
+      'Each turn roll 4 dice and split them into two pairs; the two sums are the two columns you climb this step. You may roll again and again, or stop at any time to bank your progress; if a roll leaves no usable pair at all, you bust and lose this turn\'s progress.',
+      'First to claim 3 columns wins. If you already have a marker in a column, a new runner starts one square above it; when both pairs show the same sum, that column\'s runner climbs 2 squares at once; if a runner is at the top when you stop, you claim that column.',
+      'Shorter columns are easier to claim: 2 and 12 have only 3 squares, while 7 is the longest with 13. The hint suggests a pairing and computes the bust chance of rolling again; when in doubt, stop.',
+    ],
+    ja: [
+      '自分のターンごとにサイコロを4個振り、出た目を二つのペアに分けてそれぞれの和を求めます。その二つの和が、この一手で登れる二本の列です。続けて振ることも、いつでもストップして進捗を確保することもできます。振った結果どのペアも使えなければバーストとなり、このターンの進捗はすべて失われます。',
+      '先に3列を獲得した方の勝ちです。同じ列にすでに自分のマーカーがある場合、新しいランナーはマーカーの一マス上から登り始めます。二つのペアの和が同じ場合、その列のランナーは一度に2マス登ります。ストップしたときにランナーが列の一番上にいれば、その列を獲得できます。',
+      '列は短いほど獲得しやすくなります。2と12はたったの3マス、7は最長で13マスです。ヒントはおすすめの組み合わせを提示し、もう一度振ったときのバースト確率も計算してくれます。迷ったらストップしましょう。',
+    ],
+    ko: [
+      '자기 차례마다 주사위 4개를 굴려 두 쌍으로 나누고, 각 쌍의 합을 구합니다. 두 합이 이번 단계에서 오를 수 있는 두 개의 열입니다. 계속 굴릴 수도 있고, 언제든 스톱해서 진행 상황을 확보할 수도 있습니다. 굴린 결과 어느 쌍도 쓸 수 없으면 버스트가 되어 이번 차례의 진행 상황이 모두 사라집니다.',
+      '3열을 먼저 차지하는 쪽이 승리합니다. 같은 열에 이미 당신의 마커가 있으면 새 러너는 마커 바로 위 칸부터 오르기 시작합니다. 두 쌍의 합이 같으면 그 열의 러너는 한 번에 2칸을 오릅니다. 스톱했을 때 러너가 열 꼭대기에 있으면 그 열을 차지합니다.',
+      '열이 짧을수록 차지하기 쉽습니다. 2와 12는 겨우 3칸이고, 7은 가장 길어서 13칸입니다. 힌트는 추천 짝짓기를 알려 주고, 한 번 더 굴렸을 때의 버스트 확률도 계산해 줍니다. 확신이 서지 않으면 스톱하세요.',
+    ],
+    es: [
+      'En cada turno tira 4 dados y divídelos en dos parejas: las dos sumas son las dos columnas que subes en este paso. Puedes seguir tirando y plantarte cuando quieras para asegurar tu progreso; si una tirada no deja ninguna pareja utilizable, haces bust y pierdes todo el progreso de esta ronda.',
+      'Gana quien reclame 3 columnas primero. Si ya tienes una marca en una columna, el nuevo corredor empieza en la casilla justo encima; si las dos parejas dan la misma suma, el corredor de esa columna sube 2 casillas de golpe; si un corredor está en la cima cuando te plantas, reclamas esa columna.',
+      'Cuanto más corta es una columna, más fácil es reclamarla: las columnas 2 y 12 solo tienen 3 casillas, mientras que la 7 es la más larga con 13. Las pistas sugieren una combinación y calculan la probabilidad de bust si vuelves a tirar; si dudas, plántate.',
+    ],
+    fr: [
+      'À chaque tour, lance 4 dés et répartis-les en deux paires : les deux sommes donnent les deux colonnes à gravir. Tu peux relancer autant de fois que tu veux et t\'arrêter quand tu veux pour encaisser ta progression ; si un lancer ne permet d\'utiliser aucune paire, c\'est le bust et tu perds la progression de ce tour.',
+      'Le premier à remporter 3 colonnes gagne. Si tu as déjà une marque dans une colonne, le nouveau coureur part de la case juste au-dessus ; si les deux paires ont la même somme, le coureur de cette colonne monte de 2 cases d\'un coup ; si un coureur est au sommet quand tu t\'arrêtes, tu remportes cette colonne.',
+      'Plus une colonne est courte, plus il est facile de la remporter : les colonnes 2 et 12 n\'ont que 3 cases, tandis que la 7 est la plus longue avec 13 cases. Les indices suggèrent une combinaison et calculent le risque de bust si tu relances ; dans le doute, arrête-toi.',
+    ],
+    de: [
+      'In jedem Zug würfelst du mit 4 Würfeln und teilst sie in zwei Paare: Die beiden Summen sind die beiden Spalten, die du in diesem Schritt erklimmst. Du darfst beliebig oft weiterwürfeln und jederzeit stoppen, um deinen Fortschritt zu sichern; lässt sich bei einem Wurf kein Paar verwenden, machst du Bust und verlierst den Fortschritt dieser Runde.',
+      'Wer zuerst 3 Spalten erobert, gewinnt. Hast du in einer Spalte schon eine Markierung, startet der neue Läufer auf dem Feld direkt darüber; ergeben beide Paare dieselbe Summe, klettert der Läufer dieser Spalte auf einmal 2 Felder nach oben; steht ein Läufer ganz oben und du stoppst, eroberst du diese Spalte.',
+      'Je kürzer eine Spalte, desto leichter ist sie zu erobern: Die Spalten 2 und 12 haben nur 3 Felder, die 7 ist mit 13 Feldern die längste. Hinweise schlagen eine Paarung vor und berechnen die Bust-Wahrscheinlichkeit für einen weiteren Wurf; im Zweifel stoppst du lieber.',
+    ],
+    pt: [
+      'A cada turno, role 4 dados e divida-os em dois pares: as duas somas são as duas colunas que você sobe neste passo. Você pode rolar de novo quantas vezes quiser e parar quando quiser para garantir o progresso; se uma rolagem não deixar nenhum par utilizável, você estoura e perde o progresso desta rodada.',
+      'Vence quem conquistar 3 colunas primeiro. Se você já tiver uma marca em uma coluna, o novo corredor começa na casa logo acima; se os dois pares derem a mesma soma, o corredor dessa coluna sobe 2 casas de uma vez; se um corredor estiver no topo quando você parar, você conquista aquela coluna.',
+      'Quanto mais curta a coluna, mais fácil conquistá-la: as colunas 2 e 12 têm só 3 casas, e a 7 é a mais longa, com 13 casas. As dicas sugerem uma combinação e calculam a probabilidade de estouro se você rolar de novo; na dúvida, pare.',
+    ],
+    ru: [
+      'Каждый ход бросайте 4 кубика и разбивайте их на две пары: суммы пар — это две колонки, по которым можно подняться за этот шаг. Можно бросать снова и снова или в любой момент остановиться и закрепить прогресс; если после броска ни одна пара не подходит, это перебор и весь прогресс хода сгорает.',
+      'Побеждает тот, кто первым займёт 3 колонки. Если в колонке уже есть ваш маркер, новый бегун стартует с клетки над ним; если суммы обеих пар совпали, бегун в этой колонке поднимается сразу на 2 клетки; если при остановке бегун стоит на вершине колонки, вы занимаете эту колонку.',
+      'Чем короче колонка, тем проще её занять: в колонках 2 и 12 всего 3 клетки, а 7 — самая длинная, 13 клеток. Подсказка предложит разбивку и рассчитает шанс перебора при следующем броске; сомневаетесь — остановитесь.',
+    ],
+    it: [
+      'In ogni turno lancia 4 dadi e dividili in due coppie: le due somme sono le due colonne da scalare in questo passo. Puoi tirare ancora più volte e fermarti quando vuoi per mettere al sicuro i progressi; se un lancio non lascia nessuna coppia utilizzabile, fai bust e perdi tutto il progresso di questo turno.',
+      'Vince chi conquista 3 colonne per primo. Se hai già un tuo segnalino in una colonna, il nuovo corridore parte dalla casella subito sopra; se le due coppie danno la stessa somma, il corridore di quella colonna sale di 2 caselle in un colpo solo; se un corridore è in cima quando ti fermi, conquisti quella colonna.',
+      'Più una colonna è corta, più è facile conquistarla: le colonne 2 e 12 hanno solo 3 caselle, mentre la 7 è la più lunga con 13. I suggerimenti propongono una combinazione e calcolano la probabilità di bust se lanci di nuovo; nel dubbio, fermati.',
+    ],
+    ar: [
+      'في كل دور ارمِ 4 أحجار نرد: قسّمها إلى زوجين واجمع كل زوج؛ مجموعا الزوجين هما العمودان اللذان يمكنك الصعود فيهما هذه الخطوة. يمكنك الرمي تلو الآخر، أو التوقف في أي وقت لتثبيت تقدّمك؛ وإذا لم يصلح أيّ من الزوجين بعد الرمية، تنفجر ويضيع تقدّم هذا الدور.',
+      'أول من يضمّ 3 أعمدة يفوز. إذا كانت لك علامة في العمود، يبدأ العدّاء الجديد من المربع الذي فوق علامتك؛ وإذا تساوى مجموعا الزوجين يصعد عدّاء ذلك العمود بمقدار 2 مربع دفعة واحدة؛ وإذا وصل العدّاء إلى القمة عند التوقف ضممت ذلك العمود.',
+      'الأعمدة الأقصر أسهل في الضمّ: 2 و12 فيها 3 مربعات فقط، بينما 7 الأطول بـ13 مربعًا. يقترح التلميح مزاوجة ويحسب احتمال الانفجار عند الرمي مرة أخرى؛ إن لم تكن متأكدًا فتوقف.',
+    ],
+    tr: [
+      'Her turda 4 zar atıp bunları iki çifte ayırırsın ve her çiftin toplamını alırsın; bu iki toplam, bu adımda tırmanabileceğin iki sütundur. Üst üste zar atabilir ya da istediğin an durup ilerlemeni kaydedebilirsin; atıştan sonra hiçbir çift işe yaramazsa patlarsın ve bu turdaki ilerlemenin tamamını kaybedersin.',
+      'Önce 3 sütunu alan kazanır. Bir sütunda zaten senin işaret taşın varsa yeni koşucu işaret taşının hemen üstündeki kareden tırmanmaya başlar; iki çift aynı toplamı verirse o sütundaki koşucu bir seferde 2 kare tırmanır; durduğunda koşucu sütunun tepesine ulaşmışsa o sütunu alırsın.',
+      'Kısa sütunları almak daha kolaydır: 2 ve 12\'nin yalnızca 3 karesi varken, en uzun olan 7\'nin 13 karesi vardır. İpucu bir eşleştirme önerir ve bir daha atarsan patlama olasılığını hesaplar; emin değilsen dur.',
+    ],
+    vi: [
+      'Mỗi lượt, bạn lắc 4 viên xúc xắc rồi chia thành hai cặp và tính tổng mỗi cặp; hai tổng đó chính là hai cột bạn có thể leo trong bước này. Bạn có thể lắc tiếp, hoặc dừng bất cứ lúc nào để chốt tiến độ; nếu sau khi lắc không cặp nào dùng được, bạn bị bể và mất toàn bộ tiến độ của lượt này.',
+      'Ai chiếm 3 cột trước sẽ thắng. Nếu trong cột đã có dấu mốc của bạn, người chạy mới bắt đầu leo từ ô ngay trên dấu mốc; nếu hai cặp có tổng bằng nhau, người chạy ở cột đó leo 2 ô một lần; khi dừng mà người chạy đã tới đỉnh cột, bạn sẽ chiếm cột đó.',
+      'Cột càng ngắn càng dễ chiếm: cột 2 và 12 chỉ có 3 ô, còn 7 dài nhất với 13 ô. Gợi ý sẽ đề xuất cách ghép cặp và tính xác suất bể nếu lắc thêm lần nữa; nếu chưa chắc chắn thì hãy dừng.',
+    ],
+    id: [
+      'Setiap giliran, lempar 4 dadu: bagi menjadi dua pasang dan jumlahkan; dua jumlah itu adalah dua kolom yang dapat dinaiki pada langkah ini. Kamu boleh melempar berkali-kali, atau berhenti kapan saja untuk mengamankan kemajuanmu; jika setelah melempar tidak ada pasangan yang bisa dipakai, kamu bust dan seluruh kemajuan giliran ini hilang.',
+      'Yang pertama mengklaim 3 kolom menang. Jika sudah ada penandamu di kolom itu, pelari baru mulai dari satu petak di atas penanda; jika kedua pasangan berjumlah sama, pelari di kolom itu naik 2 petak sekaligus; jika pelari sudah di puncak kolom saat kamu berhenti, kamu mengklaim kolom tersebut.',
+      'Kolom yang lebih pendek lebih mudah diklaim: 2 dan 12 hanya punya 3 petak, sedangkan 7 paling panjang dengan 13 petak. Petunjuk akan menyarankan pasangan dan menghitung peluang bust jika melempar lagi; jika ragu, berhentilah.',
+    ],
+    hi: [
+      'हर बारी में 4 पासे फेंकें: उन्हें दो जोड़ियों में बाँटकर योग निकालें; दोनों योग ही इस कदम में चढ़ने वाले दो कॉलम हैं। आप लगातार फेंक सकते हैं या कभी भी रुककर प्रगति सुरक्षित कर सकते हैं; अगर फेंकने के बाद कोई भी जोड़ी काम न आए तो बस्ट हो जाता है और इस बारी की सारी प्रगति चली जाती है।',
+      '3 कॉलम पर पहले कब्ज़ा करने वाला जीतता है। अगर उसी कॉलम में आपका निशान पहले से है तो नया धावक निशान से ऊपर वाले खाने से चढ़ना शुरू करता है; अगर दोनों जोड़ियों का योग बराबर हो तो उस कॉलम का धावक एक बार में 2 खाने चढ़ता है; रुकते समय अगर धावक कॉलम की चोटी पर हो तो आप उस कॉलम पर कब्ज़ा कर लेते हैं।',
+      'छोटे कॉलम पर कब्ज़ा करना आसान है: 2 और 12 में सिर्फ़ 3 खाने हैं, जबकि 7 सबसे लंबा है और 13 खानों का है। संकेत जोड़ी सुझाता है और दोबारा फेंकने पर बस्ट की संभावना निकालता है; अगर संशय हो तो रुक जाएँ।',
+    ],
+    nl: [
+      'Elke beurt gooi je 4 dobbelstenen: verdeel ze in twee paren en tel ze op; de twee sommen zijn de twee kolommen die je deze stap kunt beklimmen. Je mag blijven gooien en op elk moment stoppen om je voortgang veilig te stellen; als na een worp geen enkel paar bruikbaar is, ga je bust en verlies je de voortgang van deze beurt.',
+      'Wie als eerste 3 kolommen claimt, wint. Heb je al een markering in een kolom, dan begint een nieuwe loper een vakje boven je markering; tonen beide paren dezelfde som, dan klimt de loper in die kolom in een keer 2 vakjes; staat een loper boven aan de kolom wanneer je stopt, dan claim je die kolom.',
+      'Kortere kolommen zijn makkelijker te claimen: 2 en 12 hebben maar 3 vakjes, terwijl 7 met 13 het langst is. Een hint stelt een combinatie voor en berekent de bustkans als je opnieuw gooit; twijfel je, stop dan.',
+    ],
+    pl: [
+      'W każdej turze rzucasz 4 kośćmi i dzielisz je na dwie pary: sumy obu par wyznaczają dwie kolumny, po których wspinasz się w tym kroku. Możesz rzucać dalej albo w każdej chwili się zatrzymać i zapisać postęp; jeśli po rzucie żadna para nie pasuje, masz przekroczenie i cały postęp z tej tury przepada.',
+      'Kto pierwszy zajmie 3 kolumny, ten wygrywa. Jeśli w kolumnie masz już swój znacznik, nowy biegacz startuje z pola nad nim; gdy obie pary mają tę samą sumę, biegacz w tej kolumnie wchodzi od razu o 2 pola wyżej; jeśli przy zatrzymaniu biegacz stoi na szczycie kolumny, zajmujesz tę kolumnę.',
+      'Im krótsza kolumna, tym łatwiej ją zająć: kolumny 2 i 12 mają tylko 3 pola, a 7 jest najdłuższa i ma 13 pól. Podpowiedź zaproponuje podział na pary i obliczy szansę na przekroczenie przy kolejnym rzucie; w razie wątpliwości zatrzymaj się.',
+    ],
+    uk: [
+      'Кожного ходу кидайте 4 кубики й розбивайте їх на дві пари: суми пар — це дві колонки, якими можна піднятися за цей крок. Можна кидати знову й знову або будь-коли зупинитися й зберегти прогрес; якщо після кидка жодна пара не підходить, це перебір і весь прогрес ходу згорає.',
+      'Перемагає той, хто першим займе 3 колонки. Якщо в колонці вже є ваш маркер, новий бігун стартує з клітинки над ним; якщо суми обох пар збіглися, бігун у цій колонці підіймається одразу на 2 клітинки; якщо під час зупинки бігун стоїть на вершині колонки, ви займаєте цю колонку.',
+      'Чим коротша колонка, тим легше її зайняти: у колонках 2 і 12 лише 3 клітинки, а 7 — найдовша, 13 клітинок. Підказка запропонує розбиття й обчислить шанс перебору під час наступного кидка; сумніваєтеся — зупиніться.',
+    ],
+    sv: [
+      'Varje tur slår du 4 tärningar: dela in dem i två par och summera; de två summorna är de två kolumner du kan klättra i detta steg. Du får slå om och om igen och stanna när du vill för att säkra din framgång; om inget par går att använda efter ett slag går du bust och förlorar framgången från den här omgången.',
+      'Den som först erövrar 3 kolumner vinner. Har du redan en markör i kolumnen börjar en ny löpare en ruta ovanför markören; visar båda paren samma summa klättrar löparen i den kolumnen 2 rutor på en gång; står en löpare vid kolumnens topp när du stannar erövrar du kolumnen.',
+      'Kortare kolumner är lättare att erövra: 2 och 12 har bara 3 rutor, medan 7 är längst med 13. Tipset föreslår en kombination och räknar ut bustchansen för att slå igen; är du osäker, stanna.',
+    ],
+    da: [
+      'Hver tur slår du 4 terninger: del dem i to par og læg dem sammen; de to summer er de to kolonner, du kan klatre i dette trin. Du må slå igen og igen og stoppe når som helst for at sikre din fremgang; hvis intet par kan bruges efter et slag, går du bust og mister fremgangen i denne omgang.',
+      'Først til at erobre 3 kolonner vinder. Har du allerede en markering i kolonnen, starter en ny løber ét felt over markeringen; viser begge par samme sum, klatrer løberen i den kolonne 2 felter på én gang; står en løber ved toppen af kolonnen, når du stopper, erobrer du kolonnen.',
+      'Kortere kolonner er lettere at erobre: 2 og 12 har kun 3 felter, mens 7 er længst med 13. Tippet foreslår en kombination og beregner bustchancen for at slå igen; er du i tvivl, så stop.',
+    ],
+    nb: [
+      'Hver tur kaster du 4 terninger: del dem i to par og legg dem sammen; de to summene er de to kolonnene du kan klatre i dette steget. Du kan kaste igjen og igjen og stoppe når du vil for å sikre fremgangen; hvis ingen par kan brukes etter et kast, går du bust og mister fremgangen i denne omgangen.',
+      'Først til å erobre 3 kolonner vinner. Har du allerede en markør i kolonnen, starter en ny løper én rute over markøren; viser begge parene samme sum, klatrer løperen i den kolonnen 2 ruter på én gang; står en løper ved toppen av kolonnen når du stopper, erobrer du kolonnen.',
+      'Kortere kolonner er lettere å erobre: 2 og 12 har bare 3 ruter, mens 7 er lengst med 13. Tipset foreslår en kombinasjon og regner ut bustsjansen for å kaste igjen; er du usikker, stopp.',
+    ],
+    ms: [
+      'Setiap giliran, lempar 4 dadu: bahagikan kepada dua pasang dan jumlahkan; kedua-dua jumlah itu ialah dua lajur yang boleh dinaiki pada langkah ini. Anda boleh melempar berulang kali, atau berhenti pada bila-bila masa untuk menyimpan kemajuan; jika selepas lemparan tiada padanan yang boleh digunakan, anda bust dan semua kemajuan giliran ini hilang.',
+      'Yang pertama menguasai 3 lajur menang. Jika lajur itu sudah ada penanda anda, pelari baharu bermula dari satu petak di atas penanda; jika kedua-dua pasangan berjumlah sama, pelari lajur itu mendaki 2 petak sekali gus; jika pelari sudah sampai di puncak lajur semasa anda berhenti, anda menguasai lajur itu.',
+      'Lajur yang lebih pendek lebih mudah dikuasai: 2 dan 12 hanya ada 3 petak, manakala 7 paling panjang dengan 13 petak. Petunjuk akan mencadangkan padanan dan mengira peluang bust untuk melempar sekali lagi; jika tidak pasti, berhentilah.',
+    ],
+    el: [
+      'Σε κάθε γύρο ρίχνεις 4 ζάρια: χώρισέ τα σε δύο ζεύγη και άθροισε κάθε ζεύγος· τα δύο αθροίσματα αντιστοιχούν στις δύο στήλες που μπορούν να ανέβουν σε αυτό το βήμα. Μπορείς να ρίχνεις ξανά και ξανά ή να σταματάς όποτε θέλεις για να κατοχυρώσεις την πρόοδό σου· αν μετά τη ρίψη κανένα ζεύγος δεν μπορεί να χρησιμοποιηθεί, κάνεις μπουστ και χάνεις όλη την πρόοδο αυτού του γύρου.',
+      'Όποιος κατακτήσει πρώτος 3 στήλες κερδίζει. Αν υπάρχει ήδη το σημάδι σου σε μια στήλη, ο νέος δρομέας ξεκινά ένα τετράγωνο πάνω από το σημάδι· όταν τα δύο ζεύγη έχουν το ίδιο άθροισμα, ο δρομέας αυτής της στήλης ανεβαίνει 2 τετράγωνα μεμιάς· αν ο δρομέας βρίσκεται στην κορυφή της στήλης όταν σταματάς, κατακτάς τη στήλη.',
+      'Οι πιο κοντές στήλες κατακτώνται πιο εύκολα: οι 2 και 12 έχουν μόνο 3 τετράγωνα, ενώ η 7 είναι η μεγαλύτερη με 13. Η υπόδειξη προτείνει ζευγάρωμα και υπολογίζει την πιθανότητα μπουστ για νέα ρίψη· αν διστάζεις, σταμάτα.',
+    ],
+    fi: [
+      'Jokaisella vuorolla heität 4 noppaa: jaa ne kahdeksi pariksi ja laske summat; kahden parin summat ovat ne kaksi saraketta, joissa voit kiivetä tällä askeleella. Voit heittää uudelleen ja uudelleen ja pysähtyä milloin tahansa tallentamaan edistyksesi; jos heiton jälkeen kumpikaan pari ei ole käyttökelpoinen, bustaat ja tämän vuoron edistys nollautuu.',
+      'Ensimmäisenä 3 saraketta valtaava voittaa. Jos sarakkeessa on jo sinun merkki, uusi juoksija aloittaa merkin yläpuolelta; jos molemmat parit näyttävät saman summan, sarakkeen juoksija kiipeää 2 ruutua kerralla; jos juoksija on sarakkeen huipulla pysähtyessäsi, valtaat sarakkeen.',
+      'Lyhyemmät sarakkeet on helpompi vallata: sarakkeissa 2 ja 12 on vain 3 ruutua, kun taas 7 on pisin, 13 ruutua. Vihje ehdottaa paria ja laskee uudelleenheiton bustin todennäköisyyden; jos olet epävarma, pysähdy.',
+    ],
+    cs: [
+      'Každé kolo hoď 4 kostkami a rozděl je na dvě dvojice: součty obou dvojic jsou dva sloupce, po kterých se v tomto kroku šplhá. Můžeš házet dál a dál, nebo kdykoli zastavit a uložit si postup; pokud po hodu nesedí ani jedna dvojice, máš prasknutí a celý postup z tohoto kola je pryč.',
+      'Kdo první zabere 3 sloupce, vyhrává. Když už ve sloupci máš svou značku, nový běžec startuje o políčko nad ní; když obě dvojice dají stejný součet, běžec v tomto sloupci stoupne najednou o 2 políčka; když při zastavení běžec stojí na vrcholu sloupce, sloupec zabereš.',
+      'Čím kratší sloupec, tím snazší je ho zabrat: sloupce 2 a 12 mají jen 3 políčka, kdežto 7 je nejdelší s 13 políčky. Nápověda navrhne rozdělení a spočítá šanci na prasknutí při dalším hodu; v pochybnostech zastav.',
+    ],
+    ro: [
+      'În fiecare tură arunci 4 zaruri și le împarți în două perechi: sumele celor două perechi sunt cele două coloane pe care urci în acest pas. Poți arunca din nou și din nou sau te poți opri oricând pentru a-ți salva progresul; dacă după o aruncare nicio pereche nu este utilizabilă, faci bust și pierzi tot progresul din această tură.',
+      'Primul care revendică 3 coloane câștigă. Dacă ai deja un marcaj în coloană, noul alergător pornește de pe căsuța de deasupra marcajului; când ambele perechi au aceeași sumă, alergătorul din acea coloană urcă 2 căsuțe deodată; dacă la oprire alergătorul este în vârful coloanei, revendici coloana.',
+      'Coloanele mai scurte sunt mai ușor de revendicat: 2 și 12 au doar 3 căsuțe, iar 7 este cea mai lungă, cu 13 căsuțe. Indiciul îți sugerează o împerechere și calculează șansa de bust la următoarea aruncare; dacă ai îndoieli, oprește-te.',
+    ],
+    fil: [
+      'Bawat turn, maghagis ng 4 na dado: hatiin sa dalawang pares at pagsamahin ang bawat isa; ang dalawang kabuuan ang dalawang kolum na aakyatin sa hakbang na ito. Maaari kang maghagis nang paulit-ulit, o tumigil anumang oras para itala ang iyong progreso; kung pagkatapos ng hagis ay walang pares na magagamit, mag-bust ka at mawawala ang lahat ng progreso sa turn na ito.',
+      'Ang unang makakaangkin ng 3 kolum ang panalo. Kung mayroon ka nang pananda sa isang kolum, magsisimula ang bagong mananakbo sa isang kahon sa itaas ng iyong pananda; kapag pareho ang kabuuan ng dalawang pares, aakyat ng 2 kahon nang sabay ang mananakbo sa kolum na iyon; kapag nasa tuktok na ng kolum ang mananakbo habang tumitigil ka, naaangkin mo ang kolum na iyon.',
+      'Mas madaling angkinin ang mas maiikling kolum: ang 2 at 12 ay may 3 kahon lamang, habang ang 7 ang pinakamahaba na may 13. Magmumungkahi ang pahiwatig ng pares at kukuwentahin ang tsansang mag-bust kapag naghagis ulit; kapag hindi sigurado, tumigil ka.',
+    ],
+    fa: [
+      'در هر نوبت 4 تاس میریزی: آنها را به دو جفت تقسیم میکنی و هر جفت را جمع میزنی؛ جمع دو جفت همان دو ستونی است که در این گام میتوانی در آنها بالا بروی. میتوانی پشت سر هم تاس بریزی یا هر وقت خواستی توقف کنی و پیشرفتت را ثبت کنی؛ اگر پس از تاس ریختن هیچکدام از جفتها به کار نیاید، سوختی و پیشرفت این نوبت از بین میرود.',
+      'اولین کسی که 3 ستون را تصاحب کند میبرد. اگر در ستون نشانهای از تو باشد، دونده تازه از خانه بالای نشانهات شروع به بالا رفتن میکند؛ اگر جمع دو جفت برابر باشد، دونده آن ستون یکباره 2 خانه بالا میرود؛ اگر هنگام توقف دونده به بالای ستون رسیده باشد، آن ستون را تصاحب میکنی.',
+      'ستونهای کوتاهتر راحتتر تصاحب میشوند: 2 و 12 فقط 3 خانه دارند، در حالی که 7 با 13 خانه بلندترین است. راهنمایی یک جفتسازی پیشنهاد میدهد و احتمال سوختن را در صورت تاس ریختن دوباره حساب میکند؛ اگر مطمئن نیستی توقف کن.',
+    ],
+    ur: [
+      'ہر باری میں 4 پانسے پھینکیں: انہیں دو جوڑوں میں بانٹ کر ہر جوڑے کا مجموعہ نکالیں؛ دونوں جوڑوں کے مجموعے ہی وہ دو کالم ہیں جن پر اس قدم میں چڑھ سکتے ہیں۔ آپ پے در پے پھینک سکتے ہیں یا جب چاہیں رک کر پیش رفت محفوظ کر سکتے ہیں؛ اگر پھینکنے کے بعد کوئی بھی جوڑ کام نہ آئے تو بسٹ ہو جاتا ہے اور اس باری کی پیش رفت ختم ہو جاتی ہے۔',
+      'جو سب سے پہلے 3 کالم پر قبضہ کرے وہ جیتتا ہے۔ اگر اسی کالم میں آپ کا نشان پہلے سے ہو تو نیا دوڑنے والا نشان سے اگلے خانے سے چڑھنا شروع کرتا ہے؛ اگر دونوں جوڑوں کا مجموعہ یکساں ہو تو اس کالم کا دوڑنے والا ایک بار میں 2 خانے چڑھتا ہے؛ رکنے کے وقت اگر دوڑنے والا کالم کی چوٹی پر ہو تو آپ اس کالم پر قبضہ کر لیتے ہیں۔',
+      'چھوٹے کالم پر قبضہ کرنا آسان ہے: 2 اور 12 میں صرف 3 خانے ہیں، جبکہ 7 سب سے لمبا ہے اور 13 خانوں کا ہے۔ اشارہ جوڑ تجویز کرتا ہے اور دوبارہ پھینکنے پر بسٹ کا امکان نکالتا ہے؛ اگر یقین نہ ہو تو رک جائیں۔',
+    ],
+    he: [
+      'בכל תור מטילים 4 קוביות: מחלקים אותן לשני זוגות ומחברים כל זוג; שני הסכומים הם שתי העמודות שאפשר לטפס בהן בצעד הזה. אפשר להטיל שוב ושוב, או לעצור בכל רגע ולשמור את ההתקדמות; אם אחרי ההטלה אף אחד מהזוגות לא שמיש, יש פיצוץ וההתקדמות של התור הזה אובדת.',
+      'הראשון שכובש 3 עמודות מנצח. אם כבר יש לך סמן בעמודה, רץ חדש מתחיל מהמשבצת שמעל הסמן; אם שני הזוגות מראים אותו סכום, הרץ של אותה עמודה מטפס 2 משבצות בבת אחת; אם הרץ נמצא בראש העמודה כשעוצרים, כובשים את העמודה.',
+      'עמודות קצרות קל יותר לכבוש: 2 ו-12 יש רק 3 משבצות, ו-7 הוא הארוך ביותר עם 13. הרמז מציע זיווג ומחשב את סיכוי הפיצוץ בהטלה נוספת; אם יש ספק, עדיף לעצור.',
+    ],
+    mr: [
+      'प्रत्येक पाळीला 4 फासे टाका: त्यांच्या दोन जोड्या करून प्रत्येकाची बेरीज करा; त्या दोन बेरजा म्हणजे या पावलात चढायचे दोन स्तंभ. तुम्ही सतत फासे टाकू शकता आणि कधीही थांबून प्रगती सुरक्षित करू शकता; फासे टाकल्यावर कोणतीही जोडी वापरता येत नसेल, तर बस्ट होते आणि या पाळीतील प्रगती पूर्णपणे संपते.',
+      'आधी 3 स्तंभ ताब्यात घेणारा जिंकतो. त्या स्तंभात तुमची खूण आधीपासून असेल, तर नवीन धावपटू खुणेच्या वरच्या एका चौकटीपासून सुरुवात करतो; दोन्ही जोड्यांची बेरीज समान असेल, तर त्या स्तंभातील धावपटू एकदम 2 चौकटी चढतो; थांबताना धावपटू स्तंभाच्या शिखरावर असेल, तर तुम्ही तो स्तंभ ताब्यात घेता.',
+      'लहान स्तंभ ताब्यात घेणे सोपे असते: 2 आणि 12 मध्ये फक्त 3 चौकटी आहेत, तर 7 सर्वात मोठा असून त्यात 13 चौकटी आहेत. इशारा जोडी सुचवतो आणि पुन्हा फासे टाकल्यास बस्टची शक्यता काढतो; शंका असेल तर थांबा.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

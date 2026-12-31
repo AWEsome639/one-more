@@ -1,0 +1,78 @@
+{
+ "round": 81,
+ "rc": "RC794",
+ "game": "#449 停不下来 Can't Stop",
+ "icon": {
+  "file": "gico_cantstop.png",
+  "bytes": 134077,
+  "sha256": "5857f4b6d46e8d77896fe433d8bd536536b88b6fe46279523ac5a584bebb2871",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#DDC4A3"
+ },
+ "source": {
+  "raw": "out/art_rc794_icon/jobs/cs_icon/cs_icon.png",
+  "raw_bytes": 2703025,
+  "raw_sha256": "b3d42a62fe55412e23a4208c116469b73a8fd3b680df578666b81c93ade26ebd",
+  "src_1024": "assets/rc794_cantstop/icon_src_1024.png",
+  "src_bytes": 1781959,
+  "src_sha256": "887fb70eb8fd646eb2ebead9b799df83c30e3aba8e52e12b8aa264fbee265dfd",
+  "mask": "rounded_rectangle radius 224 on 1024 then LANCZOS to 256"
+ },
+ "candidates": [
+  {
+   "id": "cs_icon",
+   "file": "out/art_rc794_icon/jobs/cs_icon/cs_icon.png",
+   "bytes": 2703025,
+   "sha256": "b3d42a62fe55412e23a4208c116469b73a8fd3b680df578666b81c93ade26ebd",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": true,
+   "verdict": "visual review by icon-cs 2026-12-31: hand-painted watercolor picture-book illustration on warm parchment/cream paper (~#E8D3B4) with soft golden light, pigment blooms and visible paper grain. Four ivory-white cream dice in the center foreground with clearly visible dark-brown round pips (dots only, no numerals): front-left die top 5 / left 5 / right 1 (partly hidden), center-front die top face left blank / left 2 / right 1, back-right die top 2 / left 3 / right 1, front-right die top 2 / left 2 / right 2. Behind them stands a row of 11 distinct wooden ladder columns: (1) short brown ladder at far left, (2) dusty-blue ladder with round wooden cap, (3) red ladder carrying a red wooden cone, (4) short teal ladder in front of it carrying a second red cone, (5) tall golden/tan ladder, (6) tallest teal ladder with round wooden cap at center, (7) tall red ladder, (8) green ladder, (9) short teal stool-like ladder in front of the green ladder carrying the third red cone, (10) dusty-blue ladder with round wooden cap, (11) olive-green ladder with round wooden cap at far right. Heights rise to the tallest column in the middle and step down toward both sides, far-left end is the shortest; three bright red wooden playing cones sit on three different columns at high, low and mid heights. No text, no numbers, no letters, no watermark, no logo, no signature, no UI, no third-party IP or existing commercial board game design; corners are clean parchment, safe for the rounded mask (radius 224). Minor imperfections: center-front die top face is blank (no pips), pip counts repeat across faces of the same die (die 1 shows 5 twice, die 4 shows 2 on three faces) so dice are not physically consistent, and column 9 is a short stool-like ladder in front of the green ladder rather than all 11 standing on one baseline; none of these harms legibility at 256px."
+  },
+  {
+   "id": "cs_icon_b",
+   "file": "out/art_rc794_icon/jobs/cs_icon_b/cs_icon_b.png",
+   "bytes": 2518818,
+   "sha256": "3c597cdc06a4247ab6c7b48a8129a64bd57c4aee04a3264fed2ca8d5e81dd66f",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": false,
+   "verdict": "not selected: slightly elevated 3/4 view, warm parchment background, four ivory dice with dark pips (front-left die 5/4/4, back die 1/2/1, center-right die 5/3/1, right die 2/2/2 - repeated face values), three deep-blue wooden cones on three ladders. Ladder count checked on 2x zoom crops: only 9 ladders (red, tan w/ cone, golden, blue w/ cone, orange tallest w/ cone, brown, green, red, blue), short of the required 11; no text/watermark."
+  },
+  {
+   "id": "cs_icon_c",
+   "file": "out/art_rc794_icon/jobs/cs_icon_c/cs_icon_c.png",
+   "bytes": 2602269,
+   "sha256": "b1f14e0733e493b5c7200cb54202218b46e7a837cea048124e06929c3c6462f7",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": false,
+   "verdict": "not selected: landscape scene with clouds, hills, setting sun and trees behind the ladder row, four ivory dice along the bottom (left die top face has an irregular 7-pip cluster, others ~5/2/3, 5/4/2, 2/1/2), three red cones. Ladder count checked on 2x zoom crops: only 9 ladders (red, golden, teal, orange w/ cone, blue tallest, green, ochre w/ cone, blue, red), short of the required 11; scenery deviates from the plain parchment-background brief and thin ladders read weaker at 256px; no text/watermark."
+  }
+ ],
+ "generator": "Doubao CLI image generation (doubao-cli run.cjs, --permission-mode always_allow), 1024x1024 RGBA PNG; 3 English-prompt candidates via out/art_rc794_icon/pool.cjs + jobs.json (cs_icon, cs_icon_b, cs_icon_c), all 3 finished on attempt 1; selected cs_icon after visual review of full frames plus 2x/3x zoom crops (out/art_rc794_icon/inspect/); prompts in out/art_rc794_icon/jobs.json",
+ "prompt": "Original mobile app game icon, square full-bleed watercolor picture-book illustration on warm parchment cream paper background (about #E8D3B4) with soft golden light and visible watercolor paper grain. Centered composition with generous clean margins; corners plain warm parchment only. Subject: four ivory-white cream dice with clearly visible round pips (dots only) gathered in the center foreground as two loose pairs; behind them stands a row of exactly eleven colorful wooden ladder columns / wooden posts standing on one baseline, arranged symmetrically, shortest at both ends and rising steadily to the tallest column in the middle like a little skyline, painted in soft watercolor tones (muted red, ochre, teal, olive, dusty blue) with visible brush texture; three small bright red wooden playing cones (game pawns) perch on three different columns at different heights. Hand-painted children's book style, soft washes, gentle pigment blooms, warm and cozy, crisp readable shapes even at small size. Absolutely no text, no numbers, no letters, no words, no digits, no watermark, no logo, no signature, no UI, no third-party IP and no existing commercial board game design. Save the finished 1024x1024 PNG in the current working directory with the exact filename cs_icon.png.",
+ "review": "visual review by icon-cs 2026-12-31: hand-painted watercolor picture-book illustration on warm parchment/cream paper (~#E8D3B4) with soft golden light, pigment blooms and visible paper grain. Four ivory-white cream dice in the center foreground with clearly visible dark-brown round pips (dots only, no numerals): front-left die top 5 / left 5 / right 1 (partly hidden), center-front die top face left blank / left 2 / right 1, back-right die top 2 / left 3 / right 1, front-right die top 2 / left 2 / right 2. Behind them stands a row of 11 distinct wooden ladder columns: (1) short brown ladder at far left, (2) dusty-blue ladder with round wooden cap, (3) red ladder carrying a red wooden cone, (4) short teal ladder in front of it carrying a second red cone, (5) tall golden/tan ladder, (6) tallest teal ladder with round wooden cap at center, (7) tall red ladder, (8) green ladder, (9) short teal stool-like ladder in front of the green ladder carrying the third red cone, (10) dusty-blue ladder with round wooden cap, (11) olive-green ladder with round wooden cap at far right. Heights rise to the tallest column in the middle and step down toward both sides, far-left end is the shortest; three bright red wooden playing cones sit on three different columns at high, low and mid heights. No text, no numbers, no letters, no watermark, no logo, no signature, no UI, no third-party IP or existing commercial board game design; corners are clean parchment, safe for the rounded mask (radius 224). Minor imperfections: center-front die top face is blank (no pips), pip counts repeat across faces of the same die (die 1 shows 5 twice, die 4 shows 2 on three faces) so dice are not physically consistent, and column 9 is a short stool-like ladder in front of the green ladder rather than all 11 standing on one baseline; none of these harms legibility at 256px.",
+ "recipe": [
+  "1. Write out/art_rc794_icon/pool.cjs (same harness as rc793: Doubao CLI run.cjs, env USERPROFILE/HOME/APPDATA/LOCALAPPDATA=C:\\Users\\Administrator, node.exe) and out/art_rc794_icon/jobs.json with 3 English-prompt candidate jobs (cs_icon, cs_icon_b, cs_icon_c).",
+  "2. Run node pool.cjs 3 -> each job writes jobs/<id>/<id>.png (1024x1024 RGBA PNG). All 3 candidates done on attempt 1 (cs_icon.png 2703025 B, cs_icon_b.png 2518818 B, cs_icon_c.png 2602269 B).",
+  "3. read_image inspected every candidate plus 2x/3x zoom crops: cs_icon shows 4 ivory dice with pips, 11 colorful ladder columns rising to the tallest one in the center, 3 red cones on 3 different columns, clean parchment corners; cs_icon_b has only 9 ladders (3/4 view); cs_icon_c has only 9 ladders in a scenic landscape with hills/clouds. Picked jobs/cs_icon/cs_icon.png (only candidate with 11 columns, clearest theme, cleanest warm parchment watercolor look).",
+  "4. python out/art_rc794_icon/make_icon.py: open raw RGBA (1024x1024), rounded_rectangle mask radius 224 on 1024 (corners transparent), save assets/rc794_cantstop/icon_src_1024.png (PNG optimize=True), copy raw to assets/rc794_cantstop/icon_raw_1024.png, LANCZOS resize to 256 RGBA save entry/src/main/resources/base/media/gico_cantstop.png (PNG optimize=True).",
+  "5. Sample tint: 72 angles x radii 0.40/0.44/0.47 on the 256 icon (alpha>180) -> #DDC4A3 (n=216); write out/art_rc794_icon/tint.txt.",
+  "6. read_image final 256x256 gico_cantstop.png: rounded transparent corners (alpha 0), dice/ladders/red cones still readable; record bytes/sha256 in assets/rc794_cantstop/PROVENANCE.json."
+ ],
+ "note": "icon generated for RC794 (#449 Can't Stop); hand-drawn watercolor style on warm parchment, consistent with One More collection. Known prompt-vs-output deltas: center-front die top face is blank and pip counts repeat across faces; column 9 is a short stool-like teal ladder placed in front of the green ladder instead of all 11 columns standing on one baseline; the skyline is only approximately symmetric (tallest in the middle, shortest at far left, rightmost column is medium height)."
+}
