@@ -61649,6 +61649,163 @@ export const HOW_TO: Record<string, HowTo> = {
       'लहान स्तंभ ताब्यात घेणे सोपे असते: 2 आणि 12 मध्ये फक्त 3 चौकटी आहेत, तर 7 सर्वात मोठा असून त्यात 13 चौकटी आहेत. इशारा जोडी सुचवतो आणि पुन्हा फासे टाकल्यास बस्टची शक्यता काढतो; शंका असेल तर थांबा.',
     ],
   },
+  'ur': {
+    zh: [
+      '每回合掷 4 枚签骰（点数 0 到 4），把一枚棋子前进相应步数；盘外的棋子按点数直接入场。先出完全部 7 枚棋子者胜。',
+      '落在对方棋子上可把它送回盘外；花格（第 1、7、11 步）上的棋子安全，不能用吃子，而且落到花格可再掷一次。须正好走到第 15 步才能出盘。',
+      '棋子不能叠在同格；没有合法走法（或掷出 0）就跳过回合。提示会推荐当前点数下最好的一步；拿不准时优先让棋子落到花格或避开对方身后 4 步之内。',
+    ],
+    en: [
+      'Each turn roll 4 marked dice (values 0 to 4) and move one piece forward by that many steps; a piece still off the board enters directly on the tile of that step. The first player to bear off all 7 pieces wins.',
+      'Landing on an opponent\'s piece sends it back off the board; pieces on rosettes (steps 1, 7 and 11) are safe from capture, and landing on a rosette grants an extra roll. A piece leaves the board only by moving exactly to step 15.',
+      'Pieces cannot stack on one tile; with no legal move (or a roll of 0) the turn is skipped. The hint suggests the best move for the current roll; when unsure, prefer landing on a rosette or staying out of the 4 steps behind an opponent\'s piece.',
+    ],
+    ja: [
+      '毎ターン四面サイコロを4つ振り（出目は0から4）、出た数だけ駒を一つ進めます。盤外の駒は出た目の歩数にそのまま入場。先に7つの駒をすべてゴールさせた方の勝ち。',
+      '相手の駒に止まると、その駒を盤外に戻してやり直させます。花マス（第1、7、11歩）の駒は安全で取れず、花マスに止まるともう一度振れます。ゴールはちょうど第15歩に進んだときだけ。',
+      '駒は同じマスに重ねられません。合法な手がない（または出目が0）ときはターンをスキップ。ヒントは現在の出目で最善の一手を提案します。迷ったら、花マスに止めることか、相手の駒の4歩後ろに入らないことを優先しましょう。',
+    ],
+    ko: [
+      '매 턴 사면체 주사위 4개를 굴려(눈은 0에서 4까지) 말 하나를 나온 수만큼 앞으로 옮깁니다. 판 밖의 말은 나온 눈의 칸으로 바로 입장합니다. 먼저 말 7개를 모두 골인시킨 쪽이 승리합니다.',
+      '상대 말에 멈추면 그 말을 판 밖으로 돌려보냅니다. 꽃 칸(1, 7, 11걸음)에 있는 말은 안전해 잡을 수 없고, 꽃 칸에 멈추면 한 번 더 굴립니다. 골인은 정확히 15걸음으로 갈 때만 할 수 있습니다.',
+      '말은 같은 칸에 겹칠 수 없습니다. 합법적인 수가 없거나 0이 나오면 턴을 건너뜁니다. 힌트는 현재 눈에서 가장 좋은 수를 알려 줍니다. 확신이 없을 때는 말을 꽃 칸에 멈추거나 상대 말 뒤쪽 4걸음 안에 들어가지 않는 쪽을 우선하세요.',
+    ],
+    es: [
+      'En cada turno lanza 4 dados tetraédricos (resultados de 0 a 4) y avanza una ficha ese número de pasos; una ficha que aún está fuera del tablero entra directamente en la casilla de ese paso. Gana quien primero saque sus 7 fichas.',
+      'Si caes en una ficha rival, la envías de vuelta fuera del tablero; las fichas en una roseta (pasos 1, 7 y 11) están a salvo y no se pueden capturar, y caer en una roseta da una tirada extra. Una ficha solo sale si llega exactamente al paso 15.',
+      'Las fichas no pueden apilarse en la misma casilla; sin movimiento legal (o con un 0) se salta el turno. La pista recomienda el mejor movimiento para el resultado actual; si dudas, prefiere caer en una roseta o quedarte fuera de los 4 pasos tras una ficha rival.',
+    ],
+    fr: [
+      'À chaque tour, lancez 4 dés tétraédriques (résultats de 0 à 4) et avancez un pion du nombre de pas indiqué ; un pion hors du plateau entre directement sur la case correspondant au résultat. Le premier à sortir ses 7 pions gagne.',
+      'Atterrir sur un pion adverse le renvoie hors du plateau ; les pions sur une rosette (pas 1, 7 et 11) sont à l\'abri et ne peuvent être capturés, et tomber sur une rosette accorde un lancer supplémentaire. Un pion ne sort qu\'en atteignant exactement le pas 15.',
+      'Deux pions ne peuvent pas occuper la même case ; sans coup légal (ou avec un 0), le tour est passé. L\'indice recommande le meilleur coup pour le résultat actuel ; dans le doute, préférez une rosette ou restez hors des 4 pas derrière un pion adverse.',
+    ],
+    de: [
+      'In jeder Runde würfelst du mit 4 tetraederförmigen Würfeln (Ergebnisse von 0 bis 4) und ziehst einen Stein entsprechend viele Schritte vor; ein Stein außerhalb des Bretts betritt direkt das Feld dieses Schritts. Wer zuerst alle 7 Steine ausgespielt hat, gewinnt.',
+      'Landest du auf einem gegnerischen Stein, schickst du ihn zurück außerhalb des Bretts; Steine auf Rosetten (Schritte 1, 7 und 11) sind sicher und können nicht geschlagen werden, und eine Rosette bringt einen zusätzlichen Wurf. Ein Stein verlässt das Brett nur, wenn er genau auf Schritt 15 zieht.',
+      'Steine dürfen nicht auf demselben Feld stehen; ohne legalen Zug (oder bei einer 0) entfällt die Runde. Der Hinweis empfiehlt den besten Zug für das aktuelle Ergebnis; im Zweifel landest du lieber auf einer Rosette oder bleibst außerhalb der 4 Schritte hinter einem gegnerischen Stein.',
+    ],
+    pt: [
+      'Em cada vez, lance 4 dados tetraédricos (resultados de 0 a 4) e avance uma peça esse número de passos; uma peça fora do tabuleiro entra diretamente na casa desse passo. Vence quem primeiro tirar todas as 7 peças.',
+      'Parar numa peça do adversário manda-a de volta para fora do tabuleiro; as peças numa roseta (passos 1, 7 e 11) estão seguras e não podem ser capturadas, e parar numa roseta dá um lançamento extra. Uma peça só sai avançando exatamente para o passo 15.',
+      'As peças não podem ocupar a mesma casa; sem jogada legal (ou com um 0) a vez é saltada. A dica recomenda a melhor jogada para o resultado atual; na dúvida, prefira parar numa roseta ou ficar fora dos 4 passos atrás de uma peça do adversário.',
+    ],
+    ru: [
+      'В свой ход бросьте 4 кости-пирамидки (значения от 0 до 4) и передвиньте одну фишку вперёд на выпавшее число шагов; фишка вне доски входит сразу на клетку с номером результата. Кто первым выведет все 7 фишек, тот победил.',
+      'Попав на фишку соперника, вы сбиваете её с доски; фишки на розетках (шаги 1, 7 и 11) в безопасности, их нельзя сбить, а попав на розетку, вы бросаете ещё раз. Фишка покидает доску только при точном попадании на шаг 15.',
+      'Фишки не могут стоять на одной клетке; если законных ходов нет (или выпал 0), ход пропускается. Подсказка советует лучший ход при текущем результате; если сомневаетесь, старайтесь встать на розетку или не попадать в 4 шага позади фишки соперника.',
+    ],
+    it: [
+      'A ogni turno lancia 4 dadi tetraedrici (risultati da 0 a 4) e avanza una pedina di altrettanti passi; una pedina fuori dal tavoliere entra direttamente nella casella di quel passo. Vince chi per primo porta fuori tutte le 7 pedine.',
+      'Finire su una pedina avversaria la rimanda fuori dal tavoliere; le pedine su una rosetta (passi 1, 7 e 11) sono al sicuro e non si possono catturare, e finire su una rosetta dà un tiro extra. Una pedina esce solo arrivando esattamente al passo 15.',
+      'Le pedine non possono sovrapporsi nella stessa casella; senza mosse legali (o con un 0) il turno salta. Il suggerimento consiglia la mossa migliore per il risultato attuale; nel dubbio, preferisci finire su una rosetta o restare fuori dai 4 passi dietro una pedina avversaria.',
+    ],
+    ar: [
+      'في كل دور ارمِ 4 أحجار نرد مُعلَّمة (النتيجة من 0 إلى 4)، وحرّك قطعة واحدة إلى الأمام بعدد الخطوات المطابق؛ والقطعة الموجودة خارج الرقعة تدخل مباشرةً حسب النتيجة. الفائز هو من يُخرج جميع قطعِه السبع (7) أولًا.',
+      'الهبوط على قطعة للخصم يعيدها إلى خارج الرقعة؛ والقطع الموجودة على الوردة (الخطوات 1 و7 و11) آمنة ولا يمكن أسرها، والهبوط على الوردة يمنح رمية إضافية. لا تخرج القطعة من الرقعة إلا بالوصول بالضبط إلى الخطوة 15.',
+      'لا يمكن تجميع قطعتين على المربع نفسه؛ وإذا لم توجد نقلة قانونية (أو كانت الرمية 0) يتم تخطي الدور. يقترح التلميح أفضل نقلة للرمية الحالية؛ وعند الشك فضّل الهبوط على الوردة أو البقاء خارج نطاق 4 خطوات خلف قطعة الخصم.',
+    ],
+    tr: [
+      'Her turda dört yüzlü 4 zar at (sonuç 0 ile 4 arası) ve bir taşı o kadar adım ilerlet; tahta dışındaki taş, çıkan adımın karesine doğrudan girer. 7 taşını da önce çıkaran kazanır.',
+      'Rakibin taşının üstüne inersen onu tahta dışına geri gönderirsin; rozet karelerindeki (1, 7 ve 11. adımlar) taşlar güvenlidir, yakalanamaz ve rozet karesine inmek ekstra atış hakkı verir. Tahtadan çıkmak için tam olarak 15. adıma ilerlemek gerekir.',
+      'Taşlar aynı karede üst üste duramaz; geçerli hamle yoksa (ya da 0 atılırsa) tur atlanır. İpucu, mevcut atış için en iyi hamleyi önerir; emin değilsen bir rozet karesine inmeyi ya da rakibin taşının 4 adım gerisine düşmemeyi tercih et.',
+    ],
+    vi: [
+      'Mỗi lượt lắc 4 xúc xắc bốn mặt (kết quả 0 đến 4), đưa một quân tiến đúng số bước đó; quân ngoài bàn vào thẳng ô ở bước tương ứng. Ai đưa hết 7 quân về đích trước thì thắng.',
+      'Đứng vào ô có quân đối thủ thì đẩy quân đó về ngoài bàn; quân nằm trên ô hoa hồng (bước 1, 7, 11) luôn an toàn, không thể bị bắt, và khi đứng vào ô hoa hồng bạn được lắc thêm lần nữa. Phải đi vừa đúng bước 15 mới về được đích.',
+      'Các quân không được chồng lên cùng một ô; không có nước đi hợp lệ (hoặc lắc ra 0) thì bỏ qua lượt. Gợi ý sẽ đề xuất nước tốt nhất với kết quả hiện tại; khi chưa chắc, hãy ưu tiên cho quân dừng ở ô hoa hồng hoặc tránh 4 bước phía sau quân đối thủ.',
+    ],
+    id: [
+      'Setiap giliran, lempar 4 dadu bertanda (nilai 0 sampai 4) dan gerakkan satu bidak maju sebanyak itu langkah; bidak yang masih di luar papan langsung masuk ke petak langkah tersebut. Pemain pertama yang mengeluarkan semua 7 bidaknya menang.',
+      'Mendarat di atas bidak lawan mengirimnya kembali ke luar papan; bidak di petak roset (langkah 1, 7, dan 11) aman dan tidak bisa ditangkap, dan mendarat di roset memberi lemparan tambahan. Bidak hanya keluar dari papan dengan bergerak tepat ke langkah 15.',
+      'Bidak tidak boleh bertumpuk di satu petak; jika tidak ada langkah sah (atau lemparan 0), giliran dilewati. Petunjuk menyarankan langkah terbaik untuk lemparan saat ini; jika ragu, utamakan mendarat di petak roset atau hindari berada dalam 4 langkah di belakang bidak lawan.',
+    ],
+    hi: [
+      'हर बारी 4 चिह्नित पासे फेंकिए (परिणाम 0 से 4 तक), और एक मोहरे को उतने ही कदम आगे बढ़ाइए; बोर्ड के बाहर वाला मोहरा परिणाम के अनुसार सीधे अंदर आता है। जो पहले अपने सभी 7 मोहरे बाहर निकाल ले वही जीतता है।',
+      'प्रतिद्वंद्वी के मोहरे पर उतरने से वह वापस बोर्ड के बाहर चला जाता है; रोज़ेट खाने (कदम 1, 7 और 11) सुरक्षित होते हैं और वहाँ मोहरा नहीं काटा जा सकता, और रोज़ेट पर उतरने से एक अतिरिक्त पासा मिलता है। मोहरा बोर्ड से तभी बाहर निकलता है जब वह ठीक कदम 15 पर पहुँचे।',
+      'मोहरे एक ही खाने पर नहीं रह सकते; कोई वैध चाल न हो (या 0 आए) तो बारी छोड़ दी जाती है। हिंट मौजूदा पासे के लिए सबसे अच्छी चाल सुझाता है; यदि निश्चित न हों तो रोज़ेट पर उतरने या प्रतिद्वंद्वी के मोहरे के पीछे के 4 कदमों के दायरे से बाहर रहने को प्राथमिकता दें।',
+    ],
+    nl: [
+      'Gooi elke beurt 4 vierzijdige dobbelstenen (waarden van 0 tot 4) en verplaats één steen dat aantal stappen vooruit; een steen die nog buiten het bord staat, komt direct binnen op de tegel van dat aantal stappen. Wie het eerst alle 7 stenen uitspeelt, wint.',
+      'Land je op een steen van de tegenstander, dan wordt die teruggezet buiten het bord; stenen op rozetten (stap 1, 7 en 11) zijn veilig en kunnen niet geslagen worden, en wie op een rozet landt, mag nog eens gooien. Een steen kun je pas uitspelen door precies op stap 15 te komen.',
+      'Stenen mogen niet op dezelfde tegel staan; heb je geen geldige zet (of gooi je 0), dan sla je je beurt over. De hint raadt de beste zet voor je worp aan; bij twijfel zet je liever op een rozet of blijf je buiten de 4 stappen achter een steen van de tegenstander.',
+    ],
+    pl: [
+      'W swojej turze rzuć 4 kośćmi-piramidkami (wyniki od 0 do 4) i przesuń jeden pionek o tyle kroków; pionek poza planszą wchodzi od razu na pole o numerze wyniku. Kto pierwszy wyprowadzi wszystkie 7 pionków, wygrywa.',
+      'Trafienie na pionek przeciwnika odsyła go poza planszę; pionki na rozetach (kroki 1, 7 i 11) są bezpieczne i nie można ich zbić, a stanąwszy na rozecie, rzucasz jeszcze raz. Pionek opuszcza planszę tylko przy dokładnym trafieniu w krok 15.',
+      'Pionki nie mogą stać na jednym polu; gdy nie ma legalnego ruchu (lub wypadnie 0), tura zostaje pominięta. Podpowiedź proponuje najlepszy ruch przy bieżącym wyniku; w razie wątpliwości staraj się stanąć na rozecie albo omijaj 4 kroki za pionkiem przeciwnika.',
+    ],
+    uk: [
+      'У свій хід киньте 4 кості-пірамідки (значення від 0 до 4) і пересуньте одну фішку вперед на випадену кількість кроків; фішка поза дошкою входить одразу на клітинку з номером результату. Хто першим виведе всі 7 фішок, той переміг.',
+      'Якщо ви потрапили на фішку суперника, то збиваєте її з дошки; фішки на розетках (кроки 1, 7 і 11) у безпеці, їх не можна збити, а потрапивши на розетку, ви кидаєте ще раз. Фішка залишає дошку лише за точного потрапляння на крок 15.',
+      'Фішки не можуть стояти на одній клітинці; якщо законних ходів немає (або випав 0), хід пропускається. Підказка радить найкращий хід за поточного результату; якщо сумніваєтеся, прагніть стати на розетку або не потрапляти в 4 кроки позаду фішки суперника.',
+    ],
+    sv: [
+      'Slå varje tur 4 fyrsidiga tärningar (värden 0 till 4) och flytta en pjäs framåt lika många steg; en pjäs som står utanför brädet går in direkt på rutan för det antalet steg. Den som först får ut alla 7 pjäser vinner.',
+      'Landar du på en motståndares pjäs skickas den tillbaka utanför brädet; pjäser på rosetter (steg 1, 7 och 11) är skyddade och kan inte slås ut, och den som landar på en rosett får slå igen. En pjäs lämnar brädet bara om den går exakt till steg 15.',
+      'Pjäser får inte stå på samma ruta; har du inget giltigt drag (eller slår 0) hoppar du över turen. Ledtråden föreslår det bästa draget för ditt slag; om du är osäker är det bättre att landa på en rosett eller att undvika de 4 stegen bakom en motståndares pjäs.',
+    ],
+    da: [
+      'Slå hver tur 4 firesidede terninger (værdier 0 til 4) og flyt en brik det antal trin fremad, som slagets værdi viser; en brik uden for brættet går direkte ind på feltet for det antal trin. Den, der først får alle 7 brikker i mål, vinder.',
+      'Lander du på en af modstanderens brikker, sendes den tilbage uden for brættet; brikker på rosetter (trin 1, 7 og 11) er sikre og kan ikke slås ud, og den, der lander på en roset, må slå igen. En brik forlader kun brættet ved at ramme præcis trin 15.',
+      'Brikker må ikke stå på samme felt; har du ikke noget lovligt træk (eller slår 0), springer du turen over. Hintet foreslår det bedste træk til dit slag; er du i tvivl, så vælg hellere at lande på en roset eller undgå de 4 trin bag en af modstanderens brikker.',
+    ],
+    nb: [
+      'Kast hver tur 4 firesidige terninger (verdier 0 til 4) og flytt en brikke det antall trinn fremover som kastet viser; en brikke utenfor brettet går rett inn på feltet for det antall trinn. Den som først får alle 7 brikkene i mål, vinner.',
+      'Landing på en av motstanderens brikker sender den tilbake utenfor brettet; brikker på rosetter (trinn 1, 7 og 11) er sikre og kan ikke slås ut, og den som lander på en rosett, får kaste igjen. En brikke forlater brettet bare ved å treffe nøyaktig trinn 15.',
+      'Brikker kan ikke stå på samme felt; har du ingen lovlige trekk (eller kaster 0), hopper du over turen. Hintet foreslår det beste trekket for kastet; er du i tvil, er det bedre å lande på en rosett eller å unngå de 4 trinnene bak en motstanderbrikke.',
+    ],
+    ms: [
+      'Setiap giliran, lontar 4 dadu bertanda (nilai 0 hingga 4) dan gerakkan satu kepingan ke hadapan sebanyak itu langkah; kepingan yang masih di luar papan terus masuk ke petak mengikut nilai tersebut. Yang pertama mengeluarkan kesemua 7 kepingan menang.',
+      'Mendarat di atas kepingan lawan menghantarnya balik ke luar papan; kepingan di petak roset (langkah 1, 7 dan 11) selamat dan tidak boleh dimakan, dan mendarat di roset memberi lontaran tambahan. Kepingan hanya keluar dengan bergerak tepat ke langkah 15.',
+      'Kepingan tidak boleh bertindih di satu petak; jika tiada langkah sah (atau lontaran 0), giliran dilangkau. Petunjuk mencadangkan langkah terbaik untuk lontaran semasa; jika tidak pasti, utamakan mendarat di petak roset atau elakkan berada dalam lingkungan 4 langkah di belakang kepingan lawan.',
+    ],
+    el: [
+      'Σε κάθε σειρά ρίχνε 4 τετραεδρικά ζάρια (τιμές 0 έως 4) και κίνησε ένα πιόνι τόσα βήματα μπροστά· ένα πιόνι που είναι ακόμα εκτός ταμπλό μπαίνει απευθείας στο πλακίδιο αυτού του βήματος. Νικά όποιος βγάλει πρώτος και τα 7 πιόνια του.',
+      'Πέφτοντας πάνω σε πιόνι αντιπάλου το στέλνεις πίσω εκτός ταμπλό· τα πιόνια σε πλακίδια ροζέτας (βήματα 1, 7 και 11) είναι ασφαλή και δεν αιχμαλωτίζονται, ενώ η πτώση σε ροζέτα δίνει επιπλέον ρίψη. Ένα πιόνι βγαίνει από το ταμπλό μόνο φτάνοντας ακριβώς στο βήμα 15.',
+      'Τα πιόνια δεν στοιβάζονται στο ίδιο πλακίδιο· αν δεν υπάρχει νόμιμη κίνηση (ή η ρίψη είναι 0), η σειρά παραλείπεται. Η υπόδειξη προτείνει την καλύτερη κίνηση για τη ρίψη· αν δεν είσαι σίγουρος, προτίμησε να πέσεις σε ροζέτα ή να μείνεις έξω από τα 4 βήματα πίσω από πιόνι αντιπάλου.',
+    ],
+    fi: [
+      'Heitä vuorollasi 4 nelisivuista noppaa (arvot 0–4) ja siirrä yhtä nappulaa eteenpäin vastaava määrä askeleita; laudan ulkopuolella oleva nappula tulee suoraan laudalle heiton osoittamaan ruutuun. Ensimmäisenä kaikki 7 nappulaa maaliin saanut voittaa.',
+      'Vastustajan nappulan päälle laskeutuminen lähettää sen takaisin laudan ulkopuolelle; ruusukeruuduilla (askeleet 1, 7 ja 11) olevat nappulat ovat turvassa eikä niitä voi syödä, ja ruusukeruudulle laskeutuminen antaa heittää uudelleen. Nappula lähtee laudalta vain osuessaan täsmälleen askeleelle 15.',
+      'Nappulat eivät voi olla samassa ruudussa; jos laillisia siirtoja ei ole (tai heität 0), vuoro jää väliin. Vihje ehdottaa parasta siirtoa nykyiselle heitolle; jos olet epävarma, laskeudu mieluummin ruusukeruudulle tai pysy yli 4 askeleen päässä vastustajan nappulan takana.',
+    ],
+    cs: [
+      'Ve svém tahu hoďte 4 kostkami-pyramidkami (hodnoty od 0 do 4) a posuňte jednu figurku o tolik kroků; figurka mimo desku vstoupí přímo na políčko s číslem výsledku. Kdo první vynese všech 7 figurek, vyhrává.',
+      'Stoupením na soupeřovu figurku ji pošlete zpět mimo desku; figurky na růžicích (kroky 1, 7 a 11) jsou v bezpečí a nelze je vyhodit a stoupením na růžici získáte další hod. Figurka opustí desku jen přesným stoupením na krok 15.',
+      'Figurky se nemohou skládat na jedno políčko; bez legálního tahu (nebo při hodu 0) se tah přeskakuje. Nápověda doporučí nejlepší tah pro aktuální výsledek; když si nejste jisti, raději stoupněte na růžici nebo se vyhněte 4 krokům za soupeřovou figurkou.',
+    ],
+    ro: [
+      'În fiecare rând aruncă 4 zaruri tetraedrice (valori de la 0 la 4) și mută o piesă înainte cu atâția pași; o piesă aflată în afara tablei intră direct pe căsuța cu numărul rezultatului. Cine scoate primul toate cele 7 piese câștigă.',
+      'Dacă aterizezi pe o piesă a adversarului, o trimiți înapoi în afara tablei; piesele de pe rozete (pașii 1, 7 și 11) sunt în siguranță și nu pot fi capturate, iar aterizarea pe o rozetă îți dă dreptul la încă o aruncare. O piesă părăsește tabla doar ajungând exact la pasul 15.',
+      'Piesele nu se pot suprapune pe aceeași căsuță; dacă nu există mutări legale (sau se obține 0), rândul este sărit. Sugestia recomandă cea mai bună mutare pentru rezultatul curent; dacă nu ești sigur, preferă să ajungi pe o rozetă sau să eviți cei 4 pași din spatele unei piese a adversarului.',
+    ],
+    fil: [
+      'Sa bawat turno, maghagis ng 4 na dado na may tandang gilid (halaga 0 hanggang 4) at igalaw ang isang piyesa nang ganoon karaming hakbang; ang piyesang wala pa sa board ay pumapasok nang diretso sa kuwadro ng halagang iyon. Ang unang makapaglabas ng lahat ng 7 piyesa ay panalo.',
+      'Ang pagtapat sa piyesa ng kalaban ay nagbabalik dito sa labas ng board; ligtas ang mga piyesa sa mga kuwadro ng roseta (mga hakbang 1, 7 at 11) at hindi mabibihag ang mga ito, at ang pagtapat sa roseta ay nagbibigay ng dagdag na hagis. Ang piyesa ay lumalabas sa board lamang sa pagtapat nang eksakto sa hakbang 15.',
+      'Hindi maaaring magpatong ang mga piyesa sa iisang kuwadro; kung walang legal na galaw (o hagis na 0), laktawan ang turno. Ang pahiwatig ay nagmumungkahi ng pinakamagandang galaw para sa kasalukuyang hagis; kung hindi sigurado, mas mainam na tumapat sa roseta o lumayo sa loob ng 4 na hakbang sa likod ng piyesa ng kalaban.',
+    ],
+    fa: [
+      'در هر نوبت 4 تاس علامت‌دار بینداز (نتیجه از 0 تا 4 است) و یک مهره را به همان تعداد گام جلو ببر؛ مهره‌ای که بیرون صفحه است مستقیم روی خانهٔ همان گام وارد می‌شود. هر که اول همهٔ 7 مهره‌اش را خارج کند برنده است.',
+      'فرود روی مهرهٔ حریف آن را به بیرون صفحه برمی‌گرداند؛ مهره‌های روی خانهٔ گل‌دار (گام‌های 1، 7 و 11) امن‌اند و نمی‌توان آن‌ها را گرفت، و فرود روی خانهٔ گل‌دار یک تاس اضافه می‌دهد. مهره فقط با رسیدن دقیق به گام 15 از صفحه خارج می‌شود.',
+      'مهره‌ها نمی‌توانند روی یک خانه جمع شوند؛ اگر حرکت قانونی وجود نداشته باشد (یا تاس 0 بیاید) نوبت رد می‌شود. راهنما بهترین حرکت را برای تاس فعلی پیشنهاد می‌دهد؛ اگر مطمئن نیستید، فرود روی خانهٔ گل‌دار یا ماندن بیرون از 4 گام پشت مهرهٔ حریف را ترجیح دهید.',
+    ],
+    ur: [
+      'ہر باری 4 نشان زدہ پانسے پھینکیں (نتیجہ 0 سے 4 تک)، اور ایک مہرے کو اتنے ہی قدم آگے بڑھائیں؛ بورڈ سے باہر والا مہرہ نتیجے کے مطابق سیدھا داخل ہوتا ہے۔ جو پہلے اپنے تمام 7 مہرے باہر نکال دے وہ جیتتا ہے۔',
+      'حریف کے مہرے پر اترنے سے وہ واپس بورڈ سے باہر چلا جاتا ہے؛ گل دار خانے (قدم 1، 7 اور 11) محفوظ ہیں اور وہاں مہرہ مارا نہیں جا سکتا، اور گل دار خانے پر اترنے سے ایک اضافی پانسہ ملتا ہے۔ مہرہ صرف ٹھیک قدم 15 پر پہنچ کر ہی بورڈ سے باہر نکلتا ہے۔',
+      'مہرے ایک ہی خانے پر جمع نہیں ہو سکتے؛ کوئی جائز حرکت نہ ہو (یا 0 آئے) تو باری چھوڑ دی جاتی ہے۔ اشارہ موجودہ پانسے کے لیے بہترین حرکت تجویز کرتا ہے؛ اگر یقین نہ ہو تو گل دار خانے پر اترنے یا حریف کے مہرے کے پیچھے 4 قدم کے اندر رہنے سے بچنے کو ترجیح دیں۔',
+    ],
+    he: [
+      'בכל תור הטל 4 קוביות מסומנות (התוצאה מ-0 עד 4) וקדם אבן אחת באותו מספר צעדים; אבן שנמצאת מחוץ ללוח נכנסת ישירות לפי התוצאה. הראשון שמוציא את כל 7 אבניו מנצח.',
+      'נחיתה על אבן של היריב מחזירה אותה מחוץ ללוח; אבנים על משבצת ורד (צעדים 1, 7 ו-11) בטוחות ואי אפשר לאכול אותן, ונחיתה על ורד מזכה בהטלה נוספת. אבן יוצאת מהלוח רק בהגיעה בדיוק לצעד 15.',
+      'אבנים אינן יכולות להיערם על אותה משבצת; אם אין מהלך חוקי (או שהתוצאה 0) התור מדולג. הרמז מציע את המהלך הטוב ביותר לתוצאה הנוכחית; כשמתלבטים, העדיפו לנחות על ורד או להישאר מחוץ ל-4 הצעדים שמאחורי אבן היריב.',
+    ],
+    mr: [
+      'प्रत्येक वळणाला 4 चिन्हांकित फासे टाका (मूल्ये 0 ते 4) आणि एक गोटी तितकीच पावले पुढे सरकवा; अजून बोर्डाबाहेर असलेली गोटी त्या पावलाच्या खान्यावर थेट प्रवेश करते. आधी सर्व 7 गोट्या बाहेर काढणारा जिंकतो.',
+      'विरोधकाच्या गोटीवर उतरल्यास ती बोर्डाबाहेर परत पाठवता येते; रोझेट खान्यांवरील (पाऊल 1, 7 आणि 11) गोट्या सुरक्षित असतात आणि त्या पकडता येत नाहीत, शिवाय रोझेटवर उतरल्यास पुन्हा एकदा फासे टाकता येतात. गोटी फक्त तंतोतंत पाऊल 15 वर गेल्यासच बोर्डाबाहेर निघते.',
+      'एका खान्यावर दोन गोट्या ठेवता येत नाहीत; वैध चाल नसेल (किंवा फास्यांत 0 आले) तर वळण वगळले जाते. संकेत सध्याच्या फेरीसाठी सर्वोत्तम चाल सुचवतो; शंका असल्यास रोझेटवर उतरणे किंवा विरोधकाच्या गोटीच्या मागील 4 पावलांच्या आत न राहणे पसंत करा.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

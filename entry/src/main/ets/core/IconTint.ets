@@ -458,6 +458,7 @@ export class IconTint {
     case 'shobu': return '#CDAD8C';
     case 'tchoukaillon': return '#E6CCAC';
     case 'cantstop': return '#DDC4A3';
+    case 'ur': return '#DDC7AD';
       default: return IconTint.FALLBACK;
     }
   }

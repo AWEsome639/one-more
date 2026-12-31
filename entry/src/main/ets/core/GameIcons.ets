@@ -446,7 +446,7 @@ export class GameIcons {
       case 'surakarta': return $r('app.media.gico_surakarta');
       case 'dara': return $r('app.media.gico_dara');
       case 'dobutsu_shogi': return $r('app.media.gico_dobutsu_shogi');
-      case 'fanorona': return $r('app.media.gico_fanorona'); case 'onitama': return $r('app.media.gico_onitama'); case 'cribbage': return $r('app.media.gico_cribbage'); case 'lines_of_action': return $r('app.media.gico_lines_of_action'); case 'light_trails': return $r('app.media.gico_light_trails'); case 'shobu': return $r('app.media.gico_shobu'); case 'tchoukaillon': return $r('app.media.gico_tchoukaillon'); case 'cantstop': return $r('app.media.gico_cantstop');
+      case 'fanorona': return $r('app.media.gico_fanorona'); case 'onitama': return $r('app.media.gico_onitama'); case 'cribbage': return $r('app.media.gico_cribbage'); case 'lines_of_action': return $r('app.media.gico_lines_of_action'); case 'light_trails': return $r('app.media.gico_light_trails'); case 'shobu': return $r('app.media.gico_shobu'); case 'tchoukaillon': return $r('app.media.gico_tchoukaillon'); case 'cantstop': return $r('app.media.gico_cantstop'); case 'ur': return $r('app.media.gico_ur');
       default: return undefined;
     }
   }

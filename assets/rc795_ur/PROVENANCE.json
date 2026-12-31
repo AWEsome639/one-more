@@ -1,0 +1,79 @@
+{
+ "round": 82,
+ "rc": "RC795",
+ "game": "#450 乌尔王棋 Royal Game of Ur",
+ "icon": {
+  "file": "gico_ur.png",
+  "bytes": 141170,
+  "sha256": "0fafc0cf484c5d304e639d562f611f30d342f60f5a5a3838fac268cf21e24cd4",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#DDC7AD",
+  "tint_method": "72 angles x radii 0.40/0.44/0.47 on the 256 RGBA icon (alpha>180), n=216"
+ },
+ "source": {
+  "raw": "out/art_rc795_icon/jobs/ur_icon_c/ur_icon_c.png",
+  "raw_bytes": 2686214,
+  "raw_sha256": "2108e5573a8ca700a67a5b7d6ed9fe4b2f487874833e0ff5cb6f26ff65a831dd",
+  "src_1024": "assets/rc795_ur/icon_src_1024.png",
+  "src_bytes": 1838516,
+  "src_sha256": "b68020995a824d4a2e1b210346ab9fea03edd6b5f95adf3ff7af34b2b2de451c",
+  "mask": "rounded_rectangle radius 224 on 1024 then LANCZOS to 256"
+ },
+ "candidates": [
+  {
+   "id": "ur_icon",
+   "file": "out/art_rc795_icon/jobs/ur_icon/ur_icon.png",
+   "bytes": 2556694,
+   "sha256": "4e273b83ab206010d079562e8081c43f6e988126d03e39183756ab127ae68f80",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": false,
+   "verdict": "not selected: elevated three-quarter view, warm parchment background with golden light and visible watercolor paper grain. Rectangular wooden board with a pale carved rim and ornamental chevron/zigzag rim carvings (no text); top inlaid with a dense mosaic of small cream-shell and lapis-blue square tiles (many small tiles, a busy mosaic rather than the classic wing-and-bridge layout) with about eight golden rosette medallions; five dark walnut pawn-shaped pieces, five ivory pawn-shaped pieces and one squat ivory dome stand on the board; four ivory tetrahedral dice with red-painted tips and red/white corner markings lie in a small cluster at bottom right in front of the board. No text, numbers, letters, watermark or logo. Not selected because the board reads as a busy tiled table (the small squares blur together at 256px), the pieces look like generic chess pawns, the dice are small and tucked into a corner, and the board's cast shadow is clipped at the right canvas edge at mid-height (49 content pixels within 4px of the border)."
+  },
+  {
+   "id": "ur_icon_b",
+   "file": "out/art_rc795_icon/jobs/ur_icon_b/ur_icon_b.png",
+   "bytes": 2739621,
+   "sha256": "611408c4637d6542423193f5c2d36c8e3a9e5baf36545c22249e59acec061dad",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": false,
+   "verdict": "not selected (runner-up): slightly tilted top-down view, warm parchment with soft golden washes. Centered rectangular board with a pale wooden rim carved with ornamental zigzag/chevron and dash bands (geometric only, no text); top has an outer border band of small blue/white tiles and an inner checkerboard field of larger cream-shell and lapis-blue squares with a horizontal seam across the middle, decorated with nine golden rosette medallions. On the board: three dark walnut pawns, two ivory pawns, three dark-brown discs and two ivory discs; in the bottom-right foreground four ivory tetrahedral dice with red-painted tips, a red corner accent and small brown pips (dots only, no numerals). No text, numbers, letters, watermark or logo. Not selected because at 256px the dice are smaller and the face pips add visual noise, the inner field reads as a loose multi-row grid without a clear central bridge, and the board's cast shadow is clipped at the right canvas edge around y=528-544 (106 content pixels within 4px of the border)."
+  },
+  {
+   "id": "ur_icon_c",
+   "file": "out/art_rc795_icon/jobs/ur_icon_c/ur_icon_c.png",
+   "bytes": 2686214,
+   "sha256": "2108e5573a8ca700a67a5b7d6ed9fe4b2f487874833e0ff5cb6f26ff65a831dd",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": true,
+   "verdict": "selected: low three-quarter front view, board tilted diagonally with a soft golden sun glow at upper left and visible watercolor paper grain. Rectangular wooden board with a pale rim carved with geometric chevron/triangle ornaments (no text); top inlaid with a regular mosaic of deep lapis lazuli blue and cream-white shell squares (outer perimeter row of lapis tiles plus inner rows of squares), decorated with eight golden rosette flower medallions, two white eight-pointed star inlays and a couple of tiny dot-inlaid tiles. Pieces: two dark walnut pawns and one ivory pawn standing on the board, two dark-brown domes and one ivory dome on squares, and two flat discs resting on the parchment beside the board (one dark at bottom-left, one ivory at right). Four ivory tetrahedral dice with red-painted tips and small red corner accents lie in the foreground, two at bottom-left and two at bottom-right: the largest and clearest dice of the three candidates. No text, numbers, letters, cuneiform, watermark, logo or signature. Top/left/bottom edges are clean parchment and no content enters the rounded-corner cut zones (0 content pixels in cut zones); only the board's cast shadow runs off the right canvas edge around y=400-430 (87 content pixels within 4px of the border, all outside the corner cut zones). At 256px the lapis blue, golden rosettes, red-tipped ivory dice and dark/ivory pieces all stay crisp and readable."
+  }
+ ],
+ "generator": "Doubao CLI image generation (doubao-cli run.cjs, --permission-mode always_allow), 1024x1024 RGBA PNG; 3 English-prompt candidates via out/art_rc795_icon/pool.cjs + jobs.json (ur_icon, ur_icon_b, ur_icon_c), all 3 finished on attempt 1; selected ur_icon_c after visual review of full frames plus zoom crops (out/art_rc795_icon/inspect/: board, dice, rim, right edge, 256px rounded previews) and content-bbox/edge analysis (out/art_rc795_icon/inspect_bbox.py); prompts for all three jobs in out/art_rc795_icon/jobs.json",
+ "prompt": "Original mobile app game icon, square full-bleed watercolor picture-book illustration on warm parchment cream paper background (about #E8D3B4) with soft golden light and visible watercolor paper grain. Centered composition with generous clean margins; corners plain warm parchment only. Low three-quarter view from the front, board gently angled toward the viewer. Subject: an ancient Mesopotamian Royal Game of Ur board: a rectangular wooden board with a carved pale wooden rim, its top inlaid with a mosaic of small square tiles in cream-white shell and deep lapis lazuli blue, arranged in two long rows of squares plus a narrower central bridge row of squares connecting the two halves, with several golden rosette flower medallions inlaid on the squares, with a few squares showing a small star or dot pattern like shell inlay. a few small carved wooden game pieces in two colours (some dark walnut-brown, some ivory-cream, shaped like tiny cones and domed discs) standing on the squares of the board, a couple of pieces standing on the board and a couple resting on the parchment beside the rim. In the foreground lie four ivory-coloured tetrahedral dice shaped like little triangular pyramids, each with pointed tips painted red and white, two on the left and two on the right. Hand-painted children's book style, soft washes, gentle pigment blooms, warm and cozy, crisp readable shapes even at small size. Absolutely no text, no numbers, no letters, no words, no digits, no cuneiform, no inscriptions, no watermark, no logo, no signature, no UI, no third-party IP and no existing commercial board game product or logo. Save the finished 1024x1024 PNG in the current working directory with the exact filename ur_icon_c.png.",
+ "review": "selected: low three-quarter front view, board tilted diagonally with a soft golden sun glow at upper left and visible watercolor paper grain. Rectangular wooden board with a pale rim carved with geometric chevron/triangle ornaments (no text); top inlaid with a regular mosaic of deep lapis lazuli blue and cream-white shell squares (outer perimeter row of lapis tiles plus inner rows of squares), decorated with eight golden rosette flower medallions, two white eight-pointed star inlays and a couple of tiny dot-inlaid tiles. Pieces: two dark walnut pawns and one ivory pawn standing on the board, two dark-brown domes and one ivory dome on squares, and two flat discs resting on the parchment beside the board (one dark at bottom-left, one ivory at right). Four ivory tetrahedral dice with red-painted tips and small red corner accents lie in the foreground, two at bottom-left and two at bottom-right: the largest and clearest dice of the three candidates. No text, numbers, letters, cuneiform, watermark, logo or signature. Top/left/bottom edges are clean parchment and no content enters the rounded-corner cut zones (0 content pixels in cut zones); only the board's cast shadow runs off the right canvas edge around y=400-430 (87 content pixels within 4px of the border, all outside the corner cut zones). At 256px the lapis blue, golden rosettes, red-tipped ivory dice and dark/ivory pieces all stay crisp and readable.",
+ "recipe": [
+  "1. Copy out/art_rc794_icon/pool.cjs to out/art_rc795_icon/pool.cjs (base path changed to art_rc795_icon only) and write out/art_rc795_icon/jobs.json with 3 English-prompt candidate jobs (ur_icon, ur_icon_b, ur_icon_c).",
+  "2. Run node pool.cjs 3 -> each job writes jobs/<id>/<id>.png (1024x1024 RGBA PNG). All 3 candidates done on attempt 1 (ur_icon.png 2556694 B, ur_icon_b.png 2739621 B, ur_icon_c.png 2686214 B).",
+  "3. read_image inspected every full frame plus zoom crops and 256px rounded previews: picked jobs/ur_icon_c/ur_icon_c.png (clearest and largest four red-tipped ivory tetrahedral dice, deepest lapis lazuli blue squares, 8 golden rosette medallions + 2 star inlays, clean parchment margins, no text/watermark).",
+  "4. python out/art_rc795_icon/make_icon.py: open raw RGBA (1024x1024), rounded_rectangle mask radius 224 on 1024 (corners transparent), save assets/rc795_ur/icon_src_1024.png (PNG optimize=True), copy raw to assets/rc795_ur/icon_raw_1024.png, LANCZOS resize to 256 RGBA, save entry/src/main/resources/base/media/gico_ur.png (PNG optimize=True).",
+  "5. Sample tint: 72 angles x radii 0.40/0.44/0.47 on the 256 icon (alpha>180) -> #DDC7AD (n=216); write out/art_rc795_icon/tint.txt.",
+  "6. read_image final 256x256 gico_ur.png and rounded 1024 icon_src_1024.png: rounded transparent corners (alpha 0), board rosettes/lapis squares/four tetrahedral dice/pieces still readable; record bytes/sha256 in assets/rc795_ur/PROVENANCE.json and verify with out/art_rc795_icon/verify.py."
+ ],
+ "note": "icon generated for RC795 (#450 Royal Game of Ur); hand-drawn watercolor picture-book style on warm parchment, consistent with One More collection. Known prompt-vs-output deltas (selected ur_icon_c): (1) the board is a regular inlaid mosaic (outer lapis border row + inner rows of shell/lapis squares with 8 rosettes and 2 star inlays) - the authentic 20-square two-wings-plus-central-bridge layout is only loosely suggested by the middle rows of the grid, not literally drawn; (2) the prompt asked for pointed tips painted red and white: the dice carry red-painted tips and small red corner accents on ivory-white bodies, without separate white dots (the runner-up ur_icon_b additionally had small brown pips on the dice faces); (3) 'a few small game pieces' came out as 8 pieces total (two dark pawns, one ivory pawn, two dark domes and one ivory dome on the board; one dark disc and one ivory disc on the parchment beside the board); (4) the board's cast shadow runs off the right canvas edge around y=400-430 (outside the rounded-corner cut zones, so the mask clips no artwork); (5) the carved rim ornaments are purely geometric chevrons/triangles - no letters, numbers or cuneiform anywhere."
+}
