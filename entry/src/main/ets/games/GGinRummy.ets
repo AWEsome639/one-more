@@ -951,7 +951,7 @@ export struct GGinRummy {
     this.testing = true;
     const t0: number = Date.now();
     // t1 牌编码/标签/牌值
-    const t1: boolean = grLabel(0) === '♣A' && grLabel(12) === '♣K' && grLabel(37) === '♥Q' && grLabel(39) === '♠A' && grLabel(51) === '♠K' && grVal(0) === 1 && grVal(9) === 9 && grVal(10) === 10 && grVal(12) === 10 && grSuit(22) === 1 && grRank(22) === 10 && grIsRed(13) && !grIsRed(0);
+    const t1: boolean = grLabel(0) === '♣A' && grLabel(12) === '♣K' && grLabel(37) === '♥Q' && grLabel(39) === '♠A' && grLabel(51) === '♠K' && grVal(0) === 1 && grVal(8) === 9 && grVal(9) === 10 && grVal(10) === 10 && grVal(12) === 10 && grSuit(22) === 1 && grRank(22) === 10 && grIsRed(13) && !grIsRed(0);
     // t2 最佳分组：顺子 ♣5-6-7 + 刻子 K，余牌 ♠2 ♠9 = 11
     const e2: GrEval = grEvalHand([4, 5, 6, 25, 38, 51, 40, 47]);
     const t2: boolean = e2.melds.length === 2 && e2.dead === 11 && e2.deadCards.length === 2 && e2.deadCards[0] === 40 && e2.deadCards[1] === 47 && e2.melds[0].kind === 2 && e2.melds[1].kind === 1;
@@ -982,10 +982,21 @@ export struct GGinRummy {
     const r7d: GrRoundEnd = grKnockResolve([0, 1, 2, 17, 18, 19, 20, 21, 34, 47, 51], 51, [7, 8, 9, 25, 27, 38, 40, 43, 44, 50], 0, 0, 0);
     const r7e: GrRoundEnd = grKnockResolve([4, 5, 6, 15, 25, 27, 37, 38, 39, 42, 51], 37, [2, 12, 19, 22, 28, 33, 35, 43, 47, 48], 0, 95, 0);
     const t7: boolean = r7a.kind === 1 && r7a.addYou === 25 && r7a.addAi === 0 && r7a.knockerDead === 10 && r7a.defenderDead === 35 && r7a.laid.length === 1 && r7b.kind === 1 && r7b.addYou === 8 && r7b.addAi === 0 && r7b.laid.length === 3 && r7c.kind === 3 && r7c.addYou === 0 && r7c.addAi === 34 && r7d.kind === 2 && r7d.addYou === 70 && r7d.addAi === 0 && r7e.newYou === 120 && r7e.winner === 0;
-    // t8 整场 AI 自对弈
-    const s8a: GrSimResult = grPlayAiGame(12345, 1, 1);
-    const s8b: GrSimResult = grPlayAiGame(12345, 2, 1);
-    let t8: boolean = s8a.winner === 0 && s8a.rounds === 13 && s8a.you === 126 && s8a.ai === 68 && s8b.winner === 0 && s8b.rounds === 13 && s8b.you === 106 && s8b.ai === 91;
+    // t8 AI 单步决策（轻量：不做整局模拟，避免 UI 线程被长计算阻塞）
+    const stA: GrState = { hands: [[], [4, 5, 6, 15, 25, 27, 37, 38, 39, 42, 51]], stock: [0], discard: [], turn: 1, phase: 1, round: 0, starter: 0, scoreYou: 0, scoreAi: 0, winner: -1, lastKind: -1 };
+    const a8n: GrAct = grAiAct(stA, 1, 1);
+    const a8h: GrAct = grAiAct(stA, 2, 1);
+    const a8e: GrAct = grAiAct(stA, 0, 1);
+    const stB: GrState = { hands: [[], [1, 4, 5, 13, 21, 22, 29, 37, 41, 43, 44]], stock: [0], discard: [], turn: 1, phase: 1, round: 0, starter: 0, scoreYou: 0, scoreAi: 0, winner: -1, lastKind: -1 };
+    const b8n: GrAct = grAiAct(stB, 1, 1);
+    const b8h: GrAct = grAiAct(stB, 2, 1);
+    const stC: GrState = { hands: [[], [4, 5, 6, 15, 25, 27, 38, 41, 42, 51]], stock: [0], discard: [3], turn: 1, phase: 0, round: 0, starter: 0, scoreYou: 0, scoreAi: 0, winner: -1, lastKind: -1 };
+    const c8n: number = grAiDrawChoice(stC, 1, 1);
+    const c8h: number = grAiDrawChoice(stC, 2, 1);
+    const stD: GrState = { hands: [[], [4, 5, 6, 25, 38, 51, 27, 15, 39, 42]], stock: [0], discard: [37], turn: 1, phase: 0, round: 0, starter: 0, scoreYou: 0, scoreAi: 0, winner: -1, lastKind: -1 };
+    const d8n: number = grAiDrawChoice(stD, 1, 1);
+    const d8h: number = grAiDrawChoice(stD, 2, 1);
+    let t8: boolean = a8n.knock === true && a8n.discard === 37 && a8h.knock === true && a8h.discard === 37 && a8e.knock === true && a8e.discard === 37 && b8n.knock === false && b8n.discard === 22 && b8h.knock === false && b8h.discard === 37 && c8n === 1 && c8h === 1 && d8n === 0 && d8h === 1;
     const ok: boolean = t1 && t2 && t3 && t4 && t5 && t6 && t7 && t8;
     console.info('GINTEST self=' + (ok ? 'PASS' : 'FAIL') + ' t1=' + String(t1) + ' t2=' + String(t2) + ' t3=' + String(t3) + ' t4=' + String(t4) + ' t5=' + String(t5) + ' t6=' + String(t6) + ' t7=' + String(t7) + ' t8=' + String(t8) + ' ms=' + String(Date.now() - t0));
     this.testing = false;
