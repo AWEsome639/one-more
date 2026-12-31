@@ -1,0 +1,79 @@
+{
+ "round": 83,
+ "rc": "RC796",
+ "game": "#451 金字塔接龙 Pyramid Solitaire",
+ "icon": {
+  "file": "gico_pyramid.png",
+  "bytes": 133456,
+  "sha256": "f6f13b2873fddb3a250ef88933541ea3c66883d03fd1531ad62f9ae5a4d1eee2",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#DCC2A0",
+  "tint_method": "72 angles x radii 0.40/0.44/0.47 on the 256 RGBA icon (alpha>180), n=216"
+ },
+ "source": {
+  "raw": "out/art_rc796_icon/jobs/py_icon_c/py_icon_c.png",
+  "raw_bytes": 2677264,
+  "raw_sha256": "35cd56043a056df4e962236cf6767a3caec94e85411858c98694bf6e3df10217",
+  "src_1024": "assets/rc796_pyramid/icon_src_1024.png",
+  "src_bytes": 1852244,
+  "src_sha256": "05b31c73d22dda1a3f5f4ac9c1c5c6218fc7441e9df92386c25f8891085c01ef",
+  "mask": "rounded_rectangle radius 224 on 1024 then LANCZOS to 256"
+ },
+ "candidates": [
+  {
+   "id": "py_icon",
+   "file": "out/art_rc796_icon/jobs/py_icon/py_icon.png",
+   "bytes": 2567113,
+   "sha256": "436f28052d2364dab18c06515350d700c7812c85f2510109048a20df1e7c81b9",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": false,
+   "verdict": "not selected (runner-up): front view, very clean and symmetrical, warm parchment with soft golden cloud blooms and gold-dusted curls, generous margins L138/T128/R79/B88, 0 content px within 4px of the border or in rounded-corner cut zones. Exactly 28 blank ivory cards in 7 rows (1-7), each with a gold ornamental border with corner scrolls and a golden rose (rose-gold) medallion in the center; bottom fan of only 4 face-down cards with marbled indigo/wine backs and a gold diamond lattice (prompt asked for five); glow is a soft golden cloud bloom rather than a distinct halo. No text/letters/numbers/watermark. Not selected because the fan is smaller (4 cards), the fan backs mix indigo/wine within each card rather than reading as clear deep-blue/wine-red deck backs, and the lower contrast between cream cards and parchment makes it slightly less punchy than py_icon_c at tiny icon sizes."
+  },
+  {
+   "id": "py_icon_b",
+   "file": "out/art_rc796_icon/jobs/py_icon_b/py_icon_b.png",
+   "bytes": 2605181,
+   "sha256": "853e789c527f06c7c568429439cff69021e8ab4524361dd4a940e2016ae1e4b4",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": false,
+   "verdict": "not selected: slightly elevated three-quarter view, cards built up as 3D tent/A-frame 'house of cards' tiers with visible side faces and cast shadows rather than a flat overlapping solitaire tableau; the row/card count does not read cleanly as 28 cards in 7 rows. Cream card fronts with rose-pink scrollwork borders and a golden four-petal motif in the center; bottom fan of six face-down cards (wine-red with gold arabesque, two navy with gold lattice). Warm golden-brown washes with leaves; left wash reaches x=6 and right content x=1021 (margins L6/T103/R2/B77, 1 content px within 4px of border, 0 in rounded cut zones). No text/letters/numbers/watermark. Not selected because the card-house perspective hides the 7-row pyramid structure and the composition has the tightest side margins."
+  },
+  {
+   "id": "py_icon_c",
+   "file": "out/art_rc796_icon/jobs/py_icon_c/py_icon_c.png",
+   "bytes": 2677264,
+   "sha256": "35cd56043a056df4e962236cf6767a3caec94e85411858c98694bf6e3df10217",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": true,
+   "verdict": "selected: straight-on crisp front view, warm parchment cream background (#E8D3B4 family) with soft watercolor washes and paper grain, a golden sunburst halo radiating from behind the top card. Exactly 28 ivory-cream cards stacked in 7 rows (1 at the apex, then 2, 3, 4, 5, 6 and 7 in the bottom row), each card face blank cream with a thin golden filigree border, golden corner scrolls and a rose-pink five-petal flower medallion framed in gold at the center - no pips, no letters, no numbers, no corner indices. In the foreground a neat fan of five face-down cards with alternating deep navy-blue and wine-red (burgundy) backs, each decorated with a fine golden diamond lattice and a golden floral rosette medallion. Small content margins: left wash reaches x=3 (soft background wash only, no object clipped), top margin 156, right 22, bottom 62; 0 content pixels inside the rounded-corner cut zones and 1 content pixel within 4px of the canvas border. No text, letters, numbers, watermark, logo, signature or third-party IP. At 256/128/48px the triangular pyramid silhouette, the gold-pink card ornaments and the vivid navy/wine fan remain the most readable of the three."
+  }
+ ],
+ "generator": "Doubao CLI image generation (doubao-cli run.cjs, --permission-mode always_allow), 1024x1024 RGBA PNG; 3 English-prompt candidates via out/art_rc796_icon/pool.cjs + jobs.json (py_icon, py_icon_b, py_icon_c), all 3 finished on attempt 1; selected py_icon_c after visual review of full frames plus zoom crops (out/art_rc796_icon/inspect/: pyramid, cards, fan, left/right edge, corners, top, bottom, 256px rounded previews on gray, 128px and 48px legibility previews) and content-bbox/edge analysis (out/art_rc796_icon/inspect_bbox.py); prompts for all three jobs in out/art_rc796_icon/jobs.json",
+ "prompt": "Original mobile app game icon, square full-bleed watercolor picture-book illustration on warm parchment cream paper background (about #E8D3B4) with soft golden light and visible watercolor paper grain. Centered composition with generous clean margins; corners plain warm parchment only. Straight-on crisp front view, bold and iconic. Subject: a pyramid solitaire card pyramid built from exactly 28 small ivory-cream playing cards stacked in 7 rows: one card at the apex, two cards in the second row, three in the third, and so on down to seven cards in the bottom row, each upper row overlapping the row below like tiles on a roof. Every card face is blank ivory-cream with a fine golden ornamental frame and a small rose-gold floral medallion in the center. In the foreground at the bottom, a tidy fan of five face-down cards spreads in an arc, showing deep navy-blue and wine-red backs decorated with a fine golden geometric lattice and a small golden rosette. A soft warm golden glow shines from behind the apex card, like a sunrise halo. Hand-painted children's book style, soft washes, gentle pigment blooms, warm and cozy, crisp readable triangular silhouette even at small size. Absolutely no text, no numbers, no letters, no words, no digits, no pips, no card ranks, no corner indices, no watermark, no logo, no signature, no UI, no third-party IP and no existing commercial card game product or logo. Save the finished 1024x1024 PNG in the current working directory with the exact filename py_icon_c.png.",
+ "review": "selected: straight-on crisp front view, warm parchment cream background (#E8D3B4 family) with soft watercolor washes and paper grain, a golden sunburst halo radiating from behind the top card. Exactly 28 ivory-cream cards stacked in 7 rows (1 at the apex, then 2, 3, 4, 5, 6 and 7 in the bottom row), each card face blank cream with a thin golden filigree border, golden corner scrolls and a rose-pink five-petal flower medallion framed in gold at the center - no pips, no letters, no numbers, no corner indices. In the foreground a neat fan of five face-down cards with alternating deep navy-blue and wine-red (burgundy) backs, each decorated with a fine golden diamond lattice and a golden floral rosette medallion. Small content margins: left wash reaches x=3 (soft background wash only, no object clipped), top margin 156, right 22, bottom 62; 0 content pixels inside the rounded-corner cut zones and 1 content pixel within 4px of the canvas border. No text, letters, numbers, watermark, logo, signature or third-party IP. At 256/128/48px the triangular pyramid silhouette, the gold-pink card ornaments and the vivid navy/wine fan remain the most readable of the three.",
+ "recipe": [
+  "1. Copy out/art_rc795_icon/pool.cjs to out/art_rc796_icon/pool.cjs (base path changed to art_rc796_icon only) and write out/art_rc796_icon/jobs.json with 3 English-prompt candidate jobs (py_icon, py_icon_b, py_icon_c).",
+  "2. Run node pool.cjs 3 -> each job writes jobs/<id>/<id>.png (1024x1024 RGBA PNG). All 3 candidates done on attempt 1 (py_icon.png 2567113 B, py_icon_b.png 2605181 B, py_icon_c.png 2677264 B).",
+  "3. read_image inspected every full frame plus zoom crops (pyramid rows, card faces, face-down fan, left/right edges, four corners, top/bottom) and 256/128/48px rounded previews: picked jobs/py_icon_c/py_icon_c.png (exactly 28 cards in 7 rows with rose-pink + gold floral medallions, 5-card fan alternating deep navy/wine-red backs with gold lattice, clear golden sunburst halo, no text/watermark).",
+  "4. python out/art_rc796_icon/make_icon.py: open raw RGBA (1024x1024), rounded_rectangle mask radius 224 on 1024 (corners transparent), save assets/rc796_pyramid/icon_src_1024.png (PNG optimize=True), copy raw to assets/rc796_pyramid/icon_raw_1024.png, LANCZOS resize to 256 RGBA, save entry/src/main/resources/base/media/gico_pyramid.png (PNG optimize=True).",
+  "5. Sample tint: 72 angles x radii 0.40/0.44/0.47 on the 256 icon (alpha>180) -> #DCC2A0 (n=216); write out/art_rc796_icon/tint.txt.",
+  "6. read_image final 256x256 gico_pyramid.png and rounded 1024 icon_src_1024.png: rounded transparent corners (alpha 0), 7-row pyramid, rose-gold card ornaments, navy/wine face-down fan and golden halo still readable; record bytes/sha256 in assets/rc796_pyramid/PROVENANCE.json and verify with out/art_rc796_icon/verify.py."
+ ],
+ "note": "icon generated for RC796 (#451 Pyramid Solitaire 金字塔接龙); hand-drawn watercolor picture-book style on warm parchment, consistent with One More collection. Known prompt-vs-output deltas (selected py_icon_c): (1) prompt asked for a 'neat fan of five face-down cards' - the output shows 5 face-down cards fanned in an arc (navy, wine-red, navy, wine-red, navy), matching; (2) prompt asked for a golden rosette on the card backs and a fine golden geometric lattice - the backs carry a golden diamond lattice with small fleur ornaments and a golden floral rosette medallion in the center; (3) the card-face medallions came out as rose-pink five-petal flowers with golden leaves and gold filigree frames (prompt said 'rose-gold floral medallion'), with blank cream faces and no pips/indices/letters/numbers; (4) the golden glow came out as a prominent sunburst halo behind the apex card rather than a subtle glow - still within 'soft golden light' and it strengthens small-size readability; (5) the warm watercolor wash on the left gently reaches the canvas edge (x=3..) and a cool grey-blue wash nears the right edge (x<=1001): background wash only, no artwork clipped by the rounded-corner mask (0 content pixels in cut zones); (6) all 28 cards counted: row1=1, row2=2, row3=3, row4=4, row5=5, row6=6, row7=7."
+}

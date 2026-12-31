@@ -61806,6 +61806,163 @@ export const HOW_TO: Record<string, HowTo> = {
       'एका खान्यावर दोन गोट्या ठेवता येत नाहीत; वैध चाल नसेल (किंवा फास्यांत 0 आले) तर वळण वगळले जाते. संकेत सध्याच्या फेरीसाठी सर्वोत्तम चाल सुचवतो; शंका असल्यास रोझेटवर उतरणे किंवा विरोधकाच्या गोटीच्या मागील 4 पावलांच्या आत न राहणे पसंत करा.',
     ],
   },
+  'pyramid': {
+    zh: [
+      '把 28 张牌摆成 7 行金字塔（上 1 张到下 7 张），其余 24 张作为牌堆；点两张点数之和为 13 的明牌拿走，K 可单独拿走。',
+      '只有下方紧邻的两张牌都已拿走时，上面的牌才翻开变成明牌；最底行 7 张始终可点。「翻牌」把牌堆顶翻到废牌堆，废牌堆顶牌可与金字塔明牌配对，牌堆翻完可循环重翻。',
+      '清空金字塔上的 28 张牌即胜。提示会指出可行配对或单独的 K；拿不准就撤销或重开，剩余牌数随时显示在顶部。',
+    ],
+    en: [
+      'Lay 28 cards in a 7-row pyramid (1 at the top up to 7 at the bottom) and keep the other 24 cards as the stock; tap two exposed cards whose ranks add up to 13 to remove them, and a King can go on its own.',
+      'A card becomes exposed only when both cards directly below it are gone; the 7 cards of the bottom row are always available. Draw moves the top stock card to the waste; the waste top can pair with an exposed pyramid card, and once the stock is empty the waste is recycled so you can keep drawing.',
+      'Clear all 28 pyramid cards to win. Hints point out a valid pair or a lone King; when unsure, undo or restart. The number of cards left is always shown at the top.',
+    ],
+    ja: [
+      '28枚のカードを7行のピラミッド（上1枚から下7枚）に並べ、残りの24枚を山札にします。表向きのカード二枚の数字の合計が13ならタップして取り除けます。Kは単独で取り除けます。',
+      'カードは、真下にある二枚のカードがどちらも取り除かれて初めて表向きになります。最下段の7枚は常に表向きで、いつでもタップできます。「ドロー」で山札の一番上を捨て札に移します。捨て札の一番上はピラミッドの表向きのカードとペアにできます。山札がなくなったら捨て札を再利用して、何度でも引き続けられます。',
+      'ピラミッドの28枚をすべて取り除けば勝利です。ヒントは有効なペアか単独のKを教えてくれます。迷ったら一手戻すか、やり直してください。残りの枚数は常に上部に表示されます。',
+    ],
+    ko: [
+      '카드 28장을 7줄 피라미드(위 1장부터 아래 7장까지)로 놓고, 나머지 24장은 카드 더미로 둡니다. 공개된 카드 두 장의 숫자 합이 13이면 눌러서 가져갈 수 있고, K는 단독으로 가져갈 수 있습니다.',
+      '카드는 바로 아래에 있는 두 장이 모두 없어져야 공개되며, 맨 아래 줄 7장은 항상 누를 수 있습니다. "뽑기"를 누르면 카드 더미 맨 위 카드가 버린 더미로 넘어갑니다. 버린 더미 맨 위 카드는 피라미드의 공개된 카드와 짝지을 수 있고, 카드 더미가 떨어지면 버린 더미를 다시 돌려 계속 뽑을 수 있습니다.',
+      '피라미드의 28장을 모두 가져가면 승리합니다. 힌트는 가능한 짝이나 단독 K를 알려 주며, 헷갈리면 한 수 되돌리거나 다시 시작하세요. 남은 카드 수는 항상 위쪽에 표시됩니다.',
+    ],
+    es: [
+      'Coloca 28 cartas en una pirámide de 7 filas (de 1 carta arriba a 7 abajo) y deja las otras 24 como mazo; toca dos cartas descubiertas cuyos valores sumen 13 para retirarlas, y un rey puede retirarse solo.',
+      'Una carta solo se descubre cuando se han retirado las dos cartas justo debajo de ella; las 7 cartas de la fila inferior siempre están disponibles. Al robar, la carta superior del mazo pasa al descarte; la carta superior del descarte puede emparejarse con una carta descubierta de la pirámide y, cuando se acaba el mazo, el descarte se recicla para seguir robando.',
+      'Retira las 28 cartas de la pirámide para ganar. Las pistas señalan una pareja válida o un rey suelto; si dudas, deshaz un movimiento o reinicia. El número de cartas restantes siempre se muestra arriba.',
+    ],
+    fr: [
+      'Disposez 28 cartes en pyramide de 7 rangées (de 1 carte en haut à 7 en bas) et gardez les 24 autres comme pioche ; touchez deux cartes découvertes dont les points font 13 pour les retirer, et un roi peut être retiré seul.',
+      'Une carte n\'est découverte que lorsque les deux cartes juste en dessous ont été retirées ; les 7 cartes de la rangée du bas restent toujours disponibles. Quand vous piochez, la carte du dessus de la pioche passe sur la défausse ; la carte du dessus de la défausse peut s\'associer à une carte découverte de la pyramide et, une fois la pioche vide, la défausse est remise dans la pioche pour continuer à piocher.',
+      'Retirez les 28 cartes de la pyramide pour gagner. Les indices montrent une paire possible ou un roi isolé ; en cas de doute, annulez un coup ou recommencez. Le nombre de cartes restantes est toujours affiché en haut.',
+    ],
+    de: [
+      'Lege 28 Karten als Pyramide mit 7 Reihen aus (von 1 Karte oben bis 7 unten) und halte die übrigen 24 Karten als Stapel bereit; tippe zwei aufgedeckte Karten an, deren Werte zusammen 13 ergeben, um sie zu entfernen – ein König kann allein entfernt werden.',
+      'Eine Karte wird erst aufgedeckt, wenn beide Karten direkt darunter entfernt sind; die 7 Karten der untersten Reihe sind immer verfügbar. Beim Ziehen wandert die oberste Stapelkarte auf die Ablage; die oberste Karte der Ablage kann mit einer aufgedeckten Karte der Pyramide gepaart werden, und ist der Stapel leer, wird die Ablage wieder zum Stapel, sodass du weiterziehen kannst.',
+      'Entferne alle 28 Karten der Pyramide, um zu gewinnen. Hinweise zeigen ein gültiges Paar oder einen einzelnen König; wenn du unsicher bist, nimm einen Zug zurück oder starte neu. Die Zahl der verbleibenden Karten wird oben immer angezeigt.',
+    ],
+    pt: [
+      'Disponha 28 cartas em uma pirâmide de 7 fileiras (de 1 carta no topo a 7 na base) e mantenha as outras 24 como monte; toque em duas cartas abertas que somem 13 para removê-las, e um rei pode ser removido sozinho.',
+      'Uma carta só fica aberta quando as duas cartas logo abaixo dela são removidas; as 7 cartas da fileira de baixo estão sempre disponíveis. Ao comprar, a carta do topo do monte vai para o descarte; a carta do topo do descarte pode ser emparelhada com uma carta aberta da pirâmide e, quando o monte acaba, o descarte é reciclado para você continuar comprando.',
+      'Remova todas as 28 cartas da pirâmide para vencer. As dicas mostram um par válido ou um rei isolado; na dúvida, desfaça uma jogada ou reinicie. O número de cartas restantes aparece sempre no topo.',
+    ],
+    ru: [
+      'Разложи 28 карт в пирамиду из 7 рядов (от 1 карты сверху до 7 внизу), остальные 24 карты станут колодой; нажми на две открытые карты, сумма очков которых равна 13, чтобы убрать их, а K можно убрать отдельно.',
+      'Карта открывается, только когда обе карты прямо под ней убраны; 7 карт нижнего ряда доступны всегда. Переверни верхнюю карту колоды — она уйдёт в сброс; верхняя карта сброса может составить пару с открытой картой пирамиды, а когда колода пуста, сброс можно перелистывать заново по кругу.',
+      'Убери все 28 карт пирамиды — и ты победил. Подсказка укажет подходящую пару или одиночную K; если сомневаешься, отмени ход или начни заново — число оставшихся карт всегда видно вверху.',
+    ],
+    it: [
+      'Disponi 28 carte in una piramide di 7 righe (da 1 carta in alto a 7 in basso) e tieni le altre 24 come mazzo; tocca due carte scoperte la cui somma fa 13 per rimuoverle, e un re può essere rimosso da solo.',
+      'Una carta diventa scoperta solo quando le due carte immediatamente sotto sono state rimosse; le 7 carte della riga in basso sono sempre disponibili. Quando peschi, la carta in cima al mazzo passa negli scarti; la carta in cima agli scarti può essere abbinata a una carta scoperta della piramide e, quando il mazzo si esaurisce, gli scarti vengono riciclati per continuare a pescare.',
+      'Rimuovi tutte le 28 carte della piramide per vincere. I suggerimenti indicano una coppia valida o un re isolato; nel dubbio, annulla una mossa o ricomincia. Il numero di carte rimaste è sempre mostrato in alto.',
+    ],
+    ar: [
+      'رتّب 28 ورقة في هرم من 7 صفوف (من 1 في الأعلى إلى 7 في الأسفل)، واترك 24 ورقة أخرى لتكوّن الرزمة؛ اضغط على ورقتين مكشوفتين مجموعهما 13 لإزالتهما، ويمكن إزالة K وحدها.',
+      'لا تصبح الورقة مكشوفة إلا بعد إزالة الورقتين الملاصقتين لها مباشرة من الأسفل؛ والصف السفلي المكوّن من 7 أوراق متاح دائمًا. زر «القلبات» ينقل الورقة العليا من الرزمة إلى المهملات، ويمكن للورقة العليا في المهملات أن تطابق ورقة مكشوفة في الهرم، وعند نفاد الرزمة تُقلب المهملات من جديد إلى الرزمة لمواصلة السحب.',
+      'أزِل جميع أوراق الهرم الـ 28 لتفوز. يوضح التلميح أي زوج ممكن أو K وحدها؛ وإذا لم تكن متأكدًا فتراجع أو أعد اللعب؛ ويظهر عدد الأوراق المتبقية دائمًا في الأعلى.',
+    ],
+    tr: [
+      '28 kartı 7 sıralı bir piramide dizin (en üstte 1, en altta 7 karta kadar), kalan 24 kartı deste olarak ayırın; sayıları toplamı 13 eden açık iki karta dokunarak kaldırın, K tek başına kaldırılabilir.',
+      'Bir kart, ancak hemen altındaki iki kart da kaldırıldığında açılır; en alt sıradaki 7 kart her zaman seçilebilir. "Kart Çek" destenin en üst kartını ıskartaya taşır; ıskartanın en üst kartı piramitteki açık bir kartla eşleşebilir ve deste bittiğinde ıskarta yeniden çevrilerek çekmeye devam edilir.',
+      'Piramitteki 28 kartın tümünü kaldırınca kazanırsınız. İpuçları geçerli bir çifti ya da tek başına bir K\'yi gösterir; emin değilseniz geri alın ya da yeniden başlayın. Kalan kart sayısı her zaman üstte gösterilir.',
+    ],
+    vi: [
+      'Xếp 28 lá bài thành kim tự tháp 7 hàng (trên cùng 1 lá đến dưới cùng 7 lá), 24 lá còn lại làm chồng bài; chạm hai lá bài ngửa có điểm số cộng lại bằng 13 để lấy đi, riêng K có thể lấy một mình.',
+      'Một lá bài chỉ ngửa khi cả hai lá ngay bên dưới nó đã được lấy đi; 7 lá ở hàng dưới cùng luôn có thể chạm. "Rút bài" chuyển lá trên cùng của chồng bài sang chồng bỏ; lá trên cùng của chồng bỏ có thể ghép cặp với lá bài ngửa trên kim tự tháp, và khi chồng bài hết, chồng bỏ sẽ được xoay vòng lại để tiếp tục rút.',
+      'Lấy hết 28 lá trên kim tự tháp là thắng. Gợi ý sẽ chỉ ra cặp hợp lệ hoặc lá K đơn lẻ; nếu phân vân, hãy hoàn tác hoặc chơi lại. Số lá bài còn lại luôn hiển thị ở trên cùng.',
+    ],
+    id: [
+      'Susun 28 kartu menjadi piramida 7 baris (1 kartu di puncak hingga 7 kartu di dasar), sisanya 24 kartu menjadi stok; ketuk dua kartu terbuka yang nilainya berjumlah 13 untuk diambil, dan K bisa diambil sendirian.',
+      'Sebuah kartu baru terbuka setelah kedua kartu tepat di bawahnya sudah diambil; 7 kartu di baris paling bawah selalu bisa diketuk. Tombol ambil kartu memindahkan kartu teratas stok ke buangan; kartu teratas buangan bisa dipasangkan dengan kartu terbuka di piramida, dan setelah stok habis, buangan dikembalikan ke stok agar bisa terus diambil.',
+      'Kosongkan semua 28 kartu di piramida untuk menang. Petunjuk akan menunjukkan pasangan yang valid atau K yang berdiri sendiri; jika ragu, urungkan langkah atau mulai ulang. Jumlah kartu tersisa selalu ditampilkan di bagian atas.',
+    ],
+    hi: [
+      '28 पत्तों को 7 पंक्तियों के पिरामिड में लगाइए (ऊपर 1 पत्ता, नीचे 7 पत्ते), और बाकी 24 पत्ते गड्डी के रूप में रखिए; जिन दो खुले पत्तों का जोड़ 13 हो, उन्हें टैप करके हटा दीजिए, और K को अकेले भी हटा सकते हैं।',
+      'कोई पत्ता तभी खुला होता है जब उसके ठीक नीचे वाले दोनों पत्ते हट चुके हों; नीचे की पंक्ति के 7 पत्ते हमेशा उपलब्ध रहते हैं। «पलटाव» गड्डी का ऊपरी पत्ता फेंके पत्तों के ढेर पर पलटता है; फेंके पत्तों के ढेर का ऊपरी पत्ता पिरामिड के किसी खुले पत्ते से मिलाया जा सकता है, और गड्डी खत्म होने पर फेंके पत्ते दोबारा गड्डी में पलट दिए जाते हैं ताकि आप पलटते रह सकें।',
+      'पिरामिड के सभी 28 पत्ते हटा देना ही जीत है। संकेत कोई संभव जोड़ी या अकेला K दिखाता है; अगर पक्का न हो तो पूर्ववत करें या पुनः आरंभ करें; बचे पत्तों की संख्या हमेशा ऊपर दिखाई देती है।',
+    ],
+    nl: [
+      'Leg 28 kaarten in een piramide van 7 rijen (1 bovenaan tot 7 onderaan) en houd de overige 24 kaarten als voorraadstapel; tik op twee open kaarten waarvan de waarden samen 13 zijn om ze weg te halen, en een heer mag je in z\'n eentje weghalen.',
+      'Een kaart wordt pas open zodra beide kaarten er direct onder weg zijn; de 7 kaarten van de onderste rij zijn altijd open. Trekken verplaatst de bovenste kaart van de voorraadstapel naar de aflegstapel; alleen de bovenste kaart van de aflegstapel kan paren met een open kaart uit de piramide. Is de voorraadstapel leeg, dan gaat de aflegstapel terug naar de voorraadstapel en kun je door blijven trekken.',
+      'Maak alle 28 kaarten van de piramide weg om te winnen. Een tip wijst een geldig paar of een losse heer aan; twijfel je, maak dan een zet ongedaan of begin opnieuw. Het aantal resterende kaarten staat steeds bovenaan.',
+    ],
+    pl: [
+      'Ułóż 28 kart w piramidę z 7 rzędów (od 1 karty na górze do 7 na dole), a pozostałe 24 karty utworzą talię; stuknij dwie odkryte karty, których wartości sumują się do 13, aby je usunąć, a K możesz usunąć samodzielnie.',
+      'Karta odkrywa się dopiero wtedy, gdy obie karty bezpośrednio pod nią zostaną usunięte; 7 kart dolnego rzędu jest zawsze dostępnych. Wierzchnia karta talii po dobraniu trafia na stos; wierzchnia karta stosu może tworzyć parę z odkrytą kartą piramidy, a gdy talia się skończy, stos można przeglądać ponownie w kółko.',
+      'Usuń wszystkie 28 kart piramidy, aby wygrać. Podpowiedź wskaże pasującą parę lub pojedynczego K; w razie wątpliwości cofnij ruch lub zacznij od nowa — liczba pozostałych kart jest zawsze widoczna na górze.',
+    ],
+    uk: [
+      'Виклади 28 карт у піраміду з 7 рядів (від 1 карти зверху до 7 знизу), решта 24 карти стануть колодою; натисни на дві відкриті карти, сума очок яких дорівнює 13, щоб прибрати їх, а K можна прибрати окремо.',
+      'Карта відкривається, лише коли обидві карти безпосередньо під нею прибрано; 7 карт нижнього ряду завжди доступні. Переверни верхню карту колоди — вона потрапить у скид; верхня карта скиду може утворити пару з відкритою картою піраміди, а коли колода порожня, скид можна гортати по колу знову.',
+      'Прибери всі 28 карт піраміди — і переможеш. Підказка вкаже відповідну пару або окрему K; якщо сумніваєшся, скасуй хід або почни заново — кількість карт, що залишилися, завжди видно вгорі.',
+    ],
+    sv: [
+      'Lägg 28 kort i en pyramid med 7 rader (1 överst till 7 nederst) och behåll de övriga 24 korten som stock; tryck på två öppna kort vars värden blir 13 tillsammans för att ta bort dem, och en kung kan tas bort själv.',
+      'Ett kort blir öppet först när båda korten direkt under det är borta; de 7 korten i nedersta raden är alltid öppna. Dra flyttar det översta kortet i stocken till slänghögen; det översta kortet i slänghögen kan paras med ett öppet kort i pyramiden, och när stocken är slut läggs slänghögen tillbaka så att du kan fortsätta dra.',
+      'Töm alla 28 kort i pyramiden för att vinna. Tips visar ett giltigt par eller en ensam kung; är du osäker kan du ångra eller börja om. Antalet kort som återstår visas alltid högst upp.',
+    ],
+    da: [
+      'Læg 28 kort i en pyramide med 7 rækker (1 øverst til 7 nederst), og behold de øvrige 24 kort som bunke; tryk på to åbne kort, hvis værdier tilsammen giver 13, for at fjerne dem, og en konge kan fjernes alene.',
+      'Et kort bliver først åbent, når begge kortene lige under det er fjernet; de 7 kort i nederste række er altid åbne. Træk flytter det øverste kort fra bunken til afkasthoben; det øverste kort i afkasthoben kan parres med et åbent kort i pyramiden, og når bunken er tom, lægges afkasthoben tilbage, så du kan blive ved med at trække.',
+      'Ryd alle 28 kort i pyramiden for at vinde. Et tip viser et gyldigt par eller en enlig konge; er du i tvivl, kan du fortryde eller starte forfra. Antallet af resterende kort vises altid øverst.',
+    ],
+    nb: [
+      'Legg 28 kort i en pyramide med 7 rader (1 øverst til 7 nederst) og hold de andre 24 kortene som stokk; trykk på to åpne kort der verdiene til sammen er 13 for å fjerne dem, og en konge kan fjernes alene.',
+      'Et kort blir åpent først når begge kortene rett under det er fjernet; de 7 kortene i nederste rad er alltid åpne. Trekk flytter det øverste kortet fra stokken til avleggsbunken; det øverste kortet i avleggsbunken kan pares med et åpent kort i pyramiden, og når stokken er tom, legges avleggsbunken tilbake, så du kan fortsette å trekke.',
+      'Tøm alle 28 kortene i pyramiden for å vinne. Et tips viser et gyldig par eller en enslig konge; er du usikker, kan du angre eller starte på nytt. Antall kort som er igjen, vises alltid øverst.',
+    ],
+    ms: [
+      'Susun 28 kad menjadi piramid 7 baris (1 kad di puncak hingga 7 kad di dasar), manakala 24 kad selebihnya menjadi dek; ketik dua kad terbuka yang jumlah nilainya 13 untuk diambil, dan K boleh diambil sendirian.',
+      'Sesuatu kad hanya terbuka selepas kedua-dua kad tepat di bawahnya sudah diambil; 7 kad di baris paling bawah sentiasa boleh diketuk. Butang cabut kad memindahkan kad teratas dek ke longgokan buangan; kad teratas longgokan buangan boleh dipadankan dengan kad terbuka di piramid, dan apabila dek habis, longgokan buangan dikembalikan ke dek untuk dicabut semula.',
+      'Kosongkan kesemua 28 kad di piramid untuk menang. Petunjuk akan menunjukkan pasangan yang sah atau K yang bersendirian; jika tidak pasti, batalkan langkah atau mula semula. Bilangan kad yang tinggal sentiasa dipaparkan di bahagian atas.',
+    ],
+    el: [
+      'Στήστε 28 κάρτες σε πυραμίδα με 7 σειρές (1 κάρτα στην κορυφή έως 7 στη βάση) και κρατήστε τις υπόλοιπες 24 ως τράπουλα· πατήστε δύο ανοιχτές κάρτες που αθροίζουν σε 13 για να τις αφαιρέσετε, ενώ ο K αφαιρείται και μόνος του.',
+      'Μια κάρτα ανοίγει μόνο αφού αφαιρεθούν και οι δύο κάρτες ακριβώς από κάτω της· οι 7 κάρτες της κάτω σειράς είναι πάντα διαθέσιμες. Το γύρισμα μεταφέρει την πάνω κάρτα της τράπουλας στον σωρό απορρίψεων· η πάνω κάρτα του σωρού απορρίψεων μπορεί να ταιριάξει με μια ανοιχτή κάρτα της πυραμίδας και, όταν αδειάσει η τράπουλα, ο σωρός απορρίψεων ξαναγυρίζει στην τράπουλα για να συνεχίσετε να γυρίζετε.',
+      'Κερδίζετε όταν αφαιρέσετε όλες τις 28 κάρτες της πυραμίδας. Η υπόδειξη δείχνει ένα έγκυρο ζευγάρι ή έναν μοναχικό K· αν δεν είστε σίγουροι, αναιρέστε μια κίνηση ή κάντε επανεκκίνηση. Ο αριθμός των καρτών που απομένουν φαίνεται πάντα στην κορυφή.',
+    ],
+    fi: [
+      'Aseta 28 korttia 7 rivin pyramidiksi (1 ylhäällä ja 7 alhaalla) ja jätä loput 24 korttia nostopakaksi; napauta kahta avointa korttia, joiden arvojen summa on 13, niin poistat ne, ja kuninkaan voi poistaa yksinään.',
+      'Kortti on avoinna vasta, kun molemmat sen suoraan alapuolella olevat kortit on poistettu; alimman rivin 7 korttia ovat aina avoimia. Nosto siirtää nostopakan päällimmäisen kortin poistopinoon; poistopinon päällimmäinen kortti voidaan parittaa pyramidin avoimen kortin kanssa, ja kun nostopakka loppuu, poistopino palautetaan nostopakkaan, jotta voit nostaa edelleen.',
+      'Tyhjennä kaikki pyramidin 28 korttia voittaaksesi. Vihje osoittaa kelvollisen parin tai yksinäisen kuninkaan; jos olet epävarma, kumoa siirto tai aloita alusta. Jäljellä olevien korttien määrä näkyy aina ylhäällä.',
+    ],
+    cs: [
+      'Rozlož 28 karet do pyramidy o 7 řadách (od 1 karty nahoře po 7 dole), zbývajících 24 karet bude tvořit balíček; klepni na dvě odkryté karty, jejichž hodnoty dávají součet 13, a odeber je, K můžeš odebrat samostatně.',
+      'Karta se odkryje, teprve když jsou obě karty přímo pod ní odstraněny; 7 karet spodní řady je vždy dostupných. Dobrání vrchní karty balíčku ji odloží na odhoz; vrchní karta odhozu může tvořit pár s odkrytou kartou pyramidy a po vyčerpání balíčku lze odhoz znovu procházet dokola.',
+      'Odeber všech 28 karet pyramidy a vyhraješ. Nápověda ukáže platný pár nebo osamocenou K; když si nejsi jistý, vezmi tah zpět nebo začni znovu — počet zbývajících karet je vždy vidět nahoře.',
+    ],
+    ro: [
+      'Așază 28 de cărți într-o piramidă cu 7 rânduri (de la 1 carte sus până la 7 jos), iar celelalte 24 de cărți vor forma pachetul; atinge două cărți descoperite ale căror valori adunate dau 13 ca să le scoți, iar K poate fi scos singur.',
+      'O carte se descoperă doar după ce ambele cărți direct sub ea sunt scoase; cele 7 cărți de pe rândul de jos sunt mereu disponibile. Tragerea cărții de sus a pachetului o mută în teanc; cartea de sus a teancului se poate potrivi cu o carte descoperită din piramidă, iar când pachetul se termină, teancul poate fi răsfoit din nou în ciclu.',
+      'Scoate toate cele 28 de cărți din piramidă ca să câștigi. Indiciul îți arată o pereche validă sau un K singur; dacă nu ești sigur, anulează mutarea sau începe din nou — numărul de cărți rămase este afișat mereu sus.',
+    ],
+    fil: [
+      'Ilagay ang 28 card sa isang piramide na may 7 hilera (1 card sa itaas hanggang 7 card sa ibaba), at ang natitirang 24 card ay ang stock; i-tap ang dalawang nakabukas na card na may kabuuang 13 para alisin sila, at ang K ay maaaring alisin nang mag-isa.',
+      'Ang isang card ay nagiging nakabukas lamang kapag naalis na ang dalawang card na direktang nasa ilalim nito; ang 7 card sa pinakababang hilera ay laging maaaring pindutin. Ang pag-flip ay naglilipat ng pinakataas na card ng stock papunta sa tambak ng tapon; ang pinakataas na card ng tambak ng tapon ay maaaring itambal sa isang nakabukas na card sa piramide, at kapag naubos ang stock, ibinabalik ang tambak ng tapon sa stock para patuloy na makapag-flip.',
+      'Ubusin ang lahat ng 28 card sa piramide para manalo. Ituturo ng pahiwatig ang isang tamang pares o nag-iisang K; kung hindi sigurado, i-undo o magsimula ulit. Palaging nakikita sa itaas ang bilang ng natitirang card.',
+    ],
+    fa: [
+      '28 کارت را در هرمی 7 ردیفی بچین (از 1 کارت در بالا تا 7 کارت در پایین) و 24 کارت دیگر را به‌عنوان دسته نگه دار؛ دو کارت آشکار که جمعشان 13 می‌شود را با هم بردار، و K را می‌توانی تنها برداری.',
+      'هر کارت فقط زمانی آشکار می‌شود که هر دو کارت چسبیده به آن در پایین برداشته شده باشند؛ 7 کارت ردیف پایینی همیشه قابل انتخاب‌اند. «برگرداندن کارت» کارت رویی دسته را به دستهٔ دورریز می‌برد؛ کارت رویی دستهٔ دورریز می‌تواند با کارت آشکار هرم جفت شود و با تمام شدن دسته، دورریز دوباره به دسته برمی‌گردد تا چرخهٔ برگرداندن ادامه یابد.',
+      'با خالی کردن هر 28 کارت هرم برنده می‌شوی. راهنما جفت ممکن یا K تنها را نشان می‌دهد؛ اگر مطمئن نیستی واگرد کن یا دوباره شروع کن؛ تعداد کارت‌های باقی‌مانده همیشه در بالا نمایش داده می‌شود.',
+    ],
+    ur: [
+      '28 پتوں کو 7 قطاروں کے اہرام میں لگائیں (اوپر 1 پتہ اور نیچے 7 پتے)، اور باقی 24 پتے گڈی بنائیں؛ جن دو کھلے پتوں کا مجموعہ 13 ہو انہیں ٹیپ کر کے ہٹا دیں، اور K اکیلے بھی ہٹ سکتے ہیں۔',
+      'کوئی پتہ صرف اس وقت کھلا ہوتا ہے جب اس کے بالکل نیچے والے دونوں پتے ہٹا دیے جائیں؛ نچلی قطار کے 7 پتے ہمیشہ کھلے رہتے ہیں۔ «پلٹائیں» گڈی کا اوپر والا پتہ پھینکے پتوں کے ڈھیر پر پلٹتا ہے، پھینکے پتوں کا اوپر والا پتہ اہرام کے کھلے پتے سے جوڑا جا سکتا ہے، اور گڈی ختم ہونے پر پھینکے پتے دوبارہ گڈی میں پلٹ کر چکر جاری رکھا جا سکتا ہے۔',
+      'اہرام کے تمام 28 پتے ہٹانا ہی جیت ہے۔ اشارہ کوئی ممکنہ جوڑا یا اکیلا K بتاتا ہے؛ اگر یقین نہ ہو تو واپس کریں یا دوبارہ شروع کریں؛ باقی پتوں کی تعداد ہر وقت اوپر دکھائی دیتی ہے۔',
+    ],
+    he: [
+      'סדרו 28 קלפים בפירמידה בת 7 שורות (מ-1 קלף למעלה ועד 7 קלפים למטה) והשאירו 24 קלפים כערימה; הקישו על שני קלפים גלויים שסכומם 13 כדי להסירם, ואפשר להסיר K לבדו.',
+      'קלף נחשב גלוי רק אחרי ששני הקלפים שנמצאים ישירות מתחתיו הוסרו; 7 הקלפים בשורה התחתונה זמינים תמיד. «הפכים» מעביר את הקלף העליון מהערימה לערימת הזריקה; הקלף העליון בערימת הזריקה יכול להתאים לקלף גלוי בפירמידה, וכשהערימה נגמרת ערימת הזריקה חוזרת אליה כדי להמשיך להפוך.',
+      'הסירו את כל 28 קלפי הפירמידה כדי לנצח. הרמז מצביע על זוג אפשרי או על K בודד; כשמתלבטים, בטלו מהלך או התחילו מחדש; מספר הקלפים שנותרו מוצג תמיד בראש המסך.',
+    ],
+    mr: [
+      '28 पत्ते 7 ओळींच्या पिरॅमिडमध्ये (वर 1 पत्ता ते खाली 7 पत्ते) मांडा आणि उरलेले 24 पत्ते गठ्ठा म्हणून ठेवा; ज्यांच्या मूल्यांची बेरीज 13 होते असे दोन उघडे पत्ते दाबून काढा, तर K एकटाही काढता येतो.',
+      'खाली लगतच्या दोन्ही पत्त्या काढल्यावरच वरचा पत्ता उघडा होतो; सर्वात खालच्या ओळीतील 7 पत्ते नेहमी उपलब्ध असतात. «पत्ते उलटा» म्हणजे गठ्ठ्याचा वरचा पत्ता टाकलेल्या कार्डांच्या गठ्ठ्यात नेणे; टाकलेल्या गठ्ठ्यावरील वरचा पत्ता पिरॅमिडमधील उघड्या पत्त्याशी जोडता येतो, आणि गठ्ठा संपल्यावर टाकलेली कार्डे पुन्हा गठ्ठ्यात येतात, त्यामुळे पत्ते उलटत राहता येतात.',
+      'पिरॅमिडवरील सर्व 28 पत्ते काढले की तुम्ही जिंकता. संकेत योग्य जोडी किंवा एकटा K दाखवतो; शंका असल्यास अनडू करा किंवा पुन्हा सुरू करा. उरलेल्या पत्त्यांची संख्या वरती सतत दिसते.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

@@ -459,6 +459,7 @@ export class IconTint {
     case 'tchoukaillon': return '#E6CCAC';
     case 'cantstop': return '#DDC4A3';
     case 'ur': return '#DDC7AD';
+    case 'pyramid': return '#DCC2A0';
       default: return IconTint.FALLBACK;
     }
   }
