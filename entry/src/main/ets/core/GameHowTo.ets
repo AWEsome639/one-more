@@ -62434,6 +62434,163 @@ export const HOW_TO: Record<string, HowTo> = {
       'जी बाजू सर्वात आधी आपला कोणताही बुरुज प्रतिस्पर्ध्याच्या शेवटच्या रांगेपर्यंत पोहोचवते ती जिंकते; आणि एखाद्या बाजूस अशा बुरुजाला हलवायला सांगितले गेले ज्याला जाण्याची कोणतीही जागा नाही, तर ती बाजू लगेच हरते.',
     ],
   },
+  'hive': {
+    zh: [
+      '蜂巢棋没有棋盘，双方各 11 枚棋子：蜂后 1 枚、蜘蛛 2 枚、甲虫 2 枚、蚱蜢 3 枚、兵蚁 3 枚。先手第一枚任意放，后手第一枚必须贴着它；之后新子只能贴着己方棋子、不能挨着对方棋子。',
+      '蜂后必须在前 4 个回合内放下，放下后才能移动棋子。蜂后走 1 格、蜘蛛走 3 格、兵蚁滑行任意格、蚱蜢直线跳过连续棋子、甲虫走 1 格并可爬到棋子上方；移动全程蜂巢必须保持一体，滑行不能穿过被夹住的缝。',
+      '围住对方蜂后（相邻 6 格全被占据）即胜；同时围住双方蜂后或局面三次重复为和棋。',
+    ],
+    en: [
+      'Hive has no board. Each side has 11 pieces: 1 Queen Bee, 2 Spiders, 2 Beetles, 3 Grasshoppers and 3 Soldier Ants. The first player\'s first piece may go anywhere; the second player\'s first piece must touch it. After that, new pieces must touch only your own pieces and never an opponent\'s piece.',
+      'Your Queen Bee must be placed within your first 4 turns, and only then may you move pieces. The Queen moves 1 space, the Spider 3, the Soldier Ant slides any distance, the Grasshopper jumps in a straight line over a row of pieces, and the Beetle moves 1 space and may climb on top of a piece; the hive must stay connected while moving, and slides may not pass through a pinched gap.',
+      'Surround the opponent\'s Queen Bee (all 6 adjacent spaces occupied) to win; simultaneously surrounding both Queens or repeating a position three times is a draw.',
+    ],
+    ja: [
+      'ハイブには盤がありません。双方は 11 枚の駒を持ちます：女王蜂 1 枚、クモ 2 枚、カブトムシ 2 枚、バッタ 3 枚、兵アリ 3 枚。先手の最初の駒はどこに置いてもかまいませんが、後手の最初の駒はそれに隣接させます。以降、新しい駒は自分の駒にだけ隣接させ、相手の駒の隣には置けません。',
+      '女王蜂は最初の 4 ターン以内に配置する必要があり、配置してから駒を移動できます。女王蜂は 1 マス、クモは 3 マス、兵アリは何マスでも滑り、バッタは直線上で連続する駒を飛び越え、カブトムシは 1 マス動いて駒の上に登ることもできます。移動の間、ハイブは常にひとつながりでなければならず、滑る駒は挟まれた隙間を通り抜けられません。',
+      '相手の女王蜂を囲めば（隣接する 6 マスがすべて埋まっていれば）勝利です。双方の女王蜂を同時に囲んだ場合、または同じ局面が三度繰り返された場合は引き分けです。',
+    ],
+    ko: [
+      '하이브에는 판이 없습니다. 양쪽은 각각 11개의 말을 가집니다: 여왕벌 1개, 거미 2개, 딱정벌레 2개, 메뚜기 3개, 병정개미 3개. 선수의 첫 번째 말은 아무 곳에나 놓을 수 있고, 후수의 첫 번째 말은 반드시 그 말에 붙어 있어야 합니다. 이후 새 말은 자신의 말에만 붙일 수 있으며 상대 말에 붙어서는 안 됩니다.',
+      '여왕벌은 첫 4턴 안에 놓아야 하며, 놓은 뒤에야 말을 이동할 수 있습니다. 여왕벌은 1칸, 거미는 3칸, 병정개미는 원하는 만큼 미끄러지고, 메뚜기는 직선으로 연속된 말을 뛰어넘으며, 딱정벌레는 1칸 이동하고 말 위로 올라갈 수도 있습니다. 이동하는 동안 벌집은 항상 하나로 연결되어 있어야 하며, 미끄러지는 말은 끼인 틈을 지나갈 수 없습니다.',
+      '상대의 여왕벌을 둘러싸면(인접한 6칸이 모두 차면) 승리하며, 양쪽 여왕벌을 동시에 둘러싸거나 같은 국면이 세 번 반복되면 무승부입니다.',
+    ],
+    es: [
+      'El Hive no tiene tablero. Cada bando tiene 11 piezas: 1 Abeja reina, 2 Arañas, 2 Escarabajos, 3 Saltamontes y 3 Hormigas soldado. La primera pieza del primer jugador puede colocarse en cualquier sitio; la primera del segundo debe ir junto a ella; después, las piezas nuevas solo pueden tocar piezas propias y nunca rivales.',
+      'La Abeja reina debe colocarse en tus 4 primeros turnos, y solo entonces puedes mover piezas. La Abeja reina mueve 1 casilla, la Araña 3, la Hormiga soldado se desliza cualquier distancia, el Saltamontes salta en línea recta sobre piezas consecutivas y el Escarabajo mueve 1 casilla y puede trepar encima de una pieza; la colmena debe seguir conectada en todo momento y ningún deslizamiento puede cruzar una grieta cerrada por ambos lados.',
+      'Rodea a la Abeja reina rival (las 6 casillas adyacentes ocupadas) para ganar; rodear a la vez a las dos Abejas reinas o repetir la misma posición tres veces es empate.',
+    ],
+    fr: [
+      'Hive n\'a pas de plateau. Chaque camp dispose de 11 pièces : 1 Reine-abeille, 2 Araignées, 2 Scarabées, 3 Sauterelles et 3 Fourmis soldats. La première pièce du premier joueur peut être placée n\'importe où ; la première pièce du second joueur doit être placée à côté d\'elle. Ensuite, une nouvelle pièce ne doit toucher que vos propres pièces, jamais une pièce adverse.',
+      'Votre Reine-abeille doit être placée dans vos 4 premiers tours, et ce n\'est qu\'ensuite que vous pouvez déplacer des pièces. La Reine se déplace de 1 case, l\'Araignée de 3 cases, la Fourmi soldat glisse d\'autant de cases que souhaité, la Sauterelle saute en ligne droite par-dessus des pièces consécutives et le Scarabée se déplace de 1 case et peut grimper sur une pièce ; pendant tout déplacement, la ruche doit rester d\'un seul tenant et un glissement ne peut pas passer par un interstice pincé.',
+      'Encercler la Reine-abeille adverse (les 6 cases adjacentes doivent toutes être occupées) fait gagner ; encercler simultanément les deux Reines ou répéter trois fois la même position donne match nul.',
+    ],
+    de: [
+      'Hive hat kein Spielbrett. Jede Seite hat 11 Figuren: 1 Bienenkönigin, 2 Spinnen, 2 Käfer, 3 Grashüpfer und 3 Soldatenameisen. Die erste Figur des ersten Spielers darf beliebig gesetzt werden, die erste Figur des zweiten Spielers muss daneben gesetzt werden. Danach dürfen neue Figuren nur eigene Figuren berühren und niemals eine gegnerische Figur.',
+      'Die Bienenkönigin muss innerhalb deiner ersten 4 Züge gesetzt werden, erst danach dürfen Figuren bewegt werden. Die Bienenkönigin zieht 1 Feld, die Spinne 3 Felder, die Soldatenameise gleitet beliebig weit, der Grashüpfer springt in gerader Linie über aufeinanderfolgende Figuren und der Käfer zieht 1 Feld und darf auf Figuren klettern; während der ganzen Bewegung muss der Bienenstock zusammenhängend bleiben, und Gleiten darf nicht durch eine eingeklemmte Lücke führen.',
+      'Wer die gegnerische Bienenkönigin umzingelt (alle 6 angrenzenden Felder besetzt), gewinnt; werden beide Bienenköniginnen gleichzeitig umzingelt oder wiederholt sich eine Stellung dreimal, endet die Partie remis.',
+    ],
+    pt: [
+      'O Hive não tem tabuleiro. Cada lado tem 11 peças: 1 Abelha-rainha, 2 Aranhas, 2 Besouros, 3 Gafanhotos e 3 Formigas-soldado. A primeira peça do primeiro jogador pode ser colocada em qualquer lugar; a primeira do segundo jogador deve ficar ao lado dela; depois disso, peças novas só podem tocar peças suas e nunca peças do adversário.',
+      'A Abelha-rainha deve ser colocada nos seus 4 primeiros turnos, e só então você pode mover peças. A Abelha-rainha anda 1 casa, a Aranha 3, a Formiga-soldado desliza qualquer distância, o Gafanhoto salta em linha reta sobre peças consecutivas e o Besouro anda 1 casa e pode subir em cima de uma peça; a colmeia deve permanecer conectada o tempo todo e nenhum deslizamento pode atravessar uma fresta fechada dos dois lados.',
+      'Cerce a Abelha-rainha adversária (as 6 casas adjacentes ocupadas) para vencer; cercar as duas Abelhas-rainhas ao mesmo tempo ou repetir a mesma posição três vezes é empate.',
+    ],
+    ru: [
+      'В улье нет доски. У каждой стороны по 11 фигур: 1 Пчелиная матка, 2 Паука, 2 Жука, 3 Кузнечика, 3 Муравья-солдата. Первую фигуру первый игрок может поставить куда угодно; первая фигура второго игрока должна стоять вплотную к ней; дальше новые фигуры должны касаться только своих фигур и никогда — фигур соперника.',
+      'Пчелиную матку нужно поставить в первые 4 хода, и только после этого можно двигать фигуры. Пчелиная матка ходит на 1 клетку, Паук — на 3, Муравей-солдат скользит на любое расстояние, Кузнечик прыгает по прямой через подряд идущие фигуры, а Жук ходит на 1 клетку и может залезть на фигуру; улей всё время должен оставаться единым, и скольжение не может проходить через щель, зажатую с обеих сторон.',
+      'Окружите Пчелиную матку соперника (все 6 соседних клеток заняты) — и вы победили; если обе Пчелиные матки окружены одновременно или позиция повторилась трижды — ничья.',
+    ],
+    it: [
+      'Hive non ha tabellone. Ogni lato ha 11 pezzi: 1 Ape regina, 2 Ragni, 2 Scarabei, 3 Cavallette e 3 Formiche soldato. Il primo pezzo del primo giocatore può essere posizionato ovunque; il primo del secondo giocatore deve essere posizionato accanto ad esso; poi i nuovi pezzi devono toccare solo pezzi propri e mai quelli avversari.',
+      'L\'Ape regina va posizionata entro i tuoi primi 4 turni, e solo allora puoi muovere pezzi. L\'Ape regina muove di 1 casella, il Ragno di 3, la Formica soldato scivola di qualsiasi distanza, la Cavalletta salta in linea retta oltre pezzi consecutivi e lo Scarabeo muove di 1 casella e può salire sopra un pezzo; l\'alveare deve restare unito in ogni momento e nessuno scivolamento può attraversare una fessura chiusa da entrambi i lati.',
+      'Circonda l\'Ape regina avversaria (tutte le 6 caselle adiacenti occupate) per vincere; circondare insieme entrambe le Api regine o ripetere la stessa posizione tre volte è pareggio.',
+    ],
+    ar: [
+      'لا توجد رقعة في لعبة خلية النحل. لكل جانب 11 قطعة: ملكة النحل 1، والعناكب 2، والخنافس 2، والجراد 3، والنمل الجندي 3. أول قطعة للاعب الأول توضع في أي مكان، وأول قطعة للاعب الثاني يجب أن تكون ملاصقة لها؛ بعد ذلك يجب أن تلاصق القطع الجديدة قطعك فقط ولا تلاصق قطع الخصم.',
+      'يجب وضع ملكة النحل خلال أول 4 أدوار، ولا يُسمح بتحريك القطع إلا بعد وضعها. تتحرك الملكة 1 خانة، والعنكبوت 3 خانات، وتنزلق النملة الجندية أي مسافة، ويقفز الجراد في خط مستقيم فوق قطع متتالية، وتتحرك الخنفساء 1 خانة ويمكنها الصعود فوق قطعة؛ ويجب أن تبقى الخلية متصلة طوال الحركة، ولا يجوز للانزلاق أن يمر عبر فجوة محصورة بين قطعتين.',
+      'أحِط بملكة نحل الخصم (جميع الخانات المجاورة الـ 6 مشغولة) لتفوز؛ وإحاطة الملكتين معًا في الوقت نفسه أو تكرار الوضع نفسه ثلاث مرات تعني التعادل.',
+    ],
+    tr: [
+      'Hive oyununda tahta yoktur; her iki tarafın 11 taşı vardır: 1 Kraliçe Arı, 2 Örümcek, 2 Kınkanatlı, 3 Çekirge ve 3 Asker Karınca. İlk oyuncu ilk taşını istediği yere koyabilir; ikinci oyuncunun ilk taşı ona komşu olmalıdır. Sonrasında yeni taşlar yalnızca kendi taşlarınıza komşu olmalı, asla rakip taşa komşu olamaz.',
+      'Kraliçe Arı ilk 4 tur içinde koyulmalıdır; ancak o zaman taş hareket ettirilebilir. Kraliçe 1 kare, Örümcek 3 kare gider, Asker Karınca kenar boyunca istediği kadar kayar, Çekirge düz bir çizgide art arda dizilmiş taşların üzerinden atlar, Kınkanatlı ise 1 kare gider ve bir taşın üstüne tırmanabilir; hareket boyunca kovan tek parça kalmalı ve kayma, iki yandan taşlarla sıkışmış bir boşluktan geçemez.',
+      'Rakibin Kraliçe Arı\'sını kuşatmak (komşu 6 karenin tümü dolu olmalı) kazandırır; iki tarafın Kraliçe Arı\'sının aynı anda kuşatılması veya aynı konumun üç kez tekrarlanması beraberliktir.',
+    ],
+    vi: [
+      'Hive không có bàn cờ. Mỗi bên có 11 quân: 1 Ong Chúa, 2 Nhện, 2 Bọ Cánh Cứng, 3 Châu Chấu và 3 Kiến Lính. Quân đầu tiên của người đi trước được đặt ở bất kỳ đâu; quân đầu tiên của người đi sau phải nằm sát quân đó. Sau đó, quân mới chỉ được đặt sát quân của mình và không được sát quân đối phương.',
+      'Ong Chúa phải được đặt trong 4 lượt đầu tiên, và chỉ sau khi đặt Ong Chúa mới được di chuyển quân. Ong Chúa đi 1 ô, Nhện đi 3 ô, Kiến Lính trượt bao xa cũng được, Châu Chấu nhảy thẳng qua một hàng quân liên tiếp, Bọ Cánh Cứng đi 1 ô và có thể trèo lên trên quân khác; trong suốt quá trình di chuyển tổ ong phải luôn liền một khối, và đường trượt không được đi xuyên qua khe bị kẹp giữa hai bên.',
+      'Bao vây Ong Chúa của đối phương (cả 6 ô kề bên đều bị chiếm) là thắng; bao vây Ong Chúa của cả hai bên cùng lúc hoặc thế cục lặp lại ba lần là hòa.',
+    ],
+    id: [
+      'Hive tidak memiliki papan. Masing-masing pihak punya 11 bidak: 1 Ratu Lebah, 2 Laba-laba, 2 Kumbang, 3 Belalang, dan 3 Semut Prajurit. Bidak pertama pemain pertama boleh diletakkan di mana saja; bidak pertama pemain kedua harus berdekatan dengannya. Setelah itu, bidak baru hanya boleh berdekatan dengan bidak sendiri dan tidak boleh berdekatan dengan bidak lawan.',
+      'Ratu Lebah harus ditempatkan dalam 4 giliran pertama, dan baru setelah itu bidak boleh dipindahkan. Ratu Lebah bergerak 1 sel, Laba-laba 3 sel, Semut Prajurit meluncur sejauh apa pun, Belalang melompat lurus melewati deretan bidak, dan Kumbang bergerak 1 sel serta dapat memanjat ke atas bidak; sepanjang perpindahan sarang harus tetap menyatu, dan luncuran tidak boleh melewati celah yang terjepit di kedua sisinya.',
+      'Kepung Ratu Lebah lawan (6 sel yang berdekatan harus terisi semua) untuk menang; mengepung kedua Ratu Lebah sekaligus atau mengulang posisi yang sama tiga kali adalah seri.',
+    ],
+    hi: [
+      'छत्ते का कोई बोर्ड नहीं होता। हर पक्ष के पास 11 मोहरे होते हैं: 1 रानी मधुमक्खी, 2 मकड़ियाँ, 2 भृंग, 3 टिड्डियाँ और 3 सैनिक चींटियाँ। पहले खिलाड़ी का पहला मोहरा कहीं भी रखा जा सकता है; दूसरे खिलाड़ी का पहला मोहरा उससे सटा होना चाहिए। इसके बाद नया मोहरा केवल अपने मोहरों से सट सकता है, प्रतिद्वंद्वी के मोहरे से नहीं।',
+      'रानी मधुमक्खी को अपनी पहली 4 बारियों में रखना ज़रूरी है, और उसके बाद ही मोहरे चलाए जा सकते हैं। रानी 1 खाना चलती है, मकड़ी 3 खाने, सैनिक चींटी किनारे पर कितने भी खाने सरकती है, टिड्डी सीधी रेखा में मोहरों की पंक्ति के ऊपर से छलाँग लगाती है, और भृंग 1 खाना चलता है और किसी मोहरे के ऊपर चढ़ सकता है; चलते समय छत्ता हमेशा एक जुड़ा समूह बना रहना चाहिए, और सरकाव ऐसी दरार से नहीं हो सकती जिसे दोनों ओर से मोहरों ने दबा कर बंद कर दिया हो।',
+      'प्रतिद्वंद्वी की रानी मधुमक्खी को घेर लें (उसके सटे हुए सभी 6 खाने भरे हों) तो जीत होती है; एक साथ दोनों रानियों को घेरना या वही स्थिति तीन बार दोहराना बराबरी है।',
+    ],
+    nl: [
+      'Hive heeft geen bord. Elke kant heeft 11 stukken: 1 Bijenkoningin, 2 Spinnen, 2 Kevers, 3 Sprinkhanen en 3 Soldaatmieren. Het eerste stuk van de eerste speler mag overal geplaatst worden; het eerste stuk van de tweede speler moet ernaast liggen; daarna mogen nieuwe stukken alleen eigen stukken raken en nooit stukken van de tegenstander.',
+      'De Bijenkoningin moet binnen je eerste 4 beurten geplaatst worden, en pas dan mag je stukken verplaatsen. De Bijenkoningin gaat 1 vak, de Spin 3, de Soldaatmier glijdt over elke afstand, de Sprinkhaan springt in een rechte lijn over opeenvolgende stukken en de Kever gaat 1 vak en mag op een stuk klimmen; de bijenkorf moet altijd één geheel blijven en geen enkele glijbeweging mag door een aan beide kanten dichtgeknepen kier gaan.',
+      'Omsingel de Bijenkoningin van de tegenstander (alle 6 aangrenzende vakken bezet) om te winnen; beide Bijenkoninginnen tegelijk omsingelen of dezelfde stelling drie keer herhalen is gelijkspel.',
+    ],
+    pl: [
+      'Hive nie ma planszy. Każda strona ma 11 pionków: 1 pszczołę królową, 2 pająki, 2 żuki, 3 koniki polne i 3 mrówki żołnierze. Pierwszy pionek pierwszego gracza można położyć gdziekolwiek; pierwszy pionek drugiego gracza musi się z nim stykać. Potem nowe pionki muszą stykać się tylko z własnymi pionkami i nigdy z pionkami przeciwnika.',
+      'Pszczołę królową trzeba położyć w ciągu pierwszych 4 tur, a dopiero potem wolno przesuwać pionki. Królowa chodzi o 1 pole, pająk o 3, mrówka żołnierz ślizga się na dowolną odległość, konik polny przeskakuje w linii prostej nad ciągiem pionków, a żuk chodzi o 1 pole i może wspiąć się na pionek; podczas ruchu ul musi pozostać jednym połączonym tworem, a ślizg nie może przejść przez szczelinę ściśniętą z obu stron.',
+      'Otocz pszczołę królową przeciwnika (wszystkie 6 sąsiednich pól zajęte), a wygrasz; jednoczesne otoczenie obu królowych lub trzykrotne powtórzenie pozycji to remis.',
+    ],
+    uk: [
+      'У вулику немає дошки: у кожної сторони 11 фігур — бджолина матка 1, павуки 2, жуки 2, коники 3, мурахи-солдати 3. Перший гравець ставить свою першу фігуру будь-де, а другий — обов’язково поруч із нею; далі нові фігури можна ставити лише поруч із власними, але не поруч із фігурами суперника.',
+      'Бджолину матку треба поставити протягом перших 4 ходів, і лише після цього можна рухати фігури. Матка ходить на 1 клітинку, павук — на 3, мураха-солдат ковзає на будь-яку відстань, коник стрибає по прямій через низку фігур, а жук ходить на 1 клітинку й може видертися на фігуру; під час руху вулик має залишатися єдиним цілим, а ковзати крізь затиснуту щілину не можна.',
+      'Оточіть бджолину матку суперника (усі 6 сусідніх клітинок зайняті) — і ви перемогли; якщо обидві матки оточені одночасно або позиція повторилася тричі, це нічия.',
+    ],
+    sv: [
+      'Hive har inget bräde. Båda sidor har 11 pjäser: 1 drottning, 2 spindlar, 2 skalbaggar, 3 gräshoppor och 3 soldatmyror. Första spelarens första pjäs får placeras var som helst; andra spelarens första pjäs måste ligga intill den. Därefter måste nya pjäser bara ligga intill dina egna pjäser och aldrig intill en motståndares pjäs.',
+      'Din drottning måste placeras inom dina första 4 drag, och först då får du flytta pjäser. Drottningen går 1 steg, spindeln 3 steg, soldatmyran glider valfritt antal steg, gräshoppan hoppar i rak linje över en rad pjäser och skalbaggen går 1 steg och kan klättra upp på en pjäs; bikupan måste hålla ihop under hela förflyttningen, och glidningar får inte passera genom en klämd springa.',
+      'Omringa motståndarens drottning (alla 6 angränsande rutor upptagna) för att vinna; att omringa båda drottningarna samtidigt eller upprepa samma ställning tre gånger ger oavgjort.',
+    ],
+    da: [
+      'Hive har intet bræt. Begge sider har 11 brikker: 1 dronning, 2 edderkopper, 2 biller, 3 græshopper og 3 soldatermyrer. Den første spillers første brik må placeres hvor som helst; den anden spillers første brik skal ligge ved siden af den. Derefter skal nye brikker kun ligge ved siden af dine egne brikker og aldrig ved siden af modstanderens brikker.',
+      'Din dronning skal placeres inden for dine første 4 træk, og først derefter må du flytte brikker. Dronningen går 1 felt, edderkoppen 3 felter, soldatermyren glider et vilkårligt antal felter, græshoppen hopper i lige linje over en række brikker, og billen går 1 felt og kan kravle op på en brik; bikuben skal hænge sammen under hele flytningen, og glidninger må ikke passere gennem en klemt sprække.',
+      'Omring modstanderens dronning (alle 6 tilstødende felter besat) for at vinde; at omringe begge dronninger samtidig eller gentage samme stilling tre gange giver remis.',
+    ],
+    nb: [
+      'Hive har ikke noe brett. Begge sider har 11 brikker: 1 dronning, 2 edderkopper, 2 biller, 3 gresshopper og 3 soldatmaur. Den første spillerens første brikke kan plasseres hvor som helst; den andre spillerens første brikke må ligge inntil den. Deretter må nye brikker bare ligge inntil dine egne brikker og aldri inntil en motstanders brikke.',
+      'Dronningen din må plasseres innen dine første 4 trekk, og først da kan du flytte brikker. Dronningen går 1 rute, edderkoppen 3 ruter, soldatmauren glir et vilkårlig antall ruter, gresshoppen hopper i rett linje over en rad brikker, og billen går 1 rute og kan klatre oppå en brikke; bikuben må holde sammen under hele flyttingen, og glidninger kan ikke passere gjennom en trang åpning som klemmes av brikker på begge sider.',
+      'Omring motstanderens dronning (alle 6 tilstøtende ruter besatt) for å vinne; å omringe begge dronningene samtidig eller gjenta samme stilling tre ganger gir uavgjort.',
+    ],
+    ms: [
+      'Hive tidak mempunyai papan. Setiap pihak mempunyai 11 buah: 1 Ratu Lebah, 2 Laba-laba, 2 Kumbang, 3 Belalang dan 3 Semut Tentera. Buah pertama pemain pertama boleh diletakkan di mana-mana; buah pertama pemain kedua mesti bersebelahan dengannya. Selepas itu, buah baharu hanya boleh bersebelahan dengan buah sendiri dan tidak boleh bersebelahan dengan buah lawan.',
+      'Ratu Lebah mesti diletakkan dalam 4 giliran pertama, dan hanya selepas itu buah boleh digerakkan. Ratu Lebah bergerak 1 petak, Laba-laba 3 petak, Semut Tentera meluncur seberapa jauh pun, Belalang melompat lurus melepasi deretan buah, dan Kumbang bergerak 1 petak serta boleh memanjat ke atas buah; sepanjang pergerakan sarang mesti kekal bersambung, dan gelongsoran tidak boleh melalui celah yang terapit di kedua-dua belah.',
+      'Kepung Ratu Lebah lawan (6 petak bersebelahan mesti dipenuhi) untuk menang; mengepung kedua-dua Ratu Lebah serentak atau mengulang kedudukan yang sama tiga kali ialah seri.',
+    ],
+    el: [
+      'Η κυψέλη δεν έχει σκακιέρα. Κάθε πλευρά έχει 11 πιόνια: 1 μέλισσα βασίλισσα, 2 αράχνες, 2 σκαθάρια, 3 ακρίδες και 3 μυρμήγκια στρατιώτες. Το πρώτο πιόνι του πρώτου παίκτη μπαίνει οπουδήποτε· το πρώτο πιόνι του δεύτερου παίκτη πρέπει να ακουμπάει εκείνο. Έπειτα, κάθε νέο πιόνι πρέπει να ακουμπάει μόνο δικά σας πιόνια και ποτέ πιόνι του αντιπάλου.',
+      'Η μέλισσα βασίλισσα πρέπει να μπει μέσα στις πρώτες 4 σειρές σας και μόνο μετά επιτρέπεται να μετακινείτε πιόνια. Η μέλισσα κινείται 1 θέση, η αράχνη 3, το μυρμήγκι στρατιώτης γλιστράει όσο μακριά θέλει, η ακρίδα πηδάει σε ευθεία πάνω από συνεχόμενα πιόνια και το σκαθάρι κινείται 1 θέση και μπορεί να σκαρφαλώσει πάνω σε πιόνι· η κυψέλη πρέπει να μένει ενιαία σε όλη τη διαδρομή και το γλίστρημα δεν επιτρέπεται μέσα από στενωπό που κλείνει από πιόνια και στις δύο πλευρές.',
+      'Περικυκλώστε τη μέλισσα βασίλισσα του αντιπάλου (και οι 6 γειτονικές θέσεις κατειλημμένες) και κερδίζετε· αν περικυκλωθούν ταυτόχρονα και οι δύο βασίλισσες ή η ίδια θέση επαναληφθεί τρεις φορές, είναι ισοπαλία.',
+    ],
+    fi: [
+      'Hivessä ei ole lautaa. Kummallakin puolella on 11 nappulaa: 1 kuningatar, 2 hämähäkkiä, 2 koppakuoriaista, 3 heinäsirkkaa ja 3 sotilasmuurahaista. Ensimmäisen pelaajan ensimmäinen nappula saa mennä mihin tahansa; toisen pelaajan ensimmäisen nappulan on oltava sen vieressä. Sen jälkeen uusien nappuloiden on kosketettava vain omia nappuloita, ei koskaan vastustajan nappulaa.',
+      'Kuningatar on asetettava ensimmäisten 4 vuorosi aikana, ja vasta sen jälkeen voit siirtää nappuloita. Kuningatar liikkuu 1 ruudun, hämähäkki 3 ruutua, sotilasmuurahainen liukuu minkä tahansa matkan, heinäsirkka hyppää suoraan nappularivin yli ja koppakuoriainen liikkuu 1 ruudun ja voi kiivetä nappulan päälle; pesän on pysyttävä yhtenäisenä koko siirron ajan, eikä liukuminen saa kulkea molemmin puolin puristetun raon läpi.',
+      'Ympäröi vastustajan kuningatar (kaikki 6 vierekkäistä ruutua miehitetty) voittaaksesi; molempien kuningatarten samanaikainen ympäröiminen tai saman aseman toistuminen kolme kertaa on tasapeli.',
+    ],
+    cs: [
+      'Hive nemá hrací desku. Každá strana má 11 kamenů: 1 včelí královnu, 2 pavouky, 2 brouky, 3 kobylky a 3 mravence vojáky. První kámen prvního hráče lze položit kamkoli; první kámen druhého hráče musí sousedit s ním. Poté se nové kameny smějí dotýkat jen vlastních kamenů a nikdy kamenů soupeře.',
+      'Včelí královnu je nutné položit do prvních 4 tahů a teprve potom lze kameny pohybovat. Královna se pohybuje o 1 pole, pavouk o 3, mravenec voják klouže libovolně daleko, kobylka skáče po přímce přes souvislou řadu kamenů a brouk se pohybuje o 1 pole a může vylézt na kámen; během pohybu musí úl zůstat jedním spojeným celkem a klouzání nesmí projít štěrbinou sevřenou kameny z obou stran.',
+      'Obkličte královnu včel soupeře (všech 6 sousedních polí obsazeno) a vyhráváte; obklíčení obou královen najednou nebo trojí zopakování stejné pozice znamená remízu.',
+    ],
+    ro: [
+      'Hive nu are tablă. Fiecare parte are câte 11 piese: 1 regină, 2 păianjeni, 2 gândaci, 3 lăcuste și 3 furnici soldat. Prima piesă a primului jucător poate fi plasată oriunde; prima piesă a celui de-al doilea jucător trebuie să fie lipită de ea. După aceea, piesele noi trebuie să atingă doar piesele tale și niciodată o piesă a adversarului.',
+      'Regina trebuie plasată în primele tale 4 ture, și abia după aceea poți muta piese. Regina merge 1 spațiu, păianjenul 3 spații, furnica soldat alunecă oricâte spații, lăcusta sare în linie dreaptă peste un șir de piese, iar gândacul merge 1 spațiu și poate urca pe o piesă; stupul trebuie să rămână unit pe toată durata mutării, iar alunecările nu pot trece printr-o crăpătură strânsă din ambele părți.',
+      'Înconjoară regina adversarului (toate cele 6 spații adiacente ocupate) pentru a câștiga; înconjurarea simultană a ambelor regine sau repetarea aceleiași poziții de trei ori este remiză.',
+    ],
+    fil: [
+      'Walang board ang Hive. Bawat panig ay may 11 piyesa: 1 Reyna ng Bubuyog, 2 Gagamba, 2 Salaginto, 3 Tipaklong at 3 Langgang Sundalo. Ang unang piyesa ng unang manlalaro ay maaaring ilagay kahit saan; ang unang piyesa ng ikalawang manlalaro ay kailangang katabi nito. Pagkatapos, ang bagong piyesa ay dapat katabi lamang ng sarili mong mga piyesa at hindi kailanman katabi ng piyesa ng kalaban.',
+      'Kailangang mailagay ang Reyna ng Bubuyog sa loob ng unang 4 na turno; pagkatapos lamang mailagay ang Reyna ay maaari nang maglipat ng piyesa. Gumagalaw ang Reyna ng 1 puwang, ang Gagamba ng 3 puwang, ang Langgang Sundalo ay dumausdos sa gilid nang kahit gaano kalayo, ang Tipaklong ay lumulukso nang tuwid sa ibabaw ng magkakasunod na piyesa, at ang Salaginto ay gumagalaw ng 1 puwang at maaaring umakyat sa ibabaw ng piyesa; habang gumagalaw, kailangang manatiling buo ang pugad, at hindi maaaring dumaan ang pagdausdos sa siwang na naiipit ng mga piyesa sa magkabilang gilid.',
+      'Paligiran ang Reyna ng Bubuyog ng kalaban (lahat ng 6 na katabing puwang ay okupado) upang manalo; ang sabay na pagpaligid sa dalawang Reyna ng Bubuyog o ang pag-ulit ng parehong posisyon nang tatlong beses ay tabla.',
+    ],
+    fa: [
+      'کندو صفحه بازی ندارد. هر طرف 11 مهره دارد: 1 ملکه زنبور، 2 عنکبوت، 2 سوسک، 3 ملخ و 3 مورچه سرباز. نخستین مهره بازیکن اول را می‌توان هر جا گذاشت؛ نخستین مهره بازیکن دوم باید کنار آن قرار بگیرد. پس از آن، مهره تازه باید فقط کنار مهره‌های خودی باشد و هرگز کنار مهره حریف نباشد.',
+      'ملکه زنبور باید در 4 نوبت نخست شما گذاشته شود و تنها پس از آن می‌توانید مهره‌ها را حرکت دهید. ملکه 1 خانه می‌رود، عنکبوت 3 خانه، مورچه سرباز هر تعداد خانه می‌لغزد، ملخ در خط راست از روی ردیفی از مهره‌ها می‌پرد و سوسک 1 خانه می‌رود و می‌تواند روی مهره‌ای بالا برود؛ در تمام مدت حرکت کندو باید یکپارچه بماند و لغزش نباید از شکاف بسته عبور کند.',
+      'ملکه زنبور حریف را محاصره کنید (هر 6 خانه مجاور اشغال باشد) تا ببرید؛ محاصره هم‌زمان هر دو ملکه یا تکرار سه‌باره یک وضعیت مساوی است.',
+    ],
+    ur: [
+      'چھتے کا کوئی بورڈ نہیں ہوتا۔ ہر طرف 11 مہرے ہوتے ہیں: 1 ملکہ مکھی، 2 مکڑیاں، 2 بھنورے، 3 ٹڈیاں اور 3 سپاہی چیونٹیاں۔ پہلے کھلاڑی کا پہلا مہرہ کہیں بھی رکھا جا سکتا ہے؛ دوسرے کھلاڑی کا پہلا مہرہ اس کے ساتھ لگنا چاہیے۔ اس کے بعد نیا مہرہ صرف اپنے مہروں کے ساتھ لگ سکتا ہے، حریف کے مہرے کے ساتھ نہیں۔',
+      'ملکہ مکھی اپنی پہلی 4 باریوں کے اندر رکھنی ضروری ہے، اور اس کے بعد ہی مہرے چلائے جا سکتے ہیں۔ ملکہ 1 خانہ چلتی ہے، مکڑی 3 خانے، سپاہی چیونٹی کسی بھی تعداد میں خانے سرکتی ہے، ٹڈی سیدھی لکیر میں مہروں کی قطار کے اوپر سے چھلانگ لگاتی ہے، اور بھنورا 1 خانہ چلتا ہے اور کسی مہرے کے اوپر چڑھ سکتا ہے؛ چلتے وقت چھتہ ہر دم ایک جڑا ہوا ڈھانچہ رہنا چاہیے اور سرکنا ایسی دراڑ سے نہیں ہو سکتا جسے دونوں طرف سے مہروں نے بند کر دیا ہو۔',
+      'حریف کی ملکہ مکھی کو گھیر لیں (اس کے ملحقہ تمام 6 خانے بھرے ہوں) تو جیت ہو گی؛ بیک وقت دونوں ملکہ مکھیوں کو گھیرنا یا ایک ہی حالت تین بار دہرانا ڈرا ہے۔',
+    ],
+    he: [
+      'לכוורת אין לוח. לכל צד 11 כלים: 1 מלכת דבורים, 2 עכבישים, 2 חיפושיות, 3 חגבים ו-3 נמלי חיילים. את הכלי הראשון של השחקן הראשון אפשר להניח בכל מקום; הכלי הראשון של השחקן השני חייב לגעת בו. אחר כך כלי חדש חייב לגעת רק בכלים שלכם ומעולם לא בכלי היריב.',
+      'יש להניח את מלכת הדבורים בתוך 4 התורות הראשונים, ורק אחר כך מותר להזיז כלים. המלכה זזה 1 משבצת, העכביש 3, נמלת החיילים מחליקה כל מרחק, החגב קופץ בקו ישר מעל שורה של כלים, והחיפושית זזה 1 משבצת ויכולה לטפס על כלי; לאורך כל המהלך הכוורת חייבת להישאר מחוברת, והחלקה לא יכולה לעבור דרך חריץ שנצבט משני צדדיו.',
+      'הקיפו את מלכת הדבורים של היריב (כל 6 המשבצות הסמוכות תפוסות) וניצחתם; הקיפו את שתי המלכות בו זמנית או חזרו על אותו מצב שלוש פעמים — תיקו.',
+    ],
+    mr: [
+      'पोळ्याला पट नसतो. प्रत्येक बाजूकडे 11 सोंगट्या असतात: 1 राणी मधमाशी, 2 कोळी, 2 भुंगे, 3 टोळ आणि 3 सैनिक मुंग्या. पहिल्या खेळाडूची पहिली सोंगटी कुठेही ठेवता येते; दुसऱ्या खेळाडूची पहिली सोंगटी तिला लागून असावी. त्यानंतर नवीन सोंगटी फक्त स्वतःच्या सोंगट्यांना लागून ठेवता येते, प्रतिस्पर्ध्याच्या सोंगटीला नाही.',
+      'राणी मधमाशी पहिल्या 4 पाळ्यांमध्ये ठेवावीच लागते, आणि त्यानंतरच सोंगट्या हलवता येतात. राणी 1 खानं चालते, कोळी 3 खानं, सैनिक मुंगी काठावरून कितीही खानं सरकते, टोळ सरळ रेषेत सोंगट्यांच्या रांगेवरून उडी मारतो, आणि भुंगा 1 खानं चालतो व सोंगटीवर चढू शकतो; हलवताना पोळे नेहमी एकसंध राहिले पाहिजे, आणि दोन्ही बाजूंनी सोंगट्यांनी दाबून बंद केलेल्या फटीतून सरकता येत नाही.',
+      'प्रतिस्पर्ध्याची राणी मधमाशी घेरा (तिची लागून असलेली सर्व 6 खानं भरलेली असावी) म्हणजे विजय; एकाच वेळी दोन्ही राणी घेरणे किंवा तीच स्थिती तीन वेळा पुनरावृत्त होणे बरोबरी आहे.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */
