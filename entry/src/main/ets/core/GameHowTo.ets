@@ -62277,6 +62277,163 @@ export const HOW_TO: Record<string, HowTo> = {
       'चेंडू शिखरावर ठेवला किंवा उचलला की लगेच जिंकले; ज्याच्या पाळीत ठेवायला चेंडू नाही आणि उचलायलाही वैध चेंडू नाही, तो हरतो.',
     ],
   },
+  'kamisado': {
+    zh: [
+      '彩塔棋在 8×8 彩色棋盘上对弈，每方 8 座塔，每座塔对应棋盘上的一种颜色（共 8 色，每行每列各出现一次）。',
+      '电脑的黑顶塔先行，第一手可任选一座己方塔；此后每次都必须移动与对手上一步落点格颜色相同的那座己方塔。塔只能沿正前、左前或右前方向直线移动任意格，不能穿过或停在别的塔上。',
+      '先把任意一座塔走到对面底线的一方获胜；若一方被要求移动的塔无路可走，该方立即判负。',
+    ],
+    en: [
+      'Kamisado is played on an 8×8 coloured board. Each side has 8 towers, and each tower matches one of the board\'s colours (8 colours in all, each appearing once in every row and column).',
+      'The computer\'s black-topped towers move first and may choose any tower for the first move; after that, each player must move the tower whose colour matches the square the opponent\'s last move ended on. A tower moves any number of squares in a straight line directly forward, diagonally forward-left or diagonally forward-right, never passing through or landing on another tower.',
+      'The first player to move any tower onto the opponent\'s home row wins; a player required to move a tower that has no legal move loses immediately.',
+    ],
+    ja: [
+      'カミサドは 8×8 のカラーボードで遊びます。各陣営はタワーを 8 本持ち、各タワーはボード上の色のひとつに対応します（全 8 色、どの行と列にも各色が一度ずつ現れます）。',
+      'コンピューターの黒い頂のタワーが先手で、最初の一手は自陣の好きなタワーを選べます。その後は、相手の直前の着手の着地マスと同じ色のタワーを動かす必要があります。タワーは正面、左斜め前、右斜め前のいずれかへ直線状に好きなマス数だけ動かせますが、他のタワーを飛び越えたり、他のタワーのあるマスに止まったりはできません。',
+      '先にどれか一本のタワーを相手側のベースラインまで進めた側の勝ちです。動かすよう命じられたタワーに動けるマスがない場合は、その側は即座に負けになります。',
+    ],
+    ko: [
+      '카미사도는 8×8 컬러 보드에서 둡니다. 양쪽은 탑을 8개씩 가지며, 각 탑은 보드의 색 하나와 대응합니다(총 8색, 모든 행과 열에 각 색이 한 번씩 나타납니다).',
+      '컴퓨터의 검은 꼭대기 탑이 먼저 두며, 첫 수에는 아군 탑 중 아무거나 고를 수 있습니다. 그 뒤부터는 상대의 직전 수가 끝난 칸과 같은 색의 탑을 움직여야 합니다. 탑은 정면, 왼쪽 대각선 앞, 오른쪽 대각선 앞 방향으로 직선을 따라 원하는 만큼 움직일 수 있지만, 다른 탑을 지나치거나 다른 탑이 있는 칸에 설 수는 없습니다.',
+      '먼저 아무 탑이나 하나를 상대편 끝줄까지 보낸 쪽이 이깁니다. 이동해야 하는 탑을 움직일 수 있는 칸이 없으면 그쪽은 즉시 패배합니다.',
+    ],
+    es: [
+      'El Kamisado se juega en un tablero de colores de 8×8. Cada bando tiene 8 torres y cada torre corresponde a uno de los colores del tablero (8 colores en total, que aparecen una vez en cada fila y en cada columna).',
+      'Las torres con remate negro del ordenador mueven primero y pueden elegir cualquier torre propia en el primer movimiento; después, cada jugada debe mover la torre propia cuyo color coincida con la casilla donde terminó el movimiento anterior del rival. Una torre se mueve cualquier número de casillas en línea recta hacia delante, en diagonal hacia delante a la izquierda o hacia delante a la derecha, sin atravesar ni quedarse sobre otra torre.',
+      'Gana quien primero lleve cualquiera de sus torres hasta la fila opuesta; si a un jugador le toca mover una torre que no tiene ninguna jugada legal, pierde al instante.',
+    ],
+    fr: [
+      'Kamisado se joue sur un plateau coloré de 8×8. Chaque camp dispose de 8 tours, et chaque tour correspond à l\'une des couleurs du plateau (8 couleurs au total, chacune apparaissant une fois dans chaque ligne et chaque colonne).',
+      'Les tours à sommet noir de l\'ordinateur jouent en premier et peuvent choisir n\'importe laquelle de leurs tours pour le premier coup ; ensuite, chaque joueur doit déplacer la tour dont la couleur correspond à la case où s\'est terminé le dernier coup de l\'adversaire. Une tour se déplace d\'un nombre quelconque de cases en ligne droite vers l\'avant, en diagonale avant-gauche ou en diagonale avant-droite, sans jamais traverser ni occuper une autre tour.',
+      'Le premier à amener n\'importe laquelle de ses tours sur la rangée de fond adverse gagne ; si un joueur est tenu de déplacer une tour qui n\'a aucun coup légal, il perd immédiatement.',
+    ],
+    de: [
+      'Kamisado wird auf einem farbigen 8×8-Spielbrett gespielt. Jede Seite hat 8 Türme, und jeder Turm entspricht einer Farbe des Bretts (insgesamt 8 Farben, die in jeder Zeile und jeder Spalte genau einmal vorkommen).',
+      'Die Türme des Computers mit schwarzer Krone ziehen zuerst; für den ersten Zug darf der Computer einen beliebigen eigenen Turm wählen. Danach muss jeder Spieler den eigenen Turm ziehen, dessen Farbe mit dem Feld übereinstimmt, auf dem der letzte Zug des Gegners endete. Ein Turm zieht beliebig viele Felder in gerader Linie nach vorn, diagonal nach vorn links oder diagonal nach vorn rechts und darf weder durch einen anderen Turm hindurchziehen noch auf einem anderen Turm landen.',
+      'Wer zuerst einen beliebigen Turm auf die gegnerische Grundreihe zieht, gewinnt; wer den Turm ziehen muss, der keinen gültigen Zug hat, verliert sofort.',
+    ],
+    pt: [
+      'O Kamisado é jogado em um tabuleiro colorido de 8×8. Cada lado tem 8 torres, e cada torre corresponde a uma das cores do tabuleiro (8 cores no total, que aparecem uma vez em cada linha e em cada coluna).',
+      'As torres com topo preto do computador jogam primeiro e podem escolher qualquer torre sua no primeiro movimento; depois disso, cada jogador deve mover a torre cuja cor corresponde à casa onde terminou o último movimento do adversário. Uma torre se move qualquer número de casas em linha reta para a frente, na diagonal para a frente à esquerda ou para a frente à direita, sem atravessar nem parar sobre outra torre.',
+      'Vence quem primeiro levar qualquer uma de suas torres até a fileira oposta; se um jogador for obrigado a mover uma torre que não tem nenhum movimento legal, ele perde imediatamente.',
+    ],
+    ru: [
+      'В Камисадо играют на цветной доске 8×8. У каждой стороны по 8 башен, и каждая башня соответствует одному из цветов доски (всего 8 цветов, и в каждой строке и каждом столбце каждый цвет встречается ровно один раз).',
+      'Первыми ходят башни компьютера с чёрными верхушками, и в первом ходу компьютер может выбрать любую свою башню; затем каждый раз нужно ходить той своей башней, чей цвет совпадает с цветом клетки, на которой завершился последний ход соперника. Башня ходит по прямой вперёд, по диагонали вперёд-влево или вперёд-вправо на любое число клеток и не может перепрыгивать через другие башни или вставать на них.',
+      'Побеждает тот, кто первым доведёт любую из своих башен до противоположного края; если игрок обязан ходить башней, у которой нет ни одного допустимого хода, он сразу проигрывает.',
+    ],
+    it: [
+      'Il Kamisado si gioca su un tavoliere colorato 8×8. Ogni lato ha 8 torri, e ogni torre corrisponde a uno dei colori del tavoliere (8 colori in tutto, che compaiono una volta in ogni riga e in ogni colonna).',
+      'Le torri con la sommità nera del computer muovono per prime e possono scegliere qualsiasi torre al primo movimento; dopodiché ogni giocatore deve muovere la torre il cui colore corrisponde alla casella su cui si è concluso l\'ultimo movimento dell\'avversario. Una torre si muove di qualsiasi numero di caselle in linea retta in avanti, in diagonale in avanti a sinistra o in avanti a destra, senza attraversare né fermarsi su un\'altra torre.',
+      'Vince chi per primo porta una qualsiasi delle sue torri sulla riga opposta; se un giocatore è costretto a muovere una torre che non ha nessuna mossa legale, perde immediatamente.',
+    ],
+    ar: [
+      'تُلعب كاميسادو على رقعة ملوّنة 8×8، لكل طرف 8 أبراج، وكل برج يطابق أحد ألوان الرقعة (8 ألوان إجمالاً، كل لون يظهر مرة واحدة في كل صف وكل عمود).',
+      'تبدأ أبراج الكمبيوتر ذات القمة السوداء باللعب، ويمكنه في النقلة الأولى اختيار أي برج من أبراجه؛ وبعد ذلك يجب على كل لاعب تحريك البرج الذي يطابق لونه لون المربع الذي انتهت عنده نقلة الخصم الأخيرة. يتحرك البرج أي عدد من المربعات في خط مستقيم إلى الأمام أو قطرياً إلى الأمام يساراً أو قطرياً إلى الأمام يميناً، ولا يمكنه المرور فوق برج آخر أو الوقوف عليه.',
+      'يفوز من يصل بأي برج من أبراجه إلى الصف الأخير المقابل أولاً؛ أما من يُطلب منه تحريك برج ليس له أي نقلة ممكنة فيخسر فوراً.',
+    ],
+    tr: [
+      'Kamisado 8×8 renkli bir tahtada oynanır. Her tarafta 8 kule vardır ve her kule tahtadaki bir renkle eşleşir (toplam 8 renk; her satır ve sütunda her renk bir kez görünür).',
+      'Bilgisayarın siyah tepeli kuleleri ilk hamleyi yapar ve ilk hamlede istediği kuleyi seçebilir; sonrasında her oyuncu, rakibin bir önceki hamlesini bitirdiği karenin rengiyle aynı renkteki kulesini oynatmak zorundadır. Bir kule düz ileri, çapraz sol ileri veya çapraz sağ ileri yönde istediği kadar kare hareket eder; başka bir kulenin üzerinden geçemez ve onun üzerine konamaz.',
+      'Bir kulesini karşı taban sırasına ilk ulaştıran oyuncu kazanır; oynatmak zorunda olduğu kulenin hiçbir yasal hamlesi yoksa o oyuncu hemen kaybeder.',
+    ],
+    vi: [
+      'Kamisado được chơi trên bàn cờ đầy màu sắc 8×8. Mỗi bên có 8 tòa tháp, mỗi tòa ứng với một màu trên bàn cờ (tổng cộng 8 màu, mỗi màu xuất hiện đúng một lần ở mỗi hàng và mỗi cột).',
+      'Các tòa tháp có đỉnh màu đen của máy tính đi trước và được chọn tùy ý một tòa tháp cho nước đầu tiên; sau đó, mỗi người chơi bắt buộc phải di chuyển tòa tháp có màu trùng với ô mà nước đi cuối cùng của đối thủ kết thúc. Một tòa tháp có thể di chuyển bất kỳ số ô nào theo đường thẳng tiến thẳng về phía trước, chéo sang trái về phía trước hoặc chéo sang phải về phía trước, không được đi xuyên qua hay dừng trên tòa tháp khác.',
+      'Bên nào đưa được một trong các tòa tháp của mình tới hàng cuối của đối phương trước thì thắng; bên nào bị buộc phải di chuyển một tòa tháp mà không có nước đi hợp lệ thì lập tức thua.',
+    ],
+    id: [
+      'Kamisado dimainkan di papan berwarna 8×8. Masing-masing pihak memiliki 8 menara, dan setiap menara cocok dengan salah satu warna papan (total 8 warna, masing-masing muncul sekali di setiap baris dan kolom).',
+      'Menara bertutup hitam milik komputer melangkah lebih dulu dan bebas memilih menara mana pun untuk langkah pertama; setelah itu, setiap pemain harus menggerakkan menara yang warnanya sama dengan petak tempat langkah terakhir lawan berakhir. Menara bergerak sejumlah petak dalam garis lurus tepat ke depan, serong kiri depan, atau serong kanan depan, tanpa melewati atau mendarat di menara lain.',
+      'Pemain yang lebih dulu menggerakkan salah satu menaranya hingga ke baris pangkal lawan menang; pemain yang diwajibkan menggerakkan menara tanpa langkah sah langsung kalah.',
+    ],
+    hi: [
+      'कामिसादो 8×8 के रंगीन बोर्ड पर खेला जाता है। हर पक्ष के पास 8 बुर्ज होते हैं, और हर बुर्ज बोर्ड के एक रंग से मेल खाता है (कुल 8 रंग, जिनमें से हर एक हर पंक्ति और हर स्तंभ में एक बार आता है)।',
+      'कंप्यूटर के काली चोटी वाले बुर्ज पहले चलते हैं और पहली चाल में अपना कोई भी बुर्ज चुन सकते हैं; उसके बाद हर बार वही अपना बुर्ज चलाना होता है जिसका रंग प्रतिद्वंद्वी की पिछली चाल के अंतिम खाने के रंग से मेल खाता हो। बुर्ज को केवल सीधे आगे, तिरछे आगे-बाएँ या तिरछे आगे-दाएँ सीधी रेखा में किसी भी संख्या में खाने तक चलाया जा सकता है, पर किसी दूसरे बुर्ज के आर-पार नहीं जा सकते और न ही उस पर रुक सकते हैं।',
+      'जो पक्ष सबसे पहले अपना कोई भी बुर्ज प्रतिद्वंद्वी की आखिरी पंक्ति तक पहुँचा देता है वह जीत जाता है; और यदि किसी पक्ष को ऐसा बुर्ज चलाने के लिए कहा जाए जिसके पास जाने की कोई जगह न हो, तो वह पक्ष तुरंत हार जाता है।',
+    ],
+    nl: [
+      'Kamisado wordt gespeeld op een gekleurd bord van 8×8. Elke kant heeft 8 torens, en elke toren komt overeen met een van de kleuren van het bord (8 kleuren in totaal, die in elke rij en elke kolom een keer voorkomen).',
+      'De torens met een zwarte top van de computer zetten eerst en mogen bij de eerste zet elke toren kiezen; daarna moet elke speler de toren verplaatsen waarvan de kleur overeenkomt met het vakje waarop de laatste zet van de tegenstander eindigde. Een toren beweegt een willekeurig aantal vakjes in een rechte lijn recht vooruit, schuin vooruit naar links of schuin vooruit naar rechts, en mag niet over een andere toren heen springen of erop landen.',
+      'Wie als eerste een van zijn torens op de verste rij van de tegenstander zet, wint onmiddellijk; een speler die een toren moet verplaatsen die geen enkele geldige zet heeft, verliest onmiddellijk.',
+    ],
+    pl: [
+      'Kamisado rozgrywa się na kolorowej planszy 8×8. Każda strona ma 8 wież, a każda wieża odpowiada jednemu z kolorów planszy (łącznie 8 kolorów, każdy występuje raz w każdym rzędzie i każdej kolumnie).',
+      'Wieże komputera z czarnym wierzchołkiem ruszają się pierwsze i w pierwszym ruchu komputer może wybrać dowolną swoją wieżę; potem za każdym razem trzeba ruszyć tę własną wieżę, której kolor jest taki sam jak kolor pola, na którym zakończył się ostatni ruch przeciwnika. Wieża porusza się o dowolną liczbę pól w linii prostej — do przodu, ukośnie do przodu w lewo lub ukośnie do przodu w prawo — i nie może przeskakiwać przez inne wieże ani na nich stawać.',
+      'Wygrywa ten, kto pierwszy doprowadzi dowolną swoją wieżę do ostatniego rzędu przeciwnika; gracz, który musi ruszyć wieżę bez żadnego dostępnego ruchu, natychmiast przegrywa.',
+    ],
+    uk: [
+      'Камісадо — це гра на кольоровій дошці 8×8. У кожного гравця 8 веж, і кожна вежа відповідає одному з кольорів дошки (усього 8 кольорів, кожен трапляється в кожному рядку й кожному стовпці рівно один раз).',
+      'Вежі комп’ютера з чорним верхом ходять першими, і першим ходом комп’ютер може вибрати будь-яку свою вежу; далі щоразу треба рухати ту власну вежу, колір якої збігається з кольором клітинки, де завершився останній хід суперника. Вежа може рухатися на будь-яку кількість клітинок по прямій — уперед, по діагоналі вліво-вперед або вправо-вперед — і не може перестрибувати через інші вежі чи ставати на них.',
+      'Перемагає той, хто першим доведе будь-яку свою вежу до дальнього ряду суперника; якщо ж гравця зобов’язано рухати вежу, яка не має жодного можливого ходу, він одразу програє.',
+    ],
+    sv: [
+      'Kamisado spelas på ett färgat 8×8-bräde. Varje sida har 8 torn, och varje torn matchar en av brädets färger (8 färger totalt, var och en förekommer en gång i varje rad och varje kolumn).',
+      'Datorns torn med svart topp gör första draget och får välja vilket torn som helst; därefter måste varje spelare flytta det torn vars färg matchar rutan där motståndarens senaste drag slutade. Ett torn flyttas valfritt antal rutor i rak linje rakt framåt, diagonalt framåt-vänster eller diagonalt framåt-höger och får aldrig passera genom eller landa på ett annat torn.',
+      'Den som först flyttar ett torn till motståndarens hemrad vinner; en spelare som måste flytta ett torn utan lagliga drag förlorar genast.',
+    ],
+    da: [
+      'Kamisado spilles på et farvet 8×8-bræt. Hver side har 8 tårne, og hvert tårn svarer til en af brættets farver (8 farver i alt, hver af dem findes én gang i hver række og hver kolonne).',
+      'Computerens tårne med sort top starter og må vælge et vilkårligt tårn til det første træk; derefter skal hver spiller flytte det tårn, hvis farve matcher feltet, hvor modstanderens seneste træk endte. Et tårn flytter et vilkårligt antal felter i lige linje direkte fremad, diagonalt fremad-venstre eller diagonalt fremad-højre og må aldrig passere gennem eller lande på et andet tårn.',
+      'Den spiller, der først flytter et tårn op på modstanderens bagerste række, vinder; en spiller, der skal flytte et tårn uden lovlige træk, taber straks.',
+    ],
+    nb: [
+      'Kamisado spilles på et farget 8×8-brett. Hver side har 8 tårn, og hvert tårn samsvarer med en av brettets farger (8 farger totalt, hver av dem forekommer én gang i hver rad og hver kolonne).',
+      'Datamaskinens tårn med svart topp går først og kan velge hvilket som helst tårn til første trekk; etter det må hver spiller flytte det tårnet hvis farge samsvarer med ruten der motstanderens forrige trekk endte. Et tårn flyttes et valgfritt antall ruter i rett linje rett frem, diagonalt fremover-venstre eller diagonalt fremover-høyre og kan aldri passere gjennom eller lande på et annet tårn.',
+      'Den som først flytter et tårn til motstanderens hjemmerad, vinner; en spiller som må flytte et tårn uten lovlige trekk, taper umiddelbart.',
+    ],
+    ms: [
+      'Kamisado dimainkan di atas papan berwarna 8×8. Setiap pihak mempunyai 8 menara, dan setiap menara sepadan dengan salah satu warna papan (jumlahnya 8 warna, masing-masing muncul sekali dalam setiap baris dan lajur).',
+      'Menara bertutup hitam milik komputer bergerak dahulu dan boleh memilih mana-mana menara untuk langkah pertama; selepas itu, setiap pemain mesti menggerakkan menara yang warnanya sama dengan petak tempat langkah terakhir lawan berakhir. Menara bergerak sebarang bilangan petak dalam garis lurus tepat ke hadapan, menyerong kiri hadapan atau menyerong kanan hadapan, tanpa melintasi atau mendarat di atas menara lain.',
+      'Pemain pertama yang menggerakkan mana-mana menara hingga ke baris pangkal lawan menang; pemain yang diwajibkan menggerakkan menara tanpa langkah sah terus kalah.',
+    ],
+    el: [
+      'Το Καμισάντο παίζεται σε πολύχρωμη σκακιέρα 8×8. Κάθε πλευρά έχει 8 πύργους και κάθε πύργος αντιστοιχεί σε ένα από τα χρώματα της σκακιέρας (8 χρώματα συνολικά, καθένα εμφανίζεται μία φορά σε κάθε γραμμή και κάθε στήλη).',
+      'Οι πύργοι του υπολογιστή με μαύρη κορυφή παίζουν πρώτοι και στην πρώτη κίνηση ο υπολογιστής μπορεί να επιλέξει οποιονδήποτε δικό του πύργο· μετά, κάθε φορά ο παίκτης πρέπει να κινήσει τον δικό του πύργο που το χρώμα του ταιριάζει με το χρώμα του τετραγώνου στο οποίο τελείωσε η τελευταία κίνηση του αντιπάλου. Ο πύργος κινείται οποιονδήποτε αριθμό τετραγώνων ευθεία μπροστά, διαγώνια μπροστά αριστερά ή διαγώνια μπροστά δεξιά, χωρίς να μπορεί να προσπεράσει ή να σταθεί πάνω σε άλλον πύργο.',
+      'Νικά όποιος φέρει πρώτος οποιονδήποτε πύργο του στην απέναντι τελευταία γραμμή· αν ένας παίκτης κληθεί να κινήσει πύργο που δεν έχει καμία νόμιμη κίνηση, χάνει αμέσως.',
+    ],
+    fi: [
+      'Kamisado pelataan värikkäällä 8×8-laudalla. Kummallakin puolella on 8 tornia, ja jokainen torni vastaa yhtä laudan väreistä (8 väriä yhteensä, kukin esiintyy kerran jokaisella rivillä ja jokaisessa sarakkeessa).',
+      'Tietokoneen mustakattoiset tornit aloittavat ja saavat valita minkä tahansa tornin ensimmäiseen siirtoon; sen jälkeen kunkin pelaajan on siirrettävä torni, jonka väri vastaa ruutua, johon vastustajan edellinen siirto päättyi. Tornia siirretään mikä tahansa määrä ruutuja suoraan linjaa eteenpäin, vinottain eteenpäin vasemmalle tai vinottain eteenpäin oikealle, eikä se saa koskaan kulkea toisen tornin läpi tai pysähtyä sen päälle.',
+      'Se, joka siirtää ensimmäisenä tornin vastustajan takariville, voittaa; pelaaja, jonka on siirrettävä tornia, jolla ei ole laillisia siirtoja, häviää heti.',
+    ],
+    cs: [
+      'Kamisado se hraje na barevné desce 8×8. Každá strana má 8 věží a každá věž odpovídá jedné z barev desky (celkem 8 barev, každá se v každé řadě a každém sloupci objeví právě jednou).',
+      'Věže počítače s černými vršky táhnou první a v prvním tahu může počítač zvolit libovolnou svou věž; poté musí každý hráč táhnout vždy tou vlastní věží, jejíž barva odpovídá barvě pole, na kterém skončil poslední tah soupeře. Věž se může pohybovat o libovolný počet polí rovně vpřed, šikmo vlevo vpřed nebo šikmo vpravo vpřed a nesmí přeskakovat přes jiné věže ani na nich zastavit.',
+      'Vyhrává ten, kdo první dovede libovolnou svou věž na protější řadu soupeře; hráč, který musí táhnout věží, jež nemá žádný možný tah, okamžitě prohrává.',
+    ],
+    ro: [
+      'Kamisado se joacă pe o tablă colorată de 8×8. Fiecare parte are 8 turnuri, iar fiecare turn corespunde uneia dintre culorile tablei (8 culori în total, fiecare apărând o dată pe fiecare rând și fiecare coloană).',
+      'Turnurile cu vârf negru ale calculatorului se mișcă primele și pot alege orice turn pentru prima mutare; după aceea, fiecare jucător trebuie să miște turnul a cărui culoare corespunde pătratului pe care s-a terminat ultima mutare a adversarului. Un turn se deplasează oricâte pătrate în linie dreaptă direct înainte, diagonal înainte-stânga sau diagonal înainte-dreapta și nu poate trece niciodată prin sau nu poate ateriza pe alt turn.',
+      'Câștigă primul jucător care duce orice turn pe linia de fund a adversarului; un jucător căruia i se cere să miște un turn fără mutări legale pierde imediat.',
+    ],
+    fil: [
+      'Nilalaro ang Kamisado sa isang makulay na board na 8×8. May 8 tore ang bawat panig, at bawat tore ay katumbas ng isa sa mga kulay ng board (8 kulay sa kabuuan, bawat isa ay lumilitaw nang isang beses sa bawat hilera at kolum).',
+      'Ang mga torong may itim na tuktok ng computer ang maunang gumalaw at maaaring pumili ng kahit anong tore sa unang galaw; pagkatapos niyon, kailangang igalaw ng bawat manlalaro ang torong may kulay na katulad ng parisukat na pinagtapusan ng huling galaw ng kalaban. Ang tore ay gumagalaw ng kahit ilang parisukat sa tuwid na linya nang diretso sa harap, pahilis sa kaliwa-harap o pahilis sa kanan-harap, at hindi maaaring dumaan o tumigil sa ibabaw ng ibang tore.',
+      'Ang unang manlalaro na makapaggalaw ng kahit alin sa kanyang tore hanggang sa dulong hilera ng kalaban ay nananalo; ang manlalarong inutusang igalaw ang isang tore na walang legal na galaw ay agad na natatalo.',
+    ],
+    fa: [
+      'کامیسادو روی یک صفحه رنگارنگ 8×8 انجام می‌شود؛ هر طرف 8 برج دارد و هر برج با یکی از رنگ‌های صفحه مطابقت دارد (در مجموع 8 رنگ که هر کدام در هر سطر و هر ستون یک بار ظاهر می‌شوند).',
+      'برج‌های سیاه‌سر کامپیوتر اول حرکت می‌کنند و در حرکت اول می‌توانند هر یک از برج‌های خود را انتخاب کنند؛ پس از آن، در هر نوبت باید همان برج خود بازیکن حرکت کند که رنگش با خانه‌ای که حرکت قبلی حریف در آن تمام شده یکسان است. برج فقط می‌تواند در یکی از جهت‌های مستقیم روبه‌رو، مورب به جلو-چپ یا مورب به جلو-راست هر تعداد خانه جابه‌جا شود، اما نمی‌تواند از برج دیگری عبور کند یا روی آن بایستد.',
+      'طرفی که اول هر یک از برج‌هایش را به خط پایانی حریف برساند برنده است؛ اگر طرفی مجبور به حرکت برجی باشد که هیچ راهی برای رفتن ندارد، همان لحظه بازنده اعلام می‌شود.',
+    ],
+    ur: [
+      'کامیساڈو 8×8 کے رنگین بورڈ پر کھیلا جاتا ہے۔ ہر طرف کے پاس 8 مینار ہوتے ہیں، اور ہر مینار بورڈ کے کسی ایک رنگ سے مطابقت رکھتا ہے (کل 8 رنگ، جن میں سے ہر ایک ہر قطار اور ہر ستون میں ایک بار آتا ہے)۔',
+      'کمپیوٹر کے سیاہ سر والے مینار پہلے چلتے ہیں اور پہلی چال میں اپنا کوئی بھی مینار چن سکتے ہیں؛ اس کے بعد ہر بار وہی اپنا مینار چلانا ہوتا ہے جس کا رنگ مخالف کی پچھلی چال کے آخری خانے سے ملتا ہو۔ مینار صرف سیدھا آگے، ترچھا آگے بائیں یا ترچھا آگے دائیں سیدھی لائن میں کسی بھی تعداد میں خانے حرکت کر سکتا ہے، مگر کسی دوسرے مینار کے پار سے نہیں گزر سکتا اور نہ اس پر رک سکتا ہے۔',
+      'جو طرف سب سے پہلے اپنا کوئی بھی مینار مخالف کی آخری قطار تک پہنچا دے وہ جیت جاتا ہے؛ اور اگر کسی طرف کو ایسا مینار چلانے کا کہا جائے جس کے پاس جانے کی کوئی جگہ نہ ہو تو وہ فوراً ہار جاتا ہے۔',
+    ],
+    he: [
+      'קמיסאדו משוחק על לוח צבעוני בגודל 8×8. לכל צד 8 מגדלים, וכל מגדל תואם לאחד מצבעי הלוח (8 צבעים בסך הכול, שכל אחד מהם מופיע פעם אחת בכל שורה ובכל עמודה).',
+      'המגדלים בעלי הראש השחור של המחשב זזים ראשונים, ובמהלך הראשון אפשר לבחור כל מגדל שהוא של השחקן; לאחר מכן, בכל תור חייבים להזיז את אותו מגדל של השחקן שצבעו זהה למשבצת שבה הסתיים המהלך הקודם של היריב. המגדל יכול לזוז רק ישר קדימה, באלכסון קדימה-שמאלה או באלכסון קדימה-ימינה, בכל מספר משבצות, ואסור לו לעבור דרך מגדל אחר או לעצור עליו.',
+      'הצד שמזיז ראשון מגדל כלשהו אל השורה האחרונה של היריב מנצח; אם שחקן נדרש להזיז מגדל שאין לו שום מהלך, אותו שחקן מפסיד מיד.',
+    ],
+    mr: [
+      'कामिसाडो 8×8 च्या रंगीत फलकावर खेळला जातो. प्रत्येक बाजूकडे 8 बुरुज असतात आणि प्रत्येक बुरुज फलकावरील एका रंगाशी जुळतो (एकूण 8 रंग; प्रत्येक रंग प्रत्येक ओळीत व प्रत्येक स्तंभात एकदाच येतो).',
+      'संगणकाचे काळ्या टोकाचे बुरुज आधी चालतात व पहिल्या चालीत स्वतःचा कोणताही बुरुज निवडू शकतात; त्यानंतर प्रत्येक वेळी प्रतिस्पर्ध्याच्या मागील चालीच्या शेवटच्या घराच्या रंगाशी जुळणारा आपला तोच बुरुज हलवावा लागतो. बुरुज फक्त सरळ पुढे, तिरकस पुढे-डावीकडे किंवा तिरकस पुढे-उजवीकडे सरळ रेषेत कितीही घरे हलवता येतो, पण दुसऱ्या बुरुजातून जाता येत नाही किंवा त्यावर थांबता येत नाही.',
+      'जी बाजू सर्वात आधी आपला कोणताही बुरुज प्रतिस्पर्ध्याच्या शेवटच्या रांगेपर्यंत पोहोचवते ती जिंकते; आणि एखाद्या बाजूस अशा बुरुजाला हलवायला सांगितले गेले ज्याला जाण्याची कोणतीही जागा नाही, तर ती बाजू लगेच हरते.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

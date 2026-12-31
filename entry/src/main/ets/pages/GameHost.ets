@@ -264,6 +264,7 @@ import { GUr } from '../games/GUr';
 import { GPyramid } from '../games/GPyramid';
 import { GGinRummy } from '../games/GGinRummy';
 import { GPylos } from '../games/GPylos';
+import { GKamisado } from '../games/GKamisado';
 import { GLockPattern } from '../games/GLockPattern';
 import { GLogicalSyllogisms } from '../games/GLogicalSyllogisms';
 import { GMagicSquares } from '../games/GMagicSquares';
@@ -1299,7 +1300,7 @@ struct GameHost {
       || this.gameId === 'tidal_four' || this.gameId === 'nine_morris' || this.gameId === 'banqi'
       || this.gameId === 'pentago' || this.gameId === 'haul' || this.gameId === 'muster'
       || this.gameId === 'tripod' || this.gameId === 'the_green' || this.gameId === 'curb_kiss' || this.gameId === 'quoridor' || this.gameId === 'quarto'
-      || this.gameId === 'triad' || this.gameId === 'hidato' || this.gameId === 'yote' || this.gameId === 'bagh_chal' || this.gameId === 'surakarta' || this.gameId === 'dara' || this.gameId === 'dobutsu_shogi' || this.gameId === 'fanorona' || this.gameId === 'onitama' || this.gameId === 'cribbage' || this.gameId === 'lines_of_action' || this.gameId === 'light_trails' || this.gameId === 'shobu' || this.gameId === 'tchoukaillon' || this.gameId === 'cantstop' || this.gameId === 'ur' || this.gameId === 'pyramid' || this.gameId === 'gin_rummy' || this.gameId === 'pylos';
+      || this.gameId === 'triad' || this.gameId === 'hidato' || this.gameId === 'yote' || this.gameId === 'bagh_chal' || this.gameId === 'surakarta' || this.gameId === 'dara' || this.gameId === 'dobutsu_shogi' || this.gameId === 'fanorona' || this.gameId === 'onitama' || this.gameId === 'cribbage' || this.gameId === 'lines_of_action' || this.gameId === 'light_trails' || this.gameId === 'shobu' || this.gameId === 'tchoukaillon' || this.gameId === 'cantstop' || this.gameId === 'ur' || this.gameId === 'pyramid' || this.gameId === 'gin_rummy' || this.gameId === 'pylos' || this.gameId === 'kamisado';
   }
 
   /** 内容容易超过可用高的游戏：保持顶部对齐，避免居中后上下被切 */
@@ -3163,6 +3164,8 @@ struct GameHost {
             GLightTrails({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'pylos') {
             GPylos({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
+        } else if (this.gameId === 'kamisado') {
+          GKamisado({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'gin_rummy') {
             GGinRummy({ theme: this.theme(), restartToken: this.nonce, onFinish: (r) => this.handleFinish(r) })
           } else if (this.gameId === 'pyramid') {
