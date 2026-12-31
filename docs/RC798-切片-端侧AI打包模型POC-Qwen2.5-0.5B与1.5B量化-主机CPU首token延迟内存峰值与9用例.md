@@ -91,3 +91,7 @@
 - 端侧模型：仅主机 PoC；arm64 交叉编译、NAPI 封装、真机五要素复测、黑白名单与回退护栏实现均待做；`localChatModel` 路线 A 的真机可用性仍未验证。
 - 本次主机实测不代表真机；结论「1.5B 仅可做低风险文案、事实/数值必须确定性引擎生成」需在真机与更多用例上复验。
 - 既有遗留不变：GAME_NAME 孤儿行 life/sieve、ur 深色首启底部按钮、Onitama 真机项、release 旧包、C/D <20GB；onemore_fold userdata 现为 RC796 迷你验证包。
+
+---
+
+**补记（RC799，同日）**：llama.cpp b13847 已用 OHOS NDK 交叉编译为 arm64-v8a 共享库（2 处 musl 兼容小补丁），实测运行时 **8,430,752 B（8.04 MB）**（libllama 5.83 + libggml-cpu 1.08 + libggml-base 0.93 + libggml 0.19 MB；AArch64 ELF 校验通过）→ §三「运行时估 10–25 MB」作废；包体增量更新：0.5B 配置 ≈ +437–438 MB（10.9–11.0%），1.5B 配置 ≈ +1,075–1,080 MB（26.9–27.0%）。见 `docs/RC799-切片-llama.cpp-OHOS-arm64交叉编译-运行时实测8.04MB-NAPI集成前置.md`。
