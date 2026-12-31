@@ -61963,6 +61963,163 @@ export const HOW_TO: Record<string, HowTo> = {
       'पिरॅमिडवरील सर्व 28 पत्ते काढले की तुम्ही जिंकता. संकेत योग्य जोडी किंवा एकटा K दाखवतो; शंका असल्यास अनडू करा किंवा पुन्हा सुरू करा. उरलेल्या पत्त्यांची संख्या वरती सतत दिसते.',
     ],
   },
+  'gin_rummy': {
+    zh: [
+      '52 张牌，双方各 10 张，牌堆 31 张，弃牌堆 1 张。',
+      '每回合先摸一张（牌堆或弃牌堆顶），再弃一张；凑顺子与刻子，余牌不超过 10 点可以敲牌，先把总分打到 100 分获胜。',
+      '金拉米：敲牌后余牌为 0（全部成组），电脑不能贴牌，你直接得电脑余牌 + 25 分。',
+    ],
+    en: [
+      '52 cards: each player gets 10, the stock holds 31, and the discard pile starts with 1.',
+      'Each turn draw one card (from the stock or the top of the discard pile), then discard one; build runs and sets, knock with 10 or less deadwood, and be first to reach 100 points.',
+      'Gin: knock with 0 deadwood (every card melded) — the computer cannot lay off, and you score its deadwood plus 25.',
+    ],
+    ja: [
+      '52 枚のカードで遊びます。双方に 10 枚ずつ配り、山札は 31 枚、捨て札は 1 枚です。',
+      '各ターンではまずカードを一枚引き（山札か捨て札の一番上）、その後で一枚捨てます。順子とセットを作り、デッドウッドが 10 点以下ならノックでき、先に合計 100 点に達した方が勝ちです。',
+      'ジン・ラミー：ノック後のデッドウッドが 0（すべてのカードがメルド済み）なら、コンピューターはレイオフできず、あなたはコンピューターのデッドウッド + 25 点をそのまま獲得します。',
+    ],
+    ko: [
+      '카드 52장으로 진행하며, 양쪽에 10장씩, 카드 더미는 31장, 버린 더미는 1장으로 시작합니다.',
+      '각 차례에는 먼저 카드 한 장을 뽑고(카드 더미 또는 버린 더미 맨 위), 그다음 한 장을 버립니다. 런과 세트를 만들고 데드우드가 10점 이하면 노크할 수 있으며, 먼저 합계 100점에 도달한 쪽이 이깁니다.',
+      '진 러미: 노크 후 데드우드가 0이면(모든 카드를 멜드) 컴퓨터는 레이오프할 수 없고, 내가 컴퓨터의 데드우드 + 25점을 그대로 얻습니다.',
+    ],
+    es: [
+      '52 cartas: cada jugador recibe 10, el mazo tiene 31 y el descarte empieza con 1.',
+      'En cada turno, roba primero una carta (del mazo o de la parte superior del descarte) y luego descarta una; forma escaleras y grupos, toca con 10 puntos muertos o menos y sé el primero en llegar a 100 puntos.',
+      'Gin: al tocar con 0 puntos muertos (todo combinado), el ordenador no puede añadir nada y sumas sus puntos muertos + 25.',
+    ],
+    fr: [
+      '52 cartes : chaque joueur en reçoit 10, la pioche en compte 31 et la défausse commence avec 1 carte.',
+      'À chaque tour, piochez d\'abord une carte (dans la pioche ou au sommet de la défausse), puis défaussez-en une ; formez suites et ensembles, frappez avec 10 points morts ou moins et soyez le premier à 100 points.',
+      'Gin : frappez avec 0 point mort (toutes les cartes groupées) — l\'ordinateur ne peut rien ajouter et vous marquez ses points morts + 25.',
+    ],
+    de: [
+      '52 Karten: Jeder Spieler erhält 10, der Stapel hat 31 Karten und die Ablage beginnt mit 1 Karte.',
+      'Ziehe pro Zug zuerst eine Karte (vom Stapel oder von der Ablage), lege dann eine ab; bilde Folgen und Sätze, klopfe mit höchstens 10 Fehlpunkten und erreiche als Erster 100 Punkte.',
+      'Gin: Klopfe mit 0 Fehlpunkten (alle Karten vermeldet) — der Computer darf nichts anlegen und du bekommst seine Fehlpunkte + 25.',
+    ],
+    pt: [
+      '52 cartas: cada jogador recebe 10, o monte tem 31 e o descarte começa com 1.',
+      'Em cada turno, puxe primeiro uma carta (do monte ou do topo do descarte) e depois descarte uma; forme sequências e conjuntos, bata com 10 pontos mortos ou menos e seja o primeiro a chegar a 100 pontos.',
+      'Gin: ao bater com 0 pontos mortos (tudo combinado), o computador não pode adicionar nada e você marca os pontos mortos dele + 25.',
+    ],
+    ru: [
+      '52 карты: каждому игроку раздают 10, в колоде остаётся 31, в сбросе изначально 1 карта.',
+      'В свой ход сначала возьмите одну карту (из колоды или верхнюю из сброса), затем сбросьте одну; собирайте стриты и сеты, если штрафных очков не больше 10, можно объявить нок, а кто первым наберёт 100 очков, тот победит.',
+      'Джин: после нока штрафных очков 0 (все карты в комбинациях), компьютер не может подкладывать карты, и вы сразу получаете очки компьютера плюс 25.',
+    ],
+    it: [
+      '52 carte: ogni giocatore ne riceve 10, il mazzo ne ha 31 e gli scarti partono con 1 carta.',
+      'A ogni turno pesca prima una carta (dal mazzo o dalla cima degli scarti), poi scartane una; forma scale e gruppi, bussa con 10 punti morti o meno e arriva primo a 100 punti.',
+      'Gin: se bussi con 0 punti morti (tutto combinato), il computer non può aggiungere nulla e segni i suoi punti morti + 25.',
+    ],
+    ar: [
+      '52 ورقة، لكل لاعب 10 أوراق، والرزمة 31 ورقة، وكومة التصريف 1 ورقة.',
+      'في كل دور اسحب أولًا ورقة (من الرزمة أو من أعلى كومة التصريف) ثم صرّف ورقة؛ اجمع السلاسل والمجموعات، ويمكنك الطرق إذا لم تتجاوز أوراقك المتبقية 10 نقاط، ومن يصل أولًا إلى مجموع 100 نقطة يفوز.',
+      'جين: بعد الطرق تصبح أوراقك المتبقية 0 (كلها في مجموعات)، فلا يستطيع الحاسوب إنزال أي ورقة، وتحصل مباشرة على أوراق الحاسوب المتبقية + 25 نقطة.',
+    ],
+    tr: [
+      '52 kartlık destede her oyuncuya 10 kart dağıtılır, destede 31 kart kalır ve ıskarta 1 kartla başlar.',
+      'Her turda önce bir kart çekin (destenin veya ıskartanın en üstünden), ardından bir kart atın; seri ve setler yapın, kalan kart puanı 10 veya altındaysa knock yapın ve ilk 100 puana ulaşan siz olun.',
+      'Gin: knock sonrası kalan kart puanı 0 ise (tüm kartlar kombinasyonlarda) bilgisayar kart ekleyemez ve doğrudan bilgisayarın kalan kart puanı + 25 puan kazanırsınız.',
+    ],
+    vi: [
+      '52 lá bài, mỗi bên 10 lá, chồng bài 31 lá, chồng bỏ 1 lá.',
+      'Mỗi lượt rút trước một lá (từ chồng bài hoặc trên cùng chồng bỏ), rồi bỏ một lá; ghép sảnh và bộ, bài rác không quá 10 điểm thì có thể gõ, ai đạt tổng 100 điểm trước sẽ thắng.',
+      'Gin: sau khi gõ mà bài rác bằng 0 (đã ghép hết toàn bộ), máy không được đặt thêm bài, bạn nhận ngay điểm bài rác của máy + 25.',
+    ],
+    id: [
+      '52 kartu: masing-masing pemain mendapat 10, stok berisi 31, dan tumpukan buangan dimulai dengan 1 kartu.',
+      'Setiap giliran, ambil satu kartu dulu (dari stok atau bagian atas tumpukan buangan), lalu buang satu kartu; susun deret dan set, ketuk jika sisa 10 poin atau kurang, dan jadilah yang pertama mencapai 100 poin.',
+      'Gin: ketuk dengan sisa 0 (semua kartu tergabung) — komputer tidak bisa menempel, dan kamu langsung mendapat poin sisa komputer + 25.',
+    ],
+    hi: [
+      '52 पत्ते; हर खिलाड़ी को 10 पत्ते, गड्डी में 31 पत्ते और फेंके पत्तों के ढेर में 1 पत्ता।',
+      'हर बारी में पहले एक पत्ता खींचें (गड्डी से या फेंके पत्तों के ढेर के ऊपर से), फिर एक पत्ता फेंकें; रन और सेट बनाएं, बचे पत्तों के अंक 10 या कम हों तो नॉक करें, और जो पहले अपना कुल स्कोर 100 तक पहुंचाए वही जीतता है।',
+      'जिन: नॉक के बाद यदि बचे पत्ते 0 हों (सभी सेट में), तो कंप्यूटर कुछ नहीं जोड़ सकता और आपको सीधा कंप्यूटर के बचे पत्ते + 25 अंक मिलते हैं।',
+    ],
+    nl: [
+      '52 kaarten: elke speler krijgt er 10, de stock bevat 31 kaarten en de aflegstapel begint met 1 kaart.',
+      'Elke beurt trek je eerst één kaart (van de stock of van de bovenkant van de aflegstapel) en leg je daarna één kaart af; maak reeksen en sets, kloppen mag bij 10 restpunten of minder, en wie het eerst 100 punten haalt, wint.',
+      'Gin: na het kloppen heb je 0 restpunten (alle kaarten ingedeeld), de computer mag niets aanleggen en je scoort direct de restpunten van de computer + 25.',
+    ],
+    pl: [
+      '52 karty: każdy gracz dostaje 10, w talii zostaje 31, a stos odrzuceń zaczyna się od 1 karty.',
+      'W każdej turze najpierw dobierz kartę (z talii lub ze szczytu stosu odrzuceń), a potem jedną odrzuć; układaj strit i set, puknij przy najwyżej 10 punktach karnych i pierwszy zdobądź 100 punktów.',
+      'Gin rummy: po puknięciu masz 0 punktów karnych (wszystkie karty w układach) — komputer nie może dokładać kart, a ty zdobywasz jego punkty karne plus 25.',
+    ],
+    uk: [
+      '52 карти: кожному гравцю роздають 10, у колоді залишається 31, у скиді спочатку 1 карта.',
+      'У свій хід спершу візьміть одну карту (з колоди або верхню зі скиду), потім скиньте одну; збирайте стріти й сети, якщо штрафних очок не більше 10, можна оголосити нок, а хто першим набере 100 очок, той переможе.',
+      'Джин: після нока штрафних очок 0 (усі карти в комбінаціях), комп\'ютер не може підкладати карти, і ви одразу отримуєте очки комп\'ютера плюс 25.',
+    ],
+    sv: [
+      '52 kort: varje spelare får 10 kort, stocken har 31 och slänghögen börjar med 1 kort.',
+      'Varje tur drar du först ett kort (från stocken eller överst i slänghögen) och kastar sedan ett kort; bygg stegar och set, knacka med högst 10 döda poäng och var först att nå 100 poäng för att vinna.',
+      'Gin: du knackar med 0 döda poäng (alla kort i kombinationer), datorn får inte lägga till några kort och du får direkt datorns döda poäng + 25.',
+    ],
+    da: [
+      '52 kort: hver spiller får 10 kort, bunken har 31, og afkasthoben starter med 1 kort.',
+      'I hver tur trækker du først et kort (fra bunken eller toppen af afkasthoben) og kaster derefter et kort; byg striber og sæt, bank med højst 10 døde point, og vær først til 100 point for at vinde.',
+      'Gin: du banker med 0 døde point (alle kort i kombinationer), computeren må ikke lægge noget til, og du får direkte computerens døde point + 25.',
+    ],
+    nb: [
+      '52 kort: hver spiller får 10 kort, stokken har 31, og avleggsbunken starter med 1 kort.',
+      'I hver tur trekker du først ett kort (fra stokken eller toppen av avleggsbunken) og kaster deretter ett kort; bygg sekvenser og sett, bank med høyst 10 døde poeng, og vær først til å nå 100 poeng for å vinne.',
+      'Gin: du banker med 0 døde poeng (alle kortene i kombinasjoner), datamaskinen kan ikke legge til noe, og du får direkte datamaskinens døde poeng + 25.',
+    ],
+    ms: [
+      '52 kad: setiap pemain mendapat 10, longgokan ada 31, dan longgokan buangan bermula dengan 1 kad.',
+      'Setiap giliran, cabut satu kad dahulu (dari longgokan atau atas longgokan buangan), kemudian buang satu kad; bentuk siri dan set, ketuk jika baki 10 mata atau kurang, dan jadilah yang pertama mencapai 100 mata.',
+      'Gin: ketuk dengan baki 0 (semua kad digabungkan) — komputer tidak boleh menambah kad, dan anda terus mendapat mata baki komputer + 25.',
+    ],
+    el: [
+      '52 φύλλα: ο κάθε παίκτης παίρνει 10, ο σωρός έχει 31 και ο σωρός απορρίψεων ξεκινά με 1 φύλλο.',
+      'Σε κάθε γύρο τράβα πρώτα ένα φύλλο (από τον σωρό ή την κορυφή των απορρίψεων) και μετά πέτα ένα· φτιάξε σειρές και τριάδες, χτύπα με 10 πόντους νεκρών φύλλων ή λιγότερους και φτάσε πρώτος στους 100 πόντους.',
+      'Τζιν: χτύπα με 0 νεκρά φύλλα (όλα σε συνδυασμούς) — ο υπολογιστής δεν μπορεί να προσθέσει φύλλα και παίρνεις τους πόντους των νεκρών φύλλων του + 25.',
+    ],
+    fi: [
+      '52 korttia: kumpikin pelaaja saa 10, nostopakassa on 31 ja poistopino alkaa 1 kortilla.',
+      'Jokaisella vuorolla nosta ensin kortti (nostopakasta tai poistopinon päältä) ja heitä sitten kortti pois; rakenna suoria ja sarjoja, koputa, kun kuolleita pisteitä on enintään 10, ja voita saavuttamalla ensimmäisenä 100 pistettä.',
+      'Gin: kun koputat ja kuolleita pisteitä on 0 (kaikki kortit on ryhmitelty), tietokone ei voi liittää kortteja, ja saat suoraan tietokoneen kuolleet pisteet + 25.',
+    ],
+    cs: [
+      '52 karet: každý hráč dostane 10, v balíčku zbývá 31 a odhoz začíná 1 kartou.',
+      'V každém tahu nejprve dober kartu (z balíčku nebo vrchní kartu odhozu), poté jednu odhoď; skládej postupky a sety, klepni s nejvýše 10 trestnými body a první dosáhni 100 bodů.',
+      'Gin rummy: po klepnutí máš 0 trestných bodů (všechny karty v kombinacích) — počítač nemůže přikládat karty a ty získáváš jeho trestné body plus 25.',
+    ],
+    ro: [
+      '52 de cărți: fiecare jucător primește 10, teancul are 31, iar grămada de aruncate începe cu 1 carte.',
+      'În fiecare tură tragi mai întâi o carte (din teanc sau de sus din grămada de aruncate), apoi arunci una; formează secvențe și seturi, bate cu cel mult 10 puncte de penalizare și fii primul care ajunge la 100 de puncte.',
+      'Gin: bați cu 0 puncte de penalizare (toate cărțile combinate) — computerul nu poate adăuga cărți, iar tu primești punctele lui de penalizare plus 25.',
+    ],
+    fil: [
+      '52 na card: 10 sa bawat manlalaro, 31 sa tumpok, at 1 sa tapunan.',
+      'Sa bawat turn, bunot muna ng isang card (sa tumpok o sa ibabaw ng tapunan), saka magtapon ng isa; bumuo ng run at set, kumatok kapag 10 o mas mababa ang natitira, at mauna sa pag-abot ng 100 puntos.',
+      'Gin: kumatok na 0 ang natitira (naka-meld lahat) — hindi makakapagdagdag ang computer, at makukuha mo agad ang natitira ng computer + 25.',
+    ],
+    fa: [
+      '52 ورق؛ هر بازیکن 10 ورق می‌گیرد، دسته 31 ورق دارد و زباله‌دان با 1 ورق شروع می‌شود.',
+      'در هر نوبت ابتدا یک ورق بکشید (از روی دسته یا از روی زباله‌دان) و سپس یک ورق دور بیندازید؛ ردیف و ست بسازید، اگر ورق‌های باقی‌مانده‌تان 10 امتیاز یا کمتر بود ضربه بزنید و نخستین کسی که مجموع امتیازش را به 100 برساند برنده می‌شود.',
+      'جین: پس از ضربه اگر ورق‌های باقی‌مانده‌تان 0 باشد (همه در ست‌ها)، رایانه نمی‌تواند ورق بچیند و شما مستقیماً ورق‌های باقی‌ماندهٔ رایانه به‌علاوهٔ 25 امتیاز می‌گیرید.',
+    ],
+    ur: [
+      '52 پتے؛ ہر کھلاڑی کو 10 پتے، ڈھیر میں 31 پتے اور پھینکے پتوں کے ڈھیر میں 1 پتہ۔',
+      'ہر باری میں پہلے ایک پتہ اٹھائیں (ڈھیر سے یا پھینکے پتوں کے ڈھیر کے اوپر سے)، پھر ایک پتہ پھینکیں؛ ترتیب اور سیٹ بنائیں، باقی پتے 10 پوائنٹ یا کم ہوں تو دستک دیں، اور جو پہلے اپنا کل اسکور 100 تک پہنچائے وہ جیتتا ہے۔',
+      'جن: دستک کے بعد اگر باقی پتے 0 ہوں (سب سیٹ میں)، تو کمپیوٹر نہیں چڑھا سکتا اور آپ کو سیدھا کمپیوٹر کے باقی پتے + 25 پوائنٹ ملتے ہیں۔',
+    ],
+    he: [
+      '52 קלפים; כל שחקן מקבל 10, בקופה יש 31 וערימת הזריקות מתחילה עם 1.',
+      'בכל תור משוך קלף אחד (מראש הקופה או מראש ערימת הזריקות), ואז זרוק קלף אחד; בנו רצפים וסטים, אפשר להקיש עם 10 קלפים מתים או פחות, והראשון שמגיע לסך 100 נקודות מנצח.',
+      'ג\'ין: אם אחרי ההקשה נשארו 0 קלפים מתים (הכול משולב), המחשב לא יכול להוסיף קלפים ואתה מקבל ישירות את הקלפים המתים של המחשב + 25 נקודות.',
+    ],
+    mr: [
+      '52 पत्त्या: प्रत्येक खेळाडूकडे 10, गठ्ठ्यात 31 आणि टाकलेल्या गठ्ठ्यात 1 पत्ती असते.',
+      'प्रत्येक पाळीत आधी एक पत्ती घ्या (गठ्ठ्यातून किंवा टाकलेल्या पत्त्यांच्या वरून), मग एक पत्ती टाका; क्रम व सेट बनवा, उर्वरित पत्त्या 10 गुण किंवा कमी असतील तर नॉक करा आणि सर्वात आधी 100 गुण गाठा.',
+      'जिन: उर्वरित 0 (सर्व पत्त्या समूहात) असताना नॉक करा — संगणक पत्त्या जोडू शकत नाही आणि तुम्हाला संगणकाचे उर्वरित गुण + 25 मिळतात.',
+    ],
+  },
 };
 
 /** 取某款游戏的玩法要点；没有则返回 null（说明页据此降级到「通用玩法」） */

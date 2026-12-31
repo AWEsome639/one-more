@@ -460,6 +460,7 @@ export class IconTint {
     case 'cantstop': return '#DDC4A3';
     case 'ur': return '#DDC7AD';
     case 'pyramid': return '#DCC2A0';
+    case 'gin_rummy': return '#E3C7A3';
       default: return IconTint.FALLBACK;
     }
   }

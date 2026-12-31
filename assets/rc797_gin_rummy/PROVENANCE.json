@@ -1,0 +1,79 @@
+{
+ "round": 84,
+ "rc": "RC797",
+ "game": "#452 金拉米 Gin Rummy",
+ "icon": {
+  "file": "gico_gin_rummy.png",
+  "bytes": 155021,
+  "sha256": "af3f4fc155b183e81f73cd26d27532c960d6392910f7850dce3a12b1e0c93b25",
+  "dims": [
+   256,
+   256
+  ],
+  "mode": "RGBA",
+  "tint": "#E3C7A3",
+  "tint_method": "72 angles x radii 0.40/0.44/0.47 on the 256 RGBA icon (alpha>180), n=216"
+ },
+ "source": {
+  "raw": "out/art_rc797_icon/jobs/gr_icon_a/gr_icon_a.png",
+  "raw_bytes": 2803344,
+  "raw_sha256": "51f618ecbb963fe0ab883916570ee2372482edf55353724475258bc62aaed2fe",
+  "src_1024": "assets/rc797_gin_rummy/icon_src_1024.png",
+  "src_bytes": 2047026,
+  "src_sha256": "ac8002916150f901a1623893b83d09fff5416935f6050cd9e2b6adf5ee05faf7",
+  "mask": "generator alpha normalised to opaque (raw had a 1px semi-transparent outer frame, alpha 220-238), then 4x-supersampled anti-aliased rounded_rectangle radius 224 on 1024 (corners transparent), then LANCZOS to 256"
+ },
+ "candidates": [
+  {
+   "id": "gr_icon_a",
+   "file": "out/art_rc797_icon/jobs/gr_icon_a/gr_icon_a.png",
+   "bytes": 2803344,
+   "sha256": "51f618ecbb963fe0ab883916570ee2372482edf55353724475258bc62aaed2fe",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": true,
+   "verdict": "selected: an elegant wide fan of seven cards in a semicircular arc with a golden sunburst radiating from behind it. Three face-down cards carry deep burgundy-crimson backs decorated with golden roses, curling acanthus scrollwork and one small faceted ruby motif; four face-up ivory cards have fine golden filigree frames, corner scrolls and large stylized suit emblems (two ruby-red hearts, one golden four-lobed clover, one dark walnut spade) with no pips, no letters, no numbers and no corner indices. Around the fan: golden leaves and branches, ivory-gold petals, crimson rosebuds, and a large golden rose with curling gold scroll ornament at bottom centre. Warm parchment watercolor background with soft washes and paper grain. No text, letters, digits, watermark, logo, signature or third-party IP. Radius-224 cut-zone analysis on the raw: 0 strong-content pixels (saturation>90 or luminance<140) inside the cut zone; only 32317 soft parchment-wash pixels are trimmed. Rounded transparent corners are clean on gray/magenta, with 0 pure-white opaque pixels near the corners of the final src (generator-baked white corners fully removed). At 256/128/48px the crimson-and-gold fan silhouette, ivory faces and golden glow stay the most readable and punchy of the three. Prompt-vs-output delta: prompt asked for ten cards; the output fan has exactly seven (3 backs + 4 faces)."
+  },
+  {
+   "id": "gr_icon_b",
+   "file": "out/art_rc797_icon/jobs/gr_icon_b/gr_icon_b.png",
+   "bytes": 2762729,
+   "sha256": "5a3bf023b947da50aff0be1c524bd44d56537292ac79d96626b46ddcc47a1573",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": false,
+   "verdict": "not selected (runner-up): exactly three ivory-cream cards overlapping left to right on warm parchment, forming a winning run - the left card shows one large ruby-red faceted diamond-blossom emblem, the middle card two, the right card three (1-2-3 count matches the prompt), each framed by golden filigree borders and corner scrolls; soft golden halo and sparkles behind the cards, golden-leaf and crimson-rosebud branches in both lower corners. Very clean and faithful to the meld, no text/letters/digits/watermark/signature. Not selected because the radius-224 cut zone clips visible strong content (1563 strong-content px: bl 315, br 102, tr 70) - the decorative rose branches at the bottom corners are visibly clipped by the icon arc - and at 48px the cream cards on golden-cream parchment have noticeably lower contrast than A's crimson-and-gold fan."
+  },
+  {
+   "id": "gr_icon_c",
+   "file": "out/art_rc797_icon/jobs/gr_icon_c/gr_icon_c.png",
+   "bytes": 2923519,
+   "sha256": "ce83cbf130256b85864ee266eac0403dc01bf4273e6d11ed364e4b4729c17460",
+   "dims": [
+    1024,
+    1024
+   ],
+   "mode": "RGBA",
+   "selected": false,
+   "verdict": "not selected: cozy fireside scene with a fanned hand of seven ivory cards (suit emblems: ruby hearts, ruby diamond, golden clovers, dark walnut spade, dark club; a few tiny suit pips in the card corners only, no letters or digits), one face-up discarded ruby-heart card at lower left, a porcelain teacup with golden rose motif and curling steam on a saucer at lower right, a glowing lantern at upper right, crimson tablecloth and painted foliage around the edges. No text/letters/digits/watermark/signature. Not selected because the radius-224 cut zone clips 8381 strong-content px (bl 6586 crimson cloth folds, tr 917 lantern/foliage, br 203) and the busy fan+cup+lantern composition muddies at 48px (least readable of the three)."
+  }
+ ],
+ "generator": "Doubao CLI image generation (doubao-cli 2.40.2, scripts/run.cjs -C <jobdir> -p <prompt> --permission-mode always_allow --output-format json, default model Auto), 1024x1024 RGBA PNG; 3 English-prompt candidates via out/art_rc797_icon/pool.cjs + out/art_rc797_icon/jobs.json (gr_icon_a, gr_icon_b, gr_icon_c), all 3 finished on attempt 1 in 92-96 s each (logs: out/art_rc797_icon/jobs/<id>/doubao_attempt1.log); selected gr_icon_a after visual review of all 3 full frames plus detail crops and masked 256/128/48 previews (out/art_rc797_icon/inspect/) and cut-zone analysis (out/art_rc797_icon/preview_candidates.py -> inspect/cand_summary.json); final previews via out/art_rc797_icon/make_previews.py and out/art_rc797_icon/final_inspect.py; prompts for all three jobs in out/art_rc797_icon/jobs.json",
+ "prompt": "Subject: an elegant wide fan of exactly ten ivory-cream playing cards spreading in a graceful semicircular arc from a pivot at the bottom center, like a peacock tail of cards. The cards alternate between ornate face-down card backs and face-up card faces. Each card back has a deep crimson-burgundy inner panel decorated with golden rose blossoms, curling golden acanthus scrollwork and fine gold vines around its border. Each face-up card is blank ivory-cream with an ornate golden filigree frame, corner scrolls and one large stylized ruby-red ornamental suit emblem in the center (a heart, a diamond, a golden clover rosette or a dark walnut spade-like leaf, alternating), never letters or numbers. Behind the fan, a soft golden sunburst glow and a few painted golden rose petals and curling vine leaves. Rich gold, crimson, ivory palette, strong readable fan silhouette. Original mobile app game icon, square full-bleed hand-painted watercolor picture-book illustration on warm parchment cream paper background (about #EBD9BC) with soft golden light, gentle pigment blooms and visible watercolor paper grain. Centered composition with generous clean margins; the corners and outer border are plain warm parchment only, so the artwork survives a rounded-corner app icon crop. Bold, iconic, crisp readable silhouette even at 48px. Delicate hand-inked linework with translucent watercolor washes, cozy and premium. All playing cards are ivory-cream with fine golden filigree borders and scrollwork; card faces use only abstract suit ornaments and small floral emblems - absolutely no text, no numbers, no letters, no words, no digits, no card ranks, no corner indices, no watermark, no logo, no signature, no UI, no third-party characters, no existing commercial card game product or logo. Do not draw human hands or faces. Use your image generation tool to create the square picture, make sure it is 1024x1024, and save the finished PNG in the current working directory with the exact filename gr_icon_a.png. Work autonomously without asking questions. Save the final image file as D:/work/out/art_rc797_icon/jobs/gr_icon_a/gr_icon_a.png .",
+ "review": "selected gr_icon_a after viewing all three full 1024 frames plus 1:1 detail crops (A quadrants, cards, clover/spade/heart faces, burgundy backs with golden roses, top glow, bottom golden rose ornament; B three cards, ruby diamond emblems 1-2-3, top halo, bottom branches; C fan halves, discard card, teacup) and masked previews at 256 on gray/light/dark plus 128/48px legibility sheets for all three. Final deliverables re-inspected after processing: icon_src_1024.png full on gray, four corners on gray + magenta, four edge mid-strips, 256 gico on gray/light/dark and native 256/128/48 row (out/art_rc797_icon/inspect/final_*). Selected A: warm parchment background, seven-card fan with three deep burgundy-crimson backs (golden roses and acanthus scrolls, one small faceted ruby motif) and four ivory faces with golden filigree and large stylized suit emblems (two ruby hearts, golden clover, dark walnut spade), golden sunburst behind the fan, golden foliage/petals/crimson rosebuds and a golden rose ornament at bottom centre; corners plain parchment wash, 0 strong-content px in the radius-224 cut zone. No text, letters, digits, corner indices, watermark, logo, signature or third-party IP. gico_gin_rummy.png: 256x256 8-bit RGBA PNG (IHDR colour type 6), only IHDR/IDAT/IEND chunks (no text chunks), four corners alpha=0 (10x10 corner boxes max alpha 0), centre alpha=255, PNG bytes 155021 (~151.4 KiB), tint #E3C7A3 (n=216).",
+ "recipe": [
+  "1. Write out/art_rc797_icon/jobs.json (3 English-prompt variants A/B/C) and out/art_rc797_icon/pool.cjs; run node pool.cjs -> each job writes jobs/<id>/<id>.png (1024x1024 RGBA PNG, stdout log doubao_attempt1.log). All 3 candidates done on attempt 1: gr_icon_a.png 2803344 B, gr_icon_b.png 2762729 B, gr_icon_c.png 2923519 B.",
+  "2. read_image inspected all 3 full frames plus 1:1 detail crops (quadrants, card faces, card backs, glow, ornament, bottom branches), masked 256 previews on gray/light/dark and 128/48px legibility sheets; measured radius-224 cut-zone content (A 0 strong px, B 1563, C 8381); picked jobs/gr_icon_a/gr_icon_a.png (crimson-and-gold 7-card fan, golden rose backs, ivory faces with golden clover / dark spade / ruby hearts, golden sunburst, clean rounded corners, best 48px readability).",
+  "3. python out/art_rc797_icon/make_icon.py: raw candidate copied byte-for-byte to assets/rc797_gin_rummy/icon_raw_1024.png; RGBA alpha normalised to opaque, 4x-supersampled anti-aliased rounded_rectangle radius 224 mask applied on 1024, saved as assets/rc797_gin_rummy/icon_src_1024.png (PNG optimize=True); LANCZOS resize to 256 RGBA saved as entry/src/main/resources/base/media/gico_gin_rummy.png (PNG optimize=True).",
+  "4. Sampled tint: 72 angles x radii 0.40/0.44/0.47 on the 256 icon (alpha>180) -> #E3C7A3 (n=216); wrote out/art_rc797_icon/tint.txt.",
+  "5. read_image re-inspected final icon_src_1024.png (full on gray, four corners on gray+magenta, four edge mid-strips) and final gico at 256 on gray/light/dark plus 128/48 legibility sheet (out/art_rc797_icon/inspect/final_*); final_inspect.py confirmed IHDR 256x256 8-bit colour type 6, chunks only IHDR/IDAT/IEND, corners alpha 0, centre alpha 255.",
+  "6. Recorded bytes/sha256/dims/mode/tint/candidates/prompt/review in assets/rc797_gin_rummy/PROVENANCE.json and verified gico/src/raw + candidates with out/art_rc797_icon/verify.py (all PASS)."
+ ],
+ "note": "icon generated for RC797 (#452 Gin Rummy 金拉米); hand-painted watercolor picture-book style on warm parchment, consistent with the One More collection. Known prompt-vs-output deltas (selected gr_icon_a): (1) prompt asked for exactly ten cards alternating ivory backs and faces in the fan; the output fan shows seven cards (left to right: burgundy back with golden rose, ivory face with ruby heart, burgundy back with acanthus scrolls and a small faceted ruby motif, ivory face with golden four-lobed clover, ivory face with dark walnut spade, ivory face with ruby heart, burgundy back with golden rose), and the backs are deep burgundy-crimson rather than ivory; (2) prompt asked for a soft golden sunburst glow behind the fan; output has a strong golden sunburst halo which helps small-size readability; (3) faces use generic abstract suit ornaments (heart / clover / spade-like leaf) only - no pips, no ranks, no corner indices, no text, letters, digits, watermark, logo, signature or third-party IP; (4) the raw doubao image carried a generator-baked white rounded frame (corner arc approx. radius 100-116 px on 1024) plus a 1px semi-transparent outer frame (alpha 220-238); icon_raw_1024.png preserves the raw byte-for-byte, while icon_src_1024.png normalises alpha to opaque and applies the standard radius-224 rounded mask, which removes all baked white corners (verified: 0 pure-white opaque pixels near the four corners of the final src; corners viewed on gray and magenta are clean, smooth anti-aliased arc); (5) the radius-224 cut zone trims only soft parchment watercolor wash (32317 painted background px, 0 strong-content px) - no cards, roses or leaves are cut; (6) gico PNG is 155021 bytes (~151.4 KiB, inside the 100-160 KB target), with 2280 alpha=0 px, 62324 alpha=255 px and 932 anti-aliased edge px."
+}
