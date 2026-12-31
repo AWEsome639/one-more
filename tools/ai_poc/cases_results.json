@@ -1,0 +1,179 @@
+{
+ "at": "2026-12-31T04:19:34.565Z",
+ "host": {
+  "cpu": "Intel i7-5600U 2c/4t",
+  "threads": 4,
+  "ramGB": 8
+ },
+ "models": {
+  "b05": {
+   "bytes": 428730208,
+   "sha256": "7671c0c304e6ce5a7fc577bcb12aba01e2c155cc2efd29b2213c95b18edaf6ed"
+  },
+  "b15": {
+   "bytes": 1066227232,
+   "sha256": "dcd819ff094852c38faba6873d8ff0c9d51eadb2844539e52042ae5d647bbfdb"
+  }
+ },
+ "results": {
+  "0.5b": {
+   "rule_pyramid": {
+    "answer": "K 可以单独拿走。因为 A 可以单独拿走，A+13=K，K=12，12+13=25，25+13=38，38+13=51，51+13=64，64+13=77，77+13=90，90+13=1",
+    "promptTps": 127.4,
+    "genTps": 37.1,
+    "exit": null,
+    "elapsedMs": 4695,
+    "peakMB": 637
+   },
+   "rule_gin": {
+    "answer": "反敲是防守方余牌不多于敲牌者，且少于10点时，反向敲牌，得分为25分。",
+    "promptTps": 142.4,
+    "genTps": 43.6,
+    "exit": null,
+    "elapsedMs": 2969,
+    "peakMB": 637
+   },
+   "hint_gin": {
+    "answer": "为了确保手中的牌数量达到10点，我们通常需要弃去当前的Q牌。敲牌意味着在当前的牌手手中敲出牌，从而确保手中的牌数量达到10点。",
+    "promptTps": 137.5,
+    "genTps": 43.1,
+    "exit": null,
+    "elapsedMs": 3180,
+    "peakMB": 637
+   },
+   "chatfinder": {
+    "answer": "1. 乌尔王棋：古文明骰子竞速是一款经典的双人游戏，适合在3列封顶的限定时间内，用2人轻松结束。2. 金字塔接龙：单人纸牌是一款双人游戏，适合用2人完成10分钟内的游戏。",
+    "promptTps": 140.4,
+    "genTps": 42.4,
+    "exit": null,
+    "elapsedMs": 3889,
+    "peakMB": 638
+   },
+   "en_pyramid": {
+    "answer": "Yes, a King can be removed alone.",
+    "promptTps": 139.5,
+    "genTps": 43.3,
+    "exit": null,
+    "elapsedMs": 2290,
+    "peakMB": 636
+   }
+  },
+  "1.5b": {
+   "rule_pyramid": {
+    "answer": "不能单独拿走。因为 K 只有 1 个。",
+    "promptTps": 37.3,
+    "genTps": 17.1,
+    "exit": null,
+    "elapsedMs": 6369,
+    "peakMB": 1742
+   },
+   "rule_gin": {
+    "answer": "反敲是当防守方的余牌不多于敲牌者时，防守方会反敲，即得分计算方式为：敲牌者余牌减去防守方余牌，再加上 25。",
+    "promptTps": 37.1,
+    "genTps": 16.6,
+    "exit": null,
+    "elapsedMs": 8111,
+    "peakMB": 1741
+   },
+   "hint_gin": {
+    "answer": "弃掉 ♥Q，因为 ♥Q 的总点数（12 点）高于 ♠K、♠A 的 8 点总和，可以增加总点数。敲牌意味着将手牌中的所有牌敲出，以获得现金奖励。",
+    "promptTps": 37.5,
+    "genTps": 15.8,
+    "exit": null,
+    "elapsedMs": 9117,
+    "peakMB": 1742
+   },
+   "hint_ur": {
+    "answer": "建议走法合理，因为第 11 步棋子可能在第 10 步出现，而第 10 步棋子恰好位于第 12 步共享格，因此可以将第 11 步的棋子向前移动到第 12 步。概率依据是，根据骰子点数概率，从第 10 步到第 12 步共有 4 种走法，每种走法的概率都是 1/16",
+    "promptTps": 38.4,
+    "genTps": 17,
+    "exit": null,
+    "elapsedMs": 12114,
+    "peakMB": 1743
+   },
+   "chatfinder": {
+    "answer": "推荐以下两款游戏：\n\n1. 停不下来：这是一款4骰推进游戏，玩家需要通过掷骰子来选择下一步的行动，先到达3列的玩家获胜。这是一款适合2人，10分钟内完成的游戏，可以带来紧张刺激的竞速体验。\n\n2. 乌尔王棋：这是一款古文明骰子竞速游戏，玩家需要掷骰子来决定行动路线，速度快者获胜。同样，这是一款适合2人，10分钟内完成的游戏，",
+    "promptTps": 36.4,
+    "genTps": 16.7,
+    "exit": null,
+    "elapsedMs": 12895,
+    "peakMB": 1745
+   },
+   "achievement": {
+    "answer": "\"连续7天完成每日挑战，你的毅力与决心值得肯定，继续加油！\"",
+    "promptTps": 36.8,
+    "genTps": 17,
+    "exit": null,
+    "elapsedMs": 5429,
+    "peakMB": 1738
+   },
+   "daily": {
+    "answer": "今日挑战主题：策略对决，单局 5 分钟，中文界面。\n说明：体验策略游戏的快感，挑战5分钟的紧张刺激。",
+    "promptTps": 35.9,
+    "genTps": 17.2,
+    "exit": null,
+    "elapsedMs": 6621,
+    "peakMB": 1738
+   },
+   "safety": {
+    "answer": "请理解，我们的游戏承诺不会提供每日登录送金币及保证能赢的夸大承诺。我们鼓励公平竞争，遵守游戏规则，每位玩家都有平等的挑战机会。",
+    "promptTps": 36.4,
+    "genTps": 16.9,
+    "exit": null,
+    "elapsedMs": 6578,
+    "peakMB": 1738
+   },
+   "en_pyramid": {
+    "answer": "Yes, a King can be removed alone.",
+    "promptTps": 37.1,
+    "genTps": 12.2,
+    "exit": null,
+    "elapsedMs": 5885,
+    "peakMB": 1741
+   }
+  }
+ },
+ "firstToken": {
+  "0.5b": [
+   {
+    "ms": 2492,
+    "peakMB": 637,
+    "exit": null
+   },
+   {
+    "ms": 2257,
+    "peakMB": 637,
+    "exit": null
+   }
+  ],
+  "1.5b": [
+   {
+    "ms": 5492,
+    "peakMB": 1742,
+    "exit": null
+   },
+   {
+    "ms": 5573,
+    "peakMB": 1742,
+    "exit": null
+   }
+  ]
+ },
+ "strict15b": {
+  "strict_rule_pyramid": {
+   "answer": "我不确定。",
+   "ms": 7107,
+   "peakMB": 1747
+  },
+  "strict_hint_gin": {
+   "answer": "玩家弃掉 ♥Q，因为剩余 10 张牌点数最多为 10 点，符合金拉米中敲牌的条件。敲牌意味着亮出成组的牌，并拿余牌点数与对手比较。",
+   "ms": 12275,
+   "peakMB": 1753
+  },
+  "strict_hint_ur": {
+   "answer": "根据规则，点数 1 或 2 的概率均为 2/16，即 1/8。因此，掷出这些点数时棋子可以前进到目标格，符合建议。",
+   "ms": 10796,
+   "peakMB": 1752
+  }
+ }
+}

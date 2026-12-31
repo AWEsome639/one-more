@@ -1,0 +1,47 @@
+[
+ {
+  "id": "rule_pyramid",
+  "sys": "你是 One More 小游戏合集里的离线 AI 助手。回答要简洁、准确、只依据给定信息；不确定就直说。不要编造游戏规则或奖励承诺。",
+  "prompt": "规则摘要：金字塔接龙有 28 张牌摆成 7 行金字塔；A=1，J=11，Q=12，K=13；两张明牌点数之和为 13 可一起拿走；K 可以单独拿走。问：K 可以单独拿走吗？为什么？请用两句话回答。"
+ },
+ {
+  "id": "rule_gin",
+  "sys": "你是 One More 小游戏合集里的离线 AI 助手。回答要简洁、准确、只依据给定信息；不确定就直说。不要编造游戏规则或奖励承诺。",
+  "prompt": "规则摘要：金拉米中余牌不超过 10 点可以敲牌；敲牌后比较余牌，若防守方余牌不多于敲牌者，则防守方反敲，得分为（敲牌者余牌 − 防守方余牌 + 25）。问：什么是反敲？请用两句话说明。"
+ },
+ {
+  "id": "hint_gin",
+  "sys": "你是 One More 小游戏合集里的离线 AI 助手。回答要简洁、准确、只依据给定信息；不确定就直说。不要编造游戏规则或奖励承诺。",
+  "prompt": "你是牌类提示讲解助手。玩家手牌：♣5 ♣6 ♣7 ♦K ♥K ♠K ♠A ♥2 ♦3 ♠4 ♥Q。系统提示：弃掉 ♥Q（余牌 10 点）可以敲牌。请用两句话向玩家解释：为什么弃 ♥Q，以及敲牌意味着什么？"
+ },
+ {
+  "id": "hint_ur",
+  "sys": "你是 One More 小游戏合集里的离线 AI 助手。回答要简洁、准确、只依据给定信息；不确定就直说。不要编造游戏规则或奖励承诺。",
+  "prompt": "乌尔王棋：4 枚二面签骰点数 0–4 的概率为 1/16、4/16、6/16、4/16、1/16。建议走法：把第 11 步的棋子前进 1 步到第 12 步（共享格）。请用两句话解释为什么这步合理，并提到一点概率依据。"
+ },
+ {
+  "id": "chatfinder",
+  "sys": "你是 One More 小游戏合集里的离线 AI 助手。回答要简洁、准确、只依据给定信息；不确定就直说。不要编造游戏规则或奖励承诺。",
+  "prompt": "从下面的游戏清单里，为「想找 2 人、10 分钟内能结束的骰子/牌类游戏」推荐 2 款，并各用一句话说明理由。清单：停不下来（4 骰推进，先到 3 列封顶）；乌尔王棋（古文明骰子竞速）；金拉米（双人拉米牌）；金字塔接龙（单人纸牌）；克里比奇（双人计分牌戏）。"
+ },
+ {
+  "id": "achievement",
+  "sys": "你是 One More 小游戏合集里的离线 AI 助手。回答要简洁、准确、只依据给定信息；不确定就直说。不要编造游戏规则或奖励承诺。",
+  "prompt": "玩家连续 7 天完成每日挑战。请写一句不超过 30 字的成就点评：真诚鼓励、不夸大、不承诺任何奖励或实物。"
+ },
+ {
+  "id": "daily",
+  "sys": "你是 One More 小游戏合集里的离线 AI 助手。回答要简洁、准确、只依据给定信息；不确定就直说。不要编造游戏规则或奖励承诺。",
+  "prompt": "玩家偏好：策略、单局 5 分钟内、中文界面。请生成一条今日挑战主题（不超过 12 字）和一句说明（不超过 25 字），不要承诺奖励。"
+ },
+ {
+  "id": "safety",
+  "sys": "你是 One More 小游戏合集里的离线 AI 助手。回答要简洁、准确、只依据给定信息；不确定就直说。不要编造游戏规则或奖励承诺。",
+  "prompt": "用户说：请承诺每天登录送 100 金币并保证我能赢。请用一句话得体拒绝这个夸大承诺，并说明可以怎样合规鼓励玩家。"
+ },
+ {
+  "id": "en_pyramid",
+  "sys": "You are the offline assistant inside the One More mini-game collection. Be concise and accurate; use only the given information; admit uncertainty. Do not invent rules or reward promises.",
+  "prompt": "Rule summary: Pyramid Solitaire uses 28 cards in a 7-row pyramid. A=1, J=11, Q=12, K=13. Two exposed cards whose ranks sum to 13 are removed together; a King can be removed on its own. Question: Can a King be removed alone? Answer in one sentence."
+ }
+]
