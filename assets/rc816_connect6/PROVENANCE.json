@@ -1,0 +1,10 @@
+{
+ "id": "connect6",
+ "kind": "original procedural raster icon (PIL)",
+ "script": "assets/rc816_connect6/gen_icon_connect6.py",
+ "seed": 816459,
+ "size": "256x256 RGBA PNG",
+ "bytes": 20817,
+ "sha256": "6b4274d7cc6b70e2f7de52b30d3896d3dfa50034de64e6ea88d3930921a2a166",
+ "notes": "original drawing generated for One More RC816; no third-party imagery or text"
+}
